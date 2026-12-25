@@ -12,7 +12,8 @@ The solid has the vertices `p₀, p₁, p₂`, `z pᵢ + x pⱼ + x pₖ` and `0
 views are written by their coefficients in the basis `p₀, p₁, p₂` (`vt`), and forces by their products with `p₀, p₁, p₂`. Nothing here depends on the choice of the `pᵢ`.
 
 * `Loaded x z g u`: at the view `u` there are forces in balance, each strictly inward for one vertex, at vertices that do not lie in a plane.
-* `InT0 x z g`: the parameters lie in the interior of a certain tetrahedron.
+* `InT0 x z g`, `InT1 x z g`: the parameters lie in the interior of a certain tetrahedron. Two faces of the second one lie in the planes `g = 0` (right angles at the
+  apex) and `x - z = 1 / 2` (the triangle of the three other vertices is half as large as that of the `pᵢ`).
 * `Systems G x z`: the property `G` holds on 55 open cones (12 rays, 28 plane angles, 15 cones over triangles). Together with the rays of `(1,0,0)` and
   `(1,0,-1)` they fill the cone over `(1,1,1), (2,-1,-1), (1,1,-2)`.
 -/
@@ -44,6 +45,20 @@ def Loaded (x z g : ℝ) (u : Fin 3 → ℝ) : Prop :=
 def InT0 (x z g : ℝ) : Prop :=
   ∃ a b c d : ℝ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ a + b + c + d = 1 ∧ 1000 * x = 777 * a + 788 * b + 803 * c + 800 * d ∧
     1000 * z = 276 * a + 286 * b + 258 * c + 299 * d ∧ 1000 * g = -a - b - c - 28 * d
+
+/-- The interior of the tetrahedron with the corners `(7768, 2768, 0)`, `(7883, 2883, 0)`, `(8035, 2591, 0)`, `(8011, 3011, -283)`, divided by `10000`. -/
+def InT1 (x z g : ℝ) : Prop :=
+  ∃ a b c d : ℝ, 0 < a ∧ 0 < b ∧ 0 < c ∧ 0 < d ∧ a + b + c + d = 1 ∧ 10000 * x = 7768 * a + 7883 * b + 8035 * c + 8011 * d ∧
+    10000 * z = 2768 * a + 2883 * b + 2591 * c + 3011 * d ∧ 10000 * g = -283 * d
+
+/-- The sizes of the parameters that are used outside the calculations. -/
+structure Rough (x z g : ℝ) : Prop where
+  x0 : 7 / 10 < x
+  x1 : x < 9 / 10
+  z0 : 1 / 5 < z
+  z1 : z < 2 / 5
+  g0 : -(1 / 20) < g
+  g1 : g < 0
 
 /-- `G` holds on the ray of `X`. -/
 def On1 (G : (Fin 3 → ℝ) → Prop) (X : Fin 3 → ℝ) : Prop := ∀ l : ℝ, 0 < l → G (l • X)

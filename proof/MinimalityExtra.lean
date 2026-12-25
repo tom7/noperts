@@ -2103,16 +2103,16 @@ def MinkowskiSumIsRupert : Prop :=
 
 end MinkowskiSum
 
-section TriakisTetrahedra
-
 /-- **A region of solids around Septopert Classic that are not locally Rupert.** The solid with the parameters `x`, `z`, `c` has the apex `0`, the vertices
 `p₀ = (-1,c,c)`, `p₁ = (c,-1,c)`, `p₂ = (c,c,-1)` next to it, and the vertices `z pᵢ + x pⱼ + x pₖ` opposite to them. It has the symmetry of a triangular pyramid, and `g`
-is the cosine of the angle of two edges at the apex. Four inequalities, linear in `x`, `z`, `g`, say that the parameters lie inside a small tetrahedron. No such solid has passages
+is the cosine of the angle of two edges at the apex. Four inequalities, linear in `x`, `z`, `g`, say that the parameters lie inside a small tetrahedron, and there are
+two of them, which overlap. Two faces of the second one belong to special solids: For `g = 0` the angles at the apex are right angles, and for `x - z = 1 / 2` the triangle
+of the three vertices opposite to `p₀, p₁, p₂` is half as large as the triangle `p₀ p₁ p₂`. The faces themselves are not included. No such solid has passages
 arbitrarily close to the trivial position. Septopert Classic is one of them, up to a scaling by `426431` and a translation. It is not claimed that all of these solids are Noperts:
 Nothing is said about passages far from the trivial position.
 
-Why: All views except the normals of the three mirrors are rigid to first order, because there are forces in balance at the corners of the shadow. The same matrices of
-integers give the forces for all solids of the region. At the normals of the mirrors a second argument applies. -/
+Why: All views except the normals of the three mirrors are rigid to first order, because there are forces in balance at the corners of the shadow. They come from matrices
+of integers, which are the same for all solids in a tetrahedron, or linear in the parameters. At the normals of the mirrors a second argument applies. -/
 def SolidsAroundSeptopertClassicAreNotLocallyRupert : Prop :=
   let solid (x z c : ℝ) : Fin 7 → EuclideanSpace ℝ (Fin 3) :=
     ![0, !₂[-1, c, c], !₂[c, -1, c], !₂[c, c, -1],
@@ -2120,13 +2120,17 @@ def SolidsAroundSeptopertClassicAreNotLocallyRupert : Prop :=
       !₂[c * x + c * z - x, c * x + c * z - x, 2 * c * x - z]]
   let Inside (x z c : ℝ) : Prop :=
     let g := (c ^ 2 - 2 * c) / (1 + 2 * c ^ 2)
-    84000 * x + 45000 * z + 59000 * g < 79003 ∧ 285181 < 243000 * x + 351000 * z + 506000 * g ∧
-      127841 < 270000 * x - 297000 * z - 23000 * g ∧ g < -1 / 1000
+    (84000 * x + 45000 * z + 59000 * g < 79003 ∧ 285181 < 243000 * x + 351000 * z + 506000 * g ∧
+      127841 < 270000 * x - 297000 * z - 23000 * g ∧ g < -1 / 1000) ∨
+    (206590000 * x + 107540000 * z + 142080000 * g < 193858679 ∧ 24927489 < 20871250 * x + 31483750 * z + 44955000 * g ∧
+      1 / 2 < x - z ∧ g < 0)
   (∀ x z c : ℝ, Inside x z c → ¬ IsLocallyRupert (Finset.univ.image (solid x z c))) ∧
     ∃ x z c : ℝ, Inside x z c ∧ ∀ i,
       (![!₂[-514207, -514207, -514207], !₂[-940638, 327651, 327651], !₂[327651, -940638, 327651], !₂[327651, 327651, -940638],
         !₂[703968, 47788, 47788], !₂[47788, 703968, 47788], !₂[47788, 47788, 703968]] : Fin 7 → EuclideanSpace ℝ (Fin 3)) i =
       !₂[-514207, -514207, -514207] + (426431 : ℝ) • solid x z c i
+
+section TriakisTetrahedra
 
 /-- **Which triakis tetrahedra are locally Rupert.** The points `p = (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)` span a regular tetrahedron, and
 `-a p` are the tops of pyramids on its faces. For `1/3 < a < 1` this is a triakis tetrahedron, and `a = 1` would be the cube.
@@ -5093,17 +5097,6 @@ section IsolatedNoperts
 
 /-! ## Isolated noperts -/
 
-/-- A family of subsets of `ℝ^m`, for all `m`, that contains the sets `{x | 0 < q x}` for polynomials `q`, is closed
-under complements, intersections and the projections that drop the first coordinate, and whose countable members in
-`ℝ^1` are finite. The semialgebraic sets have these properties (the projections: Tarski and Seidenberg). So do the
-definable sets of any o-minimal expansion of the real field. -/
-structure TameFamily (S : ∀ m : ℕ, Set (Fin m → ℝ) → Prop) : Prop where
-  pos : ∀ {m} (q : MvPolynomial (Fin m) ℝ), S m {x | 0 < MvPolynomial.eval x q}
-  compl : ∀ {m} {s : Set (Fin m → ℝ)}, S m s → S m sᶜ
-  inter : ∀ {m} {s t : Set (Fin m → ℝ)}, S m s → S m t → S m (s ∩ t)
-  proj : ∀ {m} {s : Set (Fin (m + 1) → ℝ)}, S (m + 1) s → S m {x | ∃ t : ℝ, Fin.cons t x ∈ s}
-  finite_of_countable : ∀ {s : Set (Fin 1 → ℝ)}, S 1 s → s.Countable → s.Finite
-
 /-- The points `p` span a nopert: their hull has an interior and is not Rupert. -/
 def SpansNopert {n : ℕ} (p : Fin n → ℝ³) : Prop :=
   (interior (convexHull ℝ (Set.range p))).Nonempty ∧ ¬ IsRupert (Finset.univ.image p)
@@ -5119,10 +5112,14 @@ def CountablyManyIsolatedNoperts : Prop :=
   ∀ n : ℕ, ∃ C : Set (Fin n → ℝ³), C.Countable ∧ (∀ c ∈ C, IsIsolatedNopert c) ∧
     ∀ p, IsIsolatedNopert p → ∃ c ∈ C, Similar p c
 
-/-- **There are only finitely many isolated noperts with `n` vertices, up to similarity**, given a family of sets with
-the closure properties of the semialgebraic sets. -/
+/-- **There are only finitely many isolated noperts with `n` vertices, up to similarity.** It is not known whether there
+are any.
+
+Why: "`p` is an isolated nopert" can be written with polynomial inequalities and quantifiers over real numbers. By the
+theorem of Tarski and Seidenberg, the values of each ratio of distances of such noperts are a finite union of points and
+intervals. There are only countably many, so they are finitely many, and the ratios determine `p` up to similarity. -/
 def FinitelyManyIsolatedNoperts : Prop :=
-  ∀ S, TameFamily S → ∀ n : ℕ, ∃ C : Set (Fin n → ℝ³), C.Finite ∧ (∀ c ∈ C, IsIsolatedNopert c) ∧
+  ∀ n : ℕ, ∃ C : Set (Fin n → ℝ³), C.Finite ∧ (∀ c ∈ C, IsIsolatedNopert c) ∧
     ∀ p, IsIsolatedNopert p → ∃ c ∈ C, Similar p c
 
 end IsolatedNoperts

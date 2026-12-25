@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.RupertStable
+public import MinimalityExtra.TarskiSeidenberg
 public import Nopert
 public import Pipeline.Similar
 public import Mathlib.Topology.MetricSpace.Similarity
@@ -17,8 +18,8 @@ connectives, and quantifiers over real numbers. So for all `i`, `j` the numbers 
 isolated noperts form a set of real numbers of that kind. By the theorem of Tarski and Seidenberg such a set is a finite
 union of points and intervals. It is countable, so it is finite. These numbers determine `p` up to similarity.
 
-The theorem of Tarski and Seidenberg enters as a hypothesis (`TameFamily`): any family of sets with these closure
-properties is enough.
+Only a few closure properties of the semialgebraic sets are used (`TameFamily`), so the proof works for any family of
+sets that has them.
 -/
 
 @[expose] public section
@@ -27,6 +28,25 @@ open scoped RealInnerProductSpace Topology
 open Finset
 
 namespace MinimalityExtra
+
+/-- A family of subsets of `ℝ^m`, for all `m`, that contains the sets `{x | 0 < q x}` for polynomials `q`, is closed
+under complements, intersections and the projections that drop the first coordinate, and whose countable members in
+`ℝ^1` are finite. The semialgebraic sets have these properties (the projections: Tarski and Seidenberg). So do the
+definable sets of any o-minimal expansion of the real field. -/
+structure TameFamily (S : ∀ m : ℕ, Set (Fin m → ℝ) → Prop) : Prop where
+  pos : ∀ {m} (q : MvPolynomial (Fin m) ℝ), S m {x | 0 < MvPolynomial.eval x q}
+  compl : ∀ {m} {s : Set (Fin m → ℝ)}, S m s → S m sᶜ
+  inter : ∀ {m} {s t : Set (Fin m → ℝ)}, S m s → S m t → S m (s ∩ t)
+  proj : ∀ {m} {s : Set (Fin (m + 1) → ℝ)}, S (m + 1) s → S m {x | ∃ t : ℝ, Fin.cons t x ∈ s}
+  finite_of_countable : ∀ {s : Set (Fin 1 → ℝ)}, S 1 s → s.Countable → s.Finite
+
+/-- The semialgebraic sets form a tame family. -/
+theorem tameFamily_isSemialgebraic : TameFamily fun m => IsSemialgebraic (σ := Fin m) where
+  pos := .pos
+  compl := .compl
+  inter := .inter
+  proj h := by simpa only [Fin.insertNth_zero'] using h.exists_insertNth 0
+  finite_of_countable h hc := h.finite_of_countable_pi hc
 
 namespace SingularNoperts
 
@@ -610,8 +630,8 @@ theorem countablyManyIsolatedNoperts : CountablyManyIsolatedNoperts := fun n => 
   obtain ⟨C, hi, he, h⟩ := exists_representatives n
   exact ⟨C, Set.countable_of_injective_of_countable_image hi (he ▸ countable_shapes n), h⟩
 
-theorem finitelyManyIsolatedNoperts : FinitelyManyIsolatedNoperts := fun S hS n => by
+theorem finitelyManyIsolatedNoperts : FinitelyManyIsolatedNoperts := fun n => by
   obtain ⟨C, hi, he, h⟩ := exists_representatives n
-  exact ⟨C, Set.Finite.of_finite_image (he ▸ finite_shapes hS n) hi, h⟩
+  exact ⟨C, Set.Finite.of_finite_image (he ▸ finite_shapes tameFamily_isSemialgebraic n) hi, h⟩
 
 end MinimalityExtra

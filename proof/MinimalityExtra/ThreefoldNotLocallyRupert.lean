@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.ThreefoldRigidViews
+public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.NearSeptopertClassic
 import Mathlib.Tactic
 
@@ -10,9 +10,9 @@ import Mathlib.Tactic
 `not_isLocallyRupert_of_views`: a solid `cap x z p` that is rigid to first order at all views except the normals of its mirrors is not locally Rupert. Passages
 that tend to the trivial position have a limit view. It is not rigid, so it is the normal of a mirror, and there `mirror_cap` applies.
 
-`not_isLocallyRupert_of_systems` is the case where the views are rigid because of forces (`Systems`), for parameters in the interior of the tetrahedron `InT0`.
-`InT0` is given by four linear inequalities (`inT0_of`), and Septopert Classic satisfies them (`inT0_classic`).
-`solidC x z c` are the same solids with rational coordinates (`not_isLocallyRupert_solidC`).
+`not_isLocallyRupert_of_systems` is the case where the views are rigid because of forces (`Systems`). `solidC x z c` are the same solids with rational coordinates.
+They are not locally Rupert for parameters in the interior of one of the tetrahedra `InT0` and `InT1` (`not_isLocallyRupert_solidC`). `InT0` is given by four linear
+inequalities (`inT0_iff`), and so is `InT1` (`inT1_iff`). Septopert Classic satisfies those of `InT0` (`inT0_classic`).
 -/
 
 @[expose] public section
@@ -74,14 +74,6 @@ theorem not_isLocallyRupert_of_views (hz : 0 < z) (hzx : z < x) (hx1 : x < 1) (h
 
 /-! ### The tetrahedron of parameters -/
 
-theorem InT0.rough (h : InT0 x z g) : Rough x z g := by
-  obtain ⟨a, b, c, d, ha, hb, hc, hd, h1, hx, hz, hg⟩ := h
-  constructor <;> linarith
-
-theorem InT0.half (h : InT0 x z g) : 1 / 2 < x - z := by
-  obtain ⟨a, b, c, d, ha, hb, hc, hd, h1, hx, hz, hg⟩ := h
-  linarith
-
 theorem InT0.tight (h : InT0 x z g) : 14 * z < 9 * (2 * x - 1) := by
   obtain ⟨a, b, c, d, ha, hb, hc, hd, h1, hx, hz, hg⟩ := h
   linarith
@@ -96,15 +88,14 @@ theorem inT0_iff : InT0 x z g ↔ 84000 * x + 45000 * z + 59000 * g < 79003 ∧ 
     refine ⟨(79003 - 84000 * x - 45000 * z - 59000 * g) / 1374, (243000 * x + 351000 * z + 506000 * g - 285181) / 6183,
       (270000 * x - 297000 * z - 23000 * g - 127841) / 12366, (-1000 * g - 1) / 27, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
 
-/-- **No solid with parameters in the interior of the tetrahedron is locally Rupert**, if its views are loaded. -/
-theorem not_isLocallyRupert_of_systems (h : InT0 x z g) (S : SystemsAt (Loaded x z g) x z) (hp : Sym g p) {s : ℝ} (hs : 0 < s) (a : ℝ³) :
+/-- **From forces to the solid.** If the 55 cones are loaded, the solid is not locally Rupert. -/
+theorem not_isLocallyRupert_of_systems (R : Rough x z g) (h : 1 / 2 < x - z) (hW : 14 * z < 9 * (2 * x - 1)) (S : SystemsAt (Loaded x z g) x z) (hp : Sym g p) {s : ℝ} (hs : 0 < s) (a : ℝ³) :
     ¬ IsLocallyRupert (Finset.univ.image fun i => a + s • cap x z p i) := by
-  have R := h.rough
-  obtain ⟨x0, x1, z0, z1, g0, g1⟩ := R
+  obtain ⟨x0, x1, z0, z1, g0, g1⟩ := id R
   have h1 : 0 < (g + 1 / 20) * z := mul_pos (by linarith) (by linarith)
   have h2 : 0 < (g + 1 / 20) * (2 * x - 1) := mul_pos (by linarith) (by linarith)
-  exact not_isLocallyRupert_of_views (by linarith) (by linarith [h.half]) (by linarith) (by linarith) (abs_lt.2 ⟨by linarith, by linarith⟩)
-    (Or.inr ⟨g1, by linarith, by linarith, by linarith⟩) hp (fun _ hu hM => rigidAt_of_systems hp h.rough h.half h.tight S hu hM) hs a
+  exact not_isLocallyRupert_of_views (by linarith) (by linarith) (by linarith) (by linarith) (abs_lt.2 ⟨by linarith, by linarith⟩)
+    (Or.inr ⟨g1, by linarith, by linarith, by linarith⟩) hp (fun _ hu hM => rigidAt_of_systems hp R h hW S hu hM) hs a
 
 /-! ### Rational coordinates -/
 
@@ -134,10 +125,14 @@ theorem solidC_eq (x z c : ℝ) : solidC x z c = fun i => 0 + √(1 + 2 * c ^ 2)
   rw [this]
   fin_cases i <;> ext k <;> fin_cases k <;> simp [solidC, vt] <;> ring
 
-theorem not_isLocallyRupert_solidC {c : ℝ} (h : InT0 x z ((c ^ 2 - 2 * c) / (1 + 2 * c ^ 2)))
-    (S : SystemsAt (Loaded x z ((c ^ 2 - 2 * c) / (1 + 2 * c ^ 2))) x z) : ¬ IsLocallyRupert (Finset.univ.image (solidC x z c)) := by
+/-- **No solid with parameters in the interior of one of the two tetrahedra is locally Rupert.** -/
+theorem not_isLocallyRupert_solidC {c : ℝ} (h : InT0 x z ((c ^ 2 - 2 * c) / (1 + 2 * c ^ 2)) ∨ InT1 x z ((c ^ 2 - 2 * c) / (1 + 2 * c ^ 2))) :
+    ¬ IsLocallyRupert (Finset.univ.image (solidC x z c)) := by
+  have hs : 0 < √(1 + 2 * c ^ 2) := Real.sqrt_pos.2 (by positivity)
   rw [solidC_eq]
-  exact not_isLocallyRupert_of_systems h S (sym_edgesC c) (Real.sqrt_pos.2 (by positivity)) 0
+  rcases h with h | h
+  · exact not_isLocallyRupert_of_systems h.good.2.1 h.good.2.2 h.tight (systems h) (sym_edgesC c) hs 0
+  · exact not_isLocallyRupert_of_systems h.good.2.1 h.good.2.2 h.tight (systems1 h) (sym_edgesC c) hs 0
 
 /-- Septopert Classic is one of these solids, scaled and shifted, with the vertices in another order. -/
 theorem classic_eq_solidC (i : Fin 7) : classic (![6, 0, 1, 2, 3, 4, 5] i) =

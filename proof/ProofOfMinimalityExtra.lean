@@ -127,9 +127,11 @@ public import MinimalityExtra.ChippedFits
 public import MinimalityExtra.FamilyNeighborhood
 public import MinimalityExtra.ParallelFaces
 public import MinimalityExtra.SingularNoperts
+public import MinimalityExtra.TarskiSeidenberg
 public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.Small8Robust
 public import MinimalityExtra.ThreefoldForces
+public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldNotLocallyRupert
 public import MinimalityExtra.SidePlane
 public import MinimalityExtra.CommonDepth
@@ -1031,9 +1033,9 @@ theorem threefoldMirrorNormalIsRigid : ThreefoldMirrorNormalIsRigid := by
       ⟨hp 0, hp 1, hp 2, hg 0 1 (by decide), hg 0 2 (by decide), hg 1 2 (by decide)⟩ Ri hRi Ro hRo hU hd o hf⟩
 
 theorem solidsAroundSeptopertClassicAreNotLocallyRupert : SolidsAroundSeptopertClassicAreNotLocallyRupert := by
-  refine ⟨fun x z c h => ?_, 253036491799 / 318920147073, 88035437539 / 318920147073, 841858 / 426431, ThreefoldRigid.inT0_iff.1 ThreefoldRigid.inT0_classic, fun i => ?_⟩
-  · have h' := ThreefoldRigid.inT0_iff.2 h
-    exact ThreefoldRigid.not_isLocallyRupert_solidC h' (ThreefoldRigid.systems h')
+  refine ⟨fun x z c h => ?_, 253036491799 / 318920147073, 88035437539 / 318920147073, 841858 / 426431,
+    Or.inl (ThreefoldRigid.inT0_iff.1 ThreefoldRigid.inT0_classic), fun i => ?_⟩
+  · exact ThreefoldRigid.not_isLocallyRupert_solidC (h.imp ThreefoldRigid.inT0_iff.2 ThreefoldRigid.inT1_iff.2)
   · refine Eq.trans ?_ (ThreefoldRigid.classic_eq_solidC i)
     fin_cases i <;> rfl
 
@@ -1586,3 +1588,8 @@ info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: 
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.countablyManyIsolatedNoperts
 /-- info: 'MinimalityExtra.finitelyManyIsolatedNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.finitelyManyIsolatedNoperts
+
+/-- info: 'IsSemialgebraic.image_removeNth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms IsSemialgebraic.image_removeNth
+/-- info: 'IsSemialgebraic.finite_union_intervals' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms IsSemialgebraic.finite_union_intervals

@@ -178,15 +178,6 @@ theorem work_zero {ι : Type*} {v F : ι → ℝ³} {I : Finset ι} {ω τ : ℝ
 /-- The forces at the view `p 0`: at `p 1`, `p 2`, at the vertex opposite to `p 0`, and at one of the two vertices `p 0`, `0` with the same shadow. -/
 def edgeForce (s r : ℝ) : Fin 7 → Fin 3 → ℝ := ![![0, r, r], ![0, 4, -4 - r - s], ![0, -4 - r - s, 4], ![0, s, s], 0, 0, ![0, r, r]]
 
-/-- The sizes of the parameters that are used at the view `p 0`. -/
-structure Rough (x z g : ℝ) : Prop where
-  x0 : 7 / 10 < x
-  x1 : x < 9 / 10
-  z0 : 1 / 5 < z
-  z1 : z < 2 / 5
-  g0 : -(1 / 20) < g
-  g1 : g < 0
-
 variable {x z : ℝ}
 
 theorem Rough.r_bd (R : Rough x z g) : -(2 / 5) < -(z + 2 * x * g - g) ∧ -(z + 2 * x * g - g) < -(1 / 10) := by
