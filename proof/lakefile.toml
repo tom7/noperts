@@ -6,7 +6,7 @@ defaultTargets = ["Noperts", "SeptopertClassic", "SeptopertM18", "ChippedM18", "
   "constructSeptopertClassic", "checkSeptopertClassicCap", "TriakisTetrahedron", "checkTriakisTetrahedronFar", "checkTriakisTetrahedronCapFit", "checkSeptopertM12Far", "checkSeptopertM12ArcFit", "checkSeptopertM12CapFit", "checkSeptopertClassicCapFit", "checkSeptopertClassicFar", "constructSeptopertM18", "checkSeptopertM18Cap", "checkSeptopertM18Arc", "checkSeptopertM18ArcFit", "checkSeptopertM18CapFit", "checkSeptopertM18Far", "checkSeptopertFar", "checkSeptopertArcFit", "checkSeptopertCapFit", "checkNineFacesFar", "checkSmall14Far", "checkSmall8Far", "checkEightFaceNopertFar", "checkSmall9Far", "checkSeptopertFamilyCubes", "checkSeptopertFamilyWithin", "constructChippedM18", "checkChippedM18Far", "checkChippedM18ArcFit", "checkChippedM18CapFit", "checkChippedM18Cap", "checkChippedM18Arc", "checkSeptopertM12Arc", "checkSeptopertM12Axis", "checkSeptopertM12PCap", "constructSeptopertM12", "checkSeptopertArc", "checkSeptopertAxis", "checkSeptopertPCap", "constructSeptopert", "constructDeltoidalHexecontahedron",
   "constructPentagonalHexecontahedron", "constructSnubDodecahedron", "constructSnubCube",
   "checkSnubCubeCap", "checkSnubCubeCurveCap", "constructNopert231",
-  "SeptopertFamily", "checkSeptopertFamily", "SeptopertShell", "SeptopertShellNative",
+  "SeptopertFamily", "checkSeptopertFamily", "SeptopertShell",
   "Tests"]
 
 [leanOptions]
@@ -86,10 +86,6 @@ globs = ["Septopert", "Septopert.+"]
 [[lean_lib]]
 name = "SeptopertShell"
 globs = ["SeptopertShell", "SeptopertShell.+"]
-
-[[lean_lib]]
-name = "SeptopertShellNative"
-globs = ["SeptopertShellNative"]
 
 [[lean_lib]]
 name = "ProofOfMainTheorem"
@@ -336,11 +332,6 @@ buildType = "release"
 [[lean_exe]]
 name = "checkSeptopertShellSlab"
 root = "checkSeptopertShellSlab"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertShell"
-root = "checkSeptopertShell"
 buildType = "release"
 
 [[lean_lib]]

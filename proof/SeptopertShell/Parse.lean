@@ -1,17 +1,15 @@
 module
 
-public import SeptopertShell.ClosurePar
+public import SeptopertShell.Slab
 
 /-!
-# Parsing the shell certificate
+# Parsing a slab certificate
 
-The certificate data is untrusted text (written by an external certificate generator); these computable
-parsers turn it into `ClosureData` (`parseShell`) or one `SlabData` (`parseSlab`). Nothing here needs to be correct for
-soundness: the theorems only use `ClosureData.check` on whatever the parser produced. Format: `slabdata K` blocks (one
-slab each: `box`, the polynomials `s y z v0 v1 v2 c0 c1 c2 t0 t1`, `N0`, `m0`, `tri`, `view`, 22 `cond` lines
-`m dc [C] TREE`, trees in preorder with `L`, `B m` (Bernstein leaf), `S dim point`, `s dim` (midpoint), `g`
-(geometric split in e)), then `shell` and `B0`, `dm`, the `g` polynomials, per face `face ...`, three `chart` lines, `slab K a0 a1` lines and a cover
-`tree` (`B j`, `H k`, `S dim point`, `s dim`), then six `b0tree` lines.
+The certificate data is untrusted text (written by an external certificate generator); `parseSlab` turns it into
+`SlabData`. Nothing here needs to be correct for soundness: the theorems only use `SlabData.check` on whatever the
+parser produced. Format, one item per line: `box`, the polynomials `s y z v0 v1 v2 c0 c1 c2 t0 t1`, `N0`, `m0`, `tri`, `view`,
+22 `cond` lines `m dc [C] TREE`, trees in preorder with `L`, `B m` (Bernstein leaf), `S dim point`, `s dim` (midpoint), `g`
+(geometric split in e).
 -/
 
 @[expose] public section
@@ -20,7 +18,6 @@ namespace SeptopertShell
 
 instance : Inhabited SplitTree := ⟨.leaf⟩
 instance : Inhabited Cert := ⟨{ m := 0, dc := 0, tree := .leaf }⟩
-instance : Inhabited CoverTree := ⟨.pos 0⟩
 
 def parseRat (s : String) : Except String ℚ :=
   match s.splitOn "/" with
@@ -110,95 +107,6 @@ def parseSlab (path : String) (lines : List String) : Except String SlabData := 
     tri := fun k => triF[k.val]!
     vj := vj, vs := vs
     vcert := ca[0]!, tcert := fun k e => ca[1 + 3 * k.val + e.val]! }
-
-/-- A cover tree in preorder: `B j`, `H k`, `S dim point` or `s dim` (midpoint of the current rectangle `lo`, `hi`). -/
-partial def parseCover (lo hi : Array ℚ) (fs : List String) : Except String (CoverTree × List String) := do
-  let sub (dim : ℕ) (mid : ℚ) (rest : List String) : Except String (CoverTree × List String) := do
-    if h : dim < 2 then
-      let (l, r1) ← parseCover lo (hi.set! dim mid) rest
-      let (r, r2) ← parseCover (lo.set! dim mid) hi r1
-      pure (.split ⟨dim, h⟩ mid l r, r2)
-    else throw (s!"bad cover split dimension {dim}")
-  match fs with
-  | "B" :: j :: rest => pure (.slab (← parseNat j), rest)
-  | "H" :: k :: rest => pure (.pos (← parseNat k), rest)
-  | "S" :: d :: m :: rest => do let dim ← parseNat d; sub dim (← parseRat m) rest
-  | "s" :: d :: rest => do let dim ← parseNat d; sub dim ((lo[dim]! + hi[dim]!) / 2) rest
-  | _ => throw ("bad cover tree")
-
-def parseCoverLine (lo hi : Array ℚ) (fs : List String) : Except String CoverTree := do
-  let (t, rest) ← parseCover lo hi fs
-  unless rest.isEmpty do throw ("trailing cover tree tokens")
-  pure t
-
-/-- The slab blocks (`slabdata K` ... ) of the merged certificate text and the shell part (after `shell`). -/
-def splitBlocks (text : String) : Array (List String) × List String := Id.run do
-  let mut blocks : Array (List String) := #[]; let mut cur : Array String := #[]; let mut inSlab := false
-  let mut shell : Array String := #[]; let mut inShell := false
-  for line in text.splitOn "\n" do
-    let fs := (line.splitOn " ").filter (· ≠ "")
-    match fs with
-    | "slabdata" :: _ => if inSlab then blocks := blocks.push cur.toList
-                         cur := #[]; inSlab := true; inShell := false
-    | ["shell"] => if inSlab then blocks := blocks.push cur.toList
-                   inSlab := false; inShell := true
-    | _ => if inSlab then cur := cur.push line else if inShell then shell := shell.push line
-  if inSlab then blocks := blocks.push cur.toList
-  return (blocks, shell.toList)
-
-/-- The closure data from the merged certificate text (`slabdata K` blocks, then `shell` and the shell lines; a face
-refers to its slabs by `slab K a0 a1`). -/
-def parseShell (text : String) : Except String ClosureData := do
-  let (blocks, lines) := splitBlocks text
-  let slabArr ← (List.range blocks.size).toArray.mapM fun k => parseSlab s!"slab {k}" blocks[k]!
-  let mut b0 : List ℚ := []; let mut dm : ℚ := 0; let mut gs : Array SeptopertShell.Poly := #[]
-  let mut faces : Array FaceData := #[]; let mut b0t : Array CoverTree := #[]
-  let mut cur : Option FaceData := none; let mut charts : Array SeptopertShell.Poly := #[]
-  let mut slabs : Array (SlabData × ℚ × ℚ) := #[]
-  for line in lines do
-    let fs := (line.splitOn " ").filter (· ≠ "")
-    match fs with
-    | "B0" :: rest => b0 ← rest.mapM parseRat
-    | "dm" :: q :: _ => dm ← parseRat q
-    | "g" :: rest => gs := gs.push (← parsePoly rest)
-    | "face" :: rest =>
-      let r ← rest.mapM parseRat
-      if r.length ≠ 9 then throw ("bad face line")
-      let i0 ← fin3 (r[1]!).num.toNat
-      let i1 ← fin3 (r[2]!).num.toNat
-      let ra := r.toArray
-      let gi := (ra.getD 0 0).num.toNat
-      let f : FaceData := { gi := gi, chart := (fun _ => []), i0 := i0, i1 := i1, o0 := (ra.getD 3 0), o1 := (ra.getD 4 0), lo0 := (ra.getD 5 0), hi0 := (ra.getD 6 0), lo1 := (ra.getD 7 0), hi1 := (ra.getD 8 0), slabs := [], tree := CoverTree.pos 0 }
-      cur := some f
-      charts := #[]; slabs := #[]
-    | "chart" :: rest => charts := charts.push (← parsePoly rest)
-    | "slab" :: k :: a0 :: a1 :: _ =>
-      let kk ← parseNat k
-      if h : kk < slabArr.size then slabs := slabs.push (slabArr[kk], ← parseRat a0, ← parseRat a1)
-      else throw s!"no slab {kk}"
-    | "tree" :: rest =>
-      match cur with
-      | some f =>
-        if charts.size ≠ 3 then throw ("face needs 3 chart polynomials")
-        let ch := charts
-        let t ← parseCoverLine #[f.lo0, f.lo1] #[f.hi0, f.hi1] rest
-        let sl := slabs.toList
-        let chf : PV := fun k => ch[k.val]!
-        faces := faces.push { f with chart := chf, slabs := sl, tree := t }
-        cur := none
-      | none => throw ("tree outside a face")
-    | "b0tree" :: rest =>
-      let k := b0t.size / 2; let u := (k + 1) % 3; let w := (k + 2) % 3; let b := b0.toArray
-      b0t := b0t.push (← parseCoverLine #[b[2 * u]!, b[2 * w]!] #[b[2 * u + 1]!, b[2 * w + 1]!] rest)
-    | [] => pure ()
-    | _ => throw (s!"bad line: {line}")
-  if b0.length ≠ 6 || b0t.size ≠ 6 then throw ("bad B0 data")
-  let b0a := b0.toArray; let b0ta := b0t
-  let lo : Fin 3 → ℚ := fun k => b0a[2 * k.val]!
-  let hi : Fin 3 → ℚ := fun k => b0a[2 * k.val + 1]!
-  let bt : Fin 3 → Fin 2 → CoverTree := fun k s => b0ta[2 * k.val + s.val]!
-  pure { B0lo := lo, B0hi := hi, dm := dm, gs := gs.toList, faces := faces.toList, b0trees := bt }
-
 
 end SeptopertShell
 
