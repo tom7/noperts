@@ -150,6 +150,7 @@ public import MinimalityExtra.MirrorPlaneView
 public import MinimalityExtra.ClosingMoves
 public import MinimalityExtra.ClosingRotations
 public import MinimalityExtra.HeldVertices
+public import MinimalityExtra.LevelWideAngle
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.ChordRoom
@@ -2046,3 +2047,10 @@ theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWa
 
 /-- info: 'MinimalityExtra.sevenVertexTypeHasHeldNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenVertexTypeHasHeldNopert
+
+-- A level side of the shadow with a wide angle.
+/-- info: 'MinimalityExtra.levelSideWithWideAngleIsFree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelSideWithWideAngleIsFree
+
+/-- info: 'MinimalityExtra.levelSideBetweenParallelSidesIsFree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelSideBetweenParallelSidesIsFree

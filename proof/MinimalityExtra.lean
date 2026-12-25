@@ -5732,6 +5732,50 @@ def PentagonWithLevelSideAndAcuteAnglesIsLocallyRupert : Prop :=
     ((∀ i, 0 ≤ ⟪u, x (r i) - x (r 0)⟫) ∨ ∀ i, ⟪u, x (r i) - x (r 0)⟫ ≤ 0) →
     ⟪x (r 1) - x (r 0), x (r 2) - x (r 1)⟫ < 0 → 0 < ⟪x (r 1) - x (r 0), x (r 4) - x (r 0)⟫ → IsLocallyRupert (Finset.univ.image x)
 
+/-- **A level side with a wide angle.** The shadow of a solid along `u` is a polygon with the corners `r 0, …, r (k + 2)`, and all other vertices are strictly inside. The
+side `r 0`, `r 1` is level, and all other corners are lower than this side, or all are higher. (Up is the direction `u`.) Suppose:
+* The two sides next to the level side come closer to each other away from it: On the screen, the ray from `r 0` through its other neighbor `r (-1)` meets the
+  line through `r 1` and `r 2`. In other words, the angles of the shadow at `r 0` and `r 1` add up to less than 180 degrees.
+* One of these two angles is more than 90 degrees. (The side is perpendicular to `u`, so this can be seen from the angle in space.)
+
+Then the view `u` is free, and so the solid is locally Rupert. If both angles are acute, compare `ShadowWithLevelChordIsLocallyRupert`: There the feet of the corners must be in order.
+An example is given by the points `(0, 0, 0)`, `(4, 0, 0)`, `(5, 3, -2)`, `(4, 5, -1)`, `(2, 5, -3)`, `(3, 2, -6)`, with `u = (0, 0, 1)` and the first five as the outline.
+
+Why: Because of the first condition, one direction `b` on the screen points to the inner side of every side except the level one. Turn the solid about the axis on the screen that is
+perpendicular to `b`, at the height of the level side. Then each corner moves in the direction `b`, with a speed proportional to its depth below the level side. So all lower corners move into the
+shadow, and `r 0` and `r 1` stand still. Forces at `r 0` and `r 1` alone are in balance only if they act along the line `r 0 r 1`. At a wide angle no such force is possible, since the
+forces there push to the inner sides of the two sides. So `MotionWithoutCounterforcesIsFree` applies. -/
+def LevelSideWithWideAngleIsFree : Prop :=
+  ∀ (n k : ℕ) (x : Fin n → ℝ³) (u : ℝ³) (r : Fin (k + 3) → Fin n), Function.Injective r → HasOutline x u r →
+    ⟪u, x (r 1) - x (r 0)⟫ = 0 →
+    ((∀ i, i ≠ 0 → i ≠ 1 → ⟪u, x (r i) - x (r 0)⟫ < 0) ∨ ∀ i, i ≠ 0 → i ≠ 1 → 0 < ⟪u, x (r i) - x (r 0)⟫) →
+    (∃ s t c : ℝ, 0 < s ∧ x (r 0) + s • (x (r (-1)) - x (r 0)) = x (r 1) + t • (x (r 2) - x (r 1)) + c • u) →
+    (⟪x (r 1) - x (r 0), x (r (-1)) - x (r 0)⟫ < 0 ∨ ⟪x (r 0) - x (r 1), x (r 2) - x (r 1)⟫ < 0) →
+    FreeAt (Finset.univ.image x) u ∧ IsLocallyRupert (Finset.univ.image x)
+
+/-- **A level side between two parallel sides.** The shadow of a solid along `u` is a polygon with the corners `r 0, …, r (k + 2)`, and all other vertices are strictly inside. The
+side `r 0`, `r 1` is level, and all other corners are lower than this side, or all are higher. On the screen, the sides `r 0 r (-1)` and `r 1 r 2` are parallel, and the
+angle at `r 0` is acute. This is the limit case of `LevelSideWithWideAngleIsFree`, and here one more inequality is needed. Let `z i` be the position of `r i` in the direction from `r 0` to
+`r (-1)`, and `d i` the depth, both measured from `r 0`. Suppose that `z 2 / d 2 > z (-1) / d (-1)`, or that this holds with all positions measured from `r 1`. Then the view `u` is free,
+and so the solid is locally Rupert.
+
+The meaning of the inequality: Take a point of the side `r 0 r (-1)` and a point of the side `r 1 r 2` with the same depth. Then the second one is always farther in the direction
+of the two sides. An example is given by the points `(0, 0, 0)`, `(4, 0, 0)`, `(5, 3, -2)`, `(4, 6, -1)`, `(2, 6, -4)`, `(3, 2, -6)`, with `u = (0, 0, 1)` and the first five as the outline.
+
+Why: Turn the solid such that each corner moves parallel to the two sides, from `r (-1)` to `r 0`, with a speed proportional to its depth. Then only the ends of the three sides at `r 0` and `r 1`
+stay on their lines, and all others move to the inner side. Forces at these ends in balance consist of two opposite forces, perpendicular to the parallel sides. They act along a
+common line, so the points where they act have the same depth and the same position in the direction of the sides. The inequality excludes this, and `MotionWithoutCounterforcesIsFree` applies. -/
+def LevelSideBetweenParallelSidesIsFree : Prop :=
+  ∀ (n k : ℕ) (x : Fin n → ℝ³) (u : ℝ³) (r : Fin (k + 3) → Fin n), Function.Injective r → HasOutline x u r →
+    ⟪u, x (r 1) - x (r 0)⟫ = 0 →
+    ((∀ i, i ≠ 0 → i ≠ 1 → ⟪u, x (r i) - x (r 0)⟫ < 0) ∨ ∀ i, i ≠ 0 → i ≠ 1 → 0 < ⟪u, x (r i) - x (r 0)⟫) →
+    det3 (x (r 2) - x (r 1)) (x (r (-1)) - x (r 0)) u = 0 →
+    0 < ⟪x (r 1) - x (r 0), x (r (-1)) - x (r 0)⟫ →
+    let z := fun i => ⟪x (r (-1)) - x (r 0), x (r i) - x (r 0)⟫
+    let d := fun i => |⟪u, x (r i) - x (r 0)⟫|
+    (z (-1) / d (-1) < z 2 / d 2 ∨ (z (-1) - z 1) / d (-1) < (z 2 - z 1) / d 2) →
+    FreeAt (Finset.univ.image x) u ∧ IsLocallyRupert (Finset.univ.image x)
+
 /-- **A wide angle in a pentagon, for a tetrahedron with three caps.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, and it is
 not locally Rupert. Let `ab` be a side of the base `123`. Look perpendicular to the plane through `a`, `b` and the hub `0`. Suppose that the outline is
 the pentagon `a b p 0 q` around the third corner of the base, where `p` and `q` are the caps on the other two faces at the hub. Then one of the angles `baq` and `abp` is not acute.
