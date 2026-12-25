@@ -25,7 +25,7 @@ struct Simplex{int m,nc,W;std::vector<double>a;std::vector<int>bas;double*row(in
  int run(int k,int lim,int maxit){int rh=nc+m;for(int it=0;it<maxit;it++){double*O=row(m+k);int c=-1;double b=-1e-10;for(int j=0;j<lim;j++)if(O[j]<b){b=O[j];c=j;}if(c<0)return it;int r=-1;double q=1e300,pv=0;for(int i=0;i<m;i++){double x=row(i)[c];if(x>1e-9){double t=row(i)[rh]/x;if(t<q-1e-13||(t<q+1e-13&&x>pv)){q=t;r=i;pv=x;}}}if(r<0)return -1;pivot(r,c);}return -2;}
 };
 // returns t (or -1e9 on failure); c filled
-static double solveLeaf(const Leaf&L,V3*c,const bool*allow=nullptr){
+static double solveLeaf(const Leaf&L,V3*c,double*pen=nullptr){
  int nv=L.views.size(),nr=L.rows.size(),npn=L.pens.size(),np=L.np;int rows=1+3*NV+NV*nv+np;
  // columns: mu[s][v][j] (or for contact views: mu>=0 for h_s - c.Z_j>=0 for all j and one free-sign: h_s <= c.Z_s), eq, nu, pi, slack(pen), y+-, z+-
  static thread_local Simplex S;int nmu=NV*nv*NV,nct=0;for(auto&v:L.views)if(v.contact)nct+=NV;int neq=L.eq.size()*NV*NV;int nc=nmu+nct+neq+nr+npn+np+6+2;S.init(rows,nc);int rh=nc+rows;
@@ -49,4 +49,5 @@ static double solveLeaf(const Leaf&L,V3*c,const bool*allow=nullptr){
  k=S.run(0,nc,1500);if(k==-1)return -1e9;double t=-S.row(rows)[rh];
  // multipliers: reduced cost of artificial r = -y_r  => primal variable
  for(int s=0;s<NV;s++)for(int i=0;i<3;i++)c[s][i]=S.row(rows)[nc+rc(s,i)];
+ if(pen)for(int p=0;p<np;p++)pen[p]=S.row(rows)[nc+rp(p)];
  return t;}
