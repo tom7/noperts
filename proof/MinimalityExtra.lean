@@ -2144,6 +2144,26 @@ def RightAngledSolidsAroundSeptopertM18AreNotLocallyRupert : Prop :=
       Fin 7 → EuclideanSpace ℝ (Fin 3)))) ∧
     Inside (64 / 81) (22 / 81)
 
+/-- **Solids with three faces parallel to the axis that are not locally Rupert.** The solids are those of `SolidsAroundSeptopertClassicAreNotLocallyRupert`: the apex `0`,
+the vertices `p₀ = (-1,c,c)`, `p₁ = (c,-1,c)`, `p₂ = (c,c,-1)` next to it, and the vertices `z pᵢ + x pⱼ + x pₖ` opposite to them; `g` is the cosine of the angle of two edges
+at the apex. Here `x - z = 1 / 2`: the triangle of the three vertices opposite to `p₀, p₁, p₂` is half as large as the triangle `p₀ p₁ p₂`, and three faces are parallel
+to the axis of symmetry. Two linear inequalities and `g ≤ 0` bound a small triangle of such solids; the side with right angles at the apex (`g = 0`) is included.
+The parameters `x = 11 / 14`, `z = 2 / 7`, `c = 0` belong to it; they give the Septopert. Nothing is said about passages far from the trivial position.
+
+Why: Seen along the axis, the three vertices are the middles of the sides of the shadow, and they are not corners. There is no first-order condition at a corner for them.
+But if one of them is hidden behind its side, then the outer pose is tilted, and the width of the triangle forces the inner pose to be tilted at least as much. This gives a
+condition for each of them, and with these conditions the views in question are rigid to first order. -/
+def SolidsWithFacesParallelToTheAxisAreNotLocallyRupert : Prop :=
+  let solid (x z c : ℝ) : Fin 7 → EuclideanSpace ℝ (Fin 3) :=
+    ![0, !₂[-1, c, c], !₂[c, -1, c], !₂[c, c, -1],
+      !₂[2 * c * x - z, c * x + c * z - x, c * x + c * z - x], !₂[c * x + c * z - x, 2 * c * x - z, c * x + c * z - x],
+      !₂[c * x + c * z - x, c * x + c * z - x, 2 * c * x - z]]
+  let Inside (x z c : ℝ) : Prop :=
+    let g := (c ^ 2 - 2 * c) / (1 + 2 * c ^ 2)
+    x - z = 1 / 2 ∧ 206590000 * x + 107540000 * z + 142080000 * g < 193858679 ∧
+      24927489 < 20871250 * x + 31483750 * z + 44955000 * g ∧ g ≤ 0
+  (∀ x z c : ℝ, Inside x z c → ¬ IsLocallyRupert (Finset.univ.image (solid x z c))) ∧ Inside (11 / 14) (2 / 7) 0
+
 section TriakisTetrahedra
 
 /-- **Which triakis tetrahedra are locally Rupert.** The points `p = (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)` span a regular tetrahedron, and
@@ -4934,6 +4954,32 @@ def ShadowWithLevelChordIsLocallyRupert : Prop :=
     ((∀ i, i < c → 0 ≤ ⟪u, x (r i) - x (r 0)⟫) ∧ (∀ i, c < i → ⟪u, x (r i) - x (r 0)⟫ ≤ 0) ∨
       (∀ i, i < c → ⟪u, x (r i) - x (r 0)⟫ ≤ 0) ∧ (∀ i, c < i → 0 ≤ ⟪u, x (r i) - x (r 0)⟫)) →
     IsLocallyRupert (Finset.univ.image x)
+
+/-- **In a quadrilateral outline of a nopert, two opposite corners are above the two others.** The shadow of seven points along `u` is a quadrilateral `a b c d`, and the
+other three points project strictly inside. If the solid is not locally Rupert, then `a` and `c` are at least as high as `b` and `d`, or `b` and `d` are at
+least as high as `a` and `c`. (Up is the direction `u`.) Compare `QuadrilateralShadowAlternates`, where it is known which diagonal is above. -/
+def QuadrilateralOutlineAlternates : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (u : ℝ³) (r : Fin 4 → Fin 7), Function.Injective x → Function.Injective r → HasOutline x u r →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    max ⟪x (r 1), u⟫ ⟪x (r 3), u⟫ ≤ min ⟪x (r 0), u⟫ ⟪x (r 2), u⟫ ∨ max ⟪x (r 0), u⟫ ⟪x (r 2), u⟫ ≤ min ⟪x (r 1), u⟫ ⟪x (r 3), u⟫
+
+/-- **Quadrilateral shadows of a bipyramid over a pentagon.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The pentagon does not have to be
+flat. Then for at least two vertices `k` of the pentagon there is a view in which the four neighbors of `k` are the outline, and the other three vertices are strictly inside. If
+the solid is not locally Rupert, then in all these views the two apexes are both at least as high as the two neighbors of `k` in the pentagon, or both at most as high.
+
+Why: Among five points there is an affine relation. The faces show that it has the form `p x₁ + q x₃ = a x₂ + b x₄ + c x₀`, up to a rotation of the labels, with
+`p, q, a > 0`, `b, c ≥ 0` and `p + q = a + b + c`. If `a < q`, look along `(b + c) x₁ - b x₄ - c x₀`. This is a view for `k = 1`. If `a > q`, look along `c x₀ + (p - c) x₄ - p x₁`. This is
+a view for `k = 4`. (If `a = q` or `b = 0`, turn the first view a little toward `x₁ - x₂`.) The mirror image of this argument gives `k = 3` or `k = 0`. -/
+def BipyramidHasQuadrilateralShadows : Prop :=
+  ∀ x : Fin 7 → ℝ³, Function.Injective x →
+    (∀ t ∈ ({{0, 1, 5}, {1, 2, 5}, {2, 3, 5}, {3, 4, 5}, {0, 4, 5}, {0, 1, 6}, {1, 2, 6}, {2, 3, 6}, {3, 4, 6}, {0, 4, 6}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    ∃ i j : Fin 5, i ≠ j ∧ ∀ k ∈ ({i, j} : Finset (Fin 5)),
+      let l := Fin.castAdd 2 (k - 1)
+      let r := Fin.castAdd 2 (k + 1)
+      (∃ u, HasOutline x u ![l, 5, r, 6]) ∧
+      (¬ IsLocallyRupert (Finset.univ.image x) → ∀ u, HasOutline x u ![l, 5, r, 6] →
+        max ⟪x l, u⟫ ⟪x r, u⟫ ≤ min ⟪x 5, u⟫ ⟪x 6, u⟫ ∨ max ⟪x 5, u⟫ ⟪x 6, u⟫ ≤ min ⟪x l, u⟫ ⟪x r, u⟫)
 
 /-- **The view perpendicular to the plane `012`, for a tetrahedron with three caps.** The labels are those of `OutlinesOfTricappedNoperts`: The hub is `0`, and the
 caps `5` and `6` are on `023` and `013`. Look perpendicular to the plane through the hub and the corners `1` and `2` of the base. Suppose that the outline is the pentagon

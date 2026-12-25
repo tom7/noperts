@@ -135,10 +135,12 @@ public import MinimalityExtra.Small8Robust
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
+public import MinimalityExtra.ThreefoldSideWall
 public import MinimalityExtra.ThreefoldNotLocallyRupert
 public import MinimalityExtra.SidePlane
 public import MinimalityExtra.PentagonLevelSide
 public import MinimalityExtra.ShadowLevelChord
+public import MinimalityExtra.QuadOutline
 public import MinimalityExtra.CommonDepth
 public import MinimalityExtra.TouchingChords
 public import MinimalityExtra.LargestRatio
@@ -1055,6 +1057,12 @@ theorem rightAngledSolidsAroundSeptopertM18AreNotLocallyRupert : RightAngledSoli
 /-- info: 'MinimalityExtra.rightAngledSolidsAroundSeptopertM18AreNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms rightAngledSolidsAroundSeptopertM18AreNotLocallyRupert
 
+theorem solidsWithFacesParallelToTheAxisAreNotLocallyRupert : SolidsWithFacesParallelToTheAxisAreNotLocallyRupert :=
+  ⟨fun _ _ _ h => ThreefoldRigid.not_isLocallyRupert_solidC_side h, by norm_num⟩
+
+/-- info: 'MinimalityExtra.solidsWithFacesParallelToTheAxisAreNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms solidsWithFacesParallelToTheAxisAreNotLocallyRupert
+
 end MinimalityExtra
 
 /-- info: 'MinimalityExtra.threefoldArcIsRigid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1621,3 +1629,8 @@ info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: 
 
 /-- info: 'MinimalityExtra.shadowWithLevelChordIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shadowWithLevelChordIsLocallyRupert
+
+/-- info: 'MinimalityExtra.quadrilateralOutlineAlternates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.quadrilateralOutlineAlternates
+/-- info: 'MinimalityExtra.bipyramidHasQuadrilateralShadows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidHasQuadrilateralShadows
