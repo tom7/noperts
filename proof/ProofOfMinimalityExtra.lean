@@ -127,6 +127,8 @@ public import MinimalityExtra.ChippedFits
 public import MinimalityExtra.FamilyNeighborhood
 public import MinimalityExtra.ParallelFaces
 public import MinimalityExtra.SingularNoperts
+public import MinimalityExtra.CurveSelection
+public import MinimalityExtra.SingularCurve
 public import MinimalityExtra.TarskiSeidenberg
 public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.Small8Robust
@@ -1608,3 +1610,10 @@ info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: 
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonWithLevelSideIsLocallyRupert
 /-- info: 'MinimalityExtra.tricappedNopertsHaveAWideAngleAtASide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedNopertsHaveAWideAngleAtASide
+
+/-- info: 'MinimalityExtra.nonIsolatedNopertsCanBeDeformed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nonIsolatedNopertsCanBeDeformed
+/-- info: 'MinimalityExtra.isolatedIffNoDeformation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isolatedIffNoDeformation
+/-- info: 'IsSemialgebraic.exists_curve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms IsSemialgebraic.exists_curve

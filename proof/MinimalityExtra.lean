@@ -5157,6 +5157,20 @@ def FinitelyManyIsolatedNoperts : Prop :=
   ∀ n : ℕ, ∃ C : Set (Fin n → ℝ³), C.Finite ∧ (∀ c ∈ C, IsIsolatedNopert c) ∧
     ∀ p, IsIsolatedNopert p → ∃ c ∈ C, Similar p c
 
+/-- **From a nopert that is not isolated, a path of noperts leads away.** All its points after the start are noperts that
+are not similar to `p`, in any order of the points. (And conversely.) -/
+def NonIsolatedNopertsCanBeDeformed : Prop :=
+  ∀ (n : ℕ) (p : Fin n → ℝ³), SpansNopert p → (¬ IsIsolatedNopert p ↔
+    ∃ γ : ℝ → Fin n → ℝ³, ContinuousOn γ (Set.Icc 0 1) ∧ γ 0 = p ∧
+      ∀ t ∈ Set.Ioc (0 : ℝ) 1, SpansNopert (γ t) ∧ ∀ σ : Equiv.Perm (Fin n), ¬ Similar (γ t) (p ∘ σ))
+
+/-- **The two definitions of a totally singular nopert agree.** `p` is isolated (each nopert close to it is similar to it)
+if and only if every continuous path of noperts that begins at `p` ends at a nopert similar to `p`. -/
+def IsolatedIffNoDeformation : Prop :=
+  ∀ (n : ℕ) (p : Fin n → ℝ³), SpansNopert p → (IsIsolatedNopert p ↔
+    ∀ γ : ℝ → Fin n → ℝ³, ContinuousOn γ (Set.Icc 0 1) → γ 0 = p → (∀ t ∈ Set.Icc (0 : ℝ) 1, SpansNopert (γ t)) →
+      Similar (γ 1) p)
+
 end IsolatedNoperts
 
 end MinimalityExtra
