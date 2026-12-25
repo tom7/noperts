@@ -5089,4 +5089,42 @@ def GreatCircleIsNotRupert : Prop :=
 
 end FlatSolids
 
+section IsolatedNoperts
+
+/-! ## Isolated noperts -/
+
+/-- A family of subsets of `ℝ^m`, for all `m`, that contains the sets `{x | 0 < q x}` for polynomials `q`, is closed
+under complements, intersections and the projections that drop the first coordinate, and whose countable members in
+`ℝ^1` are finite. The semialgebraic sets have these properties (the projections: Tarski and Seidenberg). So do the
+definable sets of any o-minimal expansion of the real field. -/
+structure TameFamily (S : ∀ m : ℕ, Set (Fin m → ℝ) → Prop) : Prop where
+  pos : ∀ {m} (q : MvPolynomial (Fin m) ℝ), S m {x | 0 < MvPolynomial.eval x q}
+  compl : ∀ {m} {s : Set (Fin m → ℝ)}, S m s → S m sᶜ
+  inter : ∀ {m} {s t : Set (Fin m → ℝ)}, S m s → S m t → S m (s ∩ t)
+  proj : ∀ {m} {s : Set (Fin (m + 1) → ℝ)}, S (m + 1) s → S m {x | ∃ t : ℝ, Fin.cons t x ∈ s}
+  finite_of_countable : ∀ {s : Set (Fin 1 → ℝ)}, S 1 s → s.Countable → s.Finite
+
+/-- The points `p` span a nopert: their hull has an interior and is not Rupert. -/
+def SpansNopert {n : ℕ} (p : Fin n → ℝ³) : Prop :=
+  (interior (convexHull ℝ (Set.range p))).Nonempty ∧ ¬ IsRupert (Finset.univ.image p)
+
+/-- The nopert spanned by the points `p` is *isolated* (totally singular): each nopert spanned by `n` points that are
+close enough to the points `p` is similar to it, possibly with the points in another order. -/
+def IsIsolatedNopert {n : ℕ} (p : Fin n → ℝ³) : Prop :=
+  SpansNopert p ∧ ∃ ε : ℝ, 0 < ε ∧ ∀ q : Fin n → ℝ³, SpansNopert q →
+    (∀ i, dist (q i) (p i) < ε) → ∃ σ : Equiv.Perm (Fin n), Similar q (p ∘ σ)
+
+/-- **There are at most countably many isolated noperts with `n` vertices, up to similarity.** -/
+def CountablyManyIsolatedNoperts : Prop :=
+  ∀ n : ℕ, ∃ C : Set (Fin n → ℝ³), C.Countable ∧ (∀ c ∈ C, IsIsolatedNopert c) ∧
+    ∀ p, IsIsolatedNopert p → ∃ c ∈ C, Similar p c
+
+/-- **There are only finitely many isolated noperts with `n` vertices, up to similarity**, given a family of sets with
+the closure properties of the semialgebraic sets. -/
+def FinitelyManyIsolatedNoperts : Prop :=
+  ∀ S, TameFamily S → ∀ n : ℕ, ∃ C : Set (Fin n → ℝ³), C.Finite ∧ (∀ c ∈ C, IsIsolatedNopert c) ∧
+    ∀ p, IsIsolatedNopert p → ∃ c ∈ C, Similar p c
+
+end IsolatedNoperts
+
 end MinimalityExtra

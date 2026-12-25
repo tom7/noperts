@@ -126,6 +126,7 @@ public import MinimalityExtra.ChippedNopertsOfFits
 public import MinimalityExtra.ChippedFits
 public import MinimalityExtra.FamilyNeighborhood
 public import MinimalityExtra.ParallelFaces
+public import MinimalityExtra.SingularNoperts
 public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.Small8Robust
 public import MinimalityExtra.ThreefoldForces
@@ -1580,3 +1581,8 @@ info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: 
 
 /-- info: 'MinimalityExtra.outlinesOfTricappedNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.outlinesOfTricappedNoperts
+
+/-- info: 'MinimalityExtra.countablyManyIsolatedNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.countablyManyIsolatedNoperts
+/-- info: 'MinimalityExtra.finitelyManyIsolatedNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.finitelyManyIsolatedNoperts
