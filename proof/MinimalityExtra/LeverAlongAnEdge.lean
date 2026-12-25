@@ -9,7 +9,7 @@ public import MinimalityExtra.LeverPentagon
 Proof of `LeverAlongAnEdgeIsLocallyRupert`.
 
 - `front_above`: In a quadrilateral outline of a solid that is not locally Rupert, the diagonal in front is above the other one.
-- `one_hill`: the pentagon has one hill.
+- `outline_of_cross`: outlines from the coordinates of the shadow.
 -/
 
 @[expose] public section
@@ -21,7 +21,7 @@ namespace MinimalityExtra
 
 namespace LeverAlongAnEdge
 
-open LeverPentagon (S signs fin5 not_two_peaks locallyRupert_of_outline nonneg_of_span)
+open LeverPentagon (locallyRupert_of_outline)
 
 theorem inner_le_of_segment {a b y u : ℝ³} {M : ℝ} (hy : y ∈ segment ℝ a b) (ha : ⟪a, u⟫ ≤ M) (hb : ⟪b, u⟫ ≤ M) : ⟪y, u⟫ ≤ M := by
   obtain ⟨p, q, p0, q0, pq, rfl⟩ := hy
@@ -45,50 +45,41 @@ theorem front_above {x : Fin 7 → ℝ³} (hx : Function.Injective x) (hL : ¬ I
   rw [inner_sub_left] at h3
   linarith [mul_pos ht (real_inner_self_pos.2 ho.1)]
 
-/-- If `4` is higher than `0`, and `3` is higher than `2`, then the pentagon has one hill. -/
-theorem one_hill {x : Fin 7 → ℝ³} {w m : ℝ³} (ho : HasOutline x w ![1, 0, 4, 3, 2]) (mw : 0 < ⟪m, w⟫) (m2 : ⟪m, x 2 - x 0⟫ = 0) (m1 : ⟪m, x 1 - x 0⟫ < 0)
-    (m3 : ⟪m, x 3 - x 0⟫ ≤ 0) (m4 : ⟪m, x 4 - x 0⟫ ≤ 0) (h4 : ⟪x 0, w⟫ < ⟪x 4, w⟫) (h3 : ⟪x 2, w⟫ < ⟪x 3, w⟫) : IsLocallyRupert (univ.image x) := by
-  have hr : Function.Injective (![1, 0, 4, 3, 2] : Fin 5 → Fin 7) := by decide
-  obtain ⟨s, hs⟩ := signs hr ho
-  have q012 : 0 < -s * det3 (x 1 - x 0) (x 2 - x 0) w := lt_of_lt_of_eq (hs 0 1 4 (by decide) (by decide)) (by simp only [S, det3]; simp; ring)
-  have q024 : 0 < -s * det3 (x 2 - x 0) (x 4 - x 0) w := lt_of_lt_of_eq (hs 1 2 4 (by decide) (by decide)) (by simp only [S, det3]; simp; ring)
-  have q014 : 0 < -s * det3 (x 1 - x 0) (x 4 - x 0) w := lt_of_lt_of_eq (hs 0 1 2 (by decide) (by decide)) (by simp only [S, det3]; simp; ring)
-  have q124 : 0 < -s * det3 (x 2 - x 1) (x 4 - x 1) w := lt_of_lt_of_eq (hs 0 2 4 (by decide) (by decide)) (by simp only [S, det3]; simp; ring)
-  have q023 : 0 < -s * det3 (x 2 - x 0) (x 3 - x 0) w := lt_of_lt_of_eq (hs 1 3 4 (by decide) (by decide)) (by simp only [S, det3]; simp; ring)
-  have q013 : 0 < -s * det3 (x 1 - x 0) (x 3 - x 0) w := lt_of_lt_of_eq (hs 0 1 3 (by decide) (by decide)) (by simp only [S, det3]; simp; ring)
-  have q123 : 0 < -s * det3 (x 2 - x 1) (x 3 - x 1) w := lt_of_lt_of_eq (hs 0 3 4 (by decide) (by decide)) (by simp only [S, det3]; simp; ring)
-  have h1 : ⟪x 1, w⟫ < ⟪x 2, w⟫ ∨ ⟪x 1, w⟫ < ⟪x 0, w⟫ := by
-    by_contra h
-    push Not at h
-    rcases le_total ⟪x 3, w⟫ ⟪x 4, w⟫ with k | k
-    · exact not_two_peaks q012 q024 q014 q124 mw m2 m1.le m4 (.inl m1) h.2 h.1 h4.le (h3.le.trans k)
-    · exact not_two_peaks q012 q023 q013 q123 mw m2 m1.le m3 (.inl m1) h.2 h.1 (h4.le.trans k) h3.le
-  exact locallyRupert_of_outline (by decide) hr ho 2
-    (fin5 (fun _ _ => h1) (fun _ _ => .inr h4) (fun h => absurd rfl h) (fun _ h => absurd rfl h) fun _ _ => .inl h3)
+/-- Outlines from the coordinates of the shadow. The coordinates are the products with `m₁` and `m₂`, which are perpendicular to the view. -/
+theorem outline_of_cross {n k : ℕ} {x : Fin n → ℝ³} {w m₁ m₂ : ℝ³} (S T : Fin n → ℝ) (hw : w ≠ 0) (h1 : ⟪m₁, w⟫ = 0) (h2 : ⟪m₂, w⟫ = 0) (hS : ∀ j, ⟪m₁, x j⟫ = S j)
+    (hT : ∀ j, ⟪m₂, x j⟫ = T j) {c : Fin (k + 1) → Fin n}
+    (h : ∀ i j, j ≠ c i → j ≠ c (i + 1) → 0 < (S (c (i + 1)) - S (c i)) * (T j - T (c i)) - (T (c (i + 1)) - T (c i)) * (S j - S (c i))) : HasOutline x w c := by
+  refine ⟨hw, fun i => ⟨(T (c (i + 1)) - T (c i)) • m₁ - (S (c (i + 1)) - S (c i)) • m₂, ?_, ?_, fun j j1 j2 => ?_⟩⟩
+  · rw [inner_sub_left, real_inner_smul_left, real_inner_smul_left, h1, h2]; ring
+  · rw [inner_sub_left, real_inner_smul_left, real_inner_smul_left, inner_sub_right, inner_sub_right, hS, hS, hT, hT]; ring
+  · rw [inner_sub_left, real_inner_smul_left, real_inner_smul_left, inner_sub_right, inner_sub_right, hS, hS, hT, hT]
+    linarith [h i j j1 j2]
 
 end LeverAlongAnEdge
 
-open LeverAlongAnEdge in
+open LeverAlongAnEdge LeverPentagon in
 theorem leverAlongAnEdgeIsLocallyRupert : LeverAlongAnEdgeIsLocallyRupert := by
-  rintro x hx e he ⟨m, me, m2, m1, m3, m4⟩ Q above a4 a3
+  rintro x hx e Q hQ
   by_contra hL
-  have hQ : ∀ u ∈ Q, 0 ≤ ⟪u, e⟫ := by
+  have e0 : 0 < ⟪e, e⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide)))
+  obtain ⟨k, c, hc, he, p, hp⟩ := hQ e e0 <| by
     rintro u ⟨i, j, hi, ho, y, hy, z, hz, t, ht, k⟩
     have h : ⟪x 1, u⟫ ≤ ⟪x 5, u⟫ := (le_max_left _ _).trans ((front_above hx hL hi ho hy hz ht k).trans (min_le_left _ _))
-    rw [real_inner_comm, inner_sub_left]
+    rw [inner_sub_left]
     linarith
-  have e0 : 0 < ⟪e, e⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide)))
-  have up : ∀ {i j}, above i j → 0 < ⟪x i - x j, e⟫ := by
-    rintro i j ⟨a, ha, h⟩
-    have h1 := LeverPentagon.nonneg_of_span hQ h
-    rw [inner_sub_left, real_inner_smul_left] at h1
-    by_contra h2
-    linarith [mul_nonneg ha (neg_nonneg.2 (not_lt.1 h2))]
-  have near : ∀ {n : ℝ³}, 0 < ⟪n, e⟫ → ∀ᶠ w in 𝓝 e, 0 < ⟪n, w⟫ := fun {n} h => by
-    have : Continuous fun w => ⟪n, w⟫ := by fun_prop
-    exact this.continuousAt.eventually_const_lt h
-  obtain ⟨w, ho, w1, w2, w3⟩ := ((mem_closure_iff_frequently.1 he).and_eventually ((near me).and ((near (up a4)).and (near (up a3))))).exists
-  rw [inner_sub_left, sub_pos] at w2 w3
-  exact hL (one_hill ho w1 m2 m1 m3 m4 w2 w3)
+  have near : ∀ a b : ℝ³, ⟪e, a⟫ < ⟪e, b⟫ → ∀ᶠ w in 𝓝 e, ⟪a, w⟫ < ⟪b, w⟫ := fun a b h => by
+    rw [real_inner_comm, real_inner_comm b] at h
+    exact ContinuousAt.eventually_lt (by fun_prop) (by fun_prop) h
+  have ev : ∀ᶠ w in 𝓝 e, ∀ i, i ≠ p → i ≠ p + 1 → ⟪x (c i), w⟫ < ⟪x (c (i - 1)), w⟫ ∨ ⟪x (c i), w⟫ < ⟪x (c (i + 1)), w⟫ := by
+    refine eventually_all.2 fun i => ?_
+    by_cases h1 : i = p
+    · exact .of_forall fun _ h => absurd h1 h
+    by_cases h2 : i = p + 1
+    · exact .of_forall fun _ _ h => absurd h2 h
+    rcases hp i h1 h2 with h | h
+    · exact (near _ _ h).mono fun _ h _ _ => .inl h
+    · exact (near _ _ h).mono fun _ h _ _ => .inr h
+  obtain ⟨w, ho, hw⟩ := ((mem_closure_iff_frequently.1 he).and_eventually ev).exists
+  exact hL (locallyRupert_of_outline (Nat.le_add_left 2 k) hc ho p hw)
 
 end MinimalityExtra

@@ -12,7 +12,7 @@ Proof of `FoldedRoofIsLocallyRupert`.
 - `outline_of`: outlines from the coordinates of the normals of their sides.
 - `outline_right`, `outline_left`, `cross_right`, `cross_left`: the views near the two directions of the ridge.
 - `outline_ring`: the ring, seen nearly along the edge from `1` to `5`.
-- `cone4`, `cone3`: the lever.
+- `locallyRupert`: the lever.
 -/
 
 @[expose] public section
@@ -316,76 +316,78 @@ theorem mem_closure_ring (h : Dual p f g) (H : Shape s r R b d) :
   refine mem_closure_of_tendsto (c.continuousAt.mono_left nhdsWithin_le_nhds : Tendsto _ (𝓝[>] (0 : ℝ)) _) ?_
   filter_upwards [Ioo_mem_nhdsGT H.d0] with ε hε using outline_ring h H hε.1 hε.2
 
-/-- The plane through `0`, `2` and `4`. -/
-theorem plane (h : Dual p f g) (H : Shape s r R b d) : let x := X p f g s r R b d
-    ∃ m : ℝ³, 0 < ⟪m, x 5 - x 1⟫ ∧ ⟪m, x 2 - x 0⟫ = 0 ∧ ⟪m, x 1 - x 0⟫ < 0 ∧ ⟪m, x 3 - x 0⟫ ≤ 0 ∧ ⟪m, x 4 - x 0⟫ ≤ 0 := by
-  intro x
-  obtain ⟨m, k1, k2, k3⟩ := h s 1 (-(r * s))
-  obtain ⟨s0, s1, r0, r1, R0, R1, b0, d0, d1⟩ := H
-  have w1 := mul_nonneg R0.le s0
-  have w2 := mul_nonneg r0.le s0
-  have w3 := mul_nonneg d0.le (by nlinarith : 0 ≤ 1 - r * s)
-  have w4 := mul_pos d0 (by nlinarith : 0 < 1 - r * s)
-  refine ⟨m, ?_, ?_, ?_, ?_, ?_⟩ <;> simp only [x, inner_sub_right (𝕜 := ℝ) m (X _ _ _ _ _ _ _ _ _), inner_X k1 k2 k3] <;> simp only [val, Matrix.cons_val] <;> linarith
-
 /-! ### The lever -/
 
-/-- A vector in the cone of the two views near the ridge. -/
-theorem cone {A S : ℝ} (e0 : 0 < ε) (h : ε * |A| ≤ S) :
-    ∃ c₁ c₂ : ℝ, 0 ≤ c₁ ∧ 0 ≤ c₂ ∧ A • p + (-(S * k)) • f + S • g = c₁ • ((1 : ℝ) • p + (-(ε * k)) • f + ε • g) + c₂ • ((-1 : ℝ) • p + (-(ε * k)) • f + ε • g) := by
-  obtain ⟨T, hT⟩ : ∃ T, T = S / ε := ⟨_, rfl⟩
-  have h1 : S = T * ε := by rw [hT]; field_simp
-  have h2 : |A| ≤ T := by rw [hT, le_div_iff₀ e0]; linarith
-  rw [abs_le] at h2
-  exact ⟨(T + A) / 2, (T - A) / 2, by linarith, by linarith, by rw [h1]; module⟩
-
-theorem cone_mem {Q : Set ℝ³} {u v : ℝ³} (hu : u ∈ Q) (hv : v ∈ Q) {c₁ c₂ : ℝ} (h1 : 0 ≤ c₁) (h2 : 0 ≤ c₂) :
-    c₁ • u + c₂ • v ∈ closure (Submodule.span ℝ≥0 Q : Set ℝ³) :=
-  subset_closure (add_mem (Submodule.smul_mem _ (⟨c₁, h1⟩ : ℝ≥0) (Submodule.subset_span hu)) (Submodule.smul_mem _ (⟨c₂, h2⟩ : ℝ≥0) (Submodule.subset_span hv)))
-
 theorem locallyRupert (h : Dual p f g) (H : Shape s r R b d) : IsLocallyRupert (univ.image (X p f g s r R b d)) := by
+  refine leverAlongAnEdgeIsLocallyRupert _ (injective h H) fun n ne nQ => ⟨2, _, by decide, mem_closure_ring h H, 2, ?_⟩
   have hs : 0 < 1 - s := sub_pos.2 H.s1
   have s0 := H.s0
   have d0 := H.d0
   have db : 0 < d * b := mul_pos d0 H.b0
   have hd : d + d * b ≤ 1 := by linarith [H.d1]
-  have ds := mul_nonneg d0.le s0
-  have ds1 := mul_pos d0 hs
+  obtain ⟨P, hP⟩ : ∃ P, P = ⟪n, p⟫ := ⟨_, rfl⟩
+  obtain ⟨Y, hY⟩ : ∃ Y, Y = ⟪n, f⟫ := ⟨_, rfl⟩
+  obtain ⟨Z, hZ⟩ : ∃ Z, Z = ⟪n, g⟫ := ⟨_, rfl⟩
   obtain ⟨k, hk⟩ : ∃ k, k = (1 + s) / 2 := ⟨_, rfl⟩
-  have k4 : 0 < k + s := by linarith
-  have k3 : 0 < k - s := by linarith
-  -- the coefficients of `g - k f`
-  obtain ⟨S, hS⟩ : ∃ S, S = (2 - d * b - s * d) / (k + s) := ⟨_, rfl⟩
-  have S0 : 0 < S := by rw [hS]; exact div_pos (by linarith) k4
-  have S1 : S * (k + s) = 2 - d * b - s * d := by rw [hS]; exact div_mul_cancel₀ _ k4.ne'
-  obtain ⟨S', hS'⟩ : ∃ S', S' = (2 - d * b + s * d) / (k - s) := ⟨_, rfl⟩
-  have S0' : 0 < S' := by rw [hS']; exact div_pos (by linarith) k3
-  have S1' : S' * (k - s) = 2 - d * b + s * d := by rw [hS']; exact div_mul_cancel₀ _ k3.ne'
   have pos : ∀ᶠ ε : ℝ in 𝓝[>] 0, 0 < ε := self_mem_nhdsWithin
-  obtain ⟨ε, e0, e1, e2, e3, e4, e5⟩ := (pos.and ((small hs 2).and ((small hs b).and ((small ds1 3).and
-    ((small S0 |(S + d) * (r - 1)|).and (small S0' |(S' + d) * (1 - R)|)))))).exists
-  have E : Small s r R b d k ε := ⟨by linarith, by linarith, e0, e1, e2, e3⟩
-  refine leverAlongAnEdgeIsLocallyRupert _ (injective h H) (mem_closure_ring h H) (plane h H) ?_ ?_
-  · obtain ⟨c₁, c₂, h1, h2, hc⟩ := cone (p := p) (f := f) (g := g) (k := k) e0 e4.le
-    refine ⟨S + d, by linarith, ?_⟩
-    have : (S + d) • (X p f g s r R b d 4 - X p f g s r R b d 0) - (X p f g s r R b d 5 - X p f g s r R b d 1) =
-        ((S + d) * (r - 1)) • p + (-(S * k)) • f + S • g := by
-      have e : -(S * k) = (S + d) * s - (2 - d * b) := by linarith
-      rw [e]; simp only [X, foldedRoof, Matrix.cons_val]; module
-    rw [this, hc]
-    refine cone_mem ?_ ?_ h1 h2
-    · exact ⟨3, 6, by decide, outline_right h H E, cross_right H E⟩
-    · exact ⟨4, 6, by decide, outline_left h H E, cross_left H E⟩
-  · obtain ⟨c₁, c₂, h1, h2, hc⟩ := cone (p := p) (f := f) (g := g) (k := k) e0 e5.le
-    refine ⟨S' + d, by linarith, ?_⟩
-    have : (S' + d) • (X p f g s r R b d 3 - X p f g s r R b d 2) - (X p f g s r R b d 5 - X p f g s r R b d 1) =
-        ((S' + d) * (1 - R)) • p + (-(S' * k)) • f + S' • g := by
-      have e : -(S' * k) = -((S' + d) * s) - (2 - d * b) := by linarith
-      rw [e]; simp only [X, foldedRoof, Matrix.cons_val]; module
-    rw [this, hc]
-    refine cone_mem ?_ ?_ h1 h2
-    · exact ⟨3, 6, by decide, outline_right h H E, cross_right H E⟩
-    · exact ⟨4, 6, by decide, outline_left h H E, cross_left H E⟩
+  have ev : ∀ᶠ ε : ℝ in 𝓝[>] 0, 0 < ε ∧ 0 ≤ P + ε * (Z - k * Y) ∧ 0 ≤ -P + ε * (Z - k * Y) := by
+    filter_upwards [pos, small hs 2, small hs b, small (mul_pos d0 hs) 3] with ε e0 e1 e2 e3
+    have E : Small s r R b d k ε := ⟨by linarith, by linarith, e0, e1, e2, e3⟩
+    have h1 := nQ _ ⟨3, 6, by decide, outline_right h H E, cross_right H E⟩
+    have h2 := nQ _ ⟨4, 6, by decide, outline_left h H E, cross_left H E⟩
+    simp only [inner_add_right, inner_smul_right, ← hP, ← hY, ← hZ] at h1 h2
+    exact ⟨e0, by linarith, by linarith⟩
+  -- the values at the ends of the ridge are equal
+  have lim : ∀ A : ℝ, Tendsto (fun ε : ℝ => A + ε * (Z - k * Y)) (𝓝[>] 0) (𝓝 A) := fun A => by
+    have : ContinuousAt (fun ε : ℝ => A + ε * (Z - k * Y)) 0 := by fun_prop
+    simpa using this.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))
+  have P0 : P = 0 := le_antisymm (by linarith [ge_of_tendsto (lim (-P)) (ev.mono fun _ h => h.2.2)]) (ge_of_tendsto (lim P) (ev.mono fun _ h => h.2.1))
+  obtain ⟨ε, e0, e1, -⟩ := ev.exists
+  have Z1 : 0 ≤ Z - k * Y := by
+    rw [P0, zero_add] at e1
+    exact nonneg_of_mul_nonneg_right e1 e0
+  have U : 0 < (2 - d * b) * Y + d * Z := by
+    rw [edge_eq] at ne
+    simp only [inner_add_right, inner_smul_right, ← hP, ← hY, ← hZ] at ne
+    linarith
+  -- the ridge is higher than `0` and `2`, and `1` is lower than one of them
+  have key : s * Y < Z ∧ -(s * Y) < Z ∧ (-Y + d * (b * Y - Z) < s * Y ∨ -Y + d * (b * Y - Z) < -(s * Y)) := by
+    rcases le_or_gt 0 Y with y | y
+    · have y1 := mul_nonneg s0 y
+      have y2 := mul_nonneg hs.le y
+      have y3 := mul_nonneg (by linarith : 0 ≤ 1 - d * b) y
+      have Z0 : 0 < Z := by
+        by_contra z
+        have : k * Y = Y / 2 + s * Y / 2 := by rw [hk]; ring
+        have y0 : Y = 0 := by linarith
+        rw [y0] at U
+        linarith [mul_nonneg d0.le (neg_nonneg.2 (not_lt.1 z))]
+      have : k * Y = s * Y + (1 - s) * Y / 2 := by rw [hk]; ring
+      have z1 := mul_pos d0 Z0
+      refine ⟨?_, by linarith, .inl (by linarith)⟩
+      rcases y.eq_or_lt with y | y
+      · rw [← y]; linarith
+      · linarith [mul_pos hs y]
+    · have y1 := mul_nonneg s0 (neg_pos.2 y).le
+      have y2 := mul_pos hs (neg_pos.2 y)
+      have y3 := mul_nonneg (by linarith : 0 ≤ 1 - d * b - d) (neg_pos.2 y).le
+      have Z0 : -Y < Z := by
+        by_contra z
+        linarith [mul_nonneg d0.le (sub_nonneg.2 (not_lt.1 z))]
+      exact ⟨by linarith, by linarith, .inr (by linarith)⟩
+  intro i i1 i2
+  simp only [inner_X hP.symm hY.symm hZ.symm, P0]
+  revert i1 i2
+  obtain ⟨k1, k2, k3⟩ := key
+  fin_cases i
+  · intro _ _
+    rcases k3 with k3 | k3
+    · left; simp [val]; linarith
+    · right; simp [val]; linarith
+  · intro _ _; right; simp [val]; linarith
+  · intro h; exact absurd rfl h
+  · intro _ h; exact absurd rfl h
+  · intro _ _; left; simp [val]; linarith
 
 theorem Dual.neg (h : Dual p f g) : Dual (-p) f g := fun α β γ => by
   obtain ⟨m, h1, h2, h3⟩ := h (-α) β γ

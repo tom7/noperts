@@ -6931,30 +6931,30 @@ end ParallelogramSection
 
 section LeverAlongAnEdge
 
-open scoped RealInnerProductSpace NNReal in
-/-- **A lever along an edge.** Look at a solid with seven vertices along `e = x 5 - x 1`, so that `5` is seen exactly in front of `1`. The hypotheses are about the shape only. They
-do not change under linear maps:
-* Next to `e` there are views with the pentagon `1, 0, 4, 3, 2` as the outline.
-* There is a plane through `0` and `2` such that `1` is behind it, and `3` and `4` are not in front of it. (So the diagonal `02` of the pentagon passes in front of `13` and `14`.)
-* `Q` is the set of views in which the outline is a quadrilateral with the side `15`, and in which the diagonal from `5` is in front of the diagonal from `1`.
-* `above i j` says that a multiple of `x i - x j` is the sum of `e` and a vector in the closed convex cone of `Q`. This holds for `4` and `0`, and for `3` and `2`.
+open scoped RealInnerProductSpace in
+/-- **A lever along an edge.** Look at a solid with seven vertices along `e = x 5 - x 1`, so that `5` is seen exactly in front of `1`. Let `Q` be the set of views in which the outline is
+a quadrilateral with the side `15`, and in which the diagonal from `5` is in front of the diagonal from `1`. Call a linear function `n` on the space admissible if it is positive at `e` and not
+negative on `Q`. Suppose that for each admissible `n` there is a polygon `c` such that
+* next to `e` there are views with the outline `c`, and
+* the values of `n` have one hill along `c`: Outside one side of `c`, each corner has a neighbor with a larger value.
 
-Then the solid is locally Rupert, for all lengths and angles. An example is given by all folded roofs (`FoldedRoofIsLocallyRupert`).
+Then the solid is locally Rupert. The polygon may depend on `n`. Next to `e`, one of the corners `1` and `5` is on the outline and hides the other one, and we can choose which one. The
+hypothesis is about the shape only: It does not change under linear maps. So the conclusion is true for all lengths and angles. Examples are all folded roofs (`FoldedRoofIsLocallyRupert`), where
+one polygon is enough, and many tilted roofs (`TiltedRoofIsLocallyRupert`), where both are needed.
 
 Why: Suppose that it is not locally Rupert. In a quadrilateral outline, one pair of opposite corners is then above the other pair (`QuadrilateralOutlineAlternates`), and it is the pair in
-front. So `⟪u, e⟫ ≥ 0` for all `u` in `Q`. Therefore `x i - x j` has a positive product with `e` if `above i j`. This is the lever: At the view `e`, `4` is higher than `0`, and `3` is
-higher than `2`. This is still true for a view next to `e`, where the outline is the pentagon. So the higher one of `3` and `4` is higher than both `0` and `2`. If `1` were also at least
-as high as both, then these two would be the peaks of a quadrilateral with the diagonal `02`. This is impossible, since `02` is in front. So `1` is lower than `0` or `2`,
-and only the neighbors `3` and `4` can be peaks: The outline has one hill. (Compare `LeverAtAVertexIsLocallyRupert`.) -/
+front. So `5` is not below `1`, which says `⟪e, u⟫ ≥ 0`, for all `u` in `Q`. Therefore the height at the view `e` itself, `n = e`, is admissible. So the heights have one hill along a polygon `c`.
+The inequalities are strict, so they are still true for a view next to `e` with the outline `c`. But an outline with one hill makes the solid locally Rupert. (Compare
+`LeverAtAVertexIsLocallyRupert`.) -/
 def LeverAlongAnEdgeIsLocallyRupert : Prop :=
   ∀ x : Fin 7 → ℝ³, Function.Injective x →
     let e := x 5 - x 1
-    e ∈ closure {w | HasOutline x w ![1, 0, 4, 3, 2]} →
-    (∃ m : ℝ³, 0 < ⟪m, e⟫ ∧ ⟪m, x 2 - x 0⟫ = 0 ∧ ⟪m, x 1 - x 0⟫ < 0 ∧ ⟪m, x 3 - x 0⟫ ≤ 0 ∧ ⟪m, x 4 - x 0⟫ ≤ 0) →
     let Q := {u : ℝ³ | ∃ i j : Fin 7, Function.Injective ![1, 5, i, j] ∧ HasOutline x u ![1, 5, i, j] ∧
       ∃ y ∈ segment ℝ (x 5) (x j), ∃ z ∈ segment ℝ (x 1) (x i), ∃ t : ℝ, 0 < t ∧ y - z = t • u}
-    let above := fun i j => ∃ a : ℝ, 0 ≤ a ∧ a • (x i - x j) - e ∈ closure (Submodule.span ℝ≥0 Q : Set ℝ³)
-    above 4 0 → above 3 2 → IsLocallyRupert (Finset.univ.image x)
+    (∀ n : ℝ³, 0 < ⟪n, e⟫ → (∀ u ∈ Q, 0 ≤ ⟪n, u⟫) →
+      ∃ (k : ℕ) (c : Fin (k + 3) → Fin 7), Function.Injective c ∧ e ∈ closure {w | HasOutline x w c} ∧
+        ∃ p, ∀ i, i ≠ p → i ≠ p + 1 → ⟪n, x (c i)⟫ < ⟪n, x (c (i - 1))⟫ ∨ ⟪n, x (c i)⟫ < ⟪n, x (c (i + 1))⟫) →
+    IsLocallyRupert (Finset.univ.image x)
 
 /-- A roof whose ridge need not be parallel to the base. The base has the diagonals from `-e` to `e`, where `e = p - s f`, and from `-f` to `f`. The ridge from `-R p + g` to
 `r p + g` has the direction `p`. The last vertex is near `-f`, on the other side of the base. For `s = 0` and `R = r` this is `roof p f g r a b d`. -/
@@ -6971,11 +6971,38 @@ the ridge are not in one plane. The conditions are:
 
 Why: We may assume `a = 0`: Replace `g` by `g - a p`. Look along the edge from the last vertex `1` to `f` (`LeverAlongAnEdgeIsLocallyRupert`). The outline is the ring `1, 0, 4, 3, 2`. The
 views in `Q` are close to the ridge, in both directions: `p + ε (g - k f)` and `-p + ε (g - k f)`, where `|s| < k < 1` and `ε` is small. One end of the ridge is just inside the outline,
-and the other one is a corner. The outline is a quadrilateral, and its diagonal from `f` to `-f` is in front. The cone of these two views contains nearly
-the half plane of `p` and `g - k f`. This is enough for the lever. -/
+and the other one is a corner. The outline is a quadrilateral, and its diagonal from `f` to `-f` is in front. So an admissible function `n` is zero at `p`: The ridge is level. Also
+`n(g) ≥ k n(f)`. It follows that the ridge is higher than `0` and `2`, and that `1` is lower than one of them. So only the ends of the ridge can be peaks. -/
 def FoldedRoofIsLocallyRupert : Prop :=
   ∀ (p f g : ℝ³) (s r R a b d : ℝ), LinearIndependent ℝ ![p, f, g] → |s| < 1 → 0 < r + a → r + a ≤ 1 → 0 < R - a → R - a ≤ 1 →
     0 < b → 0 < d → d * (b + 1) ≤ 1 → IsLocallyRupert (Finset.univ.image (foldedRoof p f g s r R a b d))
+
+/-- A roof whose ridge is neither parallel to the base nor in one plane with a diagonal of it. The base has the diagonal from `-f` to `f`, and the other diagonal has the direction `e` and is
+lifted by `m g` (its midpoint is `p e + q f + m g`). The ridge has the midpoint `g` and the direction `r e - h f - t g`. The last vertex is near `-f`, on the other side of the base. Up to
+translations, each solid with seven vertices such that `e`, `f`, `g` are independent has this form. -/
+noncomputable def tiltedRoof (e f g : ℝ³) (r h t p q m a b d : ℝ) : Fin 7 → ℝ³ :=
+  ![(1 + p) • e + q • f + m • g, -f + d • (a • e + b • f - g), (-1 + p) • e + q • f + m • g, -(r • e) + h • f + (1 + t) • g, r • e - h • f + (1 - t) • g, f, -f]
+
+/-- **Folded and tilted roofs are locally Rupert.** Let `e`, `f`, `g` be any three independent vectors, with any lengths and angles. The nine numbers are the shape of the solid `tiltedRoof` up to
+linear maps. The conditions are:
+* The ridge is a little shorter than the diagonal below it: `3/4 ≤ r ≤ 19/20`. It is folded (`h`) and tilted (`t`) by at most `3/20`, both in the positive direction, with `0 < t ≤ 4 h`.
+* The two diagonals of the base pass each other at a small distance, near their midpoints: `|p| ≤ 1/10`, `|q| ≤ 1/5` and `0 < m ≤ 1/5`.
+* The last vertex is near `-f`: `0 < d ≤ 1/5`, `d b ≤ 3/5`, `-1/3 ≤ b`, `-1 ≤ a` and `a (1 + t) < r`. The last one says that the diagonal `56` is in front of `13` in the views `e - κ f` below.
+
+So the interior of this region is an open set of shapes, and no bound on the angles is needed.
+
+Why: Look along the edge from the last vertex `1` to `5` (`LeverAlongAnEdgeIsLocallyRupert`). In a shadow close to this view, the outline is `1, 0, 4, 3, 2` or `5, 0, 4, 3, 2`. Both occur. Let
+`k = (h + t) / r`. The views in `Q` that we need are `e - κ f`, where `κ` is a little less than `k`: The outline is `1, 5, 3, 6`, and `4` is just inside, next to the side `53`. So an admissible
+function has `n(e) ≥ k n(f)`. The rest is linear. If `n` is larger at `0` than at `4`, then it is larger at `4` than at `3`, and at `5` than at `2`: Take the outline with `5`. Only `5` and `0` can be
+peaks. If `n` is larger at `4` than at `0`, then it is larger at `3` than at `2`, and at `0` than at `1`: Take the outline with `1`. Only `4` and `3` can be peaks. If the values at `0` and `4` are
+equal, all these inequalities are true, and in the outline with `1` only `0` and `4` can be peaks. (To check the inequalities, write `n` as a combination of the three functions that are zero at two
+of the vectors `x 5 - x 1`, `e - k f`, `x 0 - x 4`. The condition `t ≤ 4 h` is used for `n(x 3) > n(x 2)`.) -/
+def TiltedRoofIsLocallyRupert : Prop :=
+  ∀ (e f g : ℝ³) (r h t p q m a b d : ℝ), LinearIndependent ℝ ![e, f, g] →
+    3 / 4 ≤ r → r ≤ 19 / 20 → h ≤ 3 / 20 → 0 < t → t ≤ 3 / 20 → t ≤ 4 * h →
+    |p| ≤ 1 / 10 → |q| ≤ 1 / 5 → 0 < m → m ≤ 1 / 5 →
+    0 < d → d ≤ 1 / 5 → d * b ≤ 3 / 5 → -1 / 3 ≤ b → -1 ≤ a → a * (1 + t) < r →
+    IsLocallyRupert (Finset.univ.image (tiltedRoof e f g r h t p q m a b d))
 
 end LeverAlongAnEdge
 
@@ -7080,5 +7107,72 @@ def AffineImageNearSeptopertFamilyIsRupertOrSymmetric : Prop :=
       dist (f (e 0)) (f (e 1)) = dist (f (e 1)) (f (e 2)) ∧ dist (f (e 1)) (f (e 2)) = dist (f (e 0)) (f (e 2))
 
 end AffineImagesOfTheFamily
+
+section ReciprocalViews
+
+open scoped RealInnerProductSpace
+
+/-- `RisesInView x u d`: The shadow of the points `x` along `u` is a convex quadrilateral `r 0, r 1, r 2, r 3`, and all other points project strictly inside. The diagonal from `r 0` to `r 2`
+is the one that passes in front of the other, or meets it (`u` points to the viewer). And `d` is the direction from a point `q` of the diagonal behind to a point `p` of the diagonal in front.
+The points `p` and `q` are any points of the two diagonals, not only corners.
+
+This is a statement about the shape only: It does not change if a linear map is applied to `x`, `u` and `d`. If the solid is not locally Rupert, then such a direction rises toward the viewer:
+`0 < ⟪d, u⟫`, unless `d = 0`. -/
+def RisesInView {n : ℕ} (x : Fin n → ℝ³) (u d : ℝ³) : Prop :=
+  ∃ r : Fin 4 → Fin n, Function.Injective r ∧ HasOutline x u r ∧
+    (∃ y ∈ openSegment ℝ (x (r 0)) (x (r 2)), ∃ z ∈ openSegment ℝ (x (r 1)) (x (r 3)), ∃ t : ℝ, 0 ≤ t ∧ y - z = t • u) ∧
+    ∃ p ∈ segment ℝ (x (r 0)) (x (r 2)), ∃ q ∈ segment ℝ (x (r 1)) (x (r 3)), ∃ s : ℝ, 0 < s ∧ p - q = s • d
+
+/-- **Two views that talk back to each other.** In the view `u` the direction `v` rises, and in the view `v` the direction `-u` rises. (Each view is the difference of two points of the solid: `v` points from
+one diagonal of the outline at `u` to the other one, and `u` from one diagonal of the outline at `v` to the other one.) Then the solid is locally Rupert, for all lengths and angles. The number of
+vertices is arbitrary.
+
+Why: The height of `v` in the view `u` is `⟪v, u⟫`. This is also the height of `u` in the view `v`: The product is symmetric. Suppose that the solid is not locally Rupert. In a quadrilateral outline the
+diagonal in front is then higher than the other one, with all its points. So the first view says that `⟪v, u⟫` is positive, and the second view says that it is negative. No length or angle is needed for this
+contradiction. -/
+def ReciprocalViewsAreLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (u v : ℝ³), RisesInView x u v → RisesInView x v (-u) → IsLocallyRupert (Finset.univ.image x)
+
+/-- **Views that no metric allows.** In each view `u i` the direction `w i` rises. If the quadratic form `∑ i, ⟪w i, y⟫ * ⟪u i, y⟫` is nowhere positive, then the solid is locally Rupert. (One of the `w i` must
+not be zero.) This condition is about the shape only: As `y` varies, `⟪·, y⟫` is an arbitrary linear function.
+
+For two views with `w 0 = u 1` and `w 1 = -u 0` the form is zero. This is `ReciprocalViewsAreLocallyRupert`.
+
+Why: If the solid is not locally Rupert, then `0 < ⟪w i, u i⟫` for all `i` with `w i ≠ 0`. The sum of these numbers is the trace of the form, that is, the sum of its values at three perpendicular unit
+vectors `y`. So it is not positive. -/
+def ViewsWithoutMetricAreLocallyRupert : Prop :=
+  ∀ (n k : ℕ) (x : Fin n → ℝ³) (u w : Fin k → ℝ³), (∀ i, RisesInView x (u i) (w i)) → (∃ i, w i ≠ 0) →
+    (∀ y : ℝ³, ∑ i, ⟪w i, y⟫ * ⟪u i, y⟫ ≤ 0) → IsLocallyRupert (Finset.univ.image x)
+
+/-- **The middle pair of an octahedron with a cap.** The solid has the tip `0`, its three neighbors `e 0`, `e 1`, `e 2`, and three more vertices `q 0`, `q 1`, `q 2` in the cone of the `e i` (`a i j` are the
+coordinates). The three faces at the tip are `0`, `e i`, `e j`. The other faces are `e j`, `e k`, `q i` (normal `f i`), `e i`, `q j`, `q k` (normal `g i`), for `{i, j, k} = {0, 1, 2}`, and
+`q 0`, `q 1`, `q 2` (normal `h`). The normals are scaled such that the product is `1` on the face, and it is less than `1` at all other vertices.
+
+The three segments from `e i` to `q i` are the pairs. Let `P` and `R` be two points inside the middle pair, from `e 1` to `q 1`. We look along `u = q 2 - P` and along `v = q 0 - R`. Suppose:
+* The faces `f 0`, `f 1`, `g 2` are hidden in the view `u`, and the third coordinate of `u` is positive.
+* The faces `f 2`, `f 1`, `g 0` are hidden in the view `v`, and the first coordinate of `v` is positive.
+* The tetrahedra `e 0, q 0, e 1, q 1` and `e 1, q 1, e 2, q 2` have the same orientation, or one of them is flat. (So if the pair `0` is in front of the pair `1` in the view `u`, then the pair `1` is in front
+  of the pair `2` in the view `v`, and conversely.)
+
+Then the solid is locally Rupert, for all lengths and angles. For given `P` each condition on `u` is one linear inequality for the place of `P` on the segment, so the good places form an interval. The
+same holds for `R` and `v`. An example is `cyclic_isLocallyRupert` in `MinimalityExtra/ReciprocalViews.lean`.
+
+Why: In the view `u` the outline is `e 0, q 1, q 0, e 1`. Its diagonals are the pairs `0` and `1`, and `v` points from one to the other. In the view `v` the outline is `e 2, q 1, q 2, e 1`. Its
+diagonals are the pairs `2` and `1`, and `u` points from one to the other. If the pair `0` is in front of `1`, and `1` in front of `2`, then `v` rises in the view `u`, and `-u` rises in the view `v`. This
+is impossible for a solid that is not locally Rupert (`ReciprocalViewsAreLocallyRupert`). In the other case both signs change. -/
+def MiddlePairIsLocallyRupert : Prop :=
+  ∀ (e q f g : Fin 3 → ℝ³) (h : ℝ³) (a : Fin 3 → Fin 3 → ℝ) (s r : ℝ), LinearIndependent ℝ e → (∀ i, q i = ∑ j, a i j • e j) → (∀ i j, 0 < a i j) →
+    (∀ i, ⟪f i, q i⟫ = 1 ∧ ⟪f i, e i⟫ < 1 ∧ ∀ j ≠ i, ⟪f i, e j⟫ = 1 ∧ ⟪f i, q j⟫ < 1) →
+    (∀ i, ⟪g i, e i⟫ = 1 ∧ ⟪g i, q i⟫ < 1 ∧ ∀ j ≠ i, ⟪g i, q j⟫ = 1 ∧ ⟪g i, e j⟫ < 1) →
+    (∀ i, ⟪h, q i⟫ = 1 ∧ ⟪h, e i⟫ < 1) →
+    0 < s → s < 1 → 0 < r → r < 1 →
+    let u := q 2 - ((1 - s) • e 1 + s • q 1)
+    let v := q 0 - ((1 - r) • e 1 + r • q 1)
+    ⟪f 0, u⟫ < 0 → ⟪f 1, u⟫ < 0 → ⟪g 2, u⟫ < 0 → s * a 1 2 < a 2 2 →
+    ⟪f 2, v⟫ < 0 → ⟪f 1, v⟫ < 0 → ⟪g 0, v⟫ < 0 → r * a 1 0 < a 0 0 →
+    0 ≤ det3 (q 0 - e 0) (q 1 - e 1) (e 0 - e 1) * det3 (q 1 - e 1) (q 2 - e 2) (e 1 - e 2) →
+    IsLocallyRupert (Finset.univ.image ![e 0, e 1, e 2, q 0, q 1, q 2, 0])
+
+end ReciprocalViews
 
 end MinimalityExtra

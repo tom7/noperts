@@ -169,6 +169,8 @@ public import MinimalityExtra.ParallelogramSection
 public import MinimalityExtra.RoofSection
 public import MinimalityExtra.LeverAlongAnEdge
 public import MinimalityExtra.FoldedRoof
+public import MinimalityExtra.ReciprocalViews
+public import MinimalityExtra.TiltedRoof
 public import MinimalityExtra.ContactMirror
 public import MinimalityExtra.AffineFamilyNear
 public import MinimalityExtra.EdgeSlab
@@ -2326,3 +2328,19 @@ theorem MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric : Mini
 
 /-- info: 'MinimalityExtra.roof_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.roof_isLocallyRupert
+
+/-- info: 'MinimalityExtra.tiltedRoofIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tiltedRoofIsLocallyRupert
+
+-- Two views that talk back to each other, and the middle pair of a capped octahedron.
+/-- info: 'MinimalityExtra.viewsWithoutMetricAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewsWithoutMetricAreLocallyRupert
+
+/-- info: 'MinimalityExtra.reciprocalViewsAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.reciprocalViewsAreLocallyRupert
+
+/-- info: 'MinimalityExtra.middlePairIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.middlePairIsLocallyRupert
+
+/-- info: 'MinimalityExtra.cyclic_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cyclic_isLocallyRupert
