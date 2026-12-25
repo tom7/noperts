@@ -168,6 +168,7 @@ public import MinimalityExtra.MirrorViews
 public import MinimalityExtra.ParallelogramSection
 public import MinimalityExtra.RoofSection
 public import MinimalityExtra.ContactMirror
+public import MinimalityExtra.AffineFamilyNear
 public import MinimalityExtra.EdgeSlab
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
@@ -2250,9 +2251,6 @@ theorem MinimalityExtra.edgeNextToTheTipIsLocallyRupert : MinimalityExtra.EdgeNe
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.roofIsRupert
 
 -- Passages with a copy that has two or three points in common with the solid.
-theorem MinimalityExtra.copyWithContactsOnASegmentIsRupert : MinimalityExtra.CopyWithContactsOnASegmentIsRupert :=
-  fun _ _ hg _ _ _ hp hq hm h => MinimalityExtra.ContactPassage.isRupert_of_segment hg hp hq hm h
-
 theorem MinimalityExtra.copyWithContactsInATriangleIsRupert : MinimalityExtra.CopyWithContactsInATriangleIsRupert :=
   fun _ hV _ hg _ _ _ _ h₀ h₁ h₂ hc h => MinimalityExtra.ContactPassage.isRupert_of_triangle hg h₀ h₁ h₂ hV
     (MinimalityExtra.ContactPassage.cross_ne_zero_of_not_collinear hc) h
@@ -2262,9 +2260,6 @@ theorem MinimalityExtra.chordAndTwoVerticesIsRupert : MinimalityExtra.ChordAndTw
 
 theorem MinimalityExtra.movedVertexInSeptopertFamilyIsRupert : MinimalityExtra.MovedVertexInSeptopertFamilyIsRupert :=
   fun _ _ _ _ _ hli hn hi h1 h2 hz hzx hZ hZX hX hne => MinimalityExtra.ContactMirror.isRupert_of_moved_vertex hli hn hi h1 h2 hz hzx hZ hZX hX hne
-
-/-- info: 'MinimalityExtra.copyWithContactsOnASegmentIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.copyWithContactsOnASegmentIsRupert
 
 /-- info: 'MinimalityExtra.copyWithContactsInATriangleIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.copyWithContactsInATriangleIsRupert
@@ -2283,3 +2278,32 @@ theorem MinimalityExtra.movedVertexInSeptopertFamilyIsRupert : MinimalityExtra.M
 
 /-- info: 'MinimalityExtra.ContactMirror.example_moved_vertex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ContactMirror.example_moved_vertex
+
+-- Affine images of the Septopert's family.
+theorem MinimalityExtra.copyWithContactsOnAnySegmentIsRupert : MinimalityExtra.CopyWithContactsOnAnySegmentIsRupert :=
+  fun _ hV _ hg _ _ _ hp hq h => MinimalityExtra.AffineFamily.isRupert_of_any_segment hg hV hp hq h
+
+theorem MinimalityExtra.affineImageOfSeptopertFamilyIsRupertOrSymmetric : MinimalityExtra.AffineImageOfSeptopertFamilyIsRupertOrSymmetric :=
+  fun p _ _ hli hz hzx h1 h hN => MinimalityExtra.AffineFamily.symmetric_of_not_isRupert
+    (by convert hli using 1; funext i; fin_cases i <;> rfl) hz hzx h1 (h 0 1 (by decide)) (h 1 2 (by decide)) (h 2 0 (by decide)) hN
+
+theorem MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric : MinimalityExtra.AffineImageNearSeptopertFamilyIsRupertOrSymmetric :=
+  fun e x z f hli h1 hg hz hz' hx hxz h0 hf hN => MinimalityExtra.AffineFamily.symmetric_of_affine_image e x z f hli h1 hg hz hz' hx hxz h0 hf hN
+
+/-- info: 'MinimalityExtra.copyWithContactsOnAnySegmentIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.copyWithContactsOnAnySegmentIsRupert
+
+/-- info: 'MinimalityExtra.affineImageOfSeptopertFamilyIsRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.affineImageOfSeptopertFamilyIsRupertOrSymmetric
+
+/-- info: 'MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric
+
+/-- info: 'MinimalityExtra.AffineFamily.isLocallyRupert_of_chords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AffineFamily.isLocallyRupert_of_chords
+
+/-- info: 'MinimalityExtra.AffineFamily.close_of_box' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AffineFamily.close_of_box
+
+/-- info: 'MinimalityExtra.AffineFamily.example_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AffineFamily.example_affine

@@ -6926,24 +6926,7 @@ section CopiesWithContacts
 
 open scoped RealInnerProductSpace
 
-/-- **A passage with contacts on a segment.** Let `g V` be a congruent copy of the solid `V`. The isometry `g` can be a rotation or a reflection, with any translation. Look
-along `w`. Each vertex of the copy is
-- strictly inside the shadow of `V` (the line through it parallel to `w` meets the interior of `V`), or
-- on the segment from `p` to `q`, where `p` and `q` are points of `V` (for example two vertices).
-
-If the middle of `p` and `q` is strictly inside the shadow, too, then `V` is Rupert.
-
-For example, reflect `V` in a plane through two vertices `p`, `q`. If these are two opposite corners of a strictly convex quadrilateral of vertices in the shadow, then their middle is strictly
-inside, and only the other vertices of the copy have to be checked. The number of vertices of `V` does not matter.
-
-Why: Change the view a little such that the segment is not parallel to the screen. Then a small rotation makes its shadow shorter and keeps its direction on the screen. After a
-translation, both ends are strictly between the old ends. The other vertices are still inside, if all changes are small. -/
-def CopyWithContactsOnASegmentIsRupert : Prop :=
-  ∀ (V : Finset ℝ³) (g : ℝ³ → ℝ³), Isometry g → ∀ w p q : ℝ³, p ∈ convexHull ℝ (V : Set ℝ³) → q ∈ convexHull ℝ (V : Set ℝ³) →
-    (∃ t : ℝ, midpoint ℝ p q + t • w ∈ interior (convexHull ℝ (V : Set ℝ³))) →
-    (∀ x ∈ V, g x ∈ segment ℝ p q ∨ ∃ t : ℝ, g x + t • w ∈ interior (convexHull ℝ (V : Set ℝ³))) → IsRupert V
-
-/-- **A passage with contacts in a triangle.** As in `CopyWithContactsOnASegmentIsRupert`, let `g V` be a congruent copy of `V`, maybe reflected. Let `p₀`, `p₁`, `p₂` be three points of the solid that
+/-- **A passage with contacts in a triangle.** Let `g V` be a congruent copy of the solid `V`. The isometry `g` can be a rotation or a reflection, with any translation. Let `p₀`, `p₁`, `p₂` be three points of the solid that
 are not on a line. If each vertex of the copy is in the triangle `p₀ p₁ p₂` or strictly inside the shadow of `V` along `w`, then `V` is Rupert. For example, `p₀`, `p₁`, `p₂` are three
 vertices of both `V` and `g V`. It does not matter which vertices of `V` the isometry maps to them.
 
@@ -6963,7 +6946,7 @@ independent. Project `C` to the plane spanned by `t` and `a`. Suppose that the f
 Why: Look along `r • t + a`. Then the four vertices are the corners of a quadrilateral, and `M` is on both diagonals. The inequalities say that all remaining vertices are strictly inside. Reflect the solid in
 the plane through `M + t`, `M + a` and `M`. This exchanges `j` and `-j`, so the remaining vertices of the copy are strictly inside, too. The ends of the chord go
 exactly to each other's place on the screen. Tilt the view a little towards `C` or `-C`, depending on the sign of `d`. Then the chord of the copy looks shorter than the chord of the solid, and only the contacts
-`M + t` and `M + a` are left (`CopyWithContactsOnASegmentIsRupert`). If `d = 0`, the reflection only exchanges the ends of the chord, and these contacts stay. -/
+`M + t` and `M + a` are left (`CopyWithContactsOnAnySegmentIsRupert`). If `d = 0`, the reflection only exchanges the ends of the chord, and these contacts stay. -/
 def ChordAndTwoVerticesIsRupert : Prop :=
   ∀ (V : Finset ℝ³) (M t a C : ℝ³) (r d : ℝ), LinearIndependent ℝ ![C, t, a] → 0 < r → d ≠ 0 →
     ⟪C - d • (r • t + a), t⟫ = 0 → ⟪C - d • (r • t + a), a⟫ = 0 → M + t ∈ V → M + a ∈ V → M + C ∈ V → M - C ∈ V →
@@ -6988,5 +6971,57 @@ def MovedVertexInSeptopertFamilyIsRupert : Prop :=
     IsRupert {0, p 0, p 1, p 2, Z • p 0 + X • p 1 + X • p 2, x • p 0 + z • p 1 + x • p 2, x • p 0 + x • p 1 + z • p 2}
 
 end CopiesWithContacts
+
+section AffineImagesOfTheFamily
+
+open scoped RealInnerProductSpace
+
+/-- **A passage with contacts on any segment.** Let `g V` be a congruent copy of the solid `V`; `g` can be a rotation or a reflection, with any translation. Look along `w`. If each vertex of the copy is strictly inside the shadow of `V`
+or on the segment from `p` to `q`, where `p` and `q` are points of `V`, then `V` is Rupert. The solid must have interior points.
+
+For example, reflect `V` in a plane through two vertices `p`, `q`. Then only the other vertices of the copy have to be checked. The segment can be a diagonal or a side of the outline.
+
+Why: Apply `CopyWithContactsInATriangleIsRupert` to the triangle of `p`, `q` and any third point of the solid that is not on their line. The third point need not be a contact. -/
+def CopyWithContactsOnAnySegmentIsRupert : Prop :=
+  ∀ V : Finset ℝ³, (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → ∀ g : ℝ³ → ℝ³, Isometry g → ∀ w p q : ℝ³,
+    p ∈ convexHull ℝ (V : Set ℝ³) → q ∈ convexHull ℝ (V : Set ℝ³) →
+    (∀ x ∈ V, g x ∈ segment ℝ p q ∨ ∃ t : ℝ, g x + t • w ∈ interior (convexHull ℝ (V : Set ℝ³))) → IsRupert V
+
+/-- **Affine images of the Septopert's family: Rupert or symmetric.** The solid has the vertices `0`, `p 0`, `p 1`, `p 2`, and three more vertices with the coordinates `(z, x, x)`, `(x, z, x)`, `(x, x, z)`
+in the basis `p 0`, `p 1`, `p 2`. The basis can have any lengths and angles, so in general the solid has no symmetry. Suppose that `0 < z < x` and `1 < x + z`, and that the squares of the three
+lengths do not differ too much: For all `i ≠ j`, `(2 x + z - 1) |‖p i‖² - ‖p j‖²| < (1 - x) ‖p i - p j‖²`. (So `x < 1`.) If the solid is not Rupert, then the three vectors have the same length and
+the same angles. Then every permutation of the three indices comes from a motion or a reflection that fixes `0`, and the solid is in the family of the Septopert.
+
+The Septopert has `x = 11 / 14`, `z = 2 / 7`, and three vectors of the same length at right angles. There the hypothesis is `|‖p i‖² - ‖p j‖²| < ‖p i - p j‖² / 4`. It is a Nopert, so the exception is necessary.
+The hypotheses do not depend on the scale. For `77/100 ≤ x ≤ 81/100` and `1/4 ≤ z ≤ 31/100` it is enough that all `‖p i‖²` are between `91/100` and `109/100` and all `|⟪p i, p j⟫|` are at most
+`1/10`.
+
+Why: First look nearly along `p 0 - p 1`. The edge from `p 0` to `p 1` and the one between the two opposite vertices are parallel, so both are seen from the end. If `p 0 - p 1` is not perpendicular to
+`p 2`, tilt the view toward `p 2` such that the outline has one hill, with the peak at `p 0` (or exchange `p 0` and `p 1`). So the solid is locally Rupert (`OneHillNextToAViewIsLocallyRupert`). It remains the
+case that the three products `⟪p i, p j⟫` are equal. Suppose that `p 1` is longer than `p 0`. The reflection that exchanges the directions of `p 0` and `p 1` fixes `0` and `p 2`. It moves `p 0` to a
+point of the edge from `p 0` to `p 1`, and `p 1` to a point beyond `p 0` on the same line. Look nearly along `p 0 - u p 1`, for a suitable `u` between `0` and `1`. The outline is `0`, `p 1`,
+`z p 0 + x p 1 + x p 2`, `p 2`, and all vertices of the copy except `0` and `p 2` are strictly inside. So `CopyWithContactsOnAnySegmentIsRupert` applies. -/
+def AffineImageOfSeptopertFamilyIsRupertOrSymmetric : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (x z : ℝ), LinearIndependent ℝ p → 0 < z → z < x → 1 < x + z →
+    (∀ i j, i ≠ j → (2 * x + z - 1) * |‖p i‖ ^ 2 - ‖p j‖ ^ 2| < (1 - x) * ‖p i - p j‖ ^ 2) →
+    ¬ IsRupert {0, p 0, p 1, p 2, z • p 0 + x • p 1 + x • p 2, x • p 0 + z • p 1 + x • p 2, x • p 0 + x • p 1 + z • p 2} →
+    (‖p 0‖ = ‖p 1‖ ∧ ‖p 1‖ = ‖p 2‖) ∧ ⟪p 0, p 1⟫ = ⟪p 1, p 2⟫ ∧ ⟪p 1, p 2⟫ = ⟪p 0, p 2⟫
+
+/-- **An affine map close to the identity cannot give a new Nopert.** Take a member of the Septopert's family: the apex `0`, its neighbors `e 0`, `e 1`, `e 2` at distance `1`, with angles of at least 90
+degrees at the apex (they need not be equal), and the three vertices with the coordinates `(z, x, x)`, `(x, z, x)`, `(x, x, z)`. The parameters satisfy `0 < z ≤ 31/100`, `x ≤ 81/100` and `1 < x + z`. Apply an affine map that moves each
+of the four points `0`, `e 0`, `e 1`, `e 2` by at most `1/25`. If the image is not Rupert, then the images of `e 0`, `e 1`, `e 2` have the same distance from the image of the apex, and the same distance from each
+other. So the image has the symmetry of a triangular pyramid, too, and is similar to a member of the family.
+
+The Septopert belongs to this family, with `x = 11 / 14`, `z = 2 / 7` and right angles.
+
+Why: The bound `1/25` implies the hypotheses of `AffineImageOfSeptopertFamilyIsRupertOrSymmetric`. -/
+def AffineImageNearSeptopertFamilyIsRupertOrSymmetric : Prop :=
+  ∀ (e : Fin 3 → ℝ³) (x z : ℝ) (f : ℝ³ ≃ᵃ[ℝ] ℝ³), LinearIndependent ℝ e → (∀ i, ‖e i‖ = 1) → (∀ i j, i ≠ j → ⟪e i, e j⟫ ≤ 0) →
+    0 < z → z ≤ 31 / 100 → x ≤ 81 / 100 → 1 < x + z → dist (f 0) 0 ≤ 1 / 25 → (∀ i, dist (f (e i)) (e i) ≤ 1 / 25) →
+    ¬ IsRupert (Finset.image f {0, e 0, e 1, e 2, z • e 0 + x • e 1 + x • e 2, x • e 0 + z • e 1 + x • e 2, x • e 0 + x • e 1 + z • e 2}) →
+    (dist (f (e 0)) (f 0) = dist (f (e 1)) (f 0) ∧ dist (f (e 1)) (f 0) = dist (f (e 2)) (f 0)) ∧
+      dist (f (e 0)) (f (e 1)) = dist (f (e 1)) (f (e 2)) ∧ dist (f (e 1)) (f (e 2)) = dist (f (e 0)) (f (e 2))
+
+end AffineImagesOfTheFamily
 
 end MinimalityExtra
