@@ -139,6 +139,8 @@ public import MinimalityExtra.ThreefoldSideWall
 public import MinimalityExtra.ThreefoldNotLocallyRupert
 public import MinimalityExtra.SidePlane
 public import MinimalityExtra.PentagonLevelSide
+public import MinimalityExtra.TricappedWideAngle
+public import MinimalityExtra.ThreefoldBoxes
 public import MinimalityExtra.ShadowLevelChord
 public import MinimalityExtra.QuadOutline
 public import MinimalityExtra.CommonDepth
@@ -1634,3 +1636,18 @@ info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: 
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.quadrilateralOutlineAlternates
 /-- info: 'MinimalityExtra.bipyramidHasQuadrilateralShadows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidHasQuadrilateralShadows
+
+/-- info: 'MinimalityExtra.oppositeQuadrantsAtDiagonalIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oppositeQuadrantsAtDiagonalIsLocallyRupert
+
+/-- info: 'MinimalityExtra.pentagonWithLevelSideAndAcuteAnglesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonWithLevelSideAndAcuteAnglesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.tricappedNopertsHaveAWideAngleInAPentagon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedNopertsHaveAWideAngleInAPentagon
+
+/-- info: 'MinimalityExtra.tricappedNopertsHaveAWideAngleIfBaseIsHidden' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedNopertsHaveAWideAngleIfBaseIsHidden
+
+/-- info: 'MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_check' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_check

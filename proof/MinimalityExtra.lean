@@ -4994,6 +4994,70 @@ def TricappedNopertsHaveAWideAngleAtASide : Prop :=
     0 < ⟪x 2 - x 1, x 0 - x 6⟫ → 0 < ⟪x 2 - x 1, x 5 - x 0⟫ →
     Real.pi / 2 ≤ EuclideanGeometry.angle (x 2) (x 1) (x 6) ∨ Real.pi / 2 ≤ EuclideanGeometry.angle (x 1) (x 2) (x 5)
 
+/-- **Two perpendicular planes through a diagonal.** Let `a` and `b` be vertices of a solid, and let `u` and `w` be two directions such that `u`, `w` and `ab` are perpendicular
+to each other. So the planes through `ab` perpendicular to `u` and to `w` divide space into four quadrants. Look along `u`. Suppose that each other vertex is hidden
+strictly inside the shadow, or else its foot on the line `ab` is strictly between `a` and `b`, and it is strictly inside one of two opposite quadrants (the same two
+for all vertices). Then the solid is locally Rupert. At least one vertex must be off the plane perpendicular to `w`.
+
+If no vertex is hidden and all are in one quadrant, then `ab` is an edge with an acute angle.
+
+Why: Turn the solid about the line `ab`. On the screen each vertex moves perpendicular to `ab`. In one of the two quadrants it moves to one side, and in the other to the other
+side, always toward the line `ab`. An outline corner whose foot is between `a` and `b` moves into the shadow in this way, since it moves toward a point of the
+segment `ab`. -/
+def OppositeQuadrantsAtDiagonalIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (a b u w : ℝ³), a ∈ V → b ∈ V → u ≠ 0 → ⟪b - a, u⟫ = 0 → ⟪b - a, w⟫ = 0 → ⟪w, u⟫ = 0 → (∃ v ∈ V, ⟪w, v - a⟫ ≠ 0) →
+    (∀ v ∈ V, v ≠ a → v ≠ b → (∃ t : ℝ, v + t • u ∈ interior (convexHull ℝ (V : Set ℝ³))) ∨
+      0 < ⟪b - a, v - a⟫ ∧ ⟪b - a, v - b⟫ < 0 ∧ 0 < ⟪u, v - a⟫ * ⟪w, v - a⟫) → IsLocallyRupert V
+
+/-- **A pentagon with a level side and two acute angles.** The same as `PentagonWithLevelSideIsLocallyRupert`, but only two conditions on the feet: The angles
+between the level side `r 0`, `r 1` and the segments from its ends to the next corners are acute.
+
+Why: The outline is convex, and the feet of the two neighbors are on the inner side of the ends. So the feet of all corners are in order. -/
+def PentagonWithLevelSideAndAcuteAnglesIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (u : ℝ³) (r : Fin 5 → Fin 7), Function.Injective r → HasOutline x u r → ⟪u, x (r 1) - x (r 0)⟫ = 0 →
+    ((∀ i, 0 ≤ ⟪u, x (r i) - x (r 0)⟫) ∨ ∀ i, ⟪u, x (r i) - x (r 0)⟫ ≤ 0) →
+    ⟪x (r 1) - x (r 0), x (r 2) - x (r 1)⟫ < 0 → 0 < ⟪x (r 1) - x (r 0), x (r 4) - x (r 0)⟫ → IsLocallyRupert (Finset.univ.image x)
+
+/-- **A wide angle in a pentagon, for a tetrahedron with three caps.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, and it is
+not locally Rupert. Let `ab` be a side of the base `123`. Look perpendicular to the plane through `a`, `b` and the hub `0`. Suppose that the outline is
+the pentagon `a b p 0 q` around the third corner of the base, where `p` and `q` are the caps on the other two faces at the hub. Then one of the angles `baq` and `abp` is not acute.
+
+This is `TricappedNopertsHaveAWideAngleAtASide` without the conditions on the heights and on the foot of `0`, and for all three sides.
+
+Why: The faces at the edges `0a` and `0b` show that `p` and `q` are both on the other side of the plane `0ab` than the third cap. Use
+`PentagonWithLevelSideAndAcuteAnglesIsLocallyRupert`. -/
+def TricappedNopertsHaveAWideAngleInAPentagon : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ s ∈ ({(1, 2, 5, 6), (2, 3, 6, 4), (1, 3, 5, 4)} : Finset (Fin 7 × Fin 7 × Fin 7 × Fin 7)),
+      let (a, b, p, q) := s
+      ∀ u, ⟪u, x a - x 0⟫ = 0 → ⟪u, x b - x 0⟫ = 0 → HasOutline x u ![a, b, p, 0, q] →
+        Real.pi / 2 ≤ ∠ (x b) (x a) (x q) ∨ Real.pi / 2 ≤ ∠ (x a) (x b) (x p)
+
+/-- **A wide angle at a side of the base, without an outline.** The solid is the same as in `TricappedNopertsHaveAWideAngleInAPentagon`. Let `ab` be a side of the base `123`, and `k`
+the cap on `0ab`. Look perpendicular to the plane `0ab`, from the side of `k`. Suppose that the base is hidden. In other words, the tetrahedron `0123` has an acute
+angle at the edge `ab`, and the foot of the hub on the plane of the base is on the inner side of `ab`. Suppose also that the face `abk` is hidden (then `k` projects
+beyond `ab`), or that the other two faces at `k` are visible (then `k` does not project beyond `0a` or `0b`). Then there is a vertex `j` such that one of the angles `baj` and `abj` is not acute.
+
+The foot of the hub cannot be beyond all three sides of the base. So the first condition is true for at least one side.
+
+Why: Otherwise the feet of all vertices on the line `ab` are between `a` and `b`. In the shadow, all vertices except `k` are on one side of `ab`, and in space all of them except
+the hub are below the plane `0ab`. Tilt the view a little, so that the hub gets lower too. The cap is above, and it is hidden or on the other side of `ab`.
+Then turn the solid about `ab` (`OppositeQuadrantsAtDiagonalIsLocallyRupert`). -/
+def TricappedNopertsHaveAWideAngleIfBaseIsHidden : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ s ∈ ({(1, 2, 4), (2, 3, 5), (1, 3, 6)} : Finset (Fin 7 × Fin 7 × Fin 7)),
+      let (a, b, k) := s
+      ∀ u m l n n', ⟪u, x a - x 0⟫ = 0 → ⟪u, x b - x 0⟫ = 0 → 0 < ⟪u, x k - x 0⟫ →
+        IsOuterNormal x {1, 2, 3} m → IsOuterNormal x {a, b, k} l → IsOuterNormal x {0, a, k} n → IsOuterNormal x {0, b, k} n' →
+        ⟪m, u⟫ < 0 → ⟪l, u⟫ < 0 ∨ 0 < ⟪n, u⟫ ∧ 0 < ⟪n', u⟫ →
+        ∃ j, j ≠ a ∧ j ≠ b ∧ (Real.pi / 2 ≤ ∠ (x b) (x a) (x j) ∨ Real.pi / 2 ≤ ∠ (x a) (x b) (x j))
+
 /-- **A vertex of degree 3 with a quadrilateral shadow.** Let `c` be a vertex of a solid with exactly three neighbors `d`, `p`, `r`. Look along the edge from `c` to `d`.
 Suppose that the shadow has at most four corners: `c`, `p`, `r` and perhaps one more vertex `q`, and that all other vertices except `d` project
 into its interior. If one of the angles `pcd` and `rcd` is acute, then the solid is locally Rupert.

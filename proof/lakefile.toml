@@ -394,3 +394,8 @@ globs = ["Small8.+"]
 name = "checkSmall8Far"
 root = "checkSmall8Far"
 buildType = "release"
+
+[[lean_exe]]
+name = "checkSevenFacesThreefold"
+root = "checkSevenFacesThreefold"
+buildType = "release"
