@@ -83,6 +83,11 @@ globs = ["SeptopertFamilyKernel.+"]
 name = "Septopert"
 globs = ["Septopert", "Septopert.+"]
 
+# Optional, and not in the default targets: the compact kernel-checked proof (in progress).
+[[lean_lib]]
+name = "CompactSeptopert"
+globs = ["CompactSeptopert.+"]
+
 [[lean_lib]]
 name = "SeptopertShell"
 globs = ["SeptopertShell", "SeptopertShell.+"]
