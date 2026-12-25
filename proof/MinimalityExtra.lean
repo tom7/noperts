@@ -6912,16 +6912,19 @@ noncomputable def roof (e f g : ℝ³) (r a b d : ℝ) : Fin 7 → ℝ³ :=
   ![e, -f + d • (a • e + b • f - g), -e, -(r • e) + g, r • e + g, f, -f]
 
 /-- **Roofs over a tetragon are Rupert.** Let `e`, `f`, `g` be any three independent vectors, with any lengths and angles. The solid has the base `e`, `f`, `-e`, `-f`, the
-ridge from `-r e + g` to `r e + g` above it, and one more vertex `-f + d (a e + b f - g)` a little below it. It is a bipyramid over a pentagon with the apexes `f` and `-f`.
-If the ridge has at least 9/10 of the length of the diagonal, and the last vertex is close to `-f` and displaced mostly toward `f`, then the solid is Rupert.
+ridge from `-r e + g` to `r e + g` above it, and one more vertex `-f + d (a e + b f - g)` a little below it. If the ridge is at most as long as the diagonal and has more than
+√3/2 of its length, and the last vertex is close to `-f` and displaced mostly toward `f`, then the solid is Rupert. For a ridge as long as the diagonal (`r = 1`), the
+condition for the displacement is only `|a| < b`. For shorter ridges `b - |a|` must be larger than `1 / r - 1`.
 
 Why: Suppose that it is not locally Rupert. Then in each quadrilateral outline two opposite corners are above the two others (`QuadrilateralOutlineAlternates`). Look at the
 outlines with the corners `±f`, one end of the base diagonal, and the opposite end of the ridge, and at those with `±f`, the last vertex and one end of the ridge. In the limits of these
 views, the inequalities say that `e` and `f` are perpendicular, that `g` is almost perpendicular to both, that `f` is not much longer than `e`, and that the roof is high: `⟪g, g⟫` is
-at least `3 r ⟪e, e⟫ + ⟪f, f⟫`. So the section through the ridge and the base diagonal `e` is large. It contains a parallelogram with the ridge as one side. The shadow along the edge
-from `e` to `r e + g` is a tetragon with the diagonals of the base. Turned by 45 degrees, it fits in the parallelogram (`ParallelogramSectionIsRupert`). -/
+at least `r (b + 1) ⟪e, e⟫ + ⟪f, f⟫`, so it is larger than `⟪e, e⟫ + ⟪f, f⟫`. So the section through the ridge and the base diagonal `e` is large. It contains a parallelogram with
+the ridge as one side. The shadow along `g` is a tetragon with the diagonals of the base. It fits in the parallelogram (`ParallelogramSectionIsRupert`), if it is turned by the
+right angle `t`: For `⟪e, e⟫ = 1` take `sin² t = (1 + ⟪f, f⟫) / 4`. Then both half diagonals have at most the height `sin t`, less than half the height of the roof. This is
+`(1 - ⟪f, f⟫)² ≥ 0`. The bound √3/2 is `cos t` for a very short diagonal `f`. -/
 def RoofIsRupert : Prop :=
-  ∀ (e f g : ℝ³) (r a b d : ℝ), LinearIndependent ℝ ![e, f, g] → 9 / 10 ≤ r → r ≤ 1 → 21 / 10 + |a| ≤ b → 0 < d → d * (b + 1) ≤ 1 →
+  ∀ (e f g : ℝ³) (r a b d : ℝ), LinearIndependent ℝ ![e, f, g] → √3 / 2 < r → r ≤ 1 → 1 < r * (b - |a| + 1) → 0 < d → d * (b + 1) ≤ 1 →
     IsRupert (Finset.univ.image (roof e f g r a b d))
 
 end ParallelogramSection
