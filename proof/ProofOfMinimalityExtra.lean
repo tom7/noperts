@@ -146,6 +146,7 @@ public import MinimalityExtra.AltitudeWall
 public import MinimalityExtra.AltitudeWallMirror
 public import MinimalityExtra.LeverPentagon
 public import MinimalityExtra.ClosingMoves
+public import MinimalityExtra.ClosingRotations
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.ChordRoom
@@ -1990,3 +1991,12 @@ theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWa
 -- Moves of the vertices that close all contacts.
 /-- info: 'MinimalityExtra.closingMoveKeepsNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.closingMoveKeepsNopert
+
+/-- info: 'MinimalityExtra.closingMoveKeepsNopertWithFreeMotions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.closingMoveKeepsNopertWithFreeMotions
+
+/-- info: 'MinimalityExtra.closableNopertIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.closableNopertIsNotIsolated
+
+/-- info: 'MinimalityExtra.independentWallsDoNotIsolate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.independentWallsDoNotIsolate
