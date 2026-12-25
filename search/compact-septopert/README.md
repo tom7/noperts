@@ -5,15 +5,16 @@ integer witnesses and then check them exactly.
 
 * `far.cc` (with `lpleaf.h`, `check.h`): the main cover, a tree of boxes over the views and relative rotations. `check.h` is a literal
   port of the Lean checker (`Check.lean`) to GMP, and a leaf is accepted only if that port accepts it. Output `far.txt` (12 roots);
-  `mkcert.py` turns it into `Cert.lean`.
+  `python3 mkcert.py far.txt` prints `Cert.lean`. The split axes are chosen by rollout: `-lev 2` tries every axis and compares the sizes of the
+  trees that the next simpler policy finds.
 * `local.cc` (with `chart.h`, `lpleaf.h`): the charts at the special views, where the cover above would never end. `runloc.sh` has
   the parameters. Output `cert/*.txt`. Equalities that hold for every witness are found from the dual solution and solved over the
-  rationals; only the free part is rounded.
+  rationals; only the free part is rounded. `mklocal.py` turns them into `LocalCert.lean`.
 * `vcert.py` checks `cert/*.txt` again with separate exact code; `cover.py` tests with random poses that the charts cover the
   neighbourhoods. They aren't part of the proof.
 
 Build: `g++ -std=gnu++20 -O3 -march=native far.cc -o far -lgmpxx -lgmp -lpthread`, and the same for `local.cc`.
-Run: `./far -d 30 -o far.txt` and `./runloc.sh`; each takes a few seconds.
+Run: `./far -d 32 -lev 2 -o far.txt` (a minute) and `./runloc.sh` (seconds).
 
 The idea of certifying whole boxes of poses with balanced witnesses comes from David Renshaw's NopertsRoundup; the leaf, the charts and the
 code here are new.

@@ -9,6 +9,7 @@
 #include <string>
 #include <memory>
 #include <map>
+#include <unordered_map>
 using namespace std;using chk::IBox;using chk::Cert;using chk::Bits;
 static const V3 V[7]={{-7,7,7},{7,-7,7},{7,7,-7},{3,-4,-4},{-4,3,-4},{-4,-4,3},{7,7,7}};
 static const V3 MI[3]={{0,1,-1},{-1,0,1},{1,-1,0}};static const double S=16384;
@@ -42,15 +43,26 @@ static bool roundCert(const IBox&ib,const DB&b,const V3*c,const double*pen,const
 struct Node{int kind=-1;Cert C;int sp=0;unique_ptr<Node> a,b;IBox box;double t=0;}; // 0-4 split, 5 leaf, 6 outside, 7 local, 9 open
 static double wt(const IBox&b,const DB&d,int i){double r=b.kind==0?max(.25,d.hi[4]):1,w[5]={1,1,r,r,1};return w[i]*(d.hi[i]-d.lo[i]);}
 static bool closeBox(const IBox&b,const DB&d,Node&N,double&t){N.box=b;if(chamberOut(b)){N.kind=6;return true;}int s=special(b,d);if(s>=0){N.kind=7;N.sp=s;return true;}V3 c[7];double pen[12];vector<MulId>ids;if(lpOf(b,d,c,pen,ids,t)&&roundCert(b,d,c,pen,ids,N.C)){N.kind=5;return true;}return false;}
-static unique_ptr<Node> solve(const IBox&b,int dep){auto N=make_unique<Node>();DB d=dbl(b);double t=-1;if(closeBox(b,d,*N,t))return N;N->t=t;bool fin=true;for(int i=0;i<5;i++)if(b.x[i][1]-b.x[i][0]>=2)fin=false;if(dep>=MAXD||fin){N->kind=9;static mutex m;lock_guard<mutex>g(m);printf("F %d %d %d",b.f,b.kind,b.neg);for(int i=0;i<5;i++)printf(" [%.5f %.5f]",d.lo[i],d.hi[i]);printf(" t %.3g\n",t);return N;}
- double bw=0,bs=-1e300;int ax=0;for(int i=0;i<5;i++)bw=max(bw,wt(b,d,i));for(int i=0;i<5;i++){if(wt(b,d,i)<bw/LKW||b.x[i][1]-b.x[i][0]<2)continue;double sc=0;for(int h=0;h<2;h++){IBox x=b;long m=(b.x[i][0]+b.x[i][1])/2;x.x[i][h?0:1]=m;DB e=dbl(x);if(chamberOut(x)||special(x,e)>=0){sc+=.02;continue;}V3 c[7];double tt,pen[12];vector<MulId>ids;lpOf(x,e,c,pen,ids,tt);sc+=min(tt,.01);}if(sc>bs){bs=sc;ax=i;}}
- IBox l=b,h=b;long m=(b.x[ax][0]+b.x[ax][1])/2;l.x[ax][1]=m;h.x[ax][0]=m;N->kind=ax;N->a=solve(l,dep+1);N->b=solve(h,dep+1);return N;}
+
+// ---- memoized boxes and rollout: size[L] = leaves of the tree that policy L finds; policy L+1 picks the axis with the least size[L]
+struct Key{uint64_t a,b;bool operator==(const Key&o)const{return a==o.a&&b==o.b;}};struct KH{size_t operator()(const Key&k)const{uint64_t x=k.a*0x9E3779B97F4A7C15ull^(k.b+0x632BE59BD9B4E019ull)*0xD6E8FEB86659FD93ull;return x^x>>31;}};
+static Key keyOf(const IBox&b){uint64_t a=b.f*4+b.kind*2+b.neg,c=0;for(int i=0;i<5;i++){uint64_t lo=b.x[i][0],w=__builtin_ctzl(b.x[i][1]-b.x[i][0]);uint64_t v=lo<<4|w;if(i<3)a=a<<20|v;else c=c<<20|v;}return{a,c};} // width is a power of 2
+struct Info{float t=0;bool closed=false,done=false;float sz[4]={0,0,0,0};signed char ax[4]={-1,-1,-1,-1};};
+static const int SH=256;static unordered_map<Key,Info,KH> MEM[SH];static mutex MM[SH];static int LEV=1;static float FREE=.15;
+static Info getI(const IBox&b){Key k=keyOf(b);int h=KH()(k)>>7&(SH-1);{lock_guard<mutex>g(MM[h]);auto it=MEM[h].find(k);if(it!=MEM[h].end())return it->second;}Info I;DB d=dbl(b);Node N;double t=0;I.closed=closeBox(b,d,N,t);I.t=min(t,0.);if(I.closed){I.t=N.kind==5?min(t,.01):.01;float c=N.kind==5?1:FREE;for(float&x:I.sz)x=c;}I.done=true;lock_guard<mutex>g(MM[h]);return MEM[h].emplace(k,I).first->second;}
+static void putI(const IBox&b,int L,float sz,int ax){Key k=keyOf(b);int h=KH()(k)>>7&(SH-1);lock_guard<mutex>g(MM[h]);auto&I=MEM[h][k];I.sz[L]=sz;I.ax[L]=ax;}
+static void halves(const IBox&b,int i,IBox&l,IBox&h){l=h=b;long m=(b.x[i][0]+b.x[i][1])/2;l.x[i][1]=m;h.x[i][0]=m;}
+static float size(const IBox&b,int L,int dep,int*axo=nullptr){Info I=getI(b);if(I.closed)return I.sz[0];if(I.ax[L]>=0){if(axo)*axo=I.ax[L];return I.sz[L];}if(dep>=MAXD)return 50;DB d=dbl(b);double bw=0;for(int i=0;i<5;i++)bw=max(bw,wt(b,d,i));int ax=0;IBox l,h;
+ if(L==0){double bs=-1e300;for(int i=0;i<5;i++){if(wt(b,d,i)<bw/LKW||b.x[i][1]-b.x[i][0]<2)continue;halves(b,i,l,h);double sc=getI(l).t+getI(h).t;if(sc>bs){bs=sc;ax=i;}}}
+ else{float bs=1e30;for(int i=0;i<5;i++){if(wt(b,d,i)<bw/9||b.x[i][1]-b.x[i][0]<2)continue;halves(b,i,l,h);float sc=size(l,L-1,dep+1)+size(h,L-1,dep+1);if(sc<bs){bs=sc;ax=i;}}}
+ halves(b,ax,l,h);float r=size(l,L,dep+1)+size(h,L,dep+1);putI(b,L,r,ax);if(axo)*axo=ax;return r;}
+static unique_ptr<Node> solve(const IBox&b,int dep){auto N=make_unique<Node>();DB d=dbl(b);double t=-1;if(closeBox(b,d,*N,t))return N;N->t=t;if(dep>=MAXD){N->kind=9;return N;}int ax=0;size(b,LEV,dep,&ax);IBox l,h;halves(b,ax,l,h);N->kind=ax;N->a=solve(l,dep+1);N->b=solve(h,dep+1);return N;}
 struct Task{IBox b;Node*n;int dep;};
 static void expand(Node*N,const IBox&b,int dep,int upto,vector<Task>&q){if(dep>=upto){q.push_back({b,N,dep});return;}DB d=dbl(b);double t;if(closeBox(b,d,*N,t))return;int ax=0;double bw=0;for(int i=0;i<5;i++)if(wt(b,d,i)>bw){bw=wt(b,d,i);ax=i;}IBox l=b,h=b;long m=(b.x[ax][0]+b.x[ax][1])/2;l.x[ax][1]=m;h.x[ax][0]=m;N->kind=ax;N->a=make_unique<Node>();N->b=make_unique<Node>();expand(N->a.get(),l,dep+1,upto,q);expand(N->b.get(),h,dep+1,upto,q);}
 struct Cnt{long l=0,lc=0,o=0,out=0,loc=0,z=0,kc[8]={},mu=0;};
 static void count(const Node&N,Cnt&c){if(N.kind<5){count(*N.a,c);count(*N.b,c);}else if(N.kind==5){if(N.C.con){c.l++;int k=0;for(auto&r:N.C.c)if(r[0]||r[1]||r[2])k++;c.kc[k]++;if(N.C.mul)c.mu++;if(N.box.kind==0&&N.box.x[4][0]==0)c.z++;}else c.lc++;}else if(N.kind==6)c.out++;else if(N.kind==7)c.loc++;else c.o++;}
 static void emitTree(const Node&N,Bits&o){if(N.kind<5){o.put(N.kind,3);emitTree(*N.a,o);emitTree(*N.b,o);}else if(N.kind==5)chk::emit(N.C,o);else if(N.kind==6){o.put(7,3);o.put(1,2);}else if(N.kind==7){o.put(7,3);o.put(2,2);o.put(N.sp,12);}else{o.put(7,3);o.put(2,2);o.put(4095,12);}}
-int main(int c,char**v){int th=16,up=6;string out;for(int i=1;i<c;i++){string a=v[i];auto val=[&]{return atof(v[++i]);};if(a=="-d")MAXD=val();else if(a=="-t")th=val();else if(a=="-w")LKW=val();else if(a=="-o")out=v[++i];else if(a=="-up")up=val();}
+int main(int c,char**v){int th=16,up=6;string out;for(int i=1;i<c;i++){string a=v[i];auto val=[&]{return atof(v[++i]);};if(a=="-d")MAXD=val();else if(a=="-t")th=val();else if(a=="-w")LKW=val();else if(a=="-o")out=v[++i];else if(a=="-up")up=val();else if(a=="-lev")LEV=val();}
  vector<unique_ptr<Node>>roots;vector<Task>q;for(int f=0;f<3;f++)for(int k=0;k<2;k++)for(int s=0;s<2;s++){IBox b{f,k,s==1,{{0,32768},{0,32768},{0,32768},{0,32768},{0,16384}}};roots.push_back(make_unique<Node>());expand(roots.back().get(),b,0,up,q);}
  atomic<size_t>nx{0};vector<thread>ts;for(int t=0;t<th;t++)ts.emplace_back([&]{for(;;){size_t i=nx++;if(i>=q.size())break;auto r=solve(q[i].b,q[i].dep);*q[i].n=move(*r);}});for(auto&t:ts)t.join();
  Cnt T;size_t bits=0;FILE*fo=out.size()?fopen(out.c_str(),"w"):nullptr;for(size_t i=0;i<roots.size();i++){Cnt C;count(*roots[i],C);count(*roots[i],T);Bits B;emitTree(*roots[i],B);bits+=B.b.size();const IBox&b=roots[i]->box;(void)b;if(fo){Z x=0;for(size_t j=0;j<B.b.size();j++)if(B.b[j])mpz_setbit(x.get_mpz_t(),j);fprintf(fo,"%zu %zu %zu 0x%s\n",i/4,i/2%2,i%2,x.get_str(16).c_str());}}if(fo)fclose(fo);
