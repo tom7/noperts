@@ -3,7 +3,6 @@ import Pipeline.OctaPackedSolutionTree
 import Pipeline.PackedLocalViewTree
 import Pipeline.KCapDecode
 import SnubCube
-import SnubCube.CurveFamily
 
 /-!
 Native executable that checks the snub cube's certificate data and, if it is
@@ -12,7 +11,7 @@ all valid, establishes `SnubCube.CertificatesValid`, and so
 coordinates, any similar copy, either chirality) is a nopert (`SnubCube.lean`).
 
 Usage:
-  constructSnubCube <tube manifest.txt> <chart directory> <cap certificate> [<curve cap certificate>]
+  constructSnubCube <tube manifest.txt> <chart directory> <cap certificate>
 
     Checks everything: the view cover, every tube table, all four chart
     tables and the cap certificate. On success it prints
@@ -48,11 +47,10 @@ private def readArtifact (directory name : String) : IO String :=
   IO.FS.readFile s!"{directory}/{name}"
 
 def main (args : List String) : IO Unit := do
-  let (manifestPath, directory, capPath, curvePath?) ← match args with
-    | [m, d, c] => pure (m, d, c, none)
-    | [m, d, c, e] => pure (m, d, c, some e)
+  let (manifestPath, directory, capPath) ← match args with
+    | [m, d, c] => pure (m, d, c)
     | _ => throw (IO.userError (
-        "usage: constructSnubCube <tube manifest.txt> <chart directory> <cap certificate> [<curve cap certificate>]\n" ++
+        "usage: constructSnubCube <tube manifest.txt> <chart directory> <cap certificate>\n" ++
         "(checks everything; see snub-cube.md)"))
   let packDir := (System.FilePath.mk manifestPath).parent.getD "."
   -- The cap certificate.
@@ -116,11 +114,3 @@ def main (args : List String) : IO Unit := do
   let _snub : ∀ V : Finset ℝ³, IsSnubCube V → IsNopert V := isNopert_of_certificatesValid hcv
   let _wikipedia : IsNopert snubCube := isNopert_snubCube_of_certificatesValid hcv
   IO.println "instantiated: IsNopert V for every snub cube V (none is Rupert)"
-  -- With a fourth argument: the curve of noperts that ends at the snub cube. The same tables, one more cap certificate.
-  if let some curvePath := curvePath? then
-    let charts := (decodeKCert (← IO.FS.lines curvePath)).charts
-    if h : (Curve.cert charts).checkPar = true then
-      let _curve := Curve.curve_of_noperts hcv charts (KCert.check_of_par _ h)
-      let _near : ∀ (w : ℝ) (h : Curve.Near w), IsNopert (Curve.V h) := _curve.1
-      IO.println "instantiated: a curve of pairwise non-similar noperts that ends at the snub cube"
-    else throw (IO.userError "the cap certificate of the curve is invalid")

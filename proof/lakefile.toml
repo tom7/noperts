@@ -152,7 +152,7 @@ buildType = "release"
 
 [[lean_exe]]
 name = "checkSnubCubeCurveCap"
-root = "checkSnubCubeCurveCap"
+root = "SideResults.checkSnubCubeCurveCap"
 buildType = "release"
 
 [[lean_exe]]
@@ -177,17 +177,17 @@ buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertM18ArcFit"
-root = "checkSeptopertM18ArcFit"
+root = "SideResults.checkSeptopertM18ArcFit"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertM18CapFit"
-root = "checkSeptopertM18CapFit"
+root = "SideResults.checkSeptopertM18CapFit"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertM18Far"
-root = "checkSeptopertM18Far"
+root = "SideResults.checkSeptopertM18Far"
 buildType = "release"
 
 [[lean_lib]]
@@ -196,67 +196,67 @@ globs = ["Small9.+"]
 
 [[lean_exe]]
 name = "checkSeptopertFar"
-root = "checkSeptopertFar"
+root = "SideResults.checkSeptopertFar"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertArcFit"
-root = "checkSeptopertArcFit"
+root = "SideResults.checkSeptopertArcFit"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkTriakisTetrahedronCapFit"
-root = "checkTriakisTetrahedronCapFit"
+root = "SideResults.checkTriakisTetrahedronCapFit"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkTriakisTetrahedronFar"
-root = "checkTriakisTetrahedronFar"
+root = "SideResults.checkTriakisTetrahedronFar"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertM12Far"
-root = "checkSeptopertM12Far"
+root = "SideResults.checkSeptopertM12Far"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertM12ArcFit"
-root = "checkSeptopertM12ArcFit"
+root = "SideResults.checkSeptopertM12ArcFit"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertM12CapFit"
-root = "checkSeptopertM12CapFit"
+root = "SideResults.checkSeptopertM12CapFit"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertClassicFar"
-root = "checkSeptopertClassicFar"
+root = "SideResults.checkSeptopertClassicFar"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertClassicCapFit"
-root = "checkSeptopertClassicCapFit"
+root = "SideResults.checkSeptopertClassicCapFit"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertCapFit"
-root = "checkSeptopertCapFit"
+root = "SideResults.checkSeptopertCapFit"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertFamilyCubes"
-root = "checkSeptopertFamilyCubes"
+root = "SideResults.checkSeptopertFamilyCubes"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertFamilyWithin"
-root = "checkSeptopertFamilyWithin"
+root = "SideResults.checkSeptopertFamilyWithin"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSmall9Far"
-root = "checkSmall9Far"
+root = "SideResults.checkSmall9Far"
 buildType = "release"
 
 [[lean_lib]]
@@ -265,7 +265,7 @@ globs = ["Small14.+"]
 
 [[lean_exe]]
 name = "checkSmall14Far"
-root = "checkSmall14Far"
+root = "SideResults.checkSmall14Far"
 buildType = "release"
 
 [[lean_exe]]
@@ -368,22 +368,22 @@ globs = ["NineFaces.+"]
 
 [[lean_exe]]
 name = "checkNineFacesFar"
-root = "checkNineFacesFar"
+root = "SideResults.checkNineFacesFar"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkChippedM18Far"
-root = "checkChippedM18Far"
+root = "SideResults.checkChippedM18Far"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkChippedM18ArcFit"
-root = "checkChippedM18ArcFit"
+root = "SideResults.checkChippedM18ArcFit"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkChippedM18CapFit"
-root = "checkChippedM18CapFit"
+root = "SideResults.checkChippedM18CapFit"
 buildType = "release"
 
 [[lean_lib]]
@@ -392,10 +392,10 @@ globs = ["Small8.+"]
 
 [[lean_exe]]
 name = "checkSmall8Far"
-root = "checkSmall8Far"
+root = "SideResults.checkSmall8Far"
 buildType = "release"
 
 [[lean_exe]]
 name = "checkSevenFacesThreefold"
-root = "checkSevenFacesThreefold"
+root = "SideResults.checkSevenFacesThreefold"
 buildType = "release"
