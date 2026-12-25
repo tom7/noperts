@@ -4112,6 +4112,29 @@ def OneHillNextToAViewIsLocallyRupert : Prop :=
       ⟪r (j - 1), u⟫ ≤ ⟪r j, u⟫ → ⟪r (j + 1), u⟫ ≤ ⟪r j, u⟫ → False) →
     IsLocallyRupert V
 
+/-- **From a view with one hill to the plane of a face.** Take a view `u` of a solid whose outline `r 0, r 1, …` has at most five corners, and suppose that it has one hill: No two corners
+that are not neighbors are both peaks (not lower than either neighbor). As in `OneHillNextToAViewIsLocallyRupert`, `F i` and `G i` are the outer normals of the visible and the hidden face at the
+side from `r i` to `r (i + 1)`. Then there is a view `u₀` in the plane of one of these faces, and a segment that ends at `u₀`, such that all other views on the segment have the same outline
+and one hill. So to find a view with one hill and at most five corners, it is enough to search arbitrarily close to the planes of the faces.
+
+Why: The views with this outline form a convex cone that contains no line. There are two strict linear inequalities that hold at `u` (perhaps after a small change of `u`) and that imply
+one hill at every view of the cone. Move `u` along a line on which both linear functions are constant. This line leaves the cone. For a quadrilateral, one inequality excludes that `r 0` and
+`r 2` are both peaks, and the other one excludes this for `r 1` and `r 3`. For a pentagon, the inequalities say that some corner `r i` is between its two neighbors in height, in the direction such
+that the other four corners cannot alternate. This direction depends only on the orientation of the tetrahedron of these four corners. The affine relation between the five corners shows that a view
+with one hill has such a corner. -/
+def OneHillReachesAFacePlane : Prop :=
+  ∀ (V : Finset ℝ³) (u : ℝ³) (k : ℕ) (r F G : ZMod k → ℝ³), 3 ≤ k → k ≤ 5 → Function.Injective r →
+    (∀ i, r i ∈ V ∧ ⟪F i, r (i + 1) - r i⟫ = 0 ∧ ⟪G i, r (i + 1) - r i⟫ = 0 ∧ 0 < det3 (F i) (G i) (r (i + 1) - r i)) →
+    (∀ i, ∀ w ∈ V, ⟪F i, w - r i⟫ ≤ 0 ∧ ⟪G i, w - r i⟫ ≤ 0 ∧
+      (⟪F i, w - r i⟫ = 0 → ⟪G i, w - r i⟫ = 0 → w = r i ∨ w = r (i + 1))) →
+    let outline := fun w => ∀ i, 0 < ⟪F i, w⟫ ∧ ⟪G i, w⟫ < 0
+    let oneHill := fun w => ∀ i j, j ≠ i → j ≠ i + 1 → i ≠ j + 1 →
+      ⟪r (i - 1), w⟫ ≤ ⟪r i, w⟫ → ⟪r (i + 1), w⟫ ≤ ⟪r i, w⟫ →
+      ⟪r (j - 1), w⟫ ≤ ⟪r j, w⟫ → ⟪r (j + 1), w⟫ ≤ ⟪r j, w⟫ → False
+    outline u → oneHill u →
+    ∃ u₀ u₁ : ℝ³, u₀ ≠ 0 ∧ (∃ i, ⟪F i, u₀⟫ = 0 ∨ ⟪G i, u₀⟫ = 0) ∧ (∀ i, 0 ≤ ⟪F i, u₀⟫ ∧ ⟪G i, u₀⟫ ≤ 0) ∧
+      ∀ t : ℝ, 0 < t → t ≤ 1 → outline (u₀ + t • (u₁ - u₀)) ∧ oneHill (u₀ + t • (u₁ - u₀))
+
 end Hinge
 
 section WidestPair
@@ -4327,6 +4350,123 @@ def LevelSideWithHigherNeighborIsLocallyRupert : Prop :=
     IsLocallyRupert V
 
 end SlidingSides
+
+section CoveringFaces
+
+/-- **Two faces at an obtuse angle that contain all vertices.** Every vertex of a solid lies on one of two faces, and the angle between
+these faces, measured inside the solid, is greater than 90 degrees. (So the product of the two outer normals `m` and `n` is positive.) Then the
+solid is locally Rupert. The faces may have common vertices, and nothing is assumed on the other faces.
+
+Why: Look at the two faces from the side, along the line where their planes meet. They are two rays, with an angle greater than a right angle. So there are two perpendicular
+directions `u` and `l` that both go up along the first ray and down along the second one. Now look along `u`. Whenever we go from a vertex to
+another one, `⟪u, x⟫` and `⟪l, x⟫` change in the same sense, and `DepthsLikeALinearFunctionIsLocallyRupert` applies. -/
+def TwoFacesAtAnObtuseAngleIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (m n : ℝ³) (a b : ℝ), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → 0 < ⟪m, n⟫ →
+    (∀ v ∈ V, ⟪m, v⟫ ≤ a ∧ ⟪n, v⟫ ≤ b ∧ (⟪m, v⟫ = a ∨ ⟪n, v⟫ = b)) → IsLocallyRupert V
+
+/-- **Two parallel faces with common edge normals.** The vertices of a solid are in two parallel planes, `F` in one of them and `G` in the
+other. Suppose that each outer normal of an edge of `G` is also the outer normal of an edge of `F`. Then the solid is locally Rupert, for every distance of the planes.
+
+This is so if all other faces at the edges of `G` have an edge in common with `F`, too. Examples are prisms, and solids of the combinatorial type of a prism with two
+parallel bases.
+
+Why: Take the direction `l` in which the ratio of the widths of `F` and `G` is greatest. If the solid is not locally Rupert, then the faces are in the position
+`IsLevelPosition F G n l`. So `G` has an edge at one of its two ends in the direction `l`, and `F` has a single vertex there. -/
+def TwoParallelFacesWithCommonEdgeNormalsIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (n : ℝ³) (a b : ℝ), ConvexIndependent ℝ ((↑) : ↥(F ∪ G) → ℝ³) → a ≠ b →
+    (∀ x ∈ F, ⟪n, x⟫ = a) → (∀ x ∈ G, ⟪n, x⟫ = b) → 3 ≤ F.card → 3 ≤ G.card →
+    (∀ m : ℝ³, m ≠ 0 → ⟪n, m⟫ = 0 → (∃ x ∈ G, ∃ y ∈ G, x ≠ y ∧ ⟪m, x⟫ = ⟪m, y⟫ ∧ ∀ z ∈ G, ⟪m, z⟫ ≤ ⟪m, x⟫) →
+      ∃ x ∈ F, ∃ y ∈ F, x ≠ y ∧ ⟪m, x⟫ = ⟪m, y⟫ ∧ ∀ z ∈ F, ⟪m, z⟫ ≤ ⟪m, x⟫) →
+    IsLocallyRupert (F ∪ G)
+
+/-- **The front faces know the valleys of the outline.** Look at a solid along `u`, from the side where `⟪u, x⟫` is great: A face with the outer normal `n i` is a
+*front face* if `⟪n i, u⟫ > 0`. Let `r 0, r 1, …` be the corners of the shadow in order, with all other vertices strictly
+inside of the shadow. Each side of the shadow belongs to an edge of a front face (this is `f m`).
+
+A corner `r m` is lower than both of its neighbors on the outline if and only if it is the only lowest vertex of each front face that contains it.
+
+So we can find the valleys as follows: Mark the lowest vertex of each front face. A corner is a valley if all front faces at this corner mark it. The peaks belong in the
+same way to the back faces and their highest vertices: Use `-u`. But a peak does not need to be the highest vertex of a front face.
+
+This holds for faces with any number of vertices, for solids with any number of faces, and also if other vertices have equal depths. -/
+def ValleyIffLowestOnFrontFaces : Prop :=
+  ∀ (V : Finset ℝ³) (k : ℕ) (r : ZMod k → ℝ³) (u : ℝ³) (ι : Type) (n : ι → ℝ³) (c : ι → ℝ) (f : ZMod k → ι), 3 ≤ k → Function.Injective r →
+    (∀ m, r m ∈ V) → (∀ m, IsStrictSide V (r m) (r (m + 1)) u) → (∀ i, ∀ v ∈ V, ⟪n i, v⟫ ≤ c i) →
+    (∀ m, 0 < ⟪n (f m), u⟫ ∧ ⟪n (f m), r m⟫ = c (f m) ∧ ⟪n (f m), r (m + 1)⟫ = c (f m)) →
+    ∀ m, (⟪u, r m⟫ < ⟪u, r (m + 1)⟫ ∧ ⟪u, r m⟫ < ⟪u, r (m - 1)⟫) ↔
+      ∀ i, 0 < ⟪n i, u⟫ → ⟪n i, r m⟫ = c i → ∀ v ∈ V, v ≠ r m → ⟪n i, v⟫ = c i → ⟪u, r m⟫ < ⟪u, v⟫
+
+/-- **Not more valleys than front faces.** In the situation of `ValleyIffLowestOnFrontFaces`, the number of corners of the shadow that are lower than both of their neighbors is
+at most the number of front faces. In the same way, the number of peaks is at most the number of back faces (use `-u`). So if there are only a few faces on one side of the
+outline, then the outline has only a few hills.
+
+Why: Each valley is the only lowest vertex of a front face, and different valleys belong to different faces. -/
+def AtMostOneValleyPerFrontFace : Prop :=
+  ∀ (V : Finset ℝ³) (k : ℕ) [NeZero k] (r : ZMod k → ℝ³) (u : ℝ³) (N : ℕ) (n : Fin N → ℝ³) (c : Fin N → ℝ) (f : ZMod k → Fin N), 3 ≤ k →
+    Function.Injective r → (∀ m, r m ∈ V) → (∀ m, IsStrictSide V (r m) (r (m + 1)) u) → (∀ i, ∀ v ∈ V, ⟪n i, v⟫ ≤ c i) →
+    (∀ m, 0 < ⟪n (f m), u⟫ ∧ ⟪n (f m), r m⟫ = c (f m) ∧ ⟪n (f m), r (m + 1)⟫ = c (f m)) →
+    (univ.filter fun m => ⟪u, r m⟫ < ⟪u, r (m + 1)⟫ ∧ ⟪u, r m⟫ < ⟪u, r (m - 1)⟫).card ≤ (univ.filter fun i => 0 < ⟪n i, u⟫).card
+
+/-- **Two faces that contain all vertices, seen along one of them.** Every vertex of a solid lies on the face `⟪n, x⟫ = α` or on the face `⟪m, x⟫ = β`. Look along a direction `u`
+that is parallel to the first face, and such that the second face is hidden (`⟪m, u⟫ < 0`; the depth `⟪u, x⟫` is greater for points closer to us). The first face is seen
+as a side `ab` of the shadow. Here `a` and `b` are its only vertices over the two ends of this side. The shadow has a side `bd` from `b` to a vertex `d` of the second
+face. If `b` is higher than `a`, and `d` is higher than `b`, then the solid is locally Rupert, outside of the following special positions:
+
+- two vertices outside of the first face are on a line that is parallel or perpendicular to this face;
+- a vertex outside of the first face is on the plane through `a` and `b` that is perpendicular to this face.
+
+There is no condition on the depths of the other vertices. The two faces may have common vertices. A direction `p` with `⟪p, u⟫ = 0` is a direction on the screen. So the
+conditions with `p` say that `a` and `b` are the ends of the first face on the screen, and that `bd` is a side of the shadow.
+
+Why: Forget the vertices of the first face over the inside of the side `ab`. On the second face, the depth is a linear function on the screen, and at `a` and `b` the depth is
+greater than this function. The outline goes up from `a` to `b` and to `d`, so `a` and `b` are no peaks. A peak on the second face is also a peak of the linear function, and a linear
+function on a convex polygon has only one. So the outline has one hill, and one can find a small motion that opens the shadow. This is still so for the views next to `u` that are parallel
+to the first face. For almost all of them the motion exists at exactly this view, and then the forgotten vertices do not matter. -/
+def TwoFacesSeenAlongOneOfThemIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n m u a b d : ℝ³) (α β : ℝ), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    (∀ v ∈ V, ⟪n, v⟫ ≤ α ∧ ⟪m, v⟫ ≤ β ∧ (⟪n, v⟫ = α ∨ ⟪m, v⟫ = β)) → ⟪n, u⟫ = 0 → ⟪m, u⟫ < 0 →
+    a ∈ V → b ∈ V → d ∈ V → a ≠ b → ⟪n, a⟫ = α → ⟪n, b⟫ = α → ⟪n, d⟫ < α →
+    (∃ p : ℝ³, ⟪p, u⟫ = 0 ∧ ∀ v ∈ V, ⟪n, v⟫ = α → v ≠ a → ⟪p, v⟫ < ⟪p, a⟫) →
+    (∃ p : ℝ³, ⟪p, u⟫ = 0 ∧ ∀ v ∈ V, ⟪n, v⟫ = α → v ≠ b → ⟪p, v⟫ < ⟪p, b⟫) →
+    (∃ p : ℝ³, ⟪p, u⟫ = 0 ∧ ⟪p, d⟫ = ⟪p, b⟫ ∧ ∀ v ∈ V, v ≠ b → v ≠ d → ⟪p, v⟫ < ⟪p, b⟫) →
+    ⟪u, a⟫ < ⟪u, b⟫ → ⟪u, b⟫ < ⟪u, d⟫ →
+    (∀ v ∈ V, ∀ w ∈ V, v ≠ w → ⟪n, v⟫ < α → ⟪n, w⟫ < α → ⟪n, v⟫ ≠ ⟪n, w⟫ ∧ ∀ r : ℝ, w ≠ v + r • n) →
+    (∀ v ∈ V, ⟪n, v⟫ < α → ∀ s r : ℝ, v ≠ a + s • (b - a) + r • n) →
+    IsLocallyRupert V
+
+/-- **A wall for two faces that contain all vertices.** Every vertex of a solid lies on the face `⟪n, x⟫ = α` or on the face `⟪m, x⟫ = β`. Let `z` be a direction parallel to both
+faces, and let `e` be a direction parallel to the first face with `⟪m, e⟫ < 0`. (For example, `z` and `e` are perpendicular unit vectors, and `e` points from the line where the two planes meet into
+the first face.) The vertices `a` and `b` are on the first face, and `d` is on the second face and not on the first one.
+
+- `bd` is an edge, and `g₁` and `g₂` are the outer normals of its two faces, with `⟪g₁, z⟫ > 0 > ⟪g₂, z⟫`. (So `bd` is on the outline seen along `z`.)
+- At `a` there are two faces with the outer normals `g₃` and `g₄` and `⟪g₃, z⟫ > 0 > ⟪g₄, z⟫`, that have no other vertex of the first face in common.
+- `M` is at least as great as the four numbers `-⟪g, e⟫ / ⟪g, z⟫`.
+
+Let `A = ⟪z, a - b⟫`, `B = ⟪z, d - b⟫ > 0`, `D = ⟪e, b - a⟫ > 0` and `J = ⟪e, b - d⟫`. If `A ≤ 0`, or if `M < D / A` and `J / B < D / A`, then the solid is locally Rupert, outside of the special
+positions of `TwoFacesSeenAlongOneOfThemIsLocallyRupert`.
+
+This also applies if the four ends of the two faces are crossed, that is, if seen along `z` the first face is higher at one end and the second face at the other one. Then the views next to `z` can be closed.
+(If one face is higher at both ends, use `TwoDisjointFacesIsLocallyRupert`.)
+
+Why: Look along `u = e + t z`, with `t` greater than `M` and `J / B`, and less than `D / A`. For `t > M` the four faces are visible or hidden as in the view along `z`. So `ab` and `bd` are still sides of the
+shadow. The other two inequalities say that `d` is higher than `b`, and `b` is higher than `a`. -/
+def WallForTwoFacesIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n m e z a b d g₁ g₂ g₃ g₄ : ℝ³) (α β M : ℝ), ConvexIndependent ℝ ((↑) : V → ℝ³) →
+    (∀ v ∈ V, ⟪n, v⟫ ≤ α ∧ ⟪m, v⟫ ≤ β ∧ (⟪n, v⟫ = α ∨ ⟪m, v⟫ = β)) →
+    ⟪n, e⟫ = 0 → ⟪n, z⟫ = 0 → ⟪m, z⟫ = 0 → ⟪m, e⟫ < 0 →
+    a ∈ V → b ∈ V → d ∈ V → a ≠ b → ⟪n, a⟫ = α → ⟪n, b⟫ = α → ⟪n, d⟫ < α →
+    (∀ v ∈ V, ⟪g₁, v⟫ ≤ ⟪g₁, b⟫ ∧ ⟪g₂, v⟫ ≤ ⟪g₂, b⟫ ∧ (⟪g₁, v⟫ = ⟪g₁, b⟫ → ⟪g₂, v⟫ = ⟪g₂, b⟫ → v = b ∨ v = d)) →
+    ⟪g₁, d⟫ = ⟪g₁, b⟫ → ⟪g₂, d⟫ = ⟪g₂, b⟫ →
+    (∀ v ∈ V, ⟪g₃, v⟫ ≤ ⟪g₃, a⟫ ∧ ⟪g₄, v⟫ ≤ ⟪g₄, a⟫ ∧ (⟪n, v⟫ = α → ⟪g₃, v⟫ = ⟪g₃, a⟫ → ⟪g₄, v⟫ = ⟪g₄, a⟫ → v = a)) →
+    0 < ⟪g₁, z⟫ → ⟪g₂, z⟫ < 0 → 0 < ⟪g₃, z⟫ → ⟪g₄, z⟫ < 0 →
+    -⟪g₁, e⟫ / ⟪g₁, z⟫ ≤ M → -⟪g₂, e⟫ / ⟪g₂, z⟫ ≤ M → -⟪g₃, e⟫ / ⟪g₃, z⟫ ≤ M → -⟪g₄, e⟫ / ⟪g₄, z⟫ ≤ M →
+    0 < ⟪z, d - b⟫ → 0 < ⟪e, b - a⟫ →
+    (⟪z, a - b⟫ ≤ 0 ∨ M < ⟪e, b - a⟫ / ⟪z, a - b⟫ ∧ ⟪e, b - d⟫ / ⟪z, d - b⟫ < ⟪e, b - a⟫ / ⟪z, a - b⟫) →
+    (∀ v ∈ V, ∀ w ∈ V, v ≠ w → ⟪n, v⟫ < α → ⟪n, w⟫ < α → ⟪n, v⟫ ≠ ⟪n, w⟫ ∧ ∀ r : ℝ, w ≠ v + r • n) →
+    (∀ v ∈ V, ⟪n, v⟫ < α → ∀ s r : ℝ, v ≠ a + s • (b - a) + r • n) →
+    IsLocallyRupert V
+
+end CoveringFaces
 
 section AnySlidingSides
 
@@ -5082,6 +5222,30 @@ def BipyramidHasQuadrilateralShadows : Prop :=
       (∃ u, HasOutline x u ![l, 5, r, 6]) ∧
       (¬ IsLocallyRupert (Finset.univ.image x) → ∀ u, HasOutline x u ![l, 5, r, 6] →
         max ⟪x l, u⟫ ⟪x r, u⟫ ≤ min ⟪x 5, u⟫ ⟪x 6, u⟫ ∨ max ⟪x 5, u⟫ ⟪x 6, u⟫ ≤ min ⟪x l, u⟫ ⟪x r, u⟫)
+
+/-- **Five radii of a bipyramid over a pentagon.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The pentagon does not have
+to be flat. The *radius* `r i` is the part of `x i - x 6` that is perpendicular to the axis `a` from `6` to `5`. Suppose that the line through `r 0` has `r 1` and `r 2` on one side, and
+`r 3` and `r 4` on the other. Suppose also that the angles from `r 0` to `r 1` and to `r 2` are both acute or both obtuse, and the same for `r 3` and `r 4`. Then the solid is locally
+Rupert, with one possible exception: The edge `23` is perpendicular to the plane through `5`, `6` and `0`. Every vertex of the pentagon can have the name `0`.
+
+These are conditions on the angles between the radii only, except for the exception. Faces may be perpendicular to the plane `560`, and the solid may have parallel edges and other
+coincidences. An example is given by the apexes `(0, 0, ±10)` and the pentagon `(10, 0, 0)`, `(-1, 15, 0)`, `(-10, 10, 0)`, `(-12, -10, 0)`, `(-1, -15, 0)`.
+
+Why: Look perpendicular to the plane `560`. Then `1` and `2` are higher than `0`, `5`, `6`, and `3` and `4` are lower. If `1` and `2` are corners of the shadow, they are neighbors: Both are
+on the same side of the line `56` on the screen, so otherwise one of them is in the triangle of the other one, `5` and `6`. The same holds for `3` and `4`. A small tilt gives
+`0`, `5` and `6` different heights in any order that we want. If `0` is on the same side of the line `56` as `1` and `2`, we put it above `5` and `6`. If it is alone on its side, we put it
+between `5` and `6`. One of these two orders fits the outline. Then the outline has one hill at every view near this tilt. (In the exception the edge `23` is a point on the
+screen, and it can happen that no order fits.) -/
+def BipyramidWithSplitRadiiIsLocallyRupert : Prop :=
+  ∀ x : Fin 7 → ℝ³, Function.Injective x →
+    (∀ f ∈ ([{0, 1, 5}, {1, 2, 5}, {2, 3, 5}, {3, 4, 5}, {0, 4, 5}, {0, 1, 6}, {1, 2, 6}, {2, 3, 6}, {3, 4, 6}, {0, 4, 6}] : List (Finset (Fin 7))),
+      ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0)) →
+    let a := x 5 - x 6
+    let r := fun i => x i - x 6 - (⟪x i - x 6, a⟫ / ⟪a, a⟫) • a
+    0 < det3 a (r 0) (r 1) * det3 a (r 0) (r 2) → 0 < det3 a (r 0) (r 3) * det3 a (r 0) (r 4) →
+    0 < ⟪r 0, r 1⟫ * ⟪r 0, r 2⟫ → 0 < ⟪r 0, r 3⟫ * ⟪r 0, r 4⟫ →
+    ¬ (⟪x 2 - x 3, a⟫ = 0 ∧ ⟪x 2 - x 3, x 0 - x 6⟫ = 0) →
+    IsLocallyRupert (univ.image x)
 
 /-- **The view perpendicular to the plane `012`, for a tetrahedron with three caps.** The labels are those of `OutlinesOfTricappedNoperts`: The hub is `0`, and the
 caps `5` and `6` are on `023` and `013`. Look perpendicular to the plane through the hub and the corners `1` and `2` of the base. Suppose that the outline is the pentagon

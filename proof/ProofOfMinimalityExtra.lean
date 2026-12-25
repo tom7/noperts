@@ -145,6 +145,11 @@ public import MinimalityExtra.ChordWallsMirror
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.ChordRoom
+public import MinimalityExtra.FacePlane
+public import MinimalityExtra.RadiiWall
+public import MinimalityExtra.CoveringFaces
+public import MinimalityExtra.FrontFaceMarks
+public import MinimalityExtra.FacePairWall
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
@@ -1835,3 +1840,28 @@ theorem MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert :
 
 /-- info: 'MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert
+
+-- One hill near the plane of a face; five radii of a bipyramid over a pentagon; two faces that contain all vertices.
+/-- info: 'MinimalityExtra.oneHillReachesAFacePlane' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneHillReachesAFacePlane
+
+/-- info: 'MinimalityExtra.bipyramidWithSplitRadiiIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithSplitRadiiIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoFacesAtAnObtuseAngleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoFacesAtAnObtuseAngleIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoParallelFacesWithCommonEdgeNormalsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelFacesWithCommonEdgeNormalsIsLocallyRupert
+
+/-- info: 'MinimalityExtra.valleyIffLowestOnFrontFaces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.valleyIffLowestOnFrontFaces
+
+/-- info: 'MinimalityExtra.atMostOneValleyPerFrontFace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.atMostOneValleyPerFrontFace
+
+/-- info: 'MinimalityExtra.twoFacesSeenAlongOneOfThemIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoFacesSeenAlongOneOfThemIsLocallyRupert
+
+/-- info: 'MinimalityExtra.wallForTwoFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.wallForTwoFacesIsLocallyRupert
