@@ -158,6 +158,9 @@ public import MinimalityExtra.SectionShadow
 public import MinimalityExtra.ParallelogramShadow
 public import MinimalityExtra.ObliqueBox
 public import MinimalityExtra.LevelSideConverging
+public import MinimalityExtra.EdgeOnSection
+public import MinimalityExtra.MirrorTip
+public import MinimalityExtra.LongerChord
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.ChordRoom
@@ -2130,3 +2133,41 @@ theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWa
 -- A level side of the shadow whose neighbors come together.
 /-- info: 'MinimalityExtra.levelSideWithConvergingNeighborsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelSideWithConvergingNeighborsIsLocallyRupert
+
+-- A shadow laid along an edge, in a plane section through this edge.
+/-- info: 'MinimalityExtra.shadowInQuadrilateralSectionIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shadowInQuadrilateralSectionIsRupert
+
+/-- info: 'MinimalityExtra.edgeLongerThanShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeLongerThanShadowIsRupert
+
+/-- info: 'MinimalityExtra.isRupert_of_edge_two_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isRupert_of_edge_two_bounds
+
+/-- info: 'EdgeOnSection.edgeMap_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms EdgeOnSection.edgeMap_example
+
+-- Two chords perpendicular to a pentagon: open sides, or an obtuse corner.
+theorem MinimalityExtra.chordsAtOpenSidesIsLocallyRupert : MinimalityExtra.ChordsAtOpenSidesIsLocallyRupert :=
+  MinimalityExtra.MirrorTip.isLocallyRupert_of_open_sides
+
+theorem MinimalityExtra.chordsAtAnObtuseCornerIsLocallyRupert : MinimalityExtra.ChordsAtAnObtuseCornerIsLocallyRupert :=
+  MinimalityExtra.MirrorTip.isLocallyRupert_of_obtuse_corner
+
+/-- info: 'MinimalityExtra.chordsAtOpenSidesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.chordsAtOpenSidesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.chordsAtAnObtuseCornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.chordsAtAnObtuseCornerIsLocallyRupert
+
+-- The faces of the Septopert, a mirror, and an obtuse corner at the tip.
+/-- info: 'MinimalityExtra.MirrorTip.obtuseTip_of_mirror' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.MirrorTip.obtuseTip_of_mirror
+
+-- An octahedron with one cap and a mirror: the longer chord is away from the tip.
+/-- info: 'MinimalityExtra.longerChordAwayFromTheTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.longerChordAwayFromTheTipIsLocallyRupert
+
+-- A view along the line through two vertices: three vertices around a corner of the shadow.
+/-- info: 'Minimality.EdgeViewFan.fan_of_edgeView' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.EdgeViewFan.fan_of_edgeView

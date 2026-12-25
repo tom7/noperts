@@ -6488,6 +6488,68 @@ def SevenPointsNearObliqueBoxAreRupert : Prop :=
 
 end BoxWithoutCorner
 
+section EdgeOnSection
+
+open scoped RealInnerProductSpace
+
+/-! ## A shadow laid along an edge -/
+
+/-- **A solid is Rupert if one of its shadows, laid along an edge, fits into a quadrilateral in a plane section through this edge.** Take four points
+of the solid in one plane: `p`, `q = p + c f 0`, `y = p + y₀ f 0 + y₁ f 1` and `x = p + x₀ f 0 + x₁ f 1`. The main case is an edge `pq` of the solid with the length
+`c`, and a plane through this edge. Lay a shadow of the solid into this plane, such that the point `o` comes to `p`, and the axes `e 0`, `e 1` of the
+shadow to `f 0`, `f 1`. The inequalities say, in this order, that each point of the shadow
+* is not below the line `pq` (it may be on the line),
+* is strictly to the right of the line from `p` to `x`,
+* is strictly to the left of the line from `q` to `y`, and
+* is strictly below the line from `x` to `y`.
+
+Then the solid is Rupert. The point `o` contains the shift `t` along the edge: For `o - t e 0` in place of `o`, the shadow moves by `t`. The main case is the
+shadow along `pq`, with a side that contains the image of `pq`; this side then lies on the edge. But the theorem does not use this: The shadow may be
+in any direction, and `pq` need not be an edge. It also does not matter if the quadrilateral is convex.
+
+The example is a box with the edges `a`, `b`, `c`. Look along an edge `c` and take the plane through this edge and the opposite one. The section is a rectangle with
+the sides `c` and `√(a² + b²)`, and the shadow is a rectangle with the sides `a` and `b`. The second side always fits, so the condition is `a < c`: The edge must be longer than the
+width of the shadow.
+
+Why: A point that is to the left of all four sides, on a walk around the quadrilateral, is in the convex hull of the corners. So the solid contains a copy of the shadow. The
+copy enlarged from `p` by a factor a little more than 1 satisfies the same inequalities: The strict ones have some room, and the points on the line `pq` stay on this line.
+So `SectionHoldsShadowIsRupert` applies. -/
+def ShadowInQuadrilateralSectionIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (e f : Fin 2 → ℝ³) (o p : ℝ³) (c x₀ x₁ y₀ y₁ : ℝ), Orthonormal ℝ e → Orthonormal ℝ f →
+    (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → 0 ≤ c →
+    p ∈ convexHull ℝ (V : Set ℝ³) → p + c • f 0 ∈ convexHull ℝ (V : Set ℝ³) →
+    p + x₀ • f 0 + x₁ • f 1 ∈ convexHull ℝ (V : Set ℝ³) → p + y₀ • f 0 + y₁ • f 1 ∈ convexHull ℝ (V : Set ℝ³) →
+    (∀ v ∈ V, 0 ≤ ⟪e 1, v - o⟫ ∧
+      x₀ * ⟪e 1, v - o⟫ < x₁ * ⟪e 0, v - o⟫ ∧
+      y₁ * (⟪e 0, v - o⟫ - c) < (y₀ - c) * ⟪e 1, v - o⟫ ∧
+      (y₀ - x₀) * (⟪e 1, v - o⟫ - x₁) < (y₁ - x₁) * (⟪e 0, v - o⟫ - x₀)) →
+    IsRupert V
+
+/-- **A solid is Rupert if it has an edge longer than the width of the shadow along this edge, and a plane section through the edge that is deep enough.** This is the case of
+`ShadowInQuadrilateralSectionIsRupert` with the side `xy` parallel to the edge. The edge goes from `p` to `p + c f 0`, and the two other corners `x`, `y` of a trapezoid
+in the solid have the distance `h` from the line of the edge, and the positions `x₀`, `y₀` along it. The conditions are:
+* Depth: All points of the shadow are on one side of the line through `o` in the direction `e 0`, and their distance from it is less than `h`. For the shadow
+  along the edge, `o` is a point of the edge, and `e 0` is the direction of a side of the shadow.
+* Width: For any two points `v`, `w` of the solid, the difference of their positions along `e 0`, plus a correction, is less than `c`. The correction is zero if the
+  trapezoid is a rectangle (`x₀ = 0` and `y₀ = c`). In general it says that the width is measured between lines with the directions of the two legs `px` and `qy`.
+
+For a box with the edges `a`, `b`, `c` and the shadow along `c`, the conditions are `b < √(a² + b²)`, which is always true, and `a < c`. So a box that is
+not a cube is Rupert, with its longest edge as `c`.
+
+Why: The width condition says that each lower bound for the shift along the edge is less than each upper bound. So there is a shift that satisfies all of them. At each
+height less than `h` the trapezoid contains the whole segment between its legs. -/
+def EdgeLongerThanShadowIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (e f : Fin 2 → ℝ³) (o p : ℝ³) (c h x₀ y₀ : ℝ), Orthonormal ℝ e → Orthonormal ℝ f →
+    (interior (convexHull ℝ (V : Set ℝ³))).Nonempty →
+    p ∈ convexHull ℝ (V : Set ℝ³) → p + c • f 0 ∈ convexHull ℝ (V : Set ℝ³) →
+    p + x₀ • f 0 + h • f 1 ∈ convexHull ℝ (V : Set ℝ³) → p + y₀ • f 0 + h • f 1 ∈ convexHull ℝ (V : Set ℝ³) →
+    (∀ v ∈ V, 0 ≤ ⟪e 1, v - o⟫ ∧ ⟪e 1, v - o⟫ < h) →
+    (∀ v ∈ V, ∀ w ∈ V,
+      ⟪e 0, w - v⟫ + x₀ / h * ⟪e 1, v - o⟫ + (c - y₀) / h * ⟪e 1, w - o⟫ < c) →
+    IsRupert V
+
+end EdgeOnSection
+
 section ParallelogramShadow
 
 open scoped RealInnerProductSpace
@@ -6522,5 +6584,70 @@ def ParallelogramShadowIsRupert : Prop :=
     IsRupert V
 
 end ParallelogramShadow
+
+section ChordsAtACorner
+
+open scoped RealInnerProductSpace in
+/-- **Two chords perpendicular to a pentagon, over the ends of two sides that do not meet.** The points `p 0, …, p 4` are the corners of a strictly convex pentagon, in this order.
+Its plane has the unit normal `n`. The solid is the hull of the three corners `p 1`, `p 2`, `p 4` and of two chords perpendicular to the plane, with their middles at `p 0` and `p 3`.
+Extend the sides `p 1 p 0` and `p 2 p 3` beyond `p 0` and `p 3`. If they are parallel or move apart, then the solid is locally Rupert, for all lengths of the chords.
+(The vector `m` only fixes the orientation of the pentagon. It can be `n` or `-n`.)
+
+Why: If they move apart, then there is a direction in the plane such that `p 0` is the lowest and `p 3` the highest corner (`HighChordIsLocallyRupert`). If they are parallel, look nearly along
+them. The outline consists of the four ends of the chords and of `p 1` or `p 2`, whatever we want. If `p 3` is ahead of `p 0`, take `p 1`: The depths increase from `p 1` over the
+ends of the first chord to those of the second. If `p 0` is ahead, take `p 2`. If they are level, the lengths of the chords decide, and equal chords are
+`EqualChordsPerpendicularToAPentagonIsLocallyRupert`. -/
+def ChordsAtOpenSidesIsLocallyRupert : Prop :=
+  ∀ (p : ZMod 5 → ℝ³) (n m : ℝ³) (b a : ℝ), ‖n‖ = 1 → (∀ i, ⟪n, p i - p 0⟫ = 0) →
+    (∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (p (i + 1) - p i) (p j - p i) m) → 0 < b → 0 < a →
+    det3 (p 0 - p 1) (p 3 - p 2) m ≤ 0 →
+    IsLocallyRupert {p 1, p 2, p 4, p 0 - b • n, p 0 + b • n, p 3 - a • n, p 3 + a • n}
+
+open scoped RealInnerProductSpace in
+/-- **Two chords perpendicular to a pentagon, and an obtuse corner.** The solid is as in `ChordsAtOpenSidesIsLocallyRupert`. Suppose that `p 4` and the upper end `p 3 + a • n` of the second chord
+are strictly on the same side of the plane through `p 1`, `p 2` and the upper end `p 0 + b • n` of the first chord. (For example, these three points span a face.) If
+- the angle of the pentagon at `p 1` is at least 90 degrees, and
+- the two ends of the first chord are seen from `p 1` under an angle of less than 90 degrees, that is, `b < ‖p 0 - p 1‖`,
+
+then the solid is locally Rupert. The seven points can be the vertices of an octahedron with a capped face that has a mirror. (The Septopert has
+these faces, but its angles at the tip are all 90 degrees.) Then `p 1` is the tip of the cap.
+
+Why: By `ChordsAtOpenSidesIsLocallyRupert`, the sides `p 1 p 0` and `p 2 p 3` meet if we extend them. Look along the edge from `p 1` to `p 0 + b • n`, and tilt the view such that `p 1` is
+a corner of the outline. The upper end of the second chord is hidden. The outline is `p 1`, `p 0 - b • n`, `p 4`, `p 3 - a • n`, `p 2`, or a part of it. The first angle says that `p 2` is not
+deeper than `p 1`, and the second one says that `p 0 - b • n` is deeper. So if there are two hills, then `p 4` is a valley between its neighbors. But then the two sides would not meet. -/
+def ChordsAtAnObtuseCornerIsLocallyRupert : Prop :=
+  ∀ (p : ZMod 5 → ℝ³) (n m : ℝ³) (b a : ℝ), ‖n‖ = 1 → (∀ i, ⟪n, p i - p 0⟫ = 0) →
+    (∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (p (i + 1) - p i) (p j - p i) m) → 0 < b → 0 < a →
+    0 < det3 (p 2 - p 1) (p 0 + b • n - p 1) (p 4 - p 1) * det3 (p 2 - p 1) (p 0 + b • n - p 1) (p 3 + a • n - p 1) →
+    ⟪p 2 - p 1, p 0 - p 1⟫ ≤ 0 → b < ‖p 0 - p 1‖ →
+    IsLocallyRupert {p 1, p 2, p 4, p 0 - b • n, p 0 + b • n, p 3 - a • n, p 3 + a • n}
+
+end ChordsAtACorner
+
+section TypeWithMirror
+
+open scoped RealInnerProductSpace
+
+/-- **A capped octahedron with a mirror, with the longer chord away from the tip.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, as in
+`IsCappedOctahedron`. (This is the type of the Septopert.) The plane `⟪n, y⟫ = h` is a mirror. It contains the tip `x 6` of the cap and the vertices `x 0` and `x 3`, and it
+exchanges `x 1` with `x 2`, and `x 4` with `x 5`. The edge `x 1 x 2` is next to the tip. If the edge `x 4 x 5` is at least as long, then the solid is locally Rupert.
+
+Up to the numbers of the vertices, each mirror of a capped octahedron is of this form. There is no condition on the angles. In the Septopert, the edge next to the tip is twice as long as
+the other one.
+
+Why: If the lengths are equal, look along a direction in the plane of the two edges, so that only one end of each of them is on the outline. If `x 4 x 5` is longer, look along the edge
+`x 1 x 4`, and tilt the view a little so that `x 1` is inside the shadow. The images of `x 1`, `x 2`, `x 4`, `x 5` are on a line, and `x 6` is inside. So the outline has at most the four
+corners `x 4`, `x 3`, `x 5`, `x 0`, and the solid opens unless `x 0` and `x 3` are both higher, or both lower, than the other two. Both higher is impossible, since the section by the mirror
+plane is convex. If both are lower, then a view in the mirror plane perpendicular to the line from the middle of `x 1 x 2` to the middle of `x 4 x 5`, with a small tilt, opens the
+solid (`ViewInAMirrorPlaneIsLocallyRupert`). -/
+def LongerChordAwayFromTheTipIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (n : ℝ³) (h : ℝ),
+    (∀ f ∈ ([{0, 1, 6}, {1, 2, 6}, {0, 2, 6}, {0, 1, 5}, {1, 2, 3}, {0, 2, 4}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}] : List (Finset (Fin 7))),
+      ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0)) →
+    ‖n‖ = 1 → ⟪n, x 0⟫ = h → ⟪n, x 3⟫ = h → ⟪n, x 6⟫ = h →
+    x 2 = x 1 - (2 * (⟪n, x 1⟫ - h)) • n → x 5 = x 4 - (2 * (⟪n, x 4⟫ - h)) • n →
+    dist (x 1) (x 2) ≤ dist (x 4) (x 5) → IsLocallyRupert (Finset.univ.image x)
+
+end TypeWithMirror
 
 end MinimalityExtra
