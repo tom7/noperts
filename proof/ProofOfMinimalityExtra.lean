@@ -137,6 +137,7 @@ public import MinimalityExtra.CloseVertices
 public import MinimalityExtra.PlateSolids
 public import MinimalityExtra.PerpendicularChords
 public import MinimalityExtra.SliceMirror
+public import MinimalityExtra.SliceMirrorType34
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
@@ -1612,6 +1613,13 @@ info: 'MinimalityExtra.rigid_small8' depends on axioms: [propext, Classical.choi
 
 /-- info: 'MinimalityExtra.SliceMirror.isLocallyRupert_mirror_hidden' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SliceMirror.isLocallyRupert_mirror_hidden
+
+-- A solid of type 34 with a mirror: its section is a convex pentagon, and what follows if no small motion opens it.
+/-- info: 'MinimalityExtra.SliceMirror.pentagon_of_type34' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SliceMirror.pentagon_of_type34
+
+/-- info: 'MinimalityExtra.SliceMirror.not_locallyRupert_of_mirror' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SliceMirror.not_locallyRupert_of_mirror
 
 -- Two perpendicular chords.
 theorem MinimalityExtra.perpendicularChordsAreRupert :
