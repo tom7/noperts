@@ -167,6 +167,8 @@ public import MinimalityExtra.OuterFaceOrder
 public import MinimalityExtra.MirrorViews
 public import MinimalityExtra.ParallelogramSection
 public import MinimalityExtra.RoofSection
+public import MinimalityExtra.LeverAlongAnEdge
+public import MinimalityExtra.FoldedRoof
 public import MinimalityExtra.ContactMirror
 public import MinimalityExtra.AffineFamilyNear
 public import MinimalityExtra.EdgeSlab
@@ -2314,3 +2316,13 @@ theorem MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric : Mini
 
 /-- info: 'MinimalityExtra.AffineFamily.example_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AffineFamily.example_affine
+
+-- A lever along an edge, and folded roofs.
+/-- info: 'MinimalityExtra.leverAlongAnEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.leverAlongAnEdgeIsLocallyRupert
+
+/-- info: 'MinimalityExtra.foldedRoofIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.foldedRoofIsLocallyRupert
+
+/-- info: 'MinimalityExtra.roof_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.roof_isLocallyRupert

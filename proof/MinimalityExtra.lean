@@ -6926,6 +6926,56 @@ def RoofIsRupert : Prop :=
 
 end ParallelogramSection
 
+section LeverAlongAnEdge
+
+open scoped RealInnerProductSpace NNReal in
+/-- **A lever along an edge.** Look at a solid with seven vertices along `e = x 5 - x 1`, so that `5` is seen exactly in front of `1`. The hypotheses are about the shape only. They
+do not change under linear maps:
+* Next to `e` there are views with the pentagon `1, 0, 4, 3, 2` as the outline.
+* There is a plane through `0` and `2` such that `1` is behind it, and `3` and `4` are not in front of it. (So the diagonal `02` of the pentagon passes in front of `13` and `14`.)
+* `Q` is the set of views in which the outline is a quadrilateral with the side `15`, and in which the diagonal from `5` is in front of the diagonal from `1`.
+* `above i j` says that a multiple of `x i - x j` is the sum of `e` and a vector in the closed convex cone of `Q`. This holds for `4` and `0`, and for `3` and `2`.
+
+Then the solid is locally Rupert, for all lengths and angles. An example is given by all folded roofs (`FoldedRoofIsLocallyRupert`).
+
+Why: Suppose that it is not locally Rupert. In a quadrilateral outline, one pair of opposite corners is then above the other pair (`QuadrilateralOutlineAlternates`), and it is the pair in
+front. So `⟪u, e⟫ ≥ 0` for all `u` in `Q`. Therefore `x i - x j` has a positive product with `e` if `above i j`. This is the lever: At the view `e`, `4` is higher than `0`, and `3` is
+higher than `2`. This is still true for a view next to `e`, where the outline is the pentagon. So the higher one of `3` and `4` is higher than both `0` and `2`. If `1` were also at least
+as high as both, then these two would be the peaks of a quadrilateral with the diagonal `02`. This is impossible, since `02` is in front. So `1` is lower than `0` or `2`,
+and only the neighbors `3` and `4` can be peaks: The outline has one hill. (Compare `LeverAtAVertexIsLocallyRupert`.) -/
+def LeverAlongAnEdgeIsLocallyRupert : Prop :=
+  ∀ x : Fin 7 → ℝ³, Function.Injective x →
+    let e := x 5 - x 1
+    e ∈ closure {w | HasOutline x w ![1, 0, 4, 3, 2]} →
+    (∃ m : ℝ³, 0 < ⟪m, e⟫ ∧ ⟪m, x 2 - x 0⟫ = 0 ∧ ⟪m, x 1 - x 0⟫ < 0 ∧ ⟪m, x 3 - x 0⟫ ≤ 0 ∧ ⟪m, x 4 - x 0⟫ ≤ 0) →
+    let Q := {u : ℝ³ | ∃ i j : Fin 7, Function.Injective ![1, 5, i, j] ∧ HasOutline x u ![1, 5, i, j] ∧
+      ∃ y ∈ segment ℝ (x 5) (x j), ∃ z ∈ segment ℝ (x 1) (x i), ∃ t : ℝ, 0 < t ∧ y - z = t • u}
+    let above := fun i j => ∃ a : ℝ, 0 ≤ a ∧ a • (x i - x j) - e ∈ closure (Submodule.span ℝ≥0 Q : Set ℝ³)
+    above 4 0 → above 3 2 → IsLocallyRupert (Finset.univ.image x)
+
+/-- A roof whose ridge need not be parallel to the base. The base has the diagonals from `-e` to `e`, where `e = p - s f`, and from `-f` to `f`. The ridge from `-R p + g` to
+`r p + g` has the direction `p`. The last vertex is near `-f`, on the other side of the base. For `s = 0` and `R = r` this is `roof p f g r a b d`. -/
+noncomputable def foldedRoof (p f g : ℝ³) (s r R a b d : ℝ) : Fin 7 → ℝ³ :=
+  ![p - s • f, -f + d • (a • p + b • f - g), -(p - s • f), -(R • p) + g, r • p + g, f, -f]
+
+/-- **Folded roofs are locally Rupert.** Let `p`, `f`, `g` be any three independent vectors, with any lengths and angles. The solid has the base `e`, `f`, `-e`, `-f` with
+`e = p - s f`, a ridge with the direction `p` above it, and one more vertex a little below it. If `s ≠ 0`, the ridge is not parallel to the diagonal `e`, so `e`, `-e` and the ends of
+the ridge are not in one plane. The conditions are:
+* `|s| < 1`: The projection of the base along the ridge is the segment from `-f` to `f`.
+* The plane through `f`, `-f` and the last vertex meets the line of the ridge. This point divides the ridge into two parts with the lengths `r + a` and `R - a` (times the length of `p`).
+  Both are positive and at most 1.
+* The last vertex is displaced toward `f`, and not too far: `0 < b` and `d (b + 1) ≤ 1`.
+
+Why: We may assume `a = 0`: Replace `g` by `g - a p`. Look along the edge from the last vertex `1` to `f` (`LeverAlongAnEdgeIsLocallyRupert`). The outline is the ring `1, 0, 4, 3, 2`. The
+views in `Q` are close to the ridge, in both directions: `p + ε (g - k f)` and `-p + ε (g - k f)`, where `|s| < k < 1` and `ε` is small. One end of the ridge is just inside the outline,
+and the other one is a corner. The outline is a quadrilateral, and its diagonal from `f` to `-f` is in front. The cone of these two views contains nearly
+the half plane of `p` and `g - k f`. This is enough for the lever. -/
+def FoldedRoofIsLocallyRupert : Prop :=
+  ∀ (p f g : ℝ³) (s r R a b d : ℝ), LinearIndependent ℝ ![p, f, g] → |s| < 1 → 0 < r + a → r + a ≤ 1 → 0 < R - a → R - a ≤ 1 →
+    0 < b → 0 < d → d * (b + 1) ≤ 1 → IsLocallyRupert (Finset.univ.image (foldedRoof p f g s r R a b d))
+
+end LeverAlongAnEdge
+
 section CopiesWithContacts
 
 open scoped RealInnerProductSpace
