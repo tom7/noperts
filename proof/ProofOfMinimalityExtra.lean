@@ -125,6 +125,8 @@ public import MinimalityExtra.ChippedNopertsOfFits
 public import MinimalityExtra.ChippedFits
 public import MinimalityExtra.FamilyNeighborhood
 public import MinimalityExtra.ParallelFaces
+public import MinimalityExtra.IntegerSolid
+public import MinimalityExtra.Small8Robust
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldNotLocallyRupert
 public import MinimalityExtra.SidePlane
@@ -1534,3 +1536,29 @@ info: 'MinimalityExtra.symmetricNopertsAreUniqueWithin_of_tables' depends on axi
 #guard_msgs in #print axioms MinimalityExtra.touchingChordsIsLocallyRupert
 /-- info: 'MinimalityExtra.twoParallelFacesAtALargestRatioIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelFacesAtALargestRatioIsLocallyRupert
+
+/--
+info: 'MinimalityExtra.small8_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.small8_near
+
+/--
+info: 'MinimalityExtra.rigid_small8' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.rigid_small8
+
+-- A robust Nopert with 8 vertices. Its hypothesis `Small8.FarTablesValid` is checked by the native program `checkSmall8Far`.
+/--
+info: 'MinimalityExtra.small8IsRobustNopert_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.small8IsRobustNopert_of_farTables
+
+-- Robust Noperts with every number of vertices from 8 on, from the same table.
+/--
+info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.robustNopertsFrom_eight_of_farTables
