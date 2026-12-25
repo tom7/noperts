@@ -6610,7 +6610,7 @@ are strictly on the same side of the plane through `p 1`, `p 2` and the upper en
 - the two ends of the first chord are seen from `p 1` under an angle of less than 90 degrees, that is, `b < ‖p 0 - p 1‖`,
 
 then the solid is locally Rupert. The seven points can be the vertices of an octahedron with a capped face that has a mirror. (The Septopert has
-these faces, but its angles at the tip are all 90 degrees.) Then `p 1` is the tip of the cap.
+these faces, but its three angles at the tip are equal, so the conditions are not satisfied.) Then `p 1` is the tip of the cap.
 
 Why: By `ChordsAtOpenSidesIsLocallyRupert`, the sides `p 1 p 0` and `p 2 p 3` meet if we extend them. Look along the edge from `p 1` to `p 0 + b • n`, and tilt the view such that `p 1` is
 a corner of the outline. The upper end of the second chord is hidden. The outline is `p 1`, `p 0 - b • n`, `p 4`, `p 3 - a • n`, `p 2`, or a part of it. The first angle says that `p 2` is not
@@ -6706,5 +6706,41 @@ def DoubleNormalIsLocallyRupert : Prop :=
     IsLocallyRupert V
 
 end EdgeSlab
+
+section AcuteTip
+
+open scoped RealInnerProductSpace
+
+/-- **A capped octahedron with a mirror, and an acute angle at the tip.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, and the plane `⟪n, y⟫ = h` is a
+mirror, as in `LongerChordAwayFromTheTipIsLocallyRupert`. The mirror contains the tip `x 6` and its neighbor `x 0`, and it exchanges the other two neighbors `x 1` and `x 2`. If the angle at the
+tip between `x 0` and `x 1` is less than 90 degrees, then the solid is locally Rupert.
+
+Why: By `LongerChordAwayFromTheTipIsLocallyRupert`, the edge `x 1 x 2` is longer than `x 4 x 5`. If no view in the mirror plane opens the solid, then `x 1`, `x 4`, `x 3` are further and further
+away from the line through `x 6` and `x 0`. Now look along the edges `x 6 x 1`, `x 1 x 4`, `x 3 x 1` and `x 3 x 4`, one after the other, and tilt each view a little toward the tip. The outline has at
+most five corners. If the solid does not open, then the heights of four of them alternate, and each time this gives one or two inequalities. The inequalities from the first three views say that
+there is only one hill in the last view. -/
+def AcuteAngleAtTheTipIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (n : ℝ³) (h : ℝ),
+    (∀ f ∈ ([{0, 1, 6}, {1, 2, 6}, {0, 2, 6}, {0, 1, 5}, {1, 2, 3}, {0, 2, 4}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}] : List (Finset (Fin 7))),
+      ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0)) →
+    ‖n‖ = 1 → ⟪n, x 0⟫ = h → ⟪n, x 3⟫ = h → ⟪n, x 6⟫ = h →
+    x 2 = x 1 - (2 * (⟪n, x 1⟫ - h)) • n → x 5 = x 4 - (2 * (⟪n, x 4⟫ - h)) • n →
+    0 < ⟪x 0 - x 6, x 1 - x 6⟫ → IsLocallyRupert (Finset.univ.image x)
+
+/-- **A capped octahedron with a mirror that is not locally Rupert.** The solid is as in `AcuteAngleAtTheTipIsLocallyRupert`. If it is not locally Rupert, then all three angles at the tip are at
+least 90 degrees, and of the two edges that are perpendicular to the mirror, the one next to the tip is longer. (In the Noperts of the Septopert's family, the three angles are
+equal, and they are between 90 and about 92 degrees.)
+
+Why: This is `AcuteAngleAtTheTipIsLocallyRupert`, `ChordsAtAnObtuseCornerIsLocallyRupert` and `LongerChordAwayFromTheTipIsLocallyRupert` together. -/
+def ObtuseTipOfMirrorSolidThatIsNotLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (n : ℝ³) (h : ℝ),
+    (∀ f ∈ ([{0, 1, 6}, {1, 2, 6}, {0, 2, 6}, {0, 1, 5}, {1, 2, 3}, {0, 2, 4}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}] : List (Finset (Fin 7))),
+      ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0)) →
+    ‖n‖ = 1 → ⟪n, x 0⟫ = h → ⟪n, x 3⟫ = h → ⟪n, x 6⟫ = h →
+    x 2 = x 1 - (2 * (⟪n, x 1⟫ - h)) • n → x 5 = x 4 - (2 * (⟪n, x 4⟫ - h)) • n →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0 ∧ ⟪x 0 - x 6, x 2 - x 6⟫ ≤ 0 ∧ ⟪x 1 - x 6, x 2 - x 6⟫ ≤ 0 ∧ dist (x 4) (x 5) < dist (x 1) (x 2)
+
+end AcuteTip
 
 end MinimalityExtra

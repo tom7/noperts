@@ -161,6 +161,7 @@ public import MinimalityExtra.LevelSideConverging
 public import MinimalityExtra.EdgeOnSection
 public import MinimalityExtra.MirrorTip
 public import MinimalityExtra.LongerChord
+public import MinimalityExtra.AcuteAngle
 public import MinimalityExtra.EdgeSlab
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
@@ -2195,3 +2196,10 @@ theorem MinimalityExtra.doubleNormalIsLocallyRupert : MinimalityExtra.DoubleNorm
 
 /-- info: 'Minimality.EdgeSlab.not_separated_crossing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.EdgeSlab.not_separated_crossing
+
+-- A capped octahedron with a mirror: an acute angle at the tip, and the three theorems together.
+/-- info: 'MinimalityExtra.acuteAngleAtTheTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.acuteAngleAtTheTipIsLocallyRupert
+
+/-- info: 'MinimalityExtra.obtuseTipOfMirrorSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.obtuseTipOfMirrorSolidThatIsNotLocallyRupert
