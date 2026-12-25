@@ -412,6 +412,9 @@ def run (C : Chart) (R : V5 Int) : Tree → V5 Int → V5 Int → Bool
 /-- The complete test for a chart, with the root box and the tree. -/
 def test (C : Chart) (lo hi : V5 Int) (T : Tree) : Bool := C.good && ((inB C.B lo && inB C.B hi) && run C hi T lo hi)
 
+/-- The chart is correct on the root box. -/
+def Ok (C : Chart) (lo hi : V5 Int) : Prop := ∃ T, test C lo hi T = true
+
 end CompactSeptopert.Local
 
 end

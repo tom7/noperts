@@ -204,9 +204,6 @@ theorem run_good {C : Chart} (hC : C.Good) (R : V5 ℤ) {x : V5 ℝ} (hs : 0 < x
   | .leaf cb l0 l1 c, lo, hi, hl, hh, h, hx => leaf_good hC hl hh h hx.1 hs hr hn hcell
   | .out k i, lo, hi, hl, hh, h, hx => (out_false hC hl hh h hx hch).elim
 
-/-- The chart is correct on the root box. -/
-def Ok (C : Chart) (lo hi : V5 ℤ) : Prop := ∃ T, test C lo hi T = true
-
 /-- **The chart is correct.** -/
 theorem good_of_test {C : Chart} {lo hi : V5 ℤ} (h : Ok C lo hi) {x : V5 ℝ} (hx : In C.den lo hi x) (hs : 0 < x.x0) (hr : 0 ≤ x.x2 ^ C.r) (hn : C.nR x ≠ 0)
     (hch : ∀ l ∈ C.cham, 0 ≤ evSR x l) (hcell : Cell (C.nR x) C.q (C.uR x)) : Good (C.nR x) C.q (C.uR x) := by
