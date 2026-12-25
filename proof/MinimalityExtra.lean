@@ -2645,6 +2645,42 @@ def SeptopertRegionIsEnclosed : Prop :=
 
 end SeptopertRegion
 
+section ClosedFitBelow
+
+/-- **Solids below a closed fit are Rupert.** Here `symmetricSeptopert (x, z, m)` is the symmetric solid with the faces of the Septopert, scaled such that the edges
+at the apex have the length `√(m² + 2)`, and `g` is the cosine of the angles between them. The numbers `t`, `f` describe a direction for the outer copy, and
+`r`, `L` are two square roots. Suppose that the last five inequalities hold for `x`, `z`, `g`, `t`, `f`. Then the solids with the same `x` and `g` and a smaller
+`z'`, down to `6/25`, are Rupert. The equality signs are allowed, and so the solids with the numbers `(x, z, m)` can form a surface that separates these Rupert
+solids from others. The motion is far from the trivial one.
+
+Why: Look at the inner copy along `p 1 - p 2`, the normal of a mirror. Its shadow is a pentagon with the corners `(0,0)`, `(1-g,1)`, `(1-x-g(x+z), x+z)`,
+`(1-z-2gx, 2x)`; also `(1,0)` is on its lower side or a corner. In the shadow of the outer copy, take only the quadrilateral of `p 0`, `p 1`, `p 2`, `q 1`. With the
+same scale, it has the corners `(0,0)`, `(L,0)`, `(U,1/r)`, `(X,Y/r)`. The last three conditions say that three corners of the pentagon do not lie beyond three
+sides. When `z` decreases, with both directions fixed, two of these distances become positive, and the other corners stay inside. Then a small increase of `t` and a
+small shift make all distances positive. See `ClosedFitBelow.isRupert_below` for conditions without numbers. -/
+def SolidsBelowAClosedFitAreRupert : Prop :=
+  ∀ x z z' m g t f r L U X Y : ℝ, g = septopertCos m → 79 / 100 ≤ x → x ≤ 81 / 100 → -3 / 200 ≤ g → g ≤ 0 → z ≤ 7 / 25 →
+    1 / 10 ≤ t → t ≤ 1 / 5 → 27 / 100 ≤ f → f ≤ 11 / 25 →
+    0 < r → r ^ 2 = (1 + 2 * g) / 3 + 3 * (1 - g) / 2 * t ^ 2 → 0 < L → L ^ 2 = 2 * (1 - g) * (1 - f ^ 2) →
+    U = L / 2 + 3 * (1 - g) / 2 * t * f / r →
+    X = (1 + z - x) / 2 * L + ((1 + x - z) * (1 - g) / 2 * t - (2 * x + z - 1) * (1 + 2 * g) / 3) * f / r →
+    Y = (1 + x - z) / 3 + (2 * x + z - 1) * t →
+    2 * x * r ≤ 1 → r * (x + z) ≤ Y →
+    0 ≤ L - (1 - g) - r * (L - U) →
+    0 ≤ Y * (1 - x - g * (x + z)) - r * X * (x + z) →
+    0 ≤ U * Y - X + (1 - z - 2 * g * x) * (1 - Y) - r * (2 * x) * (U - X) →
+    6 / 25 ≤ z' → z' < z → IsRupert (Finset.univ.image (symmetricSeptopert (x, z', m)))
+
+/-- **The region of the symmetric Noperts also contains Rupert solids.** All solids in a small box are Rupert, by `SolidsBelowAClosedFitAreRupert` with
+`t = 29/200` and `f = 707/2000`. The second part says that a solid of the box is in `septopertRegion`. So the conditions of this region are
+necessary for a Nopert, but not sufficient. -/
+def SeptopertRegionContainsRupertSolids : Prop :=
+  (∀ x z m : ℝ, 161 / 200 ≤ x → x ≤ 8051 / 10000 → 6 / 25 ≤ z → z ≤ 51 / 200 → 1 / 2 ≤ m → m ≤ 10001 / 20000 →
+    IsRupert (Finset.univ.image (symmetricSeptopert (x, z, m)))) ∧
+  (161 / 200, 51 / 200, 10001 / 20000) ∈ septopertRegion
+
+end ClosedFitBelow
+
 /-- **Near every symmetric Nopert with the faces of the Septopert, only solids with the same kind of symmetry can be Noperts.** There is one
 number `ε > 0` for all these Noperts: Take any of them, and move its seven vertices, all at once and in any directions, by less than `ε` times
 the length of the edge from `p 0` to `p 1`. Then the new solid is Rupert, or it still has the symmetry of a triangular pyramid, in the sense of

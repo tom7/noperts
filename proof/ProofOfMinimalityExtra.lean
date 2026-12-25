@@ -151,6 +151,8 @@ public import MinimalityExtra.CoveringFaces
 public import MinimalityExtra.FrontFaceMarks
 public import MinimalityExtra.FacePairWall
 public import MinimalityExtra.SeptopertRegion
+public import MinimalityExtra.ClosedFitBelow
+public import MinimalityExtra.ClosedFitBelowRegion
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
@@ -1882,3 +1884,13 @@ theorem MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert :
 
 /-- info: 'MinimalityExtra.septopertRegionIsEnclosed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.septopertRegionIsEnclosed
+
+-- Rupert solids in the region of the symmetric noperts: below a closed fit.
+/-- info: 'MinimalityExtra.solidsBelowAClosedFitAreRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidsBelowAClosedFitAreRupert
+
+/-- info: 'MinimalityExtra.septopertRegionContainsRupertSolids' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.septopertRegionContainsRupertSolids
+
+/-- info: 'ClosedFitBelow.isRupert_below' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms ClosedFitBelow.isRupert_below
