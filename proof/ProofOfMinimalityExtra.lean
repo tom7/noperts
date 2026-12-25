@@ -149,6 +149,7 @@ public import MinimalityExtra.PentagonOutline
 public import MinimalityExtra.MirrorPlaneView
 public import MinimalityExtra.ClosingMoves
 public import MinimalityExtra.ClosingRotations
+public import MinimalityExtra.HeldVertices
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.ChordRoom
@@ -2022,3 +2023,26 @@ theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWa
 -- The same without a mirror.
 /-- info: 'MinimalityExtra.MirrorPlaneView.isLocallyRupert_of_climbs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.MirrorPlaneView.isLocallyRupert_of_climbs
+
+-- Held vertices: what stops a vertex of a nopert that cannot move into the solid, or out of it.
+/-- info: 'MinimalityExtra.vertexIsHeldFromInside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.vertexIsHeldFromInside
+
+/-- info: 'MinimalityExtra.vertexIsHeldFromOutside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.vertexIsHeldFromOutside
+
+/-- info: 'MinimalityExtra.heldCornerDoesNotMove' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heldCornerDoesNotMove
+
+/-- info: 'MinimalityExtra.symmetryHoldsAllVertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.symmetryHoldsAllVertices
+
+-- An extremal nopert has many held vertices.
+/-- info: 'MinimalityExtra.compactKindHasHeldNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.compactKindHasHeldNopert
+
+/-- info: 'MinimalityExtra.simplicialTypeIsCompact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.simplicialTypeIsCompact
+
+/-- info: 'MinimalityExtra.sevenVertexTypeHasHeldNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenVertexTypeHasHeldNopert
