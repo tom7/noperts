@@ -138,6 +138,7 @@ public import MinimalityExtra.ThreefoldRightAngles
 public import MinimalityExtra.ThreefoldNotLocallyRupert
 public import MinimalityExtra.SidePlane
 public import MinimalityExtra.PentagonLevelSide
+public import MinimalityExtra.ShadowLevelChord
 public import MinimalityExtra.CommonDepth
 public import MinimalityExtra.TouchingChords
 public import MinimalityExtra.LargestRatio
@@ -1617,3 +1618,6 @@ info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: 
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isolatedIffNoDeformation
 /-- info: 'IsSemialgebraic.exists_curve' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms IsSemialgebraic.exists_curve
+
+/-- info: 'MinimalityExtra.shadowWithLevelChordIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shadowWithLevelChordIsLocallyRupert

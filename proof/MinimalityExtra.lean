@@ -4882,7 +4882,7 @@ open scoped EuclideanGeometry
 /-- `HasOutline x u r` says that the shadow of the points `x` along `u` is a convex polygon with the corners `r 0, r 1, …, r k`, in this order, and that all
 other points project strictly inside: For each side of the closed path `r` there is a direction `m` perpendicular to `u` in which the two ends of
 the side are the farthest points, and all others are strictly less far. -/
-def HasOutline (x : Fin 7 → ℝ³) (u : ℝ³) {k : ℕ} (r : Fin (k + 1) → Fin 7) : Prop :=
+def HasOutline {n : ℕ} (x : Fin n → ℝ³) (u : ℝ³) {k : ℕ} (r : Fin (k + 1) → Fin n) : Prop :=
   u ≠ 0 ∧ ∀ i, ∃ m : ℝ³, ⟪m, u⟫ = 0 ∧ ⟪m, x (r (i + 1)) - x (r i)⟫ = 0 ∧ ∀ j, j ≠ r i → j ≠ r (i + 1) → ⟪m, x j - x (r i)⟫ < 0
 
 /-- **Outlines that a tetrahedron with three caps must have.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`.
@@ -4915,6 +4915,25 @@ def PentagonWithLevelSideIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (u : ℝ³) (r : Fin 5 → Fin 7), HasOutline x u r → ⟪u, x (r 1) - x (r 0)⟫ = 0 →
     ((∀ i, 0 ≤ ⟪u, x (r i) - x (r 0)⟫) ∨ ∀ i, ⟪u, x (r i) - x (r 0)⟫ ≤ 0) →
     (∀ i, i ≠ 0 → ⟪x (r 1) - x (r 0), x (r (i + 1)) - x (r i)⟫ < 0) → IsLocallyRupert (Finset.univ.image x)
+
+/-- **A shadow with a level chord.** The shadow of a solid along `u` is a polygon with the corners `r 0, …, r (k + 2)`. The two corners `a = r 0` and `b = r c` have the
+same height. They divide the outline into two chains. The feet of the corners on the line `ab` are in order along both chains. No corner of one chain is lower than
+`a` and `b`, and no corner of the other chain is higher. Then the solid is locally Rupert.
+
+If `ab` is a side of the shadow, one chain has no other corners. For seven points and a pentagon this is `PentagonWithLevelSideIsLocallyRupert`. For a quadrilateral compare
+`QuadrilateralShadowWithLevelSideIsLocallyRupert`: There the feet and the heights of the other two corners are arbitrary, but `ab` must be a side.
+
+Why: Tilt the view a little about `ab`. Then the corners of the first chain are strictly higher than `a` and `b`, and those of the second chain strictly lower. Turn
+the solid about the line `ab`. On the screen all these corners move perpendicular to `ab`, toward `ab`. Because the feet are in order, this direction points into the
+shadow at each of them. -/
+def ShadowWithLevelChordIsLocallyRupert : Prop :=
+  ∀ (n k : ℕ) (x : Fin n → ℝ³) (u : ℝ³) (r : Fin (k + 3) → Fin n) (c : Fin (k + 3)), Function.Injective r → HasOutline x u r →
+    ⟪u, x (r c) - x (r 0)⟫ = 0 →
+    (∀ i, i < c → 0 < ⟪x (r c) - x (r 0), x (r (i + 1)) - x (r i)⟫) →
+    (∀ i, c ≤ i → ⟪x (r c) - x (r 0), x (r (i + 1)) - x (r i)⟫ < 0) →
+    ((∀ i, i < c → 0 ≤ ⟪u, x (r i) - x (r 0)⟫) ∧ (∀ i, c < i → ⟪u, x (r i) - x (r 0)⟫ ≤ 0) ∨
+      (∀ i, i < c → ⟪u, x (r i) - x (r 0)⟫ ≤ 0) ∧ (∀ i, c < i → 0 ≤ ⟪u, x (r i) - x (r 0)⟫)) →
+    IsLocallyRupert (Finset.univ.image x)
 
 /-- **The view perpendicular to the plane `012`, for a tetrahedron with three caps.** The labels are those of `OutlinesOfTricappedNoperts`: The hub is `0`, and the
 caps `5` and `6` are on `023` and `013`. Look perpendicular to the plane through the hub and the corners `1` and `2` of the base. Suppose that the outline is the pentagon
