@@ -7175,4 +7175,61 @@ def MiddlePairIsLocallyRupert : Prop :=
 
 end ReciprocalViews
 
+section LeverInAnyDirection
+
+open scoped RealInnerProductSpace
+
+/-- **A lever in any direction.** Let `d` be a direction. Look at the views `u` in which `d` rises (`RisesInView x u d`): The outline is a quadrilateral, and `d` points from the diagonal behind to the
+diagonal in front. Call a linear function `m` on the space admissible if it is positive at `d` and at all these views `u`. Suppose that for each admissible `m` there is a polygon `c` such that
+* next to `d` there are views with the outline `c`, and
+* the values of `m` have one hill along `c`: Outside one side of `c`, each corner has a neighbor with a larger value.
+
+Then the solid is locally Rupert. The hypothesis is about the shape only, so this is true for all lengths and angles. The number of vertices is arbitrary, and `d` need not be an edge.
+
+How to use it: If `d` falls in the view `u` (that is, `-d` rises), then `d` rises in the view `-u`. So an admissible `m` is positive where `d` rises, and negative where `d` falls. Now let `u` be a view between
+the two sets: `d` rises in the views `u + ε X` and falls in the views `u - ε X`. Then `m` is positive at `(u + ε X) - (u - ε X)`, so `m X > 0`. If this is true for all `X` in an open cone, then we know the
+signs of `m` at many differences of vertices. In `EdgeToTheCapIsLocallyRupert` this is enough.
+
+For the edge `d = x 5 - x 1` of a solid with seven vertices this contains `LeverAlongAnEdgeIsLocallyRupert`. For `d = v` it contains `ReciprocalViewsAreLocallyRupert`. (Both implications are proved in
+`MinimalityExtra/LeverInAnyDirection.lean`.)
+
+Why: Suppose that it is not locally Rupert. Then `⟪d, u⟫ > 0` for each view `u` in which `d` rises. The product is symmetric, so the height in the view `d`, `m = d`, is admissible. So the heights have one hill
+along a polygon `c`. The inequalities are strict, so they are still true for a view next to `d` with the outline `c`. But an outline with one hill makes the solid locally Rupert. -/
+def LeverInAnyDirectionIsLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (d : ℝ³), d ≠ 0 →
+    (∀ m : ℝ³, 0 < ⟪m, d⟫ → (∀ u, RisesInView x u d → 0 < ⟪m, u⟫) →
+      ∃ (k : ℕ) (c : Fin (k + 3) → Fin n), Function.Injective c ∧ d ∈ closure {w | HasOutline x w c} ∧
+        ∃ p, ∀ i, i ≠ p → i ≠ p + 1 → ⟪m, x (c i)⟫ < ⟪m, x (c (i - 1))⟫ ∨ ⟪m, x (c i)⟫ < ⟪m, x (c (i + 1))⟫) →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **Along an edge from a neighbor of the tip to the cap.** The solid is the octahedron with a cap of `MiddlePairIsLocallyRupert`, with the same normals `f i`, `g i`, `h` and the same coordinates `a i j`: The tip is
+`0`, its neighbors are `e 0`, `e 1`, `e 2`, and the pairs are `e i`, `q i`. We look along the edge from `e 1` to `q 2`, `u = q 2 - e 1`, so that `q 2` is seen exactly in front of `e 1`. This edge is the
+common edge of the faces `g 1` and `f 2`. Suppose:
+* `g 1` is negative at `e 2`: If the face `g 1` is moved to the tip, `e 2` is still on the inner side.
+* The faces `f 1` and `g 2` are hidden in the view `u`. (It follows that `f 2` is also negative at `e 2`.)
+* The tetrahedron `e 0, q 0, e 1, q 1` has the same orientation as `0, e 0, e 1, e 2`, or it is flat. (So the pair `0` passes in front of the pair `1`, or meets it, in a view next to `u` in which both are
+  diagonals of the outline.)
+* One of the following two. The first is about the edge from `q 1` to `q 0`: Its first coordinate is negative, the two others are not, and the face `f 2` is not visible along it. The second is about the
+  edge from `e 0` to `q 1`: Its first coordinate is negative, and the face `g 1` is not hidden along it.
+
+Then the solid is locally Rupert, for all lengths and angles. The numbers `0`, `1`, `2` may be permuted. An example is `edgeToTheCap_isLocallyRupert` in `MinimalityExtra/EdgeToTheCap.lean`.
+
+Why: Next to `u` there are two kinds of quadrilateral outlines. If `g 1` and `f 2` are visible, then the outline is `e 0, e 1, q 0, q 1`, and the pair `0` is in front of the pair `1`. If both are hidden, then the
+outline is `e 0, q 2, q 0, q 1`, and the diagonal from `q 2` to `q 1` is in front of the pair `0`, since it is on the face `h`. So `q 0 - q 1` and `e 0 - q 1` rise in the first case and fall in the
+second. Let `d` be one of the two. Suppose that the solid is not locally Rupert. Then `⟪d, X⟫ > 0` for each `X` with `g 1` and `f 2` positive at `X`: We go from the second kind to the first one in this
+direction. This is true for `X = e 1`, `X = -e 2`, and `X = q 2 - q 1`. So in the view `d` we know that `e 1` is higher than the tip, that the tip is higher than `e 2`, and that `q 2` is higher than
+`q 1`. Next to the view `d = q 0 - q 1`, or `-d = q 1 - e 0`, the outline is the pentagon `0, e 1, q 2, q 1, e 2`. The three comparisons say that it has one hill (`LeverInAnyDirectionIsLocallyRupert`). -/
+def EdgeToTheCapIsLocallyRupert : Prop :=
+  ∀ (e q f g : Fin 3 → ℝ³) (h : ℝ³) (a : Fin 3 → Fin 3 → ℝ), LinearIndependent ℝ e → (∀ i, q i = ∑ j, a i j • e j) → (∀ i j, 0 < a i j) →
+    (∀ i, ⟪f i, q i⟫ = 1 ∧ ⟪f i, e i⟫ < 1 ∧ ∀ j ≠ i, ⟪f i, e j⟫ = 1 ∧ ⟪f i, q j⟫ < 1) →
+    (∀ i, ⟪g i, e i⟫ = 1 ∧ ⟪g i, q i⟫ < 1 ∧ ∀ j ≠ i, ⟪g i, q j⟫ = 1 ∧ ⟪g i, e j⟫ < 1) →
+    (∀ i, ⟪h, q i⟫ = 1 ∧ ⟪h, e i⟫ < 1) →
+    let u := q 2 - e 1
+    ⟪g 1, e 2⟫ < 0 → ⟪f 1, u⟫ < 0 → ⟪g 2, u⟫ < 0 →
+    0 ≤ det3 (q 0 - e 0) (q 1 - e 1) (e 0 - e 1) * det3 (e 0) (e 1) (e 2) →
+    (a 0 0 < a 1 0 ∧ a 1 1 ≤ a 0 1 ∧ a 1 2 ≤ a 0 2 ∧ ⟪f 2, q 0⟫ ≤ ⟪f 2, q 1⟫) ∨ (a 1 0 < 1 ∧ ⟪g 1, e 0⟫ ≤ ⟪g 1, q 1⟫) →
+    IsLocallyRupert (Finset.univ.image ![e 0, e 1, e 2, q 0, q 1, q 2, 0])
+
+end LeverInAnyDirection
+
 end MinimalityExtra

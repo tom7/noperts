@@ -170,6 +170,8 @@ public import MinimalityExtra.RoofSection
 public import MinimalityExtra.LeverAlongAnEdge
 public import MinimalityExtra.FoldedRoof
 public import MinimalityExtra.ReciprocalViews
+public import MinimalityExtra.LeverInAnyDirection
+public import MinimalityExtra.EdgeToTheCap
 public import MinimalityExtra.TiltedRoof
 public import MinimalityExtra.ContactMirror
 public import MinimalityExtra.AffineFamilyNear
@@ -2344,3 +2346,9 @@ theorem MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric : Mini
 
 /-- info: 'MinimalityExtra.cyclic_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cyclic_isLocallyRupert
+
+/-- info: 'MinimalityExtra.leverInAnyDirectionIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.leverInAnyDirectionIsLocallyRupert
+
+/-- info: 'MinimalityExtra.edgeToTheCapIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeToTheCapIsLocallyRupert
