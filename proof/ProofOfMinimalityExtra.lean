@@ -135,6 +135,7 @@ public import MinimalityExtra.Small8Robust
 public import MinimalityExtra.EightFaceNopert
 public import MinimalityExtra.CloseVertices
 public import MinimalityExtra.PlateSolids
+public import MinimalityExtra.PerpendicularChords
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
@@ -1603,6 +1604,23 @@ info: 'MinimalityExtra.rigid_small8' depends on axioms: [propext, Classical.choi
 
 /-- info: 'MinimalityExtra.exists_dist_isLocallyRupert_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.exists_dist_isLocallyRupert_seven
+
+-- Two perpendicular chords.
+theorem MinimalityExtra.perpendicularChordsAreRupert :
+    MinimalityExtra.PerpendicularChordsAreRupert := by
+  intro V hsol p hp q hq y hy z hz hperp e e' he he' hee' a b E W hbox h
+  exact MinimalityExtra.isRupert_of_perpendicular_chords V hsol p q y z hp hq hy hz hperp e e'
+    (by rw [real_inner_self_eq_norm_sq, he, one_pow])
+    (by rw [real_inner_self_eq_norm_sq, he', one_pow]) hee' a b E W hbox h
+
+/-- info: 'MinimalityExtra.perpendicularChordsAreRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.perpendicularChordsAreRupert
+
+/-- info: 'MinimalityExtra.isRupert_of_perpendicular_shadow_chords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isRupert_of_perpendicular_shadow_chords
+
+/-- info: 'MinimalityExtra.isRupert_of_perpendicular_chords_poly' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isRupert_of_perpendicular_chords_poly
 
 -- Flat solids are Rupert, with a usable size.
 /-- info: 'MinimalityExtra.isRupert_of_two_triangles' depends on axioms: [propext, Classical.choice, Quot.sound] -/

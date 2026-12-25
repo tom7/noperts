@@ -5167,6 +5167,20 @@ def FlatSolidIsRupert : Prop :=
     (∀ v ∈ V, b ≤ ⟪u, v⟫ ∧ ⟪u, v⟫ ≤ b + w) → x ∈ V → y ∈ V →
     132 * ((V.card : ℝ) ^ 3 + 1) ^ 2 * ((V.card : ℝ) ^ 2 + 1) ^ 2 * w < ‖x - y‖ → IsRupert V
 
+/-- **Two perpendicular chords.** If a solid has two perpendicular chords, of lengths `L` and `H`,
+and one of its shadows is in a box `E × W` with `E / L + W / H < 1`, then it is Rupert.
+The chords need not cross, and their ends may be any points of the solid. -/
+def PerpendicularChordsAreRupert : Prop :=
+  ∀ V : Finset ℝ³, (interior (convexHull ℝ (V : Set ℝ³))).Nonempty →
+  ∀ p ∈ convexHull ℝ (V : Set ℝ³), ∀ q ∈ convexHull ℝ (V : Set ℝ³),
+  ∀ y ∈ convexHull ℝ (V : Set ℝ³), ∀ z ∈ convexHull ℝ (V : Set ℝ³),
+  ⟪q - p, z - y⟫ = 0 →
+  ∀ e e' : ℝ³, ‖e‖ = 1 → ‖e'‖ = 1 → ⟪e, e'⟫ = 0 →
+  ∀ a b E W : ℝ,
+  (∀ v ∈ V, a ≤ ⟪e, v⟫ ∧ ⟪e, v⟫ ≤ a + E ∧ b ≤ ⟪e', v⟫ ∧ ⟪e', v⟫ ≤ b + W) →
+  E * ‖z - y‖ + W * ‖q - p‖ < ‖q - p‖ * ‖z - y‖ →
+  IsRupert V
+
 /-- **A limit of noperts is solid or a point.** Let `v k` be solids with at most `n` vertices that are not Rupert, and
 suppose that the vertices converge to the points `w i`. If these are not all the same point, their convex hull has an
 interior. So the noperts with `n` vertices and the diameter `1` stay away from the flat solids. -/

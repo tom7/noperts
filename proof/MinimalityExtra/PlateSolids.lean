@@ -1,10 +1,7 @@
 module
 
-public import Minimality.BoxLemma
-public import Minimality.PlateRule
-public import Minimality.ThinBox
+public import MinimalityExtra.PerpendicularChords
 public import MinimalityExtra.FlatSolids
-public import MinimalityExtra.FlatTriangle
 public import Mathlib.Analysis.Real.Pi.Bounds
 
 /-!
@@ -15,7 +12,7 @@ diameter `D` and least width `m`.  If `w < m (D - m) / (D + √(D² - m²))`, th
 (`isRupert_of_plate`): look along the long way of the shadow, so that the inner shadow is in a box
 `m × w`, and put this box along the diameter of the face-on view.
 
-All the passages here come from one statement (`isRupert_of_two_triangles`): the outer view contains
+All the passages here come from one statement (`isRupert_of_two_triangles`, from two perpendicular chords): the outer view contains
 two triangles on a common base of length `D`, with apexes at heights `h₁` above and `h₂` below,
 and the inner view is in a box `m × w` with `w (D + |x₁ - x₂|) < (h₁ + h₂) (D - m)`, where `x₁`, `x₂` are
 the feet of the two heights.  The feet may be anywhere on the line of the base.
@@ -35,79 +32,6 @@ open Minimality
 
 open scoped RealInnerProductSpace
 open Finset
-
-/-! ## Points of the hull -/
-
-theorem hullComb_three {V : Finset ℝ³} {p q r : ℝ³} (hp : HullComb V p) (hq : HullComb V q)
-    (hr : HullComb V r) {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (h : a + b + c = 1) :
-    HullComb V (a • p + b • q + c • r) := by
-  obtain ⟨ν₁, hν₁, hs₁, e₁⟩ := hp
-  obtain ⟨ν₂, hν₂, hs₂, e₂⟩ := hq
-  obtain ⟨ν₃, hν₃, hs₃, e₃⟩ := hr
-  refine ⟨fun v => a * ν₁ v + b * ν₂ v + c * ν₃ v, ?_, ?_, ?_⟩
-  · intro v hv
-    have := mul_nonneg ha (hν₁ v hv)
-    have := mul_nonneg hb (hν₂ v hv)
-    have := mul_nonneg hc (hν₃ v hv)
-    linarith
-  · simp only [sum_add_distrib, ← mul_sum, hs₁, hs₂, hs₃]; linarith
-  · rw [e₁, e₂, e₃]
-    simp only [add_smul, sum_add_distrib, mul_smul, ← smul_sum]
-
-/-- The box lemma with the corners of the outer rectangle only in the hull, and a rectangle that is
-strictly longer and wider than the box. -/
-theorem isRupert_of_hull_rectangle (V : Finset ℝ³)
-    (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
-    (e e' f g : ℝ³) (hee : ⟪e, e⟫ = 1) (he'e' : ⟪e', e'⟫ = 1) (hee' : ⟪e, e'⟫ = 0)
-    (hff : ⟪f, f⟫ = 1) (hgg : ⟪g, g⟫ = 1) (hfg : ⟪f, g⟫ = 0)
-    (a b μ w x y L H : ℝ) (hμL : μ < L) (hwH : w < H)
-    (hbox : ∀ v ∈ V, a ≤ ⟪e, v⟫ ∧ ⟪e, v⟫ ≤ a + μ ∧ b ≤ ⟪e', v⟫ ∧ ⟪e', v⟫ ≤ b + w)
-    (hcorner : ∀ s t : ℝ, (s = 0 ∨ s = 1) → (t = 0 ∨ t = 1) →
-      ∃ P, HullComb V P ∧ ⟪f, P⟫ = x + s * L ∧ ⟪g, P⟫ = y + t * H) :
-    IsRupert V := by
-  have hne : V.Nonempty := by
-    have := hsol.mono interior_subset
-    simpa using (convexHull_nonempty_iff.1 this)
-  obtain ⟨v₀, hv₀⟩ := hne
-  have hμ : 0 ≤ μ := by have := hbox v₀ hv₀; linarith [this.1, this.2.1]
-  have hw : 0 ≤ w := by have := hbox v₀ hv₀; linarith [this.2.2.1, this.2.2.2]
-  have hL : 0 < L := by linarith
-  have hH : 0 < H := by linarith
-  set n : ℝ := (V.card : ℝ) with hn
-  have hn0 : 0 < n := by rw [hn]; exact_mod_cast card_pos.2 ⟨v₀, hv₀⟩
-  set c : ℝ³ := ∑ v ∈ V, (1 / n) • v with hc
-  set η : ℝ := min ((L - μ) / (2 * L)) ((H - w) / (2 * H)) with hη
-  have hη0 : 0 < η := lt_min
-    (div_pos (by linarith) (by linarith)) (div_pos (by linarith) (by linarith))
-  have hηL : η * (2 * L) ≤ L - μ := (le_div_iff₀ (by linarith)).1 (min_le_left _ _)
-  have hηH : η * (2 * H) ≤ H - w := (le_div_iff₀ (by linarith)).1 (min_le_right _ _)
-  have hη1 : η < 1 := by
-    by_contra h
-    push Not at h
-    nlinarith
-  refine isRupert_of_box_frame V hsol e e' hee he'e' hee' (frameMat_mem_SO3 f g hff hgg hfg)
-    a b μ w ((1 - η) * x + η * ⟪f, c⟫) ((1 - η) * y + η * ⟪g, c⟫) ((1 - η) * L) ((1 - η) * H)
-    (mul_pos (by linarith) hL) (mul_pos (by linarith) hH) (by nlinarith) (by nlinarith) hbox ?_
-  intro s t hs ht
-  obtain ⟨P, ⟨ν, hν, hν1, hP⟩, h1, h2⟩ := hcorner s t hs ht
-  refine ⟨fun v => (1 - η) * ν v + η * (1 / n), ?_, ?_, ?_⟩
-  · intro v hv
-    have := mul_nonneg (show 0 ≤ 1 - η by linarith) (hν v hv)
-    have : 0 < η * (1 / n) := mul_pos hη0 (by positivity)
-    linarith
-  · rw [sum_add_distrib, ← mul_sum, hν1, sum_const, nsmul_eq_mul, ← hn]
-    field_simp
-    ring
-  · have hcomb : (∑ v ∈ V, ((1 - η) * ν v + η * (1 / n)) • v) = (1 - η) • P + η • c := by
-      rw [hP, hc]
-      simp only [add_smul, sum_add_distrib, mul_smul, ← smul_sum]
-    have hlin : (∑ v ∈ V, ((1 - η) * ν v + η * (1 / n)) • proj_xy ((frameMat f g).toEuclideanLin v))
-        = proj_xy ((frameMat f g).toEuclideanLin (∑ v ∈ V, ((1 - η) * ν v + η * (1 / n)) • v)) := by
-      simp only [← projL_apply, map_sum, map_smul]
-    rw [hlin, hcomb, proj_frameMat]
-    simp only [inner_add_right, real_inner_smul_right, h1, h2]
-    ext i
-    fin_cases i <;> simp <;> ring
 
 /-! ## Two triangles on a common base -/
 
@@ -138,71 +62,49 @@ theorem isRupert_of_two_triangles (V : Finset ℝ³)
   have hw : 0 ≤ w := by have := hbox z₀ hz₀; linarith [this.2.2.1, this.2.2.2]
   set δ := |x₁ - x₂| with hδ
   have hδ0 : 0 ≤ δ := abs_nonneg _
-  have hprod : 0 < (h₁ + h₂) * (D - m) := lt_of_le_of_lt (mul_nonneg hw (by linarith)) h
-  have hH : 0 < h₁ + h₂ := by
-    rcases eq_or_lt_of_le hH₀ with h0 | h0
-    · rw [← h0, zero_mul] at hprod; exact absurd hprod (lt_irrefl 0)
+  have hD : 0 < D := by
+    rcases eq_or_lt_of_le hD₀ with h0 | h0
+    · rw [← h0] at h
+      nlinarith [mul_nonneg hw hδ0, mul_nonneg hH₀ hm]
     · exact h0
-  have hDm : 0 < D - m := pos_of_mul_pos_right hprod hH.le
-  have hD : 0 < D := by linarith
   have hDδ : 0 < D + δ := by linarith
-  have hlt : w / (h₁ + h₂) < (D - m) / (D + δ) := by
-    rw [div_lt_div_iff₀ hH hDδ]; linarith
-  obtain ⟨s, hs1, hs2⟩ := exists_between hlt
-  have hs0 : 0 < s := lt_of_le_of_lt (div_nonneg hw hH.le) hs1
-  have hsH : w < s * (h₁ + h₂) := (div_lt_iff₀ hH).1 hs1
-  have hsD : s * (D + δ) < D - m := (lt_div_iff₀ hDδ).1 hs2
-  have hs_lt : s < 1 := by
-    have : (D - m) / (D + δ) ≤ 1 := (div_le_one hDδ).2 (by linarith)
+  set t := D / (D + δ) with ht
+  have ht0 : 0 ≤ t := div_nonneg hD₀ hDδ.le
+  have ht1 : t ≤ 1 := (div_le_one hDδ).2 (by linarith)
+  have htδ : t * δ = (1 - t) * D := by rw [ht]; field_simp; ring
+  have hcond : m * (t * (h₁ + h₂)) + w * D < D * (t * (h₁ + h₂)) := by
+    have e1 : D * (t * (h₁ + h₂)) - (m * (t * (h₁ + h₂)) + w * D)
+        = D / (D + δ) * ((h₁ + h₂) * (D - m) - w * (D + δ)) := by
+      rw [ht]; field_simp; ring
+    have := mul_pos (div_pos hD hDδ) (sub_pos.2 h)
     linarith
-  set M := max x₁ x₂ with hM
-  set N := min x₁ x₂ with hN
-  have hMN : M - N = δ := max_sub_min_eq_abs' x₁ x₂
-  have key : ∀ r : ℝ³, HullComb V r → ∀ x : ℝ, ⟪f, r - p⟫ = x → ∀ X : ℝ, s * x ≤ X →
-      X - s * x ≤ D * (1 - s) → ∀ y : ℝ, ⟪g, r - p⟫ = y →
-      ∃ P, HullComb V P ∧ ⟪f, P⟫ = ⟪f, p⟫ + X ∧ ⟪g, P⟫ = ⟪g, p⟫ + s * y := by
-    intro r hr x hx X h1 h2 y hy
-    set β := (X - s * x) / D with hβ
-    have hβ0 : 0 ≤ β := div_nonneg (by linarith) hD.le
-    have hβ1 : β ≤ 1 - s := by rw [hβ, div_le_iff₀ hD]; linarith
-    have hβD : β * D = X - s * x := by rw [hβ]; field_simp
-    refine ⟨(1 - s - β) • p + β • q + s • r,
-      hullComb_three hp hq hr (by linarith) hβ0 hs0.le (by ring), ?_, ?_⟩
-    · rw [inner_sub_right] at hqf hx
-      simp only [inner_add_right, real_inner_smul_right]
-      linear_combination β * hqf + s * hx + hβD
-    · rw [inner_sub_right] at hqg hy
-      simp only [inner_add_right, real_inner_smul_right]
-      linear_combination β * hqg + s * hy
-  have hx1M : x₁ ≤ M := le_max_left _ _
-  have hx2M : x₂ ≤ M := le_max_right _ _
-  have hNx1 : N ≤ x₁ := min_le_left _ _
-  have hNx2 : N ≤ x₂ := min_le_right _ _
-  refine isRupert_of_hull_rectangle V hsol e e' f g hee he'e' hee' hff hgg hfg a b m w
-    (⟪f, p⟫ + s * M) (⟪g, p⟫ - s * h₂) (D - s * (D + δ)) (s * (h₁ + h₂))
-    (by linarith) hsH hbox ?_
-  intro σ τ hσ hτ
-  set X := s * M + σ * (D - s * (D + δ)) with hX
-  have hσ' : 0 ≤ σ ∧ σ ≤ 1 := by rcases hσ with rfl | rfl <;> norm_num
-  have hlen : 0 ≤ D - s * (D + δ) := by linarith
-  have hXlo : s * M ≤ X := by rw [hX]; linarith [mul_nonneg hσ'.1 hlen]
-  have hXhi : X ≤ D - s * (D - N) := by
-    have h1 := mul_le_mul_of_nonneg_right hσ'.2 hlen
-    have h2 : s * (D + δ) = s * D + s * M - s * N := by rw [← hMN]; ring
-    have h3 : s * (D - N) = s * D - s * N := by ring
-    rw [hX]; linarith
-  have hgoal : ∀ x : ℝ, x ≤ M → N ≤ x → s * x ≤ X ∧ X - s * x ≤ D * (1 - s) := by
-    intro x h1 h2
-    have e1 := mul_le_mul_of_nonneg_left h1 hs0.le
-    have e2 := mul_le_mul_of_nonneg_left h2 hs0.le
-    exact ⟨by linarith, by linarith⟩
-  rcases hτ with rfl | rfl
-  · obtain ⟨c1, c2⟩ := hgoal x₂ hx2M hNx2
-    obtain ⟨P, hP, e1, e2⟩ := key v hv x₂ hvf X c1 c2 (-h₂) hvg
-    exact ⟨P, hP, by rw [e1, hX]; ring, by rw [e2]; ring⟩
-  · obtain ⟨c1, c2⟩ := hgoal x₁ hx1M hNx1
-    obtain ⟨P, hP, e1, e2⟩ := key u hu x₁ huf X c1 c2 h₁ hug
-    exact ⟨P, hP, by rw [e1, hX]; ring, by rw [e2]; ring⟩
+  have mix : ∀ x y : ℝ³, HullComb V x → HullComb V y → HullComb V (t • x + (1 - t) • y) := by
+    intro x y hx hy
+    simpa using hullComb_three hx hy hx (a := t) (b := 1 - t) (c := 0) ht0 (by linarith) le_rfl
+      (by ring)
+  simp only [inner_sub_right] at hqf hqg huf hug hvf hvg
+  have hgz : ∀ x y : ℝ³, (x = p ∧ y = q) ∨ (x = q ∧ y = p) →
+      ⟪g, (t • u + (1 - t) • x) - (t • v + (1 - t) • y)⟫ = t * (h₁ + h₂) := by
+    rintro x y (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;>
+      simp only [inner_sub_right, inner_add_right, real_inner_smul_right]
+    · linear_combination t * hug - t * hvg - (1 - t) * hqg
+    · linear_combination t * hug - t * hvg + (1 - t) * hqg
+  have go : ∀ x y : ℝ³, HullComb V x → HullComb V y → (x = p ∧ y = q) ∨ (x = q ∧ y = p) →
+      ⟪f, (t • u + (1 - t) • x) - (t • v + (1 - t) • y)⟫ = 0 → IsRupert V := by
+    intro x y hx hy hxy hf
+    exact isRupert_of_perpendicular_shadow_chords V hsol e e' f g hee he'e' hee' hff hgg hfg
+      a b m w hbox p q _ _ hp hq (mix v y hv hy) (mix u x hu hx) D (t * (h₁ + h₂))
+      (by rw [inner_sub_right]; exact hqg) hf (by rw [inner_sub_right]; exact hqf)
+      (hgz x y hxy) hD₀ (mul_nonneg ht0 hH₀) hcond
+  rcases le_total x₂ x₁ with hx | hx
+  · refine go p q hp hq (Or.inl ⟨rfl, rfl⟩) ?_
+    have : δ = x₁ - x₂ := abs_of_nonneg (by linarith)
+    simp only [inner_sub_right, inner_add_right, real_inner_smul_right]
+    linear_combination t * huf - t * hvf - (1 - t) * hqf + htδ - t * this
+  · refine go q p hq hp (Or.inr ⟨rfl, rfl⟩) ?_
+    have : δ = x₂ - x₁ := by rw [hδ, abs_sub_comm]; exact abs_of_nonneg (by linarith)
+    simp only [inner_sub_right, inner_add_right, real_inner_smul_right]
+    linear_combination t * huf - t * hvf + (1 - t) * hqf - htδ + t * this
 
 /-! ## The face-on view -/
 
