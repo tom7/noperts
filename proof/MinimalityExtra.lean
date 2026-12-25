@@ -5545,6 +5545,63 @@ def PentagonWithATriangleInFrontIsLocallyRupert : Prop :=
     (h 0 < h 1 ∧ h 1 < h 2 ∨ h 0 < h 4 ∧ h 4 < h 3 ∨ h 3 < h 2 ∧ h 2 < h 1 ∨ h 2 < h 3 ∧ h 3 < h 4) →
     IsLocallyRupert (Finset.univ.image x)
 
+section PentagonalOutlines
+
+open scoped RealInnerProductSpace
+
+/-- **What a pentagonal outline tells about the heights.** Five vertices `r 0, …, r 4` of a solid satisfy the affine relation
+`p • x (r 2) + q • x (r 4) = a • x (r 0) + b • x (r 1) + x (r 3)` with `a, b ≥ 0`. Let `O` be the set of the views in which they are the corners of the outline, in this order, and
+the diagonal from `r 0` to `r 3` is in front of the diagonal from `r 1` to `r 4`. Suppose that the solid is not locally Rupert. Then in every view in `O`, with `k = q - a`:
+* `r 0` is higher than `r 1`.
+* If `k ≤ 1`, then `r 2` is higher than `r 1`. If `k ≥ 0`, then `r 0` is higher than `r 4`.
+* One more linear inequality holds between these three differences of heights. It depends on whether `k ≤ 0`, `0 ≤ k ≤ 1` or `1 ≤ k`.
+
+(Up is the direction `u`, toward the viewer. The statement says which vectors `d` point upward.) On the closure of `O` the same inequalities hold with `≥`.
+(If `O` is not empty, then `p, q > 0` follows.) Every pentagonal outline with corners that are not coplanar can be numbered in this way (`PentagonalOutlineHasNumbering`), and coplanar corners are impossible
+(`FlatOutlineIsLocallyRupert`). The condition about the diagonals is necessary: The mirror image in a plane perpendicular to `u` has the same outline and the
+same relation, but all differences of heights change their signs.
+
+An example is the Septopert with `r = ![0, 6, 1, 3, 4]`, `u = (-1, -1, 1)`, `p = a = 1 / 2`, `q = 1`, `b = 0`.
+
+Why: The outline does not have one hill, so two corners that are not neighbors are peaks. For any four of the corners, the relation tells which diagonal is in front, and the two ends of
+the diagonal behind cannot both be higher than the two ends of the diagonal in front. This leaves five orders of the heights. In three of them `r 2` is higher than `r 1`
+and `r 0` is higher than `r 4`. The relation also holds for the heights, and so one of the two other orders needs `k < 0`, and the last one needs `k > 1`. -/
+def PentagonalOutlineInequalities : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (r : Fin 5 → Fin n) (a b p q : ℝ), Function.Injective r → 0 ≤ a → 0 ≤ b → p + q = 1 + a + b →
+    p • x (r 2) + q • x (r 4) = a • x (r 0) + b • x (r 1) + x (r 3) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    let O := {u | HasOutline x u r ∧ ∃ y ∈ segment ℝ (x (r 0)) (x (r 3)), ∃ z ∈ segment ℝ (x (r 1)) (x (r 4)), ∃ t : ℝ, 0 < t ∧ y - z = t • u}
+    let k := q - a
+    let Z := x (r 0) - x (r 1)
+    let X := x (r 2) - x (r 1)
+    let Y := x (r 0) - x (r 4)
+    ∀ d, (d = Z ∨ k ≤ 1 ∧ d = X ∨ 0 ≤ k ∧ d = Y ∨ k ≤ 0 ∧ d = q • Y - k • Z ∨
+        (0 ≤ k ∧ k ≤ 1) ∧ d = (p * k) • X + (q * (1 - k)) • Y - (k * (1 - k)) • Z ∨ 1 ≤ k ∧ d = p • X - (1 - k) • Z) →
+      (∀ u ∈ O, 0 < ⟪u, d⟫) ∧ ∀ u ∈ closure O, 0 ≤ ⟪u, d⟫
+
+/-- **The numbering for `PentagonalOutlineInequalities` exists.** The outline of a view is a pentagon, and its five corners are not coplanar. Then the corners can be numbered again, by a rotation and perhaps a
+reversal of the cyclic order, such that the affine relation between them has the form `p • y 2 + q • y 4 = a • y 0 + b • y 1 + y 3` with `p, q > 0` and `a, b ≥ 0`, and the diagonal from `y 0` to
+`y 3` is in front of the diagonal from `y 1` to `y 4`.
+
+Why: The coefficient of a corner in the affine relation is positive if and only if one of the two diagonals of the other four corners is in front, and which one is given by the cyclic order. Among
+three consecutive corners there are always a positive and a negative coefficient, because a line separates these three from the other two on the screen. So the signs
+alternate around the pentagon, except at one place, where two neighbors have the same sign or one coefficient is zero. Reversing the order exchanges the two signs. -/
+def PentagonalOutlineHasNumbering : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (u : ℝ³) (r : Fin 5 → Fin n), Function.Injective r → HasOutline x u r → ¬ Coplanar ℝ (Set.range fun i => x (r i)) →
+    ∃ (c : Fin 5) (r' : Fin 5 → Fin n), ((r' = fun i => r (c + i)) ∨ r' = fun i => r (c - i)) ∧ HasOutline x u r' ∧
+      (∃ y ∈ segment ℝ (x (r' 0)) (x (r' 3)), ∃ z ∈ segment ℝ (x (r' 1)) (x (r' 4)), ∃ t : ℝ, 0 < t ∧ y - z = t • u) ∧
+      ∃ a b p q : ℝ, 0 ≤ a ∧ 0 ≤ b ∧ 0 < p ∧ 0 < q ∧ p + q = 1 + a + b ∧ p • x (r' 2) + q • x (r' 4) = a • x (r' 0) + b • x (r' 1) + x (r' 3)
+
+/-- **A flat outline.** The outline of a view is a polygon with three or more corners, and all its corners are in one plane. Then the solid is locally Rupert. The other vertices may be anywhere in front
+of the plane or behind it.
+
+Why: The height is an affine function on the polygon, so a corner that is not lower than its two neighbors is a highest corner. If the plane is not perpendicular to the view, there are at most two highest corners, and
+they are neighbors: The outline has one hill. Otherwise tilt the view a little. -/
+def FlatOutlineIsLocallyRupert : Prop :=
+  ∀ (n k : ℕ) (x : Fin n → ℝ³) (u : ℝ³) (r : Fin (k + 3) → Fin n), Function.Injective r → HasOutline x u r →
+    Coplanar ℝ (Set.range fun i => x (r i)) → IsLocallyRupert (Finset.univ.image x)
+
+end PentagonalOutlines
+
 open scoped RealInnerProductSpace NNReal in
 /-- **A lever at a vertex of degree 5.** The vertex `5` of a solid with seven vertices is joined to `0 1 2 3 4`, in this cyclic order, by five triangles. The vertex `6` is the last one. (An example is
 a bipyramid over a pentagon, with the apexes `5` and `6`. Nothing is assumed about the faces at `6`.) Let `e = x c - x 6`, where `c` is one of the five vertices. The

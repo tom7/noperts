@@ -145,6 +145,7 @@ public import MinimalityExtra.ChordWallsMirror
 public import MinimalityExtra.AltitudeWall
 public import MinimalityExtra.AltitudeWallMirror
 public import MinimalityExtra.LeverPentagon
+public import MinimalityExtra.PentagonOutline
 public import MinimalityExtra.ClosingMoves
 public import MinimalityExtra.ClosingRotations
 public import MinimalityExtra.ThirdTurnMirrors
@@ -2000,3 +2001,15 @@ theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWa
 
 /-- info: 'MinimalityExtra.independentWallsDoNotIsolate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.independentWallsDoNotIsolate
+
+-- What a pentagonal outline tells about the heights of its corners.
+/-- info: 'MinimalityExtra.pentagonalOutlineInequalities' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonalOutlineInequalities
+
+-- Every pentagonal outline with corners that are not coplanar has the numbering that this needs.
+/-- info: 'MinimalityExtra.pentagonalOutlineHasNumbering' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonalOutlineHasNumbering
+
+-- Coplanar corners of the outline, for any number of corners.
+/-- info: 'MinimalityExtra.flatOutlineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.flatOutlineIsLocallyRupert
