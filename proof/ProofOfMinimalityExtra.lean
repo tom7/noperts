@@ -146,6 +146,7 @@ public import MinimalityExtra.AltitudeWall
 public import MinimalityExtra.AltitudeWallMirror
 public import MinimalityExtra.LeverPentagon
 public import MinimalityExtra.PentagonOutline
+public import MinimalityExtra.MirrorPlaneView
 public import MinimalityExtra.ClosingMoves
 public import MinimalityExtra.ClosingRotations
 public import MinimalityExtra.ThirdTurnMirrors
@@ -2013,3 +2014,11 @@ theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWa
 -- Coplanar corners of the outline, for any number of corners.
 /-- info: 'MinimalityExtra.flatOutlineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.flatOutlineIsLocallyRupert
+
+-- A view in a mirror plane: The depth increases along half of the outline.
+/-- info: 'MinimalityExtra.viewInAMirrorPlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewInAMirrorPlaneIsLocallyRupert
+
+-- The same without a mirror.
+/-- info: 'MinimalityExtra.MirrorPlaneView.isLocallyRupert_of_climbs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.MirrorPlaneView.isLocallyRupert_of_climbs

@@ -5135,6 +5135,29 @@ def AltitudeWallIsLocallyRupert : Prop :=
 
 end PerpendicularChordsAtPentagon
 
+section MirrorPlaneView
+
+open scoped RealInnerProductSpace in
+/-- **A view in a mirror plane.** Finitely many points span a solid `V` with a mirror, the plane through `o` with unit normal `n`. Any number of vertices may lie in
+this plane. Look along a direction `w` in the plane, and let `e` be the direction in the plane that is perpendicular to `w` ("up" on the screen). The shadow is symmetric to the
+axis with direction `e`. Go up along one half of its outline, from the axis to the axis. If the depth `⟪w, ·⟫` always increases, then the solid is locally Rupert.
+
+The condition is about the vertices `p` with `0 ≤ ⟪n, p - o⟫` whose image is on the outline. (No point of the line through `p` with the direction `w` is in the interior of the solid.)
+For two such vertices, the one that is higher on the screen has to be deeper. Two different ones at the same height are not allowed, in particular not two with the same image. The image does not
+have to be a corner of the shadow. If the depth always decreases, use `-e` in place of `e`.
+
+Why: Two mirror images have the same depth. Tilt the view a little, in general position. Then these ties go away. A vertex inside a half of the outline is still not a peak, since its upper
+neighbor on the new outline is deeper. So there is only one peak, at the upper end. -/
+def ViewInAMirrorPlaneIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (o n e w : ℝ³), (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → ‖n‖ = 1 → e ≠ 0 → w ≠ 0 →
+    ⟪n, e⟫ = 0 → ⟪n, w⟫ = 0 → ⟪e, w⟫ = 0 → (∀ p ∈ V, p - (2 * ⟪p - o, n⟫) • n ∈ V) →
+    (∀ p ∈ V, ∀ q ∈ V, p ≠ q → 0 ≤ ⟪n, p - o⟫ → 0 ≤ ⟪n, q - o⟫ →
+      (∀ t : ℝ, p + t • w ∉ interior (convexHull ℝ (V : Set ℝ³))) → (∀ t : ℝ, q + t • w ∉ interior (convexHull ℝ (V : Set ℝ³))) →
+      ⟪e, p⟫ ≤ ⟪e, q⟫ → ⟪w, p⟫ < ⟪w, q⟫) →
+    IsLocallyRupert V
+
+end MirrorPlaneView
+
 section CombinatorialCube
 
 /-! ## Solids of the type of the cube -/
