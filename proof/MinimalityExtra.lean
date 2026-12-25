@@ -5012,7 +5012,7 @@ Suppose that it is not locally Rupert.
 * For each of the corners `1`, `2`, `3` of the base there is a view in which the five neighbors of this corner are the outline. (The corner itself
   is hidden, and the last cap is in front.)
 * There is a view in which the six neighbors of the hub `0` are the outline, with one possible exception: The three faces `124`, `235`, `136` at the base are perpendicular
-  to the base `123`, and no angle of the base is obtuse.
+  to the base `123`, and no angle of the base is obtuse. (`AllOutlinesOfTricappedNoperts` removes this exception.)
 
 Why: Suppose that a view of the first kind does not exist, for the corner `3`. Look along a direction that moves from `x 1 - x 3` to `x 2 - x 3`. Every face changes only once
 between visible and hidden, and somewhere on the way the shadow is the triangle `012` or `124` (`TriangularShadowIsLocallyRupert`). For the second kind, look
@@ -5160,6 +5160,66 @@ def TricappedNopertsHaveAWideAngleIfBaseIsHidden : Prop :=
         ⟪m, u⟫ < 0 → ⟪l, u⟫ < 0 ∨ 0 < ⟪n, u⟫ ∧ 0 < ⟪n', u⟫ →
         ∃ j, j ≠ a ∧ j ≠ b ∧ (Real.pi / 2 ≤ ∠ (x b) (x a) (x j) ∨ Real.pi / 2 ≤ ∠ (x a) (x b) (x j))
 
+/-- **The corner opposite to a level side of the base.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`. Along a direction `u`, let
+the corners `1` and `2` of the base have the same height, and let the corner `3` be lower than they are and not higher than the hub `0`. Then one of its two caps `5`, `6` is
+higher than `3`. So `3` is not a peak of the outline between these caps.
+
+Why: Write `x 5 = A x 0 - D x 1 + B x 2 + C x 3` and `x 6 = A' x 0 + B' x 1 - D' x 2 + C' x 3`, where the coefficients in each row have the sum 1. The faces show that `A, B, D, A', B', D'` are
+positive and that `B B' > D D'`. So `B > D` or `B' > D'`. In the first case `5` is higher than `3`, in the second case `6` is. -/
+def OneOfTwoCapsIsHigher : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    ∀ u, ⟪x 1, u⟫ = ⟪x 2, u⟫ → ⟪x 3, u⟫ < ⟪x 1, u⟫ → ⟪x 3, u⟫ ≤ ⟪x 0, u⟫ → ⟪x 3, u⟫ < ⟪x 5, u⟫ ∨ ⟪x 3, u⟫ < ⟪x 6, u⟫
+
+/-- **A turn about a side of the base.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`. Let `ab` be a side of the base `123`, and `c` the
+third corner. Let `k` be the cap on `0ab`, `p` the cap on `0bc` and `q` the cap on `0ac`. Let `f` be the foot of the hub on the line `ab`. Suppose that
+* the angle `0fc` is acute (so the foot of the hub on the plane of the base is on the inner side of `ab`);
+* the angles `bac`, `abc`, `baq`, `abp` are acute;
+* the angle `0fk` is at most 90 degrees, or the angles `bak` and `abk` are acute.
+
+Then the solid is locally Rupert. Nothing is assumed about the outline of a view.
+
+Why: Look perpendicular to the plane `0ab`, from the side of `k`, and tilt the view a little about `ab` so that the hub gets lower than `ab`. The line `ab` is level, `k` is above it, and all others
+are below. If the hub or `k` follows after `a` or `b` on the outline, then this view, or one next to it, has one hill or is a triangle. For this one needs that
+`c` is not a peak between its two caps (`OneOfTwoCapsIsHigher`). Otherwise the next corners after `a` and `b` are among `c`, `p`, `q`, and the outline is convex. So the
+feet of all its corners are between `a` and `b`, and the solid can turn about `ab` (`OppositeQuadrantsAtDiagonalIsLocallyRupert`). -/
+def TricappedWithAcuteAnglesAtASideIsLocallyRupert : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    ∀ s ∈ ({(1, 2, 3, 4, 5, 6), (2, 3, 1, 5, 6, 4), (1, 3, 2, 6, 5, 4)} : Finset (Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7)),
+      let (a, b, c, k, p, q) := s
+      ∀ f ∈ line[ℝ, x a, x b], ⟪x b - x a, x 0 - f⟫ = 0 → ∠ (x 0) f (x c) < Real.pi / 2 →
+        ∠ (x b) (x a) (x c) < Real.pi / 2 → ∠ (x a) (x b) (x c) < Real.pi / 2 →
+        ∠ (x b) (x a) (x q) < Real.pi / 2 → ∠ (x a) (x b) (x p) < Real.pi / 2 →
+        ∠ (x 0) f (x k) ≤ Real.pi / 2 ∨ ∠ (x b) (x a) (x k) < Real.pi / 2 ∧ ∠ (x a) (x b) (x k) < Real.pi / 2 →
+        IsLocallyRupert (Finset.univ.image x)
+
+/-- **Three faces perpendicular to the base.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`. If the faces `124`, `235` and `136` are perpendicular to
+the base `123`, then the solid is locally Rupert. (This is the exceptional case in `OutlinesOfTricappedNoperts`.)
+
+Why: Every triangle has a side with acute angles at both ends. The foot of the hub on the plane of the base is inside the base, and the feet of the caps are inside its
+sides. So `TricappedWithAcuteAnglesAtASideIsLocallyRupert` can be used. -/
+def TricappedWithPerpendicularFacesIsLocallyRupert : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{1, 2, 4}, {2, 3, 5}, {1, 3, 6}} : Finset (Finset (Fin 7))), ∀ m m', IsOuterNormal x {1, 2, 3} m → IsOuterNormal x t m' → ⟪m, m'⟫ = 0) →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **Four outlines that a tetrahedron with three caps must have.** `OutlinesOfTricappedNoperts` without the exception: If the solid is not locally Rupert, then for each vertex of the
+tetrahedron `0123` there is a view in which the neighbors of this vertex are the outline. For a corner of the base these are five vertices, and for the hub six.
+
+Why: `TricappedWithPerpendicularFacesIsLocallyRupert` excludes the exception. -/
+def AllOutlinesOfTricappedNoperts : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∃ u, HasOutline x u ![2, 3, 6, 0, 4]) ∧ (∃ u, HasOutline x u ![1, 3, 5, 0, 4]) ∧ (∃ u, HasOutline x u ![1, 2, 5, 0, 6]) ∧
+      ∃ u, HasOutline x u ![1, 4, 2, 5, 3, 6]
+
 /-- **A vertex of degree 3 with a quadrilateral shadow.** Let `c` be a vertex of a solid with exactly three neighbors `d`, `p`, `r`. Look along the edge from `c` to `d`.
 Suppose that the shadow has at most four corners: `c`, `p`, `r` and perhaps one more vertex `q`, and that all other vertices except `d` project
 into its interior. If one of the angles `pcd` and `rcd` is acute, then the solid is locally Rupert.
@@ -5257,6 +5317,22 @@ def VertexCloseToTheOthersIsLocallyRupert : Prop :=
     (∀ n : ℝ³, ‖n‖ = 1 → ∃ i j, w ≤ ⟪n, v i - v j⟫) →
     ∀ i, ∀ P ∈ convexHull ℝ (Set.range fun k => v (i.succAbove k)), ‖v i - P‖ < c →
       IsLocallyRupert (Finset.univ.image v)
+
+/-- **Points close to the midpoint of a chord.** Let `O` be six points: `S` and `R` in a plane orthogonal to `e`, and the
+ends of two chords orthogonal to the plane, with midpoints `A`, `B` in the plane and half lengths `a`, `b`. The segments
+`AB` and `SR` cross. If `O` has diameter at most 1, and width at least `w` in each direction of the plane, then we can add
+any number of points closer to `B` than `min a b ^ 4 * w ^ 2 / 600`, and the solid is still locally Rupert.
+
+Why: Look almost along the chords. We can tilt the view such that only one corner of the rim is higher than its neighbors, and
+such that `B` is well inside the shadow. For this, tilt along `AB`, but if `S` or `R` is very close to the line `AB`, tilt also
+toward the other one of the two. Then a small motion moves the rim inward, and points close to `B` do not change the rim. -/
+def PointsCloseToAChordMidpointAreLocallyRupert : Prop :=
+  ∀ (K : Finset ℝ³) (A B S R e : ℝ³) (a b w : ℝ), ‖e‖ = 1 → 0 < a → 0 < b → 0 < w →
+    ⟪e, A - B⟫ = 0 → ⟪e, S - B⟫ = 0 → ⟪e, R - B⟫ = 0 → (openSegment ℝ A B ∩ openSegment ℝ S R).Nonempty →
+    let O : Set ℝ³ := {S, R, A + a • e, A - a • e, B + b • e, B - b • e}
+    (∀ p ∈ O, ∀ q ∈ O, dist p q ≤ 1) →
+    (∀ n : ℝ³, ‖n‖ = 1 → ⟪e, n⟫ = 0 → ∃ p ∈ O, ∃ q ∈ O, w ≤ ⟪n, p - q⟫) →
+    O ⊆ K → (∀ p ∈ K, p ∈ O ∨ dist p B < min a b ^ 4 * w ^ 2 / 600) → IsLocallyRupert K
 
 /-- **Two perpendicular chords.** If a solid has two perpendicular chords, of lengths `L` and `H`,
 and one of its shadows is in a box `E × W` with `E / L + W / H < 1`, then it is Rupert.

@@ -143,6 +143,8 @@ public import MinimalityExtra.SliceMirrorType34
 public import MinimalityExtra.ChordWalls
 public import MinimalityExtra.ChordWallsMirror
 public import MinimalityExtra.ThirdTurnMirrors
+public import MinimalityExtra.TricappedSideTurn
+public import MinimalityExtra.ChordRoom
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
@@ -1809,3 +1811,27 @@ theorem MinimalityExtra.equalChordsPerpendicularToAPentagonIsLocallyRupert :
 /-- info: 'MinimalityExtra.nopertWithThirdTurnHasMirrors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.nopertWithThirdTurnHasMirrors
+
+-- A tetrahedron with three caps: a turn about a side of the base, and all four outlines.
+/-- info: 'MinimalityExtra.oneOfTwoCapsIsHigher' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneOfTwoCapsIsHigher
+
+/-- info: 'MinimalityExtra.tricappedWithAcuteAnglesAtASideIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithAcuteAnglesAtASideIsLocallyRupert
+
+/-- info: 'MinimalityExtra.tricappedWithPerpendicularFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithPerpendicularFacesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.allOutlinesOfTricappedNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.allOutlinesOfTricappedNoperts
+
+-- Points close to the midpoint of a chord, with an explicit distance.
+theorem MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert :
+    MinimalityExtra.PointsCloseToAChordMidpointAreLocallyRupert := by
+  intro K A B S R e a b w he ha hb hw hA hS hR hx O hdiam hwidth hOK hK
+  have hfin : O.Finite := Set.toFinite _
+  exact (MinimalityExtra.ChordRoom.hasInwardMotion_of_close_to_chord_midpoint (O := hfin.toFinset) he ha hb hw hA hS hR hx
+    (by simp [O]) (by simpa using hdiam) (by simpa using hwidth) (by simpa using hOK) (by simpa using hK)).isLocallyRupert
+
+/-- info: 'MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert
