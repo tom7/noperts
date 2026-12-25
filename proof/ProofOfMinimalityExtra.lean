@@ -124,6 +124,7 @@ public import MinimalityExtra.ChippedNopertsStatements
 public import MinimalityExtra.ChippedNopertsOfFits
 public import MinimalityExtra.FamilyNeighborhood
 public import MinimalityExtra.ParallelFaces
+public import MinimalityExtra.TriakisTetrahedronHalf
 public import MinimalityExtra.SevenVertexSymmetries
 public import MinimalityExtra.TriakisNear
 public import MinimalityExtra.TriakisTetrahedronFamily
@@ -1397,15 +1398,16 @@ info: 'MinimalityExtra.minkowskiSumIsRupert' depends on axioms: [propext, Classi
 #print axioms MinimalityExtra.minkowskiSumIsRupert
 
 theorem MinimalityExtra.triakisTetrahedronIsLocallyRupertIff : MinimalityExtra.TriakisTetrahedronIsLocallyRupertIff := by
-  intro a h0 h1 n1 n2
+  intro a h0 h1
   have h3 : (0 : ℝ) < √3 := by positivity
   have h4 := Real.mul_self_sqrt (show (0 : ℝ) ≤ 3 by norm_num)
   constructor
   · intro h
     by_contra hc
     push Not at hc
-    have g0 : 1 / 2 < a := lt_of_le_of_ne hc.1 n1.symm
-    have g1 : a * √3 < 1 := (lt_div_iff₀ h3).1 (lt_of_le_of_ne hc.2 n2)
+    rcases hc.1.eq_or_lt with rfl | g0
+    · exact TriakisTetrahedron.not_isLocallyRupert_half h
+    have g1 : a * √3 ≤ 1 := (le_div_iff₀ h3).1 hc.2
     refine TriakisTetrahedron.not_isLocallyRupert_of_mem g0 ?_ h
     nlinarith [mul_pos (show (0 : ℝ) < a by linarith) h3]
   · rintro (h | h)

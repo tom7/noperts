@@ -19,9 +19,9 @@ that each of them is the only extreme vertex in the direction of its force, and 
 vertices do not lie in a line and not in a plane orthogonal to the view, then the view is rigid to first order.
 
 For `1/√3 < a < 1` there is an inward motion at a view next to `(1,1,0)`, the normal of a mirror, so the solid is locally Rupert
-(`isLocallyRupert_of_gt`). For `1/3 < a < 1/√3` the condition at the normal of a mirror holds (`rigidAlong`). So for `1/2 ≤ a < 1/√3` the solid is not
-locally Rupert if the views `(x,y,z)` with `0 ≤ z ≤ y ≤ x` and `(1 - a)(x - y) ≤ 2 a z`, other than the normal, are rigid
-(`not_isLocallyRupert_of_views`). This last condition is proved in `TriakisTetrahedronRigid.lean`, and nothing is decided at `a = 1/√3`.
+(`isLocallyRupert_of_gt`). For `1/3 < a < 1/√3` the condition at the normal of a mirror holds (`rigidAlong`). The symmetries reduce the
+views to those with `0 ≤ z ≤ y ≤ x` (`good_of_cone`), and those with `2 a z < (1 - a)(x - y)` are rigid (`rigidAt_axis`). The solid is not locally Rupert for
+`1/2 ≤ a ≤ 1/√3`: see `TriakisTetrahedronWall.lean`, `TriakisTetrahedronRigid.lean` and `TriakisTetrahedronHalf.lean`.
 -/
 
 @[expose] public section
@@ -624,20 +624,23 @@ local notation "M₃" => Matrix (Fin 3) (Fin 3) ℝ
 /-- `G` is an orthogonal map that permutes the vertices. -/
 def Sym (a : ℝ) (G : M₃) : Prop := G * Gᵀ = 1 ∧ ∃ σ : Fin 8 → Fin 8, σ.Surjective ∧ ∀ i, solid a (σ i) = G.toEuclideanLin (solid a i)
 
-/-- The view is rigid, or it is the normal of a mirror. -/
-def Good (a : ℝ) (u : ℝ³) : Prop :=
-  RigidAt (solid a) u ∨ ∃ G, Sym a G ∧ ∃ c : ℝ, u = c • G.toEuclideanLin !₂[1, 1, 0]
+/-- `(1, 1, 0)`, the normal of a mirror. -/
+noncomputable def normal : ℝ³ := !₂[1, 1, 0]
 
-theorem good_neg {a : ℝ} {u : ℝ³} (h : Good a u) : Good a (-u) := by
-  rcases h with h | ⟨G, hG, c, rfl⟩
+/-- The view is rigid, or a symmetry carries it to a multiple of an exceptional view, that is a view in `W`. -/
+def Good (a : ℝ) (W : Set ℝ³) (u : ℝ³) : Prop :=
+  RigidAt (solid a) u ∨ ∃ G, Sym a G ∧ ∃ w ∈ W, ∃ c : ℝ, u = c • G.toEuclideanLin w
+
+theorem good_neg {a : ℝ} {W : Set ℝ³} {u : ℝ³} (h : Good a W u) : Good a W (-u) := by
+  rcases h with h | ⟨G, hG, w, hw, c, rfl⟩
   · refine Or.inl fun ω τ hω => ?_
     obtain ⟨m, h1, h2⟩ := h ω τ hω
     exact ⟨m, by rw [inner_neg_right, h1, neg_zero], h2⟩
-  · exact Or.inr ⟨G, hG, -c, by rw [neg_smul]⟩
+  · exact Or.inr ⟨G, hG, w, hw, -c, by rw [neg_smul]⟩
 
-theorem good_map {a : ℝ} {G : M₃} (hG : Sym a G) {s : ℝ} (hs : s ≠ 0)
-    (hc : ∀ x y : ℝ³, cross (G.toEuclideanLin x) (G.toEuclideanLin y) = s • G.toEuclideanLin (cross x y)) {u : ℝ³} (h : Good a u) :
-    Good a (G.toEuclideanLin u) := by
+theorem good_map {a : ℝ} {W : Set ℝ³} {G : M₃} (hG : Sym a G) {s : ℝ} (hs : s ≠ 0)
+    (hc : ∀ x y : ℝ³, cross (G.toEuclideanLin x) (G.toEuclideanLin y) = s • G.toEuclideanLin (cross x y)) {u : ℝ³} (h : Good a W u) :
+    Good a W (G.toEuclideanLin u) := by
   obtain ⟨g1, σ, hσ, g2⟩ := hG
   have g1' : Gᵀ * G = 1 := mul_eq_one_comm.mp g1
   have hin : ∀ x y : ℝ³, ⟪G.toEuclideanLin x, G.toEuclideanLin y⟫ = ⟪x, y⟫ := by
@@ -645,7 +648,7 @@ theorem good_map {a : ℝ} {G : M₃} (hG : Sym a G) {s : ℝ} (hs : s ≠ 0)
     rw [← inner_transpose, ← MinimalityExtra.tel_mul, g1']; simp
   have inv : ∀ x : ℝ³, G.toEuclideanLin (Gᵀ.toEuclideanLin x) = x := by
     intro x; rw [← MinimalityExtra.tel_mul, g1]; simp
-  rcases h with h | ⟨K, ⟨k1, ρ, hρ, k2⟩, c, rfl⟩
+  rcases h with h | ⟨K, ⟨k1, ρ, hρ, k2⟩, w, hw, c, rfl⟩
   · refine Or.inl fun ω τ hω => ?_
     obtain ⟨m, h1, h2⟩ := h (s • Gᵀ.toEuclideanLin ω) (Gᵀ.toEuclideanLin τ) (smul_ne_zero hs fun h0 => hω (by rw [← inv ω, h0, map_zero]))
     refine ⟨G.toEuclideanLin m, by rw [hin, h1], fun i hi => ?_⟩
@@ -657,12 +660,12 @@ theorem good_map {a : ℝ} {G : M₃} (hG : Sym a G) {s : ℝ} (hs : s ≠ 0)
       rw [map_add, inv, e1, map_smul, ← hc, inv, g2]
     rw [e, hin]
     exact h3
-  · refine Or.inr ⟨G * K, ⟨?_, σ ∘ ρ, hσ.comp hρ, fun i => ?_⟩, c, ?_⟩
+  · refine Or.inr ⟨G * K, ⟨?_, σ ∘ ρ, hσ.comp hρ, fun i => ?_⟩, w, hw, c, ?_⟩
     · rw [Matrix.transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc K, k1, Matrix.one_mul, g1]
     · rw [Function.comp, g2, k2, MinimalityExtra.tel_mul]
     · rw [MinimalityExtra.tel_mul, map_smul]
 
-theorem good_swap01 {a x y z : ℝ} (h : Good a !₂[x, y, z]) : Good a !₂[y, x, z] := by
+theorem good_swap01 {a x y z : ℝ} {W : Set ℝ³} (h : Good a W !₂[x, y, z]) : Good a W !₂[y, x, z] := by
   have := good_map (a := a) (G := !![0, 1, 0; 1, 0, 0; 0, 0, 1]) (s := -1) ⟨?_, ![0, 2, 1, 3, 4, 6, 5, 7], by decide, ?_⟩ (by norm_num) ?_ h
   · convert this using 1
     ext k; rw [tel_apply]; fin_cases k <;> simp
@@ -670,7 +673,7 @@ theorem good_swap01 {a x y z : ℝ} (h : Good a !₂[x, y, z]) : Good a !₂[y, 
   · intro i; ext k; rw [tel_apply]; fin_cases i <;> fin_cases k <;> simp [solid]
   · intro p q; ext k; simp only [cross, PiLp.smul_apply, tel_apply]; fin_cases k <;> simp
 
-theorem good_swap12 {a x y z : ℝ} (h : Good a !₂[x, y, z]) : Good a !₂[x, z, y] := by
+theorem good_swap12 {a x y z : ℝ} {W : Set ℝ³} (h : Good a W !₂[x, y, z]) : Good a W !₂[x, z, y] := by
   have := good_map (a := a) (G := !![1, 0, 0; 0, 0, 1; 0, 1, 0]) (s := -1) ⟨?_, ![0, 1, 3, 2, 4, 5, 7, 6], by decide, ?_⟩ (by norm_num) ?_ h
   · convert this using 1
     ext k; rw [tel_apply]; fin_cases k <;> simp
@@ -678,7 +681,7 @@ theorem good_swap12 {a x y z : ℝ} (h : Good a !₂[x, y, z]) : Good a !₂[x, 
   · intro i; ext k; rw [tel_apply]; fin_cases i <;> fin_cases k <;> simp [solid]
   · intro p q; ext k; simp only [cross, PiLp.smul_apply, tel_apply]; fin_cases k <;> simp
 
-theorem good_turn {a x y z : ℝ} (h : Good a !₂[x, y, z]) : Good a !₂[-x, -y, z] := by
+theorem good_turn {a x y z : ℝ} {W : Set ℝ³} (h : Good a W !₂[x, y, z]) : Good a W !₂[-x, -y, z] := by
   have := good_map (a := a) (G := !![-1, 0, 0; 0, -1, 0; 0, 0, 1]) (s := 1) ⟨?_, ![3, 2, 1, 0, 7, 6, 5, 4], by decide, ?_⟩ (by norm_num) ?_ h
   · convert this using 1
     ext k; rw [tel_apply]; fin_cases k <;> simp
@@ -686,14 +689,14 @@ theorem good_turn {a x y z : ℝ} (h : Good a !₂[x, y, z]) : Good a !₂[-x, -
   · intro i; ext k; rw [tel_apply]; fin_cases i <;> fin_cases k <;> simp [solid]
   · intro p q; ext k; simp only [cross, PiLp.smul_apply, tel_apply]; fin_cases k <;> simp <;> ring
 
-theorem good_neg2 {a x y z : ℝ} (h : Good a !₂[x, y, z]) : Good a !₂[x, y, -z] := by
+theorem good_neg2 {a x y z : ℝ} {W : Set ℝ³} (h : Good a W !₂[x, y, z]) : Good a W !₂[x, y, -z] := by
   have := good_neg (good_turn h)
   convert this using 1
   ext k; fin_cases k <;> simp
 
 /-- It is enough to look at the views with `0 ≤ z ≤ y ≤ x`. -/
-theorem good_of_cone {a : ℝ} (H : ∀ x y z : ℝ, 0 ≤ z → z ≤ y → y ≤ x → 0 < x → Good a !₂[x, y, z]) {u : ℝ³} (hu : u ≠ 0) : Good a u := by
-  have s1 : ∀ x y z : ℝ, 0 ≤ x → 0 ≤ y → 0 ≤ z → (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) → Good a !₂[x, y, z] := by
+theorem good_of_cone {a : ℝ} {W : Set ℝ³} (H : ∀ x y z : ℝ, 0 ≤ z → z ≤ y → y ≤ x → 0 < x → Good a W !₂[x, y, z]) {u : ℝ³} (hu : u ≠ 0) : Good a W u := by
+  have s1 : ∀ x y z : ℝ, 0 ≤ x → 0 ≤ y → 0 ≤ z → (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) → Good a W !₂[x, y, z] := by
     intro x y z hx hy hz h
     have pos : ∀ x y z : ℝ, 0 ≤ z → z ≤ y → y ≤ x → (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) → 0 < x := by
       intro x y z h1 h2 h3 h
@@ -709,17 +712,17 @@ theorem good_of_cone {a : ℝ} (H : ∀ x y z : ℝ, 0 ≤ z → z ≤ y → y �
     · exact good_swap12 (H x z y hy a2 a3 (pos _ _ _ hy a2 a3 (by tauto)))
     · exact H x y z hz a2 a1 (pos _ _ _ hz a2 a1 (by tauto))
     · exact H x y z hz a2 a1 (pos _ _ _ hz a2 a1 (by tauto))
-  have s2 : ∀ x y z : ℝ, 0 ≤ x → 0 ≤ y → (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) → Good a !₂[x, y, z] := by
+  have s2 : ∀ x y z : ℝ, 0 ≤ x → 0 ≤ y → (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) → Good a W !₂[x, y, z] := by
     intro x y z hx hy h
     rcases le_total 0 z with hz | hz
     · exact s1 x y z hx hy hz h
     · simpa using good_neg2 (s1 x y (-z) hx hy (by linarith) (by simpa using h))
-  have s3 : ∀ x y z : ℝ, 0 ≤ x → (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) → Good a !₂[x, y, z] := by
+  have s3 : ∀ x y z : ℝ, 0 ≤ x → (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) → Good a W !₂[x, y, z] := by
     intro x y z hx h
     rcases le_total 0 y with hy | hy
     · exact s2 x y z hx hy h
     · simpa using good_swap12 (good_neg2 (good_swap12 (s2 x (-y) z hx (by linarith) (by simpa using h))))
-  have s4 : ∀ x y z : ℝ, (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) → Good a !₂[x, y, z] := by
+  have s4 : ∀ x y z : ℝ, (x ≠ 0 ∨ y ≠ 0 ∨ z ≠ 0) → Good a W !₂[x, y, z] := by
     intro x y z h
     rcases le_total 0 x with hx | hx
     · exact s3 x y z hx h
@@ -733,7 +736,7 @@ theorem good_of_cone {a : ℝ} (H : ∀ x y z : ℝ, 0 ≤ z → z ≤ y → y �
   push Not at h
   exact hu (by rw [e, h.1, h.2.1, h.2.2]; ext k; fin_cases k <;> simp)
 
-/-! ### No passages close to the trivial position -/
+/-! ### The coordinates at the normal of a mirror -/
 
 attribute [local instance] Matrix.normedAddCommGroup Matrix.normedSpace
 
@@ -753,109 +756,5 @@ theorem turn_transpose_mul : turnᵀ * turn = 1 := by
 
 theorem turned_eq (a : ℝ) (i : Fin 8) : turned a i = turn.toEuclideanLin (solid a i) := by
   ext k; rw [tel_apply]; fin_cases i <;> fin_cases k <;> simp [turned, turn, solid] <;> ring
-
-/-- If every view is rigid or the normal of a mirror, and the condition at the normal holds, then the solid is not locally Rupert. -/
-theorem not_isLocallyRupert {a : ℝ} (a0 : a ≠ 0) (hgood : ∀ u : ℝ³, u ≠ 0 → Good a u) (hal : MirrorView.RigidAlong (turned a)) :
-    ¬ IsLocallyRupert (univ.image (solid a)) := by
-  intro hL
-  have key : ∀ k : ℕ, ∃ Ri ∈ SO3, ∃ Ro ∈ SO3, ∃ o, (∀ i j, |(Ri - Ro) i j| < 1 / ((k : ℝ) + 1)) ∧ Pass (solid a) Ri o Ro := by
-    intro k
-    obtain ⟨Ri, hRi, o, Ro, hRo, hd, -, hsub⟩ := hL _ (show (0 : ℝ) < 1 / ((k : ℝ) + 1) by positivity)
-    exact ⟨Ri, hRi, Ro, hRo, o, hd, pass_of_subset hsub⟩
-  choose Ri hRi Ro hRo o hd hp using key
-  obtain ⟨R, hR, φ, hφ, lR⟩ := isCompact_SO3.tendsto_subseq hRo
-  have hφ' := hφ.tendsto_atTop
-  have ld : Tendsto (fun k => Ri k - Ro k) atTop (𝓝 0) := by
-    refine tendsto_pi_nhds.mpr fun i => tendsto_pi_nhds.mpr fun j => ?_
-    exact squeeze_zero_norm (fun k => (hd k i j).le) tendsto_one_div_add_atTop_nhds_zero_nat
-  have hv : ∀ i, view R i = R 2 i := fun i => by rw [view, tel_apply]; simp
-  obtain ⟨r0, r1, r2⟩ := MirrorView.rows (mul_transpose_self_of_mem hR)
-  have hRR := mul_transpose_self_of_mem hR
-  have n22 : R 2 0 * R 2 0 + R 2 1 * R 2 1 + R 2 2 * R 2 2 = 1 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_three] using congrFun (congrFun hRR 2) 2
-  have n02 : R 0 0 * R 2 0 + R 0 1 * R 2 1 + R 0 2 * R 2 2 = 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_three] using congrFun (congrFun hRR 0) 2
-  have n12 : R 1 0 * R 2 0 + R 1 1 * R 2 1 + R 1 2 * R 2 2 = 0 := by
-    simpa [Matrix.mul_apply, Fin.sum_univ_three] using congrFun (congrFun hRR 1) 2
-  have hv0 : view R ≠ 0 := by
-    intro h
-    rw [← hv, ← hv, ← hv, h] at n22
-    simp at n22
-  rcases hgood _ hv0 with h | ⟨G, ⟨g1, σ, hσ, g2⟩, c, hc⟩
-  · exact h.no_limit hR lR (w := fun _ => solid a) (fun _ => tendsto_const_nhds) (fun k => hRi _) (fun k => hRo _) (ld.comp hφ') fun k => hp _
-  -- the view is the normal of a mirror
-  let N : M₃ := G * turnᵀ
-  have hN : N * Nᵀ = 1 := by
-    rw [Matrix.transpose_mul, Matrix.transpose_transpose, Matrix.mul_assoc, ← Matrix.mul_assoc _ turn, turn_transpose_mul, Matrix.one_mul, g1]
-  have orth : ∀ {M : M₃}, M ∈ SO3 → (M * N) * (M * N)ᵀ = 1 := by
-    intro M hM
-    rw [Matrix.transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc N, hN, Matrix.one_mul, mul_transpose_self_of_mem hM]
-  have shN : ∀ (M : M₃) i, sh (M * N) (turned a i) = sh M (solid a (σ i)) := by
-    intro M i
-    have : (M * N).toEuclideanLin (turned a i) = M.toEuclideanLin (solid a (σ i)) := by
-      rw [turned_eq, MinimalityExtra.tel_mul, MinimalityExtra.tel_mul, ← MinimalityExtra.tel_mul turnᵀ, turn_transpose_mul, g2]
-      simp
-    rw [sh, sh, this]
-  have hc' : ∀ i, R 2 i = c * (G i 0 + G i 1) := fun i => by
-    rw [← hv, hc]; simp only [PiLp.smul_apply, tel_apply]; simp
-  have c0 : c ≠ 0 := by
-    rintro rfl
-    exact hv0 (by rw [hc, zero_smul])
-  have col : ∀ i, R i 0 * R 2 0 + R i 1 * R 2 1 + R i 2 * R 2 2 = 0 → (R * N) i 2 = 0 := by
-    intro i h
-    rw [hc', hc', hc'] at h
-    have : c * (R * N) i 2 = √2 / 2 * (R i 0 * (c * (G 0 0 + G 0 1)) + R i 1 * (c * (G 1 0 + G 1 1)) + R i 2 * (c * (G 2 0 + G 2 1))) := by
-      simp [N, turn, Matrix.mul_apply, Fin.sum_univ_three]; ring
-    rw [h, mul_zero] at this
-    exact (mul_eq_zero.1 this).resolve_left c0
-  have lmul : ∀ {A : ℕ → M₃} {L : M₃}, Tendsto A atTop (𝓝 L) → Tendsto (fun k => A k * N) atTop (𝓝 (L * N)) := fun h => h.mul tendsto_const_nhds
-  let ρ : Fin 8 → Fin 8 := ![3, 1, 2, 0, 7, 5, 6, 4]
-  refine MirrorView.no_limit (v := turned a) (σ := ρ) ?_ hal (w := fun _ => turned a) (fun _ => tendsto_const_nhds) (fun _ i => ?_)
-    (M := fun k => Ro (φ k) * N) (M' := fun k => Ri (φ k) * N) (L := R * N) (o := fun k => o (φ k)) (fun k => orth (hRo _)) (fun k => orth (hRi _))
-    (lmul lR) (col 0 n02) (col 1 n12) ?_ (fun k m0 m1 i => ?_) (fun k h0 => ?_)
-  · intro i hi
-    have w0 : √2 ≠ 0 := by positivity
-    fin_cases i <;> simp [turned, w0, a0, ρ] at hi ⊢
-  · fin_cases i <;> simp [turned, ρ]
-  · have := lmul (ld.comp hφ')
-    simpa [Matrix.sub_mul] using this
-  · by_cases hm : (!₂[m0, m1] : ℝ²) = 0
-    · have e0 : m0 = 0 := by simpa using congrArg (fun x : ℝ² => x 0) hm
-      have e1 : m1 = 0 := by simpa using congrArg (fun x : ℝ² => x 1) hm
-      exact ⟨i, by simp [e0, e1]⟩
-    · obtain ⟨j, hj⟩ := hp (φ k) _ hm (σ i)
-      obtain ⟨j, rfl⟩ := hσ j
-      refine ⟨j, ?_⟩
-      rw [shN, shN]
-      simp [PiLp.inner_apply, Fin.sum_univ_two] at hj
-      linarith
-  · -- a passage is not the trivial fit or its mirror image
-    have e1 : o (φ k) = 0 := congrArg Prod.snd h0
-    have e2 := MirrorView.eq_or_neg (orth (hRo (φ k))) (orth (hRi (φ k))) (congrArg Prod.fst h0)
-    obtain ⟨i, hi⟩ := Finite.exists_max fun j => ⟪(!₂[1, 0] : ℝ²), sh (Ro (φ k)) (solid a j)⟫
-    obtain ⟨i, rfl⟩ := hσ i
-    have m0 : (!₂[1, 0] : ℝ²) ≠ 0 := fun h => by simpa using congrArg (fun x : ℝ² => x 0) h
-    rcases e2 with e2 | e2
-    · obtain ⟨j, hj⟩ := hp (φ k) _ m0 (σ i)
-      rw [e1, zero_add, ← shN, e2, shN] at hj
-      exact absurd (hi j) (not_le.2 hj)
-    · obtain ⟨j, hj⟩ := hp (φ k) _ m0 (σ (ρ i))
-      rw [e1, zero_add, ← shN, e2 _ (turned a i) (by fin_cases i <;> simp [turned, ρ]) (by fin_cases i <;> simp [turned, ρ])
-        (by fin_cases i <;> simp [turned, ρ]), shN] at hj
-      exact absurd (hi j) (not_le.2 hj)
-
-/-- For `1/2 ≤ a < 1/√3` only the views with `0 ≤ z ≤ y ≤ x` and `(1 - a) (x - y) ≤ 2 a z` are left. If they are rigid, except the normal
-`(1, 1, 0)` of a mirror, then the solid is not locally Rupert. -/
-theorem not_isLocallyRupert_of_views {a : ℝ} (h0 : 1 / 2 ≤ a) (h : 3 * a ^ 2 < 1)
-    (H : ∀ x y z : ℝ, 0 ≤ z → z ≤ y → y ≤ x → 0 < x → (1 - a) * (x - y) ≤ 2 * a * z → ¬ (x = y ∧ z = 0) → Robust.RigidAt (solid a) !₂[x, y, z]) :
-    ¬ IsLocallyRupert (univ.image (solid a)) := by
-  refine not_isLocallyRupert (by linarith) (fun u hu => good_of_cone (fun x y z hz hy hx h1 => ?_) hu) (rigidAlong (by linarith) h)
-  rcases lt_or_ge (2 * a * z) ((1 - a) * (x - y)) with h2 | h2
-  · exact Or.inl (rigidAt_axis h0 (by nlinarith) hz hy h2)
-  by_cases h3 : x = y ∧ z = 0
-  · obtain ⟨rfl, rfl⟩ := h3
-    refine Or.inr ⟨1, ⟨by simp, id, Function.surjective_id, fun i => by simp⟩, x, ?_⟩
-    ext k; fin_cases k <;> simp
-  · exact Or.inl (H x y z hz hy hx h1 h2 h3)
 
 end TriakisTetrahedron

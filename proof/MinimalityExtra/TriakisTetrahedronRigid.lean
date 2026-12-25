@@ -1,13 +1,13 @@
 module
 
-public import MinimalityExtra.TriakisTetrahedron
+public import MinimalityExtra.TriakisTetrahedronWall
 import Mathlib.Tactic
 
 /-!
 # Triakis tetrahedra that are not locally Rupert
 
-Let `P_a` be the hull of the points `p = (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)` and `-a p`. For `1/2 < a < 1/√3` this solid is not locally Rupert
-(`not_isLocallyRupert_of_mem`). By `not_isLocallyRupert_of_views` it is enough to show that the views `(x,y,z)` with `0 ≤ z ≤ y ≤ x` and
+Let `P_a` be the hull of the points `p = (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)` and `-a p`. For `1/2 < a ≤ 1/√3` this solid is not locally Rupert
+(`not_isLocallyRupert_of_mem`). By `Wall.not_isLocallyRupert_of_views` it is enough to show that the views `(x,y,z)` with `0 ≤ z ≤ y ≤ x` and
 `(1 - a) (x - y) ≤ 2 a z`, other than `(1,1,0)`, are rigid to first order. These views are the cone over the triangle with the corners
 `M = (1,1,0)`, `E = (1+a, 1-a, 1-a)` and `O = (1,1,1)`.
 
@@ -18,7 +18,7 @@ Let `P_a` be the hull of the points `p = (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1
   balance. The entries of `D` are polynomials in `a`, and linear in `u` (`Cell`). That each vertex is the only extreme one in the direction of its force is a
   system of inequalities between polynomials in `a` and in the barycentric coordinates of the view. `Cell.check` verifies them: all coefficients in the
   barycentric coordinates are polynomials in `a` that have nonnegative Bernstein coefficients on `[1/2, 41/71]`, or that are such a polynomial times
-  `1 - 3 a²`.
+  `1 - 3 a²`. A coefficient that has to be positive is of the first kind, so the end point `a = 1/√3` is included. The test takes the two tests for signs as an argument (`SignTest`), so that it can be used for other sets of numbers `a`.
 -/
 
 @[expose] public section
@@ -146,9 +146,9 @@ def nonnegOn (p : List ℤ) : Bool := allNonneg (bern p).1 || (divides p && allN
 
 /-- A test for `0 < p(a)`. -/
 def posOn (p : List ℤ) : Bool :=
-  (allNonneg (bern p).1 && anyPos (bern p).1) || (divides p && (allNonneg (bern (divw 0 0 p)).1 && anyPos (bern (divw 0 0 p)).1))
+  allNonneg (bern p).1 && anyPos (bern p).1
 
-theorem exists_param {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) : ∃ s : ℝ, 0 < s ∧ a * (142 * (1 + s)) = 71 + 82 * s := by
+theorem exists_param {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 ≤ 1) : ∃ s : ℝ, 0 < s ∧ a * (142 * (1 + s)) = 71 + 82 * s := by
   have h2 : 0 < 82 - 142 * a := by nlinarith
   obtain ⟨d, hd⟩ : ∃ d, d = 82 - 142 * a := ⟨_, rfl⟩
   rw [← hd] at h2
@@ -161,7 +161,7 @@ theorem ev_divides {a : ℝ} {p : List ℤ} (h : divides p = true) : ev a p = (1
   have e : ev a [1, 0, -3] = 1 - 3 * a ^ 2 := by simp [ev]; ring
   rw [e] at this; linarith
 
-theorem nonneg_of_nonnegOn {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) {p : List ℤ} (h : nonnegOn p = true) : 0 ≤ ev a p := by
+theorem nonneg_of_nonnegOn {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 ≤ 1) {p : List ℤ} (h : nonnegOn p = true) : 0 ≤ ev a p := by
   obtain ⟨s, hs, e⟩ := exists_param h0 h1
   have key : ∀ q, allNonneg (bern q).1 = true → 0 ≤ ev a q := by
     intro q hq
@@ -174,7 +174,7 @@ theorem nonneg_of_nonnegOn {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) {p : 
   · exact key _ h
   · rw [ev_divides h]; exact mul_nonneg (by linarith) (key _ h')
 
-theorem pos_of_posOn {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) {p : List ℤ} (h : posOn p = true) : 0 < ev a p := by
+theorem pos_of_posOn {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 ≤ 1) {p : List ℤ} (h : posOn p = true) : 0 < ev a p := by
   obtain ⟨s, hs, e⟩ := exists_param h0 h1
   have key : ∀ q, allNonneg (bern q).1 = true → anyPos (bern q).1 = true → 0 < ev a q := by
     intro q hq hq'
@@ -182,10 +182,22 @@ theorem pos_of_posOn {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) {p : List �
     have := ev_pos_of hs hq hq'
     rw [g2] at this
     exact pos_of_mul_pos_right this g1.le
-  simp only [posOn, Bool.or_eq_true, Bool.and_eq_true] at h
-  rcases h with ⟨h, h'⟩ | ⟨h, h', h''⟩
-  · exact key _ h h'
-  · rw [ev_divides h]; exact mul_pos (by linarith) (key _ h' h'')
+  simp only [posOn, Bool.and_eq_true] at h
+  exact key _ h.1 h.2
+
+/-- Two tests for polynomials. -/
+structure SignTest where
+  nonneg : List ℤ → Bool
+  pos : List ℤ → Bool
+
+/-- The tests imply that the value at `a` is nonnegative, or positive. -/
+def SignTest.Sound (T : SignTest) (a : ℝ) : Prop := (∀ p, T.nonneg p = true → 0 ≤ ev a p) ∧ ∀ p, T.pos p = true → 0 < ev a p
+
+/-- The tests for all `a` with `1/2 < a ≤ 1/√3`. -/
+def between : SignTest := ⟨nonnegOn, posOn⟩
+
+theorem between_sound {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 ≤ 1) : between.Sound a :=
+  ⟨fun _ h => nonneg_of_nonnegOn h0 h1 h, fun _ h => pos_of_posOn h0 h1 h⟩
 
 /-! ### Forces from symmetric matrices -/
 
@@ -278,7 +290,8 @@ theorem fce_torque_false (a A B C D E F : ℝ) (u : ℝ³) :
 /-! ### Triangles of views -/
 
 /-- A triangle of views with corners `v0`, `v1`, `v2`, and matrices at the corners: `d0`, `d1`, `d2` for the tetrahedron `1, 2, 3, 5` and, if `two`, also
-`e0`, `e1`, `e2` for the tetrahedron `1, 2, 3, 6`. The corners with the mark `s0`, `s1`, `s2` themselves are left out. -/
+`e0`, `e1`, `e2` for the tetrahedron `1, 2, 3, 6`. The corners with the mark `s0`, `s1`, `s2` themselves are left out. The mark
+`s12` leaves out the whole side `v1 v2`. -/
 structure Cell where
   two : Bool
   v0 : PVec
@@ -287,6 +300,7 @@ structure Cell where
   s0 : Bool
   s1 : Bool
   s2 : Bool
+  s12 : Bool
   d0 : PSym
   d1 : PSym
   d2 : PSym
@@ -299,16 +313,16 @@ def Cell.term (C : Cell) (i j : Fin 8) (v w : PVec) (d e : PSym) : List ℤ :=
   padd (d.form (v.cross (gvec true i)) (w.cross ((vert i).sub (vert j))))
     (cond C.two (e.form (v.cross (gvec false i)) (w.cross ((vert i).sub (vert j)))) [])
 
-/-- The test for ten coefficients of a cubic form: it is positive on the triangle, except at the marked corners. -/
-def cubicOK (s0 s1 s2 : Bool) (a0 a1 a2 b01 b10 b02 b20 b12 b21 c : List ℤ) : Bool :=
-  (nonnegOn a0 && nonnegOn a1 && nonnegOn a2 && nonnegOn b01 && nonnegOn b10 && nonnegOn b02 && nonnegOn b20 && nonnegOn b12 && nonnegOn b21 &&
-    nonnegOn c) && ((s0 || posOn a0) && (s1 || posOn a1) && (s2 || posOn a2) && (posOn a0 || posOn a1 || posOn b01 || posOn b10) &&
-    (posOn a0 || posOn a2 || posOn b02 || posOn b20) && (posOn a1 || posOn a2 || posOn b12 || posOn b21))
+/-- The test for ten coefficients of a cubic form: it is positive on the triangle, except at the marked corners and on the marked side. -/
+def cubicOK (T : SignTest) (s0 s1 s2 s12 : Bool) (a0 a1 a2 b01 b10 b02 b20 b12 b21 c : List ℤ) : Bool :=
+  (T.nonneg a0 && T.nonneg a1 && T.nonneg a2 && T.nonneg b01 && T.nonneg b10 && T.nonneg b02 && T.nonneg b20 && T.nonneg b12 && T.nonneg b21 &&
+    T.nonneg c) && ((s0 || T.pos a0) && (s1 || s12 || T.pos a1) && (s2 || s12 || T.pos a2) && (T.pos a0 || T.pos a1 || T.pos b01 || T.pos b10) &&
+    (T.pos a0 || T.pos a2 || T.pos b02 || T.pos b20) && (s12 || T.pos a1 || T.pos a2 || T.pos b12 || T.pos b21))
 
 /-- The test that vertex `i` is higher than vertex `j` in the direction of the force at `i`. -/
-def Cell.row (C : Cell) (i j : Fin 8) : Bool :=
+def Cell.row (C : Cell) (T : SignTest) (i j : Fin 8) : Bool :=
   let t := C.term i j
-  cubicOK C.s0 C.s1 C.s2 (t C.v0 C.v0 C.d0 C.e0) (t C.v1 C.v1 C.d1 C.e1) (t C.v2 C.v2 C.d2 C.e2)
+  cubicOK T C.s0 C.s1 C.s2 C.s12 (t C.v0 C.v0 C.d0 C.e0) (t C.v1 C.v1 C.d1 C.e1) (t C.v2 C.v2 C.d2 C.e2)
     (padd (t C.v0 C.v0 C.d1 C.e1) (padd (t C.v0 C.v1 C.d0 C.e0) (t C.v1 C.v0 C.d0 C.e0)))
     (padd (t C.v1 C.v1 C.d0 C.e0) (padd (t C.v0 C.v1 C.d1 C.e1) (t C.v1 C.v0 C.d1 C.e1)))
     (padd (t C.v0 C.v0 C.d2 C.e2) (padd (t C.v0 C.v2 C.d0 C.e0) (t C.v2 C.v0 C.d0 C.e0)))
@@ -319,19 +333,20 @@ def Cell.row (C : Cell) (i j : Fin 8) : Bool :=
       (padd (t C.v1 C.v2 C.d0 C.e0) (t C.v2 C.v1 C.d0 C.e0))))
 
 /-- The test of a triangle. -/
-def Cell.Check (C : Cell) : Prop := ∀ i : Fin 8, (i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 5 ∨ (i = 6 ∧ C.two = true)) → ∀ j : Fin 8, j ≠ i → C.row i j = true
+def Cell.Check (C : Cell) (T : SignTest) : Prop := ∀ i : Fin 8, (i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 5 ∨ (i = 6 ∧ C.two = true)) → ∀ j : Fin 8, j ≠ i → C.row T i j = true
 
-instance (C : Cell) : Decidable C.Check := by unfold Cell.Check; infer_instance
+instance (C : Cell) (T : SignTest) : Decidable (C.Check T) := by unfold Cell.Check; infer_instance
 
-theorem cubicOK_pos {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) {s0 s1 s2 : Bool} {a0 a1 a2 b01 b10 b02 b20 b12 b21 c : List ℤ}
-    (h : cubicOK s0 s1 s2 a0 a1 a2 b01 b10 b02 b20 b12 b21 c = true) {l m n : ℝ} (hl : 0 ≤ l) (hm : 0 ≤ m) (hn : 0 ≤ n)
-    (hne : ¬ (l = 0 ∧ m = 0 ∧ n = 0)) (g0 : s0 = true → ¬ (m = 0 ∧ n = 0)) (g1 : s1 = true → ¬ (l = 0 ∧ n = 0)) (g2 : s2 = true → ¬ (l = 0 ∧ m = 0)) :
+theorem cubicOK_pos {a : ℝ} {T : SignTest} (hT : T.Sound a) {s0 s1 s2 s12 : Bool} {a0 a1 a2 b01 b10 b02 b20 b12 b21 c : List ℤ}
+    (h : cubicOK T s0 s1 s2 s12 a0 a1 a2 b01 b10 b02 b20 b12 b21 c = true) {l m n : ℝ} (hl : 0 ≤ l) (hm : 0 ≤ m) (hn : 0 ≤ n)
+    (hne : ¬ (l = 0 ∧ m = 0 ∧ n = 0)) (g0 : s0 = true → ¬ (m = 0 ∧ n = 0)) (g1 : s1 = true → ¬ (l = 0 ∧ n = 0)) (g2 : s2 = true → ¬ (l = 0 ∧ m = 0))
+    (g12 : s12 = true → l ≠ 0) :
     0 < l ^ 3 * ev a a0 + m ^ 3 * ev a a1 + n ^ 3 * ev a a2 + l ^ 2 * m * ev a b01 + l * m ^ 2 * ev a b10 + l ^ 2 * n * ev a b02 + l * n ^ 2 * ev a b20 +
       m ^ 2 * n * ev a b12 + m * n ^ 2 * ev a b21 + l * m * n * ev a c := by
   simp only [cubicOK, Bool.and_eq_true, Bool.or_eq_true] at h
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨⟨k0, k1⟩, k2⟩, k3⟩, k4⟩, k5⟩, k6⟩, k7⟩, k8⟩, k9⟩, ⟨⟨⟨⟨p0, p1⟩, p2⟩, p01⟩, p02⟩, p12⟩ := h
-  have N : ∀ {p}, nonnegOn p = true → 0 ≤ ev a p := fun h => nonneg_of_nonnegOn h0 h1 h
-  have Q : ∀ {p}, posOn p = true → 0 < ev a p := fun h => pos_of_posOn h0 h1 h
+  have N : ∀ {p}, T.nonneg p = true → 0 ≤ ev a p := fun h => hT.1 _ h
+  have Q : ∀ {p}, T.pos p = true → 0 < ev a p := fun h => hT.2 _ h
   have t0 := mul_nonneg (pow_nonneg hl 3) (N k0)
   have t1 := mul_nonneg (pow_nonneg hm 3) (N k1)
   have t2 := mul_nonneg (pow_nonneg hn 3) (N k2)
@@ -344,13 +359,16 @@ theorem cubicOK_pos {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) {s0 s1 s2 : 
   have t9 := mul_nonneg (mul_nonneg (mul_nonneg hl hm) hn) (N k9)
   rcases hl.eq_or_lt with el | el <;> rcases hm.eq_or_lt with em | em <;> rcases hn.eq_or_lt with en | en
   · exact absurd ⟨el.symm, em.symm, en.symm⟩ hne
-  · rcases p2 with p | p
+  · rcases p2 with (p | p) | p
     · exact absurd ⟨el.symm, em.symm⟩ (g2 p)
+    · exact absurd el.symm (g12 p)
     · have := mul_pos (pow_pos en 3) (Q p); linarith
-  · rcases p1 with p | p
+  · rcases p1 with (p | p) | p
     · exact absurd ⟨el.symm, en.symm⟩ (g1 p)
+    · exact absurd el.symm (g12 p)
     · have := mul_pos (pow_pos em 3) (Q p); linarith
-  · rcases p12 with ((p | p) | p) | p
+  · rcases p12 with (((p | p) | p) | p) | p
+    · exact absurd el.symm (g12 p)
     · have := mul_pos (pow_pos em 3) (Q p); linarith
     · have := mul_pos (pow_pos en 3) (Q p); linarith
     · have := mul_pos (mul_pos (pow_pos em 2) en) (Q p); linarith
@@ -414,12 +432,12 @@ theorem inner_fce3 (a l m n : ℝ) (d0 d1 d2 : PSym) (v0 v1 v2 g d : PVec) :
     Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
   ring
 
-theorem Cell.force_lt (C : Cell) {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) {i j : Fin 8} (h : C.row i j = true) {l m n : ℝ} (hl : 0 ≤ l)
+theorem Cell.force_lt (C : Cell) {T : SignTest} {a : ℝ} (hT : T.Sound a) {i j : Fin 8} (h : C.row T i j = true) {l m n : ℝ} (hl : 0 ≤ l)
     (hm : 0 ≤ m) (hn : 0 ≤ n) (hne : ¬ (l = 0 ∧ m = 0 ∧ n = 0)) (g0 : C.s0 = true → ¬ (m = 0 ∧ n = 0)) (g1 : C.s1 = true → ¬ (l = 0 ∧ n = 0))
-    (g2 : C.s2 = true → ¬ (l = 0 ∧ m = 0)) :
+    (g2 : C.s2 = true → ¬ (l = 0 ∧ m = 0)) (g12 : C.s12 = true → l ≠ 0) :
     ⟪C.force a l m n (l • C.v0.ev a + m • C.v1.ev a + n • C.v2.ev a) i, solid a j⟫ <
       ⟪C.force a l m n (l • C.v0.ev a + m • C.v1.ev a + n • C.v2.ev a) i, solid a i⟫ := by
-  have := cubicOK_pos h0 h1 h hl hm hn hne g0 g1 g2
+  have := cubicOK_pos hT h hl hm hn hne g0 g1 g2 g12
   have e : solid a i - solid a j = ((vert i).sub (vert j)).ev a := by
     rw [solid_eq, solid_eq]; ext k; fin_cases k <;> simp [PVec.ev, PVec.sub, ev_psub]
   rw [← sub_pos, ← inner_sub_right, e]
@@ -455,14 +473,14 @@ theorem Cell.force_balance_two (C : Cell) (h2 : C.two = true) (a l m n : ℝ) (u
     simp only [fce3, fce_torque_true, fce_torque_false, add_zero]
 
 /-- A triangle that passes the test consists of rigid views. -/
-theorem Cell.rigidAt (C : Cell) (hC : C.Check) {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) {l m n : ℝ} (hl : 0 ≤ l)
+theorem Cell.rigidAt (C : Cell) {T : SignTest} (hC : C.Check T) {a : ℝ} (hT : T.Sound a) {l m n : ℝ} (hl : 0 ≤ l)
     (hm : 0 ≤ m) (hn : 0 ≤ n) (hne : ¬ (l = 0 ∧ m = 0 ∧ n = 0)) (g0 : C.s0 = true → ¬ (m = 0 ∧ n = 0)) (g1 : C.s1 = true → ¬ (l = 0 ∧ n = 0))
-    (g2 : C.s2 = true → ¬ (l = 0 ∧ m = 0)) {u : ℝ³} (hu : u = l • C.v0.ev a + m • C.v1.ev a + n • C.v2.ev a) (hd : ¬ (u 0 = u 1 ∧ u 1 = u 2)) :
+    (g2 : C.s2 = true → ¬ (l = 0 ∧ m = 0)) (g12 : C.s12 = true → l ≠ 0) {u : ℝ³} (hu : u = l • C.v0.ev a + m • C.v1.ev a + n • C.v2.ev a) (hd : ¬ (u 0 = u 1 ∧ u 1 = u 2)) :
     Robust.RigidAt (solid a) u := by
   have lt : ∀ i, (i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 5 ∨ (i = 6 ∧ C.two = true)) → ∀ j, j ≠ i →
       ⟪C.force a l m n u i, solid a j⟫ < ⟪C.force a l m n u i, solid a i⟫ := by
     intro i hi j hj
-    rw [hu]; exact C.force_lt h0 h1 (hC i hi j hj) hl hm hn hne g0 g1 g2
+    rw [hu]; exact C.force_lt hT (hC i hi j hj) hl hm hn hne g0 g1 g2 g12
   have orth : ∀ i, ⟪C.force a l m n u i, u⟫ = 0 := by
     intro i
     cases h2 : C.two <;> simp [Cell.force, h2, fce3, inner_add_left, fce_orth]
@@ -526,7 +544,7 @@ def vQ : PVec := comb [9] [4] [27]
 def vm : PVec := comb [1] [] [3]
 
 def cellMSR : Cell :=
-  ⟨true, vM, vS, vR, true, false, false,
+  ⟨true, vM, vS, vR, true, false, false, false,
     ⟨[-10539, 7284, -2088], [3897, 0, 5196], [989, -2388, -5196], [-3897, 0, -5196], [3617, 4836, -5196], [-663, 0, 5196]⟩,
     ⟨[-64950, 0, 51960], [64950, 0, -51960], [38970, 0, 51960], [26430, 0, -51960], [36510, 0, -51960], [-64950, 0, 51960]⟩,
     ⟨[], [], [63000], [-61800], [], [-196800]⟩,
@@ -535,7 +553,7 @@ def cellMSR : Cell :=
     ⟨[-37800], [259800], [237000], [47100, -94200], [-117600], [250800]⟩⟩
 
 def cellESR : Cell :=
-  ⟨false, vE, vS, vR, true, false, false,
+  ⟨false, vE, vS, vR, true, false, false, false,
     ⟨[-5], [3], [5], [-1], [], [2]⟩,
     ⟨[-5], [3], [5], [-1], [], [2]⟩,
     ⟨[-5], [3], [5], [-1], [], [2]⟩,
@@ -544,7 +562,7 @@ def cellESR : Cell :=
     ⟨[], [], [], [], [], []⟩⟩
 
 def cellERQ : Cell :=
-  ⟨false, vE, vR, vQ, true, false, false,
+  ⟨false, vE, vR, vQ, true, false, false, false,
     ⟨[-6], [6], [6], [-1], [-2], [-1]⟩,
     ⟨[-6], [6], [6], [-1], [-2], [-1]⟩,
     ⟨[-6], [6], [6], [-1], [-2], [-1]⟩,
@@ -553,7 +571,7 @@ def cellERQ : Cell :=
     ⟨[], [], [], [], [], []⟩⟩
 
 def cellEQO : Cell :=
-  ⟨false, vE, vQ, vO, true, false, true,
+  ⟨false, vE, vQ, vO, true, false, true, false,
     ⟨[-10], [18], [18], [-18], [-9], []⟩,
     ⟨[-859], [720], [720], [-360], [-720], [-720]⟩,
     ⟨[-27], [9], [27], [-9], [], [18]⟩,
@@ -562,7 +580,7 @@ def cellEQO : Cell :=
     ⟨[], [], [], [], [], []⟩⟩
 
 def cellQNO : Cell :=
-  ⟨true, vQ, vm, vO, false, false, true,
+  ⟨true, vQ, vm, vO, false, false, true, false,
     ⟨[-1], [4], [], [], [-2], [-4]⟩,
     ⟨[-1], [4], [], [], [-2], [-4]⟩,
     ⟨[-1], [4], [], [], [-2], [-4]⟩,
@@ -571,7 +589,7 @@ def cellQNO : Cell :=
     ⟨[18], [3], [6], [6], [-6], []⟩⟩
 
 def cellMRQ : Cell :=
-  ⟨true, vM, vR, vQ, true, false, false,
+  ⟨true, vM, vR, vQ, true, false, false, false,
     ⟨[-275], [400], [317], [-154], [-158], [-400]⟩,
     ⟨[-275], [400], [317], [-154], [-158], [-400]⟩,
     ⟨[-275], [400], [317], [-154], [-158], [-400]⟩,
@@ -580,7 +598,7 @@ def cellMRQ : Cell :=
     ⟨[-201], [-109], [-139], [-236], [-400], [-158]⟩⟩
 
 def cellMQN : Cell :=
-  ⟨true, vM, vQ, vm, true, false, false,
+  ⟨true, vM, vQ, vm, true, false, false, false,
     ⟨[], [], [7], [-9], [6], [-20]⟩,
     ⟨[], [], [7], [-9], [6], [-20]⟩,
     ⟨[], [], [7], [-9], [6], [-20]⟩,
@@ -588,13 +606,13 @@ def cellMQN : Cell :=
     ⟨[20], [20], [20], [7], [-20], [13]⟩,
     ⟨[20], [20], [20], [7], [-20], [13]⟩⟩
 
-theorem cellMSR_check : cellMSR.Check := by decide +kernel
-theorem cellESR_check : cellESR.Check := by decide +kernel
-theorem cellERQ_check : cellERQ.Check := by decide +kernel
-theorem cellEQO_check : cellEQO.Check := by decide +kernel
-theorem cellQNO_check : cellQNO.Check := by decide +kernel
-theorem cellMRQ_check : cellMRQ.Check := by decide +kernel
-theorem cellMQN_check : cellMQN.Check := by decide +kernel
+theorem cellMSR_check : cellMSR.Check between := by decide +kernel
+theorem cellESR_check : cellESR.Check between := by decide +kernel
+theorem cellERQ_check : cellERQ.Check between := by decide +kernel
+theorem cellEQO_check : cellEQO.Check between := by decide +kernel
+theorem cellQNO_check : cellQNO.Check between := by decide +kernel
+theorem cellMRQ_check : cellMRQ.Check between := by decide +kernel
+theorem cellMQN_check : cellMQN.Check between := by decide +kernel
 
 /-! ### The views `O` and `E` -/
 
@@ -651,7 +669,7 @@ theorem still_of_extreme {ι : Type*} [Finite ι] {v : ι → ℝ³} {u ω τ : 
   exact le_antisymm (half n hn) (by linarith)
 
 /-- The view where the vertices `0` and `5` have the same shadow. -/
-theorem rigidAt_E {a t : ℝ} (h0 : 1 / 2 < a) (h1 : a < 3 / 5) (ht : 0 < t) : Robust.RigidAt (solid a) !₂[t * (1 + a), t * (1 - a), t * (1 - a)] := by
+theorem rigidAt_E {a t : ℝ} (h0 : 1 / 2 ≤ a) (h1 : a < 3 / 5) (ht : 0 < t) : Robust.RigidAt (solid a) !₂[t * (1 + a), t * (1 - a), t * (1 - a)] := by
   intro ω τ hω
   by_contra hcon
   push Not at hcon
@@ -748,11 +766,10 @@ theorem fan {x y z p q r : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z) (hp
 noncomputable def at3 (a x y z : ℝ) : ℝ³ := !₂[x + (1 + a) * y + z, x + (1 - a) * y + z, (1 - a) * y + z]
 
 /-- The coordinates of the corners of a cell determine the views in it. -/
-theorem Cell.rigidAt3 (C : Cell) (hC : C.Check) {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) {l m n x y z : ℝ} (hl : 0 ≤ l)
+theorem Cell.rigidAt3 (C : Cell) {T : SignTest} (hC : C.Check T) {a : ℝ} (hT : T.Sound a) (ha : 0 < a) {l m n x y z : ℝ} (hl : 0 ≤ l)
     (hm : 0 ≤ m) (hn : 0 ≤ n) (g0 : C.s0 = true → ¬ (m = 0 ∧ n = 0)) (g1 : C.s1 = true → ¬ (l = 0 ∧ n = 0))
-    (g2 : C.s2 = true → ¬ (l = 0 ∧ m = 0)) (hu : at3 a x y z = l • C.v0.ev a + m • C.v1.ev a + n • C.v2.ev a) (hd : ¬ (x = 0 ∧ y = 0)) :
+    (g2 : C.s2 = true → ¬ (l = 0 ∧ m = 0)) (g12 : C.s12 = true → l ≠ 0) (hu : at3 a x y z = l • C.v0.ev a + m • C.v1.ev a + n • C.v2.ev a) (hd : ¬ (x = 0 ∧ y = 0)) :
     Robust.RigidAt (solid a) (at3 a x y z) := by
-  have ha : 0 < a := by linarith
   have hd' : ¬ ((at3 a x y z) 0 = (at3 a x y z) 1 ∧ (at3 a x y z) 1 = (at3 a x y z) 2) := by
     rintro ⟨e1, e2⟩
     have e1' : x + (1 + a) * y + z = x + (1 - a) * y + z := e1
@@ -760,18 +777,20 @@ theorem Cell.rigidAt3 (C : Cell) (hC : C.Check) {a : ℝ} (h0 : 1 / 2 < a) (h1 :
     have hx : x = 0 := by linarith
     have hy : a * y = 0 := by linarith
     exact hd ⟨hx, (mul_eq_zero.1 hy).resolve_left ha.ne'⟩
-  refine C.rigidAt hC h0 h1 hl hm hn ?_ g0 g1 g2 hu hd'
+  refine C.rigidAt hC hT hl hm hn ?_ g0 g1 g2 g12 hu hd'
   rintro ⟨rfl, rfl, rfl⟩
   apply hd'; rw [hu]; simp
 
-theorem rigidAt_at3 {a x y z : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
+theorem rigidAt_at3 {a x y z : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 ≤ 1) (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤ z)
     (hM : ¬ (y = 0 ∧ z = 0)) : Robust.RigidAt (solid a) (at3 a x y z) := by
   have a1 : a < 1 := by nlinarith
+  have ha : 0 < a := by linarith
+  have hT := between_sound h0 h1
   have pb : 0 < (1 - a) ^ 2 := pow_pos (by linarith) 2
   by_cases hE : x = 0 ∧ z = 0
   · obtain ⟨rfl, rfl⟩ := hE
     have : at3 a 0 y 0 = !₂[y * (1 + a), y * (1 - a), y * (1 - a)] := by ext k; fin_cases k <;> simp [at3] <;> ring
-    rw [this]; exact rigidAt_E h0 (by nlinarith) (hy.lt_of_ne' fun h => hM ⟨h, rfl⟩)
+    rw [this]; exact rigidAt_E h0.le (by nlinarith) (hy.lt_of_ne' fun h => hM ⟨h, rfl⟩)
   by_cases hO : x = 0 ∧ y = 0
   · obtain ⟨rfl, rfl⟩ := hO
     have : at3 a 0 0 z = !₂[z, z, z] := by ext k; fin_cases k <;> simp [at3]
@@ -788,7 +807,7 @@ theorem rigidAt_at3 {a x y z : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (hx : 
   rcases h with h | h | h
   · -- E, Q, O
     subst h
-    refine cellEQO.rigidAt3 cellEQO_check h0 h1 y0 t0 z0 ?_ ?_ ?_ ?_ hO
+    refine cellEQO.rigidAt3 cellEQO_check hT ha y0 t0 z0 ?_ ?_ ?_ (fun h => absurd h Bool.false_ne_true) ?_ hO
     · rintro - ⟨rfl, rfl⟩; exact hE (by simp)
     · simp [cellEQO]
     · rintro - ⟨rfl, rfl⟩; exact hO (by simp)
@@ -796,13 +815,13 @@ theorem rigidAt_at3 {a x y z : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (hx : 
   · subst h
     rcases le_total z' (3 * x') with g | g
     · -- M, Q, m
-      refine cellMQN.rigidAt3 cellMQN_check h0 h1 (l := x' - z' / 3) (m := t) (n := z' / 3) (by linarith) t0 (by linarith) ?_ ?_ ?_ ?_ hO
+      refine cellMQN.rigidAt3 cellMQN_check hT ha (l := x' - z' / 3) (m := t) (n := z' / 3) (by linarith) t0 (by linarith) ?_ ?_ ?_ (fun h => absurd h Bool.false_ne_true) ?_ hO
       · rintro - ⟨rfl, g'⟩; exact hM ⟨by simp, by linarith⟩
       · simp [cellMQN]
       · simp [cellMQN]
       · ext k; fin_cases k <;> simp [at3, cellMQN, comb, vE, vQ, vO, vM, vm, PVec.ev, ev, ev_padd, ev_pmul] <;> ring
     · -- Q, m, O
-      refine cellQNO.rigidAt3 cellQNO_check h0 h1 (l := t) (m := x') (n := z' - 3 * x') t0 x0 (by linarith) ?_ ?_ ?_ ?_ hO
+      refine cellQNO.rigidAt3 cellQNO_check hT ha (l := t) (m := x') (n := z' - 3 * x') t0 x0 (by linarith) ?_ ?_ ?_ (fun h => absurd h Bool.false_ne_true) ?_ hO
       · simp [cellQNO]
       · simp [cellQNO]
       · rintro - ⟨rfl, rfl⟩; exact hO (by simp)
@@ -815,7 +834,7 @@ theorem rigidAt_at3 {a x y z : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (hx : 
     obtain ⟨s, s0, x1, y1, t1, h⟩ := fan x0 y0 t0 r1 r2 r3
     rcases h with h | h | h
     · -- E, R, Q
-      refine cellERQ.rigidAt3 cellERQ_check h0 h1 (m := s) y1 s0 t1 ?_ ?_ ?_ ?_ hO
+      refine cellERQ.rigidAt3 cellERQ_check hT ha (m := s) y1 s0 t1 ?_ ?_ ?_ (fun h => absurd h Bool.false_ne_true) ?_ hO
       · rintro - ⟨g1, g2⟩
         rw [g1] at h g2
         exact hE ⟨by linarith, by linarith⟩
@@ -824,7 +843,7 @@ theorem rigidAt_at3 {a x y z : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (hx : 
       · obtain rfl : x' = s * (20 * (1 - a) ^ 2 + 43 * (2 * a - 1) - 9 * (40 * (1 - a) ^ 2 / 27)) := by linarith
         ext k; fin_cases k <;> simp [at3, cellERQ, comb, vE, vQ, vO, vM, vR, PVec.ev, ev, ev_padd, ev_pmul] <;> ring
     · -- M, R, Q
-      refine cellMRQ.rigidAt3 cellMRQ_check h0 h1 (m := s) x1 s0 t1 ?_ ?_ ?_ ?_ hO
+      refine cellMRQ.rigidAt3 cellMRQ_check hT ha (m := s) x1 s0 t1 ?_ ?_ ?_ (fun h => absurd h Bool.false_ne_true) ?_ hO
       · rintro - ⟨g1, g2⟩
         rw [g1] at h g2
         exact hM ⟨by linarith, by linarith⟩
@@ -845,7 +864,7 @@ theorem rigidAt_at3 {a x y z : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (hx : 
       have e0 : 0 < e := by rw [he]; linarith
       rcases le_total (X * e) (Y * m) with g | g
       · -- E, S, R
-        refine cellESR.rigidAt3 cellESR_check h0 h1 (l := Y - X / m * e) (m := X / m) (n := s) ?_ (by positivity) s0 ?_ ?_ ?_ ?_ hO
+        refine cellESR.rigidAt3 cellESR_check hT ha (l := Y - X / m * e) (m := X / m) (n := s) ?_ (by positivity) s0 ?_ ?_ ?_ (fun h => absurd h Bool.false_ne_true) ?_ hO
         · have : X / m * e = X * e / m := by ring
           rw [this, sub_nonneg, div_le_iff₀ m0]; exact g
         · rintro - ⟨g1, rfl⟩
@@ -858,7 +877,7 @@ theorem rigidAt_at3 {a x y z : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (hx : 
           rw [← hc, hm, he]
           ext k; fin_cases k <;> simp [at3, cellESR, comb, vE, vO, vM, vR, vS, PVec.ev, ev, ev_padd, ev_pmul] <;> ring
       · -- M, S, R
-        refine cellMSR.rigidAt3 cellMSR_check h0 h1 (l := X - Y / e * m) (m := Y / e) (n := s) ?_ (by positivity) s0 ?_ ?_ ?_ ?_ hO
+        refine cellMSR.rigidAt3 cellMSR_check hT ha (l := X - Y / e * m) (m := Y / e) (n := s) ?_ (by positivity) s0 ?_ ?_ ?_ (fun h => absurd h Bool.false_ne_true) ?_ hO
         · have : Y / e * m = Y * m / e := by ring
           rw [this, sub_nonneg, div_le_iff₀ e0]; exact g
         · rintro - ⟨g1, rfl⟩
@@ -871,9 +890,9 @@ theorem rigidAt_at3 {a x y z : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (hx : 
           rw [← hc, hm, he]
           ext k; fin_cases k <;> simp [at3, cellMSR, comb, vE, vO, vM, vR, vS, PVec.ev, ev, ev_padd, ev_pmul] <;> ring
 
-/-- **For `1/2 < a < 1/√3` the solid is not locally Rupert.** -/
-theorem not_isLocallyRupert_of_mem {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) : ¬ IsLocallyRupert (univ.image (solid a)) := by
-  refine not_isLocallyRupert_of_views h0.le h1 fun x y z hz hy hx _ h hM => ?_
+/-- **For `1/2 < a ≤ 1/√3` the solid is not locally Rupert.** -/
+theorem not_isLocallyRupert_of_mem {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 ≤ 1) : ¬ IsLocallyRupert (univ.image (solid a)) := by
+  refine Wall.not_isLocallyRupert_of_views h0.le h1 fun x y z hz hy hx _ h hM => ?_
   have ha : 0 < a := by linarith
   have e : !₂[x, y, z] = at3 a (y - z) ((x - y) / (2 * a)) (z - (1 - a) * ((x - y) / (2 * a))) := by
     have hw : (x - y) / (2 * a) * (2 * a) = x - y := div_mul_cancel₀ _ (by positivity)

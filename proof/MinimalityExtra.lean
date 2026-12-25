@@ -2109,10 +2109,11 @@ section TriakisTetrahedra
 `-a p` are the tops of pyramids on its faces. For `1/3 < a < 1` this is a triakis tetrahedron, and `a = 1` would be the cube.
 
 If `a < 1/2`, then the shadow along `(1,1,1)` is a triangle. If `a > 1/√3`, then there is a motion at a view next to `(1,1,0)`, the normal of a mirror,
-that makes the shadow narrower and higher. In between the solid is not locally Rupert: all views are rigid to first order, except the normals of the
-mirrors, and there a second argument applies. The two end points `1/2` and `1/√3` are not decided. -/
+that makes the shadow narrower and higher. For `1/2 < a ≤ 1/√3` the solid is not locally Rupert: all views are rigid to first order, except the normals of
+the mirrors, and there a second argument applies. For `a = 1/2` the views `(5,3,1)` and `(1,1,1)` and their images are not rigid to first order either, and
+terms of second order show that no passages converge to them. -/
 def TriakisTetrahedronIsLocallyRupertIff : Prop :=
-  ∀ a : ℝ, -1 < a → a < 1 → a ≠ 1 / 2 → a ≠ 1 / √3 →
+  ∀ a : ℝ, -1 < a → a < 1 →
     (IsLocallyRupert (Finset.univ.image (![!₂[1, 1, 1], !₂[1, -1, -1], !₂[-1, 1, -1], !₂[-1, -1, 1],
       !₂[-a, -a, -a], !₂[-a, a, a], !₂[a, -a, a], !₂[a, a, -a]] : Fin 8 → EuclideanSpace ℝ (Fin 3))) ↔ a < 1 / 2 ∨ 1 / √3 < a)
 
@@ -2657,7 +2658,8 @@ noncomputable def nineFaceNormals : Fin 9 → ℝ³ :=
 /-- **A solid with nine faces that is not locally Rupert.** The polytope is given by nine planes, with explicit integer
 normals (`nineFaceNormals`). It has 14 vertices `v`, and each plane contains three of them that are linearly independent, so it carries a face. The
 solid is rigid to first order at every view. So it is not locally Rupert, and neither is any solid whose vertices are close to
-the points `v`. This solid is a candidate for a Nopert: no passage is known, but passages far from the trivial one are not excluded here. -/
+the points `v`. This statement is only about passages close to the trivial one. For all passages see
+`ExistsNopertWithNineFaces`. -/
 def NineFacesNotLocallyRupert : Prop :=
   ∃ v : Fin 14 → ℝ³,
     convexHull ℝ (Set.range v) = {x : ℝ³ | ∀ f, ⟪nineFaceNormals f, x⟫ ≤ 1000} ∧

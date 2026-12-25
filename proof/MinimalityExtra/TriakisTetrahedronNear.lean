@@ -162,7 +162,7 @@ theorem tendsto_turned {α : ℕ → ℝ} {a : ℝ} (h : Tendsto α atTop (𝓝 
 
 /-- Passages of the solids `solid (α k)`, `α k → a`, do not tend to a pose of `solid a` with equal rotations, if its view is rigid or the normal of a
 mirror and the condition `RigidAlong` holds at the normal. -/
-theorem no_limit_of_good {a : ℝ} (h0 : 0 < a) (h1 : a < 1) (hal : MirrorView.RigidAlong (turned a)) {R : M₃} (hR : R ∈ SO3) (hgood : Good a (view R))
+theorem no_limit_of_good {a : ℝ} (h0 : 0 < a) (h1 : a < 1) (hal : MirrorView.RigidAlong (turned a)) {R : M₃} (hR : R ∈ SO3) (hgood : Good a {normal} (view R))
     {α : ℕ → ℝ} (lα : Tendsto α atTop (𝓝 a)) {Ri Ro : ℕ → M₃} {o : ℕ → ℝ²} (hRi : ∀ k, Ri k ∈ SO3) (hRo : ∀ k, Ro k ∈ SO3)
     (lR : Tendsto Ro atTop (𝓝 R)) (ld : Tendsto (fun k => Ri k - Ro k) atTop (𝓝 0)) (hp : ∀ k, Pass (solid (α k)) (Ri k) (o k) (Ro k)) : False := by
   have hv : ∀ i, view R i = R 2 i := fun i => by rw [view, tel_apply]; simp
@@ -177,7 +177,7 @@ theorem no_limit_of_good {a : ℝ} (h0 : 0 < a) (h1 : a < 1) (hal : MirrorView.R
     intro h
     rw [← hv, ← hv, ← hv, h] at n22
     simp at n22
-  rcases hgood with h | ⟨G, hG, c, hc⟩
+  rcases hgood with h | ⟨G, hG, _, rfl, c, hc⟩
   · exact h.no_limit hR lR (tendsto_solid lα) hRi hRo ld hp
   -- the view is the normal of a mirror
   obtain ⟨σ, hσ, g2⟩ := hG.all h0 h1
@@ -195,7 +195,7 @@ theorem no_limit_of_good {a : ℝ} (h0 : 0 < a) (h1 : a < 1) (hal : MirrorView.R
       simp
     rw [sh, sh, this]
   have hc' : ∀ i, R 2 i = c * (G i 0 + G i 1) := fun i => by
-    rw [← hv, hc]; simp only [PiLp.smul_apply, tel_apply]; simp
+    rw [← hv, hc]; simp only [PiLp.smul_apply, tel_apply]; simp [normal]
   have c0 : c ≠ 0 := by
     rintro rfl
     exact hv0 (by rw [hc, zero_smul])
@@ -297,7 +297,7 @@ theorem norm_solid_le {a : ℝ} (ha : |a| ≤ 1) (i : Fin 8) : ‖solid a i‖ �
     nlinarith [n k, norm_nonneg (corner k), abs_nonneg a]
 
 /-- **No passages of the solids near a given one**, if this one has only the trivial fits and its views are rigid, except the normals of the mirrors. -/
-theorem no_pass_near {a₀ : ℝ} (h0 : 1 / 3 < a₀) (h1 : 3 * a₀ ^ 2 < 1) (hfit : FitsOnlyTrivially a₀) (hgood : ∀ u : ℝ³, u ≠ 0 → Good a₀ u) :
+theorem no_pass_near {a₀ : ℝ} (h0 : 1 / 3 < a₀) (h1 : 3 * a₀ ^ 2 < 1) (hfit : FitsOnlyTrivially a₀) (hgood : ∀ u : ℝ³, u ≠ 0 → Good a₀ {normal} u) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ a, |a - a₀| < ε → ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o, ¬ Pass (solid a) Ri o Ro := by
   have hlt : a₀ < 1 := by nlinarith
   by_contra hcon
@@ -370,7 +370,7 @@ theorem not_coplanar {a : ℝ} : ¬ Coplanar ℝ ((univ.image (solid a) : Finset
   norm_num [solid, Noperts.det3, Matrix.det_fin_three]
 
 /-- **The solids near a rigid one with only the trivial fits are Noperts.** -/
-theorem isNopert_near {a₀ : ℝ} (h0 : 1 / 3 < a₀) (h1 : 3 * a₀ ^ 2 < 1) (hfit : FitsOnlyTrivially a₀) (hgood : ∀ u : ℝ³, u ≠ 0 → Good a₀ u) :
+theorem isNopert_near {a₀ : ℝ} (h0 : 1 / 3 < a₀) (h1 : 3 * a₀ ^ 2 < 1) (hfit : FitsOnlyTrivially a₀) (hgood : ∀ u : ℝ³, u ≠ 0 → Good a₀ {normal} u) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ a, |a - a₀| < ε → IsNopert (univ.image (solid a)) := by
   obtain ⟨ε, hε, H⟩ := no_pass_near h0 h1 hfit hgood
   refine ⟨ε, hε, fun a ha => ⟨not_coplanar, fun hR => ?_⟩⟩
@@ -380,14 +380,14 @@ theorem isNopert_near {a₀ : ℝ} (h0 : 1 / 3 < a₀) (h1 : 3 * a₀ ^ 2 < 1) (
 /-- For `1/2 ≤ a` the views that are not rigid for a simple reason are `(x, y, z)` with `0 ≤ z ≤ y ≤ x` and `(1 - a) (x - y) ≤ 2 a z`. -/
 theorem good_of_views {a : ℝ} (h0 : 1 / 2 ≤ a) (h1 : a < 1)
     (H : ∀ x y z : ℝ, 0 ≤ z → z ≤ y → y ≤ x → 0 < x → (1 - a) * (x - y) ≤ 2 * a * z → ¬ (x = y ∧ z = 0) → RigidAt (solid a) !₂[x, y, z])
-    (u : ℝ³) (hu : u ≠ 0) : Good a u := by
+    (u : ℝ³) (hu : u ≠ 0) : Good a {normal} u := by
   refine good_of_cone (fun x y z hz hy hx hx0 => ?_) hu
   rcases lt_or_ge (2 * a * z) ((1 - a) * (x - y)) with h2 | h2
   · exact Or.inl (rigidAt_axis h0 h1 hz hy h2)
   by_cases h3 : x = y ∧ z = 0
   · obtain ⟨rfl, rfl⟩ := h3
-    refine Or.inr ⟨1, ⟨by simp, id, Function.surjective_id, fun i => by simp⟩, x, ?_⟩
-    ext k; fin_cases k <;> simp
+    refine Or.inr ⟨1, ⟨by simp, id, Function.surjective_id, fun i => by simp⟩, _, rfl, x, ?_⟩
+    ext k; fin_cases k <;> simp [normal]
   · exact Or.inl (H x y z hz hy hx hx0 h2 h3)
 
 /-! ### No two of the solids are similar -/

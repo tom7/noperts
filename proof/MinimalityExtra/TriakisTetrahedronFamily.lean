@@ -28,7 +28,7 @@ theorem rigidAt_views {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (x y z : �
     all_goals simp [at3]
     linarith
   rw [e]
-  refine rigidAt_at3 h0 h1 (by linarith) (div_nonneg (by linarith) (by linarith)) ?_ ?_
+  refine rigidAt_at3 h0 h1.le (by linarith) (div_nonneg (by linarith) (by linarith)) ?_ ?_
   · rw [sub_nonneg, ← mul_div_assoc, div_le_iff₀ (by linarith)]; linarith
   · rintro ⟨g1, g2⟩
     rw [g1, mul_zero, sub_zero] at g2
