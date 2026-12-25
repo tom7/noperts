@@ -164,6 +164,10 @@ public import MinimalityExtra.LongerChord
 public import MinimalityExtra.AcuteAngle
 public import MinimalityExtra.TipFaceView
 public import MinimalityExtra.OuterFaceOrder
+public import MinimalityExtra.MirrorViews
+public import MinimalityExtra.ParallelogramSection
+public import MinimalityExtra.RoofSection
+public import MinimalityExtra.ContactMirror
 public import MinimalityExtra.EdgeSlab
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
@@ -2233,3 +2237,49 @@ theorem MinimalityExtra.edgeNextToTheTipIsLocallyRupert : MinimalityExtra.EdgeNe
 
 /-- info: 'Minimality.TricappedInterval.example30_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedInterval.example30_isLocallyRupert
+
+-- A capped octahedron with a mirror: four views.
+/-- info: 'MinimalityExtra.viewsOfMirrorSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewsOfMirrorSolidThatIsNotLocallyRupert
+
+-- A shadow in a parallelogram section, tested by two widths, and roofs over a tetragon.
+/-- info: 'MinimalityExtra.parallelogramSectionIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.parallelogramSectionIsRupert
+
+/-- info: 'MinimalityExtra.roofIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.roofIsRupert
+
+-- Passages with a copy that has two or three points in common with the solid.
+theorem MinimalityExtra.copyWithContactsOnASegmentIsRupert : MinimalityExtra.CopyWithContactsOnASegmentIsRupert :=
+  fun _ _ hg _ _ _ hp hq hm h => MinimalityExtra.ContactPassage.isRupert_of_segment hg hp hq hm h
+
+theorem MinimalityExtra.copyWithContactsInATriangleIsRupert : MinimalityExtra.CopyWithContactsInATriangleIsRupert :=
+  fun _ hV _ hg _ _ _ _ h₀ h₁ h₂ hc h => MinimalityExtra.ContactPassage.isRupert_of_triangle hg h₀ h₁ h₂ hV
+    (MinimalityExtra.ContactPassage.cross_ne_zero_of_not_collinear hc) h
+
+theorem MinimalityExtra.chordAndTwoVerticesIsRupert : MinimalityExtra.ChordAndTwoVerticesIsRupert :=
+  fun _ _ _ _ _ _ _ hli hr hd hNt hNa ht ha hC hC' h => MinimalityExtra.ContactMirror.isRupert_of_chord hli hr hd hNt hNa ht ha hC hC' h
+
+theorem MinimalityExtra.movedVertexInSeptopertFamilyIsRupert : MinimalityExtra.MovedVertexInSeptopertFamilyIsRupert :=
+  fun _ _ _ _ _ hli hn hi h1 h2 hz hzx hZ hZX hX hne => MinimalityExtra.ContactMirror.isRupert_of_moved_vertex hli hn hi h1 h2 hz hzx hZ hZX hX hne
+
+/-- info: 'MinimalityExtra.copyWithContactsOnASegmentIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.copyWithContactsOnASegmentIsRupert
+
+/-- info: 'MinimalityExtra.copyWithContactsInATriangleIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.copyWithContactsInATriangleIsRupert
+
+/-- info: 'MinimalityExtra.chordAndTwoVerticesIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.chordAndTwoVerticesIsRupert
+
+/-- info: 'MinimalityExtra.movedVertexInSeptopertFamilyIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.movedVertexInSeptopertFamilyIsRupert
+
+/-- info: 'MinimalityExtra.ContactMirror.isRupert_of_moved_tip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ContactMirror.isRupert_of_moved_tip
+
+/-- info: 'MinimalityExtra.ContactMirror.example_chord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ContactMirror.example_chord
+
+/-- info: 'MinimalityExtra.ContactMirror.example_moved_vertex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ContactMirror.example_moved_vertex

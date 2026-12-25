@@ -6837,4 +6837,156 @@ def OuterFacesOfTricappedNoperts : Prop :=
 
 end OuterFaces
 
+section MirrorViews
+
+open scoped RealInnerProductSpace
+
+/-- **Four views of a capped octahedron with a mirror.** The solid is as in `AcuteAngleAtTheTipIsLocallyRupert`. The mirror contains the tip `x 6`, its neighbor `x 0`, and `x 3`. Let `P` be the
+midpoint of the edge `x 1 x 2` next to the tip, and `Q` the midpoint of the edge `x 4 x 5`. If the solid is not locally Rupert, then
+
+* The angle between `Q - P` and `P - x 6` is at most 90 degrees. Look along the line through the tip and `P`. There, both edges are perpendicular to the mirror, and the edge `x 4 x 5` is not inside
+  the triangle of `x 0` and the edge `x 1 x 2`.
+* The angles between `x 3 - P` and `Q - P`, and between `x 3 - P` and `Q - x 0`, are at most 90 degrees. The edge `x 4 x 5` is not inside this triangle in the view along the line through `P`
+  and `x 3`, either.
+* If `⟪x 3 - x 2, x 4 - x 0⟫ < 0`, then the ratio of the distances of `x 3 - P` and `P - x 6` across the line through `x 6` and `x 0` is not too large.
+* If the plane through `x 2` and `x 4` that is parallel to the edge `x 0 x 5` does not separate `x 3` from this edge, then along the direction from `x 0` to `x 5`, `x 2` is not behind `x 6`, and
+  `x 4` is not ahead of `x 2`.
+
+(The solids of the Septopert's family satisfy these conditions, and some of them are almost equalities.)
+
+Why: If a condition fails, there is a view with only one hill. For the first two, this is a view in the mirror plane, tilted a little so that the edge `x 1 x 2` is the lowest side of the outline and
+`x 0` is the highest point. The depths increase or decrease from `x 1 x 2` to `x 0` on both sides. For the third, look almost along the line through `P` and `x 3`, so that `x 3` is just inside the
+side `x 1 x 2`. Then the tip is inside, too, `x 1` is higher than all other corners, and from there the heights go down to `x 5`, `x 0`, `x 4`. For the last, look along the edge `x 0 x 5`, and tilt
+the view so that `x 0` and `x 3` are inside. The corners are `x 5`, `x 1`, `x 6`, `x 2`, `x 4`. The heights of `x 6`, `x 2` and `x 4` decide if there is a second hill. -/
+def ViewsOfMirrorSolidThatIsNotLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (n : ℝ³) (h : ℝ),
+    (∀ f ∈ ([{0, 1, 6}, {1, 2, 6}, {0, 2, 6}, {0, 1, 5}, {1, 2, 3}, {0, 2, 4}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}] : List (Finset (Fin 7))),
+      ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0)) →
+    ‖n‖ = 1 → ⟪n, x 0⟫ = h → ⟪n, x 3⟫ = h → ⟪n, x 6⟫ = h →
+    x 2 = x 1 - (2 * (⟪n, x 1⟫ - h)) • n → x 5 = x 4 - (2 * (⟪n, x 4⟫ - h)) • n →
+    ¬ IsLocallyRupert (Finset.univ.image x) → ∀ P Q : ℝ³, P = midpoint ℝ (x 1) (x 2) → Q = midpoint ℝ (x 4) (x 5) →
+    (0 ≤ ⟪Q - P, P - x 6⟫ ∧ ∀ v, ⟪v, n⟫ = 0 → ⟪v, P - x 6⟫ = 0 → 0 < ⟪v, x 0 - x 6⟫ →
+      dist (x 1) (x 2) * ⟪v, x 0 - Q⟫ ≤ dist (x 4) (x 5) * ⟪v, x 0 - x 6⟫) ∧
+    (0 ≤ ⟪x 3 - P, Q - P⟫ ∧ 0 ≤ ⟪x 3 - P, Q - x 0⟫ ∧ ∀ v, ⟪v, n⟫ = 0 → ⟪v, x 3 - P⟫ = 0 → 0 < ⟪v, x 0 - P⟫ →
+      dist (x 1) (x 2) * ⟪v, x 0 - Q⟫ ≤ dist (x 4) (x 5) * ⟪v, x 0 - P⟫) ∧
+    (⟪x 3 - x 2, x 4 - x 0⟫ < 0 → ∀ v, ⟪v, n⟫ = 0 → ⟪v, x 0 - x 6⟫ = 0 → 0 < ⟪v, P - x 6⟫ →
+      dist (x 1) (x 2) * dist (x 4) (x 5) * ⟪v, x 3 - P⟫ ≤ 4 * ⟪x 3 - P, Q - x 0⟫ * ⟪v, P - x 6⟫) ∧
+    ((∀ v, ⟪v, x 5 - x 0⟫ = 0 → ⟪v, x 4 - x 2⟫ = 0 → 0 < ⟪v, x 0 - x 2⟫ → 0 ≤ ⟪v, x 3 - x 2⟫) →
+      0 ≤ ⟪x 5 - x 0, x 2 - x 6⟫ ∧ ⟪x 5 - x 0, x 4 - x 2⟫ ≤ 0)
+
+end MirrorViews
+
+section ParallelogramSection
+
+open scoped RealInnerProductSpace
+
+/-- **A solid is Rupert if a shadow fits in a parallelogram section, tested by two widths.** The solid contains a parallelogram with the corner `p`. One pair of sides has
+the length `W` and the direction `f 0`, and the distance of these two sides is `H`. The other two sides are inclined: On the way up by 1 they move by `k` in the direction `f 0`.
+Look at the solid on a screen with the axes `e 0` and `e 1`, and lay the shadow in the plane of the parallelogram, `e 0` on `f 0` and `e 1` on `f 1`. The conditions are:
+* The width of the shadow in the direction `e 1` is less than `H`.
+* Its width in the direction `e 0 - k e 1`, perpendicular to the inclined sides, is less than `W` (both are multiplied by the length of this vector).
+
+There is no condition on the position of the shadow. The frame `e` can be turned on the screen, and this is important: A shadow with the shape of a square on its corner should
+first be turned by 45 degrees.
+
+For a box with the edges `a`, `b`, `c` take the shadow along `c`, and the section through two opposite edges `c`. It is a rectangle (`k = 0`) with the sides `W = c` and
+`H = √(a² + b²)`. The conditions are `b < √(a² + b²)`, which is always true, and `a < c`. So a box that is not a cube is Rupert.
+
+Why: The height `y` in the section and the number `x - k y` are independent coordinates of the plane, and the parallelogram is a product of two intervals in them. So one shift
+centers both ranges. This is the case of `EdgeLongerThanShadowIsRupert` in which the trapezoid is a parallelogram. -/
+def ParallelogramSectionIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (e f : Fin 2 → ℝ³) (p : ℝ³) (W H k : ℝ), Orthonormal ℝ e → Orthonormal ℝ f →
+    (interior (convexHull ℝ (V : Set ℝ³))).Nonempty →
+    p ∈ convexHull ℝ (V : Set ℝ³) → p + W • f 0 ∈ convexHull ℝ (V : Set ℝ³) →
+    p + H • (k • f 0 + f 1) ∈ convexHull ℝ (V : Set ℝ³) → p + W • f 0 + H • (k • f 0 + f 1) ∈ convexHull ℝ (V : Set ℝ³) →
+    (∀ v ∈ V, ∀ w ∈ V, ⟪e 1, w - v⟫ < H) → (∀ v ∈ V, ∀ w ∈ V, ⟪e 0 - k • e 1, w - v⟫ < W) →
+    IsRupert V
+
+/-- The base has the diagonals from `-e` to `e` and from `-f` to `f`. The ridge from `-r e + g` to `r e + g` is parallel to the first one. The last vertex is near `-f`,
+on the other side of the base. -/
+noncomputable def roof (e f g : ℝ³) (r a b d : ℝ) : Fin 7 → ℝ³ :=
+  ![e, -f + d • (a • e + b • f - g), -e, -(r • e) + g, r • e + g, f, -f]
+
+/-- **Roofs over a tetragon are Rupert.** Let `e`, `f`, `g` be any three independent vectors, with any lengths and angles. The solid has the base `e`, `f`, `-e`, `-f`, the
+ridge from `-r e + g` to `r e + g` above it, and one more vertex `-f + d (a e + b f - g)` a little below it. It is a bipyramid over a pentagon with the apexes `f` and `-f`.
+If the ridge has at least 9/10 of the length of the diagonal, and the last vertex is close to `-f` and displaced mostly toward `f`, then the solid is Rupert.
+
+Why: Suppose that it is not locally Rupert. Then in each quadrilateral outline two opposite corners are above the two others (`QuadrilateralOutlineAlternates`). Look at the
+outlines with the corners `±f`, one end of the base diagonal, and the opposite end of the ridge, and at those with `±f`, the last vertex and one end of the ridge. In the limits of these
+views, the inequalities say that `e` and `f` are perpendicular, that `g` is almost perpendicular to both, that `f` is not much longer than `e`, and that the roof is high: `⟪g, g⟫` is
+at least `3 r ⟪e, e⟫ + ⟪f, f⟫`. So the section through the ridge and the base diagonal `e` is large. It contains a parallelogram with the ridge as one side. The shadow along the edge
+from `e` to `r e + g` is a tetragon with the diagonals of the base. Turned by 45 degrees, it fits in the parallelogram (`ParallelogramSectionIsRupert`). -/
+def RoofIsRupert : Prop :=
+  ∀ (e f g : ℝ³) (r a b d : ℝ), LinearIndependent ℝ ![e, f, g] → 9 / 10 ≤ r → r ≤ 1 → 21 / 10 + |a| ≤ b → 0 < d → d * (b + 1) ≤ 1 →
+    IsRupert (Finset.univ.image (roof e f g r a b d))
+
+end ParallelogramSection
+
+section CopiesWithContacts
+
+open scoped RealInnerProductSpace
+
+/-- **A passage with contacts on a segment.** Let `g V` be a congruent copy of the solid `V`. The isometry `g` can be a rotation or a reflection, with any translation. Look
+along `w`. Each vertex of the copy is
+- strictly inside the shadow of `V` (the line through it parallel to `w` meets the interior of `V`), or
+- on the segment from `p` to `q`, where `p` and `q` are points of `V` (for example two vertices).
+
+If the middle of `p` and `q` is strictly inside the shadow, too, then `V` is Rupert.
+
+For example, reflect `V` in a plane through two vertices `p`, `q`. If these are two opposite corners of a strictly convex quadrilateral of vertices in the shadow, then their middle is strictly
+inside, and only the other vertices of the copy have to be checked. The number of vertices of `V` does not matter.
+
+Why: Change the view a little such that the segment is not parallel to the screen. Then a small rotation makes its shadow shorter and keeps its direction on the screen. After a
+translation, both ends are strictly between the old ends. The other vertices are still inside, if all changes are small. -/
+def CopyWithContactsOnASegmentIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (g : ℝ³ → ℝ³), Isometry g → ∀ w p q : ℝ³, p ∈ convexHull ℝ (V : Set ℝ³) → q ∈ convexHull ℝ (V : Set ℝ³) →
+    (∃ t : ℝ, midpoint ℝ p q + t • w ∈ interior (convexHull ℝ (V : Set ℝ³))) →
+    (∀ x ∈ V, g x ∈ segment ℝ p q ∨ ∃ t : ℝ, g x + t • w ∈ interior (convexHull ℝ (V : Set ℝ³))) → IsRupert V
+
+/-- **A passage with contacts in a triangle.** As in `CopyWithContactsOnASegmentIsRupert`, let `g V` be a congruent copy of `V`, maybe reflected. Let `p₀`, `p₁`, `p₂` be three points of the solid that
+are not on a line. If each vertex of the copy is in the triangle `p₀ p₁ p₂` or strictly inside the shadow of `V` along `w`, then `V` is Rupert. For example, `p₀`, `p₁`, `p₂` are three
+vertices of both `V` and `g V`. It does not matter which vertices of `V` the isometry maps to them.
+
+Why: Change the view a little, to general position. The plane through a corner of the triangle that contains the line of sight and is parallel to the direction in which the triangle descends
+fastest meets the opposite side, for one of the corners, say `m`. Rotate the solid a little about the opposite side `a b`. On the screen, `a` and `b` do not move, and `m` moves into the
+triangle or out of it, depending on the sense of the rotation. Take the good sense, and make the shadow of `a b` shorter by a much smaller rotation, as for a segment. A still smaller translation moves
+`a` and `b` into the triangle. -/
+def CopyWithContactsInATriangleIsRupert : Prop :=
+  ∀ (V : Finset ℝ³), (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → ∀ g : ℝ³ → ℝ³, Isometry g → ∀ w p₀ p₁ p₂ : ℝ³,
+    p₀ ∈ convexHull ℝ (V : Set ℝ³) → p₁ ∈ convexHull ℝ (V : Set ℝ³) → p₂ ∈ convexHull ℝ (V : Set ℝ³) → ¬ Collinear ℝ {p₀, p₁, p₂} →
+    (∀ x ∈ V, g x ∈ convexHull ℝ {p₀, p₁, p₂} ∨ ∃ t : ℝ, g x + t • w ∈ interior (convexHull ℝ (V : Set ℝ³))) → IsRupert V
+
+/-- **A chord and two further vertices.** Let `M` be the middle of a chord with the ends `M + C` and `M - C`, and let `M + t` and `M + a` be two more vertices, such that `C`, `t`, `a` are linearly
+independent. Project `C` to the plane spanned by `t` and `a`. Suppose that the foot is `d • (r • t + a)` with `0 < r` and `d ≠ 0`. Write each remaining vertex as
+`M + l • t + m • (r • t + a) + j • C`. If `-r (1 - |j|) < l < 1 - |j|` for all of them, then the solid is Rupert. There is no condition on `m`.
+
+Why: Look along `r • t + a`. Then the four vertices are the corners of a quadrilateral, and `M` is on both diagonals. The inequalities say that all remaining vertices are strictly inside. Reflect the solid in
+the plane through `M + t`, `M + a` and `M`. This exchanges `j` and `-j`, so the remaining vertices of the copy are strictly inside, too. The ends of the chord go
+exactly to each other's place on the screen. Tilt the view a little towards `C` or `-C`, depending on the sign of `d`. Then the chord of the copy looks shorter than the chord of the solid, and only the contacts
+`M + t` and `M + a` are left (`CopyWithContactsOnASegmentIsRupert`). If `d = 0`, the reflection only exchanges the ends of the chord, and these contacts stay. -/
+def ChordAndTwoVerticesIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (M t a C : ℝ³) (r d : ℝ), LinearIndependent ℝ ![C, t, a] → 0 < r → d ≠ 0 →
+    ⟪C - d • (r • t + a), t⟫ = 0 → ⟪C - d • (r • t + a), a⟫ = 0 → M + t ∈ V → M + a ∈ V → M + C ∈ V → M - C ∈ V →
+    (∀ x ∈ V, x = M + t ∨ x = M + a ∨ x = M + C ∨ x = M - C ∨
+      ∃ l m j : ℝ, x = M + l • t + m • (r • t + a) + j • C ∧ -r * (1 - |j|) < l ∧ l < 1 - |j|) → IsRupert V
+
+/-- **One moved vertex in the family of the Septopert.** The solid has the vertices `0`, `p 0`, `p 1`, `p 2`, and three more vertices with the coordinates `(Z, X, X)`, `(x, z, x)`, `(x, x, z)` in the basis
+`p 0`, `p 1`, `p 2`. The reflection that exchanges `p 0` and `p 1` fixes `0` and `p 2`. (For this, `p 0` and `p 1` have the same length and the same angle with `p 2`.) If `1 / 2 < x < 1`,
+`0 < z < x`, `0 < Z < X < 1` and `(X, Z) ≠ (x, z)`, then the solid is Rupert.
+
+If the three vectors `p i` have equal lengths and equal angles and `(X, Z) = (x, z)`, then this is `symmetricSeptopert (x, z, m)`. Some of these solids are Noperts, for example the Septopert. So the condition
+`(X, Z) ≠ (x, z)` is necessary. For these Noperts, the theorem is about the vertex opposite `p 0`: Move it in the plane through `0`, `p 0` and `p 1 + p 2`, and keep the other six. Then
+the solid is Rupert, no matter how small the move is, and also for large moves in the given bounds.
+
+Why: Reflect the solid such that `p 0` and `p 1` are exchanged. The solid and the copy have the vertices `0`, `p 0`, `p 1`, `p 2` and `(x, x, z)` in common. Look nearly along `p 0`, such that `p 0` is seen
+on the diagonal from `0` to `p 1 + p 2`, close to `0`. On the diagonal there is also the vertex `(Z, X, X)` of the solid, and `(z, x, x)` of the copy. They have different places. If the vertex of the solid is
+farther out, then the shadow of the solid contains the quadrilateral of `0`, `p 1`, this vertex and `p 2`, and all vertices of the copy except `0`, `p 1`, `p 2` are strictly inside. So
+`CopyWithContactsInATriangleIsRupert` applies. If the vertex of the copy is farther out, exchange the solid and the copy. -/
+def MovedVertexInSeptopertFamilyIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (x z X Z : ℝ), LinearIndependent ℝ p → ‖p 0‖ = ‖p 1‖ → ⟪p 0, p 2⟫ = ⟪p 1, p 2⟫ →
+    1 / 2 < x → x < 1 → 0 < z → z < x → 0 < Z → Z < X → X < 1 → (X, Z) ≠ (x, z) →
+    IsRupert {0, p 0, p 1, p 2, Z • p 0 + X • p 1 + X • p 2, x • p 0 + z • p 1 + x • p 2, x • p 0 + x • p 1 + z • p 2}
+
+end CopiesWithContacts
+
 end MinimalityExtra
