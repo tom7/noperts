@@ -3378,6 +3378,135 @@ def TwoParallelFacesOutsideSpecialPositionsIsLocallyRupert : Prop :=
       ⟪n, p⟫ = ⟪n, q⟫ → ⟪n, r⟫ = ⟪n, s⟫ → det3 n (q - p) (s - r) ≠ 0) →
     IsLocallyRupert (F ∪ G)
 
+/-- **Two parallel faces with their ends on two sides of a plane.** The vertices of a solid are in the parallel planes `⟪n, x⟫ = 1` (the
+upper face) and `⟪n, x⟫ = 0` (the lower face). Look along a direction `u` parallel to them, so that both faces are seen from the side. The
+direction `cross n u` is horizontal on the screen, and we call it "right". Suppose that
+
+- `f₁` and `f₂` are vertices over the left and right end of the upper face, and `g₁` and `g₂` over the ends of the lower face;
+- in the direction `u`, all vertices over the two right ends are beyond a depth `o`, and all vertices over the two left ends are before it;
+- a plane `⟪b, x⟫ = β` is perpendicular to the faces and not parallel to `u`. The points `f₁`, `f₂` are on one side of it, or on the
+  plane, and `g₁`, `g₂` are on the other side, or on the plane;
+- some vertex `p` of the upper face is strictly on the side of the upper face, and some vertex `q` of the lower face strictly on the other side.
+
+Then the solid is locally Rupert. No condition is needed on the depths of the upper ends compared with the lower ends.
+
+Why: Turn the solid about a vertical axis at the depth `o`. This moves all four ends inward and does not change any height.
+Tilt the view a little, so that we see the upper face from the side on which `f₁ p f₂` bulges toward the viewer. Then the outline contains the
+chain of the upper face on the side of `p` and the chain of the lower face on the side of `q`. Add a much smaller rotation that moves each point up or
+down, by its distance from the plane times a large factor, and by a second term that compensates the turn along the plane. Between the
+ends, this moves the chains inward. At an end, the chain is steeper than the plane, and so the turn moves the end below the chain. -/
+def EndsOnTwoSidesOfAPlaneIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n u b f₁ f₂ g₁ g₂ p q : ℝ³) (o β : ℝ), ⟪n, u⟫ = 0 → (∀ v ∈ V, ⟪n, v⟫ = 0 ∨ ⟪n, v⟫ = 1) →
+    (f₁ ∈ V ∧ ⟪n, f₁⟫ = 1) → (f₂ ∈ V ∧ ⟪n, f₂⟫ = 1) → (g₁ ∈ V ∧ ⟪n, g₁⟫ = 0) → (g₂ ∈ V ∧ ⟪n, g₂⟫ = 0) →
+    (∀ v ∈ V, ⟪n, v⟫ = 1 → ⟪cross n u, f₁⟫ ≤ ⟪cross n u, v⟫ ∧ ⟪cross n u, v⟫ ≤ ⟪cross n u, f₂⟫ ∧
+      (⟪cross n u, v⟫ = ⟪cross n u, f₁⟫ → ⟪u, v⟫ < o) ∧ (⟪cross n u, v⟫ = ⟪cross n u, f₂⟫ → o < ⟪u, v⟫)) →
+    (∀ v ∈ V, ⟪n, v⟫ = 0 → ⟪cross n u, g₁⟫ ≤ ⟪cross n u, v⟫ ∧ ⟪cross n u, v⟫ ≤ ⟪cross n u, g₂⟫ ∧
+      (⟪cross n u, v⟫ = ⟪cross n u, g₁⟫ → ⟪u, v⟫ < o) ∧ (⟪cross n u, v⟫ = ⟪cross n u, g₂⟫ → o < ⟪u, v⟫)) →
+    ⟪b, n⟫ = 0 → ⟪b, u⟫ ≠ 0 → β ≤ ⟪b, f₁⟫ → β ≤ ⟪b, f₂⟫ → ⟪b, g₁⟫ ≤ β → ⟪b, g₂⟫ ≤ β →
+    (p ∈ V ∧ ⟪n, p⟫ = 1) → β < ⟪b, p⟫ → (q ∈ V ∧ ⟪n, q⟫ = 0) → ⟪b, q⟫ < β → IsLocallyRupert V
+
+/-- **Two parallel faces with their ends on one plane.** As in `EndsOnTwoSidesOfAPlaneIsLocallyRupert`, but the four end
+points `f₁`, `f₂`, `g₁`, `g₂` are all on the plane `⟪b, x⟫ = β`. If the solid has vertices on both sides of this plane, and neither face lies in it, then
+the solid is locally Rupert.
+
+Why: One of the faces has a vertex on one side of the plane, and the other face has a vertex on the other side. -/
+def EndsOnAPlaneIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n u b f₁ f₂ g₁ g₂ : ℝ³) (o β : ℝ), ⟪n, u⟫ = 0 → (∀ v ∈ V, ⟪n, v⟫ = 0 ∨ ⟪n, v⟫ = 1) →
+    (f₁ ∈ V ∧ ⟪n, f₁⟫ = 1) → (f₂ ∈ V ∧ ⟪n, f₂⟫ = 1) → (g₁ ∈ V ∧ ⟪n, g₁⟫ = 0) → (g₂ ∈ V ∧ ⟪n, g₂⟫ = 0) →
+    (∀ v ∈ V, ⟪n, v⟫ = 1 → ⟪cross n u, f₁⟫ ≤ ⟪cross n u, v⟫ ∧ ⟪cross n u, v⟫ ≤ ⟪cross n u, f₂⟫ ∧
+      (⟪cross n u, v⟫ = ⟪cross n u, f₁⟫ → ⟪u, v⟫ < o) ∧ (⟪cross n u, v⟫ = ⟪cross n u, f₂⟫ → o < ⟪u, v⟫)) →
+    (∀ v ∈ V, ⟪n, v⟫ = 0 → ⟪cross n u, g₁⟫ ≤ ⟪cross n u, v⟫ ∧ ⟪cross n u, v⟫ ≤ ⟪cross n u, g₂⟫ ∧
+      (⟪cross n u, v⟫ = ⟪cross n u, g₁⟫ → ⟪u, v⟫ < o) ∧ (⟪cross n u, v⟫ = ⟪cross n u, g₂⟫ → o < ⟪u, v⟫)) →
+    ⟪b, n⟫ = 0 → ⟪b, u⟫ ≠ 0 → ⟪b, f₁⟫ = β → ⟪b, f₂⟫ = β → ⟪b, g₁⟫ = β → ⟪b, g₂⟫ = β →
+    (∃ v ∈ V, ⟪b, v⟫ < β) → (∃ v ∈ V, β < ⟪b, v⟫) →
+    (∃ v ∈ V, ⟪n, v⟫ = 1 ∧ ⟪b, v⟫ ≠ β) → (∃ v ∈ V, ⟪n, v⟫ = 0 ∧ ⟪b, v⟫ ≠ β) → IsLocallyRupert V
+
+/-- **Two parallel faces with parallel tangents at a common depth.** All vertices of a solid are in the parallel planes `⟪n, x⟫ = a` (these are `F`) and
+`⟪n, x⟫ = b` (these are `G`). The direction `l` is parallel to these planes and points to the right, and `d = cross n l` is the direction of the
+view, so that both faces are seen from the side. Depths are measured along `d`. Suppose that
+
+- all vertices over the right ends of both faces are deeper than `c`, and all vertices over their left ends are less deep than `c`;
+- seen from above, along `n`, the two faces have parallel tangents that touch them at points `p` and `q` of the depth `c`, and the two faces are on opposite sides
+  of their tangents: `⟪m, x⟫` is least at `p` on `F`, and greatest at `q` on `G`;
+- if both tangents are one line, then neither face is contained in it.
+
+Then the solid is locally Rupert. The points `p` and `q` can be vertices or points on edges. Nothing is assumed on the distance of the two planes, or on the
+order of the ends of one face and those of the other one from left to right.
+
+Why: Turn the solid about an axis along `n` at the depth `c`. This moves all four ends inward. Add a much smaller turn, about a horizontal axis at the
+depth `c`, and look along a direction that is tilted a little from `d`, so that the outline contains the chain of `F` with the point `p` and the chain of `G` with the
+point `q`. Each of these chains crosses the depth `c` only once. If the speed of the second turn fits the slope of the tangents, then the two motions together
+move all other points of the chains inward, and the points on the tangents along the tangents. A still smaller turn separates the tangents. If they are one
+line, use `EndsOnTwoSidesOfAPlaneIsLocallyRupert` instead, for the two other chains. -/
+def ParallelTangentsAtACommonDepthIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (n l m p q : ℝ³) (a b c : ℝ), a ≠ b → (∀ x ∈ F, ⟪n, x⟫ = a) → (∀ x ∈ G, ⟪n, x⟫ = b) → ⟪n, l⟫ = 0 →
+    (∀ x ∈ F, (∀ y ∈ F, ⟪l, y⟫ ≤ ⟪l, x⟫) → c < ⟪cross n l, x⟫) → (∀ x ∈ F, (∀ y ∈ F, ⟪l, x⟫ ≤ ⟪l, y⟫) → ⟪cross n l, x⟫ < c) →
+    (∀ x ∈ G, (∀ y ∈ G, ⟪l, y⟫ ≤ ⟪l, x⟫) → c < ⟪cross n l, x⟫) → (∀ x ∈ G, (∀ y ∈ G, ⟪l, x⟫ ≤ ⟪l, y⟫) → ⟪cross n l, x⟫ < c) →
+    ⟪m, n⟫ = 0 → p ∈ convexHull ℝ (F : Set ℝ³) → q ∈ convexHull ℝ (G : Set ℝ³) → ⟪cross n l, p⟫ = c → ⟪cross n l, q⟫ = c →
+    (∀ x ∈ F, ⟪m, p⟫ ≤ ⟪m, x⟫) → (∀ x ∈ G, ⟪m, x⟫ ≤ ⟪m, q⟫) →
+    (⟪m, p⟫ = ⟪m, q⟫ → (∃ x ∈ F, ⟪m, p⟫ < ⟪m, x⟫) ∧ ∃ x ∈ G, ⟪m, x⟫ < ⟪m, q⟫) → IsLocallyRupert (F ∪ G)
+
+/-- **Two parallel faces seen from the side: chords that can touch the plane between them.** All vertices of a solid are in the parallel planes
+`⟪n, x⟫ = a` (these are `F`) and `⟪n, x⟫ = b` (these are `G`). We look along the direction `d = cross n l`, which is parallel to these planes, so
+that both faces are seen from the side. The direction `l` points to the right on the screen. Take a point of `F` over the right end `p` and one over the left end `q`,
+and points `r` and `s` of `G` in the same way. They can be vertices or points on an edge. Suppose that
+
+- both right points are deeper than both left points (`t` is a depth in between), and
+- a plane `⟪m, x⟫ = c` perpendicular to the two faces has `p`, `q` on one side and `r`, `s` on the other side. Some or all of the four points can be on
+  the plane. But not all vertices of the solid are on it.
+
+Then the solid is locally Rupert. This contains `ChordsOnTwoSidesOfAPlaneIsLocallyRupert`, where none of the four points is on the plane. It also applies if all four points
+are on one line, seen from above.
+
+Why: Turn the view a little, so that the deepest vertices over the right ends and the shallowest vertices over the left ends are the only ones over the ends. Then tilt it
+by a much smaller angle, so that the outline contains the near chain of `F` and the far chain of `G`, if `F` is on the near side of the plane.
+The motion is a quick turn about an axis perpendicular to the faces, and a slow motion that moves each point up or down by its distance from the plane, times a large factor.
+All conditions at the four ends hold because the axis is between the right and the left points of the plane. The chain that lies on the plane, if there is one,
+is moved inward by a small vertical translation. -/
+def TouchingChordsIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (n l m p q r s : ℝ³) (a b c t : ℝ), a ≠ b →
+    (∀ x ∈ F, ⟪n, x⟫ = a) → (∀ x ∈ G, ⟪n, x⟫ = b) → ⟪n, l⟫ = 0 → ⟪l, q⟫ < ⟪l, p⟫ → ⟪l, s⟫ < ⟪l, r⟫ →
+    p ∈ convexHull ℝ (F : Set ℝ³) → q ∈ convexHull ℝ (F : Set ℝ³) →
+    r ∈ convexHull ℝ (G : Set ℝ³) → s ∈ convexHull ℝ (G : Set ℝ³) →
+    (∀ x ∈ F, ⟪l, q⟫ ≤ ⟪l, x⟫ ∧ ⟪l, x⟫ ≤ ⟪l, p⟫) → (∀ x ∈ G, ⟪l, s⟫ ≤ ⟪l, x⟫ ∧ ⟪l, x⟫ ≤ ⟪l, r⟫) →
+    t < ⟪cross n l, p⟫ → t < ⟪cross n l, r⟫ → ⟪cross n l, q⟫ < t → ⟪cross n l, s⟫ < t →
+    ⟪m, n⟫ = 0 → c ≤ ⟪m, p⟫ → c ≤ ⟪m, q⟫ → ⟪m, r⟫ ≤ c → ⟪m, s⟫ ≤ c → (∃ x ∈ F ∪ G, ⟪m, x⟫ ≠ c) → IsLocallyRupert (F ∪ G)
+
+/-- The *level position* of two parallel faces `F` and `G`, seen from the side along `d = cross n l`. Depths are measured along `d`.
+
+- All points over the two ends of `F` have the same depth `c`. So these ends are two vertices, and the line through them is perpendicular to the view.
+- Some chord between the two ends of `G` is deeper at the right end, and another one is deeper at the left end.
+- At the right end, `G` has points at the depth `c`. Either `c` is strictly between the depths of two points of this end (an edge that crosses the line), or this end of `G` is not farther
+  to the right than the one of `F`.
+- The same for the left end. -/
+def IsLevelPosition (F G : Finset ℝ³) (n l : ℝ³) : Prop :=
+  ∃ c : ℝ, (∀ x ∈ endToward F l, ⟪cross n l, x⟫ = c) ∧ (∀ x ∈ endToward F (-l), ⟪cross n l, x⟫ = c) ∧
+    (∃ r ∈ endToward G l, ∃ s ∈ endToward G (-l), ⟪cross n l, s⟫ < ⟪cross n l, r⟫) ∧
+    (∃ r ∈ endToward G l, ∃ s ∈ endToward G (-l), ⟪cross n l, r⟫ < ⟪cross n l, s⟫) ∧
+    (∃ r ∈ endToward G l, ⟪cross n l, r⟫ = c ∧
+      ((∃ r₁ ∈ endToward G l, ∃ r₂ ∈ endToward G l, ⟪cross n l, r₁⟫ < c ∧ c < ⟪cross n l, r₂⟫) ∨ ∀ p ∈ endToward F l, ⟪l, r⟫ ≤ ⟪l, p⟫)) ∧
+    (∃ s ∈ endToward G (-l), ⟪cross n l, s⟫ = c ∧
+      ((∃ s₁ ∈ endToward G (-l), ∃ s₂ ∈ endToward G (-l), ⟪cross n l, s₁⟫ < c ∧ c < ⟪cross n l, s₂⟫) ∨ ∀ q ∈ endToward F (-l), ⟪l, q⟫ ≤ ⟪l, s⟫))
+
+/-- **Two parallel faces at a largest ratio of the widths.** The vertices of a solid are in two parallel planes, `F` in one of them and `G` in the
+other, and not all vertices are on one plane perpendicular to these. Suppose that at `m = l` the ratio of the widths of
+`F` and `G` in the direction `m` is at least as large as for all directions close to `l`. (Exchange `F` and `G` for a smallest ratio.)
+Then the solid is locally Rupert, or the two faces are in the level position `IsLevelPosition F G n l`. Nothing is assumed on the distance of the planes.
+
+This contains `TwoParallelFacesWithLargestRatioIsLocallyRupert`: In the level position, the line through the two ends of `F` also meets both ends of `G`.
+
+Why: The ratio does not increase when we turn `l` a little. So each chord between the ends of `F` has a parallel chord between the ends of `G`. If the chords are not
+perpendicular to the view, then a line separates them, or they are on one line, and `TouchingChordsIsLocallyRupert` applies, maybe after moving the end points along
+their edges; or one face is deeper than the other at both ends, and `TwoSidesOfAQuadrilateralShadowIsLocallyRupert` applies.
+If all chords of `F` are perpendicular to the view, look at the depths of the ends of `G`, after a small turn of the view to either side. Again one face is deeper at both ends, or all four
+ends are vertices on one line, or we are in the level position. -/
+def TwoParallelFacesAtALargestRatioIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (n l : ℝ³) (a b : ℝ), ConvexIndependent ℝ ((↑) : ↥(F ∪ G) → ℝ³) → a ≠ b →
+    (∀ x ∈ F, ⟪n, x⟫ = a) → (∀ x ∈ G, ⟪n, x⟫ = b) → ⟪n, l⟫ = 0 → 0 < widthAlong F l → 0 < widthAlong G l →
+    (∀ (m : ℝ³) (c : ℝ), ⟪m, n⟫ = 0 → (∀ x ∈ F ∪ G, ⟪m, x⟫ = c) → m = 0) →
+    IsLocalMaxOn (fun m => widthAlong F m / widthAlong G m) {m | ⟪n, m⟫ = 0} l →
+    ¬ IsLevelPosition F G n l → IsLocallyRupert (F ∪ G)
+
 /-- **A face that hides the rest.** Suppose that along some direction `d` all vertices that are not on the face `⟪n, x⟫ = c` project to the inside
 of this face. Then the solid is locally Rupert.
 

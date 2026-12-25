@@ -124,6 +124,10 @@ public import MinimalityExtra.ChippedNopertsStatements
 public import MinimalityExtra.ChippedNopertsOfFits
 public import MinimalityExtra.FamilyNeighborhood
 public import MinimalityExtra.ParallelFaces
+public import MinimalityExtra.SidePlane
+public import MinimalityExtra.CommonDepth
+public import MinimalityExtra.TouchingChords
+public import MinimalityExtra.LargestRatio
 public import MinimalityExtra.TriakisTetrahedronHalf
 public import MinimalityExtra.SevenVertexSymmetries
 public import MinimalityExtra.TriakisNear
@@ -1502,3 +1506,14 @@ info: 'MinimalityExtra.symmetricNopertsAreUniqueWithin_of_tables' depends on axi
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.symmetricNopertsAreUniqueWithin_of_tables
+
+/-- info: 'MinimalityExtra.endsOnTwoSidesOfAPlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.endsOnTwoSidesOfAPlaneIsLocallyRupert
+/-- info: 'MinimalityExtra.endsOnAPlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.endsOnAPlaneIsLocallyRupert
+/-- info: 'MinimalityExtra.parallelTangentsAtACommonDepthIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.parallelTangentsAtACommonDepthIsLocallyRupert
+/-- info: 'MinimalityExtra.touchingChordsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.touchingChordsIsLocallyRupert
+/-- info: 'MinimalityExtra.twoParallelFacesAtALargestRatioIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelFacesAtALargestRatioIsLocallyRupert
