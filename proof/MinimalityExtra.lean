@@ -2643,6 +2643,25 @@ def SeptopertRegionIsEnclosed : Prop :=
   ∀ S : Set (ℝ × ℝ × ℝ), IsPreconnected S → (S ∩ septopertRegion).Nonempty →
     (∀ c ∈ S, ¬ IsLocallyRupert (Finset.univ.image (symmetricSeptopert c))) → S ⊆ septopertRegion
 
+/-- **The region of Septopert Classic is a small bounded set.** It is compact (closed and bounded), and it lies in the box
+`0.774 ≤ x ≤ 0.809`, `0.25 ≤ z ≤ 0.305`, `0.5 ≤ m ≤ 0.54`. The sides of the box are `0.035`, `0.055` and `0.04`. The last condition says that the
+angles at the apex are at least 90 degrees and at most about 92 degrees: The cosine `septopertCos m` is between `0` and `-0.035`. The region is not
+empty, since it contains Septopert Classic (`SeptopertClassicIsInRegion`).
+
+The second part says what this means for all solids with the symmetry and the faces of the Septopert: Each of them that is not locally Rupert is
+similar to a solid with its three numbers in this box. In particular, this holds for all Noperts among them.
+
+Why: The walls `half` and `edge` and the condition `1 / 2 ≤ m` bound the region on three sides. For the last side, the wall `face` with the one value
+`r = 17 / 25` is enough: Its first expression is always positive. Its second expression grows with `z`. So we can insert the largest `z` that
+`half` or `edge` allows, and see that it is negative outside the box. The box is not the smallest one. (By computation, the smallest one is only
+slightly smaller: `0.7747 < x < 0.8074`, `0.2530 < z < 0.3043`, `0.5 ≤ m < 0.5396`.) -/
+def SeptopertRegionIsSmall : Prop :=
+  IsCompact septopertRegion ∧
+  (∀ c ∈ septopertRegion, (0.774 ≤ c.1 ∧ c.1 ≤ 0.809) ∧ (0.25 ≤ c.2.1 ∧ c.2.1 ≤ 0.305) ∧ (0.5 ≤ c.2.2 ∧ c.2.2 ≤ 0.54)) ∧
+  ∀ (a : ℝ³) (p q : Fin 3 → ℝ³), IsSymmetricSeptopertType a p q → ¬ IsLocallyRupert {a, p 0, p 1, p 2, q 0, q 1, q 2} →
+    ∃ x z m : ℝ, (0.774 ≤ x ∧ x ≤ 0.809) ∧ (0.25 ≤ z ∧ z ≤ 0.305) ∧ (0.5 ≤ m ∧ m ≤ 0.54) ∧ ∃ (s : ℝ) (g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³), 0 < s ∧
+      ∀ i, (![p 0, p 1, p 2, q 0, q 1, q 2, a] : Fin 7 → ℝ³) i = g (s • symmetricSeptopert (x, z, m) i)
+
 end SeptopertRegion
 
 section ClosedFitBelow
@@ -2680,6 +2699,52 @@ def SeptopertRegionContainsRupertSolids : Prop :=
   (161 / 200, 51 / 200, 10001 / 20000) ∈ septopertRegion
 
 end ClosedFitBelow
+
+section BelowFifthPlane
+
+/-- **All solids of the region below a plane are Rupert.** So a symmetric Nopert with the faces of the Septopert satisfies one more linear inequality,
+`4.2146 ≤ 3 x + 7 z + 8 g`, where `g` is the cosine of the angles at the apex. The plane cuts off one corner of `septopertRegion`. The second part says that the
+corner is not empty. It is not claimed that the solids above the plane are Noperts.
+
+Why: Below the plane, `(x, g)` lies in one of two small triangles. For each `(x, g)` there is a closed fit with a slightly larger `z`, and
+`SolidsBelowAClosedFitAreRupert` applies. The direction of this fit is a rational function of `x` and `g`. -/
+def SolidsBelowAPlaneAreRupert : Prop :=
+  (∀ x z m : ℝ, (x, z, m) ∈ septopertRegion → 3 * x + 7 * z + 8 * septopertCos m < 21073 / 5000 →
+    IsRupert (Finset.univ.image (symmetricSeptopert (x, z, m)))) ∧
+  ∃ x z m : ℝ, (x, z, m) ∈ septopertRegion ∧ 3 * x + 7 * z + 8 * septopertCos m < 21073 / 5000
+
+end BelowFifthPlane
+
+section SeptopertIsland
+
+/-- **The island of Septopert Classic**, bounded by five walls: the conditions of `septopertRegion`, and one linear inequality. As before, a triple
+`(x, z, m)` stands for the solid `symmetricSeptopert (x, z, m)`, and `septopertCos m` is the cosine of the angles at its apex. -/
+def septopertIsland : Set (ℝ × ℝ × ℝ) :=
+  septopertRegion ∩ {c | 4.2146 ≤ 3 * c.1 + 7 * c.2.1 + 8 * septopertCos c.2.2}
+
+/-- **Outside the island, every symmetric solid with the faces of the Septopert is Rupert.**
+
+1. Septopert Classic is on the island.
+2. All solids outside, near and far, are Rupert.
+3. So each Nopert with the symmetry and the faces of the Septopert is similar to a solid of the island.
+4. Each continuous path from the island to a point outside passes through a Rupert solid before its end.
+
+By `SeptopertRegionIsSmall`, the island is small. It is not claimed that all solids of the island are Noperts. By computation, there are Rupert solids
+between the plane and the true end of the Noperts, which is a slightly curved surface very close to the plane.
+
+Why: For the first four walls, a small motion is enough (`OutsideSeptopertRegionIsLocallyRupert`). Beyond the plane, the passage is far from the
+trivial one (`SolidsBelowAPlaneAreRupert`). -/
+def OutsideSeptopertIslandIsRupert : Prop :=
+  septopertClassicNumbers ∈ septopertIsland ∧
+  (∀ x z m : ℝ, -1 < m → m < 2 → 0 < z → z < x → 1 < 2 * x + z → (x, z, m) ∉ septopertIsland →
+    IsRupert (Finset.univ.image (symmetricSeptopert (x, z, m)))) ∧
+  (∀ (a : ℝ³) (p q : Fin 3 → ℝ³), IsSymmetricSeptopertType a p q → ¬ IsRupert {a, p 0, p 1, p 2, q 0, q 1, q 2} →
+    ∃ c ∈ septopertIsland, ∃ (s : ℝ) (g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³), 0 < s ∧
+      ∀ i, (![p 0, p 1, p 2, q 0, q 1, q 2, a] : Fin 7 → ℝ³) i = g (s • symmetricSeptopert c i)) ∧
+  ∀ γ : unitInterval → ℝ × ℝ × ℝ, Continuous γ → γ 0 ∈ septopertIsland → γ 1 ∉ septopertIsland →
+    ∃ t < 1, IsRupert (Finset.univ.image (symmetricSeptopert (γ t)))
+
+end SeptopertIsland
 
 /-- **Near every symmetric Nopert with the faces of the Septopert, only solids with the same kind of symmetry can be Noperts.** There is one
 number `ε > 0` for all these Noperts: Take any of them, and move its seven vertices, all at once and in any directions, by less than `ε` times
@@ -4392,6 +4457,105 @@ def LevelLineOfRimIsLocallyRupert : Prop :=
     IsLocallyRupert V
 
 end LevelLine
+
+section TurningBlock
+
+/-- **Half a turn of the outline in a block of deep corners.** Let `y 0, y 1, …` be the corners of the shadow along `u`, counterclockwise and
+with period `k`, with all other vertices strictly inside. Suppose that the corners `y 1, …, y b` are deeper than all other corners of the outline, that
+their depths rise up to `y q` and then fall, and that no two of them have the same depth. Suppose also that there are two parallel
+lines that touch the shadow on opposite sides, each of them at a corner of the block. Then the solid is locally Rupert.
+
+The other corners may have any number of hills. The number `σ` is a sign: With `σ < 0` the block is less deep than the other corners.
+
+Why: The outline turns by at least 180 degrees between the edge before the block and the edge after it. Take the corners of the block in the order of their depths, the
+deepest first, until they turn the outline by at least 180 degrees. The level of the last corner taken meets the outline only
+there and in one edge, and no corner is farther from this edge. So this is a case of `LevelLineOfRimIsLocallyRupert`. -/
+def TurningBlockIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u m : ℝ³) (σ : ℝ) (k b q c d : ℕ) (y : ℕ → ℝ³), 3 ≤ k → b < k → (∀ n, y (n + k) = y n) →
+    (∀ i < k, y i ∈ V) → (∀ i < k, ∀ j < k, y i = y j → i = j) →
+    (∀ i < k, ∀ v ∈ V, v ≠ y i → v ≠ y (i + 1) → 0 < det3 (y (i + 1) - y i) (v - y i) u) →
+    (∀ i, 1 ≤ i → i ≤ b → ∀ j, b < j → j ≤ k → σ * ⟪u, y j⟫ < σ * ⟪u, y i⟫) →
+    1 ≤ q → q ≤ b → (∀ i, 1 ≤ i → i < q → σ * ⟪u, y i⟫ < σ * ⟪u, y (i + 1)⟫) →
+    (∀ i, q ≤ i → i < b → σ * ⟪u, y (i + 1)⟫ < σ * ⟪u, y i⟫) →
+    (∀ i j, 1 ≤ i → i < j → j ≤ b → ⟪u, y i⟫ ≠ ⟪u, y j⟫) →
+    m ≠ 0 → ⟪m, u⟫ = 0 → 1 ≤ c → c ≤ b → 1 ≤ d → d ≤ b → (∀ i < k, ⟪m, y d⟫ ≤ ⟪m, y i⟫ ∧ ⟪m, y i⟫ ≤ ⟪m, y c⟫) →
+    IsLocallyRupert V
+
+end TurningBlock
+
+section TwoDisjointCoveringFaces
+
+/-- **Two faces, one of them longer than the other one.** All vertices lie in two half-planes with a common boundary line. The
+first ones, in `F`, are the points `o + r • e + h • z` with `r > 0`, and the others, in `G`, are the points `o + r • f + h • z` with `r > 0`.
+Suppose that there are two numbers `a` and `c` such that
+- the values of `h - c * r` on `G` are strictly between the least and the greatest value of `h - a * r` on `F`,
+- in the direction `e + a • z`, each point of `F` is deeper than each point of `G`.
+
+Then the solid is locally Rupert. The vectors `e`, `f`, `z` need not be perpendicular, and need not have length 1. So
+the test can be made with rational numbers. For given `a` and `c` it is a list of linear inequalities.
+
+Why: Look along `e + a • z` and tilt the view a little toward `f + c • z`. The points of `F` are now the corners of the shadow on one side. Let `A` and `B` be the
+two ends of `F`, where `h - a * r` is greatest and least, and let `B` be less deep than `A`. Then the level of `B` meets the outline only
+in `B` and in the side from `A` to a point of `G`, and no point is farther from this side than `B`. This is a level line. -/
+def LevelSlopesForTwoFacesIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (o e f z : ℝ³) (r h : ℝ³ → ℝ) (a c : ℝ), det3 e f z ≠ 0 → G.Nonempty →
+    (∀ p ∈ F, p = o + r p • e + h p • z ∧ 0 < r p) → (∀ q ∈ G, q = o + r q • f + h q • z ∧ 0 < r q) →
+    (∀ q ∈ G, (∃ p ∈ F, h q - c * r q < h p - a * r p) ∧ ∃ p ∈ F, h p - a * r p < h q - c * r q) →
+    (∀ p ∈ F, ∀ q ∈ G, ⟪e + a • z, q⟫ < ⟪e + a • z, p⟫) → IsLocallyRupert (F ∪ G)
+
+/-- **Two faces, a view with one hill.** All vertices are in two half-planes, as in `LevelSlopesForTwoFacesIsLocallyRupert`. Suppose that for some number `a` and some
+vertex `i` in `F` all vertices `q` in `G` satisfy `⟪u, q - o⟫ < ⟪u, i - o⟫ - r i * ⟪u, u⟫`, with `u = e + a • z`. Then the solid is locally Rupert.
+
+If `e`, `f`, `z` have length 1 and `z` is perpendicular to `e` and `f`, then this is the inequality
+`a * (h i - h q) - a ^ 2 * r i > ⟪e, f⟫ * r q`.
+
+Why: Look along `u`, tilted a little toward `f`. Continue the depth on the plane of `G` to a linear function on the screen. In `F` it is less than the
+depth. So a peak of the outline in `G` is the maximum of this function. But its value at `i` is greater than in `G`. In the same way, a peak in `F` is
+the maximum of one linear function, and so there is only one peak. -/
+def OneHillForTwoFacesIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (o e f z i : ℝ³) (r h : ℝ³ → ℝ) (a : ℝ), ConvexIndependent ℝ ((↑) : ↥(F ∪ G) → ℝ³) → 3 ≤ (F ∪ G).card →
+    det3 e f z ≠ 0 →
+    (∀ p ∈ F, p = o + r p • e + h p • z ∧ 0 < r p) → (∀ q ∈ G, q = o + r q • f + h q • z ∧ 0 < r q) → i ∈ F →
+    (∀ q ∈ G, ⟪e + a • z, q - o⟫ < ⟪e + a • z, i - o⟫ - r i * ⟪e + a • z, e + a • z⟫) → IsLocallyRupert (F ∪ G)
+
+/-- **Two disjoint faces that contain all vertices.** The vertices of a solid lie on two disjoint faces `F` and `G`, and the planes of the faces meet in
+a line through `o` with the direction `z`. The unit vectors `e` and `f` are perpendicular to this line and point from it into the
+two faces. So each vertex has a distance `r > 0` from the line and a height `h` along the line.
+
+If the angle between `e` and `f` is at least 90 degrees, then the solid is locally Rupert (use `s = 0`). If it is acute, this is true if the distances
+from the line are not too different: Let `k = ⟪e, f⟫` and `s ≥ √k`. For each `p` in `F` and `q` in `G`, both distances have to be greater than `k`
+times the other one plus `s` times the difference of the heights.
+
+There are no exceptions for special positions, such as parallel edges, equal heights, or a mirror that exchanges the faces.
+
+Why: There is a slope `t` such that the greatest value of `h - t * r` on `F` is equal to the greatest value of `h + t * r` on `G`. If `t ^ 2 > k`, then
+there is a view with one hill (`OneHillForTwoFacesIsLocallyRupert`). Otherwise the second condition of `LevelSlopesForTwoFacesIsLocallyRupert` holds for both faces. One of them is at least as long as
+the other one at both ends, and ties do not matter if the slopes are changed a little such that the upper ends remain equal. -/
+def TwoDisjointFacesThatContainAllVerticesIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (o e f z : ℝ³) (r h : ℝ³ → ℝ) (s : ℝ), ConvexIndependent ℝ ((↑) : ↥(F ∪ G) → ℝ³) → 3 ≤ (F ∪ G).card →
+    F.Nonempty → G.Nonempty → ⟪e, e⟫ = 1 → ⟪f, f⟫ = 1 → ⟪z, z⟫ = 1 → ⟪e, z⟫ = 0 → ⟪f, z⟫ = 0 → e ≠ -f →
+    (∀ p ∈ F, p = o + r p • e + h p • z ∧ 0 < r p) → (∀ q ∈ G, q = o + r q • f + h q • z ∧ 0 < r q) →
+    0 ≤ s → ⟪e, f⟫ ≤ s ^ 2 →
+    (∀ p ∈ F, ∀ q ∈ G, ⟪e, f⟫ * r q + s * |h p - h q| < r p ∧ ⟪e, f⟫ * r p + s * |h p - h q| < r q) →
+    IsLocallyRupert (F ∪ G)
+
+/-- **The same with three numbers.** In the situation of `TwoDisjointFacesThatContainAllVerticesIsLocallyRupert`, all distances from the common line are between `ρ > 0` and `L`,
+and all heights differ by at most `W`. Let `k = ⟪e, f⟫`. If `k ≤ 0` or `k * L + √k * W < ρ`, then the solid is locally Rupert. -/
+def TwoDisjointFacesFarFromTheirLineIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (o e f z : ℝ³) (r h : ℝ³ → ℝ) (ρ L W : ℝ), ConvexIndependent ℝ ((↑) : ↥(F ∪ G) → ℝ³) → 3 ≤ (F ∪ G).card →
+    F.Nonempty → G.Nonempty → ⟪e, e⟫ = 1 → ⟪f, f⟫ = 1 → ⟪z, z⟫ = 1 → ⟪e, z⟫ = 0 → ⟪f, z⟫ = 0 → e ≠ -f →
+    (∀ p ∈ F, p = o + r p • e + h p • z) → (∀ q ∈ G, q = o + r q • f + h q • z) →
+    0 < ρ → (∀ v ∈ F ∪ G, ρ ≤ r v ∧ r v ≤ L ∧ ∀ w ∈ F ∪ G, h v - h w ≤ W) →
+    (⟪e, f⟫ ≤ 0 ∨ ⟪e, f⟫ * L + √⟪e, f⟫ * W < ρ) → IsLocallyRupert (F ∪ G)
+
+/-- **Two disjoint faces at a right angle.** Every vertex of a solid lies on exactly one of two faces, and these are perpendicular. Then the solid is locally
+Rupert. (For an obtuse angle, see `TwoFacesAtAnObtuseAngleIsLocallyRupert`, where common vertices are allowed.) -/
+def TwoDisjointFacesAtARightAngleIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (m n : ℝ³) (a b : ℝ), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → m ≠ 0 → n ≠ 0 → ⟪m, n⟫ = 0 →
+    (∃ v ∈ V, ⟪m, v⟫ = a) → (∃ v ∈ V, ⟪n, v⟫ = b) →
+    (∀ v ∈ V, ⟪m, v⟫ = a ∧ ⟪n, v⟫ < b ∨ ⟪m, v⟫ < a ∧ ⟪n, v⟫ = b) → IsLocallyRupert V
+
+end TwoDisjointCoveringFaces
 
 section SlidingSides
 

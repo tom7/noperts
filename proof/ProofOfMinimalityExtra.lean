@@ -153,6 +153,13 @@ public import MinimalityExtra.FacePairWall
 public import MinimalityExtra.SeptopertRegion
 public import MinimalityExtra.ClosedFitBelow
 public import MinimalityExtra.ClosedFitBelowRegion
+public import MinimalityExtra.SeptopertRegionBox
+public import MinimalityExtra.BelowFifthPlane
+public import MinimalityExtra.SeptopertIsland
+public import MinimalityExtra.TurningBlock
+public import MinimalityExtra.CoveringPair
+public import MinimalityExtra.SingularFlex
+public import MinimalityExtra.SingularStretch
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
@@ -1894,3 +1901,51 @@ theorem MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert :
 
 /-- info: 'ClosedFitBelow.isRupert_below' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ClosedFitBelow.isRupert_below
+
+-- Half a turn of the outline in a block of deep corners; two disjoint faces that contain all vertices.
+/-- info: 'MinimalityExtra.turningBlockIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.turningBlockIsLocallyRupert
+
+/-- info: 'MinimalityExtra.levelSlopesForTwoFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelSlopesForTwoFacesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.oneHillForTwoFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneHillForTwoFacesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoDisjointFacesThatContainAllVerticesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoDisjointFacesThatContainAllVerticesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoDisjointFacesFarFromTheirLineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoDisjointFacesFarFromTheirLineIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoDisjointFacesAtARightAngleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoDisjointFacesAtARightAngleIsLocallyRupert
+
+-- Isolated noperts: moves that are always possible.
+/-- info: 'MinimalityExtra.criticalLengthsKeepNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.criticalLengthsKeepNopert
+
+/-- info: 'MinimalityExtra.flexibleNopertIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.flexibleNopertIsNotIsolated
+
+/-- info: 'MinimalityExtra.separatedNopertIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.separatedNopertIsNotIsolated
+
+/-- info: 'MinimalityExtra.hiddenVertexCanMove' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hiddenVertexCanMove
+
+/-- info: 'MinimalityExtra.stretchedNopertIsNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.stretchedNopertIsNopert
+
+/-- info: 'MinimalityExtra.oneExceptionalRotationIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneExceptionalRotationIsNotIsolated
+
+-- The island of Septopert Classic: its size, and the fifth wall.
+/-- info: 'MinimalityExtra.septopertRegionIsSmall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.septopertRegionIsSmall
+
+/-- info: 'MinimalityExtra.solidsBelowAPlaneAreRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidsBelowAPlaneAreRupert
+
+/-- info: 'MinimalityExtra.outsideSeptopertIslandIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.outsideSeptopertIslandIsRupert
