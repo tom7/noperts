@@ -143,14 +143,6 @@ theorem posOffOn_sound [ExactScalarVal K] {vars : List (Fin 5)} {q : KPoly K 5} 
   · exact lt_of_lt_of_le (by exact_mod_cast h) (KPoly.lowerDeg_le_eval 5 (degs q) q box y hw hy)
   · exact KPoly.cornerPos_sound 5 _ _ q box y hw hy h1 h2 fun i hi => hv i (by simpa using hi)
 
-theorem eval_nonneg_of_posOffOn [ExactScalarVal K] {vars : List (Fin 5)} {q : KPoly K 5} {box : Box}
-    (h : posOffOn vars q box = true) (hw : ∀ i, 0 ≤ (box i).2) {y : Fin 5 → ℝ} (hy : KPoly.InBox box y) :
-    0 ≤ KPoly.eval 5 q y := by
-  have h0 : 0 ≤ KPoly.lowerDeg 5 (degs q) q box := by
-    simp only [posOffOn, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at h
-    exact h.elim le_of_lt And.left
-  exact le_trans (by exact_mod_cast h0) (KPoly.lowerDeg_le_eval 5 (degs q) q box y hw hy)
-
 /-- The largest powers of the variables in `vars` divided out. -/
 def divVars (vars : List (Fin 5)) (q : KPoly K 5) : KPoly K 5 := vars.foldl (fun q i => KPoly.divOut 5 i 64 q) q
 

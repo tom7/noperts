@@ -1,7 +1,6 @@
 module
 
 public import Pipeline.KCapTree
-public import Pipeline.KCapStrict
 
 @[expose] public section
 
@@ -36,10 +35,6 @@ A checked tree of a chart makes every point of the root box `Good`
 (`chart_good`): no pose over it is Rupert, whatever the view's scale and the
 offset. Leaves are `Leaf.checkBy` with the chart's division `red`; the `.cone`
 leaves of a tree are boxes lying in another chart (`coneOk`).
-
-*Fits with contact.* If `Frame.strict` is set, the check also asks that the witness polynomials are positive where the
-blow-up variables in `tipVars` are (`leafOk`), and `Good` also says that a fit with contact over the point is
-the identity.
 -/
 
 namespace Noperts.Pipeline
@@ -68,8 +63,6 @@ structure Frame (K : Type) where
   W1 : KCap.KVec K := E1
   W2 : KCap.KVec K := E2
   W3 : KCap.KVec K := X
-  /-- Whether the leaves are also checked strictly, to exclude fits with contact besides passages. -/
-  strict : Bool := false
 
 /-- The parameters: the U cap's radius μ₀, ranges R, S and identity cone Rc, Sc;
 the wedge's radius ν₀, ranges R₁, R₂, R₃ and ratio Z; the arc's regime change t*
@@ -396,15 +389,6 @@ def redVars : ChartId → List (Fin 5)
 def red (id : ChartId) (q : KPoly K 5) : KPoly K 5 :=
   (redVars id).foldl (fun q i => KPoly.divOut 5 i 64 q) q
 
-/-- Chart variables ≥ 0 on the root box, at whose zeros the rotation is the identity (`chartW_tip`): those of `redVars`,
-but not p₁ in the pieces W1 and W2, where p₁ = 0 is the lower end of the views. -/
-def tipVars : ChartId → List (Fin 5)
-  | .w .w1 (.cone _ _ _) => [0, 2]
-  | .w .w1 _ => [0]
-  | .w .w2 (.cone _ _ _) => [0, 2]
-  | .w .w2 _ => [0]
-  | id => redVars id
-
 /-- The box is inside the chart side's wedge: on the cone (1, −) of side true,
 |τ| ≤ ν₀, Rc t' ≤ R₁ ν₀, Rc t' |σ₁ − f(μ)| ≤ R₂ ν₀², t' |Sc σ₃ − Rc/2| ≤ R₃ ν₀²
 (t' = p₂, σ₁ = p₃, σ₃ = p₄, f the first flex, decreasing). -/
@@ -457,13 +441,9 @@ def coneOk (pr : Params) : ChartId → Box → Bool
 def chartCd (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (id : ChartId) : ChartData K :=
   chartDataOf (KCap.PVec.force (chartU fr pr id)) (KCap.PVec.force (chartW fr pr id)) V
 
-/-- The test of a leaf: `Leaf.checkBy` with the chart's division, or for a strict frame with the strict test `strictRed`. -/
-def leafOk (V : Array (KCap.KVec K)) (fr : Frame K) (id : ChartId) (cd : ChartData K) (l : Leaf) (box : Box) : Bool :=
-  l.checkBy V (if fr.strict then strictRed (tipVars id) box else red id) cd box
-
 def chartCheck (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (id : ChartId) (t : KTree) : Bool :=
   let cd := chartCd V fr pr id
-  t.check (leafOk V fr id cd) (coneOk pr id) (rootBox pr id)
+  t.check (fun l box => l.checkBy V (red id) cd box) (coneOk pr id) (rootBox pr id)
 
 /-- The U kinds and the wedge kinds. -/
 def uKinds : List UKind :=
@@ -521,11 +501,11 @@ noncomputable def uR (fr : Frame K) (a b : ℝ) : Fin 3 → ℝ :=
 noncomputable def wR (fr : Frame K) (x y z : ℝ) : Fin 3 → ℝ :=
   ((fr.k1 : ℝ) * x) • kval fr.W1 + (((fr.k2 : ℝ) * y) • kval fr.W2 + ((fr.k3 : ℝ) * z) • kval fr.W3)
 
-/-- No pose over these apex coordinates is Rupert, and if the frame is strict, a fit with contact is the identity. -/
+/-- No pose over these apex coordinates is Rupert. -/
 def Good (V : Array (KCap.KVec K)) (fr : Frame K) (a b x y z : ℝ) : Prop :=
   ∀ (p : MatrixPose) (ξ : ℝ), p.view = ξ • uR fr a b →
     p.relativeRotation = cayleyMatrix (wR fr x y z 0) (wR fr x y z 1) (wR fr x y z 2) →
-    ¬ RupertPose p (hull V) ∧ (fr.strict = true → FitsWithin 0 p (hull V) → wR fr x y z = 0)
+    ¬ RupertPose p (hull V)
 
 theorem eval_uOf (fr : Frame K) (a b : KPoly K 5) (y : Fin 5 → ℝ) :
     (uOf fr a b).eval y = uR fr (KPoly.eval 5 a y) (KPoly.eval 5 b y) := by
@@ -536,9 +516,10 @@ theorem eval_wOf (fr : Frame K) (a b c : KPoly K 5) (y : Fin 5 → ℝ) :
   simp only [wOf, KCap.PVec.eval_add, KCap.PVec.eval_smul, KCap.PVec.eval_const, wR, eval_pconst,
     KPoly.eval_mul]
 
-/-- The apex coordinates' values at a chart point. -/
-def PointGood (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (id : ChartId) (y : Fin 5 → ℝ) : Prop :=
-  Good V fr (KPoly.eval 5 (coords (K := K) pr id).a y) (KPoly.eval 5 (coords (K := K) pr id).b y)
+variable (K) in
+/-- The property `G` of the apex coordinates holds at the chart point `y`. -/
+def PointGood (G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (pr : Params) (id : ChartId) (y : Fin 5 → ℝ) : Prop :=
+  G (KPoly.eval 5 (coords (K := K) pr id).a y) (KPoly.eval 5 (coords (K := K) pr id).b y)
     (KPoly.eval 5 (coords (K := K) pr id).x y) (KPoly.eval 5 (coords (K := K) pr id).y y)
     (KPoly.eval 5 (coords (K := K) pr id).z y)
 
@@ -622,66 +603,25 @@ theorem rootBox_red {pr : Params} (id : ChartId) (y : Fin 5 → ℝ) (hy : KPoly
     cases k <;> simp [redVars] at hi <;> (rcases hi with rfl | rfl | rfl) <;>
       first | exact h0 | exact h2p _ _ _ rfl | exact h1p _ rfl
 
-theorem tipVars_subset (id : ChartId) : ∀ i ∈ tipVars id, i ∈ redVars id := by
-  intro i hi
-  cases id with
-  | w π k => cases π <;> cases k <;> simp [tipVars, redVars] at hi ⊢ <;> tauto
-  | _ => exact hi
-
-/-- Where a variable of `tipVars` is 0, the Cayley vector is 0. -/
-theorem chartW_tip (fr : Frame K) (pr : Params) (id : ChartId) (y : Fin 5 → ℝ) (h : ∃ i ∈ tipVars id, y i = 0) :
-    (chartW fr pr id).eval y = 0 := by
-  obtain ⟨i, hi, h0⟩ := h
-  rw [chartW, eval_wOf]
-  have h3 : KPoly.eval 5 (coords (K := K) pr id).x y = 0 ∧ KPoly.eval 5 (coords (K := K) pr id).y y = 0 ∧
-      KPoly.eval 5 (coords (K := K) pr id).z y = 0 := by
-    cases id with
-    | u side k =>
-      cases k <;> simp [tipVars, redVars] at hi <;> (rcases hi with rfl | rfl) <;>
-        simp [coords, uCoords, uS, KPoly.eval_mul, eval_pconst, eval_pvar, h0]
-    | pu side k =>
-      cases k <;> simp [tipVars, redVars] at hi <;> (rcases hi with rfl | rfl) <;>
-        simp [coords, uCoords, uS, KPoly.eval_mul, eval_pconst, eval_pvar, h0]
-    | w π k =>
-      cases π <;> cases k <;> simp [tipVars, redVars] at hi <;> (rcases hi with rfl | rfl | rfl) <;>
-        simp [coords, wCoords, wS1, wS2, wS3, wCone, pT, KPoly.eval_mul, KPoly.eval_add, eval_pconst, eval_pvar, h0]
-    | p k =>
-      cases k <;> simp [tipVars, redVars] at hi <;> (rcases hi with rfl | rfl | rfl) <;>
-        simp [coords, pCoords, pS, pCone, KPoly.eval_mul, eval_pconst, eval_pvar, h0]
-  rw [h3.1, h3.2.1, h3.2.2]
-  simp [wR]
-
 theorem chart_leaf_good (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (id : ChartId) (l : Leaf) (box : Box)
-    (h : leafOk V fr id (chartCd V fr pr id) l box = true) (hb : ∀ i, 0 ≤ (box i).2)
-    (y : Fin 5 → ℝ) (hy : KPoly.InBox box y) (hr : KPoly.InBox (rootBox pr id) y) : PointGood V fr pr id y := by
+    (h : l.checkBy V (red id) (chartCd V fr pr id) box = true) (hb : ∀ i, 0 ≤ (box i).2)
+    (y : Fin 5 → ℝ) (hy : KPoly.InBox box y) (hr : KPoly.InBox (rootBox pr id) y) : PointGood K (Good V fr) pr id y := by
   intro p ξ hview hR
-  simp only [leafOk, chartCd, KCap.PVec.force_eq] at h
-  have hview' : p.view = ξ • (chartU fr pr id).eval y := by rw [chartU, eval_uOf]; exact hview
-  have hw : (chartW fr pr id).eval y = wR fr (KPoly.eval 5 (coords (K := K) pr id).x y)
-      (KPoly.eval 5 (coords (K := K) pr id).y y) (KPoly.eval 5 (coords (K := K) pr id).z y) := by rw [chartW, eval_wOf]
-  have hR' : p.relativeRotation = cayleyMatrix ((chartW fr pr id).eval y 0) ((chartW fr pr id).eval y 1)
-      ((chartW fr pr id).eval y 2) := by rw [hw]; exact hR
-  have hnn : ∀ i ∈ tipVars id, 0 ≤ y i := fun i hi => rootBox_red id y hr i (tipVars_subset id i hi)
-  split_ifs at h with hst
-  · refine ⟨Leaf.checkBy_soundOf _ _ _ V l box h hb y hy (fun q hq => eval_red_nonneg _ y hnn q
-      (eval_nonneg_of_posOffOn (posOffOn_of_strictRed hq) hb hy)) _ rfl p ξ hview' hR', fun _ hfit => ?_⟩
-    by_contra hne
-    rw [← hw] at hne
-    refine Leaf.checkBy_strict_sound _ _ (tipVars id) V l box h hb y hy
-      (fun i hi => (hnn i hi).lt_of_ne fun h0 => hne ?_) _ rfl p ξ hview' hR' hfit
-    exact chartW_tip fr pr id y ⟨i, hi, h0.symm⟩
-  · exact ⟨Leaf.checkBy_soundOf _ _ (red id) V l box h hb y hy
-      (fun q hq => eval_red_nonneg _ y (rootBox_red id y hr) q hq) _ rfl p ξ hview' hR', fun hst' => absurd hst' hst⟩
+  simp only [chartCd, KCap.PVec.force_eq] at h
+  refine Leaf.checkBy_soundOf _ _ (red id) V l box h hb y hy
+    (fun q hq => eval_red_nonneg _ y (rootBox_red id y hr) q hq) _ rfl p ξ ?_ ?_
+  · rw [chartU, eval_uOf]; exact hview
+  · rw [chartW, eval_wOf]; exact hR
 
 /-- **A checked tree closes its chart**, leaving the boxes of its `.cone` leaves to `hcone`. -/
 theorem chart_good (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (hp : pr.Ok) (id : ChartId) (t : KTree)
     (ht : chartCheck V fr pr id t = true)
     (hcone : ∀ box, coneOk pr id box = true → ∀ y, KPoly.InBox box y → KPoly.InBox (rootBox pr id) y →
-      PointGood V fr pr id y) :
-    ∀ y, KPoly.InBox (rootBox pr id) y → PointGood V fr pr id y := by
+      PointGood K (Good V fr) pr id y) :
+    ∀ y, KPoly.InBox (rootBox pr id) y → PointGood K (Good V fr) pr id y := by
   intro y hy
-  refine KTree.check_sound (leafOk V fr id (chartCd V fr pr id)) (coneOk pr id)
-    (fun y => KPoly.InBox (rootBox pr id) y → PointGood V fr pr id y) ?_ ?_ t (rootBox pr id)
+  refine KTree.check_sound (fun l box => l.checkBy V (red id) (chartCd V fr pr id) box) (coneOk pr id)
+    (fun y => KPoly.InBox (rootBox pr id) y → PointGood K (Good V fr) pr id y) ?_ ?_ t (rootBox pr id)
     (rootBox_width hp id) ht y hy hy
   · intro l box hb hl y hyb hyr
     exact chart_leaf_good V fr pr id l box hl hb y hyb hyr

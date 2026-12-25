@@ -59,12 +59,12 @@ noncomputable def F1 (t : ℝ) : ℝ := 3 / 4 + -11 / 4 * t
 section real
 
 variable {K : Type} [ExactScalarOps K] [ExactScalarVal K]
-variable {V : Array (KCap.KVec K)} {fr : ArcCap.Frame K}
+variable {V : Array (KCap.KVec K)} {fr : ArcCap.Frame K} {G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop}
 
 theorem good_of_goodW_m7 {π : Piece} {μ p al s1 s2 s3 t b x y z : ℝ}
     (ht : tR m7Params π μ p al = t) (hb : bR m7Params π μ t al = b) (e1 : 2 * x = μ * t * s1)
     (e2 : 2 * y - fR m7Params π t * (2 * x) = μ ^ 2 * t * s2) (e3 : z - t * x = μ ^ 2 * t ^ 2 * s3)
-    (h : GoodW V fr m7Params π μ p al s1 s2 s3) : Good V fr t b x y z := by
+    (h : GoodW G m7Params π μ p al s1 s2 s3) : G t b x y z := by
   simp only [GoodW, ht, hb] at h
   have a1 : 1 / 2 * (μ * t * s1) = x := by rw [← e1]; ring
   have a2 : 1 / 2 * (μ * t * s1 * fR m7Params π t + μ * μ * (t * s2)) = y := by
@@ -79,22 +79,22 @@ theorem good_of_goodW_m7 {π : Piece} {μ p al s1 s2 s3 t b x y z : ℝ}
   exact h
 
 /-- The chart cube of a piece, from a checked certificate. -/
-theorem cube_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (π : Piece) {μ p al s1 s2 s3 : ℝ}
+theorem cube_good_m7 (hc : Closed K G m7Params requiredCharts) (π : Piece) {μ p al s1 s2 s3 : ℝ}
     (h0 : 0 ≤ μ) (h1 : μ ≤ 1 / 8) (hp : Mem (p1Box m7Params π) p) (hal : |al| ≤ 1) (hs1 : |s1| ≤ 3)
     (hs2 : |s2| ≤ 32) (hs3 : |s3| ≤ 128) (hf : |al| = 1 ∨ |s1| = 3 ∨ |s2| = 32 ∨ |s3| = 128) :
-    GoodW V fr m7Params π μ p al s1 s2 s3 := by
+    GoodW G m7Params π μ p al s1 s2 s3 := by
   have cZ : (m7Params.Z : ℝ) = 16 := by norm_num [m7Params]
   have c0 : (m7Params.nu0 : ℝ) = 1 / 8 := by norm_num [m7Params]
   have c1 : (m7Params.R1 : ℝ) = 3 := by norm_num [m7Params]
   have c2 : (m7Params.R2 : ℝ) = 32 := by norm_num [m7Params]
   have c3 : (m7Params.R3 : ℝ) = 128 := by norm_num [m7Params]
-  exact goodW_of_cube V fr m7Params π (cert_goodW m7Params_ok hc π) (by norm_num [cZ]) (by norm_num [c2])
+  exact goodW_of_cube G m7Params π (cert_goodW hc π) (by norm_num [cZ]) (by norm_num [c2])
     (by norm_num [c3]) h0 (by rw [c0]; exact h1) hp hal (by rw [c1]; exact hs1) (by rw [c2]; exact hs2)
     (by rw [c3]; exact hs3) (by rw [c1, c2, c3]; exact hf)
 
-theorem w0_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {t b x y z ν : ℝ} (ht : 0 < t) (hν : 0 ≤ ν)
+theorem w0_good_m7 (hc : Closed K G m7Params requiredCharts) {t b x y z ν : ℝ} (ht : 0 < t) (hν : 0 ≤ ν)
     (hν1 : ν ≤ 1 / 8) (hF : Fits t (F0 t) t b x y z ν) (hle : t ≤ 1 / 5 * (1 - 2 * ν)) :
-    Good V fr t b x y z := by
+    G t b x y z := by
   obtain ⟨μ, al, s1, s2, s3, h0, h1, hal, hs1, hs2, hs3, hf, hb, e1, e2, e3⟩ := fit_cube ht ht hν hF
   have hd : 0 < 1 / 5 * (1 - 2 * μ) := by nlinarith
   have hp0 : 0 ≤ t / (1 / 5 * (1 - 2 * μ)) := div_nonneg ht.le hd.le
@@ -106,9 +106,9 @@ theorem w0_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {t b x y z
   · simp only [fR, m7Params]; push_cast; rw [← e2]; simp only [F0]
   · simpa [p1Box] using mem_zero hp0 (by simpa using hp1)
 
-theorem w1_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {t b x y z ν : ℝ} (ht : 0 < t) (hν : 0 ≤ ν)
+theorem w1_good_m7 (hc : Closed K G m7Params requiredCharts) {t b x y z ν : ℝ} (ht : 0 < t) (hν : 0 ≤ ν)
     (hν1 : ν ≤ 1 / 8) (hF : Fits t (F1 t) t b x y z ν) (hlo : 1 / 5 * (1 + 2 * ν) ≤ t) (hhi : t ≤ 4 / 11) :
-    Good V fr t b x y z := by
+    G t b x y z := by
   obtain ⟨μ, al, s1, s2, s3, h0, h1, hal, hs1, hs2, hs3, hf, hb, e1, e2, e3⟩ := fit_cube ht ht hν hF
   have hd : 0 < 4 / 11 - 1 / 5 * (1 + 2 * μ) := by nlinarith
   have hp0 : 0 ≤ (t - 1 / 5 * (1 + 2 * μ)) / (4 / 11 - 1 / 5 * (1 + 2 * μ)) :=
@@ -123,9 +123,9 @@ theorem w1_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {t b x y z
   · simp only [fR, m7Params]; push_cast; rw [← e2]; simp only [F1]
   · simpa [p1Box] using mem_zero hp0 (by simpa using hp1)
 
-theorem w2_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {t b x y z ν : ℝ} (ht : 0 < t) (hν : 0 ≤ ν)
+theorem w2_good_m7 (hc : Closed K G m7Params requiredCharts) {t b x y z ν : ℝ} (ht : 0 < t) (hν : 0 ≤ ν)
     (hν1 : ν ≤ 1 / 8) (hF : Fits t (F1 t) t b x y z ν) (hlo : 4 / 11 ≤ t) (hhi : t ≤ 13 / 32) :
-    Good V fr t b x y z := by
+    G t b x y z := by
   obtain ⟨μ, al, s1, s2, s3, h0, h1, hal, hs1, hs2, hs3, hf, hb, e1, e2, e3⟩ := fit_cube ht ht hν hF
   refine good_of_goodW_m7 (π := .w2) (p := (t - 4 / 11) * (352 / 15)) (al := al) (s1 := s1) (s2 := s2) (s3 := s3)
     ?_ ?_ e1 ?_ e3 (cube_good_m7 hc .w2 h0 (by linarith) ?_ hal hs1 hs2 hs3 hf)
@@ -135,12 +135,12 @@ theorem w2_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {t b x y z
   · simpa [p1Box] using mem_zero (w := 1) (by linarith) (by push_cast; linarith)
 
 /-- The mid chart's fit gives a point of Wm if |t − t*| / (2 t*) ≤ (5/3) μ. -/
-theorem wm_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {t b x y z μ al s1 s2 s3 : ℝ}
+theorem wm_good_m7 (hc : Closed K G m7Params requiredCharts) {t b x y z μ al s1 s2 s3 : ℝ}
     (h0 : 0 ≤ μ) (h1 : μ ≤ 1 / 8) (hal : |al| ≤ 1) (hs1 : |s1| ≤ 3) (hs2 : |s2| ≤ 32) (hs3 : |s3| ≤ 128)
     (hf : |al| = 1 ∨ |s1| = 3 ∨ |s2| = 32 ∨ |s3| = 128)
     (hb : b = 5 / 4 * (1 / 5) * (μ * al)) (e1 : 2 * x = μ * t * s1)
     (e2 : 2 * y - F0 t * (2 * x) = μ ^ 2 * t * s2) (e3 : z - t * x = μ ^ 2 * t ^ 2 * s3)
-    (hδ : |t - 1 / 5| ≤ 2 * (1 / 5) * (5 / 3 * μ)) : Good V fr t b x y z := by
+    (hδ : |t - 1 / 5| ≤ 2 * (1 / 5) * (5 / 3 * μ)) : G t b x y z := by
   have hbb : |b| ≤ 5 / 4 * (1 / 5) * μ := by
     rw [hb, abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 5 / 4 * (1 / 5)), abs_mul, abs_of_nonneg h0]
     have := mul_le_mul_of_nonneg_left hal h0
@@ -172,9 +172,9 @@ theorem wm_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {t b x y z
     exact mem_sym (by simpa using hr6)
 
 /-- **The regime change**: the pose near t* is in W0, Wm or W1, by the lemma on the norms. -/
-theorem arc_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {t b x y z : ℝ}
+theorem arc_good_m7 (hc : Closed K G m7Params requiredCharts) {t b x y z : ℝ}
     (hlo : 3 / 4 * (1 / 5) ≤ t) (hhi : t ≤ 5 / 4 * (1 / 5)) (hF : Fits t (F0 t) t b x y z (1 / 8)) :
-    Good V fr t b x y z := by
+    G t b x y z := by
   have ht : 0 < t := by linarith
   have hFm : Fits (5 / 4 * (1 / 5)) (F0 t) t b x y z (1 / 8) :=
     ⟨le_trans hF.hb (by nlinarith), hF.h1, hF.h2, hF.h3⟩
@@ -193,7 +193,7 @@ theorem arc_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {t b x y 
   have hm3 : |z - t * x| ≤ 128 * μ ^ 2 * t ^ 2 := by
     rw [e3, abs_mul, abs_mul, abs_of_nonneg (pow_nonneg h0 2), abs_of_pos (pow_pos ht 2)]
     nlinarith [mul_nonneg (pow_nonneg h0 2) (pow_pos ht 2).le]
-  have hwm : |t - 1 / 5| ≤ 2 * (1 / 5) * (5 / 3 * μ) → Good V fr t b x y z :=
+  have hwm : |t - 1 / 5| ≤ 2 * (1 / 5) * (5 / 3 * μ) → G t b x y z :=
     wm_good_m7 hc h0 h1 hal hs1 hs2 hs3 hf hb e1 e2 e3
   have step : ∀ δ : ℝ, 0 ≤ δ → 5 / 3 * μ < δ → |b| ≤ t * δ ∧ |2 * x| ≤ 3 * δ * t ∧
       32 * μ ^ 2 * t ≤ 32 * δ ^ 2 * t ∧ |z - t * x| ≤ 128 * δ ^ 2 * t ^ 2 := by
@@ -307,9 +307,9 @@ theorem fit1_m7 {t b x y z : ℝ} (hlo : 1 / 5 ≤ t) (hhi : t ≤ 13 / 32) (hb 
   · rw [abs_le]; constructor <;> nlinarith
 
 /-- **The wedge**: every view t ∈ [1/8, 13/32], |b| ≤ t/8, every rotation within 1/46. -/
-theorem wedge_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {t b x y z : ℝ}
+theorem wedge_good_m7 (hc : Closed K G m7Params requiredCharts) {t b x y z : ℝ}
     (hlo : 1 / 8 ≤ t) (hhi : t ≤ 13 / 32) (hb : |b| ≤ t / 8)
-    (hx : |x| ≤ 1 / 46) (hy : |y| ≤ 1 / 46) (hz : |z| ≤ 1 / 46) : Good V fr t b x y z := by
+    (hx : |x| ≤ 1 / 46) (hy : |y| ≤ 1 / 46) (hz : |z| ≤ 1 / 46) : G t b x y z := by
   have ht : 0 < t := by linarith
   rcases le_total t (3 / 4 * (1 / 5)) with h1 | h1
   · exact w0_good_m7 hc ht (by norm_num) le_rfl (fit0_m7 hlo hhi hb hx hy hz) (by linarith)
@@ -342,10 +342,10 @@ theorem prune_fit_m7 {μ τ q σ1 σ3 : ℝ} (hpos : 0 < μ) (hq0 : 0 ≤ q) (h�
     linarith
 
 /-- Points of the wedge boxes of the cone (1, −) of side true are wedge poses. -/
-theorem prune_point_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (box : Box)
+theorem prune_point_m7 (hc : Closed K G m7Params requiredCharts) (box : Box)
     (h : wedgeBoxOk m7Params box = true) (y : Fin 5 → ℝ) (hy : KPoly.InBox box y)
     (hr : KPoly.InBox (ArcCap.rootBox m7Params (.u 0 (.cone 1 false))) y) :
-    PointGood V fr m7Params (.u 0 (.cone 1 false)) y := by
+    PointGood K G m7Params (.u 0 (.cone 1 false)) y := by
   rw [pointGood_u]
   have e0 : KPoly.eval 5 (uS (K := K) m7Params (.cone 1 false) 0) y = 1 / 2 * (y 2 * y 3) := by
     simp [uS, KPoly.eval_mul, eval_pconst, eval_pvar, eval_faceCoord, rc, m7Params, freeVar]
@@ -367,7 +367,7 @@ theorem prune_point_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (box :
   rcases hμ0.lt_or_eq with hpos | hz
   swap
   · -- μ = 0: the view X at the identity, a point of W0.
-    have hG := cube_good_m7 (V := V) (fr := fr) hc .w0 (μ := 0) (p := 0) (al := 1) (s1 := 0) (s2 := 0) (s3 := 0)
+    have hG := cube_good_m7 (G := G) hc .w0 (μ := 0) (p := 0) (al := 1) (s1 := 0) (s2 := 0) (s3 := 0)
       le_rfl (by norm_num) (by simpa [p1Box] using mem_zero (w := 1) le_rfl (by norm_num)) (by norm_num)
       (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     simpa [GoodW, tR, bR, ← hz] using hG
@@ -433,10 +433,10 @@ theorem prune_point_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (box :
   exact w0_good_m7 hc hpos (by norm_num) le_rfl hF (by linarith)
 
 /-- **The U cap**: every view of the half square, every rotation of the weighted box. -/
-theorem u_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {a b x y z : ℝ}
+theorem u_good_m7 (hc : Closed K G m7Params requiredCharts) {a b x y z : ℝ}
     (ha : |a| ≤ 1 / 8) (hb : |b| ≤ 1 / 8) (hab : b ≤ a) (hx : |x| ≤ 1 / 8) (hy : |y| ≤ 1 / 8)
-    (hz : |z| ≤ 1 / 8) : Good V fr a b x y z := by
-  have cube := fun side (hs : side = 0 ∨ side = 3) => cert_goodU (V := V) (fr := fr) m7Params_ok hc
+    (hz : |z| ≤ 1 / 8) : G a b x y z := by
+  have cube := fun side (hs : side = 0 ∨ side = 3) => cert_goodU (G := G) hc
     (by norm_num [m7Params]) (by norm_num [m7Params]) (fun _ => prune_point_m7 hc) side
     (fun k hk => mem_required_u hs hk)
   have hm0 : 0 ≤ max |a| |b| := le_max_of_le_left (abs_nonneg _)
@@ -478,13 +478,13 @@ theorem u_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {a b x y z 
     rcases ha0.lt_or_eq with hpos | hz0
     · have hτ : |b / a| ≤ 1 := by
         rw [abs_div, abs_of_pos hpos, div_le_one hpos]; exact hba
-      have hG := goodU_of_cube V fr m7Params 0 (cube 0 (Or.inl rfl)) h0 hμ1 hτ he0 he1 hr hf
+      have hG := goodU_of_cube G m7Params 0 (cube 0 (Or.inl rfl)) h0 hμ1 hτ he0 he1 hr hf
       simp only [GoodU, hm, ex, ey, ez] at hG
       rwa [mul_div_cancel₀ _ hpos.ne'] at hG
     · have hb0 : b = 0 := by
         have : |b| ≤ 0 := by rw [hz0]; exact hba
         exact abs_nonpos_iff.mp this
-      have hG := goodU_of_cube V fr m7Params 0 (cube 0 (Or.inl rfl)) h0 hμ1 (τ := 0) (by norm_num) he0 he1 hr hf
+      have hG := goodU_of_cube G m7Params 0 (cube 0 (Or.inl rfl)) h0 hμ1 (τ := 0) (by norm_num) he0 he1 hr hf
       simp only [GoodU, hm, ex, ey, ez, mul_zero] at hG
       rwa [hb0]
   · have hlt := not_le.mp hba
@@ -499,16 +499,16 @@ theorem u_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {a b x y z 
       rw [← hme, abs_of_neg hb0]; exact max_eq_right hab'
     have hτ : |a / -b| ≤ 1 := by
       rw [abs_div, abs_of_pos hnb, div_le_one hnb]; exact hab'
-    have hG := goodU_of_cube V fr m7Params 3 (cube 3 (Or.inr rfl)) h0 hμ1 hτ he0 he1 hr hf
+    have hG := goodU_of_cube G m7Params 3 (cube 3 (Or.inr rfl)) h0 hμ1 hτ he0 he1 hr hf
     simp only [GoodU, hm, ex, ey, ez] at hG
     rw [mul_div_cancel₀ _ hnb.ne'] at hG
     simpa using hG
 
 /-- **The cover**: a view of the half square or the wedge, a rotation within 1/46 in each apex
 coordinate. -/
-theorem cover_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {a b x y z : ℝ}
+theorem cover_good_m7 (hc : Closed K G m7Params requiredCharts) {a b x y z : ℝ}
     (hv : (|a| ≤ 1 / 8 ∧ |b| ≤ 1 / 8 ∧ b ≤ a) ∨ (|b| ≤ a / 8 ∧ a ≤ 13 / 32))
-    (hx : |x| ≤ 1 / 46) (hy : |y| ≤ 1 / 46) (hz : |z| ≤ 1 / 46) : Good V fr a b x y z := by
+    (hx : |x| ≤ 1 / 46) (hy : |y| ≤ 1 / 46) (hz : |z| ≤ 1 / 46) : G a b x y z := by
   have hx' : |x| ≤ 1 / 8 := by linarith
   have hy' : |y| ≤ 1 / 8 := by linarith
   have hz' : |z| ≤ 1 / 8 := by linarith
@@ -519,79 +519,15 @@ theorem cover_good_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) {a b x 
     · exact u_good_m7 hc (by rw [abs_of_nonneg ha0]; linarith) (by linarith) (by linarith [le_abs_self b]) hx' hy' hz'
     · exact wedge_good_m7 hc hge h2 h1 hx hy hz
 
-
 /-- **The arc cap**: with a checked certificate, no pose whose view lies in the polygon P and whose
-relative rotation is the Cayley rotation of w, |w·E₁|, |w·E₂|, |w·X| ≤ 3/46 (each apex coordinate at
-most 1/46), is Rupert, whatever the offset. For a strict frame the only fit with contact is w = 0. -/
-theorem arc_pose_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (hf : FrameOk fr)
-    (p : MatrixPose) (hv : InPolygon fr p.view) (w : Fin 3 → ℝ)
-    (hR : p.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2))
-    (h1 : |rdot w (kval fr.E1)| ≤ 3 / 46) (h2 : |rdot w (kval fr.E2)| ≤ 3 / 46)
-    (h3 : |rdot w (kval fr.X)| ≤ 3 / 46) :
-    ¬ RupertPose p (hull V) ∧ (fr.strict = true → FitsWithin 0 p (hull V) → w = 0) := by
-  have hn : ∀ {a : ℝ}, a = 9 → a ≠ 0 := fun h => by rw [h]; norm_num
-  have dec : ∀ v : Fin 3 → ℝ, v = (rdot v (kval fr.E1) / 9) • kval fr.E1 + (rdot v (kval fr.E2) / 9) • kval fr.E2 +
-      (rdot v (kval fr.X) / 9) • kval fr.X := by
-    intro v
-    have := decomp3 _ _ _ v hf.h12 hf.h1x hf.h2x (hn hf.n1) (hn hf.n2) (hn hf.nx)
-    rwa [hf.n1, hf.n2, hf.nx] at this
-  obtain ⟨hx0, hreg⟩ := hv
-  set e1 := rdot p.view (kval fr.E1) with he1
-  set e2 := rdot p.view (kval fr.E2) with he2
-  set xx := rdot p.view (kval fr.X) with hxx
-  have hreg' : (|-e1 / xx| ≤ 1 / 8 ∧ |-e2 / xx| ≤ 1 / 8 ∧ -e2 / xx ≤ -e1 / xx) ∨
-      (|-e2 / xx| ≤ -e1 / xx / 8 ∧ -e1 / xx ≤ 13 / 32) := by
-    have absd : ∀ {q r : ℝ}, |q| ≤ r * xx → |-q / xx| ≤ r := by
-      intro q r h
-      rw [abs_div, abs_neg, abs_of_pos hx0, div_le_iff₀ hx0]; exact h
-    rcases hreg with ⟨a1, a2, a3⟩ | ⟨a1, a2⟩
-    · left
-      refine ⟨absd (by linarith), absd (by linarith), ?_⟩
-      rw [div_le_div_iff_of_pos_right hx0]; linarith
-    · right
-      constructor
-      · have e : -e1 / xx / 8 = (-e1 / 8) / xx := by ring
-        rw [e, abs_div, abs_neg, abs_of_pos hx0]
-        exact (div_le_div_iff_of_pos_right hx0).mpr (by linarith)
-      · rw [div_le_iff₀ hx0]; exact a2
-  have hG := cover_good_m7 (V := V) (fr := fr) hc (a := -e1 / xx) (b := -e2 / xx) (x := rdot w (kval fr.E1) / 3)
-    (y := rdot w (kval fr.E2) / 3) (z := rdot w (kval fr.X) / 3) hreg'
-    (by rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; linarith)
-    (by rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; linarith)
-    (by rw [abs_div, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; linarith)
-  have hw : wR fr (rdot w (kval fr.E1) / 3) (rdot w (kval fr.E2) / 3) (rdot w (kval fr.X) / 3) = w := by
-    conv_rhs => rw [dec w]
-    funext i
-    simp only [wR, Pi.add_apply, Pi.smul_apply, smul_eq_mul, hf.k1, hf.k2, hf.k3, hf.w1, hf.w2, hf.w3]
-    ring
-  obtain ⟨g1, g2⟩ := hG p (xx / 9) (by
-    conv_lhs => rw [dec p.view]
-    funext i
-    simp only [uR, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-    field_simp
-    ring) (by rw [hw]; exact hR)
-  exact ⟨g1, fun hs hfit => hw ▸ g2 hs hfit⟩
-
-/-- The arc cap for a Cayley vector of Euclidean length at most 1/46 (what `CayleyNear` gives for a
-rotation within 1/46 of the identity). -/
-theorem arc_pose_of_norm_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (hf : FrameOk fr)
-    (p : MatrixPose) (hv : InPolygon fr p.view) (w : Fin 3 → ℝ)
-    (hR : p.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2))
-    (hw : rdot w w ≤ (1 / 46) ^ 2) :
-    ¬ RupertPose p (hull V) ∧ (fr.strict = true → FitsWithin 0 p (hull V) → w = 0) := by
-  have hb : ∀ e : Fin 3 → ℝ, rdot e e = 9 → |rdot w e| ≤ 3 / 46 := by
-    intro e he
-    have h := rdot_sq_le w e
-    rw [he] at h
-    apply abs_le_of_sq_le_sq _ (by norm_num)
-    nlinarith
-  exact arc_pose_m7 hc hf p hv w hR (hb _ hf.n1) (hb _ hf.n2) (hb _ hf.nx)
-
+relative rotation is the Cayley rotation of a vector of Euclidean length at most 1/46 (what `CayleyNear`
+gives for a rotation within 1/46 of the identity) is Rupert, whatever the offset. -/
 theorem arc_not_rupert_of_norm_m7 {c : Cert} (hc : certCheck V fr m7Params c = true) (hf : FrameOk fr)
     (p : MatrixPose) (hv : InPolygon fr p.view) (w : Fin 3 → ℝ)
     (hR : p.relativeRotation = cayleyMatrix (w 0) (w 1) (w 2))
-    (hw : rdot w w ≤ (1 / 46) ^ 2) : ¬ RupertPose p (hull V) := (arc_pose_of_norm_m7 hc hf p hv w hR hw).1
-
+    (hw : rdot w w ≤ (1 / 46) ^ 2) : ¬ RupertPose p (hull V) := by
+  obtain ⟨a, b, x, y, z, ξ, hab, hx, hy, hz, hu, rfl⟩ := exists_apex_coords hf hv hw
+  exact cover_good_m7 (closed_of_cert m7Params_ok hc) hab hx hy hz p ξ hu hR
 
 end real
 

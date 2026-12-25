@@ -20,7 +20,7 @@ def main (args : List String) : IO Unit := do
   IO.println s!"arc cap: {c.length} charts of {requiredCharts.length} required"
   let t0 ← IO.monoMsNow
   if diag then
-    let tasks := c.map fun e => Task.spawn fun _ => (e.1, chartCheck arcVerts strictFrame neoParams e.1 e.2)
+    let tasks := c.map fun e => Task.spawn fun _ => (e.1, strictChartCheck arcVerts apexFrame neoParams e.1 e.2)
     for task in tasks do
       let (id, ok) := task.get
       IO.println s!"chart {repr id}: {ok}"

@@ -37,51 +37,46 @@ def items (req : List ChartId) (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Pa
       (t.frontier 20 (rootBox pr id)).map fun e => (id, cd, e.1, e.2)
     | none => []).toArray
 
-def itemOk (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (it : ChartId × ChartData K × KTree × Box) : Bool :=
-  it.2.2.1.check (leafOk V fr it.1 it.2.1) (coneOk pr it.1) it.2.2.2
+def itemOk (V : Array (KCap.KVec K)) (pr : Params) (it : ChartId × ChartData K × KTree × Box) : Bool :=
+  it.2.2.1.check (fun l b => l.checkBy V (red it.1) it.2.1 b) (coneOk pr it.1) it.2.2.2
 
 def certCheckParOn (req : List ChartId) (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (c : Cert) : Bool :=
   let its := items req V fr pr c
   req.all (fun id => (entry c id).isSome) &&
     ParallelBool.allParB (fun i => match its[i]? with
-      | some it => itemOk V fr pr it
+      | some it => itemOk V pr it
       | none => true) its.size 512
 
 def certCheckPar (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (c : Cert) : Bool :=
   certCheckParOn requiredCharts V fr pr c
 
-theorem certCheckOn_of_par (req : List ChartId) (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (c : Cert)
-    (h : certCheckParOn req V fr pr c = true) : certCheckOn req V fr pr c = true := by
-  simp only [certCheckParOn, Bool.and_eq_true, List.all_eq_true] at h
-  obtain ⟨hsome, hpar⟩ := h
-  have hall := ParallelBool.all_of_parB hpar
-  simp only [certCheckOn, List.all_eq_true]
-  intro id hid
-  obtain ⟨t, ht⟩ := Option.isSome_iff_exists.mp (hsome id hid)
-  have hent : ∃ e ∈ c, e.1 = id ∧ e.2 = t := by
-    unfold entry at ht
-    obtain ⟨e, he, rfl⟩ := Option.map_eq_some_iff.mp ht
-    exact ⟨e, List.mem_of_find?_eq_some he, by simpa using List.find?_some he, rfl⟩
-  obtain ⟨e, hemem, he1, he2⟩ := hent
-  rw [List.any_eq_true]
-  refine ⟨e, hemem, ?_⟩
-  simp only [Bool.and_eq_true, decide_eq_true_eq]
-  refine ⟨he1, ?_⟩
-  rw [he2]
-  unfold chartCheck
-  apply KTree.check_of_frontier _ _ 20
-  intro f hf
+theorem exists_mem_of_entry {c : Cert} {id : ChartId} {t : KTree} (h : entry c id = some t) : ∃ e ∈ c, e.1 = id ∧ e.2 = t := by
+  obtain ⟨e, he, rfl⟩ := Option.map_eq_some_iff.mp h
+  exact ⟨e, List.mem_of_find?_eq_some he, by simpa using List.find?_some he, rfl⟩
+
+/-- The frontier subtrees of a required chart are work items. -/
+theorem exists_item {req : List ChartId} (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) {c : Cert} {id : ChartId}
+    (hid : id ∈ req) {t : KTree} (ht : entry c id = some t) {f : KTree × Box} (hf : f ∈ t.frontier 20 (rootBox pr id)) :
+    ∃ i < (items req V fr pr c).size, (items req V fr pr c)[i]? = some (id, chartCd V fr pr id, f.1, f.2) := by
   have hmem : (id, chartCd V fr pr id, f.1, f.2) ∈ (items req V fr pr c).toList := by
     simp only [items, List.toList_toArray, List.mem_flatMap]
     exact ⟨id, hid, by rw [ht]; exact List.mem_map.mpr ⟨f, hf, rfl⟩⟩
   obtain ⟨i, hi, hfi⟩ := List.getElem_of_mem hmem
   have hi' : i < (items req V fr pr c).size := by simpa using hi
-  have := hall i hi'
-  have hget : (items req V fr pr c)[i]? = some (id, chartCd V fr pr id, f.1, f.2) := by
-    rw [Array.getElem?_eq_getElem hi', ← hfi]
-    simp
-  rw [hget] at this
-  exact this
+  exact ⟨i, hi', by rw [Array.getElem?_eq_getElem hi', ← hfi]; simp⟩
+
+theorem certCheckOn_of_par (req : List ChartId) (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (c : Cert)
+    (h : certCheckParOn req V fr pr c = true) : certCheckOn req V fr pr c = true := by
+  simp only [certCheckParOn, Bool.and_eq_true, List.all_eq_true] at h
+  refine List.all_eq_true.mpr fun id hid => ?_
+  obtain ⟨t, ht⟩ := Option.isSome_iff_exists.mp (h.1 id hid)
+  obtain ⟨e, he, rfl, rfl⟩ := exists_mem_of_entry ht
+  refine List.any_eq_true.mpr ⟨e, he, ?_⟩
+  simp only [Bool.and_eq_true, decide_eq_true_eq, true_and]
+  refine KTree.check_of_frontier _ _ 20 _ _ fun f hf => ?_
+  obtain ⟨i, hi, hfi⟩ := exists_item V fr pr hid ht hf
+  have := ParallelBool.all_of_parB h.2 i hi
+  rwa [hfi] at this
 
 theorem certCheck_of_par (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (c : Cert)
     (h : certCheckPar V fr pr c = true) : certCheck V fr pr c = true :=

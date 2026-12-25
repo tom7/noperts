@@ -35,16 +35,16 @@ theorem exists_tau {m b : ℝ} (hm : 0 ≤ m) (hb : |b| ≤ m) : ∃ τ : ℝ, |
 section real
 
 variable {K : Type} [ExactScalarOps K] [ExactScalarVal K]
-variable {V : Array (KCap.KVec K)} {fr : Frame K}
+variable {V : Array (KCap.KVec K)} {fr : Frame K} {G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop}
 
 /-- **The square, from closed charts**: if every chart of the four sides is closed, every pose of the
 square and the weighted box (|x|, |y| ≤ R μ₀ / 2, |z| ≤ S μ₀²) is good. -/
 theorem square_good_of_cube {pr : Params}
     (cube : ∀ side : ℕ, side < 4 → ∀ k ∈ uKinds, ∀ y, KPoly.InBox (rootBox pr (.u side k)) y →
-      PointGood V fr pr (.u side k) y)
+      PointGood K G pr (.u side k) y)
     (hR : 0 < (pr.R : ℝ)) (hS : 0 < (pr.S : ℝ)) {a b x y z : ℝ} (ha : |a| ≤ pr.mu0) (hb : |b| ≤ pr.mu0)
     (hx : |x| ≤ pr.R * pr.mu0 / 2) (hy : |y| ≤ pr.R * pr.mu0 / 2) (hz : |z| ≤ pr.S * (pr.mu0 : ℝ) ^ 2) :
-    Good V fr a b x y z := by
+    G a b x y z := by
   have hm0 : 0 ≤ max |a| |b| := le_max_of_le_left (abs_nonneg _)
   have hR0q : (0 : ℚ) < pr.R := by exact_mod_cast hR
   have hSq : (0 : ℚ) < pr.S := by exact_mod_cast hS
@@ -81,8 +81,8 @@ theorem square_good_of_cube {pr : Params}
   have ex : -1 / 2 * (μ * s 1) = x := by have := s1.1; linarith
   have ey : 1 / 2 * (μ * s 0) = y := by have := s0.1; linarith
   have ez : μ * μ * s 2 = z := by have := s2.1; rw [this]; ring
-  have G : ∀ side : ℕ, side < 4 → ∀ τ : ℝ, |τ| ≤ 1 → GoodU V fr side μ τ e (s 0) (s 1) (s 2) := fun side hside τ hτ =>
-    goodU_of_cube V fr pr side (cube side hside) h0 h1 hτ he0 he1 hr hf
+  have G : ∀ side : ℕ, side < 4 → ∀ τ : ℝ, |τ| ≤ 1 → GoodU G side μ τ e (s 0) (s 1) (s 2) := fun side hside τ hτ =>
+    goodU_of_cube G pr side (cube side hside) h0 h1 hτ he0 he1 hr hf
   rw [← ex, ← ey, ← ez]
   rcases le_total |b| |a| with hba | hab
   · -- m = |a|
@@ -119,14 +119,14 @@ theorem square_good_of_cube {pr : Params}
 
 /-- **The square**: with a checked certificate on the four sides, every pose of the square and the
 weighted box is good. -/
-theorem square_good {pr : Params} {c : Cert} (hp : pr.Ok) (hc : certCheckOn axisCharts V fr pr c = true)
+theorem square_good {pr : Params} (hc : Closed K G pr axisCharts)
     (hRc : 0 < (pr.Rc : ℝ)) (hSc : 0 < (pr.Sc : ℝ)) (hwd : pr.wedge = false) (hR : 2 ≤ (pr.R : ℝ))
     (hS : 0 < (pr.S : ℝ)) {a b x y z : ℝ} (ha : |a| ≤ pr.mu0) (hb : |b| ≤ pr.mu0) (hx : |x| ≤ pr.mu0)
-    (hy : |y| ≤ pr.mu0) (hz : |z| ≤ pr.S * (pr.mu0 : ℝ) ^ 2) : Good V fr a b x y z := by
+    (hy : |y| ≤ pr.mu0) (hz : |z| ≤ pr.S * (pr.mu0 : ℝ) ^ 2) : G a b x y z := by
   have hmu : (0 : ℝ) ≤ pr.mu0 := le_trans (abs_nonneg _) ha
-  refine square_good_of_cube ?_ (by linarith) hS ha hb (by nlinarith) (by nlinarith) hz
+  refine square_good_of_cube (K := K) ?_ (by linarith) hS ha hb (by nlinarith) (by nlinarith) hz
   intro side hs
-  refine cert_goodU hp hc hRc hSc (fun h => absurd h (by simp [hwd])) side ?_
+  refine cert_goodU hc hRc hSc (fun h => absurd h (by simp [hwd])) side ?_
   intro k hk
   exact mem_uCharts (by simp; omega) hk
 
@@ -199,7 +199,7 @@ theorem square_not_rupert {pr : Params} {c : Cert} {n1 n2 nx r : ℝ} (hp : pr.O
     apply abs_le_of_sq_le_sq _ (by positivity)
     have : rdot w w * nx ≤ r ^ 2 * nx := mul_le_mul_of_nonneg_right hw hf.px.le
     nlinarith
-  have hG := square_good (V := V) (fr := fr) hp hc hRc hSc hwd hR hS (a := -(e1 * nx) / (n1 * xx))
+  have hG := square_good (closed_of_cert hp hc) hRc hSc hwd hR hS (a := -(e1 * nx) / (n1 * xx))
     (b := -(e2 * nx) / (n2 * xx)) (x := rdot w (kval fr.E1)) (y := rdot w (kval fr.E2)) (z := rdot w (kval fr.X))
     (by
       rw [abs_div, abs_neg, abs_mul, abs_of_pos hf.px, abs_of_pos (mul_pos hf.p1 hx0), div_le_iff₀ (mul_pos hf.p1 hx0)]
@@ -208,7 +208,7 @@ theorem square_not_rupert {pr : Params} {c : Cert} {n1 n2 nx r : ℝ} (hp : pr.O
       rw [abs_div, abs_neg, abs_mul, abs_of_pos hf.px, abs_of_pos (mul_pos hf.p2 hx0), div_le_iff₀ (mul_pos hf.p2 hx0)]
       linarith)
     (rb _ _ hf.p1 hf.e1 hr1) (rb _ _ hf.p2 hf.e2 hr2) rbz
-  refine (hG p (xx / nx) ?_ ?_).1
+  refine hG p (xx / nx) ?_ ?_
   · conv_lhs => rw [dec p.view]
     funext i
     simp only [uR, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]

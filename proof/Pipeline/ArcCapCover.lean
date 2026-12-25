@@ -7,13 +7,13 @@ public import Pipeline.ArcCap
 /-!
 # The chart boxes of an arc cap cover its poses
 
-A checked certificate closes every chart (`ArcCap.chart_good`). Here the charts
-are put together.
+A checked certificate closes every chart (`ArcCap.chart_good`, `closed_of_cert`). Here the charts
+are put together, for any property `G` of the apex coordinates.
 
 * `goodW_of_cube`, `goodU_of_cube`: a pose of the wedge or the U cap given by a
   point of the boundary of the chart cube, at a radius ν ≤ ν₀, is a chart point.
 * `w_good`, `uCone_good`, `uFe_good`, `uFace_good`, `cert_goodW`, `cert_goodU`:
-  from `certCheck`, with the wedge piece of the identity cone (1, −) of side true
+  from `Closed`, with the wedge piece of the identity cone (1, −) of side true
   left to `hprune`.
 -/
 
@@ -92,27 +92,27 @@ theorem eval_pF (pr : Params) (π : Piece) (t : KPoly K 5) (y : Fin 5 → ℝ) :
   cases π <;> simp [pF, fR, KPoly.eval_mul, KPoly.eval_add, eval_pconst]
 
 /-- A wedge pose is good. -/
-def GoodW (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (π : Piece) (ν p al s1 s2 s3 : ℝ) : Prop :=
+def GoodW (G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (pr : Params) (π : Piece) (ν p al s1 s2 s3 : ℝ) : Prop :=
   let t := tR pr π ν p al
-  Good V fr t (bR pr π ν t al) (1 / 2 * (ν * t * s1)) (1 / 2 * (ν * t * s1 * fR pr π t + ν * ν * (t * s2)))
+  G t (bR pr π ν t al) (1 / 2 * (ν * t * s1)) (1 / 2 * (ν * t * s1 * fR pr π t + ν * ν * (t * s2)))
     (1 / 2 * (ν * t * s1 * t) + ν * ν * (t * t) * s3)
 
 /-- A pose of the U cap is good. -/
-def GoodU (V : Array (KCap.KVec K)) (fr : Frame K) (side : ℕ) (μ τ e s0 s1 s2 : ℝ) : Prop :=
-  Good V fr (if side = 0 then μ * e else if side = 1 then -1 * (μ * e) else μ * e * τ)
+def GoodU (G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (side : ℕ) (μ τ e s0 s1 s2 : ℝ) : Prop :=
+  G (if side = 0 then μ * e else if side = 1 then -1 * (μ * e) else μ * e * τ)
     (if side = 0 ∨ side = 1 then μ * e * τ else if side = 2 then μ * e else -1 * (μ * e))
     (-1 / 2 * (μ * s1)) (1 / 2 * (μ * s0)) (μ * μ * s2)
 
-theorem pointGood_w (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (π : Piece) (k : WKind) (y : Fin 5 → ℝ) :
-    PointGood V fr pr (.w π k) y ↔ GoodW V fr pr π (y 0) (y 1) (KPoly.eval 5 (wAl (K := K) k) y)
+theorem pointGood_w (G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (pr : Params) (π : Piece) (k : WKind) (y : Fin 5 → ℝ) :
+    PointGood K G pr (.w π k) y ↔ GoodW G pr π (y 0) (y 1) (KPoly.eval 5 (wAl (K := K) k) y)
       (KPoly.eval 5 (wS1 (K := K) pr k) y) (KPoly.eval 5 (wS2 (K := K) pr k) y)
       (KPoly.eval 5 (wS3 (K := K) pr k) y) := by
   simp only [PointGood, coords, wCoords, GoodW, KPoly.eval_mul, KPoly.eval_add, eval_pconst, eval_pvar,
     eval_pT, eval_pB, eval_pF]
   norm_num
 
-theorem pointGood_u (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (side : ℕ) (k : UKind) (y : Fin 5 → ℝ) :
-    PointGood V fr pr (.u side k) y ↔ GoodU V fr side (y 0) (y 1) (KPoly.eval 5 (uE (K := K) k) y)
+theorem pointGood_u (G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (pr : Params) (side : ℕ) (k : UKind) (y : Fin 5 → ℝ) :
+    PointGood K G pr (.u side k) y ↔ GoodU G side (y 0) (y 1) (KPoly.eval 5 (uE (K := K) k) y)
       (KPoly.eval 5 (uS (K := K) pr k 0) y) (KPoly.eval 5 (uS (K := K) pr k 1) y)
       (KPoly.eval 5 (uS (K := K) pr k 2) y) := by
   by_cases h0 : side = 0
@@ -187,8 +187,8 @@ theorem eval_s1Of_congr (pr : Params) (x : S1) (y y' : Fin 5 → ℝ) (h0 : y 0 
   cases x <;> simp [s1Of, KPoly.eval_mul, KPoly.eval_add, eval_pconst, eval_pvar, h0, h3]
 
 /-- At ν = 0 the wedge's pose depends on p only. -/
-theorem goodW_zero (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (π : Piece) (p al s1 s2 s3 : ℝ)
-    (h : GoodW V fr pr π 0 p 1 0 0 0) : GoodW V fr pr π 0 p al s1 s2 s3 := by
+theorem goodW_zero (G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (pr : Params) (π : Piece) (p al s1 s2 s3 : ℝ)
+    (h : GoodW G pr π 0 p 1 0 0 0) : GoodW G pr π 0 p al s1 s2 s3 := by
   have ht : tR pr π 0 p al = tR pr π 0 p 1 := by cases π <;> simp [tR]
   have hb : ∀ t, bR pr π 0 t al = bR pr π 0 t 1 := by intro t; cases π <;> simp [bR]
   simp only [GoodW, ht, hb] at h ⊢
@@ -196,17 +196,17 @@ theorem goodW_zero (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (π : 
 
 /-- **The wedge's cube**: with every chart of the piece closed, a pose given by a point of the
 boundary of the cube, at a radius ν ≤ ν₀, is good. -/
-theorem goodW_of_cube (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (π : Piece)
-    (hg : ∀ k ∈ wKinds, ∀ y, KPoly.InBox (rootBox pr (.w π k)) y → PointGood V fr pr (.w π k) y)
+theorem goodW_of_cube (G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (pr : Params) (π : Piece)
+    (hg : ∀ k ∈ wKinds, ∀ y, KPoly.InBox (rootBox pr (.w π k)) y → PointGood K G pr (.w π k) y)
     (hZ : 0 < (pr.Z : ℝ)) (hR2 : 0 < (pr.R2 : ℝ)) (hR3 : 0 < (pr.R3 : ℝ))
     {ν p al s1 s2 s3 : ℝ} (hν0 : 0 ≤ ν) (hν1 : ν ≤ pr.nu0) (hp : Mem (p1Box pr π) p)
     (hal : |al| ≤ 1) (h1 : |s1| ≤ pr.R1) (h2 : |s2| ≤ pr.R2) (h3 : |s3| ≤ pr.R3)
     (hf : |al| = 1 ∨ |s1| = pr.R1 ∨ |s2| = pr.R2 ∨ |s3| = pr.R3) :
-    GoodW V fr pr π ν p al s1 s2 s3 := by
+    GoodW G pr π ν p al s1 s2 s3 := by
   have hν : Mem (0, pr.nu0) ν := mem_zero hν0 hν1
   -- The cone point with (r, s₂, s₃) in the cube.
   have hcone : ∀ (A : Bool) (r s2 s3 : ℝ), |r| ≤ pr.Z → |s2| ≤ pr.R2 → |s3| ≤ pr.R3 →
-      GoodW V fr pr π ν p ((signQ A : ℚ) : ℝ) (ν * r) s2 s3 := by
+      GoodW G pr π ν p ((signQ A : ℚ) : ℝ) (ν * r) s2 s3 := by
     intro A r s2 s3 hr h2 h3
     obtain ⟨tt, htt0, hle, ⟨i0, hi0⟩, a, sgn, σ, hσa, hσ1, hv⟩ :=
       maxface (n := 3) (by norm_num) ![r / pr.Z, s2 / pr.R2, s3 / pr.R3]
@@ -217,7 +217,7 @@ theorem goodW_of_cube (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (π
     set y : Fin 5 → ℝ := ![ν, p, tt, (other3 a σ).1, (other3 a σ).2] with hy
     have hin : KPoly.InBox (rootBox pr (.w π (.cone A a sgn))) y :=
       inBox_vec hν hp (mem_zero htt0 (by simpa using htt1)) (mem_one hb.1) (mem_one hb.2)
-    have hG := (pointGood_w V fr pr π (.cone A a sgn) y).mp (hg _ (mem_wKinds_cone A a sgn) y hin)
+    have hG := (pointGood_w G pr π (.cone A a sgn) y).mp (hg _ (mem_wKinds_cone A a sgn) y hin)
     have hσ' : σ a = ((signQ sgn * 1 : ℚ) : ℝ) := by simpa using hσa
     have e : ∀ i : Fin 3, KPoly.eval 5 (wCone (K := K) pr a sgn i) y = (wrc pr i : ℝ) * (tt * σ i) := by
       intro i
@@ -261,13 +261,13 @@ theorem goodW_of_cube (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (π
     · set y : Fin 5 → ℝ := ![ν, p, s1 - pr.Z * ν, s2, s3] with hy
       have hin : KPoly.InBox (rootBox pr (.w π (.fe A true))) y :=
         inBox_vec hν hp (mem_zero (by linarith) (by nlinarith [(abs_le.mp h1).2, mul_pos hZ hpos])) hq2 hq3
-      have hG := (pointGood_w V fr pr π (.fe A true) y).mp (hg _ (mem_wKinds_fe A true) y hin)
+      have hG := (pointGood_w G pr π (.fe A true) y).mp (hg _ (mem_wKinds_fe A true) y hin)
       simpa [y, wAl, wS1, wS2, wS3, s1Of, KPoly.eval_mul, KPoly.eval_add, eval_pconst, eval_pvar, ← hA] using hG
     by_cases hm : s1 < -(pr.Z * ν)
     · set y : Fin 5 → ℝ := ![ν, p, -s1 - pr.Z * ν, s2, s3] with hy
       have hin : KPoly.InBox (rootBox pr (.w π (.fe A false))) y :=
         inBox_vec hν hp (mem_zero (by linarith) (by nlinarith [(abs_le.mp h1).1, mul_pos hZ hpos])) hq2 hq3
-      have hG := (pointGood_w V fr pr π (.fe A false) y).mp (hg _ (mem_wKinds_fe A false) y hin)
+      have hG := (pointGood_w G pr π (.fe A false) y).mp (hg _ (mem_wKinds_fe A false) y hin)
       simpa [y, wAl, wS1, wS2, wS3, s1Of, KPoly.eval_mul, KPoly.eval_add, eval_pconst, eval_pvar, ← hA] using hG
     · have hr : |s1 / ν| ≤ pr.Z := by
         rw [abs_div, abs_of_pos hpos, div_le_iff₀ hpos]
@@ -278,13 +278,13 @@ theorem goodW_of_cube (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (π
   · obtain ⟨sg, hs⟩ := exists_sign hf
     set y : Fin 5 → ℝ := ![ν, p, al, s2, s3] with hy
     have hin : KPoly.InBox (rootBox pr (.w π (.face0 sg))) y := inBox_vec hν hp hal' hq2 hq3
-    have hG := (pointGood_w V fr pr π (.face0 sg) y).mp (hg _ (mem_wKinds_face0 sg) y hin)
+    have hG := (pointGood_w G pr π (.face0 sg) y).mp (hg _ (mem_wKinds_face0 sg) y hin)
     simpa [y, wAl, wS1, wS2, wS3, eval_pconst, eval_pvar, ← hs] using hG
   · obtain ⟨sg, hs⟩ := exists_sign hf
     obtain ⟨x, q, hq, he⟩ := exists_s1 (K := K) pr hZ.le hpos h1
     set y : Fin 5 → ℝ := ![ν, p, al, q, s3] with hy
     have hin : KPoly.InBox (rootBox pr (.w π (.face1 x sg))) y := inBox_vec hν hp hal' hq hq3
-    have hG := (pointGood_w V fr pr π (.face1 x sg) y).mp (hg _ (mem_wKinds_face1 x sg) y hin)
+    have hG := (pointGood_w G pr π (.face1 x sg) y).mp (hg _ (mem_wKinds_face1 x sg) y hin)
     have e1 : KPoly.eval 5 (s1Of (K := K) pr x 3) y = s1 := by
       rw [← he]; exact eval_s1Of_congr pr x _ _ rfl rfl
     simp only [wAl, wS1, wS2, wS3, e1] at hG
@@ -293,25 +293,25 @@ theorem goodW_of_cube (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (π
     obtain ⟨x, q, hq, he⟩ := exists_s1 (K := K) pr hZ.le hpos h1
     set y : Fin 5 → ℝ := ![ν, p, al, q, s2] with hy
     have hin : KPoly.InBox (rootBox pr (.w π (.face2 x sg))) y := inBox_vec hν hp hal' hq hq2
-    have hG := (pointGood_w V fr pr π (.face2 x sg) y).mp (hg _ (mem_wKinds_face2 x sg) y hin)
+    have hG := (pointGood_w G pr π (.face2 x sg) y).mp (hg _ (mem_wKinds_face2 x sg) y hin)
     have e1 : KPoly.eval 5 (s1Of (K := K) pr x 3) y = s1 := by
       rw [← he]; exact eval_s1Of_congr pr x _ _ rfl rfl
     simp only [wAl, wS1, wS2, wS3, e1] at hG
     simpa [y, eval_pconst, eval_pvar, ← hs] using hG
 
 /-- **The U cube**: with every chart of the side closed, a pose of the cube is good. -/
-theorem goodU_of_cube (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (side : ℕ)
-    (hg : ∀ k ∈ uKinds, ∀ y, KPoly.InBox (rootBox pr (.u side k)) y → PointGood V fr pr (.u side k) y)
+theorem goodU_of_cube (G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (pr : Params) (side : ℕ)
+    (hg : ∀ k ∈ uKinds, ∀ y, KPoly.InBox (rootBox pr (.u side k)) y → PointGood K G pr (.u side k) y)
     {μ τ e : ℝ} {s : Fin 3 → ℝ} (hμ0 : 0 ≤ μ) (hμ1 : μ ≤ pr.mu0) (hτ : |τ| ≤ 1)
     (he0 : 0 ≤ e) (he1 : e ≤ 1) (hs : ∀ i : Fin 3, |s i| ≤ rng pr i)
     (hf : e = 1 ∨ ∃ k : Fin 3, |s k| = rng pr k) :
-    GoodU V fr side μ τ e (s 0) (s 1) (s 2) := by
+    GoodU G side μ τ e (s 0) (s 1) (s 2) := by
   have hμ : Mem (0, pr.mu0) μ := mem_zero hμ0 hμ1
   rcases hf with rfl | ⟨a, ha⟩
   · set y : Fin 5 → ℝ := ![μ, τ, s 0, s 1, s 2] with hy
     have hin : KPoly.InBox (rootBox pr (.u side .fe)) y :=
       inBox_vec hμ (mem_one hτ) (mem_sym (hs 0)) (mem_sym (hs 1)) (mem_sym (hs 2))
-    have hG := (pointGood_u V fr pr side .fe y).mp (hg _ mem_uKinds_fe y hin)
+    have hG := (pointGood_u G pr side .fe y).mp (hg _ mem_uKinds_fe y hin)
     simpa [y, uE, uS, eval_kOne, eval_pvar] using hG
   · obtain ⟨sg, hsg⟩ := exists_sign ha
     have hsg' : s a = ((signQ sg * rng pr a : ℚ) : ℝ) := by push_cast; exact hsg
@@ -324,7 +324,7 @@ theorem goodU_of_cube (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (si
       · exact ⟨m 0, m 1⟩
     have hin : KPoly.InBox (rootBox pr (.u side (.face a sg))) y :=
       inBox_vec hμ (mem_one hτ) (mem_zero he0 (by simpa using he1)) hfree.1 hfree.2
-    have hG := (pointGood_u V fr pr side (.face a sg) y).mp (hg _ (mem_uKinds_face a sg) y hin)
+    have hG := (pointGood_u G pr side (.face a sg) y).mp (hg _ (mem_uKinds_face a sg) y hin)
     have e' : ∀ i : Fin 3, KPoly.eval 5 (uS (K := K) pr (.face a sg) i) y = s i := fun i =>
       eval_faceCoord_of a sg _ s hsg' i _ _ _
     have e0 := e' 0; have e1 := e' 1; have e2 := e' 2
@@ -344,6 +344,19 @@ theorem cert_tree {V : Array (KCap.KVec K)} {fr : Frame K} {pr : Params} {c : Ce
   obtain ⟨rfl, h⟩ := he
   exact ⟨e.2, h⟩
 
+variable (K) in
+/-- The charts of `req` are closed for the property `G` of the apex coordinates: `G` holds on the root box of each, if it
+holds on the boxes that the chart may leave to another one. -/
+def Closed (G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (pr : Params) (req : List ChartId) : Prop :=
+  ∀ id ∈ req, (∀ box, coneOk pr id box = true → ∀ y, KPoly.InBox box y → KPoly.InBox (rootBox pr id) y →
+    PointGood K G pr id y) → ∀ y, KPoly.InBox (rootBox pr id) y → PointGood K G pr id y
+
+theorem closed_of_cert {V : Array (KCap.KVec K)} {fr : Frame K} {pr : Params} {c : Cert} {req : List ChartId}
+    (hp : pr.Ok) (hc : certCheckOn req V fr pr c = true) : Closed K (Good V fr) pr req := by
+  intro id hid
+  obtain ⟨t, ht⟩ := cert_tree hc hid
+  exact chart_good V fr pr hp id t ht
+
 theorem mem_required_w (π : Piece) {k : WKind} (hk : k ∈ wKinds) : ChartId.w π k ∈ requiredCharts := by
   simp only [requiredCharts, List.mem_append]
   right
@@ -362,21 +375,20 @@ theorem mem_required_u {side : ℕ} (hs : side = 0 ∨ side = 3) {k : UKind} (hk
   exact mem_uCharts (by rcases hs with rfl | rfl <;> simp) hk
 
 /-- The wedge's charts are closed. -/
-theorem cert_goodW {V : Array (KCap.KVec K)} {fr : Frame K} {pr : Params} {c : Cert} (hp : pr.Ok)
-    (hc : certCheck V fr pr c = true) (π : Piece) :
-    ∀ k ∈ wKinds, ∀ y, KPoly.InBox (rootBox pr (.w π k)) y → PointGood V fr pr (.w π k) y := by
+theorem cert_goodW {G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop} {pr : Params}
+    (hc : Closed K G pr requiredCharts) (π : Piece) :
+    ∀ k ∈ wKinds, ∀ y, KPoly.InBox (rootBox pr (.w π k)) y → PointGood K G pr (.w π k) y := by
   intro k hk
-  obtain ⟨t, ht⟩ := cert_tree hc (mem_required_w π hk)
-  exact chart_good V fr pr hp _ t ht (fun box h => by simp [coneOk] at h)
+  exact hc _ (mem_required_w π hk) (fun box h => by simp [coneOk] at h)
 
 /-- An F_e point inside the identity cone is a point of a cone chart. -/
-theorem fe_good_of_cone (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (side : ℕ)
+theorem fe_good_of_cone (G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop) (pr : Params) (side : ℕ)
     (hRc : 0 < (pr.Rc : ℝ)) (hSc : 0 < (pr.Sc : ℝ))
     (hcone : ∀ (a : Fin 3) sg y, KPoly.InBox (rootBox pr (.u side (.cone a sg))) y →
-      PointGood V fr pr (.u side (.cone a sg)) y)
+      PointGood K G pr (.u side (.cone a sg)) y)
     (y : Fin 5 → ℝ) (hyr : KPoly.InBox (rootBox pr (.u side .fe)) y)
     (h2 : |y 2| ≤ pr.Rc) (h3 : |y 3| ≤ pr.Rc) (h4 : |y 4| ≤ pr.Sc) :
-    PointGood V fr pr (.u side .fe) y := by
+    PointGood K G pr (.u side .fe) y := by
   obtain ⟨tt, htt0, hle, ⟨i0, hi0⟩, a, sgn, σ, hσa, hσ1, hv⟩ :=
     maxface (n := 3) (by norm_num) ![y 2 / pr.Rc, y 3 / pr.Rc, y 4 / pr.Sc]
   have htt1 : tt ≤ 1 := by
@@ -386,7 +398,7 @@ theorem fe_good_of_cone (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (
   set y' : Fin 5 → ℝ := ![y 0, y 1, tt, (other3 a σ).1, (other3 a σ).2] with hy'
   have hin : KPoly.InBox (rootBox pr (.u side (.cone a sgn))) y' :=
     inBox_vec (hyr 0) (hyr 1) (mem_zero htt0 (by simpa using htt1)) (mem_one hb.1) (mem_one hb.2)
-  have hG := (pointGood_u V fr pr side (.cone a sgn) y').mp (hcone a sgn y' hin)
+  have hG := (pointGood_u G pr side (.cone a sgn) y').mp (hcone a sgn y' hin)
   have hσ' : σ a = ((signQ sgn * 1 : ℚ) : ℝ) := by simpa using hσa
   have e : ∀ i : Fin 3, KPoly.eval 5 (uS (K := K) pr (.cone a sgn) i) y' = (rc pr i : ℝ) * (tt * σ i) := by
     intro i
@@ -412,18 +424,17 @@ theorem fe_good_of_cone (V : Array (KCap.KVec K)) (fr : Frame K) (pr : Params) (
   simpa [y', uE, uS, eval_kOne, eval_pvar] using hG
 
 /-- The U charts are closed, the part of the cone (1, −) of side true in the wedge left to `hprune`. -/
-theorem cert_goodU {V : Array (KCap.KVec K)} {fr : Frame K} {pr : Params} {c : Cert} {req : List ChartId}
-    (hp : pr.Ok) (hc : certCheckOn req V fr pr c = true) (hRc : 0 < (pr.Rc : ℝ)) (hSc : 0 < (pr.Sc : ℝ))
+theorem cert_goodU {G : ℝ → ℝ → ℝ → ℝ → ℝ → Prop} {pr : Params} {req : List ChartId}
+    (hc : Closed K G pr req) (hRc : 0 < (pr.Rc : ℝ)) (hSc : 0 < (pr.Sc : ℝ))
     (hprune : pr.wedge = true → ∀ box, wedgeBoxOk pr box = true → ∀ y, KPoly.InBox box y →
       KPoly.InBox (rootBox pr (.u 0 (.cone 1 false))) y →
-      PointGood V fr pr (.u 0 (.cone 1 false)) y)
+      PointGood K G pr (.u 0 (.cone 1 false)) y)
     (side : ℕ) (hside : ∀ k ∈ uKinds, ChartId.u side k ∈ req) :
-    ∀ k ∈ uKinds, ∀ y, KPoly.InBox (rootBox pr (.u side k)) y → PointGood V fr pr (.u side k) y := by
+    ∀ k ∈ uKinds, ∀ y, KPoly.InBox (rootBox pr (.u side k)) y → PointGood K G pr (.u side k) y := by
   have hcone : ∀ (a : ℕ) sg, a < 3 → ∀ y, KPoly.InBox (rootBox pr (.u side (.cone a sg))) y →
-      PointGood V fr pr (.u side (.cone a sg)) y := by
+      PointGood K G pr (.u side (.cone a sg)) y := by
     intro a sg ha
-    obtain ⟨t, ht⟩ := cert_tree hc (hside _ (mem_uKinds_cone ⟨a, ha⟩ sg))
-    refine chart_good V fr pr hp _ t ht ?_
+    refine hc _ (hside _ (mem_uKinds_cone ⟨a, ha⟩ sg)) ?_
     intro box h y hy hr
     by_cases hs : side = 0 ∧ a = 1 ∧ sg = false
     · obtain ⟨rfl, rfl, rfl⟩ := hs
@@ -444,11 +455,9 @@ theorem cert_goodU {V : Array (KCap.KVec K)} {fr : Frame K} {pr : Params} {c : C
       omega
     exact hcone a sg ha
   | face a sg =>
-    obtain ⟨t, ht⟩ := cert_tree hc (hside _ hk)
-    exact chart_good V fr pr hp _ t ht (fun box h => by simp [coneOk] at h)
+    exact hc _ (hside _ hk) (fun box h => by simp [coneOk] at h)
   | fe =>
-    obtain ⟨t, ht⟩ := cert_tree hc (hside _ hk)
-    refine chart_good V fr pr hp _ t ht ?_
+    refine hc _ (hside _ hk) ?_
     intro box h y hy hr
     simp only [coneOk, Bool.and_eq_true] at h
     obtain ⟨⟨h2, h3⟩, h4⟩ := h
@@ -456,7 +465,7 @@ theorem cert_goodU {V : Array (KCap.KVec K)} {fr : Frame K} {pr : Params} {c : C
     have b3 := withinB_sound h3 hy
     have b4 := withinB_sound h4 hy
     simp only [Rat.cast_zero, sub_zero] at b2 b3 b4
-    exact fe_good_of_cone V fr pr side hRc hSc (fun a sg => hcone a sg a.isLt) y hr b2 b3 b4
+    exact fe_good_of_cone G pr side hRc hSc (fun a sg => hcone a sg a.isLt) y hr b2 b3 b4
 
 end real
 
