@@ -134,6 +134,7 @@ public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.Small8Robust
 public import MinimalityExtra.EightFaceNopert
 public import MinimalityExtra.CloseVertices
+public import MinimalityExtra.NearSix
 public import MinimalityExtra.PlateSolids
 public import MinimalityExtra.PerpendicularChords
 public import MinimalityExtra.SliceMirror
@@ -1604,8 +1605,16 @@ info: 'MinimalityExtra.rigid_small8' depends on axioms: [propext, Classical.choi
 /-- info: 'MinimalityExtra.exists_split_radius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.exists_split_radius
 
-/-- info: 'MinimalityExtra.exists_dist_isLocallyRupert_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.exists_dist_isLocallyRupert_seven
+/-- info: 'MinimalityExtra.NearSix.exists_dist_isLocallyRupert_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.NearSix.exists_dist_isLocallyRupert_seven
+
+-- One vertex close to the hull of the other six.
+theorem MinimalityExtra.vertexCloseToTheOthersIsLocallyRupert :
+    MinimalityExtra.VertexCloseToTheOthersIsLocallyRupert :=
+  MinimalityExtra.NearSix.exists_dist_isLocallyRupert_near_six
+
+/-- info: 'MinimalityExtra.vertexCloseToTheOthersIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.vertexCloseToTheOthersIsLocallyRupert
 
 -- Three points of a plane and two chords perpendicular to it: two views that open the solid.
 /-- info: 'MinimalityExtra.SliceMirror.isLocallyRupert_of_chords' depends on axioms: [propext, Classical.choice, Quot.sound] -/

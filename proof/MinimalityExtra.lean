@@ -5167,6 +5167,19 @@ def FlatSolidIsRupert : Prop :=
     (∀ v ∈ V, b ≤ ⟪u, v⟫ ∧ ⟪u, v⟫ ≤ b + w) → x ∈ V → y ∈ V →
     132 * ((V.card : ℝ) ^ 3 + 1) ^ 2 * ((V.card : ℝ) ^ 2 + 1) ^ 2 * w < ‖x - y‖ → IsRupert V
 
+/-- **One vertex close to the others.** For each width `w > 0` there is a distance `c > 0` such that every solid with
+seven vertices, diameter at most 1 and width at least `w` is locally Rupert, if one of its vertices is closer than `c`
+to the convex hull of the other six.
+
+Why: Solids with six vertices have a small motion that moves the shadow strictly inward, and a point of the hull changes
+nothing. Such a motion survives small changes, and by compactness one distance serves all these solids. So a seven-vertex
+Nopert needs each of its vertices, by a margin that depends only on its width. No value of `c` is given. -/
+def VertexCloseToTheOthersIsLocallyRupert : Prop :=
+  ∀ w : ℝ, 0 < w → ∃ c > 0, ∀ v : Fin 7 → ℝ³, (∀ i j, ‖v i - v j‖ ≤ 1) →
+    (∀ n : ℝ³, ‖n‖ = 1 → ∃ i j, w ≤ ⟪n, v i - v j⟫) →
+    ∀ i, ∀ P ∈ convexHull ℝ (Set.range fun k => v (i.succAbove k)), ‖v i - P‖ < c →
+      IsLocallyRupert (Finset.univ.image v)
+
 /-- **Two perpendicular chords.** If a solid has two perpendicular chords, of lengths `L` and `H`,
 and one of its shadows is in a box `E × W` with `E / L + W / H < 1`, then it is Rupert.
 The chords need not cross, and their ends may be any points of the solid. -/
