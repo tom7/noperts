@@ -136,6 +136,7 @@ public import MinimalityExtra.EightFaceNopert
 public import MinimalityExtra.CloseVertices
 public import MinimalityExtra.PlateSolids
 public import MinimalityExtra.PerpendicularChords
+public import MinimalityExtra.SliceMirror
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
@@ -1604,6 +1605,13 @@ info: 'MinimalityExtra.rigid_small8' depends on axioms: [propext, Classical.choi
 
 /-- info: 'MinimalityExtra.exists_dist_isLocallyRupert_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.exists_dist_isLocallyRupert_seven
+
+-- Three points of a plane and two chords perpendicular to it: two views that open the solid.
+/-- info: 'MinimalityExtra.SliceMirror.isLocallyRupert_of_chords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SliceMirror.isLocallyRupert_of_chords
+
+/-- info: 'MinimalityExtra.SliceMirror.isLocallyRupert_mirror_hidden' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SliceMirror.isLocallyRupert_mirror_hidden
 
 -- Two perpendicular chords.
 theorem MinimalityExtra.perpendicularChordsAreRupert :
