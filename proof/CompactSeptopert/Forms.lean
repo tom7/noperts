@@ -118,12 +118,12 @@ theorem forms_spec {t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA
   have l48 : ∀ {f : ℕ → ℕ → ℤ}, (∀ c < 4, ∀ v < 4, |f c v| ≤ 2 ^ 48) → ∀ c < 4, ∀ v < 4, |f c v| < 2 ^ 78 :=
     fun h c hc v hv => (h c hc v hv).trans_lt (by norm_num)
   have u1 := bi_spec (x := Nat.add x2 (Nat.mul 2 (Nat.mul oneabS2 (Nat.add (Nat.add W00 W11) (Nat.add W22 nh))))) (f := fun j v => e2 j v + cU w h v) (by
-    simp only [natAdd, natMul, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, h00, h11, h22, hnh, hx2, oneabS2_PR, P4_add, PR_mul, P16_two, P16_S, P16_add, cU]) bU
+    simp only [natAdd, natMul, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, h00, h11, h22, hnh, hx2, oneabS2_PR, P4_add, PR_mul, P16_two, P16_add, cU]) bU
   have u2 := bi_spec (x := Nat.add xr (Nat.mul 2 (Nat.mul (Nat.mul sg S2') (Nat.add (Nat.mul B (sb W10 W01)) (Nat.add (Nat.mul A (sb W02 W20)) (Nat.mul oneabS (sb W21 W12)))))))
     (f := fun j v => er j v + cR σ w (α j) (β j) v) (by
     have : (((σ * 32768 : ℤ)) : ZMod M1) = σ * 32768 := by push_cast; ring
     simp only [natAdd, natMul, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, sb_cast, h01, h10, h02, h20, h12, h21, hxr, hA, hB, hsg, S2', oneabS_PR, P4_neg, P4_add,
-      PR_mul, ← this, P16_smul, P16_two, P16_S, P16_add, cR]) bR
+      PR_mul, ← this, P16_smul, P16_two, P16_add, cR]) bR
   have u3 := bi_spec (x := Nat.add y2 (Nat.mul 2 (Nat.add (Nat.add (Nat.mul oneabS2 (Nat.add (Nat.add W00 nh) (Nat.mul N1 (Nat.add W11 W22))))
          (Nat.add (Nat.mul AA (Nat.add (Nat.add W11 nh) (Nat.mul N1 (Nat.add W00 W22))))
          (Nat.mul BB (Nat.add (Nat.add W22 nh) (Nat.mul N1 (Nat.add W00 W11))))))

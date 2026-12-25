@@ -158,8 +158,7 @@ theorem last_spec {T t2 tr r2 Ut Ur Us P2 P3 wa wb m : ℕ} (hm : m ≤ 1) (hT :
     simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
     generalize Bz ℤ = B
     generalize (one16 : ℤ) = O
-    simp only [show (0 : ℕ) % 2 = 0 from rfl, show (1 : ℕ) % 2 = 1 from rfl, show (2 : ℕ) % 2 = 0 from rfl, show (3 : ℕ) % 2 = 1 from rfl,
-      show (0 : ℕ) / 2 = 0 from rfl, show (1 : ℕ) / 2 = 0 from rfl, show (2 : ℕ) / 2 = 1 from rfl, show (3 : ℕ) / 2 = 1 from rfl, Nat.cast_zero, Nat.cast_one]
+    simp only [Nat.cast_zero, Nat.cast_one]
     ring
   have hb := Nat.eq_of_beq_eq_true h
   have hsub : (T + (V4 * (t2 * Ut + (tr * Ur + r2 * Us)) + r2 * (P2 * (wa * y1c) + P3 * (wb * y2c)))) -

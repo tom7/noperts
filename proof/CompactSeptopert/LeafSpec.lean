@@ -395,7 +395,7 @@ theorem mults_spec {kind sg n0 n1 n2 nn P Q a0 a1 b0 b1 D : ℕ} {σ : ℤ} {ν 
 
 /-! ### The leaves -/
 
-theorem rays_spec {kind r0 r1 : ℕ} (hk : kind < 2) (h0 : r0 ≤ 16384) (h1 : r1 ≤ 16384) {k : ℕ → ℕ → ℕ → Bool} (h : rays kind r0 r1 k = true) :
+theorem rays_spec {kind r0 r1 : ℕ} (hk : kind < 2) {k : ℕ → ℕ → ℕ → Bool} (h : rays kind r0 r1 k = true) :
     ∃ t2 tr r2, k t2 tr r2 = true ∧
       (∀ x0 x1 y0 y1 : ℕ, x0 ≤ 16384 → x1 ≤ 16384 → y0 ≤ 16384 → y1 ≤ 16384 → ∀ j < 3, T3 x0 x1 y0 y1 j ≤ 2 ^ 29) ∧
       t2 = T3 (tE kind r0) (tE kind r1) (tE kind r0) (tE kind r1) 0 + T3 (tE kind r0) (tE kind r1) (tE kind r0) (tE kind r1) 1 * R1 + T3 (tE kind r0) (tE kind r1) (tE kind r0) (tE kind r1) 2 * R2 ∧
@@ -413,11 +413,11 @@ theorem rays_spec {kind r0 r1 : ℕ} (hk : kind < 2) (h0 : r0 ≤ 16384) (h1 : r
   have e3 : RS r0 r1 = r0 * r0 + r1 * r1 * R1 + (r0 * r1 + r1 * r0) * R2 := by
     show r0 * r0 + (r1 * r1 * R1 + 2 * (r0 * r1) * R2) = _; ring
   interval_cases kind
-  · refine ⟨_, _, _, h, b, ?_, ?_, ?_⟩ <;> simp only [T3, tE, rE, if_true]
+  · refine ⟨_, _, _, h, b, ?_, ?_, ?_⟩ <;> simp only [T3, tE, rE, ite_true]
     · exact e1
     · exact e2
     · exact e3
-  · refine ⟨_, _, _, h, b, ?_, ?_, ?_⟩ <;> simp only [T3, tE, rE, one_ne_zero, if_false]
+  · refine ⟨_, _, _, h, b, ?_, ?_, ?_⟩ <;> simp only [T3, tE, rE, one_ne_zero, ite_false]
     · exact e3
     · exact e2'
     · exact e1
@@ -451,7 +451,7 @@ theorem leaf_spec {f kind sg n0 n1 n2 a0 a1 b0 b1 r0 r1 p0 p1 q0 q1 D x2 xr y2 :
     ⟨by unfold P8; simp, by unfold P8; simp, by unfold P8; simp, fun _ => by simp⟩ (fun _ _ => by simp) h
   rw [Bool.and_eq_true] at h
   refine ⟨⟨D', h.2⟩, ?_⟩
-  obtain ⟨t2, tr, r2, h, bT, et, er, es⟩ := rays_spec hk hr0 hr1 h.1
+  obtain ⟨t2, tr, r2, h, bT, et, er, es⟩ := rays_spec hk h.1
   -- the directions
   have bd : ∀ i, ∀ s < 8, ∀ v < 4, |dd (nu f pv qv) γ i s v| ≤ 7 * 2 ^ 30 := by
     intro i s _ v hv
@@ -569,7 +569,7 @@ theorem leafC_spec (hf : f < 3) (hk : kind < 2) (d : Dom p0 p1 q0 q1 a0 a1 b0 b1
   obtain ⟨D', x2, xr, y2, μ, h, hμ, hx⟩ := mults_spec hk (sgn_cast neg) h0 h1 h2 (sqs_cast hf hR) hP hQ (ca_cast a0 a1) (cb_cast b0 b1) h
   rw [Bool.and_eq_true] at h
   refine ⟨⟨D', h.2⟩, pv, qv, hH, μ, hμ, ?_⟩
-  obtain ⟨t2, tr, r2, h, bT, et, er, es⟩ := rays_spec hk (d.r.trans d.r1) d.r1 h.1
+  obtain ⟨t2, tr, r2, h, bT, et, er, es⟩ := rays_spec hk h.1
   have hν : ∀ i, ∀ v < 4, |nu f pv qv i v| ≤ 16384 := fun i => nu_bd hH i
   have hch : ∀ v < 4, |qv v - pv v| ≤ 32768 := fun v hv => by
     have a := abs_le.mp (hH.bp v hv); have b := abs_le.mp (hH.bq v hv); rw [abs_le]; constructor <;> linarith [a.1, a.2, b.1, b.2]

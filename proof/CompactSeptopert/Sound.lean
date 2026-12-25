@@ -230,12 +230,12 @@ theorem node_sound (hk : kind < 2) (hsp : ∀ i p0 p1 q0 q1 a0 a1 b0 b1 r0 r1, D
     · exact g1 p q a b r { hb with r1 := hl }
     · exact g2 p q a b r { hb with r0 := hl }
   · obtain ⟨h1, pv, qv, hH, h2⟩ := leafA_spec f.2 hk d h
-    exact ⟨h1, boxGood_of_leafOK hk hH d h2⟩
+    exact ⟨h1, boxGood_of_leafOK hH d h2⟩
   · obtain ⟨h1, pv, qv, hH, h2⟩ := leafB_spec f.2 hk d h
-    exact ⟨h1, boxGood_of_leafOK hk hH d h2⟩
+    exact ⟨h1, boxGood_of_leafOK hH d h2⟩
   · split at h
     · obtain ⟨h1, pv, qv, hH, h2⟩ := leafC_spec f.2 hk d h
-      exact ⟨h1, boxGood_of_outOK hk hH d h2⟩
+      exact ⟨h1, boxGood_of_outOK hH h2⟩
     · -- `p ≤ q`
       simp only [Bool.and_eq_true] at h
       refine ⟨⟨_, h.2⟩, fun p q a b r hb hpq => ?_⟩

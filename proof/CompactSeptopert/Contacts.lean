@@ -80,7 +80,7 @@ theorem rdc_spec {e l : ℕ} (he : e < 16) (hl : l < 8) (k : ℕ → ℕ → ℕ
         ⟨by rw [natAdd, Nat.cast_add, e0, hγ.c0]; exact P8_step _ _ h8 hl, by rw [natAdd, Nat.cast_add, e1, hγ.c1]; exact P8_step _ _ h8 hl,
           by rw [natAdd, Nat.cast_add, e2, hγ.c2]; exact P8_step _ _ h8 hl, fun i => by
             rw [hγ₁]
-            simp only [Finset.sum_add_distrib, hγ.sum, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_range, h8, hl, if_true, sub_self, add_zero]⟩
+            simp only [Finset.sum_add_distrib, hγ.sum, Finset.sum_sub_distrib, Finset.sum_ite_eq', Finset.mem_range, h8, hl, ite_true, sub_self, add_zero]⟩
       have hb : ∀ i j, |γ₁ i j| ≤ B + 2 ^ 15 := fun i j => by
         refine (abs_add_le _ _).trans (add_le_add (hB i j) ?_)
         have := bz i

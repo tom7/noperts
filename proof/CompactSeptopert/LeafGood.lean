@@ -56,7 +56,7 @@ theorem cN_eq {f : Fin 3} {pv qv : ℕ → ℤ} {w : ℕ → ℝ} {p q : ℝ} (h
     (hq : ∑ v ∈ range 4, w v * qv v = 16384 * q) : cN w (nu f pv qv) = (16384 : ℝ) • rot f ![1, p, q] := by
   have h0 : cmb w (fun _ => 16384) = 16384 := by unfold cmb; rw [← sum_mul, h1]; norm_num
   funext i
-  fin_cases f <;> fin_cases i <;> simp [cN, nu, rot] <;> first | exact h0 | exact hp | exact hq
+  fin_cases f <;> fin_cases i <;> simp [cN, rot] <;> first | exact h0 | exact hp | exact hq
 
 section
 variable {f : Fin 3} {kind p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 : ℕ} {neg : Bool} {pv qv : ℕ → ℤ}
@@ -64,7 +64,7 @@ variable {f : Fin 3} {kind p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 : ℕ} {neg : Bool} {pv
 theorem sg_sq (neg : Bool) : ((sg neg : ℤ) : ℝ) ^ 2 = 1 := by cases neg <;> simp [sg]
 
 /-- The data of a pose of the box: weights for the corner views and for the two ends. -/
-theorem pose_data (hk : kind < 2) (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 a1 b0 b1 r0 r1) {p q a b r : ℝ} (hb : InBox p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 p q a b r)
+theorem pose_data (hH : Hull p0 p1 q0 q1 pv qv) {p q a b r : ℝ} (hb : InBox p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 p q a b r)
     (hpq : q ≤ p) (hc : Cell ![1, p, q] (tQ kind r) (((sg neg : ℝ) * rQ kind r) • ev f a b)) :
     ∃ (w : ℕ → ℝ) (α β : ℝ), (∀ v, 0 ≤ w v) ∧ ∑ v ∈ range 4, w v = 1 ∧ 0 ≤ α ∧ 0 ≤ β ∧ α + β = 1 ∧
       16384 * tQ kind r = α * (tE kind r0 : ℕ) + β * (tE kind r1 : ℕ) ∧ 16384 * rQ kind r = α * (rE kind r0 : ℕ) + β * (rE kind r1 : ℕ) ∧
@@ -107,12 +107,12 @@ theorem cb_real (a0 a1 c : ℕ) : ((cb a0 a1 c : ℤ) : ℝ) = if c < 2 then (a0
 theorem aff_half (y : Fin 3 → ℝ) (a b : ℝ) : aff y a b = 2 * (((1 / 2 : ℝ) • y) 0 + ((1 / 2 : ℝ) • y) 1 * a + ((1 / 2 : ℝ) • y) 2 * b) := by
   unfold aff; simp only [Pi.smul_apply, smul_eq_mul]; ring
 
-theorem boxGood_of_outOK (hk : kind < 2) (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 a1 b0 b1 r0 r1) (h : OutOK f kind (sg neg) pv qv a0 a1 b0 b1 r0 r1) :
+theorem boxGood_of_outOK (hH : Hull p0 p1 q0 q1 pv qv) (h : OutOK f kind (sg neg) pv qv a0 a1 b0 b1 r0 r1) :
     BoxGood f kind neg p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 := by
   intro p q a b r hb hpq hc
   exfalso
   obtain ⟨μ, hμ, h⟩ := h
-  obtain ⟨w, α, β, hw, h1, hα, hβ, hαβ, eT, eR, hT, hR, hkk, hch, _, hC, _⟩ := pose_data hk hH d hb hpq hc
+  obtain ⟨w, α, β, hw, h1, hα, hβ, hαβ, eT, eR, hT, hR, hkk, hch, _, hC, _⟩ := pose_data hH hb hpq hc
   have hneg := ext_nonpos (kind := kind) hμ hw h1 hT hR hkk hch hC
   have hm : 1 / 4 ≤ (α ^ 2 + β ^ 2 + α * β) * (1 / 2) := by nlinarith [sq_nonneg (α - β)]
   have key : ∀ v < 4, 1 / 4 ≤ (16384 * tQ kind r) ^ 2 * (ex2 kind μ (nu f pv qv) (fun v => qv v - pv v) v : ℝ) +
@@ -145,11 +145,11 @@ def cs (k : Fin 8) : Fin 7 := ⟨min k 6, by omega⟩
 theorem vt_V (l : Fin 3) (k : Fin 8) : (vt l k : ℤ) = V (cs k) l + 7 := by revert l k; decide +kernel
 theorem vt_V' (l : Fin 3) (j : Fin 7) : (vt l j : ℤ) = V j l + 7 := by revert l j; decide +kernel
 
-theorem boxGood_of_leafOK (hk : kind < 2) (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 a1 b0 b1 r0 r1) (h : LeafOK f kind (sg neg) pv qv a0 a1 b0 b1 r0 r1) :
+theorem boxGood_of_leafOK (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 a1 b0 b1 r0 r1) (h : LeafOK f kind (sg neg) pv qv a0 a1 b0 b1 r0 r1) :
     BoxGood f kind neg p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 := by
   intro p q a b r hb hpq hc
   obtain ⟨μ, hμ, γ, hγ, ⟨i₀, hi₀, k₀, hk₀, hpos⟩, m, hm, h⟩ := h
-  obtain ⟨w, α, β, hw, h1, hα, hβ, hαβ, eT, eR, hT, hR, hkk, hch, _, hC, hG⟩ := pose_data hk hH d hb hpq hc
+  obtain ⟨w, α, β, hw, h1, hα, hβ, hαβ, eT, eR, hT, hR, hkk, hch, _, hC, hG⟩ := pose_data hH hb hpq hc
   refine hG ?_
   have hneg := ext_nonpos (kind := kind) hμ hw h1 hT hR hkk hch hC
   set ν := nu f pv qv with hν
@@ -242,7 +242,7 @@ theorem boxGood_of_leafOK (hk : kind < 2) (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom
         have s2 : ((b1 - b0 : ℕ) : ℝ) = b1 - b0 := Nat.cast_sub d.b
         simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_natCast, Nat.cast_mul, s1, s2, exr_aff, exs_aff, Int.cast_ofNat] at i
         unfold cU cR cS at i
-        simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_neg, Int.cast_pow, Int.cast_ofNat] at i
+        simp only [Int.cast_mul, Int.cast_add, Int.cast_neg, Int.cast_pow, Int.cast_ofNat] at i
         rw [ca_real, cb_real, aff_half (yc _ _ _ _ _ _), aff_half (zc _ _ _ _ _ _)] at i
         generalize (if c % 2 = 0 then (a0 : ℝ) - 16384 else (a1 : ℝ) - 16384) = A at i ⊢
         generalize (if c < 2 then (b0 : ℝ) - 16384 else (b1 : ℝ) - 16384) = B at i ⊢
