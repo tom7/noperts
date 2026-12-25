@@ -133,6 +133,9 @@ public import MinimalityExtra.SidePlane
 public import MinimalityExtra.CommonDepth
 public import MinimalityExtra.TouchingChords
 public import MinimalityExtra.LargestRatio
+public import MinimalityExtra.FacesFromAbove
+public import MinimalityExtra.LevelRows
+public import MinimalityExtra.LevelPosition
 public import MinimalityExtra.TriakisTetrahedronHalf
 public import MinimalityExtra.SevenVertexSymmetries
 public import MinimalityExtra.TriakisNear
@@ -1562,3 +1565,14 @@ info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: 
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.robustNopertsFrom_eight_of_farTables
+
+/-- info: 'MinimalityExtra.twoParallelFacesFromAboveIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelFacesFromAboveIsLocallyRupert
+/-- info: 'MinimalityExtra.twoBridgesFromAboveIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoBridgesFromAboveIsLocallyRupert
+/-- info: 'MinimalityExtra.edgeWithParallelSupportLineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeWithParallelSupportLineIsLocallyRupert
+/-- info: 'MinimalityExtra.twoParallelFacesInLevelPositionIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelFacesInLevelPositionIsLocallyRupert
+/-- info: 'MinimalityExtra.twoParallelFacesNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelFacesNotLocallyRupert

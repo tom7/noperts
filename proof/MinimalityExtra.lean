@@ -3530,6 +3530,94 @@ def TwoParallelFacesAtALargestRatioIsLocallyRupert : Prop :=
     IsLocalMaxOn (fun m => widthAlong F m / widthAlong G m) {m | ⟪n, m⟫ = 0} l →
     ¬ IsLevelPosition F G n l → IsLocallyRupert (F ∪ G)
 
+/-- **Two parallel faces, seen from above.** The vertices of a solid lie in the parallel planes `⟪n, x⟫ = 0` and `⟪n, x⟫ = 1`. Look at it from above, along `n`. A *bridge* is a pair of
+vertices `g` in the first plane and `f` in the second one that are over the same side of the shadow. If there is a direction `l` parallel to the planes such that `⟪l, f - g⟫ < 0`
+for all bridges, then the solid is locally Rupert.
+
+In other words: Seen from above, the vectors `f - g` of all bridges are in one open half-plane. The distance of the two planes does not matter. An example are two faces side by side. In a prism we have `f - g = 0`
+at each vertex, so this does not apply.
+
+Why: Tilt the view a little, from `n` toward `-l`. Each bridge of the new view is also a bridge of the view along `n`. So this is a case of `TwoParallelFacesAtAnAngleIsLocallyRupert`. -/
+def TwoParallelFacesFromAboveIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n l : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → n ≠ 0 → (∀ v ∈ V, ⟪n, v⟫ = 0 ∨ ⟪n, v⟫ = 1) → ⟪l, n⟫ = 0 →
+    (∀ g ∈ V, ∀ f ∈ V, ⟪n, g⟫ = 0 → ⟪n, f⟫ = 1 → IsOverOneSide V n g f → ⟪l, f - g⟫ < 0) → IsLocallyRupert V
+
+/-- **Two parallel faces with two bridges.** The vertices of a solid lie in the parallel planes `⟪n, x⟫ = 0` and `⟪n, x⟫ = 1`. We look at it from above, along `n`, and *bridges* are as in
+`TwoParallelFacesFromAboveIsLocallyRupert`. Suppose that there are at most two bridges, from `g₁` to `f₁` and from `g₂` to `f₂`, that they are not on one line, and that `f` is not exactly above
+`g` at a bridge. Then the solid is locally Rupert.
+
+So the outline from above consists of one chain of vertices of the lower face and one of the upper face. For example, this is so if a corner of one face sticks out of the other face, and the rest is inside.
+
+Why: The bridges are two different sides of a convex polygon. Go around it. One bridge leads from the lower face to the upper one, and the other one leads back. Two different sides do not have the same
+direction, so the vectors `f - g` do not have opposite directions, and `TwoParallelFacesFromAboveIsLocallyRupert` applies. -/
+def TwoBridgesFromAboveIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n g₁ f₁ g₂ f₂ : ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) → 3 ≤ V.card → n ≠ 0 → (∀ v ∈ V, ⟪n, v⟫ = 0 ∨ ⟪n, v⟫ = 1) →
+    (∀ g ∈ V, ∀ f ∈ V, ⟪n, g⟫ = 0 → ⟪n, f⟫ = 1 → IsOverOneSide V n g f → (g = g₁ ∧ f = f₁ ∨ g = g₂ ∧ f = f₂) ∧ ∀ t : ℝ, f ≠ g + t • n) →
+    (¬ ∃ m : ℝ³, m ≠ 0 ∧ ⟪m, n⟫ = 0 ∧ ⟪m, g₁⟫ = ⟪m, f₁⟫ ∧ ⟪m, f₁⟫ = ⟪m, g₂⟫ ∧ ⟪m, g₂⟫ = ⟪m, f₂⟫) → IsLocallyRupert V
+
+/-- **An edge with a parallel support line.** The vertices of a solid are in two parallel planes, `F` in one of them and `G` in the other. The direction `l` is parallel to these
+planes, and `d = cross n l`. Suppose that, seen from above,
+
+- in the directions `l` and `-l`, the only farthest vertices of `F` are `p` and `q`, and they have the same depth `⟪d, x⟫ = c`;
+- in the direction `l`, the only farthest vertex of `G` is `g`. It has the depth `c`, too, and it is not farther out than `p`, but farther than `q`;
+- in the direction `-l`, the end of `G` contains points on both sides of the depth `c`, and it is less far out than `q`;
+- an edge of `G` at `g` has the outer normal `m`, and the line through `q` with this normal supports `F` from the other side.
+
+Then the solid is locally Rupert, for every distance of the two planes.
+
+Why: Look almost along `d`, but so that the far edge of `G` appears on one line with `q`. Then one of the ends of this edge is hidden, and we can forget it
+(`FreeViewOfSomeVerticesIsEnough`). Now turn the solid about an axis parallel to the planes, and shear it a little on the screen. The assumption about `m` says that a
+speed for this motion exists that is good for the two chains of the outline. -/
+def EdgeWithParallelSupportLineIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (n l m p q g g' s₁ s₂ : ℝ³) (a b c : ℝ), a ≠ b → (∀ x ∈ F, ⟪n, x⟫ = a) → (∀ x ∈ G, ⟪n, x⟫ = b) → ⟪n, l⟫ = 0 →
+    p ∈ F → q ∈ F → g ∈ G → g' ∈ G → s₁ ∈ G → s₂ ∈ G →
+    (∀ x ∈ F, ⟪l, q⟫ ≤ ⟪l, x⟫ ∧ ⟪l, x⟫ ≤ ⟪l, p⟫ ∧ (⟪l, x⟫ = ⟪l, p⟫ → ⟪cross n l, x⟫ = c) ∧ (⟪l, x⟫ = ⟪l, q⟫ → ⟪cross n l, x⟫ = c)) →
+    (∀ x ∈ G, ⟪l, s₁⟫ ≤ ⟪l, x⟫) → ⟪l, s₂⟫ = ⟪l, s₁⟫ → ⟪cross n l, s₁⟫ < c → c < ⟪cross n l, s₂⟫ →
+    (∀ x ∈ G, x ≠ g → ⟪l, x⟫ < ⟪l, g⟫) → ⟪cross n l, g⟫ = c → ⟪l, g⟫ ≤ ⟪l, p⟫ → ⟪l, q⟫ < ⟪l, s₁⟫ →
+    ⟪n, m⟫ = 0 → m ≠ 0 → g' ≠ g → ⟪m, g'⟫ = ⟪m, g⟫ → (∀ x ∈ G, ⟪m, x⟫ ≤ ⟪m, g⟫) → (∀ x ∈ F, ⟪m, q⟫ ≤ ⟪m, x⟫) →
+    IsLocallyRupert (F ∪ G)
+
+/-- What is left of the level position `IsLevelPosition F G n l` of two parallel faces. The words refer to the view from above, along `n`.
+
+- The faces are not side by side: Neither of them is before the other one in the direction `l`.
+- One of the following two holds.
+  - An end of `G`, in the direction `l` or `-l`, is an edge (it contains two vertices), and the end of `F` in this direction is not farther out.
+  - An end of `G`, in one of these directions `e`, is a single vertex `g`. Let `q` be the opposite end of `F`. For each edge of `G` at `g`, the parallel line through `q` does not support
+    `F` on the other side. (Here `k` is the outer normal of the edge.) -/
+def IsOpenLevelPosition (F G : Finset ℝ³) (n l : ℝ³) : Prop :=
+  IsLevelPosition F G n l ∧ (∃ x ∈ F, ∃ y ∈ G, ⟪l, y⟫ < ⟪l, x⟫) ∧ (∃ x ∈ F, ∃ y ∈ G, ⟪l, x⟫ < ⟪l, y⟫) ∧
+    ((∃ e : ℝ³, (e = l ∨ e = -l) ∧ ∃ r₁ ∈ G, ∃ r₂ ∈ G, r₁ ≠ r₂ ∧ ⟪e, r₁⟫ = ⟪e, r₂⟫ ∧ (∀ x ∈ G, ⟪e, x⟫ ≤ ⟪e, r₁⟫) ∧ ∀ x ∈ F, ⟪e, x⟫ ≤ ⟪e, r₁⟫) ∨
+      ∃ e : ℝ³, (e = l ∨ e = -l) ∧ ∃ g ∈ G, ∃ q ∈ F, (∀ x ∈ G, x ≠ g → ⟪e, x⟫ < ⟪e, g⟫) ∧ (∀ x ∈ F, ⟪e, q⟫ ≤ ⟪e, x⟫) ∧
+        ∀ k : ℝ³, ∀ g' ∈ G, k ≠ 0 → ⟪n, k⟫ = 0 → g' ≠ g → ⟪k, g'⟫ = ⟪k, g⟫ → (∀ x ∈ G, ⟪k, x⟫ ≤ ⟪k, g⟫) → ∃ x ∈ F, ⟪k, x⟫ < ⟪k, q⟫)
+
+/-- **Two parallel faces in level position.** Two parallel faces that contain all vertices are in the level position `IsLevelPosition F G n l`. Then the solid is locally Rupert, except
+perhaps in the position `IsOpenLevelPosition F G n l`. Nothing is assumed on the distance of the planes.
+
+Together with `TwoParallelFacesAtALargestRatioIsLocallyRupert`: If two parallel faces contain all vertices of a solid that is not locally Rupert, then they are in the position
+`IsOpenLevelPosition` at each direction where the ratio of their widths has a local maximum or (after exchanging the faces) a local minimum.
+
+Why: If the faces are side by side, use `TwoSidesOfAQuadrilateralShadowIsLocallyRupert` for a view close to `l`. If one end of `G` is a single vertex, use
+`EdgeWithParallelSupportLineIsLocallyRupert`. If both are edges, they contain points on the same side of the plane through the two ends of `F`. Look at them from this side, almost along
+`cross n l`, but so that an end of `G` appears on one line with an end of `F`. This view (without the hidden vertex) is free. -/
+def TwoParallelFacesInLevelPositionIsLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (n l : ℝ³) (a b : ℝ), ConvexIndependent ℝ ((↑) : ↥(F ∪ G) → ℝ³) → a ≠ b →
+    (∀ x ∈ F, ⟪n, x⟫ = a) → (∀ x ∈ G, ⟪n, x⟫ = b) → ⟪n, l⟫ = 0 → 3 ≤ F.card → 3 ≤ G.card → IsLevelPosition F G n l →
+    ¬ IsOpenLevelPosition F G n l → IsLocallyRupert (F ∪ G)
+
+/-- **What is left for two parallel faces.** The faces `F` and `G` contain all vertices of a solid that is not locally Rupert. Choose `n` such that `⟪n, x⟫` is `0` on one face and `1` on the other.
+Suppose that at `m = l` the ratio of the widths of `F` and `G` in the direction `m` is at least as large as for all directions close to `l`. (Exchange `F` and `G` for a smallest ratio.) Then
+
+- the faces are in the position `IsOpenLevelPosition F G n l`, and
+- seen from above, along `n`, the vectors from one end of a bridge to the other one are not in an open half-plane: For each direction `k` there is a side of the shadow that contains vertices
+  `f ∈ F` and `g ∈ G` with `⟪k, f - g⟫ ≥ 0`.
+
+This follows from `TwoParallelFacesAtALargestRatioIsLocallyRupert`, `TwoParallelFacesInLevelPositionIsLocallyRupert` and `TwoParallelFacesFromAboveIsLocallyRupert`. -/
+def TwoParallelFacesNotLocallyRupert : Prop :=
+  ∀ (F G : Finset ℝ³) (n l : ℝ³) (a b : ℝ), ConvexIndependent ℝ ((↑) : ↥(F ∪ G) → ℝ³) → (a = 1 ∧ b = 0 ∨ a = 0 ∧ b = 1) →
+    (∀ x ∈ F, ⟪n, x⟫ = a) → (∀ x ∈ G, ⟪n, x⟫ = b) → 3 ≤ F.card → 3 ≤ G.card → ⟪n, l⟫ = 0 → l ≠ 0 →
+    IsLocalMaxOn (fun m => widthAlong F m / widthAlong G m) {m | ⟪n, m⟫ = 0} l → ¬ IsLocallyRupert (F ∪ G) →
+    IsOpenLevelPosition F G n l ∧ ∀ k : ℝ³, ⟪k, n⟫ = 0 → ∃ f ∈ F, ∃ g ∈ G, IsOverOneSide (F ∪ G) n g f ∧ 0 ≤ ⟪k, f - g⟫
+
 /-- **A face that hides the rest.** Suppose that along some direction `d` all vertices that are not on the face `⟪n, x⟫ = c` project to the inside
 of this face. Then the solid is locally Rupert.
 
