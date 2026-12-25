@@ -83,7 +83,7 @@ globs = ["SeptopertFamilyKernel.+"]
 name = "Septopert"
 globs = ["Septopert", "Septopert.+"]
 
-# Optional, and not in the default targets: the compact kernel-checked proof (in progress).
+# Optional, and not in the default targets: the compact kernel-checked proof that the Septopert is a nopert.
 [[lean_lib]]
 name = "CompactSeptopert"
 globs = ["CompactSeptopert.+"]

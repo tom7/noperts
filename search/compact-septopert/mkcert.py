@@ -23,7 +23,7 @@ set_option maxRecDepth 100000
 for f, k, n, h in R:
     o.append(f'/-- Face {f}, kind {k}, {"negative" if int(n) else "positive"} sign. -/\ntheorem check_{f}{k}{n} : check {f} {k} {b(n)} 40\n    {h} = true := by\n  decide +kernel\n')
 o.append('''/-- **The Septopert is a nopert, if the local charts are correct.** -/
-theorem isNopert_of_local (hloc : ∀ k, LocalOK k) : IsNopert Septopert.intVerts :=
+theorem isNopert_of_local (hloc : ∀ k, LocalOK k) : IsNopert verts :=
   isNopert_of_checks hloc fun f kind hk neg => by
     interval_cases kind <;> fin_cases f <;> cases neg''')
 R.sort(key=lambda r: (int(r[1]), int(r[0]), int(r[2])))

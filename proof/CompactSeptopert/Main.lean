@@ -1,7 +1,7 @@
 module
 
 public import CompactSeptopert.Sound
-public import CompactSeptopert.Bridge
+public import CompactSeptopert.Reduce
 
 @[expose] public section
 
@@ -13,8 +13,8 @@ public import CompactSeptopert.Bridge
 
 namespace CompactSeptopert
 
-theorem isNopert_of_checks (hloc : ∀ k, LocalOK k) (h : ∀ f, ∀ kind < 2, ∀ neg, ∃ fuel D, check f kind neg fuel D = true) : IsNopert Septopert.intVerts :=
-  isNopert_intVerts_of_allGood (allGood_of_roots fun f kind hk neg => by
+theorem isNopert_of_checks (hloc : ∀ k, LocalOK k) (h : ∀ f, ∀ kind < 2, ∀ neg, ∃ fuel D, check f kind neg fuel D = true) : IsNopert verts :=
+  isNopert_of_allGood (allGood_of_roots fun f kind hk neg => by
     obtain ⟨_, _, h⟩ := h f kind hk neg
     exact check_sound hk hloc h)
 

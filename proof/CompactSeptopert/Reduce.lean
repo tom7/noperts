@@ -1,10 +1,7 @@
 module
 
 public import CompactSeptopert.Defs
-public import SeptopertM18.Cell
-public import Pipeline.CayleyAtlas
-public import Pipeline.CapBridge
-public import Rupert.Equivalences.RupertEquivRupertSet
+public import Mathlib.LinearAlgebra.Matrix.Permutation
 public import Nopert
 
 @[expose] public section
@@ -13,17 +10,21 @@ public import Nopert
 # The reduction
 
 `not_isRupert_of_allGood`: if `Good` holds for the representatives in `AllGood`, the Septopert is not Rupert.
+This file needs only Mathlib and the definitions of `IsRupert` and `IsNopert`.
 
-The steps, for a pose with the outer rotation `O` and the relative rotation `R`: the support inequalities of the pose, pulled
-back to the body frame (`PassageM`, `passageM_of_rupertPose`); a permutation of the coordinates and a rescaling that bring the
-view into the form `(1, p, q)`; the choice of the representative of `R` with the largest trace (`exists_c3v_reduction`); and
-a quaternion for it whose largest coordinate is `1`.
+The steps, for rotations `I`, `O` and an offset with the Rupert property:
+* the support inequalities, pulled back to the body frame of the outer copy (`PassageM`, `passageM_of_shadow`); the view is the
+  third row of `O`, the relative rotation is `Oᵀ I`;
+* a permutation of the coordinates and a rescaling that bring the view into the form `(1, p, q)`;
+* the group `S₃` acts on the relative rotations at a fixed view `n` by `R ↦ S^σ R P_σ`, where `P_σ` is the permutation matrix and
+  `S^σ` is the reflection along `n` for odd `σ`, otherwise `1` (`act`). This changes neither passages nor the determinant, and
+  the element of the orbit with the largest trace lies in `Cell`;
+* a quaternion for it whose largest coordinate is `1`: a row of `4 q qᵀ`, whose entries are linear in the rotation (`quatK`).
 -/
 
 namespace CompactSeptopert
 
-open scoped Matrix RealInnerProductSpace
-open Noperts Noperts.Pipeline
+open scoped Matrix
 
 /-- `Passage` for a rotation matrix. -/
 def PassageM (n : Fin 3 → ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
@@ -32,60 +33,55 @@ def PassageM (n : Fin 3 → ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
 /-- The vertices as points of Euclidean space. -/
 noncomputable def verts : Finset ℝ³ := Finset.univ.image fun i : Fin 7 => WithLp.toLp 2 (vR i)
 
-theorem inner_toLp (a b : Fin 3 → ℝ) : ⟪(WithLp.toLp 2 a : ℝ³), WithLp.toLp 2 b⟫ = a ⬝ᵥ b := by
-  rw [inner_euc3]; simp [dotProduct, Fin.sum_univ_three]
-
-/-- A linear functional on the hull is at most its largest value on the vertices. -/
-theorem exists_vertex_ge (d : Fin 3 → ℝ) : ∃ j, ∀ v ∈ convexHull ℝ (verts : Set ℝ³), ⟪(WithLp.toLp 2 d : ℝ³), v⟫ ≤ d ⬝ᵥ vR j := by
+/-- Each linear functional has its maximum over the hull at a vertex. -/
+theorem exists_vertex_ge (d : Fin 3 → ℝ) : ∃ j, ∀ v ∈ convexHull ℝ (verts : Set ℝ³), d ⬝ᵥ WithLp.ofLp v ≤ d ⬝ᵥ vR j := by
   obtain ⟨j, hj⟩ := Finite.exists_max fun j : Fin 7 => d ⬝ᵥ vR j
-  refine ⟨j, fun v hv => ?_⟩
-  have hc : Convex ℝ {v : ℝ³ | ⟪(WithLp.toLp 2 d : ℝ³), v⟫ ≤ d ⬝ᵥ vR j} :=
-    convex_halfSpace_le ⟨fun x y => inner_add_right _ x y, fun c x => by simp [inner_smul_right]⟩ _
-  refine convexHull_min ?_ hc hv
-  intro w hw
-  simp only [verts, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at hw
-  obtain ⟨i, rfl⟩ := hw
-  rw [Set.mem_ofPred_eq, inner_toLp]
-  exact hj i
+  refine ⟨j, fun v hv => convexHull_min (t := {v : ℝ³ | d ⬝ᵥ WithLp.ofLp v ≤ d ⬝ᵥ vR j}) ?_ ?_ hv⟩
+  · intro w hw
+    simp only [verts, Finset.coe_image, Finset.coe_univ, Set.image_univ, Set.mem_range] at hw
+    obtain ⟨i, rfl⟩ := hw
+    exact hj i
+  · exact convex_halfSpace_le ⟨fun x y => by simp [dotProduct_add], fun c x => by simp [dotProduct_smul]⟩ _
 
-theorem passageM_of_rupertPose (p : MatrixPose) (h : RupertPose p (convexHull ℝ (verts : Set ℝ³))) :
-    PassageM p.view p.relativeRotation := by
-  set O := p.outerRot.val with hOdef
-  have hO : Oᵀ * O = 1 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp p.outerRot.property.1
-  have hO' : O * Oᵀ = 1 := (Matrix.mem_orthogonalGroup_iff (Fin 3) ℝ).mp p.outerRot.property.1
-  refine ⟨Oᵀ *ᵥ WithLp.ofLp (inject_xy p.innerOffset), fun d hd hd0 i => ?_⟩
+/-- A pose with the Rupert property is a passage. -/
+theorem passageM_of_shadow {I O : Matrix (Fin 3) (Fin 3) ℝ} (hO : Oᵀ * O = 1) {o : EuclideanSpace ℝ (Fin 2)}
+    (h : {x | ∃ p ∈ convexHull ℝ (verts : Set ℝ³), o + proj_xy (I.toEuclideanLin p) = x} ⊆
+      interior {x | ∃ p ∈ convexHull ℝ (verts : Set ℝ³), proj_xy (O.toEuclideanLin p) = x}) : PassageM (O 2) (Oᵀ * I) := by
+  refine ⟨Oᵀ *ᵥ ![o 0, o 1, 0], fun d hd hd0 i => ?_⟩
   obtain ⟨j, hj⟩ := exists_vertex_ge d
   refine ⟨j, ?_⟩
-  set D : ℝ³ := WithLp.toLp 2 d with hD
-  have hview : (O.toEuclideanLin D) 2 = 0 := by
-    have : (O.toEuclideanLin D) 2 = d ⬝ᵥ p.view := by
-      simp [Matrix.toLpLin_apply, Matrix.mulVec, dotProduct, MatrixPose.view, D, O, Fin.sum_univ_three, mul_comm]
-    rw [this, hd]
-  set n := proj_xyL (O.toEuclideanLin D) with hn
-  have hproj : ∀ v : ℝ³, ⟪n, proj_xyL (O.toEuclideanLin v)⟫ = ⟪D, v⟫ := by
-    intro v
-    rw [hn, inner_proj_xyL, inner_orth O hO, hview, zero_mul, sub_zero]
-  have hn0 : n ≠ 0 := by
-    intro h0
-    have h1 := hproj D
-    rw [← hn, h0, inner_zero_left] at h1
-    exact hd0 (by simpa [D] using inner_self_eq_zero.mp h1.symm)
-  have hmem : WithLp.toLp 2 (vR i) ∈ convexHull ℝ (verts : Set ℝ³) :=
-    subset_convexHull ℝ _ (by simp [verts])
-  have hin := h (subset_closure ⟨_, hmem, rfl⟩)
-  have hlt := inner_lt_of_mem_interior hn0 (M := d ⬝ᵥ vR j) (by
-    rintro y ⟨v, hv, rfl⟩
-    exact (hproj v).le.trans (hj v hv)) hin
-  refine lt_of_eq_of_lt ?_ hlt
-  -- the inner point, pulled back by the outer rotation
-  have hback : PoseLike.inner p (WithLp.toLp 2 (vR i)) =
-      O.toEuclideanLin (WithLp.toLp 2 (p.relativeRotation *ᵥ vR i + Oᵀ *ᵥ WithLp.ofLp (inject_xy p.innerOffset))) := by
-    rw [MatrixPose.inner_apply]
-    ext k
-    simp only [Matrix.toLpLin_apply, MatrixPose.relativeRotation, Matrix.mulVec_add, Matrix.mulVec_mulVec,
-      ← Matrix.mul_assoc, PiLp.add_apply, Pi.add_apply]
-    rw [← hOdef, hO', Matrix.one_mul, Matrix.one_mulVec]
-  rw [hback, hproj, hD, inner_toLp, dotProduct_add]
+  -- the direction in the frame of the projection
+  set m := O *ᵥ d with hm
+  have hm2 : m 2 = 0 := by rw [← hd, dotProduct_comm]; rfl
+  have hback : Oᵀ *ᵥ m = d := by rw [hm, Matrix.mulVec_mulVec, hO, Matrix.one_mulVec]
+  have hdot : ∀ x, d ⬝ᵥ (Oᵀ *ᵥ x) = m ⬝ᵥ x := fun x => by rw [Matrix.dotProduct_mulVec, Matrix.vecMul_transpose]
+  have hpos : 0 < m 0 ^ 2 + m 1 ^ 2 := by
+    refine lt_of_le_of_ne (by positivity) fun h0 => hd0 ?_
+    have h1 : m = 0 := by
+      funext k
+      fin_cases k
+      · exact pow_eq_zero_iff two_ne_zero |>.mp (by nlinarith [sq_nonneg (m 0), sq_nonneg (m 1)] : m 0 ^ 2 = 0)
+      · exact pow_eq_zero_iff two_ne_zero |>.mp (by nlinarith [sq_nonneg (m 0), sq_nonneg (m 1)] : m 1 ^ 2 = 0)
+      · exact hm2
+    rw [← hback, h1, Matrix.mulVec_zero]
+  -- a little further in this direction there is still a point of the outer shadow
+  have hin := h ⟨WithLp.toLp 2 (vR i), subset_convexHull ℝ _ (by simp [verts]), rfl⟩
+  set y := o + proj_xy (I.toEuclideanLin (WithLp.toLp 2 (vR i))) with hy
+  have hc : Continuous fun t : ℝ => y + t • (!₂[m 0, m 1] : EuclideanSpace ℝ (Fin 2)) := by fun_prop
+  have hev := (hc.tendsto' 0 y (by simp)).eventually (mem_interior_iff_mem_nhds.mp hin)
+  obtain ⟨t, ⟨p, hp, hpt⟩, ht⟩ := ((hev.filter_mono nhdsWithin_le_nhds).and (self_mem_nhdsWithin (s := Set.Ioi 0))).exists
+  have h0 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 0) hpt
+  have h1 := congrArg (fun z : EuclideanSpace ℝ (Fin 2) => z 1) hpt
+  simp [hy, proj_xy, Matrix.toLpLin_apply] at h0 h1
+  have hle := hj p hp
+  have e : d ⬝ᵥ WithLp.ofLp p = m ⬝ᵥ (O *ᵥ WithLp.ofLp p) := by rw [← hdot, Matrix.mulVec_mulVec, hO, Matrix.one_mulVec]
+  rw [e] at hle
+  rw [← Matrix.mulVec_mulVec, hdot, hdot]
+  refine lt_of_lt_of_le ?_ hle
+  have ht' := mul_pos (Set.mem_Ioi.mp ht) hpos
+  simp only [dotProduct, Fin.sum_univ_three, hm2, h0, h1]
+  simp
+  nlinarith
 
 /-! ### Symmetries of `PassageM` -/
 
@@ -123,50 +119,77 @@ theorem PassageM.perm {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : 
   rw [e, ← hj', hdot, hdot, hdot]
   exact hj
 
-theorem PassageM.mul_perm {n : Fin 3 → ℝ} {R C : Matrix (Fin 3) (Fin 3) ℝ} (h : PassageM n R)
-    (hC : ∀ i, ∃ i', C *ᵥ vR i = vR i') : PassageM n (R * C) := by
+/-- The reflection along `n`. -/
+noncomputable def refl (n : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ := 1 - (2 / (n ⬝ᵥ n)) • Matrix.vecMulVec n n
+
+/-- The left factor in the action of `S₃`: a reflection for odd permutations. -/
+noncomputable def lfac (n : Fin 3 → ℝ) (e : ℤˣ) : Matrix (Fin 3) (Fin 3) ℝ := if e = 1 then 1 else refl n
+
+/-- The action of `S₃` on the relative rotations at the view `n`. -/
+noncomputable def act (n : Fin 3 → ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (σ : Equiv.Perm (Fin 3)) : Matrix (Fin 3) (Fin 3) ℝ :=
+  lfac n σ.sign * R * σ.permMatrix ℝ
+
+theorem refl_mul_self {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) : refl n * refl n = 1 := by
+  have h : Matrix.vecMulVec n n * Matrix.vecMulVec n n = (n ⬝ᵥ n) • Matrix.vecMulVec n n := by
+    rw [Matrix.vecMulVec_mul_vecMulVec, Matrix.vecMulVec_smul]
+  simp only [refl, Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, Matrix.smul_mul, Matrix.mul_smul, h, smul_smul]
+  rw [div_mul_cancel₀ _ hn]
+  module
+
+theorem lfac_mul {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) (e e' : ℤˣ) : lfac n e * lfac n e' = lfac n (e' * e) := by
+  rcases Int.units_eq_one_or e with rfl | rfl <;> rcases Int.units_eq_one_or e' with rfl | rfl <;>
+    simp [lfac, refl_mul_self hn]
+
+theorem act_act {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) (R : Matrix (Fin 3) (Fin 3) ℝ) (σ τ : Equiv.Perm (Fin 3)) :
+    act n (act n R σ) τ = act n R (τ * σ) := by
+  simp only [act, map_mul, mul_comm τ.sign, ← lfac_mul hn, Matrix.permMatrix_mul, Matrix.mul_assoc]
+
+theorem refl_transpose (n : Fin 3 → ℝ) : (refl n)ᵀ = refl n := by
+  simp [refl, Matrix.transpose_sub, Matrix.transpose_smul, Matrix.transpose_vecMulVec]
+
+theorem det_refl {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) : (refl n).det = -1 := by
+  have h : ∀ c : ℝ, (1 - c • Matrix.vecMulVec n n).det = 1 - c * (n ⬝ᵥ n) := by
+    intro c
+    rw [Matrix.det_fin_three]
+    simp [Matrix.vecMulVec_apply, dotProduct, Fin.sum_univ_three]
+    ring
+  rw [refl, h, div_mul_cancel₀ _ hn]
+  norm_num
+
+theorem act_mem {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) {R : Matrix (Fin 3) (Fin 3) ℝ}
+    (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (σ : Equiv.Perm (Fin 3)) :
+    act n R σ ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
+  rw [Matrix.mem_specialOrthogonalGroup_iff] at hR ⊢
+  have hP : σ.permMatrix ℝ ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
+    rw [Matrix.mem_orthogonalGroup_iff, Matrix.transpose_permMatrix, ← Matrix.permMatrix_mul]; simp
+  have hS : refl n ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
+    rw [Matrix.mem_orthogonalGroup_iff, refl_transpose, refl_mul_self hn]
+  unfold act lfac
+  refine ⟨Submonoid.mul_mem _ (Submonoid.mul_mem _ ?_ hR.1) hP, ?_⟩
+  · split_ifs
+    exacts [Submonoid.one_mem _, hS]
+  · rw [Matrix.det_mul, Matrix.det_mul, hR.2, Matrix.det_permutation]
+    rcases Int.units_eq_one_or σ.sign with h | h <;> simp [h, det_refl hn]
+
+theorem PassageM.act {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : PassageM n R) (σ : Equiv.Perm (Fin 3)) :
+    PassageM n (act n R σ) := by
   obtain ⟨τ, h⟩ := h
   refine ⟨τ, fun d hd hd0 i => ?_⟩
-  obtain ⟨i', hi'⟩ := hC i
-  rw [← Matrix.mulVec_mulVec, hi']
+  obtain ⟨i', hi'⟩ := exists_vertex_perm σ i
+  have e : ∀ x, d ⬝ᵥ (lfac n σ.sign *ᵥ x) = d ⬝ᵥ x := by
+    intro x
+    unfold lfac
+    split_ifs
+    · rw [Matrix.one_mulVec]
+    · simp [refl, Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.vecMulVec_mulVec, dotProduct_sub, dotProduct_smul, hd]
+  rw [CompactSeptopert.act, Matrix.mul_assoc, ← Matrix.mulVec_mulVec, e, ← Matrix.mulVec_mulVec, Matrix.permMatrix_mulVec, hi']
   exact h d hd hd0 i'
 
-theorem c3Mat_vertex (k : Fin 3) (i : Fin 7) : ∃ i', SeptopertM18.c3Mat k *ᵥ vR i = vR i' := by
-  have h : ∀ k : Fin 3, ∀ i : Fin 7, ∃ i', ∀ l, V i (l + k) = V i' l := by decide
-  obtain ⟨i', hi⟩ := h k i
-  refine ⟨i', funext fun l => ?_⟩
-  have hl := hi l
-  simp only [vR]
-  rw [← hl]
-  fin_cases k <;> fin_cases l <;> simp [SeptopertM18.c3Mat, Matrix.mulVec, dotProduct, Fin.sum_univ_three, vR, Matrix.one_apply]
-
-theorem mirrorMat_vertex (k : Fin 3) (i : Fin 7) : ∃ i', SeptopertM18.mirrorMat k *ᵥ vR i = vR i' := by
-  have h : ∀ k : Fin 3, ∀ i : Fin 7, ∃ i', ∀ l, V i (k + k - l) = V i' l := by decide
-  obtain ⟨i', hi⟩ := h k i
-  refine ⟨i', funext fun l => ?_⟩
-  have hl := hi l
-  simp only [vR]
-  rw [← hl]
-  fin_cases k <;> fin_cases l <;> simp [SeptopertM18.mirrorMat, Matrix.mulVec, dotProduct, Fin.sum_univ_three, vR] <;> rfl
-
-/-- The half-turn about the view is `-1` on the directions perpendicular to it. -/
-theorem dot_halfTurnMat {n d : Fin 3 → ℝ} (hd : d ⬝ᵥ n = 0) (x : Fin 3 → ℝ) : d ⬝ᵥ (halfTurnMat n *ᵥ x) = -(d ⬝ᵥ x) := by
-  have e : halfTurnMat n *ᵥ x = (2 * (n ⬝ᵥ x) / ∑ k, n k ^ 2) • n - x := by
-    funext i
-    simp only [halfTurnMat, Matrix.mulVec, dotProduct, Fin.sum_univ_three, Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-    fin_cases i <;> simp <;> ring
-  rw [e, dotProduct_sub, dotProduct_smul, hd, smul_zero, zero_sub]
-
-theorem PassageM.tie {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : PassageM n R) (k : Fin 3) :
-    PassageM n (halfTurnMat n * R * SeptopertM18.mirrorQMat k) := by
-  obtain ⟨τ, h⟩ := h.mul_perm (mirrorMat_vertex k)
-  refine ⟨τ, fun d hd hd0 i => ?_⟩
-  have e : d ⬝ᵥ ((halfTurnMat n * R * SeptopertM18.mirrorQMat k) *ᵥ vR i) =
-      d ⬝ᵥ ((R * SeptopertM18.mirrorMat k) *ᵥ vR i) := by
-    rw [Matrix.mul_assoc, ← Matrix.mulVec_mulVec, dot_halfTurnMat hd, SeptopertM18.mirrorQMat, Matrix.mul_neg,
-      Matrix.neg_mulVec, dotProduct_neg, neg_neg]
-  rw [e]
-  exact h d hd hd0 i
+/-- Some element of the orbit has the largest trace. -/
+theorem exists_act_max {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) (R : Matrix (Fin 3) (Fin 3) ℝ) :
+    ∃ σ, ∀ τ, (CompactSeptopert.act n (CompactSeptopert.act n R σ) τ).trace ≤ (CompactSeptopert.act n R σ).trace := by
+  obtain ⟨σ, h⟩ := Finite.exists_max fun σ => (CompactSeptopert.act n R σ).trace
+  exact ⟨σ, fun τ => act_act hn R σ τ ▸ h _⟩
 
 /-! ### The view -/
 
@@ -217,123 +240,129 @@ theorem Passage.of_passageM {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ}
   rw [← turnMat_mulVec, ← hR, Matrix.smul_mulVec, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_add]
   exact mul_lt_mul_of_pos_left hj hq
 
-/-- The cell of `Cell.lean` in terms of the quaternion. -/
-theorem cell_of_inC3vCell {n : Fin 3 → ℝ} (hn : 0 < n ⬝ᵥ n) {R : Matrix (Fin 3) (Fin 3) ℝ} (h : SeptopertM18.InC3vCell n R)
-    {q₀ : ℝ} {u : Fin 3 → ℝ} (hq : 0 < qsq q₀ u) (hR : qsq q₀ u • R = turnMat q₀ u) : Cell n q₀ u := by
-  obtain ⟨h1, h2⟩ := h
-  have h1' : ∀ k, Matrix.trace (turnMat q₀ u * SeptopertM18.c3Mat k) ≤ Matrix.trace (turnMat q₀ u) := by
-    intro k
-    rw [← hR, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul]
-    exact mul_le_mul_of_nonneg_left (h1 k) hq.le
-  have h2' : ∀ k, Matrix.trace (halfTurnMat n * turnMat q₀ u * SeptopertM18.mirrorQMat k) ≤ Matrix.trace (turnMat q₀ u) := by
-    intro k
-    rw [← hR, Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul]
-    exact mul_le_mul_of_nonneg_left (h2 k) hq.le
+theorem trace_mul_permMatrix (A : Matrix (Fin 3) (Fin 3) ℝ) (σ : Equiv.Perm (Fin 3)) :
+    (A * σ.permMatrix ℝ).trace = ∑ j, A (σ j) j := by
+  rw [Matrix.trace_mul_comm]
+  simp [Matrix.trace, Matrix.mul_apply, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply]
+
+/-- The largest trace in the orbit, in terms of the quaternion. -/
+theorem cell_of_act_max {n : Fin 3 → ℝ} (hn : 0 < n ⬝ᵥ n) {R : Matrix (Fin 3) (Fin 3) ℝ}
+    (h : ∀ τ, (act n R τ).trace ≤ R.trace) {q₀ : ℝ} {u : Fin 3 → ℝ} (hq : 0 < qsq q₀ u) (hR : qsq q₀ u • R = turnMat q₀ u) :
+    Cell n q₀ u := by
+  have h' : ∀ τ : Equiv.Perm (Fin 3), ∑ j, (lfac n τ.sign * turnMat q₀ u) (τ j) j ≤ (turnMat q₀ u).trace := by
+    intro τ
+    rw [← trace_mul_permMatrix, ← hR, Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul]
+    exact mul_le_mul_of_nonneg_left (h τ) hq.le
+  have ht : (turnMat q₀ u).trace = 4 * q₀ ^ 2 - qsq q₀ u := by
+    simp [turnMat, Matrix.trace, Fin.sum_univ_three, qsq, dotProduct]; ring
   constructor
-  · have e1 := h1' 1
-    have e2 := h1' 2
-    simp [turnMat, SeptopertM18.c3Mat, Matrix.trace, Fin.sum_univ_three] at e1 e2
+  · have e1 := h' (finRotate 3)
+    have e2 := h' (finRotate 3).symm
+    rw [ht, Fin.sum_univ_three] at e1 e2
+    rw [show (finRotate 3).sign = 1 by decide, show finRotate 3 0 = 1 by decide, show finRotate 3 1 = 2 by decide,
+      show finRotate 3 2 = 0 by decide] at e1
+    rw [show Equiv.Perm.sign (finRotate 3).symm = 1 by decide, show (finRotate 3).symm 0 = 2 by decide,
+      show (finRotate 3).symm 1 = 0 by decide, show (finRotate 3).symm 2 = 1 by decide] at e2
+    simp [lfac, turnMat, qsq, dotProduct, Fin.sum_univ_three] at e1 e2
     have k1 : (|q₀| + |u 0 + u 1 + u 2|) ^ 2 ≤ (2 * |q₀|) ^ 2 := by
       rw [add_sq, mul_pow, sq_abs, sq_abs, mul_assoc, ← abs_mul]
       rcases abs_cases (q₀ * (u 0 + u 1 + u 2)) with ⟨h, _⟩ | ⟨h, _⟩ <;> rw [h] <;> nlinarith
-    have := abs_le_of_sq_le_sq' k1 (by positivity)
-    linarith [this.2]
+    linarith [(abs_le_of_sq_le_sq' k1 (by positivity)).2]
   · intro k
-    have hs : ∑ k, n k ^ 2 = n ⬝ᵥ n := by simp [dotProduct, sq]
-    have e := h2' k
-    have key : Matrix.trace (halfTurnMat n * turnMat q₀ u * SeptopertM18.mirrorQMat k) * (n ⬝ᵥ n) =
+    have e := h' (Equiv.swap (k + 1) (k + 2))
+    have key : (∑ j, (lfac n (Equiv.swap (k + 1) (k + 2)).sign * turnMat q₀ u) (Equiv.swap (k + 1) (k + 2) j) j) * (n ⬝ᵥ n) =
         2 * (q₀ * (n ⬝ᵥ mir k) + u ⬝ᵥ (mir k ⨯₃ n)) ^ 2 - qsq q₀ u * (n ⬝ᵥ n) := by
-      rw [Matrix.mul_assoc, Matrix.trace_mul_comm]
-      have hH : halfTurnMat n = (n ⬝ᵥ n)⁻¹ • ((2 : ℝ) • Matrix.vecMulVec n n) - 1 := by
-        ext i j
-        simp only [halfTurnMat, hs, Matrix.sub_apply, Matrix.smul_apply, Matrix.vecMulVec_apply, Matrix.one_apply, smul_eq_mul]
-        ring
-      rw [hH, Matrix.mul_sub, Matrix.mul_smul, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul, sub_mul,
-        mul_comm _ (n ⬝ᵥ n), ← mul_assoc, mul_inv_cancel₀ hn.ne', one_mul]
-      simp only [dotProduct, Fin.sum_univ_three, qsq, Matrix.trace_fin_three, Matrix.mul_apply, Matrix.vecMulVec_apply,
-        Matrix.smul_apply, Matrix.mul_one]
-      fin_cases k <;>
-        simp [turnMat, SeptopertM18.mirrorQMat, SeptopertM18.mirrorMat, mir, crossProduct] <;> ring
+      have hs : lfac n (Equiv.swap (k + 1) (k + 2)).sign = refl n := by
+        rw [Equiv.Perm.sign_swap ((by decide : ∀ k : Fin 3, k + 1 ≠ k + 2) k)]; simp [lfac]
+      have hm : ∀ i j, (refl n * turnMat q₀ u) i j * (n ⬝ᵥ n) =
+          (n ⬝ᵥ n) * turnMat q₀ u i j - 2 * n i * (n 0 * turnMat q₀ u 0 j + n 1 * turnMat q₀ u 1 j + n 2 * turnMat q₀ u 2 j) := by
+        intro i j
+        rw [refl, Matrix.sub_mul, Matrix.one_mul, Matrix.smul_mul, Matrix.sub_apply, Matrix.smul_apply, Matrix.mul_apply]
+        simp only [Matrix.vecMulVec_apply, Fin.sum_univ_three, smul_eq_mul]
+        field_simp
+      rw [hs, Finset.sum_mul]
+      simp only [hm, Fin.sum_univ_three]
+      fin_cases k <;> simp [turnMat, mir, crossProduct, qsq, dotProduct, Fin.sum_univ_three, Equiv.swap_apply_def] <;> ring
     have e' := mul_le_mul_of_nonneg_right e hn.le
-    rw [key] at e'
-    have ht : Matrix.trace (turnMat q₀ u) = 4 * q₀ ^ 2 - qsq q₀ u := by
-      simp [turnMat, Matrix.trace, Fin.sum_univ_three, qsq, dotProduct]; ring
-    rw [ht] at e'
+    rw [key, ht] at e'
     linarith
+
+/-- The matrix `4 q qᵀ` for the unit quaternion `q` of the rotation `R`; its entries are linear in `R`. -/
+def quatK (R : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
+  !![1 + R 0 0 + R 1 1 + R 2 2, R 2 1 - R 1 2, R 0 2 - R 2 0, R 1 0 - R 0 1;
+     R 2 1 - R 1 2, 1 + R 0 0 - R 1 1 - R 2 2, R 0 1 + R 1 0, R 0 2 + R 2 0;
+     R 0 2 - R 2 0, R 0 1 + R 1 0, 1 - R 0 0 + R 1 1 - R 2 2, R 1 2 + R 2 1;
+     R 1 0 - R 0 1, R 0 2 + R 2 0, R 1 2 + R 2 1, 1 - R 0 0 - R 1 1 + R 2 2]
+
+/-- `quatK R` has rank one. -/
+theorem quatK_mul {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (c i j : Fin 4) :
+    quatK R c c * quatK R i j = quatK R c i * quatK R c j := by
+  rw [Matrix.mem_specialOrthogonalGroup_iff] at hR
+  have h1 := (Matrix.mem_orthogonalGroup_iff (Fin 3) ℝ).mp hR.1
+  have h2 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hR.1
+  have h3 : R.adjugate = Rᵀ := by
+    calc R.adjugate = Rᵀ * R * R.adjugate := by rw [h2, Matrix.one_mul]
+      _ = Rᵀ := by rw [Matrix.mul_assoc, Matrix.mul_adjugate, hR.2, one_smul, Matrix.mul_one]
+  rw [Matrix.adjugate_fin_three] at h3
+  simp only [← Matrix.ext_iff, Fin.forall_fin_succ, Matrix.mul_apply, Fin.sum_univ_three] at h1 h2 h3
+  simp at h1 h2 h3
+  obtain ⟨⟨a1, a2, a3⟩, ⟨-, a4, a5⟩, -, -, a6⟩ := h1
+  obtain ⟨⟨b1, b2, b3⟩, ⟨-, b4, b5⟩, -, -, b6⟩ := h2
+  obtain ⟨⟨c1, c2, c3⟩, ⟨c4, c5, c6⟩, c7, c8, c9⟩ := h3
+  fin_cases c <;> fin_cases i <;> fin_cases j <;> simp [quatK] <;> linarith
+
+/-- A vector whose largest coordinate is at the place `i` is a multiple of some `ev i a b`. -/
+theorem exists_ev (u : Fin 3 → ℝ) (i : Fin 3) (h : ∀ k, |u k| ≤ |u i|) : ∃ a b, |a| ≤ 1 ∧ |b| ≤ 1 ∧ u i • ev i a b = u := by
+  have hdiv : ∀ k, |u k / u i| ≤ 1 := fun k => by rw [abs_div]; exact div_le_one_of_le₀ (h k) (abs_nonneg _)
+  have hmul : ∀ k, u i * (u k / u i) = u k := fun k => by
+    by_cases h0 : u i = 0
+    · have := h k
+      rw [h0, abs_zero] at this
+      simp [h0, abs_eq_zero.mp (le_antisymm this (abs_nonneg _))]
+    · field_simp
+  refine ⟨u (i + 1) / u i, u (i + 2) / u i, hdiv _, hdiv _, funext fun k => ?_⟩
+  fin_cases i <;> fin_cases k <;> simp [ev] <;> exact hmul _
 
 /-- A quaternion for a rotation, scaled so that its largest coordinate is `1`. -/
 theorem exists_quaternion (R : Matrix (Fin 3) (Fin 3) ℝ) (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) :
     ∃ (f : Fin 3) (a b t s : ℝ), |a| ≤ 1 ∧ |b| ≤ 1 ∧ (t = 1 ∧ |s| ≤ 1 ∨ s = 1 ∧ |t| ≤ 1) ∧
       0 < qsq t (s • ev f a b) ∧ qsq t (s • ev f a b) • R = turnMat t (s • ev f a b) := by
-  obtain ⟨chart, x, hx, y, hy, z, hz, -, rfl⟩ := CayleyAtlas.exists_bounded_chart_cayley R hR
-  rw [Set.mem_Icc, ← abs_le] at hx hy hz
-  have hd := cayleyDenom_ne x y z
-  have fin : ∀ (c : CayleyAtlas.ChartIndex) (t : ℝ) (u : Fin 3 → ℝ), qsq t u = cayleyDenom x y z →
-      (∀ i j, CayleyAtlas.chartMatrix c i i * (cayleyDenom x y z * cayleyMatrix x y z i j) = turnMat t u i j) →
-      0 < qsq t u ∧ qsq t u • (CayleyAtlas.chartMatrix c * cayleyMatrix x y z) = turnMat t u := by
-    intro c t u h1 h2
-    refine ⟨h1 ▸ cayleyDenom_pos x y z, ?_⟩
+  have hK := quatK_mul hR
+  obtain ⟨c, hc⟩ := Finite.exists_max fun c => quatK R c c
+  have hsum : quatK R 0 0 + quatK R 1 1 + quatK R 2 2 + quatK R 3 3 = 4 := by simp [quatK]; ring
+  have hpos : 0 < quatK R c c := by linarith [hc 0, hc 1, hc 2, hc 3]
+  -- the row `c`, scaled
+  set k := quatK R c c with hk
+  obtain ⟨q, hq⟩ : ∃ q : Fin 4 → ℝ, ∀ i, q i = quatK R c i / k := ⟨_, fun _ => rfl⟩
+  have hqq : ∀ i j, q i * q j = quatK R i j / k := fun i j => by
+    rw [hq, hq, div_mul_div_comm, ← hK, mul_div_mul_left _ _ hpos.ne']
+  have hqc : q c = 1 := by rw [hq, div_self hpos.ne']
+  have hq1 : ∀ i, |q i| ≤ 1 := fun i => by
+    rw [← sq_le_one_iff_abs_le_one, sq, hqq]
+    exact div_le_one_of_le₀ (hc i) hpos.le
+  have hu : ∀ u : Fin 3 → ℝ, u = ![q 1, q 2, q 3] → 0 < qsq (q 0) u ∧ qsq (q 0) u • R = turnMat (q 0) u := by
+    rintro u rfl
+    have e : qsq (q 0) ![q 1, q 2, q 3] = 4 / k := by
+      simp only [qsq, dotProduct, Fin.sum_univ_three, sq]
+      simp [hqq, ← add_div, ← add_assoc, hsum]
+    refine ⟨e ▸ by positivity, ?_⟩
+    rw [e]
     ext i j
-    rw [← h2, h1, Matrix.smul_apply, Matrix.mul_apply, smul_eq_mul, Finset.sum_eq_single i]
-    · ring
-    · intro k _ hk
-      simp [CayleyAtlas.chartMatrix, hk.symm]
-    · simp
-  have hm : ∀ i j, cayleyDenom x y z * cayleyMatrix x y z i j = turnMat 1 ![x, y, z] i j := by
-    intro i j
-    fin_cases i <;> fin_cases j <;> simp [cayleyMatrix, turnMat] <;> field_simp
-  fin_cases chart
-  · -- the quaternion 1 + (x, y, z)
-    have main : ∀ (f : Fin 3) (a b s : ℝ), |a| ≤ 1 → |b| ≤ 1 → |s| ≤ 1 → s • ev f a b = ![x, y, z] →
-        ∃ (f : Fin 3) (a b t s : ℝ), |a| ≤ 1 ∧ |b| ≤ 1 ∧ (t = 1 ∧ |s| ≤ 1 ∨ s = 1 ∧ |t| ≤ 1) ∧
-        0 < qsq t (s • ev f a b) ∧ qsq t (s • ev f a b) • (CayleyAtlas.chartMatrix 0 * cayleyMatrix x y z) =
-          turnMat t (s • ev f a b) := by
-      intro f a b s ha hb hs h
-      refine ⟨f, a, b, 1, s, ha, hb, Or.inl ⟨rfl, hs⟩, ?_⟩
-      rw [h]
-      refine fin 0 1 _ (by simp [qsq, cayleyDenom, dotProduct, Fin.sum_univ_three]; ring) fun i j => ?_
-      rw [hm]; simp [CayleyAtlas.chartMatrix]
-    have hdiv : ∀ c d : ℝ, |c| ≤ |d| → |c / d| ≤ 1 := fun c d h => by
-      rw [abs_div]; exact div_le_one_of_le₀ h (abs_nonneg _)
-    have hmul : ∀ c d : ℝ, |c| ≤ |d| → d * (c / d) = c := fun c d h => by
-      by_cases h0 : d = 0
-      · subst h0; rw [abs_zero] at h; simp [abs_eq_zero.mp (le_antisymm h (abs_nonneg _))]
-      · field_simp
-    obtain ⟨i, hi⟩ := Finite.exists_max fun i => |![x, y, z] i|
-    have i0 := hi 0
-    have i1 := hi 1
-    have i2 := hi 2
-    fin_cases i <;> simp at i0 i1 i2
-    · exact main 0 (y / x) (z / x) x (hdiv _ _ i1) (hdiv _ _ i2) hx (by simp [ev, hmul _ _ i1, hmul _ _ i2])
-    · exact main 1 (z / y) (x / y) y (hdiv _ _ i2) (hdiv _ _ i0) hy (by simp [ev, hmul _ _ i2, hmul _ _ i0])
-    · exact main 2 (x / z) (y / z) z (hdiv _ _ i0) (hdiv _ _ i1) hz (by simp [ev, hmul _ _ i0, hmul _ _ i1])
-  · refine ⟨0, -z, y, -x, 1, by rwa [abs_neg], hy, Or.inr ⟨rfl, by rwa [abs_neg]⟩, fin 1 _ _ ?_ fun i j => ?_⟩
-    · simp [qsq, cayleyDenom, dotProduct, Fin.sum_univ_three, ev]; ring
-    · rw [hm]; fin_cases i <;> fin_cases j <;> simp [CayleyAtlas.chartMatrix, turnMat, ev] <;> ring
-  · refine ⟨1, -x, z, -y, 1, by rwa [abs_neg], hz, Or.inr ⟨rfl, by rwa [abs_neg]⟩, fin 2 _ _ ?_ fun i j => ?_⟩
-    · simp [qsq, cayleyDenom, dotProduct, Fin.sum_univ_three, ev]; ring
-    · rw [hm]; fin_cases i <;> fin_cases j <;> simp [CayleyAtlas.chartMatrix, turnMat, ev] <;> ring
-  · refine ⟨2, -y, x, -z, 1, by rwa [abs_neg], hx, Or.inr ⟨rfl, by rwa [abs_neg]⟩, fin 3 _ _ ?_ fun i j => ?_⟩
-    · simp [qsq, cayleyDenom, dotProduct, Fin.sum_univ_three, ev]; ring
-    · rw [hm]; fin_cases i <;> fin_cases j <;> simp [CayleyAtlas.chartMatrix, turnMat, ev] <;> ring
+    fin_cases i <;> fin_cases j <;> simp [turnMat, sq, hqq] <;> simp [quatK] <;> ring
+  obtain ⟨i, hi, hts⟩ : ∃ i : Fin 3, (∀ k, |![q 1, q 2, q 3] k| ≤ |![q 1, q 2, q 3] i|) ∧
+      (q 0 = 1 ∧ |![q 1, q 2, q 3] i| ≤ 1 ∨ ![q 1, q 2, q 3] i = 1 ∧ |q 0| ≤ 1) := by
+    have hle : ∀ k, |![q 1, q 2, q 3] k| ≤ 1 := fun k => by fin_cases k <;> exact hq1 _
+    induction c using Fin.cases with
+    | zero =>
+      obtain ⟨i, hi⟩ := Finite.exists_max fun i => |![q 1, q 2, q 3] i|
+      exact ⟨i, hi, Or.inl ⟨hqc, hle i⟩⟩
+    | succ i =>
+      have h1 : ![q 1, q 2, q 3] i = 1 := by fin_cases i <;> exact hqc
+      exact ⟨i, fun k => by rw [h1, abs_one]; exact hle k, Or.inr ⟨h1, hq1 0⟩⟩
+  obtain ⟨a, b, ha, hb, hab⟩ := exists_ev _ i hi
+  exact ⟨i, a, b, q 0, _, ha, hb, hts, hu _ hab⟩
 
 /-! ### The theorem -/
-
-theorem halfTurnMat_mem {n : Fin 3 → ℝ} (hn : ∑ k, n k ^ 2 ≠ 0) :
-    halfTurnMat n ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
-  rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
-  constructor
-  · have : (halfTurnMat n)ᵀ = halfTurnMat n := by
-      ext i j
-      simp only [Matrix.transpose_apply, halfTurnMat, eq_comm (a := i)]
-      ring
-    rw [this]
-    exact halfTurnMat_mul_self n hn
-  · rw [Matrix.det_fin_three]
-    simp only [halfTurnMat, Fin.sum_univ_three] at hn ⊢
-    simp
-    field_simp
-    ring
 
 theorem not_passageM_of_allGood (H : AllGood) (n : Fin 3 → ℝ) (hn : n ≠ 0) (R : Matrix (Fin 3) (Fin 3) ℝ)
     (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) : ¬ PassageM n R := by
@@ -347,39 +376,26 @@ theorem not_passageM_of_allGood (H : AllGood) (n : Fin 3 → ℝ) (hn : n ≠ 0)
     rw [Matrix.transpose_submatrix, Matrix.submatrix_mul_equiv, hR.1, Matrix.submatrix_one_equiv]
   have hn2 : 0 < (![1, p, q] : Fin 3 → ℝ) ⬝ᵥ ![1, p, q] := by
     simp [dotProduct, Fin.sum_univ_three]; nlinarith [mul_self_nonneg p, mul_self_nonneg q]
-  have hs : ∑ k, (![1, p, q] : Fin 3 → ℝ) k ^ 2 ≠ 0 := by
-    have : ∑ k, (![1, p, q] : Fin 3 → ℝ) k ^ 2 = (![1, p, q] : Fin 3 → ℝ) ⬝ᵥ ![1, p, q] := by simp [dotProduct, sq]
-    rw [this]; exact hn2.ne'
-  obtain ⟨b, j, hcell⟩ := SeptopertM18.exists_c3v_reduction ![1, p, q] hs (R.submatrix σ σ)
-  obtain ⟨h2, hR2⟩ : PassageM ![1, p, q] (SeptopertM18.c3vCandidate ![1, p, q] (R.submatrix σ σ) b j) ∧
-      SeptopertM18.c3vCandidate ![1, p, q] (R.submatrix σ σ) b j ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
-    cases b
-    · exact ⟨h1.mul_perm (c3Mat_vertex j), Submonoid.mul_mem _ hR1 (SeptopertM18.c3Mat_mem j)⟩
-    · exact ⟨h1.tie j, Submonoid.mul_mem _ (Submonoid.mul_mem _ (halfTurnMat_mem hs) hR1) (SeptopertM18.mirrorQMat_mem j)⟩
-  obtain ⟨f, a, b', t, s, ha, hb, hts, hpos, hQ⟩ := exists_quaternion _ hR2
-  exact H p q hq hqp hp f a b' t s ha hb hts (cell_of_inC3vCell hn2 hcell hpos hQ) (Passage.of_passageM h2 hpos hQ)
+  obtain ⟨τ, hmax⟩ := exists_act_max hn2.ne' (R.submatrix σ σ)
+  obtain ⟨f, a, b, t, s, ha, hb, hts, hpos, hQ⟩ := exists_quaternion _ (act_mem hn2.ne' hR1 τ)
+  exact H p q hq hqp hp f a b t s ha hb hts (cell_of_act_max hn2 hmax hpos hQ) (Passage.of_passageM (h1.act τ) hpos hQ)
 
 /-- If the representatives in `AllGood` are not passages, the Septopert is not Rupert. -/
 theorem not_isRupert_of_allGood (H : AllGood) : ¬ IsRupert verts := by
-  intro hr
-  obtain ⟨inner, innerSO3, offset, outer, outerSO3, hshadow⟩ := (rupert_iff_rupert_set verts).mp hr
-  let p : MatrixPose := MatrixPose.mk ⟨inner, innerSO3⟩ ⟨outer, outerSO3⟩ offset
-  have hp : RupertPose p (convexHull ℝ (verts : Set ℝ³)) := by
-    change closure (innerShadow p _) ⊆ interior (outerShadow p _)
-    rw [p.inner_shadow_lemma, outerShadow]
-    repeat rw [← proj_xy_eq_proj_xyL]
-    exact hshadow
-  refine not_passageM_of_allGood H p.view ?_ p.relativeRotation (Noperts.Atlas.MatrixPose.relativeRotation_mem_SO3 p)
-    (passageM_of_rupertPose p hp)
-  intro h0
-  have := view_sq_sum p
-  rw [h0] at this
-  simp at this
+  rintro ⟨I, hI, o, O, hO, h⟩
+  have h1 := (Matrix.mem_orthogonalGroup_iff (Fin 3) ℝ).mp (Matrix.mem_specialOrthogonalGroup_iff.mp hO).1
+  have h2 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp (Matrix.mem_specialOrthogonalGroup_iff.mp hO).1
+  refine not_passageM_of_allGood H (O 2) ?_ (Oᵀ * I) ?_ (passageM_of_shadow h2 h)
+  · intro h0
+    simpa [Matrix.mul_apply, h0] using congrFun (congrFun h1 2) 2
+  · rw [Matrix.mem_specialOrthogonalGroup_iff] at hI hO ⊢
+    refine ⟨Submonoid.mul_mem _ ?_ hI.1, by rw [Matrix.det_mul, Matrix.det_transpose, hI.2, hO.2, one_mul]⟩
+    rw [Matrix.mem_orthogonalGroup_iff, Matrix.transpose_transpose, h2]
 
 theorem not_coplanar_verts : ¬ Coplanar ℝ (verts : Set ℝ³) := by
-  refine not_coplanar_of_det3_ne_zero (a := WithLp.toLp 2 (vR 0)) (b := WithLp.toLp 2 (vR 1)) (c := WithLp.toLp 2 (vR 2))
+  refine Noperts.not_coplanar_of_det3_ne_zero (a := WithLp.toLp 2 (vR 0)) (b := WithLp.toLp 2 (vR 1)) (c := WithLp.toLp 2 (vR 2))
     (d := WithLp.toLp 2 (vR 6)) (by simp [verts]) (by simp [verts]) (by simp [verts]) (by simp [verts]) ?_
-  simp [det3, Matrix.det_fin_three, vR, V]
+  simp [Noperts.det3, Matrix.det_fin_three, vR, V]
   norm_num
 
 /-- If the representatives in `AllGood` are not passages, the Septopert is a nopert. -/

@@ -76,7 +76,7 @@ theorem check_211 : check 2 1 true 40
   decide +kernel
 
 /-- **The Septopert is a nopert, if the local charts are correct.** -/
-theorem isNopert_of_local (hloc : ∀ k, LocalOK k) : IsNopert Septopert.intVerts :=
+theorem isNopert_of_local (hloc : ∀ k, LocalOK k) : IsNopert verts :=
   isNopert_of_checks hloc fun f kind hk neg => by
     interval_cases kind <;> fin_cases f <;> cases neg
     · exact ⟨_, _, check_000⟩
