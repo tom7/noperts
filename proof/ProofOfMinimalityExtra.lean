@@ -163,6 +163,7 @@ public import MinimalityExtra.MirrorTip
 public import MinimalityExtra.LongerChord
 public import MinimalityExtra.AcuteAngle
 public import MinimalityExtra.TipFaceView
+public import MinimalityExtra.OuterFaceOrder
 public import MinimalityExtra.EdgeSlab
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
@@ -2218,3 +2219,17 @@ theorem MinimalityExtra.twoEdgesNextToTheTipIsLocallyRupert : MinimalityExtra.Tw
 
 /-- info: 'MinimalityExtra.twoEdgesNextToTheTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoEdgesNextToTheTipIsLocallyRupert
+
+-- The outer faces of a tetrahedron with three caps.
+/-- info: 'MinimalityExtra.outerFacesOfTricappedNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.outerFacesOfTricappedNoperts
+
+-- The interval lemma, and an example of the type.
+/-- info: 'Minimality.TricappedInterval.interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedInterval.interval
+
+/-- info: 'Minimality.TricappedInterval.folds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedInterval.folds
+
+/-- info: 'Minimality.TricappedInterval.example30_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedInterval.example30_isLocallyRupert
