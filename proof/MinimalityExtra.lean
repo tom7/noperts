@@ -6841,6 +6841,97 @@ def OuterFacesOfTricappedNoperts : Prop :=
 
 end OuterFaces
 
+section HubInFront
+
+/-! ## Views of a tetrahedron with three caps in which the hub is in front
+
+The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, as in `OuterFacesOfTricappedNoperts`. The vertex `0` is the *hub*, and `123` is the *base*. We look
+from the side where the base is hidden. The height of a vertex is its scalar product with the direction `u` to the observer. The solid has many symmetries: every permutation of `1`, `2`, `3`, with the
+corresponding permutation of the caps, gives a solid of the same kind. So each statement is true for six numberings. -/
+
+open scoped RealInnerProductSpace
+
+/-- The faces in `A` are visible for an observer in the direction `u`, and those in `B` are hidden. -/
+def ShowsFaces (x : Fin 7 → ℝ³) (u : ℝ³) (A B : Finset (Finset (Fin 7))) : Prop :=
+  (∀ t ∈ A, ∃ m, IsOuterNormal x t m ∧ 0 < ⟪m, u⟫) ∧ ∀ t ∈ B, ∃ m, IsOuterNormal x t m ∧ ⟪m, u⟫ < 0
+
+/-- **Heights next to a low cap.** The base is hidden.
+* If a cap is not higher than its two neighbors in the base, then the third corner of the base is higher than the cap. (The two faces with the hub and the cap are visible, the outer face is hidden.)
+* It is impossible that two caps are both not higher than any corner of the base.
+* If the cap `4` is not higher than the cap `6`, and `6` is not higher than the corner `3`, then the corner `1` between the two caps is lower than `6`.
+
+Every such solid has these properties, also if it is locally Rupert.
+
+Why: Write a cap as a combination of the hub and the corners of the base. The height of the hub can be eliminated, since the direction `u` goes from a point of the base plane to the hub. The result is a linear
+equation for the heights of the cap and of the three corners, with a positive constant `⟪u, u⟫`. Only the coefficient of the opposite corner is negative. This is the first part. If two caps are low, we have two such
+equations. Their product contradicts the convexity at the edge between the two caps. The third part follows from the other two. -/
+def HeightsNextToALowCap : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (u : ℝ³),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    (ShowsFaces x u {{0, 1, 6}, {0, 3, 6}} {{1, 2, 3}, {1, 3, 6}} → ⟪u, x 6⟫ ≤ ⟪u, x 1⟫ → ⟪u, x 6⟫ ≤ ⟪u, x 3⟫ → ⟪u, x 6⟫ < ⟪u, x 2⟫) ∧
+    (ShowsFaces x u {{0, 1, 4}, {0, 2, 4}, {0, 1, 6}, {0, 3, 6}} {{1, 2, 3}, {1, 2, 4}, {1, 3, 6}} →
+      ¬ (∀ c ∈ ({4, 6} : Finset (Fin 7)), ∀ a ∈ ({1, 2, 3} : Finset (Fin 7)), ⟪u, x c⟫ ≤ ⟪u, x a⟫) ∧
+      (⟪u, x 4⟫ ≤ ⟪u, x 6⟫ → ⟪u, x 6⟫ ≤ ⟪u, x 3⟫ → ⟪u, x 1⟫ < ⟪u, x 6⟫))
+
+/-- **Three comparisons of heights decide a hexagon.** All six faces at the hub are visible, and the other four are hidden. So the outline is the hexagon `2, 4, 1, 6, 3, 5`. Suppose that the cap `6` is higher than the
+cap `4`, and lower than its neighbor `3` and the cap `5`. If the solid is not locally Rupert, then
+
+* the corners `1` and `2` are lower than `4`. So `2`, `4`, `1` are lower than `6`, and `3`, `5` are higher.
+* On the screen, `6` is not a farthest corner from the line through `2` and `5`: One of its neighbors `1` and `3` is farther. (`g` is a linear function on the screen that is constant on this line.)
+
+In other words, the solid is locally Rupert if we have the three comparisons, and `1` and `3` are not farther than `6` from the line through `2` and `5`.
+
+Why: By `HeightsNextToALowCap`, `1` is lower than `6`. The outline does not have one hill, so there are two separate peaks. If `4` is not a peak, then `2` is one, and `5` is lower than its neighbors `2` and `3`. But then `1` is higher
+than `5`. So `4` is a peak. For the second part, the level of `6` meets the outline only in `6` and in the opposite side (`LevelLineOfRimIsLocallyRupert`). -/
+def ThreeHeightsOfAHexagon : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (u : ℝ³),
+    ShowsFaces x u {{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}} {{1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} →
+    ⟪u, x 4⟫ < ⟪u, x 6⟫ → ⟪u, x 6⟫ < ⟪u, x 3⟫ → ⟪u, x 6⟫ < ⟪u, x 5⟫ →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    (⟪u, x 1⟫ < ⟪u, x 4⟫ ∧ ⟪u, x 2⟫ < ⟪u, x 4⟫) ∧
+    ∀ g : ℝ³, ⟪g, u⟫ = 0 → ⟪g, x 5⟫ = ⟪g, x 2⟫ → ⟪g, x 2⟫ < ⟪g, x 6⟫ → ⟪g, x 6⟫ < ⟪g, x 1⟫ ∨ ⟪g, x 6⟫ < ⟪g, x 3⟫
+
+/-- The view along `u` in which the hub and the cap `6` are inside the outline `2, 4, 1, 3, 5`, and the corner `3` is lower than the cap `5` and higher than the cap `4`. -/
+def IsPentagonWithRisingSide (x : Fin 7 → ℝ³) (u : ℝ³) : Prop :=
+  ShowsFaces x u {{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 3, 6}} {{1, 2, 3}, {1, 2, 4}, {2, 3, 5}} ∧
+    ⟪u, x 4⟫ < ⟪u, x 3⟫ ∧ ⟪u, x 3⟫ < ⟪u, x 5⟫
+
+/-- **The order of the corners `1` and `3` is the same in all views of one kind.** Take all views in which the outline is the pentagon `2, 4, 1, 3, 5`, with the hub and the cap `6` in front, and in which `3` is lower than `5` and higher than `4`.
+* If the solid is not locally Rupert, then `1` and `3` never have the same height in such a view. If `1` is lower than `3` in one of the views, then it is lower in all of them, and then `1` and `2` are lower than `4`.
+* Write the caps `5` and `4` as combinations `x 0 + b₂ • x 2 + b₃ • x 3 = d • x 1 + D • x 5` and `x 0 + c₁ • x 1 + c₂ • x 2 = e • x 3 + E • x 4`. If `c₂ ≤ b₂`, then `1` is lower than `3` in all these views. This is true also for solids that
+  are locally Rupert.
+
+Why: If `1` is lower than `3`, the heights rise from `1` to `3` to `5`. The outline has five corners and does not have one hill, so `4` is a peak. So `1` is not between `4` and `3`: It is lower than `4`, or not lower than `3`. On a segment
+between two views the heights change continuously, so `1` cannot jump. For the second part, suppose that `1` is not lower than `3`. The equation for the cap `4` in `HeightsNextToALowCap` says that `2` is lower than `3`.
+The difference of the two combinations gives `(b₂ - c₂) (h₂ - h₃) > 0` for the heights `h₂`, `h₃` of `2` and `3`. -/
+def TwoCornersKeepTheirOrder : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (¬ IsLocallyRupert (Finset.univ.image x) → ∀ u, IsPentagonWithRisingSide x u → ⟪u, x 1⟫ ≠ ⟪u, x 3⟫ ∧
+      (⟪u, x 1⟫ < ⟪u, x 3⟫ → ∀ v, IsPentagonWithRisingSide x v → ⟪v, x 1⟫ < ⟪v, x 4⟫ ∧ ⟪v, x 2⟫ < ⟪v, x 4⟫)) ∧
+    ∀ b₂ b₃ d D c₁ c₂ e E : ℝ, x 0 + b₂ • x 2 + b₃ • x 3 = d • x 1 + D • x 5 → 1 + b₂ + b₃ = d + D →
+      x 0 + c₁ • x 1 + c₂ • x 2 = e • x 3 + E • x 4 → 1 + c₁ + c₂ = e + E → c₂ ≤ b₂ →
+      ∀ u, IsPentagonWithRisingSide x u → ⟪u, x 1⟫ < ⟪u, x 3⟫
+
+/-- **A view along the face `025`.** Look along the plane of the face `025`, so that the hub is seen on the side from `2` to the cap `5`. The other five faces at the hub and the face `136` are visible, and `123`, `124`, `235` are hidden.
+So the shadow is the pentagon `2, 4, 1, 3, 5`. Suppose that `3` is lower than the cap `5` and higher than the cap `4`. As in `TwoCornersKeepTheirOrder`, write
+`x 0 + b₂ • x 2 + b₃ • x 3 = d • x 1 + D • x 5` and `x 0 + c₁ • x 1 + c₂ • x 2 = e • x 3 + E • x 4`. If `b₃ < d` and `c₂ ≤ b₂`, then the solid is locally Rupert.
+
+All these views are in one plane. So for a given solid this is a test with one unknown number, and all conditions on it are linear inequalities.
+
+Why: Tilt the view a little so that the face `025` is visible. By `TwoCornersKeepTheirOrder` the corners `1`, `4`, `2` are lower than `3`, and `5` is higher (or there is one hill). Before the tilt, the distances of `1` and `3` from the
+side with `2`, `0` and `5` have the ratio `b₃ / d`. So `3` is the farthest corner from this side, also after a small tilt, and `LevelLineOfRimIsLocallyRupert` applies. -/
+def ViewAlongAHubFaceIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (u : ℝ³) (b₂ b₃ d D c₁ c₂ e E : ℝ),
+    ShowsFaces x u {{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 3, 5}, {0, 3, 6}, {1, 3, 6}} {{1, 2, 3}, {1, 2, 4}, {2, 3, 5}} →
+    (∃ m, IsOuterNormal x {0, 2, 5} m ∧ ⟪m, u⟫ = 0) →
+    ⟪u, x 4⟫ < ⟪u, x 3⟫ → ⟪u, x 3⟫ < ⟪u, x 5⟫ →
+    x 0 + b₂ • x 2 + b₃ • x 3 = d • x 1 + D • x 5 → 1 + b₂ + b₃ = d + D →
+    x 0 + c₁ • x 1 + c₂ • x 2 = e • x 3 + E • x 4 → 1 + c₁ + c₂ = e + E →
+    b₃ < d → c₂ ≤ b₂ → IsLocallyRupert (Finset.univ.image x)
+
+end HubInFront
+
 section MirrorViews
 
 open scoped RealInnerProductSpace
@@ -7264,6 +7355,20 @@ def TwoParallelTrianglesNopertHasEqualProducts : Prop :=
   ∀ (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m : ℝ), LinearIndependent ℝ p → 0 < m → (∀ i, m < h i ∧ h i < 1) → 1 + m < h 0 + h 1 + h 2 →
     ¬ IsRupert (twoParallelTriangles p h m) → 1 / 2 ≤ m ∧ ⟪p 0, p 1⟫ ≤ 0 ∧ ⟪p 0, p 1⟫ = ⟪p 1, p 2⟫ ∧ ⟪p 1, p 2⟫ = ⟪p 0, p 2⟫
 
+/-- **Two parallel triangles and a tip: three families of inequalities.** Suppose that such a solid is not Rupert. By `TwoParallelTrianglesNopertHasEqualProducts` the products `⟪p i, p j⟫` have one value `-t`.
+Write `W i = ‖p i‖² + t` and `R = h 0 + h 1 + h 2 - m - 1`. Then the three inequalities hold for all orders `i`, `j`, `k` of the three indices. The coefficients and the lengths are arbitrary.
+
+Why: Each inequality comes from one direction. If the inequality fails, then there is a view with one hill close to this direction.
+The first one: along `(h i + m - 1) p i + (h j - m) p j + (h k - m) p k`. The outline has the four vertices `p i`, `p j`, `H - m p i`, `p k`, and the diagonal from `p i` is in front of the other one.
+The second one: along `W j p i + W i p j`, where `p i` and `p j` have the same depth. The first inequality gives the outline with five vertices.
+The third one: from `p k` to `H - m p j`. These two vertices are at the same place in the picture, and a small tilt hides `p k`. -/
+def TwoParallelTrianglesNopertInequalities : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m t : ℝ), LinearIndependent ℝ p → 0 < m → (∀ i, m < h i ∧ h i < 1) → 1 + m < h 0 + h 1 + h 2 → t = -⟪p 0, p 1⟫ →
+    ¬ IsRupert (twoParallelTriangles p h m) → ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k →
+    (h j - m) * (‖p j‖ ^ 2 + t) ≤ (h i + m - 1) * (‖p i‖ ^ 2 + t) ∧
+    t * (h 0 + h 1 + h 2 - m - 1) * ((‖p i‖ ^ 2 + t) + (‖p j‖ ^ 2 + t)) ≤ (h i + h j - m - 1) * ((‖p i‖ ^ 2 + t) * (‖p j‖ ^ 2 + t)) ∧
+    h i * (h i - m) * (‖p i‖ ^ 2 + t) ≤ (1 - h j) * (h j - m) * (‖p j‖ ^ 2 + t) + h k * (1 - h k) * (‖p k‖ ^ 2 + t) + t * (h 0 + h 1 + h 2 - m - 1) ^ 2
+
 /-- **Uniqueness of the family of the Septopert among solids with two parallel triangles.** Let the coefficients be close to those of the Septopert, which has `h i = 11 / 14` and `h i - m = 2 / 7`:
 `774/1000 ≤ h i ≤ 808/1000` and `253/1000 ≤ h i - m ≤ 305/1000`. The vectors `p i` are arbitrary, with any lengths and angles. If the solid is not Rupert, then it is in the family of the Septopert: the three `h i` are equal,
 and the three vectors have the same length and the same angles.
@@ -7274,6 +7379,18 @@ fit, then the lengths of `p i` and `p j` differ by a certain amount, and `ChordA
 the direction where `p k` and `p j` have the same depth. Otherwise there is a view with one hill. -/
 def TwoParallelTrianglesNearSeptopertAreRupertOrSymmetric : Prop :=
   ∀ (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m : ℝ), LinearIndependent ℝ p → (∀ i, 774 / 1000 ≤ h i ∧ h i ≤ 808 / 1000) → (∀ i, 253 / 1000 ≤ h i - m ∧ h i - m ≤ 305 / 1000) →
+    ¬ IsRupert (twoParallelTriangles p h m) →
+    (h 0 = h 1 ∧ h 1 = h 2) ∧ (‖p 0‖ = ‖p 1‖ ∧ ‖p 1‖ = ‖p 2‖) ∧ ⟪p 0, p 1⟫ = ⟪p 1, p 2⟫ ∧ ⟪p 1, p 2⟫ = ⟪p 0, p 2⟫
+
+/-- **Uniqueness of the family of the Septopert among all solids with two parallel triangles and a tip.** There is no bound for the coefficients, the lengths, or the angles. If the solid is not Rupert, then it is in the
+family of the Septopert: the three `h i` are equal, and the three vectors have the same length and the same angles.
+
+Why: By `TwoParallelTrianglesNopertHasEqualProducts` and `TwoParallelTrianglesNopertInequalities` there are many inequalities between the coefficients and the lengths. By `TwoParallelTrianglesReflectionIsRupert` the longer
+of two vectors has the smaller coefficient. Suppose that the `h i` are not all equal. If one of the `h i - m` is small, then two sides of a copy slide along two sides of the solid. Otherwise take the shortest vector `p i`
+and the longest vector `p j`, and let `p k` be the third one. Then the copy fits with two different views perpendicular to `p k`, or `ChordAndTwoVerticesIsRupert` applies to the chord from `p i` to `p j`.
+That one of these two passages always works is an inequality in four variables. It is checked with natural numbers on 6263 boxes. `TwoParallelTrianglesNearSeptopertAreRupertOrSymmetric` does not need this computation. -/
+def TwoParallelTrianglesAreRupertOrSymmetric : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m : ℝ), LinearIndependent ℝ p → 0 < m → (∀ i, m < h i ∧ h i < 1) → 1 + m < h 0 + h 1 + h 2 →
     ¬ IsRupert (twoParallelTriangles p h m) →
     (h 0 = h 1 ∧ h 1 = h 2) ∧ (‖p 0‖ = ‖p 1‖ ∧ ‖p 1‖ = ‖p 2‖) ∧ ⟪p 0, p 1⟫ = ⟪p 1, p 2⟫ ∧ ⟪p 1, p 2⟫ = ⟪p 0, p 2⟫
 

@@ -173,6 +173,9 @@ public import MinimalityExtra.ReciprocalViews
 public import MinimalityExtra.LeverInAnyDirection
 public import MinimalityExtra.EdgeToTheCap
 public import MinimalityExtra.ParallelTrianglesBox
+public import MinimalityExtra.ParallelTrianglesSlideCloses
+public import MinimalityExtra.ParallelTrianglesCoverCloses
+public import MinimalityExtra.HubInFront
 public import MinimalityExtra.TiltedRoof
 public import MinimalityExtra.ContactMirror
 public import MinimalityExtra.AffineFamilyNear
@@ -2377,3 +2380,47 @@ theorem MinimalityExtra.twoParallelTrianglesNearSeptopertAreRupertOrSymmetric : 
 
 /-- info: 'MinimalityExtra.twoParallelTrianglesNearSeptopertAreRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesNearSeptopertAreRupertOrSymmetric
+
+theorem MinimalityExtra.twoParallelTrianglesNopertInequalities : MinimalityExtra.TwoParallelTrianglesNopertInequalities := by
+  intro p h m t hli hm hh hR ht hN i j k hij hjk hik
+  obtain ⟨t', h1, h2, h3, H⟩ := MinimalityExtra.ParallelTriangles.rows_of_not_isRupert
+    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hm (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 1).2 (hh 2).2 hR hN
+  obtain rfl : t = t' := by linarith
+  have key : ∀ {x y z X Y Z : ℝ}, MinimalityExtra.ParallelTriangles.OrderedRows x y z m t X Y Z → x + y + z = h 0 + h 1 + h 2 →
+      (y - m) * Y ≤ (x + m - 1) * X ∧ t * (h 0 + h 1 + h 2 - m - 1) * (X + Y) ≤ (x + y - m - 1) * (X * Y) ∧
+      x * (x - m) * X ≤ (1 - y) * (y - m) * Y + z * (1 - z) * Z + t * (h 0 + h 1 + h 2 - m - 1) ^ 2 := by
+    intro x y z X Y Z O e
+    rw [← e]; exact ⟨O.q, O.k, O.e⟩
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> first
+    | exact absurd rfl hij
+    | exact absurd rfl hjk
+    | exact absurd rfl hik
+    | exact key H.r012 (show h 0 + h 1 + h 2 = _ by ring)
+    | exact key H.r021 (show h 0 + h 2 + h 1 = _ by ring)
+    | exact key H.r102 (show h 1 + h 0 + h 2 = _ by ring)
+    | exact key H.r120 (show h 1 + h 2 + h 0 = _ by ring)
+    | exact key H.r201 (show h 2 + h 0 + h 1 = _ by ring)
+    | exact key H.r210 (show h 2 + h 1 + h 0 = _ by ring)
+
+theorem MinimalityExtra.twoParallelTrianglesAreRupertOrSymmetric : MinimalityExtra.TwoParallelTrianglesAreRupertOrSymmetric :=
+  fun p _ _ hli hm h hR hN => MinimalityExtra.ParallelTriangles.symmetric_of_not_isRupert MinimalityExtra.ParallelTriangles.slideCloses MinimalityExtra.ParallelTriangles.coverCloses
+    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hm (h 0).1 (h 1).1 (h 2).1 (h 0).2 (h 1).2 (h 2).2 hR hN
+
+/-- info: 'MinimalityExtra.twoParallelTrianglesNopertInequalities' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesNopertInequalities
+
+/-- info: 'MinimalityExtra.twoParallelTrianglesAreRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesAreRupertOrSymmetric
+
+-- Views of a tetrahedron with three caps in which the hub is in front.
+/-- info: 'MinimalityExtra.heightsNextToALowCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsNextToALowCap
+
+/-- info: 'MinimalityExtra.threeHeightsOfAHexagon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeHeightsOfAHexagon
+
+/-- info: 'MinimalityExtra.twoCornersKeepTheirOrder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoCornersKeepTheirOrder
+
+/-- info: 'MinimalityExtra.viewAlongAHubFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewAlongAHubFaceIsLocallyRupert
