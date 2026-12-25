@@ -20,14 +20,14 @@ namespace RigidCells
 
 open Robust MinimalityExtra MinimalityExtra.NearCover ThreefoldNear
 
-variable {v : Fin 7 → V3} {sd : List (V3 × Fin 7)} {q : Fin 3 → ℝ³}
+variable {nv : ℕ} {v : Fin nv → V3} {sd : List (V3 × Fin nv)} {q : Fin 3 → ℝ³}
 
 /-- A tree of triangles. `cut i m μ β γ` puts a new corner `m`, `μ m = β y + γ z`, on the edge `y z` opposite to the corner `i`. -/
 inductive Tree where
   | cut (i : ℕ) (m : V3) (μ β γ : ℕ) (l r : Tree)
   | leaf (k : ℕ)
 
-def Good (v : Fin 7 → V3) (sd : List (V3 × Fin 7)) (c : ℝ) (q : Fin 3 → ℝ³) (u : ℝ³) : Prop := Rigid v sd u ∨ Degenerate c q u
+def Good (v : Fin nv → V3) (sd : List (V3 × Fin nv)) (c : ℝ) (q : Fin 3 → ℝ³) (u : ℝ³) : Prop := Rigid v sd u ∨ Degenerate c q u
 
 /-! ### Degenerate views -/
 
@@ -142,14 +142,18 @@ theorem zOK_sound {ed : Fin 3 → V3} {n a b : ℕ} (hco : Coord ed n q) (hb : 0
 At the view `E` along an edge the vertices `P` and `Q` have the same shadow. In a direction `m` in which they are extreme both have to move
 outward. The one that moves less is known from the sign of a linear form of `ω`. There are two such directions, so there are four cases. -/
 
+section Certificates
+
+variable [NeZero nv]
+
 def full : Msk := (true, true, true)
 
 /-- The row ends at the vertex `p` with the shadow of `q`, and `q` moves at least as much as `p` if `0 ≤ g · ω` for `g ∈ H`. -/
-def pairOK (v : Fin 7 → V3) (E : V3) (ks : List ℕ) (H : List V3) (p q : Fin 7) (r : Rw) : Bool :=
+def pairOK (v : Fin nv → V3) (E : V3) (ks : List ℕ) (H : List V3) (p q : Fin nv) (r : Rw nv) : Bool :=
   decide (r.p = p) && rowOK v [q] (E, E, E) full r &&
     H.any fun g => ks.any fun k => veq (cr (sub (v q) (v p)) (cr r.c E)) (smul3 k g)
 
-def edgeOK (v : Fin 7 → V3) (tab : List Rw) (E : V3) (ks : List ℕ) (P Q : Fin 7) (C : Cell) (H : List V3) : Bool :=
+def edgeOK (v : Fin nv → V3) (tab : List (Rw nv)) (E : V3) (ks : List ℕ) (P Q : Fin nv) (C : Cell) (H : List V3) : Bool :=
   veq C.a E && veq C.b E && veq C.c E && decide (full ∈ C.ms) && loadsOK v tab C &&
     [C.U₀, C.U₁, C.U₂].all (setOK (fun r => rowOK v [] (E, E, E) full r || pairOK v E ks H P Q r || pairOK v E ks H Q P r) tab)
 
@@ -157,7 +161,8 @@ theorem pair_val (E c P Q : V3) (t : ℝ) (ω τ : ℝ³) :
     val c Q (pt (E, E, E) t t t) ω τ - val c P (pt (E, E, E) t t t) ω τ = 3 * t * ip (cr (sub Q P) (cr c E)) ω := by
   rw [val_eq, val_eq]; simp [ip, sub, cr, toR, pt]; ring
 
-theorem pair_out {E : V3} {ks : List ℕ} {H : List V3} {p q : Fin 7} {r : Rw} (h : pairOK v E ks H p q r = true) {t : ℝ} (ht : 0 < t) {ω τ : ℝ³}
+omit [NeZero nv] in
+theorem pair_out {E : V3} {ks : List ℕ} {H : List V3} {p q : Fin nv} {r : Rw nv} (h : pairOK v E ks H p q r = true) {t : ℝ} (ht : 0 < t) {ω τ : ℝ³}
     (hH : ∀ g ∈ H, 0 ≤ ip g ω) (hv : 0 < val r.c (v r.p) (pt (E, E, E) t t t) ω τ) : Out v (pt (E, E, E) t t t) ω τ := by
   simp only [pairOK, Bool.and_eq_true, decide_eq_true_eq, List.any_eq_true] at h
   obtain ⟨⟨rfl, h1⟩, g, hg, k, -, h2⟩ := h
@@ -167,7 +172,7 @@ theorem pair_out {E : V3} {ks : List ℕ} {H : List V3} {p q : Fin 7} {r : Rw} (
   push_cast
   positivity
 
-theorem edge_out {tab : List Rw} {E : V3} {ks : List ℕ} {P Q : Fin 7} {C : Cell} {H : List V3} (h : edgeOK v tab E ks P Q C H = true) {t : ℝ} (ht : 0 < t) {ω : ℝ³} (h0 : ω ≠ 0)
+theorem edge_out {tab : List (Rw nv)} {E : V3} {ks : List ℕ} {P Q : Fin nv} {C : Cell} {H : List V3} (h : edgeOK v tab E ks P Q C H = true) {t : ℝ} (ht : 0 < t) {ω : ℝ³} (h0 : ω ≠ 0)
     (hH : ∀ g ∈ H, 0 ≤ ip g ω) (τ : ℝ³) : Out v (pt (E, E, E) t t t) ω τ := by
   obtain ⟨a, b, c, ms, U₀, U₁, U₂, cs⟩ := C
   simp only [edgeOK, Bool.and_eq_true, decide_eq_true_eq, List.all_cons, List.all_nil, and_true] at h
@@ -184,11 +189,11 @@ theorem edge_out {tab : List Rw} {E : V3} {ks : List ℕ} {P Q : Fin 7} {C : Cel
   · exact pair_out k ht hH hv
 
 /-- The four cells are for the four cases of the signs of `g₀ · ω` and `g₁ · ω`. -/
-def edgesOK (v : Fin 7 → V3) (tab : List Rw) (E : V3) (ks : List ℕ) (P Q : Fin 7) (g₀ g₁ : V3) (l : List Cell) : Bool :=
+def edgesOK (v : Fin nv → V3) (tab : List (Rw nv)) (E : V3) (ks : List ℕ) (P Q : Fin nv) (g₀ g₁ : V3) (l : List Cell) : Bool :=
   all2 (fun σ k => edgeOK v tab E ks P Q (l.getD k ⟨E, E, E, [], 0, 0, 0, []⟩) [smul3 σ.1 g₀, smul3 σ.2.1 g₁])
     [(1, 1, 0), (-1, 1, 0), (1, -1, 0), (-1, -1, 0)] [0, 1, 2, 3]
 
-theorem edge_view {tab : List Rw} {E : V3} {ks : List ℕ} {P Q : Fin 7} {g₀ g₁ : V3} {l : List Cell} (h : edgesOK v tab E ks P Q g₀ g₁ l = true)
+theorem edge_view {tab : List (Rw nv)} {E : V3} {ks : List ℕ} {P Q : Fin nv} {g₀ g₁ : V3} {l : List Cell} (h : edgesOK v tab E ks P Q g₀ g₁ l = true)
     {t : ℝ} (ht : 0 < t) : Rigid v sd (pt (E, E, E) t t t) := by
   intro ω τ h0
   left
@@ -234,7 +239,7 @@ def extraOK (E : V3) (X : List Cell) (x : V3 × V3) : Bool :=
   (veq x.1 E && veq x.2 E) || X.any fun C => decide (full ∈ C.ms) && veq C.b C.c &&
     ((veq C.a x.1 && veq C.b x.2) || (veq C.a x.2 && veq C.b x.1))
 
-theorem extraOK_sound {tab : List Rw} {E : V3} {X : List Cell} (hE : ∀ t : ℝ, 0 < t → Rigid v sd (pt (E, E, E) t t t))
+theorem extraOK_sound {tab : List (Rw nv)} {E : V3} {X : List Cell} (hE : ∀ t : ℝ, 0 < t → Rigid v sd (pt (E, E, E) t t t))
     (hX : ∀ C ∈ X, loadsOK v tab C = true ∧ rowsOK v sd tab C = true) {x : V3 × V3} (h : extraOK E X x = true) {s t : ℝ}
     (hs : 0 < s) (ht : 0 < t) : Rigid v sd (s • toR x.1 + t • toR x.2) := by
   obtain ⟨x, y⟩ := x
@@ -307,7 +312,7 @@ theorem exists_msk {p q r : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 ≤ r) (h
   · exact ⟨(true, true, true), by decide, hp, hq, hr⟩
 
 /-- The test of a leaf, for any test `z` of the supports that need no cell. -/
-theorem leafOK_sound_of {tab : List Rw} {c : ℝ} {z : Tri → Msk → Bool}
+theorem leafOK_sound_of {tab : List (Rw nv)} {c : ℝ} {z : Tri → Msk → Bool}
     (hz : ∀ T m, z T m = true → ∀ p q' r : ℝ, Wt m.1 p → Wt m.2.1 q' → Wt m.2.2 r → Good v sd c q (pt T p q' r)) {E : V3} {X l : List Cell}
     (hE : ∀ t : ℝ, 0 < t → Rigid v sd (pt (E, E, E) t t t)) (hX : ∀ C ∈ X, loadsOK v tab C = true ∧ rowsOK v sd tab C = true)
     (hl : ∀ C ∈ l, loadsOK v tab C = true ∧ rowsOK v sd tab C = true) {T : Tri} {k : ℕ} (h : leafOK z E X l T k = true)
@@ -334,7 +339,7 @@ theorem leafOK_sound_of {tab : List Rw} {c : ℝ} {z : Tri → Msk → Bool}
         rw [e]
         exact extraOK_sound hE hX h hs ht
 
-theorem leafOK_sound {tab : List Rw} {ed : Fin 3 → V3} {n a b : ℕ} (hco : Coord ed n q) (hb : 0 < b) {E : V3} {X l : List Cell}
+theorem leafOK_sound {tab : List (Rw nv)} {ed : Fin 3 → V3} {n a b : ℕ} (hco : Coord ed n q) (hb : 0 < b) {E : V3} {X l : List Cell}
     (hE : ∀ t : ℝ, 0 < t → Rigid v sd (pt (E, E, E) t t t)) (hX : ∀ C ∈ X, loadsOK v tab C = true ∧ rowsOK v sd tab C = true)
     (hl : ∀ C ∈ l, loadsOK v tab C = true ∧ rowsOK v sd tab C = true) {T : Tri} {k : ℕ} (h : leafOK (zOK ed a b) E X l T k = true)
     {x y z : ℝ} (hp : 0 ≤ x) (hq : 0 ≤ y) (hr : 0 ≤ z) (h0 : pt T x y z ≠ 0) : Good v sd (a / b) q (pt T x y z) :=
@@ -411,6 +416,8 @@ theorem good_domain {leaf : Tri → ℕ → Bool} {G : ℝ³ → Prop} (hG : ∀
   rw [e] at h0 ⊢
   exact treeOK_sound hG h (sub_nonneg.2 h1) (sub_nonneg.2 h2) h3 h0
 
+end Certificates
+
 /-! ### Symmetries -/
 
 variable {c : ℝ}
@@ -433,7 +440,7 @@ def w₀ (x : V3) : V3 := (x.2.1, x.1, x.2.2)
 def w₁ (x : V3) : V3 := (x.1, x.2.2, x.2.1)
 
 /-- The map `w` permutes the vertices and the side rows. -/
-def Sym7 (v : Fin 7 → V3) (sd : List (V3 × Fin 7)) (w : V3 → V3) : Prop :=
+def Sym7 (v : Fin nv → V3) (sd : List (V3 × Fin nv)) (w : V3 → V3) : Prop :=
   (∀ i, ∃ j, w (v i) = v j) ∧ ∀ s ∈ sd, ∃ t ∈ sd, w s.1 = t.1 ∧ w (v s.2) = v t.2
 
 /-- A reflection `s` that permutes the vertices, the side rows and the edges at the apex keeps the property `Good`. -/

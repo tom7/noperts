@@ -120,6 +120,8 @@ public import MinimalityExtra.M12Fits
 public import MinimalityExtra.NearSeptopertClassicOfTables
 public import MinimalityExtra.MinkowskiSum
 public import MinimalityExtra.OddMove
+public import MinimalityExtra.ChippedNopertsStatements
+public import MinimalityExtra.ChippedNopertsOfFits
 public import MinimalityExtra.ParallelFaces
 public import MinimalityExtra.SevenVertexSymmetries
 public import MinimalityExtra.TriakisNear
@@ -1469,3 +1471,18 @@ theorem TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables (hF : TriakisTe
 /-- info: 'MinimalityExtra.twoParallelFacesOutsideSpecialPositionsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.twoParallelFacesOutsideSpecialPositionsIsLocallyRupert
+
+-- The Noperts near the Chipped M18 (`ChippedM18FamilyOfNoperts`), from one fact that is NOT proved yet and has no table: the Chipped M18 fits into itself,
+-- contact allowed, only by its symmetries (`FitsOnlyTrivially`). The other results here need no hypothesis.
+/-- info: 'MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_fits
+/-- info: 'MinimalityExtra.ChippedNear.fitsOnlyTrivially_of_nearTrivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedNear.fitsOnlyTrivially_of_nearTrivial
+/-- info: 'ChippedRupert.isRupert_chippedFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms ChippedRupert.isRupert_chippedFamily
+/-- info: 'ChippedRigid.rigidAt_chipped' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms ChippedRigid.rigidAt_chipped
+/-- info: 'ChippedRigid.rigidAlong_chipped' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms ChippedRigid.rigidAlong_chipped
+/-- info: 'ApexEdgeView.fit_trivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms ApexEdgeView.fit_trivial
