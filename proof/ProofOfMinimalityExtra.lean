@@ -122,6 +122,7 @@ public import MinimalityExtra.MinkowskiSum
 public import MinimalityExtra.OddMove
 public import MinimalityExtra.ChippedNopertsStatements
 public import MinimalityExtra.ChippedNopertsOfFits
+public import MinimalityExtra.FamilyNeighborhood
 public import MinimalityExtra.ParallelFaces
 public import MinimalityExtra.SevenVertexSymmetries
 public import MinimalityExtra.TriakisNear
@@ -1486,3 +1487,16 @@ theorem TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables (hF : TriakisTe
 #guard_msgs (whitespace := lax) in #print axioms ChippedRigid.rigidAlong_chipped
 /-- info: 'ApexEdgeView.fit_trivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ApexEdgeView.fit_trivial
+
+-- The size of the neighborhood of the Septopert family, from the tables that the program `checkSeptopertFamilyWithin` checks.
+/--
+info: 'MinimalityExtra.septopertFamilyIsUniqueWithin120_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.septopertFamilyIsUniqueWithin120_of_tables
+
+/--
+info: 'MinimalityExtra.symmetricNopertsAreUniqueWithin_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.symmetricNopertsAreUniqueWithin_of_tables

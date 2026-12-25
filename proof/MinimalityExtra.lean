@@ -2503,6 +2503,25 @@ def SymmetricNopertsAreLocallyUnique : Prop :=
       IsRupert (Finset.univ.image w) ∨
         ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k
 
+/-- **The size of the neighborhood in `SeptopertFamilyIsLocallyUnique`.** Take any solid of the 49 cubes and move its seven vertices, all at
+once and in any directions, by at most `120`. (The coordinates of these solids are about `10 ^ 8`, so this is about `7 / 10 ^ 7` of an edge.)
+Then the new solid is Rupert, or it still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. -/
+def SeptopertFamilyIsUniqueWithin120 : Prop :=
+  ∀ c ∈ septopertFamilyCubes, ∀ p : Fin 3 → ℝ, |p 0 - c.1| ≤ 16 ∧ |p 1 - c.2.1| ≤ 16 ∧ |p 2 - c.2.2| ≤ 16 →
+    ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i - septopertFamilyMember p i‖ ≤ 120) →
+      IsRupert (Finset.univ.image w) ∨
+        ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k
+
+/-- **The size of the neighborhood in `SymmetricNopertsAreLocallyUnique`.** Take any symmetric Nopert with the faces of the Septopert, and move
+its seven vertices, all at once and in any directions, by at most `1 / 2000000` of the length of the edge from `p 0` to `p 1`. Then the new
+solid is Rupert, or it still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. The solid at the start only
+has to be not locally Rupert. -/
+def SymmetricNopertsAreUniqueWithin : Prop :=
+  ∀ (a : ℝ³) (p q : Fin 3 → ℝ³), IsSymmetricSeptopertType a p q → ¬ IsLocallyRupert {a, p 0, p 1, p 2, q 0, q 1, q 2} →
+    ∀ w : Fin 7 → ℝ³, (∀ i, ‖w i - (![p 0, p 1, p 2, q 0, q 1, q 2, a] : Fin 7 → ℝ³) i‖ ≤ 1 / 2000000 * dist (p 0) (p 1)) →
+      IsRupert (Finset.univ.image w) ∨
+        ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (w i) (π k) = g (w j) k
+
 /-- **Near the SeptopertM12, only solids with its symmetry can be Noperts.** Move the seven vertices of the
 SeptopertM12, all at once and in any directions, by less than some `ε > 0`. Then the new solid is Rupert, or it
 still has the symmetry of a triangular pyramid, in the sense of `SeptopertIsLocallyUnique`. No value of `ε` is
