@@ -156,6 +156,8 @@ public import MinimalityExtra.SelfPolarApex
 public import MinimalityExtra.TwoShears
 public import MinimalityExtra.SectionShadow
 public import MinimalityExtra.ParallelogramShadow
+public import MinimalityExtra.ObliqueBox
+public import MinimalityExtra.LevelSideConverging
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.ChordRoom
@@ -2108,3 +2110,23 @@ theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWa
 
 /-- info: 'SameShadow.parallelogramShadow_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms SameShadow.parallelogramShadow_example
+
+-- Boxes without a corner, right and oblique.
+/-- info: 'MinimalityExtra.boxWithoutCornerHasLargeSection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.boxWithoutCornerHasLargeSection
+
+/-- info: 'MinimalityExtra.solidWithBoxWithoutCornerIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidWithBoxWithoutCornerIsRupert
+
+/-- info: 'MinimalityExtra.solidNearObliqueBoxWithoutCornerIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearObliqueBoxWithoutCornerIsRupert
+
+/-- info: 'MinimalityExtra.obliqueBoxWithoutCornerHasOneHill' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.obliqueBoxWithoutCornerHasOneHill
+
+/-- info: 'MinimalityExtra.sevenPointsNearObliqueBoxAreRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenPointsNearObliqueBoxAreRupert
+
+-- A level side of the shadow whose neighbors come together.
+/-- info: 'MinimalityExtra.levelSideWithConvergingNeighborsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelSideWithConvergingNeighborsIsLocallyRupert

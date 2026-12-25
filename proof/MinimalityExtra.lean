@@ -5855,6 +5855,8 @@ side `r 0`, `r 1` is level, and all other corners are lower than this side, or a
 Then the view `u` is free, and so the solid is locally Rupert. If both angles are acute, compare `ShadowWithLevelChordIsLocallyRupert`: There the feet of the corners must be in order.
 An example is given by the points `(0, 0, 0)`, `(4, 0, 0)`, `(5, 3, -2)`, `(4, 5, -1)`, `(2, 5, -3)`, `(3, 2, -6)`, with `u = (0, 0, 1)` and the first five as the outline.
 
+What is new here is that the view `u` itself is free. That the solid is locally Rupert needs no wide angle: See `LevelSideWithConvergingNeighborsIsLocallyRupert`, which uses a view next to `u`.
+
 Why: Because of the first condition, one direction `b` on the screen points to the inner side of every side except the level one. Turn the solid about the axis on the screen that is
 perpendicular to `b`, at the height of the level side. Then each corner moves in the direction `b`, with a speed proportional to its depth below the level side. So all lower corners move into the
 shadow, and `r 0` and `r 1` stand still. Forces at `r 0` and `r 1` alone are in balance only if they act along the line `r 0 r 1`. At a wide angle no such force is possible, since the
@@ -5876,6 +5878,8 @@ and so the solid is locally Rupert.
 The meaning of the inequality: Take a point of the side `r 0 r (-1)` and a point of the side `r 1 r 2` with the same depth. Then the second one is always farther in the direction
 of the two sides. An example is given by the points `(0, 0, 0)`, `(4, 0, 0)`, `(5, 3, -2)`, `(4, 6, -1)`, `(2, 6, -4)`, `(3, 2, -6)`, with `u = (0, 0, 1)` and the first five as the outline.
 
+The last inequality is needed only for the freedom of the view `u` itself. `LevelSideWithConvergingNeighborsIsLocallyRupert` shows without it that the solid is locally Rupert.
+
 Why: Turn the solid such that each corner moves parallel to the two sides, from `r (-1)` to `r 0`, with a speed proportional to its depth. Then only the ends of the three sides at `r 0` and `r 1`
 stay on their lines, and all others move to the inner side. Forces at these ends in balance consist of two opposite forces, perpendicular to the parallel sides. They act along a
 common line, so the points where they act have the same depth and the same position in the direction of the sides. The inequality excludes this, and `MotionWithoutCounterforcesIsFree` applies. -/
@@ -5889,6 +5893,36 @@ def LevelSideBetweenParallelSidesIsFree : Prop :=
     let d := fun i => |⟪u, x (r i) - x (r 0)⟫|
     (z (-1) / d (-1) < z 2 / d 2 ∨ (z (-1) - z 1) / d (-1) < (z 2 - z 1) / d 2) →
     FreeAt (Finset.univ.image x) u ∧ IsLocallyRupert (Finset.univ.image x)
+
+/-- **A level side whose neighbors come together.** The shadow of a solid along `u` is a polygon with the corners `r 0, …, r (k + 2)`, and all other vertices are strictly inside. The
+side `r 0`, `r 1` is level. No other corner is higher than this side, or no other corner is lower. (Up is the direction `u`.) Suppose that one of these holds:
+* The angles of the shadow at `r 0` and `r 1` add up to less than 180 degrees: On the screen, the ray from `r 0` through its other neighbor `r (-1)` meets the
+  line through `r 1` and `r 2`.
+* They add up to 180 degrees, so the sides `r 0 r (-1)` and `r 1 r 2` are parallel on the screen, and no other corner has the same height as the level side.
+
+Then the solid is locally Rupert.
+
+If both angles are acute, the feet of the corners on the line `r 0 r 1` are in order, and this is the case of `ShadowWithLevelChordIsLocallyRupert` where the chord is a side. It contains
+`PentagonWithLevelSideIsLocallyRupert` and `PentagonWithLevelSideAndAcuteAnglesIsLocallyRupert`. If one angle is wide, compare `LevelSideWithWideAngleIsFree`, where the view `u` itself is free.
+Here only a view next to `u` is used. So a right angle is allowed, other corners may be level with the side, and for parallel sides the last inequality of
+`LevelSideBetweenParallelSidesIsFree` is not needed. An example with two right angles is given by the points `(0, 0, 0)`, `(4, 0, 0)`, `(4, 3, -2)`, `(2, 5, -1)`, `(0, 3, -2)`,
+`(2, 2, -6)`, with `u = (0, 0, 1)` and the first five as the outline.
+
+Why: Say that no corner is higher than the side. Tilt the view a little about the side, such that all other corners become lower than it. Tilt again, such that one end of the side
+gets lower than the other end, but not as low as the other corners. If this end is `r 1`, then only `r 0` is above it. The condition on the angles says that `r 2` is not farther than `r 1`
+from the line through `r (-1)` and `r 0`. So `LevelLineOfRimIsLocallyRupert` applies at the corner `r 1`. If the sides are parallel, the tilt can change this, but not for the worse at
+both ends: Choose the end to be lowered.
+
+If the angles add up to more than 180 degrees, this argument fails. An example is the outline `(0, 0, 0)`, `(4, 0, 0)`, `(5, 3, -2)`, `(2, 5, -1)`, `(-1, 3, -2)`, with
+`u = (0, 0, 1)`. The fourth corner is higher than its two neighbors. So in all views near `u`, only at an end of the level side are the higher and the lower corners not mixed, and
+there a neighbor is too far away. -/
+def LevelSideWithConvergingNeighborsIsLocallyRupert : Prop :=
+  ∀ (n k : ℕ) (x : Fin n → ℝ³) (u : ℝ³) (r : Fin (k + 3) → Fin n), Function.Injective r → HasOutline x u r →
+    ⟪u, x (r 1) - x (r 0)⟫ = 0 →
+    ((∀ i, ⟪u, x (r i) - x (r 0)⟫ ≤ 0) ∨ ∀ i, 0 ≤ ⟪u, x (r i) - x (r 0)⟫) →
+    ((∃ s t c : ℝ, 0 < s ∧ x (r 0) + s • (x (r (-1)) - x (r 0)) = x (r 1) + t • (x (r 2) - x (r 1)) + c • u) ∨
+      det3 (x (r 2) - x (r 1)) (x (r (-1)) - x (r 0)) u = 0 ∧ ∀ i, i ≠ 0 → i ≠ 1 → ⟪u, x (r i) - x (r 0)⟫ ≠ 0) →
+    IsLocallyRupert (Finset.univ.image x)
 
 /-- **A wide angle in a pentagon, for a tetrahedron with three caps.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, and it is
 not locally Rupert. Let `ab` be a side of the base `123`. Look perpendicular to the plane through `a`, `b` and the hub `0`. Suppose that the outline is
@@ -6362,6 +6396,97 @@ def InwardAffineFieldIsLocallyRupert : Prop :=
     IsLocallyRupert V
 
 end SectionShadow
+
+section BoxWithoutCorner
+
+/-! ## Boxes without a corner -/
+
+/-- **A box without a corner has a large rectangle as a section.** Take the box with the edges `a ≤ b ≤ c` and cut off one corner, by the plane
+through its three neighbors. What is left has a plane section that contains a rectangle with the sides `(3 / √8) a` and `(3 / √8) b`. The
+number is `3 / √8 = 1.0607`, for all proportions of the box. It is the same number as for the square in a cube.
+
+Why: Replace `c` by `b`, and let `r = a / b`. If `r² ≤ 1/2`, and `r` is not small, take the plane through two opposite edges `c`, such that the missing corner is
+not on them: The section is a rectangle with the sides `√(a² + b²)` and `b`. For larger `r` turn this plane a little,
+so that it cuts one diagonal of the bottom and one of the top at different distances from the missing corner. For `r² ≤ 1/8` the plane goes through the middle of the box, and the section
+is a parallelogram with perpendicular diagonals of lengths `√(a² + 2 b²)` and `√2 b`. The rectangle is parallel to the diagonals. -/
+def BoxWithoutCornerHasLargeSection : Prop :=
+  ∀ a b c : ℝ, 0 < a → a ≤ b → b ≤ c → ∃ (q : ℝ³) (f : Fin 2 → ℝ³), Orthonormal ℝ f ∧
+    ∀ s t : ℝ, |s| ≤ 3 / √8 * a / 2 → |t| ≤ 3 / √8 * b / 2 → ∀ x : ℝ³, x = q + s • f 0 + t • f 1 →
+      0 ≤ x 0 ∧ x 0 ≤ a ∧ 0 ≤ x 1 ∧ x 1 ≤ b ∧ 0 ≤ x 2 ∧ x 2 ≤ c ∧ x 0 / a + x 1 / b + x 2 / c ≤ 2
+
+/-- **A solid that contains a box without a corner is Rupert if it is less than 6 percent thicker than the box in two directions.** The box has the edges
+`a ≤ b ≤ c` in the directions `u 0`, `u 1`, `u 2`. The solid contains seven of its corners. In the direction `u 0` its width is less than
+`(3 / √8) a`, and in the direction `u 1` less than `(3 / √8) b`, with `3 / √8 = 1.0607`. In the direction `u 2` the solid may be as long as it likes, and
+the number of vertices does not matter.
+
+In particular, each box is still Rupert when one corner is cut off up to the plane through its three neighbors, or less. A cube is an example. See
+`SolidNearObliqueBoxWithoutCornerIsRupert` for solids that only come close to the seven corners.
+
+Why: The shadow along `u 2` is in a rectangle that is smaller than the one in the section of `BoxWithoutCornerHasLargeSection`. -/
+def SolidWithBoxWithoutCornerIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u : OrthonormalBasis (Fin 3) ℝ ℝ³) (p : ℝ³) (a b c A B : ℝ), 0 < a → a ≤ b → b ≤ c →
+    A < 3 / √8 * a → B < 3 / √8 * b →
+    (∀ σ : Fin 3 → ℝ, (∀ i, σ i = 0 ∨ σ i = 1) → (∃ i, σ i = 0) →
+      p + ((σ 0 * a) • u 0 + (σ 1 * b) • u 1 + (σ 2 * c) • u 2) ∈ convexHull ℝ (V : Set ℝ³)) →
+    (∀ x ∈ V, ∀ y ∈ V, ⟪u 0, x - y⟫ ≤ A ∧ ⟪u 1, x - y⟫ ≤ B) →
+    IsRupert V
+
+/-- **A solid near an oblique box without a corner is Rupert if the angles of the box are close to right angles.** The box has the corner `p`, and the edges `l 0`, `l 1`, `l 2`
+in the directions of the unit vectors `e 0`, `e 1`, `e 2`. The first edge is the shortest. Let `m` be a bound for the cosines
+of the angles between the edges (up to sign). The solid contains seven points near the seven corners other than `p + l 0 e 0 + l 1 e 1 + l 2 e 2`. The errors are measured
+in the coordinates of the three directions, and are at most `ε l 0`. In the first two coordinates the solid is thicker than the box by at most this much on each side. If
+`(1 + m) (1 + 2 ε)² < (9/8) (1 - 3 ε)² (1 - 2 m)`, then the solid is Rupert.
+
+For a right box (`m = 0`), `ε = 1/90` is enough. For an exact oblique box (`ε = 0`), `m < 1/26` is enough, so the angles can be between 87.8 and 92.2 degrees. There is no bound for
+the number of vertices, or for the size in the third direction.
+
+Why: Let `T` be the linear map that takes a right box to the oblique one. The solid contains the seven corners of the right box in the coordinates of `T`, up to the errors, so it
+contains the box without a corner, shrunk by the factor `1 - 3 ε`. There is a large rectangle in it. Send the solid into this rectangle, by forgetting the third coordinate and stretching the first
+two. This is an affine map of the solid into itself. The map `T` changes lengths by factors between `√(1 - 2 m)` and `√(1 + m)` (for vectors with two
+coordinates), so by the inequality all segments perpendicular to `e 2` become longer. Now use `AffineSelfMapIsRupert`. -/
+def SolidNearObliqueBoxWithoutCornerIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p : ℝ³) (e : Fin 3 → ℝ³) (l : Fin 3 → ℝ) (ε m : ℝ), (∀ i, ‖e i‖ = 1) →
+    (∀ i j, i ≠ j → |⟪e i, e j⟫| ≤ m) → 0 < l 0 → l 0 ≤ l 1 → l 1 ≤ l 2 → 3 * ε < 1 →
+    (1 + m) * (1 + 2 * ε) ^ 2 < 9 / 8 * (1 - 3 * ε) ^ 2 * (1 - 2 * m) →
+    (∀ σ : Fin 3 → ℝ, (∀ i, σ i = 0 ∨ σ i = 1) → (∃ i, σ i = 0) → ∃ x : Fin 3 → ℝ, (∀ i, |x i| ≤ ε * l 0) ∧
+      p + ∑ i, (σ i * l i + x i) • e i ∈ convexHull ℝ (V : Set ℝ³)) →
+    (∀ y : Fin 3 → ℝ, p + ∑ i, y i • e i ∈ V →
+      (-(ε * l 0) ≤ y 0 ∧ y 0 ≤ l 0 + ε * l 0) ∧ -(ε * l 0) ≤ y 1 ∧ y 1 ≤ l 1 + ε * l 0) →
+    IsRupert V
+
+/-- **Seven points near an oblique box without a corner have a view with one hill if the errors are small compared with the angles.** The hub is `p`, and the other
+corners next to it are `p + l i e i`, with unit vectors `e i` and `l i ≥ a`. The other three points are near the sums of two of the three edges, with the errors `x`, `y`, `z` in the
+coordinates of the three directions, at most `ε a`, where `ε ≤ 1/150`. If the cosine of one of the angles between the edges is more than `(5/2) ε` (up to sign), then the solid is locally Rupert.
+The edges may have any lengths and any angles, and nothing is supposed about the faces of the solid. (The three faces of the
+box at the hub are parallelograms. The solid may have either diagonal of each of them as an edge.)
+
+Why: Let the axes 1 and 3 have the largest cosine, and look nearly along the third one, in a direction `± τ e 1 + s e 2 + e 3` with small positive `τ` and `s`. The faces of the solid are visible or hidden as for
+the exact box, because `τ` and `s` are larger than the errors. If the caps 1 and 2 are both higher than the hub, take the sign `-`. The outline then goes from the hub to cap 3, over two or three
+points near the base, to cap 2, and back to the hub. It rises, and then falls. If one of the two caps is lower than the hub, take the sign `+`. The outline is the
+hexagon of the points without the hub, and it has one hill. -/
+def ObliqueBoxWithoutCornerHasOneHill : Prop :=
+  ∀ (p : ℝ³) (e : Fin 3 → ℝ³) (l x y z : Fin 3 → ℝ) (a ε : ℝ), LinearIndependent ℝ e → (∀ i, ‖e i‖ = 1) → 0 < a →
+    (∀ i, a ≤ l i) → ε ≤ 1 / 150 → (∀ i, |x i| ≤ ε * a ∧ |y i| ≤ ε * a ∧ |z i| ≤ ε * a) →
+    (∃ i j, i ≠ j ∧ 5 / 2 * ε < |⟪e i, e j⟫|) →
+    IsLocallyRupert {p, p + l 0 • e 0, p + l 1 • e 1, p + l 2 • e 2, p + l 0 • e 0 + l 1 • e 1 + ∑ i, x i • e i,
+      p + l 1 • e 1 + l 2 • e 2 + ∑ i, y i • e i, p + l 0 • e 0 + l 2 • e 2 + ∑ i, z i • e i}
+
+/-- **Seven points near any oblique box without a corner are Rupert, with an explicit distance.** Take three edges at a point `p`, with the directions `e i` (unit vectors) and the lengths `l i ≥ a`. They may have
+any angles and any proportions, as long as they are not in one plane. The seven points are `p`, the other ends of the three edges, and three points near the sums of two of the edges. The errors `x`, `y`, `z` are measured in the coordinates
+of the three directions. If they are at most `a / 150`, then the solid is Rupert.
+
+So no solid with seven vertices that is close to an oblique box without a corner is a Nopert. With the diagonals from `p` in the three faces of the box at `p`,
+the solid is a tetrahedron with three caps (see `IsTricappedTetrahedron`), and `p` is the hub.
+
+Why: If one of the angles is not nearly a right angle, there is a view with one hill, by `ObliqueBoxWithoutCornerHasOneHill`. Otherwise a section
+contains an enlarged shadow, up to a small distortion, by `SolidNearObliqueBoxWithoutCornerIsRupert`. -/
+def SevenPointsNearObliqueBoxAreRupert : Prop :=
+  ∀ (p : ℝ³) (e : Fin 3 → ℝ³) (l x y z : Fin 3 → ℝ) (a : ℝ), LinearIndependent ℝ e → (∀ i, ‖e i‖ = 1) → 0 < a →
+    (∀ i, a ≤ l i) → (∀ i, |x i| ≤ a / 150 ∧ |y i| ≤ a / 150 ∧ |z i| ≤ a / 150) →
+    IsRupert {p, p + l 0 • e 0, p + l 1 • e 1, p + l 2 • e 2, p + l 0 • e 0 + l 1 • e 1 + ∑ i, x i • e i,
+      p + l 1 • e 1 + l 2 • e 2 + ∑ i, y i • e i, p + l 0 • e 0 + l 2 • e 2 + ∑ i, z i • e i}
+
+end BoxWithoutCorner
 
 section ParallelogramShadow
 
