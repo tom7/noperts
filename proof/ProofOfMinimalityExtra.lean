@@ -140,6 +140,9 @@ public import MinimalityExtra.PlateSolids
 public import MinimalityExtra.PerpendicularChords
 public import MinimalityExtra.SliceMirror
 public import MinimalityExtra.SliceMirrorType34
+public import MinimalityExtra.ChordWalls
+public import MinimalityExtra.ChordWallsMirror
+public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
@@ -1782,3 +1785,27 @@ info: 'MinimalityExtra.nopertsHaveAtLeastSevenFaces' depends on axioms: [propext
 -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.nopertsHaveAtLeastSevenFaces
+
+-- Two chords perpendicular to the plane of three other points.
+theorem MinimalityExtra.chordsPerpendicularToAPentagonIsLocallyRupert :
+    MinimalityExtra.ChordsPerpendicularToAPentagonIsLocallyRupert :=
+  MinimalityExtra.ChordWalls.isLocallyRupert_of_perpendicular_chords
+
+theorem MinimalityExtra.equalChordsPerpendicularToAPentagonIsLocallyRupert :
+    MinimalityExtra.EqualChordsPerpendicularToAPentagonIsLocallyRupert :=
+  MinimalityExtra.ChordWalls.isLocallyRupert_of_nested_chords
+
+/-- info: 'MinimalityExtra.chordsPerpendicularToAPentagonIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.chordsPerpendicularToAPentagonIsLocallyRupert
+
+/-- info: 'MinimalityExtra.equalChordsPerpendicularToAPentagonIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.equalChordsPerpendicularToAPentagonIsLocallyRupert
+
+-- A solid of type 34 with a mirror that is not locally Rupert is behind one of two walls, and its two chords are not equal.
+/-- info: 'MinimalityExtra.ChordWalls.chordWalls_of_mirror' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChordWalls.chordWalls_of_mirror
+
+-- A third of a turn implies the mirrors.
+/-- info: 'MinimalityExtra.nopertWithThirdTurnHasMirrors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.nopertWithThirdTurnHasMirrors

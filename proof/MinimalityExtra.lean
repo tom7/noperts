@@ -4617,7 +4617,58 @@ def TwistedSeptopertIsLocallyRupert : Prop :=
         univ.image fun j : Fin 3 => !₂[r * Real.cos (Real.pi + ψ + 2 * Real.pi * j / 3),
           r * Real.sin (Real.pi + ψ + 2 * Real.pi * j / 3), -k]))
 
+/-- **A Nopert with seven vertices and a third of a turn also has mirrors.** Let at most seven points span a solid that is not locally Rupert,
+for example a Nopert. Suppose that a symmetry `g` of these points is not its own inverse: Applied twice, it still moves one of the points.
+This is so if `g` is a third of a turn. Then the solid has the symmetry of a triangular pyramid and the faces of the Septopert. So
+`SymmetricNopertsSatisfy`, `SymmetricNopertsLieInCubes` and `SymmetricNopertsAreLocallyUnique` apply to it.
+
+Why: The solid is an octahedron with one cap (`SymmetricSevenVertexNopertIsCappedOctahedron`), and `g` or its square is a third of a turn that fixes the
+tip of the cap. So the solid consists of the tip and two triangles around an axis. The faces imply that the lower triangle is turned by less than 60
+degrees from the position opposite to the upper one. If this angle were not zero, the solid would be locally Rupert
+(`TwistedSeptopertIsLocallyRupert`). If it is zero, there are three mirrors. -/
+def NopertWithThirdTurnHasMirrors : Prop :=
+  ∀ (vs : Finset ℝ³) (g : ℝ³ →ᵃⁱ[ℝ] ℝ³), vs.card ≤ 7 → (interior (convexHull ℝ (vs : Set ℝ³))).Nonempty →
+    ¬ IsLocallyRupert vs → (∀ v ∈ vs, g v ∈ vs) → (∃ v ∈ vs, g (g v) ≠ v) →
+    ∃ (a : ℝ³) (p q : Fin 3 → ℝ³), vs = {a, p 0, p 1, p 2, q 0, q 1, q 2} ∧ IsSymmetricSeptopertType a p q
+
 end TwistedSeptopert
+
+section PerpendicularChordsAtPentagon
+
+open scoped RealInnerProductSpace in
+/-- **Two chords perpendicular to a pentagon.** The points `p 0, …, p 4` are the corners of a strictly convex pentagon, in this order. Its plane has the unit normal `n`.
+The solid is the hull of the three corners `p 1`, `p 2`, `p 4` and of two chords perpendicular to the plane. The chord over `p 0` goes from the height `-b₁` to `b₂`, and
+the chord over `p 3` from `-a₁` to `a₂`. Let `v = p 3 - p 0`, and let `d ≥ 0` be at least `b₂ - a₂` and `a₁ - b₁`. If
+- `⟪v, p 1 - p 0⟫` or `⟪v, p 4 - p 0⟫` is greater than `b₁ d`, and
+- `⟪v, p 2 - p 0⟫` or `⟪v, p 4 - p 0⟫` is less than `|v|² - a₂ d`,
+
+then the solid is locally Rupert. (The vector `m` only fixes the orientation of the pentagon. It can be `n` or `-n`.)
+
+If both chords have their middle in the plane, then `d` is the difference of half their lengths.
+
+Why: Look along `n - v / k`, with `k` a little greater than `d`. In this view the chords are on one line. The lower end over `p 0` and the upper end over `p 3` are the two ends of this line,
+and the other two ends are strictly inside the shadow. So the outline has at most five corners, and the two conditions say that it has one hill. -/
+def ChordsPerpendicularToAPentagonIsLocallyRupert : Prop :=
+  ∀ (p : ZMod 5 → ℝ³) (n m : ℝ³) (b₁ b₂ a₁ a₂ d : ℝ), ‖n‖ = 1 → (∀ i, ⟪n, p i - p 0⟫ = 0) →
+    (∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (p (i + 1) - p i) (p j - p i) m) →
+    0 < b₁ → 0 < a₂ → -b₁ < b₂ → -a₂ < a₁ → 0 ≤ d → b₂ - a₂ ≤ d → a₁ - b₁ ≤ d →
+    (b₁ * d < ⟪p 3 - p 0, p 1 - p 0⟫ ∨ b₁ * d < ⟪p 3 - p 0, p 4 - p 0⟫) →
+    (⟪p 3 - p 0, p 2 - p 0⟫ < ‖p 3 - p 0‖ ^ 2 - a₂ * d ∨ ⟪p 3 - p 0, p 4 - p 0⟫ < ‖p 3 - p 0‖ ^ 2 - a₂ * d) →
+    IsLocallyRupert {p 1, p 2, p 4, p 0 - b₁ • n, p 0 + b₂ • n, p 3 - a₁ • n, p 3 + a₂ • n}
+
+open scoped RealInnerProductSpace in
+/-- **Two equal chords perpendicular to a pentagon.** The solid is as in `ChordsPerpendicularToAPentagonIsLocallyRupert`. Suppose that the chord over `p 0` reaches at least as
+far down as the chord over `p 3`, and that the chord over `p 3` reaches at least as far up as the chord over `p 0`. For example, the two chords are equal and at the same height. Then
+the solid is locally Rupert, without any further condition.
+
+Why: Here `d = 0`, and the two conditions say that the lines `p 1 p 4` and `p 2 p 4` cross the diagonal `p 0 p 3` inside. -/
+def EqualChordsPerpendicularToAPentagonIsLocallyRupert : Prop :=
+  ∀ (p : ZMod 5 → ℝ³) (n m : ℝ³) (b₁ b₂ a₁ a₂ : ℝ), ‖n‖ = 1 → (∀ i, ⟪n, p i - p 0⟫ = 0) →
+    (∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (p (i + 1) - p i) (p j - p i) m) →
+    0 < b₁ → 0 < a₂ → -b₁ < b₂ → -a₂ < a₁ → b₂ ≤ a₂ → a₁ ≤ b₁ →
+    IsLocallyRupert {p 1, p 2, p 4, p 0 - b₁ • n, p 0 + b₂ • n, p 3 - a₁ • n, p 3 + a₂ • n}
+
+end PerpendicularChordsAtPentagon
 
 section CombinatorialCube
 
