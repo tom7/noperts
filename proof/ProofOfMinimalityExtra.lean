@@ -151,6 +151,10 @@ public import MinimalityExtra.ClosingMoves
 public import MinimalityExtra.ClosingRotations
 public import MinimalityExtra.HeldVertices
 public import MinimalityExtra.LevelWideAngle
+public import MinimalityExtra.PentagonalCone
+public import MinimalityExtra.SelfPolarApex
+public import MinimalityExtra.TwoShears
+public import MinimalityExtra.SectionShadow
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.ChordRoom
@@ -2054,3 +2058,42 @@ theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWa
 
 /-- info: 'MinimalityExtra.levelSideBetweenParallelSidesIsFree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelSideBetweenParallelSidesIsFree
+
+-- Every pentagonal cone is self-polar for exactly one inner product.
+/-- info: 'MinimalityExtra.pentagonalConeIsSelfPolar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonalConeIsSelfPolar
+
+/-- info: 'MinimalityExtra.pentagonalConeHasSelfPolarImage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonalConeHasSelfPolarImage
+
+/-- info: 'MinimalityExtra.selfPolarApexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.selfPolarApexIsLocallyRupert
+
+-- Two perpendicular shears of the shadow add up to a turn.
+/-- info: 'MinimalityExtra.viewIsFreeIffSomeMotionIsInward' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewIsFreeIffSomeMotionIsInward
+
+/-- info: 'MinimalityExtra.twoPerpendicularShearsMakeAFreeView' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoPerpendicularShearsMakeAFreeView
+
+/-- info: 'MinimalityExtra.rightAngleOfShearsMakesAFreeView' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngleOfShearsMakesAFreeView
+
+/-- info: 'MinimalityExtra.shearsForAnOrderOfDepthsMakeAnAcuteAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shearsForAnOrderOfDepthsMakeAnAcuteAngle
+
+-- A plane section that holds an enlarged shadow; affine maps into the solid; solids near boxes.
+/-- info: 'MinimalityExtra.sectionHoldsShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sectionHoldsShadowIsRupert
+
+/-- info: 'MinimalityExtra.affineSelfMapIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.affineSelfMapIsRupert
+
+/-- info: 'MinimalityExtra.solidNearBoxIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearBoxIsRupert
+
+/-- info: 'MinimalityExtra.solidNearCubeIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearCubeIsRupert
+
+/-- info: 'MinimalityExtra.inwardAffineFieldIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.inwardAffineFieldIsLocallyRupert

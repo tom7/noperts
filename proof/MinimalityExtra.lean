@@ -4875,6 +4875,66 @@ def MotionWithoutCounterforcesNextToAViewIsLocallyRupert : Prop :=
 
 end Counterforces
 
+section TwoShears
+
+/-- Seen along `u`, the velocity `f` moves every point of `V` *strictly inward*: A short step from `x` in the direction `f x` ends
+over the interior of the shadow of `V`. This says nothing about the points that are already over the interior. It is a condition
+on all points over the boundary of the shadow, at the corners and inside the sides. -/
+def MovesInward (V : Finset ℝ³) (u : ℝ³) (f : ℝ³ → ℝ³) : Prop :=
+  ∀ x ∈ V, ∃ ε : ℝ, 0 < ε ∧ x + ε • f x ∈ interior {y | ∃ r : ℝ, y + r • u ∈ convexHull ℝ (V : Set ℝ³)}
+
+/-- The solid *opens with a shear* along the screen direction `b`: A tilt of the view, a translation and a shear together move every point
+strictly inward. The tilt moves each point by its depth `h x` times a fixed vector `v`. The shear moves each point parallel to `b`, by `s` times its
+distance from the line through the origin in the direction `b` (up to a constant factor). A rigid motion cannot shear the shadow. -/
+def OpensWithShear (V : Finset ℝ³) (u : ℝ³) (h : ℝ³ → ℝ) (b : ℝ³) (s : ℝ) : Prop :=
+  ∃ v t : ℝ³, MovesInward V u fun x => h x • v + t + (s * ⟪cross u b, x⟫) • b
+
+/-- **A view is free if and only if some rigid motion moves all points strictly inward.** `FreeAt` asks for a corner or a triangle of points of `V`
+around each point.
+
+Why: Change the translation a little, so that no point moves exactly toward another one on the screen. Then a velocity that points
+into the shadow is strictly between the directions to two other points. -/
+def ViewIsFreeIffSomeMotionIsInward : Prop :=
+  ∀ (V : Finset ℝ³) (u : ℝ³), u ≠ 0 → (FreeAt V u ↔ ∃ ω τ : ℝ³, MovesInward V u fun x => cross ω x + τ)
+
+/-- **Two perpendicular shears make a turn.** Suppose that the solid opens with a shear along `b` and also with a shear along `c`, where `b` and `c`
+are perpendicular screen directions, and that the two shears have the same sign. Then the view is free, and so the solid is locally Rupert.
+(It is enough that one of the two is perpendicular to `u`, since only the shadow of the other matters.)
+
+Why: On the screen, with unit vectors, the shear along the first axis is `(x, y) ↦ (y, 0)`, and the shear along the second axis with the same sign is
+`(x, y) ↦ (0, -x)`. The sum is `(y, -x)`, a turn by a right angle. So a sum of the two velocities, with positive weights, belongs to a rigid motion, and it is
+still inward because the shadow is convex. -/
+def TwoPerpendicularShearsMakeAFreeView : Prop :=
+  ∀ (V : Finset ℝ³) (u b c : ℝ³) (s s' : ℝ), u ≠ 0 → ⟪b, u⟫ = 0 → ⟪b, c⟫ = 0 → 0 ≤ s * s' →
+    OpensWithShear V u (fun x => ⟪u, x⟫) b s → OpensWithShear V u (fun x => ⟪u, x⟫) c s' → FreeAt V u ∧ IsLocallyRupert V
+
+/-- **An arc of shears of at least 90 degrees.** Let `b₁` and `b₂` be screen directions with an angle of at least 90 degrees. If the solid opens with a shear along
+each direction between them (including the two ends), then the view is free, and so the solid is locally Rupert. The size and the sign of the shear
+may depend on the direction.
+
+Why: If the solid opens with shears of both signs along the same direction, then a sum of the two motions has no shear and is a rigid motion. Otherwise
+each direction has one sign. A small change of the direction does not change the sign, so it is the same on the whole arc. The arc
+contains two perpendicular directions, and `TwoPerpendicularShearsMakeAFreeView` applies. -/
+def RightAngleOfShearsMakesAFreeView : Prop :=
+  ∀ (V : Finset ℝ³) (u b₁ b₂ : ℝ³), u ≠ 0 → ⟪b₁, u⟫ = 0 → ⟪b₁, b₂⟫ ≤ 0 →
+    (∀ b ∈ segment ℝ b₁ b₂, ∃ s, OpensWithShear V u (fun x => ⟪u, x⟫) b s) → FreeAt V u ∧ IsLocallyRupert V
+
+/-- **An arc of shears that depends only on the order of the depths.** Take a solid `V` with a view `d` and two directions `b₁`, `b₂`, and a list `R` of pairs of
+points. Suppose that for all depths `h` with `h x < h y` for the pairs in the list, the solid opens with a shear along each direction between `b₁` and `b₂`.
+Now let `A` be a linear map such that the true depths of the image satisfy the list. If the image is not locally Rupert, then the
+angle between `A b₁` and `A b₂` on the screen of the view `A d` is acute.
+
+The assumption on `V` does not use lengths or angles, so it is the same for all linear images. The conclusion is an inequality for the metric.
+
+Why: Linear maps preserve shears, up to the constant factor. If the angle is not acute, `RightAngleOfShearsMakesAFreeView` applies. -/
+def ShearsForAnOrderOfDepthsMakeAnAcuteAngle : Prop :=
+  ∀ (V : Finset ℝ³) (d b₁ b₂ : ℝ³) (R : ℝ³ → ℝ³ → Prop), d ≠ 0 →
+    (∀ h : ℝ³ → ℝ, (∀ x ∈ V, ∀ y ∈ V, R x y → h x < h y) → ∀ b ∈ segment ℝ b₁ b₂, ∃ s, OpensWithShear V d h b s) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, (∀ x ∈ V, ∀ y ∈ V, R x y → ⟪A d, A x⟫ < ⟪A d, A y⟫) → ¬ IsLocallyRupert (V.image A) →
+      0 < ⟪A b₁, A b₂⟫ * ⟪A d, A d⟫ - ⟪A b₁, A d⟫ * ⟪A b₂, A d⟫
+
+end TwoShears
+
 section SevenVertexTypes
 
 /-! There are five types of solids with seven vertices and only triangular faces. Two of them are
@@ -5625,6 +5685,60 @@ def FlatOutlineIsLocallyRupert : Prop :=
 
 end PentagonalOutlines
 
+section PentagonalCones
+
+open Matrix
+
+/-- **Every pentagonal cone is self-polar for exactly one inner product.** (Gauss's pentagramma mirificum.) Let `v 0, …, v 4` span a cone in space with five
+extreme rays, in this cyclic order: For each `i` the other three vectors are strictly on the positive side of the plane through `v i` and `v (i + 1)`. Then there is an inner
+product, given by a positive definite matrix `G`, for which `v i` and `v (i + 2)` are perpendicular for all `i` (modulo 5). Every symmetric matrix that satisfies these five
+equations is a multiple of `G`. For this inner product the cone is its own dual: A vector `y` has nonnegative products with all `v i` if and only if it is a
+combination of the `v i` with nonnegative coefficients.
+
+So the corner of a solid at a vertex of degree 5 has one distinguished shape up to linear maps. For a corner of degree 3 the same property would only say that the
+three edges are perpendicular.
+
+Why: A symmetric matrix has six entries, and there are five equations. In the basis `v 0`, `v 2`, `v 3` they can be solved explicitly, and the
+signs of the determinants show that the solution is positive definite. The vector `v (i + 3)` is perpendicular to `v i` and `v (i + 1)`, so it is the inner normal of the face of the cone
+between them. -/
+def PentagonalConeIsSelfPolar : Prop :=
+  ∀ v : Fin 5 → Fin 3 → ℝ, (∀ i j, j ≠ i → j ≠ i + 1 → 0 < (Matrix.of ![v i, v (i + 1), v j]).det) →
+    ∃ G : Matrix (Fin 3) (Fin 3) ℝ, G.PosDef ∧ (∀ i, v i ⬝ᵥ G *ᵥ v (i + 2) = 0) ∧
+      (∀ H : Matrix (Fin 3) (Fin 3) ℝ, H.IsSymm → (∀ i, v i ⬝ᵥ H *ᵥ v (i + 2) = 0) → ∃ c : ℝ, H = c • G) ∧
+      ∀ y, (∀ i, 0 ≤ v i ⬝ᵥ G *ᵥ y) ↔ ∃ c : Fin 5 → ℝ, (∀ i, 0 ≤ c i) ∧ y = ∑ i, c i • v i
+
+/-- **Every pentagonal cone has a self-polar linear image.** This is `PentagonalConeIsSelfPolar` in terms of linear maps. The cone is as there. There is a linear bijection `A` such that `A (v i)`
+and `A (v (i + 2))` are perpendicular for all `i` (modulo 5), and any other linear map with this property is `A` followed by a similarity (or zero): It multiplies all lengths by the same factor.
+
+Why: Write the matrix `G` as `Aᵀ A`. -/
+def PentagonalConeHasSelfPolarImage : Prop :=
+  ∀ v : Fin 5 → ℝ³, (∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (v i) (v (i + 1)) (v j)) →
+    ∃ A : ℝ³ ≃ₗ[ℝ] ℝ³, (∀ i, ⟪A (v i), A (v (i + 2))⟫ = 0) ∧
+      ∀ A' : ℝ³ →ₗ[ℝ] ℝ³, (∀ i, ⟪A' (v i), A' (v (i + 2))⟫ = 0) → ∃ c : ℝ, 0 ≤ c ∧ ∀ y, ‖A' y‖ = c * ‖A y‖
+
+end PentagonalCones
+
+section SelfPolarApex
+
+/-- **A self-polar apex in a quadrilateral outline.** The vertex `5` of a solid with seven vertices is joined to `0 1 2 3 4`, in this cyclic order, by five triangles, and the edges from `5` to
+`j` and to `j + 2` are perpendicular for all `j` (modulo 5). By `PentagonalConeIsSelfPolar` every solid with such a vertex has a linear image with this property, and
+only one up to similarity. Suppose that the vertex and three neighbors in a row, `5`, `i`, `i + 1`, `i + 2`, are the outline of some view, and that the two sides `i, i + 1` and `i + 1, i + 2`
+also belong to triangles with the last vertex `6`. (An example is a bipyramid over a pentagon with the apexes `5` and `6`. Nothing is assumed about the other faces at `6`.) Then the solid is
+locally Rupert.
+
+Why: Let `i = 0`, and measure heights from the vertex `5`. The edge from `5` to `j + 3` is perpendicular to the face `5, j, j + 1`. So the outline tells that `0` and `2` are lower than `5`, and that `3` and `4` are
+higher, if `u` is directed properly. Turn the view toward `x 6 - x 5`. The outline stays the same, and all five heights increase, until `0` or `2` has the height of `5`. At this time
+`1` is still lower than `5`, since `x 1 - x 5` is a positive combination of the edges to `0` and `2` minus a positive multiple of the edge to `3`. So shortly before, `1` is lower than `0` or lower than `2`, and `5` is higher than both. The
+outline does not alternate (`QuadrilateralOutlineAlternates`). -/
+def SelfPolarApexIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (u : ℝ³) (i : Fin 5), let r : Fin 5 → Fin 7 := Fin.castAdd 2
+    (∀ j, ∃ m, IsOuterNormal x {r j, r (j + 1), 5} m) →
+    (∀ j, ⟪x (r j) - x 5, x (r (j + 2)) - x 5⟫ = 0) →
+    (∃ m, IsOuterNormal x {r i, r (i + 1), 6} m) → (∃ m, IsOuterNormal x {r (i + 1), r (i + 2), 6} m) →
+    HasOutline x u ![5, r i, r (i + 1), r (i + 2)] → IsLocallyRupert (Finset.univ.image x)
+
+end SelfPolarApex
+
 open scoped RealInnerProductSpace NNReal in
 /-- **A lever at a vertex of degree 5.** The vertex `5` of a solid with seven vertices is joined to `0 1 2 3 4`, in this cyclic order, by five triangles. The vertex `6` is the last one. (An example is
 a bipyramid over a pentagon, with the apexes `5` and `6`. Nothing is assumed about the faces at `6`.) Let `e = x c - x 6`, where `c` is one of the five vertices. The
@@ -6162,5 +6276,91 @@ def IsolatedIffNoDeformation : Prop :=
       Similar (γ 1) p)
 
 end IsolatedNoperts
+
+section SectionShadow
+
+/-! ## A plane section that holds an enlarged shadow -/
+
+/-- The shadow of `K` on a screen with the axes `e 0` and `e 1`, in the coordinates of the screen. -/
+noncomputable def shadowIn (e : Fin 2 → ℝ³) (K : Set ℝ³) : Set (EuclideanSpace ℝ (Fin 2)) :=
+  (fun x => !₂[⟪e 0, x⟫, ⟪e 1, x⟫]) '' K
+
+/-- The section of `K` by the plane through `q` with the axes `f 0` and `f 1`, in the coordinates of the plane. -/
+def sectionIn (f : Fin 2 → ℝ³) (q : ℝ³) (K : Set ℝ³) : Set (EuclideanSpace ℝ (Fin 2)) :=
+  { p | q + p 0 • f 0 + p 1 • f 1 ∈ K }
+
+/-- **A solid is Rupert if one of its plane sections contains an enlarged copy of one of its shadows.** The factor `s`
+is more than 1, and the copy may be turned (by the choice of the axes) and shifted (by the choice of `q`). The example is the
+cube with the edge 1: Its shadow along an edge is a square with the side 1, and it has a square with the side 1.06 as a section.
+
+Why: Shrink the section by the factor `s` toward an inner point of the solid. Then it is a copy of the shadow in the
+original size, in the interior of the solid. Look at it perpendicular to its plane: It is a copy of the first shadow in the interior of
+the shadow in this direction. The factor 1 is not enough: each shadow of a ball is also a section. -/
+def SectionHoldsShadowIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (e f : Fin 2 → ℝ³) (q : ℝ³) (s : ℝ), Orthonormal ℝ e → Orthonormal ℝ f →
+    (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → 1 < s →
+    (∀ p ∈ shadowIn e (convexHull ℝ (V : Set ℝ³)), s • p ∈ sectionIn f q (convexHull ℝ (V : Set ℝ³))) →
+    IsRupert V
+
+/-- **A solid is Rupert if an affine map takes it into itself and makes all segments parallel to some plane longer.** The map may
+shorten the segments of other directions, and by volume it must. `SectionHoldsShadowIsRupert` is a special case, with a flat image.
+
+Why: Let `L` be the linear part. The map `L Lᵀ` is symmetric. Let `μ` be the middle one of its three eigenvalues.
+The ellipsoid of the lengths `‖Lᵀ w‖` has a circular section: There is a plane with `‖Lᵀ w‖² = μ ‖w‖²` for all `w` in it.
+So the shadow of the image on this plane is a shadow of the solid, enlarged by the factor `√μ`. Because of the segments that
+become longer, `μ` is more than 1. Now shrink the image by this factor toward an inner point, as for `SectionHoldsShadowIsRupert`. -/
+def AffineSelfMapIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (T : ℝ³ →ᵃ[ℝ] ℝ³) (P : Submodule ℝ ℝ³),
+    (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → (∀ x ∈ V, T x ∈ convexHull ℝ (V : Set ℝ³)) →
+    2 ≤ Module.finrank ℝ P → (∀ v ∈ P, v ≠ 0 → ‖v‖ < ‖T.linear v‖) →
+    IsRupert V
+
+/-- **Each solid near a box is Rupert, with an explicit distance.** The box has the center `m`, the directions `u 0`, `u 1`, `u 2` of
+the edges, and the edges `a`, `b`, `c`. The number `√(a² + b²)` is the diagonal of the face `a`, `b`. Let `4 r` be less than `c - b` and less
+than `√(a² + b²) - a`. Suppose that
+* the solid is at most `r` thicker than the box on each side, in the directions of `a` and `b` (in the direction of `c` it may be longer), and
+* the solid has a point at distance at most `r` from each end of two opposite edges `c` of the box.
+
+Then the solid is Rupert. The number of vertices does not matter, and the other four corners of the box may be cut off. For small `r` the
+inequalities hold for each box with `a ≤ b < c`, and with other names for the edges for each box except the cube. For the cube see
+`SolidNearCubeIsRupert`.
+
+Why: Along `c` the shadow is in a rectangle with the sides `a + 2 r` and `b + 2 r`. Look at the solid perpendicular to the plane through
+the two opposite edges. This shadow contains a rectangle with the sides `√(a² + b²) - 2 r` and `c - 2 r`, and both are longer. -/
+def SolidNearBoxIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u : OrthonormalBasis (Fin 3) ℝ ℝ³) (m : ℝ³) (a b c r : ℝ),
+    4 * r < c - b → 4 * r < √(a ^ 2 + b ^ 2) - a →
+    (∀ x ∈ V, |⟪u 0, x - m⟫| ≤ a / 2 + r ∧ |⟪u 1, x - m⟫| ≤ b / 2 + r) →
+    (∀ σ τ : ℝ, (σ = 1 ∨ σ = -1) → (τ = 1 ∨ τ = -1) → ∃ x ∈ convexHull ℝ (V : Set ℝ³),
+      dist x (m + ((σ * a / 2) • u 0 + (σ * b / 2) • u 1 + (τ * c / 2) • u 2)) ≤ r) →
+    IsRupert V
+
+/-- **Each solid near a cube is Rupert, with an explicit distance.** The cube has the center `m`, the directions `u 0`, `u 1`, `u 2` of the
+edges, and the edge 1. If a solid is at most `3/200` thicker than the cube in two of the directions, and has a point at distance at most
+`3/200` from each corner of the cube, then it is Rupert. The number of vertices does not matter.
+
+Why: The cube has a square with the side `3 / √8 = 1.0607` as a section, with the corners on four edges. The solid has points near these
+four corners, so one of its shadows contains a square with the side `1.0607 - 2 r`. Its shadow along an edge is in a square with the side `1 + 2 r`. -/
+def SolidNearCubeIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u : OrthonormalBasis (Fin 3) ℝ ℝ³) (m : ℝ³) (r : ℝ), r ≤ 3 / 200 →
+    (∀ x ∈ V, |⟪u 0, x - m⟫| ≤ 1 / 2 + r ∧ |⟪u 1, x - m⟫| ≤ 1 / 2 + r) →
+    (∀ σ : Fin 3 → ℝ, (∀ i, σ i = 1 ∨ σ i = -1) → ∃ x ∈ convexHull ℝ (V : Set ℝ³),
+      dist x (m + ((σ 0 / 2) • u 0 + (σ 1 / 2) • u 1 + (σ 2 / 2) • u 2)) ≤ r) →
+    IsRupert V
+
+/-- **A solid is locally Rupert if an affine field points into it everywhere and does not shorten the segments parallel to some plane.** The field has
+the value `M x + v` at the point `x`. It is enough that it points into the interior at each vertex. The form `⟪w, M w⟫` tells
+how fast a segment `w` becomes longer. This is the infinitesimal version of `AffineSelfMapIsRupert`.
+
+Why: Let `μ` be the middle one of the eigenvalues of the symmetric part of `M`. It is not negative. Subtract `μ (x - z)`, with an inner point `z`: The
+field still points inward. The symmetric part now has the middle eigenvalue 0, so its form is zero on some plane. Look at the field
+perpendicular to this plane: It looks like the velocity of a rigid motion, and it moves each corner of the shadow into the shadow. -/
+def InwardAffineFieldIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (M : ℝ³ →ₗ[ℝ] ℝ³) (v : ℝ³) (P : Submodule ℝ ℝ³),
+    (∀ x ∈ V, ∃ t : ℝ, 0 < t ∧ x + t • (M x + v) ∈ interior (convexHull ℝ (V : Set ℝ³))) →
+    2 ≤ Module.finrank ℝ P → (∀ w ∈ P, 0 ≤ ⟪w, M w⟫) →
+    IsLocallyRupert V
+
+end SectionShadow
 
 end MinimalityExtra
