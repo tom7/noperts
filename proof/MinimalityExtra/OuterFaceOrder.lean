@@ -1,6 +1,7 @@
 module
 
-public import MinimalityExtra.TricappedInterval
+public import MinimalityExtra.CapOrder
+public import MinimalityExtra.CapAgainstBase
 
 /-!
 # The order of the caps of a tetrahedron with three caps
@@ -8,7 +9,7 @@ public import MinimalityExtra.TricappedInterval
 Proof of `OuterFacesOfTricappedNoperts`.
 
 * `tent_of_solid`: The coordinates `d`, `b` of the three caps, from the ten faces.
-* `hidden_iff`: The outer face at a corner is hidden in one of the two views if and only if `d j < b j k`. So the theorem follows from `tie` and `no_cycle`.
+* `hidden_iff`: The outer face at a corner is hidden in one of the two views if and only if `d j < b j k`. So the theorem follows from `lt_iff_inner_lt`, `inner_cap_nonneg` and `cap_angle`.
 -/
 
 @[expose] public section
@@ -228,11 +229,6 @@ theorem hidden_iff (H : Tent x d b i j k p q r) {t t' o s : Finset (Fin 7)} (ht 
     obtain ⟨-, -, k3, k4⟩ := key m n m' o u hm hn hm' ho a1 a2 a3 hu h1 h2
     exact k4.2 (mul_neg_of_pos_of_neg (k3.1 u3) (by linarith))
 
-theorem one_lt_or (H : Tent x d b i j k p q r) : d j < b j k ∨ d k < b k j := by
-  by_contra h
-  push Not at h
-  linarith [mul_le_mul h.1 h.2 H.ck.b1.le H.cj.d0.le, H.jk]
-
 theorem right_angle {a c o : ℝ³} (h : ⟪a - o, a - o⟫ ≤ ⟪a - o, c - o⟫) : Real.pi / 2 ≤ ∠ o a c := by
   have e : ⟪o - a, c - a⟫ = ⟪a - o, a - o⟫ - ⟪a - o, c - o⟫ := by
     rw [show o - a = -(a - o) by abel, show c - a = (c - o) - (a - o) by abel, inner_neg_left, inner_sub_right]; ring
@@ -240,55 +236,33 @@ theorem right_angle {a c o : ℝ³} (h : ⟪a - o, a - o⟫ ≤ ⟪a - o, c - o�
   rw [Real.pi_div_two_le_arccos, e]
   exact div_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity)
 
-theorem tie_geometry (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN : ¬ IsLocallyRupert (univ.image x)) (h1 : d k < b k j) (h2 : d j < b j k) :
-    ⟪x j - x k, x i - x 0⟫ = 0 ∧ ⟪x j - x k, x p - x 0⟫ = 0 ∧ Real.pi / 2 ≤ ∠ (x 0) (x i) (x j) ∧ Real.pi / 2 ≤ ∠ (x 0) (x i) (x k) := by
-  obtain ⟨t1, t2, t3⟩ := tie H hx hN h1 h2
-  have e : ∀ y, ⟪x j - x k, y⟫ = ⟪y, x j - x 0⟫ - ⟪y, x k - x 0⟫ := fun y => by rw [real_inner_comm, ← inner_sub_right]; congr 1; abel
-  exact ⟨by rw [e, t1, sub_self], by rw [e, t2, sub_self], right_angle t3, right_angle (t1 ▸ t3)⟩
+/-- The theorem at the corner `i`, in the view along the plane of the face `0ik` with the cap `q`. -/
+theorem corner (h : Solid x) (hN : ¬ IsLocallyRupert (univ.image x)) (H : Tent x d b i j k p q r) (h1 : {0, i, q} ∈ faces) (h2 : {0, i, r} ∈ faces)
+    (h3 : {k, j, p} ∈ faces) (h4 : ({1, 2, 3} : Finset (Fin 7)) = {i, j, k}) :
+    ⟪x i - x 0, x k - x 0⟫ ≠ ⟪x i - x 0, x j - x 0⟫ ∧
+    (IsHiddenAlong x {0, i, q} {1, 2, 3} {0, i, r} {k, j, p} ↔ ⟪x i - x 0, x j - x 0⟫ < ⟪x i - x 0, x k - x 0⟫) ∧
+    (⟪x i - x 0, x j - x 0⟫ < ⟪x i - x 0, x k - x 0⟫ → 0 ≤ ⟪x p - x 0, x j - x k⟫ ∧
+      (⟪x p - x 0, x j - x k⟫ = 0 → Real.pi / 2 ≤ ∠ (x 0) (x p) (x k) ∧ Real.pi / 2 ≤ ∠ (x 0) (x p) (x j))) := by
+  obtain ⟨g1, g2⟩ := lt_iff_inner_lt H.rot.rot.swap h.injective hN
+  refine ⟨g2.symm, (hidden_iff H rfl rfl (Finset.insert_comm k j {p}) h4 (h _ h1) (h _ h2) (h _ h3) (h _ (by decide))).trans g1, fun hh => ?_⟩
+  refine ⟨inner_cap_nonneg H h.injective hN (g1.2 hh).le, fun h0 => ?_⟩
+  obtain ⟨a1, a2⟩ := cap_angle H h.injective hN (g1.2 hh) h0
+  exact ⟨right_angle a2, right_angle a1⟩
 
 end
 
 theorem _root_.MinimalityExtra.outerFacesOfTricappedNoperts : OuterFacesOfTricappedNoperts := by
-  intro x h hN H
+  intro x h hN s hs
   replace h : Solid x := h
-  have hx := h.injective
   obtain ⟨d, b, T⟩ := tent_of_solid h
-  have T2 := T.rot.rot
-  have T3 := T.rot
-  have f := fun t ht => h t ht
-  have a23 : H {0, 1, 6} {0, 1, 4} {2, 3, 5} ↔ d 2 < b 2 3 :=
-    hidden_iff T (by decide) (by decide) (by decide) (by decide) (f _ (by decide)) (f _ (by decide)) (f _ (by decide)) (f _ (by decide))
-  have a32 : H {0, 1, 4} {0, 1, 6} {2, 3, 5} ↔ d 3 < b 3 2 :=
-    hidden_iff T.rot.rot.swap (by decide) (by decide) (by decide) (by decide) (f _ (by decide)) (f _ (by decide)) (f _ (by decide)) (f _ (by decide))
-  have a31 : H {0, 2, 4} {0, 2, 5} {1, 3, 6} ↔ d 3 < b 3 1 :=
-    hidden_iff T2 (by decide) (by decide) (by decide) (by decide) (f _ (by decide)) (f _ (by decide)) (f _ (by decide)) (f _ (by decide))
-  have a13 : H {0, 2, 5} {0, 2, 4} {1, 3, 6} ↔ d 1 < b 1 3 :=
-    hidden_iff T3.swap (by decide) (by decide) (by decide) (by decide) (f _ (by decide)) (f _ (by decide)) (f _ (by decide)) (f _ (by decide))
-  have a12 : H {0, 3, 5} {0, 3, 6} {1, 2, 4} ↔ d 1 < b 1 2 :=
-    hidden_iff T3 (by decide) (by decide) (by decide) (by decide) (f _ (by decide)) (f _ (by decide)) (f _ (by decide)) (f _ (by decide))
-  have a21 : H {0, 3, 6} {0, 3, 5} {1, 2, 4} ↔ d 2 < b 2 1 :=
-    hidden_iff T.swap (by decide) (by decide) (by decide) (by decide) (f _ (by decide)) (f _ (by decide)) (f _ (by decide)) (f _ (by decide))
-  refine ⟨?_, ?_, ?_⟩
-  · rw [a32, a13, a21]
-    exact fun c => hN (no_cycle T hx c.1 c.2.2 c.2.1)
-  · rw [a23, a31, a12]
-    exact fun c => hN (no_cycle T.swap hx c.2.2 c.1 c.2.1)
-  · intro s hs
-    simp only [mem_insert, mem_singleton] at hs
-    rcases hs with rfl | rfl | rfl
-    · refine ⟨?_, fun c1 c2 => tie_geometry T hx hN (a32.1 c1) (a23.1 c2)⟩
-      show H _ _ _ ∨ H _ _ _
-      rw [a32, a23]; exact (one_lt_or T).symm
-    · refine ⟨?_, fun c1 c2 => ?_⟩
-      · show H {0, 2, 5} {0, 2, 4} {3, 1, 6} ∨ H {0, 2, 4} {0, 2, 5} {3, 1, 6}
-        rw [show ({3, 1, 6} : Finset (Fin 7)) = {1, 3, 6} by decide, a13, a31]; exact (one_lt_or T2).symm
-      · change H {0, 2, 5} {0, 2, 4} {3, 1, 6} at c1
-        change H {0, 2, 4} {0, 2, 5} {3, 1, 6} at c2
-        rw [show ({3, 1, 6} : Finset (Fin 7)) = {1, 3, 6} by decide] at c1 c2
-        exact tie_geometry T2 hx hN (a13.1 c1) (a31.1 c2)
-    · refine ⟨?_, fun c1 c2 => tie_geometry T3 hx hN (a21.1 c1) (a12.1 c2)⟩
-      show H _ _ _ ∨ H _ _ _
-      rw [a21, a12]; exact (one_lt_or T3).symm
+  simp only [mem_insert, mem_singleton] at hs
+  rcases hs with rfl | rfl | rfl | rfl | rfl | rfl
+  · exact corner h hN T.rot.rot.swap (by decide) (by decide) (by decide) (by decide)
+  · exact corner h hN T (by decide) (by decide) (by decide) (by decide)
+  · exact corner h hN T.rot.swap (by decide) (by decide) (by decide) (by decide)
+  · exact corner h hN T.rot.rot (by decide) (by decide) (by decide) (by decide)
+  · exact corner h hN T.swap (by decide) (by decide) (by decide) (by decide)
+  · exact corner h hN T.rot (by decide) (by decide) (by decide) (by decide)
 
 /-! ### An example -/
 

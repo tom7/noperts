@@ -2239,6 +2239,13 @@ theorem MinimalityExtra.edgeNextToTheTipIsLocallyRupert : MinimalityExtra.EdgeNe
 /-- info: 'Minimality.TricappedInterval.example30_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedInterval.example30_isLocallyRupert
 
+-- The pentagon lemma for tetrahedra with three caps, and the difference of the scalar products.
+/-- info: 'Minimality.TricappedInterval.caps_above_hub_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedInterval.caps_above_hub_closed
+
+/-- info: 'Minimality.TricappedInterval.gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedInterval.gap
+
 -- A capped octahedron with a mirror: four views.
 /-- info: 'MinimalityExtra.viewsOfMirrorSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewsOfMirrorSolidThatIsNotLocallyRupert

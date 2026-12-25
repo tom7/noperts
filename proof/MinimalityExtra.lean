@@ -6802,38 +6802,42 @@ def IsHiddenAlong (x : Fin 7 → ℝ³) (t s t' o : Finset (Fin 7)) : Prop :=
     ∀ u : ℝ³, ⟪m, u⟫ = 0 → ⟪n, u⟫ = 0 → 0 < ⟪m', u⟫ → ⟪k, u⟫ < 0
 
 open scoped RealInnerProductSpace EuclideanGeometry in
-/-- **The outer faces of a tetrahedron with three caps.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`. Suppose that it is not locally
-Rupert. Let `a` be a corner of the base `123`. The edge from the hub `0` to `a` lies in two faces, and across the base there is the *outer face*, which contains the two other corners `b` and `c`
-and the cap opposite to `a`. For `a = 1` these are `014`, `016` and `235`. There are two views at `a`: Look along the line in which the plane of one of the two faces meets the plane of the base, from
-the side from which the other face is visible. In the statement `H t t' o` says that `o` is hidden in the view along the plane of `t` and the base. Then:
+/-- **The caps of a tetrahedron with three caps are ranked.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`. Suppose that it is not locally Rupert.
+Each cap covers a face with two edges from the hub `0` to corners of the base `123`. The *value* of the cap is the scalar product of these two edges.
 
-* The outer face is hidden in at least one of the two views at `a`. (This is so for every solid of this type.)
-* The three corners do not make a cycle: Turning around the hub, it is impossible that the outer face is hidden at every corner in the view along the first of the two faces at this corner, or at
-  every corner in the view along the second one. So this is an order of the three caps, with at most one tie.
-* If there is a tie at `a` (the outer face is hidden in both views), then the edge from `0` to `a` and the line from `0` to the cap opposite to `a` are perpendicular to the side `bc`, and the
-  angles `0ab` and `0ac` are not acute.
+Let `a` be a corner of the base, let `b` and `c` be the other two corners, let `p` be the cap on `0ab` and `q` the cap on `0ac`. Across the base there is the *outer face* `bco`, where `o` is
+the third cap. There are two views at `a`: Look along the line in which the plane of one of the faces `0ap` and `0aq` meets the plane of the base, from the side from which the other one of these
+faces is visible. Then:
 
-For example, if the hub is the origin, the base has the corners `(5,0,0)`, `(0,5,0)`, `(0,0,5)`, and the caps are `(2,2,-1)`, `(-1,2,2)`, `(2,-1,2)`, then the outer faces are hidden in all six views.
-So this solid is locally Rupert. An octahedron with a capped face does not have these ten faces, since no vertex belongs to six of them.
+* The three values are different.
+* The outer face is hidden in the view along the plane of `0ap` if and only if `p` has a larger value than `q`. So it is hidden in exactly one of the two views, and these comparisons at the
+  three corners rank the caps, without a tie and without a cycle.
+* Suppose that `p` has a larger value than `q`. This says that `a` is on the side of `b` of the plane through the hub that is perpendicular to `bc`. Then the cap `o` is on the side of `c`, or in
+  this plane. If it is in the plane, then the angles `0ob` and `0oc` are not acute.
 
-Why: Look along a direction in the plane of the base, and tilt the view a little, so that one corner of the base is hidden. Then the outline consists of the other two corners, the hub, and
-the caps that are beyond the sides at the hub. If the outer face is hidden, there is an interval of directions for which only one cap is there. (If there is none, the shadow is a triangle.) If
-such a quadrilateral does not have one hill, then its corners alternate in height, and only one of the two orders is possible. In the limit this gives inequalities for the edges at the hub that
-are linear in the scalar products. For a tie they hold in both directions, so they are equalities. For a cycle they order all scalar products, and then a view next to one
-side of the base has a pentagon with one hill as outline. -/
+For example, if the hub is the origin, the base has the corners `(5,0,0)`, `(0,5,0)`, `(0,0,5)`, and the caps are `(2,2,-1)`, `(-1,2,2)`, `(2,-1,2)`, then the outer faces are hidden in all six
+views, and the three values are equal. So this solid is locally Rupert. An octahedron with a capped face does not have these ten faces, since no vertex belongs to six of them.
+
+Why: Look along a direction in the plane of the base, and tilt the view a little, so that one corner of the base is hidden. Then the outline consists of the other two corners, the hub, and the
+caps that are beyond the sides at the hub. Suppose that there is only one such cap. If the outline does not have one hill, then its four corners alternate in height, and only one of the two
+orders is possible. If there are two such caps, then both must be higher than the hub, where the hidden corner is in front. Otherwise there is one hill. In the limit this gives inequalities that
+are linear in the scalar products of the edges at the hub. Suppose that the outer face at `a` is hidden in the view along `0ap`. Take the direction in which the hub, `c` and the cap `p` are in a
+line, with `b` hidden, and the direction in which the hub, `b` and the cap `o` are in a line, with `a` hidden (or the direction of `ab`, if this comes first). The first one gives three
+inequalities, and the second one gives one. A combination of these four with positive weights says that `p` has a larger value than `q`. For the last part, look along the side `bc`, and tilt the
+view so that `c` is hidden. -/
 def OuterFacesOfTricappedNoperts : Prop :=
   ∀ x : Fin 7 → ℝ³,
     (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
       ∃ m, IsOuterNormal x t m) →
     ¬ IsLocallyRupert (Finset.univ.image x) →
-    let H := fun t t' o => IsHiddenAlong x t {1, 2, 3} t' o
-    ¬ (H {0, 1, 4} {0, 1, 6} {2, 3, 5} ∧ H {0, 2, 5} {0, 2, 4} {1, 3, 6} ∧ H {0, 3, 6} {0, 3, 5} {1, 2, 4}) ∧
-    ¬ (H {0, 1, 6} {0, 1, 4} {2, 3, 5} ∧ H {0, 2, 4} {0, 2, 5} {1, 3, 6} ∧ H {0, 3, 5} {0, 3, 6} {1, 2, 4}) ∧
-    ∀ s ∈ ({(1, 2, 3, 4, 5, 6), (2, 3, 1, 5, 6, 4), (3, 1, 2, 6, 4, 5)} : Finset (Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7)),
+    ∀ s ∈ ({(1, 2, 3, 4, 5, 6), (1, 3, 2, 6, 5, 4), (2, 3, 1, 5, 6, 4), (2, 1, 3, 4, 6, 5), (3, 1, 2, 6, 4, 5), (3, 2, 1, 5, 4, 6)} :
+        Finset (Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7)),
       let (a, b, c, p, o, q) := s
-      (H {0, a, p} {0, a, q} {b, c, o} ∨ H {0, a, q} {0, a, p} {b, c, o}) ∧
-      (H {0, a, p} {0, a, q} {b, c, o} → H {0, a, q} {0, a, p} {b, c, o} →
-        ⟪x b - x c, x a - x 0⟫ = 0 ∧ ⟪x b - x c, x o - x 0⟫ = 0 ∧ Real.pi / 2 ≤ ∠ (x 0) (x a) (x b) ∧ Real.pi / 2 ≤ ∠ (x 0) (x a) (x c))
+      let m := fun u v => ⟪x u - x 0, x v - x 0⟫
+      m a b ≠ m a c ∧
+      (IsHiddenAlong x {0, a, p} {1, 2, 3} {0, a, q} {b, c, o} ↔ m a c < m a b) ∧
+      (m a c < m a b → 0 ≤ ⟪x o - x 0, x c - x b⟫ ∧
+        (⟪x o - x 0, x c - x b⟫ = 0 → Real.pi / 2 ≤ ∠ (x 0) (x o) (x b) ∧ Real.pi / 2 ≤ ∠ (x 0) (x o) (x c)))
 
 end OuterFaces
 

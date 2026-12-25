@@ -14,8 +14,6 @@ than 1 the corner `j` is hidden. Then the outline can be read off from the signs
 * `triangle`: The outline `0ik`. `folds`: So `1 ≤ 1 / T i j + 1 / T k j`, if the solid is not locally Rupert. `one_lt_D`: Then `1 < D`.
 * `quad`: The outline `i k p 0`. It has one hill unless `i` and `p` are above `k` and the hub. The other alternating order is impossible for every metric.
 * `interval`: The limits in the base plane.
-* `tie`: If `1 < T k j` and `1 < T j k`, then `x i` and `x p` have equal scalar products with `x j` and `x k`.
-* `no_cycle`: If `1 < T k j`, `1 < T j i` and `1 < T i k`, then the solid is locally Rupert. The last view has the outline `k j r 0 q`, next to the edge `ik` (`pent`).
 -/
 
 @[expose] public section
@@ -317,37 +315,6 @@ theorem quad (H : Tent x d b i j k p q r) (hN : ¬ IsLocallyRupert (univ.image x
     fin_cases t
     exacts [absurd rfl t1, absurd rfl t2, g, l.symm]
 
-/-- The caps `p` and `r` are beyond the triangle `0ik`, on both sides of the hub. The corners `i` and `k` and the cap `r` are not peaks. -/
-theorem pent (H : Tent x d b i j k p q r) {α β : ℝ} (h : Inside d j α β) (h1 : b i j * α < d i) (h2 : b k j * β < d k)
-    (h3 : d j * α < b j i) (h4 : d j * β < b j k)
-    (hi : ⟪x i - x 0, view x i j k α β⟫ < ⟪x k - x 0, view x i j k α β⟫ ∨ ⟪x i - x 0, view x i j k α β⟫ < ⟪x r - x 0, view x i j k α β⟫)
-    (hk : ⟪x k - x 0, view x i j k α β⟫ < ⟪x i - x 0, view x i j k α β⟫ ∨ ⟪x k - x 0, view x i j k α β⟫ < ⟪x p - x 0, view x i j k α β⟫)
-    (hr0 : ⟪x r - x 0, view x i j k α β⟫ < 0) : IsLocallyRupert (univ.image x) := by
-  have b1 := H.ci.b0
-  have b2 := H.ck.b1
-  have c1 : (b i j * α - d i) * (b k j * β - d k) < (b i j * β + b i k) * (b k i + b k j * α) := by
-    have e1 : (d i - b i j * α) * (d k - b k j * β) ≤ d i * d k :=
-      mul_le_mul (by linarith [mul_pos b1 h.a]) (by linarith [mul_pos b2 h.b]) (by linarith) H.ci.d0.le
-    have e2 : b i k * b k i ≤ (b i j * β + b i k) * (b k i + b k j * α) :=
-      mul_le_mul (by linarith [mul_pos b1 h.b]) (by linarith [mul_pos b2 h.a]) H.ck.b0.le (by linarith [mul_pos b1 h.b, H.ci.b1])
-    linarith [H.ik]
-  have s1 := side_kp H.swap h.symm h2 h4
-  have s2 := side_p0 H.swap h.symm h2 h4 h3 (by linarith)
-  rw [view_symm] at s1 s2
-  have hO : HasOutline x (view x i j k α β) ![i, k, p, 0, r] := by
-    refine ⟨H.view_ne α β, fun l => ?_⟩
-    fin_cases l
-    exacts [side_ik H h, side_kp H h h1 h3, side_p0 H h h1 h3 h4 c1, s2.symm, s1.symm]
-  have inj : Function.Injective ![i, k, p, 0, r] := by
-    have hn := H.nodup
-    simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or] at hn
-    intro a c; fin_cases a <;> fin_cases c <;> simp <;> grind
-  have L0 : ⟪x 0 - x 0, view x i j k α β⟫ = 0 := by simp
-  rw [← L0] at hr0
-  refine LeverPentagon.locallyRupert_of_outline (k := 4) (by norm_num) inj hO 2 fun t t1 t2 => ?_
-  fin_cases t
-  exacts [(hi.imp inner_lt inner_lt).symm, hk.imp inner_lt inner_lt, absurd rfl t1, absurd rfl t2, Or.inl (inner_lt hr0)]
-
 /-! ### Fold ratios -/
 
 /-- If `x` is not locally Rupert, then the fold ratios at `j` satisfy `1 ≤ 1 / T i j + 1 / T k j`. -/
@@ -489,30 +456,6 @@ theorem inner_view (l : Fin 7) (α β : ℝ) : ⟪x l, view x i j k α β⟫ = �
 theorem inner_view' (y : ℝ³) (α β : ℝ) : ⟪y, view x i j k α β⟫ = ⟪y, x j - x 0⟫ - α * ⟪y, x i - x 0⟫ - β * ⟪y, x k - x 0⟫ := by
   rw [view, inner_sub_right _ (_ - _) (_ • _), inner_sub_right _ (_ - _) (_ • _), real_inner_smul_right, real_inner_smul_right]
 
-/-- The lower end of the interval. -/
-theorem lower (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN : ¬ IsLocallyRupert (univ.image x)) (hT : d k < b k j) :
-    ∃ l : ℝ, 0 < l ∧ l < 1 ∧ (1 - l) * ⟪x i - x 0, x i - x 0⟫ + l * ⟪x i - x 0, x k - x 0⟫ ≤ ⟪x i - x 0, x j - x 0⟫ := by
-  have b2 := H.ck.b1
-  have l0 := div_pos H.ck.d0 b2
-  have l1 := (div_lt_one b2).2 hT
-  have e : b k j * (d k / b k j) = d k := by field_simp
-  have h := (interval H hx hN hT (s := d k / b k j) e.ge l1.le (by
-    rw [← mul_div_assoc, div_le_iff₀ b2]; exact H.jk.le)).1
-  rw [inner_view'] at h
-  exact ⟨_, l0, l1, by linarith⟩
-
-/-- **A tie.** Both comparisons of `j` and `k` are strict. -/
-theorem tie (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN : ¬ IsLocallyRupert (univ.image x)) (h1 : d k < b k j) (h2 : d j < b j k) :
-    ⟪x i - x 0, x j - x 0⟫ = ⟪x i - x 0, x k - x 0⟫ ∧ ⟪x p - x 0, x j - x 0⟫ = ⟪x p - x 0, x k - x 0⟫ ∧ ⟪x i - x 0, x i - x 0⟫ ≤ ⟪x i - x 0, x j - x 0⟫ := by
-  obtain ⟨a1, a2, -, -⟩ := interval H hx hN h1 (s := 1) (by linarith) le_rfl (by linarith)
-  obtain ⟨c1, c2, -, -⟩ := interval H.rot.rot.swap hx hN h2 (s := 1) (by linarith) le_rfl (by linarith)
-  obtain ⟨l, l0, l1, hl⟩ := lower H hx hN h1
-  rw [inner_view'] at a1 a2 c1 c2
-  have e : ⟪x i - x 0, x j - x 0⟫ = ⟪x i - x 0, x k - x 0⟫ := by linarith
-  refine ⟨e, by linarith, ?_⟩
-  rw [← e] at hl
-  exact le_of_mul_le_mul_left (by linarith) (sub_pos.2 l1)
-
 /-- `one_lt_D`, the other way round. -/
 theorem isLocallyRupert_of_D_le (H : Tent x d b i j k p q r) (hx : Function.Injective x) (h : D d b j i k ≤ 1) : IsLocallyRupert (univ.image x) := by
   by_contra hN
@@ -523,100 +466,5 @@ theorem isLocallyRupert_of_not_order (H : Tent x d b i j k p q r) (hx : Function
     (h1 : d k ≤ b k j * s) (h2 : s ≤ 1) (h3 : d j * s ≤ b j k) (h : ¬ Order x i j k p s) : IsLocallyRupert (univ.image x) := by
   by_contra hN
   exact h (interval H hx hN hT h1 h2 h3)
-
-/-! ### No cycle -/
-
-/-- The case in which `j` is not above `k` in the direction of `i`. Then the scalar products are in the order `ii ≤ ij < jk < ik < kk`. -/
-theorem cycle_aux (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN : ¬ IsLocallyRupert (univ.image x)) (h1 : d k < b k j) (h2 : d j < b j i)
-    (h3 : d i < b i k) (h : ⟪x i - x 0, x j - x 0⟫ ≤ ⟪x i - x 0, x k - x 0⟫) : False := by
-  have sq : ∀ a c : Fin 7, a ≠ c → 0 < ⟪x a - x 0, x a - x 0⟫ + ⟪x c - x 0, x c - x 0⟫ - 2 * ⟪x a - x 0, x c - x 0⟫ := fun a c hac => by
-    have := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne hac))
-    rw [show x a - x c = (x a - x 0) - (x c - x 0) by abel, inner_sub_sub_self, real_inner_comm (x a - x 0) (x c - x 0)] at this
-    linarith
-  have hn := H.nodup
-  simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or] at hn
-  have sij := sq i j hn.2.1.1
-  have sik := sq i k hn.2.1.2.1
-  obtain ⟨l, l0, l1, hl⟩ := lower H hx hN h1
-  obtain ⟨m, m0, m1, hm⟩ := lower H.rot hx hN h2
-  obtain ⟨n, n0, n1, hn'⟩ := lower H.rot.rot hx hN h3
-  rw [real_inner_comm (x i - x 0) (x k - x 0), real_inner_comm (x j - x 0) (x k - x 0)] at hm
-  rw [real_inner_comm (x i - x 0) (x j - x 0)] at hn'
-  -- the comparisons of the scalar products
-  have a1 : ⟪x i - x 0, x i - x 0⟫ ≤ ⟪x i - x 0, x j - x 0⟫ :=
-    le_of_mul_le_mul_left (by linarith [mul_le_mul_of_nonneg_left h l0.le]) (sub_pos.2 l1)
-  have a2 : ⟪x i - x 0, x j - x 0⟫ < ⟪x j - x 0, x j - x 0⟫ := by linarith
-  have a3 : ⟪x i - x 0, x k - x 0⟫ < ⟪x k - x 0, x k - x 0⟫ := by linarith
-  have a4 : ⟪x i - x 0, x j - x 0⟫ < ⟪x j - x 0, x k - x 0⟫ := by linarith [mul_lt_mul_of_pos_left a2 (sub_pos.2 n1)]
-  have a5 : ⟪x j - x 0, x k - x 0⟫ < ⟪x i - x 0, x k - x 0⟫ :=
-    lt_of_mul_lt_mul_left (by linarith [mul_lt_mul_of_pos_left a3 (sub_pos.2 m1)]) m0.le
-  -- no tie at `j`
-  have a6 : b k i ≤ d k := by
-    by_contra hc
-    obtain ⟨t1, -, t2⟩ := tie H.rot.rot hx hN h3 (not_le.1 hc)
-    linarith [real_inner_comm (x i - x 0) (x j - x 0)]
-  -- next to the edge `ik`
-  have c : Continuous fun ε : ℝ => view x k i j (1 - 2 * ε) ε := by unfold view; fun_prop
-  have e0 : ∀ y, ⟪y, view x k i j (1 - 2 * 0) 0⟫ = ⟪y, x i - x 0⟫ - ⟪y, x k - x 0⟫ := fun y => by rw [inner_view']; ring
-  have c1 := H.ci.d0
-  have c2 := H.cj.b0
-  have c3 := H.ck.b0
-  have c4 := H.ci.b0
-  have c5 := H.cj.b1
-  have ev : ∀ᶠ ε in 𝓝[>] (0 : ℝ), IsLocallyRupert (univ.image x) := by
-    filter_upwards [self_mem_nhdsWithin, ev0 (f := fun ε => 1 - 2 * ε) (by fun_prop) (by simp), ev0 (f := fun ε => 1 - d i * ε) (by fun_prop) (by simp),
-      ev0 (f := fun ε => d j - b j i * ε) (by fun_prop) (by simpa using H.cj.d0), ev0 (f := fun ε => b i j - d i * ε) (by fun_prop) (by simpa using c4),
-      ev0 (f := fun ε => -⟪x j - x 0, view x k i j (1 - 2 * ε) ε⟫) (by fun_prop) (by rw [e0, real_inner_comm (x i - x 0)]; linarith),
-      ev0 (f := fun ε => -⟪x k - x 0, view x k i j (1 - 2 * ε) ε⟫) (by fun_prop) (by rw [e0, real_inner_comm (x i - x 0)]; linarith),
-      ev0 (f := fun ε => ⟪x i - x 0, view x k i j (1 - 2 * ε) ε⟫ - ⟪x k - x 0, view x k i j (1 - 2 * ε) ε⟫) (by fun_prop)
-        (by rw [e0, e0, real_inner_comm (x i - x 0) (x k - x 0)]; linarith),
-      ev0 (f := fun ε => -(-(d j) * ⟪x j - x 0, view x k i j (1 - 2 * ε) ε⟫ + b j i * ⟪x i - x 0, view x k i j (1 - 2 * ε) ε⟫ +
-        b j k * ⟪x k - x 0, view x k i j (1 - 2 * ε) ε⟫)) (by fun_prop) (by
-          rw [e0, e0, e0, real_inner_comm (x i - x 0) (x j - x 0), real_inner_comm (x i - x 0) (x k - x 0)]
-          have g1 := mul_pos c5 (sub_pos.2 a3)
-          have g2 := mul_lt_mul_of_pos_left a5 H.cj.d0
-          have g3 := mul_nonneg (sub_pos.2 h2).le (by linarith : 0 ≤ ⟪x i - x 0, x k - x 0⟫ - ⟪x i - x 0, x i - x 0⟫)
-          have g4 := mul_le_mul_of_nonneg_left a1 H.cj.d0.le
-          linarith)] with ε e e1 e2 e3 e4 f1 f2 f3 f4
-    replace e : 0 < ε := e
-    have q1 := H.ck.inner (view x k i j (1 - 2 * ε) ε)
-    have q2 := H.cj.inner (view x k i j (1 - 2 * ε) ε)
-    simp only [real_inner_comm _ (view x k i j (1 - 2 * ε) ε)] at q1 q2
-    set hi := ⟪x i - x 0, view x k i j (1 - 2 * ε) ε⟫
-    set hj := ⟪x j - x 0, view x k i j (1 - 2 * ε) ε⟫
-    set hk := ⟪x k - x 0, view x k i j (1 - 2 * ε) ε⟫
-    have Dk : D d b k i j = 1 - d k + b k i + b k j := rfl
-    have Dj : D d b j i k = 1 - d j + b j i + b j k := rfl
-    have D1 := H.ck.D0
-    have D2 := H.cj.D0
-    refine pent H.rot (α := 1 - 2 * ε) (β := ε) ⟨e1, e, by linarith, by linarith⟩ ?_ (by linarith) ?_ (by linarith) ?_ ?_ ?_
-    · linarith [mul_pos c3 e]
-    · linarith [mul_pos c1 e]
-    · rcases lt_or_ge hk hj with g | g
-      · exact Or.inl g
-      · refine Or.inr (lt_of_mul_lt_mul_left ?_ D2.le)
-        rw [q2, Dj]
-        linarith [mul_nonneg H.cj.d0.le (sub_nonneg.2 g), mul_pos c2 f3]
-    · rcases lt_or_ge hj hk with g | g
-      · exact Or.inl g
-      · refine Or.inr (lt_of_mul_lt_mul_left ?_ D1.le)
-        rw [q1, Dk]
-        linarith [mul_nonneg (sub_nonneg.2 a6) (sub_nonneg.2 g), mul_pos c3 f3]
-    · by_contra hc
-      linarith [mul_nonneg D2.le (not_lt.1 hc)]
-  exact hN ev.exists.choose_spec
-
-/-- **No cycle.** The comparisons `d j < b j k` cannot go around the base. Nothing is assumed about the reverse comparisons: A tie gives an angle that does not fit. -/
-theorem no_cycle (H : Tent x d b i j k p q r) (hx : Function.Injective x) (h1 : d k < b k j) (h2 : d j < b j i) (h3 : d i < b i k) :
-    IsLocallyRupert (univ.image x) := by
-  by_contra hN
-  have e1 := real_inner_comm (x i - x 0) (x k - x 0)
-  have e2 := real_inner_comm (x j - x 0) (x k - x 0)
-  have e3 := real_inner_comm (x i - x 0) (x j - x 0)
-  by_cases c1 : ⟪x i - x 0, x j - x 0⟫ ≤ ⟪x i - x 0, x k - x 0⟫
-  · exact cycle_aux H hx hN h1 h2 h3 c1
-  by_cases c2 : ⟪x k - x 0, x i - x 0⟫ ≤ ⟪x k - x 0, x j - x 0⟫
-  · exact cycle_aux H.rot hx hN h2 h3 h1 c2
-  · exact cycle_aux H.rot.rot hx hN h3 h1 h2 (by linarith)
 
 end Minimality.TricappedInterval
