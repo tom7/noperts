@@ -1353,8 +1353,8 @@ theorem mem_root_false {x y s l : ℝ} (hx : 0 ≤ x) (hx1 : x ≤ 3 / 8) (hy : 
 
 /-- **Seven faces and a threefold axis.** The solid `0 ≤ z` between three planes that go down and three planes that go up, each three permuted by a
 third of a turn, for all heights `h`. The number `s` is the angle between the two triangles, `s = 0` for solids with a mirror.
-Because of `g < 1` the face `z = 0` is a triangle. For `g > 1` it can be a hexagon (a tetrahedron with three corners cut off); those solids are not
-covered. -/
+Because of `g < 1` the face `z = 0` is a triangle. For `g > 1` it can be a hexagon (a tetrahedron with three corners cut off); for those
+solids see `MinimalityExtra.ThreefoldHexagon`. -/
 def SevenFacesWithThreefoldAxisIsLocallyRupert : Prop :=
   ∀ (V : Finset ℝ³) (g β s h : ℝ), 0 < g → g < 1 → 0 < β → 0 ≤ s → s < 1 → 0 < h → ConvexIndependent ℝ ((↑) : V → ℝ³) →
     convexHull ℝ (V : Set ℝ³) = sevenFaces g β s h → IsLocallyRupert V

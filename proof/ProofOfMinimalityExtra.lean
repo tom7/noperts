@@ -132,6 +132,9 @@ public import MinimalityExtra.SingularCurve
 public import MinimalityExtra.TarskiSeidenberg
 public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.Small8Robust
+public import MinimalityExtra.EightFaceNopert
+public import MinimalityExtra.CloseVertices
+public import MinimalityExtra.PlateSolids
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
@@ -141,6 +144,9 @@ public import MinimalityExtra.SidePlane
 public import MinimalityExtra.PentagonLevelSide
 public import MinimalityExtra.TricappedWideAngle
 public import MinimalityExtra.ThreefoldBoxes
+public import MinimalityExtra.ThreefoldOneFront
+public import MinimalityExtra.ThreefoldHexagon
+public import MinimalityExtra.ThreefoldFaces
 public import MinimalityExtra.ShadowLevelChord
 public import MinimalityExtra.QuadOutline
 public import MinimalityExtra.CommonDepth
@@ -1579,6 +1585,57 @@ info: 'MinimalityExtra.rigid_small8' depends on axioms: [propext, Classical.choi
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.rigid_small8
 
+-- Solids with two vertices close together, or with clusters of vertices.
+/-- info: 'MinimalityExtra.hasInwardMotion_of_close_points' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hasInwardMotion_of_close_points
+
+/-- info: 'MinimalityExtra.hasInwardMotion_of_short_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hasInwardMotion_of_short_edge
+
+/-- info: 'MinimalityExtra.hasInwardMotion_of_close_families' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hasInwardMotion_of_close_families
+
+/-- info: 'MinimalityExtra.exists_motion_with_depth' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.exists_motion_with_depth
+
+/-- info: 'MinimalityExtra.exists_split_radius' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.exists_split_radius
+
+/-- info: 'MinimalityExtra.exists_dist_isLocallyRupert_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.exists_dist_isLocallyRupert_seven
+
+-- Flat solids are Rupert, with a usable size.
+/-- info: 'MinimalityExtra.isRupert_of_two_triangles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isRupert_of_two_triangles
+
+/-- info: 'MinimalityExtra.isRupert_of_plate_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isRupert_of_plate_pair
+
+/-- info: 'MinimalityExtra.isRupert_of_plate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isRupert_of_plate
+
+/-- info: 'MinimalityExtra.isRupert_of_mirror_pillar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isRupert_of_mirror_pillar
+
+/-- info: 'MinimalityExtra.isRupert_of_flat_shadow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isRupert_of_flat_shadow
+
+/-- info: 'MinimalityExtra.isRupert_of_flat_seven' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isRupert_of_flat_seven
+
+/-- info: 'MinimalityExtra.isRupert_of_flat_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isRupert_of_flat_five
+
+-- Noperts with eight faces. The hypothesis `EightFaceNopert.FarTablesValid` is checked by the native program `checkEightFaceNopertFar`.
+/--
+info: 'MinimalityExtra.EightFaceNopert.eightFacesIsRobustNopert_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EightFaceNopert.eightFacesIsRobustNopert_of_farTables
+/--
+info: 'MinimalityExtra.EightFaceNopert.nopertsWithEightFaces_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EightFaceNopert.nopertsWithEightFaces_of_farTables
+
 -- A robust Nopert with 8 vertices. Its hypothesis `Small8.FarTablesValid` is checked by the native program `checkSmall8Far`.
 /--
 info: 'MinimalityExtra.small8IsRobustNopert_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1651,3 +1708,21 @@ info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: 
 
 /-- info: 'MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_check' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_check
+
+/-- info: 'MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_oneFrontFace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_oneFrontFace
+
+/-- info: 'MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_neg
+
+/-- info: 'MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_steep'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_steep'
+
+/-- info: 'MinimalityExtra.ThreefoldHexagon.isLocallyRupert_of_check' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldHexagon.isLocallyRupert_of_check
+
+/-- info: 'MinimalityExtra.ThreefoldHexagon.exists_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldHexagon.exists_vertices
+
+/-- info: 'MinimalityExtra.ThreefoldNormalForm.sevenFacesWithSymmetryOfOrderThree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldNormalForm.sevenFacesWithSymmetryOfOrderThree

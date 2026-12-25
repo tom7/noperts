@@ -7,6 +7,7 @@
 #include "bignum/big.h"
 #include "bignum/big-overloads.h"
 #include "solid.h"
+#include "model.h"
 
 // A solid.h that defines SOLID_STRICT_LEAVES asks for certificate leaves with a positive slack (Lean's Box.ValidBy 0).
 // They also exclude the fits with contact.
@@ -17,6 +18,29 @@ static constexpr bool kStrictLeaves = false;
 #endif
 
 namespace solve5d {
+
+// Sine of the angle between the direction u and the nearest face plane. (Edge directions lie in two of these planes.)
+static double RimChangeDistance(const geom5d::vec3 &u) {
+  static const std::vector<geom5d::vec3> normals = [] {
+    std::vector<geom5d::vec3> out;
+    for (int i = 0; i < NUM_VERTICES; i++) for (int j = 0; j < i; j++) for (int k = 0; k < j; k++) {
+      geom5d::vec3 n = yocto::cross(Vertex(j) - Vertex(i), Vertex(k) - Vertex(i));
+      const double len = yocto::length(n);
+      if (len < 1e-9) continue;
+      n = n / len;
+      double lo = 0, hi = 0;
+      for (int l = 0; l < NUM_VERTICES; l++) { const double d = yocto::dot(n, Vertex(l) - Vertex(i)); lo = std::min(lo, d); hi = std::max(hi, d); }
+      if (lo < -1e-9 && hi > 1e-9) continue;
+      bool old = false;
+      for (const auto &m : out) old = old || std::abs(yocto::dot(m, n)) > 1 - 1e-12;
+      if (!old) out.push_back(n);
+    }
+    return out;
+  }();
+  double best = 1;
+  for (const auto &m : normals) best = std::min(best, std::abs(yocto::dot(m, u)) / yocto::length(u));
+  return best;
+}
 
 namespace {
 // The double-precision screen of exact5d::TribCapLeafValid (same
@@ -434,7 +458,9 @@ Split Solver::ChooseSplit(const Node &node) const {
   }
   double view = geom5d::AngularDiameter(geom5d::ToDouble(node.tri));
   if (job_.chart == 0 && opt_.view_scale > 0) {
-    view *= std::min(1.0, opt_.view_scale * yocto::length(bd.center));
+    double scale = opt_.view_scale;
+    if (opt_.rim_scale > 0) scale = std::max(scale, opt_.rim_scale / std::max(1e-12, RimChangeDistance(geom5d::Centroid(geom5d::ToDouble(node.tri)))));
+    view *= std::min(1.0, scale * yocto::length(bd.center));
   }
   if (opt_.view_lookahead) {
     if (auto v = ViewBeatsBox(node, bd, axis)) {

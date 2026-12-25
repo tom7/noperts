@@ -76,6 +76,10 @@ struct Options {
   // compared with the view diameter times min(1, view_scale * |center|).
   // 0 disables the scaling (the original rule).
   double view_scale = 0.0;
+  // At a view near a face plane (sine e of the angle; edge directions lie in two of these planes) the rim changes, and a
+  // certificate's sensitivity to the view is about |center| / e, not |center|. With rim_scale > 0 the factor above is
+  // min(1, |center| * max(view_scale, rim_scale / e)). 0: no such correction (the original rule).
+  double rim_scale = 0.0;
   // A box containing the identity (chart 0) refines the view while the tube
   // table goes deeper and can certify it there; this caps that at tube depth
   // tube_view_depth (then the box shrinks to the reached node's rLower and

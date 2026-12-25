@@ -2710,6 +2710,30 @@ def Strict7SeptHasOnlyGlobalPassages : Prop :=
     (∀ i, ‖w i - (![!₂[-112/125, 157/500, 311/1000], !₂[157/500, -179/200, 39/125], !₂[63/200, 31/100, -897/1000], !₂[331/500, 47/1000, 11/200], !₂[1/25, 329/500, 29/500], !₂[11/250, 53/1000, 327/500], !₂[-477/1000, -487/1000, -123/250]] : Fin 7 → ℝ³) i‖ < ε) →
     IsRupert (Finset.univ.image w) ∧ ¬ IsLocallyRupert (Finset.univ.image w)
 
+/-- Outer normals of the eight faces of the solid in `EightFacesIsRobustNopert`. -/
+noncomputable def eightFaceNopertNormals : Fin 8 → ℝ³ :=
+  ![!₂[1059, 1200, 795], !₂[-1234, 1826, -1082], !₂[-1323, -555, -1746], !₂[409, -1547, -585], !₂[-1675, -298, 610],
+    !₂[1425, -528, 542], !₂[-534, -262, 1606], !₂[1047, 1438, -931]]
+
+/-- **A robust Nopert with eight faces**, given by its planes. It has 12 vertices `v`, it is not Rupert, and neither is any solid with
+vertices close to these. Proved from the hypothesis that the far tables of the solid are valid
+(`MinimalityExtra.EightFaceNopert.eightFacesIsRobustNopert_of_farTables`), which the program `checkEightFaceNopertFar` tests. -/
+def EightFacesIsRobustNopert : Prop :=
+  ∃ v : Fin 12 → ℝ³, convexHull ℝ (Set.range v) = {x : ℝ³ | ∀ f, ⟪eightFaceNopertNormals f, x⟫ ≤ 1000} ∧
+    ¬ IsRupert (Finset.univ.image v) ∧
+    ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 12 → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)
+
+/-- **All solids with eight faces close to an explicit one are not Rupert.** Move the eight planes a little, each in any direction. The new
+solid has eight faces again, and it is not Rupert. Proved from the same hypothesis
+(`MinimalityExtra.EightFaceNopert.nopertsWithEightFaces_of_farTables`). -/
+def NopertsWithEightFaces : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ n : Fin 8 → ℝ³, (∀ f, ‖n f - eightFaceNopertNormals f‖ < ε) →
+    let K : Set ℝ³ := {x | ∀ f, ⟪n f, x⟫ ≤ 1000}
+    Function.Injective n ∧ (interior K).Nonempty ∧
+    (∀ f, ∃ x ∈ K, ∃ y ∈ K, ∃ z ∈ K, LinearIndependent ℝ ![x, y, z] ∧
+      ⟪n f, x⟫ = 1000 ∧ ⟪n f, y⟫ = 1000 ∧ ⟪n f, z⟫ = 1000) ∧
+    ∃ vs : Finset ℝ³, convexHull ℝ vs = K ∧ ¬ IsRupert vs
+
 /-- Outer normals of the nine faces of the solid in `NineFacesNotLocallyRupert`. -/
 noncomputable def nineFaceNormals : Fin 9 → ℝ³ :=
   ![!₂[124, 2009, 908], !₂[1943, 106, -6], !₂[-844, 879, 2019], !₂[1022, 1015, -1591],

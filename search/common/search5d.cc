@@ -176,6 +176,7 @@ int main(int argc, char **argv) {
     else if (a == "--split_kappa") args.opt.split_kappa = std::stod(next());
     else if (a == "--split_rule") args.opt.split_rule = std::stoi(next());
     else if (a == "--view_scale") args.opt.view_scale = std::stod(next());
+    else if (a == "--rim_scale") args.opt.rim_scale = std::stod(next());
     else if (a == "--view_lookahead") args.opt.view_lookahead = true;
     else if (a == "--tube_view_depth") args.opt.tube_view_depth = std::stoi(next());
     else if (a == "--lookahead_band") args.opt.lookahead_band = std::stod(next());
