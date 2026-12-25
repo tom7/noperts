@@ -53,6 +53,7 @@ namespace {
 
 constexpr int NV = 5;  // variables: mu, tau, p1, p2, p3
 int g_try = 24;
+bool g_strict = false;
 using Exp = std::array<uint8_t, NV>;
 using Q = BigRat;
 
@@ -801,6 +802,22 @@ struct Certifier {
   // failed, 'S<axis>' a split at the midpoint followed by the two halves).
   bool Rec(Box box, int depth, std::string *out) {
     if (InCone(box)) { *out += 'X'; return true; }
+    {
+      // Progress line every 30 s.
+      static std::atomic<long long> last{0}, calls{0};
+      static std::atomic<int> deepest{0};
+      calls++;
+      if (depth > deepest) deepest = depth;
+      const long long now = time(nullptr);
+      long long l = last;
+      if (now - l >= 30 && last.compare_exchange_strong(l, now)) {
+        fprintf(stderr, "%s side %d: calls %lld ok %lld pruned %lld failed %lld depth %d deepest %d box", id.kind.c_str(), id.side,
+                (long long)calls, (long long)stats->ok, (long long)stats->pruned, (long long)stats->failed, depth, (int)deepest);
+        for (auto &[lo, hi] : box) fprintf(stderr, " %g..%g", lo, hi);
+        fprintf(stderr, "\n");
+        deepest = 0;
+      }
+    }
     if (!cell.c.empty() && BernsteinLower(cell, box) > 0) { stats->pruned++; *out += 'P'; return true; }
     // Screen witnesses by their worst value over the box's center and its 2 NV
     // face centers (a witness valid on only part of the box ranks low).
@@ -857,6 +874,20 @@ struct Certifier {
           for (int i = 0; i < NV; i++) qb[i] = {DyadicRat(box[i].first), DyadicRat(box[i].second)};
           ok = !(ExactBernsteinLower(GetK(sc[r].second)[j], qb) < Q(0));
         }
+        // --strict: P must be positive at every corner of the box with mu > 0
+        // and, for the cone charts, t > 0 (variable 2), so P > 0 wherever these
+        // are positive. (Where one of them vanishes, the rotation is trivial.)
+        if (ds[j].c.empty() && g_strict) ok = false;
+        for (int m = 0; g_strict && ok && lb <= 0 && m < (1 << NV); m++) {
+          std::array<std::pair<Q, Q>, NV> corner;
+          bool skip = false;
+          for (int i = 0; i < NV; i++) {
+            const double x = (m >> i & 1) ? box[i].second : box[i].first;
+            corner[i] = {DyadicRat(x), DyadicRat(x)};
+            if ((i == 0 || (Cone() && i == 2)) && x <= 0) skip = true;
+          }
+          if (!skip && !(Q(0) < ExactBernsteinLower(GetK(sc[r].second)[j], corner))) ok = false;
+        }
         if (!ok) { all = false; break; }
       }
       if (all) { stats->ok++; *out += 'L' + std::to_string(sc[r].second) + ','; return true; }
@@ -912,6 +943,7 @@ int main(int argc, char **argv) {
     auto next = [&]() -> std::string { CHECK(i + 1 < argc); return argv[++i]; };
     if (a == "--cap") cap = next();
     else if (a == "--model") g_model = next();
+    else if (a == "--strict") g_strict = true;
     else if (a == "--mu0") mu0 = Q(std::string_view(next()));
     else if (a == "--max_depth") max_depth = std::stoi(next());
     else if (a == "--threads") threads = std::stoi(next());
@@ -1232,6 +1264,7 @@ int main(int argc, char **argv) {
         if (q >= tasks.size()) return;
         const Task &task = tasks[q];
         if (!certs[task.chart]->Rec(task.box, 4, &task_out[q])) chart_ok[task.chart] = false;
+        fprintf(stderr, "task %zu of %zu done: %s side %d\n", q + 1, tasks.size(), charts[task.chart].kind.c_str(), charts[task.chart].side);
         if (--pending[task.chart] == 0) {
           const ChartId &ch = charts[task.chart];
           const Stats &s = *stats[task.chart];

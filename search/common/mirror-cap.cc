@@ -9,6 +9,10 @@
 // to (s(k'), s(k), H c). The reflected trees are ordinary certificate trees; the
 // checker does not use the symmetry.
 //
+// Ratio charts (--ratio_z): the inner chart (ratio 1) is like the others. In an
+// outer chart (ratio 2) the weak coordinate s1 or s2 is sign * (Z mu + v) with
+// v >= 0. H negates it, so the image has the other sign and the same v.
+//
 // Usage: mirror-cap.exe OUT IN...
 // The IN files have the same header; together they hold sides 0 and 2.
 
@@ -23,9 +27,11 @@ using std::string; using std::vector;
 #define CHECK(c) do { if (!(c)) { fprintf(stderr, "check failed, line %d: %s\n", __LINE__, #c); exit(1); } } while (0)
 
 static string Neg(const string &q) { return q == "0" ? q : q[0] == '-' ? q.substr(1) : "-" + q; }
-struct Chart { string kind; int side, axis, sign; string rest, tree; };
-static string Key(const string &k, int s, int a, int g) {
-  return k + ":" + std::to_string(s) + ":" + std::to_string(a) + ":" + std::to_string(g);
+struct Chart { string kind; int side, axis, sign, ratio, coord, ratio_sign; string rest, tree; };
+struct Ratio { int ratio, coord, sign; };
+static string Key(const string &k, int s, int a, int g, const Ratio &r) {
+  return k + ":" + std::to_string(s) + ":" + std::to_string(a) + ":" + std::to_string(g) + " " + std::to_string(r.ratio) + "/" +
+    std::to_string(r.coord) + "/" + std::to_string(r.sign);
 }
 
 // Copies the subtree at t[i], with the halves exchanged at splits of the axes in flip, and the witnesses mapped by wmap.
@@ -65,12 +71,13 @@ int main(int argc, char **argv) {
       if (line.rfind("chart ", 0) == 0) {
         std::stringstream ss(line);
         string w; Chart c;
-        ss >> w >> c.kind >> c.side >> c.axis >> c.sign;
+        ss >> w >> c.kind >> c.side >> c.axis >> c.sign >> c.ratio >> c.coord >> c.ratio_sign;
+        CHECK(!ss.fail() && 0 <= c.ratio && c.ratio <= 2);
         std::getline(ss, c.rest);
         CHECK(std::getline(in, line) && line.rfind("tree ", 0) == 0);
         c.tree = line.substr(5);
         CHECK(c.side == 0 || c.side == 2);
-        CHECK(charts.emplace(Key(c.kind, c.side, c.axis, c.sign), c).second);
+        CHECK(charts.emplace(Key(c.kind, c.side, c.axis, c.sign, {c.ratio, c.coord, c.ratio_sign}), c).second);
       } else {
         head += line + "\n";
         if (f > 2) continue;
@@ -114,11 +121,12 @@ int main(int argc, char **argv) {
   CHECK(out);
   fprintf(out, "%s%s", header.c_str(), extra.c_str());
   int num = 0, missing = 0;
-  auto Put = [&](const string &kind, int side, int axis, int sign) {
+  auto PutOne = [&](const string &kind, int side, int axis, int sign, const Ratio &r) {
     const bool image = side & 1;
-    const auto it = charts.find(Key(kind, side & 2, axis, image && axis < 2 && kind != "Fe" ? -sign : sign));
+    const auto it = charts.find(Key(kind, side & 2, axis, image && axis < 2 && kind != "Fe" ? -sign : sign,
+                                    {r.ratio, r.coord, image && r.ratio == 2 ? -r.sign : r.sign}));
     if (it == charts.end()) {
-      printf("missing %s\n", Key(kind, side, axis, sign).c_str());
+      printf("missing %s\n", Key(kind, side, axis, sign, r).c_str());
       missing++;
       return;
     }
@@ -127,13 +135,23 @@ int main(int argc, char **argv) {
       bool flip[5] = {false, true, false, false, false};
       if (kind == "Fe") flip[2] = flip[3] = true;
       else { flip[3] = true; flip[4] = axis == 2; }  // the free coordinates: s2, s3 / s1, s3 / s1, s2
+      if (r.ratio == 2) flip[(kind == "Fe" ? 2 : 3) + r.coord] = false;
       string t; size_t i = 0;
       Reflect(tree, i, flip, wmap, &t);
       CHECK(i == tree.size());
       tree = t;
     }
-    fprintf(out, "chart %s %d %d %d%s\ntree %s\n", kind.c_str(), side, axis, sign, it->second.rest.c_str(), tree.c_str());
+    fprintf(out, "chart %s %d %d %d %d %d %d%s\ntree %s\n", kind.c_str(), side, axis, sign, r.ratio, r.coord, r.sign,
+            it->second.rest.c_str(), tree.c_str());
     num++;
+  };
+  // With ratio charts, those that a strong coordinate dominates (Fe and axis 2) are replaced by five.
+  bool ratios = false;
+  for (const auto &[k, c] : charts) if (c.ratio) ratios = true;
+  auto Put = [&](const string &kind, int side, int axis, int sign) {
+    if (!ratios || (kind != "Fe" && axis != 2)) return PutOne(kind, side, axis, sign, {0, 0, 1});
+    PutOne(kind, side, axis, sign, {1, 0, 1});
+    for (int coord : {0, 1}) for (int s : {1, -1}) PutOne(kind, side, axis, sign, {2, coord, s});
   };
   for (int side = 0; side < 4; side++) {
     Put("Fe", side, 0, 1);

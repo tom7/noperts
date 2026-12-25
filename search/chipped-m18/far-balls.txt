@@ -1,0 +1,18 @@
+# The balls of the far search of the fits (rebuild-fit.sh; Lean:
+# ChippedM18.SolutionTree.farBalls).
+# "cap r^2" starts a ball |w| <= r around the trivial rotation; its piece gives
+# the views.
+# Ball 0: |w| <= 1/400, views with (2, 2, -1).u > 0 (holds on the whole chamber).
+cap 1/160000
+piece 2 2 -1
+# Balls 1 and 2: |w| <= 1/46 in the region of the arc cap, that is the views
+# X - t E1 - b E2 with X = (2, 2, -1), E1 = (-1, 2, 2), E2 = (2, -1, 2).
+# Ball 1: |t|, |b| <= 1/8 (the half with u_0 >= u_1).
+cap 1/2116
+piece 2 2 -1 5/4 -7/4 -17/8 -3/4 9/4 15/8 -7/4 5/4 -17/8 9/4 -3/4 15/8 3 -3 0
+# Ball 2: |b| <= t/8, t <= 13/32.
+cap 1/2116
+piece 2 2 -1 -15/8 3/4 -9/4 17/8 -5/4 7/4 -3/16 45/16 51/32
+# Ball 3: |w| <= 1/91 in the region of the mirror cap at (1, 0, -1), mu0 = 1/16.
+cap 1/8281
+piece 1 0 -1 1 -32 -1 1 32 -1 -15 0 -17 17 0 15

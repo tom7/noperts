@@ -44,8 +44,8 @@ exactly if the angles at the apex are at least 90 degrees, that is, if `a ≤ -1
 depth `N` of the chips are similar, whatever the order of their vertices. (A solid of the family close to the Chipped M18 is not flat, so "not Rupert"
 means that it is a Nopert.)
 
-This is proved only from a hypothesis: that the Chipped M18 fits into itself, contact allowed, only by its symmetries
-(`ChippedNear.FitsOnlyTrivially`). That fact is open. -/
+This is proved from three tables (`ChippedNear.chippedM18FamilyOfNoperts_of_tables`), which show that the Chipped M18 fits into itself, contact allowed, only
+by its symmetries (`ChippedNear.FitsOnlyTrivially`). -/
 def ChippedM18FamilyOfNoperts : Prop :=
   ∃ ε : ℝ, 0 < ε ∧
     (∀ a x z τ ν N : ℝ, |a + 1| < ε → |x - 64 / 81| < ε → |z - 22 / 81| < ε → |τ| < ε → |ν - 1 / 7| < ε → |N - 53 / 54| < ε →

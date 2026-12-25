@@ -295,6 +295,7 @@ struct Solid {
 std::string g_model = "septopert-m18-model.txt";
 Q g_vscale(32);
 bool g_m18_blend = false;
+bool g_strict = false, g_strict_coeffs = false;
 // --blend a,c,t (repeatable): the inner point (1 - t) v_a + t v_c (Lean: the instance's arcBlends, in order).
 std::vector<std::tuple<int, int, Q>> g_blends;
 std::vector<int> g_chord_verts;  // empty: all vertices
@@ -464,7 +465,7 @@ void AddWedgeCharts(const Solid &so, const Params &pr, std::vector<Chart> *out) 
     c.w = ApexRot(so, wx, wy, wz);
     c.box = box;
     c.div = {0};  // only variables >= 0 on the chart: nu, p1 unless p1 is the signed r of the mid chart, the cone radius
-    if (!pr.tmid) c.div.push_back(1);
+    if (!pr.tmid && !(g_strict && pr.tlo != Q(0))) c.div.push_back(1);
     if (cone) c.div.push_back(2);
     if (inner) {
       const double r0 = pr.Zc, r1 = pr.R2c, r2 = pr.R3c;
@@ -796,6 +797,36 @@ struct Certifier {
     st.exact_calls++;
     return !(ExactBernsteinLower(d.exact, box) < Q(0));  // every accepted bound is exact over Q
   }
+  // The strict form of NonNeg (--strict). Either all Bernstein coefficients of
+  // d are positive, or they are >= 0 and d > 0 at every corner of the box at
+  // which all blow-up variables (ch.div) are positive. Then d > 0 at every point
+  // of the box with positive blow-up variables: the smallest face that holds the
+  // point has such a corner, and the value there has positive weight.
+  // --strict_coeffs allows only the first case.
+  bool StrictlyPositive(const Dense &d, const Box &box) {
+    if (d.c.empty()) return false;
+    if (Positive(d, box)) return true;
+    if (g_strict_coeffs || !NonNeg(d, box)) return false;
+    // First a screen in doubles, then exact arithmetic.
+    for (int pass = 0; pass < 2; pass++) {
+      for (int m = 0; m < (1 << NV); m++) {
+        Box corner;
+        bool skip = false;
+        for (int i = 0; i < NV; i++) {
+          const double x = (m >> i & 1) ? box[i].second : box[i].first;
+          corner[i] = {x, x};
+          for (int k : ch.div) if (k == i && x <= 0) skip = true;
+        }
+        if (skip) continue;
+        if (pass == 0) {
+          if (BernsteinLowerD(d, corner) < 1e-12) return false;
+        } else if (!(Q(0) < ExactBernsteinLower(d.exact, corner))) {
+          return false;
+        }
+      }
+    }
+    return true;
+  }
   bool Positive(const Dense &d, const Box &box) {
     if (d.c.empty()) return false;
     const double lb = BernsteinLowerD(d, box);
@@ -939,7 +970,7 @@ struct Certifier {
             auto D = TupD(wi, ii, j);
             printf("      j %d %d %d  i %d %d %d worst-pt %.3g  bern %.3g\n", j[0], j[1], j[2], ii[0], ii[1], ii[2], std::get<0>(combos[r]), BernsteinLowerD(*D, box));
           }
-          if (NonNeg(*TupD(wi, ii, j), box)) {
+          if (g_strict ? StrictlyPositive(*TupD(wi, ii, j), box) : NonNeg(*TupD(wi, ii, j), box)) {
             tupres[{j[0], j[1], j[2]}] = {ii[0], ii[1], ii[2]};
             if (g_leaflog) {
               char buf[80];
@@ -1129,6 +1160,8 @@ int main(int argc, char **argv) {
     else if (a == "--model") g_model = next();
     else if (a == "--vscale") g_vscale = Q(std::string_view(next()));
     else if (a == "--m18_blend") g_m18_blend = true;
+    else if (a == "--strict") g_strict = true;
+    else if (a == "--strict_coeffs") g_strict = g_strict_coeffs = true;
     else if (a == "--blend") { std::stringstream ss(next()); std::string x, y, z; std::getline(ss, x, ','); std::getline(ss, y, ','); std::getline(ss, z, ',');
       g_blends.push_back({std::stoi(x), std::stoi(y), Q(std::string_view(z))}); }
     else if (a == "--chord_verts") { std::stringstream ss(next()); std::string t; while (std::getline(ss, t, ',')) g_chord_verts.push_back(std::stoi(t)); }

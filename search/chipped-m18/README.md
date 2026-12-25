@@ -28,3 +28,19 @@ Build with `make` (after `../../get-cc-lib.sh`; see `../../BUILDING.md`).
   `search5d --piece_caps`).
 - `runtube.sh`, `runarc.sh`, `runsearch.sh`: the tube, arc and 5D search stages of `rebuild.sh`.
 - `lean/emit_modeldata.py`: generates `proof/ChippedM18/ModelData.lean` from the model.
+
+## The fits with contact
+
+`rebuild-fit.sh [WORK] [THREADS] [STAGE...]` makes the three tables which show
+that the Chipped M18 fits into itself, even with contact, only trivially:
+
+- far trees (`search5d`; the balls are in `far-balls.txt`),
+- a strict arc cap certificate (`capcert-arc --strict`),
+- a strict cap certificate at the mirror normal
+  (`capcert-septopert-m18 --strict` for the sides 0 and 2; `../common/mirror-cap`
+  reflects them to the sides 1 and 3).
+
+"Strict" means that the polynomials of the certificate are positive wherever the
+rotation is not trivial. The programs `checkChippedM18{Far,ArcFit,CapFit}` in
+`../../proof` check the tables, and
+`MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_tables` uses them.

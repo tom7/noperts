@@ -122,6 +122,7 @@ public import MinimalityExtra.MinkowskiSum
 public import MinimalityExtra.OddMove
 public import MinimalityExtra.ChippedNopertsStatements
 public import MinimalityExtra.ChippedNopertsOfFits
+public import MinimalityExtra.ChippedFits
 public import MinimalityExtra.FamilyNeighborhood
 public import MinimalityExtra.ParallelFaces
 public import MinimalityExtra.SidePlane
@@ -1479,8 +1480,12 @@ theorem TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables (hF : TriakisTe
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.twoParallelFacesOutsideSpecialPositionsIsLocallyRupert
 
--- The Noperts near the Chipped M18 (`ChippedM18FamilyOfNoperts`), from one fact that is NOT proved yet and has no table: the Chipped M18 fits into itself,
--- contact allowed, only by its symmetries (`FitsOnlyTrivially`). The other results here need no hypothesis.
+-- The Noperts near the Chipped M18 (`ChippedM18FamilyOfNoperts`), given its three tables (`checkChippedM18Far`, `checkChippedM18ArcFit`,
+-- `checkChippedM18CapFit`). The second theorem needs no tables: no fit with a Cayley vector `0 < |w| ≤ 1/400` outside the regions of the two caps.
+/-- info: 'MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_tables
+/-- info: 'MinimalityExtra.ChippedCover.near_or_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedCover.near_or_cap
 /-- info: 'MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_fits
 /-- info: 'MinimalityExtra.ChippedNear.fitsOnlyTrivially_of_nearTrivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
