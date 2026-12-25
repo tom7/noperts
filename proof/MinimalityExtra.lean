@@ -2105,6 +2105,29 @@ end MinkowskiSum
 
 section TriakisTetrahedra
 
+/-- **A region of solids around Septopert Classic that are not locally Rupert.** The solid with the parameters `x`, `z`, `c` has the apex `0`, the vertices
+`p₀ = (-1,c,c)`, `p₁ = (c,-1,c)`, `p₂ = (c,c,-1)` next to it, and the vertices `z pᵢ + x pⱼ + x pₖ` opposite to them. It has the symmetry of a triangular pyramid, and `g`
+is the cosine of the angle of two edges at the apex. Four inequalities, linear in `x`, `z`, `g`, say that the parameters lie inside a small tetrahedron. No such solid has passages
+arbitrarily close to the trivial position. Septopert Classic is one of them, up to a scaling by `426431` and a translation. It is not claimed that all of these solids are Noperts:
+Nothing is said about passages far from the trivial position.
+
+Why: All views except the normals of the three mirrors are rigid to first order, because there are forces in balance at the corners of the shadow. The same matrices of
+integers give the forces for all solids of the region. At the normals of the mirrors a second argument applies. -/
+def SolidsAroundSeptopertClassicAreNotLocallyRupert : Prop :=
+  let solid (x z c : ℝ) : Fin 7 → EuclideanSpace ℝ (Fin 3) :=
+    ![0, !₂[-1, c, c], !₂[c, -1, c], !₂[c, c, -1],
+      !₂[2 * c * x - z, c * x + c * z - x, c * x + c * z - x], !₂[c * x + c * z - x, 2 * c * x - z, c * x + c * z - x],
+      !₂[c * x + c * z - x, c * x + c * z - x, 2 * c * x - z]]
+  let Inside (x z c : ℝ) : Prop :=
+    let g := (c ^ 2 - 2 * c) / (1 + 2 * c ^ 2)
+    84000 * x + 45000 * z + 59000 * g < 79003 ∧ 285181 < 243000 * x + 351000 * z + 506000 * g ∧
+      127841 < 270000 * x - 297000 * z - 23000 * g ∧ g < -1 / 1000
+  (∀ x z c : ℝ, Inside x z c → ¬ IsLocallyRupert (Finset.univ.image (solid x z c))) ∧
+    ∃ x z c : ℝ, Inside x z c ∧ ∀ i,
+      (![!₂[-514207, -514207, -514207], !₂[-940638, 327651, 327651], !₂[327651, -940638, 327651], !₂[327651, 327651, -940638],
+        !₂[703968, 47788, 47788], !₂[47788, 703968, 47788], !₂[47788, 47788, 703968]] : Fin 7 → EuclideanSpace ℝ (Fin 3)) i =
+      !₂[-514207, -514207, -514207] + (426431 : ℝ) • solid x z c i
+
 /-- **Which triakis tetrahedra are locally Rupert.** The points `p = (1,1,1), (1,-1,-1), (-1,1,-1), (-1,-1,1)` span a regular tetrahedron, and
 `-a p` are the tops of pyramids on its faces. For `1/3 < a < 1` this is a triakis tetrahedron, and `a = 1` would be the cube.
 

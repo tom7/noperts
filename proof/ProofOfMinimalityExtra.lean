@@ -125,6 +125,8 @@ public import MinimalityExtra.ChippedNopertsOfFits
 public import MinimalityExtra.ChippedFits
 public import MinimalityExtra.FamilyNeighborhood
 public import MinimalityExtra.ParallelFaces
+public import MinimalityExtra.ThreefoldForces
+public import MinimalityExtra.ThreefoldNotLocallyRupert
 public import MinimalityExtra.SidePlane
 public import MinimalityExtra.CommonDepth
 public import MinimalityExtra.TouchingChords
@@ -1020,6 +1022,16 @@ theorem threefoldMirrorNormalIsRigid : ThreefoldMirrorNormalIsRigid := by
   exact ⟨δ, hδ, fun x z g a1 a2 a3 p hp hg Ri hRi Ro hRo hU hd o hf =>
     H x z g a1 a2 (by rwa [sub_zero]) (p 0) (p 1) (p 2)
       ⟨hp 0, hp 1, hp 2, hg 0 1 (by decide), hg 0 2 (by decide), hg 1 2 (by decide)⟩ Ri hRi Ro hRo hU hd o hf⟩
+
+theorem solidsAroundSeptopertClassicAreNotLocallyRupert : SolidsAroundSeptopertClassicAreNotLocallyRupert := by
+  refine ⟨fun x z c h => ?_, 253036491799 / 318920147073, 88035437539 / 318920147073, 841858 / 426431, ThreefoldRigid.inT0_iff.1 ThreefoldRigid.inT0_classic, fun i => ?_⟩
+  · have h' := ThreefoldRigid.inT0_iff.2 h
+    exact ThreefoldRigid.not_isLocallyRupert_solidC h' (ThreefoldRigid.systems h')
+  · refine Eq.trans ?_ (ThreefoldRigid.classic_eq_solidC i)
+    fin_cases i <;> rfl
+
+/-- info: 'MinimalityExtra.solidsAroundSeptopertClassicAreNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms solidsAroundSeptopertClassicAreNotLocallyRupert
 
 end MinimalityExtra
 
