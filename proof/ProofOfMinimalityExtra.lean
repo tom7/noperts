@@ -155,6 +155,7 @@ public import MinimalityExtra.PentagonalCone
 public import MinimalityExtra.SelfPolarApex
 public import MinimalityExtra.TwoShears
 public import MinimalityExtra.SectionShadow
+public import MinimalityExtra.ParallelogramShadow
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.ChordRoom
@@ -2097,3 +2098,13 @@ theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWa
 
 /-- info: 'MinimalityExtra.inwardAffineFieldIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.inwardAffineFieldIsLocallyRupert
+
+-- A parallelogram as a shadow: Rupert near the half-turn, or a double normal through the axis.
+/-- info: 'MinimalityExtra.parallelogramShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.parallelogramShadowIsRupert
+
+/-- info: 'MinimalityExtra.nopert_parallelogramShadow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopert_parallelogramShadow
+
+/-- info: 'SameShadow.parallelogramShadow_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms SameShadow.parallelogramShadow_example

@@ -6363,4 +6363,39 @@ def InwardAffineFieldIsLocallyRupert : Prop :=
 
 end SectionShadow
 
+section ParallelogramShadow
+
+open scoped RealInnerProductSpace
+
+/-! ## Passages from a half-turn -/
+
+/-- **A solid with a parallelogram as a shadow is Rupert, unless it has a double normal at a special place.** Take four vertices
+`x`, `y`, `z`, `w` that do not lie in one plane. Look along the line through the midpoints of `xy` and `zw`. The two segments then look like
+the diagonals of a parallelogram. Suppose that all other vertices project into its interior. Then the solid is Rupert, except if there are
+two points `a`, `b` of the tetrahedron `xyzw` such that
+* the segment `ab` is perpendicular to the view and its midpoint is on the line, and
+* the planes perpendicular to `ab` at `a` and at `b` support the solid.
+
+The exception is one condition on the lengths and angles. Let `p = x - y` and `q = z - w`, and let `d`, `e` be the components of `p`,
+`q` along the view. If `d` and `e` have the same sign, then `a` and `b` can only be on the sides `yz` and `xw`, at the points that
+divide them in the ratio `d : e` (from `y` and from `x`), and the condition is `⟪d q - e p, p + q⟫ = 0`. If the signs are different,
+exchange `z` and `w`. If only `d` is zero, then `a`, `b` are `x`, `y`, and the condition is `|⟪p, q⟫| ≤ ‖p‖²` (and in the same way if
+only `e` is zero). If both are zero, there is always such a segment. The other hypotheses do not use lengths or angles.
+
+Why: Turn a copy by a half-turn about the line. It has the same shadow, but over the corner `x` it has the vertex `y`, at another depth. Now
+turn the copy a little more about the line, and tilt the view a little. The turn moves the four corners around the parallelogram, and the tilt
+moves each corner by an amount proportional to the difference of the two depths there. The two directions of the tilt can be chosen
+freely. So each pair of opposite sides gives at most one condition on the turn, and the conditions contradict each other, or exclude the
+turn, only if there is a segment `ab` as above. The passage is not a small motion. So this does not say that the solid is locally Rupert. -/
+def ParallelogramShadowIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (x y z w : ℝ³), x ∈ V → y ∈ V → z ∈ V → w ∈ V → AffineIndependent ℝ ![x, y, z, w] →
+    (∀ v ∈ V, v ≠ x → v ≠ y → v ≠ z → v ≠ w →
+      ∃ t : ℝ, v + t • (x + y - (z + w)) ∈ interior (convexHull ℝ {x, y, z, w})) →
+    (¬ ∃ a ∈ convexHull ℝ {x, y, z, w}, ∃ b ∈ convexHull ℝ {x, y, z, w}, a ≠ b ∧ ⟪a - b, x + y - (z + w)⟫ = 0 ∧
+      (∃ t : ℝ, midpoint ℝ a b = midpoint ℝ x y + t • (x + y - (z + w))) ∧
+      ∀ v ∈ V, ⟪a - b, b⟫ ≤ ⟪a - b, v⟫ ∧ ⟪a - b, v⟫ ≤ ⟪a - b, a⟫) →
+    IsRupert V
+
+end ParallelogramShadow
+
 end MinimalityExtra
