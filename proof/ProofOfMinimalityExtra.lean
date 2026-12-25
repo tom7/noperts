@@ -142,6 +142,8 @@ public import MinimalityExtra.SliceMirror
 public import MinimalityExtra.SliceMirrorType34
 public import MinimalityExtra.ChordWalls
 public import MinimalityExtra.ChordWallsMirror
+public import MinimalityExtra.AltitudeWall
+public import MinimalityExtra.AltitudeWallMirror
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.ChordRoom
@@ -1949,3 +1951,29 @@ theorem MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert :
 
 /-- info: 'MinimalityExtra.outsideSeptopertIslandIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.outsideSeptopertIslandIsRupert
+
+-- Two chords perpendicular to a plane, seen along a line of the plane.
+theorem MinimalityExtra.highChordIsLocallyRupert : MinimalityExtra.HighChordIsLocallyRupert :=
+  fun _ _ _ _ _ _ _ _ _ _ hn he hf hef hen hfn hb₁ hb₂ ha₁ ha₂ hA hF hkF hkA hl =>
+    MinimalityExtra.AltitudeWall.isLocallyRupert_of_high_chord
+      ⟨hn, he, hf, hef, hen, hfn, hb₁, hb₂, ha₁, ha₂, hA, hF, hkA, hkF⟩ fun q hq => Or.inl (hl q hq)
+
+theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWallIsLocallyRupert := by
+  intro F B A Y n f e b a h d hh hd hn he hf hef hen hfn hb ha hA hF hkF hkA hY hmax hc
+  simp only [hh, hd] at hkF hkA hmax hc
+  exact MinimalityExtra.AltitudeWall.isLocallyRupert_of_altitudes
+    ⟨hn, he, hf, hef, hen, hfn, hb, hb, ha, ha, hA, hF, hkA, hkF⟩ hY hmax hc
+
+/-- info: 'MinimalityExtra.highChordIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.highChordIsLocallyRupert
+
+/-- info: 'MinimalityExtra.altitudeWallIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.altitudeWallIsLocallyRupert
+
+-- One end of the second chord outside the triangle, the other inside: always locally Rupert.
+/-- info: 'MinimalityExtra.AltitudeWall.isLocallyRupert_of_one_end' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AltitudeWall.isLocallyRupert_of_one_end
+
+-- A solid of type 34 with a mirror that is not locally Rupert is behind four more walls.
+/-- info: 'MinimalityExtra.AltitudeWall.altitudeWalls_of_mirror' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AltitudeWall.altitudeWalls_of_mirror

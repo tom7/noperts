@@ -5102,6 +5102,37 @@ def EqualChordsPerpendicularToAPentagonIsLocallyRupert : Prop :=
     0 < b₁ → 0 < a₂ → -b₁ < b₂ → -a₂ < a₁ → b₂ ≤ a₂ → a₁ ≤ b₁ →
     IsLocallyRupert {p 1, p 2, p 4, p 0 - b₁ • n, p 0 + b₂ • n, p 3 - a₁ • n, p 3 + a₂ • n}
 
+open scoped RealInnerProductSpace in
+/-- **A chord that is higher than all points of the plane.** The solid is the hull of finitely many points `F` of a plane with unit normal `n` and of two chords
+perpendicular to the plane, over `B` and over `A`. Let `e` and `f` be perpendicular directions in the plane. The *height* of a point `q` is `⟪f, q - B⟫`. Suppose that
+all points of `F` have positive heights, or height `0` and are ahead of `B` in the direction `e`. (For example, a face contains the chord over `B` and a point `X`, and `e = X - B`.)
+If `A` is higher than all points of `F`, then the solid is locally Rupert.
+
+Why: Look along `e`, tilted a little toward `-f`. The outline consists of the four ends of the chords, and it has one hill. -/
+def HighChordIsLocallyRupert : Prop :=
+  ∀ (F : Finset ℝ³) (B A n f e : ℝ³) (b₁ b₂ a₁ a₂ : ℝ), ‖n‖ = 1 → e ≠ 0 → f ≠ 0 → ⟪e, f⟫ = 0 → ⟪e, n⟫ = 0 → ⟪f, n⟫ = 0 →
+    0 < b₁ → 0 < b₂ → 0 < a₁ → 0 < a₂ → ⟪n, A - B⟫ = 0 → (∀ q ∈ F, ⟪n, q - B⟫ = 0) →
+    (∀ q ∈ F, 0 < ⟪f, q - B⟫ ∨ 0 = ⟪f, q - B⟫ ∧ 0 < ⟪e, q - B⟫) →
+    0 < ⟪f, A - B⟫ → (∀ q ∈ F, ⟪f, q - B⟫ < ⟪f, A - B⟫) →
+    IsLocallyRupert (F ∪ {B - b₁ • n, B + b₂ • n, A - a₁ • n, A + a₂ • n})
+
+open scoped RealInnerProductSpace in
+/-- **The altitude wall.** The solid is as in `HighChordIsLocallyRupert`, and the plane contains the middles `B` and `A` of the chords. Half their lengths are `b` and `a`. The *height* of `q`
+is `h q = ⟪f, q - B⟫` and its *depth* is `d q = ⟪e, q - B⟫`. Let `Y` be the highest point of `F` (if there are several, the deepest of them). The solid is locally Rupert if
+- `a (h Y) < b (h Y - h A)`, or
+- `A` is lower than `Y`, `b (h Y - h A) < a (h Y)`, and the depth of `A` is between `0` and the depth of `Y`.
+
+Why: Look along `e`, tilted a little toward `-f`. In the first case the outline is the triangle of the chord over `B` and the point `Y`. In the second case it is the pentagon of the two
+chords and `Y`, and the depths increase, or decrease, from the chord over `B` through that over `A` to `Y`. -/
+def AltitudeWallIsLocallyRupert : Prop :=
+  ∀ (F : Finset ℝ³) (B A Y n f e : ℝ³) (b a : ℝ) (h d : ℝ³ → ℝ), (∀ q, h q = ⟪f, q - B⟫) → (∀ q, d q = ⟪e, q - B⟫) →
+    ‖n‖ = 1 → e ≠ 0 → f ≠ 0 → ⟪e, f⟫ = 0 → ⟪e, n⟫ = 0 → ⟪f, n⟫ = 0 → 0 < b → 0 < a →
+    ⟪n, A - B⟫ = 0 → (∀ q ∈ F, ⟪n, q - B⟫ = 0) → (∀ q ∈ F, 0 < h q ∨ 0 = h q ∧ 0 < d q) → 0 < h A →
+    Y ∈ F → (∀ q ∈ F, h q ≤ h Y ∧ (h q = h Y → d q ≤ d Y)) →
+    (a * h Y < b * (h Y - h A) ∨
+      h A < h Y ∧ b * (h Y - h A) < a * h Y ∧ (0 < d A ∧ d A < d Y ∨ d Y ≤ d A ∧ d A ≤ 0)) →
+    IsLocallyRupert (F ∪ {B - b • n, B + b • n, A - a • n, A + a • n})
+
 end PerpendicularChordsAtPentagon
 
 section CombinatorialCube
