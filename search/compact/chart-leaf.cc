@@ -90,10 +90,9 @@ static std::vector<int> AllForces(const Chart &chart) {
   return all;
 }
 
-ChartLeafSearch::ChartLeafSearch(const Chart &chart, bool strict)
-    : chart(chart), strict(strict) {
+ChartLeafSearch::ChartLeafSearch(const Chart &chart) : chart(chart) {
   for (const Poly &g : chart.multipliers) subtracted.push_back(Poly() - g);
-  if (strict) subtracted.push_back(Poly() - chart.turn);
+  subtracted.push_back(Poly() - chart.turn);
 }
 
 // The mean over eight views of the box of (v_j x n).c, plus the multipliers:
@@ -221,12 +220,10 @@ bool ChartLeafSearch::SolveFloat(const ChartBox &box, const Subset &subset,
   }
 
   // |u|^2 needs a positive coefficient.
-  if (strict) {
-    FloatRow row(num_z, 0.0);
-    row.back() = 1.0;
-    program.inequalities.push_back(row);
-    program.weights.push_back(1.0);
-  }
+  FloatRow turn_row(num_z, 0.0);
+  turn_row.back() = 1.0;
+  program.inequalities.push_back(turn_row);
+  program.weights.push_back(1.0);
 
   program.equalities = BalanceRows<double>(chart, subset, num_z);
   program.norm = Norm(box, subset);
@@ -531,7 +528,7 @@ std::optional<ChartWitness> ChartLeafSearch::Round(
   }
   std::vector<int> used_multipliers;
   for (int g = 0; g < NumMultipliers(); g++) {
-    const bool is_turn = strict && g + 1 == NumMultipliers();
+    const bool is_turn = g + 1 == NumMultipliers();
     if (keep_all || is_turn ||
         solution.z[3 * subset.size() + g] > negligible) {
       used_multipliers.push_back(g);
@@ -581,11 +578,9 @@ std::optional<ChartWitness> ChartLeafSearch::Round(
                                   rows.end());
     }
   }
-  if (strict) {
-    RatRow row(num_z);
-    row.back() = BigRat(1);
-    program.inequalities.push_back(row);
-  }
+  RatRow turn_row(num_z);
+  turn_row.back() = BigRat(1);
+  program.inequalities.push_back(turn_row);
   program.equalities = BalanceRows<BigRat>(chart, forces, num_z);
 
   const std::vector<double> norm = Norm(box, subset);
@@ -624,28 +619,20 @@ std::optional<ChartWitness> ChartLeafSearch::Round(
     if (!nonnegative || !test.Satisfied(rounded)) continue;
 
     // The coefficient of |u|^2 isn't a part of the witness.
-    BigRat turn;
-    if (strict) {
-      turn = rounded.back();
-      rounded.pop_back();
-    }
-    // The multipliers for the true vertices.
-    const BigRat unit = chart.unit;
-    for (int j = program.num_free; j < (int)rounded.size(); j++) {
-      rounded[j] = rounded[j] * unit;
-    }
+    const BigRat turn = rounded.back();
+    rounded.pop_back();
     if (IsZeroRow(rounded)) continue;
     const BigRat factor = MakePrimitive(&rounded);
-    if (strict) {
-      // It has to be at least 1, and then the inequality has to be true with
-      // exactly 1. (It is, unless |u|^2 has a negative coefficient.)
-      if (turn * factor * unit < 1) continue;
-      RatRow exact = rounded;
-      for (int j = program.num_free; j < (int)rounded.size(); j++) {
-        exact[j] = exact[j] / unit;
-      }
-      exact.push_back(BigRat(1) / unit);
-      if (!test.Satisfied(exact)) continue;
+    // It has to be at least turn_weight, and then the inequality has to be true
+    // with exactly this. (It is, unless |u|^2 has a negative
+    // coefficient.)
+    if (turn * factor < chart.turn_weight) continue;
+    RatRow exact = rounded;
+    exact.push_back(chart.turn_weight);
+    if (!test.Satisfied(exact)) continue;
+    // The multipliers for the true vertices are integers times the unit.
+    for (int j = program.num_free; j < (int)rounded.size(); j++) {
+      rounded[j] = rounded[j] * chart.unit;
     }
 
     ChartWitness witness;
@@ -771,7 +758,7 @@ ChartWitness ChartLeafSearch::Shorten(const ChartBox &box,
 }
 
 bool TestChartLeaf(const Chart &chart, const ChartBox &box,
-                   const ChartWitness &witness, bool strict) {
+                   const ChartWitness &witness) {
   if (!Nontrivial(witness)) return false;
   std::map<int, Vec<BigInt>> sums;
   for (const ChartContact &contact : witness.contacts) {
@@ -812,8 +799,6 @@ bool TestChartLeaf(const Chart &chart, const ChartBox &box,
     difference = difference -
       Poly(BigRat(multiplier) / chart.unit) * chart.multipliers[g];
   }
-  if (strict) {
-    difference = difference - Poly(BigRat(1) / chart.unit) * chart.turn;
-  }
+  difference = difference - Poly(chart.turn_weight) * chart.turn;
   return Nonnegative(difference, chart.degree);
 }

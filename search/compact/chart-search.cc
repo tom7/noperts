@@ -34,7 +34,7 @@ static constexpr float SPLIT_SIZE = 14.0f;
 static constexpr float OPEN_SIZE = 5000.0f;
 
 ChartSearch::ChartSearch(const Chart &chart, const ChartSearchOptions &options)
-    : chart(chart), options(options), leaves(chart, options.strict) {
+    : chart(chart), options(options), leaves(chart) {
   CHECK(options.level >= 0 && options.level <= MAX_CHART_LEVEL);
 }
 
@@ -63,14 +63,17 @@ ChartSearch::Info &ChartSearch::GetInfo(const ChartBox &box) {
 int ChartSearch::BestAxis(const ChartBox &box, int level, int depth) {
   double longest = 0.0;
   for (int i = 0; i < NUM_VARIABLES; i++) {
-    longest = std::max(longest, chart.weight[i] * box.Width(i));
+    if (chart.CanHalve(box, i)) {
+      longest = std::max(longest, chart.weight[i] * box.Width(i));
+    }
   }
 
   int best_axis = -1;
   double best = 0.0;
   for (int i = 0; i < NUM_VARIABLES; i++) {
     const double length = chart.weight[i] * box.Width(i);
-    if (length < longest / (level > 0 ? 9.0 : 4.5)) continue;
+    if (!chart.CanHalve(box, i) ||
+        length < longest / (level > 0 ? 9.0 : 4.5)) continue;
     const auto &[low, high] = box.Halves(i);
     const double score = level > 0 ?
       TreeSize(low, level - 1, depth + 1) +
@@ -92,6 +95,7 @@ float ChartSearch::TreeSize(const ChartBox &box, int level, int depth) {
   if (depth >= options.max_depth) return OPEN_SIZE;
 
   const int axis = BestAxis(box, level, depth);
+  if (axis < 0) return OPEN_SIZE;
   const auto &[low, high] = box.Halves(axis);
   const float size = TreeSize(low, level, depth + 1) +
     TreeSize(high, level, depth + 1) + SPLIT_SIZE;
@@ -113,18 +117,20 @@ ChartTree ChartSearch::MakeTree(const ChartBox &box, int depth) {
   if (witness.has_value()) {
     ChartTree leaf = {.kind = ChartTree::Kind::LEAF};
     leaf.witness = leaves.Shorten(box, witness.value());
-    CHECK(TestChartLeaf(chart, box, leaf.witness, options.strict)) <<
+    CHECK(TestChartLeaf(chart, box, leaf.witness)) <<
       chart.name << ": the search and the test don't agree.";
     return leaf;
   }
-  if (depth >= options.max_depth) {
+
+  int axis = -1;
+  if (depth < options.max_depth) {
+    TreeSize(box, options.level, depth);
+    axis = GetInfo(box).axis[options.level];
+  }
+  if (axis < 0) {
     open_boxes.push_back(box);
     return ChartTree{.kind = ChartTree::Kind::OPEN};
   }
-
-  TreeSize(box, options.level, depth);
-  const int axis = GetInfo(box).axis[options.level];
-  CHECK(axis >= 0);
   const auto &[low, high] = box.Halves(axis);
   ChartTree split = {.kind = ChartTree::Kind::SPLIT, .axis = axis};
   split.halves.push_back(MakeTree(low, depth + 1));

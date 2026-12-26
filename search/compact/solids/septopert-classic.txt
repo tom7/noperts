@@ -1,0 +1,59 @@
+# Septopert Classic, times 2^20. The regions are M of
+# proof/Compact/SpecialCharts.lean and those of
+# proof/CompactSeptopertClassic/SeptopertClassic.lean. The numbers of a view
+# are divided by a common factor.
+symmetry S3
+multiplier_unit 131072
+
+vertex -940638 327651 327651
+vertex 327651 -940638 327651
+vertex 327651 327651 -940638
+vertex 703968 47788 47788
+vertex 47788 703968 47788
+vertex 47788 47788 703968
+vertex -514207 -514207 -514207
+
+region M
+view 1 4 0
+view 1 -4 0
+view 5 0 4
+view -3 0 -4
+rot 0 8 0 1
+rot 4 0 4 1
+rot 4 0 -4 1
+
+region E
+view -4429 11486 11486
+view 160321 -258774 -258774
+view -258774 160321 -258774
+view 11486 -4429 11486
+rot 32 0 0 1
+rot 0 32 0 1
+rot 0 0 32 1
+
+region G
+view -148791 0 -988426
+view 410935 0 988426
+view 507389 -988426 0
+view -245245 988426 0
+rot 16 0 0 1
+rot 0 16 0 1
+rot 0 0 16 1
+
+region W0
+view 420929 -453697 0
+view -420929 814145 0
+view 841858 -349891 841858
+view -841858 480963 -841858
+rot 32 0 0 1
+rot 0 32 0 1
+rot 0 0 32 1
+
+region W1
+view 191553 -420929 0
+view -93249 420929 0
+view -284355 841858 841858
+view 546499 -841858 -841858
+rot 16 0 0 1
+rot 0 16 0 1
+rot 0 0 16 1

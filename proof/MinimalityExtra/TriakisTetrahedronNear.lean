@@ -433,4 +433,16 @@ theorem eq_of_similar {a b : ℝ} (a0 : 0 < a) (a1 : a ≤ 3 / 5) (b0 : 0 < b) (
   have : a ^ 2 = b ^ 2 := by linarith
   nlinarith
 
+/-- **The triakis tetrahedra with `a` close to `11/20` are Noperts, and no two of them are similar**, if the one with `a = 11/20` has only the trivial fits, and if its views
+`(x, y, z)` with `0 ≤ z ≤ y ≤ x` and `(1 - a) (x - y) ≤ 2 a z` are rigid to first order, except the normal `(1, 1, 0)`. -/
+theorem family_of_fits (hfit : FitsOnlyTrivially (11 / 20))
+    (hrig : ∀ x y z : ℝ, 0 ≤ z → z ≤ y → y ≤ x → 0 < x → (1 - 11 / 20) * (x - y) ≤ 2 * (11 / 20) * z → ¬ (x = y ∧ z = 0) → RigidAt (solid (11 / 20)) !₂[x, y, z]) :
+    ∃ ε : ℝ, 0 < ε ∧ (∀ a, |a - 11 / 20| < ε → IsNopert (Finset.univ.image (solid a))) ∧
+      ∀ a b, |a - 11 / 20| < ε → |b - 11 / 20| < ε → (∃ σ : Equiv.Perm (Fin 8), Similar (solid a) (solid b ∘ σ)) → a = b := by
+  obtain ⟨ε, hε, H⟩ := isNopert_near (a₀ := 11 / 20) (by norm_num) (by norm_num) hfit (good_of_views (by norm_num) (by norm_num) hrig)
+  refine ⟨min ε (1 / 20), lt_min hε (by norm_num), fun a ha => H a (ha.trans_le (min_le_left _ _)), fun a b ha hb ⟨σ, h⟩ => ?_⟩
+  have a1 := abs_lt.1 (ha.trans_le (min_le_right _ _))
+  have b1 := abs_lt.1 (hb.trans_le (min_le_right _ _))
+  exact eq_of_similar (by linarith) (by linarith) (by linarith) (by linarith) h
+
 end TriakisTetrahedron
