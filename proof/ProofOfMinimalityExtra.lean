@@ -187,6 +187,7 @@ public import MinimalityExtra.TwoLargeCaps
 public import MinimalityExtra.SkewAxes
 public import MinimalityExtra.TipPiercing
 public import MinimalityExtra.RightAngledTip
+public import MinimalityExtra.ObliqueTip
 public import MinimalityExtra.CyclicTriangle
 public import MinimalityExtra.MidpointPolygon
 public import MinimalityExtra.TiltedRoof
@@ -2972,3 +2973,7 @@ end CyclicTriangle
 
 /-- info: 'MinimalityExtra.passageWithMidpointsIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passageWithMidpointsIsRupert
+
+-- Arbitrary angles at the tip.
+/-- info: 'MinimalityExtra.twoSidesSlideNextToATip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSidesSlideNextToATip

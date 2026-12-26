@@ -8184,6 +8184,48 @@ def SixTestsForRightAnglesAtTheTip : Prop :=
 
 end RightAngledTip
 
+section ObliqueTip
+
+open scoped RealInnerProductSpace
+
+/-- **Two sides slide next to a tip, for arbitrary angles.** Seven points: the tip `x 6`, three points `x 0`, `x 1`, `x 2` such that the edges to them from the tip are in general position, and three more points `x 3`, `x 4`, `x 5`. The
+numbers `q i j` are their coordinates in the basis of the three edges. The angles and the lengths at the tip are arbitrary. Look along `u = (x 0 - x 6) + t (x 1 - x 6)`, in the plane of a face at the tip, and tilt the view a little toward
+`x 2`. The shadow is then the pentagon `x 0`, `x 1`, `x 3`, `x 2`, `x 4`. The other numbers are determined by the edges and `t`:
+- `n` is the altitude from the plane of `x 0`, `x 1`, `x 6` to `x 2`, and `-w`, `-v` are the coordinates of its foot.
+- `r` is the height of `x 1` above the tip divided by the height of `x 0`. Heights are in the direction `u`.
+- `m` is the square of the length of `n` in a suitable unit. For right angles it is the squared length of the third edge divided by the one of the second edge.
+- `a₀`, `a₁` are the coordinates of the vector from `x 2` to `x 3`, after the projection along `n` to the plane of `x 0`, `x 1`, `x 6`. For `x 4` they are `b₀`, `b₁`. On the screen `x 4` is by `S` to the left of `x 2`.
+
+The solid is locally Rupert if these inequalities hold:
+- The first group says that the pentagon is convex and that `x 5` is strictly inside. This does not depend on the angles and the lengths. No condition about the faces of the solid is needed.
+- The second group is about heights: `x 2` is lower than `x 1`, and `x 1` is lower than `x 0` and `x 3`. The last inequality of the group says that `x 4` is not lower than `x 0` and `x 1` in the direction of the altitude from the
+  tip in the face `x 0`, `x 1`, `x 6`.
+- The last three inequalities are the test. They say that `x 1` moves to the inner side of the line through `x 1` and `x 3`, that `x 0` moves to the inner side of the line through `x 4` and `x 0`, and that `x 3` moves to the inner side of the line through `x 3` and `x 2`. The first two
+  imply that `x 4` is higher than `x 2`.
+
+For right angles at the tip `w` and `v` are zero, and the theorem contains `TwoSidesSlideNextToARightAngledTip`. The SeptopertM7 (right angles, equal lengths, `q i i = 2 / 7`, `q i j = 11 / 14`) violates the last inequality for all `t`, as it must.
+
+Why: Move the solid such that the sides from `x 0` to `x 1` and from `x 2` to `x 4` slide along their lines on the screen. The inequalities are the conditions of `FiveSidedShadowWithSlidingSidesIsFree`. If the third edge is replaced by its
+altitude `n`, then the screen has the perpendicular coordinates `v 1 - t v 0` and `v 2`, as for right angles. -/
+def TwoSidesSlideNextToATip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (u n : ℝ³) (t r w v m C E a₀ a₁ b₀ b₁ S : ℝ), (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    LinearIndependent ℝ ![x 0 - x 6, x 1 - x 6, x 2 - x 6] →
+    u = (x 0 - x 6) + t • (x 1 - x 6) → 0 < ⟪x 0 - x 6, u⟫ → ⟪x 1 - x 6, u⟫ = r * ⟪x 0 - x 6, u⟫ →
+    n = (x 2 - x 6) + w • (x 0 - x 6) + v • (x 1 - x 6) → ⟪x 0 - x 6, n⟫ = 0 → ⟪x 1 - x 6, n⟫ = 0 →
+    m * (‖x 0 - x 6‖ ^ 2 * ‖x 1 - x 6‖ ^ 2 - ⟪x 0 - x 6, x 1 - x 6⟫ ^ 2) = ‖n‖ ^ 2 * ⟪x 0 - x 6, u⟫ →
+    C = q 0 1 - t * q 0 0 → E = t * q 1 0 - q 1 1 →
+    a₀ = q 0 0 + w * (1 - q 0 2) → a₁ = q 0 1 + v * (1 - q 0 2) → b₀ = q 1 0 + w * (1 - q 1 2) → b₁ = q 1 1 + v * (1 - q 1 2) → S = t * b₀ - b₁ →
+    (0 < t ∧ 0 < q 0 2 ∧ q 0 2 < 1 ∧ 0 < q 1 2 ∧ q 1 2 < 1 ∧ 1 - q 0 2 < C ∧ t * (1 - q 1 2) < E ∧ 0 < q 2 2 ∧ q 0 2 * (q 2 1 - t * q 2 0 - 1) < (C - 1) * q 2 2 ∧
+      (1 - q 0 2) * (q 2 1 - t * q 2 0) < C * (1 - q 2 2) ∧ -(1 - q 1 2) * (q 2 1 - t * q 2 0) < E * (1 - q 2 2) ∧ 0 < (E - t) * q 2 2 + q 1 2 * (q 2 1 - t * q 2 0 + t)) →
+    (r < 1 ∧ 0 < w + r * (1 + v) ∧ w + r * (1 + v) < a₀ + r * a₁ ∧ 1 + (w + v) * q 1 2 ≤ q 1 0 + q 1 1) →
+    m * (1 - q 1 2) * (b₀ + r * b₁ - (1 - q 1 2) * (w + r * (1 + v))) < S * (b₀ * (1 + v) - b₁ * w) →
+    0 < S * (b₁ * (1 + w) - b₀ * v) + m * (1 - q 1 2) * (b₀ + r * b₁ - (1 - q 1 2) * (1 + w + r * v)) →
+    (a₀ + a₁ - (1 + w + v)) * (b₀ + r * b₁) * ((a₁ - t * a₀) * (1 - q 1 2) + S * (1 - q 0 2)) <
+      (1 - r) * (1 - q 0 2) * (S * (a₁ * b₀ - a₀ * b₁) + m * (1 - q 1 2) * ((1 - q 1 2) * (a₀ + r * a₁) - (1 - q 0 2) * (b₀ + r * b₁))) →
+    IsLocallyRupert (Finset.univ.image x)
+
+end ObliqueTip
+
 section CyclicTriangle
 
 open scoped RealInnerProductSpace
