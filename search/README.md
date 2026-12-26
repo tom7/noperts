@@ -1,42 +1,22 @@
 # search/
 
-The C++ certificate searches that produced the data behind each result. None
-of this code needs to be trusted: the Lean checkers in `../proof` check
-whatever data it writes.
+The C++ programs that find the certificates of the proofs in `../proof`. None
+of this code needs to be trusted: Lean checks whatever it writes.
 
-- [`common/`](common/): the code the solids' searches share: the identity
-  tube (`tube`, `tubetree`, `tubecode`, `tuberefine`,
-  `export-codetrees-pack`), the 5D search and packing (`exact5d`, `geom5d`,
-  `contacts5d`, `cert5d`, `rows5d`, `solve5d`, `search5d`, `pack5d`, ...),
-  `codebdd`, the diagnostics and renderings, the unit tests,
-  and the build rules (`common.mk`).
 - [`compact/`](compact/): the searches for the proofs that Lean's kernel checks,
   for all solids.
-- [`sc/`](sc/): the snub cube's search for the older proof (`sc/rebuild.sh`).
+- [`compact-septopert/`](compact-septopert/): the main covers of the four
+  Septoperts and of the Chipped M18.
+- [`septopert-family/`](septopert-family/),
+  [`septopert-family-within/`](septopert-family-within/): the solids near the
+  Septopert Classic, and the table for the integer members of the family.
+- [`common/`](common/): build rules that three of these makefiles share.
 - [`nopert231/`](nopert231/): the seeds from which #231 was made. Its search is
   `compact/nopert231.sh`.
-
 - [`numerical-checks/`](numerical-checks/): checks of facts about the solids
   that the proofs don't need (`make test`). They need no files from the
   searches.
 
-A solid's directory has its makefile, rebuild script and model files, and the
-solid's own tools. The
-result's page (in the repository root) says how to run it; the rebuilds
-write to `work*/` directories at the
-repository root.
-
-The shared code includes the solid's model headers by name
-(`model-vertices.h`, written by `codebdd`; `symmetry-neighbors.h`,
-`mirror-q.h`, `ico-group.h`, `tie-normals.h` where the solid has them) and
-`solid.h`, the solid's settings: its exact or rounded model, its charts and
-whether the fivefold symmetry narrows them, its symmetry tables (the
-icosahedral or C3 cell prune, the half-turn or mirror prune, the tie
-leaves), and the few choices in which the searches differed (bridge
-contacts, outer dyadic triangles). So each solid builds the shared code in
-its own directory: `make -C search/<solid>` (`make` builds the unit tests,
-`make test` runs them, `make all` builds every tool).
-
-License: GPLv3 (`COPYING`), except the scripts that carry the header "THIS
-FILE ONLY: Uses APACHE 2.0 license" (Lean data generators derived from the
-Apache-2.0 Noperthedron project; license text: `APACHE20.txt`).
+License: GPLv3 (`COPYING`), except `compact/snub-tables.cc`, which is ported from
+scripts derived from the Apache-2.0 Noperthedron project (license text:
+`APACHE20.txt`).

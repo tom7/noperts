@@ -7,7 +7,7 @@ import CompactSnubDodecahedron.NotIsolated
 import CompactPentagonalHexecontahedron.NotIsolated
 import CompactNopert231.NotIsolated
 import CompactDeltoidalHexecontahedron.Final
-import SnubCube
+import CompactSnubCube.Curve
 import Minimality
 import ProofOfMainTheorem
 
@@ -35,7 +35,8 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms CompactDeltoidalHexecontahedron.isNopert
 #assert_standard_axioms CompactPentagonalHexecontahedron.isNopert
 #assert_standard_axioms CompactSnubDodecahedron.isNopert
-#assert_standard_axioms SnubCube.isNopert_of_certificatesValid
+#assert_standard_axioms CompactSnubCube.isNopert
+#assert_standard_axioms CompactSnubCube.curve_of_noperts
 #assert_standard_axioms CompactNopert231.isNopert
 #assert_standard_axioms seven_le_card_of_isNopert
 #assert_standard_axioms anySevenVertexNopertIsSimplicial

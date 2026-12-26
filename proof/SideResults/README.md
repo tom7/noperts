@@ -1,9 +1,7 @@
 # Programs for side results
 
-None of these programs is needed for the main results. Where the proof that one of
-the known solids is a nopert depends on tables, the program for them is
-`construct*.lean` in the folder above, one for each solid. None of those programs
-imports `MinimalityExtra`.
+None of these programs is needed for the main results. The proofs that the known
+solids are noperts need no program: Lean's kernel checks all of them.
 
 A program here reads tables that were found by a search. It does not trust them: it
 checks them with compiled Lean code. (The Lean kernel proves that the check is
@@ -14,7 +12,6 @@ established: often a hypothesis of a theorem in `MinimalityExtra.lean`, such as
 - Which solids close to a known nopert are noperts, too. This needs a sharper fact
   about the known solid: it fits into itself only in the trivial ways, even if the
   shadows may touch.
-  - a curve of noperts that ends at the snub cube: `checkSnubCubeCurveCap`
   - symmetry in a region of the Septopert's family: `checkSeptopertFamilyCubes`,
     `checkSeptopertFamilyWithin`
 - Solids with seven faces and a threefold axis are locally Rupert:

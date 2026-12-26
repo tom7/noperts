@@ -181,6 +181,19 @@ theorem not_similar {w' : ℝ} (h : w ∈ Interval) (h' : w' ∈ Interval) (hne 
   · have := quotient_lt (Interval.near h') (Interval.near h) hlt
     linarith
 
+/-- The vertices depend continuously on the parameter. -/
+theorem tendsto_curvePoint (ps : Equiv.Perm (Fin 3) × (Fin 3 → Bool)) :
+    Filter.Tendsto (fun w => curvePoint w ps) (nhds (tribonacci ^ 2)) (nhds (curvePoint (tribonacci ^ 2) ps)) := by
+  have h : tribonacci ^ 2 - 1 ≠ 0 := by nlinarith [sq_bounds.1]
+  have hb : ∀ j, ContinuousAt (fun w => curveBase w j) (tribonacci ^ 2) := by
+    intro j
+    fin_cases j
+    · exact (continuousAt_id.add continuousAt_const).div (continuousAt_id.sub continuousAt_const) h
+    · exact continuousAt_const
+    · exact continuousAt_id
+  rw [(PiLp.homeomorph 2 _).isInducing.tendsto_nhds_iff, tendsto_pi_nhds]
+  exact fun i => continuousAt_const.mul (hb (ps.1 i))
+
 /-! ### The curve -/
 
 /-- **A curve of noperts through the snub cube.** For `t² - 1/4 · 10⁻⁶ ≤ w ≤ t² + 3/2 · 10⁻⁶`, every solid `curveSolid w` is a nopert, no two of them are similar, and `curveSolid t²` is a

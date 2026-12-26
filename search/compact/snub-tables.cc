@@ -1,3 +1,7 @@
+// THIS FILE ONLY: Uses APACHE 2.0 license. See search/APACHE20.txt.
+// (Ported from two scripts that were derived from the Noperthedron
+// formalization project, which is Apache-2.0.)
+//
 // Writes the tables for the statements about the snub dodecahedron and its
 // dual, the pentagonal hexecontahedron:
 //

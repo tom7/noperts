@@ -53,4 +53,10 @@ def IsSnubCube (V : Finset ℝ³) : Prop :=
     M ∈ Matrix.orthogonalGroup (Fin 3) ℝ ∧
     V = snubCube.image fun x => c + s • M.toEuclideanLin x
 
+/-- Wikipedia's vertices are themselves a snub cube (the identity similarity). -/
+theorem isSnubCube_snubCube : IsSnubCube snubCube := by
+  refine ⟨0, 1, 1, one_pos, Submonoid.one_mem _, ?_⟩
+  ext v
+  simp
+
 end SnubCube

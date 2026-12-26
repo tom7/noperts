@@ -1,6 +1,5 @@
 import Pipeline.SparseLocalViewTree
 import Nopert231.SolidModel
-import SnubCube
 import ProofOfMainTheorem
 
 /-!
@@ -23,15 +22,4 @@ open Lean Meta in
 section
 open Nopert231
 example : (inferInstance : Noperts.Pipeline.FivefoldSolid) = Nopert231.fivefoldSolid := rfl
-end
-
-/-! The snub cube is an `OctahedralSolid` inside its namespace, with its caps;
-its checker uses the default certificate-row check (every vertex). -/
-
-section
-open SnubCube
-example : (inferInstance : Noperts.Pipeline.OctahedralSolid) = SnubCube.octahedralSolid := rfl
-example : (inferInstance : Noperts.Pipeline.OctaCaps) = SnubCube.octaCaps := rfl
-example : (inferInstance : Noperts.Pipeline.SparseLocalViewTree.CertificateViewCheck) =
-    Noperts.Pipeline.SparseLocalViewTree.CertificateViewCheck.allVertices := rfl
 end

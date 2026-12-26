@@ -23,7 +23,7 @@ defaultTargets = [
   # Deltoidal hexecontahedron
   "CompactDeltoidalHexecontahedron", "DeltoidalHexecontahedron",
   # Snub cube
-  "SnubCube", "constructSnubCube", "checkSnubCubeCap", "checkSnubCubeCurveCap",
+  "CompactSnubCube", "SnubCube",
 ]
 
 [leanOptions]
@@ -149,7 +149,7 @@ globs = ["CompactSnubDodecahedron.+"]
 name = "CompactPentagonalHexecontahedron"
 globs = ["CompactPentagonalHexecontahedron.+"]
 
-# Optional, and not in the default targets: a compact kernel-checked proof that the snub cube is a nopert. The certificates are made by search/compact.
+# A compact kernel-checked proof that the snub cube is a nopert. The certificates are made by search/compact.
 [[lean_lib]]
 name = "CompactSnubCube"
 globs = ["CompactSnubCube.+"]
@@ -210,7 +210,7 @@ globs = ["PentagonalHexecontahedron.+"]
 
 [[lean_lib]]
 name = "SnubCube"
-globs = ["SnubCube", "SnubCube.+"]
+globs = ["SnubCube.+"]
 
 [[lean_lib]]
 name = "SnubDodecahedron"
@@ -223,21 +223,6 @@ globs = ["Nopert231.+"]
 [[lean_lib]]
 name = "SeptopertFamily"
 globs = ["SeptopertFamily", "SeptopertFamily.+"]
-
-[[lean_exe]]
-name = "constructSnubCube"
-root = "constructSnubCube"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSnubCubeCap"
-root = "checkSnubCubeCap"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSnubCubeCurveCap"
-root = "SideResults.checkSnubCubeCurveCap"
-buildType = "release"
 
 [[lean_exe]]
 name = "checkSeptopertFamilyCubes"
