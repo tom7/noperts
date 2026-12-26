@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.PlaneSolid
+public import MinimalityExtra.FarFits
 public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.EightFaceNopertRigidViews
 public import MinimalityExtra.EightFaceNopertNearViews
