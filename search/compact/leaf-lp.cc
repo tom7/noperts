@@ -36,9 +36,7 @@ LeafLP::LeafLP(const Solid &solid) :
     for (int64_t x : v) largest = std::max(largest, std::abs(x));
   }
   scale = largest / SIZE;
-  for (const Int3 &v : solid.vertices) {
-    vertices.push_back(Scale(ToDouble(v), 1.0 / scale));
-  }
+  vertices = ScaledVertices(solid, SIZE);
   for (const Int3 &a : solid.cell_axes) cell_axes.push_back(ToDouble(a));
   CHECK(2 * solid.NumMultipliers() <= MAX_MULTIPLIERS);
 
@@ -79,6 +77,7 @@ void LeafLP::FindRelevant(const std::array<Vec3, NUM_VIEW_CORNERS> &views) {
 }
 
 void LeafLP::SetBox(const Box &box) {
+  largest_coordinate = NO_BOUND;
   std::array<Vec3, NUM_VIEW_CORNERS> views;
   const std::array<std::array<int, 2>, NUM_VIEW_CORNERS> view_corners =
     ViewCorners(solid, box);
@@ -86,8 +85,9 @@ void LeafLP::SetBox(const Box &box) {
     const auto &[p, q] = view_corners[v];
     views[v] = {1.0, p / (double)UNIT, q / (double)UNIT};
 
-    const std::vector<int> corners =
-      ShadowCorners(solid.vertices, Int3{UNIT, p, q});
+    const std::vector<int> corners = solid.exact_vertices.empty() ?
+      ShadowCorners(solid.vertices, Int3{UNIT, p, q}) :
+      ShadowCorners(vertices, views[v]);
     num_outer[v] = (int)corners.size();
     for (int j = 0; j < num_outer[v]; j++) {
       const Vec3 z = Cross(vertices[corners[j]], views[v]);
@@ -243,6 +243,17 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
     }
   }
 
+  if (largest_coordinate < NO_BOUND) {
+    const double bound =
+      phase == Simplex::OPTIMALITY ? largest_coordinate : 0.0;
+    for (int k = 0; k < (int)support.size(); k++) {
+      for (int i = 0; i < 3; i++) {
+        const double x = point_c[i][k];
+        Consider(BOUND, 6 * k + 2 * i + (x > 0.0), bound - std::abs(x));
+      }
+    }
+  }
+
   // The maximum over the outer vertices, for all vertices of the support in
   // parallel. (This is the inner loop of the whole search.)
   static constexpr int LANES = 8;
@@ -345,6 +356,14 @@ double LeafLP::MakeColumn(const Column &which) {
       AddVector(k, 1.0, self[support[k]][index]);
     }
     return AddH(index, -1.0);
+
+  case BOUND:
+    {
+      Vec3 e = {0.0, 0.0, 0.0};
+      e[index / 2 % 3] = index % 2 == 1 ? 1.0 : -1.0;
+      AddVector(index / 6, -1.0, e);
+      return largest_coordinate;
+    }
 
   case SLACK:
     column[first_multiplier_row + index] = 1.0;

@@ -234,6 +234,16 @@ LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
 
   Best best;
   RoundSimply(solution, &best);
+  for (double largest : {0.5, 0.1}) {
+    if (best.witness.has_value()) break;
+    lp.SetLargestCoordinate(largest);
+    LeafSolution smaller;
+    if (!lp.Solve(lp.RelevantVertices(), multipliers, MIN_MARGIN, &smaller)) {
+      break;
+    }
+    solution = std::move(smaller);
+    RoundSimply(solution, &best);
+  }
   // Without contacts, nothing is smaller.
   if (best.witness.has_value() &&
       (only_close || best.witness->contacts.empty())) {

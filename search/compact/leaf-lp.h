@@ -52,6 +52,12 @@ class LeafLP {
   // Some inequality of the cell is violated somewhere in the current box.
   bool HasMultipliers() const { return num_multipliers > 0; }
 
+  // Only allow vectors whose coordinates are at most this, until the next box.
+  // (Typical ones are about 0.1.) The part of a vector that is parallel to the
+  // view hardly matters, so that it can be very large by chance; then too
+  // little is left of the rest when the vector is rounded.
+  void SetLargestCoordinate(double x) { largest_coordinate = x; }
+
   // Solves the program with the inner vertices of the mask only. Gives up as
   // soon as it is clear that the margin is at most give_up. Returns false if
   // it gave up, or if the solver failed.
@@ -61,16 +67,19 @@ class LeafLP {
   int64_t NumSolved() const { return num_solved; }
 
  private:
+  static constexpr double NO_BOUND = 1e9;
   static constexpr int NUM_CORNERS = NUM_VIEW_CORNERS * NUM_ROTATION_CORNERS;
   static constexpr int NUM_SQUARES = NUM_VIEW_CORNERS * 3;
   // One for each sign of an inequality.
   static constexpr int MAX_MULTIPLIERS = 32;
 
   // The kinds of columns.
-  enum Kind { CORNER, OUTER, SQUARE, CONTACT, SLACK };
+  enum Kind { CORNER, OUTER, SQUARE, CONTACT, SLACK, BOUND };
   struct Column {
     Kind kind = CORNER;
-    // The index of a corner, view, square or multiplier.
+    // The index of a corner, view, square or multiplier. For a bound it is
+    // 6 k + 2 i + 1 (or + 0 if the coordinate is negative) for coordinate i of
+    // the vertex number k of the support.
     int index = 0;
     double reduced_cost = 0.0;
   };
@@ -99,6 +108,7 @@ class LeafLP {
   using Coefficients = std::array<std::array<double, N>, 3>;
 
   uint64_t relevant = 0;
+  double largest_coordinate = NO_BOUND;
   bool contact = false;
   // The corner with index r * 4 + v is for rotation r and view v.
   int num_corners = 0;

@@ -10,6 +10,8 @@
 #include "arcfour.h"
 #include "base/logging.h"
 #include "base/print.h"
+#include "bignum/big-overloads.h"
+#include "bignum/big.h"
 #include "box.h"
 #include "certificate.h"
 #include "randutil.h"
@@ -155,22 +157,47 @@ static void TestLargeLeaves() {
   }
 }
 
-// With larger outer cubes the test must become stricter.
-static void TestInflate() {
+// The test with big integers and the one with rounded vertices, for a much
+// larger copy of the solid. (The copy only passes more easily, because of |u|^2,
+// so there are no multipliers here, and random witnesses are compared too.)
+static void TestExactVertices() {
   Solid solid = Septopert();
+  solid.cell_axes.clear();
+  solid.cell_reflections.clear();
+  Solid large = solid;
+  const BigInt factor = BigInt::Pow(BigInt(10), 100);
+  for (const Int3 &v : solid.vertices) {
+    large.exact_vertices.push_back(
+        {factor * v[0], factor * v[1], factor * v[2]});
+  }
+  // The vertices are the nearest integers for a copy of this size.
+  int accepted = 0, rejected = 0, differences = 0;
+  ArcFour rc("exact vertices");
   for (const RootTree &root : ReadCertificate("test-certificate.txt")) {
-    int accepted = 0, still_accepted = 0;
     BitReader reader(root.tree);
-    ReadTree(solid, RootBox(solid, root.rotation_chart), &reader,
+    ReadTree(Septopert(), RootBox(solid, root.rotation_chart), &reader,
              [&](const CertificateLeaf &leaf) {
       if (leaf.type != CertificateLeaf::WITNESS) return;
-      accepted++;
-      Solid larger = solid;
-      larger.inflate = 1;
-      if (Excludes(larger, leaf.box, leaf.witness)) still_accepted++;
+      Witness witness = leaf.witness;
+      // Some leaves only have multipliers.
+      if (witness.contacts.empty()) return;
+      witness.multipliers.clear();
+      for (int i = 0; i < 4; i++) {
+        const bool small_result = Excludes(solid, leaf.box, witness);
+        const bool large_result = Excludes(large, leaf.box, witness);
+        CHECK(large_result || !small_result);
+        if (large_result) accepted++; else rejected++;
+        if (large_result != small_result) differences++;
+        Contact &contact = witness.contacts[RandTo(&rc,
+                                                   witness.contacts.size())];
+        contact.c[RandTo(&rc, 3)] += (int)RandTo(&rc, 3) - 1;
+      }
     });
-    CHECK(still_accepted < accepted);
   }
+  Print("Large copy: {} accepted, {} rejected, {} differences\n",
+        accepted, rejected, differences);
+  CHECK(accepted > 1000 && rejected > 1000);
+  CHECK(differences < accepted / 100);
 }
 
 // At the identity every solid fits.
@@ -196,7 +223,7 @@ int main(int argc, char **argv) {
   TestCertificate();
   TestLargeNumbers();
   TestLargeLeaves();
-  TestInflate();
+  TestExactVertices();
   TestIdentity();
   Print("OK\n");
   return 0;

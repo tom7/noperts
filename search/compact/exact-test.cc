@@ -4,9 +4,12 @@
 #include <array>
 #include <cstdint>
 #include <cstdlib>
-#include <limits>
+#include <utility>
+#include <vector>
 
 #include "base/logging.h"
+#include "bignum/big-overloads.h"
+#include "bignum/big.h"
 #include "box.h"
 #include "certificate.h"
 #include "solid.h"
@@ -29,7 +32,8 @@ static constexpr int64_t MAX_MULTIPLIER = 1 << 15;
 
 static void CheckRanges(const Solid &solid, const Witness &witness) {
   CHECK(solid.NumVertices() <= MAX_VERTICES);
-  CHECK(solid.inflate >= 0 && solid.inflate <= MAX_COORDINATE);
+  CHECK(solid.exact_vertices.empty() ||
+        solid.exact_vertices.size() == solid.vertices.size());
   CHECK(solid.multiplier_unit > 0 &&
         solid.multiplier_unit <= MAX_COORDINATE);
   CHECK(solid.NumMultipliers() <= 16);
@@ -50,41 +54,54 @@ static void CheckRanges(const Solid &solid, const Witness &witness) {
 
 namespace {
 // The form f for one view: w[i][j] = sum_s d_s[i] s[j] for the directions
-// d_s = n x c_s, and `outer` is the sum of the maxima.
+// d_s = n x c_s, and `outer` is the sum of the maxima. Number is int128 or
+// BigInt; Coordinate is the type of the vertices.
+template<class Number, class Coordinate>
 struct Form {
-  std::array<std::array<int128, 3>, 3> w = {};
-  int128 outer = 0;
+  std::array<std::array<Number, 3>, 3> w;
+  Number outer = Number(0);
 
-  void AddContact(const Solid &solid, const Int3 &n, const Contact &contact) {
+  Form() {
+    for (std::array<Number, 3> &row : w) row.fill(Number(0));
+  }
+
+  static Coordinate Reach(const Int3 &d, const std::array<Coordinate, 3> &v) {
+    return v[0] * d[0] + v[1] * d[1] + v[2] * d[2];
+  }
+
+  void AddContact(const std::vector<std::array<Coordinate, 3>> &vertices,
+                  const Int3 &n, const Contact &contact) {
     const Int3 d = Cross(n, contact.c);
-    int64_t support = std::numeric_limits<int64_t>::min();
-    for (const Int3 &v : solid.vertices) support = std::max(support, Dot(d, v));
-    support +=
-      solid.inflate * (std::abs(d[0]) + std::abs(d[1]) + std::abs(d[2]));
-    outer += support;
-    const Int3 &inner = solid.vertices[contact.vertex];
+    Coordinate farthest = Reach(d, vertices[0]);
+    for (size_t j = 1; j < vertices.size(); j++) {
+      Coordinate reach = Reach(d, vertices[j]);
+      if (reach > farthest) farthest = std::move(reach);
+    }
+    outer = outer + farthest;
+    const std::array<Coordinate, 3> &inner = vertices[contact.vertex];
     for (int i = 0; i < 3; i++) {
-      for (int j = 0; j < 3; j++) w[i][j] += d[i] * inner[j];
+      for (int j = 0; j < 3; j++) w[i][j] = w[i][j] + inner[j] * d[i];
     }
   }
 
-  int128 Trace() const { return w[0][0] + w[1][1] + w[2][2]; }
+  Number Trace() const { return w[0][0] + w[1][1] + w[2][2]; }
 
   // The coefficient of u[i]^2.
-  int128 SquareCoefficient(int i) const {
-    return 2 * w[i][i] - Trace() - outer;
+  Number SquareCoefficient(int i) const {
+    return w[i][i] * int64_t{2} - Trace() - outer;
   }
 
-  int128 Value(int64_t t, const Int3 &u) const {
+  Number Value(int64_t t, const Int3 &u) const {
     const int64_t uu = Dot(u, u);
-    int128 value = (t * t - uu) * Trace() - (t * t + uu) * outer;
+    Number value = Trace() * (t * t - uu) - outer * (t * t + uu);
     for (int i = 0; i < 3; i++) {
-      for (int j = 0; j < 3; j++) value += 2 * (u[i] * u[j]) * w[i][j];
+      for (int j = 0; j < 3; j++) {
+        value = value + w[i][j] * (2 * (u[i] * u[j]));
+      }
     }
-    value += 2 * t * ((w[2][1] - w[1][2]) * u[0] +
-                      (w[0][2] - w[2][0]) * u[1] +
-                      (w[1][0] - w[0][1]) * u[2]);
-    return value;
+    return value + (w[2][1] - w[1][2]) * (2 * t * u[0]) +
+      (w[0][2] - w[2][0]) * (2 * t * u[1]) +
+      (w[1][0] - w[0][1]) * (2 * t * u[2]);
   }
 };
 
@@ -137,19 +154,27 @@ class CellTerms {
 };
 }  // namespace
 
-bool Excludes(const Solid &solid, const Box &box, const Witness &witness) {
-  CheckRanges(solid, witness);
-  const Contact balance = {.vertex = witness.balance,
-                           .c = witness.BalanceVector()};
+enum class Verdict { NO, YES, UNDECIDED };
 
+// All directions of the witness for the view n.
+template<class Number, class Coordinate>
+static Form<Number, Coordinate> MakeForm(
+    const std::vector<std::array<Coordinate, 3>> &vertices,
+    const Witness &witness, const Int3 &n) {
+  Form<Number, Coordinate> form;
+  for (const Contact &contact : witness.contacts) {
+    form.AddContact(vertices, n, contact);
+  }
+  form.AddContact(vertices, n, {.vertex = witness.balance,
+                                .c = witness.BalanceVector()});
+  return form;
+}
+
+static bool ExcludesSmall(const Solid &solid, const Box &box,
+                          const Witness &witness) {
   for (const auto &[p, q] : ViewCorners(solid, box)) {
     const Int3 n = {UNIT, p, q};
-    Form form;
-    for (const Contact &contact : witness.contacts) {
-      form.AddContact(solid, n, contact);
-    }
-    form.AddContact(solid, n, balance);
-
+    const Form form = MakeForm<int128>(solid.vertices, witness, n);
     for (int i = 0; i < 3; i++) {
       if (i != box.chart - 1 && form.SquareCoefficient(i) > 0) return false;
     }
@@ -166,4 +191,71 @@ bool Excludes(const Solid &solid, const Box &box, const Witness &witness) {
     }
   }
   return true;
+}
+
+// The rounded vertices are those of a smaller copy of the solid, with errors
+// of at most 1/2 for each coordinate. For a direction d this changes the inner
+// side of f by at most sqrt(3)/2 |Q|^2 |d|_1, and the outer side by at most
+// 1/2 |Q|^2 |d|_1; together less than 2 |Q|^2 |d|_1.
+static Verdict ExcludesRounded(const Solid &solid, const Box &box,
+                               const Witness &witness) {
+  Verdict verdict = Verdict::YES;
+  for (const auto &[p, q] : ViewCorners(solid, box)) {
+    const Int3 n = {UNIT, p, q};
+    const Form form = MakeForm<int128>(solid.vertices, witness, n);
+    int128 error = 0;
+    auto AddError = [&](const Int3 &c) {
+      for (int64_t x : Cross(n, c)) error += 2 * std::abs(x);
+    };
+    for (const Contact &contact : witness.contacts) AddError(contact.c);
+    AddError(witness.BalanceVector());
+
+    for (int i = 0; i < 3; i++) {
+      if (i == box.chart - 1) continue;
+      const int128 square = form.SquareCoefficient(i);
+      if (square > error) return Verdict::NO;
+      if (square > -error) verdict = Verdict::UNDECIDED;
+    }
+    for (int r = 0; r < NUM_ROTATION_CORNERS; r++) {
+      const std::array<int, 4> quat = RotationCorner(box, r);
+      const int64_t t = quat[0];
+      const Int3 u = {quat[1], quat[2], quat[3]};
+      const int128 value = form.Value(t, u);
+      const int128 value_error = error * (t * t + Dot(u, u));
+      if (value < -value_error) return Verdict::NO;
+      // The true solid is larger, so for it |u|^2 is even less.
+      if (value < value_error + Dot(u, u)) verdict = Verdict::UNDECIDED;
+    }
+  }
+  return verdict;
+}
+
+static bool ExcludesLarge(const Solid &solid, const Box &box,
+                          const Witness &witness) {
+  for (const auto &[p, q] : ViewCorners(solid, box)) {
+    const Int3 n = {UNIT, p, q};
+    const Form form = MakeForm<BigInt>(solid.exact_vertices, witness, n);
+    for (int i = 0; i < 3; i++) {
+      if (i != box.chart - 1 && form.SquareCoefficient(i) > 0) return false;
+    }
+    for (int r = 0; r < NUM_ROTATION_CORNERS; r++) {
+      const std::array<int, 4> quat = RotationCorner(box, r);
+      const Int3 u = {quat[1], quat[2], quat[3]};
+      if (form.Value(quat[0], u) < Dot(u, u)) return false;
+    }
+  }
+  return true;
+}
+
+bool Excludes(const Solid &solid, const Box &box, const Witness &witness) {
+  CheckRanges(solid, witness);
+  if (solid.exact_vertices.empty()) return ExcludesSmall(solid, box, witness);
+
+  CHECK(witness.multipliers.empty());
+  switch (ExcludesRounded(solid, box, witness)) {
+  case Verdict::NO: return false;
+  case Verdict::YES: return true;
+  case Verdict::UNDECIDED: return ExcludesLarge(solid, box, witness);
+  }
+  LOG(FATAL) << "Bad verdict";
 }

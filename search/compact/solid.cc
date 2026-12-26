@@ -1,5 +1,7 @@
 #include "solid.h"
 
+#include <algorithm>
+#include <cstdint>
 #include <cstdlib>
 #include <format>
 #include <optional>
@@ -8,7 +10,10 @@
 #include <vector>
 
 #include "base/logging.h"
+#include "bignum/big-overloads.h"
+#include "bignum/big.h"
 #include "util.h"
+#include "vec3.h"
 
 static void SetSymmetry(std::string_view name, Solid *solid) {
   if (name == "none") return;
@@ -52,8 +57,82 @@ static std::vector<int64_t> ParseIntegers(
   return values;
 }
 
+static BigInt LargestCoordinate(const std::vector<BigInt3> &vertices) {
+  BigInt largest(0);
+  for (const BigInt3 &v : vertices) {
+    for (const BigInt &x : v) {
+      if (BigInt::Abs(x) > largest) largest = BigInt::Abs(x);
+    }
+  }
+  return largest;
+}
+
+std::vector<Vec3> ScaledVertices(const Solid &solid, double size) {
+  std::vector<Vec3> scaled;
+  if (solid.exact_vertices.empty()) {
+    int64_t largest = 1;
+    for (const Int3 &v : solid.vertices) {
+      for (int64_t x : v) largest = std::max(largest, std::abs(x));
+    }
+    const double scale = largest / size;
+    for (const Int3 &v : solid.vertices) {
+      scaled.push_back(Scale(ToDouble(v), 1.0 / scale));
+    }
+    return scaled;
+  }
+
+  static constexpr int64_t DENOMINATOR = int64_t{1} << 60;
+  const BigInt largest = LargestCoordinate(solid.exact_vertices);
+  for (const BigInt3 &v : solid.exact_vertices) {
+    Vec3 w;
+    for (int i = 0; i < 3; i++) {
+      const std::optional<int64_t> numerator =
+        BigInt::DivFloor(v[i] * DENOMINATOR, largest).ToInt();
+      CHECK(numerator.has_value());
+      w[i] = size * ((double)numerator.value() / (double)DENOMINATOR);
+    }
+    scaled.push_back(w);
+  }
+  return scaled;
+}
+
+// If the vertices are small, they are used as they are.
+static void SetVertices(const std::vector<BigInt3> &vertices, Solid *solid) {
+  const BigInt largest = LargestCoordinate(vertices);
+  const BigInt limit(MAX_COORDINATE);
+  const bool small = largest <= limit;
+  for (const BigInt3 &v : vertices) {
+    Int3 rounded;
+    for (int i = 0; i < 3; i++) {
+      const BigInt nearest = small ? v[i] :
+        BigInt::DivFloor(BigInt(2) * v[i] * limit + largest,
+                         BigInt(2) * largest);
+      const std::optional<int64_t> value = nearest.ToInt();
+      CHECK(value.has_value());
+      rounded[i] = value.value();
+    }
+    solid->vertices.push_back(rounded);
+  }
+  if (!small) solid->exact_vertices = vertices;
+}
+
+static BigInt3 ParseVertex(const std::vector<std::string> &fields) {
+  CHECK(fields.size() == 4) << "A vertex needs 3 integers.";
+  BigInt3 v;
+  for (int i = 0; i < 3; i++) {
+    std::string_view digits = fields[i + 1];
+    if (digits.starts_with("-")) digits.remove_prefix(1);
+    CHECK(!digits.empty() &&
+          digits.find_first_not_of("0123456789") == std::string_view::npos)
+      << "Not an integer: " << fields[i + 1];
+    v[i] = BigInt(std::string_view(fields[i + 1]));
+  }
+  return v;
+}
+
 Solid ParseSolid(std::string_view contents) {
   Solid solid;
+  std::vector<BigInt3> vertices;
   for (std::string line : Util::SplitToLines(contents)) {
     line = line.substr(0, line.find('#'));
     const std::vector<std::string> fields =
@@ -65,17 +144,12 @@ Solid ParseSolid(std::string_view contents) {
       CHECK(fields.size() == 2) << line;
       SetSymmetry(fields[1], &solid);
 
-    } else if (keyword == "inflate") {
-      solid.inflate = ParseIntegers(fields, 1)[0];
-      CHECK(solid.inflate >= 0);
-
     } else if (keyword == "multiplier_unit") {
       solid.multiplier_unit = ParseIntegers(fields, 1)[0];
       CHECK(solid.multiplier_unit > 0);
 
     } else if (keyword == "vertex") {
-      const std::vector<int64_t> v = ParseIntegers(fields, 3);
-      solid.vertices.push_back({v[0], v[1], v[2]});
+      vertices.push_back(ParseVertex(fields));
 
     } else if (keyword == "region") {
       CHECK(fields.size() == 2) << line;
@@ -96,6 +170,9 @@ Solid ParseSolid(std::string_view contents) {
     }
   }
 
+  SetVertices(vertices, &solid);
+  CHECK(solid.exact_vertices.empty() || solid.NumMultipliers() == 0)
+    << "Large coordinates aren't supported together with symmetries.";
   CHECK(solid.NumVertices() >= 4 && solid.NumVertices() <= MAX_VERTICES)
     << "There are " << solid.NumVertices() << " vertices.";
   return solid;
@@ -113,6 +190,9 @@ Solid ViewChart(const Solid &solid, int c) {
 
   Solid shifted = solid;
   for (Int3 &v : shifted.vertices) {
+    v = {v[c], v[(c + 1) % 3], v[(c + 2) % 3]};
+  }
+  for (BigInt3 &v : shifted.exact_vertices) {
     v = {v[c], v[(c + 1) % 3], v[(c + 2) % 3]};
   }
   for (Region &region : shifted.handled) {

@@ -11,7 +11,7 @@ ifeq ($(findstring Linux,$(UNAME)),Linux)
 CXX=clang++
 endif
 
-# Only the verifier uses big integers. GMP is optional, but much faster.
+# GMP is optional, but much faster.
 GMP_LFLAGS=-lgmp
 GMP_CFLAGS=-DBIG_USE_GMP
 
@@ -24,8 +24,7 @@ OPT=-O3 -g
 CXXFLAGS=$(ASAN) $(OPT) $(GMP_CFLAGS) -march=native -ffp-contract=off -Wall -Wno-psabi -Wno-unused-function -Wno-sign-compare -I. -I$(CC_LIB) --std=c++23
 LFLAGS=$(ASAN) $(GMP_LFLAGS) -flto
 
-CC_LIB_OBJECTS=$(CC_LIB)/util.o $(CC_LIB)/ansi.o $(CC_LIB)/arcfour.o $(CC_LIB)/base/logging.o $(CC_LIB)/base/stringprintf.o
-BIG_OBJECTS=$(CC_LIB)/bignum/big.o $(CC_LIB)/bignum/big-numbers.o
+CC_LIB_OBJECTS=$(CC_LIB)/util.o $(CC_LIB)/ansi.o $(CC_LIB)/arcfour.o $(CC_LIB)/base/logging.o $(CC_LIB)/base/stringprintf.o $(CC_LIB)/bignum/big.o $(CC_LIB)/bignum/big-numbers.o
 
 EXACT_OBJECTS=solid.o certificate.o exact-test.o stats.o
 SEARCH_OBJECTS=$(EXACT_OBJECTS) shadow.o simplex.o leaf-lp.o leaf-search.o rollout.o tree-search.o
@@ -51,7 +50,7 @@ stats.exe : stats-main.o $(EXACT_OBJECTS) $(CC_LIB_OBJECTS)
 	@echo -n "!"
 
 # Shares nothing with the search.
-verify.exe : verify.o $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+verify.exe : verify.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
