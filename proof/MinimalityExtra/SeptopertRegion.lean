@@ -385,7 +385,7 @@ theorem exists_mem_of_not_isRupert {a : ℝ³} {p q : Fin 3 → ℝ³} (H : IsSy
   obtain ⟨c, hc, s, g, hs, h⟩ := symmetricNopertsLieInRegion a p q H fun h => hL (IsLocallyRupert.isRupert h)
   refine ⟨c, ⟨hc, ?_⟩, s, g, hs, h⟩
   by_contra hcC
-  have h1 := Noperts.Pipeline.isRupert_image_smul s hs.ne' _ (hC c hc hcC)
+  have h1 := Noperts.isRupert_image_smul s hs.ne' _ (hC c hc hcC)
   rw [Finset.image_image] at h1
   have h2 := image_affine g h1
   have e : (fun i => g (((fun v => s • v) ∘ symmetricSeptopert c) i)) = ![p 0, p 1, p 2, q 0, q 1, q 2, a] := funext fun i => (h i).symm

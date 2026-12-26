@@ -1,7 +1,7 @@
 module
 
 public import Nopert
-public import Pipeline.Similarity
+public import Rupert.Similarity
 public import Rupert.LocallyRupert
 public import Mathlib.Analysis.CStarAlgebra.Matrix
 
@@ -118,7 +118,7 @@ private theorem isLocallyRupert_image_similarity_rotation (c : ℝ³) (s : ℝ) 
       proj_xy ((R * Mᵀ).toEuclideanLin (c + s • M.toEuclideanLin p)) =
         proj_xy ((R * Mᵀ).toEuclideanLin c) + s • proj_xy (R.toEuclideanLin p) := by
     intro R p
-    rw [map_add, map_smul, Noperts.Pipeline.proj_xy_add, Noperts.Pipeline.proj_xy_smul]
+    rw [map_add, map_smul, Noperts.proj_xy_add, Noperts.proj_xy_smul]
     congr 3
     simp [Matrix.toLpLin_apply, Matrix.mulVec_mulVec, hMtM]
   refine ⟨R₁ * Mᵀ, Submonoid.mul_mem _ hR₁ hMt, s • o + d - proj_xy ((R₁ * Mᵀ).toEuclideanLin c),

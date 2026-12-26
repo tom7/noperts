@@ -5,7 +5,7 @@ public import Minimality.Type24SAT.K24.ParBoxRecI
 public import Minimality.Type24SAT.K24.ParBoxRecIV
 public import Minimality.Type24SAT.K24.ParBoxRecIII
 public import Minimality.Type24SAT.K24.ParBoxRecL
-public import Pipeline.Similarity
+public import Rupert.Similarity
 public import EuclideanSpaceNotation
 
 @[expose] public section

@@ -13,7 +13,7 @@ has `x = (w + 1) / (w - 1)` instead of `t`, and `w` instead of `t²`. So `x w = 
 The theorems are only about `w` near `t² ≈ 3.383`. At `w = 1` the quotient has no meaning (Lean gives it the value 0).
 -/
 
-open Noperts Noperts.Pipeline
+open Noperts
 
 namespace SnubCube
 

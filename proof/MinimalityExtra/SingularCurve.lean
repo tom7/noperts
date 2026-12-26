@@ -2,7 +2,7 @@ module
 
 public import MinimalityExtra.SingularNoperts
 public import MinimalityExtra.CurveSelection
-public import Pipeline.Similarity
+public import Rupert.Similarity
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 
 /-!
@@ -131,7 +131,7 @@ theorem spansNopert_of_image {q : Fin n → ℝ³} (hq : SpansNopert q) {q' : Fi
       simp [h, smul_sub]
     exact ((Submodule.finrank_mono h1).trans (Submodule.finrank_map_le _ _)).trans hc
   · obtain ⟨M, hM, hML⟩ := exists_orthogonal_matrix L
-    have hM := Noperts.Pipeline.isRupert_image_similarity a r hr M hM _ hR
+    have hM := Noperts.isRupert_image_similarity a r hr M hM _ hR
     rw [Finset.image_image] at hM
     convert hM using 2
     funext i

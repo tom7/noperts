@@ -13,7 +13,7 @@ So these are noperts too (`isNopert_orbit`), and the snub dodecahedron is not an
 
 namespace CompactSnubDodecahedron
 
-open Compact Noperts.Pipeline.WikipediaSnub
+open Compact Noperts.WikipediaSnub
 
 theorem isNear : solid.IsNear weights factor (10 ^ 8) := by
   constructor <;> decide +kernel

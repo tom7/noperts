@@ -1,8 +1,8 @@
 module
 
 public import Compact.Icosahedral
-public import Pipeline.Similar
-public import Pipeline.WikipediaSnub
+public import Rupert.Similar
+public import SnubDodecahedron.WikipediaSnub
 
 @[expose] public section
 
@@ -20,7 +20,7 @@ symmetries of the icosahedron, and near the true numbers their weights are posit
 
 namespace Compact
 
-open Noperts.Pipeline Noperts.Pipeline.WikipediaSnub
+open Noperts Noperts.WikipediaSnub
 open scoped Matrix Topology
 
 /-! ### Numbers -/

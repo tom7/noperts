@@ -11,7 +11,7 @@ Boxes with rational corners around a point of ℝ³, and bounds for products and
 squares of numbers in rational intervals. They are for checks in the kernel.
 -/
 
-namespace Noperts.Pipeline
+namespace Noperts
 
 /-- A closed rational box. -/
 structure RatBox where
@@ -76,4 +76,4 @@ theorem sq_le_sqDistBound {lo hi q : ℚ} {x : ℝ} (hx : (lo : ℝ) ≤ x ∧ x
   · exact (by nlinarith : (x - q) ^ 2 ≤ ((hi : ℝ) - q) ^ 2).trans (le_max_right _ _)
   · exact (by nlinarith : (x - q) ^ 2 ≤ ((lo : ℝ) - q) ^ 2).trans (le_max_left _ _)
 
-end Noperts.Pipeline
+end Noperts

@@ -2,7 +2,7 @@ module
 
 public import MinimalityExtra.DifferenceBody
 public import MinimalityExtra.OddMoveStatements
-public import Pipeline.Similarity
+public import Rupert.Similarity
 public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.LocallyConvex.Separation
 
@@ -191,7 +191,7 @@ theorem isNopert_two_smul {v : ι → ℝ³} (h : IsNopert (Finset.univ.image v)
   · intro hr
     apply h.2
     rw [e2, e]
-    exact Noperts.Pipeline.isRupert_image_similarity 0 _ (by norm_num) 1 (one_mem _) _ hr
+    exact Noperts.isRupert_image_similarity 0 _ (by norm_num) 1 (one_mem _) _ hr
 
 theorem isNopert_move {v e : ι → ℝ³} (hs : ∀ i, ∃ j, v j = -v i ∧ e j = e i)
     (h : ∀ i n, (∀ j, ⟪n, v j⟫ ≤ ⟪n, v i⟫) → ∀ j, ⟪n, v j + e j⟫ ≤ ⟪n, v i + e i⟫)

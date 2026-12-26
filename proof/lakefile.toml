@@ -13,6 +13,8 @@ defaultTargets = [
   "CompactChippedM18",
   # Eight and nine faces
   "CompactEightFaces", "CompactNineFaces",
+  # Ten vertices
+  "CompactTetOct",
   # Seven faces
   "CompactSevenFaces",
   # Snub dodecahedron
@@ -53,7 +55,6 @@ globs = [
   "RealMod",
   "BalancedSupport.+",
   "Bounding.+",
-  "Pipeline.+",
   "Rupert.+",
 ]
 

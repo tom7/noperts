@@ -8,7 +8,7 @@ public import Compact.ViewCharts
 # The theorems about a solid, and an overview of the library
 
 To prove something about a solid with integer vertices, define it as a `Solid`, choose the regions near the identity that are left to other proofs, and let the search program
-(`search/`) find a certificate for each root box. A theorem `check … = true := by decide +kernel` checks a certificate, and `check_sound` turns it into `Covered`. A large
+(`search/compact`) find a certificate for each root box. A theorem `check … = true := by decide +kernel` checks a certificate, and `check_sound` turns it into `Covered`. A large
 certificate can be cut into parts for smaller boxes, with a theorem for each part, and `Covered.split` joins them.
 
 * `isNopert_of_covered`: a solid with all permutations of the coordinates as symmetries is a nopert, if its four root boxes are covered and if the identity is the only fit in

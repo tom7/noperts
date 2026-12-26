@@ -1,6 +1,6 @@
 module
 
-public import Pipeline.WikipediaSnubData
+public import SnubDodecahedron.WikipediaSnubData
 
 @[expose] public section
 

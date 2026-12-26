@@ -18,7 +18,7 @@ and multiplication are compatible with it, and `lo`/`hi` are rational
 enclosures.
 -/
 
-namespace Noperts.Pipeline
+namespace Noperts
 
 /-! ### The tribonacci constant -/
 
@@ -234,6 +234,6 @@ theorem val_le_hi (x : TribQ) : val x ≤ (hi x : ℝ) := by
 
 end TribQ
 
-end Noperts.Pipeline
+end Noperts
 
 end

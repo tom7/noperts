@@ -2,7 +2,7 @@ module
 
 public import MinimalityExtra.OddMove
 public import MinimalityExtra.NearSeptopert
-public import Pipeline.Similar
+public import Rupert.Similar
 
 /-!
 # The Septopert is not an isolated nopert

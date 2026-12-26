@@ -1,7 +1,7 @@
 module
 
 public import Nopert
-public import Pipeline.TribQ
+public import SnubCube.TribQ
 
 @[expose] public section
 
@@ -20,7 +20,7 @@ orthogonal map (possibly a reflection), a positive scaling and a translation.
 Both mirror images are included.
 -/
 
-open Noperts Noperts.Pipeline
+open Noperts
 
 namespace SnubCube
 

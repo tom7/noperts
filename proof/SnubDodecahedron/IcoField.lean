@@ -24,7 +24,7 @@ normalization) keeps the kernel's decided group computations fast.
 real matrix of values.
 -/
 
-namespace Noperts.Pipeline
+namespace Noperts
 
 open scoped Matrix
 
@@ -274,4 +274,4 @@ theorem val_det64 (A : M3) : val (det64 A) = 64 * (toMatrix A).det := by
 
 end M3
 
-end Noperts.Pipeline
+end Noperts

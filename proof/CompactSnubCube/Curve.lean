@@ -1,7 +1,7 @@
 module
 
 public import CompactSnubCube.Final
-public import Pipeline.Similar
+public import Rupert.Similar
 
 @[expose] public section
 
@@ -17,7 +17,7 @@ the quotient is strictly monotone in `w`. The largest square is `2 (x² + 1 + w�
 
 namespace CompactSnubCube
 
-open Compact Noperts Noperts.Pipeline SnubCube
+open Compact Noperts SnubCube
 open Compact.Field (Elt)
 
 variable {x w : ℝ}

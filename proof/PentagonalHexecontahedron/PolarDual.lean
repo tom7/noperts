@@ -1,7 +1,7 @@
 module
 
 public import EuclideanSpaceNotation
-public import Pipeline.Similarity
+public import Rupert.Similarity
 
 @[expose] public section
 
@@ -18,7 +18,7 @@ of a pole (`eq_of_level`), the explicit `pole`, and the invariance of
 `facetPoles` under orthogonal maps preserving S.
 -/
 
-open Noperts Noperts.Pipeline
+open Noperts
 
 namespace PentagonalHexecontahedron
 

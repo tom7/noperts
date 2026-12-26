@@ -1,8 +1,8 @@
 module
 
 public import Basic
-public import Pipeline.IcoField
-public import Pipeline.WikipediaSnubData
+public import SnubDodecahedron.IcoField
+public import SnubDodecahedron.WikipediaSnubData
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Algebra.Polynomial
 
@@ -25,12 +25,12 @@ same 60 points as a `Finset` (`mem_snubDodecahedron_iff`).
 The snub dodecahedron's statement (`SnubDodecahedron.IsSnubDodecahedron`) is
 about this set, and the pentagonal hexecontahedron is its polar dual
 (`PentagonalHexecontahedron.Poles`). The group tables (`wikiEntry`, ...)
-are in `Pipeline.WikipediaSnubData`.
+are in `SnubDodecahedron.WikipediaSnubData`.
 -/
 
-open Noperts Noperts.Pipeline
+open Noperts
 
-namespace Noperts.Pipeline.WikipediaSnub
+namespace Noperts.WikipediaSnub
 
 open IcoZ
 open scoped Matrix
@@ -291,6 +291,6 @@ theorem snubP_eq (c : Fin 3) :
     rw [h53]; ring
 
 
-end Noperts.Pipeline.WikipediaSnub
+end Noperts.WikipediaSnub
 
 end

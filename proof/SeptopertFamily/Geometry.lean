@@ -2,7 +2,7 @@ module
 
 public import Nopert
 public import Minimality
-public import Pipeline.Similarity
+public import Rupert.Similarity
 
 /-!
 # Geometric lemmas for the Septopert family
@@ -50,8 +50,8 @@ theorem isNopert_of_isNopert_image (V : Finset ℝ³) (c : ℝ³) (s : ℝ) (hs 
     convert this using 1
     ext v
     simp [hg]
-  · have h1 := Noperts.Pipeline.isRupert_image_smul s hs V hR
-    have h2 := Noperts.Pipeline.isRupert_image_add c _ h1
+  · have h1 := Noperts.isRupert_image_smul s hs V hR
+    have h2 := Noperts.isRupert_image_add c _ h1
     rwa [Finset.image_image] at h2
 
 /-! ### A point inside the hull of the others -/

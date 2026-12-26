@@ -1,7 +1,7 @@
 module
 
 public import CompactNopert231.Final
-public import Pipeline.Similar
+public import Rupert.Similar
 
 @[expose] public section
 

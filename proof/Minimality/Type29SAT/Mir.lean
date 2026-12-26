@@ -75,7 +75,7 @@ private theorem Mx_mem : Mx ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
 /-- **Rupertness passes to the mirror image.** -/
 theorem isRupert_of_mir {x : Fin 7 → ℝ³} (h : IsRupert (univ.image fun i => mir (x i))) :
     IsRupert (univ.image x) := by
-  have := Noperts.Pipeline.isRupert_image_similarity 0 1 one_pos Mx Mx_mem _ h
+  have := Noperts.isRupert_image_similarity 0 1 one_pos Mx Mx_mem _ h
   convert this using 1
   rw [Finset.image_image]
   congr 1

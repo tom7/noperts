@@ -16,7 +16,7 @@ This is the polar dual of the snub dodecahedron. Its vertices are the images of 
 
 namespace CompactPentagonalHexecontahedron
 
-open Compact Noperts.Pipeline.WikipediaSnub PentagonalHexecontahedron
+open Compact Noperts.WikipediaSnub PentagonalHexecontahedron
 open scoped Matrix RealInnerProductSpace
 
 /-- The weights of the six lists. -/

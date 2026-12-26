@@ -10,11 +10,10 @@ public import MainTheorem
 Nonzero scalings (`isRupert_image_smul`), translations (`isRupert_image_add`),
 rotations (`isRupert_image_rotation`) and so every similarity
 (`isRupert_image_similarity`) map Rupert vertex sets to Rupert vertex sets.
-This module depends only on `MainTheorem` and Mathlib, so that both the
-certificate pipeline and the minimality proof can use it.
+This module depends only on `MainTheorem` and Mathlib.
 -/
 
-namespace Noperts.Pipeline
+namespace Noperts
 
 open scoped Matrix
 
@@ -173,4 +172,4 @@ theorem isRupert_image_similarity (c : EuclideanSpace ℝ (Fin 3)) (s : ℝ) (hs
   funext x
   simp [hMQ, smul_smul, mul_comm]
 
-end Noperts.Pipeline
+end Noperts

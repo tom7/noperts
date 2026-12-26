@@ -75,7 +75,7 @@ theorem symmetric_of_affine_image (e : Fin 3 → ℝ³) (x z : ℝ) (f : ℝ³ �
       rw [hfe (e 0), hfe (e 1), hfe (e 2), hfe (z • e 0 + x • e 1 + x • e 2), hfe (x • e 0 + z • e 1 + x • e 2), hfe (x • e 0 + x • e 1 + z • e 2)]
       simp only [map_add, map_smul]
     rw [e1]
-    exact Noperts.Pipeline.isRupert_image_add _ _ hR
+    exact Noperts.isRupert_image_add _ _ hR
 
 /-- A box of lengths and angles in which the hypotheses hold. -/
 theorem close_of_box {a b : ℝ³} {x z : ℝ} (hx : x ≤ 81 / 100) (hz : z ≤ 31 / 100) (hxz : 1 < 2 * x + z) (a1 : 91 / 100 ≤ ‖a‖ ^ 2) (a2 : ‖a‖ ^ 2 ≤ 109 / 100)

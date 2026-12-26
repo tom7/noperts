@@ -1,7 +1,7 @@
 module
 
-public import Pipeline.RatBox
-public import Pipeline.WikipediaSnub
+public import PentagonalHexecontahedron.RatBox
+public import SnubDodecahedron.WikipediaSnub
 public import PentagonalHexecontahedron.PolarDual
 public import PentagonalHexecontahedron.PHStatementData
 
@@ -38,7 +38,7 @@ coordinates), checked numerically (`search/numerical-checks/ph-crosscheck.cc`): 
 similarity they agree to 4·10⁻⁴⁰, as mirror images.
 -/
 
-open Noperts Noperts.Pipeline Noperts.Pipeline.WikipediaSnub
+open Noperts Noperts.WikipediaSnub
 
 namespace PentagonalHexecontahedron
 

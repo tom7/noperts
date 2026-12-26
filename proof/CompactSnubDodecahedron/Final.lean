@@ -15,7 +15,7 @@ A combination of the six lists in `Solid.lean` is exactly Wikipedia's snub dodec
 
 namespace CompactSnubDodecahedron
 
-open Compact Noperts.Pipeline.WikipediaSnub SnubDodecahedron
+open Compact Noperts.WikipediaSnub SnubDodecahedron
 open scoped Matrix
 
 /-- The weights of the six lists. -/

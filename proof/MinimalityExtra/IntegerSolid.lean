@@ -21,7 +21,7 @@ public import MinimalityExtra.WideRigid
 @[expose] public section
 
 namespace MinimalityExtra.IntegerSolid
-open Matrix Noperts Noperts.Pipeline
+open Matrix Noperts
 open NearCover (V3)
 open scoped RealInnerProductSpace
 

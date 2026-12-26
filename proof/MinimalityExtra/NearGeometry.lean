@@ -2,7 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.NearCover
-public import Pipeline.CayleyNear
+public import MinimalityExtra.CayleyNear
 import Mathlib.Data.List.GetD
 import Mathlib.Tactic.LinearCombination
 

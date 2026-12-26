@@ -17,7 +17,7 @@ them. At `w = t²` they are the vertices of Wikipedia's snub cube times `t`.
 
 namespace CompactSnubCube
 
-open Compact Noperts Noperts.Pipeline SnubCube
+open Compact Noperts SnubCube
 open Compact.Field (Elt)
 open scoped Matrix
 

@@ -6,7 +6,7 @@ public import Mathlib.Analysis.InnerProductSpace.Dual
 public import Mathlib.Analysis.LocallyConvex.Separation
 public import Mathlib.Topology.Sequences
 public import Rupert.Basic
-public import Pipeline.Similarity
+public import Rupert.Similarity
 
 @[expose] public section
 
@@ -137,12 +137,12 @@ theorem eq_zero_of_proj_xy_eq_zero {N z : ℝ³} (hN : N 2 ≠ 0) (hz : ⟪N, z�
   ext i; fin_cases i <;> simp [h0, h1, h2]
 
 /-- Rupertness is invariant under rotating the vertex set (converse direction:
-`Noperts.Pipeline.isRupert_image_rotation` applied to `Qᵀ`). -/
+`Noperts.isRupert_image_rotation` applied to `Qᵀ`). -/
 theorem isRupert_of_isRupert_image_rotation (Q : Matrix (Fin 3) (Fin 3) ℝ) (hQ : Q ∈ SO3)
     (V : Finset ℝ³) (h : IsRupert (V.image Q.toEuclideanLin)) : IsRupert V := by
   have hQt : Qᵀ ∈ SO3 := transpose_mem_SO3 hQ
   have hQtQ : Qᵀ * Q = 1 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hQ.1
-  have := Noperts.Pipeline.isRupert_image_rotation Qᵀ hQt _ h
+  have := Noperts.isRupert_image_rotation Qᵀ hQt _ h
   rwa [Finset.image_image, show (Qᵀ.toEuclideanLin ∘ Q.toEuclideanLin) = id by
     funext p; simp [Matrix.toLpLin_apply, Matrix.mulVec_mulVec, hQtQ], Finset.image_id] at this
 
@@ -354,7 +354,7 @@ noncomputable def so3Isometry {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) 
 /-- Rupertness is invariant under translation (converse direction). -/
 theorem isRupert_of_isRupert_image_add (c : ℝ³) (V : Finset ℝ³)
     (h : IsRupert (V.image fun x => c + x)) : IsRupert V := by
-  have := Noperts.Pipeline.isRupert_image_add (-c) _ h
+  have := Noperts.isRupert_image_add (-c) _ h
   rwa [Finset.image_image, show ((fun x => -c + x) ∘ fun x => c + x) = id by
     funext x; simp, Finset.image_id] at this
 

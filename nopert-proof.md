@@ -289,11 +289,11 @@ Lean's kernel.)
 | [Septopert](septopert.md) | 7 | 3 rotations, 3 mirrors | 1 | 3,000 | special views and curves |
 | [SeptopertM12](septopert-m12.md) | 7 | 3 rotations, 3 mirrors | 1 | 3,000 | special views and curves |
 | [SeptopertM18](septopert-m18.md) | 7 | 3 rotations, 3 mirrors | 1 | 3,200 | special views and a curve |
-| [Septopert Classic](septopert-classic.md) | 7 | 3 rotations, 3 mirrors | 1 | 3,800 | special views and curves |
+| [Septopert Classic](septopert-classic.md) | 7 | 3 rotations, 3 mirrors | 1 | 3,700 | special views and curves |
 | [Chipped M18](chipped-m18.md) | 19 | 3 rotations, 3 mirrors | 1 | 3,400 | special views |
 | [Snub cube](snub-cube.md) | 24 | 24 rotations | 3 (7 at the ties) | 3,500 | ties |
 | [Snub dodecahedron](snub-dodecahedron.md) | 60 | 60 rotations | 6 | 2,700 | none |
-| [Pentagonal hexecontahedron](pentagonal-hexecontahedron.md) | 92 | 60 rotations | 6 | 3,200 | none |
+| [Pentagonal hexecontahedron](pentagonal-hexecontahedron.md) | 92 | 60 rotations | 6 | 2,700 | none |
 | [Deltoidal hexecontahedron](deltoidal-hexecontahedron.md) | 62 | 60 rotations, 60 with reflection | 2 | 3,100 | a special view, ties |
 | [Candidate #231](nopert231.md) | 20 | 5 rotations | 36 | 22,000 | none |
 

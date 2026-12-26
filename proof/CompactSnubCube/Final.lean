@@ -16,7 +16,7 @@ and so are all solids that are similar to the snub cube. `Curve.lean` has more a
 
 namespace CompactSnubCube
 
-open Compact Noperts Noperts.Pipeline SnubCube
+open Compact Noperts SnubCube
 open Compact.Field (Elt)
 
 variable {x w : ℝ}

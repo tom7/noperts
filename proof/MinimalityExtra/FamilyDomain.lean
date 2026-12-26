@@ -3,7 +3,7 @@ module
 public import MathlibSubset
 public import MinimalityExtra
 public import MinimalityExtra.SymmetricNoperts
-public import Pipeline.Similarity
+public import Rupert.Similarity
 public import MinimalityExtra.FamilyDomainSound
 public import MinimalityExtra.FamilyDomainTree
 
@@ -266,7 +266,7 @@ theorem image_affine {w : Fin 7 → ℝ³} (g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³) (h :
     exact LinearMap.congr_fun (Matrix.toLin_toMatrix B B _) v
   have hO : M ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
     exact LinearIsometryEquiv.toMatrix_mem_unitaryGroup _ _ _
-  have := Noperts.Pipeline.isRupert_image_similarity (g 0) 1 one_pos M hO _ h
+  have := Noperts.isRupert_image_similarity (g 0) 1 one_pos M hO _ h
   rw [Finset.image_image] at this
   convert this using 2
   funext i

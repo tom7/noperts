@@ -4,7 +4,7 @@ public import MinimalityExtra
 public import MinimalityExtra.RupertStable
 public import MinimalityExtra.TarskiSeidenberg
 public import Nopert
-public import Pipeline.Similar
+public import Rupert.Similar
 public import Mathlib.Topology.MetricSpace.Similarity
 public import Mathlib.Algebra.MvPolynomial.Eval
 

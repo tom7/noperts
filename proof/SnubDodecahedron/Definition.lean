@@ -1,6 +1,6 @@
 module
 
-public import Pipeline.WikipediaSnub
+public import SnubDodecahedron.WikipediaSnub
 
 @[expose] public section
 
@@ -17,7 +17,7 @@ under repeated multiplication by M₁ (the rotation by 2π/5 about (0, 1, φ))
 and M₂ (the cyclic shift of coordinates, the rotation by 2π/3 about
 (1, 1, 1)). `SnubOrbit` is that set, literally; `snubDodecahedron` is the
 same 60 points as a `Finset` (`mem_snubDodecahedron_iff`); both are defined in
-`Pipeline.WikipediaSnub`, shared with the pentagonal hexecontahedron (the
+`SnubDodecahedron.WikipediaSnub`, shared with the pentagonal hexecontahedron (the
 snub's polar dual). A polyhedron is
 *a* snub dodecahedron (`IsSnubDodecahedron`) when its vertices are the image
 of these under a similarity: a rotation or reflection, a positive scaling
@@ -27,7 +27,7 @@ The same solid is cc-lib's `SnubDodecahedron()` (polyhedra.cc), checked
 numerically: its normalized vertices are a rotation of these.
 -/
 
-open Noperts Noperts.Pipeline.WikipediaSnub
+open Noperts Noperts.WikipediaSnub
 
 namespace SnubDodecahedron
 

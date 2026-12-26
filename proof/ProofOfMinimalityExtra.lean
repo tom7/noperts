@@ -64,6 +64,15 @@ public import MinimalityExtra.EdgeViewLevelLine
 public import MinimalityExtra.TipLengths
 public import MinimalityExtra.RightAngledComparison
 public import MinimalityExtra.TipLengthsAnyTip
+public import MinimalityExtra.OppositeEdges
+public import MinimalityExtra.MirrorSlideSymmetry
+public import MinimalityExtra.LongerAxis
+public import MinimalityExtra.BelowRightAngles
+public import MinimalityExtra.SegmentView
+public import MinimalityExtra.CloseView
+public import MinimalityExtra.AltitudeOrder
+public import MinimalityExtra.AllAltitudes
+public import MinimalityExtra.TipBelow
 public import MinimalityExtra.EdgeViewFarCorner
 public import MinimalityExtra.ThreeRightAngledCaps
 public import MinimalityExtra.ArcCapPlane
@@ -242,6 +251,7 @@ public import MinimalityExtra.ThreefoldBoxes
 public import MinimalityExtra.ThreefoldOneFront
 public import MinimalityExtra.ThreefoldHexagon
 public import MinimalityExtra.ThreefoldFaces
+public import CompactSevenFaces.Final
 public import MinimalityExtra.ShadowLevelChord
 public import MinimalityExtra.QuadOutline
 public import MinimalityExtra.CommonDepth
@@ -1750,8 +1760,8 @@ theorem MinimalityExtra.perpendicularChordsAreRupert :
 /-- info: 'MinimalityExtra.tricappedNopertsHaveAWideAngleIfBaseIsHidden' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedNopertsHaveAWideAngleIfBaseIsHidden
 
-/-- info: 'MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_check' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_check
+/-- info: 'MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_witnesses
 
 /-- info: 'MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_oneFrontFace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_oneFrontFace
@@ -1762,14 +1772,14 @@ theorem MinimalityExtra.perpendicularChordsAreRupert :
 /-- info: 'MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_steep'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldBoxes.isLocallyRupert_of_steep'
 
-/-- info: 'MinimalityExtra.ThreefoldHexagon.isLocallyRupert_of_check' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldHexagon.isLocallyRupert_of_check
+/-- info: 'MinimalityExtra.ThreefoldHexagon.isLocallyRupert_of_witnesses' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldHexagon.isLocallyRupert_of_witnesses
 
 /-- info: 'MinimalityExtra.ThreefoldHexagon.exists_vertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldHexagon.exists_vertices
 
-/-- info: 'MinimalityExtra.ThreefoldNormalForm.sevenFacesWithSymmetryOfOrderThree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreefoldNormalForm.sevenFacesWithSymmetryOfOrderThree
+/-- info: 'CompactSevenFaces.sevenFacesWithSymmetryOfOrderThreeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSevenFaces.sevenFacesWithSymmetryOfOrderThreeIsLocallyRupert
 
 /--
 info: 'MinimalityExtra.solidsWithAtMostSixFacesAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -3123,3 +3133,96 @@ example : IsLocallyRupert (Finset.univ.image MinimalityExtra.HiddenVertex.ex) :=
 
 /-- info: 'MinimalityExtra.lengthsForAnArbitraryTipOfANopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.lengthsForAnArbitraryTipOfANopert
+
+-- Two opposite edges of a solid that is not locally Rupert.
+/-- info: 'MinimalityExtra.oppositeEdgesOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oppositeEdgesOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.oppositeEdgesAtARightAngledTipFormNoAcuteAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oppositeEdgesAtARightAngledTipFormNoAcuteAngle
+
+-- Solids close to the Septopert family.
+/-- info: 'MinimalityExtra.solidNearTheSeptopertWithoutAMirrorIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearTheSeptopertWithoutAMirrorIsRupert
+
+/-- info: 'MinimalityExtra.nopertNearTheSeptopertIsInTheFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertNearTheSeptopertIsInTheFamily
+
+/-- info: 'MinimalityExtra.solidNearTheSeptopertWithALongerAxisIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearTheSeptopertWithALongerAxisIsRupert
+
+/-- info: 'MinimalityExtra.septopertWithUnequalAxesIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.septopertWithUnequalAxesIsRupert
+
+-- The type of the Septopert, coordinates below one.
+/-- info: 'MinimalityExtra.viewThroughTwoPiercingPointsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewThroughTwoPiercingPointsForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.piercingNumbersAndLengthsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.piercingNumbersAndLengthsForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.altitudesForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.altitudesForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.twoSignsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSignsForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.viewCloseToAnEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewCloseToAnEdgeIsLocallyRupert
+
+/-- info: 'MinimalityExtra.viewCloseToAnEdgeForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewCloseToAnEdgeForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.Below.two_signs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.Below.two_signs
+
+/-- info: 'MinimalityExtra.Below.exampleClose_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.Below.exampleClose_isLocallyRupert
+
+/-- info: 'MinimalityExtra.Below.exampleClose_negative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.Below.exampleClose_negative
+
+/-- info: 'MinimalityExtra.Below.exampleAltitude_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.Below.exampleAltitude_isLocallyRupert
+
+example : MinimalityExtra.AltitudesForCoordinatesBelowOne := MinimalityExtra.altitudesForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.oneTestForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneTestForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.sixTestsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixTestsForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.Below.exampleBelow_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.Below.exampleBelow_isLocallyRupert
+
+theorem MinimalityExtra.noAcuteAngleAtTheTipOfSolidThatIsNotLocallyRupert : MinimalityExtra.NoAcuteAngleAtTheTipOfSolidThatIsNotLocallyRupert := by
+  intro x q hf hq hl hN i j hij
+  obtain ⟨t, f, g, S⟩ := MinimalityExtra.TipPiercing.exists_solid (fun s hs => hf s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; tauto)) hq
+  obtain ⟨m, hm⟩ := hf {3, 4, 5} (by decide)
+  obtain ⟨h1, h2, h3⟩ := S.no_acute hm hl hN
+  fin_cases i <;> fin_cases j <;> first
+  | exact absurd rfl hij
+  | exact h1
+  | exact h2
+  | exact h3
+  | exact (real_inner_comm _ _).trans_le h1
+  | exact (real_inner_comm _ _).trans_le h2
+  | exact (real_inner_comm _ _).trans_le h3
+
+/-- info: 'MinimalityExtra.noAcuteAngleAtTheTipOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.noAcuteAngleAtTheTipOfSolidThatIsNotLocallyRupert
+
+open scoped RealInnerProductSpace in
+/-- A solid with an acute angle at the tip and a negative product of a normal. It satisfies the hypotheses on the faces and the coordinates, so it is locally Rupert. -/
+example : (∃ m, MinimalityExtra.IsOuterNormal MinimalityExtra.TipPiercing.acuteTip {1, 3, 5} m ∧ ⟪m, MinimalityExtra.TipPiercing.acuteTip 2 - MinimalityExtra.TipPiercing.acuteTip 6⟫ < 0) ∧
+    IsLocallyRupert (Finset.univ.image MinimalityExtra.TipPiercing.acuteTip) :=
+  ⟨MinimalityExtra.TipPiercing.acuteTip_negative, by_contra fun hN => not_le.2 MinimalityExtra.TipPiercing.acuteTip_acute (MinimalityExtra.noAcuteAngleAtTheTipOfSolidThatIsNotLocallyRupert _ _
+    MinimalityExtra.TipPiercing.acuteTip_faces MinimalityExtra.TipPiercing.acuteTip_coordinates MinimalityExtra.TipPiercing.acuteTip_lt_one hN 0 1 (by decide))⟩
+
+open scoped RealInnerProductSpace in
+/-- The same for a solid that needs the second view. -/
+example : (∃ m, MinimalityExtra.IsOuterNormal MinimalityExtra.TipPiercing.valleyTip {1, 3, 5} m ∧ ⟪m, MinimalityExtra.TipPiercing.valleyTip 0 - MinimalityExtra.TipPiercing.valleyTip 6⟫ < 0) ∧
+    IsLocallyRupert (Finset.univ.image MinimalityExtra.TipPiercing.valleyTip) :=
+  ⟨MinimalityExtra.TipPiercing.valleyTip_negative, by_contra fun hN => not_le.2 MinimalityExtra.TipPiercing.valleyTip_acute (MinimalityExtra.noAcuteAngleAtTheTipOfSolidThatIsNotLocallyRupert _ _
+    MinimalityExtra.TipPiercing.valleyTip_faces MinimalityExtra.TipPiercing.valleyTip_coordinates MinimalityExtra.TipPiercing.valleyTip_lt_one hN 0 1 (by decide))⟩
