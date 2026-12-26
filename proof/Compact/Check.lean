@@ -24,13 +24,15 @@ The contacts enter in two ways: the directions `d_s = n × c_s` for the outer su
 subtrees. The boxes are computed from the root.
 
 **Kernel arithmetic.** The kernel multiplies natural numbers of any size quickly, but each step of a program costs some microseconds. So all numbers of
-the same kind for the corners of the box are the digits of one number, in base `2 ^ 112`. A leaf is one computation with these numbers:
+the same kind for the corners of the box are the digits of one number. The base is a power of 2 that depends on the solid (`Lane`). A leaf is one computation with these numbers:
 a digit for each corner view (4) and each corner of the box for the rotation (8). The corners suffice because the form is concave in each coordinate that varies; for the
 coordinates of `u` that is a condition of the leaf, and up to three more digits for each corner view test it. The last step tests the leading binary digit of all 32 numbers.
-Negative numbers are represented modulo a power of 2: `N1` stands for `-1` modulo `M1`. After adding `2 ^ 111` to each digit all digits are positive.
+Negative numbers are represented modulo a power of 2: `N1` stands for `-1` modulo `M1`. After adding half of the base to each digit all digits are positive.
 
 Definitions with many arguments are used in place of `let`: the kernel computes an argument once, and finds it in a table afterwards.
 -/
+
+set_option linter.concreteInstances false
 
 namespace Compact
 
@@ -70,13 +72,21 @@ namespace Kernel
 
 /-! ## Constants -/
 
-/-- `2 ^ (112 i)`. -/
-def L (i : Nat) : Nat := Nat.pow 2 (Nat.mul 112 i)
-
 /-- The number with the digits `f 0`, …, `f (n - 1)` in the base `2 ^ b`, the lowest first. -/
 def pk (b : Nat) : Nat → (Nat → Nat) → Nat
   | 0, _ => 0
   | .succ n, f => Nat.add (Nat.mul (Nat.pow 2 b) (pk b n fun i => f (Nat.succ i))) (f 0)
+
+/-- The size of the digits: the base is `2 ^ (top + 1)`, so `2 ^ top` is the leading binary digit. A solid with large coordinates needs a large base (`Solid.top`). -/
+class Lane where
+  top : Nat
+
+export Lane (top)
+
+variable [Lane]
+
+/-- The digit number `i` begins here. -/
+def L (i : Nat) : Nat := Nat.pow 2 (Nat.mul (Nat.succ top) i)
 
 def S : Nat := 16384
 def SS : Nat := 268435456
@@ -107,14 +117,14 @@ def p0c : Nat := 1 + X2
 def p1c : Nat := X1 * p0c
 def q0c : Nat := 1 + X1
 def q1c : Nat := X2 * q0c
-/-- `2 ^ 111` in 32 digits. -/
-def T32 : Nat := 2 ^ 111 * one32
-/-- `2 ^ 111` in the digits for `2 ^ k` vertices. -/
+/-- The leading binary digit of 32 digits. -/
+def T32 : Nat := 2 ^ top * one32
+/-- The leading binary digit of the digits for `2 ^ k` vertices. -/
 def tops (k : Nat) : Nat := match k with | 0 => T32 | .succ k => Nat.mul (tops k) (Nat.add 1 (L (Nat.mul 32 (Nat.pow 2 k))))
 /-- The bias of the directions. -/
 def beta32 : Nat := 2 ^ 34 * one32
 /-- The bias of the directions and of the matrix. -/
-def beta : Nat := beta32 + 2 ^ 58 * one4 * (L 32 + L 36 + L 40)
+def beta : Nat := beta32 + 2 ^ top * one4 * (L 32 + L 36 + L 40)
 
 section
 variable (P : Solid)
@@ -122,9 +132,9 @@ variable (P : Solid)
 /-- A coordinate plus `m`. -/
 def sh (x : Int) : Nat := Int.toNat (Int.add x (Int.ofNat P.m))
 /-- Coordinate `i` of the vertices plus `m`. The last vertex is repeated, until there are `2 ^ bits`. -/
-def Kv (i : Nat) : Nat := pk 3584 (2 ^ P.bits) fun j => sh P (coord i (pick P.pts j))
+def Kv (i : Nat) : Nat := pk (Nat.mul (Nat.succ top) 32) (2 ^ P.bits) fun j => sh P (coord i (pick P.pts j))
 /-- The bias `6 m - x - y - z` for the vertex `(x, y, z)`: then the bias of the directions has the same effect for all vertices. -/
-def Kc : Nat := pk 3584 (2 ^ P.bits) fun j => (6 * P.m - (sh P (pick P.pts j).1 + sh P (pick P.pts j).2.1 + sh P (pick P.pts j).2.2)) * beta32
+def Kc : Nat := pk (Nat.mul (Nat.succ top) 32) (2 ^ P.bits) fun j => (6 * P.m - (sh P (pick P.pts j).1 + sh P (pick P.pts j).2.1 + sh P (pick P.pts j).2.2)) * beta32
 /-- Minus the bias in the sum of the eight supports. -/
 def hoff : Nat := N1 * (8 * (6 * P.m * 2 ^ 34) * one4)
 /-- The coordinates of a vertex plus `m`, at the places for the matrix. -/
@@ -137,25 +147,25 @@ end
 /-- `x - y` modulo `M1`. -/
 def sb (x y : Nat) : Nat := Nat.add x (Nat.mul N1 y)
 
-def mx2 (y u t : Nat) : Nat := Nat.add y (Nat.land u (Nat.sub t (Nat.shiftRight t 111)))
+def mx2 (y u t : Nat) : Nat := Nat.add y (Nat.land u (Nat.sub t (Nat.shiftRight t top)))
 def mx1 (y u T : Nat) : Nat := mx2 y u (Nat.land u T)
-/-- The larger digit at each place, for digits less than `2 ^ 111`. The digits of `T` are `2 ^ 111`. -/
+/-- The larger digit at each place, for digits less than `2 ^ top`. The digits of `T` are `2 ^ top`. -/
 def mx (x y T : Nat) : Nat := mx1 y (Nat.sub (Nat.lor x T) y) T
-/-- The larger digits of the upper and the lower half (`b` binary digits). -/
-def half (v b T : Nat) : Nat := mx (Nat.shiftRight v b) (Nat.mod v (Nat.pow 2 b)) T
-/-- The sum of the upper and the lower half. -/
-def hadd (v b : Nat) : Nat := Nat.add (Nat.shiftRight v b) (Nat.mod v (Nat.pow 2 b))
+/-- The larger digits of the upper and the lower half, with `m` digits each. -/
+def half (v m T : Nat) : Nat := mx (Nat.shiftRight v (Nat.mul (Nat.succ top) m)) (Nat.mod v (L m)) T
+/-- The sum of the upper and the lower half, with `m` digits each. -/
+def hadd (v m : Nat) : Nat := Nat.add (Nat.shiftRight v (Nat.mul (Nat.succ top) m)) (Nat.mod v (L m))
 /-- The largest digits over `2 ^ k` vertices. -/
-def maxes (k : Nat) : Nat → Nat := Nat.rec (fun v => v) (fun k rec v => rec (half v (Nat.mul 3584 (Nat.pow 2 k)) (tops k))) k
+def maxes (k : Nat) : Nat → Nat := Nat.rec (fun v => v) (fun k rec v => rec (half v (Nat.mul 32 (Nat.pow 2 k)) (tops k))) k
 /-- The sum of the outer supports. `D0`, `D1`, `D2` are the coordinates of the eight directions for all corner views. -/
 def supp (P : Solid) (D0 D1 D2 : Nat) : Nat :=
-  hadd (hadd (hadd (maxes P.bits (Nat.add (Nat.add (Nat.mul D0 (Kv P 0)) (Nat.mul D1 (Kv P 1))) (Nat.add (Nat.mul D2 (Kv P 2)) (Kc P)))) 1792) 896) 448
+  hadd (hadd (hadd (maxes P.bits (Nat.add (Nat.add (Nat.mul D0 (Kv P 0)) (Nat.mul D1 (Kv P 1))) (Nat.add (Nat.mul D2 (Kv P 2)) (Kc P)))) 16) 8) 4
 /-- `n₁ C₂ - n₂ C₁`, with positive digits: a coordinate of the cross product, for the contacts and for the columns of the matrix. -/
 def crb (n1 C2 n2 C1 : Nat) : Nat := Nat.mod (Nat.add (sb (Nat.mul n1 C2) (Nat.mul n2 C1)) beta) M1
 /-- The part of it for the contacts. -/
 def dirs (E : Nat) : Nat := Nat.mod E (L 32)
 /-- The part of it for column `l` of the matrix, without the bias. -/
-def wmat (E l : Nat) : Nat := Nat.add (Nat.mod (Nat.shiftRight E (Nat.mul 112 (Nat.add 32 (Nat.mul 4 l)))) X4) (N1 * (2 ^ 58 * one4))
+def wmat (E l : Nat) : Nat := Nat.add (Nat.mod (Nat.shiftRight E (Nat.mul (Nat.succ top) (Nat.add 32 (Nat.mul 4 l)))) X4) (N1 * (2 ^ top * one4))
 
 /-! ## The corners for the rotation -/
 
@@ -396,6 +406,7 @@ end Kernel
 open Kernel in
 /-- **The test of a box** in chart `c`. The certificate `D` is a tree of depth less than `fuel`. -/
 def check (P : Solid) (S : Symmetry) (T : List Region) (c : Nat) (b : Box) (fuel D : Nat) : Bool :=
+  let _ : Lane := ⟨P.top⟩
   (Nat.blt c 4 && ordered b && T.all smallRegion) && run P S T c fuel D (fun D => Nat.beq D 0) b
 
 end Compact
