@@ -8828,6 +8828,46 @@ def LengthsForAnArbitraryTipOfANopert : Prop :=
 
 end LengthsForAnyTip
 
+section OppositeEdges
+
+open scoped RealInnerProductSpace
+
+/-- **An inequality for two opposite edges that does not contain the tip.** The solid has the type of the Septopert: ten triangular faces, the tip `x 6` with the neighbors `x 0`, `x 1`, `x 2`, and the vertices `x 3`, `x 4`, `x 5`, where
+`x (l + 3)` is opposite to `x l`. The outer normals of the three faces that have one vertex next to the tip have positive products with the three edges at the tip. The angles at the tip and the lengths are arbitrary. For different `i`, `j`, `k` take the edge `e` from the vertex `i` of
+the base `x 0`, `x 1`, `x 2` to the vertex opposite to `j`. If the solid is not locally Rupert, then
+
+* the vertex opposite to `k` is not lower than the one opposite to `j`, in the direction `e`, or
+* the edge `e` and the edge from the vertex `j` of the base to the vertex opposite to `k` do not form an acute angle, as vectors.
+
+The tip does not occur in the two products. For fixed `i`, the first case holds for at most one of the two orders of `j` and `k`: The two products are for two angles of one triangle, and their sum is the square of a side. So the second case holds for one order at least.
+
+For right angles and equal lengths at the tip, the first case is impossible, see `OppositeEdgesAtARightAngledTipFormNoAcuteAngle`.
+
+Why: If both cases fail, then these are the first two conditions of `OppositeEdgesAtAnAcuteAngleAreLocallyRupert` for the edge `e`. The other conditions always hold. Let `q` be the coordinates of `PiercingPointsOfSolidThatIsNotLocallyRupert`. The normal of the face at the vertex `j` does not
+point down, since `1 ≤ q j j + q j i`. The normal of the face at the tip without the vertex `i` points up, since `q j i < 1`. The tip is lower than the vertex `k`: The angles at the tip are at least 90 degrees, and the altitudes there (`AltitudesAtTheTipOfSolidThatIsNotLocallyRupert`) bound
+the product of the edges to the vertices `j` and `k`. -/
+def OppositeEdgesOfSolidThatIsNotLocallyRupert : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k →
+      ⟪![x 3, x 4, x 5] j - ![x 3, x 4, x 5] k, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] i⟫ ≤ 0 ∨ ⟪![x 3, x 4, x 5] k - ![x 0, x 1, x 2] j, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] i⟫ ≤ 0
+
+/-- **For right angles and equal lengths at the tip, opposite edges form no acute angle.** The solid is as in `OppositeEdgesOfSolidThatIsNotLocallyRupert`. Suppose also that the three angles at the tip are right angles, and that the three edges there have the same length. If the solid is
+not locally Rupert, then for all six orders `i`, `j`, `k` the edge from the vertex `i` of the base to the vertex opposite to `j`, and the edge from the vertex `j` of the base to the vertex opposite to `k`, do not form an acute angle, as vectors.
+
+No symmetry is assumed for the vertices `x 3`, `x 4`, `x 5`. For the symmetric solids in `EveryTipBeyondTheEdgeWallIsLocallyRupert` with the tip `0`, the six products are `x ^ 2 + 2 d x - x - d`. So this is the edge wall of these solids.
+
+Why: By `SixProductsOfRightAngledSolidThatIsNotLocallyRupert`, the first case of `OppositeEdgesOfSolidThatIsNotLocallyRupert` is impossible. -/
+def OppositeEdgesAtARightAngledTipFormNoAcuteAngle : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (L : ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ i, ‖![x 0, x 1, x 2] i - x 6‖ = L) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ⟪![x 3, x 4, x 5] k - ![x 0, x 1, x 2] j, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] i⟫ ≤ 0
+
+end OppositeEdges
+
 section ObliqueTip
 
 open scoped RealInnerProductSpace

@@ -65,6 +65,7 @@ public import MinimalityExtra.EdgeViewLevelLine
 public import MinimalityExtra.TipLengths
 public import MinimalityExtra.RightAngledComparison
 public import MinimalityExtra.TipLengthsAnyTip
+public import MinimalityExtra.OppositeEdges
 public import MinimalityExtra.EdgeViewFarCorner
 public import MinimalityExtra.ThreeRightAngledCaps
 public import MinimalityExtra.ArcCapPlane
@@ -3211,3 +3212,10 @@ example : IsLocallyRupert (Finset.univ.image MinimalityExtra.HiddenVertex.ex) :=
 
 /-- info: 'MinimalityExtra.lengthsForAnArbitraryTipOfANopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.lengthsForAnArbitraryTipOfANopert
+
+-- Two opposite edges of a solid that is not locally Rupert.
+/-- info: 'MinimalityExtra.oppositeEdgesOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oppositeEdgesOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.oppositeEdgesAtARightAngledTipFormNoAcuteAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oppositeEdgesAtARightAngledTipFormNoAcuteAngle
