@@ -68,6 +68,7 @@ public import MinimalityExtra.TipLengthsAnyTip
 public import MinimalityExtra.OppositeEdges
 public import MinimalityExtra.MirrorSlideSymmetry
 public import MinimalityExtra.BelowRightAngles
+public import MinimalityExtra.SegmentView
 public import MinimalityExtra.TipBelow
 public import MinimalityExtra.EdgeViewFarCorner
 public import MinimalityExtra.ThreeRightAngledCaps
@@ -3239,6 +3240,9 @@ example : IsLocallyRupert (Finset.univ.image MinimalityExtra.HiddenVertex.ex) :=
 
 /-- info: 'MinimalityExtra.altitudesForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.altitudesForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.twoSignsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSignsForCoordinatesBelowOne
 
 /-- info: 'MinimalityExtra.oneTestForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneTestForCoordinatesBelowOne

@@ -8939,18 +8939,45 @@ def PiercingNumbersAndLengthsForCoordinatesBelowOne : Prop :=
 /-- **The altitudes at a right-angled tip, if the coordinates are below one.** The solid is as in `PiercingNumbersAndLengthsForCoordinatesBelowOne`, and `x 3`, `x 4`, `x 5` is a face, too. If the solid is not locally Rupert, then `1 ≤ q i i + q i j`, as in
 `PiercingPointsOfSolidThatIsNotLocallyRupert`, with one possible exception: The outer normal of the face with `x j` as the only vertex next to the tip has a negative product with the direction `u` of the altitude from the tip in the face with the edges `i` and `j`.
 In this direction `x i` and `x j` have the same height. In the exceptional case
-- the inequality holds for the exchanged edges, `1 ≤ q j j + q j i`, and
-- the piercing number of `j` is smaller than the one of `k`, and even `c j < c k * (1 - c k)`.
+- the inequality holds for the exchanged edges, `1 ≤ q j j + q j i`,
+- the piercing number of `j` is smaller than the one of `k`, and even `c j < c k * (1 - c k)`, and
+- the plane of `x 3`, `x 4`, `x 5` is not closer to `x k` than to `x i`.
 
 Why: Look along `u`, and turn the view a little such that `x i` is higher than `x j`. If `q i i + q i j < 1`, then `x (3 + i)` is lower than both, and the outline goes down from `x i` over `x j` and `x (3 + i)` to `x k`. It goes back to `x i` over `x (3 + j)`, or
-over `x (3 + j)` and `x (3 + k)`. In the second case `x (3 + k)` is higher than `x i`, so there is one hill in both cases. The outline is as described if the product in the exceptional case is not negative. -/
+over `x (3 + j)` and `x (3 + k)`. In the second case `x (3 + k)` is higher than `x i`, so there is one hill in both cases. The outline is as described if the product in the exceptional case is not negative. If the plane of `x 3`, `x 4`, `x 5` is closer to `x k` than to
+`x i` in the exceptional case, then the solid is locally Rupert by `TwoSignsForCoordinatesBelowOne` for the order `j`, `k`, `i`. The inequality there follows from the one for the exchanged edges. -/
 def AltitudesForCoordinatesBelowOne : Prop :=
   ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R c W : Fin 3 → ℝ),
     (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
     (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → (∀ i, c i = q i i / R i) → (∀ i l, i ≠ l → q i l < 1) →
     (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → ¬ IsLocallyRupert (Finset.univ.image x) →
     ∀ i j k, i ≠ j → j ≠ k → i ≠ k → 1 ≤ q i i + q i j ∨
-      (∀ m, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) m → W j * ⟪m, ![x 0, x 1, x 2] i - x 6⟫ + W i * ⟪m, ![x 0, x 1, x 2] j - x 6⟫ < 0) ∧ 1 ≤ q j j + q j i ∧ c j < c k * (1 - c k)
+      (∀ m, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) m → W j * ⟪m, ![x 0, x 1, x 2] i - x 6⟫ + W i * ⟪m, ![x 0, x 1, x 2] j - x 6⟫ < 0) ∧ 1 ≤ q j j + q j i ∧ c j < c k * (1 - c k) ∧
+        ∀ n, IsOuterNormal x {3, 4, 5} n → ⟪n, ![x 0, x 1, x 2] k⟫ ≤ ⟪n, ![x 0, x 1, x 2] i⟫
+
+/-- **Two signs and one inequality at a right-angled tip.** The solid is as in `AltitudesForCoordinatesBelowOne`: It has the type of the Septopert, with right angles at the tip, and `q i l < 1` for `i ≠ l`. The number `W l` is the squared length of the edge from the tip to
+`x l`. Take one of the six orders `i`, `j`, `k` of the edges at the tip. Suppose:
+- The direction from `x k` to `x j` has positive products with the outer normals `m` and `n` of two faces, the one that contains only `x i` of the triangle `x 0`, `x 1`, `x 2`, and the face `x 3`, `x 4`, `x 5`.
+- `W j * q i j < W k * q i k`, or `W k * (1 - q i k) * q j k + W i * q i i * (1 - q j i) < W j * q i j * q j j`.
+
+Then the solid is locally Rupert. No view has to be found, there are only six orders to test. The products of the normals with the edges at the tip may be negative. If a solid has a mirror that exchanges the edges `j` and `k`, then both products in the first condition
+are zero for this order. So for the SeptopertM7 the first condition fails for all orders, as it must be.
+
+Why: Let `B l = x l` and `A l = x (3 + l)`. Look from `B k` to `B j`. By the first condition the outline, after a small tilt, is the pentagon tip, `B i`, `A j`, `A i`, `B j`. If `W j * q i j < W k * q i k`, then `EdgeViewOfRightAngledTipIsLocallyRupert` applies.
+Its last inequality is always true, or the solid is locally Rupert for another reason (`PiercingNumbersAndLengthsForCoordinatesBelowOne`). In the other case, turn the view from this direction to the one from `B k` to `A i`. The view stays parallel to the face `B j`, `B k`,
+`A i`, and the outline stays the same. The tip is lower than its two neighbors, and `A i` is higher than `B i` on the way. `A j` is lower than `B i` at the beginning, and higher at the end by the last inequality. Shortly after they have the same height, the heights go up from the tip
+over `B i` and `A j` to `A i`. So the outline has one hill (`OneHillNextToAViewIsLocallyRupert`).
+
+`A i` is higher than `B i` because of `1 ≤ q i i + q i k`. If this is false, then `AltitudesForCoordinatesBelowOne` describes the solid, and this contradicts the last inequality. -/
+def TwoSignsForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (W : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ m n, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) m → IsOuterNormal x {3, 4, 5} n →
+      0 < ⟪m, ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] k⟫ → 0 < ⟪n, ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] k⟫ →
+      (W j * q i j < W k * q i k ∨ W k * (1 - q i k) * q j k + W i * q i i * (1 - q j i) < W j * q i j * q j j) →
+      IsLocallyRupert (Finset.univ.image x)
 
 /-- **One of the six tests, without positive products.** The solid has the nine faces and the right angles at the tip of `SixTestsForRightAnglesAtTheTip`, and `i`, `j`, `k` is one order of the edges at the tip. The numbers `r`, `t`, `C`, `E` and the last four
 inequalities are the test for this order, as there. The view is along `v = (x i - x 6) + t (x j - x 6)`. The condition that all products of the three outer normals with the edges are positive is replaced by conditions for this order only:

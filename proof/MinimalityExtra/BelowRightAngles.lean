@@ -9,7 +9,7 @@ public import MinimalityExtra.TipLengths
 The statements about the type of the Septopert that suppose `q i l < 1` for `i ≠ l` instead of positive products of the outer normals with the edges at the tip. The facts about the numbers are in `MinimalityExtra.Below`.
 
 - `two_of_products`, `viewThroughTwoPiercingPointsForCoordinatesBelowOne`, `piercingNumbersAndLengthsForCoordinatesBelowOne`: the view through two piercing points. Only two products with the direction of the view are used.
-- `fourth_pos`, `corners`, `altitude_first`, `altitudesForCoordinatesBelowOne`: the view next to an altitude. The outline has five or six corners.
+- `fourth_pos`, `corners`, `altitude_first`, `altitude`, `exception`: the view next to an altitude. The outline has five or six corners. The statement is proved in `MinimalityExtra.SegmentView`.
 - `inside`, `six_first`, `oneTestForCoordinatesBelowOne`, `sixTestsForCoordinatesBelowOne`: the six tests.
 - `old_view`, `old_lengths`, `old_tests`: the statements for positive products follow.
 - `exampleBelow`: a solid with a negative product to which all this applies.
@@ -447,26 +447,6 @@ theorem exists_solid_with (h : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 
     exact ⟨a, t, f, ![g 0, _, g 2], ⟨H.toCap, H.g0, b, H.g2, H.ng0, c, H.ng2⟩, rfl⟩
   · obtain ⟨a, b, c⟩ := key 2 {2, 3, 4} hm (by decide) (by decide)
     exact ⟨a, t, f, ![g 0, g 1, _], ⟨H.toCap, H.g0, H.g1, b, H.ng0, H.ng1, c⟩, rfl⟩
-
-theorem _root_.MinimalityExtra.altitudesForCoordinatesBelowOne : AltitudesForCoordinatesBelowOne := by
-  intro x q R c W h hq hR hc B hperp hW hN i j k hij hjk hik
-  have h9 := nine h
-  obtain ⟨n, hn⟩ := h {3, 4, 5} (by decide)
-  have hN' := not_opens hN
-  have hc' : ∀ i, c i = q i i / (∑ j, q i j - 1) := fun i => by rw [hc, hR]
-  rcases le_or_gt 1 (q i i + q i j) with a | a
-  · exact .inl a
-  refine .inr ⟨fun m hm => ?_, ?_⟩
-  · obtain ⟨p, t, f, g, H, e⟩ := exists_solid_with h9 hq j hm
-    by_contra! k'
-    refine a.not_ge (altitude H hn hN' B hperp hW hij hjk hik ?_)
-    rw [prod, e, real_inner_smul_left]
-    refine nonneg_of_mul_nonneg_right (a := ⟪m, ![x 0, x 1, x 2] j - x 6⟫) (k'.trans_eq ?_) p
-    field_simp; ring
-  · obtain ⟨t, f, g, H⟩ := exists_solid h9 hq
-    refine exception H hn hN' B hc' hperp hW hij hjk hik ?_
-    by_contra! k'
-    exact a.not_ge (altitude H hn hN' B hperp hW hij hjk hik k')
 
 /-! ## The six tests -/
 
