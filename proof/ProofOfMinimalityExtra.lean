@@ -123,7 +123,8 @@ public import MinimalityExtra.MinkowskiSum
 public import MinimalityExtra.OddMove
 public import MinimalityExtra.ChippedNopertsStatements
 public import MinimalityExtra.ChippedNopertsOfFits
-public import MinimalityExtra.ChippedFits
+public import CompactChippedM18.Bridge
+public import CompactChippedM18.Family
 public import MinimalityExtra.FamilyNeighborhood
 public import MinimalityExtra.ParallelFaces
 public import MinimalityExtra.SingularNoperts
@@ -1559,16 +1560,13 @@ theorem MinimalityExtra.triakisTetrahedronIsLocallyRupertIff : MinimalityExtra.T
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.twoParallelFacesOutsideSpecialPositionsIsLocallyRupert
 
--- The Noperts near the Chipped M18 (`ChippedM18FamilyOfNoperts`), given its three tables (`checkChippedM18Far`, `checkChippedM18ArcFit`,
--- `checkChippedM18CapFit`). The second theorem needs no tables: no fit with a Cayley vector `0 < |w| ≤ 1/400` outside the regions of the two caps.
-/-- info: 'MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_tables
-/-- info: 'MinimalityExtra.ChippedCover.near_or_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedCover.near_or_cap
+-- The Chipped M18 is a Nopert, and so are the solids near it with an angle of at least 90 degrees at the apex (`ChippedM18FamilyOfNoperts`).
+/-- info: 'CompactChippedM18.isNopert_chippedM18_compact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactChippedM18.isNopert_chippedM18_compact
+/-- info: 'CompactChippedM18.chippedM18FamilyOfNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactChippedM18.chippedM18FamilyOfNoperts
 /-- info: 'MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_fits
-/-- info: 'MinimalityExtra.ChippedNear.fitsOnlyTrivially_of_nearTrivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedNear.fitsOnlyTrivially_of_nearTrivial
 /-- info: 'ChippedRupert.isRupert_chippedFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ChippedRupert.isRupert_chippedFamily
 /-- info: 'ChippedRigid.rigidAt_chipped' depends on axioms: [propext, Classical.choice, Quot.sound] -/
