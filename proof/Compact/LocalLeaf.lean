@@ -1,6 +1,6 @@
 module
 
-public import CompactSeptopert.LocalValue
+public import Compact.LocalValue
 
 @[expose] public section
 
@@ -10,9 +10,7 @@ public import CompactSeptopert.LocalValue
 `leaf_good`: if a leaf passes the test, then the poses of its box that are in the cell and have `s > 0` are not passages.
 -/
 
-set_option linter.concreteInstances false
-
-namespace CompactSeptopert.Local
+namespace Compact.Local
 
 open scoped Matrix
 
@@ -23,14 +21,14 @@ open MvPolynomial
 section
 variable {K : Ctx} {d : Deg} {c : ℕ}
 
-/-- Seven polynomials without the fourth variable, one for each power of it. -/
-theorem Rep.digits {b : ℕ} (hb : 0 < b) (h3 : d.x3 = 0) (h4 : d.x4 = 0) (hY : K.Y = ys b ⟨d.x0, d.x1, d.x2, 6, 0⟩) {N : ℕ → ℤ} {F : ℕ → ℝ}
-    (h : ∀ k, Rep K d c (N k) (F k)) (hc : 7 * c * K.m d < 2 ^ (b - 1))
-    (hp : pos (mask b (Deg.size ⟨d.x0, d.x1, d.x2, 6, 0⟩)) (∑ k ∈ Finset.range 7, K.Y.x3 ^ k * N k) = true) {k : ℕ} (hk : k < 7) : 0 ≤ F k := by
+/-- `n` polynomials without the fourth variable, one for each power of it. -/
+theorem Rep.digits {b n : ℕ} (hb : 0 < b) (h3 : d.x3 = 0) (h4 : d.x4 = 0) (hY : K.Y = ys b ⟨d.x0, d.x1, d.x2, n - 1, 0⟩) {N : ℕ → ℤ} {F : ℕ → ℝ}
+    (h : ∀ k, Rep K d c (N k) (F k)) (hc : n * c * K.m d < 2 ^ (b - 1))
+    (hp : pos (mask b (Deg.size ⟨d.x0, d.x1, d.x2, n - 1, 0⟩)) (∑ k ∈ Finset.range n, K.Y.x3 ^ k * N k) = true) {k : ℕ} (hk : k < n) : 0 ≤ F k := by
   classical
   choose p h1 h2 h5 h6 using h
-  set P : P5 := ∑ k ∈ Finset.range 7, monomial (Finsupp.single 3 k) 1 * p k with hP
-  have e1 : eval (fun i : Fin 5 => K.Y.at i) P = ∑ k ∈ Finset.range 7, K.Y.x3 ^ k * N k := by
+  set P : P5 := ∑ k ∈ Finset.range n, monomial (Finsupp.single 3 k) 1 * p k with hP
+  have e1 : eval (fun i : Fin 5 => K.Y.at i) P = ∑ k ∈ Finset.range n, K.Y.x3 ^ k * N k := by
     rw [hP, map_sum]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [map_mul, h1, eval_monomial, one_mul, Finsupp.prod_single_index (by simp)]; rfl
@@ -40,7 +38,7 @@ theorem Rep.digits {b : ℕ} (hb : 0 < b) (h3 : d.x3 = 0) (h4 : d.x4 = 0) (hY : 
   have p3 : ∀ k, ∀ m ∈ (p k).support, m 3 = 0 := fun k m hm => by
     have : m 3 ≤ d.x3 := (degreeOf_le_iff.mp (h5 k 3)) m hm
     omega
-  have e3 : ∀ i : Fin 5, P.degreeOf i ≤ V5.at (⟨d.x0, d.x1, d.x2, 6, 0⟩ : Deg) i := by
+  have e3 : ∀ i : Fin 5, P.degreeOf i ≤ V5.at (⟨d.x0, d.x1, d.x2, n - 1, 0⟩ : Deg) i := by
     intro i
     rw [degreeOf_le_iff]
     intro m hm
@@ -60,7 +58,7 @@ theorem Rep.digits {b : ℕ} (hb : 0 < b) (h3 : d.x3 = 0) (h4 : d.x4 = 0) (hY : 
     · have hi : z 2 ≤ d.x2 := hi
       show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 2 ≤ d.x2
       simpa [Finsupp.add_apply] using hi
-    · show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 3 ≤ 6
+    · show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 3 ≤ n - 1
       rw [Finsupp.add_apply, this]; simp; omega
     · have hi : z 4 ≤ d.x4 := hi
       show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 4 ≤ 0
@@ -93,8 +91,6 @@ end
 
 /-! ### The conditions for a chart -/
 
-variable [Solid]
-
 structure Chart.Good (C : Chart) : Prop where
   n : allT (fun t => t.e.le C.dn) C.n = true
   u : allT (fun t => t.e.le C.du) C.u = true
@@ -102,8 +98,8 @@ structure Chart.Good (C : Chart) : Prop where
   d4 : C.dn.x4 = 0
   df : C.df.le C.d = true
   dg : C.mir = true → C.dg.le C.d = true ∧ C.dgr.le C.d = true
-  b : Kb C.E C.q (sumT C.n) (sumT C.u) * mu C.B C.d < 2 ^ (C.b - 1)
-  bs : Ks (sumT C.n) * mu C.B C.dn < 2 ^ (C.bs - 1)
+  b : Kb C.P C.E C.q (sumT C.n) (sumT C.u) * mu C.B C.d < 2 ^ (C.b - 1)
+  bs : Ks C.P (sumT C.n) * mu C.B C.dn < 2 ^ (C.bs - 1)
   cham : ∀ l ∈ C.cham, allS (fun t => t.e.le C.dc) l = true ∧ sumS l * mu C.B C.dc < 2 ^ (C.bc - 1)
   den : ∀ i : Fin 5, 0 < C.den.at i
   b0 : 0 < C.b
@@ -111,7 +107,6 @@ structure Chart.Good (C : Chart) : Prop where
   bc0 : 0 < C.bc
   dB : ∀ i : Fin 5, C.den.at i ≤ C.B.at i
 
-omit [Solid] in
 theorem allCh_iff {p : List STerm → Bool} : ∀ {L : List (List STerm)}, allCh p L = true → ∀ l ∈ L, p l = true
   | [], _, _, h => absurd h List.not_mem_nil
   | l :: L, h, l', h' => by
@@ -140,7 +135,6 @@ def In' (den : V5 ℕ) (lo hi : V5 ℤ) (x : V5 ℝ) : Prop :=
 /-- `|v| ≤ B`. -/
 def InB (B : V5 ℕ) (v : V5 ℤ) : Prop := ∀ i : Fin 5, (v.at i).natAbs ≤ B.at i
 
-omit [Solid] in
 theorem InB.of_inB {B : V5 ℕ} {v : V5 ℤ} (h : inB B v = true) : InB B v := by
   unfold inB at h
   simp only [Bool.and_eq_true, Nat.ble_eq] at h
@@ -150,7 +144,6 @@ theorem InB.of_inB {B : V5 ℕ} {v : V5 ℤ} (h : inB B v = true) : InB B v := b
 /-- The coordinate `y`. -/
 noncomputable def yOf (d : ℕ) (l h : ℤ) (x : ℝ) : ℝ := if (d : ℝ) * x = l then 0 else (d * x - l) / (h - d * x)
 
-omit [Solid] in
 theorem yOf_spec {d : ℕ} {l h : ℤ} {x : ℝ} (h1 : (l : ℝ) ≤ d * x) (h2 : (d : ℝ) * x = l ∨ (d : ℝ) * x < h) :
     (d : ℝ) * (1 + yOf d l h x) * x = l + h * yOf d l h x ∧ 0 ≤ yOf d l h x := by
   unfold yOf
@@ -188,7 +181,6 @@ def seg (x z : V5 ℝ) (ε : ℝ) : V5 ℝ :=
 /-- Continuous on segments. -/
 def Cts (F : V5 ℝ → ℝ) : Prop := ∀ x z, Continuous fun ε => F (seg x z ε)
 
-omit [Solid] in
 theorem closed_of_half {F : V5 ℝ → ℝ} (hF : Cts F) {den : V5 ℕ} (hden : ∀ i : Fin 5, 0 < den.at i) {lo hi : V5 ℤ} (h : ∀ x, In' den lo hi x → 0 ≤ F x)
     {x : V5 ℝ} (hx : In den lo hi x) : 0 ≤ F x := by
   set z : V5 ℝ := ⟨lo.x0 / den.x0, lo.x1 / den.x1, lo.x2 / den.x2, lo.x3 / den.x3, lo.x4 / den.x4⟩ with hz
@@ -211,15 +203,12 @@ theorem closed_of_half {F : V5 ℝ → ℝ} (hF : Cts F) {den : V5 ℕ} (hden : 
   refine ge_of_tendsto (h2.mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))) ?_
   filter_upwards [Ioc_mem_nhdsGT (zero_lt_one' ℝ)] with ε hε using h1 ε hε.1 hε.2
 
-omit [Solid] in
 theorem cts_mon (e : Deg) : Cts fun x => mon x e := fun x z => by unfold mon seg; fun_prop
 
-omit [Solid] in
 theorem cts_evTR (k : ℕ) : ∀ l, Cts fun x => evTR x k l
   | [] => fun _ _ => continuous_const
   | t :: l => fun x z => (continuous_const.mul (cts_mon t.e x z)).add (cts_evTR k l x z)
 
-omit [Solid] in
 theorem cts_evSR : ∀ l, Cts fun x => evSR x l
   | [] => fun _ _ => continuous_const
   | t :: l => fun x z => (continuous_const.mul (cts_mon t.e x z)).add (cts_evSR l x z)
@@ -228,29 +217,26 @@ theorem cts_evSR : ∀ l, Cts fun x => evSR x l
 def Chart.nR (C : Chart) (x : V5 ℝ) : Fin 3 → ℝ := ![evTR x 0 C.n, evTR x 1 C.n, evTR x 2 C.n]
 def Chart.uR (C : Chart) (x : V5 ℝ) : Fin 3 → ℝ := ![evTR x 0 C.u, evTR x 1 C.u, evTR x 2 C.u]
 
-omit [Solid] in
 theorem cts_nR (C : Chart) (x z : V5 ℝ) (i : Fin 3) : Continuous fun ε => C.nR (seg x z ε) i := by
   fin_cases i
   · exact cts_evTR 0 C.n x z
   · exact cts_evTR 1 C.n x z
   · exact cts_evTR 2 C.n x z
 
-omit [Solid] in
 theorem cts_uR (C : Chart) (x z : V5 ℝ) (i : Fin 3) : Continuous fun ε => C.uR (seg x z ε) i := by
   fin_cases i
   · exact cts_evTR 0 C.u x z
   · exact cts_evTR 1 C.u x z
   · exact cts_evTR 2 C.u x z
 
-theorem cts_cvR {n u : ℝ → Fin 3 → ℝ} (hn : ∀ i, Continuous fun ε => n ε i) (hu : ∀ i, Continuous fun ε => u ε i) (q : ℝ) (t : Contact) :
-    Continuous fun ε => cvR (n ε) q (u ε) t := by
+theorem cts_cvR (P : Solid) {n u : ℝ → Fin 3 → ℝ} (hn : ∀ i, Continuous fun ε => n ε i) (hu : ∀ i, Continuous fun ε => u ε i) (q : ℝ) (t : Contact) :
+    Continuous fun ε => cvR P (n ε) q (u ε) t := by
   have n0 := hn 0; have n1 := hn 1; have n2 := hn 2
   have u0 := hu 0; have u1 := hu 1; have u2 := hu 2
   simp only [cvR, turn, qsq, dotProduct, Fin.sum_univ_three, crossProduct, LinearMap.mk₂_apply, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
     Matrix.cons_val]
   fun_prop
 
-omit [Solid] in
 theorem cts_psumR {f : ℝ → Contact → ℝ} (hf : ∀ t, Continuous fun ε => f ε t) {s : ℝ → ℝ} (hs : Continuous s) :
     ∀ (L : List (List Contact)) (e : ℕ), Continuous fun ε => psumR (f ε) (s ε) e L
   | [], _ => continuous_const
@@ -263,7 +249,6 @@ theorem cts_psumR {f : ℝ → Contact → ℝ} (hf : ∀ t, Continuous fun ε =
 
 /-! ### Reading the lists -/
 
-omit [Solid] in
 theorem allL_iff {p : List Contact → Bool} : ∀ {L : List (List Contact)}, allL p L = true → ∀ l ∈ L, p l = true
   | [], _, _, h => absurd h List.not_mem_nil
   | l :: L, h, l', h' => by
@@ -272,7 +257,6 @@ theorem allL_iff {p : List Contact → Bool} : ∀ {L : List (List Contact)}, al
     · exact h.1
     · exact allL_iff h.2 _ h'
 
-omit [Solid] in
 theorem allC_iff {p : Contact → Bool} : ∀ {L : List Contact}, allC p L = true → ∀ l ∈ L, p l = true
   | [], _, _, h => absurd h List.not_mem_nil
   | l :: L, h, l', h' => by
@@ -281,13 +265,11 @@ theorem allC_iff {p : Contact → Bool} : ∀ {L : List Contact}, allC p L = tru
     · exact h.1
     · exact allC_iff h.2 _ h'
 
-omit [Solid] in
 theorem isZ_iff {x : ℤ} (h : isZ x = true) : x = 0 := by
   unfold isZ at h; split at h
   · rw [Nat.eq_of_beq_eq_true h]; rfl
   · exact absurd h (by simp)
 
-omit [Solid] in
 theorem bal_iff : ∀ {l : List Contact} {a b c : ℤ}, bal a b c l = true → ![(a : ℝ), b, c] + (l.map Contact.c).sum = 0
   | [], a, b, c, h => by
     simp only [bal, Bool.and_eq_true] at h
@@ -298,7 +280,6 @@ theorem bal_iff : ∀ {l : List Contact} {a b c : ℤ}, bal a b c l = true → !
     congr 1
     funext i; fin_cases i <;> simp [Contact.c]
 
-omit [Solid] in
 theorem par {n a b : Fin 3 → ℝ} (hn : n ≠ 0) (ha : n ⨯₃ a = 0) (hb : n ⨯₃ b = 0) : a ⨯₃ b = 0 := by
   obtain ⟨j, hj⟩ := Function.ne_iff.mp hn
   have p : ∀ x : Fin 3 → ℝ, n ⨯₃ x = 0 → ∀ i, n j * x i = x j * n i := by
@@ -316,7 +297,6 @@ theorem par {n a b : Fin 3 → ℝ} (hn : n ≠ 0) (ha : n ⨯₃ a = 0) (hb : n
   funext i
   fin_cases i <;> simp [crossProduct, z]
 
-omit [Solid] in
 theorem npar_iff {t : Contact} : ∀ {l : List Contact}, npar t.c0 t.c1 t.c2 l = true → ∃ t' ∈ l, t.c ⨯₃ t'.c ≠ 0
   | [], h => absurd h (by simp [npar])
   | t' :: l, h => by
@@ -336,7 +316,6 @@ theorem npar_iff {t : Contact} : ∀ {l : List Contact}, npar t.c0 t.c1 t.c2 l =
     · obtain ⟨t', h1, h2⟩ := npar_iff h
       exact ⟨t', List.mem_cons_of_mem _ h1, h2⟩
 
-omit [Solid] in
 theorem nontriv_iff {n : Fin 3 → ℝ} (hn : n ≠ 0) : ∀ {L : List (List Contact)}, nontriv L = true → ∃ l ∈ L, ∃ t ∈ l, n ⨯₃ t.c ≠ 0
   | [], h => absurd h (by simp [nontriv])
   | l :: L, h => by
@@ -360,7 +339,7 @@ include hC hl hh
 
 /-- The sum over the contacts minus the multipliers. -/
 def Chart.ineqR (C : Chart) (l0 l1 : ℕ) (L : List (List Contact)) (x : V5 ℝ) : ℝ :=
-  psumR (cvR (C.nR x) C.q (C.uR x)) x.x0 0 L -
+  psumR (cvR C.P (C.nR x) C.q (C.uR x)) x.x0 0 L -
     if C.mir = true then (l0 + l1 * x.x2 ^ C.r) * gR (C.nR x) C.q (C.uR x) else 0
 
 theorem ineq_nonneg {cb l0 l1 : ℕ} {L : List (List Contact)} (h0 : l0 ≤ 2 ^ cb) (h1 : l1 ≤ 2 ^ cb) (hE : L.length ≤ C.E + 1)
@@ -379,7 +358,7 @@ theorem ineq_nonneg {cb l0 l1 : ℕ} {L : List (List Contact)} (h0 : l0 ≤ 2 ^ 
     simpa using this
   have hS : ∀ e ≤ C.E, Rep K (Deg.s C.E) 1 (hom K.P K.Q (Deg.s C.E) (Deg.s e)) (x.x0 ^ e) := fun e he =>
     (Rep.hom (K := K) (by simp [Deg.le, Deg.s, he])).of_eq (by simp [mon, Deg.s]; rfl)
-  have v := Rep.pad hC.df (Rep.val n0 n1 n2 q u0 u1 u2 hS hE hL hc)
+  have v := Rep.pad hC.df (Rep.val (P := C.P) n0 n1 n2 q u0 u1 u2 hS hE hL hc)
   set A := (C.q + sumT C.u) * (C.q + sumT C.u) with hA
   set N := sumT C.n with hN
   have g : Rep K C.d (32 * (A * (N * N)) * 2 ^ cb) (gopt C K.P K.Q l0 l1)
@@ -402,8 +381,8 @@ theorem ineq_nonneg {cb l0 l1 : ℕ} {L : List (List Contact)} (h0 : l0 ≤ 2 ^ 
       refine ((g1.add g3).mono (by apply le_of_eq; ring)).of_eq ?_
       simp only [ite_true, Int.ofNat_eq_natCast, Int.cast_natCast]; ring
   refine Rep.nonneg (d' := C.d) (by have := hC.b0; omega) (Deg.le_refl _) rfl (v.sub g) ?_ hp
-  have e : A * (6144 * Solid.m * (C.E + 1) * N) * 2 ^ cb + 32 * (A * (N * N)) * 2 ^ cb = Kb C.E C.q N (sumT C.u) * 2 ^ cb := by
-    show _ = A * (6144 * Solid.m * (C.E + 1) * N + 32 * (N * N)) * 2 ^ cb
+  have e : A * (6144 * C.P.m * (C.E + 1) * N) * 2 ^ cb + 32 * (A * (N * N)) * 2 ^ cb = Kb C.P C.E C.q N (sumT C.u) * 2 ^ cb := by
+    show _ = A * (6144 * C.P.m * (C.E + 1) * N + 32 * (N * N)) * 2 ^ cb
     ring
   have e' : C.b + cb - 1 = C.b - 1 + cb := by have := hC.b0; omega
   rw [e, Ctx.m_eq, e', pow_add, mul_right_comm]
@@ -412,23 +391,24 @@ theorem ineq_nonneg {cb l0 l1 : ℕ} {L : List (List Contact)} (h0 : l0 ≤ 2 ^ 
 theorem support_nonneg {cb : ℕ} {t : Contact} (hs : t.Small cb)
     (hp : pos (mask (C.bs + cb) C.ds.size) (tri (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn 0 C.n)
       (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn 1 C.n)
-      (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn 2 C.n) t.c0 t.c1 t.c2 (dif vx (ys (C.bs + cb) C.ds).x3 t.j)
-      (dif vy (ys (C.bs + cb) C.ds).x3 t.j) (dif vz (ys (C.bs + cb) C.ds).x3 t.j)) = true)
-    {x : V5 ℝ} (hx : In' C.den lo hi x) {k : ℕ} (hk : k < 7) : 0 ≤ (C.nR x ⨯₃ t.c) ⬝ᵥ (vN t.j - vN k) := by
+      (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn 2 C.n) t.c0 t.c1 t.c2 (dif C.P (·.1) (ys (C.bs + cb) C.ds).x3 t.j)
+      (dif C.P (·.2.1) (ys (C.bs + cb) C.ds).x3 t.j) (dif C.P (·.2.2) (ys (C.bs + cb) C.ds).x3 t.j)) = true)
+    {x : V5 ℝ} (hx : In' C.den lo hi x) (k : Fin C.P.pts.length) : 0 ≤ (C.nR x ⨯₃ t.c) ⬝ᵥ (vN C.P t.j - C.P.vert k) := by
   set K := ctx hC hl hh (C.bs + cb) C.ds hx with hK
   have n0 : Rep K C.dn (sumT C.n) (evT K.P K.Q C.dn 0 C.n) (C.nR x 0) := Rep.evT 0 hC.n
   have n1 : Rep K C.dn (sumT C.n) (evT K.P K.Q C.dn 1 C.n) (C.nR x 1) := Rep.evT 1 hC.n
   have n2 : Rep K C.dn (sumT C.n) (evT K.P K.Q C.dn 2 C.n) (C.nR x 2) := Rep.evT 2 hC.n
   rw [tri_eq] at hp
-  refine Rep.digits (K := K) (d := C.dn) (b := C.bs + cb) (by have := hC.bs0; omega) hC.d3 hC.d4 rfl (fun k => Rep.triZ n0 n1 n2 hs k) ?_ hp hk
+  have hv : ∀ k : ℕ, (C.P.pts.getD k (0, 0, 0)).1.natAbs ≤ C.P.m ∧ (C.P.pts.getD k (0, 0, 0)).2.1.natAbs ≤ C.P.m ∧ (C.P.pts.getD k (0, 0, 0)).2.2.natAbs ≤ C.P.m := by
+    intro k
+    rcases lt_or_ge k C.P.pts.length with h | h
+    · rw [← List.getElem_eq_getD (h := h)]; exact C.P.size _ (List.getElem_mem h)
+    · simp [List.getD, List.getElem?_eq_none h]
+  suffices key : 0 ≤ (C.nR x ⨯₃ t.c) ⬝ᵥ (vec (pick C.P.pts t.j) - vec (C.P.pts.getD k (0, 0, 0))) by rwa [← List.getElem_eq_getD (h := k.2)] at key
+  refine Rep.digits (K := K) (d := C.dn) (b := C.bs + cb) (by have := hC.bs0; omega) hC.d3 hC.d4 rfl (fun k => Rep.triZ n0 n1 n2 hs (C.P.size _ (pick_mem _ C.P.pts_ne)) (hv k)) ?_ hp k.2
   have e' : C.bs + cb - 1 = C.bs - 1 + cb := by have := hC.bs0; omega
   rw [Ctx.m_eq, e', pow_add]
-  calc _ = 84 * Solid.m * sumT C.n * mu C.B C.dn * 2 ^ cb := by show _ * mu C.B C.dn = _; ring
-    _ ≤ Ks (sumT C.n) * mu C.B C.dn * 2 ^ cb := by
-      refine Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ ?_)
-      show _ ≤ 256 * Solid.m * sumT C.n + 1
-      have := Nat.mul_le_mul_right (sumT C.n) (show 84 * Solid.m ≤ 256 * Solid.m by omega)
-      omega
+  calc _ = Ks C.P (sumT C.n) * mu C.B C.dn * 2 ^ cb := by show _ * mu C.B C.dn = 12 * C.P.pts.length * C.P.m * sumT C.n * _ * _; ring
     _ < _ := Nat.mul_lt_mul_of_pos_right hC.bs (Nat.two_pow_pos _)
 
 end
@@ -440,7 +420,6 @@ def flat : ℕ → List (List Contact) → List (ℕ × Contact)
   | _, [] => []
   | e, l :: L => l.map (fun t => (e, t)) ++ flat (e + 1) L
 
-omit [Solid] in
 theorem mem_flat : ∀ {L : List (List Contact)} {e : ℕ} {a : ℕ × Contact}, a ∈ flat e L → ∃ l ∈ L, a.2 ∈ l
   | [], _, _, h => absurd h List.not_mem_nil
   | l :: L, e, a, h => by
@@ -450,7 +429,6 @@ theorem mem_flat : ∀ {L : List (List Contact)} {e : ℕ} {a : ℕ × Contact},
     · obtain ⟨l', h1, h2⟩ := mem_flat h
       exact ⟨l', List.mem_cons_of_mem _ h1, h2⟩
 
-omit [Solid] in
 theorem flat_mem : ∀ {L : List (List Contact)} (e : ℕ) {l : List Contact} {t : Contact}, l ∈ L → t ∈ l → ∃ e', (e', t) ∈ flat e L
   | [], _, _, _, h, _ => absurd h List.not_mem_nil
   | l' :: L, e, l, t, h, ht => by
@@ -459,7 +437,6 @@ theorem flat_mem : ∀ {L : List (List Contact)} (e : ℕ) {l : List Contact} {t
     · obtain ⟨e', h'⟩ := flat_mem (e + 1) h ht
       exact ⟨e', List.mem_append_right _ h'⟩
 
-omit [Solid] in
 theorem psumR_flat (f : Contact → ℝ) (s : ℝ) : ∀ (L : List (List Contact)) (e : ℕ), psumR f s e L = ((flat e L).map fun a => s ^ a.1 * f a.2).sum
   | [], _ => rfl
   | l :: L, e => by
@@ -469,7 +446,6 @@ theorem psumR_flat (f : Contact → ℝ) (s : ℝ) : ∀ (L : List (List Contact
       | cons t l ih => simp only [csumR, List.map_cons, List.sum_cons, ← ih]; ring
     rw [flat, List.map_append, List.sum_append, ← psumR_flat f s L (e + 1), ← this]; rfl
 
-omit [Solid] in
 theorem bal_flat (n : Fin 3 → ℝ) (s : ℝ) : ∀ {L : List (List Contact)} (e : ℕ), (∀ l ∈ L, (l.map Contact.c).sum = 0) →
     ((flat e L).map fun a => s ^ a.1 • (n ⨯₃ a.2.c)).sum = 0
   | [], _, _ => rfl
@@ -481,7 +457,6 @@ theorem bal_flat (n : Fin 3 → ℝ) (s : ℝ) : ∀ {L : List (List Contact)} (
     rw [flat, List.map_append, List.sum_append, this, h l List.mem_cons_self, bal_flat n s (e + 1) fun l' h' => h l' (List.mem_cons_of_mem _ h')]
     simp
 
-omit [Solid] in
 theorem gR_nonneg {n : Fin 3 → ℝ} {q : ℝ} {u : Fin 3 → ℝ} (h : Cell n q u) : 0 ≤ gR n q u := by
   have := h.mirror 1
   simp [mir, crossProduct, dotProduct, Fin.sum_univ_three] at this
@@ -491,7 +466,7 @@ theorem gR_nonneg {n : Fin 3 → ℝ} {q : ℝ} {u : Fin 3 → ℝ} (h : Cell n 
 /-- **The leaf is correct.** -/
 theorem leaf_good {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (hh : InB C.B hi) {cb l0 l1 : ℕ} {L : List (List Contact)}
     (h : leafOk C cb l0 l1 L lo hi = true) {x : V5 ℝ} (hx : In C.den lo hi x) (hs : 0 < x.x0) (hr : 0 ≤ x.x2 ^ C.r) (hn : C.nR x ≠ 0)
-    (hcell : Cell (C.nR x) C.q (C.uR x)) : Good (C.nR x) C.q (C.uR x) := by
+    (hcell : Cell (C.nR x) C.q (C.uR x)) : Good C.P.vert (C.nR x) C.q (C.uR x) := by
   unfold leafOk count at h
   simp only [Bool.and_eq_true, Nat.ble_eq] at h
   obtain ⟨⟨h1, h2⟩, h3, h4, ⟨h5, h6⟩, h7, h8⟩ := h
@@ -505,10 +480,10 @@ theorem leaf_good {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (
   have hsm : ∀ l ∈ L, ∀ t ∈ l, t.Small cb := fun l hl t ht =>
     ⟨Nat.le_of_ble_eq_true (hsup l hl t ht).1, Nat.le_of_ble_eq_true (hsup l hl t ht).2.1, Nat.le_of_ble_eq_true (hsup l hl t ht).2.2.1⟩
   -- the supports
-  have hS : ∀ l ∈ L, ∀ t ∈ l, ∀ k < 7, 0 ≤ (C.nR x ⨯₃ t.c) ⬝ᵥ (vN t.j - vN k) := by
-    intro l hl' t ht k hk
-    refine closed_of_half (F := fun x => (C.nR x ⨯₃ t.c) ⬝ᵥ (vN t.j - vN k)) (fun x z => ?_) hC.den
-      (fun x hx => support_nonneg hC hl hh (hsm l hl' t ht) (hsup l hl' t ht).2.2.2 hx hk) hx
+  have hS : ∀ l ∈ L, ∀ t ∈ l, ∀ k, 0 ≤ (C.nR x ⨯₃ t.c) ⬝ᵥ (vN C.P t.j - C.P.vert k) := by
+    intro l hl' t ht k
+    refine closed_of_half (F := fun x => (C.nR x ⨯₃ t.c) ⬝ᵥ (vN C.P t.j - C.P.vert k)) (fun x z => ?_) hC.den
+      (fun x hx => support_nonneg hC hl hh (hsm l hl' t ht) (hsup l hl' t ht).2.2.2 hx k) hx
     have n0 := cts_nR C x z 0; have n1 := cts_nR C x z 1; have n2 := cts_nR C x z 2
     simp only [dotProduct, Fin.sum_univ_three, crossProduct, LinearMap.mk₂_apply, Matrix.cons_val]
     fun_prop
@@ -518,13 +493,13 @@ theorem leaf_good {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (
     have s0 : Continuous fun ε => (seg x z ε).x0 := by unfold seg; fun_prop
     have s2 : Continuous fun ε => (seg x z ε).x2 := by unfold seg; fun_prop
     unfold Chart.ineqR
-    refine (cts_psumR (fun t => cts_cvR (cts_nR C x z) (cts_uR C x z) _ t) s0 L 0).sub ?_
+    refine (cts_psumR (fun t => cts_cvR C.P (cts_nR C x z) (cts_uR C x z) _ t) s0 L 0).sub ?_
     split_ifs
     · have n0 := cts_nR C x z 0; have n1 := cts_nR C x z 1; have n2 := cts_nR C x z 2
       have u0 := cts_uR C x z 0; have u1 := cts_uR C x z 1; have u2 := cts_uR C x z 2
       unfold gR; fun_prop
     · exact continuous_const
-  have hV : 0 ≤ psumR (cvR (C.nR x) C.q (C.uR x)) x.x0 0 L := by
+  have hV : 0 ≤ psumR (cvR C.P (C.nR x) C.q (C.uR x)) x.x0 0 L := by
     unfold Chart.ineqR at hI
     have : 0 ≤ if C.mir = true then ((l0 : ℝ) + l1 * x.x2 ^ C.r) * gR (C.nR x) C.q (C.uR x) else 0 := by
       split_ifs
@@ -536,7 +511,8 @@ theorem leaf_good {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (
   -- the contacts
   set f := flat 0 L with hf
   have sum' : ∀ {M : Type} [AddCommMonoid M] (g : ℕ × Contact → M), ∑ i : Fin f.length, g f[i] = (f.map g).sum := fun g => Fin.sum_univ_fun_getElem f g
-  refine good_of_contacts (ι := Fin f.length) (fun i => C.nR x ⨯₃ f[i].2.c) (fun i => x.x0 ^ f[i].1) (fun i => (C.nR x ⨯₃ f[i].2.c) ⬝ᵥ vN f[i].2.j)
+  choose ix hix using exists_vN C.P
+  refine good_of_contacts (ι := Fin f.length) (fun i => C.nR x ⨯₃ f[i].2.c) (fun i => x.x0 ^ f[i].1) (fun i => (C.nR x ⨯₃ f[i].2.c) ⬝ᵥ vN C.P f[i].2.j)
     (fun i => ix f[i].2.i) ?_ (fun i => (pow_pos hs _).le) ?_ ?_ ?_ ?_
   · intro i; rw [dotProduct_comm]; exact dot_self_cross _ _
   · rw [sum' fun a => x.x0 ^ a.1 • (C.nR x ⨯₃ a.2.c)]; exact bal_flat _ _ 0 hbal
@@ -548,25 +524,24 @@ theorem leaf_good {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (
     rw [show f[i] = (e, t) from hi']; exact h11
   · intro i j
     obtain ⟨l, h9, h10⟩ := mem_flat (List.getElem_mem i.2 : f[i] ∈ f)
-    have := hS l h9 _ h10 j j.2
-    have e : vN (j : ℕ) = vR j := by rw [vN_eq]; congr 1; unfold ix; rw [dite_eq_left j.2]
-    rw [e, dotProduct_sub] at this
+    have := hS l h9 _ h10 j
+    rw [dotProduct_sub] at this
     exact sub_nonneg.mp this
-  · rw [sum' fun a => x.x0 ^ a.1 * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ vN a.2.j), sum' fun a => x.x0 ^ a.1 * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ turn C.q (C.uR x) (vR (ix a.2.i)))]
+  · rw [sum' fun a => x.x0 ^ a.1 * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ vN C.P a.2.j), sum' fun a => x.x0 ^ a.1 * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ turn C.q (C.uR x) (C.P.vert (ix a.2.i)))]
     rw [psumR_flat] at hV
-    have key : ∀ f : List (ℕ × Contact), (f.map fun a => x.x0 ^ a.1 * cvR (C.nR x) C.q (C.uR x) a.2).sum =
-        (f.map fun a => x.x0 ^ a.1 * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ turn C.q (C.uR x) (vR (ix a.2.i)))).sum -
-          qsq C.q (C.uR x) * (f.map fun a => x.x0 ^ a.1 * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ vN a.2.j)).sum := by
+    have key : ∀ f : List (ℕ × Contact), (f.map fun a => x.x0 ^ a.1 * cvR C.P (C.nR x) C.q (C.uR x) a.2).sum =
+        (f.map fun a => x.x0 ^ a.1 * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ turn C.q (C.uR x) (C.P.vert (ix a.2.i)))).sum -
+          qsq C.q (C.uR x) * (f.map fun a => x.x0 ^ a.1 * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ vN C.P a.2.j)).sum := by
       intro f
       induction f with
       | nil => simp
       | cons a f ih =>
-        have e : cvR (C.nR x) C.q (C.uR x) a.2 = (C.nR x ⨯₃ a.2.c) ⬝ᵥ turn C.q (C.uR x) (vR (ix a.2.i)) -
-            qsq C.q (C.uR x) * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ vN a.2.j) := by
-          rw [← vN_eq]; unfold cvR
-          generalize turn C.q (C.uR x) (vN a.2.i) = X
+        have e : cvR C.P (C.nR x) C.q (C.uR x) a.2 = (C.nR x ⨯₃ a.2.c) ⬝ᵥ turn C.q (C.uR x) (C.P.vert (ix a.2.i)) -
+            qsq C.q (C.uR x) * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ vN C.P a.2.j) := by
+          rw [hix]; unfold cvR
+          generalize turn C.q (C.uR x) (vN C.P a.2.i) = X
           generalize qsq C.q (C.uR x) = D
-          generalize vN a.2.j = v
+          generalize vN C.P a.2.j = v
           generalize C.nR x = n
           generalize a.2.c = c
           simp [dotProduct, Fin.sum_univ_three, crossProduct]; ring
@@ -574,6 +549,6 @@ theorem leaf_good {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (
     rw [key] at hV
     linarith
 
-end CompactSeptopert.Local
+end Compact.Local
 
 end

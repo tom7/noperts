@@ -16,7 +16,7 @@
 
 namespace {
 
-// Decodes as proof/CompactSeptopert/LocalPack.lean does, with the same names.
+// Decodes as proof/Compact/LocalPack.lean does, with the same names.
 struct Decoder {
   explicit Decoder(const BitPacker &packer) : rest(packer.bits) {}
 

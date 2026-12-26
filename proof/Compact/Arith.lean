@@ -1,6 +1,6 @@
 module
 
-public import CompactSeptopert.Lanes
+public import Compact.Lanes
 
 @[expose] public section
 
@@ -12,7 +12,7 @@ Values that belong to the corner views (4), to the corners of the box for the ro
 `nn_spec`: the test `nn` says that all 32 values are at least 0.
 -/
 
-namespace CompactSeptopert.Kernel
+namespace Compact.Kernel
 
 set_option exponentiation.threshold 100000
 
@@ -77,7 +77,7 @@ theorem T32_eq : T32 = pk 112 32 fun _ => 2 ^ 111 := by unfold T32 one32 one16 o
 theorem nn_spec {x : ℕ} {f : ℕ → ℕ → ℤ} (hx : (x : ZMod M1) = P32 f) (hf : ∀ j < 8, ∀ v < 4, |f j v| < 2 ^ 111) (h : nn x = true) :
     ∀ j < 8, ∀ v < 4, 0 ≤ f j v := by
   have hd : (x + T32) % M1 = pk 112 32 fun k => (f (k / 4) (k % 4) + (2 ^ 111 : ℕ)).toNat := by
-    refine mod_digits le_rfl (fun k => f (k / 4) (k % 4)) (2 ^ 111) (fun k hk => ?_) ?_
+    refine mod_digits (by norm_num) (fun k => f (k / 4) (k % 4)) (fun _ => 2 ^ 111) (fun k hk => ?_) ?_
     · have := abs_lt.mp (hf (k / 4) (by omega) (k % 4) (by omega)); push_cast; constructor <;> linarith [this.1, this.2]
     · rw [Nat.cast_add, hx, T32_eq, pk_cast]
       unfold P32
@@ -93,6 +93,6 @@ theorem nn_spec {x : ℕ} {f : ℕ → ℕ → ℤ} (hx : (x : ZMod M1) = P32 f)
   push_cast at *
   omega
 
-end CompactSeptopert.Kernel
+end Compact.Kernel
 
 end

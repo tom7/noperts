@@ -16,6 +16,7 @@
 static constexpr std::string_view HEADER = R"(module
 
 public import CompactSeptopert.Nbhd
+public import Compact.Main
 
 @[expose] public section
 
@@ -28,7 +29,7 @@ Four trees of boxes, one for each chart of the quaternion (made by `search/compa
 
 namespace CompactSeptopert
 
-attribute [local instance] septopert
+open Compact
 
 set_option maxRecDepth 100000
 
@@ -36,9 +37,14 @@ set_option maxRecDepth 100000
 
 static constexpr std::string_view THEOREM =
   R"(/-- **The Septopert is a nopert, if the local charts are correct.** -/
-theorem isNopert_of_local (hloc : ∀ k, LocalOK k) : IsNopert verts :=
-  isNopert_of_checks hloc fun c hc => by
+theorem isNopert_of_local (hloc : ∀ k, LocalOK k) : IsNopert septopert.verts :=
+  isNopert_of_covered septopert symmetric_septopert (regionOK_of_local hloc) fun c hc => by
     interval_cases c
+    exacts [check_sound check_0, check_sound check_1, check_sound check_2, check_sound check_3]
+
+end CompactSeptopert
+
+end
 )";
 
 int main(int argc, char **argv) {
@@ -62,15 +68,11 @@ int main(int argc, char **argv) {
           std::string_view::npos) << "Chart " << chart << " has no hex number";
 
     Print("/-- Chart {}. -/\n"
-          "theorem check_{} : check {} 48\n"
+          "theorem check_{} : check septopert true regions {} root 48\n"
           "    {} = true := by\n"
           "  decide +kernel\n\n", chart, chart, chart, tree);
   }
 
   Print("{}", THEOREM);
-  for (int chart = 0; chart < (int)lines.size(); chart++) {
-    Print("    · exact ⟨_, _, check_{}⟩\n", chart);
-  }
-  Print("\nend CompactSeptopert\n\nend\n");
   return 0;
 }

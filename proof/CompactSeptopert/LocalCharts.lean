@@ -1,6 +1,6 @@
 module
 
-public import CompactSeptopert.LocalSpec
+public import Compact.LocalSpec
 public import CompactSeptopert.Septopert
 
 @[expose] public section
@@ -13,9 +13,10 @@ The charts for the five neighbourhoods of `Nbhd.lean`; the forms of a chart are 
 
 namespace CompactSeptopert.Local
 
-attribute [local instance] septopert
+open Compact Compact.Local
 
 def specM : Spec where
+  P := septopert
   e := ⟨1, 0, -1⟩
   B1 := ⟨0, 1, 0⟩
   B2 := ⟨0, 0, 1⟩
@@ -32,6 +33,7 @@ def specM : Spec where
 
 /-- The first wedge at the axis: `p` and `q` with `E₁ = (1, 1, -2)`, `E₂ = (2, 0, -2)`. -/
 def specA1 : Spec where
+  P := septopert
   e := ⟨1, 1, 1⟩
   B1 := ⟨1, 1, -2⟩
   B2 := ⟨2, 0, -2⟩
@@ -48,6 +50,7 @@ def specA1 : Spec where
 
 /-- The second wedge: `E₁ = (2, 0, -2)`, `E₂ = (3/2, -3/4, -3/4)`. The view is multiplied by 4. -/
 def specA2 : Spec where
+  P := septopert
   e := ⟨4, 4, 4⟩
   B1 := ⟨8, 0, -8⟩
   B2 := ⟨6, -3, -3⟩
@@ -63,6 +66,7 @@ def specA2 : Spec where
   mir := false
 
 def specU : Spec where
+  P := septopert
   e := ⟨1, 0, 0⟩
   B1 := ⟨0, 1, 0⟩
   B2 := ⟨0, 0, 1⟩
@@ -79,6 +83,7 @@ def specU : Spec where
 
 /-- The arc from `(1, 0, 0)` to `(1, 0, -3/8)`. -/
 def specR : Spec where
+  P := septopert
   e := ⟨1, 0, 0⟩
   B1 := ⟨0, 1, 0⟩
   B2 := ⟨0, 0, -1⟩
@@ -94,6 +99,7 @@ def specR : Spec where
   mir := false
 
 def specP : Spec where
+  P := septopert
   e := ⟨2, 1, 0⟩
   B1 := ⟨1, -2, 1⟩
   B2 := ⟨-1, 2, 5⟩
@@ -109,6 +115,7 @@ def specP : Spec where
   mir := false
 
 def specG : Spec where
+  P := septopert
   e := ⟨11, 4, -3⟩
   B1 := ⟨0, 11, 0⟩
   B2 := ⟨0, 0, 11⟩

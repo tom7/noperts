@@ -1,6 +1,6 @@
 module
 
-public import CompactSeptopert.LocalCheck
+public import Compact.LocalCheck
 
 @[expose] public section
 
@@ -15,9 +15,7 @@ and `r = x₂` is in `[0, 1]`. In both, one of the `u_i` is `1` or `-1` (six fac
 (faces `vf = 0, 1`) and `r = x₂` is in `[0, 1]`.
 -/
 
-namespace CompactSeptopert.Local
-
-variable [Solid]
+namespace Compact.Local
 
 /-- A vector of integers. -/
 structure IV where
@@ -29,6 +27,7 @@ def IV.term (e : Deg) (v : IV) : Term := ⟨e, v.a0, v.a1, v.a2⟩
 
 /-- The data of a family of charts. -/
 structure Spec where
+  P : Solid
   (e B1 B2 W0 W1 W2 : IV)
   /-- The power of `s` in the third component of the rotation is `1 + k`; the first two have the power 1. -/
   k : Nat
@@ -72,6 +71,7 @@ def Spec.deg (S : Spec) (dn : Deg) (r : Nat) : Deg :=
 
 /-- The chart with the view part `n` (degree `dn`) and the inequalities `cham` for the chamber. -/
 def Spec.chart (S : Spec) (n : List Term) (dn : Deg) (cham : List (List STerm)) (rf r : Nat) : Chart where
+  P := S.P
   n := n
   u := S.rot rf r
   q := S.q
@@ -84,8 +84,8 @@ def Spec.chart (S : Spec) (n : List Term) (dn : Deg) (cham : List (List STerm)) 
   B := S.den
   d := S.deg dn r
   E := S.E
-  b := width (Kb S.E S.q (sumT n) (sumT (S.rot rf r)) * mu S.den (S.deg dn r))
-  bs := width (Ks (sumT n) * mu S.den dn)
+  b := width (Kb S.P S.E S.q (sumT n) (sumT (S.rot rf r)) * mu S.den (S.deg dn r))
+  bs := width (Ks S.P (sumT n) * mu S.den dn)
   bc := width (16 * mu S.den ⟨1, 1, 1, 0, 0⟩)
   mir := S.mir
 
@@ -108,6 +108,6 @@ def Spec.cv2 (S : Spec) (vf rf : Nat) : Chart :=
   S.chart [S.e.term ⟨0, 0, 0, 0, 0⟩, S.B2.term ⟨0, 1, 0, 0, 0⟩, (S.B1.smul (sg vf)).term ⟨1, 0, 0, 0, 0⟩] ⟨1, 1, 0, 0, 0⟩
     (S.cham.map fun c => [⟨⟨0, 1, 0, 0, 0⟩, c.1⟩, ⟨⟨1, 0, 0, 0, 0⟩, Int.mul (sg vf) c.2⟩]) rf 1
 
-end CompactSeptopert.Local
+end Compact.Local
 
 end

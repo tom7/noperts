@@ -1,7 +1,7 @@
 module
 
-public import CompactSeptopert.Box
-public import CompactSeptopert.LeafSpec
+public import Compact.Corners
+public import Compact.LeafSpec
 
 @[expose] public section
 
@@ -11,43 +11,9 @@ public import CompactSeptopert.LeafSpec
 For a pose in the cell, the contribution of the multipliers is at most 0 (`mult_nonpos`). `LeafGood.lean` uses this for all poses of a box.
 -/
 
-set_option linter.concreteInstances false
-
-namespace CompactSeptopert
+namespace Compact
 
 open scoped Matrix
-
-/-! ### Scaling -/
-
-theorem Cell.scale {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ} (h : Cell n q₀ u) {c k : ℝ} (hk : 0 ≤ k) : Cell (c • n) (k * q₀) (k • u) := by
-  refine ⟨?_, fun i => ?_⟩
-  · have := mul_le_mul_of_nonneg_left h.sum hk
-    rw [abs_mul, abs_of_nonneg hk]
-    refine le_of_eq_of_le ?_ this
-    rw [← abs_of_nonneg hk, ← abs_mul, abs_of_nonneg hk]; simp only [Pi.smul_apply, smul_eq_mul]; congr 1; ring
-  · have := mul_le_mul_of_nonneg_left (h.mirror i) (sq_nonneg (c * k))
-    simp only [smul_dotProduct, dotProduct_smul, map_smul, smul_eq_mul]
-    refine le_of_eq_of_le ?_ (this.trans_eq ?_) <;> ring
-
-variable [Solid]
-
-theorem good_of_scale {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ} {c k : ℝ} (hc : c ≠ 0) (hk : k ≠ 0) (h : Good (c • n) (k * q₀) (k • u)) : Good n q₀ u := by
-  rintro ⟨τ, hτ⟩
-  refine h ⟨(k ^ 2) • τ, fun d hd hd0 i => ?_⟩
-  have hd' : d ⬝ᵥ n = 0 := by
-    rw [dotProduct_smul, smul_eq_mul] at hd; exact (mul_eq_zero.mp hd).resolve_left hc
-  obtain ⟨j, hj⟩ := hτ d hd' hd0 i
-  refine ⟨j, ?_⟩
-  have e1 : turn (k * q₀) (k • u) (vR i) = (k ^ 2) • turn q₀ u (vR i) := by
-    funext j
-    simp only [turn, smul_dotProduct, dotProduct_smul, map_smul, LinearMap.smul_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-    ring
-  have e2 : qsq (k * q₀) (k • u) = k ^ 2 * qsq q₀ u := by
-    unfold qsq; simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul]; ring
-  rw [e1, e2, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_add, mul_assoc]
-  exact mul_lt_mul_of_pos_left hj (by positivity)
-
-/-! ### The contribution of the multipliers -/
 
 open Kernel Finset
 
@@ -59,7 +25,6 @@ noncomputable def cmb (w : ℕ → ℝ) (g : ℕ → ℤ) : ℝ := ∑ v ∈ ran
 /-- The combination of the corner views. -/
 noncomputable def cN (w : ℕ → ℝ) (ν : ℕ → ℕ → ℤ) : Fin 3 → ℝ := fun i => cmb w (ν i)
 
-omit [Solid] in
 theorem cmb_sq (hw : ∀ v, 0 ≤ w v) (h1 : ∑ v ∈ range 4, w v = 1) (g : ℕ → ℤ) : cmb w g ^ 2 ≤ ∑ v ∈ range 4, w v * (g v : ℝ) ^ 2 := by
   have h : 0 ≤ ∑ v ∈ range 4, w v * ((g v : ℝ) - cmb w g) ^ 2 := sum_nonneg fun v _ => mul_nonneg (hw v) (sq_nonneg _)
   have e : ∑ v ∈ range 4, w v * ((g v : ℝ) - cmb w g) ^ 2 = ∑ v ∈ range 4, w v * (g v : ℝ) ^ 2 - 2 * cmb w g * cmb w g + cmb w g ^ 2 * ∑ v ∈ range 4, w v := by
@@ -80,14 +45,12 @@ noncomputable def kM (μ : Mul) (ν : ℕ → ℕ → ℤ) (v : ℕ) : ℝ :=
   (8796093022208 * |(μ.v0 : ℝ)| + 268435456 * (|(μ.v1 : ℝ)| + (|(μ.v2 : ℝ)| + |(μ.v3 : ℝ)|)) * (268435456 / μ.al + 1 : ℕ)) +
     (|(μ.v1 : ℝ)| + (|(μ.v2 : ℝ)| + |(μ.v3 : ℝ)|)) * μ.al * (2 * ((ν 0 v : ℝ) ^ 2 + (ν 1 v : ℝ) ^ 2 + (ν 2 v : ℝ) ^ 2))
 
-omit [Solid] in
 theorem Mz_real (t u0 u1 u2 a : ℤ) (v : ℕ) :
     (Mz μ ν t u0 u1 u2 a v : ℝ) = lM μ ν v 0 * t + (lM μ ν v 1 * u0 + (lM μ ν v 2 * u1 + lM μ ν v 3 * u2)) - a * kM μ ν v := by
   unfold Mz lM kM
   generalize 268435456 / μ.al + 1 = be
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; push_cast; ring
 
-omit [Solid] in
 /-- **In the cell the multipliers contribute at most 0.** -/
 theorem mult_nonpos (hμ : μ.Valid) (hw : ∀ v, 0 ≤ w v) (h1 : ∑ v ∈ range 4, w v = 1) {t a : ℝ} {u : Fin 3 → ℝ} (ha : |t| ≤ a) (hc : Cell (cN w ν) t u) :
     ∑ v ∈ range 4, w v * (lM μ ν v 0 * t + (lM μ ν v 1 * u 0 + (lM μ ν v 2 * u 1 + lM μ ν v 3 * u 2)) - a * kM μ ν v) ≤ 0 := by
@@ -144,6 +107,6 @@ theorem mult_nonpos (hμ : μ.Valid) (hw : ∀ v, 0 ≤ w v) (h1 : ∑ v ∈ ran
   have g1 := mul_le_mul ha (mul_le_mul_of_nonneg_left key hK) (by positivity) a0
   linarith [d0, d1, d2, d3, g0, g1]
 
-end CompactSeptopert
+end Compact
 
 end

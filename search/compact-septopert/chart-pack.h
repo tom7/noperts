@@ -1,5 +1,5 @@
 // Packs the trees of the local charts into numbers. The format is defined by
-// its decoder, proof/CompactSeptopert/LocalPack.lean.
+// its decoder, proof/Compact/LocalPack.lean.
 
 #ifndef _COMPACT_SEPTOPERT_CHART_PACK_H
 #define _COMPACT_SEPTOPERT_CHART_PACK_H

@@ -1,13 +1,13 @@
 module
 
-public import CompactSeptopert.Solid
+public import Compact.Solid
 
 @[expose] public section
 
 /-!
 # Local charts: the checker
 
-This file has only definitions. `LocalSound.lean` proves that the test is correct.
+This file has only definitions. `LocalTree.lean` proves that the test is correct.
 
 **Charts.** A chart gives a view `n(x)` and a quaternion `q + u(x)`, for `x = (s, x₁, x₂, a, b)`. Here `n` and `u` are lists of terms, each a
 monomial in `x` times an integer vector, and `q` is a natural number.
@@ -27,7 +27,7 @@ of them it is enough to compute one value: at `y i = 2 ^ (b * stride i)` the coe
 the polynomials at `lo + hi y` with large integers `y`, adds `2 ^ (b - 1)` to each digit, and tests the leading binary digits.
 -/
 
-namespace CompactSeptopert.Local
+namespace Compact.Local
 
 /-- Five numbers, one for each of the variables `s`, `x₁`, `x₂`, `a`, `b`. -/
 structure V5 (α : Type) where
@@ -63,6 +63,7 @@ structure Contact where
   (c0 c1 c2 : Int)
 
 structure Chart where
+  P : Solid
   /-- The view. -/
   n : List Term
   /-- The vector part of the quaternion. -/
@@ -128,13 +129,6 @@ def evS (x w : V5 Int) (d : Deg) : List STerm → Int
   | [] => 0
   | t :: l => Int.add (Int.mul t.c (hom x w d t.e)) (evS x w d l)
 
-variable [S : Solid]
-
-/-- The vertices. -/
-def vx (j : Nat) : Int := match j with | 0 => S.a | 1 => S.b | 2 => S.b | 3 => S.c | 4 => S.d | 5 => S.d | _ => S.e
-def vy (j : Nat) : Int := match j with | 0 => S.b | 1 => S.a | 2 => S.b | 3 => S.d | 4 => S.c | 5 => S.d | _ => S.e
-def vz (j : Nat) : Int := match j with | 0 => S.b | 1 => S.b | 2 => S.a | 3 => S.d | 4 => S.d | 5 => S.c | _ => S.e
-
 def dot (a0 a1 a2 b0 b1 b2 : Int) : Int := Int.add (Int.add (Int.mul a0 b0) (Int.mul a1 b1)) (Int.mul a2 b2)
 /-- A coordinate of a cross product. -/
 def crs (a1 a2 b1 b2 : Int) : Int := Int.sub (Int.mul a1 b2) (Int.mul a2 b1)
@@ -179,13 +173,21 @@ def wt (x w : V5 Int) (d : Deg) : Int := hom x w d ⟨0, 0, 0, 0, 0⟩
 
 /-! ## The inequality -/
 
+section
+variable (P : Solid)
+
+/-- The coordinates of the vertices. -/
+def vx (j : Nat) : Int := (pick P.pts j).1
+def vy (j : Nat) : Int := (pick P.pts j).2.1
+def vz (j : Nat) : Int := (pick P.pts j).2.2
+
 /-- A coordinate of `N v_i × n - R`, where `Y` belongs to `N e_l × n`. -/
-def side (i : Nat) (Y0 Y1 Y2 R : Int) : Int := Int.sub (dot (vx i) (vy i) (vz i) Y0 Y1 Y2) R
+def side (i : Nat) (Y0 Y1 Y2 R : Int) : Int := Int.sub (dot (vx P i) (vy P i) (vz P i) Y0 Y1 Y2) R
 
 /-- `c · ((N v_i - D v_j) × n)`, where `Y l` is `N e_l × n` and `m` is `D n`. -/
 def cval (Y00 Y01 Y02 Y10 Y11 Y12 Y20 Y21 Y22 m0 m1 m2 : Int) (t : Contact) : Int :=
-  dot t.c0 t.c1 t.c2 (side t.i Y00 Y10 Y20 (crs (vy t.j) (vz t.j) m1 m2)) (side t.i Y01 Y11 Y21 (crs (vz t.j) (vx t.j) m2 m0))
-    (side t.i Y02 Y12 Y22 (crs (vx t.j) (vy t.j) m0 m1))
+  dot t.c0 t.c1 t.c2 (side P t.i Y00 Y10 Y20 (crs (vy P t.j) (vz P t.j) m1 m2)) (side P t.i Y01 Y11 Y21 (crs (vz P t.j) (vx P t.j) m2 m0))
+    (side P t.i Y02 Y12 Y22 (crs (vx P t.j) (vy P t.j) m0 m1))
 
 def csum (f : Contact → Int) : List Contact → Int
   | [] => 0
@@ -198,12 +200,12 @@ def psum (f : Contact → Int) (S : Nat → Int) : Nat → List (List Contact) �
 
 /-- The sum over the contacts, from the columns `N e_l` of the rotation. -/
 def val2 (n0 n1 n2 N00 N10 N20 N01 N11 N21 N02 N12 N22 D : Int) (S : Nat → Int) (L : List (List Contact)) : Int :=
-  psum (cval (crs N10 N20 n1 n2) (crs N20 N00 n2 n0) (crs N00 N10 n0 n1) (crs N11 N21 n1 n2) (crs N21 N01 n2 n0) (crs N01 N11 n0 n1)
+  psum (cval P (crs N10 N20 n1 n2) (crs N20 N00 n2 n0) (crs N00 N10 n0 n1) (crs N11 N21 n1 n2) (crs N21 N01 n2 n0) (crs N01 N11 n0 n1)
     (crs N12 N22 n1 n2) (crs N22 N02 n2 n0) (crs N02 N12 n0 n1) (Int.mul D n0) (Int.mul D n1) (Int.mul D n2)) S 0 L
 
 /-- The rotation from the products of the quaternion's components. -/
 def val1 (n0 n1 n2 qq u00 u11 u22 u01 u02 u12 q0 q1 q2 : Int) (S : Nat → Int) (L : List (List Contact)) : Int :=
-  val2 n0 n1 n2
+  val2 P n0 n1 n2
     (Int.sub (Int.add qq u00) (Int.add u11 u22)) (Int.mul 2 (Int.add u01 q2)) (Int.mul 2 (Int.sub u02 q1))
     (Int.mul 2 (Int.sub u01 q2)) (Int.sub (Int.add qq u11) (Int.add u00 u22)) (Int.mul 2 (Int.add u12 q0))
     (Int.mul 2 (Int.add u02 q1)) (Int.mul 2 (Int.sub u12 q0)) (Int.sub (Int.add qq u22) (Int.add u00 u11))
@@ -211,8 +213,10 @@ def val1 (n0 n1 n2 qq u00 u11 u22 u01 u02 u12 q0 q1 q2 : Int) (S : Nat → Int) 
 
 /-- The left side of the inequality, for the view `n` and the quaternion `Q + u`. -/
 def val (n0 n1 n2 Q u0 u1 u2 : Int) (S : Nat → Int) (L : List (List Contact)) : Int :=
-  val1 n0 n1 n2 (Int.mul Q Q) (Int.mul u0 u0) (Int.mul u1 u1) (Int.mul u2 u2) (Int.mul u0 u1) (Int.mul u0 u2) (Int.mul u1 u2)
+  val1 P n0 n1 n2 (Int.mul Q Q) (Int.mul u0 u0) (Int.mul u1 u1) (Int.mul u2 u2) (Int.mul u0 u1) (Int.mul u0 u2) (Int.mul u1 u2)
     (Int.mul Q u0) (Int.mul Q u1) (Int.mul Q u2) S L
+
+end
 
 /-- `2 a² + b² - z (2 c + z)`. -/
 def gc1 (a b c z : Int) : Int :=
@@ -223,12 +227,12 @@ def gc (n0 n1 n2 Q u0 u1 u2 : Int) : Int :=
 
 /-! ## The supports -/
 
-/-- `∑ z ^ k f k`, for the vertices `k`. -/
-def sumz (f : Nat → Int) (z : Int) : Int :=
-  Int.add (f 0) (Int.mul z (Int.add (f 1) (Int.mul z (Int.add (f 2) (Int.mul z (Int.add (f 3) (Int.mul z (Int.add (f 4) (Int.mul z
-    (Int.add (f 5) (Int.mul z (f 6))))))))))))
-/-- `∑ z ^ k (v_j - v_k)`: a coordinate. -/
-def dif (f : Nat → Int) (z : Int) (j : Nat) : Int := Int.sub (Int.mul (f j) (sumz (fun _ => 1) z)) (sumz f z)
+/-- `∑ z ^ k f v_k`, for the vertices `v_k`. -/
+def sumz (f : Pt → Int) (z : Int) : List Pt → Int
+  | [] => 0
+  | v :: l => Int.add (f v) (Int.mul z (sumz f z l))
+/-- `∑ z ^ k (v_j - v_k)`: the coordinate `f`. -/
+def dif (P : Solid) (f : Pt → Int) (z : Int) (j : Nat) : Int := Int.sub (Int.mul (f (pick P.pts j)) (sumz (fun _ => 1) z P.pts)) (sumz f z P.pts)
 
 /-- `n · (c × w)`. -/
 def tri (n0 n1 n2 c0 c1 c2 w0 w1 w2 : Int) : Int := dot n0 n1 n2 (crs c1 c2 w1 w2) (crs c2 c0 w2 w0) (crs c0 c1 w0 w1)
@@ -236,9 +240,9 @@ def tri (n0 n1 n2 c0 c1 c2 w0 w1 w2 : Int) : Int := dot n0 n1 n2 (crs c1 c2 w1 w
 def small (cb : Nat) (c : Int) : Bool := Nat.ble (Int.natAbs c) (Nat.pow 2 cb)
 
 /-- The conditions for one contact: its size, and the support. -/
-def sup (T cb : Nat) (n0 n1 n2 z : Int) (t : Contact) : Bool :=
+def sup (P : Solid) (T cb : Nat) (n0 n1 n2 z : Int) (t : Contact) : Bool :=
   small cb t.c0 && (small cb t.c1 && (small cb t.c2 &&
-    pos T (tri n0 n1 n2 t.c0 t.c1 t.c2 (dif vx z t.j) (dif vy z t.j) (dif vz z t.j))))
+    pos T (tri n0 n1 n2 t.c0 t.c1 t.c2 (dif P (·.1) z t.j) (dif P (·.2.1) z t.j) (dif P (·.2.2) z t.j))))
 
 def isZ (x : Int) : Bool := match x with | .ofNat n => Nat.beq n 0 | .negSucc _ => false
 
@@ -273,7 +277,7 @@ def Chart.df (C : Chart) : Deg := ((C.du.add C.du).add C.dn).add (Deg.s C.E)
 def Chart.dg (C : Chart) : Deg := (C.du.add C.dn).add (C.du.add C.dn)
 def Chart.dgr (C : Chart) : Deg := C.dg.add (Deg.r C.r)
 /-- The degree of the supports: the digits for the outer vertices are at the place of the fourth variable. -/
-def Chart.ds (C : Chart) : Deg := ⟨C.dn.x0, C.dn.x1, C.dn.x2, 6, 0⟩
+def Chart.ds (C : Chart) : Deg := ⟨C.dn.x0, C.dn.x1, C.dn.x2, Nat.sub C.P.pts.length 1, 0⟩
 
 /-- `F` applied to the coordinates of the view and of the quaternion. -/
 def withPose {α : Type} (C : Chart) (x w : V5 Int) (F : (n0 n1 n2 Q u0 u1 u2 : Int) → α) : α :=
@@ -293,11 +297,11 @@ def gopt (C : Chart) (x w : V5 Int) (l0 l1 : Nat) : Int :=
 
 /-- The left side minus the multipliers. -/
 def ineqN (C : Chart) (l0 l1 : Nat) (L : List (List Contact)) (x w : V5 Int) : Int :=
-  Int.sub (Int.mul (wt x w (C.d.sub C.df)) (withPose C x w (fun n0 n1 n2 Q u0 u1 u2 => val n0 n1 n2 Q u0 u1 u2 (fun e => hom x w (Deg.s C.E) (Deg.s e)) L)))
+  Int.sub (Int.mul (wt x w (C.d.sub C.df)) (withPose C x w (fun n0 n1 n2 Q u0 u1 u2 => val C.P n0 n1 n2 Q u0 u1 u2 (fun e => hom x w (Deg.s C.E) (Deg.s e)) L)))
     (gopt C x w l0 l1)
 
 def supports (C : Chart) (cb : Nat) (L : List (List Contact)) (x w : V5 Int) : Bool :=
-  allL (allC (sup (mask (Nat.add C.bs cb) C.ds.size) cb (evT x w C.dn 0 C.n) (evT x w C.dn 1 C.n) (evT x w C.dn 2 C.n) (ys (Nat.add C.bs cb) C.ds).x3)) L
+  allL (allC (sup C.P (mask (Nat.add C.bs cb) C.ds.size) cb (evT x w C.dn 0 C.n) (evT x w C.dn 1 C.n) (evT x w C.dn 2 C.n) (ys (Nat.add C.bs cb) C.ds).x3)) L
 
 /-- At most `2 ^ 6` contacts for each power, and `E + 1` powers. -/
 def count (E : Nat) (L : List (List Contact)) : Bool := Nat.ble L.length (Nat.succ E) && allL (fun l => Nat.ble l.length 64) L
@@ -323,10 +327,10 @@ def mu (B : V5 Nat) (d : Deg) : Nat :=
     (Nat.pow (Nat.mul 2 B.x3) d.x3)) (Nat.pow (Nat.mul 2 B.x4) d.x4)
 
 /-- With `N`, `U` the sums for the view and the rotation: the bound for the inequality, if the numbers in the leaf are at most 1. -/
-def Kb (E q N U : Nat) : Nat :=
-  Nat.mul (Nat.mul (Nat.add q U) (Nat.add q U)) (Nat.add (Nat.mul (Nat.mul (Nat.mul 6144 S.m) (Nat.succ E)) N) (Nat.mul 32 (Nat.mul N N)))
+def Kb (P : Solid) (E q N U : Nat) : Nat :=
+  Nat.mul (Nat.mul (Nat.add q U) (Nat.add q U)) (Nat.add (Nat.mul (Nat.mul (Nat.mul 6144 P.m) (Nat.succ E)) N) (Nat.mul 32 (Nat.mul N N)))
 /-- The bound for the supports. -/
-def Ks (N : Nat) : Nat := Nat.add (Nat.mul (Nat.mul 256 S.m) N) 1
+def Ks (P : Solid) (N : Nat) : Nat := Nat.mul (Nat.mul (Nat.mul 12 P.pts.length) P.m) N
 
 /-- The number of binary digits for numbers up to `x`, with sign. -/
 def width (x : Nat) : Nat := Nat.add (Nat.log2 x) 2
@@ -348,8 +352,8 @@ def Chart.good (C : Chart) : Bool :=
   (allT (fun t => t.e.le C.dn) C.n && allT (fun t => t.e.le C.du) C.u) &&
   ((isZero C.dn.x3 && isZero C.dn.x4) &&
   ((C.df.le C.d && (!C.mir || (C.dg.le C.d && C.dgr.le C.d))) &&
-  ((Nat.blt (Nat.mul (Kb C.E C.q (sumT C.n) (sumT C.u)) (mu C.B C.d)) (Nat.pow 2 (Nat.sub C.b 1)) &&
-    Nat.blt (Nat.mul (Ks (sumT C.n)) (mu C.B C.dn)) (Nat.pow 2 (Nat.sub C.bs 1))) &&
+  ((Nat.blt (Nat.mul (Kb C.P C.E C.q (sumT C.n) (sumT C.u)) (mu C.B C.d)) (Nat.pow 2 (Nat.sub C.b 1)) &&
+    Nat.blt (Nat.mul (Ks C.P (sumT C.n)) (mu C.B C.dn)) (Nat.pow 2 (Nat.sub C.bs 1))) &&
   (allCh (fun l => allS (fun t => t.e.le C.dc) l && Nat.blt (Nat.mul (sumS l) (mu C.B C.dc)) (Nat.pow 2 (Nat.sub C.bc 1))) C.cham &&
   ((Nat.blt 0 C.den.x0 && (Nat.blt 0 C.den.x1 && (Nat.blt 0 C.den.x2 && (Nat.blt 0 C.den.x3 && Nat.blt 0 C.den.x4)))) &&
   ((Nat.blt 0 C.b && (Nat.blt 0 C.bs && Nat.blt 0 C.bc)) && Deg.le C.den C.B))))))
@@ -401,6 +405,6 @@ def test (C : Chart) (lo hi : V5 Int) (T : Tree) : Bool := C.good && ((inB C.B l
 /-- The chart is correct on the root box. -/
 def Ok (C : Chart) (lo hi : V5 Int) : Prop := ∃ T, test C lo hi T = true
 
-end CompactSeptopert.Local
+end Compact.Local
 
 end

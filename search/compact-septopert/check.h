@@ -1,4 +1,4 @@
-// Certificates of the main cover: the integers of a leaf, and their binary digits as proof/CompactSeptopert/Check.lean reads them. The exact test is testQ in far.cc.
+// Certificates of the main cover: the integers of a leaf, and their binary digits as proof/Compact/Check.lean reads them. The exact test is testQ in far.cc.
 #pragma once
 #include <vector>
 #include <cstdint>

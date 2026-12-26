@@ -2,8 +2,8 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Tactic
-public import CompactSeptopert.Lanes
-public import CompactSeptopert.LocalCheck
+public import Compact.Lanes
+public import Compact.LocalCheck
 
 @[expose] public section
 
@@ -14,9 +14,9 @@ public import CompactSeptopert.LocalCheck
 `pos`, then no coefficient is negative.
 -/
 
-namespace CompactSeptopert.Local
+namespace Compact.Local
 
-open MvPolynomial CompactSeptopert.Kernel
+open MvPolynomial Compact.Kernel
 
 set_option exponentiation.threshold 100000
 
@@ -89,7 +89,7 @@ theorem mask_eq {b : ℕ} (hb : 0 < b) (M : ℕ) : mask b M = pk b M (fun _ => 2
     induction M with
     | zero => simp [pk]
     | succ M ih =>
-      rw [pk, add_mul, mul_assoc, ih, Nat.mul_succ, pow_add, one_mul, Nat.mul_sub, mul_one, mul_comm (2 ^ (b * M))]
+      rw [pk_succ, add_mul, mul_assoc, ih, Nat.mul_succ, pow_add, one_mul, Nat.mul_sub, mul_one, mul_comm (2 ^ (b * M))]
       have : 2 ^ b ≤ 2 ^ b * 2 ^ (b * M) := Nat.le_mul_of_pos_right _ (Nat.two_pow_pos _)
       omega
   show 2 ^ (b - 1) * ((2 ^ (b * M) - 1) / (2 ^ b - 1)) = _
@@ -194,6 +194,6 @@ theorem aeval_nonneg {p : P5} (h : ∀ m, 0 ≤ p.coeff m) {y : Fin 5 → ℝ} (
   rw [aeval_def, eval₂_eq']
   exact Finset.sum_nonneg fun m _ => mul_nonneg (by simpa using h m) (Finset.prod_nonneg fun i _ => pow_nonneg (hy i) _)
 
-end CompactSeptopert.Local
+end Compact.Local
 
 end

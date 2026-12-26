@@ -8,16 +8,16 @@ public import CompactSeptopert.LocalNbhd
 /-!
 # The Septopert is a nopert
 
-The proof uses the kernel only (`decide +kernel`, no `native_decide`). Everything it needs is in this directory, Mathlib, and the
-files with the statements (`Nopert.lean`, `MainTheorem.lean`). `Bridge.lean` has the theorem for the vertex set of the older proof.
+The proof uses the kernel only (`decide +kernel`, no `native_decide`). Everything it needs is in this directory, in `Compact`, Mathlib, and
+the files with the statements (`Nopert.lean`, `MainTheorem.lean`). `Bridge.lean` has the theorem for the vertex set of the older proof.
 -/
 
 namespace CompactSeptopert
 
-attribute [local instance] septopert
+open Compact
 
 /-- **The Septopert does not have Rupert's property.** -/
-theorem isNopert_septopert : IsNopert verts := isNopert_of_local Local.localOK
+theorem isNopert_septopert : IsNopert septopert.verts := isNopert_of_local Local.localOK
 
 end CompactSeptopert
 

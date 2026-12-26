@@ -1,6 +1,6 @@
 module
 
-public import CompactSeptopert.LocalPoly
+public import Compact.LocalPoly
 
 @[expose] public section
 
@@ -16,7 +16,7 @@ At a point `x` of a box, with `den x = (lo + hi y) / (1 + y)`: `Rep K d c N F` s
 The rules follow the arithmetic of the checker. At the end, `Rep.nonneg`: if `N` passes the test then `F ≥ 0`.
 -/
 
-namespace CompactSeptopert.Local
+namespace Compact.Local
 
 open MvPolynomial
 
@@ -285,6 +285,6 @@ theorem Rep.evS : ∀ {l : List STerm}, allS (fun t => t.e.le d) l = true → Re
     have h1 := ((Rep.hom (K := K) h.1).smul t.c).add (Rep.evS h.2)
     rw [mul_one] at h1; exact h1
 
-end CompactSeptopert.Local
+end Compact.Local
 
 end

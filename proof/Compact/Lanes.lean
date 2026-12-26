@@ -2,33 +2,30 @@ module
 
 public import Mathlib.Data.ZMod.Basic
 public import Mathlib.Tactic
-public import CompactSeptopert.Check
+public import Compact.Check
 
 @[expose] public section
 
 /-!
 # Numbers as lists of digits
 
-`pk b n f` is the number with the `n` digits `f 0`, `f 1`, … in the base `2 ^ b`, the lowest first. This file has the facts about digits that the
+`pk b n f` is the number with the `n` digits `f 0`, `f 1`, … in the base `2 ^ b`, the lowest first. Here are the facts about digits that the
 soundness proof of the checker needs: digitwise sums, bitwise operations, the digitwise maximum (`mx_pk`), and the test of all leading binary
 digits (`top_digits`).
 -/
 
-namespace CompactSeptopert.Kernel
+namespace Compact.Kernel
 
 set_option exponentiation.threshold 100000
 
-/-- The number with the digits `f 0`, …, `f (n - 1)`. -/
-def pk (b : ℕ) : ℕ → (ℕ → ℕ) → ℕ
-  | 0, _ => 0
-  | n + 1, f => 2 ^ b * pk b n (fun i => f (i + 1)) + f 0
+theorem pk_succ (b n : ℕ) (f : ℕ → ℕ) : pk b (n + 1) f = 2 ^ b * pk b n (fun i => f (i + 1)) + f 0 := rfl
 
 variable {b : ℕ} {f g : ℕ → ℕ}
 
 theorem pk_congr : ∀ {n : ℕ} {f g : ℕ → ℕ}, (∀ i < n, f i = g i) → pk b n f = pk b n g
   | 0, _, _, _ => rfl
   | n + 1, f, g, h => by
-    rw [pk, pk, h 0 (Nat.succ_pos n), pk_congr fun i hi => h (i + 1) (Nat.succ_lt_succ hi)]
+    rw [pk_succ, pk_succ, h 0 (Nat.succ_pos n), pk_congr fun i hi => h (i + 1) (Nat.succ_lt_succ hi)]
 
 theorem pk_lt : ∀ {n : ℕ} {f : ℕ → ℕ}, (∀ i < n, f i < 2 ^ b) → pk b n f < 2 ^ (b * n)
   | 0, _, _ => by simp [pk]
@@ -36,7 +33,7 @@ theorem pk_lt : ∀ {n : ℕ} {f : ℕ → ℕ}, (∀ i < n, f i < 2 ^ b) → pk
     have h1 := h 0 (Nat.succ_pos n)
     have h3 := pk_lt (f := fun i => f (i + 1)) fun i hi => h (i + 1) (Nat.succ_lt_succ hi)
     have h4 : 2 ^ (b * (n + 1)) = 2 ^ b * 2 ^ (b * n) := by rw [← pow_add]; congr 1; ring
-    rw [pk, h4]
+    rw [pk_succ, h4]
     calc _ < 2 ^ b * pk b n (fun i => f (i + 1)) + 2 ^ b := by omega
       _ = 2 ^ b * (pk b n (fun i => f (i + 1)) + 1) := by ring
       _ ≤ _ := Nat.mul_le_mul_left _ h3
@@ -44,17 +41,17 @@ theorem pk_lt : ∀ {n : ℕ} {f : ℕ → ℕ}, (∀ i < n, f i < 2 ^ b) → pk
 theorem pk_split (n : ℕ) : ∀ (m : ℕ) (f : ℕ → ℕ), pk b (m + n) f = pk b m f + 2 ^ (b * m) * pk b n (fun i => f (m + i))
   | 0, f => by simp [pk]
   | m + 1, f => by
-    rw [show m + 1 + n = m + n + 1 by ring, pk, pk, pk_split n m, Nat.mul_succ, pow_add]
+    rw [show m + 1 + n = m + n + 1 by ring, pk_succ, pk_succ, pk_split n m, Nat.mul_succ, pow_add]
     have : (fun i => f (m + i + 1)) = fun i => f (m + 1 + i) := funext fun i => by congr 1; ring
     rw [this]; ring
 
 theorem pk_mul (c : ℕ) : ∀ (n : ℕ) (f : ℕ → ℕ), pk b n f * c = pk b n (fun i => f i * c)
   | 0, _ => by simp [pk]
-  | n + 1, f => by rw [pk, pk, ← pk_mul c n]; ring
+  | n + 1, f => by rw [pk_succ, pk_succ, ← pk_mul c n]; ring
 
 theorem pk_add : ∀ (n : ℕ) (f g : ℕ → ℕ), pk b n f + pk b n g = pk b n (fun i => f i + g i)
   | 0, _, _ => by simp [pk]
-  | n + 1, f, g => by rw [pk, pk, pk, ← pk_add n]; ring
+  | n + 1, f, g => by rw [pk_succ, pk_succ, pk_succ, ← pk_add n]; ring
 
 theorem pk_sub {n : ℕ} {f g : ℕ → ℕ} (h : ∀ i < n, g i ≤ f i) : pk b n f - pk b n g = pk b n (fun i => f i - g i) := by
   have h1 : pk b n (fun i => f i - g i) + pk b n g = pk b n f := by
@@ -65,7 +62,7 @@ theorem pk_sub {n : ℕ} {f g : ℕ → ℕ} (h : ∀ i < n, g i ≤ f i) : pk b
 theorem pk_nest (m : ℕ) : ∀ (n : ℕ) (f : ℕ → ℕ), pk (b * m) n (fun j => pk b m (fun i => f (m * j + i))) = pk b (m * n) f
   | 0, f => by simp [pk]
   | n + 1, f => by
-    rw [pk, show m * (n + 1) = m + m * n by ring, pk_split, ← pk_nest m n]
+    rw [pk_succ, show m * (n + 1) = m + m * n by ring, pk_split, ← pk_nest m n]
     have : (fun j => pk b m fun i => f (m * (j + 1) + i)) = fun j => pk b m fun i => f (m + (m * j + i)) :=
       funext fun j => pk_congr fun i _ => by congr 1; ring
     rw [this]; simp only [mul_zero, zero_add]; ring
@@ -74,7 +71,7 @@ theorem pk_cast {R : Type*} [CommRing R] : ∀ (n : ℕ) (f : ℕ → ℕ),
     ((pk b n f : ℕ) : R) = ∑ i ∈ Finset.range n, ((2 : R) ^ b) ^ i * (f i : R)
   | 0, _ => by simp [pk]
   | n + 1, f => by
-    rw [pk, Finset.sum_range_succ', Nat.cast_add, Nat.cast_mul, pk_cast n, Finset.mul_sum]
+    rw [pk_succ, Finset.sum_range_succ', Nat.cast_add, Nat.cast_mul, pk_cast n, Finset.mul_sum]
     congr 1
     · refine Finset.sum_congr rfl fun i _ => ?_
       push_cast; ring
@@ -91,14 +88,14 @@ theorem pk_lor : ∀ {n : ℕ} {f g : ℕ → ℕ}, (∀ i < n, f i < 2 ^ b) →
     pk b n f ||| pk b n g = pk b n (fun i => f i ||| g i)
   | 0, _, _, _, _ => by simp [pk]
   | n + 1, f, g, h, h' => by
-    rw [pk, pk, pk, ← pk_lor (fun i hi => h (i + 1) (Nat.succ_lt_succ hi)) (fun i hi => h' (i + 1) (Nat.succ_lt_succ hi))]
+    rw [pk_succ, pk_succ, pk_succ, ← pk_lor (fun i hi => h (i + 1) (Nat.succ_lt_succ hi)) (fun i hi => h' (i + 1) (Nat.succ_lt_succ hi))]
     exact op_step (· ||| ·) or (fun _ _ _ => Nat.testBit_or ..) (fun _ _ => Nat.or_lt_two_pow) (h 0 (Nat.succ_pos n)) (h' 0 (Nat.succ_pos n)) _ _
 
 theorem pk_land : ∀ {n : ℕ} {f g : ℕ → ℕ}, (∀ i < n, f i < 2 ^ b) → (∀ i < n, g i < 2 ^ b) →
     pk b n f &&& pk b n g = pk b n (fun i => f i &&& g i)
   | 0, _, _, _, _ => by simp [pk]
   | n + 1, f, g, h, h' => by
-    rw [pk, pk, pk, ← pk_land (fun i hi => h (i + 1) (Nat.succ_lt_succ hi)) (fun i hi => h' (i + 1) (Nat.succ_lt_succ hi))]
+    rw [pk_succ, pk_succ, pk_succ, ← pk_land (fun i hi => h (i + 1) (Nat.succ_lt_succ hi)) (fun i hi => h' (i + 1) (Nat.succ_lt_succ hi))]
     exact op_step (· &&& ·) and (fun _ _ _ => Nat.testBit_and ..) (fun x _ _ hy => Nat.and_lt_two_pow x hy) (h 0 (Nat.succ_pos n)) (h' 0 (Nat.succ_pos n)) _ _
 
 theorem pk_inj : ∀ {n : ℕ} {f g : ℕ → ℕ}, (∀ i < n, f i < 2 ^ b) → (∀ i < n, g i < 2 ^ b) → pk b n f = pk b n g → ∀ i < n, f i = g i
@@ -106,7 +103,7 @@ theorem pk_inj : ∀ {n : ℕ} {f g : ℕ → ℕ}, (∀ i < n, f i < 2 ^ b) →
   | n + 1, f, g, h, h', e => by
     have h1 := h 0 (Nat.succ_pos n)
     have h1' := h' 0 (Nat.succ_pos n)
-    rw [pk, pk] at e
+    rw [pk_succ, pk_succ] at e
     have e1 := congrArg (· % 2 ^ b) e
     simp only [Nat.mul_add_mod, Nat.mod_eq_of_lt h1, Nat.mod_eq_of_lt h1'] at e1
     rw [e1] at e
@@ -217,7 +214,7 @@ theorem top_digits {n : ℕ} {f : ℕ → ℕ} (hf : ∀ i < n, f i < 2 ^ 112)
 /-- The base of the digits. -/
 abbrev Bz (R : Type*) [CommRing R] : R := (2 : R) ^ 112
 
-theorem M1_eq : M1 = 2 ^ (112 * 32) := by unfold M1 L; rfl
+theorem M1_eq : M1 = 2 ^ (112 * 44) := by unfold M1 L; rfl
 
 theorem N1_add : N1 + 1 = M1 := by
   unfold N1; exact Nat.sub_add_cancel (M1_eq ▸ Nat.one_le_two_pow)
@@ -227,13 +224,13 @@ theorem N1_cast : ((N1 : ℕ) : ZMod M1) = -1 := by
   rw [Nat.cast_add, ZMod.natCast_self, Nat.cast_one] at h2
   exact eq_neg_of_add_eq_zero_left h2
 
-/-- If a number is congruent to a combination of small signed digits, then adding a bias and reducing gives the digits. -/
-theorem mod_digits {n T : ℕ} (hn : n ≤ 32) (u : ℕ → ℤ) (β : ℕ) (hu : ∀ i < n, -(β : ℤ) ≤ u i ∧ u i < 2 ^ 112 - β)
-    (h : (T : ZMod M1) = ∑ i ∈ Finset.range n, Bz (ZMod M1) ^ i * ((u i + β : ℤ) : ZMod M1)) :
-    T % M1 = pk 112 n (fun i => (u i + β).toNat) := by
-  have hd : ∀ i < n, (u i + β).toNat < 2 ^ 112 := fun i hi => by have := hu i hi; omega
-  have h1 : pk 112 n (fun i => (u i + β).toNat) < M1 := (pk_lt hd).trans_le (by rw [M1_eq]; exact Nat.pow_le_pow_right (by norm_num) (by omega))
-  have h2 : (T : ZMod M1) = (pk 112 n (fun i => (u i + β).toNat) : ℕ) := by
+/-- If a number is congruent to a combination of small signed digits, then adding the biases `β` and reducing gives the digits. -/
+theorem mod_digits {n T : ℕ} (hn : n ≤ 44) (u : ℕ → ℤ) (β : ℕ → ℕ) (hu : ∀ i < n, -(β i : ℤ) ≤ u i ∧ u i < 2 ^ 112 - β i)
+    (h : (T : ZMod M1) = ∑ i ∈ Finset.range n, Bz (ZMod M1) ^ i * ((u i + β i : ℤ) : ZMod M1)) :
+    T % M1 = pk 112 n (fun i => (u i + β i).toNat) := by
+  have hd : ∀ i < n, (u i + β i).toNat < 2 ^ 112 := fun i hi => by have := hu i hi; omega
+  have h1 : pk 112 n (fun i => (u i + β i).toNat) < M1 := (pk_lt hd).trans_le (by rw [M1_eq]; exact Nat.pow_le_pow_right (by norm_num) (by omega))
+  have h2 : (T : ZMod M1) = (pk 112 n (fun i => (u i + β i).toNat) : ℕ) := by
     rw [h, pk_cast]
     refine Finset.sum_congr rfl fun i hi => ?_
     have := hu i (Finset.mem_range.mp hi)
@@ -242,6 +239,6 @@ theorem mod_digits {n T : ℕ} (hn : n ≤ 32) (u : ℕ → ℤ) (β : ℕ) (hu 
   have := (ZMod.natCast_eq_natCast_iff' _ _ _).mp h2
   rwa [Nat.mod_eq_of_lt h1] at this
 
-end CompactSeptopert.Kernel
+end Compact.Kernel
 
 end

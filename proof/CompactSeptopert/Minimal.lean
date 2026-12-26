@@ -14,11 +14,11 @@ checks everything. (`ProofOfMainTheorem.lean` has the same theorem from the hypo
 
 namespace CompactSeptopert
 
-attribute [local instance] septopert
+open Compact
 
 /-- **There is a nontrivial 7-vertex polyhedron that is not Rupert.** -/
 theorem existsNonRupertPolyhedronSizeSeven : ExistsNonRupertPolyhedronSizeSeven :=
-  ⟨verts, Finset.card_image_le.trans (by simp), isNopert_septopert.interior_nonempty, isNopert_septopert.2⟩
+  ⟨septopert.verts, septopert.card_verts_le, isNopert_septopert.interior_nonempty, isNopert_septopert.2⟩
 
 /-- **Seven vertices is the smallest a nopert can be.** -/
 theorem minimalNopert : MinimalNopert :=

@@ -1,6 +1,6 @@
 module
 
-public import CompactSeptopert.LocalCover
+public import Compact.LocalCover
 public import CompactSeptopert.LocalCert
 public import CompactSeptopert.Nbhd
 
@@ -14,8 +14,7 @@ public import CompactSeptopert.Nbhd
 
 namespace CompactSeptopert.Local
 
-attribute [local instance] septopert
-
+open Compact Compact.Local
 open scoped Matrix
 
 theorem view_ne (p q : ℝ) : (![1, p, q] : Fin 3 → ℝ) ≠ 0 := fun h => by have := congrFun h 0; simp at this
@@ -181,7 +180,7 @@ theorem view_R (p q : ℝ) : specR.e.R + (-q) • specR.B2.R + p • specR.B1.R 
 
 /-- The charts `R0`: near `(1, 0, 0)`, where the largest component of the rotation is `-z`. -/
 theorem corner_U {p q : ℝ} {w : Fin 3 → ℝ} (hqp : q ≤ p) (hq : -1 / 8 ≤ q ∧ q ≤ 0) (hp : |p| ≤ 1 / 8) (hc : Cell ![1, p, q] 1 w) {ρ a b : ℝ} (hρ : 0 < ρ)
-    (hρ8 : ρ ≤ 1 / 8) (ha : |a| ≤ 1) (hb : |b| ≤ 1) (w0 : 2 * w 0 = ρ * a) (w1 : 2 * w 1 = ρ * b) (w2 : 2 * w 2 = -ρ) : Good ![1, p, q] 1 w := by
+    (hρ8 : ρ ≤ 1 / 8) (ha : |a| ≤ 1) (hb : |b| ≤ 1) (w0 : 2 * w 0 = ρ * a) (w1 : 2 * w 1 = ρ * b) (w2 : 2 * w 2 = -ρ) : Good septopert.vert ![1, p, q] 1 w := by
   have hu : ∀ j, |(![a, b, -1] : Fin 3 → ℝ) j| ≤ 1 := by intro j; fin_cases j <;> simp [ha, hb]
   have hi : (![a, b, -1] : Fin 3 → ℝ) 2 = sg (1 : Fin 2) := by simp [sg]
   have cR : ∀ c ∈ specR.cham, 0 ≤ (c.1 : ℝ) * -q + c.2 * p := by simp [specR]; linarith

@@ -1,7 +1,7 @@
 # Search for the compact Septopert certificate
 
 The Lean side is `proof/CompactSeptopert`; the theorem is `isNopert_septopert` in `Final.lean`, and it needs only that directory, the
-statement files and Mathlib. Two programs find the certificates; both use floating-point linear programs to propose
+library `proof/Compact`, the statement files and Mathlib. Two programs find the certificates; both use floating-point linear programs to propose
 integer witnesses and then check them exactly.
 
 * `far.cc` (with `lpleaf.h`, `check.h`): the main cover, a tree of boxes over the views and relative rotations. The exact test is `testQ` in `far.cc`, with integers of 128 bits; it is the test of `Check.lean` without

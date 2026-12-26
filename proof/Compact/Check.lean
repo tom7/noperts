@@ -1,0 +1,378 @@
+module
+
+public import Compact.Region
+
+@[expose] public section
+
+/-!
+# The checker
+
+This file has only definitions. `Sound.lean` proves that the test is correct.
+
+**Boxes.** All coordinates are integers over `S = 2 ^ 14`. The view is `(1, p, q)`. The quaternion `(t, u)` is in one of four charts: the coordinate that is largest is 1,
+and the three others are `x`, `y`, `z`. In chart 0 it is `(1, x, y, z)`; in chart `i + 1` the entry `u i` is 1, and `t` is the coordinate at its place: `(x, 1, y, z)`,
+`(y, x, 1, z)` and `(z, x, y, 1)`. A box is a product of five intervals: `p + 1` is in `[p0, p1] / S`, and the same for `q`, `x`, `y`, `z`.
+
+**Leaves.** A leaf has at most eight contacts: vertices `v_s` of the inner copy, each with an integer vector `c_s`; the sum of the vectors is 0. If the symmetries are used
+(`sym`), it can have multipliers for the inequalities of the cell: integers `v0` for `±(u₀ + u₁ + u₂) ≤ |t|` and `v1`, `v2`, `v3` for the three mirrors (the signs are those of
+the inequalities), in multiples of `P.unit`. A box outside the cell is a leaf without contacts.
+
+The contacts enter in two ways: the directions `d_s = n × c_s` for the outer supports, and the matrix `∑ d_s v_sᵀ = n × ∑ c_s v_sᵀ` for the inner side. So the columns of
+`∑ c_s v_sᵀ` are treated as three more vectors, and one cross product gives everything.
+
+**Certificates.** A tree is a natural number, read from the lowest binary digits: three digits for the kind of the node, then its data, then its
+subtrees. The boxes are computed from the root.
+
+**Kernel arithmetic.** The kernel multiplies natural numbers of any size quickly, but each step of a program costs some microseconds. So all numbers of
+the same kind for the corners of the box are the digits of one number, in base `2 ^ 112`. A leaf is one computation with these numbers:
+a digit for each corner view (4) and each corner of the box for the rotation (8). The corners suffice because the form is concave in each coordinate that varies; for the
+coordinates of `u` that is a condition of the leaf, and up to three more digits for each corner view test it. The last step tests the leading binary digit of all 32 numbers.
+Negative numbers are represented modulo a power of 2: `N1` stands for `-1` modulo `M1`. After adding `2 ^ 111` to each digit all digits are positive.
+
+Definitions with many arguments are used in place of `let`: the kernel computes an argument once, and finds it in a table afterwards.
+-/
+
+namespace Compact
+
+/-- A box: five intervals. The numbers are the coordinates plus 1, times `2 ^ 14`. -/
+structure Box where
+  (p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 : Nat)
+
+/-- The box for a whole chart. -/
+def root : Box := ⟨0, 32768, 0, 32768, 0, 32768, 0, 32768, 0, 32768⟩
+
+/-- The middle of an interval. -/
+def mid (x y : Nat) : Nat := Nat.shiftRight (Nat.add x y) 1
+
+/-- The lower half of a box, for the split of axis `i`: 0 to 4 for `p`, `q`, `x`, `y`, `z`. -/
+def Box.lo (b : Box) (i : Nat) : Box :=
+  match i with
+  | 0 => { b with p1 := mid b.p0 b.p1 }
+  | 1 => { b with q1 := mid b.q0 b.q1 }
+  | 2 => { b with x1 := mid b.x0 b.x1 }
+  | 3 => { b with y1 := mid b.y0 b.y1 }
+  | _ => { b with z1 := mid b.z0 b.z1 }
+
+/-- The upper half of a box. -/
+def Box.hi (b : Box) (i : Nat) : Box :=
+  match i with
+  | 0 => { b with p0 := mid b.p0 b.p1 }
+  | 1 => { b with q0 := mid b.q0 b.q1 }
+  | 2 => { b with x0 := mid b.x0 b.x1 }
+  | 3 => { b with y0 := mid b.y0 b.y1 }
+  | _ => { b with z0 := mid b.z0 b.z1 }
+
+namespace Kernel
+
+/-! ## Constants -/
+
+/-- `2 ^ (112 i)`. -/
+def L (i : Nat) : Nat := Nat.pow 2 (Nat.mul 112 i)
+
+/-- The number with the digits `f 0`, …, `f (n - 1)` in the base `2 ^ b`, the lowest first. -/
+def pk (b : Nat) : Nat → (Nat → Nat) → Nat
+  | 0, _ => 0
+  | .succ n, f => Nat.add (Nat.mul (Nat.pow 2 b) (pk b n fun i => f (Nat.succ i))) (f 0)
+
+def S : Nat := 16384
+def SS : Nat := 268435456
+def S2' : Nat := 32768
+def X1 : Nat := L 1
+def X2 : Nat := L 2
+def X3 : Nat := L 3
+def X4 : Nat := L 4
+def X8 : Nat := L 8
+/-- The modulus: 32 digits for the directions of the contacts, and 12 for the matrix. -/
+def M1 : Nat := L 44
+/-- `-1` modulo `M1`. -/
+def N1 : Nat := M1 - 1
+def one4 : Nat := 1 + X1 + X2 + X3
+/-- Ones for the corners of a rectangle. -/
+def oneab : Nat := (1 + X4) * (1 + X8)
+def one16 : Nat := one4 * oneab
+def R1 : Nat := L 16
+def one32 : Nat := one16 * (1 + R1)
+/-- Ones for the eight corners of the box for the rotation. -/
+def one8 : Nat := oneab * (1 + R1)
+def E4 : Nat := S * one4
+/-- `-S` in four digits. -/
+def nE4 : Nat := N1 * E4
+/-- `-S`. -/
+def nS : Nat := N1 * S
+def p0c : Nat := 1 + X2
+def p1c : Nat := X1 * p0c
+def q0c : Nat := 1 + X1
+def q1c : Nat := X2 * q0c
+/-- `2 ^ 111` in 32 digits. -/
+def T32 : Nat := 2 ^ 111 * one32
+/-- `2 ^ 111` in the digits for `2 ^ k` vertices. -/
+def tops (k : Nat) : Nat := match k with | 0 => T32 | .succ k => Nat.mul (tops k) (Nat.add 1 (L (Nat.mul 32 (Nat.pow 2 k))))
+/-- The bias of the directions. -/
+def beta32 : Nat := 2 ^ 34 * one32
+/-- The bias of the directions and of the matrix. -/
+def beta : Nat := beta32 + 2 ^ 58 * one4 * (L 32 + L 36 + L 40)
+
+section
+variable (P : Solid)
+
+/-- A coordinate plus `m`. -/
+def sh (x : Int) : Nat := Int.toNat (Int.add x (Int.ofNat P.m))
+/-- Coordinate `i` of the vertices plus `m`. The last vertex is repeated, until there are `2 ^ bits`. -/
+def Kv (i : Nat) : Nat := pk 3584 (2 ^ P.bits) fun j => sh P (coord i (pick P.pts j))
+/-- The bias `6 m - x - y - z` for the vertex `(x, y, z)`: then the bias of the directions has the same effect for all vertices. -/
+def Kc : Nat := pk 3584 (2 ^ P.bits) fun j => (6 * P.m - (sh P (pick P.pts j).1 + sh P (pick P.pts j).2.1 + sh P (pick P.pts j).2.2)) * beta32
+/-- Minus the bias in the sum of the eight supports. -/
+def hoff : Nat := N1 * (8 * (6 * P.m * 2 ^ 34) * one4)
+/-- The coordinates of a vertex plus `m`, at the places for the matrix. -/
+def mat (v : Pt) : Nat := sh P v.1 * L 32 + sh P v.2.1 * L 36 + sh P v.2.2 * L 40
+
+end
+
+/-! ## Outer supports -/
+
+/-- `x - y` modulo `M1`. -/
+def sb (x y : Nat) : Nat := Nat.add x (Nat.mul N1 y)
+
+def mx2 (y u t : Nat) : Nat := Nat.add y (Nat.land u (Nat.sub t (Nat.shiftRight t 111)))
+def mx1 (y u T : Nat) : Nat := mx2 y u (Nat.land u T)
+/-- The larger digit at each place, for digits less than `2 ^ 111`. The digits of `T` are `2 ^ 111`. -/
+def mx (x y T : Nat) : Nat := mx1 y (Nat.sub (Nat.lor x T) y) T
+/-- The larger digits of the upper and the lower half (`b` binary digits). -/
+def half (v b T : Nat) : Nat := mx (Nat.shiftRight v b) (Nat.mod v (Nat.pow 2 b)) T
+/-- The sum of the upper and the lower half. -/
+def hadd (v b : Nat) : Nat := Nat.add (Nat.shiftRight v b) (Nat.mod v (Nat.pow 2 b))
+/-- The largest digits over `2 ^ k` vertices. -/
+def maxes (k : Nat) : Nat → Nat := Nat.rec (fun v => v) (fun k rec v => rec (half v (Nat.mul 3584 (Nat.pow 2 k)) (tops k))) k
+/-- The sum of the outer supports. `D0`, `D1`, `D2` are the coordinates of the eight directions for all corner views. -/
+def supp (P : Solid) (D0 D1 D2 : Nat) : Nat :=
+  hadd (hadd (hadd (maxes P.bits (Nat.add (Nat.add (Nat.mul D0 (Kv P 0)) (Nat.mul D1 (Kv P 1))) (Nat.add (Nat.mul D2 (Kv P 2)) (Kc P)))) 1792) 896) 448
+/-- `n₁ C₂ - n₂ C₁`, with positive digits: a coordinate of the cross product, for the contacts and for the columns of the matrix. -/
+def crb (n1 C2 n2 C1 : Nat) : Nat := Nat.mod (Nat.add (sb (Nat.mul n1 C2) (Nat.mul n2 C1)) beta) M1
+/-- The part of it for the contacts. -/
+def dirs (E : Nat) : Nat := Nat.mod E (L 32)
+/-- The part of it for column `l` of the matrix, without the bias. -/
+def wmat (E l : Nat) : Nat := Nat.add (Nat.mod (Nat.shiftRight E (Nat.mul 112 (Nat.add 32 (Nat.mul 4 l)))) X4) (N1 * (2 ^ 58 * one4))
+
+/-! ## The corners for the rotation -/
+
+/-- The values of the first, second and third coordinate at the eight corners. -/
+def lx (x0 x1 : Nat) : Nat := Nat.mul (Nat.add x0 (Nat.mul x1 X4)) (Nat.mul (1 + X8) (1 + R1))
+def ly (y0 y1 : Nat) : Nat := Nat.mul (Nat.add y0 (Nat.mul y1 X8)) (Nat.mul (1 + X4) (1 + R1))
+def lz (z0 z1 : Nat) : Nat := Nat.mul (Nat.add z0 (Nat.mul z1 R1)) oneab
+
+/-- The products of the coordinates `(t, u)` of the quaternion, from those of the coordinates `(e, x, y, z)` of the chart (`e` is the one that is `S`). -/
+def prods1 (c ee ex ey ez xx xy xz yy yz zz : Nat) (k : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
+  match c with
+  | 0 => k ee ex ey ez xx xy xz yy yz zz
+  | 1 => k xx ex xy xz ee ey ez yy yz zz
+  | 2 => k yy xy ey yz xx ex xz ee ez zz
+  | .succ (.succ (.succ _)) => k zz xz yz ez xx xy ex yy ey ee
+
+/-- The products `t²`, `t u₀`, `t u₁`, `t u₂`, `u₀²`, `u₀ u₁`, `u₀ u₂`, `u₁²`, `u₁ u₂`, `u₂²` at the corners. The ends of the intervals have their signs here. -/
+def prods (c x0 x1 y0 y1 z0 z1 : Nat) (k : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
+  prods1 c (Nat.mul SS one8) (Nat.mul S (lx x0 x1)) (Nat.mul S (ly y0 y1)) (Nat.mul S (lz z0 z1))
+    (lx (Nat.mul x0 x0) (Nat.mul x1 x1)) (Nat.mul (Nat.mul (Nat.add x0 (Nat.mul x1 X4)) (Nat.add y0 (Nat.mul y1 X8))) (1 + R1))
+    (Nat.mul (Nat.mul (Nat.add x0 (Nat.mul x1 X4)) (Nat.add z0 (Nat.mul z1 R1))) (1 + X8))
+    (ly (Nat.mul y0 y0) (Nat.mul y1 y1)) (Nat.mul (Nat.mul (Nat.add y0 (Nat.mul y1 X8)) (Nat.add z0 (Nat.mul z1 R1))) (1 + X4))
+    (lz (Nat.mul z0 z0) (Nat.mul z1 z1)) k
+
+/-- `|x - o|`. -/
+def dist (x o : Nat) : Nat := Nat.add (Nat.sub x o) (Nat.sub o x)
+
+/-- `t`, `u₀`, `u₁`, `u₂` and `|t|` at the corners. -/
+def lins (c x0 x1 y0 y1 z0 z1 : Nat) (k : Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
+  match c with
+  | 0 => k (Nat.mul S one8) (lx (Nat.add x0 nS) (Nat.add x1 nS)) (ly (Nat.add y0 nS) (Nat.add y1 nS)) (lz (Nat.add z0 nS) (Nat.add z1 nS)) (Nat.mul S one8)
+  | 1 => k (lx (Nat.add x0 nS) (Nat.add x1 nS)) (Nat.mul S one8) (ly (Nat.add y0 nS) (Nat.add y1 nS)) (lz (Nat.add z0 nS) (Nat.add z1 nS)) (lx (dist x0 S) (dist x1 S))
+  | 2 => k (ly (Nat.add y0 nS) (Nat.add y1 nS)) (lx (Nat.add x0 nS) (Nat.add x1 nS)) (Nat.mul S one8) (lz (Nat.add z0 nS) (Nat.add z1 nS)) (ly (dist y0 S) (dist y1 S))
+  | .succ (.succ (.succ _)) =>
+    k (lz (Nat.add z0 nS) (Nat.add z1 nS)) (lx (Nat.add x0 nS) (Nat.add x1 nS)) (ly (Nat.add y0 nS) (Nat.add y1 nS)) (Nat.mul S one8) (lz (dist z0 S) (dist z1 S))
+
+/-! ## The test -/
+
+/-- All 32 digits are at least 0. -/
+def nn (x : Nat) : Bool := Nat.beq T32 (Nat.land (Nat.mod (Nat.add x T32) M1) T32)
+
+/-- A quadratic form in `(t, u)`. -/
+def quad (tt t0 t1 t2 a00 a01 a02 a11 a12 a22 gt g0 g1 g2 g00 g01 g02 g11 g12 g22 : Nat) : Nat :=
+  Nat.add (Nat.add (Nat.mul tt gt) (Nat.add (Nat.mul a00 g00) (Nat.add (Nat.mul a11 g11) (Nat.mul a22 g22))))
+    (Nat.mul 2 (Nat.add (Nat.add (Nat.mul t0 g0) (Nat.add (Nat.mul t1 g1) (Nat.mul t2 g2))) (Nat.add (Nat.mul a01 g01) (Nat.add (Nat.mul a02 g02) (Nat.mul a12 g12)))))
+
+/-- The square coefficients of the coordinates of `u` that vary in chart `c`. (In chart `i + 1`, `u i` is constant.) -/
+def squares (c g00 g11 g22 : Nat) : Nat :=
+  match c with
+  | 0 => Nat.add g00 (Nat.add (Nat.mul X4 g11) (Nat.mul X8 g22))
+  | 1 => Nat.add g11 (Nat.mul X4 g22)
+  | 2 => Nat.add g00 (Nat.mul X4 g22)
+  | .succ (.succ (.succ _)) => Nat.add g00 (Nat.mul X4 g11)
+
+/-- The form is at least 0 at all corners, together with the contribution `ex` of the multipliers, and its square coefficients aren't positive. -/
+def test3 (c x0 x1 y0 y1 z0 z1 ex gt g0 g1 g2 g00 g01 g02 g11 g12 g22 : Nat) : Bool :=
+  prods c x0 x1 y0 y1 z0 z1 (fun tt t0 t1 t2 a00 a01 a02 a11 a12 a22 =>
+    nn (Nat.add ex (Nat.mul S2' (quad tt t0 t1 t2 a00 a01 a02 a11 a12 a22 gt g0 g1 g2 g00 g01 g02 g11 g12 g22)))) &&
+  nn (Nat.mul N1 (squares c g00 g11 g22))
+
+/-- The coefficients of the form. Here `nh` is minus the outer side, and `nu = nh - 1`: the form is lowered by `|u|²`, so it is positive for all poses except the
+identity, and some direction isn't 0. -/
+def test2 (c x0 x1 y0 y1 z0 z1 ex W00 W11 W22 W01 W10 W02 W20 W12 W21 nh nu : Nat) : Bool :=
+  test3 c x0 x1 y0 y1 z0 z1 ex (Nat.add (Nat.add W00 (Nat.add W11 W22)) nh) (sb W21 W12) (sb W02 W20) (sb W10 W01)
+    (Nat.add (sb W00 (Nat.add W11 W22)) nu) (Nat.add W01 W10) (Nat.add W02 W20) (Nat.add (sb W11 (Nat.add W00 W22)) nu) (Nat.add W12 W21)
+    (Nat.add (sb W22 (Nat.add W00 W11)) nu)
+
+/-- `E0`, `E1`, `E2` are the coordinates of the cross products, `nh` is minus the outer side. -/
+def test1 (c x0 x1 y0 y1 z0 z1 ex E0 E1 E2 nh : Nat) : Bool :=
+  test2 c x0 x1 y0 y1 z0 z1 ex (wmat E0 0) (wmat E1 1) (wmat E2 2) (wmat E0 1) (wmat E1 0) (wmat E0 2) (wmat E2 0) (wmat E1 2) (wmat E2 1) nh
+    (Nat.add nh (Nat.mul N1 one4))
+
+/-- The leaf for the cross products `E0`, `E1`, `E2`. The ends of the intervals have their signs. -/
+def leaf2 (P : Solid) (c x0 x1 y0 y1 z0 z1 ex E0 E1 E2 : Nat) : Bool :=
+  test1 c x0 x1 y0 y1 z0 z1 ex E0 E1 E2 (Nat.mul N1 (Nat.add (supp P (dirs E0) (dirs E1) (dirs E2)) (hoff P)))
+
+/-! ## Reading the contacts -/
+
+/-- Digit `i` of `D` in the base `2 ^ b`. -/
+def fld (D b i : Nat) : Nat := Nat.mod (Nat.shiftRight D (Nat.mul b i)) (Nat.pow 2 b)
+
+/-- Add `W` times the vector with the digits `c`. A coordinate has `w` digits, and `no` stands for `-2 ^ (w - 1)`. -/
+def add3 (w no c W C0 C1 C2 : Nat) (k : Nat → Nat → Nat → Bool) : Bool :=
+  k (Nat.add C0 (Nat.mul (Nat.add (fld c w 0) no) W)) (Nat.add C1 (Nat.mul (Nat.add (fld c w 1) no) W)) (Nat.add C2 (Nat.mul (Nat.add (fld c w 2) no) W))
+
+/-- Read the vector for the vertex `v`, and put it at the place `j`. There it has a digit 1 for the direction and the coordinates of `v` for the matrix; `base` is the same for
+the vertex at the place 0. The vector is subtracted there, so the sum stays 0. -/
+def contact (P : Solid) (w no base : Nat) (v : Pt) (j D C0 C1 C2 : Nat) (k : Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
+  match j with
+  | 0 => false
+  | .succ j => add3 w no (Nat.mod D (Nat.pow 2 (Nat.mul 3 w))) (sb (Nat.add (L (Nat.mul 4 (Nat.succ j))) (mat P v)) base) C0 C1 C2
+      (k j (Nat.shiftRight D (Nat.mul 3 w)))
+
+/-- Read the contacts for the vertices in the list `l`. `m` has a binary digit for each vertex, and `j` is the number of free places. -/
+def contacts (P : Solid) (w no base : Nat) (k : Nat → Nat → Nat → Nat → Bool) (l : List Pt) : Nat → Nat → Nat → Nat → Nat → Nat → Bool :=
+  List.rec (fun _ _ D C0 C1 C2 => k D C0 C1 C2)
+    (fun v _ rec m j D C0 C1 C2 => match Nat.mod m 2 with
+      | 0 => rec (Nat.shiftRight m 1) j D C0 C1 C2
+      | .succ _ => contact P w no base v j D C0 C1 C2 (rec (Nat.shiftRight m 1))) l
+
+/-! ## Multipliers -/
+
+/-- The contribution of the multipliers. `m0`, `m1`, `m2` is the combination of the normals of the mirrors, `av` the sum of the absolute values of their multipliers, `av0` that of `v0`;
+`n2` are the squares `2 |n|²`; `al` is about `S² / (√2 |n|)`. (`al x² + S⁴ / al ≥ 2 S² x`.) -/
+def ext (n1 n2 nq m0 m1 m2 v0 av0 av al T U0 U1 U2 AT : Nat) : Nat :=
+  Nat.add (Nat.mul 536870912 (Nat.add (Nat.mul (Nat.add U0 (Nat.add U1 U2)) (Nat.mul v0 E4))
+      (Nat.add (Nat.mul T (Nat.add (Nat.mul m0 E4) (Nat.add (Nat.mul m1 n1) (Nat.mul m2 n2))))
+        (Nat.add (Nat.mul U0 (sb (Nat.mul m1 n2) (Nat.mul m2 n1))) (Nat.add (Nat.mul U1 (sb (Nat.mul m2 E4) (Nat.mul m0 n2))) (Nat.mul U2 (sb (Nat.mul m0 n1) (Nat.mul m1 E4))))))))
+    (Nat.mul (Nat.mul N1 AT) (Nat.add (Nat.mul (Nat.add (Nat.mul 8796093022208 av0) (Nat.mul (Nat.mul SS av) (Nat.add (Nat.div SS al) 1))) one4) (Nat.mul (Nat.mul av al) nq)))
+
+/-- Read the multipliers: `o = 2 ^ (w - 1)`, four numbers with `w` digits, and one with four digits. -/
+def mult (n1 n2 nq C w o T U0 U1 U2 AT : Nat) : Nat :=
+  ext n1 n2 nq (Nat.add (fld C w 3) (Nat.mul N1 (fld C w 2))) (Nat.add (fld C w 1) (Nat.mul N1 (fld C w 3))) (Nat.add (fld C w 2) (Nat.mul N1 (fld C w 1)))
+    (Nat.add (fld C w 0) (Nat.mul N1 o)) (dist (fld C w 0) o) (Nat.add (dist (fld C w 1) o) (Nat.add (dist (fld C w 2) o) (dist (fld C w 3) o)))
+    (Nat.add 6656 (Nat.mul 320 (Nat.mod (Nat.shiftRight C (Nat.mul 4 w)) 16))) T U0 U1 U2 AT
+
+/-! ## Leaves -/
+
+/-- `x` for the four corner views, minus `S`. -/
+def pack (x0 x1 c0 c1 : Nat) : Nat := Nat.add nE4 (Nat.add (Nat.mul x0 c0) (Nat.mul x1 c1))
+/-- `(x - S)²` for the four corner views. -/
+def packsq (x0 x1 c0 c1 : Nat) : Nat := Nat.add (Nat.mul (Nat.mul (dist x0 S) (dist x0 S)) c0) (Nat.mul (Nat.mul (dist x1 S) (dist x1 S)) c1)
+
+/-- `p`, `q` and `p² + q²` for the four corner views. If the domain is `q ≤ p` and the box meets the diagonal `p = q`, two corners can move to the diagonal. -/
+def views (sym : Bool) (p0 p1 q0 q1 : Nat) (k : Nat → Nat → Nat → Bool) : Bool :=
+  match sym && (Nat.ble p0 q0 && Nat.ble q1 p1) with
+  | true => k (Nat.add (pack q0 q1 1 X2) (Nat.mul p1 p1c)) (pack q0 q1 q0c q1c)
+      (Nat.add (Nat.add (packsq q0 q1 1 X2) (packsq p1 S p1c 0)) (packsq q0 q1 q0c q1c))
+  | false => match sym && (Nat.ble q0 p0 && Nat.ble p1 q1) with
+    | true => k (pack p0 p1 p0c p1c) (Nat.add (pack p0 p1 X2 X3) (Nat.mul q0 q0c))
+        (Nat.add (packsq p0 p1 p0c p1c) (Nat.add (packsq p0 p1 X2 X3) (packsq q0 S q0c 0)))
+    | false => k (pack p0 p1 p0c p1c) (pack q0 q1 q0c q1c) (Nat.add (packsq p0 p1 p0c p1c) (packsq q0 q1 q0c q1c))
+
+/-- The part of a leaf that belongs to the contacts. After a binary digit for each vertex come: the number of the vertex with minus the sum, and the number `w - 1` (4 digits).
+Then the vectors. -/
+def leaf (P : Solid) (c n1 n2 : Nat) (b : Box) (D ex : Nat) (k : Nat → Bool) : Bool :=
+  let N := P.pts.length
+  let h := Nat.add N P.bits
+  let e := Nat.mod (Nat.shiftRight D h) 16
+  contacts P (Nat.add e 1) (Nat.mul N1 (Nat.pow 2 e)) (Nat.add 1 (mat P (pick P.pts (Nat.mod (Nat.shiftRight D N) (Nat.pow 2 P.bits)))))
+    (fun D' C0 C1 C2 => leaf2 P c (Nat.add b.x0 nS) (Nat.add b.x1 nS) (Nat.add b.y0 nS) (Nat.add b.y1 nS) (Nat.add b.z0 nS) (Nat.add b.z1 nS) ex
+      (crb n1 C2 n2 C1) (crb n2 C0 E4 C2) (crb E4 C1 n1 C0) && k D')
+    P.pts (Nat.mod D (Nat.pow 2 N)) 7 (Nat.shiftRight D (Nat.add h 4)) 0 0 0
+
+/-- `2 (S² + p² + q²)`. -/
+def sqs (R : Nat) : Nat := Nat.mul 2 (Nat.add (Nat.mul SS one4) R)
+
+/-- A leaf without multipliers. -/
+def leafA (P : Solid) (sym : Bool) (c D : Nat) (k : Nat → Bool) (b : Box) : Bool :=
+  views sym b.p0 b.p1 b.q0 b.q1 (fun n1 n2 _ => leaf P c n1 n2 b D 0 k)
+
+/-- A leaf with multipliers: the number `w - 1` (4), then the numbers, then the contacts. -/
+def leafB (P : Solid) (c D : Nat) (k : Nat → Bool) (b : Box) : Bool :=
+  views true b.p0 b.p1 b.q0 b.q1 (fun n1 n2 R => lins c b.x0 b.x1 b.y0 b.y1 b.z0 b.z1 (fun T U0 U1 U2 AT =>
+    leaf P c n1 n2 b (Nat.shiftRight D (Nat.add 12 (Nat.mul 4 (Nat.mod D 16))))
+      (Nat.mul P.unit (mult n1 n2 (sqs R) (Nat.shiftRight D 4) (Nat.add (Nat.mod D 16) 1) (Nat.pow 2 (Nat.mod D 16)) T U0 U1 U2 AT)) k))
+
+/-! ## Regions -/
+
+/-- An integer modulo `M1`. -/
+def zn (x : Int) : Nat := match x with | .ofNat n => n | .negSucc n => Nat.mul N1 (Nat.succ n)
+
+/-- `0 ≤ A + B p + C q` at the four corner views. -/
+def viewRow (n1 n2 : Nat) (x : Int × Int × Int) : Bool :=
+  nn (Nat.add (Nat.mul (zn x.1) E4) (Nat.add (Nat.mul (zn x.2.1) n1) (Nat.mul (zn x.2.2) n2)))
+
+/-- `|A₀ x + A₁ y + A₂ z| ≤ B` at a corner. -/
+def rotCorner (r : Int × Int × Int × Int) (x y z : Nat) : Bool :=
+  Nat.ble (Int.natAbs (r.1 * ((x : Int) - 16384) + r.2.1 * ((y : Int) - 16384) + r.2.2.1 * ((z : Int) - 16384))) (Nat.mul (Int.toNat r.2.2.2) S)
+
+/-- An inequality for the rotation, for the box. -/
+def rotRow (b : Box) (r : Int × Int × Int × Int) : Bool :=
+  (rotCorner r b.x0 b.y0 b.z0 && rotCorner r b.x1 b.y0 b.z0 && (rotCorner r b.x0 b.y1 b.z0 && rotCorner r b.x1 b.y1 b.z0)) &&
+    (rotCorner r b.x0 b.y0 b.z1 && rotCorner r b.x1 b.y0 b.z1 && (rotCorner r b.x0 b.y1 b.z1 && rotCorner r b.x1 b.y1 b.z1))
+
+/-- The box is in the region. -/
+def inRegion (sym : Bool) (R : Region) (b : Box) : Bool :=
+  R.rot.all (rotRow b) && views sym b.p0 b.p1 b.q0 b.q1 (fun n1 n2 _ => R.view.all (viewRow n1 n2))
+
+/-- The box is in region `i` of the list. The regions are in chart 0. -/
+def handled (sym : Bool) (T : List Region) (c i : Nat) (b : Box) : Bool :=
+  match c with
+  | 0 => T.rec (fun _ => false) (fun R _ rec i => match i with | 0 => inRegion sym R b | .succ i => rec i) i
+  | _ => false
+
+/-! ## The tree -/
+
+/-- One node. The kinds are: split an axis in the middle (0 to 4), a leaf without and with multipliers (5, 6), and 7 with one more digit: a box with
+`p ≤ q` (0; the upper end of the range of `p` belongs to the next box), or a box in a region (1; the number of the region has 12 digits). -/
+def node (P : Solid) (sym : Bool) (T : List Region) (c : Nat) (rec : Nat → (Nat → Bool) → Box → Bool) (D : Nat) (k : Nat → Bool) (b : Box) : Bool :=
+  match Nat.mod D 8 with
+  | 5 => leafA P sym c (Nat.shiftRight D 3) k b
+  | 6 => sym && leafB P c (Nat.shiftRight D 3) k b
+  | 7 => match Nat.mod (Nat.shiftRight D 3) 2 with
+    | 0 => sym && (Nat.ble b.p1 b.q0 && Nat.ble (Nat.add b.q0 1) S2') && k (Nat.shiftRight D 4)
+    | .succ _ => handled sym T c (Nat.mod (Nat.shiftRight D 4) 4096) b && k (Nat.shiftRight D 16)
+  | i => rec (Nat.shiftRight D 3) (fun D => rec D k (b.hi i)) (b.lo i)
+
+/-- Check a tree of depth less than `fuel`; then continue with the rest of the digits. -/
+def run (P : Solid) (sym : Bool) (T : List Region) (c : Nat) (fuel : Nat) : Nat → (Nat → Bool) → Box → Bool :=
+  Nat.rec (fun _ _ _ => false) (fun _ rec => node P sym T c rec) fuel
+
+/-- The numbers of a region are small enough for the test. -/
+def smallRegion (R : Region) : Bool :=
+  R.view.all (fun x => Nat.ble x.1.natAbs 1048576 && (Nat.ble x.2.1.natAbs 1048576 && Nat.ble x.2.2.natAbs 1048576)) && R.rot.all (fun x => decide (0 ≤ x.2.2.2))
+
+/-- The intervals of the box are in order. -/
+def ordered (b : Box) : Bool :=
+  (Nat.ble b.p0 b.p1 && Nat.ble b.p1 S2') && (Nat.ble b.q0 b.q1 && Nat.ble b.q1 S2') && (Nat.ble b.x0 b.x1 && Nat.ble b.x1 S2') &&
+    (Nat.ble b.y0 b.y1 && Nat.ble b.y1 S2') && (Nat.ble b.z0 b.z1 && Nat.ble b.z1 S2')
+
+-- Only for the elaborator, which should not compute these numbers.
+attribute [irreducible] L M1 N1 Kv Kc hoff mat T32 beta32 beta R1 X1 X2 X3 X4 X8
+
+end Kernel
+
+open Kernel in
+/-- **The test of a box** in chart `c`. The certificate `D` is a tree of depth less than `fuel`. -/
+def check (P : Solid) (sym : Bool) (T : List Region) (c : Nat) (b : Box) (fuel D : Nat) : Bool :=
+  (Nat.blt c 4 && ordered b && T.all smallRegion) && run P sym T c fuel D (fun D => Nat.beq D 0) b
+
+end Compact
+
+end

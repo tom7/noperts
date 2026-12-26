@@ -1,6 +1,6 @@
 module
 
-public import CompactSeptopert.Main
+public import Compact.Region
 public import CompactSeptopert.Septopert
 
 @[expose] public section
@@ -14,8 +14,7 @@ The tree of boxes does not treat the poses near the identity for the views in fi
 
 namespace CompactSeptopert
 
-attribute [local instance] septopert
-
+open Compact
 open scoped Matrix
 
 /-- A row `(A, B, C)` stands for `0 ≤ A + B p + C q`. -/
@@ -53,20 +52,11 @@ def regions : List Region := [region 0, region 1, region 2, region 3, region 4]
 def Nbhd (k : Fin 5) (p q : ℝ) (w : Fin 3 → ℝ) : Prop := InRegion (region k) p q w
 
 /-- What the local charts have to prove. -/
-def LocalOK (k : Fin 5) : Prop := RegionOK (region k)
+def LocalOK (k : Fin 5) : Prop := RegionOK septopert.vert (region k)
 
-/-- The test of the root box in chart `c`. -/
-def check (c fuel D : ℕ) : Bool := checkAt regions c fuel D
-
-theorem regions_small : ∀ k, (region k).Small := by unfold Region.Small; decide
-
-/-- The theorem from four computations and the five local statements. -/
-theorem isNopert_of_checks (hloc : ∀ k, LocalOK k) (h : ∀ c < 4, ∃ fuel D, check c fuel D = true) : IsNopert verts :=
-  isNopert_of_regions regions (fun R hR => by
-    obtain ⟨k, rfl⟩ : ∃ k, R = region k := by
-      simp only [regions, List.mem_cons, List.not_mem_nil, or_false] at hR
-      rcases hR with h | h | h | h | h <;> exact ⟨_, h⟩
-    exact ⟨regions_small k, hloc k⟩) h
+theorem regionOK_of_local (h : ∀ k, LocalOK k) : ∀ R ∈ regions, RegionOK septopert.vert R := by
+  simp only [regions, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
+  exact ⟨h 0, h 1, h 2, h 3, h 4⟩
 
 /-! ### The same in the usual form -/
 

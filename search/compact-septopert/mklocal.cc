@@ -101,7 +101,7 @@ static constexpr std::array<CertFile, 8> CERT_FILES = {{
 static constexpr std::string_view HEADER = R"(module
 
 public import CompactSeptopert.LocalCharts
-public import CompactSeptopert.LocalPack
+public import Compact.LocalPack
 
 @[expose] public section
 
@@ -114,7 +114,7 @@ is for all rotation faces in its list. `LocalPack.lean` has the format of the nu
 
 namespace CompactSeptopert.Local
 
-attribute [local instance] septopert
+open Compact.Local
 
 set_option maxRecDepth 100000
 

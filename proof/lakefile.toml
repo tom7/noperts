@@ -83,6 +83,11 @@ globs = ["SeptopertFamilyKernel.+"]
 name = "Septopert"
 globs = ["Septopert", "Septopert.+"]
 
+# Optional, and not in the default targets: the library for compact kernel-checked proofs about solids with integer vertices.
+[[lean_lib]]
+name = "Compact"
+globs = ["Compact.+"]
+
 # Optional, and not in the default targets: the compact kernel-checked proof that the Septopert is a nopert.
 [[lean_lib]]
 name = "CompactSeptopert"

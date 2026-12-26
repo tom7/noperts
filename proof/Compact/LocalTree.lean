@@ -1,6 +1,6 @@
 module
 
-public import CompactSeptopert.LocalLeaf
+public import Compact.LocalLeaf
 
 @[expose] public section
 
@@ -10,9 +10,7 @@ public import CompactSeptopert.LocalLeaf
 `good_of_test`: if the test of a chart succeeds, then all poses of its root box that are in the chamber and in the cell and have `s > 0` are not passages.
 -/
 
-set_option linter.concreteInstances false
-
-namespace CompactSeptopert.Local
+namespace Compact.Local
 
 theorem at_put {α : Type} (v : V5 α) (i : ℕ) (a : α) (j : Fin 5) : (v.put i a).at j = if min i 4 = (j : ℕ) then a else v.at j := by
   rcases i with _ | _ | _ | _ | i
@@ -147,8 +145,6 @@ theorem nth_mem : ∀ (k : ℕ) (L : List (List STerm)), nth k L = [] ∨ nth k 
   | 0, _ :: _ => Or.inr List.mem_cons_self
   | k + 1, _ :: L => (nth_mem k L).imp id (List.mem_cons_of_mem _)
 
-variable [Solid]
-
 theorem out_false {C : Chart} (hC : C.Good) {R lo hi : V5 ℤ} (hl : InB C.B lo) (hh : InB C.B hi) {k i : ℕ}
     (h : outOk C (nth k C.cham) i (intLt (hi.at i) (R.at i)) (pts lo hi (ys C.bc C.dc)) (wts C.den (ys C.bc C.dc)) = true)
     {x : V5 ℝ} (hx : In2 C.den R lo hi x) (hch : ∀ l ∈ C.cham, 0 ≤ evSR x l) : False := by
@@ -198,7 +194,7 @@ theorem out_false {C : Chart} (hC : C.Good) {R lo hi : V5 ℤ} (hl : InB C.B lo)
 
 theorem run_good {C : Chart} (hC : C.Good) (R : V5 ℤ) {x : V5 ℝ} (hs : 0 < x.x0) (hr : 0 ≤ x.x2 ^ C.r) (hn : C.nR x ≠ 0)
     (hch : ∀ l ∈ C.cham, 0 ≤ evSR x l) (hcell : Cell (C.nR x) C.q (C.uR x)) :
-    ∀ (T : Tree) {lo hi : V5 ℤ}, InB C.B lo → InB C.B hi → run C R T lo hi = true → In2 C.den R lo hi x → Good (C.nR x) C.q (C.uR x)
+    ∀ (T : Tree) {lo hi : V5 ℤ}, InB C.B lo → InB C.B hi → run C R T lo hi = true → In2 C.den R lo hi x → Good C.P.vert (C.nR x) C.q (C.uR x)
   | .split i l r, lo, hi, hl, hh, h, hx => by
     simp only [run, Bool.and_eq_true] at h
     obtain ⟨b1, b2⟩ := hl.put hh i
@@ -210,13 +206,13 @@ theorem run_good {C : Chart} (hC : C.Good) (R : V5 ℤ) {x : V5 ℝ} (hs : 0 < x
 
 /-- **The chart is correct.** -/
 theorem good_of_test {C : Chart} {lo hi : V5 ℤ} (h : Ok C lo hi) {x : V5 ℝ} (hx : In C.den lo hi x) (hs : 0 < x.x0) (hr : 0 ≤ x.x2 ^ C.r) (hn : C.nR x ≠ 0)
-    (hch : ∀ l ∈ C.cham, 0 ≤ evSR x l) (hcell : Cell (C.nR x) C.q (C.uR x)) : Good (C.nR x) C.q (C.uR x) := by
+    (hch : ∀ l ∈ C.cham, 0 ≤ evSR x l) (hcell : Cell (C.nR x) C.q (C.uR x)) : Good C.P.vert (C.nR x) C.q (C.uR x) := by
   obtain ⟨T, h⟩ := h
   unfold test at h
   simp only [Bool.and_eq_true] at h
   obtain ⟨h1, ⟨h2, h3⟩, h4⟩ := h
   exact run_good (Chart.Good.of_good h1) hi hs hr hn hch hcell T (InB.of_inB h2) (InB.of_inB h3) h4 ⟨hx, fun _ _ => rfl⟩
 
-end CompactSeptopert.Local
+end Compact.Local
 
 end

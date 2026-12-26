@@ -1,7 +1,7 @@
 module
 
-public import CompactSeptopert.LocalTree
-public import CompactSeptopert.LocalSpec
+public import Compact.LocalTree
+public import Compact.LocalSpec
 
 @[expose] public section
 
@@ -13,46 +13,16 @@ public import CompactSeptopert.LocalSpec
 * `decompose`: for a view offset `y` and a rotation `Z`, not 0, the coordinates of one of the regions.
 -/
 
-set_option linter.concreteInstances false
-
-namespace CompactSeptopert.Local
+namespace Compact.Local
 
 open scoped Matrix
 
-/-! ### Scaling -/
-
-variable [Solid]
-
-theorem transport {n n' w u : Fin 3 → ℝ} {α q : ℝ} (hα : α ≠ 0) (hq : 0 < q) (hn : n' = α • n) (hu : u = q • w) (h : Cell n' q u → Good n' q u)
-    (hc : Cell n 1 w) : Good n 1 w := by
+theorem transport {J : Type*} {V : J → Fin 3 → ℝ} {n n' w u : Fin 3 → ℝ} {α q : ℝ} (hα : α ≠ 0) (hq : 0 < q) (hn : n' = α • n) (hu : u = q • w)
+    (h : Cell n' q u → Good V n' q u) (hc : Cell n 1 w) : Good V n 1 w := by
   subst hn hu
-  have hq2 : 0 < q ^ 2 := by positivity
-  have hα2 : 0 < α ^ 2 := by positivity
-  have hG : Good (α • n) q (q • w) := by
-    refine h ⟨?_, fun i => ?_⟩
-    · have := hc.sum
-      simp only [Pi.smul_apply, smul_eq_mul, ← mul_add, abs_mul, abs_one] at this ⊢
-      nlinarith [abs_nonneg q]
-    · have := mul_le_mul_of_nonneg_left (hc.mirror i) (mul_pos hq2 hα2).le
-      have e1 : (q * (α • n ⬝ᵥ mir i) + q • w ⬝ᵥ (mir i ⨯₃ (α • n))) ^ 2 = q ^ 2 * α ^ 2 * (1 * (n ⬝ᵥ mir i) + w ⬝ᵥ (mir i ⨯₃ n)) ^ 2 := by
-        simp only [map_smul, smul_dotProduct, dotProduct_smul, smul_eq_mul]; ring
-      have e2 : 2 * q ^ 2 * (α • n ⬝ᵥ α • n) = q ^ 2 * α ^ 2 * (2 * 1 ^ 2 * (n ⬝ᵥ n)) := by
-        simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul]; ring
-      rw [e1, e2]; exact this
-  rintro ⟨τ, hP⟩
-  refine hG ⟨q ^ 2 • τ, fun d hd hd0 i => ?_⟩
-  rw [dotProduct_smul, smul_eq_mul] at hd
-  obtain ⟨j, hj⟩ := hP d ((mul_eq_zero.mp hd).resolve_left hα) hd0 i
-  refine ⟨j, ?_⟩
-  have e1 : turn q (q • w) (vR i) = q ^ 2 • turn 1 w (vR i) := by
-    unfold turn; funext j
-    simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul, map_smul, LinearMap.smul_apply, Pi.add_apply, Pi.smul_apply]
-    ring
-  have e2 : qsq q (q • w) = q ^ 2 * qsq 1 w := by
-    unfold qsq; simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul]; ring
-  rw [e1, e2, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul]
-  have := mul_lt_mul_of_pos_left hj hq2
-  nlinarith
+  have hc := hc.scale (c := α) hq.le
+  rw [mul_one] at hc
+  exact good_of_scale hα hq.ne' (by rw [mul_one]; exact h hc)
 
 /-! ### The coordinates of a chart -/
 
@@ -61,7 +31,6 @@ def IV.R (v : IV) : Fin 3 → ℝ := ![v.a0, v.a1, v.a2]
 /-- The rotation of a chart, without the factor `r`. -/
 def Spec.w (S : Spec) (s : ℝ) (u : Fin 3 → ℝ) : Fin 3 → ℝ := (s * u 0) • S.W0.R + (s * u 1) • S.W1.R + (s ^ (S.k + 1) * S.l * u 2) • S.W2.R
 
-omit [Solid] in
 theorem rot_eq (S : Spec) {rf : ℕ} {c0 c1 c2 : ℤ} {p0 q0 p1 q1 p2 q2 : ℕ} (t0 : rface rf 0 = (c0, (p0, q0))) (t1 : rface rf 1 = (c1, (p1, q1)))
     (t2 : rface rf 2 = (c2, (p2, q2))) (s x1 x2 a b : ℝ) (r : ℕ) :
     ![evTR ⟨s, x1, x2, a, b⟩ 0 (S.rot rf r), evTR ⟨s, x1, x2, a, b⟩ 1 (S.rot rf r), evTR ⟨s, x1, x2, a, b⟩ 2 (S.rot rf r)] =
@@ -69,7 +38,6 @@ theorem rot_eq (S : Spec) {rf : ℕ} {c0 c1 c2 : ℤ} {p0 q0 p1 q1 p2 q2 : ℕ} 
   funext j
   fin_cases j <;> simp [Spec.rot, rterm, t0, t1, t2, evTR, mon, IV.term, IV.smul, IV.R, Term.v, Spec.w] <;> ring
 
-omit [Solid] in
 /-- The rotation face `2 i + e` is `u i = 1` or `u i = -1`; the other two components are `a` and `b`. -/
 theorem rot_face (S : Spec) {u : Fin 3 → ℝ} (hu : ∀ j, |u j| ≤ 1) {i : Fin 3} {e : Fin 2} (hi : u i = sg e) :
     ∃ a b : ℝ, |a| ≤ 1 ∧ |b| ≤ 1 ∧ ∀ (s x1 x2 : ℝ) (r : ℕ), ![evTR ⟨s, x1, x2, a, b⟩ 0 (S.rot (2 * i + e) r), evTR ⟨s, x1, x2, a, b⟩ 1 (S.rot (2 * i + e) r),
@@ -98,7 +66,7 @@ theorem chart_good {S : Spec} (hq : 0 < S.q) {nl : List Term} {dn : Deg} {ch : L
     {s x1 x2 : ℝ} (hs : 0 < s) (b0 : S.den.x0 * s ≤ h0) (b1 : (l1 : ℝ) ≤ S.den.x1 * x1 ∧ S.den.x1 * x1 ≤ h1) (b2 : (l2 : ℝ) ≤ S.den.x2 * x2 ∧ S.den.x2 * x2 ≤ h2)
     (hr : 0 ≤ x2 ^ r) {u : Fin 3 → ℝ} (hu : ∀ j, |u j| ≤ 1) (hi : u i = sg e) {n w : Fin 3 → ℝ} (hn0 : n ≠ 0) {α : ℝ} (hα : α ≠ 0)
     (hn : ∀ a b, ![evTR ⟨s, x1, x2, a, b⟩ 0 nl, evTR ⟨s, x1, x2, a, b⟩ 1 nl, evTR ⟨s, x1, x2, a, b⟩ 2 nl] = α • n)
-    (hch : ∀ a b, ∀ l ∈ ch, 0 ≤ evSR ⟨s, x1, x2, a, b⟩ l) (hw : x2 ^ r • S.w s u = (S.q : ℝ) • w) (hc : Cell n 1 w) : Good n 1 w := by
+    (hch : ∀ a b, ∀ l ∈ ch, 0 ≤ evSR ⟨s, x1, x2, a, b⟩ l) (hw : x2 ^ r • S.w s u = (S.q : ℝ) • w) (hc : Cell n 1 w) : Good S.P.vert n 1 w := by
   obtain ⟨a, b, ha, hb, hrot⟩ := rot_face S hu hi
   have hq' : (0 : ℝ) < S.q := by exact_mod_cast hq
   have ab : ∀ {d : ℕ} {a : ℝ}, |a| ≤ 1 → ((-(d : ℤ) : ℤ) : ℝ) ≤ d * a ∧ (d : ℝ) * a ≤ (d : ℤ) := fun {d a} h => by
@@ -120,13 +88,11 @@ theorem chart_good {S : Spec} (hq : 0 < S.q) {nl : List Term} {dn : Deg} {ch : L
 
 /-! ### The scale -/
 
-omit [Solid] in
 theorem abs_eq_sg {a s : ℝ} (hs : 0 < s) (h : |a| = s) : ∃ e : Fin 2, a / s = sg e := by
   rcases abs_choice a with h' | h'
   · refine ⟨0, ?_⟩; rw [h'] at h; rw [h, div_self hs.ne']; simp [sg]
   · refine ⟨1, ?_⟩; rw [h'] at h; rw [show a = -s by linarith, neg_div, div_self hs.ne']; simp [sg]
 
-omit [Solid] in
 /-- The scale of a rotation, where the third component has the weight `k + 1`. -/
 theorem scale {k : ℕ} (hk : k ≤ 1) {Z0 Z1 Z2 : ℝ} (hZ : ¬(Z0 = 0 ∧ Z1 = 0 ∧ Z2 = 0)) : ∃ (s : ℝ) (u : Fin 3 → ℝ) (i : Fin 3) (e : Fin 2), 0 < s ∧ (∀ j, |u j| ≤ 1) ∧
     u i = sg e ∧ Z0 = s * u 0 ∧ Z1 = s * u 1 ∧ Z2 = s ^ (k + 1) * u 2 ∧ ∀ σ, |Z0| ≤ σ → |Z1| ≤ σ → |Z2| ≤ σ ^ (k + 1) → s ≤ σ := by
@@ -167,7 +133,6 @@ theorem scale {k : ℕ} (hk : k ≤ 1) {Z0 Z1 Z2 : ℝ} (hZ : ¬(Z0 = 0 ∧ Z1 =
   · show Z1 = s * (Z1 / s); field_simp
   · show Z2 = s ^ (k + 1) * (Z2 / s ^ (k + 1)); field_simp
 
-omit [Solid] in
 /-- **The regions.** `y` is the offset of the view and `Z` the rotation. In region 1 the scale is that of the rotation, in region 2 that of the offset.
 At a corner of region 2 the face is the first one of `y1 = s`, `y2 = ± s`, `y1 = -s`. -/
 theorem decompose {k : ℕ} (hk : k ≤ 1) {σ y1 y2 Z0 Z1 Z2 : ℝ} (hy1 : |y1| ≤ σ) (hy2 : |y2| ≤ σ) (h0 : |Z0| ≤ σ) (h1 : |Z1| ≤ σ) (h2 : |Z2| ≤ σ ^ (k + 1))
@@ -234,7 +199,7 @@ include hq hn0 hc hα hu hi hs b0
 theorem pt1_good (h : Ok (S.pt1 (2 * i + e)) ⟨0, l1, l2, -S.den.x3, -S.den.x4⟩ ⟨h0, h1, h2, S.den.x3, S.den.x4⟩) {x1 x2 : ℝ}
     (b1 : (l1 : ℝ) ≤ S.den.x1 * x1 ∧ S.den.x1 * x1 ≤ h1) (b2 : (l2 : ℝ) ≤ S.den.x2 * x2 ∧ S.den.x2 * x2 ≤ h2)
     (hn : S.e.R + (s * x1) • S.B1.R + (s * x2) • S.B2.R = α • n) (hch : ∀ c ∈ S.cham, 0 ≤ (c.1 : ℝ) * (s * x1) + c.2 * (s * x2))
-    (hw : S.w s u = (S.q : ℝ) • w) : Good n 1 w := by
+    (hw : S.w s u = (S.q : ℝ) • w) : Good S.P.vert n 1 w := by
   refine chart_good hq h hs b0 b1 b2 (by simp) hu hi hn0 hα (fun a b => ?_) (fun a b l hl => ?_) (by rw [pow_zero, one_smul]; exact hw) hc
   · rw [← hn]; funext j
     fin_cases j <;> simp [evTR, mon, IV.term, IV.R, Term.v] <;> ring
@@ -248,7 +213,7 @@ variable {r x : ℝ} (hr : 0 < r) (b1 : (l1 : ℝ) ≤ S.den.x1 * x ∧ S.den.x1
 include hr b1 b2 hw
 
 theorem pt2a_good (h : Ok (S.pt2 f (2 * i + e)) ⟨0, l1, l2, -S.den.x3, -S.den.x4⟩ ⟨h0, h1, h2, S.den.x3, S.den.x4⟩)
-    (hn : S.e.R + (s * sg f) • S.B1.R + (s * x) • S.B2.R = α • n) (hch : ∀ c ∈ S.cham, 0 ≤ (c.1 : ℝ) * (s * sg f) + c.2 * (s * x)) : Good n 1 w := by
+    (hn : S.e.R + (s * sg f) • S.B1.R + (s * x) • S.B2.R = α • n) (hch : ∀ c ∈ S.cham, 0 ≤ (c.1 : ℝ) * (s * sg f) + c.2 * (s * x)) : Good S.P.vert n 1 w := by
   have hd : S.pt2 f (2 * i + e) = S.chart [S.e.term ⟨0, 0, 0, 0, 0⟩, (S.B1.smul (sg f)).term ⟨1, 0, 0, 0, 0⟩, S.B2.term ⟨1, 1, 0, 0, 0⟩] ⟨1, 1, 0, 0, 0⟩
       (S.cham.map fun c => [⟨⟨0, 0, 0, 0, 0⟩, Int.mul (sg f) c.1⟩, ⟨⟨0, 1, 0, 0, 0⟩, c.2⟩]) (2 * i + e) 1 := by fin_cases f <;> rfl
   rw [hd] at h
@@ -262,7 +227,7 @@ theorem pt2a_good (h : Ok (S.pt2 f (2 * i + e)) ⟨0, l1, l2, -S.den.x3, -S.den.
     rw [e]; refine nonneg_of_mul_nonneg_right (?_ : 0 ≤ s * _) hs; linarith
 
 theorem pt2b_good (h : Ok (S.pt2 (2 + f) (2 * i + e)) ⟨0, l1, l2, -S.den.x3, -S.den.x4⟩ ⟨h0, h1, h2, S.den.x3, S.den.x4⟩)
-    (hn : S.e.R + (s * x) • S.B1.R + (s * sg f) • S.B2.R = α • n) (hch : ∀ c ∈ S.cham, 0 ≤ (c.1 : ℝ) * (s * x) + c.2 * (s * sg f)) : Good n 1 w := by
+    (hn : S.e.R + (s * x) • S.B1.R + (s * sg f) • S.B2.R = α • n) (hch : ∀ c ∈ S.cham, 0 ≤ (c.1 : ℝ) * (s * x) + c.2 * (s * sg f)) : Good S.P.vert n 1 w := by
   have hd : S.pt2 (2 + f) (2 * i + e) = S.chart [S.e.term ⟨0, 0, 0, 0, 0⟩, S.B1.term ⟨1, 1, 0, 0, 0⟩, (S.B2.smul (sg f)).term ⟨1, 0, 0, 0, 0⟩] ⟨1, 1, 0, 0, 0⟩
       (S.cham.map fun c => [⟨⟨0, 1, 0, 0, 0⟩, c.1⟩, ⟨⟨0, 0, 0, 0, 0⟩, Int.mul (sg f) c.2⟩]) (2 * i + e) 1 := by fin_cases f <;> rfl
   rw [hd] at h
@@ -277,7 +242,7 @@ theorem pt2b_good (h : Ok (S.pt2 (2 + f) (2 * i + e)) ⟨0, l1, l2, -S.den.x3, -
 
 /-- Here `x` is the coordinate on the curve. -/
 theorem cv2_good (h : Ok (S.cv2 f (2 * i + e)) ⟨0, l1, l2, -S.den.x3, -S.den.x4⟩ ⟨h0, h1, h2, S.den.x3, S.den.x4⟩)
-    (hn : S.e.R + x • S.B2.R + (s * sg f) • S.B1.R = α • n) (hch : ∀ c ∈ S.cham, 0 ≤ (c.1 : ℝ) * x + c.2 * (s * sg f)) : Good n 1 w := by
+    (hn : S.e.R + x • S.B2.R + (s * sg f) • S.B1.R = α • n) (hch : ∀ c ∈ S.cham, 0 ≤ (c.1 : ℝ) * x + c.2 * (s * sg f)) : Good S.P.vert n 1 w := by
   refine chart_good hq h hs b0 b1 b2 (by simpa using hr.le) hu hi hn0 hα (fun a b => ?_) (fun a b l hl => ?_) (by rw [pow_one]; exact hw) hc
   · rw [← hn]; funext j
     fin_cases j <;> simp only [evTR, mon, IV.term, IV.smul, IV.R, Term.v] <;> simp <;> ring
@@ -292,7 +257,7 @@ omit hr b1 b2 hw
 theorem cv1_good (h : Ok (S.cv1 (2 * i + e)) ⟨0, l1, l2, -S.den.x3, -S.den.x4⟩ ⟨h0, h1, h2, S.den.x3, S.den.x4⟩) {t x : ℝ}
     (b1 : (l1 : ℝ) ≤ S.den.x1 * t ∧ S.den.x1 * t ≤ h1) (b2 : (l2 : ℝ) ≤ S.den.x2 * x ∧ S.den.x2 * x ≤ h2)
     (hn : S.e.R + t • S.B2.R + (s * x) • S.B1.R = α • n) (hch : ∀ c ∈ S.cham, 0 ≤ (c.1 : ℝ) * t + c.2 * (s * x))
-    (hw : S.w s u = (S.q : ℝ) • w) : Good n 1 w := by
+    (hw : S.w s u = (S.q : ℝ) • w) : Good S.P.vert n 1 w := by
   refine chart_good hq h hs b0 b1 b2 (by simp) hu hi hn0 hα (fun a b => ?_) (fun a b l hl => ?_) (by rw [pow_zero, one_smul]; exact hw) hc
   · rw [← hn]; funext j
     fin_cases j <;> simp [evTR, mon, IV.term, IV.R, Term.v] <;> ring
@@ -307,7 +272,7 @@ end
 def Spec.Zw (S : Spec) (Z0 Z1 Z2 : ℝ) : Fin 3 → ℝ := Z0 • S.W0.R + Z1 • S.W1.R + (S.l * Z2) • S.W2.R
 
 theorem Zw_ne {S : Spec} {n w : Fin 3 → ℝ} (hq : 0 < S.q) {Z0 Z1 Z2 : ℝ} (hw : S.Zw Z0 Z1 Z2 = (S.q : ℝ) • w) :
-    Good n 1 w ∨ ¬(Z0 = 0 ∧ Z1 = 0 ∧ Z2 = 0) := by
+    Good S.P.vert n 1 w ∨ ¬(Z0 = 0 ∧ Z1 = 0 ∧ Z2 = 0) := by
   by_cases h : Z0 = 0 ∧ Z1 = 0 ∧ Z2 = 0
   · left
     obtain ⟨rfl, rfl, rfl⟩ := h
@@ -328,7 +293,7 @@ theorem point_good {S : Spec} (hq : 0 < S.q) (hk : S.k ≤ 1) {D0 : ℕ} (hden :
       Ok (S.pt2 f (2 * i + e)) ⟨0, a, 0, -16, -16⟩ ⟨h0, 16, 16, 16, 16⟩)
     (H3 : ∀ (f : Fin 2) (s x : ℝ), 0 < s → s ≤ σ → |x| ≤ 1 → x < 1 → y1 = s * x → y2 = s * sg f → ∀ (i : Fin 3) (e : Fin 2) (r : ℝ) (u : Fin 3 → ℝ), 0 < r → r ≤ 1 →
       (∀ j, |u j| ≤ 1) → u i = sg e → Z0 = s * r * u 0 → Z1 = s * r * u 1 → Z2 = s ^ (S.k + 1) * r * u 2 →
-      Ok (S.pt2 (2 + f) (2 * i + e)) ⟨0, a, 0, -16, -16⟩ ⟨h0, 16, 16, 16, 16⟩ ∨ Good n 1 w) : Good n 1 w := by
+      Ok (S.pt2 (2 + f) (2 * i + e)) ⟨0, a, 0, -16, -16⟩ ⟨h0, 16, 16, 16, 16⟩ ∨ Good S.P.vert n 1 w) : Good S.P.vert n 1 w := by
   rcases Zw_ne (n := n) hq hw with h | hZ
   · exact h
   obtain ⟨s, u, i, e, hs, hsσ, hu, hi, hreg⟩ := decompose hk hy1 hy2 z0 z1 z2 hZ
@@ -367,7 +332,7 @@ theorem curve_good {S : Spec} (hq : 0 < S.q) (hk : S.k = 0) {D0 D1 : ℕ} (hden 
     (H1 : ∀ (i : Fin 3) (e : Fin 2), (∃ (s : ℝ) (u : Fin 3 → ℝ), 0 < s ∧ (∀ j, |u j| ≤ 1) ∧ u i = sg e ∧ Z0 = s * u 0 ∧ Z1 = s * u 1 ∧ Z2 = s * u 2) →
       Ok (S.cv1 (2 * i + e)) ⟨0, t0, -16, -16, -16⟩ ⟨h0, t1, 16, 16, 16⟩)
     (H2 : ∀ (f : Fin 2) (i : Fin 3) (e : Fin 2), (∃ (s : ℝ) (u : Fin 3 → ℝ), 0 < s ∧ (∀ j, |u j| ≤ 1) ∧ u i = sg e ∧ Z0 = s * u 0 ∧ Z1 = s * u 1 ∧ Z2 = s * u 2) →
-      Ok (S.cv2 f (2 * i + e)) ⟨0, t0, 0, -16, -16⟩ ⟨h0, t1, 16, 16, 16⟩) : Good n 1 w := by
+      Ok (S.cv2 f (2 * i + e)) ⟨0, t0, 0, -16, -16⟩ ⟨h0, t1, 16, 16, 16⟩) : Good S.P.vert n 1 w := by
   rcases Zw_ne (n := n) hq hw with h | hZ
   · exact h
   have hσ0 : 0 ≤ σ := (abs_nonneg _).trans hy
@@ -398,6 +363,6 @@ theorem curve_good {S : Spec} (hq : 0 < S.q) (hk : S.k = 0) {D0 D1 : ℕ} (hden 
       · exact hs.ne' h
       · fin_cases f <;> norm_num [sg] at h
 
-end CompactSeptopert.Local
+end Compact.Local
 
 end
