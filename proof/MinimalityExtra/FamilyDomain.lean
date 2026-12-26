@@ -3,7 +3,6 @@ module
 public import MathlibSubset
 public import MinimalityExtra
 public import MinimalityExtra.SymmetricNoperts
-public import MinimalityExtra.FamilyCubes
 public import Pipeline.Similarity
 public import MinimalityExtra.FamilyDomainSound
 public import MinimalityExtra.FamilyDomainTree
@@ -11,7 +10,7 @@ public import MinimalityExtra.FamilyDomainTree
 /-!
 # Symmetric Noperts with the faces of the Septopert lie in the 49 cubes
 
-Proof of `SymmetricNopertsLieInCubes`, and of `SymmetricNopertsAreLocallyUnique` from the tables for the cubes.
+Proof of `SymmetricNopertsLieInCubes`.
 
 The solid is `a + s • cap x z P` with unit vectors `P k` that have the same product `g` for any two of them (`SymmetricNoperts.exists_cap`).
 We write `g = (1 - 2 m) / (m² + 2)` with `1/2 ≤ m ≤ 2`. Then, up to a rotation or reflection, `P k` is `(-m, 1, 1)` or a permutation of it,
@@ -258,8 +257,7 @@ theorem _root_.MinimalityExtra.symmetricNopertsLieInCubes : SymmetricNopertsLieI
   refine ⟨_, h1, t, ?_, h⟩
   simpa [Cb.Mem, h2] using ht
 
-/-! ## Local uniqueness -/
-
+/-- A rigid motion does not change whether a solid is Rupert. -/
 theorem image_affine {w : Fin 7 → ℝ³} (g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³) (h : IsRupert (Finset.univ.image w)) : IsRupert (Finset.univ.image fun i => g (w i)) := by
   let B := (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis
   let M : Matrix (Fin 3) (Fin 3) ℝ := LinearMap.toMatrix B B g.linearIsometryEquiv.toLinearEquiv.toLinearMap
@@ -276,70 +274,5 @@ theorem image_affine {w : Fin 7 → ℝ³} (g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³) (h :
   have := g.map_vadd 0 (w i)
   simp only [vadd_eq_add, add_zero] at this
   rw [this, add_comm]
-
-/-- The edge between two vertices of the family is not too long. -/
-theorem edge_le : ∀ c ∈ septopertFamilyCubes, |c.1| ≤ 1000 ∧ |c.2.1| ≤ 1000 := by decide +kernel
-
-theorem dist_member {c : ℤ × ℤ × ℤ} (hc : c ∈ septopertFamilyCubes) {t : Fin 3 → ℝ} (h0 : |t 0 - c.1| ≤ 16) (h1 : |t 1 - c.2.1| ≤ 16) :
-    dist (septopertFamilyMember t 0) (septopertFamilyMember t 1) ≤ 400000000 := by
-  obtain ⟨b0, b1⟩ := edge_le c hc
-  have b0 : |(c.1 : ℝ)| ≤ 1000 := by exact_mod_cast b0
-  have b1 : |(c.2.1 : ℝ)| ≤ 1000 := by exact_mod_cast b1
-  rw [abs_le] at *
-  rw [EuclideanSpace.dist_eq]
-  refine Real.sqrt_le_iff.2 ⟨by norm_num, ?_⟩
-  simp only [Fin.sum_univ_three, Real.dist_eq, sq_abs]
-  simp [septopertFamilyMember]
-  have k : ∀ y : ℝ, -200000000 ≤ y → y ≤ 200000000 → y ^ 2 ≤ 200000000 ^ 2 := fun y h h' => sq_le_sq' h h'
-  have k1 := k (-94063800 + 17512 * t 0 - (32765100 + 1029 * t 0 + 15463 * t 1)) (by linarith) (by linarith)
-  have k2 := k (32765100 + 1029 * t 0 + 15463 * t 1 - (-94063800 + 17512 * t 0)) (by linarith) (by linarith)
-  linarith
-
-/-- This follows from local uniqueness in the cubes. -/
-theorem _root_.MinimalityExtra.symmetricNopertsAreLocallyUnique_of_family (h : SeptopertFamilyIsLocallyUnique) :
-    SymmetricNopertsAreLocallyUnique := by
-  obtain ⟨ε, hε, H⟩ := h
-  refine ⟨ε / 400000000, by positivity, fun a p q hS hL w hw => ?_⟩
-  obtain ⟨c, hc, t, ht, s, g, hs, hv⟩ := symmetricNopertsLieInCubes a p q hS hL
-  have hd : dist (p 0) (p 1) ≤ s * 400000000 := by
-    have e0 : p 0 = g (s • septopertFamilyMember t 0) := hv 0
-    have e1 : p 1 = g (s • septopertFamilyMember t 1) := hv 1
-    rw [e0, e1, g.dist_map, dist_smul₀, Real.norm_eq_abs, abs_of_pos hs]
-    exact mul_le_mul_of_nonneg_left (dist_member hc ht.1 ht.2.1) hs.le
-  let w' : Fin 7 → ℝ³ := fun i => s⁻¹ • g.symm (w i)
-  have ew : ∀ i, w i = g (s • w' i) := fun i => by
-    simp only [w', smul_inv_smul₀ hs.ne', AffineIsometryEquiv.apply_symm_apply]
-  have h1 : ∀ i, ‖w' i - septopertFamilyMember t i‖ < ε := fun i => by
-    have h2 := hw i
-    rw [hv, ew, ← dist_eq_norm, g.dist_map, dist_smul₀, Real.norm_eq_abs, abs_of_pos hs] at h2
-    rw [← dist_eq_norm]
-    have h3 : ε / 400000000 * dist (p 0) (p 1) ≤ s * ε :=
-      (mul_le_mul_of_nonneg_left hd (by positivity)).trans_eq (by ring)
-    exact lt_of_mul_lt_mul_left (h2.trans_le h3) hs.le
-  rcases H c hc t ht w' h1 with h2 | ⟨f, hf⟩
-  · left
-    have h3 := image_affine g (w := fun i => s • w' i) (by
-      have := Noperts.Pipeline.isRupert_image_smul s hs.ne' _ h2
-      rwa [Finset.image_image] at this)
-    simpa only [← ew] using h3
-  · right
-    refine ⟨g.symm.trans (f.linearIsometryEquiv.toAffineIsometryEquiv.trans (AffineIsometryEquiv.constVAdd ℝ ℝ³ (s • f 0))), fun π i => ?_⟩
-    obtain ⟨j, hj⟩ := hf π i
-    refine ⟨j, fun k => ?_⟩
-    have key : ∀ i, (g.symm.trans (f.linearIsometryEquiv.toAffineIsometryEquiv.trans (AffineIsometryEquiv.constVAdd ℝ ℝ³ (s • f 0)))) (w i) =
-        s • f (w' i) := fun i => by
-      have h3 := f.map_vadd 0 (w' i)
-      simp only [vadd_eq_add, add_zero] at h3
-      rw [ew i, h3]
-      simp only [AffineIsometryEquiv.coe_trans, Function.comp_apply, AffineIsometryEquiv.symm_apply_apply,
-        LinearIsometryEquiv.coe_toAffineIsometryEquiv, AffineIsometryEquiv.coe_constVAdd, vadd_eq_add, map_smul, smul_add]
-      rw [add_comm]
-    rw [key, key]
-    simp only [PiLp.smul_apply, hj k]
-
-/-- **One `ε` for all symmetric Noperts with the faces of the Septopert**, given the checked tables. -/
-theorem _root_.MinimalityExtra.symmetricNopertsAreLocallyUnique_of_tables (hT : NearSept.Cube.CubeTablesValid) :
-    SymmetricNopertsAreLocallyUnique :=
-  symmetricNopertsAreLocallyUnique_of_family (septopertFamilyIsLocallyUnique_of_tables hT)
 
 end NearSept.Domain
