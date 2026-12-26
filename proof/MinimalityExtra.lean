@@ -8541,6 +8541,109 @@ def EdgeViewOfRightAngledTipIsLocallyRupert : Prop :=
 
 end EdgeViewWithALevelLine
 
+section LengthsAtTheTip
+
+open scoped RealInnerProductSpace
+
+/-! ## Very different lengths at a right-angled tip -/
+
+/-- **A solid is Rupert if it contains a triangle that holds a box around one of its shadows.** Let `P`, `Q`, `T` be three points of the solid, such that the angles of the triangle at `P` and at `Q` are not obtuse. The number `S` is twice its area. Look at the solid on a screen with
+the axes `e 0` and `e 1`, and suppose that the shadow has at most the width `c` in the direction `e 0` and at most the width `a` in the direction `e 1`. A rectangle with the sides `c` and `a`, with the side `c` on `PQ`, fits into the triangle if `c + a ‖PQ‖² / S ≤ ‖PQ‖`. If the
+inequality is strict, then the solid is Rupert. Nothing else is assumed: The solid is any finite set of points whose hull has inner points, and `PQ` need not be an edge.
+
+An example is the triangle with the corners `0`, `(5, 0, 0)`, `(0, 5, 0)` in a solid between the planes `z = 0` and `z = 1`, with the side `PQ` of length `5 √2 = 7.07`. If the solid has at most the width 5 in the direction of the `x` axis, then the condition is `5 + 2 < 7.07`.
+
+Why: Cut the triangle parallel to `PQ`, a little farther from `PQ` than `a`. This gives a trapezoid that contains the rectangle, and `EdgeLongerThanShadowIsRupert` applies. -/
+def TriangleHoldsBoxAroundShadowIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (e : Fin 2 → ℝ³) (P Q T : ℝ³) (S a c : ℝ), Orthonormal ℝ e → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty →
+    P ∈ convexHull ℝ (V : Set ℝ³) → Q ∈ convexHull ℝ (V : Set ℝ³) → T ∈ convexHull ℝ (V : Set ℝ³) →
+    0 ≤ ⟪T - P, Q - P⟫ → 0 ≤ ⟪T - Q, P - Q⟫ → 0 < S → S ^ 2 = ‖Q - P‖ ^ 2 * ‖T - P‖ ^ 2 - ⟪T - P, Q - P⟫ ^ 2 →
+    (∀ v ∈ V, ∀ w ∈ V, ⟪e 0, w - v⟫ ≤ c ∧ ⟪e 1, w - v⟫ ≤ a) → c + a * ‖Q - P‖ ^ 2 / S < ‖Q - P‖ → IsRupert V
+
+/-- **A solid in a box is Rupert if it contains a corner of the box and one edge of the box is short.** The box has the edges `L 0`, `L 1`, `L 2` in the directions `e 0`, `e 1`, `e 2`. The solid is any finite set of points in the box, such that its hull contains one corner `o` of the box and
+the three corners next to it. If one of the three edges is shorter than `(√2 - 1) / 2 = .2071` times each of the others, then the solid is Rupert.
+
+An example is the box with the edges `1`, `5`, `5`. The points `(0, 0, 0)`, `(1, 0, 0)`, `(0, 5, 0)`, `(0, 0, 5)`, with any other points of the box, are a Rupert solid.
+
+Why: Look along the longest edge. The shadow is in a rectangle with the sides `L i` and `m`, where `m` is the middle one of the three lengths. The solid contains a right-angled triangle with two legs of length `m`. The rectangle fits into this triangle, with the long side on the hypotenuse,
+if `m + 2 L i < √2 m` (`TriangleHoldsBoxAroundShadowIsRupert`). -/
+def BoxCornerWithAShortEdgeIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (e : Fin 3 → ℝ³) (L : Fin 3 → ℝ) (o : ℝ³), Orthonormal ℝ e → (∀ l, 0 < L l) →
+    (∀ v ∈ V, ∀ l, 0 ≤ ⟪e l, v - o⟫ ∧ ⟪e l, v - o⟫ ≤ L l) → o ∈ convexHull ℝ (V : Set ℝ³) → (∀ l, o + L l • e l ∈ convexHull ℝ (V : Set ℝ³)) →
+    ∀ i, (∀ j, j ≠ i → L i < (√2 - 1) / 2 * L j) → IsRupert V
+
+/-- **A solid in a box is Rupert if it contains a corner of the box and one edge of the box is long.** The solid and the box are as in `BoxCornerWithAShortEdgeIsRupert`. If one of the three edges is at least `2 + √2 = 3.4143` times as long as each of the others, then the solid is Rupert.
+
+An example is the box with the edges `7`, `2`, `2`. The points `(0, 0, 0)`, `(7, 0, 0)`, `(0, 2, 0)`, `(0, 0, 2)`, with any other points of the box, are a Rupert solid.
+
+Why: Look along the long edge. The shadow is in a rectangle with the two short lengths `m ≤ M` as sides. Take the triangle of the three corners next to `o`. Its shortest side `PQ` joins the ends of the two short edges, and its height over `PQ` is larger than the long edge.
+The rectangle fits into this triangle, with the side `m` on `PQ`: The length of `PQ` is at least `√2 m`, and at the height `M` the triangle has lost less than `1 / (2 + √2)` of its width (`TriangleHoldsBoxAroundShadowIsRupert`). -/
+def BoxCornerWithALongEdgeIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (e : Fin 3 → ℝ³) (L : Fin 3 → ℝ) (o : ℝ³), Orthonormal ℝ e → (∀ l, 0 < L l) →
+    (∀ v ∈ V, ∀ l, 0 ≤ ⟪e l, v - o⟫ ∧ ⟪e l, v - o⟫ ≤ L l) → o ∈ convexHull ℝ (V : Set ℝ³) → (∀ l, o + L l • e l ∈ convexHull ℝ (V : Set ℝ³)) →
+    ∀ i, (∀ j, j ≠ i → (2 + √2) * L j ≤ L i) → IsRupert V
+
+/-- **The lengths at a right-angled tip of a Nopert are not very different.** The solid is as in `SixTestsForRightAnglesAtTheTip`: It has the type of the Septopert, the outer normals of the three faces that have one vertex next to the tip have positive products with the
+edges at the tip, and the three angles at the tip are right angles. If the solid is not Rupert, then each edge at the tip is at least `.2071` times as long as the shorter one of the other two, and less than `3.4143` times as long as the longer one.
+
+Why: Such a solid is in a box with a corner at the tip. So `BoxCornerWithAShortEdgeIsRupert` and `BoxCornerWithALongEdgeIsRupert` apply. The passage is not a small motion. -/
+def LengthsAtTheRightAngledTipOfANopert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (L : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ l, L l = ‖![x 0, x 1, x 2] l - x 6‖) → ¬ IsRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → (√2 - 1) / 2 * min (L j) (L k) ≤ L i ∧ L i < (2 + √2) * max (L j) (L k)
+
+/-- **The view through two piercing points.** The solid is as in `PiercingPointsOfSolidThatIsNotLocallyRupert`, and `c i = q i i / R i` are the piercing numbers. The lengths and the angles are arbitrary. For two of the three edges at the tip, `i` and `j`, look from the tip along the point `u` of
+the plane of `x 0`, `x 1`, `x 2` with the coordinates `c i`, `c j`, and `1 - c i - c j` for the third edge `k`. If the solid is not locally Rupert, then the end of the edge `i` is not higher than the end of the edge `k` in this direction. By symmetry, the same is true for the edge `j`.
+
+Why: After a small tilt, the shadow is a quadrilateral. Its corners are the ends of the edges and the vertex opposite to `k`, and the diagonal from the end of the edge `k` is in front. So its ends must be higher than those of the other one. -/
+def ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R c : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → (∀ i, c i = q i i / R i) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ u, u = c i • (![x 0, x 1, x 2] i - x 6) + c j • (![x 0, x 1, x 2] j - x 6) + (1 - c i - c j) • (![x 0, x 1, x 2] k - x 6) →
+      ⟪![x 0, x 1, x 2] i - x 6, u⟫ ≤ ⟪![x 0, x 1, x 2] k - x 6, u⟫
+
+/-- **Piercing numbers and lengths at a right-angled tip.** The solid is as in `ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert`, and the three angles at the tip are right angles. Let `W l` be the squared length of the edge from the tip to `x l`. If the solid is not locally Rupert, then
+`W i * c i ≤ W k * (1 - c i - c j)` for all six orders. So `c i` is less than `W j / (W i + W j)`: The altitude from the tip in the face with the edges `i` and `j` divides the side in this ratio. For equal lengths this is `2 c i + c j ≤ 1`, see
+`PiercingNumbersOfRightAngledSolidThatIsNotLocallyRupert`. For the squared lengths `1`, `4`, `4` it says that the piercing number of a long edge is less than `1 / 5`.
+
+Why: This is `ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert`, with the products for right angles. -/
+def PiercingNumbersAndLengthsAtARightAngledTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R c W : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → (∀ i, c i = q i i / R i) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → W i * c i ≤ W k * (1 - c i - c j) ∧ c i * (W i + W j) < W j
+
+/-- The conditions of `SixTestsForRightAnglesAtTheTip` for the order `i`, `j`, `k` and the number `r`, multiplied by `W j`, where the last one is replaced: The heights `R i` and `R j` are in the places of `1 - q i k` and `1 - q j k`. -/
+def ShortTest (q : Fin 3 → Fin 3 → ℝ) (R W : Fin 3 → ℝ) (i j k : Fin 3) (r : ℝ) : Prop :=
+  let X := 1 - q i k
+  let Y := 1 - q j k
+  let C := W j * q i j - r * W i * q i i
+  let E := r * W i * q j i - W j * q j j
+  0 < r ∧ r < 1 ∧ W j * X < C ∧ r * W i * Y < E ∧ W k * Y * (q j i + r * (q j j - Y)) < E * q j i ∧
+    (q i i + q i j - 1) * (q j i + r * q j j) * (C * R j + E * R i) <
+      (1 - r) * R i * (E * (q i j * q j i - q i i * q j j) + W k * Y * (Y * (q i i + r * q i j) - X * (q j i + r * q j j)))
+
+/-- **Two short tests together.** The solid is as in `SixTestsForRightAnglesAtTheTip`. If the short tests for the two orders `i`, `j`, `k` and `j`, `i`, `k` both succeed, each for its own number, then the solid is locally Rupert. The lengths are arbitrary.
+
+This is useful if `q i k` and `q j k` are both almost `1`. Then both sides of the last condition of `SixTestsForRightAnglesAtTheTip` are almost zero, but those of the short tests are not.
+
+Why: If `(1 - q j k) / R j ≤ (1 - q i k) / R i`, then the short test for `i`, `j`, `k` implies the full one: Multiply by `(1 - q i k) / R i`. In the other case the same is true for `j`, `i`, `k`. -/
+def TwoShortTestsForRightAnglesAtTheTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R W : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ r s : ℝ, ShortTest q R W i j k r → ShortTest q R W j i k s → IsLocallyRupert (Finset.univ.image x)
+
+end LengthsAtTheTip
+
 section ObliqueTip
 
 open scoped RealInnerProductSpace
