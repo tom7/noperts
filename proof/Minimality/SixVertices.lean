@@ -179,7 +179,7 @@ private theorem hasInwardMotion_prism_core (A B C w : ℝ³) (hdet : ⟪cross (B
   have hu₀ : ⟪N, X - C⟫ ≠ 0 := by
     rw [inner_sub_right, hNX]
     intro h0; apply hdet
-    rw [inner_sub_right]; linarith
+    rw [inner_sub_right]; linarith only [h0]
   refine hasInwardMotion_of_crossing _ {A, B, A + sA • w, B + sB • w}
     (by intro x hx; simp at hx ⊢; tauto) N c hWN (by simp) (by simp) (by simp) hind3
     (X - C) hu₀ ?_
@@ -301,7 +301,7 @@ private theorem hasInwardMotion_cappedSquarePyramid_lateral (A B C T : ℝ³)
     linarith
   have hD1γ : D1 < γ₂ := by simp only [D1]; linarith
   have hD2φ : D2 < φK := by
-    simp only [D2, φK]; nlinarith [mul_pos ht₂ hβ₁, mul_pos ht₁ hb₂]
+    simp only [D2, φK]; linarith only [mul_pos ht₂ hβ₁, mul_pos ht₁ hb₂]
   set ε := D1 * D2 / (2 * γ₂ * φK)
   have hε : 0 < ε := by positivity
   have hεγ : γ₂ * ε < D1 := by
@@ -342,7 +342,7 @@ private theorem hasInwardMotion_cappedSquarePyramid_lateral (A B C T : ℝ³)
       (β := (γ₂ * ξB - b₂) / t₂) (γ := (1 + γ₂ * ξS) / t₂) (by positivity) ?_ (by positivity)
       ?_ ?_
     · apply div_pos _ ht₂
-      simp only [ξB]; nlinarith
+      simp only [ξB]; linarith only [hεγ]
     · rw [← add_div, ← add_div, div_eq_one_iff_eq ht₂0]
       linear_combination γ₂ * hξ - hsum₂
     · simp only [X, hS]
@@ -500,10 +500,10 @@ theorem IsCappedSquarePyramid.exists_normalForm {E S₁ S₂ S₃ S₄ K : ℝ³
     have hneg : q S₃ * (l1C * l2B - l1B * l2C) < 0 := by
       rw [hid]; exact mul_neg_of_pos_of_neg h1C (by linarith)
     by_contra hc; push Not at hc
-    linarith [mul_nonneg_of_nonpos_of_nonpos q3.le (show l1C * l2B - l1B * l2C ≤ 0 by linarith)]
+    linarith [mul_nonneg_of_nonpos_of_nonpos q3.le (show l1C * l2B - l1B * l2C ≤ 0 by linarith only [hc])]
   refine ⟨l1A, -l1B, l1C, l1T, l2B, -l2C, l2T, h1A, by linarith, h1C, h1T, h2B,
-    by linarith, h2T, by linarith, by linarith,
-    by linarith [show (-l1B) * (-l2C) = l1B * l2C by ring], ?_, ?_⟩
+    by linarith only [h2C], h2T, by linarith only [hs1], by linarith only [hs2, h2A],
+    by linarith only [hconv], ?_, ?_⟩
   · rw [hK]; module
   · rw [hS, h2A]; module
 

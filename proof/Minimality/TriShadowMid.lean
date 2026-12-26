@@ -142,12 +142,12 @@ theorem triShadow_mid_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n K : �
       · exact absurd c.1 (hcam _ _ l h1).ne'
     · exact absurd h.symm (hM1 wi h1)
     · have c := oblPt_inj hρ h
-      have := hcbm 0 (m + n + 2 - wj) (by omega) (by omega); rw [hcb0] at this; linarith [c.2.1]
+      have := hcbm 0 (m + n + 2 - wj) (by omega) (by omega); rw [hcb0] at this; linarith only [h1, h2, this, c.2.1]
     · exact absurd h (hM1 wj h2)
     · omega
     · exact absurd h (hM2 _ (by omega))
     · have c := oblPt_inj hρ h
-      have := hcbm 0 (m + n + 2 - wi) (by omega) (by omega); rw [hcb0] at this; linarith [c.2.1]
+      have := hcbm 0 (m + n + 2 - wi) (by omega) (by omega); rw [hcb0] at this; linarith only [h1, h2, this, c.2.1]
     · exact absurd h.symm (hM2 _ (by omega))
     · have c := oblPt_inj hρ h
       rcases lt_trichotomy (m + n + 2 - wi) (m + n + 2 - wj) with l | l | l

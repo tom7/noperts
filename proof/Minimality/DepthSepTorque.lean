@@ -66,7 +66,7 @@ private theorem outNormal_ne_zero (hp : IsCcwPolygon p) (a : ZMod k) :
   have e1 := congrArg (fun v : ℝ² => v 1) h0
   simp [outNormal] at e0 e1
   ext i; fin_cases i
-  · simp; linarith
+  · simp; linarith only [e1]
   · simp; linarith
 
 omit [NeZero k] in
@@ -89,7 +89,7 @@ private theorem inner_lt (hp : IsCcwPolygon p) (a j : ZMod k) (hj : j ≠ a) (hj
       ⟪outNormal (p a) (p (a + 1)), p a⟫ - cross2 (p (a + 1) - p a) (p j - p a) := by
     have := inner_outNormal (p a) (p (a + 1)) (p j - p a)
     rw [inner_sub_right] at this; linarith
-  rw [e]; linarith [hp.2 a j hj hj']
+  rw [e]; linarith only [hp.2 a j hj hj']
 
 omit [NeZero k] in
 /-- `c` is the unique minimizer of `⟪n_e, ·⟫`. -/
@@ -103,13 +103,13 @@ private theorem min_unique (hp : IsCcwPolygon p) {a c : ZMod k} (h : PairInterio
     rw [inner_neg_left, inner_sub_right] at this; linarith
   refine lt_of_le_of_ne hmin fun heq => ?_
   have hk := hp.1
-  have hu : ⟪n, p j - p c⟫ = 0 := by rw [inner_sub_right]; linarith
+  have hu : ⟪n, p j - p c⟫ = 0 := by rw [inner_sub_right]; linarith only [hmin, heq]
   have hn0 : n ≠ 0 := outNormal_ne_zero hp a
   have hnn : 0 < n 0 ^ 2 + n 1 ^ 2 := by
     by_contra hle
     apply hn0
-    have h0 : n 0 = 0 := by nlinarith [sq_nonneg (n 0), sq_nonneg (n 1)]
-    have h1 : n 1 = 0 := by nlinarith [sq_nonneg (n 0), sq_nonneg (n 1)]
+    have h0 : n 0 = 0 := by nlinarith only [hle, sq_nonneg (n 1)]
+    have h1 : n 1 = 0 := by nlinarith only [hle, sq_nonneg (n 0)]
     ext i; fin_cases i <;> simp [h0, h1]
   -- key identity: `‖n‖² cross2 u v = −cross2 n u ⟪n, v⟫` when `⟪n, u⟫ = 0`
   have key : ∀ u v : ℝ², ⟪n, u⟫ = 0 →
@@ -138,10 +138,10 @@ private theorem min_unique (hp : IsCcwPolygon p) {a c : ZMod k} (h : PairInterio
   have g2 := h.2
   have a1 : 0 < cross2 n (p j - p c) := by
     by_contra hh; push Not at hh
-    nlinarith [mul_neg_of_pos_of_neg hnn c1, mul_nonneg (neg_nonneg.mpr hh) g1.le]
+    linarith only [e1, mul_neg_of_pos_of_neg hnn c1, mul_nonneg (neg_nonneg.mpr hh) g1.le]
   have a2 : cross2 n (p j - p c) < 0 := by
     by_contra hh; push Not at hh
-    nlinarith [mul_pos hnn c2, mul_nonneg hh g2.le]
+    linarith only [e2, mul_pos hnn c2, mul_nonneg hh g2.le]
   linarith
 
 end PairInterior
@@ -220,14 +220,14 @@ theorem forces_supported_of_depthSeparated
     have := PairInterior.inner_lt hp a i hh.1 hh.2
     have h3 := hcone i a
     rw [inner_sub_right] at h3
-    nlinarith
+    nlinarith only [hi, this, h3]
   have hneg : ∀ i, l i < 0 → i = c := by
     intro i hi
     by_contra hh
     have := PairInterior.min_unique hp hint hc i hh
     have h3 := hcone i c
     rw [inner_sub_right] at h3
-    nlinarith
+    nlinarith only [hi, this, h3]
   have hsupp : ∀ i, i ≠ c → i ≠ a → i ≠ a + 1 → f i = 0 := by
     intro i h1' h2' h3'
     rw [hfl i]
@@ -269,7 +269,7 @@ theorem forces_supported_of_depthSeparated
     rw [add_smul, add_smul]; exact E2.symm
   have F1 := (smul_eq_zero.mp E1').resolve_right hn0
   have F2 := (smul_eq_zero.mp E2').resolve_right hn0
-  refine ⟨-l c, l a, l (a + 1), by linarith, hla, hlb, by linarith, by linarith, ?_, hfl a, hfl _, hsupp⟩
+  refine ⟨-l c, l a, l (a + 1), by linarith, hla, hlb, by linarith only [F1], by linarith only [F2], ?_, hfl a, hfl _, hsupp⟩
   rw [hfl c, neg_smul]; simp [neg_smul]
 
 private theorem sum_support {M : Type*} [AddCommMonoid M] (hint : PairInterior p a c) (g : ZMod k → M)
@@ -298,10 +298,10 @@ theorem sum_cross2_of_depthSeparated {z : ZMod k → ℝ}
   have hss' : s = s' := by
     have := hs.symm.trans hfc
     have := (smul_left_injective ℝ hn0) this
-    linarith
+    linarith only [this]
   subst hss'
   have hD : z (a + 1) - z a ≠ 0 := by
-    rcases hint.depth_between hds with ⟨u, v⟩ | ⟨u, v⟩ <;> intro h <;> linarith
+    rcases hint.depth_between hds with ⟨u, v⟩ | ⟨u, v⟩ <;> intro h <;> linarith only [u, v, h]
   rw [sum_support hint _ (fun i a1 a2 a3 => by simp [hsupp i a1 a2 a3, cross2]) hp,
     hfa, hfb, hfc, cross2_smul_right, cross2_smul_right, cross2_smul_right, cross2_outNormal,
     cross2_outNormal, cross2_outNormal]
@@ -333,7 +333,7 @@ theorem no_balanced_zeroTorque_of_depthSeparated {z : ZMod k → ℝ}
     rcases mul_eq_zero.mp this.symm with h | h
     · exact h
     · exact absurd h hτ
-  have ha0 : α = 0 := by linarith
+  have ha0 : α = 0 := by linarith only [hα, hβ, hss, hs]
   have hb0 : β = 0 := by linarith
   intro i
   by_cases h1 : i = c

@@ -152,9 +152,9 @@ theorem hasInwardMotion_bicap_case (A P Q T : ℝ³) (hind : AffineIndependent �
   have hsumx : xA + xQ + xT = 1 := by
     simp only [xA, xT, r]; field_simp; ring
   have hβxA : β * xA < a := by
-    simp only [xA]; rw [mul_div_assoc', div_lt_iff₀ hat]; nlinarith
+    simp only [xA]; rw [mul_div_assoc', div_lt_iff₀ hat]; nlinarith only [ha, hs, hiv]
   have hβxT : β * xT < t := by
-    simp only [xT]; rw [mul_div_assoc', div_lt_iff₀ hat]; nlinarith
+    simp only [xT]; rw [mul_div_assoc', div_lt_iff₀ hat]; nlinarith only [ht, hs, hiv]
   set X := xA • A + xQ • Q + xT • T
   have hNX : ⟪N, X⟫ = c := by
     simp only [X, inner_add_right, real_inner_smul_right, hNQ, hNT, ← hc]
@@ -318,17 +318,17 @@ private theorem IsBicappedTetrahedron.exists_normalForm {A B C T K₁ K₂ : ℝ
   simp only [mul_zero, zero_add, add_zero] at e3
   have h2B : 0 < l2B := by
     by_contra hc; push Not at hc
-    linarith [mul_nonneg_of_nonpos_of_nonpos hc nB.le, mul_pos_of_neg_of_neg h2C nC]
+    linarith only [e3, mul_nonneg_of_nonpos_of_nonpos hc nB.le, mul_pos_of_neg_of_neg h2C nC]
   have hconv : l1B * l2C < l1C * l2B := by
     have hid : k B * (l1C * l2B - l1B * l2C) = l1C * (l2B * k B + l2C * k C) := by
       linear_combination l2C * e1
     have hneg : k B * (l1C * l2B - l1B * l2C) < 0 := by
       rw [hid]; exact mul_neg_of_pos_of_neg h1C (by linarith)
     by_contra hc; push Not at hc
-    linarith [mul_nonneg_of_nonpos_of_nonpos kB.le (show l1C * l2B - l1B * l2C ≤ 0 by linarith)]
-  refine ⟨l1A, -l1B, l1C, l1T, l2A, l2B, -l2C, l2T, h1A, by linarith, h1C, h1T, h2A, h2B,
-    by linarith, h2T, by linarith, by linarith,
-    by linarith [show (-l1B) * (-l2C) = l1B * l2C by ring], ?_, ?_⟩
+    linarith [mul_nonneg_of_nonpos_of_nonpos kB.le (show l1C * l2B - l1B * l2C ≤ 0 by linarith only [hc])]
+  refine ⟨l1A, -l1B, l1C, l1T, l2A, l2B, -l2C, l2T, h1A, by linarith only [h1B], h1C, h1T, h2A, h2B,
+    by linarith, h2T, by linarith only [hs1], by linarith only [hs2],
+    by linarith only [hconv], ?_, ?_⟩
   · rw [hK₁]; module
   · rw [hK₂]; module
 

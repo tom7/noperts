@@ -160,8 +160,8 @@ theorem edgePair_nws {v w a b c : ℝ³}
     simp only [det3_expand, PiLp.sub_apply]; ring
   have hsm : SegMeet v c a b (w - v) := by
     refine segMeet_of_sides ?_ ?_
-    · rw [i1, i2]; nlinarith
-    · rw [i3, i4]; nlinarith
+    · rw [i1, i2]; nlinarith only [q₁, q₃]
+    · rw [i3, i4]; nlinarith only [q₂, q₄]
   have hL : det3 (b - a) (c - a) (w - v) ≠ 0 := by rw [i4]; linarith
   obtain ⟨s, t, μ, hs0, hs1, ht0, ht1, h⟩ := segMeet_strict hsm (by rw [i1]; linarith)
     (by rw [i2]; linarith) (by rw [i3]; linarith) (by rw [i4]; linarith)
@@ -178,8 +178,8 @@ theorem edgePair_nws {v w a b c : ℝ³}
   refine edgePair_nws_core (E := ⟪a, u⟫ + t * (⟪b, u⟫ - ⟪a, u⟫))
     (Dv := ⟪v, u⟫ + s * (⟪c, u⟫ - ⟪v, u⟫)) (Dw := ⟪w, u⟫ + s * (⟪c, u⟫ - ⟪w, u⟫)) ?_ ?_
     (between_of_param ht0 ht1) (between_of_param hs0 hs1) (between_of_param hs0 hs1) h3
-  · nlinarith [mul_nonneg hμ0 huu.le]
-  · rw [hw]; nlinarith [mul_nonneg (show 0 ≤ 1 - s - μ by linarith) huu.le]
+  · linarith only [i5, mul_nonneg hμ0 huu.le]
+  · rw [hw]; linarith only [i5, mul_nonneg (show 0 ≤ 1 - s - μ by linarith) huu.le]
 
 /-! ### The Rupert form with ties -/
 

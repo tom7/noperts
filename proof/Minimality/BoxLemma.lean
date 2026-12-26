@@ -27,7 +27,7 @@ theorem PosComb.convex (V : Finset ℝ³) (R₂ : Matrix (Fin 3) (Fin 3) ℝ) :
     rcases ha.eq_or_lt with rfl | ha'
     · have : b = 1 := by linarith
       subst this; simpa using h2
-    · nlinarith [mul_pos ha' h1, mul_nonneg hb h2.le]
+    · linarith only [mul_pos ha' h1, mul_nonneg hb h2.le]
   · simp only [Finset.sum_add_distrib, ← Finset.mul_sum, hμ1, hν1]; linarith
   · show a • p + b • q = _
     rw [hp, hq, Finset.smul_sum, Finset.smul_sum, ← Finset.sum_add_distrib]

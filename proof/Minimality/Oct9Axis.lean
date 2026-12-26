@@ -137,7 +137,7 @@ theorem axis_orient_ne {t t' x x' y y' : ℝ³} (h : IsOctahedron t t' x x' y y'
   have f₂x' := hf₂ x' (by simp) (Ne.symm ht'x') (Ne.symm hxx') hx'y
   have hDt := det3_zero_of_combo_ref (fun y z => hN₁ y z) (fun y z => hN₂ y z) f₁x f₁y f₂x f₂y
     (α := -f₂ t) (β := -f₁ t') (by rw [← hN₁, ← hN₂, f₁t, f₂t']; ring) (r := x') (w := t) h0
-    (by nlinarith)
+    (by nlinarith only [f₁t', f₂t, f₁x', f₂x'])
   rw [det3_sub_left_eq] at hDt
   have hc := cross_ne_zero_of_affine (fun y z => hN₂ y z) hxy f₂x f₂y f₂t
   have := affine_zero_of_coplanar (fun y z => hN₁ y z) f₁x f₁y f₁t hc hDt
@@ -192,21 +192,21 @@ private theorem NWS4_of_crossing {z₀ z₁ z₂ z₃ a b c d : ℝ} (ha : 0 < a
   · constructor
     · by_contra hcon; push Not at hcon
       obtain ⟨h1, h2, -, -⟩ := hcon
-      nlinarith [mul_le_mul_of_nonneg_left h1 hc, mul_le_mul_of_nonneg_left h2 hd, mul_lt_mul_of_pos_left h hb, mul_lt_mul_of_pos_left h ha,
-        (by rw [hab] : (a + b) * z₀ = (c + d) * z₀), (by rw [hab] : (a + b) * z₂ = (c + d) * z₂)]
+      linarith only [hz, mul_le_mul_of_nonneg_left h1 hc, mul_le_mul_of_nonneg_left h2 hd, mul_lt_mul_of_pos_left h hb,
+        (by rw [hab] : (a + b) * z₀ = (c + d) * z₀)]
     · by_contra hcon; push Not at hcon
       obtain ⟨-, -, h3, h4⟩ := hcon
-      nlinarith [mul_le_mul_of_nonneg_left h3 hc, mul_le_mul_of_nonneg_left h4 hd, mul_lt_mul_of_pos_left h hb, mul_lt_mul_of_pos_left h ha,
-        (by rw [hab] : (a + b) * z₀ = (c + d) * z₀), (by rw [hab] : (a + b) * z₂ = (c + d) * z₂)]
+      linarith only [hz, mul_le_mul_of_nonneg_left h3 hc, mul_le_mul_of_nonneg_left h4 hd, mul_lt_mul_of_pos_left h ha,
+        (by rw [hab] : (a + b) * z₂ = (c + d) * z₂)]
   · constructor
     · by_contra hcon; push Not at hcon
       obtain ⟨-, -, h3, h4⟩ := hcon
-      nlinarith [mul_le_mul_of_nonneg_left h3 hc, mul_le_mul_of_nonneg_left h4 hd, mul_lt_mul_of_pos_left h hb, mul_lt_mul_of_pos_left h ha,
-        (by rw [hab] : (a + b) * z₀ = (c + d) * z₀), (by rw [hab] : (a + b) * z₂ = (c + d) * z₂)]
+      linarith only [hz, mul_le_mul_of_nonneg_left h3 hc, mul_le_mul_of_nonneg_left h4 hd, mul_lt_mul_of_pos_left h ha,
+        (by rw [hab] : (a + b) * z₂ = (c + d) * z₂)]
     · by_contra hcon; push Not at hcon
       obtain ⟨h1, h2, -, -⟩ := hcon
-      nlinarith [mul_le_mul_of_nonneg_left h1 hc, mul_le_mul_of_nonneg_left h2 hd, mul_lt_mul_of_pos_left h hb, mul_lt_mul_of_pos_left h ha,
-        (by rw [hab] : (a + b) * z₀ = (c + d) * z₀), (by rw [hab] : (a + b) * z₂ = (c + d) * z₂)]
+      linarith only [hz, mul_le_mul_of_nonneg_left h1 hc, mul_le_mul_of_nonneg_left h2 hd, mul_lt_mul_of_pos_left h hb,
+        (by rw [hab] : (a + b) * z₀ = (c + d) * z₀)]
 
 private theorem det3_L_identity (x y x' y' w : ℝ³) :
     det3 (y - x) (x' - x) (det3 (x' - y) (y' - y) w • x - det3 (x' - x) (y' - x) w • y +

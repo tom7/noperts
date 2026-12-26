@@ -305,19 +305,19 @@ theorem hasInwardMotion_triShadow_nm (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) 
       · exact l
       · exact absurd c.1 (hcam _ _ l h1).ne'
     · exact absurd h.symm (hM1ne wi h1)
-    · have c := oblPt_inj hρ h; linarith [c.2.1]
+    · have c := oblPt_inj hρ h; linarith only [hBpos, h1, h2, c.2.1]
     · have c := oblPt_inj hρ h
-      have := hcbm 0 (m + n + 3 - wj) (by omega) (by omega); rw [hcb0] at this; linarith [c.2.1]
+      have := hcbm 0 (m + n + 3 - wj) (by omega) (by omega); rw [hcb0] at this; linarith only [h1, h2, this, c.2.1]
     · exact absurd h (hM1ne wj h2)
     · omega
-    · have c := oblPt_inj hρ h; linarith [c.1]
-    · have c := oblPt_inj hρ h; linarith [c.1]
+    · have c := oblPt_inj hρ h; linarith only [hApos, h1, h2, c.1]
+    · have c := oblPt_inj hρ h; linarith only [hApos, h1, h2, c.1]
     · have c := oblPt_inj hρ h; linarith [c.2.1]
-    · have c := oblPt_inj hρ h; linarith [c.1]
+    · have c := oblPt_inj hρ h; linarith only [hApos, h1, h2, c.1]
     · omega
     · exact absurd h (hM2ne _ (by omega) (by omega))
     · have c := oblPt_inj hρ h
-      have := hcbm 0 (m + n + 3 - wi) (by omega) (by omega); rw [hcb0] at this; linarith [c.2.1]
+      have := hcbm 0 (m + n + 3 - wi) (by omega) (by omega); rw [hcb0] at this; linarith only [h1, h2, this, c.2.1]
     · have c := oblPt_inj hρ h; linarith [c.1]
     · exact absurd h.symm (hM2ne _ (by omega) (by omega))
     · have c := oblPt_inj hρ h
@@ -510,7 +510,7 @@ theorem hasInwardMotion_triShadow_nm (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) 
       rw [show j - 1 + 1 = j by omega] at hc
       have := chain_notmin (s := s) (y0 := dz (j - 1)) (y1 := dz j) (y2 := dz (j + 1))
         (hcbm (j - 1) j (by omega) (by omega)) (hcbm j (j + 1) (by omega) (by omega))
-        (by linarith)
+        (by linarith only [hc])
       exact this.symm
     · rw [show (1 : ZMod (m + n + 3)) = ((1 : ℕ) : ZMod (m + n + 3)) by simp,
         show (0 : ZMod (m + n + 3)) = ((0 : ℕ) : ZMod (m + n + 3)) by simp,

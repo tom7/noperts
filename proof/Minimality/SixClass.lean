@@ -104,10 +104,10 @@ private theorem g_I_III {l m : ℝ³ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : 0 <
     (hzl : l z < 0) (_hzm : 0 < m z) : galeD l m z x < 0 := by
   have e1 : -(b * m x) < a * l x := by linarith
   have e2 : -(a * l z) < b * m z := by linarith
-  have p1 : 0 < -(b * m x) := by nlinarith
-  have p2 : 0 < -(a * l z) := by nlinarith
+  have p1 : 0 < -(b * m x) := by nlinarith only [hb, hxm]
+  have p2 : 0 < -(a * l z) := by nlinarith only [ha, hzl]
   have h := mul_lt_mul'' e1 e2 p1.le p2.le
-  have key : 0 < (a * b) * (l x * m z - m x * l z) := by nlinarith
+  have key : 0 < (a * b) * (l x * m z - m x * l z) := by linarith only [h]
   have hab : 0 < a * b := mul_pos ha hb
   have : 0 < l x * m z - m x * l z := (pos_iff_pos_of_mul_pos key).mp hab
   simp only [galeD]; linarith
@@ -119,7 +119,7 @@ private theorem nf_class {l m : ℝ³ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : 0 
       (l X < 0 ∧ 0 < m X) := by
   rcases lt_trichotomy (l X) 0 with h1 | h1 | h1 <;>
     rcases lt_trichotomy (m X) 0 with h2 | h2 | h2
-  · nlinarith [mul_neg_of_pos_of_neg ha h1, mul_neg_of_pos_of_neg hb h2]
+  · linarith only [h, mul_neg_of_pos_of_neg ha h1, mul_neg_of_pos_of_neg hb h2]
   · rw [h2, mul_zero, add_zero] at h; nlinarith [mul_neg_of_pos_of_neg ha h1]
   · exact Or.inr (Or.inr (Or.inr (Or.inr ⟨h1, h2⟩)))
   · rw [h1, mul_zero, zero_add] at h; nlinarith [mul_neg_of_pos_of_neg hb h2]
@@ -200,11 +200,11 @@ private theorem NF.case_bicap₁ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m :
   have gEW : ∀ X, galeD l m E X = l X := fun X => by simp only [galeD, lE, mE]; ring
   have gED : galeD l m E D = -1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have gDE : galeD l m D E = 1 := by simp only [galeD, lD, mD, lE, mE]; ring
-  have sQP : galeD l m Q P < 0 := by simp only [galeD]; nlinarith [hQl, hQm, hPl, hPm]
-  have sRP : galeD l m R P < 0 := by simp only [galeD]; nlinarith [hRl, hRm, hPl, hPm]
+  have sQP : galeD l m Q P < 0 := by simp only [galeD]; nlinarith only [ha, HP, HQ, hPm, hQm]
+  have sRP : galeD l m R P < 0 := by simp only [galeD]; nlinarith only [ha, HP, HR, hPm, hRm]
   have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPl hPm hSl hSm
-  have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith [hSl, hSm, hQl, hQm]
-  have sSR : galeD l m S R < 0 := by simp only [galeD]; nlinarith [hSl, hSm, hRl, hRm]
+  have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HS, hQl, hSl]
+  have sSR : galeD l m S R < 0 := by simp only [galeD]; nlinarith only [hb, HR, HS, hRl, hSl]
   have hVs : V = {Q, P, S, R, E, D} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
   exact hasInwardMotion_bicappedTetrahedron ⟨
@@ -254,11 +254,11 @@ private theorem NF.case_bicap₂ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m :
   have gEW : ∀ X, galeD l m E X = l X := fun X => by simp only [galeD, lE, mE]; ring
   have gED : galeD l m E D = -1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have gDE : galeD l m D E = 1 := by simp only [galeD, lD, mD, lE, mE]; ring
-  have sQP : galeD l m Q P < 0 := by simp only [galeD]; nlinarith [hQl, hQm, hPl, hPm]
+  have sQP : galeD l m Q P < 0 := by simp only [galeD]; nlinarith only [ha, HP, HQ, hPm, hQm]
   have sRP : galeD l m R P < 0 := g_I_III ha hb HP HR hPl hPm hRl hRm
-  have sRQ : galeD l m R Q < 0 := by simp only [galeD]; nlinarith [hRl, hRm, hQl, hQm]
+  have sRQ : galeD l m R Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HR, hQl, hRl]
   have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPl hPm hSl hSm
-  have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith [hSl, hSm, hQl, hQm]
+  have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HS, hQl, hSl]
   have hVs : V = {R, D, Q, S, E, P} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
   exact hasInwardMotion_bicappedTetrahedron ⟨
@@ -309,9 +309,9 @@ private theorem NF.case_T4 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
   have gED : galeD l m E D = -1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have gDE : galeD l m D E = 1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have sRP : galeD l m R P < 0 := g_I_III ha hb HP HR hPl hPm hRl hRm
-  have sRQ : galeD l m R Q < 0 := by simp only [galeD]; nlinarith [hRl, hRm, hQl, hQm]
+  have sRQ : galeD l m R Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HR, hQl, hRl]
   have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPl hPm hSl hSm
-  have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith [hSl, hSm, hQl, hQm]
+  have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HS, hQl, hSl]
   have hVs : V = {R, D, Q, S, E, P} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
   exact hasInwardMotion_T4 ⟨
@@ -359,10 +359,10 @@ private theorem NF.case_T5 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
   have gEW : ∀ X, galeD l m E X = l X := fun X => by simp only [galeD, lE, mE]; ring
   have gED : galeD l m E D = -1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have gDE : galeD l m D E = 1 := by simp only [galeD, lD, mD, lE, mE]; ring
-  have sRP : galeD l m R P < 0 := by simp only [galeD]; nlinarith [hRl, hRm, hPl, hPm]
+  have sRP : galeD l m R P < 0 := by simp only [galeD]; nlinarith only [ha, HP, HR, hPm, hRm]
   have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPl hPm hSl hSm
-  have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith [hSl, hSm, hQl, hQm]
-  have sSR : galeD l m S R < 0 := by simp only [galeD]; nlinarith [hSl, hSm, hRl, hRm]
+  have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HS, hQl, hSl]
+  have sSR : galeD l m S R < 0 := by simp only [galeD]; nlinarith only [hb, HR, HS, hRl, hSl]
   have hVs : V = {Q, P, R, E, S, D} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
   exact hasInwardMotion_cappedSquarePyramid_all ⟨
@@ -410,9 +410,9 @@ private theorem NF.case_T3 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
   have gEW : ∀ X, galeD l m E X = l X := fun X => by simp only [galeD, lE, mE]; ring
   have gED : galeD l m E D = -1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have gDE : galeD l m D E = 1 := by simp only [galeD, lD, mD, lE, mE]; ring
-  have sRP : galeD l m R P < 0 := by simp only [galeD]; nlinarith [hRl, hRm, hPl, hPm]
+  have sRP : galeD l m R P < 0 := by simp only [galeD]; nlinarith only [hb, HP, HR, hPl, hRl]
   have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPl hPm hSl hSm
-  have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith [hSl, hSm, hQl, hQm]
+  have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HS, hQl, hSl]
   have hVs : V = {R, D, P, E, Q, S} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
   exact hasInwardMotion_T3 ⟨
@@ -451,11 +451,11 @@ private theorem NF.hasInwardMotion_core {V : Finset ℝ³} {D E P Q R S : ℝ³}
   obtain ⟨a, b, ha, hb, HP, HQ, HR, HS⟩ := h.H
   have cP : 0 < l P ∧ m P < 0 := by
     refine ⟨?_, hP⟩
-    have : 0 < a * l P := by nlinarith [mul_neg_of_pos_of_neg hb hP]
+    have : 0 < a * l P := by linarith only [HP, mul_neg_of_pos_of_neg hb hP]
     exact (pos_iff_pos_of_mul_pos this).mp ha
   have cS : l S < 0 ∧ 0 < m S := by
     refine ⟨hS, ?_⟩
-    have : 0 < b * m S := by nlinarith [mul_neg_of_pos_of_neg ha hS]
+    have : 0 < b * m S := by linarith only [HS, mul_neg_of_pos_of_neg ha hS]
     exact (pos_iff_pos_of_mul_pos this).mp hb
   have mS : S ∈ V := by rw [h.eq]; simp
   have mP : P ∈ V := by rw [h.eq]; simp
@@ -547,7 +547,7 @@ theorem NF.hasInwardMotion {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
     · exact hc.2.2.1
     · exact hc.2.2.2
   have no : ∀ X, 0 < a * l X + b * m X → m X < 0 → l X < 0 → False := fun X hX h1 h2 => by
-    nlinarith [mul_neg_of_pos_of_neg ha h2, mul_neg_of_pos_of_neg hb h1]
+    linarith only [hX, mul_neg_of_pos_of_neg ha h2, mul_neg_of_pos_of_neg hb h1]
   rcases hm4 with h1 | h1 | h1 | h1 <;> rcases hl4 with h2 | h2 | h2 | h2
   -- `m P < 0`
   · exact absurd h2 (fun h2 => no P HP h1 h2)
@@ -738,9 +738,9 @@ private theorem exists_NF_of_split {V : Finset ℝ³} (hS : Six V) {D E P Q R S 
     linear_combination μ D * hbs + μ E * hcs + sμ - hkQ - hkR - hkS
   refine ⟨l, m, ⟨hS, hV, hnd, ⟨?_, ?_⟩, ⟨?_, ?_⟩, lD, mD, lE, mE,
     μ D, μ E, hD, hE, ?_, ?_, ?_, ?_⟩⟩
-  · rw [hV, sum_six hnd, lD, lE, lP, lQ, lR, lS]; linarith
+  · rw [hV, sum_six hnd, lD, lE, lP, lQ, lR, lS]; linarith only [hbs]
   · rw [hV, sum_six hnd, lD, lE, lP, lQ, lR, lS, hbD]; module
-  · rw [hV, sum_six hnd, mD, mE, mP, mQ, mR, mS]; linarith
+  · rw [hV, sum_six hnd, mD, mE, mP, mQ, mR, mS]; linarith only [hcs]
   · rw [hV, sum_six hnd, mD, mE, mP, mQ, mR, mS, hcE]; module
   · rw [lP, mP]; linarith
   · rw [lQ, mQ]; linarith

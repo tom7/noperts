@@ -33,7 +33,7 @@ private theorem segment_ext {p q Y N : ℝ³} (hY : Y ∈ segment ℝ p q) (hp :
     (hq : ⟪N, q⟫ ≤ ⟪N, Y⟫) : Y = p ∨ Y = q ∨ (⟪N, p⟫ = ⟪N, Y⟫ ∧ ⟪N, q⟫ = ⟪N, Y⟫) := by
   obtain ⟨α, β, hα, hβ, hαβ, rfl⟩ := hY
   rcases hα.eq_or_lt with hα0 | hα0
-  · right; left; rw [← hα0, show β = 1 by linarith]; simp
+  · right; left; rw [← hα0, show β = 1 by linarith only [hα, hαβ, hα0]]; simp
   rcases hβ.eq_or_lt with hβ0 | hβ0
   · left; rw [← hβ0, show α = 1 by linarith]; simp
   right; right
@@ -158,14 +158,14 @@ theorem classify_face {V : Finset ℝ³} {k : ℕ} (hk : 2 ≤ k) (R : ZMod k �
     have := (hext m).2
     rw [show Y - Y' = -(r • N) by rw [← hYr]; abel, inner_neg_left, real_inner_smul_left,
       inner_sub_right] at this
-    linarith
+    linarith only [this]
   rcases lt_or_gt_of_ne hr with hr | hr
   · -- `Y` on the face, `Y'` far
-    have hmax : ∀ m, ⟪N, R m⟫ ≤ ⟪N, Y⟫ := fun m => by nlinarith [e2 m]
+    have hmax : ∀ m, ⟪N, R m⟫ ≤ ⟪N, Y⟫ := fun m => by nlinarith only [hr, e2 m]
     have hmin : ∀ m, ⟪N, Y'⟫ ≤ ⟪N, R m⟫ := fun m => by nlinarith [e1 m]
     obtain ⟨hF, hFmin⟩ := far_end hk R hRinj hcR hbR hlow hY' hmin
     exact ⟨Y, face_end hk R hRinj hRV hle hv hvR htop hY hmax, Y', hF, r, hr.ne, hYr, hFmin⟩
-  · have hmax : ∀ m, ⟪N, R m⟫ ≤ ⟪N, Y'⟫ := fun m => by nlinarith [e1 m]
+  · have hmax : ∀ m, ⟪N, R m⟫ ≤ ⟪N, Y'⟫ := fun m => by nlinarith only [hr, e1 m]
     have hmin : ∀ m, ⟪N, Y⟫ ≤ ⟪N, R m⟫ := fun m => by nlinarith [e2 m]
     obtain ⟨hF, hFmin⟩ := far_end hk R hRinj hcR hbR hlow hY hmin
     refine ⟨Y', face_end hk R hRinj hRV hle hv hvR htop hY' hmax, Y, hF, -r,

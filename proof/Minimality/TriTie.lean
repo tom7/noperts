@@ -119,8 +119,8 @@ theorem triShadow_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
       · exact absurd c.1 (hcam _ _ l h2).ne
       · exact l
       · exact absurd c.1 (hcam _ _ l h1).ne'
-    · have := hcbm 0 (m + n + 1 - wj) (by omega) (by omega); rw [hcb0] at this; linarith [c.2.1]
-    · have := hcbm 0 (m + n + 1 - wi) (by omega) (by omega); rw [hcb0] at this; linarith [c.2.1]
+    · have := hcbm 0 (m + n + 1 - wj) (by omega) (by omega); rw [hcb0] at this; linarith only [h1, h2, this, c.2.1]
+    · have := hcbm 0 (m + n + 1 - wi) (by omega) (by omega); rw [hcb0] at this; linarith only [h1, h2, this, c.2.1]
     · rcases lt_trichotomy (m + n + 1 - wi) (m + n + 1 - wj) with l | l | l
       · exact absurd c.2.1 (hcbm _ _ l (by omega)).ne
       · omega

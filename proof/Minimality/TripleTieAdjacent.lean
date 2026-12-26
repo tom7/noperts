@@ -112,12 +112,12 @@ theorem TieFrame.decomp {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e : ℝ³} (F : T
     rw [hw]
     refine eq_zero_of_perp3 hk F.he hn1e hn2e ?_ ?_ ?_
     · simp only [inner_sub_right, real_inner_smul_right, g1y, g1p, g1q, hn1e]
-      linarith
+      linarith only [hmq]
     · simp only [inner_sub_right, real_inner_smul_right, g2y, g2p, g2q, hn2e]
-      linarith
+      linarith only [hlp]
     · simp only [inner_sub_right, real_inner_smul_right, real_inner_comm y e, real_inner_comm v e,
         real_inner_comm p e, real_inner_comm q e, F.tp, F.tq]
-      linarith
+      linarith only [hte]
   exact (sub_eq_zero.mp hz)
 
 /-- Any affine functional in the frame: `φ y = φ v + λ (φ p - φ v) + μ (φ q - φ v) + t d`. -/
@@ -179,7 +179,7 @@ private theorem TieFrame.cross_pos {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v p q e : �
   set ta := (⟪a, e⟫ - ⟪v, e⟫) / ⟪e, e⟫
   set sb := (⟪b, e⟫ - ⟪v, e⟫) / ⟪e, e⟫
   set d := φ (v + e) - φ v
-  have h1 : 0 < ta * d := by nlinarith only [mul_pos hl0 (neg_pos.mpr hφv), A, hφv, hl2, hφp, hl0]
+  have h1 : 0 < ta * d := by nlinarith only [hφv, hφp, hl0, hl2, A]
   have h2 : 0 < sb * d := by nlinarith only [mul_pos hm0 (neg_pos.mpr hφv), B, hφv, hm2, hφq, hm0]
   have h3 : 0 < ta * sb := by
     by_contra hc

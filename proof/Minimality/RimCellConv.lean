@@ -65,7 +65,7 @@ private theorem omega_key (u d a b w : Fin 3 → ℝ) (hα : 0 < omega u d a) (h
   have h2 := mul_neg_of_pos_of_neg hα h1
   have h3 := mul_nonneg hβ.le hγ
   rw [hw] at hP
-  nlinarith
+  linarith only [hP, h2, h3]
 
 theorem two_ne {k : ℕ} (hk : 3 ≤ k) (i : ZMod k) : i + 2 ≠ i ∧ i + 2 ≠ i + 1 := by
   constructor
@@ -224,7 +224,7 @@ theorem strict_of_conv_path {k : ℕ} [NeZero k] (hk : 3 ≤ k) (y : ZMod k → 
     have := hc i
     rcases eq_or_lt_of_le h0 with h | h
     · rw [← h]; nlinarith
-    · nlinarith [mul_pos h (hc i), mul_nonneg (sub_nonneg.mpr h1) (hp1 i).le]
+    · linarith only [mul_pos h (hc i), mul_nonneg (sub_nonneg.mpr h1) (hp1 i).le]
   have hS : IsClopen (u ⁻¹' O) := by
     refine ⟨?_, hO.preimage hu⟩
     have : u ⁻¹' O = u ⁻¹' C := by

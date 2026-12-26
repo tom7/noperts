@@ -125,7 +125,7 @@ private theorem hasInwardMotion_pair_f0 {a a' b b' c c' : ℝ³} (h : IsOctahedr
   have hab : 0 < galeD G.l G.m a b := pos_of_mul_neg_neg (by linarith) hac
   have hab' : 0 < galeD G.l G.m a b' := pos_of_mul_pos_pos a1 hab
   have hb'c : 0 < galeD G.l G.m b' c := by
-    rw [anti]; linarith [neg_of_mul_pos_neg (by linarith : 0 < galeD G.l G.m c b *
+    rw [anti]; linarith [neg_of_mul_pos_neg (by linarith only [c2] : 0 < galeD G.l G.m c b *
       galeD G.l G.m c b') hcb]
   have hb'a : galeD G.l G.m b' a < 0 := neg_of_mul_neg_pos b3 hb'c
   have hb'a' : galeD G.l G.m b' a' < 0 := neg_of_mul_pos_neg b1 hb'a
@@ -140,8 +140,8 @@ private theorem hasInwardMotion_pair_f0 {a a' b b' c c' : ℝ³} (h : IsOctahedr
   have hF0c' := hF0 c'
   rw [self] at sc hF0c
   have hcc' := anti c c'
-  have hfl' : G.l a' + G.l b' + G.l c' = 0 := by linarith [hl.sum, hf.1]
-  have hfm' : G.m a' + G.m b' + G.m c' = 0 := by linarith [hm.sum, hf.2]
+  have hfl' : G.l a' + G.l b' + G.l c' = 0 := by linarith only [hl.sum, hf.1]
+  have hfm' : G.m a' + G.m b' + G.m c' = 0 := by linarith only [hm.sum, hf.2]
   have hb'c'0 : galeD G.l G.m b' c' ≠ 0 := hb'c'.ne'
   have hnd := F.nodup
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
@@ -174,7 +174,7 @@ private theorem hasInwardMotion_pair_f0 {a a' b b' c c' : ℝ³} (h : IsOctahedr
     · left; rwa [finset_perm_a'b'] at r₂
     · left
       have := hasInwardMotion_of_touching_pair h.perm₂₃.perm₁₂.perm₂₃
-        (by rw [inner_sub_left]; linarith [t₁.1]) (by rw [inner_sub_left]; linarith [t₂.1])
+        (by rw [inner_sub_left]; linarith only [t₁.1]) (by rw [inner_sub_left]; linarith only [t₂.1])
       exact hasInwardMotion_congr_set this finset_perm_cba
     · right; right; exact l₂
   · right; left; exact l₁
@@ -237,7 +237,7 @@ private theorem hasInwardMotion_octahedron_parallel_core {a a' b b' c c' : ℝ³
     intro h0
     have := T.hN a a'
     rw [h0, inner_zero_left, T.hP] at this
-    linarith [T.neg a (by simp) haa' hab'' hac'']
+    linarith only [this, T.neg a (by simp) haa' hab'' hac'']
   have topPerp : ∀ d : ℝ³, ⟪d, b' - a'⟫ = 0 → ⟪d, c' - a'⟫ = 0 →
       ⟪d, b - a⟫ = 0 ∧ ⟪d, c - a⟫ = 0 := by
     intro d h1 h2

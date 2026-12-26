@@ -122,16 +122,16 @@ theorem pole_signs {t t' e e' g g' : ℝ³} (F : OctFacets t t' e e' g g') {L : 
   have n3g' := F.a'b'c.neg g' (by simp) (Ne.symm ht'g') (Ne.symm he'g') (Ne.symm hgg')
   have n4e := F.a'b'c'.neg e (by simp) (Ne.symm ht'e) hee' heg'
   have n4g := F.a'b'c'.neg g (by simp) (Ne.symm ht'g) (Ne.symm he'g) hgg'
-  obtain ⟨s1, z1⟩ := pair_sign (L₁ := L e') (L₂ := L g') (by linarith) n1e' n1g'
+  obtain ⟨s1, z1⟩ := pair_sign (L₁ := L e') (L₂ := L g') (by linarith only [r1]) n1e' n1g'
   obtain ⟨s2, z2⟩ := pair_sign (L₁ := L e') (L₂ := L g) (by linarith) n2e' n2g
-  obtain ⟨s3, z3⟩ := pair_sign (L₁ := L e) (L₂ := L g') (by linarith) n3e n3g'
-  obtain ⟨s4, z4⟩ := pair_sign (L₁ := L e) (L₂ := L g) (by linarith) n4e n4g
+  obtain ⟨s3, z3⟩ := pair_sign (L₁ := L e) (L₂ := L g') (by linarith only [r3]) n3e n3g'
+  obtain ⟨s4, z4⟩ := pair_sign (L₁ := L e) (L₂ := L g) (by linarith only [r4]) n4e n4g
   have hs := hL.sum
   rw [h0] at hs
   have he' : L e' ≠ 0 := by
     intro h'
     have a1 := z1.mp h'; have a2 := z2.mp h'; have a4 := z4.mpr a2
-    apply hκ; linarith
+    apply hκ; linarith only [hs, h', a1, a2, a4]
   have hg' : L g' ≠ 0 := fun h' => he' (z1.mpr h')
   have hg : L g ≠ 0 := fun h' => he' (z2.mpr h')
   have he : L e ≠ 0 := fun h' => hg (z4.mp h')
@@ -171,9 +171,8 @@ theorem not_bad_of_dep {x x' y y' p p' : ℝ³} {L : ℝ³ → ℝ} (hL : IsDep 
   rw [hxv] at hφ
   have hsM : (L x + L y + L y' + L p + L p') * M = 0 := by
     rw [show L x + L y + L y' + L p + L p' = 0 by linarith, zero_mul]
-  linarith [mul_le_mul_of_nonneg_left hpM hp, mul_le_mul_of_nonneg_left hp'M hp',
-    mul_le_mul_of_nonpos_left hy'M hy', mul_le_mul_of_nonpos_left hyM hxy',
-    mul_neg_of_neg_of_pos hx hn]
+  linarith only [hφ, hsM, mul_le_mul_of_nonneg_left hpM hp, mul_le_mul_of_nonneg_left hp'M hp', mul_le_mul_of_nonpos_left hy'M hy',
+    mul_le_mul_of_nonpos_left hyM hxy', mul_neg_of_neg_of_pos hx hn]
 
 /-- **Pole coordinates (one facet).**  A dependency `μ` vanishing at `p'`, applied to
 the facet `x' y' p`, compares the two other values. -/
@@ -191,10 +190,10 @@ theorem facet_lt_of_dep {x x' y y' p p' : ℝ³} {L : ℝ³ → ℝ} (hL : IsDep
   have ny := G.neg y hyV (Ne.symm hx'y) hyy' hyp
   have e : L x * (G.f x - G.f y) = -(L x + L y) * G.f y := by linarith
   rcases lt_or_gt_of_ne (show L x ≠ 0 by rintro h; simp [h] at hs) with h | h
-  · have : 0 < L x + L y := by nlinarith
-    nlinarith
-  · have : L x + L y < 0 := by nlinarith
-    nlinarith
+  · have : 0 < L x + L y := by nlinarith only [hs, h]
+    nlinarith only [r, ny, h, this]
+  · have : L x + L y < 0 := by nlinarith only [hs, h]
+    nlinarith only [r, ny, h, this]
 
 /-- Cramer's rule in `det3` form. -/
 theorem cramer (e₁ e₂ e₃ v : ℝ³) :
@@ -535,13 +534,13 @@ private theorem hasInwardMotion_gale_core {a a' b b' c c' : ℝ³} (h : IsOctahe
   have hndb := (F.perm₁₂.swap₃).nodup
   have hnda := (F.swap₁.swap₂.swap₃).nodup
   have hq₁ := facet_lt_of_dep (hl.galeD hm c).perm₁₂.swap₃ (F.perm₁₂.swap₃).a'b'c (by simp)
-    (by simp) hndb (self c) (by nlinarith)
+    (by simp) hndb (self c) (by nlinarith only [hfc, hcb])
   have hq₂ := facet_lt_of_dep (hl.galeD hm c').perm₁₂ (F.perm₁₂.swap₃).a'b'c' (by simp)
-    (by simp) (F.perm₁₂).nodup (self c') (by nlinarith)
+    (by simp) (F.perm₁₂).nodup (self c') (by nlinarith only [hκc, hfc', d3, hc'a, hcc'])
   have hr₁ := facet_lt_of_dep (hl.galeD hm c).swap₁.swap₂.swap₃ (F.swap₁.swap₂.swap₃).a'b'c
-    (by simp) (by simp) hnda (self c) (by nlinarith)
+    (by simp) (by simp) hnda (self c) (by nlinarith only [hκc, hfc, hU, c1, sc])
   have hr₂ := facet_lt_of_dep (hl.galeD hm c').swap₁.swap₂ (F.swap₁.swap₂.swap₃).a'b'c'
-    (by simp) (by simp) (F.swap₁.swap₂).nodup (self c') (by nlinarith)
+    (by simp) (by simp) (F.swap₁.swap₂).nodup (self c') (by nlinarith only [hfc', d1, hc'a, sc'])
   have hnd := F.nodup
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false,
     not_or, List.nodup_nil, and_true] at hnd
@@ -556,7 +555,7 @@ private theorem hasInwardMotion_gale_core {a a' b b' c c' : ℝ³} (h : IsOctahe
   · by_cases ht₂ : ⟪c', b' - a'⟫ = ⟪c, b' - a'⟫ ∧ ⟪c, b' - a'⟫ = ⟪b, b' - a'⟫ ∧
         ⟪b, b' - a'⟫ < ⟪b', b' - a'⟫
     · have := hasInwardMotion_of_touching_pair h.perm₂₃.perm₁₂.perm₂₃.swap₁
-        (by rw [inner_sub_left]; linarith [ht₁.1]) (by rw [inner_sub_left]; linarith [ht₂.1])
+        (by rw [inner_sub_left]; linarith only [ht₁.1]) (by rw [inner_sub_left]; linarith only [ht₂.1])
       rwa [finset_perm_c'c] at this
     · have := hasInwardMotion_quad_edge F.swap₁.swap₂.swap₃ hr₁ hr₂ hgood₂ ht₂
       rwa [finset_perm_a'b'] at this

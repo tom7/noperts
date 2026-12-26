@@ -192,12 +192,12 @@ theorem hasInwardMotion_vertex_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 
     obtain ⟨p, hp, e1, e2⟩ := ofS1 0 z h
     by_cases hpv : p = v
     · rw [← e2, hpv]
-    · linarith [apos p hp hpv]
+    · linarith only [e1, apos p hp hpv]
   · intro z h
     obtain ⟨p, hp, e1, e2⟩ := ofS2 0 z h
     by_cases hpv : p = v
     · rw [← e2, hpv]
-    · linarith [bpos p hp hpv]
+    · linarith only [e1, bpos p hp hpv]
   · intro x z h
     obtain ⟨p, hp, e1, e2⟩ := ofS1 x z h
     by_cases hpv : p = v
@@ -249,7 +249,7 @@ theorem hasInwardMotion_vertex_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 
     have hb := hb1' y hy' h1
     have t1 : a y / ca m ≤ a y / a xa := div_le_div_of_nonneg_left ha.le hxa0 le1
     have t2 : b y / cb n ≤ b y / b xb := div_le_div_of_nonneg_left hb.le hxb0 le2
-    have : a y / ca m + b y / cb n < 1 := by linarith
+    have : a y / ca m + b y / cb n < 1 := by linarith only [k, t1, t2]
     rw [div_add_div _ _ hA.ne' hB.ne', div_lt_one (mul_pos hA hB)] at this
     linarith
   · intro m ca cz n cb dz C1 C2 h
@@ -335,8 +335,8 @@ theorem hasInwardMotion_facets_vertex_vertical_chord (V Q1 Q2 : Finset ℝ³) (v
   have hy : ∀ p : ℝ³, p = oblPt O r1 r2 (a p) (b p) (p 2) := by
     intro p; obtain ⟨c0, c1⟩ := hxy p
     ext j; fin_cases j
-    · simp only [oblPt, hO]; simp; linarith
-    · simp only [oblPt, hO]; simp; linarith
+    · simp only [oblPt, hO]; simp; linarith only [c0]
+    · simp only [oblPt, hO]; simp; linarith only [c1]
     · simp [oblPt]
   have r10 : r1 0 = p1 0 - v 0 := by simp [hr1]
   have r11 : r1 1 = p1 1 - v 1 := by simp [hr1]
@@ -376,7 +376,7 @@ theorem hasInwardMotion_facets_vertex_vertical_chord (V Q1 Q2 : Finset ℝ³) (v
   · -- negative orientation: exchange the two faces
     have hpos' : 0 < cross2 r2 r1 := by
       have : cross2 r2 r1 = -cross2 r1 r2 := by unfold cross2; ring
-      rw [this]; linarith
+      rw [this]; linarith only [hneg]
     have swap : ∀ p q z, oblPt O r2 r1 q p z = oblPt O r1 r2 p q z := by
       intro p q z; ext j; fin_cases j <;> simp [oblPt] <;> ring
     refine hasInwardMotion_vertex_coords_chord O r2 r1 hpos' V Q2 Q1 v b a

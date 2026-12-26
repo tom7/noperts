@@ -98,17 +98,17 @@ private theorem IsT4.exists_normalForm {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B
   simp only [mul_zero, zero_add, add_zero] at qK₁ qK₂
   have h1C : 0 < l1C := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos_of_neg_of_neg h1B qB, mul_nonneg_of_nonpos_of_nonpos hc qC.le]
+    linarith only [qK₁, mul_pos_of_neg_of_neg h1B qB, mul_nonneg_of_nonpos_of_nonpos hc qC.le]
   have h2B : 0 < l2B := by
     by_contra hc; push Not at hc
-    nlinarith [mul_pos_of_neg_of_neg h2C qC, mul_nonneg_of_nonpos_of_nonpos hc qB.le]
+    linarith only [qK₂, mul_pos_of_neg_of_neg h2C qC, mul_nonneg_of_nonpos_of_nonpos hc qB.le]
   have hcop : l1B * l2C = l1C * l2B := by
     have h1 : l1B * q B = -(l1C * q C) := by linarith
-    have h2 : l2B * q B = -(l2C * q C) := by linarith
+    have h2 : l2B * q B = -(l2C * q C) := by linarith only [qK₂]
     have hqB : q B ≠ 0 := qB.ne
     have : (l1B * l2C - l1C * l2B) * q B = 0 := by linear_combination l2C * h1 - l1C * h2
     have := (mul_eq_zero.mp this).resolve_right hqB
-    linarith
+    linarith only [this]
   refine ⟨l1A, -l1B, l1C, l1T, l2A, l2B, -l2C, l2T, h1A, by linarith, h1C, h1T, h2A, h2B,
     by linarith, h2T, by linarith, by linarith, by linear_combination hcop, ?_, ?_⟩
   · rw [hK₁]; module
@@ -127,10 +127,10 @@ private theorem t4_nws {p2 p3 s γ c l₁ l₂ : ℝ} (hs : 0 < s) (hγ : 0 < γ
   have hcs := mul_pos hc hs
   rcases lt_or_gt_of_ne hp3 with hp | hp
   · have e1 : l₂ * p3 < 0 := mul_neg_of_pos_of_neg hl₂ hp
-    have e2 : p3 < l₁ * p3 := by nlinarith
+    have e2 : p3 < l₁ * p3 := by nlinarith only [hl₁', hp]
     rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> linarith [h1.1, h1.2.1, h1.2.2.1,
       h1.2.2.2, h2.1, h2.2.1, h2.2.2.1, h2.2.2.2]
-  · have e1 : l₂ * p3 < p3 := by nlinarith
+  · have e1 : l₂ * p3 < p3 := by nlinarith only [hl₂', hp]
     have e2 : 0 < l₁ * p3 := mul_pos hl₁ hp
     rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> linarith [h1.1, h1.2.1, h1.2.2.1,
       h1.2.2.2, h2.1, h2.2.1, h2.2.2.1, h2.2.2.2]
@@ -166,7 +166,7 @@ private theorem hasInwardMotion_T4_core {A B C T : ℝ³} (hΔ : det3 (B - A) (C
   have hlohi : lo < hi := by
     simp only [lo, hi, max_lt_iff, lt_min_iff]
     refine ⟨⟨by linarith, ?_⟩, div_pos ht₁ hc₁, ?_⟩
-    · rw [div_lt_iff₀ hc₁]; nlinarith
+    · rw [div_lt_iff₀ hc₁]; linarith only [ha₁]
     · exact div_lt_div_of_pos_right (by linarith) hc₁
   have hdw : ∀ w : ℝ, ⟪f₃, cmb f₁ f₂ f₃ (-y) 1 w⟫ = ⟪f₃, cmb f₁ f₂ f₃ (-y) 1 0⟫ + w * ⟪f₃, f₃⟫ := by
     intro w; simp only [cmb, inner_add_right, inner_smul_right]; ring
@@ -175,7 +175,7 @@ private theorem hasInwardMotion_T4_core {A B C T : ℝ³} (hΔ : det3 (B - A) (C
     by_cases h0 : ⟪f₃, cmb f₁ f₂ f₃ (-y) 1 ((lo + hi) / 2)⟫ = 0
     · refine ⟨(lo + 3 * hi) / 4, by linarith, by linarith, fun h1 => ?_⟩
       rw [hdw] at h0 h1
-      nlinarith
+      nlinarith only [hlohi, hf₃f₃, h0, h1]
     · exact ⟨(lo + hi) / 2, by linarith, by linarith, h0⟩
   have hw0 : 0 < w := lt_of_le_of_lt (le_max_left _ _) hwlo
   have hw3 : t₁ - 1 < c₁ * w := by
@@ -188,8 +188,8 @@ private theorem hasInwardMotion_T4_core {A B C T : ℝ³} (hΔ : det3 (B - A) (C
   have hy0 : 0 < y := by linarith
   have L1 : 0 < 1 + c₁ * w - t₁ := by linarith
   have L1' : 0 < t₁ - c₁ * w := by linarith
-  have L2 : 0 < 1 - γ₂ * w - t₂ := by nlinarith
-  have M : 0 < c₁ * (1 - t₂) + γ₂ * (1 - t₁) := by nlinarith
+  have L2 : 0 < 1 - γ₂ * w - t₂ := by nlinarith only [hγ₂, ha₂, hw1]
+  have M : 0 < c₁ * (1 - t₂) + γ₂ * (1 - t₁) := by nlinarith only [hc₁, hγ₂, ha₁, ha₂]
   have P1 := mul_pos hy0 L1
   have P2 := mul_pos hy0 L1'
   have P3 := mul_pos hy0 L2
@@ -308,12 +308,12 @@ private theorem t4eq_nws {p2 p3 s γ β t₁ t₂ : ℝ} (hs : 0 < s) (hγ : 0 <
   have hγs := mul_pos hγ hs
   have hβs := mul_pos hβ hs
   rcases le_or_gt 0 p3 with hp | hp
-  · have e1 : t₂ * p3 ≤ p3 := by nlinarith
+  · have e1 : t₂ * p3 ≤ p3 := by nlinarith only [ht₁, ht₁', ht₂', hp]
     have e2 : 0 ≤ t₁ * p3 := by positivity
     rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> linarith [h1.1, h1.2.1, h1.2.2.1,
       h1.2.2.2, h2.1, h2.2.1, h2.2.2.1, h2.2.2.2]
   · have e1 : t₂ * p3 < 0 := mul_neg_of_pos_of_neg ht₂ hp
-    have e2 : p3 < t₁ * p3 := by nlinarith
+    have e2 : p3 < t₁ * p3 := by nlinarith only [ht₁', hp]
     rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> linarith [h1.1, h1.2.1, h1.2.2.1,
       h1.2.2.2, h2.1, h2.2.1, h2.2.2.1, h2.2.2.2]
 
@@ -454,7 +454,7 @@ theorem hasInwardMotion_T4 {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K₁ K�
     have hby : b₂ = y * γ₂ := by
       simp only [y]; field_simp; linarith
     rw [eK₁, eK₂, hβy, hby]
-    exact hasInwardMotion_T4_core hΔ hc₁ ht₁ hγ₂ ht₂ hy (by nlinarith) (by nlinarith)
+    exact hasInwardMotion_T4_core hΔ hc₁ ht₁ hγ₂ ht₂ hy (by linarith only [ha₁, hs₁, hβy]) (by linarith only [ha₂, hs₂, hby])
   · -- `x = y = 1`
     subst hx
     have hb : b₂ = γ₂ := (mul_left_cancel₀ hc₁.ne' hcop).symm
@@ -469,7 +469,7 @@ theorem hasInwardMotion_T4 {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K₁ K�
     have hbγ : b₂ < γ₂ := by
       by_contra hc; push Not at hc
       have := mul_le_mul_of_nonneg_left hc hc₁.le
-      nlinarith
+      nlinarith only [hβ₁, hb₂, hcop, hx, hc]
     set y := γ₂ / b₂
     have hy : 1 < y := (one_lt_div hb₂).mpr hbγ
     have hγy : γ₂ = y * b₂ := by simp only [y]; field_simp
@@ -479,7 +479,7 @@ theorem hasInwardMotion_T4 {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K₁ K�
       rw [eK₂, ← hγy]; simp only [cmb]; module
     have e2 : K₁ = A + cmb (C - A) (B - A) (T - A) (y * β₁) (-β₁) t₁ := by
       rw [eK₁, ← hcy]; simp only [cmb]; module
-    have := hasInwardMotion_T4_core hΔ' hb₂ ht₂ hβ₁ ht₁ hy (by nlinarith) (by nlinarith)
+    have := hasInwardMotion_T4_core hΔ' hb₂ ht₂ hβ₁ ht₁ hy (by linarith only [ha₂, hs₂, hγy]) (by linarith only [ha₁, hs₁, hcy])
     rw [← e1, ← e2] at this
     convert this using 1
     ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto

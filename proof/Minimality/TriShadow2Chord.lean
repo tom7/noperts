@@ -30,9 +30,9 @@ theorem vert_tiltOK_tilt {s zp zq ay by' zy α β : ℝ} (hα : 0 < α) (hβ : 0
   right; refine ⟨by ring, ?_⟩
   have : 0 < β * ay + α * by' := by
     rcases ha.lt_or_eq with ha | ha
-    · nlinarith [mul_pos hβ ha, mul_nonneg hα.le hb]
+    · linarith only [mul_pos hβ ha, mul_nonneg hα.le hb]
     · subst ha; nlinarith [mul_pos hα (show 0 < by' by linarith)]
-  nlinarith [mul_pos h this]
+  linarith only [mul_pos h this]
 
 /-- **One concave run.** Positions `0, …, L` of a cyclic sequence form a run
 with no interior local minimum, and every other position has a strictly larger
@@ -226,14 +226,14 @@ theorem hasInwardMotion_triShadow2_gen_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 
       rcases Nat.eq_zero_or_pos (m + n + 1 - j.val) with h0 | h0
       · rcases Nat.eq_zero_or_pos i.val with hi0 | hi0
         · rw [hi0, h0] at ez'; rw [ez'] at hap; exact lt_irrefl _ hap
-        · have := mono ca m hca 0 i.val hi0 h1; rw [hca0, ea] at this; linarith
-      · have := mono cb n hcb 0 _ h0 (by omega); rw [hcb0] at this; linarith
+        · have := mono ca m hca 0 i.val hi0 h1; rw [hca0, ea] at this; linarith only [this]
+      · have := mono cb n hcb 0 _ h0 (by omega); rw [hcb0] at this; linarith only [eb, this]
     · obtain ⟨ea, eb, ez'⟩ := oblPt_inj hρ he
       rcases Nat.eq_zero_or_pos (m + n + 1 - i.val) with h0 | h0
       · rcases Nat.eq_zero_or_pos j.val with hj0 | hj0
         · rw [hj0, h0] at ez'; rw [← ez'] at hap; exact lt_irrefl _ hap
-        · have := mono ca m hca 0 j.val hj0 h2; rw [hca0, ← ea] at this; linarith
-      · have := mono cb n hcb 0 _ h0 (by omega); rw [hcb0] at this; linarith
+        · have := mono ca m hca 0 j.val hj0 h2; rw [hca0, ← ea] at this; linarith only [this]
+      · have := mono cb n hcb 0 _ h0 (by omega); rw [hcb0] at this; linarith only [eb, this]
     · have := (oblPt_inj hρ he).2.1
       rcases Nat.lt_or_gt_of_ne hv with h | h
       · exact absurd this (mono cb n hcb _ _ (by omega) (by omega)).ne'
@@ -311,8 +311,8 @@ theorem hasInwardMotion_triShadow2_gen_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 
       apply key
       apply vert_tiltOK_tilt hα hβ (by linarith) ha hb
       by_contra hpos
-      have ha0 : a = 0 := by linarith
-      have hb0 : b = 0 := by linarith
+      have ha0 : a = 0 := by linarith only [ha, hb, hpos]
+      have hb0 : b = 0 := by linarith only [ha, hb, hpos]
       rcases hap0 ha0 hb0 with e | e
       · rw [hca0] at e; exact hyi1 (by rw [← e, ha0, hb0])
       · rw [hcb0] at e; exact hyi (by rw [← e, ha0, hb0])

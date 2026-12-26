@@ -64,7 +64,7 @@ private theorem step_eq_zero_of_nonneg {w : ℕ → ℝ} {i j : ℕ} (h : ∀ s,
     intro s t hs hst htj
     induction t, hst using Nat.le_induction with
     | base => exact le_rfl
-    | succ t hst ih => linarith [ih (by omega), h t (by omega) (by omega)]
+    | succ t hst ih => linarith only [ih (by omega), h t (by omega) (by omega)]
   intro s hs hsj
   have h1 := mono i s le_rfl hs (by omega)
   have h2 := mono (s + 1) j (by omega) (by omega) le_rfl
@@ -109,7 +109,7 @@ theorem incr_outNormal (hp : IsCcwPolygon p) {a c : ZMod k}
   simp only [hinc]
   have hcmax : ∀ i, ⟪D, p i⟫ ≤ ⟪D, p c⟫ := fun i => by
     have := hc (p i) (subset_convexHull ℝ _ ⟨i, rfl⟩)
-    rw [inner_sub_right] at this; linarith
+    rw [inner_sub_right] at this; linarith only [this]
   have hamin : ∀ n, w m ≤ w n := fun n => by
     simp only [hw, hm, zmod_add_val_sub, hD, inner_neg_left, neg_le_neg_iff]
     exact hp.inner_outNormal_le a _
@@ -124,10 +124,10 @@ theorem incr_outNormal (hp : IsCcwPolygon p) {a c : ZMod k}
     · exact hle n h
     · exact (h0 n h hn).le
   · have h0 := step_eq_zero_of_nonneg (w := fun n => -w n) (i := m) (j := t)
-      (fun s h1 h2 => by linarith [hle s h2]) (by simp only [neg_le_neg_iff]; exact hamin t)
+      (fun s h1 h2 => by linarith only [hle s h2]) (by simp only [neg_le_neg_iff]; exact hamin t)
     refine ⟨fun n hn => hle n (by omega), fun n hn hnk => ?_⟩
     rcases lt_or_ge n t with h | h
-    · linarith [h0 n hn h]
+    · linarith only [h0 n hn h]
     · exact hge n h hnk
 
 end IsCcwPolygon
@@ -152,13 +152,13 @@ private theorem forces_parallel_of_depthSeparated_aux {k : ℕ} [NeZero k] {p : 
   have hsA : ∀ s : ℕ, 0 < s → s ≤ m → cross2 n (f (c + s)) ≤ 0 := by
     intro s hs0 hsm
     rcases lt_or_eq_of_le hsm with h | h
-    · have := hpos s hs0 h; rw [hneg'] at this; linarith
+    · have := hpos s hs0 h; rw [hneg'] at this; linarith only [this]
     · rw [h, hm, zmod_add_val_sub, hn, cross2_outNormal_left]
       have := hf a (p (a + 1)) (subset_convexHull ℝ _ ⟨a + 1, rfl⟩)
       exact this
   have hsB : ∀ s : ℕ, m < s → s < k → 0 ≤ cross2 n (f (c + s)) := by
     intro s h1 h2
-    have := hneg s (by omega) h2; rw [hneg'] at this; linarith
+    have := hneg s (by omega) h2; rw [hneg'] at this; linarith only [this]
   -- `E2 − z_c E1` crossed with `n`: every term is `≤ 0`
   have hsum : ∑ i, (z i - z c) * cross2 n (f i) = 0 := by
     have : ∑ i, (z i - z c) * cross2 n (f i) = cross2 n (∑ i, z i • f i - z c • ∑ i, f i) := by
@@ -228,7 +228,7 @@ theorem hasHorizontalDoubleNormal_of_forces_depthSeparated {k : ℕ} [NeZero k] 
     have e1 := congrArg (fun v : ℝ² => v 1) h0
     simp [outNormal] at e0 e1
     ext i; fin_cases i
-    · simp; linarith
+    · simp; linarith only [e1]
     · simp; linarith
   have hpar := forces_parallel_of_depthSeparated hp hds hf h1 h2
   obtain ⟨B, hfB⟩ := hne

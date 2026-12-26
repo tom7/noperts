@@ -266,7 +266,7 @@ theorem hasInwardMotion_type28 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
         ((hA 6).2 dec_rfl).ne
     rw [e1', e2', hQ]
     have := mul_neg_of_neg_of_pos hγ1 hcg
-    linarith
+    linarith only [this]
 
 end Minimality
 

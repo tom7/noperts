@@ -101,7 +101,7 @@ private theorem row_mid' (L : ℝ) (p : ℝ³) (hL : 0 < L) (hX0 : 0 ≤ p 0) (h
     · exact ev_pos c2 (by rw [v2]; positivity)
     · refine ev_pos_lin (g := fun s => p 1 ^ 2 + p 2 ^ 2 - p 1 * p 2 - p 1 * s ^ 3 -
         s * p 2 * L / 2 + s ^ 3 * p 1 ^ 2 + s ^ 4 * p 1 * L / 2) (by fun_prop)
-        (by simp only; nlinarith) (fun s => ?_)
+        (by simp only; nlinarith only [hY, hZ]) (fun s => ?_)
       simp only [det3, U', Om', Tau, cross_0, cross_1, cross_2, PiLp.add_apply, PiLp.sub_apply,
         pt_zero, pt_one, pt_two, ← hX]; ring
   filter_upwards [self_mem_nhdsWithin, h2,
@@ -132,7 +132,7 @@ private theorem row_a' (L : ℝ) (q : ℝ³) (hL : 0 < L) (hq : q 2 < 0) :
   filter_upwards [self_mem_nhdsWithin, ev_pos c1 (by rw [v1]; exact mul_pos hL (by linarith)),
     ev_pos_sq (f := fun s => det3 (pt 0 0 0 - q) (cross (Om' s) (pt 0 0 0) + Tau L s) (U' s))
       (g := fun s => -(q 2) * L / 2 - q 0 * s - q 1 * s ^ 2 + q 1 * L * s ^ 3 / 2)
-      (by fun_prop) (by simp; nlinarith) e3] with s hs h1 h3
+      (by fun_prop) (by simp; nlinarith only [hL, hq]) e3] with s hs h1 h3
   exact ⟨h1, by rw [e2]; exact mul_pos hL (pow_pos (Set.mem_Ioi.1 hs) 3), h3⟩
 
 private theorem row_b' (L : ℝ) (q : ℝ³) (hL : 0 < L) (hq : q 2 < 0) :
@@ -158,7 +158,7 @@ private theorem row_b' (L : ℝ) (q : ℝ³) (hL : 0 < L) (hq : q 2 < 0) :
     ev_pos_sq (f := fun s => det3 (q - pt L 0 0) (cross (Om' s) (pt L 0 0) + Tau L s) (U' s))
       (g := fun s => -(q 2) * L / 2 + (q 0 - L) * s + (q 1 - (q 0 - L) * L) * s ^ 2 -
         q 1 * L * s ^ 3 / 2)
-      (by fun_prop) (by simp; nlinarith) e2,
+      (by fun_prop) (by simp; nlinarith only [hL, hq]) e2,
     ev_pos (f := fun s => 1 - L * s) (by fun_prop) (by simp)] with s hs h1 h2 h4
   have hs0 : 0 < s := Set.mem_Ioi.1 hs
   exact ⟨h1, h2, by rw [e3]; exact mul_pos (by positivity) h4⟩
@@ -253,9 +253,9 @@ theorem ael_euclid {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (nF nF' : ℝ³
     have h1 := hF i; have h2 := hF' i
     rcases hE i hia hib with h | h
     · have : 0 < (-⟪nF, nF'⟫) * (-⟪nF, x i - x a⟫) := mul_pos (by linarith) (by linarith)
-      nlinarith
+      nlinarith only [hnn, h2, this]
     · have : 0 < ⟪nF, nF⟫ * (-⟪nF', x i - x a⟫) := mul_pos hnn (by linarith)
-      nlinarith
+      nlinarith only [hA, h1, this]
   have hW0 : W ≠ 0 := by
     intro h0; have := hpos q hqa hqb; rw [h0, inner_zero_right] at this; exact lt_irrefl _ this
   -- orthogonality
@@ -293,7 +293,7 @@ theorem ael_euclid {n : ℕ} (x : Fin n → ℝ³) (a b : Fin n) (nF nF' : ℝ³
       rw [h3, hee] at h2
       constructor
       · exact mul_nonneg (inv_nonneg.2 hne.le) h1
-      · rw [inv_mul_lt_iff₀ hne]; nlinarith
+      · rw [inv_mul_lt_iff₀ hne]; linarith only [h2]
     · intro i hia hib
       simp only [hc_def, pt_one, hT_def, real_inner_smul_right]
       exact mul_pos (inv_pos.2 hnW) (hpos i hia hib)

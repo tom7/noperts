@@ -81,7 +81,7 @@ theorem edge_par (F : S0xFac m S x) (hx : Function.Injective x) (v J M K : Fin n
 theorem sign_tr {a b c d : ℝ} (h : a * b = c * d) (hb : b < 0) (hc : 0 < c) :
     (d ≤ 0 → 0 ≤ a) ∧ (d < 0 → 0 < a) ∧ (d = 0 → a = 0) := by
   refine ⟨fun hd => ?_, fun hd => ?_, fun hd => ?_⟩
-  · by_contra ha; rw [not_le] at ha; nlinarith [mul_pos_of_neg_of_neg ha hb, mul_nonpos_of_nonneg_of_nonpos hc.le hd]
+  · by_contra ha; rw [not_le] at ha; linarith only [h, mul_pos_of_neg_of_neg ha hb, mul_nonpos_of_nonneg_of_nonpos hc.le hd]
   · by_contra ha; rw [not_lt] at ha; nlinarith [mul_nonneg_of_nonpos_of_nonpos ha hb.le, mul_neg_of_pos_of_neg hc hd]
   · rw [hd, mul_zero] at h; rcases mul_eq_zero.1 h with h | h
     · exact h

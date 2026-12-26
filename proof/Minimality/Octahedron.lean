@@ -161,8 +161,8 @@ private theorem edge_sign {N u v X : ℝ²} (h0 : ⟪N, v - u⟫ = 0) (hX : ⟪N
   have hE : 0 < (v - u) 0 ^ 2 + (v - u) 1 ^ 2 := by
     by_contra hc
     push Not at hc
-    have e0 : (v - u) 0 = 0 := by nlinarith [sq_nonneg ((v - u) 0), sq_nonneg ((v - u) 1)]
-    have e1 : (v - u) 1 = 0 := by nlinarith [sq_nonneg ((v - u) 0), sq_nonneg ((v - u) 1)]
+    have e0 : (v - u) 0 = 0 := by nlinarith only [hc, sq_nonneg ((v - u) 1)]
+    have e1 : (v - u) 1 = 0 := by nlinarith only [hc, sq_nonneg ((v - u) 0)]
     apply huv
     have : v - u = 0 := by ext i; fin_cases i <;> simp [e0, e1]
     exact (sub_eq_zero.mp this).symm
@@ -170,7 +170,7 @@ private theorem edge_sign {N u v X : ℝ²} (h0 : ⟪N, v - u⟫ = 0) (hX : ⟪N
   exact mul_neg_of_pos_of_neg hE hX
 
 private theorem sign_aux {a b c : ℝ} (h1 : b * a < 0) (h2 : b * c < 0) : 0 < a * c := by
-  nlinarith [sq_nonneg b, mul_pos_of_neg_of_neg h1 h2]
+  nlinarith only [sq_nonneg b, mul_pos_of_neg_of_neg h1 h2]
 
 theorem pos_of_mul_neg_neg {a b : ℝ} (h : a * b < 0) (hb : b < 0) : 0 < a := by nlinarith
 
@@ -305,8 +305,8 @@ private theorem edge_normal_of_facets {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R �
       hg]
   refine ⟨proj_xy (R.toEuclideanLin N₃), ?_, ?_, ?_, ?_⟩ <;> rw [key]
   · rw [h1v, h2v]; ring
-  · nlinarith [mul_neg_of_pos_of_neg hμ h1w₁, mul_neg_of_pos_of_neg hν h2w₁]
-  · nlinarith [mul_neg_of_pos_of_neg hμ h1w₂, mul_neg_of_pos_of_neg hν h2w₂]
+  · linarith only [mul_neg_of_pos_of_neg hμ h1w₁, mul_neg_of_pos_of_neg hν h2w₁]
+  · linarith only [mul_neg_of_pos_of_neg hμ h1w₂, mul_neg_of_pos_of_neg hν h2w₂]
   · rw [h1a, mul_zero, zero_add]; exact mul_neg_of_pos_of_neg hν h2a
 
 /-- An octahedron with opposite vertex pairs `(a, a')`, `(b, b')`, `(c, c')`:

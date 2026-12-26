@@ -332,8 +332,8 @@ private theorem galeFrame_of_det4 {V : Finset ℝ³} (hS : Six V) {A B C T D₀ 
     have hx' := Finset.mem_erase.mp hx
     rcases hsub x hx'.2 hx'.1 with rfl | rfl | rfl | rfl | rfl
     · rfl
-    · have := inner_cross_left (x - X) (Z - X); rw [inner_sub_right] at this; linarith
-    · have := inner_cross_right (Y - X) (x - X); rw [inner_sub_right] at this; linarith
+    · have := inner_cross_left (x - X) (Z - X); rw [inner_sub_right] at this; linarith only [this]
+    · have := inner_cross_right (Y - X) (x - X); rw [inner_sub_right] at this; linarith only [this]
     · exact hD
     · exact hE
   have hAV : A ∈ V := by rw [hV]; simp
@@ -358,7 +358,7 @@ private theorem galeFrame_of_det4 {V : Finset ℝ³} (hS : Six V) {A B C T D₀ 
       have iT := inner_cross_right (C - B) (T - B)
       simp only [inner_sub_right] at iC iT
       refine plane B C T t hBV hCV hTV hBC hBT hCT (fun x hx hxt => ?_) ht
-        (inner_bary_eq hbD hbs (Or.inl h1) (Or.inr rfl) (Or.inr (by linarith)) (Or.inr (by linarith)))
+        (inner_bary_eq hbD hbs (Or.inl h1) (Or.inr rfl) (Or.inr (by linarith)) (Or.inr (by linarith only [iT])))
         (inner_bary_eq hcE hcs (Or.inl h2) (Or.inr rfl) (Or.inr (by linarith)) (Or.inr (by linarith)))
       rcases hmemV x hx with h | h | h | h | h | h <;>
         first | exact absurd h hxt | (subst h; simp only [true_or, or_true])
@@ -515,7 +515,7 @@ theorem isFacetTriangle_of_gale {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ →
   set fY := ⟪N, Y⟫ - k
   set fZ := ⟪N, Z⟫ - k
   -- `p fY = r fZ` and `p fX = q fZ`
-  have r1 : p * fY = r * fZ := by linarith
+  have r1 : p * fY = r * fZ := by linarith only [e1]
   have r2 : p * fX = q * fZ := by linarith
   have hmem : ∀ x ∈ V, x ≠ P → x ≠ Q → x ≠ R → x = X ∨ x = Y ∨ x = Z := by
     intro x hx h1 h2 h3
@@ -523,10 +523,10 @@ theorem isFacetTriangle_of_gale {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ →
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx
     tauto
   rcases lt_trichotomy fZ 0 with hZ | hZ | hZ
-  · have hY : fY < 0 := by nlinarith
-    have hX : fX < 0 := by nlinarith
+  · have hY : fY < 0 := by nlinarith only [h₁, h₃, e1, hZ]
+    have hX : fX < 0 := by nlinarith only [h₁, h₂, e2, hZ]
     refine ⟨affOf N (-k), by simp only [affOf_apply']; linarith,
-      by simp only [affOf_apply']; linarith, by simp only [affOf_apply']; linarith, ?_⟩
+      by simp only [affOf_apply']; linarith only [gQ], by simp only [affOf_apply']; linarith, ?_⟩
     intro x hx h1 h2 h3
     simp only [affOf_apply']
     rcases hmem x hx h1 h2 h3 with rfl | rfl | rfl <;> linarith
@@ -536,8 +536,8 @@ theorem isFacetTriangle_of_gale {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ →
     have hX : fX = 0 := by
       rw [hZ, mul_zero] at r2; exact (mul_eq_zero.mp r2).resolve_left h₁.ne
     exact hS.plane_contra hV hN gP gQ gR hX hY hZ
-  · have hY : 0 < fY := by nlinarith
-    have hX : 0 < fX := by nlinarith
+  · have hY : 0 < fY := by nlinarith only [h₁, h₃, e1, hZ]
+    have hX : 0 < fX := by nlinarith only [h₁, h₂, e2, hZ]
     refine ⟨affOf (-N) k, by simp only [affOf_apply', inner_neg_left]; linarith,
       by simp only [affOf_apply', inner_neg_left]; linarith,
       by simp only [affOf_apply', inner_neg_left]; linarith, ?_⟩
@@ -568,7 +568,7 @@ theorem isFacet_quad_of_gale {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → �
   rw [gP, gQ, gR, galeD_self, galeD_anti l m X Z, galeD_anti l m Y Z] at e2
   have hXZ : galeD l m X Z ≠ 0 := by intro h0; rw [h0, zero_mul] at h₁; exact lt_irrefl 0 h₁
   have gZ : ⟪N, Z⟫ - k = 0 := by
-    have : galeD l m X Z * (⟪N, Z⟫ - k) = 0 := by linarith
+    have : galeD l m X Z * (⟪N, Z⟫ - k) = 0 := by linarith only [e1]
     exact (mul_eq_zero.mp this).resolve_left hXZ
   rw [gZ, mul_zero] at e2
   set a := galeD l m X Z
@@ -591,7 +591,7 @@ theorem isFacet_quad_of_gale {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → �
   · have hY : fY < 0 := by
       by_contra hc; push Not at hc
       have h1 : (a * b) * fY ≤ 0 := mul_nonpos_of_nonpos_of_nonneg h₁.le hc
-      have h2 : 0 < -(a * a) * fX := by nlinarith
+      have h2 : 0 < -(a * a) * fX := by nlinarith only [key, ha2, hX, h1]
       linarith
     refine ⟨affOf N (-k), fun x hx => ?_, fun x hx hxF => ?_⟩
     · simp only [affOf_apply']; linarith [hF x hx]
@@ -605,7 +605,7 @@ theorem isFacet_quad_of_gale {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → �
   · have hY : 0 < fY := by
       by_contra hc; push Not at hc
       have h1 : 0 ≤ (a * b) * fY := mul_nonneg_of_nonpos_of_nonpos h₁.le hc
-      have h2 : -(a * a) * fX < 0 := by nlinarith
+      have h2 : -(a * a) * fX < 0 := by nlinarith only [key, ha2, hX, h1]
       linarith
     refine ⟨affOf (-N) k, fun x hx => ?_, fun x hx hxF => ?_⟩
     · simp only [affOf_apply', inner_neg_left]; linarith [hF x hx]
@@ -640,11 +640,11 @@ theorem affineIndependent_of_gale {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ �
   rw [gA, gB, gC, gT, galeD_self] at e1
   rw [gA, gB, gC, gT, galeD_self] at e2
   have gY : ⟪N, Y⟫ - k = 0 := by
-    have : galeD l m X Y * (⟪N, Y⟫ - k) = 0 := by linarith
+    have : galeD l m X Y * (⟪N, Y⟫ - k) = 0 := by linarith only [e1]
     exact (mul_eq_zero.mp this).resolve_left h
   rw [gY] at e2
   have gX : ⟪N, X⟫ - k = 0 := by
-    have : galeD l m Y X * (⟪N, X⟫ - k) = 0 := by linarith
+    have : galeD l m Y X * (⟪N, X⟫ - k) = 0 := by linarith only [e2]
     refine (mul_eq_zero.mp this).resolve_left ?_
     rw [galeD_anti]; exact neg_ne_zero.mpr h
   exact hS.plane_contra hV hN gA gB gC gT gX gY
@@ -712,8 +712,8 @@ theorem exists_split_of_no_partner {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ 
   have hν : IsDepOn V ν := hl.nu hm i
   have hgi2 : 0 < l i * l i + m i * m i := by
     rcases hF.ne i hi with h | h
-    · have := mul_self_pos.mpr h; nlinarith [mul_self_nonneg (m i)]
-    · have := mul_self_pos.mpr h; nlinarith [mul_self_nonneg (l i)]
+    · have := mul_self_pos.mpr h; linarith only [this, mul_self_nonneg (m i)]
+    · have := mul_self_pos.mpr h; linarith only [this, mul_self_nonneg (l i)]
   have hνZ : ∀ t ∈ V, L t = 0 → ν t < 0 := by
     intro t ht hLt
     by_cases hti : t = i
@@ -782,11 +782,11 @@ theorem exists_split_of_no_partner {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ 
     · push Not at hv
       obtain ⟨t, ht, hLt⟩ := hLne
       have := hL.neg.eq_zero_of_nonpos (fun t ht => by linarith [hv t ht]) t ht
-      exact hLt (by linarith)
+      exact hLt (by linarith only [this])
   rcases (show (V.filter (fun t => 0 < L t)).card = 2 ∨ (V.filter (fun t => L t < 0)).card = 2
     by omega) with h2 | h2
   · exact exists_split_of_perturb hL hν hνZ h2
-  · refine exists_split_of_perturb hL.neg hν (fun t ht h0 => hνZ t ht (by linarith)) ?_
+  · refine exists_split_of_perturb hL.neg hν (fun t ht h0 => hνZ t ht (by linarith only [h0])) ?_
     have : V.filter (fun t => 0 < -L t) = V.filter (fun t => L t < 0) := by
       ext t; simp only [Finset.mem_filter, neg_pos]
     rw [this]; exact h2
@@ -804,8 +804,8 @@ private theorem IsOPair.coeff {V : Finset ℝ³} {l m : ℝ³ → ℝ} (hF : Gal
   obtain ⟨-, h2, h3⟩ := h
   have hn : 0 < l s * l s + m s * m s := by
     rcases hF.ne s hs with h | h
-    · have := mul_self_pos.mpr h; nlinarith [mul_self_nonneg (m s)]
-    · have := mul_self_pos.mpr h; nlinarith [mul_self_nonneg (l s)]
+    · have := mul_self_pos.mpr h; linarith only [this, mul_self_nonneg (m s)]
+    · have := mul_self_pos.mpr h; linarith only [this, mul_self_nonneg (l s)]
   have h2' : l s * m t - m s * l t = 0 := h2
   refine ⟨-(l s * l t + m s * m t) / (l s * l s + m s * m s), div_pos (by linarith) hn, ?_, ?_⟩
   · rw [neg_div, neg_neg, div_mul_eq_mul_div, eq_div_iff hn.ne']
@@ -1112,7 +1112,7 @@ private theorem hasInwardMotion_prism_of_pairs {V : Finset ℝ³} (hS : Six V) {
   by_cases ha1 : a = 1
   · subst ha1
     have hb1 : b = 1 := by
-      have : PB * (1 - b) = 0 := by linarith
+      have : PB * (1 - b) = 0 := by linarith only [sC]
       rcases mul_eq_zero.mp this with h | h
       · exact absurd h LB
       · linarith
