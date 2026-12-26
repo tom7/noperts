@@ -327,6 +327,15 @@ static LeanTree ConvertLeaf(const LocalChart &chart, const ChartTree &leaf) {
 
 // The part of the chart's tree for the box. The depth is the number of splits
 // of each coordinate.
+// In Lean, the corners of the boxes are integers over the denominators `den` of
+// the Spec.
+static void CheckGrid(const Family &family, const ChartBox &box, int axis) {
+  const int den = axis == 0 ? family.inverse_size :
+    axis == 1 && family.curve ? family.curve_den : 16;
+  CHECK((box[axis].hi * BigRat(den)).Denominator() == BigInt(1)) <<
+    family.name << " has a box that is too small for Lean.";
+}
+
 static LeanTree ConvertTree(const Family &family, const LocalChart &chart,
                             const ChartTree &tree, const ChartBox &box,
                             const std::array<int, 5> &depth, Stats *stats) {
@@ -348,6 +357,7 @@ static LeanTree ConvertTree(const Family &family, const LocalChart &chart,
 
   case ChartTree::Kind::SPLIT: {
     const auto &[low, high] = SplitBox(box, tree.axis);
+    CheckGrid(family, low, tree.axis);
     std::array<int, 5> half_depth = depth;
     half_depth[tree.axis]++;
     LeanTree split{.kind = LeanTree::Kind::SPLIT, .axis = tree.axis};
