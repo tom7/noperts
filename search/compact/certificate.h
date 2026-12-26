@@ -84,6 +84,8 @@ inline constexpr int WIDTH_DIGITS = 4;
 inline constexpr int SLOPE_DIGITS = 4;
 inline constexpr int REGION_DIGITS = 12;
 inline constexpr int MAX_WIDTH = 1 << WIDTH_DIGITS;
+// Lean accepts this many contacts in a leaf, not counting the vertex `balance`.
+inline constexpr int MAX_CONTACTS = 7;
 
 enum NodeKind : int {
   // 0 to 4 are the axes.

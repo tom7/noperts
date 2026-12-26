@@ -228,7 +228,12 @@ class TreeReader {
       }
       const int num = (int)problem.vertices.size();
       std::vector<bool> used;
-      for (int s = 0; s < num; s++) used.push_back(Number(1) == 1);
+      int num_contacts = 0;
+      for (int s = 0; s < num; s++) {
+        used.push_back(Number(1) == 1);
+        num_contacts += used.back() ? 1 : 0;
+      }
+      CHECK(num_contacts <= 7) << "Lean accepts only 7 contacts.";
       int index_width = 0;
       while ((1 << index_width) < num) index_width++;
       const int last = (int)Number(index_width);
