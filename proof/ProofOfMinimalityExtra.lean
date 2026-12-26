@@ -182,6 +182,8 @@ public import MinimalityExtra.TipChordPassage
 public import MinimalityExtra.ContactScreen
 public import MinimalityExtra.HubInFront
 public import MinimalityExtra.TwoLargeCaps
+public import MinimalityExtra.SkewAxes
+public import MinimalityExtra.TipPiercing
 public import MinimalityExtra.TiltedRoof
 public import MinimalityExtra.LevelOnAPath
 public import MinimalityExtra.TiltedRoofCorner
@@ -2637,3 +2639,197 @@ theorem MinimalityExtra.tipAndTwoTrianglesOfDifferentLengthsAreRupert : Minimali
 
 /-- info: 'MinimalityExtra.boxOfPentagonalBipyramidsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.boxOfPentagonalBipyramidsIsLocallyRupert
+
+-- A passage certificate without square roots.
+/-- info: 'MinimalityExtra.passageWithSkewAxesIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passageWithSkewAxesIsRupert
+
+/-- info: 'MinimalityExtra.passageInCoordinatesIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passageInCoordinatesIsRupert
+
+/-- info: 'MinimalityExtra.SkewAxes.Example.cube_isRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SkewAxes.Example.cube_isRupert
+
+/-! ## The piercing points -/
+
+section PiercingPoints
+
+open scoped RealInnerProductSpace
+
+theorem MinimalityExtra.threeStripsAtTheTipIsLocallyRupert : MinimalityExtra.ThreeStripsAtTheTipIsLocallyRupert := by
+  intro x q R h hq hR hc
+  obtain ⟨t, f, H⟩ := MinimalityExtra.TipPiercing.exists_cap h hq
+  refine H.triangle ?_
+  simpa only [Fin.sum_univ_three, hR] using hc
+
+theorem MinimalityExtra.altitudesAtTheTipOfSolidThatIsNotLocallyRupert : MinimalityExtra.AltitudesAtTheTipOfSolidThatIsNotLocallyRupert := by
+  intro x h hp hN
+  obtain ⟨q, hq⟩ := MinimalityExtra.TipPiercing.exists_coordinates (x := x) fun s hs => h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; tauto)
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid h hq
+  have P := H.positive hp
+  have third : ∀ i j : Fin 3, i ≠ j → ∃ k, j ≠ k ∧ i ≠ k := by decide
+  refine ⟨fun i j hij => ?_, fun i j hij => ?_⟩
+  · obtain ⟨k, h1, h2⟩ := third i j hij
+    exact MinimalityExtra.TipPiercing.six (C := fun x _ => ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0) (fun H P hN => (H.tips P hN).1) H P hN i j k hij h1 h2
+  · obtain ⟨k, h1, h2⟩ := third i j hij
+    exact MinimalityExtra.TipPiercing.six (C := fun x _ => ∀ (s t : ℝ) (u : ℝ³), u = s • (x 0 - x 6) + t • (x 1 - x 6) → ⟪u, x 0 - x 1⟫ = 0 → 0 < ⟪u, x 0 - x 6⟫ → 0 ≤ ⟪u, x 3 - x 0⟫)
+      (fun H P hN _ _ _ => H.altitude P hN) H P hN i j k hij h1 h2
+
+/-- The inequalities of `Solid.bounds` for all orders of the indices. -/
+theorem MinimalityExtra.TipPiercing.bounds_all {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {R : Fin 3 → ℝ} {t f g : Fin 3 → ℝ³} (H : Solid x q t f g) (P : Pos x g) (hR : ∀ i, R i = ∑ j, q i j - 1)
+    (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (i j k : Fin 3) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
+    R i = q i i + q i j + q i k - 1 ∧ 0 < R i ∧ 1 ≤ q i i + q i j ∧ q i i / R i < 1 ∧ q k k / R k < q i k / R i ∧ 1 - q i i / R i < q i k / R i ∧ q i k / R i ≤ 1 := by
+  have e : ∀ l, R l = q l i + q l j + q l k - 1 := fun l => by
+    rw [hR, Fin.sum_univ_three]
+    revert hij hjk hik
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> simp <;> ring
+  have h := MinimalityExtra.TipPiercing.six (C := fun _ q => 0 < q 0 0 + q 0 1 + q 0 2 - 1 ∧ 1 ≤ q 0 0 + q 0 1 ∧ q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) < 1 ∧
+    q 2 2 / (q 2 0 + q 2 1 + q 2 2 - 1) < q 0 2 / (q 0 0 + q 0 1 + q 0 2 - 1) ∧ 1 - q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) < q 0 2 / (q 0 0 + q 0 1 + q 0 2 - 1) ∧ q 0 2 / (q 0 0 + q 0 1 + q 0 2 - 1) ≤ 1)
+    (fun H P hN => H.bounds P hN) H P hN i j k hij hjk hik
+  rw [e i, e k]
+  exact ⟨rfl, h⟩
+
+theorem MinimalityExtra.piercingPointsOfSolidThatIsNotLocallyRupert : MinimalityExtra.PiercingPointsOfSolidThatIsNotLocallyRupert := by
+  intro x q R h hq hR hp hN
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid h hq
+  have B := MinimalityExtra.TipPiercing.bounds_all H (H.positive hp) hR hN
+  have third : ∀ i j : Fin 3, i ≠ j → ∃ k, j ≠ k ∧ i ≠ k := by decide
+  have two : ∀ i : Fin 3, ∃ j k, i ≠ j ∧ j ≠ k ∧ i ≠ k := by decide
+  refine ⟨?_, fun i j hij => ?_, fun i k hik => ?_, fun i => ?_⟩
+  · simpa only [Fin.sum_univ_three, hR] using H.sum_le hN
+  · obtain ⟨k, h1, h2⟩ := third i j hij
+    exact (B i j k hij h1 h2).2.2.1
+  · obtain ⟨j, h1, h2⟩ := third i k hik
+    exact (B i j k h2 h1.symm hik).2.2.2.2
+  · obtain ⟨j, k, h1, h2, h3⟩ := two i
+    obtain ⟨e, R0, -, c1, -, k1, k2⟩ := B i j k h1 h2 h3
+    obtain ⟨-, -, -, -, -, j1, j2⟩ := B i k j h3 h2.symm h1
+    have s : q i i / R i + q i j / R i + q i k / R i = 1 + 1 / R i := by field_simp; linarith
+    have r : 1 / R i * R i = 1 := by field_simp
+    have c0 : 0 < 1 + q i i / R i := by
+      have := MinimalityExtra.TipPiercing.six (C := fun _ q => 0 < q 0 0) (fun H _ _ => H.pos.1.1) H (H.positive hp) hN i j k h1 h2 h3
+      exact add_pos one_pos (div_pos this R0)
+    constructor
+    · rw [div_le_iff₀ c0]
+      have := mul_le_mul_of_nonneg_right (show 1 / R i ≤ 1 + q i i / R i by linarith) R0.le
+      linarith
+    · rw [lt_div_iff₀ (sub_pos.2 c1)]
+      have := mul_lt_mul_of_pos_right (show 1 - q i i / R i < 1 / R i by linarith) R0
+      linarith
+
+theorem MinimalityExtra.tiltOfSolidThatIsNotLocallyRupert : MinimalityExtra.TiltOfSolidThatIsNotLocallyRupert := by
+  intro x q R c h' m h hq hR hc hp hN hm h1 hH i j k hij hjk hik
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid h hq
+  have B := MinimalityExtra.TipPiercing.bounds_all H (H.positive hp) hR hN
+  obtain ⟨e, R0, -, c1, -, k1, k2⟩ := B i j k hij hjk hik
+  obtain ⟨-, -, -, -, -, j1, j2⟩ := B i k j hik hjk.symm hij
+  have a : ∀ l, ⟪m, ![x 3, x 4, x 5] l - x 6⟫ = 1 := fun l => by
+    rw [← h1]; fin_cases l
+    · rfl
+    · exact MinimalityExtra.TipPiercing.same hm (i := 3) (j := 4) (by decide) (by decide)
+    · exact MinimalityExtra.TipPiercing.same hm (i := 3) (j := 5) (by decide) (by decide)
+  have b : ∀ l, h' l < 1 := fun l => by
+    rw [hH, ← h1]; fin_cases l
+    · exact MinimalityExtra.TipPiercing.less hm (i := 3) (j := 0) (by decide) (by decide)
+    · exact MinimalityExtra.TipPiercing.less hm (i := 3) (j := 1) (by decide) (by decide)
+    · exact MinimalityExtra.TipPiercing.less hm (i := 3) (j := 2) (by decide) (by decide)
+  have s : q i i * h' i + q i j * h' j + q i k * h' k = 1 := by
+    rw [← a i, hq i, inner_sum, Fin.sum_univ_three]
+    simp only [real_inner_smul_right, ← hH]
+    revert hij hjk hik
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> simp <;> ring
+  exact MinimalityExtra.TipPiercing.tilt R0 e (hc i) rfl rfl s (b j) (b k) (by rw [hc]; exact c1) (by rw [hc]; exact j1) (by rw [hc]; exact k1) j2 k2
+
+theorem MinimalityExtra.oneAltitudeAtTheTipOfSolidThatIsNotLocallyRupert : MinimalityExtra.OneAltitudeAtTheTipOfSolidThatIsNotLocallyRupert := by
+  intro x q R v w h hq hR hv hw h0 h1 h2 h01 h02 h12 hq2 hN
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid h hq
+  have r0 : R 0 - q 0 0 = q 0 1 + q 0 2 - 1 := by rw [hR, Fin.sum_univ_three]; ring
+  have r1 : R 1 - q 1 1 = q 1 0 + q 1 2 - 1 := by rw [hR, Fin.sum_univ_three]; ring
+  rw [r0] at hv
+  rw [r1] at hw
+  have k0 := h0 _ H.g0
+  have k1 := h1 _ H.g1
+  obtain ⟨k2, k3⟩ := h2 _ H.g2
+  rw [hv, inner_add_right, real_inner_smul_right, real_inner_smul_right] at k0 k2
+  rw [hw, inner_add_right, real_inner_smul_right, real_inner_smul_right] at k1 k3
+  rw [H.ng0, mul_one] at k0
+  rw [H.ng1, mul_one] at k1
+  exact H.one_le h01 h02 h12 (H.pair h01 h02 h12 hq2 (H.two hN) k0 k1 k2 k3 hN)
+
+theorem MinimalityExtra.tipAnglesOfSolidThatIsNotLocallyRupert : MinimalityExtra.TipAnglesOfSolidThatIsNotLocallyRupert := by
+  intro x q R c h hq hR hc hp hN
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid h hq
+  have P := H.positive hp
+  have e : ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k → c i = q i i / (q i i + q i j + q i k - 1) := fun i j k a b d => by
+    rw [hc, (MinimalityExtra.TipPiercing.bounds_all H P hR hN i j k a b d).1]
+  have r : ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k → -⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] k - x 6⟫ ≤ c i / (1 - c i) * ‖![x 0, x 1, x 2] i - x 6‖ ^ 2 ∧
+      -⟪![x 0, x 1, x 2] j - x 6, ![x 0, x 1, x 2] k - x 6⟫ ≤ c i / (1 - c i) * ‖![x 0, x 1, x 2] j - x 6‖ ^ 2 := fun i j k a b d => by
+    rw [e i j k a b d, ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq]
+    exact MinimalityExtra.TipPiercing.six (C := fun x q => -⟪x 0 - x 6, x 2 - x 6⟫ ≤ q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) / (1 - q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1)) * ⟪x 0 - x 6, x 0 - x 6⟫ ∧
+      -⟪x 1 - x 6, x 2 - x 6⟫ ≤ q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) / (1 - q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1)) * ⟪x 1 - x 6, x 1 - x 6⟫) (fun H P hN => H.ratio P hN) H P hN i j k a b d
+  have third : ∀ i j : Fin 3, i ≠ j → ∃ k, j ≠ k ∧ i ≠ k := by decide
+  have eq : ∀ i j k m : Fin 3, i ≠ j → j ≠ k → i ≠ k → m ≠ i → m = j ∨ m = k := by decide
+  have b : ∀ i j m : Fin 3, i ≠ j → m ≠ i → -⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ ≤ c m / (1 - c m) * ‖![x 0, x 1, x 2] j - x 6‖ ^ 2 := fun i j m hij hm => by
+    obtain ⟨k, h1, h2⟩ := third i j hij
+    rw [real_inner_comm]
+    rcases eq i j k m hij h1 h2 hm with rfl | rfl
+    · exact (r m k i h1 h2.symm hij.symm).1
+    · exact (r m j i h1.symm hij.symm h2.symm).2
+  refine ⟨b, fun i j hij => ?_⟩
+  obtain ⟨k, h1, h2⟩ := third i j hij
+  have cp : ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k → 0 < c i := fun i j k a b d => by
+    rw [hc]
+    exact div_pos (MinimalityExtra.TipPiercing.six (C := fun _ q => 0 < q 0 0) (fun H _ _ => H.pos.1.1) H P hN i j k a b d) (MinimalityExtra.TipPiercing.bounds_all H P hR hN i j k a b d).2.1
+  have s : c i + c j + c k ≤ 1 := by
+    have s := H.sum_le hN
+    have s' : c 0 + c 1 + c 2 ≤ 1 := by simpa only [hc, hR, Fin.sum_univ_three] using s
+    revert hij h1 h2
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> simp <;> linarith
+  have n : ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ ≤ 0 := (MinimalityExtra.altitudesAtTheTipOfSolidThatIsNotLocallyRupert x h hp hN).1 i j hij
+  refine neg_le.1 (MinimalityExtra.TipPiercing.angle_le (norm_nonneg _) (norm_nonneg _) (neg_nonneg.2 n) (cp i j k hij h1 h2) (cp j i k hij.symm h2 h1) (cp k i j h2.symm hij h1.symm) s
+    (b i j j hij hij.symm) (b i j k hij h2.symm) ?_ ?_)
+  · rw [real_inner_comm]; exact b j i i hij.symm hij
+  · rw [real_inner_comm]; exact b j i k hij.symm h1.symm
+
+theorem MinimalityExtra.viewFromTheTipTriangleOfSolidThatIsNotLocallyRupert : MinimalityExtra.ViewFromTheTipTriangleOfSolidThatIsNotLocallyRupert := by
+  rintro x h hp hN i j k hij hjk hik u rfl
+  obtain ⟨m, hm⟩ := h {3, 4, 5} (by decide)
+  obtain ⟨q, hq⟩ := MinimalityExtra.TipPiercing.exists_coordinates (x := x) fun s hs => h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; tauto)
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid (fun s hs => h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; tauto)) hq
+  have key := MinimalityExtra.TipPiercing.six (C := fun x _ => MinimalityExtra.IsOuterNormal x {3, 4, 5} m → 0 < ⟪x 0 - x 6, x 4 - x 2⟫ → 0 < ⟪x 4 - x 3, x 4 - x 2⟫ → ⟪x 3 - x 1, x 4 - x 2⟫ ≤ 0)
+    (fun {x} {_} {_} {_} {_} H P hN hh k0 k1 => by
+      have e : ∀ a b, ⟪x a - x b, x 4 - x 2⟫ = ⟪x a - x 6, x 4 - x 2⟫ - ⟪x b - x 6, x 4 - x 2⟫ := fun a b => by rw [← inner_sub_left, sub_sub_sub_cancel_right]
+      rw [e] at k1 ⊢
+      exact sub_nonpos.2 (H.doubled P hN hh k0 (sub_pos.1 k1))) H (H.positive hp) hN i j k hij hjk hik
+  exact key (MinimalityExtra.TipPiercing.top_perm hm i j k hij hjk hik)
+
+/-- info: 'MinimalityExtra.threeStripsAtTheTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeStripsAtTheTipIsLocallyRupert
+
+/-- info: 'MinimalityExtra.altitudesAtTheTipOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.altitudesAtTheTipOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.piercingPointsOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.piercingPointsOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.tiltOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tiltOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.oneAltitudeAtTheTipOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneAltitudeAtTheTipOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.tipAnglesOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAnglesOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.viewFromTheTipTriangleOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewFromTheTipTriangleOfSolidThatIsNotLocallyRupert
+
+/-- The solid with the coordinates of the Septopert and right angles at the tip satisfies the hypotheses on the faces and on the normals, and the inequalities for the coordinates. -/
+example : ∃ (q : Fin 3 → Fin 3 → ℝ) (t f g : Fin 3 → ℝ³), MinimalityExtra.TipPiercing.Solid MinimalityExtra.TipPiercing.example34 q t f g ∧ MinimalityExtra.TipPiercing.Pos MinimalityExtra.TipPiercing.example34 g ∧
+    (∃ m, MinimalityExtra.IsOuterNormal MinimalityExtra.TipPiercing.example34 {3, 4, 5} m) ∧
+    ∑ i, q i i / (∑ j, q i j - 1) ≤ 1 ∧ ∀ i j, i ≠ j → 1 ≤ q i i + q i j ∧ q i j / (∑ j, q i j - 1) ≤ 1 := by
+  refine ⟨_, _, _, _, MinimalityExtra.TipPiercing.example_solid, MinimalityExtra.TipPiercing.example_pos, ⟨_, MinimalityExtra.TipPiercing.example_top⟩, ?_, fun i j hij => ?_⟩
+  · simp [Fin.sum_univ_three]; norm_num
+  · fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three] at hij ⊢ <;> norm_num
+
+end PiercingPoints
