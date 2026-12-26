@@ -768,11 +768,11 @@ theorem view (H : Crd x X Y Z a b d h0 h3 p q w m r g k) (P : PosS2 h0 h3 p q w 
       exacts [s1.le, s3.1.le, s5.le, s6'.le]
     · exact robUni4' (z := fun i => ⟪x (c0125' i), Y + c • Z⟫) D01 D12
 
-/-- **S2.** Type 24 with 03 orthogonal to the plane 2456 and 01 orthogonal to 26, angle 0-1-2 obtuse and angle 2-1-6
-acute: Rupert. -/
-theorem s2_rupert (F : S0xFac 9 s0x_S24 x) (h25 : ⟪x 3 - x 0, x 5 - x 2⟫ = 0) (h26 : ⟪x 3 - x 0, x 6 - x 2⟫ = 0)
-    (h46 : ⟪x 3 - x 0, x 6 - x 4⟫ = 0) (hD : ⟪F.N 3, x 6 - x 2⟫ = 0) (h01 : ⟪x 1 - x 0, x 6 - x 2⟫ = 0)
-    (hob : 0 < ⟪x 1 - x 0, x 2 - x 1⟫) (hac : 0 < ⟪x 2 - x 1, x 6 - x 1⟫) : HasInwardMotion (univ.image x) := by
+/-- **The coordinates of the stratum**: 03 orthogonal to the plane 2456, 01 orthogonal to 26, 26 parallel to the facet `D`. -/
+theorem exists_crd (F : S0xFac 9 s0x_S24 x) (h25 : ⟪x 3 - x 0, x 5 - x 2⟫ = 0) (h26 : ⟪x 3 - x 0, x 6 - x 2⟫ = 0)
+    (h46 : ⟪x 3 - x 0, x 6 - x 4⟫ = 0) (hD : ⟪F.N 3, x 6 - x 2⟫ = 0) (h01 : ⟪x 1 - x 0, x 6 - x 2⟫ = 0) :
+    ∃ (X Y Z : ℝ³) (a b d h0 h3 p q w m r g k : ℝ), Crd x X Y Z a b d h0 h3 p q w m r g k ∧ PosS2 h0 h3 p q w m r g k ∧
+      p * ((g - w) * h0 + w * k) < r * g * h0 ∧ ∃ c : ℝ, 0 < c ∧ X = -(c • F.N 3) := by
   have inj := Minimality.H24.SAT.inj_of_fac F
   have ne : ∀ i j : Fin 7, i ≠ j → x i - x j ≠ 0 := fun i j h => sub_ne_of_ne inj h
   -- the frame
@@ -861,19 +861,40 @@ theorem s2_rupert (F : S0xFac 9 s0x_S24 x) (h25 : ⟪x 3 - x 0, x 5 - x 2⟫ = 0
     have : ⟪Y, x 2 - x 6⟫ = ‖x 2 - x 6‖ := by rw [iY, real_inner_self_eq_norm_sq]; field_simp
     rw [inner_sub_right] at this; linarith
   obtain ⟨P, -, hT⟩ := facets H F e03 e26 (pX 2 (by decide)) (pX 1 (by decide))
+  exact ⟨X, Y, Z, _, _, _, _, _, _, _, _, _, _, _, _, H, P, hT, ‖F.N 3‖⁻¹, inv_pos.2 nX, hX⟩
+
+/-- **S2, level case.** If moreover vertex 1 is at most as far from the facet `D` as 2 and 6, the solid has an inward motion.  No
+condition on the angles at 1. -/
+theorem s2_level (F : S0xFac 9 s0x_S24 x) (h25 : ⟪x 3 - x 0, x 5 - x 2⟫ = 0) (h26 : ⟪x 3 - x 0, x 6 - x 2⟫ = 0)
+    (h46 : ⟪x 3 - x 0, x 6 - x 4⟫ = 0) (hD : ⟪F.N 3, x 6 - x 2⟫ = 0) (h01 : ⟪x 1 - x 0, x 6 - x 2⟫ = 0)
+    (h12 : 0 ≤ ⟪F.N 3, x 1 - x 2⟫) : HasInwardMotion (univ.image x) := by
+  obtain ⟨X, Y, Z, a, b, d, h0, h3, p, q, w, m, r, g, k, H, P, -, c, hc, hX⟩ := exists_crd F h25 h26 h46 hD h01
+  refine level H P ?_
+  have h := mul_nonneg hc.le h12
+  have e : ⟪X, x 1 - x 2⟫ = -(c * ⟪F.N 3, x 1 - x 2⟫) := by rw [hX, inner_neg_left, real_inner_smul_left]
+  rw [inner_sub_right, H.cX, H.cX] at e
+  simp at e
+  linarith
+
+/-- **S2.** Type 24 with 03 orthogonal to the plane 2456 and 01 orthogonal to 26, angle 0-1-2 obtuse and angle 2-1-6
+acute: Rupert. -/
+theorem s2_rupert (F : S0xFac 9 s0x_S24 x) (h25 : ⟪x 3 - x 0, x 5 - x 2⟫ = 0) (h26 : ⟪x 3 - x 0, x 6 - x 2⟫ = 0)
+    (h46 : ⟪x 3 - x 0, x 6 - x 4⟫ = 0) (hD : ⟪F.N 3, x 6 - x 2⟫ = 0) (h01 : ⟪x 1 - x 0, x 6 - x 2⟫ = 0)
+    (hob : 0 < ⟪x 1 - x 0, x 2 - x 1⟫) (hac : 0 < ⟪x 2 - x 1, x 6 - x 1⟫) : HasInwardMotion (univ.image x) := by
+  obtain ⟨X, Y, Z, a, b, d, h0, h3, p, q, w, m, r, g, k, H, P, hT, -⟩ := exists_crd F h25 h26 h46 hD h01
   -- products of differences in coordinates
   have prod : ∀ i j i' j', ⟪x i - x j, x i' - x j'⟫ = (⟪X, x i⟫ - ⟪X, x j⟫) * (⟪X, x i'⟫ - ⟪X, x j'⟫) +
       (⟪Y, x i⟫ - ⟪Y, x j⟫) * (⟪Y, x i'⟫ - ⟪Y, x j'⟫) + (⟪Z, x i⟫ - ⟪Z, x j⟫) * (⟪Z, x i'⟫ - ⟪Z, x j'⟫) := by
     intro i j i' j'
-    have h := congrArg (fun z => ⟪x i - x j, z⟫) (ex (x i' - x j'))
+    have h := congrArg (fun z => ⟪x i - x j, z⟫) (H.ex (x i' - x j'))
     simp only [inner_add_right, real_inner_smul_right] at h
     rw [h, real_inner_comm X, real_inner_comm Y, real_inner_comm Z]
     simp only [inner_sub_right]; ring
-  rcases le_or_gt (⟪X, x 1⟫ - ⟪X, x 0⟫) (⟪X, x 2⟫ - ⟪X, x 0⟫) with hg | hg
-  · exact (level H P hg)
+  rcases le_or_gt g w with hg | hg
+  · exact level H P hg
   · rw [prod] at hob hac
-    rw [Y1] at hob
-    rw [X6, Y1, Z6] at hac
+    simp only [H.cX, H.cY, H.cZ] at hob hac
+    simp at hob hac
     exact view H P F hT hg (by linarith) (by linarith)
 
 end Minimality.S2
