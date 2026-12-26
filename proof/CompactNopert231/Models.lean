@@ -45,12 +45,13 @@ noncomputable def coords (P : C5Model) (j : Fin 20) : Fin 3 → ℝ := (P.vertex
 
 theorem verts_coords (P : C5Model) : Compact.verts (coords P) = P.verts := rfl
 
+theorem coords_eq (P : C5Model) (i : Fin 20) : coords P i = fivefoldRotation (orbitIndex i) *ᵥ (P.seed (seedIndex i)).ofLp := by
+  rw [← symmetryMatrix_eq_fivefoldRotation]; rfl
+
 /-- The rotation by 72 degrees maps vertices to vertices. -/
 theorem turn_coords (P : C5Model) (j : Fin 20) : ∃ j', axisTurn *ᵥ coords P j = coords P j' := by
   refine ⟨vertexIndex (1 + orbitIndex j) (seedIndex j), ?_⟩
-  have e : ∀ i, coords P i = fivefoldRotation (orbitIndex i) *ᵥ (P.seed (seedIndex i)).ofLp := fun i => by
-    rw [← symmetryMatrix_eq_fivefoldRotation]; rfl
-  rw [e, e, Matrix.mulVec_mulVec, axisTurn_eq, fivefoldRotation_mul, orbitIndex_vertexIndex, seedIndex_vertexIndex]
+  rw [coords_eq, coords_eq, Matrix.mulVec_mulVec, axisTurn_eq, fivefoldRotation_mul, orbitIndex_vertexIndex, seedIndex_vertexIndex]
 
 theorem coords_close (P : C5Model) (j : Fin 20) (i : Fin 3) : |coords P j i - rationalVertices j i| ≤ 6 / 10 ^ 16 := by
   have h := (PiLp.norm_apply_le (P.vertex j - toR3 (Pipeline.rationalVertex j)) i).trans (P.vertex_close_model j)

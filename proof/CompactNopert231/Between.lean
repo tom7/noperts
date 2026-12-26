@@ -2,174 +2,168 @@ module
 
 public import CompactNopert231.Models
 public import CompactNopert231.Solid
-public import Nopert231.Ideal231
 
 @[expose] public section
 
 /-!
-# The solids between the lists
+# All models are between the lists
 
-The published solids have the four rational seeds `seedVertex`, but the height of the second one can be a little different: in `Ideal231.model` it is the height for which the
-quadrilaterals are planar. All these solids are positive combinations of the five lists in `Solid.lean` (`between`).
+The coordinates of a `C5Model` are determined by 36 of them: the images of a seed have the same `z`, and the sums of their `x` and `y` are 0. So the solid is a sum `∑ b i • C i`, where
+the `b i` are these coordinates, up to the sign, and the `C i` have entries 0, 1 and -1. The lists are `∑ i, m i • C i + d • C n`, where `m i` is about `2 ^ 40 b i`. The solid is
+a combination of them (`sum_eq`), and because of `m` the weights are positive for all solids near the rational vertices.
 -/
 
 namespace CompactNopert231
 
-open Compact Noperts Noperts.Pipeline Nopert231 Real
+open Compact Noperts Noperts.Pipeline Nopert231
 open scoped Matrix
+
+/-- If a sum has the coefficients `b`, it is also a combination of the sums `∑ i, m i • C i + d • C n`. -/
+theorem sum_eq {ι : Type*} [Fintype ι] (b m C : ι → ℝ) (d : ℝ) :
+    d * (d + ∑ i, m i) * ∑ i, b i * C i = ∑ n, (b n * (d + ∑ i, m i) - m n * ∑ i, b i) * (∑ i, m i * C i + d * C n) := by
+  have h : ∀ n, (b n * (d + ∑ i, m i) - m n * ∑ i, b i) * (∑ i, m i * C i + d * C n) =
+      b n * ((d + ∑ i, m i) * ∑ i, m i * C i) - m n * ((∑ i, b i) * ∑ i, m i * C i) + (b n * C n) * (d * (d + ∑ i, m i)) - (m n * C n) * (d * ∑ i, b i) := fun n => by ring
+  simp only [h, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.sum_mul]
+  ring
 
 /-! ### The coordinates
 
-All coordinates are combinations of five numbers: 1, the cosine and the sine of 72 degrees, the sine of 144 degrees, and the height `z` of the second seed. A `Row` has the
-coefficients. -/
+For each seed there are nine coordinates: `x` of the first four images, `y` of these, and `z`. -/
 
-abbrev Row := Fin 5 → ℚ
+/-- The number of the vertex, and the coordinate. -/
+def place (n : Fin 36) : Fin 20 × Fin 3 :=
+  let s := n.val / 9
+  let r := n.val % 9
+  if r < 4 then (Fin.ofNat 20 (4 * r + s), 0) else if r < 8 then (Fin.ofNat 20 (4 * (r - 4) + s), 1) else (Fin.ofNat 20 s, 2)
 
-/-- The five numbers. -/
-noncomputable def basis (z : ℝ) : Fin 5 → ℝ := ![1, cos (2 * π / 5), sin (2 * π / 5), sin (4 * π / 5), z]
+/-- The sign of the coordinate. -/
+def sign (n : Fin 36) : ℤ := if 0 < rationalVertices (place n).1 (place n).2 then 1 else -1
 
-/-- The value of a combination. -/
-noncomputable def val (z : ℝ) (r : Row) : ℝ := ∑ a, (r a : ℝ) * basis z a
+/-- The coefficient of coordinate `n` in coordinate `i` of vertex `j`. -/
+def coefficient (n : Fin 36) (j : Fin 20) (i : Fin 3) : ℤ :=
+  if i ≠ (place n).2 ∨ j.val % 4 ≠ n.val / 9 then 0 else if i = 2 ∨ j = (place n).1 then 1 else if 16 ≤ j.val then -1 else 0
 
-/-- The cosine of `72 k` degrees. -/
-def cosRow : Fin 5 → Row := ![![1, 0, 0, 0, 0], ![0, 1, 0, 0, 0], ![-1/2, -1, 0, 0, 0], ![-1/2, -1, 0, 0, 0], ![0, 1, 0, 0, 0]]
-/-- The sine of `72 k` degrees. -/
-def sinRow : Fin 5 → Row := ![![0, 0, 0, 0, 0], ![0, 0, 1, 0, 0], ![0, 0, 0, 1, 0], ![0, 0, 0, -1, 0], ![0, 0, -1, 0, 0]]
+/-- The entry of `C n` for coordinate `i` of vertex `j`. -/
+def entry (n : Fin 36) (j : Fin 20) (i : Fin 3) : ℤ := sign n * coefficient n j i
 
-/-- The coordinates of vertex `j`. -/
-def vertexRow (j : Fin 20) : Fin 3 → Row :=
-  let v := Nopert231.seedVertex (fivefoldSeed (s := 4) j)
-  let c := cosRow (fivefoldOrbit (s := 4) j)
-  let s := sinRow (fivefoldOrbit (s := 4) j)
-  ![v 0 • c - v 1 • s, v 0 • s + v 1 • c, if fivefoldSeed (s := 4) j = 1 then ![0, 0, 0, 0, 1] else ![v 2, 0, 0, 0, 0]]
+/-- The absolute value of a coordinate, if it has the expected sign. -/
+noncomputable def size (P : C5Model) (n : Fin 36) : ℝ := sign n * coords P (place n).1 (place n).2
 
-theorem val_cosRow (z : ℝ) (k : Fin 5) : val z (cosRow k) = cos (2 * π * k / 5) := by
-  have h5 : √5 ^ 2 = 5 := Real.sq_sqrt (by norm_num)
-  have h2 : cos (2 * π * 2 / 5) = -1 / 2 - cos (2 * π / 5) := by
-    rw [show 2 * π * 2 / 5 = 2 * (2 * π / 5) by ring, Real.cos_two_mul, Ideal231.cos72_eq]
-    linear_combination h5 / 8
-  have h3 : cos (2 * π * 3 / 5) = cos (2 * π * 2 / 5) := by rw [← Real.cos_two_pi_sub]; congr 1; ring
-  have h4 : cos (2 * π * 4 / 5) = cos (2 * π / 5) := by rw [← Real.cos_two_pi_sub]; congr 1; ring
-  fin_cases k <;> simp [val, basis, cosRow, Fin.sum_univ_five, h2, h3, h4] <;> ring
+theorem coords_vertexIndex (P : C5Model) (k : Fin 5) (s : Fin 4) : coords P (vertexIndex k s) = fivefoldRotation k *ᵥ (P.seed s).ofLp := by
+  rw [coords_eq, orbitIndex_vertexIndex, seedIndex_vertexIndex]
 
-theorem val_sinRow (z : ℝ) (k : Fin 5) : val z (sinRow k) = sin (2 * π * k / 5) := by
-  have h2 : sin (2 * π * 2 / 5) = sin (4 * π / 5) := by congr 1; ring
-  have h3 : sin (2 * π * 3 / 5) = -sin (4 * π / 5) := by rw [← Real.sin_two_pi_sub]; congr 1; ring
-  have h4 : sin (2 * π * 4 / 5) = -sin (2 * π / 5) := by rw [← Real.sin_two_pi_sub]; congr 1; ring
-  fin_cases k <;> simp [val, basis, sinRow, Fin.sum_univ_five, h2, h3, h4]
+/-- The images of a seed have the same `z`. -/
+theorem coords_z (P : C5Model) (k : Fin 5) (s : Fin 4) : coords P (vertexIndex k s) 2 = coords P (vertexIndex 0 s) 2 := by
+  simp [coords_vertexIndex, fivefoldRotation, Rz_mat, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
 
-/-- The seeds are the rational ones, except for the height of the second one. -/
-def SameSeeds (P : C5Model) : Prop := ∀ (s : Fin 4) (i : Fin 3), ¬ (s = 1 ∧ i = 2) → P.seed s i = Nopert231.seedVertex s i
+/-- The sum of the images of a seed is on the axis, because the rotation doesn't change it. -/
+theorem sum_coords (P : C5Model) (s : Fin 4) : (∑ k, coords P (vertexIndex k s)) 0 = 0 ∧ (∑ k, coords P (vertexIndex k s)) 1 = 0 := by
+  have h : axisTurn *ᵥ ∑ k, coords P (vertexIndex k s) = ∑ k, coords P (vertexIndex k s) := by
+    rw [Matrix.mulVec_sum]
+    refine (Finset.sum_congr rfl fun k _ => ?_).trans (Equiv.sum_comp (Equiv.addLeft (1 : Fin 5)) fun k => coords P (vertexIndex k s))
+    rw [coords_vertexIndex, coords_vertexIndex, Matrix.mulVec_mulVec, axisTurn_eq, fivefoldRotation_mul]
+    rfl
+  generalize ∑ k, coords P (vertexIndex k s) = v at h
+  have hτ := tan36_pos
+  have hpos := axisTurn_pos
+  rw [axisTurn_mulVec, inv_smul_eq_iff₀ hpos.ne'] at h
+  have h0 := congrFun h 0
+  have h1 := congrFun h 1
+  simp only [Matrix.cons_val, Pi.smul_apply, smul_eq_mul] at h0 h1
+  have e : v 0 = tan36 * v 1 := mul_left_cancel₀ (mul_pos two_pos hτ).ne' (by linear_combination h1)
+  have e1 : v 1 = 0 := (mul_eq_zero.mp (show (2 * tan36 * (1 + tan36 ^ 2)) * v 1 = 0 by rw [e] at h0; linear_combination -h0)).resolve_left (by positivity)
+  exact ⟨by rw [e, e1, mul_zero], e1⟩
 
-theorem coords_eq {P : C5Model} (hP : SameSeeds P) (j : Fin 20) (i : Fin 3) : coords P j i = val (P.seed (1 : Fin 4) 2) (vertexRow j i) := by
-  have add : ∀ (z : ℝ) (r r' : Row), val z (r + r') = val z r + val z r' := fun z r r' => by simp [val, add_mul, Finset.sum_add_distrib]
-  have sub : ∀ (z : ℝ) (r r' : Row), val z (r - r') = val z r - val z r' := fun z r r' => by simp [val, sub_mul, Finset.sum_sub_distrib]
-  have smul : ∀ (z : ℝ) (x : ℚ) (r : Row), val z (x • r) = x * val z r := fun z x r => by simp [val, Finset.mul_sum, mul_assoc]
-  have e : coords P j = (RzL (2 * π * (fivefoldOrbit (s := 4) j : ℝ) / 5) (P.seed (fivefoldSeed (s := 4) j))).ofLp := congrArg WithLp.ofLp (P.vertex_eq_RzL j)
-  rw [e]
-  unfold vertexRow
-  generalize fivefoldOrbit (s := 4) j = k
-  generalize fivefoldSeed (s := 4) j = s
-  have h0 := hP s 0 (by simp)
-  have h1 := hP s 1 (by simp)
-  fin_cases i
-  · simp [RzL, Rz_mat, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three, sub, smul, val_cosRow, val_sinRow, h0, h1]
-    ring
-  · simp [RzL, Rz_mat, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three, add, smul, val_cosRow, val_sinRow, h0, h1]
-    ring
-  · by_cases hs : s = 1
-    · simp [RzL, Rz_mat, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three, hs, val, basis, Fin.sum_univ_five]
-    · simp [RzL, Rz_mat, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three, hs, val, basis, Fin.sum_univ_five, hP s 2 (by simp [hs])]
+/-- The number of coordinate `i` of image `k` of seed `s`. For `z` it is that of the seed. -/
+def number (k : Fin 5) (s : Fin 4) (i : Fin 3) : Fin 36 := Fin.ofNat 36 (9 * s.val + if i = 2 then 8 else 4 * i.val + k.val)
+
+theorem coords_eq_sum (P : C5Model) (j : Fin 20) (i : Fin 3) : coords P j i = ∑ n, size P n * entry n j i := by
+  have hs : ∀ n, ((sign n : ℤ) : ℝ) * sign n = 1 := fun n => by unfold sign; split <;> norm_num
+  have h : ∀ n, size P n * entry n j i = coords P (place n).1 (place n).2 * coefficient n j i := fun n => by
+    unfold size entry; push_cast; linear_combination coords P (place n).1 (place n).2 * coefficient n j i * hs n
+  simp only [h]
+  obtain ⟨k, s, rfl⟩ : ∃ k s, j = vertexIndex k s := ⟨orbitIndex j, seedIndex j, by clear h; revert j; decide⟩
+  clear h
+  have one : ∀ l, ∑ n, coords P (place n).1 (place n).2 * ((if n = l then 1 else 0 : ℤ) : ℝ) = coords P (place l).1 (place l).2 := fun l => by simp
+  by_cases hi : i = 2
+  · have c : ∀ k s n, coefficient n (vertexIndex k s) 2 = if n = number 0 s 2 then 1 else 0 := by decide +kernel
+    have e : ∀ s, place (number 0 s 2) = (vertexIndex 0 s, 2) := by decide +kernel
+    simp only [hi, c, one, e, coords_z P k s]
+  by_cases hk : k = 4
+  · have c : ∀ s n, ∀ i ≠ 2, coefficient n (vertexIndex 4 s) i = -∑ k : Fin 4, if n = number k.castSucc s i then 1 else 0 := by decide +kernel
+    have e : ∀ (k : Fin 4) s, ∀ i ≠ 2, place (number k.castSucc s i) = (vertexIndex k.castSucc s, i) := by decide +kernel
+    have h0 : (∑ k, coords P (vertexIndex k s)) i = 0 := by
+      obtain ⟨hx, hy⟩ := sum_coords P s
+      fin_cases i
+      exacts [hx, hy, absurd rfl hi]
+    rw [Finset.sum_apply] at h0
+    have h0 : ∑ k : Fin 4, coords P (vertexIndex k.castSucc s) i + coords P (vertexIndex 4 s) i = 0 :=
+      (Fin.sum_univ_castSucc fun k : Fin 5 => coords P (vertexIndex k s) i).symm.trans h0
+    simp only [hk, c s _ i hi, Int.cast_neg, Int.cast_sum, mul_neg, Finset.mul_sum, Finset.sum_neg_distrib]
+    rw [Finset.sum_comm]
+    simp only [one, e _ s i hi]
+    linarith
+  · have c : ∀ k ≠ 4, ∀ s n, ∀ i ≠ 2, coefficient n (vertexIndex k s) i = if n = number k s i then 1 else 0 := by decide +kernel
+    have e : ∀ k ≠ 4, ∀ s, ∀ i ≠ 2, place (number k s i) = (vertexIndex k s, i) := by decide +kernel
+    simp only [c k hk s _ i hi, one, e k hk s i hi]
 
 /-! ### The weights -/
 
-/-- The weights of the five lists, multiplied by `factor`. -/
-def weights : List (List ℤ) :=
-  [[-646266621302518049487262089055247046266009474070439609429877122562771950266751279176194690,
-    1760389674642,
-    -1760389674642,
-    -1760389674642,
-    2154851222938457548529951631906858034809073841255647425715436445666245578071566090313400320],
-   [-1034731089043,
-    2069462178086,
-    -2069462178086,
-    -1292533242605036098974524178110494092532018948140879218859754245125543900533502867424892824,
-    2533179539456444152706956065419599120073793912514135228297795148912802747901218350757314560],
-   [-1674230071287,
-    3348460142574,
-    -1292533242605036098974524178110494092532018948140879218859754245125543900533504146422857312,
-    -3348460142574,
-    4098770594444452018834615232690997279354382645631370230247355283560604650946677305287639040],
-   [543990326186,
-    1292533242605036098974524178110494092532018948140879218859754245125543900533499709982062366,
-    1087980652372,
-    1087980652372,
-    -1331771296473866888928832743977637529256901758270315964742224512515607188897452551957381120],
-   [646266621302518049487262089055247046266009474070439609429877122562771950266753444147028831,
-    -1292533242605036098974524178110494092532018948140879218859754245125543900533506888294057662,
-    1292533242605036098974524178110494092532018948140879218859754245125543900533506888294057662,
-    1292533242605036098974524178110494092532018948140879218859754245125543900533506888294057662,
-    -7455030060358142373535450436059704382288847720272270890542476374400165311938129252361175040]]
+/-- The numbers `m`. -/
+def scaled : List ℤ :=
+  [46683269849, 578589993371, 404271551304, 328736433980, 623533835211, 237080979641, 477009731707, 531889206800, 621032474797,
+   187227150547, 1039396464282, 455155192165, 758095085368, 1032052329317, 140858107287, 944997231422, 724898515581, 329757181006,
+   307403047434, 1027247991172, 327471125984, 824859704979, 980231152848, 10550413253, 973710638861, 612336683278, 46323244793,
+   63162777258, 609341736906, 439756681430, 337557161002, 661222648409, 264400406323, 497814210661, 572066508595, 838877311125]
 
-/-- The combination of the lists is this multiple of the solid. -/
-def factor : ℤ :=
-  4746477803130409346416190435534896395128229878805632131666840387840735071498083957725749961499873170737021223484394807315198693872253969699572904308827551556903045693440
+def m (n : Fin 36) : ℤ := scaled.getD n 0
 
-/-- The weight of list `k` as a combination of the five numbers. -/
-def weightRow (k : Fin 5) : Row := fun a => ((weights.getD k []).getD a 0 : ℤ)
-
-/-- The combination of the lists is the multiple of the solid. -/
-theorem combination : ∀ (j : Fin 20) (i : Fin 3) (a : Fin 5), ∑ k : Fin 5, weightRow k a * coord i (pick (solid.lists.getD k []) j) = factor * vertexRow j i a := by
+/-- The lists are the sums `∑ i, m i • C i + 36 • C n`. -/
+theorem lists_eq : ∀ (n : Fin 36) (j : Fin 20) (i : Fin 3), coord i (pick (solid.lists.getD n []) j) = ∑ l, m l * entry l j i + 36 * entry n j i := by
   decide +kernel
 
-/-- The five numbers up to small errors. -/
-def approx : Row := ![1, Ideal231.cos72H, Ideal231.sin72H, Ideal231.sin144H, Nopert231.seedVertex 1 2]
-/-- Bounds for the errors. -/
-def error : Row := ![0, 1 / 10 ^ 38, 1 / 10 ^ 38, 1 / 10 ^ 38, 7 / 10 ^ 16]
+/-- The expected value of `size`. -/
+def expected (n : Fin 36) : ℚ := |rationalVertices (place n).1 (place n).2|
 
-theorem weights_pos : ∀ k, 0 < ∑ a, (weightRow k a * approx a - |weightRow k a| * error a) := by
+/-- The weights are positive for the rational vertices, and also if each coordinate is a little different. -/
+theorem weights_pos : ∀ n, 0 < expected n * (36 + ∑ i, m i) - m n * ∑ i, expected i - 6 / 10 ^ 16 * ((36 + ∑ i, m i) + m n * 36) := by
   decide +kernel
 
-theorem basis_close (P : C5Model) (a : Fin 5) : |basis (P.seed (1 : Fin 4) 2) a - approx a| ≤ error a := by
-  have hz : |P.seed (1 : Fin 4) 2 - Nopert231.seedVertex 1 2| ≤ 7 / 10 ^ 16 := by
-    have h := P.seed_apply_close 0 1 1 rfl 2
-    have h' : |rationalVertices 1 2 - Nopert231.seedVertex 1 2| ≤ 1 / 10 ^ 16 := by decide +kernel
-    have h' := (Rat.cast_le (K := ℝ)).mpr h'
-    push_cast at h'
-    simp [RzL, Rz_mat, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three] at h
-    refine (abs_sub_le _ _ _).trans ((add_le_add h h').trans (by norm_num))
-  have hc := Ideal231.cos72_close
-  have hs := Ideal231.sin72_close
-  have hs' := Ideal231.sin144_close
-  fin_cases a <;> simp only [basis, approx, error, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val] <;> push_cast
-  · simp
-  · exact hc.trans (by norm_num [Ideal231.err72Q])
-  · exact hs.trans (by norm_num [Ideal231.err72Q])
-  · exact hs'.trans (by norm_num [Ideal231.trigErrQ])
-  · exact hz
+theorem size_close (P : C5Model) (n : Fin 36) : |size P n - expected n| ≤ 6 / 10 ^ 16 := by
+  have h : ∀ n, expected n = sign n * rationalVertices (place n).1 (place n).2 := by decide +kernel
+  have hs : |((sign n : ℤ) : ℝ)| = 1 := by unfold sign; split <;> norm_num
+  rw [h, size]
+  push_cast
+  rw [← mul_sub, abs_mul, hs, one_mul]
+  exact coords_close P _ _
 
-theorem val_weightRow_pos (P : C5Model) (k : Fin 5) : 0 < val (P.seed (1 : Fin 4) 2) (weightRow k) := by
-  have h : (0 : ℝ) < ∑ a, ((weightRow k a : ℝ) * approx a - |(weightRow k a : ℝ)| * error a) := by exact_mod_cast weights_pos k
-  refine h.trans_le (Finset.sum_le_sum fun a _ => ?_)
-  have e := (abs_mul _ _).le.trans (mul_le_mul_of_nonneg_left (basis_close P a) (abs_nonneg (weightRow k a : ℝ)))
-  linarith [neg_abs_le ((weightRow k a : ℝ) * (basis (P.seed (1 : Fin 4) 2) a - approx a)), mul_sub (weightRow k a : ℝ) (basis (P.seed (1 : Fin 4) 2) a) (approx a)]
+theorem weight_pos (P : C5Model) (n : Fin 36) : 0 < size P n * (36 + ∑ i, (m i : ℝ)) - m n * ∑ i, size P i := by
+  have h : (0 : ℝ) < expected n * (36 + ∑ i, (m i : ℝ)) - m n * ∑ i, (expected i : ℝ) - 6 / 10 ^ 16 * ((36 + ∑ i, (m i : ℝ)) + m n * 36) := by
+    have h := (Rat.cast_pos (K := ℝ)).mpr (weights_pos n)
+    push_cast at h
+    exact h
+  have hm : ∀ n, 0 ≤ m n := by decide +kernel
+  have hm' : ∀ n, (0 : ℝ) ≤ m n := fun n => by exact_mod_cast hm n
+  have hM : (0 : ℝ) ≤ 36 + ∑ i, (m i : ℝ) := add_nonneg (by norm_num) (Finset.sum_nonneg fun i _ => hm' i)
+  have h1 : (expected n : ℝ) - 6 / 10 ^ 16 ≤ size P n := by linarith [(abs_le.mp (size_close P n)).1]
+  have h2 : ∑ i, size P i ≤ ∑ i, (expected i : ℝ) + 36 * (6 / 10 ^ 16) := by
+    refine (Finset.sum_le_sum fun i _ => show size P i ≤ (expected i : ℝ) + 6 / 10 ^ 16 by linarith [(abs_le.mp (size_close P i)).2]).trans_eq ?_
+    simp [Finset.sum_add_distrib]
+  linarith [mul_le_mul_of_nonneg_right h1 hM, mul_le_mul_of_nonneg_left h2 (hm' n)]
 
-/-- The vertices are combinations of those in the lists. -/
-theorem coords_eq_sum {P : C5Model} (hP : SameSeeds P) (j : Fin 20) :
-    coords P j = ∑ k : Fin 5, (val (P.seed (1 : Fin 4) 2) (weightRow k) / factor) • vec (pick (solid.lists.getD k []) j) := by
-  have hf : (factor : ℝ) ≠ 0 := by exact_mod_cast (by decide : factor ≠ 0)
-  funext i
-  have h : ∀ a, ∑ k : Fin 5, (weightRow k a : ℝ) * coord i (pick (solid.lists.getD k []) j) = factor * vertexRow j i a := fun a => by exact_mod_cast combination j i a
-  rw [coords_eq hP, Finset.sum_apply, ← mul_right_inj' hf, val, Finset.mul_sum]
-  simp only [← mul_assoc, ← h, Pi.smul_apply, vec_apply, smul_eq_mul, val, Finset.sum_mul, Finset.mul_sum, Finset.sum_div]
-  rw [Finset.sum_comm]
-  exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun a _ => by field_simp
-
-/-- **These solids are between the five lists.** -/
-theorem between {P : C5Model} (hP : SameSeeds P) : solid.Between (coords P) := by
-  have hw : ∀ k : Fin 5, 0 < val (P.seed (1 : Fin 4) 2) (weightRow k) / factor := fun k =>
-    div_pos (val_weightRow_pos P k) (by exact_mod_cast (by decide : 0 < factor))
-  exact ⟨fun k => val (P.seed (1 : Fin 4) 2) (weightRow k) / factor, fun k => (hw k).le, Finset.sum_pos (fun k _ => hw k) ⟨(0 : Fin 5), Finset.mem_univ _⟩, coords_eq_sum hP⟩
+/-- **Every `C5Model` is between the lists.** -/
+theorem between (P : C5Model) : solid.Between (coords P) := by
+  have hm : (0 : ℤ) < 36 * (36 + ∑ i, m i) := by decide +kernel
+  have hm : (0 : ℝ) < 36 * (36 + ∑ i, (m i : ℝ)) := by exact_mod_cast hm
+  have hw : ∀ n, 0 < (size P n * (36 + ∑ i, (m i : ℝ)) - m n * ∑ i, size P i) / (36 * (36 + ∑ i, (m i : ℝ))) := fun n => div_pos (weight_pos P n) hm
+  have h : ∀ j : Fin 20, coords P j =
+      ∑ n : Fin 36, ((size P n * (36 + ∑ i, (m i : ℝ)) - m n * ∑ i, size P i) / (36 * (36 + ∑ i, (m i : ℝ)))) • vec (pick (solid.lists.getD n []) j) := fun j => by
+    funext i
+    have e : ∀ n : Fin 36, (coord i (pick (solid.lists.getD n []) j) : ℝ) = ∑ l, (m l : ℝ) * entry l j i + 36 * entry n j i := fun n => by exact_mod_cast lists_eq n j i
+    rw [Finset.sum_apply, ← mul_right_inj' hm.ne', coords_eq_sum, sum_eq, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun n _ => ?_
+    rw [Pi.smul_apply, vec_apply, e, smul_eq_mul, ← mul_assoc, mul_div_cancel₀ _ hm.ne']
+  exact ⟨_, fun n => (hw n).le, Finset.sum_pos (fun n _ => hw n) ⟨(0 : Fin 36), Finset.mem_univ _⟩, h⟩
 
 end CompactNopert231
 

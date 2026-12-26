@@ -137,3 +137,11 @@ These certificates are from an earlier version of the search program. The presen
 
 A leaf takes about 9 and 17 times as long to check as one of small14, because of the six lists and the many vertices, and needs more
 memory in the kernel. So the certificates are cut into 24 and 49 small files; a file needs up to 3 and 4 GB.
+
+### #231
+
+`./nopert231.sh` does the same for #231, and writes `proof/CompactNopert231`. This solid has only the rotations around one axis by multiples of 72 degrees, so there are three view charts (`symmetry data-all-charts`).
+The 36 lists in its file are around all solids with this symmetry whose vertices are within 6 · 10⁻¹⁶ of the published ones; that is what `Between.lean` proves, which is written by hand like `Models.lean` and `Final.lean`.
+
+The certificate has 21,653 leaves and 1.98 million binary digits. It was found with five lists, which are around the two published solids only, in 4 minutes with 6 threads. It is also valid for the 36 lists;
+a new search with these can give another one. A leaf takes about three times as long to check in the kernel as with the five lists. There are 288 files; each needs up to 4.8 GB, and all together about 10 minutes with 6 jobs.
