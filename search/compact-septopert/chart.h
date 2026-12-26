@@ -17,9 +17,12 @@ static Poly operator+(const Poly&a,const Poly&b){Poly r=a;for(auto&[e,v]:b.t){Qq
 static Poly operator*(const Poly&a,const Poly&b){Poly r;for(auto&[e,v]:a.t)for(auto&[f,w]:b.t){Ex g;for(int i=0;i<NX;i++)g[i]=e[i]+f[i];Qq&x=r.t[g];x+=v*w;if(x==0)r.t.erase(g);}return r;}
 static Poly operator*(double c,const Poly&a){return Poly(c)*a;}static Poly operator-(const Poly&a,const Poly&b){return a+Poly(-1)*b;}
 typedef array<Poly,3> PV;static PV operator+(const PV&a,const PV&b){return{a[0]+b[0],a[1]+b[1],a[2]+b[2]};}static PV operator-(const PV&a,const PV&b){return{a[0]-b[0],a[1]-b[1],a[2]-b[2]};}static PV operator*(const Poly&p,const PV&a){return{p*a[0],p*a[1],p*a[2]};}static PV pv(const V3&v){return{Poly(v[0]),Poly(v[1]),Poly(v[2])};}static Poly pdot(const PV&a,const PV&b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}static PV pcx(const PV&a,const PV&b){return{a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]};}
-// The vertices, divided by a power of 2 (then the numbers stay exact) if they are large.
+// The vertices times SCALE, which is a power of 2 (then the numbers stay exact), less than 1 if they are large.
 static std::array<V3,7> V;
-// Reads the lines `vertex X Y Z` of ../compact/solids/*.txt.
+static double SCALE = 1.0;
+// A multiplier counts for so many units, as in Lean (`Solid.unit`).
+static double UNIT = 1.0;
+// Reads the lines `vertex X Y Z` and `multiplier_unit K` of ../compact/solids/*.txt.
 static void readSolid(const char *file) {
   FILE *f = fopen(file, "r");
   if (f == nullptr) {
@@ -30,6 +33,7 @@ static void readSolid(const char *file) {
   int n = 0;
   double x = 0, y = 0, z = 0, size = 0;
   while (fgets(line, sizeof line, f) != nullptr) {
+    sscanf(line, "multiplier_unit %lf", &UNIT);
     if (n < 7 && sscanf(line, "vertex %lf %lf %lf", &x, &y, &z) == 3) {
       V[n++] = {x, y, z};
       size = max({size, fabs(x), fabs(y), fabs(z)});
@@ -40,8 +44,8 @@ static void readSolid(const char *file) {
     fprintf(stderr, "%s doesn't have 7 vertices\n", file);
     exit(1);
   }
-  const double scale = size > 1024 ? 1.0 / (1 << 17) : 1.0;
-  for (V3 &v : V) v = sm(v, scale);
+  if (size > 1024) SCALE = 1.0 / (1 << 17);
+  for (V3 &v : V) v = sm(v, SCALE);
 }
 struct XBox{double lo[NX],hi[NX];};
 // dense tensor with fixed degrees

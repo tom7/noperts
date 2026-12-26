@@ -24,6 +24,7 @@
 #include "bignum/polynomial.h"
 #include "chart-pack.h"
 #include "local-cert.h"
+#include "solid.h"
 #include "util.h"
 
 using IntVec = std::array<int, 3>;
@@ -114,12 +115,12 @@ static const std::vector<Family> FAMILIES = {
   {.name = "W0",
    .e = {841858, 841858, -426431}, .b1 = {0, 0, -E20}, .b2 = {E20, 0, -E20},
    .q = 2, .view_scale = E20, .inverse_size = 16, .curve = true,
-   .curve_low = 1, .curve_high = 12, .curve_den = 16, .view_faces = {0, 1}},
+   .curve_low = 4, .curve_high = 48, .curve_den = 64, .view_faces = {0, 1}},
   // The face 126 is edge-on.
   {.name = "W1",
    .e = {841858, 841858, -426431}, .b1 = {0, 0, -E20}, .b2 = {0, -E20, E20},
    .q = 2, .view_scale = E20, .inverse_size = 8, .curve = true,
-   .curve_low = 7, .curve_high = 10, .curve_den = 16, .view_faces = {0, 1}},
+   .curve_low = 28, .curve_high = 40, .curve_den = 64, .view_faces = {0, 1}},
 };
 
 // The charts of a file give fields of a structure in Lean: the prefix, then the
@@ -250,14 +251,15 @@ static Polynomial MirrorPolynomial(const PolyVec &view,
   return Dot(y, y) - 2 * (along * wy) - wy * wy;
 }
 
-static void CheckPolynomials(const Family &family, const LocalChart &chart) {
+static void CheckPolynomials(const Family &family, int64_t unit,
+                             const LocalChart &chart) {
   const auto &[view, rotation] = ExpectedPose(family, chart);
   CHECK(view == chart.view) << chart.name << " has another view.";
   CHECK(rotation == chart.rotation) << chart.name << " has another rotation.";
 
   std::vector<Polynomial> mult;
   if (family.mirror) {
-    mult.push_back(MirrorPolynomial(view, rotation));
+    mult.push_back(MirrorPolynomial(view, rotation) * BigRat(unit));
     if (chart.region == 2) mult.push_back(mult[0] * Polynomial("x2"));
   }
   CHECK(mult == chart.mult) << chart.name << " has other multipliers.";
@@ -377,15 +379,16 @@ struct Group {
   BitPacker trees;
 };
 
-// Prints the fields for the charts of one file.
-static void PrintFile(std::string_view dir, const CertFile &file) {
+// Prints the fields for the charts of one file. A multiplier counts for `unit`.
+static void PrintFile(std::string_view dir, int64_t unit,
+                      const CertFile &file) {
   const Family &family = GetFamily(file.family);
 
   // By region, view face and rotation face.
   std::map<std::array<int, 3>, LocalChart> charts;
   for (LocalChart &chart :
          ReadLocalCharts(std::format("{}/{}.txt", dir, file.family))) {
-    CheckPolynomials(family, chart);
+    CheckPolynomials(family, unit, chart);
     CheckRoot(family, chart);
     if (chart.region == 2 &&
         std::find(family.view_faces.begin(), family.view_faces.end(),
@@ -435,16 +438,17 @@ static void PrintFile(std::string_view dir, const CertFile &file) {
 }
 
 int main(int argc, char **argv) {
-  CHECK(argc == 3) << "Usage: ./mklocal.exe SOLID DIR > LocalCert.lean";
+  CHECK(argc == 4) << "Usage: ./mklocal.exe NAME SOLID.txt DIR > LocalCert.lean";
   const std::string solid = argv[1];
   const auto it = SOLIDS.find(solid);
   CHECK(it != SOLIDS.end()) << "Unknown solid " << solid;
+  const int64_t unit = ReadSolid(argv[2]).multiplier_unit;
 
   Print("{}", Util::Replace(HEADER, "SOLID", solid));
   for (const RegionTests &tests : it->second) {
     Print("theorem tests{} : {} {} where\n", tests.name, tests.statement,
           LeanName(solid));
-    for (const CertFile &file : tests.files) PrintFile(argv[2], file);
+    for (const CertFile &file : tests.files) PrintFile(argv[3], unit, file);
     Print("\n");
   }
   Print("end Compact{}\n\nend\n", solid);

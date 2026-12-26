@@ -31,7 +31,7 @@ struct CheckResult {
 // strictly inside its own shadow along n(x), with any translation.
 //
 // Not checked: that the root boxes cover the neighbourhoods of the special
-// views (cover.cc tests this), and that n, w and MULT are the intended
+// views (Lean proves this), and that n, w and MULT are the intended
 // polynomials (mklocal.cc compares them with those of the Lean proof).
 CheckResult CheckLocalCharts(const SolidVertices &vertices,
                              std::string_view contents);

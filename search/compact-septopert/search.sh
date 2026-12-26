@@ -50,9 +50,9 @@ classic() {
     -sg .0625 -d 24
   chart G -at G -e $edge04 -b1 0,0,$u -b2 0,$u,0 -near 0245 -sg .125 -d 24
   chart W0 -at W0 -curve -e $edge26 -b1 0,0,-$u -b2 $u,0,-$u -near 026 \
-    -t0 .0625 -t1 .75 -td 16 -sg .0625 -d 24
+    -t0 .0625 -t1 .75 -td 64 -sg .0625 -d 24
   chart W1 -at W1 -curve -e $edge26 -b1 0,0,-$u -b2 0,-$u,$u -near 126 \
-    -t0 .4375 -t1 .625 -td 16 -sg .125 -d 24
+    -t0 .4375 -t1 .625 -td 64 -sg .125 -d 24
 }
 
 case $1 in

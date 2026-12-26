@@ -37,7 +37,7 @@ mkcert.exe : mkcert.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
-mklocal.exe : mklocal.o local-cert.o chart-pack.o $(CC_LIB_OBJECTS)
+mklocal.exe : mklocal.o local-cert.o chart-pack.o solid.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
