@@ -16,7 +16,6 @@ established: often a hypothesis of a theorem in `MinimalityExtra.lean`, such as
   shadows may touch.
   - Septopert, SeptopertM12, SeptopertM18, Septopert Classic, Chipped M18: `check*Far`,
     `check*ArcFit`, `check*CapFit`
-  - triakis tetrahedra: `checkTriakisTetrahedronFar`, `checkTriakisTetrahedronCapFit`
   - a curve of noperts that ends at the snub cube: `checkSnubCubeCurveCap`
   - symmetry in a region of the Septopert's family: `checkSeptopertFamilyCubes`,
     `checkSeptopertFamilyWithin`

@@ -234,8 +234,7 @@ public import MinimalityExtra.LevelRows
 public import MinimalityExtra.LevelPosition
 public import MinimalityExtra.TriakisTetrahedronHalf
 public import MinimalityExtra.SevenVertexSymmetries
-public import MinimalityExtra.TriakisNear
-public import MinimalityExtra.TriakisTetrahedronFamily
+public import CompactTriakis.Family
 public import MinimalityExtra.TriakisTetrahedronRigid
 public import MinimalityExtra.Rhombicosidodecahedron
 public import MinimalityExtra.SeptopertNotIsolated
@@ -1555,25 +1554,10 @@ theorem MinimalityExtra.triakisTetrahedronIsLocallyRupertIff : MinimalityExtra.T
 /-- info: 'ThreefoldNear.Base.exists_radius_walls' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ThreefoldNear.Base.exists_radius_walls
 
--- All triakis tetrahedra close to the one with `a = 11/20` are Noperts, given two facts about that solid. Programs check them:
--- `checkTriakisTetrahedronFar` (`FarTablesValid`) and `checkTriakisTetrahedronCapFit` (`CapFitHolds`).
-/-- info: 'MinimalityExtra.TriakisNear.near_fit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- All triakis tetrahedra close to the one with `a = 11/20` are Noperts.
+/-- info: 'CompactTriakis.triakisTetrahedraAreNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms MinimalityExtra.TriakisNear.near_fit
-/-- info: 'TriakisTetrahedron.family_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TriakisTetrahedron.family_of_farTables
-
-theorem TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables (hF : TriakisTetrahedron.Model.FarTablesValid) (hC : TriakisTetrahedron.CapFitHolds) :
-    MinimalityExtra.TriakisTetrahedraAreNoperts := by
-  obtain ⟨ε, hε, h1, h2⟩ := TriakisTetrahedron.family_of_farTables hF hC
-  refine ⟨ε, hε, fun a ha => ⟨fun h => (h1 a ha).1 ?_, (h1 a ha).2⟩, h2⟩
-  rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]
-  exact h
-
-/-- info: 'TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables
+#print axioms CompactTriakis.triakisTetrahedraAreNoperts
 
 /-- info: 'MinimalityExtra.sevenVertexNopertSymmetries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
