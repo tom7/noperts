@@ -65,82 +65,114 @@ static std::vector<int64_t> ParseIntegers(
   return values;
 }
 
-static BigInt LargestCoordinate(const std::vector<BigInt3> &vertices) {
+static BigInt LargestCoordinate(
+    const std::vector<std::vector<BigInt3>> &lists) {
   BigInt largest(0);
-  for (const BigInt3 &v : vertices) {
-    for (const BigInt &x : v) {
-      if (BigInt::Abs(x) > largest) largest = BigInt::Abs(x);
+  for (const std::vector<BigInt3> &list : lists) {
+    for (const BigInt3 &v : list) {
+      for (const BigInt &x : v) {
+        if (BigInt::Abs(x) > largest) largest = BigInt::Abs(x);
+      }
     }
   }
   return largest;
 }
 
-std::vector<Vec3> ScaledVertices(const Solid &solid, double size) {
-  std::vector<Vec3> scaled;
-  if (solid.exact_vertices.empty()) {
+std::vector<std::vector<Vec3>> ScaledLists(const Solid &solid, double size) {
+  std::vector<std::vector<Vec3>> scaled;
+  if (solid.exact_lists.empty()) {
     int64_t largest = 1;
     for (const Int3 &v : solid.vertices) {
       for (int64_t x : v) largest = std::max(largest, std::abs(x));
     }
     const double scale = largest / size;
-    for (const Int3 &v : solid.vertices) {
-      scaled.push_back(Scale(ToDouble(v), 1.0 / scale));
-    }
+    auto AddList = [&](const std::vector<Int3> &list) {
+      scaled.emplace_back();
+      for (const Int3 &v : list) {
+        scaled.back().push_back(Scale(ToDouble(v), 1.0 / scale));
+      }
+    };
+    AddList(solid.vertices);
+    for (const std::vector<Int3> &list : solid.other_lists) AddList(list);
     return scaled;
   }
 
   static constexpr int64_t DENOMINATOR = int64_t{1} << 60;
-  const BigInt largest = LargestCoordinate(solid.exact_vertices);
-  for (const BigInt3 &v : solid.exact_vertices) {
-    Vec3 w;
-    for (int i = 0; i < 3; i++) {
-      const std::optional<int64_t> numerator =
-        BigInt::DivFloor(v[i] * DENOMINATOR, largest).ToInt();
-      CHECK(numerator.has_value());
-      w[i] = size * ((double)numerator.value() / (double)DENOMINATOR);
+  const BigInt largest = LargestCoordinate(solid.exact_lists);
+  for (const std::vector<BigInt3> &list : solid.exact_lists) {
+    scaled.emplace_back();
+    for (const BigInt3 &v : list) {
+      Vec3 w;
+      for (int i = 0; i < 3; i++) {
+        const std::optional<int64_t> numerator =
+          BigInt::DivFloor(v[i] * DENOMINATOR, largest).ToInt();
+        CHECK(numerator.has_value());
+        w[i] = size * ((double)numerator.value() / (double)DENOMINATOR);
+      }
+      scaled.back().push_back(w);
     }
-    scaled.push_back(w);
   }
   return scaled;
 }
 
 // If the vertices are small, they are used as they are.
-static void SetVertices(const std::vector<BigInt3> &vertices, Solid *solid) {
-  const BigInt largest = LargestCoordinate(vertices);
-  const BigInt limit(ROUNDED_COORDINATE);
-  const bool small = largest <= BigInt(MAX_COORDINATE);
-  for (const BigInt3 &v : vertices) {
-    Int3 rounded;
-    for (int i = 0; i < 3; i++) {
-      const BigInt nearest = small ? v[i] :
-        BigInt::DivFloor(BigInt(2) * v[i] * limit + largest,
-                         BigInt(2) * largest);
-      const std::optional<int64_t> value = nearest.ToInt();
-      CHECK(value.has_value());
-      rounded[i] = value.value();
+static void SetVertices(std::vector<std::vector<BigInt3>> lists,
+                        const BigInt &multiplier_unit, Solid *solid) {
+  const BigInt largest = LargestCoordinate(lists);
+  const BigInt limit(MAX_COORDINATE);
+  const bool small = largest <= limit;
+  auto Rounded = [&](const BigInt &x) {
+    const BigInt nearest = small ? x :
+      BigInt::DivFloor(BigInt(2) * x * limit + largest, BigInt(2) * largest);
+    const std::optional<int64_t> value = nearest.ToInt();
+    CHECK(value.has_value());
+    return value.value();
+  };
+
+  std::vector<std::vector<Int3>> rounded;
+  for (const std::vector<BigInt3> &list : lists) {
+    CHECK(list.size() == lists[0].size()) << "The lists have different sizes.";
+    rounded.emplace_back();
+    for (const auto &[x, y, z] : list) {
+      rounded.back().push_back({Rounded(x), Rounded(y), Rounded(z)});
     }
-    solid->vertices.push_back(rounded);
   }
-  if (!small) solid->exact_vertices = vertices;
+  solid->vertices = std::move(rounded[0]);
+  rounded.erase(rounded.begin());
+  solid->other_lists = std::move(rounded);
+
+  // Without multipliers, the unit doesn't matter.
+  solid->multiplier_unit = small || solid->NumMultipliers() > 0 ?
+    Rounded(multiplier_unit) : 1;
+  CHECK(solid->multiplier_unit > 0 &&
+        solid->multiplier_unit <= MAX_COORDINATE) << "Bad multiplier_unit.";
+  if (!small) {
+    solid->exact_lists = std::move(lists);
+    solid->exact_multiplier_unit = multiplier_unit;
+  }
+}
+
+static BigInt ParseBig(std::string_view text) {
+  std::string_view digits = text;
+  if (digits.starts_with("-")) digits.remove_prefix(1);
+  CHECK(!digits.empty() &&
+        digits.find_first_not_of("0123456789") == std::string_view::npos)
+    << "Not an integer: " << text;
+  return BigInt(text);
 }
 
 static BigInt3 ParseVertex(const std::vector<std::string> &fields) {
   CHECK(fields.size() == 4) << "A vertex needs 3 integers.";
   BigInt3 v;
-  for (int i = 0; i < 3; i++) {
-    std::string_view digits = fields[i + 1];
-    if (digits.starts_with("-")) digits.remove_prefix(1);
-    CHECK(!digits.empty() &&
-          digits.find_first_not_of("0123456789") == std::string_view::npos)
-      << "Not an integer: " << fields[i + 1];
-    v[i] = BigInt(std::string_view(fields[i + 1]));
-  }
+  for (int i = 0; i < 3; i++) v[i] = ParseBig(fields[i + 1]);
   return v;
 }
 
 Solid ParseSolid(std::string_view contents) {
   Solid solid;
+  std::string symmetry;
   std::vector<std::vector<BigInt3>> lists(1);
+  BigInt multiplier_unit(1);
   for (std::string line : Util::SplitToLines(contents)) {
     line = line.substr(0, line.find('#'));
     const std::vector<std::string> fields =
@@ -150,7 +182,8 @@ Solid ParseSolid(std::string_view contents) {
 
     if (keyword == "symmetry") {
       CHECK(fields.size() == 2) << line;
-      SetSymmetry(fields[1], &solid);
+      symmetry = fields[1];
+      SetSymmetry(symmetry, &solid);
 
     } else if (keyword == "supports") {
       CHECK(fields.size() == 2 && (fields[1] == "list" || fields[1] == "mask"))
@@ -158,14 +191,29 @@ Solid ParseSolid(std::string_view contents) {
       solid.support_as_list = fields[1] == "list";
 
     } else if (keyword == "multiplier_unit") {
-      solid.multiplier_unit = ParseIntegers(fields, 1)[0];
-      CHECK(solid.multiplier_unit > 0);
+      CHECK(fields.size() == 2) << line;
+      multiplier_unit = ParseBig(fields[1]);
 
     } else if (keyword == "cell") {
       const std::vector<int64_t> v = ParseIntegers(fields, 4);
       CHECK(v[3] > 0) << line;
       solid.cell_axes.push_back({v[0], v[1], v[2]});
       solid.cell_bounds.push_back(v[3]);
+
+    } else if (keyword == "flip_root") {
+      CHECK(solid.cell_reflections.empty()) << "flip_root after a flip";
+      solid.flip_root = (int)ParseIntegers(fields, 1)[0];
+      CHECK(solid.flip_root == 1 || solid.flip_root == 2) << line;
+
+    } else if (keyword == "flip") {
+      CHECK(symmetry == "data") << "flip without symmetry data";
+      const std::vector<int64_t> v = ParseIntegers(fields, 5);
+      for (int64_t x : v) CHECK(std::abs(x) <= MAX_FLIP) << line;
+      // A smaller bound would exclude poses that have to be tested.
+      CHECK(v[4] > 0 && v[0] * v[0] + v[1] * v[1] + v[2] * v[2] +
+            v[3] * v[3] <= v[4] * v[4] * solid.flip_root) << line;
+      solid.cell_reflections.push_back({v[0], v[1], v[2], v[3]});
+      solid.reflection_bounds.push_back(v[4]);
 
     } else if (keyword == "domain") {
       const std::vector<int64_t> v = ParseIntegers(fields, 3);
@@ -192,22 +240,17 @@ Solid ParseSolid(std::string_view contents) {
       const std::vector<int64_t> v = ParseIntegers(fields, 4);
       solid.handled.back().rot.push_back({v[0], v[1], v[2], v[3]});
 
+    } else if (keyword == "row") {
+      CHECK(!solid.handled.empty()) << "row outside of a region";
+      const std::vector<int64_t> v = ParseIntegers(fields, 6);
+      solid.handled.back().rows.push_back({v[0], v[1], v[2], v[3], v[4], v[5]});
+
     } else {
       LOG(FATAL) << "Unknown keyword: " << line;
     }
   }
 
-  SetVertices(lists[0], &solid);
-  for (size_t k = 1; k < lists.size(); k++) {
-    Solid other;
-    SetVertices(lists[k], &other);
-    CHECK(solid.exact_vertices.empty() && other.exact_vertices.empty())
-      << "Large coordinates aren't supported together with several lists.";
-    CHECK(other.NumVertices() == solid.NumVertices());
-    solid.other_lists.push_back(std::move(other.vertices));
-  }
-  CHECK(solid.exact_vertices.empty() || solid.NumMultipliers() == 0)
-    << "Large coordinates aren't supported together with symmetries.";
+  SetVertices(std::move(lists), multiplier_unit, &solid);
   CHECK(solid.NumVertices() >= 4 && solid.NumVertices() <= MAX_VERTICES)
     << "There are " << solid.NumVertices() << " vertices.";
   return solid;
@@ -237,12 +280,12 @@ Solid ViewChart(const Solid &solid, int c) {
     a = {a[c], a[(c + 1) % 3], a[(c + 2) % 3]};
   }
   CHECK(shifted.cell_reflections.empty());
-  for (BigInt3 &v : shifted.exact_vertices) {
-    v = {v[c], v[(c + 1) % 3], v[(c + 2) % 3]};
+  for (std::vector<BigInt3> &list : shifted.exact_lists) {
+    for (BigInt3 &v : list) v = {v[c], v[(c + 1) % 3], v[(c + 2) % 3]};
   }
   for (Region &region : shifted.handled) {
-    CHECK(region.view.empty()) << "With several view charts, a region can't "
-      "have inequalities for the view.";
+    CHECK(region.view.empty() && region.rows.empty()) << "With several view "
+      "charts, a region can't have inequalities for the view.";
     for (std::array<int64_t, 4> &a : region.rot) {
       a = {a[c], a[(c + 1) % 3], a[(c + 2) % 3], a[3]};
     }

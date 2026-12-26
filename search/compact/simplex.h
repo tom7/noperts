@@ -44,7 +44,6 @@ class Simplex {
   // variable that it replaces, or -1 if the objective is unbounded.
   int Enter(std::span<const double> column, double cost);
 
-
   int NumRows() const { return rows; }
 
  private:

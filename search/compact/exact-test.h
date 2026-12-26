@@ -15,7 +15,7 @@
 // its square. (There can't be one: at the half-turn around that axis f is
 // this coefficient, and it has to be positive.)
 //
-// If the coordinates are large (Solid::exact_vertices), the rounded ones are
+// If the coordinates are large (Solid::exact_lists), the rounded ones are
 // tried first, with a bound for the error. Only if that doesn't decide it, the
 // test is done with big integers.
 //
@@ -36,8 +36,12 @@
 // True if the witness excludes all poses of the box.
 bool Excludes(const Solid &solid, const Box &box, const Witness &witness);
 
-// The number that belongs to a slope (0 to 15), about UNIT^2 / (sqrt(2) |n|)
-// for a view with integer coordinates over UNIT. Any value is correct.
-inline constexpr int64_t SlopeValue(int slope) { return 6656 + 320 * slope; }
+// The number that belongs to a slope (0 to 15), about UNIT^2 / (sqrt(d) |n|)
+// for a view with integer coordinates over UNIT, where d = flip_root. Any value
+// is correct.
+inline constexpr int64_t SlopeValue(int slope, int flip_root) {
+  const int64_t value = 6656 + 320 * slope;
+  return flip_root == 1 ? value / 2 * 3 : value;
+}
 
 #endif

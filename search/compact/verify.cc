@@ -53,21 +53,24 @@ using Quaternion = std::array<BigInt, 4>;
 constexpr int ONE = 16384;
 
 struct Region {
-  std::vector<std::vector<int64_t>> view, rot;
+  std::vector<std::vector<int64_t>> view, rot, rows;
 };
 
 struct Problem {
   // Usually one list. A witness must be correct for each of them.
   std::vector<std::vector<Vector>> lists = {{}};
   std::vector<Region> regions;
-  int64_t multiplier_unit = 1;
-  // Inequalities |a.u| <= |t| for the rotations of the group, and the improper
-  // symmetries: -G for a rotation G with quaternion q / sqrt(2). (For a mirror
-  // it is the half-turn around its normal.)
+  BigInt multiplier_unit = BigInt(1);
+  // Inequalities |a.u| <= bound |t| for the rotations of the group.
   std::vector<std::array<int64_t, 3>> axes;
-  std::vector<std::array<int64_t, 4>> improper;
-  // The bounds of the axes: |a.u| <= bound |t|.
   std::vector<int64_t> bounds;
+  // For the improper symmetries -G, where G is a rotation with a quaternion
+  // parallel to (m0, m). (For a mirror it is the half-turn around its normal.)
+  // The inequality is
+  //   |t (n.m) + u.(m0 n + m x n)| <= bound sqrt(flip_root) |n| |t|.
+  std::vector<std::array<int64_t, 4>> improper;
+  std::vector<int64_t> improper_bounds;
+  int flip_root = 2;
   bool support_as_list = false;
   bool symmetric = false;
   int view_charts = 3;
@@ -88,7 +91,7 @@ struct Leaf {
   int kind = 0;
   int region = 0;
   std::vector<int64_t> multipliers;
-  // Number of the upper bound for sqrt(2) |n|.
+  // Number of the upper bound for sqrt(flip_root) |n|.
   int slope = 0;
   // For all vertices.
   std::vector<std::array<int64_t, 3>> c;
@@ -156,6 +159,7 @@ static Problem ReadProblem(const std::string &filename) {
         CHECK(words[1] == "S3") << line;
       }
       problem.bounds.assign(problem.axes.size(), 1);
+      problem.improper_bounds.assign(problem.improper.size(), 1);
       continue;
     }
 
@@ -175,6 +179,12 @@ static Problem ReadProblem(const std::string &filename) {
       problem.lists.emplace_back();
       continue;
     }
+    if (words[0] == "multiplier_unit") {
+      CHECK(words.size() == 2) << line;
+      problem.multiplier_unit = BigInt(words[1]);
+      CHECK(problem.multiplier_unit > 0) << line;
+      continue;
+    }
     if (words[0] != "region") {
       for (size_t i = 1; i < words.size(); i++) {
         const std::optional<int64_t> value = Util::ParseInt64Opt(words[i]);
@@ -186,12 +196,17 @@ static Problem ReadProblem(const std::string &filename) {
       CHECK(values.size() == 4 && values[3] > 0) << line;
       problem.axes.push_back({values[0], values[1], values[2]});
       problem.bounds.push_back(values[3]);
+    } else if (words[0] == "flip") {
+      CHECK(values.size() == 5) << line;
+      problem.improper.push_back({values[0], values[1], values[2], values[3]});
+      problem.improper_bounds.push_back(values[4]);
+    } else if (words[0] == "flip_root") {
+      CHECK(values.size() == 1 && (values[0] == 1 || values[0] == 2)) << line;
+      CHECK(problem.improper.empty()) << "flip_root must be the first one.";
+      problem.flip_root = (int)values[0];
     } else if (words[0] == "domain") {
       CHECK(values.size() == 3) << line;
       problem.domain.push_back(values);
-    } else if (words[0] == "multiplier_unit") {
-      CHECK(values.size() == 1 && values[0] > 0) << line;
-      problem.multiplier_unit = values[0];
     } else if (words[0] == "region") {
       problem.regions.emplace_back();
     } else if (words[0] == "view") {
@@ -200,6 +215,9 @@ static Problem ReadProblem(const std::string &filename) {
     } else if (words[0] == "rot") {
       CHECK(values.size() == 4 && !problem.regions.empty()) << line;
       problem.regions.back().rot.push_back(values);
+    } else if (words[0] == "row") {
+      CHECK(values.size() == 6 && !problem.regions.empty()) << line;
+      problem.regions.back().rows.push_back(values);
     } else {
       LOG(FATAL) << line;
     }
@@ -400,12 +418,13 @@ static bool AtLeastRoot(const BigInt &a, const BigInt &b, const BigInt &c) {
 }
 
 // The checker in Lean has no square roots; the leaf tells which upper bound for
-// 2 ONE^2 sqrt(2 nn) it uses. (By the inequality between the arithmetic and the
-// geometric mean this is a bound for any slope.)
-static BigInt RootBound(int slope, const BigInt &nn) {
-  const int64_t a = 6656 + 320 * slope;
+// 2 ONE^2 sqrt(root nn) it uses. (By the inequality between the arithmetic and
+// the geometric mean this is a bound for any slope.)
+static BigInt RootBound(int root, int slope, const BigInt &nn) {
+  int64_t a = 6656 + 320 * slope;
+  if (root == 1) a = a / 2 * 3;
   const int64_t one2 = int64_t{ONE} * ONE;
-  return BigInt(2 * a) * nn + BigInt(one2) * BigInt(one2 / a + 1);
+  return BigInt(root * a) * nn + BigInt(one2) * BigInt(one2 / a + 1);
 }
 
 static bool CorrectWitness(const Problem &problem,
@@ -453,12 +472,12 @@ static bool CorrectWitness(const Problem &problem,
       const Vector u = {quat[1], quat[2], quat[3]};
       const BigInt t_size = BigInt::Abs(quat[0]);
       BigInt value = Form(quat);
-      // The number of times that sqrt(2) |n| |t| is subtracted.
+      // The number of times that sqrt(flip_root) |n| is subtracted.
       BigInt roots(0);
       for (size_t i = 0; i < leaf.multipliers.size(); i++) {
         // The value has the unit ONE^3.
         const BigInt weight =
-          BigInt(leaf.multipliers[i]) * BigInt(problem.multiplier_unit);
+          BigInt(leaf.multipliers[i]) * problem.multiplier_unit;
         if (i < problem.axes.size()) {
           const Vector a = ToBig(problem.axes[i]);
           value = value + BigInt(ONE) * BigInt(ONE) *
@@ -467,22 +486,25 @@ static bool CorrectWitness(const Problem &problem,
         } else {
           // Let H be the half-turn around n. Then H R G has a trace that is at
           // most the one of R: the scalar part of the product of the three
-          // quaternions is at most |t| in absolute value.
-          const std::array<int64_t, 4> &g =
-            problem.improper[i - problem.axes.size()];
+          // quaternions (if they are unit quaternions) is at most |t| in
+          // absolute value. That scalar part is minus the left side of the
+          // inequality.
+          const size_t k = i - problem.axes.size();
+          const std::array<int64_t, 4> &g = problem.improper[k];
           const Quaternion half_turn = {BigInt(0), n[0], n[1], n[2]};
           const Quaternion product = Multiply(
               Multiply(half_turn, quat),
               {BigInt(g[0]), BigInt(g[1]), BigInt(g[2]), BigInt(g[3])});
           value = value - BigInt(ONE) * weight * product[0];
-          roots = roots + BigInt::Abs(weight) * t_size * BigInt(ONE);
+          roots = roots + BigInt::Abs(weight) * t_size * BigInt(ONE) *
+            BigInt(problem.improper_bounds[k]);
         }
       }
       const BigInt nn = DotProduct(n, n);
-      if (!AtLeastRoot(value, roots, BigInt(2) * nn)) return false;
+      if (!AtLeastRoot(value, roots, BigInt(problem.flip_root) * nn)) return false;
       // The same with the bound, which is what Lean checks.
       if (BigInt(2 * int64_t{ONE} * ONE) * value <
-          roots * RootBound(leaf.slope, nn)) {
+          roots * RootBound(problem.flip_root, leaf.slope, nn)) {
         return false;
       }
     }
@@ -494,7 +516,9 @@ static bool InRegion(const Problem &problem, const Leaf &leaf) {
   if (leaf.region >= (int)problem.regions.size()) return false;
   if (leaf.rotation_chart != 0) return false;
   const Region &region = problem.regions[leaf.region];
-  if (!problem.symmetric && !region.view.empty()) return false;
+  if (!problem.symmetric && !(region.view.empty() && region.rows.empty())) {
+    return false;
+  }
   for (const auto &[p, q] : ViewPolygon(problem, leaf)) {
     for (const std::vector<int64_t> &a : region.view) {
       if (a[0] * ONE + a[1] * p + a[2] * q < 0) return false;
@@ -508,6 +532,17 @@ static bool InRegion(const Problem &problem, const Leaf &leaf) {
         value = value + BigInt(a[(i + leaf.view_chart) % 3]) * quat[1 + i];
       }
       if (BigInt::Abs(value) > BigInt(a[3]) * BigInt(ONE)) return false;
+    }
+  }
+  for (const std::vector<int64_t> &a : region.rows) {
+    // At all corners of the box.
+    for (int corner = 0; corner < 32; corner++) {
+      BigInt value = BigInt(a[0]) * BigInt(ONE);
+      for (int i = 0; i < 5; i++) {
+        const auto &[low, high] = leaf.box[i];
+        value = value + BigInt(a[1 + i]) * BigInt(corner >> i & 1 ? high : low);
+      }
+      if (value < 0) return false;
     }
   }
   return true;
@@ -527,6 +562,18 @@ static bool OutsideDomain(const Problem &problem, const Leaf &leaf) {
 
 static void CheckLimits(const Problem &problem) {
   CHECK(problem.axes.size() + problem.improper.size() <= 16);
+  for (size_t i = 0; i < problem.improper.size(); i++) {
+    const int64_t bound = problem.improper_bounds[i];
+    CHECK(bound > 0 && bound <= 128) << "Bad bound of a flip.";
+    // Otherwise a smallest rotation needn't satisfy the inequality.
+    int64_t size = 0;
+    for (int64_t x : problem.improper[i]) {
+      CHECK(std::abs(x) <= 128) << "Large flip.";
+      size += x * x;
+    }
+    CHECK(size > 0 && size <= problem.flip_root * bound * bound)
+      << "The bound of a flip is too small.";
+  }
   for (const Region &region : problem.regions) {
     for (const std::vector<int64_t> &a : region.view) {
       for (int64_t x : a) CHECK(std::abs(x) <= 1 << 20) << "Large region.";
@@ -553,8 +600,12 @@ static int LeastTop(const Problem &problem) {
     k = std::max(k, problem.bounds[i]);
     for (int64_t x : problem.axes[i]) k = std::max(k, std::abs(x));
   }
+  for (size_t i = 0; i < problem.improper.size(); i++) {
+    k = std::max(k, problem.improper_bounds[i]);
+    for (int64_t x : problem.improper[i]) k = std::max(k, std::abs(x));
+  }
   const BigInt size = BigInt::LeftShift(m, 90) +
-    BigInt::LeftShift(BigInt(k) * BigInt(problem.multiplier_unit), 83);
+    BigInt::LeftShift(BigInt(k) * problem.multiplier_unit, 83);
   int top = 0;
   while (BigInt::LeftShift(BigInt(1), top) <= size) top++;
   return top;

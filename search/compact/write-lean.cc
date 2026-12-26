@@ -142,10 +142,15 @@ static std::string RegionsText(const Solid &solid) {
       RegionList(solid, 0), RegionList(solid, 1), RegionList(solid, 2));
 }
 
+static BigInt MultiplierUnit(const Solid &solid) {
+  return solid.exact_lists.empty() ? BigInt(solid.multiplier_unit) :
+    solid.exact_multiplier_unit;
+}
+
 // The size of the numbers in Lean, `Solid.top`: see `Solid.hm`.
 static int Top(const Solid &solid, const BigInt &size) {
   const BigInt bound =
-    BigInt::Pow(BigInt(2), 90) * (size + solid.multiplier_unit);
+    BigInt::Pow(BigInt(2), 90) * (size + MultiplierUnit(solid));
   return std::max(DEFAULT_TOP, (int)BigInt::NumBits(bound));
 }
 
@@ -195,11 +200,18 @@ static std::array<int, 4> NotInPlane(const std::vector<BigInt3> &vertices) {
   LOG(FATAL) << "The vertices are in a plane.";
 }
 
+// The module in Lean with the theorems about the checker: `covered_chart` is
+// for lists of vertices with several view charts.
+static std::string SoundnessModule(const Solid &solid) {
+  return solid.num_view_charts > 1 && !solid.other_lists.empty() ?
+    "Compact.Cyclic" : "Compact.Sound";
+}
+
 static std::string SolidText(const Options &options, const Solid &solid) {
   BigInt size(0);
   const std::vector<BigInt3> vertices =
-    solid.exact_vertices.empty() ? ExactVertices(solid.vertices) :
-    solid.exact_vertices;
+    solid.exact_lists.empty() ? ExactVertices(solid.vertices) :
+    solid.exact_lists[0];
   std::string points = PointsText(vertices, &size);
   // With several lists, each one is a definition; Lean is too slow otherwise.
   std::string body;
@@ -212,9 +224,10 @@ static std::string SolidText(const Options &options, const Solid &solid) {
       return std::format("list{}", number);
     };
     points = AddList(0, points);
-    for (const std::vector<Int3> &list : solid.other_lists) {
-      more.push_back(AddList((int)more.size() + 1,
-                             PointsText(ExactVertices(list), &size)));
+    for (size_t k = 1; k <= solid.other_lists.size(); k++) {
+      more.push_back(AddList((int)k, PointsText(
+          solid.exact_lists.empty() ? ExactVertices(solid.other_lists[k - 1]) :
+          solid.exact_lists[k], &size)));
     }
   }
 
@@ -231,8 +244,8 @@ static std::string SolidText(const Options &options, const Solid &solid) {
       more.empty() ? "The solid" : "The lists for the solid",
       solid.NumVertices(), options.solid, points, size.ToString());
   if (top > DEFAULT_TOP) body += std::format("  top := {}\n", top);
-  if (solid.multiplier_unit != 1) {
-    body += std::format("  unit := {}\n", solid.multiplier_unit);
+  if (MultiplierUnit(solid) != 1) {
+    body += std::format("  unit := {}\n", MultiplierUnit(solid).ToString());
   }
   if (solid.support_as_list) body += "  listed := true\n";
   if (!more.empty()) {
@@ -252,7 +265,7 @@ static std::string SolidText(const Options &options, const Solid &solid) {
       "  solid := {}\n\n{}",
       decide, decide, not_in_plane, RegionsText(solid));
   return ModuleText(
-      {"Compact.Sound"},
+      {SoundnessModule(solid)},
       "# The solid\n\n"
       "Written by `search/compact/write-lean.cc`.\n",
       options.name, body);
@@ -260,7 +273,7 @@ static std::string SolidText(const Options &options, const Solid &solid) {
 
 // The rotations of the icosahedron: `Symmetry.icosa` in Lean. (There, the root
 // box has the first two rows of the domain.)
-static bool IsIcosahedral(const Solid &solid) {
+static bool HasIcosahedralRotations(const Solid &solid) {
   return solid.cell_axes == std::vector<Int3>{
       {0, 55, 89}, {0, 55, -89}, {89, 0, 55},
       {-89, 0, 55}, {55, 89, 0}, {55, -89, 0}} &&
@@ -269,14 +282,49 @@ static bool IsIcosahedral(const Solid &solid) {
       {0, 1, 0}, {0, 0, 1}, {34, -89, -55}};
 }
 
-// The `Symmetry` in Lean.
-static std::string SymmetryName(const Solid &solid) {
-  if (solid.num_view_charts == 3) return ".none";
-  if (!solid.view_domain.empty()) {
-    CHECK(IsIcosahedral(solid)) << "This symmetry isn't defined in Lean.";
-    return ".icosa";
+// Together with the above, all its symmetries: `Symmetry.icosaFull`.
+static bool HasIcosahedralFlips(const Solid &solid) {
+  return solid.flip_root == 1 &&
+    solid.cell_reflections == std::vector<std::array<int64_t, 4>>{
+      {0, 34, 0, 0}, {0, 55, 34, 21}, {21, -55, 0, -34}, {21, 55, 0, 34},
+      {0, 55, 34, -21}, {34, -55, -21, 0}, {34, 55, 21, 0}, {0, 55, -34, 21},
+      {0, 34, 21, 55}, {0, 34, -21, 55}} &&
+    solid.reflection_bounds == std::vector<int64_t>{
+      34, 69, 69, 69, 69, 69, 69, 69, 69, 69};
+}
+
+// The rotations around the z axis by multiples of 72 degrees: `Symmetry.c5`.
+static bool IsFivefold(const Solid &solid) {
+  return solid.cell_axes == std::vector<Int3>{{0, 0, 40}} &&
+    solid.cell_bounds == std::vector<int64_t>{13} &&
+    solid.cell_reflections.empty() &&
+    solid.view_domain == std::vector<Int3>{{0, 0, 1}, {8, -11, 0}, {8, 11, 0}};
+}
+
+// The `Symmetry` in Lean. A different one would be wrong, so this aborts if
+// there is none with the same inequalities.
+static std::string SymmetryName(const Solid &solid,
+                                std::string_view view_chart) {
+  static constexpr const char *UNDEFINED =
+    "This symmetry isn't defined in Lean.";
+  if (solid.num_view_charts == 3) {
+    if (solid.NumMultipliers() == 0 && solid.view_domain.empty()) {
+      return ".none";
+    }
+    CHECK(IsFivefold(solid)) << UNDEFINED;
+    return std::format("(.c5 {})", view_chart);
   }
-  return solid.num_rotation_charts == 1 ? ".td" : ".s3";
+  if (!solid.view_domain.empty()) {
+    CHECK(HasIcosahedralRotations(solid)) << UNDEFINED;
+    if (solid.cell_reflections.empty()) return ".icosa";
+    CHECK(HasIcosahedralFlips(solid)) << UNDEFINED;
+    return ".icosaFull";
+  }
+  // `symmetry S3` or `tetrahedral`, without more inequalities.
+  const bool tetrahedral = solid.num_rotation_charts == 1;
+  CHECK(solid.ordered_views && solid.flip_root == 2 &&
+        solid.NumMultipliers() == (tetrahedral ? 16 : 4)) << UNDEFINED;
+  return tetrahedral ? ".td" : ".s3";
 }
 
 // Collects the theorems about the parts, and puts them into files.
@@ -311,7 +359,7 @@ struct Writer {
   // The root box in Lean.
   std::string Root() const {
     if (solid.num_rotation_charts > 1) return "root";
-    return std::format("Symmetry{}.root", SymmetryName(solid));
+    return std::format("Symmetry{}.root", SymmetryName(solid, "0"));
   }
 
   // The statement that a box is covered.
@@ -321,17 +369,27 @@ struct Writer {
     if (solid.num_view_charts == 1) {
       return std::format("Covered {} {} regions {} {}",
                          HasLists() ? "V" : options.solid + ".vert",
-                         SymmetryName(solid), rotation_chart, box);
+                         SymmetryName(solid, "0"), rotation_chart, box);
     }
     const std::string regions = SameRegions(solid) ? "regions" :
       std::format("(regions {})", view_chart);
-    return std::format("Covered ({}.chart {}).vert {} {} {} {}",
-                       options.solid, view_chart, SymmetryName(solid), regions,
+    const std::string vertices = HasLists() ?
+      std::format("(fun j => V j ∘ shift {})", view_chart) :
+      std::format("({}.chart {}).vert", options.solid, view_chart);
+    return std::format("Covered {} {} {} {} {}",
+                       vertices, SymmetryName(solid, view_chart), regions,
                        rotation_chart, box);
   }
 
+  // The theorem in Lean that proves such a statement with the checker.
+  std::string Soundness(int view_chart) const {
+    if (!HasLists()) return "check_sound";
+    if (solid.num_view_charts == 1) return "check_sound_between hV";
+    return std::format("covered_chart hV {}", view_chart);
+  }
+
   void AddPart(const std::string &theorem, const std::string &statement,
-               const Bits &tree) {
+               const std::string &soundness, const Bits &tree) {
     if (files.empty() || digits + tree.Size() > options.file_digits) {
       files.emplace_back();
       digits = 0;
@@ -343,7 +401,7 @@ struct Writer {
                         "    {})\n"
                         "    (by decide +kernel)\n",
                         theorem, Hypothesis(), statement,
-                        HasLists() ? "check_sound_between hV" : "check_sound",
+                        soundness,
                         FUEL, tree.Hex());
     digits += tree.Size();
     num_parts++;
@@ -366,7 +424,7 @@ struct Writer {
                 Covered(std::format("{}", root.view_chart),
                         std::format("{}", root.rotation_chart),
                         BoxText(box)),
-                node.tree);
+                Soundness(root.view_chart), node.tree);
         return spaces + (HasLists() ? "(" + theorem + " hV)" : theorem);
       }
 
@@ -387,9 +445,10 @@ static std::string CertText(const Options &options, const Solid &solid,
   std::vector<std::string> covers;
   for (const RootTree &root : roots) {
     const std::string proof = writer->AddTree(root);
-    covers.push_back("cover_" + writer->ChartName(root));
+    const std::string theorem = "cover_" + writer->ChartName(root);
+    covers.push_back(theorem + (writer->HasLists() ? " hV" : ""));
     body += std::format(
-        "theorem {}{} : {} :=\n{}\n\n", covers.back(), writer->Hypothesis(),
+        "theorem {}{} : {} :=\n{}\n\n", theorem, writer->Hypothesis(),
         writer->Covered(std::format("{}", root.view_chart),
                         std::format("{}", root.rotation_chart), writer->Root()),
         proof);
@@ -397,15 +456,21 @@ static std::string CertText(const Options &options, const Solid &solid,
 
   body += "/-- **All root boxes are covered.** -/\n";
   if (roots.size() == 1) {
-    body += std::format("theorem covered{} : {} :=\n  {}{}\n",
+    body += std::format("theorem covered{} : {} :=\n  {}\n",
                         writer->Hypothesis(),
-                        writer->Covered("0", "0", writer->Root()), covers[0],
-                        writer->HasLists() ? " hV" : "");
+                        writer->Covered("0", "0", writer->Root()), covers[0]);
   } else if (solid.num_view_charts == 1) {
-    body += std::format("theorem covered : ∀ c < 4, {} := by\n"
+    body += std::format("theorem covered{} : ∀ c < 4, {} := by\n"
                         "  intro c hc\n"
                         "  interval_cases c\n",
+                        writer->Hypothesis(),
                         writer->Covered("", "c", "root"));
+  } else if (writer->HasLists()) {
+    body += std::format("theorem covered{} : ∀ i : Fin 3, ∀ c < 4, {} := by\n"
+                        "  intro i c hc\n"
+                        "  fin_cases i <;> interval_cases c\n",
+                        writer->Hypothesis(),
+                        writer->Covered("i", "c", "root"));
   } else {
     body += std::format("theorem covered : ∀ i < 3, ∀ c < 4, {} := by\n"
                         "  intro i hi c hc\n"
@@ -438,8 +503,6 @@ static void Write(const Options &options, std::string_view file,
 static void WriteLean(const Options &options, const Solid &solid,
                       const std::vector<RootTree> &roots) {
   Writer writer(options, solid);
-  CHECK(!writer.HasLists() || solid.num_view_charts == 1)
-    << "Unimplemented: lists of vertices with several view charts.";
   const std::string cert = CertText(options, solid, roots, &writer);
   const int num_files = (int)writer.files.size();
   const std::string extra =
@@ -454,7 +517,7 @@ static void WriteLean(const Options &options, const Solid &solid,
   }
 
   std::vector<std::string> imports = {solid_module};
-  if (!options.import.empty()) imports.push_back("Compact.Sound");
+  if (!options.import.empty()) imports.push_back(SoundnessModule(solid));
   for (int i = 0; i < num_files; i++) {
     Write(options, std::format("Cert{}.lean", i + 1),
           ModuleText(imports,

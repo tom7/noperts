@@ -282,20 +282,23 @@ theorem view {n : Fin 3 → ℝ} (hn : n ≠ 0) : ∃ g ∈ G, ∃ c p q : ℝ, 
 
 end Icosahedral
 
+/-- In the cell, the scalar part of the quaternion is the largest coordinate. -/
+theorem icosa_abs_le {n : Fin 3 → ℝ} {t : ℝ} (hc : Cell Symmetry.icosa.rad Symmetry.icosa.walls n t u) (i : Fin 3) : |u i| ≤ |t| := by
+  simp only [Cell, Symmetry.icosa, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, Wall.Holds, vec, dotProduct, Fin.sum_univ_three,
+    Matrix.cons_val, abs_le] at hc
+  push_cast at hc
+  obtain ⟨⟨a1, b1⟩, ⟨a2, b2⟩, ⟨a3, b3⟩, ⟨a4, b4⟩, ⟨a5, b5⟩, a6, b6⟩ := hc
+  have := abs_nonneg t
+  refine abs_le.mpr ?_
+  fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> constructor <;> linarith
+
 /-- **The reduction for solids with the rotations of the icosahedron.** -/
 theorem icosa_reduces (hG : Icosahedral G) : Symmetry.icosa.Reduces G where
   group := hG.toIsFiniteGroup
   low := by decide
   view _ hn := hG.view hn
   cell _ h _ _ hq hR := hG.cell h hq hR
-  chart {n t u} h hc := by
-    simp only [Cell, Symmetry.icosa, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, Wall.Holds, vec, dotProduct, Fin.sum_univ_three,
-      Matrix.cons_val, abs_le] at hc
-    push_cast at hc
-    obtain ⟨⟨a1, b1⟩, ⟨a2, b2⟩, ⟨a3, b3⟩, ⟨a4, b4⟩, ⟨a5, b5⟩, a6, b6⟩ := hc
-    have := abs_nonneg t
-    refine inChart_zero h (fun i => abs_le.mpr ?_) (by decide)
-    fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;> constructor <;> linarith
+  chart h hc := inChart_zero h (icosa_abs_le hc) (by decide)
 
 /-! ### Noperts -/
 
@@ -343,40 +346,45 @@ theorem eq_zero_of_shift (h3 : ∀ j, ∃ j', thirdTurn *ᵥ V j = V j') {j : J}
   · change _ * a 1 = 0; linear_combination (y ^ 2 - x * z) * e0 + (x ^ 2 - y * z) * e1 + (z ^ 2 - x * y) * e2
   · change _ * a 2 = 0; linear_combination (z ^ 2 - x * y) * e0 + (y ^ 2 - x * z) * e1 + (x ^ 2 - y * z) * e2
 
+/-- The vertices span the space, if only 0 is orthogonal to all of them. -/
+theorem span_eq_top (h0 : ∀ {a : Fin 3 → ℝ}, (∀ j, a ⬝ᵥ V j = 0) → a = 0) : Submodule.span ℝ (Set.range V) = ⊤ := by
+  by_contra hV
+  obtain ⟨f, hf, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.mpr hV)
+  have e : ∀ v, f v = (fun i => f (Pi.single i 1)) ⬝ᵥ v := fun v => by
+    rw [LinearMap.pi_apply_eq_sum_univ]
+    exact Finset.sum_congr rfl fun i _ => by rw [smul_eq_mul, mul_comm]; congr 2; funext j; simp [Pi.single_apply, eq_comm]
+  have h1 := h0 fun j => (e _).symm.trans (hle (Submodule.subset_span ⟨j, rfl⟩))
+  exact hf (LinearMap.ext fun v => by rw [e, h1, zero_dotProduct, LinearMap.zero_apply])
+
+/-- What the end theorems need of a solid with the rotations of the icosahedron: all its symmetries are a group with these rotations, and its vertices aren't in a plane. -/
+theorem icosahedral_symmetries [Fintype J] (h5 : ∀ j, ∃ j', fifthTurn *ᵥ V j = V j') (h3 : ∀ j, ∃ j', thirdTurn *ᵥ V j = V j') {j : J}
+    (hs : V j 0 + V j 1 + V j 2 ≠ 0) (hne : V j 0 ≠ V j 1) : Icosahedral (symmetries V) ∧ ¬ Coplanar ℝ (verts V : Set ℝ³) := by
+  have h0 : ∀ {a : Fin 3 → ℝ}, (∀ j, a ⬝ᵥ V j = 0) → a = 0 := eq_zero_of_shift h3 hs hne
+  refine ⟨{ symmetries_group (span_eq_top h0) with fifth := ⟨fifthTurn_orth, h5⟩, third := ⟨thirdTurn_orth, h3⟩ }, fun hcop => ?_⟩
+  -- the normal of a plane with all vertices is invariant under the two rotations
+  obtain ⟨a, ha0, c, ha⟩ := exists_normal hcop
+  have ha' : ∀ j, a ⬝ᵥ V j = c := fun j => ha _ (Finset.mem_image_of_mem _ (Finset.mem_univ j))
+  have inv : ∀ g : Matrix (Fin 3) (Fin 3) ℝ, (∀ j, ∃ j', g *ᵥ V j = V j') → a ᵥ* g = a := fun g hg =>
+    sub_eq_zero.mp <| h0 fun j => by
+      obtain ⟨j', h⟩ := hg j
+      rw [sub_dotProduct, ← Matrix.dotProduct_mulVec, h, ha', ha', sub_self]
+  have e3 := inv _ h3
+  have e5 := inv _ h5
+  have t0 := congrFun e3 0; have t1 := congrFun e3 1; have f0 := congrFun e5 0
+  simp only [fifthTurn_eq, thirdTurn, Matrix.vecMul, dotProduct, Fin.sum_univ_three, Matrix.smul_apply, Matrix.of_apply, Matrix.cons_val, smul_eq_mul] at t0 t1 f0
+  have h1 : a 0 = 0 := by
+    have : a 0 * (φ - 2) = 0 := by linear_combination f0 - (φ / 2) * t0 + (1 / 2) * (t0 + t1)
+    exact (mul_eq_zero.mp this).resolve_right (by linarith [golden_upper])
+  refine ha0 (funext fun i => ?_)
+  fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Pi.zero_apply] <;> linarith
+
 /-- **A solid with the rotations of the icosahedron is a nopert**, if its root box is covered. -/
 theorem isNopert_of_covered_icosa [Fintype J] (h5 : ∀ j, ∃ j', fifthTurn *ᵥ V j = V j') (h3 : ∀ j, ∃ j', thirdTurn *ᵥ V j = V j') {j : J}
     (hs : V j 0 + V j 1 + V j 2 ≠ 0) (hne : V j 0 ≠ V j 1) (h : Covered V .icosa [] 0 Symmetry.icosa.root) : IsNopert (verts V) := by
-  have h0 : ∀ {a : Fin 3 → ℝ}, (∀ j, a ⬝ᵥ V j = 0) → a = 0 := eq_zero_of_shift h3 hs hne
-  have hspan : Submodule.span ℝ (Set.range V) = ⊤ := by
-    by_contra hV
-    obtain ⟨f, hf, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.mpr hV)
-    have e : ∀ v, f v = (fun i => f (Pi.single i 1)) ⬝ᵥ v := fun v => by
-      rw [LinearMap.pi_apply_eq_sum_univ]
-      exact Finset.sum_congr rfl fun i _ => by rw [smul_eq_mul, mul_comm]; congr 2; funext j; simp [Pi.single_apply, eq_comm]
-    have h1 := h0 fun j => (e _).symm.trans (hle (Submodule.subset_span ⟨j, rfl⟩))
-    exact hf (LinearMap.ext fun v => by rw [e, h1, zero_dotProduct, LinearMap.zero_apply])
-  have hG := symmetries_group hspan
-  have hI : Icosahedral (symmetries V) := { hG with fifth := ⟨fifthTurn_orth, h5⟩, third := ⟨thirdTurn_orth, h3⟩ }
-  refine ⟨fun hcop => ?_, ?_⟩
-  · -- the normal of a plane with all vertices is invariant under the two rotations
-    obtain ⟨a, ha0, c, ha⟩ := exists_normal hcop
-    have ha' : ∀ j, a ⬝ᵥ V j = c := fun j => ha _ (Finset.mem_image_of_mem _ (Finset.mem_univ j))
-    have inv : ∀ g : Matrix (Fin 3) (Fin 3) ℝ, (∀ j, ∃ j', g *ᵥ V j = V j') → a ᵥ* g = a := fun g hg =>
-      sub_eq_zero.mp <| h0 fun j => by
-        obtain ⟨j', h⟩ := hg j
-        rw [sub_dotProduct, ← Matrix.dotProduct_mulVec, h, ha', ha', sub_self]
-    have e3 := inv _ h3
-    have e5 := inv _ h5
-    have t0 := congrFun e3 0; have t1 := congrFun e3 1; have f0 := congrFun e5 0
-    simp only [fifthTurn_eq, thirdTurn, Matrix.vecMul, dotProduct, Fin.sum_univ_three, Matrix.smul_apply, Matrix.of_apply, Matrix.cons_val, smul_eq_mul] at t0 t1 f0
-    have h1 : a 0 = 0 := by
-      have : a 0 * (φ - 2) = 0 := by linear_combination f0 - (φ / 2) * t0 + (1 / 2) * (t0 + t1)
-      exact (mul_eq_zero.mp this).resolve_right (by linarith [golden_upper])
-    refine ha0 (funext fun i => ?_)
-    fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Pi.zero_apply] <;> linarith
-  · have : Nonempty J := ⟨j⟩
-    exact not_isRupert_of_covered (icosa_reduces hI) (acts_symmetries V) (fun _ h => absurd h List.not_mem_nil) fun c hc => by
-      obtain rfl := Nat.lt_one_iff.mp hc; exact h
+  obtain ⟨hG, hcop⟩ := icosahedral_symmetries h5 h3 hs hne
+  have : Nonempty J := ⟨j⟩
+  exact ⟨hcop, not_isRupert_of_covered (icosa_reduces hG) (acts_symmetries V) (fun _ h => absurd h List.not_mem_nil) fun c hc => by
+    obtain rfl := Nat.lt_one_iff.mp hc; exact h⟩
 
 end
 
