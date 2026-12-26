@@ -68,6 +68,19 @@ coordinate where boxes are split: at 0, 1, -1 or 1/2, for instance as the border
 The trees depend a little on the scale of the vectors in `charts/*.txt`, since the solver of the linear programs has absolute tolerances. For vectors with large numbers
 there is `view_scale`.
 
+## Charts over a number field
+
+At a tie of two different shadows there can be a whole curve of poses that fit with contact, and there every inequality has to vanish exactly. So the vertices of the snub
+cube, which are irrational, have to be exact: elements of a number field. `field-chart.h` has the inequality of a leaf. These leaves only prove that no pose is a passage,
+and they allow other fits with contact.
+
+* `field-spec.h` explains the format of `charts/*.field`, which define the charts; `field-certificate.h` explains the format of the certificates.
+* `field-main.cc` The main program (`./field-charts.exe`). `field-search.h` finds the tree of a chart, `field-leaf.h` finds a witness for a box. `field-poly.h`
+  Polynomials over the field.
+* `field-verify.cc` checks a certificate again, without code from the search. It doesn't check that the charts cover a region; only the proof in Lean does.
+* `field-pack.h`, `field-lean.cc` write a certificate for Lean, in the format of `FieldTree.lean`.
+* `snub-cube.sh` finds everything for the snub cube again, and writes the files for Lean.
+
 ## Lean files
 
 ```sh
@@ -80,10 +93,20 @@ The inequalities for the symmetries must be those of a `Symmetry` in `Compact/Sy
 With `-import MODULE -solid NAME` the solid and its `regions` come from a module that is written by hand, instead of `Solid.lean`. If a new certificate needs fewer files than the old
 one, the program asks you to delete the rest.
 
+### The certificates in git, and a new search
+
+The main covers in git were found with earlier versions of the solver. With the present one, a search finds another certificate, which is just as valid. This is so for the
+Septopert, M12, M18, Classic, tetoct, triakis, small8, small9, small14, the solids with eight and nine faces, the snub dodecahedron, the pentagonal hexecontahedron and #231. Only for
+the Chipped M18 it is the one in git. `verify.exe` accepts all the new ones, and their size is nearly the same, except for the pentagonal hexecontahedron, where the new one is
+smaller. The numbers of leaves and digits below are those of the certificates in git, unless the text says otherwise.
+
+So a script that searches changes the files in `proof/`, or a `cover.cert` in `../compact-septopert`. `git diff` shows this; it isn't an error. The proofs don't depend on the search,
+because Lean checks the certificate. (The local charts in `charts/*.cert` were not searched again for this comparison.)
+
 ### The three solids without symmetry
 
 `./small-solids.sh` (after `make -j 8`) finds the certificates of small8, small9 and small14 again, checks them with `verify.exe`, and writes `proof/CompactSmall8`, `CompactSmall9` and
-`CompactSmall14`. The result is always the same, for any number of threads. The proofs are built in `proof/` with
+`CompactSmall14`. The result doesn't depend on the number of threads. The proofs are built in `proof/` with
 
 ```sh
 lake build CompactSmall8 CompactSmall9 CompactSmall14
@@ -143,7 +166,7 @@ memory in the kernel. So the certificates are cut into 24 and 49 small files; a 
 `./nopert231.sh` does the same for #231, and writes `proof/CompactNopert231`. This solid has only the rotations around one axis by multiples of 72 degrees, so there are three view charts (`symmetry data-all-charts`).
 The 36 lists in its file are around all solids with this symmetry whose vertices are within 6 · 10⁻¹⁶ of the published ones; that is what `Between.lean` proves, which is written by hand like `Models.lean` and `Final.lean`.
 
-The certificate has 21,653 leaves and 1.98 million binary digits. It was found with five lists, which are around the two published solids only, in 4 minutes with 6 threads. It is also valid for the 36 lists;
-a new search with these can give another one. A leaf takes about three times as long to check in the kernel as with the five lists. There are 288 files; each needs up to 4.8 GB, and all together about 10 minutes with 6 jobs.
+The certificate has 21,653 leaves and 1.98 million binary digits. It was found with five lists, which are around the two published solids only, in 4 minutes with 6 threads. It is also valid for the 36 lists.
+The script searches with the 36 lists, and finds another certificate in 10 minutes with 4 threads. A leaf takes about three times as long to check in the kernel as with the five lists. There are 288 files; each needs up to 4.8 GB, and all together about 10 minutes with 6 jobs.
 
 `./vertex-lists.exe nopert231` writes the lists, and checks with exact arithmetic that all these solids are positive combinations of them.
