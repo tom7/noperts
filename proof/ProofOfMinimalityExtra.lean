@@ -173,6 +173,8 @@ public import MinimalityExtra.PentagonOutline
 public import MinimalityExtra.PairOfOutlines
 public import MinimalityExtra.TripleOfOutlines
 public import MinimalityExtra.CrossingOnASegment
+public import MinimalityExtra.PlaneThroughTwoEdges
+public import MinimalityExtra.LevelSideInAFacePlane
 public import MinimalityExtra.MirrorPlaneView
 public import MinimalityExtra.ClosingMoves
 public import MinimalityExtra.ClosingRotations
@@ -3327,3 +3329,16 @@ example : (∃ m, MinimalityExtra.IsOuterNormal MinimalityExtra.AcuteBase.exampl
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.aBipyramidWithACrossingIsLocallyRupert
 /-- info: 'MinimalityExtra.CrossingOnASegment.faces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.CrossingOnASegment.faces
+
+-- The plane through the apexes and one vertex of a pentagonal bipyramid makes small angles with four faces.
+/-- info: 'MinimalityExtra.planeThroughTwoEdgesAtSmallAnglesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.planeThroughTwoEdgesAtSmallAnglesIsLocallyRupert
+/-- info: 'MinimalityExtra.PlaneThroughTwoEdges.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PlaneThroughTwoEdges.ex_isLocallyRupert
+-- A level side of the outline in the plane of a face.
+/-- info: 'MinimalityExtra.levelSideInAFacePlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelSideInAFacePlaneIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidSeenAlongAFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidSeenAlongAFaceIsLocallyRupert
+/-- info: 'MinimalityExtra.LevelSideInAFacePlane.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LevelSideInAFacePlane.ex_isLocallyRupert

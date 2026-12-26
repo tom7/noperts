@@ -9510,4 +9510,74 @@ def PassageWithMidpointsIsRupert : Prop :=
 
 end MidpointPolygon
 
+section PlaneThroughTwoEdges
+
+open scoped RealInnerProductSpace
+
+/-- **The plane through the apexes and one vertex of a pentagonal bipyramid.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The pentagon does not have to be flat. The plane through `5`, `6` and `0` contains the
+edges from `0` to `5` and to `6`. Suppose that it forms an angle of less than 90 degrees with each of the four faces at these two edges. (Each angle is measured at the edge, between the face and the half-plane that contains the
+other apex. In the statement it is the angle between two cross products.) Then the solid is locally Rupert, with one possible exception: One of the edges `12`, `23`, `34` is perpendicular to the plane, and the shadow of this edge, which
+is a point `c`, forms angles of at least 90 degrees with `0` both at `5` and at `6`. Every vertex of the pentagon can have the name `0`.
+
+In `BipyramidWithSplitRadiiIsLocallyRupert` the view is the same, but there the conditions are about the angles between the radii, and `2` and `3` have to be on different sides of the plane.
+
+An example is given by the apexes `(0, 0, ±10)` and the pentagon `(10, 0, 0)`, `(3, 9, 1)`, `(-8, 6, 0)`, `(-7, -5, 2)`, `(2, -9, -1)`.
+
+Why: Look perpendicular to the plane. By the condition on the angles, the edges `50` and `06` are sides of the outline. So `5`, `0`, `6` are consecutive corners, and they have the same height, say zero. The rest of the outline goes from `6` to `5` along
+the pentagon, without `0`, in one of the two directions. The vertex `1` is above the plane and `4` is below. On the way from `1` to `4` the sign of the height changes only once, because the plane cuts the surface in a convex polygon.
+A vertex above the plane is higher than one of its two neighbors in the pentagon, because the segment between these neighbors passes through the triangle of the vertex, `5` and `6`, or below the plane. In the same way a vertex below the plane is lower than one
+of its neighbors. So this part of the outline has one peak above the plane at most, and one valley below it at most. If it has both, tilt the view a little, such that `5`, `0`, `6` go up or down in the direction that fits. This does not
+work if the direction of this part of the outline depends on the tilt. That happens only if an edge of the pentagon is a point `c` on the screen. Then a tilt can make the outline a quadrilateral `5`, `0`, `6`, `c`. If the angle at `5` or `6` is acute, there is
+such a tilt with one hill. -/
+def PlaneThroughTwoEdgesAtSmallAnglesIsLocallyRupert : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 5}, {1, 2, 5}, {2, 3, 5}, {3, 4, 5}, {0, 4, 5}, {0, 1, 6}, {1, 2, 6}, {2, 3, 6}, {3, 4, 6}, {0, 4, 6}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ k ∈ ({1, 4} : Finset (Fin 7)), 0 < ⟪cross (x k - x 0) (x 5 - x 0), cross (x 6 - x 0) (x 5 - x 0)⟫ ∧ 0 < ⟪cross (x k - x 0) (x 6 - x 0), cross (x 5 - x 0) (x 6 - x 0)⟫) →
+    (∀ e ∈ ({(1, 2), (2, 3), (3, 4)} : Finset (Fin 7 × Fin 7)), ⟪x e.2 - x e.1, x 5 - x 0⟫ = 0 → ⟪x e.2 - x e.1, x 6 - x 0⟫ = 0 →
+      0 < ⟪x 0 - x 5, x e.1 - x 5⟫ ∨ 0 < ⟪x 0 - x 6, x e.1 - x 6⟫) →
+    IsLocallyRupert (Finset.univ.image x)
+
+end PlaneThroughTwoEdges
+
+section LevelSideInAFacePlane
+
+open scoped RealInnerProductSpace
+
+/-- **A level side in the plane of a face.** The outline has the five corners `r 0, …, r 4`, next to the view `u`. The side from `r 2` to `r 3` is level (perpendicular to `u`), and it is an edge of a face with the outer normal `m`. Usually `u` is in the plane of
+this face. Then the other vertices of the face are on the line of this side on the screen, and `u` itself does not have this outline. We need it for the views that are tilted a little to the hidden side of the face. In the statement:
+* Each triangle of a side of the pentagon and another point `x j` has the orientation given by the sign of `σ`. The exception is a point on the line of the side from `r 2` to `r 3`. Then the triangle has this orientation after a tilt in the direction `-m`.
+* The corner `r 1` is lower than `r 2` and `r 3`, and `r 4` is at least as high as these two.
+
+Then the solid is locally Rupert. The height of `r 0` does not matter. The solid can have any number of vertices.
+
+Why: Tilt the view in the direction `-m`, and by a much smaller amount in the direction from `r 2` to `r 3`. Then `r 3` is higher than `r 2`. If `r 4` had the same height, it is now higher than `r 3`, because it is behind the plane of the face. So the heights
+increase from `r 1` to `r 2` to `r 3` to `r 4`, and the outline has one hill for any height of `r 0`. (At the view `u` itself, `r 2` and `r 4` can be two peaks that are not neighbors. So `OneHillNextToAViewIsLocallyRupert` does not apply directly.) -/
+def LevelSideInAFacePlaneIsLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (r : Fin 5 → Fin n) (u m : ℝ³) (σ : ℝ), Function.Injective r →
+    let area := fun i j => det3 (x (r (i + 1)) - x (r i)) (x j - x (r i))
+    (∀ i j, j ≠ r i → j ≠ r (i + 1) → 0 < σ * area i j u ∨ i = 2 ∧ area i j u = 0 ∧ 0 < σ * area i j (-m)) →
+    ⟪u, x (r 3) - x (r 2)⟫ = 0 → ⟪m, x (r 3) - x (r 2)⟫ = 0 → ⟪m, x (r 4) - x (r 2)⟫ < 0 →
+    ⟪u, x (r 1)⟫ < ⟪u, x (r 2)⟫ → ⟪u, x (r 3)⟫ ≤ ⟪u, x (r 4)⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **A bipyramid seen along one of its faces.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The view `d` is in the plane of the face `235` and perpendicular to the edge `35`. Call a face visible if its outer normal has a positive
+product with `d`, and hidden if the product is negative. Suppose that `015`, `345`, `346` and `046` are visible, and `016`, `125` and `236` are hidden. Suppose also that `1` is lower than `5`, and `6` is at least as high as `5`. Then the solid is locally Rupert.
+
+If `d` points away from the vertex `2`, then the last condition says that the angle at the edge `35` between the face `235` and the plane `356` is at least 90 degrees. The height of `0` does not matter. The faces `045` and `126` are not used.
+
+An example is given by the points `(-5, 3, 5)`, `(-3, -4, 5)`, `(0, -4, 2)`, `(0, 0, 0)`, `(-1, 2, 1)`, `(0, 0, 3)`, `(-5, 0, 1)` and `d = (0, 1, 0)`. There `5` and `6` have the same height, so the angle is 90 degrees. With `(-3, 5, 5)`, `(2, 3, 5)`, `(5, -1, 2)`,
+`(1, -4, -1)`, `(-1, -1, -3)`, `(2, 0, -1)`, `(-3, -4, 0)` and `d = (-52, 13, -51)` the angle is larger, and `0` is lower than `6`.
+
+Why: If the view is tilted to the hidden side of the face `235`, the outline is the pentagon `0`, `1`, `5`, `3`, `6`. The rest is the argument of `LevelSideInAFacePlaneIsLocallyRupert`. -/
+def BipyramidSeenAlongAFaceIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d n015 n125 n235 n345 n016 n236 n346 n046 : ℝ³),
+    IsOuterNormal x {0, 1, 5} n015 → IsOuterNormal x {1, 2, 5} n125 → IsOuterNormal x {2, 3, 5} n235 → IsOuterNormal x {3, 4, 5} n345 →
+    IsOuterNormal x {0, 1, 6} n016 → IsOuterNormal x {2, 3, 6} n236 → IsOuterNormal x {3, 4, 6} n346 → IsOuterNormal x {0, 4, 6} n046 →
+    ⟪n235, d⟫ = 0 → ⟪x 5 - x 3, d⟫ = 0 →
+    0 < ⟪n015, d⟫ → 0 < ⟪n345, d⟫ → 0 < ⟪n346, d⟫ → 0 < ⟪n046, d⟫ → ⟪n016, d⟫ < 0 → ⟪n125, d⟫ < 0 → ⟪n236, d⟫ < 0 →
+    ⟪x 1, d⟫ < ⟪x 5, d⟫ → ⟪x 5, d⟫ ≤ ⟪x 6, d⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
+end LevelSideInAFacePlane
+
 end MinimalityExtra
