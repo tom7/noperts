@@ -33,6 +33,7 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -52,8 +53,20 @@ using Quaternion = std::array<BigInt, 4>;
 // The coordinates of the boxes are integers over this.
 constexpr int ONE = 16384;
 
+// The number a + b phi, where phi is the golden ratio.
+struct Golden {
+  BigRat a = BigRat(0), b = BigRat(0);
+};
+using GoldenVector = std::array<Golden, 3>;
+
 struct Region {
   std::vector<std::vector<int64_t>> view, rot, rows;
+  // Or one of these two, with five vectors b1, b2, b3, e2, e3.
+  std::vector<GoldenVector> frame;
+  // S, K1, K2; see InCap.
+  std::vector<BigRat> cap;
+  // S, R, K1, K2; see InTube.
+  std::vector<BigRat> tube;
 };
 
 struct Problem {
@@ -185,6 +198,18 @@ static Problem ReadProblem(const std::string &filename) {
       CHECK(problem.multiplier_unit > 0) << line;
       continue;
     }
+    if (words[0] == "cap" || words[0] == "tube") {
+      const bool is_cap = words[0] == "cap";
+      CHECK(!problem.regions.empty() && words.size() == (is_cap ? 4 : 5))
+        << line;
+      Region &region = problem.regions.back();
+      std::vector<BigRat> &numbers = is_cap ? region.cap : region.tube;
+      CHECK(numbers.empty()) << "Two in one region: " << line;
+      for (size_t i = 1; i < words.size(); i++) {
+        numbers.emplace_back(std::string_view(words[i]));
+      }
+      continue;
+    }
     if (words[0] != "region") {
       for (size_t i = 1; i < words.size(); i++) {
         const std::optional<int64_t> value = Util::ParseInt64Opt(words[i]);
@@ -218,6 +243,15 @@ static Problem ReadProblem(const std::string &filename) {
     } else if (words[0] == "row") {
       CHECK(values.size() == 6 && !problem.regions.empty()) << line;
       problem.regions.back().rows.push_back(values);
+    } else if (words[0] == "golden_frame") {
+      CHECK(values.size() == 30 && !problem.regions.empty()) << line;
+      std::vector<GoldenVector> &frame = problem.regions.back().frame;
+      CHECK(frame.empty()) << "Two in one region: " << line;
+      frame.resize(5);
+      for (int i = 0; i < 15; i++) {
+        frame[i / 3][i % 3] =
+          Golden{BigRat(values[2 * i], 2), BigRat(values[2 * i + 1], 2)};
+      }
     } else {
       LOG(FATAL) << line;
     }
@@ -512,10 +546,161 @@ static bool CorrectWitness(const Problem &problem,
   return true;
 }
 
+static Golden operator+(const Golden &x, const Golden &y) {
+  return {x.a + y.a, x.b + y.b};
+}
+
+static Golden operator-(const Golden &x, const Golden &y) {
+  return {x.a - y.a, x.b - y.b};
+}
+
+static Golden operator*(const Golden &x, const Golden &y) {
+  // phi^2 = phi + 1.
+  const BigRat square = x.b * y.b;
+  return {x.a * y.a + square, x.a * y.b + x.b * y.a + square};
+}
+
+static Golden operator*(const BigRat &f, const Golden &x) {
+  return {f * x.a, f * x.b};
+}
+
+static Golden Inverse(const Golden &x) {
+  // The conjugate of phi is 1 - phi.
+  const Golden conjugate = {x.a + x.b, BigRat(0) - x.b};
+  const Golden norm = x * conjugate;
+  CHECK(BigRat::IsZero(norm.b) && !BigRat::IsZero(norm.a)) << "Inverse of 0.";
+  return BigRat::Inverse(norm.a) * conjugate;
+}
+
+static Golden DotGolden(const GoldenVector &x, const GoldenVector &y) {
+  return x[0] * y[0] + x[1] * y[1] + x[2] * y[2];
+}
+
+// The golden ratio is between 987/610 and 1597/987. These are true only if the
+// inequality holds for both numbers in its place, which is what Lean tests.
+static bool IsPositive(const Golden &x) {
+  return x.a + x.b * BigRat(987, 610) > BigRat(0) &&
+    x.a + x.b * BigRat(1597, 987) > BigRat(0);
+}
+
+static bool IsNonnegative(const Golden &x) {
+  return x.a + x.b * BigRat(987, 610) >= BigRat(0) &&
+    x.a + x.b * BigRat(1597, 987) >= BigRat(0);
+}
+
+// |x| <= bound.
+static bool AtMost(const Golden &x, const Golden &bound) {
+  return IsNonnegative(bound - x) && IsNonnegative(bound + x);
+}
+
+// The coordinate of x for the vector b of an orthogonal basis.
+static Golden Coordinate(const GoldenVector &x, const GoldenVector &b) {
+  return DotGolden(x, b) * Inverse(DotGolden(b, b));
+}
+
+// Near a view b1, with S, K1 and K2:
+//   N > 0,   |W1|, |W2| <= S N,   |a2|, |a3| <= K1 S,   |a1| <= K2 S^2,
+// where N, W1, W2 are the coordinates of the view n for b1, b2, b3, and
+// a1, a2, a3 those of w for b1, e2, e3. The rotation has the quaternion (1, w).
+// Each of these is linear in n or in w, so the corners are enough.
+static bool InCap(const Region &region, const std::vector<GoldenVector> &views,
+                  const std::vector<GoldenVector> &rotations) {
+  const std::vector<GoldenVector> &frame = region.frame;
+  const BigRat &s = region.cap[0], &k1 = region.cap[1], &k2 = region.cap[2];
+  const Golden bound1 = {k2 * s * s, BigRat(0)};
+  const Golden bound23 = {k1 * s, BigRat(0)};
+  for (const GoldenVector &n : views) {
+    const Golden depth = Coordinate(n, frame[0]);
+    if (!IsPositive(depth)) return false;
+    for (int i : {1, 2}) {
+      if (!AtMost(Coordinate(n, frame[i]), s * depth)) return false;
+    }
+  }
+  for (const GoldenVector &w : rotations) {
+    if (!AtMost(Coordinate(w, frame[0]), bound1) ||
+        !AtMost(Coordinate(w, frame[3]), bound23) ||
+        !AtMost(Coordinate(w, frame[4]), bound23)) {
+      return false;
+    }
+  }
+  return true;
+}
+
+// Near a curve of rotations, with S, R, K1 and K2:
+//   N > 0,   0 < W1 <= S N,   |W2| <= R W1,   D0 > 0,
+//   |D1| N^2 <= K2 W1^2 D0,   |D2| N, |D3| N <= K1 W1 D0,
+// with N, W1, W2 as above, the quaternion D = (1, w)(N, -W1 e3 - W2 e2), and
+// the coordinates D1, D2, D3 of its vector part for b1, e2, e3. D is linear in
+// n and in w. In the last two inequalities, N and W1 are the numbers at any two
+// corners; so they hold for the largest N and the least W1.
+static bool InTube(const Region &region, const std::vector<GoldenVector> &views,
+                   const std::vector<GoldenVector> &rotations) {
+  const std::vector<GoldenVector> &frame = region.frame;
+  const BigRat &s = region.tube[0], &r = region.tube[1], &k1 = region.tube[2],
+    &k2 = region.tube[3];
+  std::vector<std::array<Golden, 3>> coordinates;
+  for (const GoldenVector &n : views) {
+    const Golden depth = Coordinate(n, frame[0]), w1 = Coordinate(n, frame[1]),
+      w2 = Coordinate(n, frame[2]);
+    if (!IsPositive(depth) || !IsPositive(w1) ||
+        !IsNonnegative(s * depth - w1) || !AtMost(w2, r * w1)) {
+      return false;
+    }
+    coordinates.push_back({depth, w1, w2});
+  }
+
+  for (const auto &[depth, w1, w2] : coordinates) {
+    GoldenVector t;
+    for (int i = 0; i < 3; i++) t[i] = w1 * frame[4][i] + w2 * frame[3][i];
+    for (const GoldenVector &w : rotations) {
+      const Golden d0 = depth + DotGolden(w, t);
+      if (!IsPositive(d0)) return false;
+      GoldenVector d;
+      for (int i = 0; i < 3; i++) {
+        const int j = (i + 1) % 3, k = (i + 2) % 3;
+        // N w - T - w x T
+        d[i] = depth * w[i] - t[i] - (w[j] * t[k] - w[k] * t[j]);
+      }
+      const Golden d1 = Coordinate(d, frame[0]);
+      const Golden d2 = Coordinate(d, frame[3]), d3 = Coordinate(d, frame[4]);
+      for (const auto &[large, unused1, unused2] : coordinates) {
+        for (const auto &[unused3, small, unused4] : coordinates) {
+          const Golden bound = k1 * (small * d0);
+          if (!AtMost(d1 * large * large, k2 * (small * small * d0)) ||
+              !AtMost(d2 * large, bound) || !AtMost(d3 * large, bound)) {
+            return false;
+          }
+        }
+      }
+    }
+  }
+  return true;
+}
+
+static bool InGoldenRegion(const Problem &problem, const Region &region,
+                           const Leaf &leaf) {
+  if (problem.view_charts != 1) return false;
+  auto Coordinates = [](const std::array<BigInt, 3> &v) {
+    GoldenVector result;
+    for (int i = 0; i < 3; i++) result[i].a = BigRat(v[i], BigInt(ONE));
+    return result;
+  };
+  std::vector<GoldenVector> views, rotations;
+  for (const auto &[p, q] : ViewPolygon(problem, leaf)) {
+    views.push_back(Coordinates({BigInt(ONE), BigInt(p), BigInt(q)}));
+  }
+  for (const Quaternion &quat : RotationCorners(leaf)) {
+    rotations.push_back(Coordinates({quat[1], quat[2], quat[3]}));
+  }
+  return region.cap.empty() ? InTube(region, views, rotations) :
+    InCap(region, views, rotations);
+}
+
 static bool InRegion(const Problem &problem, const Leaf &leaf) {
   if (leaf.region >= (int)problem.regions.size()) return false;
   if (leaf.rotation_chart != 0) return false;
   const Region &region = problem.regions[leaf.region];
+  if (!region.frame.empty()) return InGoldenRegion(problem, region, leaf);
   if (!problem.symmetric && !(region.view.empty() && region.rows.empty())) {
     return false;
   }
@@ -575,6 +760,12 @@ static void CheckLimits(const Problem &problem) {
       << "The bound of a flip is too small.";
   }
   for (const Region &region : problem.regions) {
+    const int shapes = !region.cap.empty() + !region.tube.empty();
+    CHECK(shapes == (region.frame.empty() ? 0 : 1))
+      << "A golden_frame needs one cap or tube, and they need it.";
+    CHECK(shapes == 0 || (region.view.empty() && region.rot.empty() &&
+                          region.rows.empty()))
+      << "A cap or a tube with other inequalities.";
     for (const std::vector<int64_t> &a : region.view) {
       for (int64_t x : a) CHECK(std::abs(x) <= 1 << 20) << "Large region.";
     }
