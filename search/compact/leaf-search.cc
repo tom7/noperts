@@ -223,7 +223,7 @@ LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
 
   const bool multipliers = lp.HasMultipliers();
   LeafSolution solution;
-  if (!lp.Solve(lp.RelevantVertices(), multipliers, -1e9, &solution)) {
+  if (!lp.SolveRelevant(multipliers, -1e9, &solution)) {
     result.margin = -1.0;
     return result;
   }
@@ -238,7 +238,7 @@ LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
     if (best.witness.has_value()) break;
     lp.SetLargestCoordinate(largest);
     LeafSolution smaller;
-    if (!lp.Solve(lp.RelevantVertices(), multipliers, MIN_MARGIN, &smaller)) {
+    if (!lp.SolveRelevant(multipliers, MIN_MARGIN, &smaller)) {
       break;
     }
     solution = std::move(smaller);
@@ -254,7 +254,7 @@ LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
   Best small;
   if (multipliers) {
     LeafSolution without;
-    if (lp.Solve(lp.RelevantVertices(), false, MIN_MARGIN, &without) &&
+    if (lp.SolveRelevant(false, MIN_MARGIN, &without) &&
         without.margin < MAX_MARGIN) {
       RemoveVertices(false, without, &small);
     }
@@ -316,7 +316,7 @@ void LeafSearch::TryAllSupports(bool with_multipliers, Best *best) {
 
 void LeafSearch::TrySmallSupports(bool with_multipliers, Best *best) {
   LeafSolution solution;
-  if (!lp.Solve(lp.RelevantVertices(), with_multipliers, MIN_MARGIN,
+  if (!lp.SolveRelevant(with_multipliers, MIN_MARGIN,
                 &solution)) {
     return;
   }

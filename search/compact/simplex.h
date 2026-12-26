@@ -41,11 +41,17 @@ class Simplex {
   // unbounded.
   bool Enter(std::span<const double> column, double cost);
 
+  // The row of the column that was entered last, and the value of the basic
+  // variable of a row.
+  int EnteredRow() const { return entered_row; }
+  double Value(int row) const { return inverse[rows * stride + row]; }
+
   int NumRows() const { return rows; }
 
  private:
   int rows = 0;
   int stride = 0;
+  int entered_row = -1;
   // By columns: the inverse of the basis, and then the values of the basic
   // variables. Below each column are two more entries for the two objective
   // functions; they belong to the first rows of prices.

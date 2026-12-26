@@ -59,6 +59,7 @@ bool Simplex::Enter(std::span<const double> column, double cost) {
     }
   }
   if (leaving < 0) return false;
+  entered_row = leaving;
 
   const double pivot = dir[leaving];
   dir[leaving] = 0.0;

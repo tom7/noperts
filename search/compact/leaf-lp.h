@@ -22,6 +22,7 @@
 
 #include <array>
 #include <cstdint>
+#include <optional>
 #include <vector>
 
 #include "box.h"
@@ -64,6 +65,12 @@ class LeafLP {
   bool Solve(uint64_t support, bool with_multipliers, double give_up,
              LeafSolution *solution);
 
+  // The same with all relevant vertices, but faster if there are many: it
+  // begins with a few that are far apart, and adds those that can increase the
+  // margin. Stops when the margin is good enough.
+  bool SolveRelevant(bool with_multipliers, double give_up,
+                     LeafSolution *solution);
+
   int64_t NumSolved() const { return num_solved; }
 
  private:
@@ -92,6 +99,11 @@ class LeafLP {
   Column FindColumn(Simplex::Phase phase);
   // Writes the column to `column`, and returns its cost.
   double MakeColumn(const Column &which);
+  // So many vertices of the mask, far apart.
+  uint64_t SpreadVertices(uint64_t mask, int num) const;
+  // The vertices of the mask that would increase the margin most, or 0. For
+  // the program that was just solved.
+  uint64_t UsefulVertices(uint64_t mask, int num) const;
   void ReadPoint(Simplex::Phase phase);
   Outcome RunSimplex(double give_up);
 
@@ -141,6 +153,15 @@ class LeafLP {
   int first_h_row = 0;
   int first_multiplier_row = 0;
   std::vector<double> column;
+  // The last vertex of the support has no rows. This is its vector in the
+  // column.
+  Vec3 last_vector = {0.0, 0.0, 0.0};
+  // The columns of the basis, by row; without the artificial ones.
+  struct BasisColumn {
+    Column which;
+    Vec3 last_vector = {0.0, 0.0, 0.0};
+  };
+  std::vector<std::optional<BasisColumn>> basis;
 
   // The prices are a point of the original program:
   double minus_margin = 0.0;
