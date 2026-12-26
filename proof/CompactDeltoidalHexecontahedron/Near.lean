@@ -10,12 +10,12 @@ public import CompactDeltoidalHexecontahedron.Region
 The deltoidal hexecontahedron has views where pairs of parallel edges are seen as points of the outline. Near them, the inequalities have no room, and the charts are needed. There are two
 kinds, up to symmetry.
 
-* **The view `b₁` with the rotation 1.** Two pairs of edges are pinned. In two of the poses' dimensions one pair stays pinned while the view moves: this is the surface where the
+* **The view `b₁` with the rotation 1.** Two pairs of edges are pinned. They stay pinned when the view moves and the rotation follows it: this is the surface where the
   quaternion is `1 + W₁ e₃ + W₂ e₂`. Near it there is the tube (`InTube`), whose charts measure the distance from the surface. Everything else near `b₁` is in the cap (`InCap`), and
   the boxes of the charts of the cap that are near the surface are in the tube.
 * **The view `(1, 0, 0)` with the rotation 1.** The charts use the condition that the mirror `x ↦ -x` doesn't give a larger trace.
 
-The regions of the cover are defined with the same numbers as the domains of the charts, so nothing has to be proved about them. Only these inequalities have room: around `(1, 0, 0)`, the
+The regions of the cover are defined with the same numbers as the domains of the charts, so most of their inequalities are just those of the charts. Only these have room: around `(1, 0, 0)`, the
 charts go up to `S = 3 / 32`, and the region has `W₁ ≤ 1 / 16`, `|W₂| ≤ 0.087`, `|a₂|, |a₃| ≤ 1 / 16` and `|a₁| ≤ 1 / 16`, where `16 S² = 9 / 64`; and in the cap, `W₁ / N` is at
 most `5 / 256`, and the tube goes up to `5 / 64`.
 
