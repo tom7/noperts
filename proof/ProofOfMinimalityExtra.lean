@@ -41,7 +41,7 @@ public import MinimalityExtra.PlanesAtCap
 public import MinimalityExtra.SlidingSides
 public import MinimalityExtra.Counterforces
 public import MinimalityExtra.RobustNopertsFrom
-public import MinimalityExtra.Small9Far
+public import CompactSmall9.Final
 public import MinimalityExtra.ThreefoldEdge
 public import MinimalityExtra.ThreefoldFace
 public import MinimalityExtra.FamilyDomain
@@ -112,8 +112,7 @@ public import MinimalityExtra.NineFacesRigid
 public import MinimalityExtra.NineFacesFar
 public import MinimalityExtra.EightFacesRigid
 public import MinimalityExtra.OnlyLocalM18
-public import MinimalityExtra.Small14Far
-public import MinimalityExtra.RobustNopertsFrom14
+public import CompactSmall14.Final
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.LevelSide
 public import MinimalityExtra.TricappedNoperts
@@ -132,7 +131,7 @@ public import MinimalityExtra.CurveSelection
 public import MinimalityExtra.SingularCurve
 public import MinimalityExtra.TarskiSeidenberg
 public import MinimalityExtra.IntegerSolid
-public import MinimalityExtra.Small8Robust
+public import CompactSmall8.Final
 public import MinimalityExtra.EightFaceNopert
 public import MinimalityExtra.CloseVertices
 public import MinimalityExtra.NearSix
@@ -235,8 +234,7 @@ public import MinimalityExtra.LevelRows
 public import MinimalityExtra.LevelPosition
 public import MinimalityExtra.TriakisTetrahedronHalf
 public import MinimalityExtra.SevenVertexSymmetries
-public import MinimalityExtra.TriakisNear
-public import MinimalityExtra.TriakisTetrahedronFamily
+public import CompactTriakis.Family
 public import MinimalityExtra.TriakisTetrahedronRigid
 public import MinimalityExtra.Rhombicosidodecahedron
 public import MinimalityExtra.SeptopertNotIsolated
@@ -1216,21 +1214,15 @@ info: 'MinimalityExtra.oneHillNextToAViewIsLocallyRupert' depends on axioms: [pr
 #guard_msgs in
 #print axioms MinimalityExtra.oneHillNextToAViewIsLocallyRupert
 
--- A robust Nopert. Its hypothesis `Small14.FarTablesValid` is checked by the native program `checkSmall14Far`.
-/--
-info: 'MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables
+-- A robust Nopert with 14 vertices.
+/-- info: 'CompactSmall14.small14IsRobustNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactSmall14.small14IsRobustNopert
 
--- Robust Noperts with every number of vertices from 14 on, from the same table.
-/--
-info: 'MinimalityExtra.robustNopertsFrom14_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.robustNopertsFrom14_of_farTables
+-- Robust Noperts with every number of vertices from 14 on.
+/-- info: 'CompactSmall14.robustNopertsFrom14' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactSmall14.robustNopertsFrom14
 
 /--
 info: 'MinimalityExtra.flatSolidIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1391,21 +1383,15 @@ info: 'MinimalityExtra.robustNopertsFrom_of_far_near' depends on axioms: [propex
 #guard_msgs in
 #print axioms MinimalityExtra.robustNopertsFrom_of_far_near
 
--- A robust Nopert with 9 vertices. Its hypothesis `Small9.FarTablesValid` is checked by the native program `checkSmall9Far`.
-/--
-info: 'MinimalityExtra.Small9Far.small9IsRobustNopert_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.Small9Far.small9IsRobustNopert_of_farTables
+-- A robust Nopert with 9 vertices.
+/-- info: 'CompactSmall9.small9IsRobustNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactSmall9.small9IsRobustNopert
 
--- Robust Noperts with every number of vertices from 9 on, from the same table.
-/--
-info: 'MinimalityExtra.Small9Far.robustNopertsFrom_nine_of_farTables' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.Small9Far.robustNopertsFrom_nine_of_farTables
+-- Robust Noperts with every number of vertices from 9 on.
+/-- info: 'CompactSmall9.robustNopertsFrom_nine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactSmall9.robustNopertsFrom_nine
 
 /-- info: 'MinimalityExtra.symmetricNopertsSatisfy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.symmetricNopertsSatisfy
@@ -1568,25 +1554,10 @@ theorem MinimalityExtra.triakisTetrahedronIsLocallyRupertIff : MinimalityExtra.T
 /-- info: 'ThreefoldNear.Base.exists_radius_walls' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ThreefoldNear.Base.exists_radius_walls
 
--- All triakis tetrahedra close to the one with `a = 11/20` are Noperts, given two facts about that solid. Programs check them:
--- `checkTriakisTetrahedronFar` (`FarTablesValid`) and `checkTriakisTetrahedronCapFit` (`CapFitHolds`).
-/-- info: 'MinimalityExtra.TriakisNear.near_fit' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+-- All triakis tetrahedra close to the one with `a = 11/20` are Noperts.
+/-- info: 'CompactTriakis.triakisTetrahedraAreNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms MinimalityExtra.TriakisNear.near_fit
-/-- info: 'TriakisTetrahedron.family_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TriakisTetrahedron.family_of_farTables
-
-theorem TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables (hF : TriakisTetrahedron.Model.FarTablesValid) (hC : TriakisTetrahedron.CapFitHolds) :
-    MinimalityExtra.TriakisTetrahedraAreNoperts := by
-  obtain ⟨ε, hε, h1, h2⟩ := TriakisTetrahedron.family_of_farTables hF hC
-  refine ⟨ε, hε, fun a ha => ⟨fun h => (h1 a ha).1 ?_, (h1 a ha).2⟩, h2⟩
-  rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]
-  exact h
-
-/-- info: 'TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables
+#print axioms CompactTriakis.triakisTetrahedraAreNoperts
 
 /-- info: 'MinimalityExtra.sevenVertexNopertSymmetries' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -1753,19 +1724,15 @@ info: 'MinimalityExtra.EightFaceNopert.nopertsWithEightFaces_of_farTables' depen
 -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EightFaceNopert.nopertsWithEightFaces_of_farTables
 
--- A robust Nopert with 8 vertices. Its hypothesis `Small8.FarTablesValid` is checked by the native program `checkSmall8Far`.
-/--
-info: 'MinimalityExtra.small8IsRobustNopert_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
+-- A robust Nopert with 8 vertices.
+/-- info: 'CompactSmall8.small8IsRobustNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms MinimalityExtra.small8IsRobustNopert_of_farTables
+#print axioms CompactSmall8.small8IsRobustNopert
 
--- Robust Noperts with every number of vertices from 8 on, from the same table.
-/--
-info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
+-- Robust Noperts with every number of vertices from 8 on.
+/-- info: 'CompactSmall8.robustNopertsFrom_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms MinimalityExtra.robustNopertsFrom_eight_of_farTables
+#print axioms CompactSmall8.robustNopertsFrom_eight
 
 /-- info: 'MinimalityExtra.twoParallelFacesFromAboveIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelFacesFromAboveIsLocallyRupert

@@ -83,7 +83,7 @@ one, the program asks you to delete the rest.
 lake build CompactSmall8 CompactSmall9 CompactSmall14
 ```
 
-They aren't default targets. The files `CompactSmall*/Final.lean` have the theorems.
+`ProofOfMinimalityExtra` imports them. The files `CompactSmall*/Final.lean` have the theorems.
 
 | | leaves | binary digits | search (8 threads) | Lean files | check (8 jobs) |
 |---|---|---|---|---|---|

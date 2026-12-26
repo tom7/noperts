@@ -3,7 +3,7 @@ defaultTargets = ["Noperts", "SeptopertClassic", "SeptopertM18", "ChippedM18", "
   "MinimalityExtra", "ProofOfMinimalityExtra",
   "NopertND",
   "DeltoidalHexecontahedron", "PentagonalHexecontahedron", "SnubDodecahedron", "SnubCube", "Nopert231",
-  "constructSeptopertClassic", "checkSeptopertClassicCap", "TriakisTetrahedron", "checkTriakisTetrahedronFar", "checkTriakisTetrahedronCapFit", "checkSeptopertM12Far", "checkSeptopertM12ArcFit", "checkSeptopertM12CapFit", "checkSeptopertClassicCapFit", "checkSeptopertClassicFar", "constructSeptopertM18", "checkSeptopertM18Cap", "checkSeptopertM18Arc", "checkSeptopertM18ArcFit", "checkSeptopertM18CapFit", "checkSeptopertM18Far", "checkSeptopertFar", "checkSeptopertArcFit", "checkSeptopertCapFit", "checkNineFacesFar", "checkSmall14Far", "checkSmall8Far", "checkEightFaceNopertFar", "checkSmall9Far", "checkSeptopertFamilyCubes", "checkSeptopertFamilyWithin", "constructChippedM18", "checkChippedM18Far", "checkChippedM18ArcFit", "checkChippedM18CapFit", "checkChippedM18Cap", "checkChippedM18Arc", "checkSeptopertM12Arc", "checkSeptopertM12Axis", "checkSeptopertM12PCap", "constructSeptopertM12", "checkSeptopertArc", "checkSeptopertAxis", "checkSeptopertPCap", "constructSeptopert", "constructDeltoidalHexecontahedron",
+  "constructSeptopertClassic", "checkSeptopertClassicCap", "checkSeptopertM12Far", "checkSeptopertM12ArcFit", "checkSeptopertM12CapFit", "checkSeptopertClassicCapFit", "checkSeptopertClassicFar", "constructSeptopertM18", "checkSeptopertM18Cap", "checkSeptopertM18Arc", "checkSeptopertM18ArcFit", "checkSeptopertM18CapFit", "checkSeptopertM18Far", "checkSeptopertFar", "checkSeptopertArcFit", "checkSeptopertCapFit", "checkNineFacesFar", "checkEightFaceNopertFar", "checkSeptopertFamilyCubes", "checkSeptopertFamilyWithin", "constructChippedM18", "checkChippedM18Far", "checkChippedM18ArcFit", "checkChippedM18CapFit", "checkChippedM18Cap", "checkChippedM18Arc", "checkSeptopertM12Arc", "checkSeptopertM12Axis", "checkSeptopertM12PCap", "constructSeptopertM12", "checkSeptopertArc", "checkSeptopertAxis", "checkSeptopertPCap", "constructSeptopert", "constructDeltoidalHexecontahedron",
   "constructPentagonalHexecontahedron", "constructSnubDodecahedron", "constructSnubCube",
   "checkSnubCubeCap", "checkSnubCubeCurveCap", "constructNopert231",
   "SeptopertFamily", "checkSeptopertFamily",
@@ -67,10 +67,6 @@ name = "Minimality"
 globs = ["Minimality", "Minimality.+"]
 
 [[lean_lib]]
-name = "TriakisTetrahedron"
-globs = ["TriakisTetrahedron.+"]
-
-[[lean_lib]]
 name = "SeptopertM12"
 globs = ["SeptopertM12", "SeptopertM12.+"]
 
@@ -98,13 +94,13 @@ globs = ["CompactSeptopert.+"]
 name = "CompactTetOct"
 globs = ["CompactTetOct.+"]
 
-# Optional, and not in the default targets: the compact kernel-checked proof that the triakis tetrahedron is a nopert.
+# The compact kernel-checked proof that the triakis tetrahedron and those close to it are noperts, for ProofOfMinimalityExtra.
 [[lean_lib]]
 name = "CompactTriakis"
 globs = ["CompactTriakis.+"]
 
-# Optional, and not in the default targets: compact kernel-checked proofs that three solids without symmetry are robust noperts. The certificates
-# are made by search/compact.
+# Compact kernel-checked proofs that three solids without symmetry are robust noperts, for ProofOfMinimalityExtra. The certificates are made by
+# search/compact.
 [[lean_lib]]
 name = "CompactSmall8"
 globs = ["CompactSmall8.+"]
@@ -228,10 +224,6 @@ name = "checkSeptopertM18Far"
 root = "SideResults.checkSeptopertM18Far"
 buildType = "release"
 
-[[lean_lib]]
-name = "Small9"
-globs = ["Small9.+"]
-
 [[lean_exe]]
 name = "checkSeptopertFar"
 root = "SideResults.checkSeptopertFar"
@@ -240,16 +232,6 @@ buildType = "release"
 [[lean_exe]]
 name = "checkSeptopertArcFit"
 root = "SideResults.checkSeptopertArcFit"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkTriakisTetrahedronCapFit"
-root = "SideResults.checkTriakisTetrahedronCapFit"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkTriakisTetrahedronFar"
-root = "SideResults.checkTriakisTetrahedronFar"
 buildType = "release"
 
 [[lean_exe]]
@@ -290,20 +272,6 @@ buildType = "release"
 [[lean_exe]]
 name = "checkSeptopertFamilyWithin"
 root = "SideResults.checkSeptopertFamilyWithin"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSmall9Far"
-root = "SideResults.checkSmall9Far"
-buildType = "release"
-
-[[lean_lib]]
-name = "Small14"
-globs = ["Small14.+"]
-
-[[lean_exe]]
-name = "checkSmall14Far"
-root = "SideResults.checkSmall14Far"
 buildType = "release"
 
 [[lean_exe]]
@@ -412,15 +380,6 @@ buildType = "release"
 [[lean_exe]]
 name = "checkChippedM18CapFit"
 root = "SideResults.checkChippedM18CapFit"
-buildType = "release"
-
-[[lean_lib]]
-name = "Small8"
-globs = ["Small8.+"]
-
-[[lean_exe]]
-name = "checkSmall8Far"
-root = "SideResults.checkSmall8Far"
 buildType = "release"
 
 [[lean_lib]]
