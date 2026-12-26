@@ -105,26 +105,21 @@ The inequalities for the symmetries must be those of a `Symmetry` in `Compact/Sy
 With `-import MODULE -solid NAME` the solid and its `regions` come from a module that is written by hand, instead of `Solid.lean`. If a new certificate needs fewer files than the old
 one, the program names the rest, and writes nothing. With `-remove`, as in the scripts below, it deletes them: only the files `CertN.lean` with the next numbers that it wrote itself.
 
-### The certificates in git, and a new search
+### The certificates in git
 
-The main covers in git were found with earlier versions of the solver. With the present one, a search finds another certificate, which is just as valid. This is so for the
-Septopert, M12, M18, Classic, tetoct, triakis, small8, small9, small14, the solids with eight and nine faces, the snub dodecahedron, the pentagonal hexecontahedron and #231. Only for
-the Chipped M18 it is the one in git. `verify.exe` accepts all the new ones, and their size is nearly the same, except for the pentagonal hexecontahedron, where the new one is
-smaller. The numbers of leaves and digits below are those of the certificates in git, unless the text says otherwise.
-
-So a script that searches changes the files in `proof/`, or a `cover.cert` in `../compact-septopert`. `git diff` shows this; it isn't an error. The proofs don't depend on the search,
-because Lean checks the certificate. (The local charts in `charts/*.cert` were not searched again for this comparison.)
+The certificates in git are those that the scripts below, `./charts.sh` and `../compact-septopert/search.sh` find. The result doesn't depend on the number of threads, so after a new
+search with the same compiler and kind of processor `git diff` shows nothing. The proofs don't depend on the search, because Lean checks the certificate.
 
 ### The solids with the symmetries of the tetrahedron
 
 `./tetrahedral.sh` finds the main covers of the triakis tetrahedron and of tetoct, the solid with ten vertices, again, checks them, and writes them to `proof/CompactTriakis` and
-`proof/CompactTetOct`. The solid and its regions are in `Solid.lean` there, which is written by hand. They have 785 and 694 leaves, and the search takes 1.5 minutes with 3 threads.
+`proof/CompactTetOct`. The solid and its regions are in `Solid.lean` there, which is written by hand. They have 774 and 690 leaves, and the search takes 1.5 minutes with 3 threads.
 `./charts.sh` does the same for the local charts.
 
 ### The three solids without symmetry
 
 `./small-solids.sh` (after `make -j 8`) finds the certificates of small8, small9 and small14 again, checks them with `verify.exe`, and writes `proof/CompactSmall8`, `CompactSmall9` and
-`CompactSmall14`. The result doesn't depend on the number of threads. The proofs are built in `proof/` with
+`CompactSmall14`. The proofs are built in `proof/` with
 
 ```sh
 lake build CompactSmall8 CompactSmall9 CompactSmall14
@@ -132,11 +127,11 @@ lake build CompactSmall8 CompactSmall9 CompactSmall14
 
 `ProofOfMinimalityExtra` imports them. The files `CompactSmall*/Final.lean` have the theorems.
 
-| | leaves | binary digits | search (8 threads) | Lean files | check (8 jobs) |
+| | leaves | binary digits | search (10 threads) | Lean files | check (8 jobs) |
 |---|---|---|---|---|---|
-| small8 | 43,327 | 2.69 million | 4 min | 0.69 MB | 14 s |
-| small9 | 45,985 | 2.98 million | 5 min | 0.77 MB | 18 s |
-| small14 | 53,699 | 3.74 million | 18 min | 0.97 MB | 20 s |
+| small8 | 43,189 | 2.68 million | 4 min | 0.69 MB | 14 s |
+| small9 | 45,765 | 2.97 million | 4.5 min | 0.77 MB | 18 s |
+| small14 | 53,563 | 3.76 million | 8.5 min | 0.97 MB | 20 s |
 
 Without the rollout (`-level 0`) the search takes a few minutes in all, but the certificates are larger.
 
@@ -155,8 +150,8 @@ LEAN_NUM_THREADS=3 lake build CompactEightFaces CompactNineFaces
 
 | | leaves | binary digits | Lean files | check (3 jobs) |
 |---|---|---|---|---|
-| eight faces | 65,658 | 5.18 million | 1.4 MB | 2.5 min |
-| nine faces | 49,480 | 3.81 million | 1.0 MB | 1.7 min |
+| eight faces | 65,369 | 5.18 million | 1.4 MB | 2.5 min |
+| nine faces | 49,397 | 3.84 million | 1.0 MB | 1.7 min |
 
 The numbers in the kernel have 417 and 494 binary digits here, instead of 112 (`Solid.top`), and a leaf takes about twice as long. The poses near the identity are in four regions, a cube and three
 cuboids, which `regions` lists for each view chart, in its coordinates.
@@ -171,22 +166,20 @@ the test for all six; then it holds for the true solid. The rotations of the ico
 
 `Exact.lean` and the `Final.lean` of each solid are written by hand. They have the weights, and prove that the combination is the solid of the usual definition.
 
-| | leaves | binary digits | search (8 threads) | Lean files | check (6 jobs) |
+| | leaves | binary digits | search (10 threads) | Lean files | check (6 jobs) |
 |---|---|---|---|---|---|
-| snub dodecahedron | 2,742 | 0.26 million | 1 min | 0.11 MB | 0.5 min |
-| pentagonal hexecontahedron | 3,243 | 0.29 million | 1.3 min | 0.15 MB | 1.3 min |
-
-These certificates are from an earlier version of the search program. The present one finds 2,727 and 2,738 leaves (0.26 million digits each), in 2 and 3 minutes with 10 threads.
+| snub dodecahedron | 2,727 | 0.26 million | 2 min | 0.11 MB | 0.5 min |
+| pentagonal hexecontahedron | 2,738 | 0.26 million | 3 min | 0.13 MB | 1.3 min |
 
 A leaf takes about 9 and 17 times as long to check as one of small14, because of the six lists and the many vertices, and needs more
-memory in the kernel. So the certificates are cut into 24 and 49 small files; a file needs up to 3 and 4 GB.
+memory in the kernel. So the certificates are cut into 22 and 46 small files; a file needs up to 3 and 4 GB.
 
 ### #231
 
 `./nopert231.sh` does the same for #231, and writes `proof/CompactNopert231`. This solid has only the rotations around one axis by multiples of 72 degrees, so there are three view charts (`symmetry data-all-charts`).
 The 36 lists in its file are around all solids with this symmetry whose vertices are within 6 · 10⁻¹⁶ of the published ones; that is what `Between.lean` proves, which is written by hand like `Models.lean` and `Final.lean`.
 
-The certificate has 21,653 leaves and 1.98 million binary digits. It was found with five lists, which are around the two published solids only, in 4 minutes with 6 threads. It is also valid for the 36 lists.
-The script searches with the 36 lists, and finds another certificate in 10 minutes with 4 threads. A leaf takes about three times as long to check in the kernel as with the five lists. There are 288 files; each needs up to 4.8 GB, and all together about 10 minutes with 6 jobs.
+The certificate has 21,708 leaves and 1.98 million binary digits. The search takes 4.5 minutes with 10 threads. There are 288 files; each needs up to 4.8 GB, and all together
+about 10 minutes with 6 jobs.
 
 `./vertex-lists.exe nopert231` writes the lists, and checks with exact arithmetic that all these solids are positive combinations of them.

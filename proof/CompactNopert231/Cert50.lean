@@ -16,57 +16,52 @@ open Compact
 
 set_option maxRecDepth 100000
 
-theorem part_0_0_186 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19712, 19968, 22272, 22528, 16416, 16448, 16320, 16384, 16320, 16384⟩ :=
+theorem part_0_0_188 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19712, 19968, 22272, 22528, 16416, 16448, 16320, 16384, 16320, 16384⟩ :=
   covered_chart hV 0 (fuel := 76) (D :=
     0x23bf77e3895e40ab8885e6ee235bfe8ba74f3c783b7cc5c61589e40bba5a73773a3a1620182f209d2ce74a6f38d634abc820ba23)
     (by decide +kernel)
 
-theorem part_0_0_187 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19456, 19968, 22016, 22528, 16448, 16512, 16256, 16384, 16256, 16384⟩ :=
+theorem part_0_0_189 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19456, 19968, 22016, 22528, 16448, 16512, 16256, 16384, 16256, 16384⟩ :=
   covered_chart hV 0 (fuel := 76) (D :=
     0x873cf9c91e40ab8885e6dabdd5d9ac8033ff5ff6f488fbc3dde8b1fe87de09ed2065a854de9a350bc8a966ea255d7db23c830ba23)
     (by decide +kernel)
 
-theorem part_0_0_188 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 21504, 22016, 16384, 16448, 16256, 16320, 16256, 16384⟩ :=
+theorem part_0_0_190 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 21504, 22016, 16384, 16448, 16256, 16320, 16256, 16384⟩ :=
   covered_chart hV 0 (fuel := 76) (D :=
     0x41200fe8f47b54f391c461ed105d)
     (by decide +kernel)
 
-theorem part_0_0_189 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 21504, 22016, 16384, 16448, 16320, 16384, 16256, 16320⟩ :=
+theorem part_0_0_191 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 21504, 22016, 16384, 16448, 16320, 16384, 16256, 16320⟩ :=
   covered_chart hV 0 (fuel := 76) (D :=
     0x6db2544d3606b0047f72ebf7915cd0cbaf901eebe4d9b56171ed208328)
     (by decide +kernel)
 
-theorem part_0_0_190 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 21504, 21760, 16384, 16448, 16320, 16384, 16320, 16384⟩ :=
+theorem part_0_0_192 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 21504, 22016, 16384, 16448, 16320, 16384, 16320, 16384⟩ :=
   covered_chart hV 0 (fuel := 76) (D :=
-    0x582185e6e8c84d37464269acd62f44a951d6c25e5c032cbc820ba20e2a09a6916086179ac8cd53038d1362cbab6987904177d95a4ded4d32d09b05e413b36973714413c2ab5ea36ecdf5d2ccd8d46e27902e91988f2ce749249ee08ce17904ec6abd9e1468335ce1b077904175a)
+    0x1f38afb647902ae8c84d3611a1ccc2f6ab48ea3f244a1791565dc78a333436f5499660c6fa2fb7904177d60d9c868b019f8e870d3990bc827437d7cba3b71f3855cabbc820bb19d2a25a358d6a57904175a838a8269b132bf66f2055da852dd6b75af92ed263a259f417904ea058f429c818849972691de4105d900af5ac5b00b153fc8d1f7df3e16f6882eb5a32134dc442f36c10c2f370088792c9decb72d2649047882eae2925d687732b9ad719c411e20ba5caf527882ab5071504d3602273577e38542f22adb6963e3312d255d18576e947218d3e258d8d959697f33f1ef20c4197ae34741f9c8a669dea79047882e9659e9926c8186baacf2082ee31fbcba5148aabbb1b85e413a4713331bd998dec4c613c817631d55443434b7a5a67904175ab0430bcdd30ce77934755776eabf97a48f105d61b6b03665d5f9b8cf2082e8e26e738af2d03636c17904ec21c558dab57882ab44439989a6e32448b9d2492a3926b85e413a2405d7fc4fc39bb2577f97225981bf7279c63bd9a4697ef3da410656ac10c2f37464269ba32134d66b17a254a8eb612f2e01965e4105d1071504d348b0430bcd6466a981c689b165d5b4c3c820bbecad26f6a699684d82f209d9b4b9b8a209e155af51b766fae9666c6a3713c81748cc479673a4924f704670bc8276355ecf0a3419ae70d83bc820bad1)
     (by decide +kernel)
 
-theorem part_0_0_191 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 21760, 22016, 16384, 16448, 16320, 16384, 16320, 16384⟩ :=
-  covered_chart hV 0 (fuel := 76) (D :=
-    0xf9c57db23c8157464269b08d0e6617b55a4751f92250bc8ae60d4ed70d5a54e1aa4a604f205d638cdda652d56dd44b63acd7a62b7904174b7d7cba3b71f3855cabbc820bb38b0fb740d82dacd7456e6558d05e413b8ba780ef4e414c925ae394dd265627902e92ce9512d1ac6b52bc820bad41c54134d8995fb37902aed4296eb5bad7c976931d12cfa0bc827502c7a14e40c424cb9348ef2082ec8057ad62d8058a9fe468fbef9f0b7b44175ad1909a6e22179b6086179b80443c964ef65b969324823c417541a04134dec1a71628bc245a633723c4174172bd49e20aad41c54134d8089cd5df8e150bc8ab6da58f8cc4b49574615dba51c8634f8963636565a5fccfc7bc831065eb8d1d07e72299a77a9e411e20ba5967a649b2061aeab3c820bb8c7ef2e94522aaeec6e17904e91c4ccc6f66637b13184f205d8c755510d0d2de9699e4105d6ac10c2f374c339de4d1d55ddbaafe5e923c417586dac0d99757e6e33c820ba389b9ce2bcb40d8db05e413b08715636ad5e20aad110e66269b8c9122e74924a8e49ae17904e890175ff13f0e6ec95dfe5c896606fdc9e718ef6691a5fbcf6904195a)
-    (by decide +kernel)
-
-theorem part_0_0_192 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 21504, 22016, 16448, 16512, 16256, 16384, 16256, 16384⟩ :=
+theorem part_0_0_193 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 21504, 22016, 16448, 16512, 16256, 16384, 16256, 16384⟩ :=
   covered_chart hV 0 (fuel := 76) (D :=
     0x10e6db66f6855)
     (by decide +kernel)
 
-theorem part_0_0_193 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 22016, 22528, 16384, 16512, 16256, 16320, 16256, 16384⟩ :=
+theorem part_0_0_194 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 22016, 22528, 16384, 16448, 16256, 16320, 16256, 16384⟩ :=
   covered_chart hV 0 (fuel := 76) (D :=
-    0x5dbe6de88d7855b70ad9943556e8649bf56395f427b42ea)
+    0x16e15b3286aadd0c937eac72be84f685d)
     (by decide +kernel)
 
-theorem part_0_0_194 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 22016, 22528, 16384, 16448, 16320, 16384, 16256, 16320⟩ :=
+theorem part_0_0_195 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 22016, 22528, 16384, 16448, 16320, 16384, 16256, 16320⟩ :=
   covered_chart hV 0 (fuel := 76) (D :=
     0x193a6169b80e6479bf756177209a856068fe67eab516ee93ab3c3b6ecf4cd8cb58cd2f1ed20832e841f93b4e47389e455062ad70973fb81d01de33ed76d4f6904ec780e6479afe1beccee9ad05cf4d984256346a692ad53cbed919af6904195db7857c5af97b20616406a6174fa965ed20832cb8de5d41e7912217b63486a44f205d4c8)
     (by decide +kernel)
 
-theorem part_0_0_195 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 22016, 22272, 16384, 16416, 16320, 16352, 16320, 16384⟩ :=
+theorem part_0_0_196 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 22016, 22272, 16384, 16416, 16320, 16352, 16320, 16384⟩ :=
   covered_chart hV 0 (fuel := 76) (D :=
     0x6d0b6b00d87d02f689d72bd49e20aaff67f43ea5b3369099d9ea1c189586aadd2272d8f69041960)
     (by decide +kernel)
 
-theorem part_0_0_196 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 22016, 22272, 16384, 16416, 16352, 16384, 16320, 16352⟩ :=
+theorem part_0_0_197 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨19968, 20224, 22016, 22272, 16384, 16416, 16352, 16384, 16320, 16352⟩ :=
   covered_chart hV 0 (fuel := 76) (D :=
     0x71ec7564826915d09323cdc5cd03188e9c22aa3a53255e9ce951e742f209d769c8e3b610077904aa6c7ce534a6cc1eb3f0b41879041748)
     (by decide +kernel)

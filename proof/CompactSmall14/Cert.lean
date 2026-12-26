@@ -21,6 +21,7 @@ public import CompactSmall14.Cert18
 public import CompactSmall14.Cert19
 public import CompactSmall14.Cert20
 public import CompactSmall14.Cert21
+public import CompactSmall14.Cert22
 public import Mathlib.Tactic.IntervalCases
 
 @[expose] public section
@@ -59,15 +60,17 @@ theorem cover_0_0 : Covered (solid.chart 0).vert .none regions 0 root :=
 theorem cover_0_1 : Covered (solid.chart 0).vert .none regions 1 root :=
   (.split 0
     (.split 1
-      part_0_1_1
-      part_0_1_2)
+      (.split 2
+        part_0_1_1
+        part_0_1_2)
+      part_0_1_3)
     (.split 1
       (.split 2
-        part_0_1_3
-        part_0_1_4)
+        part_0_1_4
+        part_0_1_5)
       (.split 2
-        part_0_1_5
-        part_0_1_6)))
+        part_0_1_6
+        part_0_1_7)))
 
 theorem cover_0_2 : Covered (solid.chart 0).vert .none regions 2 root :=
   (.split 0
@@ -129,7 +132,9 @@ theorem cover_1_1 : Covered (solid.chart 1).vert .none regions 1 root :=
       part_1_1_3)
     (.split 1
       part_1_1_4
-      part_1_1_5))
+      (.split 2
+        part_1_1_5
+        part_1_1_6)))
 
 theorem cover_1_2 : Covered (solid.chart 1).vert .none regions 2 root :=
   (.split 0
