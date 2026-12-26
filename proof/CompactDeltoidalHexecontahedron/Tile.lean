@@ -29,9 +29,6 @@ def Tile.region (t : Tile) : Region where
   mixed := [((-t.x0, 0, 0), (16384, 0, 0)), ((t.x1, 0, 0), (-16384, 0, 0)), ((-t.y0, 0, 0), (0, 16384, 0)), ((t.y1, 0, 0), (0, -16384, 0)),
     ((-t.z0, 0, 0), (0, 0, 16384)), ((t.z1, 0, 0), (0, 0, -16384))]
 
-/-- The poses near the view `(1, 0, 0)`. -/
-def axisRegion : Region := ⟨[(1, -16, 0), (1, 0, -16)], [(16, 0, 0, 1), (0, 16, 0, 1), (0, 0, 16, 1)], []⟩
-
 end CompactDeltoidalHexecontahedron
 
 end
