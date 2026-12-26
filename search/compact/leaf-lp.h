@@ -39,9 +39,16 @@
 #include "vec3.h"
 
 struct LeafSolution {
-  // The smallest value at the corners. The box can be closed if it is
-  // positive.
+  // The largest possible value of the smallest one at the corners. If this is
+  // not positive, there is no witness. (An upper bound, if the program ended a
+  // little before the optimum.)
   double margin = 0.0;
+  // The smallest value for these c. It is less than `margin` if the program
+  // isn't solved exactly. If it is positive, this is a witness, up to rounding.
+  double true_margin = 0.0;
+  // If this is false, the program couldn't be solved with all the vertices that
+  // seemed useful, and the margin can be larger.
+  bool optimal = true;
   // For all vertices of the solid; 0 for those that weren't used.
   std::vector<Vec3> c;
   // With signs, for the inequalities of the cell; in multiplier units.
@@ -68,6 +75,9 @@ class LeafLP {
   // (Typical ones are about 0.1.) The part of a vector that is parallel to the
   // view hardly matters, so that it can be very large by chance; then too
   // little is left of the rest when the vector is rounded.
+  // At first this is LARGEST_COORDINATE: without any bound, rounding errors
+  // give wrong margins in tiny boxes at the identity.
+  static constexpr double LARGEST_COORDINATE = 100.0;
   void SetLargestCoordinate(double x) { largest_coordinate = x; }
 
   // Solves the program with the inner vertices of the mask only. Gives up as
@@ -88,7 +98,6 @@ class LeafLP {
   int64_t NumFailed() const { return num_failed; }
 
  private:
-  static constexpr double NO_BOUND = 1e9;
   static constexpr int NUM_CORNERS = NUM_VIEW_CORNERS * NUM_ROTATION_CORNERS;
   static constexpr int NUM_SQUARES = NUM_VIEW_CORNERS * 3;
   // One for each sign of an inequality.
@@ -135,7 +144,7 @@ class LeafLP {
 
   std::array<Vec3, NUM_VIEW_CORNERS> views;
   VertexSet relevant = 0;
-  double largest_coordinate = NO_BOUND;
+  double largest_coordinate = LARGEST_COORDINATE;
   bool contact = false;
   // The corner with index r * 4 + v is for rotation r and view v.
   int num_corners = 0;
@@ -192,6 +201,8 @@ class LeafLP {
 
   // The prices are a point of the original program:
   double minus_margin = 0.0;
+  // The true margin of this point.
+  double point_margin = 0.0;
   // By coordinate, for the vertices of the support.
   Coefficients<MAX_VERTICES> point_c = {};
   std::array<double, NUM_VIEW_CORNERS> point_h = {};

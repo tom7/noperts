@@ -60,7 +60,7 @@ struct Problem {
   // Usually one list. A witness must be correct for each of them.
   std::vector<std::vector<Vector>> lists = {{}};
   std::vector<Region> regions;
-  int64_t multiplier_unit = 1;
+  BigInt multiplier_unit = BigInt(1);
   // Inequalities |a.u| <= bound |t| for the rotations of the group.
   std::vector<std::array<int64_t, 3>> axes;
   std::vector<int64_t> bounds;
@@ -179,6 +179,12 @@ static Problem ReadProblem(const std::string &filename) {
       problem.lists.emplace_back();
       continue;
     }
+    if (words[0] == "multiplier_unit") {
+      CHECK(words.size() == 2) << line;
+      problem.multiplier_unit = BigInt(words[1]);
+      CHECK(problem.multiplier_unit > 0) << line;
+      continue;
+    }
     if (words[0] != "region") {
       for (size_t i = 1; i < words.size(); i++) {
         const std::optional<int64_t> value = Util::ParseInt64Opt(words[i]);
@@ -201,9 +207,6 @@ static Problem ReadProblem(const std::string &filename) {
     } else if (words[0] == "domain") {
       CHECK(values.size() == 3) << line;
       problem.domain.push_back(values);
-    } else if (words[0] == "multiplier_unit") {
-      CHECK(values.size() == 1 && values[0] > 0) << line;
-      problem.multiplier_unit = values[0];
     } else if (words[0] == "region") {
       problem.regions.emplace_back();
     } else if (words[0] == "view") {
@@ -471,7 +474,7 @@ static bool CorrectWitness(const Problem &problem,
       for (size_t i = 0; i < leaf.multipliers.size(); i++) {
         // The value has the unit ONE^3.
         const BigInt weight =
-          BigInt(leaf.multipliers[i]) * BigInt(problem.multiplier_unit);
+          BigInt(leaf.multipliers[i]) * problem.multiplier_unit;
         if (i < problem.axes.size()) {
           const Vector a = ToBig(problem.axes[i]);
           value = value + BigInt(ONE) * BigInt(ONE) *
@@ -586,7 +589,7 @@ static int LeastTop(const Problem &problem) {
     for (int64_t x : problem.improper[i]) k = std::max(k, std::abs(x));
   }
   const BigInt size = BigInt::LeftShift(m, 90) +
-    BigInt::LeftShift(BigInt(k) * BigInt(problem.multiplier_unit), 83);
+    BigInt::LeftShift(BigInt(k) * problem.multiplier_unit, 83);
   int top = 0;
   while (BigInt::LeftShift(BigInt(1), top) <= size) top++;
   return top;
