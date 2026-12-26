@@ -361,17 +361,25 @@ theorem row_of_middle {R L : ℕ} {vs : List V3} (hv : Scaled v L vs) {r : Rw} {
   rw [hw2, mulVec_smul, ← smul_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul] at main
   exact le_of_mul_le_mul_left main hL'
 
-/-- **No fit near the trivial poses, for one view**, for tables with rows of points over the middles of sides. -/
-theorem cayley_eq_zero_of_noFit_mid {D : Dat} {L : ℕ} {vs : List V3} {sides : List (V3 × V3 × V3)} (hv : Scaled v L vs)
-    (hrows : rowsMidOk D.R D.tab vs sides = true)
-    {Ro : Matrix (Fin 3) (Fin 3) ℝ} (hRo : Ro ∈ specialOrthogonalGroup (Fin 3) ℝ) {w : Fin 3 → ℝ} (hw : w = Ro 2 ∨ w = -Ro 2)
-    (hg : NoFit D (w 0, w 1, w 2)) {x y z : ℝ} (hx : (D.R : ℝ) ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2) ≤ 1) {o : EuclideanSpace ℝ (Fin 2)}
-    (h : ShadowFits v (Ro * cayleyMatrix x y z) o Ro) : x = 0 ∧ y = 0 ∧ z = 0 := by
-  refine cayley_eq_zero_of_rows hv.1 hRo hw hg hx h fun _ hfit r hr h₁ h₂ => ?_
+/-- All rows of a table that passes the test follow from a fit. -/
+theorem rows_of_fitShift {R L : ℕ} {tab : List Rw} {vs : List V3} {sides : List (V3 × V3 × V3)} (hv : Scaled v L vs) (hrows : rowsMidOk R tab vs sides = true) {x y z : ℝ}
+    (hx : (R : ℝ) ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2) ≤ 1) {w T : Fin 3 → ℝ} (hfit : FitShift v (cayleyMatrix x y z) w T) :
+    ∀ r ∈ tab, 0 ≤ rdot r.n₁ (w 0, w 1, w 2) → rdot r.n₂ (w 0, w 1, w 2) ≤ 0 →
+      ∃ i : Fin n, ((r.P.1 : ℝ) = L * v i 0 ∧ (r.P.2.1 : ℝ) = L * v i 1 ∧ (r.P.2.2 : ℝ) = L * v i 2) ∧
+        dirv r.c w ⬝ᵥ (cayleyMatrix x y z *ᵥ (v i).ofLp + T) ≤ dirv r.c w ⬝ᵥ (v i).ofLp := by
+  intro r hr h₁ h₂
   have hk := List.all_eq_true.mp hrows r hr
   rw [Bool.or_eq_true, List.any_eq_true] at hk
   rcases hk with hk | ⟨s, -, hk⟩
   · exact row_of_extreme hv hk hfit h₁ h₂
   · exact row_of_middle hv hk hx hfit h₁ h₂
+
+/-- **No fit near the trivial poses, for one view**, for tables with rows of points over the middles of sides. -/
+theorem cayley_eq_zero_of_noFit_mid {D : Dat} {L : ℕ} {vs : List V3} {sides : List (V3 × V3 × V3)} (hv : Scaled v L vs)
+    (hrows : rowsMidOk D.R D.tab vs sides = true)
+    {Ro : Matrix (Fin 3) (Fin 3) ℝ} (hRo : Ro ∈ specialOrthogonalGroup (Fin 3) ℝ) {w : Fin 3 → ℝ} (hw : w = Ro 2 ∨ w = -Ro 2)
+    (hg : NoFit D (w 0, w 1, w 2)) {x y z : ℝ} (hx : (D.R : ℝ) ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2) ≤ 1) {o : EuclideanSpace ℝ (Fin 2)}
+    (h : ShadowFits v (Ro * cayleyMatrix x y z) o Ro) : x = 0 ∧ y = 0 ∧ z = 0 :=
+  cayley_eq_zero_of_rows hv.1 hRo hw hg hx h fun _ hfit => rows_of_fitShift hv hrows hx hfit
 
 end MinimalityExtra.NearCover
