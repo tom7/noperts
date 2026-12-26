@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.CloseView
+public import MinimalityExtra.ViewFromVertex
 
 /-!
 # Views between two edges, for right angles at the tip and coordinates below one
@@ -9,8 +9,7 @@ The solid is an octahedron with a cap, as in `MinimalityExtra.Below`, with all t
 normals of the face that contains only `x i` of the triangle `x 0`, `x 1`, `x 2` and of the face `x 3`, `x 4`, `x 5`. Look along this direction, or along a direction between it and the one from `x k` to `x (3 + i)`. The outline is the pentagon tip, `x i`,
 `x (3 + j)`, `x (3 + i)`, `x j`.
 
-- `pentagon`: the outline, from the signs of the products of the normals with the view.
-- `exists_between`, `segment_first`: a view on the segment for which the outline has one hill, for the order `0`, `1`, `2`. This needs the inequality `1 ≤ q 0 0 + q 0 2` for an altitude.
+- `exists_between`, `segment_first`: a view on the segment for which the outline has one hill, for the order `0`, `1`, `2`. The outline is in `triangle_first`. This needs the inequality `1 ≤ q 0 0 + q 0 2` for an altitude.
 - `segment`: this view or the one of `close_limit` works, for an arbitrary order and with the inequality for the altitude.
 - `top_sign`: if the inequality for an altitude fails, then two products with the normal of `x 3`, `x 4`, `x 5` have a strict order.
 - `crowded`: with this sign, the exceptional case for the altitude is not possible in `segment`. So the inequality for the altitude is not needed.
@@ -28,34 +27,6 @@ namespace MinimalityExtra.Below
 open TipPiercing RightAngledTipBounds
 
 variable {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t f g : Fin 3 → ℝ³}
-
-/-! ## The outline -/
-
-theorem pentagon_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6)) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) {u : ℝ³} (t0 : ⟪t 0, u⟫ < 0) (t1 : ⟪t 1, u⟫ < 0) (t2 : 0 < ⟪t 2, u⟫)
-    (f0 : ⟪f 0, u⟫ = 0) (f1 : ⟪f 1, u⟫ < 0) (g0 : 0 < ⟪g 0, u⟫) (g1 : 0 < ⟪g 1, u⟫) (g2 : ⟪g 2, u⟫ < 0) (h0 : 0 < ⟪h, u⟫)
-    (p1 : 0 < ⟪x 0 - x 6, u⟫) (p2 : ⟪x 0 - x 6, u⟫ < ⟪x 4 - x 6, u⟫) (p3 : ⟪x 4 - x 6, u⟫ < ⟪x 3 - x 6, u⟫) : IsLocallyRupert (Finset.univ.image x) := by
-  have hu : u ≠ 0 := fun k => by rw [k, inner_zero_right] at t0; exact lt_irrefl _ t0
-  obtain ⟨-, m2, -, -, -, m6, m7, -⟩ := H.sides hD u (-(x 1 - x 6))
-  obtain ⟨-, -, -, n4⟩ := H.top_sides hD hh (-u) (- -(x 1 - x 6))
-  obtain ⟨-, ⟨e3, e4⟩, e5, e6⟩ := H.tip
-  have s06 : Side x u (-(x 1 - x 6)) 0 6 := by
-    refine ⟨t 2, t 1, {0, 1, 6}, {0, 2, 6}, H.t2, H.t1, by decide, ?_, .inl t2, .inl t1⟩
-    refine orient (p := x 1 - x 6) (q := x 2 - x 6) (inner_eq H.t2 (by decide) (by decide)) (inner_eq H.t1 (by decide) (by decide)) ?_
-    rw [e4, e6, H.nt1, H.nt2]
-    refine hD.trans_eq ?_
-    simp only [det3, PiLp.sub_apply]; ring
-  exact rim5 (v := -(x 1 - x 6)) H.injective hu 3 4 0 6 1 (by decide) (side_flip (n4 (.inl (by rwa [inner_neg_right, neg_pos])) (.inl (by rwa [inner_neg_right, neg_lt_zero])))) (m6 (.inl g0) (.inl f1)) s06
-    (m7 (.inl t2) (.inl t0)) (m2 (.inl g1) (.inr ⟨f0, by rw [inner_neg_right, H.nf0]; norm_num⟩)) p3 p2 (by rwa [sub_self, inner_zero_left])
-
-/-- **The pentagon.** The view `u` is parallel to the face `x 1`, `x 2`, `x 3`. After a small tilt, the outline is the pentagon `x 6`, `x 0`, `x 4`, `x 3`, `x 1`, and the heights go up from `x 6` to `x 3`. -/
-theorem pentagon (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) {u : ℝ³} (t0 : ⟪t 0, u⟫ < 0) (t1 : ⟪t 1, u⟫ < 0) (t2 : 0 < ⟪t 2, u⟫)
-    (f0 : ⟪f 0, u⟫ = 0) (f1 : ⟪f 1, u⟫ < 0) (g0 : 0 < ⟪g 0, u⟫) (g1 : 0 < ⟪g 1, u⟫) (g2 : ⟪g 2, u⟫ < 0) (h0 : 0 < ⟪h, u⟫)
-    (p1 : 0 < ⟪x 0 - x 6, u⟫) (p2 : ⟪x 0 - x 6, u⟫ < ⟪x 4 - x 6, u⟫) (p3 : ⟪x 4 - x 6, u⟫ < ⟪x 3 - x 6, u⟫) : IsLocallyRupert (Finset.univ.image x) := by
-  rcases lt_or_gt_of_ne H.det_ne with hD | hD
-  · refine of_neg (pentagon_aux H.neg ?_ (neg_normal hh) (u := -u) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
-    · simp only [TipPiercing.neg_sub', det_neg]; linarith
-    all_goals simp only [TipPiercing.neg_sub', inner_neg_neg]; assumption
-  · exact pentagon_aux H hD hh t0 t1 t2 f0 f1 g0 g1 g2 h0 p1 p2 p3
 
 /-! ## A view on the segment -/
 
@@ -76,7 +47,6 @@ theorem segment_first (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3
     (b : ⟪g 0, x 2 - x 6⟫ ≤ ⟪g 0, x 1 - x 6⟫) (b' : 0 < ⟪g 0, x 1 - x 6⟫) (hH : ⟪h, x 2 - x 6⟫ ≤ ⟪h, x 1 - x 6⟫) (one : 1 < q 0 1 + q 0 2) (k0 : q 0 0 * (W₀ + W₂) < (q 0 0 + q 0 1 + q 0 2 - 1) * W₂) (k1 : W₁ * q 1 1 < W₂ * q 1 2)
     (alt : 1 ≤ q 0 0 + q 0 2) (X : W₂ * q 0 2 ≤ W₁ * q 0 1) (C : W₂ * (1 - q 0 2) * q 1 2 + W₀ * q 0 0 * (1 - q 1 0) < W₁ * q 0 1 * q 1 1) : IsLocallyRupert (Finset.univ.image x) := by
   obtain ⟨⟨q00, q01, q02⟩, -, -⟩ := H.pos
-  obtain ⟨⟨e1, e2⟩, ⟨e3, e4⟩, e5, e6⟩ := H.tip
   have top : 0 < W₀ * q 0 0 ^ 2 + W₁ * q 0 1 ^ 2 - W₂ * (1 - q 0 2) * q 0 2 - W₀ * q 0 0 := by
     have a1 := mul_le_mul_of_nonneg_right X q01.le
     have a2 : 0 < q 0 2 * (W₂ * (q 0 1 + q 0 2 - 1) - W₀ * q 0 0) := mul_pos q02 (by linarith)
@@ -84,34 +54,25 @@ theorem segment_first (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3
     linarith
   obtain ⟨l, l0, l1, a1, a2⟩ := exists_between (sub_pos.2 k1) (sub_pos.2 C) (sub_nonneg.2 X) top
   have m0 := sub_pos.2 l1
-  obtain ⟨u, hu⟩ : ∃ u, u = (1 - l) • (x 1 - x 2) + l • (x 3 - x 2) := ⟨_, rfl⟩
-  have val : ∀ m : ℝ³, ⟪m, u⟫ = (1 - l) * ⟪m, x 1 - x 2⟫ + l * ⟪m, x 3 - x 2⟫ := fun m => by rw [hu, inner_add_right, real_inner_smul_right, real_inner_smul_right]
+  obtain ⟨u, hu⟩ : ∃ u, u = (1 - l) • (x 1 - x 2) + l • (x 3 - x 2) + (0 : ℝ) • (x 4 - x 2) := ⟨_, rfl⟩
   have hu' : u = (l * q 0 0) • (x 0 - x 6) + (1 - l + l * q 0 1) • (x 1 - x 6) + (l * q 0 2 - 1) • (x 2 - x 6) := by
     rw [hu, show x 3 - x 2 = (x 3 - x 6) - (x 2 - x 6) by abel, show x 1 - x 2 = (x 1 - x 6) - (x 2 - x 6) by abel, H.a0]; module
   have v0 : ⟪x 0 - x 6, u⟫ = l * q 0 0 * W₀ := by rw [hu', TipPiercing.comb, hW0, h01, h02]; ring
   have v1 : ⟪x 1 - x 6, u⟫ = (1 - l + l * q 0 1) * W₁ := by rw [hu', TipPiercing.comb, hW1, real_inner_comm, h01, h12]; ring
   have v2 : ⟪x 2 - x 6, u⟫ = (l * q 0 2 - 1) * W₂ := by rw [hu', TipPiercing.comb, hW2, real_inner_comm (x 0 - x 6), h02, real_inner_comm (x 1 - x 6), h12]; ring
-  have d : ∀ m : ℝ³, ⟪m, x 1 - x 2⟫ = ⟪m, x 1 - x 6⟫ - ⟪m, x 2 - x 6⟫ := fun m => by rw [← inner_sub_right]; congr 1; abel
-  refine pentagon H hh (u := u) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · rw [hu', TipPiercing.comb, H.nt0, e1, e2]; linarith [mul_pos l0 q00]
-  · rw [hu', TipPiercing.comb, H.nt1, e3, e4]; linarith [mul_pos l0 q01]
-  · rw [hu', TipPiercing.comb, H.nt2, e5, e6]; linarith [mul_pos l0 (sub_pos.2 y)]
-  · rw [val, inner_eq H.f0 (by decide) (by decide), inner_eq H.f0 (by decide) (by decide)]; ring
-  · rw [val]; linarith [mul_pos m0 (neg_pos.2 (inner_lt H.f1 (i := 2) (j := 1) (by decide) (by decide))), mul_pos l0 (neg_pos.2 (inner_lt H.f1 (i := 2) (j := 3) (by decide) (by decide)))]
+  have d : ∀ m n : Fin 7, ⟪x m - x n, u⟫ = ⟪x m - x 6, u⟫ - ⟪x n - x 6, u⟫ := fun m n => by rw [← inner_sub_left, sub_sub_sub_cancel_right]
+  refine triangle_first H hh m0.le l0.le le_rfl (by ring) hu (by linarith [mul_lt_mul_of_pos_left y l0]) ?_ ?_ (.inl rfl) (.inl ?_) ?_ ?_
   · have c : 0 < q 0 0 + q 0 1 * ⟪g 0, x 1 - x 6⟫ + (q 0 2 - 1) * ⟪g 0, x 2 - x 6⟫ := by
       rcases le_or_gt ⟪g 0, x 2 - x 6⟫ 0 with s | s
       · linarith [mul_pos q01 b', mul_nonneg (sub_pos.2 y).le (neg_nonneg.2 s)]
       · linarith [mul_nonneg q01.le (sub_nonneg.2 b), mul_pos s (sub_pos.2 one)]
     rw [hu', TipPiercing.comb, H.ng0]; linarith [mul_pos l0 c, mul_nonneg m0.le (sub_nonneg.2 b)]
-  · have c := less H.g1 (i := 1) (j := 2) (by decide) (by decide)
-    have c' : ⟪g 1, x 3 - x 2⟫ = ⟪g 1, x 1 - x 2⟫ := by rw [inner_sub_right, inner_sub_right, (H.g1 1 (by decide) 3).1 (by decide)]
-    rw [val, c', d]; linarith
-  · rw [val, inner_eq H.g2 (i := 2) (j := 3) (by decide) (by decide)]; linarith [mul_pos m0 (neg_pos.2 (inner_lt H.g2 (i := 2) (j := 1) (by decide) (by decide)))]
   · have c : 0 < ⟪h, x 3 - x 2⟫ := by rw [inner_sub_right]; exact sub_pos.2 ((hh 3 (by decide) 2).2 (by decide))
-    rw [val, d]; exact add_pos_of_nonneg_of_pos (mul_nonneg m0.le (sub_nonneg.2 hH)) (mul_pos l0 c)
+    have c' : 0 ≤ ⟪h, x 1 - x 2⟫ := by rw [← sub_sub_sub_cancel_right (x 1) (x 2) (x 6), inner_sub_right]; exact sub_nonneg.2 hH
+    rw [hu, TipPiercing.comb, zero_mul, add_zero]; exact add_nonneg (mul_nonneg m0.le c') (mul_pos l0 c).le
   · rw [v0]; positivity
-  · rw [H.a1, comb', v0, v1, v2]; linarith
-  · rw [H.a1, H.a0, comb', comb', v0, v1, v2]; linarith
+  · rw [d, H.a1, comb', v0, v1, v2]; linarith
+  · rw [d, H.a1, H.a0, comb', comb', v0, v1, v2]; linarith
 
 /-! ## The numbers -/
 

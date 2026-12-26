@@ -71,6 +71,7 @@ public import MinimalityExtra.LongerAxis
 public import MinimalityExtra.BelowRightAngles
 public import MinimalityExtra.SegmentView
 public import MinimalityExtra.CloseView
+public import MinimalityExtra.ViewFromVertex
 public import MinimalityExtra.AltitudeOrder
 public import MinimalityExtra.AllAltitudes
 public import MinimalityExtra.TipBelow
@@ -3189,6 +3190,25 @@ example : IsLocallyRupert (Finset.univ.image MinimalityExtra.HiddenVertex.ex) :=
 
 /-- info: 'MinimalityExtra.twoSignsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSignsForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.viewFromAVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewFromAVertexIsLocallyRupert
+
+/-- info: 'MinimalityExtra.viewOnTwoSegmentsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewOnTwoSegmentsForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.Below.exampleView_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.Below.exampleView_isLocallyRupert
+
+/-- info: 'MinimalityExtra.Below.exampleView_negative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.Below.exampleView_negative
+
+/-- info: 'MinimalityExtra.Below.exampleSecond_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.Below.exampleSecond_isLocallyRupert
+
+example : MinimalityExtra.ViewFromAVertexIsLocallyRupert := MinimalityExtra.viewFromAVertexIsLocallyRupert
+
+example : MinimalityExtra.ViewOnTwoSegmentsForCoordinatesBelowOne := MinimalityExtra.viewOnTwoSegmentsForCoordinatesBelowOne
 
 /-- info: 'MinimalityExtra.viewCloseToAnEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewCloseToAnEdgeIsLocallyRupert
