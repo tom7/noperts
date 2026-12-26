@@ -60,6 +60,13 @@ inline Box RootBox(const Solid &solid, int chart) {
 // The box has no views of the domain, except perhaps some that are also in
 // another box.
 inline bool OutsideViews(const Solid &solid, const Box &box) {
+  for (const Int3 &a : solid.view_domain) {
+    // At the best corner.
+    const int64_t largest = a[0] * UNIT +
+      std::max(a[1] * box.side[0].lo, a[1] * box.side[0].hi) +
+      std::max(a[2] * box.side[1].lo, a[2] * box.side[1].hi);
+    if (largest < 0) return true;
+  }
   return solid.ordered_views && box.side[0].hi <= box.side[1].lo &&
     box.side[1].lo < UNIT;
 }

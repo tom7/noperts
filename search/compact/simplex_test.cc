@@ -35,7 +35,7 @@ static Outcome Solve(const Program &program, Simplex *simplex) {
         }
       }
       if (best < 0) break;
-      if (!simplex->Enter(program.columns[best], program.costs[best])) {
+      if (simplex->Enter(program.columns[best], program.costs[best]) < 0) {
         return UNBOUNDED;
       }
     }

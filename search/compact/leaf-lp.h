@@ -16,6 +16,14 @@
 // it has to be 0: each s must itself be the outer maximum. In the form at the
 // other corners, s is then subtracted from its image before anything else. On
 // tiny boxes this avoids differences of large numbers.
+//
+// If the solid has several lists of vertices, this looks only at the first one.
+// That is enough if the lists are close together, but not if the shadow has
+// two edges that are nearly on a line: a vertex can be a corner for one list,
+// and not for another. UseAllLists replaces H_v by
+//   sum_s max_l max_j (n_v x c_s).(v^l_j - v^l_s + v_s)
+// for the lists l. So a form is less than those of all lists, except for the
+// differences of the displacements R v^l_s - v^l_s. This takes more time.
 
 #ifndef _COMPACT_LEAF_LP_H
 #define _COMPACT_LEAF_LP_H
@@ -47,10 +55,16 @@ class LeafLP {
 
   // The inner vertices that can matter for the current box, as a bit mask.
   // For solids with few vertices these are all.
-  uint64_t RelevantVertices() const { return relevant; }
+  VertexSet RelevantVertices() const { return relevant; }
 
   // Some inequality of the cell is violated somewhere in the current box.
   bool HasMultipliers() const { return num_multipliers > 0; }
+
+  // Until the next box, these use all lists of vertices, and all inner vertices
+  // that are corners of a shadow (instead of the promising ones). The second one
+  // returns false if that changes nothing.
+  void UseAllLists();
+  bool UseAllShadowCorners();
 
   // Only allow vectors whose coordinates are at most this, until the next box.
   // (Typical ones are about 0.1.) The part of a vector that is parallel to the
@@ -61,7 +75,7 @@ class LeafLP {
   // Solves the program with the inner vertices of the mask only. Gives up as
   // soon as it is clear that the margin is at most give_up. Returns false if
   // it gave up, or if the solver failed.
-  bool Solve(uint64_t support, bool with_multipliers, double give_up,
+  bool Solve(VertexSet support, bool with_multipliers, double give_up,
              LeafSolution *solution);
 
   int64_t NumSolved() const { return num_solved; }
@@ -86,8 +100,11 @@ class LeafLP {
 
   enum Outcome { OPTIMAL, GAVE_UP, FAILED };
 
-  void FindRelevant(const std::array<Vec3, NUM_VIEW_CORNERS> &views);
-  void SetMultipliers(const std::array<Vec3, NUM_VIEW_CORNERS> &views);
+  void FindRelevant();
+  void FindShadowCorners();
+  // For solids with many vertices: the vertices that matter most at the
+  // corners of the box.
+  void FindPromising();
   // The column with the least reduced cost.
   Column FindColumn(Simplex::Phase phase);
   // Writes the column to `column`, and returns its cost.
@@ -99,6 +116,7 @@ class LeafLP {
   // Divided by the scale.
   double scale = 1.0;
   std::vector<Vec3> vertices;
+  std::vector<std::vector<Vec3>> other_vertices;
   // Signed: the inequalities of the cell.
   std::vector<Vec3> cell_axes;
   const Solid &solid;
@@ -107,16 +125,29 @@ class LeafLP {
   template<int N>
   using Coefficients = std::array<std::array<double, N>, 3>;
 
-  uint64_t relevant = 0;
+  std::array<Vec3, NUM_VIEW_CORNERS> views;
+  VertexSet relevant = 0;
   double largest_coordinate = NO_BOUND;
   bool contact = false;
   // The corner with index r * 4 + v is for rotation r and view v.
   int num_corners = 0;
   std::array<double, NUM_CORNERS> norm = {};
+  // The factor of the corner times |Q|^2.
+  std::array<double, NUM_CORNERS> size = {};
   std::vector<Coefficients<NUM_CORNERS>> corner;
-  // v x n for the outer vertices that are corners of the shadow.
-  std::array<int, NUM_VIEW_CORNERS> num_outer = {0, 0, 0, 0};
-  std::array<Coefficients<MAX_VERTICES>, NUM_VIEW_CORNERS> outer;
+  struct Outer {
+    // v x n for the outer vertices that are corners of the shadow.
+    int num = 0;
+    Coefficients<MAX_VERTICES> z;
+    // What has to be added for the inner vertex s: (v_s - v^l_s) x n. Empty
+    // for the first list.
+    std::vector<Vec3> shift;
+  };
+  void SetOuter(const std::vector<int> &corners,
+                const std::vector<Vec3> &list, int v, Outer *result) const;
+  // For the lists in use, and each view.
+  int num_lists = 1;
+  std::vector<std::array<Outer, NUM_VIEW_CORNERS>> outer;
   // The coordinate of u that is constant in the chart, or -1.
   int constant_coordinate = -1;
   // The same for the vertex s itself.
@@ -147,8 +178,9 @@ class LeafLP {
   // By coordinate, for the vertices of the support.
   Coefficients<MAX_VERTICES> point_c = {};
   std::array<double, NUM_VIEW_CORNERS> point_h = {};
-  // The outer vertices with the maximum, for each view and vertex of the
-  // support.
+  // The list and the outer vertex with the maximum, for each view and vertex
+  // of the support.
+  std::array<std::array<int, MAX_VERTICES>, NUM_VIEW_CORNERS> best_list;
   std::array<std::array<int64_t, MAX_VERTICES>, NUM_VIEW_CORNERS> best_outer;
 
   int64_t num_solved = 0;

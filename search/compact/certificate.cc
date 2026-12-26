@@ -82,7 +82,8 @@ static int IndexDigits(int num_vertices) {
 }
 
 bool FitsFormat(const Witness &witness) {
-  return ContactWidth(witness) <= MAX_WIDTH &&
+  return (int)witness.contacts.size() <= MAX_STORED_CONTACTS &&
+    ContactWidth(witness) <= MAX_WIDTH &&
     MultiplierWidth(witness) <= MAX_WIDTH;
 }
 
@@ -94,8 +95,11 @@ static int NumNonzero(const std::vector<int64_t> &values) {
 
 int LeafSize(const Solid &solid, const Witness &witness) {
   const int num_vertices = solid.NumVertices();
-  int size = KIND_DIGITS + num_vertices + IndexDigits(num_vertices) +
-    WIDTH_DIGITS + 3 * ContactWidth(witness) * (int)witness.contacts.size();
+  const int num_contacts = (int)witness.contacts.size();
+  const int support_size = solid.support_as_list ?
+    COUNT_DIGITS + num_contacts * IndexDigits(num_vertices) : num_vertices;
+  int size = KIND_DIGITS + support_size + IndexDigits(num_vertices) +
+    WIDTH_DIGITS + 3 * ContactWidth(witness) * num_contacts;
   if (!witness.multipliers.empty()) {
     const int num = (int)witness.multipliers.size();
     size += WIDTH_DIGITS + SLOPE_DIGITS;
@@ -131,12 +135,22 @@ void PutLeaf(const Solid &solid, const Witness &witness, Bits *out) {
     out->Put(witness.slope, SLOPE_DIGITS);
   }
 
-  uint64_t mask = 0;
+  VertexSet mask = 0;
   for (const Contact &contact : witness.contacts) {
-    mask |= uint64_t{1} << contact.vertex;
+    mask |= SingleVertex(contact.vertex);
   }
   const int width = ContactWidth(witness);
-  out->Put(mask, num_vertices);
+  if (solid.support_as_list) {
+    CHECK((int)witness.contacts.size() <= MAX_STORED_CONTACTS);
+    out->Put(witness.contacts.size(), COUNT_DIGITS);
+    for (const Contact &contact : witness.contacts) {
+      out->Put(contact.vertex, IndexDigits(num_vertices));
+    }
+  } else {
+    for (int s = 0; s < num_vertices; s++) {
+      out->Put(HasVertex(mask, s) ? 1 : 0, 1);
+    }
+  }
   out->Put(witness.balance, IndexDigits(num_vertices));
   out->Put(width - 1, WIDTH_DIGITS);
   for (const Contact &contact : witness.contacts) {
@@ -171,7 +185,21 @@ static Witness GetWitness(const Solid &solid, bool with_multipliers,
     witness.slope = (int)reader->Get(SLOPE_DIGITS);
   }
 
-  const uint64_t mask = reader->Get(solid.NumVertices());
+  VertexSet mask = 0;
+  if (solid.support_as_list) {
+    const int num = (int)reader->Get(COUNT_DIGITS);
+    int last = -1;
+    for (int k = 0; k < num; k++) {
+      const int s = (int)reader->Get(IndexDigits(solid.NumVertices()));
+      CHECK(s > last && s < solid.NumVertices()) << "Bad vertex.";
+      mask |= SingleVertex(s);
+      last = s;
+    }
+  } else {
+    for (int s = 0; s < solid.NumVertices(); s++) {
+      if (reader->Get(1) == 1) mask |= SingleVertex(s);
+    }
+  }
   witness.balance = (int)reader->Get(IndexDigits(solid.NumVertices()));
   const int width = (int)reader->Get(WIDTH_DIGITS) + 1;
   for (int s = 0; s < solid.NumVertices(); s++) {

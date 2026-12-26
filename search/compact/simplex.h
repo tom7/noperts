@@ -37,9 +37,12 @@ class Simplex {
     return -inverse[rows * stride + rows + phase];
   }
 
-  // Makes the column a part of the basis. Returns false if the objective is
-  // unbounded.
-  bool Enter(std::span<const double> column, double cost);
+  // The value of the basic variable number i.
+  double Value(int i) const { return inverse[rows * stride + i]; }
+
+  // Makes the column a part of the basis. Returns the number of the basic
+  // variable that it replaces, or -1 if the objective is unbounded.
+  int Enter(std::span<const double> column, double cost);
 
   int NumRows() const { return rows; }
 

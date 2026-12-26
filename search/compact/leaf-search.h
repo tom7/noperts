@@ -50,10 +50,15 @@ class LeafSearch {
   // The solution times the scale, rounded; for the vertices of the mask. The
   // sum is made 0 with the vertex `balance`. Fails if the numbers are too
   // large.
-  std::optional<Witness> Round(const LeafSolution &solution, uint64_t support,
+  std::optional<Witness> Round(const LeafSolution &solution, VertexSet support,
                                int balance, double scale) const;
   bool Test(const Witness &witness);
   void Consider(const Witness &witness, Best *best) const;
+
+  // For a box that can't be split, takes the time to try more: it removes the
+  // vertices one by one so that the margin stays as large as possible, and
+  // tries many scales.
+  std::optional<Witness> TryHard(bool with_multipliers);
 
   // Tries increasing scales.
   void RoundSimply(const LeafSolution &solution, Best *best);
@@ -63,7 +68,7 @@ class LeafSearch {
                       Best *best);
   // Tries all scales that could give a smaller leaf, for each vertex that
   // can take minus the sum.
-  void TryScales(const LeafSolution &solution, uint64_t support, Best *best);
+  void TryScales(const LeafSolution &solution, VertexSet support, Best *best);
 
   // All sets of vertices, from the largest to the smallest.
   void TryAllSupports(bool with_multipliers, Best *best);
