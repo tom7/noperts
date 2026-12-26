@@ -33,8 +33,8 @@ theorem X4_cast : ((X4 : ℕ) : R) = Bz R ^ 4 := by unfold X4; rw [L_cast]
 theorem X8_cast : ((X8 : ℕ) : R) = Bz R ^ 8 := by unfold X8; rw [L_cast]
 theorem R1_cast : ((R1 : ℕ) : R) = Bz R ^ 16 := by unfold R1; rw [L_cast]
 theorem R2_cast : ((R2 : ℕ) : R) = Bz R ^ 32 := by unfold R2; rw [L_cast]
-theorem Y1_cast : ((Y1 : ℕ) : R) = Bz R ^ 48 := by unfold Y1; rw [L_cast]
-theorem Y2_cast : ((Y2 : ℕ) : R) = Bz R ^ 96 := by unfold Y2; rw [L_cast]
+theorem R3_cast : ((R3 : ℕ) : R) = Bz R ^ 48 := by unfold R3; rw [L_cast]
+theorem R4_cast : ((R4 : ℕ) : R) = Bz R ^ 64 := by unfold R4; rw [L_cast]
 
 theorem one4_cast : ((one4 : ℕ) : R) = 1 + Bz R + Bz R ^ 2 + Bz R ^ 3 := by
   unfold one4; push_cast; rw [X1_cast, X2_cast, X3_cast]
@@ -57,129 +57,111 @@ theorem pk16_cast {R : Type*} [CommRing R] (u : ℕ → ℤ) (β : ℕ) (h : ∀
     rw [← Int.cast_natCast (R := R), Int.toNat_of_nonneg (by omega)]
   rw [e]; push_cast; ring
 
-/-- The digits of the last step. -/
-def lastVal (t r s : ℕ → ℕ) (ut ur us p2 p3 : ℕ → ℤ) (wa wb : ℕ) (k j i : ℕ) : ℤ :=
-  2 * (t j * ut i + r j * ur i + s j * us i) + s j * ((k % 2 : ℕ) * (wa * p2 i) + (k / 2 : ℕ) * (wb * p3 i))
+/-- The digits of the last step: the values of the form for the two ends and the polar form, then `p2` and `p3`. -/
+def lastVal (t r s : ℕ → ℕ) (ut ur us p2 p3 : ℕ → ℤ) (j i : ℕ) : ℤ :=
+  if j < 3 then t j * ut i + r j * ur i + s j * us i else if j = 3 then p2 i else p3 i
 
-theorem last_spec {T t2 tr r2 Ut Ur Us P2 P3 wa wb m : ℕ} (hm : m ≤ 1) (hT : T + m * ones = TOP) (t r s : ℕ → ℕ)
+theorem last_spec {t2 tr r2 Ut Ur Us P2 P3 : ℕ} (t r s : ℕ → ℕ)
     (ht : t2 = t 0 + t 1 * R1 + t 2 * R2) (hr : tr = r 0 + r 1 * R1 + r 2 * R2) (hs : r2 = s 0 + s 1 * R1 + s 2 * R2)
     (ut ur us p2 p3 : ℕ → ℤ) (hUt : Ut = pk 112 16 (fun i => (ut i + (2 ^ 78 : ℕ)).toNat)) (hUr : Ur = pk 112 16 (fun i => (ur i + (2 ^ 78 : ℕ)).toNat))
     (hUs : Us = pk 112 16 (fun i => (us i + (2 ^ 78 : ℕ)).toNat)) (hP2 : P2 = pk 112 16 (fun i => (p2 i + (2 ^ 78 : ℕ)).toNat))
     (hP3 : P3 = pk 112 16 (fun i => (p3 i + (2 ^ 78 : ℕ)).toNat))
     (but : ∀ i < 16, |ut i| ≤ 2 ^ 78) (bur : ∀ i < 16, |ur i| ≤ 2 ^ 78) (bus : ∀ i < 16, |us i| ≤ 2 ^ 78)
-    (bp2 : ∀ i < 16, |p2 i| ≤ 2 ^ 48) (bp3 : ∀ i < 16, |p3 i| ≤ 2 ^ 48)
-    (bt : ∀ j < 3, t j ≤ 2 ^ 29) (br : ∀ j < 3, r j ≤ 2 ^ 29) (bs : ∀ j < 3, s j ≤ 2 ^ 29) (bwa : wa ≤ 2 ^ 30) (bwb : wb ≤ 2 ^ 30)
-    (h : last T t2 tr r2 Ut Ur Us P2 P3 wa wb = true) :
-    ∀ k < 4, ∀ j < 3, ∀ i < 16, (m : ℤ) ≤ lastVal t r s ut ur us p2 p3 wa wb k j i := by
-  have bv : ∀ k < 4, ∀ j < 3, ∀ i < 16, |lastVal t r s ut ur us p2 p3 wa wb k j i| ≤ 2 ^ 110 := by
-    intro k hk j hj i hi
-    have mm : ∀ {x y X Y : ℤ}, |x| ≤ X → |y| ≤ Y → |x * y| ≤ X * Y := fun h1 h2 => by
-      rw [abs_mul]; exact mul_le_mul h1 h2 (abs_nonneg _) ((abs_nonneg _).trans h1)
-    have nn : ∀ {x X : ℕ}, x ≤ X → |(x : ℤ)| ≤ (X : ℤ) := fun h => by rw [abs_of_nonneg (by positivity)]; exact_mod_cast h
-    have h1 := mm (nn (bt j hj)) (but i hi)
-    have h2 := mm (nn (br j hj)) (bur i hi)
-    have h3 := mm (nn (bs j hj)) (bus i hi)
-    have e : lastVal t r s ut ur us p2 p3 wa wb k j i = 2 * ((t j : ℤ) * ut i) + 2 * ((r j : ℤ) * ur i) + 2 * ((s j : ℤ) * us i) +
-      (s j : ℤ) * (((k % 2 : ℕ) : ℤ) * (wa * p2 i)) + (s j : ℤ) * (((k / 2 : ℕ) : ℤ) * (wb * p3 i)) := by unfold lastVal; ring
-    rw [e]
-    have k1 : k % 2 ≤ 1 := by omega
-    have k2 : k / 2 ≤ 1 := by omega
-    generalize k % 2 = κ at k1 ⊢
-    generalize k / 2 = κ' at k2 ⊢
-    have h4 := mm (nn (bs j hj)) (mm (nn k1) (mm (nn bwa) (bp2 i hi)))
-    have h5 := mm (nn (bs j hj)) (mm (nn k2) (mm (nn bwb) (bp3 i hi)))
-    rw [abs_le] at h1 h2 h3 h4 h5 ⊢
-    push_cast at h1 h2 h3 h4 h5
-    constructor <;> linarith [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2, h5.1, h5.2]
-  set G : ℕ → ℕ := fun l => (2 ^ 111 - m + lastVal t r s ut ur us p2 p3 wa wb (l / 48) (l / 16 % 3) (l % 16)).toNat with hG
-  have eG : ∀ l < 192, (G l : ℤ) = 2 ^ 111 - m + lastVal t r s ut ur us p2 p3 wa wb (l / 48) (l / 16 % 3) (l % 16) := by
+    (bp2 : ∀ i < 16, |p2 i| ≤ 2 ^ 78) (bp3 : ∀ i < 16, |p3 i| ≤ 2 ^ 78)
+    (bt : ∀ j < 3, t j ≤ 2 ^ 29) (br : ∀ j < 3, r j ≤ 2 ^ 29) (bs : ∀ j < 3, s j ≤ 2 ^ 29)
+    (h : last t2 tr r2 Ut Ur Us P2 P3 = true) :
+    ∀ j < 5, ∀ i < 16, 0 ≤ lastVal t r s ut ur us p2 p3 j i := by
+  have bv : ∀ j < 5, ∀ i < 16, |lastVal t r s ut ur us p2 p3 j i| ≤ 2 ^ 110 := by
+    intro j hj i hi
+    unfold lastVal
+    split_ifs with h3
+    · have mm : ∀ {x : ℕ} {y : ℤ}, x ≤ 2 ^ 29 → |y| ≤ 2 ^ 78 → |x * y| ≤ 2 ^ 107 := fun {x y} h1 h2 => by
+        rw [abs_mul, abs_of_nonneg (by positivity), show (2 : ℤ) ^ 107 = 2 ^ 29 * 2 ^ 78 by norm_num]
+        exact mul_le_mul (by exact_mod_cast h1) h2 (abs_nonneg _) (by positivity)
+      have h4 := abs_le.mp (mm (bt j h3) (but i hi)); have h5 := abs_le.mp (mm (br j h3) (bur i hi)); have h6 := abs_le.mp (mm (bs j h3) (bus i hi))
+      rw [abs_le]; constructor <;> linarith [h4.1, h4.2, h5.1, h5.2, h6.1, h6.2]
+    · exact (bp2 i hi).trans (by norm_num)
+    · exact (bp3 i hi).trans (by norm_num)
+  set G : ℕ → ℕ := fun l => (2 ^ 111 + lastVal t r s ut ur us p2 p3 (l / 16) (l % 16)).toNat with hG
+  have eG : ∀ l < 80, (G l : ℤ) = 2 ^ 111 + lastVal t r s ut ur us p2 p3 (l / 16) (l % 16) := by
     intro l hl
-    have := abs_le.mp (bv (l / 48) (by omega) (l / 16 % 3) (by omega) (l % 16) (by omega))
+    have := abs_le.mp (bv (l / 16) (by omega) (l % 16) (by omega))
     rw [hG]; dsimp only
-    rw [Int.toNat_of_nonneg]; have : (m : ℤ) ≤ 1 := by exact_mod_cast hm
-    linarith [this]
-  have bG : ∀ l < 192, G l < 2 ^ 112 := by
+    rw [Int.toNat_of_nonneg]
+    linarith [this.1]
+  have bG : ∀ l < 80, G l < 2 ^ 112 := by
     intro l hl
-    have := abs_le.mp (bv (l / 48) (by omega) (l / 16 % 3) (by omega) (l % 16) (by omega))
+    have := abs_le.mp (bv (l / 16) (by omega) (l % 16) (by omega))
     have e := eG l hl
-    have : (G l : ℤ) < 2 ^ 112 := by rw [e]; have : (0 : ℤ) ≤ m := by positivity
-                                     linarith [this]
+    have : (G l : ℤ) < 2 ^ 112 := by rw [e]; linarith [this.2]
     exact_mod_cast this
   have lo : ∀ {u : ℕ → ℤ}, (∀ i < 16, |u i| ≤ 2 ^ 78) → ∀ i < 16, -((2 ^ 78 : ℕ) : ℤ) ≤ u i := fun h i hi => by
     have := (abs_le.mp (h i hi)).1; push_cast; exact this
-  have w48 : ∀ {u : ℕ → ℤ}, (∀ i < 16, |u i| ≤ 2 ^ 48) → ∀ i < 16, |u i| ≤ 2 ^ 78 := fun h i hi => (h i hi).trans (by norm_num)
   -- the exact identity
-  have key : T + (V4 * (t2 * Ut + (tr * Ur + r2 * Us)) + r2 * (P2 * (wa * y1c) + P3 * (wb * y2c))) =
-      Be16 * (V4 * (t2 + (tr + r2)) + r2 * (wa * y1c + wb * y2c)) + pk 112 192 G := by
-    have hT' : (T : ℤ) = 2 ^ 111 * (ones : ℕ) - m * (ones : ℕ) := by
-      have := congrArg (Nat.cast : ℕ → ℤ) hT
-      unfold TOP at this; push_cast at this; linarith
+  have key : TOP + (t2 * Ut + (tr * Ur + (r2 * Us + (R3 * P2 + R4 * P3)))) = Be16 * (t2 + (tr + (r2 + (R3 + R4)))) + pk 112 80 G := by
     have hB : ((Be16 : ℕ) : ℤ) = 2 ^ 78 * (one16 : ℕ) := by unfold Be16; push_cast; norm_num
-    have ho : ((ones : ℕ) : ℤ) = (one16 : ℕ) * ((1 + Bz ℤ ^ 16 + Bz ℤ ^ 32) * ((1 + Bz ℤ ^ 48) * (1 + Bz ℤ ^ 96))) := by
-      unfold ones; push_cast; rw [R1_cast, R2_cast, Y1_cast, Y2_cast]
-    have e1 : pk 112 192 G = pk (112 * 48) 4 (fun k => pk (112 * 16) 3 (fun j => pk 112 16 (fun i => G (48 * k + (16 * j + i))))) := by
-      rw [show (192 : ℕ) = 48 * 4 from rfl, ← pk_nest 48 4]
-      refine pk_congr fun k _ => ?_
-      rw [show (48 : ℕ) = 16 * 3 from rfl, ← pk_nest 16 3]
-    have e2 : ∀ k < 4, ∀ j < 3, ((pk 112 16 (fun i => G (48 * k + (16 * j + i))) : ℕ) : ℤ) = (2 ^ 111 - m) * (one16 : ℕ) +
-        (2 * (t j * (∑ i ∈ Finset.range 16, Bz ℤ ^ i * ut i) + r j * (∑ i ∈ Finset.range 16, Bz ℤ ^ i * ur i) + s j * (∑ i ∈ Finset.range 16, Bz ℤ ^ i * us i)) +
-          s j * ((k % 2 : ℕ) * (wa * (∑ i ∈ Finset.range 16, Bz ℤ ^ i * p2 i)) + (k / 2 : ℕ) * (wb * (∑ i ∈ Finset.range 16, Bz ℤ ^ i * p3 i)))) := by
-      intro k hk j hj
-      have : ((one16 : ℕ) : ℤ) = ∑ i ∈ Finset.range 16, Bz ℤ ^ i := by
-        rw [one16_cast]; simp only [Finset.sum_range_succ, Finset.sum_range_zero]; ring
-      rw [this, pk_cast]
-      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+    have ho : ((one16 : ℕ) : ℤ) = ∑ i ∈ Finset.range 16, Bz ℤ ^ i := by
+      rw [one16_cast]; simp only [Finset.sum_range_succ, Finset.sum_range_zero]; ring
+    have e1 : pk 112 80 G = pk (112 * 16) 5 (fun j => pk 112 16 (fun i => G (16 * j + i))) := by
+      rw [show (80 : ℕ) = 16 * 5 from rfl, ← pk_nest 16 5]
+    have e2 : ∀ j < 5, ((pk 112 16 (fun i => G (16 * j + i)) : ℕ) : ℤ) =
+        2 ^ 111 * (one16 : ℕ) + ∑ i ∈ Finset.range 16, Bz ℤ ^ i * lastVal t r s ut ur us p2 p3 j i := by
+      intro j hj
+      rw [ho, pk_cast, Finset.mul_sum, ← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl fun i hi => ?_
       have hi := Finset.mem_range.mp hi
-      rw [eG _ (by omega), show (48 * k + (16 * j + i)) / 48 = k by omega, show (48 * k + (16 * j + i)) / 16 % 3 = j by omega,
-        show (48 * k + (16 * j + i)) % 16 = i by omega]
-      unfold lastVal; ring
+      rw [eG _ (by omega), show (16 * j + i) / 16 = j by omega, show (16 * j + i) % 16 = i by omega]
+      ring
+    have e3 : ∀ j < 3, ∑ i ∈ Finset.range 16, Bz ℤ ^ i * lastVal t r s ut ur us p2 p3 j i =
+        t j * (∑ i ∈ Finset.range 16, Bz ℤ ^ i * ut i) + r j * (∑ i ∈ Finset.range 16, Bz ℤ ^ i * ur i) + s j * (∑ i ∈ Finset.range 16, Bz ℤ ^ i * us i) := by
+      intro j hj
+      simp only [Finset.mul_sum, ← Finset.sum_add_distrib]
+      refine Finset.sum_congr rfl fun i _ => ?_
+      unfold lastVal; rw [ite_eq_left hj]; ring
     have c1 := pk16_cast (R := ℤ) ut (2 ^ 78) (lo but)
     have c2 := pk16_cast (R := ℤ) ur (2 ^ 78) (lo bur)
     have c3 := pk16_cast (R := ℤ) us (2 ^ 78) (lo bus)
-    have c4 := pk16_cast (R := ℤ) p2 (2 ^ 78) (lo (w48 bp2))
-    have c5 := pk16_cast (R := ℤ) p3 (2 ^ 78) (lo (w48 bp3))
+    have c4 := pk16_cast (R := ℤ) p2 (2 ^ 78) (lo bp2)
+    have c5 := pk16_cast (R := ℤ) p3 (2 ^ 78) (lo bp3)
     rw [← hUt] at c1; rw [← hUr] at c2; rw [← hUs] at c3; rw [← hP2] at c4; rw [← hP3] at c5
     apply Nat.cast_injective (R := ℤ)
-    rw [e1, Nat.cast_add, Nat.cast_add _ (pk _ _ _), pk_cast]
-    simp only [pk_cast (b := 112 * 16)]
-    rw [Finset.sum_congr rfl fun k hk => by rw [Finset.sum_congr rfl fun j hj => by rw [e2 k (Finset.mem_range.mp hk) j (Finset.mem_range.mp hj)]]]
-    rw [show ((2 : ℤ) ^ (112 * 48)) = Bz ℤ ^ 48 from pow_mul .., show ((2 : ℤ) ^ (112 * 16)) = Bz ℤ ^ 16 from pow_mul ..]
+    rw [e1, Nat.cast_add, Nat.cast_add _ (pk _ _ _), pk_cast, Finset.sum_congr rfl fun j hj => by rw [e2 j (Finset.mem_range.mp hj)],
+      show ((2 : ℤ) ^ (112 * 16)) = Bz ℤ ^ 16 from pow_mul ..]
+    simp only [Finset.sum_range_succ (n := 4), Finset.sum_range_succ (n := 3), Finset.sum_range_succ (n := 2), Finset.sum_range_succ (n := 1), Finset.sum_range_one,
+      e3 0 (by norm_num), e3 1 (by norm_num), e3 2 (by norm_num)]
+    simp only [lastVal, show ¬(3 < 3) by norm_num, show ¬(4 < 3) by norm_num, show ¬(4 = 3) by norm_num, ite_true, ite_false]
     generalize ∑ i ∈ Finset.range 16, Bz ℤ ^ i * ut i = u1 at c1 ⊢
     generalize ∑ i ∈ Finset.range 16, Bz ℤ ^ i * ur i = u2 at c2 ⊢
     generalize ∑ i ∈ Finset.range 16, Bz ℤ ^ i * us i = u3 at c3 ⊢
     generalize ∑ i ∈ Finset.range 16, Bz ℤ ^ i * p2 i = u4 at c4 ⊢
     generalize ∑ i ∈ Finset.range 16, Bz ℤ ^ i * p3 i = u5 at c5 ⊢
-    unfold V4 y1c y2c
+    unfold TOP ones
     push_cast
-    rw [c1, c2, c3, c4, c5, hT', ho, hB, ht, hr, hs]
+    rw [c1, c2, c3, c4, c5, hB, ht, hr, hs]
     push_cast
-    rw [R1_cast, R2_cast, Y1_cast, Y2_cast]
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
+    rw [R1_cast, R2_cast, R3_cast, R4_cast]
     generalize Bz ℤ = B
     generalize (one16 : ℤ) = O
-    simp only [Nat.cast_zero, Nat.cast_one]
     ring
   have hb := Nat.eq_of_beq_eq_true h
-  have hsub : (T + (V4 * (t2 * Ut + (tr * Ur + r2 * Us)) + r2 * (P2 * (wa * y1c) + P3 * (wb * y2c)))) -
-      Be16 * (V4 * (t2 + (tr + r2)) + r2 * (wa * y1c + wb * y2c)) = pk 112 192 G := by rw [key, Nat.add_sub_cancel_left]
-  have hTOP : TOP = pk 112 192 (fun _ => 2 ^ 111) := by
-    have e1 : pk 112 192 (fun _ => 1) = ones := by unfold ones one16 one4 oneab R1 R2 Y1 Y2 X1 X2 X3 X4 X8 L; decide +kernel
-    have := pk_mul (b := 112) (2 ^ 111) 192 (fun _ => 1)
+  have hsub : (TOP + (t2 * Ut + (tr * Ur + (r2 * Us + (R3 * P2 + R4 * P3))))) - Be16 * (t2 + (tr + (r2 + (R3 + R4)))) = pk 112 80 G := by
+    rw [key, Nat.add_sub_cancel_left]
+  have hTOP : TOP = pk 112 80 (fun _ => 2 ^ 111) := by
+    have e1 : pk 112 80 (fun _ => 1) = ones := by unfold ones one16 one4 oneab R1 R2 R3 R4 X1 X2 X3 X4 X8 L; decide +kernel
+    have := pk_mul (b := 112) (2 ^ 111) 80 (fun _ => 1)
     rw [e1] at this
     unfold TOP; rw [mul_comm, this]
     simp only [one_mul]
-  have ht := top_digits (n := 192) (f := G) bG (by
+  have ht := top_digits (n := 80) (f := G) bG (by
     rw [← hTOP]
     refine Eq.trans ?_ hb.symm
     congr 1
     exact hsub.symm)
-  intro k hk j hj i hi
-  have h1 := ht (48 * k + (16 * j + i)) (by omega)
-  have h2 := eG (48 * k + (16 * j + i)) (by omega)
-  rw [show (48 * k + (16 * j + i)) / 48 = k by omega, show (48 * k + (16 * j + i)) / 16 % 3 = j by omega,
-        show (48 * k + (16 * j + i)) % 16 = i by omega] at h2
-  have h3 : ((2 ^ 111 : ℕ) : ℤ) ≤ G (48 * k + (16 * j + i)) := by exact_mod_cast h1
+  intro j hj i hi
+  have h1 := ht (16 * j + i) (by omega)
+  have h2 := eG (16 * j + i) (by omega)
+  rw [show (16 * j + i) / 16 = j by omega, show (16 * j + i) % 16 = i by omega] at h2
+  have h3 : ((2 ^ 111 : ℕ) : ℤ) ≤ G (16 * j + i) := by exact_mod_cast h1
   push_cast at h3
   linarith
 

@@ -14,7 +14,7 @@ static inline V3 ad(const V3&a,const V3&b,double f=1){return{a[0]+f*b[0],a[1]+f*
 static inline V3 sm(const V3&a,double f){return{a[0]*f,a[1]*f,a[2]*f};}
 static const int NV=7;
 struct LRow{V3 Y[NV];double ka;int v;double P[12];};
-struct LPen{V3 Gc[NV];double gh;int v;int p;};
+struct LPen{V3 Gc[NV];double gh;int v;int p;}; // p < 0: no penalty, 0 >= sum_s c_s.Gc[s] + gh sum_s h[s][v]
 struct LView{V3 Z[NV];bool contact;};
 struct Leaf{std::vector<LRow> rows;std::vector<LPen> pens;std::vector<LView> views;int np=0,nq=2;std::vector<std::array<V3,NV>> eq; // extra: contact constraints c_s.(T[s]-T[j])>=0
  void clear(){rows.clear();pens.clear();views.clear();eq.clear();np=0;}};
@@ -36,7 +36,7 @@ static double solveLeaf(const Leaf&L,V3*c,double*pen=nullptr,int off=0){
  for(int v=0;v<nv;v++)if(L.views[v].contact)for(int s=0;s<NV;s++,col++){for(int i=0;i<3;i++)A(rc(s,i),col)=L.views[v].Z[s][i];A(rhh(s,v),col)=-1;}
  for(auto&T:L.eq)for(int s=0;s<NV;s++)for(int j=0;j<NV;j++,col++)for(int i=0;i<3;i++)A(rc(s,i),col)=T[s][i]-T[j][i];
  int nu0=col;for(auto&R:L.rows){A(0,col)=1;for(int s=0;s<NV;s++){for(int i=0;i<3;i++)A(rc(s,i),col)=R.Y[s][i];A(rhh(s,R.v),col)=-R.ka;}for(int p=0;p<np;p++)A(rp(p),col)=-R.P[p];col++;}
- for(auto&G:L.pens){for(int s=0;s<NV;s++){for(int i=0;i<3;i++)A(rc(s,i),col)=-G.Gc[s][i];A(rhh(s,G.v),col)=-G.gh;}A(rp(G.p),col)=1;col++;}
+ for(auto&G:L.pens){for(int s=0;s<NV;s++){for(int i=0;i<3;i++)A(rc(s,i),col)=-G.Gc[s][i];A(rhh(s,G.v),col)=-G.gh;}if(G.p>=0)A(rp(G.p),col)=1;col++;}
  for(int p=0;p<np;p++,col++)A(rp(p),col)=1; // sum <= 0  -> slack
  for(int i=0;i<3;i++)for(int sg=1;sg>=-1;sg-=2,col++)for(int s=0;s<NV;s++)A(rc(s,i),col)=sg;
  for(int s=0;s<NV;s++)if(off>>s&1)for(int i=0;i<3;i++)for(int sg=1;sg>=-1;sg-=2,col++)A(rc(s,i),col)=sg;

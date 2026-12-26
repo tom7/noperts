@@ -28,10 +28,10 @@ the same kind for the corners of the box are the digits of one number, in base `
 
 * a digit for each corner view (4), times
 * each corner of the rectangle for `a`, `b` (4), times
-* each end for `r`, and the polar form of the two ends (3), times
-* each choice of the penalties for `a` and `b` (4).
+* each end for `r`, and the polar form of the two ends (3).
 
-The last step tests the leading binary digit of all 192 numbers. Negative numbers are represented modulo a power of 2: `N1` stands for `-1` modulo
+In addition there are the square coefficients of `a` and `b`, which must not be positive: then the corners of the rectangle suffice. The last step tests the leading
+binary digit of all 80 numbers. Negative numbers are represented modulo a power of 2: `N1` stands for `-1` modulo
 `M1`. A number `+ Be16` modulo `M1` has positive digits again.
 
 Definitions with many arguments are used in place of `let`: the kernel computes an argument once, and finds it in a table afterwards.
@@ -107,16 +107,12 @@ def R1 : Nat := L 16
 def R2 : Nat := L 32
 /-- `S²` for both ends and `2 S²` for the polar form. -/
 def TA : Nat := SS * (1 + R1 + 2 * R2)
-def Y1 : Nat := L 48
-def Y2 : Nat := L 96
-def V4 : Nat := 2 * ((1 + Y1) * (1 + Y2))
-def y1c : Nat := Y1 * (1 + Y2)
-def y2c : Nat := Y2 * (1 + Y1)
+def R3 : Nat := L 48
+def R4 : Nat := L 64
 /-- The bias of the coefficients, `2 ^ 78`. -/
 def Be16 : Nat := 302231454903657293676544 * one16
-def ones : Nat := one16 * ((1 + R1 + R2) * ((1 + Y1) * (1 + Y2)))
+def ones : Nat := one16 * (1 + R1 + R2 + R3 + R4)
 def TOP : Nat := 2 ^ 111 * ones
-def TOP1 : Nat := TOP - ones
 
 /-! ## Outer supports -/
 
@@ -145,17 +141,16 @@ def wext (D I : Nat) : Nat := Nat.add (Nat.mod (Nat.shiftRight (Nat.mul D I) b28
 /-- Positive digits. -/
 def bi (x : Nat) : Nat := Nat.mod (Nat.add x Be16) M1
 
-/-- The last step: all values of the form are at least the penalties (for `T = TOP`; and larger for `T = TOP1`). -/
-def last (T t2 tr r2 Ut Ur Us P2 P3 wa wb : Nat) : Bool :=
+/-- The last step: all values of the form, and `P2` and `P3`, are at least 0. -/
+def last (t2 tr r2 Ut Ur Us P2 P3 : Nat) : Bool :=
   Nat.beq TOP (Nat.land (Nat.sub
-    (Nat.add T (Nat.add (Nat.mul V4 (Nat.add (Nat.mul t2 Ut) (Nat.add (Nat.mul tr Ur) (Nat.mul r2 Us))))
-       (Nat.mul r2 (Nat.add (Nat.mul P2 (Nat.mul wa y1c)) (Nat.mul P3 (Nat.mul wb y2c))))))
-    (Nat.mul Be16 (Nat.add (Nat.mul V4 (Nat.add t2 (Nat.add tr r2))) (Nat.mul r2 (Nat.add (Nat.mul wa y1c) (Nat.mul wb y2c)))))) TOP)
+    (Nat.add TOP (Nat.add (Nat.mul t2 Ut) (Nat.add (Nat.mul tr Ur) (Nat.add (Nat.mul r2 Us) (Nat.add (Nat.mul R3 P2) (Nat.mul R4 P3))))))
+    (Nat.mul Be16 (Nat.add t2 (Nat.add tr (Nat.add r2 (Nat.add R3 R4)))))) TOP)
 
 /-- The coefficients of `t²`, `t r` and `r²`, and the negated square coefficients of `a` and `b`. Here `nh` is minus the outer side, `A`, `B`, `AB`, `AA`, `BB` are
 the values of `a`, `b`, … at the corners of the rectangle, and `x2`, `xr`, `y2` are the contributions of the multipliers. -/
-def forms (t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA BB wa wb x2 xr y2 : Nat) : Bool :=
-  last TOP t2 tr r2
+def forms (t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA BB x2 xr y2 : Nat) : Bool :=
+  last t2 tr r2
     (bi (Nat.add x2 (Nat.mul 2 (Nat.mul oneabS2 (Nat.add (Nat.add W00 W11) (Nat.add W22 nh))))))
     (bi (Nat.add xr (Nat.mul 2 (Nat.mul (Nat.mul sg S2') (Nat.add (Nat.mul B (sb W10 W01)) (Nat.add (Nat.mul A (sb W02 W20)) (Nat.mul oneabS (sb W21 W12))))))))
     (bi (Nat.add y2 (Nat.mul 2 (Nat.add (Nat.add (Nat.mul oneabS2 (Nat.add (Nat.add W00 nh) (Nat.mul N1 (Nat.add W11 W22))))
@@ -164,20 +159,19 @@ def forms (t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA BB wa wb
       (Nat.mul 2 (Nat.add (Nat.mul S (Nat.add (Nat.mul A (Nat.add W01 W10)) (Nat.mul B (Nat.add W02 W20))))
          (Nat.mul AB (Nat.add W12 W21))))))))
     (bi (Nat.mul oneab (sb (Nat.add W00 W22) (Nat.add W11 nh))))
-    (bi (Nat.mul oneab (sb (Nat.add W00 W11) (Nat.add W22 nh)))) wa wb
+    (bi (Nat.mul oneab (sb (Nat.add W00 W11) (Nat.add W22 nh))))
 
 /-- `-1` for the 16 corners. This is added to the coefficient of `r²`: then the form is positive for all poses except the identity, and some direction
 isn't 0. -/
 def m16 : Nat := Nat.mul N1 one16
 
 /-- The leaf for the directions `D0`, `D1`, `D2`. Here `a0`, …, `b1` have their signs. -/
-def leaf2 (t2 tr r2 sg D0 D1 D2 a0 a1 b0 b1 wa wb x2 xr y2 : Nat) : Bool :=
+def leaf2 (t2 tr r2 sg D0 D1 D2 a0 a1 b0 b1 x2 xr y2 : Nat) : Bool :=
   forms t2 tr r2 sg (wext D0 I0) (wext D1 I1) (wext D2 I2) (wext D0 I1) (wext D1 I0) (wext D0 I2) (wext D2 I0) (wext D1 I2) (wext D2 I1)
     (Nat.mul N1 (Nat.add (supp D0 D1 D2) hoff))
     (Nat.add (Nat.mul a0 a0c) (Nat.mul a1 a1c)) (Nat.add (Nat.mul b0 b0c) (Nat.mul b1 b1c))
     (Nat.mul (Nat.add a0 (Nat.mul a1 X4)) (Nat.add b0 (Nat.mul b1 X8)))
-    (Nat.add (Nat.mul (Nat.mul a0 a0) a0c) (Nat.mul (Nat.mul a1 a1) a1c)) (Nat.add (Nat.mul (Nat.mul b0 b0) b0c) (Nat.mul (Nat.mul b1 b1) b1c))
-    (Nat.mul wa wa) (Nat.mul wb wb) x2 xr y2
+    (Nat.add (Nat.mul (Nat.mul a0 a0) a0c) (Nat.mul (Nat.mul a1 a1) a1c)) (Nat.add (Nat.mul (Nat.mul b0 b0) b0c) (Nat.mul (Nat.mul b1 b1) b1c)) x2 xr y2
 
 /-! ## Reading the contacts -/
 
@@ -279,7 +273,7 @@ def leaf (kind sg n0 n1 n2 a0 a1 b0 b1 r0 r1 D : Nat) (x2 xr y2 : Nat) (k : Nat 
   rdc (Nat.add (Nat.mod (Nat.shiftRight D 10) 16) 1) (Nat.mul N1 (Nat.pow 2 (Nat.mod (Nat.shiftRight D 10) 16))) (L (Nat.mul 4 (Nat.mod (Nat.shiftRight D 7) 8)))
     (fun D' C0 C1 C2 => rays kind r0 r1 (fun t2 tr r2 =>
       leaf2 t2 tr r2 sg (crb n1 C2 n2 C1) (crb n2 C0 n0 C2) (crb n0 C1 n1 C0)
-        (Nat.add a0 nS) (Nat.add a1 nS) (Nat.add b0 nS) (Nat.add b1 nS) (Nat.sub a1 a0) (Nat.sub b1 b0) x2 xr (Nat.add m16 y2)) && k D')
+        (Nat.add a0 nS) (Nat.add a1 nS) (Nat.add b0 nS) (Nat.add b1 nS) x2 xr (Nat.add m16 y2)) && k D')
     [0, 1, 2, 3, 4, 5, 6] D (Nat.shiftRight D 14) 0 0 0
 
 /-- The multipliers of a leaf: the number `w - 1` (4), then the numbers. -/
@@ -299,18 +293,12 @@ def leafB (f kind : Nat) (neg : Bool) (D : Nat) (k : Nat → Bool) (p0 p1 q0 q1 
   views p0 p1 q0 q1 (fun P Q R => shft f E4 P Q (fun n0 n1 n2 =>
     mults kind (sgn neg) n0 n1 n2 (sqs R) P Q a0 a1 b0 b1 D (fun D' x2 xr y2 => leaf kind (sgn neg) n0 n1 n2 a0 a1 b0 b1 r0 r1 D' x2 xr y2 k)))
 
-/-- A box outside the cell: only multipliers. -/
-def leafC (f kind : Nat) (neg : Bool) (D : Nat) (k : Nat → Bool) (p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 : Nat) : Bool :=
-  views p0 p1 q0 q1 (fun P Q R => shft f E4 P Q (fun n0 n1 n2 =>
-    mults kind (sgn neg) n0 n1 n2 (sqs R) P Q a0 a1 b0 b1 D (fun D' x2 xr y2 =>
-      rays kind r0 r1 (fun t2 tr r2 => last TOP1 t2 tr r2 (bi x2) (bi xr) (bi y2) Be16 Be16 0 0) && k D')))
-
 /-! ## The tree -/
 
 def mid (x y : Nat) : Nat := Nat.shiftRight (Nat.add x y) 1
 
-/-- One node. The kinds are: split `p`, `q`, `a`, `b`, `r` in the middle (0 to 4), a leaf without and with multipliers (5, 6), and 7 with two more digits: a box outside of the cell (0),
-a box with `p ≤ q` (1; the upper end of the range of `p` belongs to the next box), or a box that is treated elsewhere (2; the number of the other proof has 12 digits). -/
+/-- One node. The kinds are: split `p`, `q`, `a`, `b`, `r` in the middle (0 to 4), a leaf without and with multipliers (5, 6), and 7 with one more digit: a box with
+`p ≤ q` (0; the upper end of the range of `p` belongs to the next box), or a box that is treated elsewhere (1; the number of the other proof has 12 digits). -/
 def node (sp : Nat → BoxFn) (f kind : Nat) (neg : Bool) (rec : Nat → (Nat → Bool) → BoxFn)
     (D : Nat) (k : Nat → Bool) (p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 : Nat) : Bool :=
   match Nat.mod D 8 with
@@ -322,17 +310,16 @@ def node (sp : Nat → BoxFn) (f kind : Nat) (neg : Bool) (rec : Nat → (Nat �
   | 5 => leafA f kind neg (Nat.shiftRight D 3) k p0 p1 q0 q1 a0 a1 b0 b1 r0 r1
   | 6 => leafB f kind neg (Nat.shiftRight D 3) k p0 p1 q0 q1 a0 a1 b0 b1 r0 r1
   | .succ (.succ (.succ (.succ (.succ (.succ (.succ _)))))) =>
-    match Nat.mod (Nat.shiftRight D 3) 4 with
-    | 0 => leafC f kind neg (Nat.shiftRight D 5) k p0 p1 q0 q1 a0 a1 b0 b1 r0 r1
-    | 1 => (Nat.ble p1 q0 && Nat.ble (Nat.add q0 1) S2') && k (Nat.shiftRight D 5)
-    | .succ (.succ _) => sp (Nat.mod (Nat.shiftRight D 5) 4096) p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 && k (Nat.shiftRight D 17)
+    match Nat.mod (Nat.shiftRight D 3) 2 with
+    | 0 => (Nat.ble p1 q0 && Nat.ble (Nat.add q0 1) S2') && k (Nat.shiftRight D 4)
+    | .succ _ => sp (Nat.mod (Nat.shiftRight D 4) 4096) p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 && k (Nat.shiftRight D 16)
 
 /-- Check a tree of depth less than `fuel`; then continue with the rest of the digits. -/
 def run (sp : Nat → BoxFn) (f kind : Nat) (neg : Bool) (fuel : Nat) : Nat → (Nat → Bool) → BoxFn :=
   Nat.rec (fun _ _ _ _ _ _ _ _ _ _ _ _ => false) (fun _ rec => node sp f kind neg rec) fuel
 
 -- Only for the elaborator, which should not compute these numbers.
-attribute [irreducible] L M1 N1 TOP TOP1 ones K0 K1 K2 Kc I0 I1 I2 T4 T32 T64 T128 hoff woff Be16 beta32 R1 R2 Y1 Y2 X1 X2 X3 X4 X8
+attribute [irreducible] L M1 N1 TOP ones K0 K1 K2 Kc I0 I1 I2 T4 T32 T64 T128 hoff woff Be16 beta32 R1 R2 R3 R4 X1 X2 X3 X4 X8
 
 end CompactSeptopert.Kernel
 

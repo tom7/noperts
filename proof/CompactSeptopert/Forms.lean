@@ -8,7 +8,7 @@ public import CompactSeptopert.Arith
 # The arithmetic of the checker: the coefficients of the form
 
 `forms_spec`: if the test `forms` succeeds, the inequality of the box holds for each corner view, each corner of the rectangle, each end and the polar form, and
-each choice of the penalties.
+the square coefficients of `a` and `b` aren't positive.
 -/
 
 namespace CompactSeptopert.Kernel
@@ -83,9 +83,9 @@ theorem bnd_cS (hw : ∀ i l, |w i l v| ≤ 2 ^ 41) (hh : |h v| ≤ 2 ^ 44) (ha 
   constructor <;> linarith [e0.1, e0.2, e1.1, e1.2, e2.1, e2.2, e3.1, e3.2, e4.1, e4.2, e5.1, e5.2]
 end bounds
 
-theorem forms_spec {t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA BB wa wb x2 xr y2 : ℕ} (t r s : ℕ → ℕ)
+theorem forms_spec {t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA BB x2 xr y2 : ℕ} (t r s : ℕ → ℕ)
     (ht : t2 = t 0 + t 1 * R1 + t 2 * R2) (hr : tr = r 0 + r 1 * R1 + r 2 * R2) (hs : r2 = s 0 + s 1 * R1 + s 2 * R2)
-    (bt : ∀ j < 3, t j ≤ 2 ^ 29) (br : ∀ j < 3, r j ≤ 2 ^ 29) (bs : ∀ j < 3, s j ≤ 2 ^ 29) (bwa : wa ≤ 2 ^ 30) (bwb : wb ≤ 2 ^ 30)
+    (bt : ∀ j < 3, t j ≤ 2 ^ 29) (br : ∀ j < 3, r j ≤ 2 ^ 29) (bs : ∀ j < 3, s j ≤ 2 ^ 29)
     {σ : ℤ} (hσ : |σ| ≤ 1) (hsg : (sg : ZMod M1) = (σ : ZMod M1)) (w : ℕ → ℕ → ℕ → ℤ) (h : ℕ → ℤ)
     (h00 : (W00 : ZMod M1) = P4 (w 0 0)) (h11 : (W11 : ZMod M1) = P4 (w 1 1)) (h22 : (W22 : ZMod M1) = P4 (w 2 2))
     (h01 : (W01 : ZMod M1) = P4 (w 0 1)) (h10 : (W10 : ZMod M1) = P4 (w 1 0)) (h02 : (W02 : ZMod M1) = P4 (w 0 2))
@@ -96,10 +96,9 @@ theorem forms_spec {t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA
     (hx2 : (x2 : ZMod M1) = P16 e2) (hxr : (xr : ZMod M1) = P16 er) (hy2 : (y2 : ZMod M1) = P16 f2)
     (bw : ∀ i l, ∀ v < 4, |w i l v| ≤ 2 ^ 41) (bh : ∀ v < 4, |h v| ≤ 2 ^ 44) (bα : ∀ j < 4, |α j| ≤ 16384) (bβ : ∀ j < 4, |β j| ≤ 16384)
     (b2 : ∀ j < 4, ∀ v < 4, |e2 j v| ≤ 2 ^ 76) (b3 : ∀ j < 4, ∀ v < 4, |er j v| ≤ 2 ^ 76) (b4 : ∀ j < 4, ∀ v < 4, |f2 j v| ≤ 2 ^ 77)
-    (H : forms t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA BB wa wb x2 xr y2 = true) :
-    ∀ k < 4, ∀ j < 3, ∀ c < 4, ∀ v < 4,
-      (s j : ℤ) * ((k % 2 : ℕ) * (wa * (w 1 1 v - w 0 0 v - w 2 2 v - h v)) + (k / 2 : ℕ) * (wb * (w 2 2 v - w 0 0 v - w 1 1 v - h v))) ≤
-        2 * (t j * (e2 c v + cU w h v) + r j * (er c v + cR σ w (α c) (β c) v) + s j * (f2 c v + cS w h (α c) (β c) v)) := by
+    (H : forms t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA BB x2 xr y2 = true) :
+    (∀ v < 4, w 1 1 v - w 0 0 v - w 2 2 v - h v ≤ 0 ∧ w 2 2 v - w 0 0 v - w 1 1 v - h v ≤ 0) ∧ ∀ j < 3, ∀ c < 4, ∀ v < 4,
+      0 ≤ t j * (e2 c v + cU w h v) + r j * (er c v + cR σ w (α c) (β c) v) + s j * (f2 c v + cS w h (α c) (β c) v) := by
   have lt : ∀ {x y : ℤ}, |x| ≤ 2 ^ 76 → |y| ≤ 2 ^ 77 → |x + y| < 2 ^ 78 := fun h1 h2 => by
     rw [abs_le] at h1 h2; rw [abs_lt]; constructor <;> linarith [h1.1, h1.2, h2.1, h2.2]
   have bU : ∀ j < 4, ∀ v < 4, |e2 j v + cU w h v| < 2 ^ 78 := fun j hj v hv => lt (b2 j hj v hv) (bnd_cU (fun i l => bw i l v hv) (bh v hv))
@@ -131,16 +130,18 @@ theorem forms_spec {t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA
     simp only [natAdd, natMul, Nat.cast_add, Nat.cast_mul, sb_cast, h00, h11, h22, hnh, oneab_PR, P4_neg, P4_add, PR_mul, one_mul]) (l48 (bP 0 2 1))
   have u5 := bi_spec (x := Nat.mul oneab (sb (Nat.add W00 W11) (Nat.add W22 nh))) (f := fun _ v => w 0 0 v + w 1 1 v + -(w 2 2 v + -h v)) (by
     simp only [natAdd, natMul, Nat.cast_add, Nat.cast_mul, sb_cast, h00, h11, h22, hnh, oneab_PR, P4_neg, P4_add, PR_mul, one_mul]) (l48 (bP 0 1 2))
-  have L := last_spec (m := 0) (by norm_num) (by rw [zero_mul, add_zero]) t r s ht hr hs _ _ _ _ _ u1 u2 u3 u4 u5
+  have L := last_spec t r s ht hr hs _ _ _ _ _ u1 u2 u3 u4 u5
     (fun i hi => (bU _ (by omega) _ (by omega)).le) (fun i hi => (bR _ (by omega) _ (by omega)).le) (fun i hi => (bS _ (by omega) _ (by omega)).le)
-    (fun i hi => bP 0 2 1 (i / 4) (by omega) (i % 4) (by omega)) (fun i hi => bP 0 1 2 (i / 4) (by omega) (i % 4) (by omega)) bt br bs bwa bwb H
-  intro k hk j hj c hc v hv
-  have := L k hk j hj (4 * c + v) (by omega)
-  unfold lastVal at this
-  dsimp only at this
-  rw [show (4 * c + v) / 4 = c by omega, show (4 * c + v) % 4 = v by omega] at this
-  push_cast at this ⊢
-  linarith
+    (fun i hi => (l48 (bP 0 2 1) (i / 4) (by omega) (i % 4) (by omega)).le) (fun i hi => (l48 (bP 0 1 2) (i / 4) (by omega) (i % 4) (by omega)).le) bt br bs H
+  refine ⟨fun v hv => ?_, fun j hj c hc v hv => ?_⟩
+  · have h3 := L 3 (by norm_num) v (by omega)
+    have h4 := L 4 (by norm_num) v (by omega)
+    simp only [lastVal, show ¬(3 < 3) by norm_num, show ¬(4 < 3) by norm_num, show ¬(4 = 3) by norm_num, ite_true, ite_false, Nat.mod_eq_of_lt hv] at h3 h4
+    constructor <;> linarith
+  · have := L j (by omega) (4 * c + v) (by omega)
+    unfold lastVal at this
+    dsimp only at this
+    rwa [ite_eq_left hj, show (4 * c + v) / 4 = c by omega, show (4 * c + v) % 4 = v by omega] at this
 
 end CompactSeptopert.Kernel
 

@@ -8,6 +8,7 @@ integer witnesses and then check them exactly.
   port of the Lean checker (`Check.lean`) to GMP, and a leaf is accepted only if that port accepts it. Output `far.txt` (12 roots);
   `python3 mkcert.py far.txt` prints `Cert.lean`. The split axes are chosen by rollout: `-lev 1` tries every axis and compares the trees that the
   policy of level 0 finds, `-lev 2` those of level 1. With `-bits` the size of a tree is its number of binary digits, otherwise its number of leaves.
+  The linear program requires that the square coefficients of `a` and `b` aren't positive, as the leaf does.
   For each closed box the cheapest certificate is taken: the program tries all sets of contacts, with and without multipliers, and all scales.
 * `local.cc` (with `chart.h`, `lpleaf.h`): the charts at the special views, where the cover above would never end. `runloc.sh` has
   the parameters. Output `cert/*.txt`. Equalities that hold for every witness are found from the dual solution and solved over the

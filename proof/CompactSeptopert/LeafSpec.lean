@@ -7,8 +7,7 @@ public import CompactSeptopert.Contacts
 /-!
 # What a successful test says, as integer inequalities for each corner
 
-`leafA_spec`, `leafB_spec`, `leafC_spec`: if the test of a leaf succeeds, there are contacts and multipliers such that finitely many integer inequalities hold (`LeafOK`,
-`OutOK`). Here nothing is packed any more.
+`leafA_spec`, `leafB_spec`: if the test of a leaf succeeds, there are contacts and multipliers such that finitely many integer inequalities hold (`LeafOK`). Here nothing is packed any more.
 -/
 
 namespace CompactSeptopert.Kernel
@@ -80,24 +79,16 @@ def rE (kind r : ℕ) : ℕ := if kind = 0 then r else 16384
 def LeafOK (f kind : ℕ) (σ : ℤ) (pv qv : ℕ → ℤ) (a0 a1 b0 b1 r0 r1 : ℕ) : Prop :=
   ∃ μ : Mul, μ.Valid ∧ ∃ γ : ℕ → ℕ → ℤ, (∀ i, ∑ s ∈ Finset.range 8, γ i s = 0) ∧
     ∃ m : ℕ → ℕ → ℤ, (∀ s < 8, ∀ v < 4, ∀ j < 8, dd (nu f pv qv) γ 0 s v * vt 0 j + dd (nu f pv qv) γ 1 s v * vt 1 j + dd (nu f pv qv) γ 2 s v * vt 2 j ≤ m s v) ∧
-      ∀ k < 4, ∀ j < 3, ∀ c < 4, ∀ v < 4,
-        (T3 (rE kind r0) (rE kind r1) (rE kind r0) (rE kind r1) j : ℤ) *
-          ((k % 2 : ℕ) * (((a1 - a0) * (a1 - a0) : ℕ) * (ww (nu f pv qv) γ 1 1 v - ww (nu f pv qv) γ 0 0 v - ww (nu f pv qv) γ 2 2 v - ∑ s ∈ Finset.range 8, m s v)) +
-            (k / 2 : ℕ) * (((b1 - b0) * (b1 - b0) : ℕ) * (ww (nu f pv qv) γ 2 2 v - ww (nu f pv qv) γ 0 0 v - ww (nu f pv qv) γ 1 1 v - ∑ s ∈ Finset.range 8, m s v))) ≤
-        2 * (T3 (tE kind r0) (tE kind r1) (tE kind r0) (tE kind r1) j *
+      (∀ v < 4, ww (nu f pv qv) γ 1 1 v - ww (nu f pv qv) γ 0 0 v - ww (nu f pv qv) γ 2 2 v - ∑ s ∈ Finset.range 8, m s v ≤ 0 ∧
+        ww (nu f pv qv) γ 2 2 v - ww (nu f pv qv) γ 0 0 v - ww (nu f pv qv) γ 1 1 v - ∑ s ∈ Finset.range 8, m s v ≤ 0) ∧
+      ∀ j < 3, ∀ c < 4, ∀ v < 4,
+        0 ≤ T3 (tE kind r0) (tE kind r1) (tE kind r0) (tE kind r1) j *
               (ex2 kind μ (nu f pv qv) (fun v => qv v - pv v) v + cU (ww (nu f pv qv) γ) (fun v => ∑ s ∈ Finset.range 8, m s v) v) +
             T3 (tE kind r0) (tE kind r1) (rE kind r0) (rE kind r1) j *
               (exr kind σ μ (nu f pv qv) (fun v => qv v - pv v) (ca a0 a1 c) (cb b0 b1 c) v + cR σ (ww (nu f pv qv) γ) (ca a0 a1 c) (cb b0 b1 c) v) +
             T3 (rE kind r0) (rE kind r1) (rE kind r0) (rE kind r1) j *
               (exs kind σ μ (nu f pv qv) (fun v => qv v - pv v) (ca a0 a1 c) (cb b0 b1 c) v - 1 +
-                cS (ww (nu f pv qv) γ) (fun v => ∑ s ∈ Finset.range 8, m s v) (ca a0 a1 c) (cb b0 b1 c) v))
-
-/-- The integer inequalities for a box outside of the cell. -/
-def OutOK (f kind : ℕ) (σ : ℤ) (pv qv : ℕ → ℤ) (a0 a1 b0 b1 r0 r1 : ℕ) : Prop :=
-  ∃ μ : Mul, μ.Valid ∧ ∀ j < 3, ∀ c < 4, ∀ v < 4,
-    1 ≤ 2 * (T3 (tE kind r0) (tE kind r1) (tE kind r0) (tE kind r1) j * ex2 kind μ (nu f pv qv) (fun v => qv v - pv v) v +
-            T3 (tE kind r0) (tE kind r1) (rE kind r0) (rE kind r1) j * exr kind σ μ (nu f pv qv) (fun v => qv v - pv v) (ca a0 a1 c) (cb b0 b1 c) v +
-            T3 (rE kind r0) (rE kind r1) (rE kind r0) (rE kind r1) j * exs kind σ μ (nu f pv qv) (fun v => qv v - pv v) (ca a0 a1 c) (cb b0 b1 c) v)
+                cS (ww (nu f pv qv) γ) (fun v => ∑ s ∈ Finset.range 8, m s v) (ca a0 a1 c) (cb b0 b1 c) v)
 
 /-- The four corner views hull all views of the box with `q ≤ p`. -/
 structure Hull (p0 p1 q0 q1 : ℕ) (pv qv : ℕ → ℤ) : Prop where
@@ -474,16 +465,12 @@ theorem leaf_spec {f kind sg n0 n1 n2 a0 a1 b0 b1 r0 r1 p0 p1 q0 q1 D x2 xr y2 :
   · have hch : ∀ v < 4, |qv v - pv v| ≤ 32768 := fun v hv => by
       have a := abs_le.mp (hH.bp v hv); have b := abs_le.mp (hH.bq v hv); rw [abs_le]; constructor <;> linarith [a.1, a.2, b.1, b.2]
     have bx := fun c v (hv : v < 4) => ex_bd (kind := kind) hσ hμ (ν := nu f pv qv) (ch := fun v => qv v - pv v) (fun i => hν i v hv) (hch v hv) (ca_bd ha ha1 c) (cb_bd hb hb1 c)
-    have wd : ∀ {x y : ℕ}, y ≤ 32768 → (y - x) * (y - x) ≤ 2 ^ 30 := fun {x y} h => by
-      have : y - x ≤ 32768 := by omega
-      calc _ ≤ 32768 * 32768 := Nat.mul_le_mul this this
-        _ = _ := by norm_num
     have bE : ∀ {r : ℕ}, r ≤ 16384 → tE kind r ≤ 16384 ∧ rE kind r ≤ 16384 := fun h => by unfold tE rE; constructor <;> split <;> omega
     have hA := ca_cast a0 a1; have hB := cb_cast b0 b1
     have wx := fun i l (hl : l < 3) I hI => wext_spec (I := I) (vt l) hI (vt_le l hl) (vt_sum l hl) (bd' i)
     refine forms_spec (T3 (tE kind r0) (tE kind r1) (tE kind r0) (tE kind r1)) (T3 (tE kind r0) (tE kind r1) (rE kind r0) (rE kind r1)) (T3 (rE kind r0) (rE kind r1) (rE kind r0) (rE kind r1))
       et er es (bT _ _ _ _ (bE hr0).1 (bE hr1).1 (bE hr0).1 (bE hr1).1) (bT _ _ _ _ (bE hr0).1 (bE hr1).1 (bE hr0).2 (bE hr1).2) (bT _ _ _ _ (bE hr0).2 (bE hr1).2 (bE hr0).2 (bE hr1).2)
-      (wd ha1) (wd hb1) hσ hsg (ww (nu f pv qv) γ) (fun v => ∑ s ∈ Finset.range 8, m s v)
+      hσ hsg (ww (nu f pv qv) γ) (fun v => ∑ s ∈ Finset.range 8, m s v)
       (wx 0 0 (by norm_num) _ I0_eq) (wx 1 1 (by norm_num) _ I1_eq) (wx 2 2 (by norm_num) _ I2_eq) (wx 0 1 (by norm_num) _ I1_eq) (wx 1 0 (by norm_num) _ I0_eq)
       (wx 0 2 (by norm_num) _ I2_eq) (wx 2 0 (by norm_num) _ I0_eq) (wx 1 2 (by norm_num) _ I2_eq) (wx 2 1 (by norm_num) _ I1_eq) em (ca a0 a1) (cb b0 b1) hA hB ?_ ?_ ?_
       (fun _ v => ex2 kind μ (nu f pv qv) (fun v => qv v - pv v) v) (fun c v => exr kind σ μ (nu f pv qv) (fun v => qv v - pv v) (ca a0 a1 c) (cb b0 b1 c) v)
@@ -556,37 +543,6 @@ theorem leafB_spec (hf : f < 3) (hk : kind < 2) (d : Dom p0 p1 q0 q1 a0 a1 b0 b1
   have := leaf_spec hk (sg_abs neg) (sgn_cast neg) hH h0 h1 h2 d.a d.a1 d.b d.b1 (d.r.trans d.r1) d.r1 hμ hx h
   exact ⟨this.1, pv, qv, hH, this.2⟩
 
-theorem leafC_spec (hf : f < 3) (hk : kind < 2) (d : Dom p0 p1 q0 q1 a0 a1 b0 b1 r0 r1) (h : leafC f kind neg D k p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 = true) :
-    (∃ D', k D' = true) ∧ ∃ pv qv, Hull p0 p1 q0 q1 pv qv ∧ OutOK f kind (sg neg) pv qv a0 a1 b0 b1 r0 r1 := by
-  obtain ⟨pv, qv, P, Q, R, h, hH, hP, hQ, hR⟩ := views_spec d.p d.p1 d.q d.q1 h
-  obtain ⟨n0, n1, n2, h, h0, h1, h2⟩ := shft_spec hf hP hQ h
-  obtain ⟨D', x2, xr, y2, μ, h, hμ, hx⟩ := mults_spec hk (sgn_cast neg) h0 h1 h2 (sqs_cast hf hR) hP hQ (ca_cast a0 a1) (cb_cast b0 b1) h
-  rw [Bool.and_eq_true] at h
-  refine ⟨⟨D', h.2⟩, pv, qv, hH, μ, hμ, ?_⟩
-  obtain ⟨t2, tr, r2, h, bT, et, er, es⟩ := rays_spec hk h.1
-  have hν : ∀ i, ∀ v < 4, |nu f pv qv i v| ≤ 16384 := fun i => nu_bd hH i
-  have hch : ∀ v < 4, |qv v - pv v| ≤ 32768 := fun v hv => by
-    have a := abs_le.mp (hH.bp v hv); have b := abs_le.mp (hH.bq v hv); rw [abs_le]; constructor <;> linarith [a.1, a.2, b.1, b.2]
-  have bx := fun c v (hv : v < 4) => ex_bd (kind := kind) (sg_abs neg) hμ (ν := nu f pv qv) (ch := fun v => qv v - pv v) (fun i => hν i v hv) (hch v hv) (ca_bd d.a d.a1 c) (cb_bd d.b d.b1 c)
-  have l : ∀ {x : ℤ}, |x| ≤ 2 ^ 76 → |x| < 2 ^ 78 := fun h => h.trans_lt (by norm_num)
-  have bE : ∀ {r : ℕ}, r ≤ 16384 → tE kind r ≤ 16384 ∧ rE kind r ≤ 16384 := fun h => by unfold tE rE; constructor <;> split <;> omega
-  have hr0 := bE (d.r.trans d.r1); have hr1 := bE d.r1
-  have hz : Be16 = pk 112 16 (fun i => ((fun _ => (0 : ℤ)) i + (2 ^ 78 : ℕ)).toNat) := by
-    unfold Be16 one16 one4 oneab X1 X2 X3 X4 X8 L; decide +kernel
-  have hT : TOP1 + 1 * ones = TOP := by
-    unfold TOP1; rw [one_mul]; refine Nat.sub_add_cancel ?_
-    unfold TOP; exact Nat.le_mul_of_pos_left _ (Nat.two_pow_pos _)
-  have := last_spec (m := 1) le_rfl hT _ _ _ et er es _ _ _ (fun _ => 0) (fun _ => 0) (bi_spec hx.h2 fun c _ v hv => l (bx c v hv).1) (bi_spec hx.hr fun c _ v hv => l (bx c v hv).2.1)
-    (bi_spec hx.hs fun c _ v hv => l (bx c v hv).2.2) hz hz (fun i _ => (l (bx (i / 4) (i % 4) (by omega)).1).le) (fun i _ => (l (bx (i / 4) (i % 4) (by omega)).2.1).le)
-    (fun i _ => (l (bx (i / 4) (i % 4) (by omega)).2.2).le) (fun _ _ => by norm_num) (fun _ _ => by norm_num)
-    (bT _ _ _ _ hr0.1 hr1.1 hr0.1 hr1.1) (bT _ _ _ _ hr0.1 hr1.1 hr0.2 hr1.2) (bT _ _ _ _ hr0.2 hr1.2 hr0.2 hr1.2) (by norm_num) (by norm_num) h
-  intro j hj c hc v hv
-  have := this 0 (by norm_num) j hj (4 * c + v) (by omega)
-  unfold lastVal at this
-  dsimp only at this
-  rw [show (4 * c + v) / 4 = c by omega, show (4 * c + v) % 4 = v by omega] at this
-  push_cast at this ⊢
-  linarith
 end
 
 end CompactSeptopert.Kernel

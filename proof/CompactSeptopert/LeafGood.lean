@@ -7,8 +7,8 @@ public import CompactSeptopert.CellGap
 /-!
 # The leaves are correct
 
-`BoxGood` is the claim for a box: each pose of the box in the chamber `q ≤ p` and in the cell is good. The integer inequalities of a leaf prove this claim (`boxGood_of_leafOK`,
-`boxGood_of_outOK`).
+`BoxGood` is the claim for a box: each pose of the box in the chamber `q ≤ p` and in the cell is good. The integer inequalities of a leaf prove this claim (`boxGood_of_leafOK`). A box outside of the cell is
+a leaf without contacts: then the inequality says that the multipliers contribute something positive, which isn't possible in the cell.
 -/
 
 namespace CompactSeptopert
@@ -38,18 +38,15 @@ def BoxGood (f : Fin 3) (kind : ℕ) (neg : Bool) (p0 p1 q0 q1 a0 a1 b0 b1 r0 r1
   ∀ p q a b r : ℝ, InBox p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 p q a b r → q ≤ p → Cell ![1, p, q] (tQ kind r) (((sg neg : ℝ) * rQ kind r) • ev f a b) →
     Good ![1, p, q] (tQ kind r) (((sg neg : ℝ) * rQ kind r) • ev f a b)
 
-theorem corner_bound (σ : ℝ) (W : Fin 3 → Fin 3 → ℝ) (h x2 : ℝ) (y z : Fin 3 → ℝ) (e m : ℝ) {a₀ a₁ b₀ b₁ a b : ℝ} (T0 T1 R0 R1 : ℕ)
-    (ha : a₀ ≤ a) (ha' : a ≤ a₁) (hb : b₀ ≤ b) (hb' : b ≤ b₁)
-    (hF : ∀ j < 3, ∀ k < 4, ∀ c < 4, (T3 R0 R1 R0 R1 j : ℝ) * (((k % 2 : ℕ) : ℝ) * ((a₁ - a₀) ^ 2 * (W 1 1 - W 0 0 - W 2 2 - h)) +
-        ((k / 2 : ℕ) : ℝ) * ((b₁ - b₀) ^ 2 * (W 2 2 - W 0 0 - W 1 1 - h))) + 4 * m ≤
-      4 * formX σ W h x2 y z (T3 T0 T1 T0 T1 j) (T3 T0 T1 R0 R1 j) (T3 R0 R1 R0 R1 j) e (if c % 2 = 0 then a₀ else a₁) (if c < 2 then b₀ else b₁))
+theorem corner_bound (σ : ℝ) (W : Fin 3 → Fin 3 → ℝ) (h x2 : ℝ) (y z : Fin 3 → ℝ) (e : ℝ) {a₀ a₁ b₀ b₁ a b : ℝ} (T0 T1 R0 R1 : ℕ)
+    (ha : a₀ ≤ a) (ha' : a ≤ a₁) (hb : b₀ ≤ b) (hb' : b ≤ b₁) (hA : W 1 1 - W 0 0 - W 2 2 - h ≤ 0) (hB : W 2 2 - W 0 0 - W 1 1 - h ≤ 0)
+    (hF : ∀ j < 3, ∀ c < 4, 0 ≤ formX σ W h x2 y z (T3 T0 T1 T0 T1 j) (T3 T0 T1 R0 R1 j) (T3 R0 R1 R0 R1 j) e (if c % 2 = 0 then a₀ else a₁) (if c < 2 then b₀ else b₁))
     {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) :
-    (α ^ 2 + β ^ 2 + α * β) * m ≤
-      formX σ W h x2 y z ((α * T0 + β * T1) ^ 2) ((α * T0 + β * T1) * (α * R0 + β * R1)) ((α * R0 + β * R1) ^ 2) e a b := by
-  have g := fun j hj => formX_box σ W h x2 y z _ _ _ e m (Nat.cast_nonneg _) ha ha' hb hb' (hF j hj)
+    0 ≤ formX σ W h x2 y z ((α * T0 + β * T1) ^ 2) ((α * T0 + β * T1) * (α * R0 + β * R1)) ((α * R0 + β * R1) ^ 2) e a b := by
+  have g := fun j hj => formX_box σ W h x2 y z _ _ _ e (Nat.cast_nonneg _) ha ha' hb hb' hA hB (hF j hj)
   have g0 := g 0 (by norm_num); have g1 := g 1 (by norm_num); have g2 := g 2 (by norm_num)
   simp only [T3, Nat.cast_mul, Nat.cast_add] at g0 g1 g2
-  exact formX_ray σ W h x2 y z e a b T0 R0 T1 R1 α β m hα hβ g0 g1 g2
+  exact formX_ray σ W h x2 y z e a b T0 R0 T1 R1 α β hα hβ g0 g1 g2
 
 /-- The pose in scaled and shifted coordinates. -/
 theorem cN_eq {f : Fin 3} {pv qv : ℕ → ℤ} {w : ℕ → ℝ} {p q : ℝ} (h1 : ∑ v ∈ range 4, w v = 1) (hp : ∑ v ∈ range 4, w v * pv v = 16384 * p)
@@ -107,48 +104,16 @@ theorem cb_real (a0 a1 c : ℕ) : ((cb a0 a1 c : ℤ) : ℝ) = if c < 2 then (a0
 theorem aff_half (y : Fin 3 → ℝ) (a b : ℝ) : aff y a b = 2 * (((1 / 2 : ℝ) • y) 0 + ((1 / 2 : ℝ) • y) 1 * a + ((1 / 2 : ℝ) • y) 2 * b) := by
   unfold aff; simp only [Pi.smul_apply, smul_eq_mul]; ring
 
-theorem boxGood_of_outOK (hH : Hull p0 p1 q0 q1 pv qv) (h : OutOK f kind (sg neg) pv qv a0 a1 b0 b1 r0 r1) :
-    BoxGood f kind neg p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 := by
-  intro p q a b r hb hpq hc
-  exfalso
-  obtain ⟨μ, hμ, h⟩ := h
-  obtain ⟨w, α, β, hw, h1, hα, hβ, hαβ, eT, eR, hT, hR, hkk, hch, _, hC, _⟩ := pose_data hH hb hpq hc
-  have hneg := ext_nonpos (kind := kind) hμ hw h1 hT hR hkk hch hC
-  have hm : 1 / 4 ≤ (α ^ 2 + β ^ 2 + α * β) * (1 / 2) := by nlinarith [sq_nonneg (α - β)]
-  have key : ∀ v < 4, 1 / 4 ≤ (16384 * tQ kind r) ^ 2 * (ex2 kind μ (nu f pv qv) (fun v => qv v - pv v) v : ℝ) +
-      16384 * tQ kind r * (16384 * rQ kind r) * aff (yc kind (sg neg) μ (nu f pv qv) (fun v => qv v - pv v) v) (16384 * a) (16384 * b) +
-      (16384 * rQ kind r) ^ 2 * aff (zc kind (sg neg) μ (nu f pv qv) (fun v => qv v - pv v) v) (16384 * a) (16384 * b) := by
-    intro v hv
-    have := corner_bound (sg neg) 0 0 (ex2 kind μ (nu f pv qv) (fun v => qv v - pv v) v) (yc kind (sg neg) μ (nu f pv qv) (fun v => qv v - pv v) v)
-      (zc kind (sg neg) μ (nu f pv qv) (fun v => qv v - pv v) v) 16384 (1 / 2) (a := 16384 * a) (b := 16384 * b) (tE kind r0) (tE kind r1) (rE kind r0) (rE kind r1)
-      (a₀ := (a0 : ℝ) - 16384) (a₁ := (a1 : ℝ) - 16384) (b₀ := (b0 : ℝ) - 16384) (b₁ := (b1 : ℝ) - 16384)
-      (by linarith [hb.a0]) (by linarith [hb.a1]) (by linarith [hb.b0]) (by linarith [hb.b1]) (fun j hj k _ c hc => ?_) hα hβ
-    · rw [← eT, ← eR] at this
-      refine hm.trans (this.trans_eq ?_)
-      simp [formX, form, aff]
-    · have i := (Int.cast_le (R := ℝ)).mpr (h j hj c hc v hv)
-      push_cast [exr_aff, exs_aff] at i
-      rw [ca_real, cb_real] at i
-      simp only [formX, form, Pi.zero_apply]
-      unfold aff at i
-      linarith
-  have : 1 / 4 ≤ ∑ v ∈ range 4, w v * ((16384 * tQ kind r) ^ 2 * (ex2 kind μ (nu f pv qv) (fun v => qv v - pv v) v : ℝ) +
-      16384 * tQ kind r * (16384 * rQ kind r) * aff (yc kind (sg neg) μ (nu f pv qv) (fun v => qv v - pv v) v) (16384 * a) (16384 * b) +
-      (16384 * rQ kind r) ^ 2 * aff (zc kind (sg neg) μ (nu f pv qv) (fun v => qv v - pv v) v) (16384 * a) (16384 * b)) := by
-    calc (1 : ℝ) / 4 = ∑ v ∈ range 4, w v * (1 / 4) := by rw [← sum_mul, h1]; ring
-      _ ≤ _ := sum_le_sum fun v hv => mul_le_mul_of_nonneg_left (key v (mem_range.mp hv)) (hw v)
-  linarith
-
 /-- The vertex of contact `k`. -/
 def cs (k : Fin 8) : Fin 7 := ⟨min k 6, by omega⟩
 
 theorem vt_V (l : Fin 3) (k : Fin 8) : (vt l k : ℤ) = V (cs k) l + 7 := by revert l k; decide +kernel
 theorem vt_V' (l : Fin 3) (j : Fin 7) : (vt l j : ℤ) = V j l + 7 := by revert l j; decide +kernel
 
-theorem boxGood_of_leafOK (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 a1 b0 b1 r0 r1) (h : LeafOK f kind (sg neg) pv qv a0 a1 b0 b1 r0 r1) :
+theorem boxGood_of_leafOK (hH : Hull p0 p1 q0 q1 pv qv) (h : LeafOK f kind (sg neg) pv qv a0 a1 b0 b1 r0 r1) :
     BoxGood f kind neg p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 := by
   intro p q a b r hb hpq hc
-  obtain ⟨μ, hμ, γ, hγ, m, hm, h⟩ := h
+  obtain ⟨μ, hμ, γ, hγ, m, hm, hsq, h⟩ := h
   obtain ⟨w, α, β, hw, h1, hα, hβ, hαβ, eT, eR, hT, hR, hkk, hch, _, hC, hG⟩ := pose_data hH hb hpq hc
   refine hG ?_
   rcases hR.eq_or_lt with hR0 | hR0
@@ -214,10 +179,12 @@ theorem boxGood_of_leafOK (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 
         rw [Finset.sum_range]; push_cast; ring
       have g := le_gap c cs (N v) W hh T (σ * R) 16384 (16384 * a) (16384 * b) hW hhH (by norm_num)
       have cb := corner_bound σ W hh (1 / 2 * (ex2 kind μ ν (fun v => qv v - pv v) v : ℝ)) ((1 / 2 : ℝ) • yc kind σ μ ν (fun v => qv v - pv v) v)
-        ((1 / 2 : ℝ) • zc kind σ μ ν (fun v => qv v - pv v) v - ![1 / 2, 0, 0]) 16384 0 (a := 16384 * a) (b := 16384 * b) (tE kind r0) (tE kind r1) (rE kind r0) (rE kind r1)
+        ((1 / 2 : ℝ) • zc kind σ μ ν (fun v => qv v - pv v) v - ![1 / 2, 0, 0]) 16384 (a := 16384 * a) (b := 16384 * b) (tE kind r0) (tE kind r1) (rE kind r0) (rE kind r1)
         (a₀ := (a0 : ℝ) - 16384) (a₁ := (a1 : ℝ) - 16384) (b₀ := (b0 : ℝ) - 16384) (b₁ := (b1 : ℝ) - 16384)
-        (by linarith [hb.a0]) (by linarith [hb.a1]) (by linarith [hb.b0]) (by linarith [hb.b1]) (fun j hj k hk c hc => ?_) hα hβ
-      · rw [← eT, ← eR, mul_zero] at cb
+        (by linarith [hb.a0]) (by linarith [hb.a1]) (by linarith [hb.b0]) (by linarith [hb.b1])
+        (by have := (Int.cast_le (R := ℝ)).mpr (hsq v hv).1; push_cast at this; simpa only [W, hh, Int.cast_sum, Fin.val_zero, Fin.val_one, Fin.val_two] using this)
+        (by have := (Int.cast_le (R := ℝ)).mpr (hsq v hv).2; push_cast at this; simpa only [W, hh, Int.cast_sum, Fin.val_zero, Fin.val_one, Fin.val_two] using this) (fun j hj c hc => ?_) hα hβ
+      · rw [← eT, ← eR] at cb
         have e1 : (σ * R) ^ 2 = R ^ 2 := by rw [mul_pow, hσ, sg_sq, one_mul]
         have e2 : T * (σ * R) = σ * (T * R) := by ring
         rw [e1, e2] at g
@@ -227,19 +194,15 @@ theorem boxGood_of_leafOK (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 
           rw [hX]; dsimp only; rw [aff_half (yc _ _ _ _ _ _), aff_half (zc _ _ _ _ _ _)]; unfold formX; simp only [Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; ring
         rw [e3] at cb
         linarith
-      · have i := (Int.cast_le (R := ℝ)).mpr (h k hk j hj c hc v hv)
-        rw [mul_zero, add_zero]
-        have s1 : ((a1 - a0 : ℕ) : ℝ) = a1 - a0 := Nat.cast_sub d.a
-        have s2 : ((b1 - b0 : ℕ) : ℝ) = b1 - b0 := Nat.cast_sub d.b
-        simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_natCast, Nat.cast_mul, s1, s2, exr_aff, exs_aff, Int.cast_ofNat] at i
+      · have i := (Int.cast_le (R := ℝ)).mpr (h j hj c hc v hv)
+        simp only [Int.cast_mul, Int.cast_add, Int.cast_sub, Int.cast_natCast, exr_aff, exs_aff, Int.cast_zero, Int.cast_one] at i
         unfold cU cR cS at i
         simp only [Int.cast_mul, Int.cast_add, Int.cast_neg, Int.cast_pow, Int.cast_ofNat] at i
         rw [ca_real, cb_real, aff_half (yc _ _ _ _ _ _), aff_half (zc _ _ _ _ _ _)] at i
         generalize (if c % 2 = 0 then (a0 : ℝ) - 16384 else (a1 : ℝ) - 16384) = A at i ⊢
         generalize (if c < 2 then (b0 : ℝ) - 16384 else (b1 : ℝ) - 16384) = B at i ⊢
-        refine le_of_eq_of_le ?_ (i.trans_eq ?_)
-        · simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; push_cast; ring
-        · simp only [formX, form, W, hh, Fin.val_zero, Fin.val_one, Fin.val_two, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; push_cast; ring
+        refine nonneg_of_mul_nonneg_right (a := 2) (i.trans_eq ?_) (by norm_num)
+        simp only [formX, form, W, hh, Fin.val_zero, Fin.val_one, Fin.val_two, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; push_cast; ring
     have s := sum_le_sum fun v hv => mul_le_mul_of_nonneg_left (key v (mem_range.mp hv)) (hw v)
     rw [← sum_mul, h1, one_mul] at s
     have e : ∑ v ∈ range 4, w v * (16384 ^ 2 * gap c cs (N v) T U + 1 / 2 * X v) =

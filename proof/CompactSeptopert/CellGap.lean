@@ -8,8 +8,7 @@ public import CompactSeptopert.LeafSpec
 /-!
 # The multipliers in the cell
 
-For a pose in the cell, the contribution of the multipliers is at most 0 (`mult_nonpos`). With this, `good_of_leafOK` and `false_of_outOK` prove the claim of a leaf for all poses of
-the box.
+For a pose in the cell, the contribution of the multipliers is at most 0 (`mult_nonpos`). `LeafGood.lean` uses this for all poses of a box.
 -/
 
 namespace CompactSeptopert
