@@ -3,9 +3,9 @@
 # search of one solid); the build rules are from ../common/common.mk.
 include ../common/common.mk
 
-TESTS := kernel-modules_test
+TESTS := kernel-modules_test passages_test
 
-default : make-cubes.exe make-modules.exe kernel-modules_test.exe
+default : make-cubes.exe make-modules.exe make-rules.exe kernel-modules_test.exe passages_test.exe
 
 all : default
 
@@ -25,3 +25,11 @@ make-modules.exe : make-modules.o kernel-modules.o $(CC_LIB)/ansi.o $(UTIL_OBJEC
 kernel-modules_test.exe : kernel-modules_test.o kernel-modules.o $(CC_LIB)/ansi.o $(UTIL_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
+
+make-rules.exe : make-rules.o passages.o $(CC_LIB)/arcfour.o $(CC_LIB)/ansi.o $(UTIL_OBJECTS)
+	@$(CXX) $^ -o $@ $(LFLAGS)
+	 -n "!"
+
+passages_test.exe : passages_test.o passages.o $(CC_LIB)/arcfour.o $(CC_LIB)/ansi.o $(UTIL_OBJECTS)
+	@$(CXX) $^ -o $@ $(LFLAGS)
+	 -n "!"

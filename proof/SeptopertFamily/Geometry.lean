@@ -2,21 +2,20 @@ module
 
 public import Nopert
 public import Minimality
-public import Minimality.Planes
 public import Pipeline.Similarity
 
 /-!
-# Geometric lemmas for the Septopert family census
+# Geometric lemmas for the Septopert family
 
-Three ways to see that a point set is not a nopert, each checkable on integer data:
+Two ways to see that a point set is not a nopert:
 
-* `Minimality.coplanar_of_plane`: the points lie on a plane;
-* `not_isNopert_of_mem_convexHull_erase`: one point is a convex combination of
+* `not_isNopert_of_mem_convexHull_erase`: one of seven points is a convex combination of
   the others, so at most 6 points span the same hull, and every solid with at
   most 6 points is Rupert (`isRupert_of_card_le_six`);
-* `isRupert_of_forall_mem_interior` with `mem_interior_convexHull_triangle`: an
-  explicit Rupert passage in which every inner shadow point lies strictly
-  inside a triangle of outer shadow points.
+* `isRupert_of_forall_mem_interior` with `mem_interior_convexHull_of_next`: an
+  explicit Rupert passage. Some points of the outer shadow, each with a successor,
+  are given, and every point of the inner shadow lies strictly to the left of the way
+  from each of them to its successor.
 
 Also `isNopert_of_isNopert_image`: being a nopert is invariant under
 `v ↦ c + s • v` with `s ≠ 0` (translations, scalings, the point reflection), and
@@ -130,61 +129,53 @@ theorem isRupert_of_forall_mem_interior (V : Finset ℝ³) {Ri Ro : Matrix (Fin 
 /-- The cross product `u × v = u₀ v₁ − u₁ v₀` of the plane. -/
 def cross2 (u v : ℝ²) : ℝ := u 0 * v 1 - u 1 * v 0
 
-/-- A point with positive barycentric areas lies in the interior of the triangle. -/
-theorem mem_interior_convexHull_triangle (A B C p : ℝ²)
-    (h1 : 0 < cross2 (B - p) (C - p)) (h2 : 0 < cross2 (C - p) (A - p))
-    (h3 : 0 < cross2 (A - p) (B - p)) :
-    p ∈ interior (convexHull ℝ ({A, B, C} : Set ℝ²)) := by
-  let U : Set ℝ² := { y | 0 < cross2 (B - y) (C - y) } ∩ { y | 0 < cross2 (C - y) (A - y) } ∩
-    { y | 0 < cross2 (A - y) (B - y) }
-  have hc : ∀ (P Q : ℝ²), Continuous fun y : ℝ² => cross2 (P - y) (Q - y) := by
-    intro P Q
+/-- **A point inside a hull.** Finitely many points, each with a successor among them. If `p` lies strictly to the left of the way from each point to its
+successor, then `p` lies in the interior of the hull. The points don't have to be the corners of a convex polygon, or be in order.
+
+Otherwise a line separates `p` from the hull. In the coordinates `g` along the line and `f > 0` across it, with the origin `p`, the quotient `g / f`
+decreases from each point to its successor. But it has a smallest value. -/
+theorem mem_interior_convexHull_of_next {ι : Type*} [Finite ι] [Nonempty ι] (q : ι → ℝ²) (next : ι → ι) (p : ℝ²)
+    (h : ∀ i, 0 < cross2 (q i - p) (q (next i) - p)) : p ∈ interior (convexHull ℝ (Set.range q)) := by
+  have key : ∀ y : ℝ², (∀ i, 0 < cross2 (q i - y) (q (next i) - y)) → y ∈ convexHull ℝ (Set.range q) := by
+    intro y hy
+    by_contra hn
+    obtain ⟨f, u, hu, hf⟩ := geometric_hahn_banach_point_closed (convex_convexHull ℝ _) ((Set.finite_range q).isClosed_convexHull ℝ) hn
+    have e : ∀ v : ℝ², f v = v 0 * f (EuclideanSpace.single 0 1) + v 1 * f (EuclideanSpace.single 1 1) := by
+      intro v
+      rw [← smul_eq_mul, ← smul_eq_mul, ← map_smul, ← map_smul, ← map_add]
+      congr 1; ext i; fin_cases i <;> simp
+    have pos : ∀ i, 0 < f (q i - y) := fun i => by
+      rw [map_sub]; linarith [hf _ (subset_convexHull ℝ _ (Set.mem_range_self i))]
+    set α := f (EuclideanSpace.single 0 1)
+    set β := f (EuclideanSpace.single 1 1)
+    let g : ℝ² → ℝ := fun v => v 0 * β - v 1 * α
+    have hαβ : 0 < α ^ 2 + β ^ 2 := by
+      by_contra h0
+      have h1 : α = 0 := by nlinarith [sq_nonneg α, sq_nonneg β]
+      have h2 : β = 0 := by nlinarith [sq_nonneg α, sq_nonneg β]
+      have := pos (Classical.arbitrary ι)
+      rw [e, h1, h2] at this
+      simp at this
+    obtain ⟨i, hi⟩ := Finite.exists_min fun i => g (q i - y) / f (q i - y)
+    have h1 := (div_le_div_iff₀ (pos i) (pos (next i))).1 (hi (next i))
+    have h2 := mul_pos hαβ (hy i)
+    rw [e (q i - y), e (q (next i) - y)] at h1
+    simp only [g, cross2] at h1 h2
+    linarith
+  have hc : ∀ P Q : ℝ², Continuous fun y : ℝ² => cross2 (P - y) (Q - y) := fun P Q => by
     have h0 : Continuous fun y : ℝ² => y 0 := (EuclideanSpace.proj (0 : Fin 2)).continuous
     have h1 : Continuous fun y : ℝ² => y 1 := (EuclideanSpace.proj (1 : Fin 2)).continuous
     simp only [cross2, PiLp.sub_apply]
     fun_prop
-  have hU : IsOpen U :=
-    ((isOpen_lt continuous_const (hc B C)).inter (isOpen_lt continuous_const (hc C A))).inter
-      (isOpen_lt continuous_const (hc A B))
-  have hUsub : U ⊆ convexHull ℝ ({A, B, C} : Set ℝ²) := by
-    rintro y ⟨⟨ha, hb⟩, hcc⟩
-    simp only [Set.mem_ofPred_eq] at ha hb hcc
-    set a := cross2 (B - y) (C - y) with ha_def
-    set b := cross2 (C - y) (A - y) with hb_def
-    set c := cross2 (A - y) (B - y) with hc_def
-    have hs : 0 < a + b + c := by linarith
-    have e0 : a * A 0 + b * B 0 + c * C 0 = (a + b + c) * y 0 := by
-      simp only [ha_def, hb_def, hc_def, cross2, PiLp.sub_apply]; ring
-    have e1 : a * A 1 + b * B 1 + c * C 1 = (a + b + c) * y 1 := by
-      simp only [ha_def, hb_def, hc_def, cross2, PiLp.sub_apply]; ring
-    have hy : y = (a / (a + b + c)) • A + (b / (a + b + c)) • B + (c / (a + b + c)) • C := by
-      ext j
-      fin_cases j
-      · simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Fin.zero_eta, Fin.isValue]
-        rw [show a / (a + b + c) * A 0 + b / (a + b + c) * B 0 + c / (a + b + c) * C 0 =
-          (a * A 0 + b * B 0 + c * C 0) / (a + b + c) by ring, e0, mul_div_cancel_left₀ _ hs.ne']
-      · simp only [PiLp.add_apply, PiLp.smul_apply, smul_eq_mul, Fin.mk_one, Fin.isValue]
-        rw [show a / (a + b + c) * A 1 + b / (a + b + c) * B 1 + c / (a + b + c) * C 1 =
-          (a * A 1 + b * B 1 + c * C 1) / (a + b + c) by ring, e1, mul_div_cancel_left₀ _ hs.ne']
-    rw [hy]
-    have hconv := convex_convexHull ℝ ({A, B, C} : Set ℝ²)
-    have hA : A ∈ convexHull ℝ ({A, B, C} : Set ℝ²) := subset_convexHull ℝ _ (by simp)
-    have hB : B ∈ convexHull ℝ ({A, B, C} : Set ℝ²) := subset_convexHull ℝ _ (by simp)
-    have hC : C ∈ convexHull ℝ ({A, B, C} : Set ℝ²) := subset_convexHull ℝ _ (by simp)
-    have := hconv.sum_mem (t := Finset.univ) (w := ![a / (a + b + c), b / (a + b + c),
-      c / (a + b + c)]) (z := ![A, B, C]) (by intro i _; fin_cases i <;> simp <;> apply div_nonneg <;> linarith)
-      (by simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-            Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
-          rw [← add_div, ← add_div, div_self hs.ne'])
-      (by intro i _; fin_cases i <;> simp [hA, hB, hC])
-    simpa [Fin.sum_univ_three] using this
-  exact interior_maximal hUsub hU ⟨⟨h1, h2⟩, h3⟩
+  have hU : IsOpen {y : ℝ² | ∀ i, 0 < cross2 (q i - y) (q (next i) - y)} := by
+    rw [Set.ofPred_forall]
+    exact isOpen_iInter_of_finite fun i => isOpen_lt continuous_const (hc _ _)
+  exact interior_maximal (show {y : ℝ² | ∀ i, 0 < cross2 (q i - y) (q (next i) - y)} ⊆ _ from fun y hy => key y hy) hU h
 
 /-! ### Quaternion rotations -/
 
 /-- The quaternion matrix: `M(q) = |q|² R(q)` for the rotation `R(q)` of the
-quaternion `q = (w, x, y, z)`. Defined over any commutative ring, so that the
-integer certificate check uses the same formula. -/
+quaternion `q = (w, x, y, z)`. -/
 def quatMat {R : Type*} [CommRing R] (q : Fin 4 → R) : Matrix (Fin 3) (Fin 3) R :=
   !![q 0 * q 0 + q 1 * q 1 - q 2 * q 2 - q 3 * q 3, 2 * (q 1 * q 2 - q 0 * q 3),
       2 * (q 1 * q 3 + q 0 * q 2);
@@ -192,26 +183,6 @@ def quatMat {R : Type*} [CommRing R] (q : Fin 4 → R) : Matrix (Fin 3) (Fin 3) 
       2 * (q 2 * q 3 - q 0 * q 1);
      2 * (q 1 * q 3 - q 0 * q 2), 2 * (q 2 * q 3 + q 0 * q 1),
       q 0 * q 0 - q 1 * q 1 - q 2 * q 2 + q 3 * q 3]
-
-/-- `quatMat` for the compiler: matrix literals `!![…]` evaluate slowly (`Fin.cases`). -/
-def quatMatImpl {R : Type*} [CommRing R] (q : Fin 4 → R) : Matrix (Fin 3) (Fin 3) R :=
-  Matrix.of fun r c =>
-    if r.val = 0 then
-      (if c.val = 0 then q 0 * q 0 + q 1 * q 1 - q 2 * q 2 - q 3 * q 3
-       else if c.val = 1 then 2 * (q 1 * q 2 - q 0 * q 3) else 2 * (q 1 * q 3 + q 0 * q 2))
-    else if r.val = 1 then
-      (if c.val = 0 then 2 * (q 1 * q 2 + q 0 * q 3)
-       else if c.val = 1 then q 0 * q 0 - q 1 * q 1 + q 2 * q 2 - q 3 * q 3
-       else 2 * (q 2 * q 3 - q 0 * q 1))
-    else
-      (if c.val = 0 then 2 * (q 1 * q 3 - q 0 * q 2)
-       else if c.val = 1 then 2 * (q 2 * q 3 + q 0 * q 1)
-       else q 0 * q 0 - q 1 * q 1 - q 2 * q 2 + q 3 * q 3)
-
-@[csimp] theorem quatMat_eq_quatMatImpl : @quatMat = @quatMatImpl := by
-  funext R _ q
-  ext r c
-  fin_cases r <;> fin_cases c <;> rfl
 
 /-- `|q|²`. -/
 def quatNorm {R : Type*} [CommRing R] (q : Fin 4 → R) : R :=
@@ -225,7 +196,7 @@ theorem quatMat_mul_transpose {R : Type*} [CommRing R] (q : Fin 4 → R) :
     quatMat q * (quatMat q)ᵀ = (quatNorm q ^ 2) • (1 : Matrix (Fin 3) (Fin 3) R) := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [quatMat, quatNorm, Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three] <;> ring
+    simp [quatMat, quatNorm, Matrix.mul_apply, Fin.sum_univ_three] <;> ring
 
 theorem det_quatMat {R : Type*} [CommRing R] (q : Fin 4 → R) :
     (quatMat q).det = quatNorm q ^ 3 := by

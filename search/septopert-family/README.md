@@ -49,6 +49,35 @@ the rays are enough for the cone.
 
 The random numbers have fixed seeds, so the files are always the same.
 
+## Members with small coordinates
+
+`make-rules.exe` makes `proof/SeptopertFamily/Rules.lean`: Rupert passages for the
+members of height below 7. The Lean theorem
+`not_isNopert_of_familyHeight_lt_seven` says that none of them is a nopert, so
+the Septopert has the smallest possible integer coordinates. It has no
+hypothesis: the kernel checks the file in about 10 seconds.
+
+    make && ./make-rules.exe ../../proof/SeptopertFamily/Rules.lean
+
+This takes about 40 seconds with 8 threads. The random numbers have fixed seeds,
+so the file is always the same.
+
+A translation, a reflection and the exchange of the two triangles leave 22,493
+members. In 6,524 of them one vertex is in the hull of the others. The rest
+needs passages, but one rule serves many members: two rotations (integer
+quaternions), a translation that is linear in the parameters, and an outline of
+the outer shadow. The program
+
+- looks for two views with much room for each shape, by small random steps, first
+  from random views, and where that fails from the views of other shapes;
+- rounds them to small integers;
+- takes the pairs of views that serve most of the shapes that are left, finds
+  the best linear translation for each by weighted least squares, and keeps the
+  best rule, until every shape has one (266 rules).
+
+Which members a rule serves is decided in exact integers, by the same test as in
+Lean.
+
 ## Files
 
 - `family.h`: the solids, the views and the exact tests.
@@ -60,3 +89,6 @@ The random numbers have fixed seeds, so the files are always the same.
 - `kernel-modules.h`: the Lean modules, from this text. A large certificate is
   cut into parts.
 - `make-modules.cc`: the program that writes the modules.
+- `passages.h`: the members with small coordinates, the search for views, the
+  rules and their exact test, and the Lean file.
+- `make-rules.cc`: the program that finds the rules.
