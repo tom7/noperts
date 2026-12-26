@@ -63,6 +63,7 @@ public import MinimalityExtra.EdgeWall
 public import MinimalityExtra.OffAxisTip
 public import MinimalityExtra.EdgeViewLevelLine
 public import MinimalityExtra.TipLengths
+public import MinimalityExtra.RightAngledComparison
 public import MinimalityExtra.EdgeViewFarCorner
 public import MinimalityExtra.ThreeRightAngledCaps
 public import MinimalityExtra.ArcCapPlane
@@ -3186,3 +3187,16 @@ example : IsLocallyRupert (Finset.univ.image MinimalityExtra.HiddenVertex.ex) :=
 
 /-- info: 'MinimalityExtra.parallelTrianglesWithPerpendicularSidesAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.parallelTrianglesWithPerpendicularSidesAreLocallyRupert
+
+-- An arbitrary tip compared with the right-angled tip.
+/-- info: 'MinimalityExtra.baseOfSolidThatIsNotLocallyRupertIsAcute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.baseOfSolidThatIsNotLocallyRupertIsAcute
+
+/-- info: 'MinimalityExtra.rightAngledTipForSolidThatIsNotLocallyRupertExists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipForSolidThatIsNotLocallyRupertExists
+
+/-- info: 'MinimalityExtra.boundsForAnArbitraryTipFromTheRightAngledTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.boundsForAnArbitraryTipFromTheRightAngledTip
+
+/-- info: 'MinimalityExtra.solidWithTheRightAngledTipHasTheSameFaces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidWithTheRightAngledTipHasTheSameFaces

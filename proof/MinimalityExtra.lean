@@ -8699,6 +8699,81 @@ def TwoShortTestsForRightAnglesAtTheTip : Prop :=
 
 end LengthsAtTheTip
 
+section RightAngledComparison
+
+open scoped RealInnerProductSpace
+
+/-- **The base triangle is acute.** The solid has nine faces of the type of the Septopert, with the tip `x 6`, and the outer normals of the three faces that have one vertex next to the tip have positive products with the three edges at the tip. The angles at the tip and the
+lengths are arbitrary. If the solid is not locally Rupert, then the triangle `x 0`, `x 1`, `x 2` has three acute angles. The first inequality is stronger: The left side is not negative, since the angles at the tip are at least 90 degrees. The product for the angle at `x i` is the
+difference of the two sides, plus the number `-⟪x i - x 6, x k - x 6⟫`, which is not negative.
+
+So there is a point which sees the three sides of this triangle under right angles, see `RightAngledTipForSolidThatIsNotLocallyRupertExists`.
+
+The conditions can hold: `RightAngledComparison.exampleLowerTip` is a solid near the SeptopertM18 with a lower tip.
+
+Why: Let `c l` be the piercing numbers. The altitude from the tip in the face with the ends `x i` and `x j` bounds the product of the edges to `x j` and `x k` by the length of the edge to `x j`, with the factor `c j / (1 - c j)`. In the view through the piercing points of the edges `j`
+and `k`, the vertex `x j` is not higher than `x i` (`ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert`). Put the bound into this inequality. Then the factor `1 - c j - c k` cancels. -/
+def BaseOfSolidThatIsNotLocallyRupertIsAcute : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k →
+      -⟪![x 0, x 1, x 2] j - x 6, ![x 0, x 1, x 2] k - x 6⟫ < ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] i - ![x 0, x 1, x 2] j⟫ ∧
+      0 < ⟪![x 0, x 1, x 2] j - ![x 0, x 1, x 2] i, ![x 0, x 1, x 2] k - ![x 0, x 1, x 2] i⟫
+
+/-- **The right-angled tip exists.** The solid is as in `BaseOfSolidThatIsNotLocallyRupertIsAcute`. If it is not locally Rupert, then there is a point `O` on the side of the tip such that the edges from `O` to `x 0`, `x 1`, `x 2` are perpendicular. The numbers `t l` are the coordinates
+of the tip `x 6` in the basis of these edges, and `q i l` are those of `x 3`, `x 4`, `x 5`. The inequality `∑ l, t l < 1` says that `O` and the tip are on the same side of the plane of `x 0`, `x 1`, `x 2`.
+
+Why: The triangle is acute. Go from its orthocenter perpendicular to its plane. The height is the square root of `W 0 * W 1 * W 2 / (W 0 * W 1 + W 1 * W 2 + W 2 * W 0)`, where `W l` is the product of the two sides at `x l`. -/
+def RightAngledTipForSolidThatIsNotLocallyRupertExists : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∃ (O : ℝ³) (t : Fin 3 → ℝ) (q : Fin 3 → Fin 3 → ℝ), (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - O, ![x 0, x 1, x 2] j - O⟫ = 0) ∧ x 6 - O = ∑ l, t l • (![x 0, x 1, x 2] l - O) ∧ ∑ l, t l < 1 ∧
+      ∀ i, ![x 3, x 4, x 5] i - O = ∑ l, q i l • (![x 0, x 1, x 2] l - O)
+
+/-- **An arbitrary tip in the coordinates of the right-angled tip.** The solid is as in `BaseOfSolidThatIsNotLocallyRupertIsAcute`, and `O`, `t`, `q` are as in `RightAngledTipForSolidThatIsNotLocallyRupertExists`. Let `W l` be the squared length of the edge from `O` to `x l`, and
+`R i = ∑ l, q i l - 1`. If the solid is not locally Rupert, then
+- all numbers `q i l` and `R i` are positive.
+- The numbers `q i i / R i` satisfy the same inequalities as for a right-angled tip, see `PiercingNumbersAndLengthsAtARightAngledTip`. The place of the tip does not occur in them.
+- `∑ l, W l * t l ^ 2 ≤ W i * t i + W j * t j`: The angles at the tip are at least 90 degrees. So at most one of the coordinates of the tip is negative or zero, if the tip is not `O`.
+- For each `k` there are two upper bounds for `t k` over `1 - ∑ l, t l`. The first one is from the altitudes. The second one says that the coordinates of `x 3`, `x 4`, `x 5` in the basis of the edges from the old tip, with different indices, are less than `1`.
+
+For the solid M7, with `W l = 1`, `q i i = 2 / 7` and `q i j = 11 / 14`, and a tip on the axis, `t l = s`, the first bound is `s ≤ 1 / 24`.
+
+Why: The tip and `O` have different coordinates, but the differences are simple: The number `q i l / R i` is replaced by `(1 - ∑ m, t m) * (q i l / R i) + t l`. Take the inequalities of `PiercingPointsOfSolidThatIsNotLocallyRupert` and
+`ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert` for the tip. The coordinates of the tip cancel in some of them. The altitude in the face of `x i`, `x j` and the tip has the coordinates `W j * z`, `W i * z` and `-(W i + W j) * t k` with `z = 1 - ∑ l, t l + t k`. So after a
+division, only `t k / (1 - ∑ l, t l)` occurs in its inequality. The hard part is `0 < q i i` if one coordinate of the tip is negative. Then the other two are large enough, by the inequality for the angles, and the altitude for one of them gives the sign. -/
+def BoundsForAnArbitraryTipFromTheRightAngledTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (O : ℝ³) (t : Fin 3 → ℝ) (q : Fin 3 → Fin 3 → ℝ) (R W : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - O, ![x 0, x 1, x 2] j - O⟫ = 0) → x 6 - O = ∑ l, t l • (![x 0, x 1, x 2] l - O) → ∑ l, t l < 1 →
+    (∀ i, ![x 3, x 4, x 5] i - O = ∑ l, q i l • (![x 0, x 1, x 2] l - O)) → (∀ i, R i = ∑ l, q i l - 1) → (∀ l, W l = ‖![x 0, x 1, x 2] l - O‖ ^ 2) →
+    (∀ i, 0 < R i ∧ ∀ l, 0 < q i l) ∧
+    (∑ i, q i i / R i ≤ 1 ∧ ∀ i j k, i ≠ j → j ≠ k → i ≠ k → W i * (q i i / R i) ≤ W k * (1 - q i i / R i - q j j / R j)) ∧
+    (∀ i j, i ≠ j → ∑ l, W l * t l ^ 2 ≤ W i * t i + W j * t j ∧ (x 6 ≠ O → 0 < t i ∨ 0 < t j)) ∧
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k →
+      q i k / R i + (q i k / R i * ((W 0 * W 1 + W 1 * W 2 + W 2 * W 0) / (W i * W j)) - 1) * (t k / (1 - ∑ l, t l)) ≤ 1 ∧
+      R i * (t k / (1 - ∑ l, t l)) < 1 - q i k
+
+/-- **The comparison solid with a right-angled tip has the same faces.** The solid is as in `BaseOfSolidThatIsNotLocallyRupertIsAcute`, and `O` and `t` are as in `RightAngledTipForSolidThatIsNotLocallyRupertExists`. Suppose that the solid is not locally Rupert. Replace the tip by
+`O`. Then the ten triangles of the type of the Septopert that are faces before are faces after it, and an outer normal of a face without the tip is still an outer normal. If the coordinates `t l` of the old tip are not negative, then the outer normals of the three faces that have one
+vertex next to the tip have positive products with the new edges at the tip, too. So the new solid satisfies the conditions on the faces in the theorems about right-angled tips. It is not claimed that the new solid is not locally Rupert.
+
+Why: By `BoundsForAnArbitraryTipFromTheRightAngledTip` the coordinates `q i l` are positive. This gives the three faces at `O`. Take another face, with the outer normal `m`, and a vertex `x 3`, `x 4` or `x 5` of it, with the number `i`. The distance of `O` from its plane, times `R i`, is
+the sum of the distances of `x 0`, `x 1`, `x 2`, times `q i l`. So it is positive. -/
+def SolidWithTheRightAngledTipHasTheSameFaces : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (O : ℝ³) (t : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - O, ![x 0, x 1, x 2] j - O⟫ = 0) → x 6 - O = ∑ l, t l • (![x 0, x 1, x 2] l - O) → ∑ l, t l < 1 →
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal (Function.update x 6 O) s m) ∧
+    (∀ s ∈ ({{1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x s m → IsOuterNormal (Function.update x 6 O) s m) ∧
+    ((∀ l, 0 ≤ t l) → ∀ s ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal (Function.update x 6 O) s m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - O⟫)
+
+end RightAngledComparison
+
 section ObliqueTip
 
 open scoped RealInnerProductSpace
