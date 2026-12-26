@@ -18,7 +18,7 @@ public import Minimality.Type08SAT.Main08
 public import Minimality.Type16UW
 public import Minimality.Type16GenA
 public import Minimality.Type16SAT.Main16
-public import Minimality.Type09SAT.Main
+public import Minimality.SignCore.Type09
 public import Minimality.Type20SAT.Main
 public import Minimality.Type24SAT.K24.Wire24
 public import Minimality.Type24SAT.K24.Wire24Res
@@ -627,7 +627,7 @@ theorem type29_of_not_hasInwardMotion (V : Finset ℝ³) (hcard : V.card ≤ 7)
      quadrilateral (`Type08SAT/LinkEIGHT.lean`), the prism lemma for the others (`Type08SAT/Prism08.lean`) -/
      exact not_type08_closed hx hN hR
 
-  · -- type 09: closed by the sign-matrix SAT route (`Minimality.H09.SAT.hasInwardMotion_type09`, Type09SAT/):
+  · -- type 09: closed by a sign core (`Minimality.H09.SAT.hasInwardMotion_type09`, SignCore/Type09):
     -- one core for every solid with these faces, with no general-position hypothesis.
     exact hN.2 (Minimality.H09.SAT.hasInwardMotion_type09 hR)
   · -- type 10: `not_type10_of_isFirstOrderNopert_sv` closes everything except the edge rectangle at the
