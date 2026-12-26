@@ -6,7 +6,7 @@ public import Minimality.Type29.CoreRows
 public import Minimality.Type29.P3PerpV
 public import Minimality.Type29.BranchK1
 public import Minimality.Type29.WallQuadRow
-public import Minimality.Type29.P3Consolidate
+public import Minimality.Type29.Consolidate
 public import Minimality.Type29.WallK1Wrap
 public import Minimality.Type29.WallTau
 public import Minimality.Type29.WallG10
@@ -29,8 +29,8 @@ open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
 open Minimality.H29.RimCerts
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU Minimality.H29.WallFar Minimality.H29.WallCK Minimality.H29.TieHK Minimality.H29.Coverage2 Minimality.H29.PlanarS
-open Minimality.H29.WallE01 Minimality.H29.OrdStrict Minimality.H29.Tie356 Minimality.H29.PlanarS Minimality.H29.Consolidate Minimality.H29.WallH4U Minimality.H29.PlanarRegion Minimality.H29.Consolidate Minimality.H29.Transport Minimality.H29.PlanarS
+open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallCK Minimality.H29.TieHK Minimality.H29.Coverage2 Minimality.H29.PlanarS
+open Minimality.H29.WallE01 Minimality.H29.OrdStrict Minimality.H29.Tie356 Minimality.H29.PlanarS Minimality.H29.Consolidate Minimality.H29.WallH4U Minimality.H29.PlanarRegion Minimality.H29.Transport
 
 namespace Minimality.H29.P3R
 

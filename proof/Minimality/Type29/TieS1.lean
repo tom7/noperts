@@ -1,15 +1,19 @@
 module
 
-public import MathlibSubset
-public import Minimality.Type29.Edge34C
+public import Minimality.Type29.Edge34
+public import Minimality.Type29.Rim
+public import Minimality.Type29.SlabH0
 
 /-!
-# Type 29: the tie `s = 1`, `q > 0`
+# Type 29: `q ≤ 0` at `s = 1`
 
-At `s = 1` the facet 346 contains the direction of the edge 15, and `x4 - x6 = t (x1 - x5)`.  Look along this edge, with a tilt.
-* `h < a`: the tilt gives the rim 0143, whose row `3, 4` at the view `B = x4 - x6` is `0 ≤ ⟪U - B, B⟫ = ⟪U, B⟫ - ⟪B, B⟫ < 0`.
-* `a ≤ h`: the other tilt gives the rim 01463 (as in `EdgeTie.e03a_s_one`).  With `z` the depth, `z3 ≤ z6 < z4`, and `x0 - x1 = h (x3 - x4) - b (x1 - x5) + (a - h)(x1 - x4)`.
-  If the rim fails, then `z1 ≤ z0`, `z3 ≤ z0`, `z1 ≤ z4`, against `(1 - h)(z0 - z1) + a (z4 - z1) + b |x1 - x5|² + h (z0 - z3) = 0`; or `z3 = z6`, that is `⟪U, B⟫ = 0`.
+Write `X`, `Y`, `Z` for `x 4 - x 1`, `x 5 - x 1`, `x 3 - x 1` and `U = x 3 - x 6`.  At `s = 1` three facets are edge-on along `Y`: 015, 1456 and 346.  If `q > 0`, then the
+sign of the others is the same everywhere, and the tilt decides the rim of the view `-Y`.  The corner at `x 6` gives `0 ≤ ⟪U, Y⟫`.
+
+* `h < a`: a tilt with the rim `0 1 4 3`.
+* `a ≤ h` and `0 < ⟪U, Y⟫`, or `⟪x 0 - x 3, Y⟫ < 0`: the rim `0 1 4 6 3`.
+* `⟪U, Y⟫ = 0 ≤ ⟪x 0 - x 3, Y⟫`: the rim `0 3 4 1 5`, unless also `h = 1`, `⟪x 0 - x 3, Y⟫ = 0` and `U` is orthogonal to `X`.  Then the view `b Y - a X` has the
+  rim `1 2 3 5`.
 -/
 
 @[expose] public section
@@ -17,159 +21,90 @@ At `s = 1` the facet 346 contains the direction of the edge 15, and `x4 - x6 = t
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.RimCerts
+open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG
+open Minimality.H29.Edge34 Minimality.EdgeTie Minimality.LexCell
 
 namespace Minimality.H29.TieS1
-open Minimality.H29.Edge34 Minimality.EdgeTie Minimality.SVC Minimality.SVCC Minimality.LexCell
 
-section geom
-variable {x : Fin 7 → ℝ³}
+variable {x : Fin 7 → ℝ³} {N : NF29 x} {a b h c e k t R u d n m z : ℝ}
 
-/-- The case `h < a`: the row `3, 4` of the rim 0143 along the edge 15. -/
-theorem s1_false_of_lt (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hOB : OB6 x) (hs : N.s = 1)
-    (h1 : N.h0 ≤ 1) (hg : N.a2 + N.h2 ≤ 1) (hq : 0 < g5 N) (hL : N.h0 < -N.a0) : False := by
-  have H := cvx_of N ha2 hb0
-  have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  have hgl : 0 < 1 + -N.a2 - N.h2 := by
-    refine lt_of_le_of_ne (by linarith) fun h => ?_
-    unfold g5 at hq
-    rw [show 1 - N.h2 = N.a2 by linarith] at hq
-    nlinarith [mul_nonneg (neg_pos.2 ha2).le (sub_nonneg.2 h1), mul_pos (neg_pos.2 N.ha0) (neg_pos.2 ha2)]
-  have hq' : 0 < -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) := by unfold g5 at hq; linarith
-  have h46 : x 4 - x 6 = Y N 0 N.t 0 := by
-    have h6 : x 6 - x 1 = N.s • (x 4 - x 1) + N.t • (x 5 - x 1) := by nf29_vec N
-    rw [show x 4 - x 6 = (x 4 - x 1) - (x 6 - x 1) by abel, h6, hs]; unfold Y; module
-  have r : 0 ≤ ⟪x 3 - x 4, Y N 0 N.t 0⟫ := by
-    generalize -N.a0 = a, N.b0 = b, N.h0 = h, -N.a2 = c, -N.b2 = e, N.h2 = k, N.s = s, N.t = t at L H hs hL hgl hq' ⊢
-    subst hs
-    have ht := H.ht
-    have i1 := mul_pos (add_pos H.ha H.hh) (sub_pos.2 hL)
-    have i2 := mul_pos H.ha (sub_pos.2 hL)
-    have i3 := mul_pos ht (sub_pos.2 hL)
-    have i4 := mul_pos H.x0F4 ht
-    have i5 := mul_pos hq' ht
-    have i6 := mul_pos H.ha ht
-    have i7 := mul_pos H.hk ht
-    have i8 := mul_pos hgl ht
-    refine row_gen N hN ha2 hb0 L 0 (v := ![0, t, 0]) (d := ![2 * a, 0, -(a + h)]) (fun i => ?_) 3
-    fin_cases i
-    · left; simp [rimSgn, ffp]; linarith
-    · right; constructor
-      · simp [rimSgn, ffp]
-      · simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · right; constructor
-      · simp [rimSgn, ffp]
-      · simp [rimSgn, ffp]; linarith [H.ha, H.hh]
-    · left; simp [rimSgn, ffp]; linarith
-    · right; constructor
-      · simp [rimSgn, ffp]
-      · simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-  rw [← h46, show x 3 - x 4 = (x 3 - x 6) - (x 4 - x 6) by abel, inner_sub_left] at r
-  have hB : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  linarith [hOB.1]
-
-/-- The case `a ≤ h`: the rim 01463 along the edge 15, off `⟪U, B⟫ = 0`. -/
-theorem s1_lex_of_ge (N : NF29 x) (hb0 : 0 < N.b0) (hs : N.s = 1) (h1 : N.h0 ≤ 1) (hg : 0 < g5 N) (hL : -N.a0 ≤ N.h0)
-    (hUB : ⟪x 3 - x 6, x 4 - x 6⟫ < 0) : LexAny29 (s0x_fac29 N.facets) := by
-  by_contra hn
-  have hD := stageG_D2pos N
-  set F := s0x_fac29 N.facets with hF
-  have z1 : ⟪F.N 1, x 1 - x 5⟫ = 0 := edge_zero F 1 (by decide) (by decide)
-  have z5 : ⟪F.N 5, x 1 - x 5⟫ = 0 := edge_zero F 5 (by decide) (by decide)
-  have z7 : ⟪F.N 7, x 1 - x 5⟫ = 0 := by rw [hF, facing_eq, slk15_7, hs]; ring
-  have p2 : 0 < ⟪F.N 2, x 1 - x 5⟫ := by rw [hF, facing_eq, slk15_2]; exact mul_pos hD hg
-  obtain ⟨ε, hε, he⟩ : ∃ ε : ℝ, 0 < ε ∧ 0 < 1 - ε * (-N.a0 - N.h0) := by
-    refine ⟨1 / (|-N.a0 - N.h0| + 1), by positivity, ?_⟩
-    have h1 : 0 < |-N.a0 - N.h0| + 1 := by positivity
-    rw [sub_pos, div_mul_eq_mul_div, one_mul, div_lt_one h1]
-    linarith [le_abs_self (-N.a0 - N.h0)]
-  have e1 : ⟪F.N 1, (x 4 - x 1) + ε • (x 0 - x 1)⟫ < 0 := by
-    rw [inner_add_right, real_inner_smul_right, edge_zero F 1 (i := 0) (j := 1) (by decide) (by decide)]
-    linarith [edge_neg F 1 (i := 4) (j := 1) (by decide) (by decide)]
-  have e5 : ⟪F.N 5, (x 4 - x 1) + ε • (x 0 - x 1)⟫ < 0 := by
-    rw [inner_add_right, real_inner_smul_right, edge_zero F 5 (i := 4) (j := 1) (by decide) (by decide)]
-    nlinarith [edge_neg F 5 (i := 0) (j := 1) (by decide) (by decide)]
-  have e7 : 0 < ⟪F.N 7, (x 4 - x 1) + ε • (x 0 - x 1)⟫ := by
-    rw [inner_add_right, real_inner_smul_right, hF, facing_eq, facing_eq, slk_346, slk_346, slk_346]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, hs]
-    have := mul_pos hD (mul_pos N.ht he)
+private theorem scalar_false (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (L : Lt N a b h c e k 1 t) (H : Cvx a b h c e k 1 t) (G : Gram x R u d n m z)
+    (hd : 0 < d) (hdet : 0 < R * d - u * u) (h1 : h ≤ 1) (hq : c * (1 - h) < a * (1 - k)) (hUB : 0 ≤ m - u - t * d)
+    (hUC : -(n - R - t * u) + (1 - t) * (m - u - t * d) ≤ 0)
+    (hUU : m - u - t * d = 0 → 0 < z - n - (n - R - t * u) - t * m) : False := by
+  have hh := H.hh; have hc := H.hc; have ha := H.ha; have ht := H.ht; have hk := H.hk; have hb := H.hb; have h4 := H.x0F4
+  have hk1 : k < 1 := sub_pos.1 (pos_of_mul_pos_right (by linarith [mul_nonneg hc.le (sub_nonneg.2 h1)] : 0 < a * (1 - k)) ha.le)
+  have p1 := mul_pos hb hd
+  have p2 := mul_pos ht hd
+  have p3 := mul_nonneg hh.le hUB
+  have p4 := mul_pos hh p2
+  rcases lt_or_ge h a with hL | hL
+  · have hU : ∀ i ∈ ({0, 2, 4, 6} : Finset (Fin 9)),
+        LexPos3 (ffp a b h c e k 1 t 0 1 0 i) (ffp a b h c e k 1 t (2 * a) 0 (-(a + h)) i) (ffp a b h c e k 1 t 0 0 0 i) := by rim_lex []
+    have hD : ∀ i ∈ ({1, 3, 5, 7, 8} : Finset (Fin 9)),
+        LexPos3 (-ffp a b h c e k 1 t 0 1 0 i) (-ffp a b h c e k 1 t (2 * a) 0 (-(a + h)) i) (-ffp a b h c e k 1 t 0 0 0 i) := by
+      rim_lex [mul_pos (sub_pos.2 hL) ha, mul_pos (sub_pos.2 hL) hh, mul_pos (sub_pos.2 hL) ht]
+    rcases lt_or_ge (a * u) (b * d + h * m) with g | g
+    · exact rimG hn L G (0, 1, 0) (2 * a, 0, -(a + h)) (0, 0, 0) 4 [0, 1] [4, 3] _ _ hU hD (by rim_lex []) (by rim_lex [])
+    · have hu : 0 < u := pos_of_mul_pos_right (by linarith : 0 < (a - h) * u) (sub_pos.2 hL).le
+      exact rimG hn L G (0, 1, 0) (2 * a, 0, -(a + h)) (0, 0, 0) 4 [3, 0] [1, 4] _ _ hU hD (by rim_lex []) (by rim_lex [])
+  -- `⟪x 1, Y⟫ ≥ ⟪x 0, Y⟫` only below `x 3`
+  have h03 : b * d + h * m ≤ a * u → u < 0 ∧ a * u - b * d - h * m < -m := fun g => by
+    have hu : u < 0 := by by_contra! hu; linarith [mul_nonneg (sub_nonneg.2 hL) hu]
+    have hm : m < 0 := by by_contra! hm; linarith [mul_nonneg hh.le hm, mul_neg_of_pos_of_neg ha hu]
+    exact ⟨hu, by linarith [mul_nonpos_of_nonneg_of_nonpos (sub_nonneg.2 h1) hm.le, mul_neg_of_pos_of_neg ha hu]⟩
+  have hU : ∀ i ∈ ({0, 2, 4, 6, 7} : Finset (Fin 9)),
+      LexPos3 (ffp a b h c e k 1 t 0 1 0 i) (ffp a b h c e k 1 t 0 0 (-1) i) (ffp a b h c e k 1 t 0 0 0 i) := by rim_lex []
+  have hD : ∀ i ∈ ({1, 3, 5, 8} : Finset (Fin 9)),
+      LexPos3 (-ffp a b h c e k 1 t 0 1 0 i) (-ffp a b h c e k 1 t 0 0 (-1) i) (-ffp a b h c e k 1 t 0 0 0 i) := by rim_lex []
+  rcases hUB.lt_or_eq with hUB | hUB
+  · rcases lt_or_ge (a * u) (b * d + h * m) with g | g
+    · exact rimG hn L G (0, 1, 0) (0, 0, -1) (0, 0, 0) 5 [0, 1] [4, 6, 3] _ _ hU hD (by rim_lex []) (by rim_lex [])
+    · obtain ⟨hu, h03⟩ := h03 g
+      exact rimG hn L G (0, 1, 0) (0, 0, -1) (0, 0, 0) 5 [1, 4] [6, 3, 0] _ _ hU hD (by rim_lex []) (by rim_lex [])
+  rcases lt_or_ge (-a * u + b * d + h * m) m with g0 | g0
+  · have g : a * u < b * d + h * m := not_le.1 fun g => by linarith [(h03 g).2]
+    exact rimG hn L G (0, 1, 0) (0, 0, -1) (0, 0, 0) 5 [3, 0, 1] [4, 6] _ _ hU hD (by rim_lex []) (by rim_lex [])
+  have hUU := hUU hUB.symm
+  have hU : ∀ i ∈ ({0, 1, 2, 4, 6} : Finset (Fin 9)),
+      LexPos3 (ffp a b h c e k 1 t 0 1 0 i) (ffp a b h c e k 1 t 1 t (-1) i) (ffp a b h c e k 1 t 1 (t - 1) 0 i) := by
+    rcases hL.lt_or_eq with hL | hL <;> rim_lex []
+  have hD : ∀ i ∈ ({3, 5, 7, 8} : Finset (Fin 9)),
+      LexPos3 (-ffp a b h c e k 1 t 0 1 0 i) (-ffp a b h c e k 1 t 1 t (-1) i) (-ffp a b h c e k 1 t 1 (t - 1) 0 i) := by rim_lex []
+  rcases g0.lt_or_eq with g0 | g0
+  · exact rimG hn L G (0, 1, 0) (1, t, -1) (1, t - 1, 0) 5 [0, 3, 4] [1, 5] _ _ hU hD (by rim_lex []) (by rim_lex [])
+  have q1 := mul_nonneg (sub_nonneg.2 h1) hUU.le
+  have q2 := mul_nonneg (by linarith : 0 ≤ 1 + a - h) (by linarith [congrArg ((1 - t) * ·) hUB] : 0 ≤ n - R - t * u)
+  by_cases hw : 0 < (1 - h) * (z - n - (n - R - t * u) - t * m) + (1 + a - h) * (n - R - t * u)
+  · exact rimG hn L G (0, 1, 0) (1, t, -1) (1, t - 1, 0) 5 [0, 3, 4] [1, 5] _ _ hU hD (by rim_lex [congrArg (b * ·) hUB, congrArg (t * ·) hUB]) (by rim_lex [])
+  obtain rfl : h = 1 := by
+    have := (mul_eq_zero.1 (by linarith : (1 - h) * (z - n - (n - R - t * u) - t * m) = 0)).resolve_right hUU.ne'
     linarith
-  obtain ⟨i, j, l, r, hij, hjl, hlr, hr5, hc⟩ := exists_sep F hn (k := 5) (by norm_num)
-    (c := (![0, 1, 4, 6, 3] : ZMod 5 → Fin 7))
-    (by have h : Function.Injective (![0, 1, 4, 6, 3] : Fin 5 → Fin 7) := by decide
-        exact h) (U := {0, 2, 4, 7}) (Dn := {1, 3, 5, 8})
-    (by unfold S0xCycUD; decide) (x 1 - x 5) ((x 4 - x 1) + ε • (x 0 - x 1)) 0
-    (by
-      intro t ht
-      fin_cases t <;> first
-        | exact absurd ht (by decide)
-        | exact Or.inl (edge_pos F _ (by decide) (by decide))
-        | exact Or.inl p2
-        | exact Or.inr ⟨z7, Or.inl e7⟩)
-    (by
-      intro t ht
-      fin_cases t <;> first
-        | exact absurd ht (by decide)
-        | exact Or.inl (neg_pos.2 (edge_neg F _ (by decide) (by decide)))
-        | exact Or.inr ⟨by rw [neg_eq_zero]; exact z1, Or.inl (neg_pos.2 e1)⟩
-        | exact Or.inr ⟨by rw [neg_eq_zero]; exact z5, Or.inl (neg_pos.2 e5)⟩)
-  have r6 : x 4 - x 6 = N.t • (x 1 - x 5) := by
-    rw [N.x6, N.x1, N.x4, N.x5, hs]; simp only [nfP]; module
-  have hp : 0 < ⟪x 1 - x 5, x 1 - x 5⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have k46 : ⟪x 6, x 1 - x 5⟫ < ⟪x 4, x 1 - x 5⟫ := by
-    have h := mul_pos N.ht hp
-    rw [← real_inner_smul_left, ← r6, inner_sub_left] at h
-    linarith
-  have k36 : ⟪x 3, x 1 - x 5⟫ < ⟪x 6, x 1 - x 5⟫ := by
-    rw [r6, real_inner_smul_right] at hUB
-    have h := neg_of_mul_neg_right hUB N.ht.le
-    rw [inner_sub_left] at h
-    linarith
-  have r0 : x 0 - x 1 = N.h0 • (x 3 - x 4) - N.b0 • (x 1 - x 5) + (-N.a0 - N.h0) • (x 1 - x 4) := by
-    rw [N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
-  have z0 : ⟪x 0, x 1 - x 5⟫ - ⟪x 1, x 1 - x 5⟫ = N.h0 * (⟪x 3, x 1 - x 5⟫ - ⟪x 4, x 1 - x 5⟫) - N.b0 * ⟪x 1 - x 5, x 1 - x 5⟫ +
-      (-N.a0 - N.h0) * (⟪x 1, x 1 - x 5⟫ - ⟪x 4, x 1 - x 5⟫) := by
-    have h := congrArg (fun y => ⟪y, x 1 - x 5⟫) r0
-    simp only [inner_add_left, inner_sub_left, real_inner_smul_left] at h ⊢
-    linarith
-  have bad : ⟪x 1, x 1 - x 5⟫ ≤ ⟪x 0, x 1 - x 5⟫ → ⟪x 3, x 1 - x 5⟫ ≤ ⟪x 0, x 1 - x 5⟫ → ⟪x 1, x 1 - x 5⟫ ≤ ⟪x 4, x 1 - x 5⟫ → False := by
-    intro m1 m2 m3
-    linarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 m1), mul_nonneg (neg_pos.2 N.ha0).le (sub_nonneg.2 m3), mul_pos hb0 hp,
-      mul_nonneg N.hh0.le (sub_nonneg.2 m2)]
-  have hcase : (i = 0 ∧ j = 1 ∧ l = 2 ∧ r = 3) ∨ (i = 0 ∧ j = 1 ∧ l = 2 ∧ r = 4) ∨
-      (i = 0 ∧ j = 1 ∧ l = 3 ∧ r = 4) ∨ (i = 0 ∧ j = 2 ∧ l = 3 ∧ r = 4) ∨
-      (i = 1 ∧ j = 2 ∧ l = 3 ∧ r = 4) := by omega
-  rcases hcase with ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ |
-    ⟨rfl, rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ <;>
-  · rcases hc with hc | hc <;>
-    · obtain ⟨m1, m2, m3, m4⟩ := key_of_not_clause hc
-      have m1 : ⟪x _, x 1 - x 5⟫ ≤ ⟪x _, x 1 - x 5⟫ := key_base m1
-      have m2 : ⟪x _, x 1 - x 5⟫ ≤ ⟪x _, x 1 - x 5⟫ := key_base m2
-      have m3 : ⟪x _, x 1 - x 5⟫ ≤ ⟪x _, x 1 - x 5⟫ := key_base m3
-      have m4 : ⟪x _, x 1 - x 5⟫ ≤ ⟪x _, x 1 - x 5⟫ := key_base m4
-      simp at m1 m2 m3 m4
-      first
-        | linarith
-        | exact bad (by linarith) (by linarith) (by linarith)
+  have hUX := (mul_eq_zero.1 (by linarith : (1 + a - 1) * (n - R - t * u) = 0)).resolve_left (by linarith)
+  have hW : 0 < a * R - b * u := pos_of_mul_pos_right (by linarith [mul_pos ha hdet, congrArg (u * ·) g0] : 0 < d * (a * R - b * u)) hd.le
+  have q3 := mul_pos (sub_pos.2 hk1) ha
+  have q4 : 0 < (k - c) * (a * R - b * u) := mul_pos (by linarith [mul_nonneg hk.le (sub_nonneg.2 hL)]) hW
+  have q5 : a * n - b * m = a * R - b * u := by linarith [congrArg (a * ·) hUX, congrArg (b * ·) hUB, congrArg (t * ·) g0]
+  exact rimG hn L G (a, -b, 0) (0, 0, -1) (0, 0, 0) 4 [3, 5] [1, 2] {0, 1, 2, 3} {4, 5, 6, 7, 8} (by rim_lex [mul_pos ha H.he, mul_pos hb hc])
+    (by rim_lex [mul_pos hb hk, mul_pos hb hc, mul_pos ha H.he, mul_pos hb (sub_pos.2 hk1), mul_pos ha ht, H.x0F8]) (by rim_lex []) (by rim_lex [congrArg (k * ·) q5, congrArg (e * ·) g0])
 
-/-- **Wall S1**: `s = 1` and `0 < q` only with `a ≤ h` and `⟪U, B⟫ = 0`. -/
-def WallS1N (x : Fin 7 → ℝ³) (N : NF29 x) : Prop :=
-  N.s = 1 → -N.a2 * (1 - N.h0) < -N.a0 * (1 - N.h2) → -N.a0 ≤ N.h0 ∧ ⟪x 3 - x 6, x 4 - x 6⟫ = 0
+/-- **Wall Q1**: `q ≤ 0` at `s = 1`. -/
+def WallQ1N (N : NF29 x) : Prop := N.s = 1 → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0)
 
-theorem wallS1_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hg : N.a2 + N.h2 ≤ 1) : WallS1N x N := by
-  intro hs hq
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hq' : 0 < g5 N := by unfold g5; linarith
-  have hL : -N.a0 ≤ N.h0 := not_lt.1 fun h => s1_false_of_lt N hN hD.ha2 hD.hb0 hD.hOB hs h1 hg hq' h
-  refine ⟨hL, le_antisymm hD.hOB.1 (not_lt.1 fun h => ?_)⟩
-  exact hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (s1_lex_of_ge N hD.hb0 hs h1 hq' hL h))
-
-end geom
+theorem wallQ1_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) : WallQ1N N := by
+  intro hs
+  by_contra! hq
+  have H := cvx_of N hD.ha2 hD.hb0
+  have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 1 N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, hs.symm, rfl⟩
+  have G : Gram x _ _ _ _ _ _ := ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩
+  rw [hs] at H
+  obtain ⟨hd, hdet⟩ := G.det_pos N
+  obtain ⟨c1, c2, -, -, c5⟩ := G.corner L
+  have hUB := c1 ▸ hD.hOB.1
+  have hUC := c2 ▸ hD.hOB.2.1
+  have hU : 0 < ⟪x 3 - x 6, x 3 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
+  rw [c5] at hU
+  exact scalar_false (fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)) L H G hd hdet (Minimality.SlabH0.h0_le_one N hN hD) hq
+    (nonneg_of_mul_nonneg_right (by linarith) H.ht) (by linarith) fun h => by linarith [congrArg (N.t * ·) h]
 
 end Minimality.H29.TieS1

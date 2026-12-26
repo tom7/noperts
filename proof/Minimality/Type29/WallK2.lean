@@ -5,7 +5,7 @@ public import Minimality.Type29.TieHK
 /-!
 # Type 29: pure-algebra walls from `FarFails`
 
-On the main cell with `FarFails` (`WallFar.FarFails`), proves in the original letters
+On the main cell with `FarFails` (`Consolidate.FarFails`), proves in the original letters
 `(a b h c e k s t : ℝ)`:
 * `eK_lt_geh`: `e * K < (g + e) * h` (i.e. `R * Z < 1`).
 * `far_h_lt_K`: `h < K` (i.e. `Z > 1`).

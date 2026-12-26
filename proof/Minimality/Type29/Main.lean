@@ -13,15 +13,11 @@ public import Minimality.Type29.ChamberHA
 public import Minimality.Type29.TieS1
 public import Minimality.Type29.ChamberGA
 public import Minimality.Type29.Transport
-public import Minimality.Type29.ChamberB
 public import Minimality.Type29.ChamberJ
-public import Minimality.Type29.TieS1b
 public import Minimality.Type29.FarRegion
 public import Minimality.Type29.PlanarRegion
 public import Minimality.Type29.WallOrd
-public import Minimality.Type29.TieS1c
 public import Minimality.Type29.WallM
-public import Minimality.Type29.WallH4
 public import Minimality.Type29.WallCK
 public import Minimality.Type29.WallE01
 public import Minimality.Type29.OrdStrict
@@ -70,19 +66,14 @@ private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsF
   have hWs := Chamber.walls_of N hN hD (not_cellV_of_genResid N hD hR) ht ha
   have hWM := ChamberMH.wallMH_of N hN hD hC ht ha hP1
   have hWA := ChamberHA.wallHA_of N hN hD ht ha hP1 hWM
-  have hWS := TieS1.wallS1_of N hN hD ha
   have hWG := ChamberGA.wallGA_of N hN hD hC ht ha hP1 hE36 hWA
-  have hWB := ChamberB.wallB_of N hN hD ht hWM hWA hWG
   have hWJ := ChamberJ.wallJ_of N hN hD ht ha hWM hWA
-  have hWT := TieS1b.wallS1b_of N hN hD hWS
   have hOr := WallOrd.wallOrd_of N hN hD ht hC hW5 hWM hWA
-  have hQ1 := TieS1c.wallQ1_of N hN hD hWS hWT
-  have hWH4 := WallH4.wallH4_of N hN hD hP2 hWA hWB
+  have hQ1 := TieS1.wallQ1_of N hN hD
   have hWC := WallCK.wallCKN_of hN hD ht ha hC hP1
   have hWE01 := WallE01.wallE01_of N hN hD hWA hWC
   have hWOS := OrdStrict.wallOrdS_of N hN hD hOr hWM hWA
-  have hWH4S := Tie356.wallH4S_of N hN hD ht hWA hWH4
-  have hH4U := WallH4U.wallH4U_of N hN hD ht hP2 hWA hWH4S
+  have hH4U := WallH4U.wallH4U_of N hN hD ht hP2 hWA
   have hUU := WallH4U.wallUU_of N hN hD hP2 hWA hH4U
   have hGN := WallA185.wallGN_of N hN hD ht hWM hWA hWG hWOS hWC hH4U hUU
   exact Final.stageG_false hN hD hC hT.h0 ht hP2 hWs hWM hWA hWG hWJ hQ1 hWC hWE01 hWOS hH4U hUU hGN

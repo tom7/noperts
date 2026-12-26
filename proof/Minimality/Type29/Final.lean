@@ -2,7 +2,7 @@ module
 
 public import MathlibSubset
 public import Minimality.Type29.TieHK
-public import Minimality.Type29.TieS1c
+public import Minimality.Type29.TieS1
 public import Minimality.Type29.WallP3
 public import Minimality.Type29.WallS1J
 
@@ -25,8 +25,8 @@ open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
 open Minimality.H29.RimCerts
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU Minimality.H29.WallFar Minimality.H29.WallCK Minimality.H29.TieHK Minimality.H29.Coverage2 Minimality.H29.PlanarS
-open Minimality.H29.WallE01 Minimality.H29.OrdStrict Minimality.H29.Tie356 Minimality.H29.PlanarS Minimality.H29.Consolidate Minimality.H29.WallH4U Minimality.H29.PlanarRegion Minimality.H29.Consolidate Minimality.H29.Transport Minimality.H29.PlanarS
+open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallCK Minimality.H29.TieHK Minimality.H29.Coverage2 Minimality.H29.PlanarS
+open Minimality.H29.WallE01 Minimality.H29.OrdStrict Minimality.H29.Tie356 Minimality.H29.PlanarS Minimality.H29.Consolidate Minimality.H29.WallH4U Minimality.H29.PlanarRegion Minimality.H29.Transport
 
 namespace Minimality.H29.Final
 
@@ -36,7 +36,7 @@ variable {x : Fin 7 → ℝ³}
 theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (hC : ¬ CellIII N) (h1 : N.h0 ≤ 1) (ht : N.t < 1) (hP2 : Planes.P356N N)
     (hWs : Chamber.WallsN N) (hWM : ChamberMH.WallMHN N) (hWA : ChamberHA.WallHAN N)
-    (hWG : ChamberGA.WallGAN N) (hWJ : ChamberJ.WallJN N) (hQ1 : TieS1c.WallQ1N N)
+    (hWG : ChamberGA.WallGAN N) (hWJ : ChamberJ.WallJN N) (hQ1 : TieS1.WallQ1N N)
     (hWC : WallCK.WallCKN N) (hWE01 : WallE01.WallE01N N)
     (hWOS : OrdStrict.WallOrdSN N)
     (hH4U : WallH4UN N) (hUU : WallH4U.WallUUN N) (hGN : WallA185.WallGNN N) : False := by
