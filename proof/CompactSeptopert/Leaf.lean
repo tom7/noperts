@@ -11,6 +11,7 @@ public import CompactSeptopert.Defs
 `∑ lam k • d k = 0` exclude a passage if, in the weighted sum, the inner vertices reach the outer supports.
 
 `good_of_gap`: the case `d k = n × c k` with `∑ c k = 0`; the condition is `0 ≤ gap`.
+`good_of_gap_pos`: if `0 < gap`, nothing else is needed. `good_identity`: the identity isn't a passage.
 -/
 
 namespace CompactSeptopert
@@ -77,6 +78,35 @@ theorem good_of_gap {ι : Type*} [Fintype ι] {n : Fin 3 → ℝ} {q₀ : ℝ} {
   · simp only [one_smul]; rw [← map_sum, hc, map_zero]
   · obtain ⟨k, hk⟩ := hpos; exact ⟨k, one_pos, hk⟩
   · simp only [one_mul]; unfold gap at h; linarith
+
+/-- If the gap is positive, then some direction isn't 0. -/
+theorem good_of_gap_pos {ι : Type*} [Fintype ι] {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ} (c : ι → Fin 3 → ℝ) (s : ι → Fin 7)
+    (hc : ∑ k, c k = 0) (h : 0 < gap c s n q₀ u) : Good n q₀ u := by
+  refine good_of_gap c s hc ?_ h.le
+  by_contra h0
+  push Not at h0
+  have H0 : H 0 = 0 := le_antisymm (H_le fun j => by simp) (by simpa using le_H 0 0)
+  unfold gap at h
+  simp only [h0, zero_dotProduct, H0, Finset.sum_const_zero, mul_zero, sub_zero, lt_irrefl] at h
+
+/-- The identity isn't a passage: a vertex that is extreme in the direction `d` doesn't move, for `d` and for `-d`. -/
+theorem good_identity (n : Fin 3 → ℝ) (q₀ : ℝ) : Good n q₀ 0 := by
+  rintro ⟨τ, h⟩
+  have key : ∀ d : Fin 3 → ℝ, d ⬝ᵥ n = 0 → d ≠ 0 → d ⬝ᵥ τ < 0 := by
+    intro d hn hd
+    obtain ⟨i, hi⟩ := Finite.exists_max fun j : Fin 7 => d ⬝ᵥ vR j
+    obtain ⟨j, hj⟩ := h d hn hd i
+    have := mul_le_mul_of_nonneg_left (hi j) (sq_nonneg q₀)
+    simp only [turn, qsq, zero_dotProduct, dotProduct_zero, map_zero, LinearMap.zero_apply, mul_zero, sub_zero, add_zero, smul_zero, dotProduct_smul, smul_eq_mul] at hj this
+    linarith
+  obtain ⟨d, hn, hd⟩ : ∃ d : Fin 3 → ℝ, d ⬝ᵥ n = 0 ∧ d ≠ 0 := by
+    by_cases h0 : n 0 = 0
+    · exact ⟨![1, 0, 0], by simp [dotProduct, Fin.sum_univ_three, h0], fun h => by simpa using congrFun h 0⟩
+    · exact ⟨![-n 1, n 0, 0], by simp [dotProduct, Fin.sum_univ_three]; ring, fun h => h0 (by simpa using congrFun h 1)⟩
+  have h1 := key d hn hd
+  have h2 := key (-d) (by rw [neg_dotProduct, hn, neg_zero]) (neg_ne_zero.mpr hd)
+  rw [neg_dotProduct] at h2
+  linarith
 
 /-- The support function is sublinear. -/
 theorem H_sum_le {κ : Type*} (S : Finset κ) (w : κ → ℝ) (hw : ∀ i ∈ S, 0 ≤ w i) (d : κ → Fin 3 → ℝ) :

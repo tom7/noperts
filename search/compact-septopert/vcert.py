@@ -21,9 +21,9 @@ O=(0,)*5
 con=lambda c:{O:F(c)} if c else {}
 dot=lambda a,b:add(add(mul(a[0],b[0]),mul(a[1],b[1])),mul(a[2],b[2]))
 cr=lambda a,b:[add(mul(a[(i+1)%3],b[(i+2)%3]),mul(a[(i+2)%3],b[(i+1)%3]),-1) for i in range(3)]
-def bern_ok(p,box):
+def bern_ok(p,box,up=0):
     if not p: return True,F(0)
-    d=[max(e[i] for e in p) for i in range(5)]
+    d=[max(e[i] for e in p)+up for i in range(5)] # (up: write p with a higher degree; the test gets weaker)
     # substitute x=lo+w y, then power -> Bernstein, one variable at a time (sparse dict)
     q=p
     for i in range(5):
@@ -76,7 +76,7 @@ for f in sys.argv[1:]:
             for g,l in zip(C['g'],a[1+4*k:]):
                 assert l>=0;val=add(val,g,-l)
             if any(any(x) for x in S.values()): ok=False
-            ok&=bern_ok(val,box)[0]
+            ok&=any(bern_ok(val,box,u)[0] for u in range(3))
             if not nt: triv+=1
             if not ok: bad+=1;print('BAD',C['name'],box,t)
 print('leaves',tot,'bad',bad,'outside',nx,'without a strict support',triv)

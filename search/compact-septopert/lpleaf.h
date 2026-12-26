@@ -25,10 +25,11 @@ struct Simplex{int m,nc,W;std::vector<double>a;std::vector<int>bas;double*row(in
  int run(int k,int lim,int maxit){int rh=nc+m;for(int it=0;it<maxit;it++){double*O=row(m+k);int c=-1;double b=-1e-10;for(int j=0;j<lim;j++)if(O[j]<b){b=O[j];c=j;}if(c<0)return it;int r=-1;double q=1e300,pv=0;for(int i=0;i<m;i++){double x=row(i)[c];if(x>1e-9){double t=row(i)[rh]/x;if(t<q-1e-13||(t<q+1e-13&&x>pv)){q=t;r=i;pv=x;}}}if(r<0)return -1;pivot(r,c);}return -2;}
 };
 // returns t (or -1e9 on failure); c filled
-static double solveLeaf(const Leaf&L,V3*c,double*pen=nullptr){
+// off: bit s set forces c_s = 0
+static double solveLeaf(const Leaf&L,V3*c,double*pen=nullptr,int off=0){
  int nv=L.views.size(),nr=L.rows.size(),npn=L.pens.size(),np=L.np;int rows=1+3*NV+NV*nv+np;
  // columns: mu[s][v][j] (or for contact views: mu>=0 for h_s - c.Z_j>=0 for all j and one free-sign: h_s <= c.Z_s), eq, nu, pi, slack(pen), y+-, z+-
- static thread_local Simplex S;int nmu=NV*nv*NV,nct=0;for(auto&v:L.views)if(v.contact)nct+=NV;int neq=L.eq.size()*NV*NV;int nc=nmu+nct+neq+nr+npn+np+6+2;S.init(rows,nc);int rh=nc+rows;
+ static thread_local Simplex S;int nmu=NV*nv*NV,nct=0;for(auto&v:L.views)if(v.contact)nct+=NV;int neq=L.eq.size()*NV*NV;int nc=nmu+nct+neq+nr+npn+np+6+2+6*__builtin_popcount(off);S.init(rows,nc);int rh=nc+rows;
  auto rc=[&](int s,int i){return 1+3*s+i;};auto rhh=[&](int s,int v){return 1+3*NV+s*nv+v;};auto rp=[&](int p){return 1+3*NV+NV*nv+p;};
  int col=0;auto A=[&](int r,int cc)->double&{return S.a[r*(size_t)S.W+cc];};
  for(int s=0;s<NV;s++)for(int v=0;v<nv;v++)for(int j=0;j<NV;j++,col++){for(int i=0;i<3;i++)A(rc(s,i),col)=-L.views[v].Z[j][i];A(rhh(s,v),col)=1;}
@@ -38,6 +39,7 @@ static double solveLeaf(const Leaf&L,V3*c,double*pen=nullptr){
  for(auto&G:L.pens){for(int s=0;s<NV;s++){for(int i=0;i<3;i++)A(rc(s,i),col)=-G.Gc[s][i];A(rhh(s,G.v),col)=-G.gh;}A(rp(G.p),col)=1;col++;}
  for(int p=0;p<np;p++,col++)A(rp(p),col)=1; // sum <= 0  -> slack
  for(int i=0;i<3;i++)for(int sg=1;sg>=-1;sg-=2,col++)for(int s=0;s<NV;s++)A(rc(s,i),col)=sg;
+ for(int s=0;s<NV;s++)if(off>>s&1)for(int i=0;i<3;i++)for(int sg=1;sg>=-1;sg-=2,col++)A(rc(s,i),col)=sg;
  int zc=col;for(int sg=1;sg>=-1;sg-=2,col++){for(int s=0;s<NV;s++)A(rhh(s,0),col)=-sg;for(int p=L.nq;p<np;p++)A(rp(p),col)=-sg;}
  (void)nu0;
  // disallow inner vertices: drop rows for c_s? emulate by a free column: c_s = 0

@@ -76,9 +76,9 @@ def exs (kind : ℕ) (σ : ℤ) (μ : Mul) (ν : ℕ → ℕ → ℤ) (ch : ℕ 
 def tE (kind r : ℕ) : ℕ := if kind = 0 then 16384 else r
 def rE (kind r : ℕ) : ℕ := if kind = 0 then r else 16384
 
-/-- The integer inequalities of a leaf. -/
+/-- The integer inequalities of a leaf. The `- 1` in the coefficient of `r²` makes them strict where `r` isn't 0. -/
 def LeafOK (f kind : ℕ) (σ : ℤ) (pv qv : ℕ → ℤ) (a0 a1 b0 b1 r0 r1 : ℕ) : Prop :=
-  ∃ μ : Mul, μ.Valid ∧ ∃ γ : ℕ → ℕ → ℤ, (∀ i, ∑ s ∈ Finset.range 8, γ i s = 0) ∧ (∃ i < 3, ∃ s < 8, ∀ v < 4, 0 < dd (nu f pv qv) γ i s v) ∧
+  ∃ μ : Mul, μ.Valid ∧ ∃ γ : ℕ → ℕ → ℤ, (∀ i, ∑ s ∈ Finset.range 8, γ i s = 0) ∧
     ∃ m : ℕ → ℕ → ℤ, (∀ s < 8, ∀ v < 4, ∀ j < 8, dd (nu f pv qv) γ 0 s v * vt 0 j + dd (nu f pv qv) γ 1 s v * vt 1 j + dd (nu f pv qv) γ 2 s v * vt 2 j ≤ m s v) ∧
       ∀ k < 4, ∀ j < 3, ∀ c < 4, ∀ v < 4,
         (T3 (rE kind r0) (rE kind r1) (rE kind r0) (rE kind r1) j : ℤ) *
@@ -89,7 +89,7 @@ def LeafOK (f kind : ℕ) (σ : ℤ) (pv qv : ℕ → ℤ) (a0 a1 b0 b1 r0 r1 : 
             T3 (tE kind r0) (tE kind r1) (rE kind r0) (rE kind r1) j *
               (exr kind σ μ (nu f pv qv) (fun v => qv v - pv v) (ca a0 a1 c) (cb b0 b1 c) v + cR σ (ww (nu f pv qv) γ) (ca a0 a1 c) (cb b0 b1 c) v) +
             T3 (rE kind r0) (rE kind r1) (rE kind r0) (rE kind r1) j *
-              (exs kind σ μ (nu f pv qv) (fun v => qv v - pv v) (ca a0 a1 c) (cb b0 b1 c) v +
+              (exs kind σ μ (nu f pv qv) (fun v => qv v - pv v) (ca a0 a1 c) (cb b0 b1 c) v - 1 +
                 cS (ww (nu f pv qv) γ) (fun v => ∑ s ∈ Finset.range 8, m s v) (ca a0 a1 c) (cb b0 b1 c) v))
 
 /-- The integer inequalities for a box outside of the cell. -/
@@ -353,23 +353,23 @@ theorem mults_spec {kind sg n0 n1 n2 nn P Q a0 a1 b0 b1 D : ℕ} {σ : ℤ} {ν 
   rw [show Nat.mod D 16 = D % 16 from rfl]
   generalize D % 16 = e at hw
   generalize Nat.shiftRight D 4 = C
-  generalize Nat.shiftRight D (Nat.add 23 (Nat.mul 6 e)) = D'
+  generalize Nat.shiftRight D (Nat.add 14 (Nat.mul 6 e)) = D'
   have p15 : 2 ^ e ≤ 2 ^ 15 := Nat.pow_le_pow_right (by norm_num) (by omega)
   have fl : ∀ i, fld C (Nat.add e 1) i < 2 * 2 ^ e := fun i => (fld_lt C (e + 1) i).trans_eq (by rw [pow_succ, mul_comm])
-  have hal : Nat.mod (Nat.shiftRight C (Nat.mul 6 (Nat.add e 1))) 8192 < 8192 := Nat.mod_lt _ (by norm_num)
-  have al_eq : ∀ x, Nat.add 4096 x = 4096 + x := fun _ => rfl
+  have hal : Nat.mod (Nat.shiftRight C (Nat.mul 6 (Nat.add e 1))) 16 < 16 := Nat.mod_lt _ (by norm_num)
+  have al_eq : ∀ x, Nat.add 6656 (Nat.mul 320 x) = 6656 + 320 * x := fun _ => rfl
   rw [al_eq]
-  generalize Nat.mod (Nat.shiftRight C (Nat.mul 6 (Nat.add e 1))) 8192 = al' at hal
+  generalize Nat.mod (Nat.shiftRight C (Nat.mul 6 (Nat.add e 1))) 16 = al' at hal
   have f0 := fl 0; have f1 := fl 1; have f2 := fl 2; have f3 := fl 3; have f4 := fl 4; have f5 := fl 5
   rw [show Nat.pow 2 e = 2 ^ e from rfl]
   generalize 2 ^ e = o at *
   generalize fld C (Nat.add e 1) 0 = y0 at *; generalize fld C (Nat.add e 1) 1 = y1 at *; generalize fld C (Nat.add e 1) 2 = y2 at *
   generalize fld C (Nat.add e 1) 3 = y3 at *; generalize fld C (Nat.add e 1) 4 = y4 at *; generalize fld C (Nat.add e 1) 5 = y5 at *
   intro h
-  let μ : Mul := ⟨(y0 : ℤ) - o, (y1 : ℤ) - o, (y2 : ℤ) - o, (y3 : ℤ) - o, y4, y5, 4096 + al'⟩
+  let μ : Mul := ⟨(y0 : ℤ) - o, (y1 : ℤ) - o, (y2 : ℤ) - o, (y3 : ℤ) - o, y4, y5, 6656 + 320 * al'⟩
   have hμ : μ.Valid := ⟨by show |(y0 : ℤ) - o| ≤ _; rw [abs_le]; constructor <;> omega, by show |(y1 : ℤ) - o| ≤ _; rw [abs_le]; constructor <;> omega,
     by show |(y2 : ℤ) - o| ≤ _; rw [abs_le]; constructor <;> omega, by show |(y3 : ℤ) - o| ≤ _; rw [abs_le]; constructor <;> omega,
-    by show y4 < _; omega, by show y5 < _; omega, by show 4096 ≤ 4096 + al'; omega, by show 4096 + al' < 12288; omega⟩
+    by show y4 < _; omega, by show y5 < _; omega, by show 4096 ≤ 6656 + 320 * al'; omega, by show 6656 + 320 * al' < 12288; omega⟩
   have v : ∀ y : ℕ, ((Nat.add y (Nat.mul N1 o) : ℕ) : ZMod M1) = (((y : ℤ) - o : ℤ) : ZMod M1) := fun y => by
     rw [natAdd, natMul, Nat.cast_add, Nat.cast_mul, N1_cast]; push_cast; ring
   have dv : ∀ y y' : ℕ, ((sb (Nat.add y (Nat.mul N1 o)) (Nat.add y' (Nat.mul N1 o)) : ℕ) : ZMod M1) = (((y : ℤ) - o - ((y' : ℤ) - o) : ℤ) : ZMod M1) := fun y y' => by
@@ -439,6 +439,12 @@ theorem cb_cast (a0 a1 : ℕ) : ((Nat.add (Nat.mul (Nat.add a0 nS) b0c) (Nat.mul
   unfold b1c b0c PR cb; push_cast; rw [X4_cast, X8_cast]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero]; norm_num; ring
 
+theorem m16_cast {y : ℕ} {f : ℕ → ℕ → ℤ} (h : (y : ZMod M1) = P16 f) : ((Nat.add m16 y : ℕ) : ZMod M1) = P16 fun c v => f c v - 1 := by
+  have e : ((m16 : ℕ) : ZMod M1) = P16 fun _ _ => -1 := by
+    unfold m16; rw [natMul, Nat.cast_mul, N1_cast, one16_cast]
+    unfold P16; simp only [Finset.sum_range_succ, Finset.sum_range_zero]; push_cast; ring
+  rw [natAdd, Nat.cast_add, e, h, P16_add]; congr 1; funext c v; ring
+
 theorem leaf_spec {f kind sg n0 n1 n2 a0 a1 b0 b1 r0 r1 p0 p1 q0 q1 D x2 xr y2 : ℕ} {σ : ℤ} {pv qv : ℕ → ℤ} {μ : Mul} (hk : kind < 2) (hσ : |σ| ≤ 1)
     (hsg : (sg : ZMod M1) = (σ : ZMod M1)) (hH : Hull p0 p1 q0 q1 pv qv)
     (h0 : (n0 : ZMod M1) = P4 (nu f pv qv 0)) (h1 : (n1 : ZMod M1) = P4 (nu f pv qv 1)) (h2 : (n2 : ZMod M1) = P4 (nu f pv qv 2))
@@ -466,19 +472,8 @@ theorem leaf_spec {f kind sg n0 n1 n2 a0 a1 b0 b1 r0 r1 p0 p1 q0 q1 D x2 xr y2 :
   have e2 : crb n0 C1 n1 C0 = dg (dd (nu f pv qv) γ 2) := crb_spec h0 h1 hγ.c0 hγ.c1 (bd' 2)
   rw [e0, e1, e2] at h
   unfold leaf2 at h
-  rw [Bool.and_eq_true] at h
-  obtain ⟨hnz, h⟩ := h
   obtain ⟨m, hm, bm, em⟩ := supp_spec (bd' 0) (bd' 1) (bd' 2)
-  refine ⟨μ, hμ, γ, hγ.sum, ?_, m, hm, ?_⟩
-  · have hks : Nat.mod (Nat.shiftRight D 16) 8 < 8 := Nat.mod_lt _ (by norm_num)
-    have : ∀ i, ∃ i' < 3, pick i (dg (dd (nu f pv qv) γ 0)) (dg (dd (nu f pv qv) γ 1)) (dg (dd (nu f pv qv) γ 2)) = dg (dd (nu f pv qv) γ i') := fun i => by
-      unfold pick; split
-      · exact ⟨0, by norm_num, rfl⟩
-      · exact ⟨1, by norm_num, rfl⟩
-      · exact ⟨2, by norm_num, rfl⟩
-    obtain ⟨i', hi', e⟩ := this (Nat.mod (Nat.shiftRight D 14) 4)
-    rw [e] at hnz
-    exact ⟨i', hi', _, hks, nonz_spec (bd' i') hks hnz⟩
+  refine ⟨μ, hμ, γ, hγ.sum, m, hm, ?_⟩
   · have hch : ∀ v < 4, |qv v - pv v| ≤ 32768 := fun v hv => by
       have a := abs_le.mp (hH.bp v hv); have b := abs_le.mp (hH.bq v hv); rw [abs_le]; constructor <;> linarith [a.1, a.2, b.1, b.2]
     have bx := fun c v (hv : v < 4) => ex_bd (kind := kind) hσ hμ (ν := nu f pv qv) (ch := fun v => qv v - pv v) (fun i => hν i v hv) (hch v hv) (ca_bd ha ha1 c) (cb_bd hb hb1 c)
@@ -495,8 +490,8 @@ theorem leaf_spec {f kind sg n0 n1 n2 a0 a1 b0 b1 r0 r1 p0 p1 q0 q1 D x2 xr y2 :
       (wx 0 0 (by norm_num) _ I0_eq) (wx 1 1 (by norm_num) _ I1_eq) (wx 2 2 (by norm_num) _ I2_eq) (wx 0 1 (by norm_num) _ I1_eq) (wx 1 0 (by norm_num) _ I0_eq)
       (wx 0 2 (by norm_num) _ I2_eq) (wx 2 0 (by norm_num) _ I0_eq) (wx 1 2 (by norm_num) _ I2_eq) (wx 2 1 (by norm_num) _ I1_eq) em (ca a0 a1) (cb b0 b1) hA hB ?_ ?_ ?_
       (fun _ v => ex2 kind μ (nu f pv qv) (fun v => qv v - pv v) v) (fun c v => exr kind σ μ (nu f pv qv) (fun v => qv v - pv v) (ca a0 a1 c) (cb b0 b1 c) v)
-      (fun c v => exs kind σ μ (nu f pv qv) (fun v => qv v - pv v) (ca a0 a1 c) (cb b0 b1 c) v) hx.h2 hx.hr hx.hs ?_ bm (fun c _ => ca_bd ha ha1 c) (fun c _ => cb_bd hb hb1 c)
-      (fun c _ v hv => (bx c v hv).1) (fun c _ v hv => (bx c v hv).2.1) (fun c _ v hv => (bx c v hv).2.2) h
+      (fun c v => exs kind σ μ (nu f pv qv) (fun v => qv v - pv v) (ca a0 a1 c) (cb b0 b1 c) v - 1) hx.h2 hx.hr (m16_cast hx.hs) ?_ bm (fun c _ => ca_bd ha ha1 c) (fun c _ => cb_bd hb hb1 c)
+      (fun c _ v hv => (bx c v hv).1) (fun c _ v hv => (bx c v hv).2.1) (fun c _ v hv => ?_) h
     · rw [natMul, natAdd (Nat.add a0 nS), natAdd (Nat.add b0 nS), Nat.cast_mul, Nat.cast_add, Nat.cast_add, natMul, natMul, Nat.cast_mul, Nat.cast_mul, nS_cast, nS_cast, nS_cast, nS_cast, X4_cast, X8_cast]
       unfold PR ca cb; simp only [Finset.sum_range_succ, Finset.sum_range_zero]; norm_num; ring
     · rw [natAdd (Nat.mul _ _), Nat.cast_add]; simp only [natMul, Nat.cast_mul, nS_cast]
@@ -512,6 +507,8 @@ theorem leaf_spec {f kind sg n0 n1 n2 a0 a1 b0 b1 r0 r1 p0 p1 q0 q1 D x2 xr y2 :
         rw [abs_of_nonneg (by positivity)]; exact_mod_cast Nat.le_of_lt_succ this
       refine (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ _ this).trans ?_)
       norm_num
+    · have := abs_le.mp (bx c v hv).2.2
+      rw [abs_le]; constructor <;> linarith [this.1, this.2]
 
 /-- The parameters of a box are in order. -/
 structure Dom (p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 : ℕ) : Prop where

@@ -99,7 +99,7 @@ theorem forms_spec {t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA
     (hAA : (AA : ZMod M1) = PR fun j => α j ^ 2) (hBB : (BB : ZMod M1) = PR fun j => β j ^ 2) (e2 er f2 : ℕ → ℕ → ℤ)
     (hx2 : (x2 : ZMod M1) = P16 e2) (hxr : (xr : ZMod M1) = P16 er) (hy2 : (y2 : ZMod M1) = P16 f2)
     (bw : ∀ i l, ∀ v < 4, |w i l v| ≤ 2 ^ 41) (bh : ∀ v < 4, |h v| ≤ 2 ^ 44) (bα : ∀ j < 4, |α j| ≤ 16384) (bβ : ∀ j < 4, |β j| ≤ 16384)
-    (b2 : ∀ j < 4, ∀ v < 4, |e2 j v| ≤ 2 ^ 76) (b3 : ∀ j < 4, ∀ v < 4, |er j v| ≤ 2 ^ 76) (b4 : ∀ j < 4, ∀ v < 4, |f2 j v| ≤ 2 ^ 76)
+    (b2 : ∀ j < 4, ∀ v < 4, |e2 j v| ≤ 2 ^ 76) (b3 : ∀ j < 4, ∀ v < 4, |er j v| ≤ 2 ^ 76) (b4 : ∀ j < 4, ∀ v < 4, |f2 j v| ≤ 2 ^ 77)
     (H : forms t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA BB wa wb x2 xr y2 = true) :
     ∀ k < 4, ∀ j < 3, ∀ c < 4, ∀ v < 4,
       (s j : ℤ) * ((k % 2 : ℕ) * (wa * (w 1 1 v - w 0 0 v - w 2 2 v - h v)) + (k / 2 : ℕ) * (wb * (w 2 2 v - w 0 0 v - w 1 1 v - h v))) ≤
@@ -110,7 +110,7 @@ theorem forms_spec {t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA
   have bR : ∀ j < 4, ∀ v < 4, |er j v + cR σ w (α j) (β j) v| < 2 ^ 78 :=
     fun j hj v hv => lt (b3 j hj v hv) (bnd_cR hσ (fun i l => bw i l v hv) (bα j hj) (bβ j hj))
   have bS : ∀ j < 4, ∀ v < 4, |f2 j v + cS w h (α j) (β j) v| < 2 ^ 78 :=
-    fun j hj v hv => lt (b4 j hj v hv) ((bnd_cS (fun i l => bw i l v hv) (bh v hv) (bα j hj) (bβ j hj)).trans (by norm_num))
+    fun j hj v hv => by rw [add_comm]; exact lt (bnd_cS (fun i l => bw i l v hv) (bh v hv) (bα j hj) (bβ j hj)) (b4 j hj v hv)
   have bP : ∀ i j k, ∀ c < 4, ∀ v < 4, |(fun (_ v : ℕ) => w i i v + w j j v + -(w k k v + -h v)) c v| ≤ 2 ^ 48 := fun i j k c _ v hv => by
     have q := abs_le.mp (bh v hv)
     have h0 := abs_le.mp (bw i i v hv); have h1 := abs_le.mp (bw j j v hv); have h2 := abs_le.mp (bw k k v hv)

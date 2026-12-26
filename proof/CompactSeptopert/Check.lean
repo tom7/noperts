@@ -167,15 +167,12 @@ def forms (t2 tr r2 sg W00 W11 W22 W01 W10 W02 W20 W12 W21 nh A B AB AA BB wa wb
     (bi (Nat.mul oneab (sb (Nat.add W00 W22) (Nat.add W11 nh))))
     (bi (Nat.mul oneab (sb (Nat.add W00 W11) (Nat.add W22 nh)))) wa wb
 
-/-- One of the directions (digits from the place `448 k` of `D`) has a positive coordinate at all corner views. -/
-def nonz (D k : Nat) : Bool :=
-  Nat.beq T4 (Nat.land (Nat.add (Nat.mod (Nat.shiftRight D (Nat.mul b4 k)) X4) (Nat.mul 2596148429267413814265230984740863 one4)) T4)
-
-def pick (i D0 D1 D2 : Nat) : Nat := match i with | 0 => D0 | 1 => D1 | .succ (.succ _) => D2
+/-- `-1` for the 16 corners. This is added to the coefficient of `r²`: then the form is positive for all poses except the identity, and some direction
+isn't 0. -/
+def m16 : Nat := Nat.mul N1 one16
 
 /-- The leaf for the directions `D0`, `D1`, `D2`. Here `a0`, …, `b1` have their signs. -/
-def leaf2 (t2 tr r2 sg D0 D1 D2 i k a0 a1 b0 b1 wa wb x2 xr y2 : Nat) : Bool :=
-  nonz (pick i D0 D1 D2) k &&
+def leaf2 (t2 tr r2 sg D0 D1 D2 a0 a1 b0 b1 wa wb x2 xr y2 : Nat) : Bool :=
   forms t2 tr r2 sg (wext D0 I0) (wext D1 I1) (wext D2 I2) (wext D0 I1) (wext D1 I0) (wext D0 I2) (wext D2 I0) (wext D1 I2) (wext D2 I1)
     (Nat.mul N1 (Nat.add (supp D0 D1 D2) hoff))
     (Nat.add (Nat.mul a0 a0c) (Nat.mul a1 a1c)) (Nat.add (Nat.mul b0 b0c) (Nat.mul b1 b1c))
@@ -230,12 +227,12 @@ def mult1 (kind sg n0 n1 n2 nn P Q A B v0 v1 v2 v3 nv0 nv l8 l9 al : Nat) (k : N
 /-- Digit `i` of `D` in the base `2 ^ b`. -/
 def fld (D b i : Nat) : Nat := Nat.mod (Nat.shiftRight D (Nat.mul b i)) (Nat.pow 2 b)
 
-/-- Read the multipliers: `o = 2 ^ (w - 1)`, six numbers with `w` digits, and one with 13 digits. -/
+/-- Read the multipliers: `o = 2 ^ (w - 1)`, six numbers with `w` digits, and one with four digits. -/
 def mult (kind sg n0 n1 n2 nn P Q A B C w o : Nat) (k : Nat → Nat → Nat → Bool) : Bool :=
   mult1 kind sg n0 n1 n2 nn P Q A B (Nat.add (fld C w 0) (Nat.mul N1 o)) (Nat.add (fld C w 1) (Nat.mul N1 o)) (Nat.add (fld C w 2) (Nat.mul N1 o))
     (Nat.add (fld C w 3) (Nat.mul N1 o)) (Nat.mul N1 (dist (fld C w 0) o))
     (Nat.mul N1 (Nat.add (dist (fld C w 1) o) (Nat.add (dist (fld C w 2) o) (dist (fld C w 3) o)))) (fld C w 4) (fld C w 5)
-    (Nat.add 4096 (Nat.mod (Nat.shiftRight C (Nat.mul 6 w)) 8192)) k
+    (Nat.add 6656 (Nat.mul 320 (Nat.mod (Nat.shiftRight C (Nat.mul 6 w)) 16))) k
 
 /-! ## Leaves -/
 
@@ -277,19 +274,19 @@ def sgn (neg : Bool) : Nat := match neg with | false => 1 | true => N1
 /-- The type of tests for a box. -/
 abbrev BoxFn := (p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 : Nat) → Bool
 
-/-- The part of a leaf that belongs to the contacts. After the binary digits for the vertices (7) come: the vertex with minus the sum (3), the number `e = w - 1` (4), and the
-place of a positive coordinate (2 and 3). Then the contacts. -/
+/-- The part of a leaf that belongs to the contacts. After the binary digits for the vertices (7) come: the vertex with minus the sum (3), and the number `e = w - 1` (4).
+Then the contacts. -/
 def leaf (kind sg n0 n1 n2 a0 a1 b0 b1 r0 r1 D : Nat) (x2 xr y2 : Nat) (k : Nat → Bool) : Bool :=
   rdc (Nat.add (Nat.mod (Nat.shiftRight D 10) 16) 1) (Nat.mul N1 (Nat.pow 2 (Nat.mod (Nat.shiftRight D 10) 16))) (L (Nat.mul 4 (Nat.mod (Nat.shiftRight D 7) 8)))
     (fun D' C0 C1 C2 => rays kind r0 r1 (fun t2 tr r2 =>
-      leaf2 t2 tr r2 sg (crb n1 C2 n2 C1) (crb n2 C0 n0 C2) (crb n0 C1 n1 C0) (Nat.mod (Nat.shiftRight D 14) 4) (Nat.mod (Nat.shiftRight D 16) 8)
-        (Nat.add a0 nS) (Nat.add a1 nS) (Nat.add b0 nS) (Nat.add b1 nS) (Nat.sub a1 a0) (Nat.sub b1 b0) x2 xr y2) && k D')
-    [0, 1, 2, 3, 4, 5, 6] D (Nat.shiftRight D 19) 0 0 0
+      leaf2 t2 tr r2 sg (crb n1 C2 n2 C1) (crb n2 C0 n0 C2) (crb n0 C1 n1 C0)
+        (Nat.add a0 nS) (Nat.add a1 nS) (Nat.add b0 nS) (Nat.add b1 nS) (Nat.sub a1 a0) (Nat.sub b1 b0) x2 xr (Nat.add m16 y2)) && k D')
+    [0, 1, 2, 3, 4, 5, 6] D (Nat.shiftRight D 14) 0 0 0
 
 /-- The multipliers of a leaf: the number `w - 1` (4), then the numbers. -/
 def mults (kind sg n0 n1 n2 nn P Q a0 a1 b0 b1 D : Nat) (k : Nat → Nat → Nat → Nat → Bool) : Bool :=
   mult kind sg n0 n1 n2 nn P Q (Nat.add (Nat.mul (Nat.add a0 nS) a0c) (Nat.mul (Nat.add a1 nS) a1c)) (Nat.add (Nat.mul (Nat.add b0 nS) b0c) (Nat.mul (Nat.add b1 nS) b1c))
-    (Nat.shiftRight D 4) (Nat.add (Nat.mod D 16) 1) (Nat.pow 2 (Nat.mod D 16)) (k (Nat.shiftRight D (Nat.add 23 (Nat.mul 6 (Nat.mod D 16)))))
+    (Nat.shiftRight D 4) (Nat.add (Nat.mod D 16) 1) (Nat.pow 2 (Nat.mod D 16)) (k (Nat.shiftRight D (Nat.add 14 (Nat.mul 6 (Nat.mod D 16)))))
 
 /-- `2 (S² + p² + q²)`. -/
 def sqs (R : Nat) : Nat := Nat.mul 2 (Nat.add (Nat.mul SS one4) R)

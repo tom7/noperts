@@ -148,9 +148,11 @@ theorem vt_V' (l : Fin 3) (j : Fin 7) : (vt l j : ℤ) = V j l + 7 := by revert 
 theorem boxGood_of_leafOK (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 a1 b0 b1 r0 r1) (h : LeafOK f kind (sg neg) pv qv a0 a1 b0 b1 r0 r1) :
     BoxGood f kind neg p0 p1 q0 q1 a0 a1 b0 b1 r0 r1 := by
   intro p q a b r hb hpq hc
-  obtain ⟨μ, hμ, γ, hγ, ⟨i₀, hi₀, k₀, hk₀, hpos⟩, m, hm, h⟩ := h
+  obtain ⟨μ, hμ, γ, hγ, m, hm, h⟩ := h
   obtain ⟨w, α, β, hw, h1, hα, hβ, hαβ, eT, eR, hT, hR, hkk, hch, _, hC, hG⟩ := pose_data hH hb hpq hc
   refine hG ?_
+  rcases hR.eq_or_lt with hR0 | hR0
+  · rw [← hR0, mul_zero, zero_smul]; exact good_identity _ _
   have hneg := ext_nonpos (kind := kind) hμ hw h1 hT hR hkk hch hC
   set ν := nu f pv qv with hν
   let c : Fin 8 → Fin 3 → ℝ := fun k i => γ i k
@@ -167,23 +169,12 @@ theorem boxGood_of_leafOK (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 
     have := hdsum i v
     rw [Finset.sum_range] at this
     exact_mod_cast this
-  refine good_of_gap c cs ?_ ?_ ?_
+  refine good_of_gap_pos c cs ?_ ?_
   · funext i
     have := hγ i
     rw [Finset.sum_range] at this
     simp only [c, Finset.sum_apply, Pi.zero_apply]
     exact_mod_cast this
-  · -- a direction that is not 0
-    refine ⟨⟨k₀, hk₀⟩, fun h0 => ?_⟩
-    have h0' := congrFun h0 ⟨i₀, hi₀⟩
-    rw [hN] at h0'
-    have e : ((∑ v ∈ range 4, w v • N v) ⨯₃ c ⟨k₀, hk₀⟩) ⟨i₀, hi₀⟩ = ∑ v ∈ range 4, w v * (dd ν γ i₀ k₀ v : ℝ) := by
-      simp only [map_sum, LinearMap.sum_apply, map_smul, LinearMap.smul_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, hd]
-    rw [e, Pi.zero_apply] at h0'
-    have : (1 : ℝ) ≤ ∑ v ∈ range 4, w v * (dd ν γ i₀ k₀ v : ℝ) := by
-      calc (1 : ℝ) = ∑ v ∈ range 4, w v * 1 := by simp [h1]
-        _ ≤ _ := sum_le_sum fun v hv => mul_le_mul_of_nonneg_left (by exact_mod_cast hpos v (mem_range.mp hv)) (hw v)
-    linarith
   · -- the gap
     set σ : ℝ := ((sg neg : ℤ) : ℝ) with hσ
     set T := 16384 * tQ kind r with hTd
@@ -191,7 +182,7 @@ theorem boxGood_of_leafOK (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 
     set U := (σ * R) • ev 0 (16384 * a / 16384) (16384 * b / 16384) with hU
     set X : ℕ → ℝ := fun v => T ^ 2 * (ex2 kind μ ν (fun v => qv v - pv v) v : ℝ) + T * R * aff (yc kind σ μ ν (fun v => qv v - pv v) v) (16384 * a) (16384 * b) +
       R ^ 2 * aff (zc kind σ μ ν (fun v => qv v - pv v) v) (16384 * a) (16384 * b) with hX
-    have key : ∀ v < 4, 0 ≤ 16384 ^ 2 * gap c cs (N v) T U + 1 / 2 * X v := by
+    have key : ∀ v < 4, 1 / 2 * R ^ 2 ≤ 16384 ^ 2 * gap c cs (N v) T U + 1 / 2 * X v := by
       intro v hv
       let W : Fin 3 → Fin 3 → ℝ := fun i l => (ww ν γ i l v : ℝ)
       let hh : ℝ := ((∑ s ∈ range 8, m s v : ℤ) : ℝ)
@@ -223,7 +214,7 @@ theorem boxGood_of_leafOK (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 
         rw [Finset.sum_range]; push_cast; ring
       have g := le_gap c cs (N v) W hh T (σ * R) 16384 (16384 * a) (16384 * b) hW hhH (by norm_num)
       have cb := corner_bound σ W hh (1 / 2 * (ex2 kind μ ν (fun v => qv v - pv v) v : ℝ)) ((1 / 2 : ℝ) • yc kind σ μ ν (fun v => qv v - pv v) v)
-        ((1 / 2 : ℝ) • zc kind σ μ ν (fun v => qv v - pv v) v) 16384 0 (a := 16384 * a) (b := 16384 * b) (tE kind r0) (tE kind r1) (rE kind r0) (rE kind r1)
+        ((1 / 2 : ℝ) • zc kind σ μ ν (fun v => qv v - pv v) v - ![1 / 2, 0, 0]) 16384 0 (a := 16384 * a) (b := 16384 * b) (tE kind r0) (tE kind r1) (rE kind r0) (rE kind r1)
         (a₀ := (a0 : ℝ) - 16384) (a₁ := (a1 : ℝ) - 16384) (b₀ := (b0 : ℝ) - 16384) (b₁ := (b1 : ℝ) - 16384)
         (by linarith [hb.a0]) (by linarith [hb.a1]) (by linarith [hb.b0]) (by linarith [hb.b1]) (fun j hj k hk c hc => ?_) hα hβ
       · rw [← eT, ← eR, mul_zero] at cb
@@ -231,9 +222,9 @@ theorem boxGood_of_leafOK (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 
         have e2 : T * (σ * R) = σ * (T * R) := by ring
         rw [e1, e2] at g
         have e3 : formX σ W hh (1 / 2 * (ex2 kind μ ν (fun v => qv v - pv v) v : ℝ)) ((1 / 2 : ℝ) • yc kind σ μ ν (fun v => qv v - pv v) v)
-            ((1 / 2 : ℝ) • zc kind σ μ ν (fun v => qv v - pv v) v) (T ^ 2) (T * R) (R ^ 2) 16384 (16384 * a) (16384 * b) =
-            form W hh (T ^ 2) (σ * (T * R)) (R ^ 2) 16384 (16384 * a) (16384 * b) + 1 / 2 * X v := by
-          rw [hX]; dsimp only; rw [aff_half (yc _ _ _ _ _ _), aff_half (zc _ _ _ _ _ _)]; unfold formX; ring
+            ((1 / 2 : ℝ) • zc kind σ μ ν (fun v => qv v - pv v) v - ![1 / 2, 0, 0]) (T ^ 2) (T * R) (R ^ 2) 16384 (16384 * a) (16384 * b) =
+            form W hh (T ^ 2) (σ * (T * R)) (R ^ 2) 16384 (16384 * a) (16384 * b) + 1 / 2 * X v - 1 / 2 * R ^ 2 := by
+          rw [hX]; dsimp only; rw [aff_half (yc _ _ _ _ _ _), aff_half (zc _ _ _ _ _ _)]; unfold formX; simp only [Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; ring
         rw [e3] at cb
         linarith
       · have i := (Int.cast_le (R := ℝ)).mpr (h k hk j hj c hc v hv)
@@ -248,14 +239,16 @@ theorem boxGood_of_leafOK (hH : Hull p0 p1 q0 q1 pv qv) (d : Dom p0 p1 q0 q1 a0 
         generalize (if c < 2 then (b0 : ℝ) - 16384 else (b1 : ℝ) - 16384) = B at i ⊢
         refine le_of_eq_of_le ?_ (i.trans_eq ?_)
         · simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; push_cast; ring
-        · simp only [formX, form, W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; push_cast; ring
-    have s := sum_nonneg fun v hv => mul_nonneg (hw v) (key v (mem_range.mp hv))
+        · simp only [formX, form, W, hh, Fin.val_zero, Fin.val_one, Fin.val_two, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; push_cast; ring
+    have s := sum_le_sum fun v hv => mul_le_mul_of_nonneg_left (key v (mem_range.mp hv)) (hw v)
+    rw [← sum_mul, h1, one_mul] at s
     have e : ∑ v ∈ range 4, w v * (16384 ^ 2 * gap c cs (N v) T U + 1 / 2 * X v) =
         16384 ^ 2 * ∑ v ∈ range 4, w v * gap c cs (N v) T U + 1 / 2 * ∑ v ∈ range 4, w v * X v := by
       rw [mul_sum, mul_sum, ← sum_add_distrib]; exact sum_congr rfl fun v _ => by ring
     rw [e] at s
     have gv := gap_view (range 4) w (fun v _ => hw v) N c cs T U
     rw [hN]
+    have := pow_pos hR0 2
     linarith
 end
 

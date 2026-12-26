@@ -9,7 +9,7 @@ public import CompactSeptopert.Forms
 
 The contacts are `c_s` for `s < 8` (the eighth place is a second copy of the last vertex); the coordinate `i` of the direction `d_s = n × c_s` at the corner view
 `v` is digit `4 s + v` of one number (`dg`). This file has the facts about reading the contacts (`rdc_spec`), the directions (`crb_spec`), the products with the inner
-vertices (`wext_spec`), the outer supports (`supp_spec`), and the test for a direction that is not 0 (`nonz_spec`).
+vertices (`wext_spec`), and the outer supports (`supp_spec`).
 -/
 
 namespace CompactSeptopert.Kernel
@@ -295,32 +295,6 @@ theorem supp_spec {d0 d1 d2 : ℕ → ℕ → ℤ} (h0 : ∀ s < 8, ∀ v < 4, |
     simp only [Finset.sum_range_succ, Finset.sum_range_zero]
     push_cast
     ring
-
-/-! ### A direction that is not 0 -/
-
-theorem nonz_spec {d : ℕ → ℕ → ℤ} (hd : ∀ s < 8, ∀ v < 4, |d s v| < 2 ^ 34) {k : ℕ} (hk : k < 8) (h : nonz (dg d) k = true) : ∀ v < 4, 0 < d k v := by
-  have hX : X4 = 2 ^ (112 * 4) := by unfold X4 L; rfl
-  have h1 : Nat.mod (Nat.shiftRight (dg d) (Nat.mul b4 k)) X4 = pk 112 4 fun v => (d k v + (2 ^ 34 : ℕ)).toNat := by
-    show dg d >>> (448 * k) % X4 = _
-    rw [hX, show 448 * k = 112 * (4 * k) by ring]
-    unfold dg
-    rw [show (32 : ℕ) = 4 * k + (4 + (28 - 4 * k)) by omega, pk_mid]
-    · refine pk_congr fun v hv => ?_
-      rw [show (4 * k + v) / 4 = k by omega, show (4 * k + v) % 4 = v by omega]
-    · intro i hi; exact (dig_lt (hd _ (by omega) _ (by omega))).trans (by norm_num)
-  have h2 : Nat.mul 2596148429267413814265230984740863 one4 = pk 112 4 fun _ => 2 ^ 111 - 2 ^ 34 - 1 := by
-    unfold one4 X1 X2 X3 L; decide +kernel
-  have h3 : T4 = pk 112 4 fun _ => 2 ^ 111 := by unfold T4 one4 X1 X2 X3 L; decide +kernel
-  have hb := (Nat.eq_of_beq_eq_true h).symm
-  rw [h1, h2, h3, natAdd, pk_add] at hb
-  intro v hv
-  have hl := dig_lt (hd k hk v hv)
-  have := top_digits (n := 4) (fun v hv => by have := dig_lt (hd k hk v hv); omega) hb v hv
-  have hc := dig_cast (hd k hk v hv)
-  have : 2 ^ 34 + 1 ≤ (d k v + (2 ^ 34 : ℕ)).toNat := by omega
-  have : ((2 ^ 34 + 1 : ℕ) : ℤ) ≤ d k v + 2 ^ 34 := by rw [← hc]; exact_mod_cast this
-  push_cast at this
-  linarith
 
 end CompactSeptopert.Kernel
 
