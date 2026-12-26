@@ -9169,6 +9169,71 @@ def NoAcuteAngleAtTheTipOfSolidThatIsNotLocallyRupert : Prop :=
 
 end CoordinatesBelowOne
 
+section AcuteBase
+
+open scoped RealInnerProductSpace
+
+/-- **The view along an altitude, if the coordinates are below one.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. The numbers `q i l` are the coordinates of `x 3`, `x 4`, `x 5` from the tip, in the basis of the three edges
+at the tip, and `q i l < 1` for `i ≠ l`. The vector `u` has the direction of the altitude from the tip in the face with the edges to `x i` and `x j`. So `x i` and `x j` have the same height in the direction `u`. Suppose that the outer normal of the face that contains only `x j` of
+the three vertices `x 0`, `x 1`, `x 2` has a positive product with `u`. If the solid is not locally Rupert, then `x (3 + i)` is not lower than `x i` in the direction `u`. The lengths and the angles are arbitrary.
+
+In `AltitudesAtTheTipOfSolidThatIsNotLocallyRupert` nine products of normals have to be positive, here only one. For right angles at the tip `AltitudesForCoordinatesBelowOne` says that this condition is not needed. For other angles this is open.
+
+Why: Turn the view `u` a little toward the edge to `x i`, and then a little such that the tip is hidden. The outline is `x i`, `x j`, `x (3 + i)`, `x k`, and then there can be `x (3 + j)`, or `x (3 + j)` and `x (3 + k)`. If the conclusion is false, then the heights go down from `x i` to
+`x k`. If `x (3 + k)` is a corner, then it is not lower than both of its neighbors. So there is one hill (`OneHillNextToAViewIsLocallyRupert`). -/
+def AltitudeForCoordinatesBelowOneAtAnyMetric : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j, i ≠ j → ∀ u m : ℝ³,
+      u = ⟪![x 0, x 1, x 2] j - x 6, ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] i⟫ • (![x 0, x 1, x 2] i - x 6) + ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] i - ![x 0, x 1, x 2] j⟫ • (![x 0, x 1, x 2] j - x 6) →
+      IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) m → 0 < ⟪m, u⟫ → 0 ≤ ⟪![x 3, x 4, x 5] i - ![x 0, x 1, x 2] i, u⟫
+
+/-- **A piercing number and a side of the base.** The solid is as in `AltitudeForCoordinatesBelowOneAtAnyMetric`. Let `R i = ∑ l, q i l - 1` and `c i = q i i / R i`. The number `c i` is the piercing number of the vertex `x (3 + i)`. If the solid is not locally Rupert, then the foot of the altitude
+from the tip in the face with the edges to `x i` and `x j` divides the side from `x j` to `x i` such that the part next to `x j` is at least `c i` times the whole side. No condition on the products of the normals is needed, and the lengths and the angles are arbitrary.
+
+Another way to say this: In the direction of the altitude, the face with `x (3 + i)` and without `x i` that is next to the tip is not visible.
+
+Why: Suppose that it is visible. Look along the direction in which this face is seen as a line, in the plane of the tip, `x i` and `x j`. Tilt the view a little such that the tip is hidden. The outline is `x j`, `x i`, `x (3 + j)`, `x k`, and `x (3 + k)` can be a corner between `x i` and
+`x (3 + j)`. Now `x i` is higher than `x j`, and `x (3 + j)` is higher than `x k`. If `x (3 + k)` is a corner, then it is not lower than both of its neighbors. So there is one hill. -/
+def PiercingNumberAndSideForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R c : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → (∀ i, c i = q i i / R i) → (∀ i l, i ≠ l → q i l < 1) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j, i ≠ j → c i * ‖![x 0, x 1, x 2] i - ![x 0, x 1, x 2] j‖ ^ 2 ≤ ⟪![x 0, x 1, x 2] j - x 6, ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] i⟫
+
+/-- **The base triangle is acute, if the coordinates are below one.** The solid is as in `AltitudeForCoordinatesBelowOneAtAnyMetric`. If it is not locally Rupert, then the triangle `x 0`, `x 1`, `x 2` has three acute angles. The first part is a stronger inequality. It needs one positive product:
+of the outer normal of the face that contains only `x i` of the three vertices with the edge to `x j`.
+
+In `BaseOfSolidThatIsNotLocallyRupertIsAcute` all products of the normals are positive. Then the numbers `q i l` with `i ≠ l` are less than `1`, so for a solid with the tenth face `x 3`, `x 4`, `x 5` that statement is a special case of this one.
+
+Why: The face that contains only `x i` contains `x (3 + j)`, and `q j i < 1`. So its normal has a positive product with the edge to `x j` or to `x k`. By symmetry let it be `x j`. Then `AltitudeForCoordinatesBelowOneAtAnyMetric` applies to `x (3 + j)` and the face with the edges to `x i`
+and `x j`. This inequality and `ViewThroughTwoPiercingPointsForCoordinatesBelowOne` together give the first part. The angle at `x i` is acute, because the angles at the tip are not (`NoAcuteAngleAtTheTipOfSolidThatIsNotLocallyRupert`). -/
+def BaseIsAcuteForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k →
+      (∀ m, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) m → 0 < ⟪m, ![x 0, x 1, x 2] j - x 6⟫ →
+        -⟪![x 0, x 1, x 2] j - x 6, ![x 0, x 1, x 2] k - x 6⟫ < ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] i - ![x 0, x 1, x 2] j⟫) ∧
+      0 < ⟪![x 0, x 1, x 2] j - ![x 0, x 1, x 2] i, ![x 0, x 1, x 2] k - ![x 0, x 1, x 2] i⟫
+
+/-- **The right-angled tip exists, if the coordinates are below one.** The solid is as in `BaseIsAcuteForCoordinatesBelowOne`, and the conclusion is that of `RightAngledTipForSolidThatIsNotLocallyRupertExists`: If the solid is not locally Rupert, then there is a point `O` on the side of the tip
+such that the edges from `O` to `x 0`, `x 1`, `x 2` are perpendicular. The numbers `t l` are the coordinates of the tip `x 6` in the basis of these edges, and `r i l` are those of `x 3`, `x 4`, `x 5`.
+
+This does not say that the solid with the tip `O` has the same faces.
+
+Why: The triangle is acute by `BaseIsAcuteForCoordinatesBelowOne`. Then the construction is the same: `O` is over the orthocenter. -/
+def RightAngledTipExistsForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∃ (O : ℝ³) (t : Fin 3 → ℝ) (r : Fin 3 → Fin 3 → ℝ), (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - O, ![x 0, x 1, x 2] j - O⟫ = 0) ∧ x 6 - O = ∑ l, t l • (![x 0, x 1, x 2] l - O) ∧ ∑ l, t l < 1 ∧
+      ∀ i, ![x 3, x 4, x 5] i - O = ∑ l, r i l • (![x 0, x 1, x 2] l - O)
+
+end AcuteBase
+
 section ObliqueTip
 
 open scoped RealInnerProductSpace

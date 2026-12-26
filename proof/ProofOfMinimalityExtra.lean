@@ -102,6 +102,7 @@ public import MinimalityExtra.LimitRows
 public import MinimalityExtra.LocallyRupert
 public import MinimalityExtra.LocallyRupertSeven
 public import MinimalityExtra.NearNonSimplicial
+public import MinimalityExtra.AcuteBase
 public import MinimalityExtra.AcuteCorner
 public import MinimalityExtra.EdgeShadow
 public import MinimalityExtra.EdgeShadowLevel
@@ -3264,3 +3265,43 @@ example : let x := MinimalityExtra.foldedBipyramid (1 / 2) (1 / 4) 2 2 (1 / 2)
     ∀ A : EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3), IsLocallyRupert (Finset.univ.image fun i => A (x i)) :=
   ⟨MinimalityExtra.PairOfOutlines.member_faces, MinimalityExtra.PairOfOutlines.member_not_flat,
     MinimalityExtra.bipyramidOverAFoldedPentagonIsLocallyRupert _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
+
+-- The base triangle is acute, if the coordinates are below one.
+example : MinimalityExtra.AltitudeForCoordinatesBelowOneAtAnyMetric := MinimalityExtra.altitudeForCoordinatesBelowOneAtAnyMetric
+
+example : MinimalityExtra.PiercingNumberAndSideForCoordinatesBelowOne := MinimalityExtra.piercingNumberAndSideForCoordinatesBelowOne
+
+example : MinimalityExtra.BaseIsAcuteForCoordinatesBelowOne := MinimalityExtra.baseIsAcuteForCoordinatesBelowOne
+
+example : MinimalityExtra.RightAngledTipExistsForCoordinatesBelowOne := MinimalityExtra.rightAngledTipExistsForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.altitudeForCoordinatesBelowOneAtAnyMetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.altitudeForCoordinatesBelowOneAtAnyMetric
+
+/-- info: 'MinimalityExtra.piercingNumberAndSideForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.piercingNumberAndSideForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.baseIsAcuteForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.baseIsAcuteForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.rightAngledTipExistsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipExistsForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.AcuteBase.old_base' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AcuteBase.old_base
+
+/-- info: 'MinimalityExtra.AcuteBase.exampleObtuse_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AcuteBase.exampleObtuse_isLocallyRupert
+
+/-- info: 'MinimalityExtra.AcuteBase.exampleObtuse_negative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AcuteBase.exampleObtuse_negative
+
+/-- info: 'MinimalityExtra.AcuteBase.exampleM18_conditions_below' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AcuteBase.exampleM18_conditions_below
+
+open scoped RealInnerProductSpace in
+/-- A solid with a negative product of a normal and an obtuse angle of the base. It satisfies the hypotheses on the faces and the coordinates, so it is locally Rupert. So it does not show that all hypotheses can hold with a negative product.
+All hypotheses together hold for the SeptopertM18, with positive products: `MinimalityExtra.AcuteBase.exampleM18_conditions_below`. -/
+example : (∃ m, MinimalityExtra.IsOuterNormal MinimalityExtra.AcuteBase.exampleObtuse {1, 3, 5} m ∧ ⟪m, MinimalityExtra.AcuteBase.exampleObtuse 2 - MinimalityExtra.AcuteBase.exampleObtuse 6⟫ < 0) ∧
+    IsLocallyRupert (Finset.univ.image MinimalityExtra.AcuteBase.exampleObtuse) :=
+  ⟨MinimalityExtra.AcuteBase.exampleObtuse_negative, MinimalityExtra.AcuteBase.exampleObtuse_isLocallyRupert⟩
