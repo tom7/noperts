@@ -25,6 +25,10 @@ Golden operator*(const Golden &x, const Golden &y) {
   return Golden(x.a * y.a + high, x.a * y.b + x.b * y.a + high);
 }
 
+bool operator==(const Golden &x, const Golden &y) {
+  return x.a == y.a && x.b == y.b;
+}
+
 static Golden Inverse(const Golden &x) {
   const BigRat norm = x.a * x.a + x.a * x.b - x.b * x.b;
   CHECK(!BigRat::IsZero(norm));

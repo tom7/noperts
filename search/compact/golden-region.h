@@ -23,6 +23,7 @@ struct Golden {
 Golden operator+(const Golden &x, const Golden &y);
 Golden operator-(const Golden &x, const Golden &y);
 Golden operator*(const Golden &x, const Golden &y);
+bool operator==(const Golden &x, const Golden &y);
 
 // Whether x is (strictly) positive at two rational numbers around phi. Then it
 // is at phi.
