@@ -4223,6 +4223,47 @@ def QuadrilateralEdgeShadowIsLocallyRupert : Prop :=
     ¬ (⟪a - c, q - p⟫ = 0 ∧ ⟪b - c, q - p⟫ = 0) →
     IsLocallyRupert V
 
+/-- The shadow of the points `V` along `pq` is a convex quadrilateral with the corners `p`, `a`, `c`, `b` in this order (`q` has the same shadow as `p`), and all other
+points project into its interior. The line from the point between `p` and `c` with the weights `1 - m`, `m` in the direction from `p` to `q` meets the segment `ab`, after `t` times the length of `pq`.
+So `ab` passes below `pc` if `t < 0`, through the triangle `pqc` if `0 < t < 1 - m`, and above `qc` if `1 - m < t`. -/
+def HasQuadrilateralShadowAlong (V : Finset ℝ³) (p q a b c : ℝ³) (m t : ℝ) : Prop :=
+  (p ∈ V ∧ q ∈ V ∧ a ∈ V ∧ b ∈ V ∧ c ∈ V) ∧ AffineIndependent ℝ ![p, a, b, q] ∧ 0 < m ∧ m < 1 ∧
+    (1 - m) • p + m • c + t • (q - p) ∈ openSegment ℝ a b ∧
+    ∀ v ∈ V, v ≠ p → v ≠ q → v ≠ a → v ≠ b → v ≠ c →
+      ∃ s : ℝ, v + s • (q - p) ∈ intrinsicInterior ℝ (convexHull ℝ {p, a, c, b})
+
+/-- **An edge decides where the angles of its two faces are.** Let `pqa` and `pqb` be the faces at the edge `pq` of a solid that is not locally Rupert, and suppose that the shadow
+along `pq` is a quadrilateral `p`, `a`, `c`, `b`.
+* If the segment `ab` passes below `pc` or meets it, both faces have an angle of at least 90 degrees at `p`, and `a` and `b` are not higher than `c`. (Up is the direction from `p` to `q`.)
+* If `ab` passes above `qc` or meets it, both faces have an angle of at least 90 degrees at `q`, and `a` and `b` are not lower than `c`.
+* If `ab` passes through the triangle `pqc`, both faces have acute angles at `p` and at `q`. The points `a`, `b`, `c` have the same height, and the triangles `pac` and `pbc` have an angle of at least 90 degrees at `a`
+  and at `b`. The last two inequalities say the same with the edges `pb` and `pa` exchanged.
+
+The case depends only on the positions of the points. It does not change if we apply an affine map to the solid.
+
+Why: Tilt the view a little, such that `p` is a corner of the shadow and `q` is hidden, or the other way round. The outline is a quadrilateral, and it has two peaks only if one diagonal is higher than the other one. This gives the first
+two cases, and the equal heights in the third case. If the heights are equal, the tilt decides whether `c` is higher than `a`. We can tilt in the direction of any point of the angle `a p b`. If one of the four
+inequalities is wrong, some tilt puts `c` above `a` or above `b`, and there is only one peak. -/
+def EdgeWithAQuadrilateralShadowOfANopert : Prop :=
+  ∀ (V : Finset ℝ³) (p q a b c : ℝ³) (m t : ℝ), HasQuadrilateralShadowAlong V p q a b c m t → ¬ IsLocallyRupert V →
+    (t ≤ 0 → ⟪a - p, q - p⟫ ≤ 0 ∧ ⟪b - p, q - p⟫ ≤ 0 ∧ ⟪a - c, q - p⟫ ≤ 0 ∧ ⟪b - c, q - p⟫ ≤ 0) ∧
+    (1 - m ≤ t → ⟪a - q, p - q⟫ ≤ 0 ∧ ⟪b - q, p - q⟫ ≤ 0 ∧ 0 ≤ ⟪a - c, q - p⟫ ∧ 0 ≤ ⟪b - c, q - p⟫) ∧
+    (0 < t → t < 1 - m →
+      (0 < ⟪a - p, q - p⟫ ∧ 0 < ⟪b - p, q - p⟫ ∧ 0 < ⟪a - q, p - q⟫ ∧ 0 < ⟪b - q, p - q⟫) ∧
+      (⟪a - c, q - p⟫ = 0 ∧ ⟪b - c, q - p⟫ = 0) ∧
+      ⟪p - a, c - a⟫ ≤ 0 ∧ ⟪p - b, c - b⟫ ≤ 0 ∧ ⟪p - b, c - a⟫ ≤ 0 ∧ ⟪p - a, c - b⟫ ≤ 0)
+
+/-- **Two edges that disagree.** Let `p`, `q`, `r` be three vertices of a solid, for example the corners of a face. Suppose that the view along `pq` demands an angle of at least 90 degrees at `p` in the triangle
+`pqr` (the shadow is a quadrilateral `p`, `r`, `c`, `b`, and `rb` passes below `pc`). If the view along another side of the triangle demands an angle of at least 90 degrees at `q` or at `r`, or an acute angle at `p`, the solid is locally
+Rupert. This holds for all lengths and angles: If the conditions hold, they also hold for all affine images of the solid.
+
+Why: A triangle has at most one angle of at least 90 degrees. See `EdgeWithAQuadrilateralShadowOfANopert`. -/
+def TwoEdgesThatDisagreeAreLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q r b c b' c' : ℝ³) (m t m' t' : ℝ), HasQuadrilateralShadowAlong V p q r b c m t → t ≤ 0 →
+    HasQuadrilateralShadowAlong V q r p b' c' m' t' ∧ (t' ≤ 0 ∨ 1 - m' ≤ t') ∨
+      HasQuadrilateralShadowAlong V p r q b' c' m' t' ∧ 0 < t' →
+    IsLocallyRupert V
+
 /-- **An edge with two rising faces.** Let `p` be a vertex of a solid at which exactly four faces meet, and let these be the
 triangles `pqa`, `pac`, `pcb` and `pbq`. Call the direction from `p` to `q` up. Suppose that the faces beyond the sides `ac` and `bc` rise, that is, in the upward direction we
 move out of their planes. Then the solid is locally Rupert, with two possible exceptions:

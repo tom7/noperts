@@ -104,6 +104,7 @@ public import MinimalityExtra.RobustMargin
 public import MinimalityExtra.RobustNopertsExist
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
+public import MinimalityExtra.EdgeVote
 public import MinimalityExtra.Hinge
 public import MinimalityExtra.WidestPair
 public import MinimalityExtra.ScreenAxis
@@ -2977,3 +2978,40 @@ end CyclicTriangle
 -- Arbitrary angles at the tip.
 /-- info: 'MinimalityExtra.twoSidesSlideNextToATip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSidesSlideNextToATip
+
+-- An edge decides where the angles of its two faces are.
+/-- info: 'MinimalityExtra.edgeWithAQuadrilateralShadowOfANopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeWithAQuadrilateralShadowOfANopert
+
+/-- info: 'MinimalityExtra.twoEdgesThatDisagreeAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoEdgesThatDisagreeAreLocallyRupert
+
+/-- The Septopert, with its tip at the origin. Along an edge at the tip the shadow is a quadrilateral, and `t` is negative. So the theorem demands angles of at least 90 degrees at the tip. They are right angles. -/
+example : MinimalityExtra.HasQuadrilateralShadowAlong
+    ({!₂[0, 0, 0], !₂[14, 0, 0], !₂[0, 14, 0], !₂[0, 0, 14], !₂[4, 11, 11], !₂[11, 4, 11], !₂[11, 11, 4]} : Finset ℝ³)
+    !₂[0, 0, 0] !₂[14, 0, 0] !₂[0, 14, 0] !₂[0, 0, 14] !₂[4, 11, 11] (7 / 11) (-2 / 11) := by
+  refine ⟨by simp, ?_, by norm_num, by norm_num, ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, ?_⟩, ?_⟩
+  · rw [affineIndependent_iff_linearIndependent_vsub ℝ _ (0 : Fin 4), ← linearIndependent_equiv (finSuccAboveEquiv (0 : Fin 4)), Fintype.linearIndependent_iff]
+    intro g h
+    have h0 := congrArg (fun v : ℝ³ => v 0) h
+    have h1 := congrArg (fun v : ℝ³ => v 1) h
+    have h2 := congrArg (fun v : ℝ³ => v 2) h
+    simp [Fin.sum_univ_three, finSuccAboveEquiv] at h0 h1 h2
+    intro i; fin_cases i <;> simp <;> assumption
+  · ext i; fin_cases i <;> simp <;> norm_num
+  · intro v hv n1 n2 n3 n4 n5
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hv
+    rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact absurd rfl n1
+    · exact absurd rfl n2
+    · exact absurd rfl n3
+    · exact absurd rfl n4
+    · exact absurd rfl n5
+    · refine ⟨-7 / 10, ?_⟩
+      convert MinimalityExtra.mem_intrinsicInterior_four (c := !₂[0, 0, 0]) (p := !₂[0, 14, 0]) (q := !₂[4, 11, 11]) (r := !₂[0, 0, 14])
+        (show (0 : ℝ) < 1 / 10 by norm_num) (show (0 : ℝ) < 1 / 20 by norm_num) (show (0 : ℝ) < 3 / 10 by norm_num) (show (0 : ℝ) < 11 / 20 by norm_num) (by norm_num) using 1
+      ext i; fin_cases i <;> simp <;> norm_num
+    · refine ⟨-7 / 10, ?_⟩
+      convert MinimalityExtra.mem_intrinsicInterior_four (c := !₂[0, 0, 0]) (p := !₂[0, 14, 0]) (q := !₂[4, 11, 11]) (r := !₂[0, 0, 14])
+        (show (0 : ℝ) < 1 / 10 by norm_num) (show (0 : ℝ) < 11 / 20 by norm_num) (show (0 : ℝ) < 3 / 10 by norm_num) (show (0 : ℝ) < 1 / 20 by norm_num) (by norm_num) using 1
+      ext i; fin_cases i <;> simp <;> norm_num
