@@ -1,7 +1,7 @@
 module
 
 public import CompactSeptopertClassic.Final
-public import Compact.UniqueFrame
+public import Compact.Unique
 public import MinimalityExtra.NearSeptopertClassic
 import MinimalityExtra.SeptopertClassicRigid
 
@@ -19,7 +19,7 @@ open Compact MinimalityExtra ThreefoldNear
 
 /-- **Septopert Classic fits into itself only by its symmetries**, also with contact. -/
 theorem fitsBySymmetry : FitsBySymmetry septopertClassic.vert Symmetry.perms :=
-  fitsBySymmetry_of_checks (T := regions) (by decide) ⟨testsM.regionOK, testsE.regionOK, testsG.regionOK, testsW0.regionOK, testsW1.regionOK⟩ check_0 check_1 check_2 check_3
+  fitsBySymmetry_of_covered (by decide) regionOK covered
 
 /-- The three edges at the apex. -/
 def edges : Fin 3 → Fin 3 → ℤ := ![![-426431, 841858, 841858], ![841858, -426431, 841858], ![841858, 841858, -426431]]

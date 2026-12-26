@@ -13,6 +13,8 @@ defaultTargets = [
   "CompactChippedM18",
   # Eight and nine faces
   "CompactEightFaces", "CompactNineFaces",
+  # Seven faces
+  "CompactSevenFaces",
   # Snub dodecahedron
   "CompactSnubDodecahedron",
   # Pentagonal hexecontahedron
@@ -124,6 +126,11 @@ globs = ["CompactEightFaces.+"]
 name = "CompactNineFaces"
 globs = ["CompactNineFaces.+"]
 
+# The solids with seven faces and a symmetry of order three are locally Rupert. The certificates are made by search/seven-faces.
+[[lean_lib]]
+name = "CompactSevenFaces"
+globs = ["CompactSevenFaces.+"]
+
 # Compact kernel-checked proofs that the snub dodecahedron and its dual are noperts. The certificates are made by search/compact.
 [[lean_lib]]
 name = "CompactSnubDodecahedron"
@@ -211,8 +218,3 @@ globs = ["SeptopertFamily", "SeptopertFamily.+"]
 [[lean_lib]]
 name = "ChippedM18"
 globs = ["ChippedM18.+"]
-
-[[lean_exe]]
-name = "checkSevenFacesSymmetry"
-root = "SideResults.checkSevenFacesSymmetry"
-buildType = "release"

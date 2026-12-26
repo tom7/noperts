@@ -67,7 +67,8 @@ theorem TestsM.regionOK (h : TestsM P) : RegionOK P.vert regionM := by
   obtain ⟨⟨hp, hq⟩, w1, w0, w2⟩ := inRegion_M.mp hN
   rw [abs_le] at w0 w1 w2
   refine point_good (S := specM P) (a := -16) (h0 := 1) (D0 := 4) (σ := 1 / 4) (by simp [specM]) (by simp [specM]) rfl (by norm_num)
-    (mirrorOK_some hc (v := (-1, 0, 1)) 1 (k := 1) (by simp [Symmetry.s3]) one_ne_zero rfl) (α := 1) one_ne_zero (y1 := p) (y2 := q + 1) (Z0 := 2 * w 1) (Z1 := w 0 + w 2) (Z2 := (w 0 - w 2) / 4) ?_ ?_ hp hq ?_ ?_ ?_ ?_
+    (mirrorOK_some hc (v := (-1, 0, 1)) 1 (k := 1) (by simp [Symmetry.s3]) one_ne_zero rfl) (α := 1) one_ne_zero (y1 := p) (y2 := q + 1)
+    (Z0 := 2 * w 1) (Z1 := w 0 + w 2) (Z2 := (w 0 - w 2) / 4) ?_ ?_ hp hq ?_ ?_ ?_ ?_
     (fun s x _ hx _ => low16 hx) h.c1.all ?_ ?_
   · funext j; fin_cases j <;> simp [specM, IV.R]
   · funext j; fin_cases j <;> simp [specM, IV.R, Spec.Zw] <;> ring

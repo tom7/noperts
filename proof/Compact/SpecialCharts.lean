@@ -29,6 +29,7 @@ def spin (k : ℕ) : List (ℤ × ℤ × ℤ × ℤ) := [(k, 0, 0, 1), (0, k, 0,
 /-- `|p| ≤ 1/4`, `|q + 1| ≤ 1/4`; `|w₁|`, `|w₀ + w₂|/2`, `|w₀ - w₂|/2 ≤ 1/8`. -/
 def regionM : Region := ⟨[(1, 4, 0), (1, -4, 0), (5, 0, 4), (-3, 0, -4)], [(0, 8, 0, 1), (4, 0, 4, 1), (4, 0, -4, 1)], []⟩
 
+/-- The data of the charts for M. -/
 def specM (P : Solid) : Spec where
   P := P
   e := ⟨1, 0, -1⟩
@@ -108,6 +109,7 @@ def regionU : Region := ⟨[(1, 8, 0), (1, -8, 0), (3, 0, 8), (1, 0, -8)], spin 
 /-- The part of it with `|q| ≤ 1/8`. A solid without the arc needs only this. -/
 def regionCorner : Region := ⟨[(1, 8, 0), (1, -8, 0), (1, 0, 8), (1, 0, -8)], spin 16, []⟩
 
+/-- The data of the charts for the corner. -/
 def specU (P : Solid) : Spec where
   P := P
   e := ⟨1, 0, 0⟩
@@ -175,6 +177,7 @@ structure Frame where
 namespace Frame
 variable (F : Frame)
 
+/-- The cofactors: the dual basis of the frame, times its determinant. -/
 def a0 : IV := F.B2.cross F.B1
 def a1 : IV := F.e.cross F.B2
 def a2 : IV := F.B1.cross F.e

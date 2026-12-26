@@ -1,7 +1,7 @@
 // Cones of displacements in six dimensions, by inequalities and extreme rays,
 // in exact integers.
 //
-// This is the double description of the Lean checker
+// This is the double description that Lean does, too
 // (proof/SeptopertFamilyWithin/Check.lean).
 
 #ifndef _NOPERT_CONE_H
@@ -20,26 +20,26 @@ class Cone {
 
   // Adds the inequality 0 <= a. False if the numbers become too large; then
   // the cone must not be used any more.
-  bool Clip(const Row &a);
+  bool Clip(const Form &a);
 
   // The cone contains no line. The rays are only known for such cones.
   bool Pointed() const { return pointed; }
-  const std::vector<Row> &Rows() const { return rows; }
+  const std::vector<Form> &Walls() const { return walls; }
   const std::vector<Ray> &Rays() const { return rays; }
 
  private:
   using Mask = unsigned __int128;
-  bool ClipPointed(const Row &a);
+  bool ClipPointed(const Form &a);
 
   bool pointed = false;
-  std::vector<Row> rows;
+  std::vector<Form> walls;
   std::vector<Ray> rays;
-  // Bit h of tight[r]: rows[h] is zero on rays[r].
+  // Bit h of tight[r]: walls[h] is zero on rays[r].
   std::vector<Mask> tight;
 };
 
-Row Negate(Row a);
-Int Dot(const Row &a, const Ray &r);
+Form Negate(Form a);
+Int Dot(const Form &a, const Ray &r);
 // Length 1.
 Vec6 Normalize(const Ray &r);
 double Length(const Ray &r);

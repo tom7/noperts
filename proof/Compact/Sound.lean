@@ -1,6 +1,7 @@
 module
 
-public import Compact.LeafGood
+public import Compact.LeafGap
+public import Compact.Shift
 
 @[expose] public section
 
@@ -25,7 +26,8 @@ set_option exponentiation.threshold 100000
 
 namespace Kernel
 
-theorem viewRow_spec [Lane] (ht : 90 < top) {n1 n2 : ℕ} {pv qv : ℕ → ℤ} (h1 : (n1 : ZMod M1) = P4 pv) (h2 : (n2 : ZMod M1) = P4 qv) (bp : ∀ v < 4, |pv v| ≤ 16384) (bq : ∀ v < 4, |qv v| ≤ 16384)
+theorem viewRow_spec [Lane] (ht : 90 < top) {n1 n2 : ℕ} {pv qv : ℕ → ℤ} (h1 : (n1 : ZMod M1) = P4 pv) (h2 : (n2 : ZMod M1) = P4 qv)
+    (bp : ∀ v < 4, |pv v| ≤ 16384) (bq : ∀ v < 4, |qv v| ≤ 16384)
     {x : ℤ × ℤ × ℤ} (b0 : |x.1| ≤ 2 ^ 64) (b1 : |x.2.1| ≤ 2 ^ 64) (b2 : |x.2.2| ≤ 2 ^ 64) (h : viewRow n1 n2 x = true) :
     ∀ v < 4, 0 ≤ x.1 * 16384 + x.2.1 * pv v + x.2.2 * qv v := by
   intro v hv
@@ -184,8 +186,8 @@ theorem handled_sound [Lane] (ht : 90 < top) {T : List Region} {c : ℕ} (hT : �
 
 /-! ### The tree -/
 
-theorem mid_le {x y : ℕ} (h : x ≤ y) : x ≤ mid x y ∧ mid x y ≤ y := by
-  have : mid x y = (x + y) / 2 := Nat.shiftRight_one _
+theorem mid_le {x y : ℕ} (h : x ≤ y) : x ≤ Box.mid x y ∧ Box.mid x y ≤ y := by
+  have : Box.mid x y = (x + y) / 2 := Nat.shiftRight_one _
   omega
 
 theorem Box.Ordered.lo (o : b.Ordered) (i : ℕ) : (b.lo i).Ordered := by
@@ -203,11 +205,11 @@ theorem Box.Ordered.hi (o : b.Ordered) (i : ℕ) : (b.hi i).Ordered := by
 theorem InBox.lo_or_hi {p q x y z : ℝ} (h : InBox b p q x y z) (i : ℕ) : InBox (b.lo i) p q x y z ∨ InBox (b.hi i) p q x y z := by
   unfold Box.lo Box.hi
   split
-  · exact (lt_or_ge (16384 * (p + 1)) (mid b.p0 b.p1 : ℕ)).imp (fun hl => { h with p1 := Or.inl hl }) fun hl => { h with p0 := hl }
-  · exact (le_total (16384 * (q + 1)) (mid b.q0 b.q1 : ℕ)).imp (fun hl => { h with q1 := hl }) fun hl => { h with q0 := hl }
-  · exact (le_total (16384 * (x + 1)) (mid b.x0 b.x1 : ℕ)).imp (fun hl => { h with x1 := hl }) fun hl => { h with x0 := hl }
-  · exact (le_total (16384 * (y + 1)) (mid b.y0 b.y1 : ℕ)).imp (fun hl => { h with y1 := hl }) fun hl => { h with y0 := hl }
-  · exact (le_total (16384 * (z + 1)) (mid b.z0 b.z1 : ℕ)).imp (fun hl => { h with z1 := hl }) fun hl => { h with z0 := hl }
+  · exact (lt_or_ge (16384 * (p + 1)) (Box.mid b.p0 b.p1 : ℕ)).imp (fun hl => { h with p1 := Or.inl hl }) fun hl => { h with p0 := hl }
+  · exact (le_total (16384 * (q + 1)) (Box.mid b.q0 b.q1 : ℕ)).imp (fun hl => { h with q1 := hl }) fun hl => { h with q0 := hl }
+  · exact (le_total (16384 * (x + 1)) (Box.mid b.x0 b.x1 : ℕ)).imp (fun hl => { h with x1 := hl }) fun hl => { h with x0 := hl }
+  · exact (le_total (16384 * (y + 1)) (Box.mid b.y0 b.y1 : ℕ)).imp (fun hl => { h with y1 := hl }) fun hl => { h with y0 := hl }
+  · exact (le_total (16384 * (z + 1)) (Box.mid b.z0 b.z1 : ℕ)).imp (fun hl => { h with z1 := hl }) fun hl => { h with z0 := hl }
 
 /-- **A box is covered if its two halves are.** The axes 0 to 4 are `p`, `q`, `x`, `y`, `z`. -/
 theorem Covered.split {T : List Region} {c : ℕ} (i : ℕ) (h0 : Covered V S T c (b.lo i)) (h1 : Covered V S T c (b.hi i)) : Covered V S T c b :=
@@ -222,7 +224,8 @@ variable {P : Solid} {V : Fin P.pts.length → Fin 3 → ℝ} {S : Symmetry} {T 
 def RunOK (V : Fin P.pts.length → Fin 3 → ℝ) (S : Symmetry) (T : List Region) (c : ℕ) (rec : ℕ → (ℕ → Bool) → Box → Bool) : Prop :=
   ∀ D k b, b.Ordered → rec D k b = true → (∃ D', k D' = true) ∧ Covered V S T c b
 
-theorem node_sound [Lane] (hP : P.Fits) (hV : P.Between V) (hc : c < 4) (hT : ∀ R ∈ T, R.Small) {rec : ℕ → (ℕ → Bool) → Box → Bool} (ih : RunOK V S T c rec) : RunOK V S T c (node P S T c rec) := by
+theorem node_sound [Lane] (hP : P.DigitsOK) (hV : P.Between V) (hc : c < 4) (hT : ∀ R ∈ T, R.Small) {rec : ℕ → (ℕ → Bool) → Box → Bool}
+    (ih : RunOK V S T c rec) : RunOK V S T c (node P S T c rec) := by
   intro D k b o h
   unfold node at h
   split at h
@@ -239,7 +242,7 @@ theorem node_sound [Lane] (hP : P.Fits) (hV : P.Between V) (hc : c < 4) (hT : �
     obtain ⟨hk, g2⟩ := ih _ _ _ (o.hi _) h2
     exact ⟨hk, g1.split _ g2⟩
 
-theorem run_sound [Lane] (hP : P.Fits) (hV : P.Between V) (hc : c < 4) (hT : ∀ R ∈ T, R.Small) : ∀ fuel, RunOK V S T c (run P S T c fuel)
+theorem run_sound [Lane] (hP : P.DigitsOK) (hV : P.Between V) (hc : c < 4) (hT : ∀ R ∈ T, R.Small) : ∀ fuel, RunOK V S T c (run P S T c fuel)
   | 0 => fun _ _ _ _ h => absurd h (by simp [run])
   | n + 1 => node_sound hP hV hc hT (run_sound hP hV hc hT n)
 
@@ -255,6 +258,17 @@ theorem check_sound_between (hV : P.Between V) {b : Box} {fuel D : ℕ} (h : che
 
 /-- **The checker is correct**, for the solid itself. -/
 theorem check_sound {b : Box} {fuel D : ℕ} (h : check P S T c b fuel D = true) : Covered P.vert S T c b := check_sound_between P.between_vert h
+
+/-- The certificates of the four charts together. -/
+theorem covered_of_checks {fuel D0 D1 D2 D3 : ℕ} (h0 : check P S T 0 root fuel D0 = true) (h1 : check P S T 1 root fuel D1 = true)
+    (h2 : check P S T 2 root fuel D2 = true) (h3 : check P S T 3 root fuel D3 = true) : ∀ c < 4, Covered P.vert S T c root := fun c hc => by
+  interval_cases c
+  exacts [check_sound h0, check_sound h1, check_sound h2, check_sound h3]
+
+/-- The result of the checker in a view chart, for the solid with the vertices `V`. -/
+theorem covered_chart (hV : P.Between V) (i : Fin 3) {b : Box} {fuel D : ℕ}
+    (h : check (P.chart i) S T c b fuel D = true) : Covered (fun j => V j ∘ shift i) S T c b :=
+  (check_sound_between (hV.chart i) h).congr (finCongr (P.chart_length i).symm) fun _ => rfl
 
 end
 

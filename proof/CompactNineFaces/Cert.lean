@@ -37,6 +37,7 @@ public import CompactNineFaces.Cert34
 public import CompactNineFaces.Cert35
 public import CompactNineFaces.Cert36
 public import CompactNineFaces.Cert37
+public import CompactNineFaces.Cert38
 public import Mathlib.Tactic.IntervalCases
 
 @[expose] public section
@@ -212,8 +213,10 @@ theorem cover_1_1 : Covered (solid.chart 1).vert .none (regions 1) 1 root :=
         part_1_1_5
         part_1_1_6)
       (.split 2
-        part_1_1_7
-        part_1_1_8)))
+        (.split 3
+          part_1_1_7
+          part_1_1_8)
+        part_1_1_9)))
 
 theorem cover_1_2 : Covered (solid.chart 1).vert .none (regions 1) 2 root :=
   (.split 0
@@ -320,11 +323,13 @@ theorem cover_2_2 : Covered (solid.chart 2).vert .none (regions 2) 2 root :=
         part_2_2_4))
     (.split 1
       (.split 2
-        part_2_2_5
-        part_2_2_6)
+        (.split 3
+          part_2_2_5
+          part_2_2_6)
+        part_2_2_7)
       (.split 2
-        part_2_2_7
-        part_2_2_8)))
+        part_2_2_8
+        part_2_2_9)))
 
 theorem cover_2_3 : Covered (solid.chart 2).vert .none (regions 2) 3 root :=
   (.split 0

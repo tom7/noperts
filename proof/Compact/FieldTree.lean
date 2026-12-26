@@ -163,37 +163,7 @@ theorem Chart.ok_of_check {C : Chart} {lo hi : V5 Int} (D : Nat) (h : C.check lo
 
 end
 
-/-! ### The tribonacci constant -/
-
-/-- The field of the snub cube: `θ³ = 1 + θ + θ²`. -/
-def tribonacci : Fld where
-  r0 := 1
-  r1 := 1
-  r2 := 1
-  k := 7
-  corners := [(10000, 18293, 33730), (10000, 18593, 33730), (10000, 18293, 34030)]
-
-theorem tribonacci_is {θ : ℝ} (h : θ ^ 3 = θ ^ 2 + θ + 1) : tribonacci.Is θ where
-  eq := by simp only [tribonacci]; push_cast; linarith
-  pos a b c H := by
-    simp only [tribonacci, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] at H
-    push_cast at H
-    obtain ⟨h0, h1, h2⟩ := H
-    have l : 1.8392 < θ := by nlinarith [sq_nonneg θ, sq_nonneg (θ + 1), sq_nonneg (θ - 1.8392)]
-    have u : θ < 1.8393 := by nlinarith [sq_nonneg θ, sq_nonneg (θ + 1), sq_nonneg (θ - 1.8393)]
-    -- `(1, θ, θ²)` is a combination of the corners, with weights that are at least 0.3
-    have t1 : 3.3825 < θ ^ 2 := by nlinarith
-    have t2 : θ ^ 2 < 3.3831 := by nlinarith
-    have w1 : 0 ≤ (θ - 1.8293) / 0.03 := by apply div_nonneg <;> linarith
-    have w2 : 0 ≤ (θ ^ 2 - 3.373) / 0.03 := by apply div_nonneg <;> linarith
-    have w0 : 0 ≤ 1 - (θ - 1.8293) / 0.03 - (θ ^ 2 - 3.373) / 0.03 := by
-      rw [sub_sub, ← add_div, sub_nonneg, div_le_one (by norm_num)]; linarith
-    have := add_nonneg (add_nonneg (mul_nonneg w0 h0) (mul_nonneg w1 h1)) (mul_nonneg w2 h2)
-    refine nonneg_of_mul_nonneg_right (b := a + b * θ + c * θ ^ 2) (a := 10000) (this.trans_eq ?_) (by norm_num)
-    ring
-  k0 := by decide
-  k1 := by decide
-  k2 := by decide
+/-! ### The golden ratio -/
 
 /-- The field of the golden ratio. The equation is that of `θ² = 1 + θ`, times `θ + 1`; the corners are in the plane where `θ² = 1 + θ`.
 They are close together, at 377 / 233 and 610 / 377, since the vertices of some solids have large conjugates. -/

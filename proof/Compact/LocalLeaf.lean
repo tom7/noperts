@@ -1,6 +1,7 @@
 module
 
 public import Compact.LocalValue
+public import Compact.PolyBox
 
 @[expose] public section
 
@@ -91,6 +92,7 @@ end
 
 /-! ### The conditions for a chart -/
 
+/-- What `Chart.good` tests. -/
 structure Chart.Good (C : Chart) : Prop where
   n : allT (fun t => t.e.le C.dn) C.n = true
   u : allT (fun t => t.e.le C.du) C.u = true
@@ -119,41 +121,12 @@ theorem Chart.Good.of_good {C : Chart} (h : C.good = true) : C.Good := by
   unfold Chart.good at h
   simp only [Bool.and_eq_true, isZero, Nat.blt_eq] at h
   obtain ⟨⟨h1, h2⟩, ⟨h3, h4⟩, ⟨h5, h6⟩, ⟨h7, h8⟩, h9, ⟨a0, a1, a2, a3, a4⟩, ⟨b1, b2, b3⟩, h10⟩ := h
-  refine ⟨h1, h2, Nat.eq_of_beq_eq_true h3, Nat.eq_of_beq_eq_true h4, h5, fun m hm => by simpa [Chart.mirGood, Option.mem_def.mp hm] using h6, h7, h8, fun l hl => ?_, fun i => ?_, b1, b2, b3, Deg.le_iff h10⟩
+  refine ⟨h1, h2, Nat.eq_of_beq_eq_true h3, Nat.eq_of_beq_eq_true h4, h5, fun m hm => by simpa [Chart.mirGood, Option.mem_def.mp hm] using h6, h7, h8,
+    fun l hl => ?_, fun i => ?_, b1, b2, b3, Deg.le_iff h10⟩
   · have := allCh_iff h9 l hl
     simp only [Bool.and_eq_true, Nat.blt_eq] at this
     exact this
   · fin_cases i <;> assumption
-
-/-- The point is in the box. -/
-def In (den : V5 ℕ) (lo hi : V5 ℤ) (x : V5 ℝ) : Prop := ∀ i : Fin 5, (lo.at i : ℝ) ≤ den.at i * x.at i ∧ (den.at i : ℝ) * x.at i ≤ hi.at i
-
-/-- The point is in the box, and not at an upper end. -/
-def In' (den : V5 ℕ) (lo hi : V5 ℤ) (x : V5 ℝ) : Prop :=
-  ∀ i : Fin 5, (lo.at i : ℝ) ≤ den.at i * x.at i ∧ ((den.at i : ℝ) * x.at i = lo.at i ∨ (den.at i : ℝ) * x.at i < hi.at i)
-
-/-- `|v| ≤ B`. -/
-def InB (B : V5 ℕ) (v : V5 ℤ) : Prop := ∀ i : Fin 5, (v.at i).natAbs ≤ B.at i
-
-theorem InB.of_inB {B : V5 ℕ} {v : V5 ℤ} (h : inB B v = true) : InB B v := by
-  unfold inB at h
-  simp only [Bool.and_eq_true, Nat.ble_eq] at h
-  obtain ⟨h0, h1, h2, h3, h4⟩ := h
-  intro i; fin_cases i <;> assumption
-
-/-- The coordinate `y`. -/
-noncomputable def yOf (d : ℕ) (l h : ℤ) (x : ℝ) : ℝ := if (d : ℝ) * x = l then 0 else (d * x - l) / (h - d * x)
-
-theorem yOf_spec {d : ℕ} {l h : ℤ} {x : ℝ} (h1 : (l : ℝ) ≤ d * x) (h2 : (d : ℝ) * x = l ∨ (d : ℝ) * x < h) :
-    (d : ℝ) * (1 + yOf d l h x) * x = l + h * yOf d l h x ∧ 0 ≤ yOf d l h x := by
-  unfold yOf
-  split_ifs with h3
-  · exact ⟨by linarith, le_rfl⟩
-  · have h4 := h2.resolve_left h3
-    have h5 : (h : ℝ) - d * x ≠ 0 := by linarith
-    refine ⟨?_, div_nonneg (by linarith) (by linarith)⟩
-    field_simp
-    ring
 
 /-- The context for a point and digits of `b` binary digits for the degree `d`. -/
 noncomputable def ctx {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (hh : InB C.B hi) (b : ℕ) (d : Deg) {x : V5 ℝ} (hx : In' C.den lo hi x) : Ctx where
@@ -171,47 +144,6 @@ noncomputable def ctx {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B l
   hh := hh
   hd := hC.den
   hB := hC.dB
-
-/-! ### From the half-open box to the box -/
-
-/-- A point of the segment from `x` to `z`. -/
-def seg (x z : V5 ℝ) (ε : ℝ) : V5 ℝ :=
-  ⟨x.x0 + ε * (z.x0 - x.x0), x.x1 + ε * (z.x1 - x.x1), x.x2 + ε * (z.x2 - x.x2), x.x3 + ε * (z.x3 - x.x3), x.x4 + ε * (z.x4 - x.x4)⟩
-
-/-- Continuous on segments. -/
-def Cts (F : V5 ℝ → ℝ) : Prop := ∀ x z, Continuous fun ε => F (seg x z ε)
-
-theorem closed_of_half {F : V5 ℝ → ℝ} (hF : Cts F) {den : V5 ℕ} (hden : ∀ i : Fin 5, 0 < den.at i) {lo hi : V5 ℤ} (h : ∀ x, In' den lo hi x → 0 ≤ F x)
-    {x : V5 ℝ} (hx : In den lo hi x) : 0 ≤ F x := by
-  set z : V5 ℝ := ⟨lo.x0 / den.x0, lo.x1 / den.x1, lo.x2 / den.x2, lo.x3 / den.x3, lo.x4 / den.x4⟩ with hz
-  have h0 : seg x z 0 = x := by unfold seg; simp
-  have h1 : ∀ ε : ℝ, 0 < ε → ε ≤ 1 → 0 ≤ F (seg x z ε) := by
-    intro ε e0 e1
-    refine h _ fun i => ?_
-    have hd : (0 : ℝ) < den.at i := by exact_mod_cast hden i
-    have e : (den.at i : ℝ) * (seg x z ε).at i = den.at i * x.at i + ε * (lo.at i - den.at i * x.at i) := by
-      have : (seg x z ε).at i = x.at i + ε * (lo.at i / den.at i - x.at i) := by fin_cases i <;> rfl
-      rw [this]; field_simp
-    obtain ⟨a, b⟩ := hx i
-    rw [e]
-    refine ⟨by nlinarith, ?_⟩
-    rcases eq_or_lt_of_le a with h2 | h2
-    · left; rw [← h2]; ring
-    · right; nlinarith
-  have h2 := (hF x z).tendsto 0
-  rw [h0] at h2
-  refine ge_of_tendsto (h2.mono_left (nhdsWithin_le_nhds (s := Set.Ioi 0))) ?_
-  filter_upwards [Ioc_mem_nhdsGT (zero_lt_one' ℝ)] with ε hε using h1 ε hε.1 hε.2
-
-theorem cts_mon (e : Deg) : Cts fun x => mon x e := fun x z => by unfold mon seg; fun_prop
-
-theorem cts_evTR (k : ℕ) : ∀ l, Cts fun x => evTR x k l
-  | [] => fun _ _ => continuous_const
-  | t :: l => fun x z => (continuous_const.mul (cts_mon t.e x z)).add (cts_evTR k l x z)
-
-theorem cts_evSR : ∀ l, Cts fun x => evSR x l
-  | [] => fun _ _ => continuous_const
-  | t :: l => fun x z => (continuous_const.mul (cts_mon t.e x z)).add (cts_evSR l x z)
 
 /-- The view and the vector part of the quaternion. -/
 def Chart.nR (C : Chart) (x : V5 ℝ) : Fin 3 → ℝ := ![evTR x 0 C.n, evTR x 1 C.n, evTR x 2 C.n]

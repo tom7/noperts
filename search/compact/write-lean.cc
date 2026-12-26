@@ -100,11 +100,11 @@ static std::string RegionText(const Region &region) {
     std::vector<std::array<int64_t, 4>> rows = region.rot;
     std::sort(rows.begin(), rows.end(), std::greater<>());
     const int64_t a = rows[0][0], b = rows[1][1], c = rows[2][2];
-    if (rows == CubeRegion(1, a).rot) return std::format("cube {}", a);
+    if (rows == CubeRegion(1, a).rot) return std::format("Region.cube {}", a);
     if (rows == std::vector<std::array<int64_t, 4>>{
           {a, 0, 0, 1}, {0, b, 0, 1}, {0, 0, c, 1}} &&
         a > 0 && b > 0 && c > 0) {
-      return std::format("cuboid {} {} {}", a, b, c);
+      return std::format("Region.cuboid {} {} {}", a, b, c);
     }
   }
 
@@ -298,13 +298,6 @@ static std::array<int, 4> NotInPlane(const std::vector<BigInt3> &vertices) {
   LOG(FATAL) << "The vertices are in a plane.";
 }
 
-// The module in Lean with the theorems about the checker: `covered_chart` is
-// for lists of vertices with several view charts.
-static std::string SoundnessModule(const Solid &solid) {
-  return solid.num_view_charts > 1 && !solid.other_lists.empty() ?
-    "Compact.Cyclic" : "Compact.Sound";
-}
-
 static std::string SolidText(const Options &options, const Solid &solid,
                              const std::vector<Tile> &tiles) {
   BigInt size(0);
@@ -364,7 +357,7 @@ static std::string SolidText(const Options &options, const Solid &solid,
       "  solid := {}\n\n{}",
       decide, decide, not_in_plane,
       HasTiles(solid) ? TilesText(solid, tiles) : RegionsText(solid));
-  std::vector<std::string> imports = {SoundnessModule(solid)};
+  std::vector<std::string> imports = {"Compact.Sound"};
   if (HasTiles(solid)) imports.push_back(options.name + ".Tile");
   return ModuleText(
       imports,
@@ -650,7 +643,7 @@ static void WriteLean(const Options &options, const Solid &solid,
   }
 
   std::vector<std::string> imports = {solid_module};
-  if (!options.import.empty()) imports.push_back(SoundnessModule(solid));
+  if (!options.import.empty()) imports.push_back("Compact.Sound");
   for (int i = 0; i < num_files; i++) {
     Write(options, CertFile(i + 1),
           ModuleText(imports,

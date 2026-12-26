@@ -1,5 +1,5 @@
 // Rules: a view, and a linear map that gives a rigid motion for every
-// displacement. The exact test is that of the Lean checker
+// displacement. The exact test is the same as in Lean
 // (proof/SeptopertFamilyWithin/Check.lean).
 
 #ifndef _NOPERT_RULE_H
@@ -79,12 +79,12 @@ class RuleTest {
   // The Bernstein coefficients of the velocities (times the binomial
   // coefficients `ones`), and the factors of |y|_1 for the terms of higher
   // order.
-  std::vector<std::array<Int, 6>> rows;
+  std::vector<std::array<Int, 6>> speeds;
   std::vector<Int> kappas;
   std::vector<int> ones;
   // The same for solids of diameter 1 and views of length 1. The number
-  // real_rows[q][i] belongs to rows[i][q].
-  std::array<std::vector<float>, 6> real_rows;
+  // real_speeds[q][i] belongs to speeds[i][q].
+  std::array<std::vector<float>, 6> real_speeds;
   std::vector<float> losses;
 };
 

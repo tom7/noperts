@@ -158,15 +158,6 @@ theorem icosaFull_reduces {G : Set (Matrix (Fin 3) (Fin 3) ℝ)} (hG : Icosahedr
   cell hn h _ _ hq hR := hG.cell_full h1 h hn hq hR
   chart h hc := inChart_zero h (icosa_abs_le (n := 0) (icosa_cell_congr (List.forall_mem_append.mp hc).1)) (by decide)
 
-/-- **A solid with all symmetries of the icosahedron is a nopert**, if its root box is covered. -/
-theorem isNopert_of_covered_icosaFull {J : Type*} {V : J → Fin 3 → ℝ} [Fintype J] (h5 : ∀ j, ∃ j', fifthTurn *ᵥ V j = V j') (h3 : ∀ j, ∃ j', thirdTurn *ᵥ V j = V j')
-    (h1 : ∀ j, ∃ j', -V j = V j') {j : J} (hs : V j 0 + V j 1 + V j 2 ≠ 0) (hne : V j 0 ≠ V j 1) {T : List Region} (hT : ∀ R ∈ T, RegionOK V R .icosaFull)
-    (h : Covered V .icosaFull T 0 Symmetry.icosaFull.root) : IsNopert (verts V) := by
-  obtain ⟨hG, hcop⟩ := icosahedral_symmetries h5 h3 hs hne
-  have : Nonempty J := ⟨j⟩
-  have hneg : -1 ∈ symmetries V := ⟨by simp, fun j => (h1 j).imp fun _ e => by rw [Matrix.neg_mulVec, Matrix.one_mulVec, e]⟩
-  exact ⟨hcop, not_isRupert_of_covered (icosaFull_reduces hG hneg) (acts_symmetries V) hT fun c hc => by obtain rfl := Nat.lt_one_iff.mp hc; exact h⟩
-
 end Compact
 
 end

@@ -26,7 +26,7 @@ std::string Triple(const std::array<int, 3> &x) {
 }
 
 std::string BoxText(const Box &box) {
-  return std::format("⟨{}, {}⟩", Triple(box.center), Triple(box.half));
+  return std::format("⟨{}, {}⟩", Triple(box.center), Triple(box.radius));
 }
 
 // Writes one theorem.
@@ -51,8 +51,8 @@ class Writer {
         name, claim, Outlines(), rules, trees);
   }
 
-  // The number that the function form of the Lean checker decodes.
-  static std::string CutNumber(const Row &cut) {
+  // The number that `decodeForm` in the Lean file Check.lean decodes.
+  static std::string CutNumber(const Form &cut) {
     unsigned __int128 n = 0;
     for (int k = 5; k >= 0; k--) {
       const int64_t digit = cut[k] + 32768;
@@ -104,12 +104,13 @@ class Writer {
                        bool whole) {
     std::string out;
     switch (tree->kind) {
-    case Tree::Kind::OUTSIDE: return "e";
+    case Tree::Kind::OUTSIDE: return "outside";
     case Tree::Kind::LEAF:
-      out = std::format("l {}", whole ? RuleNumber(tree->rule) : tree->rule);
+      out = std::format("leaf {}",
+                        whole ? RuleNumber(tree->rule) : tree->rule);
       break;
     case Tree::Kind::CUT:
-      out = Join("c " + CutNumber(tree->cut),
+      out = Join("cut " + CutNumber(tree->cut),
                  TreeText(tree->below, indent + 1, true, whole),
                  TreeText(tree->above, indent + 1, true, whole), indent);
       break;
@@ -121,8 +122,9 @@ class Writer {
       const std::string above =
         TreeText(tree->above, indent + 1, true, false);
       const std::string line = "\n" + std::string(indent + 1, ' ');
-      out = std::format("h {}{}{}{}{}{}{}{}{}", tree->axis, line, below_rules,
-                        line, below, line, above_rules, line, above);
+      out = std::format("halve {}{}{}{}{}{}{}{}{}", tree->axis,
+                        line, below_rules, line, below,
+                        line, above_rules, line, above);
       break;
     }
     }
@@ -166,8 +168,7 @@ std::string LeanModule(const Certificate &certificate, int index) {
     "/-! Made by `search/septopert-family/make-boxes.cc`. -/\n\n"
     "public section\n\n"
     "namespace NearSept.Within\n"
-    "open KHold KTree\n"
-    "set_option maxRecDepth 100000\n"
+    "open NearSept.Cube HoldCode ConeTree\n"
     "-- One theorem after the other, to save memory.\n"
     "set_option Elab.async false\n\n";
   std::string all = ".none";
@@ -204,13 +205,15 @@ std::string LeanModule(const Certificate &certificate, int index) {
         tree = above ? tree->above : tree->below;
       }
       const std::string outer =
-        Theorem(std::format("outerOK {} {}\n    [{}]", box, orthant, path),
+        Theorem(std::format("besidePathPasses {} {}\n    [{}]",
+                            box, orthant, path),
                 certificate.rules, rest);
       auto Inner = [&](bool upper, const std::vector<Rule> &rules,
                        const TreePtr &tree) {
         return Theorem(
-            std::format("innerOK (({} : Box).half {} {}) {}\n    [{}]", box,
-                        halves->axis, upper, orthant, path), rules, {tree});
+            std::format("pathEndPasses (({} : Box).half {} {}) {}\n    [{}]",
+                        box, halves->axis, upper, orthant, path),
+            rules, {tree});
       };
       const std::string below =
         Inner(false, *halves->below_rules, halves->below);
@@ -228,7 +231,8 @@ std::string LeanModule(const Certificate &certificate, int index) {
     }
     all = std::format(
         ".more {} {}", all,
-        Theorem(std::format("boxOK {} {} {}", box, orthant, trees.size()),
+        Theorem(std::format("orthantsPass {} {} {}",
+                            box, orthant, trees.size()),
                 certificate.rules, trees));
   }
   out += std::format("theorem box{}_ok : Tested {} {} :=\n  {}\n\n"

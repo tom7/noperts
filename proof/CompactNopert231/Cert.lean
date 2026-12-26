@@ -367,390 +367,389 @@ theorem cover_0_0 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Betwe
                           (part_0_0_27 hV)
                           (.split 2
                             (part_0_0_28 hV)
-                            (part_0_0_29 hV)))
+                            (.split 4
+                              (part_0_0_29 hV)
+                              (part_0_0_30 hV))))
                         (.split 2
-                          (part_0_0_30 hV)
+                          (part_0_0_31 hV)
                           (.split 4
                             (.split 2
-                              (part_0_0_31 hV)
+                              (part_0_0_32 hV)
                               (.split 3
-                                (part_0_0_32 hV)
+                                (part_0_0_33 hV)
                                 (.split 4
                                   (.split 2
-                                    (part_0_0_33 hV)
+                                    (part_0_0_34 hV)
                                     (.split 0
                                       (.split 3
-                                        (part_0_0_34 hV)
+                                        (part_0_0_35 hV)
                                         (.split 4
                                           (.split 1
-                                            (part_0_0_35 hV)
+                                            (part_0_0_36 hV)
                                             (.split 3
-                                              (part_0_0_36 hV)
+                                              (part_0_0_37 hV)
                                               (.split 1
-                                                (part_0_0_37 hV)
+                                                (part_0_0_38 hV)
                                                 (.split 3
-                                                  (part_0_0_38 hV)
+                                                  (part_0_0_39 hV)
                                                   (.split 2
-                                                    (part_0_0_39 hV)
+                                                    (part_0_0_40 hV)
                                                     (.split 4
                                                       (.split 3
-                                                        (part_0_0_40 hV)
+                                                        (part_0_0_41 hV)
                                                         (.split 2
-                                                          (part_0_0_41 hV)
+                                                          (part_0_0_42 hV)
                                                           (.split 0
-                                                            (part_0_0_42 hV)
-                                                            (part_0_0_43 hV))))
-                                                      (part_0_0_44 hV)))))))
-                                          (part_0_0_45 hV)))
+                                                            (part_0_0_43 hV)
+                                                            (part_0_0_44 hV))))
+                                                      (part_0_0_45 hV)))))))
+                                          (part_0_0_46 hV)))
                                       (.split 0
-                                        (part_0_0_46 hV)
-                                        (part_0_0_47 hV))))
-                                  (part_0_0_48 hV))))
-                            (part_0_0_49 hV))))
-                      (part_0_0_50 hV))))
+                                        (part_0_0_47 hV)
+                                        (part_0_0_48 hV))))
+                                  (part_0_0_49 hV))))
+                            (part_0_0_50 hV))))
+                      (part_0_0_51 hV))))
                 (.split 2
-                  (part_0_0_51 hV)
+                  (part_0_0_52 hV)
                   (.split 3
-                    (part_0_0_52 hV)
+                    (part_0_0_53 hV)
                     (.split 4
                       (.split 0
                         (.split 4
                           (.split 2
-                            (part_0_0_53 hV)
+                            (part_0_0_54 hV)
                             (.split 2
-                              (part_0_0_54 hV)
+                              (part_0_0_55 hV)
                               (.split 3
-                                (part_0_0_55 hV)
+                                (part_0_0_56 hV)
                                 (.split 4
                                   (.split 4
                                     (.split 2
-                                      (part_0_0_56 hV)
+                                      (part_0_0_57 hV)
                                       (.split 3
-                                        (part_0_0_57 hV)
-                                        (part_0_0_58 hV)))
-                                    (part_0_0_59 hV))
-                                  (part_0_0_60 hV)))))
-                          (part_0_0_61 hV))
+                                        (part_0_0_58 hV)
+                                        (part_0_0_59 hV)))
+                                    (part_0_0_60 hV))
+                                  (part_0_0_61 hV)))))
+                          (part_0_0_62 hV))
                         (.split 2
-                          (part_0_0_62 hV)
+                          (part_0_0_63 hV)
                           (.split 4
                             (.split 4
                               (.split 2
-                                (part_0_0_63 hV)
+                                (part_0_0_64 hV)
                                 (.split 3
-                                  (part_0_0_64 hV)
+                                  (part_0_0_65 hV)
                                   (.split 4
                                     (.split 2
-                                      (part_0_0_65 hV)
+                                      (part_0_0_66 hV)
                                       (.split 3
-                                        (part_0_0_66 hV)
+                                        (part_0_0_67 hV)
                                         (.split 0
                                           (.split 1
-                                            (part_0_0_67 hV)
-                                            (part_0_0_68 hV))
-                                          (part_0_0_69 hV))))
-                                    (part_0_0_70 hV))))
-                              (part_0_0_71 hV))
-                            (part_0_0_72 hV))))
-                      (part_0_0_73 hV)))))))
+                                            (part_0_0_68 hV)
+                                            (part_0_0_69 hV))
+                                          (part_0_0_70 hV))))
+                                    (part_0_0_71 hV))))
+                              (part_0_0_72 hV))
+                            (part_0_0_73 hV))))
+                      (part_0_0_74 hV)))))))
           (.split 4
             (.split 0
-              (part_0_0_74 hV)
+              (part_0_0_75 hV)
               (.split 1
-                (part_0_0_75 hV)
-                (part_0_0_76 hV)))
+                (part_0_0_76 hV)
+                (part_0_0_77 hV)))
             (.split 0
-              (part_0_0_77 hV)
+              (part_0_0_78 hV)
               (.split 1
-                (part_0_0_78 hV)
+                (part_0_0_79 hV)
                 (.split 2
-                  (part_0_0_79 hV)
-                  (part_0_0_80 hV))))))
+                  (part_0_0_80 hV)
+                  (part_0_0_81 hV))))))
         (.split 3
           (.split 4
             (.split 0
               (.split 1
-                (part_0_0_81 hV)
-                (part_0_0_82 hV))
+                (part_0_0_82 hV)
+                (part_0_0_83 hV))
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_0_0_83 hV)
+                    (part_0_0_84 hV)
                     (.split 4
-                      (part_0_0_84 hV)
+                      (part_0_0_85 hV)
                       (.split 0
-                        (part_0_0_85 hV)
+                        (part_0_0_86 hV)
                         (.split 4
-                          (part_0_0_86 hV)
+                          (part_0_0_87 hV)
                           (.split 2
                             (.split 4
-                              (part_0_0_87 hV)
-                              (part_0_0_88 hV))
-                            (part_0_0_89 hV))))))
-                  (part_0_0_90 hV))
+                              (part_0_0_88 hV)
+                              (part_0_0_89 hV))
+                            (part_0_0_90 hV))))))
+                  (part_0_0_91 hV))
                 (.split 2
                   (.split 3
-                    (part_0_0_91 hV)
+                    (part_0_0_92 hV)
                     (.split 4
-                      (part_0_0_92 hV)
+                      (part_0_0_93 hV)
                       (.split 0
-                        (part_0_0_93 hV)
+                        (part_0_0_94 hV)
                         (.split 2
                           (.split 4
-                            (part_0_0_94 hV)
+                            (part_0_0_95 hV)
                             (.split 2
                               (.split 4
-                                (part_0_0_95 hV)
-                                (part_0_0_96 hV))
-                              (part_0_0_97 hV)))
-                          (part_0_0_98 hV)))))
-                  (part_0_0_99 hV))))
+                                (part_0_0_96 hV)
+                                (part_0_0_97 hV))
+                              (part_0_0_98 hV)))
+                          (part_0_0_99 hV)))))
+                  (part_0_0_100 hV))))
             (.split 0
               (.split 1
-                (part_0_0_100 hV)
-                (part_0_0_101 hV))
+                (part_0_0_101 hV)
+                (part_0_0_102 hV))
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_0_0_102 hV)
-                    (part_0_0_103 hV))
-                  (part_0_0_104 hV))
-                (part_0_0_105 hV))))
+                    (part_0_0_103 hV)
+                    (.split 4
+                      (.split 0
+                        (part_0_0_104 hV)
+                        (part_0_0_105 hV))
+                      (part_0_0_106 hV)))
+                  (part_0_0_107 hV))
+                (.split 2
+                  (part_0_0_108 hV)
+                  (part_0_0_109 hV)))))
           (.split 4
             (.split 0
-              (part_0_0_106 hV)
+              (part_0_0_110 hV)
               (.split 1
                 (.split 2
-                  (part_0_0_107 hV)
-                  (part_0_0_108 hV))
+                  (part_0_0_111 hV)
+                  (part_0_0_112 hV))
                 (.split 2
                   (.split 3
-                    (part_0_0_109 hV)
-                    (part_0_0_110 hV))
-                  (part_0_0_111 hV))))
+                    (part_0_0_113 hV)
+                    (part_0_0_114 hV))
+                  (part_0_0_115 hV))))
             (.split 0
-              (part_0_0_112 hV)
+              (part_0_0_116 hV)
               (.split 1
-                (part_0_0_113 hV)
-                (part_0_0_114 hV)))))))
+                (part_0_0_117 hV)
+                (part_0_0_118 hV)))))))
     (.split 1
       (.split 2
         (.split 3
           (.split 4
-            (part_0_0_115 hV)
-            (part_0_0_116 hV))
+            (part_0_0_119 hV)
+            (part_0_0_120 hV))
           (.split 4
-            (part_0_0_117 hV)
+            (part_0_0_121 hV)
             (.split 0
-              (part_0_0_118 hV)
-              (part_0_0_119 hV))))
+              (part_0_0_122 hV)
+              (part_0_0_123 hV))))
         (.split 3
           (.split 4
-            (part_0_0_120 hV)
-            (part_0_0_121 hV))
+            (part_0_0_124 hV)
+            (part_0_0_125 hV))
           (.split 4
-            (part_0_0_122 hV)
-            (part_0_0_123 hV))))
+            (part_0_0_126 hV)
+            (part_0_0_127 hV))))
       (.split 2
         (.split 3
           (.split 4
             (.split 0
               (.split 1
                 (.split 2
-                  (part_0_0_124 hV)
+                  (part_0_0_128 hV)
                   (.split 3
-                    (part_0_0_125 hV)
-                    (part_0_0_126 hV)))
+                    (part_0_0_129 hV)
+                    (part_0_0_130 hV)))
                 (.split 2
-                  (part_0_0_127 hV)
-                  (part_0_0_128 hV)))
+                  (part_0_0_131 hV)
+                  (part_0_0_132 hV)))
               (.split 1
-                (part_0_0_129 hV)
-                (part_0_0_130 hV)))
+                (part_0_0_133 hV)
+                (part_0_0_134 hV)))
             (.split 0
               (.split 1
                 (.split 2
-                  (part_0_0_131 hV)
+                  (part_0_0_135 hV)
                   (.split 3
-                    (part_0_0_132 hV)
+                    (part_0_0_136 hV)
                     (.split 4
                       (.split 0
-                        (.split 3
-                          (part_0_0_133 hV)
-                          (part_0_0_134 hV))
-                        (.split 3
-                          (part_0_0_135 hV)
-                          (part_0_0_136 hV)))
-                      (part_0_0_137 hV))))
+                        (part_0_0_137 hV)
+                        (part_0_0_138 hV))
+                      (part_0_0_139 hV))))
                 (.split 2
-                  (part_0_0_138 hV)
+                  (part_0_0_140 hV)
                   (.split 3
-                    (part_0_0_139 hV)
+                    (part_0_0_141 hV)
                     (.split 4
                       (.split 0
-                        (part_0_0_140 hV)
-                        (part_0_0_141 hV))
-                      (part_0_0_142 hV)))))
+                        (part_0_0_142 hV)
+                        (part_0_0_143 hV))
+                      (part_0_0_144 hV)))))
               (.split 1
-                (part_0_0_143 hV)
-                (part_0_0_144 hV))))
+                (part_0_0_145 hV)
+                (part_0_0_146 hV))))
           (.split 4
             (.split 0
               (.split 1
-                (part_0_0_145 hV)
-                (part_0_0_146 hV))
-              (part_0_0_147 hV))
+                (part_0_0_147 hV)
+                (part_0_0_148 hV))
+              (part_0_0_149 hV))
             (.split 0
               (.split 1
-                (part_0_0_148 hV)
+                (part_0_0_150 hV)
                 (.split 2
-                  (part_0_0_149 hV)
-                  (part_0_0_150 hV)))
-              (part_0_0_151 hV))))
+                  (part_0_0_151 hV)
+                  (part_0_0_152 hV)))
+              (part_0_0_153 hV))))
         (.split 3
           (.split 4
             (.split 0
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_0_0_152 hV)
+                    (part_0_0_154 hV)
                     (.split 4
-                      (part_0_0_153 hV)
+                      (part_0_0_155 hV)
                       (.split 0
                         (.split 2
                           (.split 4
-                            (part_0_0_154 hV)
+                            (part_0_0_156 hV)
                             (.split 2
                               (.split 4
-                                (part_0_0_155 hV)
+                                (part_0_0_157 hV)
                                 (.split 3
-                                  (part_0_0_156 hV)
+                                  (part_0_0_158 hV)
                                   (.split 2
                                     (.split 0
                                       (.split 3
-                                        (part_0_0_157 hV)
+                                        (part_0_0_159 hV)
                                         (.split 4
-                                          (part_0_0_158 hV)
-                                          (part_0_0_159 hV)))
+                                          (part_0_0_160 hV)
+                                          (part_0_0_161 hV)))
                                       (.split 4
-                                        (part_0_0_160 hV)
+                                        (part_0_0_162 hV)
                                         (.split 3
-                                          (part_0_0_161 hV)
+                                          (part_0_0_163 hV)
                                           (.split 3
-                                            (part_0_0_162 hV)
+                                            (part_0_0_164 hV)
                                             (.split 1
-                                              (part_0_0_163 hV)
+                                              (part_0_0_165 hV)
                                               (.split 2
                                                 (.split 3
-                                                  (part_0_0_164 hV)
+                                                  (part_0_0_166 hV)
                                                   (.split 1
                                                     (.split 4
-                                                      (part_0_0_165 hV)
+                                                      (part_0_0_167 hV)
                                                       (.split 2
                                                         (.split 3
-                                                          (part_0_0_166 hV)
+                                                          (part_0_0_168 hV)
                                                           (.split 4
-                                                            (part_0_0_167 hV)
+                                                            (part_0_0_169 hV)
                                                             (.split 0
-                                                              (part_0_0_168 hV)
+                                                              (part_0_0_170 hV)
                                                               (.split 1
-                                                                (part_0_0_169 hV)
+                                                                (part_0_0_171 hV)
                                                                 (.split 2
                                                                   (.split 3
-                                                                    (part_0_0_170 hV)
+                                                                    (part_0_0_172 hV)
                                                                     (.split 4
-                                                                      (part_0_0_171 hV)
+                                                                      (part_0_0_173 hV)
                                                                       (.split 0
                                                                         (.split 1
-                                                                          (part_0_0_172 hV)
+                                                                          (part_0_0_174 hV)
                                                                           (.split 2
                                                                             (.split 3
-                                                                              (part_0_0_173 hV)
+                                                                              (part_0_0_175 hV)
                                                                               (.split 4
-                                                                                (part_0_0_174 hV)
+                                                                                (part_0_0_176 hV)
                                                                                 (.split 0
-                                                                                  (part_0_0_175 hV)
+                                                                                  (part_0_0_177 hV)
                                                                                   (.split 1
-                                                                                    (part_0_0_176 hV)
+                                                                                    (part_0_0_178 hV)
                                                                                     (.split 2
                                                                                       (.split 3
-                                                                                        (part_0_0_177 hV)
+                                                                                        (part_0_0_179 hV)
                                                                                         (.split 4
-                                                                                          (part_0_0_178 hV)
+                                                                                          (part_0_0_180 hV)
                                                                                           (.split 0
-                                                                                            (part_0_0_179 hV)
+                                                                                            (part_0_0_181 hV)
                                                                                             (.split 1
-                                                                                              (part_0_0_180 hV)
+                                                                                              (part_0_0_182 hV)
                                                                                               (.split 2
                                                                                                 (.split 3
-                                                                                                  (part_0_0_181 hV)
+                                                                                                  (part_0_0_183 hV)
                                                                                                   (.split 4
-                                                                                                    (part_0_0_182 hV)
+                                                                                                    (part_0_0_184 hV)
                                                                                                     (.split 0
-                                                                                                      (part_0_0_183 hV)
-                                                                                                      (part_0_0_184 hV))))
-                                                                                                (part_0_0_185 hV))))))
-                                                                                      (part_0_0_186 hV))))))
-                                                                            (part_0_0_187 hV)))
+                                                                                                      (part_0_0_185 hV)
+                                                                                                      (part_0_0_186 hV))))
+                                                                                                (part_0_0_187 hV))))))
+                                                                                      (part_0_0_188 hV))))))
+                                                                            (part_0_0_189 hV)))
                                                                         (.split 0
                                                                           (.split 1
                                                                             (.split 2
                                                                               (.split 3
-                                                                                (part_0_0_188 hV)
+                                                                                (part_0_0_190 hV)
                                                                                 (.split 4
-                                                                                  (part_0_0_189 hV)
-                                                                                  (.split 1
-                                                                                    (part_0_0_190 hV)
-                                                                                    (part_0_0_191 hV))))
-                                                                              (part_0_0_192 hV))
-                                                                            (.split 3
-                                                                              (part_0_0_193 hV)
-                                                                              (.split 2
+                                                                                  (part_0_0_191 hV)
+                                                                                  (part_0_0_192 hV)))
+                                                                              (part_0_0_193 hV))
+                                                                            (.split 2
+                                                                              (.split 3
+                                                                                (part_0_0_194 hV)
                                                                                 (.split 4
-                                                                                  (part_0_0_194 hV)
+                                                                                  (part_0_0_195 hV)
                                                                                   (.split 1
                                                                                     (.split 2
                                                                                       (.split 3
-                                                                                        (part_0_0_195 hV)
+                                                                                        (part_0_0_196 hV)
                                                                                         (.split 4
-                                                                                          (part_0_0_196 hV)
+                                                                                          (part_0_0_197 hV)
                                                                                           (.split 0
                                                                                             (.split 1
-                                                                                              (part_0_0_197 hV)
+                                                                                              (part_0_0_198 hV)
                                                                                               (.split 2
                                                                                                 (.split 3
-                                                                                                  (part_0_0_198 hV)
+                                                                                                  (part_0_0_199 hV)
                                                                                                   (.split 4
-                                                                                                    (part_0_0_199 hV)
+                                                                                                    (part_0_0_200 hV)
                                                                                                     (.split 0
-                                                                                                      (part_0_0_200 hV)
-                                                                                                      (part_0_0_201 hV))))
-                                                                                                (part_0_0_202 hV)))
+                                                                                                      (part_0_0_201 hV)
+                                                                                                      (part_0_0_202 hV))))
+                                                                                                (part_0_0_203 hV)))
                                                                                             (.split 0
                                                                                               (.split 1
-                                                                                                (part_0_0_203 hV)
-                                                                                                (part_0_0_204 hV))
-                                                                                              (part_0_0_205 hV)))))
-                                                                                      (part_0_0_206 hV))
+                                                                                                (part_0_0_204 hV)
+                                                                                                (part_0_0_205 hV))
+                                                                                              (part_0_0_206 hV)))))
+                                                                                      (part_0_0_207 hV))
                                                                                     (.split 0
                                                                                       (.split 2
                                                                                         (.split 3
-                                                                                          (part_0_0_207 hV)
+                                                                                          (part_0_0_208 hV)
                                                                                           (.split 4
-                                                                                            (part_0_0_208 hV)
-                                                                                            (.split 0
-                                                                                              (.split 1
-                                                                                                (.split 2
-                                                                                                  (.split 3
-                                                                                                    (part_0_0_209 hV)
-                                                                                                    (part_0_0_210 hV))
-                                                                                                  (part_0_0_211 hV))
-                                                                                                (.split 2
-                                                                                                  (.split 3
-                                                                                                    (part_0_0_212 hV)
-                                                                                                    (.split 4
-                                                                                                      (part_0_0_213 hV)
+                                                                                            (part_0_0_209 hV)
+                                                                                            (.split 1
+                                                                                              (.split 2
+                                                                                                (.split 3
+                                                                                                  (part_0_0_210 hV)
+                                                                                                  (.split 4
+                                                                                                    (part_0_0_211 hV)
+                                                                                                    (.split 0
+                                                                                                      (part_0_0_212 hV)
                                                                                                       (.split 1
+                                                                                                        (part_0_0_213 hV)
                                                                                                         (.split 2
                                                                                                           (.split 3
                                                                                                             (part_0_0_214 hV)
@@ -759,527 +758,520 @@ theorem cover_0_0 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Betwe
                                                                                                               (.split 0
                                                                                                                 (part_0_0_216 hV)
                                                                                                                 (part_0_0_217 hV))))
-                                                                                                          (part_0_0_218 hV))
+                                                                                                          (part_0_0_218 hV))))))
+                                                                                                (part_0_0_219 hV))
+                                                                                              (.split 2
+                                                                                                (.split 3
+                                                                                                  (part_0_0_220 hV)
+                                                                                                  (.split 4
+                                                                                                    (part_0_0_221 hV)
+                                                                                                    (.split 1
+                                                                                                      (.split 0
                                                                                                         (.split 2
                                                                                                           (.split 3
-                                                                                                            (part_0_0_219 hV)
+                                                                                                            (part_0_0_222 hV)
                                                                                                             (.split 4
-                                                                                                              (part_0_0_220 hV)
+                                                                                                              (part_0_0_223 hV)
                                                                                                               (.split 0
-                                                                                                                (part_0_0_221 hV)
+                                                                                                                (part_0_0_224 hV)
+                                                                                                                (part_0_0_225 hV))))
+                                                                                                          (part_0_0_226 hV))
+                                                                                                        (.split 0
+                                                                                                          (.split 2
+                                                                                                            (.split 3
+                                                                                                              (part_0_0_227 hV)
+                                                                                                              (.split 4
+                                                                                                                (part_0_0_228 hV)
                                                                                                                 (.split 1
-                                                                                                                  (.split 3
-                                                                                                                    (part_0_0_222 hV)
-                                                                                                                    (.split 2
-                                                                                                                      (.split 4
-                                                                                                                        (part_0_0_223 hV)
-                                                                                                                        (part_0_0_224 hV))
-                                                                                                                      (part_0_0_225 hV)))
+                                                                                                                  (.split 2
+                                                                                                                    (part_0_0_229 hV)
+                                                                                                                    (part_0_0_230 hV))
                                                                                                                   (.split 2
                                                                                                                     (.split 3
-                                                                                                                      (part_0_0_226 hV)
+                                                                                                                      (part_0_0_231 hV)
                                                                                                                       (.split 4
-                                                                                                                        (part_0_0_227 hV)
+                                                                                                                        (part_0_0_232 hV)
                                                                                                                         (.split 0
-                                                                                                                          (.split 1
-                                                                                                                            (part_0_0_228 hV)
-                                                                                                                            (part_0_0_229 hV))
-                                                                                                                          (.split 0
-                                                                                                                            (part_0_0_230 hV)
-                                                                                                                            (.split 1
-                                                                                                                              (part_0_0_231 hV)
-                                                                                                                              (part_0_0_232 hV))))))
-                                                                                                                    (part_0_0_233 hV))))))
-                                                                                                          (part_0_0_234 hV)))))
-                                                                                                  (part_0_0_235 hV)))
-                                                                                              (.split 1
-                                                                                                (.split 2
-                                                                                                  (.split 3
-                                                                                                    (part_0_0_236 hV)
-                                                                                                    (.split 4
-                                                                                                      (part_0_0_237 hV)
-                                                                                                      (.split 1
+                                                                                                                          (part_0_0_233 hV)
+                                                                                                                          (part_0_0_234 hV))))
+                                                                                                                    (part_0_0_235 hV)))))
+                                                                                                            (part_0_0_236 hV))
+                                                                                                          (part_0_0_237 hV)))
+                                                                                                      (.split 0
                                                                                                         (.split 2
                                                                                                           (.split 3
                                                                                                             (part_0_0_238 hV)
                                                                                                             (.split 4
                                                                                                               (part_0_0_239 hV)
-                                                                                                              (part_0_0_240 hV)))
-                                                                                                          (part_0_0_241 hV))
-                                                                                                        (.split 2
-                                                                                                          (.split 3
-                                                                                                            (part_0_0_242 hV)
-                                                                                                            (.split 4
-                                                                                                              (part_0_0_243 hV)
                                                                                                               (.split 0
-                                                                                                                (part_0_0_244 hV)
-                                                                                                                (part_0_0_245 hV))))
-                                                                                                          (part_0_0_246 hV)))))
-                                                                                                  (part_0_0_247 hV))
-                                                                                                (.split 0
-                                                                                                  (.split 3
-                                                                                                    (part_0_0_248 hV)
-                                                                                                    (.split 2
-                                                                                                      (.split 4
-                                                                                                        (part_0_0_249 hV)
-                                                                                                        (.split 1
-                                                                                                          (.split 2
-                                                                                                            (.split 3
-                                                                                                              (part_0_0_250 hV)
-                                                                                                              (.split 4
-                                                                                                                (part_0_0_251 hV)
-                                                                                                                (.split 0
-                                                                                                                  (.split 1
-                                                                                                                    (part_0_0_252 hV)
+                                                                                                                (part_0_0_240 hV)
+                                                                                                                (.split 1
+                                                                                                                  (.split 3
+                                                                                                                    (part_0_0_241 hV)
                                                                                                                     (.split 2
-                                                                                                                      (part_0_0_253 hV)
-                                                                                                                      (part_0_0_254 hV)))
-                                                                                                                  (part_0_0_255 hV))))
-                                                                                                            (part_0_0_256 hV))
+                                                                                                                      (.split 4
+                                                                                                                        (part_0_0_242 hV)
+                                                                                                                        (part_0_0_243 hV))
+                                                                                                                      (part_0_0_244 hV)))
+                                                                                                                  (.split 2
+                                                                                                                    (.split 3
+                                                                                                                      (part_0_0_245 hV)
+                                                                                                                      (.split 4
+                                                                                                                        (part_0_0_246 hV)
+                                                                                                                        (.split 0
+                                                                                                                          (.split 1
+                                                                                                                            (part_0_0_247 hV)
+                                                                                                                            (part_0_0_248 hV))
+                                                                                                                          (.split 1
+                                                                                                                            (part_0_0_249 hV)
+                                                                                                                            (part_0_0_250 hV)))))
+                                                                                                                    (part_0_0_251 hV))))))
+                                                                                                          (part_0_0_252 hV))
+                                                                                                        (.split 0
                                                                                                           (.split 4
-                                                                                                            (part_0_0_257 hV)
+                                                                                                            (part_0_0_253 hV)
                                                                                                             (.split 0
                                                                                                               (.split 3
-                                                                                                                (part_0_0_258 hV)
+                                                                                                                (part_0_0_254 hV)
                                                                                                                 (.split 2
-                                                                                                                  (part_0_0_259 hV)
-                                                                                                                  (part_0_0_260 hV)))
-                                                                                                              (part_0_0_261 hV)))))
-                                                                                                      (part_0_0_262 hV)))
-                                                                                                  (part_0_0_263 hV))))))
-                                                                                        (part_0_0_264 hV))
-                                                                                      (part_0_0_265 hV))))
-                                                                                (part_0_0_266 hV))))
-                                                                          (part_0_0_267 hV)))))
-                                                                  (part_0_0_268 hV))))))
-                                                        (part_0_0_269 hV)))
+                                                                                                                  (.split 1
+                                                                                                                    (part_0_0_255 hV)
+                                                                                                                    (part_0_0_256 hV))
+                                                                                                                  (part_0_0_257 hV)))
+                                                                                                              (part_0_0_258 hV)))
+                                                                                                          (part_0_0_259 hV))))))
+                                                                                                (part_0_0_260 hV)))))
+                                                                                        (part_0_0_261 hV))
+                                                                                      (part_0_0_262 hV)))))
+                                                                              (part_0_0_263 hV)))
+                                                                          (part_0_0_264 hV)))))
+                                                                  (part_0_0_265 hV))))))
+                                                        (part_0_0_266 hV)))
                                                     (.split 4
-                                                      (part_0_0_270 hV)
+                                                      (part_0_0_267 hV)
                                                       (.split 3
-                                                        (part_0_0_271 hV)
+                                                        (part_0_0_268 hV)
                                                         (.split 2
                                                           (.split 0
                                                             (.split 0
+                                                              (part_0_0_269 hV)
+                                                              (.split 1
+                                                                (part_0_0_270 hV)
+                                                                (part_0_0_271 hV)))
+                                                            (.split 4
                                                               (part_0_0_272 hV)
                                                               (.split 1
-                                                                (part_0_0_273 hV)
-                                                                (part_0_0_274 hV)))
-                                                            (.split 4
-                                                              (part_0_0_275 hV)
-                                                              (.split 1
                                                                 (.split 3
-                                                                  (part_0_0_276 hV)
+                                                                  (part_0_0_273 hV)
                                                                   (.split 2
                                                                     (.split 4
-                                                                      (part_0_0_277 hV)
+                                                                      (part_0_0_274 hV)
                                                                       (.split 1
                                                                         (.split 0
                                                                           (.split 3
-                                                                            (part_0_0_278 hV)
+                                                                            (part_0_0_275 hV)
                                                                             (.split 2
                                                                               (.split 4
                                                                                 (.split 1
-                                                                                  (part_0_0_279 hV)
-                                                                                  (part_0_0_280 hV))
+                                                                                  (part_0_0_276 hV)
+                                                                                  (part_0_0_277 hV))
                                                                                 (.split 0
-                                                                                  (part_0_0_281 hV)
+                                                                                  (part_0_0_278 hV)
                                                                                   (.split 1
                                                                                     (.split 2
                                                                                       (.split 3
-                                                                                        (part_0_0_282 hV)
+                                                                                        (part_0_0_279 hV)
                                                                                         (.split 4
-                                                                                          (part_0_0_283 hV)
+                                                                                          (part_0_0_280 hV)
                                                                                           (.split 0
-                                                                                            (part_0_0_284 hV)
+                                                                                            (part_0_0_281 hV)
                                                                                             (.split 1
                                                                                               (.split 2
                                                                                                 (.split 3
-                                                                                                  (part_0_0_285 hV)
+                                                                                                  (part_0_0_282 hV)
                                                                                                   (.split 4
-                                                                                                    (part_0_0_286 hV)
+                                                                                                    (part_0_0_283 hV)
                                                                                                     (.split 0
-                                                                                                      (part_0_0_287 hV)
+                                                                                                      (part_0_0_284 hV)
                                                                                                       (.split 1
-                                                                                                        (part_0_0_288 hV)
-                                                                                                        (part_0_0_289 hV)))))
-                                                                                                (part_0_0_290 hV))
+                                                                                                        (part_0_0_285 hV)
+                                                                                                        (part_0_0_286 hV)))))
+                                                                                                (part_0_0_287 hV))
                                                                                               (.split 3
-                                                                                                (part_0_0_291 hV)
+                                                                                                (part_0_0_288 hV)
                                                                                                 (.split 2
                                                                                                   (.split 4
-                                                                                                    (part_0_0_292 hV)
+                                                                                                    (part_0_0_289 hV)
                                                                                                     (.split 0
-                                                                                                      (part_0_0_293 hV)
+                                                                                                      (part_0_0_290 hV)
                                                                                                       (.split 1
-                                                                                                        (part_0_0_294 hV)
-                                                                                                        (part_0_0_295 hV))))
-                                                                                                  (part_0_0_296 hV)))))))
-                                                                                      (part_0_0_297 hV))
+                                                                                                        (part_0_0_291 hV)
+                                                                                                        (.split 2
+                                                                                                          (part_0_0_292 hV)
+                                                                                                          (part_0_0_293 hV)))))
+                                                                                                  (part_0_0_294 hV)))))))
+                                                                                      (part_0_0_295 hV))
                                                                                     (.split 3
-                                                                                      (part_0_0_298 hV)
+                                                                                      (part_0_0_296 hV)
                                                                                       (.split 2
                                                                                         (.split 4
-                                                                                          (part_0_0_299 hV)
+                                                                                          (part_0_0_297 hV)
                                                                                           (.split 0
-                                                                                            (part_0_0_300 hV)
+                                                                                            (part_0_0_298 hV)
                                                                                             (.split 1
                                                                                               (.split 3
-                                                                                                (part_0_0_301 hV)
-                                                                                                (.split 4
-                                                                                                  (part_0_0_302 hV)
-                                                                                                  (.split 2
-                                                                                                    (.split 0
-                                                                                                      (part_0_0_303 hV)
-                                                                                                      (.split 1
-                                                                                                        (part_0_0_304 hV)
-                                                                                                        (part_0_0_305 hV)))
-                                                                                                    (part_0_0_306 hV))))
-                                                                                              (.split 3
-                                                                                                (part_0_0_307 hV)
+                                                                                                (part_0_0_299 hV)
                                                                                                 (.split 2
                                                                                                   (.split 4
-                                                                                                    (part_0_0_308 hV)
-                                                                                                    (.split 1
-                                                                                                      (part_0_0_309 hV)
-                                                                                                      (part_0_0_310 hV)))
-                                                                                                  (part_0_0_311 hV))))))
-                                                                                        (part_0_0_312 hV))))))
-                                                                              (part_0_0_313 hV)))
+                                                                                                    (part_0_0_300 hV)
+                                                                                                    (.split 0
+                                                                                                      (part_0_0_301 hV)
+                                                                                                      (.split 1
+                                                                                                        (part_0_0_302 hV)
+                                                                                                        (part_0_0_303 hV))))
+                                                                                                  (part_0_0_304 hV)))
+                                                                                              (.split 3
+                                                                                                (part_0_0_305 hV)
+                                                                                                (.split 2
+                                                                                                  (.split 4
+                                                                                                    (part_0_0_306 hV)
+                                                                                                    (part_0_0_307 hV))
+                                                                                                  (part_0_0_308 hV))))))
+                                                                                        (part_0_0_309 hV))))))
+                                                                              (part_0_0_310 hV)))
                                                                           (.split 1
                                                                             (.split 0
                                                                               (.split 4
-                                                                                (part_0_0_314 hV)
+                                                                                (part_0_0_311 hV)
                                                                                 (.split 0
                                                                                   (.split 0
                                                                                     (.split 3
-                                                                                      (part_0_0_315 hV)
+                                                                                      (part_0_0_312 hV)
                                                                                       (.split 2
                                                                                         (.split 2
                                                                                           (.split 3
-                                                                                            (part_0_0_316 hV)
+                                                                                            (part_0_0_313 hV)
                                                                                             (.split 4
-                                                                                              (part_0_0_317 hV)
+                                                                                              (part_0_0_314 hV)
                                                                                               (.split 1
                                                                                                 (.split 2
                                                                                                   (.split 3
-                                                                                                    (part_0_0_318 hV)
+                                                                                                    (part_0_0_315 hV)
                                                                                                     (.split 4
-                                                                                                      (part_0_0_319 hV)
+                                                                                                      (part_0_0_316 hV)
                                                                                                       (.split 1
                                                                                                         (.split 2
                                                                                                           (.split 3
-                                                                                                            (part_0_0_320 hV)
+                                                                                                            (part_0_0_317 hV)
                                                                                                             (.split 4
-                                                                                                              (part_0_0_321 hV)
+                                                                                                              (part_0_0_318 hV)
                                                                                                               (.split 0
                                                                                                                 (.split 1
-                                                                                                                  (part_0_0_322 hV)
-                                                                                                                  (part_0_0_323 hV))
+                                                                                                                  (part_0_0_319 hV)
+                                                                                                                  (part_0_0_320 hV))
                                                                                                                 (.split 1
                                                                                                                   (.split 2
                                                                                                                     (.split 3
-                                                                                                                      (part_0_0_324 hV)
+                                                                                                                      (part_0_0_321 hV)
                                                                                                                       (.split 4
-                                                                                                                        (part_0_0_325 hV)
+                                                                                                                        (part_0_0_322 hV)
                                                                                                                         (.split 0
                                                                                                                           (.split 1
-                                                                                                                            (part_0_0_326 hV)
-                                                                                                                            (part_0_0_327 hV))
+                                                                                                                            (part_0_0_323 hV)
+                                                                                                                            (part_0_0_324 hV))
                                                                                                                           (.split 1
                                                                                                                             (.split 3
-                                                                                                                              (part_0_0_328 hV)
+                                                                                                                              (part_0_0_325 hV)
                                                                                                                               (.split 2
                                                                                                                                 (.split 4
-                                                                                                                                  (part_0_0_329 hV)
+                                                                                                                                  (part_0_0_326 hV)
                                                                                                                                   (.split 1
                                                                                                                                     (.split 0
-                                                                                                                                      (part_0_0_330 hV)
-                                                                                                                                      (part_0_0_331 hV))
-                                                                                                                                    (part_0_0_332 hV)))
-                                                                                                                                (part_0_0_333 hV)))
+                                                                                                                                      (part_0_0_327 hV)
+                                                                                                                                      (part_0_0_328 hV))
+                                                                                                                                    (part_0_0_329 hV)))
+                                                                                                                                (part_0_0_330 hV)))
                                                                                                                             (.split 0
                                                                                                                               (.split 3
-                                                                                                                                (part_0_0_334 hV)
-                                                                                                                                (.split 4
-                                                                                                                                  (part_0_0_335 hV)
-                                                                                                                                  (.split 2
-                                                                                                                                    (.split 0
-                                                                                                                                      (.split 1
-                                                                                                                                        (part_0_0_336 hV)
-                                                                                                                                        (part_0_0_337 hV))
-                                                                                                                                      (part_0_0_338 hV))
-                                                                                                                                    (part_0_0_339 hV))))
-                                                                                                                              (part_0_0_340 hV))))))
-                                                                                                                    (part_0_0_341 hV))
+                                                                                                                                (part_0_0_331 hV)
+                                                                                                                                (.split 2
+                                                                                                                                  (.split 4
+                                                                                                                                    (part_0_0_332 hV)
+                                                                                                                                    (.split 1
+                                                                                                                                      (part_0_0_333 hV)
+                                                                                                                                      (part_0_0_334 hV)))
+                                                                                                                                  (part_0_0_335 hV)))
+                                                                                                                              (part_0_0_336 hV))))))
+                                                                                                                    (part_0_0_337 hV))
                                                                                                                   (.split 2
                                                                                                                     (.split 3
-                                                                                                                      (part_0_0_342 hV)
+                                                                                                                      (part_0_0_338 hV)
                                                                                                                       (.split 4
-                                                                                                                        (part_0_0_343 hV)
+                                                                                                                        (part_0_0_339 hV)
                                                                                                                         (.split 0
                                                                                                                           (.split 1
                                                                                                                             (.split 2
                                                                                                                               (.split 3
-                                                                                                                                (part_0_0_344 hV)
+                                                                                                                                (part_0_0_340 hV)
                                                                                                                                 (.split 4
-                                                                                                                                  (part_0_0_345 hV)
+                                                                                                                                  (part_0_0_341 hV)
                                                                                                                                   (.split 0
-                                                                                                                                    (part_0_0_346 hV)
+                                                                                                                                    (part_0_0_342 hV)
                                                                                                                                     (.split 1
-                                                                                                                                      (part_0_0_347 hV)
-                                                                                                                                      (part_0_0_348 hV)))))
-                                                                                                                              (part_0_0_349 hV))
+                                                                                                                                      (part_0_0_343 hV)
+                                                                                                                                      (part_0_0_344 hV)))))
+                                                                                                                              (part_0_0_345 hV))
                                                                                                                             (.split 2
                                                                                                                               (.split 3
-                                                                                                                                (part_0_0_350 hV)
+                                                                                                                                (part_0_0_346 hV)
                                                                                                                                 (.split 4
-                                                                                                                                  (part_0_0_351 hV)
+                                                                                                                                  (part_0_0_347 hV)
                                                                                                                                   (.split 0
-                                                                                                                                    (part_0_0_352 hV)
-                                                                                                                                    (part_0_0_353 hV))))
-                                                                                                                              (part_0_0_354 hV)))
-                                                                                                                          (part_0_0_355 hV))))
-                                                                                                                    (part_0_0_356 hV))))))
-                                                                                                          (part_0_0_357 hV))
+                                                                                                                                    (part_0_0_348 hV)
+                                                                                                                                    (.split 1
+                                                                                                                                      (part_0_0_349 hV)
+                                                                                                                                      (part_0_0_350 hV)))))
+                                                                                                                              (part_0_0_351 hV)))
+                                                                                                                          (part_0_0_352 hV))))
+                                                                                                                    (part_0_0_353 hV))))))
+                                                                                                          (part_0_0_354 hV))
                                                                                                         (.split 2
                                                                                                           (.split 3
-                                                                                                            (part_0_0_358 hV)
+                                                                                                            (part_0_0_355 hV)
                                                                                                             (.split 4
-                                                                                                              (part_0_0_359 hV)
+                                                                                                              (part_0_0_356 hV)
                                                                                                               (.split 0
                                                                                                                 (.split 1
-                                                                                                                  (part_0_0_360 hV)
-                                                                                                                  (part_0_0_361 hV))
+                                                                                                                  (part_0_0_357 hV)
+                                                                                                                  (.split 2
+                                                                                                                    (part_0_0_358 hV)
+                                                                                                                    (part_0_0_359 hV)))
                                                                                                                 (.split 0
                                                                                                                   (.split 1
                                                                                                                     (.split 2
                                                                                                                       (.split 3
-                                                                                                                        (part_0_0_362 hV)
+                                                                                                                        (part_0_0_360 hV)
                                                                                                                         (.split 4
-                                                                                                                          (part_0_0_363 hV)
+                                                                                                                          (part_0_0_361 hV)
                                                                                                                           (.split 1
-                                                                                                                            (part_0_0_364 hV)
-                                                                                                                            (part_0_0_365 hV))))
-                                                                                                                      (part_0_0_366 hV))
-                                                                                                                    (part_0_0_367 hV))
-                                                                                                                  (part_0_0_368 hV)))))
-                                                                                                          (part_0_0_369 hV)))))
-                                                                                                  (part_0_0_370 hV))
+                                                                                                                            (part_0_0_362 hV)
+                                                                                                                            (part_0_0_363 hV))))
+                                                                                                                      (part_0_0_364 hV))
+                                                                                                                    (part_0_0_365 hV))
+                                                                                                                  (part_0_0_366 hV)))))
+                                                                                                          (part_0_0_367 hV)))))
+                                                                                                  (part_0_0_368 hV))
                                                                                                 (.split 0
                                                                                                   (.split 2
                                                                                                     (.split 3
-                                                                                                      (part_0_0_371 hV)
+                                                                                                      (part_0_0_369 hV)
                                                                                                       (.split 4
-                                                                                                        (part_0_0_372 hV)
+                                                                                                        (part_0_0_370 hV)
                                                                                                         (.split 1
                                                                                                           (.split 2
                                                                                                             (.split 3
-                                                                                                              (part_0_0_373 hV)
+                                                                                                              (part_0_0_371 hV)
                                                                                                               (.split 4
-                                                                                                                (part_0_0_374 hV)
-                                                                                                                (.split 0
-                                                                                                                  (part_0_0_375 hV)
-                                                                                                                  (.split 0
-                                                                                                                    (part_0_0_376 hV)
-                                                                                                                    (part_0_0_377 hV)))))
-                                                                                                            (part_0_0_378 hV))
-                                                                                                          (part_0_0_379 hV))))
-                                                                                                    (part_0_0_380 hV))
-                                                                                                  (part_0_0_381 hV)))))
-                                                                                          (part_0_0_382 hV))
-                                                                                        (part_0_0_383 hV)))
-                                                                                    (part_0_0_384 hV))
-                                                                                  (part_0_0_385 hV)))
-                                                                              (part_0_0_386 hV))
-                                                                            (part_0_0_387 hV)))
+                                                                                                                (part_0_0_372 hV)
+                                                                                                                (.split 1
+                                                                                                                  (part_0_0_373 hV)
+                                                                                                                  (part_0_0_374 hV))))
+                                                                                                            (part_0_0_375 hV))
+                                                                                                          (part_0_0_376 hV))))
+                                                                                                    (part_0_0_377 hV))
+                                                                                                  (part_0_0_378 hV)))))
+                                                                                          (part_0_0_379 hV))
+                                                                                        (part_0_0_380 hV)))
+                                                                                    (part_0_0_381 hV))
+                                                                                  (part_0_0_382 hV)))
+                                                                              (part_0_0_383 hV))
+                                                                            (part_0_0_384 hV)))
                                                                         (.split 0
                                                                           (.split 3
-                                                                            (part_0_0_388 hV)
+                                                                            (part_0_0_385 hV)
                                                                             (.split 2
                                                                               (.split 4
-                                                                                (part_0_0_389 hV)
+                                                                                (part_0_0_386 hV)
                                                                                 (.split 1
                                                                                   (.split 0
-                                                                                    (part_0_0_390 hV)
+                                                                                    (part_0_0_387 hV)
                                                                                     (.split 3
-                                                                                      (part_0_0_391 hV)
+                                                                                      (part_0_0_388 hV)
                                                                                       (.split 2
                                                                                         (.split 4
-                                                                                          (part_0_0_392 hV)
+                                                                                          (part_0_0_389 hV)
                                                                                           (.split 1
                                                                                             (.split 0
-                                                                                              (part_0_0_393 hV)
-                                                                                              (part_0_0_394 hV))
-                                                                                            (.split 1
-                                                                                              (part_0_0_395 hV)
-                                                                                              (part_0_0_396 hV))))
-                                                                                        (part_0_0_397 hV))))
+                                                                                              (part_0_0_390 hV)
+                                                                                              (part_0_0_391 hV))
+                                                                                            (part_0_0_392 hV)))
+                                                                                        (part_0_0_393 hV))))
                                                                                   (.split 0
-                                                                                    (part_0_0_398 hV)
+                                                                                    (part_0_0_394 hV)
                                                                                     (.split 0
                                                                                       (.split 3
-                                                                                        (part_0_0_399 hV)
+                                                                                        (part_0_0_395 hV)
                                                                                         (.split 2
                                                                                           (.split 4
-                                                                                            (part_0_0_400 hV)
+                                                                                            (part_0_0_396 hV)
                                                                                             (.split 1
-                                                                                              (part_0_0_401 hV)
-                                                                                              (part_0_0_402 hV)))
-                                                                                          (part_0_0_403 hV)))
-                                                                                      (part_0_0_404 hV)))))
-                                                                              (part_0_0_405 hV)))
-                                                                          (part_0_0_406 hV))))
-                                                                    (part_0_0_407 hV)))
+                                                                                              (part_0_0_397 hV)
+                                                                                              (part_0_0_398 hV)))
+                                                                                          (part_0_0_399 hV)))
+                                                                                      (part_0_0_400 hV)))))
+                                                                              (part_0_0_401 hV)))
+                                                                          (part_0_0_402 hV))))
+                                                                    (part_0_0_403 hV)))
                                                                 (.split 0
                                                                   (.split 2
                                                                     (.split 3
-                                                                      (part_0_0_408 hV)
+                                                                      (part_0_0_404 hV)
                                                                       (.split 4
-                                                                        (part_0_0_409 hV)
+                                                                        (part_0_0_405 hV)
                                                                         (.split 1
                                                                           (.split 3
-                                                                            (part_0_0_410 hV)
+                                                                            (part_0_0_406 hV)
                                                                             (.split 2
                                                                               (.split 0
                                                                                 (.split 4
-                                                                                  (part_0_0_411 hV)
+                                                                                  (part_0_0_407 hV)
                                                                                   (.split 1
                                                                                     (.split 3
-                                                                                      (part_0_0_412 hV)
+                                                                                      (part_0_0_408 hV)
                                                                                       (.split 2
                                                                                         (.split 4
-                                                                                          (part_0_0_413 hV)
+                                                                                          (part_0_0_409 hV)
                                                                                           (.split 0
-                                                                                            (part_0_0_414 hV)
+                                                                                            (part_0_0_410 hV)
                                                                                             (.split 1
-                                                                                              (part_0_0_415 hV)
-                                                                                              (part_0_0_416 hV))))
-                                                                                        (part_0_0_417 hV)))
+                                                                                              (part_0_0_411 hV)
+                                                                                              (part_0_0_412 hV))))
+                                                                                        (part_0_0_413 hV)))
                                                                                     (.split 3
-                                                                                      (part_0_0_418 hV)
+                                                                                      (part_0_0_414 hV)
                                                                                       (.split 2
                                                                                         (.split 0
-                                                                                          (part_0_0_419 hV)
+                                                                                          (part_0_0_415 hV)
                                                                                           (.split 4
-                                                                                            (part_0_0_420 hV)
+                                                                                            (part_0_0_416 hV)
                                                                                             (.split 0
-                                                                                              (part_0_0_421 hV)
+                                                                                              (part_0_0_417 hV)
                                                                                               (.split 1
-                                                                                                (part_0_0_422 hV)
-                                                                                                (part_0_0_423 hV)))))
-                                                                                        (part_0_0_424 hV)))))
+                                                                                                (part_0_0_418 hV)
+                                                                                                (part_0_0_419 hV)))))
+                                                                                        (part_0_0_420 hV)))))
                                                                                 (.split 0
                                                                                   (.split 4
-                                                                                    (part_0_0_425 hV)
+                                                                                    (part_0_0_421 hV)
                                                                                     (.split 0
                                                                                       (.split 1
                                                                                         (.split 2
                                                                                           (.split 3
-                                                                                            (part_0_0_426 hV)
+                                                                                            (part_0_0_422 hV)
                                                                                             (.split 4
-                                                                                              (part_0_0_427 hV)
+                                                                                              (part_0_0_423 hV)
                                                                                               (.split 1
-                                                                                                (part_0_0_428 hV)
-                                                                                                (part_0_0_429 hV))))
-                                                                                          (part_0_0_430 hV))
-                                                                                        (part_0_0_431 hV))
-                                                                                      (part_0_0_432 hV)))
-                                                                                  (part_0_0_433 hV)))
-                                                                              (part_0_0_434 hV)))
-                                                                          (part_0_0_435 hV))))
-                                                                    (part_0_0_436 hV))
-                                                                  (part_0_0_437 hV)))))
-                                                          (part_0_0_438 hV))))))
-                                                (part_0_0_439 hV)))))))
-                                    (part_0_0_440 hV))))
-                              (part_0_0_441 hV)))
-                          (part_0_0_442 hV))
-                        (part_0_0_443 hV))))
-                  (part_0_0_444 hV))
+                                                                                                (part_0_0_424 hV)
+                                                                                                (part_0_0_425 hV))))
+                                                                                          (part_0_0_426 hV))
+                                                                                        (part_0_0_427 hV))
+                                                                                      (part_0_0_428 hV)))
+                                                                                  (part_0_0_429 hV)))
+                                                                              (part_0_0_430 hV)))
+                                                                          (part_0_0_431 hV))))
+                                                                    (part_0_0_432 hV))
+                                                                  (part_0_0_433 hV)))))
+                                                          (part_0_0_434 hV))))))
+                                                (part_0_0_435 hV)))))))
+                                    (part_0_0_436 hV))))
+                              (part_0_0_437 hV)))
+                          (part_0_0_438 hV))
+                        (part_0_0_439 hV))))
+                  (part_0_0_440 hV))
                 (.split 2
                   (.split 3
-                    (part_0_0_445 hV)
+                    (part_0_0_441 hV)
                     (.split 4
-                      (part_0_0_446 hV)
+                      (part_0_0_442 hV)
                       (.split 0
                         (.split 2
                           (.split 4
-                            (part_0_0_447 hV)
+                            (part_0_0_443 hV)
                             (.split 4
-                              (part_0_0_448 hV)
+                              (part_0_0_444 hV)
                               (.split 2
                                 (.split 3
-                                  (part_0_0_449 hV)
+                                  (part_0_0_445 hV)
                                   (.split 2
-                                    (part_0_0_450 hV)
-                                    (part_0_0_451 hV)))
-                                (part_0_0_452 hV))))
-                          (part_0_0_453 hV))
-                        (part_0_0_454 hV))))
-                  (part_0_0_455 hV)))
+                                    (part_0_0_446 hV)
+                                    (part_0_0_447 hV)))
+                                (part_0_0_448 hV))))
+                          (part_0_0_449 hV))
+                        (part_0_0_450 hV))))
+                  (part_0_0_451 hV)))
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_0_0_456 hV)
+                    (part_0_0_452 hV)
                     (.split 4
-                      (part_0_0_457 hV)
+                      (part_0_0_453 hV)
                       (.split 0
                         (.split 4
-                          (part_0_0_458 hV)
-                          (part_0_0_459 hV))
-                        (part_0_0_460 hV))))
-                  (part_0_0_461 hV))
+                          (part_0_0_454 hV)
+                          (part_0_0_455 hV))
+                        (part_0_0_456 hV))))
+                  (part_0_0_457 hV))
                 (.split 2
-                  (part_0_0_462 hV)
-                  (part_0_0_463 hV))))
+                  (part_0_0_458 hV)
+                  (part_0_0_459 hV))))
             (.split 0
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_0_0_464 hV)
+                    (part_0_0_460 hV)
                     (.split 4
                       (.split 0
-                        (part_0_0_465 hV)
+                        (part_0_0_461 hV)
                         (.split 4
                           (.split 2
                             (.split 4
                               (.split 3
-                                (part_0_0_466 hV)
+                                (part_0_0_462 hV)
                                 (.split 2
                                   (.split 4
-                                    (part_0_0_467 hV)
-                                    (part_0_0_468 hV))
-                                  (part_0_0_469 hV)))
-                              (part_0_0_470 hV))
-                            (part_0_0_471 hV))
-                          (part_0_0_472 hV)))
-                      (part_0_0_473 hV)))
-                  (part_0_0_474 hV))
+                                    (part_0_0_463 hV)
+                                    (part_0_0_464 hV))
+                                  (part_0_0_465 hV)))
+                              (part_0_0_466 hV))
+                            (part_0_0_467 hV))
+                          (part_0_0_468 hV)))
+                      (part_0_0_469 hV)))
+                  (part_0_0_470 hV))
                 (.split 2
-                  (part_0_0_475 hV)
-                  (part_0_0_476 hV)))
+                  (part_0_0_471 hV)
+                  (part_0_0_472 hV)))
               (.split 1
-                (part_0_0_477 hV)
-                (part_0_0_478 hV))))
+                (part_0_0_473 hV)
+                (part_0_0_474 hV))))
           (.split 4
             (.split 0
               (.split 1
-                (part_0_0_479 hV)
+                (part_0_0_475 hV)
                 (.split 2
-                  (part_0_0_480 hV)
-                  (part_0_0_481 hV)))
+                  (part_0_0_476 hV)
+                  (part_0_0_477 hV)))
               (.split 1
-                (part_0_0_482 hV)
-                (part_0_0_483 hV)))
+                (part_0_0_478 hV)
+                (part_0_0_479 hV)))
             (.split 0
               (.split 1
-                (part_0_0_484 hV)
+                (part_0_0_480 hV)
                 (.split 2
-                  (part_0_0_485 hV)
-                  (part_0_0_486 hV)))
+                  (part_0_0_481 hV)
+                  (part_0_0_482 hV)))
               (.split 1
-                (part_0_0_487 hV)
-                (part_0_0_488 hV))))))))
+                (part_0_0_483 hV)
+                (part_0_0_484 hV))))))))
 
 theorem cover_0_1 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 1 root :=
   (.split 0
@@ -1680,350 +1672,348 @@ theorem cover_2_0 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Betwe
               (.split 1
                 (.split 2
                   (part_2_0_69 hV)
-                  (.split 3
-                    (part_2_0_70 hV)
-                    (part_2_0_71 hV)))
+                  (part_2_0_70 hV))
                 (.split 2
-                  (part_2_0_72 hV)
+                  (part_2_0_71 hV)
                   (.split 3
                     (.split 4
-                      (part_2_0_73 hV)
-                      (part_2_0_74 hV))
-                    (part_2_0_75 hV)))))))
+                      (part_2_0_72 hV)
+                      (part_2_0_73 hV))
+                    (part_2_0_74 hV)))))))
         (.split 3
           (.split 4
             (.split 0
               (.split 1
-                (part_2_0_76 hV)
+                (part_2_0_75 hV)
                 (.split 2
                   (.split 3
-                    (part_2_0_77 hV)
+                    (part_2_0_76 hV)
                     (.split 4
                       (.split 0
-                        (part_2_0_78 hV)
-                        (part_2_0_79 hV))
+                        (part_2_0_77 hV)
+                        (part_2_0_78 hV))
                       (.split 0
-                        (part_2_0_80 hV)
-                        (part_2_0_81 hV))))
-                  (part_2_0_82 hV)))
+                        (part_2_0_79 hV)
+                        (part_2_0_80 hV))))
+                  (part_2_0_81 hV)))
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_2_0_83 hV)
+                    (part_2_0_82 hV)
                     (.split 4
-                      (part_2_0_84 hV)
+                      (part_2_0_83 hV)
                       (.split 0
-                        (part_2_0_85 hV)
-                        (part_2_0_86 hV))))
-                  (part_2_0_87 hV))
+                        (part_2_0_84 hV)
+                        (part_2_0_85 hV))))
+                  (part_2_0_86 hV))
                 (.split 2
                   (.split 3
-                    (part_2_0_88 hV)
+                    (part_2_0_87 hV)
                     (.split 4
                       (.split 0
-                        (part_2_0_89 hV)
-                        (part_2_0_90 hV))
+                        (part_2_0_88 hV)
+                        (part_2_0_89 hV))
                       (.split 0
-                        (part_2_0_91 hV)
+                        (part_2_0_90 hV)
                         (.split 3
-                          (part_2_0_92 hV)
-                          (part_2_0_93 hV)))))
-                  (part_2_0_94 hV))))
+                          (part_2_0_91 hV)
+                          (part_2_0_92 hV)))))
+                  (part_2_0_93 hV))))
             (.split 0
               (.split 1
-                (part_2_0_95 hV)
+                (part_2_0_94 hV)
                 (.split 2
                   (.split 3
-                    (part_2_0_96 hV)
+                    (part_2_0_95 hV)
                     (.split 4
                       (.split 0
-                        (part_2_0_97 hV)
+                        (part_2_0_96 hV)
                         (.split 3
-                          (part_2_0_98 hV)
-                          (part_2_0_99 hV)))
-                      (part_2_0_100 hV)))
-                  (part_2_0_101 hV)))
+                          (part_2_0_97 hV)
+                          (part_2_0_98 hV)))
+                      (part_2_0_99 hV)))
+                  (part_2_0_100 hV)))
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_2_0_102 hV)
-                    (part_2_0_103 hV))
-                  (part_2_0_104 hV))
+                    (part_2_0_101 hV)
+                    (part_2_0_102 hV))
+                  (part_2_0_103 hV))
                 (.split 2
                   (.split 3
-                    (part_2_0_105 hV)
+                    (part_2_0_104 hV)
                     (.split 4
-                      (part_2_0_106 hV)
-                      (part_2_0_107 hV)))
-                  (part_2_0_108 hV)))))
+                      (part_2_0_105 hV)
+                      (part_2_0_106 hV)))
+                  (part_2_0_107 hV)))))
           (.split 4
             (.split 0
               (.split 1
-                (part_2_0_109 hV)
+                (part_2_0_108 hV)
                 (.split 2
                   (.split 3
-                    (part_2_0_110 hV)
+                    (part_2_0_109 hV)
                     (.split 4
-                      (part_2_0_111 hV)
-                      (part_2_0_112 hV)))
-                  (part_2_0_113 hV)))
+                      (part_2_0_110 hV)
+                      (part_2_0_111 hV)))
+                  (part_2_0_112 hV)))
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_2_0_114 hV)
-                    (part_2_0_115 hV))
-                  (part_2_0_116 hV))
+                    (part_2_0_113 hV)
+                    (part_2_0_114 hV))
+                  (part_2_0_115 hV))
                 (.split 2
                   (.split 3
-                    (part_2_0_117 hV)
+                    (part_2_0_116 hV)
                     (.split 4
-                      (part_2_0_118 hV)
-                      (part_2_0_119 hV)))
-                  (part_2_0_120 hV))))
+                      (part_2_0_117 hV)
+                      (part_2_0_118 hV)))
+                  (part_2_0_119 hV))))
             (.split 0
               (.split 1
-                (part_2_0_121 hV)
+                (part_2_0_120 hV)
                 (.split 2
                   (.split 3
                     (.split 4
                       (.split 0
-                        (part_2_0_122 hV)
-                        (part_2_0_123 hV))
-                      (part_2_0_124 hV))
-                    (part_2_0_125 hV))
-                  (part_2_0_126 hV)))
+                        (part_2_0_121 hV)
+                        (part_2_0_122 hV))
+                      (part_2_0_123 hV))
+                    (part_2_0_124 hV))
+                  (part_2_0_125 hV)))
               (.split 1
-                (part_2_0_127 hV)
+                (part_2_0_126 hV)
                 (.split 2
                   (.split 3
-                    (part_2_0_128 hV)
-                    (part_2_0_129 hV))
-                  (part_2_0_130 hV)))))))
+                    (part_2_0_127 hV)
+                    (part_2_0_128 hV))
+                  (part_2_0_129 hV)))))))
       (.split 2
         (.split 3
           (.split 4
             (.split 0
               (.split 1
                 (.split 2
-                  (part_2_0_131 hV)
+                  (part_2_0_130 hV)
                   (.split 3
                     (.split 4
-                      (part_2_0_132 hV)
+                      (part_2_0_131 hV)
                       (.split 0
-                        (part_2_0_133 hV)
-                        (part_2_0_134 hV)))
+                        (part_2_0_132 hV)
+                        (part_2_0_133 hV)))
                     (.split 4
-                      (part_2_0_135 hV)
-                      (part_2_0_136 hV))))
-                (part_2_0_137 hV))
+                      (part_2_0_134 hV)
+                      (part_2_0_135 hV))))
+                (part_2_0_136 hV))
               (.split 1
                 (.split 2
-                  (part_2_0_138 hV)
+                  (part_2_0_137 hV)
                   (.split 3
-                    (part_2_0_139 hV)
+                    (part_2_0_138 hV)
                     (.split 4
-                      (part_2_0_140 hV)
-                      (part_2_0_141 hV))))
+                      (part_2_0_139 hV)
+                      (part_2_0_140 hV))))
                 (.split 2
-                  (part_2_0_142 hV)
+                  (part_2_0_141 hV)
                   (.split 3
-                    (part_2_0_143 hV)
-                    (part_2_0_144 hV)))))
+                    (part_2_0_142 hV)
+                    (part_2_0_143 hV)))))
             (.split 0
               (.split 1
                 (.split 2
-                  (part_2_0_145 hV)
+                  (part_2_0_144 hV)
                   (.split 3
                     (.split 4
-                      (part_2_0_146 hV)
+                      (part_2_0_145 hV)
                       (.split 0
-                        (part_2_0_147 hV)
-                        (part_2_0_148 hV)))
+                        (part_2_0_146 hV)
+                        (part_2_0_147 hV)))
                     (.split 4
                       (.split 0
-                        (part_2_0_149 hV)
-                        (part_2_0_150 hV))
-                      (part_2_0_151 hV))))
-                (part_2_0_152 hV))
+                        (part_2_0_148 hV)
+                        (part_2_0_149 hV))
+                      (part_2_0_150 hV))))
+                (part_2_0_151 hV))
               (.split 1
                 (.split 2
-                  (part_2_0_153 hV)
+                  (part_2_0_152 hV)
                   (.split 3
-                    (part_2_0_154 hV)
-                    (part_2_0_155 hV)))
-                (part_2_0_156 hV))))
+                    (part_2_0_153 hV)
+                    (part_2_0_154 hV)))
+                (part_2_0_155 hV))))
           (.split 4
             (.split 0
               (.split 1
                 (.split 2
-                  (part_2_0_157 hV)
+                  (part_2_0_156 hV)
                   (.split 3
                     (.split 4
-                      (part_2_0_158 hV)
+                      (part_2_0_157 hV)
                       (.split 0
-                        (part_2_0_159 hV)
-                        (part_2_0_160 hV)))
+                        (part_2_0_158 hV)
+                        (part_2_0_159 hV)))
                     (.split 4
-                      (part_2_0_161 hV)
+                      (part_2_0_160 hV)
                       (.split 0
-                        (part_2_0_162 hV)
+                        (part_2_0_161 hV)
                         (.split 4
-                          (part_2_0_163 hV)
-                          (part_2_0_164 hV))))))
-                (part_2_0_165 hV))
+                          (part_2_0_162 hV)
+                          (part_2_0_163 hV))))))
+                (part_2_0_164 hV))
               (.split 1
                 (.split 2
-                  (part_2_0_166 hV)
+                  (part_2_0_165 hV)
                   (.split 3
                     (.split 4
-                      (part_2_0_167 hV)
+                      (part_2_0_166 hV)
                       (.split 0
-                        (part_2_0_168 hV)
-                        (part_2_0_169 hV)))
+                        (part_2_0_167 hV)
+                        (part_2_0_168 hV)))
                     (.split 4
-                      (part_2_0_170 hV)
+                      (part_2_0_169 hV)
                       (.split 0
-                        (part_2_0_171 hV)
-                        (part_2_0_172 hV)))))
+                        (part_2_0_170 hV)
+                        (part_2_0_171 hV)))))
                 (.split 2
-                  (part_2_0_173 hV)
+                  (part_2_0_172 hV)
                   (.split 3
-                    (part_2_0_174 hV)
-                    (part_2_0_175 hV)))))
+                    (part_2_0_173 hV)
+                    (part_2_0_174 hV)))))
             (.split 0
               (.split 1
                 (.split 2
-                  (part_2_0_176 hV)
+                  (part_2_0_175 hV)
                   (.split 3
                     (.split 4
                       (.split 0
-                        (part_2_0_177 hV)
-                        (part_2_0_178 hV))
-                      (part_2_0_179 hV))
-                    (part_2_0_180 hV)))
-                (part_2_0_181 hV))
+                        (part_2_0_176 hV)
+                        (part_2_0_177 hV))
+                      (part_2_0_178 hV))
+                    (part_2_0_179 hV)))
+                (part_2_0_180 hV))
               (.split 1
                 (.split 2
-                  (part_2_0_182 hV)
+                  (part_2_0_181 hV)
                   (.split 3
                     (.split 4
-                      (part_2_0_183 hV)
-                      (part_2_0_184 hV))
-                    (part_2_0_185 hV)))
+                      (part_2_0_182 hV)
+                      (part_2_0_183 hV))
+                    (part_2_0_184 hV)))
                 (.split 2
-                  (part_2_0_186 hV)
+                  (part_2_0_185 hV)
                   (.split 3
                     (.split 4
-                      (part_2_0_187 hV)
-                      (part_2_0_188 hV))
-                    (part_2_0_189 hV)))))))
+                      (part_2_0_186 hV)
+                      (part_2_0_187 hV))
+                    (part_2_0_188 hV)))))))
         (.split 3
           (.split 4
             (.split 0
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_2_0_190 hV)
+                    (part_2_0_189 hV)
                     (.split 4
                       (.split 0
-                        (part_2_0_191 hV)
-                        (part_2_0_192 hV))
+                        (part_2_0_190 hV)
+                        (part_2_0_191 hV))
                       (.split 0
-                        (part_2_0_193 hV)
-                        (part_2_0_194 hV))))
-                  (part_2_0_195 hV))
-                (part_2_0_196 hV))
+                        (part_2_0_192 hV)
+                        (part_2_0_193 hV))))
+                  (part_2_0_194 hV))
+                (part_2_0_195 hV))
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_2_0_197 hV)
+                    (part_2_0_196 hV)
                     (.split 4
-                      (part_2_0_198 hV)
+                      (part_2_0_197 hV)
                       (.split 0
-                        (part_2_0_199 hV)
-                        (part_2_0_200 hV))))
-                  (part_2_0_201 hV))
+                        (part_2_0_198 hV)
+                        (part_2_0_199 hV))))
+                  (part_2_0_200 hV))
                 (.split 2
                   (.split 3
-                    (part_2_0_202 hV)
-                    (part_2_0_203 hV))
-                  (part_2_0_204 hV))))
+                    (part_2_0_201 hV)
+                    (part_2_0_202 hV))
+                  (part_2_0_203 hV))))
             (.split 0
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_2_0_205 hV)
+                    (part_2_0_204 hV)
                     (.split 4
                       (.split 0
-                        (part_2_0_206 hV)
-                        (part_2_0_207 hV))
-                      (part_2_0_208 hV)))
-                  (part_2_0_209 hV))
-                (part_2_0_210 hV))
+                        (part_2_0_205 hV)
+                        (part_2_0_206 hV))
+                      (part_2_0_207 hV)))
+                  (part_2_0_208 hV))
+                (part_2_0_209 hV))
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_2_0_211 hV)
+                    (part_2_0_210 hV)
                     (.split 4
-                      (part_2_0_212 hV)
-                      (part_2_0_213 hV)))
-                  (part_2_0_214 hV))
-                (part_2_0_215 hV))))
+                      (part_2_0_211 hV)
+                      (part_2_0_212 hV)))
+                  (part_2_0_213 hV))
+                (part_2_0_214 hV))))
           (.split 4
             (.split 0
               (.split 1
                 (.split 2
                   (.split 3
                     (.split 4
-                      (part_2_0_216 hV)
+                      (part_2_0_215 hV)
                       (.split 0
-                        (part_2_0_217 hV)
-                        (part_2_0_218 hV)))
+                        (part_2_0_216 hV)
+                        (part_2_0_217 hV)))
                     (.split 4
-                      (part_2_0_219 hV)
+                      (part_2_0_218 hV)
                       (.split 0
-                        (part_2_0_220 hV)
-                        (part_2_0_221 hV))))
-                  (part_2_0_222 hV))
-                (part_2_0_223 hV))
+                        (part_2_0_219 hV)
+                        (part_2_0_220 hV))))
+                  (part_2_0_221 hV))
+                (part_2_0_222 hV))
               (.split 1
                 (.split 2
                   (.split 3
                     (.split 4
-                      (part_2_0_224 hV)
+                      (part_2_0_223 hV)
                       (.split 0
-                        (part_2_0_225 hV)
-                        (part_2_0_226 hV)))
-                    (part_2_0_227 hV))
-                  (part_2_0_228 hV))
+                        (part_2_0_224 hV)
+                        (part_2_0_225 hV)))
+                    (part_2_0_226 hV))
+                  (part_2_0_227 hV))
                 (.split 2
                   (.split 3
                     (.split 4
-                      (part_2_0_229 hV)
+                      (part_2_0_228 hV)
                       (.split 0
-                        (part_2_0_230 hV)
-                        (part_2_0_231 hV)))
-                    (part_2_0_232 hV))
-                  (part_2_0_233 hV))))
+                        (part_2_0_229 hV)
+                        (part_2_0_230 hV)))
+                    (part_2_0_231 hV))
+                  (part_2_0_232 hV))))
             (.split 0
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_2_0_234 hV)
+                    (part_2_0_233 hV)
                     (.split 4
-                      (part_2_0_235 hV)
+                      (part_2_0_234 hV)
                       (.split 0
-                        (part_2_0_236 hV)
-                        (part_2_0_237 hV))))
-                  (part_2_0_238 hV))
-                (part_2_0_239 hV))
+                        (part_2_0_235 hV)
+                        (part_2_0_236 hV))))
+                  (part_2_0_237 hV))
+                (part_2_0_238 hV))
               (.split 1
                 (.split 2
                   (.split 3
-                    (part_2_0_240 hV)
-                    (part_2_0_241 hV))
-                  (part_2_0_242 hV))
-                (part_2_0_243 hV))))))))
+                    (part_2_0_239 hV)
+                    (part_2_0_240 hV))
+                  (part_2_0_241 hV))
+                (part_2_0_242 hV))))))))
 
 theorem cover_2_1 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 2) (.c5 2) regions 1 root :=
   (part_2_1_1 hV)

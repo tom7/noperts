@@ -145,12 +145,10 @@ theorem cover_2_1 : Covered (solid.chart 2).vert .none regions 1 root :=
   (.split 0
     (.split 1
       part_2_1_1
-      (.split 2
-        part_2_1_2
-        part_2_1_3))
+      part_2_1_2)
     (.split 1
-      part_2_1_4
-      part_2_1_5))
+      part_2_1_3
+      part_2_1_4))
 
 theorem cover_2_2 : Covered (solid.chart 2).vert .none regions 2 root :=
   (.split 0

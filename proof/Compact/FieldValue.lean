@@ -46,6 +46,7 @@ noncomputable def cvR (vs : List Pt) (h : Fin 3 → ℝ) (Q : ℝ) (u : Fin 3 �
 /-- The condition of the cell for a mirror. -/
 noncomputable def gR (m n : Fin 3 → ℝ) (Q : ℝ) (u : Fin 3 → ℝ) : ℝ := (m ⬝ᵥ m) * Q ^ 2 * (n ⬝ᵥ n) - (Q * (n ⬝ᵥ m) + u ⬝ᵥ (m ⨯₃ n)) ^ 2
 
+/-- The multipliers times the condition of the cell. -/
 noncomputable def Chart.gpartR (C : Chart) (l0 l1 : ℕ) (x : V5 ℝ) : ℝ :=
   match C.mir with
   | none => 0

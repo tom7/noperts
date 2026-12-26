@@ -12,6 +12,9 @@ of this code needs to be trusted: Lean checks whatever it writes.
 - [`common/`](common/): build rules that two of these makefiles share.
 - [`nopert231/`](nopert231/): the seeds from which #231 was made. Its search is
   `compact/nopert231.sh`.
+- [`seven-faces/`](seven-faces/): views and motions for the solids with seven
+  faces and a symmetry of order three, which are locally Rupert
+  (`seven-faces/rebuild.sh`).
 - [`numerical-checks/`](numerical-checks/): checks of facts about the solids
   that the proofs don't need (`make test`). They need no files from the
   searches.

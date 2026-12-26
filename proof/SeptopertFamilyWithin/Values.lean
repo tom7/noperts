@@ -1,67 +1,67 @@
 module
 
 public import MathlibSubset
+public import Mathlib.LinearAlgebra.CrossProduct
 public import MinimalityExtra.FamilyCubeBounds
-public import SeptopertFamilyWithin.Poly
+public import SeptopertFamilyWithin.Polynomials
 
 /-!
-# The values of the numbers of the checker
+# The values of signed numbers
 
-`zz u` is the integer that stands for the signed number `u`, and `z3 v` are the three integers for a vector.  The polynomials of the checker are `num P` for the
-affine functions `aff` of the parameters, and products of them.
+`toInt u` is the integer that stands for the signed number `u`, and `toIntVec v` are the three integers for a vector. The program computes the number of a
+polynomial (`num`) from `basis`: `affinePoly` is the polynomial of an affine function of the parameters.
 -/
 
 @[expose] public section
 
 namespace NearSept.Within
 open NearSept.Cube
+open scoped Matrix
 
-/-! ## The order of evaluation -/
+theorem letNat_true {n : ℕ} {k : ℕ → Bool} (h : letNat n k = true) : ∃ m, m = n ∧ k m = true := ⟨n, rfl, by rwa [letNat_eq] at h⟩
 
-theorem fN_true {n : ℕ} {k : ℕ → Bool} (h : fN n k = true) : ∃ m, m = n ∧ k m = true := ⟨n, rfl, by rwa [fN_eq] at h⟩
+theorem letSigned_eq {α : Type} (u : SignedNat) (k : SignedNat → α) : letSigned u k = k u := by rw [letSigned, letNat_eq, letNat_eq]
 
-theorem fD_eq {α : Type} (u : Df) (k : Df → α) : fD u k = k u := by rw [fD, fN_eq, fN_eq]
-
-theorem fD3_eq {α : Type} (u : D3) (k : D3 → α) : fD3 u k = k u := by rw [fD3, fD_eq, fD_eq, fD_eq]
+theorem letVector_eq {α : Type} (u : SignedVector) (k : SignedVector → α) : letVector u k = k u := by rw [letVector, letSigned_eq, letSigned_eq, letSigned_eq]
 
 /-! ## Signed numbers -/
 
-/-- The value of a difference. -/
-def zz (D : Df) : ℤ := (D.p : ℤ) - D.m
+/-- The integer that a signed number stands for. -/
+def toInt (D : SignedNat) : ℤ := (D.plus : ℤ) - D.minus
 
-theorem zz_add (u v : Df) : zz (u.add v) = zz u + zz v := by
-  change ((u.p + v.p : ℕ) : ℤ) - ((u.m + v.m : ℕ) : ℤ) = _
-  unfold zz; push_cast; ring
+theorem toInt_add (u v : SignedNat) : toInt (u.add v) = toInt u + toInt v := by
+  change ((u.plus + v.plus : ℕ) : ℤ) - ((u.minus + v.minus : ℕ) : ℤ) = _
+  unfold toInt; push_cast; ring
 
-theorem zz_neg (u : Df) : zz u.neg = -zz u := by
-  change (u.m : ℤ) - (u.p : ℤ) = _
-  unfold zz; ring
+theorem toInt_neg (u : SignedNat) : toInt u.neg = -toInt u := by
+  change (u.minus : ℤ) - (u.plus : ℤ) = _
+  unfold toInt; ring
 
-theorem zz_zero : zz .zero = 0 := rfl
+theorem toInt_zero : toInt .zero = 0 := rfl
 
-theorem zz_mul (u v : Df) : zz (u.mul v) = zz u * zz v := by
-  change ((u.p * v.p + u.m * v.m : ℕ) : ℤ) - ((u.p * v.m + u.m * v.p : ℕ) : ℤ) = _
-  unfold zz; push_cast; ring
+theorem toInt_mul (u v : SignedNat) : toInt (u.mul v) = toInt u * toInt v := by
+  change ((u.plus * v.plus + u.minus * v.minus : ℕ) : ℤ) - ((u.plus * v.minus + u.minus * v.plus : ℕ) : ℤ) = _
+  unfold toInt; push_cast; ring
 
-theorem zz_ofInt (n : ℤ) : zz (.ofInt n) = n := by
+theorem toInt_ofInt (n : ℤ) : toInt (.ofInt n) = n := by
   change ((n.toNat : ℕ) : ℤ) - (((-n).toNat : ℕ) : ℤ) = n
   omega
 
-theorem zz_nat (n : ℕ) : zz ⟨n, 0⟩ = n := by simp [zz]
+theorem toInt_nat (n : ℕ) : toInt ⟨n, 0⟩ = n := by simp [toInt]
 
-theorem zz_at (u : Df) (t : ℕ) : zz (u.at t) = 2 ^ t * zz u := by
-  change ((u.p <<< t : ℕ) : ℤ) - ((u.m <<< t : ℕ) : ℤ) = _
-  rw [Nat.shiftLeft_eq, Nat.shiftLeft_eq]; unfold zz; push_cast; ring
+theorem toInt_shift (u : SignedNat) (t : ℕ) : toInt (u.shift t) = 2 ^ t * toInt u := by
+  change ((u.plus <<< t : ℕ) : ℤ) - ((u.minus <<< t : ℕ) : ℤ) = _
+  rw [Nat.shiftLeft_eq, Nat.shiftLeft_eq]; unfold toInt; push_cast; ring
 
-theorem zz_sq (u : Df) : (u.sq : ℤ) = zz u ^ 2 := by
-  have h : (u.abs : ℤ) = |zz u| := by
-    simp only [Df.abs, fN_eq]
-    change ((u.p - u.m + (u.m - u.p) : ℕ) : ℤ) = _
-    unfold zz
-    rcases le_total u.p u.m with h | h
+theorem toInt_sq (u : SignedNat) : (u.sq : ℤ) = toInt u ^ 2 := by
+  have h : (u.abs : ℤ) = |toInt u| := by
+    simp only [SignedNat.abs, letNat_eq]
+    change ((u.plus - u.minus + (u.minus - u.plus) : ℕ) : ℤ) = _
+    unfold toInt
+    rcases le_total u.plus u.minus with h | h
     · rw [abs_of_nonpos (by omega)]; omega
     · rw [abs_of_nonneg (by omega)]; omega
-  rw [Df.sq, fN_eq]
+  rw [SignedNat.sq, letNat_eq]
   change ((u.abs * u.abs : ℕ) : ℤ) = _
   rw [Nat.cast_mul, h, ← sq, sq_abs]
 
@@ -70,127 +70,111 @@ theorem zz_sq (u : Df) : (u.sq : ℤ) = zz u ^ 2 := by
 section
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The cross product. -/
-def crs (u v : Fin 3 → R) : Fin 3 → R := ![u 1 * v 2 - u 2 * v 1, u 2 * v 0 - u 0 * v 2, u 0 * v 1 - u 1 * v 0]
+theorem map_dotProduct (φ : R →+* S) (u v : Fin 3 → R) : φ (dotProduct u v) = dotProduct (fun i => φ (u i)) fun i => φ (v i) := by simp [Matrix.vec3_dotProduct]
 
-/-- The inner product. -/
-def dt (u v : Fin 3 → R) : R := u 0 * v 0 + u 1 * v 1 + u 2 * v 2
-
-theorem map_dt (φ : R →+* S) (u v : Fin 3 → R) : φ (dt u v) = dt (fun i => φ (u i)) fun i => φ (v i) := by simp [dt]
-
-theorem map_crs (φ : R →+* S) (u v : Fin 3 → R) : (fun i => φ (crs u v i)) = crs (fun i => φ (u i)) fun i => φ (v i) := by
-  funext i; fin_cases i <;> simp [crs]
+theorem map_crossProduct (φ : R →+* S) (u v : Fin 3 → R) : (fun i => φ (crossProduct u v i)) = crossProduct (fun i => φ (u i)) fun i => φ (v i) := by
+  funext i; fin_cases i <;> simp [cross_apply]
 
 end
 
-/-- The values of a vector. -/
-def z3 (u : D3) : Fin 3 → ℤ := ![zz u.x, zz u.y, zz u.z]
+/-- The integers that a vector stands for. -/
+def toIntVec (u : SignedVector) : Fin 3 → ℤ := ![toInt u.x, toInt u.y, toInt u.z]
 
-theorem z3_add (u v : D3) : z3 (u.add v) = z3 u + z3 v := by
-  funext i; fin_cases i <;> simp [z3, D3.add, zz_add]
+theorem toIntVec_add (u v : SignedVector) : toIntVec (u.add v) = toIntVec u + toIntVec v := by
+  funext i; fin_cases i <;> simp [toIntVec, SignedVector.add, toInt_add]
 
-theorem z3_sub (u v : D3) : z3 (u.sub v) = z3 u - z3 v := by
-  funext i; fin_cases i <;> simp [z3, D3.sub, zz_add, zz_neg, sub_eq_add_neg]
+theorem toIntVec_sub (u v : SignedVector) : toIntVec (u.sub v) = toIntVec u - toIntVec v := by
+  funext i; fin_cases i <;> simp [toIntVec, SignedVector.sub, toInt_add, toInt_neg, sub_eq_add_neg]
 
-theorem z3_zero : z3 .zero = 0 := by
-  funext i; fin_cases i <;> simp [z3, D3.zero, zz_zero]
+theorem toIntVec_zero : toIntVec .zero = 0 := by
+  funext i; fin_cases i <;> simp [toIntVec, SignedVector.zero, toInt_zero]
 
-theorem z3_smul (a : Df) (u : D3) : z3 (.smul a u) = zz a • z3 u := by
-  funext i; fin_cases i <;> simp [z3, D3.smul, zz_mul]
+theorem toIntVec_smul (a : SignedNat) (u : SignedVector) : toIntVec (.smul a u) = toInt a • toIntVec u := by
+  funext i; fin_cases i <;> simp [toIntVec, SignedVector.smul, toInt_mul]
 
-theorem z3_at (u : D3) (t : ℕ) : z3 (u.at t) = (2 ^ t : ℤ) • z3 u := by
-  funext i; fin_cases i <;> simp only [z3, D3.at, zz_at, Pi.smul_apply, smul_eq_mul] <;> rfl
+theorem toIntVec_shift (u : SignedVector) (t : ℕ) : toIntVec (u.shift t) = (2 ^ t : ℤ) • toIntVec u := by
+  funext i; fin_cases i <;> simp only [toIntVec, SignedVector.shift, toInt_shift, Pi.smul_apply, smul_eq_mul] <;> rfl
 
-theorem zz_dot (u v : D3) : zz (u.dot v) = dt (z3 u) (z3 v) := by simp [z3, D3.dot, zz_add, zz_mul, dt]
+theorem toInt_dot (u v : SignedVector) : toInt (u.dot v) = dotProduct (toIntVec u) (toIntVec v) := by
+  simp [toIntVec, SignedVector.dot, toInt_add, toInt_mul, add_assoc]
 
-theorem z3_cross (u v : D3) : z3 (u.cross v) = crs (z3 u) (z3 v) := by
-  funext i; fin_cases i <;> simp [z3, D3.cross, zz_add, zz_mul, zz_neg, crs, sub_eq_add_neg]
+theorem toIntVec_cross (u v : SignedVector) : toIntVec (u.cross v) = crossProduct (toIntVec u) (toIntVec v) := by
+  funext i; fin_cases i <;> simp [toIntVec, SignedVector.cross, toInt_add, toInt_mul, toInt_neg, cross_apply, sub_eq_add_neg]
 
-theorem z3_sq (u : D3) : (u.sq : ℤ) = dt (z3 u) (z3 u) := by
+theorem toIntVec_sq (u : SignedVector) : (u.sq : ℤ) = dotProduct (toIntVec u) (toIntVec u) := by
   change ((u.x.sq + u.y.sq + u.z.sq : ℕ) : ℤ) = _
   push_cast
-  rw [zz_sq, zz_sq, zz_sq]
-  simp [z3, dt]; ring
-
-/-! ## Roots -/
-
-theorem le_newton (n : ℕ) {g : ℕ} (hg : 0 < g) : n ≤ (((g.add (n.div g)).div 2).add 1) ^ 2 := by
-  change n ≤ ((g + n / g) / 2 + 1) ^ 2
-  have h1 : n < g * (n / g + 1) := Nat.lt_mul_div_succ n hg
-  have h2 : g + (n / g + 1) ≤ 2 * ((g + n / g) / 2 + 1) := by omega
-  generalize n / g + 1 = q at *
-  generalize (g + n / g) / 2 + 1 = r at *
-  nlinarith [sq_nonneg ((g : ℤ) - q), Nat.mul_self_le_mul_self h2, four_mul_le_sq_add g q]
-
-theorem le_rootUp (n : ℕ) : n ≤ rootUp n ^ 2 := by
-  simp only [rootUp, fN_eq]
-  exact le_newton n (Nat.succ_pos _)
+  rw [toInt_sq, toInt_sq, toInt_sq]
+  simp [toIntVec]; ring
 
 /-! ## Affine functions of the parameters -/
 
 open MvPolynomial in
 /-- The polynomial of degree 1 with the value 1. -/
-noncomputable def one : Pol := (X (0, true) + X (0, false)) * (X (1, true) + X (1, false)) * (X (2, true) + X (2, false))
+noncomputable def onePoly : Poly := (X (0, true) + X (0, false)) * (X (1, true) + X (1, false)) * (X (2, true) + X (2, false))
 
 open MvPolynomial in
 /-- The polynomials of degree 1 with the values `t 0`, `t 1`, `t 2`. -/
-noncomputable def par : Fin 3 → Pol :=
+noncomputable def paramPoly : Fin 3 → Poly :=
   ![(X (0, true) - X (0, false)) * (X (1, true) + X (1, false)) * (X (2, true) + X (2, false)),
     (X (0, true) + X (0, false)) * (X (1, true) - X (1, false)) * (X (2, true) + X (2, false)),
     (X (0, true) + X (0, false)) * (X (1, true) + X (1, false)) * (X (2, true) - X (2, false))]
 
 /-- The polynomial of degree 1 with the value `c + x t₀ + y t₁ + z t₂`. -/
-noncomputable def aff (c x y z : ℤ) : Pol := (c : Pol) * one + (x : Pol) * par 0 + (y : Pol) * par 1 + (z : Pol) * par 2
+noncomputable def affinePoly (c x y z : ℤ) : Poly := (c : Poly) * onePoly + (x : Poly) * paramPoly 0 + (y : Poly) * paramPoly 1 + (z : Poly) * paramPoly 2
 
-theorem val_X (t : Fin 3 → ℝ) (i : Fin 3) (b : Bool) : val t (MvPolynomial.X (i, b)) = if b then (1 + t i) / 2 else (1 - t i) / 2 := by
-  simp [val]
+theorem value_X (t : Fin 3 → ℝ) (i : Fin 3) (b : Bool) : value t (MvPolynomial.X (i, b)) = if b then (1 + t i) / 2 else (1 - t i) / 2 := by
+  simp [value]
 
 theorem num_X (i : Fin 3) (b : Bool) : num (MvPolynomial.X (i, b)) = if b then (2 ^ 176) ^ 4 ^ (i : ℕ) else 1 := by
   simp only [num, MvPolynomial.eval_X]
 
-theorem val_one (t : Fin 3 → ℝ) : val t one = 1 := by
-  simp only [one, map_mul, map_add, val_X]; simp; ring
+theorem value_one (t : Fin 3 → ℝ) : value t onePoly = 1 := by
+  simp only [onePoly, map_mul, map_add, value_X]; simp; ring
 
-theorem val_aff (t : Fin 3 → ℝ) (c x y z : ℤ) : val t (aff c x y z) = c + x * t 0 + y * t 1 + z * t 2 := by
-  simp only [aff, par, one, map_mul, map_add, map_sub, map_intCast, val_X, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+theorem value_affine (t : Fin 3 → ℝ) (c x y z : ℤ) : value t (affinePoly c x y z) = c + x * t 0 + y * t 1 + z * t 2 := by
+  simp only [affinePoly, paramPoly, onePoly, map_mul, map_add, map_sub, map_intCast, value_X, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   simp; ring
 
 open MvPolynomial in
-theorem bd_aff {c x y z B : ℤ} (h : |c| + |x| + |y| + |z| ≤ B) : Bd 1 (8 * B) (aff c x y z) := by
-  have e : aff c x y z = ∑ a : Bool, ∑ b : Bool, ∑ d : Bool, MvPolynomial.monomial
+theorem bounded_affine {c x y z B : ℤ} (h : |c| + |x| + |y| + |z| ≤ B) : Bounded 1 (8 * B) (affinePoly c x y z) := by
+  have e : affinePoly c x y z = ∑ a : Bool, ∑ b : Bool, ∑ d : Bool, MvPolynomial.monomial
       (Finsupp.single ((0, a) : Fin 3 × Bool) 1 + Finsupp.single (1, b) 1 + Finsupp.single (2, d) 1)
       (c + (if a then x else -x) + (if b then y else -y) + (if d then z else -z)) := by
-    simp only [Fintype.sum_bool, monomial_add_single, ← C_mul_X_pow_eq_monomial, aff, one, par, map_add, Int.cast_neg, Matrix.cons_val_zero, Matrix.cons_val_one,
+    simp only [Fintype.sum_bool, monomial_add_single, ← C_mul_X_pow_eq_monomial, affinePoly, onePoly, paramPoly, map_add, Int.cast_neg, Matrix.cons_val_zero,
+      Matrix.cons_val_one,
       Matrix.cons_val, ite_true, Bool.false_eq_true, ite_false, pow_one, eq_intCast]
     ring
   rw [e]
-  refine (Bd.sum (c := fun _ => ∑ _ : Bool, ∑ _ : Bool, B) fun a _ => .sum fun b _ => .sum fun d _ => (Bd.monomial fun i => ?_).mono ?_).mono (by simp; linarith)
+  refine (Bounded.sum (c := fun _ => ∑ _ : Bool, ∑ _ : Bool, B) fun a _ => .sum fun b _ => .sum fun d _ => (Bounded.monomial fun i => ?_).mono ?_).mono
+    (by simp; linarith)
   · fin_cases i <;> cases a <;> cases b <;> cases d <;> simp
   · refine le_trans ?_ h
     have flip : ∀ (s : Bool) (v : ℤ), |if s then v else -v| = |v| := fun s v => by cases s <;> simp
     rw [← flip a x, ← flip b y, ← flip d z]
     exact (abs_add_le _ _).trans (add_le_add_left ((abs_add_le _ _).trans (add_le_add_left (abs_add_le _ _) _)) _)
 
-/-- The polynomial of an affine function of the checker. -/
-noncomputable def Af.pol (u : Af) : Pol := aff (zz u.c) (zz u.x) (zz u.y) (zz u.z)
+/-- The polynomial of an affine function. -/
+noncomputable def Affine.poly (u : Affine) : Poly := affinePoly (toInt u.const) (toInt u.x) (toInt u.y) (toInt u.z)
 
 set_option exponentiation.threshold 3000 in
-theorem zz_bas : zz bas.o = num one ∧ zz bas.x = num (par 0) ∧ zz bas.y = num (par 1) ∧ zz bas.z = num (par 2) := by
+theorem toInt_basis : toInt basis.one = num onePoly ∧ toInt basis.x = num (paramPoly 0) ∧ toInt basis.y = num (paramPoly 1) ∧ toInt basis.z = num
+    (paramPoly 2) := by
   have h1 : (2 : ℕ) ^ 704 = (2 ^ 176) ^ 4 := by rw [← pow_mul]
   have h2 : (2 : ℕ) ^ 2816 = (2 ^ 176) ^ 16 := by rw [← pow_mul]
-  unfold bas
+  unfold basis
   rw [h1, h2]
-  simp only [zz]
+  simp only [toInt]
   generalize e : (2 : ℕ) ^ 176 = B
   have e' : (2 : ℤ) ^ 176 = B := by exact_mod_cast e
-  simp only [one, par, map_mul, map_add, map_sub, num_X, e', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+  simp only [onePoly, paramPoly, map_mul, map_add, map_sub, num_X, e', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   push_cast
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp <;> ring
 
-theorem bas_o : (bas.o.p : ℤ) = num one := zz_bas.1 ▸ (sub_zero _).symm
+theorem basis_one : (basis.one.plus : ℤ) = num onePoly := toInt_basis.1 ▸ (sub_zero _).symm
 
-theorem zz_pack (u : Af) : zz (u.pack bas) = num u.pol := by
-  obtain ⟨h0, h1, h2, h3⟩ := zz_bas
-  simp only [Af.pack, zz_add, zz_mul, h0, h1, h2, h3, Af.pol, aff, map_add, map_mul, map_intCast, Int.cast_id]
+theorem toInt_num (u : Affine) : toInt (u.num basis) = num u.poly := by
+  obtain ⟨h0, h1, h2, h3⟩ := toInt_basis
+  simp only [Affine.num, toInt_add, toInt_mul, h0, h1, h2, h3, Affine.poly, affinePoly, map_add, map_mul, map_intCast, Int.cast_id]
 
 end NearSept.Within

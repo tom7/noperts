@@ -7,12 +7,11 @@ public import SeptopertFamilyWithin.Check
 public section
 
 namespace NearSept.Within
-open KHold KTree
-set_option maxRecDepth 100000
+open NearSept.Cube HoldCode ConeTree
 -- One theorem after the other, to save memory.
 set_option Elab.async false
 
-theorem box3_0 : ∃ H R T, boxOK ⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 1 8 H R T = true :=
+theorem box3_0 : ∃ H R T, orthantsPass ⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 1 8 H R T = true :=
   ⟨[[inner 1 4 5, corner 6 5, corner 4 6, inner 1 2 4, corner 5 2, corner 1 4, corner 2 1],
     [corner 4 6, corner 6 3, inner 0 4 3, corner 1 4, corner 3 0, inner 0 2 1, corner 0 1],
     [corner 6 4, corner 3 6, inner 0 3 4, corner 4 1, corner 0 3, inner 0 1 2, corner 1 0],
@@ -66,49 +65,49 @@ theorem box3_0 : ∃ H R T, boxOK ⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 1 8 
     0x102814220bf7f40204fdc411f6e97c49f109903bfb0886c25ab87d3e5caec0c1dfef883c9e510a3c62f15732966367536db37823e9f2e6761a0eff7c41e2f28851e3148ab9945322ba1b6d9bda605007f3fe6ff804060097fc02030053f209117e9e110277bbc6ee7c44613183411fefa6406190a7b0e4ada31451ec566d7f542783da1b097c160b027d09ff0e893d15216f1c621b6831681a1204f547391930ca5f10,
     0xff89bc9f31813da0b030c0ddf0782aa08de8bc2dafe8041e00b7fc0e03013405e503803204e782c0f7027dc0204780451f7035c05e5118551fd007dbeacfc7fbe5f357ec65c8f1740e18f682922d4da5563cde7231955e60af91667ab50d276308a58e98a55310587c221db7cbe5e8ef63d1dce770edeee178394d07814462d18447e4d2653cdeeea6fa1d0ed6b315cef62aed76c893bdef17c84f5165b18bc59da0d,
     0x102040809810204014080fdfde04180f4afe0c37e3830a03c840831dfb1f46a5102fdcb9d1890d0c4ce418301e6a0418afb2fe2ce8567ee5d5fcc66e824ea0bf78fa0fe03f7e682f9c3bfc182f1d69fc28d06d01f376c078fddba63e78b1292347827a50e2cc9687cfe0bd9be7ee9d85f3c6cc6b0a4cd2647f1ea38283e54739252fb26104],
-   [c 0x7eed7c7e7f7b801e80bf803f (l 0) (c 0x7da07da0803e7ef67e9d8045 (l 1) (c 0x7dbf7dbf80497fad7e6480dc (l 1) (l 2))),
-    c 0x804c7d527d52801e80498013 (l 3) (c 0x7f947cac7eb7803f81168061 (l 4) (c 0x80487d547d518023807b8007 (l 4) (l 5))),
-    c 0x7da37da3803d7ed57e968047 (c 0x7f9c7ca97e9f800b81328060 (l 6) (c 0x80487d4a7d577ff4806e8015 (l 6) (l 7)))
-     (c 0x7eed7c7e7f7b7fee80bf803f (c 0x800a8005800680fb7ce37de6 (l 6) (l 8)) (l 9)),
-    c 0x80157d5a7d5a802580757fc3 (c 0x7d987d9580357ee87e84805c (l 10) (l 11)) (l 12),
-    c 0x7ec97c807f5b800480948042 (c 0x7fce82bf82bb7ff87fb07fdb (l 13) (l 14)) (l 15),
-    c 0x804c7e257dea7f84827b8079 (c 0x7d957e1880447eeb7de9805c (l 16) (c 0x7f2e7c747f357fe2812a8012 (l 17) (c 0x8072836581757fdb7edc7f88 (l 3) (l 18))))
-     (c 0x80447fc3802b7f4b83498189 (l 3) (c 0x805e7fbb80357f9c82e6820e (l 3) (c 0x801680237ff57f468351817d (l 19) (l 4)))),
-    c 0x7e5f7d0980b97eb17f7e80bc (l 20)
-     (c 0x80c57e307f4c7f9d7e9482c5 (c 0x80487f577f4e82c47f48825b (c 0x7eea7c687f4b7ff680be8042 (l 18) (l 15)) (l 21)) (l 22)),
-    c 0x80537d537d327ffa804e8018
-     (c 0x80447d447d3480068053801c
-      (c 0x80497dfe7dd07f5082868080
-       (c 0x80007fdf7fdb80227d4782ca
-        (c 0x7ebd7d5d7d497ffa7ffd7ff5
-         (c 0x804b834081987fd87ed37f80
-          (c 0x7d9a7d9a7fff7ede7e698053
-           (c 0x80187f3e7f317f1a83568171 (c 0x7f8681f07f8981627d5a8174 (c 0x7fe07fcf7fe780ad7d6f82dd (l 23) (l 24)) (c 0x7f8881f17f8d81617d578172 (l 25) (l 25)))
-            (l 26))
-           (l 19))
-          (l 27))
-         (c 0x7da77d93801f7edf7e788064 (l 28) (l 11)))
-        (c 0x80317f467f7183347ff68207 (c 0x7f2e7c737f347fe1812a8012 (l 27) (l 29))
-         (c 0x7da07d9080227edb7e868054 (c 0x80367f177f5e834f801881bc (l 27) (l 30))
-          (c 0x7e187cb47f7b7f5f7f928039 (c 0x803f834381b17fe27ed37f7b (l 31) (l 32))
-           (c 0x7ec17c607f4d7fd28083803d (l 17) (c 0x7d917dc780047f127e3a8080 (l 30) (l 29)))))))
-       (l 33))
-      (c 0x80447d477d35801980778003 (c 0x801a80087fd780837d5782c8 (l 3) (l 34)) (l 35)))
-     (c 0x80497d537d42801680758008 (l 31) (l 35))],
+   [cut 0x7eed7c7e7f7b801e80bf803f (leaf 0) (cut 0x7da07da0803e7ef67e9d8045 (leaf 1) (cut 0x7dbf7dbf80497fad7e6480dc (leaf 1) (leaf 2))),
+    cut 0x804c7d527d52801e80498013 (leaf 3) (cut 0x7f947cac7eb7803f81168061 (leaf 4) (cut 0x80487d547d518023807b8007 (leaf 4) (leaf 5))),
+    cut 0x7da37da3803d7ed57e968047 (cut 0x7f9c7ca97e9f800b81328060 (leaf 6) (cut 0x80487d4a7d577ff4806e8015 (leaf 6) (leaf 7)))
+     (cut 0x7eed7c7e7f7b7fee80bf803f (cut 0x800a8005800680fb7ce37de6 (leaf 6) (leaf 8)) (leaf 9)),
+    cut 0x80157d5a7d5a802580757fc3 (cut 0x7d987d9580357ee87e84805c (leaf 10) (leaf 11)) (leaf 12),
+    cut 0x7ec97c807f5b800480948042 (cut 0x7fce82bf82bb7ff87fb07fdb (leaf 13) (leaf 14)) (leaf 15),
+    cut 0x804c7e257dea7f84827b8079 (cut 0x7d957e1880447eeb7de9805c (leaf 16) (cut 0x7f2e7c747f357fe2812a8012 (leaf 17) (cut 0x8072836581757fdb7edc7f88 (leaf 3) (leaf 18))))
+     (cut 0x80447fc3802b7f4b83498189 (leaf 3) (cut 0x805e7fbb80357f9c82e6820e (leaf 3) (cut 0x801680237ff57f468351817d (leaf 19) (leaf 4)))),
+    cut 0x7e5f7d0980b97eb17f7e80bc (leaf 20)
+     (cut 0x80c57e307f4c7f9d7e9482c5 (cut 0x80487f577f4e82c47f48825b (cut 0x7eea7c687f4b7ff680be8042 (leaf 18) (leaf 15)) (leaf 21)) (leaf 22)),
+    cut 0x80537d537d327ffa804e8018
+     (cut 0x80447d447d3480068053801c
+      (cut 0x80497dfe7dd07f5082868080
+       (cut 0x80007fdf7fdb80227d4782ca
+        (cut 0x7ebd7d5d7d497ffa7ffd7ff5
+         (cut 0x804b834081987fd87ed37f80
+          (cut 0x7d9a7d9a7fff7ede7e698053
+           (cut 0x80187f3e7f317f1a83568171 (cut 0x7f8681f07f8981627d5a8174 (cut 0x7fe07fcf7fe780ad7d6f82dd (leaf 23) (leaf 24)) (cut 0x7f8881f17f8d81617d578172 (leaf 25) (leaf 25)))
+            (leaf 26))
+           (leaf 19))
+          (leaf 27))
+         (cut 0x7da77d93801f7edf7e788064 (leaf 28) (leaf 11)))
+        (cut 0x80317f467f7183347ff68207 (cut 0x7f2e7c737f347fe1812a8012 (leaf 27) (leaf 29))
+         (cut 0x7da07d9080227edb7e868054 (cut 0x80367f177f5e834f801881bc (leaf 27) (leaf 30))
+          (cut 0x7e187cb47f7b7f5f7f928039 (cut 0x803f834381b17fe27ed37f7b (leaf 31) (leaf 32))
+           (cut 0x7ec17c607f4d7fd28083803d (leaf 17) (cut 0x7d917dc780047f127e3a8080 (leaf 30) (leaf 29)))))))
+       (leaf 33))
+      (cut 0x80447d477d35801980778003 (cut 0x801a80087fd780837d5782c8 (leaf 3) (leaf 34)) (leaf 35)))
+     (cut 0x80497d537d42801680758008 (leaf 31) (leaf 35))],
    by decide +kernel⟩
 
-theorem box3_1 : ∃ H R T, outerOK ⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 17
+theorem box3_1 : ∃ H R T, besidePathPasses ⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 17
     [(0x800b7fda801780f67cdf7de0, false), (0x80127fee801281177cdc7dd2, false), (0x80037ffd800381027cdc7de4, false)] H R T = true :=
   ⟨[[corner 2 1, corner 0 3, corner 3 0, corner 1 2, inner 0 2 1, inner 0 2 1, inner 0 2 1],
     [corner 2 5, corner 5 3, corner 3 0, corner 1 2, inner 0 2 1, corner 0 1, inner 0 2 1]],
    [0x4104100041040fff41040ffd41040fffc104100441041000410410014104100341041000c1040ffc4104100041040fff41040ffd41040fffc104100442f42f414104106940fc7126bf0bd01042e470a7bf5cf0e9bd0c10e644ed94504113cf6abf3a4a1cc0a27086c4fc0e64bd31c950c4bc2e8f411df84f03752b288f11c1fc00,
     0x3a6e7e508463a4d58c54fa35f4511644526ca07420f716db20e9c593830cc2af0be507ed0846304d77ba8ea31f458d94eb083d9b41f085f17ca4c3def81d27d6c63e2f99f08425a45f27bb0841cb4611714e93658c1f187d35d9ebba2c5d1666a3882dcab694ec43f0901],
-   [l 0,
-    l 0,
-    c 0x80047ffc80047f607e5b837c (l 1) (c 0x80047ffc800480f87cd37dee (l 1) (l 0))],
+   [leaf 0,
+    leaf 0,
+    cut 0x80047ffc80047f607e5b837c (leaf 1) (cut 0x80047ffc800480f87cd37dee (leaf 1) (leaf 0))],
    by decide +kernel⟩
 
-theorem box3_2 : ∃ H R T, innerOK ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ : Box).half 0 false) 17
+theorem box3_2 : ∃ H R T, pathEndPasses ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ : Box).half 0 false) 17
     [(0x800b7fda801780f67cdf7de0, false), (0x80127fee801281177cdc7dd2, false), (0x80037ffd800381027cdc7de4, false)] H R T = true :=
   ⟨[[inner 1 5 4, corner 5 6, corner 6 4, inner 0 2 1, corner 2 5, corner 4 1, corner 1 2],
     [corner 2 5, corner 5 3, corner 3 0, corner 1 2, inner 0 2 1, corner 0 1, inner 0 2 1],
@@ -133,8 +132,8 @@ theorem box3_2 : ∃ H R T, innerOK ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 
     [corner 2 1, corner 0 3, corner 3 0, corner 1 2, inner 0 2 1, inner 0 2 1, inner 0 2 1]],
    [0x4040404005010100ffec040403fef010100ffec040404017010100fff4040404007010101004c040404007010100ffac040404005010100ffec040403fef010100ffec04040401700ff00f73403ec04196fef501156c03fc03f5b030d0304840424140eefce3011463f2f4154af00f501042c1d9bea6db02e8f701b42d140b5450f88fa407c0c6403a66ea3907f168c752b340f04c20f14,
     0x100804020008040200fff40201007fe20100803ffb008040200a80402010004020100800a010080401100804020038040200ffb402010080020100803ffd0080401ff88040200ffec020100802a0100803d15007c406107803e603145401f5007ef2030e8042170087c121c47d395fd0b3bf5c704a789f8e87f402b09a53f931f80365ed05642eab0269220d477b0f7f08a3c09d467690e0feeb84f52b340f04c20f14],
-   [c 0x80047ffc800480f57c7f7e8c
-     (h 1
+   [cut 0x80047ffc800480f57c7f7e8c
+     (halve 1
       [0x444bf0911101f35f2fd4f344b2d42bcf91110bec443e4ef34de7c44329f30ef0cc4440ff110fdd4bbc30710f28a4444033112fa9c444078d5ade73cd212730d097c44c14d110f8b3d634f0f3291d4c3c2771110504443f0f2ed044443c92d110fd51a748cc1a4ab1c5c00,
     0x1041040a208208013b2bafe389f8a100ec2eb8e617df7c3c2fc2ffba53a60b4dc0db9d278a9abd40fc0ffb82081ffb0bb0c02df89f7e3c6dc70b682081fa104103fe9c95c7e144f4506976475f390410c2e1f89f80cbf23f08382182007038fb5e2179f7cb42f42fc0b88b9ef6c48bb5fef731c3f836c2ec84dd2b29201,
     0x10841ed6108426c5f184a8be31a72749d060f83d5c2308598c230b908c23ce51938cc2307b083a109f16ca1162a946ccd13751842100308c1fee6c9c3ac5d284f8420ff717c1ea1f27c2a4d75aeb8c255873a45ac9f27c3ac9b179a945c3213544a3987751e02e535c090a9c77402,
@@ -152,39 +151,43 @@ theorem box3_2 : ∃ H R T, innerOK ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 
     0x41043041c1040fe6c2fbcfb5bd0c8f02c30c2d5bbcfbaee3c303f06f391d514352d9b431b6d3bb14c104304841040fe3c2fbafad3d0c8ef9c3140d5b41040ffac104100341041009bf042ff14303ef9bc104101941040ff3c1040fd5c2fbb01abf04312bbefbd0b63f044f8f3f146f63ccea50ebbedb966d937558c926e735f907,
     0x10703070547e80817f2c1bebb3de9de164dc05130f00a4e7a7e7c7d0c2403f4055ee1a4a19f22ecb53ac6c7380d8141c0c1c1cdfa0205fa504faeef7178858f710c343c02c0e0a05fdf9cff01010237f7f818313dc1c53f561e09e1b4eeaf70f3bf8281816f542c53f2fca81bce1f04aed157ff1787b8396b4140c0b99dfe2a1d9dd32e690ff0666893ea5846d473719194a0704,
     0x10941fd9ad9ce94d75a64992f4e1a5d80ce1183fab5b39d59b2b4ad325e9cb4cb01c42307ff842101308420160f8406c1f07e1842100517c1f826b93adcd72758842100107c2002108c324954a7893674a508c20061283ffc9cf700949c3eb263c82e0d7bf182e53684d2dacc7003]
-      (c 0x7f9b80f97f7e80f17d717d30
-       (c 0x80917e757f8b7fe67e2482fa
-        (c 0x80247f657f8e7f9a82d081ff
-         (c 0x8135836c7eed7fcc7f287f93 (l 0)
-          (c 0x7ff582ad82d2801c7fbd7fb7 (c 0x80107fc77fff7f73832f822c (c 0x7e587d1d80b97eef7ea980de (l 2) (l 10)) (l 4)) (l 12)))
-         (l 14))
-        (c 0x7e577d2380bc7eed7ec7810b
-         (c 0x81c181b181cc7fef7eea821a (c 0x80177fd8801a7f39835481cb (l 6) (c 0x80207fc980247f6d831a822f (c 0x7e077d2c809c7ed17ee980a2 (l 15) (l 4)) (l 7)))
-          (c 0x825f8302804f800c7fac8057 (l 14) (l 2)))
-         (c 0x808f7e6c7f8b7fe37e2782f7 (l 13) (c 0x7ffb7ff680037fff7d4c82d2 (l 15) (l 8)))))
-       (c 0x7f9680fa7ff180fe7d5e7d30
-        (c 0x8012829d82dc804c7fc07fab
-         (c 0x7e677cec80d97ee57f3680d0
-          (c 0x80157cf27df98020811a8074
-           (c 0x7f468291813b80b77ed37dd1
-            (c 0x7f3c82ae814580a97f097ddd
-             (c 0x80147cfc7dd7801181118083
-              (c 0x81c781b281d17fea7ee4822a
-               (c 0x7f9481087feb80e17d7b7d5e
-                (c 0x801a7fd1801f7f33835d81c9 (c 0x7e587d2380bd7eec7ec5810b (c 0x7dd37dcd7ffe80437f218232 (c 0x820381ee82147f697f168169 (l 3) (l 5)) (l 16)) (l 8))
-                 (c 0x801c7fcb80207f7c83158251
-                  (c 0x820381ee82147f697f168168 (c 0x7d827d6c7f627fc27f29811f (c 0x802780267ff97f4d828a7d20 (l 4) (l 9)) (c 0x8282825980f27fe27ede8126 (l 4) (l 3)))
-                   (l 5))
-                  (l 15)))
-                (l 11))
-               (c 0x823e83227f84800c80277f9e (l 0) (l 2)))
-              (l 6))
-             (l 1))
-            (l 1))
-           (l 6))
-          (c 0x7e0d7ccb7ff47f717f678040 (c 0x80287f9d7ff680077d5d82d3 (l 7) (l 10)) (l 0)))
-         (l 12))
-        (c 0x7fb880b77f6b80f07d7f7d51 (c 0x801882b77ea680d97e2f7e91 (l 0) (l 1)) (l 11))))
+      (cut 0x7f9b80f97f7e80f17d717d30
+       (cut 0x80917e757f8b7fe67e2482fa
+        (cut 0x80247f657f8e7f9a82d081ff
+         (cut 0x8135836c7eed7fcc7f287f93 (leaf 0)
+          (cut 0x7ff582ad82d2801c7fbd7fb7 (cut 0x80107fc77fff7f73832f822c (cut 0x7e587d1d80b97eef7ea980de (leaf 2) (leaf 10)) (leaf 4)) (leaf 12)))
+         (leaf 14))
+        (cut 0x7e577d2380bc7eed7ec7810b
+         (cut 0x81c181b181cc7fef7eea821a (cut 0x80177fd8801a7f39835481cb (leaf 6) (cut 0x80207fc980247f6d831a822f (cut 0x7e077d2c809c7ed17ee980a2 (leaf 15) (leaf 4)) (leaf 7)))
+          (cut 0x825f8302804f800c7fac8057 (leaf 14) (leaf 2)))
+         (cut 0x808f7e6c7f8b7fe37e2782f7 (leaf 13) (cut 0x7ffb7ff680037fff7d4c82d2 (leaf 15) (leaf 8)))))
+       (cut 0x7f9680fa7ff180fe7d5e7d30
+        (cut 0x8012829d82dc804c7fc07fab
+         (cut 0x7e677cec80d97ee57f3680d0
+          (cut 0x80157cf27df98020811a8074
+           (cut 0x7f468291813b80b77ed37dd1
+            (cut 0x7f3c82ae814580a97f097ddd
+             (cut 0x80147cfc7dd7801181118083
+              (cut 0x81c781b281d17fea7ee4822a
+               (cut 0x7f9481087feb80e17d7b7d5e
+                (cut 0x801a7fd1801f7f33835d81c9
+                 (cut 0x7e587d2380bd7eec7ec5810b (cut 0x7dd37dcd7ffe80437f218232 (cut 0x820381ee82147f697f168169 (leaf 3) (leaf 5)) (leaf 16))
+                  (leaf 8))
+                 (cut 0x801c7fcb80207f7c83158251
+                  (cut 0x820381ee82147f697f168168
+                   (cut 0x7d827d6c7f627fc27f29811f (cut 0x802780267ff97f4d828a7d20 (leaf 4) (leaf 9))
+                    (cut 0x8282825980f27fe27ede8126 (leaf 4) (leaf 3)))
+                   (leaf 5))
+                  (leaf 15)))
+                (leaf 11))
+               (cut 0x823e83227f84800c80277f9e (leaf 0) (leaf 2)))
+              (leaf 6))
+             (leaf 1))
+            (leaf 1))
+           (leaf 6))
+          (cut 0x7e0d7ccb7ff47f717f678040 (cut 0x80287f9d7ff680077d5d82d3 (leaf 7) (leaf 10)) (leaf 0)))
+         (leaf 12))
+        (cut 0x7fb880b77f6b80f07d7f7d51 (cut 0x801882b77ea680d97e2f7e91 (leaf 0) (leaf 1)) (leaf 11))))
       [0x153ffea7fc55018a9fc754002a7fed4fe8aa0ab53e66a80155000a9fff5400ea7fe55001a9f79540b2a82354fa8aa2297c256a8aed281baef655447257f5d4e4faec9b49f9aa7f6916c0b35a0fa9e050c,
     0x461289ef845f1c9eb738d95d8a4e72334f7b9d0c60f846d95e3c55a4a86b637d1c6328c0f841eec9c970ca9ed614eb20ef084200c2108010842003e327d12839c63e1080f0841fe42107e5372a1f31f2af9083df9c210808e8d20649ec8a916aeab02dcd8cae6c1b5ad07,
     0x4443fe444404c443bfc443f644c3ea4c3c1c443bbd4b3f34346485da0d1fc43c1bc3bbbbd34735346486d98d20444c1ac4440f443b9f4c33b6b4dc1e3c4ca4c44c66b4b9cbd4224034ecaf443c3fc4441abc4ba7bcdb71db1c660a6532a60e67b2c30d,
@@ -199,34 +202,34 @@ theorem box3_2 : ∃ H R T, innerOK ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 
     0x1110f41e221ec3d5f287ac41af46a2221ecbc4432879adf0f365f1e8f3c443d678886b0f36b61eaeae2d1f48887fd110fe2d72b95b5d4ab7882f110fde221feda6629b5cbf78f2f9a22201c4441ab980cb510341dd9ec025d297aae7dbda405,
     0x464344c7e706e30702e42b2c3409ad2e8deca84d3ecacdbb0f0b0b11bc2424242ed0f110f120b9bbbbb889231d1d28f40bfc0c08cf110eeec8b8c6b7b756ff02fafb5bcc33bbbe56b2d557c9af1fab20326e08661868fa914883b7ec33773748c5c6cb92eec6ecc9bb6a5b62ecac4d2c8ba64abb46cacf06fd04fc2c0433f4486ff12fcfe03cc23e3d4b0f03050e004750c2aec6959fa13,
     0x10841fa610840f41f187a83e310d17c5dba1083f7421081883e30e908461da308bbf42107eb842103307c61c20f8c3d45f178e8420fff0841fee8ba43249b38488be301d1841e69f1843254f8aca9aeb59746d9a09f08455c9f076d85563df293496190451902e535c310abc76702]
-      (c 0x7f98812b7f6a80f47d797d44
-       (c 0x80757ef47fb980047daf82ea
-        (c 0x7e3b7c977fb77f847fd78062 (c 0x7fcc82bb82c17ff47fa37fd9 (l 1) (l 2))
-         (c 0x7d9d7d9980377f617e5580c1 (l 1) (c 0x7e3b7c967fb87f927fd18058 (l 10) (l 9))))
-        (c 0x7e8b7d4380b57f007e988175 (c 0x81c781d481da7ff77edc8202 (c 0x7e1480567f927eb282707e1a (l 7) (l 8)) (l 13))
-         (c 0x800c8021800380227d1c829e (c 0x7f907e477c877ff68015802b (l 2) (l 1)) (l 0))))
-       (c 0x7f608192800780ec7d927d5b
-        (c 0x7f977ca67e3c803680c88043
-         (c 0x7f6381787ffc80dc7d9c7d72
-          (c 0x81c781d481d97ff77edc8202
-           (c 0x7ffe7ce97e10801d8137808d
-            (c 0x7e8b7d4280b57f007e978176
-             (c 0x80287fc9802e7f82832d822d
-              (c 0x81b0822a82117f6f7efc8173 (c 0x802b802c7ffc7f4382817d1e (l 6) (l 12))
-               (c 0x820180f781ac7f467f418287 (c 0x802f80277fff7f3b828f7d2a (l 1) (l 12)) (l 11)))
-              (c 0x80407fc1802d7f7b8333821f (c 0x7ff780167ff67e4082637d75 (l 6) (l 5)) (l 5)))
-             (c 0x80757ef37fb980047db082eb (l 8) (l 0)))
-            (l 7))
-           (c 0x823083227f69800d802f7f7c (l 0) (l 13)))
-          (l 3))
-         (c 0x80577e417d6480217e327e92 (l 3)
-          (c 0x806a7d487d49800f80877fd0 (l 0)
-           (c 0x7fd77cb07e4d801481058085 (c 0x80767ef87fb980047dad82ea (l 4) (c 0x7e8b7d4380b77f007e988177 (l 7) (l 0))) (l 4)))))
-        (l 3))))
-     (c 0x80047ffc800480f87c7a7e99 (l 0) (c 0x80047ffc800480f77c7f7e8d (l 0) (c 0x80037ffd800380fb7c787e8a (l 0) (l 1))))],
+      (cut 0x7f98812b7f6a80f47d797d44
+       (cut 0x80757ef47fb980047daf82ea
+        (cut 0x7e3b7c977fb77f847fd78062 (cut 0x7fcc82bb82c17ff47fa37fd9 (leaf 1) (leaf 2))
+         (cut 0x7d9d7d9980377f617e5580c1 (leaf 1) (cut 0x7e3b7c967fb87f927fd18058 (leaf 10) (leaf 9))))
+        (cut 0x7e8b7d4380b57f007e988175 (cut 0x81c781d481da7ff77edc8202 (cut 0x7e1480567f927eb282707e1a (leaf 7) (leaf 8)) (leaf 13))
+         (cut 0x800c8021800380227d1c829e (cut 0x7f907e477c877ff68015802b (leaf 2) (leaf 1)) (leaf 0))))
+       (cut 0x7f608192800780ec7d927d5b
+        (cut 0x7f977ca67e3c803680c88043
+         (cut 0x7f6381787ffc80dc7d9c7d72
+          (cut 0x81c781d481d97ff77edc8202
+           (cut 0x7ffe7ce97e10801d8137808d
+            (cut 0x7e8b7d4280b57f007e978176
+             (cut 0x80287fc9802e7f82832d822d
+              (cut 0x81b0822a82117f6f7efc8173 (cut 0x802b802c7ffc7f4382817d1e (leaf 6) (leaf 12))
+               (cut 0x820180f781ac7f467f418287 (cut 0x802f80277fff7f3b828f7d2a (leaf 1) (leaf 12)) (leaf 11)))
+              (cut 0x80407fc1802d7f7b8333821f (cut 0x7ff780167ff67e4082637d75 (leaf 6) (leaf 5)) (leaf 5)))
+             (cut 0x80757ef37fb980047db082eb (leaf 8) (leaf 0)))
+            (leaf 7))
+           (cut 0x823083227f69800d802f7f7c (leaf 0) (leaf 13)))
+          (leaf 3))
+         (cut 0x80577e417d6480217e327e92 (leaf 3)
+          (cut 0x806a7d487d49800f80877fd0 (leaf 0)
+           (cut 0x7fd77cb07e4d801481058085 (cut 0x80767ef87fb980047dad82ea (leaf 4) (cut 0x7e8b7d4380b77f007e988177 (leaf 7) (leaf 0))) (leaf 4)))))
+        (leaf 3))))
+     (cut 0x80047ffc800480f87c7a7e99 (leaf 0) (cut 0x80047ffc800480f77c7f7e8d (leaf 0) (cut 0x80037ffd800380fb7c787e8a (leaf 0) (leaf 1))))],
    by decide +kernel⟩
 
-theorem box3_3 : ∃ H R T, innerOK ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ : Box).half 0 true) 17
+theorem box3_3 : ∃ H R T, pathEndPasses ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ : Box).half 0 true) 17
     [(0x800b7fda801780f67cdf7de0, false), (0x80127fee801281177cdc7dd2, false), (0x80037ffd800381027cdc7de4, false)] H R T = true :=
   ⟨[[corner 5 6, inner 0 2 6, corner 6 3, corner 2 4, corner 3 5, corner 4 0, corner 0 2],
     [corner 6 4, corner 3 6, inner 1 3 4, corner 4 1, corner 0 3, inner 0 1 4, corner 1 0],
@@ -259,8 +262,8 @@ theorem box3_3 : ∃ H R T, innerOK ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 
     [corner 5 6, inner 2 5 3, corner 6 3, corner 2 5, inner 0 5 2, corner 3 0, corner 0 2],
     [inner 1 4 5, corner 6 5, corner 4 6, inner 0 1 2, corner 5 2, corner 1 4, corner 2 1]],
    [0x41041000c104100041040fffc1040fff41041000c1040fffc104100041041000c1041001c1040fffc1041000c104100041040fffc1040fff41041000c0ec0f3f41041072c10430d03f0befd342e451094174b0f23d1410e344dd15df411c1044bf3ae81d405ad05b46fc0d4db94a4569c6944e95c115bd9c83752b1d0f1e41ea02],
-   [c 0x80047ffb800481047cb77e21
-     (h 1
+   [cut 0x80047ffb800481047cb77e21
+     (halve 1
       [0x108b9e91cf94b04175ab081f15a576543ba1173cdb9f296d82eb54d03e2bbeeda87a422f7e57be30bf07462aa0c946249d2635842100b0841fea8b9c0fcd938098c1f00d07c1fce11841b4d74a3d93a746118c224612840545d07a49c1e57f34c0cae2d7b5b02e529a76df935fc00,
     0xfe0c47c41ebe7b0f6417aee055912602358c646075c5fc188f5bbd7ef622780f9ec1312233f4dc9947baf31417cea14d890e2b9d8f624a7f8d93083c3459642a5178101f3f610a0c280d1fc288ffcbb74fa9b190ed7c61b0203f7ad20c082fe23f830deda7afe048f119eb6934dfc184fc4bf7f01fee7d0213f550a2426d8dfc1890358bf558c29aed4df801,
     0x11530018888654bd4cce2620d110cbed8447fd4c43899a8d0f32d0f0f87dcccc5dc0b9e223072db6997a8856c421d821e1d8111107d889895bc3be8656a4f51550ec78887b4b5d0de221f32fa8a77845837cbc3a79dd12832b2ecf7cbc8d026d2b1bcf20c20302,
@@ -278,8 +281,8 @@ theorem box3_3 : ∃ H R T, innerOK ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 
     0x1084a05df083f336986287ca68cf2831e0e107c66be117798bdaed137ae50e307b97420f8218420fdb17362062f74be3e117ff84230090841fc9b4c36c3a534f0941b06f0849f82107bf736b96776cea7db283622a107bf442108068bdb0ef17be4e5f08c0902e38d0463e61ba20b,
     0x4083060c4fe0bf8013a90e9f9116044888b778dd85b05f3e77dc27d05ff74174f848b670dda5546f51d14407f01fdb020407fec2790a010f633d7df47671e1d7020407b7408101fe8ea3ba7c743770e116ee53b83fc0830a38af623e81a3b96ee1df0e54285ebb42ed06b09dbe7d2417d05ef768dd9773ad80b56cf9a866f4083ecaea98de0b27406,
     0x3fc1c0c124ff02ff0043a48ba3f3d10fd110ffb93eb8b23d02f2faf70c13ec13fc336b73506438bdb9367f334535808c0404040eaff02feff53fbfc03f92fd16fb01e4430c4bd6b010100f6ec0bfc03fceef16eef9542bbc2c1a2f126f10d93fc341c758f512f903136d1b743470f1b0d1053ca5bb1d8904e8f6f9841bec13df55e6f5aed2b0c4b0af697b1f7fd6804752ea98de0b27406]
-      (c 0x7fde80527f5480ff7d767d4c
-       (h 0
+      (cut 0x7fde80527f5480ff7d767d4c
+       (halve 0
         [0x10103070d7e15f9fa15ec4be3ec45f807d7a74970b03092162020e1221e43403ec34a8b807b8a7b00f6f0e35a1a161652abfc0403ff380817f7d150104fcf63605fe0200bbfc13fbe746d8aa0a8d74ad4b4ad9ef960ecde34fb6231c3f867c90a472f30b17194239e1c9c9c4bb83434618c756d699105030b192209f9fdf8b3f4141c19e7c84858508fb0905058205fa0203d947d0c38ec725a0909,
     0x3f14aff33cfbf0089bd74b2d257d84abdb02cf7cc1041108bd042f66b92c6e754313ce4ecafb8f4640fbd039c1042fddcacb312ccae393263b0450033f0c6fe0befbf00329862dbead4d09a6cf0350acbf14afd43efbcfdf1fd72bafa37dc51c550b11114104101c41040fe341040f9641040fc6c3040fce83748d2163ba1b6a0b,
     0x1110fea221ff4443bc8887f3130fe62221b444415977c96f130fe99a1344c43487882d2ef895e261dd2b4197888171130c5e613653b38f5ab75111134a221eb43bec668960d66ba5e61e30443bbd978dc4938fb38cad1025cb297ce87b1f30c,
@@ -296,29 +299,31 @@ theorem box3_3 : ∃ H R T, innerOK ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 
     0x103f0bfd208208a9335388784b06a5d723f144be572287b40fc0cc0bcca7857525223dd799c75b3f0c0fd082082076fc304012182083fc2fc0fdc85e81ebafbf0432df81f7253513cfb28618699d03f040b5f7e08852f5365de4ab6a2053411d9ea0860813c1040f8389d865892bb13f09f7df69d0b6d0bd51f861cb010,
     0x1021407fddfc380ff83f8efdfdf82f60401f09cc1808e03f80ffd407b01ff682ee0bfd7021408025fc67f00bc07f01ffd80fa03ff705dc17fd604281002bf8afe00c7efdfbdd2fa13f83a1e417cfe0c27f0601c8af61c916f214188d5c367d0b83054dd26a8f1a35b1b46ec78fb61bd7d002c69f05d08997a35456edcba377d99b78fab83f5154d9da8e07711,
     0x10842076108424c1d0b759361515d64c5221083ffc21087783a16192742a6b8d989fc2108358420fcd07423f62e84204dd161b8420fcd08420ba8d8c87cdd19618be10b308420e61083d15571af49b2339717c223211844d45f071b9bde8ef1740a9a10837902e52951ee0d3b4f00]
-        (c 0x7e457d0780c17ed97f1880c8
-         (c 0x7fb882af82c480017f7e7fbb
-          (c 0x7fe27cbf7e0c802d80bf8037
-           (c 0x81c4818e81d97ffe7ebb81f8
-            (c 0x81c481aa81d17fe47eda8225
-             (c 0x801c7fd780217f39834981bb
-              (c 0x7f7b8170804b80eb7d907d66
-               (c 0x7dfe7d3480ac7ec07efc809a
-                (c 0x800f7cfb7ddd801181228083
-                 (c 0x7f7381ef809980c87dd27da5 (c 0x81b581d881cd7fe97ec5820b (c 0x7e097d31809f7ebf7eec80a4 (c 0x7f6d7edd80877f4980de8379 (l 0) (l 15)) (l 10)) (l 5))
-                  (c 0x7fb8801e7f8680e67cf57dc8 (l 5) (c 0x7f7781e9809380c87dcf7da0 (l 11) (l 9))))
-                 (l 3))
-                (c 0x7e037d3380b07eb87f03809d (l 6) (l 12)))
-               (l 9))
-              (c 0x80267fc8802e7f7783058226 (c 0x801c7fd480207f6a83158236 (c 0x8028802f7ff97f10826f7d1b (l 8) (l 0)) (l 8)) (l 7)))
-             (c 0x826782fe804e800b7fa4805e (l 6) (l 5)))
-            (l 4))
-           (l 3))
-          (l 2))
-         (c 0x80c07dc87f467fd57e928298 (c 0x7df27cdb80087f467f58806a (l 13) (l 1)) (l 14)))
+        (cut 0x7e457d0780c17ed97f1880c8
+         (cut 0x7fb882af82c480017f7e7fbb
+          (cut 0x7fe27cbf7e0c802d80bf8037
+           (cut 0x81c4818e81d97ffe7ebb81f8
+            (cut 0x81c481aa81d17fe47eda8225
+             (cut 0x801c7fd780217f39834981bb
+              (cut 0x7f7b8170804b80eb7d907d66
+               (cut 0x7dfe7d3480ac7ec07efc809a
+                (cut 0x800f7cfb7ddd801181228083
+                 (cut 0x7f7381ef809980c87dd27da5
+                  (cut 0x81b581d881cd7fe97ec5820b (cut 0x7e097d31809f7ebf7eec80a4 (cut 0x7f6d7edd80877f4980de8379 (leaf 0) (leaf 15)) (leaf 10))
+                   (leaf 5))
+                  (cut 0x7fb8801e7f8680e67cf57dc8 (leaf 5) (cut 0x7f7781e9809380c87dcf7da0 (leaf 11) (leaf 9))))
+                 (leaf 3))
+                (cut 0x7e037d3380b07eb87f03809d (leaf 6) (leaf 12)))
+               (leaf 9))
+              (cut 0x80267fc8802e7f7783058226 (cut 0x801c7fd480207f6a83158236 (cut 0x8028802f7ff97f10826f7d1b (leaf 8) (leaf 0)) (leaf 8)) (leaf 7)))
+             (cut 0x826782fe804e800b7fa4805e (leaf 6) (leaf 5)))
+            (leaf 4))
+           (leaf 3))
+          (leaf 2))
+         (cut 0x80c07dc87f467fd57e928298 (cut 0x7df27cdb80087f467f58806a (leaf 13) (leaf 1)) (leaf 14)))
         [0x4040404001010100ffec040403ff5010100fffc0404040130101010004040404001010100ffec040404003010101001c040404003010101001404040401d0101010004040403fdf00ff00f44c03ec0418500fb0311f403f403fff010b010c2404441439cf4e6ff1203f39c153e4f8ecfefb0c4d0bfa39302daf704cc4d3c0b5590b3af643fc34f403916e2630bee484752b210f1bc23802]
-        (c 0x80057ffc800381017c8b7e6c
-         (h 2
+        (cut 0x80057ffc800381017c8b7e6c
+         (halve 2
           [0x54ff550054f354ff54fc550254ffd51ed502550ad50154ffd50ad50055055505d504d4d8d4edd501552f551054e954a1d553551954f155c956fce965895432908e8bb1cb12,
     0x4104303ec1040feb4303cfaa3f1c6f333f0c0d9cc103ef924104102a3f04708bc4e37165c2fbf40d4104303941040fe9c303efb93f146f48bf0c0ddbc1042fefc104100dc103f006bf146f9a3f0c2da442fb90b2c1042f8d3b04cf99cc91f2534adb3ee1c2fbb137c10c4f563d048f29caa2715f4adb3c860b7558c2e6fc35dd13,
     0x1170ff48688024444042161fed130ffc8988154343f0e1e1f4f130f8489881c42c40da261f8d0f0f9c8b87d244440da29ddeaef10ff8888024b4bf8e1e68a11931f8777789bc32ef266a8c30d34439587f43cc3c4a26202aeca77c8987fa826d1686599ada1914,
@@ -335,28 +340,32 @@ theorem box3_3 : ∃ H R T, innerOK ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 
     0x41830a258f633e791bc92ed4e6e6d3a9b4c3710e00d0d6439c1bfa6f5407295cbc24c7431d986ee53b6f53ea2f9df5018429543994e0e84e7039969c4731237f09f4181d3d88f9f5cfa0be6bbbd8afa16709e43a39419b06158edd3f88135a6c823ed3534932c76326e86fdd407d7428705f0b15bc6b9ec65919daaf63bc62c83ed14096117638115,
     0x410c106b0430400bd2bcfbd0bf0c4c3d0bcbd103f03da40fc0fe91ad1c1abd0bcdad1c71e034104102704103fcc0fc0fc70450406c2dc2f8d04103e5c1040feaf48f3dd42f430a4fc8fc0141041190fc5040d3f33f0ad0c30426bedbe91103cfbd9c0fc0fa131933d439238bab3bb477883642ea6cdd0b2d106,
     0x4443ec3c4c8fcacdab51d5b0f258564443e6bc4c994acda351d5bff2d858c443fac44419c3c446c3c450cbcb80444400444406d24c5fd2cc5bc4440e4443fdc4441ad1d55252d54944442dc4440643c3ceccb9ad4bb9b443c3ac8265295b2dd0387d00]
-          (c 0x7e087d2780bc7ecd7eff8082
-           (c 0x7fb882b582c07ff77f837fbf
-            (c 0x80167fd680247f3f8339819a
-             (c 0x81be81af81d17fdf7ed9821d
-              (c 0x80137ceb7dda802080fa8060
-               (c 0x7ddc7cfb804c7f2a7f348065
-                (c 0x7f4082de819380847f487e34 (c 0x7dbe7da37f2580377f1e81bd (l 12) (c 0x824e8235810980397f1981c5 (c 0x82a2828c80807fe37f388117 (l 4) (l 15)) (l 11)))
-                 (l 14))
-                (l 4))
-               (l 10))
-              (l 9))
-             (c 0x801e7fc780337f8382e981f8 (c 0x80177fd9801e7f6583288232 (l 8) (l 7)) (l 1)))
-            (l 0))
-           (c 0x7fdf81dc7f2d80767ce48138 (l 7)
-            (c 0x7e507d037f8c7ef37e88805a (c 0x7fb882b582c07ff77f837fbf (l 2) (l 0))
-             (c 0x800481d47eef80817ced812c (l 6)
-              (c 0x7e217d0780b77ed17f258079
-               (c 0x7fbb82b482c580017f827fb6
-                (c 0x80ae7cf97de67f8b804580e8 (c 0x7dc37d7080817fa27efc8109 (c 0x7da57d78806d7f7f7f11814d (c 0x7e7e7cfe806c7e8d8068813a (l 14) (l 13)) (l 4)) (l 5))
-                 (c 0x7fff7ff9800680077d3c82bc (l 1) (l 2)))
-                (l 0))
-               (l 3))))))
+          (cut 0x7e087d2780bc7ecd7eff8082
+           (cut 0x7fb882b582c07ff77f837fbf
+            (cut 0x80167fd680247f3f8339819a
+             (cut 0x81be81af81d17fdf7ed9821d
+              (cut 0x80137ceb7dda802080fa8060
+               (cut 0x7ddc7cfb804c7f2a7f348065
+                (cut 0x7f4082de819380847f487e34
+                 (cut 0x7dbe7da37f2580377f1e81bd (leaf 12)
+                  (cut 0x824e8235810980397f1981c5 (cut 0x82a2828c80807fe37f388117 (leaf 4) (leaf 15)) (leaf 11)))
+                 (leaf 14))
+                (leaf 4))
+               (leaf 10))
+              (leaf 9))
+             (cut 0x801e7fc780337f8382e981f8 (cut 0x80177fd9801e7f6583288232 (leaf 8) (leaf 7)) (leaf 1)))
+            (leaf 0))
+           (cut 0x7fdf81dc7f2d80767ce48138 (leaf 7)
+            (cut 0x7e507d037f8c7ef37e88805a (cut 0x7fb882b582c07ff77f837fbf (leaf 2) (leaf 0))
+             (cut 0x800481d47eef80817ced812c (leaf 6)
+              (cut 0x7e217d0780b77ed17f258079
+               (cut 0x7fbb82b482c580017f827fb6
+                (cut 0x80ae7cf97de67f8b804580e8
+                 (cut 0x7dc37d7080817fa27efc8109 (cut 0x7da57d78806d7f7f7f11814d (cut 0x7e7e7cfe806c7e8d8068813a (leaf 14) (leaf 13)) (leaf 4))
+                  (leaf 5))
+                 (cut 0x7fff7ff9800680077d3c82bc (leaf 1) (leaf 2)))
+                (leaf 0))
+               (leaf 3))))))
           [0x4443ff444401444401c3c403c344004443fe44440344440844440a4443f2c4c3fc434404434404c1cc0c48cbfac443fa44c4055254554b4c494c43e5c3c3c23dbc3b50dd97cbd5a35553303d44664a4b9ecdb0914a38ba20ad8982652a32ef48b8b90a,
     0x10841f7e108c18be305178c1cf16ea4dc2210841742108d6841f38307c62c22f7409423084983df113173f1ddef9c8a494b90b7c630270846199f17a5349ec71b6d2ce8108466620f83ef41efb1c7c22b15153305e2f746441ee7678ba3c12c95df3ec61d9d82e532928e93b1a912,
     0x15439ea7d0d4ed5bdbd152f86a75a55081ae22b2c88eaa6954f73aa07b540d6a7e2d4da4aa0a553f8ea7d1deec5a9779541c2a7e7d4f74a9f1554312a85c54f6cadd2d844335ee8196d58b6672bb5b613,
@@ -370,48 +379,50 @@ theorem box3_3 : ∃ H R T, innerOK ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 
     0x124842923f4d8ded9dce432c52a923b9c920d1cd15d519a38e645c920f648fd7637bd773943b149248fe1248069240ac9203248f8724857923ef491e1646f492b8f892434491f9e48ec1247c591c7c89e4d8b6672bb5b613,
     0x11841e52108419a6ff6309d221031739e1a3083e7c2108185d76d0729c89be2f73c1c2108198420fe717ba1060f8495421080d8c20faf084202994c3a742714488bdf0611841f761083f5aeba6b38d1e53117be166108409c2107ee8bdd01507c23ba1083ff82e3934c1ae7e35418,
     0x4443e4c444034ad4e252550654b9ae4443e74443f5cb549bcb54b65441c1c444074443f945bbba463bae39c4974443f4444402d25ca25a5cb6c43c3c4443ef4443fa51dd3bd1dd52ccbc5cc4441fc443ebccc256ccc21cc33bd18265490b2d95bc590d]
-          (c 0x7da17d8e805b7ed47e9a8076 (c 0x81bb81a781c27fde7ecf8224 (c 0x80137fe080177f31834881b5 (l 8) (c 0x801c7fd380217f718302821f (l 10) (l 9))) (l 0))
-           (c 0x7e097d977dde80157f1c7ff5 (c 0x816183527f047fd57ee97f9c (l 2) (c 0x7fb482ba82bb7ff97f877fc8 (l 2) (l 1)))
-            (c 0x7dad7d76806c7f867eca8102
-             (c 0x7fb582bb82bb7ff77f867fcb
-              (c 0x802e7fd980397f8882f381f9 (c 0x8029802b80047ef382507d08 (c 0x81c481b781d07fe27edf8227 (c 0x8236820d80ed7fef7f1c80a6 (l 6) (l 8)) (l 0)) (l 7))
-               (c 0x80217fe280297f43833d819c (l 6) (l 5)))
-              (l 1))
-             (c 0x7da57d6c806e7f227e6e8019 (c 0x80257fe980197f36836a81b2 (c 0x81c581b781d07fe27edf8227 (c 0x81177f097c9a8049803e7ecd (l 1) (l 4)) (l 0)) (l 5))
-              (c 0x7e4a7c8c7fac7f9b7fe5804a (c 0x7e017cc87fe07f5d7f75805f (c 0x7fb482ba82bc7ff77f877fc9 (c 0x81c581b981c17fd37ee38232 (l 12) (l 0)) (l 1)) (l 3))
-               (l 11)))))))
-         (l 0)))
-       (c 0x7fd380607ff281017d6d7d43
-        (c 0x7f5181867fe380c37dc77d59 (l 1)
-         (c 0x7fa480cc7ff280ef7d797d49
-          (c 0x7fd97cb97e15801780d98050
-           (c 0x81ca81a081c67fea7ee6821f
-            (c 0x821d82867fcc810681d37fee
-             (c 0x800f7cf37de780198122807f
-              (c 0x7df07cda80137f487f56805d
-               (c 0x7f3e82b18146809f7f3a7dce
-                (c 0x7da57d9e7fd180097f2b81d1
-                 (c 0x801d801480017f1f824b7cf7 (c 0x820681e082177f637f208176 (c 0x7d757d5f7f5b7fc07f3b80e9 (l 11) (c 0x8291825980fd7fe17ede80f1 (l 0) (l 5))) (l 12))
-                  (l 4))
-                 (c 0x82a28285805a80237f3a811c (l 10) (c 0x7da37d9d7fd280077f2c81cd (l 0) (l 3))))
-                (l 16))
-               (l 14))
-              (l 10))
-             (c 0x800e7cf27de780198122807f
-              (c 0x7f4182aa814280a17f377dc2
-               (c 0x827782467fd480f581a17f5c
-                (c 0x7f417f0080757db7813b7d66 (c 0x7dae7d9f7f6c80007f3581c3 (l 11) (c 0x7dac7d8b7f6f80097f33819c (l 13) (l 0)))
-                 (c 0x827982cf801080b680977f5c (l 0) (l 11)))
-                (l 6))
-               (l 15))
-              (l 10)))
-            (l 9))
-           (c 0x7fe97cbe7e12803480dd8055 (l 1) (l 10)))
-          (c 0x801180287e5c80dc7dcc7d5c (l 7) (c 0x7f9d80e17fc280ee7daa7d2c (l 2) (c 0x7f9f80db7fcb80ec7daa7d28 (l 2) (l 8))))))
-        (l 7)))
+          (cut 0x7da17d8e805b7ed47e9a8076 (cut 0x81bb81a781c27fde7ecf8224 (cut 0x80137fe080177f31834881b5 (leaf 8) (cut 0x801c7fd380217f718302821f (leaf 10) (leaf 9))) (leaf 0))
+           (cut 0x7e097d977dde80157f1c7ff5 (cut 0x816183527f047fd57ee97f9c (leaf 2) (cut 0x7fb482ba82bb7ff97f877fc8 (leaf 2) (leaf 1)))
+            (cut 0x7dad7d76806c7f867eca8102
+             (cut 0x7fb582bb82bb7ff77f867fcb
+              (cut 0x802e7fd980397f8882f381f9 (cut 0x8029802b80047ef382507d08 (cut 0x81c481b781d07fe27edf8227 (cut 0x8236820d80ed7fef7f1c80a6 (leaf 6) (leaf 8)) (leaf 0)) (leaf 7))
+               (cut 0x80217fe280297f43833d819c (leaf 6) (leaf 5)))
+              (leaf 1))
+             (cut 0x7da57d6c806e7f227e6e8019 (cut 0x80257fe980197f36836a81b2 (cut 0x81c581b781d07fe27edf8227 (cut 0x81177f097c9a8049803e7ecd (leaf 1) (leaf 4)) (leaf 0)) (leaf 5))
+              (cut 0x7e4a7c8c7fac7f9b7fe5804a (cut 0x7e017cc87fe07f5d7f75805f (cut 0x7fb482ba82bc7ff77f877fc9 (cut 0x81c581b981c17fd37ee38232 (leaf 12) (leaf 0)) (leaf 1)) (leaf 3))
+               (leaf 11)))))))
+         (leaf 0)))
+       (cut 0x7fd380607ff281017d6d7d43
+        (cut 0x7f5181867fe380c37dc77d59 (leaf 1)
+         (cut 0x7fa480cc7ff280ef7d797d49
+          (cut 0x7fd97cb97e15801780d98050
+           (cut 0x81ca81a081c67fea7ee6821f
+            (cut 0x821d82867fcc810681d37fee
+             (cut 0x800f7cf37de780198122807f
+              (cut 0x7df07cda80137f487f56805d
+               (cut 0x7f3e82b18146809f7f3a7dce
+                (cut 0x7da57d9e7fd180097f2b81d1
+                 (cut 0x801d801480017f1f824b7cf7
+                  (cut 0x820681e082177f637f208176 (cut 0x7d757d5f7f5b7fc07f3b80e9 (leaf 11) (cut 0x8291825980fd7fe17ede80f1 (leaf 0) (leaf 5)))
+                   (leaf 12))
+                  (leaf 4))
+                 (cut 0x82a28285805a80237f3a811c (leaf 10) (cut 0x7da37d9d7fd280077f2c81cd (leaf 0) (leaf 3))))
+                (leaf 16))
+               (leaf 14))
+              (leaf 10))
+             (cut 0x800e7cf27de780198122807f
+              (cut 0x7f4182aa814280a17f377dc2
+               (cut 0x827782467fd480f581a17f5c
+                (cut 0x7f417f0080757db7813b7d66 (cut 0x7dae7d9f7f6c80007f3581c3 (leaf 11) (cut 0x7dac7d8b7f6f80097f33819c (leaf 13) (leaf 0)))
+                 (cut 0x827982cf801080b680977f5c (leaf 0) (leaf 11)))
+                (leaf 6))
+               (leaf 15))
+              (leaf 10)))
+            (leaf 9))
+           (cut 0x7fe97cbe7e12803480dd8055 (leaf 1) (leaf 10)))
+          (cut 0x801180287e5c80dc7dcc7d5c (leaf 7) (cut 0x7f9d80e17fc280ee7daa7d2c (leaf 2) (cut 0x7f9f80db7fcb80ec7daa7d28 (leaf 2) (leaf 8))))))
+        (leaf 7)))
       [0x4040404001010100fff4040403ff5010100fffc04040401101010100040404040050101010034040404003010100ffc4040404001010100fff4040403ff5010100fffc040404011010100f40403dc0c21700f90517e403dc0401901130103b404341c3c6f6eefd092bf3b414ed8f8eefaf98c44d402b3302d8ed04cc5554134d70d46ec3d44454413902dc4111f5804752b1e8f1bc1d102]
-      (c 0x80057ffb800580fd7c567ed9
-       (h 0
+      (cut 0x80057ffb800580fd7c567ed9
+       (halve 0
         [0x11510428787ec44c3f3e4e6275130fcc88879fc344096222106ed0cb08988634343e562220010f10777c76ffc4441de261b8aef12277887eaca4be9a2271571513c36786babcba6c65666b9313944988913c4433d2261dfacee8928886f1126d897a266825e80f,
     0x4a31973174211c59184ac73962d612aad28c655c21082f184208b1ce5b348ca993e107990941f23e6f7a518c22aba2f71b694ae9354e4cea2308a956b18396cadece31a23063da3392f5bea6b52559f2adae7bdbcc6508e92a4661ce519cae8bdb902db8c0febd85ac509,
     0x443bf8d110fbdc44c3912d0eb1bd4401d0cefcf4bc3e3f2d3186c43b71315100743c40291110184443ec513107143c40050eef6d44441830f10604343dd911321f3ed43beb5108aada263d097579cb5493520afe954438d54d95e03d117f3191003827515339e0460d211,
@@ -428,20 +439,20 @@ theorem box3_3 : ∃ H R T, innerOK ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 
     0x13480ee490d238d8028ed3ad6c7f7a06f75591aa8d764832a1ba527176c71fe2923dd165978256c7f371fdf8e3b7324856dc904f471e51b2d2ed2c8d11590b218497086d68ffeabfa490b9491e70b2c93d336a81b6d4611f58b2460ec9e2a1b,
     0x10841d9dd08cb4b973a0e82a5447a55043a1083b3ba1096772e7409054a8674aa085c2107c27c21128f7463760d8c6fd1b251784210190841fb26b8bc1c99176c8ba0f8f07c1fd1f184134d72a178be33ef17c2356118404c5f07ba9be05533540cc22d82ee82e52a0a6e59346b00,
     0x4b14701bbd0c3025ccdaef4b9d5e6ec0dd8449efb6e38f564903f075ab45b04e7088b2b21853981fc30c30123f040fe6c4f3d027371cafa145340e8845040fe7c1041025bf040fc8b9148ffacb0bcf07bae431d5bd0c6f4ec723adf468b12ef89e8514603ef4114a3d044f58c3140f1b50e2cf013cbbf1df037558c626d1359513]
-        (c 0x7f9581207f6b80f47d717d42
-         (c 0x7e5d7d1180bb7ee37ef080fb (c 0x7fb07ca37e34802b80c08030 (c 0x81cd81b281d07fe17ef9822f (l 15) (c 0x8234831b7f5d800e80387f77 (l 12) (l 6))) (l 10))
-          (c 0x80ac7df97f677fda7e5d82b2 (c 0x806f7ecb7fb87fe97dcf82f1 (c 0x808a7e38808e7e88827b7e61 (c 0x80227fab80027f72834f81f2 (l 8) (l 9)) (l 3)) (l 13))
-           (c 0x7f967f2f80397fcb7d39828f (l 3) (l 11))))
-         (c 0x7f6181807ff880ed7d877d55
-          (c 0x7fc47cab7e21802e80b68027
-           (c 0x81c981aa81c97feb7ee6821b
-            (c 0x80047ffc80037f718325822a (c 0x7e117d2180957eba7f2d80cb (l 1) (l 0))
-             (c 0x80257fc180257f2b83688198 (c 0x7ffa7ce87e0c8018813a808d (c 0x7e587d1380b47ed27f12811a (c 0x7dc87d987f1780467f2981c5 (l 1) (l 14)) (l 2)) (l 10))
-              (c 0x80317fae80317f77831a8227 (c 0x7e0f7d2a80987ec97eed80b4 (c 0x803b802980027e2e81c57d16 (l 9) (l 1)) (c 0x80a47cf17de77f8d803a80e0 (l 8) (l 0)))
-               (l 7))))
-            (c 0x826882fd803780107fb0804b (l 2) (l 6)))
-           (c 0x7fd07cbd7e3a801481118083 (c 0x7e0c7d2680967ecb7ef480a8 (l 1) (l 0)) (l 5)))
-          (l 4)))
+        (cut 0x7f9581207f6b80f47d717d42
+         (cut 0x7e5d7d1180bb7ee37ef080fb (cut 0x7fb07ca37e34802b80c08030 (cut 0x81cd81b281d07fe17ef9822f (leaf 15) (cut 0x8234831b7f5d800e80387f77 (leaf 12) (leaf 6))) (leaf 10))
+          (cut 0x80ac7df97f677fda7e5d82b2 (cut 0x806f7ecb7fb87fe97dcf82f1 (cut 0x808a7e38808e7e88827b7e61 (cut 0x80227fab80027f72834f81f2 (leaf 8) (leaf 9)) (leaf 3)) (leaf 13))
+           (cut 0x7f967f2f80397fcb7d39828f (leaf 3) (leaf 11))))
+         (cut 0x7f6181807ff880ed7d877d55
+          (cut 0x7fc47cab7e21802e80b68027
+           (cut 0x81c981aa81c97feb7ee6821b
+            (cut 0x80047ffc80037f718325822a (cut 0x7e117d2180957eba7f2d80cb (leaf 1) (leaf 0))
+             (cut 0x80257fc180257f2b83688198 (cut 0x7ffa7ce87e0c8018813a808d (cut 0x7e587d1380b47ed27f12811a (cut 0x7dc87d987f1780467f2981c5 (leaf 1) (leaf 14)) (leaf 2)) (leaf 10))
+              (cut 0x80317fae80317f77831a8227 (cut 0x7e0f7d2a80987ec97eed80b4 (cut 0x803b802980027e2e81c57d16 (leaf 9) (leaf 1)) (cut 0x80a47cf17de77f8d803a80e0 (leaf 8) (leaf 0)))
+               (leaf 7))))
+            (cut 0x826882fd803780107fb0804b (leaf 2) (leaf 6)))
+           (cut 0x7fd07cbd7e3a801481118083 (cut 0x7e0c7d2680967ecb7ef480a8 (leaf 1) (leaf 0)) (leaf 5)))
+          (leaf 4)))
         [0x104103edde7e084342f3d0029aa8d662ccf539ddf8217c7410410b27a08618b03ce449a081f8a2befbf0d39a385cc8f4b2c018e098f476c6054b77e081f8f0c104129f861824badbb2d28dd722fafc0fbd7628607d5bf144ec671476ae3630a4d8e08207f241040f9782185e4f0bd0c11a579c82e836cd9231c1a4b6117,
     0x105fc081f1fc182feb447ef5f4e75123bd470e13f6f41fc17ef91427efe04a71062c27b29cb389a9d3d853b1c17f0207c7f060bfab11fbd7d41d448ef52c186f9bd282fe0bff502040802e1c07cfff398b21f668b01eb820ee2be83ce1bd7efb02a833df6ce678346de95ccfeb21e43810e4427d01f1b5d0a63d23a928f86d563799a9083f558c2e6dbb58513,
     0x10841fa2108410c1f084883e10c917c5d921083fac210810842104b08420c21083d0c2107f1842102b07c20c60f8420c5f17928420feef8c200a8b944249b186f93e2ff51841e2dd2843c54f4b2e92e767956cd979f1845bcdd0764855c34738b87ed70651482e535ce90b8c73f07,
@@ -459,39 +470,39 @@ theorem box3_3 : ∃ H R T, innerOK ((⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 
     0x5506153f2beb2150a274ddf54bb54ee153d9550c153da5508b53f9d516b544d5511953e854ff4fb575450d541a5505153c1beafb51abd4fb9540dd4fbb53e6552bd53e49964133a5b1a638b1d,
     0xfc9040320760878c8f455327a37df0f2310b23225e07f3c133ee226236cb61237143c59c5db6c411410057df8211d1bd14c29d8df7dccebc6dfb7e27dbc30bb0c44e18218f4bf0c10138dd8a4451370cb9de99f7233cfbee0785e81acaf52fce4e16e095ebd2bee4a89c85c38f40fb42e49a2a670b6d346a716a40fa1a,
     0x44890a2aef9bc07933b5d01ca6ddc3e6c5c57d0a2a0f213e764c48b0e33326544996ca7b0e4f2ee4417d2ca85125fae1dba6582c6edd302a5eba51d4c7afe33142447a8c385ae560ea4d373ce1d5edceb359d41a77c5890a3baf9bbe6fbb95cf9a56d1b3d6a747810648cf9f3f79b418b0622f164c08cc458b06252fa03f79d03ec8c1d2beb5ac209]
-        (c 0x7fbf80977f7c80fc7d887d40
-         (c 0x7d247f1d80457e327e4d8048 (c 0x81ca81b081de7fde7ed98217 (c 0x7fac7ca27e48802380e08044 (l 10) (l 0)) (l 2))
-          (c 0x7ef37c817f15802a80f8805c
-           (c 0x7fcb82b382c280037f887fc4
-            (c 0x7e507d0d80bb7ede7f0480de
-             (c 0x80397f9c80407f8383098205
-              (c 0x7f5f81ae805480e87dc77d81
-               (c 0x7fee7cd97df980258107805f
-                (c 0x802b80077ff17ec482477d14
-                 (c 0x81c881b181db7fe37ef08226
-                  (c 0x7f64819e803980e57dad7d7d
-                   (c 0x802780267ff87dfa81c47d2c (c 0x80267fc480287f2283748190 (c 0x8262825980e9802e7f6381ae (l 3) (l 9)) (l 6))
-                    (c 0x829382767f0b814380127fb9 (l 3) (l 5)))
-                   (l 7))
-                  (l 2))
-                 (l 4))
-                (l 0))
-               (l 7))
-              (c 0x80287fba802c7f2e83618181 (l 6) (l 1)))
-             (c 0x80c47da57f377fd47eb98286 (c 0x801381447f8280547d008214 (l 1) (c 0x7e357cfa80bb7ec17f6480a6 (l 8) (l 11))) (l 12)))
-            (l 13))
-           (c 0x80d37da27f1d7fc47edd829d (c 0x7f4d81c781a27f397d237f98 (l 0) (l 14)) (c 0x7e537d1380b97ee07ed980df (l 0) (l 12)))))
-         (c 0x7f9a80cf7fcc80f37d6c7d50
-          (c 0x7fad7ca27e48802480e08044
-           (c 0x7f5a81bb804880de7dbd7d8f (c 0x7fee7cd97df980258106805f (c 0x8023800b7ff17ec382417d10 (c 0x81bd81b681c67fdf7edf8233 (l 16) (l 2)) (l 4)) (l 0))
-            (l 7))
-           (l 0))
-          (l 15))))
-       (l 0)))
-     (l 0)],
+        (cut 0x7fbf80977f7c80fc7d887d40
+         (cut 0x7d247f1d80457e327e4d8048 (cut 0x81ca81b081de7fde7ed98217 (cut 0x7fac7ca27e48802380e08044 (leaf 10) (leaf 0)) (leaf 2))
+          (cut 0x7ef37c817f15802a80f8805c
+           (cut 0x7fcb82b382c280037f887fc4
+            (cut 0x7e507d0d80bb7ede7f0480de
+             (cut 0x80397f9c80407f8383098205
+              (cut 0x7f5f81ae805480e87dc77d81
+               (cut 0x7fee7cd97df980258107805f
+                (cut 0x802b80077ff17ec482477d14
+                 (cut 0x81c881b181db7fe37ef08226
+                  (cut 0x7f64819e803980e57dad7d7d
+                   (cut 0x802780267ff87dfa81c47d2c (cut 0x80267fc480287f2283748190 (cut 0x8262825980e9802e7f6381ae (leaf 3) (leaf 9)) (leaf 6))
+                    (cut 0x829382767f0b814380127fb9 (leaf 3) (leaf 5)))
+                   (leaf 7))
+                  (leaf 2))
+                 (leaf 4))
+                (leaf 0))
+               (leaf 7))
+              (cut 0x80287fba802c7f2e83618181 (leaf 6) (leaf 1)))
+             (cut 0x80c47da57f377fd47eb98286 (cut 0x801381447f8280547d008214 (leaf 1) (cut 0x7e357cfa80bb7ec17f6480a6 (leaf 8) (leaf 11))) (leaf 12)))
+            (leaf 13))
+           (cut 0x80d37da27f1d7fc47edd829d (cut 0x7f4d81c781a27f397d237f98 (leaf 0) (leaf 14)) (cut 0x7e537d1380b97ee07ed980df (leaf 0) (leaf 12)))))
+         (cut 0x7f9a80cf7fcc80f37d6c7d50
+          (cut 0x7fad7ca27e48802480e08044
+           (cut 0x7f5a81bb804880de7dbd7d8f (cut 0x7fee7cd97df980258106805f (cut 0x8023800b7ff17ec382417d10 (cut 0x81bd81b681c67fdf7edf8233 (leaf 16) (leaf 2)) (leaf 4)) (leaf 0))
+            (leaf 7))
+           (leaf 0))
+          (leaf 15))))
+       (leaf 0)))
+     (leaf 0)],
    by decide +kernel⟩
 
-theorem box3_4 : ∃ H R T, boxOK ⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 19 14 H R T = true :=
+theorem box3_4 : ∃ H R T, orthantsPass ⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 19 14 H R T = true :=
   ⟨[[corner 5 6, inner 0 5 3, corner 6 3, corner 2 5, inner 0 1 2, corner 3 0, corner 0 2],
     [corner 6 4, corner 3 6, inner 0 3 4, corner 4 1, corner 0 3, inner 0 1 2, corner 1 0],
     [corner 2 5, corner 5 3, corner 3 0, corner 1 2, inner 0 2 1, corner 0 1, inner 0 2 1],
@@ -599,99 +610,100 @@ theorem box3_4 : ∃ H R T, boxOK ⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 19 1
     0x421080010842008c2108041084200242107fa9084200042107fdf0841ff042107ff90842016421080010842008c2108041084200242107fa906bdcbac2107f6d0841ecc420f7f971752a1a42f49014f84262c45d8d7bf093ddb63e8709db05aa25bc5f06d34f9a0867c5906915095fd341afe2b288f11c1fc0a,
     0x3f03efc704104053d150f410bee3edc5242da11c52c49bd044f9b3ae04d8bb2e517ac24be683f03efc10c10405bd150f330bee3ebc5242d82fc10c0341040ffcfc32bf441041013142dbb043041000fc103ffc6ea70a704313fd36e4d34b0c303f74103f00d13cc40fc10c6fc6f36fc9803643367f18e35a11c,
     0x12480064900a49203692400b247ee248fffc91fec923f95247fee490244920019240292480da49002c91fb88e3cc724809649017c91ffb8ec82135883e491b647acc4963e632939ae25080c91ca4949f7d1c72d24da5b19f52b16cf2541e00a],
-   [c 0x806a7e3280697fa982ca81f1
-     (c 0x7f8b7e917c9780167fa37ee5 (l 0)
-      (c 0x80237fb8802e7f66837681ab (c 0x7ef183308196802c80077ed0 (l 1) (c 0x7eff832e8194802b80057ebb (l 1) (c 0x7ef6832f8197802b80067ec8 (l 1) (l 2))))
-       (c 0x802c80697f8a7f2f82df826b (l 3) (c 0x7fcc801380457f5482df827d (l 4) (l 5)))))
-     (l 6),
-    c 0x7ff682167f1f80d17e4e7d8f (c 0x81cf8291818980fc7fc4815c (c 0x7db27cf080aa802b7fee8033 (l 7) (c 0x802c7f447f4c82de7f498253 (l 3) (l 8))) (l 9))
-     (c 0x7f05832f813b80437f547eb5
-      (c 0x80057ffa800580ff7cdd7de7 (c 0x7fa27c927ea58017812c805d (c 0x8176814d812982457fef8214 (l 4) (c 0x81bd82d6813f81267fd580e1 (l 10) (l 11))) (l 12))
-       (c 0x80057ff880057fba7dd4833b (l 13) (l 14)))
-      (c 0x7ffa8080806f80b77eb07c67
-       (c 0x80067ff5800581027d427d6d
-        (c 0x80057ff8800480ff7cdd7de6
-         (c 0x7fb480da803780de7d837d29
-          (c 0x7dd07ccf80b6809c7fc98033
-           (c 0x818781318131824b7fd781d9
-            (c 0x7fe27cb77e02802e80ae801a
-             (c 0x7fa28106803080e67d837d58
-              (c 0x7f507e437fba827d7f84824b (l 15)
-               (c 0x81af81de813a82027fdf81d6 (c 0x80767e297f1c82bf804a81cd (l 16) (c 0x7ea97cb87e64804f7fe58016 (l 17) (l 18))) (l 11)))
-              (c 0x8025804c7d5780cb7e547dd7 (l 16) (l 19)))
-             (l 20))
-            (c 0x80347ea27f1b82c87f82820e (l 21) (c 0x81af8269814281887fbc812c (l 18) (l 22))))
-           (l 23))
-          (l 19))
-         (c 0x80037ffc80027f857e96839b (l 24) (l 14)))
-        (c 0x80077ff380067f887e40836e (l 24) (l 14)))
-       (l 25))),
-    c 0x804a7f89804f7f1883538188
-     (c 0x827e82547fe5810781807f9d
-      (c 0x7f278333817980507f547ed5 (c 0x80267d417d4c7ffc80298006 (l 9) (l 26))
-       (c 0x7fbc81d280f880947f007ce0
-        (c 0x80517d347d4f8001805c800c
-         (c 0x7dd87ce480b3809b7fd08036 (c 0x7f8282bd81bf805b7fba7df1 (c 0x80407f8480047f1c83698197 (c 0x81af828d8134819c7fc88157 (l 16) (l 9)) (l 27)) (l 28))
-          (c 0x8005803980147f897cff826f (l 29) (c 0x80317f797f63835e7fd281c8 (l 3) (c 0x80517f0d7fb781277e678333 (l 30) (l 23)))))
-         (c 0x7fa87c8e7eae801c81338064
-          (c 0x7fe17cba7e02802780b88022 (c 0x7f7781d980c780c37ee87cfa (c 0x7fed7ff180137d6f82de80ab (l 31) (l 5)) (l 32))
-           (c 0x816083207e967fea7edf7f6a (l 33) (c 0x80827ea97cd67f2d7eee8128 (l 9) (c 0x7fe37cbe7e06801d80c28038 (l 34) (l 10)))))
-          (l 26)))
-        (c 0x7f39830b815a805f7e7c7f15 (l 35) (c 0x7ff3829c7fa780c77e777dc0 (l 33) (l 36)))))
-      (c 0x8146837e80b87fdb7f567f9b
-       (c 0x804f7d357d577ff18053801f (c 0x80317e96804982867ffc829a (l 16) (c 0x81af828a8133819d7fc6815b (l 16) (l 9)))
-        (c 0x7fc97ca87e6d8003811b8073 (c 0x80317e96804982867ffc829a (l 16) (c 0x81af828b8134819d7fc6815b (l 16) (l 9))) (l 37)))
-       (c 0x827c82427fee808381b27f1b
-        (c 0x7f8182bd81bf805a7fba7df2 (c 0x8176812b813d822e7fd38205 (c 0x7fb87cb57e56802481288073 (c 0x7f6082a7813d806d7f067dbc (l 17) (l 16)) (l 38)) (l 39))
-         (c 0x7f42818e804580e87da07d9b (l 9) (c 0x7efb82878036808380097d4b (l 9) (l 28))))
-        (c 0x827d823f7fee808681b57f1a (l 15) (l 40)))))
-     (c 0x80357e9b7ec47f6c82a481c8 (l 32) (c 0x80227f117f287f1683438134 (c 0x81c2827c814a81897f9e813a (l 27) (l 39)) (l 41))),
-    c 0x8080834c81657feb7ef07f78 (c 0x7e087cc17fd77f5b7f8a8052 (l 9) (l 42)) (l 43),
-    c 0x80527e7f7e7f7fa482b581c8 (c 0x8019830881af7ff37e717f37 (l 3) (l 44)) (l 45),
-    c 0x7ff68080806780b87ead7c74
-     (c 0x82c4800082bf800080008048 (c 0x81b98287821280bb7fef80c5 (c 0x7e7e7c757f9b7fc0803a805e (l 16) (l 33)) (c 0x81b581e781fb81567fd6817b (l 46) (l 47)))
-      (c 0x7f9281e17f89815f7d678152 (l 46) (l 48)))
-     (c 0x807f834b81657fc27ef57f89 (c 0x80057ffc80037fbb7de38345 (l 34) (c 0x80057ffc800381007cdd7de8 (l 33) (l 14)))
-      (c 0x7fd182a882a87fcc7f997fee (l 9) (l 49))),
-    c 0x8088835d81537fca7ecd7f82
-     (c 0x80277f1a7f127f0f83478135
-      (c 0x7da97d90802b7ed77e7b8058 (c 0x7f7981c27f6681717d458169 (l 46) (c 0x7fa68205817780d77d737ebe (l 9) (l 50)))
-       (c 0x7e447c987fa47f607fbb8045 (l 9) (l 51)))
-      (l 52))
-     (l 53),
-    c 0x7fe08067801780187d0b8282 (c 0x7f7d7c9e7ea88031812a8073 (l 54) (l 12))
-     (c 0x7e507cf180df7ec87f8580be (c 0x7f8f7ca17e8b802b81298070 (c 0x81cd81cf81e47fe37f2e821c (l 55) (l 56)) (c 0x7fad7ca37e40802a80d48031 (l 54) (l 4)))
-      (l 57)),
-    c 0x80347d5980757f23818d822d (l 4) (l 54),
-    c 0x7e3a7d0980dd7eb17f7e80bc
-     (c 0x7f117c857f4c80298148805a
-      (c 0x7f777c957e99801381378069 (c 0x7ff2800b7ff480f47ce37dda (c 0x7fef7ff28006806a7d6682d0 (l 58) (l 59)) (c 0x7ff1800d7ff27faa7ddf8341 (l 58) (l 60)))
-       (c 0x7f977c997e4c801580e2802a (l 21) (l 61)))
-      (c 0x802d7d577d5c800880878002 (l 9) (l 62)))
-     (l 63),
-    c 0x7fa67ccb7e67800e8115806b (l 58) (l 1),
-    c 0x7e357d0680bd7eae7f6f80be (c 0x7fd480317ffd7da87d4b80c3 (l 64) (l 65))
-     (c 0x80e67d6a7ee67fad7f3b826a (l 0)
-      (c 0x7ebe7c7180fe801b7ff58003 (c 0x821f83327f448006800c7ff9 (l 66) (l 67))
-       (c 0x803b7f6e7fb4800d7dbc82e8 (l 68) (c 0x7f9a7f83801d7fdc7d7182ac (l 69) (l 66))))),
-    c 0x80aa7e87803a7fef834e7eb8 (l 70) (c 0x81707cd4807f8023810b8151 (l 45) (l 71)),
-    c 0x7fed80137fed80ed7ceb7dda
-     (c 0x7ff880087ff880fb7cda7de2
-      (c 0x808c7eb9803480c480cd7c86 (c 0x80fa7d6e7faa7f9682a08073 (c 0x7f8681f77f9c816a7d588164 (l 46) (c 0x818b82ac821980c67ff280d8 (l 3) (l 72))) (l 73))
-       (l 74))
-      (c 0x7ff980077ff97fb37dc18324 (l 69) (l 75)))
-     (c 0x7ff1800f7ff17faa7ddf8341
-      (c 0x7ffc80047ffc7fc77da5831b
-       (c 0x802a7fa580287fef83047d8f (l 76)
-        (c 0x80247d8f814c7f9d7f0b828e (l 72)
-         (c 0x80497f5a804a7fcb7d7082d7 (l 76)
-          (c 0x806b7ece80667f9882ba7d98 (l 76)
-           (c 0x80127f7480367fe17d6382d7 (l 58) (c 0x80327fc280127fe67d6282e2 (l 76) (c 0x80497f1d80527fc082d67d86 (l 58) (l 69))))))))
-       (l 75))
-      (l 77))],
+   [cut 0x806a7e3280697fa982ca81f1
+     (cut 0x7f8b7e917c9780167fa37ee5 (leaf 0)
+      (cut 0x80237fb8802e7f66837681ab (cut 0x7ef183308196802c80077ed0 (leaf 1) (cut 0x7eff832e8194802b80057ebb (leaf 1) (cut 0x7ef6832f8197802b80067ec8 (leaf 1) (leaf 2))))
+       (cut 0x802c80697f8a7f2f82df826b (leaf 3) (cut 0x7fcc801380457f5482df827d (leaf 4) (leaf 5)))))
+     (leaf 6),
+    cut 0x7ff682167f1f80d17e4e7d8f (cut 0x81cf8291818980fc7fc4815c (cut 0x7db27cf080aa802b7fee8033 (leaf 7) (cut 0x802c7f447f4c82de7f498253 (leaf 3) (leaf 8))) (leaf 9))
+     (cut 0x7f05832f813b80437f547eb5
+      (cut 0x80057ffa800580ff7cdd7de7 (cut 0x7fa27c927ea58017812c805d (cut 0x8176814d812982457fef8214 (leaf 4) (cut 0x81bd82d6813f81267fd580e1 (leaf 10) (leaf 11))) (leaf 12))
+       (cut 0x80057ff880057fba7dd4833b (leaf 13) (leaf 14)))
+      (cut 0x7ffa8080806f80b77eb07c67
+       (cut 0x80067ff5800581027d427d6d
+        (cut 0x80057ff8800480ff7cdd7de6
+         (cut 0x7fb480da803780de7d837d29
+          (cut 0x7dd07ccf80b6809c7fc98033
+           (cut 0x818781318131824b7fd781d9
+            (cut 0x7fe27cb77e02802e80ae801a
+             (cut 0x7fa28106803080e67d837d58
+              (cut 0x7f507e437fba827d7f84824b (leaf 15)
+               (cut 0x81af81de813a82027fdf81d6 (cut 0x80767e297f1c82bf804a81cd (leaf 16) (cut 0x7ea97cb87e64804f7fe58016 (leaf 17) (leaf 18)))
+                (leaf 11)))
+              (cut 0x8025804c7d5780cb7e547dd7 (leaf 16) (leaf 19)))
+             (leaf 20))
+            (cut 0x80347ea27f1b82c87f82820e (leaf 21) (cut 0x81af8269814281887fbc812c (leaf 18) (leaf 22))))
+           (leaf 23))
+          (leaf 19))
+         (cut 0x80037ffc80027f857e96839b (leaf 24) (leaf 14)))
+        (cut 0x80077ff380067f887e40836e (leaf 24) (leaf 14)))
+       (leaf 25))),
+    cut 0x804a7f89804f7f1883538188
+     (cut 0x827e82547fe5810781807f9d
+      (cut 0x7f278333817980507f547ed5 (cut 0x80267d417d4c7ffc80298006 (leaf 9) (leaf 26))
+       (cut 0x7fbc81d280f880947f007ce0
+        (cut 0x80517d347d4f8001805c800c
+         (cut 0x7dd87ce480b3809b7fd08036 (cut 0x7f8282bd81bf805b7fba7df1 (cut 0x80407f8480047f1c83698197 (cut 0x81af828d8134819c7fc88157 (leaf 16) (leaf 9)) (leaf 27)) (leaf 28))
+          (cut 0x8005803980147f897cff826f (leaf 29) (cut 0x80317f797f63835e7fd281c8 (leaf 3) (cut 0x80517f0d7fb781277e678333 (leaf 30) (leaf 23)))))
+         (cut 0x7fa87c8e7eae801c81338064
+          (cut 0x7fe17cba7e02802780b88022 (cut 0x7f7781d980c780c37ee87cfa (cut 0x7fed7ff180137d6f82de80ab (leaf 31) (leaf 5)) (leaf 32))
+           (cut 0x816083207e967fea7edf7f6a (leaf 33) (cut 0x80827ea97cd67f2d7eee8128 (leaf 9) (cut 0x7fe37cbe7e06801d80c28038 (leaf 34) (leaf 10)))))
+          (leaf 26)))
+        (cut 0x7f39830b815a805f7e7c7f15 (leaf 35) (cut 0x7ff3829c7fa780c77e777dc0 (leaf 33) (leaf 36)))))
+      (cut 0x8146837e80b87fdb7f567f9b
+       (cut 0x804f7d357d577ff18053801f (cut 0x80317e96804982867ffc829a (leaf 16) (cut 0x81af828a8133819d7fc6815b (leaf 16) (leaf 9)))
+        (cut 0x7fc97ca87e6d8003811b8073 (cut 0x80317e96804982867ffc829a (leaf 16) (cut 0x81af828b8134819d7fc6815b (leaf 16) (leaf 9))) (leaf 37)))
+       (cut 0x827c82427fee808381b27f1b
+        (cut 0x7f8182bd81bf805a7fba7df2 (cut 0x8176812b813d822e7fd38205 (cut 0x7fb87cb57e56802481288073 (cut 0x7f6082a7813d806d7f067dbc (leaf 17) (leaf 16)) (leaf 38)) (leaf 39))
+         (cut 0x7f42818e804580e87da07d9b (leaf 9) (cut 0x7efb82878036808380097d4b (leaf 9) (leaf 28))))
+        (cut 0x827d823f7fee808681b57f1a (leaf 15) (leaf 40)))))
+     (cut 0x80357e9b7ec47f6c82a481c8 (leaf 32) (cut 0x80227f117f287f1683438134 (cut 0x81c2827c814a81897f9e813a (leaf 27) (leaf 39)) (leaf 41))),
+    cut 0x8080834c81657feb7ef07f78 (cut 0x7e087cc17fd77f5b7f8a8052 (leaf 9) (leaf 42)) (leaf 43),
+    cut 0x80527e7f7e7f7fa482b581c8 (cut 0x8019830881af7ff37e717f37 (leaf 3) (leaf 44)) (leaf 45),
+    cut 0x7ff68080806780b87ead7c74
+     (cut 0x82c4800082bf800080008048 (cut 0x81b98287821280bb7fef80c5 (cut 0x7e7e7c757f9b7fc0803a805e (leaf 16) (leaf 33)) (cut 0x81b581e781fb81567fd6817b (leaf 46) (leaf 47)))
+      (cut 0x7f9281e17f89815f7d678152 (leaf 46) (leaf 48)))
+     (cut 0x807f834b81657fc27ef57f89 (cut 0x80057ffc80037fbb7de38345 (leaf 34) (cut 0x80057ffc800381007cdd7de8 (leaf 33) (leaf 14)))
+      (cut 0x7fd182a882a87fcc7f997fee (leaf 9) (leaf 49))),
+    cut 0x8088835d81537fca7ecd7f82
+     (cut 0x80277f1a7f127f0f83478135
+      (cut 0x7da97d90802b7ed77e7b8058 (cut 0x7f7981c27f6681717d458169 (leaf 46) (cut 0x7fa68205817780d77d737ebe (leaf 9) (leaf 50)))
+       (cut 0x7e447c987fa47f607fbb8045 (leaf 9) (leaf 51)))
+      (leaf 52))
+     (leaf 53),
+    cut 0x7fe08067801780187d0b8282 (cut 0x7f7d7c9e7ea88031812a8073 (leaf 54) (leaf 12))
+     (cut 0x7e507cf180df7ec87f8580be (cut 0x7f8f7ca17e8b802b81298070 (cut 0x81cd81cf81e47fe37f2e821c (leaf 55) (leaf 56)) (cut 0x7fad7ca37e40802a80d48031 (leaf 54) (leaf 4)))
+      (leaf 57)),
+    cut 0x80347d5980757f23818d822d (leaf 4) (leaf 54),
+    cut 0x7e3a7d0980dd7eb17f7e80bc
+     (cut 0x7f117c857f4c80298148805a
+      (cut 0x7f777c957e99801381378069 (cut 0x7ff2800b7ff480f47ce37dda (cut 0x7fef7ff28006806a7d6682d0 (leaf 58) (leaf 59)) (cut 0x7ff1800d7ff27faa7ddf8341 (leaf 58) (leaf 60)))
+       (cut 0x7f977c997e4c801580e2802a (leaf 21) (leaf 61)))
+      (cut 0x802d7d577d5c800880878002 (leaf 9) (leaf 62)))
+     (leaf 63),
+    cut 0x7fa67ccb7e67800e8115806b (leaf 58) (leaf 1),
+    cut 0x7e357d0680bd7eae7f6f80be (cut 0x7fd480317ffd7da87d4b80c3 (leaf 64) (leaf 65))
+     (cut 0x80e67d6a7ee67fad7f3b826a (leaf 0)
+      (cut 0x7ebe7c7180fe801b7ff58003 (cut 0x821f83327f448006800c7ff9 (leaf 66) (leaf 67))
+       (cut 0x803b7f6e7fb4800d7dbc82e8 (leaf 68) (cut 0x7f9a7f83801d7fdc7d7182ac (leaf 69) (leaf 66))))),
+    cut 0x80aa7e87803a7fef834e7eb8 (leaf 70) (cut 0x81707cd4807f8023810b8151 (leaf 45) (leaf 71)),
+    cut 0x7fed80137fed80ed7ceb7dda
+     (cut 0x7ff880087ff880fb7cda7de2
+      (cut 0x808c7eb9803480c480cd7c86 (cut 0x80fa7d6e7faa7f9682a08073 (cut 0x7f8681f77f9c816a7d588164 (leaf 46) (cut 0x818b82ac821980c67ff280d8 (leaf 3) (leaf 72))) (leaf 73))
+       (leaf 74))
+      (cut 0x7ff980077ff97fb37dc18324 (leaf 69) (leaf 75)))
+     (cut 0x7ff1800f7ff17faa7ddf8341
+      (cut 0x7ffc80047ffc7fc77da5831b
+       (cut 0x802a7fa580287fef83047d8f (leaf 76)
+        (cut 0x80247d8f814c7f9d7f0b828e (leaf 72)
+         (cut 0x80497f5a804a7fcb7d7082d7 (leaf 76)
+          (cut 0x806b7ece80667f9882ba7d98 (leaf 76)
+           (cut 0x80127f7480367fe17d6382d7 (leaf 58) (cut 0x80327fc280127fe67d6282e2 (leaf 76) (cut 0x80497f1d80527fc082d67d86 (leaf 58) (leaf 69))))))))
+       (leaf 75))
+      (leaf 77))],
    by decide +kernel⟩
 
-theorem box3_5 : ∃ H R T, boxOK ⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 47 9 H R T = true :=
+theorem box3_5 : ∃ H R T, orthantsPass ⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 47 9 H R T = true :=
   ⟨[[corner 4 1, corner 0 2, corner 1 4, inner 0 2 1, corner 2 0, inner 0 2 1, inner 0 2 1],
     [corner 5 6, inner 0 5 3, corner 6 3, corner 2 5, inner 0 1 2, corner 3 0, corner 0 2],
     [inner 1 4 5, corner 6 5, corner 4 6, inner 0 1 2, corner 5 2, corner 1 4, corner 2 1],
@@ -774,73 +786,75 @@ theorem box3_5 : ∃ H R T, boxOK ⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 47 9
     0x460e7edbe3286d49f7763ba508923a527d645ef81c3e32870d1f67b6ba30943ba128b6c60e7ecba32884cdf976db6508d8b6527f93e0f821c5f2843d396198c6ef43ebaed42cc2507fcc2107f540b08fbc1b0895c270899be0f82445f384a53971034aef3e8bb0d3d502ecb098aef5a70009,
     0x4020100801700803fdffebfe04fe83a6ff8140e04040dfef580cf017f3ee04abf200ee7ebcef8e3a70313c23540926736749263f4c05fcfb811cfc803b9fb5bbe36eac0a6f08cd0649e4d9d0498feeff80c1202dc02010280590480bd5f55c0dfef47dd4fe80c160323fa03078259028041a045c2a0eee77e9057fbade463f603028315017fbee020c0600ff8048fe82c39f72bf6070c7e5b027ebd601f84fd2ccdf1b7ca5715,
     0x1003fcfdc04e80e027fdfa8411013d0eabe017fdfb7fe8fb41715bef280609899ef0bc6fe41315f1b583eb2e0cef941d16c0f7969a21ce51440106452f65de27e20b8bdcd8c0d6272f47ca0e8be074cbece0bf2a6e0080201810100400ffbf717fdfd7f9ff8c01003fcffe5fd80a0d81cb02bf6f8c2c07fa00809e8cc0af0b85093dfc812107f31033e4f4c5f1815fc7be08dbff00c06fafe0c7b1c78078fe40908bfed829f5772111857d3297ce72326118],
-   [c 0x801a7dea7dcd7f6182548032
-     (c 0x80127e157dd97f45828d807a
-      (c 0x80237e077dec7f56829c808b
-       (c 0x7f6481ba7f3d81657d60816a
-        (c 0x7f8581f17f8981627d5a8174
-         (c 0x809c7e92801e7fcc834a7e9b (l 0)
-          (c 0x801a7f947fe37ee2829e82a4
-           (c 0x7ffe7fd07fc07fe47d5382fb
-            (c 0x7ff87ff97fef7fe87d3582d2
-             (c 0x7ffc80027ffc7ff67d4082c7
-              (c 0x80217fa87ff67ef9827f82d4
-               (c 0x80017ff780037ff87d6982ef
-                (c 0x820b7cbb7fc4804b80757fdd (l 1)
-                 (c 0x80707d427e627f3781618193
-                  (c 0x8028833281897fd77e837f7e (c 0x7ff9800d7ff97f6d82c882af (c 0x7d937d1080827f937f8c8053 (l 2) (l 3)) (l 4))
-                   (c 0x7fc18272824c7fce7e377f68 (l 5) (l 1)))
-                  (c 0x80297d4a81187f2581a981cb (l 5) (l 6))))
-                (l 7))
-               (l 8))
-              (l 9))
-             (l 10))
-            (l 7))
-           (l 11)))
-         (c 0x818182bf81fd80c07ff680f1 (l 12) (l 13)))
-        (l 14))
-       (c 0x7fe5800d7fd47f09836e817a (c 0x802b7d5d80607f1181958228 (c 0x7f8581f17f8a81627d5b8174 (l 5) (l 13)) (c 0x80787e2c7f197f1d812382f7 (l 15) (l 16)))
-        (l 17)))
-      (l 17))
-     (c 0x7ff2800e7ff27f498386815b (c 0x80287d4b81197f2581a981c8 (l 18) (c 0x807e7e257f3b7f2180e6830f (l 19) (l 6))) (l 20)),
-    c 0x8126827582cd801880247fd5
-     (c 0x8221823682397fef7fab80e4
-      (c 0x7fb97cb97e67802a81318078
-       (c 0x81bc81b981f87fe97f328225
-        (c 0x81ca81cb81e27fe07f278223
-         (c 0x800c7fdb801980fc7ce37dde
-          (c 0x8272826d7fec8123817e7f9d
-           (c 0x81f181eb82177f627f1e8186
-            (c 0x7ff77cff7e42800b819480ce
-             (c 0x7ff080a4804880967d427d5f (c 0x7fea7cd77df8802480fe8051 (c 0x800f800f80047f3d829e7d35 (c 0x827982437fe880e381b97f73 (l 21) (l 22)) (l 23)) (l 24))
-              (c 0x7fff802480287d9781037d1c (l 25) (l 26)))
-             (l 24))
-            (c 0x829982c87f2b8027801a7fbe (l 27) (c 0x81f581ef82167f667f248182 (l 21) (l 28))))
-           (c 0x8284822e800e80e581d57f69 (c 0x828582377fec80e081b87f75 (c 0x80037fff800581027cdd7de6 (c 0x7ff07cd47dfd802280f9805c (l 22) (l 24)) (l 25)) (l 22))
-            (l 29)))
-          (l 25))
-         (c 0x824083227f8a800e802e7fa7 (l 27) (c 0x7ee37ed37ee57e217d4980b7 (l 5) (l 30))))
-        (l 31))
-       (l 32))
-      (c 0x7fe57fec80197fb67e71836a (l 33) (c 0x821783157f618013800c8000 (l 27) (l 34))))
-     (l 35),
-    c 0x7ff67efd7f3b7f3f833c8127 (l 33)
-     (c 0x80167f89804f7f4c83538188 (c 0x80cf838a80d77fcc7ef67fab (l 36) (l 29))
-      (c 0x814b8298829e7fff7ff08005 (l 37) (c 0x806c80ea81017e027ce5805f (l 38) (c 0x8145829282a5800d7ff07fef (l 37) (l 39))))),
-    c 0x80027ff9800480ff7cdd7de6
-     (c 0x826a82237ff180ce81ce7f54 (c 0x81cf8298818580fd7fbf8160 (l 36) (l 40))
-      (c 0x81478394809880387f6b7fcd (l 41) (c 0x825e825f7fd2809781ac7f1b (l 40) (l 42))))
-     (c 0x826b82267fee80ca81e37f67 (l 43) (c 0x8141839680a1802a7f717fd2 (l 41) (c 0x825782567fd8808981ce7f27 (l 43) (l 42)))),
-    c 0x826482627fc580a781a57f36 (l 44)
-     (c 0x81538395808d80307f837fc2 (c 0x7ffe7d727d10800480428002 (l 45) (l 46))
-      (c 0x826382637fc6809981a47f29 (l 47) (c 0x81508397808d802d7f847fc2 (l 33) (l 5)))),
-    c 0x800c80eb80eb7f4d7c9e7eda (l 17) (c 0x803482ba82ba800880087ff8 (l 27) (l 48)),
-    c 0x8065834f814f7fe87ebc7f73 (l 38) (c 0x7fb7829482947ff47efa7f8b (l 49) (l 50)),
-    c 0x80fe836580a97f977ec57fa2 (l 40)
-     (c 0x8018824e824e7f667e357f75 (c 0x7f8481f07f8b81627d5b8173 (l 5) (l 51))
-      (c 0x802482aa82aa7fa67f77804a (l 52) (c 0x802582b682b67ff180097ffa (l 53) (l 54)))),
-    c 0x805a834c81657fc47ec97f78 (c 0x7ff87f187f077efd83308121 (c 0x826382647fc4809981a57f2a (l 40) (l 33)) (l 17))
-     (c 0x7fac829e829e7fd17f2b7f9e (c 0x826382637fc5809981a57f2a (l 40) (l 5)) (l 55))],
+   [cut 0x801a7dea7dcd7f6182548032
+     (cut 0x80127e157dd97f45828d807a
+      (cut 0x80237e077dec7f56829c808b
+       (cut 0x7f6481ba7f3d81657d60816a
+        (cut 0x7f8581f17f8981627d5a8174
+         (cut 0x809c7e92801e7fcc834a7e9b (leaf 0)
+          (cut 0x801a7f947fe37ee2829e82a4
+           (cut 0x7ffe7fd07fc07fe47d5382fb
+            (cut 0x7ff87ff97fef7fe87d3582d2
+             (cut 0x7ffc80027ffc7ff67d4082c7
+              (cut 0x80217fa87ff67ef9827f82d4
+               (cut 0x80017ff780037ff87d6982ef
+                (cut 0x820b7cbb7fc4804b80757fdd (leaf 1)
+                 (cut 0x80707d427e627f3781618193
+                  (cut 0x8028833281897fd77e837f7e (cut 0x7ff9800d7ff97f6d82c882af (cut 0x7d937d1080827f937f8c8053 (leaf 2) (leaf 3)) (leaf 4))
+                   (cut 0x7fc18272824c7fce7e377f68 (leaf 5) (leaf 1)))
+                  (cut 0x80297d4a81187f2581a981cb (leaf 5) (leaf 6))))
+                (leaf 7))
+               (leaf 8))
+              (leaf 9))
+             (leaf 10))
+            (leaf 7))
+           (leaf 11)))
+         (cut 0x818182bf81fd80c07ff680f1 (leaf 12) (leaf 13)))
+        (leaf 14))
+       (cut 0x7fe5800d7fd47f09836e817a (cut 0x802b7d5d80607f1181958228 (cut 0x7f8581f17f8a81627d5b8174 (leaf 5) (leaf 13)) (cut 0x80787e2c7f197f1d812382f7 (leaf 15) (leaf 16)))
+        (leaf 17)))
+      (leaf 17))
+     (cut 0x7ff2800e7ff27f498386815b (cut 0x80287d4b81197f2581a981c8 (leaf 18) (cut 0x807e7e257f3b7f2180e6830f (leaf 19) (leaf 6))) (leaf 20)),
+    cut 0x8126827582cd801880247fd5
+     (cut 0x8221823682397fef7fab80e4
+      (cut 0x7fb97cb97e67802a81318078
+       (cut 0x81bc81b981f87fe97f328225
+        (cut 0x81ca81cb81e27fe07f278223
+         (cut 0x800c7fdb801980fc7ce37dde
+          (cut 0x8272826d7fec8123817e7f9d
+           (cut 0x81f181eb82177f627f1e8186
+            (cut 0x7ff77cff7e42800b819480ce
+             (cut 0x7ff080a4804880967d427d5f
+              (cut 0x7fea7cd77df8802480fe8051 (cut 0x800f800f80047f3d829e7d35 (cut 0x827982437fe880e381b97f73 (leaf 21) (leaf 22)) (leaf 23))
+               (leaf 24))
+              (cut 0x7fff802480287d9781037d1c (leaf 25) (leaf 26)))
+             (leaf 24))
+            (cut 0x829982c87f2b8027801a7fbe (leaf 27) (cut 0x81f581ef82167f667f248182 (leaf 21) (leaf 28))))
+           (cut 0x8284822e800e80e581d57f69 (cut 0x828582377fec80e081b87f75 (cut 0x80037fff800581027cdd7de6 (cut 0x7ff07cd47dfd802280f9805c (leaf 22) (leaf 24)) (leaf 25)) (leaf 22))
+            (leaf 29)))
+          (leaf 25))
+         (cut 0x824083227f8a800e802e7fa7 (leaf 27) (cut 0x7ee37ed37ee57e217d4980b7 (leaf 5) (leaf 30))))
+        (leaf 31))
+       (leaf 32))
+      (cut 0x7fe57fec80197fb67e71836a (leaf 33) (cut 0x821783157f618013800c8000 (leaf 27) (leaf 34))))
+     (leaf 35),
+    cut 0x7ff67efd7f3b7f3f833c8127 (leaf 33)
+     (cut 0x80167f89804f7f4c83538188 (cut 0x80cf838a80d77fcc7ef67fab (leaf 36) (leaf 29))
+      (cut 0x814b8298829e7fff7ff08005 (leaf 37) (cut 0x806c80ea81017e027ce5805f (leaf 38) (cut 0x8145829282a5800d7ff07fef (leaf 37) (leaf 39))))),
+    cut 0x80027ff9800480ff7cdd7de6
+     (cut 0x826a82237ff180ce81ce7f54 (cut 0x81cf8298818580fd7fbf8160 (leaf 36) (leaf 40))
+      (cut 0x81478394809880387f6b7fcd (leaf 41) (cut 0x825e825f7fd2809781ac7f1b (leaf 40) (leaf 42))))
+     (cut 0x826b82267fee80ca81e37f67 (leaf 43) (cut 0x8141839680a1802a7f717fd2 (leaf 41) (cut 0x825782567fd8808981ce7f27 (leaf 43) (leaf 42)))),
+    cut 0x826482627fc580a781a57f36 (leaf 44)
+     (cut 0x81538395808d80307f837fc2 (cut 0x7ffe7d727d10800480428002 (leaf 45) (leaf 46))
+      (cut 0x826382637fc6809981a47f29 (leaf 47) (cut 0x81508397808d802d7f847fc2 (leaf 33) (leaf 5)))),
+    cut 0x800c80eb80eb7f4d7c9e7eda (leaf 17) (cut 0x803482ba82ba800880087ff8 (leaf 27) (leaf 48)),
+    cut 0x8065834f814f7fe87ebc7f73 (leaf 38) (cut 0x7fb7829482947ff47efa7f8b (leaf 49) (leaf 50)),
+    cut 0x80fe836580a97f977ec57fa2 (leaf 40)
+     (cut 0x8018824e824e7f667e357f75 (cut 0x7f8481f07f8b81627d5b8173 (leaf 5) (leaf 51))
+      (cut 0x802482aa82aa7fa67f77804a (leaf 52) (cut 0x802582b682b67ff180097ffa (leaf 53) (leaf 54)))),
+    cut 0x805a834c81657fc47ec97f78 (cut 0x7ff87f187f077efd83308121 (cut 0x826382647fc4809981a57f2a (leaf 40) (leaf 33)) (leaf 17))
+     (cut 0x7fac829e829e7fd17f2b7f9e (cut 0x826382637fc5809981a57f2a (leaf 40) (leaf 5)) (leaf 55))],
    by decide +kernel⟩
 
 theorem box3_ok : Tested ⟨⟨32, -32, 80⟩, ⟨32, 32, 16⟩⟩ 65 :=

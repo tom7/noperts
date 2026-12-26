@@ -1,6 +1,6 @@
 module
 
-public import Compact.LocalRep
+public import Compact.PolyRep
 public import Compact.FieldCheck
 public import Compact.Defs
 
@@ -30,6 +30,7 @@ structure Fld.Is (F : Fld) (θ : ℝ) : Prop where
 
 variable (θ : ℝ)
 
+/-- The real values of an element and of a point. -/
 def Elt.val (x : Elt) : ℝ := x.1 + x.2.1 * θ + x.2.2 * θ ^ 2
 def Pt.val (v : Pt) : Fin 3 → ℝ := ![Elt.val θ v.1, Elt.val θ v.2.1, Elt.val θ v.2.2]
 
@@ -42,6 +43,7 @@ def evR (x : V5 ℝ) : List FTerm → ℝ
 
 variable (K : Ctx)
 
+/-- The real number `F` is `A + B θ + C θ²`, and the coefficients of `x` stand for `A`, `B`, `C`, with the degree `d` (`Local.Rep`). -/
 def Rp (d : Deg) (x : Num) (F : ℝ) : Prop := ∃ A B C : ℝ, Rep K d x.m x.a A ∧ Rep K d x.m x.b B ∧ Rep K d x.m x.c C ∧ F = A + B * θ + C * θ ^ 2
 
 /-- The same for the coordinates of a vector. -/

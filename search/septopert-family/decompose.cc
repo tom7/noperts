@@ -57,7 +57,7 @@ Vec6 Unit6(Vec6 a) {
   return a;
 }
 
-double Value(const Row &cut, const Vec6 &y) {
+double Value(const Form &cut, const Vec6 &y) {
   double z = 0;
   for (int k = 0; k < 6; k++) z += cut[k] * y[k];
   return z;
@@ -217,7 +217,7 @@ std::set<ViewDir> CandidateViews(const std::array<vec3, 7> &solid,
 
 // The hyperplane in the middle between the two rays (of length 1) that are
 // farthest apart.
-Row Bisector(const std::vector<Vec6> &rays) {
+Form Bisector(const std::vector<Vec6> &rays) {
   Vec6 widest = {};
   for (const Vec6 &r : rays) {
     for (const Vec6 &s : rays) {
@@ -227,7 +227,7 @@ Row Bisector(const std::vector<Vec6> &rays) {
     }
   }
   widest = Unit6(widest);
-  Row cut;
+  Form cut;
   for (int k = 0; k < 6; k++) cut[k] = std::lround(CUT_SCALE * widest[k]);
   return cut;
 }
@@ -240,7 +240,7 @@ TreePtr MakeLeaf(int rule, const Cone &cone) {
   return leaf;
 }
 
-TreePtr MakeCut(const Row &cut, TreePtr below, TreePtr above) {
+TreePtr MakeCut(const Form &cut, TreePtr below, TreePtr above) {
   auto tree = std::make_shared<Tree>();
   tree->kind = Tree::Kind::CUT;
   tree->cut = cut;
@@ -261,8 +261,8 @@ class BoxSearch {
   explicit BoxSearch(const Box &box)
       : solids(box),
         rc(StringPrintf("box %d %d %d %d %d %d", box.center[0], box.center[1],
-                        box.center[2], box.half[0], box.half[1],
-                        box.half[2])) {
+                        box.center[2], box.radius[0], box.radius[1],
+                        box.radius[2])) {
     for (const ViewDir &dir : CandidateViews(solids.samples[0], &rc))
       if (std::optional<PoolView> pv = MakePoolView(dir))
         pool.push_back(std::move(pv.value()));
@@ -301,7 +301,7 @@ class BoxSearch {
   // How to cut a cone for one rule.
   struct Carved {
     // The parts cut <= 0, in the order of the cuts.
-    std::vector<Row> cuts;
+    std::vector<Form> cuts;
     std::vector<Cone> parts;
     // The rest, and the rule that serves it.
     Cone rest;
@@ -324,7 +324,7 @@ class BoxSearch {
 
   // Cuts the cone. False if the cut gives a part without interior points, or
   // if the score is hopeless.
-  static bool AddCut(const Row &cut, double max_score, Carved *carved,
+  static bool AddCut(const Form &cut, double max_score, Carved *carved,
                      std::vector<Vec6> *left);
   // Shrinks the cone by cutting planes until the old rule serves the rest.
   std::optional<Carved> CarveOld(int rule, const Task &task, double max_score);
@@ -413,7 +413,7 @@ std::vector<Vec6> BoxSearch::RandomPoints(const std::vector<Vec6> &rays) {
   return out;
 }
 
-bool BoxSearch::AddCut(const Row &cut, double max_score, Carved *carved,
+bool BoxSearch::AddCut(const Form &cut, double max_score, Carved *carved,
                        std::vector<Vec6> *left) {
   if (carved->cuts.size() == MAX_CUTS) return false;
   Cone part = carved->rest;
@@ -455,7 +455,7 @@ std::optional<BoxSearch::Carved> BoxSearch::CarveOld(int rule,
     const auto [form, loss] = test.WorstForm(worst);
     const double size = std::sqrt(Dot6(form, form));
     const double shift = loss * ratio * 1.05 + 1.5 / CUT_SCALE * size;
-    Row cut;
+    Form cut;
     for (int k = 0; k < 6; k++)
       cut[k] =
         std::lround(CUT_SCALE * (form[k] - shift * task.inner[k]) / size);
@@ -499,7 +499,7 @@ std::optional<BoxSearch::Carved> BoxSearch::CarveNew(const PoolView &pv,
     const double shift =
       (worst_rate - Dot6(form, worst)) / height -
       std::max(depth, 2 * (worst_rate + 1e-4) / height);
-    Row cut;
+    Form cut;
     for (int k = 0; k < 6; k++)
       cut[k] = std::lround(CUT_SCALE * (form[k] + shift * task.inner[k]) /
                            std::max(size, 0.02));
@@ -525,10 +525,10 @@ TreePtr BoxSearch::Step(const Cone &cone, const Sub &sub) {
   std::vector<Vec6> rays;
   for (const Ray &ray : cone.Rays()) rays.push_back(Normalize(ray));
   Task task = {.cone = &cone, .inner = {}, .samples = RandomPoints(rays)};
-  // The sum of the rows is positive in the interior of the cone.
-  for (const Row &row : cone.Rows()) {
+  // The sum of the walls is positive in the interior of the cone.
+  for (const Form &wall : cone.Walls()) {
     Vec6 h;
-    for (int k = 0; k < 6; k++) h[k] = row[k];
+    for (int k = 0; k < 6; k++) h[k] = wall[k];
     h = Unit6(h);
     for (int k = 0; k < 6; k++) task.inner[k] += h[k];
   }
@@ -603,7 +603,7 @@ TreePtr BoxSearch::Step(const Cone &cone, const Sub &sub) {
     for (const Vec6 &ray : rays)
       for (int k = 0; k < 6; k++) middle[k] += ray[k];
     AddViews(Unit6(middle));
-    const Row cut = Bisector(rays);
+    const Form cut = Bisector(rays);
     Cone below = cone, above = cone;
     if (!below.Clip(Negate(cut)) || !above.Clip(cut)) return nullptr;
     TreePtr b = sub(below);
@@ -679,9 +679,9 @@ class Decomposer {
     for (int s = 0; s < 32; s++) {
       Cone cone;
       for (int k = 0; k < 6; k++) {
-        Row row = {};
-        row[k] = k == 0 || (s >> (k - 1) & 1) ? 1 : -1;
-        CHECK(cone.Clip(row));
+        Form wall = {};
+        wall[k] = k == 0 || (s >> (k - 1) & 1) ? 1 : -1;
+        CHECK(cone.Clip(wall));
       }
       out.trees.push_back(Merge(box, Solve(box, cone, 0), cone));
       cones.push_back(cone);
@@ -713,7 +713,7 @@ class Decomposer {
     BoxSearch &search = Get(box);
     if (TreePtr tree = search.Grow(cone, MAX_NODES)) return tree;
 
-    const auto &h = box.half;
+    const auto &h = box.radius;
     if (depth < CUT_DEPTH || std::max({h[0], h[1], h[2]}) <= MIN_HALF) {
       TreePtr tree = search.Step(cone, [&](const Cone &part) {
         return Solve(box, part, depth + 1);

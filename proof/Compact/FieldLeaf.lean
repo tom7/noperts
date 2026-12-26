@@ -46,6 +46,7 @@ theorem not_passage_of_contacts {J ι : Type*} [Fintype ι] {V : J → Fin 3 →
 
 namespace Chart
 
+/-- What `Chart.good` tests. -/
 structure Good (C : Chart) : Prop where
   n : degs C.dn C.n0 = true ∧ degs C.dn C.n1 = true ∧ degs C.dn C.n2 = true
   q : degs C.du C.q = true ∧ degs C.du C.u0 = true ∧ degs C.du C.u1 = true ∧ degs C.du C.u2 = true
@@ -267,7 +268,8 @@ include hF hC hl hh hx
 
 theorem sup_of_test {b : ℕ} (hb : 0 < b) {L : List (List Contact)}
     (h : allL (allC (C.sup b (mask b C.ds.size) (Nat.mul C.vs.length (mu C.B C.dn)) (C.nb (pts lo hi (ys b C.ds)) (wts C.den (ys b C.ds)) C.b0)
-      (C.nb (pts lo hi (ys b C.ds)) (wts C.den (ys b C.ds)) C.b1) (C.nb (pts lo hi (ys b C.ds)) (wts C.den (ys b C.ds)) C.b2) (ones (ys b C.ds).x3 C.vs) (sums (ys b C.ds).x3 C.vs))) L = true) :
+      (C.nb (pts lo hi (ys b C.ds)) (wts C.den (ys b C.ds)) C.b1) (C.nb (pts lo hi (ys b C.ds)) (wts C.den (ys b C.ds)) C.b2)
+      (ones (ys b C.ds).x3 C.vs) (sums (ys b C.ds).x3 C.vs))) L = true) :
     ∀ l ∈ L, ∀ t ∈ l, t.i < C.vs.length ∧ ∀ k < C.vs.length, 0 ≤ (C.nR θ x ⨯₃ C.cR θ t) ⬝ᵥ (vN θ C.vs t.j - vN θ C.vs k) := by
   have hsup := fun l hl t ht => allC_iff (allL_iff h l hl) t ht
   simp only [sup, Bool.and_eq_true, Nat.blt_eq] at hsup

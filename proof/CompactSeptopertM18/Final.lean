@@ -2,6 +2,7 @@ module
 
 public import CompactSeptopertM18.Cert
 public import CompactSeptopertM18.LocalCert
+public import Compact.Main
 public import Compact.Similar
 public import Compact.SpecialViews
 
@@ -18,11 +19,16 @@ namespace CompactSeptopertM18
 
 open Compact
 
+/-- In the regions, the identity is the only fit. -/
+theorem regionOK : ∀ R ∈ regions, RegionOK septopertM18.vert R := List.forall_iff_forall_mem.mp ⟨testsM.regionOK, testsU.regionOK⟩
+
+theorem covered : ∀ c < 4, Covered septopertM18.vert .s3 regions c root := covered_of_checks check_0 check_1 check_2 check_3
+
 /-- **SeptopertM18 does not have Rupert's property.** -/
 theorem isNopert_septopertM18 : IsNopert vertices := by
   refine isNopert_of_axisReflection vertices 27 (s := 192) (by norm_num) ?_
   rw [image_vertices]
-  exact isNopert_of_checks (T := regions) (by decide) ⟨testsM.regionOK, testsU.regionOK⟩ check_0 check_1 check_2 check_3
+  exact isNopert_of_covered _ (by decide) regionOK covered
 
 end CompactSeptopertM18
 

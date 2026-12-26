@@ -1351,6 +1351,18 @@ theorem mem_root_false {x y s l : ℝ} (hx : 0 ≤ x) (hx1 : x ≤ 3 / 8) (hy : 
     (hl1 : l ≤ 1) : (root false).Mem x y s l := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> (simp only [root, Po.B, Bool.false_eq_true, ite_false]; push_cast; rw [abs_le]; constructor <;> linarith)
 
+/-- There are a view and a motion for all parameters of a chart. In the first chart this is not needed for the small solids of the second one. -/
+def HasWitnesses (first : Bool) : Prop :=
+  ∀ x y s l : ℝ, 0 ≤ x → x ≤ (if first then 1 else 3 / 8) → 0 ≤ y → y ≤ 1 → 0 ≤ s → s ≤ 1 → 0 ≤ l → l ≤ 1 →
+    (first = true ∧ x + y * (1 + s) ≤ 3 / 8) ∨ HasWitness first x y s l
+
+theorem hasWitnesses_of_check {first : Bool} {T : Tree} (h : check first T (root first) = true) : HasWitnesses first := by
+  intro x y s l hx hx1 hy hy1 hs hs1 hl hl1
+  refine check_sound hy hs T _ ?_ h
+  cases first
+  · exact mem_root_false hx hx1 hy hy1 hs hs1 hl hl1
+  · exact mem_root_true hx hx1 hy hy1 hs hs1 hl hl1
+
 /-- **Seven faces and a threefold axis.** The solid `0 ≤ z` between three planes that go down and three planes that go up, each three permuted by a
 third of a turn, for all heights `h`. The number `s` is the angle between the two triangles, `s = 0` for solids with a mirror.
 Because of `g < 1` the face `z = 0` is a triangle. For `g > 1` it can be a hexagon (a tetrahedron with three corners cut off); for those
@@ -1359,9 +1371,8 @@ def SevenFacesWithThreefoldAxisIsLocallyRupert : Prop :=
   ∀ (V : Finset ℝ³) (g β s h : ℝ), 0 < g → g < 1 → 0 < β → 0 ≤ s → s < 1 → 0 < h → ConvexIndependent ℝ ((↑) : V → ℝ³) →
     convexHull ℝ (V : Set ℝ³) = sevenFaces g β s h → IsLocallyRupert V
 
-/-- If the checker accepts two trees, one for each chart, then all the solids are locally Rupert. -/
-theorem isLocallyRupert_of_check {T₁ T₂ : Tree} (h₁ : check true T₁ (root true) = true) (h₂ : check false T₂ (root false) = true) :
-    SevenFacesWithThreefoldAxisIsLocallyRupert := by
+/-- If there are witnesses in both charts, then all the solids are locally Rupert. -/
+theorem isLocallyRupert_of_witnesses (h₁ : HasWitnesses true) (h₂ : HasWitnesses false) : SevenFacesWithThreefoldAxisIsLocallyRupert := by
   intro V g β s h hg hg1 hβ hs hs1 hh hV hS
   have hs0 : 0 < 1 + s := by linarith
   rcases lt_or_ge (1 + s) β with hst | hst
@@ -1372,16 +1383,14 @@ theorem isLocallyRupert_of_check {T₁ T₂ : Tree} (h₁ : check true T₁ (roo
     have hE := sevenFaces_eq H
     rw [e1, e2] at hE
     exact (hasInwardMotion_of_free H hl hF ((simple H).range_eq hV (hS.trans hE))).isLocallyRupert
-  have hc := check_sound (first := true) (g := g) (B' := β / (1 + s)) (s := s) (l := h * h / (1 + h * h)) (by positivity) hs T₁ _
-    (mem_root_true hg.le hg1.le (by positivity) ((div_le_one hs0).2 hst) hs hs1.le (by positivity)
-      ((div_le_one (by positivity)).2 (by linarith))) h₁
+  have hc := h₁ g (β / (1 + s)) s (h * h / (1 + h * h)) hg.le hg1.le (by positivity) ((div_le_one hs0).2 hst) hs hs1.le (by positivity)
+    ((div_le_one (by positivity)).2 (by linarith))
   rw [div_mul_cancel₀ _ hs0.ne'] at hc
   rcases hc with ⟨-, hsm⟩ | ⟨W, fr, hF⟩
   · set r := g + β with hr
     have hr0 : 0 < r := by linarith
-    have hc := check_sound (first := false) (g := r) (B' := β / r) (s := s) (l := h * h / (r * r + h * h)) (by positivity) hs T₂ _
-      (mem_root_false hr0.le hsm (by positivity) ((div_le_one hr0).2 (by linarith)) hs hs1.le (by positivity)
-        ((div_le_one (by positivity)).2 (by nlinarith))) h₂
+    have hc := h₂ r (β / r) s (h * h / (r * r + h * h)) hr0.le hsm (by positivity) ((div_le_one hr0).2 (by linarith)) hs hs1.le (by positivity)
+      ((div_le_one (by positivity)).2 (by nlinarith))
     rcases hc with ⟨hc, -⟩ | ⟨W, fr, hF⟩
     · exact absurd hc (by decide)
     · have e1 : r * (1 - β / r) = g := by field_simp; linarith
@@ -1390,6 +1399,11 @@ theorem isLocallyRupert_of_check {T₁ T₂ : Tree} (h₁ : check true T₁ (roo
       exact pos_of_mul_pos_right (by rw [e1]; exact hg) hr0.le
   · simp only [par, ite_true, Int.cast_one, div_mul_cancel₀ _ hs0.ne'] at hF
     exact fin ⟨hg, hβ, one_pos, hs, hs1, by linarith, hh⟩ (one_mul _) (one_mul _) (by field_simp; ring) hF
+
+/-- If the checker accepts two trees, one for each chart, then all the solids are locally Rupert. -/
+theorem isLocallyRupert_of_check {T₁ T₂ : Tree} (h₁ : check true T₁ (root true) = true) (h₂ : check false T₂ (root false) = true) :
+    SevenFacesWithThreefoldAxisIsLocallyRupert :=
+  isLocallyRupert_of_witnesses (hasWitnesses_of_check h₁) (hasWitnesses_of_check h₂)
 
 /-- The solids exist: for all parameters there is a finite set of vertices, and it has ten elements at the points `vertex g β 1 s h`. -/
 theorem exists_vertices {g β s h : ℝ} (hg : 0 < g) (hg1 : g < 1) (hβ : 0 < β) (hs : 0 ≤ s) (hs1 : s < 1) (hh : 0 < h) :

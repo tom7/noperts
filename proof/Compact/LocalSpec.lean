@@ -21,8 +21,10 @@ namespace Compact.Local
 structure IV where
   (a0 a1 a2 : Int)
 
+/-- A multiple of the vector. -/
 def IV.smul (c : Int) (v : IV) : IV := ⟨Int.mul c v.a0, Int.mul c v.a1, Int.mul c v.a2⟩
 
+/-- The vector times a monomial. -/
 def IV.term (e : Deg) (v : IV) : Term := ⟨e, v.a0, v.a1, v.a2⟩
 
 /-- The data of a family of charts. -/
@@ -44,6 +46,7 @@ structure Spec where
   /-- The normal of the mirror whose condition is used, if there is one. -/
   mir : Option Pt
 
+/-- The sign: `-1` for odd numbers. -/
 def sg (odd : Nat) : Int := match odd with | 0 => 1 | _ => -1
 
 /-- `u_i` as a coefficient and an exponent for `a`, `b`. -/
@@ -56,6 +59,7 @@ def rface (rf i : Nat) : Int × (Nat × Nat) :=
     | _, 0 => (1, (1, 0))
     | _, _ => (1, (0, 1))
 
+/-- Component `i` of the rotation, in the direction `W`: `l u_i W`, times `s ^ p` and `x₂ ^ r`. -/
 def rterm (rf i p r : Nat) (l : Int) (W : IV) : Term :=
   (W.smul (Int.mul l (rface rf i).1)).term ⟨p, 0, r, (rface rf i).2.1, (rface rf i).2.2⟩
 
@@ -89,10 +93,12 @@ def Spec.chart (S : Spec) (n : List Term) (dn : Deg) (cham : List (List STerm)) 
   bc := width (16 * mu S.den ⟨1, 1, 1, 0, 0⟩)
   mir := S.mir
 
+/-- The point chart for region 1 and the face `rf` of the rotations. -/
 def Spec.pt1 (S : Spec) (rf : Nat) : Chart :=
   S.chart [S.e.term ⟨0, 0, 0, 0, 0⟩, S.B1.term ⟨1, 1, 0, 0, 0⟩, S.B2.term ⟨1, 0, 1, 0, 0⟩] ⟨1, 1, 1, 0, 0⟩
     (S.cham.map fun c => [⟨⟨0, 1, 0, 0, 0⟩, c.1⟩, ⟨⟨0, 0, 1, 0, 0⟩, c.2⟩]) rf 0
 
+/-- The point chart for region 2, the view face `vf` and the face `rf` of the rotations. -/
 def Spec.pt2 (S : Spec) (vf rf : Nat) : Chart :=
   match Nat.div vf 2 with
   | 0 => S.chart [S.e.term ⟨0, 0, 0, 0, 0⟩, (S.B1.smul (sg (Nat.mod vf 2))).term ⟨1, 0, 0, 0, 0⟩, S.B2.term ⟨1, 1, 0, 0, 0⟩] ⟨1, 1, 0, 0, 0⟩
@@ -100,10 +106,12 @@ def Spec.pt2 (S : Spec) (vf rf : Nat) : Chart :=
   | _ => S.chart [S.e.term ⟨0, 0, 0, 0, 0⟩, S.B1.term ⟨1, 1, 0, 0, 0⟩, (S.B2.smul (sg (Nat.mod vf 2))).term ⟨1, 0, 0, 0, 0⟩] ⟨1, 1, 0, 0, 0⟩
     (S.cham.map fun c => [⟨⟨0, 1, 0, 0, 0⟩, c.1⟩, ⟨⟨0, 0, 0, 0, 0⟩, Int.mul (sg (Nat.mod vf 2)) c.2⟩]) rf 1
 
+/-- The curve chart for region 1. -/
 def Spec.cv1 (S : Spec) (rf : Nat) : Chart :=
   S.chart [S.e.term ⟨0, 0, 0, 0, 0⟩, S.B2.term ⟨0, 1, 0, 0, 0⟩, S.B1.term ⟨1, 0, 1, 0, 0⟩] ⟨1, 1, 1, 0, 0⟩
     (S.cham.map fun c => [⟨⟨0, 1, 0, 0, 0⟩, c.1⟩, ⟨⟨1, 0, 1, 0, 0⟩, c.2⟩]) rf 0
 
+/-- The curve chart for region 2 and the view face `vf`. -/
 def Spec.cv2 (S : Spec) (vf rf : Nat) : Chart :=
   S.chart [S.e.term ⟨0, 0, 0, 0, 0⟩, S.B2.term ⟨0, 1, 0, 0, 0⟩, (S.B1.smul (sg vf)).term ⟨1, 0, 0, 0, 0⟩] ⟨1, 1, 0, 0, 0⟩
     (S.cham.map fun c => [⟨⟨0, 1, 0, 0, 0⟩, c.1⟩, ⟨⟨1, 0, 0, 0, 0⟩, Int.mul (sg vf) c.2⟩]) rf 1

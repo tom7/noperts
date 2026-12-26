@@ -25,9 +25,9 @@ def solid : Solid where
 
 /-- The poses that are left to another proof, in the coordinates of each view chart. -/
 def regions : ℕ → List Region
-  | 0 => [cube 1331, cuboid 1021 1649 1649, cuboid 1649 1021 1649, cuboid 1649 1649 1021]
-  | 1 => [cube 1331, cuboid 1649 1649 1021, cuboid 1021 1649 1649, cuboid 1649 1021 1649]
-  | _ => [cube 1331, cuboid 1649 1021 1649, cuboid 1649 1649 1021, cuboid 1021 1649 1649]
+  | 0 => [Region.cube 1331, Region.cuboid 1021 1649 1649, Region.cuboid 1649 1021 1649, Region.cuboid 1649 1649 1021]
+  | 1 => [Region.cube 1331, Region.cuboid 1649 1649 1021, Region.cuboid 1021 1649 1649, Region.cuboid 1649 1021 1649]
+  | _ => [Region.cube 1331, Region.cuboid 1649 1021 1649, Region.cuboid 1649 1649 1021, Region.cuboid 1021 1649 1649]
 
 end CompactEightFaces
 

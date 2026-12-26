@@ -8,7 +8,7 @@ public import Compact.Defs
 /-!
 # The arithmetic of the checker: the values of the form
 
-The quaternion `(t, u)` is in one of four charts: in chart 0 `t` is `S`, in chart `i + 1` it is `u i`; the other three coordinates are `x`, `y`, `z`, and in chart
+The quaternion `(t, u)` is in one of four charts: in chart 0 `t` is `den`, in chart `i + 1` it is `u i`; the other three coordinates are `x`, `y`, `z`, and in chart
 `i + 1` the coordinate at the place `i` is `t` (`tq`, `uq`). `test2_spec`: if the test succeeds, the form (`Fz`) with the contribution of the multipliers is at least 0
 at each corner of the box for each corner view, and the square coefficients of the coordinates of `u` that vary in
 the chart aren't positive.
@@ -39,11 +39,11 @@ theorem P4_neg (f : ℕ → ℤ) : (-1) * P4 f = P4 fun v => -f v := by
   have := P4_smul (-1) f; push_cast at this; rw [this]; congr 1; funext v; ring
 theorem P32_two (f : ℕ → ℕ → ℤ) : 2 * P32 f = P32 fun j v => 2 * f j v := by
   have := P32_smul 2 f; push_cast at this; exact this
-theorem P32_S2 (f : ℕ → ℕ → ℤ) : ((S2' : ℕ) : ZMod M1) * P32 f = P32 fun j v => 32768 * f j v := by
-  have := P32_smul 32768 f; push_cast at this; unfold S2'; push_cast; exact this
-theorem S_cast : ((S : ℕ) : ZMod M1) = 16384 := by unfold S; norm_num
-theorem nS_cast (x : ℕ) : ((Nat.add x nS : ℕ) : ZMod M1) = ((x - 16384 : ℤ) : ZMod M1) := by
-  rw [natAdd, Nat.cast_add]; unfold nS; rw [Nat.cast_mul, N1_cast, S_cast]; push_cast; ring
+theorem P32_den2 (f : ℕ → ℕ → ℤ) : ((den2 : ℕ) : ZMod M1) * P32 f = P32 fun j v => 32768 * f j v := by
+  have := P32_smul 32768 f; push_cast at this; unfold den2; push_cast; exact this
+theorem den_cast : ((den : ℕ) : ZMod M1) = 16384 := by unfold den; norm_num
+theorem negDen_cast (x : ℕ) : ((Nat.add x negDen : ℕ) : ZMod M1) = ((x - 16384 : ℤ) : ZMod M1) := by
+  rw [natAdd, Nat.cast_add]; unfold negDen; rw [Nat.cast_mul, N1_cast, den_cast]; push_cast; ring
 
 /-! ### The charts -/
 
@@ -102,37 +102,43 @@ structure Prods (t : ℕ → ℤ) (u : ℕ → ℕ → ℤ) (tt t0 t1 t2 a00 a01
   a22 : (a22 : ZMod M1) = P8 fun r => u 2 r * u 2 r
 
 theorem prods_spec (hc : c < 4) {k : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ → Bool}
-    (h : prods c (Nat.add b.x0 nS) (Nat.add b.x1 nS) (Nat.add b.y0 nS) (Nat.add b.y1 nS) (Nat.add b.z0 nS) (Nat.add b.z1 nS) k = true) :
+    (h : prods c (Nat.add b.x0 negDen) (Nat.add b.x1 negDen) (Nat.add b.y0 negDen) (Nat.add b.y1 negDen) (Nat.add b.z0 negDen) (Nat.add b.z1 negDen) k = true) :
     ∃ tt t0 t1 t2 a00 a01 a02 a11 a12 a22, k tt t0 t1 t2 a00 a01 a02 a11 a12 a22 = true ∧
       Prods (tC c b) (uC c b) tt t0 t1 t2 a00 a01 a02 a11 a12 a22 := by
-  have ee : ((Nat.mul SS one8 : ℕ) : ZMod M1) = P8 fun _ => 16384 * 16384 := by rw [const_cast]; unfold SS; norm_num
-  have sm : ∀ {x : ℕ} {f : ℕ → ℤ}, (x : ZMod M1) = P8 f → ((Nat.mul S x : ℕ) : ZMod M1) = P8 fun r => 16384 * f r := fun h => by
-    rw [natMul, Nat.cast_mul, S_cast, h, ← P8_smul]; push_cast; rfl
-  have ex := sm (lx_cast (nS_cast b.x0) (nS_cast b.x1))
-  have ey := sm (ly_cast (nS_cast b.y0) (nS_cast b.y1))
-  have ez := sm (lz_cast (nS_cast b.z0) (nS_cast b.z1))
-  have sq : ∀ x : ℕ, ((Nat.mul (Nat.add x nS) (Nat.add x nS) : ℕ) : ZMod M1) = ((((x : ℤ) - 16384) * ((x : ℤ) - 16384) : ℤ) : ZMod M1) := fun x => by
-    rw [natMul, Nat.cast_mul, nS_cast, Int.cast_mul]
-  have xx : ((lx (Nat.mul (Nat.add b.x0 nS) (Nat.add b.x0 nS)) (Nat.mul (Nat.add b.x1 nS) (Nat.add b.x1 nS)) : ℕ) : ZMod M1) = P8 fun r => cx b.x0 b.x1 r * cx b.x0 b.x1 r := by
+  have ee : ((Nat.mul denSq one8 : ℕ) : ZMod M1) = P8 fun _ => 16384 * 16384 := by rw [const_cast]; unfold denSq; norm_num
+  have sm : ∀ {x : ℕ} {f : ℕ → ℤ}, (x : ZMod M1) = P8 f → ((Nat.mul den x : ℕ) : ZMod M1) = P8 fun r => 16384 * f r := fun h => by
+    rw [natMul, Nat.cast_mul, den_cast, h, ← P8_smul]; push_cast; rfl
+  have ex := sm (lx_cast (negDen_cast b.x0) (negDen_cast b.x1))
+  have ey := sm (ly_cast (negDen_cast b.y0) (negDen_cast b.y1))
+  have ez := sm (lz_cast (negDen_cast b.z0) (negDen_cast b.z1))
+  have sq : ∀ x : ℕ, ((Nat.mul (Nat.add x negDen) (Nat.add x negDen) : ℕ) : ZMod M1) = ((((x : ℤ) - 16384) * ((x : ℤ) - 16384) : ℤ) : ZMod M1) := fun x => by
+    rw [natMul, Nat.cast_mul, negDen_cast, Int.cast_mul]
+  have xx : ((lx (Nat.mul (Nat.add b.x0 negDen) (Nat.add b.x0 negDen)) (Nat.mul (Nat.add b.x1 negDen) (Nat.add b.x1 negDen)) : ℕ) : ZMod M1) =
+      P8 fun r => cx b.x0 b.x1 r * cx b.x0 b.x1 r := by
     rw [lx_cast (sq b.x0) (sq b.x1)]; congr 1; funext r; unfold cx; split <;> rfl
-  have yy : ((ly (Nat.mul (Nat.add b.y0 nS) (Nat.add b.y0 nS)) (Nat.mul (Nat.add b.y1 nS) (Nat.add b.y1 nS)) : ℕ) : ZMod M1) = P8 fun r => cy b.y0 b.y1 r * cy b.y0 b.y1 r := by
+  have yy : ((ly (Nat.mul (Nat.add b.y0 negDen) (Nat.add b.y0 negDen)) (Nat.mul (Nat.add b.y1 negDen) (Nat.add b.y1 negDen)) : ℕ) : ZMod M1) =
+      P8 fun r => cy b.y0 b.y1 r * cy b.y0 b.y1 r := by
     rw [ly_cast (sq b.y0) (sq b.y1)]; congr 1; funext r; unfold cy; split <;> rfl
-  have zz : ((lz (Nat.mul (Nat.add b.z0 nS) (Nat.add b.z0 nS)) (Nat.mul (Nat.add b.z1 nS) (Nat.add b.z1 nS)) : ℕ) : ZMod M1) = P8 fun r => cz b.z0 b.z1 r * cz b.z0 b.z1 r := by
+  have zz : ((lz (Nat.mul (Nat.add b.z0 negDen) (Nat.add b.z0 negDen)) (Nat.mul (Nat.add b.z1 negDen) (Nat.add b.z1 negDen)) : ℕ) : ZMod M1) =
+      P8 fun r => cz b.z0 b.z1 r * cz b.z0 b.z1 r := by
     rw [lz_cast (sq b.z0) (sq b.z1)]; congr 1; funext r; unfold cz; split <;> rfl
-  have xy : ((Nat.mul (Nat.mul (Nat.add (Nat.add b.x0 nS) (Nat.mul (Nat.add b.x1 nS) X4)) (Nat.add (Nat.add b.y0 nS) (Nat.mul (Nat.add b.y1 nS) X8))) (1 + R1) : ℕ) : ZMod M1) =
+  have xy : ((Nat.mul (Nat.mul (Nat.add (Nat.add b.x0 negDen) (Nat.mul (Nat.add b.x1 negDen) X4))
+      (Nat.add (Nat.add b.y0 negDen) (Nat.mul (Nat.add b.y1 negDen) X8))) (1 + R1) : ℕ) : ZMod M1) =
       P8 fun r => cx b.x0 b.x1 r * cy b.y0 b.y1 r := by
-    rw [natMul, natMul, natAdd (Nat.add b.x0 nS), natAdd (Nat.add b.y0 nS), natMul, natMul]
-    push_cast; rw [nS_cast, nS_cast, nS_cast, nS_cast, X4_cast, X8_cast, R1_cast]
+    rw [natMul, natMul, natAdd (Nat.add b.x0 negDen), natAdd (Nat.add b.y0 negDen), natMul, natMul]
+    push_cast; rw [negDen_cast, negDen_cast, negDen_cast, negDen_cast, X4_cast, X8_cast, R1_cast]
     unfold P8 cx cy; simp only [Finset.sum_range_succ, Finset.sum_range_zero]; norm_num; ring
-  have xz : ((Nat.mul (Nat.mul (Nat.add (Nat.add b.x0 nS) (Nat.mul (Nat.add b.x1 nS) X4)) (Nat.add (Nat.add b.z0 nS) (Nat.mul (Nat.add b.z1 nS) R1))) (1 + X8) : ℕ) : ZMod M1) =
+  have xz : ((Nat.mul (Nat.mul (Nat.add (Nat.add b.x0 negDen) (Nat.mul (Nat.add b.x1 negDen) X4))
+      (Nat.add (Nat.add b.z0 negDen) (Nat.mul (Nat.add b.z1 negDen) R1))) (1 + X8) : ℕ) : ZMod M1) =
       P8 fun r => cx b.x0 b.x1 r * cz b.z0 b.z1 r := by
-    rw [natMul, natMul, natAdd (Nat.add b.x0 nS), natAdd (Nat.add b.z0 nS), natMul, natMul]
-    push_cast; rw [nS_cast, nS_cast, nS_cast, nS_cast, X4_cast, X8_cast, R1_cast]
+    rw [natMul, natMul, natAdd (Nat.add b.x0 negDen), natAdd (Nat.add b.z0 negDen), natMul, natMul]
+    push_cast; rw [negDen_cast, negDen_cast, negDen_cast, negDen_cast, X4_cast, X8_cast, R1_cast]
     unfold P8 cx cz; simp only [Finset.sum_range_succ, Finset.sum_range_zero]; norm_num; ring
-  have yz : ((Nat.mul (Nat.mul (Nat.add (Nat.add b.y0 nS) (Nat.mul (Nat.add b.y1 nS) X8)) (Nat.add (Nat.add b.z0 nS) (Nat.mul (Nat.add b.z1 nS) R1))) (1 + X4) : ℕ) : ZMod M1) =
+  have yz : ((Nat.mul (Nat.mul (Nat.add (Nat.add b.y0 negDen) (Nat.mul (Nat.add b.y1 negDen) X8))
+      (Nat.add (Nat.add b.z0 negDen) (Nat.mul (Nat.add b.z1 negDen) R1))) (1 + X4) : ℕ) : ZMod M1) =
       P8 fun r => cy b.y0 b.y1 r * cz b.z0 b.z1 r := by
-    rw [natMul, natMul, natAdd (Nat.add b.y0 nS), natAdd (Nat.add b.z0 nS), natMul, natMul]
-    push_cast; rw [nS_cast, nS_cast, nS_cast, nS_cast, X4_cast, X8_cast, R1_cast]
+    rw [natMul, natMul, natAdd (Nat.add b.y0 negDen), natAdd (Nat.add b.z0 negDen), natMul, natMul]
+    push_cast; rw [negDen_cast, negDen_cast, negDen_cast, negDen_cast, X4_cast, X8_cast, R1_cast]
     unfold P8 cy cz; simp only [Finset.sum_range_succ, Finset.sum_range_zero]; norm_num; ring
   have cm : ∀ {x : ℕ} {f g : ℕ → ℤ}, (x : ZMod M1) = P8 (fun r => f r * g r) → (x : ZMod M1) = P8 fun r => g r * f r := fun h => by
     rw [h]; congr 1; funext r; exact mul_comm _ _
@@ -146,12 +152,12 @@ theorem prods_spec (hc : c < 4) {k : ℕ → ℕ → ℕ → ℕ → ℕ → ℕ
 theorem lins_spec (hc : c < 4) {k : ℕ → ℕ → ℕ → ℕ → ℕ → Bool} (h : lins c b.x0 b.x1 b.y0 b.y1 b.z0 b.z1 k = true) :
     ∃ T U0 U1 U2 AT, k T U0 U1 U2 AT = true ∧ (T : ZMod M1) = P8 (tC c b) ∧ (U0 : ZMod M1) = P8 (uC c b 0) ∧
       (U1 : ZMod M1) = P8 (uC c b 1) ∧ (U2 : ZMod M1) = P8 (uC c b 2) ∧ (AT : ZMod M1) = P8 fun r => |tC c b r| := by
-  have e : ((Nat.mul S one8 : ℕ) : ZMod M1) = P8 fun _ => 16384 := by rw [const_cast]; unfold S; norm_num
-  have x : ((lx (Nat.add b.x0 nS) (Nat.add b.x1 nS) : ℕ) : ZMod M1) = P8 (cx b.x0 b.x1) := lx_cast (nS_cast b.x0) (nS_cast b.x1)
-  have y : ((ly (Nat.add b.y0 nS) (Nat.add b.y1 nS) : ℕ) : ZMod M1) = P8 (cy b.y0 b.y1) := ly_cast (nS_cast b.y0) (nS_cast b.y1)
-  have z : ((lz (Nat.add b.z0 nS) (Nat.add b.z1 nS) : ℕ) : ZMod M1) = P8 (cz b.z0 b.z1) := lz_cast (nS_cast b.z0) (nS_cast b.z1)
-  have d : ∀ x : ℕ, ((dist x S : ℕ) : ZMod M1) = ((|(x : ℤ) - 16384| : ℤ) : ZMod M1) := fun x => by
-    have := dist_cast x S; rw [show ((S : ℕ) : ℤ) = 16384 from rfl] at this; rw [← this]; push_cast; rfl
+  have e : ((Nat.mul den one8 : ℕ) : ZMod M1) = P8 fun _ => 16384 := by rw [const_cast]; unfold den; norm_num
+  have x : ((lx (Nat.add b.x0 negDen) (Nat.add b.x1 negDen) : ℕ) : ZMod M1) = P8 (cx b.x0 b.x1) := lx_cast (negDen_cast b.x0) (negDen_cast b.x1)
+  have y : ((ly (Nat.add b.y0 negDen) (Nat.add b.y1 negDen) : ℕ) : ZMod M1) = P8 (cy b.y0 b.y1) := ly_cast (negDen_cast b.y0) (negDen_cast b.y1)
+  have z : ((lz (Nat.add b.z0 negDen) (Nat.add b.z1 negDen) : ℕ) : ZMod M1) = P8 (cz b.z0 b.z1) := lz_cast (negDen_cast b.z0) (negDen_cast b.z1)
+  have d : ∀ x : ℕ, ((dist x den : ℕ) : ZMod M1) = ((|(x : ℤ) - 16384| : ℤ) : ZMod M1) := fun x => by
+    have := dist_cast x den; rw [show ((den : ℕ) : ℤ) = 16384 from rfl] at this; rw [← this]; push_cast; rfl
   unfold lins at h
   interval_cases c
   · exact ⟨_, _, _, _, _, h, e, x, y, z, e⟩
@@ -190,10 +196,14 @@ theorem Fz_bd {w : ℕ → ℕ → ℕ → ℤ} {h : ℕ → ℤ} {M t u0 u1 u2 
   have q := abs_le.mp hh
   have w' := fun i l => abs_le.mp (hw i l)
   have two : ∀ {g : ℤ} {a b : ℤ}, |a| ≤ 16384 → |b| ≤ 16384 → |g| ≤ 2 ^ 43 * M → |a * b * g| ≤ 16384 * 16384 * (2 ^ 43 * M) := fun ha hb hg => abs_mul_le (abs_mul_le ha hb) hg
-  have e0 := abs_le.mp (two bt bt (show |w 0 0 v + (w 1 1 v + w 2 2 v) + -h v| ≤ 2 ^ 43 * M by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
-  have e1 := abs_le.mp (two b0 b0 (show |w 0 0 v + -(w 1 1 v + w 2 2 v) + (-h v + -1)| ≤ 2 ^ 43 * M by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
-  have e2 := abs_le.mp (two b1 b1 (show |w 1 1 v + -(w 0 0 v + w 2 2 v) + (-h v + -1)| ≤ 2 ^ 43 * M by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
-  have e3 := abs_le.mp (two b2 b2 (show |w 2 2 v + -(w 0 0 v + w 1 1 v) + (-h v + -1)| ≤ 2 ^ 43 * M by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
+  have e0 := abs_le.mp (two bt bt (show |w 0 0 v + (w 1 1 v + w 2 2 v) + -h v| ≤ 2 ^ 43 * M by
+    rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
+  have e1 := abs_le.mp (two b0 b0 (show |w 0 0 v + -(w 1 1 v + w 2 2 v) + (-h v + -1)| ≤ 2 ^ 43 * M by
+    rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
+  have e2 := abs_le.mp (two b1 b1 (show |w 1 1 v + -(w 0 0 v + w 2 2 v) + (-h v + -1)| ≤ 2 ^ 43 * M by
+    rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
+  have e3 := abs_le.mp (two b2 b2 (show |w 2 2 v + -(w 0 0 v + w 1 1 v) + (-h v + -1)| ≤ 2 ^ 43 * M by
+    rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
   have m : ∀ i l i' l', |w i l v + -w i' l' v| ≤ 2 ^ 43 * M := fun i l i' l' => by rw [abs_le]; constructor <;> linarith [(w' i l).1, (w' i l).2, (w' i' l').1, (w' i' l').2]
   have p : ∀ i l i' l', |w i l v + w i' l' v| ≤ 2 ^ 43 * M := fun i l i' l' => by rw [abs_le]; constructor <;> linarith [(w' i l).1, (w' i l).2, (w' i' l').1, (w' i' l').2]
   have e4 := abs_le.mp (two bt b0 (m 2 1 1 2)); have e5 := abs_le.mp (two bt b1 (m 0 2 2 0)); have e6 := abs_le.mp (two bt b2 (m 1 0 0 1))
@@ -209,7 +219,7 @@ theorem test2_spec {c ex W00 W11 W22 W01 W10 W02 W20 W12 W21 nh : ℕ} {b : Box}
     (hnh : (nh : ZMod M1) = P4 fun v => -h v) (e : ℕ → ℕ → ℤ) (he : (ex : ZMod M1) = P32 e)
     {M E : ℤ} (hM : 1 ≤ M)
     (bw : ∀ i l, ∀ v < 4, |w i l v| ≤ 2 ^ 37 * M) (bh : ∀ v < 4, |h v| ≤ 2 ^ 42 * M) (be : ∀ r < 8, ∀ v < 4, |e r v| ≤ E) (hE : 2 ^ 90 * M + E < 2 ^ top)
-    (H : test2 c (Nat.add b.x0 nS) (Nat.add b.x1 nS) (Nat.add b.y0 nS) (Nat.add b.y1 nS) (Nat.add b.z0 nS) (Nat.add b.z1 nS) ex W00 W11 W22 W01 W10 W02 W20 W12 W21 nh
+    (H : test2 c (Nat.add b.x0 negDen) (Nat.add b.x1 negDen) (Nat.add b.y0 negDen) (Nat.add b.y1 negDen) (Nat.add b.z0 negDen) (Nat.add b.z1 negDen) ex W00 W11 W22 W01 W10 W02 W20 W12 W21 nh
       (Nat.add nh (Nat.mul N1 one4)) = true) :
     (∀ v < 4, (c ≠ 1 → w 0 0 v - w 1 1 v - w 2 2 v - h v - 1 ≤ 0) ∧ (c ≠ 2 → w 1 1 v - w 0 0 v - w 2 2 v - h v - 1 ≤ 0) ∧
       (c ≠ 3 → w 2 2 v - w 0 0 v - w 1 1 v - h v - 1 ≤ 0)) ∧
@@ -259,7 +269,7 @@ theorem test2_spec {c ex W00 W11 W22 W01 W10 W02 W20 W12 W21 nh : ℕ} {b : Box}
   · refine nn_spec (f := fun r v => e r v + 32768 * Fz w h (tC c b r) (uC c b 0 r) (uC c b 1 r) (uC c b 2 r) v) ?_ (fun r hr v hv => ?_) H
     · unfold quad
       simp only [natAdd, natMul, Nat.cast_add, Nat.cast_mul, Nat.cast_ofNat, sb_cast, h00, h11, h22, h01, h10, h02, h20, h12, h21, hnh, hnu, he, P.tt, P.t0, P.t1, P.t2, P.a00, P.a01, P.a02,
-        P.a11, P.a12, P.a22, P4_add, P4_neg, P8_mul, P32_add, P32_two, P32_S2]
+        P.a11, P.a12, P.a22, P4_add, P4_neg, P8_mul, P32_add, P32_two, P32_den2]
       rfl
     · have d := cC_bd (c := c) o r
       have q := abs_le.mp (Fz_bd hM (fun i l => bw i l v hv) (bh v hv) d.1 (d.2 0) (d.2 1) (d.2 2))

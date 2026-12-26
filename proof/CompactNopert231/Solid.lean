@@ -1,6 +1,6 @@
 module
 
-public import Compact.Cyclic
+public import Compact.Sound
 
 @[expose] public section
 

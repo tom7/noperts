@@ -33,11 +33,11 @@ variable [Lane]
 /-! ### Reading the contacts -/
 
 /-- The digits are large enough for the solid. -/
-def _root_.Compact.Solid.Fits (P : Solid) : Prop := 2 ^ 90 * (P.m + P.unit) < 2 ^ top
+def _root_.Compact.Solid.DigitsOK (P : Solid) : Prop := 2 ^ 90 * (P.m + P.unit) < 2 ^ top
 
-theorem _root_.Compact.Solid.Fits.lt_top (h : P.Fits) : 90 < top := by
+theorem _root_.Compact.Solid.DigitsOK.lt_top (h : P.DigitsOK) : 90 < top := by
   have := P.m_pos
-  unfold Solid.Fits at h
+  unfold Solid.DigitsOK at h
   exact (Nat.pow_lt_pow_iff_right (a := 2) (by norm_num)).mp (by omega)
 
 /-- What the checker has read: at the place `s` there is the vector `γ · s` for the vertex number `idx s`. The places from 1 to `j` are free, and `D` are the digits that follow. -/
@@ -306,7 +306,8 @@ theorem maxes_pk {B : ℕ} (hB : B ≤ 2 ^ top) : ∀ (k : ℕ) (g : ℕ → ℕ
       · have := (le_max_left _ _).trans (le i hi (j - 2 ^ k) (by rw [pow_succ] at hj; omega))
         rwa [show 32 * 2 ^ k + (32 * (j - 2 ^ k) + i) = 32 * j + i by omega] at this
 
-theorem supp_spec (hQ : Q.Small) (hne : Q.pts ≠ []) (hm : 0 < Q.m) (hT : 2 ^ 42 * Q.m < 2 ^ top) {d : ℕ → ℕ → ℕ → ℤ} (hd : ∀ i, ∀ s < 8, ∀ v < 4, |d i s v| < 2 ^ 34) (h0 : ∀ i v, ∑ s ∈ range 8, d i s v = 0) :
+theorem supp_spec (hQ : Q.Small) (hne : Q.pts ≠ []) (hm : 0 < Q.m) (hT : 2 ^ 42 * Q.m < 2 ^ top) {d : ℕ → ℕ → ℕ → ℤ} (hd : ∀ i, ∀ s < 8, ∀ v < 4, |d i s v| < 2 ^ 34)
+    (h0 : ∀ i v, ∑ s ∈ range 8, d i s v = 0) :
     ∃ m : ℕ → ℕ → ℤ, (∀ s < 8, ∀ v < 4, ∀ y ∈ Q.pts, d 0 s v * coord 0 y + d 1 s v * coord 1 y + d 2 s v * coord 2 y ≤ m s v) ∧
       (∀ v < 4, |∑ s ∈ range 8, m s v| ≤ 2 ^ 42 * Q.m) ∧
       ((Nat.mul N1 (Nat.add (supp Q (dg (d 0)) (dg (d 1)) (dg (d 2))) (hoff Q)) : ℕ) : ZMod M1) = P4 fun v => -∑ s ∈ range 8, m s v := by

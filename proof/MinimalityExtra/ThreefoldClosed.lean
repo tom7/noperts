@@ -443,8 +443,8 @@ theorem hasInwardMotion_of_free (H : ClosedRange a b r s h) {l : ℝ} (hl : r * 
     exact div_neg_of_neg_of_pos h1 (by positivity)
 end ClosedRange
 
-/-- If the checker accepts the two trees, then the solids with `0 < g ≤ 1`, `0 ≤ s ≤ 1` are locally Rupert, for all `β`. -/
-theorem isLocallyRupert_of_check_closed {T₁ T₂ : Tree} (h₁ : check true T₁ (root true) = true) (h₂ : check false T₂ (root false) = true)
+/-- If there are witnesses in both charts, then the solids with `0 < g ≤ 1`, `0 ≤ s ≤ 1` are locally Rupert, for all `β`. -/
+theorem isLocallyRupert_of_witnesses_closed (h₁ : HasWitnesses true) (h₂ : HasWitnesses false)
     {V : Finset ℝ³} {g β s h : ℝ} (hg : 0 < g) (hg1 : g ≤ 1) (hs : 0 ≤ s) (hs1 : s ≤ 1) (hh : 0 < h)
     (hV : ConvexIndependent ℝ ((↑) : V → ℝ³)) (hi : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty)
     (hS : convexHull ℝ (V : Set ℝ³) = sevenFaces g β s h) : IsLocallyRupert V := by
@@ -458,16 +458,14 @@ theorem isLocallyRupert_of_check_closed {T₁ T₂ : Tree} (h₁ : check true T�
       Free (mkPar a b r s) l W fr → IsLocallyRupert V := by
     intro a b r l W fr H e1 e2 hl hF
     exact (H.hasInwardMotion_of_free hl hF hV hi (by rw [e1, e2]; exact hS)).isLocallyRupert
-  have hc := check_sound (first := true) (g := g) (B' := β / (1 + s)) (s := s) (l := h * h / (1 + h * h)) (by positivity) hs T₁ _
-    (mem_root_true hg.le hg1 (by positivity) ((div_le_one hs0).2 hst) hs hs1 (by positivity)
-      ((div_le_one (by positivity)).2 (by linarith))) h₁
+  have hc := h₁ g (β / (1 + s)) s (h * h / (1 + h * h)) hg.le hg1 (by positivity) ((div_le_one hs0).2 hst) hs hs1 (by positivity)
+    ((div_le_one (by positivity)).2 (by linarith))
   rw [div_mul_cancel₀ _ hs0.ne'] at hc
   rcases hc with ⟨-, hsm⟩ | ⟨W, fr, hF⟩
   · set r := g + β with hr
     have hr0 : 0 < r := by linarith
-    have hc := check_sound (first := false) (g := r) (B' := β / r) (s := s) (l := h * h / (r * r + h * h)) (by positivity) hs T₂ _
-      (mem_root_false hr0.le hsm (by positivity) ((div_le_one hr0).2 (by linarith)) hs hs1 (by positivity)
-        ((div_le_one (by positivity)).2 (by nlinarith))) h₂
+    have hc := h₂ r (β / r) s (h * h / (r * r + h * h)) hr0.le hsm (by positivity) ((div_le_one hr0).2 (by linarith)) hs hs1 (by positivity)
+      ((div_le_one (by positivity)).2 (by nlinarith))
     rcases hc with ⟨hc, -⟩ | ⟨W, fr, hF⟩
     · exact absurd hc (by decide)
     · have e1 : r * (1 - β / r) = g := by field_simp; linarith

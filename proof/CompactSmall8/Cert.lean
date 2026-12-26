@@ -42,20 +42,16 @@ theorem cover_0_0 : Covered (solid.chart 0).vert .none regions 0 root :=
           (.split 4
             part_0_0_3
             (.split 0
-              (.split 3
-                (.split 4
-                  part_0_0_4
-                  part_0_0_5)
-                part_0_0_6)
-              part_0_0_7))))
+              part_0_0_4
+              part_0_0_5))))
       (.split 2
-        part_0_0_8
-        part_0_0_9))
+        part_0_0_6
+        part_0_0_7))
     (.split 1
       (.split 2
-        part_0_0_10
-        part_0_0_11)
-      part_0_0_12))
+        part_0_0_8
+        part_0_0_9)
+      part_0_0_10))
 
 theorem cover_0_1 : Covered (solid.chart 0).vert .none regions 1 root :=
   (.split 0

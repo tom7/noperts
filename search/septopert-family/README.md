@@ -55,7 +55,7 @@ one box can be as large as 8 cubes. A rule can serve many cones.
   smaller ones.
 - At the end it chooses few rules that serve all cones, and unites rules where
   one can serve the cones of two.
-- What decides that a rule serves a cone is the test of the Lean checker, in
+- What decides that a rule serves a cone is the same test as in Lean, in
   exact integers.
 
 The kernel keeps all numbers of a theorem in memory. So each file has several

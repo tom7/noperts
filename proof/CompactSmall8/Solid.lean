@@ -23,7 +23,7 @@ def solid : Solid where
   solid := by decide
 
 /-- The poses that are left to another proof. -/
-def regions : List Region := [cube 776]
+def regions : List Region := [Region.cube 776]
 
 end CompactSmall8
 

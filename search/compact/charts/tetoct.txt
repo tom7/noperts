@@ -26,4 +26,4 @@ loose 5 6
 loose 6 5
 # These are inside the shadow.
 unused 0 3
-lean M Tetra.TestsM c
+lean M Tetra.TestsMirror c
