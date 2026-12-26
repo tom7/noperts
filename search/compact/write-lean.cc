@@ -271,6 +271,7 @@ static bool IsIcosahedral(const Solid &solid) {
       {0, 55, 89}, {0, 55, -89}, {89, 0, 55},
       {-89, 0, 55}, {55, 89, 0}, {55, -89, 0}} &&
     solid.cell_bounds == std::vector<int64_t>(6, 34) &&
+    solid.cell_reflections.empty() &&
     solid.view_domain == std::vector<Int3>{
       {0, 1, 0}, {0, 0, 1}, {34, -89, -55}};
 }
@@ -282,6 +283,9 @@ static std::string SymmetryName(const Solid &solid) {
     CHECK(IsIcosahedral(solid)) << "This symmetry isn't defined in Lean.";
     return ".icosa";
   }
+  // `flip` lines
+  CHECK(solid.reflection_bounds.empty())
+    << "This symmetry isn't defined in Lean.";
   return solid.num_rotation_charts == 1 ? ".td" : ".s3";
 }
 
