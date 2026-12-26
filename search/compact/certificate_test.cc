@@ -32,10 +32,23 @@ static void TestWidth() {
   CHECK(SignedWidth(8) == 5);
 }
 
+static void TestFitsFormat() {
+  Witness witness;
+  for (int s = 0; s < MAX_STORED_CONTACTS; s++) {
+    witness.contacts.push_back({s, {1, 0, -32768}});
+  }
+  CHECK(FitsFormat(witness));
+  witness.contacts.push_back({MAX_STORED_CONTACTS, {1, 0, 0}});
+  CHECK(!FitsFormat(witness));
+  witness.contacts = {{0, {32768, 0, 0}}};
+  CHECK(!FitsFormat(witness));
+}
+
 // A split with a leaf of each kind.
 static void TestTree() {
-  for (int num_vertices : {7, 8, 14, 64}) {
+  for (int num_vertices : {7, 8, 14, 64, 92}) {
     Solid solid;
+    solid.support_as_list = num_vertices > 14;
     solid.vertices.assign(num_vertices, Int3{0, 0, 0});
     solid.cell_axes = {{1, 1, 1}};
     solid.cell_bounds = {1};
@@ -112,6 +125,7 @@ int main(int argc, char **argv) {
   ANSI::Init();
   TestBits();
   TestWidth();
+  TestFitsFormat();
   TestTree();
   TestSparseMultipliers();
   Print("OK\n");

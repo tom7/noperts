@@ -61,6 +61,7 @@ struct Problem {
   std::vector<std::array<int64_t, 4>> improper;
   // The bounds of the axes: |a.u| <= bound |t|.
   std::vector<int64_t> bounds;
+  bool support_as_list = false;
   bool symmetric = false;
   // Only the views with q <= p.
   bool ordered = false;
@@ -154,6 +155,11 @@ static Problem ReadProblem(const std::string &filename) {
       CHECK(words.size() == 4) << line;
       problem.lists.back().push_back(
           {BigInt(words[1]), BigInt(words[2]), BigInt(words[3])});
+      continue;
+    }
+    if (words[0] == "supports") {
+      CHECK(words.size() == 2 && (words[1] == "list" || words[1] == "mask"));
+      problem.support_as_list = words[1] == "list";
       continue;
     }
     if (words[0] == "list") {
@@ -256,10 +262,23 @@ class TreeReader {
         leaf.slope = (int)Number(4);
       }
       const int num = (int)problem.lists[0].size();
-      std::vector<bool> used;
-      for (int s = 0; s < num; s++) used.push_back(Number(1) == 1);
       int index_width = 0;
       while ((1 << index_width) < num) index_width++;
+      std::vector<bool> used(num, false);
+      if (problem.support_as_list) {
+        // Increasing indices.
+        const int count = (int)Number(3);
+        for (int k = 0, least = 0; k < count; k++) {
+          const int s = (int)Number(index_width);
+          CHECK(s >= least && s < num) << "Bad vertex.";
+          used[s] = true;
+          least = s + 1;
+        }
+      } else {
+        for (int s = 0; s < num; s++) used[s] = Number(1) == 1;
+      }
+      // Lean allows eight contacts.
+      CHECK(std::count(used.begin(), used.end(), true) <= 7);
       const int last = (int)Number(index_width);
       CHECK(last < num);
       const int width = (int)Number(4) + 1;

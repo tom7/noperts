@@ -7,6 +7,7 @@
 //                         and the next two keywords describe the group
 //   cell A B C K          |(A, B, C) . u| <= K |t|
 //   domain A B C          0 <= A + B p + C q for the views
+//   supports list         see below; "mask" if this line is absent
 //   multiplier_unit K     see below; 1 if this line is absent
 //   vertex X Y Z          of any size
 //   list                  the vertices that follow are another list, see below
@@ -72,6 +73,11 @@ struct Solid {
   // coordinates the multipliers wouldn't fit the format otherwise. It should be
   // about 1/7 of the largest coordinate.
   int64_t multiplier_unit = 1;
+
+  // How a certificate stores the vertices of a witness: as a mask with a digit
+  // for each vertex of the solid, or their number and then their indices, in
+  // increasing order. The mask is shorter if there are at most 14 vertices.
+  bool support_as_list = false;
 
   // With symmetries, one only has to exclude the poses in a cell, those
   // whose rotation has the largest trace among the equivalent ones:

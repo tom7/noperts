@@ -152,6 +152,11 @@ Solid ParseSolid(std::string_view contents) {
       CHECK(fields.size() == 2) << line;
       SetSymmetry(fields[1], &solid);
 
+    } else if (keyword == "supports") {
+      CHECK(fields.size() == 2 && (fields[1] == "list" || fields[1] == "mask"))
+        << line;
+      solid.support_as_list = fields[1] == "list";
+
     } else if (keyword == "multiplier_unit") {
       solid.multiplier_unit = ParseIntegers(fields, 1)[0];
       CHECK(solid.multiplier_unit > 0);
