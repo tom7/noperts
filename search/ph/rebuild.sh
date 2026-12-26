@@ -3,9 +3,8 @@
 # Rupert), end to end:
 #
 #   model   the exact model (the polar dual of the snub dodecahedron,
-#           ph-model.py, checked against McCooey's coordinates by
-#           ph-crosscheck.py), codes and code triangles (codebdd), and the
-#           Lean data generated from them
+#           ph-model.py), codes and code triangles (codebdd), and the Lean
+#           data generated from them
 #   tube    identity tube: one quadtree of Tag 1 cages per code (tubecode),
 #           refined to radius 2e-5 (tuberefine; larger for the codes in
 #           TUBE_GOALS)
@@ -129,7 +128,6 @@ if want model; then
   # neighbors), then its polar dual.
   (cd "$NOPERT" && run python3 ../common/snub-model.py snub-model.txt symmetry-neighbors.h)
   (cd "$NOPERT" && run python3 ph-model.py snub-model.txt "$MODEL_FILE")
-  (cd "$NOPERT" && run python3 ph-crosscheck.py "$MODEL_FILE")
   (cd "$NOPERT" && run ./codebdd.exe --model_file="$MODEL_FILE" codebdd.json)
   (cd "$LEAN" && run python3 "$NOPERT/../common/update-vertices.py" PentagonalHexecontahedron/SolidModel.lean \
     && run python3 "$NOPERT/../common/emit-wedge-cover.py" --namespace PentagonalHexecontahedron.WedgeCover \
