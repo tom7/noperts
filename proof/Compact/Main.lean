@@ -15,8 +15,8 @@ certificate can be cut into parts for smaller boxes, with a theorem for each par
 * `isNopert_of_covered`: a solid with all permutations of the coordinates as symmetries is a nopert, if its four root boxes are covered and if no pose of the regions is a
   passage. For a solid with all symmetries of the tetrahedron (`isNopert_of_covered_td`) there is one root box. Both are cases of one theorem about a `Symmetry`;
   `handled_of_fits` is the statement for fits with contact. The regions of `SpecialCharts.lean` and `TetraViews.lean` have local charts, with certificates of their own.
-* `exists_small_rotation`: for a solid without symmetries there are twelve root boxes, four for each view chart, and the region is a small cube of rotations. If they are
-  covered, a shadow fits into a shadow, also with contact, only if the relative rotation is in this cube. `Robust.lean` has the form for robust noperts.
+* `exists_region`: for a solid without symmetries there are twelve root boxes, four for each view chart, and the regions are small sets of rotations. If they are covered, a
+  shadow fits into a shadow, also with contact, only if the relative rotation is in one of these sets. `Robust.lean` has the form for robust noperts.
 
 `Shadow.lean` relates `P.verts` to other definitions of the vertices, and `Similar.lean` treats a solid in another frame or scale.
 -/
@@ -76,38 +76,51 @@ theorem isNopert_of_covered_td (P : Solid) (hP : P.HasSymmetry .td) {T : List Re
 
 /-! ### Without symmetries -/
 
-/-- **Fits of a solid without symmetries.** For each fit, also with contact, the relative rotation has a quaternion `(1, w)` with `|w i| ≤ 1 / k`. -/
-theorem exists_small_rotation {P : Solid} {k : ℕ} (hk : 0 < k) (H : ∀ i < 3, ∀ c < 4, Covered (P.chart i).vert .none [cube k] c root) {n : Fin 3 → ℝ} (hn : n ≠ 0)
+/-- **Fits of a solid without symmetries.** For each fit, also with contact, the relative rotation is the identity or in a region of a view chart. There the coordinates are shifted. -/
+theorem exists_region {P : Solid} {T : ℕ → List Region} (H : ∀ i < 3, ∀ c < 4, Covered (P.chart i).vert .none (T i) c root) {n : Fin 3 → ℝ} (hn : n ≠ 0)
     {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM (· ≤ ·) P.vert n R) :
-    ∃ w : Fin 3 → ℝ, (∀ i, |w i| ≤ 1 / k) ∧ qsq 1 w • R = turnMat 1 w := by
+    ∃ (i : Fin 3) (w : Fin 3 → ℝ), (w = 0 ∨ ∃ A ∈ T i, ∃ p q, InRegion A p q w) ∧ qsq 1 w • R = turnMat 1 (w ∘ (shift i).symm) := by
   obtain ⟨i, p, q, hp, hq, c, hc, x, y, z, hx, hy, hz, hpos, hf, hQ⟩ := exists_pose_chart homogeneous_le hn hR h
-  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
   -- the same in the view chart
-  obtain ⟨w, hw, hQ⟩ : ∃ w : Fin 3 → ℝ, (∀ i, |w i| ≤ 1 / k) ∧ qsq 1 w • R.submatrix (shift i) (shift i) = turnMat 1 w := by
-    rcases H i i.2 c hc p q x y z (inBox_root hp hq hx hy hz) ⟨fun h => absurd h (by decide), fun _ h => absurd h List.not_mem_nil⟩ hf with h0 | ⟨h1, A, hA, -, hrot⟩
+  obtain ⟨w, hw, hQ⟩ : ∃ w : Fin 3 → ℝ, (w = 0 ∨ ∃ A ∈ T i, ∃ p q, InRegion A p q w) ∧ qsq 1 w • R.submatrix (shift i) (shift i) = turnMat 1 w := by
+    rcases H i i.2 c hc p q x y z (inBox_root hp hq hx hy hz) ⟨fun h => absurd h (by decide), fun _ h => absurd h List.not_mem_nil⟩ hf with h0 | ⟨h1, A, hA, hin⟩
     · rw [h0] at hQ hpos
       generalize tq c 1 x y z = t at hQ hpos
       have ht : t ^ 2 ≠ 0 := by simpa [qsq] using hpos.ne'
-      refine ⟨0, fun i => by simp, ?_⟩
+      refine ⟨0, Or.inl rfl, ?_⟩
       have e : turnMat t 0 = t ^ 2 • turnMat 1 0 := by ext a b; fin_cases a <;> fin_cases b <;> simp [turnMat]
       refine smul_right_injective _ ht ?_
       simp only [← e, ← hQ, smul_smul]
       simp [qsq]
     · rw [h1] at hQ
-      rw [List.mem_singleton.mp hA] at hrot
-      refine ⟨uv c 1 x y z, fun i => ?_, hQ⟩
+      exact ⟨uv c 1 x y z, Or.inr ⟨A, hA, p, q, hin⟩, hQ⟩
+  -- back to the coordinates of the solid
+  refine ⟨i, w, hw, ?_⟩
+  have ew : w = (w ∘ (shift i).symm) ∘ shift i := by funext j; simp
+  rw [ew, turnMat_shift, ← ew] at hQ
+  ext a b
+  simpa using congrFun (congrFun hQ ((shift i).symm a)) ((shift i).symm b)
+
+/-- If the region is a cube in each view chart, the relative rotation has a quaternion `(1, w)` with `|w i| ≤ 1 / k`. -/
+theorem exists_small_rotation {P : Solid} {k : ℕ} (hk : 0 < k) (H : ∀ i < 3, ∀ c < 4, Covered (P.chart i).vert .none [cube k] c root) {n : Fin 3 → ℝ} (hn : n ≠ 0)
+    {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM (· ≤ ·) P.vert n R) :
+    ∃ w : Fin 3 → ℝ, (∀ i, |w i| ≤ 1 / k) ∧ qsq 1 w • R = turnMat 1 w := by
+  obtain ⟨i, w, hw, hQ⟩ := exists_region (T := fun _ => [cube k]) H hn hR h
+  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+  have b : ∀ j, |w j| ≤ 1 / k := by
+    rcases hw with rfl | ⟨A, hA, p, q, -, hrot⟩
+    · intro j; simp
+    · rw [List.mem_singleton.mp hA] at hrot
       simp only [cube, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] at hrot
       obtain ⟨r0, r1, r2⟩ := hrot
       have e : ∀ a : ℝ, |(k : ℝ) * a| ≤ 1 → |a| ≤ 1 / k := fun a h => by
         rw [abs_mul, abs_of_pos hk'] at h; rwa [le_div_iff₀ hk', mul_comm]
-      fin_cases i
+      intro j
+      fin_cases j
       exacts [e _ (by simpa using r0), e _ (by simpa using r1), e _ (by simpa using r2)]
-  -- back to the coordinates of the solid
-  refine ⟨w ∘ (shift i).symm, fun j => hw _, ?_⟩
+  refine ⟨w ∘ (shift i).symm, fun j => b _, ?_⟩
   have ew : w = (w ∘ (shift i).symm) ∘ shift i := by funext j; simp
-  rw [ew, turnMat_shift, qsq_shift] at hQ
-  ext a b
-  simpa using congrFun (congrFun hQ ((shift i).symm a)) ((shift i).symm b)
+  rw [← hQ, ← qsq_shift 1 (w ∘ (shift i).symm) i, ← ew]
 
 end Compact
 
