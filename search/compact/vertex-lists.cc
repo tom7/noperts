@@ -9,7 +9,8 @@
 //   W_j = sum_i m_i C_i + d C_j,        j = 0, ..., k - 1.
 //
 // If b_j (d + sum_i m_i) > m_j sum_i b_i for each j, then V is a combination
-// of the W_j with positive weights. So m has to be nearly proportional to b.
+// of the W_j with positive weights. (With < instead if d + sum_i m_i < 0.) So m
+// has to be nearly proportional to b.
 // It isn't possible with fewer than k lists. The numbers b, m and d are
 // constants below. The program computes the C_i, with exact arithmetic, and
 // checks that they are integers. It doesn't check the inequalities; that is a
@@ -232,6 +233,24 @@ Number Over(int64_t denominator, const std::array<int64_t, DEGREE> &c) {
   return result;
 }
 
+// The lists W_j. The parts are the entries of the C_i, for each vertex and
+// coordinate.
+template<size_t N>
+void PrintLists(const std::vector<std::array<std::array<int64_t, N>, 3>> &parts,
+                const std::array<int64_t, N> &m, int64_t d) {
+  for (size_t j = 0; j < N; j++) {
+    if (j > 0) Print("list\n");
+    for (const auto &part : parts) {
+      Int3 w = {0, 0, 0};
+      for (int axis = 0; axis < 3; axis++) {
+        for (size_t i = 0; i < N; i++) w[axis] += m[i] * part[axis][i];
+        w[axis] += d * part[axis][j];
+      }
+      Print("vertex {} {} {}\n", w[0], w[1], w[2]);
+    }
+  }
+}
+
 // The solids with the rotations of the icosahedron.
 void WriteIcosahedral(std::string_view name, const std::vector<Point> &vertices,
                       const Combination &combination) {
@@ -252,7 +271,6 @@ void WriteIcosahedral(std::string_view name, const std::vector<Point> &vertices,
         "domain 0 0 1\n"
         "domain 34 -89 -55\n\n", name);
 
-  // The entries of C_i, for each vertex and coordinate.
   std::vector<std::array<std::array<int64_t, DEGREE>, 3>> parts;
   for (const Point &v : vertices) {
     parts.emplace_back();
@@ -267,19 +285,68 @@ void WriteIcosahedral(std::string_view name, const std::vector<Point> &vertices,
     }
   }
 
-  for (int j = 0; j < DEGREE; j++) {
-    if (j > 0) Print("list\n");
-    for (const auto &part : parts) {
-      Int3 w = {0, 0, 0};
-      for (int axis = 0; axis < 3; axis++) {
-        for (int i = 0; i < DEGREE; i++) {
-          w[axis] += combination.m[i] * part[axis][i];
-        }
-        w[axis] += combination.d * part[axis][j];
-      }
-      Print("vertex {} {} {}\n", w[0], w[1], w[2]);
+  PrintLists(parts, combination.m, combination.d);
+}
+
+// The vertices of the snub cube are the permutations of (+-1, +-1/t, +-t) for
+// the root t of t^3 = t^2 + t + 1 near 1.839, with an odd number of minus signs
+// for even permutations, and an even number for odd ones. We take the basis
+// b = (1, 1/t, -t).
+void WriteSnubCube() {
+  Print("# The snub cube, which has irrational vertices. These are three lists "
+        "of integer\n"
+        "# vertices; a multiple of the true list is a convex combination of "
+        "them. The\n"
+        "# walls and the domain follow from its 24 rotations.\n"
+        "symmetry data\n"
+        "supports list\n"
+        "cell 1 1 1 1\n"
+        "cell -1 1 1 1\n"
+        "cell 1 -1 1 1\n"
+        "cell 1 1 -1 1\n"
+        "cell 70 0 0 29\n"
+        "cell 0 70 0 29\n"
+        "cell 0 0 70 29\n"
+        "multiplier_unit 5000\n"
+        "domain 0 0 1\n"
+        "domain 0 1 -1\n\n"
+        "# Near the poses where two different shadows touch, and none of them "
+        "has room:\n"
+        "# these have charts (../charts/snub-cube.field).\n"
+        "region charts\n"
+        "view -1 4 0\n"
+        "view 1 -2 0\n"
+        "view 0 0 1\n"
+        "view 5 0 -256\n"
+        "rot 64 0 0 1\n"
+        "rot 0 64 0 1\n"
+        "row 73295 -230400 0 0 0 262144\n"
+        "row -63055 230400 0 0 0 -262144\n\n");
+
+  std::vector<std::array<std::array<int64_t, 3>, 3>> parts;
+  // The number in each coordinate.
+  std::array<int, 3> order = {0, 1, 2};
+  do {
+    int inversions = 0;
+    for (int i = 0; i < 3; i++) {
+      for (int j = i + 1; j < 3; j++) inversions += order[i] > order[j];
     }
-  }
+    for (int s0 : {1, -1}) {
+      for (int s1 : {1, -1}) {
+        const int product = inversions % 2 == 0 ? -1 : 1;
+        const std::array<int, 3> signs = {s0, s1, s0 * s1 * product};
+        std::array<std::array<int64_t, 3>, 3> part = {};
+        for (int axis = 0; axis < 3; axis++) {
+          part[axis][order[axis]] = order[axis] == 2 ? -signs[axis] :
+            signs[axis];
+        }
+        parts.push_back(part);
+      }
+    }
+  } while (std::next_permutation(order.begin(), order.end()));
+  CHECK(parts.size() == 24);
+
+  PrintLists<3>(parts, {565435, 307420, -1040002}, 5);
 }
 
 // Nopert #231 has 20 vertices: four seeds, turned by multiples of 72 degrees
@@ -441,6 +508,9 @@ int main(int argc, char **argv) {
               Over(62, {8, 22, 1, -5, -3, 15})},
         .m = {-693701, 306782, 404357, -1122432, 883302, 1182734},
         .d = 5});
+
+  } else if (name == "snub-cube") {
+    WriteSnubCube();
 
   } else if (name == "nopert231") {
     WriteNopert231();

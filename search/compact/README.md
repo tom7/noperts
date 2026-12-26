@@ -36,7 +36,7 @@ With `symmetry tetrahedral` there are 16 inequalities for the cell; see `SetSymm
 ## Local charts
 
 Next to a few special views the boxes of the main cover would never end, because the first order of the inequality vanishes at the identity. These regions (`region` in
-the solid's file) are covered with charts, which have other coordinates. `chart-spec.h` explains them and the format of `charts/*.txt`; `chart.h` has the inequality of
+the solid's file; a `row` line lets the rotations of the region depend on the view) are covered with charts, which have other coordinates. `chart-spec.h` explains them and the format of `charts/*.txt`; `chart.h` has the inequality of
 a leaf. A leaf excludes also the fits with contact, except for the identity.
 
 * `chart-main.cc` The main program (`./charts.exe`). `chart-search.h` finds the tree of a chart by rollout, like `rollout.h`.
@@ -133,7 +133,7 @@ the test for all six; then it holds for the true solid. The rotations of the ico
 | snub dodecahedron | 2,742 | 0.26 million | 1 min | 0.11 MB | 0.5 min |
 | pentagonal hexecontahedron | 3,243 | 0.29 million | 1.3 min | 0.15 MB | 1.3 min |
 
-These certificates are from an earlier version of the search program. The present one finds 2,596 and 2,894 leaves (0.26 and 0.27 million digits), in 1.6 and 3.3 minutes with 10 threads.
+These certificates are from an earlier version of the search program. The present one finds 2,727 and 2,738 leaves (0.26 million digits each), in 2 and 3 minutes with 10 threads.
 
 A leaf takes about 9 and 17 times as long to check as one of small14, because of the six lists and the many vertices, and needs more
 memory in the kernel. So the certificates are cut into 24 and 49 small files; a file needs up to 3 and 4 GB.
@@ -145,3 +145,5 @@ The 36 lists in its file are around all solids with this symmetry whose vertices
 
 The certificate has 21,653 leaves and 1.98 million binary digits. It was found with five lists, which are around the two published solids only, in 4 minutes with 6 threads. It is also valid for the 36 lists;
 a new search with these can give another one. A leaf takes about three times as long to check in the kernel as with the five lists. There are 288 files; each needs up to 4.8 GB, and all together about 10 minutes with 6 jobs.
+
+`./vertex-lists.exe nopert231` writes the lists, and checks with exact arithmetic that all these solids are positive combinations of them.

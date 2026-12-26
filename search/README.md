@@ -21,6 +21,10 @@ whatever data it writes.
 - [`nopert231/`](nopert231/): candidate #231's search
   (`nopert231/rebuild.sh`), with its history.
 
+- [`numerical-checks/`](numerical-checks/): checks of facts about the solids
+  that the proofs don't need (`make test`). They need no files from the
+  searches.
+
 Each solid's directory has its README, makefile, rebuild script, model
 files and Lean data generators, and the solid's own tools (Septopert Classic's
 and the DH's cap certificates, the DH's tie tubes, #231's `codebdd`). The

@@ -41,7 +41,7 @@ theorem pentagonalHexecontahedron_not_rupert (h : ∀ P : IModel, ¬ IsRupert P.
   - The executable checks the certificate data natively, combines it with kernel-proved soundness theorems, and constructs this proposition.
   - The trust model is the same as for `native_decide`: Lean's kernel plus the compiled evaluation of the checkers. The statement's own facts (the 92 poles, their coordinates) are decided by the kernel.
 
-The same solid is cc-lib's `PentagonalHexecontahedron()` (`geom/polyhedra.cc`, David McCooey's coordinates): `ph-crosscheck.py` recomputes McCooey's closed form to 60 digits and finds an orthogonal map taking one vertex set onto the other with mismatch 4·10⁻⁴⁰. The map is a reflection: McCooey's "laevo" form is the mirror image of the dual of Wikipedia's (and cc-lib's) snub dodecahedron. Both chiralities are covered.
+The same solid is cc-lib's `PentagonalHexecontahedron()` (`geom/polyhedra.cc`, David McCooey's coordinates): `../numerical-checks/ph-crosscheck.cc` computes McCooey's closed form and the dual to 90 digits and finds an orthogonal map taking one vertex set onto the other with mismatch below 10⁻⁹⁰. The map is a reflection: McCooey's "laevo" form is the mirror image of the dual of Wikipedia's (and cc-lib's) snub dodecahedron. Both chiralities are covered.
 
 ## Reproducing the proof
 
@@ -58,7 +58,7 @@ Prerequisites:
 
 | stage | what | time |
 |---|---|---|
-| build, model | `snub-model.py` writes the snub dodecahedron's exact model; `ph-model.py` its polar dual (`ph-model.txt`), which `ph-crosscheck.py` compares with McCooey's coordinates; `codebdd` computes the face-visibility codes and their triangles; the Lean data (vertices, the view-triangle cover, the icosahedral group and the orbits, the statement's certificates) is regenerated and Lean is built | 13 min |
+| build, model | `snub-model.py` writes the snub dodecahedron's exact model; `ph-model.py` its polar dual (`ph-model.txt`); `codebdd` computes the face-visibility codes and their triangles; the Lean data (vertices, the view-triangle cover, the icosahedral group and the orbits, the statement's certificates) is regenerated and Lean is built | 13 min |
 | tube | `tubecode` and `tuberefine` build the identity tube, one tree per code | 11 min |
 | tubepack | the tube trees become Lean packs | 1 min |
 | search | `search5d`: the 5D search over (view, relative rotation) | 66 min |
@@ -112,7 +112,7 @@ As for the snub dodecahedron (the solids share the icosahedral group and frame):
 
 The shared files are in `../common/`; the solid's own are here.
 
-- Model: `snub-model.txt` (the snub dodecahedron, from `../common/snub-model.py`), `ph-model.py`, `ph-model.txt` (its polar dual), `ph-crosscheck.py` (against McCooey's coordinates); `codebdd.cc` (codes; `rational_vertex` lines are used verbatim); `model.{h,cc}`.
+- Model: `snub-model.txt` (the snub dodecahedron, from `../common/snub-model.py`), `ph-model.py`, `ph-model.txt` (its polar dual); `codebdd.cc` (codes; `rational_vertex` lines are used verbatim); `model.{h,cc}`.
 - Identity tube: `tube.{h,cc}`, `tubecert.cc`, `tubetree.{h,cc}`, `tubecode.cc`, `tuberefine.cc`, `export-codetrees-pack.cc`.
 - 5D search and packing: `exact5d`, `geom5d`, `contacts5d`, `bounds5d`, `cert5d`, `lp5d`, `rows5d`, `solve5d`, `tubeatlas5d`; `search5d.cc`, `pack5d.cc`, `scoreboard5d.cc`; `icoprune-check.cc`.
 - Rendering: `codebdd --texture`.
