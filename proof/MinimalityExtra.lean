@@ -8225,6 +8225,65 @@ def SixTestsForRightAnglesAtTheTip : Prop :=
 
 end RightAngledTip
 
+section RightAngledTipBounds
+
+open scoped RealInnerProductSpace
+
+/-- **Two sides with a common corner slide next to a right-angled tip.** The solid is as in `SixTestsForRightAnglesAtTheTip`: It has the type of the Septopert, the outer normals of the three faces that have one vertex next to the tip have positive
+products with the edges at the tip, and the three angles at the tip are right angles. The lengths of the edges are arbitrary. As before, `R l` is the height of the vertex `x (3 + l)` over the plane of `x 0`, `x 1`, `x 2`, in units of the height of
+this plane over the tip, and `q l l / R l` is the piercing number of this vertex. For each of the six orders `i`, `j`, `k` of the edges at the tip there is one test. If it succeeds for one number `u`, then the solid is locally Rupert. The test:
+- `u` is larger than `W j * W k / S`, and smaller than `W j / (W i + W j)` and the piercing number for `i`, and `1 - u` is larger than the piercing number for `j`.
+- One inequality that is quadratic in `u`. If `q j i + q j j = 1`, then it follows from the others.
+
+For equal lengths `W j * W k / S = 1 / 3`, so the test can only succeed if a piercing number is larger than `1 / 3`. In the SeptopertM7 (right angles, equal lengths, `q l l = 2 / 7`, `q l m = 11 / 14`) all three are equal to `1 / 3`. So there is no such `u`, as it must be.
+
+Why: Look along the point with the coordinates `u` for `i` and `1 - u` for `j`, in the plane of a face at the tip, and tilt the view a little toward the third edge. The shadow is a quadrilateral. Its corners are the ends of the three edges and the vertex
+opposite to the end of the edge `j`. The two sides at the end of the edge `j` slide along themselves (`AnySlidingSidesNextToAViewIsLocallyRupert`). The end of the edge `i` moves inward because `u` is larger than `W j * W k / S`: At the view with the coordinates
+`W j * W k / S`, `W i * W k / S`, `W i * W j / S` the three ends have the same height. The last inequality says that the fourth corner moves inward, too. In `SixTestsForRightAnglesAtTheTip` the shadow is a pentagon, and the sliding sides have no common corner. -/
+def TwoSidesWithACommonCornerSlideNextToARightAngledTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ (W R : Fin 3 → ℝ) (S u : ℝ), (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → (∀ l, R l = ∑ m, q l m - 1) → S = W i * W j + W j * W k + W k * W i →
+      W j * W k < S * u → (W i + W j) * u < W j → u * R i < q i i → q j j < (1 - u) * R j →
+      W i * W j ^ 2 * (q j i + q j j - 1) * (q j i - u * R j) * (1 - u) < (1 - q j k) * (W j - (W i + W j) * u) * (R j * W j * W k * (1 - u) + (S * u - W j * W k) * q j i) →
+      IsLocallyRupert (Finset.univ.image x)
+
+/-- **Six products for right angles and equal lengths at the tip.** The solid is as in `ViewFromTheTipTriangleOfSolidThatIsNotLocallyRupert`: It has the type of the Septopert with ten triangular faces, and the outer normals of the three faces that have one
+vertex next to the tip have positive products with the edges at the tip. The three angles at the tip are right angles, and the three edges there have the same length. If the solid is not locally Rupert, then for all six orders `i`, `j`, `k` the
+vertex opposite to `i` is higher than the one opposite to `j`, in the view from the end of the edge `k` to the vertex opposite to `i`. For the SeptopertM7 (`q i i = 2 / 7`, `q i j = 11 / 14`) all six products are `1 / 4`, if the edges have the length 1.
+
+This is a condition of `ViewFromTheTipTriangleOfSolidThatIsNotLocallyRupert`. So for right angles and equal lengths, the conclusion there is true without the condition.
+
+Why: The products for `i`, `j`, `k` and for `j`, `i`, `k` have a positive sum, so one of them is positive. Suppose that the product for `i`, `j`, `k` is not positive. Together with the theorem for `j`, `i`, `k`, this says that the coordinate `i` of the vertex opposite to
+`j` is very close to `1`. Now take the product for `k`, `j`, `i`. If it is positive, use the theorem for this order, and that the face with the end of the edge `i` has a normal with positive products. If it is not positive, use the theorem for `j`, `k`, `i`, and that
+another coordinate of the same vertex is very close to `1`, too. In both cases, this is a contradiction. (Besides this, we need `2 c i + c j ≤ 1`, see `PiercingNumbersOfRightAngledSolidThatIsNotLocallyRupert`.) -/
+def SixProductsOfRightAngledSolidThatIsNotLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (L : ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ i, ‖![x 0, x 1, x 2] i - x 6‖ = L) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → 0 < ⟪![x 3, x 4, x 5] i - ![x 3, x 4, x 5] j, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] k⟫
+
+/-- **For right angles and equal lengths at the tip, the piercing numbers are between .22 and .367.** The solid is as in `SixProductsOfRightAngledSolidThatIsNotLocallyRupert`, and `q` and `R` are as in `ThreeStripsAtTheTipIsLocallyRupert`. The line from
+the tip to the vertex opposite to `i` pierces the plane of `x 0`, `x 1`, `x 2`, and `c i = q i i / R i` says where. If the solid is not locally Rupert, then each of the three numbers is in this interval, and they are not very different from each other. In the
+SeptopertM7 (`q i i = 2 / 7`, `q i j = 11 / 14`) all three are `1 / 3`. So for right angles and equal lengths, a solid of this type is locally Rupert if one of these inequalities is false.
+
+Why: For `2 c i + c j ≤ 1` look along the point of the plane with the coordinates `c i`, `c j`, `1 - c i - c j`. After a small tilt, the shadow is a quadrilateral. The diagonal from the end of the edge `k` is in front, so its ends must be higher than
+those of the other one. The second inequality follows from `ViewFromTheTipTriangleOfSolidThatIsNotLocallyRupert`, because its condition is always true (`SixProductsOfRightAngledSolidThatIsNotLocallyRupert`). Both together give the upper bound. If the smallest
+number is at most `.22`, then the test of `SixTestsForRightAnglesAtTheTip` for the numbers in increasing order succeeds with `r = 3 / 5`. -/
+def PiercingNumbersOfRightAngledSolidThatIsNotLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R c : Fin 3 → ℝ) (L : ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → (∀ i, c i = q i i / R i) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ i, ‖![x 0, x 1, x 2] i - x 6‖ = L) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∀ i, 11 / 50 < c i ∧ c i ≤ (√3 - 1) / 2) ∧ ∀ i j, i ≠ j → 2 * c i + c j ≤ 1 ∧ c j ≤ c i / (1 - c i)
+
+end RightAngledTipBounds
+
 section ObliqueTip
 
 open scoped RealInnerProductSpace

@@ -188,6 +188,7 @@ public import MinimalityExtra.TwoLargeCaps
 public import MinimalityExtra.SkewAxes
 public import MinimalityExtra.TipPiercing
 public import MinimalityExtra.RightAngledTip
+public import MinimalityExtra.RightAngledTipBounds
 public import MinimalityExtra.ObliqueTip
 public import MinimalityExtra.CyclicTriangle
 public import MinimalityExtra.MidpointPolygon
@@ -3015,3 +3016,17 @@ example : MinimalityExtra.HasQuadrilateralShadowAlong
       convert MinimalityExtra.mem_intrinsicInterior_four (c := !₂[0, 0, 0]) (p := !₂[0, 14, 0]) (q := !₂[4, 11, 11]) (r := !₂[0, 0, 14])
         (show (0 : ℝ) < 1 / 10 by norm_num) (show (0 : ℝ) < 11 / 20 by norm_num) (show (0 : ℝ) < 3 / 10 by norm_num) (show (0 : ℝ) < 1 / 20 by norm_num) (by norm_num) using 1
       ext i; fin_cases i <;> simp <;> norm_num
+
+-- Right angles at the tip: seventh test, six products, piercing numbers.
+/-- info: 'MinimalityExtra.twoSidesWithACommonCornerSlideNextToARightAngledTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSidesWithACommonCornerSlideNextToARightAngledTip
+
+/-- info: 'MinimalityExtra.sixProductsOfRightAngledSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixProductsOfRightAngledSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.piercingNumbersOfRightAngledSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.piercingNumbersOfRightAngledSolidThatIsNotLocallyRupert
+
+/-- The SeptopertM18 satisfies the conditions of the last two theorems. -/
+example : ¬ IsLocallyRupert (Finset.univ.image MinimalityExtra.RightAngledTipBounds.exampleM18) :=
+  MinimalityExtra.RightAngledTipBounds.exampleM18_not_isLocallyRupert MinimalityExtra.rightAngledSolidsAroundSeptopertM18AreNotLocallyRupert
