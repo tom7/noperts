@@ -2,7 +2,7 @@ module
 
 public import CompactSmall9.Cert
 public import Compact.Robust
-public import MinimalityExtra.Small9Far
+public import MinimalityExtra.Small9Near
 
 @[expose] public section
 
@@ -33,7 +33,7 @@ theorem small9IsRobustNopert : Small9IsRobustNopert :=
 /-- **For every `N ≥ 9` there is a robust Nopert with `N` vertices.** -/
 theorem robustNopertsFrom_nine : RobustNopertsFrom 9 :=
   robustNopertsFrom_of_far_near rigid_small9 fitsOnlyWithin
-    (fun _ hRi _ hRo _ hn hf => small9_near hRi hRo (by norm_num at hn ⊢; exact hn) hf) Small9Far.small9_notMem_convexHull
+    (fun _ hRi _ hRo _ hn hf => small9_near hRi hRo (by norm_num at hn ⊢; exact hn) hf) small9_notMem_convexHull
 
 end CompactSmall9
 

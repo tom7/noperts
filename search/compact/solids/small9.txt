@@ -1,4 +1,4 @@
-# small9: 9 vertices, no symmetry (proof/Small9/SolidModel.lean).
+# small9: 9 vertices, no symmetry (proof/MinimalityExtra/Small9Near.lean).
 symmetry none
 
 vertex -47 26 61

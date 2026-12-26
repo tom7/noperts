@@ -4,6 +4,7 @@ public import MinimalityExtra.Small9Views
 public import MinimalityExtra.Small9RigidViews
 public import MinimalityExtra.WideRigid
 public import MinimalityExtra.NearShell
+public import MinimalityExtra.RobustNopertsFrom
 
 /-!
 # A solid with 9 vertices that has no passage near the trivial poses, with an explicit radius
@@ -11,6 +12,8 @@ public import MinimalityExtra.NearShell
 `small9` has 9 vertices with integer coordinates below 100 and 14 triangular faces. It is rigid to first order at every view
 (`rigid_small9`). `small9_near`: if one shadow fits into another, even with contact, and the relative rotation has an angle
 `θ` with `tan (θ / 2) ≤ 1 / 176` (that is, up to 0.65 degrees), then the two copies have the same orientation.
+
+`CompactSmall9/Final.lean` shows that a shadow fits into a shadow only for such small relative rotations. So `small9` is a robust Nopert.
 -/
 
 @[expose] public section
@@ -71,6 +74,15 @@ theorem small9_near {Ri Ro : Matrix (Fin 3) (Fin 3) ℝ} (hRi : Ri ∈ specialOr
     (h : ShadowFits small9 Ri o Ro) : Ri = Ro :=
   NearCover.eq_of_shadowFits Small9.scaled Small9.rows_ok Small9.good (by decide) hRi hRo
     (by show (3 * ((176 : ℕ) : ℝ) ^ 2 - 1) / (((176 : ℕ) : ℝ) ^ 2 + 1) ≤ _; norm_num at hnear ⊢; exact hnear) h
+
+/-- **Every point of `small9` is a vertex of the convex hull.** For each point there is a vector with entries in `{-1, 0, 1}` whose
+inner product is strictly larger at this point than at all other points. -/
+theorem small9_notMem_convexHull : ∀ i, small9 i ∉ convexHull ℝ (small9 '' {j | j ≠ i}) := by
+  let d : Fin 9 → ℝ³ := ![!₂[0, 0, 1], !₂[0, 0, -1], !₂[-1, 0, 0], !₂[0, -1, 0], !₂[1, 1, 0], !₂[1, 0, 1], !₂[0, 1, 0],
+    !₂[1, 0, 0], !₂[-1, -1, 0]]
+  refine notMem_convexHull_of_separated (d := d) fun i j hj => ?_
+  simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
+  fin_cases i <;> fin_cases j <;> first | exact absurd rfl hj | (norm_num [d, small9])
 
 /-- **A robust Nopert with 9 vertices**, given by its vertices. It is not Rupert, and neither is any solid with vertices close to these. -/
 def Small9IsRobustNopert : Prop :=

@@ -41,7 +41,7 @@ public import MinimalityExtra.PlanesAtCap
 public import MinimalityExtra.SlidingSides
 public import MinimalityExtra.Counterforces
 public import MinimalityExtra.RobustNopertsFrom
-public import MinimalityExtra.Small9Far
+public import CompactSmall9.Final
 public import MinimalityExtra.ThreefoldEdge
 public import MinimalityExtra.ThreefoldFace
 public import MinimalityExtra.FamilyDomain
@@ -1391,21 +1391,15 @@ info: 'MinimalityExtra.robustNopertsFrom_of_far_near' depends on axioms: [propex
 #guard_msgs in
 #print axioms MinimalityExtra.robustNopertsFrom_of_far_near
 
--- A robust Nopert with 9 vertices. Its hypothesis `Small9.FarTablesValid` is checked by the native program `checkSmall9Far`.
-/--
-info: 'MinimalityExtra.Small9Far.small9IsRobustNopert_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.Small9Far.small9IsRobustNopert_of_farTables
+-- A robust Nopert with 9 vertices.
+/-- info: 'CompactSmall9.small9IsRobustNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactSmall9.small9IsRobustNopert
 
--- Robust Noperts with every number of vertices from 9 on, from the same table.
-/--
-info: 'MinimalityExtra.Small9Far.robustNopertsFrom_nine_of_farTables' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.Small9Far.robustNopertsFrom_nine_of_farTables
+-- Robust Noperts with every number of vertices from 9 on.
+/-- info: 'CompactSmall9.robustNopertsFrom_nine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactSmall9.robustNopertsFrom_nine
 
 /-- info: 'MinimalityExtra.symmetricNopertsSatisfy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.symmetricNopertsSatisfy
