@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29.MoveRegion
+public import Minimality.Type29.FarRegion
 public import Minimality.Type29.TieM1Wire
 
 /-!
@@ -28,7 +29,7 @@ namespace Minimality.H29.PlanarRegion
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 
-open Minimality.H29.ChamberJ Minimality.H29.FarRegion Minimality.H29.MoveRegion
+open Minimality.H29.FarRegion Minimality.H29.MoveRegion
 
 section scalar
 variable {a b h c e k s t ν v A ξ : ℝ}

@@ -192,12 +192,17 @@ theorem rimG {N : NF29 x} (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (L : Lt N a b 
     exact h.imp sub_pos.1 fun h => ⟨(sub_eq_zero.1 h.1).symm, h.2.imp sub_pos.1 fun h => ⟨(sub_eq_zero.1 h.1).symm, sub_pos.1 h.2⟩⟩
   exact rimY hn L l up down U Dn hU hD (h1.imp fun _ _ h => key _ _ h) (h2.imp fun _ _ h => key _ _ h) hl hk hc hcyc
 
+theorem lexPos3_two {p q r : ℝ} (hp : 0 ≤ p) (hq : 0 < q) : LexPos3 p q r := hp.lt_or_eq.imp id fun h => ⟨h.symm, Or.inl hq⟩
+
+theorem lexPos3_three {p q r : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q) (hr : 0 < r) : LexPos3 p q r :=
+  hp.lt_or_eq.imp id fun h => ⟨h.symm, hq.lt_or_eq.imp id fun h => ⟨h.symm, hr⟩⟩
+
 /-- Proves the facings or the depths of `rimG`: every sign follows by linear arithmetic from the hypotheses and the given facts. -/
 macro "rim_lex" "[" ts:term,* "]" : tactic => `(tactic| (
   simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq, List.isChain_cons_cons, List.isChain_singleton, and_true] <;> and_intros <;> simp only [ffp, dp, dpA, Matrix.cons_val, Fin.isValue] <;>
   first
   | exact Or.inl (by linarith [$ts,*])
-  | exact Or.inr ⟨by linarith [$ts,*], Or.inl (by linarith [$ts,*])⟩
-  | exact Or.inr ⟨by linarith [$ts,*], Or.inr ⟨by linarith [$ts,*], by linarith [$ts,*]⟩⟩))
+  | exact lexPos3_two (by linarith [$ts,*]) (by linarith [$ts,*])
+  | exact lexPos3_three (by linarith [$ts,*]) (by linarith [$ts,*]) (by linarith [$ts,*])))
 
 end Minimality.EdgeTie

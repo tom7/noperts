@@ -4,7 +4,7 @@ public import Minimality.Type29.TieHK
 public import Minimality.Type29.Row18
 public import Minimality.Type29.PerpV
 public import Minimality.Type29.Far
-public import Minimality.Type29.Wall14N
+public import Minimality.Type29.MoveRegion
 
 /-!
 # Type 29: Packaged `CoreRows` theorem
@@ -230,7 +230,7 @@ theorem coreRows_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD :
         have : x 3 - x 1 = (x 3 - x 4) + (x 4 - x 1) := by module
         rw [this, inner_add_left, real_inner_comm (x 4 - x 1) (x 3 - x 4)]
       linarith
-    have hw := Wall14N.rowW N hN LtN H hs hg h1 hq hLpos one_pos le_rfl (by linarith) hY_nX hX_nX hZ_nX
+    have hw := MoveRegion.rowW N hN LtN H hs hg h1 hq hLpos one_pos le_rfl (by linarith) hY_nX hX_nX hZ_nX
     simp only [zero_smul, one_smul, zero_sub, inner_neg_right] at hw; linarith
   have hAX_pos : 0 ≤ nu → 0 ≤ ⟪x 2 - x 1, nu • (x 5 - x 1) - YY • (x 4 - x 1)⟫ := by
     intro hnu_ge
@@ -294,7 +294,7 @@ theorem coreRows_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD :
       rw [hZ_eq, inner_add_left, inner_add_left, real_inner_smul_left (r := s),
           real_inner_smul_left (r := t), hY_qv]
       linarith [mul_neg_of_pos_of_neg H.hs hX_qv]
-    exact Wall14N.rowW N hN LtN H hs hg h1 hq hLpos hYY hnu_ge hs_nu_lt (by rw [hY_qv]) hX_qv hZ_qv
+    exact MoveRegion.rowW N hN LtN H hs hg h1 hq hLpos hYY hnu_ge hs_nu_lt (by rw [hY_qv]) hX_qv hZ_qv
   -- Row (18) for k < 1:
   have h18 := fun hk1 : k < 1 => Row18.row18 N (fun hl => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj hl)) hD.hOB LtN H hs ht hhk hk1 hg hq hha hCP hYP hUY hUB hUC hYT
   -- PerpV: Z.V ≤ 0 and a * Z.Y ≤ b * YY

@@ -3,13 +3,13 @@ module
 public import Minimality.Type29.TieHK
 public import Minimality.Type29.PerpV
 public import Minimality.Type29.Far
-public import Minimality.Type29.Wall14N
+public import Minimality.Type29.MoveRegion
 
 /-!
 # Type 29: Complete closure of `k ≥ 1 ∧ X.Y ≥ 0`
 
 On the main side off `tc = se` and `m1 = 0`, using `PerpV.wallPerpV_of`,
-`Far.row_R`, `Wall14N.rowW`, `Consolidate.WallK2SN`, and `Consolidate.WallSZSN`,
+`Far.row_R`, `MoveRegion.rowW`, `Consolidate.WallK2SN`, and `Consolidate.WallSZSN`,
 we prove that `1 ≤ k` and `0 ≤ ⟪x 4 - x 1, x 5 - x 1⟫` is impossible.
 
 Packaged as the N-level wall `WallBranchK1N` / `wallBranchK1_of` using only `Q58` antecedents.
@@ -413,7 +413,7 @@ theorem wallBranchK1_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (
     have hhd : ⟪x 2 - x 4, -F⟫ = ⟪F, F⟫ - k * ⟪x 3 - x 4, F⟫ := by
       rw [hAX, inner_sub_left, real_inner_smul_left (r := k), inner_neg_right, inner_neg_right]; ring
     rw [real_inner_comm (x 3 - x 4) F]; linarith [h24_le]
-  -- Wall14N.rowW at q = nu • Y - YY • X gives c > k * s and moving row (12):
+  -- MoveRegion.rowW at q = nu • Y - YY • X gives c > k * s and moving row (12):
   set qv := nu • (x 5 - x 1) - YY • (x 4 - x 1)
   have hs_nu_lt : s * nu < (1 - t) * YY := by
     have hC_eq : x 5 - x 6 = (-s) • (x 4 - x 1) + (1 - t) • (x 5 - x 1) := by
@@ -477,7 +477,7 @@ theorem wallBranchK1_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (
         real_inner_smul_left (r := t), hY_qv]
     linarith [mul_neg_of_pos_of_neg H.hs hX_qv]
   have hrowW : 0 ≤ ⟪x 2 - x 1, qv⟫ :=
-    Wall14N.rowW N hN L H hs hg h1 hq hLpos hYY hnu_ge hs_nu_lt (by rw [hY_qv]) hX_qv hZ_qv
+    MoveRegion.rowW N hN L H hs hg h1 hq hLpos hYY hnu_ge hs_nu_lt (by rw [hY_qv]) hX_qv hZ_qv
   -- c > k * s:
   have hcks : k * s < c := by
     by_contra hle; push Not at hle
