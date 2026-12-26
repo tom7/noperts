@@ -8,9 +8,9 @@ public import Pipeline.SparseLocalViewTree
 /-!
 # Native checks of the certificate tables
 
-The native checkers that `constructPentagonalHexecontahedron` runs: a release-mode program checks the data-only
+The native checkers that the solids' programs run: a release-mode program checks the data-only
 local and global tables in parallel, then keeps the kernel-proved semantic
-validity witnesses in `PLift`, from which the executable builds
+validity witnesses in `PLift`, from which the executables build
 `CertificatesValid`.
 
 Keeping the proof witnesses in `PLift` lets ordinary `IO` code sequence checks

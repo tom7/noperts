@@ -34,7 +34,7 @@ transitive on its vertices) and decided interval arithmetic (ξ to 10⁻²⁴):
   coplanar (an orbit of M₁, the rotation about (0, 1, φ)).
 
 The same solid is cc-lib's PentagonalHexecontahedron() (McCooey's
-coordinates), checked numerically (`search/ph/ph-crosscheck.py`): up to
+coordinates), checked numerically (`search/numerical-checks/ph-crosscheck.cc`): up to
 similarity they agree to 4·10⁻⁴⁰, as mirror images.
 -/
 

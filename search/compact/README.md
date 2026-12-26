@@ -12,6 +12,7 @@ that the solid is a nopert, except for poses in regions that are handled elsewhe
 * `certificate.h` The format.
 * `stats-main.cc` counts the leaves of a certificate. `verify.cc` checks a certificate again; it shares no code with the search.
 * `vertex-lists.cc` writes the files of the solids with irrational vertices: several lists of integer vertices for one solid.
+* `snub-tables.cc` writes the tables for the statements about the snub dodecahedron and its dual (`./snub-tables.exe ../../proof`).
 * `write-lean.cc` writes a certificate as Lean files for `proof/Compact`. `tree-parts.h` cuts large trees into parts, with a theorem for each part.
 
 Build: `../../get-cc-lib.sh`, then `make -j 8`; `make test` runs the unit tests.

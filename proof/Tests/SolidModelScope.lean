@@ -1,5 +1,4 @@
 import DeltoidalHexecontahedron
-import PentagonalHexecontahedron
 import Pipeline.NativeExecutable
 import DeltoidalHexecontahedron.NativeExecutable
 import Nopert231
@@ -24,13 +23,7 @@ open Lean Meta in
 
 /-! The native local-table checker's certificate-row check
 (`SparseLocalViewTree.CertificateViewCheck`) is the default (every vertex) for
-these solids. -/
-
-section
-open PentagonalHexecontahedron
-example : (inferInstance : Noperts.Pipeline.SparseLocalViewTree.CertificateViewCheck) =
-    Noperts.Pipeline.SparseLocalViewTree.CertificateViewCheck.allVertices := rfl
-end
+the deltoidal hexecontahedron. -/
 
 section
 open DeltoidalHexecontahedron

@@ -1,6 +1,7 @@
 module
 
 public import Pipeline.IcoGroup
+public import Pipeline.WikipediaSnubData
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Algebra.Polynomial
 
@@ -23,7 +24,7 @@ same 60 points as a `Finset` (`mem_snubDodecahedron_iff`).
 The snub dodecahedron's statement (`SnubDodecahedron.IsSnubDodecahedron`) is
 about this set, and the pentagonal hexecontahedron is its polar dual
 (`PentagonalHexecontahedron.Poles`). The group tables (`wikiEntry`, ...)
-are in `Pipeline.IcoGroupData`; `snubFrame` rotates the snub into the
+are in `Pipeline.WikipediaSnubData`; `snubFrame` rotates the snub into the
 5-fold frame of the certificate pipeline.
 -/
 

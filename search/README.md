@@ -12,7 +12,6 @@ whatever data it writes.
   and the build rules (`common.mk`).
 - [`chipped-m18/`](chipped-m18/): the Chipped M18's search (`chipped-m18/rebuild.sh`).
 - [`dh/`](dh/): the deltoidal hexecontahedron's search (`dh/rebuild.sh`).
-- [`ph/`](ph/): the pentagonal hexecontahedron's search (`ph/rebuild.sh`).
 - [`nopert231/`](nopert231/): candidate #231's search
   (`nopert231/rebuild.sh`), with its history.
 
@@ -24,7 +23,7 @@ Each solid's directory has its README, makefile, rebuild script, model
 files and Lean data generators, and the solid's own tools (the DH's cap
 certificates and tie tubes, #231's `codebdd`). The
 result's page (in the repository root) says how to run it; the rebuilds
-write to `work/`, `work-dh/`, `work-ph/` and `work-231/` at the
+write to `work/`, `work-dh/` and `work-231/` at the
 repository root.
 
 The shared code includes the solid's model headers by name

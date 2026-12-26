@@ -83,6 +83,10 @@ theorem isNopert (V : Finset ℝ³) (hV : IsPentagonalHexecontahedron V) : IsNop
     rw [← Finset.coe_inj, h, pentagonalHexecontahedron_eq, Finset.coe_image]
   exact e ▸ isNopert_image isNopert_phPoles c hs.ne' hM
 
+/-- The polar dual of Wikipedia's snub dodecahedron is itself a pentagonal hexecontahedron. -/
+theorem isPentagonalHexecontahedron_phPoles : IsPentagonalHexecontahedron phPoles :=
+  ⟨0, 1, 1, one_pos, one_mem _, by simp [pentagonalHexecontahedron_eq]⟩
+
 end CompactPentagonalHexecontahedron
 
 end

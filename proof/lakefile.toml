@@ -17,7 +17,7 @@ defaultTargets = [
   # Snub dodecahedron
   "CompactSnubDodecahedron",
   # Pentagonal hexecontahedron
-  "PentagonalHexecontahedron", "constructPentagonalHexecontahedron",
+  "CompactPentagonalHexecontahedron",
   # #231
   "Nopert231", "constructNopert231",
   # Deltoidal hexecontahedron
@@ -202,7 +202,7 @@ globs = ["DeltoidalHexecontahedron", "DeltoidalHexecontahedron.+"]
 
 [[lean_lib]]
 name = "PentagonalHexecontahedron"
-globs = ["PentagonalHexecontahedron", "PentagonalHexecontahedron.+"]
+globs = ["PentagonalHexecontahedron.+"]
 
 [[lean_lib]]
 name = "SnubCube"
@@ -248,11 +248,6 @@ buildType = "release"
 [[lean_exe]]
 name = "constructDeltoidalHexecontahedron"
 root = "constructDeltoidalHexecontahedron"
-buildType = "release"
-
-[[lean_exe]]
-name = "constructPentagonalHexecontahedron"
-root = "constructPentagonalHexecontahedron"
 buildType = "release"
 
 [[lean_exe]]
