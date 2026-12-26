@@ -112,8 +112,7 @@ public import MinimalityExtra.NineFacesRigid
 public import MinimalityExtra.NineFacesFar
 public import MinimalityExtra.EightFacesRigid
 public import MinimalityExtra.OnlyLocalM18
-public import MinimalityExtra.Small14Far
-public import MinimalityExtra.RobustNopertsFrom14
+public import CompactSmall14.Final
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.LevelSide
 public import MinimalityExtra.TricappedNoperts
@@ -1216,21 +1215,15 @@ info: 'MinimalityExtra.oneHillNextToAViewIsLocallyRupert' depends on axioms: [pr
 #guard_msgs in
 #print axioms MinimalityExtra.oneHillNextToAViewIsLocallyRupert
 
--- A robust Nopert. Its hypothesis `Small14.FarTablesValid` is checked by the native program `checkSmall14Far`.
-/--
-info: 'MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.Small14Far.small14IsRobustNopert_of_farTables
+-- A robust Nopert with 14 vertices.
+/-- info: 'CompactSmall14.small14IsRobustNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactSmall14.small14IsRobustNopert
 
--- Robust Noperts with every number of vertices from 14 on, from the same table.
-/--
-info: 'MinimalityExtra.robustNopertsFrom14_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.robustNopertsFrom14_of_farTables
+-- Robust Noperts with every number of vertices from 14 on.
+/-- info: 'CompactSmall14.robustNopertsFrom14' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactSmall14.robustNopertsFrom14
 
 /--
 info: 'MinimalityExtra.flatSolidIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
