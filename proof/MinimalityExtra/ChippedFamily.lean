@@ -1,6 +1,6 @@
 module
 
-public import ChippedM18
+public import ChippedM18.ModelData
 public import MinimalityExtra.ThreefoldNear
 public import MinimalityExtra.HubEdge
 

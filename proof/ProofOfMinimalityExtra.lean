@@ -109,6 +109,7 @@ public import MinimalityExtra.ScreenAxis
 public import MinimalityExtra.LevelLine
 public import MinimalityExtra.NineFacesRigid
 public import MinimalityExtra.NineFacesFar
+public import MinimalityExtra.NineFacesFarTables
 public import MinimalityExtra.EightFacesRigid
 public import CompactSmall14.Final
 public import MinimalityExtra.QuadrilateralShadow
@@ -134,6 +135,7 @@ public import MinimalityExtra.TarskiSeidenberg
 public import MinimalityExtra.IntegerSolid
 public import CompactSmall8.Final
 public import MinimalityExtra.EightFaceNopert
+public import MinimalityExtra.EightFaceNopertFarTables
 public import MinimalityExtra.CloseVertices
 public import MinimalityExtra.NearSix
 public import MinimalityExtra.PlateSolids

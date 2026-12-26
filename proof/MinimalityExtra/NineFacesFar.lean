@@ -1,19 +1,15 @@
 module
 
-public import MinimalityExtra.FarFits
+public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.SmallNoperts
-public import NineFaces.SolidModel
 public import MinimalityExtra.NearPlanes
 
 /-!
-# The solid with nine faces fits into itself only near the identity
+# Noperts with nine faces, given the far part
 
-`fitsOnlyWithin_of_farTables`: If the far tables of the solid with nine faces are valid (`NineFaces.FarTablesValid`), then a shadow of it
-fits into a shadow of it, even with contact, only if the relative rotation has an angle of at most `2 arctan (1 / 256)`, about 0.45 degrees.
-With the near part (`nineFacesIsRobustNopert_of_far`) the solid is then a robust Nopert (`nineFacesIsRobustNopert_of_farTables`).
-Every vertex lies on exactly three planes, so the planes can be moved, too: all solids with nearly the same nine planes have nine
-faces and are not Rupert (`nopertsWithNineFaces_of_farTables`). These implications are proved in Lean. Their hypothesis is not
-proved here. It is checked by the program `checkNineFacesFar`, which is compiled code.
+The solid with nine faces is a robust Nopert, if a shadow of it fits into a shadow of it only for small relative rotations (`nineFacesIsRobustNopert_of_far`). Every vertex lies on
+exactly three planes, so the planes can be moved, too: all solids with nearly the same nine planes have nine faces and are not Rupert (`nopertsWithNineFaces_of_far`).
+`CompactNineFaces` proves the hypothesis.
 -/
 
 @[expose] public section
@@ -21,37 +17,6 @@ proved here. It is checked by the program `checkNineFacesFar`, which is compiled
 namespace MinimalityExtra.NineFacesFar
 open Noperts
 open scoped RealInnerProductSpace Topology
-
-/-- The rational points times the common denominator are the integer points of `NineFacesRigid`. -/
-theorem den_mul_vertices : ∀ i : Fin 14,
-    (NineFaces.den : ℚ) * _root_.NineFaces.vertices i 0 = (NineFaces.pts.getD i (0, 0, 0)).1 ∧
-    (NineFaces.den : ℚ) * _root_.NineFaces.vertices i 1 = (NineFaces.pts.getD i (0, 0, 0)).2.1 ∧
-    (NineFaces.den : ℚ) * _root_.NineFaces.vertices i 2 = (NineFaces.pts.getD i (0, 0, 0)).2.2 := by
-  decide +kernel
-
-theorem toR3_vertices (i : Fin 14) : toR3 (_root_.NineFaces.vertices i) = nineVertices i := by
-  have hd : (NineFaces.den : ℝ) ≠ 0 := by exact_mod_cast NineFacesNear.den_pos.ne'
-  obtain ⟨h0, h1, h2⟩ := den_mul_vertices i
-  have h0' : (NineFaces.den : ℝ) * (_root_.NineFaces.vertices i 0 : ℝ) = (NineFaces.pts.getD i (0, 0, 0)).1 := by exact_mod_cast h0
-  have h1' : (NineFaces.den : ℝ) * (_root_.NineFaces.vertices i 1 : ℝ) = (NineFaces.pts.getD i (0, 0, 0)).2.1 := by exact_mod_cast h1
-  have h2' : (NineFaces.den : ℝ) * (_root_.NineFaces.vertices i 2 : ℝ) = (NineFaces.pts.getD i (0, 0, 0)).2.2 := by exact_mod_cast h2
-  rw [nineVertices, eq_inv_smul_iff₀ hd]
-  ext j
-  fin_cases j
-  · simpa [toR3, WideCover.toR] using h0'
-  · simpa [toR3, WideCover.toR] using h1'
-  · simpa [toR3, WideCover.toR] using h2'
-
-/-- **Fits of the solid with nine faces have nearly the same orientation**, given valid far tables. -/
-theorem fitsOnlyWithin_of_farTables (h : _root_.NineFaces.FarTablesValid) : FitsOnlyWithin nineVertices 256 := by
-  rw [← funext toR3_vertices]
-  refine MinimalityExtra.fitsOnlyWithin_of_farTables _root_.NineFaces.vertices_sq_norm_bounds ?_
-  rw [show (1 / ((256 : ℕ) : ℚ) ^ 2) = 1 / 256 ^ 2 by norm_num]
-  exact h
-
-/-- The solid with nine faces is a robust Nopert, given valid far tables. -/
-theorem nineFacesIsRobustNopert_of_farTables (h : _root_.NineFaces.FarTablesValid) : NineFacesIsRobustNopert :=
-  nineFacesIsRobustNopert_of_far (fitsOnlyWithin_of_farTables h)
 
 /-! ### Moving the planes -/
 
@@ -204,10 +169,6 @@ theorem nopertsWithNineFaces_of_far (far : FitsOnlyWithin nineVertices 256) : No
       inner_movedVertex (d1 _) (on_face f _ (Or.inr (Or.inl rfl))), inner_movedVertex (d1 _) (on_face f _ (Or.inr (Or.inr rfl)))⟩
   · rw [Finset.coe_image, Finset.coe_univ, Set.image_univ, hull]
 
-/-- All solids whose nine planes are close to those of the solid with nine faces have nine faces and are not Rupert, given valid far tables. -/
-theorem nopertsWithNineFaces_of_farTables (h : _root_.NineFaces.FarTablesValid) : NopertsWithNineFaces :=
-  nopertsWithNineFaces_of_far (fitsOnlyWithin_of_farTables h)
-
 theorem existsNopertWithNineFaces_of_near (h : NopertsWithNineFaces) : ExistsNopertWithNineFaces := by
   obtain ⟨ε, hε, h⟩ := h
   obtain ⟨inj, int, faces, vs, hull, hvs⟩ := h nineFaceNormals fun f => by simpa using hε
@@ -222,10 +183,6 @@ theorem existsNopertWithNineFaces_of_near (h : NopertsWithNineFaces) : ExistsNop
   refine ⟨fun f g e => inj (smul_right_injective _ (by norm_num : (1000 : ℝ)⁻¹ ≠ 0) e), int, fun f => ?_, vs, hull, hvs⟩
   obtain ⟨x, hx, y, hy, z, hz, li, a, b, c⟩ := faces f
   exact ⟨x, hx, y, hy, z, hz, li, by rw [scale, a]; norm_num, by rw [scale, b]; norm_num, by rw [scale, c]; norm_num⟩
-
-/-- There is a solid with nine faces that is not Rupert, given valid far tables. -/
-theorem existsNopertWithNineFaces_of_farTables (h : _root_.NineFaces.FarTablesValid) : ExistsNopertWithNineFaces :=
-  existsNopertWithNineFaces_of_near (nopertsWithNineFaces_of_farTables h)
 
 end Planes
 
