@@ -64,6 +64,7 @@ public import MinimalityExtra.OffAxisTip
 public import MinimalityExtra.EdgeViewLevelLine
 public import MinimalityExtra.TipLengths
 public import MinimalityExtra.RightAngledComparison
+public import MinimalityExtra.TipLengthsAnyTip
 public import MinimalityExtra.EdgeViewFarCorner
 public import MinimalityExtra.ThreeRightAngledCaps
 public import MinimalityExtra.ArcCapPlane
@@ -3200,3 +3201,13 @@ example : IsLocallyRupert (Finset.univ.image MinimalityExtra.HiddenVertex.ex) :=
 
 /-- info: 'MinimalityExtra.solidWithTheRightAngledTipHasTheSameFaces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidWithTheRightAngledTipHasTheSameFaces
+
+-- Lengths for an arbitrary tip.
+/-- info: 'MinimalityExtra.triangleOnThreeAxesInANarrowSolidIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.triangleOnThreeAxesInANarrowSolidIsRupert
+
+/-- info: 'MinimalityExtra.longTriangleOnThreeAxesIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.longTriangleOnThreeAxesIsRupert
+
+/-- info: 'MinimalityExtra.lengthsForAnArbitraryTipOfANopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.lengthsForAnArbitraryTipOfANopert

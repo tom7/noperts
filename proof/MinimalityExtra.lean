@@ -8774,6 +8774,60 @@ def SolidWithTheRightAngledTipHasTheSameFaces : Prop :=
 
 end RightAngledComparison
 
+section LengthsForAnyTip
+
+open scoped RealInnerProductSpace
+
+/-- **A solid that contains a triangle on three perpendicular axes, and is narrow in one direction, is Rupert.** The solid is any finite set of points whose hull has inner points. It contains the three points at the distances `L l` from `o` on three perpendicular axes. The point `o` need
+not be in the solid. Let `L k ≤ L j` for two of the axes. Suppose that the solid has at most the width `L k` along the axis `k`, and at most the width `a` along the third axis `i`. If `a ≤ (√2 - 1) / 2 * L k`, then the solid is Rupert. The factor is `.2071`. Nothing is assumed about the
+width along the axis `j`, and nothing about `L i`.
+
+`BoxCornerWithAShortEdgeIsRupert` is the case where the solid is in the box with the edges `L l`, contains `o`, and `a = L i`.
+
+An example has the points `(1, 0, 0)`, `(0, 5, 0)`, `(0, 0, 5)`, `(1, 1, 1)`, with `a = 1`.
+
+Why: Look along the axis `j`. The shadow is in a rectangle with the sides `L k` and `a`. Take the triangle of the three points, with the side `PQ` between the axes `j` and `k`. Its length `N` is at least `√2 L k`, and at most `√2 L j`. Twice the area of the triangle is larger than
+`L j * L k`. So the rectangle fits into the triangle, with the side `L k` on `PQ`, if `a N² ≤ (N - L k) L j L k` (`TriangleHoldsBoxAroundShadowIsRupert`). The two bounds for `N` give this. -/
+def TriangleOnThreeAxesInANarrowSolidIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (e : Fin 3 → ℝ³) (L : Fin 3 → ℝ) (o : ℝ³) (a : ℝ), Orthonormal ℝ e → (∀ l, 0 < L l) → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty →
+    (∀ l, o + L l • e l ∈ convexHull ℝ (V : Set ℝ³)) → ∀ i j k, i ≠ j → j ≠ k → i ≠ k → L k ≤ L j →
+    (∀ v ∈ V, ∀ w ∈ V, ⟪e k, w - v⟫ ≤ L k ∧ ⟪e i, w - v⟫ ≤ a) → a ≤ (√2 - 1) / 2 * L k → IsRupert V
+
+/-- **A solid that contains a long triangle on three perpendicular axes is Rupert.** The solid and the three points are as in `TriangleOnThreeAxesInANarrowSolidIsRupert`. Suppose that for two of the axes the solid has at most the width `L j` along the axis `j`. If the third length is at
+least `2 + √2 = 3.4143` times as large as each of these two, then the solid is Rupert. Nothing is assumed about the width along the third axis.
+
+`BoxCornerWithALongEdgeIsRupert` is the case where the solid is in the box with the edges `L l` and contains `o`.
+
+An example has the points `(7, 0, 0)`, `(0, 2, 0)`, `(0, 0, 2)`, `(1, 1, 1)`.
+
+Why: Look along the long axis. The proof of `BoxCornerWithALongEdgeIsRupert` uses only the triangle of the three points and the shadow. -/
+def LongTriangleOnThreeAxesIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (e : Fin 3 → ℝ³) (L : Fin 3 → ℝ) (o : ℝ³), Orthonormal ℝ e → (∀ l, 0 < L l) → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty →
+    (∀ l, o + L l • e l ∈ convexHull ℝ (V : Set ℝ³)) → ∀ i, (∀ j, j ≠ i → (∀ v ∈ V, ∀ w ∈ V, ⟪e j, w - v⟫ ≤ L j) ∧ (2 + √2) * L j ≤ L i) → IsRupert V
+
+/-- **The lengths for an arbitrary tip of a Nopert.** The solid is as in `BaseOfSolidThatIsNotLocallyRupertIsAcute`, and `O`, `t`, `q` are as in `RightAngledTipForSolidThatIsNotLocallyRupertExists`: From `O` the three sides of the base triangle are seen under right angles, and `t` and `q`
+are the coordinates of the tip `x 6` and of `x 3`, `x 4`, `x 5`. Let `L l` be the distance from `O` to `x l`. The three lengths are arbitrary. If the solid is not Rupert, then for each order `i`, `j`, `k` of the axes:
+- If `t j` and `t k` are not negative, then `L i` is less than `2 + √2` times the larger one of `L j` and `L k`.
+- If `t i` and `t k` are not negative and `L k ≤ L j`, then `L i` is larger than `(√2 - 1) / 2` times `L k`.
+- If `t i ≤ 0 ≤ t k` and `L k ≤ L j`, then the same is true for `L i * (M - t i)` in the place of `L i`. Here `M` is any number that is at least `1` and at least each coordinate `q n i`. The solid has at most this width along the axis `i`.
+
+At most one of the numbers `t l` is negative, by `BoundsForAnArbitraryTipFromTheRightAngledTip`. For `t = 0` this is `LengthsAtTheRightAngledTipOfANopert`.
+
+Why: The points `x 0`, `x 1`, `x 2` are on the three axes. Along an axis with `0 ≤ t l`, all coordinates are between 0 and 1. For the points `x 3`, `x 4`, `x 5` this holds since `q n l + R n * t l / (1 - ∑ m, t m)` is a coordinate for the old tip, which is less than 1. For the tip it
+follows from the angles at the tip. So `LongTriangleOnThreeAxesIsRupert` and `TriangleOnThreeAxesInANarrowSolidIsRupert` apply. The point `O` is in general not in the solid. The passage is not a small motion. -/
+def LengthsForAnArbitraryTipOfANopert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (O : ℝ³) (t : Fin 3 → ℝ) (q : Fin 3 → Fin 3 → ℝ) (L : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsRupert (Finset.univ.image x) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - O, ![x 0, x 1, x 2] j - O⟫ = 0) → x 6 - O = ∑ l, t l • (![x 0, x 1, x 2] l - O) → ∑ l, t l < 1 →
+    (∀ i, ![x 3, x 4, x 5] i - O = ∑ l, q i l • (![x 0, x 1, x 2] l - O)) → (∀ l, L l = ‖![x 0, x 1, x 2] l - O‖) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → 0 ≤ t k →
+      (0 ≤ t j → L i < (2 + √2) * max (L j) (L k)) ∧
+      (L k ≤ L j → 0 ≤ t i → (√2 - 1) / 2 * L k < L i) ∧
+      (L k ≤ L j → t i ≤ 0 → ∀ M, 1 ≤ M → (∀ n, q n i ≤ M) → (√2 - 1) / 2 * L k < L i * (M - t i))
+
+end LengthsForAnyTip
+
 section ObliqueTip
 
 open scoped RealInnerProductSpace
