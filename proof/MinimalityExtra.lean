@@ -7026,6 +7026,33 @@ def OuterFacesOfTricappedNoperts : Prop :=
 
 end OuterFaces
 
+section ThreeRightAngledCaps
+
+open scoped RealInnerProductSpace
+
+/-- **A tetrahedron with three right-angled caps is locally Rupert.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`: The ten triangles are its
+faces. Suppose that the three edges at each of the caps `4`, `5`, `6` are perpendicular to each other, so that each cap is the corner of a box. Then the solid is locally Rupert.
+
+Up to scale, these solids have five parameters, for example the ratios of the six edges of the tetrahedron. No other condition on them is needed. An example has the hub `0` at the origin, the
+base `(9,6,6)`, `(6,9,6)`, `(6,6,9)`, and the caps `(8,8,4)`, `(4,8,8)`, `(8,4,8)`. The proof does not work if only two of the caps are right-angled: Then the solid may have no view with one hill.
+
+Why: Write `B i` for the edges from the hub to the base and `m i j` for the scalar product of `B i` and `B j`. If two of the three products `m i j` are equal, or if the ranking of
+`OuterFacesOfTricappedNoperts` fails, then we are done. So let `m i k < m i j < m j k`, and let `C` be the cap on `0jk`. Look along `u = (B k - C) - r (B j - C)`, where `0 < r < 1`. This is
+perpendicular to the edge from the hub to `C`, and in the plane of the face `jkC`. Tilt the view so that `C` is a little higher than the hub. The outline is `0 i j C`, with the only peak `C`, if
+`i` is lower than the hub, if the cap on `0ik` is higher than its three neighbors, and if the cap on `0ij` is lower than its three neighbors. The first condition says that `r` is larger than some
+`r₀ < 1`. At `r₀` the hub, `i` and `C` have the same height, and the second condition holds there: Otherwise Parseval's identity in the box at the cap on `0ik` and the ranking give two
+inequalities that contradict each other. The second condition fails at `r = 1`. Take `r` just before it fails. There the third condition holds, because the solid is convex at the edge `0i`. -/
+def TetrahedraWithThreeRightAngledCapsAreLocallyRupert : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    (∀ s ∈ ({(4, 0, 1, 2), (5, 0, 2, 3), (6, 0, 1, 3)} : Finset (Fin 7 × Fin 7 × Fin 7 × Fin 7)),
+      let (p, a, b, c) := s
+      ⟪x a - x p, x b - x p⟫ = 0 ∧ ⟪x a - x p, x c - x p⟫ = 0 ∧ ⟪x b - x p, x c - x p⟫ = 0) →
+    IsLocallyRupert (Finset.univ.image x)
+
+end ThreeRightAngledCaps
+
 section HubInFront
 
 /-! ## Views of a tetrahedron with three caps in which the hub is in front
@@ -8425,6 +8452,45 @@ def EveryTipBeyondTheEdgeWallIsLocallyRupert : Prop :=
     IsLocallyRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T}
 
 end EdgeWall
+
+section OffAxisTip
+
+open scoped RealInnerProductSpace
+
+/-- **A tip off the axis gives a Rupert solid.** Take the six vertices of `EveryTipBeyondTheEdgeWallIsLocallyRupert`: the three unit vectors, and the points `(d, x, x)`, `(x, d, x)`, `(x, x, d)` with `0 < d < x`. The seventh vertex is a point `T` of the
+tetrahedron with the corners `0`, `(1, 0, 0)`, `(0, 1, 0)`, `(0, 0, 1)`, but not of its last face, where the coordinates have the sum 1. If the three coordinates of `T` are not all equal, then the solid is Rupert.
+
+The six vertices have a third turn and three mirrors, and the axis of the turn is the line of the points with three equal coordinates. So a solid of this kind that is not Rupert has the same symmetries. The passage is usually not a small motion: The inner copy is
+close to a mirror image of the solid. For example, the SeptopertM7 has `d = 2 / 7`, `x = 11 / 14`, and `T = 0`. It is not Rupert, but if its tip moves into the solid and leaves the axis, then the solid is Rupert, no matter how small the step is.
+
+Why: Let `T 0 < T 1`. Look along `(2 b, -1, -1)` with a suitable `b < 1 / 2`. The shadow of the six vertices is a trapezoid with the corners `(0, 1, 0)`, `(0, 0, 1)`, `(x, x, d)`, `(x, d, x)`, or this trapezoid and the corner `(1, 0, 0)`. After a small tilt there is
+a motion that moves all six vertices strictly inside. The inner copy is the mirror image that exchanges the first two coordinates. It has the same six vertices, and its tip is strictly inside the shadow of the solid, since the step from `T` to its mirror image points into
+the angle between `(0, 1, 0)` and `(0, 0, 1)` on the screen. So the same small motion opens the mirror image. If `x` or `d` is so large that this view fails, then `EveryTipBeyondTheEdgeWallIsLocallyRupert` applies. -/
+def TipOffTheAxisIsRupert : Prop :=
+  ∀ (d x : ℝ) (T : ℝ³), 0 < d → d < x → (∀ i, 0 ≤ T i) → T 0 + T 1 + T 2 < 1 → ¬ (T 0 = T 1 ∧ T 1 = T 2) →
+    IsRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T}
+
+/-- **A tip away from the apex gives a locally Rupert solid.** The six vertices and `T` are as in `TipOffTheAxisIsRupert`, but now `T` can be on the axis, too. If one coordinate `T i` is positive and larger than `(d + x - 1) / (1 + x - d)` times the number
+`1 - T 0 - T 1 - T 2`, then the solid is locally Rupert. (This is the bound for `x < 1 + d`. For other `x` the solid is always locally Rupert.)
+
+For `d = 2 / 7` and `x = 11 / 14`, as in the SeptopertM7, the factor is `1 / 21`. So the tip `(t, t, t)` with `t > 1 / 24` gives a locally Rupert solid. The SeptopertM7 has `t = 0`.
+
+Why: Look along `(2 b, -1, -1)` as for `TipOffTheAxisIsRupert`, where `i = 0` and `b` is slightly larger than `(d + x - 1) / (2 x)` (and positive). The tip is strictly inside the triangle of the three unit vectors on the screen. So the motion that opens the other six
+vertices is enough. -/
+def TipAwayFromTheApexIsLocallyRupert : Prop :=
+  ∀ (d x : ℝ) (T : ℝ³) (i : Fin 3), 0 < d → d < x → (∀ j, 0 ≤ T j) → T 0 + T 1 + T 2 < 1 → 0 < T i → (d + x - 1) * (1 - T 0 - T 1 - T 2) < (1 + x - d) * T i →
+    IsLocallyRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T}
+
+/-- **A Nopert over six symmetric vertices is symmetric.** The six vertices and `T` are as in `TipOffTheAxisIsRupert`. If the solid is not Rupert, then `T = (t, t, t)`. So every permutation of the coordinates is a symmetry of the solid. Also `x ^ 2 + 2 d x ≤ x + d`, and
+`t = 0` or `t (4 x + 2 d - 2) ≤ d + x - 1`. For `d = 2 / 7` and `x = 11 / 14` this is `t ≤ 1 / 24`.
+
+Why: This combines `TipOffTheAxisIsRupert`, `EveryTipBeyondTheEdgeWallIsLocallyRupert` and `TipAwayFromTheApexIsLocallyRupert`. -/
+def NopertOverSixSymmetricVerticesIsSymmetric : Prop :=
+  ∀ (d x : ℝ) (T : ℝ³), 0 < d → d < x → (∀ i, 0 ≤ T i) → T 0 + T 1 + T 2 < 1 →
+    ¬ IsRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T} →
+      T 0 = T 1 ∧ T 1 = T 2 ∧ x ^ 2 + 2 * d * x ≤ x + d ∧ (0 < T 0 → T 0 * (4 * x + 2 * d - 2) ≤ d + x - 1)
+
+end OffAxisTip
 
 section ObliqueTip
 

@@ -60,6 +60,8 @@ public import MinimalityExtra.OneHill
 public import MinimalityExtra.OneRightAngle
 public import MinimalityExtra.HiddenVertex
 public import MinimalityExtra.EdgeWall
+public import MinimalityExtra.OffAxisTip
+public import MinimalityExtra.ThreeRightAngledCaps
 public import MinimalityExtra.ArcCapPlane
 public import MinimalityExtra.ArcCap
 public import MinimalityExtra.RigidAtView
@@ -3079,3 +3081,29 @@ example : (⟪ex 0 - ex 6, ex 1 - ex 6⟫ < 0 ∧ ⟪ex 0 - ex 6, ex 2 - ex 6⟫
 /-- A tip away from the axis of the six other vertices. -/
 example : IsLocallyRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[3 / 10, 21 / 25, 21 / 25], !₂[21 / 25, 3 / 10, 21 / 25], !₂[21 / 25, 21 / 25, 3 / 10], !₂[1 / 10, 1 / 20, 1 / 5]} :=
   MinimalityExtra.everyTipBeyondTheEdgeWallIsLocallyRupert (3 / 10) (21 / 25) _ (by norm_num) (by norm_num) (by norm_num) (fun i => by fin_cases i <;> simp) (by simp; norm_num)
+
+-- A tetrahedron with three right-angled caps.
+/-- info: 'MinimalityExtra.tetrahedraWithThreeRightAngledCapsAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tetrahedraWithThreeRightAngledCapsAreLocallyRupert
+
+/-- The caps `(8,8,4)`, `(4,8,8)`, `(8,4,8)` on the tetrahedron with the corners `(0,0,0)`, `(9,6,6)`, `(6,9,6)`, `(6,6,9)`. -/
+example : IsLocallyRupert (Finset.univ.image Minimality.TricappedInterval.exampleBoxes) :=
+  Minimality.TricappedInterval.exampleBoxes_isLocallyRupert
+
+-- A tip off the axis of six symmetric vertices.
+/-- info: 'MinimalityExtra.tipOffTheAxisIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipOffTheAxisIsRupert
+
+/-- info: 'MinimalityExtra.tipAwayFromTheApexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAwayFromTheApexIsLocallyRupert
+
+/-- info: 'MinimalityExtra.nopertOverSixSymmetricVerticesIsSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertOverSixSymmetricVerticesIsSymmetric
+
+/-- The six vertices of the SeptopertM7 with a tip near its tip, but not on the axis. -/
+example : IsRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[2 / 7, 11 / 14, 11 / 14], !₂[11 / 14, 2 / 7, 11 / 14], !₂[11 / 14, 11 / 14, 2 / 7], !₂[1 / 1000, 1 / 500, 1 / 1000]} :=
+  MinimalityExtra.tipOffTheAxisIsRupert (2 / 7) (11 / 14) _ (by norm_num) (by norm_num) (fun i => by fin_cases i <;> simp) (by simp; norm_num) (by norm_num)
+
+/-- The same six vertices with a tip on the axis. The bound is `1 / 24`. -/
+example : IsLocallyRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[2 / 7, 11 / 14, 11 / 14], !₂[11 / 14, 2 / 7, 11 / 14], !₂[11 / 14, 11 / 14, 2 / 7], !₂[1 / 23, 1 / 23, 1 / 23]} :=
+  MinimalityExtra.tipAwayFromTheApexIsLocallyRupert (2 / 7) (11 / 14) _ 0 (by norm_num) (by norm_num) (fun i => by fin_cases i <;> simp) (by simp; norm_num) (by simp) (by norm_num)
