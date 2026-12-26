@@ -39,18 +39,21 @@ noncomputable def axisReflection (c s : ℝ) (v : ℝ³) : ℝ³ :=
   let m := 2 / 3 * (v 0 + v 1 + v 2)
   !₂[c + s * (v 0 - m), c + s * (v 1 - m), c + s * (v 2 - m)]
 
+/-- The half turn about the axis `(1, 1, 1)`. The reflection above is this half turn, then the factor `-s`. -/
+noncomputable def halfTurn : Matrix (Fin 3) (Fin 3) ℝ := !![-1/3, 2/3, 2/3; 2/3, -1/3, 2/3; 2/3, 2/3, -1/3]
+
+theorem halfTurn_mem : halfTurn ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
+  rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
+  constructor
+  · ext i j; fin_cases i <;> fin_cases j <;> norm_num [halfTurn, Matrix.mul_apply, Fin.sum_univ_three]
+  · norm_num [halfTurn, Matrix.det_fin_three]
+
 /-- **A solid is a nopert if its image under this reflection is one.** -/
 theorem isNopert_of_axisReflection (V : Finset ℝ³) (c : ℝ) {s : ℝ} (hs : s ≠ 0) (h : IsNopert (V.image (axisReflection c s))) : IsNopert V := by
-  let Q : Matrix (Fin 3) (Fin 3) ℝ := !![-1/3, 2/3, 2/3; 2/3, -1/3, 2/3; 2/3, 2/3, -1/3]
-  have hQ : Q ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
-    rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
-    constructor
-    · ext i j; fin_cases i <;> fin_cases j <;> norm_num [Q, Matrix.mul_apply, Fin.sum_univ_three]
-    · norm_num [Q, Matrix.det_fin_three]
-  refine isNopert_of_similar_image V !₂[c, c, c] (neg_ne_zero.mpr hs) hQ ?_
+  refine isNopert_of_similar_image V !₂[c, c, c] (neg_ne_zero.mpr hs) halfTurn_mem ?_
   convert h using 2
   funext v; ext i
-  fin_cases i <;> simp [axisReflection, Q, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three] <;> ring
+  fin_cases i <;> simp [axisReflection, halfTurn, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three] <;> ring
 
 end Compact
 

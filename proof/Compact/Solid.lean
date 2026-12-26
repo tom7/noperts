@@ -32,11 +32,12 @@ structure Solid where
   /-- A bound for the coordinates. -/
   m : Nat
   size : ∀ v ∈ pts, v.1.natAbs ≤ m ∧ v.2.1.natAbs ≤ m ∧ v.2.2.natAbs ≤ m
-  /-- The coordinates fit into the digits that the checker uses. -/
-  hm : m ≤ 1048576
   /-- The unit of the multipliers for the cell. It is larger than 1 if the coordinates are large. -/
   unit : Nat := 1
-  hunit : unit ≤ 131072 := by decide
+  /-- All numbers of the checker are less than `2 ^ top`. A digit is a number with one more binary digit, for the sign (`Kernel.Lane`). -/
+  top : Nat := 111
+  /-- The form is at most `2 ^ 74` times the largest coordinate times the largest entry of a contact, which has 16 binary digits; the multipliers contribute at most `2 ^ 83` units. -/
+  hm : 2 ^ (74 + 16) * m + 2 ^ 83 * unit < 2 ^ top
   /-- The points aren't in a plane. -/
   solid : ∃ a ∈ pts, ∃ b ∈ pts, ∃ c ∈ pts, ∃ d ∈ pts, det a b c d ≠ 0
 
@@ -60,9 +61,9 @@ def Solid.cyc (P : Solid) : Solid where
   size v hv := by
     obtain ⟨w, hw, rfl⟩ := List.mem_map.mp hv
     exact ⟨(P.size w hw).2.1, (P.size w hw).2.2, (P.size w hw).1⟩
-  hm := P.hm
   unit := P.unit
-  hunit := P.hunit
+  top := P.top
+  hm := P.hm
   solid := by
     obtain ⟨a, ha, b, hb, c, hc, d, hd, h⟩ := P.solid
     refine ⟨_, List.mem_map_of_mem ha, _, List.mem_map_of_mem hb, _, List.mem_map_of_mem hc, _, List.mem_map_of_mem hd, fun h0 => h (h0 ▸ ?_)⟩
@@ -99,6 +100,15 @@ theorem length_le : P.pts.length ≤ 2 ^ P.bits := by
   have h := Nat.lt_log2_self (n := P.pts.length - 1)
   show P.pts.length ≤ 2 ^ (Nat.log2 (P.pts.length - 1) + 1)
   omega
+
+theorem m_pos : 0 < P.m := by
+  obtain ⟨a, ha, b, hb, c, hc, d, hd, h⟩ := P.solid
+  refine Nat.pos_of_ne_zero fun h0 => ?_
+  have z : ∀ {v}, v ∈ P.pts → v = (0, 0, 0) := fun {v} hv => by
+    obtain ⟨h1, h2, h3⟩ := P.size v hv
+    exact Prod.ext (show v.1 = 0 by omega) (Prod.ext (show v.2.1 = 0 by omega) (show v.2.2 = 0 by omega))
+  rw [z ha, z hb, z hc, z hd] at h
+  exact h (by decide)
 
 theorem coord_le {v : Pt} (h : v ∈ P.pts) (i : Nat) : (coord i v).natAbs ≤ P.m := by
   obtain ⟨h0, h1, h2⟩ := P.size v h

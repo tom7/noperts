@@ -13,7 +13,7 @@ Septopert Classic has slightly obtuse angles at its apex, and its small triangle
 Septopert (`NopertsNearSeptopert`), there is no condition on the angles or on the triangles.
 
 The two hypotheses `hfit` and `hrig` are statements about the single solid Septopert Classic. `hrig` is proved in `SeptopertClassicRigid.lean`;
-`hfit` follows from two tables that are checked by compiled programs (`ClassicFits.lean`).
+`hfit` is `CompactSeptopertClassic.fits_trivial`.
 -/
 
 @[expose] public section

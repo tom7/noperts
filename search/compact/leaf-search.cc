@@ -39,6 +39,14 @@ static constexpr int MAX_CANDIDATES = 9;
 // that can be removed, without comparing all of them.
 static constexpr int LARGE_SUPPORT = 7;
 
+// Added to the size of a leaf that Lean wouldn't accept, so that any other one
+// is better.
+static constexpr int TOO_MANY_CONTACTS = 1 << 20;
+
+static bool HasFewContacts(const Witness &witness) {
+  return witness.contacts.size() <= MAX_CONTACTS;
+}
+
 LeafSearch::LeafSearch(const Solid &solid) : solid(solid), lp(solid) {}
 
 void LeafSearch::SetBox(const Box &new_box) {
@@ -97,7 +105,8 @@ bool LeafSearch::Test(const Witness &witness) {
 }
 
 void LeafSearch::Consider(const Witness &witness, Best *best) const {
-  const int size = LeafSize(solid, witness);
+  int size = LeafSize(solid, witness);
+  if (!HasFewContacts(witness)) size += TOO_MANY_CONTACTS;
   if (!best->witness.has_value() || size < best->size) {
     best->size = size;
     best->witness = witness;
@@ -246,7 +255,8 @@ LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
   }
   // Without contacts, nothing is smaller.
   if (best.witness.has_value() &&
-      (only_close || best.witness->contacts.empty())) {
+      ((only_close && HasFewContacts(best.witness.value())) ||
+       best.witness->contacts.empty())) {
     result.witness = best.witness;
     return result;
   }
@@ -263,7 +273,9 @@ LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
     RemoveVertices(multipliers, solution, &small);
   }
   if (small.witness.has_value()) Consider(small.witness.value(), &best);
-  result.witness = best.witness;
+  if (best.witness.has_value() && HasFewContacts(best.witness.value())) {
+    result.witness = best.witness;
+  }
   return result;
 }
 

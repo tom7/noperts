@@ -1961,9 +1961,9 @@ view, and that no shadow fits into a shadow, even with contact, except when the 
 orientation. Then all point families close to `v` are Noperts. Both conditions are pointwise: compactness
 gives the uniform bounds.
 
-A solid with 8 vertices and integer coordinates satisfies the hypotheses, given a table that a compiled program
-checks (`MinimalityExtra.small8IsRobustNopert_of_farTables`). `RobustNopertsExist` needs no table, but gives no explicit solid. The
-hypotheses exclude every symmetry (`MinimalityExtra.eq_id_of_rigid`). For solids with a central symmetry
+A solid with 8 vertices and integer coordinates satisfies the hypotheses (`CompactSmall8.small8IsRobustNopert`).
+`RobustNopertsExist` has solids for every large number of vertices, but gives no explicit one. The hypotheses
+exclude every symmetry (`MinimalityExtra.eq_id_of_rigid`). For solids with a central symmetry
 see `CentralRigidNopertIsRobust`. -/
 def RigidNopertIsRobust : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
@@ -1979,7 +1979,7 @@ with exactly `N` vertices.
 
 It is not assumed that `v` has interior points, since this follows from rigidity
 (`MinimalityExtra.interior_nonempty_of_rigid`). It is not claimed that `w` satisfies the hypotheses again. A
-solid with 8 vertices satisfies them, given a checked table (see `RigidNopertIsRobust`). -/
+solid with 8 vertices satisfies them (see `RigidNopertIsRobust`). -/
 def RigidNopertVerticesCanBeSplit : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
     (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
@@ -1994,8 +1994,7 @@ def RigidNopertVerticesCanBeSplit : Prop :=
 /-- **One robust Nopert gives robust Noperts with every larger number of vertices.** If `n` points in convex
 position satisfy the hypotheses of `RigidNopertIsRobust`, then for every `N ≥ n` there is a solid with `N`
 vertices such that all families close to it are Noperts with `N` vertices. Such points are known for `n = 8`,
-given a checked table, so given this table there are robust Noperts with every number of vertices from 8 on
-(`MinimalityExtra.robustNopertsFrom_eight_of_farTables`). -/
+so there are robust Noperts with every number of vertices from 8 on (`CompactSmall8.robustNopertsFrom_eight`). -/
 def RigidNopertGivesAllLargerNumbers : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
     (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
@@ -3173,8 +3172,7 @@ within `ε` of the trivial poses. Then for all small `h > 0` the pulled Septoper
 are within `ε` of its trivial poses.
 
 The hypothesis is stronger than "the Septopert is a Nopert", which excludes only fits without contact. It holds for
-every `ε > 0`, given three tables that compiled programs check: `shadowFitsOnlyNearSymmetry_m7_of_tables`. See
-`PassagesOfPulledSeptopertShrink`. -/
+every `ε > 0`: `CompactSeptopert.shadowFitsOnlyNearSymmetry`. See `PassagesOfPulledSeptopertShrink`. -/
 def PulledSeptopertHasOnlyLocalPassages : Prop :=
   ∀ ε : ℝ, ShadowFitsOnlyNearSymmetry (septopertPulled 0) ε →
     ∃ h₀ : ℝ, 0 < h₀ ∧ ∀ h : ℝ, 0 < h → h < h₀ →

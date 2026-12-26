@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.PlaneSolid
+public import MinimalityExtra.FarFits
 public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.EightFaceNopertRigidViews
 public import MinimalityExtra.EightFaceNopertNearViews
@@ -142,17 +143,26 @@ theorem fitsOnlyWithin_of_farTables (h : _root_.EightFaceNopert.FarTablesValid) 
   rw [show (1 / ((768 : ℕ) : ℚ) ^ 2) = 1 / 768 ^ 2 by norm_num]
   exact h
 
+/-- The solid is a robust Nopert, if shadows of the solid fit into shadows only for relative rotations with `tan (θ / 2) ≤ 1 / 768`. -/
+theorem eightFacesIsRobustNopert_of_far (far : FitsOnlyWithin vert 768) : EightFacesIsRobustNopert :=
+  ⟨vert, hull_vert, robust_of_far_near rigid_vert far near⟩
+
 /-- The solid is a robust Nopert, given valid far tables. -/
 theorem eightFacesIsRobustNopert_of_farTables (h : _root_.EightFaceNopert.FarTablesValid) : EightFacesIsRobustNopert :=
-  ⟨vert, hull_vert, robust_of_far_near rigid_vert (fitsOnlyWithin_of_farTables h) near⟩
+  eightFacesIsRobustNopert_of_far (fitsOnlyWithin_of_farTables h)
 
-/-- All solids whose eight planes are close to those of the solid have eight faces and are not Rupert, given valid far tables. -/
-theorem nopertsWithEightFaces_of_farTables (h : _root_.EightFaceNopert.FarTablesValid) : NopertsWithEightFaces := by
+/-- All solids whose eight planes are close to those of the solid have eight faces and are not Rupert, if shadows of the solid fit into shadows
+only for relative rotations with `tan (θ / 2) ≤ 1 / 768`. -/
+theorem nopertsWithEightFaces_of_far (far : FitsOnlyWithin vert 768) : NopertsWithEightFaces := by
   have k := PlaneSolid.nopertsWithFaces (c := 1000) (by norm_num) den_pos ⟨below, meet, incident, nrm_injective⟩ toR_eq
     (isBounded_of_coords fun x hx => bounds x (by exact_mod_cast hx))
-    (robust_of_far_near rigid_vert (fitsOnlyWithin_of_farTables h) near).2
+    (robust_of_far_near rigid_vert far near).2
   rw [NopertsWithEightFaces, nrm_eq]
   exact_mod_cast k
+
+/-- All solids whose eight planes are close to those of the solid have eight faces and are not Rupert, given valid far tables. -/
+theorem nopertsWithEightFaces_of_farTables (h : _root_.EightFaceNopert.FarTablesValid) : NopertsWithEightFaces :=
+  nopertsWithEightFaces_of_far (fitsOnlyWithin_of_farTables h)
 
 end EightFaceNopert
 

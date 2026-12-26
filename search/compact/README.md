@@ -83,7 +83,7 @@ one, the program asks you to delete the rest.
 lake build CompactSmall8 CompactSmall9 CompactSmall14
 ```
 
-They aren't default targets. The files `CompactSmall*/Final.lean` have the theorems.
+`ProofOfMinimalityExtra` imports them. The files `CompactSmall*/Final.lean` have the theorems.
 
 | | leaves | binary digits | search (8 threads) | Lean files | check (8 jobs) |
 |---|---|---|---|---|---|
@@ -96,3 +96,20 @@ Without the rollout (`-level 0`) the search takes a few minutes in all, but the 
 The data is in the Lean files as hexadecimal numbers. More than 80 % of the time is spent on the check of the leaves in the kernel; Lean reads the numbers in milliseconds. A part has at most
 65,536 binary digits, about 1,000 leaves, because the time to read a tree in the kernel grows with the square of its size. A file has at most 196,608, so that it needs about 3 GB
 (Lean with Mathlib alone takes 1.9 GB).
+
+### The solids with eight and nine faces
+
+`./faces.sh` does the same for the two solids whose vertices are rational with a large common denominator, and writes `proof/CompactEightFaces` and `proof/CompactNineFaces`. The search takes a
+few minutes for each. Limit the number of jobs for the check, since a file needs about 4 GB:
+
+```sh
+LEAN_NUM_THREADS=3 lake build CompactEightFaces CompactNineFaces
+```
+
+| | leaves | binary digits | Lean files | check (3 jobs) |
+|---|---|---|---|---|
+| eight faces | 65,658 | 5.18 million | 1.4 MB | 2.5 min |
+| nine faces | 49,480 | 3.81 million | 1.0 MB | 1.7 min |
+
+The numbers in the kernel have 417 and 494 binary digits here, instead of 112 (`Solid.top`), and a leaf takes about twice as long. The poses near the identity are in four regions, a cube and three
+cuboids, which `regions` lists for each view chart, in its coordinates.

@@ -12,7 +12,15 @@ Values that belong to the corner views (4), to the corners of the box for the ro
 `nn_spec`: the test `nn` says that all 32 values are at least 0.
 -/
 
+set_option linter.concreteInstances false
+
 namespace Compact.Kernel
+
+theorem natAdd (x y : ℕ) : Nat.add x y = x + y := rfl
+theorem natMul (x y : ℕ) : Nat.mul x y = x * y := rfl
+theorem natPow (x y : ℕ) : Nat.pow x y = x ^ y := rfl
+
+variable [Lane]
 
 set_option exponentiation.threshold 100000
 
@@ -22,9 +30,7 @@ section
 variable {R : Type*} [CommRing R]
 
 theorem L_cast (i : ℕ) : ((L i : ℕ) : R) = Bz R ^ i := by
-  unfold L Bz
-  show ((2 ^ (112 * i) : ℕ) : R) = _
-  push_cast; rw [pow_mul]
+  rw [L_eq]; push_cast; rw [pow_mul]
 
 theorem X1_cast : ((X1 : ℕ) : R) = Bz R := by unfold X1; rw [L_cast, pow_one]
 theorem X2_cast : ((X2 : ℕ) : R) = Bz R ^ 2 := by unfold X2; rw [L_cast]
@@ -71,14 +77,32 @@ theorem P8_mul (f g : ℕ → ℤ) : P8 f * P4 g = P32 fun j v => f j * g v := b
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by push_cast; ring
 theorem P32_zero : (0 : ZMod M1) = P32 fun _ _ => 0 := by unfold P32; simp
 
-theorem T32_eq : T32 = pk 112 32 fun _ => 2 ^ 111 := by unfold T32 one32 one16 one4 oneab X1 X2 X3 X4 X8 R1 L; decide +kernel
+/-- The number with 32 equal digits. -/
+theorem mul_one32 (c : ℕ) : c * one32 = pk (top + 1) 32 fun _ => c := by
+  have d : ∀ m, pk (top + 1) (m + m) (fun _ => c) = pk (top + 1) m (fun _ => c) * (1 + L m) := fun m => by
+    rw [pk_split, L_eq]; ring
+  rw [show (32 : ℕ) = 16 + 16 from rfl, d 16, show (16 : ℕ) = 8 + 8 from rfl, d 8, show (8 : ℕ) = 4 + 4 from rfl, d 4]
+  have h : pk (top + 1) 4 (fun _ => c) = c * one4 := by
+    simp only [pk_succ, show pk (top + 1) 0 (fun _ => c) = 0 from rfl]
+    unfold one4 X1 X2 X3 L
+    simp only [natMul, natPow, Nat.succ_eq_add_one, pow_mul]
+    ring
+  rw [h]
+  unfold one32 one16 oneab R1 X4 X8
+  ring
+
+theorem T32_eq : T32 = pk (top + 1) 32 fun _ => 2 ^ top := by
+  unfold T32; exact mul_one32 _
+
+theorem cast_top : ((2 ^ top : ℕ) : ℤ) = 2 ^ top := by push_cast; rfl
 
 /-- **The test.** -/
-theorem nn_spec {x : ℕ} {f : ℕ → ℕ → ℤ} (hx : (x : ZMod M1) = P32 f) (hf : ∀ j < 8, ∀ v < 4, |f j v| < 2 ^ 111) (h : nn x = true) :
+theorem nn_spec {x : ℕ} {f : ℕ → ℕ → ℤ} (hx : (x : ZMod M1) = P32 f) (hf : ∀ j < 8, ∀ v < 4, |f j v| < 2 ^ top) (h : nn x = true) :
     ∀ j < 8, ∀ v < 4, 0 ≤ f j v := by
-  have hd : (x + T32) % M1 = pk 112 32 fun k => (f (k / 4) (k % 4) + (2 ^ 111 : ℕ)).toNat := by
-    refine mod_digits (by norm_num) (fun k => f (k / 4) (k % 4)) (fun _ => 2 ^ 111) (fun k hk => ?_) ?_
-    · have := abs_lt.mp (hf (k / 4) (by omega) (k % 4) (by omega)); push_cast; constructor <;> linarith [this.1, this.2]
+  simp only [← cast_top, abs_lt] at hf
+  have hd : (x + T32) % M1 = pk (top + 1) 32 fun k => (f (k / 4) (k % 4) + (2 ^ top : ℕ)).toNat := by
+    refine mod_digits (by norm_num) (fun k => f (k / 4) (k % 4)) (fun _ => 2 ^ top) (fun k hk => ?_) ?_
+    · have := hf (k / 4) (by omega) (k % 4) (by omega); constructor <;> omega
     · rw [Nat.cast_add, hx, T32_eq, pk_cast]
       unfold P32
       simp only [Finset.sum_range_succ, Finset.sum_range_zero]
@@ -87,10 +111,9 @@ theorem nn_spec {x : ℕ} {f : ℕ → ℕ → ℤ} (hx : (x : ZMod M1) = P32 f)
   have hb := (Nat.eq_of_beq_eq_true h).symm
   rw [show Nat.mod (Nat.add x T32) M1 = (x + T32) % M1 from rfl, hd, T32_eq] at hb
   intro j hj v hv
-  have := top_digits (n := 32) (fun k hk => by have := abs_lt.mp (hf (k / 4) (by omega) (k % 4) (by omega)); push_cast; omega) hb (4 * j + v) (by omega)
+  have := top_digits (n := 32) (fun k hk => by have := hf (k / 4) (by omega) (k % 4) (by omega); omega) hb (4 * j + v) (by omega)
   rw [show (4 * j + v) / 4 = j by omega, show (4 * j + v) % 4 = v by omega] at this
-  have := abs_lt.mp (hf j hj v hv)
-  push_cast at *
+  have := hf j hj v hv
   omega
 
 end Compact.Kernel

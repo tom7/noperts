@@ -1,4 +1,4 @@
-# The triakis tetrahedron, times 40 (proof/TriakisTetrahedron/SolidModel.lean).
+# The triakis tetrahedron, times 20 (proof/MinimalityExtra/TriakisTetrahedron.lean).
 symmetry tetrahedral
 multiplier_unit 3
 
@@ -21,7 +21,7 @@ rot 0 16 0 1
 rot 0 0 16 1
 
 # A cube in the ball |w| <= 1/200, for the other views (near_fit in
-# proof/MinimalityExtra/TriakisNear.lean).
+# proof/MinimalityExtra/TriakisNearViews.lean).
 region near-p
 view 7 -8 0
 rot 347 0 0 1

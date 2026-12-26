@@ -23,9 +23,6 @@ open Noperts
 open Noperts.Pipeline
 open SolutionTree
 
-/-- The vertices of the SeptopertM12. -/
-noncomputable def verts : Finset ℝ³ := Finset.univ.image fun i : Fin 7 => toR3 (vertexQ i)
-
 theorem convexHull_verts : convexHull ℝ (verts : Set ℝ³) = solid := by
   unfold verts solid Polyhedron.hull poly
   simp only [Finset.coe_image, Finset.coe_univ, Set.image_univ]
