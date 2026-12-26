@@ -15,7 +15,7 @@ defaultTargets = [
   # Eight and nine faces
   "checkEightFaceNopertFar", "checkNineFacesFar",
   # Snub dodecahedron
-  "SnubDodecahedron", "constructSnubDodecahedron",
+  "CompactSnubDodecahedron",
   # Pentagonal hexecontahedron
   "PentagonalHexecontahedron", "constructPentagonalHexecontahedron",
   # #231
@@ -141,8 +141,7 @@ globs = ["CompactEightFaces.+"]
 name = "CompactNineFaces"
 globs = ["CompactNineFaces.+"]
 
-# Optional, and not in the default targets: compact kernel-checked proofs that the snub dodecahedron and its dual are noperts. The certificates
-# are made by search/compact.
+# Compact kernel-checked proofs that the snub dodecahedron and its dual are noperts. The certificates are made by search/compact.
 [[lean_lib]]
 name = "CompactSnubDodecahedron"
 globs = ["CompactSnubDodecahedron.+"]
@@ -211,7 +210,7 @@ globs = ["SnubCube", "SnubCube.+"]
 
 [[lean_lib]]
 name = "SnubDodecahedron"
-globs = ["SnubDodecahedron", "SnubDodecahedron.+"]
+globs = ["SnubDodecahedron.+"]
 
 [[lean_lib]]
 name = "Nopert231"
@@ -254,11 +253,6 @@ buildType = "release"
 [[lean_exe]]
 name = "constructPentagonalHexecontahedron"
 root = "constructPentagonalHexecontahedron"
-buildType = "release"
-
-[[lean_exe]]
-name = "constructSnubDodecahedron"
-root = "constructSnubDodecahedron"
 buildType = "release"
 
 [[lean_exe]]

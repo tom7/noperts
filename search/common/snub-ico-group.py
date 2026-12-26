@@ -5,7 +5,7 @@
 icosahedral solid) and a solid's OrbitData.lean (its vertex slots as I-orbits,
 --orbit_out): the icosahedral rotation
 group I in the snub dodecahedron's 5-fold frame, exactly over
-K = Q(sqrt5, s), s = sin 72 deg (IcoField.lean; README.md, "Frame and exact algebra").
+K = Q(sqrt5, s), s = sin 72 deg (IcoField.lean; ../dh/README.md, "Frame and exact algebra").
 
 The group is the closure of three generators, computed in exact arithmetic:
   Rz(72 deg), Rx(180 deg) = diag(1, -1, -1), and the rotation by 72 deg about

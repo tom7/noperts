@@ -1,8 +1,6 @@
 import DeltoidalHexecontahedron
 import PentagonalHexecontahedron
-import SnubDodecahedron
 import Pipeline.NativeExecutable
-import SnubDodecahedron.SparseSupport
 import DeltoidalHexecontahedron.NativeExecutable
 import Nopert231
 import SnubCube
@@ -25,15 +23,8 @@ open Lean Meta in
     throwError "a SolidModel instance is in scope without opening a solid's namespace"
 
 /-! The native local-table checker's certificate-row check
-(`SparseLocalViewTree.CertificateViewCheck`) is the snub dodecahedron's
-tangent-cone check inside its namespace, and the default (every vertex) for
-the other solids. -/
-
-section
-open SnubDodecahedron
-example : (inferInstance : Noperts.Pipeline.SparseLocalViewTree.CertificateViewCheck) =
-    SnubDodecahedron.certificateViewCheck := rfl
-end
+(`SparseLocalViewTree.CertificateViewCheck`) is the default (every vertex) for
+these solids. -/
 
 section
 open PentagonalHexecontahedron

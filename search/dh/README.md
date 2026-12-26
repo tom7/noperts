@@ -73,6 +73,29 @@ rational model is a Nopert", is false here, and the proof uses the exact solid w
   `CapRow`; rows `Row.capLeaf`, tag 16). At ux the tie locus needs a second blow-up (the *tie scheme*,
   `--tie_charts`; Lean `tie_decomp`, `realize_tie`).
 
+## The icosahedral group
+
+### Symmetry reductions
+
+A pose is a view direction (the outer rotation's third row) and a relative rotation R between the two copies. If R is a symmetry, the two shadows coincide and nothing can be certified there. So both are reduced modulo the solid's symmetry before any search.
+
+1. **The view**, modulo Ih = I × {±1}, into one Schwarz (2,3,5) chamber, 1/120 of the sphere (`IcoView.lean`).
+   - Choose the sign and g ∈ I maximizing ⟨±G_gᵀv, c⟩ for a rational point c inside the chamber.
+   - The chamber's walls are mirrors −H_i of half-turns H_i ∈ I, so the reduced view w satisfies ⟨w, c + H_i c⟩ ≥ 0.
+   - Exact Farkas multipliers (in K, decided by the kernel) turn this into membership in the rational triangle T ⊇ chamber, with corners (0,0,1), (500,160,683)/1343 and (250,345,686)/1281.
+2. **The relative rotation**, modulo I, into the max-trace (Dirichlet) cell around the identity (`AtlasIcoPrune.lean`, `IcoReduction.lean`).
+   - This cell lies in Cayley chart 0 (rotation angle ≤ 44.3°).
+   - The search rejects boxes outside it with the *icosahedral prune*: for one of the 12 neighbors G_n (±72° about the six 5-fold axes), the trace advantage trace(R G_n) − trace R, times the Cayley denominator, is a quadratic in the Cayley coordinates, and is bounded below by Bernstein or tight-ball bounds.
+   - The rounding of G_n to 10⁻¹² is covered by an allowance of 36·10⁻¹².
+
+### Frame and exact algebra
+
+The frame: z is a 5-fold axis, and x is a 2-fold axis. Every rotation of I in this frame has entries in K = ℚ(√5, s), with s = sin 72° and s² = (5 + √5)/8.
+- In this frame, every entry is an integer combination of 1, √5, s and s√5, divided by 20.
+- `IcoField.lean` represents K by four integers, with computable arithmetic.
+- `IcoGroup.lean` decides the group facts by kernel computation in seconds: closure (from the 180 generator products, by induction over breadth-first parents), SO(3) membership, and Σg = 0.
+- Rational enclosures of √5 and s give signs and bounds.
+
 ## Data and reproduction
 
 The certificate data lives outside the repository (about 20 GB): cap certificates (`capcert --export`),
@@ -94,6 +117,8 @@ With search5d's later default `--blend5d 4` ("escalate": a blended inner point o
 a from-scratch run on 64 cores (2026-10-15) took 3 h 39 min: model through ties ~5 min, search 2 h 22 min (4.91 M
 nodes, 0 deferred), pack 19 min (chart 0: 6.90 M rows; 431 MB of packs), verify 53 min (about 5 GB resident), and
 verified. Other work shared the machine during the search and verify.
+
+**Code texture (for rendering).** `./codebdd.exe --model_file=snub-model.txt --texture=BASE` also writes `BASE.png`, an equirectangular image (8192×4096; `--texture_width`) of all view directions colored by face-visibility code up to the solid's symmetries and the antipode; `BASE.txt`, the legend (each class's color, area and `codebdd.json` codes); and `BASE.stl`, the solid in the image's frame.
 
 ## Code map (DH-specific)
 

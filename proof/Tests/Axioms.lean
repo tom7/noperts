@@ -2,9 +2,9 @@ import CompactSeptopert.Bridge
 import CompactSeptopertM12.Bridge
 import CompactSeptopertM18.Bridge
 import CompactSeptopertClassic.Bridge
+import CompactSnubDodecahedron.NotIsolated
 import DeltoidalHexecontahedron
 import PentagonalHexecontahedron
-import SnubDodecahedron
 import SnubCube
 import Nopert231
 import Minimality
@@ -32,7 +32,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms CompactSeptopertClassic.isNopert_septopertClassic_compact
 #assert_standard_axioms DeltoidalHexecontahedron.isNopert_of_certificatesValid
 #assert_standard_axioms PentagonalHexecontahedron.isNopert_of_certificatesValid
-#assert_standard_axioms SnubDodecahedron.isNopert_of_certificatesValid
+#assert_standard_axioms CompactSnubDodecahedron.isNopert
 #assert_standard_axioms SnubCube.isNopert_of_certificatesValid
 #assert_standard_axioms Nopert231.isNopert_of_certificatesValid
 #assert_standard_axioms seven_le_card_of_isNopert
