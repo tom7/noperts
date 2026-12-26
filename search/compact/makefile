@@ -26,10 +26,10 @@ LFLAGS=$(ASAN) $(GMP_LFLAGS) -flto
 
 CC_LIB_OBJECTS=$(CC_LIB)/util.o $(CC_LIB)/ansi.o $(CC_LIB)/arcfour.o $(CC_LIB)/base/logging.o $(CC_LIB)/base/stringprintf.o $(CC_LIB)/bignum/big.o $(CC_LIB)/bignum/big-numbers.o
 
-EXACT_OBJECTS=solid.o certificate.o exact-test.o stats.o
+EXACT_OBJECTS=solid.o golden-region.o certificate.o exact-test.o stats.o
 SEARCH_OBJECTS=$(EXACT_OBJECTS) shadow.o simplex.o leaf-lp.o leaf-search.o rollout.o tree-search.o
 
-CHART_OBJECTS=solid.o chart-spec.o chart-poly.o chart.o chart-certificate.o max-margin.o chart-leaf.o chart-search.o certificate.o chart-pack.o
+CHART_OBJECTS=solid.o golden-region.o chart-spec.o chart-poly.o chart.o chart-certificate.o max-margin.o chart-leaf.o chart-search.o certificate.o chart-pack.o
 
 TESTS=solid_test.exe certificate_test.exe exact-test_test.exe shadow_test.exe simplex_test.exe leaf-lp_test.exe leaf-search_test.exe tree-search_test.exe tree-parts_test.exe
 CHART_TESTS=chart-spec_test.exe chart-poly_test.exe chart_test.exe max-margin_test.exe chart-certificate_test.exe chart-leaf_test.exe chart-search_test.exe chart-pack_test.exe

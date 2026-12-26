@@ -152,6 +152,49 @@ static void SetVertices(std::vector<std::vector<BigInt3>> lists,
   }
 }
 
+// Integers a or fractions a/b, b > 0.
+static std::vector<BigRat> ParseFractions(
+    const std::vector<std::string> &fields, size_t num) {
+  CHECK(fields.size() == num + 1) << fields[0] << " needs " << num
+                                  << " numbers.";
+  std::vector<BigRat> values;
+  for (size_t i = 1; i < fields.size(); i++) {
+    const std::vector<std::string> parts = Util::Split(fields[i], '/');
+    CHECK(parts.size() == 1 || parts.size() == 2) << fields[i];
+    const std::optional<int64_t> top = Util::ParseInt64Opt(parts[0]);
+    const std::optional<int64_t> bottom =
+      parts.size() == 2 ? Util::ParseInt64Opt(parts[1]) : 1;
+    CHECK(top.has_value() && bottom.has_value() && *bottom > 0)
+      << "Not a fraction: " << fields[i];
+    values.push_back(BigRat(*top, *bottom));
+  }
+  return values;
+}
+
+static void ParseGoldenRegion(const std::vector<std::string> &fields,
+                              Solid *solid) {
+  const std::string &keyword = fields[0];
+  CHECK(!solid->handled.empty()) << keyword << " outside of a region";
+  CHECK(solid->num_view_charts == 1) << keyword << " with several view charts";
+  std::optional<GoldenRegion> &golden = solid->handled.back().golden;
+  if (keyword == "golden_frame") {
+    CHECK(!golden.has_value()) << "Two frames.";
+    golden.emplace().SetFrame(ParseIntegers(fields, 30));
+    return;
+  }
+
+  CHECK(golden.has_value() && golden->size == BigRat(0))
+    << keyword << " needs its own golden_frame.";
+  golden->kind = keyword == "cap" ? GoldenRegion::CAP : GoldenRegion::TUBE;
+  std::vector<BigRat> numbers =
+    ParseFractions(fields, keyword == "cap" ? 3 : 4);
+  for (const BigRat &x : numbers) CHECK(BigRat::Sign(x) > 0) << fields[0];
+  golden->size = numbers[0];
+  if (keyword == "tube") golden->slope = numbers[1];
+  golden->linear = numbers[numbers.size() - 2];
+  golden->quadratic = numbers.back();
+}
+
 static BigInt ParseBig(std::string_view text) {
   std::string_view digits = text;
   if (digits.starts_with("-")) digits.remove_prefix(1);
@@ -245,9 +288,21 @@ Solid ParseSolid(std::string_view contents) {
       const std::vector<int64_t> v = ParseIntegers(fields, 6);
       solid.handled.back().rows.push_back({v[0], v[1], v[2], v[3], v[4], v[5]});
 
+    } else if (keyword == "golden_frame" || keyword == "cap" ||
+               keyword == "tube") {
+      ParseGoldenRegion(fields, &solid);
+
     } else {
       LOG(FATAL) << "Unknown keyword: " << line;
     }
+  }
+
+  for (const Region &region : solid.handled) {
+    if (!region.golden.has_value()) continue;
+    CHECK(region.golden->size != BigRat(0)) << region.name
+                                            << " has only a frame.";
+    CHECK(region.view.empty() && region.rot.empty() && region.rows.empty())
+      << region.name << " is a cap or tube, with other inequalities.";
   }
 
   SetVertices(std::move(lists), multiplier_unit, &solid);

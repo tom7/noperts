@@ -12,8 +12,11 @@
 #include <algorithm>
 #include <array>
 #include <utility>
+#include <vector>
 
+#include "bignum/big.h"
 #include "solid.h"
+#include "vec3.h"
 
 inline constexpr int NUM_AXES = 5;
 inline constexpr int NUM_VIEW_CORNERS = 4;
@@ -138,6 +141,19 @@ inline bool InRegion(const Solid &solid, const Region &region,
 
   for (const std::array<int64_t, 6> &row : region.rows) {
     if (LeastValue(row, box) < 0) return false;
+  }
+
+  if (region.golden.has_value()) {
+    std::vector<Vec<BigRat>> views, rotations;
+    for (const auto &[p, q] : ViewCorners(solid, box)) {
+      views.push_back({BigRat(1), BigRat(p, UNIT), BigRat(q, UNIT)});
+    }
+    for (int r = 0; r < NUM_ROTATION_CORNERS; r++) {
+      const std::array<int, 4> quat = RotationCorner(box, r);
+      rotations.push_back({BigRat(quat[1], UNIT), BigRat(quat[2], UNIT),
+                           BigRat(quat[3], UNIT)});
+    }
+    return region.golden->Contains(views, rotations);
   }
   return true;
 }

@@ -39,6 +39,9 @@ Next to a few special views the boxes of the main cover would never end, because
 the solid's file) are covered with charts, which have other coordinates. `chart-spec.h` explains them and the format of `charts/*.txt`; `chart.h` has the inequality of
 a leaf. A leaf excludes also the fits with contact, except for the identity.
 
+A region is a set of poses with linear inequalities, or a `cap` or `tube` around a view for which two pairs of edges are pinned (`golden-region.h`, only for solids with coordinates
+in Z[phi]). Its definition is in `solid.h`.
+
 * `chart-main.cc` The main program (`./charts.exe`). `chart-search.h` finds the tree of a chart by rollout, like `rollout.h`.
 * `chart-leaf.h` finds a witness for a box, and makes it smaller. `max-margin.h` is its linear program. The solution is made exact over the rationals, since many of the
   coefficients have to be exactly 0.
