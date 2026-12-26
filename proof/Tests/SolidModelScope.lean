@@ -1,4 +1,3 @@
-import Pipeline.SparseLocalViewTree
 import Nopert231.SolidModel
 import ProofOfMainTheorem
 

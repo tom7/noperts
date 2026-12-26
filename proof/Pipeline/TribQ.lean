@@ -15,8 +15,7 @@ chirality), so its exact coordinates lie in the field ℚ(t).
 `TribQ` is `a + b t + c t²` with `a, b, c ∈ ℚ`; the product reduces
 `t³ = t² + t + 1` and `t⁴ = 2t² + 2t + 1`. `val` is the real value; addition
 and multiplication are compatible with it, and `lo`/`hi` are rational
-enclosures. It is the exact arithmetic of the snub cube's cap certificates
-(as `IcoQ`, over ℚ(√5, sin 72°), is the deltoidal hexecontahedron's).
+enclosures.
 -/
 
 namespace Noperts.Pipeline

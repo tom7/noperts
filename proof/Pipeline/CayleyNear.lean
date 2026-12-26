@@ -12,9 +12,7 @@ A rotation A with ‖A − 1‖ ≤ r (operator norm) has trace at least
 is the Cayley rotation of a short vector (`exists_cayleyMatrix_of_trace_ge`):
 together, every rotation within r ≤ ρ ≤ 1 of the identity is the Cayley
 rotation of a vector of Euclidean length at most ρ
-(`exists_cayleyMatrix_of_opNorm_le`). The identity blow-up certificates
-(`Pipeline.IdCap`) are stated in Cayley vectors; the identity-tube claim
-bounds the relative rotation's distance from the identity.
+(`exists_cayleyMatrix_of_opNorm_le`).
 -/
 
 namespace Noperts

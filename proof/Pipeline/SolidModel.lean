@@ -10,46 +10,27 @@ public import Mathlib.Data.Erased
 @[expose] public section
 
 /-!
-# The solid model: what the certificate pipeline needs to know about a solid
+# Solids near a table of rational vertices, with a cyclic symmetry
 
-The certificate pipeline (the `Atlas*` modules of `Pipeline/`) is shared by
-every solid. It sees a solid only through a `SolidModel` instance:
+A `SolidModel` has
 
 * a rational vertex table `rationalVertices`, laid out rotation-major: there
   are `orbitCount` rotations and `seedCount` seed vertices, and vertex
-  `seedCount * k + s` is (approximately) seed `s` moved by rotation `k`. The
-  layout lets the certificates use a cyclic symmetry of the solid without
-  knowing anything else about it;
+  `seedCount * k + s` is (approximately) seed `s` moved by rotation `k`;
 * the exact cyclic symmetry `symmetryMatrix k` (a rotation, with
   `symmetryMatrix a * symmetryMatrix b = symmetryMatrix (a + b)`), and a
   rational stand-in `symmetryMatrixQ k` within `symmetryErrorQ` of it in
   operator norm;
 * `modelErrorQ`: how far the rotated seeds may be from the rational vertices.
 
-Septopert Classic's symmetry is C3 about (1,1,1), exact over ℚ (the cyclic
-coordinate permutations), so both errors are 0. The icosahedral solids
-(deltoidal and pentagonal hexecontahedra, snub dodecahedron) and candidate #231
-use C5 about the z axis: `symmetryMatrixQ` holds rational Taylor values of
-cos and sin of `2πk/5`, and the rational vertices are within `6 · 10⁻¹⁶` of
-the rotated seeds.
-
-The certificates are checked against `rationalVertex`, and they cover every
-`CyclicModel` (below): every polyhedron whose vertex `i` is seed `seedIndex i`,
+A `CyclicModel` (below) is a polyhedron whose vertex `i` is seed `seedIndex i`,
 moved by `symmetryMatrix (orbitIndex i)`, within `modelErrorQ` of
-`rationalVertex i`. (It was called `C5Model` before the pipeline was made
-generic; the symmetry is whatever cyclic group the solid's model provides.)
+`rationalVertex i`. The statement about candidate #231 is about these solids:
+its symmetry is C5 about the z axis (`FivefoldModel`).
 
-Each solid provides its instance as a `scoped instance` in its own namespace,
-so that no instance is in scope merely by importing a solid, and the solid's
-own statements (`CertificatesValid` and the headline theorems) name its
-model explicitly. The pipeline's definitions take the model as an instance
-argument; the compiler specializes them to the concrete model in each
-solid's checker (instance arguments are specialized by default), so the hot
-loops read the solid's vertex table directly.
-
-The exact symmetry is real-valued and noncomputable; it is stored as an
-`Erased` value, so that the instance (which compiled code uses for its data
-fields) stays computable.
+A solid provides its instance as a `scoped instance` in its own namespace, so
+that no instance is in scope merely by importing a solid. The exact symmetry is
+stored as an `Erased` value, so that the instance is computable.
 -/
 
 namespace Noperts.Pipeline

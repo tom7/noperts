@@ -55,7 +55,7 @@ denominators; the rounding error is absorbed into the `κ` budgets.
 
 NOTE: like every `Fin n → k` value, this is a closure, so each access
 re-rounds. The checkers' hot loops must read each component once into a
-scalar `let` or structure field (see `HScalars` in RationalGlobal.lean). -/
+scalar `let` or structure field. -/
 def round13v {k : Type} [Field k] [LinearOrder k] [FloorRing k] {n : ℕ}
     (v : Fin n → k) : Fin n → k :=
   fun i => round13 (v i)
