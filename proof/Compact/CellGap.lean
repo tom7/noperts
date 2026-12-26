@@ -17,7 +17,7 @@ open scoped Matrix
 
 open Kernel Finset
 
-variable {μ : Mul} {al : ℕ} {ν : ℕ → ℕ → ℤ} {w : ℕ → ℝ}
+variable {μ : Mul} {d al : ℕ} {ν : ℕ → ℕ → ℤ} {w : ℕ → ℝ}
 
 /-- A coordinate of the combination of the corner views. -/
 noncomputable def cmb (w : ℕ → ℝ) (g : ℕ → ℤ) : ℝ := ∑ v ∈ range 4, w v * g v
@@ -41,19 +41,19 @@ noncomputable def lM (μ : Mul) (ν : ℕ → ℕ → ℤ) (v : ℕ) : Fin 4 →
     536870912 * ((μ.a1 + μ.m3) * ν 0 v + (μ.m0 * ν 1 v - μ.m1 * ν 2 v)),
     536870912 * ((μ.a2 - μ.m2) * ν 0 v + (μ.m1 * ν 1 v + μ.m0 * ν 2 v))]
 /-- The coefficient of `-|t|`. -/
-noncomputable def kM (μ : Mul) (al : ℕ) (ν : ℕ → ℕ → ℤ) (v : ℕ) : ℝ :=
-  (8796093022208 * μ.av + 268435456 * μ.mv * (268435456 / al + 1 : ℕ)) + μ.mv * al * (2 * ((ν 0 v : ℝ) ^ 2 + (ν 1 v : ℝ) ^ 2 + (ν 2 v : ℝ) ^ 2))
+noncomputable def kM (d : ℕ) (μ : Mul) (al : ℕ) (ν : ℕ → ℕ → ℤ) (v : ℕ) : ℝ :=
+  (8796093022208 * μ.av + 268435456 * μ.mv * (268435456 / al + 1 : ℕ)) + μ.mv * al * (d * ((ν 0 v : ℝ) ^ 2 + (ν 1 v : ℝ) ^ 2 + (ν 2 v : ℝ) ^ 2))
 
 theorem Mz_real (t u0 u1 u2 a : ℤ) (v : ℕ) :
-    (Mz μ al ν t u0 u1 u2 a v : ℝ) = lM μ ν v 0 * t + (lM μ ν v 1 * u0 + (lM μ ν v 2 * u1 + lM μ ν v 3 * u2)) - a * kM μ al ν v := by
+    (Mz d μ al ν t u0 u1 u2 a v : ℝ) = lM μ ν v 0 * t + (lM μ ν v 1 * u0 + (lM μ ν v 2 * u1 + lM μ ν v 3 * u2)) - a * kM d μ al ν v := by
   unfold Mz lM kM
   generalize 268435456 / al + 1 = be
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]; push_cast; ring
 
 /-- **In the cell the multipliers contribute at most 0.** -/
 theorem mult_nonpos (h0 : ν 0 = fun _ => 16384) (ha : 4096 ≤ al) (hw : ∀ v, 0 ≤ w v) (h1 : ∑ v ∈ range 4, w v = 1) {t a : ℝ} {u : Fin 3 → ℝ} (hta : |t| ≤ a)
-    (hc : μ.Holds (cN w ν) t u) :
-    ∑ v ∈ range 4, w v * (lM μ ν v 0 * t + (lM μ ν v 1 * u 0 + (lM μ ν v 2 * u 1 + lM μ ν v 3 * u 2)) - a * kM μ al ν v) ≤ 0 := by
+    (hc : μ.Holds d (cN w ν) t u) :
+    ∑ v ∈ range 4, w v * (lM μ ν v 0 * t + (lM μ ν v 1 * u 0 + (lM μ ν v 2 * u 1 + lM μ ν v 3 * u 2)) - a * kM d μ al ν v) ≤ 0 := by
   have q0 := cmb_sq hw h1 (ν 0); have q1 := cmb_sq hw h1 (ν 1); have q2 := cmb_sq hw h1 (ν 2)
   have hal : (0 : ℝ) < al := by exact_mod_cast (by norm_num : 0 < 4096).trans_le ha
   have hbe : (268435456 : ℝ) ≤ al * ((268435456 / al + 1 : ℕ) : ℝ) := by
@@ -64,10 +64,10 @@ theorem mult_nonpos (h0 : ν 0 = fun _ => 16384) (ha : 4096 ≤ al) (hw : ∀ v,
     exact_mod_cast this
   set sq := ∑ v ∈ range 4, w v * (ν 0 v : ℝ) ^ 2 + ∑ v ∈ range 4, w v * (ν 1 v : ℝ) ^ 2 + ∑ v ∈ range 4, w v * (ν 2 v : ℝ) ^ 2 with hsq
   have hN : cmb w (ν 0) = 16384 := by unfold cmb; rw [h0, ← sum_mul, h1]; norm_num
-  have e : ∑ v ∈ range 4, w v * (lM μ ν v 0 * t + (lM μ ν v 1 * u 0 + (lM μ ν v 2 * u 1 + lM μ ν v 3 * u 2)) - a * kM μ al ν v) =
+  have e : ∑ v ∈ range 4, w v * (lM μ ν v 0 * t + (lM μ ν v 1 * u 0 + (lM μ ν v 2 * u 1 + lM μ ν v 3 * u 2)) - a * kM d μ al ν v) =
       536870912 * (cmb w (ν 0) * (μ.a0 * u 0 + μ.a1 * u 1 + μ.a2 * u 2) + (t * (cN w ν ⬝ᵥ ![(μ.m1 : ℝ), μ.m2, μ.m3]) +
         u ⬝ᵥ ((μ.m0 : ℝ) • cN w ν + ![(μ.m1 : ℝ), μ.m2, μ.m3] ⨯₃ cN w ν))) -
-      a * (8796093022208 * μ.av) - a * (μ.mv * (268435456 * ((268435456 / al + 1 : ℕ) : ℝ) + al * (2 * sq))) := by
+      a * (8796093022208 * μ.av) - a * (μ.mv * (268435456 * ((268435456 / al + 1 : ℕ) : ℝ) + al * (d * sq))) := by
     rw [hsq]
     unfold lM kM
     generalize 268435456 / al + 1 = be
@@ -76,18 +76,19 @@ theorem mult_nonpos (h0 : ν 0 = fun _ => 16384) (ha : 4096 ≤ al) (hw : ∀ v,
     linear_combination (-a * (8796093022208 * μ.av + 268435456 * μ.mv * be)) * h1
   rw [e, hN]
   generalize ((268435456 / al + 1 : ℕ) : ℝ) = be at hbe ⊢
-  have hY := Real.sq_sqrt (show 0 ≤ 2 * (cN w ν ⬝ᵥ cN w ν) from mul_nonneg zero_le_two (sum_nonneg fun i _ => mul_self_nonneg _))
-  have hY0 := Real.sqrt_nonneg (2 * (cN w ν ⬝ᵥ cN w ν))
+  have hY := Real.sq_sqrt (show 0 ≤ (d : ℝ) * (cN w ν ⬝ᵥ cN w ν) from mul_nonneg (Nat.cast_nonneg d) (sum_nonneg fun i _ => mul_self_nonneg _))
+  have hY0 := Real.sqrt_nonneg ((d : ℝ) * (cN w ν ⬝ᵥ cN w ν))
   have g := hc.flip _ hY0 hY
-  set Y := Real.sqrt (2 * (cN w ν ⬝ᵥ cN w ν))
-  have key : 536870912 * Y ≤ 268435456 * be + al * (2 * sq) := by
+  set Y := Real.sqrt ((d : ℝ) * (cN w ν ⬝ᵥ cN w ν))
+  have key : 536870912 * Y ≤ 268435456 * be + al * (d * sq) := by
     have h : 536870912 * Y ≤ 268435456 * be + al * Y ^ 2 := by
       refine le_of_mul_le_mul_left ?_ hal
       nlinarith [sq_nonneg (al * Y - 268435456)]
-    have : al * Y ^ 2 ≤ al * (2 * sq) := mul_le_mul_of_nonneg_left (by
-      rw [hY]; simp only [cN, dotProduct, Fin.sum_univ_three, Fin.val_zero, Fin.val_one, Fin.val_two]; linarith) hal.le
+    have : al * Y ^ 2 ≤ al * (d * sq) := mul_le_mul_of_nonneg_left (by
+      rw [hY]; refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg d)
+      simp only [cN, dotProduct, Fin.sum_univ_three, Fin.val_zero, Fin.val_one, Fin.val_two]; linarith) hal.le
     linarith
-  have hY1 : 536870912 * (|t| * Y) ≤ a * (268435456 * be + al * (2 * sq)) := by
+  have hY1 : 536870912 * (|t| * Y) ≤ a * (268435456 * be + al * (d * sq)) := by
     have := mul_le_mul hta key (by positivity) ((abs_nonneg t).trans hta)
     linarith
   have g1 := mul_le_mul_of_nonneg_left hY1 (Int.cast_nonneg (R := ℝ) hc.mv)

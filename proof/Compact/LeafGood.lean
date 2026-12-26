@@ -104,7 +104,7 @@ theorem abs_line {X Y Z : ℝ} (hx : (b.x0 : ℝ) - 16384 ≤ X) (hx' : X ≤ (b
 
 /-- **The leaf is correct**, for all solids between the lists of `P`. -/
 theorem leafGap_of_leafOK {P : Solid} {V : Fin P.pts.length → Fin 3 → ℝ} (hV : P.Between V) {S : Symmetry} (hc4 : c < 4) (hH : Hull S.sorted b pv qv)
-    (h : LeafOK P S.walls c pv qv b) : LeafGap V S c b := by
+    (h : LeafOK P S.rad S.walls c pv qv b) : LeafGap V S c b := by
   obtain ⟨μ, al, ha, hμ, γ, idx, hγ, hl⟩ := h
   obtain ⟨wl, hwl, hwl1, eV⟩ := hV
   have hpos := List.length_pos_iff.mpr P.pts_ne
@@ -125,7 +125,7 @@ theorem leafGap_of_leafOK {P : Solid} {V : Fin P.pts.length → Fin 3 → ℝ} (
   have eU : ∀ i : Fin 3, U i = uq c 16384 (16384 * x) (16384 * y) (16384 * z) i := fun i => by
     rw [hU, ← uq_scale]; rfl
   set t := tq c 16384 (16384 * x) (16384 * y) (16384 * z) with ht
-  have hC : Cell S.walls (cN w ν) t U := by rw [hN', hU, ht, ← tq_scale]; exact hd.2.scale _ _
+  have hC : Cell S.rad S.walls (cN w ν) t U := by rw [hN', hU, ht, ← tq_scale]; exact hd.2.scale _ _
   have hx : (b.x0 : ℝ) - 16384 ≤ 16384 * x := by linarith [hb.x0]
   have hx' : 16384 * x ≤ (b.x1 : ℝ) - 16384 := by linarith [hb.x1]
   have hy : (b.y0 : ℝ) - 16384 ≤ 16384 * y := by linarith [hb.y0]
@@ -135,7 +135,7 @@ theorem leafGap_of_leafOK {P : Solid} {V : Fin P.pts.length → Fin 3 → ℝ} (
   obtain ⟨A, B, hAB, hAB'⟩ := abs_line (c := c) hx hx' hy hy' hz hz'
   rw [← ht] at hAB'
   -- the multipliers
-  let M : ℕ → ℝ := fun v => lM μ ν v 0 * t + (lM μ ν v 1 * U 0 + (lM μ ν v 2 * U 1 + lM μ ν v 3 * U 2)) - (A + B * t) * kM μ al ν v
+  let M : ℕ → ℝ := fun v => lM μ ν v 0 * t + (lM μ ν v 1 * U 0 + (lM μ ν v 2 * U 1 + lM μ ν v 3 * U 2)) - (A + B * t) * kM S.rad μ al ν v
   have hneg : ∑ v ∈ range 4, w v * M v ≤ 0 := mult_nonpos rfl ha hw h1 hAB' (hμ _ _ _ hC)
   let N : ℕ → Fin 3 → ℝ := fun v i => ν i v
   have hd : ∀ v k i, (N v ⨯₃ C k) i = (dd ν γ i k v : ℝ) := by
@@ -183,7 +183,7 @@ theorem leafGap_of_leafOK {P : Solid} {V : Fin P.pts.length → Fin 3 → ℝ} (
       unfold ww; linarith
     obtain ⟨s0, s1, s2⟩ := hsq v hv
     have g := le_gap C s (N v) W hh t U hW hhH
-    have bf := box_form hc4 W hh (fun i => P.unit * lM μ ν v i) (P.unit * kM μ al ν v) A B
+    have bf := box_form hc4 W hh (fun i => P.unit * lM μ ν v i) (P.unit * kM S.rad μ al ν v) A B
       (by simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; exact_mod_cast htr)
       (by simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; exact fun hc => by have := s0 hc; exact_mod_cast (by linarith : ww ν γ xs 0 0 v - (ww ν γ xs 1 1 v + ww ν γ xs 2 2 v) - ∑ s ∈ range 8, m s v - 1 ≤ 0))
       (by simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; exact fun hc => by have := s1 hc; exact_mod_cast (by linarith : ww ν γ xs 1 1 v - (ww ν γ xs 0 0 v + ww ν γ xs 2 2 v) - ∑ s ∈ range 8, m s v - 1 ≤ 0))
