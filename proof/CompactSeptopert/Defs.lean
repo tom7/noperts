@@ -3,6 +3,7 @@ module
 public import Mathlib.LinearAlgebra.CrossProduct
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.Tactic
+public import CompactSeptopert.Solid
 
 @[expose] public section
 
@@ -17,13 +18,17 @@ functions: for each direction `d ≠ 0` perpendicular to the view, each inner ve
 `Good` is the negation. (Only one direction is needed: a pose with the Rupert property is a passage; see `Reduce.lean`.)
 -/
 
+set_option linter.concreteInstances false
+
 namespace CompactSeptopert
 
 open scoped Matrix
 
-/-- The vertices of the Septopert. -/
+variable [S : Solid]
+
+/-- The vertices. -/
 def V : Fin 7 → Fin 3 → ℤ := ![
-  ![-7, 7, 7], ![7, -7, 7], ![7, 7, -7], ![3, -4, -4], ![-4, 3, -4], ![-4, -4, 3], ![7, 7, 7]]
+  ![S.a, S.b, S.b], ![S.b, S.a, S.b], ![S.b, S.b, S.a], ![S.c, S.d, S.d], ![S.d, S.c, S.d], ![S.d, S.d, S.c], ![S.e, S.e, S.e]]
 
 /-- The vertices, as real vectors. -/
 def vR (i : Fin 7) : Fin 3 → ℝ := fun k => (V i k : ℝ)

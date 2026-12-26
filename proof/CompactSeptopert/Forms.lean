@@ -168,17 +168,17 @@ def Fz (w : ℕ → ℕ → ℕ → ℤ) (h : ℕ → ℤ) (t u0 u1 u2 : ℤ) (v
   2 * (t * u0 * (w 2 1 v + -w 1 2 v) + (t * u1 * (w 0 2 v + -w 2 0 v) + t * u2 * (w 1 0 v + -w 0 1 v)) +
     (u0 * u1 * (w 0 1 v + w 1 0 v) + (u0 * u2 * (w 0 2 v + w 2 0 v) + u1 * u2 * (w 1 2 v + w 2 1 v))))
 
-theorem Fz_bd {w : ℕ → ℕ → ℕ → ℤ} {h : ℕ → ℤ} {t u0 u1 u2 : ℤ} {v : ℕ} (hw : ∀ i l, |w i l v| ≤ 2 ^ 41) (hh : |h v| ≤ 2 ^ 44)
-    (bt : |t| ≤ 16384) (b0 : |u0| ≤ 16384) (b1 : |u1| ≤ 16384) (b2 : |u2| ≤ 16384) : |Fz w h t u0 u1 u2 v| ≤ 2 ^ 80 := by
+theorem Fz_bd {w : ℕ → ℕ → ℕ → ℤ} {h : ℕ → ℤ} {t u0 u1 u2 : ℤ} {v : ℕ} (hw : ∀ i l, |w i l v| ≤ 2 ^ 57) (hh : |h v| ≤ 2 ^ 62)
+    (bt : |t| ≤ 16384) (b0 : |u0| ≤ 16384) (b1 : |u1| ≤ 16384) (b2 : |u2| ≤ 16384) : |Fz w h t u0 u1 u2 v| ≤ 2 ^ 95 := by
   have q := abs_le.mp hh
   have w' := fun i l => abs_le.mp (hw i l)
-  have two : ∀ {g : ℤ} {a b : ℤ}, |a| ≤ 16384 → |b| ≤ 16384 → |g| ≤ 2 ^ 45 → |a * b * g| ≤ 16384 * 16384 * 2 ^ 45 := fun ha hb hg => abs_mul_le (abs_mul_le ha hb) hg
-  have e0 := abs_le.mp (two bt bt (show |w 0 0 v + (w 1 1 v + w 2 2 v) + -h v| ≤ 2 ^ 45 by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
-  have e1 := abs_le.mp (two b0 b0 (show |w 0 0 v + -(w 1 1 v + w 2 2 v) + (-h v + -1)| ≤ 2 ^ 45 by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
-  have e2 := abs_le.mp (two b1 b1 (show |w 1 1 v + -(w 0 0 v + w 2 2 v) + (-h v + -1)| ≤ 2 ^ 45 by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
-  have e3 := abs_le.mp (two b2 b2 (show |w 2 2 v + -(w 0 0 v + w 1 1 v) + (-h v + -1)| ≤ 2 ^ 45 by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
-  have m : ∀ i l i' l', |w i l v + -w i' l' v| ≤ 2 ^ 45 := fun i l i' l' => by rw [abs_le]; constructor <;> linarith [(w' i l).1, (w' i l).2, (w' i' l').1, (w' i' l').2]
-  have p : ∀ i l i' l', |w i l v + w i' l' v| ≤ 2 ^ 45 := fun i l i' l' => by rw [abs_le]; constructor <;> linarith [(w' i l).1, (w' i l).2, (w' i' l').1, (w' i' l').2]
+  have two : ∀ {g : ℤ} {a b : ℤ}, |a| ≤ 16384 → |b| ≤ 16384 → |g| ≤ 2 ^ 63 → |a * b * g| ≤ 16384 * 16384 * 2 ^ 63 := fun ha hb hg => abs_mul_le (abs_mul_le ha hb) hg
+  have e0 := abs_le.mp (two bt bt (show |w 0 0 v + (w 1 1 v + w 2 2 v) + -h v| ≤ 2 ^ 63 by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
+  have e1 := abs_le.mp (two b0 b0 (show |w 0 0 v + -(w 1 1 v + w 2 2 v) + (-h v + -1)| ≤ 2 ^ 63 by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
+  have e2 := abs_le.mp (two b1 b1 (show |w 1 1 v + -(w 0 0 v + w 2 2 v) + (-h v + -1)| ≤ 2 ^ 63 by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
+  have e3 := abs_le.mp (two b2 b2 (show |w 2 2 v + -(w 0 0 v + w 1 1 v) + (-h v + -1)| ≤ 2 ^ 63 by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
+  have m : ∀ i l i' l', |w i l v + -w i' l' v| ≤ 2 ^ 63 := fun i l i' l' => by rw [abs_le]; constructor <;> linarith [(w' i l).1, (w' i l).2, (w' i' l').1, (w' i' l').2]
+  have p : ∀ i l i' l', |w i l v + w i' l' v| ≤ 2 ^ 63 := fun i l i' l' => by rw [abs_le]; constructor <;> linarith [(w' i l).1, (w' i l).2, (w' i' l').1, (w' i' l').2]
   have e4 := abs_le.mp (two bt b0 (m 2 1 1 2)); have e5 := abs_le.mp (two bt b1 (m 0 2 2 0)); have e6 := abs_le.mp (two bt b2 (m 1 0 0 1))
   have e7 := abs_le.mp (two b0 b1 (p 0 1 1 0)); have e8 := abs_le.mp (two b0 b2 (p 0 2 2 0)); have e9 := abs_le.mp (two b1 b2 (p 1 2 2 1))
   unfold Fz
@@ -191,7 +191,7 @@ theorem test2_spec {c x0 x1 y0 y1 z0 z1 ex W00 W11 W22 W01 W10 W02 W20 W12 W21 n
     (h01 : (W01 : ZMod M1) = P4 (w 0 1)) (h10 : (W10 : ZMod M1) = P4 (w 1 0)) (h02 : (W02 : ZMod M1) = P4 (w 0 2))
     (h20 : (W20 : ZMod M1) = P4 (w 2 0)) (h12 : (W12 : ZMod M1) = P4 (w 1 2)) (h21 : (W21 : ZMod M1) = P4 (w 2 1))
     (hnh : (nh : ZMod M1) = P4 fun v => -h v) (e : ℕ → ℕ → ℤ) (he : (ex : ZMod M1) = P32 e)
-    (bw : ∀ i l, ∀ v < 4, |w i l v| ≤ 2 ^ 41) (bh : ∀ v < 4, |h v| ≤ 2 ^ 44) (be : ∀ r < 8, ∀ v < 4, |e r v| ≤ 2 ^ 100)
+    (bw : ∀ i l, ∀ v < 4, |w i l v| ≤ 2 ^ 57) (bh : ∀ v < 4, |h v| ≤ 2 ^ 62) (be : ∀ r < 8, ∀ v < 4, |e r v| ≤ 2 ^ 100)
     (H : test2 c (Nat.add x0 nS) (Nat.add x1 nS) (Nat.add y0 nS) (Nat.add y1 nS) (Nat.add z0 nS) (Nat.add z1 nS) ex W00 W11 W22 W01 W10 W02 W20 W12 W21 nh
       (Nat.add nh (Nat.mul N1 one4)) = true) :
     (∀ v < 4, w 0 0 v - w 1 1 v - w 2 2 v - h v - 1 ≤ 0 ∧ w 1 1 v - w 0 0 v - w 2 2 v - h v - 1 ≤ 0 ∧ w 2 2 v - w 0 0 v - w 1 1 v - h v - 1 ≤ 0) ∧

@@ -13,6 +13,8 @@ Made by `search/compact-septopert/local.cc` and `mklocal.py`; this file is gener
 
 namespace CompactSeptopert.Local
 
+attribute [local instance] septopert
+
 set_option maxRecDepth 100000
 
 

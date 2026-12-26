@@ -14,9 +14,13 @@ public import CompactSeptopert.Defs
 `good_of_gap_pos`: if `0 < gap`, nothing else is needed. `good_identity`: the identity isn't a passage.
 -/
 
+set_option linter.concreteInstances false
+
 namespace CompactSeptopert
 
 open scoped Matrix
+
+variable [S : Solid]
 
 /-- The support function of the vertices. -/
 noncomputable def H (d : Fin 3 → ℝ) : ℝ := Finset.univ.sup' Finset.univ_nonempty fun j : Fin 7 => d ⬝ᵥ vR j
@@ -26,6 +30,7 @@ theorem le_H (d : Fin 3 → ℝ) (j : Fin 7) : d ⬝ᵥ vR j ≤ H d :=
 
 theorem H_le {d : Fin 3 → ℝ} {M : ℝ} (h : ∀ j, d ⬝ᵥ vR j ≤ M) : H d ≤ M := Finset.sup'_le _ _ fun j _ => h j
 
+omit S in
 theorem qsq_nonneg (q₀ : ℝ) (u : Fin 3 → ℝ) : 0 ≤ qsq q₀ u := by
   unfold qsq
   simp only [dotProduct, Fin.sum_univ_three]

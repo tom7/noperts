@@ -11,6 +11,8 @@ public import CompactSeptopert.Box
 `leafA_spec`, `leafB_spec`: if the test of a leaf succeeds, there are contacts and multipliers such that finitely many integer inequalities hold (`LeafOK`). Here nothing is packed any more.
 -/
 
+set_option linter.concreteInstances false
+
 namespace CompactSeptopert.Kernel
 
 set_option exponentiation.threshold 100000
@@ -26,6 +28,8 @@ def dd (ν γ : ℕ → ℕ → ℤ) (i s v : ℕ) : ℤ :=
   | 0 => ν 1 v * γ 2 s - ν 2 v * γ 1 s
   | 1 => ν 2 v * γ 0 s - ν 0 v * γ 2 s
   | _ => ν 0 v * γ 1 s - ν 1 v * γ 0 s
+
+variable [Solid]
 
 /-- The matrix `∑ d_s x_sᵀ`, for the vertices plus 7. -/
 def ww (ν γ : ℕ → ℕ → ℤ) (i l v : ℕ) : ℤ := ∑ s ∈ Finset.range 8, dd ν γ i s v * vt l s
@@ -76,12 +80,15 @@ structure Hull (p0 p1 q0 q1 : ℕ) (pv qv : ℕ → ℤ) : Prop where
 /-- Four values. -/
 def f4 (x0 x1 x2 x3 : ℤ) (v : ℕ) : ℤ := match v with | 0 => x0 | 1 => x1 | 2 => x2 | _ => x3
 
+omit [Solid] in
 theorem P4_f4 (x0 x1 x2 x3 : ℤ) : P4 (f4 x0 x1 x2 x3) = x0 + Bz (ZMod M1) * x1 + Bz (ZMod M1) ^ 2 * x2 + Bz (ZMod M1) ^ 3 * x3 := by
   unfold P4; simp only [Finset.sum_range_succ, Finset.sum_range_zero, f4]; ring
 
+omit [Solid] in
 theorem f4_forall {x0 x1 x2 x3 : ℤ} {Q : ℤ → Prop} (h0 : Q x0) (h1 : Q x1) (h2 : Q x2) (h3 : Q x3) : ∀ v < 4, Q (f4 x0 x1 x2 x3 v) := by
   intro v hv; interval_cases v <;> assumption
 
+omit [Solid] in
 theorem hull4 {p0 p1 q0 q1 : ℕ} {P0 P1 P2 P3 Q0 Q1 Q2 Q3 : ℤ} (a0 : |P0| ≤ 16384) (a1 : |P1| ≤ 16384) (a2 : |P2| ≤ 16384) (a3 : |P3| ≤ 16384)
     (b0 : |Q0| ≤ 16384) (b1 : |Q1| ≤ 16384) (b2 : |Q2| ≤ 16384) (b3 : |Q3| ≤ 16384)
     (h : ∀ x y : ℝ, (p0 : ℝ) - 16384 ≤ x → x ≤ (p1 : ℝ) - 16384 → (q0 : ℝ) - 16384 ≤ y → y ≤ (q1 : ℝ) - 16384 → y ≤ x →
@@ -98,14 +105,17 @@ theorem hull4 {p0 p1 q0 q1 : ℕ} {P0 P1 P2 P3 Q0 Q1 Q2 Q3 : ℤ} (a0 : |P0| ≤
   · simp only [Finset.sum_range_succ, Finset.sum_range_zero, f4]; rw [← hx]; ring
   · simp only [Finset.sum_range_succ, Finset.sum_range_zero, f4]; rw [← hy]; ring
 
+omit [Solid] in
 theorem E4_cast : ((E4 : ℕ) : ZMod M1) = 16384 * (1 + Bz (ZMod M1) + Bz (ZMod M1) ^ 2 + Bz (ZMod M1) ^ 3) := by
   unfold E4; rw [Nat.cast_mul, S_cast, one4_cast]
 
+omit [Solid] in
 theorem pack_cast (x0 x1 c0 c1 : ℕ) : ((pack x0 x1 c0 c1 : ℕ) : ZMod M1) =
     -(16384 * (1 + Bz (ZMod M1) + Bz (ZMod M1) ^ 2 + Bz (ZMod M1) ^ 3)) + (x0 * c0 + x1 * c1) := by
   show ((nE4 + (x0 * c0 + x1 * c1) : ℕ) : ZMod M1) = _
   unfold nE4; push_cast; rw [N1_cast, E4_cast]; ring
 
+omit [Solid] in
 theorem packsq_cast (x0 x1 c0 c1 : ℕ) : ((packsq x0 x1 c0 c1 : ℕ) : ZMod M1) = ((x0 : ZMod M1) - 16384) ^ 2 * c0 + ((x1 : ZMod M1) - 16384) ^ 2 * c1 := by
   have h : ∀ x : ℕ, ((dist x S : ℕ) : ZMod M1) * ((dist x S : ℕ) : ZMod M1) = ((x : ZMod M1) - 16384) ^ 2 := by
     intro x
@@ -113,6 +123,7 @@ theorem packsq_cast (x0 x1 c0 c1 : ℕ) : ((packsq x0 x1 c0 c1 : ℕ) : ZMod M1)
   show ((dist x0 S * dist x0 S * c0 + dist x1 S * dist x1 S * c1 : ℕ) : ZMod M1) = _
   push_cast; rw [h, h]
 
+omit [Solid] in
 theorem views_spec {p0 p1 q0 q1 : ℕ} (hp : p0 ≤ p1) (hp1 : p1 ≤ 32768) (hq : q0 ≤ q1) (hq1 : q1 ≤ 32768) {k : ℕ → ℕ → ℕ → Bool} (h : views p0 p1 q0 q1 k = true) :
     ∃ pv qv P Q R, k P Q R = true ∧ Hull p0 p1 q0 q1 pv qv ∧ (P : ZMod M1) = P4 pv ∧ (Q : ZMod M1) = P4 qv ∧
       (R : ZMod M1) = P4 fun v => pv v ^ 2 + qv v ^ 2 := by
@@ -162,9 +173,11 @@ theorem views_spec {p0 p1 q0 q1 : ℕ} (hp : p0 ≤ p1) (hp1 : p1 ≤ 32768) (hq
       · rw [sq4, natAdd, Nat.cast_add, packsq_cast, packsq_cast]
         unfold q1c q0c p1c p0c; push_cast; rw [X1_cast, X2_cast]; ring
 
+omit [Solid] in
 theorem E4_P4 : ((E4 : ℕ) : ZMod M1) = P4 fun _ => 16384 := by
   rw [E4_cast]; unfold P4; simp only [Finset.sum_range_succ, Finset.sum_range_zero]; push_cast; ring
 
+omit [Solid] in
 theorem nu_bd {p0 p1 q0 q1 : ℕ} {pv qv : ℕ → ℤ} (h : Hull p0 p1 q0 q1 pv qv) (i : ℕ) : ∀ v < 4, |nu pv qv i v| ≤ 16384 := by
   intro v hv; unfold nu; split
   · norm_num
@@ -173,6 +186,7 @@ theorem nu_bd {p0 p1 q0 q1 : ℕ} {pv qv : ℕ → ℤ} (h : Hull p0 p1 q0 q1 pv
 
 /-! ### The multipliers -/
 
+omit [Solid] in
 theorem Mz_bd {μ : Mul} (hμ : μ.Valid) {ν : ℕ → ℕ → ℤ} {t u0 u1 u2 : ℤ} {v : ℕ} (hν : ∀ i, |ν i v| ≤ 16384) (bt : |t| ≤ 16384) (b0 : |u0| ≤ 16384) (b1 : |u1| ≤ 16384)
     (b2 : |u2| ≤ 16384) : |Mz μ ν t u0 u1 u2 |t| v| ≤ 2 ^ 100 := by
   have d : ∀ {x y : ℤ}, |x| ≤ 2 ^ 15 → |y| ≤ 2 ^ 15 → |x - y| ≤ 2 ^ 16 := fun h1 h2 => by
@@ -209,6 +223,7 @@ theorem Mz_bd {μ : Mul} (hμ : μ.Valid) {ν : ℕ → ℕ → ℤ} {t u0 u1 u2
   unfold Mz
   rw [abs_le]; constructor <;> linarith [a0.1, a0.2, a1.1, a1.2, a2.1, a2.2, a3.1, a3.2, a4.1, a4.2, a5.1, a5.2]
 
+omit [Solid] in
 theorem ext_spec {n1 n2 nq m0 m1 m2 v0 av0 av T U0 U1 U2 AT : ℕ} {μ : Mul} {ν : ℕ → ℕ → ℤ} {t u0 u1 u2 a : ℕ → ℤ} (h0 : ν 0 = fun _ => 16384) (h1 : (n1 : ZMod M1) = P4 (ν 1))
     (h2 : (n2 : ZMod M1) = P4 (ν 2)) (hnn : (nq : ZMod M1) = P4 fun v => 2 * (ν 0 v ^ 2 + ν 1 v ^ 2 + ν 2 v ^ 2))
     (hm0 : (m0 : ZMod M1) = ((μ.v3 - μ.v2 : ℤ) : ZMod M1)) (hm1 : (m1 : ZMod M1) = ((μ.v1 - μ.v3 : ℤ) : ZMod M1)) (hm2 : (m2 : ZMod M1) = ((μ.v2 - μ.v1 : ℤ) : ZMod M1))
@@ -237,8 +252,10 @@ theorem ext_spec {n1 n2 nq m0 m1 m2 v0 av0 av T U0 U1 U2 AT : ℕ} {μ : Mul} {�
     e1 hm0 h2, e1 hm0 h1, e1 hm1 hE, hT, hU0, hU1, hU2, P4_neg, P4_add, P8_add, P8_mul, P32_add, Nat.cast_ofNat, k]
   rfl
 
+omit [Solid] in
 theorem fld_lt (D b i : ℕ) : fld D b i < 2 ^ b := Nat.mod_lt _ (Nat.two_pow_pos b)
 
+omit [Solid] in
 theorem mult_spec {n1 n2 nq T U0 U1 U2 AT : ℕ} {ν : ℕ → ℕ → ℤ} {t u0 u1 u2 a : ℕ → ℤ} (C e : ℕ) (hw : e < 16) (h0 : ν 0 = fun _ => 16384) (h1 : (n1 : ZMod M1) = P4 (ν 1))
     (h2 : (n2 : ZMod M1) = P4 (ν 2)) (hnn : (nq : ZMod M1) = P4 fun v => 2 * (ν 0 v ^ 2 + ν 1 v ^ 2 + ν 2 v ^ 2))
     (hT : (T : ZMod M1) = P8 t) (hU0 : (U0 : ZMod M1) = P8 u0) (hU1 : (U1 : ZMod M1) = P8 u1) (hU2 : (U2 : ZMod M1) = P8 u2) (hA : (AT : ZMod M1) = P8 a) :
@@ -313,20 +330,20 @@ theorem leaf_spec {n1 n2 ex : ℕ} {pv qv : ℕ → ℤ} {μ : Mul} (hc : c < 4)
   unfold leaf2 test1 at h
   obtain ⟨m, hm, bm, em⟩ := supp_spec (bd' 0) (bd' 1) (bd' 2)
   refine ⟨μ, hμ, γ, hγ.sum, m, hm, ?_⟩
-  have wx := fun i l (hl : l < 3) I hI => wext_spec (I := I) (vt l) hI (vt_le l hl) (vt_sum l hl) (bd' i)
+  have wx := fun i l (hl : l < 3) I hI => wext_spec (I := I) (vt l) hI (fun s _ => vt_le l s) (vt_sum l hl) (bd' i)
   refine test2_spec hc d.x d.x1 d.y d.y1 d.z d.z1 (ww (nu pv qv) γ) (fun v => ∑ s ∈ Finset.range 8, m s v)
     (wx 0 0 (by norm_num) _ I0_eq) (wx 1 1 (by norm_num) _ I1_eq) (wx 2 2 (by norm_num) _ I2_eq) (wx 0 1 (by norm_num) _ I1_eq) (wx 1 0 (by norm_num) _ I0_eq)
     (wx 0 2 (by norm_num) _ I2_eq) (wx 2 0 (by norm_num) _ I0_eq) (wx 1 2 (by norm_num) _ I2_eq) (wx 2 1 (by norm_num) _ I1_eq) em _ hx ?_ bm (fun r _ v hv => ?_) h
   · intro i l v hv
-    have : ∀ s ∈ Finset.range 8, |dd (nu pv qv) γ i s v * vt l s| ≤ 7 * 2 ^ 30 * 15 := fun s hs => by
+    have : ∀ s ∈ Finset.range 8, |dd (nu pv qv) γ i s v * vt l s| ≤ 7 * 2 ^ 30 * 2 ^ 21 := fun s hs => by
       refine abs_mul_le (bd i s (Finset.mem_range.mp hs) v hv) ?_
-      have : vt l s < 16 := Nat.mod_lt _ (by norm_num)
-      rw [abs_of_nonneg (by positivity)]; exact_mod_cast Nat.le_of_lt_succ this
+      rw [abs_of_nonneg (by positivity)]; exact_mod_cast vt_le l s
     refine (Finset.abs_sum_le_sum_abs _ _).trans ((Finset.sum_le_card_nsmul _ _ _ this).trans ?_)
     norm_num
   · have b := cC_bd (c := c) d.x d.x1 d.y d.y1 d.z d.z1 r
     exact Mz_bd hμ (fun i => hν i v hv) b.1 (b.2 0) (b.2 1) (b.2 2)
 
+omit [Solid] in
 theorem sqs_cast {R : ℕ} {pv qv : ℕ → ℤ} (h : (R : ZMod M1) = P4 fun v => pv v ^ 2 + qv v ^ 2) :
     ((sqs R : ℕ) : ZMod M1) = P4 fun v => 2 * (nu pv qv 0 v ^ 2 + nu pv qv 1 v ^ 2 + nu pv qv 2 v ^ 2) := by
   show ((2 * (SS * one4 + R) : ℕ) : ZMod M1) = _

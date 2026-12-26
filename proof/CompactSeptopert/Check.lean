@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Tactic.TypeStar
+public import CompactSeptopert.Solid
 
 @[expose] public section
 
@@ -67,17 +67,31 @@ def q1c : Nat := X2 * q0c
 /-- The bias of a coordinate of a direction, `2 ^ 34`. -/
 def beta32 : Nat := 17179869184 * one32
 def J (j : Nat) : Nat := L (32 * j)
-/-- The vertices plus `(7, 7, 7)`, as a table with four binary digits for each coordinate; vertex `j` begins at the place `12 j`. The last vertex is there twice. -/
-def vtab : Nat := 0xeee_eee_a33_3a3_33a_0ee_e0e_ee0
-/-- One coordinate of the vertices, for the outer supports. -/
-def K0 : Nat := 14 * J 1 + 14 * J 2 + 10 * J 3 + 3 * J 4 + 3 * J 5 + 14 * J 6 + 14 * J 7
-def K1 : Nat := 14 * J 0 + 14 * J 2 + 3 * J 3 + 10 * J 4 + 3 * J 5 + 14 * J 6 + 14 * J 7
-def K2 : Nat := 14 * J 0 + 14 * J 1 + 3 * J 3 + 3 * J 4 + 10 * J 5 + 14 * J 6 + 14 * J 7
-def Kc : Nat := beta32 * (14 * J 0 + 14 * J 1 + 14 * J 2 + 26 * J 3 + 26 * J 4 + 26 * J 5)
+
+section
+variable [S : Solid]
+
+/-- A coordinate plus `m`. -/
+def sh (x : Int) : Nat := Int.toNat (Int.add x (Int.ofNat S.m))
+def vA : Nat := sh S.a
+def vB : Nat := sh S.b
+def vC : Nat := sh S.c
+def vD : Nat := sh S.d
+def vE : Nat := sh S.e
+/-- One coordinate of the vertices plus `m`, for the outer supports. The last vertex is there twice. -/
+def K0 : Nat := vA * J 0 + vB * J 1 + vB * J 2 + vC * J 3 + vD * J 4 + vD * J 5 + vE * J 6 + vE * J 7
+def K1 : Nat := vB * J 0 + vA * J 1 + vB * J 2 + vD * J 3 + vC * J 4 + vD * J 5 + vE * J 6 + vE * J 7
+def K2 : Nat := vB * J 0 + vB * J 1 + vA * J 2 + vD * J 3 + vD * J 4 + vC * J 5 + vE * J 6 + vE * J 7
+/-- The bias `6 m - x - y - z` for the vertex `(x, y, z)`: then the bias of the directions has the same effect for all vertices. -/
+def Kc : Nat := beta32 * ((6 * S.m - (vA + 2 * vB)) * (J 0 + J 1 + J 2) + (6 * S.m - (vC + 2 * vD)) * (J 3 + J 4 + J 5) + (6 * S.m - 3 * vE) * (J 6 + J 7))
 /-- One coordinate of the vertices in reverse order, for the inner vertices. -/
-def I0 : Nat := 14 * L 24 + 14 * L 20 + 10 * L 16 + 3 * L 12 + 3 * L 8 + 14 * L 4 + 14 * L 0
-def I1 : Nat := 14 * L 28 + 14 * L 20 + 3 * L 16 + 10 * L 12 + 3 * L 8 + 14 * L 4 + 14 * L 0
-def I2 : Nat := 14 * L 28 + 14 * L 24 + 3 * L 16 + 3 * L 12 + 10 * L 8 + 14 * L 4 + 14 * L 0
+def I0 : Nat := vA * L 28 + vB * L 24 + vB * L 20 + vC * L 16 + vD * L 12 + vD * L 8 + vE * L 4 + vE * L 0
+def I1 : Nat := vB * L 28 + vA * L 24 + vB * L 20 + vD * L 16 + vC * L 12 + vD * L 8 + vE * L 4 + vE * L 0
+def I2 : Nat := vB * L 28 + vB * L 24 + vA * L 20 + vD * L 16 + vD * L 12 + vC * L 8 + vE * L 4 + vE * L 0
+/-- The biases in the sums over the contacts. -/
+def hoff : Nat := N1 * (824633720832 * S.m * one4)
+def woff : Nat := N1 * (17179869184 * (vA + 2 * vB + (vC + 2 * vD) + 2 * vE) * one4)
+end
 def b4 : Nat := 448
 def b8 : Nat := 896
 def b16 : Nat := 1792
@@ -88,11 +102,10 @@ def b128 : Nat := 14336
 def T32 : Nat := 2 ^ 111 * one32
 def T64 : Nat := T32 * (1 + L 32)
 def T128 : Nat := T64 * (1 + L 64)
-/-- `-8 * 42 * 2 ^ 34` and `-72 * 2 ^ 34`: the biases in the sums over the contacts. -/
-def hoff : Nat := N1 * (5772436045824 * one4)
-def woff : Nat := N1 * (1236950581248 * one4)
 
 /-! ## Outer supports -/
+
+variable [Solid]
 
 /-- `x - y` modulo `M1`. -/
 def sb (x y : Nat) : Nat := Nat.add x (Nat.mul N1 y)

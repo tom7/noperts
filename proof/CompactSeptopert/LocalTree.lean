@@ -10,6 +10,8 @@ public import CompactSeptopert.LocalLeaf
 `good_of_test`: if the test of a chart succeeds, then all poses of its root box that are in the chamber and in the cell and have `s > 0` are not passages.
 -/
 
+set_option linter.concreteInstances false
+
 namespace CompactSeptopert.Local
 
 theorem at_put {α : Type} (v : V5 α) (i : ℕ) (a : α) (j : Fin 5) : (v.put i a).at j = if min i 4 = (j : ℕ) then a else v.at j := by
@@ -144,6 +146,8 @@ theorem nth_mem : ∀ (k : ℕ) (L : List (List STerm)), nth k L = [] ∨ nth k 
   | _, [] => Or.inl (by cases ‹ℕ› <;> rfl)
   | 0, _ :: _ => Or.inr List.mem_cons_self
   | k + 1, _ :: L => (nth_mem k L).imp id (List.mem_cons_of_mem _)
+
+variable [Solid]
 
 theorem out_false {C : Chart} (hC : C.Good) {R lo hi : V5 ℤ} (hl : InB C.B lo) (hh : InB C.B hi) {k i : ℕ}
     (h : outOk C (nth k C.cham) i (intLt (hi.at i) (R.at i)) (pts lo hi (ys C.bc C.dc)) (wts C.den (ys C.bc C.dc)) = true)

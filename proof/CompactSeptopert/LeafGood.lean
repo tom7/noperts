@@ -11,9 +11,12 @@ public import CompactSeptopert.CellGap
 a leaf without contacts: then the inequality says that the multipliers contribute something positive, which isn't possible in the cell.
 -/
 
+set_option linter.concreteInstances false
+
 namespace CompactSeptopert
 
 open scoped Matrix
+
 open Kernel Finset
 
 /-- The point `(p, q, x, y, z)` is in the box. The upper end for `p` belongs to the box only at the end of the domain. -/
@@ -29,6 +32,8 @@ structure InBox (p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 : ℕ) (p q x y z : ℝ) : Prop w
   z0 : (z0 : ℝ) ≤ 16384 * (z + 1)
   z1 : 16384 * (z + 1) ≤ z1
 
+variable [Solid]
+
 /-- The claim for a box in chart `c`. -/
 def BoxGood (c p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 : ℕ) : Prop :=
   ∀ p q x y z : ℝ, InBox p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 p q x y z → q ≤ p → Cell ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) → Good ![1, p, q] (tq c 1 x y z) (uv c 1 x y z)
@@ -36,12 +41,17 @@ def BoxGood (c p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 : ℕ) : Prop :=
 section
 variable {c p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 : ℕ} {pv qv : ℕ → ℤ}
 
+omit [Solid] in
 theorem tq_scale (c : ℕ) (x y z : ℝ) : 16384 * tq c 1 x y z = tq c 16384 (16384 * x) (16384 * y) (16384 * z) := by unfold tq; split <;> ring
+omit [Solid] in
 theorem uq_scale (c : ℕ) (x y z : ℝ) (i : ℕ) : 16384 * uq c 1 x y z i = uq c 16384 (16384 * x) (16384 * y) (16384 * z) i := by
   unfold uq; split <;> split <;> ring
+omit [Solid] in
 theorem tq_cast (c : ℕ) (x y z : ℤ) : ((tq c 16384 x y z : ℤ) : ℝ) = tq c 16384 (x : ℝ) y z := by unfold tq; split <;> simp
+omit [Solid] in
 theorem uq_cast (c : ℕ) (x y z : ℤ) (i : ℕ) : ((uq c 16384 x y z i : ℤ) : ℝ) = uq c 16384 (x : ℝ) y z i := by unfold uq; split <;> split <;> simp
 
+omit [Solid] in
 /-- The pose in scaled coordinates. -/
 theorem cN_eq {w : ℕ → ℝ} {p q : ℝ} (h1 : ∑ v ∈ range 4, w v = 1) (hp : ∑ v ∈ range 4, w v * pv v = 16384 * p)
     (hq : ∑ v ∈ range 4, w v * qv v = 16384 * q) : cN w (nu pv qv) = (16384 : ℝ) • ![1, p, q] := by
@@ -49,10 +59,14 @@ theorem cN_eq {w : ℕ → ℝ} {p q : ℝ} (h1 : ∑ v ∈ range 4, w v = 1) (h
   funext i
   fin_cases i <;> simp [cN] <;> first | exact h0 | exact hp | exact hq
 
+omit [Solid] in
 theorem cx_real (r : ℕ) : ((cx x0 x1 r : ℤ) : ℝ) = if r % 2 = 0 then (x0 : ℝ) - 16384 else (x1 : ℝ) - 16384 := by unfold cx; split <;> push_cast <;> rfl
+omit [Solid] in
 theorem cy_real (r : ℕ) : ((cy y0 y1 r : ℤ) : ℝ) = if r / 2 % 2 = 0 then (y0 : ℝ) - 16384 else (y1 : ℝ) - 16384 := by unfold cy; split <;> push_cast <;> rfl
+omit [Solid] in
 theorem cz_real (r : ℕ) : ((cz z0 z1 r : ℤ) : ℝ) = if r / 4 % 2 = 0 then (z0 : ℝ) - 16384 else (z1 : ℝ) - 16384 := by unfold cz; split <;> push_cast <;> rfl
 
+omit [Solid] in
 /-- An affine function of `t` for `|t|`. -/
 theorem abs_line {X Y Z : ℝ} (hx : (x0 : ℝ) - 16384 ≤ X) (hx' : X ≤ (x1 : ℝ) - 16384) (hy : (y0 : ℝ) - 16384 ≤ Y) (hy' : Y ≤ (y1 : ℝ) - 16384)
     (hz : (z0 : ℝ) - 16384 ≤ Z) (hz' : Z ≤ (z1 : ℝ) - 16384) :
@@ -72,8 +86,12 @@ theorem abs_line {X Y Z : ℝ} (hx : (x0 : ℝ) - 16384 ≤ X) (hx' : X ≤ (x1 
 /-- The vertex of contact `k`. -/
 def cs (k : Fin 8) : Fin 7 := ⟨min k 6, by omega⟩
 
-theorem vt_V (l : Fin 3) (k : Fin 8) : (vt l k : ℤ) = V (cs k) l + 7 := by revert l k; decide +kernel
-theorem vt_V' (l : Fin 3) (j : Fin 7) : (vt l j : ℤ) = V j l + 7 := by revert l j; decide +kernel
+theorem vt_V (l : Fin 3) (k : Fin 8) : (vt l k : ℤ) = V (cs k) l + Solid.m := by
+  obtain ⟨⟨ha, hb, hc, hd, he⟩, -⟩ := Solid.size
+  fin_cases k <;> fin_cases l <;> first | exact sh_cast ha | exact sh_cast hb | exact sh_cast hc | exact sh_cast hd | exact sh_cast he
+theorem vt_V' (l : Fin 3) (j : Fin 7) : (vt l j : ℤ) = V j l + Solid.m := by
+  obtain ⟨⟨ha, hb, hc, hd, he⟩, -⟩ := Solid.size
+  fin_cases j <;> fin_cases l <;> first | exact sh_cast ha | exact sh_cast hb | exact sh_cast hc | exact sh_cast hd | exact sh_cast he
 
 theorem boxGood_of_leafOK (hc4 : c < 4) (hH : Hull p0 p1 q0 q1 pv qv) (h : LeafOK c pv qv x0 x1 y0 y1 z0 z1) : BoxGood c p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 := by
   intro p q x y z hb hpq hc
@@ -126,21 +144,21 @@ theorem boxGood_of_leafOK (hc4 : c < 4) (hH : Hull p0 p1 q0 q1 pv qv) (h : LeafO
       let hh : ℝ := ((∑ s ∈ range 8, m s v : ℤ) : ℝ)
       have hW : ∀ i l, W i l = ∑ k, (N v ⨯₃ C k) i * vR (cs k) l := by
         intro i l
-        have e : ∀ k : Fin 8, (N v ⨯₃ C k) i * vR (cs k) l = (dd ν γ i k v : ℝ) * (vt l k : ℝ) - 7 * (dd ν γ i k v : ℝ) := by
+        have e : ∀ k : Fin 8, (N v ⨯₃ C k) i * vR (cs k) l = (dd ν γ i k v : ℝ) * (vt l k : ℝ) - Solid.m * (dd ν γ i k v : ℝ) := by
           intro k
-          have : ((vt l k : ℕ) : ℝ) = (V (cs k) l : ℝ) + 7 := by exact_mod_cast vt_V l k
+          have : ((vt l k : ℕ) : ℝ) = (V (cs k) l : ℝ) + Solid.m := by exact_mod_cast vt_V l k
           rw [hd, this]; unfold vR; ring
         rw [sum_congr rfl fun k _ => e k, sum_sub_distrib, ← mul_sum, hdsum, mul_zero, sub_zero]
         show ((ww ν γ i l v : ℤ) : ℝ) = _
         unfold ww; rw [Finset.sum_range]; push_cast; rfl
       have hhH : ∑ k, H (N v ⨯₃ C k) ≤ hh := by
-        have e : ∀ k : Fin 8, H (N v ⨯₃ C k) ≤ (m k v : ℝ) - 7 * ((dd ν γ 0 k v : ℝ) + dd ν γ 1 k v + dd ν γ 2 k v) := by
+        have e : ∀ k : Fin 8, H (N v ⨯₃ C k) ≤ (m k v : ℝ) - Solid.m * ((dd ν γ 0 k v : ℝ) + dd ν γ 1 k v + dd ν γ 2 k v) := by
           intro k
           refine H_le fun j => ?_
           have := (Int.cast_le (R := ℝ)).mpr (hm k k.2 v hv j (by omega))
-          have e0 : ((vt 0 j : ℕ) : ℝ) = (V j 0 : ℝ) + 7 := by exact_mod_cast vt_V' 0 j
-          have e1 : ((vt 1 j : ℕ) : ℝ) = (V j 1 : ℝ) + 7 := by exact_mod_cast vt_V' 1 j
-          have e2 : ((vt 2 j : ℕ) : ℝ) = (V j 2 : ℝ) + 7 := by exact_mod_cast vt_V' 2 j
+          have e0 : ((vt 0 j : ℕ) : ℝ) = (V j 0 : ℝ) + Solid.m := by exact_mod_cast vt_V' 0 j
+          have e1 : ((vt 1 j : ℕ) : ℝ) = (V j 1 : ℝ) + Solid.m := by exact_mod_cast vt_V' 1 j
+          have e2 : ((vt 2 j : ℕ) : ℝ) = (V j 2 : ℝ) + Solid.m := by exact_mod_cast vt_V' 2 j
           push_cast at this
           rw [e0, e1, e2] at this
           simp only [dotProduct, Fin.sum_univ_three, hd, vR]

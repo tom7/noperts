@@ -1,17 +1,20 @@
 module
 
-public import CompactSeptopert.Defs
+public import CompactSeptopert.Main
+public import CompactSeptopert.Septopert
 
 @[expose] public section
 
 /-!
-# The neighbourhoods of the special views
+# The neighbourhoods of the special views of the Septopert
 
 The tree of boxes does not treat the poses near the identity for the views in five regions. Here are these product neighbourhoods, with quaternion `(1, w)` and view
 `(1, p, q)`, and the statement `LocalOK k` that the local charts have to prove. All constants are in the two tables `viewRows` and `rotRows`.
 -/
 
 namespace CompactSeptopert
+
+attribute [local instance] septopert
 
 open scoped Matrix
 
@@ -41,13 +44,29 @@ def rotRows : Fin 5 → List (ℤ × ℤ × ℤ × ℤ) := ![
   -- (G) `|w| ≤ 1/32`
   [(32, 0, 0, 1), (0, 32, 0, 1), (0, 0, 32, 1)]]
 
-/-- The pose with view `(1, p, q)` and quaternion `(1, w)` is in the neighbourhood `k`. -/
-def Nbhd (k : Fin 5) (p q : ℝ) (w : Fin 3 → ℝ) : Prop :=
-  (∀ x ∈ viewRows k, 0 ≤ (x.1 : ℝ) + x.2.1 * p + x.2.2 * q) ∧ (∀ x ∈ rotRows k, |(x.1 : ℝ) * w 0 + x.2.1 * w 1 + x.2.2.1 * w 2| ≤ x.2.2.2)
+def region (k : Fin 5) : Region := ⟨viewRows k, rotRows k⟩
 
-/-- What the local charts have to prove: all poses of the neighbourhood `k` that are in the chamber `q ≤ p` and in the cell are good. -/
-def LocalOK (k : Fin 5) : Prop :=
-  ∀ (p q : ℝ) (w : Fin 3 → ℝ), -1 ≤ q → q ≤ p → p ≤ 1 → Cell ![1, p, q] 1 w → Nbhd k p q w → Good ![1, p, q] 1 w
+/-- The list of the neighbourhoods, for the checker. -/
+def regions : List Region := [region 0, region 1, region 2, region 3, region 4]
+
+/-- The pose with view `(1, p, q)` and quaternion `(1, w)` is in the neighbourhood `k`. -/
+def Nbhd (k : Fin 5) (p q : ℝ) (w : Fin 3 → ℝ) : Prop := InRegion (region k) p q w
+
+/-- What the local charts have to prove. -/
+def LocalOK (k : Fin 5) : Prop := RegionOK (region k)
+
+/-- The test of the root box in chart `c`. -/
+def check (c fuel D : ℕ) : Bool := checkAt regions c fuel D
+
+theorem regions_small : ∀ k, (region k).Small := by unfold Region.Small; decide
+
+/-- The theorem from four computations and the five local statements. -/
+theorem isNopert_of_checks (hloc : ∀ k, LocalOK k) (h : ∀ c < 4, ∃ fuel D, check c fuel D = true) : IsNopert verts :=
+  isNopert_of_regions regions (fun R hR => by
+    obtain ⟨k, rfl⟩ : ∃ k, R = region k := by
+      simp only [regions, List.mem_cons, List.not_mem_nil, or_false] at hR
+      rcases hR with h | h | h | h | h <;> exact ⟨_, h⟩
+    exact ⟨regions_small k, hloc k⟩) h
 
 /-! ### The same in the usual form -/
 
@@ -56,33 +75,33 @@ variable {p q : ℝ} {w : Fin 3 → ℝ}
 
 /-- (M) -/
 theorem nbhd_M : Nbhd 0 p q w ↔ (|p| ≤ 1 / 4 ∧ |q + 1| ≤ 1 / 4) ∧ |w 1| ≤ 1 / 8 ∧ |(w 0 + w 2) / 2| ≤ 1 / 8 ∧ |(w 0 - w 2) / 2| ≤ 1 / 8 := by
-  simp only [Nbhd, viewRows, rotRows, Matrix.cons_val, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
+  simp only [Nbhd, InRegion, region, viewRows, rotRows, Matrix.cons_val, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
   push_cast
   constructor <;> intro h <;> casesm* _ ∧ _ <;> constructorm* _ ∧ _ <;> linarith
 
 /-- (A); here `(1 + p + q) / 3` is `α`. -/
 theorem nbhd_A : Nbhd 1 p q w ↔ (|(1 - p) / 2| ≤ (1 + p + q) / 3 / 16 ∧ |(1 + p - 2 * q) / 6| ≤ (1 + p + q) / 3 / 16) ∧
       |(w 0 - w 1) / 2| ≤ 1 / 16 ∧ |(w 0 + w 1 - 2 * w 2) / 6| ≤ 1 / 16 ∧ |(w 0 + w 1 + w 2) / 3| ≤ 1 / 16 := by
-  simp only [Nbhd, viewRows, rotRows, Matrix.cons_val, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
+  simp only [Nbhd, InRegion, region, viewRows, rotRows, Matrix.cons_val, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
   push_cast
   constructor <;> intro h <;> casesm* _ ∧ _ <;> constructorm* _ ∧ _ <;> linarith
 
 /-- (arc and U) -/
 theorem nbhd_U : Nbhd 2 p q w ↔ (|p| ≤ 1 / 8 ∧ -3 / 8 ≤ q ∧ q ≤ 1 / 8) ∧ |w 0| ≤ 1 / 16 ∧ |w 1| ≤ 1 / 16 ∧ |w 2| ≤ 1 / 16 := by
-  simp only [Nbhd, viewRows, rotRows, Matrix.cons_val, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
+  simp only [Nbhd, InRegion, region, viewRows, rotRows, Matrix.cons_val, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
   push_cast
   constructor <;> intro h <;> casesm* _ ∧ _ <;> constructorm* _ ∧ _ <;> linarith
 
 /-- (P); here `(2 + p) / 5` is `α`. -/
 theorem nbhd_P : Nbhd 3 p q w ↔ ((-1 / 32 * (30 * ((2 + p) / 5)) ≤ -1 + 2 * p + 5 * q ∧ -1 + 2 * p + 5 * q ≤ 1 / 8 * (30 * ((2 + p) / 5))) ∧
       |1 - 2 * p + q| ≤ 1 / 16 * (6 * ((2 + p) / 5))) ∧ |w 0| ≤ 1 / 16 ∧ |w 1| ≤ 1 / 16 ∧ |w 2| ≤ 1 / 16 := by
-  simp only [Nbhd, viewRows, rotRows, Matrix.cons_val, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
+  simp only [Nbhd, InRegion, region, viewRows, rotRows, Matrix.cons_val, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
   push_cast
   constructor <;> intro h <;> casesm* _ ∧ _ <;> constructorm* _ ∧ _ <;> linarith
 
 /-- (G) -/
 theorem nbhd_G : Nbhd 4 p q w ↔ (|p - 4 / 11| ≤ 1 / 16 ∧ |q + 3 / 11| ≤ 1 / 16) ∧ |w 0| ≤ 1 / 32 ∧ |w 1| ≤ 1 / 32 ∧ |w 2| ≤ 1 / 32 := by
-  simp only [Nbhd, viewRows, rotRows, Matrix.cons_val, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
+  simp only [Nbhd, InRegion, region, viewRows, rotRows, Matrix.cons_val, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
   push_cast
   constructor <;> intro h <;> casesm* _ ∧ _ <;> constructorm* _ ∧ _ <;> linarith
 

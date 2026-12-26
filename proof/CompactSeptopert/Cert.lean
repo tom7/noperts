@@ -1,6 +1,6 @@
 module
 
-public import CompactSeptopert.Main
+public import CompactSeptopert.Nbhd
 
 @[expose] public section
 
@@ -12,6 +12,8 @@ Four trees of boxes, one for each chart of the quaternion (made by `search/compa
 -/
 
 namespace CompactSeptopert
+
+attribute [local instance] septopert
 
 set_option maxRecDepth 100000
 

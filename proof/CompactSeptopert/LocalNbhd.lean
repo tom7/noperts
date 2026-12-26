@@ -14,6 +14,8 @@ public import CompactSeptopert.Nbhd
 
 namespace CompactSeptopert.Local
 
+attribute [local instance] septopert
+
 open scoped Matrix
 
 theorem view_ne (p q : ℝ) : (![1, p, q] : Fin 3 → ℝ) ≠ 0 := fun h => by have := congrFun h 0; simp at this

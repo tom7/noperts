@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Tactic.TypeStar
+public import CompactSeptopert.Solid
 
 @[expose] public section
 
@@ -128,10 +128,12 @@ def evS (x w : V5 Int) (d : Deg) : List STerm → Int
   | [] => 0
   | t :: l => Int.add (Int.mul t.c (hom x w d t.e)) (evS x w d l)
 
+variable [S : Solid]
+
 /-- The vertices. -/
-def vx (j : Nat) : Int := match j with | 0 => -7 | 1 => 7 | 2 => 7 | 3 => 3 | 4 => -4 | 5 => -4 | _ => 7
-def vy (j : Nat) : Int := match j with | 0 => 7 | 1 => -7 | 2 => 7 | 3 => -4 | 4 => 3 | 5 => -4 | _ => 7
-def vz (j : Nat) : Int := match j with | 0 => 7 | 1 => 7 | 2 => -7 | 3 => -4 | 4 => -4 | 5 => 3 | _ => 7
+def vx (j : Nat) : Int := match j with | 0 => S.a | 1 => S.b | 2 => S.b | 3 => S.c | 4 => S.d | 5 => S.d | _ => S.e
+def vy (j : Nat) : Int := match j with | 0 => S.b | 1 => S.a | 2 => S.b | 3 => S.d | 4 => S.c | 5 => S.d | _ => S.e
+def vz (j : Nat) : Int := match j with | 0 => S.b | 1 => S.b | 2 => S.a | 3 => S.d | 4 => S.d | 5 => S.c | _ => S.e
 
 def dot (a0 a1 a2 b0 b1 b2 : Int) : Int := Int.add (Int.add (Int.mul a0 b0) (Int.mul a1 b1)) (Int.mul a2 b2)
 /-- A coordinate of a cross product. -/
@@ -322,9 +324,9 @@ def mu (B : V5 Nat) (d : Deg) : Nat :=
 
 /-- With `N`, `U` the sums for the view and the rotation: the bound for the inequality, if the numbers in the leaf are at most 1. -/
 def Kb (E q N U : Nat) : Nat :=
-  Nat.mul (Nat.mul (Nat.add q U) (Nat.add q U)) (Nat.add (Nat.mul (Nat.mul 43008 (Nat.succ E)) N) (Nat.mul 32 (Nat.mul N N)))
+  Nat.mul (Nat.mul (Nat.add q U) (Nat.add q U)) (Nat.add (Nat.mul (Nat.mul (Nat.mul 6144 S.m) (Nat.succ E)) N) (Nat.mul 32 (Nat.mul N N)))
 /-- The bound for the supports. -/
-def Ks (N : Nat) : Nat := Nat.add (Nat.mul 2048 N) 1
+def Ks (N : Nat) : Nat := Nat.add (Nat.mul (Nat.mul 256 S.m) N) 1
 
 /-- The number of binary digits for numbers up to `x`, with sign. -/
 def width (x : Nat) : Nat := Nat.add (Nat.log2 x) 2

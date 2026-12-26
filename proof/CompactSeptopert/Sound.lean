@@ -1,17 +1,19 @@
 module
 
 public import CompactSeptopert.LeafGood
-public import CompactSeptopert.Nbhd
+public import CompactSeptopert.Region
 
 @[expose] public section
 
 /-!
 # The checker is correct
 
-* `loc` is the test that a box lies in the neighbourhood `k` of a special view; `loc_sound`.
+* `loc` is the test that a box lies in one of the neighbourhoods of the special views; `loc_sound`.
 * `run_sound`: if `run` accepts a certificate, all poses of the box are good, and the rest of the digits is accepted by the continuation.
 * `allGood_of_roots`: four boxes, one for each chart, cover the whole domain.
 -/
+
+set_option linter.concreteInstances false
 
 namespace CompactSeptopert
 
@@ -33,25 +35,18 @@ def viewRow (P Q : ℕ) (x : ℤ × ℤ × ℤ) : Bool :=
 def rotCorner (r : ℤ × ℤ × ℤ × ℤ) (x y z : ℕ) : Bool :=
   Nat.ble (Int.natAbs (r.1 * ((x : ℤ) - 16384) + r.2.1 * ((y : ℤ) - 16384) + r.2.2.1 * ((z : ℤ) - 16384))) (Nat.mul (Int.toNat r.2.2.2) S)
 
-/-- A row of `rotRows` for the box. -/
+/-- An inequality for the rotation, for the box. -/
 def rotRow (x0 x1 y0 y1 z0 z1 : ℕ) (r : ℤ × ℤ × ℤ × ℤ) : Bool :=
   (rotCorner r x0 y0 z0 && rotCorner r x1 y0 z0 && (rotCorner r x0 y1 z0 && rotCorner r x1 y1 z0)) &&
     (rotCorner r x0 y0 z1 && rotCorner r x1 y0 z1 && (rotCorner r x0 y1 z1 && rotCorner r x1 y1 z1))
 
-def locK (k : Fin 5) : BoxFn := fun p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 =>
-  (rotRows k).all (rotRow x0 x1 y0 y1 z0 z1) && views p0 p1 q0 q1 (fun P Q _ => (viewRows k).all (viewRow P Q))
+def locR (R : Region) : BoxFn := fun p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 =>
+  R.rot.all (rotRow x0 x1 y0 y1 z0 z1) && views p0 p1 q0 q1 (fun P Q _ => R.view.all (viewRow P Q))
 
-/-- The test for the boxes in the neighbourhood of a special view. They are in chart 0. -/
-def loc (c : ℕ) : ℕ → BoxFn := fun k =>
+/-- The test for the boxes in the neighbourhood `k` of the list. They are in chart 0. -/
+def loc (T : List Region) (c k : ℕ) : BoxFn :=
   match c with
-  | 0 =>
-    match k with
-    | 0 => locK 0
-    | 1 => locK 1
-    | 2 => locK 2
-    | 3 => locK 3
-    | 4 => locK 4
-    | _ => fun _ _ _ _ _ _ _ _ _ _ => false
+  | 0 => T.rec (fun _ _ _ _ _ _ _ _ _ _ _ => false) (fun R _ rec k => match k with | 0 => locR R | .succ k => rec k) k
   | _ => fun _ _ _ _ _ _ _ _ _ _ => false
 
 theorem zn_cast (x : ℤ) : ((zn x : ℕ) : ZMod M1) = (x : ZMod M1) := by
@@ -100,22 +95,21 @@ theorem rotRow_spec {x0 x1 y0 y1 z0 z1 : ℕ} {r : ℤ × ℤ × ℤ × ℤ} (hB
   have g1 := g 1 (Or.inl rfl); have g2 := g (-1) (Or.inr rfl)
   rw [abs_le]; constructor <;> linarith
 
-theorem rows_ok : (∀ k, ∀ x ∈ viewRows k, |x.1| ≤ 2 ^ 20 ∧ |x.2.1| ≤ 2 ^ 20 ∧ |x.2.2| ≤ 2 ^ 20) ∧ ∀ k, ∀ x ∈ rotRows k, 0 ≤ x.2.2.2 := by
-  constructor <;> decide
+variable [Solid]
 
-theorem locK_sound {k : Fin 5} {p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 : ℕ} (H : LocalOK k) (d : Dom p0 p1 q0 q1 x0 x1 y0 y1 z0 z1)
-    (h : locK k p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 = true) : BoxGood 0 p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 := by
+theorem locR_sound {R : Region} (hR : R.Small) {p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 : ℕ} (H : RegionOK R) (d : Dom p0 p1 q0 q1 x0 x1 y0 y1 z0 z1)
+    (h : locR R p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 = true) : BoxGood 0 p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 := by
   intro p q x y z hb hpq hc
   have hp1 : 16384 * (p + 1) ≤ p1 := by rcases hb.p1 with h | h; exacts [h.le, h.2]
   have b1 : (p1 : ℝ) ≤ 32768 := by exact_mod_cast d.p1
   have b2 : (0 : ℝ) ≤ q0 := Nat.cast_nonneg _
-  unfold locK at h
+  unfold locR at h
   rw [Bool.and_eq_true] at h
   obtain ⟨hr, hv⟩ := h
-  obtain ⟨pv, qv, P, Q, R, hv, hH, hP, hQ, _⟩ := views_spec d.p d.p1 d.q d.q1 hv
+  obtain ⟨pv, qv, P, Q, _, hv, hH, hP, hQ, _⟩ := views_spec d.p d.p1 d.q d.q1 hv
   refine H p q _ (by linarith [hb.q0]) hpq (by linarith) hc ⟨fun r hx => ?_, fun r hx => ?_⟩
   · obtain ⟨w, hw, h1, hp, hq⟩ := hH.hull (16384 * p) (16384 * q) (by linarith [hb.p0]) (by linarith) (by linarith [hb.q0]) (by linarith [hb.q1]) (by linarith)
-    obtain ⟨c0, c1, c2⟩ := rows_ok.1 k r hx
+    obtain ⟨c0, c1, c2⟩ := hR.1 r hx
     have g := viewRow_spec hP hQ hH.bp hH.bq c0 c1 c2 (List.all_eq_true.mp hv r hx)
     have s : 0 ≤ ∑ v ∈ range 4, w v * ((r.1 : ℝ) * 16384 + r.2.1 * pv v + r.2.2 * qv v) :=
       sum_nonneg fun v hv => mul_nonneg (hw v) (by exact_mod_cast g v (mem_range.mp hv))
@@ -124,23 +118,22 @@ theorem locK_sound {k : Fin 5} {p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 : ℕ} (H : LocalO
       simp only [mul_sum, ← sum_add_distrib]; exact sum_congr rfl fun v _ => by ring
     rw [e, h1, hp, hq] at s
     linarith
-  · exact rotRow_spec (rows_ok.2 k r hx) (List.all_eq_true.mp hr r hx) hb.x0 hb.x1 hb.y0 hb.y1 hb.z0 hb.z1
+  · exact rotRow_spec (hR.2 r hx) (List.all_eq_true.mp hr r hx) hb.x0 hb.x1 hb.y0 hb.y1 hb.z0 hb.z1
 
-theorem loc_sound {c : ℕ} (H : ∀ k, LocalOK k) (i p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 : ℕ) (d : Dom p0 p1 q0 q1 x0 x1 y0 y1 z0 z1)
-    (h : loc c i p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 = true) : BoxGood c p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 := by
+theorem loc_sound {T : List Region} {c : ℕ} (hT : ∀ R ∈ T, R.Small ∧ RegionOK R) (i p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 : ℕ) (d : Dom p0 p1 q0 q1 x0 x1 y0 y1 z0 z1)
+    (h : loc T c i p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 = true) : BoxGood c p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 := by
   unfold loc at h
   split at h
-  · split at h
-    · exact locK_sound (H 0) d h
-    · exact locK_sound (H 1) d h
-    · exact locK_sound (H 2) d h
-    · exact locK_sound (H 3) d h
-    · exact locK_sound (H 4) d h
-    · exact absurd h (by simp)
+  · induction T generalizing i with
+    | nil => exact absurd h (by simp)
+    | cons R T ih => match i with
+      | 0 => exact locR_sound (hT R List.mem_cons_self).1 (hT R List.mem_cons_self).2 d h
+      | i + 1 => exact ih (fun R hR => hT R (List.mem_cons_of_mem _ hR)) i h
   · exact absurd h (by simp)
 
 /-! ### The tree -/
 
+omit [Solid] in
 theorem mid_le {x y : ℕ} (h : x ≤ y) : x ≤ mid x y ∧ mid x y ≤ y := by
   have : mid x y = (x + y) / 2 := Nat.shiftRight_one _
   omega
@@ -221,13 +214,13 @@ end
 /-! ### The whole domain -/
 
 /-- The test of a whole root box. -/
-def check (c fuel D : ℕ) : Bool := run (loc c) c fuel D (fun D => Nat.beq D 0) 0 32768 0 32768 0 32768 0 32768 0 32768
+def checkAt (T : List Region) (c fuel D : ℕ) : Bool := run (loc T c) c fuel D (fun D => Nat.beq D 0) 0 32768 0 32768 0 32768 0 32768 0 32768
 
 /-- The claim for a root box. -/
 def RootGood (c : ℕ) : Prop := BoxGood c 0 32768 0 32768 0 32768 0 32768 0 32768
 
-theorem check_sound {c fuel D : ℕ} (hc : c < 4) (H : ∀ k, LocalOK k) (h : check c fuel D = true) : RootGood c :=
-  (run_sound hc (loc_sound H) fuel _ _ _ _ _ _ _ _ _ _ _ _ (by constructor <;> norm_num) h).2
+theorem check_sound {T : List Region} {c fuel D : ℕ} (hc : c < 4) (hT : ∀ R ∈ T, R.Small ∧ RegionOK R) (h : checkAt T c fuel D = true) : RootGood c :=
+  (run_sound hc (loc_sound hT) fuel _ _ _ _ _ _ _ _ _ _ _ _ (by constructor <;> norm_num) h).2
 
 /-- **The four root boxes cover the domain.** -/
 theorem allGood_of_roots (H : ∀ c < 4, RootGood c) : AllGood := by

@@ -14,6 +14,8 @@ files with the statements (`Nopert.lean`, `MainTheorem.lean`). `Bridge.lean` has
 
 namespace CompactSeptopert
 
+attribute [local instance] septopert
+
 /-- **The Septopert does not have Rupert's property.** -/
 theorem isNopert_septopert : IsNopert verts := isNopert_of_local Local.localOK
 

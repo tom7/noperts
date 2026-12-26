@@ -1,52 +1,27 @@
 module
 
 public import CompactSeptopert.LocalTree
-public import CompactSeptopert.LocalCharts
+public import CompactSeptopert.LocalSpec
 
 @[expose] public section
 
 /-!
 # From a pose to the coordinates of a chart
 
-* `good_identity`: the rotation `1` is not a passage. This case has `s = 0` or `r = 0` in the charts.
 * `transport`: view and quaternion can be multiplied by numbers.
 * `chart_good`: a pose with coordinates in the root box of a correct chart is good.
 * `decompose`: for a view offset `y` and a rotation `Z`, not 0, the coordinates of one of the regions.
 -/
 
+set_option linter.concreteInstances false
+
 namespace CompactSeptopert.Local
 
 open scoped Matrix
 
-/-! ### The identity, and scaling -/
+/-! ### Scaling -/
 
-theorem good_identity (n : Fin 3 → ℝ) (hn : n ≠ 0) {q : ℝ} (hq : q ≠ 0) : Good n q 0 := by
-  rintro ⟨τ, h⟩
-  have hq2 : 0 < q ^ 2 := by positivity
-  have ht : ∀ x, turn q 0 x = q ^ 2 • x := fun x => by unfold turn; simp
-  have hs : qsq q 0 = q ^ 2 := by unfold qsq; simp
-  -- a direction perpendicular to the view
-  obtain ⟨d, hd, hd0⟩ : ∃ d : Fin 3 → ℝ, d ⬝ᵥ n = 0 ∧ d ≠ 0 := by
-    by_contra hcon
-    push Not at hcon
-    have a := hcon ![n 1, -n 0, 0] (by simp [dotProduct, Fin.sum_univ_three]; ring)
-    have b := hcon ![0, n 2, -n 1] (by simp [dotProduct, Fin.sum_univ_three]; ring)
-    have a0 := congrFun a 0
-    have a1 := congrFun a 1
-    have b1 := congrFun b 1
-    simp at a0 a1 b1
-    exact hn (by funext i; fin_cases i <;> simp [a0, a1, b1])
-  have key : ∀ d : Fin 3 → ℝ, d ⬝ᵥ n = 0 → d ≠ 0 → d ⬝ᵥ τ < 0 := by
-    intro d hd hd0
-    obtain ⟨i, -, hi⟩ := Finset.exists_max_image (Finset.univ : Finset (Fin 7)) (fun j => d ⬝ᵥ vR j) Finset.univ_nonempty
-    obtain ⟨j, hj⟩ := h d hd hd0 i
-    rw [ht, hs, dotProduct_smul, smul_eq_mul] at hj
-    have := mul_le_mul_of_nonneg_left (hi j (Finset.mem_univ j)) hq2.le
-    linarith
-  have h1 := key d hd hd0
-  have h2 := key (-d) (by rw [neg_dotProduct, hd, neg_zero]) (neg_ne_zero.mpr hd0)
-  rw [neg_dotProduct] at h2
-  linarith
+variable [Solid]
 
 theorem transport {n n' w u : Fin 3 → ℝ} {α q : ℝ} (hα : α ≠ 0) (hq : 0 < q) (hn : n' = α • n) (hu : u = q • w) (h : Cell n' q u → Good n' q u)
     (hc : Cell n 1 w) : Good n 1 w := by
@@ -86,6 +61,7 @@ def IV.R (v : IV) : Fin 3 → ℝ := ![v.a0, v.a1, v.a2]
 /-- The rotation of a chart, without the factor `r`. -/
 def Spec.w (S : Spec) (s : ℝ) (u : Fin 3 → ℝ) : Fin 3 → ℝ := (s * u 0) • S.W0.R + (s * u 1) • S.W1.R + (s ^ (S.k + 1) * S.l * u 2) • S.W2.R
 
+omit [Solid] in
 theorem rot_eq (S : Spec) {rf : ℕ} {c0 c1 c2 : ℤ} {p0 q0 p1 q1 p2 q2 : ℕ} (t0 : rface rf 0 = (c0, (p0, q0))) (t1 : rface rf 1 = (c1, (p1, q1)))
     (t2 : rface rf 2 = (c2, (p2, q2))) (s x1 x2 a b : ℝ) (r : ℕ) :
     ![evTR ⟨s, x1, x2, a, b⟩ 0 (S.rot rf r), evTR ⟨s, x1, x2, a, b⟩ 1 (S.rot rf r), evTR ⟨s, x1, x2, a, b⟩ 2 (S.rot rf r)] =
@@ -93,6 +69,7 @@ theorem rot_eq (S : Spec) {rf : ℕ} {c0 c1 c2 : ℤ} {p0 q0 p1 q1 p2 q2 : ℕ} 
   funext j
   fin_cases j <;> simp [Spec.rot, rterm, t0, t1, t2, evTR, mon, IV.term, IV.smul, IV.R, Term.v, Spec.w] <;> ring
 
+omit [Solid] in
 /-- The rotation face `2 i + e` is `u i = 1` or `u i = -1`; the other two components are `a` and `b`. -/
 theorem rot_face (S : Spec) {u : Fin 3 → ℝ} (hu : ∀ j, |u j| ≤ 1) {i : Fin 3} {e : Fin 2} (hi : u i = sg e) :
     ∃ a b : ℝ, |a| ≤ 1 ∧ |b| ≤ 1 ∧ ∀ (s x1 x2 : ℝ) (r : ℕ), ![evTR ⟨s, x1, x2, a, b⟩ 0 (S.rot (2 * i + e) r), evTR ⟨s, x1, x2, a, b⟩ 1 (S.rot (2 * i + e) r),
@@ -143,11 +120,13 @@ theorem chart_good {S : Spec} (hq : 0 < S.q) {nl : List Term} {dn : Deg} {ch : L
 
 /-! ### The scale -/
 
+omit [Solid] in
 theorem abs_eq_sg {a s : ℝ} (hs : 0 < s) (h : |a| = s) : ∃ e : Fin 2, a / s = sg e := by
   rcases abs_choice a with h' | h'
   · refine ⟨0, ?_⟩; rw [h'] at h; rw [h, div_self hs.ne']; simp [sg]
   · refine ⟨1, ?_⟩; rw [h'] at h; rw [show a = -s by linarith, neg_div, div_self hs.ne']; simp [sg]
 
+omit [Solid] in
 /-- The scale of a rotation, where the third component has the weight `k + 1`. -/
 theorem scale {k : ℕ} (hk : k ≤ 1) {Z0 Z1 Z2 : ℝ} (hZ : ¬(Z0 = 0 ∧ Z1 = 0 ∧ Z2 = 0)) : ∃ (s : ℝ) (u : Fin 3 → ℝ) (i : Fin 3) (e : Fin 2), 0 < s ∧ (∀ j, |u j| ≤ 1) ∧
     u i = sg e ∧ Z0 = s * u 0 ∧ Z1 = s * u 1 ∧ Z2 = s ^ (k + 1) * u 2 ∧ ∀ σ, |Z0| ≤ σ → |Z1| ≤ σ → |Z2| ≤ σ ^ (k + 1) → s ≤ σ := by
@@ -188,6 +167,7 @@ theorem scale {k : ℕ} (hk : k ≤ 1) {Z0 Z1 Z2 : ℝ} (hZ : ¬(Z0 = 0 ∧ Z1 =
   · show Z1 = s * (Z1 / s); field_simp
   · show Z2 = s ^ (k + 1) * (Z2 / s ^ (k + 1)); field_simp
 
+omit [Solid] in
 /-- **The regions.** `y` is the offset of the view and `Z` the rotation. In region 1 the scale is that of the rotation, in region 2 that of the offset.
 At a corner of region 2 the face is the first one of `y1 = s`, `y2 = ± s`, `y1 = -s`. -/
 theorem decompose {k : ℕ} (hk : k ≤ 1) {σ y1 y2 Z0 Z1 Z2 : ℝ} (hy1 : |y1| ≤ σ) (hy2 : |y2| ≤ σ) (h0 : |Z0| ≤ σ) (h1 : |Z1| ≤ σ) (h2 : |Z2| ≤ σ ^ (k + 1))
@@ -326,14 +306,14 @@ end
 /-- The rotation in the basis of the chart; `Z` is multiplied by `q`, and the third component divided by `l`. -/
 def Spec.Zw (S : Spec) (Z0 Z1 Z2 : ℝ) : Fin 3 → ℝ := Z0 • S.W0.R + Z1 • S.W1.R + (S.l * Z2) • S.W2.R
 
-theorem Zw_ne {S : Spec} {n w : Fin 3 → ℝ} (hn0 : n ≠ 0) (hq : 0 < S.q) {Z0 Z1 Z2 : ℝ} (hw : S.Zw Z0 Z1 Z2 = (S.q : ℝ) • w) :
+theorem Zw_ne {S : Spec} {n w : Fin 3 → ℝ} (hq : 0 < S.q) {Z0 Z1 Z2 : ℝ} (hw : S.Zw Z0 Z1 Z2 = (S.q : ℝ) • w) :
     Good n 1 w ∨ ¬(Z0 = 0 ∧ Z1 = 0 ∧ Z2 = 0) := by
   by_cases h : Z0 = 0 ∧ Z1 = 0 ∧ Z2 = 0
   · left
     obtain ⟨rfl, rfl, rfl⟩ := h
     have h1 : (S.q : ℝ) • w = 0 := by rw [← hw]; simp [Spec.Zw]
     rw [(smul_eq_zero.mp h1).resolve_left (by exact_mod_cast hq.ne')]
-    exact good_identity n hn0 one_ne_zero
+    exact good_identity n 1
   · exact Or.inr h
 
 /-- **Point charts.** The charts `H1` of region 1 and `H2`, `H3` of region 2 cover the product of the views `|y| ≤ σ` and the rotations with `|Z₀|, |Z₁| ≤ σ`,
@@ -349,7 +329,7 @@ theorem point_good {S : Spec} (hq : 0 < S.q) (hk : S.k ≤ 1) {D0 : ℕ} (hden :
     (H3 : ∀ (f : Fin 2) (s x : ℝ), 0 < s → s ≤ σ → |x| ≤ 1 → x < 1 → y1 = s * x → y2 = s * sg f → ∀ (i : Fin 3) (e : Fin 2) (r : ℝ) (u : Fin 3 → ℝ), 0 < r → r ≤ 1 →
       (∀ j, |u j| ≤ 1) → u i = sg e → Z0 = s * r * u 0 → Z1 = s * r * u 1 → Z2 = s ^ (S.k + 1) * r * u 2 →
       Ok (S.pt2 (2 + f) (2 * i + e)) ⟨0, a, 0, -16, -16⟩ ⟨h0, 16, 16, 16, 16⟩ ∨ Good n 1 w) : Good n 1 w := by
-  rcases Zw_ne hn0 hq hw with h | hZ
+  rcases Zw_ne (n := n) hq hw with h | hZ
   · exact h
   obtain ⟨s, u, i, e, hs, hsσ, hu, hi, hreg⟩ := decompose hk hy1 hy2 z0 z1 z2 hZ
   have b0 : (S.den.x0 : ℝ) * s ≤ h0 := by
@@ -388,7 +368,7 @@ theorem curve_good {S : Spec} (hq : 0 < S.q) (hk : S.k = 0) {D0 D1 : ℕ} (hden 
       Ok (S.cv1 (2 * i + e)) ⟨0, t0, -16, -16, -16⟩ ⟨h0, t1, 16, 16, 16⟩)
     (H2 : ∀ (f : Fin 2) (i : Fin 3) (e : Fin 2), (∃ (s : ℝ) (u : Fin 3 → ℝ), 0 < s ∧ (∀ j, |u j| ≤ 1) ∧ u i = sg e ∧ Z0 = s * u 0 ∧ Z1 = s * u 1 ∧ Z2 = s * u 2) →
       Ok (S.cv2 f (2 * i + e)) ⟨0, t0, 0, -16, -16⟩ ⟨h0, t1, 16, 16, 16⟩) : Good n 1 w := by
-  rcases Zw_ne hn0 hq hw with h | hZ
+  rcases Zw_ne (n := n) hq hw with h | hZ
   · exact h
   have hσ0 : 0 ≤ σ := (abs_nonneg _).trans hy
   obtain ⟨s, u, i, e, hs, hsσ, hu, hi, hreg⟩ := decompose (k := S.k) (by omega) hy (y2 := 0) (by simpa using hσ0) z0 z1 (by rw [hk]; simpa using z2) hZ

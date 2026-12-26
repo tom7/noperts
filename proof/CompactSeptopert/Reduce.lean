@@ -9,7 +9,7 @@ public import Nopert
 /-!
 # The reduction
 
-`not_isRupert_of_allGood`: if `Good` holds for the representatives in `AllGood`, the Septopert is not Rupert.
+`not_isRupert_of_allGood`: if `Good` holds for the representatives in `AllGood`, the solid is not Rupert.
 This file needs only Mathlib and the definitions of `IsRupert` and `IsNopert`.
 
 The steps, for rotations `I`, `O` and an offset with the Rupert property:
@@ -22,9 +22,13 @@ The steps, for rotations `I`, `O` and an offset with the Rupert property:
 * a quaternion for it whose largest coordinate is `1`: a row of `4 q qᵀ`, whose entries are linear in the rotation (`quatK`).
 -/
 
+set_option linter.concreteInstances false
+
 namespace CompactSeptopert
 
 open scoped Matrix
+
+variable [S : Solid]
 
 /-- `Passage` for a rotation matrix. -/
 def PassageM (n : Fin 3 → ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) : Prop :=
@@ -94,8 +98,17 @@ theorem PassageM.smul {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : 
 
 /-- The coordinate permutations permute the vertices. -/
 theorem exists_vertex_perm (σ : Equiv.Perm (Fin 3)) (i : Fin 7) : ∃ i', vR i ∘ σ = vR i' := by
-  have h : ∀ σ : Equiv.Perm (Fin 3), ∀ i : Fin 7, ∃ i', ∀ k, V i (σ k) = V i' k := by decide
-  obtain ⟨i', hi⟩ := h σ i
+  obtain ⟨i', hi⟩ : ∃ i', ∀ k, V i (σ k) = V i' k := by
+    -- vertices 0 to 2 have `a` at the place `i`, vertices 3 to 5 have `c` at the place `i - 3`
+    have h : ∀ x y : ℤ, ∀ σ : Equiv.Perm (Fin 3), ∀ i k : Fin 3, (if σ k = i then x else y) = if k = σ.symm i then x else y := fun x y σ i k => by
+      simp only [Equiv.eq_symm_apply]
+    have h0 : ∀ i k : Fin 3, V ⟨i, by omega⟩ k = if k = i then S.a else S.b := fun i k => by fin_cases i <;> fin_cases k <;> rfl
+    have h3 : ∀ i k : Fin 3, V ⟨i + 3, by omega⟩ k = if k = i then S.c else S.d := fun i k => by fin_cases i <;> fin_cases k <;> rfl
+    have h6 : ∀ k : Fin 3, V 6 k = S.e := fun k => by fin_cases k <;> rfl
+    have a0 : ∀ i : Fin 3, ∃ i', ∀ k, V ⟨i, by omega⟩ (σ k) = V i' k := fun i => ⟨⟨σ.symm i, by omega⟩, fun k => by rw [h0, h0]; exact h _ _ σ i k⟩
+    have a3 : ∀ i : Fin 3, ∃ i', ∀ k, V ⟨i + 3, by omega⟩ (σ k) = V i' k := fun i => ⟨⟨σ.symm i + 3, by omega⟩, fun k => by rw [h3, h3]; exact h _ _ σ i k⟩
+    fin_cases i
+    exacts [a0 0, a0 1, a0 2, a3 0, a3 1, a3 2, ⟨6, fun k => by rw [show V ⟨6, _⟩ (σ k) = S.e from h6 _, h6]⟩]
   exact ⟨i', funext fun k => by simp [vR, hi k]⟩
 
 theorem PassageM.perm {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : PassageM n R) (σ : Equiv.Perm (Fin 3)) :
@@ -129,6 +142,7 @@ noncomputable def lfac (n : Fin 3 → ℝ) (e : ℤˣ) : Matrix (Fin 3) (Fin 3) 
 noncomputable def act (n : Fin 3 → ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (σ : Equiv.Perm (Fin 3)) : Matrix (Fin 3) (Fin 3) ℝ :=
   lfac n σ.sign * R * σ.permMatrix ℝ
 
+omit S in
 theorem refl_mul_self {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) : refl n * refl n = 1 := by
   have h : Matrix.vecMulVec n n * Matrix.vecMulVec n n = (n ⬝ᵥ n) • Matrix.vecMulVec n n := by
     rw [Matrix.vecMulVec_mul_vecMulVec, Matrix.vecMulVec_smul]
@@ -136,17 +150,21 @@ theorem refl_mul_self {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) : refl n * ref
   rw [div_mul_cancel₀ _ hn]
   module
 
+omit S in
 theorem lfac_mul {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) (e e' : ℤˣ) : lfac n e * lfac n e' = lfac n (e' * e) := by
   rcases Int.units_eq_one_or e with rfl | rfl <;> rcases Int.units_eq_one_or e' with rfl | rfl <;>
     simp [lfac, refl_mul_self hn]
 
+omit S in
 theorem act_act {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) (R : Matrix (Fin 3) (Fin 3) ℝ) (σ τ : Equiv.Perm (Fin 3)) :
     act n (act n R σ) τ = act n R (τ * σ) := by
   simp only [act, map_mul, mul_comm τ.sign, ← lfac_mul hn, Matrix.permMatrix_mul, Matrix.mul_assoc]
 
+omit S in
 theorem refl_transpose (n : Fin 3 → ℝ) : (refl n)ᵀ = refl n := by
   simp [refl, Matrix.transpose_sub, Matrix.transpose_smul, Matrix.transpose_vecMulVec]
 
+omit S in
 theorem det_refl {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) : (refl n).det = -1 := by
   have h : ∀ c : ℝ, (1 - c • Matrix.vecMulVec n n).det = 1 - c * (n ⬝ᵥ n) := by
     intro c
@@ -156,6 +174,7 @@ theorem det_refl {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) : (refl n).det = -1
   rw [refl, h, div_mul_cancel₀ _ hn]
   norm_num
 
+omit S in
 theorem act_mem {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) {R : Matrix (Fin 3) (Fin 3) ℝ}
     (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (σ : Equiv.Perm (Fin 3)) :
     act n R σ ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
@@ -185,6 +204,7 @@ theorem PassageM.act {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : P
   rw [CompactSeptopert.act, Matrix.mul_assoc, ← Matrix.mulVec_mulVec, e, ← Matrix.mulVec_mulVec, Matrix.permMatrix_mulVec, hi']
   exact h d hd hd0 i'
 
+omit S in
 /-- Some element of the orbit has the largest trace. -/
 theorem exists_act_max {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) (R : Matrix (Fin 3) (Fin 3) ℝ) :
     ∃ σ, ∀ τ, (CompactSeptopert.act n (CompactSeptopert.act n R σ) τ).trace ≤ (CompactSeptopert.act n R σ).trace := by
@@ -193,6 +213,7 @@ theorem exists_act_max {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) (R : Matrix (
 
 /-! ### The view -/
 
+omit S in
 /-- Each view has the form `(1, p, q)` with `-1 ≤ q ≤ p ≤ 1`, up to a permutation of the coordinates and a factor. -/
 theorem exists_view_form (n : Fin 3 → ℝ) (hn : n ≠ 0) : ∃ (σ : Equiv.Perm (Fin 3)) (c p q : ℝ),
     c ≠ 0 ∧ -1 ≤ q ∧ q ≤ p ∧ p ≤ 1 ∧ c • (n ∘ σ) = ![1, p, q] := by
@@ -227,6 +248,7 @@ def turnMat (q₀ : ℝ) (u : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
      2 * (u 0 * u 1 + q₀ * u 2), q₀ ^ 2 - u 0 ^ 2 + u 1 ^ 2 - u 2 ^ 2, 2 * (u 1 * u 2 - q₀ * u 0);
      2 * (u 0 * u 2 - q₀ * u 1), 2 * (u 1 * u 2 + q₀ * u 0), q₀ ^ 2 - u 0 ^ 2 - u 1 ^ 2 + u 2 ^ 2]
 
+omit S in
 theorem turnMat_mulVec (q₀ : ℝ) (u x : Fin 3 → ℝ) : turnMat q₀ u *ᵥ x = turn q₀ u x := by
   funext i
   fin_cases i <;> simp [turnMat, turn, Matrix.mulVec, dotProduct, Fin.sum_univ_three, crossProduct] <;> ring
@@ -240,11 +262,13 @@ theorem Passage.of_passageM {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ}
   rw [← turnMat_mulVec, ← hR, Matrix.smul_mulVec, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul, ← mul_add]
   exact mul_lt_mul_of_pos_left hj hq
 
+omit S in
 theorem trace_mul_permMatrix (A : Matrix (Fin 3) (Fin 3) ℝ) (σ : Equiv.Perm (Fin 3)) :
     (A * σ.permMatrix ℝ).trace = ∑ j, A (σ j) j := by
   rw [Matrix.trace_mul_comm]
   simp [Matrix.trace, Matrix.mul_apply, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply]
 
+omit S in
 /-- The largest trace in the orbit, in terms of the quaternion. -/
 theorem cell_of_act_max {n : Fin 3 → ℝ} (hn : 0 < n ⬝ᵥ n) {R : Matrix (Fin 3) (Fin 3) ℝ}
     (h : ∀ τ, (act n R τ).trace ≤ R.trace) {q₀ : ℝ} {u : Fin 3 → ℝ} (hq : 0 < qsq q₀ u) (hR : qsq q₀ u • R = turnMat q₀ u) :
@@ -294,6 +318,7 @@ def quatK (R : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 4) (Fin 4) ℝ :=
      R 0 2 - R 2 0, R 0 1 + R 1 0, 1 - R 0 0 + R 1 1 - R 2 2, R 1 2 + R 2 1;
      R 1 0 - R 0 1, R 0 2 + R 2 0, R 1 2 + R 2 1, 1 - R 0 0 - R 1 1 + R 2 2]
 
+omit S in
 /-- `quatK R` has rank one. -/
 theorem quatK_mul {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (c i j : Fin 4) :
     quatK R c c * quatK R i j = quatK R c i * quatK R c j := by
@@ -311,6 +336,7 @@ theorem quatK_mul {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrt
   obtain ⟨⟨c1, c2, c3⟩, ⟨c4, c5, c6⟩, c7, c8, c9⟩ := h3
   fin_cases c <;> fin_cases i <;> fin_cases j <;> simp [quatK] <;> linarith
 
+omit S in
 /-- A quaternion for a rotation, scaled so that its largest coordinate is `1`. -/
 theorem exists_quaternion (R : Matrix (Fin 3) (Fin 3) ℝ) (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) :
     ∃ c < 4, ∃ x y z : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ |z| ≤ 1 ∧ 0 < qsq (tq c 1 x y z) (uv c 1 x y z) ∧
@@ -366,7 +392,7 @@ theorem not_passageM_of_allGood (H : AllGood) (n : Fin 3 → ℝ) (hn : n ≠ 0)
   obtain ⟨c, hc4, x, y, z, hx, hy, hz, hpos, hQ⟩ := exists_quaternion _ (act_mem hn2.ne' hR1 τ)
   exact H p q hq hqp hp c hc4 x y z hx hy hz (cell_of_act_max hn2 hmax hpos hQ) (Passage.of_passageM (h1.act τ) hpos hQ)
 
-/-- If the representatives in `AllGood` are not passages, the Septopert is not Rupert. -/
+/-- If the representatives in `AllGood` are not passages, the solid is not Rupert. -/
 theorem not_isRupert_of_allGood (H : AllGood) : ¬ IsRupert verts := by
   rintro ⟨I, hI, o, O, hO, h⟩
   have h1 := (Matrix.mem_orthogonalGroup_iff (Fin 3) ℝ).mp (Matrix.mem_specialOrthogonalGroup_iff.mp hO).1
@@ -381,10 +407,16 @@ theorem not_isRupert_of_allGood (H : AllGood) : ¬ IsRupert verts := by
 theorem not_coplanar_verts : ¬ Coplanar ℝ (verts : Set ℝ³) := by
   refine Noperts.not_coplanar_of_det3_ne_zero (a := WithLp.toLp 2 (vR 0)) (b := WithLp.toLp 2 (vR 1)) (c := WithLp.toLp 2 (vR 2))
     (d := WithLp.toLp 2 (vR 6)) (by simp [verts]) (by simp [verts]) (by simp [verts]) (by simp [verts]) ?_
-  simp [Noperts.det3, Matrix.det_fin_three, vR, V]
-  norm_num
+  have h : ((S.b : ℝ) - S.a) ^ 2 * (S.a + 2 * S.b - 3 * S.e) ≠ 0 := by
+    refine mul_ne_zero (pow_ne_zero 2 (sub_ne_zero.mpr ?_)) (sub_ne_zero.mpr ?_)
+    · exact_mod_cast S.solid.1.symm
+    · exact_mod_cast S.solid.2
+  intro h0
+  refine h ?_
+  simp [Noperts.det3, Matrix.det_fin_three, vR, V] at h0
+  first | linear_combination h0 | linear_combination -h0
 
-/-- If the representatives in `AllGood` are not passages, the Septopert is a nopert. -/
+/-- If the representatives in `AllGood` are not passages, the solid is a nopert. -/
 theorem isNopert_of_allGood (H : AllGood) : IsNopert verts := ⟨not_coplanar_verts, not_isRupert_of_allGood H⟩
 
 end CompactSeptopert
