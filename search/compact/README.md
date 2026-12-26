@@ -133,7 +133,7 @@ the test for all six; then it holds for the true solid. The rotations of the ico
 | snub dodecahedron | 2,742 | 0.26 million | 1 min | 0.11 MB | 0.5 min |
 | pentagonal hexecontahedron | 3,243 | 0.29 million | 1.3 min | 0.15 MB | 1.3 min |
 
-These certificates are from an earlier version of the search program. The present one finds 2,590 and 2,769 leaves (0.26 and 0.27 million digits), in 1.8 and 2.7 minutes with 10 threads.
+These certificates are from an earlier version of the search program. The present one finds 2,727 and 2,738 leaves (0.26 million digits each), in 2 and 3 minutes with 10 threads.
 
 A leaf takes about 9 and 17 times as long to check as one of small14, because of the six lists and the many vertices, and needs more
 memory in the kernel. So the certificates are cut into 24 and 49 small files; a file needs up to 3 and 4 GB.
