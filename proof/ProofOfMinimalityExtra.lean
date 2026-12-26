@@ -178,9 +178,12 @@ public import MinimalityExtra.FreePentagon
 public import MinimalityExtra.ParallelTrianglesProducts
 public import MinimalityExtra.TwistedTriangles
 public import MinimalityExtra.DistortedTriangle
+public import MinimalityExtra.TipChordPassage
 public import MinimalityExtra.ContactScreen
 public import MinimalityExtra.HubInFront
 public import MinimalityExtra.TiltedRoof
+public import MinimalityExtra.LevelOnAPath
+public import MinimalityExtra.TiltedRoofCorner
 public import MinimalityExtra.RoofTiltedBack
 public import MinimalityExtra.RightPrismSection
 public import MinimalityExtra.ContactMirror
@@ -2575,3 +2578,49 @@ theorem MinimalityExtra.copyWithContactsOnTheScreenIsRupert : MinimalityExtra.Co
 
 /-- info: 'MinimalityExtra.copyWithContactsOnTheScreenIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.copyWithContactsOnTheScreenIsRupert
+
+-- A tip and two triangles: the passage with two contacts.
+theorem MinimalityExtra.tipAndTwoTrianglesChordIsRupert : MinimalityExtra.TipAndTwoTrianglesChordIsRupert := by
+  intro p q i j k r F H u hij hjk hik hli hR hF hH hu hPQ hprop hr h
+  refine MinimalityExtra.TipChordPassage.isRupert_of_tip_chord hij hjk hik hli hr hR hF hH (by rw [hu, hH, hF]; module) hPQ hprop fun X hX => ?_
+  have hm := div_mul_cancel₀ (∑ l, X l - 1) (sub_ne_zero.2 hR)
+  exact ⟨_, hm, h X _ hX hm⟩
+
+theorem MinimalityExtra.tipAndTwoWeightedTrianglesAreRupertOrSymmetric : MinimalityExtra.TipAndTwoWeightedTrianglesAreRupertOrSymmetric := by
+  intro p q W R t σ τ hli ht hW hq hR hR0 h0 hd hτ1 hτ hσ hs hN
+  have h := MinimalityExtra.TipChordPassage.equal_of_not_isRupert hli ht hW hq hR hR0 hτ1 h0 hd hσ hτ hs hN
+  exact ⟨h.1, h.2, fun hr => MinimalityExtra.TipChordPassage.symmetric_of_equal hr h.2⟩
+
+theorem MinimalityExtra.tipAndTwoWeightedTrianglesNearSeptopertAreRupertOrSymmetric : MinimalityExtra.TipAndTwoWeightedTrianglesNearSeptopertAreRupertOrSymmetric := by
+  intro p q W t hli ht hW hq hd ho htW hN
+  have h := MinimalityExtra.TipChordPassage.equal_of_not_isRupert_of_box hli ht hW hq hd ho htW hN
+  exact ⟨h.1, h.2, fun hr => MinimalityExtra.TipChordPassage.symmetric_of_equal hr h.2⟩
+
+theorem MinimalityExtra.tipAndTwoTrianglesOfDifferentLengthsAreRupert : MinimalityExtra.TipAndTwoTrianglesOfDifferentLengthsAreRupert :=
+  fun _ _ _ _ _ _ _ _ hij hjk hik hli hW hW1 h0 h1 hd ho he he1 hE hq hne =>
+    MinimalityExtra.TipChordPassage.isRupert_of_different_weights hij hjk hik hli hW hW1 ⟨h0, h1⟩ hd ho he he1 hE hq hne
+
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesChordIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoTrianglesChordIsRupert
+
+/-- info: 'MinimalityExtra.tipAndTwoWeightedTrianglesAreRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoWeightedTrianglesAreRupertOrSymmetric
+
+/-- info: 'MinimalityExtra.tipAndTwoWeightedTrianglesNearSeptopertAreRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoWeightedTrianglesNearSeptopertAreRupertOrSymmetric
+
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesOfDifferentLengthsAreRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoTrianglesOfDifferentLengthsAreRupert
+
+-- Two corners that become level on a path of views, and roofs with a small tilt.
+/-- info: 'MinimalityExtra.twoCornersBecomeLevelOnAPathOfViews' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoCornersBecomeLevelOnAPathOfViews
+
+/-- info: 'MinimalityExtra.pentagonOrQuadrilateralOnAPathOfViews' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonOrQuadrilateralOnAPathOfViews
+
+/-- info: 'MinimalityExtra.roofWithSmallTiltIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.roofWithSmallTiltIsLocallyRupert
+
+/-- info: 'MinimalityExtra.nearlyFlatTiltedRoofIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nearlyFlatTiltedRoofIsLocallyRupert

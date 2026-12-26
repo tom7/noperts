@@ -7183,6 +7183,72 @@ def TiltedRoofIsLocallyRupert : Prop :=
     IsLocallyRupert (Finset.univ.image (tiltedRoof e f g r h t p q m a b d))
 
 open scoped RealInnerProductSpace in
+/-- **Two corners become level on a path of views.** Take a solid with any number of vertices and a segment of views from `u₁` to `u₂`. (Up is the direction of the view.) The vertex `A` is not lower than `B` at
+`u₁`, and lower than `B` at `u₂`. The outline may change on the way. But for each view of the open segment, up to finitely many exceptions, there is a side of the outline (from the corner `p` to `p + 1`), such that
+every corner `i` that is not on this side has a neighbor `j` with one of these properties:
+* `i` is `A` and `j` is `B`.
+* `i` is not higher than `j` at `u₁`, and lower than `j` at `u₂`.
+* `j` is `A`, and `i` is lower than `B` at both ends of the path.
+
+Then the solid is locally Rupert.
+
+Why: The differences of heights are linear on the path. So there is a view where `A` and `B` are level. Just after it, `A` is lower than `B`, but still higher than each vertex that is lower than `B` at both ends.
+So only the two corners `p` and `p + 1` can be peaks, and they are neighbors. This is a view with one hill. Where it is depends on the angles of the solid. So this can work where no fixed finite list of views does. -/
+def TwoCornersBecomeLevelOnAPathOfViews : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (u₁ u₂ : ℝ³) (A B : Fin n) (S : Set ℝ³), S.Finite → ⟪x B, u₁⟫ ≤ ⟪x A, u₁⟫ → ⟪x A, u₂⟫ < ⟪x B, u₂⟫ →
+    (∀ u ∈ openSegment ℝ u₁ u₂, u ∉ S → ∃ (k : ℕ) (c : Fin (k + 3) → Fin n) (p : Fin (k + 3)), Function.Injective c ∧ HasOutline x u c ∧
+      ∀ i, i ≠ p → i ≠ p + 1 → ∃ j, (j = i - 1 ∨ j = i + 1) ∧
+        (c i = A ∧ c j = B ∨ ⟪x (c i), u₁⟫ ≤ ⟪x (c j), u₁⟫ ∧ ⟪x (c i), u₂⟫ < ⟪x (c j), u₂⟫ ∨ c j = A ∧ ⟪x (c i), u₁⟫ < ⟪x B, u₁⟫ ∧ ⟪x (c i), u₂⟫ < ⟪x B, u₂⟫)) →
+    IsLocallyRupert (Finset.univ.image x)
+
+open scoped RealInnerProductSpace in
+/-- **A pentagon or a quadrilateral on a path of views.** On a segment of views from `u₁` to `u₂`, the outline is the pentagon `c 0`, ..., `c 4` or the quadrilateral without `c 1`, up to finitely many exceptions. At
+both ends of the path `c 2` is lower than `c 4`, and `c 4` is lower than `c 0` (at `u₁`, `c 4` and `c 0` can be level). If `c 3` is not lower than `c 4` at `u₁`, and lower than `c 4` at `u₂`, then the solid is locally
+Rupert. The height of `c 1` does not matter.
+
+Why: This is a case of `TwoCornersBecomeLevelOnAPathOfViews`. Just after the view where `c 3` and `c 4` are level, the corners `c 0`, `c 4`, `c 3`, `c 2` descend. So only `c 0` and `c 1` can be peaks. -/
+def PentagonOrQuadrilateralOnAPathOfViews : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (u₁ u₂ : ℝ³) (c : Fin 5 → Fin n) (S : Set ℝ³), Function.Injective c → S.Finite →
+    (∀ u ∈ openSegment ℝ u₁ u₂, u ∉ S → HasOutline x u c ∨ HasOutline x u ![c 0, c 2, c 3, c 4]) →
+    ⟪x (c 4), u₁⟫ ≤ ⟪x (c 3), u₁⟫ → ⟪x (c 3), u₂⟫ < ⟪x (c 4), u₂⟫ → ⟪x (c 4), u₁⟫ ≤ ⟪x (c 0), u₁⟫ → ⟪x (c 4), u₂⟫ < ⟪x (c 0), u₂⟫ →
+    ⟪x (c 2), u₁⟫ < ⟪x (c 4), u₁⟫ → ⟪x (c 2), u₂⟫ < ⟪x (c 4), u₂⟫ → IsLocallyRupert (Finset.univ.image x)
+
+/-- **Roofs with a small tilt are locally Rupert.** Let `e`, `f`, `g` be any three independent vectors, with any lengths and angles. The solid is `tiltedRoof`. The conditions are:
+* The tilt `t` can be zero: `|t| ≤ 3/20`. The fold `h` is on the other side, and so `t ≤ 0 ≤ h` or `h ≤ 0 ≤ t`. (In `TiltedRoofIsLocallyRupert`, both are positive.)
+* The ridge is shorter than the diagonal below it: `3/5 ≤ r ≤ 4/5`, `|h| ≤ 3/25` and `r + |h| ≤ 43/50`.
+* The two diagonals of the base nearly intersect at their midpoints: `|p|`, `|q|` are at most `1/200`, and `0 < m ≤ 1/1000`.
+* The last vertex is very close to `-f`: `0 < d ≤ 1/200`. The displacement has the direction `a e + b f - g`, where `a` has the same sign as `h`, with `|a| ≤ 4/5` and `|a| + 3/20 ≤ b ≤ 3`.
+
+There is no condition on the ratio of the two small numbers `d` and `m`, and no bound on the angles is needed.
+
+Why: Reflect such that `t = -s ≤ 0`. Suppose that the solid is not locally Rupert. In a view with a quadrilateral outline, the diagonal in front is then higher than the other one. The views `g + x e + y f` with small `x`, `y`
+(the outline is `0`, `5`, `2`, `6`) bound all products of `e`, `f`, `g` except `⟪g, g⟫`. Then look along `e + y f - l g` with small `l ≥ 0`. If `|h + r y| < s + r l` and `l` is small, then the outline is `1`, `5`, `4`, `6`, and `14` is in
+front. If `l` increases, the vertex `2` comes out between `1` and `5`. Take the path where `y` is just above the lower end `-(h + s)/r - l` of this interval (`3` is just inside the side `46`), and `l` increases to `1/50`. At
+first, `4` is not lower than `6`. At the end it is lower, because `g` is long. On the whole path `5` is lower than `6`, and `6` is lower than `1`. So `PentagonOrQuadrilateralOnAPathOfViews` applies.
+
+If the tilt is zero, it is not clear that `5` is lower than `6`. The view with `l` close to `m + d/2`, just before `2` comes out, is good enough, because the interval of `y` has the length `2 (s/r + l)`. For this one also needs that `⟪f, f⟫` is
+not much smaller than `⟪e, e⟫`. This follows from the view `f - 91/100 e - 9/500 g`, where the outline is `1`, `0`, `4`, `3`, `2`. -/
+def RoofWithSmallTiltIsLocallyRupert : Prop :=
+  ∀ (e f g : ℝ³) (r h t p q m a b d : ℝ), LinearIndependent ℝ ![e, f, g] → 3 / 5 ≤ r → r ≤ 4 / 5 → (t ≤ 0 ∧ 0 ≤ h ∧ 0 ≤ a ∨ 0 ≤ t ∧ h ≤ 0 ∧ a ≤ 0) →
+    |h| ≤ 3 / 25 → r + |h| ≤ 43 / 50 → |t| ≤ 3 / 20 → |p| ≤ 1 / 200 → |q| ≤ 1 / 200 → 0 < m → m ≤ 1 / 1000 → 0 < d → d ≤ 1 / 200 →
+    |a| ≤ 4 / 5 → |a| + 3 / 20 ≤ b → b ≤ 3 → IsLocallyRupert (Finset.univ.image (tiltedRoof e f g r h t p q m a b d))
+
+/-- **Tilted roofs that are nearly flat at the base are locally Rupert.** Let `K` be a compact set of parameters `(r, h, t, a, b)`. For each of them the tilt `t` is not zero, the ridge is above the interior of the base
+(`r + |h| < 1`), the tilt and the fold are small compared with the length of the ridge (`|t| + |h| < r`), and the last vertex moves from `-f` toward the interior (`|a| < b`). For `t > 0` we also need `a (1 + t) < r`, and for `t < 0`,
+`-a (1 + |t|) < r`. Then there is an `ε > 0` such that every `tiltedRoof` with these parameters, and with `|p|`, `|q|`, `m`, `d` less than `ε` (`m` and `d` are positive), is locally Rupert. The vectors `e`, `f`, `g` are any three independent
+vectors, and `ε` does not depend on them. There is no condition on the ratio of `d` and `m`.
+
+Why: Suppose that there are counterexamples with `ε → 0`. Reflect such that `t = -s < 0`, and scale such that `⟪g, g⟫ = 1/m`. The views next to `g` bound the other products of `e`, `f`, `g`. So we can pass to a limit. There, the views `e + y f + z g`
+with `|h + r y| < s` and `|z| < m` give linear inequalities for the products. Together with a view next to `f - e / 2` they show that `⟪f, f⟫` is positive in the limit, and that `5` is lower than `6` in the view `e - (h/r) f`. Now take the
+path from `e - (h/r) f - 9/10 m g` to `e - (h/r) f - k m g`, for a large number `k`. The vertices `4` and `6` become level (`PentagonOrQuadrilateralOnAPathOfViews`). -/
+def NearlyFlatTiltedRoofIsLocallyRupert : Prop :=
+  ∀ K : Set (Fin 5 → ℝ), IsCompact K →
+    (∀ c ∈ K, let r := c 0; let h := c 1; let t := c 2; let a := c 3; let b := c 4
+      t ≠ 0 ∧ r + |h| < 1 ∧ |t| + |h| < r ∧ |a| < b ∧ t * (a * (1 + |t|)) < |t| * r) →
+    ∃ ε > 0, ∀ c ∈ K, ∀ p q m d : ℝ, |p| < ε → |q| < ε → 0 < m → m < ε → 0 < d → d < ε → ∀ e f g : ℝ³, LinearIndependent ℝ ![e, f, g] →
+      IsLocallyRupert (Finset.univ.image (tiltedRoof e f g (c 0) (c 1) (c 2) p q m (c 3) (c 4) d))
+
+open scoped RealInnerProductSpace in
 /-- **Two slopes of a pentagon give a third one.** In a view of a solid with a pentagonal outline `c 0`, ..., `c 4`, suppose that `c 2` is lower than its neighbor `c 1`, and that `c 3` is lower than its
 other neighbor `c 4`. If the solid is not locally Rupert, then `c 0` is not higher than `c 1`, and not higher than `c 4`.
 
@@ -7653,6 +7719,54 @@ def TipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetric : Prop :=
     (∀ i, 0 < q i i) → (∀ i j, i ≠ j → q i i < q i j ∧ q i j < 1) → 1 < ∑ j, q 0 j →
     (∀ i j k, i ≠ j → j ≠ k → i ≠ k → q k k * (1 - q j i) < q j k * (1 - q k i) ∧ q k i * (1 - q j k) < q j i * (1 - q k k) ∧ q i i * q k j < q i j * q k i) →
     (∀ i j, ∑ l, q i l = ∑ l, q j l) → (∀ i j, ∑ l, q l i = ∑ l, q l j) → ¬ IsRupert (tipAndTwoTriangles p q) → ∃ x z, ∀ i j, q i j = if i = j then z else x
+
+/-- **A tip and two triangles: a passage with the contacts `p k` and `A k`.** The solid has the vertices `0`, `p l` and `A l = ∑ m, q l m • p m`. The planes of the two triangles can be tilted, and the lengths, the angles and the coefficients are arbitrary.
+Let `F` be the vector from the middle of the chord `p i p j` to `p k`, and `H` the vector from `p k` to `A k`. Suppose that `p i - p j` is not perpendicular to both `F` and `H`. Take the direction `u = (1 + r) F + H` whose products with `F` and `H` are
+proportional to those of `p i - p j`. This is a linear equation for `r`. If `0 < r`, and if `0`, `A i` and `A j` satisfy the last two inequalities, then the solid is Rupert. For `0` take `X = 0`, for `A i` take `X = q i`, for `A j` take `X = q j`.
+
+Why: Look along `u`. The four vertices `p i`, `p k`, `p j`, `A k` are the corners of a quadrilateral, and its diagonals meet in the middle of the chord. The inequalities say that the other three vertices are strictly inside. Reflect the solid in the
+plane through this middle, `p k` and `A k`, and tilt the view a little: This is `ChordAndTwoVerticesIsRupert`, written in the coordinates of the basis `p i`, `p j`, `p k`. -/
+def TipAndTwoTrianglesChordIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) (r : ℝ) (F H u : ℝ³), i ≠ j → j ≠ k → i ≠ k → LinearIndependent ℝ p → ∑ m, q k m ≠ 1 →
+    F = p k - (1 / 2 : ℝ) • (p i + p j) → H = ∑ m, q k m • p m - p k → u = (1 + r) • F + H → (⟪p i - p j, F⟫ ≠ 0 ∨ ⟪p i - p j, H⟫ ≠ 0) → ⟪u, F⟫ * ⟪p i - p j, H⟫ = ⟪u, H⟫ * ⟪p i - p j, F⟫ → 0 < r →
+    (∀ (X : Fin 3 → ℝ) (m : ℝ), X = 0 ∨ X = q i ∨ X = q j → m * (∑ l, q k l - 1) = ∑ l, X l - 1 →
+      -r * (1 - |X i - X j - m * (q k i - q k j)|) < X k - m * (q k k + r) ∧ X k - m * (q k k + r) < 1 - |X i - X j - m * (q k i - q k j)|) → IsRupert (tipAndTwoTriangles p q)
+
+/-- **A tip and two triangles with weighted coefficients.** Suppose that the three products `⟪p i, p j⟫` have one value `-t`, and write `W l = ‖p l‖² + t`. Suppose that the two coefficients of `A l = ∑ m, q l m • p m` outside the diagonal are inversely
+proportional to the weights `W`. Then each `A l` is in the plane of `p l` and the normal vector of the plane of the `p i`. The second triangle can be distorted and tilted, and the lengths can be different.
+Let `σ` and `τ` be any two numbers for which the inequalities hold. For the Septopert one can take `σ = 3 / 7` and `τ = 4 / 5`. If the solid is not Rupert, then the three `p i` have the same length and the six coefficients outside the diagonal are equal.
+If the planes of the two triangles are parallel, too, then the solid is in the family of the Septopert.
+
+Why: If `W i ≠ W j`, take the chord from `p i` to `p j` in `TipAndTwoTrianglesChordIsRupert`. This chord is perpendicular to `p k`, and by the weights also to `A k`. So the view is perpendicular to `A k - p k`, and there is a simple formula for `r`. The
+inequalities with `σ` and `τ` say that this view is not too high and not too low. If all `W` are equal, then the exchange of `p i` and `p j` is a reflection of the first triangle and the tip. If the coefficients of `A i` are larger than those of `A j` and
+not smaller than those of `A k`, then `TipAndTwoTrianglesEdgeReflectionIsRupert` applies. -/
+def TipAndTwoWeightedTrianglesAreRupertOrSymmetric : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (W R : Fin 3 → ℝ) (t σ τ : ℝ), LinearIndependent ℝ p → (∀ i j, i ≠ j → ⟪p i, p j⟫ = -t) → (∀ l, W l = ‖p l‖ ^ 2 + t) →
+    (∀ i j l, i ≠ l → j ≠ l → q l i * W i = q l j * W j) → (∀ l, R l = ∑ m, q l m - 1) → (∀ l, 0 < R l) → (∀ l, 0 < q l l) → (∀ l m, l ≠ m → q l l < q l m ∧ q m m < q l m ∧ q l m < 1) →
+    τ ≤ 1 → (∀ l m, l ≠ m → τ * R l ≤ q l m) → (∀ l, (1 - σ) * R l ≤ 2 * q l l ∧ q l l ≤ σ * R l) →
+    (∀ i j k, i ≠ j → j ≠ k → i ≠ k → W i ≠ W j → (σ * R k + |q k i - q k j|) * (q k i * W i + (1 - q k k) * W k) < R k * (q k i * W i - t * R k) ∧
+      R k * (q k i * W i - t * R k) < (τ * R k - |q k i - q k j|) * (q k i * W i + (1 - q k k) * W k)) → ¬ IsRupert (tipAndTwoTriangles p q) →
+    (∀ i j, ‖p i‖ = ‖p j‖) ∧ (∃ x, ∀ i j, i ≠ j → q i j = x) ∧ ((∀ i j, ∑ l, q i l = ∑ l, q j l) → ∃ x z, ∀ i j, q i j = if i = j then z else x)
+
+/-- **A tip and two triangles with weighted coefficients, near the Septopert.** The products and the coefficients are as in `TipAndTwoWeightedTrianglesAreRupertOrSymmetric`. Let the coefficients be close to those of the Septopert, which has `2 / 7` on the
+diagonal and `11 / 14` outside. The angles at the tip can be a little acute or obtuse. If the solid is not Rupert, then the three `p i` have the same length and the six coefficients outside the diagonal are equal. If the planes of the two triangles are parallel,
+too, then the solid is in the family of the Septopert.
+
+Why: The inequalities of `TipAndTwoWeightedTrianglesAreRupertOrSymmetric` hold with `σ = 3 / 7` and `τ = 4 / 5`. -/
+def TipAndTwoWeightedTrianglesNearSeptopertAreRupertOrSymmetric : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (W : Fin 3 → ℝ) (t : ℝ), LinearIndependent ℝ p → (∀ i j, i ≠ j → ⟪p i, p j⟫ = -t) → (∀ l, W l = ‖p l‖ ^ 2 + t) →
+    (∀ i j l, i ≠ l → j ≠ l → q l i * W i = q l j * W j) → (∀ l, 1 / 4 ≤ q l l ∧ q l l ≤ 31 / 100) → (∀ l m, l ≠ m → 77 / 100 ≤ q l m ∧ q l m ≤ 81 / 100) → (∀ l, |t| ≤ W l / 20) →
+    ¬ IsRupert (tipAndTwoTriangles p q) →
+    (∀ i j, ‖p i‖ = ‖p j‖) ∧ (∃ x, ∀ i j, i ≠ j → q i j = x) ∧ ((∀ i j, ∑ l, q i l = ∑ l, q j l) → ∃ x z, ∀ i j, q i j = if i = j then z else x)
+
+/-- **A tip and two triangles near the Septopert, with different lengths and small errors.** The products `⟪p l, p m⟫` are only nearly equal to `-t`, and the coefficients of one vertex `A k = ∑ m, q k m • p m` are only nearly weighted. The errors are at most
+`e / 10000`. The other two vertices have any coefficients in the given bounds, and the planes of the two triangles can be tilted. If the weights `W i` and `W j` differ by at least `e / 125`, then the solid is Rupert.
+
+Why: `TipAndTwoTrianglesChordIsRupert` applies to the chord from `p i` to `p j`. The product of `p i - p j` with `A k - p k` is less than a tenth of the product with the vector from the middle of the chord to `p k`. So the view changes only a little. -/
+def TipAndTwoTrianglesOfDifferentLengthsAreRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (W : Fin 3 → ℝ) (t e : ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k → LinearIndependent ℝ p → (∀ l, W l = ‖p l‖ ^ 2 + t) →
+    (∀ l, 99 / 100 ≤ W l ∧ W l ≤ 101 / 100) → 0 ≤ t → t ≤ 7 / 200 → (∀ l, 53 / 200 ≤ q l l ∧ q l l ≤ 3 / 10) → (∀ l m, l ≠ m → 31 / 40 ≤ q l m ∧ q l m ≤ 4 / 5) →
+    0 < e → e ≤ 1 → (∀ l m, l ≠ m → |⟪p l, p m⟫ + t| ≤ e / 10000) → |q k i * W i - q k j * W j| ≤ e / 10000 → e / 125 ≤ |W i - W j| → IsRupert (tipAndTwoTriangles p q)
 
 end TwoParallelTriangles
 
