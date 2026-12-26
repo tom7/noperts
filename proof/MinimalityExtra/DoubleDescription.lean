@@ -8,7 +8,7 @@ public import MathlibSubset
 `K` is a finite set of linear forms on a real vector space that vanish together only at 0, and `R` is a set of vectors
 that generates the cone `0 ≤ K`.  Add one more inequality `0 ≤ a`.  Then the vectors of `R` with `0 ≤ a`, together with one
 vector on the hyperplane `a = 0` for each edge between the two sides, generate the smaller cone
-(`Generates.clip`).  An edge is recognized by the rows that vanish at its ends: no third vector of `R` lies in the smallest face that contains
+(`Generates.clip`).  An edge is recognized by the forms that vanish at its ends: no third vector of `R` lies in the smallest face that contains
 both (Motzkin, Raiffa, Thompson, Thrall 1953).
 -/
 
@@ -26,10 +26,10 @@ inductive Hull (R : Set E) : E → Prop
 /-- `x` satisfies all inequalities `0 ≤ h`. -/
 def Sat (K : Finset (E →ₗ[ℝ] ℝ)) (x : E) : Prop := ∀ h ∈ K, 0 ≤ h x
 
-/-- The rows that vanish at `x` vanish at `y`: `y` lies in the smallest face that contains `x`. -/
+/-- The forms that vanish at `x` vanish at `y`: `y` lies in the smallest face that contains `x`. -/
 def Below (K : Finset (E →ₗ[ℝ] ℝ)) (x y : E) : Prop := ∀ h ∈ K, h x = 0 → h y = 0
 
-/-- The rows of `K` vanish together only at 0. -/
+/-- The forms of `K` vanish together only at 0. -/
 def Pointed (K : Finset (E →ₗ[ℝ] ℝ)) : Prop := ∀ x, (∀ h ∈ K, h x = 0) → x = 0
 
 theorem Below.trans {K : Finset (E →ₗ[ℝ] ℝ)} {x y z : E} (h : Below K x y) (h' : Below K y z) : Below K x z :=
@@ -83,10 +83,10 @@ theorem Hull.exists_ne_zero {R : Set E} {x : E} (hx : Hull R x) (h : x ≠ 0) : 
 
 section step
 open Classical in
-/-- The number of rows that do not vanish at `x`. -/
+/-- The number of forms that do not vanish at `x`. -/
 noncomputable def rank (K : Finset (E →ₗ[ℝ] ℝ)) (x : E) : ℕ := (K.filter fun h => h x ≠ 0).card
 
-/-- Subtract from `x` as much of `r` as possible: one more row vanishes. -/
+/-- Subtract from `x` as much of `r` as possible: one more form vanishes. -/
 theorem exists_sub {K : Finset (E →ₗ[ℝ] ℝ)} (hK : Pointed K) {x r : E} (hx : Sat K x) (hr : Sat K r) (h0 : r ≠ 0)
     (hb : Below K x r) : ∃ l : ℝ, 0 < l ∧ Sat K (x - l • r) ∧ Below K x (x - l • r) ∧ rank K (x - l • r) < rank K x := by
   classical

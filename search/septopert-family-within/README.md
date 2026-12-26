@@ -1,9 +1,9 @@
 # Certificates for the family of the Septopert, with a size
 
-This is the program of `../septopert-family` with a stronger test: here the
+This is the program of `../septopert-family-cubes` with a stronger test: here the
 certificates are good for displacements of a given size, not only for small
 enough ones. They are twice as large (22,276 views, 6.7 MB), and it takes some
-hours of CPU time to make them. The certificates of `../septopert-family` do not
+hours of CPU time to make them. The certificates of `../septopert-family-cubes` do not
 pass this test, and the kernel library `SeptopertFamilyKernel` uses those.
 
 The Septopert, the Septopert Classic and other solids with seven vertices belong

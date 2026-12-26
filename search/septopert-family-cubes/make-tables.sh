@@ -1,6 +1,6 @@
 #!/bin/bash
 # Makes the modules SeptopertFamilyKernel/Cubes/*.lean and SeptopertFamilyKernel/Theorem.lean from the 49 files of make-cubes.
-# These files and write-kernel-data.cc, make_modules.py belong in search/septopert-family.
+# These files and write-kernel-data.cc, make_modules.py belong in search/septopert-family-cubes.
 # Usage: ./make-tables.sh CUBES WORK PROOF     (CUBES: the directory with the 49 files *.cube; PROOF: the directory proof)
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd); src=${SRC:-$here}

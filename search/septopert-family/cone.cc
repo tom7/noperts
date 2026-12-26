@@ -9,7 +9,7 @@ namespace family {
 
 namespace {
 
-// Longer rays are given up. (This leaves room for MotionWorks.)
+// Longer rays are given up.
 constexpr double MAX_LENGTH = 0x1p66;
 
 Int Gcd(Int a, Int b) {
@@ -47,12 +47,12 @@ std::optional<Ray> Combine(Int p, const Ray &u, Int q, const Ray &v) {
 
 }  // namespace
 
-Row Negate(Row a) {
+Form Negate(Form a) {
   for (int64_t &x : a) x = -x;
   return a;
 }
 
-Int Dot(const Row &a, const Ray &r) {
+Int Dot(const Form &a, const Ray &r) {
   Int s = 0;
   for (int k = 0; k < 6; k++) s += a[k] * r[k];
   return s;
@@ -71,21 +71,21 @@ Vec6 Normalize(const Ray &r) {
   return y;
 }
 
-bool Cone::Clip(const Row &a) {
+bool Cone::Clip(const Form &a) {
   if (pointed) return ClipPointed(a);
-  rows.push_back(a);
+  walls.push_back(a);
 
-  // Look for six independent rows, from the oldest on. `lines` is a basis of
-  // the space where the rows found so far vanish; dual[i] is positive on
+  // Look for six independent walls, from the oldest on. `lines` is a basis of
+  // the space where the walls found so far vanish; dual[i] is positive on
   // basis[i] and zero on the others.
   std::vector<Ray> lines, dual;
-  std::vector<Row> basis, rest;
+  std::vector<Form> basis, rest;
   for (int k = 0; k < 6; k++) {
     Ray e = {};
     e[k] = 1;
     lines.push_back(e);
   }
-  for (const Row &h : rows) {
+  for (const Form &h : walls) {
     size_t i = 0;
     while (i < lines.size() && Dot(h, lines[i]) == 0) i++;
     if (i == lines.size()) {
@@ -110,18 +110,18 @@ bool Cone::Clip(const Row &a) {
   if (!lines.empty()) return true;
 
   pointed = true;
-  rows = basis;
+  walls = basis;
   rays = dual;
   tight.assign(6, 0);
   for (int r = 0; r < 6; r++)
     for (int h = 0; h < 6; h++)
       if (h != r) tight[r] |= Mask(1) << h;
-  for (const Row &h : rest)
+  for (const Form &h : rest)
     if (!ClipPointed(h)) return false;
   return true;
 }
 
-bool Cone::ClipPointed(const Row &a) {
+bool Cone::ClipPointed(const Form &a) {
   const int n = rays.size();
   std::vector<Int> value(n);
   bool cuts = false;
@@ -130,9 +130,9 @@ bool Cone::ClipPointed(const Row &a) {
     cuts = cuts || value[i] < 0;
   }
   if (!cuts) return true;
-  if (rows.size() == 128) return false;
+  if (walls.size() == 128) return false;
 
-  const Mask bit = Mask(1) << rows.size();
+  const Mask bit = Mask(1) << walls.size();
   std::vector<Ray> new_rays;
   std::vector<Mask> new_tight;
   for (int i = 0; i < n; i++) {
@@ -159,7 +159,7 @@ bool Cone::ClipPointed(const Row &a) {
   }
   rays = std::move(new_rays);
   tight = std::move(new_tight);
-  rows.push_back(a);
+  walls.push_back(a);
   return true;
 }
 

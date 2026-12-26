@@ -224,8 +224,8 @@ theorem stays_sound {M : Mem} {w : I3} {S : Sizes} {c a b : Fin 7} {t : Fin 3 �
     (h : stays M w S c a b = true) : Stays (M.pt t) w.real S.b c a b := by
   simp only [stays, decide_eq_true_eq] at h
   have h1 : ((2 * S.b * ((side M w a b).len + (side M w a c).len) + 2 * S.b * (2 * S.b) * S.n : ℕ) : ℝ) <
-      ((side M w a b).dot (edge M a c)).low := by exact_mod_cast h
-  have h2 := Q10.low_le ((side M w a b).dot (edge M a c)) ht
+      ((side M w a b).dot (M.edge a c)).low := by exact_mod_cast h
+  have h2 := Q10.low_le ((side M w a b).dot (M.edge a c)) ht
   rw [side_ev, edge_at] at h2
   have h3 := L3.norm_at_le (side M w a b) ht
   have h4 := L3.norm_at_le (side M w a c) ht

@@ -3,6 +3,7 @@ module
 public import MathlibSubset
 public import MinimalityExtra.SeptopertUnique
 public import MinimalityExtra.FamilyCubeCheck
+public import MinimalityExtra.FamilyCubeBounds
 public import MinimalityExtra.DoubleDescription
 
 /-!
@@ -353,20 +354,6 @@ theorem L3.dot_ev (t : Fin 3 → ℝ) (u v : L3) :
     (u.dot v).ev t = u.x.ev t * v.x.ev t + u.y.ev t * v.y.ev t + u.z.ev t * v.z.ev t := by
   simp only [L3.dot, Q10.ev, L4.ev]; push_cast; ring
 
-theorem neg_natAbs_le (n : ℤ) {s : ℝ} (hs : |s| ≤ 1) : -((n.natAbs : ℤ) : ℝ) ≤ n * s := by
-  rw [Int.natCast_natAbs, Int.cast_abs]
-  have h1 := neg_abs_le ((n : ℝ) * s)
-  rw [abs_mul] at h1
-  nlinarith [mul_le_mul_of_nonneg_left hs (abs_nonneg (n : ℝ))]
-
-theorem min_zero_le (n : ℤ) {s : ℝ} (hs : |s| ≤ 1) : ((min n 0 : ℤ) : ℝ) ≤ n * s ^ 2 := by
-  have h1 : s ^ 2 ≤ 1 := (sq_le_one_iff_abs_le_one s).mpr hs
-  have h2 := sq_nonneg s
-  push_cast
-  rcases le_total (n : ℝ) 0 with h | h
-  · rw [min_eq_left h]; nlinarith
-  · rw [min_eq_right h]; positivity
-
 theorem Q10.pos_sound {u : Q10} (h : u.pos = true) {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) : 0 < u.ev t := by
   have h' := of_decide_eq_true h
   have h1 : (0 : ℝ) < ((u.p - u.q.natAbs - u.r.natAbs - u.s.natAbs + min u.qq 0 + min u.rr 0 + min u.ss 0
@@ -390,8 +377,8 @@ theorem Mem.pt_eq (M : Mem) (t : Fin 3 → ℝ) :
 
 noncomputable def I3.real (w : I3) : ℝ³ := !₂[(w.x : ℝ), (w.y : ℝ), (w.z : ℝ)]
 
-theorem edge_at (M : Mem) (t : Fin 3 → ℝ) (a b : Fin 7) : (edge M a b).at t = M.pt t b - M.pt t a := by
-  ext k; fin_cases k <;> simp [edge, L3.at, Mem.pt, L4.sub, L4.ev] <;> ring
+theorem edge_at (M : Mem) (t : Fin 3 → ℝ) (a b : Fin 7) : (M.edge a b).at t = M.pt t b - M.pt t a := by
+  ext k; fin_cases k <;> simp [Mem.edge, L3.at, Mem.pt, L4.sub, L4.ev] <;> ring
 
 theorem side_ev (M : Mem) (w : I3) (t : Fin 3 → ℝ) (a b : Fin 7) (v : L3) :
     ((side M w a b).dot v).ev t = det3 (M.pt t b - M.pt t a) (v.at t) w.real := by

@@ -74,7 +74,12 @@ globs = ["TriakisTetrahedron.+"]
 name = "SeptopertM12"
 globs = ["SeptopertM12", "SeptopertM12.+"]
 
-# Optional, and not in the default targets: its tables are made by search/septopert-family/make-tables.sh.
+# The kernel-checked proof about the solids near a symmetric nopert with the faces of the Septopert. Its certificates are made by search/septopert-family/rebuild.sh.
+[[lean_lib]]
+name = "SeptopertFamilyWithin"
+globs = ["SeptopertFamilyWithin.+"]
+
+# Optional, and not in the default targets: its tables are made by search/septopert-family-cubes/make-tables.sh.
 [[lean_lib]]
 name = "SeptopertFamilyKernel"
 globs = ["SeptopertFamilyKernel.+"]

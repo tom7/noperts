@@ -1,5 +1,7 @@
 module
 
+public import MinimalityExtra.FamilyCube
+
 /-!
 # A checker for the mirror-odd displacements of a cube of solids
 
@@ -13,7 +15,7 @@ one motion for each ray, in the order in which the checker finds the rays.  Two 
 so the motions of the rays serve the cone.  What a leaf claims are inequalities between polynomials of degree 2 in `t`;
 they are tested by the size of their coefficients, in integers.
 
-This file has only definitions and imports nothing, so that a small program can run it.  The proof that the test is
+This file has only definitions and imports no library, so that a small program can run it.  The proof that the test is
 correct is in `FamilyCubeSound.lean`.
 -/
 
@@ -213,24 +215,18 @@ def vel (M : Mem) (r : V6) (m : Motion) (c : Fin 7) : L3 :=
     (L4.comb m.o₀ x.y m.o₁ x.x).addc (m.q * d.z + m.t₂)⟩
 
 /-- The edge from the vertex `a` to the vertex `b`. -/
-def edge (M : Mem) (a b : Fin 7) : L3 :=
+def Mem.edge (M : Mem) (a b : Fin 7) : L3 :=
   let u := M.x a
   let v := M.x b
   ⟨v.x.sub u.x, v.y.sub u.y, v.z.sub u.z⟩
 
 /-- The normal, in the picture, of the side from `a` to `b`: view × edge. -/
 def side (M : Mem) (w : I3) (a b : Fin 7) : L3 :=
-  let e := edge M a b
+  let e := M.edge a b
   ⟨L4.comb w.y e.z w.z e.y, L4.comb w.z e.x w.x e.z, L4.comb w.x e.y w.y e.x⟩
 
 /-- `c` lies strictly left of the side from `a` to `b`. -/
-def left (M : Mem) (w : I3) (c a b : Fin 7) : Bool := ((side M w a b).dot (edge M a c)).pos
-
-/-- How a vertex is caught: inside the triangle `a b d`, or as the corner of a triangle with the other corners
-`a`, `b`. -/
-inductive Hold
-  | inner (a b d : Fin 7)
-  | corner (a b : Fin 7)
+def left (M : Mem) (w : I3) (c a b : Fin 7) : Bool := ((side M w a b).dot (M.edge a c)).pos
 
 /-- The motion of every ray moves the vertex `c` to the left of the sides with the normals `n`, `n'`. -/
 def rowsOK (M : Mem) (c : Fin 7) (n n' : L3) : List Ray → List Motion → Bool
