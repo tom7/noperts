@@ -34,6 +34,24 @@ theorem isNopert_of_similar_image (V : Finset ℝ³) (c : ℝ³) {s : ℝ} (hs :
 theorem isNopert_of_smul_image (V : Finset ℝ³) {s : ℝ} (hs : s ≠ 0) (h : IsNopert (V.image fun v => s • v)) : IsNopert V :=
   isNopert_of_similar_image V 0 hs (one_mem _) (by simpa using h)
 
+/-- The reflection in the plane `x + y + z = 0`, then `v ↦ s v + (c, c, c)`. For solids with the permutations of the coordinates as symmetries the axis stays the same. -/
+noncomputable def axisReflection (c s : ℝ) (v : ℝ³) : ℝ³ :=
+  let m := 2 / 3 * (v 0 + v 1 + v 2)
+  !₂[c + s * (v 0 - m), c + s * (v 1 - m), c + s * (v 2 - m)]
+
+/-- **A solid is a nopert if its image under this reflection is one.** -/
+theorem isNopert_of_axisReflection (V : Finset ℝ³) (c : ℝ) {s : ℝ} (hs : s ≠ 0) (h : IsNopert (V.image (axisReflection c s))) : IsNopert V := by
+  let Q : Matrix (Fin 3) (Fin 3) ℝ := !![-1/3, 2/3, 2/3; 2/3, -1/3, 2/3; 2/3, 2/3, -1/3]
+  have hQ : Q ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
+    rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
+    constructor
+    · ext i j; fin_cases i <;> fin_cases j <;> norm_num [Q, Matrix.mul_apply, Fin.sum_univ_three]
+    · norm_num [Q, Matrix.det_fin_three]
+  refine isNopert_of_similar_image V !₂[c, c, c] (neg_ne_zero.mpr hs) hQ ?_
+  convert h using 2
+  funext v; ext i
+  fin_cases i <;> simp [axisReflection, Q, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three] <;> ring
+
 end Compact
 
 end

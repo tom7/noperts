@@ -356,7 +356,8 @@ def run (P : Solid) (sym : Bool) (T : List Region) (c : Nat) (fuel : Nat) : Nat 
 
 /-- The numbers of a region are small enough for the test. -/
 def smallRegion (R : Region) : Bool :=
-  R.view.all (fun x => Nat.ble x.1.natAbs 1048576 && (Nat.ble x.2.1.natAbs 1048576 && Nat.ble x.2.2.natAbs 1048576)) && R.rot.all (fun x => decide (0 ≤ x.2.2.2))
+  R.view.all (fun x => let B := Nat.pow 2 64
+    Nat.ble x.1.natAbs B && (Nat.ble x.2.1.natAbs B && Nat.ble x.2.2.natAbs B)) && R.rot.all (fun x => decide (0 ≤ x.2.2.2))
 
 /-- The intervals of the box are in order. -/
 def ordered (b : Box) : Bool :=

@@ -37,27 +37,6 @@ theorem inRegion_U : InRegion regionU p q w ↔ (|p| ≤ 1 / 8 ∧ -3 / 8 ≤ q 
   push_cast
   constructor <;> intro h <;> casesm* _ ∧ _ <;> constructorm* _ ∧ _ <;> linarith
 
-/-- Here `(2 + p) / 5` is `α`. -/
-theorem inRegion_P : InRegion regionP p q w ↔ ((-1 / 32 * (30 * ((2 + p) / 5)) ≤ -1 + 2 * p + 5 * q ∧ -1 + 2 * p + 5 * q ≤ 1 / 8 * (30 * ((2 + p) / 5))) ∧
-      |1 - 2 * p + q| ≤ 1 / 16 * (6 * ((2 + p) / 5))) ∧ |w 0| ≤ 1 / 16 ∧ |w 1| ≤ 1 / 16 ∧ |w 2| ≤ 1 / 16 := by
-  simp only [InRegion, regionP, spin, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
-  push_cast
-  constructor <;> intro h <;> casesm* _ ∧ _ <;> constructorm* _ ∧ _ <;> linarith
-
-theorem inRegion_point {e₀ e₁ e₂ : ℤ} {k : ℕ} (he : 0 < e₀) (hk : 0 < k) : InRegion (pointRegion e₀ e₁ e₂ k) p q w ↔
-    (|p - e₁ / e₀| ≤ 1 / k ∧ |q - e₂ / e₀| ≤ 1 / k) ∧ |w 0| ≤ 1 / (2 * k) ∧ |w 1| ≤ 1 / (2 * k) ∧ |w 2| ≤ 1 / (2 * k) := by
-  have he' : (0 : ℝ) < e₀ := by exact_mod_cast he
-  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
-  have v : ∀ (x : ℝ) (e : ℤ), |x - e / e₀| ≤ 1 / k ↔ 0 ≤ (e₀ : ℝ) + k * e + -(k * e₀) * x ∧ 0 ≤ (e₀ : ℝ) - k * e + k * e₀ * x := fun x e => by
-    rw [show x - e / e₀ = (e₀ * x - e) / e₀ by field_simp, abs_div, abs_of_pos he', div_le_div_iff₀ he' hk', ← abs_of_pos hk', ← abs_mul, abs_of_pos hk', abs_le]
-    constructor <;> rintro ⟨h1, h2⟩ <;> constructor <;> linarith
-  have r : ∀ x : ℝ, |x| ≤ 1 / (2 * k) ↔ |(2 * k : ℝ) * x| ≤ 1 := fun x => by
-    rw [abs_mul, abs_of_pos (by positivity : (0 : ℝ) < 2 * k), le_div_iff₀ (by positivity), mul_comm]
-  simp only [InRegion, pointRegion, spin, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, v, r]
-  push_cast
-  simp only [zero_mul, add_zero, zero_add, and_assoc]
-  constructor <;> rintro ⟨h1, h2, h3, h4, h5⟩ <;> exact ⟨h1, h2, h4, h3, h5⟩
-
 end
 
 /-! ### The regions are correct -/
@@ -129,7 +108,7 @@ theorem TestsA.regionOK (h : TestsA P) : RegionOK P.vert regionA := by
   · have y1 : 0 ≤ t2 - t1 := by linarith
     refine point_good (S := specA1 P) (a := 0) (h0 := 1) (D0 := 16) (σ := 1 / 16) (by simp [specA1]) (by simp [specA1]) rfl (by norm_num) (view_ne p q) hc (α := β⁻¹)
       (inv_ne_zero hβ0.ne') (y1 := t2 - t1) (y2 := t1) (Z0 := (w 0 - w 1) / 2) (Z1 := (w 0 + w 1 - 2 * w 2) / 6) (Z2 := (w 0 + w 1 + w 2) / 3)
-      ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by simp [specA1]) (hlow y1 a1) h.c1.all ?_ ?_
+      ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by simp [specA1]) (hlow y1 a1) h.a1.all ?_ ?_
     · rw [eq_inv_smul_iff₀ hβ0.ne']
       funext j; fin_cases j
       · simp [specA1, IV.R]; linear_combination -v0
@@ -142,14 +121,14 @@ theorem TestsA.regionOK (h : TestsA P) : RegionOK P.vert regionA := by
     · rw [abs_le]; constructor <;> linarith
     · show |_| ≤ (1 / 16 : ℝ) ^ (0 + 1); rw [abs_le]; constructor <;> linarith
     · intro f s x hs _ _ f1 _ i e
-      rw [sg_one hs f1 y1]; exact h.c1_20.all i e
+      rw [sg_one hs f1 y1]; exact h.a20.all i e
     · intro f s x hs _ _ _ _ f2 i e _ _ _ _ _ _ _ _ _
-      left; rw [sg_one hs f2 a1]; exact h.c1_22.all i e
+      left; rw [sg_one hs f2 a1]; exact h.a22.all i e
   · have y1 : 0 ≤ (3 * t2 - t1) / 2 := by linarith
     have y2 : 0 ≤ 4 / 3 * (t1 - t2) := by linarith
     refine point_good (S := specA2 P) (a := 0) (h0 := 1) (D0 := 16) (σ := 1 / 16) (by simp [specA2]) (by simp [specA2]) rfl (by norm_num) (view_ne p q) hc (α := 4 * β⁻¹)
       (mul_ne_zero (by norm_num) (inv_ne_zero hβ0.ne')) (y1 := (3 * t2 - t1) / 2) (y2 := 4 / 3 * (t1 - t2)) (Z0 := (w 0 - w 1) / 2)
-      (Z1 := (w 0 + w 1 - 2 * w 2) / 6) (Z2 := (w 0 + w 1 + w 2) / 3) ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by simp [specA2]) (hlow y1 y2) h.c2.all ?_ ?_
+      (Z1 := (w 0 + w 1 - 2 * w 2) / 6) (Z2 := (w 0 + w 1 + w 2) / 3) ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by simp [specA2]) (hlow y1 y2) h.b1.all ?_ ?_
     · rw [show (4 * β⁻¹) • (![1, p, q] : Fin 3 → ℝ) = β⁻¹ • ((4 : ℝ) • ![1, p, q]) by rw [smul_smul, mul_comm], eq_inv_smul_iff₀ hβ0.ne']
       funext j; fin_cases j
       · simp [specA2, IV.R]; linear_combination -4 * v0
@@ -162,9 +141,9 @@ theorem TestsA.regionOK (h : TestsA P) : RegionOK P.vert regionA := by
     · rw [abs_le]; constructor <;> linarith
     · show |_| ≤ (1 / 16 : ℝ) ^ (0 + 1); rw [abs_le]; constructor <;> linarith
     · intro f s x hs _ _ f1 _ i e
-      rw [sg_one hs f1 y1]; exact h.c2_20.all i e
+      rw [sg_one hs f1 y1]; exact h.b20.all i e
     · intro f s x hs _ _ _ _ f2 i e _ _ _ _ _ _ _ _ _
-      left; rw [sg_one hs f2 y2]; exact h.c2_22.all i e
+      left; rw [sg_one hs f2 y2]; exact h.b22.all i e
 
 theorem view_R (p q : ℝ) : (specR P).e.R + (-q) • (specR P).B2.R + p • (specR P).B1.R = (1 : ℝ) • ![1, p, q] := by
   funext j; fin_cases j <;> simp [specR, IV.R]
@@ -263,55 +242,70 @@ theorem TestsU.regionOK (T : TestsU P) : RegionOK P.vert regionU := by
           linear_combination 8 * g2
       · left; exact T.c23 _ ((by decide : ∀ (i : Fin 3) (e : Fin 2), ¬(i = 1 ∧ e = 1) → 2 * (i : ℕ) + e ∈ [0, 1, 2, 4, 5]) i e hie)
 
-/-- (P) -/
-theorem TestsP.regionOK (h : TestsP P) : RegionOK P.vert regionP := by
-  intro p q w _ _ _ hc hN
-  obtain ⟨⟨⟨h1, h2⟩, h3⟩, w0, w1, w2⟩ := inRegion_P.mp hN
-  rw [abs_le] at h3
-  obtain ⟨β, hβ⟩ : ∃ β, β = (2 + p) / 5 := ⟨_, rfl⟩
-  rw [← hβ] at h1 h2 h3
-  have hβ0 : 0 < β := by linarith [h3.1, h3.2]
-  have e1 : β * ((-1 + 2 * p + 5 * q) / 30 / β) = (-1 + 2 * p + 5 * q) / 30 := by field_simp
-  have e2 : β * ((1 - 2 * p + q) / 6 / β) = (1 - 2 * p + q) / 6 := by field_simp
-  refine curve_good (S := specP P) (h0 := 4) (D0 := 64) (D1 := 256) (t0 := -8) (t1 := 32) (σ := 1 / 16) (by simp [specP]) rfl rfl (by norm_num) (view_ne p q) hc (α := β⁻¹)
-    (inv_ne_zero hβ0.ne') (t := (-1 + 2 * p + 5 * q) / 30 / β) (y := (1 - 2 * p + q) / 6 / β) (Z0 := w 0) (Z1 := w 1) (Z2 := w 2) ?_ ?_ ?_ ?_ w0 w1 w2
-    (by simp [specP]) (fun i e _ => h.c1.all i e) ?_
-  · rw [eq_inv_smul_iff₀ hβ0.ne']
-    generalize (-1 + 2 * p + 5 * q) / 30 / β = t at e1 ⊢
-    generalize (1 - 2 * p + q) / 6 / β = y at e2 ⊢
-    funext j; fin_cases j
-    · simp [specP, IV.R]; linear_combination -e1 + e2 + 2 * hβ
-    · simp [specP, IV.R]; linear_combination 2 * e1 - 2 * e2 + hβ
-    · simp [specP, IV.R]; linear_combination 5 * e1 + e2
-  · funext j; fin_cases j <;> simp [specP, IV.R, Spec.Zw]
-  · push_cast
-    constructor
-    · rw [← div_le_iff₀' (by norm_num), le_div_iff₀ hβ0]; linarith
-    · rw [← le_div_iff₀' (by norm_num), div_le_iff₀ hβ0]; linarith
-  · rw [abs_le]
-    constructor
-    · rw [le_div_iff₀ hβ0]; linarith [h3.1]
-    · rw [div_le_iff₀ hβ0]; linarith [h3.2]
-  · intro f i e _
-    fin_cases f
-    · exact h.c20.all i e
-    · exact h.c21.all i e
+/-! ### Other views and curves -/
 
-/-- **Other views.** -/
-theorem TestsPoint.regionOK {e₀ e₁ e₂ : ℤ} {k : ℕ} (he : 0 < e₀) (hk : 0 < k) (h : TestsPoint (pointSpec P e₀ e₁ e₂ k)) :
-    RegionOK P.vert (pointRegion e₀ e₁ e₂ k) := by
-  intro p q w _ _ _ hc hN
-  have he' : (0 : ℝ) < e₀ := by exact_mod_cast he
+/-- `n·v`, for a view. -/
+def IV.dot (v : IV) (n : Fin 3 → ℝ) : ℝ := v.a0 * n 0 + v.a1 * n 1 + v.a2 * n 2
+
+theorem row_dot (v w : IV) (c d : ℤ) (p q : ℝ) :
+    ((v.row c d w).1 : ℝ) + (v.row c d w).2.1 * p + (v.row c d w).2.2 * q = c * v.dot ![1, p, q] + d * w.dot ![1, p, q] := by
+  simp [IV.row, IV.dot]; ring
+
+/-- The coordinates of a view with `n·a₀ ≥ 0`. -/
+theorem Frame.coordinates {F : Frame} (hF : F.Pos) {n : Fin 3 → ℝ} (hn : n ≠ 0) (h0 : 0 ≤ F.a0.dot n)
+    (h : F.a0.dot n = 0 → F.a1.dot n = 0 ∧ F.a2.dot n = 0) :
+    ∃ α y1 y2 : ℝ, α ≠ 0 ∧ 0 < F.a0.dot n ∧ F.e.R + y1 • F.B1.R + y2 • F.B2.R = α • n ∧ F.a1.dot n = y1 * F.a0.dot n ∧ F.a2.dot n = y2 * F.a0.dot n := by
+  obtain ⟨D, hD⟩ : ∃ D, D = (F.e.a0 : ℝ) * F.a0.a0 + F.e.a1 * F.a0.a1 + F.e.a2 * F.a0.a2 := ⟨_, rfl⟩
+  have hD0 : 0 < D := by rw [hD]; exact_mod_cast hF
+  have cramer : F.a0.dot n • F.e.R + F.a1.dot n • F.B1.R + F.a2.dot n • F.B2.R = D • n := by
+    subst hD
+    funext j; fin_cases j <;> simp [IV.dot, IV.R, Frame.a0, Frame.a1, Frame.a2, IV.cross] <;> ring
+  have pos : 0 < F.a0.dot n := h0.lt_of_ne fun h1 => hn <| by
+    obtain ⟨h2, h3⟩ := h h1.symm
+    rw [← h1, h2, h3] at cramer
+    simpa [hD0.ne'] using cramer.symm
+  refine ⟨D / F.a0.dot n, F.a1.dot n / F.a0.dot n, F.a2.dot n / F.a0.dot n, (div_pos hD0 pos).ne', pos, ?_, by field_simp, by field_simp⟩
+  refine smul_right_injective _ pos.ne' ?_
+  simp only [smul_add, smul_smul, mul_div_cancel₀ _ pos.ne']
+  exact cramer
+
+/-- The rotations, multiplied by `q`. -/
+theorem spin_le {q k : ℕ} (hq : 0 < q) (hk : 0 < k) {w : Fin 3 → ℝ}
+    (h : ∀ x ∈ spin (q * k), |(x.1 : ℝ) * w 0 + x.2.1 * w 1 + x.2.2.1 * w 2| ≤ x.2.2.2) (i : Fin 3) : |q * w i| ≤ 1 / k := by
+  have hq' : (0 : ℝ) < q := by exact_mod_cast hq
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk
-  obtain ⟨⟨hp, hq⟩, w0, w1, w2⟩ := (inRegion_point he hk).mp hN
-  have dbl : ∀ {x : ℝ}, |x| ≤ 1 / (2 * k) → |2 * x| ≤ 1 / k := fun {x} h => by
-    rw [abs_mul, abs_two]; calc _ ≤ 2 * (1 / (2 * (k : ℝ))) := by linarith
-      _ = _ := by field_simp
-  refine point_good (S := pointSpec P e₀ e₁ e₂ k) (a := -16) (h0 := 1) (D0 := k) (σ := 1 / k) (by simp [pointSpec]) (by simp [pointSpec]) rfl (by rw [mul_one_div_cancel hk'.ne']; simp)
-    (view_ne p q) hc (α := e₀) he'.ne' (y1 := p - e₁ / e₀) (y2 := q - e₂ / e₀) (Z0 := 2 * w 0) (Z1 := 2 * w 1) (Z2 := 2 * w 2) ?_ ?_ hp hq (dbl w0) (dbl w1)
-    (by simpa [pointSpec] using dbl w2) (by simp [pointSpec]) (fun s x _ hx _ => low16 hx) h.c1.all ?_ ?_
-  · funext j; fin_cases j <;> simp [pointSpec, IV.R] <;> field_simp <;> ring
-  · funext j; fin_cases j <;> simp [pointSpec, IV.R, Spec.Zw]
+  simp only [spin, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] at h
+  have e : |(q * k : ℝ) * w i| ≤ 1 := by fin_cases i <;> [simpa using h.1; simpa using h.2.1; simpa using h.2.2]
+  rw [le_div_iff₀ hk', ← abs_of_pos hk', ← abs_mul]
+  convert e using 2; ring
+
+theorem Frame.spec_w (F : Frame) (P : Solid) (q : ℕ) (den : V5 ℕ) (w : Fin 3 → ℝ) :
+    (F.spec P q den).Zw (q * w 0) (q * w 1) (q * w 2) = ((F.spec P q den).q : ℝ) • w := by
+  funext j; fin_cases j <;> simp [Frame.spec, IV.R, Spec.Zw]
+
+theorem abs_le_of_mul {y a : ℝ} {k : ℕ} (hk : 0 < k) (ha : 0 < a) (h1 : 0 ≤ a - k * (y * a)) (h2 : 0 ≤ a + k * (y * a)) : |y| ≤ 1 / k := by
+  have hk' : (0 : ℝ) < k := by exact_mod_cast hk
+  rw [le_div_iff₀ hk', ← abs_of_pos hk', ← abs_mul, abs_le]
+  constructor <;> refine le_of_mul_le_mul_right ?_ ha <;> linarith
+
+/-- **A special view.** -/
+theorem Point.Tests.regionOK {V : Point} (h : V.Tests P) (hV : V.Pos ∧ 0 < V.k := by decide) : RegionOK P.vert V.region := by
+  intro p q w _ _ _ hc ⟨hv, hw⟩
+  have hk' : (0 : ℝ) < V.k := by exact_mod_cast hV.2
+  simp only [Point.region, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, row_dot] at hv
+  push_cast at hv
+  obtain ⟨h1, h2, h3, h4⟩ := hv
+  obtain ⟨α, y1, y2, hα, ha, hn, e1, e2⟩ := V.coordinates hV.1 (view_ne p q) (by linarith) fun h0 => by
+    rw [h0] at h1 h2 h3 h4
+    constructor <;> refine (mul_eq_zero.mp (le_antisymm ?_ ?_)).resolve_left hk'.ne' <;> linarith
+  rw [e1] at h1 h2
+  rw [e2] at h3 h4
+  have s := spin_le two_pos hV.2 hw
+  refine point_good (S := V.charts P) (a := -16) (h0 := 1) (D0 := V.k) (σ := 1 / V.k) two_pos (Nat.zero_le _) rfl
+    (by rw [mul_one_div_cancel hk'.ne']; simp) (view_ne p q) hc hα hn
+    (V.spec_w P 2 _ w) (abs_le_of_mul hV.2 ha (by linarith) (by linarith)) (abs_le_of_mul hV.2 ha (by linarith) (by linarith))
+    (s 0) (s 1) (by simpa [Point.charts, Frame.spec] using s 2)
+    (by simp [Point.charts, Frame.spec]) (fun s x _ hx _ => low16 hx) h.c1.all ?_ ?_
   · intro f s x _ _ _ _ _ i e
     fin_cases f
     · exact h.c20.all i e
@@ -320,6 +314,32 @@ theorem TestsPoint.regionOK {e₀ e₁ e₂ : ℤ} {k : ℕ} (he : 0 < e₀) (hk
     left; fin_cases f
     · exact h.c22.all i e
     · exact h.c23.all i e
+
+/-- **A curve of special views.** -/
+theorem Curve.Tests.regionOK {V : Curve} (h : V.Tests P) (hV : V.Pos ∧ 0 < V.k ∧ 0 < V.q ∧ 0 < V.d := by decide) : RegionOK P.vert V.region := by
+  intro p q w _ _ _ hc ⟨hv, hw⟩
+  have hk' : (0 : ℝ) < V.k := by exact_mod_cast hV.2.1
+  have hd' : (0 : ℝ) < V.d := by exact_mod_cast hV.2.2.2
+  simp only [Curve.region, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, row_dot] at hv
+  push_cast at hv
+  obtain ⟨h1, h2, h3, h4⟩ := hv
+  obtain ⟨α, y, t, hα, ha, hn, e1, e2⟩ := V.coordinates hV.1 (view_ne p q) (by linarith) fun h0 => by
+    rw [h0] at h1 h2 h3 h4
+    constructor
+    · refine (mul_eq_zero.mp (le_antisymm ?_ ?_)).resolve_left hk'.ne' <;> linarith
+    · refine (mul_eq_zero.mp (le_antisymm ?_ ?_)).resolve_left hd'.ne' <;> linarith
+  rw [e1] at h3 h4
+  rw [e2] at h1 h2
+  have s := spin_le hV.2.2.1 hV.2.1 hw
+  refine curve_good (S := V.charts P) (h0 := 1) (D0 := V.k) (D1 := V.d) (t0 := V.t0) (t1 := V.t1) (σ := 1 / V.k) hV.2.2.1 rfl rfl
+    (by rw [mul_one_div_cancel hk'.ne']; simp) (view_ne p q) hc hα ((add_right_comm _ _ _).trans hn) (V.spec_w P V.q _ w) ⟨le_of_mul_le_mul_right ?_ ha, le_of_mul_le_mul_right ?_ ha⟩
+    (abs_le_of_mul hV.2.1 ha (by linarith) (by linarith)) (s 0) (s 1) (s 2) (by simp [Curve.charts, Frame.spec]) (fun i e _ => h.c1.all i e) ?_
+  · linarith
+  · linarith
+  · intro f i e _
+    fin_cases f
+    · exact h.c20.all i e
+    · exact h.c21.all i e
 
 end Compact.Local
 

@@ -61,6 +61,14 @@ theorem isNopert_of_covered (P : Solid) (hP : P.Symmetric) {T : List Region} (hT
     IsNopert P.verts :=
   ⟨P.not_coplanar, not_isRupert_of_covered hP.vert hT H⟩
 
+/-- The same, with the certificates of the four root boxes. -/
+theorem isNopert_of_checks {P : Solid} (hP : P.Symmetric) {T : List Region} (hT : T.Forall (RegionOK P.vert)) {fuel D0 D1 D2 D3 : ℕ}
+    (h0 : check P true T 0 root fuel D0 = true) (h1 : check P true T 1 root fuel D1 = true) (h2 : check P true T 2 root fuel D2 = true)
+    (h3 : check P true T 3 root fuel D3 = true) : IsNopert P.verts :=
+  isNopert_of_covered P hP (List.forall_iff_forall_mem.mp hT) fun c hc => by
+    interval_cases c
+    exacts [check_sound h0, check_sound h1, check_sound h2, check_sound h3]
+
 /-! ### Without symmetries -/
 
 /-- **Fits of a solid without symmetries.** For each fit, also with contact, the relative rotation has a quaternion `(1, w)` with `|w i| ≤ 1 / k`. -/
