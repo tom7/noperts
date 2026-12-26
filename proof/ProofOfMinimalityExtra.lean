@@ -66,6 +66,7 @@ public import MinimalityExtra.TipLengths
 public import MinimalityExtra.RightAngledComparison
 public import MinimalityExtra.TipLengthsAnyTip
 public import MinimalityExtra.OppositeEdges
+public import MinimalityExtra.MirrorSlideSymmetry
 public import MinimalityExtra.EdgeViewFarCorner
 public import MinimalityExtra.ThreeRightAngledCaps
 public import MinimalityExtra.ArcCapPlane
@@ -3219,3 +3220,10 @@ example : IsLocallyRupert (Finset.univ.image MinimalityExtra.HiddenVertex.ex) :=
 
 /-- info: 'MinimalityExtra.oppositeEdgesAtARightAngledTipFormNoAcuteAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oppositeEdgesAtARightAngledTipFormNoAcuteAngle
+
+-- Solids close to the Septopert family.
+/-- info: 'MinimalityExtra.solidNearTheSeptopertWithoutAMirrorIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearTheSeptopertWithoutAMirrorIsRupert
+
+/-- info: 'MinimalityExtra.nopertNearTheSeptopertIsInTheFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertNearTheSeptopertIsInTheFamily

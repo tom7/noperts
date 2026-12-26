@@ -8868,6 +8868,42 @@ def OppositeEdgesAtARightAngledTipFormNoAcuteAngle : Prop :=
 
 end OppositeEdges
 
+section NearTheSeptopertFamily
+
+/-! ## Solids close to the Septopert family -/
+
+open scoped RealInnerProductSpace
+
+/-- **Close to the Septopert, a solid without one of the three mirrors is Rupert.** The points `p 0`, `p 1`, `p 2` are on three perpendicular axes, at the same distance `L` from the origin. The solid has these three vertices, the tip
+`t (p 0 + p 1 + p 2)` with `0 ≤ t ≤ 1 / 24`, and three more vertices with the coordinates `q i 0`, `q i 1`, `q i 2`. If `q` has the number `z` on the diagonal and `x` everywhere else, then the solid is a member of the family of the
+Septopert, and it has three mirrors: the exchanges of two axes. Here each entry of `q` may differ from this by `1 / 500`. If the exchange of the axes `i` and `j` changes `q`, then the solid is Rupert.
+
+The three inequalities for `z` and `x` describe a triangle. The SeptopertM7 (`z = 2 / 7`, `x = 11 / 14`, `t = 0`) is on its boundary, where `x - z = 1 / 2`. The bound `1 / 500` is explicit: This is not only a theorem about
+arbitrarily small changes. The hypotheses can hold: `SlideCore.Example.isRupert` is the SeptopertM7 with one changed coordinate.
+
+Why: Compare the solid with its mirror image, in a view with a pentagon as shadow, and let one side of the pentagon slide along itself. A third corner stays where it is. The two other corners react in opposite directions: one moves in, and the
+other one moves out. The one that needs help reacts more, so there is a time at which both are inside, and then a small turn also moves the first three corners inside. -/
+def SolidNearTheSeptopertWithoutAMirrorIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (z x t L : ℝ) (i j : Fin 3), 0 < L → (∀ k l, ⟪p k, p l⟫ = if k = l then L ^ 2 else 0) → 0 ≤ t → t ≤ 1 / 24 →
+    1 / 2 ≤ x - z → 2 * x + z ≤ 1868 / 1000 → 237 / 100 ≤ 2 * x + 3 * z → (∀ k l, |q k l - if k = l then z else x| ≤ 1 / 500) →
+    (∃ k l, q (Equiv.swap i j k) (Equiv.swap i j l) ≠ q k l) →
+    IsRupert ({t • (p 0 + p 1 + p 2), p 0, p 1, p 2} ∪ Finset.univ.image fun k => ∑ l, q k l • p l)
+
+/-- **Close to the Septopert, a solid that is not Rupert is a member of the family.** The solid is as in `SolidNearTheSeptopertWithoutAMirrorIsRupert`: It has the vertices `p 0`, `p 1`, `p 2` on three perpendicular axes, at the same distance `L`
+from the origin, the tip `t (p 0 + p 1 + p 2)`, and three more vertices with the coordinates `q i 0`, `q i 1`, `q i 2`. The matrix `q` is close to one with `z` on the diagonal and `x` everywhere else. If the solid is not Rupert, then all
+diagonal entries of `q` are equal, and all others are equal. So the solid has all three mirrors.
+
+This does not say that the members of the family are not Rupert. The three lengths must be equal, and the three angles at the origin must be right angles.
+
+Why: Each exchange of two axes preserves `q`, by `SolidNearTheSeptopertWithoutAMirrorIsRupert`. The three exchanges move each diagonal entry to each other diagonal entry, and each of the other entries to each of the others. -/
+def NopertNearTheSeptopertIsInTheFamily : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (z x t L : ℝ), 0 < L → (∀ k l, ⟪p k, p l⟫ = if k = l then L ^ 2 else 0) → 0 ≤ t → t ≤ 1 / 24 →
+    1 / 2 ≤ x - z → 2 * x + z ≤ 1868 / 1000 → 237 / 100 ≤ 2 * x + 3 * z → (∀ k l, |q k l - if k = l then z else x| ≤ 1 / 500) →
+    ¬ IsRupert ({t • (p 0 + p 1 + p 2), p 0, p 1, p 2} ∪ Finset.univ.image fun k => ∑ l, q k l • p l) →
+    ∃ z' x', ∀ k l, q k l = if k = l then z' else x'
+
+end NearTheSeptopertFamily
+
 section ObliqueTip
 
 open scoped RealInnerProductSpace
