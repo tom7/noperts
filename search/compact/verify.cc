@@ -286,8 +286,8 @@ class TreeReader {
       } else {
         for (int s = 0; s < num; s++) used[s] = Number(1) == 1;
       }
-      // Lean allows eight contacts.
-      CHECK(std::count(used.begin(), used.end(), true) <= 7);
+      CHECK(std::count(used.begin(), used.end(), true) <= 7)
+        << "Lean accepts only 7 contacts, and the one with minus the sum.";
       const int last = (int)Number(index_width);
       CHECK(last < num);
       const int width = (int)Number(4) + 1;

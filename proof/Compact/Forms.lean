@@ -14,12 +14,23 @@ at each corner of the box for each corner view, and the square coefficients of t
 the chart aren't positive.
 -/
 
+set_option linter.concreteInstances false
+
 namespace Compact.Kernel
+
+theorem abs_mul_le {x y X Y : ℤ} (h1 : |x| ≤ X) (h2 : |y| ≤ Y) : |x * y| ≤ X * Y := by
+  rw [abs_mul]; exact mul_le_mul h1 h2 (abs_nonneg _) ((abs_nonneg _).trans h1)
+
+theorem dist_cast (x o : ℕ) : ((dist x o : ℕ) : ℤ) = |(x : ℤ) - o| := by
+  show (((x - o) + (o - x) : ℕ) : ℤ) = _
+  rcases le_total x o with h | h
+  · rw [abs_of_nonpos (by omega)]; omega
+  · rw [abs_of_nonneg (by omega)]; omega
+
+variable [Lane]
 
 set_option exponentiation.threshold 100000
 
-theorem natAdd (x y : ℕ) : Nat.add x y = x + y := rfl
-theorem natMul (x y : ℕ) : Nat.mul x y = x * y := rfl
 theorem sb_cast (x y : ℕ) : ((sb x y : ℕ) : ZMod M1) = x + (-1) * y := by
   show ((x + N1 * y : ℕ) : ZMod M1) = _
   rw [Nat.cast_add, Nat.cast_mul, N1_cast]
@@ -33,15 +44,6 @@ theorem P32_S2 (f : ℕ → ℕ → ℤ) : ((S2' : ℕ) : ZMod M1) * P32 f = P32
 theorem S_cast : ((S : ℕ) : ZMod M1) = 16384 := by unfold S; norm_num
 theorem nS_cast (x : ℕ) : ((Nat.add x nS : ℕ) : ZMod M1) = ((x - 16384 : ℤ) : ZMod M1) := by
   rw [natAdd, Nat.cast_add]; unfold nS; rw [Nat.cast_mul, N1_cast, S_cast]; push_cast; ring
-
-theorem abs_mul_le {x y X Y : ℤ} (h1 : |x| ≤ X) (h2 : |y| ≤ Y) : |x * y| ≤ X * Y := by
-  rw [abs_mul]; exact mul_le_mul h1 h2 (abs_nonneg _) ((abs_nonneg _).trans h1)
-
-theorem dist_cast (x o : ℕ) : ((dist x o : ℕ) : ℤ) = |(x : ℤ) - o| := by
-  show (((x - o) + (o - x) : ℕ) : ℤ) = _
-  rcases le_total x o with h | h
-  · rw [abs_of_nonpos (by omega)]; omega
-  · rw [abs_of_nonneg (by omega)]; omega
 
 /-! ### The charts -/
 
@@ -160,6 +162,7 @@ theorem lins_spec (hc : c < 4) {k : ℕ → ℕ → ℕ → ℕ → ℕ → Bool
   · refine ⟨_, _, _, _, _, h, z, x, y, e, ?_⟩
     rw [lz_cast (d b.z0) (d b.z1)]; congr 1; funext r; show _ = |cz b.z0 b.z1 r|; unfold cz; split <;> rfl
 
+omit [Lane] in
 theorem cC_bd (o : b.Ordered) (r : ℕ) : |tC c b r| ≤ 16384 ∧ ∀ i, |uC c b i r| ≤ 16384 := by
   have h : ∀ {a a' : ℕ} (P : Prop) [Decidable P], a ≤ a' → a' ≤ 32768 → |if P then (a : ℤ) - 16384 else (a' : ℤ) - 16384| ≤ 16384 := fun P _ h h' => by
     split <;> rw [abs_le] <;> constructor <;> omega
@@ -181,17 +184,18 @@ def Fz (w : ℕ → ℕ → ℕ → ℤ) (h : ℕ → ℤ) (t u0 u1 u2 : ℤ) (v
   2 * (t * u0 * (w 2 1 v + -w 1 2 v) + (t * u1 * (w 0 2 v + -w 2 0 v) + t * u2 * (w 1 0 v + -w 0 1 v)) +
     (u0 * u1 * (w 0 1 v + w 1 0 v) + (u0 * u2 * (w 0 2 v + w 2 0 v) + u1 * u2 * (w 1 2 v + w 2 1 v))))
 
-theorem Fz_bd {w : ℕ → ℕ → ℕ → ℤ} {h : ℕ → ℤ} {t u0 u1 u2 : ℤ} {v : ℕ} (hw : ∀ i l, |w i l v| ≤ 2 ^ 57) (hh : |h v| ≤ 2 ^ 62)
-    (bt : |t| ≤ 16384) (b0 : |u0| ≤ 16384) (b1 : |u1| ≤ 16384) (b2 : |u2| ≤ 16384) : |Fz w h t u0 u1 u2 v| ≤ 2 ^ 95 := by
+omit [Lane] in
+theorem Fz_bd {w : ℕ → ℕ → ℕ → ℤ} {h : ℕ → ℤ} {M t u0 u1 u2 : ℤ} {v : ℕ} (hM : 1 ≤ M) (hw : ∀ i l, |w i l v| ≤ 2 ^ 37 * M) (hh : |h v| ≤ 2 ^ 42 * M)
+    (bt : |t| ≤ 16384) (b0 : |u0| ≤ 16384) (b1 : |u1| ≤ 16384) (b2 : |u2| ≤ 16384) : |Fz w h t u0 u1 u2 v| ≤ 2 ^ 75 * M := by
   have q := abs_le.mp hh
   have w' := fun i l => abs_le.mp (hw i l)
-  have two : ∀ {g : ℤ} {a b : ℤ}, |a| ≤ 16384 → |b| ≤ 16384 → |g| ≤ 2 ^ 63 → |a * b * g| ≤ 16384 * 16384 * 2 ^ 63 := fun ha hb hg => abs_mul_le (abs_mul_le ha hb) hg
-  have e0 := abs_le.mp (two bt bt (show |w 0 0 v + (w 1 1 v + w 2 2 v) + -h v| ≤ 2 ^ 63 by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
-  have e1 := abs_le.mp (two b0 b0 (show |w 0 0 v + -(w 1 1 v + w 2 2 v) + (-h v + -1)| ≤ 2 ^ 63 by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
-  have e2 := abs_le.mp (two b1 b1 (show |w 1 1 v + -(w 0 0 v + w 2 2 v) + (-h v + -1)| ≤ 2 ^ 63 by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
-  have e3 := abs_le.mp (two b2 b2 (show |w 2 2 v + -(w 0 0 v + w 1 1 v) + (-h v + -1)| ≤ 2 ^ 63 by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
-  have m : ∀ i l i' l', |w i l v + -w i' l' v| ≤ 2 ^ 63 := fun i l i' l' => by rw [abs_le]; constructor <;> linarith [(w' i l).1, (w' i l).2, (w' i' l').1, (w' i' l').2]
-  have p : ∀ i l i' l', |w i l v + w i' l' v| ≤ 2 ^ 63 := fun i l i' l' => by rw [abs_le]; constructor <;> linarith [(w' i l).1, (w' i l).2, (w' i' l').1, (w' i' l').2]
+  have two : ∀ {g : ℤ} {a b : ℤ}, |a| ≤ 16384 → |b| ≤ 16384 → |g| ≤ 2 ^ 43 * M → |a * b * g| ≤ 16384 * 16384 * (2 ^ 43 * M) := fun ha hb hg => abs_mul_le (abs_mul_le ha hb) hg
+  have e0 := abs_le.mp (two bt bt (show |w 0 0 v + (w 1 1 v + w 2 2 v) + -h v| ≤ 2 ^ 43 * M by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
+  have e1 := abs_le.mp (two b0 b0 (show |w 0 0 v + -(w 1 1 v + w 2 2 v) + (-h v + -1)| ≤ 2 ^ 43 * M by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
+  have e2 := abs_le.mp (two b1 b1 (show |w 1 1 v + -(w 0 0 v + w 2 2 v) + (-h v + -1)| ≤ 2 ^ 43 * M by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
+  have e3 := abs_le.mp (two b2 b2 (show |w 2 2 v + -(w 0 0 v + w 1 1 v) + (-h v + -1)| ≤ 2 ^ 43 * M by rw [abs_le]; constructor <;> linarith [(w' 0 0).1, (w' 0 0).2, (w' 1 1).1, (w' 1 1).2, (w' 2 2).1, (w' 2 2).2]))
+  have m : ∀ i l i' l', |w i l v + -w i' l' v| ≤ 2 ^ 43 * M := fun i l i' l' => by rw [abs_le]; constructor <;> linarith [(w' i l).1, (w' i l).2, (w' i' l').1, (w' i' l').2]
+  have p : ∀ i l i' l', |w i l v + w i' l' v| ≤ 2 ^ 43 * M := fun i l i' l' => by rw [abs_le]; constructor <;> linarith [(w' i l).1, (w' i l).2, (w' i' l').1, (w' i' l').2]
   have e4 := abs_le.mp (two bt b0 (m 2 1 1 2)); have e5 := abs_le.mp (two bt b1 (m 0 2 2 0)); have e6 := abs_le.mp (two bt b2 (m 1 0 0 1))
   have e7 := abs_le.mp (two b0 b1 (p 0 1 1 0)); have e8 := abs_le.mp (two b0 b2 (p 0 2 2 0)); have e9 := abs_le.mp (two b1 b2 (p 1 2 2 1))
   unfold Fz
@@ -203,7 +207,8 @@ theorem test2_spec {c ex W00 W11 W22 W01 W10 W02 W20 W12 W21 nh : ℕ} {b : Box}
     (h01 : (W01 : ZMod M1) = P4 (w 0 1)) (h10 : (W10 : ZMod M1) = P4 (w 1 0)) (h02 : (W02 : ZMod M1) = P4 (w 0 2))
     (h20 : (W20 : ZMod M1) = P4 (w 2 0)) (h12 : (W12 : ZMod M1) = P4 (w 1 2)) (h21 : (W21 : ZMod M1) = P4 (w 2 1))
     (hnh : (nh : ZMod M1) = P4 fun v => -h v) (e : ℕ → ℕ → ℤ) (he : (ex : ZMod M1) = P32 e)
-    (bw : ∀ i l, ∀ v < 4, |w i l v| ≤ 2 ^ 57) (bh : ∀ v < 4, |h v| ≤ 2 ^ 62) (be : ∀ r < 8, ∀ v < 4, |e r v| ≤ 2 ^ 100)
+    {M E : ℤ} (hM : 1 ≤ M)
+    (bw : ∀ i l, ∀ v < 4, |w i l v| ≤ 2 ^ 37 * M) (bh : ∀ v < 4, |h v| ≤ 2 ^ 42 * M) (be : ∀ r < 8, ∀ v < 4, |e r v| ≤ E) (hE : 2 ^ 90 * M + E < 2 ^ top)
     (H : test2 c (Nat.add b.x0 nS) (Nat.add b.x1 nS) (Nat.add b.y0 nS) (Nat.add b.y1 nS) (Nat.add b.z0 nS) (Nat.add b.z1 nS) ex W00 W11 W22 W01 W10 W02 W20 W12 W21 nh
       (Nat.add nh (Nat.mul N1 one4)) = true) :
     (∀ v < 4, (c ≠ 1 → w 0 0 v - w 1 1 v - w 2 2 v - h v - 1 ≤ 0) ∧ (c ≠ 2 → w 1 1 v - w 0 0 v - w 2 2 v - h v - 1 ≤ 0) ∧
@@ -218,19 +223,20 @@ theorem test2_spec {c ex W00 W11 W22 W01 W10 W02 W20 W12 W21 nh : ℕ} {b : Box}
   obtain ⟨H, H'⟩ := H
   obtain ⟨tt, t0, t1, t2, a00, a01, a02, a11, a12, a22, H, P⟩ := prods_spec hc H
   constructor
-  · have g : ∀ (a b d : ℕ → ℤ), (∀ v < 4, |-a v| < 2 ^ 111) → (∀ v < 4, |-b v| < 2 ^ 111) → (∀ v < 4, |-d v| < 2 ^ 111) → ∀ x : ℕ,
+  · have g : ∀ (a b d : ℕ → ℤ), (∀ v < 4, |-a v| < 2 ^ top) → (∀ v < 4, |-b v| < 2 ^ top) → (∀ v < 4, |-d v| < 2 ^ top) → ∀ x : ℕ,
         (x : ZMod M1) = P4 a + Bz (ZMod M1) ^ 4 * P4 b + Bz (ZMod M1) ^ 8 * P4 d → nn (Nat.mul N1 x) = true → ∀ v < 4, a v ≤ 0 ∧ b v ≤ 0 ∧ d v ≤ 0 := by
       intro a b d ha hb hd x hx hn v hv
       have g := nn_spec (f := fun r v => match r with | 0 => -a v | 1 => -b v | 2 => -d v | _ => 0)
         (by
           rw [natMul, Nat.cast_mul, N1_cast, hx]
           unfold P32 P4; simp only [Finset.sum_range_succ, Finset.sum_range_zero]; push_cast; ring)
-        (fun r _ v hv => by split; exacts [ha v hv, hb v hv, hd v hv, by norm_num]) hn
+        (fun r _ v hv => by split; exacts [ha v hv, hb v hv, hd v hv, by simp]) hn
       have g0 := g 0 (by norm_num) v hv; have g1 := g 1 (by norm_num) v hv; have g2 := g 2 (by norm_num) v hv
       simp only at g0 g1 g2
       exact ⟨by linarith, by linarith, by linarith⟩
-    have z : ∀ v < 4, |-(0 : ℕ → ℤ) v| < 2 ^ 111 := fun v _ => by simp
-    have bd : ∀ i l j, ∀ v < 4, |-(w i i v + -(w l l v + w j j v) + (-h v + -1))| < 2 ^ 111 := fun i l j v hv => by
+    have z : ∀ v < 4, |-(0 : ℕ → ℤ) v| < 2 ^ top := fun v _ => by simp
+    have E0 := (abs_nonneg _).trans (be 0 (by norm_num) 0 (by norm_num))
+    have bd : ∀ i l j, ∀ v < 4, |-(w i i v + -(w l l v + w j j v) + (-h v + -1))| < 2 ^ top := fun i l j v hv => by
       have q := abs_le.mp (bh v hv)
       have k0 := abs_le.mp (bw i i v hv); have k1 := abs_le.mp (bw l l v hv); have k2 := abs_le.mp (bw j j v hv)
       rw [abs_lt]; constructor <;> linarith [k0.1, k0.2, k1.1, k1.2, k2.1, k2.2, q.1, q.2]
@@ -256,7 +262,7 @@ theorem test2_spec {c ex W00 W11 W22 W01 W10 W02 W20 W12 W21 nh : ℕ} {b : Box}
         P.a11, P.a12, P.a22, P4_add, P4_neg, P8_mul, P32_add, P32_two, P32_S2]
       rfl
     · have d := cC_bd (c := c) o r
-      have q := abs_le.mp (Fz_bd (fun i l => bw i l v hv) (bh v hv) d.1 (d.2 0) (d.2 1) (d.2 2))
+      have q := abs_le.mp (Fz_bd hM (fun i l => bw i l v hv) (bh v hv) d.1 (d.2 0) (d.2 1) (d.2 2))
       have k := abs_le.mp (be r hr v hv)
       rw [abs_lt]; constructor <;> linarith [q.1, q.2, k.1, k.2]
 

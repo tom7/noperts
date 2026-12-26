@@ -117,6 +117,16 @@ globs = ["CompactSmall9.+"]
 name = "CompactSmall14"
 globs = ["CompactSmall14.+"]
 
+# Optional, and not in the default targets: compact kernel-checked proofs that two solids with eight and nine faces are robust noperts. The
+# certificates are made by search/compact.
+[[lean_lib]]
+name = "CompactEightFaces"
+globs = ["CompactEightFaces.+"]
+
+[[lean_lib]]
+name = "CompactNineFaces"
+globs = ["CompactNineFaces.+"]
+
 [[lean_lib]]
 name = "CompactSeptopertM12"
 globs = ["CompactSeptopertM12.+"]

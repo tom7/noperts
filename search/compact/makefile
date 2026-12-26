@@ -65,20 +65,20 @@ verify.exe : verify.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
-charts.exe : chart-main.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+charts.exe : chart-main.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
-chart-lean.exe : chart-lean.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+chart-lean.exe : chart-lean.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
 # For the local charts. This shares nothing with the search either.
-chart-verify.exe : chart-verify.o $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+chart-verify.exe : chart-verify.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
-$(CHART_TESTS) : %_test.exe : %_test.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+$(CHART_TESTS) : %_test.exe : %_test.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
