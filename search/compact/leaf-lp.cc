@@ -1,0 +1,401 @@
+#include "leaf-lp.h"
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <numbers>
+#include <vector>
+
+#include "base/logging.h"
+#include "box.h"
+#include "shadow.h"
+#include "simplex.h"
+#include "solid.h"
+#include "vec3.h"
+
+// The largest coordinate after scaling. The tolerances are made for this.
+static constexpr double SIZE = 7.0;
+
+// Only for solids with more vertices it pays to look for the relevant ones.
+static constexpr int FEW_VERTICES = 8;
+
+static constexpr int MAX_ITERATIONS = 3000;
+static constexpr double MIN_REDUCED_COST = -1e-10;
+// The right-hand sides are 0 except for one, which would allow cycles. So
+// they are replaced by small numbers without obvious relations.
+// If this fails, try again with larger ones.
+static constexpr std::array<double, 2> PERTURBATION_SIZES = {1e-9, 3e-8};
+static constexpr std::array<double, 8> PERTURBATIONS = {
+  1.37, 2.11, 0.73, 1.91, 1.13, 0.57, 2.39, 1.71};
+
+LeafLP::LeafLP(const Solid &solid) :
+  num_vertices(solid.NumVertices()), solid(solid) {
+  int64_t largest = 1;
+  for (const Int3 &v : solid.vertices) {
+    for (int64_t x : v) largest = std::max(largest, std::abs(x));
+  }
+  scale = largest / SIZE;
+  for (const Int3 &v : solid.vertices) {
+    vertices.push_back(Scale(ToDouble(v), 1.0 / scale));
+  }
+  for (const Int3 &a : solid.cell_axes) cell_axes.push_back(ToDouble(a));
+  CHECK(2 * solid.NumMultipliers() <= MAX_MULTIPLIERS);
+
+  corner.resize(num_vertices);
+  self.resize(num_vertices);
+  square.resize(num_vertices);
+}
+
+// |Q|^2 (R v - v)
+static Vec3 Displacement(const std::array<double, 4> &quat, const Vec3 &v) {
+  const auto &[t, x, y, z] = quat;
+  const Vec3 u = {x, y, z};
+  return Add(Add(Scale(v, -2.0 * Dot(u, u)), Scale(u, 2.0 * Dot(u, v))),
+             Scale(Cross(u, v), 2.0 * t));
+}
+
+void LeafLP::FindRelevant(const std::array<Vec3, NUM_VIEW_CORNERS> &views) {
+  relevant = num_vertices == 64 ? ~uint64_t{0} :
+    (uint64_t{1} << num_vertices) - 1;
+  if (num_vertices <= FEW_VERTICES) return;
+
+  // The corners of a shadow of the inner solid, for some corner of the box.
+  relevant = 0;
+  std::vector<Vec3> rotated(num_vertices);
+  for (int r = 0; r < num_corners / NUM_VIEW_CORNERS; r++) {
+    for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
+      // The coefficients are the cross products of the images with n.
+      const int k = r * NUM_VIEW_CORNERS + v;
+      for (int s = 0; s < num_vertices; s++) {
+        rotated[s] = {corner[s][0][k], corner[s][1][k], corner[s][2][k]};
+        if (contact) rotated[s] = self[s][v];
+      }
+      for (int s : ShadowCorners(rotated, views[v])) {
+        relevant |= uint64_t{1} << s;
+      }
+    }
+  }
+}
+
+void LeafLP::SetBox(const Box &box) {
+  std::array<Vec3, NUM_VIEW_CORNERS> views;
+  const std::array<std::array<int, 2>, NUM_VIEW_CORNERS> view_corners =
+    ViewCorners(solid, box);
+  for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
+    const auto &[p, q] = view_corners[v];
+    views[v] = {1.0, p / (double)UNIT, q / (double)UNIT};
+
+    const std::vector<int> corners =
+      ShadowCorners(solid.vertices, Int3{UNIT, p, q});
+    num_outer[v] = (int)corners.size();
+    for (int j = 0; j < num_outer[v]; j++) {
+      const Vec3 z = Cross(vertices[corners[j]], views[v]);
+      for (int i = 0; i < 3; i++) outer[v][i][j] = z[i];
+    }
+    for (int s = 0; s < num_vertices; s++) {
+      self[s][v] = Cross(vertices[s], views[v]);
+    }
+
+    for (int i = 0; i < 3; i++) {
+      Vec3 e = {0.0, 0.0, 0.0};
+      e[i] = 1.0;
+      for (int s = 0; s < num_vertices; s++) {
+        const Vec3 half_turn =
+          Add(Scale(e, 2.0 * vertices[s][i]), Scale(vertices[s], -1.0));
+        const Vec3 g = Cross(half_turn, views[v]);
+        for (int j = 0; j < 3; j++) square[s][j][v * 3 + i] = g[j];
+      }
+    }
+  }
+
+  constant_coordinate = box.chart - 1;
+  const int identity = IdentityCorner(box);
+  contact = identity >= 0;
+  num_corners = 0;
+  std::array<std::array<double, 4>, NUM_ROTATION_CORNERS> quats;
+  for (int r = 0; r < NUM_ROTATION_CORNERS; r++) {
+    if (r == identity) continue;
+    const std::array<int, 4> q = RotationCorner(box, r);
+    std::array<double, 4> &quat = quats[num_corners / NUM_VIEW_CORNERS];
+    double size = 0.0;
+    for (int i = 0; i < 4; i++) {
+      quat[i] = q[i] / (double)UNIT;
+      if (i > 0) size = std::max(size, std::abs(quat[i]));
+    }
+    // Near the identity the values are proportional to |u|.
+    const double factor = 1.0 / size;
+
+    double squares = 0.0;
+    for (double x : quat) squares += x * x;
+    for (int s = 0; s < num_vertices; s++) {
+      Vec3 image = Displacement(quat, vertices[s]);
+      if (!contact) image = Add(image, Scale(vertices[s], squares));
+      image = Scale(image, factor);
+      for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
+        const Vec3 y = Cross(image, views[v]);
+        for (int i = 0; i < 3; i++) corner[s][i][num_corners + v] = y[i];
+      }
+    }
+    for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
+      norm[num_corners + v] = contact ? 0.0 : squares * factor;
+    }
+    num_corners += NUM_VIEW_CORNERS;
+  }
+
+  FindRelevant(views);
+
+  // The multipliers can't help at the identity.
+  num_multipliers = 0;
+  if (contact) return;
+  for (int k = 0; k < solid.NumMultipliers(); k++) {
+    for (double sign : {1.0, -1.0}) {
+      Multiplier &multiplier = multipliers[num_multipliers];
+      double largest = -1.0e9, size = 0.0;
+      for (int r = 0; r < num_corners; r++) {
+        const auto &[t, x, y, z] = quats[r / NUM_VIEW_CORNERS];
+        const Vec3 u = {x, y, z};
+        const Vec3 &n = views[r % NUM_VIEW_CORNERS];
+        double excess = 0.0;
+        if (k < (int)cell_axes.size()) {
+          excess = sign * Dot(cell_axes[k], u) - std::abs(t);
+        } else {
+          const auto &[m0, m1, m2, m3] =
+            solid.cell_reflections[k - cell_axes.size()];
+          const Vec3 m = ToDouble({m1, m2, m3});
+          const Vec3 factor = Add(Scale(n, (double)m0), Cross(m, n));
+          excess = sign * (t * Dot(n, m) + Dot(u, factor)) -
+            std::sqrt(2.0 * Dot(n, n)) * std::abs(t);
+        }
+        // The same factor as for the form.
+        excess *= norm[r] / (t * t + Dot(u, u));
+        multiplier.value[r] = excess;
+        largest = std::max(largest, excess);
+        size = std::max(size, std::abs(excess));
+      }
+
+      if (largest > 1e-12) {
+        for (int r = 0; r < num_corners; r++) multiplier.value[r] /= size;
+        multiplier.inequality = k;
+        multiplier.factor = sign / size;
+        num_multipliers++;
+      }
+    }
+  }
+}
+
+// Writes the prices as a point of the original program.
+void LeafLP::ReadPoint(Simplex::Phase phase) {
+  minus_margin = simplex.Price(phase, 0);
+  Vec3 sum = {0.0, 0.0, 0.0};
+  for (int k = 0; k + 1 < (int)support.size(); k++) {
+    for (int i = 0; i < 3; i++) {
+      point_c[k][i] = simplex.Price(phase, 1 + 3 * k + i);
+      sum[i] += point_c[k][i];
+    }
+  }
+  point_c[support.size() - 1] = Scale(sum, -1.0);
+
+  point_h[0] = phase == Simplex::OPTIMALITY ? 1.0 : 0.0;
+  for (int p = 0; p < num_used_multipliers; p++) {
+    point_h[0] -= simplex.Price(phase, first_multiplier_row + p);
+  }
+  for (int v = 1; v < NUM_VIEW_CORNERS; v++) {
+    point_h[v] = simplex.Price(phase, first_h_row + v - 1);
+  }
+}
+
+LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
+  ReadPoint(phase);
+  Column best = {.reduced_cost = MIN_REDUCED_COST};
+  auto Consider = [&](Kind kind, int index, double reduced_cost) {
+    if (reduced_cost < best.reduced_cost) best = {kind, index, reduced_cost};
+  };
+
+  // The form at the corners, minus the margin.
+  std::array<double, NUM_CORNERS> value;
+  for (int r = 0; r < NUM_CORNERS; r++) {
+    value[r] = minus_margin - norm[r] * point_h[r % NUM_VIEW_CORNERS];
+  }
+  for (int p = 0; p < num_used_multipliers; p++) {
+    const double y = simplex.Price(phase, first_multiplier_row + p);
+    for (int r = 0; r < NUM_CORNERS; r++) {
+      value[r] += y * multipliers[p].value[r];
+    }
+    Consider(SLACK, p, y);
+  }
+
+  std::array<double, NUM_SQUARES> squares = {};
+  for (int k = 0; k < (int)support.size(); k++) {
+    for (int i = 0; i < 3; i++) {
+      const double x = point_c[k][i];
+      const std::array<double, NUM_CORNERS> &y = corner[support[k]][i];
+      for (int r = 0; r < NUM_CORNERS; r++) value[r] += x * y[r];
+      const std::array<double, NUM_SQUARES> &g = square[support[k]][i];
+      for (int r = 0; r < NUM_SQUARES; r++) squares[r] += x * g[r];
+    }
+  }
+  for (int r = 0; r < num_corners; r++) Consider(CORNER, r, value[r]);
+  for (int r = 0; r < NUM_SQUARES; r++) {
+    if (r % 3 != constant_coordinate) {
+      Consider(SQUARE, r, point_h[r / 3] - squares[r]);
+    }
+  }
+
+  for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
+    const Coefficients<MAX_VERTICES> &z = outer[v];
+    double sum = 0.0;
+    double sum_self = 0.0;
+    for (int k = 0; k < (int)support.size(); k++) {
+      const Vec3 &c = point_c[k];
+      std::array<double, MAX_VERTICES> reach;
+      for (int j = 0; j < num_outer[v]; j++) {
+        reach[j] = c[0] * z[0][j] + c[1] * z[1][j] + c[2] * z[2][j];
+      }
+      int farthest = 0;
+      for (int j = 1; j < num_outer[v]; j++) {
+        if (reach[j] > reach[farthest]) farthest = j;
+      }
+      best_outer[v][k] = farthest;
+      sum += reach[farthest];
+      if (contact) sum_self += Dot(c, self[support[k]][v]);
+    }
+    Consider(OUTER, v, point_h[v] - sum);
+    if (contact) Consider(CONTACT, v, sum_self - point_h[v]);
+  }
+  return best;
+}
+
+double LeafLP::MakeColumn(const Column &which) {
+  std::fill(column.begin(), column.end(), 0.0);
+  const int num = (int)support.size();
+  // Add f times the vector, which belongs to the vertex number k of the
+  // support. The last one is minus the sum of the others.
+  auto AddVector = [&](int k, double f, const Vec3 &x) {
+    if (k < num - 1) {
+      for (int i = 0; i < 3; i++) column[1 + 3 * k + i] += f * x[i];
+    } else {
+      for (int o = 0; o < num - 1; o++) {
+        for (int i = 0; i < 3; i++) column[1 + 3 * o + i] -= f * x[i];
+      }
+    }
+  };
+  // Add f H_v, where H_0 is 1 minus the multipliers. Returns the constant.
+  auto AddH = [&](int v, double f) {
+    if (v > 0) {
+      column[first_h_row + v - 1] += f;
+      return 0.0;
+    }
+    for (int p = 0; p < num_used_multipliers; p++) {
+      column[first_multiplier_row + p] -= f;
+    }
+    return f;
+  };
+
+  const int index = which.index;
+  switch (which.kind) {
+  case CORNER:
+    column[0] = 1.0;
+    for (int k = 0; k < num; k++) {
+      const Coefficients<NUM_CORNERS> &y = corner[support[k]];
+      AddVector(k, 1.0, {y[0][index], y[1][index], y[2][index]});
+    }
+    for (int p = 0; p < num_used_multipliers; p++) {
+      column[first_multiplier_row + p] = multipliers[p].value[index];
+    }
+    return AddH(index % NUM_VIEW_CORNERS, -norm[index]);
+
+  case OUTER:
+    for (int k = 0; k < num; k++) {
+      const Coefficients<MAX_VERTICES> &z = outer[index];
+      const int j = best_outer[index][k];
+      AddVector(k, -1.0, {z[0][j], z[1][j], z[2][j]});
+    }
+    return AddH(index, 1.0);
+
+  case SQUARE:
+    for (int k = 0; k < num; k++) {
+      const Coefficients<NUM_SQUARES> &g = square[support[k]];
+      AddVector(k, -1.0, {g[0][index], g[1][index], g[2][index]});
+    }
+    return AddH(index / 3, 1.0);
+
+  case CONTACT:
+    for (int k = 0; k < num; k++) {
+      AddVector(k, 1.0, self[support[k]][index]);
+    }
+    return AddH(index, -1.0);
+
+  case SLACK:
+    column[first_multiplier_row + index] = 1.0;
+    return 0.0;
+  }
+  LOG(FATAL) << "Bad kind";
+}
+
+bool LeafLP::Solve(uint64_t support_mask, bool with_multipliers,
+                   double give_up, LeafSolution *solution) {
+  support.clear();
+  for (int s = 0; s < num_vertices; s++) {
+    if (support_mask >> s & 1) support.push_back(s);
+  }
+  const int num = (int)support.size();
+  if (num < 2) return false;
+  num_used_multipliers = with_multipliers ? num_multipliers : 0;
+  first_h_row = 1 + 3 * (num - 1);
+  first_multiplier_row = first_h_row + NUM_VIEW_CORNERS - 1;
+  const int num_rows = first_multiplier_row + num_used_multipliers;
+  point_c.assign(num, Vec3{0.0, 0.0, 0.0});
+  for (std::vector<int> &best : best_outer) best.assign(num, 0);
+  column.resize(num_rows);
+
+  Outcome outcome = FAILED;
+  for (double size : PERTURBATION_SIZES) {
+    num_solved++;
+    column[0] = 1.0;
+    for (int i = 1; i < num_rows; i++) {
+      column[i] = size * PERTURBATIONS[i % 8] * (1.0 + i % 11 * 0.07);
+    }
+    simplex.Reset(column);
+    outcome = RunSimplex(give_up);
+    if (outcome != FAILED) break;
+  }
+  if (outcome != OPTIMAL) return false;
+
+  // The point is still the one of the last prices.
+  solution->margin = simplex.Objective(Simplex::OPTIMALITY);
+  solution->c.assign(num_vertices, Vec3{0.0, 0.0, 0.0});
+  for (int k = 0; k < num; k++) solution->c[support[k]] = point_c[k];
+  solution->multipliers.assign(solid.NumMultipliers(), 0.0);
+  for (int p = 0; p < num_used_multipliers; p++) {
+    const double y = simplex.Price(Simplex::OPTIMALITY,
+                                   first_multiplier_row + p);
+    solution->multipliers[multipliers[p].inequality] +=
+      std::max(0.0, y) * multipliers[p].factor * scale / solid.multiplier_unit;
+  }
+  return true;
+}
+
+LeafLP::Outcome LeafLP::RunSimplex(double give_up) {
+  Simplex::Phase phase = Simplex::FEASIBILITY;
+  for (int iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
+    // The objective decreases to the largest margin.
+    if (phase == Simplex::OPTIMALITY &&
+        simplex.Objective(phase) <= give_up) {
+      return GAVE_UP;
+    }
+
+    const Column entering = FindColumn(phase);
+    if (entering.reduced_cost < MIN_REDUCED_COST) {
+      const double cost = MakeColumn(entering);
+      if (!simplex.Enter(column, cost)) return FAILED;
+      continue;
+    }
+    if (phase == Simplex::OPTIMALITY) return OPTIMAL;
+
+    // Otherwise the margin would be unbounded, which can't be.
+    if (simplex.Objective(phase) > 1e-6) return FAILED;
+    phase = Simplex::OPTIMALITY;
+  }
+  return FAILED;
+}

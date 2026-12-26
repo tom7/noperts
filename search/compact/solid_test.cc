@@ -1,0 +1,85 @@
+#include "solid.h"
+
+#include "ansi.h"
+#include "base/logging.h"
+#include "base/print.h"
+#include "box.h"
+
+static constexpr const char *EXAMPLE = R"(
+# A comment.
+symmetry none
+inflate 2
+vertex 1 2 3     # Another comment.
+vertex -4 5 -6
+vertex 7 -8 9
+vertex 0 0 -1
+region ball
+rot 8 0 0 1
+rot 0 4 0 1
+rot 0 0 2 1
+)";
+
+static void TestParse() {
+  const Solid solid = ParseSolid(EXAMPLE);
+  CHECK(solid.NumVertices() == 4);
+  CHECK(solid.vertices[1] == (Int3{-4, 5, -6}));
+  CHECK(solid.inflate == 2);
+  CHECK(solid.handled.size() == 1);
+  CHECK(solid.handled[0].rot.size() == 3);
+  CHECK(solid.NumMultipliers() == 0);
+  CHECK(solid.num_view_charts == 3);
+}
+
+static void TestViewChart() {
+  const Solid solid = ParseSolid(EXAMPLE);
+  const Solid shifted = ViewChart(solid, 1);
+  CHECK(shifted.vertices[0] == (Int3{2, 3, 1}));
+  // A box of rotations that is in the region only in one of the charts.
+  const Interval view = {-UNIT, UNIT};
+  Box box{.side = {view, view, Interval{0, UNIT / 8}, Interval{0, UNIT / 4},
+                   Interval{0, UNIT / 2}}};
+  CHECK(HandledRegion(solid, box) == 0);
+  CHECK(HandledRegion(shifted, box) == -1);
+  // The same rotations in the other coordinates.
+  box.side = {view, view, Interval{0, UNIT / 4}, Interval{0, UNIT / 2},
+              Interval{0, UNIT / 8}};
+  CHECK(HandledRegion(shifted, box) == 0);
+}
+
+static void TestBoxes() {
+  Solid solid;
+  solid.ordered_views = true;
+  const Box root = RootBox(solid, 2);
+  CHECK(root.WidestAxis() == 0);
+  const auto &[low, high] = root.Halves(1);
+  CHECK(low.side[1] == (Interval{-UNIT, 0}));
+  CHECK(high.side[1] == (Interval{0, UNIT}));
+  CHECK(!OutsideViews(solid, high));
+  CHECK(OutsideViews(solid, high.Halves(0).first));
+  CHECK(IdentityCorner(root) == -1);
+
+  Box corner = RootBox(solid, 0);
+  for (int axis : {2, 3, 4}) corner = corner.Halves(axis).second;
+  CHECK(IdentityCorner(corner) == 0);
+  CHECK(RotationCorner(corner, 5) == (std::array<int, 4>{UNIT, UNIT, 0, UNIT}));
+}
+
+static void TestCube() {
+  Solid solid;
+  solid.handled.push_back(CubeRegion(1, 8));
+  Box box = RootBox(solid, 0);
+  for (int axis : {2, 3, 4}) box.side[axis] = {0, UNIT / 8};
+  CHECK(HandledRegion(solid, box) == 0);
+  box.side[3] = {0, UNIT / 4};
+  CHECK(HandledRegion(solid, box) == -1);
+}
+
+int main(int argc, char **argv) {
+  ANSI::Init();
+  TestParse();
+  TestViewChart();
+  TestBoxes();
+  TestCube();
+  Print("OK\n");
+  return 0;
+}

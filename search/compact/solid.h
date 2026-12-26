@@ -1,0 +1,95 @@
+// The solid, and what is known about it before the search.
+//
+// A solid is a text file (solids/*.txt). Each line is a keyword and integers:
+//
+//   symmetry S3           or "none", or "tetrahedral"
+//   inflate K             see below; 0 if this line is absent
+//   multiplier_unit K     see below; 1 if this line is absent
+//   vertex X Y Z
+//   region NAME           a set of poses that is handled elsewhere;
+//   view A B C              0 <= A + B p + C q
+//   rot A0 A1 A2 B          |A0 w0 + A1 w1 + A2 w2| <= B
+//
+// Everything after a # is a comment. A pose is a view n = (1, p, q) and a
+// relative rotation with quaternion (t, u); in a region it is (1, w).
+
+#ifndef _COMPACT_SOLID_H
+#define _COMPACT_SOLID_H
+
+#include <array>
+#include <cstdint>
+#include <string>
+#include <string_view>
+#include <vector>
+
+#include "vec3.h"
+
+// The coordinates of boxes are integers over UNIT.
+inline constexpr int UNIT = 1 << 14;
+
+inline constexpr int MAX_VERTICES = 64;
+inline constexpr int64_t MAX_COORDINATE = 1 << 20;
+
+struct Region {
+  std::string name;
+  std::vector<Int3> view;
+  std::vector<std::array<int64_t, 4>> rot;
+};
+
+struct Solid {
+  std::vector<Int3> vertices;
+
+  // The true vertices may differ from the integers: the test then holds for
+  // all solids whose vertices are in cubes around the given ones. K is the
+  // half side of the cube times 3 (rounded up), which is enough for the
+  // errors of the inner and of the outer solid together.
+  int64_t inflate = 0;
+
+  // An integer multiplier in a certificate stands for so many units. With large
+  // coordinates the multipliers wouldn't fit the format otherwise. It should be
+  // about 1/7 of the largest coordinate.
+  int64_t multiplier_unit = 1;
+
+  // With symmetries, one only has to exclude the poses in a cell, those
+  // whose rotation has the largest trace among the equivalent ones:
+  //   |a . u| <= |t|                                for a in cell_axes,
+  //   |t (n.m) + u.(m0 n + m x n)| <= sqrt(2) |n| |t|
+  //                                        for (m0, m) in cell_reflections.
+  // The first ones are for the rotations of the group. An improper symmetry is
+  // minus the rotation with the quaternion (m0, m), where m0^2 + |m|^2 = 2;
+  // for a mirror with the normal m this is a half-turn, and m0 = 0.
+  std::vector<Int3> cell_axes;
+  std::vector<std::array<int64_t, 4>> cell_reflections;
+
+  // The views are the (1, p, q) with p and q in [view_min, 1]. If they are
+  // ordered, only q <= p.
+  int view_min = -1;
+  bool ordered_views = false;
+  // Without symmetries the largest coordinate of the view can also be the
+  // second or third: then there are three view charts (see ViewChart).
+  int num_view_charts = 3;
+  // How many of the four charts of the quaternion are needed (from chart 0).
+  int num_rotation_charts = 4;
+
+  std::vector<Region> handled;
+
+  int NumVertices() const { return (int)vertices.size(); }
+  int NumMultipliers() const {
+    return (int)(cell_axes.size() + cell_reflections.size());
+  }
+  // With many inequalities, a leaf stores only the multipliers that aren't 0.
+  bool SparseMultipliers() const { return NumMultipliers() > 4; }
+};
+
+// These abort if the input isn't a solid.
+Solid ParseSolid(std::string_view contents);
+Solid ReadSolid(const std::string &filename);
+
+// The same solid with cyclically shifted coordinates, so that views whose
+// coordinate number c is 1 become views (1, p, q).
+Solid ViewChart(const Solid &solid, int c);
+
+// The rotations with |w_i| <= num / den for all i, for all views.
+Region CubeRegion(int64_t num, int64_t den);
+
+#endif

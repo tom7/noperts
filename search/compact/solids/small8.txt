@@ -1,0 +1,17 @@
+# small8: 8 vertices, no symmetry (proof/Small8/SolidModel.lean).
+symmetry none
+
+vertex -96 17 26
+vertex 55 -97 10
+vertex 88 28 44
+vertex 56 83 19
+vertex 48 -44 73
+vertex -12 -24 -58
+vertex -71 25 65
+vertex 62 69 -56
+
+# A cube in the ball |w| <= 1/448 (small8_near in proof/MinimalityExtra).
+region near
+rot 776 0 0 1
+rot 0 776 0 1
+rot 0 0 776 1

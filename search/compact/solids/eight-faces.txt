@@ -1,0 +1,25 @@
+# The solid with eight faces (proof/EightFaceNopert/SolidModel.lean), 12 vertices, no symmetry.
+# The vertices are rational, with a common denominator of 326 binary digits.
+# These are the nearest integers after multiplication by 2^20, so each
+# coordinate has an error of at most 1/2; "inflate 2" takes care of that.
+symmetry none
+inflate 2
+
+vertex -339426 736024 660125
+vertex 114157 708841 96949
+vertex 425784 -25529 790321
+vertex 790379 164882 17241
+vertex -674697 55004 -106804
+vertex 81986 199418 -726072
+vertex -517734 563739 572731
+vertex -475586 -810096 17313
+vertex 485421 -208323 -902158
+vertex -318687 -912598 398068
+vertex 201467 -844671 582102
+vertex 852759 -245632 -546676
+
+# A cube in the ball |w| <= 1/768, for the exact vertices.
+region near
+rot 1331 0 0 1
+rot 0 1331 0 1
+rot 0 0 1331 1

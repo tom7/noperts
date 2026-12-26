@@ -1,0 +1,55 @@
+# The Septopert. The regions are those of proof/CompactSeptopert/Nbhd.lean.
+symmetry S3
+
+vertex -7 7 7
+vertex 7 -7 7
+vertex 7 7 -7
+vertex 3 -4 -4
+vertex -4 3 -4
+vertex -4 -4 3
+vertex 7 7 7
+
+region M
+view 1 4 0
+view 1 -4 0
+view 5 0 4
+view -3 0 -4
+rot 0 8 0 1
+rot 4 0 4 1
+rot 4 0 -4 1
+
+region A
+view -23 25 1
+view 25 -23 1
+view -7 -7 17
+view 9 9 -15
+rot 8 -8 0 1
+rot 8 8 -16 3
+rot 16 16 16 3
+
+region arc
+view 1 8 0
+view 1 -8 0
+view 3 0 8
+view 1 0 -8
+rot 16 0 0 1
+rot 0 16 0 1
+rot 0 0 16 1
+
+region P
+view -10 35 80
+view 10 -5 -20
+view -34 83 -40
+view 46 -77 40
+rot 16 0 0 1
+rot 0 16 0 1
+rot 0 0 16 1
+
+region G
+view 75 -176 0
+view -53 176 0
+view 59 0 176
+view -37 0 -176
+rot 32 0 0 1
+rot 0 32 0 1
+rot 0 0 32 1
