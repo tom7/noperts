@@ -57,9 +57,10 @@ const std::vector<Center> &Centers() {
     {-16, -16, -80}, {-16, -16, -48}, {-16, -16, -16}, {-16, -16, 16},
     {-16, -16, 48}, {-16, 16, -80}, {-16, 16, -48}, {-16, 16, -16},
     {-16, 16, 16}, {-16, 48, -48}, {-16, 48, -16}, {-16, 48, 16},
-    {-16, 80, -48}, {-16, 80, -16}, {16, -48, 16}, {16, -48, 48}, {16, -48, 80},
-    {16, -16, -48}, {16, -16, -16}, {16, -16, 16}, {16, -16, 48}, {16, -16, 80},
-    {16, 16, -48}, {16, 16, -16}, {16, 16, 16}, {16, 16, 48}, {16, 48, -16},
+    {-16, 80, -48}, {-16, 80, -16}, {16, -48, 16}, {16, -48, 48},
+    {16, -48, 80}, {16, -16, -48}, {16, -16, -16}, {16, -16, 16},
+    {16, -16, 48}, {16, -16, 80}, {16, 16, -48}, {16, 16, -16},
+    {16, 16, 16}, {16, 16, 48}, {16, 48, -16},
     {16, 48, 16}, {48, -48, 16}, {48, -48, 48}, {48, -48, 80}, {48, -16, 16},
     {48, -16, 48}, {48, -16, 80}, {48, 16, 16}, {48, 16, 48}, {80, -48, 80},
   };
@@ -69,8 +70,8 @@ const std::vector<Center> &Centers() {
 std::array<Box, 2> Halves(const Box &box, int axis) {
   std::array<Box, 2> out = {box, box};
   for (int up : {0, 1}) {
-    out[up].half[axis] /= 2;
-    out[up].center[axis] += (up ? 1 : -1) * out[up].half[axis];
+    out[up].radius[axis] /= 2;
+    out[up].center[axis] += (up ? 1 : -1) * out[up].radius[axis];
   }
   return out;
 }
@@ -79,7 +80,7 @@ bool MeetsCubes(const Box &box) {
   for (const Center &c : Centers()) {
     bool meets = true;
     for (int k = 0; k < 3; k++)
-      meets = meets && std::abs(c[k] - box.center[k]) < 16 + box.half[k];
+      meets = meets && std::abs(c[k] - box.center[k]) < 16 + box.radius[k];
     if (meets) return true;
   }
   return false;
@@ -98,7 +99,7 @@ Solids::Solids(const Box &box) {
       a[0] = CLASSIC[n];
       for (int j = 0; j < 3; j++) {
         a[0] += box.center[j] * DERIVATIVE[j][n];
-        a[1 + j] = box.half[j] * DERIVATIVE[j][n];
+        a[1 + j] = box.radius[j] * DERIVATIVE[j][n];
       }
       for (int s = 0; s < 9; s++) {
         double value = (double)a[0];
@@ -112,7 +113,8 @@ Solids::Solids(const Box &box) {
 Affine3 Edge(const Solids &solids, int a, int b) {
   Affine3 e;
   for (int k = 0; k < 3; k++)
-    for (int i = 0; i < 4; i++) e[k][i] = solids.x[b][k][i] - solids.x[a][k][i];
+    for (int i = 0; i < 4; i++)
+      e[k][i] = solids.x[b][k][i] - solids.x[a][k][i];
   return e;
 }
 

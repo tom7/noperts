@@ -34,7 +34,7 @@ struct Tree {
   std::vector<Ray> rays;
 
   // CUT: `below` is the part cut <= 0. HALVES: `below` is the lower half.
-  Row cut = {};
+  Form cut = {};
   int axis = 0;
   TreePtr below, above;
   // HALVES: the rules for the leaves of the halves.

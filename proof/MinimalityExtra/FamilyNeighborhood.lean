@@ -13,10 +13,10 @@ A solid `P` is given whose vertices are within `ε` of a solid `K` of the family
 * `exists_align`: a small rotation turns the plane of three vertices into the mirror plane.  After it, the vertices 0, 3 and 6 of
   `P` lie in the mirror plane of `K`, and all vertices are within `e` of `K`, where `e` is about `7 ε` (`alignOK`).
 * `rupert_or_mirror`: now the odd part of `P` is a displacement of the vertices 1, 2, 4 and 5.  If it is 0, `P` has the mirror.  If not,
-  `HalfStrong` and `Bound.isRupert_of_bounds` give a passage.
+  `HalfOpensWithin` and `Bound.isRupert_of_bounds` give a passage.
 * `exists_symmetry`: two mirrors give the symmetry of a triangular pyramid.
-* `near_of_strong`: the result for one solid.  Then the two theorems of `MinimalityExtra.lean`, if all solids of the 49 cubes satisfy
-  `HalfStrong 800`.  `SeptopertFamilyWithin` proves this.
+* `near_of_halfOpensWithin`: the result for one solid.  Then the two theorems of `MinimalityExtra.lean`, if all solids of the 49 cubes satisfy
+  `HalfOpensWithin 800`.  `SeptopertFamilyWithin` proves this.
 -/
 
 @[expose] public section
@@ -86,28 +86,28 @@ theorem exists_align {n N : ℝ³} (hn : ‖n‖ = 1) (hc : 0 < ⟪n, N⟫) : �
       _ = _ := by ring
 
 /-- `(c - a) (b - h) + (d - b) (h - a)`; it is not 0 if the vertices 0, 3 and 6 are not on a line. -/
-def spreadQ (M : Mem) : Q10 :=
-  (⟨M.c.sub M.a, M.d.sub M.b, ⟨0, 0, 0, 0⟩⟩ : L3).dot ⟨M.b.sub M.h, M.h.sub M.a, ⟨0, 0, 0, 0⟩⟩
+def spreadQ (M : SolidFamily) : Quadratic :=
+  (⟨M.c.sub M.a, M.d.sub M.b, ⟨0, 0, 0, 0⟩⟩ : AffineVec).dot ⟨M.b.sub M.h, M.h.sub M.a, ⟨0, 0, 0, 0⟩⟩
 
 /-- The numbers of a cube that the alignment needs: within `ε` before, within `e` after it. -/
-def alignOK (ε e : Nat) (M : Mem) : Bool :=
-  let A := (edge M 6 0).len
-  let B := (edge M 6 3).len
+def alignOK (ε e : Nat) (M : SolidFamily) : Bool :=
+  let A := (edge M 6 0).lenBound
+  let B := (edge M 6 3).lenBound
   let D := 2 * ε * (A + B) + 4 * ε * ε
-  let G : Int := 1414 * (spreadQ M).low - 1000 * D
+  let G : Int := 1414 * (spreadQ M).lowerBound - 1000 * D
   let F := edge M 0 1
   let U := edge M 6 0
   decide (0 < G) && decide (2 * ε ≤ e) &&
-  (List.finRange 7).all (fun c => decide ((M.x c).len ≤ 140000000) &&
-    decide ((((edge M 6 c).len + 2 * ε : Nat) : Int) * (1000 * D) ≤ (e - 2 * ε) * G)) &&
+  (List.finRange 7).all (fun c => decide ((M.vertex c).lenBound ≤ 140000000) &&
+    decide ((((edge M 6 c).lenBound + 2 * ε : Nat) : Int) * (1000 * D) ≤ (e - 2 * ε) * G)) &&
   decide ((2 * ε : Int) < F.x.p - F.x.q.natAbs - F.x.r.natAbs - F.x.s.natAbs) &&
   decide ((6 * ε : Int) < (U.x.p + 2 * U.y.p) - (U.x.q + 2 * U.y.q).natAbs - (U.x.r + 2 * U.y.r).natAbs - (U.x.s + 2 * U.y.s).natAbs)
 
-theorem alignOK_centres : ∀ c ∈ centres, alignOK 120 800 (member c) = true := by decide +kernel
+theorem alignOK_cubeCenters : ∀ c ∈ cubeCenters, alignOK 120 800 (familyCube c) = true := by decide +kernel
 
-theorem L4.low_le (u : L4) {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) :
-    ((u.p - u.q.natAbs - u.r.natAbs - u.s.natAbs : ℤ) : ℝ) ≤ u.ev t := by
-  unfold L4.ev
+theorem AffineFn.lowerBound_le (u : AffineFn) {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) :
+    ((u.p - u.q.natAbs - u.r.natAbs - u.s.natAbs : ℤ) : ℝ) ≤ u.eval t := by
+  unfold AffineFn.eval
   simp only [Int.cast_sub]
   linarith [neg_natAbs_le u.q (ht 0), neg_natAbs_le u.r (ht 1), neg_natAbs_le u.s (ht 2)]
 
@@ -128,15 +128,15 @@ structure Aligned (K P : Fin 7 → ℝ³) (e : ℝ) (R : Matrix (Fin 3) (Fin 3) 
   plane : ∀ i, i = 0 ∨ i = 3 ∨ i = 6 → (R.toEuclideanLin (P i - P 6) + K 6) 1 = (R.toEuclideanLin (P i - P 6) + K 6) 2
   near : ∀ i, ‖R.toEuclideanLin (P i - P 6) + K 6 - K i‖ ≤ e
 
-theorem exists_aligned_of {ε e : ℕ} {M : Mem} (h : alignOK ε e M = true) {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) {P : Fin 7 → ℝ³}
-    (hP : ∀ i, ‖P i - M.pt t i‖ ≤ ε) : ∃ R, Aligned (M.pt t) P e R := by
+theorem exists_aligned_of {ε e : ℕ} {M : SolidFamily} (h : alignOK ε e M = true) {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) {P : Fin 7 → ℝ³}
+    (hP : ∀ i, ‖P i - M.solid t i‖ ≤ ε) : ∃ R, Aligned (M.solid t) P e R := by
   simp only [alignOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h
   obtain ⟨⟨⟨⟨hG, he⟩, hc⟩, -⟩, -⟩ := h
-  set K := M.pt t with hK
-  have nA : ‖K 0 - K 6‖ ≤ (edge M 6 0).len := by rw [hK, ← edge_at]; exact L3.norm_at_le _ ht
-  have nB : ‖K 3 - K 6‖ ≤ (edge M 6 3).len := by rw [hK, ← edge_at]; exact L3.norm_at_le _ ht
-  set A := (edge M 6 0).len
-  set B := (edge M 6 3).len
+  set K := M.solid t with hK
+  have nA : ‖K 0 - K 6‖ ≤ (edge M 6 0).lenBound := by rw [hK, ← eval_edge]; exact AffineVec.norm_eval_le _ ht
+  have nB : ‖K 3 - K 6‖ ≤ (edge M 6 3).lenBound := by rw [hK, ← eval_edge]; exact AffineVec.norm_eval_le _ ht
+  set A := (edge M 6 0).lenBound
+  set B := (edge M 6 3).lenBound
   set D := 2 * ε * (A + B) + 4 * ε * ε with hD
   have hd : ∀ i, ‖(P i - P 6) - (K i - K 6)‖ ≤ 2 * ε := fun i => by
     have e1 : (P i - P 6) - (K i - K 6) = (P i - K i) - (P 6 - K 6) := by abel
@@ -153,23 +153,23 @@ theorem exists_aligned_of {ε e : ℕ} {M : Mem} (h : alignOK ε e M = true) {t 
       (mul_le_mul (hd 0) (hd 3) (norm_nonneg _) (by positivity))
     rw [e1, hD]; push_cast
     exact (norm_add_le _ _).trans ((add_le_add (norm_add_le _ _) h3).trans (by linarith))
-  have hg : ((spreadQ M).low : ℝ) ≤ (spreadQ M).ev t := Q10.low_le _ ht
-  set g := (spreadQ M).ev t with hgd
+  have hg : ((spreadQ M).lowerBound : ℝ) ≤ (spreadQ M).eval t := Quadratic.lowerBound_le _ ht
+  set g := (spreadQ M).eval t with hgd
   have r2 : (0 : ℝ) < (√2)⁻¹ := by positivity
   have hN₀ : N₀ = (√2 * g) • nn := by
-    have e0 : g = (M.b.ev t - M.h.ev t) * (M.c.ev t - M.h.ev t) - (M.a.ev t - M.h.ev t) * (M.d.ev t - M.h.ev t) := by
-      rw [hgd, spreadQ, L3.dot_ev]
-      simp only [L4.sub, L4.ev]; push_cast; ring
+    have e0 : g = (M.b.eval t - M.h.eval t) * (M.c.eval t - M.h.eval t) - (M.a.eval t - M.h.eval t) * (M.d.eval t - M.h.eval t) := by
+      rw [hgd, spreadQ, AffineVec.dot_eval]
+      simp only [AffineFn.sub, AffineFn.eval]; push_cast; ring
     have e1 : √2 * g * (√2)⁻¹ = g := by field_simp
     ext k
-    fin_cases k <;> simp only [N₀, hK, Mem.pt_eq, nn] <;> simp [fam, cross, e1] <;> rw [e0]
+    fin_cases k <;> simp only [N₀, hK, SolidFamily.solid_eq, nn] <;> simp [fam, cross, e1] <;> rw [e0]
     ring
-  have hG' : (0 : ℝ) < 1414 * ((spreadQ M).low : ℝ) - 1000 * D := by exact_mod_cast hG
-  have hlow : (0 : ℝ) < (spreadQ M).low := by
+  have hG' : (0 : ℝ) < 1414 * ((spreadQ M).lowerBound : ℝ) - 1000 * D := by exact_mod_cast hG
+  have hlow : (0 : ℝ) < (spreadQ M).lowerBound := by
     have : (0 : ℝ) ≤ D := by positivity
     linarith
   have s2 : (1.414 : ℝ) ≤ √2 := Real.le_sqrt_of_sq_le (by norm_num)
-  have hin : 1.414 * ((spreadQ M).low : ℝ) - D ≤ ⟪nn, N⟫ := by
+  have hin : 1.414 * ((spreadQ M).lowerBound : ℝ) - D ≤ ⟪nn, N⟫ := by
     have e1 : ⟪nn, N⟫ = √2 * g + ⟪nn, N - N₀⟫ := by
       rw [inner_sub_right, hN₀, inner_smul_right, real_inner_self_eq_norm_sq, norm_nn]; ring
     have h1 := (abs_le.mp (abs_real_inner_le_norm nn (N - N₀))).1
@@ -187,7 +187,7 @@ theorem exists_aligned_of {ε e : ℕ} {M : Mem} (h : alignOK ε e M = true) {t 
     rw [norm_nn, one_mul] at this
     exact this.trans hN
   obtain ⟨R, hR, h1, h2⟩ := exists_align norm_nn hpos
-  have hK6 : K 6 1 = K 6 2 := by rw [hK, Mem.pt_eq]; simp [fam]
+  have hK6 : K 6 1 = K 6 2 := by rw [hK, SolidFamily.solid_eq]; simp [fam]
   have flat : ∀ v, ⟪N, v⟫ = 0 → (R.toEuclideanLin v + K 6) 1 = (R.toEuclideanLin v + K 6) 2 := fun v hv => by
     have h3 := h1 v hv
     rw [inner_nn] at h3
@@ -197,10 +197,10 @@ theorem exists_aligned_of {ε e : ℕ} {M : Mem} (h : alignOK ε e M = true) {t 
   · rcases hi with rfl | rfl | rfl <;> refine flat _ ?_ <;>
       simp [N, cross, PiLp.inner_apply, Fin.sum_univ_three] <;> ring
   · have h3 := (hc i (List.mem_finRange _)).2
-    have h4 : (((edge M 6 i).len + 2 * ε : ℕ) : ℝ) * (1000 * D) ≤ (e - 2 * ε) * (1414 * ((spreadQ M).low : ℝ) - 1000 * D) := by
+    have h4 : (((edge M 6 i).lenBound + 2 * ε : ℕ) : ℝ) * (1000 * D) ≤ (e - 2 * ε) * (1414 * ((spreadQ M).lowerBound : ℝ) - 1000 * D) := by
       exact_mod_cast h3
-    have nX : ‖K i - K 6‖ ≤ (edge M 6 i).len := by rw [hK, ← edge_at]; exact L3.norm_at_le _ ht
-    have nP : ‖P i - P 6‖ ≤ (edge M 6 i).len + 2 * ε := by
+    have nX : ‖K i - K 6‖ ≤ (edge M 6 i).lenBound := by rw [hK, ← eval_edge]; exact AffineVec.norm_eval_le _ ht
+    have nP : ‖P i - P 6‖ ≤ (edge M 6 i).lenBound + 2 * ε := by
       have := norm_add_le ((P i - P 6) - (K i - K 6)) (K i - K 6)
       rw [sub_add_cancel] at this
       linarith [hd i]
@@ -250,19 +250,19 @@ theorem norm_Sm (v : ℝ³) : ‖Sm.toEuclideanLin v‖ = ‖v‖ := by
 
 theorem ss_ss (i : Fin 7) : ss12 (ss12 i) = i := by revert i; decide
 
-theorem oddD_neg (x : Fin 6 → ℝ) (i : Fin 7) : oddD (velA (-x)) (velB (-x)) i = -oddD (velA x) (velB x) i := by
-  ext k; fin_cases i <;> fin_cases k <;> simp [oddD, velA, velB]
+theorem oddD_neg (x : Fin 6 → ℝ) (i : Fin 7) : oddD (displacement1 (-x)) (displacement4 (-x)) i = -oddD (displacement1 x) (displacement4 x) i := by
+  ext k; fin_cases i <;> fin_cases k <;> simp [oddD, displacement1, displacement4]
 
-theorem rupert_or_mirror {c : Cube.I3} {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) {ε e : ℕ} (he : e ≤ 1000)
-    (hA : alignOK ε e (member c) = true) (hS : HalfStrong e ((member c).pt t)) {P : Fin 7 → ℝ³}
-    (hP : ∀ i, ‖P i - (member c).pt t i‖ ≤ ε) : IsRupert (univ.image P) ∨
+theorem rupert_or_mirror {c : Cube.Int3} {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) {ε e : ℕ} (he : e ≤ 1000)
+    (hA : alignOK ε e (familyCube c) = true) (hS : HalfOpensWithin e ((familyCube c).solid t)) {P : Fin 7 → ℝ³}
+    (hP : ∀ i, ‖P i - (familyCube c).solid t i‖ ≤ ε) : IsRupert (univ.image P) ∨
       ∀ i j, ⟪P (ss12 i) - P 6, P (ss12 j) - P 6⟫ = ⟪P i - P 6, P j - P 6⟫ := by
   obtain ⟨R, hR⟩ := exists_aligned_of hA ht hP
-  have hbig : ∀ i, ‖(member c).pt t i‖ ≤ 140000000 := fun i => by
+  have hbig : ∀ i, ‖(familyCube c).solid t i‖ ≤ 140000000 := fun i => by
     simp only [alignOK, Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at hA
-    exact (L3.norm_at_le _ ht).trans (by exact_mod_cast (hA.1.1.2 i (List.mem_finRange _)).1)
-  set K := (member c).pt t with hK
-  have hSK : ∀ i, Sm.toEuclideanLin (K i) = K (ss12 i) := fun i => by rw [hK, Mem.pt_eq]; exact fam_sym12 _ _ _ _ _ i
+    exact (AffineVec.norm_eval_le _ ht).trans (by exact_mod_cast (hA.1.1.2 i (List.mem_finRange _)).1)
+  set K := (familyCube c).solid t with hK
+  have hSK : ∀ i, Sm.toEuclideanLin (K i) = K (ss12 i) := fun i => by rw [hK, SolidFamily.solid_eq]; exact fam_sym12 _ _ _ _ _ i
   set Q : Fin 7 → ℝ³ := fun i => R.toEuclideanLin (P i - P 6) + K 6 with hQ
   let E : Fin 7 → ℝ³ := fun i => (1 / 2 : ℝ) • (Q i + Sm.toEuclideanLin (Q (ss12 i)))
   let O : Fin 7 → ℝ³ := fun i => (1 / 2 : ℝ) • (Q i - Sm.toEuclideanLin (Q (ss12 i)))
@@ -282,7 +282,7 @@ theorem rupert_or_mirror {c : Cube.I3} {t : Fin 3 → ℝ} (ht : ∀ i, |t i| �
     rw [e1, half]
     linarith [norm_sub_le (Q i - K i) (Sm.toEuclideanLin (Q (ss12 i)) - K i), near i, near' i]
   let x : Fin 6 → ℝ := ![-2 * O 1 0, -2 * O 1 1, -2 * O 1 2, -2 * O 4 0, -2 * O 4 1, -2 * O 4 2]
-  have hx : ∀ i, oddD (velA x) (velB x) i = -((2 : ℝ) • O i) := by
+  have hx : ∀ i, oddD (displacement1 x) (displacement4 x) i = -((2 : ℝ) • O i) := by
     have fix : ∀ i, i = 0 ∨ i = 3 ∨ i = 6 → O i = 0 := fun i hi => by
       have h1 := hR.plane i hi
       have h2 : ss12 i = i := by rcases hi with rfl | rfl | rfl <;> rfl
@@ -299,11 +299,11 @@ theorem rupert_or_mirror {c : Cube.I3} {t : Fin 3 → ℝ} (ht : ∀ i, |t i| �
     intro i
     fin_cases i
     · simp [oddD, fix 0 (by simp)]
-    · ext k; fin_cases k <;> simp [oddD, velA, x]
-    · ext k; fin_cases k <;> simp only [Fin.reduceFinMk, f2] <;> simp [oddD, velA, x, permMat_apply, ps12]
+    · ext k; fin_cases k <;> simp [oddD, displacement1, x]
+    · ext k; fin_cases k <;> simp only [Fin.reduceFinMk, f2] <;> simp [oddD, displacement1, x, permMat_apply, ps12]
     · simp [oddD, fix 3 (by simp)]
-    · ext k; fin_cases k <;> simp [oddD, velB, x]
-    · ext k; fin_cases k <;> simp only [Fin.reduceFinMk, f5] <;> simp [oddD, velB, x, permMat_apply, ps12]
+    · ext k; fin_cases k <;> simp [oddD, displacement4, x]
+    · ext k; fin_cases k <;> simp only [Fin.reduceFinMk, f5] <;> simp [oddD, displacement4, x, permMat_apply, ps12]
     · simp [oddD, fix 6 (by simp)]
   have hxn : x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 + x 5 ^ 2 ≤ (3 * e : ℝ) ^ 2 := by
     have h1 : x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 + x 5 ^ 2 = 4 * nq (O 1) + 4 * nq (O 4) := by
@@ -320,8 +320,8 @@ theorem rupert_or_mirror {c : Cube.I3} {t : Fin 3 → ℝ} (ht : ∀ i, |t i| �
   · right
     have h1 : ∀ i, O i = 0 := fun i => by
       have h2 := hx i
-      have h3 : oddD (velA x) (velB x) i = 0 := by
-        rw [h0]; ext k; fin_cases i <;> fin_cases k <;> simp [oddD, velA, velB]
+      have h3 : oddD (displacement1 x) (displacement4 x) i = 0 := by
+        rw [h0]; ext k; fin_cases i <;> fin_cases k <;> simp [oddD, displacement1, displacement4]
       rw [h3] at h2
       exact (smul_eq_zero.mp (neg_eq_zero.mp h2.symm)).resolve_left (by norm_num)
     have h2 : ∀ i, Q (ss12 i) = Sm.toEuclideanLin (Q i) := fun i => by
@@ -338,15 +338,15 @@ theorem rupert_or_mirror {c : Cube.I3} {t : Fin 3 → ℝ} (ht : ∀ i, |t i| �
   obtain ⟨u, hS⟩ := hS
   rcases le_total 0 (u.form x) with hu | hu
   · obtain ⟨w, W, T', C, s, hw, hW, hV, hC, hG⟩ := hS x h0 hu hxn
-    have ev : ∀ i, velo K O W T' i = vl K x W T' i := fun i => by simp only [velo, vl, hx]; abel
+    have ev : ∀ i, velo K O W T' i = velocity K x W T' i := fun i => by simp only [velo, velocity, hx]; abel
     refine back ?_
     have := isRupert_of_bounds (K := K) (E := E) (O := O) (S := Sm) Sm_orth (σ := ss12) (fun i => by
       rw [hEO, hEO', ss_ss]) he' rfl hbig hE hO hw hW (fun i => by rw [ev]; exact hV i) hC (fun i => by rw [ev]; exact hG i)
     simpa only [hEO] using this
   · obtain ⟨w, W, T', C, s, hw, hW, hV, hC, hG⟩ := hS (-x) (neg_ne_zero.mpr h0)
       (by rw [map_neg]; linarith) (by simpa using hxn)
-    have ev : ∀ i, velo K (fun i => -O i) W T' i = vl K (-x) W T' i := fun i => by
-      simp only [velo, vl, oddD_neg, hx, smul_neg]; abel
+    have ev : ∀ i, velo K (fun i => -O i) W T' i = velocity K (-x) W T' i := fun i => by
+      simp only [velo, velocity, oddD_neg, hx, smul_neg]; abel
     have := isRupert_of_bounds (K := K) (E := E) (O := fun i => -O i) (S := Sm) Sm_orth (σ := ss12) (fun i => by
       rw [← sub_eq_add_neg, sub_neg_eq_add, hEO, hEO', Sm_Sm]) he' rfl hbig hE (fun i => by rw [norm_neg]; exact hO i) hw hW
       (fun i => by rw [ev]; exact hV i) hC (fun i => by rw [ev]; exact hG i)
@@ -477,9 +477,9 @@ theorem exists_symmetry {P : Fin 7 → ℝ³} (h1 : ∀ i j, ⟪P (ss12 i) - P 6
 /-! ## The results -/
 
 /-- Near a solid of the family that has all bounds, only solids with the symmetry can be Noperts. -/
-theorem near_of_strong {ε e : ℕ} (he : e ≤ 1000) (hA : ∀ c ∈ centres, alignOK ε e (member c) = true)
-    {c : Cube.I3} (hc : c ∈ centres) {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) (hS : HalfStrong e ((member c).pt t)) {P : Fin 7 → ℝ³}
-    (hP : ∀ i, ‖P i - (member c).pt t i‖ ≤ ε) : IsRupert (univ.image P) ∨
+theorem near_of_halfOpensWithin {ε e : ℕ} (he : e ≤ 1000) (hA : ∀ c ∈ cubeCenters, alignOK ε e (familyCube c) = true)
+    {c : Cube.Int3} (hc : c ∈ cubeCenters) {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) (hS : HalfOpensWithin e ((familyCube c).solid t)) {P : Fin 7 → ℝ³}
+    (hP : ∀ i, ‖P i - (familyCube c).solid t i‖ ≤ ε) : IsRupert (univ.image P) ∨
       ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (P i) (π k) = g (P j) k := by
   have hA := hA c hc
   -- the solid turned by a third of a turn
@@ -487,9 +487,9 @@ theorem near_of_strong {ε e : ℕ} (he : e ≤ 1000) (hA : ∀ c ∈ centres, a
   have hpr : permMat pr ∈ Matrix.orthogonalGroup (Fin 3) ℝ := permMat_orth (by decide)
   have npr : ∀ v, ‖(permMat pr).toEuclideanLin v‖ = ‖v‖ := fun v => by
     rw [@norm_eq_sqrt_real_inner, inner_pr, ← @norm_eq_sqrt_real_inner]
-  have hP' : ∀ i, ‖P' i - (member c).pt t i‖ ≤ ε := fun i => by
-    have h1 : (member c).pt t i = (permMat pr).toEuclideanLin ((member c).pt t (sr2 i)) := by
-      rw [Mem.pt_eq, ← fam_sr]; congr 1; revert i; decide
+  have hP' : ∀ i, ‖P' i - (familyCube c).solid t i‖ ≤ ε := fun i => by
+    have h1 : (familyCube c).solid t i = (permMat pr).toEuclideanLin ((familyCube c).solid t (sr2 i)) := by
+      rw [SolidFamily.solid_eq, ← fam_sr]; congr 1; revert i; decide
     rw [h1, ← map_sub, npr]; exact hP _
   rcases rupert_or_mirror ht he hA hS hP with h | h1
   · exact .inl h
@@ -504,43 +504,44 @@ theorem near_of_strong {ε e : ℕ} (he : e ≤ 1000) (hA : ∀ c ∈ centres, a
     exact h3
   simp only [alignOK, Bool.and_eq_true, decide_eq_true_eq] at hA
   obtain ⟨⟨-, hF⟩, hU⟩ := hA
-  have co : ∀ i k, |P i k - (member c).pt t i k| ≤ ε := fun i k => by
-    have := (PiLp.norm_apply_le (P i - (member c).pt t i) k).trans (hP i)
+  have co : ∀ i k, |P i k - (familyCube c).solid t i k| ≤ ε := fun i k => by
+    have := (PiLp.norm_apply_le (P i - (familyCube c).solid t i) k).trans (hP i)
     simpa using this
   have a0 := abs_le.mp (co 0 0); have a1 := abs_le.mp (co 1 0); have a2 := abs_le.mp (co 2 0); have a6 := abs_le.mp (co 6 0)
-  rw [Mem.pt_eq] at a0 a1 a2 a6
+  rw [SolidFamily.solid_eq] at a0 a1 a2 a6
   simp [fam] at a0 a1 a2 a6
   refine exists_symmetry h1 h2' (fun h => ?_) (fun h => ?_)
-  · have h3 := L4.low_le (edge (member c) 0 1).x ht
+  · have h3 := AffineFn.lowerBound_le (edge (familyCube c) 0 1).x ht
     have h4 : ((2 * ε : ℤ) : ℝ) < _ := (Int.cast_lt (R := ℝ).mpr hF).trans_le h3
-    have h5 : (edge (member c) 0 1).x.ev t = (member c).b.ev t - (member c).a.ev t := by
-      simp only [edge, Mem.x, L4.sub, L4.ev]; push_cast; ring
+    have h5 : (edge (familyCube c) 0 1).x.eval t = (familyCube c).b.eval t - (familyCube c).a.eval t := by
+      simp only [edge, SolidFamily.vertex, AffineFn.sub, AffineFn.eval]; push_cast; ring
     rw [h5] at h4
     push_cast at h4
     have h6 : P 0 0 = P 1 0 := by rw [h]
     linarith
-  · let U : L4 := ⟨(edge (member c) 6 0).x.p + 2 * (edge (member c) 6 0).y.p, (edge (member c) 6 0).x.q + 2 * (edge (member c) 6 0).y.q,
-      (edge (member c) 6 0).x.r + 2 * (edge (member c) 6 0).y.r, (edge (member c) 6 0).x.s + 2 * (edge (member c) 6 0).y.s⟩
-    have h3 := L4.low_le U ht
+  · let U : AffineFn := ⟨(edge (familyCube c) 6 0).x.p + 2 * (edge (familyCube c) 6 0).y.p, (edge (familyCube c) 6 0).x.q + 2 * (edge (familyCube c) 6 0).y.q,
+      (edge (familyCube c) 6 0).x.r + 2 * (edge (familyCube c) 6 0).y.r, (edge (familyCube c) 6 0).x.s + 2 * (edge (familyCube c) 6 0).y.s⟩
+    have h3 := AffineFn.lowerBound_le U ht
     have h4 : ((6 * ε : ℤ) : ℝ) < _ := (Int.cast_lt (R := ℝ).mpr hU).trans_le h3
-    have h5 : U.ev t = (member c).a.ev t + 2 * (member c).b.ev t - 3 * (member c).h.ev t := by
-      simp only [U, edge, Mem.x, L4.sub, L4.ev]; push_cast; ring
+    have h5 : U.eval t = (familyCube c).a.eval t + 2 * (familyCube c).b.eval t - 3 * (familyCube c).h.eval t := by
+      simp only [U, edge, SolidFamily.vertex, AffineFn.sub, AffineFn.eval]; push_cast; ring
     rw [h5] at h4
     push_cast at h4
     have h6 : (P 0 - P 6 + (P 1 - P 6) + (P 2 - P 6)) 0 = 0 := by rw [h]; rfl
     simp only [PiLp.add_apply, PiLp.sub_apply] at h6
     linarith
 
-theorem mem_centres : ∀ c ∈ MinimalityExtra.septopertFamilyCubes, (⟨c.1, c.2.1, c.2.2⟩ : Cube.I3) ∈ centres := by decide +kernel
+theorem mem_cubeCenters : ∀ c ∈ MinimalityExtra.septopertFamilyCubes, (⟨c.1, c.2.1, c.2.2⟩ : Int3) ∈ cubeCenters := by decide +kernel
 
+/-- A solid of the family, as a solid of a cube. -/
 theorem familyMember_eq (c : ℤ × ℤ × ℤ) (p : Fin 3 → ℝ) : MinimalityExtra.septopertFamilyMember p =
-    (member ⟨c.1, c.2.1, c.2.2⟩).pt ![(p 0 - c.1) / 16, (p 1 - c.2.1) / 16, (p 2 - c.2.2) / 16] := by
-  rw [Mem.pt_eq]
-  funext j; ext k
-  fin_cases j <;> fin_cases k <;> simp [MinimalityExtra.septopertFamilyMember, fam, member, L4.ev] <;> ring
+    (familyCube ⟨c.1, c.2.1, c.2.2⟩).solid ![(p 0 - c.1) / 16, (p 1 - c.2.1) / 16, (p 2 - c.2.2) / 16] := by
+  rw [solid_familyCube]
+  congr 1; funext i; fin_cases i <;> simp [Int3.coord] <;> ring
 
-theorem _root_.MinimalityExtra.septopertFamilyIsUniqueWithin120_of_strong
-    (hS : ∀ c ∈ centres, ∀ t : Fin 3 → ℝ, (∀ i, |t i| ≤ 1) → HalfStrong 800 ((member c).pt t)) :
+/-- `SeptopertFamilyIsUniqueWithin120` follows from `HalfOpensWithin 800` for all solids of the 49 cubes. -/
+theorem _root_.MinimalityExtra.septopertFamilyIsUniqueWithin120_of_halfOpensWithin
+    (hS : ∀ c ∈ cubeCenters, ∀ t : Fin 3 → ℝ, (∀ i, |t i| ≤ 1) → HalfOpensWithin 800 ((familyCube c).solid t)) :
     MinimalityExtra.SeptopertFamilyIsUniqueWithin120 := by
   intro c hc p hp w hw
   have ht : ∀ i, |(![(p 0 - c.1) / 16, (p 1 - c.2.1) / 16, (p 2 - c.2.2) / 16] : Fin 3 → ℝ) i| ≤ 1 := by
@@ -549,20 +550,20 @@ theorem _root_.MinimalityExtra.septopertFamilyIsUniqueWithin120_of_strong
     rw [abs_le]
     fin_cases i <;> simp <;> constructor <;> linarith
   rw [familyMember_eq c p] at hw
-  exact near_of_strong (ε := 120) (e := 800) (by norm_num) alignOK_centres (mem_centres c hc) ht
-    (by exact_mod_cast hS _ (mem_centres c hc) _ ht) (by exact_mod_cast hw)
+  exact near_of_halfOpensWithin (ε := 120) (e := 800) (by norm_num) alignOK_cubeCenters (mem_cubeCenters c hc) ht
+    (by exact_mod_cast hS _ (mem_cubeCenters c hc) _ ht) (by exact_mod_cast hw)
 
 /-- The bound without a size follows. -/
 theorem _root_.MinimalityExtra.septopertFamilyIsLocallyUnique_of_within (h : MinimalityExtra.SeptopertFamilyIsUniqueWithin120) :
     MinimalityExtra.SeptopertFamilyIsLocallyUnique :=
   ⟨120, by norm_num, fun c hc p hp w hw => h c hc p hp w fun i => (hw i).le⟩
 
-theorem centre_le : ∀ c ∈ MinimalityExtra.septopertFamilyCubes, |c.1| ≤ 80 ∧ |c.2.1| ≤ 80 := by decide +kernel
+theorem abs_center_le : ∀ c ∈ MinimalityExtra.septopertFamilyCubes, |c.1| ≤ 80 ∧ |c.2.1| ≤ 80 := by decide +kernel
 
 theorem dist_member_le {c : ℤ × ℤ × ℤ} (hc : c ∈ MinimalityExtra.septopertFamilyCubes) {t : Fin 3 → ℝ} (h0 : |t 0 - c.1| ≤ 16)
     (h1 : |t 1 - c.2.1| ≤ 16) :
     dist (MinimalityExtra.septopertFamilyMember t 0) (MinimalityExtra.septopertFamilyMember t 1) ≤ 240000000 := by
-  obtain ⟨b0, b1⟩ := centre_le c hc
+  obtain ⟨b0, b1⟩ := abs_center_le c hc
   have b0 : |(c.1 : ℝ)| ≤ 80 := by exact_mod_cast b0
   have b1 : |(c.2.1 : ℝ)| ≤ 80 := by exact_mod_cast b1
   rw [abs_le] at *

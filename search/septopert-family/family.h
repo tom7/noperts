@@ -27,7 +27,7 @@ using vec3 = yocto::vec<double, 3>;
 
 // Six numbers: a displacement of the vertices 1 and 4 (three coordinates
 // each), or a linear form on such displacements. See Displacement.
-using Row = std::array<int64_t, 6>;
+using Form = std::array<int64_t, 6>;
 using Ray = std::array<Int, 6>;
 using Vec6 = std::array<double, 6>;
 
@@ -43,10 +43,10 @@ using Center = std::array<int, 3>;
 // The 49 cubes that the theorem is about have these centers and half side 16.
 const std::vector<Center> &Centers();
 
-// The parameters with |x - center[0]| <= half[0], and so on.
+// The parameters with |x - center[0]| <= radius[0], and so on.
 struct Box {
   Center center;
-  std::array<int, 3> half;
+  std::array<int, 3> radius;
   auto operator<=>(const Box &other) const = default;
 };
 

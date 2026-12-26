@@ -21,7 +21,7 @@ namespace {
 using Uint = unsigned __int128;
 using Wide = _BitInt(256);
 
-// The constants of the Lean checker: bounds for the length of a view, for the
+// The constants of the test in Lean: bounds for the length of a view, for the
 // distance of a vertex from 0, and from its place in the center of the box.
 constexpr int64_t MIN_VIEW = 9950, MAX_VIEW = 10050;
 constexpr int64_t RADIUS = 140000000, SPREAD = 2300000;
@@ -34,9 +34,9 @@ int Log2(Uint n) {
     63 - std::countl_zero((uint64_t)n | 1);
 }
 
-// The function rootUp of the Lean checker: a number whose square is at least
+// The function sqrtUp of the test in Lean: a number whose square is at least
 // n, by Newton's method.
-Uint RootUp(Uint n) {
+Uint SqrtUp(Uint n) {
   Uint g = Uint(1) << (Log2(n) / 2 + 1);
   for (int k = 0; k < 3; k++) g = (g + n / g) / 2 + 1;
   return g;
@@ -202,8 +202,8 @@ std::optional<RuleTest> RuleTest::Make(const Solids &solids,
       map[q][i] = Entry(rule, q, i);
       for (int t = 0; t < 4; t++) sum[i / 3][t > 0] += Square(map[q][i][t]);
     }
-  const Uint omega0 = RootUp(sum[0][0]), omega1 = RootUp(3 * sum[0][1]);
-  const Uint omega = omega0 + omega1, tau1 = RootUp(3 * sum[1][1]);
+  const Uint omega0 = SqrtUp(sum[0][0]), omega1 = SqrtUp(3 * sum[0][1]);
+  const Uint omega = omega0 + omega1, tau1 = SqrtUp(3 * sum[1][1]);
   const Int scale = Int(1) << (27 + rule.a), scale_t = Int(1) << 27;
   if (omega * (LENGTH * 2048) > (Uint)scale) return std::nullopt;
 
@@ -227,7 +227,7 @@ std::optional<RuleTest> RuleTest::Make(const Solids &solids,
         s += Square(x[0]);
       }
     }
-    speed[c] = RootUp(s);
+    speed[c] = SqrtUp(s);
   }
   const Uint change =
     (omega1 * RADIUS + omega0 * SPREAD + tau1 * (Uint)scale_t) * MAX_VIEW;
@@ -256,7 +256,7 @@ std::optional<RuleTest> RuleTest::Make(const Solids &solids,
     const Affine3 normal = Cross(rule.dir, Edge(solids, side.a, side.b));
     Uint length2 = 0;
     for (const Affine &x : normal) length2 += Square(x[0]);
-    const Uint length = RootUp(length2) + 2 * SPREAD * MAX_VIEW;
+    const Uint length = SqrtUp(length2) + 2 * SPREAD * MAX_VIEW;
     const Int kappa =
       omega * (MOVE + 3) * (length + MAX_VIEW * drift) +
       drift * speed[side.c] + 1;
@@ -289,8 +289,8 @@ std::optional<RuleTest> RuleTest::Make(const Solids &solids,
       }
     }
     for (size_t i = 0; i < one3.size(); i++) {
-      test.rows.emplace_back();
-      for (int q = 0; q < 6; q++) test.rows.back()[q] = out[q][i];
+      test.speeds.emplace_back();
+      for (int q = 0; q < 6; q++) test.speeds.back()[q] = out[q][i];
       test.ones.push_back((int)one3[i]);
       test.kappas.push_back(kappa);
     }
@@ -300,18 +300,18 @@ std::optional<RuleTest> RuleTest::Make(const Solids &solids,
   for (Int kappa : test.kappas)
     test.losses.push_back((float)((double)kappa * unit));
   for (int q = 0; q < 6; q++)
-    for (size_t i = 0; i < test.rows.size(); i++)
-      test.real_rows[q].push_back(
-          (float)((double)test.rows[i][q] * unit / test.ones[i]));
+    for (size_t i = 0; i < test.speeds.size(); i++)
+      test.real_speeds[q].push_back(
+          (float)((double)test.speeds[i][q] * unit / test.ones[i]));
   return test;
 }
 
 bool RuleTest::Serves(const Ray &y) const {
   Int sum = 0;
   for (Int x : y) sum += x < 0 ? -x : x;
-  for (size_t i = 0; i < rows.size(); i++) {
+  for (size_t i = 0; i < speeds.size(); i++) {
     Wide value = -(Wide)kappas[i] * (Wide)sum * ones[i];
-    for (int q = 0; q < 6; q++) value += (Wide)rows[i][q] * (Wide)y[q];
+    for (int q = 0; q < 6; q++) value += (Wide)speeds[i][q] * (Wide)y[q];
     if (value < 0) return false;
   }
   return true;
@@ -334,14 +334,14 @@ bool RuleTest::Serves(const std::vector<Ray> &rays) const {
 double RuleTest::Rate(const Vec6 &y) const {
   const float size = (float)L1(y);
   float least = 1e9;
-  const size_t n = rows.size();
+  const size_t n = speeds.size();
   for (size_t start = 0; start < n; start += 64) {
     float value[64];
     for (int i = 0; i < 64; i++) value[i] = -losses[start + i] * size;
     for (int q = 0; q < 6; q++) {
       const float yq = (float)y[q];
-      const float *row = real_rows[q].data() + start;
-      for (int i = 0; i < 64; i++) value[i] += row[i] * yq;
+      const float *speed = real_speeds[q].data() + start;
+      for (int i = 0; i < 64; i++) value[i] += speed[i] * yq;
     }
     for (int i = 0; i < 64; i++) least = std::min(least, value[i]);
   }
@@ -351,13 +351,13 @@ double RuleTest::Rate(const Vec6 &y) const {
 RuleTest::Form RuleTest::WorstForm(const Vec6 &y) const {
   Form worst;
   double least = 1e9;
-  for (size_t i = 0; i < rows.size(); i++) {
+  for (size_t i = 0; i < speeds.size(); i++) {
     double s = -losses[i] * L1(y);
-    for (int q = 0; q < 6; q++) s += real_rows[q][i] * y[q];
+    for (int q = 0; q < 6; q++) s += real_speeds[q][i] * y[q];
     if (s >= least) continue;
     least = s;
     worst.loss = losses[i];
-    for (int q = 0; q < 6; q++) worst.value[q] = real_rows[q][i];
+    for (int q = 0; q < 6; q++) worst.value[q] = real_speeds[q][i];
   }
   return worst;
 }

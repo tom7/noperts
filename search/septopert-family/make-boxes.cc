@@ -42,7 +42,7 @@ static const std::vector<Box> BOXES = {
 
 static bool Contains(const Box &box, const Center &cube) {
   for (int k = 0; k < 3; k++)
-    if (std::abs(cube[k] - box.center[k]) + 16 > box.half[k]) return false;
+    if (std::abs(cube[k] - box.center[k]) + 16 > box.radius[k]) return false;
   return true;
 }
 
