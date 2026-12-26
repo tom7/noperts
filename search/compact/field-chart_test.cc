@@ -137,6 +137,23 @@ static void TestLeaf() {
   }
 }
 
+// The leaf has to be correct for each solid.
+static void TestSeveralSolids() {
+  FieldCharts charts = Cube();
+  const FieldChart &chart = charts.charts[0];
+  // Twice the cube.
+  std::vector<FieldPolyVec> twice;
+  for (const FieldPolyVec &v : charts.vertices) {
+    twice.push_back(Scale(v, FieldPoly(2)));
+  }
+  charts.more_vertices = {twice};
+  CHECK(TestFieldLeaf(charts, chart, chart.root, Turned()));
+  // Now the outer vertex of a contact isn't extreme.
+  twice[2][1] = FieldPoly(-1);
+  charts.more_vertices.push_back(twice);
+  CHECK(!TestFieldLeaf(charts, chart, chart.root, Turned()));
+}
+
 static void TestMultipliers() {
   const FieldCharts charts = Cube();
   const FieldChart &chart = charts.charts[0];
@@ -209,6 +226,7 @@ int main(int argc, char **argv) {
 
   TestTurn();
   TestLeaf();
+  TestSeveralSolids();
   TestMultipliers();
   TestDirection();
   TestRegion();

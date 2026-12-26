@@ -28,7 +28,10 @@ Bits PackFieldTree(const FieldCharts &charts, const FieldChart &chart);
 // function: its arguments are v0 and r0 (see FieldLeanForm), the parameters
 // times these numbers, the sizes (`Dims`), and the regions. If a region needs
 // theta, the function has to know its inequalities, and the last argument is
-// `true`. The first part of the module's name is the namespace.
+// `true`. The module's name without the last part is the namespace. If the
+// charts are for several solids, the module also has to define `others`, the
+// vertices of all solids except the first one; the function has those of the
+// first one, and a bound for the coordinates of all of them.
 std::string FieldChartsForLean(const std::string &module_name,
                                const std::string &function,
                                const FieldCharts &charts);

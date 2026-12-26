@@ -72,9 +72,9 @@ struct Chart {
   std::vector<Skip> skips;
   int num_open = 0;
 
-  // |q|^2, and |q|^2 R v for each vertex v.
+  // |q|^2, and |q|^2 R v for each vertex v of each solid.
   Polynomial norm;
-  std::vector<PolyVec> turned;
+  std::vector<std::vector<PolyVec>> turned;
   // For a mirror, the condition of the cell is that this isn't negative.
   Polynomial cell;
 };
@@ -90,7 +90,9 @@ struct Solid {
   Element rule;
   double theta = 0.0;
   std::vector<Element> corners;
-  std::vector<PolyVec> vertices, basis;
+  // The leaves have to be correct for each of the solids.
+  std::vector<std::vector<PolyVec>> solids;
+  std::array<PolyVec, 3> basis;
 
   Element Product(const Element &a, const Element &b) const {
     std::vector<BigRat> product(2 * degree - 1, BigRat(0));
@@ -418,14 +420,23 @@ struct Reader {
       CHECK(solid.corners.back()[0] == 1) << "A corner has to begin with 1.";
       End();
     }
-    while (NextIs("vertex")) {
-      Begin("vertex");
-      solid.vertices.push_back(ReadVector());
-      End();
-    }
-    for (int i = 0; i < 3; i++) {
+    do {
+      if (!solid.solids.empty()) {
+        Begin("solid");
+        End();
+      }
+      std::vector<PolyVec> &vertices = solid.solids.emplace_back();
+      while (NextIs("vertex")) {
+        Begin("vertex");
+        vertices.push_back(ReadVector());
+        End();
+      }
+      CHECK(vertices.size() == solid.solids[0].size()) <<
+        "The solids have different numbers of vertices.";
+    } while (NextIs("solid"));
+    for (PolyVec &b : solid.basis) {
       Begin("basis");
-      solid.basis.push_back(ReadVector());
+      b = ReadVector();
       End();
     }
     // This is for Lean.
@@ -464,8 +475,8 @@ struct Reader {
       while (NextIs("contact")) {
         Begin("contact");
         Contact contact;
-        contact.inner = Int((int)solid.vertices.size());
-        contact.outer = Int((int)solid.vertices.size());
+        contact.inner = Int((int)solid.solids[0].size());
+        contact.outer = Int((int)solid.solids[0].size());
         contact.power = Int(MAX_POWER + 1);
         for (BigRat &x : contact.c) x = Number();
         leaf.contacts.push_back(contact);
@@ -533,15 +544,18 @@ static void Prepare(const Solid &solid, Chart *chart) {
   const Polynomial qq = solid.Product(q, q), uu = solid.Dot(u, u);
   const Polynomial two = solid.Constant(BigRat(2));
   chart->norm = solid.Sum(qq, uu);
-  for (const PolyVec &v : solid.vertices) {
-    // (q^2 - |u|^2) v + 2 (u.v) u + 2 q (u x v)
-    const PolyVec along =
-      solid.Scale(solid.Product(two, solid.Dot(u, v)), u);
-    const PolyVec across =
-      solid.Scale(solid.Product(two, q), solid.Cross(u, v));
-    chart->turned.push_back(
-        solid.Sum(solid.Scale(solid.Difference(qq, uu), v),
-                  solid.Sum(along, across)));
+  for (const std::vector<PolyVec> &vertices : solid.solids) {
+    std::vector<PolyVec> &turned = chart->turned.emplace_back();
+    for (const PolyVec &v : vertices) {
+      // (q^2 - |u|^2) v + 2 (u.v) u + 2 q (u x v)
+      const PolyVec along =
+        solid.Scale(solid.Product(two, solid.Dot(u, v)), u);
+      const PolyVec across =
+        solid.Scale(solid.Product(two, q), solid.Cross(u, v));
+      turned.push_back(
+          solid.Sum(solid.Scale(solid.Difference(qq, uu), v),
+                    solid.Sum(along, across)));
+    }
   }
   if (chart->mirror.has_value()) {
     // |m|^2 q^2 |n|^2 - (q (n.m) + u.(m x n))^2
@@ -554,9 +568,10 @@ static void Prepare(const Solid &solid, Chart *chart) {
   }
 }
 
-// Returns the reason if the leaf isn't correct.
+// Returns the reason if the leaf isn't correct for solid number k.
 static std::optional<std::string> TestLeaf(
-    const Solid &solid, const Chart &chart, const Leaf &leaf) {
+    const Solid &solid, const Chart &chart, const Leaf &leaf, int k) {
+  const std::vector<PolyVec> &vertices = solid.solids[k];
   Polynomial value;
   std::map<int, std::array<BigRat, 3>> sums;
   bool nonzero = false;
@@ -570,15 +585,15 @@ static std::optional<std::string> TestLeaf(
     }
     // The direction in the plane of the shadows.
     const PolyVec h = solid.Cross(chart.view, c);
-    const PolyVec &outer = solid.vertices[contact.outer];
-    for (const PolyVec &other : solid.vertices) {
+    const PolyVec &outer = vertices[contact.outer];
+    for (const PolyVec &other : vertices) {
       const Polynomial support = solid.Dot(h, solid.Difference(outer, other));
       if (!solid.IsNonnegative(support, leaf.box)) {
         return std::format("vertex {} isn't extreme", contact.outer);
       }
     }
     const PolyVec difference =
-      solid.Difference(chart.turned[contact.inner],
+      solid.Difference(chart.turned[k][contact.inner],
                        solid.Scale(chart.norm, outer));
     value = solid.Sum(value, solid.Product(solid.Variable(0, contact.power),
                                            solid.Dot(h, difference)));
@@ -658,8 +673,10 @@ int main(int argc, char **argv) {
   ParallelComp((int64_t)jobs.size(), [&](int64_t job) {
     const auto &[c, i] = jobs[job];
     const Leaf &leaf = charts[c].leaves[i];
-    const std::optional<std::string> reason =
-      TestLeaf(solid, charts[c], leaf);
+    std::optional<std::string> reason;
+    for (int k = 0; k < (int)solid.solids.size() && !reason.has_value(); k++) {
+      reason = TestLeaf(solid, charts[c], leaf, k);
+    }
     if (!reason.has_value()) return;
     const std::lock_guard<std::mutex> lock(mutex);
     num_wrong++;
@@ -667,6 +684,9 @@ int main(int argc, char **argv) {
           reason.value());
   }, threads);
 
+  if (solid.solids.size() > 1) {
+    Print("For each solid between {} solids:\n", solid.solids.size());
+  }
   Print("{} charts, {} leaves, {} in a region, {} open, {} wrong\n",
         charts.size(), jobs.size(), num_skips, num_open, num_wrong);
   if (charts.empty() || num_open > 0 || num_wrong > 0) {

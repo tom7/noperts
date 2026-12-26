@@ -28,6 +28,12 @@ FieldPolyVec FieldCharts::InBasis(const Int3 &c) const {
   return sum;
 }
 
+std::vector<std::vector<FieldPolyVec>> FieldCharts::AllVertices() const {
+  std::vector<std::vector<FieldPolyVec>> solids = {vertices};
+  solids.insert(solids.end(), more_vertices.begin(), more_vertices.end());
+  return solids;
+}
+
 BigInt ParameterScale(const std::vector<FieldParameter> &parameters,
                       bool of_view) {
   BigInt scale(1);
@@ -97,37 +103,28 @@ std::optional<int> FindRegion(const Field &field, const FieldChart &chart,
   return std::nullopt;
 }
 
-bool TestFieldLeaf(const FieldCharts &charts, const FieldChart &chart,
-                   const ChartBox &box, const FieldWitness &witness) {
+// The conditions that depend on the vertices.
+static bool TestSolid(const FieldCharts &charts, const FieldChart &chart,
+                      const std::vector<FieldPolyVec> &vertices,
+                      const ChartBox &box, const FieldWitness &witness) {
   auto Nonnegative = [&](const FieldPoly &p) {
     return IsNonnegative(AtCorners(charts.field, p), box);
   };
 
-  std::map<int, Vec<BigInt>> sums;
   FieldPoly total;
   const FieldPoly norm = NormSquared(chart);
   for (const FieldContact &contact : witness.contacts) {
-    if (contact.power < 0 || contact.power > MAX_FIELD_POWER) return false;
-    auto [it, fresh] = sums.try_emplace(
-        contact.power, Vec<BigInt>{BigInt(0), BigInt(0), BigInt(0)});
-    for (int i = 0; i < 3; i++) it->second[i] += contact.c[i];
-
     const FieldPolyVec direction =
       Cross(chart.view, charts.InBasis(contact.c));
-    const FieldPolyVec &outer = charts.vertices[contact.outer];
-    for (const FieldPolyVec &v : charts.vertices) {
+    const FieldPolyVec &outer = vertices[contact.outer];
+    for (const FieldPolyVec &v : vertices) {
       if (!Nonnegative(Dot(direction, outer - v))) return false;
     }
     FieldPoly value = Dot(direction,
-                          Turn(chart, charts.vertices[contact.inner]) -
+                          Turn(chart, vertices[contact.inner]) -
                           Scale(outer, norm));
     if (contact.power == 1) value = value * FieldPoly::Variable(0);
     total = total + value;
-  }
-  for (const auto &[power, sum] : sums) {
-    for (const BigInt &x : sum) {
-      if (x != 0) return false;
-    }
   }
 
   const auto &[l0, l1] = witness.multipliers;
@@ -138,6 +135,25 @@ bool TestFieldLeaf(const FieldCharts &charts, const FieldChart &chart,
     total = total - (FieldPoly(l0) + FieldPoly(l1) * FieldPoly::Variable(k)) *
       CellInequality(chart);
   }
-  return Nonnegative(total) &&
-    FindDirection(charts, chart, box, witness).has_value();
+  return Nonnegative(total);
+}
+
+bool TestFieldLeaf(const FieldCharts &charts, const FieldChart &chart,
+                   const ChartBox &box, const FieldWitness &witness) {
+  std::map<int, Vec<BigInt>> sums;
+  for (const FieldContact &contact : witness.contacts) {
+    if (contact.power < 0 || contact.power > MAX_FIELD_POWER) return false;
+    auto [it, fresh] = sums.try_emplace(
+        contact.power, Vec<BigInt>{BigInt(0), BigInt(0), BigInt(0)});
+    for (int i = 0; i < 3; i++) it->second[i] += contact.c[i];
+  }
+  for (const auto &[power, sum] : sums) {
+    for (const BigInt &x : sum) {
+      if (x != 0) return false;
+    }
+  }
+  for (const std::vector<FieldPolyVec> &vertices : charts.AllVertices()) {
+    if (!TestSolid(charts, chart, vertices, box, witness)) return false;
+  }
+  return FindDirection(charts, chart, box, witness).has_value();
 }

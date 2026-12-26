@@ -70,16 +70,16 @@ FieldPoly DivideByMonomial(const FieldPoly &p, const FieldPoly &m);
 // corner.
 using CornerPoly = std::vector<Poly>;
 CornerPoly AtCorners(const Field &field, const FieldPoly &p);
-// With a floating-point approximation for theta.
 // The coefficients of 1, theta, theta^2, ...
 std::vector<Poly> Parts(const Field &field, const FieldPoly &p);
 
+// With a floating-point approximation for theta.
 Poly AtTheta(const Field &field, const FieldPoly &p);
 
-// degree[i] = max(degree[i], degree of p in the variable i).
 // The least common denominator of all coefficients.
 BigInt CommonDenominator(const FieldPoly &p);
 
+// degree[i] = max(degree[i], degree of p in the variable i).
 void RaiseDegree(const FieldPoly &p, Exponents *degree);
 
 // The Bernstein coefficients on the box aren't negative.

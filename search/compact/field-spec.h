@@ -8,6 +8,9 @@
 //   field D: E            theta^D = E
 //   theta X               about this decimal number
 //   corner E0, E1, ...    D lines, rational numbers (see field-poly.h)
+//   numbers N, N, ...     optional: names for numbers in the vertices. The
+//                         solid is between those that one gets with
+//   values Q, Q, ...      the values in these lines, rational numbers
 //   vertex E, E, E        the vertices
 //   basis E, E, E         three lines
 //   view E, E, E          of all charts (see field-chart.h)

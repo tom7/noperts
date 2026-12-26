@@ -1,0 +1,323 @@
+# The charts of the snub cube and of the solids on its curve, for the
+# definitions of view and quaternion in the files that include this one. On the
+# ties mu = d, and the others are 0.
+s = x0/16
+
+# Near the curve, where the charts `tie` are used.
+region tie: mu/x0, (2*d - mu)/x0, (3*mu - 2*d)/x0, (18*mu^2 - q)/x0^2,
+  (2*mu^2 - a)/x0^2, (2*mu^2 + a)/x0^2,
+  (2*mu^2 - b)/x0^2, (2*mu^2 + b)/x0^2
+
+# The distance from the curve is x1. One of the four coordinates is the largest.
+chart tie_q
+mu = s
+q = 36*s^2*x1
+a = 4*s^2*x1*x3
+b = 4*s^2*x1*x4
+d = s + s*x1*x2
+root 0 3, 0 1/2, -1 1, -1 1, -1 1
+size x0^3*x1
+
+chart tie_xp
+mu = s
+q = 36*s^2*x1*x2
+a = 4*s^2*x1
+b = 4*s^2*x1*x3
+d = s + s*x1*x4
+root 0 3, 0 1/2, 0 1, -1 1, -1 1
+size x0^3*x1
+
+chart tie_xm
+mu = s
+q = 36*s^2*x1*x2
+a = -4*s^2*x1
+b = 4*s^2*x1*x3
+d = s + s*x1*x4
+root 0 3, 0 1/2, 0 1, -1 1, -1 1
+size x0^3*x1
+
+chart tie_yp
+mu = s
+q = 36*s^2*x1*x2
+a = 4*s^2*x1*x3
+b = 4*s^2*x1
+d = s + s*x1*x4
+root 0 3, 0 1/2, 0 1, -1 1, -1 1
+size x0^3*x1
+
+chart tie_ym
+mu = s
+q = 36*s^2*x1*x2
+a = 4*s^2*x1*x3
+b = -4*s^2*x1
+d = s + s*x1*x4
+root 0 3, 0 1/2, 0 1, -1 1, -1 1
+size x0^3*x1
+
+chart tie_zp
+mu = s
+q = 36*s^2*x1*x2
+a = 4*s^2*x1*x3
+b = 4*s^2*x1*x4
+d = s + s*x1
+root 0 3, 0 1/2, 0 1, -1 1, -1 1
+size x0^3*x1
+
+chart tie_zm
+mu = s
+q = 36*s^2*x1*x2
+a = 4*s^2*x1*x3
+b = 4*s^2*x1*x4
+d = s - s*x1
+root 0 3, 0 1/2, 0 1, -1 1, -1 1
+size x0^3*x1
+
+# Near the end of the curve, q, a and b count as squares. Here a coordinate of
+# the quaternion is the largest.
+chart one_xp
+mu = s*x1
+q = 24*s^2*x2
+a = 8/3*s^2
+b = 8/3*s^2*x3
+d = s*x4
+root 0 5/4, -1 1, 0 1, -1 1, -1 1
+size x0^3
+
+chart one_xm
+mu = s*x1
+q = 24*s^2*x2
+a = -8/3*s^2
+b = 8/3*s^2*x3
+d = s*x4
+root 0 5/4, -1 1, 0 1, -1 1, -1 1
+size x0^3
+
+chart one_yp
+mu = s*x1
+q = 24*s^2*x2
+a = 8/3*s^2*x3
+b = 8/3*s^2
+d = s*x4
+root 0 5/4, -1 1, 0 1, -1 1, -1 1
+size x0^3
+
+chart one_ym
+mu = s*x1
+q = 24*s^2*x2
+a = 8/3*s^2*x3
+b = -8/3*s^2
+d = s*x4
+root 0 5/4, -1 1, 0 1, -1 1, -1 1
+size x0^3
+
+chart one_zp
+mu = s*x1
+q = 24*s^2*x2
+a = 8/3*s^2*x3
+b = 8/3*s^2*x4
+d = s
+root 0 5/4, -1 1, 0 1, -1 1, -1 1
+size x0^3
+use tie
+
+chart one_zm
+mu = s*x1
+q = 24*s^2*x2
+a = 8/3*s^2*x3
+b = 8/3*s^2*x4
+d = -s
+root 0 5/4, -1 1, 0 1, -1 1, -1 1
+size x0^3
+
+# Here mu or q is the largest, and x2 is the size of the quaternion.
+chart two_mp_xp
+mu = s
+q = 24*s^2*x1
+a = 8/3*s^2*x2
+b = 8/3*s^2*x2*x3
+d = s*x2*x4
+root 0 5/4, 0 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_mp_xm
+mu = s
+q = 24*s^2*x1
+a = -8/3*s^2*x2
+b = 8/3*s^2*x2*x3
+d = s*x2*x4
+root 0 5/4, 0 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_mp_yp
+mu = s
+q = 24*s^2*x1
+a = 8/3*s^2*x2*x3
+b = 8/3*s^2*x2
+d = s*x2*x4
+root 0 5/4, 0 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_mp_ym
+mu = s
+q = 24*s^2*x1
+a = 8/3*s^2*x2*x3
+b = -8/3*s^2*x2
+d = s*x2*x4
+root 0 5/4, 0 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_mp_zp
+mu = s
+q = 24*s^2*x1
+a = 8/3*s^2*x2*x3
+b = 8/3*s^2*x2*x4
+d = s*x2
+root 0 5/4, 0 1, 0 1, -1 1, -1 1
+size x0^3*x2
+use tie
+
+chart two_mp_zm
+mu = s
+q = 24*s^2*x1
+a = 8/3*s^2*x2*x3
+b = 8/3*s^2*x2*x4
+d = -s*x2
+root 0 5/4, 0 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_mm_xp
+mu = -s
+q = 24*s^2*x1
+a = 8/3*s^2*x2
+b = 8/3*s^2*x2*x3
+d = s*x2*x4
+root 0 5/4, 0 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_mm_xm
+mu = -s
+q = 24*s^2*x1
+a = -8/3*s^2*x2
+b = 8/3*s^2*x2*x3
+d = s*x2*x4
+root 0 5/4, 0 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_mm_yp
+mu = -s
+q = 24*s^2*x1
+a = 8/3*s^2*x2*x3
+b = 8/3*s^2*x2
+d = s*x2*x4
+root 0 5/4, 0 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_mm_ym
+mu = -s
+q = 24*s^2*x1
+a = 8/3*s^2*x2*x3
+b = -8/3*s^2*x2
+d = s*x2*x4
+root 0 5/4, 0 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_mm_zp
+mu = -s
+q = 24*s^2*x1
+a = 8/3*s^2*x2*x3
+b = 8/3*s^2*x2*x4
+d = s*x2
+root 0 5/4, 0 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_mm_zm
+mu = -s
+q = 24*s^2*x1
+a = 8/3*s^2*x2*x3
+b = 8/3*s^2*x2*x4
+d = -s*x2
+root 0 5/4, 0 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_k_xp
+mu = s*x1
+q = 24*s^2
+a = 8/3*s^2*x2
+b = 8/3*s^2*x2*x3
+d = s*x2*x4
+root 0 5/4, -1 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_k_xm
+mu = s*x1
+q = 24*s^2
+a = -8/3*s^2*x2
+b = 8/3*s^2*x2*x3
+d = s*x2*x4
+root 0 5/4, -1 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_k_yp
+mu = s*x1
+q = 24*s^2
+a = 8/3*s^2*x2*x3
+b = 8/3*s^2*x2
+d = s*x2*x4
+root 0 5/4, -1 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_k_ym
+mu = s*x1
+q = 24*s^2
+a = 8/3*s^2*x2*x3
+b = -8/3*s^2*x2
+d = s*x2*x4
+root 0 5/4, -1 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+chart two_k_zp
+mu = s*x1
+q = 24*s^2
+a = 8/3*s^2*x2*x3
+b = 8/3*s^2*x2*x4
+d = s*x2
+root 0 5/4, -1 1, 0 1, -1 1, -1 1
+size x0^3*x2
+region corner: x1, 1 - x1, 1 - x2
+
+chart two_k_zm
+mu = s*x1
+q = 24*s^2
+a = 8/3*s^2*x2*x3
+b = 8/3*s^2*x2*x4
+d = -s*x2
+root 0 5/4, -1 1, 0 1, -1 1, -1 1
+size x0^3*x2
+
+# The region `corner` of the chart two_k_zp: mu, d or q is the largest.
+chart corner_t
+mu = s
+q = 3*s*x1
+a = 1/3*s*x1*x2*x3
+b = 1/3*s*x1*x2*x4
+d = s*x2
+root 0 5/4, 0 1/2, 0 1, -1 1, -1 1
+size x0^2*x1*x2
+
+chart corner_r
+mu = s*x2
+q = 3*s*x1
+a = 1/3*s*x1*x3
+b = 1/3*s*x1*x4
+d = s
+root 0 5/4, 0 1/2, 0 1, -1 1, -1 1
+size x0^2*x1
+
+chart corner_p
+mu = 2*s*x1
+q = 3*s
+a = 5/12*s*x2*x3
+b = 5/12*s*x2*x4
+d = 2*s*x2
+root 0 25/32, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2

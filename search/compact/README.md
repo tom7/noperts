@@ -84,6 +84,10 @@ and they allow other fits with contact.
 * `field-verify.cc` checks a certificate again, without code from the search. It doesn't check that the charts cover a region; only the proof in Lean does.
 * `field-pack.h`, `field-lean.cc` write a certificate for Lean, in the format of `FieldTree.lean`.
 * `snub-cube.sh` finds everything for the snub cube again, and writes the files for Lean.
+  `charts/snub-cube-curve.field` has the solids on a curve through the snub cube. Their coordinates are combinations of seven numbers with rational coefficients, and
+  near the snub cube they are between seven rational solids that have the same ties. Each leaf has to be correct for all seven (`numbers` and `values` in
+  `field-spec.h`), and then it is correct for every solid between them, so the coefficients are rational here. The search from the start takes too long for these
+  solids; it begins with the trees of the snub cube (`-start`), and all of their 138 leaves are correct.
 * `deltoidal-hexecontahedron-charts.sh` does this for the charts of the deltoidal hexecontahedron, in 1.5 minutes with 8 threads. They use a mirror and its condition for
   the cell, and `exact-program.h` finds the equations that hold because the golden ratio is irrational: if `a + b θ = 0` for rational `a` and `b`, then both are 0.
 

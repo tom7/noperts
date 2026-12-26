@@ -76,10 +76,15 @@ struct Writer {
       for (const BigRat &x : corner) Number(x);
       Append("\n");
     }
-    for (const FieldPolyVec &v : charts.vertices) {
-      Append("vertex");
-      Vector(v);
-      Append("\n");
+    bool first = true;
+    for (const std::vector<FieldPolyVec> &solid : charts.AllVertices()) {
+      if (!first) Append("solid\n");
+      first = false;
+      for (const FieldPolyVec &v : solid) {
+        Append("vertex");
+        Vector(v);
+        Append("\n");
+      }
     }
     for (const FieldPolyVec &v : charts.basis) {
       Append("basis");
@@ -265,6 +270,16 @@ struct Parser {
     return sum;
   }
 
+  std::vector<FieldPolyVec> Vertices() {
+    std::vector<FieldPolyVec> vertices;
+    while (NextIs("vertex")) {
+      Begin("vertex");
+      vertices.push_back(Vector());
+      End();
+    }
+    return vertices;
+  }
+
   void Header() {
     Field &field = charts.field;
     static constexpr int MAX_DEGREE = 8;
@@ -281,10 +296,13 @@ struct Parser {
       End();
     }
     field.Check();
-    while (NextIs("vertex")) {
-      Begin("vertex");
-      charts.vertices.push_back(Vector());
+    charts.vertices = Vertices();
+    while (NextIs("solid")) {
+      Begin("solid");
       End();
+      charts.more_vertices.push_back(Vertices());
+      CHECK(charts.more_vertices.back().size() == charts.vertices.size()) <<
+        "The solids have different numbers of vertices.";
     }
     for (FieldPolyVec &v : charts.basis) {
       Begin("basis");

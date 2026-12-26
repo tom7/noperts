@@ -18,6 +18,10 @@
 //   for one of the contacts, n x c isn't 0 where x0 > lo0, since the
 //     determinant of n, c and a basis vector is positive (or negative) there.
 //
+// The first three conditions are linear in the vertices, and nothing else
+// depends on them. So if a leaf passes the test for several solids, then its
+// contacts also work for every solid between these solids.
+//
 // So no pose of the box with x0 > lo0 is a passage. If the chart has a mirror
 // vector m, the pose is in the cell of the solid's symmetries, where
 //
@@ -142,19 +146,25 @@ struct FieldCharts {
   FieldLeanForm lean_form;
   // Constants.
   std::vector<FieldPolyVec> vertices;
+  // If the solid is only known to be between several solids, then these are the
+  // vertices of the others, in the same order. The leaves have to pass the test
+  // for each of them. The search for the contacts only uses the first solid.
+  std::vector<std::vector<FieldPolyVec>> more_vertices;
   std::array<FieldPolyVec, 3> basis;
   std::vector<FieldChart> charts;
 
   // c1 b1 + c2 b2 + c3 b3
   FieldPolyVec InBasis(const Int3 &c) const;
+  // `vertices` and `more_vertices`.
+  std::vector<std::vector<FieldPolyVec>> AllVertices() const;
 };
 
-// |q|^2
 // The common denominator of the parameters for the view (v0), or of those for
 // the quaternion (r0).
 BigInt ParameterScale(const std::vector<FieldParameter> &parameters,
                       bool of_view);
 
+// |q|^2
 FieldPoly NormSquared(const FieldChart &chart);
 // N(v)
 FieldPolyVec Turn(const FieldChart &chart, const FieldPolyVec &v);
