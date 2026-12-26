@@ -25,20 +25,14 @@ theorem qsq_nonneg (q₀ : ℝ) (u : Fin 3 → ℝ) : 0 ≤ qsq q₀ u := by
   simp only [dotProduct, Fin.sum_univ_three]
   nlinarith [sq_nonneg q₀, mul_self_nonneg (u 0), mul_self_nonneg (u 1), mul_self_nonneg (u 2)]
 
-/-- **The general leaf for passages.** The directions and the weights may depend on the pose. The bounds `M k` of the outer supports need not
-be sharp. -/
+/-- **The general leaf.** The directions and the weights may depend on the pose. The bounds `M k` of the outer supports need not be sharp. For a fit, the inner side is at most
+the outer side; here it is larger, unless `u = 0`. -/
 theorem good_of_contacts {ι : Type*} [Fintype ι] {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ}
     (d : ι → Fin 3 → ℝ) (lam M : ι → ℝ) (s : ι → J)
-    (hn : ∀ k, d k ⬝ᵥ n = 0) (hlam : ∀ k, 0 ≤ lam k) (hbal : ∑ k, lam k • d k = 0) (hpos : ∃ k, 0 < lam k ∧ d k ≠ 0)
-    (hM : ∀ k j, d k ⬝ᵥ V j ≤ M k)
-    (hw : qsq q₀ u * ∑ k, lam k * M k ≤ ∑ k, lam k * (d k ⬝ᵥ turn q₀ u (V (s k)))) : Good V n q₀ u := by
-  intro hP
+    (hn : ∀ k, d k ⬝ᵥ n = 0) (hlam : ∀ k, 0 ≤ lam k) (hbal : ∑ k, lam k • d k = 0) (hM : ∀ k j, d k ⬝ᵥ V j ≤ M k)
+    (hw : qsq q₀ u * ∑ k, lam k * M k + u ⬝ᵥ u ≤ ∑ k, lam k * (d k ⬝ᵥ turn q₀ u (V (s k)))) : Good V n q₀ u := by
+  rintro ⟨τ, h⟩
   have hq := qsq_nonneg q₀ u
-  obtain ⟨τ, h⟩ := hP
-  have hlt : ∀ k, d k ≠ 0 → d k ⬝ᵥ turn q₀ u (V (s k)) + d k ⬝ᵥ τ < qsq q₀ u * M k := by
-    intro k hk
-    obtain ⟨j, hj⟩ := h (d k) (hn k) hk (s k)
-    exact hj.trans_le (mul_le_mul_of_nonneg_left (hM k j) hq)
   have hle : ∀ k, d k ⬝ᵥ turn q₀ u (V (s k)) + d k ⬝ᵥ τ ≤ qsq q₀ u * M k := by
     intro k
     by_cases hk : d k = 0
@@ -46,18 +40,17 @@ theorem good_of_contacts {ι : Type*} [Fintype ι] {n : Fin 3 → ℝ} {q₀ : �
       rw [hk, zero_dotProduct] at this ⊢
       rw [zero_dotProduct, add_zero]
       exact mul_nonneg hq this
-    · exact (hlt k hk).le
-  have hsum : ∑ k, lam k * (d k ⬝ᵥ turn q₀ u (V (s k)) + d k ⬝ᵥ τ) < ∑ k, lam k * (qsq q₀ u * M k) := by
-    obtain ⟨k, hk, hk0⟩ := hpos
-    exact Finset.sum_lt_sum (fun k _ => mul_le_mul_of_nonneg_left (hle k) (hlam k))
-      ⟨k, Finset.mem_univ k, mul_lt_mul_of_pos_left (hlt k hk0) hk⟩
+    · obtain ⟨j, hj⟩ := h (d k) (hn k) hk (s k)
+      exact hj.trans (mul_le_mul_of_nonneg_left (hM k j) hq)
+  have hsum := Finset.sum_le_sum fun k (_ : k ∈ Finset.univ) => mul_le_mul_of_nonneg_left (hle k) (hlam k)
   have h0 : ∑ k, lam k * (d k ⬝ᵥ τ) = 0 := by
     have : ∑ k, lam k * (d k ⬝ᵥ τ) = (∑ k, lam k • d k) ⬝ᵥ τ := by simp [sum_dotProduct, smul_dotProduct]
     rw [this, hbal, zero_dotProduct]
   have h1 : ∑ k, lam k * (qsq q₀ u * M k) = qsq q₀ u * ∑ k, lam k * M k := by
     rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _ => by ring
   simp only [mul_add, Finset.sum_add_distrib, h0, add_zero, h1] at hsum
-  exact absurd hw (not_le.mpr hsum)
+  refine dotProduct_self_eq_zero.mp (le_antisymm (by linarith) ?_)
+  exact Finset.sum_nonneg fun i _ => mul_self_nonneg _
 
 variable [Fintype J] (V)
 
@@ -99,7 +92,7 @@ theorem not_fits_of_gap_pos {ι : Type*} [Fintype ι] {n : Fin 3 → ℝ} {q₀ 
   linarith
 
 /-- The identity isn't a passage: a vertex that is extreme in the direction `d` doesn't move, for `d` and for `-d`. -/
-theorem good_identity (n : Fin 3 → ℝ) (q₀ : ℝ) : Good V n q₀ 0 := by
+theorem not_passage_identity (n : Fin 3 → ℝ) (q₀ : ℝ) : ¬ Passage V n q₀ 0 := by
   rintro ⟨τ, h⟩
   have key : ∀ d : Fin 3 → ℝ, d ⬝ᵥ n = 0 → d ≠ 0 → d ⬝ᵥ τ < 0 := by
     intro d hn hd
@@ -116,6 +109,14 @@ theorem good_identity (n : Fin 3 → ℝ) (q₀ : ℝ) : Good V n q₀ 0 := by
   have h2 := key (-d) (by rw [neg_dotProduct, hn, neg_zero]) (neg_ne_zero.mpr hd)
   rw [neg_dotProduct] at h2
   linarith
+
+omit [Nonempty J] [Fintype J] in
+theorem good_identity (n : Fin 3 → ℝ) (q₀ : ℝ) : Good V n q₀ 0 := fun _ => rfl
+
+theorem Good.not_passage {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ} (h : Good V n q₀ u) : ¬ Passage V n q₀ u := by
+  intro hp
+  rw [h hp.fits] at hp
+  exact not_passage_identity n q₀ hp
 
 /-- The support function is sublinear. -/
 theorem H_sum_le {κ : Type*} (S : Finset κ) (w : κ → ℝ) (hw : ∀ i ∈ S, 0 ≤ w i) (d : κ → Fin 3 → ℝ) :

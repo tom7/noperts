@@ -17,10 +17,10 @@ namespace CompactTetOct
 
 open Compact Compact.Local
 
-/-- No pose of the regions is a passage. -/
+/-- In the regions, the identity is the only fit. -/
 theorem regionOK : ∀ R ∈ regions, RegionOK tetOct.vert R .td := by
   simp only [regions, List.forall_mem_singleton]
-  exact Tetra.TestsM.regionOK ⟨cM_1, cM_20, cM_22⟩
+  exact testsM.regionOK
 
 /-- **The solid with these ten vertices does not have Rupert's property.** -/
 theorem isNopert_tetOct : IsNopert tetOct.verts := isNopert_of_covered_td tetOct hasSymmetry_tetOct regionOK (check_sound check_0)

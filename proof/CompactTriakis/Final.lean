@@ -19,7 +19,7 @@ namespace CompactTriakis
 
 open Compact
 
-/-- No pose of the region M is a passage. -/
+/-- In the region M, the identity is the only fit. -/
 theorem regionOK_M : RegionOK triakis.vert regionM .td := testsM.regionOK
 
 /-- **The triakis tetrahedron does not have Rupert's property.** -/

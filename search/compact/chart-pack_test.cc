@@ -111,11 +111,11 @@ static Chart SomeChart(const std::string &solid, const std::string &family) {
 }
 
 static void TestLeafBits() {
-  CHECK(LeafBits(Pair(1, 0, 0)) == 1);
+  CHECK(LeafBits(Pair(1, 0, 0), 1) == 1);
   // The largest number is stored, and doesn't fit; or only its negative.
-  CHECK(LeafBits(Pair(4, 0, 0)) == 3);
-  CHECK(LeafBits(Pair(-4, 0, 0)) == 2);
-  CHECK(LeafBits(Pair(5, 0, 0)) == 3);
+  CHECK(LeafBits(Pair(4, 0, 0), 1) == 3);
+  CHECK(LeafBits(Pair(-4, 0, 0), 1) == 2);
+  CHECK(LeafBits(Pair(5, 0, 0), 1) == 3);
 }
 
 static void TestLeaves() {

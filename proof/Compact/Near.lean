@@ -46,11 +46,9 @@ theorem good_of_noFit {P : Solid} {D : Dat} {sides : List (V3 × V3 × V3)} (hro
     refine le_of_mul_le_mul_left ?_ hs
     rw [← cayleyMatrix_mulVec, dotProduct_smul, smul_eq_mul] at hj
     rw [dotProduct_add, dotProduct_smul, smul_eq_mul, mul_add, mul_inv_cancel_left₀ hs.ne']
-    exact hj.le.trans (mul_le_mul_of_nonneg_left (hb j) hs.le)
+    exact hj.trans (mul_le_mul_of_nonneg_left (hb j) hs.le)
   obtain ⟨h0, h1, h2⟩ := cayley_eq_zero_of_fitShift one_pos h hu (rows_of_fitShift hv hrows hu hfit)
-  have : u = 0 := by funext i; fin_cases i <;> assumption
-  subst this
-  exact good_identity n 1 ⟨τ, hτ⟩
+  funext i; fin_cases i <;> assumption
 
 end Compact
 

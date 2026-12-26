@@ -269,11 +269,11 @@ structure Symmetry.Reduces (S : Symmetry) : Prop where
   /-- The quaternions of the cell are in the charts. -/
   chart : ∀ {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ}, 0 < qsq q₀ u → Cell S.walls n q₀ u → InChart S.charts q₀ u
 
-/-- **Each pose is equivalent to one in the domain of the checker.** The relative rotation there is `act ![1, p, q] (g R gᵀ) h`, for two symmetries `g` and `h`. -/
+/-- **Each pose is equivalent to one in the domain of the checker.** The view there is a multiple of `g n`, and the relative rotation is `act ![1, p, q] (g R gᵀ) h`, for two symmetries `g` and `h`. -/
 theorem exists_pose (hS : S.Reduces) (hV : S.Acts V) (hr : Homogeneous r) {n : Fin 3 → ℝ} (hn : n ≠ 0) {R : Matrix (Fin 3) (Fin 3) ℝ}
     (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM r V n R) :
-    ∃ g ∈ S.mats, ∃ h ∈ S.mats, ∃ p q : ℝ, (S.low : ℝ) ≤ q ∧ q ≤ p ∧ p ≤ 1 ∧ ∃ c < S.charts, ∃ x y z : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ |z| ≤ 1 ∧
-      Cell S.walls ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧ Inside r V ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧
+    ∃ g ∈ S.mats, ∃ h ∈ S.mats, ∃ p q : ℝ, (∃ l : ℝ, l • (real g *ᵥ n) = ![1, p, q]) ∧ (S.low : ℝ) ≤ q ∧ q ≤ p ∧ p ≤ 1 ∧ ∃ c < S.charts, ∃ x y z : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ |z| ≤ 1 ∧
+      Cell S.walls ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧ Inside r V ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧ 0 < qsq (tq c 1 x y z) (uv c 1 x y z) ∧
       qsq (tq c 1 x y z) (uv c 1 x y z) • act ![1, p, q] (real g * R * (real g)ᵀ) h = turnMat (tq c 1 x y z) (uv c 1 x y z) := by
   obtain ⟨g, hg, l, p, q, hl, hq, hqp, hp, hv⟩ := hS.view n hn
   have h1 := (h.move hV hg).smul hl
@@ -286,7 +286,7 @@ theorem exists_pose (hS : S.Reduces) (hV : S.Acts V) (hr : Homogeneous r) {n : F
   obtain ⟨c, hc, x, y, z, hx, hy, hz, ⟨m, e1, e2⟩, hpos, hQ⟩ := (hS.chart hpos hcell).pose hpos hQ
   have hcell := hcell.scale 1 m
   rw [one_smul, e1, e2] at hcell
-  exact ⟨g, hg, k, hk, p, q, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, (h1.act hV hk).inside hr hpos hQ, hQ⟩
+  exact ⟨g, hg, k, hk, p, q, ⟨l, hv⟩, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, (h1.act hV hk).inside hr hpos hQ, hpos, hQ⟩
 
 /-! ### The two groups -/
 

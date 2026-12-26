@@ -1,76 +1,35 @@
-# The search for the compact certificates of the Septopert family, and the
-# programs that check them and write them for Lean. The rules for cc-lib and for
-# the programs that use it are those of the other solids (../common/common.mk).
+# The certificates of the main covers of the Septopert family. The rules for
+# cc-lib and for the programs that use it are those of the other solids
+# (../common/common.mk).
 
-default : local mkcert.exe mklocal.exe vcert.exe exact-check_test.exe local-cert_test.exe chart-pack_test.exe
+default : mkcert.exe
 
 all : default
 
 include ../common/common.mk
 
-# For solid.cc, which reads ../compact/solids/*.txt.
+# There are no unit tests.
+TESTS :=
+
 COMPACT := ../compact
-vpath %.cc $(COMPACT)
-
-TESTS := exact-check_test local-cert_test chart-pack_test
-
-CXXFLAGS+=-I$(COMPACT)
-
-# local.cc uses gmpxx, and nothing from cc-lib. Another compiler can round
-# differently in the linear programs, and then the search finds other
-# certificates; these are the flags that the charts were made with.
-SEARCH_CXX=g++
-SEARCH_CXXFLAGS=-std=gnu++20 -O3 -march=native
-SEARCH_LFLAGS=-lgmpxx -lgmp -lpthread
 
 # Only what is needed here.
-CC_LIB_OBJECTS=$(CC_LIB)/util.o $(CC_LIB)/ansi.o $(CC_LIB)/arcfour.o $(CC_LIB)/base/logging.o $(CC_LIB)/base/stringprintf.o $(CC_LIB)/bignum/big.o $(CC_LIB)/bignum/big-numbers.o $(CC_LIB)/bignum/polynomial.o
-
-COMPACT_OBJECTS=mkcert.o mklocal.o vcert.o chart-pack.o chart-pack_test.o local-cert.o local-cert_test.o exact-check.o exact-check_test.o
-$(COMPACT_OBJECTS) : $(wildcard *.h) $(COMPACT)/solid.h
-
-local : local.cc chart.h lp.h makefile
-	@$(SEARCH_CXX) $(SEARCH_CXXFLAGS) $< -o $@ $(SEARCH_LFLAGS)
-	@echo -n "!"
+CC_LIB_OBJECTS=$(CC_LIB)/util.o $(CC_LIB)/ansi.o $(CC_LIB)/base/logging.o $(CC_LIB)/base/stringprintf.o
 
 mkcert.exe : mkcert.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
-mklocal.exe : mklocal.o local-cert.o chart-pack.o solid.o $(CC_LIB_OBJECTS)
-	@$(CXX) $^ -o $@ $(LFLAGS)
-	@echo -n "!"
-
-vcert.exe : vcert.o exact-check.o solid.o $(CC_LIB_OBJECTS)
-	@$(CXX) $^ -o $@ $(LFLAGS)
-	@echo -n "!"
-
-exact-check_test.exe : exact-check_test.o exact-check.o $(CC_LIB_OBJECTS)
-	@$(CXX) $^ -o $@ $(LFLAGS)
-	@echo -n "!"
-
-local-cert_test.exe : local-cert_test.o local-cert.o $(CC_LIB_OBJECTS)
-	@$(CXX) $^ -o $@ $(LFLAGS)
-	@echo -n "!"
-
-chart-pack_test.exe : chart-pack_test.o chart-pack.o $(CC_LIB_OBJECTS)
-	@$(CXX) $^ -o $@ $(LFLAGS)
-	@echo -n "!"
-
 # Find the certificates of a solid, and check them.
-septopert septopert-m12 septopert-m18 septopert-classic : default
-	@$(MAKE) -s -C $(COMPACT) search.exe verify.exe
+septopert septopert-m12 septopert-m18 septopert-classic :
+	@$(MAKE) -s -C $(COMPACT) search.exe verify.exe charts.exe chart-verify.exe
 	./search.sh $@
+	cd $(COMPACT) && ./charts.sh search $@
 
 # Check the certificates of all solids, and write the files for Lean.
 lean : default
-	@$(MAKE) -s -C $(COMPACT) verify.exe
+	@$(MAKE) -s -C $(COMPACT) verify.exe chart-verify.exe chart-lean.exe
 	./write-lean.sh
+	cd $(COMPACT) && ./charts.sh lean
 
-# The rule in common.mk removes the objects and *.exe.
-clean : clean-search
-
-clean-search :
-	rm -f local
-
-.PHONY : septopert septopert-m12 septopert-m18 septopert-classic lean clean-search
+.PHONY : septopert septopert-m12 septopert-m18 septopert-classic lean
