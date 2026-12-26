@@ -134,11 +134,12 @@ class LeafLP {
 
   // The prices are a point of the original program:
   double minus_margin = 0.0;
-  std::vector<Vec3> point_c;
+  // By coordinate, for the vertices of the support.
+  Coefficients<MAX_VERTICES> point_c = {};
   std::array<double, NUM_VIEW_CORNERS> point_h = {};
   // The outer vertices with the maximum, for each view and vertex of the
   // support.
-  std::array<std::vector<int>, NUM_VIEW_CORNERS> best_outer;
+  std::array<std::array<int64_t, MAX_VERTICES>, NUM_VIEW_CORNERS> best_outer;
 
   int64_t num_solved = 0;
 };

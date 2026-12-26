@@ -61,7 +61,7 @@ class Rollout {
 
   const Info &GetInfo(const Box &box);
   // An axis shorter than the longest one divided by max_ratio isn't split.
-  static bool CanSplit(const Box &box, int axis, double max_ratio);
+  bool CanSplit(const Box &box, int axis, double max_ratio) const;
   double TreeSize(const Box &box, int level, int depth);
   int FindAxis(const Box &box, int level, int depth);
   void WriteTree(const Box &box, int depth, Bits *out);
