@@ -11,7 +11,7 @@ defaultTargets = [
   # Septopert Classic
   "CompactSeptopertClassic",
   # Chipped M18
-  "ChippedM18", "constructChippedM18", "checkChippedM18Cap", "checkChippedM18Arc",
+  "CompactChippedM18",
   # Eight and nine faces
   "checkEightFaceNopertFar", "checkNineFacesFar",
   # Snub dodecahedron
@@ -252,22 +252,7 @@ buildType = "release"
 
 [[lean_lib]]
 name = "ChippedM18"
-globs = ["ChippedM18", "ChippedM18.+"]
-
-[[lean_exe]]
-name = "constructChippedM18"
-root = "constructChippedM18"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkChippedM18Cap"
-root = "checkChippedM18Cap"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkChippedM18Arc"
-root = "checkChippedM18Arc"
-buildType = "release"
+globs = ["ChippedM18.+"]
 
 [[lean_lib]]
 name = "NineFaces"

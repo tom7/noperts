@@ -10,7 +10,6 @@ whatever data it writes.
   `contacts5d`, `cert5d`, `rows5d`, `solve5d`, `search5d`, `pack5d`, ...),
   `codebdd`, the diagnostics and renderings, the unit tests,
   and the build rules (`common.mk`).
-- [`chipped-m18/`](chipped-m18/): the Chipped M18's search (`chipped-m18/rebuild.sh`).
 - [`dh/`](dh/): the deltoidal hexecontahedron's search (`dh/rebuild.sh`).
 
 - [`numerical-checks/`](numerical-checks/): checks of facts about the solids
