@@ -18,14 +18,6 @@ open scoped Matrix
 
 namespace Symmetry
 
-/-- The rotations of the cube. The fourfold axes have 29 / 70 instead of `√2 - 1`, which is a little weaker. -/
-def cube : Symmetry where
-  walls := [.turn (1, 1, 1), .turn (-1, 1, 1), .turn (1, -1, 1), .turn (1, 1, -1), .turn (70, 0, 0) 29, .turn (0, 70, 0) 29, .turn (0, 0, 70) 29]
-  small := by decide
-  sorted := true
-  low := 0
-  charts := 1
-
 /-- The rotations of the cube as matrices: the permutations of the coordinates times their signs, with an even number of changes of the sign. -/
 def cubeList : List (Matrix (Fin 3) (Fin 3) ℤ) := signs.flatMap fun d =>
   [!![1, 0, 0; 0, 1, 0; 0, 0, 1], !![0, 1, 0; 0, 0, 1; 1, 0, 0], !![0, 0, 1; 1, 0, 0; 0, 1, 0],

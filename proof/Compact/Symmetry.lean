@@ -141,6 +141,14 @@ def icosaFull : Symmetry where
   rows := icosa.rows
   charts := 1
 
+/-- The rotations of the cube. The fourfold axes have 29 / 70 instead of `√2 - 1`, which is a little weaker. -/
+def cube : Symmetry where
+  walls := [.turn (1, 1, 1), .turn (-1, 1, 1), .turn (1, -1, 1), .turn (1, 1, -1), .turn (70, 0, 0) 29, .turn (0, 70, 0) 29, .turn (0, 0, 70) 29]
+  small := by decide
+  sorted := true
+  low := 0
+  charts := 1
+
 /-- The rotations around the `z`-axis by multiples of a fifth of a turn. There are three view charts, like without symmetries, and this is the domain in chart `i`: the coordinates are
 shifted `i` times. In the coordinates of the solid, the inequality is `|40 u_z| ≤ 13 |q₀|`, and the views have `0 ≤ z` and `11 |y| ≤ 8 x`. No view of chart 1 is in the domain. -/
 def c5 (i : Nat) : Symmetry where
