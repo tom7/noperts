@@ -72,6 +72,8 @@ struct Leaf {
   int kind = 0;
   int region = 0;
   std::vector<int64_t> multipliers;
+  // Number of the upper bound for sqrt(2) |n|.
+  int slope = 0;
   // For all vertices.
   std::vector<std::array<int64_t, 3>> c;
 };
@@ -222,8 +224,7 @@ class TreeReader {
         for (size_t i = 0; i < num; i++) {
           leaf.multipliers.push_back(used[i] ? Signed(width) : 0);
         }
-        // This is for a bound that isn't needed here.
-        Number(4);
+        leaf.slope = (int)Number(4);
       }
       const int num = (int)problem.vertices.size();
       std::vector<bool> used;
@@ -341,6 +342,15 @@ static bool AtLeastRoot(const BigInt &a, const BigInt &b, const BigInt &c) {
   return a >= 0 && a * a >= b * b * c;
 }
 
+// The checker in Lean has no square roots; the leaf tells which upper bound for
+// 2 ONE^2 sqrt(2 nn) it uses. (By the inequality between the arithmetic and the
+// geometric mean this is a bound for any slope.)
+static BigInt RootBound(int slope, const BigInt &nn) {
+  const int64_t a = 6656 + 320 * slope;
+  const int64_t one2 = int64_t{ONE} * ONE;
+  return BigInt(2 * a) * nn + BigInt(one2) * BigInt(one2 / a + 1);
+}
+
 static bool CorrectWitness(const Problem &problem,
                            const std::vector<Vector> &vertices,
                            const Leaf &leaf) {
@@ -410,7 +420,11 @@ static bool CorrectWitness(const Problem &problem,
           roots = roots + BigInt::Abs(weight) * t_size * BigInt(ONE);
         }
       }
-      if (!AtLeastRoot(value, roots, BigInt(2) * DotProduct(n, n))) {
+      const BigInt nn = DotProduct(n, n);
+      if (!AtLeastRoot(value, roots, BigInt(2) * nn)) return false;
+      // The same with the bound, which is what Lean checks.
+      if (BigInt(2 * int64_t{ONE} * ONE) * value <
+          roots * RootBound(leaf.slope, nn)) {
         return false;
       }
     }
