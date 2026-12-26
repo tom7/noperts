@@ -1,10 +1,8 @@
 // Cones of displacements in six dimensions, by inequalities and extreme rays,
 // in exact integers.
 //
-// This repeats the double description of the Lean checker (`St.clip` in
-// proof/MinimalityExtra/FamilyCubeCheck.lean) step by step, so that both find
-// the rays in the same order. The files depend on this: they hold one motion
-// for each ray, but not the rays.
+// This is the double description of the Lean checker
+// (proof/SeptopertFamilyWithin/Check.lean).
 
 #ifndef _NOPERT_CONE_H
 #define _NOPERT_CONE_H

@@ -1,4 +1,4 @@
-# Build rules shared by the makefiles of the Septopert family's searches and of
+# Build rules shared by the makefiles of ../septopert-family and of
 # ../compact-septopert, which include this file and then list their targets.
 
 CC_LIB := ../../cc-lib

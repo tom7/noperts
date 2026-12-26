@@ -9,7 +9,7 @@ namespace family {
 
 namespace {
 
-// Longer rays are given up. (This leaves room for MotionWorks.)
+// Longer rays are given up.
 constexpr double MAX_LENGTH = 0x1p66;
 
 Int Gcd(Int a, Int b) {

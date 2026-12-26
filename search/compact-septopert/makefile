@@ -1,6 +1,6 @@
 # The certificates of the main covers of the Septopert family and of the Chipped
-# M18. The rules for cc-lib and for the programs that use it are those of the
-# other solids (../common/common.mk).
+# M18. The rules for cc-lib and for the programs that use it are in
+# ../common/common.mk.
 
 default : mkcert.exe
 

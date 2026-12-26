@@ -2,8 +2,7 @@ module
 
 public import MathlibSubset
 public import MinimalityExtra
-public import MinimalityExtra.FamilyCubes
-public import MinimalityExtra.FamilyCubeMarginSound
+public import MinimalityExtra.FamilyCubeBounds
 public import MinimalityExtra.FamilyDomain
 
 /-!
@@ -14,10 +13,10 @@ A solid `P` is given whose vertices are within `ε` of a solid `K` of the family
 * `exists_align`: a small rotation turns the plane of three vertices into the mirror plane.  After it, the vertices 0, 3 and 6 of
   `P` lie in the mirror plane of `K`, and all vertices are within `e` of `K`, where `e` is about `7 ε` (`alignOK`).
 * `rupert_or_mirror`: now the odd part of `P` is a displacement of the vertices 1, 2, 4 and 5.  If it is 0, `P` has the mirror.  If not,
-  the checked tables and `Bound.isRupert_of_bounds` give a passage.
+  `HalfStrong` and `Bound.isRupert_of_bounds` give a passage.
 * `exists_symmetry`: two mirrors give the symmetry of a triangular pyramid.
-* `near_of_tables`: the result for one solid. Then the two theorems of `MinimalityExtra.lean`, with the hypothesis `CubeTablesValidFor 800`,
-  which the program `checkSeptopertFamilyWithin` checks.
+* `near_of_strong`: the result for one solid.  Then the two theorems of `MinimalityExtra.lean`, if all solids of the 49 cubes satisfy
+  `HalfStrong 800`.  `SeptopertFamilyWithin` proves this.
 -/
 
 @[expose] public section
@@ -45,7 +44,7 @@ theorem exists_align {n N : ℝ³} (hn : ‖n‖ = 1) (hc : 0 < ⟪n, N⟫) : �
     have : nq (cross N n) = (N 0 ^ 2 + N 1 ^ 2 + N 2 ^ 2) * (n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2) - (n 0 * N 0 + n 1 * N 1 + n 2 * N 2) ^ 2 := by
       simp [nq, cross]; ring
     rw [this, hnn, hNN, hcc]; ring
-  have hqz : nq z = s⁻¹ ^ 2 * (‖N‖ ^ 2 - c ^ 2) := by rw [← hq, hz]; simp [nq]; ring
+  have hqz : nq z = s⁻¹ ^ 2 * (‖N‖ ^ 2 - c ^ 2) := by rw [← hq, hz]; simp [nq]; ring_nf
   have hk : 0 < 1 + nq z := by unfold nq; positivity
   refine ⟨R, hR, fun v hv => ?_, fun v => ?_⟩
   · have e1 : ⟪n, ev z v + (2 : ℝ) • cross z v⟫ = (1 - nq z) * ⟪n, v⟫ + 2 * ⟪z, v⟫ * ⟪n, z⟫ + 2 * ⟪cross n z, v⟫ := by
@@ -85,6 +84,10 @@ theorem exists_align {n N : ℝ³} (hn : ‖n‖ = 1) (hc : 0 < ⟪n, N⟫) : �
       _ = 2 * s⁻¹ * (‖cross n N‖ * ‖v‖) := by rw [h4]; ring
       _ ≤ c⁻¹ * (‖cross n N‖ * ‖v‖) := mul_le_mul_of_nonneg_right h5 (by positivity)
       _ = _ := by ring
+
+/-- `(c - a) (b - h) + (d - b) (h - a)`; it is not 0 if the vertices 0, 3 and 6 are not on a line. -/
+def spreadQ (M : Mem) : Q10 :=
+  (⟨M.c.sub M.a, M.d.sub M.b, ⟨0, 0, 0, 0⟩⟩ : L3).dot ⟨M.b.sub M.h, M.h.sub M.a, ⟨0, 0, 0, 0⟩⟩
 
 /-- The numbers of a cube that the alignment needs: within `ε` before, within `e` after it. -/
 def alignOK (ε e : Nat) (M : Mem) : Bool :=
@@ -159,7 +162,8 @@ theorem exists_aligned_of {ε e : ℕ} {M : Mem} (h : alignOK ε e M = true) {t 
       simp only [L4.sub, L4.ev]; push_cast; ring
     have e1 : √2 * g * (√2)⁻¹ = g := by field_simp
     ext k
-    fin_cases k <;> simp only [N₀, hK, Mem.pt_eq, nn] <;> simp [fam, cross, e1] <;> rw [e0] <;> ring
+    fin_cases k <;> simp only [N₀, hK, Mem.pt_eq, nn] <;> simp [fam, cross, e1] <;> rw [e0]
+    ring
   have hG' : (0 : ℝ) < 1414 * ((spreadQ M).low : ℝ) - 1000 * D := by exact_mod_cast hG
   have hlow : (0 : ℝ) < (spreadQ M).low := by
     have : (0 : ℝ) ≤ D := by positivity
@@ -249,8 +253,8 @@ theorem ss_ss (i : Fin 7) : ss12 (ss12 i) = i := by revert i; decide
 theorem oddD_neg (x : Fin 6 → ℝ) (i : Fin 7) : oddD (velA (-x)) (velB (-x)) i = -oddD (velA x) (velB x) i := by
   ext k; fin_cases i <;> fin_cases k <;> simp [oddD, velA, velB]
 
-theorem rupert_or_mirror {c : Cube.I3} {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) {ε e : ℕ} (he0 : 0 < e) (he : e ≤ 1000)
-    (hA : alignOK ε e (member c) = true) {u : V6} {T : FTree} (hT : cubeSizeOK e c u T = true) {P : Fin 7 → ℝ³}
+theorem rupert_or_mirror {c : Cube.I3} {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) {ε e : ℕ} (he : e ≤ 1000)
+    (hA : alignOK ε e (member c) = true) (hS : HalfStrong e ((member c).pt t)) {P : Fin 7 → ℝ³}
     (hP : ∀ i, ‖P i - (member c).pt t i‖ ≤ ε) : IsRupert (univ.image P) ∨
       ∀ i j, ⟪P (ss12 i) - P 6, P (ss12 j) - P 6⟫ = ⟪P i - P 6, P j - P 6⟫ := by
   obtain ⟨R, hR⟩ := exists_aligned_of hA ht hP
@@ -331,15 +335,16 @@ theorem rupert_or_mirror {c : Cube.I3} {t : Fin 3 → ℝ} (ht : ∀ i, |t i| �
     have h5 : ∀ i, Sm.toEuclideanLin (Q i) - K 6 = Sm.toEuclideanLin (Q i - K 6) := fun i => by rw [map_sub, h4]
     rw [h3, h3, h2, h2, h5, h5, inner_Sm]
   left
+  obtain ⟨u, hS⟩ := hS
   rcases le_total 0 (u.form x) with hu | hu
-  · obtain ⟨w, W, T', C, s, hw, hW, hV, hC, hG⟩ := Strong.of_cubeSizeOK he0 hT h0 hu hxn ht
+  · obtain ⟨w, W, T', C, s, hw, hW, hV, hC, hG⟩ := hS x h0 hu hxn
     have ev : ∀ i, velo K O W T' i = vl K x W T' i := fun i => by simp only [velo, vl, hx]; abel
     refine back ?_
     have := isRupert_of_bounds (K := K) (E := E) (O := O) (S := Sm) Sm_orth (σ := ss12) (fun i => by
       rw [hEO, hEO', ss_ss]) he' rfl hbig hE hO hw hW (fun i => by rw [ev]; exact hV i) hC (fun i => by rw [ev]; exact hG i)
     simpa only [hEO] using this
-  · obtain ⟨w, W, T', C, s, hw, hW, hV, hC, hG⟩ := Strong.of_cubeSizeOK he0 hT (neg_ne_zero.mpr h0)
-      (by rw [map_neg]; linarith) (by simpa using hxn) ht
+  · obtain ⟨w, W, T', C, s, hw, hW, hV, hC, hG⟩ := hS (-x) (neg_ne_zero.mpr h0)
+      (by rw [map_neg]; linarith) (by simpa using hxn)
     have ev : ∀ i, velo K (fun i => -O i) W T' i = vl K (-x) W T' i := fun i => by
       simp only [velo, vl, oddD_neg, hx, smul_neg]; abel
     have := isRupert_of_bounds (K := K) (E := E) (O := fun i => -O i) (S := Sm) Sm_orth (σ := ss12) (fun i => by
@@ -471,11 +476,11 @@ theorem exists_symmetry {P : Fin 7 → ℝ³} (h1 : ∀ i j, ⟪P (ss12 i) - P 6
 
 /-! ## The results -/
 
-theorem near_of_tables {ε e : ℕ} (he0 : 0 < e) (he : e ≤ 1000) (hA : ∀ c ∈ centres, alignOK ε e (member c) = true)
-    (hT : CubeTablesValidFor e) {c : Cube.I3} (hc : c ∈ centres) {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) {P : Fin 7 → ℝ³}
+/-- Near a solid of the family that has all bounds, only solids with the symmetry can be Noperts. -/
+theorem near_of_strong {ε e : ℕ} (he : e ≤ 1000) (hA : ∀ c ∈ centres, alignOK ε e (member c) = true)
+    {c : Cube.I3} (hc : c ∈ centres) {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) (hS : HalfStrong e ((member c).pt t)) {P : Fin 7 → ℝ³}
     (hP : ∀ i, ‖P i - (member c).pt t i‖ ≤ ε) : IsRupert (univ.image P) ∨
       ∃ g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³, ∀ (π : Equiv.Perm (Fin 3)) (i : Fin 7), ∃ j, ∀ k, g (P i) (π k) = g (P j) k := by
-  obtain ⟨u, T, hT⟩ := hT c hc
   have hA := hA c hc
   -- the solid turned by a third of a turn
   let P' : Fin 7 → ℝ³ := fun j => (permMat pr).toEuclideanLin (P (sr2 j))
@@ -486,9 +491,9 @@ theorem near_of_tables {ε e : ℕ} (he0 : 0 < e) (he : e ≤ 1000) (hA : ∀ c 
     have h1 : (member c).pt t i = (permMat pr).toEuclideanLin ((member c).pt t (sr2 i)) := by
       rw [Mem.pt_eq, ← fam_sr]; congr 1; revert i; decide
     rw [h1, ← map_sub, npr]; exact hP _
-  rcases rupert_or_mirror ht he0 he hA hT hP with h | h1
+  rcases rupert_or_mirror ht he hA hS hP with h | h1
   · exact .inl h
-  rcases rupert_or_mirror ht he0 he hA hT hP' with h | h2
+  rcases rupert_or_mirror ht he hA hS hP' with h | h2
   · exact .inl (isRupert_back hpr 0 ⟨sr2, sr, by decide, by decide⟩ (fun i => by rw [add_zero]; rfl) h)
   right
   have h2' : ∀ i j, ⟪P (ss01 i) - P 6, P (ss01 j) - P 6⟫ = ⟪P i - P 6, P j - P 6⟫ := fun i j => by
@@ -526,7 +531,16 @@ theorem near_of_tables {ε e : ℕ} (he0 : 0 < e) (he : e ≤ 1000) (hA : ∀ c 
     simp only [PiLp.add_apply, PiLp.sub_apply] at h6
     linarith
 
-theorem _root_.MinimalityExtra.septopertFamilyIsUniqueWithin120_of_tables (hT : CubeTablesValidFor 800) :
+theorem mem_centres : ∀ c ∈ MinimalityExtra.septopertFamilyCubes, (⟨c.1, c.2.1, c.2.2⟩ : Cube.I3) ∈ centres := by decide +kernel
+
+theorem familyMember_eq (c : ℤ × ℤ × ℤ) (p : Fin 3 → ℝ) : MinimalityExtra.septopertFamilyMember p =
+    (member ⟨c.1, c.2.1, c.2.2⟩).pt ![(p 0 - c.1) / 16, (p 1 - c.2.1) / 16, (p 2 - c.2.2) / 16] := by
+  rw [Mem.pt_eq]
+  funext j; ext k
+  fin_cases j <;> fin_cases k <;> simp [MinimalityExtra.septopertFamilyMember, fam, member, L4.ev] <;> ring
+
+theorem _root_.MinimalityExtra.septopertFamilyIsUniqueWithin120_of_strong
+    (hS : ∀ c ∈ centres, ∀ t : Fin 3 → ℝ, (∀ i, |t i| ≤ 1) → HalfStrong 800 ((member c).pt t)) :
     MinimalityExtra.SeptopertFamilyIsUniqueWithin120 := by
   intro c hc p hp w hw
   have ht : ∀ i, |(![(p 0 - c.1) / 16, (p 1 - c.2.1) / 16, (p 2 - c.2.2) / 16] : Fin 3 → ℝ) i| ≤ 1 := by
@@ -534,9 +548,9 @@ theorem _root_.MinimalityExtra.septopertFamilyIsUniqueWithin120_of_tables (hT : 
     intro i
     rw [abs_le]
     fin_cases i <;> simp <;> constructor <;> linarith
-  rw [MinimalityExtra.familyMember_eq c p] at hw
-  exact near_of_tables (ε := 120) (by norm_num) (by norm_num) alignOK_centres hT (MinimalityExtra.mem_centres c hc) ht
-    (by exact_mod_cast hw)
+  rw [familyMember_eq c p] at hw
+  exact near_of_strong (ε := 120) (e := 800) (by norm_num) alignOK_centres (mem_centres c hc) ht
+    (by exact_mod_cast hS _ (mem_centres c hc) _ ht) (by exact_mod_cast hw)
 
 /-- The bound without a size follows. -/
 theorem _root_.MinimalityExtra.septopertFamilyIsLocallyUnique_of_within (h : MinimalityExtra.SeptopertFamilyIsUniqueWithin120) :
@@ -599,9 +613,9 @@ theorem _root_.MinimalityExtra.symmetricNopertsAreUniqueWithin_of_family (H : Mi
     rw [key, key]
     simp only [PiLp.smul_apply, hj k]
 
-/-- **The size of the neighborhood of all symmetric Noperts with the faces of the Septopert**, given the checked tables. -/
-theorem _root_.MinimalityExtra.symmetricNopertsAreUniqueWithin_of_tables (hT : CubeTablesValidFor 800) :
-    MinimalityExtra.SymmetricNopertsAreUniqueWithin :=
-  MinimalityExtra.symmetricNopertsAreUniqueWithin_of_family (MinimalityExtra.septopertFamilyIsUniqueWithin120_of_tables hT)
+/-- The bound without a size follows. -/
+theorem _root_.MinimalityExtra.symmetricNopertsAreLocallyUnique_of_within (h : MinimalityExtra.SymmetricNopertsAreUniqueWithin) :
+    MinimalityExtra.SymmetricNopertsAreLocallyUnique :=
+  ⟨1 / 2000000, by norm_num, fun a p q hS hL w hw => h a p q hS hL w fun i => (hw i).le⟩
 
 end NearSept.Near

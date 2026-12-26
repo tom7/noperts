@@ -7,10 +7,9 @@ of this code needs to be trusted: Lean checks whatever it writes.
   for all solids.
 - [`compact-septopert/`](compact-septopert/): the main covers of the four
   Septoperts and of the Chipped M18.
-- [`septopert-family/`](septopert-family/),
-  [`septopert-family-within/`](septopert-family-within/): the solids near the
-  Septopert Classic, and the table for the integer members of the family.
-- [`common/`](common/): build rules that three of these makefiles share.
+- [`septopert-family/`](septopert-family/): the solids near a symmetric nopert with
+  the faces of the Septopert, and the table for the integer members of the family.
+- [`common/`](common/): build rules that two of these makefiles share.
 - [`nopert231/`](nopert231/): the seeds from which #231 was made. Its search is
   `compact/nopert231.sh`.
 - [`numerical-checks/`](numerical-checks/): checks of facts about the solids

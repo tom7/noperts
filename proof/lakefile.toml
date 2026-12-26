@@ -1,7 +1,6 @@
 name = "noperts"
 defaultTargets = [
   "Noperts", "Minimality", "ProofOfMainTheorem", "MinimalityExtra", "ProofOfMinimalityExtra", "NopertND", "SeptopertFamily", "Tests",
-  "checkSeptopertFamilyCubes", "checkSeptopertFamilyWithin",
   # Septopert
   "CompactSeptopert",
   # SeptopertM12
@@ -80,10 +79,10 @@ globs = ["Minimality", "Minimality.+"]
 name = "SeptopertM12"
 globs = ["SeptopertM12.+"]
 
-# Optional, and not in the default targets: its tables are made by search/septopert-family/make-tables.sh.
+# The kernel-checked proof about the solids near a symmetric nopert with the faces of the Septopert. Its certificates are made by search/septopert-family/rebuild.sh.
 [[lean_lib]]
-name = "SeptopertFamilyKernel"
-globs = ["SeptopertFamilyKernel.+"]
+name = "SeptopertFamilyWithin"
+globs = ["SeptopertFamilyWithin.+"]
 
 [[lean_lib]]
 name = "Septopert"
@@ -216,16 +215,6 @@ globs = ["Nopert231.+"]
 [[lean_lib]]
 name = "SeptopertFamily"
 globs = ["SeptopertFamily", "SeptopertFamily.+"]
-
-[[lean_exe]]
-name = "checkSeptopertFamilyCubes"
-root = "SideResults.checkSeptopertFamilyCubes"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertFamilyWithin"
-root = "SideResults.checkSeptopertFamilyWithin"
-buildType = "release"
 
 [[lean_lib]]
 name = "ChippedM18"

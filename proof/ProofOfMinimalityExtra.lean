@@ -48,7 +48,7 @@ public import MinimalityExtra.FamilyDomain
 public import MinimalityExtra.SymmetricNoperts
 public import CompactSeptopert.Family
 public import MinimalityExtra.NearbyPassages
-public import MinimalityExtra.FamilyCubes
+public import SeptopertFamilyWithin.Theorem
 public import MinimalityExtra.NearSeptopert
 public import MinimalityExtra.SeptopertRigid
 public import MinimalityExtra.Revolution
@@ -1388,13 +1388,9 @@ info: 'MinimalityExtra.robustNopertsFrom_of_far_near' depends on axioms: [propex
 /-- info: 'ThreefoldNear.isLocallyRupert_cap_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms ThreefoldNear.isLocallyRupert_cap_face
 
--- One `ε` for a region of the Septopert's family. The hypothesis `NearSept.Cube.CubeTablesValid` is checked by the native
--- program `checkSeptopertFamilyCubes`.
-/--
-info: 'MinimalityExtra.septopertFamilyIsLocallyUnique_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.septopertFamilyIsLocallyUnique_of_tables
+-- One `ε` for a region of the Septopert's family.
+/-- info: 'MinimalityExtra.septopertFamilyIsLocallyUnique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.septopertFamilyIsLocallyUnique
 
 -- Noperts with nine faces.
 /-- info: 'CompactNineFaces.nineFacesIsRobustNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1407,13 +1403,9 @@ info: 'MinimalityExtra.septopertFamilyIsLocallyUnique_of_tables' depends on axio
 /-- info: 'MinimalityExtra.symmetricNopertsLieInCubes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.symmetricNopertsLieInCubes
 
--- One `ε` for all symmetric Noperts with the faces of the Septopert. The hypothesis `NearSept.Cube.CubeTablesValid` is checked by the native
--- program `checkSeptopertFamilyCubes`.
-/--
-info: 'MinimalityExtra.symmetricNopertsAreLocallyUnique_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.symmetricNopertsAreLocallyUnique_of_tables
+-- One `ε` for all symmetric Noperts with the faces of the Septopert.
+/-- info: 'MinimalityExtra.symmetricNopertsAreLocallyUnique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.symmetricNopertsAreLocallyUnique
 
 -- Passages of all solids near a given solid.
 /-- info: 'MinimalityExtra.fitsOfNearbySolids' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1562,18 +1554,11 @@ theorem MinimalityExtra.triakisTetrahedronIsLocallyRupertIff : MinimalityExtra.T
 /-- info: 'ApexEdgeView.fit_trivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ApexEdgeView.fit_trivial
 
--- The size of the neighborhood of the Septopert family, from the tables that the program `checkSeptopertFamilyWithin` checks.
-/--
-info: 'MinimalityExtra.septopertFamilyIsUniqueWithin120_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.septopertFamilyIsUniqueWithin120_of_tables
-
-/--
-info: 'MinimalityExtra.symmetricNopertsAreUniqueWithin_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.symmetricNopertsAreUniqueWithin_of_tables
+-- Near a symmetric Nopert with the faces of the Septopert, only symmetric solids can be Noperts, with an explicit size.
+/-- info: 'MinimalityExtra.septopertFamilyIsUniqueWithin120' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.septopertFamilyIsUniqueWithin120
+/-- info: 'MinimalityExtra.symmetricNopertsAreUniqueWithin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.symmetricNopertsAreUniqueWithin
 
 /-- info: 'MinimalityExtra.endsOnTwoSidesOfAPlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.endsOnTwoSidesOfAPlaneIsLocallyRupert
