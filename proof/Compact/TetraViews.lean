@@ -49,8 +49,9 @@ theorem inRegion_M : InRegion regionM p q w ↔ (3 / 4 ≤ p ∧ q ≤ 1 / 4) �
 
 /-- (M): the offset of the view is `(1 - p, q)`, and both numbers are at least 0. -/
 theorem TestsM.regionOK (h : TestsM P) : RegionOK P.vert regionM .td := by
-  intro p q w hq0 _ hp1 hc hN
-  replace hq0 : 0 ≤ q := by simpa [Symmetry.td] using hq0
+  intro p q w hd hc hN
+  have hq0 : 0 ≤ q := by simpa [Symmetry.td] using hd.low_q
+  have hp1 := hd.p_le
   obtain ⟨⟨hp, hq⟩, w2, w0, w1⟩ := inRegion_M.mp hN
   rw [abs_le] at w0 w1 w2
   refine point_good (S := specM P) (a := 0) (h0 := 1) (D0 := 4) (σ := 1 / 4) (by simp [specM]) (by simp [specM]) rfl (by norm_num)

@@ -57,11 +57,11 @@ include hS hV hT H
 /-- **Each fit, also with contact, is equivalent to the identity.** -/
 theorem act_eq_one_of_fits {n : Fin 3 → ℝ} (hn : n ≠ 0) {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM (· ≤ ·) V n R) :
     ∃ g ∈ S.mats, act n R g = 1 := by
-  obtain ⟨g, hg, k, hk, p, q, ⟨l, hl⟩, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, hf, hpos, hQ⟩ := exists_pose hS hV homogeneous_le hn hR h
+  obtain ⟨g, hg, k, hk, p, q, ⟨l, hl⟩, hd, c, hc, x, y, z, hx, hy, hz, hcell, hf, hpos, hQ⟩ := exists_pose hS hV homogeneous_le hn hR h
   have hu : uv c 1 x y z = 0 := by
-    rcases H c hc p q x y z (inBox_symmetry_root hS hq hqp hp hx hy hz) ⟨fun _ => hqp, hcell⟩ hf with h0 | ⟨h1, A, hA, hin⟩
+    rcases H c hc p q x y z (inBox_symmetry_root hS hd hx hy hz) ⟨hd.sorted, hcell⟩ hf with h0 | ⟨h1, A, hA, hin⟩
     · exact h0
-    · rw [h1] at hcell hf; exact hT A hA p q _ hq hqp hp hcell hin hf
+    · rw [h1] at hcell hf; exact hT A hA p q _ hd hcell hin hf
   have hl0 : l ≠ 0 := by rintro rfl; simpa using congrFun hl 0
   have o' : (real g)ᵀ * real g = 1 := mul_eq_one_comm.mp (S.real_orth hg)
   refine ⟨gᵀ * k * g, S.mul _ (S.mul _ (S.inv g hg) k hk) g hg, ?_⟩

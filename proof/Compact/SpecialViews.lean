@@ -56,7 +56,8 @@ theorem sg_one {f : Fin 2} {s y : ℝ} (hs : 0 < s) (h : y = s * sg f) (hy : 0 �
 
 /-- (M) -/
 theorem TestsM.regionOK (h : TestsM P) : RegionOK P.vert regionM := by
-  intro p q w hq1 _ _ hc hN
+  intro p q w hd hc hN
+  have hq1 := hd.low_q
   rw [s3_low] at hq1
   obtain ⟨⟨hp, hq⟩, w1, w0, w2⟩ := inRegion_M.mp hN
   rw [abs_le] at w0 w1 w2
@@ -80,7 +81,9 @@ theorem TestsM.regionOK (h : TestsM P) : RegionOK P.vert regionM := by
 
 /-- (A): two wedges, `t₁ ≤ t₂` and `t₂ ≤ t₁`, for the view `α ((1, 1, 1) + t₁ (1, -1, 0) + t₂ (1, 1, -2))`. -/
 theorem TestsA.regionOK (h : TestsA P) : RegionOK P.vert regionA := by
-  intro p q w _ hqp hp1 hc hN
+  intro p q w hd hc hN
+  have hqp := hd.sorted rfl
+  have hp1 := hd.p_le
   obtain ⟨⟨h1, h2⟩, w0, w1, w2⟩ := inRegion_A.mp hN
   rw [abs_le] at w0 w1 w2 h1 h2
   obtain ⟨β, hβ⟩ : ∃ β, β = (1 + p + q) / 3 := ⟨_, rfl⟩
@@ -197,7 +200,8 @@ theorem TestsU.corner (T : TestsU P) {p q : ℝ} {w : Fin 3 → ℝ} (hqp : q �
 
 /-- (arc and U) -/
 theorem TestsU.regionOK (T : TestsU P) : RegionOK P.vert regionU := by
-  intro p q w _ hqp _ hc hN
+  intro p q w hd hc hN
+  have hqp := hd.sorted rfl
   obtain ⟨⟨hp, hq1, hq2⟩, w0, w1, w2⟩ := inRegion_U.mp hN
   have dbl : ∀ {x : ℝ}, |x| ≤ 1 / 16 → |2 * x| ≤ 1 / 8 := fun h => by rw [abs_le] at h ⊢; constructor <;> linarith
   have wR : (specR P).Zw (2 * w 0) (2 * w 1) (2 * w 2) = ((specR P).q : ℝ) • w := by
@@ -293,7 +297,7 @@ theorem abs_le_of_mul {y a : ℝ} {k : ℕ} (hk : 0 < k) (ha : 0 < a) (h1 : 0 �
 
 /-- **A special view.** -/
 theorem Point.Tests.regionOK {V : Point} {S : Symmetry} (h : V.Tests P) (hV : V.Pos ∧ 0 < V.k := by decide) : RegionOK P.vert V.region S := by
-  intro p q w _ _ _ _ ⟨hv, hw⟩
+  intro p q w _ _ ⟨hv, hw⟩
   have hk' : (0 : ℝ) < V.k := by exact_mod_cast hV.2
   simp only [Point.region, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, row_dot] at hv
   push_cast at hv
@@ -320,7 +324,7 @@ theorem Point.Tests.regionOK {V : Point} {S : Symmetry} (h : V.Tests P) (hV : V.
 
 /-- **A curve of special views.** -/
 theorem Curve.Tests.regionOK {V : Curve} {S : Symmetry} (h : V.Tests P) (hV : V.Pos ∧ 0 < V.k ∧ 0 < V.q ∧ 0 < V.d := by decide) : RegionOK P.vert V.region S := by
-  intro p q w _ _ _ _ ⟨hv, hw⟩
+  intro p q w _ _ ⟨hv, hw⟩
   have hk' : (0 : ℝ) < V.k := by exact_mod_cast hV.2.1
   have hd' : (0 : ℝ) < V.d := by exact_mod_cast hV.2.2.2
   simp only [Curve.region, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, row_dot] at hv

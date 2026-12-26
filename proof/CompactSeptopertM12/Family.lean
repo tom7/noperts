@@ -20,7 +20,7 @@ namespace CompactSeptopertM12
 open Compact MinimalityExtra ThreefoldNear
 
 /-- **SeptopertM12 fits into itself only by its symmetries**, also with contact. -/
-theorem fitsBySymmetry : FitsBySymmetry septopertM12.vert .s3 :=
+theorem fitsBySymmetry : FitsBySymmetry septopertM12.vert Symmetry.perms :=
   fitsBySymmetry_of_checks (T := regions) (by decide) ⟨testsM.regionOK, testsA.regionOK, testsU.regionOK, testsP.regionOK⟩ check_0 check_1 check_2 check_3
 
 /-- The same in the terms of `ThreefoldNear`: the shadows of the three edges at the apex are the same, up to a permutation. -/
