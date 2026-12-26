@@ -29,11 +29,6 @@ noncomputable def nrm (p : P5) : ℕ := ∑ m ∈ p.support, (p.coeff m).natAbs
 theorem nrm_eq {p : P5} {S : Finset (Fin 5 →₀ ℕ)} (h : p.support ⊆ S) : nrm p = ∑ m ∈ S, (p.coeff m).natAbs :=
   Finset.sum_subset h fun m _ hm => by rw [notMem_support_iff.mp hm]; rfl
 
-theorem natAbs_coeff_le (p : P5) (m : Fin 5 →₀ ℕ) : (p.coeff m).natAbs ≤ nrm p := by
-  by_cases h : m ∈ p.support
-  · exact Finset.single_le_sum (f := fun m => (p.coeff m).natAbs) (fun _ _ => Nat.zero_le _) h
-  · rw [notMem_support_iff.mp h]; exact Nat.zero_le _
-
 theorem nrm_zero : nrm 0 = 0 := by simp [nrm]
 
 theorem nrm_add_le (p q : P5) : nrm (p + q) ≤ nrm p + nrm q := by

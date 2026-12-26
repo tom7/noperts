@@ -11,12 +11,13 @@ integer witnesses and then check them exactly.
   For each closed box the cheapest certificate is taken: the program tries all sets of contacts, with and without multipliers, and all scales.
 * `local.cc` (with `chart.h`, `lpleaf.h`): the charts at the special views, where the cover above would never end. `runloc.sh` has
   the parameters. Output `cert/*.txt`. Equalities that hold for every witness are found from the dual solution and solved over the
-  rationals; only the free part is rounded. Contacts are dropped as long as the leaf gets shorter. `mklocal.py` turns them into `LocalCert.lean`.
+  rationals; only the free part is rounded. Contacts are dropped as long as the leaf gets shorter. The split axes are chosen by rollout,
+  for the smallest number of characters. `mklocal.py` turns them into `LocalCert.lean`.
 * `vcert.py` checks `cert/*.txt` again with separate exact code; `cover.py` tests with random poses that the charts cover the
   neighbourhoods. They aren't part of the proof.
 
 Build: `g++ -std=gnu++20 -O3 -march=native far.cc -o far -lgmpxx -lgmp -lpthread`, and the same for `local.cc`.
-Run: `./far -d 32 -lev 2 -bits -o far.txt` (about 10 minutes) and `./runloc.sh` (seconds).
+Run: `./far -d 32 -lev 2 -bits -o far.txt` (about 10 minutes) and `./runloc.sh` (3 minutes).
 
 The idea of certifying whole boxes of poses with balanced witnesses comes from David Renshaw's NopertsRoundup; the leaf, the charts and the
 code here are new.

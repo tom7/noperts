@@ -17,7 +17,6 @@ set_option exponentiation.threshold 100000
 
 theorem natAdd (x y : ℕ) : Nat.add x y = x + y := rfl
 theorem natMul (x y : ℕ) : Nat.mul x y = x * y := rfl
-theorem natSub (x y : ℕ) : Nat.sub x y = x - y := rfl
 theorem sb_cast (x y : ℕ) : ((sb x y : ℕ) : ZMod M1) = x + (-1) * y := by
   show ((x + N1 * y : ℕ) : ZMod M1) = _
   rw [Nat.cast_add, Nat.cast_mul, N1_cast]
@@ -28,9 +27,6 @@ theorem P16_two (f : ℕ → ℕ → ℤ) : 2 * P16 f = P16 fun j v => 2 * f j v
   have := P16_smul 2 f; push_cast at this; exact this
 theorem P16_S (f : ℕ → ℕ → ℤ) : 16384 * P16 f = P16 fun j v => 16384 * f j v := by
   have := P16_smul 16384 f; push_cast at this; exact this
-theorem P16_SS (f : ℕ → ℕ → ℤ) : 268435456 * P16 f = P16 fun j v => 268435456 * f j v := by
-  have := P16_smul 268435456 f; push_cast at this; exact this
-
 theorem oneab_PR : ((oneab : ℕ) : ZMod M1) = PR fun _ => 1 := by
   rw [oneab_cast]; unfold PR; simp only [Finset.sum_range_succ, Finset.sum_range_zero]; push_cast; ring
 theorem oneabS_PR : ((oneabS : ℕ) : ZMod M1) = PR fun _ => 16384 := by

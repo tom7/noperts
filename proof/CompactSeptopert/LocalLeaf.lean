@@ -269,8 +269,6 @@ theorem isZ_iff {x : ℤ} (h : isZ x = true) : x = 0 := by
   · rw [Nat.eq_of_beq_eq_true h]; rfl
   · exact absurd h (by simp)
 
-theorem isZ_zero : isZ 0 = true := rfl
-
 theorem bal_iff : ∀ {l : List Contact} {a b c : ℤ}, bal a b c l = true → ![(a : ℝ), b, c] + (l.map Contact.c).sum = 0
   | [], a, b, c, h => by
     simp only [bal, Bool.and_eq_true] at h
@@ -389,12 +387,6 @@ theorem ineq_nonneg {cb l0 l1 : ℕ} {L : List (List Contact)} (h0 : l0 ≤ 2 ^ 
   rw [e, Ctx.m_eq, e', pow_add, mul_right_comm]
   exact Nat.mul_lt_mul_of_pos_right hC.b (Nat.two_pow_pos _)
 
-omit hl hh in
-theorem dn_le : C.dn.le C.ds = true := by
-  have h3 := hC.d3
-  have h4 := hC.d4
-  simp [Deg.le, Chart.ds, h3, h4]
-
 theorem support_nonneg {cb : ℕ} {t : Contact} (hs : t.Small cb)
     (hp : pos (mask (C.bs + cb) C.ds.size) (tri (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn 0 C.n)
       (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn 1 C.n)
@@ -414,67 +406,6 @@ theorem support_nonneg {cb : ℕ} {t : Contact} (hs : t.Small cb)
       refine Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ ?_)
       show _ ≤ 2048 * sumT C.n + 1; omega
     _ < _ := Nat.mul_lt_mul_of_pos_right hC.bs (Nat.two_pow_pos _)
-
-theorem big_pos {cb : ℕ} {N : ℤ} {F : V5 ℝ → ℝ} (hF : Cts F)
-    (hN : ∀ x (hx : In' C.den lo hi x), Rep (ctx hC hl hh (C.bs + cb) C.ds hx) C.dn (2 * (sumT C.n * 2 ^ cb)) N (F x))
-    (hp : big (mask (C.bs + cb) C.ds.size) (wt (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn) N = true)
-    {x : V5 ℝ} (hx : In C.den lo hi x) : 0 < F x := by
-  have h : 0 ≤ 1024 * F x - 1 := by
-    refine closed_of_half (F := fun x => 1024 * F x - 1) (fun x z => ((continuous_const.mul (hF x z)).sub continuous_const)) hC.den (fun x hx => ?_) hx
-    have h1 := ((hN x hx).smul (1024 : ℤ)).sub (Rep.wt0 (K := ctx hC hl hh (C.bs + cb) C.ds hx) (d := C.dn))
-    have h2 := Rep.nonneg (d' := C.ds) (b := C.bs + cb) (by have := hC.bs0; omega) (dn_le hC) rfl h1 ?_ hp
-    · simpa using h2
-    · have e' : C.bs + cb - 1 = C.bs - 1 + cb := by have := hC.bs0; omega
-      rw [Ctx.m_eq, e', pow_add]
-      refine lt_of_le_of_lt ?_ (Nat.mul_lt_mul_of_pos_right hC.bs (Nat.two_pow_pos cb))
-      show ((1024 : ℤ).natAbs * (2 * (sumT C.n * 2 ^ cb)) + 1) * mu C.B C.dn ≤ (2048 * sumT C.n + 1) * mu C.B C.dn * 2 ^ cb
-      rw [mul_right_comm]
-      refine Nat.mul_le_mul_right _ ?_
-      have : 1 ≤ 2 ^ cb := Nat.one_le_two_pow
-      calc _ = 2048 * sumT C.n * 2 ^ cb + 1 := by norm_num; ring
-        _ ≤ 2048 * sumT C.n * 2 ^ cb + 2 ^ cb := by omega
-        _ = _ := by ring
-  linarith
-
-theorem cross1_iff {cb : ℕ} : ∀ {L : List (List Contact)}, (∀ l ∈ L, ∀ t ∈ l, t.Small cb) →
-    cross1 (mask (C.bs + cb) C.ds.size) (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn 0 C.n)
-      (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn 1 C.n)
-      (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn 2 C.n)
-      (wt (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn) L = true →
-    ∀ {x : V5 ℝ}, In C.den lo hi x → ∃ l ∈ L, ∃ t ∈ l, C.nR x ⨯₃ t.c ≠ 0
-  | [], _, h, _, _ => absurd h (by simp [cross1])
-  | [] :: L, hs, h, x, hx => by
-    obtain ⟨l, h1, h2⟩ := cross1_iff (L := L) (fun l hl => hs l (List.mem_cons_of_mem _ hl)) h hx
-    exact ⟨l, List.mem_cons_of_mem _ h1, h2⟩
-  | (t :: l) :: L, hs, h, x, hx => by
-    refine ⟨_, List.mem_cons_self, t, List.mem_cons_self, fun h0 => ?_⟩
-    obtain ⟨c0, c1, c2⟩ := hs _ List.mem_cons_self t List.mem_cons_self
-    have r : ∀ (k k' : ℕ) (a b : ℤ), a.natAbs ≤ 2 ^ cb → b.natAbs ≤ 2 ^ cb → ∀ x (hx : In' C.den lo hi x),
-        Rep (ctx hC hl hh (C.bs + cb) C.ds hx) C.dn (2 * (sumT C.n * 2 ^ cb))
-          (Local.crs (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn k C.n)
-            (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn k' C.n) a b) (b * evTR x k C.n - a * evTR x k' C.n) := by
-      intro k k' a b ha hb x hx
-      have a1 := (Rep.evT (K := ctx hC hl hh (C.bs + cb) C.ds hx) k hC.n).smul' hb
-      have a2 := (Rep.evT (K := ctx hC hl hh (C.bs + cb) C.ds hx) k' hC.n).smul' ha
-      have comm : ∀ a b : ℤ, Int.mul a b = Int.mul b a := Int.mul_comm
-      unfold Local.crs
-      rw [comm _ b, comm _ a]
-      exact (a1.sub a2).mono (by apply le_of_eq; ring)
-    have ct : ∀ (k k' : ℕ) (a b : ℤ), Cts fun x => b * evTR x k C.n - a * evTR x k' C.n := fun k k' a b x z =>
-      (continuous_const.mul (cts_evTR k C.n x z)).sub (continuous_const.mul (cts_evTR k' C.n x z))
-    have ct' : ∀ (k k' : ℕ) (a b : ℤ), Cts fun x => -(b * evTR x k C.n - a * evTR x k' C.n) := fun k k' a b x z => (ct k k' a b x z).neg
-    have e0 := congrFun h0 0
-    have e1 := congrFun h0 1
-    have e2 := congrFun h0 2
-    simp [crossProduct, Contact.c, Chart.nR] at e0 e1 e2
-    simp only [cross1, Bool.or_eq_true] at h
-    rcases h with (h | h) | (h | h) | (h | h)
-    · have := big_pos hC hl hh (ct 1 2 _ _) (r 1 2 _ _ c1 c2) h hx; linarith
-    · have := big_pos hC hl hh (ct' 1 2 _ _) (fun x hx => (r 1 2 _ _ c1 c2 x hx).neg) h hx; linarith
-    · have := big_pos hC hl hh (ct 2 0 _ _) (r 2 0 _ _ c2 c0) h hx; linarith
-    · have := big_pos hC hl hh (ct' 2 0 _ _) (fun x hx => (r 2 0 _ _ c2 c0 x hx).neg) h hx; linarith
-    · have := big_pos hC hl hh (ct 0 1 _ _) (r 0 1 _ _ c0 c1) h hx; linarith
-    · have := big_pos hC hl hh (ct' 0 1 _ _) (fun x hx => (r 0 1 _ _ c0 c1 x hx).neg) h hx; linarith
 
 end
 
@@ -572,12 +503,7 @@ theorem leaf_good {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (
       · exact le_rfl
     linarith
   -- one of the directions is not 0
-  have hN : ∃ l ∈ L, ∃ t ∈ l, C.nR x ⨯₃ t.c ≠ 0 := by
-    unfold nonzero at h4
-    rw [Bool.or_eq_true] at h4
-    rcases h4 with h4 | h4
-    · exact nontriv_iff hn h4
-    · exact cross1_iff hC hl hh hsm h4 hx
+  have hN := nontriv_iff hn h4
   -- the contacts
   set f := flat 0 L with hf
   have sum' : ∀ {M : Type} [AddCommMonoid M] (g : ℕ × Contact → M), ∑ i : Fin f.length, g f[i] = (f.map g).sum := fun g => Fin.sum_univ_fun_getElem f g

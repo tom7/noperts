@@ -258,22 +258,10 @@ def npar (c0 c1 c2 : Int) : List Contact → Bool
   | [] => false
   | t :: l => !(isZ (crs c1 c2 t.c1 t.c2) && (isZ (crs c2 c0 t.c2 t.c0) && isZ (crs c0 c1 t.c0 t.c1))) || npar c0 c1 c2 l
 
-/-- Two of the vectors for the same power of `s` are not parallel. -/
+/-- Two of the vectors `c` for the same power of `s` are not parallel. Then one of the directions `n × c` is not 0. -/
 def nontriv : List (List Contact) → Bool
   | [] => false
   | l :: L => (match l with | [] => false | t :: l => npar t.c0 t.c1 t.c2 l) || nontriv L
-
-/-- `2 ^ 10 x ≥ w`, digit by digit. -/
-def big (T : Nat) (w x : Int) : Bool := pos T (Int.sub (Int.mul 1024 x) w)
-
-/-- A coordinate of `n × c` has the same sign in the whole box, for the first vector `c`. (`w` is the product of the weights for the degree of `n`.) -/
-def cross1 (T : Nat) (n0 n1 n2 w : Int) : List (List Contact) → Bool
-  | [] => false
-  | l :: L => match l with
-    | [] => cross1 T n0 n1 n2 w L
-    | t :: _ => (big T w (crs n1 n2 t.c1 t.c2) || big T w (Int.neg (crs n1 n2 t.c1 t.c2))) ||
-        ((big T w (crs n2 n0 t.c2 t.c0) || big T w (Int.neg (crs n2 n0 t.c2 t.c0))) ||
-          (big T w (crs n0 n1 t.c0 t.c1) || big T w (Int.neg (crs n0 n1 t.c0 t.c1))))
 
 /-! ## Nodes -/
 
@@ -309,15 +297,11 @@ def ineqN (C : Chart) (l0 l1 : Nat) (L : List (List Contact)) (x w : V5 Int) : I
 def supports (C : Chart) (cb : Nat) (L : List (List Contact)) (x w : V5 Int) : Bool :=
   allL (allC (sup (mask (Nat.add C.bs cb) C.ds.size) cb (evT x w C.dn 0 C.n) (evT x w C.dn 1 C.n) (evT x w C.dn 2 C.n) (ys (Nat.add C.bs cb) C.ds).x3)) L
 
-/-- One of the directions `n × c` is not 0. -/
-def nonzero (C : Chart) (cb : Nat) (L : List (List Contact)) (x w : V5 Int) : Bool :=
-  nontriv L || cross1 (mask (Nat.add C.bs cb) C.ds.size) (evT x w C.dn 0 C.n) (evT x w C.dn 1 C.n) (evT x w C.dn 2 C.n) (wt x w C.dn) L
-
 /-- At most `2 ^ 6` contacts for each power, and `E + 1` powers. -/
 def count (E : Nat) (L : List (List Contact)) : Bool := Nat.ble L.length (Nat.succ E) && allL (fun l => Nat.ble l.length 64) L
 
 def leafOk (C : Chart) (cb l0 l1 : Nat) (L : List (List Contact)) (lo hi : V5 Int) : Bool :=
-  count C.E L && (allL (bal 0 0 0) L && (nonzero C cb L (pts lo hi (ys (Nat.add C.bs cb) C.ds)) (wts C.den (ys (Nat.add C.bs cb) C.ds)) && ((Nat.ble l0 (Nat.pow 2 cb) && Nat.ble l1 (Nat.pow 2 cb)) &&
+  count C.E L && (allL (bal 0 0 0) L && (nontriv L && ((Nat.ble l0 (Nat.pow 2 cb) && Nat.ble l1 (Nat.pow 2 cb)) &&
     (supports C cb L (pts lo hi (ys (Nat.add C.bs cb) C.ds)) (wts C.den (ys (Nat.add C.bs cb) C.ds)) &&
       pos (mask (Nat.add C.b cb) C.d.size) (ineqN C l0 l1 L (pts lo hi (ys (Nat.add C.b cb) C.d)) (wts C.den (ys (Nat.add C.b cb) C.d)))))))
 

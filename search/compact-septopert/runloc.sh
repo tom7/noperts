@@ -1,6 +1,6 @@
 #!/bin/bash
 # all local charts: exact certificates in cert/
-run(){ o=$1; shift; timeout 200 ./local "$@" -pre 0 -ns 200 -o cert/$o.txt > x.txt 2>&1; echo "== $o: $*"; grep "^sg\|^exact" x.txt; }
+run(){ o=$1; shift; timeout 1000 ./local "$@" -pre 0 -ns 200 -lev 2 -o cert/$o.txt > x.txt 2>&1; echo "== $o: $*"; grep "^sg\|^exact" x.txt; }
 mkdir -p cert
 run A1 -at A1 -sg .0625 -ka 1 -la 1 -wk 000 -d 14
 run A2 -at A2 -sg .0625 -ka 1 -la 1 -wk 000 -d 14

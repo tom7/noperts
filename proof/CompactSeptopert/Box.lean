@@ -12,7 +12,7 @@ the quadratic form `form` in `(t, r)` and in `(1, a, b)`. It is bounded below on
 
 * In the view it is concave (`gap_view`).
 * In `a` and in `b` it is quadratic. Only a positive square coefficient costs something, a quarter of its product with the squared
-  width (`formX_box`). This is a case of the general principle `chord_box`.
+  width (`formX_box`).
 * The pairs `(t, r)` of a box are the combinations `α (t₀, r₀) + β (t₁, r₁)` with `α, β ≥ 0`. A quadratic form is not negative on them if
   its three coefficients in `α`, `β` are not negative: the values at the two ends, and the polar form (`formX_ray`).
   If `r₀ = 0` the polar form is the condition on the derivative at the identity. If `r₀ r₁ > 0`, it follows from the other two.
@@ -80,36 +80,6 @@ theorem bump_le {x g z : ℝ} (hx : 0 ≤ x) (hx' : x ≤ 1) (h1 : 0 ≤ z * g) 
   calc _ ≤ 4 * (x * (1 - x)) * (z * g) := mul_le_mul_of_nonneg_left h2 h4
     _ ≤ 1 * (z * g) := mul_le_mul_of_nonneg_right h3 h1
     _ = _ := one_mul _
-
-/-- **The general principle.** If a function is, in each variable separately, bounded below on the box by the chord between its values at the two ends minus a penalty, then it is
-bounded below on the box by its least value at the corners minus all penalties. -/
-theorem chord_box {k : ℕ} (F : (Fin k → ℝ) → ℝ) (lo hi pen : Fin k → ℝ) (m : ℝ)
-    (hF : ∀ i x, (∀ j, lo j ≤ x j ∧ x j ≤ hi j) → ∃ w, 0 ≤ w ∧ w ≤ 1 ∧
-      (1 - w) * F (Function.update x i (lo i)) + w * F (Function.update x i (hi i)) - pen i ≤ F x)
-    (hm : ∀ x, (∀ j, x j = lo j ∨ x j = hi j) → m ≤ F x) {x : Fin k → ℝ} (hx : ∀ j, lo j ≤ x j ∧ x j ≤ hi j) : m - ∑ i, pen i ≤ F x := by
-  classical
-  have key : ∀ (s : Finset (Fin k)) (x : Fin k → ℝ), (∀ j, lo j ≤ x j ∧ x j ≤ hi j) → (∀ j ∉ s, x j = lo j ∨ x j = hi j) → m - ∑ i ∈ s, pen i ≤ F x := by
-    intro s
-    induction s using Finset.induction_on with
-    | empty => intro x _ h; simpa using hm x fun j => h j (Finset.notMem_empty j)
-    | insert i s hi' ih =>
-      intro x hx h
-      have hl := (hx i).1.trans (hx i).2
-      have u : ∀ v, (v = lo i ∨ v = hi i) → m - ∑ i ∈ s, pen i ≤ F (Function.update x i v) := by
-        intro v hv
-        refine ih _ (fun j => ?_) fun j hj => ?_
-        · rcases eq_or_ne j i with rfl | hji
-          · rw [Function.update_self]; rcases hv with rfl | rfl <;> constructor <;> linarith
-          · rw [Function.update_of_ne hji]; exact hx j
-        · rcases eq_or_ne j i with rfl | hji
-          · rw [Function.update_self]; exact hv
-          · rw [Function.update_of_ne hji]; exact h j (by simp [hji, hj])
-      obtain ⟨w, h0, h1, hw⟩ := hF i x hx
-      have e0 := mul_le_mul_of_nonneg_left (u _ (Or.inl rfl)) (by linarith : 0 ≤ 1 - w)
-      have e1 := mul_le_mul_of_nonneg_left (u _ (Or.inr rfl)) h0
-      rw [Finset.sum_insert hi']
-      linarith
-  exact key Finset.univ x hx fun j hj => absurd (Finset.mem_univ j) hj
 
 /-- The form, with the sign `σ` of `t r`, plus the contribution of the multipliers: `x2` for `t²`, and affine functions of `a`, `b` for `t r` and `r²`. -/
 def formX (σ : ℝ) (W : Fin 3 → Fin 3 → ℝ) (h x2 : ℝ) (y z : Fin 3 → ℝ) (t2 tr r2 e a b : ℝ) : ℝ :=

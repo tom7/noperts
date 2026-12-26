@@ -292,9 +292,6 @@ theorem ex_bd {kind : ℕ} {σ : ℤ} (hσ : |σ| ≤ 1) {μ : Mul} (hμ : μ.Va
   · norm_num
   · rw [abs_le]; constructor <;> linarith [s.1, s.2, a9.1, a9.2]
 
-theorem P4_mul4 (c : ℤ) : ((E4 : ℕ) : ZMod M1) * (c : ZMod M1) = P4 fun _ => c * 16384 := by
-  rw [E4_cast]; unfold P4; simp only [Finset.sum_range_succ, Finset.sum_range_zero]; push_cast; ring
-
 theorem gamT_spec {n0 n1 n2 nn m0 m1 m2 nv0 nv : ℕ} {μ : Mul} {ν : ℕ → ℕ → ℤ} (h0 : (n0 : ZMod M1) = P4 (ν 0)) (h1 : (n1 : ZMod M1) = P4 (ν 1))
     (h2 : (n2 : ZMod M1) = P4 (ν 2)) (hnn : (nn : ZMod M1) = P4 fun v => 2 * (ν 0 v ^ 2 + ν 1 v ^ 2 + ν 2 v ^ 2))
     (hm0 : (m0 : ZMod M1) = ((μ.v3 - μ.v2 : ℤ) : ZMod M1)) (hm1 : (m1 : ZMod M1) = ((μ.v1 - μ.v3 : ℤ) : ZMod M1)) (hm2 : (m2 : ZMod M1) = ((μ.v2 - μ.v1 : ℤ) : ZMod M1))

@@ -114,7 +114,6 @@ def y1c : Nat := Y1 * (1 + Y2)
 def y2c : Nat := Y2 * (1 + Y1)
 /-- The bias of the coefficients, `2 ^ 78`. -/
 def Be16 : Nat := 302231454903657293676544 * one16
-def TOP16 : Nat := 2 ^ 111 * one16
 def ones : Nat := one16 * ((1 + R1 + R2) * ((1 + Y1) * (1 + Y2)))
 def TOP : Nat := 2 ^ 111 * ones
 def TOP1 : Nat := TOP - ones
@@ -332,11 +331,8 @@ def node (sp : Nat → BoxFn) (f kind : Nat) (neg : Bool) (rec : Nat → (Nat �
 def run (sp : Nat → BoxFn) (f kind : Nat) (neg : Bool) (fuel : Nat) : Nat → (Nat → Bool) → BoxFn :=
   Nat.rec (fun _ _ _ _ _ _ _ _ _ _ _ _ => false) (fun _ rec => node sp f kind neg rec) fuel
 
-/-- No box is treated elsewhere. -/
-def noSp : Nat → BoxFn := fun _ _ _ _ _ _ _ _ _ _ _ => false
-
 -- Only for the elaborator, which should not compute these numbers.
-attribute [irreducible] L M1 N1 TOP16 TOP TOP1 ones K0 K1 K2 Kc I0 I1 I2 T4 T32 T64 T128 hoff woff Be16 beta32 R1 R2 Y1 Y2 X1 X2 X3 X4 X8
+attribute [irreducible] L M1 N1 TOP TOP1 ones K0 K1 K2 Kc I0 I1 I2 T4 T32 T64 T128 hoff woff Be16 beta32 R1 R2 Y1 Y2 X1 X2 X3 X4 X8
 
 end CompactSeptopert.Kernel
 

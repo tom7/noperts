@@ -200,12 +200,6 @@ theorem hadd_pk {m : ℕ} (hf : ∀ i < m + m, f i < 2 ^ 112) :
   show pk 112 (m + m) f >>> (112 * m) + pk 112 (m + m) f % 2 ^ (112 * m) = _
   rw [h1, h2, pk_add]
 
-/-- Digits `m`, …, `m + n - 1`. -/
-theorem pk_mid {m n l : ℕ} (h : ∀ i < m + n, f i < 2 ^ b) :
-    pk b (m + (n + l)) f >>> (b * m) % 2 ^ (b * n) = pk b n (fun i => f (m + i)) := by
-  rw [(pk_parts fun i hi => h i (by omega)).2]
-  exact (pk_parts (f := fun i => f (m + i)) fun i hi => h (m + i) (by omega)).1
-
 /-! ### All leading digits -/
 
 theorem top_digits {n : ℕ} {f : ℕ → ℕ} (hf : ∀ i < n, f i < 2 ^ 112)
