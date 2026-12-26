@@ -7,7 +7,7 @@ public import CompactSeptopert.Nbhd
 /-!
 # The certificate
 
-Four trees of boxes, one for each chart of the quaternion (made by `search/compact-septopert/far.cc` and `mkcert.py`). `isNopert_of_local`: with the local charts
+Four trees of boxes, one for each chart of the quaternion (made by `search/compact-septopert/far.cc` and `mkcert.cc`). `isNopert_of_local`: with the local charts
 (`LocalOK k`) the Septopert is a nopert.
 -/
 
