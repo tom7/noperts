@@ -1,6 +1,6 @@
 # The search for compact certificates, for any solid. See README.md.
 
-default : search.exe verify.exe stats.exe charts.exe chart-verify.exe chart-lean.exe tests
+default : search.exe verify.exe stats.exe write-lean.exe charts.exe chart-verify.exe chart-lean.exe tests
 
 all : default
 
@@ -31,7 +31,7 @@ SEARCH_OBJECTS=$(EXACT_OBJECTS) shadow.o simplex.o leaf-lp.o leaf-search.o rollo
 
 CHART_OBJECTS=solid.o chart-spec.o chart-poly.o chart.o chart-certificate.o max-margin.o chart-leaf.o chart-search.o certificate.o chart-pack.o
 
-TESTS=solid_test.exe certificate_test.exe exact-test_test.exe shadow_test.exe simplex_test.exe leaf-lp_test.exe leaf-search_test.exe tree-search_test.exe
+TESTS=solid_test.exe certificate_test.exe exact-test_test.exe shadow_test.exe simplex_test.exe leaf-lp_test.exe leaf-search_test.exe tree-search_test.exe tree-parts_test.exe
 CHART_TESTS=chart-spec_test.exe chart-poly_test.exe chart_test.exe max-margin_test.exe chart-certificate_test.exe chart-leaf_test.exe chart-search_test.exe chart-pack_test.exe
 
 tests : $(TESTS) $(CHART_TESTS)
@@ -52,29 +52,33 @@ stats.exe : stats-main.o $(EXACT_OBJECTS) $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
+write-lean.exe : write-lean.o tree-parts.o $(EXACT_OBJECTS) $(CC_LIB_OBJECTS)
+	@$(CXX) $^ -o $@ $(LFLAGS)
+	@echo -n "!"
+
 # Shares nothing with the search.
 verify.exe : verify.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
-charts.exe : chart-main.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+charts.exe : chart-main.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
-chart-lean.exe : chart-lean.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+chart-lean.exe : chart-lean.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
 # For the local charts. This shares nothing with the search either.
-chart-verify.exe : chart-verify.o $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+chart-verify.exe : chart-verify.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
-$(CHART_TESTS) : %_test.exe : %_test.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+$(CHART_TESTS) : %_test.exe : %_test.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
-%_test.exe : %_test.o $(SEARCH_OBJECTS) $(CC_LIB_OBJECTS)
+%_test.exe : %_test.o $(SEARCH_OBJECTS) tree-parts.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
