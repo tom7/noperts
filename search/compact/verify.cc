@@ -54,8 +54,11 @@ struct Problem {
   std::vector<Region> regions;
   int64_t inflate = 0;
   int64_t multiplier_unit = 1;
-  // Inequalities |a.u| <= |t|, and mirrors with normal m.
-  std::vector<std::array<int64_t, 3>> axes, mirrors;
+  // Inequalities |a.u| <= |t| for the rotations of the group, and the improper
+  // symmetries: -G for a rotation G with quaternion q / sqrt(2). (For a mirror
+  // it is the half-turn around its normal.)
+  std::vector<std::array<int64_t, 3>> axes;
+  std::vector<std::array<int64_t, 4>> improper;
   bool symmetric = false;
   // The views have p, q >= lowest.
   int lowest = -ONE;
@@ -106,15 +109,22 @@ static Problem ReadProblem(const std::string &filename) {
       if (words[1] == "none") continue;
       problem.symmetric = true;
       problem.axes = {{1, 1, 1}};
-      problem.mirrors = {{0, 1, -1}, {-1, 0, 1}, {1, -1, 0}};
+      problem.improper = {{0, 0, 1, -1}, {0, -1, 0, 1}, {0, 1, -1, 0}};
       if (words[1] == "tetrahedral") {
         for (int i = 0; i < 3; i++) {
           std::array<int64_t, 3> a = {1, 1, 1};
           a[i] = -1;
           problem.axes.push_back(a);
-          std::array<int64_t, 3> m = {1, 1, 1};
-          m[i] = 0;
-          problem.mirrors.push_back(m);
+          std::array<int64_t, 4> m = {0, 1, 1, 1};
+          m[1 + i] = 0;
+          problem.improper.push_back(m);
+        }
+        for (int sign : {1, -1}) {
+          for (int i = 0; i < 3; i++) {
+            std::array<int64_t, 4> quarter = {1, 0, 0, 0};
+            quarter[1 + i] = sign;
+            problem.improper.push_back(quarter);
+          }
         }
         problem.lowest = 0;
         problem.rotation_charts = 1;
@@ -205,9 +215,13 @@ class TreeReader {
     } else {
       if (kind == 6) {
         const int width = (int)Number(4) + 1;
-        const size_t num = problem.axes.size() + problem.mirrors.size();
+        const size_t num = problem.axes.size() + problem.improper.size();
+        std::vector<bool> used(num, true);
+        if (num > 4) {
+          for (size_t i = 0; i < num; i++) used[i] = Number(1) == 1;
+        }
         for (size_t i = 0; i < num; i++) {
-          leaf.multipliers.push_back(Signed(width));
+          leaf.multipliers.push_back(used[i] ? Signed(width) : 0);
         }
         // This is for a bound that isn't needed here.
         Number(4);
@@ -316,6 +330,13 @@ static Vector Rotate(const Quaternion &quat, const Vector &v) {
           DotProduct(rows[2], v)};
 }
 
+static Quaternion Multiply(const Quaternion &a, const Quaternion &b) {
+  return {a[0] * b[0] - a[1] * b[1] - a[2] * b[2] - a[3] * b[3],
+          a[0] * b[1] + a[1] * b[0] + a[2] * b[3] - a[3] * b[2],
+          a[0] * b[2] - a[1] * b[3] + a[2] * b[0] + a[3] * b[1],
+          a[0] * b[3] + a[1] * b[2] - a[2] * b[1] + a[3] * b[0]};
+}
+
 // a - b sqrt(c) >= 0, where b and c aren't negative.
 static bool AtLeastRoot(const BigInt &a, const BigInt &b, const BigInt &c) {
   return a >= 0 && a * a >= b * b * c;
@@ -378,9 +399,16 @@ static bool CorrectWitness(const Problem &problem,
           value = value + BigInt(ONE) * BigInt(ONE) *
             (weight * DotProduct(a, u) - BigInt::Abs(weight) * t_size);
         } else {
-          const Vector m = ToBig(problem.mirrors[i - problem.axes.size()]);
-          value = value + BigInt(ONE) * weight *
-            (quat[0] * DotProduct(n, m) + DotProduct(u, CrossProduct(m, n)));
+          // Let H be the half-turn around n. Then H R G has a trace that is at
+          // most the one of R: the scalar part of the product of the three
+          // quaternions is at most |t| in absolute value.
+          const std::array<int64_t, 4> &g =
+            problem.improper[i - problem.axes.size()];
+          const Quaternion half_turn = {BigInt(0), n[0], n[1], n[2]};
+          const Quaternion product = Multiply(
+              Multiply(half_turn, quat),
+              {BigInt(g[0]), BigInt(g[1]), BigInt(g[2]), BigInt(g[3])});
+          value = value - BigInt(ONE) * weight * product[0];
           roots = roots + BigInt::Abs(weight) * t_size * BigInt(ONE);
         }
       }

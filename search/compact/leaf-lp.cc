@@ -40,7 +40,6 @@ LeafLP::LeafLP(const Solid &solid) :
     vertices.push_back(Scale(ToDouble(v), 1.0 / scale));
   }
   for (const Int3 &a : solid.cell_axes) cell_axes.push_back(ToDouble(a));
-  for (const Int3 &m : solid.cell_mirrors) cell_mirrors.push_back(ToDouble(m));
   CHECK(2 * solid.NumMultipliers() <= MAX_MULTIPLIERS);
 
   corner.resize(num_vertices);
@@ -161,8 +160,11 @@ void LeafLP::SetBox(const Box &box) {
         if (k < (int)cell_axes.size()) {
           excess = sign * Dot(cell_axes[k], u) - std::abs(t);
         } else {
-          const Vec3 &m = cell_mirrors[k - cell_axes.size()];
-          excess = sign * (t * Dot(n, m) + Dot(u, Cross(m, n))) -
+          const auto &[m0, m1, m2, m3] =
+            solid.cell_reflections[k - cell_axes.size()];
+          const Vec3 m = ToDouble({m1, m2, m3});
+          const Vec3 factor = Add(Scale(n, (double)m0), Cross(m, n));
+          excess = sign * (t * Dot(n, m) + Dot(u, factor)) -
             std::sqrt(2.0 * Dot(n, n)) * std::abs(t);
         }
         // The same factor as for the form.

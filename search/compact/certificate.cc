@@ -86,12 +86,22 @@ bool FitsFormat(const Witness &witness) {
     MultiplierWidth(witness) <= MAX_WIDTH;
 }
 
-int LeafSize(int num_vertices, const Witness &witness) {
+static int NumNonzero(const std::vector<int64_t> &values) {
+  int num = 0;
+  for (int64_t x : values) num += x != 0 ? 1 : 0;
+  return num;
+}
+
+int LeafSize(const Solid &solid, const Witness &witness) {
+  const int num_vertices = solid.NumVertices();
   int size = KIND_DIGITS + num_vertices + IndexDigits(num_vertices) +
     WIDTH_DIGITS + 3 * ContactWidth(witness) * (int)witness.contacts.size();
   if (!witness.multipliers.empty()) {
-    size += WIDTH_DIGITS + SLOPE_DIGITS +
-      MultiplierWidth(witness) * (int)witness.multipliers.size();
+    const int num = (int)witness.multipliers.size();
+    size += WIDTH_DIGITS + SLOPE_DIGITS;
+    size += solid.SparseMultipliers() ?
+      num + MultiplierWidth(witness) * NumNonzero(witness.multipliers) :
+      MultiplierWidth(witness) * num;
   }
   return size;
 }
@@ -105,13 +115,19 @@ static int64_t GetSigned(int width, BitReader *reader) {
   return (int64_t)reader->Get(width) - (int64_t{1} << (width - 1));
 }
 
-void PutLeaf(int num_vertices, const Witness &witness, Bits *out) {
+void PutLeaf(const Solid &solid, const Witness &witness, Bits *out) {
+  const int num_vertices = solid.NumVertices();
   const bool with_multipliers = !witness.multipliers.empty();
   out->Put(with_multipliers ? LEAF_WITH_MULTIPLIERS : LEAF, KIND_DIGITS);
   if (with_multipliers) {
     const int width = MultiplierWidth(witness);
     out->Put(width - 1, WIDTH_DIGITS);
-    for (int64_t x : witness.multipliers) PutSigned(x, width, out);
+    if (solid.SparseMultipliers()) {
+      for (int64_t x : witness.multipliers) out->Put(x != 0 ? 1 : 0, 1);
+    }
+    for (int64_t x : witness.multipliers) {
+      if (x != 0 || !solid.SparseMultipliers()) PutSigned(x, width, out);
+    }
     out->Put(witness.slope, SLOPE_DIGITS);
   }
 
@@ -145,8 +161,12 @@ static Witness GetWitness(const Solid &solid, bool with_multipliers,
   Witness witness;
   if (with_multipliers) {
     const int width = (int)reader->Get(WIDTH_DIGITS) + 1;
-    for (int i = 0; i < solid.NumMultipliers(); i++) {
-      witness.multipliers.push_back(GetSigned(width, reader));
+    const int num = solid.NumMultipliers();
+    const uint64_t used = solid.SparseMultipliers() ?
+      reader->Get(num) : (uint64_t{1} << num) - 1;
+    for (int i = 0; i < num; i++) {
+      witness.multipliers.push_back(
+          (used >> i & 1) ? GetSigned(width, reader) : 0);
     }
     witness.slope = (int)reader->Get(SLOPE_DIGITS);
   }

@@ -93,7 +93,7 @@ bool LeafSearch::Test(const Witness &witness) {
 }
 
 void LeafSearch::Consider(const Witness &witness, Best *best) const {
-  const int size = LeafSize(solid.NumVertices(), witness);
+  const int size = LeafSize(solid, witness);
   if (!best->witness.has_value() || size < best->size) {
     best->size = size;
     best->witness = witness;
@@ -251,7 +251,7 @@ void LeafSearch::TryScales(const LeafSolution &solution, uint64_t support,
       const std::optional<Witness> witness =
         Round(solution, support, balance, ScaleValue(i) / largest);
       if (!witness.has_value() || witness->contacts.empty()) continue;
-      const int size = LeafSize(solid.NumVertices(), witness.value());
+      const int size = LeafSize(solid, witness.value());
       // A larger scale can give a smaller leaf, if a multiplier is rounded
       // down to a power of 2; but not much smaller.
       if (size > best->size + 30) break;

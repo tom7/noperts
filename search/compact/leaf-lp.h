@@ -64,7 +64,7 @@ class LeafLP {
   static constexpr int NUM_CORNERS = NUM_VIEW_CORNERS * NUM_ROTATION_CORNERS;
   static constexpr int NUM_SQUARES = NUM_VIEW_CORNERS * 3;
   // One for each sign of an inequality.
-  static constexpr int MAX_MULTIPLIERS = 20;
+  static constexpr int MAX_MULTIPLIERS = 32;
 
   // The kinds of columns.
   enum Kind { CORNER, OUTER, SQUARE, CONTACT, SLACK };
@@ -91,7 +91,7 @@ class LeafLP {
   double scale = 1.0;
   std::vector<Vec3> vertices;
   // Signed: the inequalities of the cell.
-  std::vector<Vec3> cell_axes, cell_mirrors;
+  std::vector<Vec3> cell_axes;
   const Solid &solid;
 
   // ---- The box. Coefficients of c_s are given for each coordinate i.

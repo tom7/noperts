@@ -18,8 +18,8 @@ vertex -318687 -912598 398068
 vertex 201467 -844671 582102
 vertex 852759 -245632 -546676
 
-# In the ball |w| <= 1/768, for the exact vertices.
+# A cube in the ball |w| <= 1/768, for the exact vertices.
 region near
-rot 2048 0 0 1
-rot 0 2048 0 1
-rot 0 0 2048 1
+rot 1331 0 0 1
+rot 0 1331 0 1
+rot 0 0 1331 1

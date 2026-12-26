@@ -38,7 +38,7 @@ static void TestTree() {
     Solid solid;
     solid.vertices.assign(num_vertices, Int3{0, 0, 0});
     solid.cell_axes = {{1, 1, 1}};
-    solid.cell_mirrors = {{0, 1, -1}};
+    solid.cell_reflections = {{0, 0, 1, -1}};
 
     const Witness plain = {
       .contacts = {{0, {3, -4, 1}}, {num_vertices - 1, {0, 2, 0}}},
@@ -50,12 +50,12 @@ static void TestTree() {
 
     Bits tree;
     tree.Put(1, KIND_DIGITS);
-    PutLeaf(num_vertices, plain, &tree);
-    CHECK(tree.Size() == KIND_DIGITS + LeafSize(num_vertices, plain));
+    PutLeaf(solid, plain, &tree);
+    CHECK(tree.Size() == KIND_DIGITS + LeafSize(solid, plain));
     tree.Put(4, KIND_DIGITS);
-    PutLeaf(num_vertices, other, &tree);
-    CHECK(tree.Size() == 2 * KIND_DIGITS + LeafSize(num_vertices, plain) +
-          LeafSize(num_vertices, other));
+    PutLeaf(solid, other, &tree);
+    CHECK(tree.Size() == 2 * KIND_DIGITS + LeafSize(solid, plain) +
+          LeafSize(solid, other));
     tree.Put(0, KIND_DIGITS);
     PutHandled(3, &tree);
     tree.Put(0, KIND_DIGITS);
@@ -86,11 +86,33 @@ static void TestTree() {
   }
 }
 
+// With many inequalities only the multipliers that aren't 0 are stored.
+static void TestSparseMultipliers() {
+  const Solid solid = ReadSolid("solids/triakis.txt");
+  Witness witness = {.contacts = {{2, {1, -1, 1}}}, .balance = 0};
+  witness.multipliers.assign(solid.NumMultipliers(), 0);
+  witness.multipliers[3] = -5;
+  witness.multipliers[15] = 6;
+  Bits bits;
+  PutLeaf(solid, witness, &bits);
+  CHECK(bits.Size() == LeafSize(solid, witness));
+  CHECK(bits.Size() < 60);
+  BitReader reader(bits);
+  int leaves = 0;
+  ReadTree(solid, RootBox(solid, 0), &reader,
+           [&](const CertificateLeaf &leaf) {
+    leaves++;
+    CHECK(leaf.witness.multipliers == witness.multipliers);
+  });
+  CHECK(leaves == 1);
+}
+
 int main(int argc, char **argv) {
   ANSI::Init();
   TestBits();
   TestWidth();
   TestTree();
+  TestSparseMultipliers();
   Print("OK\n");
   return 0;
 }

@@ -11,8 +11,8 @@ vertex 7 76 60
 vertex 74 25 -4
 vertex -51 -30 13
 
-# In the ball |w| <= 1/176 (small9_near in proof/MinimalityExtra).
+# A cube in the ball |w| <= 1/176 (small9_near in proof/MinimalityExtra).
 region near
-rot 512 0 0 1
-rot 0 512 0 1
-rot 0 0 512 1
+rot 305 0 0 1
+rot 0 305 0 1
+rot 0 0 305 1

@@ -33,10 +33,10 @@ static void TestSeptopert() {
       CHECK(Excludes(solid, leaf.box, witness));
       const Witness smaller = search.Improve(leaf.box, witness);
       CHECK(Excludes(solid, leaf.box, smaller));
-      CHECK(LeafSize(7, smaller) <= LeafSize(7, witness));
+      CHECK(LeafSize(solid, smaller) <= LeafSize(solid, witness));
       known += leaf.size;
-      first += LeafSize(7, witness);
-      improved += LeafSize(7, smaller);
+      first += LeafSize(solid, witness);
+      improved += LeafSize(solid, smaller);
     });
   }
   Print("{} of {} closed; {} bits in the certificate, {} at first, {} at "

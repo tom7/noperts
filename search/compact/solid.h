@@ -52,11 +52,14 @@ struct Solid {
 
   // With symmetries, one only has to exclude the poses in a cell, those
   // whose rotation has the largest trace among the equivalent ones:
-  //   |a . u| <= |t|                              for a in cell_axes,
-  //   |t (n.m) + u.(m x n)| <= sqrt(2) |n| |t|    for m in cell_mirrors.
-  // (The mirrors have |m|^2 = 2.)
+  //   |a . u| <= |t|                                for a in cell_axes,
+  //   |t (n.m) + u.(m0 n + m x n)| <= sqrt(2) |n| |t|
+  //                                        for (m0, m) in cell_reflections.
+  // The first ones are for the rotations of the group. An improper symmetry is
+  // minus the rotation with the quaternion (m0, m), where m0^2 + |m|^2 = 2;
+  // for a mirror with the normal m this is a half-turn, and m0 = 0.
   std::vector<Int3> cell_axes;
-  std::vector<Int3> cell_mirrors;
+  std::vector<std::array<int64_t, 4>> cell_reflections;
 
   // The views are the (1, p, q) with p and q in [view_min, 1]. If they are
   // ordered, only q <= p.
@@ -72,8 +75,10 @@ struct Solid {
 
   int NumVertices() const { return (int)vertices.size(); }
   int NumMultipliers() const {
-    return (int)(cell_axes.size() + cell_mirrors.size());
+    return (int)(cell_axes.size() + cell_reflections.size());
   }
+  // With many inequalities, a leaf stores only the multipliers that aren't 0.
+  bool SparseMultipliers() const { return NumMultipliers() > 4; }
 };
 
 // These abort if the input isn't a solid.

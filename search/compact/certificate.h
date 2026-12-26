@@ -69,7 +69,7 @@ struct Witness {
   std::vector<Contact> contacts;
   int balance = 0;
 
-  // One for each inequality of the cell (first the axes, then the mirrors),
+  // One for each inequality of the cell (first the axes, then the reflections),
   // with a sign; or empty.
   std::vector<int64_t> multipliers;
   // The slope of the line that replaces a square root, 0 to 15.
@@ -102,8 +102,8 @@ int SignedWidth(int64_t value);
 bool FitsFormat(const Witness &witness);
 
 // The size of a leaf in a certificate.
-int LeafSize(int num_vertices, const Witness &witness);
-void PutLeaf(int num_vertices, const Witness &witness, Bits *out);
+int LeafSize(const Solid &solid, const Witness &witness);
+void PutLeaf(const Solid &solid, const Witness &witness, Bits *out);
 void PutOutsideViews(Bits *out);
 // The box is in this region (an index of Solid::handled), or OPEN_BOX.
 void PutHandled(int region, Bits *out);

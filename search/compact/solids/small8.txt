@@ -10,8 +10,8 @@ vertex -12 -24 -58
 vertex -71 25 65
 vertex 62 69 -56
 
-# In the ball |w| <= 1/448 (small8_near in proof/MinimalityExtra).
+# A cube in the ball |w| <= 1/448 (small8_near in proof/MinimalityExtra).
 region near
-rot 1024 0 0 1
-rot 0 1024 0 1
-rot 0 0 1024 1
+rot 776 0 0 1
+rot 0 776 0 1
+rot 0 0 776 1

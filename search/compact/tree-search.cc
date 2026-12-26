@@ -104,7 +104,7 @@ class TopTree {
 
     const LeafSearch::Result result = leaf_search.Close(node->box, false);
     if (result.witness.has_value()) {
-      PutLeaf(solid.NumVertices(),
+      PutLeaf(solid,
               leaf_search.Improve(node->box, result.witness.value()),
               &node->tree);
       return;

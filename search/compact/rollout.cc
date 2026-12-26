@@ -69,7 +69,7 @@ const Rollout::Info &Rollout::GetInfo(const Box &box) {
       info.closed = true;
       info.margin = (float)std::min(result.margin, CLOSED_MARGIN);
       info.size.fill(
-          (float)LeafSize(solid.NumVertices(), result.witness.value()));
+          (float)LeafSize(solid, result.witness.value()));
     }
   }
   return boxes.emplace(box, info).first->second;
@@ -125,7 +125,7 @@ void Rollout::WriteTree(const Box &box, int depth, Bits *out) {
   if (GetInfo(box).closed) {
     const std::optional<Witness> witness = leaf_search.Close(box, false).witness;
     CHECK(witness.has_value()) << "The search isn't deterministic.";
-    PutLeaf(solid.NumVertices(), leaf_search.Improve(box, witness.value()),
+    PutLeaf(solid, leaf_search.Improve(box, witness.value()),
             out);
     return;
   }

@@ -17,7 +17,7 @@ static void SetSymmetry(std::string_view name, Solid *solid) {
   solid->ordered_views = true;
   if (name == "S3") {
     solid->cell_axes = {{1, 1, 1}};
-    solid->cell_mirrors = {{0, 1, -1}, {-1, 0, 1}, {1, -1, 0}};
+    solid->cell_reflections = {{0, 0, 1, -1}, {0, -1, 0, 1}, {0, 1, -1, 0}};
 
   } else if (name == "tetrahedral") {
     // The half-turns give |u_i| <= |t|, so one chart of the quaternion
@@ -25,8 +25,12 @@ static void SetSymmetry(std::string_view name, Solid *solid) {
     solid->view_min = 0;
     solid->num_rotation_charts = 1;
     solid->cell_axes = {{1, 1, 1}, {-1, 1, 1}, {1, -1, 1}, {1, 1, -1}};
-    solid->cell_mirrors = {{0, 1, -1}, {-1, 0, 1}, {1, -1, 0},
-                           {0, 1, 1}, {1, 0, 1}, {1, 1, 0}};
+    // Six mirrors, and six rotations by a quarter turn with a reflection.
+    solid->cell_reflections = {
+      {0, 0, 1, -1}, {0, -1, 0, 1}, {0, 1, -1, 0},
+      {0, 0, 1, 1}, {0, 1, 0, 1}, {0, 1, 1, 0},
+      {1, 1, 0, 0}, {1, 0, 1, 0}, {1, 0, 0, 1},
+      {1, -1, 0, 0}, {1, 0, -1, 0}, {1, 0, 0, -1}};
 
   } else {
     LOG(FATAL) << "Unknown symmetry: " << name;
