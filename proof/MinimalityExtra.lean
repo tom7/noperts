@@ -8388,6 +8388,44 @@ def TwoSidesWithACommonCornerSlideWithAnotherTip : Prop :=
 
 end OtherTips
 
+section EdgeWall
+
+open scoped RealInnerProductSpace
+
+/-- **Two opposite edges at an acute angle.** The solid has the type of the Septopert: ten triangular faces, the tip `x 6` with the neighbors `x 0`, `x 1`, `x 2`, and the vertices `x 3`, `x 4`, `x 5`, where `x (k + 3)` is opposite to `x k`. No symmetry is assumed, and the lengths and the
+angles are arbitrary. Suppose that the edge from `x 0` to `x 4` and the edge from `x 1` to `x 5` form an acute angle, as vectors. Then the solid is locally Rupert, under four conditions on the direction `e = x 4 - x 0`:
+
+* `x 5` is lower than `x 4`.
+* The outer normal `m₁` of the face `x 1`, `x 3`, `x 5` does not point down. In other words, `x 4` is not farther than `x 0` from the plane of this face.
+* If the outer normal `m₂` of the face `x 1`, `x 2`, `x 6` does not point down, then the tip is lower than `x 2`.
+* If `m₂` points down, then the outer normal `m₃` of the face `x 1`, `x 2`, `x 3` points up.
+
+Here "lower", "up" and "down" refer to the direction `e`. For another order of the vertices, change their names.
+
+For a solid with the symmetry of a triangular pyramid, the acute angle is the case in which the third condition of `SymmetricNopertsSatisfy` fails. For the Septopert the angle is slightly larger than 90 degrees.
+
+Why: Look along the edge from `x 0` to `x 4`, and tilt the view a little, such that `x 0` is hidden behind `x 4`. The outline is `x 4`, `x 5`, `x 1`, `x 6`, `x 2`, or `x 4`, `x 5`, `x 1`, `x 2` if the tip is hidden, too. The heights fall from `x 4` to `x 5` to `x 1`: The second step is
+the acute angle. The tip is lower than `x 2`. So only the neighbors `x 2` and `x 4` can be peaks. The outline has one hill, and the solid is locally Rupert (`OneHillNextToAViewIsLocallyRupert`). -/
+def OppositeEdgesAtAnAcuteAngleAreLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (m₁ m₂ m₃ : ℝ³),
+    (∀ t ∈ ({{0, 2, 6}, {0, 1, 6}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    IsOuterNormal x {1, 3, 5} m₁ → IsOuterNormal x {1, 2, 6} m₂ → IsOuterNormal x {1, 2, 3} m₃ →
+    0 < ⟪x 5 - x 1, x 4 - x 0⟫ → 0 < ⟪x 4 - x 5, x 4 - x 0⟫ → 0 ≤ ⟪m₁, x 4 - x 0⟫ →
+    (0 ≤ ⟪m₂, x 4 - x 0⟫ → 0 < ⟪x 2 - x 6, x 4 - x 0⟫) → (⟪m₂, x 4 - x 0⟫ < 0 → 0 < ⟪m₃, x 4 - x 0⟫) → IsLocallyRupert (Finset.univ.image x)
+
+/-- **Beyond the edge wall, every tip gives a locally Rupert solid.** Take the six vertices of a symmetric solid with right angles at the apex `0`: the three unit vectors, and the points `(d, x, x)`, `(x, d, x)`, `(x, x, d)` with `0 < d < x`. Replace the apex by any point `T` of the
+tetrahedron with the corners `0`, `(1, 0, 0)`, `(0, 1, 0)`, `(0, 0, 1)`, but not of its last face, where the coordinates have the sum 1. In general the new solid has no symmetry. If `x + d < x ^ 2 + 2 d x`, then it is locally Rupert.
+
+The inequality says that the edge from `(1, 0, 0)` to `(x, d, x)` and the edge from `(0, 1, 0)` to `(x, x, d)` form an acute angle. It is the opposite of the condition `edge` of `SeptopertWalls` for right angles at the apex, where `d` is called `z`. The tip does not occur in it. The
+SeptopertM7 has `x = 11 / 14` and `d = 2 / 7`, and there `x + d` is larger than `x ^ 2 + 2 d x` by `1 / 196`.
+
+Why: If `x` is not much larger than 1, all conditions of `OppositeEdgesAtAnAcuteAngleAreLocallyRupert` hold. The view is next to the edge from `(1, 0, 0)` to `(x, d, x)`, for all `T`. If `x` is so large that this fails, tilt this view the other way. Then the outline is a quadrilateral without the tip, and it also has one hill. -/
+def EveryTipBeyondTheEdgeWallIsLocallyRupert : Prop :=
+  ∀ (d x : ℝ) (T : ℝ³), 0 < d → d < x → x + d < x ^ 2 + 2 * d * x → (∀ i, 0 ≤ T i) → T 0 + T 1 + T 2 < 1 →
+    IsLocallyRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T}
+
+end EdgeWall
+
 section ObliqueTip
 
 open scoped RealInnerProductSpace

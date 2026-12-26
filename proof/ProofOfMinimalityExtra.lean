@@ -59,6 +59,7 @@ public import MinimalityExtra.SolidTypes.Type33
 public import MinimalityExtra.OneHill
 public import MinimalityExtra.OneRightAngle
 public import MinimalityExtra.HiddenVertex
+public import MinimalityExtra.EdgeWall
 public import MinimalityExtra.ArcCapPlane
 public import MinimalityExtra.ArcCap
 public import MinimalityExtra.RigidAtView
@@ -3061,3 +3062,20 @@ example : (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0
 
 /-- info: 'MinimalityExtra.twoSidesWithACommonCornerSlideWithAnotherTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSidesWithACommonCornerSlideWithAnotherTip
+
+-- Two opposite edges at an acute angle; every tip beyond the edge wall.
+/-- info: 'MinimalityExtra.oppositeEdgesAtAnAcuteAngleAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oppositeEdgesAtAnAcuteAngleAreLocallyRupert
+
+/-- info: 'MinimalityExtra.everyTipBeyondTheEdgeWallIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.everyTipBeyondTheEdgeWallIsLocallyRupert
+
+open MinimalityExtra.EdgeWall in
+open scoped RealInnerProductSpace in
+/-- A solid without symmetry (all 21 distances of its vertices are different) and with obtuse angles at the tip. `OppositeEdgesAtAnAcuteAngleAreLocallyRupert` says that it is locally Rupert. -/
+example : (⟪ex 0 - ex 6, ex 1 - ex 6⟫ < 0 ∧ ⟪ex 0 - ex 6, ex 2 - ex 6⟫ < 0 ∧ ⟪ex 1 - ex 6, ex 2 - ex 6⟫ < 0) ∧ IsLocallyRupert (Finset.univ.image ex) :=
+  ⟨ex_obtuse, ex_isLocallyRupert⟩
+
+/-- A tip away from the axis of the six other vertices. -/
+example : IsLocallyRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[3 / 10, 21 / 25, 21 / 25], !₂[21 / 25, 3 / 10, 21 / 25], !₂[21 / 25, 21 / 25, 3 / 10], !₂[1 / 10, 1 / 20, 1 / 5]} :=
+  MinimalityExtra.everyTipBeyondTheEdgeWallIsLocallyRupert (3 / 10) (21 / 25) _ (by norm_num) (by norm_num) (by norm_num) (fun i => by fin_cases i <;> simp) (by simp; norm_num)
