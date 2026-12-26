@@ -172,6 +172,8 @@ public import MinimalityExtra.FoldedRoof
 public import MinimalityExtra.ReciprocalViews
 public import MinimalityExtra.LeverInAnyDirection
 public import MinimalityExtra.TwoFacesAtAPole
+public import MinimalityExtra.AnEdgeAndOneMoreView
+public import MinimalityExtra.NopertWidth
 public import MinimalityExtra.EdgeToTheCap
 public import MinimalityExtra.ParallelTrianglesSlideCloses
 public import MinimalityExtra.FreePentagon
@@ -2833,3 +2835,29 @@ example : ∃ (q : Fin 3 → Fin 3 → ℝ) (t f g : Fin 3 → ℝ³), Minimalit
   · fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three] at hij ⊢ <;> norm_num
 
 end PiercingPoints
+
+-- One edge of a solid and one more view.
+/-- info: 'MinimalityExtra.quadrilateralAtAnEdgeIsPerpendicular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.quadrilateralAtAnEdgeIsPerpendicular
+
+/-- info: 'MinimalityExtra.quadrilateralAtAnEdgeWithARowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.quadrilateralAtAnEdgeWithARowIsLocallyRupert
+
+/-- info: 'MinimalityExtra.pentagonAtAnEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonAtAnEdgeIsLocallyRupert
+
+/-- info: 'MinimalityExtra.pentagonAtAnEdgeWithARowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonAtAnEdgeWithARowIsLocallyRupert
+
+-- A nopert is not thin.
+theorem MinimalityExtra.nopertIsNotThin : MinimalityExtra.NopertIsNotThin :=
+  fun _ hsol hR _ hx _ hy _ hn => MinimalityExtra.NopertWidth.le_width_of_not_isRupert hsol hR hx hy hn
+
+theorem MinimalityExtra.sevenVertexNopertIsNotThin : MinimalityExtra.SevenVertexNopertIsNotThin :=
+  fun _ hV hsol hR _ hx _ hy _ hn => MinimalityExtra.NopertWidth.seven_le_width_of_not_isRupert hV hsol hR hx hy hn
+
+/-- info: 'MinimalityExtra.nopertIsNotThin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertIsNotThin
+
+/-- info: 'MinimalityExtra.sevenVertexNopertIsNotThin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenVertexNopertIsNotThin

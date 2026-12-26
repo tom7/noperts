@@ -6152,6 +6152,27 @@ def PerpendicularChordsAreRupert : Prop :=
   E * ‖z - y‖ + W * ‖q - p‖ < ‖q - p‖ * ‖z - y‖ →
   IsRupert V
 
+/-- **A nopert is not thin.** A solid with `n` vertices is not Rupert. Let `N = n (n - 1) (n - 2) / 6`, the number of the triples of vertices. Then the width of the solid in every
+direction is at least `1 / (2 N ^ 2)` of its diameter.
+
+Why: Let `e` be the direction of the diameter `d`. If the height of a vertex `c` (along `e`) is between the heights of `a` and `b`, there is a chord perpendicular to `e` from `c` to the
+segment `ab`. Let `h` be the length of the longest one of these chords. The distance of each vertex from the diameter is one of the lengths, so all widths perpendicular to `e` are at most `2 h`.
+If the solid has the width `w` in some direction, then it has a shadow in a box `2 h × w`. The diameter and the longest chord are perpendicular, so `2 h / d + w / h ≥ 1`
+(`PerpendicularChordsAreRupert`). It follows that `w` is not small, unless `h` is very small or almost `d / 2`. First, `h` is not very small: There are only `N` chords, so some direction `g`
+perpendicular to `e` has an angle of almost `π / (2 N)` or more to all planes perpendicular to one of the chords. Tilt `g` toward `e` until the width is least. Then this width is the length of the
+shadow of one of the chords, so it is at most about `h cos (π / (2 N))`. The inequality for this direction gives `2 h / d ≥ 1 - cos (π / (2 N))`, almost. Second, if `h` is almost `d / 2` or
+larger, a thin solid is a plate and not a needle: The widths along the plate are at least `3 d / 10`. Such a plate goes through itself. -/
+def NopertIsNotThin : Prop :=
+  ∀ V : Finset ℝ³, (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → ¬ IsRupert V →
+    ∀ x ∈ V, ∀ y ∈ V, ∀ n : ℝ³, ‖n‖ = 1 → ∃ p ∈ V, ∃ q ∈ V, ‖x - y‖ / (2 * (V.card.choose 3 : ℝ) ^ 2) ≤ ⟪n, p - q⟫
+
+/-- **A nopert with seven vertices is not thin.** If a solid with at most seven vertices is not Rupert, then its width in every direction is at least `1 / 2000` of its diameter.
+
+Why: This is the proof of `NopertIsNotThin` with better numbers. There are at most 35 triples of vertices. -/
+def SevenVertexNopertIsNotThin : Prop :=
+  ∀ V : Finset ℝ³, V.card ≤ 7 → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → ¬ IsRupert V →
+    ∀ x ∈ V, ∀ y ∈ V, ∀ n : ℝ³, ‖n‖ = 1 → ∃ p ∈ V, ∃ q ∈ V, ‖x - y‖ / 2000 ≤ ⟪n, p - q⟫
+
 /-- **A limit of noperts is solid or a point.** Let `v k` be solids with at most `n` vertices that are not Rupert, and
 suppose that the vertices converge to the points `w i`. If these are not all the same point, their convex hull has an
 interior. So the noperts with `n` vertices and the diameter `1` stay away from the flat solids. -/
@@ -7688,6 +7709,78 @@ def BoxOfPentagonalBipyramidsIsLocallyRupert : Prop :=
     IsLocallyRupert (Finset.univ.image (twoFacesAtAPole A D W m n r l t k u v h))
 
 end TwoFacesAtAPole
+
+section AnEdgeAndOneMoreView
+
+open scoped RealInnerProductSpace
+
+/-- **A quadrilateral shadow along an edge, with a level plane.** Look along the edge from `p = x (c 0)` to `a`, such that `a` hides `p`. The shadow is a convex quadrilateral `p, B, Q, E` (the corners `x (c i)`),
+and all other points are strictly inside. Suppose that the plane of `B`, `Q`, `E` meets the edge, so that `p` and `a` are not strictly on the same side. If the solid is not locally Rupert, then the edge is
+perpendicular to this plane. The number of points is arbitrary, and there is no condition on lengths and angles.
+
+Why: Next to this view, the outline has the corner `a` or the corner `p`, and we can choose which one. Let `s` be the point where the plane meets the edge. The four points `s, B, Q, E` are in one plane, so the
+segments `s Q` and `B E` really meet, not only in the shadow. Look at the heights in the view along the edge. In an outline of a solid that is not locally Rupert, one diagonal is not lower than the other one. If `a, Q`
+is not higher than `B, E`, then neither is `s, Q`, since `s` is not higher than `a`. But these segments meet, so all four are level. If `p, Q` is not lower than `B, E`, it is the same. Otherwise `B` and `E` are
+not lower than `Q` (from the outline with `p`) and not higher than `Q` (from the outline with `a`). So `B`, `Q`, `E` always have the same height. -/
+def QuadrilateralAtAnEdgeIsPerpendicular : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (a : ℝ³) (c : Fin 4 → Fin n), Function.Injective c → HasOutline x (a - x (c 0)) c →
+    (segment ℝ (x (c 0)) a ∩ affineSpan ℝ {x (c 1), x (c 2), x (c 3)}).Nonempty → ¬ IsLocallyRupert (Finset.univ.image (Fin.cons a x : Fin (n + 1) → ℝ³)) →
+    ⟪a - x (c 0), x (c 1) - x (c 2)⟫ = 0 ∧ ⟪a - x (c 0), x (c 3) - x (c 2)⟫ = 0
+
+/-- **A quadrilateral shadow along an edge, and one more view.** The edge from `p` to `a` and the shadow `p, B, Q, E` are as in `QuadrilateralAtAnEdgeIsPerpendicular`. In addition there is a view `r` in which the
+direction from `p` to `a` rises (`RisesInView`), or a limit `r` of such views. Suppose that the direction `r` and the direction from `p` to `a` cross the plane of `B`, `Q`, `E` in opposite directions. (This is the
+last inequality.) Then the solid is locally Rupert, for all lengths and angles.
+
+Why: Suppose that it is not locally Rupert. Then the edge is perpendicular to the plane of `B`, `Q`, `E`. In the view `r` the edge rises, so the angle between `r` and the edge is not obtuse. But then both cross the
+plane in the same direction, or `r` is parallel to the plane. -/
+def QuadrilateralAtAnEdgeWithARowIsLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (a r : ℝ³) (c : Fin 4 → Fin n), Function.Injective c → HasOutline x (a - x (c 0)) c →
+    (segment ℝ (x (c 0)) a ∩ affineSpan ℝ {x (c 1), x (c 2), x (c 3)}).Nonempty →
+    r ∈ closure {u | RisesInView (Fin.cons a x : Fin (n + 1) → ℝ³) u (a - x (c 0))} →
+    det3 (x (c 1) - x (c 2)) (x (c 3) - x (c 2)) (a - x (c 0)) * det3 (x (c 1) - x (c 2)) (x (c 3) - x (c 2)) r < 0 →
+    IsLocallyRupert (Finset.univ.image (Fin.cons a x : Fin (n + 1) → ℝ³))
+
+/-- The heights of two pentagons `p, b, c, d, e` and `q, b, c, d, e` that differ in one corner, `p < q`. In each of these four cases, and only then, neither pentagon has one hill (`EdgeRow.twoHills_iff` in
+`MinimalityExtra/AnEdgeAndOneMoreView.lean`):
+* `b` and `e` are not above `p`, and `c` or `d` is a highest one of `b, c, d, e`, with the chain falling to both sides,
+* `b` and `e` are not below `q`, and `c` or `d` is a lowest one of `b, c, d, e`, with the chain rising to both sides,
+* `c` is not above `b` and `d`, `e` is not above `d`, and `b` is not below `q`, or `e` is not above `p`, or `b` is not below `p` and `e` is not above `q`,
+* the mirror image of the third case. -/
+def TwoHillsAtAnEdge (p q b c d e : ℝ) : Prop :=
+  (b ≤ p ∧ e ≤ p ∧ (b ≤ c ∧ d ≤ c ∧ e ≤ d ∨ e ≤ d ∧ c ≤ d ∧ b ≤ c)) ∨ (q ≤ b ∧ q ≤ e ∧ (c ≤ b ∧ c ≤ d ∧ d ≤ e ∨ d ≤ e ∧ d ≤ c ∧ c ≤ b)) ∨
+  (c ≤ b ∧ c ≤ d ∧ e ≤ d ∧ (q ≤ b ∨ e ≤ p ∨ p ≤ b ∧ e ≤ q)) ∨ (d ≤ e ∧ d ≤ c ∧ b ≤ c ∧ (q ≤ e ∨ b ≤ p ∨ p ≤ e ∧ b ≤ q))
+
+/-- **A pentagon shadow along an edge.** Look along the edge from `p = x (c 0)` to `a`, such that `a` hides `p`. The shadow is a convex pentagon `p, B, C, D, E` (the corners `x (c i)`), and all other points are
+strictly inside. Call a linear function `m` admissible if it is positive at the direction from `p` to `a`, and at all views in which this direction rises. If no admissible `m` has values as in `TwoHillsAtAnEdge`, then
+the solid is locally Rupert, for all lengths and angles. The number of points is arbitrary. This contains `TwoFacesAtAPoleWithAnIntervalIsLocallyRupert` (`EdgeRow.twoFaces_of_pentagon`).
+
+Why: Next to this view the outline is one of two pentagons, with the corner `p` or the corner `a`. If neither has one hill, the heights are in one of the four cases. The rest is `LeverInAnyDirectionIsLocallyRupert`. -/
+def PentagonAtAnEdgeIsLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (a : ℝ³) (c : Fin 5 → Fin n), Function.Injective c → HasOutline x (a - x (c 0)) c →
+    (∀ m : ℝ³, 0 < ⟪m, a - x (c 0)⟫ → (∀ u, RisesInView (Fin.cons a x : Fin (n + 1) → ℝ³) u (a - x (c 0)) → 0 < ⟪m, u⟫) →
+      ¬ TwoHillsAtAnEdge ⟪m, x (c 0)⟫ ⟪m, a⟫ ⟪m, x (c 1)⟫ ⟪m, x (c 2)⟫ ⟪m, x (c 3)⟫ ⟪m, x (c 4)⟫) →
+    IsLocallyRupert (Finset.univ.image (Fin.cons a x : Fin (n + 1) → ℝ³))
+
+/-- **A pentagon shadow along an edge, and one more view.** The edge from `p` to `a` and the shadow `p, B, C, D, E` are as in `PentagonAtAnEdgeIsLocallyRupert`. Suppose:
+* The planes `B C E` and `B D E` separate `p` and `a`.
+* The lines `B C` and `E D`, prolonged beyond `C` and `D`, cross in the shadow, and there `E D` is in front of `B C`. (This is the equation with `f`, `g`, `h`. If `0 < g`, divide by `g`.)
+* There is a view `r` in which the direction from `p` to `a` rises, or a limit `r` of such views. Going from `C` in the direction `r`, we stay in the shadow between the prolonged sides `B C` and `D C`, and the edge
+  and `r` cross the plane `B C D` in opposite directions. (This is the equation with `s`, `k`, `l`.)
+
+Then the solid is locally Rupert, for all lengths and angles.
+
+Why: We exclude the four cases of `TwoHillsAtAnEdge`. If `B` and `E` are not above `p`, then they are below the point where the plane `B C E` meets the edge. The segment from this point to `C` meets the segment
+`B E`, so `C` is lower than `B` or `E`. It is the same for `D`, and also if `B` and `E` are not below `a`. So the first two cases are impossible. In the last case all terms on the right side of the equation with `f`, `g`,
+`h` have heights `≥ 0`, but `p - a` has a negative height. In the third case it is the same for the equation with `s`, `k`, `l`: The direction from `p` to `a` rises in the view `r`, so `r` has a height `≥ 0`. -/
+def PentagonAtAnEdgeWithARowIsLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (a r : ℝ³) (c : Fin 5 → Fin n) (f g h s k l : ℝ), Function.Injective c → HasOutline x (a - x (c 0)) c →
+    (openSegment ℝ (x (c 0)) a ∩ affineSpan ℝ {x (c 1), x (c 2), x (c 4)}).Nonempty → (openSegment ℝ (x (c 0)) a ∩ affineSpan ℝ {x (c 1), x (c 3), x (c 4)}).Nonempty →
+    0 ≤ f → 0 ≤ g → 0 ≤ h → x (c 0) - a = f • (x (c 2) - x (c 1)) + g • (x (c 2) - x (c 3)) + h • (x (c 4) - x (c 3)) →
+    r ∈ closure {u | RisesInView (Fin.cons a x : Fin (n + 1) → ℝ³) u (a - x (c 0))} →
+    0 ≤ s → 0 ≤ k → 0 ≤ l → x (c 0) - a = s • r + k • (x (c 1) - x (c 2)) + l • (x (c 3) - x (c 2)) →
+    IsLocallyRupert (Finset.univ.image (Fin.cons a x : Fin (n + 1) → ℝ³))
+
+end AnEdgeAndOneMoreView
 
 -- At the end of the section `AffineImagesOfTheFamily`, or in a new section:
 
