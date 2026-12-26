@@ -19,11 +19,10 @@ static constexpr const char *USAGE =
   "Writes DIRECTORY/NAME1.lean, NAME2.lean, ... and NAME.lean, where NAME is\n"
   "Triangle, SmallTriangle or Hexagon.";
 
-// Reading a tree takes time and memory proportional to the square of its size,
-// so it is cut into parts.
-static constexpr int MAX_LEAVES_OF_PART = 400;
-// Lean can check the files in parallel.
-static constexpr int MAX_LEAVES_OF_FILE = 500;
+// For a file. Reading a tree takes time and memory proportional to the square of
+// its size, so it is cut into parts. Lean can check the files in parallel, and
+// needs less than 5 GB for each of them.
+static constexpr int MAX_LEAVES = 200;
 
 namespace {
 
@@ -58,7 +57,7 @@ class Writer {
   // Returns a proof for the box. The parts are lemmas in the numbered files.
   std::string Proof(const Tree &tree, const Box &box) {
     const int leaves = tree.NumLeaves();
-    if (leaves > MAX_LEAVES_OF_PART) {
+    if (leaves > MAX_LEAVES) {
       const auto &[low, high] = box.Halves(tree.axis);
       const std::string low_proof = Proof(*tree.low, low);
       const std::string high_proof = Proof(*tree.high, high);
@@ -66,7 +65,7 @@ class Writer {
                          tree.axis, low_proof, high_proof);
     }
 
-    if (leaves_in_file + leaves > MAX_LEAVES_OF_FILE) FinishFile();
+    if (leaves_in_file + leaves > MAX_LEAVES) FinishFile();
     leaves_in_file += leaves;
     num_parts++;
     const std::string name = std::format("{}_{}", names.file, num_parts);

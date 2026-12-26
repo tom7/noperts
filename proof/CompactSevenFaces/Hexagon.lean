@@ -2,6 +2,8 @@ module
 
 public import CompactSevenFaces.Hexagon1
 public import CompactSevenFaces.Hexagon2
+public import CompactSevenFaces.Hexagon3
+public import CompactSevenFaces.Hexagon4
 
 public section
 
@@ -19,8 +21,14 @@ theorem okHexagon0 : Ok hexagon ⟨0, 0, 0, 0, 0⟩ ⟨0, 0, 0, 0, 0⟩ :=
   .split 3 (by decide +kernel)
   (Hexagon_1)
   (.split 3 (by decide +kernel)
+  (.split 0 (by decide +kernel)
   (Hexagon_2)
   (Hexagon_3))
+  (.split 0 (by decide +kernel)
+  (.split 0 (by decide +kernel)
+  (Hexagon_4)
+  (Hexagon_5))
+  (Hexagon_6)))
 
 end CompactSevenFaces
 

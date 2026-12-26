@@ -7,6 +7,19 @@ public import CompactSevenFaces.SmallTriangle4
 public import CompactSevenFaces.SmallTriangle5
 public import CompactSevenFaces.SmallTriangle6
 public import CompactSevenFaces.SmallTriangle7
+public import CompactSevenFaces.SmallTriangle8
+public import CompactSevenFaces.SmallTriangle9
+public import CompactSevenFaces.SmallTriangle10
+public import CompactSevenFaces.SmallTriangle11
+public import CompactSevenFaces.SmallTriangle12
+public import CompactSevenFaces.SmallTriangle13
+public import CompactSevenFaces.SmallTriangle14
+public import CompactSevenFaces.SmallTriangle15
+public import CompactSevenFaces.SmallTriangle16
+public import CompactSevenFaces.SmallTriangle17
+public import CompactSevenFaces.SmallTriangle18
+public import CompactSevenFaces.SmallTriangle19
+public import CompactSevenFaces.SmallTriangle20
 
 public section
 
@@ -23,38 +36,70 @@ set_option maxRecDepth 100000
 theorem okSmallTriangle0 : Ok (triangle false) ⟨2, 0, 0, 0, 0⟩ ⟨0, 0, 0, 0, 0⟩ :=
   .split 2 (by decide +kernel)
   (.split 2 (by decide +kernel)
+  (.split 3 (by decide +kernel)
   (SmallTriangle_1)
   (.split 3 (by decide +kernel)
   (SmallTriangle_2)
+  (SmallTriangle_3)))
   (.split 3 (by decide +kernel)
-  (SmallTriangle_3)
-  (SmallTriangle_4))))
-  (.split 2 (by decide +kernel)
+  (SmallTriangle_4)
   (.split 3 (by decide +kernel)
   (SmallTriangle_5)
-  (SmallTriangle_6))
+  (.split 1 (by decide +kernel)
   (.split 3 (by decide +kernel)
-  (SmallTriangle_7)
+  (SmallTriangle_6)
+  (SmallTriangle_7))
+  (SmallTriangle_8)))))
+  (.split 2 (by decide +kernel)
+  (.split 3 (by decide +kernel)
+  (SmallTriangle_9)
+  (.split 3 (by decide +kernel)
+  (SmallTriangle_10)
   (.split 0 (by decide +kernel)
-  (SmallTriangle_8)
-  (SmallTriangle_9))))
+  (SmallTriangle_11)
+  (SmallTriangle_12))))
+  (.split 3 (by decide +kernel)
+  (SmallTriangle_13)
+  (.split 0 (by decide +kernel)
+  (.split 1 (by decide +kernel)
+  (SmallTriangle_14)
+  (SmallTriangle_15))
+  (.split 3 (by decide +kernel)
+  (SmallTriangle_16)
+  (.split 3 (by decide +kernel)
+  (SmallTriangle_17)
+  (SmallTriangle_18))))))
 
 theorem okSmallTriangle1 : Ok (triangle false) ⟨3, 0, 0, 0, 0⟩ ⟨2, 0, 0, 0, 0⟩ :=
   .split 2 (by decide +kernel)
   (.split 3 (by decide +kernel)
-  (SmallTriangle_10)
+  (SmallTriangle_19)
   (.split 3 (by decide +kernel)
-  (SmallTriangle_11)
-  (SmallTriangle_12)))
+  (SmallTriangle_20)
+  (.split 1 (by decide +kernel)
+  (SmallTriangle_21)
+  (SmallTriangle_22))))
   (.split 3 (by decide +kernel)
-  (SmallTriangle_13)
+  (SmallTriangle_23)
   (.split 3 (by decide +kernel)
   (.split 2 (by decide +kernel)
   (.split 3 (by decide +kernel)
-  (SmallTriangle_14)
-  (SmallTriangle_15))
-  (SmallTriangle_16))
-  (SmallTriangle_17)))
+  (SmallTriangle_24)
+  (.split 1 (by decide +kernel)
+  (.split 1 (by decide +kernel)
+  (SmallTriangle_25)
+  (.split 2 (by decide +kernel)
+  (.split 3 (by decide +kernel)
+  (.split 0 (by decide +kernel)
+  (SmallTriangle_26)
+  (SmallTriangle_27))
+  (SmallTriangle_28))
+  (SmallTriangle_29)))
+  (SmallTriangle_30)))
+  (SmallTriangle_31))
+  (.split 2 (by decide +kernel)
+  (SmallTriangle_32)
+  (SmallTriangle_33))))
 
 end CompactSevenFaces
 
