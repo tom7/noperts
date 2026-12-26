@@ -40,8 +40,10 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   wedge).
 * Type 18: one sign-matrix SAT core (`H18.SAT.hasInwardMotion_type18`), and by hand the
   tower positions it leaves out (`H18.SAT.hasInwardMotion_of_towerPos`, Theorem E*).
-* Types 09, 20: one sign-matrix SAT core each, with no position left out
-  (`H09.SAT.hasInwardMotion_type09`, `H20.SAT.hasInwardMotion_type20`).
+* Type 09: a sign core (`SignCore/`), with no position left out
+  (`H09.SAT.hasInwardMotion_type09`).
+* Type 20: one sign-matrix SAT core, with no position left out
+  (`H20.SAT.hasInwardMotion_type20`).
 * Type 08: one sign-matrix SAT core (`Type08SAT/`), and the right prisms over a
   quadrilateral by `Type08Sp.C2.k20_prism3` (`Prism08`).
 * Type 16: one sign-matrix SAT core (`H16.SAT.core16One`), and by hand the
@@ -60,7 +62,7 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   `H29.type29_K1_OB6_false` (`Type29/Main.lean`).  Entry:
   `H29K.SAT.hasInwardMotion_type29`.
 
-The SAT cores of types 02, 08, 09, 16, 18, 20, 21, 24 and 29 are tied to the geometry by
+The SAT cores of types 02, 08, 16, 18, 20, 21, 24 and 29 are tied to the geometry by
 the shared bridge `SignSAT/`.  Some modules named after types 08, 16, 21 and 29
 hold general lemmas and definitions; the module table lists them.
 
@@ -350,11 +352,30 @@ checks an LRAT proof that the clauses have no satisfying assignment.
 | `Type16SAT/*` | type 16: data, one core (`ChkONEH*`, `LratONEH`, `LinkONEH`: `core16One`), the solids it leaves out (`PLSlide16`, `ResW16`, `ResA16`), and `Main16` (`hasInwardMotion_type16`) |
 | `Type21SAT/*` | type 21: data and certificates; `Main` (`type21_hasInwardMotion`) |
 | `Type24SAT/*` | type 24 off the obtuse corner: data; `Type24SAT/K24`: one core (`ChkALL*`, `LinkALL`), the strata its class clauses exclude (`Par*`, `StrS2`, `Cube5`), and `OffOB1` (`T24.hasInwardMotion_offOB1`) |
-| `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 02, 08, 09, 16, 18, 20, 21, 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`, `CoreK`); each type gives its data in `Shape` and `RuleData` |
+| `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 02, 08, 16, 18, 20, 21, 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`, `CoreK`); each type gives its data in `Shape` and `RuleData` |
 | `Type02SAT/*` | type 02: data, one core, the positions it leaves out (`Rect`), and `Main` (`hasInwardMotion_type02`) |
 | `Type18SAT/*` | type 18: data, one core, the positions it leaves out (`Tower`), and `Main` (`hasInwardMotion_type18`) |
-| `Type09SAT/*`, `Type20SAT/*` | types 09 and 20: data and one core each; `Main` (`hasInwardMotion_type09`, `hasInwardMotion_type20`) |
+| `Type20SAT/*` | type 20: data and one core; `Main` (`hasInwardMotion_type20`) |
 | `Type29SAT/*`, `Type29/SAT`, `Type29/KSAT` | type 29: data, and the single core (`Type29/KSAT/*ONEN*`, assembled in `KSAT/OneFinal`) |
+
+Type 09 has a *sign core* (`SignCore/`), which needs neither Boolean variables nor
+clauses for the geometry.  The atoms are real numbers of the solid: inner
+products, determinants, and inner products of cross products of its edges and
+normals.  A constraint is a relation between them (a sum around a triangle,
+Cramer's rule, a double cross product), or a leaf: a view from which the solid
+passes through itself, with the signs that show it.  A lemma excludes a set of
+signs, by steps that each use one constraint.  A core is a list of numbers, which
+one function reads and checks in the kernel, for any type.
+
+| module | contents |
+|---|---|
+| `SignCore/Signs` | sets of signs as numbers, the constraints, and the step of a proof (`valid_step`) |
+| `SignCore/Numbers`, `SignCore/NumbersSound` | a type as a list of faces, its solids (`Solid`), and the names that a number has: what the type says about its sign, or simpler numbers with the same sign |
+| `SignCore/Relation` | the atoms of a core and the three relations |
+| `SignCore/Leaf` | the leaves (`Leaf.applies_sound`) |
+| `SignCore/Check` | the checker and its soundness (`check`, `check_sound`) |
+| `SignCore/Main` | the orientation of the faces, and the theorem for a type (`hasInwardMotion_of_core`) |
+| `SignCore/Type09` | type 09: the core and `hasInwardMotion_type09`, written by `search/sign-cores` |
 
 The imports of the proof go through `MathlibSubset.lean` (at the root of
 `proof/`), a list of the Mathlib modules it needs, in place of `import Mathlib`.
