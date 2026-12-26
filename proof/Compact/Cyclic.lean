@@ -25,6 +25,31 @@ theorem vec_shift (v : Pt) (i : Fin 3) : vec v ∘ shift i = vec (Compact.cyc^[i
 theorem Solid.chart_pts (P : Solid) (i : Fin 3) : (P.chart i).pts = P.pts.map Compact.cyc^[i] := by
   fin_cases i <;> simp [Solid.chart, Solid.cyc]
 
+/-- Permute the coordinates of everything. -/
+theorem InsideM.perm {J : Type*} {V : J → Fin 3 → ℝ} {r : ℝ → ℝ → Prop} {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : InsideM r V n R) (σ : Equiv.Perm (Fin 3)) :
+    InsideM r (fun j => V j ∘ σ) (n ∘ σ) (R.submatrix σ σ) := by
+  obtain ⟨τ, h⟩ := h
+  have hdot : ∀ d x : Fin 3 → ℝ, d ⬝ᵥ (x ∘ σ) = (d ∘ σ.symm) ⬝ᵥ x := by
+    intro d x
+    simp only [dotProduct, Function.comp_apply]
+    exact Fintype.sum_equiv σ _ _ (by simp)
+  refine ⟨τ ∘ σ, fun d hd hd0 i => ?_⟩
+  obtain ⟨j, hj⟩ := h (d ∘ σ.symm) (by rw [← hdot, hd]) (fun h0 => hd0 (by
+    funext k; simpa using congrFun h0 (σ k))) i
+  refine ⟨j, ?_⟩
+  have e : R.submatrix σ σ *ᵥ (V i ∘ σ) = (R *ᵥ V i) ∘ σ := by
+    funext k
+    simp only [Matrix.mulVec, dotProduct, Matrix.submatrix_apply, Function.comp_apply]
+    exact Fintype.sum_equiv σ _ _ (by simp)
+  rw [e, hdot, hdot, hdot]
+  exact hj
+
+theorem submatrix_mem {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (σ : Equiv.Perm (Fin 3)) :
+    R.submatrix σ σ ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
+  rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff] at hR ⊢
+  refine ⟨?_, by rw [Matrix.det_submatrix_equiv_self]; exact hR.2⟩
+  rw [Matrix.transpose_submatrix, Matrix.submatrix_mul_equiv, hR.1, Matrix.submatrix_one_equiv]
+
 /-- The view chart `i`. -/
 theorem InsideM.chart {r : ℝ → ℝ → Prop} {P : Solid} {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : InsideM r P.vert n R) (i : Fin 3) :
     InsideM r (P.chart i).vert (n ∘ shift i) (R.submatrix (shift i) (shift i)) := by
@@ -61,7 +86,8 @@ theorem exists_pose_chart {r : ℝ → ℝ → Prop} (hr : Homogeneous r) {P : S
   obtain ⟨i, l, p, q, hl, hp, hq, hv⟩ := exists_view_chart n hn
   have h1 := (h.chart i).smul hl
   rw [hv] at h1
-  obtain ⟨c, hc4, x, y, z, hx, hy, hz, hpos, hQ⟩ := exists_quaternion _ (submatrix_mem hR (shift i))
+  obtain ⟨q₀, u, hpos, hQ⟩ := exists_quaternion _ (submatrix_mem hR (shift i))
+  obtain ⟨c, hc4, x, y, z, hx, hy, hz, _, hpos, hQ⟩ := (inChart_four hpos).pose hpos hQ
   exact ⟨i, p, q, hp, hq, c, hc4, x, y, z, hx, hy, hz, hpos, h1.inside hr hpos hQ, hQ⟩
 
 end Compact

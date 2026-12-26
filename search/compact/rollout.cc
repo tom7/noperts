@@ -75,8 +75,16 @@ const Rollout::Info &Rollout::GetInfo(const Box &box) {
   return boxes.emplace(box, info).first->second;
 }
 
-bool Rollout::CanSplit(const Box &box, int axis, double max_ratio) {
+bool Rollout::CanSplit(const Box &box, int axis, double max_ratio) const {
   const int width = box.side[axis].Width();
+  // If the vertices aren't exact, no witness can hold at the identity,
+  // although the linear program has one. Only smaller rotations help.
+  if (solid.inflate > 0 && ContainsIdentity(box)) {
+    const int longest = std::max(
+        box.side[2].Width(), std::max(box.side[3].Width(),
+                                      box.side[4].Width()));
+    return axis >= 2 && width >= 2 && width == longest;
+  }
   return width >= 2 && width >= box.side[box.WidestAxis()].Width() / max_ratio;
 }
 

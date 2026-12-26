@@ -193,7 +193,7 @@ theorem out_false {C : Chart} (hC : C.Good) {R lo hi : V5 ℤ} (hl : InB C.B lo)
 /-! ### The tree -/
 
 theorem run_good {C : Chart} (hC : C.Good) (R : V5 ℤ) {x : V5 ℝ} (hs : 0 < x.x0) (hr : 0 ≤ x.x2 ^ C.r) (hn : C.nR x ≠ 0)
-    (hch : ∀ l ∈ C.cham, 0 ≤ evSR x l) (hcell : Cell (C.nR x) C.q (C.uR x)) :
+    (hch : ∀ l ∈ C.cham, 0 ≤ evSR x l) (hcell : MirrorOK C.mir (C.nR x) C.q (C.uR x)) :
     ∀ (T : Tree) {lo hi : V5 ℤ}, InB C.B lo → InB C.B hi → run C R T lo hi = true → In2 C.den R lo hi x → Good C.P.vert (C.nR x) C.q (C.uR x)
   | .split i l r, lo, hi, hl, hh, h, hx => by
     simp only [run, Bool.and_eq_true] at h
@@ -206,7 +206,7 @@ theorem run_good {C : Chart} (hC : C.Good) (R : V5 ℤ) {x : V5 ℝ} (hs : 0 < x
 
 /-- **The chart is correct.** -/
 theorem good_of_test {C : Chart} {lo hi : V5 ℤ} (h : Ok C lo hi) {x : V5 ℝ} (hx : In C.den lo hi x) (hs : 0 < x.x0) (hr : 0 ≤ x.x2 ^ C.r) (hn : C.nR x ≠ 0)
-    (hch : ∀ l ∈ C.cham, 0 ≤ evSR x l) (hcell : Cell (C.nR x) C.q (C.uR x)) : Good C.P.vert (C.nR x) C.q (C.uR x) := by
+    (hch : ∀ l ∈ C.cham, 0 ≤ evSR x l) (hcell : MirrorOK C.mir (C.nR x) C.q (C.uR x)) : Good C.P.vert (C.nR x) C.q (C.uR x) := by
   obtain ⟨T, h⟩ := h
   unfold test at h
   simp only [Bool.and_eq_true] at h

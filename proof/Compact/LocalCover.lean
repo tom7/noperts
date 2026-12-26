@@ -17,10 +17,10 @@ namespace Compact.Local
 
 open scoped Matrix
 
-theorem transport {J : Type*} {V : J → Fin 3 → ℝ} {n n' w u : Fin 3 → ℝ} {α q : ℝ} (hα : α ≠ 0) (hq : 0 < q) (hn : n' = α • n) (hu : u = q • w)
-    (h : Cell n' q u → Good V n' q u) (hc : Cell n 1 w) : Good V n 1 w := by
+theorem transport {J : Type*} {V : J → Fin 3 → ℝ} {n n' w u : Fin 3 → ℝ} {α q : ℝ} {m : Option Pt} (hα : α ≠ 0) (hq : 0 < q) (hn : n' = α • n) (hu : u = q • w)
+    (h : MirrorOK m n' q u → Good V n' q u) (hc : MirrorOK m n 1 w) : Good V n 1 w := by
   subst hn hu
-  have hc := hc.scale (c := α) hq.le
+  have hc : MirrorOK m (α • n) (q * 1) (q • w) := fun v hv => (hc v hv).scale α q
   rw [mul_one] at hc
   exact good_of_scale hα hq.ne' (by rw [mul_one]; exact h hc)
 
@@ -66,7 +66,7 @@ theorem chart_good {S : Spec} (hq : 0 < S.q) {nl : List Term} {dn : Deg} {ch : L
     {s x1 x2 : ℝ} (hs : 0 < s) (b0 : S.den.x0 * s ≤ h0) (b1 : (l1 : ℝ) ≤ S.den.x1 * x1 ∧ S.den.x1 * x1 ≤ h1) (b2 : (l2 : ℝ) ≤ S.den.x2 * x2 ∧ S.den.x2 * x2 ≤ h2)
     (hr : 0 ≤ x2 ^ r) {u : Fin 3 → ℝ} (hu : ∀ j, |u j| ≤ 1) (hi : u i = sg e) {n w : Fin 3 → ℝ} (hn0 : n ≠ 0) {α : ℝ} (hα : α ≠ 0)
     (hn : ∀ a b, ![evTR ⟨s, x1, x2, a, b⟩ 0 nl, evTR ⟨s, x1, x2, a, b⟩ 1 nl, evTR ⟨s, x1, x2, a, b⟩ 2 nl] = α • n)
-    (hch : ∀ a b, ∀ l ∈ ch, 0 ≤ evSR ⟨s, x1, x2, a, b⟩ l) (hw : x2 ^ r • S.w s u = (S.q : ℝ) • w) (hc : Cell n 1 w) : Good S.P.vert n 1 w := by
+    (hch : ∀ a b, ∀ l ∈ ch, 0 ≤ evSR ⟨s, x1, x2, a, b⟩ l) (hw : x2 ^ r • S.w s u = (S.q : ℝ) • w) (hc : MirrorOK S.mir n 1 w) : Good S.P.vert n 1 w := by
   obtain ⟨a, b, ha, hb, hrot⟩ := rot_face S hu hi
   have hq' : (0 : ℝ) < S.q := by exact_mod_cast hq
   have ab : ∀ {d : ℕ} {a : ℝ}, |a| ≤ 1 → ((-(d : ℤ) : ℤ) : ℝ) ≤ d * a ∧ (d : ℝ) * a ≤ (d : ℤ) := fun {d a} h => by
@@ -192,7 +192,7 @@ theorem decompose {k : ℕ} (hk : k ≤ 1) {σ y1 y2 Z0 Z1 Z2 : ℝ} (hy1 : |y1|
 /-! ### Point charts and curve charts -/
 
 section
-variable {S : Spec} (hq : 0 < S.q) {i : Fin 3} {e f : Fin 2} {n w : Fin 3 → ℝ} (hn0 : n ≠ 0) (hc : Cell n 1 w) {α : ℝ} (hα : α ≠ 0) {u : Fin 3 → ℝ}
+variable {S : Spec} (hq : 0 < S.q) {i : Fin 3} {e f : Fin 2} {n w : Fin 3 → ℝ} (hn0 : n ≠ 0) (hc : MirrorOK S.mir n 1 w) {α : ℝ} (hα : α ≠ 0) {u : Fin 3 → ℝ}
   (hu : ∀ j, |u j| ≤ 1) (hi : u i = sg e) {l1 l2 h0 h1 h2 : ℤ} {s : ℝ} (hs : 0 < s) (b0 : S.den.x0 * s ≤ h0)
 include hq hn0 hc hα hu hi hs b0
 
@@ -284,7 +284,7 @@ theorem Zw_ne {S : Spec} {n w : Fin 3 → ℝ} (hq : 0 < S.q) {Z0 Z1 Z2 : ℝ} (
 /-- **Point charts.** The charts `H1` of region 1 and `H2`, `H3` of region 2 cover the product of the views `|y| ≤ σ` and the rotations with `|Z₀|, |Z₁| ≤ σ`,
 `|Z₂| ≤ σ ^ (k + 1)`. A face of region 2 has to be correct only if it is needed; or the pose is good for another reason. -/
 theorem point_good {S : Spec} (hq : 0 < S.q) (hk : S.k ≤ 1) {D0 : ℕ} (hden : S.den = ⟨D0, 16, 16, 16, 16⟩) {a h0 : ℤ} {σ : ℝ} (hσ : D0 * σ ≤ h0)
-    {n w : Fin 3 → ℝ} (hn0 : n ≠ 0) (hc : Cell n 1 w) {α : ℝ} (hα : α ≠ 0) {y1 y2 Z0 Z1 Z2 : ℝ}
+    {n w : Fin 3 → ℝ} (hn0 : n ≠ 0) (hc : MirrorOK S.mir n 1 w) {α : ℝ} (hα : α ≠ 0) {y1 y2 Z0 Z1 Z2 : ℝ}
     (hn : S.e.R + y1 • S.B1.R + y2 • S.B2.R = α • n) (hw : S.Zw Z0 Z1 Z2 = (S.q : ℝ) • w)
     (hy1 : |y1| ≤ σ) (hy2 : |y2| ≤ σ) (z0 : |Z0| ≤ σ) (z1 : |Z1| ≤ σ) (z2 : |Z2| ≤ σ ^ (S.k + 1)) (hch : ∀ c ∈ S.cham, 0 ≤ (c.1 : ℝ) * y1 + c.2 * y2)
     (hlow : ∀ s x : ℝ, 0 < s → |x| ≤ 1 → y1 = s * x ∨ y2 = s * x → (a : ℝ) ≤ 16 * x)
@@ -326,7 +326,7 @@ theorem point_good {S : Spec} (hq : 0 < S.q) (hk : S.k ≤ 1) {D0 : ℕ} (hden :
 
 /-- **Curve charts.** `t` is the coordinate on the curve and `y` the offset. -/
 theorem curve_good {S : Spec} (hq : 0 < S.q) (hk : S.k = 0) {D0 D1 : ℕ} (hden : S.den = ⟨D0, D1, 16, 16, 16⟩) {t0 t1 h0 : ℤ} {σ : ℝ} (hσ : D0 * σ ≤ h0)
-    {n w : Fin 3 → ℝ} (hn0 : n ≠ 0) (hc : Cell n 1 w) {α : ℝ} (hα : α ≠ 0) {t y Z0 Z1 Z2 : ℝ}
+    {n w : Fin 3 → ℝ} (hn0 : n ≠ 0) (hc : MirrorOK S.mir n 1 w) {α : ℝ} (hα : α ≠ 0) {t y Z0 Z1 Z2 : ℝ}
     (hn : S.e.R + t • S.B2.R + y • S.B1.R = α • n) (hw : S.Zw Z0 Z1 Z2 = (S.q : ℝ) • w) (ht : (t0 : ℝ) ≤ D1 * t ∧ D1 * t ≤ t1)
     (hy : |y| ≤ σ) (z0 : |Z0| ≤ σ) (z1 : |Z1| ≤ σ) (z2 : |Z2| ≤ σ) (hch : ∀ c ∈ S.cham, 0 ≤ (c.1 : ℝ) * t + c.2 * y)
     (H1 : ∀ (i : Fin 3) (e : Fin 2), (∃ (s : ℝ) (u : Fin 3 → ℝ), 0 < s ∧ (∀ j, |u j| ≤ 1) ∧ u i = sg e ∧ Z0 = s * u 0 ∧ Z1 = s * u 1 ∧ Z2 = s * u 2) →

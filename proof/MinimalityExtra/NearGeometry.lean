@@ -132,28 +132,20 @@ points is also one of the turned and shifted points. -/
 def FitShift (v : Fin n → ℝ³) (A : Matrix (Fin 3) (Fin 3) ℝ) (u T : Fin 3 → ℝ) : Prop :=
   ∀ m : Fin 3 → ℝ, m ⬝ᵥ u = 0 → ∀ i : Fin n, ∀ b : ℝ, (∀ j, m ⬝ᵥ (v j).ofLp ≤ b) → m ⬝ᵥ (A *ᵥ (v i).ofLp + T) ≤ b
 
-/-- **No fit near the trivial poses, for one view**, if every row follows from the fit (`hrow`). `w` is the view, that is, the third row of `Ro`, or
-its opposite. -/
-theorem cayley_eq_zero_of_rows {D : Dat} {L : ℕ} (hL : 0 < L)
-    {Ro : Matrix (Fin 3) (Fin 3) ℝ} (hRo : Ro ∈ specialOrthogonalGroup (Fin 3) ℝ) {w : Fin 3 → ℝ} (hw : w = Ro 2 ∨ w = -Ro 2)
-    (hg : NoFit D (w 0, w 1, w 2)) {x y z : ℝ} (hx : (D.R : ℝ) ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2) ≤ 1) {o : EuclideanSpace ℝ (Fin 2)}
-    (h : ShadowFits v (Ro * cayleyMatrix x y z) o Ro)
-    (hrow : ∀ T, FitShift v (cayleyMatrix x y z) w T → ∀ r ∈ D.tab, 0 ≤ rdot r.n₁ (w 0, w 1, w 2) → rdot r.n₂ (w 0, w 1, w 2) ≤ 0 →
+/-- **No fit near the trivial poses, for one view `w`**, if every row follows from the fit (`hrow`). -/
+theorem cayley_eq_zero_of_fitShift {D : Dat} {L : ℕ} (hL : 0 < L) {w T : Fin 3 → ℝ} (hg : NoFit D (w 0, w 1, w 2)) {x y z : ℝ}
+    (hx : (D.R : ℝ) ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2) ≤ 1)
+    (hrow : ∀ r ∈ D.tab, 0 ≤ rdot r.n₁ (w 0, w 1, w 2) → rdot r.n₂ (w 0, w 1, w 2) ≤ 0 →
       ∃ i : Fin n, ((r.P.1 : ℝ) = L * v i 0 ∧ (r.P.2.1 : ℝ) = L * v i 1 ∧ (r.P.2.2 : ℝ) = L * v i 2) ∧
         dirv r.c w ⬝ᵥ (cayleyMatrix x y z *ᵥ (v i).ofLp + T) ≤ dirv r.c w ⬝ᵥ (v i).ofLp) : x = 0 ∧ y = 0 ∧ z = 0 := by
   by_contra hne
   have hL' : (0 : ℝ) < L := by exact_mod_cast hL
-  obtain ⟨T, hfit⟩ := frame_of_shadowFits hRo h
-  replace hfit : FitShift v (cayleyMatrix x y z) w T := by
-    rcases hw with rfl | rfl
-    · exact hfit
-    · exact fun m hm => hfit m (by simpa using hm)
   have hd : 0 < 1 + x ^ 2 + y ^ 2 + z ^ 2 := by positivity
   refine hg (x, y, z)
     (L * (1 + x ^ 2 + y ^ 2 + z ^ 2) / 2 * T 0, L * (1 + x ^ 2 + y ^ 2 + z ^ 2) / 2 * T 1, L * (1 + x ^ 2 + y ^ 2 + z ^ 2) / 2 * T 2)
     (by simpa using hne) hx ?_
   intro r hr h₁ h₂
-  obtain ⟨i, ⟨p0, p1, p2⟩, hf⟩ := hrow T hfit r hr h₁ h₂
+  obtain ⟨i, ⟨p0, p1, p2⟩, hf⟩ := hrow r hr h₁ h₂
   have hc := cayley_mulVec x y z (v i).ofLp
   generalize v i = p at p0 p1 p2 hf hc
   generalize cayleyMatrix x y z *ᵥ p.ofLp = q at hf hc
@@ -170,6 +162,20 @@ theorem cayley_eq_zero_of_rows {D : Dat} {L : ℕ} (hL : 0 < L)
   refine le_of_eq_of_le ?_ hf'
   linear_combination (-(L : ℝ) * (r.c.2.1 * w 2 - r.c.2.2 * w 1)) * c0 - (L * (r.c.2.2 * w 0 - r.c.1 * w 2)) * c1 -
     (L * (r.c.1 * w 1 - r.c.2.1 * w 0)) * c2
+
+/-- **No fit near the trivial poses, for one view**, for two shadows. `w` is the view, that is, the third row of `Ro`, or its opposite. -/
+theorem cayley_eq_zero_of_rows {D : Dat} {L : ℕ} (hL : 0 < L)
+    {Ro : Matrix (Fin 3) (Fin 3) ℝ} (hRo : Ro ∈ specialOrthogonalGroup (Fin 3) ℝ) {w : Fin 3 → ℝ} (hw : w = Ro 2 ∨ w = -Ro 2)
+    (hg : NoFit D (w 0, w 1, w 2)) {x y z : ℝ} (hx : (D.R : ℝ) ^ 2 * (x ^ 2 + y ^ 2 + z ^ 2) ≤ 1) {o : EuclideanSpace ℝ (Fin 2)}
+    (h : ShadowFits v (Ro * cayleyMatrix x y z) o Ro)
+    (hrow : ∀ T, FitShift v (cayleyMatrix x y z) w T → ∀ r ∈ D.tab, 0 ≤ rdot r.n₁ (w 0, w 1, w 2) → rdot r.n₂ (w 0, w 1, w 2) ≤ 0 →
+      ∃ i : Fin n, ((r.P.1 : ℝ) = L * v i 0 ∧ (r.P.2.1 : ℝ) = L * v i 1 ∧ (r.P.2.2 : ℝ) = L * v i 2) ∧
+        dirv r.c w ⬝ᵥ (cayleyMatrix x y z *ᵥ (v i).ofLp + T) ≤ dirv r.c w ⬝ᵥ (v i).ofLp) : x = 0 ∧ y = 0 ∧ z = 0 := by
+  obtain ⟨T, hfit⟩ := frame_of_shadowFits hRo h
+  refine cayley_eq_zero_of_fitShift hL hg hx (hrow T ?_)
+  rcases hw with rfl | rfl
+  · exact hfit
+  · exact fun m hm => hfit m (by simpa using hm)
 
 /-- An ordinary row: the point is extreme for both normals. -/
 theorem row_of_extreme {L : ℕ} {vs : List V3} (hv : Scaled v L vs) {r : Rw} (hk : rowsOk [r] vs = true) {A : Matrix (Fin 3) (Fin 3) ℝ}

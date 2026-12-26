@@ -20,7 +20,7 @@ open MinimalityExtra IntegerSolid
 /-- **A shadow fits into a shadow, also with contact, only if the relative rotation has an angle `θ` with `tan (θ / 2) ≤ 1 / R`**, if the twelve root boxes are covered up to the
 cube `|w i| ≤ 1 / k` in this ball. -/
 theorem fitsOnlyWithin_of_covered (P : Solid) {n k R : ℕ} (hn : P.pts.length = n) (hk : 0 < k) (hR : 3 * R ^ 2 ≤ k ^ 2)
-    (H : ∀ i < 3, ∀ c < 4, Covered (P.chart i).vert false [cube k] c root) : FitsOnlyWithin (points n P.pts) R := by
+    (H : ∀ i < 3, ∀ c < 4, Covered (P.chart i).vert .none [cube k] c root) : FitsOnlyWithin (points n P.pts) R := by
   subst hn
   intro I hI O hO o h
   have e : ∀ j, points P.pts.length P.pts j = WithLp.toLp 2 (P.vert j) := fun j => by

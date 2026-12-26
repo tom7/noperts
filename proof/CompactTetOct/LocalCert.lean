@@ -1,0 +1,34 @@
+module
+
+public import CompactTetOct.Solid
+
+@[expose] public section
+
+/-!
+# The certificates of the local charts
+
+The trees of boxes for the region M, with 55 leaves in all. The names have the region of the charts and the face of the view; each theorem is for all
+rotation faces. `Compact/LocalPack.lean` has the format of the numbers.
+-/
+
+namespace CompactTetOct
+
+open Compact.Local
+
+set_option maxRecDepth 100000
+
+theorem cM_1 : Oks (Tetra.specM tetOct).pt1 ⟨0, 0, 0, -16, -16⟩ ⟨1, 16, 16, 16, 16⟩ faces := oks_of_tests
+  0x221ba45a41130a1105b22ae88985099d84774ab2230ecb6c77a58898057414aca3229595b411377466278228a708a1131e4ce8ef0cf510f2ed0c446ee0005044443e0220e66c844c1844276b3501889877476a99c54772aa2240082472274830f109ff19aa3688a0020592e8f74a65b291118051249304cab19b3622615d132d9acd444c03ba5b2bb9c591180c38e44110dd22d2089858745f333748b12228020e2ba41f19952de44601a4924d01105b22ae889856589888a3511301071d962f73a421299300b2494658c6111419844c051c967482182200b3522301650cb0f3338aa226030e3b2ca307483e3326008164a32c2c4cea188980a38ec110cd4458a82261e0221ba45921130b0e8c4d15ad4f110b10a6ff6eea55469b5044805ca0267c6ee642230a111d92ddcccb911898
+  (by decide +kernel)
+
+theorem cM_20 : Oks ((Tetra.specM tetOct).pt2 0) ⟨0, 0, 0, -16, -16⟩ ⟨1, 16, 16, 16, 16⟩ faces := oks_of_tests
+  0x9934c46b844c28442b88aba226141dc6d8114d30113120ee024c8a2f7889898088799b7113830c1999148b2ac44e81c7808856822977113e071c221b081149f0113d0249265c481128805422fac1130ec11019c45e642261d221d71f2295c6c44c8b082011216110dd22e48898580886e9164844c2c403b92b9ae334835ca8898f
+  (by decide +kernel)
+
+theorem cM_22 : Oks ((Tetra.specM tetOct).pt2 2) ⟨0, 0, 0, -16, -16⟩ ⟨1, 16, 16, 16, 16⟩ faces := oks_of_tests
+  0x995e4456c44c284416c8aba2261426734eeab5530a133f3b9aaa60e026665e21e2088e0091c26659112d663c1450998248221f79e223b80b2ca0266d910f5553814505553522c54113c071e02679d5dca6888c384cac2c464bbb9878
+  (by decide +kernel)
+
+end CompactTetOct
+
+end

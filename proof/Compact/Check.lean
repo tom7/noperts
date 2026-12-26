@@ -13,9 +13,9 @@ This file has only definitions. `Sound.lean` proves that the test is correct.
 and the three others are `x`, `y`, `z`. In chart 0 it is `(1, x, y, z)`; in chart `i + 1` the entry `u i` is 1, and `t` is the coordinate at its place: `(x, 1, y, z)`,
 `(y, x, 1, z)` and `(z, x, y, 1)`. A box is a product of five intervals: `p + 1` is in `[p0, p1] / S`, and the same for `q`, `x`, `y`, `z`.
 
-**Leaves.** A leaf has at most eight contacts: vertices `v_s` of the inner copy, each with an integer vector `c_s`; the sum of the vectors is 0. If the symmetries are used
-(`sym`), it can have multipliers for the inequalities of the cell: integers `v0` for `±(u₀ + u₁ + u₂) ≤ |t|` and `v1`, `v2`, `v3` for the three mirrors (the signs are those of
-the inequalities), in multiples of `P.unit`. A box outside the cell is a leaf without contacts.
+**Leaves.** A leaf has at most eight contacts: vertices `v_s` of the inner copy, each with an integer vector `c_s`; the sum of the vectors is 0. If the solid has
+symmetries (`S`), a leaf can have multipliers for the inequalities of the cell (`S.walls`): integers, with a sign, in multiples of `P.unit`. A box outside the cell is a leaf
+without contacts.
 
 The contacts enter in two ways: the directions `d_s = n × c_s` for the outer supports, and the matrix `∑ d_s v_sᵀ = n × ∑ c_s v_sᵀ` for the inner side. So the columns of
 `∑ c_s v_sᵀ` are treated as three more vectors, and one cross product gives everything.
@@ -40,6 +40,10 @@ structure Box where
 
 /-- The box for a whole chart. -/
 def root : Box := ⟨0, 32768, 0, 32768, 0, 32768, 0, 32768, 0, 32768⟩
+
+/-- The box for a whole chart: the views have `S.low ≤ p` and `S.low ≤ q`. -/
+def Symmetry.root (S : Symmetry) : Box :=
+  { p0 := 16384 * (S.low + 1).toNat, p1 := 32768, q0 := 16384 * (S.low + 1).toNat, q1 := 32768, x0 := 0, x1 := 32768, y0 := 0, y1 := 32768, z0 := 0, z1 := 32768 }
 
 /-- The middle of an interval. -/
 def mid (x y : Nat) : Nat := Nat.shiftRight (Nat.add x y) 1
@@ -254,19 +258,43 @@ def contacts (P : Solid) (w no base : Nat) (k : Nat → Nat → Nat → Nat → 
 
 /-! ## Multipliers -/
 
-/-- The contribution of the multipliers. `m0`, `m1`, `m2` is the combination of the normals of the mirrors, `av` the sum of the absolute values of their multipliers, `av0` that of `v0`;
-`n2` are the squares `2 |n|²`; `al` is about `S² / (√2 |n|)`. (`al x² + S⁴ / al ≥ 2 S² x`.) -/
-def ext (n1 n2 nq m0 m1 m2 v0 av0 av al T U0 U1 U2 AT : Nat) : Nat :=
-  Nat.add (Nat.mul 536870912 (Nat.add (Nat.mul (Nat.add U0 (Nat.add U1 U2)) (Nat.mul v0 E4))
-      (Nat.add (Nat.mul T (Nat.add (Nat.mul m0 E4) (Nat.add (Nat.mul m1 n1) (Nat.mul m2 n2))))
-        (Nat.add (Nat.mul U0 (sb (Nat.mul m1 n2) (Nat.mul m2 n1))) (Nat.add (Nat.mul U1 (sb (Nat.mul m2 E4) (Nat.mul m0 n2))) (Nat.mul U2 (sb (Nat.mul m0 n1) (Nat.mul m1 E4))))))))
-    (Nat.mul (Nat.mul N1 AT) (Nat.add (Nat.mul (Nat.add (Nat.mul 8796093022208 av0) (Nat.mul (Nat.mul SS av) (Nat.add (Nat.div SS al) 1))) one4) (Nat.mul (Nat.mul av al) nq)))
+/-- An integer modulo `M1`. -/
+def zn (x : Int) : Nat := match x with | .ofNat n => n | .negSucc n => Nat.mul N1 (Nat.succ n)
 
-/-- Read the multipliers: `o = 2 ^ (w - 1)`, four numbers with `w` digits, and one with four digits. -/
-def mult (n1 n2 nq C w o T U0 U1 U2 AT : Nat) : Nat :=
-  ext n1 n2 nq (Nat.add (fld C w 3) (Nat.mul N1 (fld C w 2))) (Nat.add (fld C w 1) (Nat.mul N1 (fld C w 3))) (Nat.add (fld C w 2) (Nat.mul N1 (fld C w 1)))
-    (Nat.add (fld C w 0) (Nat.mul N1 o)) (dist (fld C w 0) o) (Nat.add (dist (fld C w 1) o) (Nat.add (dist (fld C w 2) o) (dist (fld C w 3) o)))
-    (Nat.add 6656 (Nat.mul 320 (Nat.mod (Nat.shiftRight C (Nat.mul 4 w)) 16))) T U0 U1 U2 AT
+/-- What the multipliers sum up to: the vector `a` for the rotations, the quaternion `m` for the others, and the sums `av`, `mv` of the absolute values. -/
+structure Sums where
+  (a0 a1 a2 av m0 m1 m2 m3 mv : Nat)
+
+/-- Add the inequality `w` with the multiplier `v`; `d` is the absolute value. -/
+def Sums.add (s : Sums) (v d : Nat) (w : Wall) : Sums :=
+  match w with
+  | .turn a => { s with
+      a0 := Nat.add s.a0 (Nat.mul v (zn a.1)), a1 := Nat.add s.a1 (Nat.mul v (zn a.2.1)), a2 := Nat.add s.a2 (Nat.mul v (zn a.2.2)), av := Nat.add s.av d }
+  | .flip m₀ m => { s with
+      m0 := Nat.add s.m0 (Nat.mul v (zn m₀)), m1 := Nat.add s.m1 (Nat.mul v (zn m.1)), m2 := Nat.add s.m2 (Nat.mul v (zn m.2.1)), m3 := Nat.add s.m3 (Nat.mul v (zn m.2.2)),
+      mv := Nat.add s.mv d }
+
+/-- Read the multipliers for the inequalities in the list: `m` has a binary digit for each of them. A multiplier has `w` digits, and `o = 2 ^ (w - 1)` stands for 0. -/
+def sums (w o : Nat) (k : Nat → Sums → Bool) (l : List Wall) : Nat → Nat → Sums → Bool :=
+  List.rec (fun _ D s => k D s)
+    (fun a _ rec m D s => match Nat.mod m 2 with
+      | 0 => rec (Nat.shiftRight m 1) D s
+      | .succ _ => rec (Nat.shiftRight m 1) (Nat.shiftRight D w) (s.add (Nat.add (fld D w 0) (Nat.mul N1 o)) (dist (fld D w 0) o) a)) l
+
+/-- Read all multipliers. If there are more than four inequalities, the digits for `m` come first. -/
+def mults (W : List Wall) (D w o : Nat) (k : Nat → Sums → Bool) : Bool :=
+  match Nat.ble W.length 4 with
+  | true => sums w o k W 15 D ⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩
+  | false => sums w o k W (Nat.mod D (Nat.pow 2 W.length)) (Nat.shiftRight D W.length) ⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩
+
+/-- The contribution of the multipliers. `nq` are the squares `2 |n|²`; `al` is about `S² / (√2 |n|)`. (`al x² + S⁴ / al ≥ 2 S² x`.) -/
+def ext (n1 n2 nq : Nat) (s : Sums) (al T U0 U1 U2 AT : Nat) : Nat :=
+  Nat.add (Nat.mul 536870912 (Nat.add (Nat.mul T (Nat.add (Nat.mul s.m1 E4) (Nat.add (Nat.mul s.m2 n1) (Nat.mul s.m3 n2))))
+      (Nat.add (Nat.mul U0 (Nat.add (Nat.mul (Nat.add s.a0 s.m0) E4) (sb (Nat.mul s.m2 n2) (Nat.mul s.m3 n1))))
+        (Nat.add (Nat.mul U1 (Nat.add (Nat.mul (Nat.add s.a1 s.m3) E4) (sb (Nat.mul s.m0 n1) (Nat.mul s.m1 n2))))
+          (Nat.mul U2 (Nat.add (Nat.mul (sb s.a2 s.m2) E4) (Nat.add (Nat.mul s.m1 n1) (Nat.mul s.m0 n2))))))))
+    (Nat.mul (Nat.mul N1 AT)
+      (Nat.add (Nat.mul (Nat.add (Nat.mul 8796093022208 s.av) (Nat.mul (Nat.mul SS s.mv) (Nat.add (Nat.div SS al) 1))) one4) (Nat.mul (Nat.mul s.mv al) nq)))
 
 /-! ## Leaves -/
 
@@ -303,16 +331,13 @@ def sqs (R : Nat) : Nat := Nat.mul 2 (Nat.add (Nat.mul SS one4) R)
 def leafA (P : Solid) (sym : Bool) (c D : Nat) (k : Nat → Bool) (b : Box) : Bool :=
   views sym b.p0 b.p1 b.q0 b.q1 (fun n1 n2 _ => leaf P c n1 n2 b D 0 k)
 
-/-- A leaf with multipliers: the number `w - 1` (4), then the numbers, then the contacts. -/
-def leafB (P : Solid) (c D : Nat) (k : Nat → Bool) (b : Box) : Bool :=
-  views true b.p0 b.p1 b.q0 b.q1 (fun n1 n2 R => lins c b.x0 b.x1 b.y0 b.y1 b.z0 b.z1 (fun T U0 U1 U2 AT =>
-    leaf P c n1 n2 b (Nat.shiftRight D (Nat.add 12 (Nat.mul 4 (Nat.mod D 16))))
-      (Nat.mul P.unit (mult n1 n2 (sqs R) (Nat.shiftRight D 4) (Nat.add (Nat.mod D 16) 1) (Nat.pow 2 (Nat.mod D 16)) T U0 U1 U2 AT)) k))
+/-- A leaf with multipliers: the number `w - 1` (4 digits), the multipliers, a number for `al` (4 digits), and the contacts. -/
+def leafB (P : Solid) (S : Symmetry) (c D : Nat) (k : Nat → Bool) (b : Box) : Bool :=
+  views S.sorted b.p0 b.p1 b.q0 b.q1 (fun n1 n2 R => lins c b.x0 b.x1 b.y0 b.y1 b.z0 b.z1 (fun T U0 U1 U2 AT =>
+    mults S.walls (Nat.shiftRight D 4) (Nat.add (Nat.mod D 16) 1) (Nat.pow 2 (Nat.mod D 16)) (fun D s =>
+      leaf P c n1 n2 b (Nat.shiftRight D 4) (Nat.mul P.unit (ext n1 n2 (sqs R) s (Nat.add 6656 (Nat.mul 320 (Nat.mod D 16))) T U0 U1 U2 AT)) k)))
 
 /-! ## Regions -/
-
-/-- An integer modulo `M1`. -/
-def zn (x : Int) : Nat := match x with | .ofNat n => n | .negSucc n => Nat.mul N1 (Nat.succ n)
 
 /-- `0 ≤ A + B p + C q` at the four corner views. -/
 def viewRow (n1 n2 : Nat) (x : Int × Int × Int) : Bool :=
@@ -332,27 +357,27 @@ def inRegion (sym : Bool) (R : Region) (b : Box) : Bool :=
   R.rot.all (rotRow b) && views sym b.p0 b.p1 b.q0 b.q1 (fun n1 n2 _ => R.view.all (viewRow n1 n2))
 
 /-- The box is in region `i` of the list. The regions are in chart 0. -/
-def handled (sym : Bool) (T : List Region) (c i : Nat) (b : Box) : Bool :=
+def handled (S : Symmetry) (T : List Region) (c i : Nat) (b : Box) : Bool :=
   match c with
-  | 0 => T.rec (fun _ => false) (fun R _ rec i => match i with | 0 => inRegion sym R b | .succ i => rec i) i
+  | 0 => T.rec (fun _ => false) (fun R _ rec i => match i with | 0 => inRegion S.sorted R b | .succ i => rec i) i
   | _ => false
 
 /-! ## The tree -/
 
 /-- One node. The kinds are: split an axis in the middle (0 to 4), a leaf without and with multipliers (5, 6), and 7 with one more digit: a box with
 `p ≤ q` (0; the upper end of the range of `p` belongs to the next box), or a box in a region (1; the number of the region has 12 digits). -/
-def node (P : Solid) (sym : Bool) (T : List Region) (c : Nat) (rec : Nat → (Nat → Bool) → Box → Bool) (D : Nat) (k : Nat → Bool) (b : Box) : Bool :=
+def node (P : Solid) (S : Symmetry) (T : List Region) (c : Nat) (rec : Nat → (Nat → Bool) → Box → Bool) (D : Nat) (k : Nat → Bool) (b : Box) : Bool :=
   match Nat.mod D 8 with
-  | 5 => leafA P sym c (Nat.shiftRight D 3) k b
-  | 6 => sym && leafB P c (Nat.shiftRight D 3) k b
+  | 5 => leafA P S.sorted c (Nat.shiftRight D 3) k b
+  | 6 => leafB P S c (Nat.shiftRight D 3) k b
   | 7 => match Nat.mod (Nat.shiftRight D 3) 2 with
-    | 0 => sym && (Nat.ble b.p1 b.q0 && Nat.ble (Nat.add b.q0 1) S2') && k (Nat.shiftRight D 4)
-    | .succ _ => handled sym T c (Nat.mod (Nat.shiftRight D 4) 4096) b && k (Nat.shiftRight D 16)
+    | 0 => S.sorted && (Nat.ble b.p1 b.q0 && Nat.ble (Nat.add b.q0 1) S2') && k (Nat.shiftRight D 4)
+    | .succ _ => handled S T c (Nat.mod (Nat.shiftRight D 4) 4096) b && k (Nat.shiftRight D 16)
   | i => rec (Nat.shiftRight D 3) (fun D => rec D k (b.hi i)) (b.lo i)
 
 /-- Check a tree of depth less than `fuel`; then continue with the rest of the digits. -/
-def run (P : Solid) (sym : Bool) (T : List Region) (c : Nat) (fuel : Nat) : Nat → (Nat → Bool) → Box → Bool :=
-  Nat.rec (fun _ _ _ => false) (fun _ rec => node P sym T c rec) fuel
+def run (P : Solid) (S : Symmetry) (T : List Region) (c : Nat) (fuel : Nat) : Nat → (Nat → Bool) → Box → Bool :=
+  Nat.rec (fun _ _ _ => false) (fun _ rec => node P S T c rec) fuel
 
 /-- The numbers of a region are small enough for the test. -/
 def smallRegion (R : Region) : Bool :=
@@ -371,8 +396,8 @@ end Kernel
 
 open Kernel in
 /-- **The test of a box** in chart `c`. The certificate `D` is a tree of depth less than `fuel`. -/
-def check (P : Solid) (sym : Bool) (T : List Region) (c : Nat) (b : Box) (fuel D : Nat) : Bool :=
-  (Nat.blt c 4 && ordered b && T.all smallRegion) && run P sym T c fuel D (fun D => Nat.beq D 0) b
+def check (P : Solid) (S : Symmetry) (T : List Region) (c : Nat) (b : Box) (fuel D : Nat) : Bool :=
+  (Nat.blt c 4 && ordered b && T.all smallRegion) && run P S T c fuel D (fun D => Nat.beq D 0) b
 
 end Compact
 

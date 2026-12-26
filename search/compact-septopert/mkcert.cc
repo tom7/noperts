@@ -63,7 +63,7 @@ int main(int argc, char **argv) {
           digits.find_first_not_of("0123456789abcdef") ==
           std::string_view::npos) << "Chart " << chart << " has no hex number";
 
-    Print("theorem check_{} : check {} true regions {} root 64\n"
+    Print("theorem check_{} : check {} .s3 regions {} root 64\n"
           "    {} = true := by\n"
           "  decide +kernel\n\n", chart, definition, chart, tree);
   }

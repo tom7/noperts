@@ -187,14 +187,15 @@ void LeafLP::SetBox(const Box &box) {
 // Writes the prices as a point of the original program.
 void LeafLP::ReadPoint(Simplex::Phase phase) {
   minus_margin = simplex.Price(phase, 0);
-  Vec3 sum = {0.0, 0.0, 0.0};
-  for (int k = 0; k + 1 < (int)support.size(); k++) {
-    for (int i = 0; i < 3; i++) {
-      point_c[k][i] = simplex.Price(phase, 1 + 3 * k + i);
-      sum[i] += point_c[k][i];
+  const int last = (int)support.size() - 1;
+  for (int i = 0; i < 3; i++) {
+    double sum = 0.0;
+    for (int k = 0; k < last; k++) {
+      point_c[i][k] = simplex.Price(phase, 1 + 3 * k + i);
+      sum += point_c[i][k];
     }
+    point_c[i][last] = -sum;
   }
-  point_c[support.size() - 1] = Scale(sum, -1.0);
 
   point_h[0] = phase == Simplex::OPTIMALITY ? 1.0 : 0.0;
   for (int p = 0; p < num_used_multipliers; p++) {
@@ -228,7 +229,7 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
   std::array<double, NUM_SQUARES> squares = {};
   for (int k = 0; k < (int)support.size(); k++) {
     for (int i = 0; i < 3; i++) {
-      const double x = point_c[k][i];
+      const double x = point_c[i][k];
       const std::array<double, NUM_CORNERS> &y = corner[support[k]][i];
       for (int r = 0; r < NUM_CORNERS; r++) value[r] += x * y[r];
       const std::array<double, NUM_SQUARES> &g = square[support[k]][i];
@@ -242,23 +243,42 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
     }
   }
 
+  // The maximum over the outer vertices, for all vertices of the support in
+  // parallel. (This is the inner loop of the whole search.)
+  static constexpr int LANES = 8;
+  const int num_blocks = ((int)support.size() + LANES - 1) / LANES;
   for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
     const Coefficients<MAX_VERTICES> &z = outer[v];
-    double sum = 0.0;
-    double sum_self = 0.0;
-    for (int k = 0; k < (int)support.size(); k++) {
-      const Vec3 &c = point_c[k];
-      std::array<double, MAX_VERTICES> reach;
-      for (int j = 0; j < num_outer[v]; j++) {
-        reach[j] = c[0] * z[0][j] + c[1] * z[1][j] + c[2] * z[2][j];
+    std::array<double, MAX_VERTICES> farthest;
+    for (int b = 0; b < num_blocks; b++) {
+      const double *x = &point_c[0][b * LANES];
+      const double *y = &point_c[1][b * LANES];
+      const double *w = &point_c[2][b * LANES];
+      std::array<double, LANES> reach;
+      std::array<int64_t, LANES> which = {};
+      for (int l = 0; l < LANES; l++) {
+        reach[l] = x[l] * z[0][0] + y[l] * z[1][0] + w[l] * z[2][0];
       }
-      int farthest = 0;
       for (int j = 1; j < num_outer[v]; j++) {
-        if (reach[j] > reach[farthest]) farthest = j;
+        for (int l = 0; l < LANES; l++) {
+          const double r = x[l] * z[0][j] + y[l] * z[1][j] + w[l] * z[2][j];
+          which[l] = r > reach[l] ? j : which[l];
+          reach[l] = r > reach[l] ? r : reach[l];
+        }
       }
-      best_outer[v][k] = farthest;
-      sum += reach[farthest];
-      if (contact) sum_self += Dot(c, self[support[k]][v]);
+      for (int l = 0; l < LANES; l++) {
+        farthest[b * LANES + l] = reach[l];
+        best_outer[v][b * LANES + l] = which[l];
+      }
+    }
+
+    double sum = 0.0, sum_self = 0.0;
+    for (int k = 0; k < (int)support.size(); k++) {
+      sum += farthest[k];
+      if (contact) {
+        const Vec3 c = {point_c[0][k], point_c[1][k], point_c[2][k]};
+        sum_self += Dot(c, self[support[k]][v]);
+      }
     }
     Consider(OUTER, v, point_h[v] - sum);
     if (contact) Consider(CONTACT, v, sum_self - point_h[v]);
@@ -308,7 +328,7 @@ double LeafLP::MakeColumn(const Column &which) {
   case OUTER:
     for (int k = 0; k < num; k++) {
       const Coefficients<MAX_VERTICES> &z = outer[index];
-      const int j = best_outer[index][k];
+      const int64_t j = best_outer[index][k];
       AddVector(k, -1.0, {z[0][j], z[1][j], z[2][j]});
     }
     return AddH(index, 1.0);
@@ -345,8 +365,6 @@ bool LeafLP::Solve(uint64_t support_mask, bool with_multipliers,
   first_h_row = 1 + 3 * (num - 1);
   first_multiplier_row = first_h_row + NUM_VIEW_CORNERS - 1;
   const int num_rows = first_multiplier_row + num_used_multipliers;
-  point_c.assign(num, Vec3{0.0, 0.0, 0.0});
-  for (std::vector<int> &best : best_outer) best.assign(num, 0);
   column.resize(num_rows);
 
   Outcome outcome = FAILED;
@@ -365,7 +383,9 @@ bool LeafLP::Solve(uint64_t support_mask, bool with_multipliers,
   // The point is still the one of the last prices.
   solution->margin = simplex.Objective(Simplex::OPTIMALITY);
   solution->c.assign(num_vertices, Vec3{0.0, 0.0, 0.0});
-  for (int k = 0; k < num; k++) solution->c[support[k]] = point_c[k];
+  for (int k = 0; k < num; k++) {
+    solution->c[support[k]] = {point_c[0][k], point_c[1][k], point_c[2][k]};
+  }
   solution->multipliers.assign(solid.NumMultipliers(), 0.0);
   for (int p = 0; p < num_used_multipliers; p++) {
     const double y = simplex.Price(Simplex::OPTIMALITY,
