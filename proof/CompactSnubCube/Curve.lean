@@ -1,8 +1,6 @@
 module
 
-public import CompactSnubCube.Cert
-public import CompactSnubCube.Curve.Exact
-public import CompactSnubCube.Curve.Tube
+public import CompactSnubCube.Final
 public import Pipeline.Similar
 
 @[expose] public section
@@ -10,51 +8,19 @@ public import Pipeline.Similar
 /-!
 # The curve of noperts through the snub cube
 
-For `w` near `t²`, the solid `curveSolid w` is a combination of the three lists in `Solid.lean` (`Exact.lean`). Their box is covered (`Cert.lean`), except for a region near the poses where two
-different shadows touch, and there `Tube.lean` proves that there is no passage. So these solids are noperts.
+The solids `curveSolid w` with `w` near `t²` are noperts (`Final.lean`). Each of them has ties, poses where two different shadows touch and there is no room in any direction. Two of the
+corners that touch are the same because of `x w = x + w + 1`, and this equation holds along the whole curve, since it is the definition of `x` (`Tie.lean`).
 
-No two of them are similar (`not_similar`): a similarity multiplies the largest square of a distance and the sum of all squares by the same number, but the quotient of the two changes
-strictly with `w`. The largest square is `2 (x² + 1 + w²) + 4 x + 2 w²`, and the sum over all ordered pairs is `1152 (x² + 1 + w²)`.
+No two of the solids are similar (`not_similar`): a similarity multiplies the largest square of a distance and the sum of all squares by the same number, so it preserves their quotient, but
+the quotient is strictly monotone in `w`. The largest square is `2 (x² + 1 + w²) + 4 x + 2 w²`, and the sum over all ordered pairs is `1152 (x² + 1 + w²)`.
 -/
 
-namespace CompactSnubCube.Curve
+namespace CompactSnubCube
 
 open Compact Noperts Noperts.Pipeline SnubCube
 open Compact.Field (Elt)
 
 variable {x w : ℝ}
-
-/-! ### The solids are noperts -/
-
-theorem region_noPassage (hw : Near x w) : ∀ R ∈ regions, ∀ (p q : ℝ) (u : Fin 3 → ℝ), InRegion R p q u → ¬ Passage (V x w) ![1, p, q] 1 u := by
-  intro R hR p q u h ⟨τ, hp⟩
-  obtain rfl := List.mem_singleton.mp hR
-  simp only [InRegion, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] at h
-  push_cast at h
-  obtain ⟨⟨v1, v2, v3, v4⟩, ⟨r1, r2⟩, m1, m2⟩ := h
-  have r : ∀ {x : ℝ}, |64 * x| ≤ 1 → |x| ≤ 1 / 64 := fun {x} h => by rw [abs_mul, abs_of_pos (by norm_num : (0 : ℝ) < 64)] at h; linarith
-  have e : u = ![u 0, u 1, u 2] := by funext i; fin_cases i <;> rfl
-  refine tube_noPassage hw (p := p) (q := q) (by linarith) (by linarith) (by linarith) (by linarith) (r (by simpa using r1)) (r (by simpa using r2)) (by linarith) (by linarith) ?_
-  rw [← e]
-  exact ⟨τ, fun d hd hd0 i => let ⟨j, hj⟩ := hp d hd hd0 (i.cast rfl); ⟨j.cast rfl, hj⟩⟩
-
-/-- The interval for `w`. It contains `t² ≈ 3.382975768`. -/
-noncomputable def Interval : Set ℝ := Set.Icc (338297551 / 10 ^ 8) (33829773 / 10 ^ 7)
-
-theorem Interval.near (h : w ∈ Interval) : Near ((w + 1) / (w - 1)) w := by
-  have h1 : 338297551 / 10 ^ 8 ≤ w := h.1
-  refine ⟨?_, h1, h.2⟩
-  have : w - 1 ≠ 0 := by intro h; linarith
-  field_simp
-  ring
-
-/-- **The solids of the curve are noperts.** -/
-theorem isNopert_curveSolid (h : w ∈ Interval) : IsNopert (curveSolid w) := by
-  have hw := Interval.near h
-  have : Nonempty (Fin solid.pts.length) := ⟨⟨0, by decide⟩⟩
-  refine verts_eq w ▸ ⟨not_coplanar hw, ?_⟩
-  exact not_isRupert_of_noPassage cube_reduces acts (fun R hR p q u _ _ h => region_noPassage hw R hR p q u h)
-    (fun c hc => by obtain rfl : c = 0 := Nat.lt_one_iff.mp hc; exact covered (between hw))
 
 /-! ### Two numbers for a finite set -/
 
@@ -217,11 +183,6 @@ theorem not_similar {w' : ℝ} (h : w ∈ Interval) (h' : w' ∈ Interval) (hne 
 
 /-! ### The curve -/
 
-/-- `t²` is inside of the interval, more than `10⁻⁶` below its upper end. -/
-theorem tribonacci_mem {w : ℝ} (h1 : tribonacci ^ 2 - 1 / 4000000 ≤ w) (h2 : w ≤ tribonacci ^ 2 + 3 / 2000000) : w ∈ Interval := by
-  obtain ⟨l, u⟩ := sq_bounds
-  exact ⟨by linarith, by linarith⟩
-
 /-- **A curve of noperts through the snub cube.** For `t² - 1/4 · 10⁻⁶ ≤ w ≤ t² + 3/2 · 10⁻⁶`, every solid `curveSolid w` is a nopert, no two of them are similar, and `curveSolid t²` is a
 snub cube. -/
 theorem curve_of_noperts : (∀ w : ℝ, tribonacci ^ 2 - 1 / 4000000 ≤ w → w ≤ tribonacci ^ 2 + 3 / 2000000 → IsNopert (curveSolid w)) ∧
@@ -230,10 +191,10 @@ theorem curve_of_noperts : (∀ w : ℝ, tribonacci ^ 2 - 1 / 4000000 ≤ w → 
     IsSnubCube (curveSolid (tribonacci ^ 2)) :=
   ⟨fun _ h1 h2 => isNopert_curveSolid (tribonacci_mem h1 h2), fun _ _ h1 h2 h1' h2' hne => not_similar (tribonacci_mem h1 h2) (tribonacci_mem h1' h2') hne, isSnubCube_tribonacci⟩
 
-end CompactSnubCube.Curve
+end CompactSnubCube
 
 end
 
-/-- info: 'CompactSnubCube.Curve.curve_of_noperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'CompactSnubCube.curve_of_noperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms CompactSnubCube.Curve.curve_of_noperts
+#print axioms CompactSnubCube.curve_of_noperts

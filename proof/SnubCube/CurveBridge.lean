@@ -1,6 +1,6 @@
 module
 
-public import CompactSnubCube.Curve.Final
+public import CompactSnubCube.Curve
 public import SnubCube.CurveFamily
 
 @[expose] public section
@@ -9,14 +9,14 @@ public import SnubCube.CurveFamily
 # The old curve of solids is the new one
 
 `SnubCube.Curve.V` (`CurveNopert.lean`, `CurveFamily.lean`) gets its vertices from the model that belongs to the tables of the old proof. Here is a proof that `V h` is
-`curveSolid w` (`CurveDefinition.lean`) times a constant. So `CompactSnubCube.Curve.curve_of_noperts` implies the theorem `curve_of_noperts` of the old proof without its hypotheses.
+`curveSolid w` (`CurveDefinition.lean`) times a constant. So `CompactSnubCube.curve_of_noperts` implies the theorem `curve_of_noperts` of the old proof without its hypotheses.
 -/
 
 namespace SnubCube.Curve
 
 open Noperts Noperts.Pipeline Compact
 open Compact.Field (Elt)
-open CompactSnubCube.Curve (points eltAt point)
+open CompactSnubCube (points eltAt point)
 
 /-- Vertex `i` of the model, in the notation of `points`. -/
 def oldPoint (i : Fin 24) : Compact.Field.Pt :=
@@ -28,10 +28,10 @@ instance (v : Compact.Field.Pt) : Decidable (v ∈ points) := List.instDecidable
 theorem oldPoint_mem : (∀ i, oldPoint i ∈ points) ∧ ∀ v ∈ points, ∃ i, oldPoint i = v := by
   constructor <;> decide +kernel
 
-theorem Near.interval {w : ℝ} (h : Near w) : w ∈ CompactSnubCube.Curve.Interval := by
+theorem Near.interval {w : ℝ} (h : Near w) : w ∈ CompactSnubCube.Interval := by
   have h1 : tribonacci ^ 2 ≤ w := h.1
   have h2 : w ≤ tribonacci ^ 2 + 1 / 10 ^ 15 := h.2
-  exact CompactSnubCube.Curve.tribonacci_mem (by linarith) (by linarith)
+  exact CompactSnubCube.tribonacci_mem (by linarith) (by linarith)
 
 theorem vertex_eq {w : ℝ} (h : Near w) (i : Fin 24) : (model h).toC4.vertex i = (snubScale : ℝ) •
     WithLp.toLp 2 ![eltAt (xx w) w (oldPoint i).1, eltAt (xx w) w (oldPoint i).2.1, eltAt (xx w) w (oldPoint i).2.2] := by
@@ -41,7 +41,7 @@ theorem vertex_eq {w : ℝ} (h : Near w) (i : Fin 24) : (model h).toC4.vertex i 
 
 /-- **The old solid is the new one times a constant.** -/
 theorem V_eq {w : ℝ} (h : Near w) : V h = (curveSolid w).image fun v => (snubScale : ℝ) • v := by
-  rw [CompactSnubCube.Curve.curveSolid_eq, Finset.image_image]
+  rw [CompactSnubCube.curveSolid_eq, Finset.image_image]
   ext v
   simp only [mem_V, Finset.mem_image, Finset.mem_univ, true_and, Function.comp_apply]
   constructor
@@ -58,8 +58,8 @@ theorem curve_of_noperts' : (∀ (w : ℝ) (h : Near w), IsNopert (V h)) ∧ (�
   refine ⟨fun w h => ?_, fun w w' h h' hne hS => ?_, V_s0⟩
   · refine isNopert_of_smul_image _ (inv_ne_zero hs.ne') ?_
     rw [V_eq, Finset.image_image]
-    simpa [Function.comp_def, smul_smul, inv_mul_cancel₀ hs.ne'] using CompactSnubCube.Curve.isNopert_curveSolid h.interval
-  · refine CompactSnubCube.Curve.not_similar h.interval h'.interval hne ?_
+    simpa [Function.comp_def, smul_smul, inv_mul_cancel₀ hs.ne'] using CompactSnubCube.isNopert_curveSolid h.interval
+  · refine CompactSnubCube.not_similar h.interval h'.interval hne ?_
     rw [V_eq, V_eq] at hS
     obtain ⟨f, s, h0, hf, e⟩ := hS
     refine ⟨fun v => (snubScale : ℝ)⁻¹ • f ((snubScale : ℝ) • v), s, h0, fun x y => ?_, ?_⟩

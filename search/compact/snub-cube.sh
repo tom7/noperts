@@ -3,7 +3,7 @@
 # proof/CompactSnubCube: the cover of all poses except for a region near its
 # ties, and the charts for this region. The charts are found for the exact snub
 # cube, over the number field; then their trees are tested for the seven rational
-# solids that have the solids on its curve between them.
+# solids that have the solids on its curve between them. Lean only gets these.
 # Usage: ./snub-cube.sh [THREADS]
 set -e
 cd "$(dirname "$0")"
@@ -21,12 +21,10 @@ cert=work/snub-cube.cert
 ./field-charts.exe -threads "$threads" -o charts/snub-cube.cert \
   charts/snub-cube.field
 ./field-verify.exe charts/snub-cube.cert "$threads"
-./field-lean.exe CompactSnubCube.Tie chart charts/snub-cube.cert \
-  > ../../proof/CompactSnubCube/Charts.lean
 
 curve=charts/snub-cube-curve
 ./field-charts.exe -threads "$threads" -start charts/snub-cube.cert \
   -o $curve.cert $curve.field
 ./field-verify.exe $curve.cert "$threads"
-./field-lean.exe CompactSnubCube.Curve.Tie chart $curve.cert \
-  > ../../proof/CompactSnubCube/Curve/Charts.lean
+./field-lean.exe CompactSnubCube.Tie chart $curve.cert \
+  > ../../proof/CompactSnubCube/Charts.lean

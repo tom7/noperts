@@ -96,6 +96,23 @@ static void TestStart() {
   CHECK(Correct(charts, chart, tree, chart.root));
 }
 
+// With rational coefficients a corner has only one coordinate. The search once
+// read a second one, outside of the array.
+static void TestRational() {
+  FieldCharts charts = ReadFieldSpec("charts/snub-cube-curve.field");
+  CHECK(charts.field.Degree() == 1);
+  CHECK(charts.field.corners.size() == 1);
+  CHECK(charts.field.corners[0].size() == 1);
+  // One solid is enough here.
+  charts.more_vertices.clear();
+  const FieldChart &chart = Find(charts, "two_mp_yp");
+  FieldSearch search(charts, chart, 10);
+  const FieldTree tree = search.MakeTree();
+  CHECK(search.OpenBoxes().empty());
+  CHECK(search.NumPrograms() > 0);
+  CHECK(Correct(charts, chart, tree, chart.root));
+}
+
 static void TestLimit() {
   // This one can't be closed at once.
   const FieldCharts charts = ReadFieldSpec("charts/snub-cube.field");
@@ -112,6 +129,7 @@ int main(int argc, char **argv) {
   TestSnubCube();
   TestGolden();
   TestStart();
+  TestRational();
   TestLimit();
 
   Print("OK\n");

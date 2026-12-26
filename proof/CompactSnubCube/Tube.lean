@@ -22,54 +22,54 @@ namespace CompactSnubCube
 open Compact Compact.Field Compact.Local
 open scoped Matrix
 
-variable {t : ℝ}
+variable {x w : ℝ}
 
-instance : Nonempty (Fin points.length) := ⟨⟨0, by decide⟩⟩
+instance : Nonempty (Fin (list 0).length) := ⟨⟨0, by decide⟩⟩
 
-theorem noPassage_one (μ Q : ℝ) : NoPassage t μ Q 0 0 0 := by
-  have : rot t 0 0 0 = 0 := by funext i; fin_cases i <;> simp [rot]
+theorem noPassage_one (μ Q : ℝ) : NoPassage x w μ Q 0 0 0 := by
+  have : rot 0 0 0 = 0 := by funext i; fin_cases i <;> simp [rot]
   unfold NoPassage; rw [this]; exact not_passage_identity _ _
 
 /-! ### How to use a chart -/
 
 /-- A chart with regions, where the values of the coordinates are given. -/
-theorem of_chart (ht : t ^ 3 = t ^ 2 + t + 1) {v0 r0 : ℕ} {m q a b d : List Mono} {S : Dims} {regs : List (List (List Mono))} {lo hi : V5 ℤ}
-    (h : (chart v0 r0 m q a b d S regs).Ok lo hi) (x : V5 ℝ) {μ Q α β δ : ℝ} (hv : 0 < v0 ∧ 0 < r0 ∧ lo.x0 = 0 ∧ 0 < S.den.x0) (hs : 0 < x.x0) (hx : In S.den lo hi x)
-    (e : sumR m x / v0 = μ ∧ sumR q x / (3 * v0) = Q ∧ 3 * sumR a x / r0 = α ∧ 3 * sumR b x / r0 = β ∧ sumR d x / r0 = δ) : (∃ R ∈ regs, ∀ p ∈ R, 0 ≤ sumR p x) ∨ NoPassage t μ Q α β δ := by
+theorem of_chart (hw : Near x w) {v0 r0 : ℕ} {m q a b d : List Mono} {S : Dims} {regs : List (List (List Mono))} {lo hi : V5 ℤ}
+    (h : (chart v0 r0 m q a b d S regs).OkAll others lo hi) (z : V5 ℝ) {μ Q α β δ : ℝ} (hv : 0 < v0 ∧ 0 < r0 ∧ lo.x0 = 0 ∧ 0 < S.den.x0) (hs : 0 < z.x0) (hz : In S.den lo hi z)
+    (e : sumR m z / v0 = μ ∧ sumR q z / (3 * v0) = Q ∧ 3 * sumR a z / r0 = α ∧ 3 * sumR b z / r0 = β ∧ sumR d z / r0 = δ) : (∃ R ∈ regs, ∀ p ∈ R, 0 ≤ sumR p z) ∨ NoPassage x w μ Q α β δ := by
   obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := e
   have hd : (0 : ℝ) < S.den.x0 := by exact_mod_cast hv.2.2.2
-  exact chart_noPassage ht h hv.1 hv.2.1 hx (by rw [hv.2.2.1, Int.cast_zero]; exact mul_pos hd hs) hs
+  exact chart_noPassage hw h hv.1 hv.2.1 hz (by rw [hv.2.2.1, Int.cast_zero]; exact mul_pos hd hs) hs
 
 /-- The same without regions. -/
-theorem of_chart' (ht : t ^ 3 = t ^ 2 + t + 1) {v0 r0 : ℕ} {m q a b d : List Mono} {S : Dims} {lo hi : V5 ℤ}
-    (h : (chart v0 r0 m q a b d S).Ok lo hi) (x : V5 ℝ) {μ Q α β δ : ℝ} (hv : 0 < v0 ∧ 0 < r0 ∧ lo.x0 = 0 ∧ 0 < S.den.x0) (hs : 0 < x.x0) (hx : In S.den lo hi x)
-    (e : sumR m x / v0 = μ ∧ sumR q x / (3 * v0) = Q ∧ 3 * sumR a x / r0 = α ∧ 3 * sumR b x / r0 = β ∧ sumR d x / r0 = δ) : NoPassage t μ Q α β δ :=
-  (of_chart ht h x hv hs hx e).resolve_left (by simp)
+theorem of_chart' (hw : Near x w) {v0 r0 : ℕ} {m q a b d : List Mono} {S : Dims} {lo hi : V5 ℤ}
+    (h : (chart v0 r0 m q a b d S).OkAll others lo hi) (z : V5 ℝ) {μ Q α β δ : ℝ} (hv : 0 < v0 ∧ 0 < r0 ∧ lo.x0 = 0 ∧ 0 < S.den.x0) (hs : 0 < z.x0) (hz : In S.den lo hi z)
+    (e : sumR m z / v0 = μ ∧ sumR q z / (3 * v0) = Q ∧ 3 * sumR a z / r0 = α ∧ 3 * sumR b z / r0 = β ∧ sumR d z / r0 = δ) : NoPassage x w μ Q α β δ :=
+  (of_chart hw h z hv hs hz e).resolve_left (by simp)
 
 /-! ### Case A: near the curve -/
 
 section
-variable (ht : t ^ 3 = t ^ 2 + t + 1)
-include ht
+variable (hw : Near x w)
+include hw
 
 theorem tie {s r c0 c1 c2 c3 : ℝ} (hs : 0 < s) (hs' : s ≤ 3 / 16) (hr : 0 ≤ r) (hr' : r ≤ 1 / 2) (h0 : 0 ≤ c0 ∧ c0 ≤ 1) (h1 : -1 ≤ c1 ∧ c1 ≤ 1) (h2 : -1 ≤ c2 ∧ c2 ≤ 1)
     (h3 : -1 ≤ c3 ∧ c3 ≤ 1) (h : c0 = 1 ∨ (c1 = 1 ∨ c1 = -1) ∨ (c2 = 1 ∨ c2 = -1) ∨ (c3 = 1 ∨ c3 = -1)) :
-    NoPassage t s (12 * s ^ 2 * (r * c0)) (12 * s ^ 2 * (r * c1)) (12 * s ^ 2 * (r * c2)) (s + s * (r * c3)) := by
+    NoPassage x w s (12 * s ^ 2 * (r * c0)) (12 * s ^ 2 * (r * c1)) (12 * s ^ 2 * (r * c2)) (s + s * (r * c3)) := by
   obtain ⟨h0, h0'⟩ := h0
   obtain ⟨h1, h1'⟩ := h1
   obtain ⟨h2, h2'⟩ := h2
   obtain ⟨h3, h3'⟩ := h3
   rcases h with rfl | (rfl | rfl) | (rfl | rfl) | (rfl | rfl)
-  · refine of_chart' ht tie_q ⟨16 * s, r, c3, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht tie_xp ⟨16 * s, r, c0, c2, c3⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht tie_xm ⟨16 * s, r, c0, c2, c3⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht tie_yp ⟨16 * s, r, c0, c1, c3⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht tie_ym ⟨16 * s, r, c0, c1, c3⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht tie_zp ⟨16 * s, r, c0, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht tie_zm ⟨16 * s, r, c0, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw tie_q ⟨16 * s, r, c3, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw tie_xp ⟨16 * s, r, c0, c2, c3⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw tie_xm ⟨16 * s, r, c0, c2, c3⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw tie_yp ⟨16 * s, r, c0, c1, c3⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw tie_ym ⟨16 * s, r, c0, c1, c3⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw tie_zp ⟨16 * s, r, c0, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw tie_zm ⟨16 * s, r, c0, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
 
 theorem case_A {μ Q a b d : ℝ} (hμ : 0 < μ) (hμ' : μ ≤ 3 / 16) (hQ : 0 ≤ Q) (hQ' : Q ≤ 6 * μ ^ 2) (ha : |a| ≤ 6 * μ ^ 2) (hb : |b| ≤ 6 * μ ^ 2) (hd : |d - μ| ≤ μ / 2) :
-    NoPassage t μ Q a b d := by
+    NoPassage x w μ Q a b d := by
   have p2 : 0 < 12 * μ ^ 2 := by positivity
   obtain ⟨r, c, hr, hr', h, i, hi⟩ := polar ![Q / (12 * μ ^ 2), a / (12 * μ ^ 2), b / (12 * μ ^ 2), (d - μ) / μ] (m := 1 / 2) (by
     intro i
@@ -81,7 +81,7 @@ theorem case_A {μ Q a b d : ℝ} (hμ : 0 < μ) (hμ' : μ ≤ 3 / 16) (hQ : 0 
   obtain ⟨e3, b3, -⟩ := h 3
   simp only [Matrix.cons_val] at e0 e1 e2 e3 s0
   have s0 := s0 (div_nonneg hQ p2.le)
-  have := tie ht hμ hμ' hr hr' ⟨s0, b0.2⟩ b1 b2 b3 (by
+  have := tie hw hμ hμ' hr hr' ⟨s0, b0.2⟩ b1 b2 b3 (by
     fin_cases i
     · exact .inl (hi.resolve_right fun h => by have : c 0 = -1 := h; linarith)
     · exact .inr (.inl hi)
@@ -94,7 +94,7 @@ theorem case_A {μ Q a b d : ℝ} (hμ : 0 < μ) (hμ' : μ ≤ 3 / 16) (hQ : 0 
 /-- A box of a chart near the curve: `μ = s m`, `Q = 8 s² k` and so on. -/
 theorem near_curve {s m k α β δ : ℝ} (hs : 0 < s) (hs' : s ≤ 5 / 64) (hm' : m ≤ 1) (hk : 0 ≤ k) (hm : 0 ≤ m) (h1 : 0 ≤ 2 * δ - m) (h2 : 0 ≤ 3 * m - 2 * δ) (h3 : 0 ≤ 6 * m ^ 2 - 8 * k)
     (h4 : 0 ≤ 6 * m ^ 2 - 8 * α) (h5 : 0 ≤ 6 * m ^ 2 + 8 * α) (h6 : 0 ≤ 6 * m ^ 2 - 8 * β) (h7 : 0 ≤ 6 * m ^ 2 + 8 * β) :
-    NoPassage t (s * m) (8 * s ^ 2 * k) (8 * s ^ 2 * α) (8 * s ^ 2 * β) (s * δ) := by
+    NoPassage x w (s * m) (8 * s ^ 2 * k) (8 * s ^ 2 * α) (8 * s ^ 2 * β) (s * δ) := by
   rcases hm.eq_or_lt with rfl | h0
   · obtain rfl : α = 0 := by linarith
     obtain rfl : β = 0 := by linarith
@@ -102,34 +102,34 @@ theorem near_curve {s m k α β δ : ℝ} (hs : 0 < s) (hs' : s ≤ 5 / 64) (hm'
     simpa using noPassage_one _ _
   · have g := fun {x} (h : 0 ≤ x) => mul_nonneg (sq_nonneg s) h
     have g' := fun {x} (h : 0 ≤ x) => mul_nonneg hs.le h
-    refine case_A ht (by positivity) (by nlinarith) (by positivity) (by linarith [g h3]) (abs_le.mpr ⟨by linarith [g h5], by linarith [g h4]⟩)
+    refine case_A hw (by positivity) (by nlinarith) (by positivity) (by linarith [g h3]) (abs_le.mpr ⟨by linarith [g h5], by linarith [g h4]⟩)
       (abs_le.mpr ⟨by linarith [g h7], by linarith [g h6]⟩) (abs_le.mpr ⟨by linarith [g' h1], by linarith [g' h2]⟩)
 
 /-! ### Case B: near the end of the curve -/
 
 /-- A coordinate of the rotation is the largest. -/
 theorem one {s m k c0 c1 c2 : ℝ} (hs : 0 < s) (hs' : s ≤ 5 / 64) (hm : -1 ≤ m ∧ m ≤ 1) (hk : 0 ≤ k ∧ k ≤ 1) (h0 : -1 ≤ c0 ∧ c0 ≤ 1) (h1 : -1 ≤ c1 ∧ c1 ≤ 1) (h2 : -1 ≤ c2 ∧ c2 ≤ 1)
-    (h : (c0 = 1 ∨ c0 = -1) ∨ (c1 = 1 ∨ c1 = -1) ∨ (c2 = 1 ∨ c2 = -1)) : NoPassage t (s * m) (8 * s ^ 2 * k) (8 * s ^ 2 * c0) (8 * s ^ 2 * c1) (s * c2) := by
+    (h : (c0 = 1 ∨ c0 = -1) ∨ (c1 = 1 ∨ c1 = -1) ∨ (c2 = 1 ∨ c2 = -1)) : NoPassage x w (s * m) (8 * s ^ 2 * k) (8 * s ^ 2 * c0) (8 * s ^ 2 * c1) (s * c2) := by
   obtain ⟨hm, hm'⟩ := hm
   obtain ⟨hk, hk'⟩ := hk
   obtain ⟨h0, h0'⟩ := h0
   obtain ⟨h1, h1'⟩ := h1
   obtain ⟨h2, h2'⟩ := h2
   rcases h with (rfl | rfl) | (rfl | rfl) | (rfl | rfl)
-  · refine of_chart' ht one_xp ⟨16 * s, m, k, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht one_xm ⟨16 * s, m, k, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht one_yp ⟨16 * s, m, k, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht one_ym ⟨16 * s, m, k, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine (of_chart ht one_zp ⟨16 * s, m, k, c0, c1⟩ ?_ ?_ ?_ ?_).elim (fun ⟨R, hR, h⟩ => ?_) id
+  · refine of_chart' hw one_xp ⟨16 * s, m, k, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw one_xm ⟨16 * s, m, k, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw one_yp ⟨16 * s, m, k, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw one_ym ⟨16 * s, m, k, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine (of_chart hw one_zp ⟨16 * s, m, k, c0, c1⟩ ?_ ?_ ?_ ?_).elim (fun ⟨R, hR, h⟩ => ?_) id
     any_goals chart_side
     obtain rfl := List.mem_singleton.mp hR
     simp [sumR, Mono.val, mon] at h
-    refine near_curve ht hs hs' hm' hk ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> linarith
-  · refine of_chart' ht one_zm ⟨16 * s, m, k, c0, c1⟩ ?_ ?_ ?_ ?_ <;> chart_side
+    refine near_curve hw hs hs' hm' hk ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> linarith
+  · refine of_chart' hw one_zm ⟨16 * s, m, k, c0, c1⟩ ?_ ?_ ?_ ?_ <;> chart_side
 
 /-- The corner: `μ` and `d` are small, and `Q` is large. -/
 theorem corner {s m r c0 c1 : ℝ} (hs : 0 < s) (hs' : s ≤ 5 / 64) (hm : 0 ≤ m) (hm' : m ≤ 1) (hr : 0 ≤ r) (hr' : r ≤ 1) (h0 : -1 ≤ c0 ∧ c0 ≤ 1) (h1 : -1 ≤ c1 ∧ c1 ≤ 1) :
-    NoPassage t (s * m) (8 * s ^ 2) (8 * s ^ 2 * (r * c0)) (8 * s ^ 2 * (r * c1)) (s * r) := by
+    NoPassage x w (s * m) (8 * s ^ 2) (8 * s ^ 2 * (r * c0)) (8 * s ^ 2 * (r * c1)) (s * r) := by
   obtain ⟨h0, h0'⟩ := h0
   obtain ⟨h1, h1'⟩ := h1
   have u : ∀ {a b : ℝ}, 0 < b → a ≤ b → a / b ≤ 1 := fun hb h => (div_le_one hb).mpr h
@@ -145,7 +145,7 @@ theorem corner {s m r c0 c1 : ℝ} (hs : 0 < s) (hs' : s ≤ 5 / 64) (hm : 0 ≤
     obtain ⟨w0, w0'⟩ := w h0 h0'
     obtain ⟨w1, w1'⟩ := w h1 h1'
     have : s ^ 2 ≤ (5 / 64) ^ 2 := by gcongr
-    refine of_chart' ht corner_p ⟨128 * s ^ 2, m / (16 * s), r / (16 * s), 64 / 5 * s * c0, 64 / 5 * s * c1⟩ ?_ (by show 0 < 128 * s ^ 2; positivity) ?_ ?_
+    refine of_chart' hw corner_p ⟨128 * s ^ 2, m / (16 * s), r / (16 * s), 64 / 5 * s * c0, 64 / 5 * s * c1⟩ ?_ (by show 0 < 128 * s ^ 2; positivity) ?_ ?_
     · decide
     · have := sq_nonneg s
       refine in_box ?_ ?_ ?_ ?_ ?_ <;> push_cast <;> constructor <;> linarith
@@ -162,7 +162,7 @@ theorem corner {s m r c0 c1 : ℝ} (hs : 0 < s) (hs' : s ≤ 5 / 64) (hm : 0 ≤
     have : 8 * s / m ≤ 1 / 2 := by rw [max_eq_left g] at h; rw [div_le_iff₀ p]; linarith
     obtain ⟨w0, w0'⟩ := v hm hm' h0 h0'
     obtain ⟨w1, w1'⟩ := v hm hm' h1 h1'
-    refine of_chart' ht corner_t ⟨16 * (s * m), 8 * s / m, r / m, m * c0, m * c1⟩ ?_ (by show 0 < 16 * (s * m); positivity) ?_ ?_
+    refine of_chart' hw corner_t ⟨16 * (s * m), 8 * s / m, r / m, m * c0, m * c1⟩ ?_ (by show 0 < 16 * (s * m); positivity) ?_ ?_
     · decide
     · refine in_box ?_ ?_ ?_ ?_ ?_ <;> push_cast <;> constructor <;> linarith
     · simp only [Mono.val, sumR, mon, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; push_cast; refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> field_simp <;> ring
@@ -173,7 +173,7 @@ theorem corner {s m r c0 c1 : ℝ} (hs : 0 < s) (hs' : s ≤ 5 / 64) (hm : 0 ≤
     have : 8 * s / r ≤ 1 / 2 := by rw [max_eq_right g] at h; rw [div_le_iff₀ p]; linarith
     obtain ⟨w0, w0'⟩ := v hr hr' h0 h0'
     obtain ⟨w1, w1'⟩ := v hr hr' h1 h1'
-    refine of_chart' ht corner_r ⟨16 * (s * r), 8 * s / r, m / r, r * c0, r * c1⟩ ?_ (by show 0 < 16 * (s * r); positivity) ?_ ?_
+    refine of_chart' hw corner_r ⟨16 * (s * r), 8 * s / r, m / r, r * c0, r * c1⟩ ?_ (by show 0 < 16 * (s * r); positivity) ?_ ?_
     · decide
     · refine in_box ?_ ?_ ?_ ?_ ?_ <;> push_cast <;> constructor <;> linarith
     · simp only [Mono.val, sumR, mon, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; push_cast; refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> field_simp <;> ring
@@ -181,42 +181,42 @@ theorem corner {s m r c0 c1 : ℝ} (hs : 0 < s) (hs' : s ≤ 5 / 64) (hm : 0 ≤
 /-- `μ` or `Q` is the largest. -/
 theorem two {s m k r c0 c1 c2 : ℝ} (hs : 0 < s) (hs' : s ≤ 5 / 64) (hm : -1 ≤ m ∧ m ≤ 1) (hk : 0 ≤ k ∧ k ≤ 1) (hr : 0 ≤ r) (hr' : r ≤ 1) (h0 : -1 ≤ c0 ∧ c0 ≤ 1)
     (h1 : -1 ≤ c1 ∧ c1 ≤ 1) (h2 : -1 ≤ c2 ∧ c2 ≤ 1) (hmk : m = 1 ∨ m = -1 ∨ k = 1) (h : (c0 = 1 ∨ c0 = -1) ∨ (c1 = 1 ∨ c1 = -1) ∨ (c2 = 1 ∨ c2 = -1)) :
-    NoPassage t (s * m) (8 * s ^ 2 * k) (8 * s ^ 2 * (r * c0)) (8 * s ^ 2 * (r * c1)) (s * (r * c2)) := by
+    NoPassage x w (s * m) (8 * s ^ 2 * k) (8 * s ^ 2 * (r * c0)) (8 * s ^ 2 * (r * c1)) (s * (r * c2)) := by
   obtain ⟨hm, hm'⟩ := hm
   obtain ⟨hk, hk'⟩ := hk
   obtain ⟨h0, h0'⟩ := h0
   obtain ⟨h1, h1'⟩ := h1
   obtain ⟨h2, h2'⟩ := h2
   rcases hmk with rfl | rfl | rfl <;> rcases h with (rfl | rfl) | (rfl | rfl) | (rfl | rfl)
-  · refine of_chart' ht two_mp_xp ⟨16 * s, k, r, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_mp_xm ⟨16 * s, k, r, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_mp_yp ⟨16 * s, k, r, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_mp_ym ⟨16 * s, k, r, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine (of_chart ht two_mp_zp ⟨16 * s, k, r, c0, c1⟩ ?_ ?_ ?_ ?_).elim (fun ⟨R, hR, h⟩ => ?_) id
+  · refine of_chart' hw two_mp_xp ⟨16 * s, k, r, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_mp_xm ⟨16 * s, k, r, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_mp_yp ⟨16 * s, k, r, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_mp_ym ⟨16 * s, k, r, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine (of_chart hw two_mp_zp ⟨16 * s, k, r, c0, c1⟩ ?_ ?_ ?_ ?_).elim (fun ⟨R, hR, h⟩ => ?_) id
     any_goals chart_side
     obtain rfl := List.mem_singleton.mp hR
     simp [sumR, Mono.val, mon] at h
-    refine near_curve ht hs hs' hm' hk ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> linarith
-  · refine of_chart' ht two_mp_zm ⟨16 * s, k, r, c0, c1⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_mm_xp ⟨16 * s, k, r, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_mm_xm ⟨16 * s, k, r, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_mm_yp ⟨16 * s, k, r, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_mm_ym ⟨16 * s, k, r, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_mm_zp ⟨16 * s, k, r, c0, c1⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_mm_zm ⟨16 * s, k, r, c0, c1⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_k_xp ⟨16 * s, m, r, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_k_xm ⟨16 * s, m, r, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_k_yp ⟨16 * s, m, r, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine of_chart' ht two_k_ym ⟨16 * s, m, r, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
-  · refine (of_chart ht two_k_zp ⟨16 * s, m, r, c0, c1⟩ ?_ ?_ ?_ ?_).elim (fun ⟨R, hR, h⟩ => ?_) id
+    refine near_curve hw hs hs' hm' hk ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> linarith
+  · refine of_chart' hw two_mp_zm ⟨16 * s, k, r, c0, c1⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_mm_xp ⟨16 * s, k, r, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_mm_xm ⟨16 * s, k, r, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_mm_yp ⟨16 * s, k, r, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_mm_ym ⟨16 * s, k, r, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_mm_zp ⟨16 * s, k, r, c0, c1⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_mm_zm ⟨16 * s, k, r, c0, c1⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_k_xp ⟨16 * s, m, r, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_k_xm ⟨16 * s, m, r, c1, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_k_yp ⟨16 * s, m, r, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine of_chart' hw two_k_ym ⟨16 * s, m, r, c0, c2⟩ ?_ ?_ ?_ ?_ <;> chart_side
+  · refine (of_chart hw two_k_zp ⟨16 * s, m, r, c0, c1⟩ ?_ ?_ ?_ ?_).elim (fun ⟨R, hR, h⟩ => ?_) id
     any_goals chart_side
     obtain rfl := List.mem_singleton.mp hR
     simp [sumR, Mono.val, mon] at h
-    simpa using corner ht hs hs' h.1 hm' hr hr' ⟨h0, h0'⟩ ⟨h1, h1'⟩
-  · refine of_chart' ht two_k_zm ⟨16 * s, m, r, c0, c1⟩ ?_ ?_ ?_ ?_ <;> chart_side
+    simpa using corner hw hs hs' h.1 hm' hr hr' ⟨h0, h0'⟩ ⟨h1, h1'⟩
+  · refine of_chart' hw two_k_zm ⟨16 * s, m, r, c0, c1⟩ ?_ ?_ ?_ ?_ <;> chart_side
 
 theorem case_B {μ Q a b d : ℝ} (hμ : |μ| ≤ 5 / 64) (hQ : 0 ≤ Q) (hQ' : Q ≤ 8 * (5 / 64) ^ 2) (ha : |a| ≤ 8 * (5 / 64) ^ 2) (hb : |b| ≤ 8 * (5 / 64) ^ 2) (hd : |d| ≤ 5 / 64) :
-    NoPassage t μ Q a b d := by
+    NoPassage x w μ Q a b d := by
   -- `q x` is the size of a coordinate that counts as a square
   let q : ℝ → ℝ := fun x => √(|x| / 8)
   have q0 : ∀ x, 0 ≤ q x := fun x => Real.sqrt_nonneg _
@@ -251,7 +251,7 @@ theorem case_B {μ Q a b d : ℝ} (hμ : |μ| ≤ 5 / 64) (hQ : 0 ≤ Q) (hQ' : 
       obtain rfl := z' b1
       obtain rfl : d = 0 := abs_nonpos_iff.mp (d1.trans z.ge)
       exact noPassage_one _ _
-    · have := one ht z hS (abs_le.mp (li (μ1.trans h) z)) ⟨div_nonneg hQ (by positivity), (abs_le.mp (sq (Q1.trans h) z)).2⟩ (abs_le.mp (sq a1 z)) (abs_le.mp (sq b1 z))
+    · have := one hw z hS (abs_le.mp (li (μ1.trans h) z)) ⟨div_nonneg hQ (by positivity), (abs_le.mp (sq (Q1.trans h) z)).2⟩ (abs_le.mp (sq a1 z)) (abs_le.mp (sq b1 z))
         (abs_le.mp (li d1 z)) (by
           rcases max_choice |d| (max (q a) (q b)) with g | g
           · exact .inr (.inr (pm (e.trans g).symm z))
@@ -267,7 +267,7 @@ theorem case_B {μ Q a b d : ℝ} (hμ : |μ| ≤ 5 / 64) (hQ : 0 ≤ Q) (hQ' : 
     obtain ⟨f1, g1, -⟩ := hc 1
     obtain ⟨f2, g2, -⟩ := hc 2
     simp only [Matrix.cons_val] at f0 f1 f2
-    have := two ht z hS₀ (abs_le.mp (li μ1 z)) ⟨div_nonneg hQ (by positivity), (abs_le.mp (sq Q1 z)).2⟩ hr hr' g0 g1 g2 (by
+    have := two hw z hS₀ (abs_le.mp (li μ1 z)) ⟨div_nonneg hQ (by positivity), (abs_le.mp (sq Q1 z)).2⟩ hr hr' g0 g1 g2 (by
         rcases max_choice |μ| (q Q) with g | g
         · rcases pm (e₀.trans g).symm z with g | g
           exacts [.inl g, .inr (.inl g)]
@@ -281,100 +281,90 @@ theorem case_B {μ Q a b d : ℝ} (hμ : |μ| ≤ 5 / 64) (hQ : 0 ≤ Q) (hQ' : 
 
 /-! ### The region -/
 
-omit ht in
 /-- The inequalities for case A, times the denominator of `μ`. -/
-theorem near_line {p z : ℝ} (t1 : 18392 / 10000 < t) (t2 : t < 18393 / 10000) (hp : 36 / 100 ≤ p) (hp' : p ≤ 1 / 2) (hz : 0 ≤ 73295 - 230400 * p + 262144 * z)
-    (hz' : 0 ≤ -63055 + 230400 * p - 262144 * z) :
-    p * (t + 1) - (t - 1) ≤ 2 * (z * (t + 1 + p * (t - 1))) ∧ 2 * (z * (t + 1 + p * (t - 1))) ≤ 3 * (p * (t + 1) - (t - 1)) := by
-  have hD : 0 < t + 1 + p * (t - 1) := by nlinarith
-  have h1 : (230400 * p - 73295) / 262144 * (t + 1 + p * (t - 1)) ≤ z * (t + 1 + p * (t - 1)) := by gcongr; linarith
-  have h2 : z * (t + 1 + p * (t - 1)) ≤ (230400 * p - 63055) / 262144 * (t + 1 + p * (t - 1)) := by gcongr; linarith
-  have a1 := mul_nonneg (sub_nonneg.mpr hp) (sub_nonneg.mpr hp')
-  have a2 := mul_nonneg a1 (sub_nonneg.mpr t1.le)
-  have a3 := mul_nonneg a1 (sub_nonneg.mpr t2.le)
-  have a4 := mul_nonneg (sub_nonneg.mpr hp) (sub_nonneg.mpr t1.le)
-  have a5 := mul_nonneg (sub_nonneg.mpr hp) (sub_nonneg.mpr t2.le)
-  have a6 := mul_nonneg (sub_nonneg.mpr hp') (sub_nonneg.mpr t1.le)
-  have a7 := mul_nonneg (sub_nonneg.mpr hp') (sub_nonneg.mpr t2.le)
-  have a8 := mul_nonneg (mul_self_nonneg (p - 36 / 100)) (sub_nonneg.mpr t1.le)
-  have a9 := mul_nonneg (mul_self_nonneg (p - 36 / 100)) (sub_nonneg.mpr t2.le)
+theorem near_line {p z : ℝ} (hp : 36 / 100 ≤ p) (hp' : p ≤ 1 / 2) (hz : 0 ≤ 73295 - 230400 * p + 262144 * z) (hz' : 0 ≤ -63055 + 230400 * p - 262144 * z) :
+    w * p - 1 ≤ 2 * (z * (w + p)) ∧ 2 * (z * (w + p)) ≤ 3 * (w * p - 1) := by
+  have w1 : 33829 / 10000 ≤ w := by linarith [hw.lo]
+  have w2 : w ≤ 33830 / 10000 := by linarith [hw.hi]
+  have hD : 0 < w + p := by linarith
+  have h1 : (230400 * p - 73295) / 262144 * (w + p) ≤ z * (w + p) := by gcongr; linarith
+  have h2 : z * (w + p) ≤ (230400 * p - 63055) / 262144 * (w + p) := by gcongr; linarith
+  have a4 := mul_nonneg (sub_nonneg.mpr hp) (sub_nonneg.mpr w1)
+  have a5 := mul_nonneg (sub_nonneg.mpr hp) (sub_nonneg.mpr w2)
+  have a6 := mul_nonneg (sub_nonneg.mpr hp') (sub_nonneg.mpr w1)
+  have a7 := mul_nonneg (sub_nonneg.mpr hp') (sub_nonneg.mpr w2)
   have a0 := mul_self_nonneg (p - 36 / 100)
+  have a1 := mul_nonneg (sub_nonneg.mpr hp) (sub_nonneg.mpr hp')
   constructor <;> linarith
 
-omit ht in
-/-- The pose of the region in the coordinates of the charts. -/
-theorem passage_coordinates {p q x y z D L : ℝ} (eD : D = t + 1 + p * (t - 1)) (eL : L = (t + 1) ^ 2 + (t - 1) ^ 2) (hD : 0 < D) (hL : 0 < L)
-    (h : NoPassage t ((p * (t + 1) - (t - 1)) / D) (q * L / (3 * D)) (3 * (x * (t + 1) + y * (t - 1)) / L) (3 * (-x * (t - 1) + y * (t + 1)) / L) z) :
-    ¬ Passage (vert t) ![1, p, q] 1 ![x, y, z] := by
+omit hw in
+/-- The pose of the region in the coordinates of the charts. The rotation of `turnedVert` has the cosine `w r` and the sine `r`. -/
+theorem passage_coordinates {p q u v z r : ℝ} (hr : r = 1 / √(w ^ 2 + 1)) (hD : 0 < w + p)
+    (h : NoPassage x w ((w * p - 1) / (w + p)) (74 / 75 * (q / (r * (w + p)))) (75 / 74 * (r * (w * u + v))) (75 / 74 * (r * (w * v - u))) z) :
+    ¬ Passage (vert x w) ![1, p, q] 1 ![u, v, z] := by
   intro hp
-  have hn : view t ((p * (t + 1) - (t - 1)) / D) (q * L / (3 * D)) = (L / D) • ![1, p, q] := by
-    funext i; fin_cases i
-    · show t + 1 - (p * (t + 1) - (t - 1)) / D * (t - 1) = L / D * 1
-      field_simp; rw [eD, eL]; ring
-    · show t - 1 + (p * (t + 1) - (t - 1)) / D * (t + 1) = L / D * p
-      field_simp; rw [eD, eL]; ring
-    · show 3 * (q * L / (3 * D)) = L / D * q
-      field_simp
-  have hu : rot t (3 * (x * (t + 1) + y * (t - 1)) / L) (3 * (-x * (t - 1) + y * (t + 1)) / L) z = (1 : ℝ) • ![x, y, z] := by
+  have hr0 : 0 < r := by rw [hr]; positivity
+  have hw : w / √(w ^ 2 + 1) = w * r := by rw [hr]; ring
+  have hcs : (w * r) ^ 2 + r ^ 2 = 1 := by
+    rw [hr]; field_simp; rw [Real.sq_sqrt (by positivity)]
+  have hn : view ((w * p - 1) / (w + p)) (74 / 75 * (q / (r * (w + p)))) = (74 / 25 / (r * (w + p))) • rotz (w * r) r ![1, p, q] := by
+    funext i; fin_cases i <;> simp [view, rotz] <;> field_simp; ring
+  have hu : rot (75 / 74 * (r * (w * u + v))) (75 / 74 * (r * (w * v - u))) z = (1 : ℝ) • rotz (w * r) r ![u, v, z] := by
     rw [one_smul]
-    funext i; fin_cases i
-    · show (3 * (x * (t + 1) + y * (t - 1)) / L * (t + 1) - 3 * (-x * (t - 1) + y * (t + 1)) / L * (t - 1)) / 3 = x
-      field_simp; rw [eL]; ring
-    · show (3 * (x * (t + 1) + y * (t - 1)) / L * (t - 1) + 3 * (-x * (t - 1) + y * (t + 1)) / L * (t + 1)) / 3 = y
-      field_simp; rw [eL]; ring
-    · rfl
+    funext i; fin_cases i <;> simp [rot, rotz] <;> ring
   refine h ?_
   rw [hn, hu]
-  simpa using passage_scale (c := L / D) (k := 1) (by positivity) one_ne_zero hp
+  have h1 := passage_reindex (W := turnedVert x w) (fun j => j.cast (List.length_map _)) (fun j => by rw [turnedVert, hw, ← hr]) (fun i => ⟨i.cast (List.length_map _).symm, rfl⟩)
+    (passage_rotz hcs hp)
+  simpa using passage_scale (c := 74 / 25 / (r * (w + p))) (k := 1) (by positivity) one_ne_zero h1
 
 /-- **No pose near the ties is a passage.** The region is the one that the main certificate leaves out. -/
-theorem tube_noPassage {p q x y z : ℝ} (hp : 1 / 4 ≤ p) (hp' : p ≤ 1 / 2) (hq : 0 ≤ q) (hq' : q ≤ 5 / 256) (hx : |x| ≤ 1 / 64) (hy : |y| ≤ 1 / 64)
-    (hz : 0 ≤ 73295 - 230400 * p + 262144 * z) (hz' : 0 ≤ -63055 + 230400 * p - 262144 * z) : ¬ Passage (vert t) ![1, p, q] 1 ![x, y, z] := by
-  have t1 : 18392 / 10000 < t := by nlinarith [sq_nonneg (t + 1), sq_nonneg t]
-  have t2 : t < 18393 / 10000 := by nlinarith [sq_nonneg (t + 1), sq_nonneg t]
-  have p1 : 0 ≤ (p - 1 / 4) * (t - 18392 / 10000) := mul_nonneg (by linarith) (by linarith)
-  have p2 : 0 ≤ (p - 1 / 4) * (18393 / 10000 - t) := mul_nonneg (by linarith) (by linarith)
-  obtain ⟨x1, x2⟩ := abs_le.mp hx
-  obtain ⟨y1, y2⟩ := abs_le.mp hy
-  -- the denominator of `μ`, and the square of the length of `X`
-  obtain ⟨D, eD⟩ : ∃ D, D = t + 1 + p * (t - 1) := ⟨_, rfl⟩
-  obtain ⟨L, eL⟩ : ∃ L, L = (t + 1) ^ 2 + (t - 1) ^ 2 := ⟨_, rfl⟩
-  have hD : 3049 / 1000 < D := by linarith
-  have hL1 : 8765 / 1000 < L := by nlinarith
-  have hL2 : L < 8767 / 1000 := by nlinarith
-  have hD0 : 0 < D := by linarith
-  have hL0 : 0 < L := by linarith
-  refine passage_coordinates eD eL hD0 hL0 ?_
-  have hab : ∀ {v : ℝ}, |v| ≤ 1 / 64 * (2 * t) → |3 * v / L| ≤ 1968 / 100000 := fun {v} h => by
-    rw [abs_div, abs_of_pos hL0, abs_mul, div_le_iff₀ hL0, abs_of_pos (by norm_num : (0 : ℝ) < 3)]; linarith
-  have ha : |3 * (x * (t + 1) + y * (t - 1)) / L| ≤ 1968 / 100000 := hab (abs_le.mpr ⟨by nlinarith, by nlinarith⟩)
-  have hb : |3 * (-x * (t - 1) + y * (t + 1)) / L| ≤ 1968 / 100000 := hab (abs_le.mpr ⟨by nlinarith, by nlinarith⟩)
-  have hQ : 0 ≤ q * L / (3 * D) := by positivity
-  have hQ' : q * L / (3 * D) ≤ 188 / 10000 := by
-    have : q * L ≤ 5 / 256 * (8767 / 1000) := by gcongr
-    rw [div_le_iff₀ (by positivity)]; linarith
-  obtain ⟨μ, eμ⟩ : ∃ μ, μ = (p * (t + 1) - (t - 1)) / D := ⟨_, rfl⟩
-  have hμ : μ * D = p * (t + 1) - (t - 1) := by rw [eμ]; field_simp
+theorem tube_noPassage {p q u v z : ℝ} (hp : 1 / 4 ≤ p) (hp' : p ≤ 1 / 2) (hq : 0 ≤ q) (hq' : q ≤ 5 / 256) (hu : |u| ≤ 1 / 64) (hv : |v| ≤ 1 / 64)
+    (hz : 0 ≤ 73295 - 230400 * p + 262144 * z) (hz' : 0 ≤ -63055 + 230400 * p - 262144 * z) : ¬ Passage (vert x w) ![1, p, q] 1 ![u, v, z] := by
+  have w1 : 33829 / 10000 ≤ w := by linarith [hw.lo]
+  have w2 : w ≤ 33830 / 10000 := by linarith [hw.hi]
+  obtain ⟨r1, r2⟩ := hw.root_bounds
+  obtain ⟨r, hr⟩ : ∃ r, r = 1 / √(w ^ 2 + 1) := ⟨_, rfl⟩
+  rw [← hr] at r1 r2
+  have p1 : 0 ≤ (p - 1 / 4) * (w - 33829 / 10000) := mul_nonneg (by linarith) (by linarith)
+  have p2 : 0 ≤ (p - 1 / 4) * (33830 / 10000 - w) := mul_nonneg (by linarith) (by linarith)
+  obtain ⟨u1, u2⟩ := abs_le.mp hu
+  obtain ⟨v1, v2⟩ := abs_le.mp hv
+  have hD : 36329 / 10000 ≤ w + p := by linarith
+  have hD0 : 0 < w + p := by linarith
+  have hr0 : 0 < r := by linarith
+  refine passage_coordinates hr hD0 ?_
+  have hab : ∀ {y : ℝ}, |y| ≤ 1 / 64 * (w + 1) → |75 / 74 * (r * y)| ≤ 1968 / 100000 := fun {y} h => by
+    rw [abs_mul, abs_mul, abs_of_pos hr0, abs_of_pos (by norm_num : (0 : ℝ) < 75 / 74)]
+    calc 75 / 74 * (r * |y|) ≤ 75 / 74 * (28348 / 100000 * (1 / 64 * (33830 / 10000 + 1))) := by gcongr; exacts [by linarith, h.trans (by linarith)]
+      _ ≤ _ := by norm_num
+  have ha : |75 / 74 * (r * (w * u + v))| ≤ 1968 / 100000 := hab (abs_le.mpr ⟨by nlinarith, by nlinarith⟩)
+  have hb : |75 / 74 * (r * (w * v - u))| ≤ 1968 / 100000 := hab (abs_le.mpr ⟨by nlinarith, by nlinarith⟩)
+  have hQ : 0 ≤ 74 / 75 * (q / (r * (w + p))) := by positivity
+  have hQ' : 74 / 75 * (q / (r * (w + p))) ≤ 188 / 10000 := by
+    calc 74 / 75 * (q / (r * (w + p))) ≤ 74 / 75 * (5 / 256 / (28347 / 100000 * (36329 / 10000))) := by gcongr; linarith
+      _ ≤ _ := by norm_num
+  obtain ⟨μ, eμ⟩ : ∃ μ, μ = (w * p - 1) / (w + p) := ⟨_, rfl⟩
+  have hμ : μ * (w + p) = w * p - 1 := by rw [eμ]; field_simp
   rw [← eμ]
-  have le : ∀ {c d : ℝ}, c * D ≤ d * D → c ≤ d := fun h => le_of_mul_le_mul_right h hD0
+  have le : ∀ {c d : ℝ}, c * (w + p) ≤ d * (w + p) → c ≤ d := fun h => le_of_mul_le_mul_right h hD0
   rcases le_total μ (15 / 256) with h | h
   · have hp2 : p ≤ 361 / 1000 := by
       by_contra hh
       have := mul_le_mul_of_nonneg_right h hD0.le
-      have : 0 ≤ (p - 361 / 1000) * (t - 18392 / 10000) := mul_nonneg (by linarith) (by linarith)
+      have : 0 ≤ (p - 361 / 1000) * (w - 33829 / 10000) := mul_nonneg (by linarith) (by linarith)
       linarith
-    exact case_B ht (abs_le.mpr ⟨le (by linarith), by linarith⟩) hQ (by linarith) (by linarith) (by linarith) (abs_le.mpr ⟨by linarith, by linarith⟩)
+    exact case_B hw (abs_le.mpr ⟨le (by linarith), by linarith⟩) hQ (by linarith) (by linarith) (by linarith) (abs_le.mpr ⟨by linarith, by linarith⟩)
   · have h2 : (15 / 256) ^ 2 ≤ μ ^ 2 := by gcongr
     have hp2 : 36 / 100 ≤ p := by
       by_contra hh
       have := mul_le_mul_of_nonneg_right h hD0.le
-      have : 0 ≤ (36 / 100 - p) * (18393 / 10000 - t) := mul_nonneg (by linarith) (by linarith)
+      have : 0 ≤ (36 / 100 - p) * (33830 / 10000 - w) := mul_nonneg (by linarith) (by linarith)
       linarith
-    have ⟨k1, k2⟩ := near_line t1 t2 hp2 hp' hz hz'
-    rw [← eD] at k1 k2
+    have ⟨k1, k2⟩ := near_line hw hp2 hp' hz hz'
     have k1 : μ ≤ 2 * z := le (by linarith)
     have k2 : 2 * z ≤ 3 * μ := le (by linarith)
-    exact case_A ht (by linarith) (le (by linarith)) hQ (by linarith) (by linarith) (by linarith) (abs_le.mpr ⟨by linarith, by linarith⟩)
+    exact case_A hw (by linarith) (le (by linarith)) hQ (by linarith) (by linarith) (by linarith) (abs_le.mpr ⟨by linarith, by linarith⟩)
 
 end
 
