@@ -8118,4 +8118,68 @@ def ViewFromTheTipTriangleOfSolidThatIsNotLocallyRupert : Prop :=
 
 end PiercingPoints
 
+section RightAngledTip
+
+open scoped RealInnerProductSpace
+
+/-- **A corner of a box, its three neighbors, and a point on each of three diagonals.** Take a box with the corner `a` and the edges `p 0`, `p 1`, `p 2` there. The solid has the corner `a` and its three neighbors `a + p i`, and one point in
+the interior of each of the three space diagonals that start at the neighbors. The number `d i` says where: The point is `a + p i` for `d i = 1`, and it is the other end of the diagonal for `d i = 0`. Then the solid is locally Rupert, for
+all lengths of the edges and all `d i` between 0 and 1.
+
+If the three `d i` are small, then the solid is close to the box without the corner opposite to `a`, and if they are less than `1 / 2`, then it has the type of the Septopert, with right angles at the tip `a`. No condition says so, and no
+condition about faces is needed.
+
+Why: Write `c i = d i / (1 - d i)`. If the sum of the three `c i` is larger than 1, then in some direction from `a` the shadow is the triangle of the three neighbors (`TriangularShadowIsLocallyRupert`). Otherwise look along `p i + t p j`,
+in the plane of a face at `a`, and tilt the view a little toward `p k`. The shadow is a pentagon, and the sides from `a + p i` to `a + p j` and from `a + p k` to the point for `j` can slide along themselves
+(`TwoSidesSlideNextToARightAngledTip`). This works if `c j` and `c i` are small enough for the lengths. For one of the six orders of the edges they are: If one `c` is at least `1 / 2`, then the other two are small, and if two orders failed,
+the sum of the two inequalities would say that the sum of the `c` is larger than 1. -/
+def PointsOnThreeDiagonalsOfABoxAreLocallyRupert : Prop :=
+  ∀ (a : ℝ³) (p : Fin 3 → ℝ³) (d : Fin 3 → ℝ), (∀ i, p i ≠ 0) → (∀ i j, i ≠ j → ⟪p i, p j⟫ = 0) → (∀ i, 0 < d i ∧ d i < 1) →
+    IsLocallyRupert ({a} ∪ Finset.univ.image (fun i => a + p i) ∪ Finset.univ.image fun i => a + (d i • p i + (1 - d i) • (∑ j, p j - p i)))
+
+/-- **Two sides slide next to a right-angled tip.** Seven points: the tip `x 6`, three points `x 0`, `x 1`, `x 2` such that the edges to them from the tip are perpendicular to each other, and three more points `x 3`, `x 4`, `x 5`. The
+numbers `q i j` are their coordinates in the basis of the three edges. Look along `(x 0 - x 6) + t (x 1 - x 6)`, in the plane of a face at the tip, and tilt the view a little toward `x 2`. On the screen use the coordinates `v 1 - t v 0` and
+`v 2`. Then `x 3` is at `(C, q 0 2)`, `x 4` is at `(-E, q 1 2)`, and the shadow is the pentagon `x 0`, `x 1`, `x 3`, `x 2`, `x 4`. The number `r` is the height of `x 1` divided by the height of `x 0`. The solid is locally Rupert if these
+inequalities hold:
+- The first group says that the pentagon is convex and that `x 5` is strictly inside. No condition about the faces of the solid is needed.
+- The second group says that `x 3` is not lower than `x 0` and `x 1` in the direction of the altitude from the tip, the same for `x 4`, and a similar condition for the face `x 0`, `x 2`, `x 6`. They hold for the solids of
+  `SixTestsForRightAnglesAtTheTip` if they are not locally Rupert (`PiercingPointsOfSolidThatIsNotLocallyRupert`).
+- The last two inequalities are the test. The first of them is linear in `r` if `t` is replaced by its value, and the second one is quadratic.
+
+The lengths of the three edges are arbitrary. The SeptopertM7 with right angles (`q i i = 2 / 7`, `q i j = 11 / 14`, equal lengths) violates the last inequality for all `t`, as it must.
+
+Why: Move the solid such that the sides from `x 0` to `x 1` and from `x 2` to `x 4` slide along their lines on the screen. By the first of the two inequalities `x 1` moves to the inner side, and by the second one `x 3` moves to the inner
+side of the line from `x 3` to `x 2`. The other conditions of `FiveSidedShadowWithSlidingSidesIsFree` follow. -/
+def TwoSidesSlideNextToARightAngledTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (t r C E : ℝ), (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ⟪x 0 - x 6, x 1 - x 6⟫ = 0 → ⟪x 0 - x 6, x 2 - x 6⟫ = 0 → ⟪x 1 - x 6, x 2 - x 6⟫ = 0 → x 2 ≠ x 6 →
+    0 < r → r < 1 → 0 < t → x 1 ≠ x 6 → t * ‖x 1 - x 6‖ ^ 2 = r * ‖x 0 - x 6‖ ^ 2 → C = q 0 1 - t * q 0 0 → E = t * q 1 0 - q 1 1 →
+    (0 < q 0 2 ∧ q 0 2 < 1 ∧ 0 < q 1 2 ∧ q 1 2 < 1 ∧ 1 - q 0 2 < C ∧ t * (1 - q 1 2) < E ∧ 0 < q 2 2 ∧ q 0 2 * (q 2 1 - t * q 2 0 - 1) < (C - 1) * q 2 2 ∧ (1 - q 0 2) * (q 2 1 - t * q 2 0) < C * (1 - q 2 2) ∧
+      -(1 - q 1 2) * (q 2 1 - t * q 2 0) < E * (1 - q 2 2) ∧ 0 < (E - t) * q 2 2 + q 1 2 * (q 2 1 - t * q 2 0 + t)) →
+    (0 < q 0 0 ∧ 0 < q 1 1 ∧ 1 ≤ q 0 0 + q 0 1 ∧ 1 ≤ q 1 1 + q 1 0 ∧ 1 ≤ q 1 0 + q 1 2) →
+    ‖x 2 - x 6‖ ^ 2 * (1 - q 1 2) * (q 1 0 + r * (q 1 1 + q 1 2 - 1)) < ‖x 1 - x 6‖ ^ 2 * E * q 1 0 →
+    ‖x 1 - x 6‖ ^ 2 * (q 0 0 + q 0 1 - 1) * (q 1 0 + r * q 1 1) * (C * (1 - q 1 2) + E * (1 - q 0 2)) <
+      (1 - r) * (1 - q 0 2) * (‖x 1 - x 6‖ ^ 2 * E * (q 0 1 * q 1 0 - q 0 0 * q 1 1) +
+        ‖x 2 - x 6‖ ^ 2 * (1 - q 1 2) * ((1 - q 1 2) * (q 0 0 + r * q 0 1) - (1 - q 0 2) * (q 1 0 + r * q 1 1))) →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **Six tests for right angles at the tip.** The solid is as in `PiercingPointsOfSolidThatIsNotLocallyRupert`: It has the type of the Septopert, and the outer normals of the three faces that have one vertex next to the tip have positive
+products with the edges at the tip. Suppose that the three angles at the tip are right angles. For each of the six orders `i`, `j`, `k` of the edges at the tip there is one test. If one of the tests succeeds for one number `r`, then the
+solid is locally Rupert. The lengths of the edges are arbitrary.
+
+Why: This is `TwoSidesSlideNextToARightAngledTip`. The faces say that the last vertex is inside the pentagon, and the second group of its conditions follows from `PiercingPointsOfSolidThatIsNotLocallyRupert`. -/
+def SixTestsForRightAnglesAtTheTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ (W : Fin 3 → ℝ) (t r C E : ℝ), (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → 0 < r → r < 1 → t = r * W i / W j → C = q i j - t * q i i → E = t * q j i - q j j →
+      1 - q i k < C → t * (1 - q j k) < E → W k * (1 - q j k) * (q j i + r * (q j j + q j k - 1)) < W j * E * q j i →
+      W j * (q i i + q i j - 1) * (q j i + r * q j j) * (C * (1 - q j k) + E * (1 - q i k)) <
+        (1 - r) * (1 - q i k) * (W j * E * (q i j * q j i - q i i * q j j) + W k * (1 - q j k) * ((1 - q j k) * (q i i + r * q i j) - (1 - q i k) * (q j i + r * q j j))) →
+      IsLocallyRupert (Finset.univ.image x)
+
+end RightAngledTip
+
 end MinimalityExtra

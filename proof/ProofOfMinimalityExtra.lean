@@ -186,6 +186,7 @@ public import MinimalityExtra.HubInFront
 public import MinimalityExtra.TwoLargeCaps
 public import MinimalityExtra.SkewAxes
 public import MinimalityExtra.TipPiercing
+public import MinimalityExtra.RightAngledTip
 public import MinimalityExtra.TiltedRoof
 public import MinimalityExtra.LevelOnAPath
 public import MinimalityExtra.TiltedRoofCorner
@@ -2861,3 +2862,13 @@ theorem MinimalityExtra.sevenVertexNopertIsNotThin : MinimalityExtra.SevenVertex
 
 /-- info: 'MinimalityExtra.sevenVertexNopertIsNotThin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenVertexNopertIsNotThin
+
+-- Right angles at the tip.
+/-- info: 'MinimalityExtra.pointsOnThreeDiagonalsOfABoxAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pointsOnThreeDiagonalsOfABoxAreLocallyRupert
+
+/-- info: 'MinimalityExtra.twoSidesSlideNextToARightAngledTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSidesSlideNextToARightAngledTip
+
+/-- info: 'MinimalityExtra.sixTestsForRightAnglesAtTheTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixTestsForRightAnglesAtTheTip
