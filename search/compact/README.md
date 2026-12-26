@@ -19,8 +19,13 @@ Build: `../../get-cc-lib.sh`, then `make -j 8`; `make test` runs the unit tests.
 ./verify.exe solids/septopert.txt septopert.cert
 ```
 
-For the Septopert, level 0 gives about 212,000 bits, level 1 187,000 and level 2 178,000. A longer search can be stopped and continued with `-journal FILE`.
+For the Septopert, level 0 gives about 210,000 bits, level 1 185,000 and level 2 176,000. A longer search can be stopped and continued with `-journal FILE`.
 `-sample N` estimates the size of a certificate from N random parts.
+
+The vertices can be integers of any size; a solid with rational vertices is given by the numerators over the common denominator. The linear program sees such vertices
+with full double precision, and prefers short vectors: a witness that is much longer than necessary is lost when it is rounded.
+
+With `symmetry tetrahedral` there are 16 inequalities for the cell; see `SetSymmetry` in `solid.cc`.
 
 ## Local charts
 
