@@ -29,7 +29,7 @@
 
 using IntVec = std::array<int, 3>;
 
-// One of the definitions `specM`, ... in LocalCharts.lean, with its names.
+// One of the definitions `specM`, ... in SpecialCharts.lean, with its names.
 struct Family {
   std::string_view name;
   // The charts in Lean.
