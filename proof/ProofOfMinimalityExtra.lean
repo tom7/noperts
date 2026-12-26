@@ -109,7 +109,7 @@ public import MinimalityExtra.ScreenAxis
 public import MinimalityExtra.LevelLine
 public import MinimalityExtra.NineFacesRigid
 public import MinimalityExtra.NineFacesFar
-public import MinimalityExtra.NineFacesFarTables
+public import CompactNineFaces.Final
 public import MinimalityExtra.EightFacesRigid
 public import CompactSmall14.Final
 public import MinimalityExtra.QuadrilateralShadow
@@ -135,7 +135,7 @@ public import MinimalityExtra.TarskiSeidenberg
 public import MinimalityExtra.IntegerSolid
 public import CompactSmall8.Final
 public import MinimalityExtra.EightFaceNopert
-public import MinimalityExtra.EightFaceNopertFarTables
+public import CompactEightFaces.Final
 public import MinimalityExtra.CloseVertices
 public import MinimalityExtra.NearSix
 public import MinimalityExtra.PlateSolids
@@ -1396,28 +1396,13 @@ info: 'MinimalityExtra.septopertFamilyIsLocallyUnique_of_tables' depends on axio
 #guard_msgs in
 #print axioms MinimalityExtra.septopertFamilyIsLocallyUnique_of_tables
 
--- Noperts with nine faces. The hypothesis `NineFaces.FarTablesValid` is checked by the native program `checkNineFacesFar`.
-/--
-info: 'MinimalityExtra.NineFacesFar.nineFacesIsRobustNopert_of_farTables' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.NineFacesFar.nineFacesIsRobustNopert_of_farTables
-/--
-info: 'MinimalityExtra.NineFacesFar.nopertsWithNineFaces_of_farTables' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.NineFacesFar.nopertsWithNineFaces_of_farTables
-/--
-info: 'MinimalityExtra.NineFacesFar.existsNopertWithNineFaces_of_farTables' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.NineFacesFar.existsNopertWithNineFaces_of_farTables
+-- Noperts with nine faces.
+/-- info: 'CompactNineFaces.nineFacesIsRobustNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactNineFaces.nineFacesIsRobustNopert
+/-- info: 'CompactNineFaces.nopertsWithNineFaces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactNineFaces.nopertsWithNineFaces
+/-- info: 'CompactNineFaces.existsNopertWithNineFaces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactNineFaces.existsNopertWithNineFaces
 
 /-- info: 'MinimalityExtra.symmetricNopertsLieInCubes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.symmetricNopertsLieInCubes
@@ -1693,15 +1678,11 @@ theorem MinimalityExtra.perpendicularChordsAreRupert :
 /-- info: 'MinimalityExtra.isRupert_of_flat_five' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isRupert_of_flat_five
 
--- Noperts with eight faces. The hypothesis `EightFaceNopert.FarTablesValid` is checked by the native program `checkEightFaceNopertFar`.
-/--
-info: 'MinimalityExtra.EightFaceNopert.eightFacesIsRobustNopert_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EightFaceNopert.eightFacesIsRobustNopert_of_farTables
-/--
-info: 'MinimalityExtra.EightFaceNopert.nopertsWithEightFaces_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EightFaceNopert.nopertsWithEightFaces_of_farTables
+-- Noperts with eight faces.
+/-- info: 'CompactEightFaces.eightFacesIsRobustNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactEightFaces.eightFacesIsRobustNopert
+/-- info: 'CompactEightFaces.nopertsWithEightFaces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactEightFaces.nopertsWithEightFaces
 
 -- A robust Nopert with 8 vertices.
 /-- info: 'CompactSmall8.small8IsRobustNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/

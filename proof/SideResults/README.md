@@ -9,7 +9,7 @@ A program here reads tables that were found by a search. It does not trust them:
 checks them with compiled Lean code. (The Lean kernel proves that the check is
 sound, but it does not run the check itself.) At the end it prints what it has
 established: often a hypothesis of a theorem in `MinimalityExtra.lean`, such as
-`FarTablesValid`. The conclusion then follows from that theorem.
+`CubeTablesValid`. The conclusion then follows from that theorem.
 
 - Which solids close to a known nopert are noperts, too. This needs a sharper fact
   about the known solid: it fits into itself only in the trivial ways, even if the
@@ -17,7 +17,5 @@ established: often a hypothesis of a theorem in `MinimalityExtra.lean`, such as
   - a curve of noperts that ends at the snub cube: `checkSnubCubeCurveCap`
   - symmetry in a region of the Septopert's family: `checkSeptopertFamilyCubes`,
     `checkSeptopertFamilyWithin`
-- Noperts with few vertices or faces that stay noperts when they are changed a little:
-  `checkEightFaceNopertFar`, `checkNineFacesFar`
 - Solids with seven faces and a threefold axis are locally Rupert:
   `checkSevenFacesSymmetry`

@@ -13,7 +13,7 @@ defaultTargets = [
   # Chipped M18
   "CompactChippedM18",
   # Eight and nine faces
-  "checkEightFaceNopertFar", "checkNineFacesFar",
+  "CompactEightFaces", "CompactNineFaces",
   # Snub dodecahedron
   "CompactSnubDodecahedron",
   # Pentagonal hexecontahedron
@@ -131,8 +131,7 @@ globs = ["CompactSmall9.+"]
 name = "CompactSmall14"
 globs = ["CompactSmall14.+"]
 
-# Optional, and not in the default targets: compact kernel-checked proofs that two solids with eight and nine faces are robust noperts. The
-# certificates are made by search/compact.
+# Compact kernel-checked proofs that two solids with eight and nine faces are robust noperts. The certificates are made by search/compact.
 [[lean_lib]]
 name = "CompactEightFaces"
 globs = ["CompactEightFaces.+"]
@@ -253,24 +252,6 @@ buildType = "release"
 [[lean_lib]]
 name = "ChippedM18"
 globs = ["ChippedM18.+"]
-
-[[lean_lib]]
-name = "NineFaces"
-globs = ["NineFaces.+"]
-
-[[lean_exe]]
-name = "checkNineFacesFar"
-root = "SideResults.checkNineFacesFar"
-buildType = "release"
-
-[[lean_lib]]
-name = "EightFaceNopert"
-globs = ["EightFaceNopert.+"]
-
-[[lean_exe]]
-name = "checkEightFaceNopertFar"
-root = "SideResults.checkEightFaceNopertFar"
-buildType = "release"
 
 [[lean_exe]]
 name = "checkSevenFacesSymmetry"
