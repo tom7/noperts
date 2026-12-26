@@ -64,17 +64,41 @@ int FieldSearch::BestAxis(const ChartBox &box, bool try_halves) {
   return best_axis;
 }
 
-FieldTree FieldSearch::MakeTree(const ChartBox &box, int depth) {
+FieldTree FieldSearch::Split(const ChartBox &box, int axis, int depth,
+                             const FieldTree &start) {
+  const auto &[low, high] = box.Halves(axis);
+  const bool follow = start.kind == FieldTree::Kind::SPLIT;
+  FieldTree split = {.kind = FieldTree::Kind::SPLIT, .axis = axis};
+  split.halves.push_back(
+      MakeTree(low, depth + 1, follow ? start.halves[0] : FieldTree()));
+  split.halves.push_back(
+      MakeTree(high, depth + 1, follow ? start.halves[1] : FieldTree()));
+  return split;
+}
+
+FieldTree FieldSearch::MakeTree(const ChartBox &box, int depth,
+                                const FieldTree &start) {
   const std::optional<int> region = FindRegion(charts.field, chart, box);
   if (region.has_value()) {
     return FieldTree{.kind = FieldTree::Kind::SKIP, .region = region.value()};
   }
+  if (start.kind == FieldTree::Kind::SPLIT && depth < max_depth) {
+    return Split(box, start.axis, depth, start);
+  }
+  if (start.kind == FieldTree::Kind::LEAF &&
+      TestFieldLeaf(charts, chart, box, start.witness)) {
+    return FieldTree{.kind = FieldTree::Kind::LEAF, .witness = start.witness};
+  }
+
   const auto &[margin, witness] = leaves.Close(box);
   if (witness.has_value()) {
-    CHECK(TestFieldLeaf(charts, chart, box, witness.value())) << chart.name <<
+    if (TestFieldLeaf(charts, chart, box, witness.value())) {
+      return FieldTree{.kind = FieldTree::Kind::LEAF,
+                       .witness = witness.value()};
+    }
+    // The search doesn't know the other solids.
+    CHECK(!charts.more_vertices.empty()) << chart.name <<
       ": the search and the test don't agree.";
-    return FieldTree{.kind = FieldTree::Kind::LEAF,
-                     .witness = witness.value()};
   }
 
   // If only the rounding failed, the margins of the halves don't show whether
@@ -85,11 +109,7 @@ FieldTree FieldSearch::MakeTree(const ChartBox &box, int depth) {
     open_boxes.push_back(box);
     return FieldTree{.kind = FieldTree::Kind::OPEN};
   }
-  const auto &[low, high] = box.Halves(axis);
-  FieldTree split = {.kind = FieldTree::Kind::SPLIT, .axis = axis};
-  split.halves.push_back(MakeTree(low, depth + 1));
-  split.halves.push_back(MakeTree(high, depth + 1));
-  return split;
+  return Split(box, axis, depth, FieldTree());
 }
 
 static std::string BoxString(const ChartBox &box) {

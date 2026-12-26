@@ -9,6 +9,8 @@
 //   theta X               about this decimal number
 //   corner W0 W1 ...      D lines (see field-poly.h)
 //   vertex X Y Z          elements
+//   solid                 optional: begins the vertices of another solid, in
+//                         the same order (more_vertices in field-chart.h)
 //   basis X Y Z           three lines
 //   factors V Q S         only for Lean: FieldLeanForm in field-chart.h, with
 //                         0 or 1 for S

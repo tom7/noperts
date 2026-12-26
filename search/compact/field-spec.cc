@@ -262,7 +262,21 @@ struct SpecParser {
       result.field.corners.push_back(corner);
 
     } else if (key == "vertex") {
-      result.vertices.push_back(EvaluateVector({}, SplitList(value)));
+      vertices.push_back(SplitList(value));
+
+    } else if (key == "numbers") {
+      CHECK(numbers.empty()) << "Two lines `numbers`.";
+      numbers = SplitList(value);
+
+    } else if (key == "values") {
+      const std::vector<std::string> items = SplitList(value);
+      CHECK(!numbers.empty() && items.size() == numbers.size()) <<
+        "Expected " << numbers.size() << " values: " << value;
+      Names &solid = values.emplace_back();
+      for (size_t i = 0; i < items.size(); i++) {
+        CHECK(solid.try_emplace(numbers[i], items[i]).second) <<
+          numbers[i] << " is there twice.";
+      }
 
     } else if (key == "basis") {
       CHECK(num_basis < 3) << "Too many lines `basis`.";
@@ -301,6 +315,19 @@ struct SpecParser {
     }
   }
 
+  // The vertices, for each line `values`.
+  void SetVertices() {
+    CHECK(numbers.empty() || !values.empty()) << "No values for the numbers.";
+    if (values.empty()) values.emplace_back();
+    for (size_t i = 0; i < values.size(); i++) {
+      std::vector<FieldPolyVec> &solid =
+        i == 0 ? result.vertices : result.more_vertices.emplace_back();
+      for (const std::vector<std::string> &vertex : vertices) {
+        solid.push_back(EvaluateVector(values[i], vertex));
+      }
+    }
+  }
+
   FieldChart Chart(const ChartText &text) const {
     Names all = text.names;
     all.insert(names.begin(), names.end());
@@ -335,6 +362,9 @@ struct SpecParser {
   }
 
   FieldCharts result;
+  std::vector<std::vector<std::string>> vertices;
+  std::vector<std::string> numbers;
+  std::vector<Names> values;
   int num_basis = 0;
   Names names;
   std::vector<std::string> view, quaternion;
@@ -368,6 +398,7 @@ FieldCharts ParseFieldSpec(std::string_view contents) {
   }
   parser.result.field.Check();
   CHECK(parser.num_basis == 3) << "Expected three lines `basis`.";
+  parser.SetVertices();
   for (const ChartText &text : parser.charts) {
     parser.result.charts.push_back(parser.Chart(text));
   }

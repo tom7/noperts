@@ -235,9 +235,11 @@ Packer::Packer(const FieldCharts &charts, const FieldChart &chart) :
     }
     if (corner_size < sum) corner_size = sum;
   }
-  for (const FieldPolyVec &v : charts.vertices) {
-    const BigInt size = Size(v);
-    if (vertex_size < size) vertex_size = size;
+  for (const std::vector<FieldPolyVec> &solid : charts.AllVertices()) {
+    for (const FieldPolyVec &v : solid) {
+      const BigInt size = Size(v);
+      if (vertex_size < size) vertex_size = size;
+    }
   }
 
   BigInt largest(0);
@@ -523,10 +525,14 @@ static std::string LeanRegions(
 std::string FieldChartsForLean(const std::string &module_name,
                                const std::string &function,
                                const FieldCharts &charts) {
-  const std::string name_space = module_name.substr(0, module_name.find('.'));
+  const std::string name_space = module_name.substr(0, module_name.rfind('.'));
   std::string text = Util::Replace(
       Util::Replace(std::string(HEADER), "MODULE", module_name),
       "NAMESPACE", name_space);
+  // With several solids, the vertices of the others are the list `others`.
+  const bool one_solid = charts.more_vertices.empty();
+  const std::string_view property = one_solid ? "Ok" : "OkAll others";
+  const std::string_view proof = one_solid ? "ok_of_check" : "okAll_of_check";
   for (const FieldChart &chart : charts.charts) {
     CHECK(!chart.parameters.empty()) << chart.name << " has no parameters.";
     Packer packer(charts, chart);
@@ -541,11 +547,11 @@ std::string FieldChartsForLean(const std::string &module_name,
     }
 
     text += std::format("theorem {} : ({} {}\n"
-                        "    {}{}).Ok {} :=\n"
-                        "  Field.Chart.ok_of_check {} (by decide +kernel)\n\n",
+                        "    {}{}).{} {} :=\n"
+                        "  Field.Chart.{} {} (by decide +kernel)\n\n",
                         chart.name, function, arguments, packer.Dims(),
-                        LeanRegions(packer.Regions()), packer.RootBox(),
-                        packer.Tree().Hex());
+                        LeanRegions(packer.Regions()), property,
+                        packer.RootBox(), proof, packer.Tree().Hex());
   }
   text += std::format("end {}\n\nend\n", name_space);
   return text;

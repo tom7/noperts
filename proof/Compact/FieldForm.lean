@@ -71,6 +71,38 @@ theorem passage_scale {J : Type*} {V : J → Fin 3 → ℝ} {n u : Fin 3 → ℝ
   simp only [e1, e2, dotProduct_smul, smul_eq_mul, ← mul_add, mul_assoc]
   exact mul_lt_mul_of_pos_left hj (by positivity)
 
+/-- The vertices can have other indices. -/
+theorem passage_reindex {I J : Type*} {V : I → Fin 3 → ℝ} {W : J → Fin 3 → ℝ} {n u : Fin 3 → ℝ} {q : ℝ} (f : J → I) (hf : ∀ j, W j = V (f j)) (hs : Function.Surjective f)
+    (h : Passage V n q u) : Passage W n q u := by
+  obtain ⟨τ, hτ⟩ := h
+  refine ⟨τ, fun d hd hd0 j => ?_⟩
+  obtain ⟨i, hi⟩ := hτ d hd hd0 (f j)
+  obtain ⟨j', rfl⟩ := hs i
+  exact ⟨j', by rw [hf, hf]; exact hi⟩
+
+/-- A rotation about the third axis, by the angle with the cosine `c` and the sine `-s`. -/
+def rotz (c s : ℝ) (v : Fin 3 → ℝ) : Fin 3 → ℝ := ![c * v 0 + s * v 1, c * v 1 - s * v 0, v 2]
+
+/-- Solid, view and quaternion can be rotated together about the third axis. -/
+theorem passage_rotz {J : Type*} {V : J → Fin 3 → ℝ} {n u : Fin 3 → ℝ} {q c s : ℝ} (hcs : c ^ 2 + s ^ 2 = 1) (h : Passage V n q u) :
+    Passage (fun j => rotz c s (V j)) (rotz c s n) q (rotz c s u) := by
+  -- the rotation keeps the inner product, and `d` is the image of `d'`
+  have dot : ∀ a b, rotz c s a ⬝ᵥ rotz c s b = a ⬝ᵥ b := fun a b => by
+    simp only [rotz, dotProduct, Fin.sum_univ_three, Matrix.cons_val]; linear_combination (a 0 * b 0 + a 1 * b 1) * hcs
+  have inv : ∀ d, rotz c s (rotz c (-s) d) = d := fun d => by
+    funext i; fin_cases i <;> simp [rotz] <;> [linear_combination d 0 * hcs; linear_combination d 1 * hcs]
+  have qs : qsq q (rotz c s u) = qsq q u := by unfold qsq; rw [dot]
+  have tu : ∀ v, turn q (rotz c s u) (rotz c s v) = rotz c s (turn q u v) := fun v => by
+    unfold turn
+    rw [dot, dot]
+    funext i; fin_cases i <;> simp [rotz, crossProduct] <;> [ring; ring; exact .inl (by linear_combination (u 0 * v 1 - u 1 * v 0) * hcs)]
+  obtain ⟨τ, hτ⟩ := h
+  refine ⟨rotz c s τ, fun d hd hd0 i => ?_⟩
+  obtain ⟨d, rfl⟩ : ∃ d', rotz c s d' = d := ⟨_, inv d⟩
+  rw [dot] at hd
+  obtain ⟨j, hj⟩ := hτ d hd (fun h => hd0 (by rw [h]; funext i; fin_cases i <;> simp [rotz])) i
+  exact ⟨j, by rw [tu, qs, dot, dot, dot]; exact hj⟩
+
 /-! ### How to use a chart -/
 
 theorem in_box {den : V5 ℕ} {lo hi : V5 ℤ} {x : V5 ℝ} (h0 : (lo.x0 : ℝ) ≤ den.x0 * x.x0 ∧ (den.x0 : ℝ) * x.x0 ≤ hi.x0) (h1 : (lo.x1 : ℝ) ≤ den.x1 * x.x1 ∧ (den.x1 : ℝ) * x.x1 ≤ hi.x1)

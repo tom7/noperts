@@ -63,6 +63,8 @@ static void TestRoundTrip() {
   charts.charts[0].tree = {.kind = FieldTree::Kind::SPLIT, .axis = 1};
   charts.charts[0].tree.halves = {split, Leaf(3)};
   charts.charts[1].tree = Leaf(12);
+  charts.more_vertices = {charts.vertices, charts.vertices};
+  charts.more_vertices[1][2][0] = FieldPoly(5);
 
   const std::string text = FieldCertificateToString(charts);
   const FieldCharts copy = ParseFieldCertificate(text);
@@ -73,6 +75,10 @@ static void TestRoundTrip() {
   CHECK(copy.field.corners == field.corners);
   CHECK(copy.vertices.size() == 3);
   CHECK(copy.vertices[1][1] == Reduce(field, charts.vertices[1][1]));
+  CHECK(copy.more_vertices.size() == 2);
+  CHECK(copy.more_vertices[0] == copy.vertices);
+  CHECK(copy.more_vertices[1][1] == copy.vertices[1]);
+  CHECK(copy.more_vertices[1][2][0] == FieldPoly(5));
   CHECK(copy.basis == charts.basis);
   CHECK(copy.lean_form.view_factor == 3);
   CHECK(copy.lean_form == charts.lean_form);

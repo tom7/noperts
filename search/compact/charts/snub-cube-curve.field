@@ -1,0 +1,75 @@
+# The solids on a curve through the snub cube. With x = (w + 1)/(w - 1), take
+# the vertices of the snub cube with x, 1 and w instead of theta, 1 and theta^2.
+# For w = theta^2 this is the snub cube. All of these solids have the same ties,
+# at the view (w, 1, 0). It is perpendicular to the horizontal parts of the
+# vertices (1, -w, x) and (-1, w, x), and since x w = x + w + 1 it is parallel
+# to two sides of the square whose corners have the third coordinate w.
+#
+# Here the solids are rotated so that this view is (1, 0, 0). The coordinates in
+# the plane are (w a + b)/l and (w b - a)/l for the vertex (a, b, c), where
+# l^2 = w^2 + 1. They and c are sums of seven numbers, with x w replaced by
+# x + w + 1:
+#   xh, oh, wh, sh        x/l, 1/l, w/l, w^2/l
+#   xv, ov, wv            x, 1, w
+# For w near theta^2, 10000 times these numbers are a combination of the seven
+# lines below with positive weights. Each of these seven solids has the ties
+# too: four coordinates are 0, and there is a square with the third coordinate
+# wv whose sides are parallel to the axes.
+#
+# The charts are those of the snub cube, with 74/25 instead of the length of the
+# view (theta + 1, theta - 1, 0), which is 2.9607. The search from the start
+# takes too long here, so begin with the trees for snub-cube.field (the option
+# -start).
+
+# Rational numbers.
+field 1: 1
+theta 1
+corner 1
+
+numbers xh, oh, wh, sh, xv, ov, wv
+values 5219, 2834, 9589, 32441, 18392, 9999, 33829
+values 5213, 2840, 9589, 32441, 18392, 9999, 33829
+values 5213, 2834, 9595, 32441, 18392, 9999, 33829
+values 5213, 2834, 9589, 32447, 18392, 9999, 33829
+values 5213, 2834, 9589, 32441, 18398, 9999, 33829
+values 5213, 2834, 9589, 32441, 18392, 10005, 33829
+values 5213, 2834, 9589, 32441, 18392, 9999, 33835
+
+# In the order of ../solids/snub-cube.txt.
+vertex xh + 2*oh + wh, -xh + wh, -wv
+vertex xh + wh, -xh - wh, wv
+vertex -xh - wh, xh + wh, wv
+vertex -xh - 2*oh - wh, xh - wh, -wv
+vertex xh + oh + 2*wh, -xh + sh, ov
+vertex xh + oh, -xh - sh, -ov
+vertex -xh - oh, xh + sh, -ov
+vertex -xh - oh - 2*wh, xh - sh, ov
+vertex xh + wh, xh + wh, wv
+vertex -xh + wh, -xh - 2*oh - wh, -wv
+vertex xh - wh, xh + 2*oh + wh, -wv
+vertex -xh - wh, -xh - wh, wv
+vertex 2*wh, -oh + sh, -xv
+vertex 0, -oh - sh, xv
+vertex 0, oh + sh, xv
+vertex -2*wh, oh - sh, -xv
+vertex xh + sh, xh + oh, -ov
+vertex -xh + sh, -xh - oh - 2*wh, ov
+vertex xh - sh, xh + oh + 2*wh, ov
+vertex -xh - sh, -xh - oh, -ov
+vertex oh + sh, 0, xv
+vertex -oh + sh, -2*wh, -xv
+vertex oh - sh, 2*wh, -xv
+vertex -oh - sh, 0, xv
+
+basis 74, 0, 0
+basis 0, 74, 0
+basis 0, 0, 25
+
+# The view X + mu E + q Z, and the quaternion 1 + a X + b E + d Z.
+view 74/25, 74/25*mu, q
+quaternion 1, 74/25*a, 74/25*b, d
+view_factor 25
+quaternion_factor 25
+parameters mu, q; a, b, d
+
+include snub-cube-common.field

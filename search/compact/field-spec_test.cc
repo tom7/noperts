@@ -105,10 +105,32 @@ static void TestCharts() {
   CHECK(FieldPoly(3) * second.parameters[3].value == X(4));
 }
 
+// Several solids, which differ in two numbers.
+static void TestValues() {
+  std::string text = SPEC;
+  const size_t begin = text.find("vertex theta, 0, -1");
+  CHECK(begin != std::string::npos);
+  text.insert(begin, "vertex a + 2*b, -b, theta\n"
+              "numbers a, b\nvalues 1, 5\nvalues 2/3, 5\nvalues 1, 6\n");
+  const FieldCharts charts = ParseFieldSpec(text);
+  CHECK(charts.vertices.size() == 3);
+  CHECK(charts.vertices[0] == (FieldPolyVec{FieldPoly(11), FieldPoly(-5),
+                                            FieldPoly::Theta()}));
+  CHECK(charts.more_vertices.size() == 2);
+  CHECK(FieldPoly(3) * charts.more_vertices[0][0][0] == FieldPoly(32));
+  CHECK(charts.more_vertices[1][0][1] == FieldPoly(-6));
+  // The others don't have the numbers.
+  CHECK(charts.more_vertices[1][1] == charts.vertices[1]);
+  CHECK(charts.AllVertices().size() == 3);
+  CHECK(charts.AllVertices()[2] == charts.more_vertices[1]);
+  CHECK(ParseFieldSpec(SPEC).more_vertices.empty());
+}
+
 int main(int argc, char **argv) {
   ANSI::Init();
 
   TestHeader();
+  TestValues();
   TestCharts();
 
   Print("OK\n");

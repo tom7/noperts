@@ -130,7 +130,11 @@ theorem weights_pos : ∀ n, 0 < expected n * (36 + ∑ i, m i) - m n * ∑ i, e
   decide +kernel
 
 theorem size_close (P : C5Model) (n : Fin 36) : |size P n - expected n| ≤ 6 / 10 ^ 16 := by
-  have h : ∀ n, expected n = sign n * rationalVertices (place n).1 (place n).2 := by decide +kernel
+  have h : expected n = sign n * rationalVertices (place n).1 (place n).2 := by
+    unfold expected sign
+    split
+    · rw [abs_of_pos ‹_›]; simp
+    · rw [abs_of_nonpos (not_lt.mp ‹_›)]; simp
   have hs : |((sign n : ℤ) : ℝ)| = 1 := by unfold sign; split <;> norm_num
   rw [h, size]
   push_cast

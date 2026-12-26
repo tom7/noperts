@@ -199,6 +199,17 @@ static void TestText() {
   }
 }
 
+static void TestSeveralSolids() {
+  const FieldCharts charts =
+    ReadFieldCertificate("charts/snub-cube-curve.cert");
+  const std::string text = FieldChartsForLean("A.B.C", "chart", charts);
+  CHECK(text.find("public import A.B.C\n") != std::string::npos);
+  CHECK(text.find("namespace A.B\n") != std::string::npos);
+  CHECK(text.find(").OkAll others ") != std::string::npos);
+  CHECK(text.find("Field.Chart.okAll_of_check 0x") != std::string::npos);
+  CHECK(text.find(").Ok ") == std::string::npos);
+}
+
 int main(int argc, char **argv) {
   ANSI::Init();
 
@@ -206,6 +217,7 @@ int main(int argc, char **argv) {
   TestMultipliers();
   TestRegionWithTheta();
   TestText();
+  TestSeveralSolids();
 
   Print("OK\n");
   return 0;

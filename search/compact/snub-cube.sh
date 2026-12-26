@@ -1,7 +1,9 @@
 #!/bin/bash
-# Finds both certificates of the snub cube again, checks them, and writes
+# Finds the certificates of the snub cube again, checks them, and writes
 # proof/CompactSnubCube: the cover of all poses except for a region near its
-# ties, and the charts over the number field for this region.
+# ties, and the charts for this region. The charts are found for the exact snub
+# cube, over the number field; then their trees are tested for the seven rational
+# solids that have the solids on its curve between them. Lean only gets these.
 # Usage: ./snub-cube.sh [THREADS]
 set -e
 cd "$(dirname "$0")"
@@ -16,8 +18,13 @@ cert=work/snub-cube.cert
 ./write-lean.exe -remove -name CompactSnubCube -part 16384 -file 16384 \
   $solid $cert
 
-charts=charts/snub-cube
-./field-charts.exe -threads "$threads" -o $charts.cert $charts.field
-./field-verify.exe $charts.cert "$threads"
-./field-lean.exe CompactSnubCube.Tie chart $charts.cert \
+./field-charts.exe -threads "$threads" -o charts/snub-cube.cert \
+  charts/snub-cube.field
+./field-verify.exe charts/snub-cube.cert "$threads"
+
+curve=charts/snub-cube-curve
+./field-charts.exe -threads "$threads" -start charts/snub-cube.cert \
+  -o $curve.cert $curve.field
+./field-verify.exe $curve.cert "$threads"
+./field-lean.exe CompactSnubCube.Tie chart $curve.cert \
   > ../../proof/CompactSnubCube/Charts.lean
