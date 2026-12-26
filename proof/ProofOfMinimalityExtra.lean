@@ -176,6 +176,9 @@ public import MinimalityExtra.ParallelTrianglesBox
 public import MinimalityExtra.ParallelTrianglesSlideCloses
 public import MinimalityExtra.FreePentagon
 public import MinimalityExtra.ParallelTrianglesProducts
+public import MinimalityExtra.TwistedTriangles
+public import MinimalityExtra.DistortedTriangle
+public import MinimalityExtra.ContactScreen
 public import MinimalityExtra.HubInFront
 public import MinimalityExtra.TiltedRoof
 public import MinimalityExtra.RoofTiltedBack
@@ -2506,3 +2509,69 @@ theorem MinimalityExtra.solidNearKitePrismWithoutCornerIsRupert : MinimalityExtr
 
 /-- info: 'MinimalityExtra.tiltedBackRoofIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tiltedBackRoofIsLocallyRupert
+
+-- A tip and two triangles, the second one distorted.
+theorem MinimalityExtra.tipAndTwoTrianglesFaceReflectionIsRupert : MinimalityExtra.TipAndTwoTrianglesFaceReflectionIsRupert :=
+  fun _ _ _ _ _ _ _ _ _ hij hjk hik hli hs hd ho h1 h2 hp hν hX hY r1 r2 =>
+    MinimalityExtra.DistortedTriangle.isRupert_of_face_reflection hij hjk hik hli hs hd ho h1 h2 hp hν hX hY r1 r2
+
+theorem MinimalityExtra.tipAndTwoTrianglesEdgeReflectionIsRupert : MinimalityExtra.TipAndTwoTrianglesEdgeReflectionIsRupert :=
+  fun _ _ _ _ _ hij hjk hik hli hp hp' h0 h => MinimalityExtra.DistortedTriangle.isRupert_of_edge_reflection hij hjk hik hli hp hp' h0 h
+
+theorem MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned : MinimalityExtra.TipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned :=
+  fun _ _ hli hp hp' h0 h1 h2 hr hc hN => MinimalityExtra.DistortedTriangle.symmetric_or_turned hli hp hp' h0 h1 h2 hr hc hN
+
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesFaceReflectionIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoTrianglesFaceReflectionIsRupert
+
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesEdgeReflectionIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoTrianglesEdgeReflectionIsRupert
+
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned
+
+theorem MinimalityExtra.tipAndTwoParallelPlanesInequalities : MinimalityExtra.TipAndTwoParallelPlanesInequalities := by
+  intro p q n i j k hij hjk hik hli H T T' hD hn hN
+  obtain ⟨h1, h2, h3⟩ := MinimalityExtra.TwistedTriangles.rows_of_matrix hij hjk hik hli H T T' hD hN
+  exact ⟨h1, h2, h3 n hn⟩
+
+theorem MinimalityExtra.tipAndTurnedTriangleIsLocallyRupertOrParallel : MinimalityExtra.TipAndTurnedTriangleIsLocallyRupertOrParallel :=
+  fun _ _ _ _ _ hij hjk hik hli H T₀ T₁ T₂ h₀ h₁ h₂ hN => MinimalityExtra.TwistedTriangles.undistorted_of_matrix hij hjk hik hli H T₀ T₁ T₂ h₀ h₁ h₂ hN
+
+theorem MinimalityExtra.tipAndTurnedTriangleIsRupertOrSymmetric : MinimalityExtra.TipAndTurnedTriangleIsRupertOrSymmetric :=
+  fun _ _ _ _ _ hij hjk hik hli H T₀ T₁ T₂ h₀ h₁ h₂ hN => MinimalityExtra.TwistedTriangles.symmetric_of_matrix hij hjk hik hli H T₀ T₁ T₂ h₀ h₁ h₂ hN
+
+theorem MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetric : MinimalityExtra.TipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetric := by
+  intro p q hli hp hp' h0 h1 hs h2 hr hc hN
+  -- the diagonal coefficient is the smallest one in its column, too, by the first and the third inequality
+  have hd : ∀ i j, i ≠ j → q j j < q i j := fun i j hij =>
+    MinimalityExtra.TwistedTriangles.diag_lt h0 h1 (fun i j k a b c => ⟨(h2 i j k a b c).1, (h2 i j k a b c).2.2⟩) hij
+  have H : MinimalityExtra.TwoTrianglesInParallelPlanes q := ⟨h0, hd, hs, hr, fun i j k a b c => (h2 i j k a b c).1⟩
+  have T := fun i j k a b c => (h2 i j k a b c).2.2
+  rcases MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned p q hli hp hp' h0 h1 (fun i j k a b c => ⟨(h2 i j k a b c).1, (h2 i j k a b c).2.1⟩) hr hc hN with h | h | h
+  · exact h
+  · have := MinimalityExtra.tipAndTurnedTriangleIsLocallyRupertOrParallel p q 1 0 2 (by decide) (by decide) (by decide) hli H (T _ _ _ (by decide) (by decide) (by decide))
+      (T _ _ _ (by decide) (by decide) (by decide)) (T _ _ _ (by decide) (by decide) (by decide)) (h 0).2.le (h 2).2.le (h 1).2.le fun h => hN h.isRupert
+    exact absurd this.1 (h 0).2.ne
+  · have := MinimalityExtra.tipAndTurnedTriangleIsLocallyRupertOrParallel p q 0 1 2 (by decide) (by decide) (by decide) hli H (T _ _ _ (by decide) (by decide) (by decide))
+      (T _ _ _ (by decide) (by decide) (by decide)) (T _ _ _ (by decide) (by decide) (by decide)) (h 0).2.le (h 1).2.le (h 2).2.le fun h => hN h.isRupert
+    exact absurd this.1 (h 0).2.ne
+
+/-- info: 'MinimalityExtra.tipAndTwoParallelPlanesInequalities' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoParallelPlanesInequalities
+
+/-- info: 'MinimalityExtra.tipAndTurnedTriangleIsLocallyRupertOrParallel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTurnedTriangleIsLocallyRupertOrParallel
+
+/-- info: 'MinimalityExtra.tipAndTurnedTriangleIsRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTurnedTriangleIsRupertOrSymmetric
+
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetric
+
+-- Three contacts that agree only on the screen.
+theorem MinimalityExtra.copyWithContactsOnTheScreenIsRupert : MinimalityExtra.CopyWithContactsOnTheScreenIsRupert :=
+  fun _ hV _ hT _ _ _ _ _ _ _ _ hw h0 h1 h2 h11 h12 h22 hD h => MinimalityExtra.ContactScreen.isRupert_of_screen_contacts_image hT hV hw h0 h1 h2 h11 h12 h22 hD h
+
+/-- info: 'MinimalityExtra.copyWithContactsOnTheScreenIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.copyWithContactsOnTheScreenIsRupert

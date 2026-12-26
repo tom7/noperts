@@ -7233,6 +7233,24 @@ def CopyWithContactsInATriangleIsRupert : Prop :=
     p₀ ∈ convexHull ℝ (V : Set ℝ³) → p₁ ∈ convexHull ℝ (V : Set ℝ³) → p₂ ∈ convexHull ℝ (V : Set ℝ³) → ¬ Collinear ℝ {p₀, p₁, p₂} →
     (∀ x ∈ V, g x ∈ convexHull ℝ {p₀, p₁, p₂} ∨ ∃ t : ℝ, g x + t • w ∈ interior (convexHull ℝ (V : Set ℝ³))) → IsRupert V
 
+/-- **A passage with three contacts on the screen.** `T V` is a congruent copy of the solid `V`, for example a mirror image or `V` itself. Look at the solid along `u` and at the copy along `w`, where `u` and `w` have the same length. Let `c₀ c₁ c₂` be a
+triangle of the solid, and `s₀ s₁ s₂` a triangle in space, such that the shadows of the two triangles are congruent (the three equations). Move the shadow of the copy so that each `sᵢ` is seen at the place of `cᵢ`. If each vertex of the copy is in the
+triangle `s₀ s₁ s₂` or then strictly inside the shadow of `V`, and if the depths of the two triangles are independent (`≠`), then `V` is Rupert.
+
+In `CopyWithContactsInATriangleIsRupert` the points `cᵢ` and `sᵢ` have the same place in space. Here they only have the same place on the screen. The two triangles do not have to be congruent.
+
+Why: Turn the copy a little about an axis parallel to the screen, tilt the view of the solid a little, and move the copy a little. To first order, a contact moves on the screen by a vector times its depth in the copy, minus a vector times its depth in the solid,
+plus a translation. Since the depths are independent, one can choose these three vectors so that each of the three contacts moves in any given direction, for example into the interior. All other vertices stay strictly inside. -/
+def CopyWithContactsOnTheScreenIsRupert : Prop :=
+  ∀ (V : Finset ℝ³), (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → ∀ T : ℝ³ → ℝ³, Isometry T → ∀ u w c₀ c₁ c₂ s₀ s₁ s₂ : ℝ³, ⟪w, w⟫ = ⟪u, u⟫ →
+    c₀ ∈ convexHull ℝ (V : Set ℝ³) → c₁ ∈ convexHull ℝ (V : Set ℝ³) → c₂ ∈ convexHull ℝ (V : Set ℝ³) →
+    ⟪u, u⟫ * ⟪c₁ - c₀, c₁ - c₀⟫ - ⟪u, c₁ - c₀⟫ ^ 2 = ⟪u, u⟫ * ⟪s₁ - s₀, s₁ - s₀⟫ - ⟪w, s₁ - s₀⟫ ^ 2 →
+    ⟪u, u⟫ * ⟪c₁ - c₀, c₂ - c₀⟫ - ⟪u, c₁ - c₀⟫ * ⟪u, c₂ - c₀⟫ = ⟪u, u⟫ * ⟪s₁ - s₀, s₂ - s₀⟫ - ⟪w, s₁ - s₀⟫ * ⟪w, s₂ - s₀⟫ →
+    ⟪u, u⟫ * ⟪c₂ - c₀, c₂ - c₀⟫ - ⟪u, c₂ - c₀⟫ ^ 2 = ⟪u, u⟫ * ⟪s₂ - s₀, s₂ - s₀⟫ - ⟪w, s₂ - s₀⟫ ^ 2 →
+    ⟪u, c₁ - c₀⟫ * ⟪w, s₂ - s₀⟫ ≠ ⟪u, c₂ - c₀⟫ * ⟪w, s₁ - s₀⟫ →
+    (∀ x ∈ V, T x ∈ convexHull ℝ {s₀, s₁, s₂} ∨ ∃ l m k : ℝ, T x = s₀ + l • (s₁ - s₀) + m • (s₂ - s₀) + k • w ∧
+      ∃ t : ℝ, c₀ + l • (c₁ - c₀) + m • (c₂ - c₀) + t • u ∈ interior (convexHull ℝ (V : Set ℝ³))) → IsRupert V
+
 /-- **A chord and two further vertices.** Let `M` be the middle of a chord with the ends `M + C` and `M - C`, and let `M + t` and `M + a` be two more vertices, such that `C`, `t`, `a` are linearly
 independent. Project `C` to the plane spanned by `t` and `a`. Suppose that the foot is `d • (r • t + a)` with `0 < r` and `d ≠ 0`. Write each remaining vertex as
 `M + l • t + m • (r • t + a) + j • C`. If `-r (1 - |j|) < l < 1 - |j|` for all of them, then the solid is Rupert. There is no condition on `m`.
@@ -7540,6 +7558,101 @@ def TwoParallelTrianglesAreRupertOrSymmetric : Prop :=
   ∀ (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m : ℝ), LinearIndependent ℝ p → 0 < m → (∀ i, m < h i ∧ h i < 1) → 1 + m < h 0 + h 1 + h 2 →
     ¬ IsRupert (twoParallelTriangles p h m) →
     (h 0 = h 1 ∧ h 1 = h 2) ∧ (‖p 0‖ = ‖p 1‖ ∧ ‖p 1‖ = ‖p 2‖) ∧ ⟪p 0, p 1⟫ = ⟪p 1, p 2⟫ ∧ ⟪p 1, p 2⟫ = ⟪p 0, p 2⟫
+
+/-- A tip `0`, a triangle `p 0`, `p 1`, `p 2`, and three more points `∑ j, q i j • p j`. -/
+noncomputable def tipAndTwoTriangles (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) : Finset ℝ³ := {0, p 0, p 1, p 2} ∪ Finset.univ.image fun i => ∑ j, q i j • p j
+
+/-- Conditions for the coefficients of the second triangle in `tipAndTwoTriangles`. Write `A i = ∑ j, q i j • p j`. The coefficients are positive, and in each column the diagonal one is the smallest:
+Among the three `A l`, the point `A i` is the closest one to the face `0`, `p j`, `p k`. This gives the face `p j`, `p k`, `A i`. The row sums are equal and larger than `1`: The planes of the two triangles are parallel, and the second one is farther from the tip.
+By the last inequality, the plane through `p i`, `A j`, `A k` meets the rays from `0` through `p j` and `p k`.
+
+The solids `twoParallelTriangles p h m` with `0 < m < h i < 1` and `1 + m < h 0 + h 1 + h 2` satisfy these conditions. The second triangle can be distorted: No side has to be parallel to a side of the first triangle. -/
+def TwoTrianglesInParallelPlanes (q : Fin 3 → Fin 3 → ℝ) : Prop :=
+  (∀ i, 0 < q i i) ∧ (∀ i j, i ≠ j → q j j < q i j) ∧ 1 < ∑ j, q 0 j ∧ (∀ i j, ∑ l, q i l = ∑ l, q j l) ∧
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → q k k * (1 - q j i) < q j k * (1 - q k i)
+
+/-- **A tip and two triangles in parallel planes: three inequalities.** The side from `A j` to `A i` of the second triangle is parallel to `p i - p j` exactly if `q i k = q j k`. Suppose that `q j k ≤ q i k`. Let `N = ∑ m, n m • p m` be the vector
+that has the inner product `1` with all three `p l`. It is perpendicular to the planes of the two triangles. If the solid is not locally Rupert, then the three inequalities hold. The lengths and the angles are arbitrary.
+The two inequalities `q i i * q k j < q i j * q k i` and `q j j * q k i < q j i * q k j` say that along `p k` the points `A i`, `A k`, `A j` are seen from the tip in this order. If `q i k = q j k`, then `p i - p j` is perpendicular to `p k`.
+
+Why: The first two inequalities come from the views along `p i - p j` and along the side from `A i` to `A j`: If `p k` is lower than the tip there, then a small tilt gives one hill (`OneHillNextToAViewIsLocallyRupert`). So
+there is a direction between these two in which `p k` is as high as the tip. Tilt this view a little, so that `p k` is higher than the tip. The outline is `0`, `p j`, `A k`, `A i`, `p k`. If `A k` is higher than `p k`, then `A i` is higher, too,
+and `FreePentagonIsLocallyRupert` applies. The third inequality says that `A k` is not higher. -/
+def TipAndTwoParallelPlanesInequalities : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (n : Fin 3 → ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k → LinearIndependent ℝ p → TwoTrianglesInParallelPlanes q →
+    q i i * q k j < q i j * q k i → q j j * q k i < q j i * q k j → q j k ≤ q i k → (∀ l, ⟪∑ m, n m • p m, p l⟫ = 1) → ¬ IsLocallyRupert (tipAndTwoTriangles p q) →
+    0 ≤ ⟪p i, p k⟫ - ⟪p j, p k⟫ ∧ (⟪p i, p k⟫ - ⟪p j, p k⟫) * (q j i - q i i) ≤ (q i k - q j k) * (‖p k‖ ^ 2 - ⟪p j, p k⟫) ∧ q k j * n i ≤ q k i * n j
+
+/-- **A tip and two triangles in parallel planes: the second triangle is turned in one sense.** Take the indices in the cyclic order `i`, `j`, `k`, and suppose that the three differences `q i k - q j k`, `q j i - q k i`, `q k j - q i j` are not negative.
+They can have any size, and the lengths and the angles are arbitrary. If the solid is not locally Rupert, then the three differences are zero, so the solid is one of the `twoParallelTriangles`.
+
+Why: By the first inequality of `TipAndTwoParallelPlanesInequalities` the products satisfy `⟪p j, p k⟫ ≤ ⟪p i, p k⟫`, `⟪p k, p i⟫ ≤ ⟪p j, p i⟫`, and `⟪p i, p j⟫ ≤ ⟪p k, p j⟫`, so they are equal. Now multiply the third inequality for the three pairs.
+The lengths cancel, and `q k j * q i k * q j i ≤ q k i * q i j * q j k` remains. But each factor on the left is at least as large as one on the right. -/
+def TipAndTurnedTriangleIsLocallyRupertOrParallel : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k → LinearIndependent ℝ p → TwoTrianglesInParallelPlanes q →
+    q i i * q k j < q i j * q k i → q j j * q i k < q j k * q i j → q k k * q j i < q k i * q j k → q j k ≤ q i k → q k i ≤ q j i → q i j ≤ q k j →
+    ¬ IsLocallyRupert (tipAndTwoTriangles p q) → q j k = q i k ∧ q k i = q j i ∧ q i j = q k j
+
+/-- **A tip and two triangles in parallel planes: uniqueness of the family of the Septopert, if the second triangle is turned in one sense.** The hypotheses are those of `TipAndTurnedTriangleIsLocallyRupertOrParallel`. If the solid is not Rupert,
+then it is in the family of the Septopert.
+
+Why: By `TipAndTurnedTriangleIsLocallyRupertOrParallel` the sides of the two triangles are parallel, and `TwoParallelTrianglesAreRupertOrSymmetric` applies. -/
+def TipAndTurnedTriangleIsRupertOrSymmetric : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k → LinearIndependent ℝ p → TwoTrianglesInParallelPlanes q →
+    q i i * q k j < q i j * q k i → q j j * q i k < q j k * q i j → q k k * q j i < q k i * q j k → q j k ≤ q i k → q k i ≤ q j i → q i j ≤ q k j →
+    ¬ IsRupert (tipAndTwoTriangles p q) →
+    (∃ x z, ∀ l m, q l m = if l = m then z else x) ∧ (‖p i‖ = ‖p j‖ ∧ ‖p j‖ = ‖p k‖) ∧ ⟪p i, p j⟫ = ⟪p j, p k⟫ ∧ ⟪p j, p k⟫ = ⟪p i, p k⟫
+
+/-- **A tip and two parallel triangles of any shape: a reflection with the contacts `p 0`, `p 1`, `p 2`.** Write `A i = ∑ j, q i j • p j`. The second triangle `A 0`, `A 1`, `A 2` can be distorted, but its plane is parallel to the plane of the `p i`: The row sums of `q`
+have one value `1 + R`. In each column the diagonal coefficient is the smallest one. Suppose that `p i` and `p j` have the same distance from `p k`. The lengths of `p i` and `p j` can be different. If the last two
+inequalities hold, then the solid is Rupert.
+
+For `0 ≤ X` the two inequalities imply `X < Y`, that is `q i i < q j j + R ν`. So `A j` is farther from the side opposite `p j` than `A i` from the side opposite `p i`, with a correction for the place of the tip. The smaller `X` is, the weaker are the two inequalities.
+
+Why: If `X < 0`, then the diagonal coefficients are large, and there is a view between the three `p i` whose shadow is the triangle `p 0`, `p 1`, `p 2`. Otherwise reflect the solid in the plane through `p k` and the middle of `p i` and `p j`
+that is perpendicular to `p j - p i`. This exchanges `p i` and `p j`, and moves the tip by `ν (p j - p i)`. Take the view where the images of `A i` and `A k` are just inside the triangle of the `p i`, next to the side opposite `p j`
+and to the side opposite `p k`. Then the tip is hidden, `A i` sticks out over the side from `p j` to `p k` by `Y`, and the image of `A j` sticks out by `X`. The two inequalities say that it is in the triangle `p j`, `p k`, `A i`.
+The contacts are the three `p i` (`CopyWithContactsInATriangleIsRupert`). -/
+def TipAndTwoTrianglesFaceReflectionIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R ν X Y : ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k → LinearIndependent ℝ p →
+    (∀ l, ∑ m, q l m = 1 + R) → (∀ l, 0 < q l l) → (∀ l m, l ≠ m → q m m < q l m) → q i k < 1 + q k k → q k i < 1 + q i i →
+    ‖p i - p k‖ = ‖p j - p k‖ → ν * ‖p j - p i‖ ^ 2 = ‖p j‖ ^ 2 - ‖p i‖ ^ 2 →
+    X = R - (q 0 0 + q 1 1 + q 2 2) → Y = X + q j j - q i i + R * ν →
+    X * (q i j - q i i + R * ν) < Y * (q j i - q i i) → X * (q i k - q k k) < Y * (q j k - q k k) → IsRupert (tipAndTwoTriangles p q)
+
+/-- **A tip and two triangles: a reflection with the contacts `0`, `p j`, `p k`.** Suppose that `p i` and `p j` have the same length and the same product with `p k`. Write `A l = ∑ m, q l m • p m`. Seen along `p i`, the solid has the corners
+`0`, `p j`, `A i`, `p k`. In the coordinates `p j`, `p k` of the screen, `A i` is at `(q i j, q i k)`. Reflect the solid so that `p i` and `p j` are exchanged. The image of `A l` is at `(q l i, q l k)`. If these three points are strictly inside the
+quadrilateral, then the solid is Rupert. The two triangles can be in any planes. For `l = i` the condition only says `q i i < q i j` and `q i k < 1`.
+
+Why: Tilt the view a little, so that the image of `p j`, which is hidden behind the tip, moves into the interior. The contacts are `0`, `p j`, `p k` (`CopyWithContactsInATriangleIsRupert`). -/
+def TipAndTwoTrianglesEdgeReflectionIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k → LinearIndependent ℝ p → ‖p i‖ = ‖p j‖ → ⟪p i, p k⟫ = ⟪p j, p k⟫ → 0 < q i j →
+    (∀ l, 0 < q l i ∧ 0 < q l k ∧ q l k * (1 - q i j) < q i k * (1 - q l i) ∧ q l i * (1 - q i k) < q i j * (1 - q l k)) → IsRupert (tipAndTwoTriangles p q)
+
+/-- **A symmetric tip and two parallel triangles, with equal column sums.** The three `p i` have the same length and the same angles. The row sums of `q` are equal, so that the two triangles are parallel, and the column sums are equal too.
+The other conditions hold for the solids of the family of the Septopert, and for all solids close to them: `0 < q i i < q i j < 1`, and seen along `p j`, the vertex `∑ m, q k m • p m` is strictly inside the quadrilateral `0`, `p i`, `∑ m, q j m • p m`, `p k`.
+If such a solid is not Rupert, then it is in the family of the Septopert, or the second triangle is turned in one sense: the three differences `q i (i + 1) - q (i + 1) i` have one sign and the three differences
+`q i (i + 2) - q (i + 1) (i + 2)` have the other one. The second case is not excluded here.
+
+Why: Since the row sums and the column sums are equal, the three differences `q i (i + 1) - q (i + 1) i` are equal. If one of the differences `q i (i + 2) - q (i + 1) (i + 2)` has the same sign, or if one of the two numbers is zero and the other one is not, then
+`TipAndTwoTrianglesEdgeReflectionIsRupert` applies to `i`, `i + 1` or to `i + 1`, `i`: One of the two quadrilaterals contains the other one. If all differences are zero, then the solid is symmetric. -/
+def TipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ), LinearIndependent ℝ p → (∀ i j, ‖p i‖ = ‖p j‖) → (∀ i j k, i ≠ j → j ≠ k → i ≠ k → ⟪p i, p k⟫ = ⟪p j, p k⟫) →
+    (∀ i, 0 < q i i) → (∀ i j, i ≠ j → q i i < q i j ∧ q i j < 1) →
+    (∀ i j k, i ≠ j → j ≠ k → i ≠ k → q k k * (1 - q j i) < q j k * (1 - q k i) ∧ q k i * (1 - q j k) < q j i * (1 - q k k)) →
+    (∀ i j, ∑ l, q i l = ∑ l, q j l) → (∀ i j, ∑ l, q l i = ∑ l, q l j) → ¬ IsRupert (tipAndTwoTriangles p q) →
+    (∃ x z, ∀ i j, q i j = if i = j then z else x) ∨ (∀ i, q (i + 1) i < q i (i + 1) ∧ q i (i + 2) < q (i + 1) (i + 2)) ∨
+      ∀ i, q i (i + 1) < q (i + 1) i ∧ q (i + 1) (i + 2) < q i (i + 2)
+
+/-- **A symmetric tip and two parallel triangles, with equal column sums: uniqueness.** The hypotheses are those of `TipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned`, and two more: The row sums are larger than `1`, and
+`q i i * q k j < q i j * q k i`, that is, along `p k` the points `∑ m, q i m • p m` and `∑ m, q k m • p m` are seen from the tip in the same order as for the solids of the family. If the solid is not Rupert, then it is in the family of the Septopert.
+
+Why: `TipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned` leaves the case that the second triangle is turned in one sense. This case is `TipAndTurnedTriangleIsLocallyRupertOrParallel`. -/
+def TipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetric : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ), LinearIndependent ℝ p → (∀ i j, ‖p i‖ = ‖p j‖) → (∀ i j k, i ≠ j → j ≠ k → i ≠ k → ⟪p i, p k⟫ = ⟪p j, p k⟫) →
+    (∀ i, 0 < q i i) → (∀ i j, i ≠ j → q i i < q i j ∧ q i j < 1) → 1 < ∑ j, q 0 j →
+    (∀ i j k, i ≠ j → j ≠ k → i ≠ k → q k k * (1 - q j i) < q j k * (1 - q k i) ∧ q k i * (1 - q j k) < q j i * (1 - q k k) ∧ q i i * q k j < q i j * q k i) →
+    (∀ i j, ∑ l, q i l = ∑ l, q j l) → (∀ i j, ∑ l, q l i = ∑ l, q l j) → ¬ IsRupert (tipAndTwoTriangles p q) → ∃ x z, ∀ i j, q i j = if i = j then z else x
 
 end TwoParallelTriangles
 
