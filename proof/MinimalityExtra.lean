@@ -643,42 +643,6 @@ section TestPairs
 
 open Matrix
 
-/-- **Angle lemma (Lemma 13.2).** Two tests can have failures that exclude each other. A failure of
-the first rim orders its depths, and if `u₂` lies in the cone of differences that this order makes
-positive, the failure fixes the sign of the `G`-inner product of `u₁` and `u₂`. If every failure of
-the second rim fixes the opposite sign, the two cannot happen at one metric, because `G` is
-symmetric. So at every metric with distinct depths on both rims, one of the two is unimodal.
-
-In the formula a failure is any injective sequence `z` that is not cyclically unimodal, and the cone
-is spanned by the differences `x h - x l` with `z l < z h`. The formula spells out
-`IsCyclicUnimodal`. -/
-def AngleLemma : Prop :=
-  ∀ {k₁ k₂ : ℕ} [NeZero k₁] [NeZero k₂] (x₁ : ZMod k₁ → Fin 3 → ℝ) (x₂ : ZMod k₂ → Fin 3 → ℝ)
-    (u₁ u₂ : Fin 3 → ℝ), u₁ ≠ 0 → u₂ ≠ 0 →
-    (∀ (z₁ : ZMod k₁ → ℝ) (z₂ : ZMod k₂ → ℝ),
-      Function.Injective z₁ → ¬ (Function.Injective z₁ ∧
-        (Finset.univ.filter (fun i : ZMod k₁ => z₁ (i - 1) < z₁ i ∧ z₁ (i + 1) < z₁ i)).card = 1) →
-      Function.Injective z₂ → ¬ (Function.Injective z₂ ∧
-        (Finset.univ.filter (fun i : ZMod k₂ => z₂ (i - 1) < z₂ i ∧ z₂ (i + 1) < z₂ i)).card = 1) →
-      ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧
-        (∃ c : ZMod k₁ × ZMod k₁ → ℝ, (∀ q, 0 ≤ c q) ∧
-          ε • u₂ = ∑ q ∈ Finset.univ.filter (fun q : ZMod k₁ × ZMod k₁ => z₁ q.2 < z₁ q.1),
-            c q • (x₁ q.1 - x₁ q.2)) ∧
-        (∃ c : ZMod k₂ × ZMod k₂ → ℝ, (∀ q, 0 ≤ c q) ∧
-          -ε • u₁ = ∑ q ∈ Finset.univ.filter (fun q : ZMod k₂ × ZMod k₂ => z₂ q.2 < z₂ q.1),
-            c q • (x₂ q.1 - x₂ q.2))) →
-    ∀ G : Matrix (Fin 3) (Fin 3) ℝ, G.PosDef →
-      Function.Injective (fun i => (G *ᵥ u₁) ⬝ᵥ x₁ i) →
-      Function.Injective (fun i => (G *ᵥ u₂) ⬝ᵥ x₂ i) →
-      (Function.Injective (fun i => (G *ᵥ u₁) ⬝ᵥ x₁ i) ∧
-        (Finset.univ.filter (fun i : ZMod k₁ =>
-          (G *ᵥ u₁) ⬝ᵥ x₁ (i - 1) < (G *ᵥ u₁) ⬝ᵥ x₁ i ∧
-          (G *ᵥ u₁) ⬝ᵥ x₁ (i + 1) < (G *ᵥ u₁) ⬝ᵥ x₁ i)).card = 1) ∨
-      (Function.Injective (fun i => (G *ᵥ u₂) ⬝ᵥ x₂ i) ∧
-        (Finset.univ.filter (fun i : ZMod k₂ =>
-          (G *ᵥ u₂) ⬝ᵥ x₂ (i - 1) < (G *ᵥ u₂) ⬝ᵥ x₂ i ∧
-          (G *ᵥ u₂) ⬝ᵥ x₂ (i + 1) < (G *ᵥ u₂) ⬝ᵥ x₂ i)).card = 1)
-
 /-- The depth functionals at which a test with view `u` fails with the pattern `W`, where `W` is the
 set of differences that the pattern makes positive. A depth functional is also positive on its own
 view. -/
@@ -695,8 +659,8 @@ def InvisibilitySign : Prop :=
 /-- **Two invisible failures exclude each other (Lemma V (b)).** Suppose the pattern of each test
 is invisible along the view of the other. If one functional of each fail cone is chosen and they
 give opposite signs on the other test's view, then at no metric do both tests fail. By invisibility
-the chosen functionals speak for their whole cones. This is the angle lemma in the language of fail
-cones. -/
+the chosen functionals speak for their whole cones. For all views with a given outline, see
+`TwoOutlinesWithOppositeTurnsAreLocallyRupert`. -/
 def InvisibilitySignPair : Prop :=
   ∀ (W₁ W₂ : Set (Fin 3 → ℝ)) (u₁ u₂ : Fin 3 → ℝ),
     (∀ φ ∈ FailCone W₁ u₁, φ ⬝ᵥ u₂ ≠ 0) →
@@ -5721,6 +5685,62 @@ def FlatOutlineIsLocallyRupert : Prop :=
     Coplanar ℝ (Set.range fun i => x (r i)) → IsLocallyRupert (Finset.univ.image x)
 
 end PentagonalOutlines
+
+section PairOfOutlines
+
+open scoped RealInnerProductSpace in
+/-- **Three consecutive corners of an outline.** Let `r 0, r 1, …` be the outline of a view `u`, with any number of corners. For three consecutive corners, `b i` is a linear function of the view: `b i u` is twice the signed area of
+the triangle of `r i`, `r (i + 1)`, `r (i + 2)` on the screen, times the length of `u`. The outline is convex, so all `b i u` have the same sign. Let `z` be any vector such that no `b i z` has the opposite sign.
+If the solid is not locally Rupert, then the angle between `u` and `z` is acute (for `z ≠ 0`), and it is at most 90 degrees if `u` is only a limit of such views.
+
+The vector `z` does not have to be a view with this outline. There is no other condition: The outline may have parallel sides, and corners may have equal heights.
+
+Why: Suppose that `⟪u, z⟫ < 0`. Then a view `y` strictly between `u` and `z` is perpendicular to `u`. On the way from `u` to `y` all `b i` keep their sign, so the shadow of the closed path `r 0, r 1, …` remains strictly convex.
+(It changes continuously, so it cannot wind around twice.) But the height `⟪u, x⟫` does not change in the direction `y`. So it is a linear function on the screen of `y`, and a linear function on a strictly convex polygon has one hill.
+Therefore the view `u` has one hill. If `⟪u, z⟫ = 0`, move `u` a little.
+
+Compare `ClosedCellQ4`: For four corners, it says that four differences of corners have the same sign on all views with this outline. Here the number of corners is arbitrary. -/
+def ConsecutiveCornersOfAnOutline : Prop :=
+  ∀ (n k : ℕ) (x : Fin n → ℝ³) (r : Fin (k + 3) → Fin n), Function.Injective r → ¬ IsLocallyRupert (Finset.univ.image x) →
+    let b := fun i => det3 (x (r (i + 1)) - x (r i)) (x (r (i + 2)) - x (r (i + 1)))
+    ∀ z : ℝ³, (∀ u, HasOutline x u r → (∀ i, 0 ≤ b i u * b i z) → z ≠ 0 → 0 < ⟪u, z⟫) ∧
+      ∀ u ∈ closure {u | HasOutline x u r ∧ ∀ i, 0 ≤ b i u * b i z}, 0 ≤ ⟪u, z⟫
+
+/-- **Two outlines, and no lengths or angles.** Let `v` be a view of a solid with the outline `r`, and let `w ≠ 0` be a view with the outline `r'`, or a limit of such views. Both outlines may have any number of corners. As in
+`ConsecutiveCornersOfAnOutline`, the numbers `b i u` are the signed areas for three consecutive corners of `r`, and `b' i u` are those for `r'`. Suppose:
+* No `b i w` has the sign opposite to `b i v`.
+* No `b' i v` has the sign of `b' i` on the views near `w` with the outline `r'`.
+
+Then the solid is locally Rupert, and so is its image under every linear bijection `A`.
+
+So this is a test for the shape up to linear maps. The two conditions are independent of each other. They use only the signs of determinants. An example is `BipyramidOverAFoldedPentagonIsLocallyRupert`.
+
+How this is related to `InvisibilitySignPair`: The last step is the same. Two views without one hill fix opposite signs of one inner product, and this is impossible, because the inner product is symmetric. In that
+statement the order of the heights at each of the two views is given, and one has to show that this order fixes the sign. Here `ConsecutiveCornersOfAnOutline` does this for all orders without one hill together. So no
+orders have to be listed, equal heights are allowed, `w` may be a limit of views, and there is one condition on the outline `r` and another one on `r'`.
+
+Why: If the solid is not locally Rupert, then `ConsecutiveCornersOfAnOutline` for `r` gives `⟪v, w⟫ > 0`, and for `r'` it gives `⟪w, -v⟫ ≥ 0`. A linear bijection multiplies all the determinants by the same number, and outlines remain outlines. -/
+def TwoOutlinesWithOppositeTurnsAreLocallyRupert : Prop :=
+  ∀ (n k l : ℕ) (x : Fin n → ℝ³) (r : Fin (k + 3) → Fin n) (r' : Fin (l + 3) → Fin n) (v w : ℝ³), Function.Injective r → Function.Injective r' →
+    let b := fun i => det3 (x (r (i + 1)) - x (r i)) (x (r (i + 2)) - x (r (i + 1)))
+    let b' := fun i => det3 (x (r' (i + 1)) - x (r' i)) (x (r' (i + 2)) - x (r' (i + 1)))
+    HasOutline x v r → (∀ i, 0 ≤ b i v * b i w) →
+    w ≠ 0 → w ∈ closure {w' | HasOutline x w' r' ∧ ∀ i, b' i v * b' i w' ≤ 0} →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+/-- The apexes `(0, 0, 1)` and `(0, 0, -1)` (the last two points) and the pentagon `(-1, 1, 0)`, `(0, k, d)`, `(1, 1, 0)`, `(r, -b, 0)`, `(-l, -b, 0)`. The pentagon is flat only for `d = 0`. -/
+noncomputable def foldedBipyramid (r l b k d : ℝ) : Fin 7 → ℝ³ :=
+  ![!₂[-1, 1, 0], !₂[0, k, d], !₂[1, 1, 0], !₂[r, -b, 0], !₂[-l, -b, 0], !₂[0, 0, 1], !₂[0, 0, -1]]
+
+/-- **Bipyramids over a pentagon that is not flat.** All linear images of the solids `foldedBipyramid` are locally Rupert, for `0 < r < 1`, `0 < l < 1`, `b ≥ 1`, `0 ≤ d < 1` and `k > 1 + d`.
+No symmetry is assumed. For `d > 0` the five vertices of the pentagon are not in a plane.
+
+Why: Use `TwoOutlinesWithOppositeTurnsAreLocallyRupert`. Along `v = (0, 1, 0)` the outline is the quadrilateral `0, 5, 2, 6`. Along `(0, 1, c)` with `c > 1` it is the pentagon, and `w = (0, 1, 1)` is the limit. -/
+def BipyramidOverAFoldedPentagonIsLocallyRupert : Prop :=
+  ∀ r l b k d : ℝ, 0 < r → r < 1 → 0 < l → l < 1 → 1 ≤ b → 0 ≤ d → d < 1 → 1 + d < k →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (foldedBipyramid r l b k d i))
+
+end PairOfOutlines
 
 section PentagonalCones
 

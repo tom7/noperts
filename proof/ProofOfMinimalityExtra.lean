@@ -168,6 +168,7 @@ public import MinimalityExtra.AltitudeWall
 public import MinimalityExtra.AltitudeWallMirror
 public import MinimalityExtra.LeverPentagon
 public import MinimalityExtra.PentagonOutline
+public import MinimalityExtra.PairOfOutlines
 public import MinimalityExtra.MirrorPlaneView
 public import MinimalityExtra.ClosingMoves
 public import MinimalityExtra.ClosingRotations
@@ -3269,3 +3270,20 @@ example : (∃ m, MinimalityExtra.IsOuterNormal MinimalityExtra.TipPiercing.vall
     IsLocallyRupert (Finset.univ.image MinimalityExtra.TipPiercing.valleyTip) :=
   ⟨MinimalityExtra.TipPiercing.valleyTip_negative, by_contra fun hN => not_le.2 MinimalityExtra.TipPiercing.valleyTip_acute (MinimalityExtra.noAcuteAngleAtTheTipOfSolidThatIsNotLocallyRupert _ _
     MinimalityExtra.TipPiercing.valleyTip_faces MinimalityExtra.TipPiercing.valleyTip_coordinates MinimalityExtra.TipPiercing.valleyTip_lt_one hN 0 1 (by decide))⟩
+
+-- Two outlines whose turns are opposite: a test that is the same for all linear images of the solid.
+/-- info: 'MinimalityExtra.consecutiveCornersOfAnOutline' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.consecutiveCornersOfAnOutline
+/-- info: 'MinimalityExtra.twoOutlinesWithOppositeTurnsAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoOutlinesWithOppositeTurnsAreLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidOverAFoldedPentagonIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidOverAFoldedPentagonIsLocallyRupert
+
+open scoped RealInnerProductSpace in
+/-- One of the solids `foldedBipyramid`. It has the ten faces of a bipyramid over a pentagon, the pentagon is not flat, and all linear images are locally Rupert. -/
+example : let x := MinimalityExtra.foldedBipyramid (1 / 2) (1 / 4) 2 2 (1 / 2)
+    (∀ t ∈ ({{0, 1, 5}, {1, 2, 5}, {2, 3, 5}, {3, 4, 5}, {0, 4, 5}, {0, 1, 6}, {1, 2, 6}, {2, 3, 6}, {3, 4, 6}, {0, 4, 6}} : Finset (Finset (Fin 7))), ∃ m, MinimalityExtra.IsOuterNormal x t m) ∧
+    MinimalityExtra.det3 (x 1 - x 0) (x 2 - x 0) (x 3 - x 0) ≠ 0 ∧
+    ∀ A : EuclideanSpace ℝ (Fin 3) ≃ₗ[ℝ] EuclideanSpace ℝ (Fin 3), IsLocallyRupert (Finset.univ.image fun i => A (x i)) :=
+  ⟨MinimalityExtra.PairOfOutlines.member_faces, MinimalityExtra.PairOfOutlines.member_not_flat,
+    MinimalityExtra.bipyramidOverAFoldedPentagonIsLocallyRupert _ _ _ _ _ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)⟩
