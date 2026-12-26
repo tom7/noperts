@@ -27,10 +27,11 @@ def FitsBySymmetry {J : Type*} (V : J → Fin 3 → ℝ) (L : List (Matrix (Fin 
 /-- The certificates of `isNopert_of_checks` prove more: the solid fits into itself only by its symmetries. -/
 theorem fitsBySymmetry_of_checks {P : Solid} (hP : P.Symmetric) {T : List Region} (hT : T.Forall (RegionOK P.vert)) {fuel D0 D1 D2 D3 : ℕ}
     (h0 : check P .s3 T 0 root fuel D0 = true) (h1 : check P .s3 T 1 root fuel D1 = true) (h2 : check P .s3 T 2 root fuel D2 = true)
-    (h3 : check P .s3 T 3 root fuel D3 = true) : FitsBySymmetry P.vert Symmetry.perms := fun I hI O hO o h =>
-  shadow_symmetry_of_fits s3_reduces (Solid.HasSymmetry.acts hP) (List.forall_iff_forall_mem.mp hT) (fun c (hc : c < 4) => by
+    (h3 : check P .s3 T 3 root fuel D3 = true) : FitsBySymmetry P.vert Symmetry.perms := fun I hI O hO o h => by
+  obtain ⟨_, ⟨g, hg, rfl⟩, h⟩ := shadow_symmetry_of_fits s3_reduces hP.acts (List.forall_iff_forall_mem.mp hT) (fun c (hc : c < 4) => by
     interval_cases c
     exacts [check_sound h0, check_sound h1, check_sound h2, check_sound h3]) hI hO h
+  exact ⟨g, hg, h⟩
 
 variable {J : Type*} {V : J → Fin 3 → ℝ} {L : List (Matrix (Fin 3) (Fin 3) ℤ)} {ι κ : Type*} {w : ι → ℝ³} {σ : ι → J}
 

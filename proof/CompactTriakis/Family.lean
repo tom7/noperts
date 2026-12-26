@@ -41,7 +41,7 @@ theorem fitsOnlyTrivially : FitsOnlyTrivially (11 / 20) := by
     rw [LinearMap.image_convexHull, ← Set.range_comp] at h1
     simp only [e, sm, ← smul_add]
     exact h1
-  obtain ⟨g, hg, hs⟩ := shadow_symmetry_of_fits (V := triakis.vert) td_reduces hasSymmetry_triakis.acts (T := regions)
+  obtain ⟨_, ⟨g, hg, rfl⟩, hs⟩ := shadow_symmetry_of_fits (V := triakis.vert) td_reduces hasSymmetry_triakis.acts (T := regions)
     (by simpa [regions] using ⟨regionOK_M, near_regionOK regionOK_M⟩) (fun c hc => by obtain rfl := Nat.lt_one_iff.mp hc; exact check_sound check_0) hRi hRo h20
   obtain ⟨π, hπ⟩ := corner_perm g hg
   refine ⟨π, fun i => ?_⟩

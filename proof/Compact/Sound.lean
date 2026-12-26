@@ -100,6 +100,43 @@ theorem inRegion_sound [Lane] (ht : 90 < top) {sym : Bool} {R : Region} (hR : R.
     linarith
   · exact rotRow_spec (hR.2 r hx) (List.all_eq_true.mp hr r hx) hb.x0 hb.x1 hb.y0 hb.y1 hb.z0 hb.z1
 
+theorem rowNeg_spec {r : Pt} {p q : ℕ} (h : rowNeg r p q = true) : (r.1 : ℝ) * 16384 + r.2.1 * (p - 16384) + r.2.2 * (q - 16384) < 0 := by
+  unfold rowNeg at h
+  split at h
+  · exact absurd h (by simp)
+  next n e =>
+    have := congrArg (Int.cast (R := ℝ)) e
+    push_cast [Int.cast_negSucc] at this
+    rw [this]
+    have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+    linarith
+
+theorem outside_sound {p q x y z : ℝ} (h : outside S b = true) (hb : InBox b p q x y z) : ¬ S.View p q := fun hd => by
+  rcases Bool.or_eq_true_iff.mp h with h | h
+  · simp only [Bool.and_eq_true] at h
+    have e0 := hd.sorted h.1
+    have e1 : (b.p1 : ℝ) ≤ b.q0 := by exact_mod_cast Nat.le_of_ble_eq_true h.2.1
+    have e2 : b.q0 + 1 ≤ 32768 := Nat.le_of_ble_eq_true h.2.2
+    have e3 : b.p1 ≤ b.q0 := Nat.le_of_ble_eq_true h.2.1
+    rcases hb.p1 with hl | ⟨hl, _⟩
+    · linarith [hb.q0]
+    · omega
+  · obtain ⟨r, hr, h⟩ := List.any_eq_true.mp h
+    simp only [Bool.and_eq_true] at h
+    obtain ⟨⟨h1, h2⟩, h3, h4⟩ := h
+    -- the value is linear in `p` and in `q`
+    have k : ∀ {a B x u v : ℝ}, u ≤ x → x ≤ v → a + B * u < 0 → a + B * v < 0 → a + B * x < 0 := fun {a B x u v} hu hv h h' => by
+      rcases le_total 0 B with hB | hB
+      · linarith [mul_le_mul_of_nonneg_left hv hB]
+      · linarith [mul_le_mul_of_nonpos_left hu hB]
+    have hp := hb.p0
+    have hp' := hb.p1'
+    have g : ∀ {s : ℕ}, rowNeg r b.p0 s = true → rowNeg r b.p1 s = true → (r.1 : ℝ) * 16384 + r.2.2 * (s - 16384) + r.2.1 * (16384 * p) < 0 := fun h h' =>
+      k (u := b.p0 - 16384) (v := b.p1 - 16384) (by linarith) (by linarith) (by linarith [rowNeg_spec h]) (by linarith [rowNeg_spec h'])
+    have := k (a := (r.1 : ℝ) * 16384 + r.2.1 * (16384 * p)) (B := r.2.2) (x := 16384 * q) (u := b.q0 - 16384) (v := b.q1 - 16384) (by linarith [hb.q0]) (by linarith [hb.q1])
+      (by linarith [g h1 h3]) (by linarith [g h2 h4])
+    linarith [hd.rows r hr]
+
 theorem handled_sound [Lane] (ht : 90 < top) {T : List Region} {c : ℕ} (hT : ∀ R ∈ T, R.Small) (i : ℕ) (o : b.Ordered) (h : handled S T c i b = true) : Covered V S T c b := by
   unfold handled at h
   split at h
@@ -108,7 +145,7 @@ theorem handled_sound [Lane] (ht : 90 < top) {T : List Region} {c : ℕ} (hT : �
     induction T generalizing i with
     | nil => exact absurd h (by simp)
     | cons R T ih => match i with
-      | 0 => exact ⟨R, List.mem_cons_self, inRegion_sound ht (hT R List.mem_cons_self) o h hb hd.1⟩
+      | 0 => exact ⟨R, List.mem_cons_self, inRegion_sound ht (hT R List.mem_cons_self) o h hb hd.1.sorted⟩
       | i + 1 =>
         obtain ⟨R', h1, h2⟩ := ih (fun R hR => hT R (List.mem_cons_of_mem _ hR)) i h
         exact ⟨R', List.mem_cons_of_mem _ h1, h2⟩
@@ -148,51 +185,45 @@ theorem Covered.split {T : List Region} {c : ℕ} (i : ℕ) (h0 : Covered V S T 
 end
 
 section
-variable {P : Solid} {S : Symmetry} {T : List Region} {c : ℕ}
+variable {P : Solid} {V : Fin P.pts.length → Fin 3 → ℝ} {S : Symmetry} {T : List Region} {c : ℕ}
 
 /-- What `run` proves. -/
-def RunOK (P : Solid) (S : Symmetry) (T : List Region) (c : ℕ) (rec : ℕ → (ℕ → Bool) → Box → Bool) : Prop :=
-  ∀ D k b, b.Ordered → rec D k b = true → (∃ D', k D' = true) ∧ Covered P.vert S T c b
+def RunOK (V : Fin P.pts.length → Fin 3 → ℝ) (S : Symmetry) (T : List Region) (c : ℕ) (rec : ℕ → (ℕ → Bool) → Box → Bool) : Prop :=
+  ∀ D k b, b.Ordered → rec D k b = true → (∃ D', k D' = true) ∧ Covered V S T c b
 
-theorem node_sound [Lane] (hP : P.Fits) (hc : c < 4) (hT : ∀ R ∈ T, R.Small) {rec : ℕ → (ℕ → Bool) → Box → Bool} (ih : RunOK P S T c rec) : RunOK P S T c (node P S T c rec) := by
+theorem node_sound [Lane] (hP : P.Fits) (hV : P.Between V) (hc : c < 4) (hT : ∀ R ∈ T, R.Small) {rec : ℕ → (ℕ → Bool) → Box → Bool} (ih : RunOK V S T c rec) : RunOK V S T c (node P S T c rec) := by
   intro D k b o h
   unfold node at h
   split at h
   · obtain ⟨h1, pv, qv, hH, h2⟩ := leafA_spec hP S.walls hc o h
-    exact ⟨h1, (leafGap_of_leafOK hc hH h2).covered T⟩
+    exact ⟨h1, (leafGap_of_leafOK hV hc hH h2).covered T⟩
   · obtain ⟨h1, pv, qv, hH, h2⟩ := leafB_spec hP hc o h
-    exact ⟨h1, (leafGap_of_leafOK hc hH h2).covered T⟩
+    exact ⟨h1, (leafGap_of_leafOK hV hc hH h2).covered T⟩
   · split at h
-    · -- `p ≤ q`
-      simp only [Bool.and_eq_true] at h
-      refine ⟨⟨_, h.2⟩, fun p q x y z hb hd => ?_⟩
-      exfalso
-      have e0 := hd.1 h.1.1
-      have e1 : b.p1 ≤ b.q0 := Nat.le_of_ble_eq_true h.1.2.1
-      have e2 : b.q0 + 1 ≤ 32768 := Nat.le_of_ble_eq_true h.1.2.2
-      have e3 : (b.p1 : ℝ) ≤ b.q0 := by exact_mod_cast e1
-      rcases hb.p1 with hl | ⟨hl, _⟩
-      · linarith [hb.q0]
-      · omega
+    · rw [Bool.and_eq_true] at h
+      exact ⟨⟨_, h.2⟩, fun p q x y z hb hd => absurd hd.1 (outside_sound h.1 hb)⟩
     · rw [Bool.and_eq_true] at h
       exact ⟨⟨_, h.2⟩, handled_sound hP.lt_top hT _ o h.1⟩
   · obtain ⟨⟨D', h2⟩, g1⟩ := ih _ _ _ (o.lo _) h
     obtain ⟨hk, g2⟩ := ih _ _ _ (o.hi _) h2
     exact ⟨hk, g1.split _ g2⟩
 
-theorem run_sound [Lane] (hP : P.Fits) (hc : c < 4) (hT : ∀ R ∈ T, R.Small) : ∀ fuel, RunOK P S T c (run P S T c fuel)
+theorem run_sound [Lane] (hP : P.Fits) (hV : P.Between V) (hc : c < 4) (hT : ∀ R ∈ T, R.Small) : ∀ fuel, RunOK V S T c (run P S T c fuel)
   | 0 => fun _ _ _ _ h => absurd h (by simp [run])
-  | n + 1 => node_sound hP hc hT (run_sound hP hc hT n)
+  | n + 1 => node_sound hP hV hc hT (run_sound hP hV hc hT n)
 
-/-- **The checker is correct.** -/
-theorem check_sound {b : Box} {fuel D : ℕ} (h : check P S T c b fuel D = true) : Covered P.vert S T c b := by
+/-- **The checker is correct**, for all solids between the lists of `P`. -/
+theorem check_sound_between (hV : P.Between V) {b : Box} {fuel D : ℕ} (h : check P S T c b fuel D = true) : Covered V S T c b := by
   let _ : Lane := ⟨P.top⟩
   unfold check ordered at h
   simp only [Bool.and_eq_true, List.all_eq_true] at h
   obtain ⟨⟨⟨hc, ho⟩, hT⟩, h⟩ := h
   have le : ∀ {m n : ℕ}, Nat.ble m n = true → m ≤ n := Nat.le_of_ble_eq_true
-  exact (run_sound P.hm (Nat.le_of_ble_eq_true hc) (fun R hR => R.small_of_test (hT R hR)) fuel D _ b
+  exact (run_sound P.hm hV (Nat.le_of_ble_eq_true hc) (fun R hR => R.small_of_test (hT R hR)) fuel D _ b
     ⟨le ho.1.1.1.1.1, le ho.1.1.1.1.2, le ho.1.1.1.2.1, le ho.1.1.1.2.2, le ho.1.1.2.1, le ho.1.1.2.2, le ho.1.2.1, le ho.1.2.2, le ho.2.1, le ho.2.2⟩ h).2
+
+/-- **The checker is correct**, for the solid itself. -/
+theorem check_sound {b : Box} {fuel D : ℕ} (h : check P S T c b fuel D = true) : Covered P.vert S T c b := check_sound_between P.between_vert h
 
 end
 

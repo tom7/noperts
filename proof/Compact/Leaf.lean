@@ -20,11 +20,6 @@ open scoped Matrix
 
 variable {J : Type*} [Nonempty J] {V : J → Fin 3 → ℝ}
 
-theorem qsq_nonneg (q₀ : ℝ) (u : Fin 3 → ℝ) : 0 ≤ qsq q₀ u := by
-  unfold qsq
-  simp only [dotProduct, Fin.sum_univ_three]
-  nlinarith [sq_nonneg q₀, mul_self_nonneg (u 0), mul_self_nonneg (u 1), mul_self_nonneg (u 2)]
-
 /-- **The general leaf.** The directions and the weights may depend on the pose. The bounds `M k` of the outer supports need not be sharp. For a fit, the inner side is at most
 the outer side; here it is larger, unless `u = 0`. -/
 theorem good_of_contacts {ι : Type*} [Fintype ι] {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ}
@@ -145,6 +140,28 @@ theorem gap_view {ι κ : Type*} [Fintype ι] (S : Finset κ) (w : κ → ℝ) (
   rw [h2]
   unfold gap
   exact sub_le_sub_left (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun k _ => h1 k) hq) _
+
+/-- The gap is concave and homogeneous in the vertices. -/
+theorem gap_vertices {ι κ : Type*} [Fintype ι] (S : Finset κ) (w : κ → ℝ) (hw : ∀ i ∈ S, 0 ≤ w i) (X : κ → J → Fin 3 → ℝ)
+    (c : ι → Fin 3 → ℝ) (s : ι → J) (n : Fin 3 → ℝ) (q₀ : ℝ) (u : Fin 3 → ℝ) :
+    ∑ i ∈ S, w i * gap (X i) c s n q₀ u ≤ gap (fun j => ∑ i ∈ S, w i • X i j) c s n q₀ u := by
+  have h1 : ∀ d, H (fun j => ∑ i ∈ S, w i • X i j) d ≤ ∑ i ∈ S, w i * H (X i) d := fun d => H_le fun j => by
+    rw [dotProduct_sum]
+    refine Finset.sum_le_sum fun i hi => ?_
+    rw [dotProduct_smul, smul_eq_mul]
+    exact mul_le_mul_of_nonneg_left (le_H _ _ _) (hw i hi)
+  have h2 : ∀ d j, d ⬝ᵥ turn q₀ u (∑ i ∈ S, w i • X i j) = ∑ i ∈ S, w i * (d ⬝ᵥ turn q₀ u (X i j)) := fun d j => by
+    simp only [turn, dotProduct_add, dotProduct_smul, dotProduct_sum, map_sum, map_smul, smul_eq_mul, Finset.mul_sum, Finset.sum_mul, ← Finset.sum_add_distrib]
+    exact Finset.sum_congr rfl fun i _ => by ring
+  have h3 : ∑ i ∈ S, w i * gap (X i) c s n q₀ u = ∑ k, ∑ i ∈ S, w i * ((n ⨯₃ c k) ⬝ᵥ turn q₀ u (X i (s k))) - qsq q₀ u * ∑ k, ∑ i ∈ S, w i * H (X i) (n ⨯₃ c k) := by
+    simp only [gap, mul_sub, Finset.mul_sum, Finset.sum_sub_distrib]
+    rw [Finset.sum_comm, Finset.sum_comm (s := S)]
+    congr 1
+    exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun i _ => by ring
+  rw [h3]
+  unfold gap
+  simp only [h2]
+  exact sub_le_sub_left (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun k _ => h1 _) (qsq_nonneg q₀ u)) _
 
 /-- The gap in scaled coordinates. -/
 theorem gap_scale {ι : Type*} [Fintype ι] (c : ι → Fin 3 → ℝ) (s : ι → J) (n : Fin 3 → ℝ) (q₀ : ℝ) (u : Fin 3 → ℝ) {k : ℝ} (hk : 0 ≤ k) :

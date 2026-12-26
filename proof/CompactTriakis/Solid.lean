@@ -1,5 +1,6 @@
 module
 
+public import Compact.Group
 public import Compact.TetraViews
 
 @[expose] public section
