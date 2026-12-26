@@ -8,9 +8,8 @@ public import Pipeline.PackedLocalViewTree
 /-!
 # Packed runtime data for octahedral solution trees
 
-The decoder of `Pipeline.PackedSolutionTree`, for the octahedral trees
-(`Pipeline.OctaSolutionTree`): the same pack format, with the symmetry index
-read modulo the solid's C4 (`finMod`), tag 13 the O cell prune, tag 16 a
+The decoder for the octahedral trees (`Pipeline.OctaSolutionTree`): the pack
+format of the other solids, with the symmetry index read modulo the solid's C4 (`finMod`), tag 13 the O cell prune, tag 16 a
 cap leaf, and the whole atlas root as the code root's interval. The decoder
 is deliberately total; the semantic parallel checker remains the trusted
 validation step for every decoded value.

@@ -24,8 +24,7 @@ same 60 points as a `Finset` (`mem_snubDodecahedron_iff`).
 The snub dodecahedron's statement (`SnubDodecahedron.IsSnubDodecahedron`) is
 about this set, and the pentagonal hexecontahedron is its polar dual
 (`PentagonalHexecontahedron.Poles`). The group tables (`wikiEntry`, ...)
-are in `Pipeline.WikipediaSnubData`; `snubFrame` rotates the snub into the
-5-fold frame of the certificate pipeline.
+are in `Pipeline.WikipediaSnubData`.
 -/
 
 open Noperts Noperts.Pipeline
@@ -273,24 +272,7 @@ theorem mem_snubDodecahedron_iff (v : ℝ³) : v ∈ snubDodecahedron ↔ SnubOr
       rw [← wiki_mul_of_mul8 hmul, toEuclideanLin_mul', wikiGen_real]
       simp
 
-/-! ### The 5-fold frame and p's coordinates -/
-
-/-- The rotation from Wikipedia's frame to the 5-fold frame (`snubFrameT`, /20). -/
-noncomputable def snubFrame : Matrix (Fin 3) (Fin 3) ℝ := (1 / 20 : ℝ) • snubFrameT.toMatrix
-
-/-- Decided over K: T is a rotation (`8 TᵀT = 3200 I`). -/
-theorem snubFrameT_orthogonal_check :
-    M3.mul8 (M3.transpose snubFrameT) snubFrameT = M3.scalar 3200 := by decide +kernel
-
-theorem snubFrame_orthogonal : snubFrame ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
-  have h' := congrArg M3.toMatrix snubFrameT_orthogonal_check
-  rw [M3.toMatrix_mul8, M3.toMatrix_transpose, M3.toMatrix_scalar] at h'
-  rw [Matrix.mem_orthogonalGroup_iff', snubFrame, Matrix.transpose_smul, Matrix.smul_mul,
-    Matrix.mul_smul, smul_smul]
-  have := congrArg (fun M => (1 / 3200 : ℝ) • M) h'
-  simp only [smul_smul] at this
-  norm_num at this ⊢
-  exact this
+/-! ### The coordinates of p -/
 
 /-- p_c = (A_c + B_c ξ + C_c ξ²)/20 with coefficients in ℚ(√5) (`IcoZ`, times 20). -/
 def snubPA : Fin 3 → IcoZ := ![⟨30, 10, 0, 0⟩, ⟨-40, -20, 0, 0⟩, ⟨0, 0, 0, 0⟩]
