@@ -1,338 +1,300 @@
 # Building
 
-How the repository is laid out and how to build it. Each result has its own
-page with its statement, trust model and reproduction steps:
+The repository has two parts:
 
-- [septopert.md](septopert.md): the Septopert, a 7-vertex nopert (a Lean
-  verification backed by certificate data; `proof/Septopert/`, the witness of
-  `ProofOfMainTheorem`);
-- [septopert-m12.md](septopert-m12.md) and [septopert-m18.md](septopert-m18.md):
-  SeptopertM12 and SeptopertM18, two more 7-vertex noperts of the family (likewise);
-- [septopert-classic.md](septopert-classic.md): Septopert Classic, the first
-  7-vertex nopert (likewise);
-- [deltoidal-hexecontahedron.md](deltoidal-hexecontahedron.md): the deltoidal
-  hexecontahedron is a nopert (a Lean verification backed by certificate
-  data);
-- [pentagonal-hexecontahedron.md](pentagonal-hexecontahedron.md): the
-  pentagonal hexecontahedron, in both chiralities, is a nopert (a Lean
-  verification backed by certificate data);
-- [snub-dodecahedron.md](snub-dodecahedron.md): the snub dodecahedron, of
-  either chirality, is a nopert (a Lean verification backed by certificate
-  data);
-- [snub-cube.md](snub-cube.md): the snub cube, of either chirality, is a
-  nopert (a Lean verification backed by certificate data, including an
-  exact cap certificate over ℚ(t));
-- [nopert231.md](nopert231.md): candidate #231, a 20-vertex nopert with
-  fivefold symmetry (a Lean verification backed by certificate data);
-- [minimality.md](minimality.md): every nopert has at least 7 vertices,
-  and every 7-vertex nopert is simplicial (Lean proofs).
+- `proof/`: the theorems, one Lean 4 project with Mathlib. The certificates
+  are part of the Lean source, so this is all you need to check everything.
+- `search/`: C++ programs that find the certificates. You only need them to
+  make a certificate again, or to prove something about a new solid. They don't
+  have to be trusted, since Lean checks what they write.
 
-## Layout
+[How the Nopert proofs work](nopert-proof.md) explains the ideas, and each
+result has its own page (see the [README](README.md)).
 
-- `proof/`: one Lean 4 + Mathlib project (`lakefile.toml`). Libraries:
-  - `Noperts` (the modules directly in `proof/` and in its subdirectories,
-    other than those of the libraries below): shared definitions and
-    machinery. `IsRupert` is defined in `proof/MainTheorem.lean`.
-    `Pipeline/` defines the certificate tables and their checks, used by
-    all the data-backed results. It is generic over the solid: a solid is a
-    `SolidModel` (`Pipeline/SolidModel.lean`: its rational vertices, cyclic
-    symmetry and error bounds); the icosahedral solids are `IcosahedralSolid`s
-    (`Pipeline/IcoModel.lean`, via `Pipeline/FivefoldModel.lean`); and each
-    solid provides these as scoped instances, in effect only inside its own
-    namespace. The pentagonal hexecontahedron and the snub dodecahedron
-    also share the top layer (`Pipeline/AtlasProjectiveSolutionTree.lean`,
-    the decoder `PackedSolutionTree`, `IsNotRupert`, the executable checker
-    `NativeExecutable`) and Wikipedia's snub dodecahedron
-    (`Pipeline/WikipediaSnub.lean`). Candidate #231 is a `FivefoldSolid` that
-    is not icosahedral; it has its own top layer, over the fivefold-reduced
-    domain of `Pipeline/FivefoldReduction.lean`. The snub dodecahedron
-    and #231 check identity-tube rows against tangent-cone generators
-    (`Pipeline/SparseSupport.lean`).
-  - `Septopert`: entry point `proof/Septopert.lean`, details in `proof/Septopert/`
-    (headline `Septopert/IsNopert.lean`). Built like SeptopertM18 below, with two more
-    cap certificates (the axis cap, `Septopert/AxisCap.lean`, and the P cap, `Septopert/PCap.lean`).
-    `SeptopertM12` (`proof/SeptopertM12.lean`, `proof/SeptopertM12/`) is a sibling solid with the same structure.
-  - `SeptopertM18`: entry point `proof/SeptopertM18.lean`, details in
-    `proof/SeptopertM18/`. Built like Septopert Classic below, with one more
-    certificate, the arc cap (`SeptopertM18/ArcCap.lean`, `SeptopertM18/ArcLeaf.lean`;
-    `Pipeline/ArcCap*.lean`).
-  - `SeptopertClassic`: entry point `proof/SeptopertClassic.lean`, details in
-    `proof/SeptopertClassic/` (its model, `SolidModel.lean`; its own solution tree,
-    with C3 and mirror reductions and caps). Its identity-tube tables are
-    mostly identity blow-up rows (`Row.idcap`: `Pipeline/IdCap.lean`, the
-    certificates and their claim; `Pipeline/CayleyNear.lean`;
-    `Pipeline/IdCapBridge.lean`, the tube claim for exact models), whose
-    leaves are checked as in `Pipeline/KCapCheck.lean`.
-  - `Minimality`: entry point `proof/Minimality.lean`, details in
-    `proof/Minimality/`.
-  - `ProofOfMainTheorem`: `proof/ProofOfMainTheorem.lean` combines the two
-    into the main theorem of `proof/MainTheorem.lean` (whose statements are
-    by Jason Reed): `minimalNopert_of_certificatesValid :
-    Septopert.CertificatesValid → MinimalNopert`, that 7 is the smallest
-    number of vertices of a nopert, and its second half,
-    `notExistsNonRupertPolyhedronBelowSizeSeven`, without hypotheses. The
-    minimality half is a Lean proof; the other half is conditional on
-    `CertificatesValid`, i.e. a Lean verification.
-  - `DeltoidalHexecontahedron`: entry point
-    `proof/DeltoidalHexecontahedron.lean`, details in
-    `proof/DeltoidalHexecontahedron/` (its model and orbit data,
-    `SolidModel.lean` and `OrbitData.lean`; its statement; and its own
-    solution tree, with the half-turn reduction, caps and ties).
-  - `PentagonalHexecontahedron`: entry point
-    `proof/PentagonalHexecontahedron.lean`, details in
-    `proof/PentagonalHexecontahedron/` (its model, orbit and view-cover data
-    and its statement).
-  - `SnubDodecahedron`: entry point `proof/SnubDodecahedron.lean`, details
-    in `proof/SnubDodecahedron/` (likewise, plus its tangent-cone tables,
-    with which its executable checks the identity-tube rows more cheaply).
-  - `SnubCube`: entry point `proof/SnubCube.lean`, details in
-    `proof/SnubCube/` (its model data and instances, `ModelData.lean`
-    (generated) and `SolidModel.lean`; the view cover; the caps,
-    `Caps.lean`; its statement). It is an `OctahedralSolid`
-    (`Pipeline/OctaModel.lean`) with its own top layer over the Oh view
-    reduction (`Pipeline/OctaView.lean`, `OctaSolutionTree.lean`,
-    `OctaPackedSolutionTree.lean`, `OctaIsNotRupert.lean`,
-    `OctaNativeExecutable.lean`), and its cap claims are proved from a cap
-    certificate checked over ℚ(t) (`Pipeline/TribQ.lean`, `KPoly.lean`,
-    `KCap*.lean`).
-  - `Nopert231`: entry point `proof/Nopert231.lean`, details in
-    `proof/Nopert231/` (its model, `SolidModel.lean`; its data, tangent cones
-    and view cover; idealized #231, `Ideal231.lean`; and its own solution
-    tree, with the fivefold reduction).
-  - `SeptopertFamily`: entry point `proof/SeptopertFamily.lean`, details in
-    `proof/SeptopertFamily/`: no integer member of the Septopert family of
-    height below 7 is a nopert (`not_isNopert_of_familyHeight_lt_seven`),
-    given that its certificate table (`SeptopertFamily/data/leastheight.txt`)
-    passes the integer check of `SeptopertFamily/Check.lean`
-    (`LeastHeightValid`). Each tuple is coplanar, has a point in the hull of
-    the others (then at most 6 points span it: `isRupert_of_card_le_six`), or
-    has an explicit rational Rupert passage.
-  - `Tests`: checks that run at build time: every headline uses only the
-    standard axioms, no solid's model is in scope without opening its
-    namespace, and the chart-3 table is valid for each solid that uses it.
-  - Executables: `constructSeptopert` (checks the Septopert's certificate data),
-    `checkSeptopertArc`, `checkSeptopertAxis` and `checkSeptopertPCap` (check only its arc,
-    axis and P cap certificates), and likewise `constructSeptopertM12`, `checkSeptopertM12Arc`,
-    `checkSeptopertM12Axis`, `checkSeptopertM12PCap`; `constructSeptopertM18` (checks the SeptopertM18's certificate
-    data), `checkSeptopertM18Cap` and `checkSeptopertM18Arc` (check only its cap and
-    arc cap certificates), `constructChippedM18` (checks the Chipped M18's certificate data), `checkChippedM18Cap` and `checkChippedM18Arc`
-    (check only its cap and arc cap certificates), `constructSeptopertClassic` (checks Septopert Classic's certificate
-    data), `checkSeptopertClassicCap` (checks only its cap certificate),
-    `constructDeltoidalHexecontahedron` (checks the deltoidal
-    hexecontahedron's certificate data), `constructPentagonalHexecontahedron`
-    (checks the pentagonal hexecontahedron's), `constructSnubDodecahedron`
-    (checks the snub dodecahedron's), `constructSnubCube` (checks the snub
-    cube's, including its cap certificate), `checkSnubCubeCap` (checks only
-    the cap certificate), `constructNopert231` (checks candidate #231's) and
-    `checkSeptopertFamily` (checks the Septopert family table, in about 5 s:
-    `lake exe checkSeptopertFamily SeptopertFamily/data/leastheight.txt` in
-    `proof/`).
+## Checking the proofs
 
-  License: Apache-2.0 (`proof/LICENSE`). Derived from the
-  [Noperthedron](https://github.com/jcreedcmu/Noperthedron) formalization,
-  whose history it keeps.
-- `search/`: the C++ certificate searches that produced the data.
-  - `search/common/`: the code the searches share (the identity tube, the
-    identity blow-up certificates `idcap.cc` with `kpoly.h`, the 5D search
-    and packing, `codebdd`, unit tests) and their build rules, `common.mk`.
-  - `search/septopert/`, `search/septopert-m12/`, `search/septopert-m18/`, `search/chipped-m18/`, `search/septopert-classic/`, `search/dh/`, `search/ph/`, `search/sd/`,
-    `search/sc/`, `search/nopert231/`: the searches for the Septopert, SeptopertM12, SeptopertM18, Chipped M18, Septopert Classic, the
-    deltoidal hexecontahedron, the pentagonal hexecontahedron, the snub
-    dodecahedron, the snub cube and candidate #231, each with its `rebuild.sh` (see the result's page),
-    model files, Lean data generators, own tools, and `solid.h` (the
-    solid's settings for the shared code). The searches of the DH, PH and
-    SD were imported from the corresponding branches of the author's search
-    repository and #231's with its history; until 2026-10-10 each solid's
-    directory had its own copy of the shared code (see
-    [search/README.md](search/README.md)).
-  - Each writes its output to a `work*/` directory at the repository root
-    (`work/`, `work-dh/`, `work-ph/`, `work-sd/`, `work-231/`), ignored by
-    git.
-
-  License: GPLv3 (`search/COPYING`). Exception: the scripts with the header
-  "THIS FILE ONLY: Uses APACHE 2.0 license" (the Lean data generators
-  derived from the Apache-2.0 Noperthedron project: `update-vertices.py`,
-  `emit-wedge-cover.py`, `emit-tangent-cones.py`, `model_vertices.py` and
-  `snub-ico-group.py` in `search/common/`, and `search/dh/scripts/` and
-  `search/ph/scripts/`); the license text is `search/APACHE20.txt`. The other scripts,
-  including those that also write Lean data (`search/dh/dh-cap-lean.py`,
-  `dh-tie-lean.py`, `ico-group.py`), are GPLv3.
-- `cc-lib/`: not in the repository. `./get-cc-lib.sh` checks out svn
-  revision 7488 of tom7misc's `trunk/cc-lib`; the build expects it next to
-  `search/`. It is GPLv3, with some files under other compatible licenses
-  noted in their headers.
-- `work/` (and `work-dh/`, `work-ph/`, `work-sd/`, `work-231/`): created by the
-  rebuilds and ignored by git; they hold all generated data.
-
-`proof/` and `search/` are separate programs that only exchange data files.
-
-## Requirements
-
-- Linux
-- elan (the toolchain is pinned in `proof/lean-toolchain`, v4.36.0, with Mathlib v4.36.0)
-- for `search/`: clang, GMP, svn, python3 (python3 regenerates Lean data
-  files in the model stages: the SeptopertM18's and Septopert Classic's view covers with
-  `proof/scripts/emit_septopert_view_cover.py`, the other solids' data with
-  the scripts in their `search/<solid>/` directories)
-- optionally `systemd-run --user`, which the rebuild scripts use to cap
-  each stage's memory (and, for Septopert Classic, report its peak). Without a
-  systemd user session (e.g. in a container), they run uncapped.
-- network access for `./get-cc-lib.sh` (svn) and `lake exe cache get`.
-  Offline, copy in a checkout of cc-lib at the revision in
-  `get-cc-lib.sh` and an existing `proof/.lake/packages` (with its build
-  cache) instead.
-
-## Building the Lean project
+You need [elan](https://lean-lang.org/install/), which installs the version of
+Lean in `proof/lean-toolchain`.
 
 ```sh
 cd proof
-lake exe cache get      # Mathlib build cache
-lake build              # all libraries and executables
+lake exe cache get      # compiled Mathlib
+lake build
 ```
 
-To see what a theorem depends on, check its axioms, e.g. in a scratch file:
+This checks everything, and takes a while: the minimality proof alone has about
+a thousand files. To check only one solid, name its library, for example
+`lake build CompactSeptopert`.
+
+Some files need a lot of memory. Most are below 5 GB, but one of the deltoidal
+hexecontahedron's needs more than 12 GB. If you run out, build fewer files at
+the same time:
+
+```sh
+LEAN_NUM_THREADS=3 lake build
+```
+
+| library | the final theorems are in |
+|---|---|
+| `CompactSeptopert`, `CompactSeptopertM12`, `CompactSeptopertM18`, `CompactSeptopertClassic`, `CompactChippedM18` | `Final.lean`; `Bridge.lean` for the usual coordinates; `Family.lean` for the solids nearby |
+| `CompactSnubCube`, `CompactSnubDodecahedron`, `CompactPentagonalHexecontahedron`, `CompactDeltoidalHexecontahedron` | `Final.lean` |
+| `CompactNopert231` | `Final.lean` |
+| `CompactSmall8`, `CompactSmall9`, `CompactSmall14`, `CompactEightFaces`, `CompactNineFaces`, `CompactTetOct`, `CompactTriakis`, `CompactSevenFaces` | `Final.lean` |
+| `Minimality` | `proof/Minimality.lean` |
+| `ProofOfMainTheorem` | `minimalNopert`: the smallest number of vertices is 7 |
+| `ProofOfMinimalityExtra` | the side results |
+| `SeptopertFamily`, `SeptopertFamilyWithin` | the family of the Septopert |
+| `NopertND` | other dimensions |
+
+What the proofs have in common is in `Compact` (the test of a certificate, and
+why it is enough), `Rupert` and `MainTheorem.lean` (the statements).
+
+To see what a theorem depends on, print its axioms:
 
 ```lean
-import Minimality
-#print axioms seven_le_card_of_isNopert
+import CompactSeptopert.Final
+#print axioms CompactSeptopert.isNopert_septopert
 ```
 
-Every theorem in the repository should list only `propext`,
-`Classical.choice` and `Quot.sound`.
+Every theorem should list only `propext`, `Classical.choice` and `Quot.sound`.
+You can also export a proof, and check it again from nothing:
 
-Optionally, `proof/git-hooks/pre-commit` (copy it to `.git/hooks/`; it needs
-`ag`, the silver searcher) blocks commits of Lean files containing `#exit`,
-`#min_imports` or a bare `import Mathlib`.
+```sh
+lake env leanexport CompactSeptopert.Final -- \
+  CompactSeptopert.isNopert_septopert > septopert.export
+lake env leanchecker --from-export septopert.export
+```
 
-## Building the search
+## Building the search tools
+
+You need Linux, clang (with C++23), GMP, and svn to get cc-lib, which is not in
+this repository. `get-cc-lib.sh` puts the right version next to `search/`.
 
 ```sh
 ./get-cc-lib.sh
-make -C search/septopert -j 16 all    # likewise search/septopert-classic, search/dh, search/ph, ...
+make -C search/compact -j 8
+make -C search/compact test             # optional
+make -C search/compact-septopert -j 8
 ```
 
-Each solid's directory builds its own copy of the shared code (which
-includes the solid's model headers), so `make` runs in the solid's
-directory; `make` builds the unit tests, `make test` runs them and `make
-all` builds every tool. The tests that need `codebdd.json` (written by the
-solid's model stage, `rebuild.sh --only model`) or tube trees print SKIPPED
-without them.
+The programs in `search/compact` do most of the work:
 
-The rebuild scripts append each stage's wall time to `WORK/stages.log` and
-build the Lean checker in the background while the C++ stages run (log
-`WORK/lean_build.log`), waiting for it before the verify stage.
+| program | |
+|---|---|
+| `search.exe` | finds the certificate of a solid: a tree of boxes, with contacts for each |
+| `verify.exe` | checks it again, without code from the search |
+| `write-lean.exe` | writes it as Lean files |
+| `stats.exe` | counts the boxes |
+| `charts.exe`, `chart-verify.exe`, `chart-lean.exe` | the same three steps for the special views, which need other coordinates |
+| `field-charts.exe`, `field-verify.exe`, `field-lean.exe` | the same for ties, over a number field |
+| `vertex-lists.exe`, `plane-solid.exe` | write the input for solids whose vertices are irrational or have large denominators |
 
-### Some planned improvements
+`search.exe`, `write-lean.exe` and `charts.exe` list their options if you run
+them without arguments. [`search/compact/README.md`](search/compact/README.md)
+has the details.
 
-The pipeline leaves much of a large machine idle for long stretches, and
-a few simple changes should help. We plan to make them before the next
-full reproduction, which would then double as their test (they change
-the construct executables, so every solid has to be verified again).
+## Making the certificates again
 
-- The rebuild scripts run their stages one after another, but the cap
-  certificate stages (`cap`, `arccert`, `axiscert`, `pcapcert`) do not
-  depend on the tube, idcap, search and pack stages, or the other way
-  around. They could run side by side, joining before `verify`.
-- The construct executables check their cap certificates one after
-  another, and only then the tables. The checks are independent, so they
-  could run as concurrent tasks.
-- The cap certificate checks split each chart's tree into parallel tasks
-  at a fixed depth (`Pipeline/ArcCapDecode.lean`). For SeptopertM12's P cap
-  one chart's subtrees are so uneven that most of the check runs on a single
-  thread. A deeper or adaptive split would fix that.
+Each of these scripts finds certificates, checks them, and writes them to
+`proof/`. Run them in the directory in the first column. `N` is the number of
+threads.
 
-Together these would bring SeptopertM12's rebuild (2 h 36 min on 60
-threads) to well under an hour. Two larger ones: the 5D search's work
-units can end in a long serial tail (one big subtree near the identity),
-and single slow codes or charts dominate `idcap` and some cap
-certificate searches. Both want finer or adaptive splitting of the work.
+| in `search/` | command | writes |
+|---|---|---|
+| `compact-septopert` | `THREADS=N make septopert` (or `septopert-m12`, `septopert-m18`, `septopert-classic`, `chipped-m18`), then `make lean` | the Septoperts and the Chipped M18 |
+| `compact` | `./snub-cube.sh N` | `CompactSnubCube` |
+| `compact` | `./icosahedral.sh N` | `CompactSnubDodecahedron`, `CompactPentagonalHexecontahedron` |
+| `compact` | `./deltoidal-hexecontahedron.sh N` | `CompactDeltoidalHexecontahedron` |
+| `compact` | `./nopert231.sh N` | `CompactNopert231` |
+| `compact` | `./small-solids.sh N` | `CompactSmall8`, `CompactSmall9`, `CompactSmall14` |
+| `compact` | `./faces.sh N` | `CompactEightFaces`, `CompactNineFaces` |
+| `compact` | `./tetrahedral.sh N`, then `./charts.sh search NAME` and `./charts.sh lean NAME` for `tetoct` and `triakis` | `CompactTetOct`, `CompactTriakis` |
+| `seven-faces` | `./rebuild.sh N` | `CompactSevenFaces` |
+| `septopert-family` | `./rebuild.sh WORK N` | writes to the directory `WORK`, and compares with `SeptopertFamilyWithin` |
+| `septopert-family` | `make`, then `./make-rules.exe ../../proof/SeptopertFamily/Rules.lean` | `SeptopertFamily` |
 
-The solids' rebuilds can also run at the same time, each with part of the
-machine (`--threads`, `--mem_gb`).
+Most of them take a few minutes on a desktop computer. The result doesn't
+depend on the number of threads, so `git diff` should show nothing afterwards.
+With another compiler or processor you may get a different certificate, which is
+just as good if Lean accepts it.
+
+## Proving that a new solid is a nopert
+
+As an example, take the Septopert and SeptopertM12 in the coordinates of their
+certificates, and add them up, vertex by vertex. This gives a new solid of the
+same family. Everything below takes about five minutes.
+
+### 1. Describe the solid
+
+Make a file `search/compact/solids/example.txt`:
+
+```
+symmetry S3
+
+vertex -16 16 16
+vertex 16 -16 16
+vertex 16 16 -16
+vertex 7 -9 -9
+vertex -9 7 -9
+vertex -9 -9 7
+vertex 16 16 16
+```
+
+`S3` means that all permutations of the coordinates are symmetries. So the axis
+has to be the direction (1, 1, 1), and the vertices must be integers.
+
+Then copy the four regions `M`, `A`, `U` and `P` from `solids/septopert.txt` to
+the end of the file. These are the poses near the identity at a few special
+views, where the boxes would get smaller forever. They are left to step 3.
+
+### 2. Find the certificate
+
+In `search/compact`:
+
+```sh
+mkdir -p work
+./search.exe -level 2 -depth 60 -threads 8 -o work/example.cert \
+  solids/example.txt
+./verify.exe solids/example.txt work/example.cert
+```
+
+`-level` says how hard the program tries to find a small certificate. Level 0 is
+the fastest, and good for a first attempt.
+
+The search must end with 0 open boxes. This certificate has about 3,000 boxes.
+If boxes stay open, then the program prints some of them, and the reason:
+
+- If they are all near one pose with a rotation that is not close to the
+  identity, then the solid is probably Rupert, or two different shadows of it
+  are equal there (a tie).
+- If they are near the identity at one view, then this is a special view, and
+  it needs a region of its own.
+
+### 3. Cover the special views
+
+```sh
+./charts.exe -level 2 -threads 8 -o charts/example.cert \
+  solids/example.txt charts/septopert.txt
+./chart-verify.exe solids/example.txt charts/septopert.txt charts/example.cert
+```
+
+The file `charts/septopert.txt` has the other coordinates for the four regions.
+It works for relatives of the Septopert with the same special views. A solid
+with other special views needs its own file; `chart-spec.h` explains the format.
+
+### 4. Write the Lean files
+
+Two short files are written by hand. The first is
+`proof/CompactExample/Solid.lean`. The number `m` is the largest coordinate.
+
+```lean
+module
+
+public import Compact.SpecialCharts
+public import Compact.Shadow
+
+@[expose] public section
+
+namespace CompactExample
+
+open Compact Compact.Local
+
+/-- The vertices, in the order of `solids/example.txt`. -/
+def example1 : Solid where
+  pts := [(-16, 16, 16), (16, -16, 16), (16, 16, -16), (7, -9, -9), (-9, 7, -9), (-9, -9, 7), (16, 16, 16)]
+  m := 16
+  size := by decide
+  hm := by decide
+  solid := by decide
+
+/-- The regions of `solids/example.txt`, in the same order. -/
+abbrev regions : List Region := [regionM, regionA, regionU, curveP.region]
+
+end CompactExample
+```
+
+The second one, `proof/CompactExample/Final.lean`, has the theorem:
+
+```lean
+module
+
+public import CompactExample.Cert
+public import CompactExample.LocalCert
+public import Compact.Main
+public import Compact.SpecialViews
+
+@[expose] public section
+
+namespace CompactExample
+
+open Compact
+
+/-- In the regions, the identity is the only fit. -/
+theorem regionOK : ∀ R ∈ regions, RegionOK example1.vert R :=
+  List.forall_iff_forall_mem.mp ⟨testsM.regionOK, testsA.regionOK, testsU.regionOK, testsP.regionOK⟩
+
+theorem isNopert : IsNopert example1.verts :=
+  isNopert_of_covered _ (by decide) regionOK covered
+
+end CompactExample
+
+#print axioms CompactExample.isNopert
+```
+
+The programs write the rest (`Cert.lean`, `Cert1.lean` and `LocalCert.lean`):
+
+```sh
+./write-lean.exe -name CompactExample -import CompactExample.Solid \
+  -solid example1 solids/example.txt work/example.cert
+./chart-lean.exe CompactExample.Solid example1 solids/example.txt \
+  charts/septopert.txt charts/example.cert \
+  > ../../proof/CompactExample/LocalCert.lean
+```
+
+### 5. Check it
+
+Add the library to `proof/lakefile.toml`:
+
+```toml
+[[lean_lib]]
+name = "CompactExample"
+globs = ["CompactExample.+"]
+```
+
+In `proof/`, `lake build CompactExample` then checks the proof in a few seconds,
+once `Compact` is built, and prints the three axioms. You have a new nopert!
+
+### Other kinds of solids
+
+The search works for all of these, but the last step in Lean is different. It is
+best to start from a solid that is like yours.
+
+| your solid | start from |
+|---|---|
+| symmetries of the tetrahedron | `CompactTetOct`: `symmetry tetrahedral`, `isNopert_of_covered_td` |
+| no symmetry | `CompactSmall8`: `symmetry none`. The certificate leaves out a small cube of rotations around the identity, which needs its own proof in Lean (`MinimalityExtra/Small8Robust.lean`). |
+| rational, with large denominators | `CompactEightFaces`, `plane-solid.cc` |
+| irrational vertices | `CompactSnubDodecahedron`: several lists of integer vertices, and a proof that the true solid is between them (`Exact.lean`) |
+| rotations around one axis | `CompactNopert231` |
+| two different shadows that are equal | `CompactSnubCube`, with charts over a number field |
+
+## Licenses and origins
+
+`proof/` is Apache 2.0 (`proof/LICENSE`). It is derived from the
+[Noperthedron](https://github.com/jcreedcmu/Noperthedron) formalization, whose
+history it keeps. `search/` is GPLv3 (`search/COPYING`), except for
+`compact/snub-tables.cc`, which is ported from scripts of the Noperthedron
+project and has its license (`search/APACHE20.txt`). cc-lib is GPLv3, with some
+files under other compatible licenses.
+
+`proof/git-hooks/pre-commit` is an optional hook that keeps `#exit` and
+`import Mathlib` out of commits. It needs `ag`; copy it to `.git/hooks/`.
 
 ## Former names
 
-Until 2026-10-09 the code called Septopert Classic `Nopert7` (`constructNopert7`,
-`checkNopert7Cap`, `Noperthedron/Nopert7/`, `nopert7_rebuild.sh`,
-`capcert7`), K in comments, and `nopert_233` in the search database
-(model `nopert233_model.txt`, coordinates `7v-cocta-c3v-2.xyz`); the
-shared Lean library was namespaced `Noperthedron` (and its certificate
-pipeline `Noperthedron.PentagonalHexecontahedron`), and the minimality
-library was called `SmallRupert`. Archived data and logs and older branches
-(`nopert7` in Noperthedron at d7f04505 and in nopert229 at 5a52be2) use
-those names.
-
-The deltoidal hexecontahedron's Lean code (`proof/DeltoidalHexecontahedron/`)
-comes from the `deltoidalhexecontahedron` branch of Noperthedron (b45e0b34),
-where it lived in `Noperthedron/PentagonalHexecontahedron/`: that directory
-was the shared icosahedral pipeline, edited in place for each solid (snub
-dodecahedron, then pentagonal hexecontahedron, then the DH), and was the
-ancestor of `Pipeline/`. There the modules `Statement`, `StatementData`,
-`Caps`, `CapData`, `Ties`, `TieData`, `Checks` and `Decode` had a `DH` prefix
-(`DHStatement`, ...). The search that produced its data is on nopert229's
-`deltoidalhexecontahedron` branch.
-
-The pentagonal hexecontahedron's Lean code (`proof/PentagonalHexecontahedron/`)
-comes from the `pentagonalhexecontahedron` branch of Noperthedron (da2965b3),
-where it lived in the same-named `Noperthedron/PentagonalHexecontahedron/`
-(namespace `Noperthedron.PentagonalHexecontahedron`), before the DH reused
-that directory. Its `IcoField` is now `Pipeline/IcoField`. Eight declarations
-that the branch put at the root (`proj_xy_smul`, `proj_xy_add`,
-`isRupert_image_{smul,add,rotation,similarity}`, `MatrixPose.bothRightIco`,
-`MatrixPose.rightIcoSymmetry`) are in the `Noperts.Pipeline` namespace
-here. The search that produced its data is on nopert229's
-`pentagonalhexecontahedron` branch.
-
-The snub dodecahedron's Lean code (`proof/SnubDodecahedron/`) comes from
-the `snubdodecahedron` branch of Noperthedron (bc31c747), where it lived in
-`Noperthedron/SnubDodecahedron/` (namespace `Noperthedron.SnubDodecahedron`);
-that branch is the first instantiation of the shared icosahedral pipeline.
-Earlier commits of that branch called it `Nopert231`
-(`Noperthedron/Nopert231/`, `constructNopert231`). Its `IcoField` is now
-`Pipeline/IcoField`, and the same eight root declarations as the pentagonal
-hexecontahedron's are in the `Noperts.Pipeline` namespace here. The search
-that produced its data is on nopert229's `snubdodecahedron` branch.
-
-Until 2026-10-10 the deltoidal and pentagonal hexecontahedra and the snub
-dodecahedron each had their own copy of the certificate pipeline in their
-directory (the branch's `PentagonalHexecontahedron/` or `SnubDodecahedron/`
-directory, renamed), and `Pipeline/` was Septopert Classic's. They were merged
-into `Pipeline/`, made generic over the solid (`SolidModel`,
-`IcosahedralSolid`): each solid's `Vertices.lean` became its `SolidModel.lean`,
-the per-solid part of its `IcoGroupData.lean` its `OrbitData.lean`, and the
-rest of its copy was deleted. `C5Model` is now `CyclicModel`, the generic
-`fivefoldMatrix` is `symmetryMatrix` and the generic
-`InFivefoldFundamentalDomain` is `InSymmetryFundamentalDomain`. The
-pentagonal hexecontahedron's `WikipediaSnub.lean` (a copy of the first half
-of the snub dodecahedron's statement) is now `Pipeline/WikipediaSnub.lean`.
-The generators of the solids' Lean data in `search/` were adapted to the new
-layout on 2026-10-10: run from the committed model inputs they reproduce the
-committed data files byte for byte (`SolidModel` and `RationalVertices` are
-updated in place; `Pipeline/IcoGroupData.lean` is written identically for
-each icosahedral solid by `search/common/snub-ico-group.py`).
-
-Candidate #231's Lean code (`proof/Nopert231/`) comes, with its history,
-from the `nopert231` branch of Noperthedron (0c83e4ba), where it lived in
-`Noperthedron/Nopert231/` (namespace `Noperthedron.Nopert231`). That
-pipeline started as candidate #76 and was renamed to #229 and then #231 in
-place, so older commits call it `Nopert76` or `Nopert229`. Its search
-(`search/nopert231/`), also with its history, comes from nopert229's
-`nopert231` branch (e53dfda). This is a different `Nopert231` from the one
-in the snub dodecahedron's branch history above.
-
-Until 2026-10-10 candidate #231 also had its own copy of the certificate
-pipeline in `proof/Nopert231/` (the branch's, which predates `Pipeline/`). The
-copies were deleted and #231 became a `FivefoldSolid`
-(`Nopert231/SolidModel.lean`; `Vertices.lean` keeps only the data). Its
-`C5Model` is now an abbreviation of
-the pipeline's `CyclicModel` for its model (same fields; vertices
-`symmetryMatrix k` applied to the seeds, which is `RzL (2πk/5)`,
-`C5Model.vertex_eq`); `exactVerts`, `exactModel`, `rationalVertex`,
-`modelErrorQ` and the other model names are the pipeline's. The fivefold-only
-pose reduction of its top layer moved to `Pipeline/FivefoldReduction.lean`,
-where `MatrixPose.rightNopert231Symmetry` is `MatrixPose.rightSymmetry` and
-`MatrixPose.InNopert231FundamentalDomain p` is
-`InSymmetryFundamentalDomain p.relativeRotation`. Its `SparseSupport.lean` now
-holds only the tangent-cone definitions that `GeneratedTangentCones` is about;
-the sparse support check it shared, up to the table, with the snub
-dodecahedron's `SparseSupport.lean` is `Pipeline/SparseSupport.lean`.
+The first proofs had certificates of many gigabytes, and compiled Lean programs
+checked them. They were removed when the kernel-checked proofs replaced them,
+and are in the git history: the programs were called `construct...` and
+`check...`, and the library for their tables was `proof/Pipeline`. Older
+branches and data call Septopert Classic `Nopert7` or `nopert_233`, #231
+`Nopert76` or `Nopert229`, and the minimality library `SmallRupert`.
