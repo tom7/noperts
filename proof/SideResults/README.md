@@ -21,5 +21,3 @@ established: often a hypothesis of a theorem in `MinimalityExtra.lean`, such as
     `checkSeptopertFamilyWithin`
 - Noperts with few vertices or faces that stay noperts when they are changed a little:
   `checkEightFaceNopertFar`, `checkNineFacesFar`
-- Solids with seven faces and a threefold axis are locally Rupert:
-  `checkSevenFacesSymmetry`

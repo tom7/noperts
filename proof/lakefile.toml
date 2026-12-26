@@ -123,6 +123,12 @@ globs = ["CompactEightFaces.+"]
 name = "CompactNineFaces"
 globs = ["CompactNineFaces.+"]
 
+# Optional, and not in the default targets: a compact kernel-checked proof that the solids with seven faces and a symmetry of order three are
+# locally Rupert. The certificates are made by search/seven-faces.
+[[lean_lib]]
+name = "CompactSevenFaces"
+globs = ["CompactSevenFaces.+"]
+
 # Optional, and not in the default targets: compact kernel-checked proofs that the snub dodecahedron and its dual are noperts. The certificates
 # are made by search/compact.
 [[lean_lib]]
@@ -408,9 +414,4 @@ globs = ["EightFaceNopert.+"]
 [[lean_exe]]
 name = "checkEightFaceNopertFar"
 root = "SideResults.checkEightFaceNopertFar"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSevenFacesSymmetry"
-root = "SideResults.checkSevenFacesSymmetry"
 buildType = "release"
