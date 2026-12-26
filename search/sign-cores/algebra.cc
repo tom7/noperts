@@ -311,67 +311,46 @@ Quantity Algebra::ApplyPoints(const Functional &f, int a, int b) {
   return Times(s, Apply(f, e));
 }
 
-std::vector<Term> Algebra::Terms(const Relation &r) {
-  std::vector<Term> terms;
-  auto Add = [&](int sign, Quantity x, Quantity y) {
-      sign *= x.sign * y.sign;
-      if (sign == 0) return;
-      Term t{.sign = sign};
-      int n = 0;
-      if (x.atom >= 0) t.atoms[n++] = x.atom;
-      if (y.atom >= 0) t.atoms[n++] = y.atom;
-      terms.push_back(t);
-    };
+std::vector<Algebra::Product> Algebra::Products(const Relation &r) {
   static constexpr Quantity ONE = {.sign = 1};
+  const Functional &f = r.f;
   const auto &[a, b, c, d] = r.v;
   switch (r.schema) {
   case Relation::TRIANGLE:
-    Add(1, ApplyPoints(r.f, a, b), ONE);
-    Add(1, ApplyPoints(r.f, b, c), ONE);
-    Add(1, ApplyPoints(r.f, c, a), ONE);
-    break;
-
+    return {{1, ApplyPoints(f, a, b), ONE},
+            {1, ApplyPoints(f, b, c), ONE},
+            {-1, ApplyPoints(f, a, c), ONE}};
   case Relation::CRAMER:
-    Add(1, Det(b, c, d), Apply(r.f, a));
-    Add(-1, Det(a, c, d), Apply(r.f, b));
-    Add(1, Det(a, b, d), Apply(r.f, c));
-    Add(-1, Det(a, b, c), Apply(r.f, d));
-    break;
-
-  case Relation::BINET:
-    Add(-1, Wedge(a, b, c, d), ONE);
-    Add(1, Dot(a, c), Dot(b, d));
-    Add(-1, Dot(a, d), Dot(b, c));
-    break;
-
-  case Relation::TRIPLE: {
-    const Direction dir = Cross(a, b);
-    CHECK(dir.sign != 2 && r.f.kind == Functional::DET);
-    Add(-dir.sign, Wedge(dir.basis, c, r.f.v[0], r.f.v[1]), ONE);
-    Add(1, Dot(a, c), Apply(r.f, b));
-    Add(-1, Dot(b, c), Apply(r.f, a));
-    break;
-  }
-
-  case Relation::FLAT: {
-    const int n = r.f.v[0];
-    if (d < 0) {
-      Add(-1, Det(a, b, c), ONE);
-      Add(1, Det(a, b, n), Dot(n, c));
+    return {{1, Det(b, c, d), Apply(f, a)},
+            {-1, Det(a, c, d), Apply(f, b)},
+            {1, Det(a, b, d), Apply(f, c)},
+            {-1, Det(a, b, c), Apply(f, d)}};
+  case Relation::DOUBLE: {
+    Quantity both;
+    if (f.kind == Functional::DOT) {
+      both = Wedge(a, b, c, f.v[0]);
     } else {
-      Add(-1, Wedge(a, b, c, d), ONE);
-      Add(1, Det(a, b, n), Det(n, c, d));
+      const Direction dir = Cross(a, b);
+      CHECK(dir.sign != 2 && f.kind == Functional::DET);
+      both = Times(dir.sign, Wedge(dir.basis, c, f.v[0], f.v[1]));
     }
-    break;
+    return {{-1, both, ONE},
+            {1, Dot(a, c), Apply(f, b)},
+            {-1, Dot(b, c), Apply(f, a)}};
   }
+  }
+  LOG(FATAL) << "Bad schema.";
+}
 
-  case Relation::LAGRANGE: {
-    const int n = r.f.v[0];
-    Add(1, Wedge(n, a, n, b), Wedge(n, a, n, b));
-    Add(1, Det(n, a, b), Det(n, a, b));
-    Add(-1, Wedge(n, a, n, a), Wedge(n, b, n, b));
-    break;
-  }
+std::vector<Term> Algebra::Terms(const Relation &r) {
+  std::vector<Term> terms;
+  for (const auto &[sign, x, y] : Products(r)) {
+    Term t{.sign = sign * x.sign * y.sign};
+    if (t.sign == 0) continue;
+    int n = 0;
+    for (const Quantity &q : {x, y})
+      if (q.atom >= 0) t.atoms[n++] = q.atom;
+    terms.push_back(t);
   }
   return terms;
 }
@@ -397,7 +376,7 @@ std::string FunctionalString(const Functional &f) {
 
 std::string RelationString(const Relation &r) {
   static constexpr const char *names[] =
-    {"triangle", "cramer", "binet", "triple", "flat", "lagrange"};
+    {"triangle", "cramer", "double"};
   return std::format("{} {} {} {} {} {}", names[r.schema],
                      FunctionalString(r.f), r.v[0], r.v[1], r.v[2], r.v[3]);
 }

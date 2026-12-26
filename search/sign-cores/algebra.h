@@ -52,20 +52,13 @@ struct Term {
 
 struct Relation {
   enum Schema {
-    // f(a - b) + f(b - c) + f(c - a) = 0 for three vertices.
+    // f(a - b) + f(b - c) = f(a - c) for three vertices.
     TRIANGLE,
     // Cramer's rule for f and four basis vectors.
     CRAMER,
-    // <a x b, c x d> = <a, c> <b, d> - <a, d> <b, c>.
-    BINET,
-    // The same for f((a x b) x c), where a x b is a multiple of a basis vector.
-    TRIPLE,
-    // <a x b, c x d> |N|^2 = det(a, b, N) det(N, c, d) for edges a, b in a
-    // face with the normal N. With d = -1, det(a, b, c) |N|^2 =
-    // det(a, b, N) <N, c>.
-    FLAT,
-    // <n x a, n x b>^2 + |n|^2 det(n, a, b)^2 = |n x a|^2 |n x b|^2.
-    LAGRANGE,
+    // f((a x b) x c) = <a, c> f(b) - <b, c> f(a). If f is a determinant, then
+    // the direction of a x b must be known.
+    DOUBLE,
   };
   Schema schema = TRIANGLE;
   Functional f;
@@ -83,8 +76,14 @@ struct Algebra {
   // f(x_a - x_b).
   Quantity ApplyPoints(const Functional &f, int a, int b);
 
-  // The terms of the relation, whose sum is zero. Terms that are identically
-  // zero are left out.
+  // The terms of the relation, whose sum is zero: each is a sign and two
+  // factors. They are in the checker's order.
+  struct Product {
+    int sign = 0;
+    Quantity x, y;
+  };
+  std::vector<Product> Products(const Relation &r);
+  // The same without the terms that are identically zero.
   std::vector<Term> Terms(const Relation &r);
 
   // The number of the atom with this key.

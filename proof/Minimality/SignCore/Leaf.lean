@@ -2,6 +2,7 @@ module
 
 public import Minimality.SignCore.Relation
 public import Minimality.Type21SAT.Lex2
+public import Minimality.SplitLeaf
 
 @[expose] public section
 
@@ -9,8 +10,9 @@ public import Minimality.Type21SAT.Lex2
 # Sign cores (5): leaves
 
 A leaf is a way to look at the solid from which it passes through itself. It is along `u`, turned a little toward `d`, and then a little toward a normal `n` or `-n`. A state
-can show that the leaf applies: it tells which faces point to the viewer (`facing`), and in the outline of the solid enough about the heights (`above`) to exclude that it goes up and
-down twice. Then the solid has an inward motion by `s0x_lex2_rupert`.
+can show that the leaf applies: it tells which faces point to the viewer (`facing`) and enough about the heights (`above`). There are two kinds of leaves. In a plain leaf the
+outline of the solid doesn't go up and down twice (`unimodal`), and then the solid has an inward motion by `s0x_lex2_rupert`. In a split leaf, the heights over a corner of the
+outline agree with the slopes against one side of it (`rises`), and `split_lex2_rupert` gives the motion.
 -/
 
 set_option autoImplicit false
@@ -152,13 +154,17 @@ theorem firstSign_pos2 {p q : ℝ} (h : firstSign [p, q] = 1) : 0 < p ∨ p = 0 
 /-! ### The faces and the outline -/
 
 /-- A way to look at the solid: along the gradient of `along`, turned toward that of `turned` times the sign `turn`, and then to the normal of `normal` times the sign `tilt`. The
-outline is given by its vertices, counterclockwise or clockwise. -/
+outline is given by its vertices, counterclockwise or clockwise. In a split leaf, `splitSign` is not zero, and the split is at the side that starts at the vertex number `splitSide` of
+the outline and at its corner number `splitCorner`. -/
 structure Leaf where
   along : Functional
   turned : Functional
   turn : SignType
   normal : ℕ
   tilt : SignType
+  splitSign : SignType
+  splitSide : ℕ
+  splitCorner : ℕ
   outline : List ℕ
 
 namespace Leaf
@@ -211,14 +217,37 @@ def unimodal (A k : ℕ) : Bool :=
   all (fun i => all (fun d => all (fun c => all (fun b => Nat.beq b 0 || higher (Nat.add i b) i || higher (Nat.add i b) (Nat.add i c) ||
     higher (Nat.add i d) i || higher (Nat.add i d) (Nat.add i c)) c) d) k) k
 
+/-- The sign of `det (x p - x q, x r - x s, u)`, if it is known and not zero. -/
+def slope (p q r s : ℕ) : Option SignType :=
+  let e := bif Nat.blt p q then edge p q else edge q p
+  let f := bif Nat.blt r s then edge r s else edge s r
+  lexSign K C 5 [(bif xor (Nat.blt p q) (Nat.blt r s) then -1 else 1, match l.along with
+    | .dot v => detNames F e f v
+    | .det v w => wedgeNames F e f v w
+    | .wedge _ _ => [])]
+
+/-- For all sides but the one of the split, and their ends other than the corner of the split, the height over this corner and the slope against the side have the product `splitSign`. -/
+def rises (k : ℕ) : Bool :=
+  let row (j : ℕ) (r : SignType) : Bool := Nat.beq (Nat.mod j k) l.splitCorner || match l.above F K C (l.vertex j) (l.vertex l.splitCorner) with
+    | some s => match s * r * l.splitSign with
+      | 1 => true
+      | _ => false
+    | none => false
+  Nat.blt l.splitSide k && Nat.blt l.splitCorner k && !Nat.beq l.splitCorner l.splitSide && !Nat.beq l.splitCorner (Nat.mod (Nat.succ l.splitSide) k) &&
+    all (fun i => Nat.beq i l.splitSide || match l.slope F K C (l.vertex (Nat.succ i)) (l.vertex i) (l.vertex (Nat.succ l.splitSide)) (l.vertex l.splitSide) with
+      | some r => row i r && row (Nat.succ i) r
+      | none => false) k
+
 /-- The state shows that the leaf applies. -/
 def applies : Bool :=
   match l.front F K C F.length with
   | none => false
   | some U => force U fun U => force l.outline.length fun k =>
       Nat.ble 3 k && all (fun i => side F U (l.vertex i) (l.vertex (Nat.succ i))) k && all (fun i => all (fun j => !Nat.beq (l.vertex i) (l.vertex j)) i) k &&
-      (first (fun t => bif Nat.beq (Nat.land (excluded K C 1 (l.along.names F (Nat.add 64 t))) 2) 0 then none else some t) F.length).isSome &&
-      force (l.order F K C l.outline) fun A => l.unimodal A k
+      match l.splitSign with
+      | 0 => (first (fun t => bif Nat.beq (Nat.land (excluded K C 1 (l.along.names F (Nat.add 64 t))) 2) 0 then none else some t) F.length).isSome &&
+          force (l.order F K C l.outline) fun A => l.unimodal A k
+      | _ => l.rises F K C k
 
 end Leaf
 
@@ -331,6 +360,36 @@ theorem Leaf.order_sound : ∀ {ps : List ℕ}, (∀ p ∈ ps, p < 8) → ∀ p 
           · exact .inr ⟨by linarith, by linarith⟩
       · exact start p hp q hq hb
 
+theorem Leaf.slope_sound {p q r t : ℕ} (hp : p < 8) (hq : q < 8) (hr : r < 8) (ht : t < 8) {s : SignType} (h : l.slope F K C p q r t = some s) :
+    SignType.sign (det3 (x p - x q) (x r - x t) (l.u x N)) = s ∧ s ≠ 0 := by
+  have one {r : ℝ} (h : firstSign [r] = s) : SignType.sign r = s := by
+    rw [firstSign] at h
+    split_ifs at h with h0
+    · rw [h0, sign_zero]; exact h
+    · exact h
+  have nz (a : SignType) {ns : List Name} (h : lexSign K C 5 [(a, ns)] = some s) : s ≠ 0 := by
+    simp only [lexSign, force_eq] at h
+    cases h1 : Nat.beq (Nat.land 5 (excluded K C a ns)) 0 <;> rw [h1] at h
+    · cases h2 : Nat.beq (Nat.land (excluded K C a ns) 2) 0 <;> rw [h2] at h
+      · rw [Bool.cond_false, Bool.cond_false] at h
+        cases h3 : Nat.beq (Nat.land (Nat.land 5 (excluded K C a ns)) 1) 0 <;> rw [h3] at h <;> obtain rfl := Option.some.inj h <;> decide
+      · simp at h
+    · simp at h
+  have names (e f : ℕ) : AllNamed (vec x N) (det3 (vec x N e) (vec x N f) (l.u x N)) (match l.along with
+      | .dot v => detNames F e f v
+      | .det v w => wedgeNames F e f v w
+      | .wedge _ _ => []) := by
+    unfold Leaf.u
+    cases l.along with
+    | dot v => exact detNames_sound hS e f v
+    | det v w => exact wedgeNames_sound hS e f v w
+    | wedge v w => simp [AllNamed]
+  unfold Leaf.slope at h
+  dsimp only at h
+  refine ⟨one (lexSign_sound hC (.cons ⟨_, names _ _, ?_⟩ .nil) h), nz _ h⟩
+  cases hpq : Nat.blt p q <;> cases hrt : Nat.blt r t <;> simp only [Bool.cond_true, Bool.cond_false, vec_edge hp hq, vec_edge hq hp, vec_edge hr ht, vec_edge ht hr] <;>
+    simp [det3_expand] <;> ring
+
 omit hS hC in
 theorem side_sound {U p q : ℕ} (h : Leaf.side F U p q = true) : ∃ a b, a < F.length ∧ b < F.length ∧ U.testBit a = true ∧ U.testBit b = false ∧
     (face F a).has p = true ∧ (face F b).has p = true ∧ (face F a).has q = true ∧ (face F b).has q = true ∧
@@ -360,13 +419,13 @@ def vertices (F : List Face) (t : Fin F.length) : Finset (Fin 7) := univ.filter 
 
 /-- **If the state shows that the leaf applies, then the solid has an inward motion.** -/
 theorem Leaf.applies_sound {y : Fin 7 → ℝ³} (G : H21.S0xFac F.length (vertices F) y) (hx : ∀ i : Fin 7, x i = y i) (hN : ∀ t : Fin F.length, N t = G.N t)
-    (hy : Function.Injective y) (h : l.applies F K C = true) : HasInwardMotion (univ.image y) := by
+    (hy : Function.Injective y) (hb : Split.NoBetween y) (h : l.applies F K C = true) : HasInwardMotion (univ.image y) := by
   unfold Leaf.applies at h
   split at h
   · simp at h
   rename_i U hU
   simp only [force_eq, Bool.and_eq_true] at h
-  obtain ⟨⟨⟨⟨hk, hs⟩, hd⟩, hu⟩, hm⟩ := h
+  obtain ⟨⟨⟨hk, hs⟩, hd⟩, hm⟩ := h
   generalize hk' : l.outline.length = k at hk hs hd hm
   have hk : 3 ≤ k := Nat.le_of_ble_eq_true hk
   have hk0 : NeZero k := ⟨by omega⟩
@@ -383,8 +442,8 @@ theorem Leaf.applies_sound {y : Fin 7 → ℝ³} (G : H21.S0xFac F.length (verti
   let c : ZMod k → Fin 7 := fun i => ⟨l.vertex i.val, h7 _⟩
   have mem (t : Fin F.length) (i : Fin 7) : i ∈ vertices F t ↔ (face F t).has i = true := by simp [vertices]
   have facing := fun t : Fin F.length => l.facing_sound hS hC ((l.front_sound hU t).1 t.isLt)
-  refine H21.s0x_lex2_rupert (k := k) (c := c) (pat := fun t => U.testBit t) (u := l.u x N) (d := l.d x N) (w := l.w N) G hy ?_ hk ?_ ?_ ?_ ?_
-  · -- The vertices are different.
+  -- The vertices are different.
+  have inj : Function.Injective c := by
     intro i j hij
     have hij : l.vertex i.val = l.vertex j.val := congrArg Fin.val hij
     have ne {i j : ℕ} (hi : i < k) (hj : j < i) : l.vertex i ≠ l.vertex j := by
@@ -395,7 +454,8 @@ theorem Leaf.applies_sound {y : Fin 7 → ℝ³} (G : H21.S0xFac F.length (verti
     · exact absurd hij.symm (ne j.val_lt h)
     · exact ZMod.val_injective k h
     · exact absurd hij (ne i.val_lt h)
-  · -- The outline is the boundary between front and back.
+  -- The outline is the boundary between front and back.
+  have cyc : H21.S0xCycOK (vertices F) c (fun t => U.testBit t) := by
     intro i
     obtain ⟨a, b, ha, hb, h1, h2, h3, h4, h5, h6, h7⟩ := side_sound (hs i.val i.val_lt)
     have hn : ((c (i + 1) : Fin 7) : ℕ) = l.vertex (Nat.succ i.val) := by
@@ -404,55 +464,126 @@ theorem Leaf.applies_sound {y : Fin 7 → ℝ³} (G : H21.S0xFac F.length (verti
     refine ⟨⟨a, ha⟩, ⟨b, hb⟩, h1, h2, (mem _ _).2 h3, (mem _ _).2 h4, (mem _ _).2 (by rw [hn]; exact h5), (mem _ _).2 (by rw [hn]; exact h6), fun q hq hq' => ?_⟩
     rw [mem, mem, Bool.not_eq_true, Bool.not_eq_true]
     exact h7 q (fun h => hq (Fin.ext h)) fun h => hq' (Fin.ext (h.trans hn.symm))
-  · -- The view is a direction.
-    intro h0
-    obtain ⟨t, ht⟩ := Option.isSome_iff_exists.1 hu
-    obtain ⟨t', -, ht⟩ := first_some ht
-    have zero : ⟪l.along.grad (vec x N), vec x N (Nat.add 64 t')⟫ = 0 := by
-      rw [show l.along.grad (vec x N) = 0 from h0, inner_zero_left]
-    have := excluded_sound hC (s := 1) (l.along.names_sound hS (Nat.add 64 t'))
-    rw [zero, mul_zero, sign_zero, show bit 0 = 1 from rfl, testBit_one] at this
-    cases h : Nat.beq (Nat.land (excluded K C 1 (l.along.names F (Nat.add 64 t'))) 2) 0 <;> rw [h] at this ht
-    · exact absurd this (by decide)
-    · simp at ht
-  · intro t
+  have fac : ∀ t : Fin F.length, (U.testBit t = true → H21.LP3 ⟪G.N t, l.u x N⟫ ⟪G.N t, l.d x N⟫ ⟪G.N t, l.w N⟫) ∧
+      (U.testBit t = false → H21.LP3 (-⟪G.N t, l.u x N⟫) (-⟪G.N t, l.d x N⟫) (-⟪G.N t, l.w N⟫)) := by
+    intro t
     have h := facing t
     rw [← hN t]
     refine ⟨fun ht => ?_, fun ht => ?_⟩
     · rw [show U.testBit t = true from ht] at h; exact firstSign_pos3 h
     · rw [show U.testBit t = false from ht] at h; exact firstSign_pos3 (firstSign_neg h)
-  · -- The heights along the outline.
-    intro B b c' d hb hbc hcd hdk ⟨e1, e2, e3, e4⟩
-    have hA := Leaf.all_iff.1 (Leaf.all_iff.1 (Leaf.all_iff.1 (Leaf.all_iff.1 hm B.val B.val_lt) d hdk) c' hcd) b hbc
-    have not {i j : ZMod k} {p q : ℕ} (hi : l.vertex i.val = l.vertex p) (hj : l.vertex j.val = l.vertex q)
-        (h : H21.LexLE (fun i => ⟪y (c i), l.u x N⟫) (fun i => ⟪y (c i), l.d x N⟫) i j) :
-        (l.order F K C l.outline).testBit (edge (l.vertex p) (l.vertex q)) = false := by
-      by_contra hn
-      have mem8 : ∀ p ∈ l.outline, p < 8 := by
-        intro p hp
-        obtain ⟨n, hn, rfl⟩ := List.mem_iff_getElem.1 hp
-        have := h7 n
-        have e : l.vertex n = l.outline[n] := by
-          show l.outline.getD (n % l.outline.length) 0 = _
-          rw [Nat.mod_eq_of_lt hn, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hn]; rfl
-        omega
-      have hh := l.order_sound hS hC mem8 _ ((h7 p).trans (by norm_num)) _ ((h7 q).trans (by norm_num)) (Bool.not_eq_false _ |>.mp hn)
-      have hi' : y (c i) = x (l.vertex p) := by rw [← hi]; exact (hx (c i)).symm
-      have hj' : y (c j) = x (l.vertex q) := by rw [← hj]; exact (hx (c j)).symm
-      unfold H21.LexLE at h
-      simp only [hi', hj'] at h
-      rcases hh with hh | ⟨hh, hh'⟩ <;> rcases h with h | ⟨h, h'⟩ <;> linarith
-    simp only [beq_bit, Bool.or_eq_true] at hA
-    have n1 := not (next B b) (rfl : l.vertex B.val = _) e1
-    have n2 := not (next B b) (next B c') e2
-    have n3 := not (next B d) (rfl : l.vertex B.val = _) e3
-    have n4 := not (next B d) (next B c') e4
-    rcases hA with (((h | h) | h) | h) | h
-    · exact hb.ne' (Nat.eq_of_beq_eq_true h)
-    · exact absurd h (by rw [show Nat.add B.val b = B.val + b from rfl, n1]; decide)
-    · exact absurd h (by rw [show Nat.add B.val b = B.val + b from rfl, show Nat.add B.val c' = B.val + c' from rfl, n2]; decide)
-    · exact absurd h (by rw [show Nat.add B.val d = B.val + d from rfl, n3]; decide)
-    · exact absurd h (by rw [show Nat.add B.val d = B.val + d from rfl, show Nat.add B.val c' = B.val + c' from rfl, n4]; decide)
+  have at' (i : ZMod k) : y (c i) = x (l.vertex i.val) := (hx (c i)).symm
+  split at hm
+  · rw [Bool.and_eq_true] at hm
+    obtain ⟨hu, hm⟩ := hm
+    refine H21.s0x_lex2_rupert (k := k) (c := c) (pat := fun t => U.testBit t) (u := l.u x N) (d := l.d x N) (w := l.w N) G hy inj hk cyc ?_ fac ?_
+    · -- The view is a direction.
+      intro h0
+      obtain ⟨t, ht⟩ := Option.isSome_iff_exists.1 hu
+      obtain ⟨t', -, ht⟩ := first_some ht
+      have zero : ⟪l.along.grad (vec x N), vec x N (Nat.add 64 t')⟫ = 0 := by
+        rw [show l.along.grad (vec x N) = 0 from h0, inner_zero_left]
+      have := excluded_sound hC (s := 1) (l.along.names_sound hS (Nat.add 64 t'))
+      rw [zero, mul_zero, sign_zero, show bit 0 = 1 from rfl, testBit_one] at this
+      cases h : Nat.beq (Nat.land (excluded K C 1 (l.along.names F (Nat.add 64 t'))) 2) 0 <;> rw [h] at this ht
+      · exact absurd this (by decide)
+      · simp at ht
+    · -- The heights along the outline.
+      intro B b c' d hb hbc hcd hdk ⟨e1, e2, e3, e4⟩
+      have hA := Leaf.all_iff.1 (Leaf.all_iff.1 (Leaf.all_iff.1 (Leaf.all_iff.1 hm B.val B.val_lt) d hdk) c' hcd) b hbc
+      have not {i j : ZMod k} {p q : ℕ} (hi : l.vertex i.val = l.vertex p) (hj : l.vertex j.val = l.vertex q)
+          (h : H21.LexLE (fun i => ⟪y (c i), l.u x N⟫) (fun i => ⟪y (c i), l.d x N⟫) i j) :
+          (l.order F K C l.outline).testBit (edge (l.vertex p) (l.vertex q)) = false := by
+        by_contra hn
+        have mem8 : ∀ p ∈ l.outline, p < 8 := by
+          intro p hp
+          obtain ⟨n, hn, rfl⟩ := List.mem_iff_getElem.1 hp
+          have := h7 n
+          have e : l.vertex n = l.outline[n] := by
+            show l.outline.getD (n % l.outline.length) 0 = _
+            rw [Nat.mod_eq_of_lt hn, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hn]; rfl
+          omega
+        have hh := l.order_sound hS hC mem8 _ ((h7 p).trans (by norm_num)) _ ((h7 q).trans (by norm_num)) (Bool.not_eq_false _ |>.mp hn)
+        have hi' : y (c i) = x (l.vertex p) := by rw [← hi]; exact (hx (c i)).symm
+        have hj' : y (c j) = x (l.vertex q) := by rw [← hj]; exact (hx (c j)).symm
+        unfold H21.LexLE at h
+        simp only [hi', hj'] at h
+        rcases hh with hh | ⟨hh, hh'⟩ <;> rcases h with h | ⟨h, h'⟩ <;> linarith
+      simp only [beq_bit, Bool.or_eq_true] at hA
+      have n1 := not (next B b) (rfl : l.vertex B.val = _) e1
+      have n2 := not (next B b) (next B c') e2
+      have n3 := not (next B d) (rfl : l.vertex B.val = _) e3
+      have n4 := not (next B d) (next B c') e4
+      rcases hA with (((h | h) | h) | h) | h
+      · exact hb.ne' (Nat.eq_of_beq_eq_true h)
+      · exact absurd h (by rw [show Nat.add B.val b = B.val + b from rfl, n1]; decide)
+      · exact absurd h (by rw [show Nat.add B.val b = B.val + b from rfl, show Nat.add B.val c' = B.val + c' from rfl, n2]; decide)
+      · exact absurd h (by rw [show Nat.add B.val d = B.val + d from rfl, n3]; decide)
+      · exact absurd h (by rw [show Nat.add B.val d = B.val + d from rfl, show Nat.add B.val c' = B.val + c' from rfl, n4]; decide)
+  · rename_i h0
+    simp only [Leaf.rises, Bool.and_eq_true, Bool.not_eq_true'] at hm
+    obtain ⟨⟨⟨⟨ha, hc⟩, hca⟩, hca'⟩, hr⟩ := hm
+    have ha := blt_iff.1 ha
+    have hc := blt_iff.1 hc
+    generalize l.splitSide = a at *
+    generalize l.splitCorner = e at *
+    have va : (a : ZMod k).val = a := ZMod.val_cast_of_lt ha
+    have ve : (e : ZMod k).val = e := ZMod.val_cast_of_lt hc
+    have succ (i : ZMod k) : (i + 1).val = Nat.mod (Nat.succ i.val) k := by
+      rw [ZMod.val_add, ZMod.val_one_eq_one_mod, Nat.add_mod_mod]; rfl
+    refine Split.split_lex2_rupert (k := k) (c := c) (pat := fun t => U.testBit t) (u := l.u x N) (d := l.d x N) (w := l.w N) G hy hb inj hk cyc fac
+      (a : ZMod k) (e : ZMod k) (l.splitSign : ℝ) ?_ ?_ ?_
+    · intro h; rw [← va, ← h, ve] at hca; simp at hca
+    · intro h
+      have := congrArg ZMod.val h
+      rw [succ, va, ve] at this
+      rw [← this] at hca'; simp at hca'
+    · intro i j hi hj hje
+      have hr := Leaf.all_iff.1 hr i.val i.val_lt
+      have hia : Nat.beq i.val a = false := by
+        rw [Bool.eq_false_iff]; intro h
+        exact hi (ZMod.val_injective k (by rw [va]; exact Nat.eq_of_beq_eq_true h))
+      rw [hia, Bool.false_or] at hr
+      split at hr
+      swap
+      · simp at hr
+      rename_i r hsl
+      obtain ⟨sl, -⟩ := l.slope_sound hS hC ((h7 _).trans (by norm_num)) ((h7 _).trans (by norm_num)) ((h7 _).trans (by norm_num)) ((h7 _).trans (by norm_num)) hsl
+      rw [Bool.and_eq_true] at hr
+      have row {n : ℕ} (hn : Nat.mod n k = j.val) (h : (Nat.beq (Nat.mod n k) e || match l.above F K C (l.vertex n) (l.vertex e) with
+          | some s => match s * r * l.splitSign with
+            | 1 => true
+            | _ => false
+          | none => false) = true) : ∃ s, l.above F K C (l.vertex j.val) (l.vertex e) = some s ∧ s * r * l.splitSign = 1 := by
+        have hne : Nat.beq (Nat.mod n k) e = false := by
+          rw [Bool.eq_false_iff]; intro h
+          exact hje (ZMod.val_injective k (by rw [ve, ← hn]; exact Nat.eq_of_beq_eq_true h))
+        rw [hne, Bool.false_or, ← wrap n, show n % k = j.val from hn] at h
+        split at h
+        · rename_i s hs
+          refine ⟨s, hs, ?_⟩
+          split at h
+          · assumption
+          · simp at h
+        · simp at h
+      obtain ⟨s, hab, hsr⟩ : ∃ s, l.above F K C (l.vertex j.val) (l.vertex e) = some s ∧ s * r * l.splitSign = 1 := by
+        rcases hj with rfl | rfl
+        · exact row (Nat.mod_eq_of_lt j.val_lt) hr.1
+        · exact row (succ i).symm hr.2
+      have ab := l.above_sound hS hC ((h7 _).trans (by norm_num)) ((h7 _).trans (by norm_num)) hab
+      refine ⟨(s : ℝ), ?_, ?_⟩ <;> dsimp only
+      · rw [inner_sub_left, inner_sub_left, at' j, at' e, ve]
+        cases s with
+        | zero => rw [show SignType.zero = 0 from rfl, zero_mul, zero_mul] at hsr; exact absurd hsr (by decide)
+        | pos => simpa [H21.h21b_LP] using firstSign_pos2 ab
+        | neg => simpa [H21.h21b_LP] using firstSign_pos2 (firstSign_neg ab)
+      · have e1 : y (c (i + 1)) = x (l.vertex (Nat.succ i.val)) := by rw [at', succ]; exact congrArg x (wrap _)
+        have e2 : y (c ((a : ZMod k) + 1)) = x (l.vertex (Nat.succ a)) := by rw [at', succ, va]; exact congrArg x (wrap _)
+        rw [e1, e2, at' i, at' a, va, show ∀ a b c, Split.det3 a b c = det3 a b c from fun a b c => by rw [Split.det3_eq_inner_cross]; rfl]
+        refine sign_eq_one_iff.1 ?_
+        have sg (s : SignType) : SignType.sign (s : ℝ) = s := by cases s <;> simp
+        rw [sign_mul, sl, sign_mul, sg, sg, ← hsr]
+        simp only [mul_comm, mul_left_comm]
 
 end
 

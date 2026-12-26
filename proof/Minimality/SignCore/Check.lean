@@ -46,8 +46,9 @@ def readPoints {α : Type} : ℕ → ℕ → (List ℕ → ℕ → α) → α
   | n + 1, E, k => digit 8 E fun p E => readPoints n E fun ps E => k (p :: ps) E
 
 def readLeaf {α : Type} (E : ℕ) (k : Leaf → ℕ → α) : α :=
-  readFunctional E fun f E => readFunctional E fun g E => digit 4 E fun turn E => digit 4 E fun tilt E => digit 16 E fun n E => digit 8 E fun m E =>
-    readPoints m E fun ps E => k ⟨f, g, readSign turn, n, readSign tilt, ps⟩ E
+  readFunctional E fun f E => readFunctional E fun g E => digit 4 E fun turn E => digit 4 E fun tilt E => digit 16 E fun n E =>
+    digit 4 E fun split E => digit 8 E fun side E => digit 8 E fun corner E => digit 8 E fun m E => readPoints m E fun ps E =>
+      k ⟨f, g, readSign turn, n, readSign tilt, readSign split, side, corner, ps⟩ E
 
 /-- A clause of `n` atoms, each with a set of signs, joined to `C`. -/
 def readClause {α : Type} : ℕ → ℕ → ℕ → (ℕ → ℕ → α) → α
@@ -128,6 +129,42 @@ def check (F : List Face) (K S : ℕ) : List ℕ → ℕ → Known → Bool
     | _ => digit 256 E fun m E => digit 4096 E fun steps E => readClause m S E fun C E => follow db steps C E &&
         (Nat.beq m 0 || db.insertThen (.clause C) depth n fun db => force (Nat.succ n) fun n => check F K S es n db)
 
+/-- A condition on a solid: none of these numbers has a sign in its set. Such a set is a number, with bit 0 for negative, 1 for zero and 2 for positive. -/
+abbrev Condition := List (Key × ℕ)
+
+def Condition.Holds (v : ℕ → ℝ³) (c : Condition) : Prop := ∀ a ∈ c, a.2.testBit (bit (SignType.sign (a.1.val v))) = false
+
+/-- The condition as a state, if its numbers are atoms. -/
+def Condition.state (K : ℕ) : Condition → Option ℕ
+  | [] => some 0
+  | (k, m) :: c => match find K [(1, k)], state K c with
+    | some (1, i), some C => some (Nat.lor C (put m i))
+    | _, _ => none
+
+/-- Checks a core for the solids that satisfy none of the exceptions. -/
+def checkExcept (F : List Face) (K S : ℕ) (es : List ℕ) : List Condition → ℕ → Known → Bool
+  | [], n, db => check F K S es n db
+  | c :: cs, n, db => match c.state K with
+    | none => false
+    | some C => force C fun C => db.insertThen (.clause C) depth n fun db => force (Nat.succ n) fun n => checkExcept F K S es cs n db
+
+theorem Condition.state_sound {v : ℕ → ℝ³} {K : ℕ} : ∀ {c : Condition} {C : ℕ}, c.state K = some C → Valid (atomSign v K) C → c.Holds v
+  | [], _, _, _ => by simp [Condition.Holds]
+  | (k, m) :: c, C, h, hC => by
+    rw [Condition.state] at h
+    split at h
+    · rename_i i D hi hD
+      obtain rfl := Option.some.inj h
+      have split (j b : ℕ) (h : (Nat.lor D (put m i)).testBit (3 * j + b) = false) : D.testBit (3 * j + b) = false ∧ (put m i).testBit (3 * j + b) = false := by
+        rwa [show Nat.lor D (put m i) = D ||| put m i from rfl, Nat.testBit_or, Bool.or_eq_false_iff] at h
+      refine List.forall_mem_cons.2 ⟨?_, state_sound hD fun j => (split _ _ (hC j)).1⟩
+      have h := (split _ _ (hC i)).2
+      have e := find_sound (v := v) (r := k.val v) (by simp [AllNamed, Named]) hi
+      rw [show SignType.pos = 1 from rfl, one_mul] at e
+      rw [e]
+      rwa [show put m i = m <<< (3 * i) from rfl, Nat.testBit_shiftLeft, Nat.add_sub_cancel_left, decide_eq_true (Nat.le_add_right _ _), Bool.true_and] at h
+    · simp at h
+
 theorem start_sound (v : ℕ → ℝ³) (K : ℕ) : ∀ n, Valid (atomSign v K) (start K n)
   | 0 => fun _ => Nat.zero_testBit _
   | n + 1 => by
@@ -173,27 +210,40 @@ variable {F : List Face} {x N : ℕ → ℝ³} {K S : ℕ} {y : Fin 7 → ℝ³}
 
 /-- **A checked core proves an inward motion**: if everything known at the start is true, and there is no inward motion, then the core derives a contradiction. -/
 theorem check_sound (hS : Solid F x N) (hV : Valid (atomSign (vec x N) K) S) (G : H21.S0xFac F.length (vertices F) y) (hx : ∀ i : Fin 7, x i = y i)
-    (hN : ∀ t : Fin F.length, N t = G.N t) (hy : Function.Injective y) (hno : ¬ HasInwardMotion (univ.image y)) :
+    (hN : ∀ t : Fin F.length, N t = G.N t) (hy : Function.Injective y) (hb : Split.NoBetween y) (hno : ¬ HasInwardMotion (univ.image y)) :
     ∀ {es : List ℕ} {n : ℕ} {db : Known}, db.Holds (atomSign (vec x N) K) → check F K S es n db = true → False
   | [], _, _, _, h => by simp [check] at h
   | E :: es, n, db, hdb, h => by
     simp only [check, digit, force_eq, evaluated_eq, Known.insertThen_eq] at h
     split at h
-    · exact check_sound hS hV G hx hN hy hno (db.insert_holds (Relation.terms_sound hS K _ (readRelation_lt _)) _ _ hdb) h
+    · exact check_sound hS hV G hx hN hy hb hno (db.insert_holds (Relation.terms_sound hS K _ (readRelation_lt _)) _ _ hdb) h
     · simp only [readLeaf, readFunctional, digits3, digit, force_eq] at h
       obtain ⟨ps, E', e⟩ := readPoints_eq _ _ _
       rw [e] at h
       obtain ⟨C, E'', e⟩ := readClause_eq _ _ _
       rw [e, Bool.and_eq_true] at h
-      exact check_sound hS hV G hx hN hy hno (db.insert_holds (c := .clause C) (fun hC => hno (Leaf.applies_sound _ hS hC G hx hN hy h.1)) _ _ hdb) h.2
+      exact check_sound hS hV G hx hN hy hb hno (db.insert_holds (c := .clause C) (fun hC => hno (Leaf.applies_sound _ hS hC G hx hN hy hb h.1)) _ _ hdb) h.2
     · generalize Nat.mod (Nat.div E 4) 256 = m at h
       cases hm : Nat.beq m 0
       · obtain ⟨C, E', e⟩ := readClause_eq _ _ _
         rw [e, hm, Bool.false_or, Bool.and_eq_true] at h
-        exact check_sound hS hV G hx hN hy hno (db.insert_holds (c := .clause C) (follow_sound hdb h.1) _ _ hdb) h.2
+        exact check_sound hS hV G hx hN hy hb hno (db.insert_holds (c := .clause C) (follow_sound hdb h.1) _ _ hdb) h.2
       · obtain rfl := Nat.eq_of_beq_eq_true hm
         rw [readClause, Bool.and_eq_true] at h
         exact follow_sound hdb h.1 hV
+
+theorem checkExcept_sound (hS : Solid F x N) (hV : Valid (atomSign (vec x N) K) S) (G : H21.S0xFac F.length (vertices F) y) (hx : ∀ i : Fin 7, x i = y i)
+    (hN : ∀ t : Fin F.length, N t = G.N t) (hy : Function.Injective y) (hb : Split.NoBetween y) (hno : ¬ HasInwardMotion (univ.image y)) {es : List ℕ} :
+    ∀ {cs : List Condition} {n : ℕ} {db : Known}, (∀ c ∈ cs, ¬ c.Holds (vec x N)) → db.Holds (atomSign (vec x N) K) → checkExcept F K S es cs n db = true → False
+  | [], _, _, _, hdb, h => check_sound hS hV G hx hN hy hb hno hdb h
+  | c :: cs, n, db, hc, hdb, h => by
+    rw [checkExcept] at h
+    split at h
+    · simp at h
+    · rename_i C hC
+      rw [force_eq, Known.insertThen_eq, force_eq] at h
+      exact checkExcept_sound hS hV G hx hN hy hb hno (fun c' h' => hc c' (List.mem_cons_of_mem _ h'))
+        (db.insert_holds (c := .clause C) (fun hV => hc c List.mem_cons_self (Condition.state_sound hC hV)) _ _ hdb) h
 
 end
 

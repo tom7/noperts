@@ -365,16 +365,18 @@ normals.  A constraint is a relation between them (a sum around a triangle,
 Cramer's rule, a double cross product), or a leaf: a view from which the solid
 passes through itself, with the signs that show it.  A lemma excludes a set of
 signs, by steps that each use one constraint.  A core is a list of numbers, which
-one function reads and checks in the kernel, for any type.
+one function reads and checks in the kernel, for any type.  It can leave out the
+solids that satisfy one of some conditions on their signs; they are then proved by
+hand.
 
 | module | contents |
 |---|---|
 | `SignCore/Signs` | sets of signs as numbers, the constraints, and the step of a proof (`valid_step`) |
 | `SignCore/Numbers`, `SignCore/NumbersSound` | a type as a list of faces, its solids (`Solid`), and the names that a number has: what the type says about its sign, or simpler numbers with the same sign |
 | `SignCore/Relation` | the atoms of a core and the three relations |
-| `SignCore/Leaf` | the leaves (`Leaf.applies_sound`) |
+| `SignCore/Leaf` | the leaves, plain and split (`Leaf.applies_sound`) |
 | `SignCore/Check` | the checker and its soundness (`check`, `check_sound`) |
-| `SignCore/Main` | the orientation of the faces, and the theorem for a type (`hasInwardMotion_of_core`) |
+| `SignCore/Main` | the orientation of the faces, and the theorem for a type (`hasInwardMotion_of_core`, `hasInwardMotion_of_core_except`) |
 | `SignCore/Type09` | type 09: the core and `hasInwardMotion_type09`, written by `search/sign-cores` |
 
 The imports of the proof go through `MathlibSubset.lean` (at the root of

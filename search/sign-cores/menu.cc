@@ -44,8 +44,9 @@ std::vector<Relation> SplitRelations(const View &view) {
   if (view.b < 0) return relations;
   for (int e = 0; e < NUM_EDGES; e++)
     for (int f = e + 1; f < NUM_EDGES; f++)
-      relations.push_back({.schema = Relation::BINET,
-          .v = {e, f, view.a, view.b}});
+      relations.push_back({.schema = Relation::DOUBLE,
+          .f = {.kind = Functional::DOT, .v = {view.b, 0}},
+          .v = {e, f, view.a, 0}});
   return relations;
 }
 
@@ -129,7 +130,8 @@ std::vector<Relation> AllRelations(const SolidType &type,
       const bool split = level >= 4 && b < NORMAL && a < NORMAL &&
         (c >= NORMAL || d >= NORMAL);
       if (known || lines || common || split)
-        relations.push_back({.schema = Relation::BINET, .v = {a, b, c, d}});
+        relations.push_back({.schema = Relation::DOUBLE,
+            .f = {.kind = Functional::DOT, .v = {d, 0}}, .v = {a, b, c, 0}});
     }
   }
 
@@ -139,31 +141,23 @@ std::vector<Relation> AllRelations(const SolidType &type,
     for (const auto &[a, b] : pairs)
       if (a < NORMAL && b < NORMAL && Turns(a, b))
         for (int c : normals)
-          relations.push_back({.schema = Relation::TRIPLE, .f = f,
+          relations.push_back({.schema = Relation::DOUBLE, .f = f,
               .v = {a, b, c, 0}});
   }
 
   if (level < 3) return relations;
-  // The same for normals and two edges.
-  for (int n : normals) {
-    for (int e = 0; e < NUM_EDGES; e++) {
-      for (int f = e + 1; f < NUM_EDGES; f++) {
-        relations.push_back({.schema = Relation::LAGRANGE,
-            .f = {.kind = Functional::DOT, .v = {n, 0}}, .v = {e, f, 0, 0}});
+  // Cramer's rule in the plane of a face: with f = <n, .> only the terms for the
+  // last two vectors are not zero.
+  for (int n : normals)
+    for (int e = 0; e < NUM_EDGES; e++)
+      for (int f = e + 1; f < NUM_EDGES; f++)
         if (type.ContainsEdge(n - NORMAL, e) &&
-            type.ContainsEdge(n - NORMAL, f)) {
+            type.ContainsEdge(n - NORMAL, f))
           for (int c : basis)
-            relations.push_back({.schema = Relation::FLAT,
-                .f = {.kind = Functional::DOT, .v = {n, 0}},
-                .v = {e, f, c, -1}});
-          for (const auto &[c, d] : pairs)
-            relations.push_back({.schema = Relation::FLAT,
-                .f = {.kind = Functional::DOT, .v = {n, 0}},
-                .v = {e, f, c, d}});
-        }
-      }
-    }
-  }
+            if (c != n)
+              relations.push_back({.schema = Relation::CRAMER,
+                  .f = {.kind = Functional::DOT, .v = {n, 0}},
+                  .v = {e, f, c, n}});
   if (level < 4) return relations;
 
   // Cramer's rule for any four edges, or for three and a normal on which the
@@ -190,13 +184,6 @@ std::vector<Relation> AllRelations(const SolidType &type,
     }
   }
   if (level < 5) return relations;
-
-  for (int n : normals)
-    for (int e = 0; e < NUM_EDGES; e++)
-      for (int t : normals)
-        if (t != n)
-          relations.push_back({.schema = Relation::LAGRANGE,
-              .f = {.kind = Functional::DOT, .v = {n, 0}}, .v = {e, t, 0, 0}});
 
   // The same for three edges or normals, where the functional is the inner
   // product with a normal or an edge along the face.

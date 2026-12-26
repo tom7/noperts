@@ -48,20 +48,6 @@ inline constexpr int ExcludedFactor(int exy, int ey) {
   return excluded;
 }
 
-// The signs excluded for x * x and, from those of a square, for x.
-inline constexpr int ExcludedSquare(int ex) {
-  int allowed = 0;
-  for (int s = -1; s <= 1; s++)
-    if (!(ex & SignBit(s))) allowed |= SignBit(s * s);
-  return ALL_SIGNS & ~allowed;
-}
-inline constexpr int ExcludedRoot(int exx) {
-  int excluded = 0;
-  for (int s = -1; s <= 1; s++)
-    if (exx & SignBit(s * s)) excluded |= SignBit(s);
-  return excluded;
-}
-
 // A sum is zero. `common` is excluded for every other term, and `nonzero` says
 // that some other term is not zero. The signs excluded for the last term.
 inline constexpr int ExcludedTerm(int common, bool nonzero) {

@@ -84,21 +84,18 @@ struct CheckerTerm {
   std::array<int, 2> atoms = {0, 0};
 };
 
-struct CheckerRelation {
-  enum Schema { TRIANGLE, CRAMER, DOUBLE };
-  Schema schema = TRIANGLE;
-  Functional f;
-  std::array<int, 4> v = {0, 0, 0, 0};
-};
-
 struct Entry {
-  enum Kind { RELATION, LEAF, LEMMA };
+  // The exceptions come first, and aren't in the list of numbers.
+  enum Kind { RELATION, LEAF, LEMMA, EXCEPTION };
   Kind kind = RELATION;
-  CheckerRelation relation;
+  Relation relation;
   std::vector<CheckerTerm> terms;
   View view;
   int turn = 0;
   int tilt = 0;
+  // The first vertex of the side, or -1 if the leaf is a plain one.
+  int split_edge = -1;
+  int split_corner = -1;
   std::vector<Literal> clause;
   std::vector<Step> steps;
 };
@@ -120,7 +117,7 @@ struct Writer {
     char kind = 0;
     Relation relation;
     View view;
-    int turn = 0, tilt = 0, split_edge = -1;
+    int turn = 0, tilt = 0, split_edge = -1, split_corner = -1;
     std::vector<std::pair<AtomKey, int>> clause;
     std::vector<int> antecedents;
   };
@@ -145,9 +142,8 @@ struct Writer {
       return line;
     }
     if (line.kind == 'l') {
-      int corner;
       *file >> line.view.a >> line.view.b >> line.view.face >> line.turn >>
-        line.tilt >> line.split_edge >> corner;
+        line.tilt >> line.split_edge >> line.split_corner;
     }
     int size;
     *file >> size;
@@ -169,73 +165,17 @@ struct Writer {
     return line;
   }
 
-  // In the terms of the checker. There, all relations are of three kinds.
-  static CheckerRelation Convert(const Relation &r) {
-    const auto &[a, b, c, d] = r.v;
-    using enum CheckerRelation::Schema;
-    switch (r.schema) {
-    case Relation::TRIANGLE: return {TRIANGLE, r.f, r.v};
-    case Relation::CRAMER: return {CRAMER, r.f, r.v};
-    case Relation::BINET:
-      return {DOUBLE, {.kind = Functional::DOT, .v = {d, 0}}, {a, b, c, 0}};
-    case Relation::TRIPLE: return {DOUBLE, r.f, {a, b, c, 0}};
-    case Relation::FLAT:
-      CHECK(d < 0) << "The checker doesn't have this relation.";
-      return {CRAMER, r.f, {a, b, c, r.f.v[0]}};
-    case Relation::LAGRANGE: break;
-    }
-    LOG(FATAL) << "The checker doesn't have this relation.";
-  }
-
-  using QuantityTerm = std::pair<int, std::array<Quantity, 2>>;
-  std::vector<QuantityTerm> Terms(const CheckerRelation &r) {
-    static constexpr Quantity One = {.sign = 1};
-    const auto &[a, b, c, d] = r.v;
-    const Functional &f = r.f;
-    Algebra &g = algebra;
-    switch (r.schema) {
-    case CheckerRelation::TRIANGLE:
-      return {{1, {g.ApplyPoints(f, a, b), One}},
-              {1, {g.ApplyPoints(f, b, c), One}},
-              {-1, {g.ApplyPoints(f, a, c), One}}};
-    case CheckerRelation::CRAMER:
-      return {{1, {g.Det(b, c, d), g.Apply(f, a)}},
-              {-1, {g.Det(a, c, d), g.Apply(f, b)}},
-              {1, {g.Det(a, b, d), g.Apply(f, c)}},
-              {-1, {g.Det(a, b, c), g.Apply(f, d)}}};
-    case CheckerRelation::DOUBLE: {
-      Quantity both;
-      if (f.kind == Functional::DOT) {
-        both = g.Wedge(a, b, c, f.v[0]);
-      } else {
-        // The cross product is a multiple of a basis vector.
-        const std::vector<Term> t = g.Terms({.schema = Relation::TRIPLE,
-            .f = f, .v = {a, b, c, 0}});
-        const Quantity x = g.Dot(a, c), y = g.Apply(f, b);
-        const Quantity z = g.Dot(b, c), w = g.Apply(f, a);
-        const int others = (x.sign * y.sign != 0) + (z.sign * w.sign != 0);
-        if ((int)t.size() > others)
-          both = {.sign = -t[0].sign, .atom = t[0].atoms[0]};
-      }
-      return {{-1, {both, One}},
-              {1, {g.Dot(a, c), g.Apply(f, b)}},
-              {-1, {g.Dot(b, c), g.Apply(f, a)}}};
-    }
-    }
-    LOG(FATAL) << "Bad schema.";
-  }
-
   void Convert() {
     // The atoms that occur.
     std::set<int> used;
-    std::vector<std::vector<QuantityTerm>> terms(lines.size());
+    std::vector<std::vector<Algebra::Product>> products(lines.size());
     for (int i = 0; i < (int)lines.size(); i++) {
       if (lines[i].kind == 'r') {
-        terms[i] = Terms(Convert(lines[i].relation));
-        for (const auto &[sign, q] : terms[i])
-          if (q[0].sign != 0 && q[1].sign != 0)
-            for (const Quantity &x : q)
-              if (x.atom >= 0) used.insert(x.atom);
+        products[i] = algebra.Products(lines[i].relation);
+        for (const auto &[sign, x, y] : products[i])
+          if (x.sign != 0 && y.sign != 0)
+            for (const Quantity &q : {x, y})
+              if (q.atom >= 0) used.insert(q.atom);
       } else {
         for (const auto &[key, signs] : lines[i].clause)
           used.insert(algebra.AtomIndex(key));
@@ -263,32 +203,42 @@ struct Writer {
     }
 
     std::vector<int> number(lines.size(), -1);
+    // Clauses with one literal say that a square isn't negative, which the
+    // checker knows.
+    for (int i = 0; i < (int)lines.size(); i++) {
+      if (lines[i].kind != 'c' || lines[i].clause.size() == 1) continue;
+      Entry e{.kind = Entry::EXCEPTION};
+      for (const auto &[key, signs] : lines[i].clause)
+        e.clause.push_back({Atom(algebra.AtomIndex(key)), signs});
+      number[i] = entries.size();
+      entries.push_back(e);
+    }
+
     for (int i = 0; i < (int)lines.size(); i++) {
       const Line &line = lines[i];
+      if (line.kind == 'c') continue;
       Entry e;
       for (const auto &[key, signs] : line.clause)
         e.clause.push_back({Atom(algebra.AtomIndex(key)), signs});
       switch (line.kind) {
       case 'r':
         e.kind = Entry::RELATION;
-        e.relation = Convert(line.relation);
-        for (const auto &[sign, q] : terms[i]) {
+        e.relation = line.relation;
+        for (const auto &[sign, x, y] : products[i]) {
           CheckerTerm t;
-          t.sign = sign * q[0].sign * q[1].sign;
-          if (t.sign != 0) t.atoms = {Atom(q[0].atom), Atom(q[1].atom)};
+          t.sign = sign * x.sign * y.sign;
+          if (t.sign != 0) t.atoms = {Atom(x.atom), Atom(y.atom)};
           e.terms.push_back(t);
         }
         break;
       case 'l':
-        CHECK(line.split_edge < 0) << "Unimplemented";
         e.kind = Entry::LEAF;
         e.view = line.view;
         e.turn = line.turn;
         e.tilt = line.tilt;
+        e.split_edge = line.split_edge;
+        e.split_corner = line.split_corner;
         break;
-      case 'c':
-        CHECK(line.clause.size() == 1) << "Unimplemented";
-        continue;
       case 'x': {
         e.kind = Entry::LEMMA;
         std::vector<int> antecedents;
@@ -442,12 +392,12 @@ struct Writer {
     p.Digit(4, (int)e.kind);
     switch (e.kind) {
     case Entry::RELATION: {
-      const CheckerRelation &r = e.relation;
+      const Relation &r = e.relation;
       p.Digit(4, (int)r.schema);
       PackFunctional(r.f, &p);
-      const int n = r.schema == CheckerRelation::CRAMER ? 4 : 3;
+      const int n = r.schema == Relation::CRAMER ? 4 : 3;
       for (int i = 0; i < n; i++) {
-        p.Digit(128, r.schema == CheckerRelation::TRIANGLE ? r.v[i] :
+        p.Digit(128, r.schema == Relation::TRIANGLE ? r.v[i] :
                 BasisCode(r.v[i]));
       }
       break;
@@ -458,7 +408,10 @@ struct Writer {
       p.Digit(4, SignCode(e.turn));
       p.Digit(4, SignCode(e.tilt));
       p.Digit(16, e.view.face);
-      const std::vector<int> outline = Outline(e);
+      const auto &[outline, split] = Outline(e);
+      p.Digit(4, SignCode(split.sign));
+      p.Digit(8, split.side);
+      p.Digit(8, split.corner);
       p.Digit(8, outline.size());
       for (int v : outline) p.Digit(8, v);
       p.Digit(256, e.clause.size());
@@ -480,12 +433,22 @@ struct Writer {
         p.Digit(4, s.term);
       }
       break;
+    case Entry::EXCEPTION:
+      LOG(FATAL) << "Exceptions aren't in the list.";
     }
     return p.Hex();
   }
 
+  // A split leaf: the numbers of the first vertex of the side and of the corner
+  // along the outline, and the sign of height times slope.
+  struct Split {
+    int sign = 0;
+    int side = 0;
+    int corner = 0;
+  };
+
   // The clause of a leaf determines which faces are in front.
-  std::vector<int> Outline(const Entry &e) const {
+  std::pair<std::vector<int>, Split> Outline(const Entry &e) const {
     std::map<uint32_t, int> excluded = {{ONE_CODE, NEG | ZERO}};
     for (const Literal &l : e.clause) excluded[codes[l.atom]] |= l.signs;
     Algebra g(type);
@@ -495,23 +458,82 @@ struct Writer {
         const auto it = excluded.find(code);
         return it == excluded.end() ? 0 : Scale(sign * q.sign, it->second);
       };
+    // The sign of the first number that isn't zero.
+    auto FirstSign = [](const std::vector<int> &all) {
+        int common = NEG | POS;
+        for (int x : all) {
+          common &= x;
+          if (common == 0) break;
+          if (x & ZERO) return (common & NEG) ? 1 : -1;
+        }
+        return 0;
+      };
+    const Functional along = e.view.Along();
+    const Functional turned = e.view.Turned();
     uint32_t front = 0;
     for (int t = 0; t < type.NumFaces(); t++) {
       const int n = NORMAL + t;
-      const std::array<int, 3> all =
-        {Excluded(1, g.Apply(e.view.Along(), n)),
-         Excluded(e.turn, g.Apply(e.view.Turned(), n)),
-         Excluded(e.tilt, g.Dot(NORMAL + e.view.face, n))};
-      // Not negative until one of them is positive.
-      for (int x : all) {
-        if (!(x & NEG)) break;
-        if (x & ZERO) {
-          front |= 1u << t;
-          break;
-        }
-      }
+      const int sign = FirstSign(
+          {Excluded(1, g.Apply(along, n)),
+           Excluded(e.turn, g.Apply(turned, n)),
+           Excluded(e.tilt, g.Dot(NORMAL + e.view.face, n))});
+      CHECK(sign != 0);
+      if (sign > 0) front |= 1u << t;
     }
-    return type.Silhouette(front);
+    const std::vector<int> outline = type.Silhouette(front);
+    if (e.split_edge < 0) return {outline, {}};
+
+    Split split;
+    const int n = outline.size();
+    for (int i = 0; i < n; i++) {
+      if (outline[i] == e.split_edge) split.side = i;
+      if (outline[i] == e.split_corner) split.corner = i;
+    }
+    auto Edge = [&](int i, int j) {
+        return EdgeIndex(outline[i % n], outline[j % n]);
+      };
+    // One of the products is enough here.
+    int i = split.side + 1;
+    if (i % n == split.corner) i++;
+    const auto &[h, hs] = Edge(i, split.corner);
+    const auto &[r, rs] = Edge(i + 1, i);
+    const auto &[a, as] = Edge(split.side + 1, split.side);
+    const int height = hs * FirstSign(
+        {Excluded(1, g.Apply(along, h)), Excluded(e.turn, g.Apply(turned, h))});
+    const Quantity rise = along.kind == Functional::DOT ?
+      g.Det(r, a, along.v[0]) : g.Wedge(r, a, along.v[0], along.v[1]);
+    const int slope = rs * as * FirstSign({Excluded(1, rise)});
+    split.sign = height * slope;
+    CHECK(split.sign != 0);
+    return {outline, split};
+  }
+
+  // The names of the basis vectors in Lean: the digits in base 8 are the two
+  // vertices of an edge.
+  static std::string BasisName(int v) {
+    return std::format("0o{:02o}", BasisCode(v));
+  }
+
+  // The exceptions as conditions on numbers of the solid.
+  std::string Exceptions() const {
+    std::map<uint32_t, AtomKey> keys;
+    for (const AtomKey &key : algebra.atoms) keys[AtomCode(key)] = key;
+    std::string out;
+    for (const Entry &e : entries) {
+      if (e.kind != Entry::EXCEPTION) continue;
+      if (!out.empty()) out += ",\n   ";
+      out += "[";
+      for (const Literal &l : e.clause) {
+        if (&l != &e.clause[0]) out += ", ";
+        const AtomKey &key = keys.at(codes[l.atom]);
+        static constexpr const char *NAMES[3] = {".dot", ".det", ".wedge"};
+        out += std::format("({}", NAMES[key.kind]);
+        for (int i = 0; i < key.kind + 2; i++) out += " " + BasisName(key.v[i]);
+        out += std::format(", 0b{:03b})", l.signs);
+      }
+      out += "]";
+    }
+    return out;
   }
 
   // Which triangles determine the orientation of which others.
@@ -569,6 +591,7 @@ struct Writer {
     std::string core;
     std::string line = " ";
     for (int i = 0; i < (int)entries.size(); i++) {
+      if (entries[i].kind == Entry::EXCEPTION) continue;
       std::string word = Pack(entries[i]);
       if (i + 1 < (int)entries.size()) word += ",";
       if (line.size() + word.size() > 158 && line.size() > 1) {
@@ -579,14 +602,14 @@ struct Writer {
     }
     core += line;
 
-    return std::format(
+    const std::string exceptions = Exceptions();
+    std::string lean = std::format(
         "-- Generated by search/sign-cores; do not edit by hand.\n"
         "module\n\n"
         "public import Minimality.SignCore.Main\n\n"
         "@[expose] public section\n\n"
         "/-!\n"
-        "# Type {0}: every solid with the faces of type {0} has an inward "
-        "motion\n\n"
+        "# Type {0}: the sign core\n\n"
         "The core is a list of relations between the numbers of the solid, "
         "leaves, and lemmas; `Minimality.SignCore.check` reads it.\n"
         "-/\n\n"
@@ -602,17 +625,41 @@ struct Writer {
         "about. -/\n"
         "def atoms : ℕ :=\n  {5}\n\n"
         "/-- The constraints and the lemmas. -/\n"
-        "def core : List ℕ := [\n{6}]\n\n"
-        "/-- **Type {0}: every realizing solid has an inward motion**, with no "
-        "hypothesis on its position. -/\n"
-        "theorem hasInwardMotion_type{0} {{x : Fin 7 → ℝ³}} (hR : RealizesFaces "
-        "x (sevenTypeFaces {1})) : HasInwardMotion (Finset.univ.image x) :=\n"
-        "  hasInwardMotion_of_core (F := faces) (es := steps) (K := atoms) "
-        "(core := core) (n := {4}) (by decide +kernel) (by decide +kernel)\n"
-        "    (by decide +kernel) (by decide +kernel) hR\n\n"
-        "end Minimality.H{0}.SAT\n",
+        "def core : List ℕ := [\n{6}]\n\n",
         number, type.number - 1, faces, Orientation(), codes.size(),
         atoms.Hex(), core);
+
+    const std::string conclusion = "HasInwardMotion (Finset.univ.image ";
+    const std::string checks = "(by decide +kernel) (by decide +kernel) "
+      "(by decide +kernel) (by decide +kernel)";
+    if (exceptions.empty()) {
+      lean += std::format(
+          "/-- **Type {0}: every realizing solid has an inward motion**, with "
+          "no hypothesis on its position. -/\n"
+          "theorem hasInwardMotion_type{0} {{x : Fin 7 → ℝ³}} (hR : "
+          "RealizesFaces x (sevenTypeFaces {1})) : {2}x) :=\n"
+          "  hasInwardMotion_of_core (F := faces) (es := steps) (K := atoms) "
+          "(core := core) (n := {3})\n    {4} hR\n\n",
+          number, type.number - 1, conclusion, codes.size(), checks);
+    } else {
+      lean += std::format(
+          "/-- The solids that the core leaves out satisfy one of these "
+          "conditions on their signs. The edge from `a` to `b` is `0oab`, and "
+          "the\nnormal of face `t` is `0o10t`. -/\n"
+          "def exceptions : List Condition :=\n  [{5}]\n\n"
+          "/-- **Type {0}, up to the exceptions**: if they have an inward "
+          "motion, then every realizing solid does. -/\n"
+          "theorem hasInwardMotion_of_exceptions (h : ∀ {{y : Fin 7 → ℝ³}} "
+          "{{N : ℕ → ℝ³}}, Solid faces (extend y) N →\n"
+          "      ∀ c ∈ exceptions, c.Holds (vec (extend y) N) → {2}y))\n"
+          "    {{x : Fin 7 → ℝ³}} (hR : RealizesFaces x (sevenTypeFaces {1})) "
+          ": {2}x) :=\n"
+          "  hasInwardMotion_of_core_except (F := faces) (es := steps) "
+          "(K := atoms) (core := core) (n := {3})\n    {4} h hR\n\n",
+          number, type.number - 1, conclusion, codes.size(), checks,
+          exceptions);
+    }
+    return lean + std::format("end Minimality.H{}.SAT\n", number);
   }
 
   const SolidType type;
