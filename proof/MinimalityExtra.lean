@@ -8492,6 +8492,55 @@ def NopertOverSixSymmetricVerticesIsSymmetric : Prop :=
 
 end OffAxisTip
 
+section EdgeViewWithALevelLine
+
+open scoped RealInnerProductSpace
+
+/-- **A view along an edge at the tip triangle.** The solid has nine faces of the type of the Septopert: The tip `x 6` has the three neighbors `x 0`, `x 1`, `x 2`, and the vertices `x 3`, `x 4`, `x 5` are opposite to them. The numbers `q i` are the
+coordinates of `x (3 + i)` in the basis of the three edges at the tip. The angles at the tip are arbitrary. Let `B l = x l` and `A l = x (3 + l)`. Look from `B k` to `B j`, for one of the six orders `i`, `j`, `k`. Suppose:
+- The first four inequalities say what the shadow is: On the screen, `A j` is closer than `B i` to the line through the tip and `B k`. If the view is tilted a little, such that `B j` moves away from `B k` on the screen, in the direction of the edge from the tip to `B i`, then `B j` is
+  behind the solid. The vertex `A k` is on the inner side of the lines through `B i`, `A j` and through `A j`, `A i`. So the outline is the pentagon tip, `B i`, `A j`, `A i`, `B k`.
+- The other four compare the heights, where the direction from `B j` to `B k` is up: The tip is not higher than `B i`, and `B k`, `A i`, `A j` are higher than `B i`.
+
+Then the solid is locally Rupert. The test has no free number: One only has to try the six orders.
+
+Why: Tilt the view as described, and turn the solid such that each point moves on the screen parallel to the side between the tip and `B k`, with a speed proportional to its height over `B i`. The tip moves inward along this side, and `B k`, `A i`, `A j` move in
+the other direction, also inward. `B i` stands still. So the level of `B i` separates the tip from the other corners, and `LevelLineOfRimIsLocallyRupert` applies at the corner `B i`. -/
+def EdgeViewWithALevelLineIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k →
+      q j i < 1 → 1 < q i j + q i k → (1 - q j i) * (q k j + q k k) < (1 - q k i) * (q j j + q j k) →
+      (q i j + q i k - q j j - q j k) * (q k i - q j i) < (q i i - q j i) * (q k j + q k k - q j j - q j k) →
+      (let B := ![x 0, x 1, x 2]
+       let A := ![x 3, x 4, x 5]
+       ⟪B k - B j, x 6 - B i⟫ ≤ 0 ∧ 0 < ⟪B k - B j, B k - B i⟫ ∧ 0 < ⟪B k - B j, A i - B i⟫ ∧ 0 < ⟪B k - B j, A j - B i⟫) →
+      IsLocallyRupert (Finset.univ.image x)
+
+/-- **A view along an edge, for right angles at the tip.** The solid is as in `EdgeViewWithALevelLineIsLocallyRupert`, and the three angles at the tip are right angles. Let `W l` be the squared length of the edge from the tip to `x l`. Then only two conditions on the
+heights are left: `W j * q i j < W k * q i k` and `W j * q j j < W k * q j k`. If they and the four conditions on the shadow hold for one of the six orders, then the solid is locally Rupert.
+
+An example has the tip at the origin, the ends `(47, 0, 0)`, `(0, 46, 0)`, `(0, 0, 47)` of the three edges, and the opposite vertices `(13, 36, 37)`, `(37, 13, 37)`, `(37, 36, 13)`, with the order `2`, `1`, `0`. The six tests of
+`SixTestsForRightAnglesAtTheTip` and the test of `TwoSidesWithACommonCornerSlideNextToARightAngledTip` fail for this solid.
+
+The test does not apply to the SeptopertM7 (`q i i = 2 / 7`, `q i j = 11 / 14`, equal lengths), as it must be. If a solid has a mirror that exchanges the edges `j` and `k`, then the third and the fourth inequality for the shadow and the first one for the heights
+are equalities: `x (3 + j)` and `x (3 + k)` have the same image on the screen, and `x (3 + i)` has the same height as the end of the edge `i`. So the test needs a solid without this mirror, but a small change of the solid can be enough.
+
+Why: At the view from `x k` to `x j` the tip and the end of the edge `i` have the same height. The small tilt makes the end of the edge higher. -/
+def EdgeViewOfRightAngledTipIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ W : Fin 3 → ℝ, (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) →
+      q j i < 1 → 1 < q i j + q i k → (1 - q j i) * (q k j + q k k) < (1 - q k i) * (q j j + q j k) →
+      (q i j + q i k - q j j - q j k) * (q k i - q j i) < (q i i - q j i) * (q k j + q k k - q j j - q j k) →
+      W j * q i j < W k * q i k → W j * q j j < W k * q j k →
+      IsLocallyRupert (Finset.univ.image x)
+
+end EdgeViewWithALevelLine
+
 section ObliqueTip
 
 open scoped RealInnerProductSpace

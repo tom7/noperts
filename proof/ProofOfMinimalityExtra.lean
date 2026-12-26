@@ -61,6 +61,7 @@ public import MinimalityExtra.OneRightAngle
 public import MinimalityExtra.HiddenVertex
 public import MinimalityExtra.EdgeWall
 public import MinimalityExtra.OffAxisTip
+public import MinimalityExtra.EdgeViewLevelLine
 public import MinimalityExtra.ThreeRightAngledCaps
 public import MinimalityExtra.ArcCapPlane
 public import MinimalityExtra.ArcCap
@@ -3107,3 +3108,10 @@ example : IsRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[2 / 7, 11 
 /-- The same six vertices with a tip on the axis. The bound is `1 / 24`. -/
 example : IsLocallyRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[2 / 7, 11 / 14, 11 / 14], !₂[11 / 14, 2 / 7, 11 / 14], !₂[11 / 14, 11 / 14, 2 / 7], !₂[1 / 23, 1 / 23, 1 / 23]} :=
   MinimalityExtra.tipAwayFromTheApexIsLocallyRupert (2 / 7) (11 / 14) _ 0 (by norm_num) (by norm_num) (fun i => by fin_cases i <;> simp) (by simp; norm_num) (by simp) (by norm_num)
+
+-- A view along an edge at the tip triangle.
+/-- info: 'MinimalityExtra.edgeViewWithALevelLineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeViewWithALevelLineIsLocallyRupert
+
+/-- info: 'MinimalityExtra.edgeViewOfRightAngledTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeViewOfRightAngledTipIsLocallyRupert
