@@ -1961,9 +1961,9 @@ view, and that no shadow fits into a shadow, even with contact, except when the 
 orientation. Then all point families close to `v` are Noperts. Both conditions are pointwise: compactness
 gives the uniform bounds.
 
-A solid with 8 vertices and integer coordinates satisfies the hypotheses, given a table that a compiled program
-checks (`MinimalityExtra.small8IsRobustNopert_of_farTables`). `RobustNopertsExist` needs no table, but gives no explicit solid. The
-hypotheses exclude every symmetry (`MinimalityExtra.eq_id_of_rigid`). For solids with a central symmetry
+A solid with 8 vertices and integer coordinates satisfies the hypotheses (`CompactSmall8.small8IsRobustNopert`).
+`RobustNopertsExist` has solids for every large number of vertices, but gives no explicit one. The hypotheses
+exclude every symmetry (`MinimalityExtra.eq_id_of_rigid`). For solids with a central symmetry
 see `CentralRigidNopertIsRobust`. -/
 def RigidNopertIsRobust : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
@@ -1979,7 +1979,7 @@ with exactly `N` vertices.
 
 It is not assumed that `v` has interior points, since this follows from rigidity
 (`MinimalityExtra.interior_nonempty_of_rigid`). It is not claimed that `w` satisfies the hypotheses again. A
-solid with 8 vertices satisfies them, given a checked table (see `RigidNopertIsRobust`). -/
+solid with 8 vertices satisfies them (see `RigidNopertIsRobust`). -/
 def RigidNopertVerticesCanBeSplit : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
     (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
@@ -1994,8 +1994,7 @@ def RigidNopertVerticesCanBeSplit : Prop :=
 /-- **One robust Nopert gives robust Noperts with every larger number of vertices.** If `n` points in convex
 position satisfy the hypotheses of `RigidNopertIsRobust`, then for every `N ≥ n` there is a solid with `N`
 vertices such that all families close to it are Noperts with `N` vertices. Such points are known for `n = 8`,
-given a checked table, so given this table there are robust Noperts with every number of vertices from 8 on
-(`MinimalityExtra.robustNopertsFrom_eight_of_farTables`). -/
+so there are robust Noperts with every number of vertices from 8 on (`CompactSmall8.robustNopertsFrom_eight`). -/
 def RigidNopertGivesAllLargerNumbers : Prop :=
   ∀ (n : ℕ) (v : Fin n → ℝ³), RigidToFirstOrder v →
     (∀ Ri ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ,
@@ -2182,7 +2181,7 @@ def TriakisTetrahedronIsLocallyRupertIff : Prop :=
 `-a p` are the tops of pyramids on its faces. If `a` is close enough to `11/20`, then this triakis tetrahedron is not Rupert, and two of them are similar
 only if `a` is the same. So these Noperts can be deformed, with their symmetries, and stay Noperts.
 
-This is proved from two facts about `a = 11/20`, which the programs `checkTriakisTetrahedronFar` and `checkTriakisTetrahedronCapFit` check. -/
+`CompactTriakis/Family.lean` proves this with the kernel only. -/
 def TriakisTetrahedraAreNoperts : Prop :=
   let solid (a : ℝ) : Fin 8 → EuclideanSpace ℝ (Fin 3) :=
     ![!₂[1, 1, 1], !₂[1, -1, -1], !₂[-1, 1, -1], !₂[-1, -1, 1], !₂[-a, -a, -a], !₂[-a, a, a], !₂[a, -a, a], !₂[a, a, -a]]
@@ -2911,16 +2910,14 @@ noncomputable def eightFaceNopertNormals : Fin 8 → ℝ³ :=
     !₂[1425, -528, 542], !₂[-534, -262, 1606], !₂[1047, 1438, -931]]
 
 /-- **A robust Nopert with eight faces**, given by its planes. It has 12 vertices `v`, it is not Rupert, and neither is any solid with
-vertices close to these. Proved from the hypothesis that the far tables of the solid are valid
-(`MinimalityExtra.EightFaceNopert.eightFacesIsRobustNopert_of_farTables`), which the program `checkEightFaceNopertFar` tests. -/
+vertices close to these (`CompactEightFaces.eightFacesIsRobustNopert`). -/
 def EightFacesIsRobustNopert : Prop :=
   ∃ v : Fin 12 → ℝ³, convexHull ℝ (Set.range v) = {x : ℝ³ | ∀ f, ⟪eightFaceNopertNormals f, x⟫ ≤ 1000} ∧
     ¬ IsRupert (Finset.univ.image v) ∧
     ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 12 → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)
 
 /-- **All solids with eight faces close to an explicit one are not Rupert.** Move the eight planes a little, each in any direction. The new
-solid has eight faces again, and it is not Rupert. Proved from the same hypothesis
-(`MinimalityExtra.EightFaceNopert.nopertsWithEightFaces_of_farTables`). -/
+solid has eight faces again, and it is not Rupert (`CompactEightFaces.nopertsWithEightFaces`). -/
 def NopertsWithEightFaces : Prop :=
   ∃ ε : ℝ, 0 < ε ∧ ∀ n : Fin 8 → ℝ³, (∀ f, ‖n f - eightFaceNopertNormals f‖ < ε) →
     let K : Set ℝ³ := {x | ∀ f, ⟪n f, x⟫ ≤ 1000}
@@ -2952,7 +2949,7 @@ def NineFacesNotLocallyRupert : Prop :=
 /-- **A solid with nine faces that is not Rupert**, given by half-spaces: The set where nine linear inequalities hold is the convex hull
 of finitely many points, it has interior points, and it is not Rupert. No inequality is superfluous: the nine normals are different, and
 each of the nine planes contains three linearly independent points of the solid, so it carries a face. So ten is not the least number of
-faces of a solid that is not Rupert. This is proved from the hypothesis of `NopertsWithNineFaces`. -/
+faces of a solid that is not Rupert (`CompactNineFaces.existsNopertWithNineFaces`). -/
 def ExistsNopertWithNineFaces : Prop :=
   ∃ n : Fin 9 → ℝ³, let K : Set ℝ³ := {x | ∀ f, ⟪n f, x⟫ ≤ 1}
     Function.Injective n ∧ (interior K).Nonempty ∧
@@ -2960,9 +2957,8 @@ def ExistsNopertWithNineFaces : Prop :=
     ∃ vs : Finset ℝ³, convexHull ℝ vs = K ∧ ¬ IsRupert vs
 
 /-- **All solids with nine faces close to an explicit one are not Rupert.** Take the solid of `NineFacesNotLocallyRupert` and move its nine
-planes a little, each in any direction. The new solid has nine faces again, and it is not Rupert. This is proved from the hypothesis
-that the far tables of the solid are valid (`MinimalityExtra.NineFacesFar.nopertsWithNineFaces_of_farTables`). The program
-`checkNineFacesFar` tests this hypothesis. -/
+planes a little, each in any direction. The new solid has nine faces again, and it is not Rupert
+(`CompactNineFaces.nopertsWithNineFaces`). -/
 def NopertsWithNineFaces : Prop :=
   ∃ ε : ℝ, 0 < ε ∧ ∀ n : Fin 9 → ℝ³, (∀ f, ‖n f - nineFaceNormals f‖ < ε) →
     let K : Set ℝ³ := {x | ∀ f, ⟪n f, x⟫ ≤ 1000}

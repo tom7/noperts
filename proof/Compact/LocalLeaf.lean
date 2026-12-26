@@ -1,0 +1,429 @@
+module
+
+public import Compact.LocalValue
+public import Compact.PolyBox
+
+@[expose] public section
+
+/-!
+# The leaf of a local chart is correct
+
+`leaf_good`: if a leaf passes the test, then the poses of its box that are in the cell are good: a fit, also with contact, is the identity.
+-/
+
+namespace Compact.Local
+
+open scoped Matrix
+
+open MvPolynomial
+
+/-! ### The supports: digits of digits -/
+
+section
+variable {K : Ctx} {d : Deg} {c : ℕ}
+
+/-- `n` polynomials without the fourth variable, one for each power of it. -/
+theorem Rep.digits {b n : ℕ} (hb : 0 < b) (h3 : d.x3 = 0) (h4 : d.x4 = 0) (hY : K.Y = ys b ⟨d.x0, d.x1, d.x2, n - 1, 0⟩) {N : ℕ → ℤ} {F : ℕ → ℝ}
+    (h : ∀ k, Rep K d c (N k) (F k)) (hc : n * c * K.m d < 2 ^ (b - 1))
+    (hp : pos (mask b (Deg.size ⟨d.x0, d.x1, d.x2, n - 1, 0⟩)) (∑ k ∈ Finset.range n, K.Y.x3 ^ k * N k) = true) {k : ℕ} (hk : k < n) : 0 ≤ F k := by
+  classical
+  choose p h1 h2 h5 h6 using h
+  set P : P5 := ∑ k ∈ Finset.range n, monomial (Finsupp.single 3 k) 1 * p k with hP
+  have e1 : eval (fun i : Fin 5 => K.Y.at i) P = ∑ k ∈ Finset.range n, K.Y.x3 ^ k * N k := by
+    rw [hP, map_sum]
+    refine Finset.sum_congr rfl fun k _ => ?_
+    rw [map_mul, h1, eval_monomial, one_mul, Finsupp.prod_single_index (by simp)]; rfl
+  have e2 : nrm P < 2 ^ (b - 1) := by
+    refine lt_of_le_of_lt ((nrm_sum_le _ _).trans (Finset.sum_le_card_nsmul _ _ (c * K.m d) fun k _ => ?_)) (by simpa [mul_assoc] using hc)
+    exact (nrm_monomial_mul_le _ _ _).trans (by simpa using h6 k)
+  have p3 : ∀ k, ∀ m ∈ (p k).support, m 3 = 0 := fun k m hm => by
+    have : m 3 ≤ d.x3 := (degreeOf_le_iff.mp (h5 k 3)) m hm
+    omega
+  have e3 : ∀ i : Fin 5, P.degreeOf i ≤ V5.at (⟨d.x0, d.x1, d.x2, n - 1, 0⟩ : Deg) i := by
+    intro i
+    rw [degreeOf_le_iff]
+    intro m hm
+    obtain ⟨k, hk, hm⟩ := Finset.mem_biUnion.mp (support_sum hm)
+    have hk := Finset.mem_range.mp hk
+    obtain ⟨a, ha, z, hz, rfl⟩ := Finset.mem_add.mp (support_mul _ _ hm)
+    rw [Finset.mem_singleton.mp (support_monomial_subset ha)]
+    have hi : z i ≤ d.at i := (degreeOf_le_iff.mp (h5 k i)) z hz
+    have := p3 k z hz
+    fin_cases i
+    · have hi : z 0 ≤ d.x0 := hi
+      show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 0 ≤ d.x0
+      simpa [Finsupp.add_apply] using hi
+    · have hi : z 1 ≤ d.x1 := hi
+      show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 1 ≤ d.x1
+      simpa [Finsupp.add_apply] using hi
+    · have hi : z 2 ≤ d.x2 := hi
+      show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 2 ≤ d.x2
+      simpa [Finsupp.add_apply] using hi
+    · show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 3 ≤ n - 1
+      rw [Finsupp.add_apply, this]; simp; omega
+    · have hi : z 4 ≤ d.x4 := hi
+      show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 4 ≤ 0
+      rw [Finsupp.add_apply]; simp; omega
+  rw [← e1, hY] at hp
+  have key := coeff_nonneg_of_pos hb e3 e2 hp
+  have h7 : ∀ m, 0 ≤ (p k).coeff m := by
+    intro m
+    by_cases hm : m ∈ (p k).support
+    · have h0 := p3 k m hm
+      have h8 := key (Finsupp.single 3 k + m)
+      rw [hP, coeff_sum, Finset.sum_eq_single_of_mem k (Finset.mem_range.mpr hk)] at h8
+      · rwa [coeff_monomial_mul, one_mul] at h8
+      · intro k' _ hne
+        rw [coeff_monomial_mul']
+        split_ifs with hle
+        · rw [one_mul]
+          by_contra hcon
+          have h9 := p3 k' _ (mem_support_iff.mpr hcon)
+          have h10 := hle 3
+          rw [Finsupp.tsub_apply] at h9
+          simp [h0] at h9 h10
+          omega
+        · rfl
+    · rw [notMem_support_iff.mp hm]
+  have h8 := aeval_nonneg h7 K.hy
+  rw [h2 k] at h8
+  exact nonneg_of_mul_nonneg_right h8 (K.W_pos d)
+end
+
+/-! ### The conditions for a chart -/
+
+/-- What `Chart.good` tests. -/
+structure Chart.Good (C : Chart) : Prop where
+  n : allT (fun t => t.e.le C.dn) C.n = true
+  u : allT (fun t => t.e.le C.du) C.u = true
+  d3 : C.dn.x3 = 0
+  d4 : C.dn.x4 = 0
+  df : C.df.le C.d = true
+  mir : ∀ m ∈ C.mir, (m.1.natAbs ≤ 1 ∧ m.2.1.natAbs ≤ 1 ∧ m.2.2.natAbs ≤ 1) ∧ C.dg.le C.d = true ∧ C.dgr.le C.d = true
+  b : Kb C.P C.E C.q (sumT C.n) (sumT C.u) * mu C.B C.d < 2 ^ (C.b - 1)
+  bs : Ks C.P (sumT C.n) * mu C.B C.dn < 2 ^ (C.bs - 1)
+  cham : ∀ l ∈ C.cham, allS (fun t => t.e.le C.dc) l = true ∧ sumS l * mu C.B C.dc < 2 ^ (C.bc - 1)
+  den : ∀ i : Fin 5, 0 < C.den.at i
+  b0 : 0 < C.b
+  bs0 : 0 < C.bs
+  bc0 : 0 < C.bc
+  dB : ∀ i : Fin 5, C.den.at i ≤ C.B.at i
+
+theorem allCh_iff {p : List STerm → Bool} : ∀ {L : List (List STerm)}, allCh p L = true → ∀ l ∈ L, p l = true
+  | [], _, _, h => absurd h List.not_mem_nil
+  | l :: L, h, l', h' => by
+    simp only [allCh, Bool.and_eq_true] at h
+    rcases List.mem_cons.mp h' with rfl | h'
+    · exact h.1
+    · exact allCh_iff h.2 _ h'
+
+theorem Chart.Good.of_good {C : Chart} (h : C.good = true) : C.Good := by
+  unfold Chart.good at h
+  simp only [Bool.and_eq_true, isZero, Nat.blt_eq] at h
+  obtain ⟨⟨h1, h2⟩, ⟨h3, h4⟩, ⟨h5, h6⟩, ⟨h7, h8⟩, h9, ⟨a0, a1, a2, a3, a4⟩, ⟨b1, b2, b3⟩, h10⟩ := h
+  refine ⟨h1, h2, Nat.eq_of_beq_eq_true h3, Nat.eq_of_beq_eq_true h4, h5, fun m hm => by simpa [Chart.mirGood, Option.mem_def.mp hm] using h6, h7, h8,
+    fun l hl => ?_, fun i => ?_, b1, b2, b3, Deg.le_iff h10⟩
+  · have := allCh_iff h9 l hl
+    simp only [Bool.and_eq_true, Nat.blt_eq] at this
+    exact this
+  · fin_cases i <;> assumption
+
+/-- The context for a point and digits of `b` binary digits for the degree `d`. -/
+noncomputable def ctx {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (hh : InB C.B hi) (b : ℕ) (d : Deg) {x : V5 ℝ} (hx : In' C.den lo hi x) : Ctx where
+  lo := lo
+  hi := hi
+  den := C.den
+  B := C.B
+  Y := ys b d
+  y := ⟨yOf C.den.x0 lo.x0 hi.x0 x.x0, yOf C.den.x1 lo.x1 hi.x1 x.x1, yOf C.den.x2 lo.x2 hi.x2 x.x2, yOf C.den.x3 lo.x3 hi.x3 x.x3,
+    yOf C.den.x4 lo.x4 hi.x4 x.x4⟩
+  x := x
+  hx := fun i => by have := (yOf_spec (hx i).1 (hx i).2).1; fin_cases i <;> exact this
+  hy := fun i => by have := (yOf_spec (hx i).1 (hx i).2).2; fin_cases i <;> exact this
+  hl := hl
+  hh := hh
+  hd := hC.den
+  hB := hC.dB
+
+/-- The view and the vector part of the quaternion. -/
+def Chart.nR (C : Chart) (x : V5 ℝ) : Fin 3 → ℝ := ![evTR x 0 C.n, evTR x 1 C.n, evTR x 2 C.n]
+def Chart.uR (C : Chart) (x : V5 ℝ) : Fin 3 → ℝ := ![evTR x 0 C.u, evTR x 1 C.u, evTR x 2 C.u]
+
+theorem cts_nR (C : Chart) (x z : V5 ℝ) (i : Fin 3) : Continuous fun ε => C.nR (seg x z ε) i := by
+  fin_cases i
+  · exact cts_evTR 0 C.n x z
+  · exact cts_evTR 1 C.n x z
+  · exact cts_evTR 2 C.n x z
+
+theorem cts_uR (C : Chart) (x z : V5 ℝ) (i : Fin 3) : Continuous fun ε => C.uR (seg x z ε) i := by
+  fin_cases i
+  · exact cts_evTR 0 C.u x z
+  · exact cts_evTR 1 C.u x z
+  · exact cts_evTR 2 C.u x z
+
+theorem cts_cvR (P : Solid) {n u : ℝ → Fin 3 → ℝ} (hn : ∀ i, Continuous fun ε => n ε i) (hu : ∀ i, Continuous fun ε => u ε i) (q : ℝ) (t : Contact) :
+    Continuous fun ε => cvR P (n ε) q (u ε) t := by
+  have n0 := hn 0; have n1 := hn 1; have n2 := hn 2
+  have u0 := hu 0; have u1 := hu 1; have u2 := hu 2
+  simp only [cvR, turn, qsq, dotProduct, Fin.sum_univ_three, crossProduct, LinearMap.mk₂_apply, Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+    Matrix.cons_val]
+  fun_prop
+
+theorem cts_psumR {f : ℝ → Contact → ℝ} (hf : ∀ t, Continuous fun ε => f ε t) {s : ℝ → ℝ} (hs : Continuous s) :
+    ∀ (L : List (List Contact)) (e : ℕ), Continuous fun ε => psumR (f ε) (s ε) e L
+  | [], _ => continuous_const
+  | l :: L, e => by
+    have : ∀ l : List Contact, Continuous fun ε => csumR (f ε) l := fun l => by
+      induction l with
+      | nil => exact continuous_const
+      | cons t l ih => exact (hf t).add ih
+    exact ((hs.pow e).mul (this l)).add (cts_psumR hf hs L (e + 1))
+
+/-! ### Reading the lists -/
+
+theorem allL_iff {p : List Contact → Bool} : ∀ {L : List (List Contact)}, allL p L = true → ∀ l ∈ L, p l = true
+  | [], _, _, h => absurd h List.not_mem_nil
+  | l :: L, h, l', h' => by
+    simp only [allL, Bool.and_eq_true] at h
+    rcases List.mem_cons.mp h' with rfl | h'
+    · exact h.1
+    · exact allL_iff h.2 _ h'
+
+theorem allC_iff {p : Contact → Bool} : ∀ {L : List Contact}, allC p L = true → ∀ l ∈ L, p l = true
+  | [], _, _, h => absurd h List.not_mem_nil
+  | l :: L, h, l', h' => by
+    simp only [allC, Bool.and_eq_true] at h
+    rcases List.mem_cons.mp h' with rfl | h'
+    · exact h.1
+    · exact allC_iff h.2 _ h'
+
+theorem isZ_iff {x : ℤ} (h : isZ x = true) : x = 0 := by
+  unfold isZ at h; split at h
+  · rw [Nat.eq_of_beq_eq_true h]; rfl
+  · exact absurd h (by simp)
+
+theorem bal_iff : ∀ {l : List Contact} {a b c : ℤ}, bal a b c l = true → ![(a : ℝ), b, c] + (l.map Contact.c).sum = 0
+  | [], a, b, c, h => by
+    simp only [bal, Bool.and_eq_true] at h
+    rw [isZ_iff h.1, isZ_iff h.2.1, isZ_iff h.2.2]; funext i; fin_cases i <;> simp
+  | t :: l, a, b, c, h => by
+    have h1 := bal_iff (l := l) h
+    rw [List.map_cons, List.sum_cons, ← add_assoc, ← h1]
+    congr 1
+    funext i; fin_cases i <;> simp [Contact.c]
+
+/-! ### The conditions of a leaf -/
+
+section
+variable {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (hh : InB C.B hi)
+include hC hl hh
+
+/-- The contribution of the multipliers. -/
+def Chart.goptR (C : Chart) (l0 l1 : ℕ) (x : V5 ℝ) : ℝ :=
+  match C.mir with
+  | none => 0
+  | some m => (l0 + l1 * x.x2 ^ C.r) * gR m (C.nR x) C.q (C.uR x)
+
+/-- The sum over the contacts minus `|u|²` and the multipliers. -/
+def Chart.ineqR (C : Chart) (l0 l1 : ℕ) (L : List (List Contact)) (x : V5 ℝ) : ℝ :=
+  psumR (cvR C.P (C.nR x) C.q (C.uR x)) x.x0 0 L - C.uR x ⬝ᵥ C.uR x - C.goptR l0 l1 x
+
+theorem ineq_nonneg {cb l0 l1 : ℕ} {L : List (List Contact)} (h0 : l0 ≤ 2 ^ cb) (h1 : l1 ≤ 2 ^ cb) (hE : L.length ≤ C.E + 1)
+    (hL : ∀ l ∈ L, l.length ≤ 64) (hc : ∀ l ∈ L, ∀ t ∈ l, t.Small cb)
+    (hp : pos (mask (C.b + cb) C.d.size) (ineqN C l0 l1 L (pts lo hi (ys (C.b + cb) C.d)) (wts C.den (ys (C.b + cb) C.d))) = true)
+    {x : V5 ℝ} (hx : In' C.den lo hi x) : 0 ≤ C.ineqR l0 l1 L x := by
+  set K := ctx hC hl hh (C.b + cb) C.d hx with hK
+  have n0 : Rep K C.dn (sumT C.n) (evT K.P K.Q C.dn 0 C.n) (C.nR x 0) := Rep.evT 0 hC.n
+  have n1 : Rep K C.dn (sumT C.n) (evT K.P K.Q C.dn 1 C.n) (C.nR x 1) := Rep.evT 1 hC.n
+  have n2 : Rep K C.dn (sumT C.n) (evT K.P K.Q C.dn 2 C.n) (C.nR x 2) := Rep.evT 2 hC.n
+  have u0 : Rep K C.du (sumT C.u) (evT K.P K.Q C.du 0 C.u) (C.uR x 0) := Rep.evT 0 hC.u
+  have u1 : Rep K C.du (sumT C.u) (evT K.P K.Q C.du 1 C.u) (C.uR x 1) := Rep.evT 1 hC.u
+  have u2 : Rep K C.du (sumT C.u) (evT K.P K.Q C.du 2 C.u) (C.uR x 2) := Rep.evT 2 hC.u
+  have q : Rep K C.du C.q (Int.mul (Int.ofNat C.q) (wt K.P K.Q C.du)) C.q := by
+    have := (Rep.wt0 (K := K) (d := C.du)).smul (Int.ofNat C.q)
+    simpa using this
+  have hS : ∀ e ≤ C.E, Rep K (Deg.s C.E) 1 (hom K.P K.Q (Deg.s C.E) (Deg.s e)) (x.x0 ^ e) := fun e he =>
+    (Rep.hom (K := K) (by simp [Deg.le, Deg.s, he])).of_eq (by simp [mon, Deg.s]; rfl)
+  have t : Rep K C.df (3 * (sumT C.u * sumT C.u)) (Int.mul (wt K.P K.Q (C.dn.add (Deg.s C.E))) (dot (evT K.P K.Q C.du 0 C.u) (evT K.P K.Q C.du 1 C.u)
+      (evT K.P K.Q C.du 2 C.u) (evT K.P K.Q C.du 0 C.u) (evT K.P K.Q C.du 1 C.u) (evT K.P K.Q C.du 2 C.u))) (C.uR x ⬝ᵥ C.uR x) := by
+    have h := (Rep.wt0 (K := K) (d := C.dn.add (Deg.s C.E))).mul (((u0.mul u0).add (u1.mul u1)).add (u2.mul u2))
+    have e : (C.dn.add (Deg.s C.E)).add (C.du.add C.du) = C.df := Deg.ext' fun i => by simp only [Chart.df, Deg.at_add]; omega
+    rw [e] at h
+    exact (h.mono (by apply le_of_eq; ring)).of_eq (by simp only [dotProduct, Fin.sum_univ_three]; ring)
+  have v := Rep.pad hC.df ((Rep.val (P := C.P) n0 n1 n2 q u0 u1 u2 hS hE hL hc).sub t)
+  set A := (C.q + sumT C.u) * (C.q + sumT C.u) with hA
+  set N := sumT C.n with hN
+  have g : Rep K C.d (72 * (A * (N * N)) * 2 ^ cb) (gopt C K.P K.Q l0 l1) (C.goptR l0 l1 x) := by
+    unfold gopt Chart.goptR
+    cases hm : C.mir with
+    | none => simpa using (Rep.zero (K := K) (d := C.d)).mono (Nat.zero_le _)
+    | some m =>
+      obtain ⟨⟨m0, m1, m2⟩, d1, d2⟩ := hC.mir m hm
+      have g0 := Rep.gc m0 m1 m2 n0 n1 n2 q u0 u1 u2
+      have g1 := (Rep.pad d1 g0).smul' (a := Int.ofNat l0) (A := 2 ^ cb) h0
+      have r : Rep K (Deg.r C.r) 1 (hom K.P K.Q (Deg.r C.r) (Deg.r C.r)) (x.x2 ^ C.r) :=
+        (Rep.hom (K := K) (Deg.le_refl _)).of_eq (by simp [mon, Deg.r]; rfl)
+      have g2 := ((Rep.wt0 (K := K) (d := C.d.sub C.dgr)).mul r).mul g0
+      have e : ((C.d.sub C.dgr).add (Deg.r C.r)).add ((C.du.add C.dn).add (C.du.add C.dn)) = C.d := by
+        conv_rhs => rw [← Deg.add_sub d2]
+        exact Deg.ext' fun i => by simp only [Chart.dgr, Chart.dg, Deg.at_add]; omega
+      rw [e] at g2
+      have g3 := g2.smul' (a := Int.ofNat l1) (A := 2 ^ cb) h1
+      refine ((g1.add g3).mono (by apply le_of_eq; ring)).of_eq ?_
+      simp only [Int.ofNat_eq_natCast, Int.cast_natCast]; ring
+  refine Rep.nonneg (d' := C.d) (by have := hC.b0; omega) (Deg.le_refl _) rfl (v.sub g) ?_ hp
+  have e : A * (6144 * C.P.m * (C.E + 1) * N) * 2 ^ cb + 3 * (sumT C.u * sumT C.u) + 72 * (A * (N * N)) * 2 ^ cb ≤ Kb C.P C.E C.q N (sumT C.u) * 2 ^ cb := by
+    show _ ≤ A * (6144 * C.P.m * (C.E + 1) * N + 72 * (N * N) + 3) * 2 ^ cb
+    have h1 : sumT C.u * sumT C.u ≤ A * 2 ^ cb := (Nat.mul_le_mul (by omega) (by omega)).trans (Nat.le_mul_of_pos_right A (Nat.two_pow_pos _))
+    calc _ ≤ A * (6144 * C.P.m * (C.E + 1) * N) * 2 ^ cb + 3 * (A * 2 ^ cb) + 72 * (A * (N * N)) * 2 ^ cb := by gcongr
+      _ = _ := by ring
+  have e' : C.b + cb - 1 = C.b - 1 + cb := by have := hC.b0; omega
+  refine (Nat.mul_le_mul_right _ e).trans_lt ?_
+  rw [Ctx.m_eq, e', pow_add, mul_right_comm]
+  exact Nat.mul_lt_mul_of_pos_right hC.b (Nat.two_pow_pos _)
+
+theorem support_nonneg {cb : ℕ} {t : Contact} (hs : t.Small cb)
+    (hp : pos (mask (C.bs + cb) C.ds.size) (tri (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn 0 C.n)
+      (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn 1 C.n)
+      (evT (pts lo hi (ys (C.bs + cb) C.ds)) (wts C.den (ys (C.bs + cb) C.ds)) C.dn 2 C.n) t.c0 t.c1 t.c2 (dif C.P (·.1) (ys (C.bs + cb) C.ds).x3 t.j)
+      (dif C.P (·.2.1) (ys (C.bs + cb) C.ds).x3 t.j) (dif C.P (·.2.2) (ys (C.bs + cb) C.ds).x3 t.j)) = true)
+    {x : V5 ℝ} (hx : In' C.den lo hi x) (k : Fin C.P.pts.length) : 0 ≤ (C.nR x ⨯₃ t.c) ⬝ᵥ (vN C.P t.j - C.P.vert k) := by
+  set K := ctx hC hl hh (C.bs + cb) C.ds hx with hK
+  have n0 : Rep K C.dn (sumT C.n) (evT K.P K.Q C.dn 0 C.n) (C.nR x 0) := Rep.evT 0 hC.n
+  have n1 : Rep K C.dn (sumT C.n) (evT K.P K.Q C.dn 1 C.n) (C.nR x 1) := Rep.evT 1 hC.n
+  have n2 : Rep K C.dn (sumT C.n) (evT K.P K.Q C.dn 2 C.n) (C.nR x 2) := Rep.evT 2 hC.n
+  rw [tri_eq] at hp
+  have hv : ∀ k : ℕ, (C.P.pts.getD k (0, 0, 0)).1.natAbs ≤ C.P.m ∧ (C.P.pts.getD k (0, 0, 0)).2.1.natAbs ≤ C.P.m ∧ (C.P.pts.getD k (0, 0, 0)).2.2.natAbs ≤ C.P.m := by
+    intro k
+    rcases lt_or_ge k C.P.pts.length with h | h
+    · rw [← List.getElem_eq_getD (h := h)]; exact C.P.size _ (List.getElem_mem h)
+    · simp [List.getD, List.getElem?_eq_none h]
+  suffices key : 0 ≤ (C.nR x ⨯₃ t.c) ⬝ᵥ (vec (pick C.P.pts t.j) - vec (C.P.pts.getD k (0, 0, 0))) by rwa [← List.getElem_eq_getD (h := k.2)] at key
+  refine Rep.digits (K := K) (d := C.dn) (b := C.bs + cb) (by have := hC.bs0; omega) hC.d3 hC.d4 rfl (fun k => Rep.triZ n0 n1 n2 hs (C.P.size _ (pick_mem _ C.P.pts_ne)) (hv k)) ?_ hp k.2
+  have e' : C.bs + cb - 1 = C.bs - 1 + cb := by have := hC.bs0; omega
+  rw [Ctx.m_eq, e', pow_add]
+  calc _ = Ks C.P (sumT C.n) * mu C.B C.dn * 2 ^ cb := by show _ * mu C.B C.dn = 12 * C.P.pts.length * C.P.m * sumT C.n * _ * _; ring
+    _ < _ := Nat.mul_lt_mul_of_pos_right hC.bs (Nat.two_pow_pos _)
+
+end
+
+/-! ### The leaf -/
+
+/-- The contacts with their powers of `s`. -/
+def flat : ℕ → List (List Contact) → List (ℕ × Contact)
+  | _, [] => []
+  | e, l :: L => l.map (fun t => (e, t)) ++ flat (e + 1) L
+
+theorem mem_flat : ∀ {L : List (List Contact)} {e : ℕ} {a : ℕ × Contact}, a ∈ flat e L → ∃ l ∈ L, a.2 ∈ l
+  | [], _, _, h => absurd h List.not_mem_nil
+  | l :: L, e, a, h => by
+    rcases List.mem_append.mp h with h | h
+    · obtain ⟨t, h1, rfl⟩ := List.mem_map.mp h
+      exact ⟨l, List.mem_cons_self, h1⟩
+    · obtain ⟨l', h1, h2⟩ := mem_flat h
+      exact ⟨l', List.mem_cons_of_mem _ h1, h2⟩
+
+theorem psumR_flat (f : Contact → ℝ) (s : ℝ) : ∀ (L : List (List Contact)) (e : ℕ), psumR f s e L = ((flat e L).map fun a => s ^ a.1 * f a.2).sum
+  | [], _ => rfl
+  | l :: L, e => by
+    have : ∀ l : List Contact, s ^ e * csumR f l = ((l.map fun t => (e, t)).map fun a => s ^ a.1 * f a.2).sum := fun l => by
+      induction l with
+      | nil => simp [csumR]
+      | cons t l ih => simp only [csumR, List.map_cons, List.sum_cons, ← ih]; ring
+    rw [flat, List.map_append, List.sum_append, ← psumR_flat f s L (e + 1), ← this]; rfl
+
+theorem bal_flat (n : Fin 3 → ℝ) (s : ℝ) : ∀ {L : List (List Contact)} (e : ℕ), (∀ l ∈ L, (l.map Contact.c).sum = 0) →
+    ((flat e L).map fun a => s ^ a.1 • (n ⨯₃ a.2.c)).sum = 0
+  | [], _, _ => rfl
+  | l :: L, e, h => by
+    have : ∀ l : List Contact, ((l.map fun t => (e, t)).map fun a => s ^ a.1 • (n ⨯₃ a.2.c)).sum = s ^ e • (n ⨯₃ (l.map Contact.c).sum) := fun l => by
+      induction l with
+      | nil => simp
+      | cons t l ih => simp only [List.map_cons, List.sum_cons, ih, map_add, smul_add]
+    rw [flat, List.map_append, List.sum_append, this, h l List.mem_cons_self, bal_flat n s (e + 1) fun l' h' => h l' (List.mem_cons_of_mem _ h')]
+    simp
+
+/-- **The leaf is correct.** -/
+theorem leaf_good {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (hh : InB C.B hi) {cb l0 l1 : ℕ} {L : List (List Contact)}
+    (h : leafOk C cb l0 l1 L lo hi = true) {x : V5 ℝ} (hx : In C.den lo hi x) (hs : 0 ≤ x.x0) (hr : 0 ≤ x.x2 ^ C.r)
+    (hcell : MirrorOK C.mir (C.nR x) C.q (C.uR x)) : Good C.P.vert (C.nR x) C.q (C.uR x) := by
+  unfold leafOk count at h
+  simp only [Bool.and_eq_true, Nat.ble_eq] at h
+  obtain ⟨⟨h1, h2⟩, h3, ⟨h5, h6⟩, h7, h8⟩ := h
+  have hlen : ∀ l ∈ L, l.length ≤ 64 := fun l hl => Nat.le_of_ble_eq_true (allL_iff h2 l hl)
+  have hbal : ∀ l ∈ L, (l.map Contact.c).sum = 0 := fun l hl => by
+    have := bal_iff (allL_iff h3 l hl)
+    have e : ![((0 : ℤ) : ℝ), ((0 : ℤ) : ℝ), ((0 : ℤ) : ℝ)] = 0 := by funext i; fin_cases i <;> simp
+    rwa [e, zero_add] at this
+  have hsup := fun l hl t ht => allC_iff (allL_iff h7 l hl) t ht
+  simp only [sup, Bool.and_eq_true] at hsup
+  have hsm : ∀ l ∈ L, ∀ t ∈ l, t.Small cb := fun l hl t ht =>
+    ⟨Nat.le_of_ble_eq_true (hsup l hl t ht).1, Nat.le_of_ble_eq_true (hsup l hl t ht).2.1, Nat.le_of_ble_eq_true (hsup l hl t ht).2.2.1⟩
+  -- the supports
+  have hS : ∀ l ∈ L, ∀ t ∈ l, ∀ k, 0 ≤ (C.nR x ⨯₃ t.c) ⬝ᵥ (vN C.P t.j - C.P.vert k) := by
+    intro l hl' t ht k
+    refine closed_of_half (F := fun x => (C.nR x ⨯₃ t.c) ⬝ᵥ (vN C.P t.j - C.P.vert k)) (fun x z => ?_) hC.den
+      (fun x hx => support_nonneg hC hl hh (hsm l hl' t ht) (hsup l hl' t ht).2.2.2 hx k) hx
+    have n0 := cts_nR C x z 0; have n1 := cts_nR C x z 1; have n2 := cts_nR C x z 2
+    simp only [dotProduct, Fin.sum_univ_three, crossProduct, LinearMap.mk₂_apply, Matrix.cons_val]
+    fun_prop
+  -- the inequality
+  have hI : 0 ≤ C.ineqR l0 l1 L x := by
+    refine closed_of_half (F := C.ineqR l0 l1 L) (fun x z => ?_) hC.den (fun x hx => ineq_nonneg hC hl hh h5 h6 h1 hlen hsm h8 hx) hx
+    have s0 : Continuous fun ε => (seg x z ε).x0 := by unfold seg; fun_prop
+    have s2 : Continuous fun ε => (seg x z ε).x2 := by unfold seg; fun_prop
+    unfold Chart.ineqR
+    have u0 := cts_uR C x z 0; have u1 := cts_uR C x z 1; have u2 := cts_uR C x z 2
+    refine ((cts_psumR (fun t => cts_cvR C.P (cts_nR C x z) (cts_uR C x z) _ t) s0 L 0).sub ?_).sub ?_
+    · simp only [dotProduct, Fin.sum_univ_three]; fun_prop
+    unfold Chart.goptR
+    split
+    · exact continuous_const
+    · have n0 := cts_nR C x z 0; have n1 := cts_nR C x z 1; have n2 := cts_nR C x z 2
+      simp only [gR, dotProduct, Fin.sum_univ_three, crossProduct, LinearMap.mk₂_apply, Matrix.cons_val]; fun_prop
+  have hV : C.uR x ⬝ᵥ C.uR x ≤ psumR (cvR C.P (C.nR x) C.q (C.uR x)) x.x0 0 L := by
+    unfold Chart.ineqR at hI
+    have : 0 ≤ C.goptR l0 l1 x := by
+      unfold Chart.goptR
+      split
+      · exact le_rfl
+      · next m hm => exact mul_nonneg (by positivity) (hcell m hm)
+    linarith
+  -- the contacts
+  set f := flat 0 L with hf
+  have sum' : ∀ {M : Type} [AddCommMonoid M] (g : ℕ × Contact → M), ∑ i : Fin f.length, g f[i] = (f.map g).sum := fun g => Fin.sum_univ_fun_getElem f g
+  choose ix hix using exists_vN C.P
+  refine good_of_contacts (ι := Fin f.length) (fun i => C.nR x ⨯₃ f[i].2.c) (fun i => x.x0 ^ f[i].1) (fun i => (C.nR x ⨯₃ f[i].2.c) ⬝ᵥ vN C.P f[i].2.j)
+    (fun i => ix f[i].2.i) ?_ (fun i => pow_nonneg hs _) ?_ ?_ ?_
+  · intro i; rw [dotProduct_comm]; exact dot_self_cross _ _
+  · rw [sum' fun a => x.x0 ^ a.1 • (C.nR x ⨯₃ a.2.c)]; exact bal_flat _ _ 0 hbal
+  · intro i j
+    obtain ⟨l, h9, h10⟩ := mem_flat (List.getElem_mem i.2 : f[i] ∈ f)
+    have := hS l h9 _ h10 j
+    rw [dotProduct_sub] at this
+    exact sub_nonneg.mp this
+  · rw [sum' fun a => x.x0 ^ a.1 * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ vN C.P a.2.j), sum' fun a => x.x0 ^ a.1 * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ turn C.q (C.uR x) (C.P.vert (ix a.2.i)))]
+    rw [psumR_flat] at hV
+    have key : ∀ f : List (ℕ × Contact), (f.map fun a => x.x0 ^ a.1 * cvR C.P (C.nR x) C.q (C.uR x) a.2).sum =
+        (f.map fun a => x.x0 ^ a.1 * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ turn C.q (C.uR x) (C.P.vert (ix a.2.i)))).sum -
+          qsq C.q (C.uR x) * (f.map fun a => x.x0 ^ a.1 * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ vN C.P a.2.j)).sum := by
+      intro f
+      induction f with
+      | nil => simp
+      | cons a f ih =>
+        have e : cvR C.P (C.nR x) C.q (C.uR x) a.2 = (C.nR x ⨯₃ a.2.c) ⬝ᵥ turn C.q (C.uR x) (C.P.vert (ix a.2.i)) -
+            qsq C.q (C.uR x) * ((C.nR x ⨯₃ a.2.c) ⬝ᵥ vN C.P a.2.j) := by
+          rw [hix]; unfold cvR
+          generalize turn C.q (C.uR x) (vN C.P a.2.i) = X
+          generalize qsq C.q (C.uR x) = D
+          generalize vN C.P a.2.j = v
+          generalize C.nR x = n
+          generalize a.2.c = c
+          simp [dotProduct, Fin.sum_univ_three, crossProduct]; ring
+        simp only [List.map_cons, List.sum_cons, ih, e]; ring
+    rw [key] at hV
+    linarith
+
+end Compact.Local
+
+end

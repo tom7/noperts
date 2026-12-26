@@ -7,7 +7,7 @@ public import MinimalityExtra.ThreefoldOneFront
 
 These are the solids `sevenFaces g β s h` with `1 < g < (2 - s) ^ 2 / (1 - s + s * s)`: a triangular pyramid with its three lower corners cut off. The
 vertices are the apex, three points on the upper edges and six points of the plane `z = 0`. Instead of `g` the parameter is `c` with
-`g q = q + 3 c (1 - s)`, where `q = 1 - s + s * s`, so that `0 < c < 1`. The polynomials, the boxes and the witnesses are those of `ThreefoldBoxes`.
+`g q = q + 3 c (1 - s)`, where `q = 1 - s + s * s`, so that `0 < c < 1`. The witnesses are like those of `ThreefoldBoxes`.
 -/
 
 @[expose] public section
@@ -64,78 +64,12 @@ def faces : ℕ → ℕ × ℕ × ℕ
   | _ => (2, 0, 5)
 end Rows
 
-def vertOK (P : Par TM) (l : TM) (W : Wit TM) (fr : ℕ → Bool) (v : ℕ) : Bool :=
-  let F := faces v
-  if fr F.1 = fr F.2.1 ∧ fr F.2.1 = fr F.2.2 then true else
-    let M := vel l W (vert P v)
-    let p₁ := wall P W F.1
-    let p₂ := wall P W F.2.1
-    let p₃ := wall P W F.2.2
-    let m₁ := pair (cov P F.1) M
-    let m₂ := pair (cov P F.2.1) M
-    let m₃ := pair (cov P F.2.2) M
-    rowOK (fr F.1) (fr F.2.1) p₁ p₂ m₁ m₂ && (rowOK (fr F.2.1) (fr F.2.2) p₂ p₃ m₂ m₃ && rowOK (fr F.1) (fr F.2.2) p₁ p₃ m₁ m₃)
-
 /-- Some view has the front faces `fr` and a strictly inward motion: the inequalities. -/
 def Free (P : Par ℝ) (l : ℝ) (W : Wit ℝ) (fr : ℕ → Bool) : Prop :=
   (∀ f < 7, if fr f then 0 < wall P W f else wall P W f < 0) ∧
   ∀ v < 10, ∀ f g : ℕ, (f = (faces v).1 ∨ f = (faces v).2.1 ∨ f = (faces v).2.2) →
     (g = (faces v).1 ∨ g = (faces v).2.1 ∨ g = (faces v).2.2) → fr f = true → fr g = false →
     wall P W f * pair (cov P g) (vel l W (vert P v)) - wall P W g * pair (cov P f) (vel l W (vert P v)) < 0
-
-section Sound
-open TM
-variable {t : ℕ → ℝ} (ht : ∀ i, |t i| ≤ 1)
-include ht
-
-theorem relP {c b s : TM} {c' b' s' : ℝ} (hc : Rel t c c') (hb : Rel t b b') (hs : Rel t s s') :
-    RelP t (hexPar c b s) (hexPar c' b' s') := by
-  constructor <;> (simp only [hexPar]; rel)
-
-theorem relVert {P : Par TM} {Q : Par ℝ} (h : RelP t P Q) (v : ℕ) : Rel4 t (vert P v) (vert Q v) := by
-  obtain ⟨_, _, _, _, _, _, _, _, _⟩ := h
-  unfold vert
-  dsimp only
-  split <;> (refine ⟨?_, ?_, ?_, ?_⟩ <;> dsimp only <;> rel)
-
-theorem free_of_check {P : Par TM} {Q : Par ℝ} {l : TM} {l' : ℝ} {W : Wit TM} {X : Wit ℝ} {fr : ℕ → Bool} (h : RelP t P Q)
-    (hl : Rel t l l') (hW : RelW t W X) (h1 : ∀ f < 7, wallOK P W fr f = true) (h2 : ∀ v < 10, vertOK P l W fr v = true) :
-    Free Q l' X fr := by
-  refine ⟨fun f hf => ?_, fun v hv f g hf hg hfr hgr => ?_⟩
-  · have h3 := h1 f hf
-    have h4 := relWall ht h hW f
-    unfold wallOK at h3
-    split at h3
-    · rename_i h5; simp only [h5, ite_true]
-      have := Rel.neg_of_isNeg ht ((Rel.int 0).sub h4) h3
-      push_cast at this; linarith
-    · rename_i h5; simp only [h5]
-      exact Rel.neg_of_isNeg ht h4 h3
-  · have h3 := h2 v hv
-    have hM := relVel ht hl hW (relVert ht h v)
-    have hw := relWall ht h hW
-    have hp := fun f => relPair ht (relCov ht h f) hM
-    unfold vertOK at h3
-    dsimp only at h3
-    split at h3
-    · rename_i h5
-      rcases hf with rfl | rfl | rfl <;> rcases hg with rfl | rfl | rfl <;> simp_all
-    · simp only [Bool.and_eq_true] at h3
-      obtain ⟨r1, r2, r3⟩ := h3
-      have r1 := rowOK_sound ht (hw _) (hw _) (hp _) (hp _) r1
-      have r2 := rowOK_sound ht (hw _) (hw _) (hp _) (hp _) r2
-      have r3 := rowOK_sound ht (hw _) (hw _) (hp _) (hp _) r3
-      rcases hf with rfl | rfl | rfl <;> rcases hg with rfl | rfl | rfl
-      · rw [hfr] at hgr; exact absurd hgr (by decide)
-      · exact r1.1 hfr hgr
-      · exact r3.1 hfr hgr
-      · exact r1.2 hfr hgr
-      · rw [hfr] at hgr; exact absurd hgr (by decide)
-      · exact r2.1 hfr hgr
-      · exact r3.2 hfr hgr
-      · exact r2.2 hfr hgr
-      · rw [hfr] at hgr; exact absurd hgr (by decide)
-end Sound
 
 section Solid
 
@@ -396,9 +330,7 @@ theorem three_le_card {g β s h : ℝ} (hg : 0 < g) (hs : 0 ≤ s) (hs1 : s < 1)
   · rw [h6, mul_zero] at c3; linarith
 end Solid
 
-/-! ### Boxes of parameters -/
-
-open TM
+/-! ### The witnesses -/
 
 /-- The front faces of the ten kinds of views. -/
 def front : ℕ → ℕ → Bool
@@ -413,82 +345,15 @@ def front : ℕ → ℕ → Bool
   | 8, f => f == 3 || f == 4 || f == 6
   | _, f => f == 0 || f == 3 || f == 4 || f == 5 || f == 6
 
-/-- The parameters of a box: `c`, `B'` with `b = B' (1 + s)`, and `s`. -/
+/-- The parameters of the chart: `c`, `B'` with `b = B' (1 + s)`, and `s`. -/
 def par {R : Type} [Add R] [Sub R] [Mul R] [IntCast R] (c B' s : R) : Par R := hexPar c (B' * (((1 : ℤ) : R) + s)) s
 
-def leafOK (b : Box) (k : ℕ) (x : Array ℤ) : Bool :=
-  let P := par (⟨[[[[b.c₀, b.h₀]]]], 0⟩ : TM) ⟨[[[[b.c₁], [b.h₁]]]], 0⟩ ⟨[[[[b.c₂]], [[b.h₂]]]], 0⟩
-  let l : TM := ⟨[[[[b.c₃]]], [[[b.h₃]]]], 0⟩
-  let W : Wit TM := ⟨wit x 0, wit x 1, wit x 2, wit x 3, wit x 4, wit x 5, wit x 6, wit x 7, wit x 8⟩
-  (List.range 7).all (wallOK P W (front k)) && (List.range 10).all (vertOK P l W (front k))
-
-def leafCheck : ℕ → Box → ℕ → Array ℤ → Bool
-  | 0, b, k, x => leafOK b k x
-  | n + 1, b, k, x => leafOK b k x ||
-    (let d := (11 - n) % 4
-     b.even d && (leafCheck n (b.half (-1) d) k (halfWit x (-1) d) && leafCheck n (b.half 1 d) k (halfWit x 1 d)))
-
-def check : Tree → Box → Bool
-  | .split d t₁ t₂, b => b.even d && (check t₁ (b.half (-1) d) && check t₂ (b.half 1 d))
-  | .inside, _ => false
-  | .leaf k x, b => leafCheck 12 b k x
-
+/-- There are a view and a motion for the solid with these parameters. -/
 def HasWitness (c B' s l : ℝ) : Prop := ∃ (W : Wit ℝ) (fr : ℕ → Bool), Free (par c B' s) l W fr
 
-theorem leafOK_sound {b : Box} {k : ℕ} {x : Array ℤ} {g B' s l : ℝ} (hb : b.Mem g B' s l) (h : leafOK b k x = true) :
-    HasWitness g B' s l := by
-  have hB : (0 : ℝ) < Po.B := by norm_num [Po.B]
-  have ex : ∀ {y : ℝ} {c h : ℤ}, |y * Po.B - c| ≤ h → ∃ t : ℝ, |t| ≤ 1 ∧ y * Po.B = c + h * t := by
-    intro y c h hy
-    rcases ((abs_nonneg _).trans hy).lt_or_eq with h0 | h0
-    · refine ⟨(y * Po.B - c) / h, ?_, by field_simp; ring⟩
-      rw [abs_div, abs_of_pos h0]; exact (div_le_one h0).2 hy
-    · rw [← h0] at hy
-      exact ⟨0, by simp, by linarith [abs_nonpos_iff.1 hy]⟩
-  obtain ⟨h0, h1, h2, h3⟩ := hb
-  obtain ⟨t0, a0, e0⟩ := ex h0
-  obtain ⟨t1, a1, e1⟩ := ex h1
-  obtain ⟨t2, a2, e2⟩ := ex h2
-  obtain ⟨t3, a3, e3⟩ := ex h3
-  let t : ℕ → ℝ := fun i => match i with | 0 => t0 | 1 => t1 | 2 => t2 | 3 => t3 | _ => 0
-  have ht : ∀ i, |t i| ≤ 1 := by
-    intro i
-    match i with
-    | 0 => exact a0
-    | 1 => exact a1
-    | 2 => exact a2
-    | 3 => exact a3
-    | _ + 4 => simp [t]
-  have r0 : TM.Rel t ⟨[[[[b.c₀, b.h₀]]]], 0⟩ g := by simp [TM.Rel, Po.eval, evalL, t, e0]; ring_nf
-  have r1 : TM.Rel t ⟨[[[[b.c₁], [b.h₁]]]], 0⟩ B' := by simp [TM.Rel, Po.eval, evalL, t, e1]; ring_nf
-  have r2 : TM.Rel t ⟨[[[[b.c₂]], [[b.h₂]]]], 0⟩ s := by simp [TM.Rel, Po.eval, evalL, t, e2]; ring_nf
-  have r3 : TM.Rel t ⟨[[[[b.c₃]]], [[[b.h₃]]]], 0⟩ l := by simp [TM.Rel, Po.eval, evalL, t, e3]; ring_nf
-  have hP : RelP t (par ⟨[[[[b.c₀, b.h₀]]]], 0⟩ ⟨[[[[b.c₁], [b.h₁]]]], 0⟩ ⟨[[[[b.c₂]], [[b.h₂]]]], 0⟩) (par g B' s) :=
-    relP ht r0 (r1.mul ht ((Rel.int 1).add r2)) r2
-  simp only [leafOK, Bool.and_eq_true, List.all_eq_true, List.mem_range] at h
-  exact ⟨⟨_, _, _, _, _, _, _, _, _⟩, front k, free_of_check ht hP r3
-    ⟨Rel.aff .., Rel.aff .., Rel.aff .., Rel.aff .., Rel.aff .., Rel.aff .., Rel.aff .., Rel.aff .., Rel.aff ..⟩ h.1 h.2⟩
-
-theorem leafCheck_sound {k : ℕ} {g B' s l : ℝ} : ∀ (n : ℕ) (b : Box) (x : Array ℤ), b.Mem g B' s l →
-    leafCheck n b k x = true → HasWitness g B' s l
-  | 0, _, _, hb, h => leafOK_sound hb h
-  | n + 1, b, x, hb, h => by
-    simp only [leafCheck, Bool.or_eq_true, Bool.and_eq_true] at h
-    rcases h with h | ⟨he, h1, h2⟩
-    · exact leafOK_sound hb h
-    · rcases Box.mem_half he hb with h3 | h3
-      · exact leafCheck_sound n _ _ h3 h1
-      · exact leafCheck_sound n _ _ h3 h2
-
-theorem check_sound {g B' s l : ℝ} : ∀ (T : Tree) (b : Box), b.Mem g B' s l → check T b = true → HasWitness g B' s l
-  | .split d t₁ t₂, b, hb, h => by
-    simp only [check, Bool.and_eq_true] at h
-    obtain ⟨he, h1, h2⟩ := h
-    rcases Box.mem_half he hb with h3 | h3
-    · exact check_sound t₁ _ h3 h1
-    · exact check_sound t₂ _ h3 h2
-  | .leaf k x, b, hb, h => leafCheck_sound 12 b x hb h
-  | .inside, b, hb, h => absurd h (by simp [check])
+/-- There are a view and a motion for all parameters. -/
+def HasWitnesses : Prop :=
+  ∀ c y s l : ℝ, 0 ≤ c → c ≤ 1 → 0 ≤ y → y ≤ 1 → 0 ≤ s → s ≤ 1 → 0 ≤ l → l ≤ 1 → HasWitness c y s l
 
 /-- **Seven faces, a threefold axis and a hexagon on the axis.** The solids `sevenFaces g β s h` with a hexagonal face `z = 0`, for all slopes `β` and all
 heights `h`: a triangular pyramid with its three lower corners cut off by planes that a third of a turn permutes. -/
@@ -496,8 +361,8 @@ def HexagonOnThreefoldAxisIsLocallyRupert : Prop :=
   ∀ (V : Finset ℝ³) (g β s h : ℝ), 1 < g → g < (2 - s) ^ 2 / (1 - s + s ^ 2) → 0 ≤ s → s < 1 → 0 < h → ConvexIndependent ℝ ((↑) : V → ℝ³) →
     convexHull ℝ (V : Set ℝ³) = sevenFaces g β s h → IsLocallyRupert V
 
-/-- If the checker accepts a tree of boxes for all parameters, then all the solids are locally Rupert. -/
-theorem isLocallyRupert_of_check {T : Tree} (hT : check T (root true) = true) : HexagonOnThreefoldAxisIsLocallyRupert := by
+/-- If there are witnesses for all parameters, then all the solids are locally Rupert. -/
+theorem isLocallyRupert_of_witnesses (hW : HasWitnesses) : HexagonOnThreefoldAxisIsLocallyRupert := by
   intro V g β s h hg hg1 hs hs1 hh hV hS
   have hs0 : 0 < 1 + s := by linarith
   have hcard := three_le_card (by linarith) hs hs1 hS
@@ -515,9 +380,8 @@ theorem isLocallyRupert_of_check {T : Tree} (hT : check T (root true) = true) : 
   have hsize : size c s = g := by rw [size, hc]; field_simp; ring
   have hE := sevenFaces_eq H
   rw [hsize] at hE
-  obtain ⟨W, fr, hF⟩ := check_sound (g := c) (B' := β / (1 + s)) (s := s) (l := h * h / (1 + h * h)) T _
-    (mem_root_true hc0.le hc1.le (by positivity) ((div_le_one hs0).2 hst) hs hs1.le (by positivity)
-      ((div_le_one (by positivity)).2 (by linarith))) hT
+  obtain ⟨W, fr, hF⟩ := hW c (β / (1 + s)) s (h * h / (1 + h * h)) hc0.le hc1.le (by positivity) ((div_le_one hs0).2 hst) hs hs1.le
+    (by positivity) ((div_le_one (by positivity)).2 (by linarith))
   simp only [par, Int.cast_one, div_mul_cancel₀ _ hs0.ne'] at hF
   exact (hasInwardMotion_of_free H (by field_simp; ring) hF ((simple H).range_eq hV (hS.trans hE))).isLocallyRupert
 

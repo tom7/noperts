@@ -16,10 +16,4 @@ established: often a hypothesis of a theorem in `MinimalityExtra.lean`, such as
   shadows may touch.
   - Septopert, SeptopertM12, SeptopertM18, Septopert Classic, Chipped M18: `check*Far`,
     `check*ArcFit`, `check*CapFit`
-  - triakis tetrahedra: `checkTriakisTetrahedronFar`, `checkTriakisTetrahedronCapFit`
   - a curve of noperts that ends at the snub cube: `checkSnubCubeCurveCap`
-- Noperts with few vertices or faces that stay noperts when they are changed a little:
-  `checkSmall8Far`, `checkSmall9Far`, `checkSmall14Far`, `checkEightFaceNopertFar`,
-  `checkNineFacesFar`
-- Solids with seven faces and a threefold axis are locally Rupert:
-  `checkSevenFacesSymmetry`

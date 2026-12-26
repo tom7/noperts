@@ -1,5 +1,0 @@
-cap 1/65536
-piece 1 1 1
-piece 1 1 -1
-piece 1 -1 1
-piece 1 -1 -1

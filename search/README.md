@@ -20,8 +20,16 @@ whatever data it writes.
 - [`sd/`](sd/): the snub dodecahedron's search (`sd/rebuild.sh`).
 - [`nopert231/`](nopert231/): candidate #231's search
   (`nopert231/rebuild.sh`), with its history.
+- [`compact/`](compact/): the search for compact certificates, which the kernel
+  of Lean checks. It is used for the robust noperts with few vertices or faces,
+  the triakis tetrahedron, and a nopert with ten vertices.
+- [`seven-faces/`](seven-faces/): views and motions for the solids with seven
+  faces and a symmetry of order three, which are locally Rupert
+  (`seven-faces/rebuild.sh`).
+- [`septopert-family/`](septopert-family/): certificates for the solids near
+  the symmetric noperts with the faces of the Septopert.
 
-Each solid's directory has its README, makefile, rebuild script, model
+Each of the other solids' directories has its README, makefile, rebuild script, model
 files and Lean data generators, and the solid's own tools (Septopert Classic's
 and the DH's cap certificates, the DH's tie tubes, #231's `codebdd`). The
 result's page (in the repository root) says how to run it; the rebuilds

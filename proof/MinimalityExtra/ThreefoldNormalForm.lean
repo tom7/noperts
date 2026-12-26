@@ -18,9 +18,8 @@ open Finset MinimalityExtra.ThreefoldBoxes
 
 namespace MinimalityExtra.ThreefoldNormalForm
 
-section Trees
-variable {T₁ T₂ T₃ : Tree} (h₁ : check true T₁ (root true) = true) (h₂ : check false T₂ (root false) = true)
-  (h₃ : ThreefoldHexagon.check T₃ (root true) = true)
+section Witnesses
+variable (h₁ : HasWitnesses true) (h₂ : HasWitnesses false) (h₃ : ThreefoldHexagon.HasWitnesses)
 include h₁ h₂ h₃
 
 /-- All solids `sevenFaces g β s h` for which the lower faces are not redundant. -/
@@ -29,7 +28,7 @@ theorem isLocallyRupert_of_sevenFaces {V : Finset ℝ³} {g β s h : ℝ} (hg : 
     (hS : convexHull ℝ (V : Set ℝ³) = sevenFaces g β s h) {w : ℝ³} (hw : 0 ≤ w 2) (hw1 : ∀ i, ⟪third i, w⟫ + w 2 / h ≤ 1)
     (hw2 : g * (1 - s + s * s) / (2 - s) < ⟪s • third 1 - (1 - s) • third 2, w⟫ - β * (w 2 / h)) : IsLocallyRupert V := by
   rcases le_or_gt g 1 with hg1 | hg1
-  · exact isLocallyRupert_of_check_closed h₁ h₂ hg hg1 hs hs1 hh hV hi hS
+  · exact isLocallyRupert_of_witnesses_closed h₁ h₂ hg hg1 hs hs1 hh hV hi hS
   rcases lt_or_ge β 0 with hβ | hβ
   · exact isLocallyRupert_of_neg hh hβ hV (three_le_card_of_interior hi) hS
   have hq : 0 < 1 - s + s * s := by nlinarith
@@ -47,10 +46,10 @@ theorem isLocallyRupert_of_sevenFaces {V : Finset ℝ³} {g β s h : ℝ} (hg : 
   have hs1' : s < 1 := by
     refine lt_of_le_of_ne hs1 ?_
     rintro rfl; linarith
-  refine ThreefoldHexagon.isLocallyRupert_of_check h₃ V g β s h hg1 ?_ hs hs1' hh hV hS
+  refine ThreefoldHexagon.isLocallyRupert_of_witnesses h₃ V g β s h hg1 ?_ hs hs1' hh hV hS
   rw [lt_div_iff₀ (by nlinarith)]; nlinarith
 
-end Trees
+end Witnesses
 
 /-- An orthonormal frame in which three unit vectors with sum zero are `third 0`, `third 1`, `third 2`. -/
 theorem exists_frame {a : Fin 3 → ℝ³} {e : ℝ³} (h1 : ∀ i, ⟪a i, a i⟫ = 1) (h0 : a 0 + a 1 + a 2 = 0) (he : ⟪e, e⟫ = 1) (hae : ∀ i, ⟪a i, e⟫ = 0) :
@@ -129,9 +128,8 @@ theorem isLocallyRupert_image_isometry (Φ : ℝ³ ≃ₗᵢ[ℝ] ℝ³) {r : �
   have := isLocallyRupert_image_similarity p r hr G hO V h
   simpa only [hGx] using this
 
-section Trees
-variable {T₁ T₂ T₃ : Tree} (h₁ : check true T₁ (root true) = true) (h₂ : check false T₂ (root false) = true)
-  (h₃ : ThreefoldHexagon.check T₃ (root true) = true)
+section Witnesses
+variable (h₁ : HasWitnesses true) (h₂ : HasWitnesses false) (h₃ : ThreefoldHexagon.HasWitnesses)
 include h₁ h₂ h₃
 
 /-- The solid in a frame: `a 0`, `a 1`, `a 2` are the directions of one orbit of faces, `e` is the direction of the axis. -/
@@ -285,6 +283,6 @@ theorem isLocallyRupert_of_order {V : Finset ℝ³} (hV : ConvexIndependent ℝ 
     · exact fun ⟨h, k⟩ => ⟨h, ⟨(k 0).1, (k 1).1, (k 2).1⟩, (k 0).2, (k 1).2, (k 2).2⟩
   · fin_cases i
     exacts [hw1.1, hw1.2.1, hw1.2.2]
-end Trees
+end Witnesses
 
 end MinimalityExtra.ThreefoldNormalForm

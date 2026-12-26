@@ -1,15 +1,15 @@
 module
 
-public import MinimalityExtra.Small14Far
+public import MinimalityExtra.SmallNoperts
 public import MinimalityExtra.VertexSplitting
 
 /-!
-# Robust Noperts with every number of vertices from 14 on, given the far tables
+# Robust Noperts with every number of vertices from 14 on, given the far part
 
-`small14` has 14 vertices with integer coordinates. It is rigid to first order (`rigid_small14`), every `small14 i` is a vertex of its
-convex hull (`small14_notMem_convexHull`), and, if its far tables are valid (`Small14.FarTablesValid`), a shadow fits into a shadow only
-for equal orientations (`small14_shadowFits_eq`). Splitting vertices (`rigidNopertGivesAllLargerNumbers`) then gives
-`RobustNopertsFrom14`. The hypothesis `Small14.FarTablesValid` is verified by the program `checkSmall14Far`, which is compiled code.
+`small14` has 14 vertices with integer coordinates. It is rigid to first order (`rigid_small14`), and every `small14 i` is a vertex of its
+convex hull (`small14_notMem_convexHull`). If a shadow fits into a shadow only for small relative rotations, then only for equal orientations
+(`small14_shadowFits_eq`). Splitting vertices (`rigidNopertGivesAllLargerNumbers`) then gives `RobustNopertsFrom14`
+(`robustNopertsFrom14_of_far`). `CompactSmall14/Final.lean` proves the hypothesis.
 -/
 
 @[expose] public section
@@ -57,9 +57,5 @@ theorem small14_shadowFits_eq (far : FitsOnlyWithin small14 64) :
 /-- The robust Noperts with `N ≥ 14` vertices, if fits of `small14` have nearly the same orientation. -/
 theorem robustNopertsFrom14_of_far (far : FitsOnlyWithin small14 64) : RobustNopertsFrom14 :=
   rigidNopertGivesAllLargerNumbers 14 small14 rigid_small14 (small14_shadowFits_eq far) small14_notMem_convexHull
-
-/-- **Robust Noperts with every number `N ≥ 14` of vertices**, given valid far tables of `small14`. -/
-theorem robustNopertsFrom14_of_farTables (h : _root_.Small14.FarTablesValid) : RobustNopertsFrom14 :=
-  robustNopertsFrom14_of_far (Small14Far.fitsOnlyWithin_of_farTables h)
 
 end MinimalityExtra

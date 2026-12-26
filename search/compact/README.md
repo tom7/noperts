@@ -1,0 +1,136 @@
+# The search for compact certificates
+
+The Lean side is `proof/Compact`, with a directory for each solid. Solids can have up to 96
+vertices, with or without symmetries, and rational or irrational ones. A certificate is a tree of boxes of poses (five dimensions: the view and the relative rotation) with a small integer witness for each leaf; it shows
+that the solid is a nopert, except for poses in regions that are handled elsewhere.
+
+* `solids/*.txt` The solids: vertices, symmetry, unit of the multipliers, handled regions. The format is explained in `solid.h`.
+* `search.cc` The main program; `./search.exe` lists the options. `tree-search.h` has the parallel search with its journal.
+* `rollout.h` chooses the axes: policy 0 looks one step ahead, policy L + 1 compares the sizes of the trees of policy L.
+* `leaf-search.h` finds a witness with few digits for a box; `leaf-lp.h` is the linear program for the witness with the largest margin, and `simplex.h` its solver.
+* `exact-test.h` The exact test of a leaf. All the rest of the search is a heuristic.
+* `certificate.h` The format.
+* `stats-main.cc` counts the leaves of a certificate. `verify.cc` checks a certificate again; it shares no code with the search.
+* `plane-solid.cc` writes the files of the solids with eight and nine faces, from the normals of the planes. The other files in `solids/` were written by hand. Some of them are only
+  used by the tests.
+* `write-lean.cc` writes a certificate as Lean files for `proof/Compact`. `tree-parts.h` cuts large trees into parts, with a theorem for each part.
+
+Build: `../../get-cc-lib.sh`, then `make -j 8`; `make test` runs the unit tests.
+
+```sh
+./search.exe -level 2 -threads 10 -o septopert.cert solids/septopert.txt
+./verify.exe solids/septopert.txt septopert.cert
+```
+
+For the Septopert, level 0 gives about 210,000 bits, level 1 185,000 and level 2 176,000. A longer search can be stopped and continued with `-journal FILE`.
+`-sample N` estimates the size of a certificate from N random parts.
+
+The vertices can be integers of any size; a solid with rational vertices is given by the numerators over the common denominator. The linear program sees such vertices
+with full double precision, and prefers short vectors: a witness that is much longer than necessary is lost when it is rounded. Several lists of large vertices also work.
+
+At the end the search counts the open boxes for each reason: there is no witness (the solid or the region needs another idea), there is one but not with numbers that fit the
+format, or the linear program failed. The last one says nothing about the solid. In tiny boxes at the identity, a wrong "no witness" is still possible, but rare: near there, rounding
+errors of the solver count thousands of times for the margin.
+
+With `symmetry tetrahedral` there are 16 inequalities for the cell; see `SetSymmetry` in `solid.cc`.
+
+## Local charts
+
+Next to a few special views the boxes of the main cover would never end, because the first order of the inequality vanishes at the identity. These regions (`region` in
+the solid's file; a `row` line lets the rotations of the region depend on the view) are covered with charts, which have other coordinates. `chart-spec.h` explains them and the format of `charts/*.txt`; `chart.h` has the inequality of
+a leaf. A leaf excludes also the fits with contact, except for the identity.
+
+A region is a set of poses with linear inequalities, or a `cap` or `tube` around a view for which two pairs of edges are pinned (`golden-region.h`, only for solids with coordinates
+in Z[phi]). Its definition is in `solid.h`. For Lean, each box in a cap or tube is a region of its own (`tiles` in `Solid.lean`), and Lean tests again that it is in the cap or tube.
+
+* `chart-main.cc` The main program (`./charts.exe`). `chart-search.h` finds the tree of a chart by rollout, like `rollout.h`.
+* `chart-leaf.h` finds a witness for a box, and makes it smaller. `max-margin.h` is its linear program. The solution is made exact over the rationals, since many of the
+  coefficients have to be exactly 0.
+* `chart-poly.h` Polynomials and their Bernstein coefficients. `chart-certificate.h` The certificates, as text.
+* `chart-verify.cc` checks a certificate again, and that the charts cover their region. It shares no code with the search. If a family of charts leaves some faces to
+  another one (`skip`), this part of the region is only tested with random poses; the output says so. The proof in Lean covers it exactly.
+* `chart-pack.h`, `chart-lean.cc` write a certificate for Lean, in the format of `LocalPack.lean`.
+* `charts.sh` has the arguments of these programs for each solid with a proof.
+
+```sh
+make charts.exe chart-verify.exe chart-lean.exe
+./charts.sh search tetoct   # Finds charts/tetoct.cert, and checks it.
+./charts.sh lean tetoct     # Checks it, and writes LocalCert.lean.
+```
+
+With 8 threads each search takes a few minutes at most.
+
+A new relative of the Septopert needs only `solids/NAME.txt`, with the names of its regions (M, A, U and P are those of `charts/septopert.txt`; charts for other
+regions are ignored), and a line in `charts.sh`. For another special view, add a family to a file in `charts/`: the vectors and the size as in the Lean definition, a
+line `loose` for each pair of vertices that are next to each other in the shadow at this view, and a line `lean` for the structure of its tests. The Lean kernel
+notices if the vectors are different from those in the proof.
+
+A box that stays open is printed with its coordinates. Often a face is edge-on at some view inside of it (or moves edge-on in some direction of the rotation); then
+the contacts that work are different on both sides, and no box with that view inside can be closed. The remedy is to choose the vectors so that this happens at a
+coordinate where boxes are split: at 0, 1, -1 or 1/2, for instance as the border of two wedges.
+
+The trees depend a little on the scale of the vectors in `charts/*.txt`, since the solver of the linear programs has absolute tolerances. For vectors with large numbers
+there is `view_scale`.
+
+## Lean files
+
+```sh
+./write-lean.exe -name CompactSmall8 solids/small8.txt work/small8.cert
+```
+
+This writes `Solid.lean`, `Cert1.lean`, `Cert2.lean`, … and `Cert.lean` to `proof/CompactSmall8`; `./write-lean.exe` lists the options. The theorem `covered` in `Cert.lean` is what
+`isNopert_of_covered` or `isNopert_of_covered_td` (`Compact/Main.lean`, with symmetries) or `fitsOnlyWithin_of_covered` (`Compact/Robust.lean`, without) needs. The end of the proof, `Final.lean`, is written by hand.
+The inequalities for the symmetries must be those of a `Symmetry` in `Compact/Symmetry.lean`; for any others the program stops, and writes nothing.
+With `-import MODULE -solid NAME` the solid and its `regions` come from a module that is written by hand, instead of `Solid.lean`. If a new certificate needs fewer files than the old
+one, the program names the rest, and writes nothing. With `-remove`, as in the scripts below, it deletes them: only the files `CertN.lean` with the next numbers that it wrote itself.
+
+### The certificates in git
+
+The certificates in git are those that the scripts below and `./charts.sh` find. The result doesn't depend on the number of threads, so after a new
+search with the same compiler and kind of processor `git diff` shows nothing. The proofs don't depend on the search, because Lean checks the certificate.
+
+### The solids with the symmetries of the tetrahedron
+
+`./tetrahedral.sh` finds the main covers of the triakis tetrahedron and of tetoct, the solid with ten vertices, again, checks them, and writes them to `proof/CompactTriakis` and
+`proof/CompactTetOct`. The solid and its regions are in `Solid.lean` there, which is written by hand. They have 774 and 690 leaves, and the search takes 1.5 minutes with 3 threads.
+`./charts.sh` does the same for the local charts.
+
+### The three solids without symmetry
+
+`./small-solids.sh` (after `make -j 8`) finds the certificates of small8, small9 and small14 again, checks them with `verify.exe`, and writes `proof/CompactSmall8`, `CompactSmall9` and
+`CompactSmall14`. The proofs are built in `proof/` with
+
+```sh
+lake build CompactSmall8 CompactSmall9 CompactSmall14
+```
+
+`ProofOfMinimalityExtra` imports them. The files `CompactSmall*/Final.lean` have the theorems.
+
+| | leaves | binary digits | search (10 threads) | Lean files | check (8 jobs) |
+|---|---|---|---|---|---|
+| small8 | 43,189 | 2.68 million | 4 min | 0.69 MB | 14 s |
+| small9 | 45,765 | 2.97 million | 4.5 min | 0.77 MB | 18 s |
+| small14 | 53,563 | 3.76 million | 8.5 min | 0.97 MB | 20 s |
+
+Without the rollout (`-level 0`) the search takes a few minutes in all, but the certificates are larger.
+
+The data is in the Lean files as hexadecimal numbers. More than 80 % of the time is spent on the check of the leaves in the kernel; Lean reads the numbers in milliseconds. A part has at most
+65,536 binary digits, about 1,000 leaves, because the time to read a tree in the kernel grows with the square of its size. A file has at most 196,608, so that it needs about 3 GB
+(Lean with Mathlib alone takes 1.9 GB).
+
+### The solids with eight and nine faces
+
+`./faces.sh` does the same for the two solids whose vertices are rational with a large common denominator, and writes their files in `solids/`, `proof/CompactEightFaces` and `proof/CompactNineFaces`. The search takes a
+few minutes for each. Limit the number of jobs for the check, since a file needs about 4 GB:
+
+```sh
+LEAN_NUM_THREADS=3 lake build CompactEightFaces CompactNineFaces
+```
+
+| | leaves | binary digits | Lean files | check (3 jobs) |
+|---|---|---|---|---|
+| eight faces | 65,369 | 5.18 million | 1.4 MB | 2.5 min |
+| nine faces | 49,397 | 3.84 million | 1.0 MB | 1.7 min |
+
+The numbers in the kernel have 417 and 494 binary digits here, instead of 112 (`Solid.top`), and a leaf takes about twice as long. The poses near the identity are in four regions, a cube and three
+cuboids, which `regions` lists for each view chart, in its coordinates.

@@ -3,22 +3,20 @@ module
 public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.Small8Views
 public import MinimalityExtra.Small8RigidViews
-public import Small8.SolidModel
 
 /-!
-# A robust Nopert with 8 vertices, given its far tables
+# A solid with 8 vertices that is rigid and has no passage near the trivial poses
 
 `small8` has 8 vertices with integer coordinates below 100 and 12 triangular faces.
 
 * `rigid_small8`: it is rigid to first order at every view.
 * `small8_near`: if a shadow fits into a shadow, even with contact, and the relative rotation has an angle `θ` with
   `tan (θ / 2) ≤ 1 / 448` (up to 0.25 degrees), then the two copies have the same orientation.
-* `small8_fitsOnlyWithin_of_farTables`: if the far tables are valid (`Small8.FarTablesValid`), a shadow fits into a shadow only for
-  such small relative rotations.
+* `small8_notMem_convexHull`: every point is a vertex.
 
-So `small8` is a robust Nopert (`small8IsRobustNopert_of_farTables`), and there are robust Noperts with every number of vertices
-from 8 on (`robustNopertsFrom_eight_of_farTables`), both given the far tables. That hypothesis is tested by the program
-`checkSmall8Far`, which is compiled code; the kernel does not check it.
+`CompactSmall8/Final.lean` shows that a shadow fits into a shadow only for such small relative rotations. So `small8` is a robust Nopert
+(`CompactSmall8.small8IsRobustNopert`), and there are robust Noperts with every number of vertices from 8 on
+(`CompactSmall8.robustNopertsFrom_eight`).
 -/
 
 @[expose] public section
@@ -57,26 +55,11 @@ theorem small8_notMem_convexHull : ∀ i, small8 i ∉ convexHull ℝ (small8 ''
   exact points_notMem_convexHull
     ![(-1, 0, 0), (0, -1, 0), (1, 0, 0), (0, 1, 0), (0, 0, 1), (0, 0, -1), (-1, 0, 1), (0, 1, -1)] (by decide +kernel)
 
-/-- **Fits of `small8` have nearly the same orientation**, given valid far tables. -/
-theorem small8_fitsOnlyWithin_of_farTables (h : _root_.Small8.FarTablesValid) : FitsOnlyWithin small8 448 := by
-  rw [small8_eq]
-  refine fitsOnlyWithin_points (q := _root_.Small8.vertices) (D := 112) (by decide +kernel) _root_.Small8.vertices_sq_norm_bounds ?_
-  rw [show (1 / ((448 : ℕ) : ℚ) ^ 2) = 1 / 448 ^ 2 by norm_num]
-  exact h
-
 /-- **A robust Nopert with 8 vertices**, given by its vertices. It is not Rupert, and neither is any solid with vertices close to these. -/
 def Small8IsRobustNopert : Prop :=
   let v : Fin 8 → ℝ³ := ![!₂[-96, 17, 26], !₂[55, -97, 10], !₂[88, 28, 44], !₂[56, 83, 19], !₂[48, -44, 73], !₂[-12, -24, -58],
     !₂[-71, 25, 65], !₂[62, 69, -56]]
   ¬ IsRupert (Finset.univ.image v) ∧
     ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 8 → ℝ³, (∀ i, ‖w i - v i‖ < ε) → ¬ IsRupert (Finset.univ.image w)
-
-/-- `small8` is a robust Nopert, given valid far tables. -/
-theorem small8IsRobustNopert_of_farTables (h : _root_.Small8.FarTablesValid) : Small8IsRobustNopert :=
-  robust_of_far_near rigid_small8 (small8_fitsOnlyWithin_of_farTables h) small8_near
-
-/-- **Robust Noperts with every number `N ≥ 8` of vertices**, given valid far tables of `small8`. -/
-theorem robustNopertsFrom_eight_of_farTables (h : _root_.Small8.FarTablesValid) : RobustNopertsFrom 8 :=
-  robustNopertsFrom_of_far_near rigid_small8 (small8_fitsOnlyWithin_of_farTables h) small8_near small8_notMem_convexHull
 
 end MinimalityExtra

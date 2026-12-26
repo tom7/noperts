@@ -1,0 +1,278 @@
+chart M 1 0 0
+split 4
+leaf 0 0
+contact 2 2 0  10 -6 -14
+contact 7 7 0  -7 3 19
+contact 8 8 0  -3 3 -5
+leaf 0 0
+contact 1 1 0  1 -1 1
+contact 2 2 0  5 3 -11
+contact 7 7 0  -6 -2 10
+chart M 1 0 1
+split 1
+split 1
+split 4
+leaf 0 0
+contact 2 2 1  19 10 -8
+contact 8 8 1  -4 1 -4
+contact 4 7 1  -15 -11 12
+leaf 0 0
+contact 2 2 1  9 8 -15
+contact 9 9 1  2 -2 -1
+contact 4 7 1  -11 -6 16
+split 4
+leaf 0 0
+contact 9 9 1  3 -3 2
+contact 4 7 1  -8 -4 6
+contact 5 6 1  5 7 -8
+leaf 0 0
+contact 1 1 1  3 -3 3
+contact 4 7 1  -13 -10 9
+contact 5 6 1  10 13 -12
+split 3
+split 4
+leaf 6 0
+contact 1 1 1  -3 -3 8
+contact 2 2 1  1 -2 -2
+contact 5 6 1  2 5 -6
+leaf 18 0
+contact 1 1 1  -38 -54 13
+contact 8 8 1  0 7 6
+contact 5 6 1  38 47 -19
+split 2
+leaf 76 0
+contact 2 2 1  2 0 -1
+contact 4 7 1  -2 -1 3
+contact 5 6 1  0 1 -2
+split 4
+leaf 24 0
+contact 1 1 1  26 19 30
+contact 9 9 1  4 -4 2
+contact 5 6 1  -30 -15 -32
+leaf 13 0
+contact 1 1 1  -11 -16 6
+contact 8 8 1  0 2 2
+contact 5 6 1  11 14 -8
+chart M 1 0 2
+split 1
+split 2
+split 3
+split 4
+leaf 11 0
+contact 2 2 1  -1 -8 -9
+contact 9 9 1  1 -1 0
+contact 4 7 1  0 9 9
+leaf 10 0
+contact 2 2 1  4 4 -5
+contact 9 9 1  3 -3 -1
+contact 4 7 1  -7 -1 6
+split 4
+split 1
+leaf 13 0
+contact 2 2 1  12 -2 -16
+contact 7 7 1  -10 -7 10
+contact 8 8 1  -2 1 -2
+contact 4 7 1  0 8 8
+leaf 0 0
+contact 1 1 0  1 1 4
+contact 6 6 0  -1 0 -4
+contact 9 9 0  0 -1 0
+leaf 256 0
+contact 2 2 1  120 81 -245
+contact 7 7 1  -178 -133 178
+contact 9 9 1  58 -58 -43
+contact 4 7 1  0 110 110
+leaf 64 0
+contact 2 2 1  5 3 -4
+contact 7 7 1  -4 -3 4
+contact 8 8 1  -1 0 0
+split 3
+split 4
+leaf 16 0
+contact 1 1 1  -13 -13 7
+contact 2 2 1  4 -4 -4
+contact 6 6 1  9 12 -8
+contact 4 7 1  0 5 5
+leaf 128 0
+contact 1 1 1  -39 -86 25
+contact 2 2 0  0 -7 -7
+contact 6 6 1  98 121 -49
+contact 8 8 0  0 7 7
+contact 4 7 1  -59 -35 24
+split 4
+leaf 0 0
+contact 1 1 0  0 -1 5
+contact 2 2 0  0 0 -1
+contact 6 6 0  0 1 -4
+leaf 0 0
+contact 1 1 0  -1 -5 4
+contact 6 6 0  1 3 -6
+contact 8 8 0  0 2 2
+chart M 1 0 3
+split 4
+leaf 0 0
+contact 2 2 0  2 -126 -128
+contact 2 2 1  7 -9 -7
+contact 7 7 0  -2 126 128
+contact 8 8 1  -6 6 -9
+contact 4 7 1  -1 3 16
+split 3
+split 4
+leaf 0 0
+contact 1 1 0  9 -20 12
+contact 2 2 0  -6 -43 -78
+contact 2 2 1  76 56 -76
+contact 7 7 0  -3 63 66
+contact 4 7 1  -76 -56 76
+leaf 0 0
+contact 1 1 0  3 -3 3
+contact 2 2 0  -3 -3 -8
+contact 8 8 0  0 6 5
+leaf 0 0
+contact 1 1 0  1 -1 2
+contact 2 2 0  0 0 -5
+contact 7 7 0  -1 1 3
+chart M 1 0 4
+leaf 0 0
+contact 1 1 0  3 -3 3
+contact 2 2 0  -3 -3 -8
+contact 8 8 0  0 6 5
+chart M 1 0 5
+leaf 0 0
+contact 1 1 0  1 -1 5
+contact 2 2 0  2 -2 -2
+contact 8 8 0  -3 3 -3
+chart M 2 0 0
+leaf 0 0
+contact 6 6 0  20 48 -108
+contact 7 7 0  -37 -14 91
+contact 9 9 0  17 -34 17
+chart M 2 0 1
+split 3
+split 2
+split 4
+leaf 0 0
+contact 1 1 0  -5 -4 5
+contact 2 2 0  5 3 -4
+contact 8 8 0  0 1 -1
+leaf 0 0
+contact 1 1 0  -8 -8 10
+contact 2 2 0  8 6 -11
+contact 8 8 0  0 2 1
+split 4
+leaf 0 1
+contact 1 1 0  -13 -10 19
+contact 1 1 1  0 -8 9
+contact 2 2 0  13 6 -15
+contact 8 8 0  0 4 -4
+contact 5 6 1  0 8 -9
+leaf 0 1
+contact 1 1 0  15 8 28
+contact 1 1 1  0 -16 17
+contact 2 2 0  -15 -12 -32
+contact 8 8 0  0 4 4
+contact 5 6 1  0 16 -17
+split 1
+split 4
+leaf 0 27
+contact 1 1 0  0 0 6
+contact 2 2 0  0 -1 -5
+contact 8 8 0  0 1 -1
+leaf 0 19
+contact 1 1 0  1 -1 4
+contact 2 2 0  -1 -1 -5
+contact 8 8 0  0 2 1
+split 4
+leaf 0 6
+contact 1 1 0  -6 -5 6
+contact 2 2 0  0 -2 -5
+contact 8 8 0  6 7 -1
+leaf 0 19
+contact 1 1 0  -2 -2 2
+contact 2 2 0  1 -5 -7
+contact 8 8 0  1 7 5
+chart M 2 0 2
+split 4
+leaf 0 36
+contact 1 1 0  25 12 38
+contact 2 2 0  -23 -33 -15
+contact 6 6 0  -2 21 -23
+leaf 0 27
+contact 1 1 0  12 -27 16
+contact 6 6 0  -2 22 -24
+contact 8 8 0  -10 5 8
+chart M 2 0 3
+split 4
+leaf 0 0
+contact 1 1 0  -1 -1 1
+contact 2 2 0  3 -12 -16
+contact 7 7 0  -2 13 15
+leaf 0 0
+contact 1 1 0  -1 -48 21
+contact 2 2 0  3 -19 -90
+contact 7 7 0  -2 67 69
+chart M 2 0 4
+leaf 0 0
+contact 1 1 0  2 -2 2
+contact 2 2 0  5 3 -4
+contact 8 8 0  -7 -1 2
+chart M 2 0 5
+leaf 0 0
+contact 1 1 0  2 1 2
+contact 8 8 0  -3 1 -3
+contact 9 9 0  1 -2 1
+chart M 2 2 0
+split 4
+leaf 0 0
+contact 7 7 0  -1 1 6
+contact 8 8 0  -6 0 -5
+contact 9 9 0  7 -1 -1
+leaf 0 0
+contact 1 1 0  1 -1 1
+contact 2 2 0  4 2 -10
+contact 7 7 0  -5 -1 9
+chart M 2 2 1
+split 4
+leaf 0 25
+contact 1 1 0  -16 -12 16
+contact 2 2 0  -14 -20 -14
+contact 5 5 0  30 32 -2
+leaf 0 27
+contact 5 5 0  14 26 -12
+contact 8 8 0  0 12 11
+contact 9 9 0  -14 -38 1
+chart M 2 2 2
+split 4
+split 4
+leaf 0 0
+contact 1 1 0  -1 -1 1
+contact 8 8 0  0 2 -1
+contact 9 9 0  1 -1 0
+leaf 0 64
+contact 2 2 0  13 -13 -11
+contact 8 8 0  -15 22 8
+contact 9 9 0  2 -9 3
+leaf 0 10
+contact 2 2 0  0 0 -1
+contact 8 8 0  -1 1 1
+contact 9 9 0  1 -1 0
+chart M 2 2 3
+split 4
+leaf 0 0
+contact 5 5 0  -4 2 -6
+contact 7 7 0  0 3 3
+contact 9 9 0  4 -5 3
+leaf 0 0
+contact 5 5 0  -3 3 -6
+contact 7 7 0  -5 -3 5
+contact 9 9 0  8 0 1
+chart M 2 2 4
+leaf 0 0
+contact 1 1 0  3 -3 3
+contact 2 2 0  -3 -3 -8
+contact 8 8 0  0 6 5
+chart M 2 2 5
+leaf 0 0
+contact 1 1 0  -2 -2 2
+contact 8 8 0  0 4 -3
+contact 9 9 0  2 -2 1

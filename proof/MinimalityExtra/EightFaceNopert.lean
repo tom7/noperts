@@ -2,13 +2,13 @@ module
 
 public import MinimalityExtra
 public import MinimalityExtra.PlaneSolid
+public import MinimalityExtra.NearShell
 public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.EightFaceNopertRigidViews
 public import MinimalityExtra.EightFaceNopertNearViews
-public import EightFaceNopert.SolidModel
 
 /-!
-# A Nopert with eight faces, given its far tables
+# A Nopert with eight faces, given its far part
 
 The solid `{x | ⟪n, x⟫ ≤ 1000 for the eight normals n}` has 12 vertices (`vert`) and no symmetry. Its vertices are rational, and `pts` are
 the vertices times their common denominator `den`. Each vertex lies on exactly three planes.
@@ -16,10 +16,9 @@ the vertices times their common denominator `den`. Each vertex lies on exactly t
 * `rigid_vert`: it is rigid to first order at every view.
 * `near`: if a shadow fits into a shadow, even with contact, and the relative rotation has an angle `θ` with `tan (θ / 2) ≤ 1 / 768`
   (up to 0.149 degrees), then the two copies have the same orientation.
-* `fitsOnlyWithin_of_farTables`: if the far tables are valid, a shadow fits into a shadow only for such small relative rotations.
 
-So the solid is a robust Nopert, and so are all solids with nearly the same eight planes, given the far tables. This hypothesis is tested by
-the program `checkEightFaceNopertFar`, which is compiled code; the kernel does not check it.
+So the solid is a robust Nopert, and so are all solids with nearly the same eight planes, if a shadow fits into a shadow only for such small relative rotations.
+`CompactEightFaces` proves this hypothesis.
 -/
 
 @[expose] public section
@@ -115,42 +114,16 @@ theorem near : ∀ Ri ∈ specialOrthogonalGroup (Fin 3) ℝ, ∀ Ro ∈ special
     (3 * ((768 : ℕ) : ℝ) ^ 2 - 1) / (((768 : ℕ) : ℝ) ^ 2 + 1) ≤ (Roᵀ * Ri).trace → ShadowFits vert Ri o Ro → Ri = Ro :=
   fun _ hRi _ hRo _ ht hf => NearCover.eq_of_shadowFits scaled EightFaceNopertNear.rows_ok EightFaceNopertNear.good (by decide) hRi hRo ht hf
 
-/-- The points of the model are the vertices. -/
-theorem den_mul_vertices : ∀ i : Fin 12,
-    (den : ℚ) * _root_.EightFaceNopert.vertices i 0 = (pts.getD i (0, 0, 0)).1 ∧
-    (den : ℚ) * _root_.EightFaceNopert.vertices i 1 = (pts.getD i (0, 0, 0)).2.1 ∧
-    (den : ℚ) * _root_.EightFaceNopert.vertices i 2 = (pts.getD i (0, 0, 0)).2.2 := by
-  decide +kernel
+/-- The solid is a robust Nopert, if shadows of the solid fit into shadows only for relative rotations with `tan (θ / 2) ≤ 1 / 768`. -/
+theorem eightFacesIsRobustNopert_of_far (far : FitsOnlyWithin vert 768) : EightFacesIsRobustNopert :=
+  ⟨vert, hull_vert, robust_of_far_near rigid_vert far near⟩
 
-theorem toR3_vertices (i : Fin 12) : toR3 (_root_.EightFaceNopert.vertices i) = vert i := by
-  have hd : (den : ℝ) ≠ 0 := by exact_mod_cast den_pos.ne'
-  obtain ⟨h0, h1, h2⟩ := den_mul_vertices i
-  obtain ⟨c0, c1, c2⟩ := coords i
-  have h0' : (den : ℝ) * (_root_.EightFaceNopert.vertices i 0 : ℝ) = (pts.getD i (0, 0, 0)).1 := by exact_mod_cast h0
-  have h1' : (den : ℝ) * (_root_.EightFaceNopert.vertices i 1 : ℝ) = (pts.getD i (0, 0, 0)).2.1 := by exact_mod_cast h1
-  have h2' : (den : ℝ) * (_root_.EightFaceNopert.vertices i 2 : ℝ) = (pts.getD i (0, 0, 0)).2.2 := by exact_mod_cast h2
-  ext j
-  fin_cases j
-  · simpa [toR3] using mul_left_cancel₀ hd (h0'.trans c0)
-  · simpa [toR3] using mul_left_cancel₀ hd (h1'.trans c1)
-  · simpa [toR3] using mul_left_cancel₀ hd (h2'.trans c2)
-
-/-- **Fits of the solid have nearly the same orientation**, given valid far tables. -/
-theorem fitsOnlyWithin_of_farTables (h : _root_.EightFaceNopert.FarTablesValid) : FitsOnlyWithin vert 768 := by
-  rw [← funext toR3_vertices]
-  refine MinimalityExtra.fitsOnlyWithin_of_farTables _root_.EightFaceNopert.vertices_sq_norm_bounds ?_
-  rw [show (1 / ((768 : ℕ) : ℚ) ^ 2) = 1 / 768 ^ 2 by norm_num]
-  exact h
-
-/-- The solid is a robust Nopert, given valid far tables. -/
-theorem eightFacesIsRobustNopert_of_farTables (h : _root_.EightFaceNopert.FarTablesValid) : EightFacesIsRobustNopert :=
-  ⟨vert, hull_vert, robust_of_far_near rigid_vert (fitsOnlyWithin_of_farTables h) near⟩
-
-/-- All solids whose eight planes are close to those of the solid have eight faces and are not Rupert, given valid far tables. -/
-theorem nopertsWithEightFaces_of_farTables (h : _root_.EightFaceNopert.FarTablesValid) : NopertsWithEightFaces := by
+/-- All solids whose eight planes are close to those of the solid have eight faces and are not Rupert, if shadows of the solid fit into shadows
+only for relative rotations with `tan (θ / 2) ≤ 1 / 768`. -/
+theorem nopertsWithEightFaces_of_far (far : FitsOnlyWithin vert 768) : NopertsWithEightFaces := by
   have k := PlaneSolid.nopertsWithFaces (c := 1000) (by norm_num) den_pos ⟨below, meet, incident, nrm_injective⟩ toR_eq
     (isBounded_of_coords fun x hx => bounds x (by exact_mod_cast hx))
-    (robust_of_far_near rigid_vert (fitsOnlyWithin_of_farTables h) near).2
+    (robust_of_far_near rigid_vert far near).2
   rw [NopertsWithEightFaces, nrm_eq]
   exact_mod_cast k
 

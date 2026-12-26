@@ -1,0 +1,29 @@
+# The charts for C_{7/4} (../solids/tetoct.txt). The format is explained in
+# ../chart-spec.h.
+
+# The view (1, 1, 0) is normal to a mirror: the mirror image of a pose near the
+# identity is near the identity too. The edges from 4 and 7, and from 5 and 6,
+# look like points. The part of the domain 0 <= q <= p <= 1 next to this view is
+# the wedge t1, t2 >= 0.
+chart M
+region M
+kind point
+e 1 1 0
+b1 0 -1 0
+b2 0 0 1
+wedge
+size 1/4
+w0 0 0 1
+w1 1 -1 0
+w2 1 1 0
+spin_power 1
+spin_factor 4
+scalar 2
+mirror 0 1 1 0
+loose 4 7
+loose 7 4
+loose 5 6
+loose 6 5
+# These are inside the shadow.
+unused 0 3
+lean M Tetra.TestsMirror c

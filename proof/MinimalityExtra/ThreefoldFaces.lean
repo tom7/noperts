@@ -6,7 +6,7 @@ public import MinimalityExtra.ThreefoldNormalForm
 # Solids with seven faces and a symmetry of order three are locally Rupert
 
 The solid is an intersection of seven half-spaces, and none of them is redundant. An isometry that maps the solid to itself permutes the half-spaces.
-With the normal form of `ThreefoldNormalForm` the statement follows from the three covers by boxes.
+With the normal form of `ThreefoldNormalForm` the statement follows from witnesses in the three charts (`HasWitnesses`). `CompactSevenFaces` has these.
 -/
 
 @[expose] public section
@@ -201,9 +201,8 @@ theorem exists_middle (y0 y1 y2 : ℝ) : ((y0 ≤ y1 ∧ y2 ≤ y0) ∨ (y0 ≤ 
     ((y1 ≤ y2 ∧ y0 ≤ y1) ∨ (y1 ≤ y0 ∧ y2 ≤ y1)) := by
   rcases le_total y0 y1 with h1 | h1 <;> rcases le_total y1 y2 with h2 | h2 <;> rcases le_total y0 y2 with h3 | h3 <;> simp [h1, h2, h3]
 
-section Trees
-variable {T₁ T₂ T₃ : Tree} (h₁ : check true T₁ (root true) = true) (h₂ : check false T₂ (root false) = true)
-  (h₃ : ThreefoldHexagon.check T₃ (root true) = true)
+section Witnesses
+variable (h₁ : HasWitnesses true) (h₂ : HasWitnesses false) (h₃ : ThreefoldHexagon.HasWitnesses)
 include h₁ h₂ h₃
 
 /-- The solid given by its normals: `L` permutes them, and the distances from the fixed point `o` are the same in each orbit. -/
@@ -411,7 +410,7 @@ theorem isLocallyRupert_of_normals {V : Finset ℝ³} (hV : ConvexIndependent �
     · rw [hcover, hM, hM, hM, hM, hL, hL]
       exact ⟨fun ⟨z, ⟨x1, x2, x3⟩, y1, y2, y3⟩ => ⟨z, ⟨x1, x3, x2⟩, y1, y3, y2⟩, fun ⟨z, ⟨x1, x2, x3⟩, y1, y2, y3⟩ => ⟨z, ⟨x1, x3, x2⟩, y1, y3, y2⟩⟩
     · rw [hM, hM, hL]; exact ⟨w0, w2, w1⟩
-end Trees
+end Witnesses
 
 /-- **Seven faces and a symmetry of order three.** The points `V` are the vertices of a solid, which is the intersection of the seven half-spaces
 `⟪n i, x⟫ ≤ c i`, and none of the half-spaces is redundant: for each of them some point violates it and no other one. So the solid has exactly seven
@@ -422,9 +421,9 @@ def SevenFacesWithSymmetryOfOrderThreeIsLocallyRupert : Prop :=
     (∀ i, ∃ x, c i < ⟪n i, x⟫ ∧ ∀ j, j ≠ i → ⟪n j, x⟫ ≤ c j) →
     (∀ v ∈ V, g v ∈ V) → (∀ x, g (g (g x)) = x) → g ≠ AffineIsometry.id → IsLocallyRupert V
 
-/-- If the checker accepts the three trees, then every solid with seven faces and a symmetry of order three is locally Rupert. -/
-theorem sevenFacesWithSymmetryOfOrderThree {T₁ T₂ T₃ : Tree} (h₁ : check true T₁ (root true) = true) (h₂ : check false T₂ (root false) = true)
-    (h₃ : ThreefoldHexagon.check T₃ (root true) = true) : SevenFacesWithSymmetryOfOrderThreeIsLocallyRupert := by
+/-- If there are witnesses in the three charts, then every solid with seven faces and a symmetry of order three is locally Rupert. -/
+theorem sevenFacesWithSymmetryOfOrderThree_of_witnesses (h₁ : HasWitnesses true) (h₂ : HasWitnesses false) (h₃ : ThreefoldHexagon.HasWitnesses) :
+    SevenFacesWithSymmetryOfOrderThreeIsLocallyRupert := by
   intro V n c g hV hi hS hr hgV hg3 hg1
   obtain ⟨u, hu⟩ := hi
   have hn0 : ∀ i, n i ≠ 0 := fun i h => by
