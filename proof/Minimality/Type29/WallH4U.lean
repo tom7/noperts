@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.Consolidate
 
 /-!
@@ -30,12 +31,12 @@ variable {x : Fin 7 → ℝ³}
 
 /-- **Wall h4 without exceptions**: `h (1 + c) ≤ k a` on the main side. -/
 def WallH4UN (N : NF29 x) : Prop :=
-  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0
 
 /-- **Wall `u ≥ 0` without exceptions**. -/
 def WallUUN (N : NF29 x) : Prop :=
-  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2))
 
 theorem wallH4U_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hP : P356N N)
@@ -46,7 +47,7 @@ theorem wallH4U_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
   push Not at htie
   have H := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
+  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
   have hV : N.h0 * (1 + -N.a2 + -N.b2) - N.h2 * (1 + -N.a0 - N.b0) < 0 := by
     have := hD.hV
     unfold NF29.V at this
@@ -75,7 +76,7 @@ theorem wallUU_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   intro hs hq hJ
   have H := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
+  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
   exact u_of_h4 (hA.ha (by linarith) hhk) H.hst (by linarith [hH hs hq hJ]) (fun h => hP hs (by rw [← mul_assoc]; exact h))
 
 end Minimality.H29.WallH4U

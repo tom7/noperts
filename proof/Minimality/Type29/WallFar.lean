@@ -31,9 +31,4 @@ def FarFails (a b h c e k : ℝ) : Prop :=
   (1 ≤ k → ((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k)) ≤
       (a - h) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)))
 
-section wall
-variable {x : Fin 7 → ℝ³}
-
-end wall
-
 end Minimality.H29.WallFar

@@ -474,7 +474,7 @@ private theorem n_par (H : Hyp P) (hz : P.z ≤ 1 / 10) (hT : P.T ≤ 106 / 100 
     unfold Par.y Par.j; field_simp
   have hB1 : P.y * P.B1 = 1 - P.y := by unfold Par.B1; linarith
   have hB1' : 0 < P.B1 := pos_of_mul_pos_right (hB1 ▸ sub_pos.2 hy1) hy0.le
-  have hG := Stub.G_pos H
+  have hG := Stub.G_nonneg H
   have hv0 : 0 < P.v := by have := Stub.M_pos H; unfold Par.v; positivity
   have hDv : P.D ≤ P.v := by
     have := mul_nonneg (sub_nonneg.2 H.hhk.le) (Stub.alpha_pos H).le; linarith [Stub.eq2a H]
@@ -485,7 +485,7 @@ private theorem n_par (H : Hyp P) (hz : P.z ≤ 1 / 10) (hT : P.T ≤ 106 / 100 
   have h16 := P_S4.eq16 H
   have a1 : P.K_ / P.v ≤ P.K_ / P.D := div_le_div_of_nonneg_left hK0 hD0 hDv
   have a2 : P.G * (P.K_ / P.v - P.zeta) ≤ P.G * (P.K_ / P.D - 1) :=
-    mul_le_mul_of_nonneg_left (by linarith [Stub.zeta_ge1 H]) hG.le
+    mul_le_mul_of_nonneg_left (by linarith [Stub.zeta_ge1 H]) hG
   have a3 : P.y * (P.S + (P.h + P.l) * P.eta) ≤ P.S := by
     have g1 : P.eta ≤ P.B1 := by unfold Par.eta Par.B1; linarith [Stub.zeta_lt_j H]
     have g2 := mul_le_mul_of_nonneg_left g1 (mul_nonneg hy0.le (add_pos hh hl).le)
@@ -514,7 +514,7 @@ private theorem n_par (H : Hyp P) (hz : P.z ≤ 1 / 10) (hT : P.T ≤ 106 / 100 
     have g1 := mul_le_mul_of_nonneg_right (show P.n * (P.y - P.T * P.S) ≤ P.T * (P.G * (P.K_ / P.D - 1) * P.y) by linarith) g0
     have g2 : 0 ≤ P.G * (P.K_ / P.D - 1) * P.y := by
       have : P.G * (P.K_ / P.D - 1) * P.y = P.G * (P.y * (P.K_ - P.D)) / P.D := by field_simp
-      rw [this]; exact div_nonneg (mul_nonneg hG.le hKD) hD0.le
+      rw [this]; exact div_nonneg (mul_nonneg hG hKD) hD0.le
     have g3 := mul_le_mul_of_nonneg_right h15 g2
     have g4 : P.l * P.D * (P.G * (P.K_ / P.D - 1) * P.y) = P.l * (P.G * (P.y * (P.K_ - P.D))) := by field_simp
     linarith

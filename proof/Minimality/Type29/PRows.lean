@@ -1,6 +1,7 @@
 module
 
 public import MathlibSubset
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.Edge34C
 
 /-!
@@ -368,10 +369,10 @@ theorem caseA_neg0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : 
 /-- **Case A is impossible for `a (k - 1) < h c`.** -/
 theorem caseA_neg (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hJ : a * (k - 1) < h * c) (hL : h < a) (hk : h ≤ k) (hs1 : 1 ≤ s)
-    (hq : a * (1 - k) - c * (1 - h) < 0) (h1 : h ≤ 1) (hD : (1 - b) * (1 + c - k) ≠ (a - h) * e)
+    (hq : a * (1 - k) - c * (1 - h) ≤ 0) (h1 : h ≤ 1) (hD : (1 - b) * (1 + c - k) ≠ (a - h) * e)
     (hZh : (1 - b) * (1 + c - k) < (a - h) * e → h < k * a - h * c) (hF4 : k * b + h * e - k + h < k * a - h * c)
     (hC : 0 ≤ ⟪x 5 - x 6, x 3 - x 4⟫) (h05 : ⟪x 0 - x 5, x 3 - x 4⟫ ≤ 0) (h02 : ⟪x 0 - x 2, x 3 - x 4⟫ ≤ 0) : False :=
-  caseA_neg0 N hN hOB ha2 hb0 L H hJ hL hk hs1 hq.le h1 hD hZh hF4 hC h05 h02
+  caseA_neg0 N hN hOB ha2 hb0 L H hJ hL hk hs1 hq h1 hD hZh hF4 hC h05 h02
 
 /-- **Case B is impossible when the sum of its two rows separates 3 and 4.** -/
 theorem caseB_K (N : NF29 x) (hOB : OB6 x) {a b h c e k s t : ℝ}
@@ -405,7 +406,7 @@ structure RegionW5 (a b h c e k s t : ℝ) : Prop where
   hJ : a * (k - 1) < h * c
   hL : h < a
   hM : b * k + h * e < a * e + b * c
-  hq : a * (1 - k) - c * (1 - h) < 0
+  hq : a * (1 - k) - c * (1 - h) ≤ 0
   hs : 1 ≤ s
   hD : (1 - b) * (1 + c - k) ≠ (a - h) * e
   h8 : s * (k * b + h * e - k + h) < (1 - t) * (k * a - h * c)
@@ -414,14 +415,14 @@ structure RegionW5 (a b h c e k s t : ℝ) : Prop where
 /-- `RegionW5` in the letters of the normal form. -/
 def RegionW5N (N : NF29 x) : Prop := RegionW5 (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
-theorem w5_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h1 : N.h0 ≤ 1) (R : RegionW5N N) : False := by
+theorem w5_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (h1 : N.h0 ≤ 1) (hk : N.h0 < N.h2) (R : RegionW5N N) : False := by
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have H := cvx_of N ha2 hb0
   have hc := exchange2 N hN hOB R.hL (by linarith [R.hM])
   unfold RegionW5N at R
-  generalize -N.a0 = a, N.b0 = b, N.h0 = h, -N.a2 = c, -N.b2 = e, N.h2 = k, N.s = s, N.t = t at L H R h1
+  generalize -N.a0 = a, N.b0 = b, N.h0 = h, -N.a2 = c, -N.b2 = e, N.h2 = k, N.s = s, N.t = t at L H R h1 hk
   obtain ⟨hJ, hL, hM, hq, hs, hD, h8, h7⟩ := R
-  have hk := (hk_of H h1 hq).le
+  replace hk := hk.le
   have hZ := H.x0F4
   -- `K < Z`
   have hF4 : k * b + h * e - k + h < k * a - h * c := by
@@ -448,6 +449,6 @@ end geom
 
 theorem not_regionW5N_of {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert (univ.image x))
     (hD : StageGDomain N) : ¬ RegionW5N N := fun R =>
-  w5_false N hI hD.hOB hD.ha2 hD.hb0 (Minimality.SlabH0.h0_le_one N hI hD) R
+  w5_false N hI hD.hOB hD.ha2 hD.hb0 (Minimality.SlabH0.h0_le_one N hI hD) (WallHKClose.hk_lt N hI hD R.hq) R
 
 end Minimality.H29.PRows

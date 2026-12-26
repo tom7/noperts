@@ -84,8 +84,7 @@ private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsF
   have hH4U := WallH4U.wallH4U_of N hN hD ht hP2 hWA hWH4S
   have hUU := WallH4U.wallUU_of N hN hD hP2 hWA hH4U
   have hGN := WallA185.wallGN_of N hN hD ht hWM hWA hWG hWOS hWC hH4U hUU
-  have hHKC := WallA185.wallHKC_of N hN hD ht
-  exact Final.stageG_false hN hD hC hT.h0 ht hP2 hWs hWM hWA hWG hWJ hQ1 hWC hWE01 hWOS hH4U hUU hGN hHKC
+  exact Final.stageG_false hN hD hC hT.h0 ht hP2 hWs hWM hWA hWG hWJ hQ1 hWC hWE01 hWOS hH4U hUU hGN
 
 private theorem sigma_V {x : Fin 7 → ℝ³} (N : NF29 x) : N.sigma.V = -N.V := by
   unfold NF29.V

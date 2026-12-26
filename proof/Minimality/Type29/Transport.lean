@@ -44,7 +44,7 @@ structure GuardT (a b h c e k s t : ℝ) : Prop where
 
 /-- The guards for `m = b + h w < 1`.  `E0 > 0` and `ER > 0` are the two endpoint inequalities. -/
 structure GuardB (a b h c e k s t : ℝ) : Prop where
-  hq : a * (1 - k) - c * (1 - h) < 0
+  hq : a * (1 - k) - c * (1 - h) ≤ 0
   hE0 : 0 < (s - 1) * (h * c + a * (1 - k)) * (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) -
     (k * a - h * c) * ((1 - t) * (a * (1 + c - k)) + s * (e * (a - h) - h * (1 + c - k)))
   hER : s * (h * ((1 + c - k) * b + e * (a - h))) ≤ (1 - t) * (1 + c - k) * (k * a - h * c) + s * e * (k * a - h * (1 + c)) ∨
@@ -443,9 +443,10 @@ private theorem rim12364 (N : NF29 x) {q : ℝ³} (f0 : 0 < ⟪(s0x_fac29 N.face
       simp at m1 m2 m3 m4
       rcases hz with ⟨z, z'⟩ | ⟨z, z'⟩ <;> linarith
 
-/-- The rim 02365 at the view `x5 - x1` (the facets 015 and 1456 are edge-on): `x2 < x3 < x6 < x5`. -/
-theorem rim02365 (N : NF29 x) {q : ℝ³} (f0 : ⟪(s0x_fac29 N.facets).N 0, q⟫ < 0) (f1 : ⟪(s0x_fac29 N.facets).N 1, q⟫ = 0)
-    (f2 : 0 < ⟪(s0x_fac29 N.facets).N 2, q⟫) (f3 : 0 < ⟪(s0x_fac29 N.facets).N 3, q⟫) (f4 : ⟪(s0x_fac29 N.facets).N 4, q⟫ < 0)
+/-- `Transport.rim02365` with the facing of facet 2 allowed to vanish at `q` if it is
+    positive at `x 3 - x 1`. -/
+private theorem rim02365L (N : NF29 x) {q : ℝ³} (f0 : ⟪(s0x_fac29 N.facets).N 0, q⟫ < 0) (f1 : ⟪(s0x_fac29 N.facets).N 1, q⟫ = 0)
+    (f2 : 0 < ⟪(s0x_fac29 N.facets).N 2, q⟫ ∨ (⟪(s0x_fac29 N.facets).N 2, q⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N 2, x 3 - x 1⟫)) (f3 : 0 < ⟪(s0x_fac29 N.facets).N 3, q⟫) (f4 : ⟪(s0x_fac29 N.facets).N 4, q⟫ < 0)
     (f5 : ⟪(s0x_fac29 N.facets).N 5, q⟫ = 0) (f6 : ⟪(s0x_fac29 N.facets).N 6, q⟫ < 0) (f7 : ⟪(s0x_fac29 N.facets).N 7, q⟫ < 0)
     (f8 : 0 < ⟪(s0x_fac29 N.facets).N 8, q⟫) (z65 : ⟪x 6, q⟫ < ⟪x 5, q⟫)
     (z23 : ⟪x 2, q⟫ < ⟪x 3, q⟫) (z36 : ⟪x 3, q⟫ < ⟪x 6, q⟫) :
@@ -461,7 +462,9 @@ theorem rim02365 (N : NF29 x) {q : ℝ³} (f0 : ⟪(s0x_fac29 N.facets).N 0, q�
       intro t ht
       fin_cases t <;> first
         | exact absurd ht (by decide)
-        | exact Or.inl f2
+        | (rcases f2 with h2 | ⟨h2, h2'⟩
+           · exact Or.inl h2
+           · exact Or.inr ⟨h2, Or.inl h2'⟩)
         | exact Or.inl f3
         | exact Or.inl f8)
     (by
@@ -486,7 +489,7 @@ theorem rim02365 (N : NF29 x) {q : ℝ³} (f0 : ⟪(s0x_fac29 N.facets).N 0, q�
       have m3 : ⟪x _, q⟫ ≤ ⟪x _, q⟫ := key_base m3
       have m4 : ⟪x _, q⟫ ≤ ⟪x _, q⟫ := key_base m4
       simp at m1 m2 m3 m4
-      linarith
+      linarith only [z36, m4, z23, m3, z65]
 
 /-- `Q` in the edges at `x1` of the facet 1456. -/
 theorem QQ_eq (N : NF29 x) (L : Lt N a b h c e k s t) :
@@ -811,6 +814,39 @@ private theorem belowB_scalar (H : Cvx a b h c e k s t) (G : GuardT a b h c e k 
       have i3 := mul_nonneg hRn.le (neg_nonneg.2 bd)
       linarith
 
+/-- `0 ≤ U Y`, by the rim 02365 at the view `x5 - x1`. -/
+theorem row_UY (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (L : Lt N a b h c e k s t)
+    (hs1 : 0 < s - 1) (hg : 0 < 1 + c - k) (hq : a * (1 - k) - c * (1 - h) ≤ 0)
+    (hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫) (hDY : ⟪x 2 - x 3, x 5 - x 1⟫ < 0) :
+    0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫ := by
+  by_contra hu
+  push Not at hu
+  have hD := stageG_D2pos N
+  simp only [inner_sub_left (x _) (x _) (x 5 - x 1)] at hu hCY hDY
+  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion (s0x_fac29 N.facets) N.inj (rim02365L N (q := x 5 - x 1)
+    (edge_neg _ 0 (by decide) (by decide)) (edge_zero _ 1 (by decide) (by decide)) ?_
+    (edge_pos _ 3 (by decide) (by decide)) (edge_neg _ 4 (by decide) (by decide))
+    (edge_zero _ 5 (by decide) (by decide)) ?_ ?_ (edge_pos _ 8 (by decide) (by decide))
+    (by linarith) (by linarith) (by linarith)))
+  · rcases hq.lt_or_eq with hlt | heq
+    · left
+      rw [facing_eq, slk_023, slk_023]
+      refine lt_of_lt_of_eq (mul_pos hD (neg_pos.2 hlt)) ?_
+      rw [L.ha, L.hh, L.hc, L.hk]; simp; left; ring
+    · right
+      refine ⟨?_, edge_pos _ 2 (by decide) (by decide)⟩
+      rw [facing_eq, slk_023, slk_023]
+      rw [L.ha, L.hh, L.hc, L.hk] at heq
+      simp at heq ⊢
+      right
+      linear_combination (-1 : ℝ) * heq
+  · rw [facing_eq, slk_234, slk_234]
+    refine lt_of_eq_of_lt ?_ (neg_neg_of_pos (mul_pos hD hg))
+    rw [L.hc, L.hk]; simp; ring
+  · rw [facing_eq, slk_346, slk_346]
+    refine lt_of_eq_of_lt ?_ (neg_neg_of_pos (mul_pos hD hs1))
+    rw [L.hs]; simp; ring
+
 set_option linter.unusedVariables false in
 /-- **Transport for `m < 1`**: the rim 1435 at `T`, the exchange, and the rim 02365 at `x5 - x1`. -/
 theorem belowB (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
@@ -850,23 +886,7 @@ theorem belowB (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 
     refine pos_of_mul_pos_right (a := s + t - 1) ?_ hsg.le
     rw [f, real_inner_comm (x 4 - x 6) (x 5 - x 6)]
     linarith [mul_pos hs1 hcc, mul_nonneg H.hs.le (neg_nonneg.2 hOB.2.2)]
-  have hUY : 0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫ := by
-    by_contra hu
-    push Not at hu
-    have hD := stageG_D2pos N
-    simp only [inner_sub_left (x _) (x _) (x 5 - x 1)] at hu hCY hDY
-    refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion (s0x_fac29 N.facets) N.inj (rim02365 N (q := x 5 - x 1) (edge_neg _ 0 (by decide) (by decide))
-      (edge_zero _ 1 (by decide) (by decide)) ?_ (edge_pos _ 3 (by decide) (by decide)) (edge_neg _ 4 (by decide) (by decide))
-      (edge_zero _ 5 (by decide) (by decide)) ?_ ?_ (edge_pos _ 8 (by decide) (by decide)) (by linarith) (by linarith) (by linarith)))
-    · rw [facing_eq, slk_023, slk_023]
-      refine lt_of_lt_of_eq (mul_pos hD (neg_pos.2 R.hq)) ?_
-      rw [L.ha, L.hh, L.hc, L.hk]; simp; left; ring
-    · rw [facing_eq, slk_234, slk_234]
-      refine lt_of_eq_of_lt ?_ (neg_neg_of_pos (mul_pos hD G.hg))
-      rw [L.hc, L.hk]; simp; ring
-    · rw [facing_eq, slk_346, slk_346]
-      refine lt_of_eq_of_lt ?_ (neg_neg_of_pos (mul_pos hD hs1))
-      rw [L.hs]; simp; ring
+  have hUY := row_UY N hN L hs1 G.hg R.hq hCY hDY
   -- scalars
   by_contra hd
   push Not at hd

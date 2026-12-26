@@ -148,7 +148,7 @@ theorem row12_C (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a
     ⟪x 1 - x 2, x 5 - x 6⟫ ≤ 0 := by
   have hst := H.hst
   have hM : 0 < a * e + b * c := add_pos (mul_pos H.ha H.he) (mul_pos H.hb H.hc)
-  have h8 := F8_aux H ht1 h1 hq
+  have h8 := F0_pos H ht1 h1 (hk_of H h1 hq) hq.le
   have hs := H.hs
   have ht := H.ht
   have ht0 : 0 < 1 - t := sub_pos.2 ht1

@@ -169,17 +169,6 @@ theorem rowsQ (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 
   simp only [rimPair, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, hY] at r1
   exact r1
 
-/-- The second endgame guard holds in the whole domain. -/
-theorem hF0_of (H : Cvx a b h c e k s t) (h1 : h ≤ 1) (hhk : h < k) (hq : a * (1 - k) - c * (1 - h) ≤ 0) :
-    0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
-  refine pos_of_mul_pos_right (a := a) ?_ H.ha.le
-  have i1 := mul_nonneg H.x0F8.le (neg_nonneg.2 hq)
-  have i2 := mul_nonneg H.hs.le (mul_nonneg (sub_nonneg.2 h1) H.x5F2.le)
-  rcases h1.lt_or_eq with h' | h'
-  · linarith [mul_pos H.hs (mul_pos (sub_pos.2 h') H.x5F2)]
-  · have j : a * (1 - k) - c * (1 - h) < 0 := by rw [h']; linarith [mul_pos H.ha (show 0 < k - 1 by linarith)]
-    linarith [mul_pos H.x0F8 (neg_pos.2 j)]
-
 /-- **The wall `J < 0`**, up to the tie `t c = s e`, and for `s < 1` the tie `k = 1 + c` and the case `N ≤ 0`. -/
 def WallJN (N : NF29 x) : Prop :=
   -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → N.h0 * -N.a2 ≤ -N.a0 * (N.h2 - 1) →
@@ -208,7 +197,7 @@ theorem wallJ_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Sta
   obtain ⟨r0, r4, r34⟩ := rowsD N hN hD.ha2 hD.hb0 L H hg hah hJ
   have hb := belowJ N L H hM r0 r4 r34
   rcases lt_or_ge 0 (N.s * (N.h2 * N.b0 + N.h0 * -N.b2) - (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2)) with hL | hL
-  · exact endgame N hN hD.hOB hD.ha2 hD.hb0 L H hNn ht1 hg hhk hL hb (Or.inr ⟨hne, hF0_of H h1 hhk hq'⟩)
+  · exact endgame N hN hD.hOB hD.ha2 hD.hb0 L H hNn ht1 hg hhk hL hb (Or.inr ⟨hne, F0_pos H ht1 h1 hhk hq'⟩)
   · exact absurd (rowsQ N hN hD.ha2 hD.hb0 L H hg hhk hNn hL) (not_le.2 hb)
 
 end geom

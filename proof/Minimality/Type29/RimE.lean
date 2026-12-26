@@ -31,9 +31,4 @@ def cycE : ZMod 5 → Fin 7 := ![0, 1, 4, 6, 5]
 def upE : Finset (Fin 9) := {1, 5}
 def dnE : Finset (Fin 9) := {0, 2, 3, 4, 6, 7, 8}
 
-section geom
-variable {x : Fin 7 → ℝ³}
-
-end geom
-
 end Minimality.H29.RimE

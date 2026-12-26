@@ -35,37 +35,6 @@ open Minimality.H29.Edge34 Minimality.EdgeTie Minimality.SVC Minimality.SVCC Min
 section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
-/-- Exact evaluation of `⟪(s0x_fac29 N.facets).N i, -(v0 • (x 4 - x 1) + v1 • (x 5 - x 1) + v2 • (x 3 - x 1))⟫`
-    in terms of `ffp`. -/
-private lemma inner_N_neg (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : ℝ) (i : Fin 9) :
-    ⟪(s0x_fac29 N.facets).N i, -(v0 • (x 4 - x 1) + v1 • (x 5 - x 1) + v2 • (x 3 - x 1))⟫ =
-      N.D ^ 2 * ffp a b h c e k s t v0 v1 v2 i := by
-  have hY : -(v0 • (x 4 - x 1) + v1 • (x 5 - x 1) + v2 • (x 3 - x 1)) = Y N v0 v1 v2 := by
-    simp only [Y]
-  rw [hY]
-  have hY' : Y N v0 v1 v2 = (-v0) • (x 4 - x 1) + (-v1) • (x 5 - x 1) + (-v2) • (x 3 - x 1) := by
-    simp only [Y]; module
-  rw [hY', inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-    real_inner_smul_right, facing_eq, facing_eq, facing_eq]
-  have ha' : N.a0 = -a := by linarith [L.ha]
-  have hb' : N.b0 = b := L.hb.symm
-  have hh' : N.h0 = h := L.hh.symm
-  have hc' : N.a2 = -c := by linarith [L.hc]
-  have he' : N.b2 = -e := by linarith [L.he]
-  have hk' : N.h2 = k := L.hk.symm
-  have hs' : N.s = s := L.hs.symm
-  have ht' : N.t = t := L.ht.symm
-  fin_cases i
-  · simp [slk_012, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_015, ffp, ha', hh', hc', hk']; ring
-  · simp [slk_023, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_035, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_124, ffp, hb', hh', he', hk']; ring
-  · simp [slk_1456, ffp, hh', hk']; ring
-  · simp [slk_234, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_346, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
-  · simp [slk_356, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
-
 /-- **T2'**: on `h = 1`, `s = 1`, `a ≤ 1`, `0 < q`, `⟪U, B⟫ = ⟪U, C⟫ = 0`,
     and `⟪x 0 - x 6, x 4 - x 6⟫ = 0`, the view `(-W, Q, 0)` with `W = P - (b / a) • D`
     gives rim `1235` and proves `LexAny29 (s0x_fac29 N.facets)`. -/
@@ -135,7 +104,7 @@ private theorem tieS1c_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b 
     have hP_eq : P = u • D := sub_eq_zero.mp h0
     have hpos : 0 < ⟪F.N 1, -P⟫ := by
       rw [hF, show -P = -((1 : ℝ) • (x 4 - x 1) + (0 : ℝ) • (x 5 - x 1) + (0 : ℝ) • (x 3 - x 1))
-        by rw [hP_def]; module, inner_N_neg N L]
+        by rw [hP_def]; module, inner_N_neg L]
       refine mul_pos hD2 ?_; simp [ffp, hh1]
     have hzero : ⟪F.N 1, -P⟫ = 0 := by
       rw [hP_eq, inner_neg_right, real_inner_smul_right,
@@ -157,42 +126,42 @@ private theorem tieS1c_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b 
   have hposQ : Q = -((0 : ℝ) • (x 4 - x 1) + (0 : ℝ) • (x 5 - x 1) + (-1 : ℝ) • (x 3 - x 1)) := by
     rw [hQ_def]; module
   have p0W : 0 < ⟪F.N 0, -W⟫ := by
-    rw [hF, hnegW, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hh1]
+    rw [hF, hnegW, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hh1]
     have hbu : a * u = b := by rw [hu_def]; field_simp [H.ha.ne']
     have : u * (-c + k * a) = k * b - u * c := by linear_combination k * hbu
     linarith only [this, H.he, mul_pos hu0 H.hc]
   have p1W : 0 < ⟪F.N 1, -W⟫ := by
-    rw [hF, hnegW, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hh1]
+    rw [hF, hnegW, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hh1]
   have z2W : ⟪F.N 2, -W⟫ = 0 := by
-    rw [hF, hnegW, inner_N_neg N L]; simp only [ffp, hh1, Fin.isValue, Matrix.cons_val]
+    rw [hF, hnegW, inner_N_neg L]; simp only [ffp, hh1, Fin.isValue, Matrix.cons_val]
     have hbu : a * u = b := by rw [hu_def]; field_simp [H.ha.ne']
     have : 1 * (b * (1 - k) - -e * (1 - 1)) + -u * (-c * (1 - 1) - -a * (1 - k)) =
         (1 - k) * (b - a * u) := by ring
     rw [this, hbu]; ring
   have p2Q : 0 < ⟪F.N 2, Q⟫ := by
-    rw [hF, hposQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]
+    rw [hF, hposQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]
     exact add_pos (mul_pos H.ha H.he) (mul_pos H.hc H.hb)
   have z3W : ⟪F.N 3, -W⟫ = 0 := by
-    rw [hF, hnegW, inner_N_neg N L]; simp only [ffp, hh1, Fin.isValue, Matrix.cons_val]
+    rw [hF, hnegW, inner_N_neg L]; simp only [ffp, hh1, Fin.isValue, Matrix.cons_val]
     have hbu : a * u = b := by rw [hu_def]; field_simp [H.ha.ne']
     have : 1 * (1 - b - 1) + (-u + 0) * -a = a * u - b := by ring
     rw [this, hbu]; ring
   have p3Q : 0 < ⟪F.N 3, Q⟫ := by
-    rw [hF, hposQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.ha
+    rw [hF, hposQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.ha
   have n4W : ⟪F.N 4, -W⟫ < 0 := by
-    rw [hF, hnegW, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
+    rw [hF, hnegW, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
     exact mul_pos hu0 H.hk
   have z5W : ⟪F.N 5, -W⟫ = 0 := by
-    rw [hF, hnegW, inner_N_neg N L]; simp [ffp]
+    rw [hF, hnegW, inner_N_neg L]; simp [ffp]
   have n5Q : ⟪F.N 5, Q⟫ < 0 := by
-    rw [hF, hposQ, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
+    rw [hF, hposQ, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
   have n6W : ⟪F.N 6, -W⟫ < 0 := by
-    rw [hF, hnegW, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
+    rw [hF, hnegW, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
     nlinarith only [H.he, mul_pos hu0 hg]
   have n7W : ⟪F.N 7, -W⟫ < 0 := by
-    rw [hF, hnegW, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hs1]; exact H.ht
+    rw [hF, hnegW, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hs1]; exact H.ht
   have n8W : ⟪F.N 8, -W⟫ < 0 := by
-    rw [hF, hnegW, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hs1]
+    rw [hF, hnegW, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hs1]
     linarith only [hu1]
   obtain ⟨i, j, l, r', hij, hjl, hlr, hr4, hc⟩ := exists_sep F hn (k := 4) (by norm_num)
     (c := (![1, 2, 3, 5] : ZMod 4 → Fin 7))

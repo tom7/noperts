@@ -76,6 +76,17 @@ theorem ff_eq {N : NF29 x} {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (v
   · rw [ff_7, ffp_7]
   · rw [ff_8, ffp_8]
 
+/-- The facings of a view in the frame `x 4 - x 1`, `x 5 - x 1`, `x 3 - x 1`. -/
+theorem inner_N_Y {N : NF29 x} {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (v1 v2 v3 : ℝ) (i : Fin 9) :
+    ⟪(s0x_fac29 N.facets).N i, Y N v1 v2 v3⟫ = N.D ^ 2 * ffp a b h c e k s t v1 v2 v3 i := by
+  rw [inner_Y, ff_eq L]
+
+/-- `inner_N_Y` with the view written out. -/
+theorem inner_N_neg {N : NF29 x} {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (v1 v2 v3 : ℝ) (i : Fin 9) :
+    ⟪(s0x_fac29 N.facets).N i, -(v1 • (x 4 - x 1) + v2 • (x 5 - x 1) + v3 • (x 3 - x 1))⟫ =
+      N.D ^ 2 * ffp a b h c e k s t v1 v2 v3 i :=
+  inner_N_Y L v1 v2 v3 i
+
 /-- The tilt value of facet `t` along `w`. -/
 noncomputable abbrev tl (N : NF29 x) (w : ℝ³) (t : Fin 9) : ℝ := ⟪(s0x_fac29 N.facets).N t, w⟫
 /-- A facet is down (facing polynomial `f`), or a tie turned down by the tilt. -/

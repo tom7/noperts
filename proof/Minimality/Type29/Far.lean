@@ -74,32 +74,6 @@ private lemma rim20564_contra (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets
       simp at m1 m2 m3 m4
       linarith
 
-/-- Exact evaluation of `⟪(s0x_fac29 N.facets).N i, Y N v0 v1 v2⟫ = N.D ^ 2 * ffp ... i`. -/
-private lemma inner_N_Y (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : ℝ) (i : Fin 9) :
-    ⟪(s0x_fac29 N.facets).N i, Y N v0 v1 v2⟫ = N.D ^ 2 * ffp a b h c e k s t v0 v1 v2 i := by
-  have hY : Y N v0 v1 v2 = (-v0) • (x 4 - x 1) + (-v1) • (x 5 - x 1) + (-v2) • (x 3 - x 1) := by
-    simp only [Y]; module
-  rw [hY, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-    real_inner_smul_right, facing_eq, facing_eq, facing_eq]
-  have ha' : N.a0 = -a := by linarith [L.ha]
-  have hb' : N.b0 = b := L.hb.symm
-  have hh' : N.h0 = h := L.hh.symm
-  have hc' : N.a2 = -c := by linarith [L.hc]
-  have he' : N.b2 = -e := by linarith [L.he]
-  have hk' : N.h2 = k := L.hk.symm
-  have hs' : N.s = s := L.hs.symm
-  have ht' : N.t = t := L.ht.symm
-  fin_cases i
-  · simp [slk_012, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_015, ffp, ha', hh', hc', hk']; ring
-  · simp [slk_023, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_035, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_124, ffp, hb', hh', he', hk']; ring
-  · simp [slk_1456, ffp, hh', hk']; ring
-  · simp [slk_234, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_346, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
-  · simp [slk_356, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
-
 /-- **Row D (`k < 1`)**: at `D = x 2 - x 3`, if `0 < ⟪B, D⟫`, `0 < ⟪C, D⟫`,
     and `0 < ⟪x 0 - x 5, D⟫`, then `⟪x 2 - x 4, D⟫ ≤ 0`. -/
 theorem row_D (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
@@ -170,21 +144,21 @@ theorem row_R (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
   set Rn : ℝ³ := -(g • (x 4 - x 1) + e • (x 5 - x 1)) with hRn_def
   have hRnY : Rn = Y N g e 0 := by simp only [hRn_def, Y]; module
   have p0 : 0 < ⟪F.N 0, Rn⟫ := by
-    rw [hF, hRnY, inner_N_Y N L]; refine mul_pos hD ?_; simp [ffp]
+    rw [hF, hRnY, inner_N_Y L]; refine mul_pos hD ?_; simp [ffp]
     have h1 := mul_pos hg (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))
     have h2 := mul_pos H.he H.x0F4
     linarith
   have p1 : 0 < ⟪F.N 1, Rn⟫ := by
-    rw [hF, hRnY, inner_N_Y N L]; refine mul_pos hD ?_; simp [ffp]
+    rw [hF, hRnY, inner_N_Y L]; refine mul_pos hD ?_; simp [ffp]
     exact mul_pos hg H.hh
   have p4 : 0 < ⟪F.N 4, Rn⟫ := by
-    rw [hF, hRnY, inner_N_Y N L]; refine mul_pos hD ?_; simp [ffp]
+    rw [hF, hRnY, inner_N_Y L]; refine mul_pos hD ?_; simp [ffp]
     exact mul_pos H.he H.hk
   have z5 : ⟪F.N 5, Rn⟫ = 0 := by
-    rw [hF, hRnY, inner_N_Y N L]; simp [ffp]
+    rw [hF, hRnY, inner_N_Y L]; simp [ffp]
   have p5P : 0 < ⟪F.N 5, x 4 - x 3⟫ := edge_pos F 5 (by decide) (by decide)
   have np2 : ⟪F.N 2, Rn⟫ ≤ 0 := by
-    rw [hF, hRnY, inner_N_Y N L]; refine mul_nonpos_of_nonneg_of_nonpos hD.le ?_; simp [ffp]
+    rw [hF, hRnY, inner_N_Y L]; refine mul_nonpos_of_nonneg_of_nonpos hD.le ?_; simp [ffp]
     have hval : 0 ≤ (k - 1) * (b * g + e * (1 - h) + a * e) := by
       apply mul_nonneg (sub_nonneg.2 hk1)
       have h1 := mul_pos H.hb hg
@@ -196,7 +170,7 @@ theorem row_R (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
     linarith
   have n2P : ⟪F.N 2, x 4 - x 3⟫ < 0 := edge_neg F 2 (by decide) (by decide)
   have n3 : ⟪F.N 3, Rn⟫ < 0 := by
-    rw [hF, hRnY, inner_N_Y N L]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]
+    rw [hF, hRnY, inner_N_Y L]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]
     have h0_3 : b + h - 1 - a < 0 := by
       have := N.t345_0
       rw [show N.a0 = -a by linarith [L.ha], ← L.hb, ← L.hh] at this; linarith
@@ -205,17 +179,17 @@ theorem row_R (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
       nlinarith only [H.x2F3, h0_3, sub_nonneg.2 hk1]
     linarith
   have z6 : ⟪F.N 6, Rn⟫ = 0 := by
-    rw [hF, hRnY, inner_N_Y N L]; simp only [ffp, hg_def, Fin.isValue, Matrix.cons_val]
+    rw [hF, hRnY, inner_N_Y L]; simp only [ffp, hg_def, Fin.isValue, Matrix.cons_val]
     ring
   have z6P : ⟪F.N 6, x 4 - x 3⟫ = 0 := edge_zero F 6 (by decide) (by decide)
   have n6Y : ⟪F.N 6, x 5 - x 1⟫ < 0 := by
     rw [hF, facing_eq, slk_234, slk_234]; refine mul_neg_of_pos_of_neg hD ?_; simp
     rw [show N.a2 = -c by linarith [L.hc], ← L.hk]; linarith
   have n7 : ⟪F.N 7, Rn⟫ < 0 := by
-    rw [hF, hRnY, inner_N_Y N L]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]
+    rw [hF, hRnY, inner_N_Y L]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]
     linarith [H.x2F7]
   have n8 : ⟪F.N 8, Rn⟫ < 0 := by
-    rw [hF, hRnY, inner_N_Y N L]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]
+    rw [hF, hRnY, inner_N_Y L]; refine mul_neg_of_pos_of_neg hD ?_; simp [ffp]
     nlinarith only [mul_pos hg (sub_pos.2 ht1), mul_pos H.he H.hs]
   exact rim20564_contra N hn
     (fun i hi => by

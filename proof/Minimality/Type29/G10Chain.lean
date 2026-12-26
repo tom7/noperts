@@ -90,8 +90,8 @@ private theorem G_eq (H : Hyp P) : P.G = P.l * (P.c * (1 - P.h) - P.a * P.n) := 
   field_simp
   ring
 
-private theorem G_pos (H : Hyp P) : 0 < P.G := by
-  rw [G_eq H]; exact mul_pos H.hl0 H.hden
+private theorem G_nonneg (H : Hyp P) : 0 ≤ P.G := by
+  rw [G_eq H]; exact mul_nonneg H.hl0.le H.hden
 
 private theorem G_id (H : Hyp P) : (1 - P.d) * (P.k - P.h) = P.n * P.D + P.G := by
   unfold Par.G Par.D Par.n Par.d Par.m
@@ -235,7 +235,7 @@ alias G10.Stub.zeta_ge1 := G10.P_S1.zeta_ge1
 alias G10.Stub.B0_pos := G10.P_S1.B0_pos
 alias G10.Stub.lm_k := G10.P_S1.lm_k
 alias G10.Stub.G_eq := G10.P_S1.G_eq
-alias G10.Stub.G_pos := G10.P_S1.G_pos
+alias G10.Stub.G_nonneg := G10.P_S1.G_nonneg
 alias G10.Stub.G_id := G10.P_S1.G_id
 alias G10.Stub.M_pos := G10.P_S1.M_pos
 alias G10.Stub.M_lb := G10.P_S1.M_lb
@@ -393,7 +393,7 @@ private theorem eq6 (H : Hyp P) :
   have h5 := eq5 H
   have h2 := eq2a H
   have hα := Stub.alpha_pos H
-  have hG := Stub.G_pos H
+  have hG := Stub.G_nonneg H
   have hGid := Stub.G_id H
   have hz := Stub.zeta_ge1 H
   have hv0 : 0 < P.v := by
@@ -413,7 +413,7 @@ private theorem eq6 (H : Hyp P) :
   -- k(1-d) + knα ≤ k(1-d) v / D
   have s2 : (1 - P.d) + P.n * P.alpha ≤ (1 - P.d) * P.v / P.D := by
     rw [le_div_iff₀ hD]
-    nlinarith only [mul_le_mul_of_nonneg_left h2 hd1.le, mul_pos hG hα, h2, hd1, hG, hα, hGid]
+    nlinarith only [mul_le_mul_of_nonneg_left h2 hd1.le, mul_nonneg hG hα.le, h2, hd1, hG, hα, hGid]
   have s3 : P.m * (P.m * P.j + P.n) ≤ P.k * (1 - P.d) * P.v / P.D := by
     have : P.k * (1 - P.d) * P.v / P.D = P.k * ((1 - P.d) * P.v / P.D) := by ring
     rw [this]; nlinarith only [s1, hD, s2, hDk]
@@ -473,7 +473,7 @@ theorem eq6' (H : Hyp P) : P.m * (P.m * P.zeta + P.n) * (P.k + P.l) < P.k * ((1 
 private theorem eq7 (H : Hyp P) :
     P.m * P.zeta + P.n < P.k * P.S / (P.k + P.l) ∧ P.k * P.S / (P.k + P.l) < 1 ∧
       P.zeta < P.k / P.m := by
-  have hG := Stub.G_pos H
+  have hG := Stub.G_nonneg H
   obtain ⟨hlm, hmk, hD, hDk⟩ := Stub.lm_k H
   have hm : 0 < P.m := lt_trans H.hl0 hlm
   have hk : 0 < P.k := lt_trans H.hh0 H.hhk
@@ -482,12 +482,12 @@ private theorem eq7 (H : Hyp P) :
   have hkl : 0 < P.k + P.l := by linarith
   have hGdef : P.G = P.m * (1 - P.h) - P.n * (P.h + P.l) := rfl
   have hmn : P.m + P.n = 1 - P.d := by simp only [Par.m, Par.n, Par.d]; ring
-  have hmS : (1 - P.d) * (P.h + P.l) < P.m * P.S := by
+  have hmS : (1 - P.d) * (P.h + P.l) ≤ P.m * P.S := by
     rw [← hmn, hS]; linarith
   have first : P.m * P.zeta + P.n < P.k * P.S / (P.k + P.l) := by
     rw [lt_div_iff₀ hkl]
     have a7 : P.m * ((P.m * P.zeta + P.n) * (P.k + P.l)) < P.m * (P.k * P.S) := by
-      linarith [eq6' H, mul_lt_mul_of_pos_left hmS hk]
+      linarith [eq6' H, mul_le_mul_of_nonneg_left hmS hk.le]
     exact lt_of_mul_lt_mul_left a7 hm.le
   have second : P.k * P.S / (P.k + P.l) < 1 := by
     rw [div_lt_one hkl, hS]; nlinarith only [H.hk1, hl]
@@ -1019,33 +1019,29 @@ open G10 G10.Par
 noncomputable section
 variable {P : Par}
 
-private theorem lam_eq (H : Hyp P) : P.lam18 = P.f + P.l * P.n * P.B0 / P.G := by
-  have hG := Stub.G_eq H
-  have hden := H.hden
-  have hl := H.hl0
-  have hG' := Stub.G_pos H
-  have h1 : P.lam18 = (P.b * P.n + P.e * (1 - P.h)) / (P.c * (1 - P.h) - P.a * P.n) := rfl
-  have key : P.b * P.n + P.e * (1 - P.h) = P.f * (P.c * (1 - P.h) - P.a * P.n) + P.n * P.B0 := by
-    simp only [Par.b, Par.e, Par.B0, Par.a, Par.c, Par.n, Par.S]
-    field_simp
-    ring
-  rw [h1, hG, key]
-  generalize P.c * (1 - P.h) - P.a * P.n = den at *
-  field_simp
-
 theorem eq16 (H : Hyp P) :
     P.n / P.T ≤ P.G * (P.K_ / P.v - P.zeta) + P.n * (P.S + (P.h + P.l) * P.eta) := by
   have hw := Stub.w_pos H
   have hM := Stub.M_pos H
   have hB := Stub.B0_pos H
-  have hG := Stub.G_pos H
+  have hG := Stub.G_nonneg H
   have hl := H.hl0
   have hN := H.hN0
   have hv : 0 < P.v := by unfold Par.v; positivity
   have hT : 0 < P.T := by unfold Par.T; positivity
-  have hW := H.hW18
-  rw [lam_eq H] at hW
-  simp [Par.gram, Par.Ov, Par.Zv, Par.Xv, Par.Yv, Matrix.cons_val_zero, Matrix.cons_val_one] at hW
+  have hW : P.G * (P.l * (-(P.h + P.l) * P.N - (1 - P.h) * P.M + P.B0 * P.x)) +
+      P.l * P.n * P.B0 * (-(P.h + P.l) * P.x - (1 - P.h) * P.w + P.B0) ≤ 0 := by
+    have h2 := Stub.G_eq H
+    have key : P.l * (P.b * P.n + P.e * (1 - P.h)) = P.f * P.G + P.l * P.n * P.B0 := by
+      rw [h2]; simp only [Par.b, Par.e, Par.B0, Par.a, Par.c, Par.n, Par.S]
+      field_simp
+      ring
+    refine le_of_eq_of_le ?_ (mul_nonpos_of_nonneg_of_nonpos hl.le H.hW18)
+    simp [Par.gram, Par.Ov, Par.Zv, Par.Xv, Par.Yv, Matrix.cons_val_zero, Matrix.cons_val_one]
+    have hB0 : P.B0 = 1 - P.δ + P.f := rfl
+    rw [hB0] at key ⊢
+    linear_combination (P.l * (-(P.h + P.l) * P.N - (1 - P.h) * P.M + (1 - P.δ + P.f) * P.x) -
+      P.f * (-(P.h + P.l) * P.x - (1 - P.h) * P.w + (1 - P.δ + P.f))) * h2 - (-(P.h + P.l) * P.x - (1 - P.h) * P.w + (1 - P.δ + P.f)) * key
   have hwT : P.w = P.T * P.B0 := by unfold Par.T; field_simp
   have hMv : P.M = P.T * P.B0 ^ 2 / P.v := by
     unfold Par.v; rw [hwT]; unfold Par.T; field_simp
@@ -1057,20 +1053,13 @@ theorem eq16 (H : Hyp P) :
   have hη : P.eta = P.zeta - 1 := rfl
   rw [hK, hη]
   have hD : P.G * ((P.S + (P.h + P.l) * (P.j - 1)) / P.v - P.zeta) + P.n * (P.S + (P.h + P.l) * (P.zeta - 1)) - P.n / P.T
-      = - (P.G / (P.l * P.B0 ^ 2 * P.T)) * 
-        (P.l * (-(P.h + P.l) * P.N - (1 - P.h) * P.M + P.B0 * P.x) + (P.l * P.n * P.B0 / P.G) * (-(P.h + P.l) * P.x - (1 - P.h) * P.w + P.B0)) := by
-    rw [hNj, hMv, hxz, hwT]
-    have : P.S = 1 + P.l := rfl
-    rw [this]
+      = - (1 / (P.l * P.B0 ^ 2 * P.T)) *
+        (P.G * (P.l * (-(P.h + P.l) * P.N - (1 - P.h) * P.M + P.B0 * P.x)) +
+          P.l * P.n * P.B0 * (-(P.h + P.l) * P.x - (1 - P.h) * P.w + P.B0)) := by
+    rw [hNj, hMv, hxz, hwT, show P.S = 1 + P.l from rfl]
     field_simp
     ring
-  have hE : 0 ≤ - (P.G / (P.l * P.B0 ^ 2 * P.T)) *
-        (P.l * (-(P.h + P.l) * P.N - (1 - P.h) * P.M + P.B0 * P.x) + (P.l * P.n * P.B0 / P.G) * (-(P.h + P.l) * P.x - (1 - P.h) * P.w + P.B0)) := by
-    have hpos : 0 < P.G / (P.l * P.B0 ^ 2 * P.T) := by positivity
-    have hneg : (P.l * (-(P.h + P.l) * P.N - (1 - P.h) * P.M + P.B0 * P.x) + (P.l * P.n * P.B0 / P.G) * (-(P.h + P.l) * P.x - (1 - P.h) * P.w + P.B0)) ≤ 0 := by
-      unfold Par.B0 at *
-      linarith [hW]
-    nlinarith only [hpos, hneg]
+  have hE := mul_nonneg_of_nonpos_of_nonpos (neg_nonpos.2 (by positivity : 0 ≤ 1 / (P.l * P.B0 ^ 2 * P.T))) hW
   linarith
 
 private theorem hj1 (H : Hyp P) : 1 < P.j := by
@@ -1141,7 +1130,7 @@ theorem Kv_le (H : Hyp P) : P.K_ / P.v ≤ P.k * P.S / (P.m * P.D) := by
   have hlm := Stub.lm_k H
   have hm : 0 < P.m := lt_trans hl hlm.1
   have hn : 0 < P.n := by unfold Par.n; linarith [H.hk1]
-  have hG := Stub.G_pos H
+  have hG := Stub.G_nonneg H
   have hw := Stub.w_pos H
   have hM := Stub.M_pos H
   have hB := Stub.B0_pos H
@@ -1159,7 +1148,7 @@ theorem Kv_le (H : Hyp P) : P.K_ / P.v ≤ P.k * P.S / (P.m * P.D) := by
   have hK : (P.m + P.n) * P.K_ ≤ P.S * (P.m * P.j + P.n) := by
     have : P.S * (P.m * P.j + P.n) - (P.m + P.n) * P.K_ = P.G * (P.j - 1) := by
       unfold Par.K_ Par.B1 Par.G Par.S Par.n; ring
-    linarith [mul_pos hG (sub_pos.2 hj)]
+    linarith [mul_nonneg hG (sub_pos.2 hj).le]
   -- m D (m j + n) <= k (m+n) v
   have hX : P.m * P.D * (P.m * P.j + P.n) ≤ P.k * (P.m + P.n) * P.v := by
     have e1 : P.m * (P.m * P.j + P.n) ≤ P.k * (P.m + P.n) + P.k * P.n * P.alpha := by
@@ -1170,7 +1159,7 @@ theorem Kv_le (H : Hyp P) : P.K_ / P.v ≤ P.k * P.S / (P.m * P.D) := by
     have e3 : P.D * (P.k * P.n * P.alpha) ≤ P.k * (P.m + P.n) * (P.k - P.h) * P.alpha := by
       have : P.k * (P.m + P.n) * (P.k - P.h) * P.alpha - P.D * (P.k * P.n * P.alpha) = P.k * P.G * P.alpha := by
         unfold Par.G Par.D Par.d Par.n; ring
-      linarith [mul_pos (mul_pos hk hG) hα]
+      linarith [mul_nonneg (mul_nonneg hk.le hG) hα.le]
     have e4 : P.k * (P.m + P.n) * (P.D + (P.k - P.h) * P.alpha) ≤ P.k * (P.m + P.n) * P.v :=
       mul_le_mul_of_nonneg_left e2 (by positivity)
     linarith [mul_le_mul_of_nonneg_left e1 hD0.le]
@@ -1182,7 +1171,7 @@ private theorem GQ_le (H : Hyp P) : P.G * (P.K_ / P.v - P.zeta) ≤ P.k * P.S - 
   have hl := H.hl0
   have hlm := Stub.lm_k H
   have hm : 0 < P.m := lt_trans hl hlm.1
-  have hG := Stub.G_pos H
+  have hG := Stub.G_nonneg H
   have hz1 := Stub.zeta_ge1 H
   have hGm := gtmd H
   have hmD : 0 < P.m * P.D := mul_pos hm hlm.2.2.1
@@ -1194,7 +1183,7 @@ private theorem GQ_le (H : Hyp P) : P.G * (P.K_ / P.v - P.zeta) ≤ P.k * P.S - 
   have hkS : P.m * P.D ≤ P.k * P.S := by nlinarith [mul_pos hm hlm.2.2.1, hlm.2.1, hlm.2.2.2]
   rcases le_or_gt 1 (P.K_ / P.v) with h | h
   · nlinarith only [mul_nonneg (sub_nonneg.2 h) (sub_nonneg.2 hGm.le), hQ', h, hGm, hG, hz1]
-  · nlinarith [mul_pos hG (sub_pos.2 h)]
+  · nlinarith [mul_nonneg hG (sub_pos.2 h).le]
 
 private theorem eq17 (H : Hyp P) :
     P.n * (1 - P.T * P.S / P.y) ≤ P.T * (P.k * P.S - P.m * P.D) := by
@@ -1231,7 +1220,7 @@ private theorem n_lt_z (H : Hyp P) : P.n < P.z ∧ P.n * P.S < P.z := by
   have hlm := Stub.lm_k H
   have hm : 0 < P.m := lt_trans hl hlm.1
   have hn : 0 < P.n := by unfold Par.n; linarith [H.hk1]
-  have hG := Stub.G_pos H
+  have hG := Stub.G_nonneg H
   have hw := Stub.w_pos H
   have hM := Stub.M_pos H
   have hB := Stub.B0_pos H
@@ -1267,7 +1256,7 @@ private theorem n_lt_z (H : Hyp P) : P.n < P.z ∧ P.n * P.S < P.z := by
   have hη : P.eta = P.zeta - 1 := rfl
   rw [hη] at e16
   have hmS : P.m * P.S - (P.m + P.n) * (P.h + P.l) = P.G := by unfold Par.G Par.S Par.n; ring
-  have hGζ : 0 < P.G * P.zeta := mul_pos hG (by linarith)
+  have hGζ : 0 ≤ P.G * P.zeta := mul_nonneg hG (by linarith)
   have hXlt : P.G * (P.K_ / P.v - P.zeta) + P.n * (P.S + (P.h + P.l) * (P.zeta - 1))
       < P.k * P.S + P.n * P.S + P.n * ((P.h + P.l) * (P.zeta - 1)) := by
     linarith

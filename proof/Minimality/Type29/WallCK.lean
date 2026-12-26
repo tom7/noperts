@@ -1,6 +1,7 @@
 module
 
 public import MathlibSubset
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.WallOrd
 
 /-!
@@ -103,7 +104,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- **Wall CK**: `k ≤ c` on the main side (`1 < s`, `q < 0`).  The other side: `P1456N` gives `s e ≤ t c`; then W9, or cell III. -/
 def WallCKN (N : NF29 x) : Prop :=
-  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2
+  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → N.h2 ≤ -N.a2
 
 theorem wallCK_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hC : ¬ CellIII N)
     (hP : P1456N N) (hW9 : ¬ RegionW9N N) : WallCKN N := by
@@ -112,8 +113,8 @@ theorem wallCK_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   push Not at hck
   have H := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
-  have hE := hP hq.le hhk (by nlinarith [H.hk])
+  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
+  have hE := hP hq hhk (by nlinarith [H.hk])
   rcases lt_or_ge 0 (N.t * -N.a0 - (N.s - 1) * (1 - N.b0 - N.h0)) with hbt | hbt
   · exact hW9 (w9_of_ck H ht hs.le (by linarith) hck hE hbt)
   · have han : 0 < -N.a0 + (1 - N.b0 - N.h0) := by linarith [N.t345_0]

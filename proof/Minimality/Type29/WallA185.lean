@@ -8,10 +8,9 @@ public import Minimality.Type29.ChamberGA
 public import Minimality.Type29.SlabH0
 
 /-!
-# Type 29: two walls on the main side
+# Type 29: a wall on the main side
 
-* `WallGNN` (`wallGN_of`): `0 < t (c - k) - (s - 1) e` and `h s < a`;
-* `WallHKCN` (`wallHKC_of`): not `h = k = 1`, everywhere.
+`WallGNN` (`wallGN_of`): `0 < t (c - k) - (s - 1) e` and `h s < a`.
 -/
 
 @[expose] public section
@@ -32,27 +31,23 @@ variable {x : Fin 7 → ℝ³}
 /-- **Wall `WallGNN`**: on the main side, `G = t(c - k) - (s - 1)e > 0` and `h * s < a`. -/
 def WallGNN (N : NF29 x) : Prop :=
   1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 →
   -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     0 < N.t * (-N.a2 - N.h2) - (N.s - 1) * -N.b2 ∧ N.h0 * N.s < -N.a0
-
-/-- **Wall `WallHKCN`**: complete closure of the `h = k = 1` tie. -/
-def WallHKCN (N : NF29 x) : Prop :=
-  ¬ (N.h0 = 1 ∧ N.h2 = 1)
 
 /-- Helper: derive the common sign bundle from `Q57` antecedents. -/
 private theorem main_bundle (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2)
-    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → N.h2 ≤ -N.a2)
+    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0)
-    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
     (hs : 1 < N.s)
-    (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0)
+    (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0)
     (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2) :
     let a := -N.a0; let b := N.b0; let h := N.h0
     let c := -N.a2; let e := -N.b2; let k := N.h2
@@ -73,7 +68,7 @@ private theorem main_bundle (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)
   have H : Cvx a b h c e k s t := cvx_of N hD.ha2 hD.hb0
   have L : Lt N a b h c e k s t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have h1 : h ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : h < k := Edge34.hk_of H h1 hq
+  have hhk : h < k := WallHKClose.hk_lt N hN hD hq
   have hha : h < a := hA.ha (by linarith) hhk
   have hHM : k * b + h * e < a * e + b * c := by
     have := hMH hs.le (by linarith) hhk
@@ -91,7 +86,7 @@ private theorem main_bundle (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)
   have hJ' : a * (k - 1) - h * c < 0 := by linarith
   have hG : GuardT a b h c e k s t := ⟨hs, ht, hg, hhk, hha, hHM, hck, h4', hal, hu⟩
   have hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
-    have := Edge34.F8_aux H ht h1 hq
+    have := Edge34.F0_pos H ht h1 hhk hq
     linarith
   have hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 :=
     WallGN.CP_nonpos N hN hD.hOB L H hs hhk hha hHM hordS
@@ -102,7 +97,7 @@ private theorem main_bundle (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)
     WallGN.G_pos N L H ht hck hD.hOB.2.2 hUC hCP hAC
   have hhs : h * s ≤ a := (hGA hs.le (by linarith) hhk).has
   obtain ⟨hYP, hCY, -, hUY, hUB, hahs⟩ :=
-    WallGN.wallGN_signs N hN hD.hOB hD.ha2 hD.hb0 L H hG hLpos hq hJ' hUC hhs
+    P1A205.wallGN_signs0 N hN hD.hOB hD.ha2 hD.hb0 L H hG hLpos hq hJ' hUC hhs
   have hYT : ⟪x 5 - x 1, TT x a h c e k⟫ ≤ 0 := by
     rcases le_or_gt 0 ((1 + c - k) * (b - 1) + e * (a - h)) with hm | hm
     · obtain ⟨h0T, hXT, hPT⟩ := Transport.rowsT N hN hD.ha2 hD.hb0 L H hG hm
@@ -120,29 +115,17 @@ private theorem main_bundle (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)
 theorem wallGN_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2)
-    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → N.h2 ≤ -N.a2)
+    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0)
-    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2))) :
     WallGNN N := by
   intro hs hq hJ
   obtain ⟨_, _, _, _, _, _, hGpos, _, _, _, _, _, _, hahs, _⟩ :=
     main_bundle N hN hD ht hMH hA hGA hOS hCK hH4 hU hs hq hJ
   exact ⟨hGpos, hahs⟩
-
-/-- **`wallHKC_of`**: proves `WallHKCN` (`¬ (N.h0 = 1 ∧ N.h2 = 1)`) using only `hD` and `ht`. -/
-theorem wallHKC_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) : WallHKCN N := by
-  rintro ⟨hh1, hk1⟩
-  have H := cvx_of N hD.ha2 hD.hb0
-  have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  have hnnz : ⟪x 3 - x 6, x 4 - x 6⟫ ≠ 0 ∨ ⟪x 3 - x 6, x 5 - x 6⟫ ≠ 0 ∨ ⟪x 4 - x 6, x 5 - x 6⟫ ≠ 0 := by
-    by_contra hall
-    push Not at hall
-    exact hD.hZ hall
-  exact WallHKClose.wallHK_false N hN hD.hOB L H hh1 hk1 ht hnnz
 
 end Minimality.H29.WallA185

@@ -95,7 +95,7 @@ end
 
 /-- The row (18), with `T` and without `h`: `H = h + l`, `κ` is the ratio of the two products in it, and `c m P = 1 + l`. -/
 theorem row18 {k θ z T ζ H κ : ℝ} (hk : 0 < k) (hk1 : k < 1) (hθ : 0 < θ) (hθ1 : θ < 1) (hz : 0 < z) (hz1 : z < 1) (hζ : 1 ≤ ζ)
-    (hG : 0 < k * θ * S k θ z - (1 - k + k * θ) * H) (hκ : κ * (k * θ * P θ z) ≤ S k θ z)
+    (hG : 0 ≤ k * θ * S k θ z - (1 - k + k * θ) * H) (hκ : κ * (k * θ * P θ z) ≤ S k θ z)
     (hH : k * (1 + θ * z) * θ * (k * θ * ζ + (1 - k)) ≤ (1 - k + k * θ) * H)
     (h : (1 - k) / T ≤ (k * θ * S k θ z - (1 - k + k * θ) * H) * (κ - ζ) + (1 - k) * (S k θ z + H * (ζ - 1))) :
     (1 - k) * P θ z * (1 / T - S k θ z) ≤ ((1 - θ) * S k θ z - (1 - k) * P θ z) * (S k θ z - k * θ * P θ z) := by
@@ -120,7 +120,7 @@ theorem row18 {k θ z T ζ H κ : ℝ} (hk : 0 < k) (hk1 : k < 1) (hθ : 0 < θ)
     linarith
   have h2 : (1 - k) * H ≤ k * (1 + θ * z) * θ * (k * θ) * (c - 1) := by
     refine le_of_mul_le_mul_left ?_ hf
-    linarith [mul_le_mul_of_nonneg_left h1 hm.le, mul_pos hn hG]
+    linarith [mul_le_mul_of_nonneg_left h1 hm.le, mul_nonneg hn.le hG]
   have hc1 : 0 ≤ c - 1 := by
     have : 0 ≤ (c - 1) * (k * θ) := by linarith
     exact nonneg_of_mul_nonneg_left this hm
@@ -130,8 +130,8 @@ theorem row18 {k θ z T ζ H κ : ℝ} (hk : 0 < k) (hk1 : k < 1) (hθ : 0 < θ)
     have e2 : k * θ * ((1 - θ) * S k θ z - (1 - k) * P θ z) = k * θ * S k θ z - k * (1 + θ * z) * θ * (1 - k + k * θ) := by
       unfold S P; ring
     rw [e1, e2]
-    linarith [mul_le_mul_of_nonneg_left hκc hG.le, mul_le_mul_of_nonneg_right hH hc1, mul_nonneg (sub_nonneg.2 hζ) (sub_nonneg.2 h2),
-      mul_nonneg (sub_nonneg.2 hζ) hG.le]
+    linarith [mul_le_mul_of_nonneg_left hκc hG, mul_le_mul_of_nonneg_right hH hc1, mul_nonneg (sub_nonneg.2 hζ) (sub_nonneg.2 h2),
+      mul_nonneg (sub_nonneg.2 hζ) hG]
   have e3 : k * θ * ((1 - θ) * S k θ z - (1 - k) * P θ z) * (c - 1) * P θ z =
       ((1 - θ) * S k θ z - (1 - k) * P θ z) * (S k θ z - k * θ * P θ z) := by
     linear_combination ((1 - θ) * S k θ z - (1 - k) * P θ z) * hc
@@ -186,7 +186,7 @@ theorem small_false {k θ z y e : ℝ} (hk0 : 0 < k) (hk : k < 1 / 50) (hθ : 0 
 /-- **The inequalities are contradictory for `g ≤ 10`.** -/
 theorem tail_false {k θ z h T v y j ζ : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ : 0 < θ) (hθ1 : θ < 1) (hz : 1 / 10 ≤ z) (hz1 : z < 1)
     (hT : 0 < T) (hy : 0 < y) (hyj : y * j = 1) (hj : 1 < j) (hζ : 1 ≤ ζ) (hζθ : θ * ζ < 1) (hDv : k * P θ z ≤ v) (hdy : k * (1 - θ) < y)
-    (hG : 0 < k * θ * S k θ z - (1 - k + k * θ) * (h + k * θ * z))
+    (hG : 0 ≤ k * θ * S k θ z - (1 - k + k * θ) * (h + k * θ * z))
     (c1 : k * (1 + θ * z) * θ * (k * θ * ζ + (1 - k)) ≤ (1 - k + k * θ) * (h + k * θ * z))
     (c2a : (S k θ z + (h + k * θ * z) * (j - 1)) * (k * θ * P θ z) ≤ S k θ z * v)
     (c2 : (1 - k) / T ≤ (k * θ * S k θ z - (1 - k + k * θ) * (h + k * θ * z)) * ((S k θ z + (h + k * θ * z) * (j - 1)) / v - ζ) +
@@ -308,7 +308,7 @@ theorem z_lt {P : Par} (H : Hyp P) : P.z < 1 / 10 := by
     exact lt_of_mul_lt_mul_left (by linarith : P.k * (P.th * P.zeta) < P.k * 1) hk.le
   have hK : P.K_ = S P.k P.th P.z + (P.h + P.k * P.th * P.z) * (P.j - 1) := by rw [← eS, ← el]; rfl
   refine tail_false (h := P.h) (T := P.T) (v := P.v) (y := P.y) (j := P.j) (ζ := P.zeta) hk H.hk1 hθ hθ1 hz hz1 hT hy hyj hj hζ hζθ
-    ?_ ?_ (hG ▸ Stub.G_pos H) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    ?_ ?_ (hG ▸ Stub.G_nonneg H) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · rw [← eD]; linarith [Stub.eq2a H, mul_pos (sub_pos.2 H.hhk) (Stub.alpha_pos H)]
   · have := Stub.eq10 H; unfold Par.d at this; rw [em] at this; linarith
   · have := P_S2.eq6' H

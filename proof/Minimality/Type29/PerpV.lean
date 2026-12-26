@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type29.WallHKClose
 public import Minimality.SVCLex
 public import MathlibSubset
 public import Minimality.Type29.ChamberGA
@@ -43,7 +44,7 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 /-- **`WallPerpVNT`**: the perpendicular rows `(4)`, `(5)`, `(7)`. -/
 def WallPerpVNT (N : NF29 x) : Prop :=
   1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 →
   -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
     let YY := ⟪x 5 - x 1, x 5 - x 1⟫
@@ -995,16 +996,16 @@ private theorem perpVT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hO
 theorem wallPerpV_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2)
-    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → N.h2 ≤ -N.a2)
+    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0)
-    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
-    (hM : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hM : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (-N.a0 - N.h0) * -N.b2 ≤ (1 - N.b0) * (1 + -N.a2 - N.h2))
-    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
       N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
         (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0 ∧
@@ -1017,7 +1018,7 @@ theorem wallPerpV_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD 
   have H : Cvx a b h c e k s t := cvx_of N hD.ha2 hD.hb0
   have L : Lt N a b h c e k s t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have h1 : h ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : h < k := Edge34.hk_of H h1 hq
+  have hhk : h < k := WallHKClose.hk_lt N hN hD hq
   have hha : h < a := hA.ha (by linarith) hhk
   have hHM : k * b + h * e < a * e + b * c := by
     have := hMH hs.le (by linarith) hhk; linarith [mul_comm b k]
@@ -1033,7 +1034,7 @@ theorem wallPerpV_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD 
   have hJ' : a * (k - 1) - h * c < 0 := by linarith
   have hG : GuardT a b h c e k s t := ⟨hs, ht, hg, hhk, hha, hHM, hck, h4', hal, hu⟩
   have hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
-    have := Edge34.F8_aux H ht h1 hq; linarith
+    have := Edge34.F0_pos H ht h1 hhk hq; linarith
   have hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 :=
     WallGN.CP_nonpos N hN hD.hOB L H hs hhk hha hHM hordS
   obtain ⟨hAC, -⟩ := Transport.rowsC N hN hD.ha2 hD.hb0 L H ht hg hLpos hF8
@@ -1043,7 +1044,7 @@ theorem wallPerpV_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD 
     WallGN.G_pos N L H ht hck hD.hOB.2.2 hUC hCP hAC
   have hhs : h * s ≤ a := (hGA hs.le (by linarith) hhk).has
   obtain ⟨hYP, hCY, -, hUY, -, -⟩ :=
-    WallGN.wallGN_signs N hN hD.hOB hD.ha2 hD.hb0 L H hG hLpos hq hJ' hUC hhs
+    P1A205.wallGN_signs0 N hN hD.hOB hD.ha2 hD.hb0 L H hG hLpos hq hJ' hUC hhs
   have hm1_le := hM hs hq hJ
   have hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h) := by
     rcases lt_or_eq_of_le hm1_le with hlt | heq
@@ -1061,7 +1062,7 @@ theorem wallPerpV_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD 
     Transport.qP_pos N hN hD.hOB L H hG hLpos hPT
   have hahs : h * s < a := by
     obtain ⟨-, -, -, -, -, hahs'⟩ :=
-      WallGN.wallGN_signs N hN hD.hOB hD.ha2 hD.hb0 L H hG hLpos hq hJ' hUC hhs
+      P1A205.wallGN_signs0 N hN hD.hOB hD.ha2 hD.hb0 L H hG hLpos hq hJ' hUC hhs
     exact hahs'
   exact perpVT N hN hD.hOB L H hs ht h1 hhk hha hg hHM hordS hLpos hF8 hm1 hKh hGpos hJ' hahs hCP hYP hCY hUY hYT hQP
 

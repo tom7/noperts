@@ -2,7 +2,6 @@ module
 
 public import Minimality.SVCLex
 public import MathlibSubset
-public import Minimality.Type29.PerpRim
 public import Minimality.Type29.TieHK
 
 /-!
@@ -27,8 +26,7 @@ open Finset
 open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
 open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
 open Minimality.H29.RimCerts
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
-open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
+open Minimality.H29.Edge34 Minimality.EdgeTie Minimality.SVC Minimality.SVCC Minimality.LexCell
 open Minimality.H29.TieHK
 
 namespace Minimality.H29.WallHKClose
@@ -334,5 +332,25 @@ theorem wallHK_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB 
     (hnnz : ⟪x 3 - x 6, x 4 - x 6⟫ ≠ 0 ∨ ⟪x 3 - x 6, x 5 - x 6⟫ ≠ 0 ∨ ⟪x 4 - x 6, x 5 - x 6⟫ ≠ 0) :
     False :=
   hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (wallHK_lex N hOB L H hh1 hk1 ht1 hnnz))
+
+/-- **`h < k` where the facets 1456 and 023 meet on the main side.** -/
+theorem hk_lt (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
+    (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0) : N.h0 < N.h2 := by
+  have H := cvx_of N hD.ha2 hD.hb0
+  have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+  have h1 := Minimality.SlabH0.h0_le_one N hN hD
+  have hnnz : ⟪x 3 - x 6, x 4 - x 6⟫ ≠ 0 ∨ ⟪x 3 - x 6, x 5 - x 6⟫ ≠ 0 ∨ ⟪x 4 - x 6, x 5 - x 6⟫ ≠ 0 := by
+    by_contra hall
+    push Not at hall
+    exact hD.hZ hall
+  rcases h1.lt_or_eq with h1 | h1
+  · by_contra! hk
+    have k1 := mul_le_mul_of_nonneg_left (sub_le_sub_left hk 1) H.ha.le
+    have hac : -N.a0 ≤ -N.a2 := le_of_mul_le_mul_right (by linarith) (sub_pos.2 h1)
+    linarith [H.x0F4, mul_le_mul_of_nonneg_right hk H.ha.le, mul_le_mul_of_nonneg_left hac H.hh.le]
+  · rw [h1] at hq ⊢
+    refine lt_of_le_of_ne ?_ fun hk => wallHK_false N hN hD.hOB L H h1 hk.symm (t_lt_one N hN hD) hnnz
+    have := nonpos_of_mul_nonpos_right (by linarith : -N.a0 * (1 - N.h2) ≤ 0) H.ha
+    linarith
 
 end Minimality.H29.WallHKClose

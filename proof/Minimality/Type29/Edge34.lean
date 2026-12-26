@@ -69,25 +69,18 @@ theorem hk_of (H : Cvx a b h c e k s t) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (
   have k3 : h * a < h * c := mul_lt_mul_of_pos_left hac H.hh
   linarith [H.x0F4]
 
-theorem F8_aux (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) < 0) :
-    0 < (1 - t) * (-(a * (1 - k) - c * (1 - h))) + s * (b * (1 - k) + e * (1 - h)) := by
-  rcases le_or_gt 0 (b * (1 - k) + e * (1 - h)) with hp | hp
-  · exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.2 ht1) (neg_pos.2 hq)) (mul_nonneg H.hs.le hp)
-  · have hk1 : 1 < k := by
-      by_contra hk
-      push Not at hk
-      have := mul_nonneg H.hb.le (sub_nonneg.2 hk)
-      have := mul_nonneg H.he.le (sub_nonneg.2 h1)
-      linarith
-    have e1 : (1 - t) * (-(a * (1 - k) - c * (1 - h))) + s * (b * (1 - k) + e * (1 - h)) =
-        (k - 1) * ((1 - t) * a - s * b - s * h + s) + (1 - h) * ((1 - t) * c + s * e - s * k + s) := by ring
-    rw [e1]
-    exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.2 hk1) H.x0F8) (mul_nonneg (sub_nonneg.2 h1) H.x2F8.le)
+/-- The facet inequalities 035 and 234 at the common direction of the facets 1456 and 023. -/
+theorem F0_pos (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hhk : h < k) (hq : a * (1 - k) - c * (1 - h) ≤ 0) :
+    0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
+  rcases le_or_gt k 1 with hk | hk
+  · linarith [mul_pos H.hs (add_pos_of_nonneg_of_pos (mul_nonneg H.hb.le (sub_nonneg.2 hk)) (mul_pos H.he (sub_pos.2 (hhk.trans_le hk)))),
+      mul_nonneg (sub_nonneg.2 ht1.le) (neg_nonneg.2 hq)]
+  · linarith [mul_pos (sub_pos.2 hk) H.x0F8, mul_nonneg (sub_nonneg.2 h1) H.x2F8.le]
 
 private theorem F7_aux (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) < 0)
     (hD : D3 a b h c e k s t < 0) :
     t * (a * (1 - k) - c * (1 - h)) + (s - 1) * (b * (1 - k) + e * (1 - h)) ≤ 0 := by
-  have h8 := F8_aux H ht1 h1 hq
+  have h8 := F0_pos H ht1 h1 (hk_of H h1 hq) hq.le
   have hM : 0 < a * e + b * c := add_pos (mul_pos H.ha H.he) (mul_pos H.hb H.hc)
   unfold D3 at hD
   obtain ⟨q, hqq⟩ : ∃ q, q = a * (1 - k) - c * (1 - h) := ⟨_, rfl⟩
@@ -393,7 +386,7 @@ private theorem caseB_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)
     (hC : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0) (h20 : ⟪x 2 - x 0, x 3 - x 4⟫ ≤ 0) : False := by
   have r := row_0 N hN ha2 hb0 L H hq hJ hD
   have hk := hk_of H h1 hq
-  have a8 := F8_aux H ht1 h1 hq
+  have a8 := F0_pos H ht1 h1 (hk_of H h1 hq) hq.le
   have a7 := F7_aux H ht1 h1 hq hD
   have hZ := H.x0F4
   have d1 := diff_Y N L 2 0

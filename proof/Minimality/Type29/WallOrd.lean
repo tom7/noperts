@@ -1,6 +1,7 @@
 module
 
 public import MathlibSubset
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.PRows
 public import Minimality.Type29.TieKC
 
@@ -62,7 +63,7 @@ variable {x : Fin 7 → ℝ³}
 
 /-- **The order wall**: `(1 - t) K ≤ s κ` on the main side, off `m = 1`. -/
 def WallOrdN (N : NF29 x) : Prop :=
-  1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) ≤ N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0))
 
@@ -73,7 +74,7 @@ theorem wallOrd_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
   push Not at hcon
   have H := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
+  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
   rcases le_or_gt 0 ((N.s - 1) * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)) + N.t * (N.h2 * -N.a0 - N.h0 * -N.a2)) with h7 | h7
   · exact h5 ⟨hJ, hA.ha (by linarith) hhk, by linarith [hMH hs (by linarith) hhk], hq, hs, hm, by linarith, by linarith⟩
   · obtain ⟨hk, hc⟩ := cellIII_of H hs h7

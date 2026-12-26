@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.Arc6
 public import Minimality.Type29.CoreRows
 public import Minimality.Type29.WallA185
@@ -126,7 +127,7 @@ variable {x : Fin 7 → ℝ³}
 /-- `WallTauNT`: `0 < vDG3` on the main side with `k < 1`. -/
 def WallTauNT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 →
   -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
   N.h2 < 1 →
@@ -148,7 +149,7 @@ theorem wallTau_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
   have H : Cvx a b h c e k s t := cvx_of N hD.ha2 hD.hb0
   have LtN : Lt N a b h c e k s t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have h1 : h ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : h < k := Edge34.hk_of H h1 hq
+  have hhk : h < k := WallHKClose.hk_lt N hN hD hq
   have hha : h < a := hA.ha (by linarith only [hq]) hhk
   obtain ⟨hgn1, hgn2⟩ := hGN hs hq hJ
   have hK : h < k * a - h * c := (hK2S hs hq hJ hm1ne).1
@@ -172,14 +173,14 @@ theorem wallTau_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
   have hJ' : a * (k - 1) - h * c < 0 := by linarith only [hJ]
   have hG : GuardT a b h c e k s t := ⟨hs, ht, hg, hhk, hha, hHM, hck.le, h4', hal, hUU'⟩
   have hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
-    have := Edge34.F8_aux H ht h1 hq; linarith
+    have := Edge34.F0_pos H ht h1 hhk hq; linarith
   have hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 :=
     WallGN.CP_nonpos N hN hD.hOB LtN H hs hhk hha hHM hordS
   obtain ⟨hAC, -⟩ := Transport.rowsC N hN hD.ha2 hD.hb0 LtN H ht hg hLpos hF8
   have hUC : ⟪x 3 - x 6, x 5 - x 6⟫ < 0 :=
     WallGN.UC_neg N hN hD.hOB hD.hZ LtN H ht hg hLpos hF8 hCP hAC
   obtain ⟨hYP, -⟩ :=
-    WallGN.wallGN_signs N hN hD.hOB hD.ha2 hD.hb0 LtN H hG hLpos hq hJ' hUC hgn2.le
+    P1A205.wallGN_signs0 N hN hD.hOB hD.ha2 hD.hb0 LtN H hG hLpos hq hJ' hUC hgn2.le
   -- M > 0
   have h56 : x 5 - x 6 = (-s) • (x 4 - x 1) + (1 - t) • (x 5 - x 1) := by nf29_vec N
   obtain ⟨xP, hxP⟩ : ∃ r, r = ⟪x 4 - x 1, x 3 - x 4⟫ := ⟨_, rfl⟩

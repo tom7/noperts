@@ -27,43 +27,12 @@ open Minimality.H29.Transport Minimality.SVC Minimality.SVCC Minimality.LexCell
 open Minimality.H29.ChamberJ Minimality.H29.FarRegion
 
 section scalar
-variable {a b h c e k s t xx xy yy x tt : ℝ}
-
-end scalar
-
-section scalar
 variable {a b h c e k s t : ℝ}
 
 end scalar
 
 section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
-
-/-- Exact evaluation of `⟪(s0x_fac29 N.facets).N i, Y N v0 v1 v2⟫ = N.D ^ 2 * ffp ... i`. -/
-theorem inner_N_Y (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : ℝ) (i : Fin 9) :
-    ⟪(s0x_fac29 N.facets).N i, Y N v0 v1 v2⟫ = N.D ^ 2 * ffp a b h c e k s t v0 v1 v2 i := by
-  have hY : Y N v0 v1 v2 = (-v0) • (x 4 - x 1) + (-v1) • (x 5 - x 1) + (-v2) • (x 3 - x 1) := by
-    simp only [Y]; module
-  rw [hY, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-    real_inner_smul_right, facing_eq, facing_eq, facing_eq]
-  have ha' : N.a0 = -a := by linarith [L.ha]
-  have hb' : N.b0 = b := L.hb.symm
-  have hh' : N.h0 = h := L.hh.symm
-  have hc' : N.a2 = -c := by linarith [L.hc]
-  have he' : N.b2 = -e := by linarith [L.he]
-  have hk' : N.h2 = k := L.hk.symm
-  have hs' : N.s = s := L.hs.symm
-  have ht' : N.t = t := L.ht.symm
-  fin_cases i
-  · simp [slk_012, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_015, ffp, ha', hh', hc', hk']; ring
-  · simp [slk_023, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_035, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_124, ffp, hb', hh', he', hk']; ring
-  · simp [slk_1456, ffp, hh', hk']; ring
-  · simp [slk_234, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_346, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
-  · simp [slk_356, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
 
 /-- The rim 1235 with `x2` below `x1` and `x3` below `x5`. -/
 private theorem rimM1235 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) {v0 v1 : ℝ³}
@@ -161,8 +130,8 @@ private theorem rowW0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (L :
   have d03 : ⟪x 3 - x 1, W⟫ < ⟪x 0 - x 1, W⟫ := by
     linarith [mul_nonneg (sub_nonneg.2 h1) (neg_pos.2 z3).le, mul_pos H.ha (neg_pos.2 z4), mul_pos H.hb z5]
   simp only [inner_sub_left (x _) (x _) W] at z5 z4 z3 z2 d03
-  have F := fun i => inner_N_Y N L a' (-b') 0 i
-  have G := fun i => inner_N_Y N L 0 0 (-1) i
+  have F := fun i => inner_N_Y L a' (-b') 0 i
+  have G := fun i => inner_N_Y L 0 0 (-1) i
   rw [← eY] at F
   rw [← eZ] at G
   have p0 : 0 < ⟪(s0x_fac29 N.facets).N 0, W⟫ := by

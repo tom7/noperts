@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.PerpV
 public import Minimality.Type29.Far
 public import Minimality.Type29.Wall14N
@@ -33,7 +34,7 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 /-- **`WallBranchK1NT`**: on the main side off both ties, `k ≥ 1 → ⟪X, Y⟫ < 0`. -/
 def WallBranchK1NT (N : NF29 x) : Prop :=
   1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 →
   -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
   1 ≤ N.h2 →
@@ -219,21 +220,21 @@ private theorem scalar_kge1_contra
 theorem wallBranchK1_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2)
-    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → N.h2 ≤ -N.a2)
+    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0)
-    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
-    (hM : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hM : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (-N.a0 - N.h0) * -N.b2 ≤ (1 - N.b0) * (1 + -N.a2 - N.h2))
-    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
       N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
         (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0 ∧
           N.h0 * (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) < N.h2 * (-N.a0 - N.h0) * (N.h2 * -N.a0 - N.h0 * -N.a2)))
-    (hSZS : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hSZS : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
       1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s) :
     WallBranchK1NT N := by
@@ -250,7 +251,7 @@ theorem wallBranchK1_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (
   have H : Cvx a b h c e k s t := cvx_of N hD.ha2 hD.hb0
   have L : Lt N a b h c e k s t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have h1 : h ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : h < k := Edge34.hk_of H h1 hq
+  have hhk : h < k := WallHKClose.hk_lt N hN hD hq
   have hha : h < a := hA.ha (by linarith) hhk
   have hHM : H' < a * e + b * c := by
     have := hMH hs.le (by linarith) hhk; linarith [mul_comm b k]
@@ -266,7 +267,7 @@ theorem wallBranchK1_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (
   have hJ' : a * (k - 1) - h * c < 0 := by linarith
   have hG : GuardT a b h c e k s t := ⟨hs, ht, hg, hhk, hha, hHM, hck, h4', hal, hu⟩
   have hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
-    have := Edge34.F8_aux H ht h1 hq; linarith
+    have := Edge34.F0_pos H ht h1 hhk hq; linarith
   have hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 :=
     WallGN.CP_nonpos N hN hD.hOB L H hs hhk hha hHM hordS
   obtain ⟨hAC, -⟩ := Transport.rowsC N hN hD.ha2 hD.hb0 L H ht hg hLpos hF8
@@ -274,7 +275,7 @@ theorem wallBranchK1_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (
     WallGN.UC_neg N hN hD.hOB hD.hZ L H ht hg hLpos hF8 hCP hAC
   have hhs : h * s ≤ a := (hGA hs.le (by linarith) hhk).has
   obtain ⟨hYP, hCY, hDY, hUY, hUB, -⟩ :=
-    WallGN.wallGN_signs N hN hD.hOB hD.ha2 hD.hb0 L H hG hLpos hq hJ' hUC hhs
+    P1A205.wallGN_signs0 N hN hD.hOB hD.ha2 hD.hb0 L H hG hLpos hq hJ' hUC hhs
   have hm1_le := hM hs hq hJ
   have hm1_pos : 0 < m1 := by
     rcases lt_or_eq_of_le hm1_le with hlt | heq
@@ -476,7 +477,7 @@ theorem wallBranchK1_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (
         real_inner_smul_left (r := t), hY_qv]
     linarith [mul_neg_of_pos_of_neg H.hs hX_qv]
   have hrowW : 0 ≤ ⟪x 2 - x 1, qv⟫ :=
-    Wall14N.rowW N hN L H hs hg h1 hq.le hLpos hYY hnu_ge hs_nu_lt (by rw [hY_qv]) hX_qv hZ_qv
+    Wall14N.rowW N hN L H hs hg h1 hq hLpos hYY hnu_ge hs_nu_lt (by rw [hY_qv]) hX_qv hZ_qv
   -- c > k * s:
   have hcks : k * s < c := by
     by_contra hle; push Not at hle

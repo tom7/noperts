@@ -35,7 +35,7 @@ variable {x : Fin 7 → ℝ³}
     `0 < b(1 - k) + e(1 - h)` and `a(k - 1) < k(1 - h)`. -/
 def WallAKNT (N : NF29 x) : Prop :=
   1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 →
   -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
   1 ≤ N.h2 →
@@ -198,7 +198,7 @@ set_option maxHeartbeats 400000 in
 theorem wallAK_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hA : ChamberHA.WallHAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
     (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsNT N) (hPV : PerpV.WallPerpVNT N)
     (hBK1 : BranchK1.WallBranchK1NT N) :
@@ -210,7 +210,7 @@ theorem wallAK_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
   have H : Cvx a b h c e k s t := cvx_of N hD.ha2 hD.hb0
   have LtN : Lt N a b h c e k s t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have h1 : h ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : h < k := Edge34.hk_of H h1 hq
+  have hhk : h < k := WallHKClose.hk_lt N hN hD hq
   have hha : h < a := hA.ha (by linarith) hhk
   have hgn := hGN hs hq hJ
   have hsa : h * s < a := hgn.2
@@ -224,7 +224,10 @@ theorem wallAK_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
     have := N.hF5; dsimp only [a, c, h, k]; linarith only [this]
   set p0 := b * (1 - k) + e * (1 - h)
   set q0 := a * (1 - k) - c * (1 - h)
-  have hq0_neg : q0 < 0 := hq
+  have hq0_neg : q0 < 0 := by
+    rcases h1.lt_or_eq with h2 | h2
+    · linarith only [mul_pos H.hc (sub_pos.2 h2), mul_nonneg H.ha.le (sub_nonneg.2 hk1)]
+    · linarith only [mul_pos H.ha (sub_pos.2 (h2 ▸ hhk)), congrArg (c * ·) h2]
   have hκ_pos : 0 < h * (1 + e) - k * (1 - b) := by
     have ho := hOS hs.le hq hJ
     have : 0 < (1 - t) * (k * a - h * c) := mul_pos (by linarith) hK_pos

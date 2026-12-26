@@ -1,6 +1,7 @@
 module
 
 public import MathlibSubset
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.G10Chain
 public import Minimality.Type29.G10LeanDefs
 public import Minimality.Type29.Transport
@@ -60,7 +61,7 @@ theorem fld_hhk (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Stag
     (hB : WallG10T.Branch N) : (parOf N).h < (parOf N).k := by
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  exact Edge34.hk_of H h1 hB.2.1
+  exact WallHKClose.hk_lt N hN hD hB.2.1
 
 theorem fld_hk1 (N : NF29 x) (hk : N.h2 < 1) : (parOf N).k < 1 := hk
 
@@ -120,7 +121,7 @@ theorem fld_hd0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Stag
 theorem fld_hδ0 (N : NF29 x) (hD : StageGDomain N)
     (hB : WallG10T.Branch N) (hGN : WallA185.WallGNN N)
     (hK2S : Consolidate.WallK2SNT N) (hM : WallM.WallMN1T N)
-    (hUU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hUU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) +
         N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2))) :
     0 < (parOf N).δ := by
@@ -189,7 +190,7 @@ theorem fld_ht1 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Stag
 
 theorem fld_hden (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (hB : WallG10T.Branch N) (hA : ChamberHA.WallHAN N) :
-    0 < (parOf N).c * (1 - (parOf N).h) - (parOf N).a * (parOf N).n := by
+    0 ≤ (parOf N).c * (1 - (parOf N).h) - (parOf N).a * (parOf N).n := by
   have hhk := fld_hhk N hN hD hB
   have hha : N.h0 < -N.a0 := hA.ha (by linarith only [hB.2.1]) hhk
   simp only [G10.Par.n, parOf_k, parOf_h]
@@ -606,20 +607,13 @@ theorem fld_hnupos (N : NF29 x) (hB : WallG10T.Branch N) (hha : N.h0 < -N.a0) (h
 
 theorem fld_hW18 (N : NF29 x) (hB : WallG10T.Branch N) (hk : N.h2 < 1) (hha : N.h0 < -N.a0) (hck : N.h2 < -N.a2)
     (hCR : CoreRows.CoreRowsNT N) :
-    (parOf N).gram ((parOf N).Ov - (parOf N).Zv) ((parOf N).Xv + (parOf N).lam18 • (parOf N).Yv) ≤ 0 := by
+    (parOf N).gram ((parOf N).Ov - (parOf N).Zv) (((parOf N).c * (1 - (parOf N).h) - (parOf N).a * (parOf N).n) • (parOf N).Xv +
+      ((parOf N).b * (parOf N).n + (parOf N).e * (1 - (parOf N).h)) • (parOf N).Yv) ≤ 0 := by
   have hC := hCR hB.1 hB.2.1 hB.2.2.1 hB.2.2.2
   dsimp only at hC
   obtain ⟨-, -, -, -, -, -, -, h18, -⟩ := hC
-  have hlam : (parOf N).lam18 = (N.b0 * (1 - N.h2) + -N.b2 * (1 - N.h0)) /
-      -(-N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0)) := by
-    simp only [Par.lam18, Par.n, sa N hha, sb N hha, sc N, se N hck, pk, ph]
-    congr 1; ring
-  have hv1 : vec N ((parOf N).Ov - (parOf N).Zv) = x 0 - x 3 := by
-    rw [vec_sub, dO N hha, dZ N hha]; abel
-  have hv2 : vec N ((parOf N).Xv + (parOf N).lam18 • (parOf N).Yv) =
-      (x 4 - x 1) + (parOf N).lam18 • (x 5 - x 1) := by
-    rw [vec_add, vec_smul, dX N hha, dY N]
-  rw [gram_eq, hv1, hv2, hlam]
+  rw [gram_eq, vec_sub, dO N hha, dZ N hha, vec_add, vec_smul, vec_smul, dX N hha, dY N, Par.n, sa N hha, sb N hha, sc N, se N hck, pk, ph,
+    sub_sub_sub_cancel_right]
   exact div_nonpos_of_nonpos_of_nonneg (h18 hk) (YY_pos N).le
 
 theorem fld_hτ (N : NF29 x) (hB : WallG10T.Branch N) (hk : N.h2 < 1) (hck : N.h2 < -N.a2)

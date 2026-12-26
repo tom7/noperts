@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.PlanarRegion
 public import Minimality.Type29.FarRegion
 public import Minimality.Type29.WallM
@@ -63,7 +64,7 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 private theorem farT_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFarT a b h c e k s t) : False :=
   EndgameTie.endgame' N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
-    R.ht1 R.hg R.hhk R.hL (belowFT N hN hOB ha2 hb0 L H R.toF0T) (Or.inr (hF0_of H R.h1 R.hhk R.hq))
+    R.ht1 R.hg R.hhk R.hL (belowFT N hN hOB ha2 hb0 L H R.toF0T) (Or.inr (F0_pos H R.ht1 R.h1 R.hhk R.hq))
 
 /-- `RegionFarT` in the letters of the normal form. -/
 def RegionFarNT (N : NF29 x) : Prop := RegionFarT (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
@@ -87,7 +88,7 @@ variable {a b h c e k s t : ℝ}
 structure RegionPlanarT (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
   hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
   hm : 0 < (1 + c - k) * (1 - b) - e * (a - h)
-  hq : a * (1 - k) - c * (1 - h) < 0
+  hq : a * (1 - k) - c * (1 - h) ≤ 0
   h1 : h ≤ 1
   hka : 0 < h * (1 + e) - k * (1 - b)
   pos : ∀ ν v : ℝ, 0 ≤ ν → a * ν < b → s * ν + t ≤ v → (1 + c - k) * h * v ≤ (1 + c - k) * a * ν + e * (a - h) →
@@ -110,7 +111,7 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 private theorem planarT_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionPlanarT a b h c e k s t) : False :=
   EndgameTie.endgame' N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
-    R.ht1 R.hg R.hhk R.hL (belowPT N hN hOB ha2 hb0 L H R.toP0T) (Or.inr (hF0_of H R.h1 R.hhk R.hq.le))
+    R.ht1 R.hg R.hhk R.hL (belowPT N hN hOB ha2 hb0 L H R.toP0T) (Or.inr (F0_pos H R.ht1 R.h1 R.hhk R.hq))
 
 /-- `RegionPlanarT` in the letters of the normal form. -/
 def RegionPlanarNT (N : NF29 x) : Prop := RegionPlanarT (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
@@ -130,7 +131,7 @@ variable {x : Fin 7 → ℝ³}
 /-- **Wall M without guards**: `m1 > 0` on the main side given `k ≤ c`, `h (1 + c) ≤ k a`, `u ≥ 0`
 (no tie `t c ≠ s e`, no `m1 ≠ 0`; the case `m1 ≤ 0` goes via `EndgameTie.endgame'`). -/
 def WallMNT (N : NF29 x) : Prop :=
-  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     N.h2 ≤ -N.a2 → N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0 →
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)) →
           (1 + -N.a2 - N.h2) * (N.b0 - 1) + -N.b2 * (-N.a0 - N.h0) < 0
@@ -143,7 +144,7 @@ theorem wallMT_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   have H := cvx_of N hD.ha2 hD.hb0
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
+  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
   have hah := hA.ha (by linarith) hhk
   have hHM := hMH hs.le (by linarith) hhk
   have o := (hOS hs.le hq hJ).le
@@ -154,10 +155,10 @@ theorem wallMT_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   exact EndgameTie.endgame' N hN hD.hOB hD.ha2 hD.hb0 L H
     (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
     ht G.hg hhk hp.2 (below N L G (qP_pos N hN hD.hOB L H G hp.2 h34) (qT_of N L H G h0 h4' h34))
-    (Or.inr (hii_of H ht h1 hq))
+    (Or.inr (F0_pos H ht h1 hhk hq))
 
 /-- `WallMNT` in the shape of `WallMN` (the two guards are ignored). -/
-theorem wallMN_of_T (N : NF29 x) (hM : WallMNT N) : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+theorem wallMN_of_T (N : NF29 x) (hM : WallMNT N) : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 →
     -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 → N.h2 ≤ -N.a2 → N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0 →
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)) →

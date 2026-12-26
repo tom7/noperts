@@ -1,15 +1,15 @@
 module
 
 public import MathlibSubset
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.TieS1c
-public import Minimality.Type29.WallP1b
 public import Minimality.Type29.WallP3
 public import Minimality.Type29.WallS1J
 
 /-!
 # Type 29: the last case split
 
-* `q > 0` is excluded (`WallsN.hq`, `WallQ1N`), and `q = 0` by `P1A205.openP1_full`;
+* `q > 0` is excluded (`WallsN.hq`, `WallQ1N`);
 * `J ≥ 0`: `s < 1` is closed by `WallS1J.openP2b_of`; `1 ≤ s` leaves only the tie `t c = s e` (`WallJN`), closed by `WallJTie.wallJTie_of`;
 * `J < 0` forces `1 < s` (`WallsN.hs`): the main side, `P3R.openP3_full`.
 -/
@@ -39,23 +39,20 @@ theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert
     (hWG : ChamberGA.WallGAN N) (hWJ : ChamberJ.WallJN N) (hQ1 : TieS1c.WallQ1N N)
     (hWC : WallCK.WallCKN N) (hWE01 : WallE01.WallE01N N)
     (hWOS : OrdStrict.WallOrdSN N)
-    (hH4U : WallH4UN N) (hUU : WallH4U.WallUUN N)
-    (hGN : WallA185.WallGNN N) (hHKC : WallA185.WallHKCN N) : False := by
+    (hH4U : WallH4UN N) (hUU : WallH4U.WallUUN N) (hGN : WallA185.WallGNN N) : False := by
   have H := cvx_of N hD.ha2 hD.hb0
   -- q <= 0 everywhere
   have hqle : -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) := by
     by_cases hs1 : N.s = 1
     · exact hQ1 hs1
     · exact hWs.hq hs1
-  rcases hqle.lt_or_eq with hqlt | hq0
-  swap
-  · exact P1A205.openP1_full N hI hD ht hq0 hWs hWM hWA hHKC hWG hP2 hC
-  have hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 := by linarith only [hqlt]
-  have hhk : N.h0 < N.h2 := Edge34.hk_of H h1 hq
+  have hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 := by linarith only [hqle]
+  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hI hD hq
   by_cases hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2
   swap
   · -- J >= 0
     push Not at hJ
+    replace hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 := by linarith only [hJ, h1, mul_pos H.hh H.hc, mul_nonneg H.hc.le (sub_nonneg.2 h1)]
     by_cases hs1 : N.s < 1
     · exact WallS1J.openP2b_of N hI hD ht hs1 hq hJ hWs hWA hWJ
     push Not at hs1

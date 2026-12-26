@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.OrdStrict
 
 /-!
@@ -44,35 +45,6 @@ open Minimality.H29.Edge34 Minimality.EdgeTie Minimality.SVC Minimality.SVCC Min
 section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
-private lemma inner_N_neg (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : ℝ) (i : Fin 9) :
-    ⟪(s0x_fac29 N.facets).N i, -(v0 • (x 4 - x 1) + v1 • (x 5 - x 1) + v2 • (x 3 - x 1))⟫ =
-      N.D ^ 2 * ffp a b h c e k s t v0 v1 v2 i := by
-  have hY : -(v0 • (x 4 - x 1) + v1 • (x 5 - x 1) + v2 • (x 3 - x 1)) = Y N v0 v1 v2 := by
-    simp only [Y]
-  rw [hY]
-  have hY' : Y N v0 v1 v2 = (-v0) • (x 4 - x 1) + (-v1) • (x 5 - x 1) + (-v2) • (x 3 - x 1) := by
-    simp only [Y]; module
-  rw [hY', inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-    real_inner_smul_right, facing_eq, facing_eq, facing_eq]
-  have ha' : N.a0 = -a := by linarith [L.ha]
-  have hb' : N.b0 = b := L.hb.symm
-  have hh' : N.h0 = h := L.hh.symm
-  have hc' : N.a2 = -c := by linarith [L.hc]
-  have he' : N.b2 = -e := by linarith [L.he]
-  have hk' : N.h2 = k := L.hk.symm
-  have hs' : N.s = s := L.hs.symm
-  have ht' : N.t = t := L.ht.symm
-  fin_cases i
-  · simp [slk_012, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_015, ffp, ha', hh', hc', hk']; ring
-  · simp [slk_023, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_035, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_124, ffp, hb', hh', he', hk']; ring
-  · simp [slk_1456, ffp, hh', hk']; ring
-  · simp [slk_234, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_346, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
-  · simp [slk_356, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
-
 /-- On the exact `356` tie `(1 - t) * (1 + c) + s * e = s * k`, `h * (1 + c) ≤ k * a`
     holds under `OB6` and `¬ LexAny29` (removing the tie exception from `WallH4N`). -/
 theorem tie356_h4_le (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x)
@@ -107,11 +79,11 @@ theorem tie356_h4_le (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB :
   have hH : 0 < k * b + h * e := add_pos (mul_pos hk hb) (mul_pos hh he)
   -- Facet evaluations
   have hff : ∀ i : Fin 9, ⟪(s0x_fac29 N.facets).N i, Y⟫ = N.D ^ 2 * ffp a b h c e k s t (1 + c) e (-k) i := by
-    intro i; rw [hY_def]; exact inner_N_neg N L (1 + c) e (-k) i
+    intro i; rw [hY_def]; exact inner_N_neg L (1 + c) e (-k) i
   have hft : ∀ i : Fin 9, ⟪(s0x_fac29 N.facets).N i, T⟫ = N.D ^ 2 * ffp a b h c e k s t (-s) (1 - t) 0 i := by
-    intro i; rw [hT_def]; exact inner_N_neg N L (-s) (1 - t) 0 i
+    intro i; rw [hT_def]; exact inner_N_neg L (-s) (1 - t) 0 i
   have hfw : ∀ i : Fin 9, ⟪(s0x_fac29 N.facets).N i, W⟫ = N.D ^ 2 * ffp a b h c e k s t 0 1 0 i := by
-    intro i; rw [hW_def]; exact inner_N_neg N L 0 1 0 i
+    intro i; rw [hW_def]; exact inner_N_neg L 0 1 0 i
   -- Facet signs for (Y, T, W) partitioning into U = {0,1,2,3,4,6} and Dn = {5,7,8} (rim 1-4-3-5)
   have hU_fac : ∀ i ∈ ({0, 1, 2, 3, 4, 6} : Finset (Fin 9)),
       0 < ⟪(s0x_fac29 N.facets).N i, Y⟫ ∨
@@ -328,7 +300,7 @@ variable {x : Fin 7 → ℝ³}
 /-- **Wall H4 without the 356 tie**: `h (1 + c) ≤ k a` on the main side off `t c = s e`
 only. -/
 def WallH4SN (N : NF29 x) : Prop :=
-  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.t * -N.a2 ≠ N.s * -N.b2 →
+  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.t * -N.a2 ≠ N.s * -N.b2 →
     N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0
 
 theorem wallH4S_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
@@ -337,7 +309,7 @@ theorem wallH4S_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
   by_cases h356 : (1 - N.t) * (1 + -N.a2) + N.s * -N.b2 = N.s * N.h2
   · have H := cvx_of N hD.ha2 hD.hb0
     have h1 := Minimality.SlabH0.h0_le_one N hN hD
-    have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
+    have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
     have hha := hA.ha (by linarith) hhk
     exact tie356_h4_le N (fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)) hD.hOB ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
       H.hb H.hh H.hc H.he H.hk (by nlinarith [H.x2F7, H.ht, H.he, hs]) hha hs H.ht ht (by linarith [H.x2F7]) (by linarith [H.x0F8]) h356

@@ -12,7 +12,7 @@ public import Minimality.Type29.WallTau
 public import Minimality.Type29.WallG10
 
 /-!
-# Type 29: the main side `1 < s`, `q < 0`, `J < 0`
+# Type 29: the main side `1 < s`, `q ≤ 0`, `J < 0`
 
 `openP3_full`: the rows and walls of the main side, one after another, and then `1 ≤ k` (`wallK1_rootT`) or `k < 1` (`WallG10T.lt_one_false`).
 `m₁ > 0` comes from `WallM.wallMT_of`.
@@ -38,13 +38,13 @@ variable {x : Fin 7 → ℝ³}
 
 /-- On the main side `0 < δ = 1 - b - (a - h) e / g`, off the tie `m1 = 0`. -/
 private def WallDeltaNT (N : NF29 x) : Prop :=
-  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
       0 < 1 - N.b0 - (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2
 
 private theorem wallDelta_of (N : NF29 x) (hD : StageGDomain N) (hGN : WallA185.WallGNN N) (hM : WallM.WallMN1T N)
     (hH4U : WallH4UN N) (hUU : WallH4U.WallUUN N) : WallDeltaNT N := by
-  have hck : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.h2 ≤ -N.a2 := by
+  have hck : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.h2 ≤ -N.a2 := by
     intro hs hq hJ
     have H := cvx_of N hD.ha2 hD.hb0
     have h1 := hGN hs hq hJ
@@ -72,7 +72,7 @@ private theorem wallK1_rootT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x
     (hSZ : Consolidate.WallSZSNT N) (hPV : PerpV.WallPerpVNT N) (hBK1 : BranchK1.WallBranchK1NT N)
     (hAK : WallAK.WallAKNT N) (hE : WallE01.WallE01N N) (hδ : WallDeltaNT N) :
     WallK1.WallK1NT N := by
-  have hck : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.h2 ≤ -N.a2 := by
+  have hck : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.h2 ≤ -N.a2 := by
     intro hs hq hJ
     have H := cvx_of N hD.ha2 hD.hb0
     have h1 := hGN hs hq hJ
@@ -87,15 +87,15 @@ private theorem wallK1_rootT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x
   · intro hs hq hJ hm1ne hk1
     exact (hFS hs hq hJ hm1ne (hck hs hq hJ)).2 hk1
 
-/-- **The main side** (`1 < s`, `q < 0`, `J < 0`) is impossible, given the root walls. -/
+/-- **The main side** (`1 < s`, `q ≤ 0`, `J < 0`) is impossible, given the root walls. -/
 theorem openP3_full (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
-    (hs : 1 < N.s) (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0) (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
+    (hs : 1 < N.s) (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0) (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N) (hOS : OrdStrict.WallOrdSN N)
     (hWC : WallCK.WallCKN N) (hGN : WallA185.WallGNN N)
     (hH4U : WallH4U.WallH4UN N) (hUU : WallH4U.WallUUN N) (hE : WallE01.WallE01N N) : False := by
   have hM := WallM.wallMT_of N hN hD ht hMH hA hOS
   have hM1 := WallM.wallMN1T_of N hM
-  have hMB : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  have hMB : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (-N.a0 - N.h0) * -N.b2 ≤ (1 - N.b0) * (1 + -N.a2 - N.h2) := by
     intro hs hq hJ
     have := hM hs hq hJ (hWC hs hq) (hH4U hs hq hJ) (hUU hs hq hJ)

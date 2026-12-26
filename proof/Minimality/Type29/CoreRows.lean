@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.Row18
 public import Minimality.Type29.PerpV
 public import Minimality.Type29.Far
@@ -18,7 +19,7 @@ antecedents (main side, off both ties `tc = se` and `m1 = 0`):
 4. `(O - A).P ≥ 0`
 5. `X.Y ≤ 0 → A.X ≤ 0` (and `0 ≤ X.Y → 0 ≤ ⟪A, ν • Y - YY • X⟫`)
 6. `A.C ≥ 0`
-7. `k < 1 → (O - Z) . (X + λ • Y) ≤ 0` (row `(18)`)
+7. `k < 1 → (O - Z) . (r • X + p • Y) ≤ 0` (row `(18)`)
 8. `D.Q ≥ 0` (row `(1)`)
 9. `U.B < 0`
 10. `Z.V ≤ 0 ∧ a * Z.Y ≤ b * YY` (row `(19)` and `v ≤ b/a`)
@@ -45,13 +46,12 @@ variable {x : Fin 7 → ℝ³}
     off both ties `tc = se` and `m1 = 0`. -/
 def CoreRowsNT (N : NF29 x) : Prop :=
   1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
+  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 →
   -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
     let a := -N.a0; let b := N.b0; let h := N.h0
     let c := -N.a2; let e := -N.b2; let k := N.h2
     let g := 1 + c - k
-    let lam := (b * (1 - k) + e * (1 - h)) / -(a * (1 - k) - c * (1 - h))
     let YY := ⟪x 5 - x 1, x 5 - x 1⟫
     let z := ⟪x 0 - x 1, x 5 - x 1⟫ / YY
     let V := (1 / h) • ((x 0 - x 1) - z • (x 5 - x 1))
@@ -64,7 +64,7 @@ def CoreRowsNT (N : NF29 x) : Prop :=
     (nu ≤ 0 → ⟪x 2 - x 1, x 4 - x 1⟫ ≤ 0) ∧
     (0 ≤ nu → 0 ≤ ⟪x 2 - x 1, nu • (x 5 - x 1) - YY • (x 4 - x 1)⟫) ∧
     0 ≤ ⟪x 2 - x 1, x 5 - x 6⟫ ∧
-    (k < 1 → ⟪x 0 - x 3, (x 4 - x 1) + lam • (x 5 - x 1)⟫ ≤ 0) ∧
+    (k < 1 → ⟪x 0 - x 3, (c * (1 - h) - a * (1 - k)) • (x 4 - x 1) + (b * (1 - k) + e * (1 - h)) • (x 5 - x 1)⟫ ≤ 0) ∧
     0 ≤ ⟪x 2 - x 3, QQ x h k⟫ ∧
     ⟪x 3 - x 6, x 4 - x 6⟫ < 0 ∧
     ⟪x 3 - x 1, V⟫ ≤ 0 ∧
@@ -73,22 +73,20 @@ def CoreRowsNT (N : NF29 x) : Prop :=
     (1 ≤ k → ⟪F, F⟫ ≤ k * ⟪F, x 3 - x 4⟫)
 
 set_option maxHeartbeats 600000 in
-
-set_option maxHeartbeats 600000 in
 /-- **`coreRows_ofT`**: proves `CoreRowsNT` from `Q58` antecedents. -/
 theorem coreRows_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2)
-    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → N.h2 ≤ -N.a2)
+    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0)
-    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2)))
-    (hM : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hM : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (-N.a0 - N.h0) * -N.b2 ≤ (1 - N.b0) * (1 + -N.a2 - N.h2))
-    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+    (hK2S : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
       (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
       N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧
         (N.h2 < 1 → N.h2 * N.b0 + N.h0 * -N.b2 < N.h2 * -N.a0 - N.h0 * -N.a2 ∧ -N.a2 < -N.a0 ∧
@@ -111,7 +109,7 @@ theorem coreRows_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD :
   have H : Cvx a b h c e k s t := cvx_of N hD.ha2 hD.hb0
   have LtN : Lt N a b h c e k s t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have h1 : h ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : h < k := Edge34.hk_of H h1 hq
+  have hhk : h < k := WallHKClose.hk_lt N hN hD hq
   have hha : h < a := hA.ha (by linarith) hhk
   have hHM : H' < a * e + b * c := by
     have := hMH hs.le (by linarith) hhk; linarith [mul_comm b k]
@@ -127,7 +125,7 @@ theorem coreRows_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD :
   have hJ' : a * (k - 1) - h * c < 0 := by linarith
   have hG : GuardT a b h c e k s t := ⟨hs, ht, hg, hhk, hha, hHM, hck, h4', hal, hu⟩
   have hF8 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h)) := by
-    have := Edge34.F8_aux H ht h1 hq; linarith
+    have := Edge34.F0_pos H ht h1 hhk hq; linarith
   have hCP : ⟪x 5 - x 6, x 3 - x 4⟫ ≤ 0 :=
     WallGN.CP_nonpos N hN hD.hOB LtN H hs hhk hha hHM hordS
   obtain ⟨hAC, -⟩ := Transport.rowsC N hN hD.ha2 hD.hb0 LtN H ht hg hLpos hF8
@@ -135,7 +133,7 @@ theorem coreRows_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD :
     WallGN.UC_neg N hN hD.hOB hD.hZ LtN H ht hg hLpos hF8 hCP hAC
   have hhs : h * s ≤ a := (hGA hs.le (by linarith) hhk).has
   obtain ⟨hYP, hCY, hDY, hUY, hUB, -⟩ :=
-    WallGN.wallGN_signs N hN hD.hOB hD.ha2 hD.hb0 LtN H hG hLpos hq hJ' hUC hhs
+    P1A205.wallGN_signs0 N hN hD.hOB hD.ha2 hD.hb0 LtN H hG hLpos hq hJ' hUC hhs
   have hm1_le := hM hs hq hJ
   have hm1_pos : 0 < m1 := by
     rcases lt_or_eq_of_le hm1_le with hlt' | heq
@@ -232,7 +230,7 @@ theorem coreRows_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD :
         have : x 3 - x 1 = (x 3 - x 4) + (x 4 - x 1) := by module
         rw [this, inner_add_left, real_inner_comm (x 4 - x 1) (x 3 - x 4)]
       linarith
-    have hw := Wall14N.rowW N hN LtN H hs hg h1 hq.le hLpos one_pos le_rfl (by linarith) hY_nX hX_nX hZ_nX
+    have hw := Wall14N.rowW N hN LtN H hs hg h1 hq hLpos one_pos le_rfl (by linarith) hY_nX hX_nX hZ_nX
     simp only [zero_smul, one_smul, zero_sub, inner_neg_right] at hw; linarith
   have hAX_pos : 0 ≤ nu → 0 ≤ ⟪x 2 - x 1, nu • (x 5 - x 1) - YY • (x 4 - x 1)⟫ := by
     intro hnu_ge
@@ -296,11 +294,9 @@ theorem coreRows_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD :
       rw [hZ_eq, inner_add_left, inner_add_left, real_inner_smul_left (r := s),
           real_inner_smul_left (r := t), hY_qv]
       linarith [mul_neg_of_pos_of_neg H.hs hX_qv]
-    exact Wall14N.rowW N hN LtN H hs hg h1 hq.le hLpos hYY hnu_ge hs_nu_lt (by rw [hY_qv]) hX_qv hZ_qv
+    exact Wall14N.rowW N hN LtN H hs hg h1 hq hLpos hYY hnu_ge hs_nu_lt (by rw [hY_qv]) hX_qv hZ_qv
   -- Row (18) for k < 1:
-  have h18 : k < 1 → ⟪x 0 - x 3, (x 4 - x 1) +
-      ((b * (1 - k) + e * (1 - h)) / -(a * (1 - k) - c * (1 - h))) • (x 5 - x 1)⟫ ≤ 0 :=
-    fun hk1 => Row18.wall18_of N hN hD ht hMH hA hGA hOS hCK hH4 hU hs hq hJ hk1
+  have h18 := fun hk1 : k < 1 => Row18.row18 N (fun hl => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj hl)) hD.hOB LtN H hs ht hhk hk1 hg hq hha hCP hYP hUY hUB hUC hYT
   -- PerpV: Z.V ≤ 0 and a * Z.Y ≤ b * YY
   have hPerp := PerpV.wallPerpV_ofT N hN hD ht hMH hA hGA hOS hCK hH4 hU hM hK2S hs hq hJ hm1ne
   -- Far rows (10):

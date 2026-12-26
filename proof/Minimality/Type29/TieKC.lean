@@ -30,37 +30,6 @@ open Minimality.H29.Edge34 Minimality.EdgeTie Minimality.SVC Minimality.SVCC Min
 section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
-/-- Exact evaluation of `⟪(s0x_fac29 N.facets).N i, -(v0 • (x 4 - x 1) + v1 • (x 5 - x 1) + v2 • (x 3 - x 1))⟫`
-    in terms of `ffp`. -/
-private lemma inner_N_neg (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : ℝ) (i : Fin 9) :
-    ⟪(s0x_fac29 N.facets).N i, -(v0 • (x 4 - x 1) + v1 • (x 5 - x 1) + v2 • (x 3 - x 1))⟫ =
-      N.D ^ 2 * ffp a b h c e k s t v0 v1 v2 i := by
-  have hY : -(v0 • (x 4 - x 1) + v1 • (x 5 - x 1) + v2 • (x 3 - x 1)) = Y N v0 v1 v2 := by
-    simp only [Y]
-  rw [hY]
-  have hY' : Y N v0 v1 v2 = (-v0) • (x 4 - x 1) + (-v1) • (x 5 - x 1) + (-v2) • (x 3 - x 1) := by
-    simp only [Y]; module
-  rw [hY', inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-    real_inner_smul_right, facing_eq, facing_eq, facing_eq]
-  have ha' : N.a0 = -a := by linarith [L.ha]
-  have hb' : N.b0 = b := L.hb.symm
-  have hh' : N.h0 = h := L.hh.symm
-  have hc' : N.a2 = -c := by linarith [L.hc]
-  have he' : N.b2 = -e := by linarith [L.he]
-  have hk' : N.h2 = k := L.hk.symm
-  have hs' : N.s = s := L.hs.symm
-  have ht' : N.t = t := L.ht.symm
-  fin_cases i
-  · simp [slk_012, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_015, ffp, ha', hh', hc', hk']; ring
-  · simp [slk_023, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_035, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_124, ffp, hb', hh', he', hk']; ring
-  · simp [slk_1456, ffp, hh', hk']; ring
-  · simp [slk_234, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_346, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
-  · simp [slk_356, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
-
 /-- **T4**: on `k = 1 + c`, `s < 1`, `h ≤ 1`, `h < a`, with the equal-depth
     conclusion of `edgeTieResid.ah1`, `LexAny29 (s0x_fac29 N.facets)` holds. -/
 theorem tieKC_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
@@ -144,41 +113,41 @@ theorem tieKC_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s
   rcases lt_or_ge ⟪E, P⟫ 0 with hEP | hEP
   · -- Case 1: ⟪E, P⟫ < 0, view (-D, -P, -Q) on rim 05642
     have h0D : 0 < ⟪F.N 0, -D⟫ := by
-      rw [hF, hD_neg, inner_N_neg N L]
+      rw [hF, hD_neg, inner_N_neg L]
       refine mul_pos hD2 ?_; simp [ffp]; linarith [H.x0F4]
     have z1D : ⟪F.N 1, -D⟫ = 0 := by
-      rw [hF, hD_neg, inner_N_neg N L]; simp [ffp]
+      rw [hF, hD_neg, inner_N_neg L]; simp [ffp]
     have p1P : 0 < ⟪F.N 1, -P⟫ := by
-      rw [hF, hP_neg, inner_N_neg N L]
+      rw [hF, hP_neg, inner_N_neg L]
       refine mul_pos hD2 ?_; simp [ffp]; exact H.hh
     have n2D : ⟪F.N 2, -D⟫ < 0 := by
-      rw [hF, hD_neg, inner_N_neg N L]
+      rw [hF, hD_neg, inner_N_neg L]
       refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
       have : -c * (1 - h) - -a * (1 - k) = -c * A := by rw [hA_def, hkc]; ring
       nlinarith only [this, H.hc, hA]
     have n3D : ⟪F.N 3, -D⟫ < 0 := by
-      rw [hF, hD_neg, inner_N_neg N L]
+      rw [hF, hD_neg, inner_N_neg L]
       refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.ha
     have p4D : 0 < ⟪F.N 4, -D⟫ := by
-      rw [hF, hD_neg, inner_N_neg N L]
+      rw [hF, hD_neg, inner_N_neg L]
       refine mul_pos hD2 ?_; simp [ffp]; exact H.hk
     have z5D : ⟪F.N 5, -D⟫ = 0 := by
-      rw [hF, hD_neg, inner_N_neg N L]; simp [ffp]
+      rw [hF, hD_neg, inner_N_neg L]; simp [ffp]
     have z5P : ⟪F.N 5, -P⟫ = 0 := by
-      rw [hF, hP_neg, inner_N_neg N L]; simp [ffp]
+      rw [hF, hP_neg, inner_N_neg L]; simp [ffp]
     have p5Q : 0 < ⟪F.N 5, -Q⟫ := by
-      rw [hF, hQ_neg, inner_N_neg N L]
+      rw [hF, hQ_neg, inner_N_neg L]
       refine mul_pos hD2 ?_; simp [ffp]
     have z6D : ⟪F.N 6, -D⟫ = 0 := by
-      rw [hF, hD_neg, inner_N_neg N L]; simp [ffp, hkc]
+      rw [hF, hD_neg, inner_N_neg L]; simp [ffp, hkc]
     have n6P : ⟪F.N 6, -P⟫ < 0 := by
-      rw [hF, hP_neg, inner_N_neg N L]
+      rw [hF, hP_neg, inner_N_neg L]
       refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.he
     have n7D : ⟪F.N 7, -D⟫ < 0 := by
-      rw [hF, hD_neg, inner_N_neg N L]
+      rw [hF, hD_neg, inner_N_neg L]
       refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [hs1]
     have n8D : ⟪F.N 8, -D⟫ < 0 := by
-      rw [hF, hD_neg, inner_N_neg N L]
+      rw [hF, hD_neg, inner_N_neg L]
       refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.hs
     obtain ⟨i, j, l, r', hij, hjl, hlr, hr5, hc⟩ := exists_sep F hn (k := 5) (by norm_num)
       (c := (![0, 5, 6, 4, 2] : ZMod 5 → Fin 7))
@@ -267,7 +236,7 @@ theorem tieKC_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s
       intro h0
       have hP_eq : P = r • D := sub_eq_zero.mp h0
       have hpos : 0 < ⟪F.N 1, -P⟫ := by
-        rw [hF, hP_neg, inner_N_neg N L]
+        rw [hF, hP_neg, inner_N_neg L]
         refine mul_pos hD2 ?_; simp [ffp]; exact H.hh
       have hzero : ⟪F.N 1, -P⟫ = 0 := by
         rw [hP_eq, inner_neg_right, real_inner_smul_right,
@@ -293,7 +262,7 @@ theorem tieKC_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s
     have hposQ : Q = -((0 : ℝ) • (x 4 - x 1) + (0 : ℝ) • (x 5 - x 1) + (-1 : ℝ) • (x 3 - x 1)) := by
       rw [hQ_def]; module
     have p0W : 0 < ⟪F.N 0, -W⟫ := by
-      rw [hF, hnegW, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]
+      rw [hF, hnegW, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]
       have hH_eq : k * b + h * e = r * (k * A) := by
         have : k * (A * r) = k * (b + h * d) := congrArg (k * ·) hAr
         rw [hd_def] at this
@@ -307,9 +276,9 @@ theorem tieKC_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s
       have hkh : 0 < k - h := by linarith only [hh1, H.hc, hkc]
       linarith only [hval, mul_pos hr0 hkh]
     have p1W : 0 < ⟪F.N 1, -W⟫ := by
-      rw [hF, hnegW, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.hh
+      rw [hF, hnegW, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.hh
     have p2W : 0 < ⟪F.N 2, -W⟫ := by
-      rw [hF, hnegW, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]
+      rw [hF, hnegW, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]
       have e2 : 1 * (b * (1 - k) - -e * (1 - h)) + -r * (-c * (1 - h) - -a * (1 - k)) =
           e * (1 - h) + c * h * d := by
         have h1 : b - A * r = -(h * d) := by linarith only [hAr]
@@ -323,27 +292,27 @@ theorem tieKC_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s
       nlinarith only [e2, mul_nonneg H.he.le (sub_nonneg.2 hh1),
         mul_pos (mul_pos H.hc H.hh) (div_pos H.he H.hk)]
     have p3W : 0 < ⟪F.N 3, -W⟫ := by
-      rw [hF, hnegW, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]
+      rw [hF, hnegW, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]
       have e3 : 1 * (1 - b - h) + -r * -a = (1 - h) * (1 - r) + h * d := by
         have : 1 - b - h + a * r = (1 - h) * (1 - r) + (A * r - b) := by rw [hA_def]; ring
         linarith only [this, hAr]
       nlinarith only [e3, mul_nonneg (sub_nonneg.2 hh1) (sub_pos.2 hr1).le,
         mul_pos H.hh (div_pos H.he H.hk)]
     have n4W : ⟪F.N 4, -W⟫ < 0 := by
-      rw [hF, hnegW, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
+      rw [hF, hnegW, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
       exact mul_pos hr0 H.hk
     have z5W : ⟪F.N 5, -W⟫ = 0 := by
-      rw [hF, hnegW, inner_N_neg N L]; simp [ffp]
+      rw [hF, hnegW, inner_N_neg L]; simp [ffp]
     have n5Q : ⟪F.N 5, Q⟫ < 0 := by
-      rw [hF, hposQ, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
+      rw [hF, hposQ, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
     have n6W : ⟪F.N 6, -W⟫ < 0 := by
-      rw [hF, hnegW, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hkc]
+      rw [hF, hnegW, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hkc]
       exact H.he
     have n7W : ⟪F.N 7, -W⟫ < 0 := by
-      rw [hF, hnegW, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
+      rw [hF, hnegW, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
       nlinarith only [H.hst, hs1, hr1]
     have h8W : ⟪F.N 8, -W⟫ = N.D ^ 2 * (t - 1 + s * r) := by
-      rw [hF, hnegW, inner_N_neg N L]; simp only [ffp, Fin.isValue, Matrix.cons_val]; ring
+      rw [hF, hnegW, inner_N_neg L]; simp only [ffp, Fin.isValue, Matrix.cons_val]; ring
     -- Depths at W (since simp strips negation from -W):
     have z12 : ⟪x 1, W⟫ < ⟪x 2, W⟫ := by
       have : 0 < ⟪x 2 - x 1, W⟫ := by
@@ -387,7 +356,7 @@ theorem tieKC_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s
         simp at m1 m2 m3 m4; linarith
     · -- Subcase 2b: 356 ≥ 0 (tilt Q makes 356 > 0), rim 12365
       have p8Q : 0 < ⟪F.N 8, Q⟫ := by
-        rw [hF, hposQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.hs
+        rw [hF, hposQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.hs
       have p8 : 0 < ⟪F.N 8, -W⟫ ∨ ⟪F.N 8, -W⟫ = 0 ∧ 0 < ⟪F.N 8, Q⟫ := by
         rcases h8.lt_or_eq with hlt | heq
         · left; rw [h8W]; exact mul_pos hD2 hlt

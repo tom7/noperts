@@ -46,7 +46,7 @@ namespace Minimality.H29.WallG10T
 
 /-- The branch hypotheses (main side, off both ties). -/
 def Branch {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
-  1 < N.s ∧ -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 ∧ -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 ∧
+  1 < N.s ∧ -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 ∧ -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 ∧
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2
 
 end Minimality.H29.WallG10T

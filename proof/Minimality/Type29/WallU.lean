@@ -39,9 +39,4 @@ theorem u_of_h4 (hah : h < a) (hst : 1 < s + t) (h4 : h * (1 + c) ≤ k * a)
 
 end scalar
 
-section wall
-variable {x : Fin 7 → ℝ³}
-
-end wall
-
 end Minimality.H29.WallU

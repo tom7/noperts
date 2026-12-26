@@ -62,7 +62,7 @@ private theorem planar (ha : 0 < a) (hh : 0 < h) (hc : 0 < c) (hk : 0 < k) (hg :
 structure RegionPlanar0T (a b h c e k s t : ℝ) : Prop extends GuardT a b h c e k s t where
   hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)
   hm : 0 ≤ (1 + c - k) * (1 - b) - e * (a - h)
-  hq : a * (1 - k) - c * (1 - h) < 0
+  hq : a * (1 - k) - c * (1 - h) ≤ 0
   h1 : h ≤ 1
   hka : 0 < h * (1 + e) - k * (1 - b)
   pos : ∀ ν v : ℝ, 0 ≤ ν → a * ν < b → s * ν + t ≤ v → (1 + c - k) * h * v ≤ (1 + c - k) * a * ν + e * (a - h) →
@@ -138,7 +138,7 @@ theorem rowE (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (L : Lt N a b
   have eW : x 0 - x 5 = Y N a (1 - b) (-h) := by
     simp only [Y]
     rw [L.ha, L.hb, L.hh, N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
-  have F := fun i => inner_N_Y N L a (1 - b) (-h) i
+  have F := fun i => inner_N_Y L a (1 - b) (-h) i
   rw [← eW] at F
   have p4 : 0 < ⟪(s0x_fac29 N.facets).N 4, x 0 - x 5⟫ := by
     rw [F 4]; refine mul_pos hD ?_; simp [ffp]; linarith
@@ -184,27 +184,6 @@ theorem rowE (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (L : Lt N a b
           | exact absurd hi (by decide)
           | exact Or.inl (neg_pos.2 (edge_neg _ _ (by decide) (by decide)))
           | exact Or.inr ⟨by rw [neg_eq_zero]; exact edge_zero _ _ (by decide) (by decide), neg_pos.2 (edge_neg _ _ (by decide) (by decide))⟩) z41 z64 hz
-
-/-- `0 ≤ ⟪x3 - x6, x5 - x1⟫`: the pentagon 02365 at `x5 - x1`. -/
-theorem rowUY (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (L : Lt N a b h c e k s t) (hs1 : 0 < s - 1) (hg : 0 < 1 + c - k)
-    (hq : a * (1 - k) - c * (1 - h) < 0) (hCY : 0 < ⟪x 5 - x 6, x 5 - x 1⟫) (hDY : ⟪x 2 - x 3, x 5 - x 1⟫ < 0) :
-    0 ≤ ⟪x 3 - x 6, x 5 - x 1⟫ := by
-  by_contra hu
-  push Not at hu
-  have hD := stageG_D2pos N
-  simp only [inner_sub_left (x _) (x _) (x 5 - x 1)] at hu hCY hDY
-  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion (s0x_fac29 N.facets) N.inj (rim02365 N (q := x 5 - x 1) (edge_neg _ 0 (by decide) (by decide))
-    (edge_zero _ 1 (by decide) (by decide)) ?_ (edge_pos _ 3 (by decide) (by decide)) (edge_neg _ 4 (by decide) (by decide))
-    (edge_zero _ 5 (by decide) (by decide)) ?_ ?_ (edge_pos _ 8 (by decide) (by decide)) (by linarith) (by linarith) (by linarith)))
-  · rw [facing_eq, slk_023, slk_023]
-    refine lt_of_lt_of_eq (mul_pos hD (neg_pos.2 hq)) ?_
-    rw [L.ha, L.hh, L.hc, L.hk]; simp; left; ring
-  · rw [facing_eq, slk_234, slk_234]
-    refine lt_of_eq_of_lt ?_ (neg_neg_of_pos (mul_pos hD hg))
-    rw [L.hc, L.hk]; simp; ring
-  · rw [facing_eq, slk_346, slk_346]
-    refine lt_of_eq_of_lt ?_ (neg_neg_of_pos (mul_pos hD hs1))
-    rw [L.hs]; simp; ring
 
 set_option maxHeartbeats 800000 in
 /-- **`x2` is below `x3` at `Q`** in the region. -/
@@ -363,7 +342,7 @@ theorem belowPT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6
     refine pos_of_mul_pos_right (a := s + t - 1) ?_ (by linarith [H.hst])
     rw [f, real_inner_comm (x 4 - x 6) (x 5 - x 6)]
     linarith [mul_pos hs1 hcc, mul_nonneg H.hs.le (neg_nonneg.2 hOB.2.2)]
-  have uy := rowUY N hN L hs1 hg R.hq hCY (by rw [← hD, ← hYv, real_inner_comm Yv D]; linarith)
+  have uy := row_UY N hN L hs1 hg R.hq hCY (by rw [← hD, ← hYv, real_inner_comm Yv D]; linarith)
   -- the normalised letters
   set Z := x 3 - x 1 with hZd
   have eP : P = Z - X := by rw [hP, hZd, hX]; abel
@@ -460,7 +439,7 @@ theorem belowPT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6
       have e5 : x 5 - x 6 = (1 - t) • Yv - s • X := eC
       rw [e5, inner_sub_left, real_inner_smul_left, real_inner_smul_left, hν, ← hyyd] at hCY
       refine lt_of_mul_lt_mul_left (a := yy) ?_ hyy.le; linarith
-    have := rowW N hN L H G.hs hg R.h1 R.hq.le R.hL one_pos h0.le hsν (by rw [aW, hν', ← hyyd]; linarith)
+    have := rowW N hN L H G.hs hg R.h1 R.hq R.hL one_pos h0.le hsν (by rw [aW, hν', ← hyyd]; linarith)
       (by rw [aW, hν, hxx]; linarith [mul_pos hyy hξ0]) (by rw [aW, hv, hzx]; linarith [mul_pos hyy hA0])
     rw [a21, aW, aW, aW, hv, hzx, hν, hxx, hν', ← hyyd] at this
     linarith [mul_lt_mul_of_pos_left hcon hyy]
@@ -468,7 +447,7 @@ theorem belowPT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6
     intro h0
     have aW : ∀ z, ⟪z, (0 : ℝ) • Yv - (1 : ℝ) • X⟫ = -⟪z, X⟫ := by
       intro z; rw [zero_smul, one_smul, zero_sub, inner_neg_right]
-    have := rowW N hN L H G.hs hg R.h1 R.hq.le R.hL (a' := 1) (b' := 0) one_pos le_rfl (by linarith [G.ht1])
+    have := rowW N hN L H G.hs hg R.h1 R.hq R.hL (a' := 1) (b' := 0) one_pos le_rfl (by linarith [G.ht1])
       (by rw [aW, hν']; linarith [mul_nonneg hyy.le (neg_nonneg.2 h0)])
       (by rw [aW, hxx]; linarith [mul_pos hyy hξ0, mul_nonneg hyy.le (sq_nonneg ν)])
       (by rw [aW, hzx]; linarith [mul_pos hyy hξ0, mul_nonneg hyy.le (sq_nonneg ν)])

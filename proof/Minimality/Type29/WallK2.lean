@@ -95,7 +95,7 @@ private lemma norm_F1
 private lemma norm_eq4
     (hh : 0 < h) (he : 0 < e) (hk : 0 < k) (hk1 : k < 1)
     (hck : k ≤ c) (hha : h < a)
-    (hq : a * (1 - k) - c * (1 - h) < 0)
+    (hq : a * (1 - k) - c * (1 - h) ≤ 0)
     (hal : 0 < h * c + a * (1 - k))
     (hF1 : h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))) ≤
       k * (a - h) * ((h * c + a * (1 - k)) * ((1 + c - k) * (h * (1 + e) - k * (1 - b)) + e * (k * a - h * c)) +
@@ -108,7 +108,7 @@ private lemma norm_eq4
     let R := e / (g + e)
     let B := (1 - R) * b / h
     let m := B + D * R
-    (-(L * R * (Z - 1) / k)) < (g * Z - L) * m := by
+    (-(L * R * (Z - 1) / k)) ≤ (g * Z - L) * m := by
   intro g A D Z L R B m
   have hg : 0 < g := by linarith only [hck]
   have hge : 0 < g + e := by linarith only [hg, he]
@@ -120,11 +120,11 @@ private lemma norm_eq4
   have hmd : m + d = (1 - R) / h := by
     dsimp [m, B, d, D, A, R]; field_simp [hh.ne', hg.ne', hge.ne']; ring
   have h1R : 0 < 1 - R := by dsimp [R]; rw [sub_pos, div_lt_one hge]; linarith only [hg]
-  have hq' : L * (1 - R) < c * (m + d) := by
+  have hq' : L * (1 - R) ≤ c * (m + d) := by
     rw [hmd]; dsimp [L]
-    have hq'' : h * c + a * (1 - k) < c := by linarith only [hq]
-    have : (h * c + a * (1 - k)) * (1 - R) < c * (1 - R) := mul_lt_mul_of_pos_right hq'' h1R
-    have hdiv := div_lt_div_of_pos_right this hh
+    have hq'' : h * c + a * (1 - k) ≤ c := by linarith only [hq]
+    have : (h * c + a * (1 - k)) * (1 - R) ≤ c * (1 - R) := mul_le_mul_of_nonneg_right hq'' h1R.le
+    have hdiv := div_le_div_of_nonneg_right this hh.le
     field_simp [hh.ne'] at hdiv ⊢; linarith only [hdiv]
   have h2' : g * (m + R / k) * L + c * d * D ≤ D * L := by
     have hmul : (g * (m + R / k) / D + c * d / L) * (D * L) ≤ 1 * (D * L) :=
@@ -136,8 +136,8 @@ private lemma norm_eq4
     dsimp [D, Z, L, A, g]; field_simp [hh.ne']; ring
   have hkD : k * D - g = Z - 1 := by
     dsimp [D, Z, A, g]; field_simp [hh.ne']; ring
-  have hstep : g * (m + R / k) * L + (L * (1 - R) - c * m) * D < D * L := by
-    have hcd_gt : L * (1 - R) - c * m < c * d := by linarith only [hq']
+  have hstep : g * (m + R / k) * L + (L * (1 - R) - c * m) * D ≤ D * L := by
+    have hcd_gt : L * (1 - R) - c * m ≤ c * d := by linarith only [hq']
     nlinarith only [h2', hcd_gt, hD]
   have hring : (c * D - g * L) * m + L * R * (k * D - g) / k =
       D * L - (g * (m + R / k) * L + (L * (1 - R) - c * m) * D) := by
@@ -151,7 +151,7 @@ end norm
 theorem far_h_lt_K {a b h c e k : ℝ}
     (hb : 0 < b) (hh : 0 < h) (he : 0 < e) (hk : 0 < k)
     (hck : k ≤ c) (hhk : h < k) (hha : h < a)
-    (hq : a * (1 - k) - c * (1 - h) < 0)
+    (hq : a * (1 - k) - c * (1 - h) ≤ 0)
     (hal : 0 < h * c + a * (1 - k))
     (h4 : h * (1 + c) ≤ k * a)
     (hF1 : k < 1 → h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))) ≤
@@ -205,7 +205,7 @@ theorem far_h_lt_K {a b h c e k : ℝ}
 theorem far_k_a_h_K_gt_h_al {a b h c e k : ℝ}
     (hb : 0 < b) (hh : 0 < h) (he : 0 < e) (hk : 0 < k) (hk1 : k < 1)
     (hck : k ≤ c) (hha : h < a)
-    (hq : a * (1 - k) - c * (1 - h) < 0)
+    (hq : a * (1 - k) - c * (1 - h) ≤ 0)
     (hal : 0 < h * c + a * (1 - k))
     (h4 : h * (1 + c) ≤ k * a)
     (hF1 : h * (1 + c - k) * (((1 + c - k) * (k * b + h * e) + e * (k * a - h * c)) * (h * c + a * (1 - k))) ≤
@@ -240,7 +240,7 @@ theorem far_k_a_h_K_gt_h_al {a b h c e k : ℝ}
         have : (h * c + a * (1 - k)) - (1 + c - k) * h = (1 - k) * (a - h) := by linarith only [heq]
         nlinarith only [this, hk1, hha]
       have hm_pos : 0 < m := add_pos hB (mul_pos hD hR)
-      change (-(L * R * (Z - 1) / k)) < (g * Z - L) * m at h4'
+      change (-(L * R * (Z - 1) / k)) ≤ (g * Z - L) * m at h4'
       rw [hZ1] at h4'
       have h0 : -(L * R * (1 - 1) / k) = 0 := by ring
       rw [h0] at h4'
@@ -255,11 +255,11 @@ theorem far_k_a_h_K_gt_h_al {a b h c e k : ℝ}
       nlinarith only [hcase, hkd, hZ_pos]
     · push Not at hcase
       have h4' := norm_eq4 hh he hk hk1 hck hha hq hal hF1
-      change (-(L * R * (Z - 1) / k)) < (g * Z - L) * m at h4'
+      change (-(L * R * (Z - 1) / k)) ≤ (g * Z - L) * m at h4'
       have hm_gt : D * R < m := by dsimp [m]; linarith only [hB]
       have h1 : (g * Z - L) * m < (g * Z - L) * (D * R) :=
         mul_lt_mul_of_neg_left hm_gt (by linarith only [hcase])
-      have h2 : (-(L * R * (Z - 1) / k)) < (g * Z - L) * (D * R) := lt_trans h4' h1
+      have h2 : (-(L * R * (Z - 1) / k)) < (g * Z - L) * (D * R) := lt_of_le_of_lt h4' h1
       have h3 : k * D * (L - g * Z) < L * (Z - 1) := by
         have h2' := mul_lt_mul_of_pos_right h2 hk
         have h2L : (-(L * R * (Z - 1) / k)) * k = -(L * R * (Z - 1)) := by field_simp [hk.ne']
@@ -333,7 +333,7 @@ private theorem far_H_lt_K {a b h c e k : ℝ}
 private theorem far_c_lt_a {a b h c e k : ℝ}
     (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk : 0 < k) (hk1 : k < 1)
     (hck : k ≤ c) (hha : h < a)
-    (hq : a * (1 - k) - c * (1 - h) < 0)
+    (hq : a * (1 - k) - c * (1 - h) ≤ 0)
     (hal : 0 < h * c + a * (1 - k))
     (hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
     (h4 : h * (1 + c) ≤ k * a)
@@ -372,7 +372,7 @@ private theorem far_c_lt_a {a b h c e k : ℝ}
   have hZ_gt : 1 < Z := by
     have : 1 ≤ Z := by dsimp [Z]; rw [one_le_div hh]; linarith only [h4]
     have h4' := norm_eq4 hh he hk hk1 hck hha hq hal hF1
-    change -(L * R * (Z - 1) / k) < (g * Z - L) * m at h4'
+    change -(L * R * (Z - 1) / k) ≤ (g * Z - L) * m at h4'
     rcases this.lt_or_eq with hlt | heq
     · exact hlt
     · exfalso
@@ -463,7 +463,7 @@ private theorem far_c_lt_a {a b h c e k : ℝ}
 theorem far_H_lt_K_and_c_lt_a {a b h c e k : ℝ}
     (hb : 0 < b) (hh : 0 < h) (hc : 0 < c) (he : 0 < e) (hk : 0 < k) (hk1 : k < 1)
     (hck : k ≤ c) (hha : h < a)
-    (hq : a * (1 - k) - c * (1 - h) < 0)
+    (hq : a * (1 - k) - c * (1 - h) ≤ 0)
     (hal : 0 < h * c + a * (1 - k))
     (hm1 : 0 < (1 + c - k) * (1 - b) - e * (a - h))
     (h4 : h * (1 + c) ≤ k * a)
@@ -474,16 +474,5 @@ theorem far_H_lt_K_and_c_lt_a {a b h c e k : ℝ}
     k * b + h * e < k * a - h * c ∧ c < a :=
   ⟨far_H_lt_K hb hh hc he hk hk1 hck hha hal hm1 h4 hF1,
    far_c_lt_a hb hh hc he hk hk1 hck hha hq hal hm1 h4 hRZ hF1⟩
-
-section wall
-open scoped RealInnerProductSpace
-open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.RimCerts
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.TieKC Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU Minimality.H29.WallFar Minimality.H29.WallCK Minimality.H29.TieHK
-variable {x : Fin 7 → ℝ³}
-
-end wall
 
 end Minimality.H29.Coverage2

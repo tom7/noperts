@@ -545,15 +545,4 @@ theorem neg_of_kge1_sleZ {a b h c e k s t : ℝ}
     pos_of_mul_pos_left (by rw [hM_eq]; exact hM_pos) hfac_pos.le
   linarith only [horig_pos]
 
-section wall
-open scoped RealInnerProductSpace
-open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.RimCerts
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.TieKC Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU Minimality.H29.WallFar Minimality.H29.WallCK Minimality.H29.TieHK Minimality.H29.Coverage2
-variable {x : Fin 7 → ℝ³}
-
-end wall
-
 end Minimality.H29.PlanarS

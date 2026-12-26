@@ -181,9 +181,4 @@ theorem weak_rows (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N
 
 end geom
 
-section geom2
-variable {x : Fin 7 → ℝ³}
-
-end geom2
-
 end Minimality.H29.RimCerts

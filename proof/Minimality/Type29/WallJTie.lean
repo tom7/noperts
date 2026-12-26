@@ -3,7 +3,7 @@ module
 public import MathlibSubset
 public import Minimality.Type29.ChamberJ
 public import Minimality.Type29.Edge23
-public import Minimality.Type29.PerpRim
+public import Minimality.Type29.Arc6
 public import Minimality.Type29.RimV
 
 /-!

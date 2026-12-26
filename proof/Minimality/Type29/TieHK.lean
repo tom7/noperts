@@ -2,8 +2,9 @@ module
 
 public import Minimality.SVCLex
 public import MathlibSubset
-public import Minimality.Type29.WallCK
-public import Minimality.Type29.WallFar
+public import Minimality.Type29.Edge34
+public import Minimality.Type29.Rim
+public import Minimality.Type29.SlabH0
 
 /-!
 # Type 29: T3 (`h = k = 1`)
@@ -35,35 +36,6 @@ open Minimality.H29.Edge34 Minimality.EdgeTie Minimality.SVC Minimality.SVCC Min
 
 section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
-
-private lemma inner_N_neg (N : NF29 x) (L : Lt N a b h c e k s t) (v0 v1 v2 : ℝ) (i : Fin 9) :
-    ⟪(s0x_fac29 N.facets).N i, -(v0 • (x 4 - x 1) + v1 • (x 5 - x 1) + v2 • (x 3 - x 1))⟫ =
-      N.D ^ 2 * ffp a b h c e k s t v0 v1 v2 i := by
-  have hY : -(v0 • (x 4 - x 1) + v1 • (x 5 - x 1) + v2 • (x 3 - x 1)) = Y N v0 v1 v2 := by
-    simp only [Y]
-  rw [hY]
-  have hY' : Y N v0 v1 v2 = (-v0) • (x 4 - x 1) + (-v1) • (x 5 - x 1) + (-v2) • (x 3 - x 1) := by
-    simp only [Y]; module
-  rw [hY', inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
-    real_inner_smul_right, facing_eq, facing_eq, facing_eq]
-  have ha' : N.a0 = -a := by linarith [L.ha]
-  have hb' : N.b0 = b := L.hb.symm
-  have hh' : N.h0 = h := L.hh.symm
-  have hc' : N.a2 = -c := by linarith [L.hc]
-  have he' : N.b2 = -e := by linarith [L.he]
-  have hk' : N.h2 = k := L.hk.symm
-  have hs' : N.s = s := L.hs.symm
-  have ht' : N.t = t := L.ht.symm
-  fin_cases i
-  · simp [slk_012, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_015, ffp, ha', hh', hc', hk']; ring
-  · simp [slk_023, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_035, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_124, ffp, hb', hh', he', hk']; ring
-  · simp [slk_1456, ffp, hh', hk']; ring
-  · simp [slk_234, ffp, ha', hb', hh', hc', he', hk']; ring
-  · simp [slk_346, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
-  · simp [slk_356, ffp, ha', hb', hh', hc', he', hk', hs', ht']; ring
 
 private lemma rim021465_contra (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
     {v0 v1 v2 : ℝ³}
@@ -166,32 +138,32 @@ theorem step1 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
     rw [hP_def, hD_def, N.x1, N.x4, N.x5, N.x6]; simp only [nfP]
     rw [← L.hs, ← L.ht]; module
   have p0v : 0 < ⟪F.N 0, -v⟫ := by
-    rw [hF, hnv, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]
+    rw [hF, hnv, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]
     have : a * (b + e) + -b * (-c + a) = a * e + b * c := by ring
     linarith only [this, hM]
   have p1v : 0 < ⟪F.N 1, -v⟫ := by
-    rw [hF, hnv, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hh1]; exact H.ha
-  have z2v : ⟪F.N 2, -v⟫ = 0 := by rw [hF, hnv, inner_N_neg N L]; simp [ffp, hh1, hk1]
-  have z3v : ⟪F.N 3, -v⟫ = 0 := by rw [hF, hnv, inner_N_neg N L]; simp [ffp, hh1]; right; ring
+    rw [hF, hnv, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hh1]; exact H.ha
+  have z2v : ⟪F.N 2, -v⟫ = 0 := by rw [hF, hnv, inner_N_neg L]; simp [ffp, hh1, hk1]
+  have z3v : ⟪F.N 3, -v⟫ = 0 := by rw [hF, hnv, inner_N_neg L]; simp [ffp, hh1]; right; ring
   have n4v : ⟪F.N 4, -v⟫ < 0 := by
-    rw [hF, hnv, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hk1]; exact H.hb
-  have z5v : ⟪F.N 5, -v⟫ = 0 := by rw [hF, hnv, inner_N_neg N L]; simp [ffp]
+    rw [hF, hnv, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hk1]; exact H.hb
+  have z5v : ⟪F.N 5, -v⟫ = 0 := by rw [hF, hnv, inner_N_neg L]; simp [ffp]
   have n6v : ⟪F.N 6, -v⟫ < 0 := by
-    rw [hF, hnv, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hk1]
+    rw [hF, hnv, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hk1]
     have : (a + 0) * (-e) + -b * (1 + c - 1) = -(a * e + b * c) := by ring
     linarith only [this, hM]
   have n7v : ⟪F.N 7, -v⟫ < 0 := by
     have h7 := H.x0F7; rw [hh1] at h7
-    rw [hF, hnv, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [h7]
+    rw [hF, hnv, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [h7]
   have n8v : ⟪F.N 8, -v⟫ < 0 := by
     have h8 := H.x0F8; rw [hh1] at h8
-    rw [hF, hnv, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [h8]
+    rw [hF, hnv, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [h8]
   have p2Q : 0 < ⟪F.N 2, Q⟫ := by
-    rw [hF, hpQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]; linarith only [hM]
+    rw [hF, hpQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]; linarith only [hM]
   have p3Q : 0 < ⟪F.N 3, Q⟫ := by
-    rw [hF, hpQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.ha
+    rw [hF, hpQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.ha
   have n5Q : ⟪F.N 5, Q⟫ < 0 := by
-    rw [hF, hpQ, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
+    rw [hF, hpQ, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
   -- View 1a: (-v, Q, 0) on rim 1235
   have h1a : ⟪D, v⟫ ≤ 0 ∧ ⟪x 2 - x 1, v⟫ ≤ 0 ∧ 0 ≤ c * ⟪P, v⟫ + e * ⟪D, v⟫ := by
     by_contra hnot
@@ -279,13 +251,13 @@ theorem step1 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
     have e2 := congrArg (fun y => ⟪y, v⟫) hx2
     simp only [inner_add_left, real_inner_smul_left] at e2; linarith only [e2]
   have n2Q : ⟪F.N 2, -Q⟫ < 0 := by
-    rw [hF, hnQ, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [hM]
+    rw [hF, hnQ, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [hM]
   have n3D : ⟪F.N 3, -D⟫ < 0 := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.ha
+    rw [hF, hnD, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.ha
   have p5Q : 0 < ⟪F.N 5, -Q⟫ := by
-    rw [hF, hnQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]
-  have z2D : ⟪F.N 2, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp, hh1, hk1]
-  have z5D : ⟪F.N 5, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp]
+    rw [hF, hnQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]
+  have z2D : ⟪F.N 2, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp, hh1, hk1]
+  have z5D : ⟪F.N 5, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp]
   have z02 : ⟪x 0, v⟫ < ⟪x 2, v⟫ := by
     have : 0 < ⟪x 2 - x 0, v⟫ := by
       have e20 : x 2 - x 0 = (x 2 - x 1) - (x 0 - x 1) := by abel
@@ -393,26 +365,26 @@ private theorem step2a (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB
   have hpQ : Q = -((0 : ℝ) • (x 4 - x 1) + (0 : ℝ) • (x 5 - x 1) + (-1 : ℝ) • (x 3 - x 1)) := by
     rw [hQ_def]; module
   have p0D : 0 < ⟪F.N 0, -D⟫ := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]; linarith only [hL_pos]
-  have z1D : ⟪F.N 1, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp]
-  have z2D : ⟪F.N 2, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp, hh1, hk1]
+    rw [hF, hnD, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]; linarith only [hL_pos]
+  have z1D : ⟪F.N 1, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp]
+  have z2D : ⟪F.N 2, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp, hh1, hk1]
   have n3D : ⟪F.N 3, -D⟫ < 0 := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.ha
+    rw [hF, hnD, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.ha
   have p4D : 0 < ⟪F.N 4, -D⟫ := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hk1]
-  have z5D : ⟪F.N 5, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp]
+    rw [hF, hnD, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hk1]
+  have z5D : ⟪F.N 5, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp]
   have p6D : 0 < ⟪F.N 6, -D⟫ := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hk1]; exact H.hc
+    rw [hF, hnD, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hk1]; exact H.hc
   have n7D : ⟪F.N 7, -D⟫ < 0 := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [hs1]
+    rw [hF, hnD, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [hs1]
   have n8D : ⟪F.N 8, -D⟫ < 0 := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.hs
+    rw [hF, hnD, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.hs
   have p1nQ : 0 < ⟪F.N 1, -Q⟫ := by
-    rw [hF, hnQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.ha
+    rw [hF, hnQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.ha
   have p2Q : 0 < ⟪F.N 2, Q⟫ := by
-    rw [hF, hpQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]; linarith only [hM]
+    rw [hF, hpQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]; linarith only [hM]
   have p5nQ : 0 < ⟪F.N 5, -Q⟫ := by
-    rw [hF, hnQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]
+    rw [hF, hnQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]
   have n1Q : ⟪F.N 1, Q⟫ < 0 := by rw [← neg_pos, ← inner_neg_right]; exact p1nQ
   have n5Q : ⟪F.N 5, Q⟫ < 0 := by rw [← neg_pos, ← inner_neg_right]; exact p5nQ
   have rim0143 : ∀ {v1 v2 : ℝ³},
@@ -543,9 +515,9 @@ private theorem step2a (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB
           rw [inner_sub_right] at eL; linarith only [eL, eB]
         exact neg_of_mul_neg_right (by linarith only [heq_B, hUB, hBB]) (sub_pos.2 hs1).le
       have n1P : ⟪F.N 1, P⟫ < 0 := by
-        rw [hF, hpP, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hh1]
-      have z2P : ⟪F.N 2, P⟫ = 0 := by rw [hF, hpP, inner_N_neg N L]; simp [ffp, hh1, hk1]
-      have z5P : ⟪F.N 5, P⟫ = 0 := by rw [hF, hpP, inner_N_neg N L]; simp [ffp]
+        rw [hF, hpP, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hh1]
+      have z2P : ⟪F.N 2, P⟫ = 0 := by rw [hF, hpP, inner_N_neg L]; simp [ffp, hh1, hk1]
+      have z5P : ⟪F.N 5, P⟫ = 0 := by rw [hF, hpP, inner_N_neg L]; simp [ffp]
       refine rim0143 (v1 := P) (v2 := Q)
         (Or.inl (by linarith only [n1P]))
         (Or.inr ⟨z2P, p2Q⟩)
@@ -618,28 +590,28 @@ private theorem step2b (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB
   have hnQ : -Q = -((0 : ℝ) • (x 4 - x 1) + (0 : ℝ) • (x 5 - x 1) + (1 : ℝ) • (x 3 - x 1)) := by
     rw [hQ_def]; module
   have p0D : 0 < ⟪F.N 0, -D⟫ := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]; linarith only [hL_pos]
-  have z1D : ⟪F.N 1, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp]
-  have z2D : ⟪F.N 2, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp, hh1, hk1]
+    rw [hF, hnD, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]; linarith only [hL_pos]
+  have z1D : ⟪F.N 1, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp]
+  have z2D : ⟪F.N 2, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp, hh1, hk1]
   have n3D : ⟪F.N 3, -D⟫ < 0 := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.ha
+    rw [hF, hnD, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.ha
   have p4D : 0 < ⟪F.N 4, -D⟫ := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hk1]
-  have z5D : ⟪F.N 5, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp]
+    rw [hF, hnD, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hk1]
+  have z5D : ⟪F.N 5, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp]
   have p6D : 0 < ⟪F.N 6, -D⟫ := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hk1]; exact H.hc
+    rw [hF, hnD, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hk1]; exact H.hc
   have h7D : ⟪F.N 7, -D⟫ = N.D ^ 2 * (s - 1) := by
-    rw [hF, hnD, inner_N_neg N L]; simp only [ffp, Fin.isValue, Matrix.cons_val]; ring
+    rw [hF, hnD, inner_N_neg L]; simp only [ffp, Fin.isValue, Matrix.cons_val]; ring
   have n8D : ⟪F.N 8, -D⟫ < 0 := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.hs
+    rw [hF, hnD, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.hs
   have p1nQ : 0 < ⟪F.N 1, -Q⟫ := by
-    rw [hF, hnQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.ha
+    rw [hF, hnQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.ha
   have p2Q : 0 < ⟪F.N 2, Q⟫ := by
-    rw [hF, hpQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]; linarith only [hM]
+    rw [hF, hpQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]; linarith only [hM]
   have p5nQ : 0 < ⟪F.N 5, -Q⟫ := by
-    rw [hF, hnQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]
+    rw [hF, hnQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]
   have p7Q : 0 < ⟪F.N 7, Q⟫ := by
-    rw [hF, hpQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.ht
+    rw [hF, hpQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]; exact H.ht
   have p1Q' : 0 < -⟪F.N 1, Q⟫ := by rw [← inner_neg_right]; exact p1nQ
   have p5Q' : 0 < -⟪F.N 5, Q⟫ := by rw [← inner_neg_right]; exact p5nQ
   have n2nQ : 0 < -⟪F.N 2, -Q⟫ := by rw [inner_neg_right, neg_neg]; exact p2Q
@@ -833,34 +805,34 @@ private theorem step3_le (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (h
     have hpQ : Q = -((0 : ℝ) • (x 4 - x 1) + (0 : ℝ) • (x 5 - x 1) + (-1 : ℝ) • (x 3 - x 1)) := by
       rw [hQ_def]; module
     have p0v : 0 < ⟪F.N 0, -v⟫ := by
-      rw [hF, hnv, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]
+      rw [hF, hnv, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]
       have : a * (b + e) + -b * (-c + a) = a * e + b * c := by ring
       linarith only [this, hM]
     have p1v : 0 < ⟪F.N 1, -v⟫ := by
-      rw [hF, hnv, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hh1]; exact H.ha
-    have z2v : ⟪F.N 2, -v⟫ = 0 := by rw [hF, hnv, inner_N_neg N L]; simp [ffp, hh1, hk1]
-    have z3v : ⟪F.N 3, -v⟫ = 0 := by rw [hF, hnv, inner_N_neg N L]; simp [ffp, hh1]; right; ring
+      rw [hF, hnv, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hh1]; exact H.ha
+    have z2v : ⟪F.N 2, -v⟫ = 0 := by rw [hF, hnv, inner_N_neg L]; simp [ffp, hh1, hk1]
+    have z3v : ⟪F.N 3, -v⟫ = 0 := by rw [hF, hnv, inner_N_neg L]; simp [ffp, hh1]; right; ring
     have n4v : ⟪F.N 4, -v⟫ < 0 := by
-      rw [hF, hnv, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hk1]; exact H.hb
-    have z5v : ⟪F.N 5, -v⟫ = 0 := by rw [hF, hnv, inner_N_neg N L]; simp [ffp]
+      rw [hF, hnv, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hk1]; exact H.hb
+    have z5v : ⟪F.N 5, -v⟫ = 0 := by rw [hF, hnv, inner_N_neg L]; simp [ffp]
     have n6v : ⟪F.N 6, -v⟫ < 0 := by
-      rw [hF, hnv, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hk1]
+      rw [hF, hnv, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hk1]
       have : (a + 0) * (-e) + -b * (1 + c - 1) = -(a * e + b * c) := by ring
       linarith only [this, hM]
     have n7v : ⟪F.N 7, -v⟫ < 0 := by
       have h7 := H.x0F7; rw [hh1] at h7
-      rw [hF, hnv, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [h7]
+      rw [hF, hnv, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [h7]
     have n8v : ⟪F.N 8, -v⟫ < 0 := by
       have h8 := H.x0F8; rw [hh1] at h8
-      rw [hF, hnv, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [h8]
-    have z2D : ⟪F.N 2, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp, hh1, hk1]
+      rw [hF, hnv, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [h8]
+    have z2D : ⟪F.N 2, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp, hh1, hk1]
     have n3D : ⟪F.N 3, -D⟫ < 0 := by
-      rw [hF, hnD, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.ha
-    have z5D : ⟪F.N 5, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp]
+      rw [hF, hnD, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.ha
+    have z5D : ⟪F.N 5, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp]
     have p2Q : 0 < ⟪F.N 2, Q⟫ := by
-      rw [hF, hpQ, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]; linarith only [hM]
+      rw [hF, hpQ, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]; linarith only [hM]
     have n5Q : ⟪F.N 5, Q⟫ < 0 := by
-      rw [hF, hpQ, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
+      rw [hF, hpQ, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
     have z03 : ⟪x 0, v⟫ < ⟪x 3, v⟫ := by
       have hv_eq : x 3 - x 0 = v := by
         rw [hv_def, hP_def, hD_def, N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]
@@ -934,15 +906,15 @@ private theorem step3_le (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (h
           have : ⟪(s0x_fac29 N.facets).N 5, P⟫ = 0 := by
             have hnP : P = -((-1 : ℝ) • (x 4 - x 1) + (0 : ℝ) • (x 5 - x 1) + (0 : ℝ) • (x 3 - x 1)) := by
               rw [hP_def]; module
-            rw [hnP, inner_N_neg N L]; simp [ffp]
+            rw [hnP, inner_N_neg L]; simp [ffp]
           have h1P : ⟪(s0x_fac29 N.facets).N 1, P⟫ = N.D ^ 2 * (-1) := by
             have hnP : P = -((-1 : ℝ) • (x 4 - x 1) + (0 : ℝ) • (x 5 - x 1) + (0 : ℝ) • (x 3 - x 1)) := by
               rw [hP_def]; module
-            rw [hnP, inner_N_neg N L]; simp [ffp, hh1]
+            rw [hnP, inner_N_neg L]; simp [ffp, hh1]
           have h1D : ⟪(s0x_fac29 N.facets).N 1, D⟫ = 0 := by
             have hnD : D = -((0 : ℝ) • (x 4 - x 1) + (-1 : ℝ) • (x 5 - x 1) + (0 : ℝ) • (x 3 - x 1)) := by
               rw [hD_def]; module
-            rw [hnD, inner_N_neg N L]; simp [ffp]
+            rw [hnD, inner_N_neg L]; simp [ffp]
           rw [heq, real_inner_smul_right, h1D] at h1P
           linarith only [h1P]
         linarith only [hD2, hcross]
@@ -1031,29 +1003,29 @@ private theorem step3_s1 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
   have hV1_neg : V1 = -(lam • (x 4 - x 1) + (0 : ℝ) • (x 5 - x 1) + (-1 : ℝ) • (x 3 - x 1)) := by
     rw [hV1_def, hP_def, hQ_def]; module
   have p0D : 0 < ⟪F.N 0, -D⟫ := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]; linarith only [hL_pos]
-  have z1D : ⟪F.N 1, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp]
-  have z2D : ⟪F.N 2, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp, hh1, hk1]
+    rw [hF, hnD, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]; linarith only [hL_pos]
+  have z1D : ⟪F.N 1, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp]
+  have z2D : ⟪F.N 2, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp, hh1, hk1]
   have n3D : ⟪F.N 3, -D⟫ < 0 := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.ha
+    rw [hF, hnD, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; exact H.ha
   have p4D : 0 < ⟪F.N 4, -D⟫ := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hk1]
-  have z5D : ⟪F.N 5, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp]
+    rw [hF, hnD, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hk1]
+  have z5D : ⟪F.N 5, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp]
   have p6D : 0 < ⟪F.N 6, -D⟫ := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hk1]; exact H.hc
-  have z7D : ⟪F.N 7, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg N L]; simp [ffp, hs1]
+    rw [hF, hnD, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hk1]; exact H.hc
+  have z7D : ⟪F.N 7, -D⟫ = 0 := by rw [hF, hnD, inner_N_neg L]; simp [ffp, hs1]
   have n8D : ⟪F.N 8, -D⟫ < 0 := by
-    rw [hF, hnD, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hs1]
+    rw [hF, hnD, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hs1]
   have n1V : ⟪F.N 1, V1⟫ < 0 := by
-    rw [hF, hV1_neg, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hh1]
+    rw [hF, hV1_neg, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hh1]
     linarith only [hlam_lt]
   have p2V : 0 < ⟪F.N 2, V1⟫ := by
-    rw [hF, hV1_neg, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]
+    rw [hF, hV1_neg, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]
     linarith only [hM]
   have n5V : ⟪F.N 5, V1⟫ < 0 := by
-    rw [hF, hV1_neg, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
+    rw [hF, hV1_neg, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]
   have n7V : ⟪F.N 7, V1⟫ < 0 := by
-    rw [hF, hV1_neg, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hs1]
+    rw [hF, hV1_neg, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hs1]
     nlinarith only [H.ht, hlam_gt]
   obtain ⟨i, j, l, r', hij, hjl, hlr, hr4, hc⟩ := exists_sep F hn (k := 4) (by norm_num)
     (c := (![0, 1, 4, 3] : ZMod 4 → Fin 7))
@@ -1253,38 +1225,38 @@ private theorem step3_gt (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets))
   have hC_neg : C = -(s • (x 4 - x 1) + (t - 1) • (x 5 - x 1) + (0 : ℝ) • (x 3 - x 1)) := by
     rw [hC_eq, hP_def, hD_def]; module
   have h0U : ⟪F.N 0, -U⟫ = N.D ^ 2 * ((a - s) * (e - t) - (b + t) * (s - c)) := by
-    rw [hF, hU_neg, inner_N_neg N L]; simp only [ffp, hh1, hk1, Fin.isValue, Matrix.cons_val]; ring
+    rw [hF, hU_neg, inner_N_neg L]; simp only [ffp, hh1, hk1, Fin.isValue, Matrix.cons_val]; ring
   have p1U : 0 < ⟪F.N 1, -U⟫ := by
-    rw [hF, hU_neg, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hh1]; linarith only [hsa]
+    rw [hF, hU_neg, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hh1]; linarith only [hsa]
   have n2U : ⟪F.N 2, -U⟫ < 0 := by
-    rw [hF, hU_neg, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hh1, hk1]
+    rw [hF, hU_neg, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hh1, hk1]
     linarith only [hM]
   have n3U : ⟪F.N 3, -U⟫ < 0 := by
     have h8 := H.x0F8; rw [hh1] at h8
-    rw [hF, hU_neg, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hh1]
+    rw [hF, hU_neg, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hh1]
     linarith only [h8]
   have h4U : ⟪F.N 4, -U⟫ = N.D ^ 2 * (e - t) := by
-    rw [hF, hU_neg, inner_N_neg N L]; simp only [ffp, hk1, Fin.isValue, Matrix.cons_val]; ring
+    rw [hF, hU_neg, inner_N_neg L]; simp only [ffp, hk1, Fin.isValue, Matrix.cons_val]; ring
   have p5U : 0 < ⟪F.N 5, -U⟫ := by
-    rw [hF, hU_neg, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp]
+    rw [hF, hU_neg, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp]
   have n6U : ⟪F.N 6, -U⟫ < 0 := by
-    rw [hF, hU_neg, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hk1]
+    rw [hF, hU_neg, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp, hk1]
     have h234 := H.x2F7; rw [hk1] at h234; linarith only [h234]
   have z7U : ⟪F.N 7, -U⟫ = 0 := by
-    rw [hF, hU_neg, inner_N_neg N L]; simp only [ffp, Fin.isValue, Matrix.cons_val]; ring
+    rw [hF, hU_neg, inner_N_neg L]; simp only [ffp, Fin.isValue, Matrix.cons_val]; ring
   have z8U : ⟪F.N 8, -U⟫ = 0 := by
-    rw [hF, hU_neg, inner_N_neg N L]; simp only [ffp, Fin.isValue, Matrix.cons_val]; ring
+    rw [hF, hU_neg, inner_N_neg L]; simp only [ffp, Fin.isValue, Matrix.cons_val]; ring
   have p0B : 0 < ⟪F.N 0, B⟫ := by
-    rw [hF, hB_neg, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]
+    rw [hF, hB_neg, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hh1, hk1]
     nlinarith only [hs1, H.hb, H.he, H.ht, hL_pos]
   have p4B : 0 < ⟪F.N 4, B⟫ := by
-    rw [hF, hB_neg, inner_N_neg N L]; refine mul_pos hD2 ?_; simp [ffp, hk1]; exact H.ht
+    rw [hF, hB_neg, inner_N_neg L]; refine mul_pos hD2 ?_; simp [ffp, hk1]; exact H.ht
   have z7B : ⟪F.N 7, B⟫ = 0 := by
-    rw [hF, hB_neg, inner_N_neg N L]; simp only [ffp, Fin.isValue, Matrix.cons_val]; ring
+    rw [hF, hB_neg, inner_N_neg L]; simp only [ffp, Fin.isValue, Matrix.cons_val]; ring
   have n8B : ⟪F.N 8, B⟫ < 0 := by
-    rw [hF, hB_neg, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [hS_pos]
+    rw [hF, hB_neg, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [hS_pos]
   have n7C : ⟪F.N 7, C⟫ < 0 := by
-    rw [hF, hC_neg, inner_N_neg N L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [hS_pos]
+    rw [hF, hC_neg, inner_N_neg L]; refine mul_neg_of_pos_of_neg hD2 ?_; simp [ffp]; linarith only [hS_pos]
   by_cases he_ge : t ≤ e
   · -- e ≥ t => c ≥ s, so F012 ≥ 0 (and at e = t, c = s, F012 = 0 with p0B, p4B > 0) => rim 02465
     have hcs : s ≤ c := by
@@ -1408,11 +1380,5 @@ theorem tieHK_lex (N : NF29 x) (hOB : OB6 x)
       · exact step3_s1 N hn L H hh1 hk1 hs_eq.symm (by linarith only [hs_eq, hsa]) hUD hDv hx2D
 
 end step3
-
-section wall
-open Minimality.H29.TieKC Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU Minimality.H29.WallFar Minimality.H29.WallCK
-variable {x : Fin 7 → ℝ³}
-
-end wall
 
 end Minimality.H29.TieHK

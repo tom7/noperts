@@ -51,7 +51,7 @@ variable {x : Fin 7 → ℝ³} (N : NF29 x)
 
 /-- `CoreRowsNT` contains most of the rows. -/
 theorem needleRows_of_core (hC : CoreRows.CoreRowsNT N) (hs : 1 < N.s)
-    (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0) (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
+    (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0) (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
     (hm : (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2)
     (hah : N.h0 < -N.a0) (hck : N.h2 < -N.a2) (hhk : N.h0 < N.h2) (hh1 : N.h0 ≤ 1) (he : 0 < -N.b2)
     (hK : N.h0 < N.h2 * -N.a0 - N.h0 * -N.a2)

@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.WallE01
 
 /-!
@@ -82,11 +83,10 @@ private theorem ordTie_off_m1_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hJ : a * (k - 1) < h * c) (hL : h < a) (hM : b * k + h * e < a * e + b * c)
-    (hs1 : 1 ≤ s) (hq : a * (1 - k) - c * (1 - h) < 0) (h1 : h ≤ 1)
+    (hs1 : 1 ≤ s) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (h1 : h ≤ 1) (hk_lt : h < k)
     (hm1_ne : (1 - b) * (1 + c - k) ≠ (a - h) * e)
     (htie : s * (k * b + h * e - k + h) = (1 - t) * (k * a - h * c)) :
     False := by
-  have hk_lt : h < k := hk_of H h1 hq
   have hK : 0 < k * a - h * c := H.x0F4
   have hS : 0 < s + t - 1 := by linarith [H.hst]
   have hF4 : k * b + h * e - k + h < k * a - h * c := by
@@ -318,11 +318,10 @@ private theorem m1_eq_zero_ordLe_false (N : NF29 x) (hN : IsFirstOrderNopert (un
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hJ : a * (k - 1) < h * c) (hL : h < a) (hM : b * k + h * e < a * e + b * c)
-    (hs1 : 1 ≤ s) (hq : a * (1 - k) - c * (1 - h) < 0) (h1 : h ≤ 1)
+    (hs1 : 1 ≤ s) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (h1 : h ≤ 1) (hk_lt : h < k)
     (hm1 : (1 - b) * (1 + c - k) = (a - h) * e)
     (hord : s * (k * b + h * e - k + h) ≤ (1 - t) * (k * a - h * c)) :
     False := by
-  have hk_lt : h < k := hk_of H h1 hq
   have hK : 0 < k * a - h * c := H.x0F4
   have hS : 0 < s + t - 1 := by linarith [H.hst]
   have hF4 : k * b + h * e - k + h < k * a - h * c := by
@@ -383,12 +382,12 @@ private theorem ordTie_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x
     (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
     (hJ : a * (k - 1) < h * c) (hL : h < a) (hM : b * k + h * e < a * e + b * c)
-    (hs1 : 1 ≤ s) (hq : a * (1 - k) - c * (1 - h) < 0) (h1 : h ≤ 1)
+    (hs1 : 1 ≤ s) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (h1 : h ≤ 1) (hk_lt : h < k)
     (htie : s * (k * b + h * e - k + h) = (1 - t) * (k * a - h * c)) :
     False := by
   by_cases hm1 : (1 - b) * (1 + c - k) = (a - h) * e
-  · exact m1_eq_zero_ordLe_false N hN hOB ha2 hb0 L H hJ hL hM hs1 hq h1 hm1 htie.le
-  · exact ordTie_off_m1_false N hN hOB ha2 hb0 L H hJ hL hM hs1 hq h1 hm1 htie
+  · exact m1_eq_zero_ordLe_false N hN hOB ha2 hb0 L H hJ hL hM hs1 hq h1 hk_lt hm1 htie.le
+  · exact ordTie_off_m1_false N hN hOB ha2 hb0 L H hJ hL hM hs1 hq h1 hk_lt hm1 htie
 
 end geom
 
@@ -406,7 +405,7 @@ variable {x : Fin 7 → ℝ³}
 /-- **Strict order wall**: `(1 - t) K < s κ` on the main side, with no exception at
 `m = 1`; this closes the order tie. -/
 def WallOrdSN (N : NF29 x) : Prop :=
-  1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
+  1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0))
 
 theorem wallOrdS_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hO : WallOrdN N)
@@ -414,7 +413,7 @@ theorem wallOrdS_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
   intro hs hq hJ
   have H := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
+  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
   have hha := hA.ha (by linarith) hhk
   have hHM := hMH hs (by linarith) hhk
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
@@ -422,9 +421,9 @@ theorem wallOrdS_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
   by_contra hc
   push Not at hc
   by_cases hm : (1 - N.b0) * (1 + -N.a2 - N.h2) = (-N.a0 - N.h0) * -N.b2
-  · exact m1_eq_zero_ordLe_false N hN hD.hOB hD.ha2 hD.hb0 L H hJ hha hM' hs hq h1 hm (by linarith)
+  · exact m1_eq_zero_ordLe_false N hN hD.hOB hD.ha2 hD.hb0 L H hJ hha hM' hs hq h1 hhk hm (by linarith)
   · have o := hO hs hq hJ hm
-    exact ordTie_false N hN hD.hOB hD.ha2 hD.hb0 L H hJ hha hM' hs hq h1 (by linarith)
+    exact ordTie_false N hN hD.hOB hD.ha2 hD.hb0 L H hJ hha hM' hs hq h1 hhk (by linarith)
 
 end wall
 

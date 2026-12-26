@@ -73,8 +73,6 @@ def p : ℝ := P.w ^ 2 / P.M
 def H : ℝ := P.H0 / P.B0
 def R : ℝ := P.K0 / (P.k * P.B0)
 def G : ℝ := P.m * (1 - P.h) - P.n * (P.h + P.l)
-/-- Wall18's λ. -/
-def lam18 : ℝ := (P.b * P.n + P.e * (1 - P.h)) / (P.c * (1 - P.h) - P.a * P.n)
 /-- Transverse Gram entries (B = F - xY, U = P - wY). -/
 def Np : ℝ := P.N - P.x ^ 2
 def Mp : ℝ := P.M - P.x * P.w
@@ -108,7 +106,7 @@ structure Hyp (P : Par) : Prop where
   hb0 : 0 < P.b
   hba : P.b < P.a
   ht1 : P.t < 1
-  hden : 0 < P.c * (1 - P.h) - P.a * P.n
+  hden : 0 ≤ P.c * (1 - P.h) - P.a * P.n
   psd : ∀ u : Fin 3 → ℝ, 0 ≤ P.gram u u
   hN0 : 0 < P.N
   hQZ : P.r * P.x + P.J ≤ P.w
@@ -126,7 +124,7 @@ structure Hyp (P : Par) : Prop where
   hnupos : 0 ≤ P.nu → 0 ≤ P.gram P.Av (P.nu • P.Yv - P.Xv)
   hτ : P.tau < 1 + P.f
   hDG : P.S * P.tau * P.M ≤ (P.L - P.M) * (1 + P.f - P.tau)
-  hW18 : P.gram (P.Ov - P.Zv) (P.Xv + P.lam18 • P.Yv) ≤ 0
+  hW18 : P.gram (P.Ov - P.Zv) ((P.c * (1 - P.h) - P.a * P.n) • P.Xv + (P.b * P.n + P.e * (1 - P.h)) • P.Yv) ≤ 0
 
 end
 end Par

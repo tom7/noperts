@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type29.WallHKClose
 public import Minimality.Type29.WallH4U
 public import Minimality.Type29.P3Regions
 
@@ -27,7 +28,7 @@ namespace Minimality.H29.Consolidate
 variable {x : Fin 7 → ℝ³}
 
 def WallFarSNT (N : NF29 x) : Prop :=
-  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 → N.h2 ≤ -N.a2 →
+  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 → N.h2 ≤ -N.a2 →
         FarFails (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2
 
 theorem wallFarS_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
@@ -36,7 +37,7 @@ theorem wallFarS_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD :
   intro hs hq hJ hm1 hck
   have H := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
+  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
   have o' := hOS hs.le hq hJ
   have o := o'.le
   have hp := ord_pos H ht hhk o
@@ -62,7 +63,7 @@ theorem wallK2S_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
   intro hs hq hJ hm1
   have H := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
+  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
   have hha := hA.ha (by linarith) hhk
   have o' := hOS hs.le hq hJ
   have o := o'.le
@@ -79,7 +80,7 @@ theorem wallK2S_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
   exact ⟨by linarith [a1, mul_comm N.b0 N.h2], a2, far_k_a_h_K_gt_h_al H.hb H.hh H.he H.hk hk1 hck hha hq hal h4' (FF.1 hk1)⟩
 
 def WallSZSNT (N : NF29 x) : Prop :=
-  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
+  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
         1 ≤ N.h2 → N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s
 
 theorem wallSZS_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
@@ -91,7 +92,7 @@ theorem wallSZS_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
   push Not at hsz
   have H := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
+  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
   have hha := hA.ha (by linarith) hhk
   have o' := hOS hs.le hq hJ
   have o := o'.le
