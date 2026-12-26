@@ -63,6 +63,7 @@ public import MinimalityExtra.EdgeWall
 public import MinimalityExtra.OffAxisTip
 public import MinimalityExtra.EdgeViewLevelLine
 public import MinimalityExtra.TipLengths
+public import MinimalityExtra.EdgeViewFarCorner
 public import MinimalityExtra.ThreeRightAngledCaps
 public import MinimalityExtra.ArcCapPlane
 public import MinimalityExtra.ArcCap
@@ -3178,3 +3179,10 @@ example : IsLocallyRupert (Finset.univ.image MinimalityExtra.HiddenVertex.ex) :=
   · intro l
     fin_cases l <;> simp [MinimalityExtra.HiddenVertex.ex, EuclideanSpace.norm_sq_eq, Fin.sum_univ_three] <;> norm_num
   all_goals norm_num [MinimalityExtra.ShortTest, MinimalityExtra.RightAngledTip.sym]
+
+-- A view along an edge, when a corner sticks out.
+/-- info: 'MinimalityExtra.edgeViewWithAFarCornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeViewWithAFarCornerIsLocallyRupert
+
+/-- info: 'MinimalityExtra.parallelTrianglesWithPerpendicularSidesAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.parallelTrianglesWithPerpendicularSidesAreLocallyRupert

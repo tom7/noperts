@@ -8541,6 +8541,61 @@ def EdgeViewOfRightAngledTipIsLocallyRupert : Prop :=
 
 end EdgeViewWithALevelLine
 
+section EdgeViewWithAFarCorner
+
+open scoped RealInnerProductSpace
+
+/-- **A view along an edge, when a corner sticks out.** The solid is as in `EdgeViewOfRightAngledTipIsLocallyRupert`: It has nine faces of the type of the Septopert, and the three angles at the tip are right angles. Let `B l = x l` and `A l = x (3 + l)`. The number `W l` is
+the squared length of the edge from the tip to `B l`, and `q i` are the coordinates of `A i` in the basis of these edges. Look from `B k` to `B j`, for one of the six orders `i`, `j`, `k`. On the screen, the edge from the tip to `B i` is perpendicular to the edge from the tip to `B k`.
+`EdgeViewOfRightAngledTipIsLocallyRupert` needs `q j i < 1`: The corner `A j` is closer than `B i` to the line through the tip and `B k`. Here we have the other case, `1 ≤ q j i`. Suppose:
+- `A j` is also farther than `A i` from this line.
+- The vertex `A k` is on the inner side of the lines through `B i`, `A j` and through `A j`, `A i`. So the outline is the pentagon tip, `B i`, `A j`, `A i`, `B k`. For the second line, `A k` can also be on the line, if the determinant of `q` is positive. Then a small tilt of the view
+  brings `A k` to the inner side.
+- `A i` and `A j` are higher than the tip and `B i`, where the direction from `B j` to `B k` is up.
+- The last inequality holds. It compares the two sides of the pentagon at `B i`, `A j` and at `A i`, `B k`.
+
+Then the solid is locally Rupert. The test has no free number. If `q j i = 1`, then the last inequality is always true, since its left side is zero.
+
+Why: Let `q j i > 1`. Turn the solid such that a point `v` with the coordinates `v i`, `v j`, `v k` moves with the speed `-W j * v j` parallel to the edge from the tip to `B i`, and with the speed `W i * v i - z * (W k * v k - W j * v j)` parallel to the edge from the tip to `B k`. For all
+numbers `z` this is a rigid motion. Add a small shift into the angle at the tip. Then the ends of the five sides move to the inner side if `z` is positive and satisfies one upper bound, from the side `B i`, `A j`, and three lower bounds. Since the pentagon is convex, two of the lower bounds
+are smaller than the upper bound or follow from the third one. The third one is from the side `A i`, `B k`, and it is smaller than the upper bound by the last inequality. A small tilt of the view hides `B j` and changes nothing else.
+
+If `q j i = 1`, then the sides from the tip to `B k` and from `B i` to `A j` are parallel. No motion is strictly inward at the view itself. Tilt the view by a small `e`. Now `B i` is higher than the tip, and a motion with speeds of the size `e` across these two sides is strictly
+inward. -/
+def EdgeViewWithAFarCornerIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ W : Fin 3 → ℝ, (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) →
+      1 ≤ q j i → q i i < q j i → (1 - q j i) * (q k j + q k k) < (1 - q k i) * (q j j + q j k) →
+      ((q i j + q i k - q j j - q j k) * (q k i - q j i) < (q i i - q j i) * (q k j + q k k - q j j - q j k) ∨
+        (q i j + q i k - q j j - q j k) * (q k i - q j i) = (q i i - q j i) * (q k j + q k k - q j j - q j k) ∧ 0 < Matrix.det (Matrix.of q)) →
+      W j * q i j < W k * q i k → W j * q j j < W k * q j k →
+      (W k * q j k - W j * q j j) * (q j i - 1) * (W i * q i i ^ 2 + W j * q i j * (q i j + q i k - 1)) <
+        (W k * q i k - W j * q i j) * q i i * (W i * q j i * (q j i - 1) + W j * q j j * (q j j + q j k)) →
+      IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two parallel triangles with perpendicular sides.** The solid has the tip `0` with right angles, and the ends `p 0`, `p 1`, `p 2` of the edges at the tip. The numbers `c i` are positive with the sum 1, and they are proportional to `1 / ‖p i‖ ^ 2`. So `∑ i, c i • p i` is the point of the
+plane of `p 0`, `p 1`, `p 2` that is closest to the tip. There are three more vertices `A 0`, `A 1`, `A 2`, and their coordinates in the basis `p` are given by the `c i` and one more number `R`. The plane of the second triangle is parallel to the plane of the first one, and its distance from the
+tip is larger by the factor `1 + R`. Each side of the second triangle is parallel to an altitude of the first one, so it is perpendicular to one of its sides.
+
+If `1 ≤ R`, then the solid is locally Rupert. So there is a family with three parameters, not counting the size, and the lengths of the three edges at the tip can be different.
+
+An example has the edges `(30, 0, 0)`, `(0, 30, 0)`, `(0, 0, 30)` and the vertices `(11, 21, 31)`, `(31, 11, 21)`, `(21, 31, 11)`, with `c i = 1 / 3` and `R = 11 / 10`.
+
+Why: The sum of the three numbers `c i * (R + (1 - c i) / (c 0 * c 1 + c 1 * c 2 + c 2 * c 0))` is `R + 2`. So one of them is at least 1. For this `i`, use the view of `EdgeViewWithAFarCornerIsLocallyRupert`, with `j = i + 1` and `k = i + 2`. At this view the second triangle is seen from the side: Its
+three vertices are on a line of the screen, and `A i` and `A j` have the same height. The difference of the two sides of the last inequality is a product of positive numbers. -/
+def ParallelTrianglesWithPerpendicularSidesAreLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (c : Fin 3 → ℝ) (s R : ℝ), (∀ i j, i ≠ j → ⟪p i, p j⟫ = 0) → (∀ i, 0 < c i) → c 0 + c 1 + c 2 = 1 → 0 < s → (∀ i, c i * ‖p i‖ ^ 2 = s) → 1 ≤ R →
+    let L := 1 / (c 0 * c 1 + c 1 * c 2 + c 2 * c 0)
+    IsLocallyRupert (tipAndTwoTriangles p
+      ![![R * c 0, c 1 * (R + L * c 0), c 2 * (R + L * (1 - c 2))],
+        ![c 0 * (R + L * (1 - c 0)), R * c 1, c 2 * (R + L * c 1)],
+        ![c 0 * (R + L * c 2), c 1 * (R + L * (1 - c 1)), R * c 2]])
+
+end EdgeViewWithAFarCorner
+
 section LengthsAtTheTip
 
 open scoped RealInnerProductSpace
