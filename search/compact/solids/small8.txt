@@ -1,4 +1,4 @@
-# small8: 8 vertices, no symmetry (proof/Small8/SolidModel.lean).
+# small8: 8 vertices, no symmetry (proof/MinimalityExtra/Small8Robust.lean).
 symmetry none
 
 vertex -96 17 26

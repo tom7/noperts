@@ -132,7 +132,7 @@ public import MinimalityExtra.CurveSelection
 public import MinimalityExtra.SingularCurve
 public import MinimalityExtra.TarskiSeidenberg
 public import MinimalityExtra.IntegerSolid
-public import MinimalityExtra.Small8Robust
+public import CompactSmall8.Final
 public import MinimalityExtra.EightFaceNopert
 public import MinimalityExtra.CloseVertices
 public import MinimalityExtra.NearSix
@@ -1753,19 +1753,15 @@ info: 'MinimalityExtra.EightFaceNopert.nopertsWithEightFaces_of_farTables' depen
 -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EightFaceNopert.nopertsWithEightFaces_of_farTables
 
--- A robust Nopert with 8 vertices. Its hypothesis `Small8.FarTablesValid` is checked by the native program `checkSmall8Far`.
-/--
-info: 'MinimalityExtra.small8IsRobustNopert_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
+-- A robust Nopert with 8 vertices.
+/-- info: 'CompactSmall8.small8IsRobustNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms MinimalityExtra.small8IsRobustNopert_of_farTables
+#print axioms CompactSmall8.small8IsRobustNopert
 
--- Robust Noperts with every number of vertices from 8 on, from the same table.
-/--
-info: 'MinimalityExtra.robustNopertsFrom_eight_of_farTables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
+-- Robust Noperts with every number of vertices from 8 on.
+/-- info: 'CompactSmall8.robustNopertsFrom_eight' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms MinimalityExtra.robustNopertsFrom_eight_of_farTables
+#print axioms CompactSmall8.robustNopertsFrom_eight
 
 /-- info: 'MinimalityExtra.twoParallelFacesFromAboveIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelFacesFromAboveIsLocallyRupert
