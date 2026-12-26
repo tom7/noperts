@@ -2,7 +2,7 @@ module
 
 public import Minimality.Type29.WallCK
 public import Minimality.Type29.WallFar
-public import Minimality.Type29.WallHKClose
+public import Minimality.Type29.TieHK
 public import Minimality.Type29.PlanarS
 
 /-!
@@ -37,7 +37,7 @@ theorem wallE01_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
   intro hs hq
   have H := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
+  have hhk : N.h0 < N.h2 := TieHK.hk_lt N hN hD hq
   have hha := hA.ha (by linarith) hhk
   have hck := hCK hs hq
   have hE : ¬ Minimality.EdgeTie.LiveE01 N := (Minimality.EdgeStrata.no_edge_cell_live_of_nopert N hN hD).1

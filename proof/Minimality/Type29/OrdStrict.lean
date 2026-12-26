@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.WallHKClose
+public import Minimality.Type29.TieHK
 public import Minimality.Type29.WallE01
 
 /-!
@@ -413,7 +413,7 @@ theorem wallOrdS_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
   intro hs hq hJ
   have H := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
+  have hhk : N.h0 < N.h2 := TieHK.hk_lt N hN hD hq
   have hha := hA.ha (by linarith) hhk
   have hHM := hMH hs (by linarith) hhk
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩

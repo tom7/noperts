@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.WallHKClose
+public import Minimality.Type29.TieHK
 public import Minimality.Type29.G10Glue
 public import Minimality.Type29.WallQuadRow
 public import Minimality.Type29.WallTau
@@ -43,7 +43,7 @@ theorem parHyp_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (
   have hB : Branch N := ⟨hs1, hq, hJ, hm1ne⟩
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
   have h1 : N.h0 ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
+  have hhk : N.h0 < N.h2 := TieHK.hk_lt N hN hD hq
   have hha : N.h0 < -N.a0 := hA.ha (by linarith only [hq]) hhk
   obtain ⟨hgn1, hgn2⟩ := hGN hs1 hq hJ
   have hck : N.h2 < -N.a2 := by
@@ -111,7 +111,7 @@ theorem lt_one_false {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
   have LtN : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have h1 : N.h0 ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
+  have hhk : N.h0 < N.h2 := TieHK.hk_lt N hN hD hq
   have hha : N.h0 < -N.a0 := hA.ha (by linarith only [hq]) hhk
   have hgn1 := (hGN hs1 hq hJ).1
   have hHM : N.h2 * N.b0 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2 := by

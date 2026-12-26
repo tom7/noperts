@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type29.WallHKClose
+public import Minimality.Type29.TieHK
 public import Minimality.Type29.TieS1c
 public import Minimality.Type29.WallP3
 public import Minimality.Type29.WallS1J
@@ -47,7 +47,7 @@ theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert
     · exact hQ1 hs1
     · exact hWs.hq hs1
   have hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 := by linarith only [hqle]
-  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hI hD hq
+  have hhk : N.h0 < N.h2 := TieHK.hk_lt N hI hD hq
   by_cases hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2
   swap
   · -- J >= 0

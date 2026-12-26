@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.WallHKClose
+public import Minimality.Type29.TieHK
 public import Minimality.SVCLex
 public import MathlibSubset
 public import Minimality.Type29.ChamberGA
@@ -1018,7 +1018,7 @@ theorem wallPerpV_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD 
   have H : Cvx a b h c e k s t := cvx_of N hD.ha2 hD.hb0
   have L : Lt N a b h c e k s t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have h1 : h ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : h < k := WallHKClose.hk_lt N hN hD hq
+  have hhk : h < k := TieHK.hk_lt N hN hD hq
   have hha : h < a := hA.ha (by linarith) hhk
   have hHM : k * b + h * e < a * e + b * c := by
     have := hMH hs.le (by linarith) hhk; linarith [mul_comm b k]

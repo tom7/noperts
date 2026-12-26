@@ -1342,13 +1342,4 @@ theorem endgame' (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
     · exact endgame_tie N hN hOB ha2 hb0 L H hNn ht1 hg hhk hL h23 htie hF0
     · exact endgame N hN hOB ha2 hb0 L H hNn ht1 hg hhk hL h23 (Or.inr ⟨htie, hF0⟩)
 
-/-- The exchange row `DQ ≥ 0` with no tie guard. -/
-theorem dq_nonneg (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e))
-    (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k)
-    (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c))
-    (hF0 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h))) :
-    0 ≤ ⟪x 2 - x 3, QQ x h k⟫ :=
-  le_of_not_gt fun h23 => endgame' N hN hOB ha2 hb0 L H hNn ht1 hg hhk hL h23 (Or.inr hF0)
-
 end Minimality.H29.EndgameTie

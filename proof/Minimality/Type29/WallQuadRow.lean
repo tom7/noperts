@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type29.WallHKClose
+public import Minimality.Type29.TieHK
 public import Minimality.Type29.WallA185
 
 /-!
@@ -85,7 +85,7 @@ theorem wallQuadRow_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNop
   have H : Cvx a b h c e k s t := cvx_of N hD.ha2 hD.hb0
   have LtN : Lt N a b h c e k s t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have h1 : h ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : h < k := WallHKClose.hk_lt N hN hD hq
+  have hhk : h < k := TieHK.hk_lt N hN hD hq
   have hha : h < a := hA.ha (by linarith only [hq]) hhk
   obtain ⟨hgn1, hgn2⟩ := hGN hs1 hq hJ
   have hK_gt_h : h < k * a - h * c := (hK2S hs1 hq hJ hm1ne).1

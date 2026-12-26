@@ -117,6 +117,39 @@ structure Gram (x : Fin 7 → ℝ³) (R u d n m z : ℝ) : Prop where
   YZ : ⟪x 5 - x 1, x 3 - x 1⟫ = m
   ZZ : ⟪x 3 - x 1, x 3 - x 1⟫ = z
 
+/-- The products at the corner `x 6`. -/
+theorem Gram.corner {N : NF29 x} (L : Lt N a b h c e k s t) {R u d n m z : ℝ} (G : Gram x R u d n m z) :
+    ⟪x 3 - x 6, x 4 - x 6⟫ = (1 - s) * (n - s * R - t * u) - t * (m - s * u - t * d) ∧
+    ⟪x 3 - x 6, x 5 - x 6⟫ = -s * (n - s * R - t * u) + (1 - t) * (m - s * u - t * d) ∧
+    ⟪x 4 - x 6, x 5 - x 6⟫ = (1 - s) * ((1 - t) * u - s * R) - t * ((1 - t) * d - s * u) ∧
+    ⟪x 4 - x 6, x 4 - x 6⟫ = (1 - s) * ((1 - s) * R - t * u) - t * ((1 - s) * u - t * d) ∧
+    ⟪x 3 - x 6, x 3 - x 6⟫ = z - s * n - t * m - s * (n - s * R - t * u) - t * (m - s * u - t * d) := by
+  have e4 : x 4 - x 6 = (1 - s) • (x 4 - x 1) - t • (x 5 - x 1) := by rw [L.hs, L.ht, N.x1, N.x4, N.x5, N.x6]; simp only [nfP]; module
+  have e5 : x 5 - x 6 = (1 - t) • (x 5 - x 1) - s • (x 4 - x 1) := by rw [L.hs, L.ht, N.x1, N.x4, N.x5, N.x6]; simp only [nfP]; module
+  have e3 : x 3 - x 6 = (x 3 - x 1) - s • (x 4 - x 1) - t • (x 5 - x 1) := by
+    rw [L.hs, L.ht, N.x1, N.x3, N.x4, N.x5, N.x6]; simp only [nfP]; module
+  obtain ⟨h1, h2, h3, h4, h5, h6⟩ := G
+  rw [e3, e4, e5]
+  generalize x 4 - x 1 = X at *; generalize x 5 - x 1 = Y at *; generalize x 3 - x 1 = Z at *
+  simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, real_inner_comm X, real_inner_comm Y Z,
+    h1, h2, h3, h4, h5, h6]
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> ring
+
+/-- `x 4 - x 1` and `x 5 - x 1` are independent. -/
+theorem Gram.det_pos (N : NF29 x) {R u d n m z : ℝ} (G : Gram x R u d n m z) : 0 < d ∧ 0 < R * d - u * u := by
+  have hd : 0 < d := G.YY ▸ real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
+  have hW : d • (x 4 - x 1) - u • (x 5 - x 1) ≠ 0 := fun h => by
+    have h1 : ⟪(s0x_fac29 N.facets).N 1, d • (x 4 - x 1) - u • (x 5 - x 1)⟫ = 0 := by rw [h, inner_zero_right]
+    rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, facing_eq, facing_eq] at h1
+    simp [slk_015] at h1
+    exact h1.elim hd.ne' fun h => h.elim (fun h => (stageG_D2pos N).ne' (by rw [h]; ring)) N.hh0.ne'
+  refine ⟨hd, pos_of_mul_pos_right (a := d) ?_ hd.le⟩
+  have := real_inner_self_pos.2 hW
+  obtain ⟨h1, h2, h3, -, -, -⟩ := G
+  generalize x 4 - x 1 = X at *; generalize x 5 - x 1 = Y at *
+  simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, real_inner_comm X Y, h1, h2, h3] at this
+  linarith
+
 /-- The depths over `x 1` in a view with the values `A`, `B`, `C` on the frame. -/
 def dpA (a b h c e k s t A B C : ℝ) : Fin 7 → ℝ :=
   ![-a * A + b * B + h * C, 0, -c * A - e * B + k * C, C, A, B, s * A + t * B]
@@ -161,8 +194,7 @@ theorem rimG {N : NF29 x} (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (L : Lt N a b 
 
 /-- Proves the facings or the depths of `rimG`: every sign follows by linear arithmetic from the hypotheses and the given facts. -/
 macro "rim_lex" "[" ts:term,* "]" : tactic => `(tactic| (
-  simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq, List.isChain_cons_cons, List.isChain_singleton, and_true]
-  and_intros <;> simp only [ffp, dp, dpA, Matrix.cons_val, Fin.isValue] <;>
+  simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq, List.isChain_cons_cons, List.isChain_singleton, and_true] <;> and_intros <;> simp only [ffp, dp, dpA, Matrix.cons_val, Fin.isValue] <;>
   first
   | exact Or.inl (by linarith [$ts,*])
   | exact Or.inr ⟨by linarith [$ts,*], Or.inl (by linarith [$ts,*])⟩

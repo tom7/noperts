@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type29.WallHKClose
+public import Minimality.Type29.TieHK
 public import Minimality.Type29.ChamberB
 public import Minimality.Type29.WallM
 
@@ -85,7 +85,7 @@ theorem wallH4_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   intro hs hq hJ htie hne
   have H := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := WallHKClose.hk_lt N hN hD hq
+  have hhk : N.h0 < N.h2 := TieHK.hk_lt N hN hD hq
   have hb := (hB hs (by linarith) hhk hJ htie).1
   have hV : N.h0 * (1 + -N.a2 + -N.b2) - N.h2 * (1 + -N.a0 - N.b0) < 0 := by
     have := hD.hV

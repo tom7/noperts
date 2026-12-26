@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type29.WallHKClose
+public import Minimality.Type29.TieHK
 public import Minimality.Type29.G10Chain
 public import Minimality.Type29.G10LeanDefs
 public import Minimality.Type29.Transport
@@ -61,7 +61,7 @@ theorem fld_hhk (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Stag
     (hB : WallG10T.Branch N) : (parOf N).h < (parOf N).k := by
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  exact WallHKClose.hk_lt N hN hD hB.2.1
+  exact TieHK.hk_lt N hN hD hB.2.1
 
 theorem fld_hk1 (N : NF29 x) (hk : N.h2 < 1) : (parOf N).k < 1 := hk
 

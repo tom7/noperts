@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type29.WallHKClose
+public import Minimality.Type29.TieHK
 public import Minimality.Type29.Edge34C
 
 /-!
@@ -449,6 +449,6 @@ end geom
 
 theorem not_regionW5N_of {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert (univ.image x))
     (hD : StageGDomain N) : ¬ RegionW5N N := fun R =>
-  w5_false N hI hD.hOB hD.ha2 hD.hb0 (Minimality.SlabH0.h0_le_one N hI hD) (WallHKClose.hk_lt N hI hD R.hq) R
+  w5_false N hI hD.hOB hD.ha2 hD.hb0 (Minimality.SlabH0.h0_le_one N hI hD) (TieHK.hk_lt N hI hD R.hq) R
 
 end Minimality.H29.PRows
