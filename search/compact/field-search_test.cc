@@ -1,0 +1,72 @@
+#include "field-search.h"
+
+#include <array>
+#include <string_view>
+
+#include "ansi.h"
+#include "base/logging.h"
+#include "base/print.h"
+#include "chart-poly.h"
+#include "field-chart.h"
+#include "field-spec.h"
+
+static const FieldChart &Find(const FieldCharts &charts,
+                              std::string_view name) {
+  for (const FieldChart &chart : charts.charts) {
+    if (chart.name == name) return chart;
+  }
+  LOG(FATAL) << "No chart " << name;
+}
+
+// Whether the leaves are correct and no box is open.
+static bool Correct(const FieldCharts &charts, const FieldChart &chart,
+                    const FieldTree &tree, const ChartBox &box) {
+  switch (tree.kind) {
+  case FieldTree::Kind::SPLIT: {
+    const auto &[low, high] = box.Halves(tree.axis);
+    return Correct(charts, chart, tree.halves[0], low) &&
+      Correct(charts, chart, tree.halves[1], high);
+  }
+  case FieldTree::Kind::SKIP:
+    return FindRegion(charts.field, chart, box).has_value();
+  case FieldTree::Kind::LEAF:
+    return TestFieldLeaf(charts, chart, box, tree.witness);
+  case FieldTree::Kind::OPEN:
+    break;
+  }
+  return false;
+}
+
+static void TestSnubCube() {
+  const FieldCharts charts = ReadFieldSpec("charts/snub-cube.field");
+  // The curve of the ties is in the first one.
+  for (const std::string_view name : {"tie_xp", "one_xp", "corner_t"}) {
+    const FieldChart &chart = Find(charts, name);
+    FieldSearch search(charts, chart, 10);
+    const FieldTree tree = search.MakeTree();
+    CHECK(search.OpenBoxes().empty()) << name;
+    CHECK(search.NumPrograms() > 0);
+    CHECK(Correct(charts, chart, tree, chart.root)) << name;
+    CHECK(tree.Count(FieldTree::Kind::LEAF) > 0) << name;
+  }
+}
+
+static void TestLimit() {
+  // This one can't be closed at once.
+  const FieldCharts charts = ReadFieldSpec("charts/snub-cube.field");
+  const FieldChart &chart = Find(charts, "tie_xp");
+  FieldSearch search(charts, chart, 0);
+  CHECK(search.MakeTree().kind == FieldTree::Kind::OPEN);
+  CHECK(search.OpenBoxes().size() == 1);
+  CHECK(search.OpenBoxes()[0].lo == chart.root.lo);
+}
+
+int main(int argc, char **argv) {
+  ANSI::Init();
+
+  TestSnubCube();
+  TestLimit();
+
+  Print("OK\n");
+  return 0;
+}

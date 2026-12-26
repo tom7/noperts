@@ -71,6 +71,19 @@ coordinate where boxes are split: at 0, 1, -1 or 1/2, for instance as the border
 The trees depend a little on the scale of the vectors in `charts/*.txt`, since the solver of the linear programs has absolute tolerances. For vectors with large numbers
 there is `view_scale`.
 
+## Charts over a number field
+
+At a tie of two different shadows there can be a whole curve of poses that fit with contact, and there every inequality has to vanish exactly. So the vertices of the snub
+cube, which are irrational, have to be exact: elements of a number field. `field-chart.h` has the inequality of a leaf. These leaves only prove that no pose is a passage,
+and they allow other fits with contact.
+
+* `field-spec.h` explains the format of `charts/*.field`, which define the charts; `field-certificate.h` explains the format of the certificates.
+* `field-main.cc` The main program (`./field-charts.exe`). `field-search.h` finds the tree of a chart, `field-leaf.h` finds a witness for a box. `field-poly.h`
+  Polynomials over the field.
+* `field-verify.cc` checks a certificate again, without code from the search. It doesn't check that the charts cover a region; only the proof in Lean does.
+* `field-pack.h`, `field-lean.cc` write a certificate for Lean, in the format of `FieldTree.lean`.
+* `snub-cube.sh` finds everything for the snub cube again, and writes the files for Lean.
+
 ## Lean files
 
 ```sh

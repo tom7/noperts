@@ -1,6 +1,6 @@
 module
 
-public import CompactSnubCube.Tie
+public import Compact.FieldForm
 public import Compact.IcosahedralFull
 
 @[expose] public section
@@ -19,7 +19,7 @@ for `N = 1`. In `Tube.chart` the quaternion is a product `(1 + d₁ e₁ + d₂ 
 
 namespace CompactDeltoidalHexecontahedron
 
-open Compact Compact.Field Compact.Local CompactSnubCube
+open Compact Compact.Field Compact.Local
 open scoped Matrix
 
 local notation "φ" => Compact.golden
@@ -47,7 +47,7 @@ instance : Nonempty (Fin points.length) := ⟨⟨0, by decide⟩⟩
 /-! ### Polynomials -/
 
 /-- A sum of monomials, times an element of the field. -/
-def times (l : List Mono) (a : Elt) : List FTerm := l.map fun m => ⟨m.e, (m.c * a.1, m.c * a.2.1, m.c * a.2.2)⟩
+def scale (l : List Mono) (a : Elt) : List FTerm := l.map fun m => ⟨m.e, (m.c * a.1, m.c * a.2.1, m.c * a.2.2)⟩
 /-- A product. -/
 def mul (l l' : List Mono) : List Mono := l.flatMap fun m => l'.map fun m' => ⟨m.c * m'.c, m.e.add m'.e⟩
 def mulF (l : List Mono) (l' : List FTerm) : List FTerm := l.flatMap fun m => l'.map fun t => ⟨m.e.add t.e, (m.c * t.a.1, m.c * t.a.2.1, m.c * t.a.2.2)⟩
@@ -55,7 +55,7 @@ def mulF (l : List Mono) (l' : List FTerm) : List FTerm := l.flatMap fun m => l'
 def int (k : ℤ) : List Mono := [⟨k, ⟨0, 0, 0, 0, 0⟩⟩]
 
 /-- A coordinate of a sum of vectors. -/
-def comb (i : ℕ) (l : List (List Mono × Field.Pt)) : List FTerm := l.flatMap fun x => times x.1 (match i with | 0 => x.2.1 | 1 => x.2.2.1 | _ => x.2.2.2)
+def comb (i : ℕ) (l : List (List Mono × Field.Pt)) : List FTerm := l.flatMap fun x => scale x.1 (match i with | 0 => x.2.1 | 1 => x.2.2.1 | _ => x.2.2.2)
 
 section
 variable {θ : ℝ} {x : V5 ℝ}
@@ -63,16 +63,11 @@ variable {θ : ℝ} {x : V5 ℝ}
 theorem mon_add (d e : Deg) : mon x (d.add e) = mon x d * mon x e := by
   simp only [mon, Deg.add, Nat.add_eq, pow_add]; ring
 
-theorem evR_append (l l' : List FTerm) : evR θ x (l ++ l') = evR θ x l + evR θ x l' := by
+theorem evR_scale (l : List Mono) (a : Elt) : evR θ x (scale l a) = sumR l x * a.val θ := by
   induction l with
-  | nil => simp [evR]
-  | cons t l ih => simp only [List.cons_append, evR, ih, add_assoc]
-
-theorem evR_times (l : List Mono) (a : Elt) : evR θ x (times l a) = sumR l x * a.val θ := by
-  induction l with
-  | nil => simp [times, evR, sumR]
+  | nil => simp [scale, evR, sumR]
   | cons m l ih =>
-    simp only [times, sumR, List.map_cons, evR, List.sum_cons] at ih ⊢
+    simp only [scale, sumR, List.map_cons, evR, List.sum_cons] at ih ⊢
     rw [ih]; simp only [Mono.val, Elt.val]; push_cast; ring
 
 theorem evR_mulF (l : List Mono) (l' : List FTerm) : evR θ x (mulF l l') = sumR l x * evR θ x l' := by
@@ -110,7 +105,7 @@ theorem evR_comb (l : List (List Mono × Field.Pt)) : ![evR θ x (comb 0 l), evR
   | nil => funext i; fin_cases i <;> simp [comb, combR, evR]
   | cons y l ih =>
     have h := fun i => congrFun ih i
-    simp only [comb, combR, List.flatMap_cons, evR_append, evR_times, List.map_cons, List.sum_cons] at h ⊢
+    simp only [comb, combR, List.flatMap_cons, evR_append, evR_scale, List.map_cons, List.sum_cons] at h ⊢
     funext i
     have := h i
     fin_cases i <;> simp [Pt.val] at this ⊢ <;> rw [this]
@@ -210,15 +205,15 @@ def base (f : Frame) (v0 : ℕ) (w1 w2 : List Mono) (q : List FTerm) (u : List (
 /-- A chart. The lists are `v₀ W₁`, `v₀ W₂`, `r₀ a₁`, `r₀ a₂` and `r₀ a₃`. -/
 def Frame.chart (f : Frame) (v0 r0 : ℕ) (w1 w2 a1 a2 a3 : List Mono) (S : Dims) (regs : List (List (List FTerm)) := []) (mir : Option Field.Pt := none)
     (dv : Deg := ⟨0, 0, 0, 0, 0⟩) : Field.Chart :=
-  base f v0 w1 w2 (times (int (f.ku * r0)) (1, 0, 0)) [(a1, f.e1), (a2, f.e2), (a3, f.e3)] S regs mir dv
+  base f v0 w1 w2 (scale (int (f.ku * r0)) (1, 0, 0)) [(a1, f.e1), (a2, f.e2), (a3, f.e3)] S regs mir dv
 
 /-- The inequalities of the tube, for a pose with `N = 1`: `0 ≤ 3 / 8 W₁ - W₂`, `|D₁| ≤ 16 W₁² D₀`, `|D₂| ≤ 5 / 16 W₁ D₀` and `|D₃| ≤ 5 / 16 W₁ D₀`, times integers. -/
 def tubeRegion (v0 r0 : ℕ) (w1 w2 a1 a2 a3 : List Mono) : List (List FTerm) :=
-  let D0 := times (int (v0 * r0)) (1, 0, 0) ++ times (mul w2 a2) (3, 4, 0) ++ times (mul w1 a3) (4, 4, 0)
-  let D1 := times (mul (int v0) a1) (11, 0, 0) ++ times (mul w1 a2) (24, 38, 0) ++ times (mul w2 a3) (-24, -38, 0)
-  let D2 := times (mul (int v0) a2) (1, 0, 0) ++ times (mul (int r0) w2) (-1, 0, 0) ++ times (mul w1 a1) (-24, 14, 0)
-  let D3 := times (mul (int v0) a3) (2, 0, 0) ++ times (mul (int r0) w1) (-2, 0, 0) ++ times (mul w2 a1) (17, -9, 0)
-  [times w1 (3, 0, 0) ++ times w2 (-8, 0, 0),
+  let D0 := scale (int (v0 * r0)) (1, 0, 0) ++ scale (mul w2 a2) (3, 4, 0) ++ scale (mul w1 a3) (4, 4, 0)
+  let D1 := scale (mul (int v0) a1) (11, 0, 0) ++ scale (mul w1 a2) (24, 38, 0) ++ scale (mul w2 a3) (-24, -38, 0)
+  let D2 := scale (mul (int v0) a2) (1, 0, 0) ++ scale (mul (int r0) w2) (-1, 0, 0) ++ scale (mul w1 a1) (-24, 14, 0)
+  let D3 := scale (mul (int v0) a3) (2, 0, 0) ++ scale (mul (int r0) w1) (-2, 0, 0) ++ scale (mul w2 a1) (17, -9, 0)
+  [scale w1 (3, 0, 0) ++ scale w2 (-8, 0, 0),
    mulF (mul (int 176) (mul w1 w1)) D0 ++ mulF (int (-(v0 * v0))) D1, mulF (mul (int 176) (mul w1 w1)) D0 ++ mulF (int (v0 * v0)) D1,
    mulF (mul (int 5) w1) D0 ++ mulF (int (-(16 * v0))) D2, mulF (mul (int 5) w1) D0 ++ mulF (int (16 * v0)) D2,
    mulF (mul (int 5) w1) D0 ++ mulF (int (-(8 * v0))) D3, mulF (mul (int 5) w1) D0 ++ mulF (int (8 * v0)) D3]
@@ -233,7 +228,7 @@ def M.chart (v0 r0 : ℕ) (w1 w2 a1 a2 a3 : List Mono) (S : Dims) : Field.Chart 
 
 /-- The charts for the poses with the quaternion `(1 + d₁ e₁ + d₂ e₂ + d₃ e₃) (1 + W₁ e₃ + W₂ e₂)`. The lists are `v₀ W₁`, `v₀ W₂`, `r₀ d₁`, `r₀ d₂` and `r₀ d₃`. -/
 def Tube.chart (v0 r0 : ℕ) (w1 w2 d1 d2 d3 : List Mono) (S : Dims) : Field.Chart :=
-  base tie v0 w1 w2 (times (int (2 * v0 * r0)) (1, 0, 0) ++ times (mul w2 d2) (-6, -8, 0) ++ times (mul w1 d3) (-8, -8, 0))
+  base tie v0 w1 w2 (scale (int (2 * v0 * r0)) (1, 0, 0) ++ scale (mul w2 d2) (-6, -8, 0) ++ scale (mul w1 d3) (-8, -8, 0))
     [(mul (int v0) d1, tie.e1), (mul (int v0) d2, tie.e2), (mul (int v0) d3, tie.e3), (mul (int r0) w2, tie.e2), (mul (int r0) w1, tie.e3),
      (mul (mul (int (-1)) w2) d1, tie.b3), (mul (mul (int (-1)) w1) d1, tie.b2), (mul w1 d2, ((-6, -8, 0), (-2, -2, 0), (0, -2, 0))), (mul w2 d3, ((6, 8, 0), (2, 2, 0), (0, 2, 0)))] S
 
@@ -268,7 +263,7 @@ theorem Frame.chart_noPassage {f : Frame} {regs : List (List (List FTerm))} {mir
   have hk : (f.kn : ℝ) ≠ 0 := by exact_mod_cast hf.1.ne'
   have hk' : (f.ku : ℝ) ≠ 0 := by exact_mod_cast hf.2.ne'
   have hn : (f.chart v0 r0 w1 w2 a1 a2 a3 S regs mir dv).nR φ x = ((f.kn : ℝ) * v0) • f.view 1 (sumR w1 x / v0) (sumR w2 x / v0) := base_nR hf.1 hv
-  have hq : (f.chart v0 r0 w1 w2 a1 a2 a3 S regs mir dv).qR φ x = ((f.ku : ℝ) * r0) * 1 := (evR_times _ _).trans (by rw [sumR_int]; simp [Elt.val])
+  have hq : (f.chart v0 r0 w1 w2 a1 a2 a3 S regs mir dv).qR φ x = ((f.ku : ℝ) * r0) * 1 := (evR_scale _ _).trans (by rw [sumR_int]; simp [Elt.val])
   have hu : (f.chart v0 r0 w1 w2 a1 a2 a3 S regs mir dv).uR φ x = ((f.ku : ℝ) * r0) • f.rot (sumR a1 x / r0) (sumR a2 x / r0) (sumR a3 x / r0) := by
     refine base_uR.trans ?_
     simp only [combR, rot, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
@@ -293,7 +288,7 @@ theorem Tube.chart_noPassage (h : (Tube.chart v0 r0 w1 w2 a1 a2 a3 S).Ok lo hi) 
   rw [div_eq_iff hr'] at e3 e4 e5
   have hq : (Tube.chart v0 r0 w1 w2 a1 a2 a3 S).qR φ x = (2 * v0 * r0) * (1 - E2 * (W2 * d2) - E3 * (W1 * d3)) := by
     show evR φ x (_ ++ _ ++ _) = _
-    simp only [evR_append, evR_times, sumR_int, sumR_mul, Elt.val, e1, e2, e4, e5, E2, E3]
+    simp only [evR_append, evR_scale, sumR_int, sumR_mul, Elt.val, e1, e2, e4, e5, E2, E3]
     push_cast; ring
   have hu : (Tube.chart v0 r0 w1 w2 a1 a2 a3 S).uR φ x =
       (2 * v0 * r0 : ℝ) • tie.rot (d1 + k1 * (W1 * d2 - W2 * d3)) (d2 + W2 - k2 * (W1 * d1)) (d3 + W1 + k3 * (W2 * d1)) := by

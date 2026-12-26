@@ -195,13 +195,14 @@ theorem tribonacci_is {θ : ℝ} (h : θ ^ 3 = θ ^ 2 + θ + 1) : tribonacci.Is 
   k1 := by decide
   k2 := by decide
 
-/-- The field of the golden ratio. The equation is that of `θ² = 1 + θ`, times `θ + 1`; the corners are in the plane where `θ² = 1 + θ`. -/
+/-- The field of the golden ratio. The equation is that of `θ² = 1 + θ`, times `θ + 1`; the corners are in the plane where `θ² = 1 + θ`.
+They are close together, at 377 / 233 and 610 / 377, since the vertices of some solids have large conjugates. -/
 def golden : Fld where
   r0 := 1
   r1 := 2
   r2 := 0
   k := 7
-  corners := [(1000, 1608, 2608), (1000, 1628, 2628)]
+  corners := [(233, 377, 610), (377, 610, 987)]
 
 theorem golden_is {θ : ℝ} (h : θ ^ 2 = θ + 1) (h1 : 0 < θ) : golden.Is θ where
   eq := by simp only [golden]; push_cast; linear_combination (θ + 1) * h
@@ -209,10 +210,9 @@ theorem golden_is {θ : ℝ} (h : θ ^ 2 = θ + 1) (h1 : 0 < θ) : golden.Is θ 
     simp only [golden, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true] at H
     push_cast at H
     obtain ⟨h2, h3⟩ := H
-    have l : 1.608 < θ := by nlinarith
-    have u : θ < 1.628 := by nlinarith
-    have := add_nonneg (mul_nonneg (sub_nonneg.mpr u.le) h2) (mul_nonneg (sub_nonneg.mpr l.le) h3)
-    refine nonneg_of_mul_nonneg_right (b := a + b * θ + c * θ ^ 2) (a := 20) (this.trans_eq ?_) (by norm_num)
+    have l : 0 ≤ 233 * θ - 377 := by nlinarith
+    have u : 0 ≤ 610 - 377 * θ := by nlinarith
+    refine (add_nonneg (mul_nonneg u h2) (mul_nonneg l h3)).trans_eq ?_
     rw [h]; ring
   k0 := by decide
   k1 := by decide
