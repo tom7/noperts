@@ -38,6 +38,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms CompactSnubCube.isNopert
 #assert_standard_axioms CompactSnubCube.curve_of_noperts
 #assert_standard_axioms CompactNopert231.isNopert
+#assert_standard_axioms CompactNopert231.isNopert_nopert231
 #assert_standard_axioms seven_le_card_of_isNopert
 #assert_standard_axioms anySevenVertexNopertIsSimplicial
 #assert_standard_axioms minimalNopert

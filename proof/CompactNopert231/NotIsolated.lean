@@ -8,111 +8,68 @@ public import Pipeline.Similar
 /-!
 # Nopert #231 is not an isolated nopert
 
-Scale the seed `0` by `1 + t`: the distances between its copies grow, those between the copies of seed `1`
-stay.
+Multiply seed 0 by `1 + t`: the distances between its images grow, those between the images of seed 1 stay. So the solid is not similar to the old one, but as long as the seeds are near the table, it is a
+nopert.
 -/
 
 namespace CompactNopert231
 
-open Noperts Nopert231 Filter
-open Noperts.Pipeline hiding VertexIndex SeedIndex rationalVertex
+open Nopert231 Filter Real
 open scoped Topology
 
-/-- The rational vertices are within `3.5 · 10⁻¹⁶` of the tight rotations of the seeds. -/
-theorem rationalVertices_tight_sq_close_strict : ∀ i : Fin (5 * 4),
-    (rationalVertices i 0 - tightVertex Nopert231.seedVertex i 0) ^ 2 +
-    (rationalVertices i 1 - tightVertex Nopert231.seedVertex i 1) ^ 2 +
-    (rationalVertices i 2 - tightVertex Nopert231.seedVertex i 2) ^ 2 ≤
-      (35 / 10^17 : ℚ) ^ 2 := by
-  decide +kernel
-
-/-- The exact model is strictly inside the ball of models. -/
-theorem exactModel_strict (i : VertexIndex) :
-    ‖exactModel.vertex i - toR3 (rationalVertex i)‖ < (modelErrorQ : ℝ) := by
-  have h1 := tightVertex_exact_close Nopert231.seedVertex (fun t => by exact_mod_cast seedVertex_xy_sq_le_one t) (show Fin (5 * 4) from i)
-  have h2 : ‖toR3 (tightVertex Nopert231.seedVertex (show Fin (5 * 4) from i)) - toR3 (rationalVertex i)‖ ≤ 35 / 10 ^ 17 := by
-    have h := (Rat.cast_le (K := ℝ)).mpr (rationalVertices_tight_sq_close_strict i)
-    push_cast at h
-    refine (sq_le_sq₀ (norm_nonneg _) (by norm_num)).mp ?_
-    rw [EuclideanSpace.norm_sq_eq, Fin.sum_univ_three]
-    simp only [toR3, PiLp.sub_apply, Real.norm_eq_abs, sq_abs]
-    change (_ - (rationalVertices i 0 : ℝ)) ^ 2 + (_ - (rationalVertices i 1 : ℝ)) ^ 2 +
-      (_ - (rationalVertices i 2 : ℝ)) ^ 2 ≤ _
-    simp only [sub_sq_comm _ (rationalVertices i _ : ℝ)]
-    exact h
-  have h3 : exactModel.vertex i =
-      (fivefoldRotation (fivefoldOrbit (show Fin (5 * 4) from i))).toEuclideanLin
-        (toR3 (Nopert231.seedVertex (fivefoldSeed (show Fin (5 * 4) from i)))) := by
-    rw [exactModel_vertex, exactVertex, symmetryMatrix_eq_fivefoldRotation]
-    rfl
-  have h4 := norm_sub_le_norm_sub_add_norm_sub (exactModel.vertex i) (toR3 (tightVertex Nopert231.seedVertex (show Fin (5 * 4) from i)))
-    (toR3 (rationalVertex i))
-  rw [norm_sub_rev] at h1
-  rw [← h3] at h1
-  have : (modelErrorQ : ℝ) = 6 / 10 ^ 16 := by rw [modelErrorQ_value]; norm_num
-  linarith
-
-/-- The motion of the exact model: the copies of seed `0` are scaled by `1 + t`. -/
-noncomputable def motion (i : VertexIndex) : ℝ³ := if i.val % 4 = 0 then exactModel.vertex i else 0
-
-theorem eventually_model : ∀ᶠ t : ℝ in 𝓝[>] 0,
-    ∃ Q : C5Model, Q.verts = Finset.univ.image fun i => exactModel.vertex i + t • motion i := by
-  have key : ∀ t : ℝ, ∀ i : VertexIndex, (symmetryMatrix (orbitIndex i)).toEuclideanLin
-      ((if (seedIndex i).val = 0 then 1 + t else 1) • exactModel.seed (seedIndex i)) =
-      exactModel.vertex i + t • motion i := by
-    intro t i
-    have e : (seedIndex i).val = i.val % 4 := rfl
-    rw [map_smul, motion, e]
-    change _ • exactModel.vertex i = _
-    split <;> module
-  have h : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ i, ‖exactModel.vertex i + t • motion i - toR3 (rationalVertex i)‖ <
-      (modelErrorQ : ℝ) := by
-    refine eventually_all.mpr fun i => ?_
-    have hl := (tendsto_pi_nhds.mp (tendsto_line exactModel.vertex motion) i).sub_const (toR3 (rationalVertex i))
-    exact hl.norm.eventually_lt_const (exactModel_strict i)
-  filter_upwards [h] with t ht
-  let Q : C5Model :=
-    { seed := fun s => (if s.val = 0 then 1 + t else 1) • exactModel.seed s
-      close := fun i => by rw [key]; exact (ht i).le }
-  refine ⟨Q, Finset.image_congr fun i _ => ?_⟩
-  exact key t i
-
-theorem exactModel_ne (a b : VertexIndex) (h : 1 / 1000 < |rationalVertices a 0 - rationalVertices b 0|) :
-    exactModel.vertex a ≠ exactModel.vertex b := by
+/-- A point that isn't on the axis moves when it is turned. -/
+theorem turn_one_ne {p : ℝ³} (h : p 0 ≠ 0) : turn 0 p ≠ turn 1 p := by
   intro e
-  have h1 := (PiLp.norm_apply_le (exactModel.vertex a - toR3 (rationalVertex a)) 0).trans
-    (exactModel.vertex_close_model a)
-  have h2 := (PiLp.norm_apply_le (exactModel.vertex b - toR3 (rationalVertex b)) 0).trans
-    (exactModel.vertex_close_model b)
-  have he : (modelErrorQ : ℝ) = 6 / 10 ^ 16 := by rw [modelErrorQ_value]; norm_num
-  simp only [toR3, PiLp.sub_apply, Real.norm_eq_abs, he, e] at h1 h2
-  have h3 := (Rat.cast_lt (K := ℝ)).mpr h
-  push_cast at h3
-  have h4 := abs_sub_le (rationalVertices a 0 : ℝ) (exactModel.vertex b 0) (rationalVertices b 0 : ℝ)
-  rw [abs_sub_comm] at h1
-  change _ ≤ _ at h1 h2
-  change |exactModel.vertex b 0 - (rationalVertices b 0 : ℝ)| ≤ _ at h2
-  change |(rationalVertices a 0 : ℝ) - exactModel.vertex b 0| ≤ _ at h1
-  linarith
+  have e0 := congrArg (· 0) e
+  have e1 := congrArg (· 1) e
+  simp [turn] at e0 e1
+  have hs := sin72_pos
+  have hc := Real.sin_sq_add_cos_sq (2 * π / 5)
+  have : p 0 * ((1 - cos (2 * π / 5)) ^ 2 + sin (2 * π / 5) ^ 2) = 0 := by
+    linear_combination (1 - cos (2 * π / 5)) * e0 - sin (2 * π / 5) * e1
+  exact h ((mul_eq_zero.mp this).resolve_right (by positivity))
 
-/-- **Nopert #231 is not an isolated nopert.** Within every `ε` of the exact
-model (vertex by vertex) there are noperts that are not similar to it. -/
+/-- **None of the solids near #231 is an isolated nopert**: within every `ε` of it, vertex by vertex, there are noperts that are not similar to it. -/
+theorem not_isolated_near {s : Fin 4 → ℝ³} (hs : ∀ j i, |s j i - seedVertex j i| < 1 / 10 ^ 13) {ε : ℝ} (hε : 0 < ε) :
+    ∃ v' : Fin 5 × Fin 4 → ℝ³, IsNopert (Finset.univ.image v') ∧ (∀ i, dist (v' i) (turn i.1 (s i.2)) < ε) ∧
+      ¬ Noperts.Similar (Finset.univ.image v') (verts s) := by
+  have x0 : s 0 0 ≠ 0 := fun h => by
+    have := abs_lt.mp (hs 0 0)
+    rw [h] at this
+    simp only [seedVertex, Matrix.cons_val] at this
+    push_cast at this
+    linarith [this.1]
+  have x1 : s 1 0 ≠ 0 := fun h => by
+    have := abs_lt.mp (hs 1 0)
+    rw [h] at this
+    simp only [seedVertex, Matrix.cons_val] at this
+    push_cast at this
+    linarith [this.2]
+  let u : Fin 5 × Fin 4 → ℝ³ := fun i => if i.2 = 0 then turn i.1 (s i.2) else 0
+  refine Noperts.exists_nopert_not_similar_near (fun i : Fin 5 × Fin 4 => turn i.1 (s i.2)) u (0, 0) (1, 0) (0, 1) (1, 1) (turn_one_ne x1) (by simp [u]) (by simpa [u] using turn_one_ne x0)
+    (isNopert fun j i => (hs j i).le).1 ?_ hε
+  -- the seeds with the factor
+  let s' : ℝ → Fin 4 → ℝ³ := fun t j => s j + t • if j = 0 then s j else 0
+  have h : ∀ᶠ t : ℝ in 𝓝[>] 0, ∀ j i, |s' t j i - seedVertex j i| < 1 / 10 ^ 13 := by
+    refine eventually_all.mpr fun j => eventually_all.mpr fun i => nhdsWithin_le_nhds ?_
+    have hc : Continuous fun t : ℝ => |s' t j i - seedVertex j i| := by
+      simp only [s', PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]
+      fun_prop
+    exact (hc.tendsto 0).eventually_lt_const (by simpa [s'] using hs j i)
+  filter_upwards [h] with t ht
+  have e : verts (s' t) = Finset.univ.image fun i : Fin 5 × Fin 4 => turn i.1 (s i.2) + t • u i := by
+    refine Finset.image_congr fun i _ => ?_
+    simp only [s', u]
+    split
+    · ext m; fin_cases m <;> simp [turn] <;> ring
+    · simp
+  exact e ▸ (isNopert fun j i => (ht j i).le).2
+
+/-- **Nopert #231 is not an isolated nopert.** Within every `ε` of #231 (vertex by vertex) there are noperts that are not similar to it. -/
 theorem not_isolated {ε : ℝ} (hε : 0 < ε) :
-    ∃ v' : VertexIndex → ℝ³, IsNopert (Finset.univ.image v') ∧ (∀ i, dist (v' i) (exactModel.vertex i) < ε) ∧
-      ¬ Similar (Finset.univ.image v') exactVerts := by
-  rw [← exactModel_verts]
-  have a : exactModel.vertex 0 ≠ exactModel.vertex 4 := exactModel_ne 0 4 (by decide +kernel)
-  have b : exactModel.vertex 1 ≠ exactModel.vertex 5 := exactModel_ne 1 5 (by decide +kernel)
-  refine exists_nopert_not_similar_near exactModel.vertex motion 0 4 1 5 b ?_ ?_ (isNopert exactModel).1
-    ?_ hε
-  · simp only [motion]
-    rw [ite_eq_right (by decide), ite_eq_right (by decide)]
-  · simp only [motion]
-    rw [ite_eq_left (by decide), ite_eq_left (by decide)]
-    exact a
-  · filter_upwards [eventually_model] with t ht
-    obtain ⟨Q, hQ⟩ := ht
-    exact hQ ▸ (isNopert Q).2
+    ∃ v' : Fin 5 × Fin 4 → ℝ³, IsNopert (Finset.univ.image v') ∧ (∀ i, dist (v' i) (turn i.1 (seed i.2)) < ε) ∧
+      ¬ Noperts.Similar (Finset.univ.image v') nopert231 :=
+  not_isolated_near (fun j i => (seed_close j i).trans_lt (by norm_num)) hε
 
 end CompactNopert231
 
