@@ -133,6 +133,11 @@ globs = ["CompactSnubDodecahedron.+"]
 name = "CompactPentagonalHexecontahedron"
 globs = ["CompactPentagonalHexecontahedron.+"]
 
+# Optional, and not in the default targets: a compact kernel-checked proof that the snub cube is a nopert. The certificates are made by search/compact.
+[[lean_lib]]
+name = "CompactSnubCube"
+globs = ["CompactSnubCube.+"]
+
 [[lean_lib]]
 name = "CompactSeptopertM12"
 globs = ["CompactSeptopertM12.+"]
