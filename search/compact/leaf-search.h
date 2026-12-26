@@ -25,6 +25,8 @@ class LeafSearch {
     // Useful to compare boxes.
     double margin = 0.0;
     std::optional<Witness> witness;
+    // There is no margin, because the linear program couldn't be solved.
+    bool solver_failed = false;
   };
 
   // Tries to close the box. If only_close is true, any witness will do, which
@@ -37,6 +39,7 @@ class LeafSearch {
   Witness Improve(const Box &box, const Witness &witness);
 
   int64_t NumPrograms() const { return lp.NumSolved(); }
+  int64_t NumFailedPrograms() const { return lp.NumFailed(); }
   int64_t NumTests() const { return num_tests; }
 
  private:
@@ -46,6 +49,7 @@ class LeafSearch {
   };
 
   void SetBox(const Box &box);
+  Result TryClose(const Box &box, bool only_close);
 
   // The solution times the scale, rounded; for the vertices of the mask. The
   // sum is made 0 with the vertex `balance`. Fails if the numbers are too

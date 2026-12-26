@@ -39,18 +39,18 @@ static constexpr int MAX_CANDIDATES = 9;
 // that can be removed, without comparing all of them.
 static constexpr int LARGE_SUPPORT = 7;
 
+static bool IsSmall(const Box &box) {
+  for (const Interval &side : box.side) {
+    if (side.hi - side.lo > UNIT / 512) return false;
+  }
+  return true;
+}
+
 static bool CanBeSplit(const Box &box) {
   for (const Interval &side : box.side) {
     if (side.hi - side.lo > 1) return true;
   }
   return false;
-}
-
-static bool IsSmall(const Box &box) {
-  for (const Interval &side : box.side) {
-    if (side.hi - side.lo > UNIT / 128) return false;
-  }
-  return true;
 }
 
 LeafSearch::LeafSearch(const Solid &solid) : solid(solid), lp(solid) {}
@@ -233,12 +233,12 @@ void LeafSearch::RemoveVertices(bool with_multipliers,
 
 std::optional<Witness> LeafSearch::TryHard(bool with_multipliers) {
   static constexpr int NUM_SCALES = 3000;
+  SetBox(Box{box});
   for (bool all_lists : {false, true}) {
     if (all_lists) {
       if (solid.other_lists.empty()) break;
       lp.UseAllLists();
     }
-    lp.UseAllShadowCorners();
 
     VertexSet support = lp.RelevantVertices();
     while (NumVerticesIn(support) > 2) {
@@ -278,26 +278,29 @@ std::optional<Witness> LeafSearch::TryHard(bool with_multipliers) {
 }
 
 LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
+  Result result = TryClose(new_box, only_close);
+  if (!result.witness.has_value() && !CanBeSplit(box)) {
+    result.witness = TryHard(false);
+    if (!result.witness.has_value() && lp.HasMultipliers()) {
+      result.witness = TryHard(true);
+    }
+  }
+  return result;
+}
+
+LeafSearch::Result LeafSearch::TryClose(const Box &new_box, bool only_close) {
   SetBox(new_box);
   Result result;
 
   const bool multipliers = lp.HasMultipliers();
   LeafSolution solution;
-  if (!lp.Solve(lp.RelevantVertices(), multipliers, -1e9, &solution)) {
+  if (!lp.SolveRelevant(multipliers, -1e9, &solution)) {
     // With bounds for the coordinates, there are fewer numerical problems.
     lp.SetLargestCoordinate(0.5);
-    if (!lp.Solve(lp.RelevantVertices(), multipliers, -1e9, &solution)) {
+    if (!lp.SolveRelevant(multipliers, -1e9, &solution)) {
+      result.solver_failed = true;
       result.margin = -1.0;
       return result;
-    }
-  }
-  // For large boxes this isn't worth the time.
-  if (solution.margin <= MIN_MARGIN && IsSmall(box) &&
-      lp.UseAllShadowCorners()) {
-    lp.SetLargestCoordinate(0.5);
-    LeafSolution better;
-    if (lp.Solve(lp.RelevantVertices(), multipliers, MIN_MARGIN, &better)) {
-      solution = std::move(better);
     }
   }
   result.margin = solution.margin;
@@ -311,20 +314,21 @@ LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
     if (best.witness.has_value()) break;
     lp.SetLargestCoordinate(largest);
     LeafSolution smaller;
-    if (!lp.Solve(lp.RelevantVertices(), multipliers, MIN_MARGIN, &smaller)) {
+    if (!lp.SolveRelevant(multipliers, MIN_MARGIN, &smaller)) {
       break;
     }
     solution = std::move(smaller);
     RoundSimply(solution, &best);
   }
-  // Perhaps the witness was only wrong for the other lists of vertices.
-  if (!best.witness.has_value() && !solid.other_lists.empty()) {
+  // Perhaps the witness was only wrong for the other lists of vertices. They
+  // are close together, so this only happens in small boxes.
+  if (!best.witness.has_value() && !solid.other_lists.empty() &&
+      IsSmall(box)) {
     lp.UseAllLists();
-    lp.UseAllShadowCorners();
     for (double largest : {1e9, 0.5, 0.1}) {
       lp.SetLargestCoordinate(largest);
       LeafSolution all;
-      if (!lp.Solve(lp.RelevantVertices(), multipliers, MIN_MARGIN, &all) ||
+      if (!lp.SolveRelevant(multipliers, MIN_MARGIN, &all) ||
           !(all.margin < MAX_MARGIN)) {
         continue;
       }
@@ -343,7 +347,7 @@ LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
   Best small;
   if (multipliers) {
     LeafSolution without;
-    if (lp.Solve(lp.RelevantVertices(), false, MIN_MARGIN, &without) &&
+    if (lp.SolveRelevant(false, MIN_MARGIN, &without) &&
         without.margin < MAX_MARGIN) {
       RemoveVertices(false, without, &small);
     }
@@ -352,9 +356,6 @@ LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
     RemoveVertices(multipliers, solution, &small);
   }
   if (small.witness.has_value()) Consider(small.witness.value(), &best);
-  if (!best.witness.has_value() && !CanBeSplit(box)) {
-    best.witness = TryHard(multipliers);
-  }
   result.witness = best.witness;
   return result;
 }
@@ -408,7 +409,7 @@ void LeafSearch::TryAllSupports(bool with_multipliers, Best *best) {
 
 void LeafSearch::TrySmallSupports(bool with_multipliers, Best *best) {
   LeafSolution solution;
-  if (!lp.Solve(lp.RelevantVertices(), with_multipliers, MIN_MARGIN,
+  if (!lp.SolveRelevant(with_multipliers, MIN_MARGIN,
                 &solution)) {
     return;
   }

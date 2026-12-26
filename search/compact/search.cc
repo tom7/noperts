@@ -114,6 +114,12 @@ int main(int argc, char **argv) {
     Print("{} tasks are out of budget\n", result.out_of_budget);
   }
   if (options.sample > 0) PrintEstimate(result);
+  if (result.stats.open > 0) {
+    Print("Open: {} have no witness, for {} none was found with small enough "
+          "numbers, and for {} the linear program failed\n",
+          result.open.no_witness, result.open.not_rounded,
+          result.open.solver_failed);
+  }
 
   for (int i = 0; i < (int)result.stats.open_boxes.size() && i < print_open;
        i++) {

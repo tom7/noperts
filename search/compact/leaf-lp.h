@@ -30,6 +30,7 @@
 
 #include <array>
 #include <cstdint>
+#include <optional>
 #include <vector>
 
 #include "box.h"
@@ -60,11 +61,8 @@ class LeafLP {
   // Some inequality of the cell is violated somewhere in the current box.
   bool HasMultipliers() const { return num_multipliers > 0; }
 
-  // Until the next box, these use all lists of vertices, and all inner vertices
-  // that are corners of a shadow (instead of the promising ones). The second one
-  // returns false if that changes nothing.
+  // Use all lists of vertices, until the next box.
   void UseAllLists();
-  bool UseAllShadowCorners();
 
   // Only allow vectors whose coordinates are at most this, until the next box.
   // (Typical ones are about 0.1.) The part of a vector that is parallel to the
@@ -78,7 +76,16 @@ class LeafLP {
   bool Solve(VertexSet support, bool with_multipliers, double give_up,
              LeafSolution *solution);
 
+  // The same with all relevant vertices, but faster if there are many: it
+  // begins with a few that are far apart, and adds those that can increase the
+  // margin. Stops when the margin is good enough.
+  bool SolveRelevant(bool with_multipliers, double give_up,
+                     LeafSolution *solution);
+
   int64_t NumSolved() const { return num_solved; }
+  // The programs that the simplex method couldn't solve, because of rounding
+  // or because it needed too many steps. This says nothing about the box.
+  int64_t NumFailed() const { return num_failed; }
 
  private:
   static constexpr double NO_BOUND = 1e9;
@@ -101,14 +108,15 @@ class LeafLP {
   enum Outcome { OPTIMAL, GAVE_UP, FAILED };
 
   void FindRelevant();
-  void FindShadowCorners();
-  // For solids with many vertices: the vertices that matter most at the
-  // corners of the box.
-  void FindPromising();
   // The column with the least reduced cost.
   Column FindColumn(Simplex::Phase phase);
   // Writes the column to `column`, and returns its cost.
   double MakeColumn(const Column &which);
+  // So many vertices of the mask, far apart.
+  VertexSet SpreadVertices(VertexSet mask, int num) const;
+  // The vertices of the mask that would increase the margin most, or 0. For
+  // the program that was just solved.
+  VertexSet UsefulVertices(VertexSet mask, int num) const;
   void ReadPoint(Simplex::Phase phase);
   Outcome RunSimplex(double give_up);
 
@@ -172,6 +180,15 @@ class LeafLP {
   int first_h_row = 0;
   int first_multiplier_row = 0;
   std::vector<double> column;
+  // The last vertex of the support has no rows. This is its vector in the
+  // column.
+  Vec3 last_vector = {0.0, 0.0, 0.0};
+  // The columns of the basis, by row; without the artificial ones.
+  struct BasisColumn {
+    Column which;
+    Vec3 last_vector = {0.0, 0.0, 0.0};
+  };
+  std::vector<std::optional<BasisColumn>> basis;
 
   // The prices are a point of the original program:
   double minus_margin = 0.0;
@@ -184,6 +201,7 @@ class LeafLP {
   std::array<std::array<int64_t, MAX_VERTICES>, NUM_VIEW_CORNERS> best_outer;
 
   int64_t num_solved = 0;
+  int64_t num_failed = 0;
 };
 
 #endif

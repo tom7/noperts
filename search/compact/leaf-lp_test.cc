@@ -107,11 +107,39 @@ static void TestMargins(const char *filename) {
   CHECK(positive > num / 20);
 }
 
+// Adding vertices one by one leads to the same answer as all of them.
+static void TestRelevant(const char *filename) {
+  ArcFour rc(filename);
+  const Solid solid = ReadSolid(filename);
+  LeafLP lp(solid);
+  int positive = 0, num = 0;
+  for (int i = 0; i < 400; i++) {
+    const Box box = RandomBox(&rc, solid);
+    if (OutsideViews(solid, box)) continue;
+    lp.SetBox(box);
+    LeafSolution all, some;
+    if (!lp.Solve(lp.RelevantVertices(), true, -1.0e9, &all)) continue;
+    CHECK(lp.SolveRelevant(true, -1.0e9, &some));
+    num++;
+    // The program of all vertices can end a little before the optimum.
+    CHECK(some.margin < all.margin + 1.0e-2);
+    if (all.margin > 1.0e-2) {
+      positive++;
+      CHECK(some.margin > 0.0) << all.margin << " " << some.margin;
+    }
+  }
+  Print("{}: {} of {} have a positive margin with all vertices\n",
+        filename, positive, num);
+  CHECK(positive > num / 20);
+}
+
 int main(int argc, char **argv) {
   ANSI::Init();
   TestMargins("solids/septopert.txt");
   TestMargins("solids/small8.txt");
   TestMargins("solids/small14.txt");
+  TestRelevant("solids/small14.txt");
+  TestRelevant("solids/chipped-m18.txt");
   Print("OK\n");
   return 0;
 }

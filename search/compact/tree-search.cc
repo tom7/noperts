@@ -182,7 +182,7 @@ SearchResult Search(const Solid &solid, const SearchOptions &options) {
   Print("{} tasks; {} to do\n", result.num_tasks, remaining.size());
 
   std::mutex mutex;
-  int64_t boxes = 0, programs = 0, tests = 0, digits = 0, done = 0;
+  int64_t boxes = 0, programs = 0, failed = 0, tests = 0, digits = 0, done = 0;
   Periodically status(60.0, false);
   ParallelComp(remaining.size(), [&](int64_t i) {
     Node *task = remaining[i];
@@ -194,7 +194,9 @@ SearchResult Search(const Solid &solid, const SearchOptions &options) {
     if (rollout.OutOfBudget()) result.out_of_budget++;
     boxes += rollout.NumBoxes();
     programs += rollout.Leaves().NumPrograms();
+    failed += rollout.Leaves().NumFailedPrograms();
     tests += rollout.Leaves().NumTests();
+    result.open.Add(rollout.Open());
     digits += task->tree.Size();
     done++;
     if (status.ShouldRun()) {
@@ -203,8 +205,8 @@ SearchResult Search(const Solid &solid, const SearchOptions &options) {
       fflush(stdout);
     }
   }, options.threads);
-  Print("{} boxes, {} linear programs, {} exact tests, {:.1f} s\n",
-        boxes, programs, tests, timer.Seconds());
+  Print("{} boxes, {} linear programs ({} failed), {} exact tests, {:.1f} s\n",
+        boxes, programs, failed, tests, timer.Seconds());
 
   result.num_done = (int64_t)tasks.size();
   for (const Node *task : tasks) {

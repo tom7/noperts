@@ -42,6 +42,8 @@ struct SearchResult {
   int64_t num_done = 0;
   // Tasks that used up their budget (of those that weren't in the journal).
   int64_t out_of_budget = 0;
+  // The reasons for the open boxes of the same tasks.
+  OpenBoxes open;
   // The digits for each task that was done, for the error of an estimate.
   std::vector<int64_t> task_digits;
 };
