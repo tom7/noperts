@@ -22,7 +22,7 @@ same 60 points as a `Finset` (`mem_snubDodecahedron_iff`).
 
 The snub dodecahedron's statement (`SnubDodecahedron.IsSnubDodecahedron`) is
 about this set, and the pentagonal hexecontahedron is its polar dual
-(`PentagonalHexecontahedron.Statement`). The group tables (`wikiEntry`, ...)
+(`PentagonalHexecontahedron.Poles`). The group tables (`wikiEntry`, ...)
 are in `Pipeline.IcoGroupData`; `snubFrame` rotates the snub into the
 5-fold frame of the certificate pipeline.
 -/

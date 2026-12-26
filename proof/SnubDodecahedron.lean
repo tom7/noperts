@@ -17,7 +17,7 @@ its result: it states exactly what Lean has checked about it.
 
 ## The solid
 
-`snubDodecahedron` (in `SnubDodecahedron/Statement.lean`) is Wikipedia's
+`snubDodecahedron` (in `Pipeline/WikipediaSnub.lean`) is Wikipedia's
 definition, with exact (irrational) coordinates. With φ the golden ratio and
 ξ ≈ 0.94315 the real zero of x³ + 2x² − φ² (`snubXiW`, unique by
 `snubXiW_unique`), the 60 vertices are the images of

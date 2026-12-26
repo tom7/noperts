@@ -3,7 +3,7 @@ module
 public import Compact.Similar
 public import CompactSnubDodecahedron.Cert
 public import CompactSnubDodecahedron.Exact
-public import SnubDodecahedron.Statement
+public import SnubDodecahedron.Definition
 
 @[expose] public section
 

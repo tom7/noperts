@@ -1,7 +1,6 @@
 module
 
 public import Pipeline.IcoInstance
-public import PentagonalHexecontahedron.SolidModel
 
 @[expose] public section
 
@@ -13,7 +12,7 @@ vertices the *poles* of its facet planes: the plane {x : ⟪x, y⟫ = 1} has
 pole y. `facetPoles S` is the set of such y for the convex hull of a finite
 set S: ⟪x, y⟫ ≤ 1 on S, with equality at three affinely independent points
 of S. This file has the algebra used to determine that set exactly
-(Statement.lean): Cramer's rule in the form `level_identity`, the uniqueness
+(Poles.lean): Cramer's rule in the form `level_identity`, the uniqueness
 of a pole (`eq_of_level`), the explicit `pole`, and the invariance of
 `facetPoles` under orthogonal maps preserving S.
 -/

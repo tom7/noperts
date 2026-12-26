@@ -3,7 +3,7 @@ module
 public import Compact.Similar
 public import CompactPentagonalHexecontahedron.Cert
 public import CompactSnubDodecahedron.Final
-public import PentagonalHexecontahedron.Statement
+public import PentagonalHexecontahedron.Poles
 
 @[expose] public section
 

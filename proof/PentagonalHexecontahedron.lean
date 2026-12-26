@@ -18,7 +18,7 @@ for its result: it states exactly what Lean has checked about it.
 
 ## The solid
 
-`pentagonalHexecontahedron` (in `PentagonalHexecontahedron/Statement.lean`) is
+`pentagonalHexecontahedron` (in `PentagonalHexecontahedron/Poles.lean`) is
 defined as the **polar dual of Wikipedia's snub dodecahedron**: the set of
 poles of the facet planes of its convex hull (`facetPoles`), that is, the
 points y with ⟪x, y⟫ ≤ 1 for every vertex x of the snub, with equality at three
