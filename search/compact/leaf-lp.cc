@@ -110,6 +110,7 @@ void LeafLP::SetBox(const Box &box) {
     }
   }
 
+  constant_coordinate = box.chart - 1;
   const int identity = IdentityCorner(box);
   contact = identity >= 0;
   num_corners = 0;
@@ -234,7 +235,9 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
   }
   for (int r = 0; r < num_corners; r++) Consider(CORNER, r, value[r]);
   for (int r = 0; r < NUM_SQUARES; r++) {
-    Consider(SQUARE, r, point_h[r / 3] - squares[r]);
+    if (r % 3 != constant_coordinate) {
+      Consider(SQUARE, r, point_h[r / 3] - squares[r]);
+    }
   }
 
   for (int v = 0; v < NUM_VIEW_CORNERS; v++) {

@@ -149,7 +149,7 @@ bool Excludes(const Solid &solid, const Box &box, const Witness &witness) {
     form.AddContact(solid, n, balance);
 
     for (int i = 0; i < 3; i++) {
-      if (form.SquareCoefficient(i) > 0) return false;
+      if (i != box.chart - 1 && form.SquareCoefficient(i) > 0) return false;
     }
 
     const CellTerms cell(solid, witness, n);

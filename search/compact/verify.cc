@@ -355,12 +355,12 @@ static bool CorrectWitness(const Problem &problem,
     };
 
     // It is a quadratic form in the quaternion, so these are its coefficients
-    // for the squares.
-    const BigInt zero(0), one(1);
-    if (Form({zero, one, zero, zero}) > 0 ||
-        Form({zero, zero, one, zero}) > 0 ||
-        Form({zero, zero, zero, one}) > 0) {
-      return false;
+    // for the squares. The one for t^2 is never positive.
+    for (int i = 1; i < 4; i++) {
+      if (i == leaf.rotation_chart) continue;
+      Quaternion unit = {BigInt(0), BigInt(0), BigInt(0), BigInt(0)};
+      unit[i] = BigInt(1);
+      if (Form(unit) > 0) return false;
     }
 
     for (const Quaternion &quat : corners) {

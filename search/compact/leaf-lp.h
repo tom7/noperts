@@ -107,6 +107,8 @@ class LeafLP {
   // v x n for the outer vertices that are corners of the shadow.
   std::array<int, NUM_VIEW_CORNERS> num_outer = {0, 0, 0, 0};
   std::array<Coefficients<MAX_VERTICES>, NUM_VIEW_CORNERS> outer;
+  // The coordinate of u that is constant in the chart, or -1.
+  int constant_coordinate = -1;
   // The same for the vertex s itself.
   std::vector<std::array<Vec3, NUM_VIEW_CORNERS>> self;
   std::vector<Coefficients<NUM_SQUARES>> square;

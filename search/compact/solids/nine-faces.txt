@@ -1,0 +1,27 @@
+# The solid with nine faces (proof/NineFaces/SolidModel.lean), 14 vertices, no symmetry.
+# The vertices are rational, with a common denominator of 403 binary digits.
+# These are the nearest integers after multiplication by 2^20, so each
+# coordinate has an error of at most 1/2; "inflate 2" takes care of that.
+symmetry none
+inflate 2
+
+vertex 531237 191789 657929
+vertex 512553 496276 -13216
+vertex -660504 563685 -2164
+vertex -72401 656120 -286994
+vertex 546076 -73325 779553
+vertex 547338 -163903 -412042
+vertex -783561 468706 -12255
+vertex 530758 -90334 780554
+vertex -843949 113640 117084
+vertex -350244 -294524 501167
+vertex -163664 246653 -606843
+vertex 231622 -550773 -861655
+vertex -25404 -813250 -547907
+vertex -385 -750209 -92767
+
+# In the ball |w| <= 1/256, for the exact vertices.
+region near
+rot 512 0 0 1
+rot 0 512 0 1
+rot 0 0 512 1

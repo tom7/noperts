@@ -11,6 +11,9 @@
 // at the corners of the box, and f - |u|^2 is concave in each coordinate, it
 // holds in the whole box. It is concave in the view and in t; for u the
 // squares must have coefficients that aren't positive, which is tested too.
+// In chart i + 1 the coordinate u[i] is constant, so there is no condition for
+// its square. (There can't be one: at the half-turn around that axis f is
+// this coefficient, and it has to be positive.)
 //
 // In a symmetric solid, nonnegative multiples of the inequalities of the cell
 // can be added to f, because only the poses in the cell matter. (A multiplier
