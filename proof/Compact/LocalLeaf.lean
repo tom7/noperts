@@ -455,7 +455,7 @@ theorem leaf_good {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (
       unfold Chart.goptR
       split
       · exact le_rfl
-      · next m hm => exact mul_nonneg (by positivity) (gR_nonneg (hcell m hm))
+      · next m hm => exact mul_nonneg (by positivity) (hcell m hm)
     linarith
   -- the contacts
   set f := flat 0 L with hf

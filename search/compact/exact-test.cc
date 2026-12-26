@@ -34,8 +34,13 @@ static constexpr int64_t MAX_MULTIPLIER = 1 << 15;
 
 static void CheckRanges(const Solid &solid, const Witness &witness) {
   CHECK(solid.NumVertices() <= MAX_VERTICES);
-  CHECK(solid.exact_vertices.empty() ||
-        solid.exact_vertices.size() == solid.vertices.size());
+  if (!solid.exact_lists.empty()) {
+    CHECK(solid.exact_lists.size() == 1 + solid.other_lists.size());
+    CHECK(solid.exact_multiplier_unit > 0);
+    for (const std::vector<BigInt3> &list : solid.exact_lists) {
+      CHECK(list.size() == solid.vertices.size());
+    }
+  }
   CHECK(solid.multiplier_unit > 0 &&
         solid.multiplier_unit <= MAX_COORDINATE);
   CHECK(solid.NumMultipliers() <= 16);
@@ -207,13 +212,15 @@ static bool ExcludesSmall(const Solid &solid,
 // The rounded vertices are those of a smaller copy of the solid, with errors
 // of at most 1/2 for each coordinate. For a direction d this changes the inner
 // side of f by at most sqrt(3)/2 |Q|^2 |d|_1, and the outer side by at most
-// 1/2 |Q|^2 |d|_1; together less than 2 |Q|^2 |d|_1.
-static Verdict ExcludesRounded(const Solid &solid, const Box &box,
-                               const Witness &witness) {
+// 1/2 |Q|^2 |d|_1; together less than 2 |Q|^2 |d|_1. The unit of the
+// multipliers also has an error of at most 1/2.
+static Verdict ExcludesRounded(const Solid &solid,
+                               const std::vector<Int3> &vertices,
+                               const Box &box, const Witness &witness) {
   Verdict verdict = Verdict::YES;
   for (const auto &[p, q] : ViewCorners(solid, box)) {
     const Int3 n = {UNIT, p, q};
-    const Form form = MakeForm<int128>(solid.vertices, witness, n);
+    const Form form = MakeForm<int128>(vertices, witness, n);
     int128 error = 0;
     auto AddError = [&](const Int3 &c) {
       for (int64_t x : Cross(n, c)) error += 2 * std::abs(x);
@@ -227,32 +234,50 @@ static Verdict ExcludesRounded(const Solid &solid, const Box &box,
       if (square > error) return Verdict::NO;
       if (square > -error) verdict = Verdict::UNDECIDED;
     }
+    const CellTerms cell(solid, witness, n);
     for (int r = 0; r < NUM_ROTATION_CORNERS; r++) {
       const std::array<int, 4> quat = RotationCorner(box, r);
       const int64_t t = quat[0];
       const Int3 u = {quat[1], quat[2], quat[3]};
-      const int128 value = form.Value(t, u);
-      const int128 value_error = error * (t * t + Dot(u, u));
+      const int128 terms = cell.Value(t, u);
+      const int128 value =
+        2 * UNIT * form.Value(t, u) + solid.multiplier_unit * terms;
+      const int128 value_error = 2 * UNIT * error * (t * t + Dot(u, u)) +
+        (terms < 0 ? -terms : terms);
       if (value < -value_error) return Verdict::NO;
       // The true solid is larger, so for it |u|^2 is even less.
-      if (value < value_error + Dot(u, u)) verdict = Verdict::UNDECIDED;
+      if (value < value_error + 2 * UNIT * Dot(u, u)) {
+        verdict = Verdict::UNDECIDED;
+      }
     }
   }
   return verdict;
 }
 
-static bool ExcludesLarge(const Solid &solid, const Box &box,
+static BigInt ToBig(int128 x) {
+  static constexpr int64_t HALF = int64_t{1} << 62;
+  return BigInt((int64_t)(x / HALF)) * BigInt(HALF) +
+    BigInt((int64_t)(x % HALF));
+}
+
+static bool ExcludesLarge(const Solid &solid,
+                          const std::vector<BigInt3> &vertices, const Box &box,
                           const Witness &witness) {
   for (const auto &[p, q] : ViewCorners(solid, box)) {
     const Int3 n = {UNIT, p, q};
-    const Form form = MakeForm<BigInt>(solid.exact_vertices, witness, n);
+    const Form form = MakeForm<BigInt>(vertices, witness, n);
     for (int i = 0; i < 3; i++) {
       if (i != box.chart - 1 && form.SquareCoefficient(i) > 0) return false;
     }
+    const CellTerms cell(solid, witness, n);
     for (int r = 0; r < NUM_ROTATION_CORNERS; r++) {
       const std::array<int, 4> quat = RotationCorner(box, r);
+      const int64_t t = quat[0];
       const Int3 u = {quat[1], quat[2], quat[3]};
-      if (form.Value(quat[0], u) < Dot(u, u)) return false;
+      const BigInt value =
+        (form.Value(t, u) - BigInt(Dot(u, u))) * int64_t{2 * UNIT} +
+        solid.exact_multiplier_unit * ToBig(cell.Value(t, u));
+      if (value < 0) return false;
     }
   }
   return true;
@@ -260,19 +285,27 @@ static bool ExcludesLarge(const Solid &solid, const Box &box,
 
 bool Excludes(const Solid &solid, const Box &box, const Witness &witness) {
   CheckRanges(solid, witness);
-  if (solid.exact_vertices.empty()) {
-    if (!ExcludesSmall(solid, solid.vertices, box, witness)) return false;
-    for (const std::vector<Int3> &list : solid.other_lists) {
-      if (!ExcludesSmall(solid, list, box, witness)) return false;
+  auto List = [&](int k) -> const std::vector<Int3> & {
+    return k == 0 ? solid.vertices : solid.other_lists[k - 1];
+  };
+  const int num_lists = 1 + (int)solid.other_lists.size();
+  if (solid.exact_lists.empty()) {
+    for (int k = 0; k < num_lists; k++) {
+      if (!ExcludesSmall(solid, List(k), box, witness)) return false;
     }
     return true;
   }
 
-  CHECK(witness.multipliers.empty() && solid.other_lists.empty());
-  switch (ExcludesRounded(solid, box, witness)) {
-  case Verdict::NO: return false;
-  case Verdict::YES: return true;
-  case Verdict::UNDECIDED: return ExcludesLarge(solid, box, witness);
+  std::vector<int> undecided;
+  for (int k = 0; k < num_lists; k++) {
+    switch (ExcludesRounded(solid, List(k), box, witness)) {
+    case Verdict::NO: return false;
+    case Verdict::YES: break;
+    case Verdict::UNDECIDED: undecided.push_back(k); break;
+    }
   }
-  LOG(FATAL) << "Bad verdict";
+  for (int k : undecided) {
+    if (!ExcludesLarge(solid, solid.exact_lists[k], box, witness)) return false;
+  }
+  return true;
 }

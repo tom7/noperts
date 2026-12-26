@@ -48,7 +48,7 @@ def solid : Solid where
   hmore := by decide +kernel
   size := by decide +kernel
   hm := by decide +kernel
-  solid := by decide +kernel
+  solid := exists_det_ne 0 1 2 3 (by decide +kernel)
 
 /-- The poses that are left to another proof. -/
 def regions : List Region := []

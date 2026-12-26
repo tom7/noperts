@@ -142,10 +142,15 @@ static std::string RegionsText(const Solid &solid) {
       RegionList(solid, 0), RegionList(solid, 1), RegionList(solid, 2));
 }
 
+static BigInt MultiplierUnit(const Solid &solid) {
+  return solid.exact_lists.empty() ? BigInt(solid.multiplier_unit) :
+    solid.exact_multiplier_unit;
+}
+
 // The size of the numbers in Lean, `Solid.top`: see `Solid.hm`.
 static int Top(const Solid &solid, const BigInt &size) {
   const BigInt bound =
-    BigInt::Pow(BigInt(2), 90) * (size + solid.multiplier_unit);
+    BigInt::Pow(BigInt(2), 90) * (size + MultiplierUnit(solid));
   return std::max(DEFAULT_TOP, (int)BigInt::NumBits(bound));
 }
 
@@ -171,11 +176,36 @@ static std::string PointsText(const std::vector<BigInt3> &vertices,
   return std::format("[{}]", Join(points));
 }
 
+// Four vertices that aren't in a plane.
+static std::array<int, 4> NotInPlane(const std::vector<BigInt3> &vertices) {
+  const int num = (int)vertices.size();
+  auto Difference = [&](int i, int j) -> BigInt3 {
+    const BigInt3 &v = vertices[i];
+    const BigInt3 &w = vertices[j];
+    return {v[0] - w[0], v[1] - w[1], v[2] - w[2]};
+  };
+  for (int b = 1; b < num; b++) {
+    for (int c = b + 1; c < num; c++) {
+      for (int d = c + 1; d < num; d++) {
+        const BigInt3 u = Difference(b, 0);
+        const BigInt3 v = Difference(c, 0);
+        const BigInt3 w = Difference(d, 0);
+        const BigInt det = u[0] * (v[1] * w[2] - v[2] * w[1]) -
+          u[1] * (v[0] * w[2] - v[2] * w[0]) +
+          u[2] * (v[0] * w[1] - v[1] * w[0]);
+        if (det != BigInt(0)) return {0, b, c, d};
+      }
+    }
+  }
+  LOG(FATAL) << "The vertices are in a plane.";
+}
+
 static std::string SolidText(const Options &options, const Solid &solid) {
   BigInt size(0);
-  std::string points = PointsText(
-      solid.exact_vertices.empty() ? ExactVertices(solid.vertices) :
-      solid.exact_vertices, &size);
+  const std::vector<BigInt3> vertices =
+    solid.exact_lists.empty() ? ExactVertices(solid.vertices) :
+    solid.exact_lists[0];
+  std::string points = PointsText(vertices, &size);
   // With several lists, each one is a definition; Lean is too slow otherwise.
   std::string body;
   std::vector<std::string> more;
@@ -187,9 +217,10 @@ static std::string SolidText(const Options &options, const Solid &solid) {
       return std::format("list{}", number);
     };
     points = AddList(0, points);
-    for (const std::vector<Int3> &list : solid.other_lists) {
-      more.push_back(AddList((int)more.size() + 1,
-                             PointsText(ExactVertices(list), &size)));
+    for (size_t k = 1; k <= solid.other_lists.size(); k++) {
+      more.push_back(AddList((int)k, PointsText(
+          solid.exact_lists.empty() ? ExactVertices(solid.other_lists[k - 1]) :
+          solid.exact_lists[k], &size)));
     }
   }
 
@@ -206,19 +237,26 @@ static std::string SolidText(const Options &options, const Solid &solid) {
       more.empty() ? "The solid" : "The lists for the solid",
       solid.NumVertices(), options.solid, points, size.ToString());
   if (top > DEFAULT_TOP) body += std::format("  top := {}\n", top);
-  if (solid.multiplier_unit != 1) {
-    body += std::format("  unit := {}\n", solid.multiplier_unit);
+  if (MultiplierUnit(solid) != 1) {
+    body += std::format("  unit := {}\n", MultiplierUnit(solid).ToString());
   }
   if (solid.support_as_list) body += "  listed := true\n";
   if (!more.empty()) {
     body += std::format("  more := [{}]\n"
                         "  hmore := {}\n", Join(more), decide);
   }
+  std::string not_in_plane(decide);
+  if (!more.empty()) {
+    // Lean's search for the four vertices is too slow for large numbers.
+    const auto &[a, b, c, d] = NotInPlane(vertices);
+    not_in_plane = std::format("exists_det_ne {} {} {} {} ({})",
+                               a, b, c, d, decide);
+  }
   body += std::format(
       "  size := {}\n"
       "  hm := {}\n"
       "  solid := {}\n\n{}",
-      decide, decide, decide, RegionsText(solid));
+      decide, decide, not_in_plane, RegionsText(solid));
   return ModuleText(
       {"Compact.Sound"},
       "# The solid\n\n"

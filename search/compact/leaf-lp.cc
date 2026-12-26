@@ -31,7 +31,6 @@ static constexpr double GOOD_MARGIN = 0.05;
 // Vertices that are nearer to the outer shadow than this count as inside.
 static constexpr double MIN_DISTANCE = 1e-6;
 
-
 static constexpr int MAX_ITERATIONS = 8000;
 static constexpr double MIN_REDUCED_COST = -1e-10;
 
@@ -54,18 +53,15 @@ static constexpr std::array<double, 8> PERTURBATIONS = {
 
 LeafLP::LeafLP(const Solid &solid) :
   num_vertices(solid.NumVertices()), solid(solid) {
-  int64_t largest = 1;
+  // With exact lists, this is the size of the rounded ones.
+  int64_t largest = solid.exact_lists.empty() ? 1 : MAX_COORDINATE;
   for (const Int3 &v : solid.vertices) {
     for (int64_t x : v) largest = std::max(largest, std::abs(x));
   }
   scale = largest / SIZE;
-  vertices = ScaledVertices(solid, SIZE);
-  for (const std::vector<Int3> &list : solid.other_lists) {
-    other_vertices.emplace_back();
-    for (const Int3 &v : list) {
-      other_vertices.back().push_back(Scale(ToDouble(v), 1.0 / scale));
-    }
-  }
+  other_vertices = ScaledLists(solid, SIZE);
+  vertices = std::move(other_vertices[0]);
+  other_vertices.erase(other_vertices.begin());
   outer.resize(1 + other_vertices.size());
   for (size_t k = 0; k < solid.cell_axes.size(); k++) {
     cell_axes.push_back(ToDouble(solid.cell_axes[k]));
@@ -134,7 +130,7 @@ void LeafLP::UseAllLists() {
 }
 
 void LeafLP::SetBox(const Box &box) {
-  largest_coordinate = NO_BOUND;
+  largest_coordinate = LARGEST_COORDINATE;
   num_lists = 1;
   const std::array<std::array<int, 2>, NUM_VIEW_CORNERS> view_corners =
     ViewCorners(solid, box);
@@ -142,7 +138,7 @@ void LeafLP::SetBox(const Box &box) {
     const auto &[p, q] = view_corners[v];
     views[v] = {1.0, p / (double)UNIT, q / (double)UNIT};
 
-    const std::vector<int> corners = solid.exact_vertices.empty() ?
+    const std::vector<int> corners = solid.exact_lists.empty() ?
       ShadowCorners(solid.vertices, Int3{UNIT, p, q}) :
       ShadowCorners(vertices, views[v]);
     SetOuter(corners, vertices, v, &outer[0][v]);
@@ -299,14 +295,12 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
     }
   }
 
-  if (largest_coordinate < NO_BOUND) {
-    const double bound =
-      phase == Simplex::OPTIMALITY ? largest_coordinate : 0.0;
-    for (int k = 0; k < (int)support.size(); k++) {
-      for (int i = 0; i < 3; i++) {
-        const double x = point_c[i][k];
-        Consider(BOUND, 6 * k + 2 * i + (x > 0.0), bound - std::abs(x));
-      }
+  const double bound =
+    phase == Simplex::OPTIMALITY ? largest_coordinate : 0.0;
+  for (int k = 0; k < (int)support.size(); k++) {
+    for (int i = 0; i < 3; i++) {
+      const double x = point_c[i][k];
+      Consider(BOUND, 6 * k + 2 * i + (x > 0.0), bound - std::abs(x));
     }
   }
 
@@ -314,6 +308,7 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
   // parallel. (This is the inner loop of the whole search.)
   static constexpr int LANES = 8;
   const int num_blocks = ((int)support.size() + LANES - 1) / LANES;
+  std::array<double, NUM_VIEW_CORNERS> shadow_excess = {};
   for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
     std::array<double, MAX_VERTICES> farthest;
     farthest.fill(-1e300);
@@ -349,7 +344,8 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
       }
     }
 
-    double sum = 0.0, sum_self = 0.0;
+    double &sum = shadow_excess[v];
+    double sum_self = 0.0;
     for (int k = 0; k < (int)support.size(); k++) {
       sum += farthest[k];
       if (contact) {
@@ -359,6 +355,15 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
     }
     Consider(OUTER, v, point_h[v] - sum);
     if (contact) Consider(CONTACT, v, sum_self - point_h[v]);
+    sum -= sum_self;
+  }
+
+  // The values with the true outer shadow in place of the bounds H.
+  point_margin = std::numeric_limits<double>::infinity();
+  for (int r = 0; r < num_corners; r++) {
+    const int v = r % NUM_VIEW_CORNERS;
+    const double form = value[r] - minus_margin + norm[r] * point_h[v];
+    point_margin = std::min(point_margin, form - size[r] * shadow_excess[v]);
   }
   return best;
 }
@@ -475,6 +480,8 @@ bool LeafLP::Solve(VertexSet support_mask, bool with_multipliers,
 
   // The point is still the one of the last prices.
   solution->margin = simplex.Objective(Simplex::OPTIMALITY);
+  solution->true_margin = point_margin;
+  solution->optimal = true;
   solution->c.assign(num_vertices, Vec3{0.0, 0.0, 0.0});
   for (int k = 0; k < num; k++) {
     solution->c[support[k]] = {point_c[0][k], point_c[1][k], point_c[2][k]};
@@ -611,7 +618,10 @@ bool LeafLP::SolveRelevant(bool with_multipliers, double give_up,
     // With more vertices the margin can be larger, so it can't give up.
     LeafSolution next;
     if (!Solve(mask, with_multipliers, -1e9, &next)) {
-      if (success) break;
+      if (success) {
+        solution->optimal = false;
+        break;
+      }
       return Solve(relevant, with_multipliers, give_up, solution);
     }
     success = true;
@@ -626,6 +636,12 @@ bool LeafLP::SolveRelevant(bool with_multipliers, double give_up,
 
 LeafLP::Outcome LeafLP::RunSimplex(double give_up) {
   Simplex::Phase phase = Simplex::FEASIBILITY;
+  // An error of the bound for the outer shadow counts so many times for the
+  // margin. Near the identity this is large.
+  double largest_norm = 1.0;
+  for (int r = 0; r < num_corners; r++) {
+    largest_norm = std::max(largest_norm, norm[r]);
+  }
   for (int iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
     // The objective decreases to the largest margin.
     if (phase == Simplex::OPTIMALITY &&
@@ -635,7 +651,8 @@ LeafLP::Outcome LeafLP::RunSimplex(double give_up) {
 
     const Column entering = FindColumn(phase);
     const double tolerance = phase == Simplex::OPTIMALITY ?
-      Tolerance(iteration) : MIN_REDUCED_COST;
+      std::min(Tolerance(iteration) / largest_norm, MIN_REDUCED_COST) :
+      MIN_REDUCED_COST;
     if (entering.reduced_cost < tolerance) {
       const double cost = MakeColumn(entering);
       const int row = simplex.Enter(column, cost);

@@ -24,8 +24,9 @@ class LeafSearch {
     // The margin of the linear program: negative if the box can't be closed.
     // Useful to compare boxes.
     double margin = 0.0;
+    double true_margin = 0.0;
     std::optional<Witness> witness;
-    // There is no margin, because the linear program couldn't be solved.
+    // The linear program couldn't be solved, so the margin could be larger.
     bool solver_failed = false;
   };
 

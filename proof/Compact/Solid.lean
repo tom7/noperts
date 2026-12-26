@@ -104,6 +104,11 @@ theorem pick_mem : ∀ {l : List Pt} (j : Nat), l ≠ [] → pick l j ∈ l
   | _ :: _ :: _, 0, _ => List.mem_cons_self
   | _ :: _ :: _, .succ j, _ => List.mem_cons_of_mem _ (pick_mem j (List.cons_ne_nil _ _))
 
+/-- Four entries of the list that aren't in a plane, for `Solid.solid`. -/
+theorem exists_det_ne {l : List Pt} (i j k m : Nat) (h : det (pick l i) (pick l j) (pick l k) (pick l m) ≠ 0) : ∃ a ∈ l, ∃ b ∈ l, ∃ c ∈ l, ∃ d ∈ l, det a b c d ≠ 0 := by
+  have hl : l ≠ [] := fun e => h (by subst e; rfl)
+  exact ⟨_, pick_mem i hl, _, pick_mem j hl, _, pick_mem k hl, _, pick_mem m hl, h⟩
+
 theorem pick_eq : ∀ {l : List Pt} (j : Nat) (h : l ≠ []),
     pick l j = l[min j (l.length - 1)]'(Nat.lt_of_le_of_lt (Nat.min_le_right _ _) (Nat.sub_lt (List.length_pos_iff.mpr h) Nat.one_pos))
   | [], _, h => absurd rfl h

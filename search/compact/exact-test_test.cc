@@ -160,22 +160,33 @@ static void TestLargeLeaves() {
 }
 
 // The test with big integers and the one with rounded vertices, for a much
-// larger copy of the solid. (The copy only passes more easily, because of |u|^2,
-// so there are no multipliers here, and random witnesses are compared too.)
-static void TestExactVertices() {
+// larger copy of the solid, and for random witnesses too. (The copy only passes
+// more easily, because of |u|^2.) There is a second list of vertices, which
+// changes the result for some witnesses.
+static void TestExactLists() {
   Solid solid = Septopert();
-  solid.cell_axes.clear();
-  solid.cell_bounds.clear();
-  solid.cell_reflections.clear();
+  for (Int3 &v : solid.vertices) v = Scale<int64_t>(v, 1000);
+  solid.multiplier_unit = 1000;
+  std::vector<Int3> other = solid.vertices;
+  other[0][0] += 30;
+  other[3][1] -= 30;
+  solid.other_lists = {other};
+  // The vertices are the nearest integers for a copy of this size.
   Solid large = solid;
   const BigInt factor = BigInt::Pow(BigInt(10), 100);
-  for (const Int3 &v : solid.vertices) {
-    large.exact_vertices.push_back(
-        {factor * v[0], factor * v[1], factor * v[2]});
+  for (const std::vector<Int3> &list : {solid.vertices, other}) {
+    large.exact_lists.emplace_back();
+    for (const Int3 &v : list) {
+      large.exact_lists.back().push_back(
+          {factor * v[0], factor * v[1], factor * v[2]});
+    }
   }
-  // The vertices are the nearest integers for a copy of this size.
-  int accepted = 0, rejected = 0, differences = 0;
-  ArcFour rc("exact vertices");
+  large.exact_multiplier_unit = factor * solid.multiplier_unit;
+  Solid first = large;
+  first.other_lists.clear();
+  first.exact_lists.resize(1);
+  int accepted = 0, rejected = 0, differences = 0, by_other = 0;
+  ArcFour rc("exact lists");
   for (const RootTree &root : ReadCertificate("test-certificate.txt")) {
     BitReader reader(root.tree);
     ReadTree(Septopert(), RootBox(solid, root.rotation_chart), &reader,
@@ -184,11 +195,13 @@ static void TestExactVertices() {
       Witness witness = leaf.witness;
       // Some leaves only have multipliers.
       if (witness.contacts.empty()) return;
-      witness.multipliers.clear();
       for (int i = 0; i < 4; i++) {
         const bool small_result = Excludes(solid, leaf.box, witness);
         const bool large_result = Excludes(large, leaf.box, witness);
         CHECK(large_result || !small_result);
+        const bool first_result = Excludes(first, leaf.box, witness);
+        CHECK(first_result || !large_result);
+        if (first_result != large_result) by_other++;
         if (large_result) accepted++; else rejected++;
         if (large_result != small_result) differences++;
         Contact &contact = witness.contacts[RandTo(&rc,
@@ -199,7 +212,7 @@ static void TestExactVertices() {
   }
   Print("Large copy: {} accepted, {} rejected, {} differences\n",
         accepted, rejected, differences);
-  CHECK(accepted > 1000 && rejected > 1000);
+  CHECK(accepted > 1000 && rejected > 1000 && by_other > 10);
   CHECK(differences < accepted / 100);
 }
 
@@ -315,7 +328,7 @@ int main(int argc, char **argv) {
   TestCertificate();
   TestLargeNumbers();
   TestLargeLeaves();
-  TestExactVertices();
+  TestExactLists();
   TestIdentity();
   TestFlips();
   TestTightFlip();

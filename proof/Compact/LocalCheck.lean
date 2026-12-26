@@ -218,10 +218,10 @@ def val (n0 n1 n2 Q u0 u1 u2 : Int) (S : Nat → Int) (L : List (List Contact)) 
 
 end
 
-def gc1 (Q nn z : Int) : Int := Int.sub (Int.mul 2 (Int.mul (Int.mul Q Q) nn)) (Int.mul z z)
-/-- The condition of the cell for the mirror with the normal `m`: `2 Q² |n|² - (Q (n · m) + u · (m × n))²`. -/
+def gc1 (mm Q nn z : Int) : Int := Int.sub (Int.mul mm (Int.mul (Int.mul Q Q) nn)) (Int.mul z z)
+/-- The condition of the cell for the mirror with the normal `m`: `|m|² Q² |n|² - (Q (n · m) + u · (m × n))²`. -/
 def gc (m : Pt) (n0 n1 n2 Q u0 u1 u2 : Int) : Int :=
-  gc1 Q (dot n0 n1 n2 n0 n1 n2)
+  gc1 (dot m.1 m.2.1 m.2.2 m.1 m.2.1 m.2.2) Q (dot n0 n1 n2 n0 n1 n2)
     (Int.add (Int.mul Q (dot m.1 m.2.1 m.2.2 n0 n1 n2)) (dot u0 u1 u2 (crs m.2.1 m.2.2 n1 n2) (crs m.2.2 m.1 n2 n0) (crs m.1 m.2.1 n0 n1)))
 
 /-! ## The supports -/

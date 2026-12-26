@@ -2,16 +2,12 @@ module
 
 public import MinimalityExtra.ChippedNear
 public import MinimalityExtra.ChippedNopertsStatements
-public import MinimalityExtra.ThreefoldFits
 public import MinimalityExtra.CompactFamily
-public import ChippedM18.Model
 
 /-!
 # The Noperts near the Chipped M18
 
 `chippedM18FamilyOfNoperts`: `ChippedM18FamilyOfNoperts`, from the three facts about the Chipped M18 in `ChippedNear.lean`.
-
-`fitsOnlyTrivially_of_nearTrivial`: the first of these facts, in the form in which the certificates of `Pipeline` give it.
 
 `eq_of_similar`: the solids that differ only in `N` are not similar. The longest distance of two vertices is `√2 N` times the length of the edges at the
 apex, and the shortest one is proportional to `1 - N`.
@@ -214,62 +210,5 @@ theorem chippedM18FamilyOfNoperts (hfit : FitsOnlyTrivially) (hrig : RigidOffSpe
     eq_of_similar (by linarith) (by linarith) h⟩
   have h := abs_lt.1 (ha.trans_le hε1)
   rw [isRupert_scaled (by linarith) (by linarith), H _ _ _ _ _ _ ((abs_product_le a).trans_lt ha) hx hz hτ hν hN, product_nonpos]
-
-/-! ### The trivial fits, from certificates -/
-
-open Noperts Noperts.Pipeline ChippedM18
-
-/-- The squares of the distances of the vertices from the axis point `0`. -/
-def normQ (i : Fin 19) : ℚ := vertexQ i 0 * vertexQ i 0 + vertexQ i 1 * vertexQ i 1 + vertexQ i 2 * vertexQ i 2
-
-/-- The far ends of the three edges at the apex. -/
-def far : Fin 3 → Fin 19 := ![0, 12, 13]
-
-theorem norm_vertex (i : Fin 19) : (toR3 (vertexQ i)).ofLp ⬝ᵥ (toR3 (vertexQ i)).ofLp = normQ i := by
-  simp [toR3, dotProduct, Fin.sum_univ_three, normQ]
-
-theorem edge_far (k : Fin 3) : chippedEdge 0 k = (32 / 27 * (54 / 53) : ℝ) • (poly.v (far k) - poly.v 5) := by
-  ext r
-  fin_cases k <;> fin_cases r <;> simp [chippedEdge, poly, toR3, vertexQ, far] <;> norm_num
-
-/-- A linear symmetry of the Chipped M18 permutes the three edges at the apex. -/
-theorem symmetry_edges {g : Matrix (Fin 3) (Fin 3) ℝ} (hg : IsLinearSymmetry (Set.range poly.v) g) :
-    ∃ π : Equiv.Perm (Fin 3), ∀ i, g.toEuclideanLin (chippedEdge 0 i) = chippedEdge 0 (π i) := by
-  have hn : ∀ i, ∃ j, g.toEuclideanLin (poly.v i) = poly.v j ∧ normQ i = normQ j := by
-    intro i
-    obtain ⟨j, hj⟩ := hg.2 ⟨i, rfl⟩
-    refine ⟨j, hj.symm, ?_⟩
-    have h1 := dotProduct_mulVec_orthogonal hg.1 (poly.v i).ofLp
-    have h2 : g *ᵥ (poly.v i).ofLp = (poly.v j).ofLp := congrArg (·.ofLp) hj.symm
-    rw [h2] at h1
-    have h3 := (norm_vertex j).symm.trans (h1.trans (norm_vertex i))
-    exact_mod_cast h3.symm
-  have h5 : g.toEuclideanLin (poly.v 5) = poly.v 5 := by
-    obtain ⟨j, h1, h2⟩ := hn 5
-    rw [h1, (by decide +kernel : ∀ j, normQ 5 = normQ j → j = 5) j h2]
-  have h3 : ∀ i, ∃ k, g.toEuclideanLin (chippedEdge 0 i) = chippedEdge 0 k := by
-    intro i
-    obtain ⟨j, h1, h2⟩ := hn (far i)
-    obtain ⟨k, rfl⟩ := (by decide +kernel : ∀ i j, normQ (far i) = normQ j → ∃ k, far k = j) i j h2
-    exact ⟨k, by rw [edge_far, edge_far, map_smul, map_sub, h1, h5]⟩
-  choose f hf using h3
-  have hi : ∀ x y, ⟪g.toEuclideanLin x, g.toEuclideanLin y⟫ = ⟪x, y⟫ := fun x y => by
-    rw [← inner_transpose, ← MinimalityExtra.tel_mul, (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hg.1]; simp
-  have hs := sym_chippedEdge (g := 0) (by norm_num) (by norm_num)
-  have hfi : Function.Injective f := fun i j hij => by
-    by_contra h
-    have h1 := hi (chippedEdge 0 i) (chippedEdge 0 j)
-    rw [hf, hf, hs, hs, hij] at h1
-    simp [h] at h1
-  exact ⟨Equiv.ofBijective f (Finite.injective_iff_bijective.mp hfi), hf⟩
-
-/-- **The Chipped M18 has only the trivial fits, if each fit of it is a trivial pose** in the sense of `Pipeline`. -/
-theorem fitsOnlyTrivially_of_nearTrivial
-    (h : ∀ p : MatrixPose, FitsWithin 0 p ChippedM18.solid → NearTrivial (Set.range poly.v) 0 p.innerRot.val p.outerRot.val) : FitsOnlyTrivially := by
-  intro Ri hRi Ro hRo o hf
-  have e : ∀ i, poly.v (id i) = !₂[-9 / 32, -9 / 32, -9 / 32] + (27 / 32 : ℝ) • chipped0 i := fun i =>
-    Eq.trans (by ext k; fin_cases k <;> rfl) (chippedFamily_published i)
-  exact ThreefoldFits.fits_of_shadowFits (P := poly) (fun _ => symmetry_edges) h hRi hRo
-    (ThreefoldFits.shadowFits_of_affine Function.surjective_id e (fitsItself_hull_iff.1 hf))
 
 end MinimalityExtra.ChippedNear

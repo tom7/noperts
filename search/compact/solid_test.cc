@@ -29,7 +29,7 @@ static void TestParse() {
   const Solid solid = ParseSolid(EXAMPLE);
   CHECK(solid.NumVertices() == 4);
   CHECK(solid.vertices[1] == (Int3{-4, 5, -6}));
-  CHECK(solid.exact_vertices.empty());
+  CHECK(solid.exact_lists.empty());
   CHECK(solid.handled.size() == 1);
   CHECK(solid.handled[0].rot.size() == 3);
   CHECK(solid.NumMultipliers() == 0);
@@ -39,22 +39,35 @@ static void TestParse() {
 // Rounding, for coordinates that don't fit in 64 bits.
 static void TestLargeCoordinates() {
   const Solid solid = ParseSolid(
-      "symmetry none\n"
+      "symmetry data-all-charts\n"
+      "cell 0 0 40 13\n"
+      "multiplier_unit 500000000000000000000000000001\n"
       "vertex 1000000000000000000000000000000 0 0\n"
       "vertex 0 -500000000000000000000000000000 1\n"
       "vertex 0 0 -1000000000000000000000000000000\n"
-      "vertex -1 -1 250000000000000000000000000001\n");
-  CHECK(solid.exact_vertices.size() == 4);
-  CHECK(solid.vertices[0] == (Int3{ROUNDED_COORDINATE, 0, 0}));
-  CHECK(solid.vertices[1] == (Int3{0, -ROUNDED_COORDINATE / 2, 0}));
-  CHECK(solid.vertices[2] == (Int3{0, 0, -ROUNDED_COORDINATE}));
-  CHECK(solid.vertices[3] == (Int3{0, 0, ROUNDED_COORDINATE / 4}));
-  const std::vector<Vec3> scaled = ScaledVertices(solid, 7.0);
+      "vertex -1 -1 250000000000000000000000000001\n"
+      "list\nvertex 5 0 0\nvertex 0 1 0\nvertex 0 0 1\n"
+      "vertex 250000000000000000000000000000 0 0\n");
+  CHECK(solid.exact_lists.size() == 2);
+  CHECK(solid.vertices[0] == (Int3{MAX_COORDINATE, 0, 0}));
+  CHECK(solid.vertices[1] == (Int3{0, -MAX_COORDINATE / 2, 0}));
+  CHECK(solid.vertices[2] == (Int3{0, 0, -MAX_COORDINATE}));
+  CHECK(solid.vertices[3] == (Int3{0, 0, MAX_COORDINATE / 4}));
+  // The factor is the same for all lists.
+  CHECK(solid.other_lists.size() == 1);
+  CHECK(solid.other_lists[0][0] == (Int3{0, 0, 0}));
+  CHECK(solid.other_lists[0][3] == (Int3{MAX_COORDINATE / 4, 0, 0}));
+  CHECK(solid.multiplier_unit == MAX_COORDINATE / 2);
+  CHECK(solid.exact_multiplier_unit == solid.exact_lists[0][0][0] / 2 + 1);
+  const std::vector<std::vector<Vec3>> lists = ScaledLists(solid, 7.0);
+  CHECK(lists.size() == 2);
+  CHECK(lists[1][3] == (Vec3{1.75, 0.0, 0.0}));
+  const std::vector<Vec3> &scaled = lists[0];
   CHECK(scaled[0] == (Vec3{7.0, 0.0, 0.0}));
   CHECK(std::abs(scaled[1][2] - 7e-30) < 1e-17);
   CHECK(std::abs(scaled[3][2] - 1.75) < 1e-15);
   const Solid shifted = ViewChart(solid, 2);
-  CHECK(shifted.exact_vertices[1][0] == 1);
+  CHECK(shifted.exact_lists[0][1][0] == 1);
 }
 
 static void TestViewChart() {

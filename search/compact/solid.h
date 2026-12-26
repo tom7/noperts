@@ -46,10 +46,9 @@ inline constexpr bool HasVertex(VertexSet set, int s) { return set >> s & 1; }
 inline constexpr int NumVerticesIn(VertexSet set) {
   return std::popcount((uint64_t)set) + std::popcount((uint64_t)(set >> 64));
 }
-// If the coordinates in a file are larger, there are exact_vertices, and the
-// rounded vertices have coordinates up to ROUNDED_COORDINATE.
+// If the coordinates in a file are larger, there are exact_lists, and the
+// rounded vertices have coordinates up to this.
 inline constexpr int64_t MAX_COORDINATE = 1 << 28;
-inline constexpr int64_t ROUNDED_COORDINATE = 1 << 20;
 
 // The numbers of a flip line.
 inline constexpr int64_t MAX_FLIP = 128;
@@ -65,11 +64,6 @@ struct Region {
 struct Solid {
   std::vector<Int3> vertices;
 
-  // Empty if the vertices above are exact. If a coordinate in the file is
-  // larger than MAX_COORDINATE, these are the true vertices, and the ones
-  // above are the nearest integers for a smaller copy of the solid.
-  std::vector<BigInt3> exact_vertices;
-
   // With several lists of vertices, a witness must pass the test for each of
   // them. Then it also excludes the poses for all solids whose list is a
   // convex combination: the form of the test is concave in the vertices. This
@@ -78,10 +72,17 @@ struct Solid {
   // symmetries are those of the true solid.
   std::vector<std::vector<Int3>> other_lists;
 
+  // Empty if the vertices above are exact. If a coordinate in the file is
+  // larger than MAX_COORDINATE, these are all the true lists, and the ones
+  // above are the nearest integers for a smaller copy of the solid.
+  std::vector<std::vector<BigInt3>> exact_lists;
+
   // An integer multiplier in a certificate stands for so many units. With large
   // coordinates the multipliers wouldn't fit the format otherwise. It should be
   // about 1/7 of the largest coordinate.
   int64_t multiplier_unit = 1;
+  // The true one, if there are exact_lists. (The one above is rounded.)
+  BigInt exact_multiplier_unit;
 
   // How a certificate stores the vertices of a witness: as a mask with a digit
   // for each vertex of the solid, or their number and then their indices, in
@@ -131,10 +132,10 @@ struct Solid {
   bool SparseMultipliers() const { return NumMultipliers() > 4; }
 };
 
-// The vertices, scaled so that the largest coordinate is `size`. This is more
-// precise than the rounded vertices: near the identity the margins can be less
-// than the error of those.
-std::vector<Vec3> ScaledVertices(const Solid &solid, double size);
+// All lists of vertices, scaled so that the largest coordinate is `size`. This
+// is more precise than the rounded vertices: near the identity the margins can
+// be less than the error of those.
+std::vector<std::vector<Vec3>> ScaledLists(const Solid &solid, double size);
 
 // These abort if the input isn't a solid.
 Solid ParseSolid(std::string_view contents);

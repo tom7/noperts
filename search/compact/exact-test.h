@@ -15,7 +15,7 @@
 // its square. (There can't be one: at the half-turn around that axis f is
 // this coefficient, and it has to be positive.)
 //
-// If the coordinates are large (Solid::exact_vertices), the rounded ones are
+// If the coordinates are large (Solid::exact_lists), the rounded ones are
 // tried first, with a bound for the error. Only if that doesn't decide it, the
 // test is done with big integers.
 //

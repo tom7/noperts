@@ -17,8 +17,6 @@ certificate can be cut into parts for smaller boxes, with a theorem for each par
   `handled_of_fits` is the statement for fits with contact, and `Unique.lean` proves that each of them comes from a symmetry. The regions of `SpecialCharts.lean` and `TetraViews.lean` have local charts, with certificates of their own.
 * `exists_region`: for a solid without symmetries there are twelve root boxes, four for each view chart, and the regions are small sets of rotations. If they are covered, a
   shadow fits into a shadow, also with contact, only if the relative rotation is in one of these sets. `Robust.lean` has the form for robust noperts.
-* For a solid with irrational vertices the `Solid` has several lists of integer vertices, and `check_sound_between` gives the claim for every solid between them (`Solid.Between`).
-  `isNopert_of_covered_icosa` in `Icosahedral.lean` is for those with the rotations of the icosahedron.
 
 `Shadow.lean` relates `P.verts` to other definitions of the vertices, and `Similar.lean` treats a solid in another frame or scale.
 -/
@@ -50,7 +48,7 @@ theorem inBox_symmetry_root (hS : S.Reduces G) {p q x y z : ℝ} (hd : S.View p 
 /-- **Fits of a solid with symmetries.** Each fit, also with contact, is equivalent to the identity or to a pose in one of the regions. -/
 theorem handled_of_fits (hS : S.Reduces G) (hV : Acts G V) {T : List Region} (H : ∀ c < S.charts, Covered V S T c S.root) {n : Fin 3 → ℝ} (hn : n ≠ 0)
     {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM (· ≤ ·) V n R) :
-    ∃ g ∈ G, ∃ k ∈ G, ∃ (p q q₀ : ℝ) (u : Fin 3 → ℝ), S.View p q ∧ Cell S.walls ![1, p, q] q₀ u ∧ Handled T p q q₀ u ∧
+    ∃ g ∈ G, ∃ k ∈ G, ∃ (p q q₀ : ℝ) (u : Fin 3 → ℝ), S.View p q ∧ Cell S.rad S.walls ![1, p, q] q₀ u ∧ Handled T p q q₀ u ∧
       qsq q₀ u • act ![1, p, q] (g * R * gᵀ) k = turnMat q₀ u := by
   obtain ⟨g, hg, k, hk, p, q, -, hd, c, hc, x, y, z, hx, hy, hz, hcell, hf, -, hQ⟩ := exists_pose hS hV homogeneous_le hn hR h
   exact ⟨g, hg, k, hk, p, q, _, _, hd, hcell, H c hc p q x y z (inBox_symmetry_root hS hd hx hy hz) ⟨hd, hcell⟩ hf, hQ⟩

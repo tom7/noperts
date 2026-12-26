@@ -195,7 +195,7 @@ theorem node_sound [Lane] (hP : P.Fits) (hV : P.Between V) (hc : c < 4) (hT : �
   intro D k b o h
   unfold node at h
   split at h
-  · obtain ⟨h1, pv, qv, hH, h2⟩ := leafA_spec hP S.walls hc o h
+  · obtain ⟨h1, pv, qv, hH, h2⟩ := leafA_spec hP S.rad S.rad_le S.walls hc o h
     exact ⟨h1, (leafGap_of_leafOK hV hc hH h2).covered T⟩
   · obtain ⟨h1, pv, qv, hH, h2⟩ := leafB_spec hP hc o h
     exact ⟨h1, (leafGap_of_leafOK hV hc hH h2).covered T⟩

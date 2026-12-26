@@ -170,13 +170,18 @@ void LeafSearch::RoundSimply(const LeafSolution &solution, Best *best) {
   }
 }
 
+static VertexSet UsedVertices(const LeafSolution &solution) {
+  VertexSet used = 0;
+  for (int s = 0; s < (int)solution.c.size(); s++) {
+    if (solution.c[s] != Vec3{0.0, 0.0, 0.0}) used |= SingleVertex(s);
+  }
+  return used;
+}
+
 void LeafSearch::RemoveVertices(bool with_multipliers,
                                 const LeafSolution &start, Best *best) {
   LeafSolution solution = start;
-  VertexSet support = 0;
-  for (int s = 0; s < solid.NumVertices(); s++) {
-    if (solution.c[s] != Vec3{0.0, 0.0, 0.0}) support |= SingleVertex(s);
-  }
+  VertexSet support = UsedVertices(solution);
 
   for (;;) {
     const double largest = LargestCoordinate(solution);
@@ -233,6 +238,13 @@ void LeafSearch::RemoveVertices(bool with_multipliers,
   }
 }
 
+// By the true margin, if it is positive.
+static bool IsBetter(const LeafSolution &a, const LeafSolution &b) {
+  const double ma = std::max(a.true_margin, 0.0);
+  const double mb = std::max(b.true_margin, 0.0);
+  return ma > mb || (ma == mb && a.margin > b.margin);
+}
+
 std::optional<Witness> LeafSearch::TryHard(bool with_multipliers) {
   static constexpr int NUM_SCALES = 3000;
   SetBox(Box{box});
@@ -242,7 +254,17 @@ std::optional<Witness> LeafSearch::TryHard(bool with_multipliers) {
       lp.UseAllLists();
     }
 
+    // With all vertices at once, the program converges slowly.
     VertexSet support = lp.RelevantVertices();
+    LeafSolution start;
+    lp.SetLargestCoordinate(0.5);
+    if (lp.SolveRelevant(with_multipliers, MIN_MARGIN, &start) &&
+        start.true_margin > 0.0) {
+      support = UsedVertices(start);
+      // The first step removes a vertex.
+      const VertexSet others = lp.RelevantVertices() & ~support;
+      if (others != 0) support |= others & -others;
+    }
     while (NumVerticesIn(support) > 2) {
       LeafSolution best;
       VertexSet best_support = 0;
@@ -252,8 +274,9 @@ std::optional<Witness> LeafSearch::TryHard(bool with_multipliers) {
         LeafSolution solution;
         for (double largest : {0.5, 0.1}) {
           lp.SetLargestCoordinate(largest);
-          if (lp.Solve(without, with_multipliers, best.margin, &solution)) {
-            if (solution.margin < MAX_MARGIN) {
+          if (lp.Solve(without, with_multipliers, MIN_MARGIN, &solution)) {
+            if (solution.margin < MAX_MARGIN &&
+                (best_support == 0 || IsBetter(solution, best))) {
               best = std::move(solution);
               best_support = without;
             }
@@ -306,6 +329,8 @@ LeafSearch::Result LeafSearch::TryClose(const Box &new_box, bool only_close) {
     }
   }
   result.margin = solution.margin;
+  result.true_margin = solution.true_margin;
+  result.solver_failed = !solution.optimal;
   if (!(solution.margin > MIN_MARGIN && solution.margin < MAX_MARGIN)) {
     return result;
   }
@@ -327,7 +352,7 @@ LeafSearch::Result LeafSearch::TryClose(const Box &new_box, bool only_close) {
   if (!best.witness.has_value() && !solid.other_lists.empty() &&
       IsSmall(box)) {
     lp.UseAllLists();
-    for (double largest : {1e9, 0.5, 0.1}) {
+    for (double largest : {LeafLP::LARGEST_COORDINATE, 0.5, 0.1}) {
       lp.SetLargestCoordinate(largest);
       LeafSolution all;
       if (!lp.SolveRelevant(multipliers, MIN_MARGIN, &all) ||

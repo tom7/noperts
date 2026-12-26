@@ -285,9 +285,9 @@ def Sums.add (s : Sums) (v d : Nat) (w : Wall) : Sums :=
   match w with
   | .turn a k => { s with
       a0 := Nat.add s.a0 (Nat.mul v (zn a.1)), a1 := Nat.add s.a1 (Nat.mul v (zn a.2.1)), a2 := Nat.add s.a2 (Nat.mul v (zn a.2.2)), av := Nat.add s.av (Nat.mul d k) }
-  | .flip m₀ m => { s with
+  | .flip m₀ m k => { s with
       m0 := Nat.add s.m0 (Nat.mul v (zn m₀)), m1 := Nat.add s.m1 (Nat.mul v (zn m.1)), m2 := Nat.add s.m2 (Nat.mul v (zn m.2.1)), m3 := Nat.add s.m3 (Nat.mul v (zn m.2.2)),
-      mv := Nat.add s.mv d }
+      mv := Nat.add s.mv (Nat.mul d k) }
 
 /-- Read the multipliers for the inequalities in the list: `m` has a binary digit for each of them. A multiplier has `w` digits, and `o = 2 ^ (w - 1)` stands for 0. -/
 def sums (w o : Nat) (k : Nat → Sums → Bool) (l : List Wall) : Nat → Nat → Sums → Bool :=
@@ -302,7 +302,7 @@ def mults (W : List Wall) (D w o : Nat) (k : Nat → Sums → Bool) : Bool :=
   | true => sums w o k W 15 D ⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩
   | false => sums w o k W (Nat.mod D (Nat.pow 2 W.length)) (Nat.shiftRight D W.length) ⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩
 
-/-- The contribution of the multipliers. `nq` are the squares `2 |n|²`; `al` is about `S² / (√2 |n|)`. (`al x² + S⁴ / al ≥ 2 S² x`.) -/
+/-- The contribution of the multipliers. `nq` are the squares `d |n|²`, where `d` is `Symmetry.rad`; `al` is about `S² / (√d |n|)`. (`al x² + S⁴ / al ≥ 2 S² x`.) -/
 def ext (n1 n2 nq : Nat) (s : Sums) (al T U0 U1 U2 AT : Nat) : Nat :=
   Nat.add (Nat.mul 536870912 (Nat.add (Nat.mul T (Nat.add (Nat.mul s.m1 E4) (Nat.add (Nat.mul s.m2 n1) (Nat.mul s.m3 n2))))
       (Nat.add (Nat.mul U0 (Nat.add (Nat.mul (Nat.add s.a0 s.m0) E4) (sb (Nat.mul s.m2 n2) (Nat.mul s.m3 n1))))
@@ -348,8 +348,14 @@ def leafOn (Q : Points) (listed : Bool) (c n1 n2 : Nat) (b : Box) (D ex : Nat) (
 def leaf (P : Solid) (c n1 n2 : Nat) (b : Box) (D ex : Nat) (k : Nat → Bool) : Bool :=
   P.more.rec true (fun l _ rec => leafOn ⟨l, P.m⟩ P.listed c n1 n2 b D ex (fun _ => true) && rec) && leafOn P.toPoints P.listed c n1 n2 b D ex k
 
-/-- `2 (S² + p² + q²)`. -/
-def sqs (R : Nat) : Nat := Nat.mul 2 (Nat.add (Nat.mul SS one4) R)
+/-- `d (S² + p² + q²)`. -/
+def sqs (d R : Nat) : Nat := Nat.mul d (Nat.add (Nat.mul SS one4) R)
+
+/-- The number `al` for the digit `i` of the certificate. The range fits the views of the domain: `S² / (√d |n|)` is between `S / √(3 d)` and `S / √d`. -/
+def slope (d i : Nat) : Nat :=
+  match d with
+  | 1 => Nat.add 9984 (Nat.mul 480 i)
+  | _ => Nat.add 6656 (Nat.mul 320 i)
 
 /-- A leaf without multipliers. -/
 def leafA (P : Solid) (sym : Bool) (c D : Nat) (k : Nat → Bool) (b : Box) : Bool :=
@@ -359,7 +365,7 @@ def leafA (P : Solid) (sym : Bool) (c D : Nat) (k : Nat → Bool) (b : Box) : Bo
 def leafB (P : Solid) (S : Symmetry) (c D : Nat) (k : Nat → Bool) (b : Box) : Bool :=
   views S.sorted b.p0 b.p1 b.q0 b.q1 (fun n1 n2 R => lins c b.x0 b.x1 b.y0 b.y1 b.z0 b.z1 (fun T U0 U1 U2 AT =>
     mults S.walls (Nat.shiftRight D 4) (Nat.add (Nat.mod D 16) 1) (Nat.pow 2 (Nat.mod D 16)) (fun D s =>
-      leaf P c n1 n2 b (Nat.shiftRight D 4) (Nat.mul P.unit (ext n1 n2 (sqs R) s (Nat.add 6656 (Nat.mul 320 (Nat.mod D 16))) T U0 U1 U2 AT)) k)))
+      leaf P c n1 n2 b (Nat.shiftRight D 4) (Nat.mul P.unit (ext n1 n2 (sqs S.rad R) s (slope S.rad (Nat.mod D 16)) T U0 U1 U2 AT)) k)))
 
 /-! ## Regions -/
 

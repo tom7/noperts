@@ -8,7 +8,7 @@
 // Entries of a direction below this can't be pivots.
 static constexpr double MIN_PIVOT = 1e-9;
 // Ratios that are closer than this count as equal.
-static constexpr double RATIO_TOLERANCE = 1e-13;
+static constexpr double RATIO_TOLERANCE = 1e-10;
 
 void Simplex::Reset(std::span<const double> rhs) {
   rows = (int)rhs.size();
