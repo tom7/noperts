@@ -22,7 +22,7 @@ open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.WallCK
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.H29.TieKC Minimality.H29.WallOrd
+open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.H29.WallOrd
 
 section scalar
 

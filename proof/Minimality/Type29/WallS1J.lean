@@ -2,7 +2,8 @@ module
 
 public import MathlibSubset
 public import Minimality.Type29.Chamber
-public import Minimality.Type29.TieKC
+public import Minimality.Type29.ChamberHA
+public import Minimality.Type29.SlabAH
 public import Minimality.Type29.WallJTie
 
 /-!
@@ -10,7 +11,7 @@ public import Minimality.Type29.WallJTie
 
 Letters `a = -a0, b = b0, h = h0, c = -a2, e = -b2, k = h2, s, t`; `J = a (k - 1) - h c`, `K = k a - h c`, `H = k b + h e`,
 `M = a e + b c`, `Nj = t K + (s - 1) H`, `L = s H - (1 - t) K`, `F0 = t (a - h - c + k) + (s - 1) (b + e)`.
-For `s < 1` and `0 < J` (so `1 < k`, `h < k`, `q < 0`, `h < a`, `H < M` by `ChamberHA.WallHAN`, `k < 1 + c` by `TieKC`):
+For `s < 1` and `0 < J` (so `1 < k`, `h < k`, `q < 0`, `h < a`, `H < M` by `ChamberHA.WallHAN`, `k < 1 + c` by `SlabAH`):
 
 * `Nj ≤ 0` (tie or not): `F0 < 0`, against `ChamberHA.y2_le` (the edge cell E02a).  With `G = t (c - k) + (1 - s) e`:
   `H G = t k (M - H) - e Nj > 0` and `k F0 = Nj - (k - h) G`.
@@ -136,10 +137,8 @@ private theorem wallS1J_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
     nlinarith [mul_nonneg H.ha.le (sub_nonneg.2 hk)]
   have hhk : N.h0 < N.h2 := by linarith
   have hq : -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) := by nlinarith [H.hc]
-  have hg : 0 < 1 + -N.a2 - N.h2 := by linarith [TieKC.wallKC_of N hN hD ht1 hHA hs1]
-  have hah : N.h0 < -N.a0 := by
-    have p := mul_lt_mul_of_pos_left (show N.h2 - 1 < -N.a2 by linarith) H.hh
-    nlinarith [mul_pos H.hh (sub_pos.2 hk1)]
+  have hah := hHA.ha hq hhk
+  have hg : 0 < 1 + -N.a2 - N.h2 := by linarith [(Minimality.SlabAH.slab N hN hD).2 hah]
   have hM := hHA.hM hs1 hq hhk
   have hM' : N.h2 * N.b0 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2 := by linarith
   have hF0 := ChamberHA.y2_le N hN hD hhk
@@ -174,7 +173,7 @@ private theorem wallS1J_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
 
 /-- **P2b in the shape of `Type29.Final.openP2b`**: `s < 1`, `q < 0`, `J ≥ 0` is empty, given the root walls `Chamber.WallsN`
 (`J = 0` needs `1 < s` by `WallsN.hs`), `ChamberHA.WallHAN` and `ChamberJ.WallJN` (`J > 0` gives the tie or `Nj ≤ 0`; its middle
-case `a2 + h2 = 1` is killed by `TieKC.wallKC_of`). -/
+case `a2 + h2 = 1` is killed by `SlabAH.slab`). -/
 theorem openP2b_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hs : N.s < 1) (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0) (hJ : N.h0 * -N.a2 ≤ -N.a0 * (N.h2 - 1))
     (hWs : Chamber.WallsN N) (hHA : ChamberHA.WallHAN N) (hWJ : ChamberJ.WallJN N) : False := by
@@ -188,7 +187,7 @@ theorem openP2b_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
   · refine wallS1J_of N hN hD ht hHA hs hJ' ?_
     rcases hWJ hqle hhk hJ with htie | ⟨_, hkc⟩ | hNj
     · exact Or.inl htie
-    · have := TieKC.wallKC_of N hN hD ht hHA hs; linarith only [this, hkc]
+    · have := (Minimality.SlabAH.slab N hN hD).2 hah; linarith only [this, hkc]
     · exact Or.inr hNj
   · have := hWs.hs hah hM (by linarith only [hJ0]) hqle
     linarith only [this, hs]

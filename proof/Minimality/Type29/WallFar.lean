@@ -20,7 +20,7 @@ open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.WallFar
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.TieKC Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU
+open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallH4 Minimality.H29.WallU
 
 /-- The far pentagon fails: the negation of the inequality of `FarRegion.RegionFar.hx` (strict order side).
 `W = (g H + e K) α`, `κ = h (1 + e) - k (1 - b)`. -/

@@ -1015,9 +1015,6 @@ theorem t_lt_one (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Sta
       linarith only [mul_nonneg (neg_nonneg.2 hn) hq'.le, mul_nonneg hR.le hσ, hB', hB, hn, hq',
         hR, hσ]
 
-theorem a2_add_h2_le_one_of {x : Fin 7 → ℝ³} {N : NF29 x} (hT : EdgeTieResid N) (ht : N.t < 1) :
-    N.a2 + N.h2 ≤ 1 := hT.ah ht
-
 /-! ### Satisfiability
 
 Shapes `(a0, b0, h0, a2, b2, h2, s, t)` of the domain with `1 ≤ t`, one per view (edge-on to 035, 023, close to 015), and

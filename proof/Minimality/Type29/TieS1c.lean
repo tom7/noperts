@@ -209,7 +209,7 @@ private theorem tieS1c_lex (N : NF29 x) (L : Lt N a b h c e k s t) (H : Cvx a b 
 end geom
 
 section wall
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie Minimality.H29.TieKC Minimality.H29.WallOrd
+open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie Minimality.H29.WallOrd
 variable {x : Fin 7 → ℝ³}
 
 /-- **Wall Q1**: `q ≤ 0` at `s = 1`. -/

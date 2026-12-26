@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type29.StageGOpen
 public import Minimality.Type29.StageGTies
+public import Minimality.Type29.SlabAH
 public import Minimality.Type29.SlabTlt
 public import Minimality.Type29.PRows
 public import Minimality.Type29.Edge36
@@ -61,7 +62,7 @@ private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsF
   have hC := not_cellIII_of_genResid N hD.hOB hR
   have hT := edgeTieResid N hN hD
   have ht := SlabT.t_lt_one N hN hD
-  have ha := SlabT.a2_add_h2_le_one_of hT ht
+  have ha := (Minimality.SlabAH.slab N hN hD).1
   have hW5 := PRows.not_regionW5N_of hN hD
   have hE36 := Edge36.edge36N_of N hN hD.ha2 hD.hb0 hD.hOB ht
   have hP1 := Planes.p1456N_of hN hD ht ha

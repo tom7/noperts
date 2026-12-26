@@ -3,7 +3,7 @@ module
 public import MathlibSubset
 public import Minimality.Type29.TieHK
 public import Minimality.Type29.PRows
-public import Minimality.Type29.TieKC
+public import Minimality.Type29.ChamberHA
 
 /-!
 # Type 29: the order wall `(1 - t) K ≤ s κ`
@@ -23,7 +23,7 @@ open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.WallOrd
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie Minimality.H29.TieKC
+open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
 
 section scalar
 variable {a b h c e k s t : ℝ}
