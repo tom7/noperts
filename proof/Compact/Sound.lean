@@ -26,7 +26,7 @@ set_option exponentiation.threshold 100000
 namespace Kernel
 
 theorem viewRow_spec [Lane] (ht : 90 < top) {n1 n2 : ℕ} {pv qv : ℕ → ℤ} (h1 : (n1 : ZMod M1) = P4 pv) (h2 : (n2 : ZMod M1) = P4 qv) (bp : ∀ v < 4, |pv v| ≤ 16384) (bq : ∀ v < 4, |qv v| ≤ 16384)
-    {x : ℤ × ℤ × ℤ} (b0 : |x.1| ≤ 2 ^ 20) (b1 : |x.2.1| ≤ 2 ^ 20) (b2 : |x.2.2| ≤ 2 ^ 20) (h : viewRow n1 n2 x = true) :
+    {x : ℤ × ℤ × ℤ} (b0 : |x.1| ≤ 2 ^ 64) (b1 : |x.2.1| ≤ 2 ^ 64) (b2 : |x.2.2| ≤ 2 ^ 64) (h : viewRow n1 n2 x = true) :
     ∀ v < 4, 0 ≤ x.1 * 16384 + x.2.1 * pv v + x.2.2 * qv v := by
   intro v hv
   have hT : (2 : ℤ) ^ 90 ≤ 2 ^ top := pow_le_pow_right₀ (by norm_num) ht.le
@@ -71,12 +71,12 @@ section
 variable {J : Type*} {V : J → Fin 3 → ℝ} {S : Symmetry} {b : Box}
 
 /-- The numbers of the region are small enough for the test. -/
-def Region.Small (R : Region) : Prop := (∀ x ∈ R.view, |x.1| ≤ 2 ^ 20 ∧ |x.2.1| ≤ 2 ^ 20 ∧ |x.2.2| ≤ 2 ^ 20) ∧ ∀ x ∈ R.rot, 0 ≤ x.2.2.2
+def Region.Small (R : Region) : Prop := (∀ x ∈ R.view, |x.1| ≤ 2 ^ 64 ∧ |x.2.1| ≤ 2 ^ 64 ∧ |x.2.2| ≤ 2 ^ 64) ∧ ∀ x ∈ R.rot, 0 ≤ x.2.2.2
 
 theorem Region.small_of_test {R : Region} (h : smallRegion R = true) : R.Small := by
   unfold smallRegion at h
   simp only [Bool.and_eq_true, List.all_eq_true, decide_eq_true_eq] at h
-  have t : ∀ {x : ℤ}, Nat.ble x.natAbs 1048576 = true → |x| ≤ 2 ^ 20 := fun h => by
+  have t : ∀ {x : ℤ}, Nat.ble x.natAbs (Nat.pow 2 64) = true → |x| ≤ 2 ^ 64 := fun h => by
     rw [Int.abs_eq_natAbs]; exact_mod_cast Nat.le_of_ble_eq_true h
   exact ⟨fun x hx => ⟨t (h.1 x hx).1, t (h.1 x hx).2.1, t (h.1 x hx).2.2⟩, h.2⟩
 

@@ -18,8 +18,8 @@ monomial in `x` times an integer vector, and `q` is a natural number.
 the sum 0. The conditions are polynomial inequalities on the box:
 
 * the support of the direction `n × c` is at the vertex `j`;
-* `∑ s ^ e c · ((N v_i - D v_j) × n) ≥ l₀ g + l₁ r g`, where `N / D` is the rotation, `g ≥ 0` is the condition of the cell for a mirror, and `r` is a power
-  of `x₂`.
+* `∑ s ^ e c · ((N v_i - D v_j) × n) ≥ l₀ g + l₁ r g + |u|²`, where `N / D` is the rotation, `g ≥ 0` is the condition of the cell for a mirror, and `r` is a
+  power of `x₂`. For a fit, also with contact, the left side is at most 0, and so `u = 0`.
 
 **Kernel arithmetic.** On a box write `den x = (lo + hi y) / (1 + y)` with `y ≥ 0`. A polynomial `F(x)` of degree `d` (in each variable), times `(den (1 + y)) ^ d`, is a
 polynomial in `y`; its coefficients are positive multiples of the Bernstein coefficients of `F`. If they are not negative then `F ≥ 0` on the box. To find all
@@ -258,16 +258,6 @@ def allL (p : List Contact → Bool) : List (List Contact) → Bool
   | [] => true
   | l :: L => p l && allL p L
 
-/-- One of the vectors is not parallel to `c`. -/
-def npar (c0 c1 c2 : Int) : List Contact → Bool
-  | [] => false
-  | t :: l => !(isZ (crs c1 c2 t.c1 t.c2) && (isZ (crs c2 c0 t.c2 t.c0) && isZ (crs c0 c1 t.c0 t.c1))) || npar c0 c1 c2 l
-
-/-- Two of the vectors `c` for the same power of `s` are not parallel. Then one of the directions `n × c` is not 0. -/
-def nontriv : List (List Contact) → Bool
-  | [] => false
-  | l :: L => (match l with | [] => false | t :: l => npar t.c0 t.c1 t.c2 l) || nontriv L
-
 /-! ## Nodes -/
 
 /-- The degree of the sum over the contacts. -/
@@ -294,9 +284,10 @@ def gopt (C : Chart) (x w : V5 Int) (l0 l1 : Nat) : Int :=
   | none => 0
   | some m => gpart C x w l0 l1 (withPose C x w (gc m))
 
-/-- The left side minus the multipliers. -/
+/-- The left side minus `|u|²` and the multipliers. -/
 def ineqN (C : Chart) (l0 l1 : Nat) (L : List (List Contact)) (x w : V5 Int) : Int :=
-  Int.sub (Int.mul (wt x w (C.d.sub C.df)) (withPose C x w (fun n0 n1 n2 Q u0 u1 u2 => val C.P n0 n1 n2 Q u0 u1 u2 (fun e => hom x w (Deg.s C.E) (Deg.s e)) L)))
+  Int.sub (Int.mul (wt x w (C.d.sub C.df)) (withPose C x w (fun n0 n1 n2 Q u0 u1 u2 =>
+      Int.sub (val C.P n0 n1 n2 Q u0 u1 u2 (fun e => hom x w (Deg.s C.E) (Deg.s e)) L) (Int.mul (wt x w (C.dn.add (Deg.s C.E))) (dot u0 u1 u2 u0 u1 u2)))))
     (gopt C x w l0 l1)
 
 def supports (C : Chart) (cb : Nat) (L : List (List Contact)) (x w : V5 Int) : Bool :=
@@ -306,9 +297,9 @@ def supports (C : Chart) (cb : Nat) (L : List (List Contact)) (x w : V5 Int) : B
 def count (E : Nat) (L : List (List Contact)) : Bool := Nat.ble L.length (Nat.succ E) && allL (fun l => Nat.ble l.length 64) L
 
 def leafOk (C : Chart) (cb l0 l1 : Nat) (L : List (List Contact)) (lo hi : V5 Int) : Bool :=
-  count C.E L && (allL (bal 0 0 0) L && (nontriv L && ((Nat.ble l0 (Nat.pow 2 cb) && Nat.ble l1 (Nat.pow 2 cb)) &&
+  count C.E L && (allL (bal 0 0 0) L && ((Nat.ble l0 (Nat.pow 2 cb) && Nat.ble l1 (Nat.pow 2 cb)) &&
     (supports C cb L (pts lo hi (ys (Nat.add C.bs cb) C.ds)) (wts C.den (ys (Nat.add C.bs cb) C.ds)) &&
-      pos (mask (Nat.add C.b cb) C.d.size) (ineqN C l0 l1 L (pts lo hi (ys (Nat.add C.b cb) C.d)) (wts C.den (ys (Nat.add C.b cb) C.d)))))))
+      pos (mask (Nat.add C.b cb) C.d.size) (ineqN C l0 l1 L (pts lo hi (ys (Nat.add C.b cb) C.d)) (wts C.den (ys (Nat.add C.b cb) C.d))))))
 
 /-! ## Bounds, and the conditions for a chart -/
 
@@ -327,7 +318,7 @@ def mu (B : V5 Nat) (d : Deg) : Nat :=
 
 /-- With `N`, `U` the sums for the view and the rotation: the bound for the inequality, if the numbers in the leaf are at most 1. -/
 def Kb (P : Solid) (E q N U : Nat) : Nat :=
-  Nat.mul (Nat.mul (Nat.add q U) (Nat.add q U)) (Nat.add (Nat.mul (Nat.mul (Nat.mul 6144 P.m) (Nat.succ E)) N) (Nat.mul 72 (Nat.mul N N)))
+  Nat.mul (Nat.mul (Nat.add q U) (Nat.add q U)) (Nat.add (Nat.add (Nat.mul (Nat.mul (Nat.mul 6144 P.m) (Nat.succ E)) N) (Nat.mul 72 (Nat.mul N N))) 3)
 /-- The bound for the supports. -/
 def Ks (P : Solid) (N : Nat) : Nat := Nat.mul (Nat.mul (Nat.mul 12 P.pts.length) P.m) N
 

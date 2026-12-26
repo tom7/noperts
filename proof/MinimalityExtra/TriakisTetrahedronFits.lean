@@ -155,11 +155,7 @@ theorem family_of_facts (hF : FarTablesValid) (hC : CapFitHolds) (hN : NearFitHo
     (hrig : ∀ x y z : ℝ, 0 ≤ z → z ≤ y → y ≤ x → 0 < x → (1 - 11 / 20) * (x - y) ≤ 2 * (11 / 20) * z → ¬ (x = y ∧ z = 0) →
       Robust.RigidAt (solid (11 / 20)) !₂[x, y, z]) :
     ∃ ε : ℝ, 0 < ε ∧ (∀ a, |a - 11 / 20| < ε → IsNopert (Finset.univ.image (solid a))) ∧
-      ∀ a b, |a - 11 / 20| < ε → |b - 11 / 20| < ε → (∃ σ : Equiv.Perm (Fin 8), Similar (solid a) (solid b ∘ σ)) → a = b := by
-  obtain ⟨ε, hε, H⟩ := isNopert_near (a₀ := 11 / 20) (by norm_num) (by norm_num) (fitsOnlyTrivially hF hC hN) (good_of_views (by norm_num) (by norm_num) hrig)
-  refine ⟨min ε (1 / 20), lt_min hε (by norm_num), fun a ha => H a (ha.trans_le (min_le_left _ _)), fun a b ha hb ⟨σ, h⟩ => ?_⟩
-  have a1 := abs_lt.1 (ha.trans_le (min_le_right _ _))
-  have b1 := abs_lt.1 (hb.trans_le (min_le_right _ _))
-  exact eq_of_similar (by linarith) (by linarith) (by linarith) (by linarith) h
+      ∀ a b, |a - 11 / 20| < ε → |b - 11 / 20| < ε → (∃ σ : Equiv.Perm (Fin 8), Similar (solid a) (solid b ∘ σ)) → a = b :=
+  family_of_fits (fitsOnlyTrivially hF hC hN) hrig
 
 end TriakisTetrahedron

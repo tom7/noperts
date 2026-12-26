@@ -88,7 +88,7 @@ globs = ["Septopert", "Septopert.+"]
 name = "Compact"
 globs = ["Compact.+"]
 
-# Optional, and not in the default targets: the compact kernel-checked proof that the Septopert is a nopert.
+# Optional, and not in the default targets: the compact kernel-checked proofs that the Septopert and its siblings are noperts.
 [[lean_lib]]
 name = "CompactSeptopert"
 globs = ["CompactSeptopert.+"]
@@ -126,6 +126,18 @@ globs = ["CompactEightFaces.+"]
 [[lean_lib]]
 name = "CompactNineFaces"
 globs = ["CompactNineFaces.+"]
+
+[[lean_lib]]
+name = "CompactSeptopertM12"
+globs = ["CompactSeptopertM12.+"]
+
+[[lean_lib]]
+name = "CompactSeptopertM18"
+globs = ["CompactSeptopertM18.+"]
+
+[[lean_lib]]
+name = "CompactSeptopertClassic"
+globs = ["CompactSeptopertClassic.+"]
 
 [[lean_lib]]
 name = "ProofOfMainTheorem"

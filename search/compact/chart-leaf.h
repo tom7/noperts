@@ -26,9 +26,8 @@ int WitnessCost(const Chart &chart, const ChartWitness &witness);
 
 class ChartLeafSearch {
  public:
-  // The chart must outlive the object. With `strict`, the witnesses also
-  // exclude fits with contact.
-  ChartLeafSearch(const Chart &chart, bool strict);
+  // The chart must outlive the object.
+  explicit ChartLeafSearch(const Chart &chart);
 
   struct Result {
     // The margin of the linear program. If it isn't positive, there is no
@@ -50,7 +49,7 @@ class ChartLeafSearch {
   // Some of the forces of the chart, as indices.
   using Subset = std::vector<int>;
 
-  // The multipliers of the chart, and that of |u|^2 if it is strict.
+  // The multipliers of the chart, and then that of |u|^2.
   int NumMultipliers() const { return (int)subtracted.size(); }
 
   std::vector<double> Norm(const ChartBox &box, const Subset &subset) const;
@@ -64,7 +63,6 @@ class ChartLeafSearch {
   Result CloseWith(const ChartBox &box, const Subset &subset);
 
   const Chart &chart;
-  const bool strict = false;
   // The polynomials -g, and -|u|^2.
   std::vector<Poly> subtracted;
   MaxMargin solver;
@@ -74,6 +72,6 @@ class ChartLeafSearch {
 // The exact test of a leaf, from the definition of the chart. (It is separate
 // from the search, which does the same test with its own tables.)
 bool TestChartLeaf(const Chart &chart, const ChartBox &box,
-                   const ChartWitness &witness, bool strict);
+                   const ChartWitness &witness);
 
 #endif

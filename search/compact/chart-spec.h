@@ -26,9 +26,12 @@
 //   region NAME           the region of the solid's file that it helps to cover
 //   kind point            or curve
 //   e, b1, b2, w0, w1, w2 X Y Z      the vectors above; integers
+//   view_scale D          for the search: divide the view by D (a power of 2,
+//                         if the vectors e, b1, b2 have large numbers)
 //   size S                s is in [0, S]
 //   wedge                 only c1, c2 >= 0
 //   curve_range T0 T1     t is in [T0, T1]
+//   curve_denominator D   the ends of the intervals of t are integers over D
 //   spin_power K          k above; 0 if this is absent
 //   spin_factor L         l; 1 if this is absent
 //   scalar Q              q; 1 if this is absent
@@ -43,8 +46,10 @@
 //                         a weight s: for vertices that are next to each other
 //                         in the shadow, and not I = J (which is always used)
 //   unused I ...          vertices that can't touch, inside of the shadow
-//   keep_s                for the search: s is never halved
 //   depth D               for the search: the largest depth of a tree
+//   lean NAME TYPE PREFIX for the proof: the charts are in the theorem
+//                         testsNAME : TYPE SOLID, as fields that begin with
+//                         PREFIX. The region and the view face follow.
 
 #ifndef _COMPACT_CHART_SPEC_H
 #define _COMPACT_CHART_SPEC_H
@@ -57,6 +62,7 @@
 #include <vector>
 
 #include "bignum/big.h"
+#include "solid.h"
 #include "vec3.h"
 
 // Which chart of a family.
@@ -81,6 +87,7 @@ struct ChartFamily {
   BigRat size;
   bool wedge = false;
   BigRat curve_low, curve_high;
+  int64_t curve_denominator = 1;
   // Pairs (A, B).
   std::vector<std::array<int64_t, 2>> chamber;
   std::optional<std::array<int64_t, 4>> mirror;
@@ -89,8 +96,10 @@ struct ChartFamily {
   std::vector<std::pair<int, int>> loose;
   std::vector<int> unused;
   // For the search.
-  bool keep_s = false;
+  int64_t view_scale = 1;
   int max_depth = 16;
+  // For the proof.
+  std::string lean_name, lean_type, lean_prefix;
 
   // The charts that need a tree: not the skipped ones, nor those whose views
   // are all outside of the chamber (or at the end of another face).
@@ -100,6 +109,10 @@ struct ChartFamily {
 // These abort if the input is malformed.
 std::vector<ChartFamily> ParseChartFamilies(std::string_view contents);
 std::vector<ChartFamily> ReadChartFamilies(const std::string &filename);
+
+// Those whose region the solid has. So related solids can share a file.
+std::vector<ChartFamily> FamiliesOfSolid(
+    const std::vector<ChartFamily> &families, const Solid &solid);
 
 const ChartFamily &GetChartFamily(const std::vector<ChartFamily> &families,
                                   std::string_view name);

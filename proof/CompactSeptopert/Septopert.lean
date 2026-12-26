@@ -7,8 +7,7 @@ public import Compact.SpecialCharts
 /-!
 # The Septopert
 
-The solid, and the regions near the identity that its main cover leaves to local charts: M, A, U and P (see `Compact/SpecialCharts.lean`), and G, for the views next to
-`(11, 4, -3)`.
+The solid, and the regions near the identity that its main cover leaves to local charts (see `Compact/SpecialCharts.lean`).
 -/
 
 namespace CompactSeptopert
@@ -23,13 +22,8 @@ def septopert : Solid where
   hm := by decide
   solid := by decide
 
-theorem symmetric_septopert : septopert.Symmetric := by decide
-
 /-- The regions, in the order of the certificate. -/
-def regions : List Region := [regionM, regionA, regionU, regionP, pointRegion 11 4 (-3) 16]
-
-/-- The charts for G. -/
-def specG : Spec := pointSpec septopert 11 4 (-3) 16
+abbrev regions : List Region := [regionM, regionA, regionU, curveP.region]
 
 end CompactSeptopert
 

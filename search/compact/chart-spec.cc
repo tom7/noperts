@@ -115,6 +115,15 @@ static void SetField(const Fields &fields, ChartFamily *family) {
     family->curve_low = fields.Rational(0);
     family->curve_high = fields.Rational(1);
 
+  } else if (key == "curve_denominator") {
+    fields.CheckCount(1);
+    family->curve_denominator = fields.Int(0);
+
+  } else if (key == "view_scale") {
+    fields.CheckCount(1);
+    family->view_scale = fields.Int(0);
+    CHECK(family->view_scale > 0);
+
   } else if (key == "spin_power") {
     fields.CheckCount(1);
     family->spin_power = (int)fields.Int(0);
@@ -164,13 +173,15 @@ static void SetField(const Fields &fields, ChartFamily *family) {
       family->unused.push_back((int)fields.Int(i));
     }
 
-  } else if (key == "keep_s") {
-    fields.CheckCount(0);
-    family->keep_s = true;
-
   } else if (key == "depth") {
     fields.CheckCount(1);
     family->max_depth = (int)fields.Int(0);
+
+  } else if (key == "lean") {
+    fields.CheckCount(3);
+    family->lean_name = fields.words[1];
+    family->lean_type = fields.words[2];
+    family->lean_prefix = fields.words[3];
 
   } else {
     LOG(FATAL) << "Unknown keyword: " << key;
@@ -202,6 +213,12 @@ std::vector<ChartFamily> ParseChartFamilies(std::string_view contents) {
     CHECK(!family.curve || family.curve_low < family.curve_high) <<
       family.name << " has no curve_range.";
     CHECK(!(family.curve && family.wedge)) << family.name;
+    CHECK(family.view_scale == 1 || !family.mirror.has_value()) <<
+      family.name << ": the multipliers would have another scale.";
+    for (const BigRat &t : {family.curve_low, family.curve_high}) {
+      CHECK((t * family.curve_denominator).Denominator() == 1) <<
+        family.name << ": curve_denominator doesn't fit the range.";
+    }
   }
   return families;
 }
@@ -210,6 +227,20 @@ std::vector<ChartFamily> ReadChartFamilies(const std::string &filename) {
   std::optional<std::string> contents = Util::ReadFileOpt(filename);
   CHECK(contents.has_value()) << "Can't read " << filename;
   return ParseChartFamilies(contents.value());
+}
+
+std::vector<ChartFamily> FamiliesOfSolid(
+    const std::vector<ChartFamily> &families, const Solid &solid) {
+  std::vector<ChartFamily> kept;
+  for (const ChartFamily &family : families) {
+    for (const Region &region : solid.handled) {
+      if (region.name == family.region) {
+        kept.push_back(family);
+        break;
+      }
+    }
+  }
+  return kept;
 }
 
 const ChartFamily &GetChartFamily(const std::vector<ChartFamily> &families,

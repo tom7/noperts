@@ -26,6 +26,9 @@ theorem good_swap {p q : ℝ} {w : Fin 3 → ℝ} (h : Good triakis.vert ![1, q,
     have k : ∀ v ∈ triakis.pts, (v.1, v.2.2, v.2.1) ∈ triakis.pts := by decide
     exact fun i => triakis.mem_vert (k _ (List.getElem_mem i.2))
   rintro ⟨τ, hτ⟩
+  suffices e : ![-w 0, -w 2, -w 1] = 0 by
+    funext k; fin_cases k
+    exacts [neg_eq_zero.mp (congrFun e 0), neg_eq_zero.mp (congrFun e 2), neg_eq_zero.mp (congrFun e 1)]
   refine h ⟨![τ 0, τ 2, τ 1], fun d hd hd0 i => ?_⟩
   obtain ⟨i', hi⟩ := hv i
   have hd' : ![d 0, d 2, d 1] ≠ 0 := fun e => hd0 (by funext k; fin_cases k; exacts [congrFun e 0, congrFun e 2, congrFun e 1])
@@ -37,7 +40,7 @@ theorem good_swap {p q : ℝ} {w : Fin 3 → ℝ} (h : Good triakis.vert ![1, q,
   simp [turn, qsq, dotProduct, Fin.sum_univ_three, crossProduct, Matrix.vecHead, Matrix.vecTail] at hj ⊢
   linarith
 
-/-- No pose of the region `near` is a passage, if no pose of the region M is one. -/
+/-- The identity is the only fit in the region `near`, if this is so in the region M. -/
 theorem near_regionOK (hM : RegionOK triakis.vert regionM .td) : RegionOK triakis.vert near .td := by
   intro p q w hq hqp hp hc hN
   have hq0 : 0 ≤ q := by simpa [Symmetry.td] using hq
