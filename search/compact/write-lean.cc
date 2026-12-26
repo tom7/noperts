@@ -8,9 +8,11 @@
 //
 // The output depends only on the options and the contents of the two files.
 
+#include <algorithm>
 #include <array>
 #include <cstdint>
 #include <format>
+#include <functional>
 #include <map>
 #include <string>
 #include <string_view>
@@ -20,6 +22,8 @@
 #include "ansi.h"
 #include "base/logging.h"
 #include "base/print.h"
+#include "bignum/big-overloads.h"
+#include "bignum/big.h"
 #include "box.h"
 #include "certificate.h"
 #include "solid.h"
@@ -52,6 +56,9 @@ struct Options {
 // The checker wants a number that is larger than the depth of the tree.
 static constexpr int FUEL = 76;
 
+// The default of `Solid.top` in Lean.
+static constexpr int DEFAULT_TOP = 111;
+
 // A box as a Lean term. There, 0 is the lower end of a chart, not the middle.
 static std::string BoxText(const Box &box) {
   std::vector<std::string> ends;
@@ -80,9 +87,17 @@ static std::string ModuleText(const std::vector<std::string> &imports,
 }
 
 static std::string RegionText(const Region &region) {
-  const int64_t k = region.rot.empty() ? 0 : region.rot[0][0];
-  if (region.view.empty() && region.rot == CubeRegion(1, k).rot) {
-    return std::format("cube {}", k);
+  if (region.view.empty() && region.rot.size() == 3) {
+    // The order of the rows doesn't matter; after a shift they are permuted.
+    std::vector<std::array<int64_t, 4>> rows = region.rot;
+    std::sort(rows.begin(), rows.end(), std::greater<>());
+    const int64_t a = rows[0][0], b = rows[1][1], c = rows[2][2];
+    if (rows == CubeRegion(1, a).rot) return std::format("cube {}", a);
+    if (rows == std::vector<std::array<int64_t, 4>>{
+          {a, 0, 0, 1}, {0, b, 0, 1}, {0, 0, c, 1}} &&
+        a > 0 && b > 0 && c > 0) {
+      return std::format("cuboid {} {} {}", a, b, c);
+    }
   }
 
   std::vector<std::string> view, rot;
@@ -95,32 +110,82 @@ static std::string RegionText(const Region &region) {
   return std::format("⟨[{}], [{}]⟩", Join(view), Join(rot));
 }
 
-static std::string SolidText(const Options &options, const Solid &solid) {
-  int64_t size = 0;
-  std::vector<std::string> points, regions;
-  for (const auto &[x, y, z] : solid.vertices) {
-    points.push_back(std::format("({}, {}, {})", x, y, z));
-    for (int64_t c : {x, y, z}) size = std::max(size, std::abs(c));
-  }
-  for (const Region &region : solid.handled) {
+// The regions in the coordinates of a view chart, as a Lean list.
+static std::string RegionList(const Solid &solid, int view_chart) {
+  std::vector<std::string> regions;
+  for (const Region &region : ViewChart(solid, view_chart).handled) {
     regions.push_back(RegionText(region));
   }
+  return std::format("[{}]", Join(regions));
+}
+
+// Whether the regions are the same in all charts of the view.
+static bool SameRegions(const Solid &solid) {
+  for (int c = 1; c < solid.num_view_charts; c++) {
+    if (RegionList(solid, c) != RegionList(solid, 0)) return false;
+  }
+  return true;
+}
+
+static std::string RegionsText(const Solid &solid) {
+  if (SameRegions(solid)) {
+    return std::format(
+        "/-- The poses that are left to another proof. -/\n"
+        "def regions : List Region := {}\n", RegionList(solid, 0));
+  }
+  return std::format(
+      "/-- The poses that are left to another proof, in the coordinates of each view chart. -/\n"
+      "def regions : ℕ → List Region\n"
+      "  | 0 => {}\n"
+      "  | 1 => {}\n"
+      "  | _ => {}\n",
+      RegionList(solid, 0), RegionList(solid, 1), RegionList(solid, 2));
+}
+
+// The size of the numbers in Lean, `Solid.top`: see `Solid.hm`.
+static int Top(const Solid &solid, const BigInt &size) {
+  const BigInt two(2);
+  const BigInt bound = BigInt::Pow(two, 74 + 16) * size +
+    BigInt::Pow(two, 83) * solid.multiplier_unit;
+  return std::max(DEFAULT_TOP, (int)BigInt::NumBits(bound));
+}
+
+static std::string SolidText(const Options &options, const Solid &solid) {
+  std::vector<BigInt3> vertices = solid.exact_vertices;
+  if (vertices.empty()) {
+    for (const auto &[x, y, z] : solid.vertices) {
+      vertices.push_back({BigInt(x), BigInt(y), BigInt(z)});
+    }
+  }
+  BigInt size(0);
+  std::vector<std::string> points;
+  for (const auto &[x, y, z] : vertices) {
+    points.push_back(std::format("({}, {}, {})",
+                                 x.ToString(), y.ToString(), z.ToString()));
+    for (const BigInt &c : {x, y, z}) {
+      if (BigInt::Abs(c) > size) size = BigInt::Abs(c);
+    }
+  }
+  // Lean's `decide` needs the kernel for large numbers.
+  const int top = Top(solid, size);
+  const std::string_view decide =
+    top > DEFAULT_TOP ? "by decide +kernel" : "by decide";
 
   std::string body = std::format(
       "/-- The solid, with {} vertices. -/\n"
       "def {} : Solid where\n"
       "  pts := [{}]\n"
-      "  m := {}\n"
-      "  size := by decide\n"
-      "  hm := by decide\n",
-      solid.NumVertices(), options.solid, Join(points), size);
+      "  m := {}\n",
+      solid.NumVertices(), options.solid, Join(points), size.ToString());
+  if (top > DEFAULT_TOP) body += std::format("  top := {}\n", top);
   if (solid.multiplier_unit != 1) {
     body += std::format("  unit := {}\n", solid.multiplier_unit);
   }
   body += std::format(
-      "  solid := by decide\n\n"
-      "/-- The poses that are left to another proof. -/\n"
-      "def regions : List Region := [{}]\n", Join(regions));
+      "  size := {}\n"
+      "  hm := {}\n"
+      "  solid := {}\n\n{}",
+      decide, decide, decide, RegionsText(solid));
   return ModuleText(
       {"Compact.Sound"},
       "# The solid\n\n"
@@ -163,12 +228,16 @@ struct Writer {
   std::string Covered(std::string_view view_chart,
                       std::string_view rotation_chart,
                       std::string_view box) const {
-    return solid.num_view_charts == 1 ?
-      std::format("Covered {}.vert {} regions {} {}",
-                  options.solid, SymmetryName(solid), rotation_chart, box) :
-      std::format("Covered ({}.chart {}).vert {} regions {} {}",
-                  options.solid, view_chart, SymmetryName(solid),
-                  rotation_chart, box);
+    if (solid.num_view_charts == 1) {
+      return std::format("Covered {}.vert {} regions {} {}",
+                         options.solid, SymmetryName(solid), rotation_chart,
+                         box);
+    }
+    const std::string regions = SameRegions(solid) ? "regions" :
+      std::format("(regions {})", view_chart);
+    return std::format("Covered ({}.chart {}).vert {} {} {} {}",
+                       options.solid, view_chart, SymmetryName(solid), regions,
+                       rotation_chart, box);
   }
 
   void AddPart(const std::string &theorem, const std::string &statement,
