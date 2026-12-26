@@ -97,7 +97,7 @@ structure Chart.Good (C : Chart) : Prop where
   d3 : C.dn.x3 = 0
   d4 : C.dn.x4 = 0
   df : C.df.le C.d = true
-  dg : C.mir = true → C.dg.le C.d = true ∧ C.dgr.le C.d = true
+  mir : ∀ m ∈ C.mir, (m.1.natAbs ≤ 1 ∧ m.2.1.natAbs ≤ 1 ∧ m.2.2.natAbs ≤ 1) ∧ C.dg.le C.d = true ∧ C.dgr.le C.d = true
   b : Kb C.P C.E C.q (sumT C.n) (sumT C.u) * mu C.B C.d < 2 ^ (C.b - 1)
   bs : Ks C.P (sumT C.n) * mu C.B C.dn < 2 ^ (C.bs - 1)
   cham : ∀ l ∈ C.cham, allS (fun t => t.e.le C.dc) l = true ∧ sumS l * mu C.B C.dc < 2 ^ (C.bc - 1)
@@ -117,9 +117,9 @@ theorem allCh_iff {p : List STerm → Bool} : ∀ {L : List (List STerm)}, allCh
 
 theorem Chart.Good.of_good {C : Chart} (h : C.good = true) : C.Good := by
   unfold Chart.good at h
-  simp only [Bool.and_eq_true, isZero, Nat.blt_eq, Bool.or_eq_true, Bool.not_eq_true'] at h
+  simp only [Bool.and_eq_true, isZero, Nat.blt_eq] at h
   obtain ⟨⟨h1, h2⟩, ⟨h3, h4⟩, ⟨h5, h6⟩, ⟨h7, h8⟩, h9, ⟨a0, a1, a2, a3, a4⟩, ⟨b1, b2, b3⟩, h10⟩ := h
-  refine ⟨h1, h2, Nat.eq_of_beq_eq_true h3, Nat.eq_of_beq_eq_true h4, h5, fun hm => by simpa [hm] using h6, h7, h8, fun l hl => ?_, fun i => ?_, b1, b2, b3, Deg.le_iff h10⟩
+  refine ⟨h1, h2, Nat.eq_of_beq_eq_true h3, Nat.eq_of_beq_eq_true h4, h5, fun m hm => by simpa [Chart.mirGood, Option.mem_def.mp hm] using h6, h7, h8, fun l hl => ?_, fun i => ?_, b1, b2, b3, Deg.le_iff h10⟩
   · have := allCh_iff h9 l hl
     simp only [Bool.and_eq_true, Nat.blt_eq] at this
     exact this
@@ -337,10 +337,15 @@ section
 variable {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (hh : InB C.B hi)
 include hC hl hh
 
+/-- The contribution of the multipliers. -/
+def Chart.goptR (C : Chart) (l0 l1 : ℕ) (x : V5 ℝ) : ℝ :=
+  match C.mir with
+  | none => 0
+  | some m => (l0 + l1 * x.x2 ^ C.r) * gR m (C.nR x) C.q (C.uR x)
+
 /-- The sum over the contacts minus the multipliers. -/
 def Chart.ineqR (C : Chart) (l0 l1 : ℕ) (L : List (List Contact)) (x : V5 ℝ) : ℝ :=
-  psumR (cvR C.P (C.nR x) C.q (C.uR x)) x.x0 0 L -
-    if C.mir = true then (l0 + l1 * x.x2 ^ C.r) * gR (C.nR x) C.q (C.uR x) else 0
+  psumR (cvR C.P (C.nR x) C.q (C.uR x)) x.x0 0 L - C.goptR l0 l1 x
 
 theorem ineq_nonneg {cb l0 l1 : ℕ} {L : List (List Contact)} (h0 : l0 ≤ 2 ^ cb) (h1 : l1 ≤ 2 ^ cb) (hE : L.length ≤ C.E + 1)
     (hL : ∀ l ∈ L, l.length ≤ 64) (hc : ∀ l ∈ L, ∀ t ∈ l, t.Small cb)
@@ -361,14 +366,13 @@ theorem ineq_nonneg {cb l0 l1 : ℕ} {L : List (List Contact)} (h0 : l0 ≤ 2 ^ 
   have v := Rep.pad hC.df (Rep.val (P := C.P) n0 n1 n2 q u0 u1 u2 hS hE hL hc)
   set A := (C.q + sumT C.u) * (C.q + sumT C.u) with hA
   set N := sumT C.n with hN
-  have g : Rep K C.d (32 * (A * (N * N)) * 2 ^ cb) (gopt C K.P K.Q l0 l1)
-      (if C.mir = true then (l0 + l1 * x.x2 ^ C.r) * gR (C.nR x) C.q (C.uR x) else 0) := by
-    unfold gopt
+  have g : Rep K C.d (72 * (A * (N * N)) * 2 ^ cb) (gopt C K.P K.Q l0 l1) (C.goptR l0 l1 x) := by
+    unfold gopt Chart.goptR
     cases hm : C.mir with
-    | false => simpa using (Rep.zero (K := K) (d := C.d)).mono (Nat.zero_le _)
-    | true =>
-      obtain ⟨d1, d2⟩ := hC.dg hm
-      have g0 := Rep.gc n0 n1 n2 q u0 u1 u2
+    | none => simpa using (Rep.zero (K := K) (d := C.d)).mono (Nat.zero_le _)
+    | some m =>
+      obtain ⟨⟨m0, m1, m2⟩, d1, d2⟩ := hC.mir m hm
+      have g0 := Rep.gc m0 m1 m2 n0 n1 n2 q u0 u1 u2
       have g1 := (Rep.pad d1 g0).smul' (a := Int.ofNat l0) (A := 2 ^ cb) h0
       have r : Rep K (Deg.r C.r) 1 (hom K.P K.Q (Deg.r C.r) (Deg.r C.r)) (x.x2 ^ C.r) :=
         (Rep.hom (K := K) (Deg.le_refl _)).of_eq (by simp [mon, Deg.r]; rfl)
@@ -379,10 +383,10 @@ theorem ineq_nonneg {cb l0 l1 : ℕ} {L : List (List Contact)} (h0 : l0 ≤ 2 ^ 
       rw [e] at g2
       have g3 := g2.smul' (a := Int.ofNat l1) (A := 2 ^ cb) h1
       refine ((g1.add g3).mono (by apply le_of_eq; ring)).of_eq ?_
-      simp only [ite_true, Int.ofNat_eq_natCast, Int.cast_natCast]; ring
+      simp only [Int.ofNat_eq_natCast, Int.cast_natCast]; ring
   refine Rep.nonneg (d' := C.d) (by have := hC.b0; omega) (Deg.le_refl _) rfl (v.sub g) ?_ hp
-  have e : A * (6144 * C.P.m * (C.E + 1) * N) * 2 ^ cb + 32 * (A * (N * N)) * 2 ^ cb = Kb C.P C.E C.q N (sumT C.u) * 2 ^ cb := by
-    show _ = A * (6144 * C.P.m * (C.E + 1) * N + 32 * (N * N)) * 2 ^ cb
+  have e : A * (6144 * C.P.m * (C.E + 1) * N) * 2 ^ cb + 72 * (A * (N * N)) * 2 ^ cb = Kb C.P C.E C.q N (sumT C.u) * 2 ^ cb := by
+    show _ = A * (6144 * C.P.m * (C.E + 1) * N + 72 * (N * N)) * 2 ^ cb
     ring
   have e' : C.b + cb - 1 = C.b - 1 + cb := by have := hC.b0; omega
   rw [e, Ctx.m_eq, e', pow_add, mul_right_comm]
@@ -457,16 +461,10 @@ theorem bal_flat (n : Fin 3 → ℝ) (s : ℝ) : ∀ {L : List (List Contact)} (
     rw [flat, List.map_append, List.sum_append, this, h l List.mem_cons_self, bal_flat n s (e + 1) fun l' h' => h l' (List.mem_cons_of_mem _ h')]
     simp
 
-theorem gR_nonneg {n : Fin 3 → ℝ} {q : ℝ} {u : Fin 3 → ℝ} (h : Cell n q u) : 0 ≤ gR n q u := by
-  have := h.mirror 1
-  simp [mir, crossProduct, dotProduct, Fin.sum_univ_three] at this
-  unfold gR
-  nlinarith [this]
-
 /-- **The leaf is correct.** -/
 theorem leaf_good {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (hh : InB C.B hi) {cb l0 l1 : ℕ} {L : List (List Contact)}
     (h : leafOk C cb l0 l1 L lo hi = true) {x : V5 ℝ} (hx : In C.den lo hi x) (hs : 0 < x.x0) (hr : 0 ≤ x.x2 ^ C.r) (hn : C.nR x ≠ 0)
-    (hcell : Cell (C.nR x) C.q (C.uR x)) : Good C.P.vert (C.nR x) C.q (C.uR x) := by
+    (hcell : MirrorOK C.mir (C.nR x) C.q (C.uR x)) : Good C.P.vert (C.nR x) C.q (C.uR x) := by
   unfold leafOk count at h
   simp only [Bool.and_eq_true, Nat.ble_eq] at h
   obtain ⟨⟨h1, h2⟩, h3, h4, ⟨h5, h6⟩, h7, h8⟩ := h
@@ -494,17 +492,19 @@ theorem leaf_good {C : Chart} (hC : C.Good) {lo hi : V5 ℤ} (hl : InB C.B lo) (
     have s2 : Continuous fun ε => (seg x z ε).x2 := by unfold seg; fun_prop
     unfold Chart.ineqR
     refine (cts_psumR (fun t => cts_cvR C.P (cts_nR C x z) (cts_uR C x z) _ t) s0 L 0).sub ?_
-    split_ifs
+    unfold Chart.goptR
+    split
+    · exact continuous_const
     · have n0 := cts_nR C x z 0; have n1 := cts_nR C x z 1; have n2 := cts_nR C x z 2
       have u0 := cts_uR C x z 0; have u1 := cts_uR C x z 1; have u2 := cts_uR C x z 2
-      unfold gR; fun_prop
-    · exact continuous_const
+      simp only [gR, dotProduct, Fin.sum_univ_three, crossProduct, LinearMap.mk₂_apply, Matrix.cons_val]; fun_prop
   have hV : 0 ≤ psumR (cvR C.P (C.nR x) C.q (C.uR x)) x.x0 0 L := by
     unfold Chart.ineqR at hI
-    have : 0 ≤ if C.mir = true then ((l0 : ℝ) + l1 * x.x2 ^ C.r) * gR (C.nR x) C.q (C.uR x) else 0 := by
-      split_ifs
-      · exact mul_nonneg (by positivity) (gR_nonneg hcell)
+    have : 0 ≤ C.goptR l0 l1 x := by
+      unfold Chart.goptR
+      split
       · exact le_rfl
+      · next m hm => exact mul_nonneg (by positivity) (gR_nonneg (hcell m hm))
     linarith
   -- one of the directions is not 0
   have hN := nontriv_iff hn h4

@@ -43,7 +43,7 @@ def specM (P : Solid) : Spec where
   E := 1
   cham := [(0, 1)]
   den := ⟨4, 16, 16, 16, 16⟩
-  mir := true
+  mir := some (-1, 0, 1)
 
 /-- The tests for M. -/
 structure TestsM (P : Solid) : Prop where
@@ -72,7 +72,7 @@ def specA1 (P : Solid) : Spec where
   E := 1
   cham := []
   den := ⟨16, 16, 16, 16, 16⟩
-  mir := false
+  mir := none
 
 /-- The second wedge: `E₁ = (2, 0, -2)`, `E₂ = (3/2, -3/4, -3/4)`. The view is multiplied by 4. -/
 def specA2 (P : Solid) : Spec where
@@ -89,7 +89,7 @@ def specA2 (P : Solid) : Spec where
   E := 1
   cham := []
   den := ⟨16, 16, 16, 16, 16⟩
-  mir := false
+  mir := none
 
 /-- The tests for A. -/
 structure TestsA (P : Solid) : Prop where
@@ -119,7 +119,7 @@ def specU (P : Solid) : Spec where
   E := 1
   cham := [(1, -1)]
   den := ⟨8, 16, 16, 16, 16⟩
-  mir := false
+  mir := none
 
 /-- The arc from `(1, 0, 0)` to `(1, 0, -3/8)`. -/
 def specR (P : Solid) : Spec where
@@ -136,7 +136,7 @@ def specR (P : Solid) : Spec where
   E := 1
   cham := [(1, 1)]
   den := ⟨8, 8, 16, 16, 16⟩
-  mir := false
+  mir := none
 
 /-- The tests for U and the arc. Near `(1, 0, 0)`, the charts of the arc are needed only for one face of the rotations. -/
 structure TestsU (P : Solid) : Prop where
@@ -169,7 +169,7 @@ def specP (P : Solid) : Spec where
   E := 1
   cham := []
   den := ⟨64, 256, 16, 16, 16⟩
-  mir := false
+  mir := none
 
 /-- The tests for P. -/
 structure TestsP (P : Solid) : Prop where
@@ -198,7 +198,7 @@ def pointSpec (P : Solid) (e₀ e₁ e₂ : ℤ) (k : ℕ) : Spec where
   E := 1
   cham := []
   den := ⟨k, 16, 16, 16, 16⟩
-  mir := false
+  mir := none
 
 /-- The tests for a point chart without a chamber. -/
 structure TestsPoint (S : Spec) : Prop where

@@ -37,21 +37,21 @@ theorem InBox.p1' {b : Box} {p q x y z : ℝ} (h : InBox b p q x y z) : 16384 * 
   exacts [h.le, h.2]
 
 section
-variable {J : Type*} (V : J → Fin 3 → ℝ) (sym : Bool)
+variable {J : Type*} (V : J → Fin 3 → ℝ) (S : Symmetry)
 
 /-- **The claim for a box** in chart `c`, with the regions `T`. -/
 def Covered (T : List Region) (c : ℕ) (b : Box) : Prop :=
-  ∀ p q x y z : ℝ, InBox b p q x y z → InDomain sym p q (tq c 1 x y z) (uv c 1 x y z) → Fits V ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) →
+  ∀ p q x y z : ℝ, InBox b p q x y z → InDomain S p q (tq c 1 x y z) (uv c 1 x y z) → Fits V ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) →
     Handled T p q (tq c 1 x y z) (uv c 1 x y z)
 
 /-- One list of contacts serves all poses of the box. -/
 def LeafGap [Fintype J] [Nonempty J] (c : ℕ) (b : Box) : Prop :=
-  ∃ (C : Fin 8 → Fin 3 → ℝ) (s : Fin 8 → J), ∑ k, C k = 0 ∧ ∀ p q x y z : ℝ, InBox b p q x y z → InDomain sym p q (tq c 1 x y z) (uv c 1 x y z) →
+  ∃ (C : Fin 8 → Fin 3 → ℝ) (s : Fin 8 → J), ∑ k, C k = 0 ∧ ∀ p q x y z : ℝ, InBox b p q x y z → InDomain S p q (tq c 1 x y z) (uv c 1 x y z) →
     uv c 1 x y z ⬝ᵥ uv c 1 x y z ≤ 16384 * gap V C s ![1, p, q] (tq c 1 x y z) (uv c 1 x y z)
 
-variable {V sym}
+variable {V S}
 
-theorem LeafGap.covered [Fintype J] [Nonempty J] {c : ℕ} {b : Box} (h : LeafGap V sym c b) (T : List Region) : Covered V sym T c b := by
+theorem LeafGap.covered [Fintype J] [Nonempty J] {c : ℕ} {b : Box} (h : LeafGap V S c b) (T : List Region) : Covered V S T c b := by
   obtain ⟨C, s, hC, h⟩ := h
   intro p q x y z hb hd hf
   refine Or.inl (by_contra fun h0 => not_fits_of_gap_pos C s hC ?_ hf)
@@ -97,8 +97,8 @@ theorem abs_line {X Y Z : ℝ} (hx : (b.x0 : ℝ) - 16384 ≤ X) (hx' : X ≤ (b
     exact ⟨A, B, fun r => by split <;> assumption, h _ hz hz'⟩
 
 /-- **The leaf is correct.** -/
-theorem leafGap_of_leafOK {P : Solid} {sym : Bool} (hc4 : c < 4) (hH : Hull sym b pv qv) (h : LeafOK P sym c pv qv b) : LeafGap P.vert sym c b := by
-  obtain ⟨μ, hμ, hμ0, γ, xs, hγ, hxs, m, hm, hsq, h⟩ := h
+theorem leafGap_of_leafOK {P : Solid} {S : Symmetry} (hc4 : c < 4) (hH : Hull S.sorted b pv qv) (h : LeafOK P S.walls c pv qv b) : LeafGap P.vert S c b := by
+  obtain ⟨μ, al, ha, hμ, γ, xs, hγ, hxs, m, hm, hsq, h⟩ := h
   choose idx hidx using fun s => List.mem_iff_get.mp (hxs s)
   let C : Fin 8 → Fin 3 → ℝ := fun k i => γ i k
   let s : Fin 8 → Fin P.pts.length := fun k => idx k
@@ -109,7 +109,7 @@ theorem leafGap_of_leafOK {P : Solid} {sym : Bool} (hc4 : c < 4) (hH : Hull sym 
     simp only [C, Finset.sum_apply, Pi.zero_apply]
     exact_mod_cast this
   obtain ⟨w, hw, h1, hp, hq⟩ := hH.hull (16384 * p) (16384 * q) (by linarith [hb.p0]) (by linarith [hb.p1']) (by linarith [hb.q0]) (by linarith [hb.q1])
-    (fun hs => by linarith [(hd hs).1])
+    (fun hs => by linarith [hd.1 hs])
   have hN' := cN_eq h1 hp hq
   set ν := nu pv qv with hν
   -- the scaled pose
@@ -117,8 +117,7 @@ theorem leafGap_of_leafOK {P : Solid} {sym : Bool} (hc4 : c < 4) (hH : Hull sym 
   have eU : ∀ i : Fin 3, U i = uq c 16384 (16384 * x) (16384 * y) (16384 * z) i := fun i => by
     rw [hU, ← uq_scale]; rfl
   set t := tq c 16384 (16384 * x) (16384 * y) (16384 * z) with ht
-  have hC : sym = true → Cell (cN w ν) t U := fun hs => by
-    rw [hN', hU, ht, ← tq_scale]; exact (hd hs).2.scale (by norm_num)
+  have hC : Cell S.walls (cN w ν) t U := by rw [hN', hU, ht, ← tq_scale]; exact hd.2.scale _ _
   have hx : (b.x0 : ℝ) - 16384 ≤ 16384 * x := by linarith [hb.x0]
   have hx' : 16384 * x ≤ (b.x1 : ℝ) - 16384 := by linarith [hb.x1]
   have hy : (b.y0 : ℝ) - 16384 ≤ 16384 * y := by linarith [hb.y0]
@@ -128,11 +127,8 @@ theorem leafGap_of_leafOK {P : Solid} {sym : Bool} (hc4 : c < 4) (hH : Hull sym 
   obtain ⟨A, B, hAB, hAB'⟩ := abs_line (c := c) hx hx' hy hy' hz hz'
   rw [← ht] at hAB'
   -- the multipliers
-  let M : ℕ → ℝ := fun v => lM μ ν v 0 * t + (lM μ ν v 1 * U 0 + (lM μ ν v 2 * U 1 + lM μ ν v 3 * U 2)) - (A + B * t) * kM μ ν v
-  have hneg : ∑ v ∈ range 4, w v * M v ≤ 0 := by
-    cases sym with
-    | true => exact mult_nonpos hμ hw h1 hAB' (hC rfl)
-    | false => simp [M, hμ0 rfl, Mul.none, lM, kM]
+  let M : ℕ → ℝ := fun v => lM μ ν v 0 * t + (lM μ ν v 1 * U 0 + (lM μ ν v 2 * U 1 + lM μ ν v 3 * U 2)) - (A + B * t) * kM μ al ν v
+  have hneg : ∑ v ∈ range 4, w v * M v ≤ 0 := mult_nonpos rfl ha hw h1 hAB' (hμ _ _ _ hC)
   let N : ℕ → Fin 3 → ℝ := fun v i => ν i v
   have hd : ∀ v k i, (N v ⨯₃ C k) i = (dd ν γ i k v : ℝ) := by
     intro v k i; fin_cases i <;> simp [N, C, crossProduct, dd]
@@ -167,7 +163,7 @@ theorem leafGap_of_leafOK {P : Solid} {sym : Bool} (hc4 : c < 4) (hH : Hull sym 
       unfold ww; linarith
     obtain ⟨s0, s1, s2⟩ := hsq v hv
     have g := le_gap C s (N v) W hh t U hW hhH
-    have bf := box_form hc4 W hh (fun i => P.unit * lM μ ν v i) (P.unit * kM μ ν v) A B
+    have bf := box_form hc4 W hh (fun i => P.unit * lM μ ν v i) (P.unit * kM μ al ν v) A B
       (by simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; exact_mod_cast htr)
       (by simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; exact fun hc => by have := s0 hc; exact_mod_cast (by linarith : ww ν γ xs 0 0 v - (ww ν γ xs 1 1 v + ww ν γ xs 2 2 v) - ∑ s ∈ range 8, m s v - 1 ≤ 0))
       (by simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; exact fun hc => by have := s1 hc; exact_mod_cast (by linarith : ww ν γ xs 1 1 v - (ww ν γ xs 0 0 v + ww ν γ xs 2 2 v) - ∑ s ∈ range 8, m s v - 1 ≤ 0))
@@ -193,14 +189,14 @@ theorem leafGap_of_leafOK {P : Solid} {sym : Bool} (hc4 : c < 4) (hH : Hull sym 
       generalize (∑ s ∈ range 8, m s v) = M
       push_cast; ring
   -- the combination of the corner views
-  have S := sum_le_sum fun v hv => mul_le_mul_of_nonneg_left (key v (mem_range.mp hv)) (hw v)
-  rw [← sum_mul, h1, one_mul] at S
-  simp only [mul_add (w _), sum_add_distrib] at S
+  have G := sum_le_sum fun v hv => mul_le_mul_of_nonneg_left (key v (mem_range.mp hv)) (hw v)
+  rw [← sum_mul, h1, one_mul] at G
+  simp only [mul_add (w _), sum_add_distrib] at G
   have e1 : ∑ v ∈ range 4, w v * (32768 * gap P.vert C s (N v) t U) = 32768 * ∑ v ∈ range 4, w v * gap P.vert C s (N v) t U := by
     rw [mul_sum]; exact sum_congr rfl fun v _ => by ring
   have e2 : ∑ v ∈ range 4, w v * (P.unit * M v) = P.unit * ∑ v ∈ range 4, w v * M v := by
     rw [mul_sum]; exact sum_congr rfl fun v _ => by ring
-  rw [e1, e2] at S
+  rw [e1, e2] at G
   have g1 := gap_view (V := P.vert) (range 4) w (fun v _ => hw v) N C s t U
   have et : t = 16384 * tq c 1 x y z := (tq_scale c x y z).symm
   rw [← hN, hN', et, hU] at g1
@@ -208,7 +204,7 @@ theorem leafGap_of_leafOK {P : Solid} {sym : Bool} (hc4 : c < 4) (hH : Hull sym 
   have g3 := mul_nonpos_of_nonneg_of_nonpos (Nat.cast_nonneg (α := ℝ) P.unit) hneg
   have e3 : U 0 * U 0 + (U 1 * U 1 + U 2 * U 2) = 16384 ^ 2 * (uv c 1 x y z ⬝ᵥ uv c 1 x y z) := by
     rw [hU]; simp only [dotProduct, Fin.sum_univ_three, Pi.smul_apply, smul_eq_mul]; ring
-  rw [e3, et, hU] at S
+  rw [e3, et, hU] at G
   linarith
 end
 

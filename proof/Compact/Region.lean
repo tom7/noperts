@@ -1,6 +1,6 @@
 module
 
-public import Compact.Defs
+public import Compact.Symmetry
 
 @[expose] public section
 
@@ -30,9 +30,9 @@ def InRegion (R : Region) (p q : ℝ) (w : Fin 3 → ℝ) : Prop :=
 /-- The rotation is the identity, or the pose is in one of the regions. -/
 def Handled (T : List Region) (p q q₀ : ℝ) (u : Fin 3 → ℝ) : Prop := u = 0 ∨ q₀ = 1 ∧ ∃ R ∈ T, InRegion R p q u
 
-/-- No pose of the region is a passage, as far as it has `q ≤ p` and is in the cell. -/
-def RegionOK {J : Type*} (V : J → Fin 3 → ℝ) (R : Region) : Prop :=
-  ∀ (p q : ℝ) (w : Fin 3 → ℝ), -1 ≤ q → q ≤ p → p ≤ 1 → Cell ![1, p, q] 1 w → InRegion R p q w → Good V ![1, p, q] 1 w
+/-- No pose of the region is a passage, as far as it is in the domain for the symmetry. -/
+def RegionOK {J : Type*} (V : J → Fin 3 → ℝ) (R : Region) (S : Symmetry := .s3) : Prop :=
+  ∀ (p q : ℝ) (w : Fin 3 → ℝ), (S.low : ℝ) ≤ q → q ≤ p → p ≤ 1 → Cell S.walls ![1, p, q] 1 w → InRegion R p q w → Good V ![1, p, q] 1 w
 
 end Compact
 

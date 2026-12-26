@@ -13,7 +13,8 @@ To prove something about a solid with integer vertices, define it as a `Solid`, 
 certificate can be cut into parts for smaller boxes, with a theorem for each part, and `Covered.split` joins them.
 
 * `isNopert_of_covered`: a solid with all permutations of the coordinates as symmetries is a nopert, if its four root boxes are covered and if no pose of the regions is a
-  passage. `handled_of_fits` is the statement for fits with contact. The regions of `SpecialCharts.lean` have local charts, with certificates of their own.
+  passage. For a solid with all symmetries of the tetrahedron (`isNopert_of_covered_td`) there is one root box. Both are cases of one theorem about a `Symmetry`;
+  `handled_of_fits` is the statement for fits with contact. The regions of `SpecialCharts.lean` and `TetraViews.lean` have local charts, with certificates of their own.
 * `exists_small_rotation`: for a solid without symmetries there are twelve root boxes, four for each view chart, and the region is a small cube of rotations. If they are
   covered, a shadow fits into a shadow, also with contact, only if the relative rotation is in this cube. `Robust.lean` has the form for robust noperts.
 
@@ -32,46 +33,58 @@ theorem inBox_root {p q x y z : ℝ} (hp : |p| ≤ 1) (hq : |q| ≤ 1) (hx : |x|
 /-! ### With symmetries -/
 
 section
-variable {J : Type*} {V : J → Fin 3 → ℝ}
+variable {J : Type*} {V : J → Fin 3 → ℝ} {S : Symmetry}
 
-/-- **Fits of a symmetric solid.** Each fit, also with contact, is equivalent to the identity or to a pose in one of the regions. -/
-theorem handled_of_fits (hV : Symmetric V) {T : List Region} (H : ∀ c < 4, Covered V true T c root) {n : Fin 3 → ℝ} (hn : n ≠ 0) {R : Matrix (Fin 3) (Fin 3) ℝ}
-    (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM (· ≤ ·) V n R) :
-    ∃ (σ τ : Equiv.Perm (Fin 3)) (p q q₀ : ℝ) (u : Fin 3 → ℝ), -1 ≤ q ∧ q ≤ p ∧ p ≤ 1 ∧ Cell ![1, p, q] q₀ u ∧ Handled T p q q₀ u ∧
-      qsq q₀ u • act ![1, p, q] (R.submatrix σ σ) τ = turnMat q₀ u := by
-  obtain ⟨σ, τ, p, q, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, hf, hQ⟩ := exists_pose hV homogeneous_le hn hR h
-  have hb := inBox_root (abs_le.mpr ⟨hq.trans hqp, hp⟩) (abs_le.mpr ⟨hq, hqp.trans hp⟩) hx hy hz
-  exact ⟨σ, τ, p, q, _, _, hq, hqp, hp, hcell, H c hc p q x y z hb (fun _ => ⟨hqp, hcell⟩) hf, hQ⟩
+theorem inBox_symmetry_root (hS : S.Reduces) {p q x y z : ℝ} (hq : (S.low : ℝ) ≤ q) (hqp : q ≤ p) (hp : p ≤ 1) (hx : |x| ≤ 1) (hy : |y| ≤ 1) (hz : |z| ≤ 1) :
+    InBox S.root p q x y z := by
+  have hx := abs_le.mp hx; have hy := abs_le.mp hy; have hz := abs_le.mp hz
+  have h : (((S.low + 1).toNat : ℕ) : ℝ) = S.low + 1 := by
+    have := Int.toNat_of_nonneg (show 0 ≤ S.low + 1 by linarith [hS.low])
+    exact_mod_cast congrArg (Int.cast (R := ℝ)) this
+  unfold Symmetry.root
+  constructor <;> push_cast [h] <;> first | linarith | exact Or.inr ⟨trivial, by linarith⟩
 
-theorem not_isRupert_of_covered [Fintype J] [Nonempty J] (hV : Symmetric V) {T : List Region} (hT : ∀ R ∈ T, RegionOK V R) (H : ∀ c < 4, Covered V true T c root) :
-    ¬ IsRupert (verts V) := by
+/-- **Fits of a solid with symmetries.** Each fit, also with contact, is equivalent to the identity or to a pose in one of the regions. -/
+theorem handled_of_fits (hS : S.Reduces) (hV : S.Acts V) {T : List Region} (H : ∀ c < S.charts, Covered V S T c S.root) {n : Fin 3 → ℝ} (hn : n ≠ 0)
+    {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM (· ≤ ·) V n R) :
+    ∃ g ∈ S.mats, ∃ k ∈ S.mats, ∃ (p q q₀ : ℝ) (u : Fin 3 → ℝ), (S.low : ℝ) ≤ q ∧ q ≤ p ∧ p ≤ 1 ∧ Cell S.walls ![1, p, q] q₀ u ∧ Handled T p q q₀ u ∧
+      qsq q₀ u • act ![1, p, q] (real g * R * (real g)ᵀ) k = turnMat q₀ u := by
+  obtain ⟨g, hg, k, hk, p, q, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, hf, hQ⟩ := exists_pose hS hV homogeneous_le hn hR h
+  exact ⟨g, hg, k, hk, p, q, _, _, hq, hqp, hp, hcell, H c hc p q x y z (inBox_symmetry_root hS hq hqp hp hx hy hz) ⟨fun _ => hqp, hcell⟩ hf, hQ⟩
+
+theorem not_isRupert_of_covered [Fintype J] [Nonempty J] (hS : S.Reduces) (hV : S.Acts V) {T : List Region} (hT : ∀ R ∈ T, RegionOK V R S)
+    (H : ∀ c < S.charts, Covered V S T c S.root) : ¬ IsRupert (verts V) := by
   rintro ⟨I, hI, o, O, hO, h⟩
   have h2 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp (Matrix.mem_specialOrthogonalGroup_iff.mp hO).1
-  obtain ⟨σ, τ, p, q, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, hpass, -⟩ :=
-    exists_pose hV homogeneous_lt (view_ne_zero hO) (relative_mem hI hO) (insideM_of_rupert h2 h)
-  have hb := inBox_root (abs_le.mpr ⟨hq.trans hqp, hp⟩) (abs_le.mpr ⟨hq, hqp.trans hp⟩) hx hy hz
-  rcases H c hc p q x y z hb (fun _ => ⟨hqp, hcell⟩) (Passage.fits hpass) with h0 | ⟨h1, R, hR, hin⟩
+  obtain ⟨g, -, k, -, p, q, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, hpass, -⟩ :=
+    exists_pose hS hV homogeneous_lt (view_ne_zero hO) (relative_mem hI hO) (insideM_of_rupert h2 h)
+  rcases H c hc p q x y z (inBox_symmetry_root hS hq hqp hp hx hy hz) ⟨fun _ => hqp, hcell⟩ (Passage.fits hpass) with h0 | ⟨h1, R, hR, hin⟩
   · rw [h0] at hpass; exact good_identity _ _ hpass
   · rw [h1] at hcell hpass; exact hT R hR p q _ hq hqp hp hcell hin hpass
 
 end
 
-/-- **A symmetric solid is a nopert.** -/
-theorem isNopert_of_covered (P : Solid) (hP : P.Symmetric) {T : List Region} (hT : ∀ R ∈ T, RegionOK P.vert R) (H : ∀ c < 4, Covered P.vert true T c root) :
+/-- **A solid with all permutations of the coordinates as symmetries is a nopert**, if its four root boxes are covered. -/
+theorem isNopert_of_covered (P : Solid) (hP : P.Symmetric) {T : List Region} (hT : ∀ R ∈ T, RegionOK P.vert R) (H : ∀ c < 4, Covered P.vert .s3 T c root) :
     IsNopert P.verts :=
-  ⟨P.not_coplanar, not_isRupert_of_covered hP.vert hT H⟩
+  ⟨P.not_coplanar, not_isRupert_of_covered s3_reduces hP.acts hT H⟩
+
+/-- **A solid with the symmetries of the tetrahedron is a nopert**, if its root box is covered. -/
+theorem isNopert_of_covered_td (P : Solid) (hP : P.HasSymmetry .td) {T : List Region} (hT : ∀ R ∈ T, RegionOK P.vert R .td) (h : Covered P.vert .td T 0 Symmetry.td.root) :
+    IsNopert P.verts :=
+  ⟨P.not_coplanar, not_isRupert_of_covered td_reduces hP.acts hT fun c hc => by obtain rfl := Nat.lt_one_iff.mp hc; exact h⟩
 
 /-! ### Without symmetries -/
 
 /-- **Fits of a solid without symmetries.** For each fit, also with contact, the relative rotation has a quaternion `(1, w)` with `|w i| ≤ 1 / k`. -/
-theorem exists_small_rotation {P : Solid} {k : ℕ} (hk : 0 < k) (H : ∀ i < 3, ∀ c < 4, Covered (P.chart i).vert false [cube k] c root) {n : Fin 3 → ℝ} (hn : n ≠ 0)
+theorem exists_small_rotation {P : Solid} {k : ℕ} (hk : 0 < k) (H : ∀ i < 3, ∀ c < 4, Covered (P.chart i).vert .none [cube k] c root) {n : Fin 3 → ℝ} (hn : n ≠ 0)
     {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM (· ≤ ·) P.vert n R) :
     ∃ w : Fin 3 → ℝ, (∀ i, |w i| ≤ 1 / k) ∧ qsq 1 w • R = turnMat 1 w := by
   obtain ⟨i, p, q, hp, hq, c, hc, x, y, z, hx, hy, hz, hpos, hf, hQ⟩ := exists_pose_chart homogeneous_le hn hR h
   have hk' : (0 : ℝ) < k := by exact_mod_cast hk
   -- the same in the view chart
   obtain ⟨w, hw, hQ⟩ : ∃ w : Fin 3 → ℝ, (∀ i, |w i| ≤ 1 / k) ∧ qsq 1 w • R.submatrix (shift i) (shift i) = turnMat 1 w := by
-    rcases H i i.2 c hc p q x y z (inBox_root hp hq hx hy hz) (fun h => absurd h (by simp)) hf with h0 | ⟨h1, A, hA, -, hrot⟩
+    rcases H i i.2 c hc p q x y z (inBox_root hp hq hx hy hz) ⟨fun h => absurd h (by decide), fun _ h => absurd h List.not_mem_nil⟩ hf with h0 | ⟨h1, A, hA, -, hrot⟩
     · rw [h0] at hQ hpos
       generalize tq c 1 x y z = t at hQ hpos
       have ht : t ^ 2 ≠ 0 := by simpa [qsq] using hpos.ne'
