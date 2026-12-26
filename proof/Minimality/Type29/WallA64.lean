@@ -221,6 +221,4 @@ theorem a64_basic {a b h c e k s t nu v w x_ N D L : ℝ}
          hN_le_w, hN_le_D, hD_lb, hD_le_RN, hδ_ub, hRD_le_L, hL_le_Rstar,
          hkD_ub, hD_Ckw⟩
 
-/-! ## Step 2 & 3: `a64_needle_close`, `WallA64LtN`, and `WallA64N` -/
-
 end Minimality.H29.WallA64

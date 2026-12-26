@@ -101,30 +101,7 @@ def v37 (a b h s t : ℝ) : Fin 3 → ℝ := ![a * (t + (s - 1)), t * (a + 1 - b
 /-- The signs of the facets on the cone of the rim 1435, oriented so that `⟪v, x3 - x4⟫ ≤ 0`. -/
 def sg1435 : Fin 9 → ℝ := ![1, 1, 1, 1, 1, -1, 1, -1, -1]
 
-/-- **The region of the rim 1435**, in the shape letters: the two views are in the cone, and the scalar conditions of the two cases. -/
-structure Region34C (a b h c e k s t : ℝ) : Prop where
-  hL : h < a
-  hM : b * k + h * e < a * e + b * c
-  hs : 1 < s
-  ht : t < 1
-  hk : h ≤ k
-  hv : ∀ i, i ≠ 3 → i ≠ 6 → 0 < sg1435 i * ffp a b h c e k s t (v36 a b h c e k 0) (v36 a b h c e k 1) (v36 a b h c e k 2) i
-  hv' : ∀ i, i ≠ 3 → i ≠ 7 → 0 < sg1435 i * ffp a b h c e k s t (v37 a b h s t 0) (v37 a b h s t 1) (v37 a b h s t 2) i
-  hA7 : ffp a b h c e k s t (-(v36 a b h c e k 2) * -a + h * v36 a b h c e k 0) (-(v36 a b h c e k 2) * (b - 1) + h * v36 a b h c e k 1) 0 7 ≤ 0
-  hA8 : ffp a b h c e k s t (-(v36 a b h c e k 2) * -a + h * v36 a b h c e k 0) (-(v36 a b h c e k 2) * (b - 1) + h * v36 a b h c e k 1) 0 8 < 0
-  hA : (1 - t) * -(ffp a b h c e k s t (-(v36 a b h c e k 2) * -a + h * v36 a b h c e k 0) (-(v36 a b h c e k 2) * (b - 1) + h * v36 a b h c e k 1) 0 7) <
-    t * -(ffp a b h c e k s t (-(v36 a b h c e k 2) * -a + h * v36 a b h c e k 0) (-(v36 a b h c e k 2) * (b - 1) + h * v36 a b h c e k 1) 0 8)
-  hB7 : ffp a b h c e k s t (-(v36 a b h c e k 2) * (a - c) + (k - h) * v36 a b h c e k 0) (-(v36 a b h c e k 2) * (-e - b) + (k - h) * v36 a b h c e k 1) 0 7 ≤ 0
-  hB8 : ffp a b h c e k s t (-(v36 a b h c e k 2) * (a - c) + (k - h) * v36 a b h c e k 0) (-(v36 a b h c e k 2) * (-e - b) + (k - h) * v36 a b h c e k 1) 0 8 < 0
-
 theorem sg_eq (i : Fin 9) : -rimSgn 2 i = sg1435 i := by fin_cases i <;> simp [rimSgn, sg1435]
-
-/-- The region is not empty (an open shape of the sample, rounded). -/
-example : Region34C (117) (1/4) (1/2) (409/4) (1/4) (1) (391/4) (1/4) := by
-  constructor
-  case hv => intro i h3 h6; fin_cases i <;> first | exact absurd rfl h3 | exact absurd rfl h6 | norm_num [sg1435, ffp, v36, Fin.ext_iff]
-  case hv' => intro i h3 h6; fin_cases i <;> first | exact absurd rfl h3 | exact absurd rfl h6 | norm_num [sg1435, ffp, v37, Fin.ext_iff]
-  all_goals norm_num [ffp, v36]
 
 end geom
 

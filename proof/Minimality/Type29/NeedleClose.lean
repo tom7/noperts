@@ -420,7 +420,7 @@ theorem hasInwardMotion_of_lt_one (R : NeedleRows N) (hH : G10.Par.Hyp (parOf N)
   linarith [cl_mul' R, R.hh1]
 
 open WallG10 in
-/-- **The region `10 ≤ g`, `k < 1`** (every `a`): the hypotheses at the place where `G10Glue.close_of` is used. -/
+/-- **The region `10 ≤ g`, `k < 1`** (every `a`): the hypotheses at the place where it is used in `WallG10`. -/
 theorem g10_needle_motion (R : NeedleRows N) (hH : G10.Par.Hyp (parOf N)) (hg : 10 ≤ 1 + -N.a2 - N.h2)
     (hE01 : (1 - N.t) * -N.a0 ≤ N.s * (N.b0 + N.h0)) : HasInwardMotion (univ.image x) := by
   have hz : (parOf N).z ≤ 1 / 10 := by
@@ -470,7 +470,7 @@ theorem cw_eq : cw N = (⟪x 3 - x 1, x 5 - x 1⟫ - ⟪x 4 - x 1, x 5 - x 1⟫)
   rw [cw, ← inner_sub_left, sub_sub_sub_cancel_right]
 
 open WallQuadRow in
-/-- **The region `22.4 < a < 28`, `1 ≤ k`**: the hypotheses at the place where `k1_needle_close` is used. -/
+/-- **The region `22.4 < a < 28`, `1 ≤ k`**: the hypotheses at the place where it is used in `WallK1Wrap`. -/
 theorem k1_needle_motion (R : NeedleRows N) (hb0 : 0 < N.b0) (hε : eps_of N.s < 42 / 1000) (ha : 224 / 10 < -N.a0)
     (hR1 : 1 < R_of (-N.a0) N.h0 N.s) (hR : R_of (-N.a0) N.h0 N.s < 22 / 10) (hk1 : 1 ≤ N.h2) (hk : N.h2 < 1031 / 1000)
     (hν : ⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ < 0)
@@ -487,7 +487,7 @@ theorem k1_needle_motion (R : NeedleRows N) (hb0 : 0 < N.b0) (hε : eps_of N.s <
     (Or.inr ⟨ha.le, by linarith⟩) hSZ hAK hFar hF
 
 open WallQuadRow in
-/-- **The region `28 ≤ a`**: the hypotheses at the place where `a28_needle_close` is used. For `k < 1` they include the
+/-- **The region `28 ≤ a`**: the hypotheses at the place where it is used in `WallA28`. For `k < 1` they include the
 hypotheses of the region `10 ≤ g`, which hold for every `k < 1`. -/
 theorem a28_needle_motion (R : NeedleRows N) (hb0 : 0 < N.b0) (ha : 28 ≤ -N.a0) (hε : eps_of N.s < 79 / 1000)
     (hR1 : 1 < R_of (-N.a0) N.h0 N.s) (hR : R_of (-N.a0) N.h0 N.s < 326 / 100) (hk0 : 884 / 1000 < N.h2)

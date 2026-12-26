@@ -727,43 +727,4 @@ lemma k1_delta_bounds {a h ε R δ M p0 E f t τ : ℝ}
     rwa [← hR_eq] at h3
   exact ⟨hf_le_ε_b, hδ_le_b, h1δ_ae_b⟩
 
-/-- Bounds on `z = 1 - δ - h * σ`. -/
-lemma k1_z_bounds {a h ε R σ τ δ w N_ D_ L_ z_val : ℝ}
-    (ha : 0 < a) (ha_lt28 : a < 28) (hh : 0 < h) (hε_pos : 0 < ε) (hR_pos : 0 < R) (hR_lb : 1 < R)
-    (hw_pos : 0 < w) (hz : z_val = 1 - δ - h * σ) (hδ : δ = h * τ) (hz_le1 : z_val ≤ 1)
-    (hL_lb : R * D_ + (σ + τ) * w ≤ L_) (hL_ub : L_ ≤ R * D_ + ε * (R * N_ - D_))
-    (hN_le_D_b : N_ ≤ D_) (hN_le_w : N_ ≤ w) (hR_ub_b : R < (22 : ℝ) / 10)
-    (hε_ub_b : ε < (42 : ℝ) / 1000) (hR_eq : a * ε = h * (R + ε)) :
-    (969 : ℝ) / 1000 < z_val ∧ z_val ≤ 1 := by
-  refine ⟨?_, hz_le1⟩
-  have hστ_le : σ + τ ≤ ε * (R - 1) := by
-    have h1 : (σ + τ) * w ≤ ε * (R * N_ - D_) := by linarith only [hL_lb, hL_ub]
-    have h2 : ε * (R * N_ - D_) ≤ ε * (R - 1) * w := by
-      have h3 : R * N_ - D_ ≤ (R - 1) * N_ := by linarith only [hN_le_D_b]
-      have h4 : (R - 1) * N_ ≤ (R - 1) * w := mul_le_mul_of_nonneg_left hN_le_w (by linarith only [hR_lb])
-      nlinarith only [h3, h4, hε_pos]
-    exact le_of_mul_le_mul_right (h1.trans h2) hw_pos
-  have h1z_eq : 1 - z_val = h * (σ + τ) := by
-    rw [hz, hδ]; ring
-  have h1R_nn : 0 ≤ 1 - 1 / R := by have : 1 / R < 1 := (div_lt_one hR_pos).mpr hR_lb; linarith only [this]
-  have h1R_lt : 1 - 1 / R < 1 - 1 / ((22 : ℝ) / 10) := by
-    linarith only [div_lt_div_of_pos_left one_pos hR_pos hR_ub_b]
-  have h_ae2 : a * ε ^ 2 < 28 * ((42 : ℝ) / 1000) ^ 2 := by
-    have hε2 : ε ^ 2 < ((42 : ℝ) / 1000) ^ 2 := by nlinarith only [hε_ub_b, hε_pos]
-    exact (mul_lt_mul_of_pos_left hε2 ha).trans (mul_lt_mul_of_pos_right ha_lt28 (by norm_num))
-  have h1z_le : 1 - z_val ≤ a * ε ^ 2 * (1 - 1 / R) := by
-    rw [h1z_eq]
-    have h1 : h * (σ + τ) ≤ h * ε * (R - 1) := by nlinarith only [hστ_le, hh]
-    have h2 : h * R ≤ a * ε := by rw [hR_eq]; nlinarith only [hh, hε_pos]
-    have h3 : h * (R - 1) = (h * R) * (1 - 1 / R) := by field_simp [hR_pos.ne']
-    calc h * (σ + τ) ≤ h * ε * (R - 1) := h1
-      _ = (h * R) * ε * (1 - 1 / R) := by rw [show h * ε * (R - 1) = ε * (h * (R - 1)) by ring, h3]; ring
-      _ ≤ (a * ε) * ε * (1 - 1 / R) := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h2 hε_pos.le) h1R_nn
-      _ = a * ε ^ 2 * (1 - 1 / R) := by ring
-  have h1z_lt : 1 - z_val < 28 * ((42 : ℝ) / 1000) ^ 2 * (1 - 1 / ((22 : ℝ) / 10)) := by
-    have h1R_pos : 0 < 1 - 1 / R := by have : 1 / R < 1 := (div_lt_one hR_pos).mpr hR_lb; linarith only [this]
-    exact h1z_le.trans_lt (mul_lt_mul h_ae2 h1R_lt.le h1R_pos (by norm_num))
-  have hnum : 28 * ((42 : ℝ) / 1000) ^ 2 * (1 - 1 / ((22 : ℝ) / 10)) < (31 : ℝ) / 1000 := by norm_num
-  linarith only [h1z_lt, hnum]
-
 end Minimality.H29.WallK1Wrap

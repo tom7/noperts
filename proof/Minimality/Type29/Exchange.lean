@@ -182,5 +182,4 @@ theorem exchange (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
     · show ⟪x 3, Y N (-1) 0 1⟫ < ⟪x 6, Y N (-1) 0 1⟫
       rw [dep, dep]; linarith
 
-
 end Minimality.H29.Exchange

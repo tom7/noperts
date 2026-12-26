@@ -46,7 +46,6 @@ def Bounds8 (k z : ℝ) : Prop :=
 
 end
 
-
 section Lemmas
 open Minimality.H29.WindowScalar
 

@@ -60,7 +60,6 @@ end scalar
 section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
-
 private theorem farT_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFarT a b h c e k s t) : False :=
   EndgameTie.endgame' N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
@@ -105,7 +104,6 @@ end scalar
 
 section geom
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
-
 
 /-- **No Nopert in the region `RegionPlanar`.** -/
 

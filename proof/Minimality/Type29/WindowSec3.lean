@@ -347,7 +347,6 @@ private lemma X2_63 {n z : ℝ} (h0 : 0 ≤ n) (h1 : n ≤ (19 / 25) * z + (-504
     mul_nonneg (mul_nonneg h0 s) t, mul_nonneg (mul_nonneg g s) t, mul_nonneg (mul_nonneg h0 h0) s,
     mul_nonneg (mul_nonneg h0 h0) g, mul_nonneg (mul_nonneg g g) s, mul_nonneg (mul_nonneg g g) h0]
 
-
 private lemma np_pos {k z : ℝ} (hk1 : k < 1) (h8 : Bounds8 k z) (hz0 : 58 / 100 ≤ z)
     (hz1 : z ≤ 4 / 5) : 0 < Np (1 - k) z := by
   have h0 : 0 ≤ 1 - k := by linarith
@@ -425,7 +424,6 @@ private lemma gr_mid {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bo
   have hq := q2_anti (k := k) (z := z) hk0 (by linarith) (by linarith) hpos hθ0 hθ1
   unfold Gr at h0 ⊢
   linarith
-
 
 /-- The cleared form of `Gl < 1` (cubic in `θ`). -/
 def Pp (k z θ : ℝ) : ℝ :=
@@ -761,7 +759,6 @@ private lemma hu_450_46 {z : ℝ} (hz0 : (9 / 20) ≤ z) (hz1 : z ≤ (1 / 2)) :
     mul_nonneg (pow_nonneg s 6) (pow_nonneg t 1),
     mul_nonneg (pow_nonneg s 7) (pow_nonneg t 0)]
 
-
 private lemma hu44 {z : ℝ} (hz0 : (1 / 10) ≤ z) (hz1 : z ≤ (1 / 5)) : Hu (44 / 100) z := by
   by_cases c0 : z ≤ (11 / 100)
   · have h := hu_100_44 (by linarith) c0
@@ -811,7 +808,6 @@ private lemma hu46 {z : ℝ} (hz0 : (1 / 5) ≤ z) (hz1 : z ≤ (1 / 2)) : Hu (4
     rwa [show (46:ℝ) / 100 = 23 / 50 by norm_num]
   have h := hu_450_46 (by linarith) hz1
   rwa [show (46:ℝ) / 100 = 23 / 50 by norm_num]
-
 
 set_option maxHeartbeats 1000000 in
 private lemma fr_core {k θ z r : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (hn : 1 - k ≤ r * z) (hr0 : 0 ≤ r)
@@ -901,8 +897,6 @@ private lemma fr_low {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bo
     linarith only [mul_nonpos_of_nonpos_of_nonneg h hC.le, hθ, h, hC]
   have hθ5 : 1 / 2 ≤ θ := by nlinarith only [mul_nonneg (sub_nonneg.2 hk1.le) hz.le, hθ, hk1, hz, hC]
   exact fr_low5 hk hk1 h8 hθ5 hθ1 hz0 hz1
-
-
 
 /-! ### 3a, `z ≤ .5`, `θ ≤ θ₀`: chord for the quartic -/
 
@@ -1065,7 +1059,6 @@ private lemma fl_low {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bo
   have h3 : 0 < (1 / (2 - (1 - k) * z) - 2 / 5) * Qf k z (1 - (1 - k) * z) θ :=
     lt_of_lt_of_le h1 hch
   exact pos_of_mul_pos_right h3 (by linarith) |>.trans_le le_rfl
-
 
 /-! ### 3a, `.5 < z ≤ .58`: the `θ₀` check by a Bernstein certificate -/
 
@@ -1366,11 +1359,6 @@ private lemma fl_mid {k θ z : ℝ} (hk : 62 / 100 ≤ k) (hk1 : k < 1) (h8 : Bo
   exact pos_of_mul_pos_right h3 (by linarith) |>.trans_le le_rfl
 
 /-! ### Analytic steps (convexity chords and the `θ₀` checks) -/
-
-
-
-
-
 
 /-! ### Assembly -/
 

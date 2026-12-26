@@ -970,4 +970,3 @@ theorem tailInputs_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD
 end geom
 
 end Minimality.H29.TailInputsOf
-

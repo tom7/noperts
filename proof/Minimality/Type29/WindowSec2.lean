@@ -486,7 +486,6 @@ private lemma num4 (n z : ℝ) (hz0 : (4/5) ≤ z) (hz1 : z ≤ (87/100))
     (hn : 508/1000*z^2 ≤ n) (hn1 : n ≤ 38 / 100) : 0 < Pn4 n z := by
   exact piece4_0 n z (by linarith) hz1 hn hn1
 
-
 private lemma n_one_sub (N : ℝ) : n (1 - N) = N := by unfold n; ring
 
 private lemma red_theta0 {k θ z : ℝ} (hk62 : 62 / 100 ≤ k) (hk1 : k < 1) (hθ0 : 2 / 5 < θ)

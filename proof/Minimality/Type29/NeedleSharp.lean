@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.G10ChainB
+public import Minimality.Type29.G10Chain
 public import Minimality.Type29.NeedleG10B
 public import Minimality.Type29.NeedleFacts
 

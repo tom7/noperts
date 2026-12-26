@@ -69,21 +69,5 @@ theorem row34_gen (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N
   simp [rimPair, e1, inner_neg_right] at r
   rw [inner_sub_left]; linarith
 
-/-- **The region of the facets 015 and 346**, in the shape letters. -/
-structure Region34B (a b h c e k s t : ℝ) : Prop where
-  hL : h < a
-  hM : b * k + h * e < a * e + b * c
-  hs : 1 < s
-  hk : h ≤ k
-  hD3 : 0 < D3 a b h c e k s t
-  hD4 : (1 - b) * (s - 1) < (a - h) * t
-  hF4 : e * h * (s - 1) < k * t * (a - h)
-  hN : t * (1 + c - k) - (s - 1) * e ≤ t * a + (s - 1) * b - t * h + t
-  hG : 0 < (1 - t) * ((k * a - h * c) * (s - 1)) + s * ((k - h) * (t * (a - h)) - h * (s - 1) * (e + b))
-
-/-- The region is not empty (an open shape of the sample, rounded). -/
-example : Region34B (209/2) (1/2) (1/4) (455/4) (1/2) (1) (307/2) (3/4) := by
-  constructor <;> norm_num [D3]
-
 end geom
 end Minimality.H29.Edge34

@@ -94,7 +94,6 @@ private theorem rim036415L (N : NF29 x) {q q2 q3 : ℝ³}
         (try have u1 := t1 e1) <;> (try have u2 := t2 e2) <;> (try have u3 := t3 e3) <;>
         (try have u4 := t4 e4) <;> linarith)
 
-
 set_option maxHeartbeats 1600000 in
 /-- `row12_0`: `(O-Z)Y <= 0` at `q = 0` (A205 3a), by rim `036415` at the lex view `(-Y, -X, Z)`. -/
 theorem row12_0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x)

@@ -202,47 +202,11 @@ theorem cone_Y {N M L lam tau mu sig l r h z y : ℝ} (hh : 0 < h) (hlr : 0 < l 
   have h4 := mul_pos hlr (sub_pos.2 hs)
   refine ⟨?_, ?_, ?_⟩ <;> simp only [sdet, velA, velB] <;> linarith
 
-/-- The cone at `X`, when `X` moves towards positive first coordinate. `gX = M + 2 N` is the depth of `X` over `l`. -/
-theorem cone_X {N M L lam tau mu sig l r q k η y ν : ℝ} (hl : 0 < l) (hr : 0 < r) (hN : 0 < N) (hM : 0 ≤ M)
-    (hlam : 0 ≤ lam) (ht : 0 < tau) (hmu : 0 ≤ mu) (hν : ν ≤ 0) (hqk : 0 ≤ q + 2 * k) (hη : 0 ≤ η) (hk : 0 < lam * k)
-    (hy : ν < y) (hyr : (y - ν) * tau ≤ r * sig) (hsig : 0 ≤ sig) (hmul : sig ≤ mu * lam)
-    (hv : l * (M + 2 * N) ≤ tau * (1 - ν)) :
-    Cone N M L lam tau mu sig l 0 ν (l + r) 0 y (-q) k η := by
-  have a1 : 0 < l * N := mul_pos hl hN
-  have a2 : 0 ≤ l * (M + 2 * N) := mul_nonneg hl.le (by linarith)
-  have a3 : 0 < (lam + tau) * (l * N) := mul_pos (by linarith) a1
-  have a4 : 0 ≤ mu * (l * (M + 2 * N)) := mul_nonneg hmu a2
-  have a5 : 0 ≤ mu * lam * -ν := mul_nonneg (mul_nonneg hmu hlam) (by linarith)
-  have hA : 0 < η + lam * k - ν := by linarith
-  -- the second velocity coordinate
-  have b1 : 0 < (lam + tau) * (l * N) + mu * (l * (M + 2 * N)) + mu * lam * -ν + sig := by linarith
-  refine ⟨?_, ?_, ?_⟩ <;> simp only [sdet, velA, velB]
-  · have := mul_pos hr hA
-    have h2 : 0 ≤ (y - ν) * (q + 2 * k + l) := mul_nonneg (by linarith) (by linarith)
-    linarith
-  · have h1 := mul_pos hr a3
-    have h2 := mul_nonneg hr.le a4
-    have h3 : 0 ≤ r * -ν * (mu * lam - sig) :=
-      mul_nonneg (mul_nonneg hr.le (by linarith)) (by linarith)
-    have h4 : 0 ≤ (r * sig - (y - ν) * tau) * (1 - ν) := mul_nonneg (by linarith) (by linarith)
-    have h5 : 0 ≤ (y - ν) * (l * (M + 2 * N)) := mul_nonneg (by linarith) a2
-    linarith
-  · have h1 : 0 ≤ (tau * (1 - ν) - l * (M + 2 * N)) * (η + lam * k - ν) :=
-      mul_nonneg (by linarith) hA.le
-    have h2 := mul_pos (show 0 < q + 2 * k + l by linarith) b1
-    linarith
-
 /-- The depth of `Q` minus the depth of `A` along the view, from the upper bound `L ≤ M + l (N - M)`. -/
 theorem depth_gap {N M L l r q k : ℝ} (hk : 0 ≤ k) (hL : L ≤ M + l * (N - M)) :
     (l + r + q - k) * (M + 2 * N) + k * (2 - l) * (N - M) ≤
       (l + r) * (M + 2 * N) - (k * (L + 2 * M) - q * (M + 2 * N)) := by
   nlinarith [mul_le_mul_of_nonneg_left hL hk]
-
-/-- The depth of `O` along the view is at most zero. -/
-theorem depth_O {N M L l h : ℝ} (hh : 0 ≤ h) (hl : l ≤ 2) (hMN : M ≤ N) (hL : L ≤ M + l * (N - M)) :
-    -h * (M + 2 * N) + h * (L + 2 * M) ≤ 0 := by
-  have h1 : 0 ≤ (2 - l) * (N - M) := mul_nonneg (by linarith) (by linarith)
-  nlinarith [mul_nonneg hh (show 0 ≤ 2 * N - M - L by nlinarith)]
 
 /-- `O` against `A`: from the row `0 ≤ (O - A)·P` and the row `0 ≤ (A - Z)·(k O - h A)`, `k M ≤ h N`. -/
 theorem h_lower {N M L h k q m n w x z η D : ℝ} (hD : D = k - q) (hDp : 0 < D) (hhk : h ≤ k) (hh : 0 < h)

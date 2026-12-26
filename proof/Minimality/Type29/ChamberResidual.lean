@@ -27,9 +27,4 @@ export Minimality.GenericAffineFeas (PositiveAffineInterval positiveAffineInterv
 
 variable {x : Fin 7 → ℝ³}
 
-private theorem sigma_V (N : NF29 x) : N.sigma.V = -N.V := by
-  unfold NF29.V
-  change N.h2 * (1 - N.b0 - N.a0) - N.h0 * (1 - N.b2 - N.a2) = _
-  ring
-
 end Minimality.H29

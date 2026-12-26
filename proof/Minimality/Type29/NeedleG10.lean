@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type29.NeedleMotion
-public import Minimality.Type29.G10ChainB
+public import Minimality.Type29.G10Chain
 
 @[expose] public section
 

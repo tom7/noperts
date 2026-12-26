@@ -34,7 +34,6 @@ open Minimality.H29.RimCerts
 namespace Minimality.H29.WallJTie
 open Minimality.H29.Edge34 Minimality.H29.RimCerts12 Minimality.H29.RimW Minimality.H29.RimV
 
-
 /-- `RimV.RegionW3` with the field `hF0` closed. -/
 structure RegionW3c (a b h c e k s t : ℝ) : Prop where
   hJ : h * c < a * (k - 1)

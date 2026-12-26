@@ -111,5 +111,4 @@ theorem wallSZS_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
     pos_of_kge1_sleZ H.hh H.hc H.he hk1 hck hha hs hal o' hu' htg hZ1 hsZ,
     neg_of_kge1_sleZ H.hb H.hh H.hc H.he hk1 hck hha hs hal o' hu' htg hZ1 hsZ⟩
 
-
 end Minimality.H29.Consolidate

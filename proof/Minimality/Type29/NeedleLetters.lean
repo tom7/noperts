@@ -224,41 +224,6 @@ theorem R_mul_cr (hah : N.h0 < -N.a0) (hs : 1 < N.s) : R_of (-N.a0) N.h0 N.s * c
   have h2 : eps_of N.s * (N.s - 1) = 1 := div_mul_cancel₀ _ h1
   rw [cr]; linear_combination h2 - (N.s - 1) * eps_eq N hah
 
-theorem needle_u_eq (hah : N.h0 < -N.a0) :
-    u_of (-N.a2) N.h2 N.s - eps_of N.s = R_of (-N.a0) N.h0 N.s * cq N := by
-  simp only [u_of, g_of, cq]; linear_combination (-N.a2 - N.h2) * eps_eq N hah
-
-private theorem smul_B (hah : N.h0 < -N.a0) (hs : 1 < N.s) :
-    (N.s - 1) • ((x 4 - x 1) - cν N • (x 5 - x 1)) = cr N • cB N := by
-  have hl := (cl_pos N hah).ne'
-  rw [cB, smul_smul]; congr 1; rw [cr]; field_simp
-
-/-- `N = R² N'` for the entry `N'` used with `a ≥ 22.4`. -/
-theorem cN_eq (hah : N.h0 < -N.a0) (hs : 1 < N.s) : cN N = R_of (-N.a0) N.h0 N.s ^ 2 *
-    (⟪(N.s - 1) • ((x 4 - x 1) - cν N • (x 5 - x 1)), (N.s - 1) • ((x 4 - x 1) - cν N • (x 5 - x 1))⟫ /
-      ⟪x 5 - x 1, x 5 - x 1⟫) := by
-  have h := R_mul_cr N hah hs
-  rw [smul_B N hah hs, real_inner_smul_left, real_inner_smul_right, cN]
-  linear_combination (-(⟪cB N, cB N⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) * (R_of (-N.a0) N.h0 N.s * cr N + 1)) * h
-
-/-- `M = R D'`. -/
-theorem cM_eq (hah : N.h0 < -N.a0) (hs : 1 < N.s) : cM N = R_of (-N.a0) N.h0 N.s *
-    (⟪(N.s - 1) • ((x 4 - x 1) - cν N • (x 5 - x 1)), cH N⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) := by
-  have h := R_mul_cr N hah hs
-  rw [smul_B N hah hs, real_inner_smul_left, cM]
-  linear_combination (-(⟪cB N, cH N⟫ / ⟪x 5 - x 1, x 5 - x 1⟫)) * h
-
-/-- The vector whose Gram entries `k1_needle_close` uses. -/
-theorem k1_vec (E : ℝ) : ((N.s - 1) • (x 4 - x 1) + E • (x 5 - x 1)) - ((N.s - 1) * cν N + E) • (x 5 - x 1) =
-    (N.s - 1) • ((x 4 - x 1) - cν N • (x 5 - x 1)) := by module
-
-/-- The vector whose Gram entries `a28_needle_close` uses. -/
-theorem a28_vec (g e : ℝ) (hs : 1 < N.s) : g • (x 4 - x 1) + e • (x 5 - x 1) - (g * cν N + e) • (x 5 - x 1) =
-    (g * (1 / (N.s - 1))) • ((N.s - 1) • ((x 4 - x 1) - cν N • (x 5 - x 1))) := by
-  have h1 : N.s - 1 ≠ 0 := by linarith
-  have : g * (1 / (N.s - 1)) * (N.s - 1) = g := by field_simp
-  rw [smul_smul, this]; module
-
 end a28
 
 end Minimality.H29.NeedleMotion

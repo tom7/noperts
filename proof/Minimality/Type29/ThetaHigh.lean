@@ -189,31 +189,6 @@ private theorem wall9 {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y
   rw [hB] at X8
   linarith [X8]
 
-/-- `n < z`, from `wall9`. -/
-theorem n_lt_z {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y ζ r) : 1 - k < z := by
-  have h9 := wall9 I
-  have hk0 : 0 < k := I.hh.trans I.hhk
-  have hθ0 := I.hθ0
-  have hθ1 := I.hθ1
-  have hz0 := I.hz0
-  have hz1 := I.hz1
-  have hk1 := I.hk1
-  have hU0 : 0 < 1 - θ := by linarith
-  have hP0 : 0 < 1-θ+θ*z := add_pos hU0 (mul_pos hθ0 hz0)
-  have hUθ : 0 < (1-θ)*(1+θ*z) := mul_pos hU0 (add_pos zero_lt_one (mul_pos hθ0 hz0))
-  have e1 : (1-θ)*(1-z)*(1+θ*z) ≤ (1-θ)*(1-z)+θ*z+k*θ*z*(1-θ+θ*z) := by
-    linarith only [mul_nonneg (mul_nonneg hθ0.le hz0.le) (mul_nonneg hU0.le (show 0 ≤ 1 - z by linarith)),
-      mul_nonneg hz0.le (mul_nonneg (mul_nonneg hk0.le hθ0.le) hP0.le),
-      mul_nonneg (mul_nonneg hθ0.le hz0.le) (show 0 ≤ 1 - (1-θ)*(1-z) by nlinarith), hz0, hk0,
-      hθ0, hP0, hz1]
-  have hn0 : 0 < 1 - k := by linarith
-  by_contra hc; push Not at hc
-  have a := mul_le_mul_of_nonneg_left e1 hn0.le
-  have b : (1-k)*(1-z) < k*z := by
-    by_contra hb; push Not at hb
-    linarith only [mul_nonneg hUθ.le (sub_nonneg.2 hb), h9, a, hUθ, hb]
-  linarith only [hc, b]
-
 /-- (11): `t1/z < 1/(1+z/2)` in the form `(1-k)(1+z/2) < kz`. -/
 private theorem tail11 {k θ z : ℝ} (hk0 : 0 < k) (hk1 : k < 1) (hθ : 13/20 ≤ θ) (hθ1 : θ < 1)
     (hz0 : 0 < z) (hz1 : z < 1)

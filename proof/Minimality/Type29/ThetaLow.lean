@@ -158,7 +158,6 @@ private theorem ten {k θ z h T v y ζ r : ℝ} (I : TailInputs k θ z h T v y �
   nlinarith only [mul_nonneg (sub_nonneg.2 hk) (sq_nonneg (1 - θ)),
     mul_nonneg (by linarith : (0:ℝ) ≤ 2 / 5 - θ) (by linarith : (0:ℝ) ≤ θ + 2), h3, hk, hθ, hθ0]
 
-
 private theorem aux_fin {n z θ S P : ℝ} (hθ0 : 0 < θ) (hθ1 : θ < 1) (hz0 : 0 < z) (hz1 : z < 1)
     (hS : 1 ≤ S) (hP : P = 1 - θ + θ * z)
     (hmain : n * (S - z) * P < z * ((1 - n) * (1 - θ) * (1 + θ * z) - n * θ * z)) : n < z := by
