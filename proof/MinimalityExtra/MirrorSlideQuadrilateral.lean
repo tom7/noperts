@@ -12,7 +12,7 @@ under the exchange of the axes 0 and 1. In the view along `(P, 1, 1)` the shadow
 
 * `isRupert_of_weights`: If the fourth corner and all other points of the image are strictly inside, then the solid is Rupert. The three common corners have to move inward. This is impossible in the view
   `(P, 1, 1)` itself, because `p 1` and `p 2` have the same depth, but it is possible after any small tilt to `(P, 1, 1 + e)` with `e > 0`. The motion is explicit.
-* `isRupert_of_corner`: The numbers. For `P = 8/5` and `P = 6` only the two sides at `A 0` matter, and each gives a linear inequality in `a`, `b`, `c` (half of the differences).
+* `isRupert_of_corner`: The numbers. For `P = 8/5` (if `z ≤ 27/100`), `P = 27/20` (if `27/100 ≤ z`) and `P = 100` only the two sides at `A 0` matter, and each gives a linear inequality in `a`, `b`, `c` (half of the differences).
 * `isRupert_solid_of_basis`: It is enough to consider the standard basis.
 * `blocked_of_not_isRupert`: If the solid is not Rupert, then neither copy fits into the other one, in both views.
 -/
@@ -251,9 +251,9 @@ theorem isRupert_of_weights {V : Finset ℝ³} {A : ℝ³} {P : ℝ} (hP : 4 / 3
 /-! ### The numbers -/
 
 /-- The weights for the fourth corner of the image. The two hypotheses `h1`, `h2` are the tests at the two sides at the fourth corner of the solid. -/
-theorem exists_weight {P a b c A0 A1 A2 : ℝ} (hP : 0 < P) (k0 : 0 < P * (A0 + A1 + A2 - 1) - (P + 2) * A0) (k1 : 1 / 10 < (P + 2) * A1 - (A0 + A1 + A2 - 1)) (k2 : 1 / 10 < (P + 2) * A2 - (A0 + A1 + A2 - 1))
+theorem exists_weight {P a b c A0 A1 A2 : ℝ} (hP : 0 < P) (k0 : 0 < P * (A0 + A1 + A2 - 1) - (P + 2) * A0) (k1 : 3 / 2 < (P + 2) * A1 - (A0 + A1 + A2 - 1)) (k2 : 3 / 2 < (P + 2) * A2 - (A0 + A1 + A2 - 1))
     (h1 : a * (1 + A1 - A2) < (P * (1 - A2) + A0) * b + (P * A1 - A0) * c) (h2 : a * (1 + A2 - A1) < (P * A2 - A0) * b + (P * (1 - A1) + A0) * c)
-    (hb : 2 * (P + 2) * b - 2 * (a + b + c) < 1 / 10) (hc : 2 * (P + 2) * c - 2 * (a + b + c) < 1 / 10) :
+    (hb : 2 * (P + 2) * b - 2 * (a + b + c) < 3 / 2) (hc : 2 * (P + 2) * c - 2 * (a + b + c) < 3 / 2) :
     ∃ n < 1, n * (P * (A0 + A1 + A2 - 1) - (P + 2) * A0) < P * (2 * (a + b + c)) - 2 * (P + 2) * a ∧
       2 * (P + 2) * b - 2 * (a + b + c) < n * ((P + 2) * A1 - (A0 + A1 + A2 - 1)) ∧ 2 * (P + 2) * c - 2 * (a + b + c) < n * ((P + 2) * A2 - (A0 + A1 + A2 - 1)) := by
   have k1' : 0 < (P + 2) * A1 - (A0 + A1 + A2 - 1) := by linarith
@@ -271,89 +271,135 @@ theorem exists_weight {P a b c A0 A1 A2 : ℝ} (hP : 0 < P) (k0 : 0 < P * (A0 + 
   exact ⟨n, n5, (lt_div_iff₀ k0).1 n6, (div_lt_iff₀ k1').1 n3, (div_lt_iff₀ k2').1 n4⟩
 
 /-- The errors of the nine numbers. -/
-theorem near_bounds {q : Fin 3 → Fin 3 → ℝ} {z x : ℝ} (hq : ∀ i j, |q i j - if i = j then z else x| ≤ 1 / 500) (i j : Fin 3) :
-    (if i = j then z else x) - 1 / 500 ≤ q i j ∧ q i j ≤ (if i = j then z else x) + 1 / 500 := by
+theorem near_bounds {q : Fin 3 → Fin 3 → ℝ} {z x t : ℝ} (ht : 0 ≤ t) (hq : ∀ i j, |q i j - if i = j then z else x| ≤ radius t) (i j : Fin 3) :
+    (if i = j then z else x) - 3 / 500 ≤ q i j ∧ q i j ≤ (if i = j then z else x) + 3 / 500 := by
   have := abs_le.1 (hq i j)
+  unfold radius at this
   constructor <;> linarith
 
+/-- The three views `(P, 1, 1)`. The first two are for the two halves of the triangle `Tri`, and the last one is almost along the axis 0. The numbers `m`, `M` are bounds for the coefficients of `b` and `c` in the tests. -/
+def View (z P m M : ℝ) : Prop :=
+  P = 8 / 5 ∧ z ≤ 27 / 100 ∧ m = 27 / 50 ∧ M = 53 / 50 ∨ P = 27 / 20 ∧ 27 / 100 ≤ z ∧ m = 21 / 40 ∧ M = 33 / 40 ∨ P = 100 ∧ m = 1879 / 100 ∧ M = 8121 / 100
+
+/-- The conditions for the view and for the fourth corner `(A0, A1, A2)` are as in `isRupert_of_weights` and `exists_weight`. -/
+theorem View.sides {z x P m M A0 A1 A2 : ℝ} (hP : View z P m M) (h : Tri z x) (h0 : z - 3 / 500 ≤ A0 ∧ A0 ≤ z + 3 / 500) (h1 : x - 3 / 500 ≤ A1 ∧ A1 ≤ x + 3 / 500) (h2 : x - 3 / 500 ≤ A2 ∧ A2 ≤ x + 3 / 500) :
+    4 / 3 < P ∧ 0 < P * (A0 + A1 + A2 - 1) - (P + 2) * A0 ∧ 3 / 2 < (P + 2) * A1 - (A0 + A1 + A2 - 1) ∧ 3 / 2 < (P + 2) * A2 - (A0 + A1 + A2 - 1) ∧
+      0 < (P + 1) * A2 + 1 - A0 - A1 ∧ 0 < (P + 1) * A1 + 1 - A0 - A2 ∧ 0 < 2 * P * A2 + A2 + (P - 1) * A1 - 3 * A0 - (P - 1) ∧ 0 < 2 * P * A1 + A1 + (P - 1) * A2 - 3 * A0 - (P - 1) := by
+  obtain ⟨t1, t2, t3⟩ := h
+  rcases hP with ⟨rfl, k, -⟩ | ⟨rfl, k, -⟩ | ⟨rfl, -⟩ <;> refine ⟨by norm_num, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+
+theorem View.small {z P m M a b c : ℝ} (hP : View z P m M) (ha : |a| ≤ 3 / 500) (hb : |b| ≤ 3 / 500) (hc : |c| ≤ 3 / 500) :
+    2 * (P + 2) * b - 2 * (a + b + c) < 3 / 2 ∧ 2 * (P + 2) * c - 2 * (a + b + c) < 3 / 2 := by
+  rw [abs_le] at ha hb hc
+  rcases hP with ⟨rfl, k, -⟩ | ⟨rfl, k, -⟩ | ⟨rfl, -⟩ <;> constructor <;> linarith
+
+/-- The weights of the tip. -/
+theorem View.tip {z x P m M A0 A1 A2 t : ℝ} (hP : View z P m M) (h : Tri z x) (h0 : z - 3 / 500 ≤ A0 ∧ A0 ≤ z + 3 / 500) (h1 : x - 3 / 500 ≤ A1 ∧ A1 ≤ x + 3 / 500) (h2 : x - 3 / 500 ≤ A2 ∧ A2 ≤ x + 3 / 500) (ht : 0 ≤ t) (ht1 : t ≤ 1 / 24) :
+    ∃ d r : ℝ, 0 < d ∧ r = 1 - (t + t + t) + d * (A0 + A1 + A2 - 1) ∧
+      0 < (P + 2) * t + r * P - (P + 2) * (d * A0) ∧ 0 < (P + 2) * t + r - (P + 2) * (d * A1) ∧ 0 < (P + 2) * t + r - (P + 2) * (d * A2) := by
+  obtain ⟨t1, t2, t3⟩ := h
+  refine ⟨1 / 200, _, by norm_num, rfl, ?_, ?_, ?_⟩ <;> rcases hP with ⟨rfl, k, -⟩ | ⟨rfl, k, -⟩ | ⟨rfl, -⟩ <;> linarith
+
+/-- The weights of the image of the fourth corner. -/
+theorem View.first {z x P m M A0 A1 A2 : ℝ} (hP : View z P m M) (h : Tri z x) (h0 : z - 3 / 500 ≤ A0 ∧ A0 ≤ z + 3 / 500) (h1 : x - 3 / 500 ≤ A1 ∧ A1 ≤ x + 3 / 500) (h2 : x - 3 / 500 ≤ A2 ∧ A2 ≤ x + 3 / 500) :
+    ∃ d r : ℝ, 0 < d ∧ r = 1 - (A0 + A1 + A2) + d * (A0 + A1 + A2 - 1) ∧
+      0 < (P + 2) * A1 + r * P - (P + 2) * (d * A0) ∧ 0 < (P + 2) * A0 + r - (P + 2) * (d * A1) ∧ 0 < (P + 2) * A2 + r - (P + 2) * (d * A2) := by
+  obtain ⟨t1, t2, t3⟩ := h
+  rcases hP with ⟨rfl, k, -⟩ | ⟨rfl, k, -⟩ | ⟨rfl, -⟩
+  · exact ⟨1 / 1000, _, by norm_num, rfl, by linarith, by linarith, by linarith⟩
+  · exact ⟨1 / 1000, _, by norm_num, rfl, by linarith, by linarith, by linarith⟩
+  · exact ⟨1 / 5, _, by norm_num, rfl, by linarith, by linarith, by linarith⟩
+
+/-- The weights of the last point. -/
+theorem View.last {z x P m M A0 A1 A2 v0 v1 v2 : ℝ} (hP : View z P m M) (h : Tri z x) (h0 : z - 3 / 500 ≤ A0 ∧ A0 ≤ z + 3 / 500) (h1 : x - 3 / 500 ≤ A1 ∧ A1 ≤ x + 3 / 500) (h2 : x - 3 / 500 ≤ A2 ∧ A2 ≤ x + 3 / 500)
+    (k0 : x - 3 / 500 ≤ v0 ∧ v0 ≤ x + 3 / 500) (k1 : x - 3 / 500 ≤ v1 ∧ v1 ≤ x + 3 / 500) (k2 : z - 3 / 500 ≤ v2 ∧ v2 ≤ z + 3 / 500) :
+    ∃ d r : ℝ, 0 < d ∧ r = 1 - (v0 + v1 + v2) + d * (A0 + A1 + A2 - 1) ∧
+      0 < (P + 2) * v1 + r * P - (P + 2) * (d * A0) ∧ 0 < (P + 2) * v0 + r - (P + 2) * (d * A1) ∧ 0 < (P + 2) * v2 + r - (P + 2) * (d * A2) := by
+  obtain ⟨t1, t2, t3⟩ := h
+  rcases hP with ⟨rfl, k, -⟩ | ⟨rfl, k, -⟩ | ⟨rfl, -⟩
+  · exact ⟨1 / 1000, _, by norm_num, rfl, by linarith, by linarith, by linarith⟩
+  · exact ⟨1 / 1000, _, by norm_num, rfl, by linarith, by linarith, by linarith⟩
+  · exact ⟨1 / 5, _, by norm_num, rfl, by linarith, by linarith, by linarith⟩
+
 /-- **Only the two sides at the fourth corner matter.** -/
-theorem isRupert_of_corner {q : Fin 3 → Fin 3 → ℝ} {z x t P a b c : ℝ} (hP : P = 8 / 5 ∨ P = 6) (ht : 0 ≤ t) (ht1 : t ≤ 1 / 24) (h : Tri z x) (hq : ∀ i j, |q i j - if i = j then z else x| ≤ 1 / 500)
+theorem isRupert_of_corner {q : Fin 3 → Fin 3 → ℝ} {z x t P m M a b c : ℝ} (hP : View z P m M) (ht : 0 ≤ t) (ht1 : t ≤ 1 / 24) (h : Tri z x) (hq : ∀ i j, |q i j - if i = j then z else x| ≤ radius t)
     (ha : a = (q 0 0 - q 1 1) / 2) (hb : b = (q 0 1 - q 1 0) / 2) (hc : c = (q 0 2 - q 1 2) / 2)
     (h1 : a * (1 + q 0 1 - q 0 2) < (P * (1 - q 0 2) + q 0 0) * b + (P * q 0 1 - q 0 0) * c)
     (h2 : a * (1 + q 0 2 - q 0 1) < (P * q 0 2 - q 0 0) * b + (P * (1 - q 0 1) + q 0 0) * c) : IsRupert (solid axis q t) := by
-  obtain ⟨t1, t2, t3⟩ := h
-  have b00 := near_bounds hq 0 0
-  have b01 := near_bounds hq 0 1
-  have b02 := near_bounds hq 0 2
-  have b10 := near_bounds hq 1 0
-  have b11 := near_bounds hq 1 1
-  have b12 := near_bounds hq 1 2
-  have b20 := near_bounds hq 2 0
-  have b21 := near_bounds hq 2 1
-  have b22 := near_bounds hq 2 2
-  simp at b00 b01 b02 b10 b11 b12 b20 b21 b22
-  obtain ⟨n, n1, n2, n3, n4⟩ := exists_weight (P := P) (by rcases hP with rfl | rfl <;> norm_num) (by rcases hP with rfl | rfl <;> linarith) (by rcases hP with rfl | rfl <;> linarith)
-    (by rcases hP with rfl | rfl <;> linarith) h1 h2 (by rcases hP with rfl | rfl <;> linarith) (by rcases hP with rfl | rfl <;> linarith)
+  have b00 := near_bounds ht hq 0 0
+  have b01 := near_bounds ht hq 0 1
+  have b02 := near_bounds ht hq 0 2
+  have b10 := near_bounds ht hq 1 0
+  have b11 := near_bounds ht hq 1 1
+  have b12 := near_bounds ht hq 1 2
+  have b20 := near_bounds ht hq 2 0
+  have b21 := near_bounds ht hq 2 1
+  have b22 := near_bounds ht hq 2 2
+  simp only [Fin.isValue, reduceIte, Fin.reduceEq] at b00 b01 b02 b10 b11 b12 b20 b21 b22
+  obtain ⟨s1, s2, s3, s4, s5, s6, s7, s8⟩ := hP.sides h b00 b01 b02
+  obtain ⟨s9, s10⟩ := hP.small (a := a) (b := b) (c := c) (by rw [ha, abs_le]; constructor <;> linarith) (by rw [hb, abs_le]; constructor <;> linarith) (by rw [hc, abs_le]; constructor <;> linarith)
+  obtain ⟨n, n1, n2, n3, n4⟩ := exists_weight (P := P) (by linarith) s2 s3 s4 h1 h2 s9 s10
   have hAe : ∀ i k, (∑ j, q i j • axis j) k = q i k := by
     intro i k
     fin_cases k <;> simp [Fin.sum_univ_three, axis]
-  refine isRupert_of_weights (A := ∑ j, q 0 j • axis j) (P := P) (by rcases hP with rfl | rfl <;> norm_num) (by simp [solid]) (by simp [solid]) (by simp [solid]) (by simp [solid]) ?_ ?_ ?_ ?_ ?_ ?_ <;> simp only [hAe]
-  · intro h; linarith
-  · rcases hP with rfl | rfl <;> linarith
-  · rcases hP with rfl | rfl <;> linarith
-  · rcases hP with rfl | rfl <;> linarith
-  · rcases hP with rfl | rfl <;> linarith
+  refine isRupert_of_weights (A := ∑ j, q 0 j • axis j) (P := P) s1 (by simp [solid]) (by simp [solid]) (by simp [solid]) (by simp [solid]) ?_ ?_ ?_ ?_ ?_ ?_ <;> simp only [hAe]
+  · intro h'; linarith [h.1, h.2.1, h.2.2]
+  · exact s5
+  · exact s6
+  · exact s7
+  · exact s8
   intro v hv
   simp only [solid, mem_insert, mem_union, mem_image, mem_univ, true_and] at hv
   rcases hv with rfl | ⟨i, rfl⟩ | ⟨i, rfl⟩
   · -- the tip
     have e : ∀ k, (t • (axis 0 + axis 1 + axis 2)) k = t := by intro k; fin_cases k <;> simp [axis]
-    refine .inr (.inr (.inr ⟨1 / 10, _, by norm_num, rfl, ?_, ?_, ?_⟩)) <;> simp only [e] <;> rcases hP with rfl | rfl <;> linarith
+    simp only [e]
+    exact .inr (.inr (.inr (hP.tip h b00 b01 b02 ht ht1)))
   · fin_cases i
     · exact .inl rfl
     · exact .inr (.inl rfl)
     · exact .inr (.inr (.inl rfl))
   · refine .inr (.inr (.inr ?_))
+    simp only [hAe]
     fin_cases i
-    · refine ⟨1 / 200, _, by norm_num, rfl, ?_, ?_, ?_⟩ <;> simp only [hAe, Fin.zero_eta] <;> rcases hP with rfl | rfl <;> linarith
+    · exact hP.first h b00 b01 b02
     · -- the fourth corner of the image
-      refine ⟨1 - n, _, by linarith, rfl, ?_, ?_, ?_⟩ <;> simp only [hAe, Fin.mk_one]
+      refine ⟨1 - n, _, by linarith, rfl, ?_, ?_, ?_⟩ <;> simp only [Fin.mk_one]
       · linear_combination n2 - 2 * (P + 2) * ha + 2 * P * (ha + hb + hc)
       · linear_combination n3 - 2 * (P + 2) * hb + 2 * (ha + hb + hc)
       · linear_combination n4 - 2 * (P + 2) * hc + 2 * (ha + hb + hc)
-    · refine ⟨1 / 200, _, by norm_num, rfl, ?_, ?_, ?_⟩ <;> simp only [hAe, Fin.reduceFinMk] <;> rcases hP with rfl | rfl <;> linarith
+    · exact hP.last h b00 b01 b02 b20 b21 b22
 
 /-- If `a` is below all combinations of `b` and `c` with coefficients between `m` and `M`, then the image fits into the solid. -/
-theorem isRupert_of_forall {q : Fin 3 → Fin 3 → ℝ} {z x t P m M : ℝ} (hP : P = 8 / 5 ∧ m = 27 / 50 ∧ M = 53 / 50 ∨ P = 6 ∧ m = 6 / 5 ∧ M = 5) (ht : 0 ≤ t) (ht1 : t ≤ 1 / 24) (h : Tri z x)
-    (hq : ∀ i j, |q i j - if i = j then z else x| ≤ 1 / 500)
+theorem isRupert_of_forall {q : Fin 3 → Fin 3 → ℝ} {z x t P m M : ℝ} (hP : View z P m M) (ht : 0 ≤ t) (ht1 : t ≤ 1 / 24) (h : Tri z x)
+    (hq : ∀ i j, |q i j - if i = j then z else x| ≤ radius t)
     (H : ∀ g k, m ≤ g → g ≤ M → m ≤ k → k ≤ M → (q 0 0 - q 1 1) / 2 < g * ((q 0 1 - q 1 0) / 2) + k * ((q 0 2 - q 1 2) / 2)) : IsRupert (solid axis q t) := by
-  have b00 := near_bounds hq 0 0
-  have b01 := near_bounds hq 0 1
-  have b02 := near_bounds hq 0 2
+  have b00 := near_bounds ht hq 0 0
+  have b01 := near_bounds ht hq 0 1
+  have b02 := near_bounds ht hq 0 2
   simp at b00 b01 b02
   have d1 : 0 < 1 + q 0 1 - q 0 2 := by linarith
   have d2 : 0 < 1 + q 0 2 - q 0 1 := by linarith
-  obtain ⟨t1, t2, t3⟩ := id h
-  refine isRupert_of_corner (P := P) (by tauto) ht ht1 h hq rfl rfl rfl ?_ ?_
+  refine isRupert_of_corner hP ht ht1 h hq rfl rfl rfl ?_ ?_ <;> obtain ⟨t1, t2, t3⟩ := h
   · have := H ((P * (1 - q 0 2) + q 0 0) / (1 + q 0 1 - q 0 2)) ((P * q 0 1 - q 0 0) / (1 + q 0 1 - q 0 2)) ?_ ?_ ?_ ?_
     · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, lt_div_iff₀ d1] at this
       exact this
-    · rw [le_div_iff₀ d1]; rcases hP with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
-    · rw [div_le_iff₀ d1]; rcases hP with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
-    · rw [le_div_iff₀ d1]; rcases hP with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
-    · rw [div_le_iff₀ d1]; rcases hP with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
+    · rw [le_div_iff₀ d1]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
+    · rw [div_le_iff₀ d1]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
+    · rw [le_div_iff₀ d1]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
+    · rw [div_le_iff₀ d1]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
   · have := H ((P * q 0 2 - q 0 0) / (1 + q 0 2 - q 0 1)) ((P * (1 - q 0 1) + q 0 0) / (1 + q 0 2 - q 0 1)) ?_ ?_ ?_ ?_
     · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, lt_div_iff₀ d2] at this
       exact this
-    · rw [le_div_iff₀ d2]; rcases hP with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
-    · rw [div_le_iff₀ d2]; rcases hP with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
-    · rw [le_div_iff₀ d2]; rcases hP with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
-    · rw [div_le_iff₀ d2]; rcases hP with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
+    · rw [le_div_iff₀ d2]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
+    · rw [div_le_iff₀ d2]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
+    · rw [le_div_iff₀ d2]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
+    · rw [div_le_iff₀ d2]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
 
 /-! ### Both directions -/
 
-theorem blocked_of_view {p : Fin 3 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {z x t L P m M : ℝ} (hP : P = 8 / 5 ∧ m = 27 / 50 ∧ M = 53 / 50 ∨ P = 6 ∧ m = 6 / 5 ∧ M = 5) (hL : 0 < L)
-    (hp : ∀ i j, ⟪p i, p j⟫ = if i = j then L ^ 2 else 0) (ht : 0 ≤ t) (ht1 : t ≤ 1 / 24) (h : Tri z x) (hq : ∀ i j, |q i j - if i = j then z else x| ≤ 1 / 500) (hR : ¬ IsRupert (solid p q t)) :
+theorem blocked_of_view {p : Fin 3 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {z x t L P m M : ℝ} (hP : View z P m M) (hL : 0 < L)
+    (hp : ∀ i j, ⟪p i, p j⟫ = if i = j then L ^ 2 else 0) (ht : 0 ≤ t) (ht1 : t ≤ 1 / 24) (h : Tri z x) (hq : ∀ i j, |q i j - if i = j then z else x| ≤ radius t) (hR : ¬ IsRupert (solid p q t)) :
     Blocked m M ((q 0 0 - q 1 1) / 2) ((q 0 1 - q 1 0) / 2) ((q 0 2 - q 1 2) / 2) := by
   constructor
   · by_contra hc
@@ -374,12 +420,15 @@ theorem blocked_of_view {p : Fin 3 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {z x
     · simp only [s0, s1, s2]
       linarith [hc g k g1 g2 k1 k2]
 
-/-- **The two quadrilateral views.** If the solid is not Rupert, then neither copy fits into the other one in the views along `(8/5, 1, 1)` and `(6, 1, 1)`. The numbers `a`, `b`, `c` are half of the differences between
-the solid and its image under the exchange of the axes 0 and 1. -/
+/-- **The two quadrilateral views.** If the solid is not Rupert, then neither copy fits into the other one in the view along `(8/5, 1, 1)` or `(27/20, 1, 1)` (this depends on `z`), and in the view along `(100, 1, 1)`. The numbers `a`, `b`, `c`
+are half of the differences between the solid and its image under the exchange of the axes 0 and 1. -/
 theorem blocked_of_not_isRupert {p : Fin 3 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {z x t L : ℝ} (hL : 0 < L) (hp : ∀ i j, ⟪p i, p j⟫ = if i = j then L ^ 2 else 0)
-    (ht : 0 ≤ t) (ht1 : t ≤ 1 / 24) (h : Tri z x) (hq : ∀ i j, |q i j - if i = j then z else x| ≤ 1 / 500) (hR : ¬ IsRupert (solid p q t)) :
-    Blocked (27 / 50) (53 / 50) ((q 0 0 - q 1 1) / 2) ((q 0 1 - q 1 0) / 2) ((q 0 2 - q 1 2) / 2) ∧
-      Blocked (6 / 5) 5 ((q 0 0 - q 1 1) / 2) ((q 0 1 - q 1 0) / 2) ((q 0 2 - q 1 2) / 2) :=
-  ⟨blocked_of_view (.inl ⟨rfl, rfl, rfl⟩) hL hp ht ht1 h hq hR, blocked_of_view (.inr ⟨rfl, rfl, rfl⟩) hL hp ht ht1 h hq hR⟩
+    (ht : 0 ≤ t) (ht1 : t ≤ 1 / 24) (h : Tri z x) (hq : ∀ i j, |q i j - if i = j then z else x| ≤ radius t) (hR : ¬ IsRupert (solid p q t)) :
+    ∃ m M κ, Range z m M κ ∧ Blocked m M ((q 0 0 - q 1 1) / 2) ((q 0 1 - q 1 0) / 2) ((q 0 2 - q 1 2) / 2) ∧
+      Blocked (1879 / 100) (8121 / 100) ((q 0 0 - q 1 1) / 2) ((q 0 1 - q 1 0) / 2) ((q 0 2 - q 1 2) / 2) := by
+  have k := blocked_of_view (.inr (.inr ⟨rfl, rfl, rfl⟩)) hL hp ht ht1 h hq hR
+  rcases le_total z (27 / 100) with hz | hz
+  · exact ⟨_, _, _, .inl ⟨hz, rfl, rfl, rfl⟩, blocked_of_view (.inl ⟨rfl, hz, rfl, rfl⟩) hL hp ht ht1 h hq hR, k⟩
+  · exact ⟨_, _, _, .inr ⟨hz, rfl, rfl, rfl⟩, blocked_of_view (.inr (.inl ⟨rfl, hz, rfl, rfl⟩)) hL hp ht ht1 h hq hR, k⟩
 
 end SlideCore

@@ -80,7 +80,7 @@ theorem mem_interior_of_pentagon {K : Set (Fin 2 → ℝ)} (hK : Convex ℝ K) {
 
 /-- The screen of the slide. The first two terms of the rows are the view, the terms with `t` are the slide, and the terms with `ε` are the last turn. -/
 noncomputable def screen (r t ε : ℝ) : Matrix (Fin 2) (Fin 3) ℝ :=
-  !![1 + 29 / 10 * t, 6 / 5 * t + 29 / 10 * ε, 29 / 10 - t; -(29 / 10 * (r * t)), 1 - 6 / 5 * (r * t) + 6 / 5 * ε, 6 / 5 + r * t - ε]
+  !![1 + 137 / 50 * t, 117 / 100 * t + 137 / 50 * ε, 137 / 50 - t; -(137 / 50 * (r * t)), 1 - 117 / 100 * (r * t) + 117 / 100 * ε, 117 / 100 + r * t - ε]
 
 theorem screen_products (r t ε : ℝ) : screen r t ε * (screen r t ε)ᵀ = screen r (-t) (-ε) * (screen r (-t) (-ε))ᵀ := by
   ext i j
@@ -89,11 +89,11 @@ theorem screen_products (r t ε : ℝ) : screen r t ε * (screen r t ε)ᵀ = sc
 /-- The picture of the point `w` of the solid, before the last turn. -/
 noncomputable def outer (r t : ℝ) (w : Fin 3 → ℝ) : Fin 2 → ℝ := ![sx w - t * sf w, sy w + r * (t * sf w)]
 /-- Its velocity. -/
-noncomputable def outerV (w : Fin 3 → ℝ) : Fin 2 → ℝ := ![29 / 10 * w 1, 6 / 5 * w 1 - w 2]
+noncomputable def outerV (w : Fin 3 → ℝ) : Fin 2 → ℝ := ![137 / 50 * w 1, 117 / 100 * w 1 - w 2]
 /-- The picture of the point `w` of the copy, before the last turn. -/
 noncomputable def inner (r t : ℝ) (w : Fin 3 → ℝ) : Fin 2 → ℝ := ![sx w + t * sf w, sy w - r * (t * sf w)]
 /-- Its velocity, together with a small shift. -/
-noncomputable def innerV (r : ℝ) (w : Fin 3 → ℝ) : Fin 2 → ℝ := ![34 / 5 - 29 / 10 * w 1, 1 / 10 - 34 / 5 * r - 6 / 5 * w 1 + w 2]
+noncomputable def innerV (r : ℝ) (w : Fin 3 → ℝ) : Fin 2 → ℝ := ![34 / 5 - 137 / 50 * w 1, 1 / 10 - 34 / 5 * r - 117 / 100 * w 1 + w 2]
 
 /-- The point `w` of the copy is on the left of the side from `a` to `b`, or it moves to the left. -/
 def Enters (r t : ℝ) (a b w : Fin 3 → ℝ) : Prop :=
@@ -119,7 +119,7 @@ theorem Enters.eventually {r t : ℝ} {a b w : Fin 3 → ℝ} (h : Enters r t a 
   ring
 
 /-- The shift between the two pictures. -/
-noncomputable def shift (r t ε : ℝ) : Fin 2 → ℝ := ![12 / 5 * t + 34 / 5 * ε, -(12 / 5 * (r * t)) + ε * (1 / 10 - 34 / 5 * r)]
+noncomputable def shift (r t ε : ℝ) : Fin 2 → ℝ := ![117 / 50 * t + 34 / 5 * ε, -(117 / 50 * (r * t)) + ε * (1 / 10 - 34 / 5 * r)]
 
 theorem area_screen (r t ε : ℝ) (a b w : Fin 3 → ℝ) : area (screen r t ε *ᵥ a) (screen r t ε *ᵥ b) (screen r (-t) (-ε) *ᵥ w + shift r t ε) =
     area (outer r t a + ε • outerV a) (outer r t b + ε • outerV b) (inner r t w + ε • innerV r w) := by
@@ -150,41 +150,41 @@ theorem isRupert_of_enters {ι : Type*} [Fintype ι] {p : Fin 3 → ℝ³} {L : 
 /-! ## The coordinates of the tip and of the axes -/
 
 /-- The first coordinate of the tip on the outer screen. On the inner one it is `tipX τ (-t)`. -/
-noncomputable def tipX (τ t : ℝ) : ℝ := 39 / 10 * τ - t * (6 / 5 - 31 / 10 * τ)
+noncomputable def tipX (τ t : ℝ) : ℝ := 187 / 50 * τ - t * (117 / 100 - 291 / 100 * τ)
 
 section Points
 
 variable {r t τ : ℝ}
 
-theorem outer_tip (hr : r * (1 - 39 / 10 * τ) = 11 / 5 * τ) : outer r t (fun _ => τ) = ![tipX τ t, r - r * tipX τ t] := by
+theorem outer_tip (hr : r * (1 - 187 / 50 * τ) = 217 / 100 * τ) : outer r t (fun _ => τ) = ![tipX τ t, r - r * tipX τ t] := by
   ext k; fin_cases k <;> simp [outer, tipX, sx, sy, sf]
   · ring
   · linear_combination -hr
-theorem inner_tip (hr : r * (1 - 39 / 10 * τ) = 11 / 5 * τ) : inner r t (fun _ => τ) = ![tipX τ (-t), r - r * tipX τ (-t)] := by
+theorem inner_tip (hr : r * (1 - 187 / 50 * τ) = 217 / 100 * τ) : inner r t (fun _ => τ) = ![tipX τ (-t), r - r * tipX τ (-t)] := by
   ext k; fin_cases k <;> simp [inner, tipX, sx, sy, sf]
   · ring
   · linear_combination -hr
-theorem outer_i : outer r t (Pi.single 0 1) = ![1 + 17 / 10 * t, -(17 / 10 * (r * t))] := by
+theorem outer_i : outer r t (Pi.single 0 1) = ![1 + 157 / 100 * t, -(157 / 100 * (r * t))] := by
   ext k; fin_cases k <;> simp [outer, sx, sy, sf] <;> ring
-theorem inner_i : inner r t (Pi.single 0 1) = ![1 - 17 / 10 * t, 17 / 10 * (r * t)] := by
+theorem inner_i : inner r t (Pi.single 0 1) = ![1 - 157 / 100 * t, 157 / 100 * (r * t)] := by
   ext k; fin_cases k <;> simp [inner, sx, sy, sf] <;> ring
 theorem outer_j : outer r t (Pi.single 1 1) = ![0, 1] := by
   ext k; fin_cases k <;> simp [outer, sx, sy, sf]
 theorem inner_j : inner r t (Pi.single 1 1) = ![0, 1] := by
   ext k; fin_cases k <;> simp [inner, sx, sy, sf]
-theorem inner_k : inner r t (Pi.single 2 1) = ![29 / 10 + 11 / 5 * t, 6 / 5 - 11 / 5 * (r * t)] := by
+theorem inner_k : inner r t (Pi.single 2 1) = ![137 / 50 + 217 / 100 * t, 117 / 100 - 217 / 100 * (r * t)] := by
   ext k; fin_cases k <;> simp [inner, sx, sy, sf] <;> ring
 
-theorem abs_tipX (h0 : 0 ≤ τ) (h1 : τ ≤ 1 / 24) (ht : 0 ≤ t) (ht1 : t ≤ 41 / 1000) : |tipX τ t| ≤ 1 / 5 := by
+theorem abs_tipX (h0 : 0 ≤ τ) (h1 : τ ≤ 1 / 24) (ht : 0 ≤ t) (ht1 : t ≤ 17 / 250) : |tipX τ t| ≤ 1 / 5 := by
   have := mul_nonneg ht h0
-  have : t * τ ≤ 41 / 1000 * (1 / 24) := by gcongr
+  have : t * τ ≤ 17 / 250 * (1 / 24) := by gcongr
   rw [abs_le]; unfold tipX; constructor <;> linarith
 
 theorem tipX_lt (h1 : τ ≤ 1 / 24) (ht : 0 < t) : tipX τ t < tipX τ (-t) := by
-  have : 0 < t * (6 / 5 - 31 / 10 * τ) := mul_pos ht (by linarith)
+  have : 0 < t * (117 / 100 - 291 / 100 * τ) := mul_pos ht (by linarith)
   unfold tipX; linarith
 
-theorem tipX_neg_bounds (h0 : 0 ≤ τ) (h1 : τ ≤ 1 / 24) (ht : 0 ≤ t) (ht1 : t ≤ 41 / 1000) : 0 ≤ tipX τ (-t) ∧ tipX τ (-t) ≤ 11 / 50 := by
+theorem tipX_neg_bounds (h0 : 0 ≤ τ) (h1 : τ ≤ 1 / 24) (ht : 0 ≤ t) (ht1 : t ≤ 17 / 250) : 0 ≤ tipX τ (-t) ∧ tipX τ (-t) ≤ 6 / 25 := by
   have := mul_nonneg ht h0
   have : t * τ ≤ t * (1 / 24) := by gcongr
   unfold tipX; constructor <;> linarith
@@ -195,21 +195,23 @@ end Points
 
 /-- The outer pentagon: `(0, 1)`, the tip, the axis `i`, `A j`, `A i`. The numbers are the coordinates on the screen, with bounds. -/
 structure Pentagon (Xi Yi Xj Yj r t τ : ℝ) : Prop where
-  S : Slopes Xi Yi Xj Yj (1 + 17 / 10 * t) (-(17 / 10 * (r * t)))
-  r0 : 0 ≤ r
-  r1 : r ≤ 11 / 100
-  t0 : 0 < t
-  t1 : t ≤ 41 / 1000
-  τ0 : 0 ≤ τ
-  τ1 : τ ≤ 1 / 24
-  hr : r * (1 - 39 / 10 * τ) = 11 / 5 * τ
-  xj : 299 / 100 ≤ Xj
-  yj : 118 / 100 ≤ Yj
-  yj' : Yj ≤ 126 / 100
+  S : Slopes Xi Yi Xj Yj (1 + 157 / 100 * t) (-(157 / 100 * (r * t)))
+  T : Times τ r t
+  hr : r * (1 - 187 / 50 * τ) = 217 / 100 * τ
+  xj : 283 / 100 ≤ Xj
+  yj : 57 / 50 ≤ Yj
+  yj' : Yj ≤ 5 / 4
 
 section
 
 variable {u v w : Fin 3 → ℝ} {Xi Yi Xj Yj r t τ X Y : ℝ}
+
+theorem Pentagon.t0 (H : Pentagon Xi Yi Xj Yj r t τ) : 0 < t := H.T.t0
+theorem Pentagon.t1 (H : Pentagon Xi Yi Xj Yj r t τ) : t ≤ 17 / 250 := by linarith [H.T.t1, H.T.τ0]
+theorem Pentagon.τ0 (H : Pentagon Xi Yi Xj Yj r t τ) : 0 ≤ τ := H.T.τ0
+theorem Pentagon.τ1 (H : Pentagon Xi Yi Xj Yj r t τ) : τ ≤ 1 / 24 := H.T.τ1
+theorem Pentagon.r0 (H : Pentagon Xi Yi Xj Yj r t τ) : 0 ≤ r := H.T.r0
+theorem Pentagon.r1 (H : Pentagon Xi Yi Xj Yj r t τ) : r ≤ 11 / 100 := H.T.r2
 
 theorem Pentagon.tip_lt (H : Pentagon Xi Yi Xj Yj r t τ) : tipX τ t < 1 := by
   have := (abs_le.1 (abs_tipX H.τ0 H.τ1 H.t0.le H.t1)).2; linarith
@@ -217,20 +219,20 @@ theorem Pentagon.tip_lt (H : Pentagon Xi Yi Xj Yj r t τ) : tipX τ t < 1 := by
 /-- The five rows give the five sides. -/
 theorem Pentagon.entersAll (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = ![Xi, Yi]) (hv : outer r t v = ![Xj, Yj]) (hw : inner r t w = ![X, Y])
     (h0 : tipX τ t * (1 - Y - r * X) < (1 - r) * X ∨ Enters r t (Pi.single 1 1) (fun _ => τ) w) (h1 : r < Y + r * X ∨ Enters r t (fun _ => τ) (Pi.single 0 1) w)
-    (h2 : (Yj - -(17 / 10 * (r * t))) * (X - Xj) - (Xj - (1 + 17 / 10 * t)) * (Y - Yj) < 0) (h3 : (Yi - Yj) * (X - Xj) + (Xj - Xi) * (Y - Yj) < 0)
+    (h2 : (Yj - -(157 / 100 * (r * t))) * (X - Xj) - (Xj - (1 + 157 / 100 * t)) * (Y - Yj) < 0) (h3 : (Yi - Yj) * (X - Xj) + (Xj - Xi) * (Y - Yj) < 0)
     (h4 : Xi * (Y - 1) - (Yi - 1) * X < 0 ∨ Enters r t u (Pi.single 1 1) w) :
     EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u w := by
   refine ⟨h0.elim (fun h => .inl ?_) id, h1.elim (fun h => .inl ?_) id, .inl ?_, .inl ?_, h4.elim (fun h => .inl ?_) id⟩
   · rw [outer_j, outer_tip H.hr, hw]; simp only [area, cons_val_zero, cons_val_one]; linarith
   · rw [outer_i, outer_tip H.hr, hw]; simp only [area, cons_val_zero, cons_val_one]
-    have h5 : 0 < 1 + 17 / 10 * t - tipX τ t := by linarith [H.tip_lt, H.t0]
+    have h5 : 0 < 1 + 157 / 100 * t - tipX τ t := by linarith [H.tip_lt, H.t0]
     linarith [mul_pos h5 (sub_pos.2 h)]
   · rw [outer_i, hv, hw]; simp only [area, cons_val_zero, cons_val_one]; linarith
   · rw [hu, hv, hw]; simp only [area, cons_val_zero, cons_val_one]; linarith
   · rw [hu, outer_j, hw]; simp only [area, cons_val_zero, cons_val_one]; linarith
 
 theorem Pentagon.of_rows (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = ![Xi, Yi]) (hv : outer r t v = ![Xj, Yj]) (hw : inner r t w = ![X, Y])
-    (R : Rows Xi Yi Xj Yj (1 + 17 / 10 * t) (-(17 / 10 * (r * t))) (tipX τ t) r X Y) : EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u w :=
+    (R : Rows Xi Yi Xj Yj (1 + 157 / 100 * t) (-(157 / 100 * (r * t))) (tipX τ t) r X Y) : EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u w :=
   H.entersAll hu hv hw (.inl R.tip) (.inl R.lower) R.right R.upper (.inl R.left)
 
 /-- The side at the tip, for a point far to the right. -/
@@ -246,7 +248,7 @@ theorem Pentagon.row_lower (H : Pentagon Xi Yi Xj Yj r t τ) (hX : 0 ≤ X) (h1 
 
 /-- The point `A i` of the copy. The two sides at `A i` are hypotheses. -/
 theorem Pentagon.corner_i (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = ![Xi, Yi]) (hv : outer r t v = ![Xj, Yj]) (hw : inner r t w = ![X, Y])
-    (x0 : 1 ≤ X) (x1 : X ≤ 27 / 10) (y0 : 13 / 10 ≤ Y) (y1 : Y ≤ 2)
+    (x0 : 1 ≤ X) (x1 : X ≤ 13 / 5) (y0 : 8 / 5 ≤ Y) (y1 : Y ≤ 2)
     (h3 : (Yi - Yj) * (X - Xj) + (Xj - Xi) * (Y - Yj) < 0) (h4 : Xi * (Y - 1) - (Yi - 1) * X < 0) : EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u w := by
   have := H.xj; have := H.yj'; have := H.S.e; have := H.S.g
   exact H.entersAll hu hv hw (.inl (H.row_tip x0 (by linarith) y1)) (.inl (H.row_lower (by linarith) (by linarith)))
@@ -254,21 +256,21 @@ theorem Pentagon.corner_i (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = 
 
 /-- The point `A j` of the copy. The two sides at `A j` are hypotheses. -/
 theorem Pentagon.corner_j (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = ![Xi, Yi]) (hv : outer r t v = ![Xj, Yj]) (hw : inner r t w = ![X, Y])
-    (x0 : 29 / 10 ≤ X) (y0 : 1 ≤ Y) (y1 : Y ≤ 13 / 10)
-    (h2 : (Yj - -(17 / 10 * (r * t))) * (X - Xj) - (Xj - (1 + 17 / 10 * t)) * (Y - Yj) < 0) (h3 : (Yi - Yj) * (X - Xj) + (Xj - Xi) * (Y - Yj) < 0) :
+    (x0 : 14 / 5 ≤ X) (y0 : 1 ≤ Y) (y1 : Y ≤ 13 / 10)
+    (h2 : (Yj - -(157 / 100 * (r * t))) * (X - Xj) - (Xj - (1 + 157 / 100 * t)) * (Y - Yj) < 0) (h3 : (Yi - Yj) * (X - Xj) + (Xj - Xi) * (Y - Yj) < 0) :
     EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u w := by
   refine H.entersAll hu hv hw (.inl (H.row_tip (by linarith) y0 (by linarith))) (.inl (H.row_lower (by linarith) y0)) h2 h3 (.inl ?_)
   nlinarith [mul_pos H.S.q (by linarith : 0 < 1 / 4 * X - (Y - 1)), mul_nonneg (sub_nonneg.2 H.S.s) (by linarith : 0 ≤ X)]
 
 /-- The points of the lower side. -/
 theorem Pentagon.on_lower (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = ![Xi, Yi]) (hv : outer r t v = ![Xj, Yj]) (hw : inner r t w = ![X, r - r * X])
-    (x0 : 0 ≤ X) (x1 : tipX τ t < X) (x2 : X < 1 + 17 / 10 * t) (h : Enters r t (fun _ => τ) (Pi.single 0 1) w) : EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u w := by
+    (x0 : 0 ≤ X) (x1 : tipX τ t < X) (x2 : X < 1 + 157 / 100 * t) (h : Enters r t (fun _ => τ) (Pi.single 0 1) w) : EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u w := by
   have := H.xj; have := H.yj; have := H.yj'; have := H.S.b; have := H.S.a; have := H.S.e; have := H.S.g; have := H.t1; have := H.r0; have := H.r1
   have h1 := mul_nonneg H.r0 x0
   have h2 : r * X ≤ 11 / 100 * X := mul_le_mul_of_nonneg_right H.r1 x0
   refine H.entersAll hu hv hw (.inl ?_) (.inr h) ?_ (row_upper H.S.a (by linarith) H.S.b' (by linarith) (by linarith)) (.inl ?_)
   · nlinarith [mul_pos (by linarith : 0 < 1 - r) (sub_pos.2 x1)]
-  · have h3 : 0 ≤ (Xj - (1 + 17 / 10 * t)) * (r * (1 + 17 / 10 * t - X)) := mul_nonneg (by linarith) (mul_nonneg H.r0 (by linarith))
+  · have h3 : 0 ≤ (Xj - (1 + 157 / 100 * t)) * (r * (1 + 157 / 100 * t - X)) := mul_nonneg (by linarith) (mul_nonneg H.r0 (by linarith))
     nlinarith [mul_pos H.S.g (sub_pos.2 x2)]
   · have h3 : 0 ≤ (Yi - 1) * X := mul_nonneg (by linarith [H.S.q, H.S.s]) x0
     nlinarith [mul_pos H.S.q (by linarith : 0 < 1 - (r - r * X))]
@@ -283,8 +285,8 @@ theorem Pentagon.inside_tip (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u 
     simp only [outerV, innerV, cons_val_zero, cons_val_one, Pi.single_apply]
     have k0 := mul_nonneg H.τ0 H.r0
     have k1 : τ * r ≤ 1 / 24 * (11 / 100) := mul_le_mul H.τ1 H.r1 H.r0 (by norm_num)
-    have k2 : 0 ≤ (tipX τ (-t) - tipX τ t) * (29 / 10 * (τ * r) + 1 / 5 * τ) := mul_nonneg (by linarith) (by linarith [H.τ0])
-    have k3 : 0 < (1 + 17 / 10 * t - tipX τ t) * (1 / 10 - 2 / 5 * τ - 29 / 5 * (τ * r)) := mul_pos (by linarith [H.tip_lt, H.t0]) (by linarith [H.τ1])
+    have k2 : 0 ≤ (tipX τ (-t) - tipX τ t) * (137 / 50 * (τ * r) + 17 / 100 * τ) := mul_nonneg (by linarith) (by linarith [H.τ0])
+    have k3 : 0 < (1 + 157 / 100 * t - tipX τ t) * (1 / 10 - 17 / 50 * τ - 137 / 25 * (τ * r)) := mul_pos (by linarith [H.tip_lt, H.t0]) (by linarith [H.τ1])
     simp
     linarith
 
@@ -293,14 +295,14 @@ theorem Pentagon.inside_i (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = 
   have h1 := (abs_le.1 (abs_tipX H.τ0 H.τ1 H.t0.le H.t1)).2
   have ht := H.t0
   have ht1 := H.t1
-  have e : inner r t (Pi.single 0 1) = ![1 - 17 / 10 * t, r - r * (1 - 17 / 10 * t)] := by rw [inner_i]; congr 2; ring
+  have e : inner r t (Pi.single 0 1) = ![1 - 157 / 100 * t, r - r * (1 - 157 / 100 * t)] := by rw [inner_i]; congr 2; ring
   refine H.on_lower hu hv e (by linarith) (by linarith) (by linarith) (.inr ⟨?_, ?_⟩)
   · rw [outer_tip H.hr, outer_i, inner_i]; simp only [area, cons_val_zero, cons_val_one]; ring
   · rw [outer_tip H.hr, outer_i, inner_i]
     have k0 := mul_nonneg H.τ0 H.r0
     have k1 : τ * r ≤ 1 / 24 * (11 / 100) := mul_le_mul H.τ1 H.r1 H.r0 (by norm_num)
-    have k2 : 0 ≤ (1 - 17 / 10 * t - tipX τ t) * (29 / 10 * (τ * r) + 1 / 5 * τ) := mul_nonneg (by linarith) (by linarith [H.τ0])
-    have k3 : 0 < (1 + 17 / 10 * t - tipX τ t) * (1 / 10 - 1 / 5 * τ - 29 / 10 * (τ * r)) := mul_pos (by linarith) (by linarith [H.τ1])
+    have k2 : 0 ≤ (1 - 157 / 100 * t - tipX τ t) * (137 / 50 * (τ * r) + 17 / 100 * τ) := mul_nonneg (by linarith) (by linarith [H.τ0])
+    have k3 : 0 < (1 + 157 / 100 * t - tipX τ t) * (1 / 10 - 17 / 100 * τ - 137 / 50 * (τ * r)) := mul_pos (by linarith) (by linarith [H.τ1])
     simp [outerV, innerV]
     linarith
 
@@ -313,7 +315,7 @@ theorem Pentagon.inside_j (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = 
   · rw [outer_tip H.hr, outer_j, inner_j]; simp only [area, cons_val_zero, cons_val_one]; ring
   · rw [outer_tip H.hr, outer_j, inner_j]
     simp [outerV, innerV]
-    nlinarith [mul_nonneg (sub_nonneg.2 h1) (by linarith : 0 ≤ 23 / 10 + 29 / 5 * r)]
+    nlinarith [mul_nonneg (sub_nonneg.2 h1) (by linarith : 0 ≤ 56 / 25 + 137 / 25 * r)]
   · rw [hu, outer_j, inner_j]; simp only [area, cons_val_zero, cons_val_one]; ring
   · rw [hu, outer_j, inner_j]
     have k := H.S.q
@@ -354,105 +356,117 @@ theorem Pentagon.isRupert {p : Fin 3 → ℝ³} {L : ℝ} (hL : L ≠ 0) (hp : �
     exacts [h0, h1, h2]
 
 /-- The matrix `q` is close to the matrix with `z` on the diagonal and `x` elsewhere. -/
-def Close (q : Fin 3 → Fin 3 → ℝ) (z x : ℝ) : Prop := ∀ i j, |q i j - if i = j then z else x| ≤ 1 / 500
-
-theorem product_bounds {r t f : ℝ} (r0 : 0 ≤ r) (r1 : r ≤ 11 / 100) (t0 : 0 ≤ t) (t1 : t ≤ 41 / 1000) (h0 : 0 ≤ f) (h1 : f ≤ 1) :
-    0 ≤ t * f ∧ t * f ≤ 41 / 1000 ∧ 0 ≤ r * (t * f) ∧ r * (t * f) ≤ 11 / 100 * (41 / 1000) := by
-  have c1 : 0 ≤ t * f := mul_nonneg t0 h0
-  have c2 : t * f ≤ 41 / 1000 := (mul_le_of_le_one_right t0 h1).trans t1
-  exact ⟨c1, c2, mul_nonneg r0 c1, mul_le_mul r1 c2 c1 (by norm_num)⟩
+def Close (e : ℝ) (q : Fin 3 → Fin 3 → ℝ) (z x : ℝ) : Prop := ∀ i j, |q i j - if i = j then z else x| ≤ e
 
 /-- Where the point `A i` of the copy is. -/
-theorem inner_i_bounds {z x r t : ℝ} (h : Tri z x) (r0 : 0 ≤ r) (r1 : r ≤ 11 / 100) (t0 : 0 ≤ t) (t1 : t ≤ 41 / 1000) {w : Fin 3 → ℝ} (hw : Near w z x x) :
-    1 ≤ sx w + t * sf w ∧ sx w + t * sf w ≤ 27 / 10 ∧ 13 / 10 ≤ sy w - r * (t * sf w) ∧ sy w - r * (t * sf w) ≤ 2 := by
-  obtain ⟨f1, f2, f3, f4⟩ := bounds_i h hw
-  obtain ⟨d1, d2, d3, d4⟩ := product_bounds r0 r1 t0 t1 (f := sf w) (by linarith) (by linarith)
+theorem inner_i_bounds {z x τ r t : ℝ} (h : Tri z x) (H : Times τ r t) {w : Fin 3 → ℝ} (hw : Near (radius τ) w z x x) :
+    1 ≤ sx w + t * sf w ∧ sx w + t * sf w ≤ 13 / 5 ∧ 8 / 5 ≤ sy w - r * (t * sf w) ∧ sy w - r * (t * sf w) ≤ 2 := by
+  obtain ⟨-, f3, f4⟩ := bounds_i hw
+  obtain ⟨f1, f2⟩ := speed_i h H.τ0 hw
+  obtain ⟨d1, d2, d3, d4⟩ := H.products f1 f2
+  obtain ⟨m1, -, m3⟩ := H.rt
+  have h4 := H.τ0
+  have h5 := H.t0
+  have h6 := H.t1
   rw [abs_le] at f3 f4
+  unfold radius at f3 f4
   obtain ⟨T1, T2, T3⟩ := h
-  clear hw
+  clear hw H
   refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
 
 /-- Where the point `A j` of the copy is. -/
-theorem inner_j_bounds {z x r t : ℝ} (h : Tri z x) (r0 : 0 ≤ r) (r1 : r ≤ 11 / 100) (t0 : 0 ≤ t) (t1 : t ≤ 41 / 1000) {w : Fin 3 → ℝ} (hw : Near w x z x) :
-    29 / 10 ≤ sx w + t * sf w ∧ 1 ≤ sy w - r * (t * sf w) ∧ sy w - r * (t * sf w) ≤ 13 / 10 := by
-  obtain ⟨g1, g2, g3, g4⟩ := bounds_j h hw
-  obtain ⟨d1, d2, d3, d4⟩ := product_bounds r0 r1 t0 t1 (f := -sf w) (by linarith) (by linarith)
+theorem inner_j_bounds {z x τ r t : ℝ} (h : Tri z x) (H : Times τ r t) {w : Fin 3 → ℝ} (hw : Near (radius τ) w x z x) :
+    14 / 5 ≤ sx w + t * sf w ∧ 1 ≤ sy w - r * (t * sf w) ∧ sy w - r * (t * sf w) ≤ 13 / 10 := by
+  obtain ⟨-, g3, g4⟩ := bounds_j hw
+  obtain ⟨g1, g2⟩ := speed_j h H.τ0 hw
+  obtain ⟨d1, d2, d3, d4⟩ := H.products g1 g2
+  obtain ⟨m1, -, m3⟩ := H.rt
+  have h4 := H.τ0
+  have h5 := H.t0
+  have h6 := H.t1
   rw [abs_le] at g3 g4
-  simp only [mul_neg] at d1 d2 d3 d4
+  unfold radius at g3 g4
   obtain ⟨T1, T2, T3⟩ := h
-  clear hw
+  clear hw H
   refine ⟨?_, ?_, ?_⟩ <;> linarith
 
 /-- The outer pentagon near the family. -/
-theorem pentagon_near {z x r t τ : ℝ} (h : Tri z x) (r0 : 0 ≤ r) (r1 : r ≤ 11 / 100) (t0 : 0 < t) (t1 : t ≤ 41 / 1000) (h0 : 0 ≤ τ) (h1 : τ ≤ 1 / 24)
-    (hr : r * (1 - 39 / 10 * τ) = 11 / 5 * τ) {u v : Fin 3 → ℝ} (hu : Near u z x x) (hv : Near v x z x) :
+theorem pentagon_near {z x r t τ : ℝ} (h : Tri z x) (H : Times τ r t) (hr : r * (1 - 187 / 50 * τ) = 217 / 100 * τ) {u v : Fin 3 → ℝ} (hu : Near (radius τ) u z x x) (hv : Near (radius τ) v x z x) :
     Pentagon (sx u - t * sf u) (sy u + r * (t * sf u)) (sx v - t * sf v) (sy v + r * (t * sf v)) r t τ := by
-  have hS := slopes h r0 r1 t0.le t1 hu hv
-  obtain ⟨g1, g2, g3, g4⟩ := bounds_j h hv
-  obtain ⟨d1, d2, d3, d4⟩ := product_bounds r0 r1 t0.le t1 (f := -sf v) (by linarith) (by linarith)
+  have hS := slopes h H hu hv
+  obtain ⟨-, g3, g4⟩ := bounds_j hv
+  obtain ⟨g1, g2⟩ := speed_j h H.τ0 hv
+  obtain ⟨d1, d2, d3, d4⟩ := H.products g1 g2
+  obtain ⟨m1, -, m3⟩ := H.rt
+  have h4 := H.τ0
+  have h5 := H.t0
+  have h6 := H.t1
   rw [abs_le] at g3 g4
-  simp only [mul_neg] at d1 d2 d3 d4
+  unfold radius at g3 g4
   obtain ⟨T1, T2, T3⟩ := h
-  clear hu hv
-  refine ⟨hS, r0, r1, t0, t1, h0, h1, hr, ?_, ?_, ?_⟩ <;> clear hS hr <;> linarith
+  refine ⟨hS, H, hr, ?_, ?_, ?_⟩ <;> clear hS hr hu hv H <;> linarith
 
 /-- The two sides at the corner `A i`, for the point `A i` of the copy. -/
 theorem moving_i {r t τ U V : ℝ} {u v u' : Fin 3 → ℝ} (H : Pentagon (sx u - t * sf u) (sy u + r * (t * sf u)) (sx v - t * sf v) (sy v + r * (t * sf v)) r t τ)
-    (hU : (sx u - sx u') / 2 = U) (hV : (sy u - sy u') / 2 = V) (hV0 : 0 < V) (hF : 0 ≤ (sf u + sf u') / 2) (h1 : U ≤ t * ((sf u + sf u') / 2)) (h2 : t * ((sf u + sf u') / 2) < U + 9 / 10 * V) :
+    (hU : (sx u - sx u') / 2 = U) (hV : (sy u - sy u') / 2 = V) (hV0 : 0 < V) (hF : 0 ≤ (sf u + sf u') / 2) (h1 : U - 29 / 10 * V < t * ((sf u + sf u') / 2)) (h2 : t * ((sf u + sf u') / 2) < U + 17 / 20 * V) :
     ((sy u + r * (t * sf u)) - (sy v + r * (t * sf v))) * ((sx u' + t * sf u') - (sx v - t * sf v)) +
         ((sx v - t * sf v) - (sx u - t * sf u)) * ((sy u' - r * (t * sf u')) - (sy v + r * (t * sf v))) < 0 ∧
       (sx u - t * sf u) * ((sy u' - r * (t * sf u')) - 1) - ((sy u + r * (t * sf u)) - 1) * (sx u' + t * sf u') < 0 := by
   have k0 := mul_nonneg H.t0.le hF
   have k1 := corner_i_upper H.S.a H.S.b hV0 H.r0 k0 h2
-  have k2 := corner_i_left (S := sy u + r * (t * sf u) - 1) H.S.q (by linarith [H.S.q, H.S.s]) hV0 H.r0 k0 h1
+  have k2 := corner_i_left (S := sy u + r * (t * sf u) - 1) (by linarith [H.S.q, H.S.s]) H.S.s' hV0 H.r0 k0 h1
   subst hU hV
   exact ⟨by linear_combination 2 * k1, by linear_combination 2 * k2⟩
 
 /-- The two sides at the corner `A j`, for the point `A j` of the copy. -/
 theorem moving_j {r t τ W Z : ℝ} {u v v' : Fin 3 → ℝ} (H : Pentagon (sx u - t * sf u) (sy u + r * (t * sf u)) (sx v - t * sf v) (sy v + r * (t * sf v)) r t τ)
-    (hW : (sx v' - sx v) / 2 = W) (hZ : (sy v' - sy v) / 2 = Z) (hH : 0 ≤ -(sf v + sf v') / 2) (h1 : W < t * ((1 - 6 / 5 * r) * (-(sf v + sf v') / 2)))
-    (h2 : W + 6 / 5 * Z < t * ((1 - 6 / 5 * r) * (-(sf v + sf v') / 2))) (h3 : W - 2 * Z < t * ((1 - 6 / 5 * r) * (-(sf v + sf v') / 2))) :
-    ((sy v + r * (t * sf v)) - -(17 / 10 * (r * t))) * ((sx v' + t * sf v') - (sx v - t * sf v)) -
-        ((sx v - t * sf v) - (1 + 17 / 10 * t)) * ((sy v' - r * (t * sf v')) - (sy v + r * (t * sf v))) < 0 ∧
+    (hW : (sx v' - sx v) / 2 = W) (hZ : (sy v' - sy v) / 2 = Z) (hH : 0 ≤ -(sf v + sf v') / 2)
+    (h1 : W + 32 / 25 * Z < t * ((1 - 32 / 25 * r) * (-(sf v + sf v') / 2))) (h2 : W - 7 / 4 * Z < t * ((1 - 32 / 25 * r) * (-(sf v + sf v') / 2))) :
+    ((sy v + r * (t * sf v)) - -(157 / 100 * (r * t))) * ((sx v' + t * sf v') - (sx v - t * sf v)) -
+        ((sx v - t * sf v) - (1 + 157 / 100 * t)) * ((sy v' - r * (t * sf v')) - (sy v + r * (t * sf v))) < 0 ∧
       ((sy u + r * (t * sf u)) - (sy v + r * (t * sf v))) * ((sx v' + t * sf v') - (sx v - t * sf v)) +
         ((sx v - t * sf v) - (sx u - t * sf u)) * ((sy v' - r * (t * sf v')) - (sy v + r * (t * sf v))) < 0 := by
   have k0 := mul_nonneg H.t0.le hH
   have k3 := corner_j_upper H.S.a (by linarith [H.S.a, H.S.b]) H.S.b' H.r0 k0 h1 h2
-  have k4 := corner_j_right H.S.g (by linarith [H.S.g, H.S.e]) H.S.e' H.r0 k0 h1 h3
+  have k4 := corner_j_right H.S.g (by linarith [H.S.g, H.S.e]) H.S.e' H.r0 k0 h1 h2
   subst hW hZ
   exact ⟨by linear_combination 2 * k4, by linear_combination 2 * k3⟩
 
 /-- **The slide.** The outer copy is the solid. The inner copy is its image under the permutation `σ` of the axes. The point `A 0` moves by `(-U, -V)` and `A 1` by `(W, Z)`. -/
-theorem isRupert_of_test {p : Fin 3 → ℝ³} {L : ℝ} (hL : L ≠ 0) (hp : ∀ i j, ⟪p i, p j⟫ = if i = j then L ^ 2 else 0) {q : Fin 3 → Fin 3 → ℝ} {z x τ : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1 / 24)
-    (h : Tri z x) (hq : Close q z x) (σ : Equiv.Perm (Fin 3)) (hT : Test ((sx (q 0) - sx (q (σ 0) ∘ σ)) / 2) ((sy (q 0) - sy (q (σ 0) ∘ σ)) / 2)
-      ((sx (q (σ 1) ∘ σ) - sx (q 1)) / 2) ((sy (q (σ 1) ∘ σ) - sy (q 1)) / 2)) : IsRupert (univ.image fun i => ∑ k, coords q τ i k • p k) := by
-  have hd : 0 < 1 - 39 / 10 * τ := by linarith
-  obtain ⟨r, hr⟩ : ∃ r, r * (1 - 39 / 10 * τ) = 11 / 5 * τ := ⟨11 / 5 * τ / (1 - 39 / 10 * τ), div_mul_cancel₀ _ hd.ne'⟩
+theorem isRupert_of_test {p : Fin 3 → ℝ³} {L : ℝ} (hL : L ≠ 0) (hp : ∀ i j, ⟪p i, p j⟫ = if i = j then L ^ 2 else 0) {q : Fin 3 → Fin 3 → ℝ} {z x τ m M κ : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1 / 24)
+    (h : Tri z x) (hm : Range z m M κ) (hq : Close (radius τ) q z x) (σ : Equiv.Perm (Fin 3)) (hT : Test ((sx (q 0) - sx (q (σ 0) ∘ σ)) / 2) ((sy (q 0) - sy (q (σ 0) ∘ σ)) / 2)
+      ((sx (q (σ 1) ∘ σ) - sx (q 1)) / 2) ((sy (q (σ 1) ∘ σ) - sy (q 1)) / 2))
+    (hQ : Quick κ (radius τ) ((sx (q 0) - sx (q (σ 0) ∘ σ)) / 2) ((sy (q 0) - sy (q (σ 0) ∘ σ)) / 2) ((sx (q (σ 1) ∘ σ) - sx (q 1)) / 2) ((sy (q (σ 1) ∘ σ) - sy (q 1)) / 2)
+      (137 / 50 * |((q (σ 0) ∘ σ) 0 - q 0 0) / 2| + 117 / 100 * |((q (σ 0) ∘ σ) 1 - q 0 1) / 2| + |((q (σ 0) ∘ σ) 2 - q 0 2) / 2|)) :
+    IsRupert (univ.image fun i => ∑ k, coords q τ i k • p k) := by
+  have hd : 0 < 1 - 187 / 50 * τ := by linarith
+  obtain ⟨r, hr⟩ : ∃ r, r * (1 - 187 / 50 * τ) = 217 / 100 * τ := ⟨217 / 100 * τ / (1 - 187 / 50 * τ), div_mul_cancel₀ _ hd.ne'⟩
   have r0 : 0 ≤ r := nonneg_of_mul_nonneg_left (by rw [hr]; positivity) hd
-  have r1 : r ≤ 11 / 100 := by
+  have r1 : r ≤ 643 / 250 * τ := by
     refine le_of_mul_le_mul_right ?_ hd
-    rw [hr]; linarith
-  have hq' : Close (fun i => q (σ i) ∘ σ) z x := fun i j => by simpa only [Function.comp, EmbeddingLike.apply_eq_iff_eq] using hq (σ i) (σ j)
-  have n0 : ∀ {q : Fin 3 → Fin 3 → ℝ}, Close q z x → Near (q 0) z x x := fun hq => ⟨by simpa using hq 0 0, by simpa using hq 0 1, by simpa using hq 0 2⟩
-  have n1 : ∀ {q : Fin 3 → Fin 3 → ℝ}, Close q z x → Near (q 1) x z x := fun hq => ⟨by simpa using hq 1 0, by simpa using hq 1 1, by simpa using hq 1 2⟩
-  have n2 : ∀ {q : Fin 3 → Fin 3 → ℝ}, Close q z x → Near (q 2) x x z := fun hq => ⟨by simpa using hq 2 0, by simpa using hq 2 1, by simpa using hq 2 2⟩
+    rw [hr]; nlinarith [mul_nonneg h0 (sub_nonneg.2 h1)]
+  have hq' : Close (radius τ) (fun i => q (σ i) ∘ σ) z x := fun i j => by simpa only [Function.comp, EmbeddingLike.apply_eq_iff_eq] using hq (σ i) (σ j)
+  have n0 : ∀ {q : Fin 3 → Fin 3 → ℝ}, Close (radius τ) q z x → Near (radius τ) (q 0) z x x := fun hq => ⟨by simpa using hq 0 0, by simpa using hq 0 1, by simpa using hq 0 2⟩
+  have n1 : ∀ {q : Fin 3 → Fin 3 → ℝ}, Close (radius τ) q z x → Near (radius τ) (q 1) x z x := fun hq => ⟨by simpa using hq 1 0, by simpa using hq 1 1, by simpa using hq 1 2⟩
+  have n2 : ∀ {q : Fin 3 → Fin 3 → ℝ}, Close (radius τ) q z x → Near (radius τ) (q 2) x x z := fun hq => ⟨by simpa using hq 2 0, by simpa using hq 2 1, by simpa using hq 2 2⟩
   have nu := n0 hq
   have nv := n1 hq
-  have nu' : Near (q (σ 0) ∘ σ) z x x := n0 hq'
-  have nv' : Near (q (σ 1) ∘ σ) x z x := n1 hq'
-  have nw' : Near (q (σ 2) ∘ σ) x x z := n2 hq'
-  obtain ⟨t, t0, t1, a1, a2, a3, a4, a5⟩ := exists_time_near h r1 nu nv nu' nv' hT
-  obtain ⟨f1, -⟩ := bounds_i h nu
-  obtain ⟨g1, -⟩ := bounds_j h nv
-  obtain ⟨f1', -⟩ := bounds_i h nu'
-  obtain ⟨g1', -⟩ := bounds_j h nv'
-  have H := pentagon_near h r0 r1 t0 t1.le h0 h1 hr nu nv
-  have hX := abs_tipX h0 h1 t0.le t1.le
+  have nu' : Near (radius τ) (q (σ 0) ∘ σ) z x x := n0 hq'
+  have nv' : Near (radius τ) (q (σ 1) ∘ σ) x z x := n1 hq'
+  have nw' : Near (radius τ) (q (σ 2) ∘ σ) x x z := n2 hq'
+  obtain ⟨t, t0, t1, a1, a2, a3, a4⟩ := exists_time_near h hm h0 h1 r1 nu nv nu' nv' hT hQ
+  have HT : Times τ r t := ⟨h0, h1, r0, r1, t0, t1.le⟩
+  have f1 := (speed_i h h0 nu).1
+  have g1 := (speed_j h h0 nv).1
+  have f1' := (speed_i h h0 nu').1
+  have g1' := (speed_j h h0 nv').1
+  have H := pentagon_near h HT hr nu nv
+  have hX := abs_tipX h0 h1 t0.le H.t1
   obtain ⟨k1, k2⟩ := moving_i H rfl rfl hT.2.1 (by linarith) a1 a2
-  obtain ⟨k3, k4⟩ := moving_j H rfl rfl (by linarith) a3 a4 a5
-  obtain ⟨b1, b2, b3, b4⟩ := inner_i_bounds h r0 r1 t0.le t1.le nu'
-  obtain ⟨c1, c2, c3⟩ := inner_j_bounds h r0 r1 t0.le t1.le nv'
-  exact H.isRupert hL hp rfl rfl σ (H.of_rows rfl rfl inner_k (rows_hidden h r0 r1 t0.le t1.le hX nu nv)) (H.corner_i rfl rfl rfl b1 b2 b3 b4 k1 k2)
-    (H.corner_j rfl rfl rfl c1 c2 c3 k3 k4) (H.of_rows rfl rfl rfl (rows_k h r0 r1 t0.le t1.le hX nu nv nw'))
+  obtain ⟨k3, k4⟩ := moving_j H rfl rfl (by linarith) a3 a4
+  obtain ⟨b1, b2, b3, b4⟩ := inner_i_bounds h HT nu'
+  obtain ⟨c1, c2, c3⟩ := inner_j_bounds h HT nv'
+  exact H.isRupert hL hp rfl rfl σ (H.of_rows rfl rfl inner_k (rows_hidden h HT hX nu nv)) (H.corner_i rfl rfl rfl b1 b2 b3 b4 k1 k2)
+    (H.corner_j rfl rfl rfl c1 c2 c3 k3 k4) (H.of_rows rfl rfl rfl (rows_k h HT hX nu nv nw'))
 
 end SlideCore
