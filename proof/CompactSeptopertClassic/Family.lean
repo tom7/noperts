@@ -18,13 +18,13 @@ namespace CompactSeptopertClassic
 open Compact MinimalityExtra ThreefoldNear
 
 /-- **Septopert Classic fits into itself only by its symmetries**, also with contact. -/
-theorem fitsBySymmetry : FitsBySymmetry septopertClassic.vert .s3 :=
+theorem fitsBySymmetry : FitsBySymmetry septopertClassic.vert Symmetry.perms :=
   fitsBySymmetry_of_checks (T := regions) (by decide) ⟨testsM.regionOK, testsE.regionOK, testsG.regionOK, testsW0.regionOK, testsW1.regionOK⟩ check_0 check_1 check_2 check_3
 
 /-- The three edges at the apex. -/
 def edges : Fin 3 → Fin 3 → ℤ := ![![-426431, 841858, 841858], ![841858, -426431, 841858], ![841858, 841858, -426431]]
 
-theorem edges_perm : ∀ g ∈ Symmetry.s3.mats, ∃ π : Equiv.Perm (Fin 3), ∀ k, g.mulVec (edges k) = edges (π k) := by decide +kernel
+theorem edges_perm : ∀ g ∈ Symmetry.perms, ∃ π : Equiv.Perm (Fin 3), ∀ k, g.mulVec (edges k) = edges (π k) := by decide +kernel
 
 /-- The same in the terms of `ThreefoldNear`: the shadows of the three edges at the apex are the same, up to a permutation. -/
 theorem fits_trivial : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ²,

@@ -133,9 +133,12 @@ def signs : List (Matrix (Fin 3) (Fin 3) ℤ) :=
 
 theorem signs_diag : ∀ d ∈ signs, d = Matrix.diagonal d.diag := by decide +kernel
 
-/-- All symmetries of the tetrahedron: the permutations of the coordinates, with an even number of changes of the sign. -/
+/-- The permutations of the coordinates, with an even number of changes of the sign. -/
+def tetra : List (Matrix (Fin 3) (Fin 3) ℤ) := signs.flatMap fun d => perms.map (· * d)
+
+/-- All symmetries of the tetrahedron. -/
 def td : Symmetry where
-  mats := signs.flatMap fun d => perms.map (· * d)
+  mats := tetra
   one := by decide +kernel
   orth := by decide +kernel
   mul := by decide +kernel
@@ -151,17 +154,25 @@ def td : Symmetry where
 
 end Symmetry
 
+/-- The view `(1, p, q)` is in the domain. -/
+structure Symmetry.View (S : Symmetry) (p q : ℝ) : Prop where
+  low_p : S.low ≤ p
+  low_q : S.low ≤ q
+  p_le : p ≤ 1
+  q_le : q ≤ 1
+  sorted : S.sorted = true → q ≤ p
+
 /-- The image of an integer point. -/
 def apply (g : Matrix (Fin 3) (Fin 3) ℤ) (v : Pt) : Pt :=
   (g 0 0 * v.1 + g 0 1 * v.2.1 + g 0 2 * v.2.2, g 1 0 * v.1 + g 1 1 * v.2.1 + g 1 2 * v.2.2, g 2 0 * v.1 + g 2 1 * v.2.1 + g 2 2 * v.2.2)
 
 /-- The solid has the symmetries. -/
-def Solid.HasSymmetry (P : Solid) (S : Symmetry) : Prop := ∀ g ∈ S.mats, ∀ v ∈ P.pts, apply g v ∈ P.pts
+def Solid.HasSymmetry (P : Solid) (L : List (Matrix (Fin 3) (Fin 3) ℤ)) : Prop := ∀ g ∈ L, ∀ v ∈ P.pts, apply g v ∈ P.pts
 
-instance (P : Solid) (S : Symmetry) : Decidable (P.HasSymmetry S) := by unfold Solid.HasSymmetry; infer_instance
+instance (P : Solid) (L : List (Matrix (Fin 3) (Fin 3) ℤ)) : Decidable (P.HasSymmetry L) := by unfold Solid.HasSymmetry; infer_instance
 
 /-- All permutations of the coordinates are symmetries. -/
-abbrev Solid.Symmetric (P : Solid) : Prop := P.HasSymmetry .s3
+abbrev Solid.Symmetric (P : Solid) : Prop := P.HasSymmetry Symmetry.perms
 
 /-- The poses that a cover treats. The view is `(1, p, q)` with `p` and `q` in `[-1, 1]`. If the solid has symmetries, then also `q ≤ p`, and the rotation is in the cell. -/
 def InDomain (S : Symmetry) (p q q₀ : ℝ) (u : Fin 3 → ℝ) : Prop := (S.sorted = true → q ≤ p) ∧ Cell S.walls ![1, p, q] q₀ u

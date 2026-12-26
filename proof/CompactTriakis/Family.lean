@@ -22,7 +22,7 @@ open Compact TriakisTetrahedron
 open scoped Matrix
 
 /-- The symmetries permute the corners of the tetrahedron. -/
-theorem corner_perm : ∀ g ∈ Symmetry.td.mats, ∃ π : Equiv.Perm (Fin 4), ∀ i, g.mulVec (cornerZ i) = cornerZ (π i) := by decide +kernel
+theorem corner_perm : ∀ g ∈ Symmetry.tetra, ∃ π : Equiv.Perm (Fin 4), ∀ i, g.mulVec (cornerZ i) = cornerZ (π i) := by decide +kernel
 
 theorem solid_eq (i : Fin 8) : solid (11 / 20) i = (1 / 20 : ℝ) • WithLp.toLp 2 (triakis.vert i) := by
   ext k
