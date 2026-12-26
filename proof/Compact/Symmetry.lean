@@ -9,10 +9,11 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 /-!
 # Symmetries as data
 
-Many poses of a solid with symmetries are equivalent. A `Symmetry` says which of them a cover treats: a finite group of integer matrices, the views of the domain, and the
-inequalities (`Wall`) for the relative rotation. Together the inequalities are the `Cell`: no equivalent pose has a larger trace. A leaf can use multiples of them.
+Many poses of a solid with symmetries are equivalent. A `Symmetry` says which of them a cover treats: the views of the domain, and inequalities (`Wall`) for the relative
+rotation. Together the inequalities are the `Cell`; they follow from the fact that no equivalent pose has a larger trace. A leaf can use multiples of them.
 
-There are three cases: `none`; `s3`, all permutations of the coordinates; and `td`, all symmetries of the tetrahedron. `Symmetric.lean` proves the reductions.
+There are four cases: `none`; `s3`, all permutations of the coordinates; `td`, all symmetries of the tetrahedron; and `icosa`, the rotations of the icosahedron. All numbers here
+are integers; the matrices of the last group are not. `Group.lean` has the groups, and `Symmetric.lean` and `Icosahedral.lean` prove that a pose can be moved to the domain.
 -/
 
 namespace Compact
@@ -27,17 +28,17 @@ def turnMat {α : Type*} [CommRing α] (q₀ : α) (u : Fin 3 → α) : Matrix (
 
 /-! ### The cell -/
 
-/-- An inequality for the relative rotation at the view `n`: the trace doesn't become larger by a certain symmetry. -/
+/-- An inequality for the relative rotation at the view `n`: the trace doesn't become larger by a certain symmetry, or a consequence of this. -/
 inductive Wall
-  /-- For the rotation with the quaternion `(1 + a) / 2`, of order 3, and its inverse: `|a · u| ≤ |q₀|`. -/
-  | turn (a : Pt)
+  /-- `|a · u| ≤ k |q₀|`. With `k = 1`, this is the inequality for the rotation with the quaternion `(1 + a) / 2`, of order 3, and its inverse. -/
+  | turn (a : Pt) (k : Nat := 1)
   /-- For `-G`, where `G` is the rotation with the quaternion `(m₀ + m) / √2`: `|q₀ (n · m) + u · (m₀ n + m × n)| ≤ √2 |n| |q₀|`. If `m₀ = 0`, this is the mirror with the
   normal `m`. -/
   | flip (m₀ : Int) (m : Pt)
 
 /-- The inequality holds. -/
 def Wall.Holds (n : Fin 3 → ℝ) (q₀ : ℝ) (u : Fin 3 → ℝ) : Wall → Prop
-  | .turn a => |vec a ⬝ᵥ u| ≤ |q₀|
+  | .turn a k => |vec a ⬝ᵥ u| ≤ k * |q₀|
   | .flip m₀ m => (q₀ * (n ⬝ᵥ vec m) + u ⬝ᵥ ((m₀ : ℝ) • n + vec m ⨯₃ n)) ^ 2 ≤ 2 * q₀ ^ 2 * (n ⬝ᵥ n)
 
 /-- The cell of relative rotations at the view `n`. -/
@@ -45,8 +46,8 @@ def Cell (W : List Wall) (n : Fin 3 → ℝ) (q₀ : ℝ) (u : Fin 3 → ℝ) : 
 
 theorem Wall.Holds.scale {w : Wall} {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ} (h : w.Holds n q₀ u) (c k : ℝ) : w.Holds (c • n) (k * q₀) (k • u) := by
   cases w with
-  | turn a =>
-    simp only [Holds, dotProduct_smul, smul_eq_mul, abs_mul]
+  | turn a m =>
+    simp only [Holds, dotProduct_smul, smul_eq_mul, abs_mul, mul_left_comm (m : ℝ)]
     exact mul_le_mul_of_nonneg_left h (abs_nonneg k)
   | flip m₀ m =>
     have := mul_le_mul_of_nonneg_left h (sq_nonneg (c * k))
@@ -58,35 +59,30 @@ theorem Cell.scale {W : List Wall} {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 �
 
 /-- The symmetry for the inequality is in the list. -/
 def Wall.In (S : List (Matrix (Fin 3) (Fin 3) ℤ)) : Wall → Prop
-  | .turn a => (∃ g ∈ S, 4 • g = turnMat 1 ![a.1, a.2.1, a.2.2]) ∧ ∃ g ∈ S, 4 • g = turnMat (-1) ![a.1, a.2.1, a.2.2]
+  | .turn a k => k = 1 ∧ (∃ g ∈ S, 4 • g = turnMat 1 ![a.1, a.2.1, a.2.2]) ∧ ∃ g ∈ S, 4 • g = turnMat (-1) ![a.1, a.2.1, a.2.2]
   | .flip m₀ m => ∃ g ∈ S, 2 • g = -turnMat m₀ ![m.1, m.2.1, m.2.2]
 
-/-- The coefficients are 0, 1 or -1. -/
+/-- The coefficients are at most 128. -/
 def Wall.Small : Wall → Prop
-  | .turn a => a.1.natAbs ≤ 1 ∧ a.2.1.natAbs ≤ 1 ∧ a.2.2.natAbs ≤ 1
-  | .flip m₀ m => m₀.natAbs ≤ 1 ∧ m.1.natAbs ≤ 1 ∧ m.2.1.natAbs ≤ 1 ∧ m.2.2.natAbs ≤ 1
+  | .turn a k => a.1.natAbs ≤ 128 ∧ a.2.1.natAbs ≤ 128 ∧ a.2.2.natAbs ≤ 128 ∧ k ≤ 128
+  | .flip m₀ m => m₀.natAbs ≤ 128 ∧ m.1.natAbs ≤ 128 ∧ m.2.1.natAbs ≤ 128 ∧ m.2.2.natAbs ≤ 128
 
 instance (S : List (Matrix (Fin 3) (Fin 3) ℤ)) : DecidablePred (Wall.In S) := fun w => by cases w <;> unfold Wall.In <;> infer_instance
 instance : DecidablePred Wall.Small := fun w => by cases w <;> unfold Wall.Small <;> infer_instance
 
-/-! ### The groups -/
+/-! ### The domains -/
 
-/-- A finite group of symmetries, and what a cover uses of it. -/
+/-- What a cover uses of a group of symmetries. -/
 structure Symmetry where
-  /-- The symmetries. -/
-  mats : List (Matrix (Fin 3) (Fin 3) ℤ)
-  one : 1 ∈ mats
-  orth : ∀ g ∈ mats, g * gᵀ = 1
-  mul : ∀ g ∈ mats, ∀ h ∈ mats, g * h ∈ mats
-  inv : ∀ g ∈ mats, gᵀ ∈ mats
   /-- The inequalities for the relative rotation. -/
   walls : List Wall
-  walls_in : ∀ w ∈ walls, w.In mats
   small : walls.length ≤ 16 ∧ ∀ w ∈ walls, w.Small
   /-- The views `(1, p, q)` of the domain have `q ≤ p`. -/
   sorted : Bool
-  /-- The views of the domain have `low ≤ q`. -/
+  /-- The views of the domain have `low ≤ p` and `low ≤ q`. -/
   low : Int
+  /-- The views of the domain have `0 ≤ A + B p + C q` for these numbers `A`, `B` and `C`. -/
+  rows : List Pt := []
   /-- The number of charts for the quaternion: 4, or 1 if the scalar part is the largest coordinate of all quaternions in the cell. -/
   charts : Nat
 
@@ -94,62 +90,38 @@ namespace Symmetry
 
 /-- No symmetries. -/
 def none : Symmetry where
-  mats := [1]
-  one := by decide
-  orth := by decide
-  mul := by decide
-  inv := by decide
   walls := []
-  walls_in := by decide
   small := by decide
   sorted := false
   low := -1
   charts := 4
 
-/-- The permutations of the coordinates. -/
-def perms : List (Matrix (Fin 3) (Fin 3) ℤ) :=
-  [!![1, 0, 0; 0, 1, 0; 0, 0, 1], !![0, 1, 0; 0, 0, 1; 1, 0, 0], !![0, 0, 1; 1, 0, 0; 0, 1, 0],
-   !![1, 0, 0; 0, 0, 1; 0, 1, 0], !![0, 0, 1; 0, 1, 0; 1, 0, 0], !![0, 1, 0; 1, 0, 0; 0, 0, 1]]
-
-theorem perms_nonneg : ∀ g ∈ perms, ∀ k : Fin 3 × Fin 3, 0 ≤ g k.1 k.2 := by decide +kernel
-
 /-- All permutations of the coordinates. -/
 def s3 : Symmetry where
-  mats := perms
-  one := by decide
-  orth := by decide +kernel
-  mul := by decide +kernel
-  inv := by decide +kernel
   walls := [.turn (1, 1, 1), .flip 0 (0, 1, -1), .flip 0 (-1, 0, 1), .flip 0 (1, -1, 0)]
-  walls_in := by decide +kernel
   small := by decide
   sorted := true
   low := -1
   charts := 4
 
-/-- The changes of an even number of signs. -/
-def signs : List (Matrix (Fin 3) (Fin 3) ℤ) :=
-  [!![1, 0, 0; 0, 1, 0; 0, 0, 1], !![1, 0, 0; 0, -1, 0; 0, 0, -1], !![-1, 0, 0; 0, 1, 0; 0, 0, -1], !![-1, 0, 0; 0, -1, 0; 0, 0, 1]]
-
-theorem signs_diag : ∀ d ∈ signs, d = Matrix.diagonal d.diag := by decide +kernel
-
-/-- The permutations of the coordinates, with an even number of changes of the sign. -/
-def tetra : List (Matrix (Fin 3) (Fin 3) ℤ) := signs.flatMap fun d => perms.map (· * d)
-
 /-- All symmetries of the tetrahedron. -/
 def td : Symmetry where
-  mats := tetra
-  one := by decide +kernel
-  orth := by decide +kernel
-  mul := by decide +kernel
-  inv := by decide +kernel
   walls := [.turn (1, 1, 1), .turn (-1, 1, 1), .turn (1, -1, 1), .turn (1, 1, -1),
     .flip 0 (0, 1, -1), .flip 0 (-1, 0, 1), .flip 0 (1, -1, 0), .flip 0 (0, 1, 1), .flip 0 (1, 0, 1), .flip 0 (1, 1, 0),
     .flip 1 (1, 0, 0), .flip 1 (0, 1, 0), .flip 1 (0, 0, 1), .flip 1 (-1, 0, 0), .flip 1 (0, -1, 0), .flip 1 (0, 0, -1)]
-  walls_in := by decide +kernel
   small := by decide
   sorted := true
   low := 0
+  charts := 1
+
+/-- The rotations of the icosahedron with the fivefold axes `(0, 1, ±φ)`, `(±φ, 0, 1)` and `(1, ±φ, 0)`. The numbers are Fibonacci numbers: the true inequalities have the golden
+ratio `φ` in them, and these are a little weaker. -/
+def icosa : Symmetry where
+  walls := [.turn (0, 55, 89) 34, .turn (0, 55, -89) 34, .turn (89, 0, 55) 34, .turn (-89, 0, 55) 34, .turn (55, 89, 0) 34, .turn (55, -89, 0) 34]
+  small := by decide
+  sorted := false
+  low := 0
+  rows := [(34, -89, -55)]
   charts := 1
 
 end Symmetry
@@ -161,21 +133,10 @@ structure Symmetry.View (S : Symmetry) (p q : ℝ) : Prop where
   p_le : p ≤ 1
   q_le : q ≤ 1
   sorted : S.sorted = true → q ≤ p
+  rows : ∀ r ∈ S.rows, (0 : ℝ) ≤ r.1 + r.2.1 * p + r.2.2 * q
 
-/-- The image of an integer point. -/
-def apply (g : Matrix (Fin 3) (Fin 3) ℤ) (v : Pt) : Pt :=
-  (g 0 0 * v.1 + g 0 1 * v.2.1 + g 0 2 * v.2.2, g 1 0 * v.1 + g 1 1 * v.2.1 + g 1 2 * v.2.2, g 2 0 * v.1 + g 2 1 * v.2.1 + g 2 2 * v.2.2)
-
-/-- The solid has the symmetries. -/
-def Solid.HasSymmetry (P : Solid) (L : List (Matrix (Fin 3) (Fin 3) ℤ)) : Prop := ∀ g ∈ L, ∀ v ∈ P.pts, apply g v ∈ P.pts
-
-instance (P : Solid) (L : List (Matrix (Fin 3) (Fin 3) ℤ)) : Decidable (P.HasSymmetry L) := by unfold Solid.HasSymmetry; infer_instance
-
-/-- All permutations of the coordinates are symmetries. -/
-abbrev Solid.Symmetric (P : Solid) : Prop := P.HasSymmetry Symmetry.perms
-
-/-- The poses that a cover treats. The view is `(1, p, q)` with `p` and `q` in `[-1, 1]`. If the solid has symmetries, then also `q ≤ p`, and the rotation is in the cell. -/
-def InDomain (S : Symmetry) (p q q₀ : ℝ) (u : Fin 3 → ℝ) : Prop := (S.sorted = true → q ≤ p) ∧ Cell S.walls ![1, p, q] q₀ u
+/-- The poses that a cover treats: the view is in the domain, and the rotation is in the cell. -/
+def InDomain (S : Symmetry) (p q q₀ : ℝ) (u : Fin 3 → ℝ) : Prop := S.View p q ∧ Cell S.walls ![1, p, q] q₀ u
 
 end Compact
 

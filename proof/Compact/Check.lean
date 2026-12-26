@@ -127,18 +127,18 @@ def beta32 : Nat := 2 ^ 34 * one32
 def beta : Nat := beta32 + 2 ^ top * one4 * (L 32 + L 36 + L 40)
 
 section
-variable (P : Solid)
+variable (Q : Points)
 
 /-- A coordinate plus `m`. -/
-def sh (x : Int) : Nat := Int.toNat (Int.add x (Int.ofNat P.m))
+def sh (x : Int) : Nat := Int.toNat (Int.add x (Int.ofNat Q.m))
 /-- Coordinate `i` of the vertices plus `m`. The last vertex is repeated, until there are `2 ^ bits`. -/
-def Kv (i : Nat) : Nat := pk (Nat.mul (Nat.succ top) 32) (2 ^ P.bits) fun j => sh P (coord i (pick P.pts j))
+def Kv (i : Nat) : Nat := pk (Nat.mul (Nat.succ top) 32) (2 ^ Q.bits) fun j => sh Q (coord i (pick Q.pts j))
 /-- The bias `6 m - x - y - z` for the vertex `(x, y, z)`: then the bias of the directions has the same effect for all vertices. -/
-def Kc : Nat := pk (Nat.mul (Nat.succ top) 32) (2 ^ P.bits) fun j => (6 * P.m - (sh P (pick P.pts j).1 + sh P (pick P.pts j).2.1 + sh P (pick P.pts j).2.2)) * beta32
+def Kc : Nat := pk (Nat.mul (Nat.succ top) 32) (2 ^ Q.bits) fun j => (6 * Q.m - (sh Q (pick Q.pts j).1 + sh Q (pick Q.pts j).2.1 + sh Q (pick Q.pts j).2.2)) * beta32
 /-- Minus the bias in the sum of the eight supports. -/
-def hoff : Nat := N1 * (8 * (6 * P.m * 2 ^ 34) * one4)
+def hoff : Nat := N1 * (8 * (6 * Q.m * 2 ^ 34) * one4)
 /-- The coordinates of a vertex plus `m`, at the places for the matrix. -/
-def mat (v : Pt) : Nat := sh P v.1 * L 32 + sh P v.2.1 * L 36 + sh P v.2.2 * L 40
+def mat (v : Pt) : Nat := sh Q v.1 * L 32 + sh Q v.2.1 * L 36 + sh Q v.2.2 * L 40
 
 end
 
@@ -158,8 +158,8 @@ def hadd (v m : Nat) : Nat := Nat.add (Nat.shiftRight v (Nat.mul (Nat.succ top) 
 /-- The largest digits over `2 ^ k` vertices. -/
 def maxes (k : Nat) : Nat → Nat := Nat.rec (fun v => v) (fun k rec v => rec (half v (Nat.mul 32 (Nat.pow 2 k)) (tops k))) k
 /-- The sum of the outer supports. `D0`, `D1`, `D2` are the coordinates of the eight directions for all corner views. -/
-def supp (P : Solid) (D0 D1 D2 : Nat) : Nat :=
-  hadd (hadd (hadd (maxes P.bits (Nat.add (Nat.add (Nat.mul D0 (Kv P 0)) (Nat.mul D1 (Kv P 1))) (Nat.add (Nat.mul D2 (Kv P 2)) (Kc P)))) 16) 8) 4
+def supp (Q : Points) (D0 D1 D2 : Nat) : Nat :=
+  hadd (hadd (hadd (maxes Q.bits (Nat.add (Nat.add (Nat.mul D0 (Kv Q 0)) (Nat.mul D1 (Kv Q 1))) (Nat.add (Nat.mul D2 (Kv Q 2)) (Kc Q)))) 16) 8) 4
 /-- `n₁ C₂ - n₂ C₁`, with positive digits: a coordinate of the cross product, for the contacts and for the columns of the matrix. -/
 def crb (n1 C2 n2 C1 : Nat) : Nat := Nat.mod (Nat.add (sb (Nat.mul n1 C2) (Nat.mul n2 C1)) beta) M1
 /-- The part of it for the contacts. -/
@@ -239,8 +239,8 @@ def test1 (c x0 x1 y0 y1 z0 z1 ex E0 E1 E2 nh : Nat) : Bool :=
     (Nat.add nh (Nat.mul N1 one4))
 
 /-- The leaf for the cross products `E0`, `E1`, `E2`. The ends of the intervals have their signs. -/
-def leaf2 (P : Solid) (c x0 x1 y0 y1 z0 z1 ex E0 E1 E2 : Nat) : Bool :=
-  test1 c x0 x1 y0 y1 z0 z1 ex E0 E1 E2 (Nat.mul N1 (Nat.add (supp P (dirs E0) (dirs E1) (dirs E2)) (hoff P)))
+def leaf2 (Q : Points) (c x0 x1 y0 y1 z0 z1 ex E0 E1 E2 : Nat) : Bool :=
+  test1 c x0 x1 y0 y1 z0 z1 ex E0 E1 E2 (Nat.mul N1 (Nat.add (supp Q (dirs E0) (dirs E1) (dirs E2)) (hoff Q)))
 
 /-! ## Reading the contacts -/
 
@@ -253,18 +253,23 @@ def add3 (w no c W C0 C1 C2 : Nat) (k : Nat → Nat → Nat → Bool) : Bool :=
 
 /-- Read the vector for the vertex `v`, and put it at the place `j`. There it has a digit 1 for the direction and the coordinates of `v` for the matrix; `base` is the same for
 the vertex at the place 0. The vector is subtracted there, so the sum stays 0. -/
-def contact (P : Solid) (w no base : Nat) (v : Pt) (j D C0 C1 C2 : Nat) (k : Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
+def contact (Q : Points) (w no base : Nat) (v : Pt) (j D C0 C1 C2 : Nat) (k : Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
   match j with
   | 0 => false
-  | .succ j => add3 w no (Nat.mod D (Nat.pow 2 (Nat.mul 3 w))) (sb (Nat.add (L (Nat.mul 4 (Nat.succ j))) (mat P v)) base) C0 C1 C2
+  | .succ j => add3 w no (Nat.mod D (Nat.pow 2 (Nat.mul 3 w))) (sb (Nat.add (L (Nat.mul 4 (Nat.succ j))) (mat Q v)) base) C0 C1 C2
       (k j (Nat.shiftRight D (Nat.mul 3 w)))
 
 /-- Read the contacts for the vertices in the list `l`. `m` has a binary digit for each vertex, and `j` is the number of free places. -/
-def contacts (P : Solid) (w no base : Nat) (k : Nat → Nat → Nat → Nat → Bool) (l : List Pt) : Nat → Nat → Nat → Nat → Nat → Nat → Bool :=
+def contacts (Q : Points) (w no base : Nat) (k : Nat → Nat → Nat → Nat → Bool) (l : List Pt) : Nat → Nat → Nat → Nat → Nat → Nat → Bool :=
   List.rec (fun _ _ D C0 C1 C2 => k D C0 C1 C2)
     (fun v _ rec m j D C0 C1 C2 => match Nat.mod m 2 with
       | 0 => rec (Nat.shiftRight m 1) j D C0 C1 C2
-      | .succ _ => contact P w no base v j D C0 C1 C2 (rec (Nat.shiftRight m 1))) l
+      | .succ _ => contact Q w no base v j D C0 C1 C2 (rec (Nat.shiftRight m 1))) l
+
+/-- Read `n` contacts. `m` has the numbers of the vertices, with `Q.bits` digits each. -/
+def contactsAt (Q : Points) (w no base : Nat) (k : Nat → Nat → Nat → Nat → Bool) : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Bool :=
+  Nat.rec (fun _ _ D C0 C1 C2 => k D C0 C1 C2)
+    (fun _ rec m j D C0 C1 C2 => contact Q w no base (pick Q.pts (Nat.mod m (Nat.pow 2 Q.bits))) j D C0 C1 C2 (rec (Nat.shiftRight m Q.bits)))
 
 /-! ## Multipliers -/
 
@@ -278,8 +283,8 @@ structure Sums where
 /-- Add the inequality `w` with the multiplier `v`; `d` is the absolute value. -/
 def Sums.add (s : Sums) (v d : Nat) (w : Wall) : Sums :=
   match w with
-  | .turn a => { s with
-      a0 := Nat.add s.a0 (Nat.mul v (zn a.1)), a1 := Nat.add s.a1 (Nat.mul v (zn a.2.1)), a2 := Nat.add s.a2 (Nat.mul v (zn a.2.2)), av := Nat.add s.av d }
+  | .turn a k => { s with
+      a0 := Nat.add s.a0 (Nat.mul v (zn a.1)), a1 := Nat.add s.a1 (Nat.mul v (zn a.2.1)), a2 := Nat.add s.a2 (Nat.mul v (zn a.2.2)), av := Nat.add s.av (Nat.mul d k) }
   | .flip m₀ m => { s with
       m0 := Nat.add s.m0 (Nat.mul v (zn m₀)), m1 := Nat.add s.m1 (Nat.mul v (zn m.1)), m2 := Nat.add s.m2 (Nat.mul v (zn m.2.1)), m3 := Nat.add s.m3 (Nat.mul v (zn m.2.2)),
       mv := Nat.add s.mv d }
@@ -323,16 +328,25 @@ def views (sym : Bool) (p0 p1 q0 q1 : Nat) (k : Nat → Nat → Nat → Bool) : 
         (Nat.add (packsq p0 p1 p0c p1c) (Nat.add (packsq p0 p1 X2 X3) (packsq q0 S q0c 0)))
     | false => k (pack p0 p1 p0c p1c) (pack q0 q1 q0c q1c) (Nat.add (packsq p0 p1 p0c p1c) (packsq q0 q1 q0c q1c))
 
-/-- The part of a leaf that belongs to the contacts. After a binary digit for each vertex come: the number of the vertex with minus the sum, and the number `w - 1` (4 digits).
-Then the vectors. -/
-def leaf (P : Solid) (c n1 n2 : Nat) (b : Box) (D ex : Nat) (k : Nat → Bool) : Bool :=
-  let N := P.pts.length
-  let h := Nat.add N P.bits
-  let e := Nat.mod (Nat.shiftRight D h) 16
-  contacts P (Nat.add e 1) (Nat.mul N1 (Nat.pow 2 e)) (Nat.add 1 (mat P (pick P.pts (Nat.mod (Nat.shiftRight D N) (Nat.pow 2 P.bits)))))
-    (fun D' C0 C1 C2 => leaf2 P c (Nat.add b.x0 nS) (Nat.add b.x1 nS) (Nat.add b.y0 nS) (Nat.add b.y1 nS) (Nat.add b.z0 nS) (Nat.add b.z1 nS) ex
+/-- The test of a leaf on one list of the vertices. `read` reads the contacts, and the digits after the first `h` are: the number of the vertex with minus the sum, the number
+`w - 1` (4 digits), and the vectors. -/
+def leaf1 (Q : Points) (c n1 n2 : Nat) (b : Box) (D ex : Nat) (k : Nat → Bool) (h : Nat)
+    (read : Nat → Nat → Nat → (Nat → Nat → Nat → Nat → Bool) → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
+  let e := Nat.mod (Nat.shiftRight D (Nat.add h Q.bits)) 16
+  read (Nat.add e 1) (Nat.mul N1 (Nat.pow 2 e)) (Nat.add 1 (mat Q (pick Q.pts (Nat.mod (Nat.shiftRight D h) (Nat.pow 2 Q.bits)))))
+    (fun D' C0 C1 C2 => leaf2 Q c (Nat.add b.x0 nS) (Nat.add b.x1 nS) (Nat.add b.y0 nS) (Nat.add b.y1 nS) (Nat.add b.z0 nS) (Nat.add b.z1 nS) ex
       (crb n1 C2 n2 C1) (crb n2 C0 E4 C2) (crb E4 C1 n1 C0) && k D')
-    P.pts (Nat.mod D (Nat.pow 2 N)) 7 (Nat.shiftRight D (Nat.add h 4)) 0 0 0
+    7 (Nat.shiftRight D (Nat.add h (Nat.add Q.bits 4))) 0 0 0
+
+/-- The same, for one of the two encodings of the set of vertices: a binary digit for each vertex; or how many there are (3 digits), and their numbers. -/
+def leafOn (Q : Points) (listed : Bool) (c n1 n2 : Nat) (b : Box) (D ex : Nat) (k : Nat → Bool) : Bool :=
+  match listed with
+  | false => leaf1 Q c n1 n2 b D ex k Q.pts.length fun w no base k => contacts Q w no base k Q.pts (Nat.mod D (Nat.pow 2 Q.pts.length))
+  | true => leaf1 Q c n1 n2 b D ex k (Nat.add 3 (Nat.mul Q.bits (Nat.mod D 8))) fun w no base k => contactsAt Q w no base k (Nat.mod D 8) (Nat.shiftRight D 3)
+
+/-- The part of a leaf that belongs to the contacts, tested on all lists of the vertices. -/
+def leaf (P : Solid) (c n1 n2 : Nat) (b : Box) (D ex : Nat) (k : Nat → Bool) : Bool :=
+  P.more.rec true (fun l _ rec => leafOn ⟨l, P.m⟩ P.listed c n1 n2 b D ex (fun _ => true) && rec) && leafOn P.toPoints P.listed c n1 n2 b D ex k
 
 /-- `2 (S² + p² + q²)`. -/
 def sqs (R : Nat) : Nat := Nat.mul 2 (Nat.add (Nat.mul SS one4) R)
@@ -372,16 +386,27 @@ def handled (S : Symmetry) (T : List Region) (c i : Nat) (b : Box) : Bool :=
   | 0 => T.rec (fun _ => false) (fun R _ rec i => match i with | 0 => inRegion S.sorted R b | .succ i => rec i) i
   | _ => false
 
+/-- `A + B p + C q` is negative at a corner of the view rectangle. -/
+def rowNeg (r : Pt) (p q : Nat) : Bool :=
+  match r.1 * 16384 + r.2.1 * ((p : Int) - 16384) + r.2.2 * ((q : Int) - 16384) with
+  | .ofNat _ => false
+  | .negSucc _ => true
+
+/-- No view of the box is in the domain. (The upper end of the range of `p` belongs to the next box.) -/
+def outside (S : Symmetry) (b : Box) : Bool :=
+  (S.sorted && (Nat.ble b.p1 b.q0 && Nat.ble (Nat.add b.q0 1) S2')) ||
+    S.rows.any fun r => (rowNeg r b.p0 b.q0 && rowNeg r b.p0 b.q1) && (rowNeg r b.p1 b.q0 && rowNeg r b.p1 b.q1)
+
 /-! ## The tree -/
 
-/-- One node. The kinds are: split an axis in the middle (0 to 4), a leaf without and with multipliers (5, 6), and 7 with one more digit: a box with
-`p ≤ q` (0; the upper end of the range of `p` belongs to the next box), or a box in a region (1; the number of the region has 12 digits). -/
+/-- One node. The kinds are: split an axis in the middle (0 to 4), a leaf without and with multipliers (5, 6), and 7 with one more digit: a box
+outside of the domain (0), or a box in a region (1; the number of the region has 12 digits). -/
 def node (P : Solid) (S : Symmetry) (T : List Region) (c : Nat) (rec : Nat → (Nat → Bool) → Box → Bool) (D : Nat) (k : Nat → Bool) (b : Box) : Bool :=
   match Nat.mod D 8 with
   | 5 => leafA P S.sorted c (Nat.shiftRight D 3) k b
   | 6 => leafB P S c (Nat.shiftRight D 3) k b
   | 7 => match Nat.mod (Nat.shiftRight D 3) 2 with
-    | 0 => S.sorted && (Nat.ble b.p1 b.q0 && Nat.ble (Nat.add b.q0 1) S2') && k (Nat.shiftRight D 4)
+    | 0 => outside S b && k (Nat.shiftRight D 4)
     | .succ _ => handled S T c (Nat.mod (Nat.shiftRight D 4) 4096) b && k (Nat.shiftRight D 16)
   | i => rec (Nat.shiftRight D 3) (fun D => rec D k (b.hi i)) (b.lo i)
 

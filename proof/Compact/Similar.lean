@@ -15,6 +15,7 @@ frame, is similar to such a solid.
 namespace Compact
 
 open Noperts.Pipeline
+open scoped Matrix
 
 /-- **A solid is a nopert if its image under a similarity is one.** The similarity is `v ↦ c + s • Q v` with a rotation `Q` and `s ≠ 0`;
 for `s < 0` it contains a reflection. -/
@@ -29,6 +30,25 @@ theorem isNopert_of_similar_image (V : Finset ℝ³) (c : ℝ³) {s : ℝ} (hs :
     exact (Submodule.finrank_map_le _ _).trans (coplanar_iff_finrank_le_two.mp hcop)
   · have h1 := isRupert_image_add c _ (isRupert_image_smul s hs _ (isRupert_image_rotation Q hQ V hR))
     rwa [Finset.image_image, Finset.image_image] at h1
+
+/-- **The image of a nopert under a similarity is a nopert**, also if the similarity contains a reflection. -/
+theorem isNopert_image {V : Finset ℝ³} (h : IsNopert V) (c : ℝ³) {s : ℝ} (hs : s ≠ 0) {M : Matrix (Fin 3) (Fin 3) ℝ} (hM : M ∈ Matrix.orthogonalGroup (Fin 3) ℝ) :
+    IsNopert (V.image fun v => c + s • M.toEuclideanLin v) := by
+  have hMM : Mᵀ * M = 1 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hM
+  have hd : M.det * M.det = 1 := by simpa using congrArg Matrix.det hMM
+  -- the inverse, with the rotation `det M • Mᵀ`
+  refine isNopert_of_similar_image _ (-(s⁻¹ • Mᵀ.toEuclideanLin c)) (s := M.det * s⁻¹) (mul_ne_zero (left_ne_zero_of_mul_eq_one hd) (inv_ne_zero hs)) (Q := M.det • Mᵀ) ?_ ?_
+  · rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
+    constructor
+    · rw [Matrix.transpose_smul, Matrix.transpose_transpose, Matrix.smul_mul, Matrix.mul_smul, hMM, smul_smul, hd, one_smul]
+    · rw [Matrix.det_smul, Matrix.det_transpose, Fintype.card_fin]
+      linear_combination (M.det ^ 2 + 1) * hd
+  · rw [Finset.image_image]
+    convert h
+    refine (Finset.image_congr fun v _ => ?_).trans Finset.image_id
+    have e : Mᵀ.toEuclideanLin (M.toEuclideanLin v) = v := by simp [Matrix.toLpLin_apply, Matrix.mulVec_mulVec, hMM]
+    simp only [Function.comp, id, map_add, map_smul, LinearMap.smul_apply, e, smul_smul, smul_add]
+    rw [mul_right_comm, hd, one_mul, mul_assoc, inv_mul_cancel_left₀ hs, hd, one_smul, neg_add_cancel_left]
 
 /-- **A solid is a nopert if its image under a scaling is one.** -/
 theorem isNopert_of_smul_image (V : Finset ℝ³) {s : ℝ} (hs : s ≠ 0) (h : IsNopert (V.image fun v => s • v)) : IsNopert V :=

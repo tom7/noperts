@@ -34,10 +34,33 @@ theorem Solid.mem_vert {P : Solid} {v : Pt} (h : v ∈ P.pts) : ∃ j, P.vert j 
   obtain ⟨j, hj⟩ := List.mem_iff_get.mp h
   exact ⟨j, congrArg vec hj⟩
 
+/-- The solid with the vertices `V` is between the lists of `P`: its vertices are the same combination of the vertices in the lists, with weights that aren't negative and not
+all 0. Their sum can be any number, because the size of a solid doesn't matter. -/
+def Solid.Between (P : Solid) (V : Fin P.pts.length → Fin 3 → ℝ) : Prop :=
+  ∃ w : Fin P.lists.length → ℝ, (∀ k, 0 ≤ w k) ∧ 0 < ∑ k, w k ∧ ∀ j, V j = ∑ k, w k • vec (pick P.lists[k] j)
+
+theorem Solid.vert_eq (P : Solid) (j : Fin P.pts.length) : P.vert j = vec (pick P.pts j) := by
+  have e : min (j : ℕ) (P.pts.length - 1) = j := by have := j.2; omega
+  rw [pick_eq _ P.pts_ne]
+  simp only [e]
+  rfl
+
+/-- The solid itself. -/
+theorem Solid.between_vert (P : Solid) : P.Between P.vert := by
+  have h : 0 < P.lists.length := Nat.succ_pos _
+  refine ⟨fun k => if k = ⟨0, h⟩ then 1 else 0, fun k => by dsimp only; split <;> norm_num, by simp, fun j => ?_⟩
+  simp only [ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
+  exact P.vert_eq j
+
 instance (P : Solid) : Nonempty (Fin P.pts.length) := ⟨⟨0, List.length_pos_iff.mpr P.pts_ne⟩⟩
 
 /-- The squared length of the quaternion. -/
 def qsq (q₀ : ℝ) (u : Fin 3 → ℝ) : ℝ := q₀ ^ 2 + u ⬝ᵥ u
+
+theorem qsq_nonneg (q₀ : ℝ) (u : Fin 3 → ℝ) : 0 ≤ qsq q₀ u := by
+  unfold qsq
+  simp only [dotProduct, Fin.sum_univ_three]
+  nlinarith [sq_nonneg q₀, mul_self_nonneg (u 0), mul_self_nonneg (u 1), mul_self_nonneg (u 2)]
 
 /-- The rotation with the quaternion `q₀ + u`, times `qsq q₀ u`. -/
 def turn (q₀ : ℝ) (u x : Fin 3 → ℝ) : Fin 3 → ℝ :=
