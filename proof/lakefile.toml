@@ -98,7 +98,7 @@ globs = ["CompactSeptopert.+"]
 name = "CompactTetOct"
 globs = ["CompactTetOct.+"]
 
-# Optional, and not in the default targets: the compact cover of the triakis tetrahedron.
+# Optional, and not in the default targets: the compact kernel-checked proof that the triakis tetrahedron is a nopert.
 [[lean_lib]]
 name = "CompactTriakis"
 globs = ["CompactTriakis.+"]
