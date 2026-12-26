@@ -126,19 +126,22 @@ class CellTerms {
     }
     int64_t scalar = 0;
     Int3 vector = {0, 0, 0};
-    for (const auto &[m0, m1, m2, m3] : solid.cell_reflections) {
+    for (size_t k = 0; k < solid.cell_reflections.size(); k++) {
+      const auto &[m0, m1, m2, m3] = solid.cell_reflections[k];
       const int64_t v = witness.multipliers[next++];
       scalar += v * m0;
       vector = Add(vector, Scale({m1, m2, m3}, v));
-      reflection_weight += std::abs(v);
+      reflection_weight += std::abs(v) * solid.ReflectionBound(k);
     }
     reflection_t = Dot(n, vector);
     reflection_u = Add(Scale(n, scalar), Cross(vector, n));
 
-    // 2 UNIT^2 sqrt(2) |n| <= slope 2 |n|^2 + UNIT^4 / slope, for any slope.
+    // With d = flip_root,
+    // 2 UNIT^2 sqrt(d) |n| <= slope d |n|^2 + UNIT^4 / slope, for any slope.
     static constexpr int64_t UNIT2 = (int64_t)UNIT * UNIT;
-    const int64_t slope = SlopeValue(witness.slope);
-    root = slope * 2 * Dot(n, n) + UNIT2 * (UNIT2 / slope + 1);
+    const int64_t slope = SlopeValue(witness.slope, solid.flip_root);
+    root = slope * solid.flip_root * Dot(n, n) +
+      UNIT2 * (UNIT2 / slope + 1);
   }
 
   int128 Value(int64_t t, const Int3 &u) const {

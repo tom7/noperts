@@ -65,9 +65,11 @@ void LeafSearch::SetBox(const Box &new_box) {
     const Vec3 n = {1.0, p / (double)UNIT, q / (double)UNIT};
     length += std::sqrt(Dot(n, n)) / NUM_VIEW_CORNERS;
   }
-  const double best = UNIT / (std::numbers::sqrt2 * length);
-  const double step = (double)(SlopeValue(1) - SlopeValue(0));
-  slope = (int)std::clamp(std::lround((best - SlopeValue(0)) / step), 0L, 15L);
+  const int root = solid.flip_root;
+  const double best = UNIT / (std::sqrt((double)root) * length);
+  const double first = (double)SlopeValue(0, root);
+  const double step = (double)SlopeValue(1, root) - first;
+  slope = (int)std::clamp(std::lround((best - first) / step), 0L, 15L);
 }
 
 std::optional<Witness> LeafSearch::Round(

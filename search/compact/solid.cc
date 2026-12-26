@@ -140,6 +140,7 @@ static BigInt3 ParseVertex(const std::vector<std::string> &fields) {
 
 Solid ParseSolid(std::string_view contents) {
   Solid solid;
+  std::string symmetry;
   std::vector<std::vector<BigInt3>> lists(1);
   for (std::string line : Util::SplitToLines(contents)) {
     line = line.substr(0, line.find('#'));
@@ -150,7 +151,8 @@ Solid ParseSolid(std::string_view contents) {
 
     if (keyword == "symmetry") {
       CHECK(fields.size() == 2) << line;
-      SetSymmetry(fields[1], &solid);
+      symmetry = fields[1];
+      SetSymmetry(symmetry, &solid);
 
     } else if (keyword == "supports") {
       CHECK(fields.size() == 2 && (fields[1] == "list" || fields[1] == "mask"))
@@ -166,6 +168,21 @@ Solid ParseSolid(std::string_view contents) {
       CHECK(v[3] > 0) << line;
       solid.cell_axes.push_back({v[0], v[1], v[2]});
       solid.cell_bounds.push_back(v[3]);
+
+    } else if (keyword == "flip_root") {
+      CHECK(solid.cell_reflections.empty()) << "flip_root after a flip";
+      solid.flip_root = (int)ParseIntegers(fields, 1)[0];
+      CHECK(solid.flip_root == 1 || solid.flip_root == 2) << line;
+
+    } else if (keyword == "flip") {
+      CHECK(symmetry == "data") << "flip without symmetry data";
+      const std::vector<int64_t> v = ParseIntegers(fields, 5);
+      for (int64_t x : v) CHECK(std::abs(x) <= MAX_FLIP) << line;
+      // A smaller bound would exclude poses that have to be tested.
+      CHECK(v[4] > 0 && v[0] * v[0] + v[1] * v[1] + v[2] * v[2] +
+            v[3] * v[3] <= v[4] * v[4] * solid.flip_root) << line;
+      solid.cell_reflections.push_back({v[0], v[1], v[2], v[3]});
+      solid.reflection_bounds.push_back(v[4]);
 
     } else if (keyword == "domain") {
       const std::vector<int64_t> v = ParseIntegers(fields, 3);

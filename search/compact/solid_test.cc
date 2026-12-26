@@ -1,6 +1,9 @@
 #include "solid.h"
 
+#include <array>
 #include <cmath>
+#include <cstdint>
+#include <string>
 #include <vector>
 
 #include "ansi.h"
@@ -118,6 +121,27 @@ static void TestData() {
   CHECK(shifted.other_lists[0][0] == (Int3{8, 0, 9}));
 }
 
+static void TestFlips() {
+  static constexpr const char *VERTICES =
+    "vertex 1 0 0\nvertex 0 1 0\nvertex 0 0 1\nvertex 0 0 0\n";
+  const std::string flip = "symmetry data\ncell 1 2 3 4\nflip 0 0 5 -5 5\n";
+  const Solid solid = ParseSolid(flip + VERTICES);
+  CHECK(solid.flip_root == 2);
+  CHECK(solid.NumMultipliers() == 2);
+  CHECK(solid.cell_reflections[0] == (std::array<int64_t, 4>{0, 0, 5, -5}));
+  CHECK(solid.ReflectionBound(0) == 5);
+
+  const Solid other = ParseSolid(
+      std::string("symmetry data\nflip_root 1\nflip 0 34 0 0 34\n"
+                  "flip 21 -55 0 -34 69\n") + VERTICES);
+  CHECK(other.flip_root == 1);
+  CHECK(other.ReflectionBound(0) == 34 && other.ReflectionBound(1) == 69);
+
+  // The built-in symmetries have the bound 1.
+  const Solid s3 = ParseSolid(std::string("symmetry S3\n") + VERTICES);
+  CHECK(s3.flip_root == 2 && s3.ReflectionBound(2) == 1);
+}
+
 int main(int argc, char **argv) {
   ANSI::Init();
   TestParse();
@@ -126,6 +150,7 @@ int main(int argc, char **argv) {
   TestBoxes();
   TestCube();
   TestData();
+  TestFlips();
   Print("OK\n");
   return 0;
 }
