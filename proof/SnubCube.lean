@@ -17,7 +17,7 @@ exactly what Lean has checked about it.
 
 ## The solid
 
-`snubCube` (in `SnubCube/Statement.lean`) is Wikipedia's definition, with
+`snubCube` (in `SnubCube/Definition.lean`) is Wikipedia's definition, with
 exact (irrational) coordinates: with t the tribonacci constant (the real root
 of t³ = t² + t + 1, `tribonacci`), the even permutations of (±1, ±1/t, ±t)
 with an even number of plus signs, together with the odd permutations with an
