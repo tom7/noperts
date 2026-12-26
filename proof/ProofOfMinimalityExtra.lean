@@ -134,6 +134,7 @@ public import MinimalityExtra.TarskiSeidenberg
 public import MinimalityExtra.IntegerSolid
 public import CompactSmall8.Final
 public import MinimalityExtra.EightFaceNopert
+public import MinimalityExtra.EightFaceNopertFarTables
 public import MinimalityExtra.CloseVertices
 public import MinimalityExtra.NearSix
 public import MinimalityExtra.PlateSolids
