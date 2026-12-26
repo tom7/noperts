@@ -34,7 +34,7 @@ theorem local_G : LocalOK 4 := by
   rw [abs_le] at w0 w1 w2
   refine point_good (S := specG) (a := -16) (h0 := 1) (D0 := 16) (σ := 1 / 16) (by decide) (by decide) rfl (by norm_num) (view_ne p q) hc (α := 11) (by norm_num)
     (y1 := p - 4 / 11) (y2 := q + 3 / 11) (Z0 := 2 * w 0) (Z1 := 2 * w 1) (Z2 := 2 * w 2) ?_ ?_ hp hq ?_ ?_ ?_ (by simp [specG])
-    (fun s x _ hx _ => low16 hx) cG_1 ?_ ?_
+    (fun s x _ hx _ => low16 hx) cG_1.all ?_ ?_
   · funext j; fin_cases j <;> simp [specG, IV.R] <;> ring
   · funext j; fin_cases j <;> simp [specG, IV.R, Spec.Zw]
   · rw [abs_le]; constructor <;> linarith
@@ -42,12 +42,12 @@ theorem local_G : LocalOK 4 := by
   · show |_| ≤ (1 / 16 : ℝ) ^ (0 + 1); rw [abs_le]; constructor <;> linarith
   · intro f s x _ _ _ _ _ i e
     fin_cases f
-    · exact cG_20 i e
-    · exact cG_21 i e
+    · exact cG_20.all i e
+    · exact cG_21.all i e
   · intro f s x _ _ _ _ _ _ i e _ _ _ _ _ _ _ _ _
     left; fin_cases f
-    · exact cG_22 i e
-    · exact cG_23 i e
+    · exact cG_22.all i e
+    · exact cG_23.all i e
 
 /-- (M) -/
 theorem local_M : LocalOK 0 := by
@@ -56,7 +56,7 @@ theorem local_M : LocalOK 0 := by
   rw [abs_le] at w0 w1 w2
   refine point_good (S := specM) (a := -16) (h0 := 1) (D0 := 4) (σ := 1 / 4) (by decide) (by decide) rfl (by norm_num) (view_ne p q) hc (α := 1) one_ne_zero
     (y1 := p) (y2 := q + 1) (Z0 := 2 * w 1) (Z1 := w 0 + w 2) (Z2 := (w 0 - w 2) / 4) ?_ ?_ hp hq ?_ ?_ ?_ ?_
-    (fun s x _ hx _ => low16 hx) cM_1 ?_ ?_
+    (fun s x _ hx _ => low16 hx) cM_1.all ?_ ?_
   · funext j; fin_cases j <;> simp [specM, IV.R]
   · funext j; fin_cases j <;> simp [specM, IV.R, Spec.Zw] <;> ring
   · rw [abs_le]; constructor <;> linarith
@@ -65,12 +65,12 @@ theorem local_M : LocalOK 0 := by
   · simp [specM]; linarith
   · intro f s x _ _ _ _ _ i e
     fin_cases f
-    · exact cM_20 i e
-    · exact cM_21 i e
+    · exact cM_20.all i e
+    · exact cM_21.all i e
   · intro f s x hs _ _ _ _ h2 i e _ _ _ _ _ _ _ _ _
     left
     rw [sg_one hs h2 (by linarith)]
-    exact cM_22 i e
+    exact cM_22.all i e
 
 /-- (A): two wedges, `t₁ ≤ t₂` and `t₂ ≤ t₁`, for the view `α ((1, 1, 1) + t₁ (1, -1, 0) + t₂ (1, 1, -2))`. -/
 theorem local_A : LocalOK 1 := by
@@ -105,7 +105,7 @@ theorem local_A : LocalOK 1 := by
   · have y1 : 0 ≤ t2 - t1 := by linarith
     refine point_good (S := specA1) (a := 0) (h0 := 1) (D0 := 16) (σ := 1 / 16) (by decide) (by decide) rfl (by norm_num) (view_ne p q) hc (α := β⁻¹)
       (inv_ne_zero hβ0.ne') (y1 := t2 - t1) (y2 := t1) (Z0 := (w 0 - w 1) / 2) (Z1 := (w 0 + w 1 - 2 * w 2) / 6) (Z2 := (w 0 + w 1 + w 2) / 3)
-      ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by simp [specA1]) (hlow y1 a1) cA1_1 ?_ ?_
+      ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by simp [specA1]) (hlow y1 a1) cA1_1.all ?_ ?_
     · rw [eq_inv_smul_iff₀ hβ0.ne']
       funext j; fin_cases j
       · simp [specA1, IV.R]; linear_combination -v0
@@ -118,14 +118,14 @@ theorem local_A : LocalOK 1 := by
     · rw [abs_le]; constructor <;> linarith
     · show |_| ≤ (1 / 16 : ℝ) ^ (0 + 1); rw [abs_le]; constructor <;> linarith
     · intro f s x hs _ _ f1 _ i e
-      rw [sg_one hs f1 y1]; exact cA1_20 i e
+      rw [sg_one hs f1 y1]; exact cA1_20.all i e
     · intro f s x hs _ _ _ _ f2 i e _ _ _ _ _ _ _ _ _
-      left; rw [sg_one hs f2 a1]; exact cA1_22 i e
+      left; rw [sg_one hs f2 a1]; exact cA1_22.all i e
   · have y1 : 0 ≤ (3 * t2 - t1) / 2 := by linarith
     have y2 : 0 ≤ 4 / 3 * (t1 - t2) := by linarith
     refine point_good (S := specA2) (a := 0) (h0 := 1) (D0 := 16) (σ := 1 / 16) (by decide) (by decide) rfl (by norm_num) (view_ne p q) hc (α := 4 * β⁻¹)
       (mul_ne_zero (by norm_num) (inv_ne_zero hβ0.ne')) (y1 := (3 * t2 - t1) / 2) (y2 := 4 / 3 * (t1 - t2)) (Z0 := (w 0 - w 1) / 2)
-      (Z1 := (w 0 + w 1 - 2 * w 2) / 6) (Z2 := (w 0 + w 1 + w 2) / 3) ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by simp [specA2]) (hlow y1 y2) cA2_1 ?_ ?_
+      (Z1 := (w 0 + w 1 - 2 * w 2) / 6) (Z2 := (w 0 + w 1 + w 2) / 3) ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by simp [specA2]) (hlow y1 y2) cA2_1.all ?_ ?_
     · rw [show (4 * β⁻¹) • (![1, p, q] : Fin 3 → ℝ) = β⁻¹ • ((4 : ℝ) • ![1, p, q]) by rw [smul_smul, mul_comm], eq_inv_smul_iff₀ hβ0.ne']
       funext j; fin_cases j
       · simp [specA2, IV.R]; linear_combination -4 * v0
@@ -138,9 +138,9 @@ theorem local_A : LocalOK 1 := by
     · rw [abs_le]; constructor <;> linarith
     · show |_| ≤ (1 / 16 : ℝ) ^ (0 + 1); rw [abs_le]; constructor <;> linarith
     · intro f s x hs _ _ f1 _ i e
-      rw [sg_one hs f1 y1]; exact cA2_20 i e
+      rw [sg_one hs f1 y1]; exact cA2_20.all i e
     · intro f s x hs _ _ _ _ f2 i e _ _ _ _ _ _ _ _ _
-      left; rw [sg_one hs f2 y2]; exact cA2_22 i e
+      left; rw [sg_one hs f2 y2]; exact cA2_22.all i e
 
 /-- (P) -/
 theorem local_P : LocalOK 3 := by
@@ -154,7 +154,7 @@ theorem local_P : LocalOK 3 := by
   have e2 : β * ((1 - 2 * p + q) / 6 / β) = (1 - 2 * p + q) / 6 := by field_simp
   refine curve_good (S := specP) (h0 := 4) (D0 := 64) (D1 := 256) (t0 := -8) (t1 := 32) (σ := 1 / 16) (by decide) rfl rfl (by norm_num) (view_ne p q) hc (α := β⁻¹)
     (inv_ne_zero hβ0.ne') (t := (-1 + 2 * p + 5 * q) / 30 / β) (y := (1 - 2 * p + q) / 6 / β) (Z0 := w 0) (Z1 := w 1) (Z2 := w 2) ?_ ?_ ?_ ?_ w0 w1 w2
-    (by simp [specP]) (fun i e _ => cP_1 i e) ?_
+    (by simp [specP]) (fun i e _ => cP_1.all i e) ?_
   · rw [eq_inv_smul_iff₀ hβ0.ne']
     generalize (-1 + 2 * p + 5 * q) / 30 / β = t at e1 ⊢
     generalize (1 - 2 * p + q) / 6 / β = y at e2 ⊢
@@ -173,8 +173,8 @@ theorem local_P : LocalOK 3 := by
     · rw [div_le_iff₀ hβ0]; linarith [h3.2]
   · intro f i e _
     fin_cases f
-    · exact cP_20 i e
-    · exact cP_21 i e
+    · exact cP_20.all i e
+    · exact cP_21.all i e
 
 theorem view_R (p q : ℝ) : specR.e.R + (-q) • specR.B2.R + p • specR.B1.R = (1 : ℝ) • ![1, p, q] := by
   funext j; fin_cases j <;> simp [specR, IV.R]
@@ -197,7 +197,7 @@ theorem corner_U {p q : ℝ} {w : Fin 3 → ℝ} (hqp : q ≤ p) (hq : -1 / 8 �
   by_cases h : |p| ≤ ρ
   · have hx : |p / ρ| ≤ 1 := by rw [abs_div, abs_of_pos hρ]; exact (div_le_one hρ).mpr h
     have hpρ : ρ * (p / ρ) = p := by field_simp
-    refine cv1_good (S := specR) (i := 2) (e := 1) (by decide) (view_ne p q) hc one_ne_zero hu hi hρ (b0 hρ8) cR0_105 (t := -q) (x := p / ρ) b1 ?_ ?_ ?_ hw
+    refine cv1_good (S := specR) (i := 2) (e := 1) (by decide) (view_ne p q) hc one_ne_zero hu hi hρ (b0 hρ8) (cR0_1 5 (by decide)) (t := -q) (x := p / ρ) b1 ?_ ?_ ?_ hw
     · show _ ≤ ((16 : ℕ) : ℝ) * _ ∧ ((16 : ℕ) : ℝ) * _ ≤ _
       obtain ⟨h1, h2⟩ := abs_le.mp hx
       push_cast; constructor <;> linarith
@@ -220,8 +220,8 @@ theorem corner_U {p q : ℝ} {w : Fin 3 → ℝ} (hqp : q ≤ p) (hq : -1 / 8 �
       rw [zero_add, pow_one, pow_one]
       linear_combination ((![a, b, -1] : Fin 3 → ℝ) 0 * specR.W0.R j + (![a, b, -1] : Fin 3 → ℝ) 1 * specR.W1.R j + specR.l * (![a, b, -1] : Fin 3 → ℝ) 2 * specR.W2.R j) * e
     · fin_cases f
-      · exact cR0_205
-      · exact cR0_215
+      · exact cR0_20 5 (by decide)
+      · exact cR0_21 5 (by decide)
 
 /-- (arc and U) -/
 theorem local_U : LocalOK 2 := by
@@ -233,21 +233,21 @@ theorem local_U : LocalOK 2 := by
   have cR : ∀ c ∈ specR.cham, 0 ≤ (c.1 : ℝ) * -q + c.2 * p := by simp [specR]; linarith
   rcases le_total q (-1 / 8) with hq | hq
   · refine curve_good (S := specR) (h0 := 1) (D0 := 8) (D1 := 8) (t0 := 1) (t1 := 3) (σ := 1 / 8) (by decide) rfl rfl (by norm_num) (view_ne p q) hc one_ne_zero
-      (view_R p q) wR (by push_cast; constructor <;> linarith) hp (dbl w0) (dbl w1) (dbl w2) cR (fun i e _ => cR_1 i e) ?_
+      (view_R p q) wR (by push_cast; constructor <;> linarith) hp (dbl w0) (dbl w1) (dbl w2) cR (fun i e _ => cR_1.all i e) ?_
     intro f i e _
     fin_cases f
-    · exact cR_20 i e
-    · exact cR_21 i e
+    · exact cR_20.all i e
+    · exact cR_21.all i e
   · have hq' : |q| ≤ 1 / 8 := abs_le.mpr ⟨by linarith, hq2⟩
     refine point_good (S := specU) (a := -16) (h0 := 1) (D0 := 8) (σ := 1 / 8) (by decide) (by decide) rfl (by norm_num) (view_ne p q) hc (α := 1) one_ne_zero
-      (y1 := p) (y2 := q) (Z0 := 2 * w 1) (Z1 := 2 * w 2) (Z2 := w 0 / 4) ?_ ?_ hp hq' (dbl w1) (dbl w2) ?_ ?_ (fun s x _ hx _ => low16 hx) cU_1 ?_ ?_
+      (y1 := p) (y2 := q) (Z0 := 2 * w 1) (Z1 := 2 * w 2) (Z2 := w 0 / 4) ?_ ?_ hp hq' (dbl w1) (dbl w2) ?_ ?_ (fun s x _ hx _ => low16 hx) cU_1.all ?_ ?_
     · funext j; fin_cases j <;> simp [specU, IV.R]
     · funext j; fin_cases j <;> simp [specU, IV.R, Spec.Zw]; ring
     · rw [abs_le] at w0; show |_| ≤ (1 / 8 : ℝ) ^ (1 + 1); rw [abs_le]; constructor <;> linarith
     · simp [specU]; linarith
     · intro f s x hs hx f3 f1 f2 i e
       fin_cases f
-      · exact cU_20 i e
+      · exact cU_20.all i e
       · -- `p = -s`, but `q ≤ p`
         exfalso
         have hx1 : |x| < 1 := f3.resolve_left (by decide)
@@ -271,7 +271,7 @@ theorem local_U : LocalOK 2 := by
           have := hu 2; have := abs_nonneg (u 2); nlinarith
         · have g2 : w 0 / 4 = s ^ (1 + 1) * r * u 2 := g2
           linear_combination 8 * g2
-      · left; exact cU_23 i e hie
+      · left; exact cU_23 _ ((by decide : ∀ (i : Fin 3) (e : Fin 2), ¬(i = 1 ∧ e = 1) → 2 * (i : ℕ) + e ∈ [0, 1, 2, 4, 5]) i e hie)
 
 theorem localOK (k : Fin 5) : LocalOK k := by
   fin_cases k
