@@ -220,6 +220,10 @@ def Strong (e : ℝ) (K : Fin 7 → ℝ³) (x : Fin 6 → ℝ) : Prop :=
     (∀ c, ‖Minimality.cross w (vl K x W T c)‖ ≤ 2 * (s - 2 * (e + 3) - 1) * ‖w‖) ∧ (∀ c, Holds K w s c (C c)) ∧
     ∀ c, Gains K w (e + 3) s ‖W‖ (vl K x W T c) c (C c)
 
+/-- All displacements in a half space that move no vertex by more than `e` have such a view and such a motion. -/
+def HalfStrong (e : ℕ) (K : Fin 7 → ℝ³) : Prop := ∃ u : V6, ∀ x : Fin 6 → ℝ, x ≠ 0 → 0 ≤ u.form x →
+  x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 + x 3 ^ 2 + x 4 ^ 2 + x 5 ^ 2 ≤ (3 * e : ℝ) ^ 2 → Strong e K x
+
 theorem stays_sound {M : Mem} {w : I3} {S : Sizes} {c a b : Fin 7} {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) (hn : ‖w.real‖ ≤ S.n)
     (h : stays M w S c a b = true) : Stays (M.pt t) w.real S.b c a b := by
   simp only [stays, decide_eq_true_eq] at h

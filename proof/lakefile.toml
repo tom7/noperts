@@ -75,6 +75,11 @@ globs = ["SeptopertM12", "SeptopertM12.+"]
 name = "SeptopertFamilyKernel"
 globs = ["SeptopertFamilyKernel.+"]
 
+# The kernel-checked proof about the solids near a symmetric nopert with the faces of the Septopert. Its certificates are made by search/septopert-family/rebuild.sh.
+[[lean_lib]]
+name = "SeptopertFamilyWithin"
+globs = ["SeptopertFamilyWithin.+"]
+
 [[lean_lib]]
 name = "Septopert"
 globs = ["Septopert", "Septopert.+"]
