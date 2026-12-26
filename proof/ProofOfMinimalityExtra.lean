@@ -50,6 +50,7 @@ public import MinimalityExtra.NearSeptopertOfTables
 public import MinimalityExtra.NearbyPassages
 public import MinimalityExtra.NearSeptopertPassages
 public import MinimalityExtra.FamilyCubes
+public import SeptopertFamilyWithin.Theorem
 public import MinimalityExtra.NearSeptopert
 public import MinimalityExtra.SeptopertRigid
 public import MinimalityExtra.Revolution
@@ -1654,6 +1655,20 @@ info: 'MinimalityExtra.symmetricNopertsAreUniqueWithin_of_tables' depends on axi
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.symmetricNopertsAreUniqueWithin_of_tables
+
+-- One `ε` for a region of the Septopert's family.
+/-- info: 'MinimalityExtra.septopertFamilyIsLocallyUnique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.septopertFamilyIsLocallyUnique
+
+-- One `ε` for all symmetric Noperts with the faces of the Septopert.
+/-- info: 'MinimalityExtra.symmetricNopertsAreLocallyUnique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.symmetricNopertsAreLocallyUnique
+
+-- Near a symmetric Nopert with the faces of the Septopert, only symmetric solids can be Noperts, with an explicit size.
+/-- info: 'MinimalityExtra.septopertFamilyIsUniqueWithin120' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.septopertFamilyIsUniqueWithin120
+/-- info: 'MinimalityExtra.symmetricNopertsAreUniqueWithin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.symmetricNopertsAreUniqueWithin
 
 /-- info: 'MinimalityExtra.endsOnTwoSidesOfAPlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.endsOnTwoSidesOfAPlaneIsLocallyRupert

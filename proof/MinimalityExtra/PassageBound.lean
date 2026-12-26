@@ -2,7 +2,7 @@ module
 
 public import MathlibSubset
 public import MinimalityExtra.SeptopertUnique
-public import MinimalityExtra.FamilyCubeCheck
+public import MinimalityExtra.FamilyCube
 
 /-!
 # A passage from a first-order opening, with a bound
@@ -200,7 +200,7 @@ theorem InTri.smul {w a b c q : ℝ³} {k : ℝ} (hk : 0 < k) (h : InTri w a b c
 /-- The first-order velocity. -/
 noncomputable def velo (K O : Fin 7 → ℝ³) (W T : ℝ³) (c : Fin 7) : ℝ³ := T + cross W (K c) - (2 : ℝ) • O c
 
-/-- How the vertex `c` stays in its triangle; compare `Hold.ok`. -/
+/-- How the vertex `c` stays in its triangle. -/
 def Holds (K : Fin 7 → ℝ³) (w : ℝ³) (s : ℝ) (c : Fin 7) : Hold → Prop
   | .inner a b d => Stays K w s d a b ∧ Stays K w s c a b ∧ Stays K w s c b d ∧ Stays K w s c d a
   | .corner a b => Stays K w s b c a

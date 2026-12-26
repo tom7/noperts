@@ -100,7 +100,7 @@ def gain (S : Sizes) (n v : L3) (o t : Nat) : Bool :=
 def stays (M : Mem) (w : I3) (S : Sizes) (c a b : Fin 7) : Bool :=
   let n := side M w a b
   let s := 2 * S.b
-  decide (((s * (n.len + (side M w a c).len) + s * s * S.n : Nat) : Int) < (n.dot (edge M a c)).low)
+  decide (((s * (n.len + (side M w a c).len) + s * s * S.n : Nat) : Int) < (n.dot (M.edge a c)).low)
 
 def Hold.stable (M : Mem) (w : I3) (S : Sizes) (c : Fin 7) : Hold → Bool
   | inner a b d => stays M w S d a b && stays M w S c a b && stays M w S c b d && stays M w S c d a

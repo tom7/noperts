@@ -9,14 +9,14 @@
 
 namespace family {
 
-Contacts::Contacts(const Cube &cube, const View &view) {
+Contacts::Contacts(const Solids &solids, const View &view) {
   const vec3 w = normalize(
       vec3{(double)view.dir[0], (double)view.dir[1], (double)view.dir[2]});
   e1 = normalize(
       cross(w, std::abs(w.x) < 0.9 ? vec3{1, 0, 0} : vec3{0, 1, 0}));
   e2 = cross(w, e1);
   const int n = view.rim.size();
-  for (const std::array<vec3, 7> &solid : cube.solids) {
+  for (const std::array<vec3, 7> &solid : solids.samples) {
     for (int j = 0; j < n; j++) {
       const int a = view.rim[j], b = view.rim[(j + 1) % n];
       const vec3 normal = normalize(cross(w, solid[b] - solid[a]));
