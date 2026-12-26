@@ -101,7 +101,7 @@ lemma root_position (P : ℝ[X]) {a b t : ℝ} (hat : a < t) (htb : t < b) (ht :
       · by_contra hu
         have hu := not_lt.1 hu
         have : 0 ≤ P.eval u := ht ▸ hm.monotoneOn htm ⟨hat.le.trans hu, h3.le⟩ hu
-        nlinarith
+        nlinarith only [h1, h4, this]
     · rcases le_or_gt b u with h3 | h3
       · exact Or.inl h3
       · have : 0 < P.eval u := ht ▸ hm htm ⟨(hat.trans hu).le, h3.le⟩ hu
@@ -148,7 +148,7 @@ lemma root_bound (P : ℝ[X]) (hP : P.Monic) {t : ℝ} (ht : P.eval t = 0) {n : 
       rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ (by linarith), coe_nnNorm, Real.norm_eq_abs]
       have h4 : P.coeff i ^ 2 ≤ S :=
         Finset.single_le_sum (f := fun i => P.coeff i ^ 2) (fun i _ => sq_nonneg _) (hn ▸ hi)
-      nlinarith [sq_abs (P.coeff i), sq_nonneg (|P.coeff i| - 1), abs_nonneg (P.coeff i)]
+      linarith only [hS0, h4, sq_abs (P.coeff i), sq_nonneg (|P.coeff i| - 1)]
     have h5 := NNReal.coe_le_coe.2 h3
     rw [Real.coe_toNNReal _ (by linarith)] at h5
     simp only [cauchyBound, hP.leadingCoeff, nnNorm_one, div_one, NNReal.coe_add, NNReal.coe_one]
@@ -529,7 +529,7 @@ theorem exists_roots (hhalf : (fun _ => (2 : ℝ)⁻¹) ∈ B) (n : ℕ) :
         simp only [map_add, map_mul, map_pow, ev_C, ev_X, eval_add, eval_mul, eval_C, eval_pow,
           eval_X, c']
         field_simp
-        linarith)
+        linarith only [ht])
       exact ⟨h, Or.inr hh, e⟩
 
 end Full

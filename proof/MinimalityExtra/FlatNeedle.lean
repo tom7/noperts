@@ -149,8 +149,8 @@ theorem plate_X_le (a b c Y Dd w : ℝ) (ha : |a| ≤ w) (hb : |b| ≤ w) (hY : 
   have t3 : -(2 * a * b * c) ≤ 2 * (w * w * Dd) := by
     have : |a * b * c| ≤ w * w * Dd := by
       rw [abs_mul]; exact mul_le_mul ab hc (abs_nonneg _) (by positivity)
-    nlinarith [neg_abs_le (a * b * c)]
-  nlinarith
+    linarith only [this, neg_abs_le (a * b * c)]
+  linarith only [t1, t2, t3]
 
 theorem bessel2 (u v c : ℝ³) (huu : ⟪u, u⟫ = 1) (hvv : ⟪v, v⟫ = 1) (huv : ⟪u, v⟫ = 0) :
     ⟪u, c⟫ ^ 2 + ⟪v, c⟫ ^ 2 ≤ ‖c‖ ^ 2 := by
@@ -160,13 +160,13 @@ theorem bessel2 (u v c : ℝ³) (huu : ⟪u, u⟫ = 1) (hvv : ⟪v, v⟫ = 1) (h
     huu, hvv, huv, hvu] at h
   rw [real_inner_comm c u, real_inner_comm c v, real_inner_self_eq_norm_sq] at h
   rw [real_inner_comm c u, real_inner_comm c v]
-  nlinarith
+  linarith only [h]
 
 theorem abs_inner_unit_le (u c : ℝ³) (huu : ⟪u, u⟫ = 1) : |⟪u, c⟫| ≤ ‖c‖ := by
   have hu : ‖u‖ = 1 := by
     have := real_inner_self_eq_norm_sq u
     rw [huu] at this
-    nlinarith [norm_nonneg u]
+    nlinarith only [this, norm_nonneg u]
   have := abs_real_inner_le_norm u c
   rwa [hu, one_mul] at this
 
@@ -184,7 +184,7 @@ theorem boxApplies_of_needle (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
   have hκ1 : κ < 1 := by
     rw [hκ, needleKappa, div_lt_one (by positivity)]
     have : (0 : ℝ) ≤ (N : ℝ) ^ 3 := by positivity
-    nlinarith
+    nlinarith only [this]
   set D := ‖q - p‖ with hDdef
   have hD : 0 < D := by
     by_contra h
@@ -282,7 +282,7 @@ theorem boxApplies_of_needle (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
     rw [hm]
     simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hgg,
       hg'g', hgg', hg'g]
-    linarith
+    linarith only [hαβ]
   have hmC : ∀ t ∈ S, |⟪m, Ch t⟫| ≤ lam * R := by
     intro t ht
     have h := hdots t ht
@@ -291,7 +291,7 @@ theorem boxApplies_of_needle (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
   clear_value m
   -- step 3: a strip around the points, of the m-coordinates against the levels
   set E := lam * R / 2 with hE
-  have hlam0 : 0 < lam := by rw [hlamdef]; linarith
+  have hlam0 : 0 < lam := by rw [hlamdef]; linarith only [hκ1]
   have hE0 : 0 < E := by rw [hE]; positivity
   obtain ⟨tt, β₀, hfit⟩ := exists_line_fit V (fun v => ⟪a, v⟫) (fun v => ⟪m, v⟫) E
     ⟨p, hp, q, hq, hpq⟩ (by
@@ -299,13 +299,13 @@ theorem boxApplies_of_needle (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
       rw [← inner_chordVec]
       have := hmC _ (hmemS i' hi' j' hj' k' hk' h1 h2 h3)
       simp only [Ch] at this
-      rw [hE]; linarith)
+      rw [hE]; linarith only [this])
   set s := Real.sqrt (1 + tt ^ 2) with hs
   have hss : s ^ 2 = 1 + tt ^ 2 := Real.sq_sqrt (by positivity)
   have hs1 : 1 ≤ s := by
     have h := Real.sqrt_le_sqrt (le_add_of_nonneg_right (sq_nonneg tt) : (1 : ℝ) ≤ 1 + tt ^ 2)
     rwa [Real.sqrt_one, ← hs] at h
-  have hs0 : 0 < s := by linarith
+  have hs0 : 0 < s := by linarith only [hκ0, hκ1, hs1]
   clear_value s
   set e : ℝ³ := (1 / s) • (m - tt • a) with he
   have hee : ⟪e, e⟫ = 1 := by
@@ -331,42 +331,42 @@ theorem boxApplies_of_needle (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
     intro v hv
     obtain ⟨f1, f2⟩ := abs_le.1 (hfit v hv)
     obtain ⟨o1, o2⟩ := abs_le.1 (hoff n hnn hna v hv)
-    refine ⟨?_, ?_, by linarith, by linarith⟩
-    · rw [hev, div_le_div_iff_of_pos_right hs0]; linarith
+    refine ⟨?_, ?_, by linarith only [o1], by linarith only [o2]⟩
+    · rw [hev, div_le_div_iff_of_pos_right hs0]; linarith only [f1]
     · rw [hev, show (β₀ - E) / s + 2 * E / s = (β₀ + E) / s by ring,
         div_le_div_iff_of_pos_right hs0]
-      linarith
+      linarith only [f2]
   -- step 4: the long chord as a triangle base
   set θ := (⟪a, j⟫ - ⟪a, i⟫) / (⟪a, k⟫ - ⟪a, i⟫) with hθ
-  have hki : 0 < ⟪a, k⟫ - ⟪a, i⟫ := by linarith
-  have hθ0 : 0 ≤ θ := div_nonneg (by linarith) hki.le
-  have hθ1 : θ ≤ 1 := by rw [hθ, div_le_one hki]; linarith
+  have hki : 0 < ⟪a, k⟫ - ⟪a, i⟫ := by linarith only [hik]
+  have hθ0 : 0 ≤ θ := div_nonneg (by linarith only [hij]) hki.le
+  have hθ1 : θ ≤ 1 := by rw [hθ, div_le_one hki]; linarith only [hjk]
   set qs : ℝ³ := (1 - θ) • i + θ • k with hqs
   have hCeq : C = j - qs := by rw [hC, chordVec_eq a i j k hik.ne]
   have hqsH : HullComb V qs := hullComb_segment hi hk hθ0 hθ1
   have ha_qs : ⟪a, qs⟫ = ⟪a, j⟫ := by
-    have := hCa; rw [hCeq, inner_sub_right] at this; linarith
+    have := hCa; rw [hCeq, inner_sub_right] at this; linarith only [this]
   have hg_j : ⟪g, j⟫ = ⟪g, qs⟫ + R := by
-    have := hgC; rw [hCeq, inner_sub_right] at this; linarith
+    have := hgC; rw [hCeq, inner_sub_right] at this; linarith only [this]
   have hgqp : ⟪g, q⟫ = ⟪g, p⟫ := by
     have : ⟪g, q - p⟫ = 0 := by rw [hqp, real_inner_smul_right, hga, mul_zero]
-    rw [inner_sub_right] at this; linarith
+    rw [inner_sub_right] at this; linarith only [this]
   have hg_qs : |⟪g, qs⟫ - ⟪g, p⟫| ≤ ρ := by
     obtain ⟨i1, i2⟩ := abs_le.1 (hoff g hgg hga i hi)
     obtain ⟨k1, k2⟩ := abs_le.1 (hoff g hgg hga k hk)
     have e : ⟪g, qs⟫ - ⟪g, p⟫ = (1 - θ) * (⟪g, i⟫ - ⟪g, p⟫) + θ * (⟪g, k⟫ - ⟪g, p⟫) := by
       rw [hqs, inner_add_right, real_inner_smul_right, real_inner_smul_right]; ring
-    have hθ' : 0 ≤ 1 - θ := by linarith
+    have hθ' : 0 ≤ 1 - θ := by linarith only [hθ1]
     rw [e, abs_le]
     constructor
-    · linarith [mul_le_mul_of_nonneg_left i1 hθ', mul_le_mul_of_nonneg_left k1 hθ0]
-    · linarith [mul_le_mul_of_nonneg_left i2 hθ', mul_le_mul_of_nonneg_left k2 hθ0]
+    · linarith only [mul_le_mul_of_nonneg_left i1 hθ', mul_le_mul_of_nonneg_left k1 hθ0]
+    · linarith only [mul_le_mul_of_nonneg_left i2 hθ', mul_le_mul_of_nonneg_left k2 hθ0]
   -- step 5: the triangle
   have finish : ∀ (u' P₃ : ℝ³) (y₀ h : ℝ), ⟪u', u'⟫ = 1 → ⟪g, u'⟫ = 0 → HullComb V P₃ →
       ⟪g, P₃⟫ = ⟪g, p⟫ → ⟪u', qs⟫ = y₀ → ⟪u', j⟫ = y₀ → ⟪u', P₃⟫ = y₀ + h → D / 2 ≤ h →
       BoxApplies V := by
     intro u' P₃ y₀ h hu' hgu' hP₃ hgP₃ hy1 hy2 hy3 hh
-    have hh0 : 0 < h := by linarith
+    have hh0 : 0 < h := by linarith only [hD, hh]
     refine boxApplies_of_triangle V e n g u' hee hnn hen hgg hu' hgu' ((β₀ - E) / s)
       (⟪n, p⟫ - ρ) (2 * E / s) (2 * ρ) R h ⟪g, qs⟫ y₀ ⟪g, P₃⟫ (by positivity) (by positivity) hh0
       hbox qs j P₃ hqsH (hullComb_of_mem hj) hP₃ ⟨rfl, hy1⟩ ⟨hg_j, hy2⟩ ⟨rfl, hy3⟩ ?_
@@ -377,22 +377,22 @@ theorem boxApplies_of_needle (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
       rw [hE, show 2 * (lam * R / 2) = lam * R by ring]
       exact div_le_self (by positivity) hs1
     have h4 : 4 * ρ < κ * h := by
-      have := mul_le_mul_of_nonneg_left (show D ≤ 2 * h by linarith) hκ0.le
-      linarith
+      have := mul_le_mul_of_nonneg_left (show D ≤ 2 * h by linarith only [hh]) hκ0.le
+      linarith only [hneedle, this]
     have t1 : 2 * E / s * h ≤ lam * R * h := mul_le_mul_of_nonneg_right hμle hh0.le
     have t2 : 2 * ρ * (|⟪g, p⟫ - ⟪g, qs⟫| + |⟪g, qs⟫ + R - ⟪g, p⟫|) ≤ 2 * ρ * (2 * ρ) :=
-      mul_le_mul_of_nonneg_left (by linarith) (by positivity)
+      mul_le_mul_of_nonneg_left (by linarith only [e1, e2]) (by positivity)
     have t3 : 4 * ρ * ρ ≤ 4 * ρ * R := mul_le_mul_of_nonneg_left hRρ (by positivity)
     have t4 : 4 * ρ * R < κ * h * R := mul_lt_mul_of_pos_right h4 hR
     rw [hlamdef] at t1
-    linarith
+    linarith only [t1, t2, t3, t4]
   by_cases hcase : D / 2 ≤ ⟪a, q⟫ - ⟪a, j⟫
   · exact finish a q ⟪a, j⟫ (⟪a, q⟫ - ⟪a, j⟫) haa hga (hullComb_of_mem hq) hgqp ha_qs rfl
       (by ring) hcase
   · push Not at hcase
     refine finish (-a) p (-⟪a, j⟫) (⟪a, j⟫ - ⟪a, p⟫) (by rw [inner_neg_left, inner_neg_right, neg_neg, haa]) (by simp [hga])
       (hullComb_of_mem hp) rfl (by rw [inner_neg_left, ha_qs]) (by rw [inner_neg_left])
-      (by rw [inner_neg_left]; ring) (by linarith)
+      (by rw [inner_neg_left]; ring) (by linarith only [hzqp, hcase])
 
 theorem plate_core (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
     (n u u' : ℝ³) (hnn : ⟪n, n⟫ = 1) (huu : ⟪u, u⟫ = 1) (hu'u' : ⟪u', u'⟫ = 1)
@@ -413,7 +413,7 @@ theorem plate_core (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
   have hkw : 0 < κ * D - w := by
     by_contra hneg
     push Not at hneg
-    nlinarith [mul_nonneg hρ0.le (neg_nonneg.2 hneg), mul_nonneg hw.le hD0]
+    linarith only [hplate, mul_nonneg hρ0.le (neg_nonneg.2 hneg), mul_nonneg hw.le hD0]
   have hDpos : 0 < D := by
     by_contra hneg
     have : D = 0 := le_antisymm (not_lt.1 hneg) hD0
@@ -440,7 +440,7 @@ theorem plate_core (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
   have hee : ⟪e, e⟫ = 1 := by
     simp only [he, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
       huu, hu'u', huu', hvu]
-    nlinarith
+    linarith only [hαβ]
   have hen : ⟪e, n⟫ = 0 := by
     have h1 : ⟪u, n⟫ = 0 := by rw [real_inner_comm]; exact hnu
     have h2 : ⟪u', n⟫ = 0 := by rw [real_inner_comm]; exact hnu'
@@ -465,11 +465,11 @@ theorem plate_core (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
       rw [inner_sub_right, ← hu_d, inner_sub_right]; ring
     rw [this]
     exact (abs_inner_unit_le u _ huu).trans (hdiam q hq r hr)
-  have hDbpos : 0 < Db := by nlinarith
+  have hDbpos : 0 < Db := by nlinarith only [hw, hDb, hκ0, hκ2, hkw]
   refine boxApplies_of_triangle V e n u u' hee hnn hen huu hu'u' huu' ⟪e, v0⟫ b ((1 - κ) * D) w
     Db h ⟪u, p⟫ ⟪u', p⟫ ⟪u, r⟫ (by positivity) hw hh0 hbox p q r (hullComb_of_mem hp)
     (hullComb_of_mem hq) (hullComb_of_mem hr) ⟨rfl, rfl⟩ ?_ ?_ ?_
-  · refine ⟨?_, by have := hu'_d; rw [inner_sub_right] at this; linarith⟩
+  · refine ⟨?_, by have := hu'_d; rw [inner_sub_right] at this; linarith only [this]⟩
     rw [← hu_d, inner_sub_right]; ring
   · refine ⟨rfl, ?_⟩
     rw [hhdef, inner_sub_right]; ring
@@ -478,7 +478,7 @@ theorem plate_core (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
     have e3 : (1 - κ) * D * h + w * (|⟪u, r⟫ - ⟪u, p⟫| + |⟪u, p⟫ + Db - ⟪u, r⟫|) < Db * h := by
       have : w * (|⟪u, r⟫ - ⟪u, p⟫| + |⟪u, p⟫ + Db - ⟪u, r⟫|) ≤ w * (2 * D) := by
         apply mul_le_mul_of_nonneg_left (by linarith) hw.le
-      nlinarith [mul_nonneg hkw.le (sub_nonneg.2 hh), mul_le_mul_of_nonneg_right hDb hh0.le]
+      linarith only [hplate, this, mul_nonneg hkw.le (sub_nonneg.2 hh), mul_le_mul_of_nonneg_right hDb hh0.le]
     exact e3
 
 theorem cross_unit (n u : ℝ³) (hnn : ⟪n, n⟫ = 1) (huu : ⟪u, u⟫ = 1) (hnu : ⟪n, u⟫ = 0) :
@@ -513,12 +513,12 @@ theorem boxApplies_of_plate (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
   have hkw : 0 < κ * D - w := by
     by_contra hneg
     push Not at hneg
-    nlinarith [mul_nonneg hρ0.le (neg_nonneg.2 hneg), mul_nonneg hw.le hD0]
+    linarith only [hplate, mul_nonneg hρ0.le (neg_nonneg.2 hneg), mul_nonneg hw.le hD0]
   have hDpos : 0 < D := by
     by_contra hneg
     have : D = 0 := le_antisymm (not_lt.1 hneg) hD0
     rw [this] at hkw; linarith
-  have hwD : w < D / 2 := by nlinarith
+  have hwD : w < D / 2 := by nlinarith only [hw, hκ0, hκ2, hkw]
   have hd0 : d ≠ 0 := by
     intro h; rw [h, norm_zero] at hD; linarith
   -- n-components
@@ -530,13 +530,13 @@ theorem boxApplies_of_plate (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
     constructor <;> linarith
   have htw : |t| ≤ w := hslab' q hq p hp
   have ht2 : t ^ 2 ≤ w ^ 2 := by rw [← sq_abs t]; exact pow_le_pow_left₀ (abs_nonneg _) htw 2
-  have hD2 : 0 ≤ D ^ 2 - t ^ 2 := by nlinarith
+  have hD2 : 0 ≤ D ^ 2 - t ^ 2 := by nlinarith only [hw, hκ0, hκ2, hD0, hkw, hwD, ht2]
   set Db := Real.sqrt (D ^ 2 - t ^ 2) with hDbdef
   have hDb2 : Db ^ 2 = D ^ 2 - t ^ 2 := Real.sq_sqrt hD2
   have hDbw : D - w ≤ Db := by
-    have := Real.abs_le_sqrt (x := D - w) (y := D ^ 2 - t ^ 2) (by nlinarith)
+    have := Real.abs_le_sqrt (x := D - w) (y := D ^ 2 - t ^ 2) (by nlinarith only [hw, hDpos, hwD, ht2])
     exact (le_abs_self _).trans this
-  have hDbD : Db ≤ D := Real.sqrt_le_iff.2 ⟨hD0, by nlinarith⟩
+  have hDbD : Db ≤ D := Real.sqrt_le_iff.2 ⟨hD0, by nlinarith only []⟩
   have hDbpos : 0 < Db := by linarith
   -- outer frame
   set u : ℝ³ := (1 / Db) • (d - t • n) with hu
@@ -553,7 +553,7 @@ theorem boxApplies_of_plate (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
         hnn, hnu, hnu']
       ring
     have h2 : ⟪d, d⟫ = D ^ 2 := by rw [real_inner_self_eq_norm_sq]
-    have : Db ^ 2 * ⟪u, u⟫ = Db ^ 2 * 1 := by nlinarith
+    have : Db ^ 2 * ⟪u, u⟫ = Db ^ 2 * 1 := by linarith only [hDb2, h1, h2]
     exact mul_left_cancel₀ (by positivity) this
   have hu_d : ⟪u, d⟫ = Db := by
     conv_lhs => rw [hdec]
@@ -579,7 +579,7 @@ theorem boxApplies_of_plate (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
   have hdd : ⟪d, d⟫ = D ^ 2 := real_inner_self_eq_norm_sq d
   have hcd : |⟪d, y⟫| ≤ ⟪d, d⟫ := by
     refine (abs_real_inner_le_norm d y).trans ?_
-    rw [hdd]; nlinarith [norm_nonneg y]
+    rw [hdd]; nlinarith only [hκ0, hκ2, hD0, hyD]
   have hX := plate_X_le ⟪n, d⟫ ⟪n, y⟫ ⟪d, y⟫ ⟪y, y⟫ ⟪d, d⟫ w htw (hslab' r hr p hp) hy2
     (real_inner_self_nonneg) hcd
   have hlo := lineOffset_norm_sq p q r hd0
@@ -592,30 +592,30 @@ theorem boxApplies_of_plate (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
     rw [← hD] at this hlo
     rw [hG, hdd, hyy]
     rw [hdd, hyy] at hX
-    linarith
+    linarith only [hX, hlo, this]
   have hρD : ρ ≤ D := hρ.trans ((norm_lineOffset_le p q r).trans hyD)
   have hw4 : 4 * w < ρ := by
-    have h1 : ρ * (κ * D - w) ≤ ρ * (κ * D) := by nlinarith [mul_pos hρ0 hw]
+    have h1 : ρ * (κ * D - w) ≤ ρ * (κ * D) := by linarith only [mul_pos hρ0 hw]
     have h2 : ρ * (κ * D) ≤ ρ * (D / 2) := by
-      nlinarith [mul_nonneg (mul_nonneg hρ0.le hD0) (sub_nonneg.2 hκ2)]
-    have : 4 * w * D < ρ * (D / 2) := by linarith
+      linarith only [mul_nonneg (mul_nonneg hρ0.le hD0) (sub_nonneg.2 hκ2)]
+    have : 4 * w * D < ρ * (D / 2) := by linarith only [hplate, h1, h2]
     by_contra hc
     push Not at hc
-    nlinarith [mul_le_mul_of_nonneg_right hc hD0, mul_pos hw hDpos]
+    linarith only [hplate, h1, h2, mul_le_mul_of_nonneg_right hc hD0, mul_pos hw hDpos]
   have hsq : (ρ / 2) ^ 2 ≤ h0 ^ 2 := by
     have h1 : Db ^ 2 * (ρ / 2) ^ 2 ≤ Db ^ 2 * h0 ^ 2 := by
       have e1 : Db ^ 2 * (ρ / 2) ^ 2 ≤ D ^ 2 * (ρ / 2) ^ 2 := by
         apply mul_le_mul_of_nonneg_right _ (by positivity)
         exact pow_le_pow_left₀ hDbpos.le hDbD 2
       have e2 : D ^ 2 * (ρ / 2) ^ 2 ≤ D ^ 2 * ρ ^ 2 - 4 * w ^ 2 * D ^ 2 := by
-        have : 16 * w ^ 2 ≤ ρ ^ 2 := by nlinarith
-        nlinarith [sq_nonneg D, mul_nonneg (sq_nonneg D) (sub_nonneg.2 this)]
-      nlinarith
+        have : 16 * w ^ 2 ≤ ρ ^ 2 := by nlinarith only [hw, hρ0, hw4]
+        nlinarith only [this, sq_nonneg D]
+      linarith only [hkey, e1, e2]
     exact le_of_mul_le_mul_left h1 (by positivity)
   have hh_abs : ρ / 2 ≤ |h0| := by
     by_contra hc
     push Not at hc
-    nlinarith [abs_nonneg h0, sq_abs h0]
+    nlinarith only [hw, hw4, hsq, hc, abs_nonneg h0, sq_abs h0]
   have hdiam' := hdiam
   have hDbw' : ‖q - p‖ - w ≤ Db := hDbw
   rcases le_or_gt 0 h0 with hpos | hneg
@@ -693,13 +693,13 @@ theorem boxApplies_of_thin (V : Finset ℝ³) (N : ℕ) (hcard : V.card ≤ N)
     set a := needleKappa N with ha
     set c := plateKappa N with hcdef
     have hw' : 0 < thinAlpha N * D := by positivity
-    have key : 0 < ρ * (33 - a) - 4 * a * D := by nlinarith [mul_pos hκ0 hD]
+    have key : 0 < ρ * (33 - a) - 4 * a * D := by nlinarith only [hρ0, hκ2, hcase]
     refine boxApplies_of_plate V N hcard n hnn b (thinAlpha N * D) hw'
       (fun v hv => ⟨(hslab v hv).1, by linarith [(hslab v hv).2]⟩) p q hp hq hdiam r hr ρ le_rfl
       hρ0 ?_
     have hth : thinAlpha N = a * c / 33 := rfl
     rw [hth]
-    nlinarith [mul_pos (mul_pos hc hD) key]
+    linarith only [mul_pos (mul_pos hc hD) key]
 
 theorem boxApplies_of_thin_fin {k : ℕ} (x : Fin k → ℝ³)
     (hsol : (interior (convexHull ℝ ((Finset.univ.image x : Finset ℝ³) : Set ℝ³))).Nonempty)

@@ -70,7 +70,7 @@ theorem exists_align {n N : ℝ³} (hn : ‖n‖ = 1) (hc : 0 < ⟪n, N⟫) : �
       have h2 : (2 * (1 + nq z)⁻¹) ^ 2 * ((1 + nq z) * ‖cross z v‖ ^ 2) = (1 + nq z)⁻¹ * (4 * ‖cross z v‖ ^ 2) := by
         field_simp; ring
       rw [h2]
-      have h3 : (1 + nq z)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by unfold nq; nlinarith [sq_nonneg (z 0), sq_nonneg (z 1), sq_nonneg (z 2)])
+      have h3 : (1 + nq z)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by unfold nq; linarith only [sq_nonneg (z 0), sq_nonneg (z 1), sq_nonneg (z 2)])
       have := mul_le_mul_of_nonneg_right h3 (show 0 ≤ 4 * ‖cross z v‖ ^ 2 by positivity)
       linarith
     have h4 : ‖z‖ = s⁻¹ * ‖cross n N‖ := by
@@ -175,8 +175,8 @@ theorem exists_aligned_of {ε e : ℕ} {M : SolidFamily} (h : alignOK ε e M = t
     have h1 := (abs_le.mp (abs_real_inner_le_norm nn (N - N₀))).1
     rw [norm_nn, one_mul] at h1
     have h2 := mul_le_mul s2 hg hlow.le (by positivity)
-    rw [e1]; linarith
-  have hpos : 0 < ⟪nn, N⟫ := by linarith
+    rw [e1]; linarith only [hN, h1, h2]
+  have hpos : 0 < ⟪nn, N⟫ := by linarith only [hG', hin]
   have hcr : ‖cross nn N‖ ≤ D := by
     have e1 : cross nn N = cross nn (N - N₀) := by
       rw [cross_sub_right, hN₀, cross_smul_right]
@@ -192,7 +192,7 @@ theorem exists_aligned_of {ε e : ℕ} {M : SolidFamily} (h : alignOK ε e M = t
     have h3 := h1 v hv
     rw [inner_nn] at h3
     have h4 := (mul_eq_zero.mp h3).resolve_left r2.ne'
-    rw [PiLp.add_apply, PiLp.add_apply, hK6]; linarith
+    rw [PiLp.add_apply, PiLp.add_apply, hK6]; linarith only [h4]
   refine ⟨R, hR, fun i hi => ?_, fun i => ?_⟩
   · rcases hi with rfl | rfl | rfl <;> refine flat _ ?_ <;>
       simp [N, cross, PiLp.inner_apply, Fin.sum_univ_three] <;> ring
@@ -203,20 +203,20 @@ theorem exists_aligned_of {ε e : ℕ} {M : SolidFamily} (h : alignOK ε e M = t
     have nP : ‖P i - P 6‖ ≤ (edge M 6 i).lenBound + 2 * ε := by
       have := norm_add_le ((P i - P 6) - (K i - K 6)) (K i - K 6)
       rw [sub_add_cancel] at this
-      linarith [hd i]
+      linarith only [nX, this, hd i]
     have h5 : ‖cross nn N‖ / ⟪nn, N⟫ * ‖P i - P 6‖ ≤ e - 2 * ε := by
       rw [div_mul_eq_mul_div, div_le_iff₀ hpos]
       have h6 := mul_le_mul hcr nP (norm_nonneg _) (by positivity)
       have h7 : (0 : ℝ) ≤ e - 2 * ε := by
         have : ((2 * ε : ℕ) : ℝ) ≤ e := by exact_mod_cast he
-        push_cast at this; linarith
+        push_cast at this; linarith only [this]
       have h8 := mul_le_mul_of_nonneg_left hin h7
       push_cast at h4
-      linarith
+      linarith only [h6, h8, h4]
     have e1 : R.toEuclideanLin (P i - P 6) + K 6 - K i =
         (R.toEuclideanLin (P i - P 6) - (P i - P 6)) + ((P i - P 6) - (K i - K 6)) := by abel
     rw [e1]
-    exact (norm_add_le _ _).trans (by linarith [(h2 (P i - P 6)).trans h5, hd i])
+    exact (norm_add_le _ _).trans (by linarith only [(h2 (P i - P 6)).trans h5, hd i])
 
 /-! ## One mirror -/
 
@@ -311,7 +311,7 @@ theorem rupert_or_mirror {c : Cube.Int3} {t : Fin 3 → ℝ} (ht : ∀ i, |t i| 
     rw [h1, nq_eq, nq_eq]
     have h2 := pow_le_pow_left₀ (norm_nonneg _) (hO 1) 2
     have h3 := pow_le_pow_left₀ (norm_nonneg _) (hO 4) 2
-    nlinarith [sq_nonneg (e : ℝ)]
+    linarith only [h2, h3, sq_nonneg (e : ℝ)]
   have back : IsRupert (univ.image Q) → IsRupert (univ.image P) := fun h =>
     isRupert_back hR.rot.1 (K 6 - R.toEuclideanLin (P 6)) (Equiv.refl _) (fun i => by
       simp only [hQ, map_sub, Equiv.refl_apply]; abel) h

@@ -183,7 +183,7 @@ theorem par_obtuse {κ : ℝ} (w : WP V q₁ (κ • q₁) q₃ q₄ q₅ q₆) 
     refine C.three (i := 0) (i' := 1) (j := 1) (j' := 0) (k := 0) (k' := 1) h01 h01.symm h01
       s1 (by show ⟪-(κ • q₁), U⟫ < 0; rw [inner_neg_left, real_inner_smul_left]; linarith [mul_pos hκ s1])
       s4 s3 s5 (by show ⟪-q₆, U⟫ < 0; rw [inner_neg_left]; linarith) ?_
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intro y1 y2 y3 y4 <;> linarith
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intro y1 y2 y3 y4 <;> linarith only [x7, y1, x1, x2, x6, y2]
   · obtain ⟨U, hU, -⟩ := EdgeShadow.exists_generic_view
       ({-q₁, -q₃, -q₄, q₅, q₆, cross q₁ q₃, cross q₁ q₄, -cross q₁ q₆, cross q₃ q₅} : Finset ℝ³) d (-q₁)
     have s1 := ne U _ (hU (-q₁) (by simp) (Or.inr ⟨by rw [inner_neg_left]; linarith, by rw [inner_neg_neg]; exact hq⟩))
@@ -197,7 +197,7 @@ theorem par_obtuse {κ : ℝ} (w : WP V q₁ (κ • q₁) q₃ q₄ q₅ q₆) 
     refine C.three (i := 1) (i' := 0) (j := 1) (j' := 0) (k := 0) (k' := 1) h01.symm h01.symm h01
       (by show 0 < ⟪-(κ • q₁), U⟫; rw [inner_neg_left, real_inner_smul_left]; linarith [mul_neg_of_pos_of_neg hκ s1])
       s1 s4 s3 s5 (by show ⟪-q₆, U⟫ < 0; rw [inner_neg_left]; linarith) ?_
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intro y1 y2 y3 y4 <;> linarith
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> intro y1 y2 y3 y4 <;> linarith only [x7, y1, x4, x5, x3, y2]
 
 theorem parallel (w : WP V q₁ q₂ q₃ q₄ q₅ q₆) (hp : cross q₁ q₂ = 0) : IsLocallyRupert V := by
   have hq := real_inner_self_pos.2 (ne_of_det w.h135.ne').1
@@ -311,11 +311,11 @@ theorem sign_cases {x y z t : ℝ} (h1 : 0 ≤ x * z) (h2 : y * z ≤ 0) (h3 : x
   rcases lt_trichotomy x 0 with x0 | x0 | x0 <;> rcases lt_trichotomy y 0 with y0 | y0 | y0 <;>
     rcases lt_trichotomy z 0 with z0 | z0 | z0 <;> rcases lt_trichotomy t 0 with t0 | t0 | t0 <;>
     first
-    | exact Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩
-    | exact Or.inr ⟨by linarith, by linarith, by linarith, by linarith⟩
-    | exact absurd h1 (by nlinarith)
-    | exact absurd (h5 x0 y0) (by nlinarith)
-    | exact absurd (h6 z0 t0) (by nlinarith)
+    | exact Or.inl ⟨by linarith only [x0], by linarith only [y0], by linarith only [z0], by linarith only [t0]⟩
+    | exact Or.inr ⟨by linarith only [x0], by linarith only [y0], by linarith only [z0], by linarith only [t0]⟩
+    | exact absurd h1 (by nlinarith only [h3, x0, t0, h2, y0, z0, h4, h1])
+    | exact absurd (h5 x0 y0) (by nlinarith only [z0, t0])
+    | exact absurd (h6 z0 t0) (by nlinarith only [x0, y0])
 
 /-- If the normals of two opposite faces are both parallel to the plane of the others, the signs are opposite. -/
 theorem Cube.opp (C : Cube V v a b c) (h1 : det3 (a 0) (a 1) (b 0) = 0) (h2 : det3 (a 0) (a 1) (b 1) = 0) :

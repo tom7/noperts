@@ -131,7 +131,7 @@ theorem under_reflected (hdet : det3 a b c ≠ 0) (hm : 0 < m) (h0 : m < h₀) (
   have k2 : 0 < h₀ * q := mul_pos (by linarith) hq0
   have k3 : 0 < (h₀ - m) * q := mul_pos (by linarith) hq0
   have k4 : 0 < m * q := mul_pos hm hq0
-  have k5 : h₀ * q < 1 := by nlinarith
+  have k5 : h₀ * q < 1 := by nlinarith only [hm, h0', hq1, k1]
   have e1 : h₀ - m - (h₀ + h₁ - m) * d + (h₁ + (h₀ + h₁ - m) * d) * (1 - q) = (h₀ - m) * q := by linear_combination (-(h₀ + h₁ - m)) * hdq
   have e2 : h₀ - (h₀ + h₁ - m) * d + (h₁ - m + (h₀ + h₁ - m) * d) * (1 - q) = h₀ * q := by linear_combination (-(h₀ + h₁ - m)) * hdq
   have e3 : h₀ - (h₀ + h₁) * d + (h₁ + (h₀ + h₁) * d) * (1 - q) = h₀ * q := by linear_combination (-(h₀ + h₁)) * hdq
@@ -141,12 +141,12 @@ theorem under_reflected (hdet : det3 a b c ≠ 0) (hm : 0 < m) (h0 : m < h₀) (
   rw [← hX] at quad hD ⊢
   refine ⟨quad _ _ _ (by rw [e1]; exact k3) (by linarith) ?_ ?_, fun hD' => quad _ _ _ (by rw [e2]; exact k2) (by linarith) ?_ ?_,
     quad _ _ _ (by rw [e3]; exact k2) (by linarith) ?_ ?_⟩
-  · rw [e1]; nlinarith
-  · rw [e1]; nlinarith
-  · rw [e2]; nlinarith
-  · rw [e2]; nlinarith
-  · rw [e3]; nlinarith [mul_nonneg (sub_nonneg.2 h2.le) (sub_nonneg.2 hD), mul_pos hm (sub_pos.2 k5)]
-  · rw [e3]; nlinarith [mul_nonneg (sub_nonneg.2 h2'.le) (sub_nonneg.2 hD), mul_pos hm hX0]
+  · rw [e1]; nlinarith only [hm, h2, k4, hD]
+  · rw [e1]; nlinarith only [h2', k4, hD]
+  · rw [e2]; nlinarith only [hm, h2, hD, hD']
+  · rw [e2]; nlinarith only [h2', hD']
+  · rw [e3]; linarith only [mul_nonneg (sub_nonneg.2 h2.le) (sub_nonneg.2 hD), mul_pos hm (sub_pos.2 k5)]
+  · rw [e3]; linarith only [mul_nonneg (sub_nonneg.2 h2'.le) (sub_nonneg.2 hD), mul_pos hm hX0]
 
 /-- **The reflection that fixes `0` and `c`.** Suppose that `a - b` is perpendicular to `c`, and that `b` is not shorter than `a`. The reflection moves `a` and `b` along their line. If the coefficient of `a` is not much
 larger than that of `b`, then the copy fits, with contacts at `0`, `c` and at most one more vertex. -/
@@ -160,7 +160,7 @@ theorem isRupert_of_reflection_aux (hdet : det3 a b c ≠ 0) (hc : ⟪a, c⟫ = 
   have hdn : d * ‖b - a‖ ^ 2 = ‖b‖ ^ 2 - ‖a‖ ^ 2 := by rw [hdd]; exact div_mul_cancel₀ _ hn.ne'
   have hd0 : 0 ≤ d := by
     rw [hdd]; refine div_nonneg ?_ hn.le
-    nlinarith [norm_nonneg a]
+    nlinarith only [hab, norm_nonneg a]
   have hdz : d = 0 → ‖a‖ = ‖b‖ := fun h => by
     rw [h, zero_mul] at hdn
     exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 (by linarith)
@@ -187,9 +187,10 @@ theorem isRupert_of_reflection_aux (hdet : det3 a b c ≠ 0) (hc : ⟪a, c⟫ = 
   obtain ⟨q, hq⟩ : ∃ q, q = (1 + d)⁻¹ := ⟨_, rfl⟩
   have hq0 : 0 < q := by rw [hq]; exact inv_pos.2 hd1
   have hdq : (1 + d) * q = 1 := by rw [hq]; exact mul_inv_cancel₀ hd1.ne'
-  have hq1 : q ≤ 1 := by nlinarith
+  have hq1 : q ≤ 1 := by nlinarith only [hm, h0, h0', hd0, hq0, hdq]
   have hDq : h₁ + (h₀ - m) * (1 - q) - h₀ * q = q * ((h₀ + h₁ - m) * d - (h₀ - h₁)) := by linear_combination (-(h₀ + h₁ - m)) * hdq
-  obtain ⟨E1, E2, E3⟩ := under_reflected hdet hm h0 h1 h2 h0' h2' hs hq0 hq1 hdq (by nlinarith [mul_nonneg hq0.le (sub_nonneg.2 hD1)])
+  obtain ⟨E1, E2, E3⟩ := under_reflected hdet hm h0 h1 h2 h0' h2' hs hq0 hq1 hdq
+    (by linarith only [hDq, mul_nonneg hq0.le (sub_nonneg.2 hD1)])
   have m0 : (0 : ℝ³) ∈ solid a b c h₀ h₁ h₂ m := by simp [solid]
   have ma : a ∈ solid a b c h₀ h₁ h₂ m := by simp [solid]
   have mb : b ∈ solid a b c h₀ h₁ h₂ m := by simp [solid]
@@ -199,7 +200,7 @@ theorem isRupert_of_reflection_aux (hdet : det3 a b c ≠ 0) (hc : ⟪a, c⟫ = 
   have E2' : ∀ᶠ e in 𝓝[>] (0 : ℝ), h₀ - h₁ < (h₀ + h₁ - m) * d →
       Under (solid a b c h₀ h₁ h₂ m) (a - (1 - q) • b + e • -b) ((h₁ - m + (h₀ + h₁ - m) * d) • a + (h₀ - (h₀ + h₁ - m) * d) • b + h₂ • c) := by
     by_cases h : h₀ - h₁ < (h₀ + h₁ - m) * d
-    · exact ((E2 (by nlinarith [mul_pos hq0 (sub_pos.2 h)])).eventually ht tendsto_const_nhds).mono fun _ h _ => h
+    · exact ((E2 (by linarith only [hDq, mul_pos hq0 (sub_pos.2 h)])).eventually ht tendsto_const_nhds).mono fun _ h _ => h
     · exact .of_forall fun _ h' => absurd h' h
   obtain ⟨e, ⟨⟨F1, F2⟩, F3⟩, he0, heq⟩ := (((E1.eventually ht tendsto_const_nhds).and E2').and (E3.eventually ht tendsto_const_nhds)).and (Ioo_mem_nhdsGT hq0) |>.exists
   obtain ⟨u, hu⟩ : ∃ u, u = 1 - q + e := ⟨_, rfl⟩
@@ -209,7 +210,7 @@ theorem isRupert_of_reflection_aux (hdet : det3 a b c ≠ 0) (hc : ⟪a, c⟫ = 
   have hu1 : u < 1 := by linarith
   have hud : (1 + d) * u = d + (1 + d) * e := by rw [hu]; linear_combination -hdq
   have he1 : 0 < (1 + d) * e := mul_pos hd1 he0
-  have hu2 : (1 + d) * u < 1 + d := by nlinarith
+  have hu2 : (1 + d) * u < 1 + d := by nlinarith only [hm, h0, h0', hd0, hdq, heq, hud]
   have X1 : 0 < h₁ + (h₀ - m) * u := by have := mul_pos (sub_pos.2 h0) hu0; linarith
   have X2 : 1 < h₁ + (h₀ - m) * u + h₂ := by have := mul_pos (sub_pos.2 h0) hu0; linarith
   have hv := tendsto_view (a - u • b) (-c)
@@ -219,7 +220,7 @@ theorem isRupert_of_reflection_aux (hdet : det3 a b c ≠ 0) (hc : ⟪a, c⟫ = 
       have h3 : 0 < 1 - d + d * u := by
         have : 0 < (1 + d) * (1 - d + d * u) := by
           have := mul_pos h he1
-          nlinarith
+          nlinarith only [hm, h0, h0', hn, hdn, hud, this]
         exact pos_of_mul_pos_right this hd1.le
       exact (under_bottom hdet m0 ma mb mc mD X1 (by linarith) X2 h h3 (by linarith)).mono fun _ h _ => h
     · exact .of_forall fun _ h' => absurd h' h
@@ -236,7 +237,7 @@ theorem isRupert_of_reflection_aux (hdet : det3 a b c ≠ 0) (hc : ⟪a, c⟫ = 
     by_cases h : d = 0
     · refine ⟨b, mb, by simpa using cross_ne hdet (α := 0) (β := 1) (γ := 0) one_ne_zero, fun _ => rfl, fun h' => ?_⟩
       rw [h, mul_zero] at h'
-      exact (hne.elim (fun h1 => h1 (hdz h)) fun h1 => h1 (by linarith)).elim
+      exact (hne.elim (fun h1 => h1 (hdz h)) fun h1 => h1 (by linarith only [h'])).elim
     · exact ⟨_, mD, cross_ne hdet (by linarith), fun h' => absurd h' h, fun _ => rfl⟩
   refine isRupert_of_triangle (w := a - u • b + v • -c) g.isometry (p₀ := 0) (p₁ := c) (p₂ := p) (subset_convexHull ℝ _ m0)
     (subset_convexHull ℝ _ mc) (subset_convexHull ℝ _ hp) (solid_interior hdet) hpc fun y hy => ?_

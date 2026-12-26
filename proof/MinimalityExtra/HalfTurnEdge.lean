@@ -35,7 +35,7 @@ theorem shift_fst_lt (hmt : mu < ta) (hth : ta < h) (hmu : 0 < mu) (hy : 1 ≤ y
     (h2 : ta * A - mu * B + (ta - mu) * (A * y - B * x) < 1 + y - x) (hx : 0 < x) :
     (ta - mu) * A < 1 := by
   have hj : 0 < h - mu := by linarith
-  have hc : 0 < (h - mu) * (1 + y - x) + mu + x * (ta - mu) := by nlinarith
+  have hc : 0 < (h - mu) * (1 + y - x) + mu + x * (ta - mu) := by nlinarith only [hmt, hth, hy, hT2]
   have hw : 0 < mu + x * (ta - mu) := add_pos hmu (mul_pos hx (sub_pos.2 hmt))
   have h3 := mul_le_mul_of_nonneg_right h1 hw.le
   have h4 := mul_lt_mul_of_pos_left h2 hj
@@ -49,7 +49,7 @@ theorem shift_snd_le (hmt : mu < ta) (hth : ta < h) (h1 : (h - mu) * B ≤ 1 + (
     (hA : (ta - mu) * A ≤ 1) : (ta - mu) * B ≤ 1 := by
   have hj : 0 < h - mu := by linarith
   refine le_of_mul_le_mul_left ?_ hj
-  nlinarith [mul_le_mul_of_nonneg_left h1 (sub_pos.2 hmt).le, mul_le_mul_of_nonneg_left hA (sub_pos.2 hth).le]
+  linarith only [mul_le_mul_of_nonneg_left h1 (sub_pos.2 hmt).le, mul_le_mul_of_nonneg_left hA (sub_pos.2 hth).le]
 
 /-- The shift of `N` in terms of `p` and `q`. -/
 theorem shift_eq (hP : (1 + x - y) * P = ta - y * (ta - mu)) (hR : R = ta - P - mu)
@@ -89,7 +89,7 @@ theorem not_level (hmu : 0 < mu) (hS : 0 < 1 + x - y) (hdet : 0 < K * L - g * g)
   have h4 : mu * (ta * A - mu * B + (ta - mu) * (A * y - B * x))
       = ta * x - mu * (y - 1) + (ta - mu) * x := by
     linear_combination (ta + (ta - mu) * y) * a1 - (mu + (ta - mu) * x) * b1
-  nlinarith
+  linarith only [hT1, h3, h4]
 
 /-! ### The view `N` when the view along `dm` has two hills -/
 
@@ -102,7 +102,7 @@ theorem m_low (hx : 0 < x) (hS : 0 < 1 + x - y) (hy : 1 ≤ y) (hmu : 0 < mu)
   have h2 := mul_le_mul_of_nonneg_left (not_lt.1 hc) hmu.le
   have h3 : (y - 1) * q ≤ (y - 1) * |q| := mul_le_mul_of_nonneg_left (le_abs_self q) (by linarith)
   have h4 : 0 ≤ (1 + x - y) * |q| := mul_nonneg hS.le (abs_nonneg q)
-  nlinarith
+  linarith only [hd, h1, h2, h3, h4]
 
 /-- In the view `N`, the vertices `d'` and `t` are neighbors on the rim in this order only if they have the same shadow. The
 first inequality says that `m'` is on the left of `d' t`, the third says this for `v`, and the second for `d`. -/
@@ -119,11 +119,11 @@ theorem same_shadow (hy : 0 < y) (hta : 0 < ta) (hth : ta < h) (hP0 : 0 < P) (hc
   have h5 : 0 ≤ D * P + B * (ta - P) - y := nonneg_of_mul_nonneg_right h4 hS
   have h6 : 0 ≤ (ta - P) * (B - D) := by linarith
   have h7 : 0 ≤ B - D := nonneg_of_mul_nonneg_right h6 hc
-  have h8 : ta * B ≤ y := by nlinarith [mul_nonneg (sub_pos.2 hth).le h7]
-  have h9 : ta * B = y := by nlinarith [mul_nonneg hP0.le h7]
+  have h8 : ta * B ≤ y := by linarith only [h3, mul_nonneg (sub_pos.2 hth).le h7]
+  have h9 : ta * B = y := by linarith only [h5, h8, mul_nonneg hP0.le h7]
   have h10 : ta * D = y := by
     refine le_antisymm h2 (le_of_mul_le_mul_left ?_ (sub_pos.2 hth))
-    nlinarith [mul_nonneg hta.le h3]
+    nlinarith only [hta, hth, h9, mul_nonneg hta.le h3]
   refine ⟨h9, mul_left_cancel₀ hy.ne' ?_⟩
   linear_combination h10 + x * h9 - ta * hD
 
@@ -153,8 +153,7 @@ include H
 
 theorem plane : 0 < ta - y * (ta - mu) := by
   have := H.x_pos; have := H.mu_lt; have := H.ta_lt; have := H.y_ge; have := H.t2
-  nlinarith [mul_pos H.x_pos (sub_pos.2 H.ta_lt),
-    mul_nonneg (sub_nonneg.2 H.y_ge) (sub_pos.2 H.ta_lt).le]
+  linarith only [this, mul_pos H.x_pos (sub_pos.2 H.ta_lt), mul_nonneg (sub_nonneg.2 H.y_ge) (sub_pos.2 H.ta_lt).le]
 
 theorem slope : 0 < 1 + x - y := by
   by_contra hc
@@ -163,7 +162,7 @@ theorem slope : 0 < 1 + x - y := by
   have h3 := mul_le_mul_of_nonneg_right h1 (sub_pos.2 (H.mu_lt.trans H.ta_lt)).le
   have h4 := H.t1; have h5 := H.t2
   have h6 := mul_pos H.x_pos (sub_pos.2 H.ta_lt)
-  nlinarith
+  linarith only [h2, h3, h4, h5, h6]
 
 /-- `v` is under the shadow, seen from the corner `d`. -/
 theorem hidden_v (s : ℝ) :
@@ -184,8 +183,8 @@ theorem hidden_v (s : ℝ) :
   refine ⟨_, _, _, s * ((mu - x * (h - ta) + (y - 1) * (h - mu)) / (2 * (x * (ta - mu) + mu)))
     - (h - mu * ((mu - x * (h - ta) - (y - 1) * (h - mu)) / (2 * (x * (ta - mu) + mu)))
       - ta * ((x * (h - mu)) / (x * (ta - mu) + mu))) / mu, ?_, ?_, ?_, e0, ?_⟩
-  · exact div_pos (by nlinarith) (by positivity)
-  · exact div_pos (by nlinarith) (by positivity)
+  · exact div_pos (by linarith only [h1, h2]) (by positivity)
+  · exact div_pos (by linarith only [h1]) (by positivity)
   · positivity
   · match_scalars <;> field_simp <;> ring
 
@@ -213,8 +212,8 @@ theorem hidden_t' (s : ℝ) :
       s * ((mu + (y - 1) * (ta - mu)) / (x * (ta - mu) + mu))
         - (ta - mu * ((mu - (y - 1) * (ta - mu)) / (x * (ta - mu) + mu))
           - ta * ((x * (ta - mu) - mu) / (x * (ta - mu) + mu))) / mu, ?_, le_rfl, ?_, ?_, ?_, ?_⟩
-    · exact div_pos (by nlinarith) hw
-    · exact div_pos (by nlinarith) hw
+    · exact div_pos (by nlinarith only [hmu, hd, hy]) hw
+    · exact div_pos (by linarith only [hP]) hw
     · exact div_nonneg (by linarith) hw.le
     · field_simp; ring
     · match_scalars <;> field_simp <;> ring
@@ -235,7 +234,7 @@ theorem isLocallyRupert_of_edge {u : ℝ³} (hu : u = (e₂ + mu • n) - (x •
   have hl : 0 < (x * (ta - mu) + mu) / (x * ta + y * mu) := by positivity
   have hm : 0 < 2 * x * mu / (x * ta + y * mu) := by positivity
   have hlm : 1 < (x * (ta - mu) + mu) / (x * ta + y * mu) + 2 * x * mu / (x * ta + y * mu) := by
-    rw [← add_div, one_lt_div hN]; nlinarith [mul_pos H.slope hmu]
+    rw [← add_div, one_lt_div hN]; linarith only [mul_pos H.slope hmu]
   refine HasInwardMotion.isLocallyRupert ?_
   have key : (⟪e₁ + ta • n, u⟫ < ⟪-e₂ + mu • n, u⟫ ∨ ⟪-(x • e₁ + y • e₂), u⟫ < ⟪-e₂ + mu • n, u⟫) ∨
       (⟪e₁ + ta • n, u⟫ < ⟪e₂ + mu • n, u⟫ ∨ ⟪-(x • e₁ + y • e₂), u⟫ < ⟪e₂ + mu • n, u⟫) ∧
@@ -255,7 +254,7 @@ theorem isLocallyRupert_of_edge {u : ℝ³} (hu : u = (e₂ + mu • n) - (x •
     · simp only [solid, Finset.mem_insert, Finset.mem_singleton] at hw
       rcases hw with rfl | rfl | rfl | rfl | rfl | rfl | rfl
       · obtain ⟨m₀, m₂, m₃, r, a0, a2, a3, a, e⟩ := H.hidden_v 0
-        exact ⟨m₀, 0, m₂, m₃, r, a0.le, le_rfl, a2.le, a3, by linarith, by rw [hu, e]; module,
+        exact ⟨m₀, 0, m₂, m₃, r, a0.le, le_rfl, a2.le, a3, by linarith only [a], by rw [hu, e]; module,
           .inl a2, .inl a0, .inl a0, .inr (.inl a2)⟩
       · exact absurd rfl w1
       · exact absurd rfl w2
@@ -281,7 +280,7 @@ theorem isLocallyRupert_of_edge {u : ℝ³} (hu : u = (e₂ + mu • n) - (x •
     · simp only [solid, Finset.mem_insert, Finset.mem_singleton] at hw
       rcases hw with rfl | rfl | rfl | rfl | rfl | rfl | rfl
       · obtain ⟨m₀, m₂, m₃, r, a0, a2, a3, a, e⟩ := H.hidden_v 1
-        exact ⟨m₀, 0, m₂, m₃, -r, a0.le, le_rfl, a2.le, a3, by linarith, by rw [neg_smul_neg, hu, e]; module,
+        exact ⟨m₀, 0, m₂, m₃, -r, a0.le, le_rfl, a2.le, a3, by linarith only [a], by rw [neg_smul_neg, hu, e]; module,
           .inl a2, .inl a0, .inl a0, .inr (.inl a2)⟩
       · exact ⟨1, 0, 0, 0, -1, by simp, by simp, by simp, by simp, by simp, by rw [hu]; module, by norm_num⟩
       · exact absurd rfl w2
@@ -316,7 +315,7 @@ theorem isLocallyRupert_of_pattern (h11 : ⟪e₁, e₁⟫ = K) (h22 : ⟪e₂, 
   refine H.isLocallyRupert_of_edge rfl ?_ ?_
   · simp only [inner_sub_right, inner_add_right, inner_add_left, inner_neg_left, real_inner_smul_left,
       real_inner_smul_right, h11, h22, h12, h21, h1n, h2n]
-    nlinarith
+    linarith only [a5, a6]
   · obtain ⟨T, hT⟩ : ∃ T, T = ⟪e₁ + ta • n, (e₂ + mu • n) - (x • e₁ + y • e₂)⟫ := ⟨_, rfl⟩
     obtain ⟨D, hD⟩ : ∃ D, D = ⟪-(x • e₁ + y • e₂), (e₂ + mu • n) - (x • e₁ + y • e₂)⟫ := ⟨_, rfl⟩
     obtain ⟨M, hM⟩ : ∃ M, M = ⟪e₂ + mu • n, (e₂ + mu • n) - (x • e₁ + y • e₂)⟫ := ⟨_, rfl⟩
@@ -338,7 +337,7 @@ theorem isLocallyRupert_of_pattern (h11 : ⟪e₁, e₁⟫ = K) (h22 : ⟪e₂, 
     · rcases abs_cases ((y - 1) * L - x * g) with ⟨c, _⟩ | ⟨c, _⟩ <;> rw [c] at a3 <;> linarith
     · by_contra hc
       simp only [not_or, not_lt] at hc
-      exact a4 (by linarith [hc.1]) (by linarith [hc.2])
+      exact a4 (by linarith only [hT, hM', c1, hc.1]) (by linarith only [hD, hM', c2, hc.2])
 
 end EdgeData
 

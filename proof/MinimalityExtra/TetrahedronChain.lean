@@ -591,9 +591,9 @@ theorem _root_.MinimalityExtra.tetrahedronChainsExist : MinimalityExtra.Tetrahed
     intro i j h1 h2
     rcases lt_or_gt_of_ne h1 with h | h
     · have : (i : ℝ) + 1 ≤ j := by exact_mod_cast h
-      nlinarith
+      nlinarith only [this]
     · have : (j : ℝ) + 2 ≤ i := by exact_mod_cast (by omega : j + 2 ≤ i)
-      nlinarith
+      nlinarith only [this]
   intro t hc ⟨k, ⟨hk, ht⟩, huniq⟩
   have hkn : (k : ℝ) + 4 ≤ n := by exact_mod_cast hk
   have hk0 : (0 : ℝ) ≤ k := k.cast_nonneg
@@ -616,7 +616,7 @@ theorem _root_.MinimalityExtra.tetrahedronChainsExist : MinimalityExtra.Tetrahed
     rcases i with _ | _ | i
     · rw [p0]; refine ⟨by simp, fun _ => ?_⟩
       have := mul_pos (by linarith : (0 : ℝ) < k + 1) (by linarith : (0 : ℝ) < k + 2)
-      nlinarith
+      nlinarith only [hN, this]
     · rw [zero_add, p1]; exact ⟨fun _ => by ring, by simp⟩
     · rw [p2]
       have hin : (i : ℝ) + 3 ≤ n := by exact_mod_cast (by omega : i + 3 ≤ n)
@@ -625,7 +625,7 @@ theorem _root_.MinimalityExtra.tetrahedronChainsExist : MinimalityExtra.Tetrahed
         · ring
         · push_cast; ring
       · have := cons i k (by omega) (by omega)
-        nlinarith
+        nlinarith only [hin, this]
   · -- the face `0 (k+2) (k+3)`
     refine face _ 0 (k + 1) (k + 2) (-1) fun i hi => ?_
     rw [mem]
@@ -633,7 +633,7 @@ theorem _root_.MinimalityExtra.tetrahedronChainsExist : MinimalityExtra.Tetrahed
     · rw [p0]; exact ⟨fun _ => by ring, by simp⟩
     · rw [zero_add, p1]; refine ⟨by simp, fun _ => ?_⟩
       have := mul_pos (by linarith : (0 : ℝ) < n - (k + 1)) (by linarith : (0 : ℝ) < n - (k + 2))
-      nlinarith
+      nlinarith only [hN, this]
     · rw [p2]
       have hi0 : (0 : ℝ) ≤ i := i.cast_nonneg
       refine ⟨fun h => ?_, fun h => ?_⟩
@@ -641,7 +641,7 @@ theorem _root_.MinimalityExtra.tetrahedronChainsExist : MinimalityExtra.Tetrahed
         · ring
         · push_cast; ring
       · have := cons i k (by omega) (by omega)
-        nlinarith
+        nlinarith only [this]
   · -- `0 1 (k+3)`: this is the last tetrahedron
     have hkl : k + 4 = n := by
       by_contra hne
@@ -661,7 +661,7 @@ theorem _root_.MinimalityExtra.tetrahedronChainsExist : MinimalityExtra.Tetrahed
         push_cast; ring
       · have hik : (i : ℝ) ≤ k := by exact_mod_cast (by omega : i ≤ k)
         have := mul_pos (by linarith : (0 : ℝ) < n - (i + 1)) (by linarith : (0 : ℝ) < k + 2 - (i + 1))
-        nlinarith
+        nlinarith only [this]
   · -- `0 1 (k+2)`: this is the first tetrahedron
     have hk1 : k = 0 := by
       by_contra hne
@@ -681,7 +681,7 @@ theorem _root_.MinimalityExtra.tetrahedronChainsExist : MinimalityExtra.Tetrahed
         simp
       · have hi1 : (1 : ℝ) ≤ i := by exact_mod_cast (by omega : 1 ≤ i)
         have := mul_pos (by linarith : (0 : ℝ) < n - (i + 1)) (by linarith : (0 : ℝ) < i)
-        nlinarith
+        nlinarith only [hin, hi1, this]
 
 end Minimality.TriangularShadow
 

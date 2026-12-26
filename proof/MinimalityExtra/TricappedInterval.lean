@@ -157,7 +157,7 @@ theorem sums : (b i j * α - d i) + (b i j * β + b i k) < D d b i j k ∧ (b j 
   have h2 := h.d
   simp only [D]
   refine ⟨?_, by linarith, ?_⟩
-  · nlinarith [mul_pos H.ci.b0 (sub_pos.2 h1)]
+  · linarith only [mul_pos H.ci.b0 (sub_pos.2 h1)]
   · nlinarith [mul_pos H.ck.b1 (sub_pos.2 h1)]
 
 /-- The side `ik`. -/
@@ -195,14 +195,14 @@ theorem side_kp (Xi : b i j * α < d i) (Xj : d j * α < b j i) : Side x (view x
   have yA : (b i j * α - d i) * y = D d b i j k - (b i j * β + b i k) := by have := A.ne; rw [hy]; field_simp
   have y1 : y < 1 := by
     by_contra hn
-    nlinarith [mul_nonneg (neg_pos.2 A).le (sub_nonneg.2 (not_lt.1 hn))]
+    linarith only [s1, yA, mul_nonneg (neg_pos.2 A).le (sub_nonneg.2 (not_lt.1 hn))]
   obtain ⟨m, m0, mi, mk, mj, mp, mq, mr⟩ := H.form α β y 1
   have t1 := mul_pos h.a (sub_pos.2 y1)
   have t2 := mul_pos (sub_pos.2 Xj) (sub_pos.2 y1)
   have t3 := mul_pos (add_pos H.ck.b0 (mul_pos H.ck.b1 h.a)) (sub_pos.2 y1)
   refine side_of m0 mk ?_ (H.all ?_ ?_ ?_ ?_ ?_ ?_ ?_)
   · rw [yA] at mp
-    exact mul_left_cancel₀ H.ci.D0.ne' (by linarith)
+    exact mul_left_cancel₀ H.ci.D0.ne' (by linarith only [mp])
   all_goals intro h1 h2
   · simp
   · rw [mi]; exact y1
@@ -210,7 +210,7 @@ theorem side_kp (Xi : b i j * α < d i) (Xj : d j * α < b j i) : Side x (view x
   · exact absurd rfl h1
   · exact absurd rfl h2
   · exact lt_of H.cj.D0 mq (by linarith)
-  · exact lt_of H.ck.D0 mr (by linarith)
+  · exact lt_of H.ck.D0 mr (by linarith only [s3, t3])
 
 /-- The cap `p` is beyond the side `0k`: the side `p0`. The last assumption is that the caps `p` and `r` are not both in front of the hub. -/
 theorem side_p0 (Xi : b i j * α < d i) (Xj : d j * α < b j i) (Yj : d j * β < b j k)
@@ -226,8 +226,8 @@ theorem side_p0 (Xi : b i j * α < d i) (Xj : d j * α < b j i) (Yj : d j * β <
     exact (mul_eq_zero.1 this).resolve_left H.ci.D0.ne'
   all_goals intro h1 h2
   · exact absurd rfl h2
-  · rw [mi]; linarith
-  · rw [mj]; linarith
+  · rw [mi]; linarith only [B]
+  · rw [mj]; linarith only [t1, t2]
   · rw [mk]; linarith
   · exact absurd rfl h1
   · exact lt_of H.cj.D0 mq (by linarith)
@@ -266,7 +266,7 @@ theorem quad (H : Tent x d b i j k p q r) (hN : ¬ IsLocallyRupert (univ.image x
       ⟪x k - x 0, view x i j k α β⟫ ≤ ⟪x p - x 0, view x i j k α β⟫ := by
   have B := add_pos (mul_pos H.ci.b0 h.b) H.ci.b1
   have hc : (b i j * α - d i) * (b k j * β - d k) < (b i j * β + b i k) * (b k i + b k j * α) := by
-    nlinarith [mul_pos (sub_pos.2 h1) (sub_pos.2 h2), mul_pos B (add_pos H.ck.b0 (mul_pos H.ck.b1 h.a))]
+    linarith only [mul_pos (sub_pos.2 h1) (sub_pos.2 h2), mul_pos B (add_pos H.ck.b0 (mul_pos H.ck.b1 h.a))]
   have hO : HasOutline x (view x i j k α β) ![i, k, p, 0] := by
     refine ⟨H.view_ne α β, fun l => ?_⟩
     fin_cases l
@@ -328,13 +328,13 @@ theorem folds (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN : ¬ 
   have b1 := H.ci.b0
   have b2 := H.ck.b1
   have l1 : d i / b i j < b j i / d j := by rw [div_lt_div_iff₀ b1 d2]; linarith [H.ij]
-  have l2 : d k / b k j < b j k / d j := by rw [div_lt_div_iff₀ b2 d2]; linarith [H.jk]
+  have l2 : d k / b k j < b j k / d j := by rw [div_lt_div_iff₀ b2 d2]; linarith only [H.jk]
   have p1 : 0 < d i / b i j := by positivity
   have p2 : 0 < d k / b k j := by positivity
   have hU : 1 - 1 / d j < b j i / d j + b j k / d j := by
     have := H.cj.D0
     simp only [D] at this
-    rw [← add_div, sub_lt_iff_lt_add, ← add_div, one_lt_div d2]; linarith
+    rw [← add_div, sub_lt_iff_lt_add, ← add_div, one_lt_div d2]; linarith only [this]
   have hD : 1 - 1 / d j < 1 := by linarith [one_div_pos.2 d2]
   set L1 := d i / b i j
   set L2 := d k / b k j
@@ -346,26 +346,26 @@ theorem folds (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN : ¬ 
   have w : 0 < (U1 + U2) - (L1 + L2) := by linarith
   set t := (s - (L1 + L2)) / ((U1 + U2) - (L1 + L2)) with ht
   have t0 : 0 < t := div_pos (by linarith) w
-  have t1 : t < 1 := by rw [ht, div_lt_one w]; linarith
+  have t1 : t < 1 := by rw [ht, div_lt_one w]; linarith only [s2]
   have ts : t * ((U1 + U2) - (L1 + L2)) = s - (L1 + L2) := by rw [ht]; field_simp
   have m1 := mul_pos t0 (sub_pos.2 l1)
   have m2 := mul_pos t0 (sub_pos.2 l2)
   have m3 := mul_pos (sub_pos.2 t1) (sub_pos.2 l1)
   have m4 := mul_pos (sub_pos.2 t1) (sub_pos.2 l2)
-  have k1 : L1 < L1 + t * (U1 - L1) := by linarith
-  have k2 : L2 < L2 + t * (U2 - L2) := by linarith
-  have k3 : L1 + t * (U1 - L1) < U1 := by linarith
-  have k4 : L2 + t * (U2 - L2) < U2 := by linarith
-  have ks : L1 + t * (U1 - L1) + (L2 + t * (U2 - L2)) = s := by linarith
+  have k1 : L1 < L1 + t * (U1 - L1) := by linarith only [m1]
+  have k2 : L2 < L2 + t * (U2 - L2) := by linarith only [m2]
+  have k3 : L1 + t * (U1 - L1) < U1 := by linarith only [m3]
+  have k4 : L2 + t * (U2 - L2) < U2 := by linarith only [m4]
+  have ks : L1 + t * (U1 - L1) + (L2 + t * (U2 - L2)) = s := by linarith only [ts]
   generalize L1 + t * (U1 - L1) = α at *
   generalize L2 + t * (U2 - L2) = β at *
-  refine hN (triangle H hx (α := α) (β := β) ⟨by linarith, by linarith, by linarith, ?_⟩ ?_ ?_ ?_ ?_)
+  refine hN (triangle H hx (α := α) (β := β) ⟨by linarith only [p1, k1], by linarith only [p2, k2], by linarith, ?_⟩ ?_ ?_ ?_ ?_)
   · have e : 1 - α - β < 1 / d j := by linarith
     rw [lt_div_iff₀ d2] at e; linarith
   · rw [div_lt_iff₀ b1] at k1; linarith
   · rw [div_lt_iff₀ b2] at k2; linarith
   · rw [lt_div_iff₀ d2] at k3; linarith
-  · rw [lt_div_iff₀ d2] at k4; linarith
+  · rw [lt_div_iff₀ d2] at k4; linarith only [k4]
 
 /-- If `D j ≤ 1`, then `x` is locally Rupert. -/
 theorem one_lt_D (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN : ¬ IsLocallyRupert (univ.image x)) : 1 < D d b j i k := by

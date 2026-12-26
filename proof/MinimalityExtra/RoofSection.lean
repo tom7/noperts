@@ -114,7 +114,7 @@ theorem outline_side (h : LinearIndependent ℝ ![e, f, g]) (hr : 0 < r) (l0 : 1
   have z4 := mul_pos y0 (by linarith : 0 < r + L)
   refine outline_of h hX hY' _ ![2 - Y, -1, -1, Y] ![X, r + L, -(r + L), -X] ?_ ?_
   · intro i; fin_cases i <;> simp [hor, ver] <;> ring
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [hor, ver] <;> nlinarith
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [hor, ver] <;> linarith only [hX2, y0, hY, z3, z1, l0, hr, z4, z2]
 
 /-! ### The heights -/
 
@@ -135,7 +135,7 @@ theorem front (h : LinearIndependent ℝ ![e, f, g]) (hr : 0 < r) (hd : 0 < d) (
   · exfalso
     have p1 : ⟪e, u⟫ ≤ 0 := by linarith
     have p2 := mul_nonneg (by linarith : 0 ≤ r + L) (neg_nonneg.2 p1)
-    rcases le_total 0 ⟪f, u⟫ with p | p <;> nlinarith
+    rcases le_total 0 ⟪f, u⟫ with p | p <;> nlinarith only [q0, q1, hu, hs, k2, k4, p2, p]
 
 theorem side (h : LinearIndependent ℝ ![e, f, g]) (hr : 0 < r) (hd : 0 < d) (hN : ¬ IsLocallyRupert (univ.image (roof e f g r a b d)))
     (l0 : 1 < r + L) (l1 : r ≤ L) (hX2 : 2 < d * (L + a)) (y0 : 0 < d * (b + 0)) (hY : d * (b + 0) ≤ 1) :
@@ -184,7 +184,7 @@ theorem Shape.hb' (H : Shape r a b d) : 1 - r + |a| < b := by
     by_contra h
     have := mul_nonneg (by linarith [H.r3] : 0 ≤ r) (by linarith : 0 ≤ -(b - |a| + 1))
     linarith [H.hb]
-  nlinarith [H.hb, H.r1, H.r3, sq_nonneg (1 - r)]
+  nlinarith only [h1, H.hb, sq_nonneg (1 - r)]
 
 theorem Shape.neg (H : Shape r a b d) : Shape r (-a) b d := ⟨H.r0, H.r1, by rw [abs_neg]; exact H.hb, H.d0, H.d1⟩
 
@@ -217,7 +217,7 @@ theorem front_limits (h : LinearIndependent ℝ ![e, f, g]) (H : Shape r a b d) 
   have a0 := le_abs_self a
   have a1 := neg_abs_le a
   have K := fun ε (h0 : 0 < ε) (h1 : ε < b - |a| - (1 - r)) => front_products h H he hN (L := 1 - r + ε) (q := 0) (by linarith) (by linarith) (by linarith)
-    (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+    (by linarith only [h0]) (by linarith) (by linarith) (by linarith) (by linarith)
   have A1 := limit (φ := fun ε => ((1 - r + ε) + ⟪e, g⟫ + 0 * ⟪e, f⟫) - ((1 - r + ε) * ⟪e, f⟫ + 0 * ⟪f, f⟫ + ⟪f, g⟫)) (by fun_prop)
     (by linarith : 0 < b - |a| - (1 - r)) fun ε h0 h1 => (K ε h0 h1).1.1
   have A2 := limit (φ := fun ε => ((1 - r + ε) + ⟪e, g⟫ + 0 * ⟪e, f⟫) + ((1 - r + ε) * ⟪e, f⟫ + 0 * ⟪f, f⟫ + ⟪f, g⟫)) (by fun_prop)
@@ -238,12 +238,14 @@ theorem height_limits (h : LinearIndependent ℝ ![e, f, g]) (H : Shape r a b d)
   have c1 : c ≤ 1 := by rw [hc]; exact min_le_left _ _
   have c2 : c ≤ b - |a| - (1 - r) := by rw [hc]; exact min_le_right _ _
   have A3 := limit (φ := fun ε => ((2 - r - ε / 2) + ⟪e, g⟫ + (1 - ε) * ⟪e, f⟫) - ((2 - r - ε / 2) * ⟪e, f⟫ + (1 - ε) * ⟪f, f⟫ + ⟪f, g⟫)) (by fun_prop) c0
-    fun ε h0 h1 => (front_products h H he hN (L := 2 - r - ε / 2) (q := 1 - ε) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+    fun ε h0 h1 => (front_products h H he hN (L := 2 - r - ε / 2) (q := 1 - ε) (by linarith) (by linarith only [h0]) (by linarith)
+      (by linarith) (by linarith) (by linarith)
       (by linarith) (by linarith)).1.1
   have A5 := limit (φ := fun ε => (-(r * ((b + 1 - a - 2 * ε) + ⟪e, g⟫ + (1 - ε) * ⟪e, f⟫)) + ((b + 1 - a - 2 * ε) * ⟪e, g⟫ + (1 - ε) * ⟪f, g⟫ + ⟪g, g⟫)) -
       ((b + 1 - a - 2 * ε) * ⟪e, f⟫ + (1 - ε) * ⟪f, f⟫ + ⟪f, g⟫)) (by fun_prop) c0
-    fun ε h0 h1 => (front_products h H he hN (L := b + 1 - a - 2 * ε) (q := 1 - ε) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
-      (by linarith) (by linarith)).2
+    fun ε h0 h1 => (front_products h H he hN (L := b + 1 - a - 2 * ε) (q := 1 - ε) (by linarith only [c1, h0, h1]) (by linarith only [h0])
+      (by linarith only [a0, c2, h1]) (by linarith only [a0, c1, c2, h1]) (by linarith only [r1, a0, c1, c2, h1]) (by linarith)
+      (by linarith only [h0]) (by linarith only [r1, a0, a1, c1, c2, h0, h1])).2
   simp only [hD, hE] at A3 A5
   constructor <;> linarith
 
@@ -257,7 +259,7 @@ theorem side_limit (h : LinearIndependent ℝ ![e, f, g]) (H : Shape r a b d) (h
   obtain ⟨-, -, -, d0, d1⟩ := H
   have a2 := abs_nonneg a
   have y0 : 0 < d * (b + 0) := mul_pos d0 (by linarith)
-  have hY : d * (b + 0) ≤ 1 := (mul_le_mul_of_nonneg_left (by linarith) d0.le).trans d1
+  have hY : d * (b + 0) ≤ 1 := (mul_le_mul_of_nonneg_left (by linarith only [d0, d1, y0]) d0.le).trans d1
   have K : ∀ᶠ L : ℝ in atTop, (0 ≤ L * (2 * ⟪e, f⟫ - d * (a + b * ⟪e, f⟫ - ⟪e, g⟫)) + (2 * ⟪f, g⟫ - d * (a * ⟪e, g⟫ + b * ⟪f, g⟫ - ⟪g, g⟫))) ∧
       0 ≤ L * (-(d * (a + b * ⟪e, f⟫ - ⟪e, g⟫))) + (-(d * (a * ⟪e, g⟫ + b * ⟪f, g⟫ - ⟪g, g⟫))) := by
     filter_upwards [eventually_ge_atTop (1 : ℝ), pos_of_large d0 (d * a - 2), pos_of_large (sub_pos.2 hE) (r * ⟪e, g⟫ - ⟪g, g⟫)] with L l1 l2 l3
@@ -305,16 +307,17 @@ theorem metric (h : LinearIndependent ℝ ![e, f, g]) (H : Shape r a b d) (he : 
   simp only [inner_neg_left] at B'
   obtain ⟨s1, s2⟩ := B
   obtain ⟨s1', s2'⟩ := B'
-  have D0 : ⟪e, f⟫ = 0 := by linarith
+  have D0 : ⟪e, f⟫ = 0 := by linarith only [s1, s2, s1', s2']
   rw [D0] at p1 p2 p1' p2' s1 s2 s1' s2'
-  have E0 : d * (a - ⟪e, g⟫) = 0 := by linarith
+  have E0 : d * (a - ⟪e, g⟫) = 0 := by linarith only [s1, s1']
   have E1 : a - ⟪e, g⟫ = 0 := (mul_eq_zero.1 E0).resolve_left H.d0.ne'
   have E2 : ⟪e, g⟫ = a := by linarith
   have C := height_limits h H he hN D0 E2
   have C' := height_limits h' H.neg he' hN' (by rw [inner_neg_left, D0, neg_zero]) (by rw [inner_neg_left, E2])
   rw [E2] at p1 p2 p1' p2'
   refine ⟨D0, E2, ?_, ?_, ?_⟩
-  · rcases abs_cases a with ⟨h1, -⟩ | ⟨h1, -⟩ <;> rcases abs_cases ⟪f, g⟫ with ⟨h2, -⟩ | ⟨h2, -⟩ <;> rw [h1, h2] <;> linarith
+  · rcases abs_cases a with ⟨h1, -⟩ | ⟨h1, -⟩ <;> rcases abs_cases ⟪f, g⟫ with ⟨h2, -⟩ | ⟨h2, -⟩ <;> rw [h1, h2] <;> linarith only [p1',
+      p2', p1, p2]
   · rcases abs_cases a with ⟨h1, -⟩ | ⟨h1, -⟩ <;> rw [h1] <;> linarith
   · rcases abs_cases a with ⟨h1, -⟩ | ⟨h1, -⟩ <;> rw [h1] <;> linarith
 
@@ -391,7 +394,7 @@ theorem exists_axes {Z : ℝ} (he : ⟪e, e⟫ = 1) (hZ : 1 ≤ Z ^ 2) (hC : ⟪
   set S := √(K * Z ^ 2) with hSd
   have S2 : S ^ 2 = K * Z ^ 2 := Real.sq_sqrt hS.le
   have S0 : 0 < S := Real.sqrt_pos.2 hS
-  have SZ : Z ^ 2 ≤ S := by nlinarith
+  have SZ : Z ^ 2 ≤ S := by nlinarith only [hC, S2, S0]
   have S1 : 1 ≤ S := hZ.trans SZ
   set A : ℝ³ := S⁻¹ • (K • e - J • g) with hA
   have Ae : ⟪A, e⟫ = Z ^ 2 / S := by
@@ -403,13 +406,13 @@ theorem exists_axes {Z : ℝ} (he : ⟪e, e⟫ = 1) (hZ : 1 ≤ Z ^ 2) (hC : ⟪
   have AA : ⟪A, A⟫ = 1 := by
     have : ⟪A, A⟫ = S⁻¹ * (K * ⟪A, e⟫ - J * ⟪A, g⟫) := by
       conv_lhs => rw [hA, inner_smul_right, inner_sub_right, inner_smul_right, inner_smul_right]
-    rw [this, Ae, Ac]; field_simp; linarith
+    rw [this, Ae, Ac]; field_simp; linarith only [S2]
   obtain ⟨n, nn, nA, nc⟩ := exists_perp AA (by rw [← hK]; linarith) Ac
   have ne : ⟪n, e⟫ = 0 := by
     have : S * ⟪n, A⟫ = K * ⟪n, e⟫ - J * ⟪n, g⟫ := by
       rw [hA, inner_smul_right, inner_sub_right, inner_smul_right, inner_smul_right]; field_simp
     rw [nA, nc] at this
-    have : K * ⟪n, e⟫ = 0 := by linarith
+    have : K * ⟪n, e⟫ = 0 := by linarith only [this]
     exact (mul_eq_zero.1 this).resolve_left (by linarith)
   refine ⟨A, n, ⟨AA, nn, by rw [real_inner_comm]; exact nA⟩, ⟨Ac, nc⟩, ⟨?_, ?_⟩, ne, ?_, ?_⟩
   · rw [Ae]; positivity
@@ -429,30 +432,30 @@ theorem turned {B s c v p k Z : ℝ} (s0 : 0 < s) (c0 : 0 ≤ c) (s2 : s ^ 2 = (
     (hr : 866 / 1000 < r) (ha : 0 ≤ a) (ha1 : a ≤ 1 - r) (hB' : B ≤ 3 - 2 * r - 2 * a) (hp : |p| ≤ a * (1 - r)) (hZ : 0 < Z)
     (hZ2 : 1 + B + 9 / 5 * a < Z ^ 2) (hk : k * Z = a) :
     s < Z / 2 ∧ k * s ≤ a / 2 ∧ |s * p + c * v| < Z / 2 ∧ |c * p - s * v - k * (s * p + c * v)| < r := by
-  have hP : |p| ≤ 14 / 100 * a := hp.trans (by nlinarith)
+  have hP : |p| ≤ 14 / 100 * a := hp.trans (by nlinarith only [hr, ha])
   have P0 := abs_nonneg p
-  have k0 : 0 ≤ k := by by_contra h; nlinarith
-  have s1 : s < Z / 2 := by nlinarith
-  have s3 : s ≤ 1 := by nlinarith
-  have c3 : c ≤ 1 := by nlinarith
-  have ks : k * s ≤ a / 2 := by nlinarith
+  have k0 : 0 ≤ k := by by_contra h; nlinarith only [ha, hZ, hk, h]
+  have s1 : s < Z / 2 := by nlinarith only [s0, s2, ha, hZ, hZ2]
+  have s3 : s ≤ 1 := by nlinarith only [s0, s2, c2]
+  have c3 : c ≤ 1 := by nlinarith only [s0, c0, s2, c2]
+  have ks : k * s ≤ a / 2 := by nlinarith only [s0, ha, hZ, hk, s1]
   have hc : |c * v| ≤ s := by
     apply abs_le_of_sq_le_sq _ s0.le
     have := mul_le_mul_of_nonneg_left hv (sq_nonneg c)
     rw [mul_pow, s2]
     rw [c2] at this ⊢
-    nlinarith [sq_nonneg (1 - B)]
+    linarith only [this, sq_nonneg (1 - B)]
   have hs : |s * v| ≤ 3 / 16 + 25 / 48 * B := by
     rw [abs_le]
-    constructor <;> nlinarith [sq_nonneg (3 * s - 2 * v), sq_nonneg (3 * s + 2 * v)]
+    constructor <;> linarith only [s2, hv, sq_nonneg (3 * s - 2 * v), sq_nonneg (3 * s + 2 * v)]
   have hsp : |s * p| ≤ s * |p| := by rw [abs_mul, abs_of_pos s0]
   have hcp : |c * p| ≤ |p| := by rw [abs_mul, abs_of_nonneg c0]; exact mul_le_of_le_one_left P0 c3
-  have hx : |s * p + c * v| ≤ s * (1 + |p|) := by linarith [abs_add_le (s * p) (c * v)]
+  have hx : |s * p + c * v| ≤ s * (1 + |p|) := by linarith only [hc, hsp, abs_add_le (s * p) (c * v)]
   refine ⟨s1, ks, hx.trans_lt ?_, ?_⟩
   · apply lt_of_pow_lt_pow_left₀ 2 (by positivity)
     rw [mul_pow, s2]
-    have q1 : (1 + |p|) ^ 2 ≤ 1 + 3 / 10 * a := by nlinarith
-    have q2 := mul_le_mul_of_nonneg_left q1 (by linarith : 0 ≤ (1 + B) / 4)
+    have q1 : (1 + |p|) ^ 2 ≤ 1 + 3 / 10 * a := by nlinarith only [hr, ha, ha1, hp, hP, P0]
+    have q2 := mul_le_mul_of_nonneg_left q1 (by linarith only [hB] : 0 ≤ (1 + B) / 4)
     nlinarith
   · have y1 : |k * (s * p + c * v)| ≤ a / 2 * (1 + |p|) := by
       rw [abs_mul, abs_of_nonneg k0]
@@ -478,31 +481,31 @@ theorem isRupert_of_metric (h : LinearIndependent ℝ ![e, f, g]) (H : Shape r a
   have F0 := abs_nonneg ⟪f, g⟫
   have F1 := neg_abs_le ⟪f, g⟫
   have B0 := real_inner_self_nonneg (x := f)
-  have ba := mul_nonneg (by linarith : 0 ≤ b) ha
-  have ra := mul_nonneg (by linarith : 0 ≤ r - 866 / 1000) ha
+  have ba := mul_nonneg (by linarith only [ha, hb', r1] : 0 ≤ b) ha
+  have ra := mul_nonneg (by linarith only [r3] : 0 ≤ r - 866 / 1000) ha
   have hZ2 : 1 + ⟪f, f⟫ + 9 / 5 * a < ⟪g, g⟫ - a ^ 2 := by linarith
   set Z := √(⟪g, g⟫ - a ^ 2) with hZ
-  have Z2 : Z ^ 2 = ⟪g, g⟫ - a ^ 2 := Real.sq_sqrt (by linarith)
-  have Zp : 0 < Z := Real.sqrt_pos.2 (by linarith)
+  have Z2 : Z ^ 2 = ⟪g, g⟫ - a ^ 2 := Real.sq_sqrt (by linarith only [ha, h3, hb, B0, ba, ra])
+  have Zp : 0 < Z := Real.sqrt_pos.2 (by linarith only [ha, h3, hb, B0, ba, ra])
   rw [← Z2] at hZ2
   obtain ⟨A, N, ⟨AA, NN, AN⟩, ⟨Ag, Ng⟩, ⟨Ae0, Ae1⟩, Ne, Af, Nf⟩ := exists_axes (f := f) he (by linarith) (by rw [Z2, hE]; ring) hD
   rw [hE, abs_of_nonneg ha] at Af
-  obtain ⟨s, c, s0, c0, s2, c2⟩ := exists_angle B0 (by linarith)
+  obtain ⟨s, c, s0, c0, s2, c2⟩ := exists_angle B0 (by linarith only [ha, h1, h2, r3, F1])
   have hk : a / Z * Z = a := div_mul_cancel₀ _ Zp.ne'
-  obtain ⟨t1, t2, t3, t4⟩ := turned s0 c0 s2 c2 B0 Nf r3 ha (by linarith) (by linarith)
-    (Af.trans (mul_le_mul_of_nonneg_left (by linarith) ha)) Zp hZ2 hk
-  have cr : c < r := lt_of_pow_lt_pow_left₀ 2 (by linarith) (by linarith)
+  obtain ⟨t1, t2, t3, t4⟩ := turned s0 c0 s2 c2 B0 Nf r3 ha (by linarith only [h1, F0]) (by linarith only [h1, h2, F1])
+    (Af.trans (mul_le_mul_of_nonneg_left (by linarith only [ha, h1]) ha)) Zp hZ2 hk
+  have cr : c < r := lt_of_pow_lt_pow_left₀ 2 (by linarith only [r3]) (by linarith only [r2, B0, c2])
   have k0 : 0 ≤ a / Z := by positivity
   have NA : ⟪N, A⟫ = 0 := by rw [real_inner_comm]; exact AN
-  have sc : s * s + c * c = 1 := by linarith
+  have sc : s * s + c * c = 1 := by linarith only [s2, c2]
   obtain ⟨n₁, hn₁⟩ : ∃ n₁, n₁ = s • A + c • N := ⟨_, rfl⟩
   obtain ⟨n₀, hn₀⟩ : ∃ n₀, n₀ = c • A - s • N := ⟨_, rfl⟩
   have i1 : ∀ v, ⟪n₁, v⟫ = s * ⟪A, v⟫ + c * ⟪N, v⟫ := fun v => by rw [hn₁, inner_add_left, real_inner_smul_left, real_inner_smul_left]
   have i0 : ∀ v, ⟪n₀, v⟫ = c * ⟪A, v⟫ - s * ⟪N, v⟫ := fun v => by rw [hn₀, inner_sub_left, real_inner_smul_left, real_inner_smul_left]
   have hn : Orthonormal ℝ ![n₀, n₁] := by
     refine orthonormal_pair ?_ ?_ ?_
-    · rw [i0, hn₀]; simp only [inner_sub_right, inner_smul_right, AA, NN, AN, NA]; linarith
-    · rw [i1, hn₁]; simp only [inner_add_right, inner_smul_right, AA, NN, AN, NA]; linarith
+    · rw [i0, hn₀]; simp only [inner_sub_right, inner_smul_right, AA, NN, AN, NA]; linarith only [s2, c2]
+    · rw [i1, hn₁]; simp only [inner_add_right, inner_smul_right, AA, NN, AN, NA]; linarith only [s2, c2]
     · rw [i0, hn₁]; simp only [inner_add_right, inner_smul_right, AA, NN, AN, NA]; ring
   have w1 := shadow_lt (e := e) (f := f) (g := g) (n := n₁) (t := Z / 2) H (by rw [i1, Ag, Ng]; ring)
     (by rw [i1, Ne, mul_zero, add_zero, abs_of_nonneg (by positivity)]; exact (mul_le_of_le_one_right s0.le Ae1).trans_lt t1) (by rw [i1]; exact t3)
@@ -513,7 +516,8 @@ theorem isRupert_of_metric (h : LinearIndependent ℝ ![e, f, g]) (H : Shape r a
       have e1 : c * ⟪A, e⟫ - s * 0 - a / Z * (s * ⟪A, e⟫ + c * 0) = (c - a / Z * s) * ⟪A, e⟫ := by ring
       have x0 : 0 ≤ a / Z * s := mul_nonneg k0 s0.le
       rw [e1, abs_mul, abs_of_nonneg Ae0]
-      exact (mul_le_of_le_one_right (abs_nonneg _) Ae1).trans_lt (abs_lt.2 ⟨by linarith, by linarith⟩))
+      exact (mul_le_of_le_one_right (abs_nonneg _) Ae1).trans_lt (abs_lt.2 ⟨by linarith only [h1, r3, F0, c0, t2],
+        by linarith only [cr, x0]⟩))
     (by rw [inner_sub_left, real_inner_smul_left, i0, i1]; exact t4)
   have hm : ∀ i, roof e f g r a b d i ∈ convexHull ℝ ((univ.image (roof e f g r a b d) : Finset ℝ³) : Set ℝ³) :=
     fun i => subset_convexHull ℝ _ (mem_coe.2 (mem_image_of_mem _ (mem_univ i)))
@@ -526,12 +530,13 @@ theorem isRupert_of_metric (h : LinearIndependent ℝ ![e, f, g]) (H : Shape r a
   refine parallelogramSectionIsRupert _ ![n₀, n₁] ![e, Z⁻¹ • (g - a • e)] (-(r • e)) (2 * r) Z (a / Z) hn
     (orthonormal_pair he ?_ ?_) (interior_nonempty h) ?_ ?_ ?_ ?_ ?_ ?_
   · simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, inner_smul_right, he, hE, real_inner_comm e g]
-    have : ⟪g, g⟫ = Z ^ 2 + a ^ 2 := by linarith
+    have : ⟪g, g⟫ = Z ^ 2 + a ^ 2 := by linarith only [Z2]
     rw [this]; field_simp; ring
   · simp only [inner_sub_right, inner_smul_right, he, hE]; ring
-  · convert (convex_convexHull ℝ _) m0 m2 (by linarith : 0 ≤ (1 - r) / 2) (by linarith : 0 ≤ (1 + r) / 2) (by ring) using 1; module
+  · convert (convex_convexHull ℝ _) m0 m2 (by linarith only [r1] : 0 ≤ (1 - r) / 2) (by linarith only [r3] : 0 ≤ (1 + r) / 2) (by ring) using 1; module
   · simp only [Matrix.cons_val]
-    convert (convex_convexHull ℝ _) m0 m2 (by linarith : 0 ≤ (1 + r) / 2) (by linarith : 0 ≤ (1 - r) / 2) (by ring) using 1; module
+    convert (convex_convexHull ℝ _) m0 m2 (by linarith only [r3] : 0 ≤ (1 + r) / 2) (by linarith only [r1] : 0 ≤ (1 - r) / 2)
+      (by ring) using 1; module
   · simp only [Matrix.cons_val]; rw [hZc]; exact m3
   · simp only [Matrix.cons_val]; rw [hZc]; convert m4 using 1; module
   · simp only [mem_image, mem_univ, true_and, forall_exists_index, forall_apply_eq_imp_iff, Matrix.cons_val]

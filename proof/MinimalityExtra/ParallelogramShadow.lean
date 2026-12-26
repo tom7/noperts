@@ -343,14 +343,14 @@ theorem isRupert_of_signs {V : Finset ℝ³} {x y z w u : ℝ³} (hu : u = x + y
   · refine Or.inr ⟨z, hz, y, hy, w, hw, ⟪x - y, u⟫ / ⟪u, u⟫, ?_, ?_, ?_, ?_⟩
     · rw [hLv, vx, hd, inner_add_left]
       match_scalars <;> field_simp <;> ring
-    · rw [s3, s4, det3_corner]; linarith
-    · rw [side_eq rfl hD.ne' s3 (qy _), div_mul_cancel₀ _ hU]; linarith
-    · rw [side_eq rfl hD.ne' s4 (qy _), div_mul_cancel₀ _ hU]; linarith
+    · rw [s3, s4, det3_corner]; linarith only [hD]
+    · rw [side_eq rfl hD.ne' s3 (qy _), div_mul_cancel₀ _ hU]; linarith only [h1]
+    · rw [side_eq rfl hD.ne' s4 (qy _), div_mul_cancel₀ _ hU]; linarith only [h2]
   by_cases vy : v = y
   · refine Or.inr ⟨w, hw, x, hx, z, hz, -⟪x - y, u⟫ / ⟪u, u⟫, ?_, ?_, ?_, ?_⟩
     · rw [hLv, vy, hd, inner_add_left]
       match_scalars <;> field_simp <;> ring
-    · rw [s1, s2, det3_corner]; linarith
+    · rw [s1, s2, det3_corner]; linarith only [hD]
     · rw [side_eq rfl hD.ne' s1 (qx _), div_mul_cancel₀ _ hU]; linarith
     · rw [side_eq rfl hD.ne' s2 (qx _), div_mul_cancel₀ _ hU]; linarith
   by_cases vz : v = z
@@ -363,10 +363,10 @@ theorem isRupert_of_signs {V : Finset ℝ³} {x y z w u : ℝ³} (hu : u = x + y
       congr 2
       rw [he, inner_add_left]
       field_simp
-      linarith
-    · rw [s4, s1, det3_corner]; linarith
+      linarith only [hUe]
+    · rw [s4, s1, det3_corner]; linarith only [hD]
     · rw [side_eq rfl hD.ne' s4 (qw _), div_mul_cancel₀ _ hU]; linarith
-    · rw [side_eq rfl hD.ne' s1 (qw _), div_mul_cancel₀ _ hU]; linarith
+    · rw [side_eq rfl hD.ne' s1 (qw _), div_mul_cancel₀ _ hU]; linarith only [h4]
   by_cases vw : v = w
   · refine Or.inr ⟨x, hx, z, hz, y, hy, -⟪z - w, u⟫ / ⟪u, u⟫, ?_, ?_, ?_, ?_⟩
     · have e : (2 * ⟪w, u⟫ / ⟪u, u⟫) • u - w + (x + y - (⟪x + y, u⟫ / ⟪u, u⟫) • u) =
@@ -377,19 +377,19 @@ theorem isRupert_of_signs {V : Finset ℝ³} {x y z w u : ℝ³} (hu : u = x + y
       congr 2
       rw [he, inner_add_left]
       field_simp
-      linarith
+      linarith only [hUe]
     · rw [s2, s3, det3_corner]; linarith
     · rw [side_eq rfl hD.ne' s2 (qz _), div_mul_cancel₀ _ hU]; linarith
-    · rw [side_eq rfl hD.ne' s3 (qz _), div_mul_cancel₀ _ hU]; linarith
+    · rw [side_eq rfl hD.ne' s3 (qz _), div_mul_cancel₀ _ hU]; linarith only [h4]
   · obtain ⟨t, a, b, c, d, ha, hb, hc, hd', h5, h6⟩ := hV v hv vx vy vz vw
     rw [← hu] at h6
     refine Or.inl ⟨⟪x + y, u⟫ / ⟪u, u⟫ - 2 * ⟪v, u⟫ / ⟪u, u⟫ - (c + d) - t, ?_⟩
     have hsub : ({x, y, z, w} : Set ℝ³) ⊆ V := by
       rintro p (rfl | rfl | rfl | rfl) <;> assumption
     refine interior_mono (convexHull_mono hsub)
-      ((mem_interior_tetra hi _).2 ⟨b, a, d, c, hb, ha, hd', hc, by linarith, ?_⟩)
+      ((mem_interior_tetra hi _).2 ⟨b, a, d, c, hb, ha, hd', hc, by linarith only [h5], ?_⟩)
     have e : v = a • x + b • y + c • z + d • w - t • u := by rw [← h6]; abel
-    have e2 : a = 1 - b - c - d := by linarith
+    have e2 : a = 1 - b - c - d := by linarith only [h5]
     rw [hLv]
     generalize 2 * ⟪v, u⟫ / ⟪u, u⟫ = k1
     generalize ⟪x + y, u⟫ / ⟪u, u⟫ = k2
@@ -486,7 +486,7 @@ theorem centralNormal_side (h : Inside V x y z w) {l : ℝ} (h0 : 0 ≤ l) (h1 :
   have h4 := hu
   have h5 := hs
   simp only [inner_sub_right, inner_add_right] at h4 h5
-  have h6 : ⟪N, x⟫ < ⟪N, y⟫ := by nlinarith
+  have h6 : ⟪N, x⟫ < ⟪N, y⟫ := by nlinarith only [h0, h2, h3, h5]
   have h7 : ⟪N, z⟫ = ⟪N, y⟫ := by linarith
   have h8 : ⟪N, w⟫ = ⟪N, x⟫ := by linarith
   refine ⟨l • z + (1 - l) • y, hco (hc z (by simp)) (hc y (by simp)) h0 (by linarith) (by ring),
@@ -511,7 +511,7 @@ theorem solve_same {a b d e : ℝ} (h : 0 < d * e) : ∃ t : ℝ, 0 < a + d * t 
   · have e1 : a + d * (((|a| + 1) / d ^ 2 + (|b| + 1) / (d * e)) * d) = a + (|a| + 1) + d ^ 2 * ((|b| + 1) / (d * e)) := by
       field_simp; ring
     have : 0 ≤ d ^ 2 * ((|b| + 1) / (d * e)) := by positivity
-    rw [e1]; linarith [neg_abs_le a]
+    rw [e1]; linarith only [this, neg_abs_le a]
   · have e1 : b + e * (((|a| + 1) / d ^ 2 + (|b| + 1) / (d * e)) * d) =
         b + (|b| + 1) * ((d * e) / (d * e)) + (d * e) * ((|a| + 1) / d ^ 2) := by ring
     have : 0 ≤ (d * e) * ((|a| + 1) / d ^ 2) := by positivity
@@ -524,7 +524,7 @@ theorem solve_opposite {a b d e : ℝ} (h : d * e < 0) (hab : 0 < (b * d - a * e
   have hd2 : 0 < d ^ 2 := by positivity
   refine ⟨-(a / d + b / e) / 2, ?_, ?_⟩
   · have e1 : a + d * (-(a / d + b / e) / 2) = ((b * d - a * e) * d) / (2 * -(d * e)) := by field_simp; ring
-    rw [e1]; exact div_pos hab (by linarith)
+    rw [e1]; exact div_pos hab (by linarith only [h])
   · have e1 : b + e * (-(a / d + b / e) / 2) = ((b * d - a * e) * d) / (2 * d ^ 2) := by field_simp; ring
     rw [e1]; exact div_pos hab (by linarith)
 
@@ -532,7 +532,7 @@ theorem solve_left {a b e : ℝ} (ha : 0 < a) (he : e ≠ 0) : ∃ t : ℝ, 0 < 
   ⟨(1 - b) / e, by linarith, by rw [mul_div_cancel₀ _ he]; linarith⟩
 
 theorem solve_right {a b d : ℝ} (hb : 0 < b) (hd : d ≠ 0) : ∃ t : ℝ, 0 < a + d * t ∧ 0 < b + 0 * t :=
-  ⟨(1 - a) / d, by rw [mul_div_cancel₀ _ hd]; linarith, by linarith⟩
+  ⟨(1 - a) / d, by rw [mul_div_cancel₀ _ hd]; linarith, by linarith only [hb]⟩
 
 /-- The turn has the sign that a number asks for. -/
 theorem exists_turn_sign {c : ℝ} (hc : c ≠ 0) : ∃ r : ℝ, 0 < r * c := ⟨c, mul_self_pos.2 hc⟩
@@ -668,14 +668,14 @@ theorem isRupert_of_orientation (hx : x ∈ V) (hy : y ∈ V) (hz : z ∈ V) (hw
     have h6 : 0 ≤ ⟪u, u⟫ ^ 2 := sq_nonneg _
     have h7 : sc u (x - y) (z - w) * sc u (x - y) (z - w) ≤ sc u (x - y) (x - y) * sc u (z - w) (z - w) := by
       simp only [sc, h1, h2]
-      nlinarith [mul_le_mul_of_nonneg_left h5 h6]
+      linarith only [mul_le_mul_of_nonneg_left h5 h6]
     have h8 : 0 ≤ sc u (x - y) (x - y) := by
-      simp only [sc, h1]; nlinarith [mul_nonneg (real_inner_self_nonneg (x := u)) (real_inner_self_nonneg (x := x - y))]
+      simp only [sc, h1]; linarith only [mul_nonneg (real_inner_self_nonneg (x := u)) (real_inner_self_nonneg (x := x - y))]
     have h9 : 0 ≤ sc u (z - w) (z - w) := by
-      simp only [sc, h2]; nlinarith [mul_nonneg (real_inner_self_nonneg (x := u)) (real_inner_self_nonneg (x := z - w))]
+      simp only [sc, h2]; linarith only [mul_nonneg (real_inner_self_nonneg (x := u)) (real_inner_self_nonneg (x := z - w))]
     rcases le_total (sc u (x - y) (x - y)) (sc u (z - w) (z - w)) with h10 | h10
-    · nlinarith [mul_le_mul_of_nonneg_right h10 h9]
-    · nlinarith [mul_le_mul_of_nonneg_left h10 h8]
+    · linarith only [h4, h7, mul_le_mul_of_nonneg_right h10 h9]
+    · linarith only [h3, h7, mul_le_mul_of_nonneg_left h10 h8]
   have hpos : 0 < ⟪x - y, u⟫ * ⟪z - w, u⟫ → ⟪z - w, u⟫ * (sc u (x - y) (x - y) + sc u (x - y) (z - w)) -
       ⟪x - y, u⟫ * (sc u (x - y) (z - w) + sc u (z - w) (z - w)) ≠ 0 := by
     intro h1 h2
@@ -809,17 +809,18 @@ the midpoints of the sides are left. There the segment is not perpendicular to t
 theorem ex_arith {g k s : ℝ} (hs : s = (3 * g + k) ^ 2 + 9 * k ^ 2) (hs0 : 0 < s) (g1 : g ≤ 1 / 2) (g2 : -(1 / 2) ≤ g)
     (k1 : k ≤ 1 / 2) (k2 : -(1 / 2) ≤ k) (h1 : 9 * g + 3 * k ≤ s) (h2 : -s ≤ 9 * g + 3 * k) (h3 : 3 * g + 10 * k ≤ s)
     (h4 : -s ≤ 3 * g + 10 * k) : False := by
-  have a1 : 0 ≤ (1 / 2 - g) * (s + (9 * g + 3 * k)) := mul_nonneg (by linarith) (by linarith)
-  have a2 : 0 ≤ (1 / 2 + g) * (s - (9 * g + 3 * k)) := mul_nonneg (by linarith) (by linarith)
-  have a3 : 0 ≤ (1 / 2 - k) * (s + (3 * g + 10 * k)) := mul_nonneg (by linarith) (by linarith)
-  have a4 : 0 ≤ (1 / 2 + k) * (s - (3 * g + 10 * k)) := mul_nonneg (by linarith) (by linarith)
+  have a1 : 0 ≤ (1 / 2 - g) * (s + (9 * g + 3 * k)) := mul_nonneg (by linarith only [g1]) (by linarith only [h2])
+  have a2 : 0 ≤ (1 / 2 + g) * (s - (9 * g + 3 * k)) := mul_nonneg (by linarith only [g2]) (by linarith only [h1])
+  have a3 : 0 ≤ (1 / 2 - k) * (s + (3 * g + 10 * k)) := mul_nonneg (by linarith only [k1]) (by linarith only [h4])
+  have a4 : 0 ≤ (1 / 2 + k) * (s - (3 * g + 10 * k)) := mul_nonneg (by linarith only [k2]) (by linarith only [h3])
   have b : (1 / 2 - g) * (s + (9 * g + 3 * k)) + (1 / 2 + g) * (s - (9 * g + 3 * k)) +
       ((1 / 2 - k) * (s + (3 * g + 10 * k)) + (1 / 2 + k) * (s - (3 * g + 10 * k))) = 0 := by rw [hs]; ring
-  have b1 := mul_eq_zero.1 (show (1 / 2 - g) * (s + (9 * g + 3 * k)) = 0 by linarith)
-  have b2 := mul_eq_zero.1 (show (1 / 2 + g) * (s - (9 * g + 3 * k)) = 0 by linarith)
-  have b3 := mul_eq_zero.1 (show (1 / 2 - k) * (s + (3 * g + 10 * k)) = 0 by linarith)
-  have b4 := mul_eq_zero.1 (show (1 / 2 + k) * (s - (3 * g + 10 * k)) = 0 by linarith)
-  rcases b1 with b1 | b1 <;> rcases b2 with b2 | b2 <;> rcases b3 with b3 | b3 <;> rcases b4 with b4 | b4 <;> linarith
+  have b1 := mul_eq_zero.1 (show (1 / 2 - g) * (s + (9 * g + 3 * k)) = 0 by linarith only [hs, a1, a2, a3, a4])
+  have b2 := mul_eq_zero.1 (show (1 / 2 + g) * (s - (9 * g + 3 * k)) = 0 by linarith only [hs, a1, a2, a3, a4])
+  have b3 := mul_eq_zero.1 (show (1 / 2 - k) * (s + (3 * g + 10 * k)) = 0 by linarith only [hs, a1, a2, a3, a4])
+  have b4 := mul_eq_zero.1 (show (1 / 2 + k) * (s - (3 * g + 10 * k)) = 0 by linarith only [hs, a1, a2, a3, a4])
+  rcases b1 with b1 | b1 <;> rcases b2 with b2 | b2 <;> rcases b3 with b3 | b3 <;> rcases b4 with b4 | b4 <;> linarith only [b1, b2, g1,
+    h3, b3, h4, b4, h1, g2, hs0]
 
 theorem ex_no_normal : ¬ CentralNormal exV !₂[3, 0, 2] !₂[-3, 0, 0] !₂[1, 3, 0] !₂[-1, -3, -2] := by
   rintro ⟨a, ha, b, hb, hab, h1, ⟨t, h2⟩, h3⟩
@@ -831,24 +832,25 @@ theorem ex_no_normal : ¬ CentralNormal exV !₂[3, 0, 2] !₂[-3, 0, 0] !₂[1,
   have m0 := congrArg (· 0) h2
   have m1 := congrArg (· 1) h2
   simp [midpoint_eq_smul_add] at m0 m1
-  have e0 : b 0 = -a 0 := by linarith
-  have e1 : b 1 = -a 1 := by linarith
+  have e0 : b 0 = -a 0 := by linarith only [m0]
+  have e1 : b 1 = -a 1 := by linarith only [m1]
   have c1 := h3 !₂[3, 0, 2] (by simp [exV])
   have c2 := h3 !₂[1, 3, 0] (by simp [exV])
   simp [PiLp.inner_apply, Fin.sum_univ_three, e0, e1, e2] at c1 c2
   simp only [e0, e1, ← e2] at b1 b2 b3 b4
   have hs0 : 0 < a 0 ^ 2 + a 1 ^ 2 := by
     by_contra h0
-    have z0 : a 0 = 0 := by nlinarith [sq_nonneg (a 0), sq_nonneg (a 1)]
-    have z1 : a 1 = 0 := by nlinarith [sq_nonneg (a 0), sq_nonneg (a 1)]
+    have z0 : a 0 = 0 := by linarith only [c1, h0]
+    have z1 : a 1 = 0 := by linarith only [c1, c2, h0]
     apply hab
     ext i
     fin_cases i
     · simp [e0, z0]
     · simp [e1, z1]
     · exact e2
-  exact ex_arith (g := (a 0 - a 1 / 3) / 3) (k := a 1 / 3) (s := a 0 ^ 2 + a 1 ^ 2) (by ring) hs0 (by linarith)
-    (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+  exact ex_arith (g := (a 0 - a 1 / 3) / 3) (k := a 1 / 3) (s := a 0 ^ 2 + a 1 ^ 2) (by ring) hs0 (by linarith only [a2, b4])
+    (by linarith only [a4, b2]) (by linarith only [a1, b3]) (by linarith only [a3, b1]) (by linarith only [c1]) (by linarith only [c1])
+      (by linarith only [c2]) (by linarith only [c2])
 
 /-- **An integer solid with 7 vertices to which the theorem applies.** -/
 theorem parallelogramShadow_example : exV.card = 7 ∧ IsRupert exV :=

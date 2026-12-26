@@ -501,7 +501,7 @@ theorem Frame.expand {i j k : ℝ³} (f : Frame i j k) (x : ℝ³) : x = ⟪i, x
     rw [f.jk] at h3
     have n : ∀ v : ℝ³, ⟪v, v⟫ = 1 → ‖v‖ = 1 := fun v hv => by
       rw [real_inner_self_eq_norm_sq] at hv
-      nlinarith [norm_nonneg v]
+      nlinarith only [hv, norm_nonneg v]
     fin_cases a <;> fin_cases b <;> simp [n _ f.ii, n _ f.jj, n _ f.kk, f.ij, f.ik, f.jk, h1, h2, h3]
   let b := (basisOfOrthonormalOfCardEqFinrank on (by simp)).toOrthonormalBasis (by simpa using on)
   have hb : ∀ a, b a = ![i, j, k] a := fun a => by simp [b]
@@ -598,7 +598,7 @@ theorem of_rows {A B W : Finset ℝ³} {i j k a₁ a₂ b₂ : ℝ³} (f : Frame
       have h2 : a₂ = o + (a₂ - o) := by abel
       have h3 : b₂ = o + (b₂ - o) := by abel
       rw [h1, h2, h3, hx v, hx a₂, hx b₂, x₂, hA _ ha₂, hB _ hvB, hB _ (hWB hb₂), d1, ← hs, hu]
-      have h4 : ⟪i, v⟫ - X₀ = L * D - t := by linarith
+      have h4 : ⟪i, v⟫ - X₀ = L * D - t := by linarith only [hl]
       rw [h4, show ⟪i, b₂⟫ - X₀ = D - t by rw [hD]; ring]
       module
     rw [e]
@@ -663,7 +663,8 @@ theorem of_single {A B : Finset ℝ³} {i j k a₁ a₂ b₂ b₃ b' : ℝ³} (f
   obtain ⟨t, t0, tB', kA, kB⟩ := ((eventually_gt_atTop 0).and (((eventually_all_finset B).2 fun x _ => eventually_gt_atTop (-(⟪i, x⟫ - X₀))).and
     (evA.and evB))).exists
   refine of_rows (W := W) f (X₀ := X₀) (t := t) (s := s) (c := 1) (α := -(P / t)) (β := 1 / t) (T₁ := η / t) (T₂ := σ / t) hh hA hB ha₁ ha₂ ((bA _ ha₁).2.2.1 rfl)
-    ((bA _ ha₂).2.2.2 rfl) (by linarith) (filter_subset _ _) (mem_filter.2 ⟨hb₂, fun _ => x₂⟩) (by linarith [tB' _ hb₂]) (by linarith) ?_ ?_ ?_
+    ((bA _ ha₂).2.2.2 rfl) (by linarith) (filter_subset _ _) (mem_filter.2 ⟨hb₂, fun _ => x₂⟩) (by linarith [tB' _ hb₂])
+      (by linarith only []) ?_ ?_ ?_
   · intro x hx hxW
     simp only [hW, mem_filter, not_and, Classical.not_imp, not_lt] at hxW
     obtain ⟨c1, c2⟩ := hxW hx
@@ -713,26 +714,29 @@ theorem of_edges {A B : Finset ℝ³} {i j k a₁ a₂ b₂ b₄ : ℝ³} (f : F
     (fun h => sub_eq_zero.2 ((bA x hx).2.2.2 (h.trans hq.symm))) (by linarith) κ0 (by linarith) η0 (by linarith) (by rw [hη]; linarith)
   set W := B.filter fun x => ⟪j, x⟫ = ⟪j, b₂⟫ → X₀ < ⟪i, x⟫ with hW
   have evB := (eventually_all_finset W).2 fun x hx => edgeB (γ := γ) (η := η) (σ := σ) (s := s) (p := p) (q := q) (e := -⟪j, b₂⟫) (r := r) (c₂ := ⟪i, b₂⟫ - X₀)
-    (x₄ := ⟪i, b₄⟫ - X₀) (H := H) (X := ⟪i, x⟫ - X₀) (Y := ⟪j, x⟫) (by linarith) (by linarith) (by linarith)
-    (by linarith [(bB x (mem_filter.1 hx).1).1]) (bB x (mem_filter.1 hx).1).2 (fun h => sub_pos.2 ((mem_filter.1 hx).2 (by linarith)))
+    (x₄ := ⟪i, b₄⟫ - X₀) (H := H) (X := ⟪i, x⟫ - X₀) (Y := ⟪j, x⟫) (by linarith only [hq]) (by linarith) (by linarith)
+    (by linarith [(bB x (mem_filter.1 hx).1).1])
+      (bB x (mem_filter.1 hx).1).2 (fun h => sub_pos.2 ((mem_filter.1 hx).2 (by linarith only [h])))
     (by linarith) (by linarith)
   obtain ⟨t, t0, tB', kA, kB⟩ := ((eventually_gt_atTop 0).and (((eventually_all_finset B).2 fun x _ => eventually_gt_atTop (-(⟪i, x⟫ - X₀))).and
     (evA.and evB))).exists
   refine of_rows (W := W) f (X₀ := X₀) (t := t) (s := s) (c := γ / t) (α := -(1 / t)) (β := γ / t ^ 2) (T₁ := η / t) (T₂ := σ / t ^ 2) hh hA hB ha₁ ha₂
-    ((bA _ ha₁).2.2.1 rfl) ((bA _ ha₂).2.2.2 rfl) (by linarith) (filter_subset _ _) (mem_filter.2 ⟨hb₂, fun _ => x₂⟩) (by linarith [tB' _ hb₂]) (by linarith) ?_ ?_ ?_
+    ((bA _ ha₁).2.2.1 rfl) ((bA _ ha₂).2.2.2 rfl) (by linarith) (filter_subset _ _) (mem_filter.2 ⟨hb₂, fun _ => x₂⟩)
+      (by linarith only [x₂, t0]) (by linarith only []) ?_ ?_ ?_
   · intro x hx hxW
     simp only [hW, mem_filter, not_and, Classical.not_imp, not_lt] at hxW
     obtain ⟨c1, c2⟩ := hxW hx
-    exact ⟨c1, by linarith [tB' x hx], by linarith⟩
+    exact ⟨c1, by linarith only [tB' x hx], by linarith only [x₂, c2]⟩
   · intro x hx a b hab g1 g2
-    have := kA x hx a b hab (by have := g2 _ hb₂; rw [show ⟪j, b₂⟫ - s = -q by linarith] at this; linarith) (by linarith [g2 _ hb₄]) (by have := g1 _ ha₂; rw [(bA _ ha₂).2.2.2 rfl, hq] at this; linarith)
+    have := kA x hx a b hab (by have := g2 _ hb₂; rw [show ⟪j, b₂⟫ - s = -q by linarith only [hq]] at this; linarith)
+      (by linarith [g2 _ hb₄]) (by have := g1 _ ha₂; rw [(bA _ ha₂).2.2.2 rfl, hq] at this; linarith)
       (by have := g1 _ ha₁; rw [(bA _ ha₁).2.2.1 rfl] at this; linarith)
     refine neg_of_mul_neg_right (a := t ^ 2) (lt_of_eq_of_lt ?_ this) (pow_pos t0 2).le
     field_simp
     ring
   · intro x hx a b hab g1 g2
     have := kB x hx a b hab (by have := g1 _ ha₂; rw [(bA _ ha₂).2.2.2 rfl, hq] at this; linarith)
-      (by have := g1 _ ha₁; rw [(bA _ ha₁).2.2.1 rfl] at this; linarith) (by linarith [g2 _ hb₂]) (by linarith [g2 _ hb₄])
+      (by have := g1 _ ha₁; rw [(bA _ ha₁).2.2.1 rfl] at this; linarith) (by linarith only [g2 _ hb₂]) (by linarith [g2 _ hb₄])
     refine neg_of_mul_neg_right (a := t ^ 2) (lt_of_eq_of_lt ?_ this) (pow_pos t0 2).le
     field_simp
     ring

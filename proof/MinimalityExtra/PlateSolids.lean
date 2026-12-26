@@ -65,7 +65,7 @@ theorem isRupert_of_two_triangles (V : Finset ℝ³)
   have hD : 0 < D := by
     rcases eq_or_lt_of_le hD₀ with h0 | h0
     · rw [← h0] at h
-      nlinarith [mul_nonneg hw hδ0, mul_nonneg hH₀ hm]
+      linarith only [h, mul_nonneg hw hδ0, mul_nonneg hH₀ hm]
     · exact h0
   have hDδ : 0 < D + δ := by linarith
   set t := D / (D + δ) with ht
@@ -253,7 +253,7 @@ theorem isRupert_of_plate (V : Finset ℝ³)
       rw [hr]
       apply Real.le_sqrt_of_sq_le
       rw [sq_abs]
-      nlinarith [mul_le_mul hHm hHm hm (hm.trans hHm)]
+      linarith only [huv, mul_le_mul hHm hHm hm (hm.trans hHm)]
     calc w * (D + |⟪f, u - p⟫ - ⟪f, v - p⟫|) ≤ w * (D + r) :=
           mul_le_mul_of_nonneg_left (by linarith) hw
       _ < m * (D - m) := (lt_div_iff₀ hDr).1 h
@@ -340,17 +340,17 @@ theorem exists_width_le_mul_cos (P : Finset (ℝ × ℝ)) (hP : P.Nonempty) (k :
     simp only [hh, a1, b1] at i1
     simp only [hh, a2, b2] at i2
     have j1 : t1 * Real.sin (θ₁ - θ₂) ≤ 0 := by rw [Real.sin_sub]; linarith
-    have j2 : t2 * (-Real.sin (θ₁ - θ₂)) ≤ 0 := by rw [Real.sin_sub]; linarith
+    have j2 : t2 * (-Real.sin (θ₁ - θ₂)) ≤ 0 := by rw [Real.sin_sub]; linarith only [i2]
     have k1 : Real.sin (θ₁ - θ₂) ≤ 0 := by
       by_contra hc; exact absurd (mul_pos ht1 (not_le.1 hc)) (not_lt.2 j1)
     have k2 : -Real.sin (θ₁ - θ₂) ≤ 0 := by
       by_contra hc; exact absurd (mul_pos ht2 (not_le.1 hc)) (not_lt.2 j2)
-    linarith
+    linarith only [k1, k2]
   set c : ℝ × ℝ → ℝ := fun y => if hy : ∃ θ, Tie y θ then hy.choose else 0 with hc
   have hsum : ∑ _y ∈ P, 2 * β < Real.pi := by
     rw [sum_const, nsmul_eq_mul]
     have : (P.card : ℝ) ≤ k := by exact_mod_cast hk
-    nlinarith
+    nlinarith only [hβ, hkβ, this]
   obtain ⟨φ, hφ⟩ := FlatSolids.exists_angle P c (fun _ => β) (fun _ _ => hβ) hsum
   have hnotie : ∀ y ∈ P, ∀ θ, |θ - φ| ≤ β → ∀ n : ℤ, ¬ Tie y (θ + n * Real.pi) := by
     intro y hy θ hθ n hT
@@ -399,7 +399,7 @@ theorem exists_width_le_mul_cos (P : Finset (ℝ × ℝ)) (hP : P.Nonempty) (k :
       have e2 : y₂.2 = y₁.2 - t * Real.cos ψ := by
         rw [ht]; linear_combination (-(y₂.2 - y₁.2)) * hsc + Real.sin ψ * heq
       rcases lt_trichotomy t 0 with h0 | h0 | h0
-      · refine hnotie y₂ h₂ θ hθ n ⟨fun z hz => ?_, y₁, h₁, -t, by linarith, ?_, ?_⟩
+      · refine hnotie y₂ h₂ θ hθ n ⟨fun z hz => ?_, y₁, h₁, -t, by linarith only [h0], ?_, ?_⟩
         · rw [← hψ]; exact (hm1 z hz).trans (le_of_eq (by simp only [hh]; exact heq.symm))
         · rw [← hψ]; linear_combination -e1
         · rw [← hψ]; linear_combination -e2
@@ -431,9 +431,9 @@ theorem exists_width_le_mul_cos (P : Finset (ℝ × ℝ)) (hP : P.Nonempty) (k :
       · rw [hzy]
       · have : h z (θ + n * Real.pi) - h y (θ + n * Real.pi) ≤ G θ :=
           le_sup' (fun z => h z (θ + n * Real.pi) - h y (θ + n * Real.pi)) (mem_erase.2 ⟨hzy, hz⟩)
-        linarith
+        linarith only [h0, this]
     · have : G θ = h w (θ + n * Real.pi) - h y (θ + n * Real.pi) := hwe
-      linarith
+      linarith only [hne, h0, hwe]
   obtain ⟨y, hy, hymax⟩ := hconst 0
   obtain ⟨z, hz, hzmax⟩ := hconst 1
   have hbound : ∀ θ, |θ - φ| ≤ β →
@@ -453,7 +453,7 @@ theorem exists_width_le_mul_cos (P : Finset (ℝ × ℝ)) (hP : P.Nonempty) (k :
     have h2 : U ^ 2 + W ^ 2 = (y.1 - z.1) ^ 2 + (y.2 - z.2) ^ 2 := by
       rw [hU, hW]
       linear_combination ((y.1 - z.1) ^ 2 + (y.2 - z.2) ^ 2) * Real.sin_sq_add_cos_sq φ
-    exact le_of_sq_le_sq (by nlinarith [sq_nonneg W]) hD
+    exact le_of_sq_le_sq (by linarith only [h1, h2, sq_nonneg W]) hD
   have hcos : 0 ≤ Real.cos β :=
     Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [Real.pi_pos]) hβ2
   have hUc := mul_le_mul_of_nonneg_right hUD hcos
@@ -483,7 +483,7 @@ theorem plate_bound (ε s : ℝ) (hε : 0 < ε) (hs : 0 < s) (hR : 0 < s * (1 - 
   have hsq : Real.sqrt (1 - s ^ 2) < (s * (1 - s) - ε) / ε := by
     rw [Real.sqrt_lt' (div_pos hR hε), div_pow, lt_div_iff₀ (pow_pos hε 2)]
     have := mul_pos hs hcub
-    nlinarith
+    linarith only [this]
   rw [lt_div_iff₀ hε] at hsq
   linarith
 
@@ -491,23 +491,19 @@ theorem plate_bound (ε s : ℝ) (hε : 0 < ε) (hs : 0 < s) (hR : 0 < s * (1 - 
 theorem plate_seven_bound (s : ℝ) (h0 : 0.0417 ≤ s) (h1 : s ≤ 0.975) :
     0.019905 * (1 + Real.sqrt (1 - s ^ 2)) < s * (1 - s) :=
   plate_bound 0.019905 s (by norm_num) (by linarith)
-    (by nlinarith [mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 h1)]) (by
+    (by linarith only [h1, mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 h1)]) (by
       rcases le_total s 0.5 with h | h
-      · nlinarith [mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 h),
-          mul_nonneg (mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 h)) (show 0 ≤ s by linarith)]
-      · nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h),
-          mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h)) (show 0 ≤ s by linarith)])
+      · nlinarith only [h0, h1, h, mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 h)]
+      · nlinarith only [h1, mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h)])
 
 /-- The same for five points: `s` is between `0.076` and `0.9517`. -/
 theorem plate_five_bound (s : ℝ) (h0 : 0.076 ≤ s) (h1 : s ≤ 0.9517) :
     0.03503 * (1 + Real.sqrt (1 - s ^ 2)) < s * (1 - s) :=
   plate_bound 0.03503 s (by norm_num) (by linarith)
-    (by nlinarith [mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 h1)]) (by
+    (by linarith only [h1, mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 h1)]) (by
       rcases le_total s 0.5 with h | h
-      · nlinarith [mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 h),
-          mul_nonneg (mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 h)) (show 0 ≤ s by linarith)]
-      · nlinarith [mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h),
-          mul_nonneg (mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h)) (show 0 ≤ s by linarith)])
+      · nlinarith only [h0, h1, h, mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 h)]
+      · nlinarith only [h1, mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 h)])
 
 /-- **Flat solids whose shadow has few points.**  `d` is the diameter.  The solid is within `ρ d` in
 the direction `n`, its width is at least `s₀ d` in every direction across `n`, and its vertices have
@@ -557,7 +553,7 @@ theorem isRupert_of_flat_shadow (V : Finset ℝ³)
     nlinarith [sq_nonneg ⟪n, q - p⟫]
   set D := Real.sqrt (‖q - p‖ ^ 2 - ⟪n, q - p⟫ ^ 2) with hDdef
   have hd2 : (κ * d) ^ 2 ≤ d ^ 2 - (ρ * d) ^ 2 := by
-    nlinarith [mul_le_mul_of_nonneg_right hρκ (sq_nonneg d)]
+    linarith only [mul_le_mul_of_nonneg_right hρκ (sq_nonneg d)]
   have hDsq : ‖q - p‖ ^ 2 - ⟪n, q - p⟫ ^ 2 = D ^ 2 := by
     rw [hDdef, Real.sq_sqrt]; linarith [sq_nonneg (κ * d)]
   have hDlo : κ * d ≤ D := by
@@ -681,7 +677,7 @@ theorem isRupert_of_flat_shadow (V : Finset ℝ³)
     have hε : 0 ≤ ε := by
       by_contra h
       have := mul_neg_of_neg_of_pos (not_le.1 h) hκ
-      linarith
+      linarith only [hρ, hρε, this]
     have hw : ρ * d ≤ ε * D := by
       have h1 := mul_le_mul_of_nonneg_right hρε hd0.le
       have h2 := mul_le_mul_of_nonneg_left hDlo hε

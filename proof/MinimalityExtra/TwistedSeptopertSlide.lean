@@ -72,7 +72,7 @@ theorem hasInwardMotion_of_slide {V : Finset ℝ³} {o d u u' v t p₁ p₂ p₃
       have h1 := le_of_mem_convexHull hy hmax
       have h2 : ⟪z.2, y - x⟫ = s * ⟪z.2, d⟫ := by rw [hs, real_inner_smul_right]
       rw [inner_sub_right, hnv z hw] at h2
-      nlinarith
+      nlinarith only [hz, h0, h1, h2]
     · refine (pos (fun z => ⟪x - o, d + z.1 • v⟫ * ⟪z.2, u + z.1 • u'⟫ +
         (ρ + z.1 * ρ') * ⟪z.2, Minimality.cross d (x - o)⟫ + z.1 * ⟪z.2, t⟫) (by fun_prop) ?_).mono fun z hz _ _ _ => hz
       rw [ex] at hlt
@@ -247,7 +247,7 @@ theorem cornerSide {L k a Δ D G : ℝ} (hL : 0 < L) (hk : 0 < k) (hΔ : 0 < Δ)
         have h4 : D * (-s / (2 * D)) = -s / 2 := by field_simp
         linear_combination (-D) * hy - h4 + hs
       field_simp
-      linarith
+      linarith only [h3]
     obtain ⟨η, ⟨r₁, r₂⟩, η0⟩ := (((eventually_pos (F := fun η => s / (2 * D) - η * (x * k - z * a)) (by fun_prop)
       (by simp; positivity)).and (eventually_pos (F := fun η => s / (2 * Δ) - η * (x * k - z * a)) (by fun_prop)
       (by simp; positivity))).and (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
@@ -255,9 +255,9 @@ theorem cornerSide {L k a Δ D G : ℝ} (hL : 0 < L) (hk : 0 < k) (hΔ : 0 < Δ)
       by ring, by ring, ?_, ?_, ?_, ?_⟩
     · linear_combination (-(ε * k)) * hW
     · linear_combination (ε * a) * hW
-    · refine lt_of_eq_of_lt (b := -(s / (2 * D) - η * (x * k - z * a))) ?_ (by linarith)
+    · refine lt_of_eq_of_lt (b := -(s / (2 * D) - η * (x * k - z * a))) ?_ (by linarith only [r₁])
       linear_combination hy - hb₁
-    · refine lt_of_eq_of_lt (b := -(s / (2 * Δ) - η * (x * k - z * a))) ?_ (by linarith)
+    · refine lt_of_eq_of_lt (b := -(s / (2 * Δ) - η * (x * k - z * a))) ?_ (by linarith only [r₂])
       linear_combination hy₂ - hb₂
   · obtain ⟨W, hW'⟩ : ∃ W, W = Δ * (L * a + (a ^ 2 + k ^ 2)) + D * (L * a) := ⟨_, rfl⟩
     rw [← hW'] at hW
@@ -441,7 +441,7 @@ theorem hideB₃ (S : Level V c e f d l h k p q m E D₁ D₂ D₃) :
     (convex_convexHull ℝ _) (subset_convexHull ℝ _ S.hB₁) (subset_convexHull ℝ _ S.hB₂) ha.le hb.le hab,
     (q - m) / (p + q) * D₁ + (m + p) / (p + q) * D₂ + D₃, by positivity, ?_⟩
   have e1 : m = -p + (m + p) / (p + q) * (p + q) := by field_simp; ring
-  have e2 : (q - m) / (p + q) = 1 - (m + p) / (p + q) := by linarith
+  have e2 : (q - m) / (p + q) = 1 - (m + p) / (p + q) := by linarith only [hab]
   rw [e2]
   generalize (m + p) / (p + q) = t at e1
   rw [e1]
@@ -465,7 +465,7 @@ theorem of_motion (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hq : h * (
   have k0 := S.k0
   have E0 := S.E0
   have pq : 0 < p + q := by linarith [S.pm, S.mq]
-  have cA : 0 < (1 / 2 - p) * h - -k * (1 / 2) := by linarith [S.face]
+  have cA : 0 < (1 / 2 - p) * h - -k * (1 / 2) := by linarith only [S.face]
   have haV : pt c e f d (-1 / 2) a 0 ∈ V := by
     rcases ha with ⟨rfl, -⟩ | ⟨rfl, -⟩
     exacts [S.hA₃, S.hA₂]
@@ -498,10 +498,10 @@ theorem of_motion (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hq : h * (
     rw [inner_pt hnd, inner_pt hnd] at o1 o2
     rw [iv]
     rcases ha with ⟨rfl, hc⟩ | ⟨rfl, hc⟩
-    · have := neg_of_cone hne (by linarith) (by linarith) hc.1 hc.2 cA
-      exact mul_neg_of_pos_of_neg (by linarith) this
-    · have := neg_of_cone hne (by linarith) (by linarith) hc.1 hc.2 cA
-      exact mul_neg_of_neg_of_pos (by linarith) (by linarith)
+    · have := neg_of_cone hne (by linarith only [o2]) (by linarith only [o1]) hc.1 hc.2 cA
+      exact mul_neg_of_pos_of_neg (by linarith only [E0]) this
+    · have := neg_of_cone hne (by linarith only [o2]) (by linarith only [o1]) hc.1 hc.2 cA
+      exact mul_neg_of_neg_of_pos (by linarith only [E0]) (by linarith only [this])
   have hx' : x = pt c e f d 0 0 h ∨ x = pt c e f d 1 0 0 ∨ x = pt c e f d (-1 / 2) a 0 ∨
       x = pt c e f d (-1 / 2) (-a) 0 ∨ x = pt c e f d (-p) D₁ (-k) ∨ x = pt c e f d q D₂ (-k) ∨
       x = pt c e f d m (-D₃) (-k) := by
@@ -509,7 +509,7 @@ theorem of_motion (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hq : h * (
     · have := S.cover x hx; tauto
     · rw [neg_neg]; exact S.cover x hx
   rcases hx' with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact Or.inr (F.corner hne hnd haV S.hA₁ hmax (by linarith) hO)
+  · exact Or.inr (F.corner hne hnd haV S.hA₁ hmax (by linarith only [h0]) hO)
   · exact Or.inr (F.corner hne hnd S.hO S.hB₂ hmax (by linarith) hA₁)
   · exact Or.inr (F.corner hne hnd S.hB₁ S.hO hmax (by linarith) hA)
   · exact Or.inl (hide _ rfl hmax)
@@ -528,17 +528,17 @@ theorem of_motion (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hq : h * (
       apply le_antisymm
       · by_contra hc
         push Not at hc
-        linarith [mul_pos (sub_pos.2 h2) hc]
+        linarith only [o5, mul_pos (sub_pos.2 h2) hc]
       · by_contra hc
         push Not at hc
-        linarith [mul_neg_of_pos_of_neg (show 0 < m + p by linarith) hc]
+        linarith only [o4, mul_neg_of_pos_of_neg (show 0 < m + p by linarith only [h1]) hc]
     have hZ : ⟪n, f⟫ ≠ 0 := hne.resolve_left (not_not.2 hX)
     rw [hX] at o1
     rw [iv, hX, mul_zero, zero_add]
     refine mul_neg_of_pos_of_neg hv (lt_of_le_of_ne ?_ hZ)
     by_contra hc
     push Not at hc
-    linarith [mul_pos (add_pos h0 k0) hc]
+    linarith only [o1, mul_pos (add_pos h0 k0) hc]
 
 /-! ### The cases -/
 
@@ -629,58 +629,58 @@ theorem parallel (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hp : 1 / 2 
   have D₁0 := S.D₁0
   have D₂0 := S.D₂0
   have hf := S.face
-  obtain rfl : p = 3 / 2 - q := by linarith
-  have q1 : 0 < 1 - q := by linarith
+  obtain rfl : p = 3 / 2 - q := by linarith only [hP]
+  have q1 : 0 < 1 - q := by linarith only [hp]
   obtain ⟨y, y0, y1⟩ : ∃ y, 0 < y ∧ y < min D₁ (min D₂ (E * D₂ / (E + D₁))) :=
     exists_between (lt_min D₁0 (lt_min D₂0 (by positivity)))
   obtain ⟨y1, y2, y3⟩ : y < D₁ ∧ y < D₂ ∧ y < E * D₂ / (E + D₁) := by simpa using y1
-  rw [lt_div_iff₀ (by linarith)] at y3
+  rw [lt_div_iff₀ (by linarith only [E0, y0, y1])] at y3
   have hL : 0 < (1 - q) ^ 2 + k ^ 2 := by positivity
   obtain ⟨H, hH⟩ : ∃ H, H = ((1 - q) ^ 2 + k ^ 2) * (q - 1) * (y * (E + D₁ - D₂) - E * D₂) +
     3 / 2 * (q - 1) ^ 2 * (D₂ * (E + D₁)) := ⟨_, rfl⟩
   have H0 : 0 < H := by
-    have h1 : 0 < E * D₂ - y * (E + D₁ - D₂) := by linarith [mul_pos y0 D₂0]
+    have h1 : 0 < E * D₂ - y * (E + D₁ - D₂) := by linarith only [y3, mul_pos y0 D₂0]
     have h2 := mul_pos (mul_pos hL q1) h1
     have h3 : 0 < 3 / 2 * (q - 1) ^ 2 * (D₂ * (E + D₁)) := by
-      have : q - 1 ≠ 0 := by linarith
+      have : q - 1 ≠ 0 := by linarith only [q1]
       positivity
-    rw [hH]; linarith
+    rw [hH]; linarith only [h2, h3]
   obtain ⟨T, hT⟩ : ∃ T, T * k = -H / 2 - (y * D₂ * ((1 - q) ^ 2 + k ^ 2) * (q - 1) -
       y * ((q - 1) * (E + D₁ + D₂)) * ((1 - q) ^ 2 + k ^ 2) - (q - 1) * D₂ * (E + D₁) * (q - 1)) :=
     ⟨_, div_mul_cancel₀ _ k0.ne'⟩
-  have hv := S.of_motion (a := -E) (by linarith [mul_pos h0 q1])
+  have hv := S.of_motion (a := -E) (by linarith only [k0, mul_pos h0 q1])
     { X₀ := 0, D₀ := y, Z₀ := 0, u₁ := 1 - q, u₂ := k, ρ := 0, v₁ := 0, v₂ := (1 - q) ^ 2 + k ^ 2,
       u₁' := (q - 1) * (E + D₁ + D₂) * k, u₂' := (q - 1) * (E + D₁ + D₂) * (q - 1),
       ρ' := -((q - 1) * D₂ * (E + D₁)), t₁ := T, t₂ := 0 }
   have g1 := mul_pos hL q1
   refine hv hL (Or.inr ⟨rfl, ?_, ?_⟩) ?_ ?_ ?_ ?_ ?_ <;> clear hv
-  · dsimp only; linarith
-  · dsimp only; linarith
+  · dsimp only; linarith only [g1]
+  · dsimp only; linarith only [hL]
   · left
     corner_simp
-    have := mul_pos y0 (show 0 < h + k - 2 * h * (3 / 2 - q) by linarith)
+    have := mul_pos y0 (show 0 < h + k - 2 * h * (3 / 2 - q) by linarith only [hf])
     have := mul_pos y0 (mul_pos h0 q1)
     have := mul_pos y0 k0
     constructor <;> linarith
   · refine Or.inr (Or.inr (Or.inr ⟨y, y0, ?_, ?_, ?_⟩)) <;> corner_simp
     · ring
     · ring
-    · refine lt_of_eq_of_lt (b := -H / 2) ?_ (by linarith)
+    · refine lt_of_eq_of_lt (b := -H / 2) ?_ (by linarith only [H0])
       linear_combination hT
-  · refine Or.inr (Or.inr (Or.inl ⟨E + y, by linarith, ?_, ?_, ?_⟩)) <;> corner_simp
+  · refine Or.inr (Or.inr (Or.inl ⟨E + y, by linarith only [E0, y0], ?_, ?_, ?_⟩)) <;> corner_simp
     · ring
     · ring
-    · refine lt_of_eq_of_lt (b := -H / 2) ?_ (by linarith)
+    · refine lt_of_eq_of_lt (b := -H / 2) ?_ (by linarith only [H0])
       linear_combination -hT + hH
-  · refine Or.inr (Or.inr (Or.inr ⟨D₁ - y, by linarith, ?_, ?_, ?_⟩)) <;> corner_simp
+  · refine Or.inr (Or.inr (Or.inr ⟨D₁ - y, by linarith only [y1], ?_, ?_, ?_⟩)) <;> corner_simp
     · ring
     · ring
-    · refine lt_of_eq_of_lt (b := -H / 2) ?_ (by linarith)
+    · refine lt_of_eq_of_lt (b := -H / 2) ?_ (by linarith only [H0])
       linear_combination -hT + hH
-  · refine Or.inr (Or.inr (Or.inl ⟨D₂ - y, by linarith, ?_, ?_, ?_⟩)) <;> corner_simp
+  · refine Or.inr (Or.inr (Or.inl ⟨D₂ - y, by linarith only [y2], ?_, ?_, ?_⟩)) <;> corner_simp
     · ring
     · ring
-    · refine lt_of_eq_of_lt (b := -H / 2) ?_ (by linarith)
+    · refine lt_of_eq_of_lt (b := -H / 2) ?_ (by linarith only [H0])
       linear_combination hT
 
 /-- **`B₁` and `B₂` have the same depth.** They rest, the other points move down in a direction between those of the sides `A B₁` and `B₂ A₁`. The
@@ -694,7 +694,7 @@ theorem sameDepth (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hp : 1 / 2
   have hf := S.face
   subst hD
   have G0 : 0 < ⟪e, e⟫ / ⟪d, d⟫ := div_pos S.frame.ee (real_inner_self_pos.2 S.frame.hd)
-  obtain ⟨x, hx, x2⟩ : ∃ x, max 0 (1 - q) < x ∧ x < p - 1 / 2 := exists_between (max_lt (by linarith) (by linarith))
+  obtain ⟨x, hx, x2⟩ : ∃ x, max 0 (1 - q) < x ∧ x < p - 1 / 2 := exists_between (max_lt (by linarith only [hp]) (by linarith))
   obtain ⟨x0, x1⟩ := max_lt_iff.1 hx
   have hv := S.of_motion (a := -E) hq
   generalize ⟪e, e⟫ / ⟪d, d⟫ = G at hv G0
@@ -705,38 +705,38 @@ theorem sameDepth (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hp : 1 / 2
   have η0 : 0 < η := by
     by_contra hc
     push Not at hc
-    linarith [mul_nonneg (neg_nonneg.2 hc) pq1.le]
+    linarith only [hη, hGx, mul_nonneg (neg_nonneg.2 hc) pq1.le]
   have ηk := mul_pos η0 k0
-  have j1 : 0 < k / 2 - h * x := by linarith [mul_pos h0 (sub_pos.2 x2)]
+  have j1 : 0 < k / 2 - h * x := by linarith only [hf, mul_pos h0 (sub_pos.2 x2)]
   have j2 : 0 < h * x + k := by positivity
-  have j3 : 0 < k * (x + q - 1) := mul_pos k0 (by linarith)
-  have j4 : 0 < k * (p - 1 / 2 - x) := mul_pos k0 (by linarith)
+  have j3 : 0 < k * (x + q - 1) := mul_pos k0 (by linarith only [x1])
+  have j4 : 0 < k * (p - 1 / 2 - x) := mul_pos k0 (by linarith only [x2])
   replace hv := hv
     { X₀ := -p, D₀ := D₂, Z₀ := -k, u₁ := x, u₂ := k, ρ := 0, v₁ := -1, v₂ := 1,
       u₁' := 0, u₂' := 0, ρ' := G * k, t₁ := η * p, t₂ := η * k }
   refine hv one_pos (Or.inr ⟨rfl, ?_, ?_⟩) ?_ ?_ ?_ ?_ ?_ <;> clear hv
-  · dsimp only; linarith
-  · dsimp only; linarith
+  · dsimp only; linarith only [k0, x2, x0]
+  · dsimp only; linarith only [h0]
   · left
     corner_simp
     constructor <;> linarith [mul_pos D₁0 j1, mul_pos D₁0 j2]
   · left
     corner_simp
-    constructor <;> linarith [mul_pos D₁0 j3, mul_pos D₁0 j2]
+    constructor <;> linarith only [mul_pos D₁0 j3, mul_pos D₁0 j2]
   · left
     corner_simp
     constructor <;> linarith [mul_pos (add_pos E0 D₁0) j4, mul_pos (add_pos E0 D₁0) j1]
   · right; left
     corner_simp
     refine ⟨by ring, by ring, ?_, ?_⟩
-    · linarith [mul_pos pq ηk]
-    · linarith
+    · linarith only [mul_pos pq ηk]
+    · linarith only [ηk]
   · right; left
     corner_simp
     refine ⟨by ring, by ring, ?_, ?_⟩
     · refine lt_of_lt_of_eq (mul_pos k0 (half_pos hGx)) ?_
       linear_combination k * hη
-    · linarith [mul_pos pq ηk]
+    · linarith only [mul_pos pq ηk]
 
 /-- **`B₂` is higher than `B₁`.** `B₁` rests, and the side `B₂ A₁` slides along itself. -/
 theorem higher₂ (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hp : 1 / 2 < p) (hq : h * (q - 1) < k)
@@ -749,22 +749,22 @@ theorem higher₂ (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hp : 1 / 2
   have G0 : 0 < ⟪e, e⟫ / ⟪d, d⟫ := div_pos S.frame.ee (real_inner_self_pos.2 S.frame.hd)
   have hv := S.of_motion (a := -E) hq
   generalize ⟪e, e⟫ / ⟪d, d⟫ = G at hv G0
-  have pq : 0 < p + q := by linarith
-  have j1 : 0 < k / 2 - h * (1 - q) := by linarith [mul_pos h0 (sub_pos.2 hP)]
-  have j2 : 0 < h * (1 - q) + k := by linarith
+  have pq : 0 < p + q := by linarith only [hP]
+  have j1 : 0 < k / 2 - h * (1 - q) := by linarith only [hf, mul_pos h0 (sub_pos.2 hP)]
+  have j2 : 0 < h * (1 - q) + k := by linarith only [hq]
   have j4 : 0 < k * (p + q - 3 / 2) := mul_pos k0 (by linarith)
   have P₁ := eventually_pos_of_continuous (x := (1 - q, k, (0 : ℝ))) (F := fun y : ℝ × ℝ × ℝ =>
     -1 / 2 * (-D₁ * y.2.1 + y.2.2 * p) + h * (-D₁ * y.1 - y.2.2 * (h + k))) (by fun_prop)
-    (by dsimp only; linarith [mul_pos D₁0 j1])
+    (by dsimp only; linarith only [mul_pos D₁0 j1])
   have P₂ := eventually_pos_of_continuous (x := (1 - q, k, (0 : ℝ))) (F := fun y : ℝ × ℝ × ℝ =>
     (-D₁ * y.1 - y.2.2 * (h + k)) * -h - (-D₁ * y.2.1 + y.2.2 * p)) (by fun_prop)
-    (by dsimp only; linarith [mul_pos D₁0 j2])
+    (by dsimp only; linarith only [mul_pos D₁0 j2])
   have P₃ := eventually_pos_of_continuous (x := (1 - q, k, (0 : ℝ))) (F := fun y : ℝ × ℝ × ℝ =>
     (1 / 2 - p) * (-(E + D₁) * y.2.1 + y.2.2 * (p - 1 / 2)) + k * (-(E + D₁) * y.1 - y.2.2 * k)) (by fun_prop)
-    (by dsimp only; linarith [mul_pos (add_pos E0 D₁0) j4])
+    (by dsimp only; linarith only [mul_pos (add_pos E0 D₁0) j4])
   have P₄ := eventually_pos_of_continuous (x := (1 - q, k, (0 : ℝ))) (F := fun y : ℝ × ℝ × ℝ =>
     (-(E + D₁) * y.1 - y.2.2 * k) * h - (-(E + D₁) * y.2.1 + y.2.2 * (p - 1 / 2)) * (1 / 2)) (by fun_prop)
-    (by dsimp only; linarith [mul_pos (add_pos E0 D₁0) j1])
+    (by dsimp only; linarith only [mul_pos (add_pos E0 D₁0) j1])
   obtain ⟨u₁, u₂, ρ, α₁, α₂, ρ', η, κ₁, κ₂, ⟨P₁, P₂, P₃, P₄⟩, η0, κ₁0, κ₂0, a₁, a₂, a₃, a₄, a₅, a₆⟩ :=
     cornerSide pq k0 (sub_pos.2 hD) D₁0 G0 p k (P₁.and (P₂.and (P₃.and P₄)))
   dsimp only at P₁ P₂ P₃ P₄
@@ -773,11 +773,11 @@ theorem higher₂ (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hp : 1 / 2
     { X₀ := -p, D₀ := D₁, Z₀ := -k, u₁ := u₁, u₂ := u₂, ρ := ρ, v₁ := 0, v₂ := 1,
       u₁' := α₁, u₂' := α₂, ρ' := ρ', t₁ := η * p, t₂ := η * k }
   refine hv one_pos (Or.inr ⟨rfl, ?_, ?_⟩) ?_ ?_ ?_ ?_ ?_ <;> clear hv
-  · dsimp only; linarith
-  · dsimp only; linarith
+  · dsimp only; linarith only [hp]
+  · dsimp only; linarith only []
   · left
     corner_simp
-    constructor <;> linarith
+    constructor <;> linarith only [P₁, P₂]
   · refine Or.inr (Or.inr (Or.inr ⟨κ₂, κ₂0, ?_, ?_, ?_⟩)) <;> corner_simp
     · linear_combination a₃
     · linear_combination a₄
@@ -789,8 +789,8 @@ theorem higher₂ (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hp : 1 / 2
   · right; left
     corner_simp
     refine ⟨by ring, by ring, ?_, ?_⟩
-    · linarith [mul_pos pq ηk]
-    · linarith
+    · linarith only [mul_pos pq ηk]
+    · linarith only [ηk]
   · refine Or.inr (Or.inr (Or.inl ⟨κ₁, κ₁0, ?_, ?_, ?_⟩)) <;> corner_simp
     · linear_combination a₁
     · linear_combination a₂
@@ -808,22 +808,22 @@ theorem higher₁ (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hp : 1 / 2
   have G0 : 0 < ⟪e, e⟫ / ⟪d, d⟫ := div_pos S.frame.ee (real_inner_self_pos.2 S.frame.hd)
   have hv := S.of_motion (a := -E) hq
   generalize ⟪e, e⟫ / ⟪d, d⟫ = G at hv G0
-  have pq : 0 < p + q := by linarith
+  have pq : 0 < p + q := by linarith only [hP]
   have j1 : 0 < k / 2 - h * (p - 1 / 2) := by linarith
-  have j2 : 0 < h * (p - 1 / 2) + k := by linarith [mul_pos h0 (sub_pos.2 hp)]
-  have j4 : 0 < k * (p + q - 3 / 2) := mul_pos k0 (by linarith)
+  have j2 : 0 < h * (p - 1 / 2) + k := by linarith only [k0, mul_pos h0 (sub_pos.2 hp)]
+  have j4 : 0 < k * (p + q - 3 / 2) := mul_pos k0 (by linarith only [hP])
   have P₁ := eventually_pos_of_continuous (x := (1 / 2 - p, k, (0 : ℝ))) (F := fun y : ℝ × ℝ × ℝ =>
     -1 / 2 * (-D₂ * y.2.1 + y.2.2 * q) + h * (D₂ * y.1 + y.2.2 * (h + k))) (by fun_prop)
-    (by dsimp only; linarith [mul_pos D₂0 j1])
+    (by dsimp only; linarith only [mul_pos D₂0 j1])
   have P₂ := eventually_pos_of_continuous (x := (1 / 2 - p, k, (0 : ℝ))) (F := fun y : ℝ × ℝ × ℝ =>
     (D₂ * y.1 + y.2.2 * (h + k)) * -h - (-D₂ * y.2.1 + y.2.2 * q)) (by fun_prop)
-    (by dsimp only; linarith [mul_pos D₂0 j2])
+    (by dsimp only; linarith only [mul_pos D₂0 j2])
   have P₃ := eventually_pos_of_continuous (x := (1 / 2 - p, k, (0 : ℝ))) (F := fun y : ℝ × ℝ × ℝ =>
     -(-D₂ * y.2.1 + y.2.2 * (q - 1)) - h * (D₂ * y.1 + y.2.2 * k)) (by fun_prop)
-    (by dsimp only; linarith [mul_pos D₂0 j2])
+    (by dsimp only; linarith only [mul_pos D₂0 j2])
   have P₄ := eventually_pos_of_continuous (x := (1 / 2 - p, k, (0 : ℝ))) (F := fun y : ℝ × ℝ × ℝ =>
     (D₂ * y.1 + y.2.2 * k) * -k - (-D₂ * y.2.1 + y.2.2 * (q - 1)) * (q - 1)) (by fun_prop)
-    (by dsimp only; linarith [mul_pos D₂0 j4])
+    (by dsimp only; linarith only [mul_pos D₂0 j4])
   obtain ⟨u₁, u₂, ρ, α₁, α₂, ρ', η, κ₁, κ₂, ⟨P₁, P₂, P₃, P₄⟩, η0, κ₁0, κ₂0, a₁, a₂, a₃, a₄, a₅, a₆⟩ :=
     cornerSide pq k0 (sub_pos.2 hD) (add_pos E0 D₂0) G0 q k (P₁.and (P₂.and (P₃.and P₄)))
   dsimp only at P₁ P₂ P₃ P₄
@@ -832,14 +832,14 @@ theorem higher₁ (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hp : 1 / 2
     { X₀ := q, D₀ := D₂, Z₀ := -k, u₁ := -u₁, u₂ := u₂, ρ := -ρ, v₁ := 0, v₂ := 1,
       u₁' := -α₁, u₂' := α₂, ρ' := -ρ', t₁ := -(η * q), t₂ := η * k }
   refine hv one_pos (Or.inr ⟨rfl, ?_, ?_⟩) ?_ ?_ ?_ ?_ ?_ <;> clear hv
-  · dsimp only; linarith
-  · dsimp only; linarith
+  · dsimp only; linarith only [hp]
+  · dsimp only; linarith only []
   · left
     corner_simp
-    constructor <;> linarith
+    constructor <;> linarith only [P₁, P₂]
   · left
     corner_simp
-    constructor <;> linarith
+    constructor <;> linarith only [P₃, P₄]
   · refine Or.inr (Or.inr (Or.inl ⟨κ₂, κ₂0, ?_, ?_, ?_⟩)) <;> corner_simp
     · linear_combination -a₃
     · linear_combination a₄
@@ -853,8 +853,8 @@ theorem higher₁ (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hp : 1 / 2
   · right; left
     corner_simp
     refine ⟨by ring, by ring, ?_, ?_⟩
-    · linarith
-    · linarith [mul_pos pq ηk]
+    · linarith only [ηk]
+    · linarith only [mul_pos pq ηk]
 
 /-- **The sides `A B₁` and `B₂ A₁` do not converge downward** (`3 / 2 ≤ p + q`). The condition `hq` says that the shadow is convex at `A₁`. -/
 theorem wide (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hp : 1 / 2 < p) (hq : h * (q - 1) < k)

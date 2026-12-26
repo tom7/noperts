@@ -292,10 +292,10 @@ theorem exists_small {a b : ℝ} (p q : ℝ) (ha : 0 < a) (hb : 0 < b) : ∃ s :
   refine ⟨min (a / (|p| + 1)) (b / (|q| + 1)), by positivity, ?_, ?_⟩
   · have h3 := (le_div_iff₀ h1).1 (min_le_left (a / (|p| + 1)) (b / (|q| + 1)))
     have h4 : 0 < min (a / (|p| + 1)) (b / (|q| + 1)) := by positivity
-    nlinarith [mul_le_mul_of_nonneg_left (neg_abs_le p) h4.le]
+    linarith only [h3, h4, mul_le_mul_of_nonneg_left (neg_abs_le p) h4.le]
   · have h3 := (le_div_iff₀ h2).1 (min_le_right (a / (|p| + 1)) (b / (|q| + 1)))
     have h4 : 0 < min (a / (|p| + 1)) (b / (|q| + 1)) := by positivity
-    nlinarith [mul_le_mul_of_nonneg_left (neg_abs_le q) h4.le]
+    linarith only [h3, h4, mul_le_mul_of_nonneg_left (neg_abs_le q) h4.le]
 
 namespace EdgeData
 
@@ -438,7 +438,7 @@ theorem hasInwardMotion_of_plane (hV : ConvexIndependent ℝ ((↑) : (solid e�
     have a1 := h1.2.2.2 c hc c1 c2
     have a2 := h2.2.2.2 c hc c2 c1
     rw [det3_reverse] at a1
-    linarith
+    linarith only [a1, a2]
   obtain ⟨top, htop⟩ := exists_top (E := RimEdge (solid e₁ e₂ n x y mu ta h) (σ • w)) (f := fun z => ⟪z, w⟫)
     (fun a b h1 => ⟨mem_solid.1 h1.1, mem_solid.1 h1.2.1⟩)
     (fun h1 h2 => h1.neg.pred_unique h2.neg)
@@ -447,11 +447,11 @@ theorem hasInwardMotion_of_plane (hV : ConvexIndependent ℝ ((↑) : (solid e�
     (fun h1 => by
       have := (side h1 md).1
       rw [show turn (-x) (-y) 0 0 0 h x y 0 A B 1 = -(2 * h * D) by unfold turn; rw [hD]; ring] at this
-      linarith [mul_pos (ta0.trans hth) D0])
+      linarith only [this, mul_pos (ta0.trans hth) D0])
     (fun h1 => by
       have := (side h1 mm).1
       rw [show turn 0 (-1) mu 0 0 h 0 1 mu A B 1 = -(2 * (h - mu) * A) by unfold turn; ring] at this
-      linarith [mul_pos j0 A0])
+      linarith only [this, mul_pos j0 A0])
     (fun h1 => by
       have := (side h1 md).1
       rw [show turn (-x) (-y) 0 (-1) 0 ta x y 0 A B 1 = -(2 * (y + ta * D)) by unfold turn; rw [hD]; ring] at this
@@ -477,7 +477,7 @@ theorem hasInwardMotion_of_plane (hV : ConvexIndependent ℝ ((↑) : (solid e�
       have e2 : turn (-x) (-y) 0 1 0 ta x y 0 A B 1 = 2 * (y - ta * D) := by unfold turn; rw [hD]; ring
       rw [e2] at q2
       rw [show turn (-x) (-y) 0 1 0 ta 0 0 h A B 1 = y - h * B + (h - ta) * D by unfold turn; rw [hD]; ring] at q3
-      obtain ⟨s1, s2⟩ := same_shadow y0 ta0 hth P0 c0 hP S0 hD q1 (by linarith [q2.1]) q3
+      obtain ⟨s1, s2⟩ := same_shadow y0 ta0 hth P0 c0 hP S0 hD q1 (by linarith only [q2.1]) q3
       have := q2.2 (by rw [hD]; linear_combination (-2 * y) * s2 + 2 * x * s1)
       rw [show turn (-x) (-y) 0 1 0 ta x y 0 (-x) (-y - η) 0 = -(2 * ta * x * η) by unfold turn; ring] at this
       have : 0 < 2 * ta * x * η := by positivity
@@ -528,20 +528,20 @@ theorem edge_rim {σ : ℝ} (σD : 0 < σ * Minimality.det3 e₁ e₂ n) {v₁ v
     intro X Y Z X' Y' Z' X'' Y'' Z'' hp
     left; rw [det3_pt, ← mul_assoc]; exact mul_pos σD hp
   rcases mem_solid.1 hz with rfl | rfl | rfl | rfl | rfl | rfl | rfl
-  · exact ⟨fun _ _ => sl (by unfold turn; nlinarith), fun _ _ => sl (by unfold turn; nlinarith),
-      fun _ _ => sl (by unfold turn; nlinarith), fun _ _ => sl (by unfold turn; nlinarith)⟩
-  · exact ⟨fun c => absurd rfl c, fun _ _ => sl (by unfold turn; nlinarith),
-      fun _ _ => sl (by unfold turn; nlinarith), fun _ c => absurd rfl c⟩
+  · exact ⟨fun _ _ => sl (by unfold turn; linarith only [xh]), fun _ _ => sl (by unfold turn; linarith only [xm]),
+      fun _ _ => sl (by unfold turn; linarith only [T2, yh]), fun _ _ => sl (by unfold turn; linarith only [T2])⟩
+  · exact ⟨fun c => absurd rfl c, fun _ _ => sl (by unfold turn; linarith only [xm]),
+      fun _ _ => sl (by unfold turn; linarith only [mu0, xd]), fun _ c => absurd rfl c⟩
   · exact ⟨fun _ c => absurd rfl c, fun c => absurd rfl c,
-      fun _ _ => sl (by unfold turn; nlinarith), fun _ _ => sl (by unfold turn; nlinarith)⟩
-  · exact ⟨fun _ _ => h1, fun _ _ => sl (by unfold turn; nlinarith),
-      fun _ _ => sl (by unfold turn; nlinarith), fun _ _ => h2⟩
-  · exact ⟨fun _ _ => sl (by unfold turn; nlinarith), fun _ c => absurd rfl c,
-      fun c => absurd rfl c, fun _ _ => sl (by unfold turn; nlinarith)⟩
-  · exact ⟨fun _ _ => sl (by unfold turn; nlinarith), fun _ _ => sl (by unfold turn; nlinarith),
+      fun _ _ => sl (by unfold turn; linarith only [sm]), fun _ _ => sl (by unfold turn; linarith only [T1, ym])⟩
+  · exact ⟨fun _ _ => h1, fun _ _ => sl (by unfold turn; linarith only [xm]),
+      fun _ _ => sl (by unfold turn; linarith only [mu0, xd]), fun _ _ => h2⟩
+  · exact ⟨fun _ _ => sl (by unfold turn; linarith only [xm]), fun _ c => absurd rfl c,
+      fun c => absurd rfl c, fun _ _ => sl (by unfold turn; linarith only [mu0, xd])⟩
+  · exact ⟨fun _ _ => sl (by unfold turn; linarith only [T1, ym]), fun _ _ => sl (by unfold turn; linarith only [sm]),
       fun _ c => absurd rfl c, fun c => absurd rfl c⟩
-  · exact ⟨fun _ _ => sl (by unfold turn; nlinarith), fun _ _ => sl (by unfold turn; nlinarith),
-      fun _ _ => sl (by unfold turn; nlinarith), fun _ _ => sl (by unfold turn; nlinarith)⟩
+  · exact ⟨fun _ _ => sl (by unfold turn; linarith only [T1]), fun _ _ => sl (by unfold turn; nlinarith only [x0, hy, mu0, ym, xm]),
+      fun _ _ => sl (by unfold turn; linarith only [mu0, yd]), fun _ _ => sl (by unfold turn; linarith only [pl])⟩
 
 end EdgeData
 
@@ -563,14 +563,10 @@ theorem same_shadow_m (hmt : mu < ta) (hth : ta < h) (hmu : 0 < mu) (hy : 1 ≤ 
   have de0 : 0 < ta - mu := by linarith
   have hw : 0 < mu + x * (ta - mu) := add_pos hmu (mul_pos hx de0)
   have hc : 0 < (h - mu) * (1 + y - x) + mu + x * (ta - mu) := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hy) hj.le, mul_nonneg (sub_nonneg.2 hy) hk.le, mul_pos hx hk]
+    linarith only [hmt, hth, hT2, mul_nonneg (sub_nonneg.2 hy) hj.le]
   have a1 : (ta - mu) * A ≤ 1 := by
     refine le_of_mul_le_mul_left ?_ hc
-    linarith [mul_nonneg h1 hw.le, mul_nonneg hj.le h2,
-      show ((h - mu) * (1 + y - x) + mu + x * (ta - mu)) * ((ta - mu) * A)
-        = (h - mu) * (1 + y - x) + mu + x * (ta - mu)
-          - (1 + (h - ta) * A - (h - mu) * B) * (mu + x * (ta - mu))
-          - (h - mu) * (1 + y - x + mu * B - ta * A - (ta - mu) * (A * y - B * x)) by ring]
+    linarith only [mul_nonneg h1 hw.le, mul_nonneg hj.le h2]
   have b1 : (ta - mu) * B ≤ 1 := shift_snd_le hmt hth (by linarith) a1
   have e' : (ta - mu) * A * p + (ta - mu) * B * q = mu * (ta - mu) := by rw [← e]; ring
   have c1 : 0 ≤ (1 - (ta - mu) * A) * p := mul_nonneg (by linarith) hp.le
@@ -584,9 +580,7 @@ theorem same_shadow_m (hmt : mu < ta) (hth : ta < h) (hmu : 0 < mu) (hy : 1 ≤ 
     linarith [(mul_eq_zero.1 this).resolve_right hp.ne']
   refine ⟨a2, le_antisymm b1 ?_, by linarith, hq⟩
   refine le_of_mul_le_mul_left ?_ hw
-  linarith [mul_nonneg de0.le h2, show (ta - mu) * (1 + y - x + mu * B - ta * A - (ta - mu) * (A * y - B * x))
-    = (ta - mu) * (1 + y - x) + (mu + x * (ta - mu)) * ((ta - mu) * B) - (ta + y * (ta - mu)) * ((ta - mu) * A) by ring,
-    congrArg (fun z => (ta + y * (ta - mu)) * z) a2]
+  linarith only [mul_nonneg de0.le h2, congrArg (fun z => (ta + y * (ta - mu)) * z) a2]
 
 namespace EdgeData
 
@@ -652,7 +646,7 @@ theorem hasInwardMotion_of_tie_d (h11 : ⟪e₁, e₁⟫ = K) (h22 : ⟪e₂, e�
         = mu * (ta - mu) - ((x * K - (y - 1) * g) + ((y - 1) * L - x * g)) := by rw [hin]; ring
     rcases c2.lt_or_eq with c | c
     · exact .inl (by rw [e]; linarith)
-    · exact .inr ⟨by rw [e]; linarith, .inl i1⟩
+    · exact .inr ⟨by rw [e]; linarith only [c2, c], .inl i1⟩
 
 /-- **The second tie of the view along `dm`:** `t` and `m'` have the same height, and `d'` is higher. The tilt makes `d` the
 corner and `t` lower than `m'`. -/
@@ -705,7 +699,7 @@ theorem hasInwardMotion_of_tie_t (h11 : ⟪e₁, e₁⟫ = K) (h22 : ⟪e₂, e�
     ⟨md.2.2.1 n5 n3, md'.2.2.1 n2.symm n6.symm⟩
     ⟨md'.2.2.2 n6.symm n4.symm, mm'.2.2.2 n1.symm n5.symm⟩
     ⟨mm'.1 n5.symm n2, mt.1 n3.symm n6⟩
-    (fun z hz z1 z2 z3 z4 => ?_) (.inl i2) (.inr ⟨by rw [hin]; linarith, .inl i1⟩) (.inl i4)
+    (fun z hz z1 z2 z3 z4 => ?_) (.inl i2) (.inr ⟨by rw [hin]; linarith only [c2], .inl i1⟩) (.inl i4)
   · rw [e, inner_zero_right] at i3; exact lt_irrefl _ i3
   · obtain ⟨r1, r2, r3, r4⟩ := rim z hz
     exact ⟨r2 z1 z2, r3 z2 z3, r4 z3 z4, r1 z4 z1⟩
@@ -738,7 +732,7 @@ theorem edge_fails (h11 : ⟪e₁, e₁⟫ = K) (h22 : ⟪e₂, e₂⟫ = L) (h1
   have f2 : T - M = mu * (ta - mu) - (x * K - (y - 1) * g) + ((y - 1) * L - x * g) := by rw [hT, hM]; ring
   have f3 : D - M' = x * (x * K - (y - 1) * g) + (y - 1) * ((y - 1) * L - x * g) - mu ^ 2 := by rw [hD, hM']; ring
   have k1 : M' ≤ T := not_lt.1 fun c => key (.inl c)
-  have k2 : M' < D := lt_of_le_of_ne (not_lt.1 fun c => key (.inr (.inl c))) fun c => tie (by linarith) (by linarith)
+  have k2 : M' < D := lt_of_le_of_ne (not_lt.1 fun c => key (.inr (.inl c))) fun c => tie (by linarith only [hD, hM', c]) (by linarith)
   have k3 : M ≤ T := not_lt.1 fun c => key (.inr (.inr ⟨.inl c, .inr k2⟩))
   exact ⟨by linarith, by linarith, by linarith⟩
 

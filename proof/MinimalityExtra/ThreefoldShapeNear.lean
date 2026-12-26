@@ -123,7 +123,7 @@ theorem eq_zero_of_inner (H : Base v D x₀ z₀ g₀ L q) {d : Fin 3 → ℝ³}
       rwa [h1, neg_sq, sq_le_sq, abs_of_nonneg (by positivity : 0 ≤ 1 / 4 * ‖y‖)]
     rw [H.edge, real_inner_smul_left, real_inner_comm] at h3
     have h4 := le_mul_of_one_le_left (sq_nonneg ⟪y, q i⟫) hL
-    linarith
+    linarith only [h3, h4]
   have E := H.sym.edges
   have g1 := H.g_ge
   have g2 := H.g_le
@@ -135,11 +135,11 @@ theorem eq_zero_of_inner (H : Base v D x₀ z₀ g₀ L q) {d : Fin 3 → ℝ³}
   generalize ⟪y, q 0⟫ = a at *
   generalize ⟪y, q 1⟫ = b at *
   generalize ⟪y, q 2⟫ = c at *
-  have h4 : (a + b + c) ^ 2 ≤ 3 * (a ^ 2 + b ^ 2 + c ^ 2) := by linarith [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c)]
-  have h5 := mul_le_mul_of_nonneg_left h4 (by linarith : 0 ≤ -g₀)
-  have h6 : (1 - g₀) * (‖y‖ ^ 2 * (1 + 2 * g₀)) ≤ (1 - g₀) * (a ^ 2 + b ^ 2 + c ^ 2) := by linarith
-  have h7 := le_of_mul_le_mul_left h6 (by linarith)
-  have h8 := mul_le_mul_of_nonneg_left (by linarith : 4 / 5 ≤ 1 + 2 * g₀) (sq_nonneg ‖y‖)
+  have h4 : (a + b + c) ^ 2 ≤ 3 * (a ^ 2 + b ^ 2 + c ^ 2) := by linarith only [sq_nonneg (a - b), sq_nonneg (a - c), sq_nonneg (b - c)]
+  have h5 := mul_le_mul_of_nonneg_left h4 (by linarith only [g2] : 0 ≤ -g₀)
+  have h6 : (1 - g₀) * (‖y‖ ^ 2 * (1 + 2 * g₀)) ≤ (1 - g₀) * (a ^ 2 + b ^ 2 + c ^ 2) := by linarith only [h3, h5]
+  have h7 := le_of_mul_le_mul_left h6 (by linarith only [g2])
+  have h8 := mul_le_mul_of_nonneg_left (by linarith only [g1] : 4 / 5 ≤ 1 + 2 * g₀) (sq_nonneg ‖y‖)
   exact norm_eq_zero.1 (pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm (by linarith) (sq_nonneg _)))
 
 theorem Near.dist {w : Fin 7 → ℝ³} (h : Near v w) (i j : Fin 7) : |‖w i - w j‖ - ‖v i - v j‖| < 1 / (10 * size v) := by
@@ -174,11 +174,12 @@ theorem sq_eq (H : Base v D x₀ z₀ g₀ L q) {w w' : Fin 7 → ℝ³} (h : Ne
   rw [show 1 / (10 * S) = t / 10 by rw [ht]; field_simp] at a1 a2
   rw [show 1 / (4 * S) = t / 4 by rw [ht]; field_simp] at a3
   have h1 : |a - b| * |a + b| ≤ (9 / 20 * t) * (2 * S) :=
-    mul_le_mul (abs_le.2 ⟨by linarith, by linarith⟩) (abs_le.2 ⟨by linarith, by linarith⟩) (abs_nonneg _) (by linarith)
+    mul_le_mul (abs_le.2 ⟨by linarith only [a3, a2, a1], by linarith⟩) (abs_le.2 ⟨by linarith only [c1, c2, s1],
+      by linarith only [b1, b2]⟩) (abs_nonneg _) (by linarith only [a3])
   rw [← abs_mul] at h1
   have h2 := abs_le.1 h1
-  have e1 : (D k l : ℝ) < D i j + 1 := by linarith
-  have e2 : (D i j : ℝ) < D k l + 1 := by linarith
+  have e1 : (D k l : ℝ) < D i j + 1 := by linarith only [d1, d2, tS, h2]
+  have e2 : (D i j : ℝ) < D k l + 1 := by linarith only [d1, d2, tS, h2]
   norm_cast at e1 e2
   omega
 
@@ -210,7 +211,7 @@ theorem norm_perm (H : Base v D x₀ z₀ g₀ L q) {w : Fin 7 → ℝ³} (h : S
       refine H.eq_zero_of_inner (d := fun i => w (up i) - w 6) (fun i => ?_) fun i => ?_
       · have h1 : w (up i) - w 6 - (v (up i) - v 6) = (w (up i) - v (up i)) - (w 6 - v 6) := by abel
         rw [h1]
-        linarith [norm_sub_le (w (up i) - v (up i)) (w 6 - v 6), hw.lt (up i), hw.lt 6]
+        linarith only [norm_sub_le (w (up i) - v (up i)) (w 6 - v 6), hw.lt (up i), hw.lt 6]
       · rw [← g.linearIsometryEquiv.inner_map_map, LinearIsometryEquiv.apply_symm_apply]
         have h2 : g.linearIsometryEquiv (w (up i) - w 6) = g (w (up i)) - g (w 6) := g.map_vsub _ _
         rw [h2, inner_sub_right, EuclideanSpace.inner_single_right, EuclideanSpace.inner_single_right]
@@ -337,10 +338,10 @@ theorem inner3_1 (H : Base v D x₀ z₀ g₀ L q) : ⟪v 3 - v 6, v 1 - v 6⟫ 
 theorem sq_ne (H : Base v D x₀ z₀ g₀ L q) : 0 < L ^ 2 := by have := H.one_le; positivity
 
 theorem den_y (H : Base v D x₀ z₀ g₀ L q) : 0 < L ^ 2 - L ^ 2 * g₀ := by
-  linarith [mul_pos H.sq_ne (by linarith [H.g_le] : 0 < 1 - g₀)]
+  linarith only [mul_pos H.sq_ne (by linarith [H.g_le] : 0 < 1 - g₀)]
 
 theorem den_x (H : Base v D x₀ z₀ g₀ L q) : 0 < L ^ 2 + 2 * (L ^ 2 * g₀) := by
-  linarith [mul_pos H.sq_ne (by linarith [H.g_ge] : 0 < 1 + 2 * g₀)]
+  linarith only [mul_pos H.sq_ne (by linarith [H.g_ge] : 0 < 1 + 2 * g₀)]
 
 theorem parY_eq (H : Base v D x₀ z₀ g₀ L q) : parY v = z₀ - x₀ := by
   rw [parY, H.len_eq, H.edgeProd_eq, H.inner3_0, H.inner3_1, div_eq_iff H.den_y.ne']; ring

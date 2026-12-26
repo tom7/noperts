@@ -72,13 +72,13 @@ theorem sqNormLe_cayley_sub_one {x y z ρ κ : ℝ} (h : x ^ 2 + y ^ 2 + z ^ 2 �
   have hlag : (y * v 2 - z * v 1) ^ 2 + (z * v 0 - x * v 2) ^ 2 + (x * v 1 - y * v 0) ^ 2 ≤
       (x ^ 2 + y ^ 2 + z ^ 2) * (v ⬝ᵥ v) := by
     simp only [dotProduct, Fin.sum_univ_three]
-    nlinarith [sq_nonneg (x * v 0 + y * v 1 + z * v 2)]
+    linarith only [sq_nonneg (x * v 0 + y * v 1 + z * v 2)]
   have hv : 0 ≤ v ⬝ᵥ v := by
     simp only [dotProduct, Fin.sum_univ_three]
-    nlinarith [mul_self_nonneg (v 0), mul_self_nonneg (v 1), mul_self_nonneg (v 2)]
+    linarith only [mul_self_nonneg (v 0), mul_self_nonneg (v 1), mul_self_nonneg (v 2)]
   refine le_of_mul_le_mul_right ?_ hd
   rw [key]
-  nlinarith [mul_le_mul_of_nonneg_right hκ' hv]
+  linarith only [hlag, mul_le_mul_of_nonneg_right hκ' hv]
 
 /-! ### Symmetries -/
 

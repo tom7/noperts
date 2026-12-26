@@ -356,10 +356,10 @@ theorem movable_apex {X : Fin 7 → Fin 3 → ℤ} {t : ℝ} (ht : pts X 6 = !�
   rw [← hm] at hsp
   have hpos : 0 < ‖p - !₂[m, m, m]‖ := norm_pos_iff.mpr (sub_ne_zero.mpr fun e => hne ⟨m, e⟩)
   have h1 : ‖p - !₂[m, m, m]‖ < r := lt_of_le_of_lt
-    (abs_le_of_sq_le_sq' (by nlinarith [sq_nonneg ‖(!₂[m, m, m] : ℝ³) - !₂[t, t, t]‖])
+    (abs_le_of_sq_le_sq' (by linarith only [hsp, sq_nonneg ‖(!₂[m, m, m] : ℝ³) - !₂[t, t, t]‖])
       (norm_nonneg _)).2 hp
   have h2 : ‖(!₂[m, m, m] : ℝ³) - !₂[t, t, t]‖ < r := lt_of_le_of_lt
-    (abs_le_of_sq_le_sq' (by nlinarith [sq_nonneg ‖p - !₂[m, m, m]‖]) (norm_nonneg _)).2 hp
+    (abs_le_of_sq_le_sq' (by linarith only [hsp, sq_nonneg ‖p - !₂[m, m, m]‖]) (norm_nonneg _)).2 hp
   have := H (Function.update (pts X) 6 !₂[m, m, m]) ⟨m, rfl⟩ (by
       refine (dist_pi_lt_iff hr).mpr fun j => ?_
       by_cases hj : j = 6

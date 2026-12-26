@@ -230,24 +230,24 @@ variable {l : Filter Pt} {P : Pt}
 theorem row_top (hl : l ≤ 𝓝 P) (S : Shape P) (hf : ∀ᶠ p in l, Fit p) :
     ∀ᶠ p in l, 0 ≤ -((1 - p.x - p.z * p.b) * (p.o0 + p.b0) + (p.x + p.z * p.t) * (p.o1 + p.b1)) := by
   obtain ⟨hx, hx1, hz, hzx, hk, hS, ht, htz, hb, hg, hmu⟩ := S
-  have hzx' : P.z < P.x := by nlinarith
-  have ht1 : P.t < 1 := by nlinarith
+  have hzx' : P.z < P.x := by nlinarith only [hx, hx1, hzx]
+  have ht1 : P.t < 1 := by nlinarith only [hx, hx1, hzx, htz]
   have hzt : 0 ≤ P.z * P.t := by positivity
   filter_upwards [hf,
     ev_pos hl (F := fun p => p.x + p.z * p.t) (by fun_prop) (by linarith),
-    ev_pos hl (F := fun p => p.x + p.z * p.t - (1 - p.x - p.z * p.b)) (by fun_prop) (by simp only [hb]; nlinarith),
+    ev_pos hl (F := fun p => p.x + p.z * p.t - (1 - p.x - p.z * p.b)) (by fun_prop) (by simp only [hb]; linarith only [hx, hzt]),
     ev_pos hl (F := fun p => p.x + p.z * p.t - ((1 - p.x - p.z * p.b) * p.t + (p.x + p.z * p.t) * p.b)) (by fun_prop)
-      (by simp only [hb]; nlinarith),
+      (by simp only [hb]; nlinarith only [hx, hx1, ht, ht1, hzt]),
     ev_pos hl (F := fun p => p.x + p.z * p.t - ((1 - p.x - p.z * p.b) * (p.z + p.x * p.t)
       + (p.x + p.z * p.t) * (p.x + p.x * p.b))) (by fun_prop)
-      (by simp only [hb]; nlinarith [mul_pos (mul_pos (sub_pos.2 hzx') (sub_pos.2 ht1)) (sub_pos.2 hx1)]),
+      (by simp only [hb]; linarith only [mul_pos (mul_pos (sub_pos.2 hzx') (sub_pos.2 ht1)) (sub_pos.2 hx1)]),
     ev_pos hl (F := fun p => p.x + p.z * p.t - ((1 - p.x - p.z * p.b) * (p.x + p.x * p.t)
       + (p.x + p.z * p.t) * (p.z + p.x * p.b))) (by fun_prop)
       (by
         simp only [hb]
         have h1 : (1 - P.x) * (P.t * P.x) ≤ (1 - P.x) * P.z := mul_le_mul_of_nonneg_left htz (by linarith)
         have h2 : 0 ≤ P.z * P.t * (1 - P.z) := mul_nonneg hzt (by linarith)
-        nlinarith)] with p h h0 h1 h2 h3 h4
+        linarith only [hzx, h1, h2])] with p h h0 h1 h2 h3 h4
   have c := (h.cont (1 - p.x - p.z * p.b) (p.x + p.z * p.t) (p.x + p.z * p.t) h0.le (by linarith) le_rfl (by linarith)
     (by linarith) (by linarith) (le_of_eq (by ring))).2.2.1
   refine nonneg_of_mu h ?_
@@ -280,7 +280,7 @@ theorem row_bottom (hl : l ≤ 𝓝 P) (S : Shape P) (hf : ∀ᶠ p in l, Fit p)
     ev_pos hl (F := fun p => p.x + p.x * p.b) (by fun_prop) (by simp only [S.hb]; linarith),
     ev_pos hl (F := fun p => p.z + p.x * p.b) (by fun_prop) (by simp only [S.hb]; linarith),
     ev_pos hl (F := fun p => p.x + p.z * p.b) (by fun_prop) (by simp only [S.hb]; linarith)] with p h h0 h1 h2 h3
-  obtain ⟨c, c0, -, c2, -⟩ := h.cont 0 (-1) 0 le_rfl le_rfl (by norm_num) (by linarith) (by linarith) (by linarith)
+  obtain ⟨c, c0, -, c2, -⟩ := h.cont 0 (-1) 0 le_rfl le_rfl (by norm_num) (by linarith only [h0]) (by linarith) (by linarith)
     (by linarith)
   simp only [Pt.inn] at c c0 c2
   exact ⟨nonneg_of_mu h (by linear_combination c), nonneg_of_mu h (by linear_combination c0), by linear_combination c2⟩
@@ -318,7 +318,7 @@ theorem row_low (hl : l ≤ 𝓝 P) (S : Shape P) (hf : ∀ᶠ p in l, Fit p) (h
   have h2 := mul_pos (sub_pos.2 ht) hz
   filter_upwards [hf, hb, ev_pos hl (F := fun p => 1 - p.t - p.b) (by fun_prop) (by simp only [S.hb]; linarith),
     ev_pos hl (F := fun p => (1 - p.t) * (p.x + p.x * p.b) + p.b * (p.z + p.x * p.t - 1)) (by fun_prop)
-      (by simp only [S.hb]; linarith),
+      (by simp only [S.hb]; linarith only [h1]),
     ev_pos hl (F := fun p => (1 - p.t) * (p.z + p.x * p.b) + p.b * (p.x + p.x * p.t - 1)) (by fun_prop)
       (by simp only [S.hb]; linarith),
     ev_pos hl (F := fun p => (1 - p.t) * (p.x + p.z * p.b) + p.b * (p.x + p.z * p.t - 1)) (by fun_prop)
@@ -375,10 +375,10 @@ theorem row_right_one [NeBot l] (hl : l ≤ 𝓝 P) (S : Shape P) (hf : ∀ᶠ p
   filter_upwards [hf, hc, ev_pos hl (F := fun p => p.x + p.z * p.b) (by fun_prop) (by simp only [S.hb]; linarith),
     ev_pos hl (F := fun p => p.x + p.z * p.b - (1 - p.x - p.z * p.t)) (by fun_prop) (by simp only [S.hb]; linarith),
     ev_pos hl (F := fun p => p.x + p.z * p.b - ((p.x + p.z * p.b) * p.t + (1 - p.x - p.z * p.t) * p.b)) (by fun_prop)
-      (by simp only [S.hb]; nlinarith),
+      (by simp only [S.hb]; nlinarith only [hzx, hx, hzt, h0]),
     ev_pos hl (F := fun p => p.x + p.z * p.b - ((p.x + p.z * p.b) * (p.z + p.x * p.t)
       + (1 - p.x - p.z * p.t) * (p.x + p.x * p.b))) (by fun_prop)
-      (by simp only [S.hb]; nlinarith [mul_pos (mul_pos (sub_pos.2 hzx) (sub_pos.2 ht1)) (by linarith : 0 < P.x)])]
+      (by simp only [S.hb]; linarith only [mul_pos (mul_pos (sub_pos.2 hzx) (sub_pos.2 ht1)) (by linarith only [hzx, hz] : 0 < P.x)])]
     with p h hc h0 h1 h2 h3
   obtain ⟨-, c0, -, -, -, -, c5⟩ := h.cont (p.x + p.z * p.b) (1 - p.x - p.z * p.t) (p.x + p.z * p.b) h0.le le_rfl
     (by linarith) (by linarith) (by linarith) (by linarith) (le_of_eq (by ring))
@@ -401,18 +401,18 @@ theorem row_right_two [NeBot l] (hl : l ≤ 𝓝 P) (S : Shape P) (hf : ∀ᶠ p
   have hz := S.hz
   have hzt : P.z * P.t < P.z := by nlinarith
   have h0 := lim_nonneg hl (F := fun p => -(p.x + p.z * p.b - ((p.x + p.z * p.b) * (p.x + p.x * p.t)
-      + (1 - p.x - p.z * p.t) * (p.z + p.x * p.b)))) (by fun_prop) (hc.mono fun p h => by linarith)
+      + (1 - p.x - p.z * p.t) * (p.z + p.x * p.b)))) (by fun_prop) (hc.mono fun p h => by linarith only [h])
   simp only [S.hb] at h0
   have h1 : 0 ≤ (P.x - P.z) * (P.t * (P.x + P.z) - (1 - P.x)) := by linear_combination h0
   have h2 := nonneg_of_mul_nonneg_right h1 (sub_pos.2 hzx)
   refine ⟨by linarith, ?_⟩
   filter_upwards [hf, hc, ev_pos hl (F := fun p => p.z + p.x * p.b) (by fun_prop) (by simp only [S.hb]; linarith),
-    ev_pos hl (F := fun p => p.z + p.x * p.b - (1 - p.x - p.x * p.t)) (by fun_prop) (by simp only [S.hb]; nlinarith),
+    ev_pos hl (F := fun p => p.z + p.x * p.b - (1 - p.x - p.x * p.t)) (by fun_prop) (by simp only [S.hb]; linarith only [hzt, h2]),
     ev_pos hl (F := fun p => p.z + p.x * p.b - ((p.z + p.x * p.b) * p.t + (1 - p.x - p.x * p.t) * p.b)) (by fun_prop)
-      (by simp only [S.hb]; nlinarith),
+      (by simp only [S.hb]; linarith only [hzt]),
     ev_pos hl (F := fun p => p.z + p.x * p.b - ((p.z + p.x * p.b) * (p.z + p.x * p.t)
       + (1 - p.x - p.x * p.t) * (p.x + p.x * p.b))) (by fun_prop)
-      (by simp only [S.hb]; nlinarith [mul_pos (mul_pos (sub_pos.2 hzx) (sub_pos.2 ht1)) hz])]
+      (by simp only [S.hb]; linarith only [h0, mul_pos (mul_pos (sub_pos.2 hzx) (sub_pos.2 ht1)) hz])]
     with p h hc h0 h1 h2 h3
   obtain ⟨-, c0, -, -, -, c4, -⟩ := h.cont (p.z + p.x * p.b) (1 - p.x - p.x * p.t) (p.z + p.x * p.b) h0.le le_rfl
     (by linarith) (by linarith) (by linarith) (le_of_eq (by ring)) (by linarith)
@@ -429,9 +429,9 @@ theorem ray_one {x z t a0 a1 o0 s d : ℝ} (hx : 1 / 2 < x) (hx1 : x < 1) (hz : 
     (h2 : 0 ≤ -(x * (o0 + z * d + (x + z * t) * a0 - x * o0) + (1 - x - z * t) * (z * s + (x + z * t) * a1))) :
     o0 = 0 ∧ x * d + (1 - x - z * t) * s ≤ 0 ∧ 0 ≤ t * (x * d + (1 - x - z * t) * s) := by
   have hT : 0 < 1 + t ^ 2 := by positivity
-  have hq : 0 < 1 - x - z * t := by linarith
-  have hx0 : 0 < x := by linarith
-  have hk' : 0 < z - x * t := by linarith
+  have hq : 0 < 1 - x - z * t := by linarith only [htr]
+  have hx0 : 0 < x := by linarith only [hx, hx1]
+  have hk' : 0 < z - x * t := by linarith only [hk]
   have e1 : (x * (1 + t ^ 2) + (1 - x - z * t)) * o0 ≤ t * (x * d + (1 - x - z * t) * s) := by
     linear_combination (1 + t ^ 2) * h1 - x * ha0 - (1 - x - z * t) * ha1
   have e2 : (x * (1 - x) * (1 + t ^ 2) + (1 - x - z * t) * (x + z * t)) * o0
@@ -439,7 +439,7 @@ theorem ray_one {x z t a0 a1 o0 s d : ℝ} (hx : 1 / 2 < x) (hx1 : x < 1) (hz : 
     linear_combination (1 + t ^ 2) * h2 - x * (x + z * t) * ha0 - (1 - x - z * t) * (x + z * t) * ha1
   have hA : 0 < x * (1 + t ^ 2) + (1 - x - z * t) := by positivity
   have hB : 0 < x * (1 - x) * (1 + t ^ 2) + (1 - x - z * t) * (x + z * t) := by
-    have : 0 < 1 - x := by linarith
+    have : 0 < 1 - x := by linarith only [hx1]
     have : 0 < x + z * t := by positivity
     positivity
   have h3 : ((z - x * t) * (x * (1 + t ^ 2) + (1 - x - z * t))
@@ -449,9 +449,9 @@ theorem ray_one {x z t a0 a1 o0 s d : ℝ} (hx : 1 / 2 < x) (hx1 : x < 1) (hz : 
     refine le_antisymm ?_ ho
     by_contra hcon
     have := mul_pos (add_pos_of_pos_of_nonneg (mul_pos hk' hA) (mul_nonneg ht0 hB.le)) (not_le.1 hcon)
-    linarith
+    linarith only [h3, this]
   rw [ho0] at e1 e2
-  refine ⟨ho0, ?_, by linarith⟩
+  refine ⟨ho0, ?_, by linarith only [e1]⟩
   by_contra hcon
   have := mul_pos hk' (not_le.1 hcon)
   linarith
@@ -470,7 +470,7 @@ theorem ray_two {x z t a0 a1 o0 s d : ℝ} (hx : 1 / 2 < x) (hx1 : x < 1) (hz : 
       + x * (1 - t) * (z * d + (1 - x - x * t) * s) ≤ 0 := by
     linear_combination (1 + t ^ 2) * h2 - z * (x + x * t) * ha0 - (1 - x - x * t) * (x + x * t) * ha1
   have hC : 0 < x * z * (1 - t) + t * z * (1 - z) + x * (1 - x - x * t) := by
-    have h3 : 0 ≤ (z - t * x) * (x * (1 - x) + x * z) := mul_nonneg (by linarith) (by nlinarith [mul_pos hx0 hz])
+    have h3 : 0 ≤ (z - t * x) * (x * (1 - x) + x * z) := mul_nonneg (by linarith only [hk]) (by nlinarith only [hx, hx1, mul_pos hx0 hz])
     have h4 : 0 < t * ((x ^ 2 + z ^ 2) * (1 - x) - z ^ 3) := mul_pos ht0 (by linarith)
     have : 0 < z * (x * z * (1 - t) + t * z * (1 - z) + x * (1 - x - x * t)) := by linarith
     exact pos_of_mul_pos_right this hz.le
@@ -513,7 +513,7 @@ theorem end_not_up (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ 𝓝 
   have hx := S.hx
   have hzt := mul_nonneg S.hz.le S.ht
   have hbot := row_bottom hl S hf hb
-  have hpos1 := ev_pos hl (F := fun p => 1 - p.x - p.z * p.b) (by fun_prop) (by simp only [S.hb]; linarith [S.hx1])
+  have hpos1 := ev_pos hl (F := fun p => 1 - p.x - p.z * p.b) (by fun_prop) (by simp only [S.hb]; linarith only [S.hx1])
   have hpos2 := ev_pos hl (F := fun p => p.x + p.z * p.t) (by fun_prop) (by linarith)
   rcases V.em (fun p : Pt => 0 ≤ p.t) with ht | ht
   · filter_upwards [row_top hl S hf, row_left hl S hf ht, hbot, hpos1, hpos2] with p h1 h2 h3 h4 h5
@@ -529,7 +529,7 @@ theorem end_not_up (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ 𝓝 
     push Not at hcon
     have h8 := add_pos_of_nonneg_of_pos h3.1 hcon
     have h9 := mul_neg_of_neg_of_pos h6 h8
-    have h10 : 0 < p.o0 + p.b0 := pos_of_mul_pos_right (by linarith [h2.1]) h7.le
+    have h10 : 0 < p.o0 + p.b0 := pos_of_mul_pos_right (by linarith only [h9, h2.1]) h7.le
     have := mul_pos h4 h10
     have := mul_pos h5 h8
     linarith
@@ -571,19 +571,19 @@ theorem leg (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ 𝓝 P) (S :
   -- the three ratios
   let ρ : Pt → ℝ := fun p => -p.U1 + p.mu
   have hβ : ∀ᶠ p : Pt in V, 0 < 1 - p.t ∧ p.b ≤ -p.U1 ∧ (1 - p.t) * (-p.g) ≤ -p.U1 := by
-    filter_upwards [hg, hb, ev_pos hl (F := fun p => 1 - p.t) (by fun_prop) (by linarith)] with p h1 h2 h3
+    filter_upwards [hg, hb, ev_pos hl (F := fun p => 1 - p.t) (by fun_prop) (by linarith only [ht1])] with p h1 h2 h3
     have := mul_nonneg h3.le (neg_nonneg.2 h1)
     simp only [Pt.U1]
-    exact ⟨h3, by linarith, by linarith⟩
+    exact ⟨h3, by linarith only [this], by linarith⟩
   have hρ : ∀ᶠ p : Pt in V, 0 < ρ p := by
     filter_upwards [hβ, hf, hb] with p h1 h2 h3
     have := h2.mu_pos
     simp only [ρ]; linarith [h1.2.1]
   have hπ : ∀ᶠ p : Pt in V, -p.U1 / ρ p ∈ Set.Icc (0 : ℝ) 1 := by
     filter_upwards [hβ, hf, hb, hρ] with p h1 h2 h3 h4
-    refine ⟨div_nonneg (by linarith [h1.2.1]) h4.le, (div_le_one h4).2 ?_⟩
+    refine ⟨div_nonneg (by linarith only [h3, h1.2.1]) h4.le, (div_le_one h4).2 ?_⟩
     have := h2.mu_pos
-    simp only [ρ]; linarith
+    simp only [ρ]; linarith only [this]
   have hr : ∀ᶠ p : Pt in V, p.mu / ρ p ∈ Set.Icc (0 : ℝ) 1 := by
     filter_upwards [hβ, hf, hb, hρ] with p h1 h2 h3 h4
     refine ⟨div_nonneg h2.mu_pos.le h4.le, (div_le_one h4).2 ?_⟩
@@ -643,14 +643,14 @@ theorem leg (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ 𝓝 P) (S :
     have := mul_nonneg hT.le e1
     rw [ho1] at this
     linear_combination this + r * P.t * ha1
-  have h1 : 0 < 1 - P.t ^ 2 := by nlinarith
+  have h1 : 0 < 1 - P.t ^ 2 := by nlinarith only [ht1, ht0]
   have h2 : π = 0 := by
     refine le_antisymm ?_ hπ0.1
     by_contra hcon
     have := mul_pos h1 (not_le.1 hcon)
     linarith
   rw [h2] at e0 e4
-  rw [show r = 1 by linarith] at e4
+  rw [show r = 1 by linarith only [e0]] at e4
   linarith
 
 /-! ## The cases -/
@@ -660,7 +660,7 @@ theorem norm_limit {l : Filter Pt} [NeBot l] {P : Pt} (hl : l ≤ 𝓝 P) (hf : 
     (h1 : P.a1 = 0) (h2 : P.b0 = 0) (h3 : P.b1 = 0) (h4 : P.s = 0) (h5 : P.d = 0) (h6 : P.o0 = 0) (h7 : P.o1 = 0) :
     False := by
   have := lim_eq hl (F := fun p => |p.a0| + |p.a1| + |p.b0| + |p.b1| + |p.s| + |p.d| + |p.o0| + |p.o1| - 1)
-    (by fun_prop) (hf.mono fun p h => by have := h.norm; linarith)
+    (by fun_prop) (hf.mono fun p h => by have := h.norm; linarith only [this])
   simp [h0, h1, h2, h3, h4, h5, h6, h7] at this
 
 /-- The right side of the outline. If the other sides leave only the offset `o0` and a turn of the same size, both
@@ -673,7 +673,7 @@ theorem right_limit (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ 𝓝
   have hz := S.hz
   have ht := S.ht
   have hx1 := S.hx1
-  have g1' : (1 + P.t ^ 2) * P.a1 = P.o0 - P.t * P.s := by linarith
+  have g1' : (1 + P.t ^ 2) * P.a1 = P.o0 - P.t * P.s := by linarith only [hb0, g1]
   -- a change with `s = 0` on the ray is zero
   have fin : P.o0 = 0 → 0 < P.t → (P.s = 0 → P.d = 0) → P.s < 0 := by
     intro h0 ht h1
@@ -682,7 +682,7 @@ theorem right_limit (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ 𝓝
     have h3 : P.s ≤ 0 := by
       by_contra hcon
       have := mul_pos ht (not_le.1 hcon)
-      linarith
+      linarith only [h2, this]
     refine lt_of_le_of_ne h3 fun h4 => ?_
     have h5 := h1 h4
     rw [h5] at g0
@@ -700,18 +700,18 @@ theorem right_limit (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ 𝓝
       have h1 := S.hk
       have h2 : P.t * (P.x + P.z) * P.x ≤ (1 - P.x) * P.x := mul_le_mul_of_nonneg_right htr (by linarith)
       by_contra hcon
-      have := mul_le_mul_of_nonneg_right (not_lt.1 hcon) (by linarith : 0 ≤ P.x + P.z)
-      linarith
+      have := mul_le_mul_of_nonneg_right (not_lt.1 hcon) (by linarith only [hx, hz, hx1] : 0 ≤ P.x + P.z)
+      linarith only [h1, h2, this]
     have hq : P.z * P.t < 1 - P.x := by
       rcases ht.eq_or_lt with h | h
-      · rw [← h]; linarith
+      · rw [← h]; linarith only [hx1]
       · have := mul_pos h (by linarith : 0 < P.x)
         linarith
     obtain ⟨h1, h2, h3⟩ := ray_one hx hx1 hz hk ht hq g0 g1' ho0 (by linarith) (by linarith)
     refine ⟨h1, fun htp => fin h1 htp fun h4 => ?_, fun h4 => by rw [h4] at h2; linarith⟩
     have h5 := nonneg_of_mul_nonneg_right h3 htp
     rw [h4] at h2 h5
-    have : P.x * P.d = 0 := by linarith
+    have : P.x * P.d = 0 := by linarith only [h2, h5]
     exact (mul_eq_zero.1 this).resolve_left (by linarith)
   · obtain ⟨htr, hr⟩ := row_right_two hl S hf (hc.mono fun _ h => not_le.1 h)
     have r0 := lim_nonneg hl (by fun_prop) (hr.mono fun _ h => h.1)
@@ -732,19 +732,19 @@ theorem top_limit {l : Filter Pt} [NeBot l] {P : Pt} (hl : l ≤ 𝓝 P) (S : Sh
   have h1 := lim_nonneg hl (by fun_prop) (row_top hl S hf)
   simp only [S.hb, (gram_limit hl S hf).2.2] at h1
   have hx := S.hx
-  have hx1 : 0 < 1 - P.x := by linarith [S.hx1]
+  have hx1 : 0 < 1 - P.x := by linarith only [S.hx1]
   have h2 : 0 < P.x + P.z * P.t := by have := mul_nonneg S.hz.le S.ht; linarith
   have h3 := mul_nonneg hx1.le h
   have h4 := mul_nonneg h2.le ho1
   refine ⟨le_antisymm ?_ ho1, ?_⟩
   · by_contra hcon
     have := mul_pos h2 (not_le.1 hcon)
-    linarith
+    linarith only [h1, h3, this]
   · have : P.o0 + P.b0 ≤ 0 := by
       by_contra hcon
       have := mul_pos hx1 (not_le.1 hcon)
-      linarith
-    linarith
+      linarith only [h1, h4, this]
+    linarith only [h, this]
 
 theorem Shape.swap {P : Pt} (S : Shape P) (ht : P.t = 0) : Shape P.swap where
   hx := S.hx
@@ -777,7 +777,7 @@ theorem no_fit_inside (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ �
   rw [t1, zero_add] at o1a
   obtain ⟨r1, r2, r3⟩ := right_limit V hl S hf o0 t1 t2 o1a
   have hb0 : P.b0 = 0 := by rw [t2, r1, neg_zero]
-  have ha1 : (1 + P.t ^ 2) * P.a1 = -(P.t * P.s) := by linarith
+  have ha1 : (1 + P.t ^ 2) * P.a1 = -(P.t * P.s) := by linarith only [g1, o0, o0b, t2, r1]
   rcases S.ht.eq_or_lt with h0 | h0
   swap
   · exact leg V hl S hf hg hb hb0 t1 ha1 (r2 h0)
@@ -792,11 +792,11 @@ theorem no_fit_inside (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ �
   · have h1 := r3 h0
     push Not at hs hd
     have hx := S.hx
-    have hx1 : 0 < 1 - P.x := by linarith [S.hx1]
-    have h2 := mul_nonneg (by linarith : 0 ≤ P.x) hd
+    have hx1 : 0 < 1 - P.x := by linarith only [S.hx1]
+    have h2 := mul_nonneg (by linarith only [hx, hx1] : 0 ≤ P.x) hd
     have h3 := mul_nonneg hx1.le hs
-    exact norm_limit hl hf a00 a10 hb0 g2 ((mul_eq_zero.1 (by linarith : (1 - P.x) * P.s = 0)).resolve_left hx1.ne')
-      ((mul_eq_zero.1 (by linarith : P.x * P.d = 0)).resolve_left (by linarith)) r1 t1
+    exact norm_limit hl hf a00 a10 hb0 g2 ((mul_eq_zero.1 (by linarith only [h1, h2, h3] : (1 - P.x) * P.s = 0)).resolve_left hx1.ne')
+      ((mul_eq_zero.1 (by linarith only [h1, h2, h3] : P.x * P.d = 0)).resolve_left (by linarith)) r1 t1
 
 /-- The end `t = 0`: the shadow of `p₂` is outside the edge `p₁`, but not outside `p₀`. -/
 theorem no_fit_side (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ 𝓝 P) (S : Shape P) (hf : ∀ᶠ p : Pt in V, Fit p)
@@ -820,13 +820,13 @@ theorem no_fit_side (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ 𝓝
   have hb0 : P.b0 = 0 := by rw [t2, r1, neg_zero]
   have hd : 0 ≤ P.d := by linarith
   have hx := S.hx
-  have hx1 : 0 < 1 - P.x := by linarith [S.hx1]
+  have hx1 : 0 < 1 - P.x := by linarith only [S.hx1]
   have h2 := mul_nonneg (by linarith : 0 ≤ P.x) hd
   rcases lt_or_ge P.s 0 with hs | hs
-  · exact leg V hl S hf hg hb hb0 t1 (by rw [h0]; linarith) hs
+  · exact leg V hl S hf hg hb hb0 t1 (by rw [h0]; linarith only [g1, o1a, o0b, r1]) hs
   · have h3 := mul_nonneg hx1.le hs
-    exact norm_limit hl hf (by linarith) (by linarith) hb0 g2
-      ((mul_eq_zero.1 (by linarith : (1 - P.x) * P.s = 0)).resolve_left hx1.ne')
+    exact norm_limit hl hf (by linarith) (by linarith only [g1, o1a, o0b, r1]) hb0 g2
+      ((mul_eq_zero.1 (by linarith only [h1, h2, h3] : (1 - P.x) * P.s = 0)).resolve_left hx1.ne')
       ((mul_eq_zero.1 (by linarith : P.x * P.d = 0)).resolve_left (by linarith)) r1 t1
 
 /-- The shadow of `p₂` is below the edge `p₀`, away from the end `t = 0`. -/
@@ -850,9 +850,9 @@ theorem no_fit_below (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ �
   have hs := r2 h0
   have h1 := nonneg_of_mul_nonneg_right o1s h0
   have h2 := mul_nonneg (by positivity : 0 ≤ 1 + P.t ^ 2) h1
-  have h3 : (1 + P.t ^ 2) * P.a1 = -(P.t * P.s) := by linarith
+  have h3 : (1 + P.t ^ 2) * P.a1 = -(P.t * P.s) := by linarith only [g1, o0b, o1s, o1a, r1, hs, h1]
   have h4 : 0 ≤ P.s := by linear_combination h2 + P.t * h3
-  linarith
+  linarith only [g1, o0b, o1s, o1a, r1, hs, h1]
 
 /-- The end `t = 0`: the shadow of `p₂` is outside both edges, and the apex is inside the outline. -/
 theorem no_fit_outside (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ 𝓝 P) (S : Shape P) (hf : ∀ᶠ p : Pt in V, Fit p)
@@ -860,10 +860,10 @@ theorem no_fit_outside (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ �
   obtain ⟨g0, g1, g2⟩ := gram_limit hl S hf
   have h0 : P.t = 0 := by
     have := lim_nonneg hl (F := fun p => -p.t) (by fun_prop) (ht.mono fun p h => by linarith)
-    linarith [S.ht]
+    linarith only [this, S.ht]
   have hx := S.hx
   have hz := S.hz
-  have hx1 : 0 < 1 - P.x := by linarith [S.hx1]
+  have hx1 : 0 < 1 - P.x := by linarith only [S.hx1]
   have hL := row_side hl S hf ht
   have hB := row_low hl S hf hb
   have c1 := lim_nonneg hl (by fun_prop) (hL.mono fun _ h => h.1)
@@ -873,14 +873,14 @@ theorem no_fit_outside (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ �
   have c5 := lim_nonneg hl (by fun_prop) (row_top hl S hf)
   have hc : ∀ᶠ p : Pt in V, 0 ≤ p.x + p.z * p.b - ((p.x + p.z * p.b) * (p.x + p.x * p.t)
       + (1 - p.x - p.z * p.t) * (p.z + p.x * p.b)) :=
-    (ev_pos hl (by fun_prop) (by simp only [S.hb, h0]; nlinarith [mul_pos hx1 (sub_pos.2 S.zltx)])).mono
+    (ev_pos hl (by fun_prop) (by simp only [S.hb, h0]; linarith only [mul_pos hx1 (sub_pos.2 S.zltx)])).mono
       fun _ h => h.le
   have hR := (row_right_one hl S hf hc).2
   have c6 := lim_nonneg hl (by fun_prop) (hR.mono fun _ h => h.1)
   have c7 := lim_nonneg hl (by fun_prop) (hR.mono fun _ h => h.2)
   simp only [S.hb, h0, S.hmu, g2] at g0 g1 c1 c2 c3 c4 c5 c6 c7
   have a0 : P.a0 = 0 := by linarith
-  have a1 : P.a1 = -P.b0 := by linarith
+  have a1 : P.a1 = -P.b0 := by linarith only [g1]
   rw [a0, a1] at c6 c7
   rw [a1] at c3
   have x0 : 0 < P.x := by linarith
@@ -904,9 +904,9 @@ theorem no_fit_outside (V : Ultrafilter Pt) {P : Pt} (hl : (V : Filter Pt) ≤ �
   have hs : 0 ≤ P.s := by linarith
   have h2 := mul_nonneg (mul_nonneg x0.le hz.le) hd
   have h3 := mul_nonneg (mul_nonneg hx1.le hz.le) hs
-  exact norm_limit hl hf a0 (by linarith) b00 g2
-    ((mul_eq_zero.1 (by linarith : (1 - P.x) * P.z * P.s = 0)).resolve_left (mul_pos hx1 hz).ne')
-    ((mul_eq_zero.1 (by linarith : P.x * P.z * P.d = 0)).resolve_left (mul_pos x0 hz).ne') o00 o10
+  exact norm_limit hl hf a0 (by linarith only [g1, c1, c3, e1, e2]) b00 g2
+    ((mul_eq_zero.1 (by linarith only [c7, h2, h3] : (1 - P.x) * P.z * P.s = 0)).resolve_left (mul_pos hx1 hz).ne')
+    ((mul_eq_zero.1 (by linarith only [c7, h2, h3] : P.x * P.z * P.d = 0)).resolve_left (mul_pos x0 hz).ne') o00 o10
 
 /-- **No fit near the arc.** The parameters of two different poses with one shadow inside the other, with `g ≤ 0`, do
 not accumulate at the arc. -/

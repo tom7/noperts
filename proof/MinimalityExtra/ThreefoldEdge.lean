@@ -380,13 +380,13 @@ theorem of_rise (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H
   · change ht g (cv x z 0) _ < ht g (cv x z 2) _
     hts
     -- linear in `g`, and positive at both ends of the interval
-    nlinarith [mul_pos hg' hn, mul_pos (sub_pos.2 hg) (by linarith : 0 < x - z + 1)]
+    linarith only [mul_pos hg' hn, mul_pos (sub_pos.2 hg) (by linarith : 0 < x - z + 1)]
   · change ht g (cv x z 3) _ < ht g (cv x z 5) _
     hts
-    nlinarith
+    linarith only [hE]
   · change ht g (cv x z 5) _ < ht g (cv x z 6) _
     hts
-    nlinarith [mul_pos (sub_pos.2 hg) (mul_pos hd hd)]
+    linarith only [mul_pos (sub_pos.2 hg) (mul_pos hd hd)]
 
 /-- `1 < x ≤ z + 1`: the outline `w 2, p 1, p 2, w 1`, where `p 0` is hidden behind `w 2`. -/
 theorem of_long (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H : Shape x z) (hg : g < 1) (hx1 : 1 < x) (h : x ≤ z + 1) :
@@ -408,10 +408,10 @@ theorem of_long (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H
     · sgn
   · change ht g (cv x z 3) _ < ht g (cv x z 2) _
     hts
-    nlinarith [mul_pos (sub_pos.2 hg) hd]
+    linarith only [mul_pos (sub_pos.2 hg) hd]
   · change ht g (cv x z 5) _ < ht g (cv x z 6) _
     hts
-    nlinarith [mul_pos (sub_pos.2 hg) (mul_pos hd hd)]
+    linarith only [mul_pos (sub_pos.2 hg) (mul_pos hd hd)]
 
 /-- `z + 1 < x`: the outline `p 1, w 0, w 1, p 0`, where `w 2` is hidden behind `p 0`. -/
 theorem of_longer (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H : Shape x z) (hg : g < 1) (h : z + 1 < x) :
@@ -426,10 +426,10 @@ theorem of_longer (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) 
     ⟨by sgn, by sgn⟩ ⟨by sgn, by sgn⟩ ⟨by sgn, by sgn⟩ ⟨by sgn, by sgn⟩ ?_ (Or.inr ?_)
   · change ht g (cv x z 5) _ < ht g (cv x z 4) _
     hts
-    nlinarith [mul_pos (sub_pos.2 hg) hd]
+    linarith only [mul_pos (sub_pos.2 hg) hd]
   · change ht g (cv x z 1) _ < ht g (cv x z 2) _
     hts
-    nlinarith
+    linarith only [hg]
 
 /-- `x = 1` and the opposite edge does not rise: the outline `w 2, p 1, p 2, w 1, p 0` of a view that is tilted away from `u`. The tilt makes the
 opposite edge fall, also if it is level at `u`. -/
@@ -440,17 +440,17 @@ theorem of_one (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H 
   have hg0 : 0 < -g := by
     by_contra! h
     have h1 : 0 ≤ g := by linarith
-    nlinarith [mul_nonneg h1 (by positivity : 0 ≤ 1 + z + z ^ 2)]
+    linarith only [hE, hz, mul_nonneg h1 (by positivity : 0 ≤ 1 + z + z ^ 2)]
   obtain ⟨d, hd⟩ : ∃ d, d = (1 - z) / 2 := ⟨_, rfl⟩
   have hd0 : 0 < d := by linarith
   obtain ⟨t, ht'⟩ : ∃ t, t = -g * z * d := ⟨_, rfl⟩
   have hzd := mul_pos hz hd0
   have ht0 : 0 < t := by rw [ht']; positivity
-  have ht1 : 2 * t < z * d := by rw [ht']; nlinarith
-  have ht2 : 2 * t < z := by nlinarith
-  have ht3 : z * t < t := by nlinarith
+  have ht1 : 2 * t < z * d := by rw [ht']; nlinarith only [hg', hzd]
+  have ht2 : 2 * t < z := by nlinarith only [hg', hz, hd, ht', ht0, ht1]
+  have ht3 : z * t < t := by nlinarith only [hz1, ht0]
   have hzz := mul_pos hz hz1
-  have hzd' : z * d < d := by nlinarith
+  have hzd' : z * d < d := by nlinarith only [hz, hz1, hd]
   refine one_hill5 hs hp hD H ![t, 1, z + d] 0 ![6, 2, 3, 5, 1] (by decide) H.e62 H.e23 H.e35 H.e51 H.e16
     ⟨Or.inl ?_, Or.inl ?_⟩ ⟨Or.inl ?_, Or.inl ?_⟩ ⟨Or.inl ?_, Or.inl ?_⟩ ⟨Or.inl ?_, Or.inl ?_⟩ ⟨Or.inl ?_, Or.inl ?_⟩ ?_ (Or.inl ?_) ?_
   any_goals
@@ -458,19 +458,19 @@ theorem of_one (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H 
     nlinarith
   · change ht g (cv 1 z 3) _ < ht g (cv 1 z 2) _
     hts
-    nlinarith
+    nlinarith only [hg', hE, hz, hz1, hd, ht', ht0, ht1, ht3]
   · change ht g (cv 1 z 5) _ < ht g (cv 1 z 3) _
     hts
     have h1 : t * (1 + g * z) + g * (1 + z) * d < 0 := by
-      have : t * (1 + g * z) < t := by nlinarith [mul_pos ht0 (mul_pos hg0 hz)]
-      have : t < -g * d := by rw [ht']; nlinarith [mul_pos hg0 hd0]
+      have : t * (1 + g * z) < t := by linarith only [mul_pos ht0 (mul_pos hg0 hz)]
+      have : t < -g * d := by rw [ht']; nlinarith only [hE, hz, ht', ht3, hzd']
       nlinarith [mul_pos hg0 hzd]
-    nlinarith
+    linarith only [hE, h1]
   · change ht g (cv 1 z 1) _ < ht g (cv 1 z 6) _
     hts
     have h1 : 0 ≤ (1 + 2 * g) * (z + (z + d)) := mul_nonneg hg'.le (by linarith)
     have h2 : 0 < (1 + 2 * g) * ((1 + z) * t) := mul_pos hg' (mul_pos (by linarith) ht0)
-    nlinarith [mul_pos hz hz]
+    linarith only [hd, ht0, ht1, ht3, hzd', h1, h2, mul_pos hz hz]
 
 /-- The theorem below for a basis of positive orientation. -/
 theorem of_pos (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H : Shape x z) (hg : g < 1) (hg' : 0 < 1 + 2 * g)
@@ -483,7 +483,7 @@ theorem of_pos (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H 
   by_cases hE : 0 < (1 - g) * (x ^ 2 + 2 * x * z - x - z) + g * (2 * x + z - 1) ^ 2
   · exact of_rise hs hp hD H hg hg' hx hE
   · obtain rfl : x = 1 := le_antisymm hx (h.resolve_right hE)
-    exact of_one hs hp hD H hg' (by nlinarith)
+    exact of_one hs hp hD H hg' (by linarith only [hE])
 
 end Outlines
 
@@ -495,7 +495,7 @@ theorem det3_ne_zero_of_sym {g : ℝ} {p : Fin 3 → ℝ³} (hp : Sym g p) (hg :
   have e : det3 (p 0) (p 1) (p 2) = Minimality.det3 (p 0) (p 1) (p 2) := by
     simp only [MinimalityExtra.det3, Minimality.det3_expand]
   rw [e]
-  intro h0; rw [h0] at h3; nlinarith
+  intro h0; rw [h0] at h3; linarith only [h3, h4]
 
 end ThreefoldEdge
 

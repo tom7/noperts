@@ -192,7 +192,7 @@ theorem exists_slope {ι : Type*} (s : Finset ι) (D E : ι → ℝ) (h0 : ∀ i
     rcases lt_trichotomy (D j) 0 with n | z | p
     · have := h i hi j hj pi n
       have e : E j - E i / D i * D j = (D i * E j - D j * E i) / D i := by field_simp
-      rw [e]; exact div_nonpos_of_nonpos_of_nonneg (by linarith) pi.le
+      rw [e]; exact div_nonpos_of_nonpos_of_nonneg (by linarith only [this]) pi.le
     · rw [z, h0 j hj z]; simp
     · have := (div_le_iff₀ p).1 (hm j (mem_filter.2 ⟨hj, p⟩))
       linarith
@@ -562,7 +562,7 @@ theorem opens : (⟪(!₂[1, 7, 0] : ℝ³), !₂[0, 0, 1]⟫ = 0 ∧ ⟪(!₂[1
   simp only [solid, mem_insert, mem_singleton] at hx
   rcases hx with rfl | rfl | rfl | rfl
   · refine ⟨1 / 20, by norm_num, inside _ ?_ ?_ ?_⟩ <;>
-      simp [PiLp.inner_apply, Fin.sum_univ_three, B0, B1, ht] <;> nlinarith [hsB]
+      simp [PiLp.inner_apply, Fin.sum_univ_three, B0, B1, ht] <;> nlinarith only [hq, hsB]
   · refine ⟨1 / 20, by norm_num, inside _ ?_ ?_ ?_⟩ <;>
       simp [PiLp.inner_apply, Fin.sum_univ_three, ht] <;> linarith
   · refine ⟨1 / 20, by norm_num, inside _ ?_ ?_ ?_⟩ <;>

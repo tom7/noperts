@@ -94,12 +94,12 @@ theorem isRupert_of_reflection_at_face (hdet : det3 a b c ≠ 0) {ν R X Y a₀ 
     (pa : 0 < a₀) (pb : 0 ≤ b₁) (pc : 0 < c₂) (h1 : c₂ < a₂) (h2 : a₂ < 1 + c₂) (h3 : a₀ < c₀) (h4 : c₀ < 1 + a₀) (hX0 : 0 ≤ X)
     (r1 : X * (a₁ - a₀ + R * ν) < Y * (b₀ - a₀)) (r2 : X * (a₂ - c₂) < Y * (b₂ - c₂)) : IsRupert V := by
   obtain ⟨g, hg, hgx⟩ := exists_reflection hac hν
-  have hR : 0 < R := by linarith
+  have hR : 0 < R := by linarith only [hX, pa, pb, pc, hX0]
   -- The two rows give `X < Y`.
   have hXY : X < Y := by
     have e : X * (a₁ - a₀ + R * ν) + X * (a₂ - c₂) - (Y * (b₀ - a₀) + Y * (b₂ - c₂)) = X - Y := by
-      have e1 : a₁ - a₀ + R * ν + (a₂ - c₂) = 1 + Y := by rw [hY, hX]; linarith
-      have e2 : b₀ - a₀ + (b₂ - c₂) = 1 + X := by rw [hX]; linarith
+      have e1 : a₁ - a₀ + R * ν + (a₂ - c₂) = 1 + Y := by rw [hY, hX]; linarith only [sA]
+      have e2 : b₀ - a₀ + (b₂ - c₂) = 1 + X := by rw [hX]; linarith only [sB]
       linear_combination X * e1 - Y * e2
     linarith
   have hY0 : 0 < Y := by linarith
@@ -117,7 +117,8 @@ theorem isRupert_of_reflection_at_face (hdet : det3 a b c ≠ 0) {ν R X Y a₀ 
     have near : ∀ m P : ℝ, 0 < P → ∀ᶠ ε in 𝓝[>] (0 : ℝ), m * ε < P := fun m P h => by
       have : ContinuousAt (fun ε : ℝ => m * ε) 0 := by fun_prop
       exact (this.eventually (gt_mem_nhds (by simpa using h))).filter_mono nhdsWithin_le_nhds
-    obtain ⟨ε, ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩ := (((((near 1 a₀ pa).and (near 1 c₂ pc)).and (near 2 (t * Y - X) (by linarith))).and (near 2 (1 + c₂ - a₂) (by linarith))).and
+    obtain ⟨ε, ⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩ := (((((near 1 a₀ pa).and (near 1 c₂ pc)).and (near 2 (t * Y - X)
+      (by linarith only [t3]))).and (near 2 (1 + c₂ - a₂) (by linarith only [h2]))).and
       (near 2 (1 + a₀ - c₀) (by linarith))).and self_mem_nhdsWithin |>.exists
     exact ⟨ε, h6, by linarith, by linarith, h3, h4, h5⟩
   obtain ⟨β, hβ⟩ : ∃ β, R * β = a₀ - R * ν - ε := ⟨(a₀ - R * ν - ε) / R, mul_div_cancel₀ _ hR.ne'⟩
@@ -152,50 +153,50 @@ theorem isRupert_of_reflection_at_face (hdet : det3 a b c ≠ 0) {ν R X Y a₀ 
   · exact .inl (subset_convexHull ℝ _ (by simp [gb]))
   · exact .inl (subset_convexHull ℝ _ (by simp [gc]))
   · refine .inr ?_
-    rw [hgx, show a₀ + a₁ + a₂ - 1 = R by linarith]
+    rw [hgx, show a₀ + a₁ + a₂ - 1 = R by linarith only [sA]]
     refine under_face hdet h0 ha hb hc hs ?_ ?_ ?_
-    · rw [show a₁ + R * ν + (a₀ - R * ν) + a₂ - 1 = R by linarith, hα]; linarith
-    · rw [show a₁ + R * ν + (a₀ - R * ν) + a₂ - 1 = R by linarith, hβ]; linarith
-    · rw [show a₁ + R * ν + (a₀ - R * ν) + a₂ - 1 = R by linarith, hγ]; linarith
+    · rw [show a₁ + R * ν + (a₀ - R * ν) + a₂ - 1 = R by linarith only [sA], hα]; linarith
+    · rw [show a₁ + R * ν + (a₀ - R * ν) + a₂ - 1 = R by linarith only [sA], hβ]; linarith only [e0]
+    · rw [show a₁ + R * ν + (a₀ - R * ν) + a₂ - 1 = R by linarith only [sA], hγ]; linarith
   · -- the image of `B` is in the triangle `b`, `c`, `A`, or in the triangle `a`, `b`, `c`
     refine .inr ?_
-    rw [hgx, show b₀ + b₁ + b₂ - 1 = R by linarith]
+    rw [hgx, show b₀ + b₁ + b₂ - 1 = R by linarith only [sB]]
     obtain ⟨s, hs'⟩ : ∃ s, s = 1 - t := ⟨_, rfl⟩
     have s0 : 0 < s := by linarith
     have s1 : s ≤ 1 := by linarith
     have sε := mul_pos s0 e0
     have tε := mul_pos t0 e0
-    obtain rfl : t = 1 - s := by linarith
+    obtain rfl : t = 1 - s := by linarith only [hs']
     obtain ⟨x, hx⟩ : ∃ x, s * x = b₁ + R * ν - (1 - s) * a₀ := ⟨(b₁ + R * ν - (1 - s) * a₀) / s, mul_div_cancel₀ _ s0.ne'⟩
     obtain ⟨y, hy⟩ : ∃ y, s * y = b₀ - R * ν - (1 - s) * a₁ := ⟨(b₀ - R * ν - (1 - s) * a₁) / s, mul_div_cancel₀ _ s0.ne'⟩
     obtain ⟨z, hz⟩ : ∃ z, s * z = b₂ - (1 - s) * a₂ := ⟨(b₂ - (1 - s) * a₂) / s, mul_div_cancel₀ _ s0.ne'⟩
     have sum : x + y + z - 1 = R := by
       have : s * (x + y + z - 1 - R) = 0 := by linear_combination hx + hy + hz + sB - (1 - s) * sA
-      linarith [(mul_eq_zero.1 this).resolve_left s0.ne']
+      linarith only [(mul_eq_zero.1 this).resolve_left s0.ne']
     have hU : Under V ((1 - β - γ) • a + β • b + γ • c) (x • a + y • b + z • c) := by
       refine under_face hdet h0 ha hb hc hs ?_ ?_ ?_
       · rw [sum, hα]
         refine pos_of_mul_pos_right (a := s) ?_ s0.le
         have e : s * (x - (R - (a₀ - R * ν - ε) - (c₂ - ε))) = (1 - s) * Y - X - 2 * ε + 2 * ((1 - s) * ε) := by
           linear_combination hx - (1 - s) * hY + s * hX
-        rw [e]; linarith
+        rw [e]; linarith only [e3, tε]
       · rw [sum, hβ]
         refine pos_of_mul_pos_right (a := s) ?_ s0.le
         have e : s * (y - (a₀ - R * ν - ε)) = b₀ - a₀ - (1 - s) * (a₁ - a₀ + R * ν) + s * ε := by linear_combination hy
-        rw [e]; linarith
+        rw [e]; linarith only [sε, t1]
       · rw [sum, hγ]
         refine pos_of_mul_pos_right (a := s) ?_ s0.le
         have e : s * (z - (c₂ - ε)) = b₂ - c₂ - (1 - s) * (a₂ - c₂) + s * ε := by linear_combination hz
-        rw [e]; linarith
+        rw [e]; linarith only [sε, t2]
     have := hU.combo (subset_convexHull ℝ _ hA) s0 s1
     convert this using 1
     linear_combination (norm := module) (-hx) • a - hy • b - hz • c
   · refine .inr ?_
-    rw [hgx, show c₀ + c₁ + c₂ - 1 = R by linarith]
+    rw [hgx, show c₀ + c₁ + c₂ - 1 = R by linarith only [sC]]
     refine under_face hdet h0 ha hb hc hs ?_ ?_ ?_
-    · rw [show c₁ + R * ν + (c₀ - R * ν) + c₂ - 1 = R by linarith, hα]; linarith
-    · rw [show c₁ + R * ν + (c₀ - R * ν) + c₂ - 1 = R by linarith, hβ]; linarith
-    · rw [show c₁ + R * ν + (c₀ - R * ν) + c₂ - 1 = R by linarith, hγ]; linarith
+    · rw [show c₁ + R * ν + (c₀ - R * ν) + c₂ - 1 = R by linarith only [sC], hα]; linarith
+    · rw [show c₁ + R * ν + (c₀ - R * ν) + c₂ - 1 = R by linarith only [sC], hβ]; linarith
+    · rw [show c₁ + R * ν + (c₀ - R * ν) + c₂ - 1 = R by linarith only [sC], hγ]; linarith
 
 /-! ## Views nearly along `a` -/
 
@@ -207,10 +208,10 @@ theorem under_quad_aux (hdet : det3 a b c ≠ 0) (h0 : (0 : ℝ³) ∈ V) (ha : 
     have h : 0 < (Y * (1 - x) - y * (1 - X)) / (X + Y) := div_pos (by linarith) (by linarith)
     refine ⟨min y ((Y * (1 - x) - y * (1 - X)) / (X + Y)) / 2, half_pos (lt_min hy h), ?_, ?_⟩
     · linarith [min_le_left y ((Y * (1 - x) - y * (1 - X)) / (X + Y))]
-    · rw [← lt_div_iff₀ (by linarith)]
+    · rw [← lt_div_iff₀ (by linarith only [hX, hy, h1, hle])]
       linarith [min_le_right y ((Y * (1 - x) - y * (1 - X)) / (X + Y))]
   obtain ⟨t, ht⟩ : ∃ t, t * Y = y - δ := ⟨(y - δ) / Y, div_mul_cancel₀ _ hY.ne'⟩
-  have t0 : 0 < t := pos_of_mul_pos_left (by rw [ht]; linarith) hY.le
+  have t0 : 0 < t := pos_of_mul_pos_left (by rw [ht]; linarith only [d1]) hY.le
   have dX := mul_pos d0 hX
   have c1 : 0 < x - t * X := pos_of_mul_pos_left (b := Y) (by
     have e : (x - t * X) * Y = x * Y - y * X + δ * X := by linear_combination (-X) * ht
@@ -360,7 +361,7 @@ theorem isRupert_of_face_reflection (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠
   have hX' : X = R - q i i - q j j - q k k := by
     have := sum_distinct hij hjk hik fun l => q l l
     rw [Fin.sum_univ_three] at this
-    linarith
+    linarith only [hX, this]
   refine isRupert_of_reflection_at_face (det3_ne_zero_of_distinct hli hij hjk hik) hp hν tip_mem (first_mem i) (first_mem j) (first_mem k) (second_mem hij hjk hik i)
     (fun v hv => ?_) (hs' i) (hs' j) (hs' k) hX' hY (hd i) (hd j).le (hd k) (ho i k hik) h1 (ho k i hik.symm) h2 hX0 r1 r2
   rcases cases_of_mem hij hjk hik hv with h | h | h | h | ⟨l, h⟩
@@ -401,13 +402,13 @@ theorem isRupert_of_larger (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (hli 
   have o5 := h1 k i hik.symm
   refine isRupert_of_edge_reflection hij hjk hik hli hp hp' (hpos i j) fun l => ⟨hpos l i, hpos l k, ?_⟩
   rcases eq_or_of_distinct hij hjk hik l with rfl | rfl | rfl
-  · exact ⟨mul_lt_mul_of_pos_left (by linarith) (hpos _ _), mul_lt_mul_of_pos_right o1.1 (by linarith)⟩
+  · exact ⟨mul_lt_mul_of_pos_left (by linarith) (hpos _ _), mul_lt_mul_of_pos_right o1.1 (by linarith only [o2])⟩
   · rcases hne with h | h
     · have hA' := lt_of_le_of_ne hA h
       exact ⟨mul_lt_mul' hD (by linarith) (by linarith) (hpos _ _), mul_lt_mul hA' (by linarith) (by linarith) (hpos _ _).le⟩
     · have hD' := lt_of_le_of_ne hD h
       exact ⟨mul_lt_mul hD' (by linarith) (by linarith) (hpos _ _).le, mul_lt_mul' hA (by linarith) (by linarith) (hpos _ _)⟩
-  · have o6 : q l l < 1 := by linarith
+  · have o6 : q l l < 1 := by linarith only [hA, o1, h2, h3, hD, o2, o5]
     exact ⟨(mul_le_mul_of_nonneg_left (by linarith) (hpos _ _).le).trans_lt (h2.trans_le (mul_le_mul_of_nonneg_right hD (by linarith))),
       (mul_le_mul_of_nonneg_left (by linarith) (hpos _ _).le).trans_lt (h3.trans_le (mul_le_mul_of_nonneg_right hA (by linarith)))⟩
 
@@ -434,7 +435,7 @@ theorem symmetric_or_turned (hli : LinearIndependent ℝ p) (hp : ∀ i j, ‖p 
   have k21 := key 2 1 0 (by decide) (by decide) (by decide)
   have k02 := key 0 2 1 (by decide) (by decide) (by decide)
   -- The three differences `q i (i + 1) - q (i + 1) i` are equal.
-  have e1 : q 0 1 - q 1 0 = q 1 2 - q 2 1 := by linarith
+  have e1 : q 0 1 - q 1 0 = q 1 2 - q 2 1 := by linarith only [r1, r2, c1, c2]
   have e2 : q 1 2 - q 2 1 = q 2 0 - q 0 2 := by linarith
   rcases lt_trichotomy (q 1 0) (q 0 1) with h | h | h
   · refine .inr (.inl fun i => ?_)

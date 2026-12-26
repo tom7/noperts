@@ -168,12 +168,12 @@ theorem under_opposite {d x P : ℝ} (hb : 0 < b) (hdx : d < x) (hq : 0 < d + 2 
   have P0 : 0 < P := hq.trans hqP
   have s0 := div_pos hq P0
   have s1 := (div_lt_one P0).2 hqP
-  have k : (1 - (x - d)) * ((d + 2 * b * x - b) / P) < 1 := by nlinarith
+  have k : (1 - (x - d)) * ((d + 2 * b * x - b) / P) < 1 := by nlinarith only [hdx, s0, s1]
   refine under_trapezoid (s := (d + 2 * b * x - b) / P) hb hV v1 v2 v4 v5 hP P0 s0 s1 ?_ ?_ ?_
   · rw [div_mul_cancel₀ _ P0.ne']; simp [X]; ring
   all_goals
     rw [show Y !₂[d, x, x] = 0 by simp [Y]]
-    linarith
+    linarith only [k]
 
 /-- The other two opposite points are the left ends of a step to the inside. -/
 theorem under_outer {d x P c l h : ℝ} (hb : 0 < b) (hdx : d < x) (hm : 0 < 1 + 2 * b * x - d - x) (hP : P = x + b * (d + x) - b) (P0 : 0 < P)
@@ -187,18 +187,18 @@ theorem under_outer {d x P c l h : ℝ} (hb : 0 < b) (hdx : d < x) (hm : 0 < 1 +
   have eg : g * P = M := by rw [hg, div_mul_cancel₀ _ P0.ne']
   have g0 : 0 < g := by rw [hg]; exact div_pos M0 P0
   have g1 : g < 1 := by rw [hg]; exact (div_lt_one P0).2 hl
-  have k : c * M < (1 - (x - d)) * g := by rw [← eg]; nlinarith [mul_pos g0 (sub_pos.2 hcP)]
+  have k : c * M < (1 - (x - d)) * g := by rw [← eg]; linarith only [mul_pos g0 (sub_pos.2 hcP)]
   have k0 : 0 < c * M := mul_pos c0 M0
-  have k1 : (1 - (x - d)) * g < 1 - (x - d) := by nlinarith
+  have k1 : (1 - (x - d)) * g < 1 - (x - d) := by nlinarith only [c0, hcP, hl, eg, g1]
   constructor
   · have eY : Y (!₂[x, d, x] + l • vel b c h 0 !₂[x, d, x]) = x - d + c * M := by rw [Y_step, hM]; simp [Y]; ring
-    refine under_trapezoid (s := 1 - g) hb hV v1 v2 v4 v5 hP P0 (by linarith) (by linarith) ?_ ?_ ?_
+    refine under_trapezoid (s := 1 - g) hb hV v1 v2 v4 v5 hP P0 (by linarith) (by linarith only [g0]) ?_ ?_ ?_
     · rw [X_step, sub_mul, eg, hM, hP]; simp [X]; ring
-    all_goals rw [eY]; nlinarith
+    all_goals rw [eY]; linarith only [k, hdx, k0]
   · have eY : Y (!₂[x, x, d] + l • vel b c h 0 !₂[x, x, d]) = d - x + c * M := by rw [Y_step, hM]; simp [Y]; ring
     refine under_trapezoid (s := 1 - g) hb hV v1 v2 v4 v5 hP P0 (by linarith) (by linarith) ?_ ?_ ?_
     · rw [X_step, sub_mul, eg, hM, hP]; simp [X]; ring
-    all_goals rw [eY]; nlinarith
+    all_goals rw [eY]; linarith only [hdx, k, k0]
 
 /-- The first unit vector moves inward, also if it is a corner. -/
 theorem under_first {c l h : ℝ} (hb : 0 < b) (hb1 : b < 1 / 2) (c0 : 0 < c) (c1 : c < 1) (l0 : 0 < l) (l1 : 2 * l < 1 - b)
@@ -206,9 +206,9 @@ theorem under_first {c l h : ℝ} (hb : 0 < b) (hb1 : b < 1 / 2) (c0 : 0 < c) (c
     Under V (view b 0) (!₂[1, 0, 0] + l • vel b c h 0 !₂[1, 0, 0]) := by
   have b1 : 0 < 1 - b := by linarith
   have k0 : 0 < l * (1 + 2 * b) := by positivity
-  have k1 : l * (1 + 2 * b) / (1 - b) < 1 := (div_lt_one b1).2 (by nlinarith)
+  have k1 : l * (1 + 2 * b) / (1 - b) < 1 := (div_lt_one b1).2 (by nlinarith only [hb, hb1, l1])
   have k2 : l * (1 + 2 * b) * c < l * (1 + 2 * b) / (1 - b) := by
-    rw [lt_div_iff₀ b1]; nlinarith [mul_pos k0 (show 0 < 1 - c * (1 - b) by nlinarith)]
+    rw [lt_div_iff₀ b1]; linarith only [mul_pos k0 (show 0 < 1 - c * (1 - b) by nlinarith only [hb, c0, c1])]
   have k3 : 0 < l * (1 + 2 * b) * c := by positivity
   refine under_triangle (c0 := 1 - l * (1 + 2 * b) / (1 - b)) (c1 := (l * (1 + 2 * b) / (1 - b) - l * (1 + 2 * b) * c) / 2) (c2 := (l * (1 + 2 * b) / (1 - b) + l * (1 + 2 * b) * c) / 2)
     hb hb1 hV v0 v1 v2 (by linarith) (by linarith) (by linarith) (by ring) ?_ ?_
@@ -222,12 +222,12 @@ theorem under_pair {d x P c : ℝ} (hb : 0 < b) (hb1 : b < 1 / 2) (hdx : d < x) 
       Under V (view b 0) (!₂[0, 0, 1] + !₂[c * P / 2, c * (1 + 2 * b ^ 2) / 2, -(c * (1 + 2 * b ^ 2)) / 2]) := by
   have b2 : b ^ 2 < 1 / 4 := by nlinarith
   have bb : 0 < b ^ 2 := by positivity
-  have hca : c * (1 + 2 * b ^ 2) < 3 / 4 := by nlinarith
-  have hca' : (1 - (x - d)) * (c / 2) < c * (1 + 2 * b ^ 2) := by nlinarith [mul_pos c0 bb, mul_pos c0 (sub_pos.2 hdx)]
-  have hc4 : (1 - (x - d)) * (c / 2) < 1 / 4 := by nlinarith [mul_pos c0 (sub_pos.2 hdx)]
+  have hca : c * (1 + 2 * b ^ 2) < 3 / 4 := by nlinarith only [c1, b2]
+  have hca' : (1 - (x - d)) * (c / 2) < c * (1 + 2 * b ^ 2) := by linarith only [c0, mul_pos c0 bb, mul_pos c0 (sub_pos.2 hdx)]
+  have hc4 : (1 - (x - d)) * (c / 2) < 1 / 4 := by linarith only [c1, mul_pos c0 (sub_pos.2 hdx)]
   constructor
   all_goals
-    refine under_trapezoid (s := c / 2) hb hV v1 v2 v4 v5 hP P0 (by linarith) (by linarith) ?_ ?_ ?_
+    refine under_trapezoid (s := c / 2) hb hV v1 v2 v4 v5 hP P0 (by linarith only [c0]) (by linarith only [c1, b2, bb]) ?_ ?_ ?_
     · simp [X]; ring
     all_goals simp [Y]; linarith
 
@@ -239,17 +239,18 @@ theorem six {d x : ℝ} (hb : 0 < b) (hb1 : b < 1 / 2) (hdx : d < x) (hxd : x < 
       Under V (view b e) y ∨ Under V (view b e) (y + (cross ω y + τ)) := by
   obtain ⟨P, hP⟩ : ∃ P, P = x + b * (d + x) - b := ⟨_, rfl⟩
   have hPq : (d + 2 * b * x - b) + (x - d) * (1 - b) = P := by rw [hP]; ring
-  have hr : 0 < (x - d) * (1 - b) := mul_pos (by linarith) (by linarith)
+  have hr : 0 < (x - d) * (1 - b) := mul_pos (by linarith only [hdx]) (by linarith)
   have P0 : 0 < P := by linarith
   obtain ⟨c, hc⟩ : ∃ c, c = (1 - (x - d)) / (2 * (1 + P)) := ⟨_, rfl⟩
-  have c0 : 0 < c := by rw [hc]; exact div_pos (by linarith) (by linarith)
+  have c0 : 0 < c := by rw [hc]; exact div_pos (by linarith only [hxd]) (by linarith only [hb, hb1, hq, hP, hr])
   have hcP : c * (2 * (1 + P)) = 1 - (x - d) := by rw [hc, div_mul_cancel₀]; positivity
   have cP0 : 0 < c * P := mul_pos c0 P0
-  have c1 : c < 1 / 2 := by nlinarith
+  have c1 : c < 1 / 2 := by linarith only [hdx, hcP, cP0]
   obtain ⟨l, l0, l1, l2⟩ : ∃ l : ℝ, 0 < l ∧ 2 * l < 1 - b ∧ l * (1 + 2 * b * x - d - x) < P := by
-    obtain ⟨m, m0, m1⟩ := exists_between (lt_min (show 0 < (1 - b) / 2 by linarith) (div_pos P0 hm))
-    exact ⟨m, m0, by linarith [min_le_left ((1 - b) / 2) (P / (1 + 2 * b * x - d - x))], (lt_div_iff₀ hm).1 (m1.trans_le (min_le_right _ _))⟩
-  have u3 := under_opposite hb hdx hq hP (by linarith) hV v1 v2 v4 v5
+    obtain ⟨m, m0, m1⟩ := exists_between (lt_min (show 0 < (1 - b) / 2 by linarith only [hb1]) (div_pos P0 hm))
+    exact ⟨m, m0, by linarith only [m1, min_le_left ((1 - b) / 2) (P / (1 + 2 * b * x - d - x))],
+      (lt_div_iff₀ hm).1 (m1.trans_le (min_le_right _ _))⟩
+  have u3 := under_opposite hb hdx hq hP (by linarith only [hP, hr]) hV v1 v2 v4 v5
   obtain ⟨u4, u5⟩ := under_outer (h := c * P / 2) hb hdx hm hP P0 c0 (by linarith) l0 l2 hV v1 v2 v4 v5
   have u0 := under_first (h := c * P / 2) hb hb1 c0 (by linarith) l0 l1 hV v0 v1 v2
   obtain ⟨u1, u2⟩ := under_pair hb hb1 hdx hP P0 c0 c1 hV v1 v2 v4 v5
@@ -257,7 +258,7 @@ theorem six {d x : ℝ} (hb : 0 < b) (hb1 : b < 1 / 2) (hdx : d < x) (hxd : x < 
   filter_upwards [u3.eventually tv tendsto_const_nhds, u4.eventually tv (tendsto_step b l c _ _), u5.eventually tv (tendsto_step b l c _ _), u0.eventually tv (tendsto_step b l c _ _),
     u1.eventually tv tendsto_const_nhds, u2.eventually tv tendsto_const_nhds, Ioo_mem_nhdsGT one_pos] with e w3 w4 w5 w0 w1 w2 he
   have le0 : 0 < l * e := mul_pos l0 he.1
-  have le1 : l * e ≤ 1 := by nlinarith [he.1, he.2]
+  have le1 : l * e ≤ 1 := by nlinarith only [hb, hdx, c0, hcP, cP0, l0, l1, le0, he.2]
   refine ⟨l • !₂[-c, 1 - c * b, -1 - c * b], l • (!₂[-1, -c / 2, c / 2] + (e * (c * P / 2)) • !₂[1, 0, 0]), ?_⟩
   simp only [step_eq, forall_mem_insert, mem_singleton, forall_eq]
   refine ⟨.inr w0, .inr ?_, .inr ?_, .inl w3, .inr w4, .inr w5⟩
@@ -272,22 +273,22 @@ theorem under_exchanged (hb : 0 < b) (h1 : b < 1 / 2) (hV : (interior (convexHul
   have b1 : 0 < 1 - b := by linarith
   obtain ⟨a0, a1, a2, e, eX, eY, e0, e1, e2⟩ := unit_coords h1 T
   obtain ⟨n, hn⟩ : ∃ n, n = (1 - T 0 - T 1 - T 2) * (1 / (2 * (1 - b))) := ⟨_, rfl⟩
-  have n0 : 0 < n := by rw [hn]; exact mul_pos (by linarith) (by positivity)
+  have n0 : 0 < n := by rw [hn]; exact mul_pos (by linarith only [hs]) (by positivity)
   have ek : (1 - T 0 - T 1 - T 2) * (b / (1 - b)) = 2 * b * n := by rw [hn]; field_simp
   rw [ek] at e0
   rw [← hn] at e1 e2
   have t0 := h0 0
   have t2 := h0 2
-  have p1 : 0 < T 1 + n := by linarith
+  have p1 : 0 < T 1 + n := by linarith only [h01, n0, t0]
   have hU : (T 0 + n) / (T 1 + n) * (T 1 + n) = T 0 + n := div_mul_cancel₀ _ p1.ne'
-  have U0 : 0 < (T 0 + n) / (T 1 + n) := div_pos (by linarith) p1
-  have U1 : (T 0 + n) / (T 1 + n) < 1 := (div_lt_one p1).2 (by linarith)
+  have U0 : 0 < (T 0 + n) / (T 1 + n) := div_pos (by linarith only [n0, t0]) p1
+  have U1 : (T 0 + n) / (T 1 + n) < 1 := (div_lt_one p1).2 (by linarith only [h01])
   have hR : 0 < T 1 - 2 * b * n - (T 0 + n) / (T 1 + n) * (T 0 - 2 * b * n) := by
     refine pos_of_mul_pos_left (b := T 1 + n) ?_ p1.le
     have : (T 1 - 2 * b * n - (T 0 + n) / (T 1 + n) * (T 0 - 2 * b * n)) * (T 1 + n) = (T 1 - T 0) * (T 1 + T 0 + n * (1 - 2 * b)) := by
       linear_combination (-(T 0 - 2 * b * n)) * hU
     rw [this]
-    exact mul_pos (by linarith) (by nlinarith [mul_pos n0 (show 0 < 1 - 2 * b by linarith)])
+    exact mul_pos (by linarith only [h01]) (by linarith only [h01, t0, mul_pos n0 (show 0 < 1 - 2 * b by linarith only [h1])])
   have ev : ∀ᶠ q in 𝓝 ((T 0 + n) / (T 1 + n)), 0 < T 1 - 2 * b * n - q * (T 0 - 2 * b * n) := by
     have : Continuous fun q : ℝ => T 1 - 2 * b * n - q * (T 0 - 2 * b * n) := by fun_prop
     exact this.continuousAt.eventually (lt_mem_nhds hR)
@@ -299,8 +300,8 @@ theorem under_exchanged (hb : 0 < b) (h1 : b < 1 / 2) (hV : (interior (convexHul
     · exact q2
     · simpa [e0] using q1
     · simpa [e1] using q4
-    · have : 0 < (1 - q) * (T 2 + n) := mul_pos (by linarith) (by linarith)
-      simp [e2]; linarith
+    · have : 0 < (1 - q) * (T 2 + n) := mul_pos (by linarith only [U1, q3]) (by linarith only [n0, t2])
+      simp [e2]; linarith only [this]
   · simp [Fin.sum_univ_four]; linear_combination (1 - q) * e - e0 - e1 - e2
   · simp [Fin.sum_univ_four, eX]; simp only [X] at *; simp; ring
   · simp [Fin.sum_univ_four, eY]; simp only [Y] at *; simp; ring
@@ -315,10 +316,10 @@ theorem under_tip (hb : 0 < b) (h1 : b < 1 / 2) (hV : (interior (convexHull ℝ 
     {T : ℝ³} (h0 : ∀ i, 0 ≤ T i) (hs : T 0 + T 1 + T 2 < 1) (h : b * (1 - T 0 - T 1 - T 2) < (1 - b) * T 0) : Under V (view b 0) T := by
   have b1 : 0 < 1 - b := by linarith
   obtain ⟨a0, a1, a2, e, eX, eY, e0, e1, e2⟩ := unit_coords h1 T
-  have n0 : 0 < (1 - T 0 - T 1 - T 2) * (1 / (2 * (1 - b))) := mul_pos (by linarith) (by positivity)
-  refine under_triangle hb h1 hV v0 v1 v2 ?_ (by linarith [h0 1]) (by linarith [h0 2]) e eX eY
+  have n0 : 0 < (1 - T 0 - T 1 - T 2) * (1 / (2 * (1 - b))) := mul_pos (by linarith only [hs]) (by positivity)
+  refine under_triangle hb h1 hV v0 v1 v2 ?_ (by linarith only [e1, n0, h0 1]) (by linarith only [e2, n0, h0 2]) e eX eY
   rw [e0, ← mul_div_assoc, sub_pos, div_lt_iff₀ b1]
-  linarith
+  linarith only [h]
 
 /-! ## The solids -/
 
@@ -422,18 +423,18 @@ theorem wall_or {d x : ℝ} (h0 : 0 < d) (h1 : d < x) : x + d < x ^ 2 + 2 * d * 
   rcases lt_or_ge d 1 with a | a
   · rcases lt_or_ge x (1 + d) with c | c
     · exact .inr ⟨a, c⟩
-    · left; nlinarith [mul_pos h0 h0]
+    · left; nlinarith only [h0, h1, a, c, mul_pos h0 h0]
   · left; nlinarith
 
 theorem exists_b {d x : ℝ} (h0 : 0 < d) (h1 : d < x) (hd : d < 1) : ∃ b : ℝ, 0 < b ∧ b < 1 / 2 ∧ 0 < 1 + 2 * b * x - d - x ∧ 0 < d + 2 * b * x - b := by
   rcases lt_or_ge x (1 / 2) with a | a
-  · exact ⟨d, h0, by linarith, by nlinarith, by nlinarith⟩
+  · exact ⟨d, h0, by linarith only [h1, a], by nlinarith only [h0, h1, a], by nlinarith only [h0, h1]⟩
   · have x0 : 0 < x := by linarith
     obtain ⟨b, b1, b2⟩ := exists_between (max_lt (show (0 : ℝ) < 1 / 2 by norm_num) (show (d + x - 1) / (2 * x) < 1 / 2 by rw [div_lt_iff₀ (by positivity)]; linarith))
     have b3 := (le_max_right _ _).trans_lt b1
     have b0 := (le_max_left _ _).trans_lt b1
     rw [div_lt_iff₀ (by positivity)] at b3
-    exact ⟨b, b0, b2, by linarith, by nlinarith⟩
+    exact ⟨b, b0, b2, by linarith, by nlinarith only [h0, a, b0]⟩
 
 theorem isRupert {d x : ℝ} {T : ℝ³} (h0 : 0 < d) (h1 : d < x) (hT : ∀ i, 0 ≤ T i) (hs : T 0 + T 1 + T 2 < 1) (hne : ¬ (T 0 = T 1 ∧ T 1 = T 2)) : IsRupert (sol d x T) := by
   rcases wall_or h0 h1 with w | ⟨a, c⟩
@@ -442,13 +443,14 @@ theorem isRupert {d x : ℝ} {T : ℝ³} (h0 : 0 < d) (h1 : d < x) (hT : ∀ i, 
   rcases lt_or_ge (T 0) (T 1) with k | k
   · exact isRupert_of_lt b0 b1 h1 c hm hq hT hs k
   rcases lt_or_ge (T 1) (T 2) with k' | k'
-  · exact isRupert_turn (isRupert_of_lt b0 b1 h1 c hm hq (fun i => by fin_cases i <;> simp [hT]) (by simp; linarith) (by simpa using k'))
-  · have k3 : T 2 < T 0 := lt_of_not_ge fun h => hne ⟨by linarith, by linarith⟩
+  · exact isRupert_turn (isRupert_of_lt b0 b1 h1 c hm hq (fun i => by fin_cases i <;> simp [hT]) (by simp; linarith only [hs])
+      (by simpa using k'))
+  · have k3 : T 2 < T 0 := lt_of_not_ge fun h => hne ⟨by linarith only [k, k', h], by linarith only [k, k', h]⟩
     exact isRupert_turn (isRupert_turn (isRupert_of_lt b0 b1 h1 c hm hq (fun i => by fin_cases i <;> simp [hT]) (by simp; linarith) (by simpa using k3)))
 
 theorem hidden_zero {d x : ℝ} {T : ℝ³} (h0 : 0 < d) (h1 : d < x) (hd : d < 1) (hxd : x < 1 + d) (hT : ∀ i, 0 ≤ T i) (hs : T 0 + T 1 + T 2 < 1) (hp : 0 < T 0)
     (h : (d + x - 1) * (1 - T 0 - T 1 - T 2) < (1 + x - d) * T 0) : IsLocallyRupert (sol d x T) := by
-  have x0 : 0 < x := by linarith
+  have x0 : 0 < x := by linarith only [h0, h1]
   have cont : ∀ β : ℝ, β < 1 / 2 → 0 < d + 2 * β * x - β → β * (1 - T 0 - T 1 - T 2) < (1 - β) * T 0 →
       ∀ᶠ b in 𝓝[>] β, b < 1 / 2 ∧ 0 < d + 2 * b * x - b ∧ b * (1 - T 0 - T 1 - T 2) < (1 - b) * T 0 := fun β k1 k2 k3 => by
     refine Eventually.filter_mono nhdsWithin_le_nhds ((gt_mem_nhds k1).and (Eventually.and ?_ ?_))
@@ -464,8 +466,8 @@ theorem hidden_zero {d x : ℝ} {T : ℝ³} (h0 : 0 < d) (h1 : d < x) (hd : d < 
   · obtain ⟨β, hβ⟩ : ∃ β, β = (d + x - 1) / (2 * x) := ⟨_, rfl⟩
     have e : β * (2 * x) = d + x - 1 := by rw [hβ, div_mul_cancel₀]; positivity
     have β0 : 0 ≤ β := by rw [hβ]; exact div_nonneg (by linarith) (by positivity)
-    have β1 : β < 1 / 2 := by rw [hβ, div_lt_iff₀ (by positivity)]; linarith
-    obtain ⟨b, ⟨b1, hq, k⟩, b0⟩ := ((cont β β1 (by nlinarith) (by
+    have β1 : β < 1 / 2 := by rw [hβ, div_lt_iff₀ (by positivity)]; linarith only [hd]
+    obtain ⟨b, ⟨b1, hq, k⟩, b0⟩ := ((cont β β1 (by nlinarith only [h0, h1, hd, hxd, a, e]) (by
       refine lt_of_mul_lt_mul_right (a := 2 * x) ?_ (by positivity)
       linear_combination h + (1 - T 1 - T 2) * e)).and self_mem_nhdsWithin).exists
     have b0 : β < b := b0

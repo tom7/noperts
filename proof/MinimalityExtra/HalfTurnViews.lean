@@ -96,14 +96,14 @@ theorem hidden_penta {C β η h zp zq : ℝ} (hz : 0 < zp) (hzh : zp < h) (hq : 
   have hh : 0 < h := hz.trans hzh
   rcases H with ⟨h1, h2⟩ | ⟨h1, h2⟩ | h2
   · refine ⟨pos_of_mul_pos_right (?_ : 0 < zp * _) hz.le, by linarith⟩
-    nlinarith [mul_lt_mul_of_pos_right h2 hk, mul_nonneg hE (sub_nonneg.2 h1)]
+    linarith only [mul_lt_mul_of_pos_right h2 hk, mul_nonneg hE (sub_nonneg.2 h1)]
   · refine ⟨by linarith, pos_of_mul_pos_right (?_ : 0 < (h - zp) * _) hk.le⟩
-    nlinarith [mul_lt_mul_of_pos_right h2 hz, mul_nonneg hE (sub_nonneg.2 h1)]
+    linarith only [mul_lt_mul_of_pos_right h2 hz, mul_nonneg hE (sub_nonneg.2 h1)]
   · constructor
     · refine pos_of_mul_pos_right (?_ : 0 < h * _) hh.le
-      nlinarith [mul_lt_mul_of_pos_right h2 hk, mul_nonneg hE (sub_pos.2 hqh).le]
+      linarith only [mul_lt_mul_of_pos_right h2 hk, mul_nonneg hE (sub_pos.2 hqh).le]
     · refine pos_of_mul_pos_right (?_ : 0 < h * _) hh.le
-      nlinarith [mul_lt_mul_of_pos_right h2 hz, mul_nonneg hE hq.le]
+      linarith only [mul_lt_mul_of_pos_right h2 hz, mul_nonneg hE hq.le]
 
 /-- The same for the triangle `v c c'`. -/
 theorem hidden_tri {C β η h zp zq : ℝ} (hz : 0 < zp) (hzh : zp < h) (hq : 0 < zq) (hqh : zq < h)
@@ -114,9 +114,9 @@ theorem hidden_tri {C β η h zp zq : ℝ} (hz : 0 < zp) (hzh : zp < h) (hq : 0 
   have hh : 0 < h := hz.trans hzh
   rcases H with ⟨h1, h2⟩ | ⟨h1, h2⟩ | h2
   · refine lt_of_mul_lt_mul_left ?_ hz.le
-    nlinarith [mul_lt_mul_of_pos_right h2 hh, mul_nonneg (neg_nonneg.2 hE) hq.le]
+    linarith only [mul_lt_mul_of_pos_right h2 hh, mul_nonneg (neg_nonneg.2 hE) hq.le]
   · refine lt_of_mul_lt_mul_left ?_ hk.le
-    nlinarith [mul_lt_mul_of_pos_right h2 hh, mul_nonneg (neg_nonneg.2 hE) (sub_pos.2 hqh).le]
+    linarith only [mul_lt_mul_of_pos_right h2 hh, mul_nonneg (neg_nonneg.2 hE) (sub_pos.2 hqh).le]
   · exact h2
 
 section Frame
@@ -432,7 +432,7 @@ theorem hasInwardMotion_throughEdge_neg {V : Finset ℝ³} {e₁ e₂ n : ℝ³}
   refine QuadrilateralShadow.hasInwardMotion_of_tilt (u := e₁ + (-w) • n) (w := -n) m0 mm md' mm' ?_
     (a := ((Z₀ + w * X₀ + mu * y) / (Z₀ + w * X₀ - mu) - y) / 2)
     (b := ((Z₀ + w * X₀ + mu * y) / (Z₀ + w * X₀ - mu) + y) / 2)
-    (g := (Z₀ + w * X₀ + mu * y) / (Z₀ + w * X₀ - mu) * X₀ - x - X₀) ?_ a2 a1 (by linarith) ?_ ?_
+    (g := (Z₀ + w * X₀ + mu * y) / (Z₀ + w * X₀ - mu) * X₀ - x - X₀) ?_ a2 a1 (by linarith only [a3]) ?_ ?_
   · rw [hu]; exact mul_pos_of_neg_of_neg hD (by linarith)
   · have e : (Z₀ + w * X₀ + mu * y) / (Z₀ + w * X₀ - mu) * (Z₀ + w * X₀ - mu) = Z₀ + w * X₀ + mu * y :=
       div_mul_cancel₀ _ hHm.ne'
@@ -447,17 +447,17 @@ theorem hasInwardMotion_throughEdge_neg {V : Finset ℝ³} {e₁ e₂ n : ℝ³}
     · exact absurd rfl n1
     · refine ⟨T _ _ _ _ _ _ _ _ _ ?_, T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inl ?_),
         T _ _ _ _ _ _ _ _ _ ?_⟩
-      · exact h10.imp (fun h => by linarith) fun h => ⟨by linarith [h.1], by linarith [h.2]⟩
+      · exact h10.imp (fun h => by linarith only [h]) fun h => ⟨by linarith only [h.1], by linarith [h.2]⟩
       · linarith
       · linarith
-      · exact h10.imp (fun h => by linarith) fun h => ⟨by linarith [h.1], by linarith [h.2]⟩
+      · exact h10.imp (fun h => by linarith) fun h => ⟨by linarith only [h.1], by linarith [h.2]⟩
     · refine ⟨T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inr ⟨?_, ?_⟩),
-        T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inl ?_)⟩ <;> nlinarith
+        T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inl ?_)⟩ <;> linarith only [hw, q3, hx, q2, q8]
     · exact absurd rfl n3
     · exact absurd rfl n2
     · exact absurd rfl n4
     · refine ⟨T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inl ?_),
-        T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inl ?_)⟩ <;> linarith
+        T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inl ?_)⟩ <;> linarith only [htH, hw, q5, q7, q2]
   · refine ev (z := fun ε i => ⟪(![Q 0 e₁ e₂ n X₀ 0 Z₀, Q 0 e₁ e₂ n 0 1 mu, Q 0 e₁ e₂ n (-x) (-y) 0,
       Q 0 e₁ e₂ n 0 (-1) mu] : ZMod 4 → ℝ³) i, e₁ + (-w) • n + ε • (-n)⟫) (by fun_prop) ?_
     simp only [zero_smul, add_zero]
@@ -504,7 +504,7 @@ theorem hasInwardMotion_throughEdge_pos {V : Finset ℝ³} {e₁ e₂ n : ℝ³}
   refine QuadrilateralShadow.hasInwardMotion_of_tilt (u := e₁ + (-w) • n) (w := -n) m0 mm' md' mm ?_
     (a := ((Z₀ + w * X₀ + mu * y) / (Z₀ + w * X₀ - mu) + y) / 2)
     (b := ((Z₀ + w * X₀ + mu * y) / (Z₀ + w * X₀ - mu) - y) / 2)
-    (g := (Z₀ + w * X₀ + mu * y) / (Z₀ + w * X₀ - mu) * X₀ - x - X₀) ?_ a1 a2 (by linarith) ?_ ?_
+    (g := (Z₀ + w * X₀ + mu * y) / (Z₀ + w * X₀ - mu) * X₀ - x - X₀) ?_ a1 a2 (by linarith only [a3]) ?_ ?_
   · rw [hu]; exact mul_pos hD (by linarith)
   · have e : (Z₀ + w * X₀ + mu * y) / (Z₀ + w * X₀ - mu) * (Z₀ + w * X₀ - mu) = Z₀ + w * X₀ + mu * y :=
       div_mul_cancel₀ _ hHm.ne'
@@ -524,12 +524,12 @@ theorem hasInwardMotion_throughEdge_pos {V : Finset ℝ³} {e₁ e₂ n : ℝ³}
       · linarith
       · exact h10.imp (fun h => by linarith) fun h => ⟨by linarith [h.1], by linarith [h.2]⟩
     · refine ⟨T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inl ?_),
-        T _ _ _ _ _ _ _ _ _ (.inr ⟨?_, ?_⟩), T _ _ _ _ _ _ _ _ _ (.inl ?_)⟩ <;> nlinarith
+        T _ _ _ _ _ _ _ _ _ (.inr ⟨?_, ?_⟩), T _ _ _ _ _ _ _ _ _ (.inl ?_)⟩ <;> linarith only [hw, q3, q8, q2, hx]
     · exact absurd rfl n3
     · exact absurd rfl n4
     · exact absurd rfl n2
     · refine ⟨T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inl ?_),
-        T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inl ?_)⟩ <;> linarith
+        T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inl ?_)⟩ <;> linarith only [htH, hw, q2, q5, q7]
   · refine ev (z := fun ε i => ⟪(![Q 0 e₁ e₂ n X₀ 0 Z₀, Q 0 e₁ e₂ n 0 (-1) mu, Q 0 e₁ e₂ n (-x) (-y) 0,
       Q 0 e₁ e₂ n 0 1 mu] : ZMod 4 → ℝ³) i, e₁ + (-w) • n + ε • (-n)⟫) (by fun_prop) ?_
     simpa only [zero_smul, add_zero] using hN

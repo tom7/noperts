@@ -40,7 +40,7 @@ theorem slope_lt {p e z r w h α β γ δ σ ρ : ℝ} (p1 : p < 1) (z1 : z < 1)
   rcases le_or_gt 0 γ with g | g
   · have K : 0 < δ - α * γ := by
       refine pos_of_mul_pos_right (a := ρ) ?_ t0.le
-      linarith [mul_nonneg (show 0 ≤ -(σ + ρ * α) by linarith) g]
+      linarith [mul_nonneg (show 0 ≤ -(σ + ρ * α) by linarith only [V1]) g]
     have E3 : γ * (r + w * α + h * β - (p + e * α + z * β)) = 0 := by rw [E1, E2]; ring
     linarith [mul_pos d1' K, mul_nonneg d2 (sub_pos.2 γ1).le, mul_nonneg d2 (mul_nonneg g (sub_pos.2 β1).le)]
   · have g' := neg_pos.2 g
@@ -266,7 +266,7 @@ theorem piercing_side_first (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNorma
   have y0 := B 0 1 (by decide)
   have y2 := B 2 1 (by decide)
   obtain ⟨s, es⟩ : ∃ s, s = q 1 0 + q 1 2 - 1 := ⟨_, rfl⟩
-  have s0 : 0 < s := by rw [es]; linarith
+  have s0 : 0 < s := by rw [es]; linarith only [O1]
   rw [← es] at hI
   obtain ⟨u, hu⟩ : ∃ u, u = s • (x 0 - x 6) + q 1 1 • (x 1 - x 6) + (0 : ℝ) • (x 2 - x 6) := ⟨_, rfl⟩
   obtain ⟨v1, v2, v3, v4, v5, -, v7, v8⟩ := view_values H hu
@@ -275,49 +275,52 @@ theorem piercing_side_first (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNorma
     have l2 := (less hh (i := 4) (j := 2) (by decide) (by decide)).trans_eq n
     rw [H.a1, TipPiercing.comb] at n
     rw [hu, TipPiercing.comb, es]
-    linarith [mul_pos (sub_pos.2 z1) (sub_pos.2 l0), mul_pos q12 (sub_pos.2 l2)]
+    linarith only [n, mul_pos (sub_pos.2 z1) (sub_pos.2 l0), mul_pos q12 (sub_pos.2 l2)]
   have b0 : ⟪x 0 - x 6, u⟫ = s * ⟪x 0 - x 6, x 0 - x 6⟫ + q 1 1 * ⟪x 0 - x 6, x 1 - x 6⟫ := by rw [hu, TipPiercing.comb]; ring
   have b1 : ⟪x 1 - x 6, u⟫ = s * ⟪x 0 - x 6, x 1 - x 6⟫ + q 1 1 * ⟪x 1 - x 6, x 1 - x 6⟫ := by rw [hu, TipPiercing.comb, real_inner_comm (x 0 - x 6) (x 1 - x 6)]; ring
   have b2 : ⟪x 2 - x 6, u⟫ = s * ⟪x 0 - x 6, x 2 - x 6⟫ + q 1 1 * ⟪x 1 - x 6, x 2 - x 6⟫ := by rw [hu, TipPiercing.comb, real_inner_comm (x 0 - x 6) (x 2 - x 6), real_inner_comm (x 1 - x 6) (x 2 - x 6)]; ring
-  have b2' : ⟪x 2 - x 6, u⟫ ≤ 0 := by rw [b2]; linarith [mul_nonneg s0.le (neg_nonneg.2 h02), mul_nonneg q11.le (neg_nonneg.2 h12)]
-  have p1 : ⟪x 0 - x 6, u⟫ < ⟪x 1 - x 6, u⟫ := by rw [b0, b1]; linarith
+  have b2' : ⟪x 2 - x 6, u⟫ ≤ 0 := by rw [b2]; linarith only [mul_nonneg s0.le (neg_nonneg.2 h02), mul_nonneg q11.le (neg_nonneg.2 h12)]
+  have p1 : ⟪x 0 - x 6, u⟫ < ⟪x 1 - x 6, u⟫ := by rw [b0, b1]; linarith only [hI]
   have uu : 0 < s * ⟪x 0 - x 6, u⟫ + q 1 1 * ⟪x 1 - x 6, u⟫ := by
-    have : 0 < ⟪u, u⟫ := real_inner_self_pos.2 fun k => by rw [k, inner_zero_right] at v1; linarith
+    have : 0 < ⟪u, u⟫ := real_inner_self_pos.2 fun k => by rw [k, inner_zero_right] at v1; linarith only [q11, v1]
     nth_rewrite 1 [hu] at this
-    rw [comb'] at this; linarith
+    rw [comb'] at this; linarith only [this]
   have b1' : 0 < ⟪x 1 - x 6, u⟫ := by
     by_contra! k
-    linarith [mul_nonneg s0.le (neg_nonneg.2 (p1.le.trans k)), mul_nonneg q11.le (neg_nonneg.2 k)]
+    linarith only [uu, mul_nonneg s0.le (neg_nonneg.2 (p1.le.trans k)), mul_nonneg q11.le (neg_nonneg.2 k)]
   obtain ⟨c3, -, c5⟩ := H.heights_eq u
   have p2 : ⟪x 2 - x 6, u⟫ < ⟪x 3 - x 6, u⟫ := by
-    have k : 0 < q 0 1 * s - q 0 0 * q 1 1 := by rw [es]; linarith [mul_pos (sub_pos.2 z0) (sub_pos.2 O1)]
+    have k : 0 < q 0 1 * s - q 0 0 * q 1 1 := by rw [es]; linarith only [T01, mul_pos (sub_pos.2 z0) (sub_pos.2 O1)]
     have : 0 < s * (⟪x 3 - x 6, u⟫ - ⟪x 2 - x 6, u⟫) := by
       rw [c3]
-      linarith [mul_pos q00 uu, mul_pos k b1', mul_nonneg s0.le (mul_nonneg (sub_pos.2 z0).le (neg_nonneg.2 b2'))]
+      linarith only [mul_pos q00 uu, mul_pos k b1', mul_nonneg s0.le (mul_nonneg (sub_pos.2 z0).le (neg_nonneg.2 b2'))]
     exact sub_pos.1 (pos_of_mul_pos_right this s0.le)
   refine hN (outline_flat H hh (u := u) ?_ v2 ?_ ?_ ?_ ?_ hhu ?_ p1 p2 fun k k1 k2 => ?_)
-  · rw [v1]; linarith
+  · rw [v1]; linarith only [q11]
   · refine neg_of_mul_neg_right (a := q 0 0) ?_ q00.le
     rw [v3]
     have : s * (q 0 0 * ⟪f 0, x 0 - x 6⟫ + q 0 1 + q 0 2 - 1) = 0 := by rw [d0]; ring
     rw [es] at this ⊢
-    linarith
-  · rw [v4, es]; linarith
-  · rw [v5]; linarith
-  · rw [v8, es]; linarith [mul_pos (sub_pos.2 z1) (sub_pos.2 l20)]
+    linarith only [T01, this]
+  · rw [v4, es]; linarith only [d1]
+  · rw [v5]; linarith only [O1, q11, es]
+  · rw [v8, es]; linarith only [g21, mul_pos (sub_pos.2 z1) (sub_pos.2 l20)]
   · intro k
     rw [v7] at k
     by_contra! k'
     have a : ⟪g 1, x 0 - x 6⟫ < 0 := by
       by_contra! k''
-      linarith [mul_nonneg s0.le k'']
-    linarith [mul_pos q00 (neg_pos.2 a), mul_nonneg q02.le (neg_nonneg.2 k')]
+      linarith only [q11, k, mul_nonneg s0.le k'']
+    linarith only [g10, y0, mul_pos q00 (neg_pos.2 a), mul_nonneg q02.le (neg_nonneg.2 k')]
   · rw [c5] at k1 k2
     rw [c3] at k2
     rw [v7] at k
     exact no_valley (p := q 0 1) (e := q 0 0) (z := q 0 2) (r := q 2 1) (w := q 2 0) (h := q 2 2) (α := ⟪g 1, x 0 - x 6⟫) (β := ⟪g 1, x 2 - x 6⟫) (γ := ⟪g 2, x 1 - x 6⟫) (δ := ⟪g 2, x 0 - x 6⟫) (σ := q 1 1) (ρ := s)
-      (b₀ := ⟪x 1 - x 6, u⟫) (b₁ := ⟪x 0 - x 6, u⟫) (b₂ := ⟪x 2 - x 6, u⟫) y0 z0 q21 y2 q00 q01 q22 q20 O0 (by linarith) (by linarith) (by linarith) (by linarith) l12 (by linarith) (by linarith) l21 s0 (by linarith)
-      (by rw [es]; linarith [mul_pos (sub_pos.2 z1) (sub_pos.2 l20)]) b1' (by linarith) (by linarith) (by linarith)
+      (b₀ := ⟪x 1 - x 6, u⟫) (b₁ := ⟪x 0 - x 6, u⟫) (b₂ := ⟪x 2 - x 6, u⟫) y0 z0 q21 y2 q00 q01 q22 q20 O0 (by linarith only [O2])
+        (by linarith only [T02]) (by linarith only [g10]) (by linarith only [g12]) l12 (by linarith only [g20])
+        (by linarith only [g22]) l21 s0 (by linarith only [k])
+      (by rw [es]; linarith only [g21, mul_pos (sub_pos.2 z1) (sub_pos.2 l20)]) b1' (by linarith only [uu]) (by linarith only [k2])
+        (by linarith only [k1])
 
 section Order
 
@@ -388,11 +391,11 @@ theorem altitude_any_first (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal
   have x2 := B 2 0 (by decide)
   have W0 : 0 < ⟪x 0 - x 6, x 0 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (H.injective.ne (by decide)))
   have W1 : 0 < ⟪x 1 - x 6, x 1 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (H.injective.ne (by decide)))
-  have a0 : 0 < a := by rw [ha]; linarith
-  have b0 : 0 < b := by rw [hb]; linarith
+  have a0 : 0 < a := by rw [ha]; linarith only [h01, W1]
+  have b0 : 0 < b := by rw [hb]; linarith only [h01, W0]
   obtain ⟨Δ, hΔ⟩ : ∃ Δ, Δ = ⟪x 0 - x 6, x 0 - x 6⟫ * ⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫ ^ 2 := ⟨_, rfl⟩
   obtain ⟨Z, hZ⟩ : ∃ Z, Z = a * ⟪x 0 - x 6, x 2 - x 6⟫ + b * ⟪x 1 - x 6, x 2 - x 6⟫ := ⟨_, rfl⟩
-  have Z0 : Z ≤ 0 := by rw [hZ]; linarith [mul_nonneg a0.le (neg_nonneg.2 h02), mul_nonneg b0.le (neg_nonneg.2 h12)]
+  have Z0 : Z ≤ 0 := by rw [hZ]; linarith only [mul_nonneg a0.le (neg_nonneg.2 h02), mul_nonneg b0.le (neg_nonneg.2 h12)]
   rw [← hΔ, ← hZ]
   have heights : ∀ ε : ℝ, ∀ u, u = (a + ε) • (x 0 - x 6) + b • (x 1 - x 6) + (0 : ℝ) • (x 2 - x 6) → ⟪x 0 - x 6, u⟫ = Δ + ε * ⟪x 0 - x 6, x 0 - x 6⟫ ∧ ⟪x 1 - x 6, u⟫ = Δ + ε * ⟪x 0 - x 6, x 1 - x 6⟫ ∧
       ⟪x 2 - x 6, u⟫ = Z + ε * ⟪x 0 - x 6, x 2 - x 6⟫ := fun ε u hu => by
@@ -403,18 +406,18 @@ theorem altitude_any_first (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal
     obtain ⟨u, hu⟩ : ∃ u, u = (a + 0) • (x 0 - x 6) + b • (x 1 - x 6) + (0 : ℝ) • (x 2 - x 6) := ⟨_, rfl⟩
     obtain ⟨k0, k1, -⟩ := heights 0 u hu
     have v1 := (view_values H hu).1
-    have : 0 < ⟪u, u⟫ := real_inner_self_pos.2 fun k => by rw [k, inner_zero_right] at v1; linarith
+    have : 0 < ⟪u, u⟫ := real_inner_self_pos.2 fun k => by rw [k, inner_zero_right] at v1; linarith only [hb, h01, W0, v1]
     nth_rewrite 1 [hu] at this
     rw [comb', k0, k1] at this
-    refine pos_of_mul_pos_right (a := a + b) ?_ (by linarith)
-    linarith
+    refine pos_of_mul_pos_right (a := a + b) ?_ (by linarith only [ha, hb, h01, W0, W1])
+    linarith only [this]
   refine ⟨Δ0, ?_⟩
   by_contra! c
   have top : 0 < a * ⟪g 2, x 0 - x 6⟫ + b * ⟪g 2, x 1 - x 6⟫ := by
     refine TipPiercing.cone (a := q 0 0) (l := q 0 1) (r := q 1 0) (b := q 1 1) ?_ ?_ ?_ ?_ ?_
-    · linarith [mul_pos (sub_pos.2 z0) (sub_pos.2 O1), mul_pos q01 (sub_pos.2 z1)]
-    · linarith
-    · linarith
+    · linarith only [T01, mul_pos (sub_pos.2 z0) (sub_pos.2 O1), mul_pos q01 (sub_pos.2 z1)]
+    · linarith only [g20, z0]
+    · linarith only [g21, z1]
     · linarith [mul_pos (sub_pos.2 z1) b0]
     · linarith [mul_pos (sub_pos.2 z0) a0]
   obtain ⟨ε, e0, E1, E2, E3, E4, E5⟩ := ((eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)).and
@@ -422,38 +425,39 @@ theorem altitude_any_first (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal
     ((soon (A := a * ⟪g 2, x 0 - x 6⟫ + b * ⟪g 2, x 1 - x 6⟫) (B := ⟪g 2, x 0 - x 6⟫) (.inl top)).and
     ((soon (A := Δ - (q 0 0 * Δ + q 0 1 * Δ + q 0 2 * Z)) (B := ⟪x 0 - x 6, x 1 - x 6⟫ - (q 0 0 * ⟪x 0 - x 6, x 0 - x 6⟫ + q 0 1 * ⟪x 0 - x 6, x 1 - x 6⟫ + q 0 2 * ⟪x 0 - x 6, x 2 - x 6⟫)) (.inl (by linarith))).and
     ((soon (A := q 0 0 * Δ + q 0 1 * Δ + q 0 2 * Z - Z) (B := q 0 0 * ⟪x 0 - x 6, x 0 - x 6⟫ + q 0 1 * ⟪x 0 - x 6, x 1 - x 6⟫ + q 0 2 * ⟪x 0 - x 6, x 2 - x 6⟫ - ⟪x 0 - x 6, x 2 - x 6⟫)
-      (.inl (by linarith [mul_pos q00 Δ0, mul_pos q01 Δ0, mul_nonneg (sub_pos.2 z0).le (neg_nonneg.2 Z0)]))).and
+      (.inl (by linarith only [mul_pos q00 Δ0, mul_pos q01 Δ0, mul_nonneg (sub_pos.2 z0).le (neg_nonneg.2 Z0)]))).and
     (soon (A := Δ) (B := ⟪x 0 - x 6, x 1 - x 6⟫) (.inl Δ0))))))).exists
   have e0 : 0 < ε := e0
   obtain ⟨u, hu⟩ : ∃ u, u = (a + ε) • (x 0 - x 6) + b • (x 1 - x 6) + (0 : ℝ) • (x 2 - x 6) := ⟨_, rfl⟩
   obtain ⟨v1, v2, v3, -, v5, v6, v7, v8⟩ := view_values H hu
   obtain ⟨k0, k1, k2⟩ := heights ε u hu
   obtain ⟨c3, c4, c5⟩ := H.heights_eq u
-  have K0 : 0 < ⟪x 0 - x 6, u⟫ := by rw [k0]; linarith [mul_pos e0 W0]
+  have K0 : 0 < ⟪x 0 - x 6, u⟫ := by rw [k0]; linarith only [Δ0, mul_pos e0 W0]
   have K1 : 0 < ⟪x 1 - x 6, u⟫ := by rw [k1]; exact E5
   refine hN (outline_down H hh (u := u) ?_ v2 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ fun k m1 m2 => ?_)
-  · rw [v1]; linarith
+  · rw [v1]; linarith only [hb, h01, W0]
   · refine neg_of_mul_neg_right (a := q 0 0) ?_ q00.le
     rw [v3]
     have : (a + ε) * (q 0 0 * ⟪f 0, x 0 - x 6⟫ + q 0 1 + q 0 2 - 1) = 0 := by rw [d0]; ring
-    linarith [mul_pos e0 (sub_pos.2 O0)]
-  · rw [v5]; linarith
-  · rw [v7]; linarith
-  · rw [v8]; linarith
+    linarith only [I0, this, mul_pos e0 (sub_pos.2 O0)]
+  · rw [v5]; linarith only [ha, hb, h01, W0, W1, e0]
+  · rw [v7]; linarith only [E1]
+  · rw [v8]; linarith only [E2]
   · intro k
     rw [v6] at k
     have l : ⟪g 0, x 1 - x 6⟫ < 0 := by
       by_contra! k'
-      linarith [mul_nonneg b0.le k']
+      linarith only [ha, h01, W1, e0, k, mul_nonneg b0.le k']
     refine pos_of_mul_pos_right (a := q 1 2) ?_ q12.le
-    linarith [mul_pos q11 (neg_pos.2 l)]
-  · rw [k0, k1]; linarith [mul_pos e0 W0, mul_nonneg e0.le (neg_nonneg.2 h01)]
-  · rw [c3, k0, k1, k2]; linarith
-  · rw [c3, k0, k1, k2]; linarith
+    linarith only [g01, x1, mul_pos q11 (neg_pos.2 l)]
+  · rw [k0, k1]; linarith only [mul_pos e0 W0, mul_nonneg e0.le (neg_nonneg.2 h01)]
+  · rw [c3, k0, k1, k2]; linarith only [E3]
+  · rw [c3, k0, k1, k2]; linarith only [E4]
   · rw [c5] at m1 m2
     rw [c4] at m1
     rw [v6] at k
-    exact no_valley (σ := a + ε) (ρ := b) x1 z1 q20 x2 q11 q10 q22 q21 O1 O2 (by linarith) g01 g02 l02 g21 g22 l20 b0 k (by linarith) K0 (by linarith [mul_pos (add_pos a0 e0) K0, mul_pos b0 K1]) m1 m2
+    exact no_valley (σ := a + ε) (ρ := b) x1 z1 q20 x2 q11 q10 q22 q21 O1 O2 (by linarith only [T12]) g01 g02 l02 g21 g22 l20 b0 k
+      (by linarith only [E2]) K0 (by linarith only [mul_pos (add_pos a0 e0) K0, mul_pos b0 K1]) m1 m2
 
 /-- The altitude in the face with the edges `i` and `j`. -/
 theorem altitude_any (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (B : ∀ i l, i ≠ l → q i l < 1) {p : Fin 3 → ℝ³} (hp : p = fun l => ![x 0, x 1, x 2] l - x 6)

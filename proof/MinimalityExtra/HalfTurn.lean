@@ -80,7 +80,7 @@ theorem swap (H : Pairs e₁ e₂ n x y mu ta h) : Pairs e₂ e₁ n y x ta mu h
   ta_pos := H.mu_pos
   ta_lt := H.mu_lt
   ne := H.ne.symm
-  below := by linarith [H.below]
+  below := by linarith only [H.below]
 
 theorem neg_snd (H : Pairs e₁ e₂ n x y mu ta h) : Pairs e₁ (-e₂) n x (-y) mu ta h := H.swap.neg_fst.swap
 
@@ -94,7 +94,7 @@ theorem gram_pos (H : Pairs e₁ e₂ n x y mu ta h) : 0 < ⟪e₁, e₁⟫ * �
   rw [H.hn, H.h1n, H.h2n] at key
   have := pow_pos (abs_pos.2 H.det) 2
   rw [sq_abs] at this
-  nlinarith
+  linarith only [key, this]
 
 /-- Linear combinations of `e₁` and `e₂` have unique coefficients. -/
 theorem unique (H : Pairs e₁ e₂ n x y mu ta h) {a b : ℝ} (e : a • e₁ + b • e₂ = 0) : a = 0 ∧ b = 0 := by
@@ -161,7 +161,7 @@ theorem isLocallyRupert_of_lt_one {K L g : ℝ} (H : Pairs e₁ e₂ n x y mu ta
   refine HasInwardMotion.isLocallyRupert ?_
   rcases lt_or_ge (ta + w) h with c | c
   · refine hasInwardMotion_throughEdge (e₁ := e₁) (e₂ := e₂) (n := n) (x := x) (y := y) (mu := mu) (ta := ta) (w := w)
-      (X₀ := 0) (Z₀ := h) (X₁ := 1) (Z₁ := ta) H.det hx hy hy1 hmu hwx (by linarith [H.mu_lt]) (by linarith [H.ta_pos])
+      (X₀ := 0) (Z₀ := h) (X₁ := 1) (Z₁ := ta) H.det hx hy hy1 hmu hwx (by linarith [H.mu_lt]) (by linarith only [hmt, hmu, hw0])
       (.inl (by linarith)) hwt (by linarith) (by simp) (by simp) (by simp) (by simp) ?_ ?_
     · intro z hz
       simp only [mem_insert, mem_singleton] at hz
@@ -173,7 +173,7 @@ theorem isLocallyRupert_of_lt_one {K L g : ℝ} (H : Pairs e₁ e₂ n x y mu ta
       refine ⟨?_, ?_⟩
       · by_contra hc
         simp only [not_or, not_lt] at hc
-        linarith [hc.1]
+        linarith only [hg, hwh, hc.1]
       · by_contra hc
         simp only [not_or, not_lt] at hc
         exact w3 (by linarith only [hc.2.2.2]) (by linarith only [hc.2.1])
@@ -216,27 +216,27 @@ theorem isLocallyRupert_of_all {K L g : ℝ} (hV : ConvexIndependent ℝ ((↑) 
   have hLp : 0 < L := h22 ▸ real_inner_self_pos.2 (by rintro rfl; exact H.det (by simp [det3_expand]))
   -- now `0 < g`, `mu < ta`, `0 < x`, `0 < y`
   have hg0 : 0 < g := by
-    have : 0 < g * ta := lt_of_lt_of_le (by have := mul_pos hKp hmu; nlinarith [mul_nonneg ha.le (sub_nonneg.2 hmt)]) H3
+    have : 0 < g * ta := lt_of_lt_of_le (by have := mul_pos hKp hmu; linarith only [this, mul_nonneg ha.le (sub_nonneg.2 hmt)]) H3
     exact pos_of_mul_pos_left this hta.le
   have hmt' : mu < ta := by
     refine lt_of_le_of_ne hmt fun e => ?_
     subst e
     have e1 : K ≤ g := le_of_mul_le_mul_right (by linarith) hmu
     have e2 : L ≤ g := le_of_mul_le_mul_right H4 hj
-    nlinarith [mul_le_mul e1 e2 hLp.le hg0.le]
+    linarith only [hG, mul_le_mul e1 e2 hLp.le hg0.le]
   have hx : 0 < x := by
     refine pos_of_mul_pos_left (?_ : 0 < x * (K * L - g * g)) hG.le
-    nlinarith [mul_pos ha hLp, mul_pos hb hg0]
+    linarith only [mul_pos ha hLp, mul_pos hb hg0]
   have hy : 0 < y := by
     refine pos_of_mul_pos_left (?_ : 0 < y * (K * L - g * g)) hG.le
-    nlinarith [mul_pos hb hKp, mul_pos ha hg0]
+    linarith only [mul_pos hb hKp, mul_pos ha hg0]
   have hT1 : y * mu < x * ta := by
-    have u1 : 0 < g * ta - K * mu := by nlinarith [mul_pos ha (sub_pos.2 hmt')]
+    have u1 : 0 < g * ta - K * mu := by linarith only [H3, mul_pos ha (sub_pos.2 hmt')]
     have u2 : 0 < L * ta - g * mu := by
       refine pos_of_mul_pos_right (?_ : 0 < g * _) hg0.le
-      nlinarith [mul_pos hLp u1, mul_pos hG hmu]
+      linarith only [mul_pos hLp u1, mul_pos hG hmu]
     refine sub_pos.1 (pos_of_mul_pos_left (?_ : 0 < (x * ta - y * mu) * (K * L - g * g)) hG.le)
-    nlinarith [mul_pos ha u2, mul_pos hb u1]
+    linarith only [mul_pos ha u2, mul_pos hb u1]
   have hT2 := H.below
   rw [abs_of_pos hx, abs_of_pos hy] at hT2
   rcases lt_or_ge y 1 with hy1 | hy1
@@ -300,7 +300,7 @@ theorem isLocallyRupert_of_nonneg (hV : ConvexIndependent ℝ ((↑) : (solid e�
     rw [eB', eD, ← b0, zero_mul]; rw [← b0, mul_zero, add_zero] at hdd; rw [mul_zero, add_zero]; exact mul_pos hdd hj
   rcases ha.eq_or_lt with a0 | ha
   · rw [← a0] at H1
-    nlinarith [mul_pos hb hk]
+    linarith only [H1, mul_pos hb hk]
   -- `H3`
   have hKp : 0 < K := h11 ▸ real_inner_self_pos.2 (by rintro rfl; exact H.det (by simp [det3_expand]))
   have hLp : 0 < L := h22 ▸ real_inner_self_pos.2 (by rintro rfl; exact H.det (by simp [det3_expand]))
@@ -384,8 +384,8 @@ theorem pairs_of_functionals {D : ℝ³} (hn : ⟪n, n⟫ = 1) (h1n : ⟪e₁, n
   have hL3 : l₃ n < 0 := by
     have : h * l₃ n < 0 := by linarith
     exact neg_of_mul_neg_right this hh.le
-  have hta : 0 < ta := by by_contra hc; nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hc)) (neg_pos.2 hL3).le]
-  have hmu : 0 < mu := by by_contra hc; nlinarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hc)) (neg_pos.2 hL3).le]
+  have hta : 0 < ta := by by_contra hc; linarith only [c1, c2, c4, c5, mul_nonneg (neg_nonneg.2 (not_lt.1 hc)) (neg_pos.2 hL3).le]
+  have hmu : 0 < mu := by by_contra hc; linarith only [c1, c2, c6, c7, mul_nonneg (neg_nonneg.2 (not_lt.1 hc)) (neg_pos.2 hL3).le]
   have hL1 : 0 < l₁ n := by
     have : 0 < h * l₁ n := by linarith
     exact pos_of_mul_pos_right this hh.le
@@ -403,7 +403,7 @@ theorem pairs_of_functionals {D : ℝ³} (hn : ⟪n, n⟫ = 1) (h1n : ⟪e₁, n
     simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at hc
     have e1 := congrArg (fun z => ⟪z, n⟫) hc
     simp only [inner_add_left, real_inner_smul_left, h1n, h2n, hn, inner_zero_left] at e1
-    have c2 : c 2 = 0 := by linarith
+    have c2 : c 2 = 0 := by linarith only [e1]
     have e2 := congrArg l₁ hc
     have e3 := congrArg l₂ hc
     simp only [map_add, map_smul, smul_eq_mul, map_zero, c2, zero_mul, add_zero] at e2 e3
@@ -413,8 +413,8 @@ theorem pairs_of_functionals {D : ℝ³} (hn : ⟪n, n⟫ = 1) (h1n : ⟪e₁, n
       linear_combination e3 - c 0 * (b2 - b1) + c 1 * (b3 - b1)
     have g1 := (mul_eq_zero.1 f1).resolve_right hL1.ne'
     have g2 := (mul_eq_zero.1 f2).resolve_right hL2.ne'
-    have i0 : c 0 = 0 := (mul_eq_zero.1 (by linarith : c 0 * (h - ta) = 0)).resolve_right hk.ne'
-    have i1 : c 1 = 0 := (mul_eq_zero.1 (by linarith : c 1 * (h - mu) = 0)).resolve_right hj.ne'
+    have i0 : c 0 = 0 := (mul_eq_zero.1 (by linarith only [g1, g2] : c 0 * (h - ta) = 0)).resolve_right hk.ne'
+    have i1 : c 1 = 0 := (mul_eq_zero.1 (by linarith only [g1, g2] : c 1 * (h - mu) = 0)).resolve_right hj.ne'
     intro i; fin_cases i
     exacts [i0, i1, c2]
   obtain ⟨x, y, hxy⟩ : ∃ x y : ℝ, D = x • e₁ + y • e₂ := by
@@ -425,7 +425,7 @@ theorem pairs_of_functionals {D : ℝ³} (hn : ⟪n, n⟫ = 1) (h1n : ⟪e₁, n
         Fin.reduceFinMk] <;> ring
     have e1 := congrArg (fun z => ⟪z, n⟫) cr
     simp only [inner_add_left, real_inner_smul_left, h1n, h2n, hn, hDn] at e1
-    have e2 : Minimality.det3 e₁ e₂ D = 0 := by linarith
+    have e2 : Minimality.det3 e₁ e₂ D = 0 := by linarith only [e1]
     refine ⟨Minimality.det3 D e₂ n / Minimality.det3 e₁ e₂ n, Minimality.det3 e₁ D n / Minimality.det3 e₁ e₂ n, ?_⟩
     rw [e2, zero_smul, add_zero] at cr
     rw [div_eq_inv_mul, div_eq_inv_mul, mul_smul, mul_smul, ← smul_add, ← cr, smul_smul, inv_mul_cancel₀ hdet, one_smul]

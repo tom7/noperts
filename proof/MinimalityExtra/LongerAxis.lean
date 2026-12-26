@@ -52,14 +52,14 @@ theorem Outline.right (H : Outline Xb Xj Yj Xi Yi Xc h) (h1 : 0 < Xj - X) (h2 : 
   have e : area ![Xb, 0] ![Xj, Yj] ![X, Y] = 4 / 7 * ((7 / 4 * Yj - (Xj - Xb)) * (Xj - X) + (Xj - Xb) * (Xj - X - 7 / 4 * (Yj - Y))) := by simp [area]; ring
   rw [e]
   rcases H.r0.eq_or_lt with h | h
-  · rw [← h]; have := mul_pos H.yj h1; linarith
+  · rw [← h]; have := mul_pos H.yj h1; linarith only [this]
   · have := mul_pos h h2; have := mul_nonneg (sub_nonneg.2 H.r1) h1.le; linarith
 
 theorem Outline.upper (H : Outline Xb Xj Yj Xi Yi Xc h) (h1 : 0 < Xj - X) (h2 : 0 < Xj - X + 13 / 10 * (Yj - Y)) : 0 < area ![Xj, Yj] ![Xi, Yi] ![X, Y] := by
   have e : area ![Xj, Yj] ![Xi, Yi] ![X, Y] = 10 / 13 * ((13 / 10 * (Yi - Yj) - (Xj - Xi)) * (Xj - X) + (Xj - Xi) * (Xj - X + 13 / 10 * (Yj - Y))) := by simp [area]; ring
   rw [e]
   rcases H.u0.eq_or_lt with h | h
-  · rw [← h]; have := mul_pos H.yi h1; linarith
+  · rw [← h]; have := mul_pos H.yi h1; linarith only [this]
   · have := mul_pos h h2; have := mul_nonneg (sub_nonneg.2 H.u1) h1.le; linarith
 
 theorem Outline.left (H : Outline Xb Xj Yj Xi Yi Xc h) (h1 : Y - h < 27 / 100 * (X - Xc)) (h2 : Y - h < 8 / 25 * (X - Xc)) : 0 < area ![Xi, Yi] ![Xc, h] ![X, Y] := by
@@ -68,7 +68,7 @@ theorem Outline.left (H : Outline Xb Xj Yj Xi Yi Xc h) (h1 : Y - h < 27 / 100 * 
   rw [e]
   have l0 := H.l0
   rcases H.l2.eq_or_lt with g | g
-  · have := mul_pos (by linarith : 0 < (Yi - h) - 27 / 100 * (Xi - Xc)) (sub_pos.2 h2); rw [g] at this ⊢; linarith
+  · have := mul_pos (by linarith only [l0, g] : 0 < (Yi - h) - 27 / 100 * (Xi - Xc)) (sub_pos.2 h2); rw [g] at this ⊢; linarith only [this]
   · have := mul_pos (sub_pos.2 g) (sub_pos.2 h1); have := mul_nonneg (sub_nonneg.2 H.l1) (sub_pos.2 h2).le; linarith
 
 /-- The two sides at the corner `(Xi, Yi)`, for a point to the left of the corner and below it. -/
@@ -76,7 +76,7 @@ theorem Outline.corner (H : Outline Xb Xj Yj Xi Yi Xc h) (h1 : 0 < Xi - X) (h2 :
     0 < area ![Xj, Yj] ![Xi, Yi] ![X, Y] ∧ 0 < area ![Xi, Yi] ![Xc, h] ![X, Y] := by
   constructor
   · have e : area ![Xj, Yj] ![Xi, Yi] ![X, Y] = (Yi - Yj) * (Xi - X) + (Xj - Xi) * (Yi - Y) := by simp [area]; ring
-    have := mul_pos H.yi h1; have := mul_nonneg H.u0 (by linarith : 0 ≤ Yi - Y); linarith
+    have := mul_pos H.yi h1; have := mul_nonneg H.u0 (by linarith only [h1, h2] : 0 ≤ Yi - Y); linarith
   · have e : area ![Xi, Yi] ![Xc, h] ![X, Y] = (Xi - Xc) * ((Yi - Y) - 8 / 25 * (Xi - X)) + (8 / 25 * (Xi - Xc) - (Yi - h)) * (Xi - X) := by simp [area]; ring
     have := mul_pos H.l0 h2; have := mul_nonneg (sub_nonneg.2 H.l2) h1.le; linarith
 
@@ -118,7 +118,7 @@ theorem products {e h b lo hi : ℝ} (e0 : 0 < e) (e1 : e ≤ 1 / 50) (h1 : |h -
   have k6 := mul_le_mul_of_nonneg_right g2 b0
   have k7 := mul_le_mul_of_nonneg_left k5 e0.le
   have k8 := mul_le_mul_of_nonneg_left k6 e0.le
-  refine ⟨⟨k1, k2⟩, ⟨mul_nonneg e0.le k3, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
+  refine ⟨⟨k1, k2⟩, ⟨mul_nonneg e0.le k3, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith only [k2, k4, hh, k5, k6, k7, k8]
 
 section
 
@@ -150,7 +150,8 @@ theorem outline (D : Data z x e h A) : Outline ((1 - e) * (1 + 137 / 50 * (2 * e
   have b0 := D.diag 2; have b1 := D.off (l := 2) (m := 1) (by decide); have b2 := D.off (l := 2) (m := 0) (by decide)
   have pa0 := D.poff (l := 1) (m := 2) (by decide); have pa1 := D.pdiag 1; have pa2 := D.poff (l := 1) (m := 0) (by decide)
   have pb0 := D.pdiag 2; have pb1 := D.poff (l := 2) (m := 1) (by decide); have pb2 := D.poff (l := 2) (m := 0) (by decide)
-  have pc := products (b := 1 - A 2 1) (lo := 371 / 2000) (hi := 29 / 125) D.e0 D.e1 D.h1 (by norm_num) (by linarith) (by linarith)
+  have pc := products (b := 1 - A 2 1) (lo := 371 / 2000) (hi := 29 / 125) D.e0 D.e1 D.h1 (by norm_num) (by linarith only [b1])
+    (by linarith only [b1])
   obtain ⟨t1, t2, t3⟩ := T
   clear D
   simp only [Products] at *
@@ -214,17 +215,17 @@ theorem row_i_corner (D : Data z x e h A) :
   rw [Equiv.swap_apply_left] at u1 u2 v1 v2 w1 w2; rw [s1] at v1 v2; rw [Equiv.swap_apply_right] at w1 w2
   -- the length `h` times a small difference
   obtain ⟨g1, g2⟩ := abs_le.1 D.h1
-  have h0 : 0 < h := by linarith
+  have h0 : 0 < h := by linarith only [e0, e1, g1]
   have rh1 := mul_le_mul_of_nonneg_left v1 h0.le
   have rh2 := mul_le_mul_of_nonneg_left v2 h0.le
   have he := mul_le_mul_of_nonneg_left g2 e0.le
   -- the terms with `e ^ 2`
   have ee := mul_le_mul_of_nonneg_left e1 e0.le
   have e2 := mul_nonneg e0.le e0.le
-  have k1 := mul_le_mul_of_nonneg_left (by linarith : -(1 / 100) ≤ A 0 0 - A 2 2) e2
-  have k2 := mul_le_mul_of_nonneg_left (by linarith : A 0 0 - A 2 2 ≤ 1 / 100) e2
-  have k3 := mul_le_mul_of_nonneg_left (by linarith : -(1 / 100) ≤ A 0 2 - A 2 0) e2
-  have k4 := mul_le_mul_of_nonneg_left (by linarith : A 0 2 - A 2 0 ≤ 1 / 100) e2
+  have k1 := mul_le_mul_of_nonneg_left (by linarith only [e1, u1] : -(1 / 100) ≤ A 0 0 - A 2 2) e2
+  have k2 := mul_le_mul_of_nonneg_left (by linarith only [e1, u2] : A 0 0 - A 2 2 ≤ 1 / 100) e2
+  have k3 := mul_le_mul_of_nonneg_left (by linarith only [e1, w1] : -(1 / 100) ≤ A 0 2 - A 2 0) e2
+  have k4 := mul_le_mul_of_nonneg_left (by linarith only [e1, w2] : A 0 2 - A 2 0 ≤ 1 / 100) e2
   -- the terms with `e`
   have m1 := mul_le_mul_of_nonneg_left t1 e0.le
   have m2 := mul_le_mul_of_nonneg_left t2 e0.le
@@ -285,10 +286,10 @@ theorem Data.low (D : Data z x e h A) {X Y : ℝ} (hX : 1 ≤ X) (h1 : 1 ≤ Y) 
     0 < area ![0, 0] ![(1 - e) * (1 + 137 / 50 * (2 * e)), 0] ![X, Y] ∧ 0 < area ![117 / 100 * (2 * e) * h, h] ![0, 0] ![X, Y] := by
   have e0 := D.e0; have e1 := D.e1; have hh := abs_le.1 D.h1
   constructor
-  · have : 0 < (1 - e) * (1 + 137 / 50 * (2 * e)) := mul_pos (by linarith) (by linarith)
-    have := mul_pos this (by linarith : 0 < Y)
+  · have : 0 < (1 - e) * (1 + 137 / 50 * (2 * e)) := mul_pos (by linarith only [e0, e1]) (by linarith only [e0, e1])
+    have := mul_pos this (by linarith only [h1, e0, e1] : 0 < Y)
     simpa [area] using this
-  · have k : 0 < h * (X - 117 / 100 * (2 * e) * Y) := mul_pos (by linarith) (by nlinarith)
+  · have k : 0 < h * (X - 117 / 100 * (2 * e) * Y) := mul_pos (by linarith) (by nlinarith only [hX, h1, h2, e0, e1])
     have e : area ![117 / 100 * (2 * e) * h, h] ![0, 0] ![X, Y] = h * (X - 117 / 100 * (2 * e) * Y) := by simp [area]; ring
     rwa [e]
 
@@ -302,9 +303,9 @@ theorem isRupert_of_longer_axis {p : Fin 3 → ℝ³} {q : Fin 3 → Fin 3 → �
   have e0 := D.e0; have e1 := D.e1; have hh := abs_le.1 D.h1
   have hℓ : ∀ k, 0 < ℓ k := by
     intro k; fin_cases k
-    · change 0 < ℓ 0; linarith
+    · change 0 < ℓ 0; linarith only [h0, e0, e1]
     · change 0 < ℓ 1; linarith
-    · change 0 < ℓ 2; linarith
+    · change 0 < ℓ 2; linarith only [h2, e0, e1]
   let f : Fin 3 → ℝ³ := fun k => (m ^ 2 * ℓ k)⁻¹ • p k
   let σ : Equiv.Perm (Fin 3) := Equiv.swap 0 2
   have s0 : σ 0 = 2 := by decide
@@ -342,27 +343,32 @@ theorem isRupert_of_longer_axis {p : Fin 3 → ℝ³} {q : Fin 3 → Fin 3 → �
   have Iq : ∀ l, pic (137 / 50) (117 / 100) (-0) (-(2 * e)) (c (.inr (.inr l))) + ![117 / 25 * (e * ℓ 1), 0] = ![inX e (ℓ 1) (q l 0) (q l 1) (q l 2), inY e (ℓ 1) (q l 1) (q l 2)] := fun l => by
     ext k; fin_cases k <;> simp [pic, c, coords, h0, h2, inX, inY]; ring
   have eh : 0 < e * ℓ 1 := mul_pos e0 (hℓ 1)
-  have eh' : e * ℓ 1 ≤ e * (51 / 50) := mul_le_mul_of_nonneg_left (by linarith) e0.le
+  have eh' : e * ℓ 1 ≤ e * (51 / 50) := mul_le_mul_of_nonneg_left (by linarith only [hh]) e0.le
   have ee : e * e ≤ 1 / 50 * e := mul_le_mul_of_nonneg_right e1 e0.le
   have ee' : 0 < e * e := mul_pos e0 e0
-  have Xb1 : 1 ≤ (1 - e) * (1 + 137 / 50 * (2 * e)) := by linarith
-  have Xb2 : (1 - e) * (1 + 137 / 50 * (2 * e)) ≤ 11 / 10 := by linarith
+  have Xb1 : 1 ≤ (1 - e) * (1 + 137 / 50 * (2 * e)) := by linarith only [ee, ee']
+  have Xb2 : (1 - e) * (1 + 137 / 50 * (2 * e)) ≤ 11 / 10 := by linarith only [e1, ee, ee']
   have B := row_hidden D
   obtain ⟨oj1, oj2, oj3⟩ := corner_j D
   refine ContactSlide.isRupert_of_slide_pentagon (v := v) (f := f) (g := fun k => f (σ k)) (r := (m ^ 2)⁻¹) hf hg (a := .inl ()) (b := .inr (.inl 2)) (c := .inr (.inl 1)) (d := .inr (.inr 1)) (e := .inr (.inr 2))
     (a' := .inl ()) (b' := .inr (.inl 0)) (c' := .inr (.inl 1)) (cin := c) (cout := fun i k => c i (σ k)) hin (fun i k => hin i (σ k)) (by simp [c, coords]) (by simp [c, coords]) (by simp [c, coords])
     (by simp [c, coords, s1]) (by simp [c, coords, s2]) (by simp [c, coords, s2]) (by simpa [c, coords] using hℓ 1) (by simpa [c, coords, s1] using hℓ 1)
-    (p := 137 / 50) (q := 117 / 100) (κ := 0) (t := 2 * e) (u := 117 / 25 * (e * ℓ 1)) (.inl (by norm_num)) (by simp [c, coords, s1]) (by simp [c, coords, s0, s1]; ring) (by linarith)
+    (p := 137 / 50) (q := 117 / 100) (κ := 0) (t := 2 * e) (u := 117 / 25 * (e * ℓ 1)) (.inl (by norm_num)) (by simp [c, coords, s1])
+      (by simp [c, coords, s0, s1]; ring) (by linarith only [eh])
     ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · simp [c, coords, s0, h2]; linarith
-  · simp [c, coords, h0]; linarith
-  · simp [c, coords, s0, h0, h2]; linarith
+  · simp [c, coords, s0, h2]; linarith only [e1, eh', ee]
+  · simp [c, coords, h0]; linarith only [e1, eh, ee, ee']
+  · simp [c, coords, s0, h0, h2]; linarith only [eh', ee, ee']
   · simp only [Oa, Ob, Oc, Oq]
-    exact ⟨O.right (by linarith) (by linarith), O.right (by linarith) (by linarith)⟩
+    exact ⟨O.right (by linarith only [e1, ee, ee', oj1]) (by linarith only [e1, ee, ee', oj1, oj3]),
+      O.right (by linarith only [e1, eh', ee, ee', oj1]) (by linarith only [e1, hh, eh', ee, ee', oj1, oj3])⟩
   · simp only [Oa, Ob, Oc, Oq]
-    exact ⟨O.upper (by linarith) (by linarith), O.upper (by linarith) (by linarith), O.upper (by linarith) (by linarith)⟩
+    exact ⟨O.upper (by linarith only [e1, ee, ee', oj1]) (by linarith only [e1, ee, ee', B]),
+      O.upper (by linarith only [e1, ee, ee', oj1]) (by linarith only [e1, ee, ee', B]),
+      O.upper (by linarith only [e1, eh', ee, ee', oj1]) (by linarith only [e1, hh, eh', ee, ee', B])⟩
   · simp only [Oa, Ob, Oc, Oq]
-    exact ⟨O.left (by linarith) (by linarith), O.left (by linarith) (by linarith)⟩
+    exact ⟨O.left (by linarith only [e1, hh, eh', ee, ee']) (by linarith only [e1, hh, eh', ee, ee']), O.left
+      (by linarith only [e1, hh, eh', ee, ee']) (by linarith only [e1, hh, eh', ee, ee'])⟩
   · intro i
     simp only [Oa, Ob, Oc, Oq]
     rcases i with - | l | l <;> intro i1 i2 i3
@@ -371,7 +377,7 @@ theorem isRupert_of_longer_axis {p : Fin 3 → ℝ³} {q : Fin 3 → Fin 3 → �
       · exact absurd rfl i2
       · exact absurd rfl i3
       · obtain ⟨⟨a1, a2⟩, a3, ⟨a4, a5⟩, a6, a7, a8⟩ := B
-        obtain ⟨b1, b2⟩ := D.low (by linarith : 1 ≤ inX e (ℓ 1) 0 0 1) a7 a8
+        obtain ⟨b1, b2⟩ := D.low (by linarith only [e1, ee, ee', a6] : 1 ≤ inX e (ℓ 1) 0 0 1) a7 a8
         simp only [Fin.reduceFinMk, Ib]
         exact ⟨b1, O.right a1 a2, O.upper a1 a3, O.left a4 a5, b2⟩
     · simp only [Iq]
@@ -403,30 +409,30 @@ theorem solidNearTheSeptopertWithALongerAxisIsRupert : SolidNearTheSeptopertWith
   rw [solid_zero]
   obtain ⟨π, rfl, rfl, rfl⟩ := exists_perm hij hjk hik
   rw [← solid_perm π]
-  have hS : 0 < L (π 0) + L (π 2) := by linarith
-  have hm : 0 < (L (π 0) + L (π 2)) / 2 := by linarith
+  have hS : 0 < L (π 0) + L (π 2) := by linarith only [hL, h1]
+  have hm : 0 < (L (π 0) + L (π 2)) / 2 := by linarith only [hL, h1]
   have hS' := hS.ne'
   obtain ⟨e, he⟩ : ∃ e, e * (L (π 0) + L (π 2)) = L (π 0) - L (π 2) := ⟨_, div_mul_cancel₀ _ hS'⟩
   refine LongerAxis.isRupert_of_longer_axis (z := z) (x := x) (e := e) (ℓ := fun a => L (π a) / ((L (π 0) + L (π 2)) / 2)) hm ?_ ?_ ⟨⟨t1, t2, t3⟩, fun a b => ?_, ?_, ?_, ?_, fun l m => ?_⟩ fun a b => ?_
-  · rw [div_eq_iff hm.ne']; linarith
-  · rw [div_eq_iff hm.ne']; linarith
+  · rw [div_eq_iff hm.ne']; linarith only [he]
+  · rw [div_eq_iff hm.ne']; linarith only [he]
   · simpa only [EmbeddingLike.apply_eq_iff_eq] using hq (π a) (π b)
   · refine pos_of_mul_pos_left (b := L (π 0) + L (π 2)) ?_ hS.le
-    rw [he]; linarith
+    rw [he]; linarith only [hL]
   · refine le_of_mul_le_mul_right (a := L (π 0) + L (π 2)) ?_ hS
-    rw [he]; linarith
+    rw [he]; linarith only [h1]
   · have g := abs_le.1 h2
     rw [abs_le]
     constructor
     · rw [← sub_nonneg, show L (π 1) / ((L (π 0) + L (π 2)) / 2) - 1 - -(1 / 50) = (2 * L (π 1) - (L (π 0) + L (π 2)) + (L (π 0) + L (π 2)) / 50) / (L (π 0) + L (π 2)) by field_simp; ring]
-      exact div_nonneg (by linarith) hS.le
+      exact div_nonneg (by linarith only [g]) hS.le
     · rw [← sub_nonneg, show 1 / 50 - (L (π 1) / ((L (π 0) + L (π 2)) / 2) - 1) = ((L (π 0) + L (π 2)) / 50 - (2 * L (π 1) - (L (π 0) + L (π 2)))) / (L (π 0) + L (π 2)) by field_simp]
-      exact div_nonneg (by linarith) hS.le
+      exact div_nonneg (by linarith only [g]) hS.le
   · have s : ∀ a, Equiv.swap (π 0) (π 2) (π a) = π (Equiv.swap 0 2 a) := fun a => by rw [Equiv.swap_apply_apply]; simp
     have g := hodd (π l) (π m)
     rw [s, s] at g
-    refine le_of_mul_le_mul_left (a := 2 * (L (π 0) + L (π 2))) ?_ (by linarith)
-    linarith
+    refine le_of_mul_le_mul_left (a := 2 * (L (π 0) + L (π 2))) ?_ (by linarith only [hL, h1])
+    linarith only [he, g]
   · rw [hp]
     simp only [EmbeddingLike.apply_eq_iff_eq]
     rw [mul_div_cancel₀ _ hm.ne']
@@ -439,14 +445,14 @@ theorem septopertWithUnequalAxesIsRupert : SeptopertWithUnequalAxesIsRupert := b
   obtain ⟨a, b, hab⟩ := hne
   have hlt : L k < L i := by
     refine lt_of_not_ge fun h => hab ?_
-    linarith [hi a, hi b, hk a, hk b]
+    linarith only [h, hi a, hi b, hk a, hk b]
   have hik : i ≠ k := by rintro rfl; exact lt_irrefl _ hlt
   obtain ⟨j, hkj, hij⟩ := exists_third i k
   have h1 := hL i k
   refine solidNearTheSeptopertWithALongerAxisIsRupert p (fun k l => if k = l then z else x) z x L i j k hij hkj.symm hik hlt h1 ?_ hp t1 t2 t3 (fun a b => by rw [sub_self, abs_zero]; norm_num) fun l m => ?_
-  · rw [abs_le]; constructor <;> linarith [hi j, hk j]
+  · rw [abs_le]; constructor <;> linarith only [h1, hi j, hk j]
   · simp only [EmbeddingLike.apply_eq_iff_eq, sub_self, abs_zero, mul_zero]
-    linarith
+    linarith only [hlt]
 
 end MinimalityExtra
 

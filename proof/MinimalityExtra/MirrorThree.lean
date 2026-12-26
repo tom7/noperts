@@ -267,7 +267,7 @@ theorem Conf.hasInwardMotion_view (h : Conf V ε a1 a2 b1 b2 c1 c2 q1 q2 p1 p2 X
   have hpq : 0 < t1 * (p1 - q1) + t2 * (p2 - q2) := by
     have e1 := mul_pos haq bcq
     have e2 := mul_pos hcq qab
-    have hbq : 0 < t1 * (b1 - q1) + t2 * (b2 - q2) := by linarith
+    have hbq : 0 < t1 * (b1 - q1) + t2 * (b2 - q2) := by linarith only [hba, haq]
     have hD : 0 < ε * ((q1 - c1) * (a2 - c2) - (q2 - c2) * (a1 - c1)) :=
       pos_of_mul_pos_right (a := t1 * (b1 - q1) + t2 * (b2 - q2)) (by linarith) hbq.le
     have e3 := mul_pos haq cqp
@@ -279,11 +279,11 @@ theorem Conf.hasInwardMotion_view (h : Conf V ε a1 a2 b1 b2 c1 c2 q1 q2 p1 p2 X
     have h2 := congrArg (fun z : ℝ³ => z 2) h
     simp only [Matrix.cons_val_one, Matrix.cons_val, PiLp.zero_apply] at h1 h2
     rcases hε with rfl | rfl
-    · have : t1 = 0 := by linarith
-      have : t2 = 0 := by linarith
+    · have : t1 = 0 := by linarith only [h2]
+      have : t2 = 0 := by linarith only [h1]
       subst_vars; simp at hba
-    · have : t1 = 0 := by linarith
-      have : t2 = 0 := by linarith
+    · have : t1 = 0 := by linarith only [h2]
+      have : t2 = 0 := by linarith only [h1]
       subst_vars; simp at hba
   have na : P 0 a1 a2 = P (-(ε * 0)) a1 a2 := by simp
   have nb : P 0 b1 b2 = P (-(ε * 0)) b1 b2 := by simp
@@ -321,7 +321,7 @@ theorem Conf.hasInwardMotion_view (h : Conf V ε a1 a2 b1 b2 c1 c2 q1 q2 p1 p2 X
   have Y4 := mul_pos hY hbc
   have Y5 := mul_pos hY haq
   have Y6 := mul_pos hY hcq
-  have dbq : 0 < ε * ((b1 - q1) * t2 - (b2 - q2) * t1) := by linarith
+  have dbq : 0 < ε * ((b1 - q1) * t2 - (b2 - q2) * t1) := by linarith only [dbp, dpq]
   rcases lt_or_gt_of_ne hne with hD | hD
   · have hbq : 0 < t1 * (b1 - q1) + t2 * (b2 - q2) := by linarith
     have Ka : 0 < Y * (t1 * (a1 - q1) + t2 * (a2 - q2)) - X * (t1 * (a1 - p1) + t2 * (a2 - p2)) := by
@@ -336,20 +336,20 @@ theorem Conf.hasInwardMotion_view (h : Conf V ε a1 a2 b1 b2 c1 c2 q1 q2 p1 p2 X
       linarith
     refine hasInwardMotion_pent (v := 0) (w := 0) hu mb m6 m4 m3 m5 ⟨?_, ?_, ?_⟩ ⟨?_, ?_, ?_⟩ ⟨?_, ?_, ?_⟩
       ⟨?_, ?_, ?_⟩ ⟨?_, ?_, ?_⟩ ?_ ?_ ?_ ?_ ?_
-    iterate 15 exact left_iff hε (by linarith)
+    iterate 15 exact left_iff hε (by linarith only [hD, X1, Y1, Y2, X2])
     · intro y hy n1 n2 n3 n4 n5
       rcases cov y hy n1 n4 n3 with rfl | rfl | h | h
-      · refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> exact left_iff hε (by linarith)
-      · refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> exact left_iff hε (by linarith)
+      · refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> exact left_iff hε (by linarith only [Y3, Ka, X5])
+      · refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> exact left_iff hε (by linarith only [Y4, Kc, X6])
       · exact absurd h n5
       · exact absurd h n2
-    all_goals left; rw [inner_P]; linarith
+    all_goals left; rw [inner_P]; linarith only [dbp, dpq]
   · refine hasInwardMotion_tri (v := 0) (w := 0) hu mb m4 m3 ⟨?_, ?_, ?_⟩ ?_ ?_ (Or.inl ?_)
-    iterate 3 exact left_iff hε (by linarith)
+    iterate 3 exact left_iff hε (by linarith only [X2, Y1, Y2, hD])
     · intro y hy n1 n2 n3
       rcases cov y hy n1 n3 n2 with rfl | rfl | rfl | rfl <;>
-        · refine ⟨?_, ?_, ?_⟩ <;> exact left_iff hε (by linarith)
-    all_goals left; rw [inner_P]; linarith
+        · refine ⟨?_, ?_, ?_⟩ <;> exact left_iff hε (by linarith only [X3, X5, X4, X6, Y1, Y2, hD, X2])
+    all_goals left; rw [inner_P]; linarith only [dbp, dpq]
 
 /-- A direction `(t1, t2)` that satisfies some of the conditions of `hasInwardMotion_view` only weakly can be
 moved a little toward `b - q`. -/
@@ -362,8 +362,8 @@ theorem Conf.hasInwardMotion_weakView (h : Conf V ε a1 a2 b1 b2 c1 c2 q1 q2 p1 
     (dpq : 0 < ε * ((p1 - q1) * t2 - (p2 - q2) * t1)) : Minimality.HasInwardMotion V := by
   have sq : ∀ x y : ℝ, (x ≠ 0 ∨ y ≠ 0) → 0 < x * x + y * y := by
     rintro x y (h | h)
-    · nlinarith [mul_self_pos.2 h, mul_self_nonneg y]
-    · nlinarith [mul_self_pos.2 h, mul_self_nonneg x]
+    · linarith only [mul_self_pos.2 h, mul_self_nonneg y]
+    · linarith only [mul_self_pos.2 h, mul_self_nonneg x]
   have ne : ∀ x y z w : ℝ, 0 < ε * (x * w - y * z) → 0 < x * x + y * y := by
     intro x y z w h
     apply sq
@@ -420,7 +420,7 @@ theorem Conf.hasInwardMotion_weakView (h : Conf V ε a1 a2 b1 b2 c1 c2 q1 q2 p1 
   refine h.hasInwardMotion_view (t1 := t1 + δ * (b1 - q1)) (t2 := t2 + δ * (b2 - q2))
     (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) ?_
   intro h0
-  exact h7 (by linarith)
+  exact h7 (by linarith only [h0])
 
 /-- No acute angle at `a` or `c`, none obtuse at `b`: look perpendicular to `ab`. -/
 theorem Conf.hasInwardMotion_side (h : Conf V ε a1 a2 b1 b2 c1 c2 q1 q2 p1 p2 X Y)
@@ -431,7 +431,7 @@ theorem Conf.hasInwardMotion_side (h : Conf V ε a1 a2 b1 b2 c1 c2 q1 q2 p1 p2 X
   have abc := h.abc; have bcq := h.bcq; have abp := h.abp
   simp only [ar] at abc bcq abp
   refine h.hasInwardMotion_weakView ha hc (t1 := b1 - a1) (t2 := b2 - a2) ?_ hb ha ?_ (by linarith) hp
-  · nlinarith [mul_self_nonneg (b1 - a1), mul_self_nonneg (b2 - a2)]
+  · linarith only [mul_self_nonneg (b1 - a1), mul_self_nonneg (b2 - a2)]
   · by_contra hn
     push Not at hn
     -- `E = b - a`, `F = b - c`, `G = c - q`
@@ -541,6 +541,6 @@ theorem Conf.hasInwardMotion (h : Conf V ε a1 a2 b1 b2 c1 c2 q1 q2 p1 p2 X Y) :
           ((b1 - a1) * (c2 - a2) - (b2 - a2) * (c1 - a1))) * e2
       rw [k6] at k3
       rw [k7] at k4
-      linarith
+      linarith only [k1, k2, k4]
 
 end MinimalityExtra.MirrorThree

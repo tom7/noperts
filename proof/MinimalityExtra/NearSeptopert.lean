@@ -103,7 +103,7 @@ theorem isLocallyRupert_cap_small {a : ℝ³} {s x z g : ℝ} {p : Fin 3 → ℝ
   simp only [E.h0, E.h1, E.h2, E.h01, E.h02, E.h12] at h3
   have h4 : 0 < (1 - g) ^ 2 * (1 + 2 * g) := mul_pos (pow_pos (by linarith) 2) hg'
   have hd : Minimality.det3 (p 0) (p 1) (p 2) ≠ 0 := by
-    intro h0; rw [h0] at h3; nlinarith
+    intro h0; rw [h0] at h3; linarith only [h3, h4]
   refine triangularShadowIsLocallyRupert _ (Minimality.TriangularShadow.hasTriangularShadow_of_weights (u := p 0 + p 1 + p 2)
     (hm 1) (hm 2) (hm 3) ?_ ?_)
   · change Minimality.det3 (a + s • p 1 - (a + s • p 0)) (a + s • p 2 - (a + s • p 0)) (p 0 + p 1 + p 2) ≠ 0
@@ -208,14 +208,14 @@ theorem Base.eventually_shape_walls (H : Base v D x₀ z₀ 0 L q) (hxz₀ : 1 /
     rw [f3, f4]; module
   have hd : 0 < ‖p 0 - p 1‖ := by
     rw [norm_pos_iff, ← inner_self_ne_zero (𝕜 := ℝ), inner_sub_left, inner_sub_right, inner_sub_right, E.h0, E.h1, E.h01, real_inner_comm, E.h01]
-    linarith
+    linarith only [hg]
   have a2 : dist (w 0) (w 1) ≤ 2 * dist (w 3) (w 4) ↔ 1 / 2 ≤ x - z := by
     rw [dist_eq_norm, dist_eq_norm, d01, d34, norm_smul, norm_smul, norm_sub_rev (p 1), Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hs0,
-      abs_of_pos (mul_pos hs0 (by linarith))]
+      abs_of_pos (mul_pos hs0 (by linarith only [hxz₀, hx, hz]))]
     have hsd := mul_pos hs0 hd
     constructor
-    · intro h; by_contra! h'; nlinarith
-    · intro h; nlinarith
+    · intro h; by_contra! h'; nlinarith only [hsd, h, h']
+    · intro h; nlinarith only [hsd, h]
   rw [AnglesAndTriangles, angle_iff, angle_iff, angle_iff, e0, e1, e2, a2]
   simp only [real_inner_smul_left, real_inner_smul_right, E.h01, E.h12, h20, a1, and_self]
 
@@ -237,9 +237,11 @@ theorem Base.eventually_only_if (H : Base v D x₀ z₀ 0 L q) (hx1 : x₀ ≤ 9
   rw [hw] at hn
   refine ⟨hs, hiff.2 ⟨?_, ?_⟩⟩
   · by_contra! hg0
-    exact hn (isLocallyRupert_cap hs0 hp hg0 (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)).isRupert
+    exact hn (isLocallyRupert_cap hs0 hp hg0 (by linarith only [hg, hg0]) (by linarith) (by linarith) (by linarith)
+      (by linarith only [hx1, hx, hg, hg0])).isRupert
   · by_contra! hxz
-    exact hn (isLocallyRupert_cap_small hs0 hp (by linarith) (by linarith) (by linarith) hxz).isRupert
+    exact hn (isLocallyRupert_cap_small hs0 hp (by linarith) (by linarith only [hxz₀, hx, hz, hg, hxz])
+      (by linarith only [hxz₀, hx, hz, hxz]) hxz).isRupert
 
 /-- Near `v`, a symmetric solid that satisfies the two conditions is not Rupert. -/
 theorem Base.eventually_if (H : Base v D x₀ z₀ 0 L q) (hx1 : x₀ < 1) (hz : 0 < z₀) (hzx : z₀ < x₀ ^ 2) (hxz₀ : 1 / 2 ≤ x₀ - z₀)

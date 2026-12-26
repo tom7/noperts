@@ -152,7 +152,7 @@ theorem isLocallyRupert_threefold {k A B E a x : ℝ} (hA : 0 < A) (hB : 0 < B)
   have hAz : A * z = A * x - B := by rw [hz]; field_simp
   have hz0 : 0 < z := by
     by_contra hcon
-    nlinarith
+    nlinarith only [hA, h3, hAz, hcon]
   have hzx : z < x := by
     have := div_pos hB hA
     linarith
@@ -164,7 +164,7 @@ theorem isLocallyRupert_threefold {k A B E a x : ℝ} (hA : 0 < A) (hB : 0 < B)
     intro h0
     have : a = A / 3 := by linarith
     rw [this] at ha
-    nlinarith
+    nlinarith only [hA, ha]
   obtain ⟨c, hc⟩ : ∃ c : ℝ³, c = !₂[k - a, k - a, k - a] := ⟨_, rfl⟩
   obtain ⟨p, hp⟩ : ∃ p : ℝ³, p = !₂[k - A, k, k] := ⟨_, rfl⟩
   obtain ⟨r, hr⟩ : ∃ r : ℝ³, r = !₂[k, k - A, k] := ⟨_, rfl⟩
@@ -192,7 +192,7 @@ theorem isLocallyRupert_threefold {k A B E a x : ℝ} (hA : 0 < A) (hB : 0 < B)
   obtain ⟨l, hl0, hlz⟩ : ∃ l, max 0 ((x + z - 1) / (2 * x - 1)) < l ∧ l < z / x := by
     refine exists_between (max_lt (div_pos hz0 hx0) ?_)
     rw [div_lt_div_iff₀ (by linarith) hx0]
-    nlinarith [mul_pos (sub_pos.mpr hzx) (sub_pos.mpr h2)]
+    linarith only [mul_pos (sub_pos.mpr hzx) (sub_pos.mpr h2)]
   have hl1 : 0 < l := (le_max_left _ _).trans_lt hl0
   have hl2 : x + z - 1 < l * (2 * x - 1) :=
     (div_lt_iff₀ (by linarith)).mp ((le_max_right _ _).trans_lt hl0)
@@ -256,7 +256,7 @@ theorem pulledSeptopertIsLocallyRupert : PulledSeptopertIsLocallyRupert := by
   have hk0 : 0 < 12 * h / (14 + 3 * h) := by positivity
   rw [e]
   refine isLocallyRupert_threefold (x := (11 - 12 * h / (14 + 3 * h)) / 14) (by norm_num) (by norm_num)
-    (by nlinarith) ?_ (by linarith) (by linarith) (by linarith)
+    (by nlinarith only [hh]) ?_ (by linarith) (by linarith) (by linarith)
   field_simp
   ring
 
@@ -269,7 +269,7 @@ theorem pulledSeptopertM18IsLocallyRupert : PulledSeptopertM18IsLocallyRupert :=
   have hk0 : 8 < 23 * (18 + 32 * h) / (27 + 96 * h) := by rw [lt_div_iff₀ hpos]; linarith
   rw [e]
   refine isLocallyRupert_threefold (x := (23 * (18 + 32 * h) / (27 + 96 * h) + 6) / 27) (by norm_num)
-    (by norm_num) (by nlinarith) ?_ (by linarith) (by linarith) (by linarith)
+    (by norm_num) (by nlinarith only [hh]) ?_ (by linarith) (by linarith) (by linarith)
   field_simp
   ring
 
@@ -294,7 +294,7 @@ theorem exists_pull_radius {v : Fin 7 → ℝ³} {w : ℝ → Fin 7 → ℝ³} {
     · rw [hi, hw6, add_sub_cancel_left]
       refine (norm_smul_ones_le _).trans_lt ?_
       rw [abs_mul, abs_of_pos hh]
-      nlinarith
+      nlinarith only [hc, hh, hhδ]
     · rw [hw h i hi, sub_self, norm_zero]; exact hδ
   · rintro g hg ⟨b, hb⟩
     exact ⟨b, mapsTo_of_pull hinj hsum h6 has hne (hw h) (hw6 h) (orth_iff' hg) hb⟩

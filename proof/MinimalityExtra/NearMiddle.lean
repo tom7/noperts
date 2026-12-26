@@ -37,17 +37,17 @@ theorem scalar_tilt {ν δ φ e C S N' S' F : ℝ} (hδ : 0 < δ) (hφ : 0 ≤ �
     rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (by linarith) hF) hφ
   rcases le_or_gt S' 0 with h0 | h0
   · rw [max_eq_right h0, mul_zero, add_zero] at small
-    have g2 : 0 < δ * (S ^ 2 - S' ^ 2) := mul_pos hδ (by nlinarith)
+    have g2 : 0 < δ * (S ^ 2 - S' ^ 2) := mul_pos hδ (by nlinarith only [hlt, h0])
     rcases (sub_nonneg.mpr hNC).eq_or_lt with h | h
     · have hF0 : |F| = 0 := le_antisymm (by linarith) hF
       rw [← h, hF0] at key
       linarith
-    · nlinarith [mul_lt_mul_of_pos_left small h]
+    · linarith only [key, g1, g2, mul_lt_mul_of_pos_left small h]
   · rw [max_eq_left h0.le] at small
     have h : 0 < C - N' := by linarith
     have g2 : δ * (S' ^ 2 - S ^ 2) ≤ δ * S' * (C - N') := by
-      rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (by nlinarith [sq_nonneg S, sq_nonneg S]) hδ.le
-    nlinarith [mul_lt_mul_of_pos_left small h]
+      rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (by nlinarith only [heN, h2, h0, sq_nonneg S]) hδ.le
+    linarith only [key, g1, g2, mul_lt_mul_of_pos_left small h]
 
 /-- The length of a vector in terms of its products with three orthogonal vectors. -/
 theorem sq_eq_of_orthogonal {N D f : Fin 3 → ℝ} (hND : N ⬝ᵥ D = 0) (hNf : N ⬝ᵥ f = 0) (hDf : D ⬝ᵥ f = 0) (hN : 0 < N ⬝ᵥ N) (hD : 0 < D ⬝ᵥ D)
@@ -96,11 +96,13 @@ theorem middle_row {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A ∈ orthogonalGroup 
     simpa [mulVec_add, mulVec_smul, dotProduct_add] using congrArg (fun y => m ⬝ᵥ (A *ᵥ y)) ew
   rw [dotProduct_add] at ha' hb' hw' hc' ⊢
   have k1 : m ⬝ᵥ (A *ᵥ N) + |m ⬝ᵥ (A *ᵥ f)| ≤ m ⬝ᵥ N := by
-    have : |m ⬝ᵥ (A *ᵥ f)| ≤ m ⬝ᵥ N - m ⬝ᵥ (A *ᵥ N) := abs_le.mpr ⟨by linarith, by linarith⟩
-    linarith
-  have k := scalar_tilt (S := m ⬝ᵥ D) (inv_pos.mpr hD) (inv_pos.mpr hf).le heN (by rw [mf] at q1; linarith) k1 (by linarith) small
-  have k2 : e * (m ⬝ᵥ (A *ᵥ N)) ≤ e * (m ⬝ᵥ N) := mul_le_mul_of_nonneg_left (by linarith [abs_nonneg (m ⬝ᵥ (A *ᵥ f))]) he
-  linarith
+    have : |m ⬝ᵥ (A *ᵥ f)| ≤ m ⬝ᵥ N - m ⬝ᵥ (A *ᵥ N) := abs_le.mpr ⟨by linarith only [hmf, hb', hc', mN, aN, af],
+      by linarith only [hmf, ha', hc', mN, aN, af]⟩
+    linarith only [this]
+  have k := scalar_tilt (S := m ⬝ᵥ D) (inv_pos.mpr hD)
+    (inv_pos.mpr hf).le heN (by rw [mf] at q1; linarith only [q1, q2]) k1 (by linarith) small
+  have k2 : e * (m ⬝ᵥ (A *ᵥ N)) ≤ e * (m ⬝ᵥ N) := mul_le_mul_of_nonneg_left (by linarith only [hmf, ha', hb', hc', mN, aN]) he
+  linarith only [hmf, ha', hb', mw, aw, k, k2]
 
 /-- The sum of the absolute values of the coordinates. -/
 def n1 (a : V3) : ℤ := |a.1| + |a.2.1| + |a.2.2|
@@ -124,10 +126,10 @@ theorem cayley_move {R x y z : ℝ} (hR : 2 ≤ R) (hx : R ^ 2 * (x ^ 2 + y ^ 2 
   obtain ⟨t, ht⟩ : ∃ t, t = 1 / R := ⟨_, rfl⟩
   have ht0 : 0 < t := by rw [ht]; positivity
   have ht2 : t ≤ 1 / 2 := by rw [ht]; exact one_div_le_one_div_of_le two_pos hR
-  have hs : x ^ 2 + y ^ 2 + z ^ 2 ≤ t ^ 2 := by rw [ht, div_pow, one_pow, le_div_iff₀ (by positivity)]; linarith
-  have hx' : |x| ≤ t := abs_le_of_sq_le_sq (by nlinarith [sq_nonneg y, sq_nonneg z]) ht0.le
-  have hy' : |y| ≤ t := abs_le_of_sq_le_sq (by nlinarith [sq_nonneg x, sq_nonneg z]) ht0.le
-  have hz' : |z| ≤ t := abs_le_of_sq_le_sq (by nlinarith [sq_nonneg x, sq_nonneg y]) ht0.le
+  have hs : x ^ 2 + y ^ 2 + z ^ 2 ≤ t ^ 2 := by rw [ht, div_pow, one_pow, le_div_iff₀ (by positivity)]; linarith only [hx]
+  have hx' : |x| ≤ t := abs_le_of_sq_le_sq (by linarith only [hs, sq_nonneg y, sq_nonneg z]) ht0.le
+  have hy' : |y| ≤ t := abs_le_of_sq_le_sq (by linarith only [hs, sq_nonneg x, sq_nonneg z]) ht0.le
+  have hz' : |z| ≤ t := abs_le_of_sq_le_sq (by linarith only [hs, sq_nonneg x, sq_nonneg y]) ht0.le
   have hc := cayley_mulVec x y z V
   generalize cayleyMatrix x y z *ᵥ V = A at hc ⊢
   have c0 := congrFun hc 0
@@ -179,9 +181,9 @@ theorem cayley_move {R x y z : ℝ} (hR : 2 ≤ R) (hx : R ^ 2 * (x ^ 2 + y ^ 2 
     refine mul_le_mul_of_nonneg_left ((abs_add_le _ _).trans (add_le_add p1 ((abs_sub _ _).trans (add_le_add p5 p6)))) two_pos.le
   rw [abs_mul, abs_of_pos (by linarith)] at p7
   have p8 : |m ⬝ᵥ A - m ⬝ᵥ V| ≤ (1 + x ^ 2 + y ^ 2 + z ^ 2) * |m ⬝ᵥ A - m ⬝ᵥ V| := le_mul_of_one_le_left (abs_nonneg _) hd
-  have p9 : t ^ 2 * (M * W) ≤ t / 2 * (M * W) := mul_le_mul_of_nonneg_right (by nlinarith) hMW
+  have p9 : t ^ 2 * (M * W) ≤ t / 2 * (M * W) := mul_le_mul_of_nonneg_right (by nlinarith only [ht0, ht2]) hMW
   rw [show 4 / R = 4 * t by rw [ht]; ring]
-  linarith
+  linarith only [p7, p8, p9]
 
 /-- The direction `c × u` of a rim edge is a nonnegative combination of the two normals. -/
 theorem dirv_comb {n₁ n₂ c : V3} {u : Fin 3 → ℝ} (h0 : crs (crs n₁ n₂) c = (0, 0, 0)) (hpos : 0 < dot (crs n₁ n₂) c)
@@ -284,8 +286,8 @@ theorem row_of_middle {R L : ℕ} {vs : List V3} (hv : Scaled v L vs) {r : Rw} {
   have hmw := dirv_dot_self r.c w
   generalize dirv r.c w = m at hm hmw ⊢
   rcases (add_nonneg hα hβ).eq_or_lt with hαβ | hαβ
-  · have ha0 : α = 0 := by linarith
-    have hb0 : β = 0 := by linarith
+  · have ha0 : α = 0 := by linarith only [hα, hβ, hαβ]
+    have hb0 : β = 0 := by linarith only [hα, hβ, hαβ]
     subst ha0 hb0
     simp [hm]
   have mv : ∀ q : V3, m ⬝ᵥ rv q = α * (dot r.n₁ q : ℤ) + β * (dot r.n₂ q : ℤ) := fun q => by
@@ -332,7 +334,7 @@ theorem row_of_middle {R L : ℕ} {vs : List V3} (hv : Scaled v L vs) {r : Rw} {
         rw [hm, Pi.add_apply, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
         refine (abs_add_le _ _).trans (le_of_eq ?_)
         rw [abs_mul, abs_mul, abs_of_nonneg hα, abs_of_nonneg hβ]
-      rw [← s1, ← s1]; linarith [t 0, t 1, t 2]
+      rw [← s1, ← s1]; linarith only [t 0, t 1, t 2]
     have mv' : ∀ q : V3, |m ⬝ᵥ (cayleyMatrix x y z *ᵥ rv q) - m ⬝ᵥ rv q| ≤ 4 / R * ((α * (n1 r.n₁ : ℤ) + β * (n1 r.n₂ : ℤ)) * (n1 q : ℤ)) := by
       intro q
       refine (cayley_move hR' hx m (rv q)).trans (mul_le_mul_of_nonneg_left ?_ (by positivity))
@@ -345,7 +347,7 @@ theorem row_of_middle {R L : ℕ} {vs : List V3} (hv : Scaled v L vs) {r : Rw} {
     · rw [rv_dot, rv_dot, rv_dot]
       have mF := mv' f
       rw [mf, sub_zero] at mF
-      refine small_of_test (R := R) (by linarith) (by exact_mod_cast hf) (by exact_mod_cast hD) (by exact_mod_cast hN)
+      refine small_of_test (R := R) (by linarith only [hR']) (by exact_mod_cast hf) (by exact_mod_cast hD) (by exact_mod_cast hN)
         ((by positivity : (0 : ℝ) ≤ |m 0| + |m 1| + |m 2|).trans hμ) (sd := (n1 D : ℤ)) (by rw [← s1]; positivity) mF ?_ ?_ ?_ (sn := (n1 N : ℤ))
       · linarith [(abs_le.mp (mv' D)).2]
       · linarith [(abs_le.mp (mv' N)).1]
@@ -354,10 +356,10 @@ theorem row_of_middle {R L : ℕ} {vs : List V3} (hv : Scaled v L vs) {r : Rw} {
         push_cast at A3 B3
         rw [mv]
         rcases hα.eq_or_lt with h | h
-        · have hβ' : 0 < β := by linarith
+        · have hβ' : 0 < β := by linarith only [hαβ, h]
           rw [← h]
-          linarith [mul_lt_mul_of_pos_left B3 hβ']
-        · linarith [mul_lt_mul_of_pos_left A3 h, mul_le_mul_of_nonneg_left B3.le hβ]
+          linarith only [mul_lt_mul_of_pos_left B3 hβ']
+        · linarith only [mul_lt_mul_of_pos_left A3 h, mul_le_mul_of_nonneg_left B3.le hβ]
   rw [hw2, mulVec_smul, ← smul_add, dotProduct_smul, dotProduct_smul, smul_eq_mul, smul_eq_mul] at main
   exact le_of_mul_le_mul_left main hL'
 

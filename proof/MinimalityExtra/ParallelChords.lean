@@ -201,8 +201,8 @@ theorem parallel_coords (hD : 0 < det2 v s) (hv : 0 < dot v v) (ha : 0 < a) (hb 
       have q1 := mul_pos k0 bτ
       have q2 := mul_pos (sub_pos.2 k1) aτ
       fin_cases i
-      · refine L0 ((mul_pos hD ?_).trans_eq (det_view _ _ _ _ _ _ _ _ _ _ _ _ _).symm); nlinarith [mul_pos k0 (sub_pos.2 t1)]
-      · refine L0 ((mul_pos hD ?_).trans_eq (det_view _ _ _ _ _ _ _ _ _ _ _ _ _).symm); nlinarith [mul_pos k0 (sub_pos.2 t1)]
+      · refine L0 ((mul_pos hD ?_).trans_eq (det_view _ _ _ _ _ _ _ _ _ _ _ _ _).symm); linarith only [mul_pos k0 (sub_pos.2 t1)]
+      · refine L0 ((mul_pos hD ?_).trans_eq (det_view _ _ _ _ _ _ _ _ _ _ _ _ _).symm); linarith only [k0, q1]
       · refine L0 ((mul_pos hD ?_).trans_eq (det_view _ _ _ _ _ _ _ _ _ _ _ _ _).symm); linarith
       · refine L0 ((mul_pos hD ?_).trans_eq (det_view _ _ _ _ _ _ _ _ _ _ _ _ _).symm); linarith
       · refine L0 ((mul_pos hD ?_).trans_eq (det_view _ _ _ _ _ _ _ _ _ _ _ _ _).symm); linarith
@@ -268,8 +268,8 @@ theorem parallel_ahead (ha : 0 < a) (hb : 0 < b) (hk : 0 < k) (hA : A - S = k �
   have vv : 0 < dot v v := by
     have g : 0 ≤ dot v v := add_nonneg (mul_self_nonneg _) (mul_self_nonneg _)
     refine g.lt_of_ne fun h => hD.ne' ?_
-    have z1 : v.1 = 0 := by simp only [dot] at h; nlinarith [mul_self_nonneg v.1, mul_self_nonneg v.2]
-    have z2 : v.2 = 0 := by simp only [dot] at h; nlinarith [mul_self_nonneg v.1, mul_self_nonneg v.2]
+    have z1 : v.1 = 0 := by simp only [dot] at h; nlinarith only [h, mul_self_nonneg v.2]
+    have z2 : v.2 = 0 := by simp only [dot] at h; nlinarith only [h, mul_self_nonneg v.1]
     rw [hDd, det2, z1, z2]; ring
   have ev : ∀ {d : ℝ} (c : ℝ), 0 < d → ∀ᶠ τ : ℝ in Filter.atTop, c < d * τ := fun c hd =>
     (Filter.tendsto_id.const_mul_atTop hd).eventually_gt_atTop c

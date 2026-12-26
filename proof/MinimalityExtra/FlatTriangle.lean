@@ -61,19 +61,19 @@ theorem triangle_corner_pos (μ w D h x₃ s t : ℝ) (hμ : 0 < μ) (hw : 0 < w
   have hγ : 0 < γ := by simp only [γ, A, B]; linarith
   have hσ : 0 < σ := by positivity
   have hσAB : σ * (A + B) ≤ γ / 2 := by
-    simp only [σ]; rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]; nlinarith
+    simp only [σ]; rw [div_mul_eq_mul_div, div_le_iff₀ (by positivity)]; linarith only [hsmall]
   have hx1 : x₃ ≤ A := le_abs_self _
   have hx2 : D - x₃ ≤ B := le_abs_self _
   have hXh : X * h = (σ + w) * A + γ / 4 := by simp only [X]; field_simp
-  have hη0 : 0 < η := by simp only [η]; nlinarith [ht.1]
-  have hηw : η ≤ σ + w := by simp only [η]; nlinarith [ht.2]
+  have hη0 : 0 < η := by simp only [η]; nlinarith only [hw, hσ, ht.1]
+  have hηw : η ≤ σ + w := by simp only [η]; nlinarith only [hw, ht.2]
   refine ⟨hη0, ?_, ?_⟩
   · have : ξ * h = X * h + s * μ * h := by simp only [ξ]; ring
     nlinarith [mul_nonneg (mul_nonneg hs.1 hμ.le) hh.le, mul_le_mul_of_nonneg_right hηw hA,
       mul_le_mul_of_nonneg_left hx1 hη0.le]
   · have : ξ * h = X * h + s * μ * h := by simp only [ξ]; ring
-    nlinarith [mul_nonneg (mul_nonneg (sub_nonneg.2 hs.2) hμ.le) hh.le,
-      mul_le_mul_of_nonneg_right hηw hB, mul_le_mul_of_nonneg_left hx2 hη0.le]
+    linarith only [hsmall, hσAB, hXh, mul_nonneg (mul_nonneg (sub_nonneg.2 hs.2) hμ.le) hh.le, mul_le_mul_of_nonneg_right hηw hB,
+      mul_le_mul_of_nonneg_left hx2 hη0.le]
 
 /-- All points of `V` are in a box `μ × w` in the directions `e`, `n`. In the directions `u`, `u'` the points
 `P₁ P₂ P₃` form a triangle with the base `D` and the height `h`, and the foot of the height may be outside the
@@ -94,7 +94,7 @@ theorem boxApplies_of_triangle (V : Finset ℝ³)
     have : 0 ≤ w * (|x₃ - x₀| + |x₀ + D - x₃|) := by positivity
     by_contra hD
     push Not at hD
-    nlinarith [mul_pos hμ hh, mul_nonneg (neg_nonneg.2 hD) hh.le]
+    linarith only [hsmall, this, mul_pos hμ hh, mul_nonneg (neg_nonneg.2 hD) hh.le]
   have hsm : μ * h + w * (|x₃ - x₀| + |D - (x₃ - x₀)|) < D * h := by
     have : D - (x₃ - x₀) = x₀ + D - x₃ := by ring
     rw [this]; exact hsmall
@@ -173,9 +173,9 @@ theorem inner_mem_of_diam {V : Finset ℝ³} {p q : ℝ³} (hp : p ∈ V) (hq : 
   have c0 : 0 ≤ ‖q - p‖ := norm_nonneg _
   have c1 : 0 ≤ ‖v - p‖ := norm_nonneg _
   rw [real_inner_comm] at n1
-  refine ⟨by nlinarith [sq_nonneg ‖v - p‖], ?_⟩
-  have : ‖v - p‖ ≤ ‖q - p‖ := by nlinarith
-  nlinarith [mul_le_mul_of_nonneg_left this c0]
+  refine ⟨by linarith only [n1, sq_nonneg ‖v - p‖], ?_⟩
+  have : ‖v - p‖ ≤ ‖q - p‖ := by linarith only [h2]
+  linarith only [cs, mul_le_mul_of_nonneg_left this c0]
 
 end MinimalityExtra.FlatRupert
 

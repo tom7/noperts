@@ -185,7 +185,7 @@ theorem neg_of_side {N : ℝ} (hN : 0 < N) (X p g d y T A B : ℝ) (hg : 0 ≤ g
       (mul_le_mul_of_nonneg_left (le_abs_self T) (mul_nonneg hb hε.1.le)).trans
         (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right h3 hε.1.le) (abs_nonneg _))
     have k2 : ε * a * A ≤ ε * a * |A| := mul_le_mul_of_nonneg_left (le_abs_self A) (mul_nonneg hε.1.le ha.le)
-    have hsq : ε ^ 2 ≤ ε := by nlinarith [hε1.1, hε1.2]
+    have hsq : ε ^ 2 ≤ ε := by nlinarith only [hε1.1, hε1.2]
     have k3 : β * ε ^ 2 * B ≤ (2 * a * |X|) * ε * |B| :=
       (mul_le_mul_of_nonneg_left (le_abs_self B) (mul_nonneg hb (sq_nonneg ε))).trans
         (mul_le_mul_of_nonneg_right (mul_le_mul h3 hsq (sq_nonneg ε) (by positivity)) (abs_nonneg _))
@@ -285,7 +285,7 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u b f₁ f₂ g₁ g₂ p q : ℝ�
     have a2 : k * (μ * ⟪e, v⟫ - ⟪u, v⟫) = k * μ * ⟪e, v⟫ - k * ⟪u, v⟫ := by ring
     rw [a2, a1, hk]
     field_simp
-    linarith
+    linarith only [h]
   set γ := β / k with hγ
   set Q : ℝ³ → ℝ := fun v => μ * ⟪e, v⟫ - ⟪u, v⟫ - γ with hQ
   have hQb : ∀ v, k * Q v = ⟪b, v⟫ - β := by
@@ -298,13 +298,13 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u b f₁ f₂ g₁ g₂ p q : ℝ�
     linarith [mul_neg_of_pos_of_neg hk0 h', hQb v]
   have hQ0' : ∀ v, ⟪b, v⟫ ≤ β → 0 ≤ -Q v := fun v h => by
     by_contra! h'
-    linarith [mul_pos hk0 (show 0 < Q v by linarith), hQb v]
+    linarith [mul_pos hk0 (show 0 < Q v by linarith only [h']), hQb v]
   have hQp : 0 < Q p := by
     by_contra! h'
     linarith [mul_nonpos_of_nonneg_of_nonpos hk0.le h', hQb p]
   have hQq : 0 < -Q q := by
     by_contra! h'
-    linarith [mul_nonneg hk0.le (show 0 ≤ Q q by linarith), hQb q]
+    linarith [mul_nonneg hk0.le (show 0 ≤ Q q by linarith only [h']), hQb q]
   -- the ends of the faces are different
   have hlrF : ⟪e, f₁⟫ < ⟪e, f₂⟫ := by
     refine lt_of_le_of_ne (hF f₂ hf₂.1 hf₂.2).1 fun h => ?_
@@ -369,9 +369,9 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u b f₁ f₂ g₁ g₂ p q : ℝ�
     refine (eventually_all_finset V).2 fun v hv => ?_
     by_cases h : ⟪n, v⟫ = 1
     · filter_upwards [neg_of_side hN _ _ _ _ _ _ _ _ (sub_nonneg.2 (hF v hv h).2.1)
-        fun h0 => sub_pos.2 ((hF v hv h).2.2.2 (by linarith)),
+        fun h0 => sub_pos.2 ((hF v hv h).2.2.2 (by linarith only [h0])),
         neg_of_side hN _ _ _ _ _ _ _ _ (sub_nonneg.2 (hF v hv h).1)
-        fun h0 => sub_pos.2 ((hF v hv h).2.2.1 (by linarith))] with ε k1 k2 _ using ⟨k1, k2⟩
+        fun h0 => sub_pos.2 ((hF v hv h).2.2.1 (by linarith only [h0]))] with ε k1 k2 _ using ⟨k1, k2⟩
     · exact Eventually.of_forall fun _ h' => absurd h' h
   have sG : ∀ᶠ ε : ℝ in 𝓝[>] 0, ∀ v ∈ V, ⟪n, v⟫ = 0 →
       (∀ a β : ℝ, 0 < a → 0 ≤ β → β * (1 - ε * (⟪u, f₁⟫ - ⟪u, v⟫)) ≤ a * (⟪e, v⟫ - ⟪e, f₁⟫) →
@@ -383,9 +383,9 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u b f₁ f₂ g₁ g₂ p q : ℝ�
     refine (eventually_all_finset V).2 fun v hv => ?_
     by_cases h : ⟪n, v⟫ = 0
     · filter_upwards [neg_of_side hN _ _ _ _ _ _ _ _ (sub_nonneg.2 (hG v hv h).2.1)
-        fun h0 => sub_pos.2 ((hG v hv h).2.2.2 (by linarith)),
+        fun h0 => sub_pos.2 ((hG v hv h).2.2.2 (by linarith only [h0])),
         neg_of_side hN _ _ _ _ _ _ _ _ (sub_nonneg.2 (hG v hv h).1)
-        fun h0 => sub_pos.2 ((hG v hv h).2.2.1 (by linarith))] with ε k1 k2 _ using ⟨k1, k2⟩
+        fun h0 => sub_pos.2 ((hG v hv h).2.2.1 (by linarith only [h0]))] with ε k1 k2 _ using ⟨k1, k2⟩
     · exact Eventually.of_forall fun _ h' => absurd h' h
   have ev1 : ∀ᶠ ε : ℝ in 𝓝[>] 0, ∀ v ∈ V, ∀ w ∈ V, ε * (⟪u, v⟫ - ⟪u, w⟫) < 1 := by
     refine (eventually_all_finset V).2 fun v _ => (eventually_all_finset V).2 fun w _ => ?_
@@ -401,7 +401,7 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u b f₁ f₂ g₁ g₂ p q : ℝ�
     have h := det3_mul_normal hnu (f₂ - f₁) (g₁ - f₁)
     rw [h0, inner_sub_right n, inner_sub_right n, hf₁.2, hf₂.2, hg₁.2, inner_sub_right (cross n u) f₂] at h
     rw [← he] at h
-    linarith
+    linarith only [hlrF, h]
   obtain ⟨ε, ⟨⟨⟨⟨⟨hεF, hεG⟩, hεF'⟩, hεG'⟩, hεd⟩, hε1⟩, hε⟩ := ((((((evF.and evG).and sF).and sG).and hdet).and ev1).and
     (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
   have hε : 0 < ε := hε
@@ -417,7 +417,7 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u b f₁ f₂ g₁ g₂ p q : ℝ�
   set t := ⟪n, m⟫ / N with ht
   have hum : ⟪u, m⟫ = -(ε * U * t) := by
     rw [inner_add_right, real_inner_smul_right, real_inner_comm u m, real_inner_comm n m] at hmw
-    rw [ht]; field_simp; field_simp at hmw; linarith
+    rw [ht]; field_simp; field_simp at hmw; linarith only [hmw]
   have hmX : ∀ X, ⟪m, X⟫ = a * ⟪e, X⟫ + t * (⟪n, X⟫ - ε * ⟪u, X⟫) := by
     intro X
     have h := hfr m X
@@ -463,7 +463,7 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u b f₁ f₂ g₁ g₂ p q : ℝ�
         rw [hw0, hv0, ea] at h
         refine le_of_mul_le_mul_left ?_ hd
         simp only [hQ]
-        linarith
+        linarith only [h]
       have h := mul_neg_of_pos_of_neg hd (hεG v hv t' _ hm')
       refine lt_of_eq_of_lt ?_ h
       rw [ea]; simp only [hT]; ring
@@ -474,16 +474,16 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u b f₁ f₂ g₁ g₂ p q : ℝ�
       rw [hg₂.2, hv0] at k2
       rw [hg₁.2, hv0] at k3
       rcases lt_trichotomy a 0 with ha0 | ha0 | ha0
-      · have := (hεG' v hv hv0).2 (-a) t (neg_pos.2 ha0) ht0 (by linarith) (by linarith)
-        linarith
+      · have := (hεG' v hv hv0).2 (-a) t (neg_pos.2 ha0) ht0 (by linarith only [k1]) (by linarith only [k3])
+        linarith only [this]
       · refine absurd ⟨ha0, ?_⟩ hnz
         rw [ha0] at k1
         have k5 := hε1 f₁ hf₁.1 v hv
         by_contra h
         have k6 := mul_pos (lt_of_le_of_ne ht0 (Ne.symm h)) (sub_pos.2 k5)
-        linarith
-      · have := (hεG' v hv hv0).1 a t ha0 ht0 (by linarith) (by linarith)
-        linarith
+        linarith only [k1, k6]
+      · have := (hεG' v hv hv0).1 a t ha0 ht0 (by linarith only [k1]) (by linarith only [k2])
+        linarith only [this]
   · rcases lt_or_ge 0 t with ht0 | ht0
     · have hd : 0 < t * ε := mul_pos ht0 hε
       set t' := a / (t * ε) - μ with ht'
@@ -494,7 +494,7 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u b f₁ f₂ g₁ g₂ p q : ℝ�
         rw [hw0, hv1, ea] at h
         refine le_of_mul_le_mul_left ?_ hd
         simp only [hQ]
-        linarith
+        linarith only [h]
       have h := mul_neg_of_pos_of_neg hd (hεF v hv t' _ hm')
       refine lt_of_eq_of_lt ?_ h
       rw [ea]; simp only [hT]; ring
@@ -505,16 +505,16 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u b f₁ f₂ g₁ g₂ p q : ℝ�
       rw [hf₂.2, hv1] at k2
       rw [hf₁.2, hv1] at k3
       rcases lt_trichotomy a 0 with ha0 | ha0 | ha0
-      · have := (hεF' v hv hv1).2 (-a) (-t) (neg_pos.2 ha0) (neg_nonneg.2 ht0) (by linarith) (by linarith)
-        linarith
+      · have := (hεF' v hv hv1).2 (-a) (-t) (neg_pos.2 ha0) (neg_nonneg.2 ht0) (by linarith only [k1]) (by linarith only [k3])
+        linarith only [this]
       · refine absurd ⟨ha0, ?_⟩ hnz
         rw [ha0] at k1
         have k5 := hε1 v hv g₁ hg₁.1
         by_contra h
         have k6 := mul_neg_of_neg_of_pos (lt_of_le_of_ne ht0 h) (sub_pos.2 k5)
-        linarith
-      · have := (hεF' v hv hv1).1 a (-t) ha0 (neg_nonneg.2 ht0) (by linarith) (by linarith)
-        linarith
+        linarith only [k1, k6]
+      · have := (hεF' v hv hv1).1 a (-t) ha0 (neg_nonneg.2 ht0) (by linarith only [k1]) (by linarith only [k2])
+        linarith only [this]
 
 end Minimality.SidePlane
 

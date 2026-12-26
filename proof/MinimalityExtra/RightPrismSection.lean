@@ -64,7 +64,7 @@ theorem eventually_shorter {D x y : ℝ} (hD : 0 < D) (h : x < D ∨ x = D ∧ y
 theorem norm_turned (u : OrthonormalBasis (Fin 3) ℝ ℝ³) (t : ℝ) : ‖Real.cos t • u 0 + Real.sin t • u 1‖ = 1 := by
   have h : ⟪Real.cos t • u 0 + Real.sin t • u 1, Real.cos t • u 0 + Real.sin t • u 1⟫ = 1 := by
     simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, inner_u u.orthonormal]
-    simp; nlinarith [Real.sin_sq_add_cos_sq t]
+    simp; linarith only [Real.sin_sq_add_cos_sq t]
   rw [real_inner_self_eq_norm_sq] at h
   nlinarith [norm_nonneg (Real.cos t • u 0 + Real.sin t • u 1)]
 
@@ -99,7 +99,7 @@ theorem isRupert_of_prism [DecidableEq ℝ³] {B T : Finset ℝ³} {p q r : ℝ�
   have c0 : ∀ x ∈ B ∪ T, x = p ∨ x = q ∨ 0 < ⟪u 0, x - p⟫ ∧ ⟪u 0, x - p⟫ < D := fun x hx => by
     refine (hbetween x hx).imp_right (Or.imp_right fun h1 => ?_)
     rw [← hu0, real_inner_smul_right, real_inner_comm] at h1
-    exact ⟨(mul_pos_iff_of_pos_left hD).1 h1.1, by nlinarith [h1.2]⟩
+    exact ⟨(mul_pos_iff_of_pos_left hD).1 h1.1, by nlinarith only [hD, h1.2]⟩
   have q0 : ⟪u 0, q - p⟫ = D := by rw [← hu0, real_inner_smul_right, inner_u hon]; simp
   have q1 : ⟪u 1, q - p⟫ = 0 := by rw [← hu0, real_inner_smul_right, inner_u hon]; simp
   have ur0 : ⟪u 0, r⟫ = 0 := by rw [← hu2, real_inner_smul_right, inner_u hon]; simp
@@ -331,16 +331,17 @@ theorem isRupert_near_kite [DecidableEq ℝ³] {p q r : ℝ³} {f b ρ : ℝ} {W
   refine isRupert_of_near (V := V) hu hn (by change ⟪n, h⁻¹ • r⟫ = 0; rw [real_inner_smul_right, hnr, mul_zero]) (p := p) (D := 2 * S) (h := h) (w := 2 * S * max S C) (L := S)
     (x₀ := S) (x₁ := S) (y₀ := C) (y₁ := C - 1 / C) (b := b) (r := ρ) ?_ ?_ (mem (x := p) (by simp [hV]) rfl) (mem (x := q) (by simp [hV]) (by rw [e0]; abel))
     (mem (x := p + r) (by simp [hV]) (by rw [e2])) (mem (x := q + r) (by simp [hV]) (by rw [e0, e2]; abel)) (mem (x := k) (by simp [hV]) pk)
-    (mem (x := r) (by simp [hV]) (by rw [e2, ← add_assoc, ← p0, zero_add])) le_rfl (by linarith) le_rfl (by linarith) (by positivity) hb
+    (mem (x := r) (by simp [hV]) (by rw [e2, ← add_assoc, ← p0, zero_add])) le_rfl (by linarith only []) le_rfl (by linarith)
+      (by positivity) hb
     (by have : 0 < 1 / C := by positivity
-        linarith) ?_ hVW hWV
+        linarith only [this]) ?_ hVW hWV
   · have kr : ⟪r, k⟫ = 0 := by rw [hkdef, real_inner_smul_right, inner_add_right, hrp, hrq]; ring
     have hrh : h⁻¹ * h ^ 2 = h := by field_simp
     refine all _ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> simp only [ur, inner_sub_right, inner_add_right, inner_zero_right, hrp, hrq, kr, rr, sub_zero, zero_add, mul_zero, hrh, le_refl, and_true, hh0.le]
   · intro x hx y hy
     have h1 := hc' x hx
     have h2 := hc' y hy
-    rw [inner_sub_right]; linarith
+    rw [inner_sub_right]; linarith only [h1, h2]
   · have k1 : b * (C - (C - 1 / C)) / S = b / (S * C) := by field_simp; ring
     have k2 : (2 * S - 2 * S * max S C) / 2 * (b / (S * C)) = (1 - max S C) * (b / C) := by field_simp
     rw [k1, k2]; exact hρ

@@ -682,12 +682,12 @@ theorem rigidAt_E {a t : ℝ} (h0 : 1 / 2 ≤ a) (h1 : a < 3 / 5) (ht : 0 < t) :
     intro α l1 l2 j
     have H : ∀ P : ℝ, -6 ≤ P → P ≤ 6 → -24 ≤ α * P ∧ α * P ≤ 24 := by
       intro P p1 p2
-      constructor <;> nlinarith [mul_nonneg (sub_nonneg.2 l1) (sub_nonneg.2 p1), mul_nonneg (sub_nonneg.2 l1) (sub_nonneg.2 p2),
+      constructor <;> linarith only [mul_nonneg (sub_nonneg.2 l1) (sub_nonneg.2 p1), mul_nonneg (sub_nonneg.2 l1) (sub_nonneg.2 p2),
         mul_nonneg (sub_nonneg.2 l2) (sub_nonneg.2 p1), mul_nonneg (sub_nonneg.2 l2) (sub_nonneg.2 p2)]
     have i1 := H (2 * (1 - a) - 4 * a) (by linarith) (by linarith)
     have i2 := H (2 * (1 - a) + 4) (by linarith) (by linarith)
-    have i3 := H (2 * (1 - a) + 4 * a ^ 2) (by nlinarith) (by nlinarith)
-    have i4 := H (2 * (1 - a) - 2 * a * (1 - a)) (by nlinarith) (by nlinarith)
+    have i3 := H (2 * (1 - a) + 4 * a ^ 2) (by nlinarith only [h0, h1]) (by nlinarith only [h0, h1])
+    have i4 := H (2 * (1 - a) - 2 * a * (1 - a)) (by nlinarith only [h0, h1]) (by nlinarith only [h0, h1])
     refine ⟨fun hj => ?_, fun hj => ?_⟩ <;> fin_cases j <;> first
       | exact absurd rfl hj
       | (simp only [Robust.inner3]; simp [solid]; linarith [i1.1, i2.1, i3.1, i4.1])
@@ -708,11 +708,13 @@ theorem rigidAt_E {a t : ℝ} (h0 : 1 / 2 ≤ a) (h1 : a < 3 / 5) (ht : 0 < t) :
     have s3 := still_of_extreme hcon (i := 3) (F := !₂[-2 * (1 - a) * α, (1 + a) * α - 40, (1 + a) * α + 40])
       (by simpa [sub_eq_add_neg] using o α (-40)) fun j hj => (T α l1 l2 j).2 hj
     have c1 := mul_nonneg l3.le (neg_nonneg.2 s1.1)
-    have e1 : (1 + 2 * α) * ⟪!₂[2 * (1 - a), -(1 + a), -(1 + a)], cross ω (solid a 1) + τ⟫ = 0 := by linarith [s2.1, s3.1]
-    have e2 : ⟪!₂[-2 * (1 - a) * α, (1 + a) * α + 40, (1 + a) * α - 40], cross ω (solid a 2) + τ⟫ = 0 := by linarith [s2.1, s3.1]
+    have e1 : (1 + 2 * α) * ⟪!₂[2 * (1 - a), -(1 + a), -(1 + a)], cross ω (solid a 1) + τ⟫ = 0 := by
+      linarith only [hX, hsum, c1, s2.1, s3.1]
+    have e2 : ⟪!₂[-2 * (1 - a) * α, (1 + a) * α + 40, (1 + a) * α - 40], cross ω (solid a 2) + τ⟫ = 0 := by
+      linarith only [hX, hsum, c1, s2.1, s3.1]
     have e3 : ⟪!₂[-2 * (1 - a) * α, (1 + a) * α - 40, (1 + a) * α + 40], cross ω (solid a 3) + τ⟫ = 0 := by linarith [s2.1, s3.1]
     refine hω (eq_zero_of_still (s1.2 ((mul_eq_zero.1 e1).resolve_left l3.ne')) (s2.2 e2) (s3.2 e3) ?_ fun h => ?_)
-    · simp only [Robust.inner3]; simp [solid]; intro h; nlinarith
+    · simp only [Robust.inner3]; simp [solid]; intro h; nlinarith only [h0, ht, h]
     · have := congrFun (congrArg (fun v : ℝ³ => v.ofLp) h) 0
       norm_num [cross, solid] at this
   obtain ⟨i, hi, hi'⟩ := hcon !₂[-2 * (1 - a), 1 + a, 1 + a] (by simp only [Robust.inner3]; simp; ring)
@@ -730,7 +732,7 @@ theorem rigidAt_E {a t : ℝ} (h0 : 1 / 2 ≤ a) (h1 : a < 3 / 5) (ht : 0 < t) :
     simp only [Robust.inner3]; simp [solid, cross]
     linear_combination 4 * (ω 1 - ω 2) * hα
   · obtain ⟨α, hα⟩ : ∃ α, 8 * a * α = (1 + a) * (1 - 3 * a) := ⟨(1 + a) * (1 - 3 * a) / (8 * a), by field_simp⟩
-    have l1 : α < 0 := by by_contra hc; nlinarith
+    have l1 : α < 0 := by by_contra hc; nlinarith only [h0, h1, hα, hc]
     have l2 : 0 < 1 + 2 * α := by
       have : 0 < 4 * a * (1 + 2 * α) := by nlinarith
       exact pos_of_mul_pos_right this (by linarith)
@@ -790,7 +792,7 @@ theorem rigidAt_at3 {a x y z : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 ≤ 1) (hx 
   by_cases hE : x = 0 ∧ z = 0
   · obtain ⟨rfl, rfl⟩ := hE
     have : at3 a 0 y 0 = !₂[y * (1 + a), y * (1 - a), y * (1 - a)] := by ext k; fin_cases k <;> simp [at3] <;> ring
-    rw [this]; exact rigidAt_E h0.le (by nlinarith) (hy.lt_of_ne' fun h => hM ⟨h, rfl⟩)
+    rw [this]; exact rigidAt_E h0.le (by nlinarith only [h1, pb]) (hy.lt_of_ne' fun h => hM ⟨h, rfl⟩)
   by_cases hO : x = 0 ∧ y = 0
   · obtain ⟨rfl, rfl⟩ := hO
     have : at3 a 0 0 z = !₂[z, z, z] := by ext k; fin_cases k <;> simp [at3]
@@ -801,7 +803,7 @@ theorem rigidAt_at3 {a x y z : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 ≤ 1) (hx 
   obtain ⟨y', ey⟩ : ∃ y', y' = y - t * 4 := ⟨_, rfl⟩
   obtain ⟨z', ez⟩ : ∃ z', z' = z - t * 27 := ⟨_, rfl⟩
   rw [← ex] at x0 h; rw [← ey] at y0 h; rw [← ez] at z0 h
-  obtain rfl : x = x' + t * 9 := by linarith
+  obtain rfl : x = x' + t * 9 := by linarith only [ex]
   obtain rfl : y = y' + t * 4 := by linarith
   obtain rfl : z = z' + t * 27 := by linarith
   rcases h with h | h | h
@@ -829,39 +831,39 @@ theorem rigidAt_at3 {a x y z : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 ≤ 1) (hx 
   · subst h
     -- the coordinates of `R` with respect to `M`, `E`, `Q`
     have r3 : 0 < 40 * (1 - a) ^ 2 / 27 := by positivity
-    have r1 : 0 < 20 * (1 - a) ^ 2 + 43 * (2 * a - 1) - 9 * (40 * (1 - a) ^ 2 / 27) := by nlinarith
-    have r2 : 0 < 10 * (3 * a - 1) + 40 * (2 * a - 1) - 4 * (40 * (1 - a) ^ 2 / 27) := by nlinarith
+    have r1 : 0 < 20 * (1 - a) ^ 2 + 43 * (2 * a - 1) - 9 * (40 * (1 - a) ^ 2 / 27) := by linarith only [h0, pb]
+    have r2 : 0 < 10 * (3 * a - 1) + 40 * (2 * a - 1) - 4 * (40 * (1 - a) ^ 2 / 27) := by linarith only [h0, h1, pb]
     obtain ⟨s, s0, x1, y1, t1, h⟩ := fan x0 y0 t0 r1 r2 r3
     rcases h with h | h | h
     · -- E, R, Q
       refine cellERQ.rigidAt3 cellERQ_check hT ha (m := s) y1 s0 t1 ?_ ?_ ?_ (fun h => absurd h Bool.false_ne_true) ?_ hO
       · rintro - ⟨g1, g2⟩
         rw [g1] at h g2
-        exact hE ⟨by linarith, by linarith⟩
+        exact hE ⟨by linarith only [t0, x0, h, g2], by linarith only [t0, g2]⟩
       · simp [cellERQ]
       · simp [cellERQ]
-      · obtain rfl : x' = s * (20 * (1 - a) ^ 2 + 43 * (2 * a - 1) - 9 * (40 * (1 - a) ^ 2 / 27)) := by linarith
+      · obtain rfl : x' = s * (20 * (1 - a) ^ 2 + 43 * (2 * a - 1) - 9 * (40 * (1 - a) ^ 2 / 27)) := by linarith only [x1, h]
         ext k; fin_cases k <;> simp [at3, cellERQ, comb, vE, vQ, vO, vM, vR, PVec.ev, ev, ev_padd, ev_pmul] <;> ring
     · -- M, R, Q
       refine cellMRQ.rigidAt3 cellMRQ_check hT ha (m := s) x1 s0 t1 ?_ ?_ ?_ (fun h => absurd h Bool.false_ne_true) ?_ hO
       · rintro - ⟨g1, g2⟩
         rw [g1] at h g2
-        exact hM ⟨by linarith, by linarith⟩
+        exact hM ⟨by linarith only [t0, y0, h, g2], by linarith only [t0, g2]⟩
       · simp [cellMRQ]
       · simp [cellMRQ]
-      · obtain rfl : y' = s * (10 * (3 * a - 1) + 40 * (2 * a - 1) - 4 * (40 * (1 - a) ^ 2 / 27)) := by linarith
+      · obtain rfl : y' = s * (10 * (3 * a - 1) + 40 * (2 * a - 1) - 4 * (40 * (1 - a) ^ 2 / 27)) := by linarith only [y1, h]
         ext k; fin_cases k <;> simp [at3, cellMRQ, comb, vE, vQ, vO, vM, vR, PVec.ev, ev, ev_padd, ev_pmul] <;> ring
     · obtain ⟨X, eX⟩ : ∃ X, X = x' - s * (20 * (1 - a) ^ 2 + 43 * (2 * a - 1) - 9 * (40 * (1 - a) ^ 2 / 27)) := ⟨_, rfl⟩
       obtain ⟨Y, eY⟩ : ∃ Y, Y = y' - s * (10 * (3 * a - 1) + 40 * (2 * a - 1) - 4 * (40 * (1 - a) ^ 2 / 27)) := ⟨_, rfl⟩
       rw [← eX] at x1; rw [← eY] at y1
-      obtain rfl : x' = X + s * (20 * (1 - a) ^ 2 + 43 * (2 * a - 1) - 9 * (40 * (1 - a) ^ 2 / 27)) := by linarith
-      obtain rfl : y' = Y + s * (10 * (3 * a - 1) + 40 * (2 * a - 1) - 4 * (40 * (1 - a) ^ 2 / 27)) := by linarith
-      obtain rfl : t = s * (40 * (1 - a) ^ 2 / 27) := by linarith
+      obtain rfl : x' = X + s * (20 * (1 - a) ^ 2 + 43 * (2 * a - 1) - 9 * (40 * (1 - a) ^ 2 / 27)) := by linarith only [eX]
+      obtain rfl : y' = Y + s * (10 * (3 * a - 1) + 40 * (2 * a - 1) - 4 * (40 * (1 - a) ^ 2 / 27)) := by linarith only [eY]
+      obtain rfl : t = s * (40 * (1 - a) ^ 2 / 27) := by linarith only [t1, h]
       -- the coordinates of `S` with respect to `M` and `E`
       obtain ⟨m, hm⟩ : ∃ m, m = 20 * (1 - a) ^ 2 + 3 * (2 * a - 1) := ⟨_, rfl⟩
       obtain ⟨e, he⟩ : ∃ e, e = 10 * (3 * a - 1) := ⟨_, rfl⟩
-      have m0 : 0 < m := by rw [hm]; nlinarith
-      have e0 : 0 < e := by rw [he]; linarith
+      have m0 : 0 < m := by rw [hm]; linarith only [h0, pb]
+      have e0 : 0 < e := by rw [he]; linarith only [h0, h1, pb]
       rcases le_total (X * e) (Y * m) with g | g
       · -- E, S, R
         refine cellESR.rigidAt3 cellESR_check hT ha (l := Y - X / m * e) (m := X / m) (n := s) ?_ (by positivity) s0 ?_ ?_ ?_ (fun h => absurd h Bool.false_ne_true) ?_ hO
@@ -922,6 +924,6 @@ theorem rigidAt_views {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (x y z : �
   · rw [sub_nonneg, ← mul_div_assoc, div_le_iff₀ (by linarith)]; linarith
   · rintro ⟨g1, g2⟩
     rw [g1, mul_zero, sub_zero] at g2
-    exact hM ⟨by linarith [(div_eq_zero_iff.1 g1).resolve_right (by linarith)], g2⟩
+    exact hM ⟨by linarith only [hx, (div_eq_zero_iff.1 g1).resolve_right (by linarith only [h0])], g2⟩
 
 end TriakisTetrahedron

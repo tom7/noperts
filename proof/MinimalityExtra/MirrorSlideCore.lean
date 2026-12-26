@@ -55,11 +55,13 @@ def Blocked (m M a b c : ℝ) : Prop :=
 /-- One view: `b` and `c` are zero or have different signs, or `a` has the sign of both. -/
 theorem Blocked.bounds {m M a b c : ℝ} (h : Blocked m M a b c) (hb : 0 ≤ b) (hc : c ≤ 0) : m * b + M * c ≤ a ∧ a ≤ M * b + m * c := by
   obtain ⟨⟨g₁, h₁, g1, g2, g3, g4, g5⟩, g₂, h₂, k1, k2, k3, k4, k5⟩ := h
-  exact ⟨by nlinarith [mul_le_mul_of_nonneg_right g1 hb, mul_le_mul_of_nonpos_right g4 hc], by nlinarith [mul_le_mul_of_nonneg_right k2 hb, mul_le_mul_of_nonpos_right k3 hc]⟩
+  exact ⟨by linarith only [g5, mul_le_mul_of_nonneg_right g1 hb, mul_le_mul_of_nonpos_right g4 hc],
+    by linarith only [k5, mul_le_mul_of_nonneg_right k2 hb, mul_le_mul_of_nonpos_right k3 hc]⟩
 
 theorem Blocked.bounds' {m M a b c : ℝ} (h : Blocked m M a b c) (hb : 0 ≤ b) (hc : 0 ≤ c) : m * (b + c) ≤ a ∧ a ≤ M * (b + c) := by
   obtain ⟨⟨g₁, h₁, g1, g2, g3, g4, g5⟩, g₂, h₂, k1, k2, k3, k4, k5⟩ := h
-  exact ⟨by nlinarith [mul_le_mul_of_nonneg_right g1 hb, mul_le_mul_of_nonneg_right g3 hc], by nlinarith [mul_le_mul_of_nonneg_right k2 hb, mul_le_mul_of_nonneg_right k4 hc]⟩
+  exact ⟨by linarith only [g5, mul_le_mul_of_nonneg_right g1 hb, mul_le_mul_of_nonneg_right g3 hc],
+    by linarith only [k5, mul_le_mul_of_nonneg_right k2 hb, mul_le_mul_of_nonneg_right k4 hc]⟩
 
 theorem Blocked.neg {m M a b c : ℝ} (h : Blocked m M a b c) : Blocked m M (-a) (-b) (-c) := by
   obtain ⟨⟨g₁, h₁, g1, g2, g3, g4, g5⟩, g₂, h₂, k1, k2, k3, k4, k5⟩ := h
@@ -73,9 +75,9 @@ theorem sector_of_nonneg {z m M κ a b c : ℝ} (hm : Range z m M κ) (h1 : Bloc
   rcases le_total 0 c with hc | hc
   · obtain ⟨-, k1⟩ := h1.bounds' hb hc
     obtain ⟨k2, -⟩ := h2.bounds' hb hc
-    have hbc : b + c ≤ 0 := by rcases hm.cases with ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩ <;> linarith
-    obtain rfl : b = 0 := by linarith
-    obtain rfl : c = 0 := by linarith
+    have hbc : b + c ≤ 0 := by rcases hm.cases with ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩ <;> linarith only [k2, k1]
+    obtain rfl : b = 0 := by linarith only [hb, hc, hbc]
+    obtain rfl : c = 0 := by linarith only [hc, hbc]
     refine ⟨le_rfl, le_rfl, ?_, ?_, ?_, ?_⟩ <;> linarith
   · obtain ⟨k1, k2⟩ := h1.bounds hb hc
     obtain ⟨k3, k4⟩ := h2.bounds hb hc
@@ -131,28 +133,28 @@ theorem exists_slideTest_of_sector (hm : Range z m M κ) (h : Sector m M a b c) 
   have hc' := (abs_le.1 hc).1
   have hd' := abs_le.1 hd
   by_cases k : b ≤ -c ∧ c < 0
-  · exact ⟨0, 1, 2, by decide, by decide, by decide, .inr (slide_012 hm h k.1 k.2 (by linarith))⟩
+  · exact ⟨0, 1, 2, by decide, by decide, by decide, .inr (slide_012 hm h k.1 k.2 (by linarith only [hc']))⟩
   have hcb : -c ≤ b := by
     by_contra k1
-    exact k ⟨by linarith, by linarith⟩
+    exact k ⟨by linarith only [k1], by linarith⟩
   have big : 61 / 50 * (a + 137 / 50 * b + 17 / 20 * (117 / 100 * b + c)) ≤ 81 / 25 * |d| → d ≠ 0 := by
     rintro k1 rfl
     rw [abs_zero] at k1
-    have b0 : b = 0 := by rcases hm.cases with ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩ <;> linarith
+    have b0 : b = 0 := by rcases hm.cases with ⟨rfl, rfl, -⟩ | ⟨rfl, rfl, -⟩ <;> linarith only [h1, hcb, k1, h5]
     subst b0
-    obtain rfl : c = 0 := by linarith
-    exact h0 ⟨by linarith, rfl, rfl, rfl⟩
+    obtain rfl : c = 0 := by linarith only [h2, h3]
+    exact h0 ⟨by linarith only [h5, h6], rfl, rfl, rfl⟩
   rcases lt_or_ge (81 / 25 * |d|) (61 / 50 * (a + 137 / 50 * b + 17 / 20 * (117 / 100 * b + c))) with k1 | k1
   · refine ⟨0, 2, 1, by decide, by decide, by decide, .inl (slide_021 hm h (hcb.lt_of_ne fun k2 => ?_) hb' hd k1)⟩
     have c0 : c = 0 := by
       by_contra k3
       exact k ⟨k2.ge, lt_of_le_of_ne h2 k3⟩
-    have b0 : b = 0 := by linarith
+    have b0 : b = 0 := by linarith only [h1, k2, c0]
     subst b0 c0
-    linarith [abs_nonneg d]
+    linarith only [h6, k1, abs_nonneg d]
   · refine ⟨2, 0, 1, by decide, by decide, by decide, ?_⟩
     rcases lt_or_gt_of_ne (big k1) with k2 | k2
-    · exact .inl (slide_201 hm h hcb (by linarith) k2 (by rwa [abs_of_neg k2] at k1))
+    · exact .inl (slide_201 hm h hcb (by linarith only [hd']) k2 (by rwa [abs_of_neg k2] at k1))
     · exact .inr (slide_201' hm h hcb hd'.2 k2 (by rwa [abs_of_pos k2] at k1))
 
 /-- **One of the three slides passes the test.** -/
@@ -173,13 +175,13 @@ theorem exists_time {U V W Z F K T : ℝ} (h : Test U V W Z) (hT : 0 < T) (hF : 
     (hU : U - 29 / 10 * V < T * F) (h1 : W + 32 / 25 * Z < T * K) (h2 : W - 7 / 4 * Z < T * K) :
     ∃ t, 0 < t ∧ t < T ∧ U - 29 / 10 * V < t * F ∧ t * F < U + 17 / 20 * V ∧ W + 32 / 25 * Z < t * K ∧ W - 7 / 4 * Z < t * K := by
   obtain ⟨u, v, w1, w2⟩ := h
-  have hK : 0 < K := by linarith
+  have hK : 0 < K := by linarith only [hF, hFK]
   have key : ∀ X, X < 61 / 50 * (U + 17 / 20 * V) → X / K < (U + 17 / 20 * V) / F := by
     intro X hX
     rw [div_lt_div_iff₀ hK hF]
-    nlinarith
+    nlinarith only [hF, hFK, u, v, hX]
   obtain ⟨t, t1, t2⟩ := exists_between (a₁ := max 0 (max ((U - 29 / 10 * V) / F) (max ((W + 32 / 25 * Z) / K) ((W - 7 / 4 * Z) / K)))) (a₂ := min T ((U + 17 / 20 * V) / F))
-    (max_lt (lt_min hT (by positivity)) (max_lt (lt_min ((div_lt_iff₀ hF).2 hU) (by gcongr; linarith))
+    (max_lt (lt_min hT (by positivity)) (max_lt (lt_min ((div_lt_iff₀ hF).2 hU) (by gcongr; linarith only [v]))
       (max_lt (lt_min ((div_lt_iff₀ hK).2 h1) (key _ w1)) (lt_min ((div_lt_iff₀ hK).2 h2) (key _ w2)))))
   obtain ⟨t3, t4⟩ := lt_min_iff.1 t2
   simp only [max_lt_iff] at t1
@@ -193,13 +195,14 @@ The side from `A j` to `A i` has the direction `(-B, A)`, with `A`, `B > 0`. The
 /-- `A i` moves inward from the side `A j`, `A i`. -/
 theorem corner_i_upper {A B U V F r t : ℝ} (hA : 0 < A) (hB : 17 / 20 * A ≤ B) (hV : 0 < V) (hr : 0 ≤ r) (h1 : 0 ≤ t * F) (h2 : t * F < U + 17 / 20 * V) :
     A * (-U + t * F) + B * (-V - r * (t * F)) < 0 := by
-  have hB0 : 0 ≤ B := by linarith
-  nlinarith [mul_pos hA (sub_pos.2 h2), mul_le_mul_of_nonneg_right hB hV.le, mul_nonneg hB0 (mul_nonneg hr h1)]
+  have hB0 : 0 ≤ B := by linarith only [hA, hB]
+  linarith only [mul_pos hA (sub_pos.2 h2), mul_le_mul_of_nonneg_right hB hV.le, mul_nonneg hB0 (mul_nonneg hr h1)]
 
 /-- `A i` moves inward from the side `A i`, `B j`. The direction of this side is `(-Q, -S)` with `0 < S ≤ 10/29 Q`. So it is enough that `t * F` is larger than `U - 29/10 V`: The downward motion helps. -/
 theorem corner_i_left {Q S U V F r t : ℝ} (hS : 0 < S) (hQ : 29 / 10 * S ≤ Q) (hV : 0 < V) (hr : 0 ≤ r) (h1 : 0 ≤ t * F) (h2 : U - 29 / 10 * V < t * F) :
     Q * (-V - r * (t * F)) - S * (-U + t * F) < 0 := by
-  nlinarith [mul_nonneg (sub_nonneg.2 hQ) hV.le, mul_nonneg (by linarith : 0 ≤ Q) (mul_nonneg hr h1), mul_pos hS (sub_pos.2 h2)]
+  linarith only [mul_nonneg (sub_nonneg.2 hQ) hV.le, mul_nonneg (by linarith only [hS, hQ] : 0 ≤ Q) (mul_nonneg hr h1),
+    mul_pos hS (sub_pos.2 h2)]
 
 /-- `A j` moves inward from the side `A j`, `A i`. -/
 theorem corner_j_upper {A B W Z H r t : ℝ} (hA : 0 < A) (hB0 : 0 ≤ B) (hB : B ≤ 32 / 25 * A) (hr : 0 ≤ r) (hH : 0 ≤ t * H)
@@ -209,8 +212,8 @@ theorem corner_j_upper {A B W Z H r t : ℝ} (hA : 0 < A) (hB0 : 0 ≤ B) (hB : 
   rw [e] at h1 h2
   have h3 := mul_nonneg (sub_nonneg.2 hB) (mul_nonneg hr hH)
   rcases le_total 0 Z with hZ | hZ
-  · nlinarith [mul_pos hA (sub_pos.2 h1), mul_nonneg (sub_nonneg.2 hB) hZ]
-  · nlinarith [mul_pos hA (sub_pos.2 (by linarith : W < t * H - 32 / 25 * (r * (t * H)))), mul_nonneg hB0 (neg_nonneg.2 hZ)]
+  · linarith only [h3, mul_pos hA (sub_pos.2 h1), mul_nonneg (sub_nonneg.2 hB) hZ]
+  · nlinarith [mul_pos hA (sub_pos.2 (by linarith only [h1, h2] : W < t * H - 32 / 25 * (r * (t * H)))), mul_nonneg hB0 (neg_nonneg.2 hZ)]
 
 /-- `A j` moves inward from the side `B i`, `A j`. The direction of this side is `(E, G)` with `E ≤ 7/4 G`. -/
 theorem corner_j_right {E G W Z H r t : ℝ} (hG : 0 < G) (hE0 : 0 ≤ E) (hE : E ≤ 7 / 4 * G) (hr : 0 ≤ r) (hH : 0 ≤ t * H)
@@ -222,20 +225,20 @@ theorem corner_j_right {E G W Z H r t : ℝ} (hG : 0 < G) (hE0 : 0 ≤ E) (hE : 
   have h3 := mul_nonneg hE0 h0
   have h4 := mul_nonneg hG.le h0
   rcases le_total 0 Z with hZ | hZ
-  · nlinarith [mul_pos hG (sub_pos.2 (by linarith : W < t * H - 32 / 25 * (r * (t * H)))), mul_nonneg hE0 hZ]
-  · nlinarith [mul_pos hG (sub_pos.2 h2), mul_nonneg (sub_nonneg.2 hE) (neg_nonneg.2 hZ)]
+  · linarith only [h3, h4, mul_pos hG (sub_pos.2 (by linarith only [h1, hZ] : W < t * H - 32 / 25 * (r * (t * H)))), mul_nonneg hE0 hZ]
+  · linarith only [h3, h4, mul_pos hG (sub_pos.2 h2), mul_nonneg (sub_nonneg.2 hE) (neg_nonneg.2 hZ)]
 
 /-! ## Rows from slopes -/
 
 theorem row_upper {A B p q : ℝ} (hA : 0 < A) (hB0 : 0 ≤ B) (hB : B ≤ 32 / 25 * A) (h1 : p < 0) (h2 : p + 32 / 25 * q < 0) : A * p + B * q < 0 := by
   rcases le_total 0 q with hq | hq
-  · nlinarith [mul_pos hA (neg_pos.2 h2), mul_nonneg (sub_nonneg.2 hB) hq]
-  · nlinarith [mul_pos hA (neg_pos.2 h1), mul_nonneg hB0 (neg_nonneg.2 hq)]
+  · linarith only [mul_pos hA (neg_pos.2 h2), mul_nonneg (sub_nonneg.2 hB) hq]
+  · linarith only [mul_pos hA (neg_pos.2 h1), mul_nonneg hB0 (neg_nonneg.2 hq)]
 
 theorem row_right {E G p q : ℝ} (hG : 0 < G) (hE0 : 0 ≤ E) (hE : E ≤ 7 / 4 * G) (h1 : p < 0) (h2 : p - 7 / 4 * q < 0) : G * p - E * q < 0 := by
   rcases le_total 0 q with hq | hq
-  · nlinarith [mul_pos hG (neg_pos.2 h1), mul_nonneg hE0 hq]
-  · nlinarith [mul_pos hG (neg_pos.2 h2), mul_nonneg (sub_nonneg.2 hE) (neg_nonneg.2 hq)]
+  · linarith only [mul_pos hG (neg_pos.2 h1), mul_nonneg hE0 hq]
+  · linarith only [mul_pos hG (neg_pos.2 h2), mul_nonneg (sub_nonneg.2 hE) (neg_nonneg.2 hq)]
 
 /-! ## The pentagon near the family
 
@@ -268,14 +271,14 @@ theorem Times.r2 {τ r t : ℝ} (h : Times τ r t) : r ≤ 11 / 100 := by linari
 theorem Times.rt {τ r t : ℝ} (h : Times τ r t) : 0 ≤ r * t ∧ r * t ≤ 643 / 250 * (17 / 250) * τ ∧ r * t ≤ 1 / 200 := by
   obtain ⟨h1, h2, h3, h4, h5, h6⟩ := h
   have k : r * t ≤ 643 / 250 * τ * (17 / 250 - 11 / 20 * τ) := mul_le_mul h4 h6 h5.le (by positivity)
-  refine ⟨by positivity, by nlinarith [mul_nonneg h1 h1], by nlinarith [mul_nonneg h1 (sub_nonneg.2 h2)]⟩
+  refine ⟨by positivity, by linarith only [k, mul_nonneg h1 h1], by nlinarith only [h2, h5, h6, k]⟩
 
 /-- Bounds for a number `f` between two bounds, times `t` and `r t`. -/
 theorem Times.products {τ r t f m M : ℝ} (h : Times τ r t) (h1 : m ≤ f) (h2 : f ≤ M) :
     m * t ≤ t * f ∧ t * f ≤ M * t ∧ m * (r * t) ≤ r * (t * f) ∧ r * (t * f) ≤ M * (r * t) := by
   have a := h.t0.le
   have b := h.rt.1
-  exact ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩
+  exact ⟨by nlinarith only [h1, a], by nlinarith, by nlinarith, by nlinarith⟩
 
 section Bounds
 
@@ -343,8 +346,9 @@ theorem slopes (h : Tri z x) (H : Times τ r t) (hu : Near (radius τ) u z x x) 
   obtain ⟨h1, h2, h3⟩ := h
   rw [abs_le] at a1 a3 a4 b1 b3 b4
   -- the two speeds together
-  have d0 : 0 ≤ t * (sf u - sf v) := mul_nonneg H.t0.le (by linarith)
-  have d1 : t * (sf u - sf v) ≤ 17 / 250 * (157 / 100 * (x - z) + 491 / 50 * radius τ) := mul_le_mul (by linarith [H.t1, H.τ0]) (by linarith) (by linarith) (by norm_num)
+  have d0 : 0 ≤ t * (sf u - sf v) := mul_nonneg H.t0.le (by linarith only [f1, g1])
+  have d1 : t * (sf u - sf v) ≤ 17 / 250 * (157 / 100 * (x - z) + 491 / 50 * radius τ) := mul_le_mul (by linarith only [p3, p4, m2, H.t1])
+    (by linarith only [a1, b1]) (by linarith only [f1, g1]) (by norm_num)
   have d2 : 0 ≤ r * (t * (sf u - sf v)) := mul_nonneg H.r0 d0
   have d3 : r * (t * (sf u - sf v)) ≤ 11 / 100 * (t * (sf u - sf v)) := mul_le_mul_of_nonneg_right H.r2 d0
   obtain ⟨h4, h5, -, -, h6, h7⟩ := H
@@ -364,14 +368,15 @@ theorem Slopes.rows {Xi Yi Xj Yj Xb Yb Xt r X Y : ℝ} (S : Slopes Xi Yi Xj Yj X
     (h1 : X < Xj) (h2 : X - Xj + 32 / 25 * (Y - Yj) < 0) (h3 : X - Xj - 7 / 4 * (Y - Yj) < 0) (h4 : Y - 1 < 1 / 4 * X) (h5 : 1 < Y) (h5' : Y < 2) :
     Rows Xi Yi Xj Yj Xb Yb Xt r X Y := by
   obtain ⟨a, b, b', g, e, e', q, s, -⟩ := S
-  have hX : 0 ≤ X := by linarith
+  have hX : 0 ≤ X := by linarith only [h4, h5]
   have hrX := mul_nonneg hr hX
-  refine ⟨row_upper a (by linarith) b' (by linarith) h2, row_right g (by linarith) e' (by linarith) h3, ?_, by nlinarith, ?_⟩
-  · nlinarith [mul_pos q (sub_pos.2 h4), mul_nonneg (sub_nonneg.2 s) hX]
+  refine ⟨row_upper a (by linarith only [a, b]) b' (by linarith only [h1]) h2,
+    row_right g (by linarith only [g, e]) e' (by linarith only [h1]) h3, ?_, by linarith only [hr1, h5, h5', hrX], ?_⟩
+  · linarith only [mul_pos q (sub_pos.2 h4), mul_nonneg (sub_nonneg.2 s) hX]
   · rw [abs_le] at hT
-    have h7 : 0 ≤ Y + r * X - 1 := by linarith
-    have h8 : r * X ≤ 11 / 100 * X := by nlinarith
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ Xt + 1 / 5) h7]
+    have h7 : 0 ≤ Y + r * X - 1 := by linarith only [h5, hrX]
+    have h8 : r * X ≤ 11 / 100 * X := by nlinarith only [hr1, h4, h5]
+    linarith only [h4, h5, h8, mul_nonneg (by linarith only [hT] : (0 : ℝ) ≤ Xt + 1 / 5) h7]
 
 /-- The third corner of the triangle satisfies all rows of the pentagon. -/
 theorem rows_k {Xt : ℝ} (h : Tri z x) (H : Times τ r t) (hT : |Xt| ≤ 1 / 5) (hu : Near (radius τ) u z x x) (hv : Near (radius τ) v x z x) (hw : Near (radius τ) w x x z) :
@@ -421,14 +426,16 @@ theorem mean_bounds {a e y y' : ℝ} (h : |y - a| ≤ e) (h' : |y' - a| ≤ e) :
 theorem cap_i {m M κ F G X : ℝ} (h : Tri z x) (hm : Range z m M κ) (h0 : 0 ≤ τ) (h1 : τ ≤ 1 / 24) (hG : 0 ≤ G)
     (hF : 117 / 100 - 137 / 50 * z - 17 / 100 * x - 491 / 100 * radius τ + G ≤ F) (hX : X ≤ κ * radius τ + 9 / 200 * G) : X < (17 / 250 - 11 / 20 * τ) * F := by
   obtain ⟨t1, t2, t3⟩ := h
-  have T0 : 0 ≤ 17 / 250 - 11 / 20 * τ := by linarith
-  have T1 : 9 / 200 * G ≤ (17 / 250 - 11 / 20 * τ) * G := mul_le_mul_of_nonneg_right (by linarith) hG
+  have T0 : 0 ≤ 17 / 250 - 11 / 20 * τ := by linarith only [h1]
+  have T1 : 9 / 200 * G ≤ (17 / 250 - 11 / 20 * τ) * G := mul_le_mul_of_nonneg_right (by linarith only [h1]) hG
   unfold radius at hF hX
   rcases hm with ⟨k1, rfl, rfl, rfl⟩ | ⟨k1, rfl, rfl, rfl⟩
-  · have k2 : (17 / 250 - 11 / 20 * τ) * (263 / 1000 + G) ≤ (17 / 250 - 11 / 20 * τ) * F := mul_le_mul_of_nonneg_left (by linarith) T0
+  · have k2 : (17 / 250 - 11 / 20 * τ) * (263 / 1000 + G) ≤ (17 / 250 - 11 / 20 * τ) * F :=
+      mul_le_mul_of_nonneg_left (by linarith only [h0, hF, t2, k1]) T0
     clear hF t1 t2 t3
     linarith
-  · have k2 : (17 / 250 - 11 / 20 * τ) * (427 / 2000 + G) ≤ (17 / 250 - 11 / 20 * τ) * F := mul_le_mul_of_nonneg_left (by linarith) T0
+  · have k2 : (17 / 250 - 11 / 20 * τ) * (427 / 2000 + G) ≤ (17 / 250 - 11 / 20 * τ) * F :=
+      mul_le_mul_of_nonneg_left (by linarith only [h0, hF, t1, t2]) T0
     clear hF t1 t2 t3
     linarith
 
@@ -436,13 +443,14 @@ theorem cap_i {m M κ F G X : ℝ} (h : Tri z x) (hm : Range z m M κ) (h0 : 0 �
 theorem useful_speed {H : ℝ} (h0 : 0 ≤ τ) (hr1 : r ≤ 643 / 250 * τ) (h2 : 0 ≤ H) (h3 : H ≤ 1143 / 2000) : H - 19 / 10 * τ ≤ (1 - 32 / 25 * r) * H := by
   have hK : (1 - 32 / 25 * (643 / 250 * τ)) * H ≤ (1 - 32 / 25 * r) * H := mul_le_mul_of_nonneg_right (by linarith) h2
   have hK1 : τ * H ≤ τ * (1143 / 2000) := mul_le_mul_of_nonneg_left h3 h0
-  linarith
+  linarith only [h0, hK, hK1]
 
 /-- The slide is quick enough for `A j`. -/
 theorem cap_j {K : ℝ} (h0 : 0 ≤ τ) (h1 : τ ≤ 1 / 24) (hK : 2339 / 5000 - 19 / 10 * τ ≤ K) : 131 / 25 * radius τ < (17 / 250 - 11 / 20 * τ) * K := by
-  have k : (17 / 250 - 11 / 20 * τ) * (2339 / 5000 - 19 / 10 * τ) ≤ (17 / 250 - 11 / 20 * τ) * K := mul_le_mul_of_nonneg_left hK (by linarith)
+  have k : (17 / 250 - 11 / 20 * τ) * (2339 / 5000 - 19 / 10 * τ) ≤ (17 / 250 - 11 / 20 * τ) * K :=
+    mul_le_mul_of_nonneg_left hK (by linarith only [h1])
   unfold radius
-  nlinarith [mul_nonneg h0 h0]
+  linarith only [h0, k, mul_nonneg h0 h0]
 
 /-- The hypotheses of `exists_time` hold with `T = 17 / 250 - 11 / 20 τ`. Here `u`, `v` are the points `A i`, `A j` of the solid, and `u'`, `v'` those of the copy. -/
 theorem exists_time_near {m M κ : ℝ} (h : Tri z x) (hm : Range z m M κ) (h0 : 0 ≤ τ) (h1 : τ ≤ 1 / 24) (hr1 : r ≤ 643 / 250 * τ)
@@ -471,10 +479,11 @@ theorem exists_time_near {m M κ : ℝ} (h : Tri z x) (hm : Range z m M κ) (h0 
   set G := 137 / 50 * |(u' 0 - u 0) / 2| + 117 / 100 * |(u' 1 - u 1) / 2| + |(u' 2 - u 2) / 2| with hG
   have G0 : 0 ≤ G := by positivity
   have hF : 117 / 100 - 137 / 50 * z - 17 / 100 * x - 491 / 100 * radius τ + G ≤ (sf u + sf u') / 2 := by
-    rw [hG]; simp only [sf]; linarith
-  have hK := useful_speed (H := -(sf v + sf v') / 2) h0 hr1 (by linarith) (by linarith)
-  have cap2 := cap_j h0 h1 (le_trans (by linarith) hK)
-  refine exists_time hT (by linarith) (by linarith) (le_trans ?_ hK) (cap_i ⟨t1, t2, t3⟩ hm h0 h1 G0 hF Q1) (Q2.trans_lt cap2) (Q3.trans_lt cap2)
+    rw [hG]; simp only [sf]; linarith only [c0, c1, c2]
+  have hK := useful_speed (H := -(sf v + sf v') / 2) h0 hr1 (by linarith only [g1, g1']) (by linarith only [g2, g2'])
+  have cap2 := cap_j h0 h1 (le_trans (by linarith only [g1, g1']) hK)
+  refine exists_time hT (by linarith only [h1]) (by linarith only [f1, f1']) (le_trans ?_ hK) (cap_i ⟨t1, t2, t3⟩ hm h0 h1 G0 hF Q1)
+    (Q2.trans_lt cap2) (Q3.trans_lt cap2)
   clear hK cap2 hF Q1 Q2 Q3 c0 c1 c2 hT hm f1 f2 f1' f2' g1 g2 g1' g2' hG
   unfold radius at a a' b b'
   linarith

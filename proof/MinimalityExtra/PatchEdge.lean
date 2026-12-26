@@ -68,6 +68,6 @@ theorem patchEdge_isRupert {v w a b c : E3} (V : Finset E3)
   have hF : 0 < det3 (b - a) (c - a) (v - a) := by
     rw [e]; exact lt_of_le_of_ne hb0 (Ne.symm hcrease)
   exact isRupert_edgePair_robust V hvV hwV haV hbV hcV q₁ q₂ q₃ q₄
-    (by nlinarith) h3 hV hnd₁ hnd₂
+    (by nlinarith only [hw, hb0, e]) h3 hV hnd₁ hnd₂
 
 end Minimality

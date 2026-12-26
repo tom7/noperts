@@ -285,21 +285,21 @@ theorem core {ε a c : ℝ} (hε : ε = 1 ∨ ε = -1) (hD : det3 e f z ≠ 0) (
         (MF A - MF B) * (⟪e + a • z, A⟫ - ⟪e + a • z, p⟫) - (⟪e + a • z, A⟫ - ⟪e + a • z, B⟫) * (MF A - MF p) := by
       rw [P p hp, P A hA, P B hB]; simp only [hMF]; ring
     have e2 : 0 < (MF A - MF B) * (⟪e + a • z, A⟫ - ⟪e + a • z, p⟫) - (⟪e + a • z, A⟫ - ⟪e + a • z, B⟫) * (MF A - MF p) := by
-      nlinarith [mul_pos (sub_pos.2 mBA) (sub_pos.2 hlt), mul_pos (sub_pos.2 hBA) (sub_pos.2 m2)]
+      linarith only [mul_pos (sub_pos.2 mBA) (sub_pos.2 hlt), mul_pos (sub_pos.2 hBA) (sub_pos.2 m2)]
     rw [← e1] at e2
     exact sub_pos.1 (pos_of_mul_pos_right e2 hN.le)
   have E1 := ev_all (S := F) (C := fun p => p ≠ A) (p := fun l p => ∀ s ∈ G, (l * r A + r s) * (MF p - MG s) < (MF A - MG s) * (l * r p + r s))
     fun p hp hne => (eventually_all_finset G).2 fun s hs => ev (by fun_prop) (by fun_prop) (by
-      nlinarith [mul_pos (cG s hs).2 (sub_pos.2 (top p hp hne))])
+      linarith only [mul_pos (cG s hs).2 (sub_pos.2 (top p hp hne))])
   have E2 := ev_all (S := F) (C := fun p => p ≠ B) (p := fun l p => ∀ s ∈ G, (MF A - MG s) * (l * r p - l * r B) < (l * r A + r s) * (MF p - MF B))
     fun p hp hne => (eventually_all_finset G).2 fun s hs => ev (by fun_prop) (by fun_prop) (by
-      nlinarith [mul_pos (cG s hs).2 (sub_pos.2 (bot p hp hne))])
+      linarith only [mul_pos (cG s hs).2 (sub_pos.2 (bot p hp hne))])
   have E3 := ev_all (S := F) (C := fun p => p ≠ B) (p := fun l p => ∀ s ∈ G, (l * r p + r s) * (MF B - MG s) < (MF p - MG s) * (l * r B + r s))
     fun p hp hne => (eventually_all_finset G).2 fun s hs => ev (by fun_prop) (by fun_prop) (by
-      nlinarith [mul_pos (cG s hs).2 (sub_pos.2 (bot p hp hne))])
+      linarith only [mul_pos (cG s hs).2 (sub_pos.2 (bot p hp hne))])
   have E4 := ev_all (S := G) (C := fun _ => True) (p := fun l q => (l * r B - l * r A) * (MG q - MF A) < (MF B - MF A) * (-r q - l * r A))
     fun q hq _ => ev (by fun_prop) (by fun_prop) (by
-      nlinarith [mul_pos (cG q hq).2 (sub_pos.2 mBA)])
+      linarith only [mul_pos (cG q hq).2 (sub_pos.2 mBA)])
   have E5 := ev_all (S := F) (C := fun p => ⟪e + a • z, B⟫ < ⟪e + a • z, p⟫) (p := fun l p => ⟪w l, B⟫ < ⟪w l, p⟫)
     fun p _ hlt => ev (cw B) (cw p) (by rw [w0]; exact hlt)
   have E6 := ev_all (S := F) (C := fun p => ⟪e + a • z, p⟫ < ⟪e + a • z, B⟫) (p := fun l p => ⟪w l, p⟫ < ⟪w l, B⟫)
@@ -461,8 +461,8 @@ theorem peak_lt {V : Finset ℝ³} {w l x y t v : ℝ³} (hgen : ∀ x ∈ V, �
   have e' := congrArg (fun x => ⟪l, x⟫) e
   simp only [inner_add_right, real_inner_smul_right, inner_sub_right, hl, mul_zero, add_zero] at e'
   by_contra! hc
-  have hr0 : r = 0 := by nlinarith [mul_nonneg hr (sub_nonneg.2 h1.le), mul_nonneg hs (sub_nonneg.2 h2.le)]
-  have hs0 : s = 0 := by nlinarith [mul_nonneg hr (sub_nonneg.2 h1.le), mul_nonneg hs (sub_nonneg.2 h2.le)]
+  have hr0 : r = 0 := by nlinarith only [h1, hr, e', hc, mul_nonneg hs (sub_nonneg.2 h2.le)]
+  have hs0 : s = 0 := by nlinarith only [h2, hs, e', hc, mul_nonneg hr (sub_nonneg.2 h1.le)]
   rw [hr0, hs0, zero_smul, zero_smul, zero_add, zero_add] at e
   refine hgen y hxy.2.1 x hxy.1 v hv hxy.2.2.1.symm hvy.symm (Ne.symm hvx) ?_
   rw [e]; simp only [Minimality.det3_expand, PiLp.smul_apply, smul_eq_mul]; ring
@@ -787,7 +787,7 @@ theorem _root_.MinimalityExtra.twoDisjointFacesAtARightAngleIsLocallyRupert : Tw
   have cn : ⟪c, n⟫ = 0 := by rw [hc]; coords
   have cc : ⟪c, c⟫ = ⟪m, m⟫ * ⟪n, n⟫ - ⟪m, n⟫ * ⟪m, n⟫ := by rw [hc]; coords
   have c0 : c ≠ 0 := fun h0 => by
-    rw [h0, inner_zero_left, hmn] at cc; nlinarith [mul_pos hM hN]
+    rw [h0, inner_zero_left, hmn] at cc; linarith only [cc, mul_pos hM hN]
   have span : ∀ v : ℝ³, v = (⟪m, v⟫ / ⟪m, m⟫) • m + (⟪n, v⟫ / ⟪n, n⟫) • n + (⟪c, v⟫ / ⟪c, c⟫) • c := by
     intro v
     set x := v - ((⟪m, v⟫ / ⟪m, m⟫) • m + (⟪n, v⟫ / ⟪n, n⟫) • n + (⟪c, v⟫ / ⟪c, c⟫) • c) with hx

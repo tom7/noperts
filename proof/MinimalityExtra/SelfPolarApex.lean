@@ -87,7 +87,7 @@ theorem relation {p q r s t : ℝ³} (pr : ⟪p, r⟫ = 0) (ps : ⟪p, s⟫ = 0)
   have b0 : 0 < -(g 2 / g 1) := by rw [hb]; positivity
   refine ⟨_, _, _, a0, b0, c0, fun z => ?_⟩
   have := e z
-  field_simp; linarith
+  field_simp; linarith only [this]
 
 /-- The two faces at a side `a b` of the shadow are on different sides: One is visible, and the other is hidden. Here `p` and `q` are the third corners, and `b c` is the next side. -/
 theorem opp {x : Fin 7 → ℝ³} {u m₁ m₂ : ℝ³} {t₁ t₂ : Finset (Fin 7)} (n₁ : IsOuterNormal x t₁ m₁) (n₂ : IsOuterNormal x t₂ m₂) (hu : u ≠ 0) (a b c p q : Fin 7)
@@ -204,7 +204,7 @@ theorem core {x : Fin 7 → ℝ³} {m₀ m₁ m₂ m₃ m₄ k₀ k₁ : ℝ³} 
   have move : ∀ u : ℝ³, ⟪m₀, u⟫ < 0 → ⟪m₁, u⟫ < 0 → 0 < ⟪m₂, u⟫ → 0 < ⟪m₄, u⟫ → 0 < ⟪k₀, u⟫ → 0 < ⟪k₁, u⟫ → IsLocallyRupert (univ.image x) := by
     intro u s0 s1 s2 s4 r0 r1
     by_contra hL
-    have h0 : ⟪x 0 - x 5, u⟫ < 0 := by rw [v0]; linarith [mul_pos c0p s2]
+    have h0 : ⟪x 0 - x 5, u⟫ < 0 := by rw [v0]; linarith only [mul_pos c0p s2]
     have h2 : ⟪x 2 - x 5, u⟫ < 0 := by rw [v2]; linarith [mul_pos c2p s4]
     have h3 : 0 < ⟪x 3 - x 5, u⟫ := by rw [v3]; exact neg c3p s0
     have q3 : 0 < ⟪x 3 - x 5, x 6 - x 5⟫ := by rw [v3]; exact neg c3p (off n₀ 6 5)
@@ -216,9 +216,9 @@ theorem core {x : Fin 7 → ℝ³} {m₀ m₁ m₂ m₃ m₄ k₀ k₁ : ℝ³} 
       intro t ht t0 t2
       simp only [← ad] at t0 t2 ⊢
       have w0 : ⟪m₀, u + t • (x 6 - x 5)⟫ < 0 := by rw [ad]; linarith [mul_neg_of_pos_of_neg ht (off n₀ 6 5)]
-      have w1 : ⟪m₁, u + t • (x 6 - x 5)⟫ < 0 := by rw [ad]; linarith [mul_neg_of_pos_of_neg ht (off n₁ 6 5)]
+      have w1 : ⟪m₁, u + t • (x 6 - x 5)⟫ < 0 := by rw [ad]; linarith only [s1, mul_neg_of_pos_of_neg ht (off n₁ 6 5)]
       have w2 : 0 < ⟪m₂, u + t • (x 6 - x 5)⟫ := by
-        rw [v0] at t0; by_contra hn; linarith [mul_nonneg c0p.le (neg_nonneg.2 (not_lt.1 hn))]
+        rw [v0] at t0; by_contra hn; linarith only [t0, mul_nonneg c0p.le (neg_nonneg.2 (not_lt.1 hn))]
       have w4 : 0 < ⟪m₄, u + t • (x 6 - x 5)⟫ := by
         rw [v2] at t2; by_contra hn; linarith [mul_nonneg c2p.le (neg_nonneg.2 (not_lt.1 hn))]
       have z0 : 0 < ⟪k₀, u + t • (x 6 - x 5)⟫ := by rw [ad]; linarith [mul_pos ht (off' g₀ 6 5)]
@@ -231,7 +231,7 @@ theorem core {x : Fin 7 → ℝ³} {m₀ m₁ m₂ m₃ m₄ k₀ k₁ : ℝ³} 
       rcases alt with ⟨-, e1, e2⟩ | ⟨⟨e1, -⟩, -⟩
       · have e1 : ⟪x 0, u + t • (x 6 - x 5)⟫ ≤ ⟪x 1, u + t • (x 6 - x 5)⟫ := e1
         have e2 : ⟪x 2, u + t • (x 6 - x 5)⟫ ≤ ⟪x 1, u + t • (x 6 - x 5)⟫ := e2
-        exact ⟨by linarith, by linarith⟩
+        exact ⟨by linarith, by linarith only [e2]⟩
       · have e1 : ⟪x 5, u + t • (x 6 - x 5)⟫ ≤ ⟪x 0, u + t • (x 6 - x 5)⟫ := e1
         linarith
     -- the first time when `0` or `2` is as high as `5`

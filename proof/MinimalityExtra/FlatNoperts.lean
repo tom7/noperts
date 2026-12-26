@@ -53,7 +53,7 @@ theorem abs_le_of_mem_lens {τ : ℝ} {p : ℝ³} (hp : p ∈ lens τ) : |p 2| �
 theorem mem_lens {τ : ℝ} (hτ : 0 < τ) {p : ℝ³} (hp : ‖p‖ ≤ 2) (hz : |p 2| ≤ τ / 2) : p ∈ lens τ := by
   have hs : 0 < 4 / τ := by positivity
   have hsτ : 4 / τ * τ = 4 := by field_simp
-  have hp2 : ‖p‖ ^ 2 ≤ 4 := by nlinarith [norm_nonneg p]
+  have hp2 : ‖p‖ ^ 2 ≤ 4 := by nlinarith only [hp, norm_nonneg p]
   have h1 := mul_le_mul_of_nonneg_left (abs_le.mp hz).1 hs.le
   have h2 := mul_le_mul_of_nonneg_left (abs_le.mp hz).2 hs.le
   constructor <;> rw [mem_closedBall_iff_norm] <;> refine le_of_sq_le_sq ?_ (by positivity) <;>
@@ -90,7 +90,7 @@ theorem near_of_support {K : Set ℝ³} {h : ℝ³ → ℝ} {t : ℝ} (ht : 0 �
   refine ⟨h1, ?_⟩
   have h4 := (abs_le.mp (hh u hu)).1
   rw [norm_sub_sq_real, hu, real_inner_comm, hux]
-  nlinarith [norm_nonneg x]
+  nlinarith only [ht, h1, h4, norm_nonneg x]
 
 /-- **A flat strictly convex body with a margin.** -/
 theorem exists_flat_body {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1) :
@@ -104,7 +104,7 @@ theorem exists_flat_body {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1) :
   -- the size of the perturbation
   obtain ⟨t, ht⟩ : ∃ t, t = τ ^ 2 / 96 := ⟨_, rfl⟩
   have ht0 : 0 < t := by rw [ht]; positivity
-  have ht1 : t ≤ 1 / 96 := by rw [ht]; nlinarith
+  have ht1 : t ≤ 1 / 96 := by rw [ht]; nlinarith only [hτ, hτ1]
   obtain ⟨a, ha⟩ : ∃ a, a = min (1 / (2 * C)) (t / (M + 1)) := ⟨_, rfl⟩
   have ha0 : 0 < a := by rw [ha]; exact lt_min (by positivity) (by positivity)
   have haC : a * C ≤ 1 / 2 := by
@@ -127,14 +127,14 @@ theorem exists_flat_body {τ : ℝ} (hτ : 0 < τ) (hτ1 : τ ≤ 1) :
     refine ⟨x, ⟨hx, mem_lens hτ (by linarith) ?_⟩, hux⟩
     have h3 : ‖x - u‖ ≤ τ / 4 := by
       refine le_of_sq_le_sq (h2.trans ?_) (by positivity)
-      have h4 : t ^ 2 ≤ t := by nlinarith
-      nlinarith
+      have h4 : t ^ 2 ≤ t := by nlinarith only [ht, ht0, ht1]
+      linarith only [ht, ht0, h4]
     have h4 := (PiLp.norm_apply_le (x - u) 2).trans h3
     rw [Real.norm_eq_abs, PiLp.sub_apply] at h4
     have h5 := abs_le.mp h4
     have h6 := abs_le.mp hu2
     rw [abs_le]
-    constructor <;> linarith
+    constructor <;> linarith only [h5, h6]
   have hle' : ∀ p ∈ W ∩ lens τ, ∀ u, ‖u‖ = 1 → ⟪u, p⟫ ≤ 1 + a * f u := fun p hp => hle p hp.1
   refine ⟨W ∩ lens τ, _, hW.inter (isCompact_lens τ), hs.inter (strictConvex_lens τ),
     (by positivity : 0 < a * c / 36), margin_of_support ha0 hc hm hle' htop',

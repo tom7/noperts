@@ -89,14 +89,14 @@ theorem chip (h : Close (1 / 10000) x z τ ν N) (i : Fin 19) (j : Fin 3) :
   have n := val_nonneg h
   -- the coarse bound, for all rows that are not equalities
   have coarse : ∀ {a b c : ℝ}, 0 ≤ b → 0 ≤ c → a + 3 / 20 * (b + c) ≤ N → a + ν * (b + c) ≤ N := fun hb hc h => by
-    nlinarith [mul_nonneg (by linarith : 0 ≤ 3 / 20 - ν) (add_nonneg hb hc)]
+    linarith only [h, mul_nonneg (by linarith only [b7, b8, h4] : 0 ≤ 3 / 20 - ν) (add_nonneg hb hc)]
   obtain ⟨i', j', hi, e0, e⟩ := lab_kind i j
   have key : val x z τ ν N (lab i' j') + ν * (val x z τ ν N (lab i' (j' + 1)) + val x z τ ν N (lab i' (j' + 2))) ≤ N := by
     rcases hi with rfl | rfl | rfl | rfl | rfl <;> fin_cases j' <;>
       first
         | (refine coarse (n _) (n _) ?_; simp [val, lab]; linarith)
         | (simp [val, lab]; done)
-        | (simp [val, lab]; linarith)
+        | (simp [val, lab]; linarith only [b0])
   rcases e with ⟨e1, e2⟩ | ⟨e1, e2⟩ <;> rw [e0, e1, e2]
   · exact key
   · rw [add_comm (val x z τ ν N (lab i' (j' + 2)))]; exact key

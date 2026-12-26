@@ -43,12 +43,12 @@ theorem face_iff {x z g : ℝ} (H : SeptopertWalls x z g) (r : ℝ) (hT : 0 < fa
 theorem factor_pos {x z g : ℝ} (hg : g ≤ 0) (hg' : -(1 / 2) ≤ g) (hz : 0 ≤ z) (hx : x ≤ 1) (h : 1 / 2 ≤ x - z) :
     0 < 2 * (x + z) + g * (6 * x + 2 * z - 4) := by
   rcases le_total (6 * x + 2 * z - 4) 0 with h1 | h1
-  · nlinarith [mul_nonneg_of_nonpos_of_nonpos hg h1]
-  · nlinarith [mul_le_mul_of_nonneg_right hg' h1]
+  · linarith only [hz, h, mul_nonneg_of_nonpos_of_nonpos hg h1]
+  · linarith only [hz, hx, mul_le_mul_of_nonneg_right hg' h1]
 
 theorem faceT_one {x z g : ℝ} (hg : g ≤ 0) (hg' : -(1 / 2) ≤ g) (h : 1 / 2 ≤ x - z) : 0 < faceT x z g 1 := by
-  have h0 : 0 < 3 * x ^ 2 - 3 * x + 1 - z := by nlinarith [sq_nonneg (3 * x - 2)]
-  have h1 : 0 < (x - z) ^ 2 + (x - z) := by nlinarith
+  have h0 : 0 < 3 * x ^ 2 - 3 * x + 1 - z := by linarith only [h, sq_nonneg (3 * x - 2)]
+  have h1 : 0 < (x - z) ^ 2 + (x - z) := by nlinarith only [h]
   have e : faceT x z g 1 = (1 + 2 * g) * (3 * x ^ 2 - 3 * x + 1 - z) + (-g) * ((x - z) ^ 2 + (x - z)) := by
     simp only [faceT, faceα, faceβ]; ring
   rw [e]
@@ -71,10 +71,10 @@ theorem faceK_pos {x z g : ℝ} (hg : g ≤ 0) (hg' : -(1 / 2) ≤ g) (hz : 0 �
     norm_num [faceF, faceA, faceB, faceC] at this
   rcases eq_or_lt_of_le hz with rfl | hz0
   · simp only [faceK] at hK0
-    have h2 : g * (3 * x - 1) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hg (by linarith)
-    have hx1 : x = 1 := by linarith
+    have h2 : g * (3 * x - 1) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hg (by linarith only [h])
+    have hx1 : x = 1 := by linarith only [hx, hK0, h2]
     subst hx1
-    exact corner rfl rfl (by linarith)
+    exact corner rfl rfl (by linarith only [hg, hK0])
   rcases eq_or_lt_of_le hx with rfl | hx1
   · have hE := H.edge
     simp only [faceK] at hK0
@@ -83,7 +83,7 @@ theorem faceK_pos {x z g : ℝ} (hg : g ≤ 0) (hg' : -(1 / 2) ≤ g) (hz : 0 �
       have : z * (1 - z ^ 2) = (2 + z) * ((1 - g) * (1 ^ 2 + 2 * 1 * z - 1 - z) + g * (2 * 1 + z - 1) ^ 2) := by
         linear_combination (-(1 + z + z ^ 2)) * h2
       rw [this]; exact mul_nonpos_of_nonneg_of_nonpos (by linarith) hE
-    nlinarith [mul_pos hz0 (by nlinarith : 0 < 1 - z ^ 2)]
+    linarith only [h3, mul_pos hz0 (by nlinarith only [hz0, h, h3] : 0 < 1 - z ^ 2)]
   · obtain ⟨r, hF, hT⟩ := exists_ratio ⟨hz0, h, hx1, hg, hK0.ge⟩ hK0
     exact absurd (face_iff H r hT) (not_le.2 hF)
 
@@ -100,7 +100,7 @@ theorem region_subset_shapes : septopertRegion ⊆ shapes := by
   have hz0 : 0 < z := by
     refine lt_of_le_of_ne hz fun h0 => ?_
     subst h0
-    linarith [mul_nonpos_of_nonpos_of_nonneg hg (by linarith : 0 ≤ 3 * x + 0 - 1)]
+    linarith only [hx, hK, mul_nonpos_of_nonpos_of_nonneg hg (by linarith : 0 ≤ 3 * x + 0 - 1)]
   have hm : m < 2 := by
     refine lt_of_le_of_ne h2 fun h0 => ?_
     rw [h0, show septopertCos 2 = -(1 / 2) by norm_num [septopertCos]] at hK
@@ -210,7 +210,7 @@ theorem mem_region_of_not {x z m : ℝ} (h1 : -1 < m) (h2 : m < 2) (hz : 0 < z) 
     rw [real_inner_smul_left, real_inner_smul_right, inner_e (cos_mul m), ← hrr]
     field_simp
   refine mem_region (a := 0) hr hP ?_ ?_ hz hzx hn (cos_mul m) h2.le ?_
-  · rw [septopertCos, div_lt_one hD]; nlinarith
+  · rw [septopertCos, div_lt_one hD]; nlinarith only [h1]
   · have : 1 + 2 * septopertCos m = (m - 2) ^ 2 / (m ^ 2 + 2) := by rw [septopertCos]; field_simp; ring
     rw [this]; exact div_pos (pow_pos_of_ne h2.ne) hD
   · rw [← image_eq (a := 0) (s := r) (x := x) (z := z) (p := e m) (q := fun k => x • ∑ j, e m j + (z - x) • e m k)]
@@ -305,11 +305,11 @@ theorem _root_.MinimalityExtra.symmetricSeptopertHasFaces : SymmetricSeptopertHa
     rw [ep, ep, eq, eq]
     exact h k
   · simp [symmetricSeptopert, inner3, Fin.forall_fin_succ]
-    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> nlinarith
+    refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> linarith only [k1, k6, k5]
   · simp [symmetricSeptopert, inner3]
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> nlinarith
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith only [k5, k3, k4]
   · simp [symmetricSeptopert, inner3, Fin.forall_fin_succ]
-    refine ⟨?_, ?_, ?_, ?_⟩ <;> nlinarith
+    refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith only [h2, k2]
 
 /-! ## Septopert Classic -/
 
@@ -323,7 +323,7 @@ theorem _root_.MinimalityExtra.septopertClassicIsInRegion : SeptopertClassicIsIn
   · norm_num [septopertClassicNumbers, septopertCos]
   · -- the discriminant is negative
     have key : ∀ A B C : ℝ, 0 < C → B ^ 2 < 4 * A * C → 0 ≤ A + B * r + C * r ^ 2 := fun A B C hC h => by
-      have : 0 ≤ 4 * C * (A + B * r + C * r ^ 2) := by nlinarith [sq_nonneg (2 * C * r + B)]
+      have : 0 ≤ 4 * C * (A + B * r + C * r ^ 2) := by linarith only [h, sq_nonneg (2 * C * r + B)]
       exact nonneg_of_mul_nonneg_right this (by linarith)
     refine key _ _ _ ?_ ?_ <;> norm_num [septopertClassicNumbers, septopertCos]
   · ext k

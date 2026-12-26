@@ -273,7 +273,7 @@ theorem means_ne {w1 w2 w3 w4 t h s l : ℝ} (hw1 : 0 < w1) (hw2 : 0 < w2) (hw3 
   have g3 := mul_nonneg hw3.le (sub_nonneg.2 x3)
   have g4 := mul_pos hw4 (sub_pos.2 x4)
   have : (w1 + w2) * x = (w3 + w4) * x := by rw [hW]
-  nlinarith
+  linarith only [e, g1, g2, g3, g4, this]
 
 /-- What we need of the picture along the diagonal `BA` of a pentagon. The point `H` is on the line
 `BA` beyond `A`, and `L` is on this line beyond `B`. -/
@@ -391,7 +391,7 @@ theorem isLocallyRupert_of_view {T S A R B : ℝ × ℝ} {b₁ b₂ a₁ a₂ k 
   set H := sh c v a₂ A with hHdef
   set L := sh c v (-b₁) B with hLdef
   have s0 : ∀ p : ℝ × ℝ, sh c v 0 p = p := by intro p; simp [sh]
-  have hD : 0 ≤ dot v v := by simp only [dot]; nlinarith [mul_self_nonneg v.1, mul_self_nonneg v.2]
+  have hD : 0 ≤ dot v v := by simp only [dot]; linarith only [mul_self_nonneg v.1, mul_self_nonneg v.2]
   have dsub : ∀ p q : ℝ × ℝ, dot v (p - q) = dot v p - dot v q := by
     intro p q; simp only [dot, Prod.fst_sub, Prod.snd_sub]; ring
   have dA : dot v A = dot v B + dot v v := by
@@ -441,8 +441,8 @@ theorem isLocallyRupert_of_view {T S A R B : ℝ × ℝ} {b₁ b₂ a₁ a₂ k 
     have hv0 : 0 < dot v v := by
       rcases hD.eq_or_lt with h | h
       · exfalso
-        have e1 : v.1 = 0 := by simp only [dot] at h; nlinarith [mul_self_nonneg v.1, mul_self_nonneg v.2]
-        have e2 : v.2 = 0 := by simp only [dot] at h; nlinarith [mul_self_nonneg v.1, mul_self_nonneg v.2]
+        have e1 : v.1 = 0 := by simp only [dot] at h; nlinarith only [h, mul_self_nonneg v.2]
+        have e2 : v.2 = 0 := by simp only [dot] at h; nlinarith only [h, mul_self_nonneg v.1]
         have : orient T A B = 0 := by
           have a1 : A.1 = B.1 := by simpa [hv, sub_eq_zero] using e1
           have a2 : A.2 = B.2 := by simpa [hv, sub_eq_zero] using e2
@@ -472,11 +472,11 @@ theorem isLocallyRupert_of_view {T S A R B : ℝ × ℝ} {b₁ b₂ a₁ a₂ k 
     have eA : A = B + v := by rw [hv]; abel
     have b1 : Between (pt 1 (-c • v)) (pt (-b₁) B) (pt a₂ A) (pt b₂ B) := by
       have := between_pt (c := c) (x := b₁) (y := a₂) (z := b₂) (q := 0) (v := v) (B := B)
-        (by nlinarith) (by nlinarith)
+        (by nlinarith only [hb', hc]) (by nlinarith only [hb, ha, hb', hk, hk1, hck])
       rwa [zero_smul, add_zero, ← eA] at this
     have b2 : Between (pt 1 (-c • v)) (pt (-b₁) B) (pt a₂ A) (pt (-a₁) A) := by
       have := between_pt (c := c) (x := b₁) (y := a₂) (z := -a₁) (q := 1) (v := v) (B := B)
-        (by nlinarith) (by nlinarith)
+        (by nlinarith only [hb, ha, ha', hk, hk2, hck]) (by nlinarith only [ha', hc])
       rwa [one_smul, ← eA] at this
     intro y hy
     simp only [chordSolid, Finset.mem_insert, Finset.mem_singleton] at hy

@@ -223,15 +223,15 @@ theorem pts_isLocallyRupert (hd : 0 < d) (hdx : d < x) (hE : x + d < x ^ 2 + 2 *
   have hx := hd.trans hdx
   have hn : 0 < 2 * x + d - 1 := by
     by_contra! h
-    nlinarith [mul_nonneg hd.le (by linarith : 0 ≤ 1 - 2 * x), mul_pos hx (by linarith : 0 < 1 - x)]
+    linarith only [hE, mul_nonneg hd.le (by linarith : 0 ≤ 1 - 2 * x), mul_pos hx (by linarith : 0 < 1 - x)]
   have H := Shape.faces ⟨hd, sub_pos.2 hdx, hn, ha, hb, hc, (by linarith : 0 < 1 - a - b - c)⟩
   have e1 : ⟪(!₂[1 - x, d + x, 1 - x] : ℝ³), !₂[x - 1, d, x]⟫ = (1 - x) * (2 * x - 1) + d * (d + x) := by simp [PiLp.inner_apply, Fin.sum_univ_three]; ring
   have e2 : ⟪(!₂[1 - 2 * x, d, d] : ℝ³), !₂[x - 1, d, x]⟫ = (1 - x) * (2 * x - 1) + d * (d + x) := by simp [PiLp.inner_apply, Fin.sum_univ_three]; ring
   have e3 : ⟪(!₂[-(1 - b - c), -a, -a] : ℝ³), !₂[x - 1, d, x]⟫ = (1 - b - c) * (1 - x) - a * (d + x) := by simp [PiLp.inner_apply, Fin.sum_univ_three]; ring
   rcases lt_or_ge 0 ((1 - x) * (2 * x - 1) + d * (d + x)) with h | h
   · refine H.near4 ?_ ?_ ?_ ?_
-    · rw [pts_edge]; simp [pts, PiLp.inner_apply, Fin.sum_univ_three]; nlinarith
-    · rw [pts_edge]; simp [pts, PiLp.inner_apply, Fin.sum_univ_three]; nlinarith [mul_pos (sub_pos.2 hdx) (sub_pos.2 hdx)]
+    · rw [pts_edge]; simp [pts, PiLp.inner_apply, Fin.sum_univ_three]; linarith only [hE]
+    · rw [pts_edge]; simp [pts, PiLp.inner_apply, Fin.sum_univ_three]; linarith only [mul_pos (sub_pos.2 hdx) (sub_pos.2 hdx)]
     · rw [pts_edge, e1]; exact h.le
     rw [pts_edge, e2, e3]
     rcases lt_or_ge ((1 - b - c) * (1 - x) - a * (d + x)) 0 with k | k
@@ -239,12 +239,13 @@ theorem pts_isLocallyRupert (hd : 0 < d) (hdx : d < x) (hE : x + d < x ^ 2 + 2 *
     refine .inl ⟨k, ?_⟩
     have x1 : x ≤ 1 := by
       by_contra! h1
-      nlinarith [mul_pos (by linarith : 0 < 1 - b - c) (sub_pos.2 h1), mul_nonneg ha (add_pos hd hx).le]
+      linarith only [k, mul_pos (by linarith only [ha, hs] : 0 < 1 - b - c) (sub_pos.2 h1), mul_nonneg ha (add_pos hd hx).le]
     simp [pts, PiLp.inner_apply, Fin.sum_univ_three]
-    nlinarith [mul_nonneg ha (sub_nonneg.2 x1), mul_nonneg hb (sub_pos.2 hdx).le, mul_pos hx (by linarith : 0 < 1 - b - c)]
+    linarith only [mul_nonneg ha (sub_nonneg.2 x1), mul_nonneg hb (sub_pos.2 hdx).le, mul_pos hx (by linarith only [ha,
+      hs] : 0 < 1 - b - c)]
   · refine H.near0 ?_ ?_ ?_ ?_
     · rw [pts_edge]; simp [pts, PiLp.inner_apply, Fin.sum_univ_three]
-    · rw [pts_edge]; simp [pts, PiLp.inner_apply, Fin.sum_univ_three]; nlinarith
+    · rw [pts_edge]; simp [pts, PiLp.inner_apply, Fin.sum_univ_three]; linarith only [hdx]
     · rw [pts_edge, e1]; exact h
     · rw [pts_edge, e2]; exact h
 

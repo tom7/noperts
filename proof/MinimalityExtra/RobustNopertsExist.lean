@@ -329,7 +329,7 @@ theorem exists_perp {P : E3 × E3} (hP : Orth P) (z : E3) :
     have := real_inner_self_nonneg (x := z - ⟪z, P.1⟫ • P.1 - ⟪z, P.2⟫ • P.2)
     simp only [inner_sub_left, inner_sub_right, inner_smul_left, inner_smul_right, h1, h2, h3, h3',
       real_inner_comm z, conj_trivial] at this
-    nlinarith
+    linarith only [this]
   by_contra hcon
   push Not at hcon
   have a1 := (hcon (⟪z, z⟫ • P.1 - ⟪z, P.1⟫ • z) (by
@@ -337,7 +337,7 @@ theorem exists_perp {P : E3 × E3} (hP : Orth P) (z : E3) :
   have a2 := (hcon (⟪z, z⟫ • P.2 - ⟪z, P.2⟫ • z) (by
     rw [inner_sub_left, inner_smul_left, inner_smul_left, real_inner_comm z P.2]; simp; ring)).2
   simp only [inner_sub_left, inner_smul_left, h1, h2, conj_trivial] at a1 a2
-  nlinarith
+  linarith only [hz', hB, a1, a2]
 
 theorem avoid {K : Type*} [Finite K] {P D : E3 × E3} (hP : Orth P) (hD : D ≠ 0) (z : K → E3) :
     ∃ m : E2, ‖m‖ = 1 ∧ vw D m ≠ 0 ∧ ∃ b : K → E3, ∀ k, ⟪b k, z k⟫ = 0 ∧ ⟪b k, vw P m⟫ ≠ 0 := by
@@ -556,8 +556,8 @@ theorem norm_le_of_band {P : E3 × E3} (hP : Orth P) {β : ℝ} (hβ : 0 < β) {
   have hsβ : s ≤ β := hs ▸ min_le_left _ _
   obtain ⟨c, hc⟩ : ∃ c, c = √(1 - s ^ 2) := ⟨_, rfl⟩
   have hc0 : 0 ≤ c := hc ▸ Real.sqrt_nonneg _
-  have hc2 : c ^ 2 = 1 - s ^ 2 := by rw [hc, Real.sq_sqrt (by nlinarith)]
-  have hc1 : c ≤ 1 := by nlinarith
+  have hc2 : c ^ 2 = 1 - s ^ 2 := by rw [hc, Real.sq_sqrt (by nlinarith only [hs0, hs1])]
+  have hc1 : c ≤ 1 := by nlinarith only [hs0, hc0, hc2]
   obtain ⟨m, hm, hz⟩ := exists_horizontal P
   have hm2 := sq_of_unit hm
   have h1 := h m hm (by rw [hz, abs_zero]; exact hβ.le)
@@ -566,7 +566,7 @@ theorem norm_le_of_band {P : E3 × E3} (hP : Orth P) {β : ℝ} (hβ : 0 < β) {
       rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_two]
       simp [quarter]
       linear_combination (c ^ 2 + s ^ 2) * hm2 + hc2
-    nlinarith [norm_nonneg (c • m + s • quarter m)]
+    nlinarith only [h2, norm_nonneg (c • m + s • quarter m)]
   have hq : |vw P (quarter m) 2| ≤ 1 := by
     have h2 := PiLp.norm_apply_le (vw P (quarter m)) 2
     rwa [hP.norm (by rw [norm_quarter, hm]), Real.norm_eq_abs] at h2
@@ -598,7 +598,7 @@ theorem norm_le_of_band {P : E3 × E3} (hP : Orth P) {β : ℝ} (hβ : 0 < β) {
   have h8 : ‖η‖ ≤ |A| + |B| := by
     refine le_of_sq_le_sq ?_ (by positivity)
     rw [hη]
-    nlinarith [sq_abs A, sq_abs B, mul_nonneg (abs_nonneg A) (abs_nonneg B)]
+    linarith only [sq_abs A, sq_abs B, mul_nonneg (abs_nonneg A) (abs_nonneg B)]
   rw [← hs]
   linarith
 
@@ -698,7 +698,7 @@ theorem exists_const {f : E3 → ℝ} (hfa : ContDiff ℝ (⊤ : WithTop ℕ∞)
       rw [h4, norm_smul, Real.norm_of_nonneg (hdpos k).le]
       have h5 := norm_vw_le (B k) hm1
       rw [hB1 k] at h5
-      nlinarith [mul_nonneg hL0 (hdpos k).le]
+      nlinarith only [h5, mul_nonneg hL0 (hdpos k).le]
     have := abs_le.mp h2
     have := abs_le.mp h3
     rw [abs_le]
@@ -708,7 +708,7 @@ theorem exists_const {f : E3 → ℝ} (hfa : ContDiff ℝ (⊤ : WithTop ℕ∞)
       rw [Prod.norm_def, max_le_iff]
       obtain ⟨h1, h2, -⟩ := hR
       rw [real_inner_self_eq_norm_sq] at h1 h2
-      constructor <;> nlinarith [norm_nonneg R.1, norm_nonneg R.2]
+      constructor <;> nlinarith only [h1, h2]
     rw [hd]
     exact (norm_sub_le _ _).trans (by linarith [h _ (hP k), h _ (hQ k)])
   -- a convergent subsequence
@@ -872,7 +872,7 @@ theorem exists_body {f : E3 → ℝ} (hf : Continuous f) {G : E3 → E3} {C a : 
     have h5 : a * (C * ‖w - u‖ ^ 2) ≤ 1 / 2 * ‖w - u‖ ^ 2 := by
       rw [← mul_assoc]; exact mul_le_mul_of_nonneg_right haC (sq_nonneg _)
     rw [hXi]
-    constructor <;> nlinarith
+    constructor <;> linarith only [h2, h3, h5, h4]
   have htop : ∀ u, ‖u‖ = 1 → ⟪u, X u⟫ = 1 + a * f u := fun u hu => by
     rw [hXi, hG u hu, real_inner_self_eq_norm_sq, hu]; ring
   let K : Set E3 := {p | ∀ u, ‖u‖ = 1 → ⟪u, p⟫ ≤ 1 + a * f u}
@@ -886,14 +886,14 @@ theorem exists_body {f : E3 → ℝ} (hf : Continuous f) {G : E3 → E3} {C a : 
     obtain ⟨y, hy⟩ : ∃ y, y = u + (1 / 2 : ℝ) • d := ⟨_, rfl⟩
     have hy2 : ‖y‖ ^ 2 = 1 + ‖d‖ ^ 2 / 4 := by
       rw [hy, norm_add_sq_real, inner_smul_right, hud, hu, norm_smul]; norm_num; ring
-    have hy1 : 1 ≤ ‖y‖ := by nlinarith [norm_nonneg y]
+    have hy1 : 1 ≤ ‖y‖ := by nlinarith only [hD, hy2, norm_nonneg y]
     have hy0 : ‖y‖ ≠ 0 := by linarith
     have hw : ‖‖y‖⁻¹ • y‖ = 1 := by rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hy0]
     have h1 := (hp _ hw).trans (hbd u _ hu hw).2
     rw [hsq u _ hu hw] at h1
     have h2 : ⟪‖y‖⁻¹ • y, d⟫ ≤ 2 - 2 * ⟪‖y‖⁻¹ • y, u⟫ := by
       conv_lhs => rw [hd, inner_sub_right]
-      linarith
+      linarith only [h1]
     have h3 : ⟪y, d⟫ = ‖d‖ ^ 2 / 2 := by
       rw [hy, inner_add_left, hud, inner_smul_left, real_inner_self_eq_norm_sq, conj_trivial]; ring
     have h4 : ⟪y, u⟫ = 1 := by
@@ -904,7 +904,7 @@ theorem exists_body {f : E3 → ℝ} (hf : Continuous f) {G : E3 → E3} {C a : 
     have h6 : ‖y‖ * (‖y‖⁻¹ * (‖d‖ ^ 2 / 2)) = ‖d‖ ^ 2 / 2 := by field_simp
     have h7 : ‖y‖ * (2 - 2 * (‖y‖⁻¹ * 1)) = 2 * ‖y‖ - 2 := by field_simp
     rw [h6, h7] at h5
-    nlinarith [sq_nonneg (‖y‖ - 1)]
+    linarith only [hD, hy2, h5, sq_nonneg (‖y‖ - 1)]
   have hc : Continuous fun u => 1 + a * f u := by fun_prop
   refine ⟨K, ?_, ?_, fun p hp => hp, fun u hu => ⟨X u, fun w hw => (hbd u w hu hw).1, htop u hu⟩⟩
   · refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
@@ -942,7 +942,7 @@ theorem exists_body {f : E3 → ℝ} (hf : Continuous f) {G : E3 → E3} {C a : 
       have h4 := mul_le_mul_of_nonneg_left h1 hs.le
       have h5 := mul_le_mul_of_nonneg_left h2 ht.le
       have h6 : s * (1 + a * f u) + t * (1 + a * f u) = 1 + a * f u := by rw [← add_mul, hst, one_mul]
-      have e1 : ⟪u, p⟫ = 1 + a * f u := mul_left_cancel₀ hs.ne' (by linarith)
+      have e1 : ⟪u, p⟫ = 1 + a * f u := mul_left_cancel₀ hs.ne' (by linarith only [hcon, h3, h4, h5, h6])
       have e2 : ⟪u, q⟫ = 1 + a * f u := mul_left_cancel₀ ht.ne' (by linarith)
       exact hne ((huniq p hp u hu1 e1).trans (huniq q hq u hu1 e2).symm)
     rw [← hz, mem_interior]
@@ -1051,7 +1051,7 @@ theorem dist_le {A B : M₃} (hA : A ∈ SO3) (hB : B ∈ SO3) {x : E3} (hx : �
     EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
   have h : ∀ i, (A.toEuclideanLin x - B.toEuclideanLin x) i ^ 2 ≤ (12 * e) ^ 2 := fun i =>
     sq_le_sq' (abs_le.mp (hc i)).1 (abs_le.mp (hc i)).2
-  nlinarith [h 0, h 1, h 2, sq_nonneg e]
+  linarith only [h 0, h 1, h 2, sq_nonneg e]
 
 /-- Let `1 + a f` be an upper bound for the support function of `K`, with equality in the directions whose third
 coordinate is at most `β` in absolute value. Then `K` has a margin, if `f` has the property in `exists_const`. -/

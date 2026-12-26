@@ -156,7 +156,7 @@ theorem abstract_pos {f₁ f₂ f₃ q₁₁ q₂₂ q₃₃ q₁₂ q₁₃ q�
   have a := mul_nonneg (mul_nonneg hp hq) t₁₂.le
   have b := mul_nonneg (mul_nonneg hp hr) t₁₃.le
   have c := mul_nonneg (mul_nonneg hq hr) t₂₃.le
-  nlinarith
+  linarith only [h, key, a, b, c]
 
 theorem frm_pos {H : ℕ} {w₁ w₂ w₃ : V3} {M : Mt ℤ} (h : tst H w₁ w₂ w₃ M = true) {p q r : ℝ} (hp : 0 ≤ p) (hq : 0 ≤ q)
     (hr : 0 ≤ r) (hs : 0 < p + q + r) (hH : H * (p + q + r) ≤ 1) : 0 < frm (cM M) (pt w₁ w₂ w₃ p q r) := by
@@ -201,10 +201,10 @@ theorem size_bound {g w₁ w₂ w₃ : V3} {d H R : ℕ} (hd : 0 < d) (h₁ : (d
   have e : rdot g X = p * (dot g w₁ : ℤ) + q * (dot g w₂ : ℤ) + r * (dot g w₃ : ℤ) := by
     rw [← hX]; simp only [rdot, pt, dot]; push_cast; ring
   have a : d * (p + q + r) ≤ rdot g X := by
-    rw [e]; nlinarith [mul_le_mul_of_nonneg_left h₁' hp, mul_le_mul_of_nonneg_left h₂' hq, mul_le_mul_of_nonneg_left h₃' hr]
+    rw [e]; linarith only [mul_le_mul_of_nonneg_left h₁' hp, mul_le_mul_of_nonneg_left h₂' hq, mul_le_mul_of_nonneg_left h₃' hr]
   have cs : rdot g X ^ 2 ≤ (dot g g : ℤ) * (X.1 ^ 2 + X.2.1 ^ 2 + X.2.2 ^ 2) := by
     simp only [rdot, dot]; push_cast
-    nlinarith [sq_nonneg ((g.1 : ℝ) * X.2.1 - g.2.1 * X.1), sq_nonneg ((g.1 : ℝ) * X.2.2 - g.2.2 * X.1),
+    linarith only [sq_nonneg ((g.1 : ℝ) * X.2.1 - g.2.1 * X.1), sq_nonneg ((g.1 : ℝ) * X.2.2 - g.2.2 * X.1),
       sq_nonneg ((g.2.1 : ℝ) * X.2.2 - g.2.2 * X.2.1)]
   have hX0 : 0 ≤ X.1 ^ 2 + X.2.1 ^ 2 + X.2.2 ^ 2 := by positivity
   have b : (H * rdot g X) ^ 2 ≤ (d : ℝ) ^ 2 := by

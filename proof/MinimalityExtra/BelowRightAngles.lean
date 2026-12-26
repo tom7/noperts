@@ -49,9 +49,9 @@ theorem two_of_products_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 
   have f0 : ⟪f 0, U⟫ < 0 ∨ ⟪f 0, U⟫ = 0 ∧ ⟪f 0, V⟫ < 0 := by
     have k : ⟪f 0, U⟫ ≤ 0 := by
       refine nonpos_of_mul_nonpos_right (a := q 0 0) ?_ p00
-      rw [hU, inner_comb, H.nf0, h1']; linarith [congrArg (· * (1 - a - b)) d0]
+      rw [hU, inner_comb, H.nf0, h1']; linarith only [hs, congrArg (· * (1 - a - b)) d0]
     refine k.lt_or_eq.imp id fun k => ⟨k, ?_⟩
-    rw [hV, inner_comb, H.nf0, h1']; linarith
+    rw [hV, inner_comb, H.nf0, h1']; linarith only [c0]
   have f1 : ⟪f 1, U⟫ = 0 := by
     refine (mul_eq_zero.1 (?_ : q 1 1 * ⟪f 1, U⟫ = 0)).resolve_left p11.ne'
     rw [hU, inner_comb, H.nf1, h2']; linear_combination a * d1 - ha
@@ -60,10 +60,10 @@ theorem two_of_products_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 
     rw [hU, inner_comb, H.nf2, h3']; linear_combination b * d2 - hb
   refine fun S hS => rim4_of (u := U) (v := V) H.injective (fun k => by rw [k, inner_zero_left] at uu; exact lt_irrefl _ uu) 0 1 3 2 (by decide) (hS.path (by decide)) (m1 (.inr ⟨f2, ?_⟩) (.inl ?_)) (m2 (.inl g1) f0)
     (m3 (.inl g2) f0) (m4 (.inr ⟨f1, ?_⟩) (.inl ?_)) (fun k _ _ _ => absurd h k.not_gt) ?_
-  · rw [hV, inner_comb, H.nf2, h3']; linarith
-  · rw [hU, inner_comb, H.nt2, e5, e6]; linarith
-  · rw [hV, inner_comb, H.nf1, h2']; linarith
-  · rw [hU, inner_comb, H.nt1, e3, e4]; linarith
+  · rw [hV, inner_comb, H.nf2, h3']; linarith only [c2]
+  · rw [hU, inner_comb, H.nt2, e5, e6]; linarith only [b0]
+  · rw [hV, inner_comb, H.nf1, h2']; linarith only [c1]
+  · rw [hU, inner_comb, H.nt1, e3, e4]; linarith only [a0]
   · -- the diagonal from `x 0` to `x 3` is in front of the diagonal from `x 1` to `x 2`
     intro k1 k2 k3 k4
     have e : ⟪U, U⟫ = (1 - a - b) * ⟪x 0 - x 6, U⟫ + a * ⟪x 1 - x 6, U⟫ + b * ⟪x 2 - x 6, U⟫ := by
@@ -71,10 +71,10 @@ theorem two_of_products_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 
     have c3 : ⟪x 3 - x 6, U⟫ = q 0 0 * ⟪x 0 - x 6, U⟫ + q 0 1 * ⟪x 1 - x 6, U⟫ + q 0 2 * ⟪x 2 - x 6, U⟫ := by rw [H.a0, comb']
     have g1 : 0 < q 0 1 - (q 0 0 + q 0 1 + q 0 2 - 1) * a := by
       refine (mul_pos_iff_of_pos_left R1).1 ?_
-      linarith [congrArg (· * (q 0 0 + q 0 1 + q 0 2 - 1)) ha]
+      linarith only [x01, congrArg (· * (q 0 0 + q 0 1 + q 0 2 - 1)) ha]
     have g2 : 0 < q 0 2 - (q 0 0 + q 0 1 + q 0 2 - 1) * b := by
       refine (mul_pos_iff_of_pos_left R2).1 ?_
-      linarith [congrArg (· * (q 0 0 + q 0 1 + q 0 2 - 1)) hb]
+      linarith only [x02, congrArg (· * (q 0 0 + q 0 1 + q 0 2 - 1)) hb]
     have r := mul_pos R0 uu
     rw [e] at r
     generalize ⟪x 0 - x 6, U⟫ = I at *
@@ -83,8 +83,8 @@ theorem two_of_products_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 
     generalize ⟪x 3 - x 6, U⟫ = Y at *
     have hs' := sub_nonneg.2 hs
     rcases le_total J Z with c | c
-    · linarith [mul_nonneg hs' (sub_nonneg.2 k1), mul_nonneg g2.le (sub_nonneg.2 c)]
-    · linarith [mul_nonneg hs' (sub_nonneg.2 k3), mul_nonneg g1.le (sub_nonneg.2 c)]
+    · linarith only [r, k2, c3, mul_nonneg hs' (sub_nonneg.2 k1), mul_nonneg g2.le (sub_nonneg.2 c)]
+    · linarith only [r, k4, c3, mul_nonneg hs' (sub_nonneg.2 k3), mul_nonneg g1.le (sub_nonneg.2 c)]
 
 /-- **Two piercing numbers.** This contains `RightAngledTipBounds.two`. -/
 theorem two_of_products (H : Solid x q t f g) (hN : ¬ Opens x) {a b : ℝ} (ha : a * (q 1 0 + q 1 1 + q 1 2 - 1) = q 1 1) (hb : b * (q 2 0 + q 2 1 + q 2 2 - 1) = q 2 2)
@@ -95,13 +95,13 @@ theorem two_of_products (H : Solid x q t f g) (hN : ¬ Opens x) {a b : ℝ} (ha 
   have hs : q 0 0 ≤ (1 - a - b) * (q 0 0 + q 0 1 + q 0 2 - 1) := by
     have k := H.sum_le' hN
     rw [(div_eq_iff R1.ne').2 ha.symm, (div_eq_iff R2.ne').2 hb.symm] at k
-    rw [← div_le_iff₀ R0]; linarith
+    rw [← div_le_iff₀ R0]; linarith only [k]
   rcases lt_or_gt_of_ne H.det_ne with hD | hD
   · have e : comb (edges fun i => -x i) ![1 - a - b, a, b] = -comb (edges x) ![1 - a - b, a, b] := by
       have : ∀ l, edges (fun i => -x i) l = -edges x l := fun l => by fin_cases l <;> exact TipPiercing.neg_sub' _
       simp only [comb, this]; module
     refine hN (Opens.of_neg (two_of_products_aux H.neg ?_ ha hb hs ?_ ?_ ?_))
-    · simp only [TipPiercing.neg_sub', det_neg]; linarith
+    · simp only [TipPiercing.neg_sub', det_neg]; linarith only [hD]
     · simpa only [e, inner_neg_neg] using g1
     · simpa only [e, inner_neg_neg] using g2
     · simpa only [e, TipPiercing.neg_sub', inner_neg_neg] using h
@@ -121,11 +121,12 @@ theorem two_first (H : Solid x q t f g) (B : ∀ i l, i ≠ l → q i l < 1) (hN
   have k1 : 0 < a + (1 - a - b) * ⟪g 1, x 0 - x 6⟫ + b * ⟪g 1, x 2 - x 6⟫ :=
     N.side_pos (i := 1) (j := 0) (k := 2) (by decide) (by decide) (by decide) (B 0 1 (by decide)) (B 2 1 (by decide)) a0.le (by linarith) (by linarith)
   have k2 : 0 < b + (1 - b - a) * ⟪g 2, x 0 - x 6⟫ + a * ⟪g 2, x 1 - x 6⟫ :=
-    N.side_pos (i := 2) (j := 0) (k := 1) (by decide) (by decide) (by decide) (B 0 2 (by decide)) (B 1 2 (by decide)) b0.le (by linarith) (by linarith)
-  have := two_of_products H hN ha hb (by rw [inner_comb, H.ng1]; linarith) (by rw [inner_comb, H.ng2]; linarith)
+    N.side_pos (i := 2) (j := 0) (k := 1) (by decide) (by decide) (by decide) (B 0 2 (by decide))
+      (B 1 2 (by decide)) b0.le (by linarith only [ha]) (by linarith only [hs])
+  have := two_of_products H hN ha hb (by rw [inner_comb, H.ng1]; linarith only [k1]) (by rw [inner_comb, H.ng2]; linarith)
   rw [inner_comb, inner_comb] at this
   rw [TipPiercing.comb, TipPiercing.comb]
-  linarith
+  linarith only [this]
 
 theorem two_general (H : Solid x q t f g) (B : ∀ i l, i ≠ l → q i l < 1) (hN : ¬ Opens x) {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) {c : Fin 3 → ℝ} (hc : ∀ i, c i = q i i / (∑ j, q i j - 1)) :
     ⟪![x 0, x 1, x 2] i - x 6, c i • (![x 0, x 1, x 2] i - x 6) + c j • (![x 0, x 1, x 2] j - x 6) + (1 - c i - c j) • (![x 0, x 1, x 2] k - x 6)⟫ ≤
@@ -164,7 +165,7 @@ theorem lengths_general (H : Solid x q t f g) (B : ∀ i l, i ≠ l → q i l < 
   simp only [TipPiercing.comb, real_inner_self_eq_norm_sq, ← hW] at a b
   rw [hperp i j hij, hperp i k hik, hperp k i hik.symm, hperp k j hjk.symm] at a
   rw [hperp i j hij, hperp i k hik, hperp j i hij.symm, hperp j k hjk] at b
-  exact ⟨by linarith, by linarith [mul_pos (length_pos H hW j) ((piercing H hN hc).1 k)]⟩
+  exact ⟨by linarith, by linarith only [b, mul_pos (length_pos H hW j) ((piercing H hN hc).1 k)]⟩
 
 theorem _root_.MinimalityExtra.piercingNumbersAndLengthsForCoordinatesBelowOne : PiercingNumbersAndLengthsForCoordinatesBelowOne := by
   intro x q R c W h hq hR hc B hperp hW hN i j k hij hjk hik
@@ -197,7 +198,7 @@ theorem fourth_pos {A₀ A₁ A₂ F G₁ G₂ K s u : ℝ³} {η : ℝ} (hη : 
   have D : det3 A₀ A₁ A₂ ≠ 0 := fun h => by
     have := gram G₁ G₂ K A₀ A₁ A₂
     rw [h, g0, g2, k0, k1, h0, h1, h2] at this
-    linarith [mul_pos hη (mul_pos a b)]
+    linarith only [this, mul_pos hη (mul_pos a b)]
   -- a linear relation between the four normals
   have key : ∀ v : ℝ³, η * (1 - ⟪G₁, A₁⟫) * (1 - ⟪G₂, A₂⟫) * ⟪F, v⟫ = η * (1 - ⟪F, A₁⟫) * (1 - ⟪G₂, A₂⟫) * ⟪G₁, v⟫ + η * (1 - ⟪F, A₂⟫) * (1 - ⟪G₁, A₁⟫) * ⟪G₂, v⟫ -
       ((1 - ⟪F, A₁⟫) * (1 - ⟪G₂, A₂⟫) + (1 - ⟪F, A₂⟫) * (1 - ⟪G₁, A₁⟫) - (1 - ⟪G₁, A₁⟫) * (1 - ⟪G₂, A₂⟫)) * ⟪K, v⟫ := fun v => by
@@ -226,13 +227,13 @@ theorem fourth_pos {A₀ A₁ A₂ F G₁ G₂ K s u : ℝ³} {η : ℝ} (hη : 
     refine mul_left_cancel₀ hη.ne' ?_
     have := key A₀
     rw [f0, g0, k0, h0] at this
-    linarith
+    linarith only [this]
   have g : 0 < γ * (η - ⟪K, s⟫) := by
     have : γ * (η - ⟪K, s⟫) = η * (1 - ⟪F, A₁⟫) * (1 - ⟪G₂, A₂⟫) * (1 - ⟪G₁, s⟫) := by linear_combination η * hγ - ks
     rw [this]; exact mul_pos m1 (sub_pos.2 s1)
   have g' := pos_of_mul_pos_left g (sub_pos.2 sK).le
   refine pos_of_mul_pos_right (a := γ) ?_ g'.le
-  linarith [mul_pos m1 u1, mul_pos m2 u2, mul_pos m3 (neg_pos.2 uF)]
+  linarith only [ku, mul_pos m1 u1, mul_pos m2 u2, mul_pos m3 (neg_pos.2 uF)]
 
 theorem rim6_of {V : Finset ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (a b c d e e' : Fin 7) (hn : Function.Injective ![a, b, c, d, e, e']) (hV : HasPath x ![a, b, c, d, e, e'] V)
     (h1 : Side x u v a b) (h2 : Side x u v b c) (h3 : Side x u v c d) (h4 : Side x u v d e) (h5 : Side x u v e e') (h6 : Side x u v e' a)
@@ -295,7 +296,7 @@ theorem corners_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x 6)
     have e : ⟪g 0, x 4 - x 6⟫ = 1 := (same H.g0 (i := 0) (by decide) (by decide)).trans H.ng0
     have l := less hh (i := 4) (j := 0) (by decide) (by decide)
     rw [d, e, H.ng0]
-    exact mul_pos (by linarith) (mul_pos M1 hD)
+    exact mul_pos (by linarith only [l]) (mul_pos M1 hD)
   have s50 : Side x u (x 0 - x 6) 5 0 := by
     refine ⟨f 2, g 0, {0, 1, 5}, {0, 4, 5}, H.f2, H.g0, by decide, ?_, .inl f2, .inl s⟩
     refine orient (p := x 0 - x 6) (q := x 1 - x 6) (inner_eq H.f2 (by decide) (by decide)) (inner_eq H.g0 (by decide) (by decide)) ?_
@@ -303,7 +304,7 @@ theorem corners_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x 6)
       rw [show x 0 - x 5 = (x 0 - x 6) - (x 5 - x 6) by abel, H.a2]; module
     have l := (less H.g0 (i := 0) (j := 1) (by decide) (by decide)).trans_eq H.ng0
     rw [d, (det_comb _ _ _ _ _ _).2.2, H.nf2, H.ng0, H.next.1.2.2]
-    exact mul_pos_of_neg_of_neg (by linarith) (by linarith [mul_pos q22 hD])
+    exact mul_pos_of_neg_of_neg (by linarith) (by linarith only [mul_pos q22 hD])
   exact fun V hV => rim6_of (v := x 0 - x 6) H.injective hu0 0 1 3 2 4 5 (by decide) (hV.path (by decide)) (m1 (.inl f2) (.inl t2)) (m2 (.inl g1) (.inl f0)) (m3 (.inl g2) (.inl f0)) (m5 (.inl g2) (.inl f1)) s45 s50 p1 p2 p3 p4
 
 theorem corners (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) {u : ℝ³} (t2 : ⟪t 2, u⟫ < 0) (f2 : 0 < ⟪f 2, u⟫) (f0 : ⟪f 0, u⟫ < 0) (f1 : ⟪f 1, u⟫ < 0) (g1 : 0 < ⟪g 1, u⟫) (g2 : 0 < ⟪g 2, u⟫)
@@ -336,7 +337,8 @@ theorem altitude_first (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {
   have one := N.one (i := 2) (j := 0) (k := 1) (by decide) (by decide) (by decide) hs
   have w := mul_pos w0 w1
   have top : 0 < W₁ * ⟪g 2, x 0 - x 6⟫ + W₀ * ⟪g 2, x 1 - x 6⟫ :=
-    N.top_pos (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide) (B 0 2 (by decide)) (B 1 2 (by decide)) (N.two (by decide) (by decide) (by decide) hs) (by linarith) (by linarith)
+    N.top_pos (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide) (B 0 2 (by decide)) (B 1 2 (by decide)) (N.two (by decide)
+      (by decide) (by decide) hs) (by linarith only [k0]) (by linarith only [k1])
   obtain ⟨M, M0, hM⟩ : ∃ M : ℝ, 0 < M ∧ (0 < W₀ + W₁ * ⟪g 1, x 0 - x 6⟫ ∨ W₀ + W₁ * ⟪g 1, x 0 - x 6⟫ = 0 ∧ 0 < ⟪g 1, x 0 - x 6⟫ + M * ⟪g 1, x 2 - x 6⟫) := by
     rcases hg.lt_or_eq with k | k
     · exact ⟨1, one_pos, .inl k⟩
@@ -345,34 +347,35 @@ theorem altitude_first (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {
       linarith [mul_nonneg w1.le k']
     have b12 : 0 < ⟪g 1, x 2 - x 6⟫ := (N.not_both (i := 1) (j := 0) (k := 2) (by decide) (by decide) (by decide) (B 0 1 (by decide))).resolve_left b10.not_gt
     refine ⟨(1 - ⟪g 1, x 0 - x 6⟫) / ⟪g 1, x 2 - x 6⟫, div_pos (by linarith) b12, .inr ⟨k.symm, ?_⟩⟩
-    rw [div_mul_cancel₀ _ b12.ne']; linarith
+    rw [div_mul_cancel₀ _ b12.ne']; linarith only [c, q00, q01]
   obtain ⟨W₂, hW2⟩ : ∃ W₂, ⟪x 2 - x 6, x 2 - x 6⟫ = W₂ := ⟨_, rfl⟩
   obtain ⟨ε, e0, E1, E2, E3, E4, E5, E6, E7, E8⟩ := ((eventually_mem_nhdsWithin (a := (0 : ℝ)) (s := Set.Ioi 0)).and
-    ((soon (A := W₀ * W₁ * (1 - q 0 0 - q 0 1)) (B := -(q 0 0 * W₀ + q 0 2 * M * W₂)) (.inl (mul_pos w (by linarith)))).and
-    ((soon (A := W₀ * W₁ * (q 0 0 + q 0 1)) (B := q 0 0 * W₀ + q 0 2 * M * W₂ - M * W₂) (.inl (mul_pos w (by linarith)))).and
+    ((soon (A := W₀ * W₁ * (1 - q 0 0 - q 0 1)) (B := -(q 0 0 * W₀ + q 0 2 * M * W₂)) (.inl (mul_pos w (by linarith only [c])))).and
+    ((soon (A := W₀ * W₁ * (q 0 0 + q 0 1)) (B := q 0 0 * W₀ + q 0 2 * M * W₂ - M * W₂)
+      (.inl (mul_pos w (by linarith only [q00, q01])))).and
     ((soon (A := W₀ * W₁ * (q 2 0 + q 2 1 - 1)) (B := q 2 0 * W₀ + q 2 2 * M * W₂ - W₀) (.inl (mul_pos w (by linarith)))).and
-    ((soon (A := (q 0 1 + q 0 2 - 1) * W₁ - q 0 0 * W₀) (B := (q 0 1 + q 0 2 - 1) - q 0 0 * M) (.inl (by linarith))).and
-    ((soon (A := (q 1 0 + q 1 2 - 1) * W₀ - q 1 1 * W₁) (B := -q 1 1 - q 1 1 * M) (.inl (by linarith))).and
+    ((soon (A := (q 0 1 + q 0 2 - 1) * W₁ - q 0 0 * W₀) (B := (q 0 1 + q 0 2 - 1) - q 0 0 * M) (.inl (by linarith only [k0]))).and
+    ((soon (A := (q 1 0 + q 1 2 - 1) * W₀ - q 1 1 * W₁) (B := -q 1 1 - q 1 1 * M) (.inl (by linarith only [k1]))).and
     ((soon (A := W₁ * ⟪g 2, x 0 - x 6⟫ + W₀ * ⟪g 2, x 1 - x 6⟫) (B := ⟪g 2, x 0 - x 6⟫ + M) (.inl top)).and
-    ((soon hM).and (soon (A := W₀ + W₁) (B := 1 + M * ⟪f 2, x 2 - x 6⟫) (.inl (by linarith))))))))))).exists
+    ((soon hM).and (soon (A := W₀ + W₁) (B := 1 + M * ⟪f 2, x 2 - x 6⟫) (.inl (by linarith only [w0, w1]))))))))))).exists
   have e0 : 0 < ε := e0
   obtain ⟨u, hu⟩ : ∃ u, u = (W₁ + ε) • (x 0 - x 6) + W₀ • (x 1 - x 6) + (ε * M) • (x 2 - x 6) := ⟨_, rfl⟩
   have v0 : ⟪x 0 - x 6, u⟫ = (W₁ + ε) * W₀ := by rw [hu, TipPiercing.comb, hW0, h01, h02]; ring
   have v1 : ⟪x 1 - x 6, u⟫ = W₀ * W₁ := by rw [hu, TipPiercing.comb, hW1, real_inner_comm, h01, h12]; ring
   have v2 : ⟪x 2 - x 6, u⟫ = ε * M * W₂ := by rw [hu, TipPiercing.comb, hW2, real_inner_comm (x 0 - x 6), h02, real_inner_comm (x 1 - x 6), h12]; ring
   refine hN (corners H hh (u := u) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
-  · rw [hu, TipPiercing.comb, H.nt2, e5, e6]; linarith [mul_pos e0 M0]
-  · rw [hu, TipPiercing.comb, H.nf2, h3']; linarith
+  · rw [hu, TipPiercing.comb, H.nt2, e5, e6]; linarith only [mul_pos e0 M0]
+  · rw [hu, TipPiercing.comb, H.nf2, h3']; linarith only [E8]
   · refine neg_of_mul_neg_right (a := q 0 0) ?_ q00.le
-    rw [hu, TipPiercing.comb, H.nf0, h1']; linarith [congrArg (· * (W₁ + ε)) d0]
+    rw [hu, TipPiercing.comb, H.nf0, h1']; linarith only [E4, congrArg (· * (W₁ + ε)) d0]
   · refine neg_of_mul_neg_right (a := q 1 1) ?_ q11.le
-    rw [hu, TipPiercing.comb, H.nf1, h2']; linarith [congrArg (· * W₀) d1]
-  · rw [hu, TipPiercing.comb, H.ng1]; linarith
-  · rw [hu, TipPiercing.comb, H.ng2]; linarith
-  · rw [v0, v1]; linarith [mul_pos e0 w0]
-  · rw [H.a0, comb', v0, v1, v2]; linarith
-  · rw [H.a0, comb', v0, v1, v2]; linarith
-  · rw [H.a2, comb', v0, v1, v2]; linarith
+    rw [hu, TipPiercing.comb, H.nf1, h2']; linarith only [E5, congrArg (· * W₀) d1]
+  · rw [hu, TipPiercing.comb, H.ng1]; linarith only [E7]
+  · rw [hu, TipPiercing.comb, H.ng2]; linarith only [E6]
+  · rw [v0, v1]; linarith only [mul_pos e0 w0]
+  · rw [H.a0, comb', v0, v1, v2]; linarith only [E1]
+  · rw [H.a0, comb', v0, v1, v2]; linarith only [E2]
+  · rw [H.a2, comb', v0, v1, v2]; linarith only [E3]
 
 /-- The altitude in the face with the edges `i` and `j`. -/
 theorem altitude (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) (hN : ¬ Opens x) (B : ∀ i l, i ≠ l → q i l < 1) {W : Fin 3 → ℝ}
@@ -399,7 +402,7 @@ theorem exception (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3, 4,
   have wj := length_pos H hW j
   have b0 : prod x g j i < 0 := by
     by_contra! k
-    linarith [mul_nonneg wj.le k]
+    linarith only [hg, wi, mul_nonneg wj.le k]
   constructor
   · refine altitude H hh hN B hperp hW hij.symm hik hjk ?_
     by_contra! k'
@@ -408,14 +411,14 @@ theorem exception (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3, 4,
       linarith [mul_nonneg wi.le k]
     have p := N.product_lt_one hij hjk hik (N.diag_lt_one hik.symm hij hjk.symm hs (B i k hik) (B j k hjk)) b1.le
     -- `W i < W j * r` and `W j < W i * s` with `r * s < 1`
-    linarith [mul_pos (neg_pos.2 b1) (neg_pos.2 hg), mul_pos wj (sub_pos.2 p)]
+    linarith only [k', mul_pos (neg_pos.2 b1) (neg_pos.2 hg), mul_pos wj (sub_pos.2 p)]
   · obtain ⟨cp, cs⟩ := piercing H hN hc
     have two := (lengths_general H B hN hc hperp hW hjk hik.symm hij.symm).1
     have r := N.row' hij.symm hik hjk
     have Rk := N.height k
     have ck : c k * (∑ m, q k m - 1) = q k k := by rw [hc]; exact div_mul_cancel₀ _ Rk.ne'
     rw [sum_three _ hij hjk hik] at ck Rk
-    have s1 : -prod x g j i * q k i < q k k := by linarith [mul_pos (N.pos k k) (sub_pos.2 (N.below j k hjk)), B k j hjk.symm]
+    have s1 : -prod x g j i * q k i < q k k := by linarith only [r, mul_pos (N.pos k k) (sub_pos.2 (N.below j k hjk)), B k j hjk.symm]
     have s2 : (1 - c k) * (q k i + q k j + q k k - 1) < q k i := by linarith [B k j hjk.symm]
     have s3 : W i * (1 - c k) < W j * c k := by
       refine lt_of_mul_lt_mul_right (a := q k i + q k j + q k k - 1) ?_ Rk.le
@@ -480,7 +483,8 @@ theorem inside (H : Solid x q t f g) {s : ℝ} (hs : 0 < s) (y1 : q 0 2 < 1) (z1
   refine ⟨hs, y0, y1, z0, z1, hC, hE, c2, ?_, ?_, ?_, ?_⟩
   · refine sub_pos.1 (lt_of_lt_of_eq (mul_pos p1 M0) ?_)
     linear_combination q 0 2 * g15 - q 2 2 * g13
-  · exact RightAngledTip.line32 (φ := ⟪f 0, x 0 - x 6⟫) (m := ⟪g 2, x 0 - x 6⟫) (n := ⟪g 2, x 1 - x 6⟫) (by linarith) (by linarith) n1 a0 hC p2 k0 (by linarith)
+  · exact RightAngledTip.line32 (φ := ⟪f 0, x 0 - x 6⟫) (m := ⟪g 2, x 0 - x 6⟫) (n := ⟪g 2, x 1 - x 6⟫) (by linarith only [d0])
+      (by linarith only [g23]) n1 a0 hC p2 k0 (by linarith only [g25])
   · -- the same with the first two coordinates exchanged, and `1 / s`
     have i := inv_mul_cancel₀ hs.ne'
     have it := inv_pos.2 hs
@@ -491,7 +495,7 @@ theorem inside (H : Solid x q t f g) {s : ℝ} (hs : 0 < s) (y1 : q 0 2 < 1) (z1
       refine (mul_pos it p2).trans_eq ?_
       linear_combination ⟪g 2, x 1 - x 6⟫ * i
     have h := RightAngledTip.line32 (t := s⁻¹) (φ := ⟪f 1, x 1 - x 6⟫) (m := ⟪g 2, x 1 - x 6⟫) (n := ⟪g 2, x 0 - x 6⟫) (a := q 1 1) (b := q 1 0) (y := q 1 2) (X := q 2 1) (Y := q 2 0) (Z := q 2 2)
-      (by linarith) (by linarith) m1 b1 hE' p2' (by linarith) (by linarith)
+      (by linarith only [d1]) (by linarith only [g24]) m1 b1 hE' p2' (by linarith only [k1]) (by linarith only [g25])
     have := mul_lt_mul_of_pos_left h hs
     linear_combination this + ((1 - q 1 2) * q 2 1 - q 1 1 * (1 - q 2 2)) * i
   · refine lt_of_lt_of_eq (mul_pos p0 M1) ?_
@@ -511,8 +515,9 @@ theorem six_first (H : Solid x q t f g) (h01 : ⟪x 0 - x 6, x 1 - x 6⟫ = 0) (
   have s0 : 0 < s := by rw [hs]; exact div_pos (mul_pos r0 (pow_pos (n 0 (by decide)) 2)) (pow_pos (n 1 (by decide)) 2)
   have hsum := sum_le H.toCap hN
   have p2 : 0 < 1 * ⟪g 2, x 0 - x 6⟫ + s * ⟪g 2, x 1 - x 6⟫ :=
-    N.top_pos (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide) y1 z1 (N.two (by decide) (by decide) (by decide) hsum) (by linarith) (by linarith)
-  have I := inside H s0 y1 z1 p0 p1 (by linarith) hC hE
+    N.top_pos (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide) y1 z1 (N.two (by decide) (by decide) (by decide) hsum)
+      (by linarith only [hC]) (by linarith only [hE])
+  have I := inside H s0 y1 z1 p0 p1 (by linarith only [p2]) hC hE
   have g2 := N.one (i := 1) (j := 0) (k := 2) (by decide) (by decide) (by decide) hsum
   have hq : Coordinates x q := fun l => by
     rw [Fin.sum_univ_three]
@@ -554,7 +559,7 @@ theorem _root_.MinimalityExtra.sixTestsForCoordinatesBelowOne : SixTestsForCoord
   have e : W j * t = r * W i := by rw [ht]; field_simp
   have := mul_pos wj v1
   rw [prod]
-  linarith [mul_pos wi (sub_pos.2 r1)]
+  linarith only [e, this, mul_pos wi (sub_pos.2 r1)]
 
 /-- The statement for positive products. -/
 theorem old_tests : SixTestsForRightAnglesAtTheTip := by

@@ -114,8 +114,8 @@ theorem exists_inner_coin {a : ℝ} (ha : 0 ≤ a) {u : ℝ³} (hu : ‖u‖ = 1
     rw [hr, Real.sq_sqrt (by rw [← hu2]; positivity), hu2]
   rcases (Real.sqrt_nonneg (1 - |u 2| ^ 2)).eq_or_lt with h0 | h0
   · rw [← hr] at h0
-    have h00 : u 0 = 0 := by nlinarith [sq_nonneg (u 0), sq_nonneg (u 1)]
-    have h01 : u 1 = 0 := by nlinarith [sq_nonneg (u 0), sq_nonneg (u 1)]
+    have h00 : u 0 = 0 := by nlinarith only [hr2, h0, sq_nonneg (u 1)]
+    have h01 : u 1 = 0 := by nlinarith only [hr2, h0, sq_nonneg (u 0)]
     refine ⟨!₂[0, 0, t], ⟨by simp, by simpa using ht⟩, ⟨by simp, by simpa using ht⟩, ?_⟩
     rw [Robust.inner3, ← h0, ← htu]; simp
   · rw [← hr] at h0
@@ -185,22 +185,22 @@ theorem coinIsNotRupert : CoinIsNotRupert := by
       rw [h2]; field_simp; rw [hr2]
     have h4 : √(1 - s ^ 2) + a * s ≤ √(1 + a ^ 2) := by
       refine Real.le_sqrt_of_sq_le ?_
-      have h5 : √(1 - s ^ 2) ^ 2 = 1 - s ^ 2 := Real.sq_sqrt (by nlinarith)
-      nlinarith [sq_nonneg (a * √(1 - s ^ 2) - s)]
+      have h5 : √(1 - s ^ 2) ^ 2 = 1 - s ^ 2 := Real.sq_sqrt (by nlinarith only [hs, hs1])
+      nlinarith only [h5, sq_nonneg (a * √(1 - s ^ 2) - s)]
     simp only [h3]; linarith
   · intro s hs hs1
     have h2 : s ^ 2 * (1 + a ^ 2) ≤ a ^ 2 := by
       have := pow_le_pow_left₀ hs hs1 2
       rw [div_pow, hr2, le_div_iff₀ h1] at this; exact this
-    have hs2 : 0 ≤ 1 - s ^ 2 := by nlinarith [sq_nonneg (a * s), sq_nonneg a]
+    have hs2 : 0 ≤ 1 - s ^ 2 := by nlinarith only [h2, sq_nonneg a]
     have h3 : s ≤ a * √(1 - s ^ 2) := by
       refine abs_le_of_sq_le_sq' ?_ (by positivity) |>.2
       rw [mul_pow, Real.sq_sqrt hs2]; linarith
     have h4 : 1 ≤ √(1 - s ^ 2) + a * s := by
       have h5 : √(1 - s ^ 2) ^ 2 = 1 - s ^ 2 := Real.sq_sqrt hs2
       have h6 := Real.sqrt_nonneg (1 - s ^ 2)
-      have h7 : √(1 - s ^ 2) ≤ 1 := Real.sqrt_le_one.2 (by nlinarith)
-      nlinarith [mul_le_mul_of_nonneg_left h3 hs, mul_nonneg ha hs, mul_nonneg h6 (mul_nonneg ha hs)]
+      have h7 : √(1 - s ^ 2) ≤ 1 := Real.sqrt_le_one.2 (by nlinarith only [])
+      nlinarith only [h5, h6, mul_le_mul_of_nonneg_left h3 hs, mul_nonneg ha hs]
     simp only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, sub_zero, Real.sqrt_one, mul_zero, add_zero]
     linarith
 

@@ -302,24 +302,24 @@ theorem no_peak_lower (hd0 : 0 < hd) (Dx : Dom x) (Dy' : Dom y') (h0 : 0 < y.1) 
   obtain ⟨z1, z2, z3⟩ := y'
   simp only [Side, br, sec, Dom, dep] at *
   subst hy
-  have hx2 : x2 = 0 := by nlinarith [a1.1, Dx.2.1]
+  have hx2 : x2 = 0 := by nlinarith only [h1, a1.1, Dx.2.1]
   subst hx2
-  have hz2 : z2 = 0 := by nlinarith [p2.1, Dy'.2.1]
+  have hz2 : z2 = 0 := by nlinarith only [h0, p2.1, Dy'.2.1]
   subst hz2
   have e1 : y1 ≤ x1 := by linarith [b1.1]
   have e2 : z1 ≤ y1 := by linarith [b2.1]
   have e1' : y1 < x1 := by
     refine lt_of_le_of_ne e1 fun e => ?_
     subst e
-    have : 0 < y3 - x3 := by nlinarith
+    have : 0 < y3 - x3 := by nlinarith only [hd0, l1]
     have := p1.2 (by ring)
-    nlinarith
+    nlinarith only [hd0, h0, l1, this]
   have e2' : z1 < y1 := by
     refine lt_of_le_of_ne e2 fun e => ?_
     subst e
-    have : 0 < y3 - z3 := by nlinarith
+    have : 0 < y3 - z3 := by nlinarith only [hd0, l2]
     have := a2.2 (by ring)
-    nlinarith
+    nlinarith only [hd0, h1, l2, this]
   have h := s.2 (by ring)
   have k1 : (y1 - x1) * (z3 - x3) - (y3 - x3) * (z1 - x1) ≤ 0 := by linarith
   have k2 := mul_le_mul_of_nonneg_right k1 hd0.le
@@ -338,15 +338,15 @@ theorem upper_right (hd0 : 0 < hd) (Dy' : Dom y') (hy : y.1 = 0) (h1 : y.2.1 < 1
   obtain ⟨z1, z2, z3⟩ := y'
   simp only [Side, br, sec, Dom, dep] at *
   subst hy hz
-  have hz1 : z1 = 0 := by nlinarith [b2.1, Dy'.1]
+  have hz1 : z1 = 0 := by nlinarith only [h1, b2.1, Dy'.1]
   subst hz1
   have e : y2 ≤ z2 := by linarith [a2.1]
   have e' : y2 < z2 := by
     refine lt_of_le_of_ne e fun e => ?_
     subst e
-    have : 0 < y3 - z3 := by nlinarith
+    have : 0 < y3 - z3 := by nlinarith only [hd0, l]
     have := b2.2 (by ring)
-    nlinarith
+    nlinarith only [hd0, h1, l, this]
   have h := s.2 (by ring)
   have k1 : (z2 - y2) * (x3 - y3) - (z3 - y3) * (x2 - y2) ≤ 0 := by linarith
   have k2 := mul_le_mul_of_nonneg_right k1 hd0.le
@@ -365,15 +365,15 @@ theorem upper_left (hd0 : 0 < hd) (Dx : Dom x) (hy : y.1 = 0) (h0 : 0 < y.2.1)
   obtain ⟨x1, x2, x3⟩ := x
   simp only [Side, br, sec, Dom, dep] at *
   subst hy hz
-  have hx1 : x1 = 0 := by nlinarith [p1.1, Dx.1]
+  have hx1 : x1 = 0 := by nlinarith only [h0, p1.1, Dx.1]
   subst hx1
   have e : x2 ≤ y2 := by linarith [a1.1]
   have e' : x2 < y2 := by
     refine lt_of_le_of_ne e fun e => ?_
     subst e
-    have : 0 < y3 - x3 := by nlinarith
+    have : 0 < y3 - x3 := by nlinarith only [hd0, l]
     have := p1.2 (by ring)
-    nlinarith
+    nlinarith only [hd0, h0, l, this]
   have h := s.2 (by ring)
   have k1 : (y2 - x2) * (z3 - x3) - (y3 - x3) * (z2 - x2) ≤ 0 := by linarith
   have k2 := mul_le_mul_of_nonneg_right k1 hd0.le
@@ -389,12 +389,12 @@ theorem no_peak_a (hAB : hA < hB) (Dx : Dom x) (b1 : Side x (1, 0, 0) (0, 1, 0))
   obtain ⟨x1, x2, x3⟩ := x
   simp only [Side, br, sec, Dom, dep] at *
   obtain ⟨d1, d2, d3, d4⟩ := Dx
-  have e : x1 = 1 - x2 := by nlinarith [b1.1]
+  have e : x1 = 1 - x2 := by linarith only [d3, b1.1]
   subst e
   have h := b1.2 (by ring)
   have h3 : x3 = 0 := le_antisymm (by linarith) (d4 (by ring))
   subst h3
-  nlinarith
+  nlinarith only [hAB, d2]
 
 /-- A point over the inside of the triangle, or above the inside of `ab`, or above `a`, is not on the rim. -/
 theorem hidden (Dy : Dom y) (Dy' : Dom y') (hne : y ≠ y') (hy : 0 < y.1)
@@ -410,9 +410,9 @@ theorem hidden (Dy : Dom y) (Dy' : Dom y') (hne : y ≠ y') (hy : 0 < y.1)
     rintro rfl rfl
     have hp := p.2 (by ring)
     have hb := b.2 (by ring)
-    have q1 : 0 < 2 * z2 + z1 := by linarith
+    have q1 : 0 < 2 * z2 + z1 := by linarith only [d2', hy]
     have q2 : 0 < 2 * (1 - z2) - z1 := by linarith
-    have r1 : (z3 - y3) * (2 * z2 + z1) ≤ 0 := by linarith
+    have r1 : (z3 - y3) * (2 * z2 + z1) ≤ 0 := by linarith only [hp]
     have r2 : 0 ≤ (z3 - y3) * (2 * (1 - z2) - z1) := by linarith
     have s1 := nonpos_of_mul_nonpos_left r1 q1
     have s2 := nonneg_of_mul_nonneg_left r2 q2
@@ -431,7 +431,7 @@ theorem hidden (Dy : Dom y) (Dy' : Dom y') (hne : y ≠ y') (hy : 0 < y.1)
     have t3 : (1 - y1 - y2) * ((z1 - y1) * (0 - y2) - (z2 - y2) * (0 - y1)) ≤ 0 :=
       mul_nonpos_of_nonneg_of_nonpos (by linarith) hp
     have u1 : y1 * ((z1 - y1) * (0 - y2) - (z2 - y2) * (1 - y1)) = 0 := by linarith
-    have u2 : y2 * ((z1 - y1) * (1 - y2) - (z2 - y2) * (0 - y1)) = 0 := by linarith
+    have u2 : y2 * ((z1 - y1) * (1 - y2) - (z2 - y2) * (0 - y1)) = 0 := by linarith only [t1, t2, t3]
     have u3 : (1 - y1 - y2) * ((z1 - y1) * (0 - y2) - (z2 - y2) * (0 - y1)) = 0 := by linarith
     have v1 := (mul_eq_zero.1 u1).resolve_left hy.ne'
     have v2 := (mul_eq_zero.1 u2).resolve_left hy2'.ne'
@@ -454,7 +454,7 @@ theorem hidden (Dy : Dom y) (Dy' : Dom y') (hne : y ≠ y') (hy : 0 < y.1)
         have hz2 : z2 = 0 := le_antisymm (by linarith) d2'
         subst hz2
         have q' := q (by ring)
-        nlinarith
+        nlinarith only [hy3, d3', q']
     obtain rfl : z1 = 1 - z2 := by linarith
     have qa := a.2 (by ring)
     have qb := b.2 (by ring)

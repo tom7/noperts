@@ -76,7 +76,7 @@ theorem dtm_ne (h : Sym g p) (h0 : -(1 / 2) < g) (h1 : g < 1) : dtm p ≠ 0 := b
   intro h2
   have := dtm_sq h
   rw [h2] at this
-  have : 0 < (1 - g) ^ 2 * (1 + 2 * g) := mul_pos (pow_pos (by linarith) 2) (by linarith)
+  have : 0 < (1 - g) ^ 2 * (1 + 2 * g) := mul_pos (pow_pos (by linarith only [h1]) 2) (by linarith only [h0])
   linarith
 
 theorem exists_comb (h : Sym g p) (h0 : -(1 / 2) < g) (h1 : g < 1) (u : ℝ³) : ∃ c, u = comb p c := by
@@ -135,7 +135,7 @@ theorem exists_height {b c d y : Fin 3 → ℝ} (h : dt (cr b c) d ≠ 0) (hy : 
 theorem rigidAt_of_loaded (h : Sym g p) (h0 : -(1 / 2) < g) (h1 : g < 1) {x z : ℝ} {u : Fin 3 → ℝ} (hu : comb p u ≠ 0) (H : Loaded x z g u) :
     RigidAt (pts x z p) (comb p u) := by
   obtain ⟨I, f, f1, f2, f3, f4, a, ha, b, hb, c, hc, d, hd, hv⟩ := H
-  have κ : 0 < (1 - g) * (1 + 2 * g) := mul_pos (by linarith) (by linarith)
+  have κ : 0 < (1 - g) * (1 + 2 * g) := mul_pos (by linarith only [h1]) (by linarith only [h0])
   refine TriakisTetrahedron.rigidAt_of_forces I (fun i => comb p (cog g (f i))) (fun i hi => ?_) (fun i hi j hj => ?_) ?_ ?_ ?_
   · rw [inner_cog h, f1 i hi, mul_zero]
   · rw [pts, pts, inner_cog h, inner_cog h]; exact mul_lt_mul_of_pos_left (f2 i hi j hj) κ
@@ -182,20 +182,20 @@ variable {x z : ℝ}
 
 theorem Rough.r_bd (R : Rough x z g) : -(2 / 5) < -(z + 2 * x * g - g) ∧ -(z + 2 * x * g - g) < -(1 / 10) := by
   obtain ⟨a, b, c, d, e, f⟩ := R
-  have h1 : 0 < (2 * x - 1) * (g + 1 / 20) := mul_pos (by linarith) (by linarith)
-  have h2 : 0 ≤ (2 * x - 1) * -g := mul_nonneg (by linarith) (by linarith)
+  have h1 : 0 < (2 * x - 1) * (g + 1 / 20) := mul_pos (by linarith only [a, c, d]) (by linarith only [e])
+  have h2 : 0 ≤ (2 * x - 1) * -g := mul_nonneg (by linarith only [a, c, d]) (by linarith only [f])
   constructor <;> linarith
 
 /-- The forces at `p 1`, `p 2` and the vertex opposite to `p 0` are strict. -/
 theorem edge_strict (R : Rough x z g) {s r : ℝ} (s0 : 0 < s) (r0 : -(2 / 5) < r) (r1 : r < 0) :
     ∀ i ∈ ({1, 2, 3} : Finset (Fin 7)), ∀ j, j ≠ i → dt (edgeForce s r i) (vt x z j) < dt (edgeForce s r i) (vt x z i) := by
   obtain ⟨a, b, c, d, -, -⟩ := R
-  have a1 : 0 < (2 * x - 1) * s := mul_pos (by linarith) s0
-  have a2 : 0 < (x - z) * s := mul_pos (by linarith) s0
-  have a3 : 0 < x * s := mul_pos (by linarith) s0
+  have a1 : 0 < (2 * x - 1) * s := mul_pos (by linarith only [r0, r1, a]) s0
+  have a2 : 0 < (x - z) * s := mul_pos (by linarith only [r0, r1, a, d]) s0
+  have a3 : 0 < x * s := mul_pos (by linarith only [r0, r1, a]) s0
   have a4 : 0 < x * (r + 2 / 5) := mul_pos (by linarith) (by linarith)
-  have a5 : 0 < z * s := mul_pos (by linarith) s0
-  have a6 : 0 < z * (r + 2 / 5) := mul_pos (by linarith) (by linarith)
+  have a5 : 0 < z * s := mul_pos (by linarith only [r0, r1, c]) s0
+  have a6 : 0 < z * (r + 2 / 5) := mul_pos (by linarith only [r0, r1, c]) (by linarith only [r0])
   intro i hi j hj
   simp only [mem_insert, mem_singleton] at hi
   rcases hi with rfl | rfl | rfl <;> fin_cases j <;> first
@@ -206,8 +206,8 @@ theorem edge_strict (R : Rough x z g) {s r : ℝ} (s0 : 0 < s) (r0 : -(2 / 5) < 
 /-- The force at the double point. -/
 theorem edge_double (R : Rough x z g) {s r : ℝ} (r1 : r < 0) (j : Fin 7) (h0 : j ≠ 0) (h6 : j ≠ 6) : dt (edgeForce s r 0) (vt x z j) < 0 := by
   obtain ⟨a, b, c, d, -, -⟩ := R
-  have a1 : 0 < x * -r := mul_pos (by linarith) (by linarith)
-  have a2 : 0 < z * -r := mul_pos (by linarith) (by linarith)
+  have a1 : 0 < x * -r := mul_pos (by linarith only [a, c, d]) (by linarith only [r1])
+  have a2 : 0 < z * -r := mul_pos (by linarith only [c, d]) (by linarith only [r1])
   fin_cases j <;> first
     | exact absurd rfl h0
     | exact absurd rfl h6
@@ -230,7 +230,7 @@ theorem rigidAt_edge (h : Sym g p) (R : Rough x z g) (hg : g < 0) : RigidAt (pts
   have R' := R
   obtain ⟨a, b, c, d, e, f⟩ := R'
   obtain ⟨r0, r1⟩ := R.r_bd
-  have κ : 0 < (1 - g) * (1 + 2 * g) := mul_pos (by linarith) (by linarith)
+  have κ : 0 < (1 - g) * (1 + 2 * g) := mul_pos (by linarith only [hg, e]) (by linarith only [hg, e])
   obtain ⟨r, hr⟩ : ∃ r, r = -(z + 2 * x * g - g) := ⟨_, rfl⟩
   rw [← hr] at r0 r1
   have orth : ∀ s i, ⟪comb p (cog g (edgeForce s r i)), comb p ![1, 0, 0]⟫ = 0 := by
@@ -244,7 +244,7 @@ theorem rigidAt_edge (h : Sym g p) (R : Rough x z g) (hg : g < 0) : RigidAt (pts
     have s0 : 0 < s := by rcases hk with ⟨-, rfl⟩ | ⟨-, rfl⟩ <;> linarith
     have st := fun i (hi : i ∈ ({1, 2, 3} : Finset (Fin 7))) => TriakisTetrahedron.still_of_extreme hcon (orth s i) (i := i) fun j hj => by
       rw [pts, pts, inner_cog h, inner_cog h]
-      exact mul_lt_mul_of_pos_left (edge_strict R s0 r0 (by linarith) i hi j hj) κ
+      exact mul_lt_mul_of_pos_left (edge_strict R s0 r0 (by linarith only [hg, e, r1]) i hi j hj) κ
     have w := work_zero (v := pts x z p) (F := fun i => comb p (cog g (edgeForce s r i))) (I := {k, 1, 2, 3}) (ω := ω) (τ := τ)
       (by rw [comb_sum, cog_sum, edge_sum s r (hk.imp And.left And.left)]; simp [comb, cog])
       (by simp only [pts, cross_comb]; rw [dual_sum, edge_torque hk hr]; simp [dual])
@@ -258,13 +258,13 @@ theorem rigidAt_edge (h : Sym g p) (R : Rough x z g) (hg : g < 0) : RigidAt (pts
       have : (1 - g) * dt (vt x z 3 - vt x z 1) ![1, 0, 0] + g * (((vt x z 3 - vt x z 1) 0 + (vt x z 3 - vt x z 1) 1 + (vt x z 3 - vt x z 1) 2) *
           ((![1, 0, 0] : Fin 3 → ℝ) 0 + (![1, 0, 0] : Fin 3 → ℝ) 1 + (![1, 0, 0] : Fin 3 → ℝ) 2)) = -r := by
         rw [hr]; simp [dt, vt]; ring
-      rw [this]; linarith
+      rw [this]; linarith only [hg, e, r1]
     · have h1 := inner_dual p (cr (vt x z 3 - vt x z 1) (vt x z 2 - vt x z 1)) ![0, -1, 0]
       rw [← cross_comb, comb_sub, comb_sub] at h1
       change ⟪cross (pts x z p 3 - pts x z p 1) (pts x z p 2 - pts x z p 1), _⟫ = _ at h1
       rw [h0, inner_zero_left] at h1
-      refine mul_ne_zero (dtm_ne h (by linarith) (by linarith)) ?_ h1.symm
-      simp [dt, cr, vt]; linarith
+      refine mul_ne_zero (dtm_ne h (by linarith only [hg, e]) (by linarith only [hg, e])) ?_ h1.symm
+      simp [dt, cr, vt]; linarith only [hg, c, e]
   -- one of the two vertices does not move outward
   obtain ⟨k, k1, k2⟩ := hcon _ (orth 0 0)
   have hk : k = 0 ∨ k = 6 := by
@@ -272,10 +272,10 @@ theorem rigidAt_edge (h : Sym g p) (R : Rough x z g) (hg : g < 0) : RigidAt (pts
     push Not at h06
     have h1 := k1 6
     rw [pts, pts, inner_cog h, inner_cog h] at h1
-    have h2 := mul_neg_of_pos_of_neg κ (edge_double (s := 0) R (by linarith : r < 0) k h06.1 h06.2)
+    have h2 := mul_neg_of_pos_of_neg κ (edge_double (s := 0) R (by linarith only [hg, e, r1] : r < 0) k h06.1 h06.2)
     have h3 : dt (edgeForce 0 r 0) (vt x z 6) = 0 := by simp [dt, vt]
     rw [h3] at h1
-    linarith
+    linarith only [h1, h2]
   rcases hk with rfl | rfl
   · exact key (1 - g) 0 (Or.inl ⟨rfl, rfl⟩) k2
   · exact key (-g) 6 (Or.inr ⟨rfl, rfl⟩) k2
@@ -360,7 +360,7 @@ theorem rigidAt_perm {u : ℝ³} (π : Equiv.Perm (Fin 3)) (h : RigidAt (cap x z
 theorem rigidAt_of_systems (h : Sym g p) (R : Rough x z g) (hg : g < 0) (h2 : 1 / 2 < x - z) (hW : 14 * z < 9 * (2 * x - 1)) (S : SystemsAt (Loaded x z g) x z) {u : ℝ³}
     (hu : u ≠ 0) (hM : ¬ MirrorNormal p u) : RigidAt (cap x z p) u := by
   have g0 : -(1 / 2) < g := by linarith [R.g0]
-  have g1 : g < 1 := by linarith [R.g1]
+  have g1 : g < 1 := by linarith only [hg, g0]
   -- for coefficients in decreasing order with a sum `≥ 0`
   have key : ∀ c : Fin 3 → ℝ, comb p c ≠ 0 → ¬ MirrorNormal p (comb p c) → 0 ≤ c 0 + c 1 + c 2 → RigidAt (cap x z p) (comb p c) := by
     intro c hc hcM hsum
@@ -375,7 +375,8 @@ theorem rigidAt_of_systems (h : Sym g p) (R : Rough x z g) (hg : g < 0) (h2 : 1 
       rw [← Fin.sum_univ_three fun i => c (π i), Equiv.sum_comp π c, Fin.sum_univ_three]
     have e : c ∘ π = ((c 0 + c 1 + c 2) / 3) • ![1, 1, 1] + ((c (π 0) - c (π 1)) / 3) • ![2, -1, -1] + ((c (π 1) - c (π 2)) / 3) • ![1, 1, -2] := by
       rw [← hs]; ext i; fin_cases i <;> simp <;> ring
-    have T' := T _ _ _ (by linarith : 0 ≤ (c 0 + c 1 + c 2) / 3) (by linarith : 0 ≤ (c (π 0) - c (π 1)) / 3) (by linarith : 0 ≤ (c (π 1) - c (π 2)) / 3)
+    have T' := T _ _ _ (by linarith only [hsum] : 0 ≤ (c 0 + c 1 + c 2) / 3) (by linarith only [s1] : 0 ≤ (c (π 0) - c (π 1)) / 3)
+      (by linarith only [s2] : 0 ≤ (c (π 1) - c (π 2)) / 3)
     rw [← e] at T'
     rcases T' with h3 | ⟨k, h3⟩ | ⟨k, h3⟩ | h3
     · exact absurd (by rw [h3]; simp [comb]) hc

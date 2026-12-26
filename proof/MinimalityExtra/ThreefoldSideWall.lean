@@ -308,7 +308,7 @@ theorem tri_of_cells {T : Simplex} {μ : Tet → List Tet} (ok : ∀ C ∈ sideC
     (NB : On2 G ![1, 0, -1] ![x + z, 0, x - 1]) : Tri G ![1, 1, 1] ![2, -1, -1] ![1, 1, -2] := by
   obtain ⟨x0, x1, z0, z1, g0, g1⟩ := id h.2.1
   have hz : 0 < z := by linarith
-  have hW' : 14 * z < 9 * (2 * x - 1) := by linarith
+  have hW' : 14 * z < 9 * (2 * x - 1) := by linarith only [hxz, hz]
   have AC : On2 G ![1, 0, 0] ![x, z, x - 1] := by
     rw [atA x z, atC x z]; exact (On2.mono hL (on02_le (C := sideABC.sub μ) (ok _ (by simp [sideCells])) (show (true, false, true) ∈ sideABC.faces by decide) h))
   have BC : On2 G ![x + z, 0, x - 1] ![x, z, x - 1] := by
@@ -391,19 +391,20 @@ theorem tri_of_cells {T : Simplex} {μ : Tet → List Tet} (ok : ∀ C ∈ sideC
     rw [atK x z, atU x z]; exact (On2.mono hL (on12_le (C := sideWKU.sub μ) (ok _ (by simp [sideCells])) (show (false, true, true) ∈ sideWKU.faces by decide) h))
   have WKU : On3 G ![14, 9, 0] ![1, 1, 0] ![2 * x - 1, 2 * x - 1, 2 * z] := by
     rw [atW x z, atK x z, atU x z]; exact (On3.mono hL (on3_le (C := sideWKU.sub μ) (ok _ (by simp [sideCells])) (show (true, true, true) ∈ sideWKU.faces by decide) h))
-  have eH : ![2 * x - 1 - z, z, z] = z • (![1, 1, 1] : Fin 3 → ℝ) := by ext i; fin_cases i <;> simp; linarith
-  have eU : ![2 * x - 1, 2 * x - 1, 2 * z] = (2 * z) • (![1, 1, 1] : Fin 3 → ℝ) := by ext i; fin_cases i <;> simp <;> linarith
+  have eH : ![2 * x - 1 - z, z, z] = z • (![1, 1, 1] : Fin 3 → ℝ) := by ext i; fin_cases i <;> simp; linarith only [hxz]
+  have eU : ![2 * x - 1, 2 * x - 1, 2 * z] = (2 * z) • (![1, 1, 1] : Fin 3 → ℝ) := by ext i; fin_cases i <;> simp <;> linarith only [hxz]
   rw [eH] at AH AHZ HW HZW
   rw [eU] at KU WKU
-  have hO : On1 G ![1, 1, 1] := fun l hl => by simpa using hseg l 0 hl.le le_rfl (by linarith)
-  have hZ : On1 G ![2 * x - 1, z, 0] := fun m hm => by simpa using hseg 0 m le_rfl hm.le (by linarith)
-  have OZ : On2 G ![1, 1, 1] ![2 * x - 1, z, 0] := fun l m hl hm => hseg l m hl.le hm.le (by linarith)
+  have hO : On1 G ![1, 1, 1] := fun l hl => by simpa using hseg l 0 hl.le le_rfl (by linarith only [hl])
+  have hZ : On1 G ![2 * x - 1, z, 0] := fun m hm => by simpa using hseg 0 m le_rfl hm.le (by linarith only [hm])
+  have OZ : On2 G ![1, 1, 1] ![2 * x - 1, z, 0] := fun l m hl hm => hseg l m hl.le hm.le (by linarith only [hl, hm])
   have KZ : On2 G ![1, 1, 0] ![2 * x - 1, z, 0] := by
-    refine On2.join (D := ![14, 9, 0]) (s := 2 * x - 1 - z) (a := 9 * (2 * x - 1) - 14 * z) (b := 5) (by linarith) (by linarith) (by norm_num) ?_ hW WK.swap ZW.swap
+    refine On2.join (D := ![14, 9, 0]) (s := 2 * x - 1 - z) (a := 9 * (2 * x - 1) - 14 * z) (b := 5) (by linarith only [hxz, hz])
+      (by linarith only [hxz, hz]) (by norm_num) ?_ hW WK.swap ZW.swap
     ext i; fin_cases i <;> simp <;> ring
-  exact cover_side hz (by linarith) hxz hW' rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl
+  exact cover_side hz (by linarith only [hxz, z1, hz]) hxz hW' rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl rfl
     (tri_of_on h0 hA hO hZ (AH.unscale hz) OZ AZ (On3.unscale hz AHZ.rot.rot).rot) (tri_of_on h0 hO hZ hW OZ ZW (HW.swap.unscale hz).swap (On3.unscale hz HZW.rot).rot.rot)
-    (tri_of_on h0 hW hK hO WK (KU.unscale (by linarith)) (HW.swap.unscale hz) (On3.unscale (by linarith) WKU))
+    (tri_of_on h0 hW hK hO WK (KU.unscale (by linarith only [hz])) (HW.swap.unscale hz) (On3.unscale (by linarith only [hz]) WKU))
     (tri_of_on h0 hB hN hC NB.swap NC BC BNC) (tri_of_on h0 hA hB hC AB BC AC ABC) (tri_of_on h0 hA hC hZ AC CZ AZ ACZ)
     (tri_of_on h0 hN hR hM NR RM NM NRM) (tri_of_on h0 hN hM hC NM MC NC NMC) (tri_of_on h0 hM hK hZ MK KZ MZ MKZ) (tri_of_on h0 hM hZ hC MZ CZ.swap MC MZC)
     (tri_of_on h0 hP hQ hN PQ QN PN PQN) (tri_of_on h0 hP hN hB PN NB PB PNB) (tri_of_on h0 hA hP hB AP PB AB APB)
@@ -441,7 +442,8 @@ theorem of_tri (hp : Sym g p) (g0 : -(1 / 2) < g) (g1 : g < 1) {P : ℝ³ → Pr
       rw [← Fin.sum_univ_three fun i => c (π i), Equiv.sum_comp π c, Fin.sum_univ_three]
     have e : c ∘ π = ((c 0 + c 1 + c 2) / 3) • ![1, 1, 1] + ((c (π 0) - c (π 1)) / 3) • ![2, -1, -1] + ((c (π 1) - c (π 2)) / 3) • ![1, 1, -2] := by
       rw [← hs]; ext i; fin_cases i <;> simp <;> ring
-    have T' := T π _ _ _ (by linarith : 0 ≤ (c 0 + c 1 + c 2) / 3) (by linarith : 0 ≤ (c (π 0) - c (π 1)) / 3) (by linarith : 0 ≤ (c (π 1) - c (π 2)) / 3)
+    have T' := T π _ _ _ (by linarith only [hsum] : 0 ≤ (c 0 + c 1 + c 2) / 3) (by linarith only [s1] : 0 ≤ (c (π 0) - c (π 1)) / 3)
+      (by linarith : 0 ≤ (c (π 1) - c (π 2)) / 3)
     rw [← e, comb_perm] at T'
     exact T' hc
   obtain ⟨c, rfl⟩ := exists_comb hp g0 g1 u
@@ -458,17 +460,19 @@ theorem rigidWithSides_seg (hp : Sym g p) (R : Rough x z g) (hxz : x - z = 1 / 2
   obtain ⟨x0, x1, z0, z1, g0, g1⟩ := R
   rcases hm.eq_or_lt with rfl | hm
   · rw [zero_smul, add_zero, comb_smul]
-    exact rigidWithSides_smul (rigidWithSides_axis hp (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)) _
-  · obtain rfl : x = z + 1 / 2 := by linarith
-    have hm' : 0 < m * z := mul_pos hm (by linarith)
+    exact rigidWithSides_smul (rigidWithSides_axis hp (by linarith) (by linarith only [z0, z1, g1]) (by linarith only [z0, z1])
+      (by linarith) (by linarith) (by linarith only [hxz, z0, z1])) _
+  · obtain rfl : x = z + 1 / 2 := by linarith only [hxz]
+    have hm' : 0 < m * z := mul_pos hm (by linarith only [z0, z1])
     have e : l • ![1, 1, 1] + m • ![2 * (z + 1 / 2) - 1, z, 0] = ![l + 2 * (m * z), l + m * z, l] := by
       ext i; fin_cases i <;> simp; ring
     rw [e]
-    refine rigidWithSides_segment hp (by linarith) (by linarith) (by linarith) (by linarith) hl hm' ?_
-    have a1 : 0 ≤ l * (z * (1 + 2 * g)) := mul_nonneg hl (mul_nonneg (by linarith) (by linarith))
-    have a2 : 1 / 5 * (9 / 10) < z * (1 + 2 * g) := mul_lt_mul'' z0 (by linarith) (by norm_num) (by norm_num)
+    refine rigidWithSides_segment hp (by linarith only [z0, z1, g0]) (by linarith only [z0, z1, g1]) (by linarith only [z0, z1])
+      (by linarith only [z0, z1]) hl hm' ?_
+    have a1 : 0 ≤ l * (z * (1 + 2 * g)) := mul_nonneg hl (mul_nonneg (by linarith only [z0, z1]) (by linarith))
+    have a2 : 1 / 5 * (9 / 10) < z * (1 + 2 * g) := mul_lt_mul'' z0 (by linarith only [g0]) (by norm_num) (by norm_num)
     have a3 : 0 < m * z * (18 * (z * (1 + 2 * g)) - 3 * (1 - g)) := mul_pos hm' (by linarith)
-    unfold segK; linarith
+    unfold segK; linarith only [a1, a3]
 
 /-- If the view is not the normal of a mirror, it is not parallel to a side. -/
 theorem side_ne {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) (hp : Sym g p) (g1 : g < 1) (hM : ¬ MirrorNormal p (view R)) (i j : Fin 3) (hij : i ≠ j) :
@@ -495,8 +499,9 @@ theorem no_limit_side (hp : Sym g p) (R' : Rough x z g) (hxz : x - z = 1 / 2) {R
     (h : RigidWithSides x z p (view R)) {Ri Ro : ℕ → Matrix (Fin 3) (Fin 3) ℝ} {o : ℕ → ℝ²} (hRi : ∀ k, Ri k ∈ SO3) (hRo : ∀ k, Ro k ∈ SO3)
     (lRi : Tendsto Ri atTop (𝓝 R)) (lRo : Tendsto Ro atTop (𝓝 R)) (hP : ∀ k, Pass (cap x z p) (Ri k) (o k) (Ro k)) : False := by
   obtain ⟨x0, x1, z0, z1, g0, g1⟩ := R'
-  exact h.no_limit_of_sym (by linarith) (by linarith) (by linarith) (by linarith) hxz.ge hp tendsto_const_nhds tendsto_const_nhds tendsto_const_nhds
-    (fun _ => tendsto_const_nhds) (fun _ => hp) (fun _ => hxz.ge) hR (side_ne hR hp (by linarith) hM) hRi hRo lRi lRo hP
+  exact h.no_limit_of_sym (by linarith only [z0, z1, g0]) (by linarith only [z0, z1, g1]) (by linarith only [hxz, z0, z1])
+    (by linarith only [z0, z1]) hxz.ge hp tendsto_const_nhds tendsto_const_nhds tendsto_const_nhds
+    (fun _ => tendsto_const_nhds) (fun _ => hp) (fun _ => hxz.ge) hR (side_ne hR hp (by linarith only [z0, z1, g1]) hM) hRi hRo lRi lRo hP
 
 /-! ### The face -/
 
@@ -548,10 +553,11 @@ theorem not_isLocallyRupert_face (h : InFace x z g) (hp : Sym g p) {s : ℝ} (hs
     ¬ IsLocallyRupert (Finset.univ.image fun i => a + s • cap x z p i) := by
   obtain ⟨h', hxz, hg⟩ := h.good
   obtain ⟨x0, x1, z0, z1, g0, -⟩ := id h'.2.1
-  have h1 : 0 < (g + 1 / 20) * z := mul_pos (by linarith) (by linarith)
-  have h2 : 0 < (g + 1 / 20) * (2 * x - 1) := mul_pos (by linarith) (by linarith)
-  exact not_isLocallyRupert_of_limits (by linarith) (by linarith) (by linarith) (by linarith) (abs_lt.2 ⟨by linarith, by linarith⟩)
-    (Or.inr ⟨hg, by linarith, by linarith, by linarith⟩) hp
+  have h1 : 0 < (g + 1 / 20) * z := mul_pos (by linarith only [g0]) (by linarith only [hxz, hg, x0, g0])
+  have h2 : 0 < (g + 1 / 20) * (2 * x - 1) := mul_pos (by linarith only [g0]) (by linarith only [hg, x0, g0])
+  exact not_isLocallyRupert_of_limits (by linarith only [hxz, hg, x0, g0]) (by linarith) (by linarith only [hxz, hg, z1, g0])
+    (by linarith only [hxz, hg, x0, g0]) (abs_lt.2 ⟨by linarith only [hg, g0], by linarith only [hg, g0]⟩)
+    (Or.inr ⟨hg, by linarith only [hg, x0, g0], by linarith, by linarith⟩) hp
     (fun R hR hM Ri Ro o hRi hRo lRi lRo hP => no_limit_side hp h'.2.1 hxz hR hM ((rigidWithSides_face h hp (view_ne hR)).resolve_right hM) hRi hRo lRi lRo hP) hs a
 
 /-- The same in rational coordinates. -/
@@ -612,13 +618,16 @@ theorem rigidWithSides_edge (h : InEdge x z) (hp : Sym 0 p) {u : ℝ³} (hu : u 
           exact (rigidAt_perm π (rigidAt_cap ((rigidAt_of_loaded hq g0 g1 hne (arc_loaded_le (hE.box h4 t1))).smul k))).withSides
     refine tri_of_cells edge_ok h hxz hL (fun h0 => absurd (by simp [comb]) h0) (fun l m hl hm hlm _ => Or.inl (rigidWithSides_perm π (rigidWithSides_seg hq h.2.1 hxz hl hm hlm)))
       (fun l _ => arc _ ⟨l, 0, le_rfl, zero_le_one, by simp⟩) (fun l _ => arc _ ⟨l, 1, zero_le_one, le_rfl, rfl⟩) (fun l hl => ?_) (fun l m hl hm => ?_) (fun l m hl hm => ?_)
-    · have := onArc_of (a := l * (x + z)) (c := l * (1 - x)) (by nlinarith) (by nlinarith) (by nlinarith)
+    · have := onArc_of (a := l * (x + z)) (c := l * (1 - x)) (by nlinarith only [hxz, x0, hl]) (by nlinarith only [x1, hl])
+        (by nlinarith only [hxz, x0, hl])
       refine arc _ ?_
       convert this using 1; ext i; fin_cases i <;> simp; ring
-    · have := onArc_of (a := l + m * (x + z)) (c := m * (1 - x)) (by nlinarith) (by nlinarith) (by nlinarith)
+    · have := onArc_of (a := l + m * (x + z)) (c := m * (1 - x)) (by nlinarith only [hxz, x0, hl, hm]) (by nlinarith only [x1, hm])
+        (by nlinarith only [hxz, x0, hl, hm])
       refine arc _ ?_
       convert this using 1; ext i; fin_cases i <;> simp; ring
-    · have := onArc_of (a := l + m * (x + z)) (c := l + m * (1 - x)) (by nlinarith) (by nlinarith) (by nlinarith)
+    · have := onArc_of (a := l + m * (x + z)) (c := l + m * (1 - x)) (by nlinarith only [hxz, x0, hl, hm])
+        (by nlinarith only [x1, hl, hm]) (by nlinarith only [hxz, x0, hm])
       refine arc _ ?_
       convert this using 1; ext i; fin_cases i <;> simp; ring
 
@@ -632,7 +641,8 @@ theorem not_isLocallyRupert_edge (h : InEdge x z) (hp : Sym 0 p) {s : ℝ} (hs :
   rcases rigidWithSides_edge h hp (view_ne hR) with h4 | ⟨i, j, hij, k, h4 | ⟨t, t0, t1, h4⟩⟩
   · exact no_limit_side hp R' h1 hR hM h4 hRi hRo lRi lRo hP
   · exact hM ⟨i, j, hij, k, h4⟩
-  · exact arc_no_limit (by linarith) (by linarith) (by linarith) (by nlinarith) (by nlinarith) (by nlinarith [mul_pos (by linarith : 0 < z) (by linarith : 0 < z)]) hp hR hij t0 t1 h4
+  · exact arc_no_limit (by linarith only [h2]) (by linarith) (by linarith) (by nlinarith only [h1, h2]) (by nlinarith)
+      (by nlinarith only [h1, h2, h3, mul_pos (by linarith : 0 < z) (by linarith : 0 < z)]) hp hR hij t0 t1 h4
       tendsto_const_nhds tendsto_const_nhds tendsto_const_nhds (fun _ => tendsto_const_nhds) (fun _ => hp) (fun _ => le_rfl) hRi hRo lRi lRo hP
 
 /-- **Both cases together, in rational coordinates.** The parameters lie on the plane `x - z = 1 / 2`, and the product `g` of two edges at the apex is at most `0`. -/

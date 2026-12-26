@@ -261,11 +261,11 @@ theorem isLocallyRupert_of_straightBipyramid : StraightBipyramidIsLocallyRupert 
     · rintro rfl; exact he2.ne' hYq
     · rintro rfl; exact lt_asymm hc2 he2
     · rw [show e - c = (e - A) - (c - A) by abel, inner_sub_right, hX, sub_self]
-    · rw [mul_smul, ← hz, inv_smul_smul₀ hβ.ne', show l' = 1 - l by linarith]; module
+    · rw [mul_smul, ← hz, inv_smul_smul₀ hβ.ne', show l' = 1 - l by linarith only [hll]]; module
   obtain ⟨s, hs1, hs⟩ := hs
   obtain ⟨η, hη, hsmall⟩ := small_tilt W (fun v => ⟪b, v - A⟫) (fun v => ⟪g, v - A⟫) hD
   obtain ⟨k, hk⟩ : ∃ k, k = s * η := ⟨_, rfl⟩
-  have hk0 : 0 < k * k := by rcases hs1 with h | h <;> rw [hk, h] <;> nlinarith
+  have hk0 : 0 < k * k := by rcases hs1 with h | h <;> rw [hk, h] <;> nlinarith only [hη]
   obtain ⟨hord, hsgn⟩ := hsmall k (by rcases hs1 with h | h <;> rw [hk, h] <;> simp [abs_of_pos hη])
   -- the view
   obtain ⟨u, hu⟩ : ∃ u, u = g - k • b := ⟨_, rfl⟩
@@ -364,7 +364,7 @@ theorem isLocallyRupert_of_straightBipyramid : StraightBipyramidIsLocallyRupert 
       rw [hk, mul_right_comm]; exact mul_nonneg (hs v hvW hX0 hXc) hη.le
     rcases hX0.lt_or_eq with h | h
     · have h1 := (hsgn v hvW).2 h
-      have h2 : 0 < k * (⟪g, v - A⟫ - k * ⟪b, v - A⟫) := by nlinarith [mul_neg_of_pos_of_neg hk0 h]
+      have h2 : 0 < k * (⟪g, v - A⟫ - k * ⟪b, v - A⟫) := by linarith only [hY, mul_neg_of_pos_of_neg hk0 h]
       have h3 := mul_pos (neg_pos.2 h1) h2
       linarith
     · exfalso

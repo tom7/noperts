@@ -43,13 +43,13 @@ theorem side_pos {c x d y g : ℝ × ℝ} (h0 : dot g (x - c) = 0) (h1 : 0 < dot
     linear_combination ((x.1 - c.1) * (q.1 - c.1) + (x.2 - c.2) * (q.2 - c.2)) * h0
   have hv : 0 < dot (x - c) (x - c) := by
     have h2 : 0 ≤ dot (x - c) (x - c) := by
-      simp only [dot]; nlinarith [mul_self_nonneg (x - c).1, mul_self_nonneg (x - c).2]
+      simp only [dot]; linarith only [mul_self_nonneg (x - c).1, mul_self_nonneg (x - c).2]
     refine h2.lt_of_ne fun h2 => ?_
     simp only [dot] at h2
     have e1 : (x - c).1 = 0 := by
-      nlinarith [mul_self_nonneg (x - c).1, mul_self_nonneg (x - c).2]
+      nlinarith only [h2, mul_self_nonneg (x - c).2]
     have e2 : (x - c).2 = 0 := by
-      nlinarith [mul_self_nonneg (x - c).1, mul_self_nonneg (x - c).2]
+      nlinarith only [h2, mul_self_nonneg (x - c).1]
     simp [orient, det2, e1, e2] at h
   have k1 := key d ▸ mul_pos hv h1
   refine (mul_pos_iff_of_pos_left hv).1 ?_
@@ -156,7 +156,7 @@ theorem pentagon_signs {T S A R B : ℝ × ℝ} (h : EitherPentagon T S A R B) :
     · exact ⟨1, by norm_num, by simpa, by simpa, by simpa, by simpa, by simpa, by simpa, by simpa,
         by simpa, by simpa⟩
     · rw [orient_refl] at h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
-      exact ⟨-1, by norm_num, by linarith, by linarith, by linarith, by linarith, by linarith,
+      exact ⟨-1, by norm_num, by linarith, by linarith, by linarith only [h4], by linarith only [h5], by linarith,
         by linarith, by linarith, by linarith, by linarith⟩
   obtain ⟨ε, e, tsa, tsb, tar, tab, trb, sar, sab, srb, arb⟩ := key
   have pos : ∀ {u v : ℝ}, 0 < ε * u → 0 < ε * v → 0 < u * v := by

@@ -135,7 +135,7 @@ theorem exists_free {l r c γ σ N K F V J I P Q : ℝ} (hγ : 0 < γ) (hc : c =
   obtain ⟨C, hC⟩ : ∃ C, C = N * V - J * K / γ := ⟨_, rfl⟩
   have hC1 : γ * C = γ * (N * V) - J * K := by rw [hC]; field_simp
   have hγQ := mul_pos hγ hQ0
-  refine ⟨L, C, ?_, ?_, by linarith, ?_, ?_⟩
+  refine ⟨L, C, ?_, ?_, by linarith only [hC1], ?_, ?_⟩
   · have : (L * r + C) * (γ * Q) = N * (V * γ * Q - ((1 + σ) * J * Q + r * (J ^ 2 + V * γ ^ 2))) := by
       linear_combination r * hL1 + Q * hC1 + J * Q * hr
     have := mul_pos hN (sub_pos.2 h10)
@@ -151,7 +151,7 @@ theorem exists_free {l r c γ σ N K F V J I P Q : ℝ} (hγ : 0 < γ) (hc : c =
       linear_combination -N * hL1 + (F * K - N * J) * hQ
     have : F * K - N * (γ * L) < 0 := by
       by_contra! h
-      nlinarith [mul_nonneg h hQ0.le]
+      linarith only [h8, e2, mul_nonneg h hQ0.le]
     rw [e1]; exact mul_neg_of_pos_of_neg hIJ this
 
 /-- A small change of the velocities makes a weak inequality strict. -/
@@ -162,7 +162,7 @@ theorem eventually_add_pos (P s q : ℝ) (h : 0 < P ∨ (0 ≤ P ∧ 0 < s)) : �
   · have : ContinuousAt (fun ε : ℝ => s + ε * q) 0 := by fun_prop
     filter_upwards [(this.eventually (lt_mem_nhds (a := 0) (by simpa using hs))).filter_mono nhdsWithin_le_nhds, self_mem_nhdsWithin] with ε h1 h2
     have := mul_pos (Set.mem_Ioi.1 h2) h1
-    nlinarith
+    linarith only [h, this]
 
 /-- A corner of the shadow, in the coordinates of the screen. The two neighbours are `k₁` (the next one) and `k₂` (the one before), at the places `(u₁, v₁)` and `(u₂, v₂)` relative to the corner. The velocity is `(dx, dy)`. -/
 theorem corner (hdet : det3 a b c ≠ 0) {r x₀ x₁ x₂ p₀ p₁ p₂ q₀ q₁ q₂ u₁ v₁ u₂ v₂ dx dy s : ℝ} {x k₁ k₂ v : ℝ³} (hx : x = x₀ • a + x₁ • b + x₂ • c) (hk₁ : k₁ = p₀ • a + p₁ • b + p₂ • c)
@@ -207,9 +207,9 @@ theorem isRupert_of_slide (hdet : det3 a b c ≠ 0) {y l W ρ e σ κ F J Q V : 
   obtain ⟨X, hX'⟩ : ∃ X, X = h₁ - r * (h₀ - m) := ⟨_, rfl⟩
   obtain ⟨Z, hZ'⟩ : ∃ Z, Z = r * h₀ - (h₁ - m) := ⟨_, rfl⟩
   have hr0 : 0 < r := by rw [hr]; exact mul_pos hρ0 hl
-  have hr1 : 0 < 1 + r := by linarith
-  have hrl : 0 < l - r := by rw [hr]; nlinarith [mul_pos hl (sub_pos.2 hρ1)]
-  have hc : h₂ = 1 - γ := by linarith
+  have hr1 : 0 < 1 + r := by linarith only [hm, h2, h2', hr0]
+  have hrl : 0 < l - r := by rw [hr]; linarith only [mul_pos hl (sub_pos.2 hρ1)]
+  have hc : h₂ = 1 - γ := by linarith only [hγ]
   have hγ0 : 0 < γ := by linarith
   have hc0 : 0 < h₂ := by linarith
   rw [← hr, ← hR] at hi0 hi1 hQ
@@ -235,7 +235,7 @@ theorem isRupert_of_slide (hdet : det3 a b c ≠ 0) {y l W ρ e σ κ F J Q V : 
     rw [e1, e2, hV]
     generalize l / (1 + r) = p at hp ⊢
     have := mul_lt_mul_of_pos_left h8 (mul_pos (mul_pos hp hp) hκ0)
-    linarith
+    linarith only [this]
   -- the common upward velocity
   have hE : e * (h₂ + F) = t * R := by
     refine mul_right_cancel₀ hl.ne' ?_
@@ -253,7 +253,7 @@ theorem isRupert_of_slide (hdet : det3 a b c ≠ 0) {y l W ρ e σ κ F J Q V : 
   have hQ0 : 0 < Q := by rw [hQ1]; have := mul_pos hN0 hJ0; positivity
   obtain ⟨I, hI⟩ : ∃ I, I = X + σ * γ := ⟨_, rfl⟩
   have hσγ := mul_nonneg hσ0 hγ0.le
-  have hIJ : 0 < I + J := by rw [hI, hJ]; linarith [mul_pos hm hr1]
+  have hIJ : 0 < I + J := by rw [hI, hJ]; linarith only [hi0, hR, hγ, hX, hZ']
   obtain ⟨P, hP⟩ : ∃ P, P = l * (h₀ - m) + r * h₁ - t * (1 + r) * R := ⟨_, rfl⟩
   have hP1 : Q - P = N * (I + J) := by
     rw [hP, hQ, hI, hJ]; linear_combination -N * hXZ - m * hN1
@@ -261,7 +261,7 @@ theorem isRupert_of_slide (hdet : det3 a b c ≠ 0) {y l W ρ e σ κ F J Q V : 
     hγ0 hc hN0 hQ0 hIJ hQ1 hP1 (by rw [hK]; linear_combination -hN1) (by rw [hK]; ring) h8' h9 h10
   have hFK : 0 ≤ F * K := mul_nonneg hF0 hK0.le
   -- the weak inequalities at the corners, in the coordinates of the screen
-  have A1 : γ * (lam * P - N * V * h₂ + C + σ * (F * K)) + X * (F * K) < 0 := by rw [hI] at g5; linarith
+  have A1 : γ * (lam * P - N * V * h₂ + C + σ * (F * K)) + X * (F * K) < 0 := by rw [hI] at g5; linarith only [g5]
   have A2 : 0 < -(h₂ * (lam * P - N * V * h₂ + C + σ * (F * K))) - (1 - X) * (F * K) := by
     have : 0 ≤ (F * K) * (X - γ) := mul_nonneg hFK (by linarith)
     refine pos_of_mul_pos_right (a := γ) ?_ hγ0.le
@@ -270,20 +270,20 @@ theorem isRupert_of_slide (hdet : det3 a b c ≠ 0) {y l W ρ e σ κ F J Q V : 
     nlinarith
   have B1 : γ * (C - N * V - σ * K) + X * -K < 0 := by
     have := mul_pos hIJ hK0
-    rw [hI] at this; linarith
-  have B2 : γ * (C - N * V - σ * K) - Z * -K = 0 := by rw [hJ] at g3; linarith
-  have C1 : γ * (lam * Q - N * V * h₂ + C + σ * (F * K)) - Z * (F * K) = 0 := by rw [hJ] at g4; linarith
+    rw [hI] at this; linarith only [g3, this]
+  have B2 : γ * (C - N * V - σ * K) - Z * -K = 0 := by rw [hJ] at g3; linarith only [g3]
+  have C1 : γ * (lam * Q - N * V * h₂ + C + σ * (F * K)) - Z * (F * K) = 0 := by rw [hJ] at g4; linarith only [g4]
   have C2 : 0 ≤ (Z - r) * (F * K) + h₂ * (lam * Q - N * V * h₂ + C + σ * (F * K)) := by
     refine nonneg_of_mul_nonneg_right (a := γ) ?_ hγ0
     have : γ * ((Z - r) * (F * K) + h₂ * (lam * Q - N * V * h₂ + C + σ * (F * K))) = (F * K) * (Z - γ * r) := by
       rw [hc] at C1 ⊢; linear_combination (1 - γ) * C1
-    rw [this]; exact mul_nonneg hFK (by linarith)
+    rw [this]; exact mul_nonneg hFK (by linarith only [hZ])
   -- a small additional translation
   obtain ⟨ε, ⟨⟨⟨⟨⟨⟨⟨E1, E2⟩, E3⟩, E4⟩, E5⟩, E6⟩, E7⟩, E8⟩, hε⟩ := (((((((((eventually_add_pos ((lam * l + C) * h₂) h₂ (-(r - Z)) (.inl (mul_pos g2 hc0))).and
-    (eventually_add_pos (-(lam * r + C) * h₂) (-h₂) (X - 1) (.inl (mul_pos (by linarith) hc0)))).and
+    (eventually_add_pos (-(lam * r + C) * h₂) (-h₂) (X - 1) (.inl (mul_pos (by linarith only [g1]) hc0)))).and
     (eventually_add_pos _ (-h₂) (-(1 - X)) (.inl A2))).and
-    (eventually_add_pos (-(γ * (lam * P - N * V * h₂ + C + σ * (F * K)) + X * (F * K))) (-γ) (-X) (.inl (by linarith)))).and
-    (eventually_add_pos (-(γ * (C - N * V - σ * K) + X * -K)) (-γ) (-X) (.inl (by linarith)))).and
+    (eventually_add_pos (-(γ * (lam * P - N * V * h₂ + C + σ * (F * K)) + X * (F * K))) (-γ) (-X) (.inl (by linarith only [A1])))).and
+    (eventually_add_pos (-(γ * (C - N * V - σ * K) + X * -K)) (-γ) (-X) (.inl (by linarith only [B1])))).and
     (eventually_add_pos (γ * (C - N * V - σ * K) - Z * -K) γ (-Z) (.inr ⟨B2.ge, hγ0⟩))).and
     (eventually_add_pos (γ * (lam * Q - N * V * h₂ + C + σ * (F * K)) - Z * (F * K)) γ (-Z) (.inr ⟨C1.ge, hγ0⟩))).and
     (eventually_add_pos ((Z - r) * (F * K) + h₂ * (lam * Q - N * V * h₂ + C + σ * (F * K))) h₂ (Z - r) (.inr ⟨C2, hc0⟩))).and self_mem_nhdsWithin).exists
@@ -316,39 +316,39 @@ theorem isRupert_of_slide (hdet : det3 a b c ≠ 0) {y l W ρ e σ κ F J Q V : 
     left
     filter_upwards [self_mem_nhdsWithin] with δ hδ
     have hδ : 0 < δ := hδ
-    have hS : 0 < 1 + r + δ := by linarith
+    have hS : 0 < 1 + r + δ := by linarith only [hm, h2, h2', hr0, hδ]
     refine under_tri hV0 ma mb mc (X := r / (1 + r + δ)) (Y := δ / (1 + r + δ)) (r := -(1 / (1 + r + δ))) ?_ ?_ (by positivity) (by positivity) ?_
     · have : det3 (b - a) (c - a) (a + r • b + δ • c) = (1 + r + δ) * det3 a b c := by coords
       rw [this]; exact mul_ne_zero hS.ne' hdet
     · match_scalars <;> field_simp <;> ring
-    · rw [← add_div, div_lt_one hS]; linarith
+    · rw [← add_div, div_lt_one hS]; linarith only [hm, h2, h2']
   · obtain ⟨s, hs⟩ := vel a 1 0 0 l 0 ea (by ring) (by linear_combination -hN1)
     refine .inr (corner hdet (dx := lam * l - N * V * 0 + C + σ * 0 + ε) (dy := 0 + ε ^ 2) (u₁ := 1 + r) (v₁ := 0) (u₂ := r - Z) (v₂ := h₂) ea eb rfl mb mA' hs (by ring) (by ring) (by rw [hZ']; ring) (by ring) ?_ ?_ ?_)
-    · have := mul_pos hr1 hc0; linarith
-    · linarith
-    · have := mul_pos hr1 hε2; linarith
+    · have := mul_pos hr1 hc0; linarith only [this]
+    · linarith only [E1]
+    · have := mul_pos hr1 hε2; linarith only [this]
   · obtain ⟨s, hs⟩ := vel b 0 1 0 r 0 eb (by ring) (by ring)
     refine .inr (corner hdet (dx := lam * r - N * V * 0 + C + σ * 0 + ε) (dy := 0 + ε ^ 2) (u₁ := X - 1) (v₁ := h₂) (u₂ := -(1 + r)) (v₂ := 0) eb rfl ea mA ma hs (by rw [hX']; ring) (by ring) (by ring) (by ring) ?_ ?_ ?_)
-    · have := mul_pos hr1 hc0; linarith
-    · have := mul_pos hr1 hε2; linarith
-    · linarith
+    · have := mul_pos hr1 hc0; linarith only [this]
+    · have := mul_pos hr1 hε2; linarith only [this]
+    · linarith only [E2]
   · obtain ⟨s, hs⟩ := vel c 0 0 1 0 (-K) ec (by ring) (by rw [hK]; ring)
     refine .inr (corner hdet (dx := lam * 0 - N * V * 1 + C + σ * -K + ε) (dy := -K + ε ^ 2) (u₁ := -Z) (v₁ := -γ) (u₂ := X) (v₂ := -γ) ec rfl rfl mA' mA hs (by rw [hZ']; ring) (by rw [hγ]; ring) (by rw [hX']; ring) (by rw [hγ]; ring) ?_ ?_ ?_)
-    · have := mul_pos hγ0 (mul_pos hm hr1); rw [← hXZ] at this; linarith
-    · linarith
-    · linarith
+    · have := mul_pos hγ0 (mul_pos hm hr1); rw [← hXZ] at this; linarith only [this]
+    · linarith only [E5]
+    · linarith only [B2, C1, E7]
   · obtain ⟨s, hs⟩ := vel _ (h₀ - m) h₁ h₂ P (F * K) rfl (by rw [hP, hR]; ring) (by rw [← dyA, hP, hX'])
     refine .inr (corner hdet (dx := lam * P - N * V * h₂ + C + σ * (F * K) + ε) (dy := F * K + ε ^ 2) (u₁ := -X) (v₁ := γ) (u₂ := 1 - X) (v₂ := -h₂) rfl ec eb mc mb hs (by rw [hX']; ring) (by rw [hγ]) (by rw [hX']; ring) (by ring) ?_ ?_ ?_)
     · have : -X * -h₂ - (1 - X) * γ = X - γ := by rw [hc]; ring
-      rw [this]; linarith
-    · linarith
-    · linarith
+      rw [this]; linarith only [hX]
+    · linarith only [E3]
+    · linarith only [E4]
   · obtain ⟨s, hs⟩ := vel _ h₀ (h₁ - m) h₂ Q (F * K) rfl (by rw [hQ, hR]; ring) (by rw [← dyA', hQ, hZ']; ring)
     refine .inr (corner hdet (dx := lam * Q - N * V * h₂ + C + σ * (F * K) + ε) (dy := F * K + ε ^ 2) (u₁ := Z - r) (v₁ := -h₂) (u₂ := Z) (v₂ := γ) rfl ea ec ma mc hs (by rw [hZ']; ring) (by ring) (by rw [hZ']; ring) (by rw [hγ]) ?_ ?_ ?_)
     · have : (Z - r) * γ - Z * -h₂ = Z - γ * r := by rw [hc]; ring
-      rw [this]; linarith
-    · linarith
-    · linarith
+      rw [this]; linarith only [hZ]
+    · linarith only [E7]
+    · linarith only [E8]
   · -- the lowest vertex of the second triangle is strictly inside the shadow of `a b c`
     left
     have : Under (solid a b c h₀ h₁ h₂ m) (a + r • b) (h₀ • a + h₁ • b + (h₂ - m) • c) := by
@@ -357,8 +357,9 @@ theorem isRupert_of_slide (hdet : det3 a b c ≠ 0) {y l W ρ e σ κ F J Q V : 
       have k2 : R / (1 + r) * (1 + r) = h₀ + h₁ + h₂ - m - 1 := by rw [div_mul_cancel₀ _ hr1.ne', hR]
       obtain ⟨S, hS⟩ : ∃ S, S = R / (1 + r) := ⟨_, rfl⟩
       rw [← hS] at k0 k1 k2
-      refine under_tri hV0 ma mb mc (by rw [hdw]; exact mul_ne_zero hr1.ne' hdet) (X := h₁ - r * S) (Y := h₂ - m) (r := S) ?_ (by linarith) (by linarith) (by linarith)
-      have : h₀ = 1 - (h₁ - r * S) - (h₂ - m) + S := by linarith
+      refine under_tri hV0 ma mb mc (by rw [hdw]; exact mul_ne_zero hr1.ne' hdet) (X := h₁ - r * S) (Y := h₂ - m) (r := S) ?_
+        (by linarith only [k1]) (by linarith only [h2]) (by linarith only [k2, k0])
+      have : h₀ = 1 - (h₁ - r * S) - (h₂ - m) + S := by linarith only [k2]
       nth_rewrite 1 [this]; module
     exact this.eventually (tendsto_view _ _) tendsto_const_nhds
 

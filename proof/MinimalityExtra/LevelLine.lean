@@ -107,7 +107,7 @@ theorem side_sign (hr : s + d ∈ V) (hs : s ∈ V) (hT : T ∈ V)
     have e := cramer_inner (v - s) (T - s) d u m
     rw [hmu, mul_zero, sub_zero] at e
     have h0 : 0 ≤ ⟪m, v - s⟫ := by rw [inner_sub_right]; linarith [hmax s hs]
-    nlinarith [mul_neg_of_pos_of_neg h1 hneg, mul_le_mul_of_nonneg_left hmT hl, mul_nonneg (sub_nonneg.2 hh) h0]
+    linarith only [e, mul_neg_of_pos_of_neg h1 hneg, mul_le_mul_of_nonneg_left hmT hl, mul_nonneg (sub_nonneg.2 hh) h0]
   · refine Or.inr (mul_pos_of_neg_of_neg (lt_of_le_of_ne (not_lt.1 fun hpos => ?_) hmd) h2)
     have e : det3 d (T - s) u * ⟪m, v - (s + d)⟫ = det3 d (v - s) u * ⟪m, T - (s + d)⟫ -
         det3 (T - (s + d)) (v - (s + d)) u * ⟪m, d⟫ - det3 (v - (s + d)) (T - (s + d)) d * ⟪m, u⟫ := by coords
@@ -115,7 +115,7 @@ theorem side_sign (hr : s + d ∈ V) (hs : s ∈ V) (hT : T ∈ V)
     have h0 : 0 ≤ ⟪m, v - (s + d)⟫ := by rw [inner_sub_right]; linarith [hmax _ hr]
     have h3 : ⟪m, T - (s + d)⟫ ≤ ⟪m, v - (s + d)⟫ := by
       rw [inner_sub_right, inner_sub_right]; linarith [hmax T hT]
-    nlinarith [mul_pos h1 hpos, mul_le_mul_of_nonneg_left h3 hl, mul_nonneg (sub_nonneg.2 hh) h0]
+    linarith only [e, mul_pos h1 hpos, mul_le_mul_of_nonneg_left h3 hl, mul_nonneg (sub_nonneg.2 hh) h0]
 
 /-- **The strict case.** The lowest vertices are on the line `s + ℝ d`, the highest ones on the line `T + ℝ d`, and the axis
 of the turn does not meet the first line. -/
@@ -171,7 +171,7 @@ theorem hasInwardMotion_of_strict (hr : s + d ∈ V) (hs : s ∈ V) (hT : T ∈ 
       (fun v hv h => Or.inl (hAm v hv (h s hs))) (fun v hv h => Or.inl (hBm v hv (h T hT))) hsep
     refine lt_of_eq_of_lt (inner_cross_cross m u d (v - T) hmu) ?_
     by_contra! hc
-    nlinarith [mul_nonneg (neg_nonneg.2 hσ) hc]
+    linarith only [h, mul_nonneg (neg_nonneg.2 hσ) hc]
   · refine Minimality.ScreenAxis.hasInwardMotion_of_screenAxis (A := B) (B := A) (n := cross d u) (o := T) hu
       ⟨s, hs, T, hT, by rw [hsw, inner_neg_left, inner_neg_left]; exact fun h => hflat (neg_injective h)⟩
       (fun m hmu hm v hv hmax => (side hmu (hmd m hmu fun c hc => hm (-c) (by rw [hc, hsw, smul_neg, neg_smul, neg_neg]))
@@ -179,7 +179,7 @@ theorem hasInwardMotion_of_strict (hr : s + d ∈ V) (hs : s ∈ V) (hT : T ∈ 
       (fun v hv h => Or.inl (hBm v hv ?_)) (fun v hv h => Or.inl (hAm v hv ?_)) ?_
     · refine lt_of_eq_of_lt (inner_cross_cross' m u d (v - T) hmu) ?_
       by_contra! hc
-      nlinarith [mul_nonneg hσ hc]
+      linarith only [h, mul_nonneg hσ hc]
     · have := h T hT; rw [hsw, inner_neg_left, inner_neg_left] at this; linarith
     · have := h s hs; rw [hsw, inner_neg_left, inner_neg_left] at this; linarith
     · intro x hx y hy t h
@@ -274,7 +274,7 @@ theorem hasInwardMotion (hr : s + d ∈ V) (hs : s ∈ V) (hT : T ∈ V) (hdet :
       have e : v - T = c • d - (-t) • u := by rw [← sub_eq_zero] at hv' ⊢; rw [← hv', neg_smul]; abel
       filter_upwards [ev0] with ε hε
       rw [e, tilt]
-      refine ⟨by nlinarith [mul_nonneg (mul_nonneg hε.le ht) hzz.le], fun h0 => ⟨c, ?_⟩⟩
+      refine ⟨by linarith only [mul_nonneg (mul_nonneg hε.le ht) hzz.le], fun h0 => ⟨c, ?_⟩⟩
       have ht0 : t = 0 := by
         rcases mul_eq_zero.1 h0 with h1 | h1
         · exact neg_eq_zero.1 ((mul_eq_zero.1 h1).resolve_left hε.ne')
@@ -367,7 +367,7 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
       have e : det3 (y 1 - y 0) (y j - y 0) u * det3 (y i - y 0) (y (j + 1) - y 0) u =
           det3 (y 1 - y 0) (y i - y 0) u * det3 (y j - y 0) (y (j + 1) - y 0) u +
           det3 (y 1 - y 0) (y (j + 1) - y 0) u * det3 (y i - y 0) (y j - y 0) u := by coords
-      exact (mul_pos_iff_of_pos_left pj).1 (by rw [e]; linarith [mul_nonneg pi h2.le, mul_pos pj1 h1])
+      exact (mul_pos_iff_of_pos_left pj).1 (by rw [e]; linarith only [mul_nonneg pi h2.le, mul_pos pj1 h1])
   have hdet : 0 < det3 (y (a + 1) - y a) (y 0 - y a) u :=
     hsup a (by omega) _ hT (hne _ (by omega) _ (by omega) (by omega)) (hne _ (by omega) _ hak (by omega))
   -- `y 0` is a farthest corner, and at most one other vertex is equally far
@@ -392,8 +392,7 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
       exact ⟨this.le, fun h => absurd h this.ne'⟩
   have hfar : ∀ v ∈ V, det3 (y (a + 1) - y a) (v - y 0) u ≤ 0 := fun v hv => by
     by_contra! hc
-    nlinarith [key v, mul_pos hE hc, mul_nonneg (hw1 v hv).1 (neg_nonneg.2 ht2),
-      mul_nonneg (hw2 v hv).1 (neg_nonneg.2 ht1)]
+    linarith only [key v, mul_pos hE hc, mul_nonneg (hw1 v hv).1 (neg_nonneg.2 ht2), mul_nonneg (hw2 v hv).1 (neg_nonneg.2 ht1)]
   obtain ⟨q, hq⟩ : ∃ q, ∀ v ∈ V, det3 (y (a + 1) - y a) (v - y 0) u = 0 → v = y 0 ∨ v = q := by
     rcases ht2.eq_or_lt with h2 | h2
     · have h1 : det3 (y (a + 1) - y a) (y 1 - y 0) u ≠ 0 := fun h1 => by
@@ -401,7 +400,7 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
         rw [h1, h2, mul_zero, mul_zero, add_zero] at h
         have e : det3 (y (a + 1) - y a) (y a - y 0) u = -det3 (y (a + 1) - y a) (y 0 - y a) u := by coords
         rw [e] at h
-        nlinarith [mul_pos hE hdet]
+        linarith only [h, mul_pos hE hdet]
       refine ⟨y (k - 1), fun v hv h => (hw2 v hv).2 ?_⟩
       have := key v
       rw [h, h2, mul_zero, mul_zero, add_zero] at this
@@ -410,7 +409,7 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
       have := key v
       rw [h, mul_zero] at this
       by_contra! hc
-      nlinarith [mul_pos hc (neg_pos.2 h2), mul_nonneg (hw2 v hv).1 (neg_nonneg.2 ht1)]
+      linarith only [this, mul_pos hc (neg_pos.2 h2), mul_nonneg (hw2 v hv).1 (neg_nonneg.2 ht1)]
   have hbase : ∀ v ∈ V, 0 ≤ det3 (y (a + 1) - y a) (v - y a) u ∧
       (det3 (y (a + 1) - y a) (v - y a) u = 0 → v = y a ∨ v = y (a + 1)) := by
     intro v hv
@@ -471,12 +470,10 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
       rw [hmu, mul_zero, add_zero] at c1
       have z1 : ⟪m, y n - y j⟫ = 0 := by
         by_contra hne0
-        nlinarith [mul_pos d2 (neg_pos.2 (lt_of_le_of_ne m1 hne0)), mul_nonneg d1.le (neg_nonneg.2 m2),
-          mul_nonneg hpos.le m3]
+        linarith only [c1, mul_pos d2 (neg_pos.2 (lt_of_le_of_ne m1 hne0)), mul_nonneg d1.le (neg_nonneg.2 m2), mul_nonneg hpos.le m3]
       have z2 : ⟪m, y p - y j⟫ = 0 := by
         by_contra hne0
-        nlinarith [mul_pos d1 (neg_pos.2 (lt_of_le_of_ne m2 hne0)), mul_nonneg d2.le (neg_nonneg.2 m1),
-          mul_nonneg hpos.le m3]
+        linarith only [c1, mul_pos d1 (neg_pos.2 (lt_of_le_of_ne m2 hne0)), mul_nonneg d2.le (neg_nonneg.2 m1), mul_nonneg hpos.le m3]
       have c2 := cramer_inner m (y p - y j) (y n - y j) u m
       rw [hmu, z1, z2, mul_zero, mul_zero, mul_zero, add_zero, sub_zero] at c2
       exact hm (inner_self_eq_zero.1 ((mul_eq_zero.1 c2).resolve_left hpos.ne'))
@@ -578,7 +575,7 @@ theorem exists_levelLine_of_oneHill {k q : ℕ} {y : ℕ → ℝ³} (hq : 0 < q)
         · rcases (show i + 1 + n ≤ j by omega).eq_or_lt with h' | h'
           · rw [h']; exact h
           · exact h.trans (hdown _ _ hc.le h' hj.le)
-      rw [inner_sub_right]; linarith
+      rw [inner_sub_right]; linarith only [this]
     · have : ⟪u, y (i + 1 + n)⟫ < ⟪u, y (i + 1)⟫ := by
         rcases le_or_gt k (i + 1 + n) with hc | hc
         · rw [hper' _ hc]; exact hup _ _ (by omega) (by omega)
@@ -636,7 +633,7 @@ theorem exists_levelLine_of_oneHill {k q : ℕ} {y : ℕ → ℝ³} (hq : 0 < q)
           rcases (show j + n - k ≤ i by omega).eq_or_lt with h' | h'
           · rw [h']; exact h1
           · exact (hup _ _ h' hi.le).trans h1
-      rw [inner_sub_right]; linarith
+      rw [inner_sub_right]; linarith only [this]
     · have : ⟪u, y j⟫ < ⟪u, y (j + n)⟫ := by
         rw [hper' (j + n) (by omega)]
         rcases (show i + 1 ≤ j + n - k by omega).eq_or_lt with h' | h'
@@ -644,7 +641,7 @@ theorem exists_levelLine_of_oneHill {k q : ℕ} {y : ℕ → ℝ³} (hq : 0 < q)
         · rcases le_or_gt (j + n - k) q with hc | hc
           · exact h.trans (hup _ _ h' hc)
           · exact hdown _ _ hc.le (by omega) hj.le
-      rw [inner_sub_right]; linarith
+      rw [inner_sub_right]; linarith only [this]
     · rw [t1, t2]
       refine le_of_eq_of_le ?_ (neg_nonpos.2 h3.le)
       coords

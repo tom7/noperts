@@ -54,19 +54,19 @@ theorem shape_example : Shape (4 / 5) 1 (4 / 5) (3 / 5) (3 / 5) 1 (4 / 5) (4 / 5
 /-- The hypotheses can be satisfied, with `l + t < 1` and a positive function on the interval. -/
 theorem interval_example : Shape (3 / 10) 1 (9 / 10) (1 / 2) (9 / 20) 1 (4 / 5) (4 / 5) (1 / 10) ∧ (1 / 2 + 9 / 20 : ℝ) < 1 ∧
     ∀ X : ℝ, 0 ≤ X → 0 < 9 / 10 * (1 / 2 + 1 * X) + (1 - 9 / 20) * ((1 - 1) * X - 3 / 10) :=
-  ⟨by constructor <;> norm_num, by norm_num, fun X h => by linarith⟩
+  ⟨by constructor <;> norm_num, by norm_num, fun X h => by linarith only [h]⟩
 
-theorem Shape.n0 (H : Shape m n r l t k u v h) : 0 < n := by linarith [H.nr, H.r1]
+theorem Shape.n0 (H : Shape m n r l t k u v h) : 0 < n := by linarith only [H.nr, H.r1]
 
 theorem Shape.v1 (H : Shape m n r l t k u v h) : v < 1 := by
   by_contra c
-  nlinarith [H.q2, mul_nonneg (sub_nonneg.2 H.r1.le) H.h0, mul_nonneg H.n0.le (sub_nonneg.2 (not_lt.1 c))]
+  linarith only [H.q2, mul_nonneg (sub_nonneg.2 H.r1.le) H.h0, mul_nonneg H.n0.le (sub_nonneg.2 (not_lt.1 c))]
 
 theorem Shape.u0 (H : Shape m n r l t k u v h) : 0 < u := by linarith [H.uv, H.v1]
 
 theorem Shape.t1 (H : Shape m n r l t k u v h) : t < 1 := by
   by_contra c
-  nlinarith [H.e2, mul_pos (sub_pos.2 H.v1) H.l0, mul_nonneg H.u0.le (sub_nonneg.2 (not_lt.1 c))]
+  linarith only [H.e2, mul_pos (sub_pos.2 H.v1) H.l0, mul_nonneg H.u0.le (sub_nonneg.2 (not_lt.1 c))]
 
 /-- The products of a normal with the vertices. -/
 def val (m n r l t k u v h X Y Z : ℝ) : Fin 7 → ℝ := ![0, X, m * X + Z, r * Y + n * Z, Y, l * X + t * Y - k * Z, u * X + v * Y + h * Z]
@@ -131,7 +131,7 @@ theorem rises (L : Dual A D W) (H : Shape m n r l t k u v h) :
   have N : 0 < u + v + 2 * (h * ε) := by linarith
   obtain ⟨τ, hτ⟩ : ∃ τ, τ * (u + v + 2 * (h * ε)) = 1 := ⟨_, inv_mul_cancel₀ N.ne'⟩
   have τ0 : 0 < τ := pos_of_mul_pos_left (hτ ▸ one_pos) N.le
-  have τ1 : τ < 1 := by nlinarith
+  have τ1 : τ < 1 := by nlinarith only [p, u0, v0, uv, hτ]
   have s0 : 0 < τ * (v + h * ε) := mul_pos τ0 (by linarith)
   have s1 : 0 < τ * (u + h * ε) := mul_pos τ0 (by linarith)
   refine ⟨_, by decide, ho, ⟨τ • (u • A + v • D + h • W), ⟨1 - τ, τ, by linarith, τ0, by ring, by simp [twoFacesAtAPole]⟩,
@@ -150,7 +150,7 @@ theorem outline_pent (L : Dual A D W) (H : Shape m n r l t k u v h) : ∀ᶠ ε 
   have t1 := H.t1
   obtain ⟨m0, m1, r0, r1, nr, l0, t0, k0, v0, h0, uv, e1, e2, q1, q2⟩ := H
   have w1 := mul_pos r0 k0
-  have w2 := mul_pos t0 (by linarith : 0 < n + r - 1)
+  have w2 := mul_pos t0 (by linarith only [nr] : 0 < n + r - 1)
   have w3 := mul_pos r0 (sub_pos.2 t1)
   have w4 := mul_pos n0 (sub_pos.2 t1)
   have w5 := mul_pos k0 (sub_pos.2 r1)
@@ -188,13 +188,13 @@ theorem outline_pent (L : Dual A D W) (H : Shape m n r l t k u v h) : ∀ᶠ ε 
     obtain ⟨⟨a1, a2, a3, a4⟩, ⟨a5, a6, a7, a8, a9⟩, ⟨a10, a11, a12, a13⟩, ⟨a14, a15, a16, a17⟩, ⟨a18, a19, a20, a21⟩⟩ := a
     refine outline_of_cross (val m n r l t k u v h 0 0 1) (val m n r l t k u v h ε 1 0) hw o1 o2 (inner_points b1 b2 b3) (inner_points c1 c2 c3) fun i j j1 j2 => ?_
     revert j1 j2
-    fin_cases i <;> fin_cases j <;> simp [val] <;> linarith
+    fin_cases i <;> fin_cases j <;> simp [val] <;> linarith only [ε0, b, p1, a4, n0, k0, a19, a21]
   · intro ε0
     have p1 := mul_neg_of_pos_of_neg k0 ε0
     obtain ⟨⟨a1, a2, a3, a4⟩, ⟨a5, a6, a7, a8, a9⟩, ⟨a10, a11, a12, a13⟩, ⟨a14, a15, a16, a17⟩, ⟨a18, a19, a20, a21⟩⟩ := b
     refine outline_of_cross (val m n r l t k u v h 0 0 1) (val m n r l t k u v h ε 1 0) hw o1 o2 (inner_points b1 b2 b3) (inner_points c1 c2 c3) fun i j j1 j2 => ?_
     revert j1 j2
-    fin_cases i <;> fin_cases j <;> simp [val] <;> linarith
+    fin_cases i <;> fin_cases j <;> simp [val] <;> linarith only [ε0, a, p1, a4, n0, w1, w5, a19, a21]
 
 theorem tendsto_view : Tendsto (fun ε : ℝ => -A + ε • D) (𝓝 0) (𝓝 (-A)) := by
   have : Continuous fun ε : ℝ => -A + ε • D := by fun_prop
@@ -233,7 +233,7 @@ theorem one_hill (H : Shape m n r l t k u v h) (F : ∀ X, 0 ≤ X → X ≤ m �
   have kz := mul_nonneg k0.le z0
   have nz := mul_nonneg n0.le z0
   have ma := mul_pos m0 a0
-  have AB : -a < z - m * a := by linarith [mul_pos (sub_pos.2 m1) a0]
+  have AB : -a < z - m * a := by linarith only [z0, mul_pos (sub_pos.2 m1) a0]
   rcases le_or_gt 0 y with y0 | y0
   · have ED : -(l * a) + t * y - k * z < y := by linarith [mul_nonneg (sub_pos.2 t1).le y0]
     rcases lt_or_ge y (r * y + n * z) with c | c
@@ -242,7 +242,8 @@ theorem one_hill (H : Shape m n r l t k u v h) (F : ∀ X, 0 ≤ X → X ≤ m �
       rcases le_or_gt 1 n with n1 | n1
       · linarith [mul_nonneg (sub_nonneg.2 n1) z0, mul_nonneg r0.le y0]
       · by_contra g
-        linarith [mul_nonneg n0.le (sub_nonneg.2 (not_lt.1 g)), mul_nonneg (sub_pos.2 n1).le (sub_nonneg.2 c), mul_pos n0 ma, mul_nonneg (by linarith : 0 ≤ n + r - 1) y0]
+        linarith only [mul_nonneg n0.le (sub_nonneg.2 (not_lt.1 g)), mul_nonneg (sub_pos.2 n1).le (sub_nonneg.2 c), mul_pos n0 ma,
+          mul_nonneg (by linarith : 0 ≤ n + r - 1) y0]
   · have DC : y < r * y + n * z := by linarith [mul_neg_of_pos_of_neg (sub_pos.2 r1) y0]
     have EP : -(l * a) + t * y - k * z < 0 := by linarith [mul_neg_of_pos_of_neg t0 y0]
     by_cases g1 : 0 < z - m * a
@@ -314,15 +315,21 @@ theorem twoFacesAtAPoleWithAnIntervalIsLocallyRupert : TwoFacesAtAPoleWithAnInte
 theorem twoFacesAtAPoleIsLocallyRupert : TwoFacesAtAPoleIsLocallyRupert :=
   fun _ _ _ _ _ _ _ _ _ _ _ _ L m0 m1 r0 r1 nr l0 t0 k0 v0 h0 uv e1 e2 q1 q2 lt =>
     twoFacesAtAPoleWithAnIntervalIsLocallyRupert _ _ _ _ _ _ _ _ _ _ _ _ L m0 m1 r0 r1 nr l0 t0 k0 v0 h0 uv e1 e2 q1 q2
-      fun _ X0 _ X2 => absurd X2 (by linarith [mul_nonneg k0.le X0])
+      fun _ X0 _ X2 => absurd X2 (by linarith only [lt, X2, mul_nonneg k0.le X0])
 
 theorem boxOfPentagonalBipyramidsIsLocallyRupert : BoxOfPentagonalBipyramidsIsLocallyRupert := by
   intro A D W m n r l t k u v h L m0 m1 r0 r1 n0 n1 u0 u1 v0 v1 h0 h1 l0 l1 t0 t1 k0
-  refine twoFacesAtAPoleIsLocallyRupert A D W m n r l t k u v h L (by linarith) m1 (by linarith) r1 (by linarith) (by linarith) (by linarith) k0 (by linarith) h0 (by linarith)
-    ?_ ?_ ?_ ?_ (by linarith)
-  · linarith [mul_pos (by linarith : 0 < v) (by linarith : 0 < u - l), mul_nonneg (by linarith : 0 ≤ 1 - u) (by linarith : 0 ≤ v - t)]
-  · linarith [mul_pos (by linarith : 0 < u) (by linarith : 0 < v - t), mul_nonneg (by linarith : 0 ≤ 1 - v) (by linarith : 0 ≤ u - l)]
-  · linarith [mul_nonneg (by linarith : 0 ≤ r) (by linarith : 0 ≤ 1 / 5 - h), mul_nonneg (by linarith : 0 ≤ n - 3 / 4) (by linarith : 0 ≤ v)]
-  · linarith [mul_nonneg (by linarith : 0 ≤ 1 - r) (by linarith : 0 ≤ 1 / 5 - h), mul_nonneg (by linarith : 0 ≤ n) (by linarith : 0 ≤ 9 / 10 - v)]
+  refine twoFacesAtAPoleIsLocallyRupert A D W m n r l t k u v h L (by linarith only [m0]) m1 (by linarith only [r0, l0,
+    l1]) r1 (by linarith only [r0, n0, l0, l1]) (by linarith only [l0, l1])
+    (by linarith only [l0, l1, t0]) k0 (by linarith only [v0, l0, l1]) h0 (by linarith only [u0, v0, l0, l1])
+    ?_ ?_ ?_ ?_ (by linarith only [l0, t0])
+  · linarith [mul_pos (by linarith only [v0] : 0 < v) (by linarith only [u0, l1] : 0 < u - l),
+      mul_nonneg (by linarith only [u1] : 0 ≤ 1 - u) (by linarith only [v0, t1] : 0 ≤ v - t)]
+  · linarith [mul_pos (by linarith only [u0] : 0 < u) (by linarith only [v0, t1] : 0 < v - t),
+      mul_nonneg (by linarith only [v1] : 0 ≤ 1 - v) (by linarith only [u0, l1] : 0 ≤ u - l)]
+  · linarith [mul_nonneg (by linarith only [r0] : 0 ≤ r) (by linarith only [h1] : 0 ≤ 1 / 5 - h),
+      mul_nonneg (by linarith only [n0] : 0 ≤ n - 3 / 4) (by linarith only [v0] : 0 ≤ v)]
+  · linarith [mul_nonneg (by linarith only [r1] : 0 ≤ 1 - r) (by linarith only [h1] : 0 ≤ 1 / 5 - h), mul_nonneg
+      (by linarith only [n0, l0, l1] : 0 ≤ n) (by linarith only [v1] : 0 ≤ 9 / 10 - v)]
 
 end MinimalityExtra

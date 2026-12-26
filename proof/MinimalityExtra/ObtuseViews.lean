@@ -62,7 +62,7 @@ theorem viewSA (h : Obtuse L a b p q y z u w) (D : 0 < y * (w - q) - (z - L) * (
     have e : a * ((y - p + (b - a) * -g1) * (w - q - b * g2) - (z - q + (b - a) * -g2) * (u - p - b * g1)) =
         (b - a) * ((u - y) * (z - L) - (w - z) * y) - a * (((u - y) * (z - q) - (w - z) * (y - p)) - (y * (z - q) - (z - L) * (y - p))) := by
       rw [hg1, hg2]; ring
-    exact nonneg_of_mul_nonneg_right (by rw [e]; linarith) a0
+    exact nonneg_of_mul_nonneg_right (by rw [e]; linarith only [hR]) a0
   obtain ⟨Y', D', gen, lO, nx, lD, alt⟩ := exists_tilted_outline (n := 7) (h := hts a b) (P := pts L (p, q) (y, z) (u, w))
     (Y := ![(0, 0), (0, L), (u, w), (p - b * g1, q - b * g2), (p + b * g1, q + b * g2), (0, L), (y + a * g1, z + a * g2)]) (g := (g1, g2))
     (D := ![0, g2 * L, g1 * u + g2 * w, b + (g1 * p + g2 * q), -b + (g1 * p + g2 * q), a + (g1 * y + g2 * z), -a + (g1 * y + g2 * z)]) (u, w - L)
@@ -76,7 +76,7 @@ theorem viewSA (h : Obtuse L a b p q y z u w) (D : 0 < y * (w - q) - (z - L) * (
   have o65 : ∀ k, k ≠ 6 → k ≠ 5 → 0 < orient (Y' 6) (Y' 5) (Y' k) := by
     intro k k6 k5
     fin_cases k
-    · exact lO 6 5 0 (Or.inl (by evo; nlinarith))
+    · exact lO 6 5 0 (Or.inl (by evo; nlinarith only [D, p0, Be, Q, Bs, hg1]))
     · refine lO 6 5 1 (Or.inr ⟨?_, ?_⟩)
       · evo; rw [hg1, hg2]; ring
       · evo; linarith [mul_pos a0 Q]
@@ -169,15 +169,15 @@ theorem viewLine (h : Obtuse L a b p q y z u w) (r1 : 0 < u - p) (D : 0 < y * (w
       refine eventually_pos (Or.inl ?_)
       rw [sub_pos, max_mul_of_nonneg _ _ rs, max_lt_iff]
       constructor
-      · rw [div_mul_eq_mul_div, div_lt_iff₀ b0]; linarith
+      · rw [div_mul_eq_mul_div, div_lt_iff₀ b0]; linarith only [rs']
       · rw [div_mul_eq_mul_div, div_lt_iff₀ (mul_pos b0 r1)]; linarith
     obtain ⟨η, η0, hη⟩ := ex_pos ev
-    have m1 : 1 / b < max (1 / b) (p / (b * r)) + η := lt_of_le_of_lt (le_max_left _ _) (by linarith)
+    have m1 : 1 / b < max (1 / b) (p / (b * r)) + η := lt_of_le_of_lt (le_max_left _ _) (by linarith only [η0])
     have m2 : p / (b * r) < max (1 / b) (p / (b * r)) + η := lt_of_le_of_lt (le_max_right _ _) (by linarith)
-    refine ⟨max (1 / b) (p / (b * r)) + η, lt_trans (by positivity) m1, ?_, ?_, by linarith⟩
+    refine ⟨max (1 / b) (p / (b * r)) + η, lt_trans (by positivity) m1, ?_, ?_, by linarith only [hη]⟩
     · rw [div_lt_iff₀ b0] at m1; linarith
-    · rw [div_lt_iff₀ (mul_pos b0 r1)] at m2; linarith
-  have rr : 0 < r * r + r' * r' := by nlinarith [mul_pos r1 r1, mul_self_nonneg r']
+    · rw [div_lt_iff₀ (mul_pos b0 r1)] at m2; linarith only [m2]
+  have rr : 0 < r * r + r' * r' := by linarith only [mul_pos r1 r1, mul_self_nonneg r']
   have bk := mul_pos b0 k0
   have ak := mul_pos a0 k0
   obtain ⟨Y', D', gen, lO, nx, lD, alt⟩ := exists_tilted_outline (n := 7) (h := hts a b) (P := pts L (p, q) (y, z) (p + r, q + r'))

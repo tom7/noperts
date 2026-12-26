@@ -66,7 +66,7 @@ theorem hasInwardMotion_of_tilt_signed {V : Finset ℝ³} {a d u v t p₁ p₂ p
     · have := pos (fun z => s * ⟪z.2, v⟫) (by fun_prop) hlt
       refine this.mono fun z hz h0 hw hmax => ?_
       have := hull z y s hy hs hw hmax
-      nlinarith
+      nlinarith only [hz, h0, this]
     · refine (pos (fun z => ⟪x - a, d + z.1 • v⟫ * ⟪z.2, u⟫ +
         z.1 * (ρ * ⟪z.2, cross d (x - a)⟫ + ⟪z.2, t⟫)) (by fun_prop) ?_).mono fun z hz _ _ _ => hz
       simp only [zero_smul, add_zero, zero_mul]
@@ -361,7 +361,7 @@ theorem LevelCornerBelow.frame {V : Finset ℝ³} {p a b d : ℝ³} (h : LevelCo
     simp only [inner_add_left, real_inner_smul_left, hlev, inner_cross_left] at h1
     by_contra hc
     push Not at hc
-    nlinarith
+    nlinarith only [hDD, h1, hc]
   · rw [hpa]
     simp only [inner_add_left, real_inner_smul_left, hed, inner_cross_right]
     ring
@@ -384,7 +384,7 @@ theorem LevelCornerBelow.hasInwardMotion_of_side {V : Finset ℝ³} {p a b d : �
   obtain ⟨α, β, ζ, hβ, hζ, hpa, hα, hE, he, hd⟩ := h.frame
   rw [hα] at ha
   set E := ⟪b - a, b - a⟫ with hEdef
-  have hα0 : α < 0 := by by_contra hc; push Not at hc; nlinarith
+  have hα0 : α < 0 := by by_contra hc; push Not at hc; nlinarith only [ha, hE, hc]
   obtain ⟨c, m, hc0, hc1, hc2, hm, hmA⟩ : ∃ c m : ℝ, 0 < c ∧ -α < c ∧ c < 1 - α ∧ 0 < m ∧
       ∀ X Y : ℝ, α * X + Y ≤ 0 → Y ≤ m * X :=
     ⟨-α + 1 / 2, -α, by linarith, by linarith, by linarith, by linarith, fun X Y h => by linarith⟩
@@ -401,7 +401,7 @@ theorem LevelCornerBelow.hasInwardMotion_of_side {V : Finset ℝ³} {p a b d : �
       have := mul_le_mul_of_nonneg_left h4 (show 0 ≤ 2 * κ / m by positivity)
       rwa [show 2 * κ / m * (m * X) = 2 * κ * X by field_simp] at this
     rcases h1.lt_or_eq with h1 | h1
-    · nlinarith
+    · nlinarith only [hκ0, h5, h1]
     · subst h1
       have hY : Y < 0 := lt_of_le_of_ne (by linarith) (hXY.resolve_left (by simp))
       have := mul_neg_of_pos_of_neg (show 0 < 2 * κ / m by positivity) hY
@@ -410,7 +410,7 @@ theorem LevelCornerBelow.hasInwardMotion_of_side {V : Finset ℝ³} {p a b d : �
     have e1 : c * E * (c * X - Y) + (-κ * X + (c * E + 1) * Y) = Y - (2 + (1 - α)) * X := by rw [hκ]; ring
     rw [e1]
     rcases h1.lt_or_eq with h1 | h1
-    · nlinarith
+    · linarith only [h2, h1]
     · subst h1
       have hY : Y < 0 := lt_of_le_of_ne (by linarith) (hXY.resolve_left (by simp))
       linarith
@@ -423,8 +423,8 @@ theorem LevelCornerBelow.hasInwardMotion_of_acute {V : Finset ℝ³} {p a b d : 
   obtain ⟨α, β, ζ, hβ, hζ, hpa, hα, hE, he, hd⟩ := h.frame
   rw [hα] at ha hb
   set E := ⟪b - a, b - a⟫ with hEdef
-  have hα1 : α < 1 := by by_contra hc; push Not at hc; nlinarith
-  have hα0 : 0 < α := by by_contra hc; push Not at hc; nlinarith
+  have hα1 : α < 1 := by by_contra hc; push Not at hc; nlinarith only [hb, ha, hc]
+  have hα0 : 0 < α := by by_contra hc; push Not at hc; nlinarith only [hb, ha, hα1, hc]
   set θ := α * (1 - α) * E / 16 with hθ
   have hθ0 : 0 < θ := by have := mul_pos (mul_pos hα0 (sub_pos.2 hα1)) hE; linarith
   refine hasInwardMotion_of_levelFrame_below (a := a) (d := d) (e := b - a) (q := p) (p := p) (α := α) (β := β)
@@ -438,7 +438,7 @@ theorem LevelCornerBelow.hasInwardMotion_of_acute {V : Finset ℝ³} {p a b d : 
     rw [e1]
     refine mul_neg_of_pos_of_neg hθ0 ?_
     rcases h1.lt_or_eq with h1 | h1
-    · nlinarith
+    · nlinarith only [hb, ha, h2, h1]
     · subst h1
       have hY : Y < 0 := lt_of_le_of_ne (by linarith) (hXY.resolve_left (by simp))
       linarith
@@ -448,9 +448,9 @@ theorem LevelCornerBelow.hasInwardMotion_of_acute {V : Finset ℝ³} {p a b d : 
     rw [e1]
     refine mul_neg_of_pos_of_neg hθ0 ?_
     rcases h1.lt_or_eq with h1 | h1
-    · nlinarith
+    · nlinarith only [hb, ha, h2, h1]
     · subst h1
-      have hY : Y < 0 := lt_of_le_of_ne (by linarith) (hXY.resolve_left (by simp))
+      have hY : Y < 0 := lt_of_le_of_ne (by linarith only [h2]) (hXY.resolve_left (by simp))
       linarith
   · intro x hx r ζ hxa hneg
     refine ⟨?_, ?_⟩
@@ -550,7 +550,7 @@ theorem LevelCornerBelow.hasInwardMotion_of_right {V : Finset ℝ³} {p a b d : 
       rw [h, inner_add_right, inner_add_right, real_inner_smul_right n e k, real_inner_smul_right n f l,
         real_inner_smul_right n d m, hnd, mul_zero, add_zero]
     rw [inner_sub_right] at h1
-    linarith
+    linarith only [h1]
   have vx := val x _ _ _ hxa
   have m0 := hmax a haV
   have m1 := hmax b hbV
@@ -581,33 +581,33 @@ theorem LevelCornerBelow.hasInwardMotion_of_right {V : Finset ℝ³} {p a b d : 
     rw [show a + r • e + s • (p - a) - x = r • e + s • (p - a) - (x - a) by abel, hxa, hqa]; module
   rcases hs.lt_or_eq with hs0 | hs0
   · -- `x` is over the side `pa` or `pb`, or inside
-    obtain ⟨k1, k2⟩ := max_corner (r := r) (s := s) (X := X) (W := Y) hr hs0 hrs (by linarith) (by linarith)
+    obtain ⟨k1, k2⟩ := max_corner (r := r) (s := s) (X := X) (W := Y) hr hs0 hrs (by linarith only [m0]) (by linarith only [m1])
     rcases lt_or_ge ζ (s * ζq) with hlt | hge
     · left
       refine ⟨_, hH, _, hHx, ?_⟩
       rw [iv]
-      exact mul_neg_of_pos_of_neg (by linarith)
-        (neg_at_corner (α := 0) hXY (by linarith) (by linarith) ⟨by norm_num, by norm_num⟩)
+      exact mul_neg_of_pos_of_neg (by linarith only [hlt])
+        (neg_at_corner (α := 0) hXY (by linarith only [k1]) (by linarith only [k2]) ⟨by norm_num, by norm_num⟩)
     · right; left
       rw [hxd, iu, hturn]
       rcases k1.lt_or_eq with hY0 | hY0
       · -- `x` is over the side `pb`
         have hrs1 : 1 - r = s := by
           by_contra hcon
-          have h1 : 0 < 1 - r - s := lt_of_le_of_ne (by linarith) fun h0 => hcon (by linarith)
+          have h1 : 0 < 1 - r - s := lt_of_le_of_ne (by linarith only [hrs]) fun h0 => hcon (by linarith only [hrs, h0])
           have := mul_le_mul_of_nonneg_left k2 hr
-          linarith [mul_pos h1 hY0]
+          linarith only [m2, this, mul_pos h1 hY0]
         rw [hrs1]
         have h1 : s * ζq * ⟪d, d⟫ * Y ≤ ζ * ⟪d, d⟫ * Y := by gcongr
         have h2 : σ * (s * Y + s * G * X) ≤ σ * (s * Y + s * G * Y) := by gcongr
         have h3 : 0 < σ * (1 + G) * (s * Y) := by positivity
         have h4 : s * ζq * ⟪d, d⟫ * Y = 2 * (σ * (1 + G) * (s * Y)) := by linear_combination (-(s * Y)) * hσG
-        linarith
+        linarith only [h1, h2, h3, h4]
       · -- `x` is over the side `pa`
-        have hXn : X < 0 := lt_of_le_of_ne (by linarith) (hXY.resolve_right (by rw [← hY0]; simp))
+        have hXn : X < 0 := lt_of_le_of_ne (by linarith only [k2, hY0]) (hXY.resolve_right (by rw [← hY0]; simp))
         rw [← hY0]
         have := mul_neg_of_pos_of_neg (show 0 < σ * (s * G) by positivity) hXn
-        linarith
+        linarith only [this]
   · -- `x` is over the side `ab`
     subst hs0
     have hζ0 := hζ rfl
@@ -620,10 +620,10 @@ theorem LevelCornerBelow.hasInwardMotion_of_right {V : Finset ℝ³} {p a b d : 
           rw [hba, show x - (a + e) = (x - a) - e by abel, hxa, h1]; module⟩)
         have a1 : X ≤ 0 := by
           by_contra hc
-          linarith [mul_pos r1 (not_le.1 hc)]
+          linarith only [m1, mul_pos r1 (not_le.1 hc)]
         have hY0 : Y < 0 := by
-          refine lt_of_le_of_ne (by linarith) fun h0 => ?_
-          have : X = 0 := by linarith
+          refine lt_of_le_of_ne (by linarith only [hW, a1]) fun h0 => ?_
+          have : X = 0 := by linarith only [hW, a1, h0]
           rcases hXY with h | h
           · exact h this
           · exact h h0
@@ -631,7 +631,7 @@ theorem LevelCornerBelow.hasInwardMotion_of_right {V : Finset ℝ³} {p a b d : 
         rw [hxd, iu, hturn]
         have h1 := mul_pos_of_neg_of_neg (mul_neg_of_neg_of_pos hneg hD) hY0
         have h2 := mul_neg_of_pos_of_neg (mul_pos hσ0 r1) hY0
-        linarith
+        linarith only [h1, h2]
     · -- `x` is `a` or `b`
       subst h0
       rw [zero_smul, add_zero] at hxa
@@ -650,31 +650,31 @@ theorem LevelCornerBelow.hasInwardMotion_of_right {V : Finset ℝ³} {p a b d : 
         · rw [hxa, show b - a = e by rw [hba]; abel]; ext i; fin_cases i <;> simp [cross] <;> ring
       rcases hr01 with rfl | rfl
       · -- `a` moves toward `p`
-        rcases (show Y ≤ 0 by linarith).lt_or_eq with hY0 | hY0
+        rcases (show Y ≤ 0 by linarith only [m2]).lt_or_eq with hY0 | hY0
         · right; left
           rw [hxd, hturn]
-          linarith [mul_neg_of_pos_of_neg hσ0 hY0]
-        · have hXn : X < 0 := lt_of_le_of_ne (by linarith) (hXY.resolve_right (by rw [hY0]; simp))
+          linarith only [mul_neg_of_pos_of_neg hσ0 hY0]
+        · have hXn : X < 0 := lt_of_le_of_ne (by linarith only [m1]) (hXY.resolve_right (by rw [hY0]; simp))
           right; right
           refine ⟨by rw [hxd]; ring, p, hqV, σ, σ * ζq, hσ0.le, ?_, ?_⟩
           · rw [turn x 0 0 0 (by rw [hxa]; module)]
             rw [zero_smul, sub_eq_zero] at hxa
             rw [hxa, hqa]; module
           · rw [iu, iv, it, hY0]
-            linarith [mul_neg_of_pos_of_neg hk hXn]
+            linarith only [mul_neg_of_pos_of_neg hk hXn]
       · -- `b` does not move for `ε = 0`
         have hxb : x - b = 0 := by rw [hba, show x - (a + e) = (x - a) - e by abel, hxa]; module
         right; right
         refine ⟨by rw [hxb, inner_zero_left], x, hx, 0, 0, le_rfl, ?_, ?_⟩
         · rw [turn x 1 0 0 (by rw [hxa]; module)]; module
         · rw [hxb, inner_zero_left, it]
-          have h1 : 0 ≤ X := by linarith
+          have h1 : 0 ≤ X := by linarith only [m0]
           have h2 : Y - 2 * X < 0 := by
             rcases h1.lt_or_eq with h1 | h1
-            · linarith
+            · linarith only [m2, h1]
             · have : Y ≠ 0 := hXY.resolve_left (by rw [← h1]; simp)
-              have := lt_of_le_of_ne (show Y ≤ 0 by linarith) this
-              linarith
+              have := lt_of_le_of_ne (show Y ≤ 0 by linarith only [m2, h1]) this
+              linarith only [m0, this]
           linarith [mul_neg_of_pos_of_neg hk h2]
 
 /-- The angle at `a` is acute, the angle at `b` is not obtuse, and a vertex lies below `a`. -/
@@ -684,8 +684,8 @@ theorem LevelCornerBelow.hasInwardMotion_of_under {V : Finset ℝ³} {p a b d : 
   obtain ⟨α, β, ζ, hβ, hζ, hpa, hα, hE, he, hd⟩ := h.frame
   rw [hα] at ha hb
   set E := ⟪b - a, b - a⟫ with hEdef
-  have hα1 : α ≤ 1 := by by_contra hc; push Not at hc; nlinarith
-  have hα0 : 0 < α := by by_contra hc; push Not at hc; nlinarith
+  have hα1 : α ≤ 1 := by by_contra hc; push Not at hc; nlinarith only [hb, ha, hc]
+  have hα0 : 0 < α := by by_contra hc; push Not at hc; nlinarith only [hb, ha, hc]
   obtain ⟨c, hc⟩ : ∃ c, c = -α / 2 := ⟨_, rfl⟩
   obtain ⟨κ, hκ⟩ : ∃ κ, κ = c * c * E + 2 := ⟨_, rfl⟩
   have hκ0 : 0 < κ := by have := mul_nonneg (mul_self_nonneg c) hE.le; linarith

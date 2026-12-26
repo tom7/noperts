@@ -66,7 +66,7 @@ theorem near_off {X Y a b P R lam μ φ N : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (
       rcases hτ.eq_or_lt with e | e
       · rw [← e, one_mul]; exact k
       · rw [h, mul_zero] at c1
-        have h3 : 0 ≤ ζ * (τ - 1) * (Y - P) := by linarith
+        have h3 : 0 ≤ ζ * (τ - 1) * (Y - P) := by linarith only [c1]
         have h4 : 0 ≤ Y - P := nonneg_of_mul_nonneg_right h3 (mul_pos hζ (by linarith))
         have h5 := mul_nonneg hτ' (k2 (by linarith)).le
         linarith
@@ -100,12 +100,12 @@ theorem near_off {X Y a b P R lam μ φ N : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (
       rcases le_or_gt 1 τ with hτ | hτ
       · exact k0 τ hτ c1
       rcases le_or_gt τ 0 with h0 | h0
-      · linarith [mul_nonneg_of_nonpos_of_nonpos h0 k1.le]
+      · linarith only [k2, mul_nonneg_of_nonpos_of_nonpos h0 k1.le]
       by_cases h : a = 0
-      · linarith [e0 h, mul_pos_of_neg_of_neg (sub_neg.2 hτ) k1]
+      · linarith only [e0 h, mul_pos_of_neg_of_neg (sub_neg.2 hτ) k1]
       · have ha' : 0 < a := lt_of_le_of_ne ha (Ne.symm h)
         have h3 : 0 ≤ ζ ^ 2 * N * a := by positivity
-        have h4 : 0 ≤ ζ * τ * (P - Y) := (mul_pos (mul_pos hζ h0) (by linarith)).le
+        have h4 : 0 ≤ ζ * τ * (P - Y) := (mul_pos (mul_pos hζ h0) (by linarith only [hP, hY])).le
         have h5 : τ ≤ ζ * ((P - Y) / a) := by
           rw [← mul_div_assoc, le_div_iff₀ ha']; linarith
         exact k3.trans_le (mul_le_mul_of_nonpos_right h5 k1.le)
@@ -135,7 +135,7 @@ theorem key {X Y μ φ ρ N : ℝ} (h : μ * Y + φ < ρ * Y) :
   have m1 := mul_lt_mul_of_pos_left k2 hζ
   have m2 : ζ * (ρ - ζ * N) * (Y - ζ * N * X) ≤ τ * (1 + ζ * ρ) * (Y - ζ * N * X) := by
     rcases H with ⟨hY, H⟩ | ⟨hY, H⟩ | H
-    · exact mul_le_mul_of_nonneg_right (by linarith) (k3 hY).le
+    · exact mul_le_mul_of_nonneg_right (by linarith only [H]) (k3 hY).le
     · exact mul_le_mul_of_nonpos_right (by linarith) (k4 hY).le
     · exact (congrArg (· * (Y - ζ * N * X)) (show ζ * (ρ - ζ * N) = τ * (1 + ζ * ρ) by linarith)).le
   refine lt_of_mul_lt_mul_right (a := 1 + ζ * ρ) ?_ k1.le
@@ -149,20 +149,20 @@ theorem near_tie {X Y a b P R μ φ N : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hP :
   filter_upwards [key (X := X) (Y := Y) (μ := μ) (φ := φ) (ρ := μ) (N := N) (by linarith), self_mem_nhdsWithin] with ζ k hζ τ c1 c2 hτ
   have hB : 0 < ζ * (1 - τ) := mul_pos hζ (sub_pos.2 hτ)
   have m1 := mul_le_mul_of_nonneg_left (show P - Y ≤ μ * a by linarith) hB.le
-  have m2 := mul_le_mul_of_nonneg_left (show μ * b ≤ Y + R by linarith) hB.le
+  have m2 := mul_le_mul_of_nonneg_left (show μ * b ≤ Y + R by linarith only [h2]) hB.le
   refine k τ ?_
   rcases ha.eq_or_lt with h | h
-  · refine Or.inl ⟨by rw [← h] at h1; linarith, ?_⟩
+  · refine Or.inl ⟨by rw [← h] at h1; linarith only [hP, h1], ?_⟩
     rcases hb.eq_or_lt with h' | h'
     · rw [← h'] at c2
       rw [← h] at h1
-      linarith [mul_pos hB (show 0 < Y + R by linarith)]
+      linarith only [c2, mul_pos hB (show 0 < Y + R by linarith only [hP, hR, h1])]
     · exact le_of_mul_le_mul_right (by linarith) h'
   rcases hb.eq_or_lt with h' | h'
   · refine Or.inr (Or.inl ⟨?_, le_of_mul_le_mul_right (by linarith) h⟩)
     by_contra! hY
     rw [← h'] at c2
-    linarith [mul_pos hB (show 0 < Y + R by linarith)]
+    linarith [mul_pos hB (show 0 < Y + R by linarith only [hR, hY])]
   · exact Or.inr (Or.inr (le_antisymm (le_of_mul_le_mul_right (by linarith) h) (le_of_mul_le_mul_right (by linarith) h')))
 
 /-- A vertex on the line, when another point `(X + f, W)` of the face is strictly below the line. Then a small `φ > 0` is possible. -/
@@ -174,7 +174,7 @@ theorem near_strict {X Y a b P R μ N f W : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (
   have ne : ∀ ζ τ : ℝ, 0 < ζ * (1 - τ) → (τ + ζ ^ 2 * N) * f ≤ ζ * (1 - τ) * (W - Y) → f ≠ 0 := by
     intro ζ τ hB c3 h
     rw [h] at c3 hW
-    linarith [mul_pos hB (show 0 < Y - W by linarith)]
+    linarith only [c3, mul_pos hB (show 0 < Y - W by linarith only [hW])]
   rcases ha.eq_or_lt with h | h
   · -- the right end
     have hY : 0 < Y := by rw [← h] at h1; linarith
@@ -196,7 +196,7 @@ theorem near_strict {X Y a b P R μ N f W : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (
     · refine Eventually.of_forall fun φ => ?_
       filter_upwards [self_mem_nhdsWithin] with ζ hζ τ _ c2 _ hτ
       rw [← h'] at c2
-      linarith [mul_pos (mul_pos hζ (sub_pos.2 hτ)) (show 0 < Y + R by linarith)]
+      linarith [mul_pos (mul_pos hζ (sub_pos.2 hτ)) (show 0 < Y + R by linarith only [hR, hY])]
     have hY : Y < 0 := not_le.1 hY
     rcases eq_or_ne f 0 with f0 | f0
     · refine Eventually.of_forall fun φ => ?_
@@ -220,7 +220,7 @@ theorem near_strict {X Y a b P R μ N f W : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (
     have e : τ + ζ ^ 2 * N = ζ * (1 - τ) * μ :=
       le_antisymm (le_of_mul_le_mul_right (by linarith) h) (le_of_mul_le_mul_right (by linarith) h')
     rw [e] at c3
-    linarith [mul_pos hB (show 0 < Y + μ * f - W by linarith)]
+    linarith [mul_pos hB (show 0 < Y + μ * f - W by linarith only [hW])]
 
 /-! ### One face -/
 
@@ -292,7 +292,7 @@ theorem face_strict {F : Finset ℝ³} {e u p q w : ℝ³} {μ ν o N : ℝ} (hN
   have c3 := support hζ (subset_convexHull ℝ _ hw) ht
   refine speed_lt hζ ?_
   by_cases h : ⟪u, v⟫ - μ * ⟪e, v⟫ - ν = 0 ∧ t * ζ < 1
-  · have := k2 h.1 (t * ζ) (by linarith) (by linarith) (by linarith) h.2
+  · have := k2 h.1 (t * ζ) (by linarith only [c1]) (by linarith) (by linarith) h.2
     linarith [h.1]
   · exact k1 (t * ζ) (by linarith) (by linarith) fun h0 => not_lt.1 fun h1 => h ⟨h0, h1⟩
 
@@ -370,12 +370,12 @@ theorem of_near {F G : Finset ℝ³} {n u p q r s : ℝ³} {o μ ν : ℝ} (hn :
     have a2 : ∀ x ∈ G, ⟪-e, r⟫ ≤ ⟪-e, x⟫ ∧ ⟪-e, x⟫ ≤ ⟪-e, s⟫ := fun x hx => by simpa using (bG x hx).symm
     have a3 : -o < ⟪-u, s⟫ := by simpa using ts
     have a4 : ⟪-u, r⟫ < -o := by simpa using tr
-    have a5 : ⟪-u, s⟫ ≤ μ * ⟪-e, s⟫ + -ν := by simp only [inner_neg_left]; linarith
-    have a6 : ⟪-u, r⟫ ≤ μ * ⟪-e, r⟫ + -ν := by simp only [inner_neg_left]; linarith
+    have a5 : ⟪-u, s⟫ ≤ μ * ⟪-e, s⟫ + -ν := by simp only [inner_neg_left]; linarith only [ls]
+    have a6 : ⟪-u, r⟫ ≤ μ * ⟪-e, r⟫ + -ν := by simp only [inner_neg_left]; linarith only [lr]
     rcases hw with ⟨w, hw, lw⟩ | ⟨w, hw, lw⟩
     · obtain ⟨φ, h, hφ⟩ := ((face_strict hN0 hp hq h1 bF tp tq lp lq hw lw).and (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
       exact ⟨φ, h, face_tie hN0 hs hr a1 a2 a3 a4 a5 a6 (neg_neg_of_pos hφ)⟩
-    · obtain ⟨φ, h, hφ⟩ := ((face_strict (N := N) hN0 hs hr a1 a2 a3 a4 a5 a6 hw (by simp only [inner_neg_left]; linarith)).and
+    · obtain ⟨φ, h, hφ⟩ := ((face_strict (N := N) hN0 hs hr a1 a2 a3 a4 a5 a6 hw (by simp only [inner_neg_left]; linarith only [lw])).and
         (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
       exact ⟨-φ, face_tie hN0 hp hq h1 bF tp tq lp lq (neg_neg_of_pos hφ), by rw [neg_neg]; exact h⟩
   obtain ⟨ζ, ⟨⟨kF, kG⟩, ⟨rF, lF⟩, rG, lG⟩, hζ⟩ := (((evF.and evG).and (((right_end (N := N) hp (fun x hx => (bF x hx).2) tp).and
@@ -498,7 +498,7 @@ theorem of_sign {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (ha
     have h1 := ParallelFaces.inner_eq_of_mem_convexHull hF hp
     have h2 := ParallelFaces.inner_eq_of_mem_convexHull hG hr
     simp only [inner_zero_left] at h1 h2
-    linarith
+    linarith only [hab, h1, h2]
   have hl : l ≠ 0 := by rintro rfl; simp at h1
   have hN : 0 < ⟪n, n⟫ := real_inner_self_pos.2 hn
   have hL : 0 < ⟪l, l⟫ := real_inner_self_pos.2 hl
@@ -562,21 +562,21 @@ theorem of_sign {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (ha
   · rw [e3]; exact tr
   · rw [e3]; exact tq
   · rw [e3]; exact ts
-  · rw [e3, e2]; linarith [hline p, mul_nonpos_of_nonpos_of_nonneg hρ.le (sub_nonneg.2 mp)]
+  · rw [e3, e2]; linarith only [hline p, mul_nonpos_of_nonpos_of_nonneg hρ.le (sub_nonneg.2 mp)]
   · rw [e3, e2]; linarith [hline q, mul_nonpos_of_nonpos_of_nonneg hρ.le (sub_nonneg.2 mq)]
-  · rw [e3, e2]; linarith [hline r, mul_nonneg_of_nonpos_of_nonpos hρ.le (sub_nonpos.2 mr)]
-  · rw [e3, e2]; linarith [hline s, mul_nonneg_of_nonpos_of_nonpos hρ.le (sub_nonpos.2 ms)]
+  · rw [e3, e2]; linarith only [hline r, mul_nonneg_of_nonpos_of_nonpos hρ.le (sub_nonpos.2 mr)]
+  · rw [e3, e2]; linarith only [hline s, mul_nonneg_of_nonpos_of_nonpos hρ.le (sub_nonpos.2 ms)]
   · simp only [exists_mem_image, e2, e3]
     refine hw.imp ?_ ?_ <;> rintro ⟨w, hw, h⟩ <;> refine ⟨w, hw, ?_⟩
-    · linarith [hline w, mul_neg_of_neg_of_pos hρ (sub_pos.2 h)]
-    · linarith [hline w, mul_pos_of_neg_of_neg hρ (sub_neg.2 h)]
+    · linarith only [hline w, mul_neg_of_neg_of_pos hρ (sub_pos.2 h)]
+    · linarith only [hline w, mul_pos_of_neg_of_neg hρ (sub_neg.2 h)]
 
 theorem of_lt {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (hab : a < b) (h : Chords F G n l p q r s a b t)
     (hmn : ⟪m, n⟫ = 0) (hmd : ⟪m, cross n l⟫ ≠ 0) (mp : c ≤ ⟪m, p⟫) (mq : c ≤ ⟪m, q⟫) (mr : ⟪m, r⟫ ≤ c) (ms : ⟪m, s⟫ ≤ c)
     (hw : (∃ w ∈ F, c < ⟪m, w⟫) ∨ ∃ w ∈ G, ⟪m, w⟫ < c) : IsLocallyRupert (F ∪ G) := by
   rcases lt_or_gt_of_ne hmd with h0 | h0
   · exact of_sign hab h hmn h0 mp mq mr ms hw
-  · exact of_sign hab h.flip hmn (by rw [cross_neg_right, inner_neg_right]; linarith) mq mp ms mr hw
+  · exact of_sign hab h.flip hmn (by rw [cross_neg_right, inner_neg_right]; linarith only [h0]) mq mp ms mr hw
 
 theorem of_ne {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (hab : a ≠ b) (h : Chords F G n l p q r s a b t)
     (hmn : ⟪m, n⟫ = 0) (hmd : ⟪m, cross n l⟫ ≠ 0) (mp : c ≤ ⟪m, p⟫) (mq : c ≤ ⟪m, q⟫) (mr : ⟪m, r⟫ ≤ c) (ms : ⟪m, s⟫ ≤ c)
@@ -675,7 +675,7 @@ theorem of_chords {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (
     have m1 := mul_pos hε (sub_pos.2 tp)
     have m2 := mul_pos hε (sub_pos.2 ts)
     have := fr p; have := fr q; have := fr r; have := fr s
-    exact gen ε hε.ne' (by linarith) (by linarith) (by linarith) (by linarith) (Or.inl (by linarith))
+    exact gen ε hε.ne' (by linarith) (by linarith) (by linarith) (by linarith only [ms, m2]) (Or.inl (by linarith only [mp, m1]))
   · obtain ⟨x, -, hx⟩ := hoff
     have z : ∀ x, ⟪m, x⟫ = 0 := fun x => by rw [fr, hs, zero_mul]
     rw [z] at mp mr hx
@@ -689,7 +689,8 @@ theorem of_chords {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (
     have m1 := mul_pos hε (sub_pos.2 tq)
     have m2 := mul_pos hε (sub_pos.2 tr)
     have := fr p; have := fr q; have := fr r; have := fr s
-    exact gen (-ε) (neg_ne_zero.2 hε.ne') (by linarith) (by linarith) (by linarith) (by linarith) (Or.inr (by linarith))
+    exact gen (-ε) (neg_ne_zero.2 hε.ne') (by linarith) (by linarith only [mq, m1]) (by linarith only [mr, m2]) (by linarith)
+      (Or.inr (by linarith))
 
 theorem _root_.MinimalityExtra.touchingChordsIsLocallyRupert : TouchingChordsIsLocallyRupert := by
   intro F G n l m p q r s a b c t hab hF hG hnl h1 h2 hp hq hr hs bF bG tp tr tq ts hmn mp mq mr ms hoff

@@ -483,8 +483,8 @@ theorem isLocallyRupert_mirror_hidden {T B0 pB A0 pA g : ℝ × ℝ} {a b : ℝ}
       fin_cases i <;> refine lt_of_lt_of_eq ?_ (view _ _ _ _ _ _).symm <;>
         simp only [m0, mb, ma, ma']
       exacts [a1, a2, a3, a4]
-  · have h10 : 0 < ⟪pt b pB - pt 0 B0, pt 1 w⟫ := dep _ _ _ _ (by nlinarith)
-    have h12 : 0 < ⟪pt b pB - pt 0 A0, pt 1 w⟫ := dep _ _ _ _ (by nlinarith)
+  · have h10 : 0 < ⟪pt b pB - pt 0 B0, pt 1 w⟫ := dep _ _ _ _ (by linarith only [z1])
+    have h12 : 0 < ⟪pt b pB - pt 0 A0, pt 1 w⟫ := dep _ _ _ _ (by linarith only [z2])
     refine ⟨1, fun i hi => ?_⟩
     fin_cases i
     · simp only [inner_zero_right]; exact Or.inr (lex _ h10)
@@ -492,9 +492,9 @@ theorem isLocallyRupert_mirror_hidden {T B0 pB A0 pA g : ℝ × ℝ} {a b : ℝ}
     · simp only [inner_zero_right]; exact Or.inl (lex _ h12)
     · simp only [inner_zero_right]
       rcases z3 with z3 | z3
-      · have h : 0 < ⟪pt 0 B0 - pt (-a) pA, pt 1 w⟫ := dep _ _ _ _ (by nlinarith)
+      · have h : 0 < ⟪pt 0 B0 - pt (-a) pA, pt 1 w⟫ := dep _ _ _ _ (by linarith only [z3])
         exact Or.inr (lex _ h)
-      · have h : 0 < ⟪pt 0 A0 - pt (-a) pA, pt 1 w⟫ := dep _ _ _ _ (by nlinarith)
+      · have h : 0 < ⟪pt 0 A0 - pt (-a) pA, pt 1 w⟫ := dep _ _ _ _ (by linarith only [z3])
         exact Or.inl (lex _ h)
 
 /-- A point strictly inside the triangle `B0, pB+g, pB-g` is inside the outline. -/
@@ -519,11 +519,11 @@ theorem leftOfAll_of_triangle {B0 pB A0 pA g : ℝ × ℝ} {ρ l0 l1 l2 : ℝ} (
   have s3 : 0 < orient A0 (pA - ρ • g) (pB + g) := lt_of_lt_of_eq t2 (c _ _ _)
   have s4 : 0 < orient (pA - ρ • g) B0 (pB + g) := t4
   refine ⟨?_, ?_, ?_, ?_⟩ <;> rw [lin]
-  · rw [(z _ _).1, (z _ _).2]; nlinarith [mul_pos h2' u1]
+  · rw [(z _ _).1, (z _ _).2]; linarith only [mul_pos h2' u1]
   · have t1' : 0 < orient (pB + g) A0 B0 := by rw [← c]; exact t1
-    rw [(z _ _).1]; nlinarith [mul_pos h2' u2, mul_pos h0 t1']
-  · nlinarith [mul_pos h2' u3, mul_pos h0 t3, mul_pos h1' s3]
-  · rw [(z _ _).2]; nlinarith [mul_pos h2' u4, mul_pos h1' s4]
+    rw [(z _ _).1]; linarith only [mul_pos h2' u2, mul_pos h0 t1']
+  · linarith only [mul_pos h2' u3, mul_pos h0 t3, mul_pos h1' s3]
+  · rw [(z _ _).2]; linarith only [mul_pos h2' u4, mul_pos h1' s4]
 
 /-- The hypotheses of Lemma MN are satisfiable, with `T` outside the quadrilateral `B0, pB, A0, pA`. -/
 example : let B0 : ℝ × ℝ := (0, -1); let pB : ℝ × ℝ := (1, 0); let A0 : ℝ × ℝ := (0, 1)

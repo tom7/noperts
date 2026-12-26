@@ -46,13 +46,13 @@ theorem act_pos (h : 1 / 2 ≤ x - z) (hz : 0 ≤ z) (hg0 : -1 / 2 ≤ g) (hg : 
   have h0 : 0 < act x z 0 (17 / 25) := by
     unfold act; nlinarith [sq_nonneg (x - 12 / 17), mul_nonneg hz (sub_nonneg.2 h), sq_nonneg (x - z - 1/2)]
   have h1 : 0 < act x z (-1 / 2) (17 / 25) := by
-    unfold act; nlinarith [sq_nonneg (x - z - 1 / 2)]
+    unfold act; linarith only [h, sq_nonneg (x - z - 1 / 2)]
   have e : act x z g (17 / 25) = (1 + 2 * g) * act x z 0 (17 / 25) + (-2 * g) * act x z (-1 / 2) (17 / 25) := by unfold act; ring
   rw [e]
   rcases hg.eq_or_lt with rfl | hg
   · simpa using h0
-  · have := mul_nonneg (show 0 ≤ 1 + 2 * g by linarith) h0.le
-    have := mul_pos (show 0 < -2 * g by linarith) h1
+  · have := mul_nonneg (show 0 ≤ 1 + 2 * g by linarith only [hg0]) h0.le
+    have := mul_pos (show 0 < -2 * g by linarith only [hg]) h1
     linarith
 
 /-- The second expression grows with `z`. -/
@@ -60,40 +60,37 @@ theorem val_mono {z' : ℝ} (hz : 0 ≤ z) (hzz : z ≤ z') (hx : 1 / 2 ≤ x) (
     val x z g (17 / 25) ≤ val x z' g (17 / 25) := by
   have e : val x z' g (17 / 25) - val x z g (17 / 25) = (z' - z) * ((1828 / 625 * x - 714 / 625) + g * (7184 / 625 * x - 3992 / 625)
       + g ^ 2 * (204 / 25 * x - 94 / 25) + (z + z') * (914 / 625 + g * (1764 / 625) + g ^ 2 * (34 / 25))) := by unfold val; ring
-  have h1 : 0 ≤ 914 / 625 + g * (1764 / 625) + g ^ 2 * (34 / 25) := by nlinarith [sq_nonneg g]
+  have h1 : 0 ≤ 914 / 625 + g * (1764 / 625) + g ^ 2 * (34 / 25) := by linarith only [hg0, sq_nonneg g]
   have h2 : 0 ≤ (1828 / 625 * x - 714 / 625) + g * (7184 / 625 * x - 3992 / 625) + g ^ 2 * (204 / 25 * x - 94 / 25) := by
     have a1 : 0 ≤ (1828 / 625 * (1 / 2) - 714 / 625) + g * (7184 / 625 * (1 / 2) - 3992 / 625) + g ^ 2 * (204 / 25 * (1 / 2) - 94 / 25) := by
-      nlinarith [sq_nonneg g]
+      linarith only [hg, h1, sq_nonneg g]
     have a2 : 0 ≤ (1828 / 625 - 714 / 625) + g * (7184 / 625 - 3992 / 625) + g ^ 2 * (204 / 25 - 94 / 25) := by
-      nlinarith [sq_nonneg (g + 1 / 2)]
-    nlinarith [mul_nonneg (show 0 ≤ 2 * (1 - x) by linarith) a1, mul_nonneg (show 0 ≤ 2 * x - 1 by linarith) a2]
-  have := mul_nonneg (sub_nonneg.2 hzz) (add_nonneg h2 (mul_nonneg (show 0 ≤ z + z' by linarith) h1))
-  linarith
+      linarith only [hg0, sq_nonneg (g + 1 / 2)]
+    linarith only [mul_nonneg (show 0 ≤ 2 * (1 - x) by linarith only [hx1]) a1, mul_nonneg (show 0 ≤ 2 * x - 1 by linarith only [hx]) a2]
+  have := mul_nonneg (sub_nonneg.2 hzz) (add_nonneg h2 (mul_nonneg (show 0 ≤ z + z' by linarith only [hz, hzz]) h1))
+  linarith only [e, this]
 
 theorem val_half_neg (hx : 1 / 2 ≤ x) (hx1 : x ≤ 77 / 100) (hg0 : -1 / 2 ≤ g) (hg : g ≤ 0) : val x (x - 1 / 2) g (17 / 25) < 0 := by
   have e : val x (x - 1 / 2) g (17 / 25) = (744 / 125 * (x * (x - 1)) + 1299 / 1250) + g * (14304 / 625 * (x * (x - 1)) + 4137 / 625)
       + g ^ 2 * (13728 / 625 * (x * (x - 1)) + 6303 / 1250) := by unfold val; ring
   rw [e]
-  have h1 : x * (x - 1) ≤ -1771 / 10000 := by nlinarith
-  have h2 : -1 / 4 ≤ x * (x - 1) := by nlinarith [sq_nonneg (x - 1 / 2)]
+  have h1 : x * (x - 1) ≤ -1771 / 10000 := by nlinarith only [hx, hx1]
+  have h2 : -1 / 4 ≤ x * (x - 1) := by linarith only [sq_nonneg (x - 1 / 2)]
   generalize x * (x - 1) = y at *
-  nlinarith [mul_nonneg (neg_nonneg.2 hg) (sub_nonneg.2 h2), mul_nonneg (neg_nonneg.2 hg) (sub_nonneg.2 h1),
-    mul_nonneg (neg_nonneg.2 hg) (show 0 ≤ g + 1 / 2 by linarith),
-    mul_nonneg (mul_nonneg (neg_nonneg.2 hg) (show 0 ≤ g + 1 / 2 by linarith)) (sub_nonneg.2 h2)]
+  nlinarith only [hg, h1, mul_nonneg (neg_nonneg.2 hg) (sub_nonneg.2 h2),
+    mul_nonneg (neg_nonneg.2 hg) (show 0 ≤ g + 1 / 2 by linarith only [hg0])]
 
 theorem val_plane_neg (hx : 77 / 100 ≤ x) (hx1 : x ≤ 79 / 100) (hg0 : -1 / 2 ≤ g) (hg : g ≤ 0) :
     val x ((21073 / 5000 - 3 * x - 8 * g) / 7) g (17 / 25) < 0 := by
   obtain ⟨u, rfl⟩ : ∃ u, x = 79 / 100 - u := ⟨79 / 100 - x, by ring⟩
   obtain ⟨v, rfl⟩ : ∃ v, g = -v := ⟨-g, by ring⟩
-  have hu : 0 ≤ u := by linarith
-  have hv : 0 ≤ v := by linarith
-  have hu1 : u ≤ 1 / 50 := by linarith
-  have hv1 : v ≤ 1 / 2 := by linarith
+  have hu : 0 ≤ u := by linarith only [hx1]
+  have hv : 0 ≤ v := by linarith only [hg]
+  have hu1 : u ≤ 1 / 50 := by linarith only [hx]
+  have hv1 : v ≤ 1 / 2 := by linarith only [hg0]
   unfold val
-  nlinarith [mul_nonneg hu hv, mul_nonneg hu (sub_nonneg.2 hu1), mul_nonneg hv (sub_nonneg.2 hv1), mul_nonneg (mul_nonneg hu hv) (sub_nonneg.2 hv1),
-    mul_nonneg (mul_nonneg hu hv) (sub_nonneg.2 hu1), mul_nonneg (mul_nonneg hv hv) (sub_nonneg.2 hv1),
-    mul_nonneg (mul_nonneg hv (mul_nonneg hv hv)) (sub_nonneg.2 hv1),
-    mul_nonneg (mul_nonneg hu (mul_nonneg hv hv)) (sub_nonneg.2 hv1), mul_nonneg (mul_nonneg hv hv) hu]
+  nlinarith only [hx, hx1, hg, mul_nonneg hu hv, mul_nonneg hu (sub_nonneg.2 hu1), mul_nonneg hv (sub_nonneg.2 hv1),
+    mul_nonneg (mul_nonneg hv hv) (sub_nonneg.2 hv1)]
 
 /-- The expression of the wall `edge`. -/
 def edg (x z g : ℝ) : ℝ := (1 - g) * (x ^ 2 + 2 * x * z - x - z) + g * (2 * x + z - 1) ^ 2
@@ -101,19 +98,19 @@ def edg (x z g : ℝ) : ℝ := (1 - g) * (x ^ 2 + 2 * x * z - x - z) + g * (2 * 
 theorem edg_mono {z' : ℝ} (hzz : z ≤ z') (hz : 0 ≤ z) (hz' : z' ≤ x - 1 / 2) (hg0 : -1 / 2 ≤ g) (hg : g ≤ 0) : edg x z g ≤ edg x z' g := by
   have e : edg x z' g - edg x z g = (z' - z) * ((1 - g) * (2 * x - 1) + g * (2 * (2 * x - 1) + (z + z'))) := by unfold edg; ring
   have h1 : 0 ≤ (1 - g) * (2 * x - 1) + g * (2 * (2 * x - 1) + (z + z')) := by
-    nlinarith [mul_nonneg (neg_nonneg.2 hg) (show 0 ≤ (2 * x - 1) - (z + z') by linarith),
-      mul_nonneg (show 0 ≤ 1 + 2 * g by linarith) (show 0 ≤ 2 * x - 1 by linarith)]
-  linarith [mul_nonneg (sub_nonneg.2 hzz) h1]
+    linarith only [mul_nonneg (neg_nonneg.2 hg) (show 0 ≤ (2 * x - 1) - (z + z') by linarith only [hzz, hz']),
+      mul_nonneg (show 0 ≤ 1 + 2 * g by linarith only [hg0]) (show 0 ≤ 2 * x - 1 by linarith only [hzz, hz, hz'])]
+  linarith only [e, mul_nonneg (sub_nonneg.2 hzz) h1]
 
 theorem edg_line_pos (hx : 81 / 100 ≤ x) (hx1 : x ≤ 1) (hg0 : -1 / 2 ≤ g) (hg : g ≤ 0)
     (h : 1307 / 1000 * (1 - x) - (27 / 20 + 27 / 10 * (x - 81 / 100)) * g ≤ x - 1 / 2) :
     0 ≤ edg x (1307 / 1000 * (1 - x) - (27 / 20 + 27 / 10 * (x - 81 / 100)) * g) g := by
   obtain ⟨u, rfl⟩ : ∃ u, x = 81 / 100 + u := ⟨x - 81 / 100, by ring⟩
   obtain ⟨v, rfl⟩ : ∃ v, g = -v := ⟨-g, by ring⟩
-  have hu : 0 ≤ u := by linarith
-  have hv : 0 ≤ v := by linarith
-  have hu1 : 0 ≤ 19 / 100 - u := by linarith
-  have k : 0 ≤ 617 / 10000 + 2307 / 1000 * u - v * (27 / 20 + 27 / 10 * u) := by linarith
+  have hu : 0 ≤ u := by linarith only [hx]
+  have hv : 0 ≤ v := by linarith only [hg]
+  have hu1 : 0 ≤ 19 / 100 - u := by linarith only [hx1]
+  have k : 0 ≤ 617 / 10000 + 2307 / 1000 * u - v * (27 / 20 + 27 / 10 * u) := by linarith only [h]
   unfold edg
   nlinarith [mul_nonneg hu hv, mul_nonneg hu hu1, mul_nonneg hv k, mul_nonneg (mul_nonneg hv hv) k, mul_nonneg (mul_nonneg hu hv) k,
     mul_nonneg (mul_nonneg hu hv) hu1,
@@ -125,61 +122,60 @@ theorem edge_upper (h : 1 / 2 ≤ x - z) (hx : 81 / 100 ≤ x) (hx1 : x ≤ 1) (
   by_contra! hc
   have h1 := edg_line_pos hx hx1 hg0 hg (by linarith)
   have h0 : 0 ≤ 1307 / 1000 * (1 - x) - (27 / 20 + 27 / 10 * (x - 81 / 100)) * g := by
-    have := mul_nonneg (show 0 ≤ 27 / 20 + 27 / 10 * (x - 81 / 100) by linarith) (neg_nonneg.2 hg)
-    linarith
+    have := mul_nonneg (show 0 ≤ 27 / 20 + 27 / 10 * (x - 81 / 100) by linarith only [hx]) (neg_nonneg.2 hg)
+    linarith only [hx1, this]
   -- strictly increasing in `z`
-  have h2 := edg_mono (x := x) (g := g) hc.le h0 (by linarith) hg0 hg
+  have h2 := edg_mono (x := x) (g := g) hc.le h0 (by linarith only [h]) hg0 hg
   have e : edg x z g = 0 := le_antisymm he (h1.trans h2)
   have e' := le_antisymm (h2.trans he) h1
   unfold edg at e e'
   generalize 1307 / 1000 * (1 - x) - (27 / 20 + 27 / 10 * (x - 81 / 100)) * g = y at *
   have : (z - y) * ((1 - g) * (2 * x - 1) + g * (2 * (2 * x - 1) + (y + z))) = 0 := by linear_combination e - e'
   rcases mul_eq_zero.1 this with h3 | h3
-  · linarith
-  · nlinarith [mul_nonneg (neg_nonneg.2 hg) (show 0 ≤ (2 * x - 1) - (z + y) by linarith),
-  mul_nonneg (show 0 ≤ 1 + 2 * g by linarith) (show 0 ≤ 2 * x - 1 by linarith)]
+  · linarith only [hc, h3]
+  · nlinarith only [h, hx, hg0, hg, hc, h0, h3]
 
 theorem val_edge_neg (hx : 81 / 100 ≤ x) (hx1 : x ≤ 1) (hg0 : -1 / 2 ≤ g) (hg : g ≤ 0) :
     val x (1307 / 1000 * (1 - x) - (27 / 20 + 27 / 10 * (x - 81 / 100)) * g) g (17 / 25) < 0 := by
   obtain ⟨u, rfl⟩ : ∃ u, x = 81 / 100 + u := ⟨x - 81 / 100, by ring⟩
   obtain ⟨v, rfl⟩ : ∃ v, g = -v := ⟨-g, by ring⟩
   have hu : 0 ≤ u := by linarith
-  have hv : 0 ≤ v := by linarith
-  have hu1 : u ≤ 19 / 100 := by linarith
-  have hv1 : v ≤ 1 / 2 := by linarith
+  have hv : 0 ≤ v := by linarith only [hg]
+  have hu1 : u ≤ 19 / 100 := by linarith only [hx1]
+  have hv1 : v ≤ 1 / 2 := by linarith only [hg0]
   unfold val
-  nlinarith [mul_nonneg hu hv, mul_nonneg hu (sub_nonneg.2 hu1), mul_nonneg hv (sub_nonneg.2 hv1), mul_nonneg (mul_nonneg hu hv) (sub_nonneg.2 hv1),
-    mul_nonneg (mul_nonneg hu hv) (sub_nonneg.2 hu1), mul_nonneg (mul_nonneg hv hv) (sub_nonneg.2 hv1),
-    mul_nonneg (mul_nonneg hv (mul_nonneg hv hv)) (sub_nonneg.2 hv1),
-    mul_nonneg (mul_nonneg hu (mul_nonneg hv hv)) (sub_nonneg.2 hv1), mul_nonneg (mul_nonneg hv hv) hu, mul_nonneg (mul_nonneg hu hu) hv]
+  nlinarith only [hx, hg0, hg, mul_nonneg hu (sub_nonneg.2 hu1), mul_nonneg hv (sub_nonneg.2 hv1),
+    mul_nonneg (mul_nonneg hu (mul_nonneg hv hv)) (sub_nonneg.2 hv1)]
 
 /-- **The box.** -/
 theorem box (h : 1 / 2 ≤ x - z) (hz : 0 ≤ z) (hx1 : x ≤ 1) (hg0 : -1 / 2 ≤ g) (hg : g ≤ 0)
     (he : edg x z g ≤ 0) (hf : ∀ r : ℝ, 0 < act x z g r → 0 ≤ val x z g r)
     (hc : 3 * x + 7 * z + 8 * g < 21073 / 5000) : 79 / 100 < x ∧ x < 81 / 100 := by
   have h0 := hf _ (act_pos h hz hg0 hg)
-  have hx : 1 / 2 ≤ x := by linarith
+  have hx : 1 / 2 ≤ x := by linarith only [h, hz]
   constructor
   · by_contra! h1
     rcases le_total x (77 / 100) with h2 | h2
-    · linarith [val_half_neg hx h2 hg0 hg, val_mono (x := x) (g := g) hz (show z ≤ x - 1 / 2 by linarith) hx hx1 hg0 hg]
-    · linarith [val_plane_neg h2 h1 hg0 hg, val_mono (x := x) (g := g) hz (show z ≤ (21073 / 5000 - 3 * x - 8 * g) / 7 by linarith) hx hx1 hg0 hg]
+    · linarith only [h0, val_half_neg hx h2 hg0 hg, val_mono (x := x) (g := g) hz (show z ≤ x - 1 / 2 by linarith only [h]) hx hx1 hg0 hg]
+    · linarith only [h0, val_plane_neg h2 h1 hg0 hg,
+        val_mono (x := x) (g := g) hz (show z ≤ (21073 / 5000 - 3 * x - 8 * g) / 7 by linarith only [hc]) hx hx1 hg0 hg]
   · by_contra! h1
-    linarith [val_edge_neg h1 hx1 hg0 hg, val_mono (x := x) (g := g) hz (edge_upper h h1 hx1 hg0 hg he) hx hx1 hg0 hg]
+    linarith only [h0, val_edge_neg h1 hx1 hg0 hg, val_mono (x := x) (g := g) hz (edge_upper h h1 hx1 hg0 hg he) hx hx1 hg0 hg]
 
 /-! ## The two triangles -/
 
 theorem g_lower (hz : 0 ≤ z) (hx : 79 / 100 ≤ x) (hx1 : x ≤ 81 / 100) (hg0 : -1 / 2 ≤ g) (hg : g ≤ 0)
     (h0 : 0 ≤ val x z g (17 / 25)) (hc : 3 * x + 7 * z + 8 * g < 21073 / 5000) : 79 / 100 - x ≤ g := by
   by_contra! h1
-  have h2 := val_mono (x := x) (g := g) hz (show z ≤ (21073 / 5000 - 3 * x - 8 * g) / 7 by linarith) (by linarith) (by linarith) hg0 hg
+  have h2 := val_mono (x := x) (g := g) hz (show z ≤ (21073 / 5000 - 3 * x - 8 * g) / 7 by linarith only [hc]) (by linarith only [hx])
+    (by linarith only [hx1]) hg0 hg
   refine absurd (h0.trans h2) (not_le.2 ?_)
   obtain ⟨u, rfl⟩ : ∃ u, x = 79 / 100 + u := ⟨x - 79 / 100, by ring⟩
   obtain ⟨v, rfl⟩ : ∃ v, g = -u - v := ⟨-u - g, by ring⟩
-  have hu : 0 ≤ u := by linarith
-  have hv : 0 ≤ v := by linarith
-  have hu1 : u ≤ 1 / 50 := by linarith
-  have hv1 : v ≤ 1 / 2 := by linarith
+  have hu : 0 ≤ u := by linarith only [hx]
+  have hv : 0 ≤ v := by linarith only [h1]
+  have hu1 : u ≤ 1 / 50 := by linarith only [hx1]
+  have hv1 : v ≤ 1 / 2 := by linarith only [hx, hg0]
   unfold val
   nlinarith [mul_nonneg hu hv, sq_nonneg (u - 1 / 350), mul_nonneg hu (sub_nonneg.2 hu1), mul_nonneg hv (sub_nonneg.2 hv1),
     mul_nonneg (mul_nonneg hu hv) (sub_nonneg.2 hv1),
@@ -191,52 +187,50 @@ theorem g_lower (hz : 0 ≤ z) (hx : 79 / 100 ≤ x) (hx1 : x ≤ 81 / 100) (hg0
 theorem z_lower (hz : 0 ≤ z) (hx : 79 / 100 ≤ x) (hx1 : x ≤ 81 / 100) (hg0 : -1 / 2 ≤ g) (hg : g ≤ 0)
     (h0 : 0 ≤ val x z g (17 / 25)) : 6 / 25 < z := by
   by_contra! h1
-  have h2 := val_mono (x := x) (g := g) hz h1 (by linarith) (by linarith) hg0 hg
+  have h2 := val_mono (x := x) (g := g) hz h1 (by linarith only [hx]) (by linarith only [hx1]) hg0 hg
   refine absurd (h0.trans h2) (not_le.2 ?_)
   unfold val
-  nlinarith [mul_nonneg (sub_nonneg.2 hx) (sub_nonneg.2 hx1), mul_nonneg (neg_nonneg.2 hg) (sub_nonneg.2 hx1), mul_nonneg (neg_nonneg.2 hg) (sub_nonneg.2 hx),
-    mul_nonneg (neg_nonneg.2 hg) (show 0 ≤ g + 1 / 2 by linarith),
-    mul_nonneg (mul_nonneg (neg_nonneg.2 hg) (sub_nonneg.2 hx1)) (show 0 ≤ g + 1 / 2 by linarith)]
+  nlinarith only [hx, hx1, mul_nonneg (sub_nonneg.2 hx) (sub_nonneg.2 hx1), mul_nonneg (neg_nonneg.2 hg) (sub_nonneg.2 hx),
+    mul_nonneg (neg_nonneg.2 hg) (show 0 ≤ g + 1 / 2 by linarith only [hg0])]
 
 theorem act_pos' (hz : 6 / 25 ≤ z) (hx : 79 / 100 ≤ x) (hx1 : x ≤ 81 / 100) (hg0 : 79 / 100 - x ≤ g) (hg : g ≤ 0)
     (hc : 3 * x + 7 * z + 8 * g < 21073 / 5000) : 0 < act x z g (16 / 25) := by
   obtain ⟨u, rfl⟩ : ∃ u, x = 79 / 100 + u := ⟨x - 79 / 100, by ring⟩
   obtain ⟨v, rfl⟩ : ∃ v, g = -v := ⟨-g, by ring⟩
   obtain ⟨w, rfl⟩ : ∃ w, z = (21073 / 5000 - 3 * (79 / 100 + u) + 8 * v) / 7 - w := ⟨(21073 / 5000 - 3 * (79 / 100 + u) + 8 * v) / 7 - z, by ring⟩
-  have hu : 0 ≤ u := by linarith
-  have hv : 0 ≤ v := by linarith
-  have hw : 0 ≤ w := by linarith
-  have hu1 : 0 ≤ 1 / 50 - u := by linarith
-  have hv1 : 0 ≤ u - v := by linarith
-  have hw1 : 0 ≤ 1 / 20 - w := by linarith
+  have hu : 0 ≤ u := by linarith only [hx]
+  have hv : 0 ≤ v := by linarith only [hg]
+  have hw : 0 ≤ w := by linarith only [hc]
+  have hu1 : 0 ≤ 1 / 50 - u := by linarith only [hx1]
+  have hv1 : 0 ≤ u - v := by linarith only [hg0]
+  have hw1 : 0 ≤ 1 / 20 - w := by linarith only [hx1, hg0, hz]
   unfold act
-  nlinarith [mul_nonneg hu hv, mul_nonneg hu hw, mul_nonneg hw hv, mul_nonneg hu hu1, mul_nonneg hv hv1, mul_nonneg hw hu1, mul_nonneg hw hw1,
-    mul_nonneg hw hv1,
-    mul_nonneg hu hv1, mul_nonneg hv hu1, mul_nonneg hv hw1, mul_nonneg (mul_nonneg hv hw) hw1, mul_nonneg (mul_nonneg hv hv) hv,
-    mul_nonneg (mul_nonneg hv hv1) hu1]
+  nlinarith only [hx, hx1, hg, hg0, hc, hu1, mul_nonneg hu hv, mul_nonneg hu hw, mul_nonneg hw hv, mul_nonneg hv hv1, mul_nonneg hu hv1,
+    mul_nonneg (mul_nonneg hv hw) hw1]
 
 theorem val_mono' {z' : ℝ} (hz : 6 / 25 ≤ z) (hzz : z ≤ z') (hx : 79 / 100 ≤ x) (hx1 : x ≤ 81 / 100) (hg0 : -3 / 100 ≤ g) (hg : g ≤ 0) :
     val x z g (16 / 25) ≤ val x z' g (16 / 25) := by
   have e : val x z' g (16 / 25) - val x z g (16 / 25) = (z' - z) * ((1762 / 625 * x - 656 / 625) + g * ((6 + 64 / 25 + 1536 / 625) * x - (5 + 768 / 625))
       + g ^ 2 * (192 / 25 * x - 87 / 25) + (z + z') * (881 / 625 + g * (1 + 32 / 25 + 256 / 625) + g ^ 2 * (32 / 25))) := by unfold val; ring
-  have h1 : 0 ≤ 881 / 625 + g * (1 + 32 / 25 + 256 / 625) + g ^ 2 * (32 / 25) := by nlinarith [sq_nonneg g]
+  have h1 : 0 ≤ 881 / 625 + g * (1 + 32 / 25 + 256 / 625) + g ^ 2 * (32 / 25) := by linarith only [hg0, sq_nonneg g]
   have h2 : 0 ≤ (1762 / 625 * x - 656 / 625) + g * ((6 + 64 / 25 + 1536 / 625) * x - (5 + 768 / 625)) + g ^ 2 * (192 / 25 * x - 87 / 25) := by
-    nlinarith [mul_nonneg (sq_nonneg g) (show 0 ≤ 192 / 25 * x - 87 / 25 by linarith), mul_nonneg (neg_nonneg.2 hg) (sub_nonneg.2 hx1)]
-  have := mul_nonneg (sub_nonneg.2 hzz) (add_nonneg h2 (mul_nonneg (show 0 ≤ z + z' by linarith) h1))
-  linarith
+    linarith only [hx, hg0, mul_nonneg (sq_nonneg g) (show 0 ≤ 192 / 25 * x - 87 / 25 by linarith only [hx]),
+      mul_nonneg (neg_nonneg.2 hg) (sub_nonneg.2 hx1)]
+  have := mul_nonneg (sub_nonneg.2 hzz) (add_nonneg h2 (mul_nonneg (show 0 ≤ z + z' by linarith only [hz, hzz]) h1))
+  linarith only [e, this]
 
 /-- The side of the first triangle that comes from the wall `face`. -/
 theorem side_face (hz : 6 / 25 ≤ z) (hx : 79 / 100 ≤ x) (hx1 : x ≤ 81 / 100) (hg0 : -3 / 100 ≤ g) (hg : g ≤ 0)
     (h0 : 0 ≤ val x z g (16 / 25)) (hc : 3 * x + 7 * z + 8 * g < 21073 / 5000) : -g * 1231 ≤ 1120 * (x - 4 / 5 + 31 / 5000) := by
   by_contra! h1
-  have h2 := val_mono' (x := x) (g := g) hz (show z ≤ (21073 / 5000 - 3 * x - 8 * g) / 7 by linarith) hx hx1 hg0 hg
+  have h2 := val_mono' (x := x) (g := g) hz (show z ≤ (21073 / 5000 - 3 * x - 8 * g) / 7 by linarith only [hc]) hx hx1 hg0 hg
   refine absurd (h0.trans h2) (not_le.2 ?_)
   obtain ⟨u, rfl⟩ : ∃ u, x = 4 / 5 + u := ⟨x - 4 / 5, by ring⟩
   obtain ⟨w, rfl⟩ : ∃ w, g = -(1120 / 1231 * (u + 31 / 5000)) - w := ⟨-(1120 / 1231 * (u + 31 / 5000)) - g, by ring⟩
-  have hw : 0 < w := by linarith
-  have hw1 : w ≤ 1 / 25 := by linarith
-  have hu : 0 ≤ u + 1 / 100 := by linarith
-  have hu1 : 0 ≤ 1 / 100 - u := by linarith
+  have hw : 0 < w := by linarith only [h1]
+  have hw1 : w ≤ 1 / 25 := by linarith only [hx, hg0, hw]
+  have hu : 0 ≤ u + 1 / 100 := by linarith only [hx]
+  have hu1 : 0 ≤ 1 / 100 - u := by linarith only [hx1]
   unfold val
   nlinarith [mul_nonneg hw.le hu, mul_nonneg hw.le hu1, mul_nonneg hu hu1, mul_nonneg hw.le (sub_nonneg.2 hw1), sq_nonneg (u - 1 / 2500),
     mul_nonneg (mul_nonneg hw.le hu) hu1,
@@ -246,14 +240,14 @@ theorem side_face (hz : 6 / 25 ≤ z) (hx : 79 / 100 ≤ x) (hx1 : x ≤ 81 / 10
 theorem edge_line' (h : 1 / 2 ≤ x - z) (hx : 323 / 400 ≤ x) (hx1 : x ≤ 81 / 100) (hg0 : -1 / 50 ≤ g) (hg : g ≤ 0)
     (he : edg x z g ≤ 0) : z < 2528 / 10000 - 181 / 100 * (x - 323 / 400) - 13 / 10 * g := by
   by_contra! hc
-  have h2 := edg_mono (x := x) (g := g) hc (by linarith) (by linarith) (by linarith) hg
+  have h2 := edg_mono (x := x) (g := g) hc (by linarith only [hx1, hg]) (by linarith only [h]) (by linarith only [hg0]) hg
   refine absurd (h2.trans he) (not_le.2 ?_)
   obtain ⟨u, rfl⟩ : ∃ u, x = 323 / 400 + u := ⟨x - 323 / 400, by ring⟩
   obtain ⟨v, rfl⟩ : ∃ v, g = -v := ⟨-g, by ring⟩
-  have hu : 0 ≤ u := by linarith
-  have hu1 : 0 ≤ 1 / 400 - u := by linarith
-  have hv : 0 ≤ v := by linarith
-  have hv1 : 0 ≤ 1 / 50 - v := by linarith
+  have hu : 0 ≤ u := by linarith only [hx]
+  have hu1 : 0 ≤ 1 / 400 - u := by linarith only [hx1]
+  have hv : 0 ≤ v := by linarith only [hg]
+  have hv1 : 0 ≤ 1 / 50 - v := by linarith only [hg0]
   unfold edg
   nlinarith [mul_nonneg hu hu1, mul_nonneg hv hv1, mul_nonneg hu hv, mul_nonneg (mul_nonneg hv hv) hv1, mul_nonneg (mul_nonneg hu hv) hu1,
     mul_nonneg (mul_nonneg hu hv) hv]
@@ -261,31 +255,30 @@ theorem edge_line' (h : 1 / 2 ≤ x - z) (hx : 323 / 400 ≤ x) (hx1 : x ≤ 81 
 theorem x_upper (h : 1 / 2 ≤ x - z) (hz : 6 / 25 ≤ z) (hx1 : x ≤ 81 / 100) (hg0 : -1 / 50 ≤ g) (hg : g ≤ 0)
     (he : edg x z g ≤ 0) (h0 : 0 ≤ val x z g (16 / 25)) : x < 323 / 400 := by
   by_contra! hx
-  have h2 := val_mono' (x := x) (g := g) hz (edge_line' h hx hx1 hg0 hg he).le (by linarith) hx1 (by linarith) hg
+  have h2 := val_mono' (x := x) (g := g) hz (edge_line' h hx hx1 hg0 hg he).le (by linarith only [hx]) hx1 (by linarith only [hg0]) hg
   refine absurd (h0.trans h2) (not_le.2 ?_)
   obtain ⟨u, rfl⟩ : ∃ u, x = 323 / 400 + u := ⟨x - 323 / 400, by ring⟩
   obtain ⟨v, rfl⟩ : ∃ v, g = -v := ⟨-g, by ring⟩
-  have hu : 0 ≤ u := by linarith
-  have hu1 : 0 ≤ 1 / 400 - u := by linarith
-  have hv : 0 ≤ v := by linarith
-  have hv1 : 0 ≤ 1 / 50 - v := by linarith
+  have hu : 0 ≤ u := by linarith only [hx]
+  have hu1 : 0 ≤ 1 / 400 - u := by linarith only [hx1]
+  have hv : 0 ≤ v := by linarith only [hg]
+  have hv1 : 0 ≤ 1 / 50 - v := by linarith only [hg0]
   unfold val
-  nlinarith [mul_nonneg hu hu1, mul_nonneg hv hv1, mul_nonneg hu hv, mul_nonneg (mul_nonneg hv hv) hv1, mul_nonneg (mul_nonneg hu hv) hu1,
-    mul_nonneg (mul_nonneg hu hv) hv1]
+  nlinarith only [hx, hu1, mul_nonneg hu hu1, mul_nonneg hv hv1, mul_nonneg hu hv, mul_nonneg (mul_nonneg hv hv) hv1]
 
 /-- The wall `edge` in the right triangle. -/
 theorem edge_line (h : 1 / 2 ≤ x - z) (hx1 : x ≤ 323 / 400) (hg0 : -1 / 80 ≤ g) (hg : g ≤ 0)
     (he : edg x z g ≤ 0) (hs : -g * 93 ≤ 1120 * (x - 4 / 5 - 259 / 50000)) :
     z < 26649 / 100000 - 183 / 100 * (x - 4 / 5) - 631 / 500 * g := by
   by_contra! hc
-  have h2 := edg_mono (x := x) (g := g) hc (by linarith) (by linarith) (by linarith) hg
+  have h2 := edg_mono (x := x) (g := g) hc (by linarith only [hx1, hg]) (by linarith only [h]) (by linarith only [hg0]) hg
   refine absurd (h2.trans he) (not_le.2 ?_)
   obtain ⟨v, rfl⟩ : ∃ v, g = -v := ⟨-g, by ring⟩
   obtain ⟨u, rfl⟩ : ∃ u, x = 4 / 5 + 259 / 50000 + 93 / 1120 * v + u := ⟨x - (4 / 5 + 259 / 50000 + 93 / 1120 * v), by ring⟩
-  have hu : 0 ≤ u := by linarith
-  have hv : 0 ≤ v := by linarith
-  have hu1 : 0 ≤ 29 / 12500 - u := by linarith
-  have hv1 : 0 ≤ 1 / 80 - v := by linarith
+  have hu : 0 ≤ u := by linarith only [hs]
+  have hv : 0 ≤ v := by linarith only [hg]
+  have hu1 : 0 ≤ 29 / 12500 - u := by linarith only [hg, hx1]
+  have hv1 : 0 ≤ 1 / 80 - v := by linarith only [hg0]
   unfold edg
   nlinarith [mul_nonneg hu hu1, mul_nonneg hv hv1, mul_nonneg hu hv, mul_nonneg (mul_nonneg hv hv) hv1, mul_nonneg (mul_nonneg hu hv) hu1,
     mul_nonneg (mul_nonneg hu hv) hv]
@@ -298,13 +291,13 @@ theorem side_edge (hz : 6 / 25 ≤ z) (hx : 79 / 100 ≤ x) (hx1 : x ≤ 81 / 10
   refine absurd (h0.trans h2) (not_le.2 ?_)
   obtain ⟨v, rfl⟩ : ∃ v, g = -v := ⟨-g, by ring⟩
   obtain ⟨w, rfl⟩ : ∃ w, x = 4 / 5 + 3 / 400 - 139 / 1120 * v + w := ⟨x - (4 / 5 + 3 / 400 - 139 / 1120 * v), by ring⟩
-  have hv : 0 ≤ v := by linarith
-  have hw : 0 < w := by linarith
-  have hv1 : 0 ≤ 3 / 100 - v := by linarith
-  have hw1 : 0 ≤ 1 / 100 - w := by linarith
+  have hv : 0 ≤ v := by linarith only [hg]
+  have hw : 0 < w := by linarith only [h1]
+  have hv1 : 0 ≤ 3 / 100 - v := by linarith only [hg0]
+  have hw1 : 0 ≤ 1 / 100 - w := by linarith only [hg0, hx1, hw]
   unfold val
-  nlinarith [mul_nonneg hw.le hv, mul_nonneg hw.le hw1, mul_nonneg hv hv1, mul_nonneg hw.le hv1, mul_nonneg (mul_nonneg hw.le hv) hv1,
-    mul_nonneg (mul_nonneg hv hv) hv1, mul_nonneg (mul_nonneg hw.le hv) hw1]
+  nlinarith only [hg0, hg, h1, hw, hv1, hw1, mul_nonneg hw.le hv, mul_nonneg hw.le hw1, mul_nonneg hv hv1,
+    mul_nonneg (mul_nonneg hv hv) hv1]
 
 /-- **The two triangles.** A solid that satisfies the four walls and lies below the plane has `(x, g)` in one of two triangles, and `z` lies below the plane in the
 first case and below a second plane, close to the wall `edge`, in the second case. -/
@@ -318,13 +311,13 @@ theorem triangles (h : 1 / 2 ≤ x - z) (hz : 0 ≤ z) (hx1 : x ≤ 1) (hg0 : -1
   have g0 := g_lower hz b0.le b1.le hg0 hg v0 hc
   have z0 := z_lower hz b0.le b1.le hg0 hg v0
   have v1 := hf _ (act_pos' z0.le b0.le b1.le g0 hg hc)
-  have s1 := side_face z0.le b0.le b1.le (by linarith) hg v1 hc
+  have s1 := side_face z0.le b0.le b1.le (by linarith only [b1, g0]) hg v1 hc
   refine ⟨z0, ?_⟩
   rcases le_total (1120 * (x - 4 / 5 - 259 / 50000)) (-g * 93) with h1 | h1
   · exact Or.inl ⟨s1, h1⟩
-  · have x1 := x_upper h z0.le b1.le (by linarith) hg he v1
-    have e1 := edge_line h x1.le (by linarith) hg he h1
-    exact Or.inr ⟨h1, side_edge z0.le b0.le b1.le (by linarith) hg v1 e1, e1⟩
+  · have x1 := x_upper h z0.le b1.le (by linarith only [b1, s1]) hg he v1
+    have e1 := edge_line h x1.le (by linarith only [b1, s1, x1]) hg he h1
+    exact Or.inr ⟨h1, side_edge z0.le b0.le b1.le (by linarith only [b1, s1]) hg v1 e1, e1⟩
 
 /-! ## The witness
 
@@ -374,7 +367,7 @@ noncomputable def z1 (a b c : ℝ) : ℝ := 4583/17500 * a + 89953/350000 * b + 
 noncomputable def k1 (a b c : ℝ) : ℝ := 1530907/2000000 * a + 15174217/20000000 * b + (31025273/40000000) * c
 
 theorem polyH_1 {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (h : a + b + c = 1) : 0 ≤ polyH (x1 a b c) (g1 a b c) (k1 a b c) := by
-  obtain rfl : a = 1 - b - c := by linarith
+  obtain rfl : a = 1 - b - c := by linarith only [h]
   have e : polyH (x1 (1 - b - c) b c) (g1 (1 - b - c) b c) (k1 (1 - b - c) b c) =
       2308003208500030781/80000000000000000000 * c ^ 3 + 3329726493901539487/40000000000000000000 * b * c ^ 2
         + 1596305012403067783/20000000000000000000 * b ^ 2 * c + 254219559374374949/10000000000000000000 * b ^ 3
@@ -500,7 +493,7 @@ theorem polyH_2 {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (h : 
   positivity
 
 theorem polyY_2 {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (h : a + b + c = 1) : 0 ≤ polyY (x2 a b c) (z2 a b c) (g2 a b c) (k2 a b c) := by
-  obtain rfl : a = 1 - b - c := by linarith
+  obtain rfl : a = 1 - b - c := by linarith only [h]
   have e : polyY (x2 (1 - b - c) b c) (z2 (1 - b - c) b c) (g2 (1 - b - c) b c) (k2 (1 - b - c) b c) =
       141048260579187/3906250000000000000 * c ^ 3 + 192062991985011/78125000000000000 * b * c ^ 2 + 1507009142073/312500000000000 * b ^ 2 * c
         + 3000066981/1250000000000 * b ^ 3 + 435415817303821/5859375000000000000 * (1 - b - c) * c ^ 2
@@ -514,7 +507,7 @@ theorem polyY_2 {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (h : 
 
 set_option maxRecDepth 4000 in
 theorem polyD_2 {a b c : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (h : a + b + c = 1) : 0 ≤ polyD (x2 a b c) (z2 a b c) (g2 a b c) (k2 a b c) := by
-  obtain rfl : a = 1 - b - c := by linarith
+  obtain rfl : a = 1 - b - c := by linarith only [h]
   have e : polyD (x2 (1 - b - c) b c) (z2 (1 - b - c) b c) (g2 (1 - b - c) b c) (k2 (1 - b - c) b c) =
       4151919187506570737880761985407259143231992326771/238418579101562500000000000000000000000000000000000000 * c ^ 10
         + 29401943287376327578269248615822878280418215462049/59604644775390625000000000000000000000000000000000000 * b * c ^ 9
@@ -595,23 +588,23 @@ variable {x z g k : ℝ}
 
 theorem hE_pos (g1 : g ≤ 0) (k0 : 3 / 4 ≤ k) (k1 : k ≤ 39 / 50) : 89 / 100 ≤ hE g k := by unfold hE; nlinarith
 
-theorem hE_le (g0 : -3 / 200 ≤ g) (k0 : 3 / 4 ≤ k) : hE g k ≤ 97 / 100 := by unfold hE; nlinarith
+theorem hE_le (g0 : -3 / 200 ≤ g) (k0 : 3 / 4 ≤ k) : hE g k ≤ 97 / 100 := by unfold hE; nlinarith only [g0, k0]
 
 theorem hR_pos (g0 : -3 / 200 ≤ g) (g1 : g ≤ 0) (k0 : 3 / 4 ≤ k) (k1 : k ≤ 39 / 50) (e1 : 1 - g - k ≤ 1 / 4) : 0 < hR g k := by
   have := hE_pos g1 k0 k1
-  have h : k * (1 - g - k) ≤ 39 / 50 * (1 / 4) := by nlinarith
-  unfold hR; linarith
+  have h : k * (1 - g - k) ≤ 39 / 50 * (1 / 4) := by nlinarith only [g0, k0, e1]
+  unfold hR; linarith only [this, h]
 
 theorem hN_pos (g1 : g ≤ 0) (e0 : 23 / 100 ≤ 1 - g - k) : 0 < hN g k := by
   unfold hN
-  have := mul_nonneg (show 0 ≤ 2 / 3 * (1 - g) by linarith) (sq_nonneg (3 / 2 - k))
-  nlinarith
+  have := mul_nonneg (show 0 ≤ 2 / 3 * (1 - g) by linarith only [g1]) (sq_nonneg (3 / 2 - k))
+  nlinarith only [e0, this]
 
 theorem t_bounds (g0 : -3 / 200 ≤ g) (g1 : g ≤ 0) (k0 : 3 / 4 ≤ k) (k1 : k ≤ 39 / 50) (e0 : 23 / 100 ≤ 1 - g - k) (e1 : 1 - g - k ≤ 1 / 4) :
     1 / 10 ≤ hT g k / hE g k ∧ hT g k / hE g k ≤ 1 / 5 := by
   have h0 := hE_pos g1 k0 k1
   have h1 := hE_le g0 k0
-  have h : 0 < hE g k := by linarith
+  have h : 0 < hE g k := by linarith only [h0]
   rw [le_div_iff₀ h, div_le_iff₀ h]
   unfold hT
   constructor <;> linarith
@@ -620,13 +613,14 @@ theorem f_bounds (g0 : -3 / 200 ≤ g) (g1 : g ≤ 0) (k0 : 3 / 4 ≤ k) (k1 : k
     27 / 100 ≤ hF g k / hN g k ∧ hF g k / hN g k ≤ 11 / 25 := by
   have hN := hN_pos g1 e0
   rw [le_div_iff₀ hN, div_le_iff₀ hN]
-  have p0 : (18 / 25) ^ 2 ≤ (3 / 2 - k) ^ 2 := pow_le_pow_left₀ (by norm_num) (by linarith) 2
-  have p1 : (3 / 2 - k) ^ 2 ≤ (3 / 4) ^ 2 := pow_le_pow_left₀ (by linarith) (by linarith) 2
+  have p0 : (18 / 25) ^ 2 ≤ (3 / 2 - k) ^ 2 := pow_le_pow_left₀ (by norm_num) (by linarith only [k1]) 2
+  have p1 : (3 / 2 - k) ^ 2 ≤ (3 / 4) ^ 2 := pow_le_pow_left₀ (by linarith only [k1]) (by linarith only [k0]) 2
   have q0 : (23 / 100) ^ 2 ≤ (1 - g - k) ^ 2 := pow_le_pow_left₀ (by norm_num) e0 2
-  have q1 : (1 - g - k) ^ 2 ≤ (1 / 4) ^ 2 := pow_le_pow_left₀ (by linarith) e1 2
-  have r0 : 2 / 3 * (18 / 25) ^ 2 ≤ 2 / 3 * (1 - g) * (3 / 2 - k) ^ 2 := by nlinarith [mul_nonneg (neg_nonneg.2 g1) (sq_nonneg (3 / 2 - k))]
+  have q1 : (1 - g - k) ^ 2 ≤ (1 / 4) ^ 2 := pow_le_pow_left₀ (by linarith only [g1, k1]) e1 2
+  have r0 : 2 / 3 * (18 / 25) ^ 2 ≤ 2 / 3 * (1 - g) * (3 / 2 - k) ^ 2 := by
+    linarith only [p0, mul_nonneg (neg_nonneg.2 g1) (sq_nonneg (3 / 2 - k))]
   have r1 : 2 / 3 * (1 - g) * (3 / 2 - k) ^ 2 ≤ 2 / 3 * (203 / 200) * (3 / 4) ^ 2 := by
-    nlinarith [mul_nonneg (show 0 ≤ g + 3 / 200 by linarith) (sq_nonneg (3 / 2 - k))]
+    linarith only [p1, mul_nonneg (show 0 ≤ g + 3 / 200 by linarith only [g0]) (sq_nonneg (3 / 2 - k))]
   unfold hF BelowFifthPlane.hN
   constructor <;> linarith
 
@@ -635,7 +629,7 @@ theorem isRupert_of_polys [DecidableEq ℝ³] {z' : ℝ} {p : Fin 3 → ℝ³} (
     (z1 : z ≤ 7 / 25) (k0 : 3 / 4 ≤ k) (k1 : k ≤ 39 / 50) (e0 : 23 / 100 ≤ 1 - g - k) (e1 : 1 - g - k ≤ 1 / 4)
     (pH : 0 ≤ polyH x g k) (pY : 0 ≤ polyY x z g k) (pD : 0 ≤ polyD x z g k) (hz' : 6 / 25 ≤ z') (hzz : z' < z) :
     IsRupert (Finset.univ.image (cap x z' p)) := by
-  have hE0 : 0 < hE g k := by linarith [hE_pos g1 k0 k1]
+  have hE0 : 0 < hE g k := by linarith only [z1, hz', hzz, hE_pos g1 k0 k1]
   have hN0 := hN_pos g1 e0
   have hR0 := hR_pos g0 g1 k0 k1 e1
   obtain ⟨t0, t1⟩ := t_bounds g0 g1 k0 k1 e0 e1
@@ -651,9 +645,9 @@ theorem isRupert_of_polys [DecidableEq ℝ³] {z' : ℝ} {p : Fin 3 → ℝ³} (
   · field_simp
     unfold hR hT hF hL hE hN; ring
   · have e : 2 * x * (hR g k / hE g k) = 1 - polyH x g k / hE g k := by unfold polyH; field_simp; ring
-    rw [e]; linarith [div_nonneg pH hE0.le]
+    rw [e]; linarith only [div_nonneg pH hE0.le]
   · have e : cY x z (hT g k / hE g k) = hR g k / hE g k * (x + z) + polyY x z g k / hE g k := by unfold polyY hY cY; field_simp; ring
-    rw [e]; linarith [div_nonneg pY hE0.le]
+    rw [e]; linarith only [div_nonneg pY hE0.le]
   · have eU : cU g (hT g k / hE g k) (hF g k / hN g k) (hR g k / hE g k) (hL g k / hN g k) = hA g k / (hN g k * hR g k) := by
       unfold cU
       field_simp
@@ -681,9 +675,9 @@ theorem isRupert_of_walls [DecidableEq ℝ³] {x z g : ℝ} {p : Fin 3 → ℝ³
     obtain ⟨c, hc'⟩ : ∃ c, c = -g / (7 / 625) := ⟨_, rfl⟩
     obtain ⟨b, hb'⟩ : ∃ b, b = (x - 3969 / 5000 - 1231 / 100000 * c) / (569 / 50000) := ⟨_, rfl⟩
     obtain ⟨a, ha'⟩ : ∃ a, a = 1 - b - c := ⟨_, rfl⟩
-    have hc0 : 0 ≤ c := by rw [hc']; exact div_nonneg (by linarith) (by norm_num)
-    have hb0 : 0 ≤ b := by rw [hb', hc']; refine div_nonneg ?_ (by norm_num); linarith
-    have ha0 : 0 ≤ a := by rw [ha', hb', hc']; linarith
+    have hc0 : 0 ≤ c := by rw [hc']; exact div_nonneg (by linarith only [hg]) (by norm_num)
+    have hb0 : 0 ≤ b := by rw [hb', hc']; refine div_nonneg ?_ (by norm_num); linarith only [h1]
+    have ha0 : 0 ≤ a := by rw [ha', hb', hc']; linarith only [h2]
     have hs : a + b + c = 1 := by rw [ha']; ring
     have ex : x1 a b c = x := by unfold x1; rw [ha', hb', hc']; ring
     have eg : g1 a b c = g := by unfold g1; rw [ha', hb', hc']; ring
@@ -691,23 +685,23 @@ theorem isRupert_of_walls [DecidableEq ℝ³] {x z g : ℝ} {p : Fin 3 → ℝ³
     have pH := polyH_1 ha0 hb0 hc0 hs
     have pY := polyY_1 ha0 hb0 hc0 hs
     have pD := polyD_1 ha0 hb0 hc0 hs
-    have k0 : 3 / 4 ≤ k1 a b c := by unfold k1; linarith
-    have k1' : k1 a b c ≤ 39 / 50 := by unfold k1; linarith
-    have e0 : 23 / 100 ≤ 1 - g1 a b c - k1 a b c := by unfold k1 g1; linarith
-    have e1 : 1 - g1 a b c - k1 a b c ≤ 1 / 4 := by unfold k1 g1; linarith
-    have g0 : -3 / 200 ≤ g1 a b c := by unfold g1; linarith
-    have x0 : 79 / 100 ≤ x1 a b c := by unfold x1; linarith
-    have x1' : x1 a b c ≤ 81 / 100 := by unfold x1; linarith
-    have zz : z1 a b c ≤ 7 / 25 := by unfold z1; linarith
+    have k0 : 3 / 4 ≤ k1 a b c := by unfold k1; linarith only [hg, hc, z0, h2, hc', hb', ha']
+    have k1' : k1 a b c ≤ 39 / 50 := by unfold k1; linarith only [hc, z0, h1, h2, hc', hb', ha']
+    have e0 : 23 / 100 ≤ 1 - g1 a b c - k1 a b c := by unfold k1 g1; linarith only [hc, z0, h1, h2, hc', hb', ha']
+    have e1 : 1 - g1 a b c - k1 a b c ≤ 1 / 4 := by unfold k1 g1; linarith only [hc, z0, h1, h2, hc', hb', ha']
+    have g0 : -3 / 200 ≤ g1 a b c := by unfold g1; linarith only [hc, z0, h1, h2, hc']
+    have x0 : 79 / 100 ≤ x1 a b c := by unfold x1; linarith only [hg, hc, z0, h1, hb', ha']
+    have x1' : x1 a b c ≤ 81 / 100 := by unfold x1; linarith only [h1, h2, hb', ha']
+    have zz : z1 a b c ≤ 7 / 25 := by unfold z1; linarith only [hc, z0, h1, h2, hc', hb', ha']
     rw [ex] at pH pY pD x0 x1'
     rw [eg] at pH pY pD e0 e1 g0
-    exact isRupert_of_polys hp x0 x1' g0 hg zz k0 k1' e0 e1 pH pY pD z0.le (by rw [ez]; linarith)
+    exact isRupert_of_polys hp x0 x1' g0 hg zz k0 k1' e0 e1 pH pY pD z0.le (by rw [ez]; linarith only [hc])
   · obtain ⟨c, hc'⟩ : ∃ c, c = -g / (7 / 625) := ⟨_, rfl⟩
     obtain ⟨b, hb'⟩ : ∃ b, b = (x - 40259 / 50000 - 93 / 100000 * c) / (29 / 12500) := ⟨_, rfl⟩
     obtain ⟨a, ha'⟩ : ∃ a, a = 1 - b - c := ⟨_, rfl⟩
-    have hc0 : 0 ≤ c := by rw [hc']; exact div_nonneg (by linarith) (by norm_num)
-    have hb0 : 0 ≤ b := by rw [hb', hc']; refine div_nonneg ?_ (by norm_num); linarith
-    have ha0 : 0 ≤ a := by rw [ha', hb', hc']; linarith
+    have hc0 : 0 ≤ c := by rw [hc']; exact div_nonneg (by linarith only [hg]) (by norm_num)
+    have hb0 : 0 ≤ b := by rw [hb', hc']; refine div_nonneg ?_ (by norm_num); linarith only [h1]
+    have ha0 : 0 ≤ a := by rw [ha', hb', hc']; linarith only [h2]
     have hs : a + b + c = 1 := by rw [ha']; ring
     have ex : x2 a b c = x := by unfold x2; rw [ha', hb', hc']; ring
     have eg : g2 a b c = g := by unfold g2; rw [ha', hb', hc']; ring
@@ -715,14 +709,14 @@ theorem isRupert_of_walls [DecidableEq ℝ³] {x z g : ℝ} {p : Fin 3 → ℝ³
     have pH := polyH_2 ha0 hb0 hc0 hs
     have pY := polyY_2 ha0 hb0 hc0 hs
     have pD := polyD_2 ha0 hb0 hc0 hs
-    have k0 : 3 / 4 ≤ k2 a b c := by unfold k2; linarith
-    have k1' : k2 a b c ≤ 39 / 50 := by unfold k2; linarith
-    have e0 : 23 / 100 ≤ 1 - g2 a b c - k2 a b c := by unfold k2 g2; linarith
-    have e1 : 1 - g2 a b c - k2 a b c ≤ 1 / 4 := by unfold k2 g2; linarith
-    have g0 : -3 / 200 ≤ g2 a b c := by unfold g2; linarith
-    have x0 : 79 / 100 ≤ x2 a b c := by unfold x2; linarith
-    have x1' : x2 a b c ≤ 81 / 100 := by unfold x2; linarith
-    have zz : z2 a b c ≤ 7 / 25 := by unfold z2; linarith
+    have k0 : 3 / 4 ≤ k2 a b c := by unfold k2; linarith only [hg, z0, h3, hc', hb', ha']
+    have k1' : k2 a b c ≤ 39 / 50 := by unfold k2; linarith only [hc, z0, h1, h2, hc', hb', ha']
+    have e0 : 23 / 100 ≤ 1 - g2 a b c - k2 a b c := by unfold k2 g2; linarith only [hc, z0, h1, h2, hc', hb', ha']
+    have e1 : 1 - g2 a b c - k2 a b c ≤ 1 / 4 := by unfold k2 g2; linarith only [hc, z0, h2, h3, hc', hb', ha']
+    have g0 : -3 / 200 ≤ g2 a b c := by unfold g2; linarith only [hc, z0, h1, h2, hc']
+    have x0 : 79 / 100 ≤ x2 a b c := by unfold x2; linarith only [hc, z0, h1, hb', ha']
+    have x1' : x2 a b c ≤ 81 / 100 := by unfold x2; linarith only [z0, h2, h3, hb', ha']
+    have zz : z2 a b c ≤ 7 / 25 := by unfold z2; linarith only [hc, z0, h1, h2, hc', hb', ha']
     rw [ex] at pH pY pD x0 x1'
     rw [eg] at pH pY pD e0 e1 g0
     exact isRupert_of_polys hp x0 x1' g0 hg zz k0 k1' e0 e1 pH pY pD z0.le (by rw [ez]; exact h3)
@@ -730,13 +724,13 @@ theorem isRupert_of_walls [DecidableEq ℝ³] {x z g : ℝ} {p : Fin 3 → ℝ³
 theorem cos_range {m : ℝ} (h0 : 1 / 2 ≤ m) : -1 / 2 ≤ septopertCos m ∧ septopertCos m ≤ 0 := by
   have hD : 0 < m ^ 2 + 2 := by positivity
   rw [septopertCos]
-  exact ⟨by rw [le_div_iff₀ hD]; nlinarith [sq_nonneg (m - 2)], div_nonpos_of_nonpos_of_nonneg (by linarith) hD.le⟩
+  exact ⟨by rw [le_div_iff₀ hD]; linarith only [sq_nonneg (m - 2)], div_nonpos_of_nonpos_of_nonneg (by linarith) hD.le⟩
 
 theorem _root_.MinimalityExtra.solidsBelowAPlaneAreRupert : SolidsBelowAPlaneAreRupert := by
   refine ⟨fun x z m ⟨⟨m0, _⟩, hz, hx, w⟩ hc => ?_, 161 / 200, 51 / 200, 10001 / 20000, septopertRegionContainsRupertSolids.2, ?_⟩
   · obtain ⟨g0, g1⟩ := cos_range m0
     exact isRupert_symmetricSeptopert (isRupert_of_walls (sym_edgesM m) w.half hz hx g0 g1 w.edge w.face hc)
   · have := (cos_range (m := 10001 / 20000) (by norm_num)).2
-    linarith
+    linarith only [this]
 
 end BelowFifthPlane

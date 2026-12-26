@@ -221,10 +221,10 @@ theorem before (h : Signs L l B A R) (hR : ∃ j, j ≠ 2 ∧ j ≠ 3 ∧ ∀ k,
   rcases le_or_gt E 0 with e0 | e0
   · -- `R` is in the triangle of `T`, `(-b, B)`, `S`
     have g7 : 0 < -(2 * B.1) * (R.2 - 2 * B.2) - (L - 2 * B.2) * (R.1 - 2 * B.1) := by
-      refine pos_of_mul_pos_right (a := A.1 + l * B.1) ?_ (by linarith)
+      refine pos_of_mul_pos_right (a := A.1 + l * B.1) ?_ (by linarith only [yAB, lB])
       have e : (A.1 + l * B.1) * (-(2 * B.1) * (R.2 - 2 * B.2) - (L - 2 * B.2) * (R.1 - 2 * B.1)) = 2 * B.1 * O + -E * R.1 := by rw [hO, hE]; ring
       rw [e]
-      exact add_pos_of_pos_of_nonneg (mul_pos (by linarith) O0) (mul_nonneg (by linarith) yR.le)
+      exact add_pos_of_pos_of_nonneg (mul_pos (by linarith only [yB]) O0) (mul_nonneg (by linarith) yR.le)
     refine absurd (not_weak_of_triangle (x := im L l B A R 0) (y := im L l B A R 4) (z := im L l B A R 1) ?_ ?_ ?_ (hj 0) (hj 4) (hj 1)) ne <;>
       simp only [im, orient, det2] <;> simp <;> linarith
   rcases lt_or_ge 0 V with v0 | v0
@@ -234,8 +234,8 @@ theorem before (h : Signs L l B A R) (hR : ∃ j, j ≠ 2 ∧ j ≠ 3 ∧ ∀ k,
       rw [hO, hE, hV]; ring
     have : 0 < E * -((A.1 + l * B.1) * R.2 - (A.2 + l * B.2) * R.1) := by
       rw [e]
-      exact add_pos_of_pos_of_nonneg (mul_pos O0 (by linarith)) (mul_nonneg (by linarith) (mul_nonneg hL.le (by linarith)))
-    linarith [pos_of_mul_pos_right this e0.le]
+      exact add_pos_of_pos_of_nonneg (mul_pos O0 (by linarith)) (mul_nonneg (by linarith only [v0]) (mul_nonneg hL.le (by linarith)))
+    linarith only [pos_of_mul_pos_right this e0.le]
 
 /-- `R` is not at most as high as both of its neighbors. -/
 theorem not_low (h : Signs L l B A R) (hb : 0 < b) (h1 : ht L l b B A R 2 ≤ ht L l b B A R 4) (h2 : ht L l b B A R 2 ≤ ht L l b B A R 6) : False := by
@@ -284,7 +284,7 @@ theorem edgeTB (hL : 0 < L) (ha : 0 < l * b) (hb : 0 < b) (HB : l * b * B.1 < b 
     intro y z hy h
     refine pos_of_mul_pos_right (a := B.1) ?_ yB.le
     have e : B.1 * (z + (1 - B.2) / B.1 * y) = (B.1 * z - B.2 * y) + y := by field_simp; ring
-    rw [e]; linarith
+    rw [e]; linarith only [hy, h]
   obtain ⟨x, y, z, x0, y0, z0, x3, y3, z3, xy, yz, xz, vis, o1, o2, o3, -, hh⟩ := fan_plane (n := 7) (by norm_num) (h := hts (l * b) b) (P := pts L B A R)
     (Y := im L l B A R) (g := (B.1 / b, B.2 / b)) (d := (1, -((1 - B.2) / B.1))) (D := ht L l b B A R) hb
     (by
@@ -302,8 +302,8 @@ theorem edgeTB (hL : 0 < L) (ha : 0 < l * b) (hb : 0 < b) (HB : l * b * B.1 < b 
       · left; have := pos R.1 R.2 yR BR.le; simp [im, det2]; linarith
       · right; exact ⟨rfl, rfl⟩
       · left; have := pos (2 * B.1) (2 * B.2) (by linarith) (by linarith); simp [im, det2]; linarith
-      · left; have := pos (A.1 - l * B.1) (A.2 - l * B.2) (by linarith) (by linarith); simp [im, det2]; linarith
-      · left; have := pos (A.1 + l * B.1) (A.2 + l * B.2) (by linarith) (by linarith); simp [im, det2]; linarith)
+      · left; have := pos (A.1 - l * B.1) (A.2 - l * B.2) (by linarith) (by linarith); simp [im, det2]; linarith only [this]
+      · left; have := pos (A.1 + l * B.1) (A.2 + l * B.2) (by linarith) (by linarith); simp [im, det2]; linarith only [this])
     ⟨0, 4, 1, by simp [im, orient, det2]; exact ⟨yB.ne', hL.ne'⟩⟩ hN
   have cs : ∀ i : Fin 7, i ≠ 0 → i ≠ 3 → (∃ j, j ≠ i ∧ j ≠ 3 ∧ ∀ k, 0 ≤ orient (im L l B A R i) (im L l B A R j) (im L l B A R k)) →
       i = 1 ∨ i = 2 ∨ i = 4 ∨ i = 6 := by
@@ -313,7 +313,7 @@ theorem edgeTB (hL : 0 < L) (ha : 0 < l * b) (hb : 0 < b) (HB : l * b * B.1 < b 
   have vx := vis x (Or.inl rfl)
   have vy := vis y (Or.inr (Or.inl rfl))
   have vz := vis z (Or.inr (Or.inr rfl))
-  have s12 : ¬ 0 ≤ orient (im L l B A R 0) (im L l B A R 1) (im L l B A R 2) := by simp [im, orient, det2]; linarith
+  have s12 : ¬ 0 ≤ orient (im L l B A R 0) (im L l B A R 1) (im L l B A R 2) := by simp [im, orient, det2]; linarith only [g6]
   have s14 : ¬ 0 ≤ orient (im L l B A R 0) (im L l B A R 1) (im L l B A R 4) := by simp [im, orient, det2]; linarith
   have s16 : ¬ 0 ≤ orient (im L l B A R 0) (im L l B A R 1) (im L l B A R 6) := by simp [im, orient, det2]; linarith
   have s24 : ¬ 0 ≤ orient (im L l B A R 0) (im L l B A R 2) (im L l B A R 4) := by simp [im, orient, det2]; linarith
@@ -357,9 +357,9 @@ theorem edgeTB (hL : 0 < L) (ha : 0 < l * b) (hb : 0 < b) (HB : l * b * B.1 < b 
     | exact absurd o2 (s62 vz)
     | (rcases hh with ⟨c1, c2, c3, c4⟩ | ⟨c1, c2, c3, c4⟩ <;> rw [d0] at c2 c4 <;>
        first
-       | linarith
+       | linarith only [d4, c2]
        | exact hlow (by linarith) (by linarith)
-       | (obtain ⟨t1, t2, t3⟩ := tie (by linarith); linarith))
+       | (obtain ⟨t1, t2, t3⟩ := tie (by linarith only [c4]); linarith))
 
 /-! ## The solid -/
 

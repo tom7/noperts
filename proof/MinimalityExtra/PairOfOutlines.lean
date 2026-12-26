@@ -76,10 +76,11 @@ theorem sides_of_turns (per : ∀ i, q (i + m) = q i) (hn : ∀ i a b, 0 < a →
         exact (mul_eq_zero.1 (by linarith : D z (q i) (q (i + 1)) (q (i + (m - 1))) * D z (q i) (q (i + b)) (q (i + (b + 1))) = 0)).resolve_left last.ne'
       have e2 : D z (q i) (q (i + (b + 1))) (q (i + (b + 2))) = 0 := by
         rw [e1] at p2
-        exact (mul_eq_zero.1 (by linarith : D z (q i) (q (i + 1)) (q (i + b)) * D z (q i) (q (i + (b + 1))) (q (i + (b + 2))) = 0)).resolve_left h1b.ne'
+        exact (mul_eq_zero.1 (by linarith only [p2] : D z (q i) (q (i + 1)) (q (i + b)) * D z (q i) (q (i + (b + 1)))
+          (q (i + (b + 2))) = 0)).resolve_left h1b.ne'
       have t := ht (i + b)
       rw [show i + b + 1 = i + (b + 1) by omega, show i + b + 2 = i + (b + 2) by omega, D_area z (q i), e1, e2] at t
-      linarith
+      linarith only [n3, t]
     · rw [show m - 1 = b + 1 by omega] at last
       exact last.ne h0
 
@@ -423,23 +424,23 @@ theorem outline_w (hr0 : 0 < r) (hr : r < 1) (hl0 : 0 < l) (hl : l < 1) (hb : 1 
   · refine ⟨!₂[-(k - d * e - 1), 1, -e], ?_, ?_, fun j => ?_⟩
     · simp [FacePlane.in3]
     · simp [FacePlane.in3, foldedBipyramid]; ring
-    · fin_cases j <;> simp [FacePlane.in3, foldedBipyramid] <;> nlinarith
+    · fin_cases j <;> simp [FacePlane.in3, foldedBipyramid] <;> linarith only [Kr, Kr', hr0, hb, er, er', Kl', he0, he]
   · refine ⟨!₂[k - d * e - 1, 1, -e], ?_, ?_, fun j => ?_⟩
     · simp [FacePlane.in3]
     · simp [FacePlane.in3, foldedBipyramid]; ring
-    · fin_cases j <;> simp [FacePlane.in3, foldedBipyramid] <;> nlinarith
+    · fin_cases j <;> simp [FacePlane.in3, foldedBipyramid] <;> linarith only [Kr, Kr', hr0, hb, er, er', Kl, he0, he]
   · refine ⟨!₂[b + 1, -(1 - r), (1 - r) * e], ?_, ?_, fun j => ?_⟩
     · simp [FacePlane.in3]; ring
     · simp [FacePlane.in3, foldedBipyramid]; ring
-    · fin_cases j <;> simp [FacePlane.in3, foldedBipyramid] <;> nlinarith
+    · fin_cases j <;> simp [FacePlane.in3, foldedBipyramid] <;> linarith only [hr0, hb, er, er', Kr', br, bl]
   · refine ⟨!₂[0, -1, e], ?_, ?_, fun j => ?_⟩
     · simp [FacePlane.in3]
     · simp [FacePlane.in3, foldedBipyramid]
-    · fin_cases j <;> simp [FacePlane.in3, foldedBipyramid] <;> nlinarith
+    · fin_cases j <;> simp [FacePlane.in3, foldedBipyramid] <;> linarith only [hr0, hb, er, er', Kr, Kr', he, he0]
   · refine ⟨!₂[-(b + 1), -(1 - l), (1 - l) * e], ?_, ?_, fun j => ?_⟩
     · simp [FacePlane.in3]; ring
     · simp [FacePlane.in3, foldedBipyramid]; ring
-    · fin_cases j <;> simp [FacePlane.in3, foldedBipyramid] <;> nlinarith
+    · fin_cases j <;> simp [FacePlane.in3, foldedBipyramid] <;> linarith only [hr0, hb, Kl', er, er', br, bl, hl0, el', el]
 
 theorem turns_v (i : Fin 4) : 0 ≤ turn (k := 1) (foldedBipyramid r l b k d) ![0, 5, 2, 6] i !₂[0, 1, 0] * turn (k := 1) (foldedBipyramid r l b k d) ![0, 5, 2, 6] i !₂[0, 1, 1] := by
   fin_cases i <;> simp [turn, foldedBipyramid, det3]
@@ -456,13 +457,13 @@ theorem turns_w (hr : r < 1) (hl : l < 1) (hb : 1 ≤ b) (hd0 : 0 ≤ d) (hk : 1
     exact mul_nonpos_of_nonneg_of_nonpos a (by linarith)
   fin_cases i
   · have := mul_nonpos_of_nonneg_of_nonpos hd0 (by linarith : d * e - (k - 1) ≤ 0)
-    simp [turn, foldedBipyramid, det3]; nlinarith
+    simp [turn, foldedBipyramid, det3]; linarith only [this]
   · have := side r hr kr
-    simp [turn, foldedBipyramid, det3]; nlinarith
+    simp [turn, foldedBipyramid, det3]; linarith only [this]
   · simp [turn, foldedBipyramid, det3]
   · simp [turn, foldedBipyramid, det3]
   · have := side l hl kl
-    simp [turn, foldedBipyramid, det3]; nlinarith
+    simp [turn, foldedBipyramid, det3]; linarith only [this]
 
 theorem _root_.MinimalityExtra.bipyramidOverAFoldedPentagonIsLocallyRupert : BipyramidOverAFoldedPentagonIsLocallyRupert := by
   intro r l b k d hr0 hr hl0 hl hb hd0 hd hk A

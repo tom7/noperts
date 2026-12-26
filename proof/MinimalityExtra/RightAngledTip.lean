@@ -267,7 +267,8 @@ theorem opens_of_pentagon {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t
   have k1 : r * (‖x 1 - x 6‖ ^ 2 / r) = ‖x 1 - x 6‖ ^ 2 := mul_div_cancel₀ _ r0.ne'
   have k0 : t * (‖x 1 - x 6‖ ^ 2 / r) = ‖x 0 - x 6‖ ^ 2 := by rw [← mul_div_assoc, e, mul_div_cancel_left₀ _ r0.ne']
   have H : Slides q t r (‖x 1 - x 6‖ ^ 2 / r) (‖x 2 - x 6‖ ^ 2) :=
-    ⟨I, r0, r1, div_pos W1 r0, pow_pos (norm_pos_iff.2 (sub_ne_zero.2 h2)) 2, a0, a1, by linarith, by linarith, by linarith, by rw [k1]; exact two, by rw [k1]; exact three⟩
+    ⟨I, r0, r1, div_pos W1 r0, pow_pos (norm_pos_iff.2 (sub_ne_zero.2 h2)) 2, a0, a1,
+      by linarith only [hh], by linarith only [hl], by linarith only [hm], by rw [k1]; exact two, by rw [k1]; exact three⟩
   have := of_slides' (p := fun l => ![x 0, x 1, x 2] l - x 6) (x 6) H ⟨(real_inner_self_eq_norm_sq _).trans k0.symm, (real_inner_self_eq_norm_sq _).trans k1.symm, real_inner_self_eq_norm_sq _, h01, h02, h12⟩
   simpa only [points hq] using this
 
@@ -312,7 +313,7 @@ theorem inside {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {τ f g : Fin
   rw [H.a2, TipPiercing.comb, H.ng2] at g25
   obtain ⟨p01, p02, p10, p12, p20, p21⟩ := P
   have y1 : q 0 2 < 1 := by linarith [mul_pos a0 p20, mul_pos a1 p21]
-  have z1 : q 1 2 < 1 := by linarith [mul_pos b0 p20, mul_pos b1 p21]
+  have z1 : q 1 2 < 1 := by linarith only [g24, mul_pos b0 p20, mul_pos b1 p21]
   -- the minors
   have M0 : 0 < q 0 2 * q 2 0 - q 0 0 * q 2 2 := by
     refine (mul_pos_iff_of_pos_left (mul_pos R0 R2)).1 (lt_of_lt_of_eq (add_pos (mul_pos (mul_pos y0 R2) (sub_pos.2 x20)) (mul_pos (mul_pos R2 a0) (sub_pos.2 x02))) ?_); ring
@@ -321,7 +322,8 @@ theorem inside {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {τ f g : Fin
   refine ⟨ht, y0, y1, z0, z1, hC, hE, s, ?_, ?_, ?_, ?_⟩
   · refine sub_pos.1 (lt_of_lt_of_eq (mul_pos (add_pos p10 ht) M0) ?_)
     linear_combination q 0 2 * g15 - q 2 2 * g13
-  · exact line32 (φ := ⟪f 0, x 0 - x 6⟫) (m := ⟪g 2, x 0 - x 6⟫) (n := ⟪g 2, x 1 - x 6⟫) (by linarith) (by linarith) n1 a0 hC (add_pos p20 (mul_pos ht p21)) k0 (by linarith)
+  · exact line32 (φ := ⟪f 0, x 0 - x 6⟫) (m := ⟪g 2, x 0 - x 6⟫) (n := ⟪g 2, x 1 - x 6⟫) (by linarith only [d0])
+      (by linarith only [g23]) n1 a0 hC (add_pos p20 (mul_pos ht p21)) k0 (by linarith only [g25])
   · -- the same with the first two coordinates exchanged, and `1 / t`
     have i := inv_mul_cancel₀ ht.ne'
     have it := inv_pos.2 ht
@@ -329,7 +331,7 @@ theorem inside {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {τ f g : Fin
       have := mul_lt_mul_of_pos_left hE it
       linear_combination this + (q 1 0 - (1 - q 1 2)) * i
     have h := line32 (t := t⁻¹) (φ := ⟪f 1, x 1 - x 6⟫) (m := ⟪g 2, x 1 - x 6⟫) (n := ⟪g 2, x 0 - x 6⟫) (a := q 1 1) (b := q 1 0) (y := q 1 2) (X := q 2 1) (Y := q 2 0) (Z := q 2 2)
-      (by linarith) (by linarith) m1 b1 hE' (add_pos p21 (mul_pos it p20)) (by linarith) (by linarith)
+      (by linarith only [d1]) (by linarith only [g24]) m1 b1 hE' (add_pos p21 (mul_pos it p20)) (by linarith) (by linarith)
     have := mul_lt_mul_of_pos_left h ht
     linear_combination this + ((1 - q 1 2) * q 2 1 - q 1 1 * (1 - q 2 2)) * i
   · refine lt_of_lt_of_eq (mul_pos (add_pos one_pos (mul_pos ht p01)) M1) ?_
@@ -387,7 +389,7 @@ theorem septopertM7_not_slides (r s : ℝ) : ¬ Slides (sym (2 / 7) (11 / 14)) r
   have h := H.three
   have rs := mul_pos H.r0 H.s0
   simp only [sym, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at h
-  linarith [mul_pos rs (by linarith [sq_nonneg (r - 57 / 89)] : 0 < 89 * r ^ 2 - 114 * r + 40)]
+  linarith [mul_pos rs (by linarith only [sq_nonneg (r - 57 / 89)] : 0 < 89 * r ^ 2 - 114 * r + 40)]
 
 /-! ## Points on three diagonals of a box -/
 

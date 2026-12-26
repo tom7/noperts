@@ -242,14 +242,14 @@ theorem exists_mirror (g : ℝ³ →ᵃⁱ[ℝ] ℝ³) {p q : ℝ³} (hpq : p �
     rw [smul_smul, real_inner_smul_left, inner_sub_left, real_inner_comm p q]
     have : 2 * (‖p - q‖⁻¹ * (⟪p, p⟫ - ⟪p, q⟫) - ‖p - q‖⁻¹ * ((⟪p, p⟫ - ⟪q, q⟫) / 2)) * ‖p - q‖⁻¹ = 1 := by
       field_simp
-      nlinarith
+      linarith only [sq, e]
     rw [this, one_smul, sub_sub_cancel]
   · rw [hq]
     change p = q - (2 * (⟪‖p - q‖⁻¹ • (p - q), q⟫ - ‖p - q‖⁻¹ * ((⟪p, p⟫ - ⟪q, q⟫) / 2))) • ‖p - q‖⁻¹ • (p - q)
     rw [smul_smul, real_inner_smul_left, inner_sub_left]
     have : 2 * (‖p - q‖⁻¹ * (⟪p, q⟫ - ⟪q, q⟫) - ‖p - q‖⁻¹ * ((⟪p, p⟫ - ⟪q, q⟫) / 2)) * ‖p - q‖⁻¹ = -1 := by
       field_simp
-      nlinarith
+      linarith only [sq, e]
     rw [this]; module
   · have h1 : ‖q - r‖ = ‖p - r‖ := by
       have := g.dist_map p r
