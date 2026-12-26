@@ -52,8 +52,9 @@ theorem inRegion_M {p q : ℝ} {w : Fin 3 → ℝ} : InRegion regionM p q w ↔ 
 
 /-- (M): in the wedges the view is `(1, 1, 0) + y₁ B₁ / 22 + y₂ B₂ / 22`, with `y₁` and `y₂` at least 0. -/
 theorem TestsM.regionOK (h : TestsM triakis) : RegionOK triakis.vert regionM .td := by
-  intro p q w hq0 _ hp1 hc hN
-  replace hq0 : 0 ≤ q := by simpa [Symmetry.td] using hq0
+  intro p q w hd hc hN
+  have hq0 : 0 ≤ q := by simpa [Symmetry.td] using hd.low_q
+  have hp1 := hd.p_le
   obtain ⟨⟨hp, hq⟩, w0, w1, w2⟩ := inRegion_M.mp hN
   rw [abs_le] at w0 w1 w2
   have hc := mirrorOK_some hc (v := (1, 1, 0)) (by simp [Symmetry.td])

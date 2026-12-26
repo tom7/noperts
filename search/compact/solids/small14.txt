@@ -1,4 +1,4 @@
-# small14: 14 vertices, no symmetry (proof/Small14/SolidModel.lean).
+# small14: 14 vertices, no symmetry (proof/MinimalityExtra/Small14Near.lean).
 symmetry none
 
 vertex -14 49 -83

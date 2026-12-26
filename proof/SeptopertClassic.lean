@@ -1,6 +1,7 @@
 module
 
 public import SeptopertClassic.IsNotRupert
+public import SeptopertClassic.Vertices
 public import Nopert
 
 @[expose] public section
@@ -9,7 +10,7 @@ public import Nopert
 # Septopert Classic is not Rupert
 
 The **SeptopertClassic** is the convex polyhedron whose vertices are
-the seven points `septopertClassic` below. This file is the entry
+the seven points `septopertClassic` (`SeptopertClassic/Vertices.lean`). This file is the entry
 point for its result: it states exactly what Lean has checked about
 it.
 
@@ -65,17 +66,6 @@ obtain the data, rerun the verification, and the times it takes. -/
 namespace SeptopertClassic
 
 open Noperts Noperts.Pipeline
-
-/-- The seven vertices of Septopert Classic. They are exact rational numbers; written
-over the common denominator 2²⁰ = 1048576 they are integers (see `septopert-classic.md`). -/
-noncomputable def septopertClassic : Finset ℝ³ :=
-  {!₂[-470319/524288, 327651/1048576, 327651/1048576],
-   !₂[327651/1048576, -470319/524288, 327651/1048576],
-   !₂[327651/1048576, 327651/1048576, -470319/524288],
-   !₂[21999/32768, 11947/262144, 11947/262144],
-   !₂[11947/262144, 21999/32768, 11947/262144],
-   !₂[11947/262144, 11947/262144, 21999/32768],
-   !₂[-514207/1048576, -514207/1048576, -514207/1048576]}
 
 /-- The certificate data is valid: there are four solution tables, one for each
 of the four charts that together cover every rotation, each passing Lean's

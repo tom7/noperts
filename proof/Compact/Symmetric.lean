@@ -9,7 +9,7 @@ public import Compact.Quaternion
 
 Let `S` be a finite group of symmetries of the vertices (`Symmetry.Acts`). Then each pose is equivalent to one in the domain of the checker (`exists_pose`):
 
-* an element of `S` and a factor bring the view into the form `(1, p, q)` with `S.low ≤ q ≤ p ≤ 1`;
+* an element of `S` and a factor bring the view into the form `(1, p, q)` in the domain (`Symmetry.View`);
 * the group acts on the relative rotations at a fixed view `n` by `R ↦ R g`, if `g` is a rotation, and else by `R ↦ F R g`, where `F` is the reflection along `n` (`act`).
   This changes neither the inequalities nor the determinant, and the element of the orbit with the largest trace lies in the cell (`cell_of_act_max`);
 * the quaternion of the rotation is scaled so that it is in one of the first `S.charts` charts.
@@ -32,7 +32,7 @@ def Symmetry.Acts (S : Symmetry) (V : J → Fin 3 → ℝ) : Prop := ∀ g ∈ S
 theorem real_vec (g : Matrix (Fin 3) (Fin 3) ℤ) (v : Pt) : real g *ᵥ vec v = vec (apply g v) := by
   funext i; fin_cases i <;> simp [vec, apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
 
-theorem Solid.HasSymmetry.acts {P : Solid} (h : P.HasSymmetry S) : S.Acts P.vert := by
+theorem Solid.HasSymmetry.acts {P : Solid} (h : P.HasSymmetry S.mats) : S.Acts P.vert := by
   intro g hg i
   obtain ⟨i', hi⟩ := P.mem_vert (h g hg P.pts[i] (List.getElem_mem _))
   exact ⟨i', by rw [hi, ← real_vec]; rfl⟩
@@ -264,18 +264,18 @@ theorem cell_of_act_max (S : Symmetry) {n : Fin 3 → ℝ} (hn : 0 < n ⬝ᵥ n)
 /-- The parts of the reduction that depend on the group. -/
 structure Symmetry.Reduces (S : Symmetry) : Prop where
   low : -1 ≤ S.low
-  /-- Each view has the form `(1, p, q)` with `S.low ≤ q ≤ p ≤ 1`, up to a symmetry and a factor. -/
-  view : ∀ n : Fin 3 → ℝ, n ≠ 0 → ∃ g ∈ S.mats, ∃ c p q : ℝ, c ≠ 0 ∧ (S.low : ℝ) ≤ q ∧ q ≤ p ∧ p ≤ 1 ∧ c • (real g *ᵥ n) = ![1, p, q]
+  /-- Each view has the form `(1, p, q)` in the domain, up to a symmetry and a factor. -/
+  view : ∀ n : Fin 3 → ℝ, n ≠ 0 → ∃ g ∈ S.mats, ∃ c p q : ℝ, c ≠ 0 ∧ S.View p q ∧ c • (real g *ᵥ n) = ![1, p, q]
   /-- The quaternions of the cell are in the charts. -/
   chart : ∀ {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ}, 0 < qsq q₀ u → Cell S.walls n q₀ u → InChart S.charts q₀ u
 
 /-- **Each pose is equivalent to one in the domain of the checker.** The view there is a multiple of `g n`, and the relative rotation is `act ![1, p, q] (g R gᵀ) h`, for two symmetries `g` and `h`. -/
 theorem exists_pose (hS : S.Reduces) (hV : S.Acts V) (hr : Homogeneous r) {n : Fin 3 → ℝ} (hn : n ≠ 0) {R : Matrix (Fin 3) (Fin 3) ℝ}
     (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM r V n R) :
-    ∃ g ∈ S.mats, ∃ h ∈ S.mats, ∃ p q : ℝ, (∃ l : ℝ, l • (real g *ᵥ n) = ![1, p, q]) ∧ (S.low : ℝ) ≤ q ∧ q ≤ p ∧ p ≤ 1 ∧ ∃ c < S.charts, ∃ x y z : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ |z| ≤ 1 ∧
+    ∃ g ∈ S.mats, ∃ h ∈ S.mats, ∃ p q : ℝ, (∃ l : ℝ, l • (real g *ᵥ n) = ![1, p, q]) ∧ S.View p q ∧ ∃ c < S.charts, ∃ x y z : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ |z| ≤ 1 ∧
       Cell S.walls ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧ Inside r V ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧ 0 < qsq (tq c 1 x y z) (uv c 1 x y z) ∧
       qsq (tq c 1 x y z) (uv c 1 x y z) • act ![1, p, q] (real g * R * (real g)ᵀ) h = turnMat (tq c 1 x y z) (uv c 1 x y z) := by
-  obtain ⟨g, hg, l, p, q, hl, hq, hqp, hp, hv⟩ := hS.view n hn
+  obtain ⟨g, hg, l, p, q, hl, hd, hv⟩ := hS.view n hn
   have h1 := (h.move hV hg).smul hl
   rw [hv] at h1
   have hn2 : 0 < (![1, p, q] : Fin 3 → ℝ) ⬝ᵥ ![1, p, q] := by
@@ -286,7 +286,7 @@ theorem exists_pose (hS : S.Reduces) (hV : S.Acts V) (hr : Homogeneous r) {n : F
   obtain ⟨c, hc, x, y, z, hx, hy, hz, ⟨m, e1, e2⟩, hpos, hQ⟩ := (hS.chart hpos hcell).pose hpos hQ
   have hcell := hcell.scale 1 m
   rw [one_smul, e1, e2] at hcell
-  exact ⟨g, hg, k, hk, p, q, ⟨l, hv⟩, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, (h1.act hV hk).inside hr hpos hQ, hpos, hQ⟩
+  exact ⟨g, hg, k, hk, p, q, ⟨l, hv⟩, hd, c, hc, x, y, z, hx, hy, hz, hcell, (h1.act hV hk).inside hr hpos hQ, hpos, hQ⟩
 
 /-! ### The two groups -/
 
@@ -330,7 +330,10 @@ theorem perms_view (n : Fin 3 → ℝ) (hn : n ≠ 0) :
 
 theorem s3_reduces : Symmetry.s3.Reduces where
   low := by decide
-  view n hn := by simpa [Symmetry.s3] using perms_view n hn
+  view n hn := by
+    obtain ⟨g, hg, c, p, q, hc, hq, hqp, hp, hv⟩ := perms_view n hn
+    have e : ((Symmetry.s3.low : ℤ) : ℝ) = -1 := by simp [Symmetry.s3]
+    exact ⟨g, hg, c, p, q, hc, ⟨by linarith, by linarith, hp, by linarith, fun _ => hqp⟩, hv⟩
   chart h _ := inChart_four h
 
 /-- Up to a factor, an even number of changes of the sign makes all coordinates nonnegative. -/
@@ -364,7 +367,9 @@ theorem td_reduces : Symmetry.td.Reduces where
       have e2 : c * _ = q := congrFun hv 2
       have : 0 ≤ c := le_of_not_gt fun h => by nlinarith [h0 0]
       rw [← e2]; exact mul_nonneg this (h0 2)
-    refine ⟨g * d, ?_, c * e, p, q, mul_ne_zero hc (by rcases he with rfl | rfl <;> norm_num), by simpa [Symmetry.td] using hq, hqp, hp, ?_⟩
+    have e0 : ((Symmetry.td.low : ℤ) : ℝ) = 0 := by simp [Symmetry.td]
+    refine ⟨g * d, ?_, c * e, p, q, mul_ne_zero hc (by rcases he with rfl | rfl <;> norm_num),
+      ⟨by linarith, by linarith, hp, by linarith, fun _ => hqp⟩, ?_⟩
     · exact List.mem_flatMap.mpr ⟨d, hd, List.mem_map.mpr ⟨g, hg, rfl⟩⟩
     · rw [← hv, real, Matrix.map_mul, ← Matrix.mulVec_mulVec, h, Matrix.mulVec_smul, smul_smul]
       congr 1

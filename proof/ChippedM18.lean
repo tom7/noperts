@@ -1,6 +1,7 @@
 module
 
 public import ChippedM18.IsNotRupert
+public import ChippedM18.Vertices
 public import Nopert
 
 @[expose] public section
@@ -11,7 +12,7 @@ public import Nopert
 The **Chipped M18** is the Septopert M18 with its three vertices
 (-18,9,9)/32 (and C3 images) cut off by the planes (-1,5,5).x = 209/64
 (and C3 images): the convex polyhedron whose vertices are the 19
-points `chippedM18` below. It has C3v symmetry and six acute dihedral
+points `chippedM18` (`ChippedM18/Vertices.lean`). It has C3v symmetry and six acute dihedral
 edges of 81.95 degrees. This file is the entry point for its result:
 it states exactly what Lean has checked about it.
 
@@ -68,29 +69,6 @@ the data, rerun the verification, and the times it takes.
 namespace ChippedM18
 
 open Noperts Noperts.Pipeline
-
-/-- The 19 vertices of the ChippedM18. They are exact rational numbers; written
-over a common denominator they are integers (see `chipped-m18.md`). -/
-noncomputable def chippedM18 : Finset ℝ³ :=
-  {!₂[-107/192, 13/48, 13/48],
-   !₂[-209/384, 101/384, 9/32],
-   !₂[-209/384, 9/32, 101/384],
-   !₂[-249/704, 39/176, 127/352],
-   !₂[-249/704, 127/352, 39/176],
-   !₂[-9/32, -9/32, -9/32],
-   !₂[3/32, 3/32, 17/32],
-   !₂[3/32, 17/32, 3/32],
-   !₂[39/176, -249/704, 127/352],
-   !₂[39/176, 127/352, -249/704],
-   !₂[101/384, -209/384, 9/32],
-   !₂[101/384, 9/32, -209/384],
-   !₂[13/48, -107/192, 13/48],
-   !₂[13/48, 13/48, -107/192],
-   !₂[9/32, -209/384, 101/384],
-   !₂[9/32, 101/384, -209/384],
-   !₂[127/352, -249/704, 39/176],
-   !₂[127/352, 39/176, -249/704],
-   !₂[17/32, 3/32, 3/32]}
 
 /-- The certificate data is valid: there are four solution tables, one for each
 of the four charts that together cover every rotation, each passing Lean's

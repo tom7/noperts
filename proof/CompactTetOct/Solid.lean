@@ -23,7 +23,7 @@ def tetOct : Solid where
   hm := by decide
   solid := by decide
 
-theorem hasSymmetry_tetOct : tetOct.HasSymmetry .td := by decide +kernel
+theorem hasSymmetry_tetOct : tetOct.HasSymmetry Symmetry.tetra := by decide +kernel
 
 /-- The regions of the certificate. -/
 def regions : List Region := [Tetra.regionM]

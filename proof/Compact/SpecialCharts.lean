@@ -105,6 +105,9 @@ structure TestsA (P : Solid) : Prop where
 /-- `|p| ≤ 1/8`, `-3/8 ≤ q ≤ 1/8`, `|w i| ≤ 1/16`. -/
 def regionU : Region := ⟨[(1, 8, 0), (1, -8, 0), (3, 0, 8), (1, 0, -8)], spin 16⟩
 
+/-- The part of it with `|q| ≤ 1/8`. A solid without the arc needs only this. -/
+def regionCorner : Region := ⟨[(1, 8, 0), (1, -8, 0), (1, 0, 8), (1, 0, -8)], spin 16⟩
+
 def specU (P : Solid) : Spec where
   P := P
   e := ⟨1, 0, 0⟩
@@ -138,17 +141,20 @@ def specR (P : Solid) : Spec where
   den := ⟨8, 8, 16, 16, 16⟩
   mir := none
 
-/-- The tests for U and the arc. Near `(1, 0, 0)`, the charts of the arc are needed only for one face of the rotations. -/
-structure TestsU (P : Solid) : Prop where
-  arc1 : Oks (specR P).cv1 ⟨0, 1, -16, -16, -16⟩ ⟨1, 3, 16, 16, 16⟩ faces
-  arc20 : Oks ((specR P).cv2 0) ⟨0, 1, 0, -16, -16⟩ ⟨1, 3, 16, 16, 16⟩ faces
-  arc21 : Oks ((specR P).cv2 1) ⟨0, 1, 0, -16, -16⟩ ⟨1, 3, 16, 16, 16⟩ faces
+/-- The tests for the corner. The charts of the arc are needed only for one face of the rotations. -/
+structure TestsCorner (P : Solid) : Prop where
   corner1 : Oks (specR P).cv1 ⟨0, 0, -16, -16, -16⟩ ⟨1, 1, 16, 16, 16⟩ [5]
   corner20 : Oks ((specR P).cv2 0) ⟨0, 0, 0, -16, -16⟩ ⟨1, 1, 16, 16, 16⟩ [5]
   corner21 : Oks ((specR P).cv2 1) ⟨0, 0, 0, -16, -16⟩ ⟨1, 1, 16, 16, 16⟩ [5]
   c1 : Oks (specU P).pt1 ⟨0, -16, -16, -16, -16⟩ ⟨1, 16, 16, 16, 16⟩ faces
   c20 : Oks ((specU P).pt2 0) ⟨0, -16, 0, -16, -16⟩ ⟨1, 16, 16, 16, 16⟩ faces
   c23 : Oks ((specU P).pt2 3) ⟨0, -16, 0, -16, -16⟩ ⟨1, 16, 16, 16, 16⟩ [0, 1, 2, 4, 5]
+
+/-- The tests for U: the corner and the arc. -/
+structure TestsU (P : Solid) : Prop extends TestsCorner P where
+  arc1 : Oks (specR P).cv1 ⟨0, 1, -16, -16, -16⟩ ⟨1, 3, 16, 16, 16⟩ faces
+  arc20 : Oks ((specR P).cv2 0) ⟨0, 1, 0, -16, -16⟩ ⟨1, 3, 16, 16, 16⟩ faces
+  arc21 : Oks ((specR P).cv2 1) ⟨0, 1, 0, -16, -16⟩ ⟨1, 3, 16, 16, 16⟩ faces
 
 /-! ### Other views
 

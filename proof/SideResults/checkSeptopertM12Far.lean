@@ -3,10 +3,8 @@ import SeptopertM12.NativeExecutable
 import SeptopertM12.PackedSolutionTree
 
 /-!
-Native executable that checks the far trees of the SeptopertM12 and, if they are all valid, constructs a proof of `FarTablesValid`.
-By `MinimalityExtra.nopertsNearSeptopertM12_of_tables` (a Lean proof) this is one of the three checked facts behind `NopertsNearSeptopertM12`: The
-SeptopertM12 fits into itself, even with contact, only near its trivial poses. (That theorem is not imported here, so that this program does
-not have to link `MinimalityExtra`.)
+Native executable that checks the far trees of the SeptopertM12 and, if they are all valid, constructs a proof of `FarTablesValid`:
+The SeptopertM12 fits into itself, even with contact, only near its trivial poses. (`CompactSeptopertM12.fits_trivial` says more, and needs no program.)
 
 Usage:
   checkSeptopertM12Far <directory>

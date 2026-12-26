@@ -1,6 +1,7 @@
 module
 
 public import Septopert.IsNopert
+public import Septopert.Vertices
 public import Pipeline.Similarity
 
 @[expose] public section
@@ -10,7 +11,7 @@ public import Pipeline.Similarity
 
 (The certificates are built in a congruent frame (`verts`); similarity invariance transfers the result to `intVerts`, which is just a detail.)
 
-`intVerts` are the vertices (-7, 7, 7), (7, -7, 7), (7, 7, -7), (3, -4, -4), (-4, 3, -4),
+`intVerts` (`Vertices.lean`) are the vertices (-7, 7, 7), (7, -7, 7), (7, 7, -7), (3, -4, -4), (-4, 3, -4),
 (-4, -4, 3), (7, 7, 7) (Septopert's integer coordinates). They are the image of `Septopert.verts` under the
 similarity `similarity` (a scaling, an orthogonal map and a translation), so the Rupertness of
 the two sets is equivalent.
@@ -19,16 +20,6 @@ the two sets is equivalent.
 namespace Septopert
 
 open Noperts Noperts.Pipeline
-
-/-- The seven vertices of Septopert with integer coordinates. -/
-def intVertexQ : Fin 7 → Fin 3 → ℚ := ![
-  ![-7, 7, 7], ![7, -7, 7], ![7, 7, -7], ![3, -4, -4], ![-4, 3, -4], ![-4, -4, 3], ![7, 7, 7]]
-
-/-- The vertex set of Septopert with integer coordinates. -/
-noncomputable def intVerts : Finset ℝ³ := Finset.univ.image fun i : Fin 7 => toR3 (intVertexQ i)
-
-/-- The Septopert as used in the main theorem: its integer-coordinate vertex set. -/
-noncomputable abbrev septopert : Finset ℝ³ := intVerts
 
 /-- The orthogonal part of the similarity: diagonal 1/3, off-diagonal -2/3. -/
 noncomputable def simM : Matrix (Fin 3) (Fin 3) ℝ :=

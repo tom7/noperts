@@ -5,6 +5,7 @@
 // here), the chart of the quaternion, 0 to 3 in this order, and the tree as a
 // hexadecimal number.
 
+#include <cctype>
 #include <format>
 #include <string>
 #include <string_view>
@@ -42,7 +43,7 @@ int main(int argc, char **argv) {
   CHECK(!solid.empty());
   // The solid in Lean: `septopert` for Septopert.
   std::string definition = solid;
-  definition[0] = 's';
+  definition[0] = (char)std::tolower(solid[0]);
 
   const std::vector<std::string> lines =
     Util::NormalizeLines(Util::ReadFileToLines(argv[2]));

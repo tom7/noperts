@@ -1,0 +1,44 @@
+# The chipped SeptopertM18: SeptopertM18 with its three corners cut off. The
+# frame is that of septopert-m18.txt, times 22. The regions are regionM and
+# regionCorner in proof/Compact/SpecialCharts.lean: with the corners, the arc of
+# special views is gone too.
+symmetry S3
+multiplier_unit 264
+
+vertex -1716 1782 1782
+vertex 1782 -1716 1782
+vertex 1782 1782 -1716
+vertex -1705 1705 1782
+vertex 1705 -1705 1782
+vertex -1705 1782 1705
+vertex 1705 1782 -1705
+vertex 1782 -1705 1705
+vertex 1782 1705 -1705
+vertex 1474 -1544 886
+vertex 1474 886 -1544
+vertex -1544 1474 886
+vertex -1544 886 1474
+vertex 886 1474 -1544
+vertex 886 -1544 1474
+vertex -1034 -1034 814
+vertex -1034 814 -1034
+vertex 814 -1034 -1034
+vertex 1782 1782 1782
+
+region M
+view 1 4 0
+view 1 -4 0
+view 5 0 4
+view -3 0 -4
+rot 0 8 0 1
+rot 4 0 4 1
+rot 4 0 -4 1
+
+region U
+view 1 8 0
+view 1 -8 0
+view 1 0 8
+view 1 0 -8
+rot 16 0 0 1
+rot 0 16 0 1
+rot 0 0 16 1

@@ -24,7 +24,7 @@ def triakis : Solid where
   hm := by decide
   solid := by decide
 
-theorem hasSymmetry_triakis : triakis.HasSymmetry .td := by decide +kernel
+theorem hasSymmetry_triakis : triakis.HasSymmetry Symmetry.tetra := by decide +kernel
 
 /-- `p ≥ 7/8`, `q ≤ 1/8`, `|w i| ≤ 1/16`. -/
 def regionM : Region := ⟨[(-7, 8, 0), (1, 0, -8)], [(16, 0, 0, 1), (0, 16, 0, 1), (0, 0, 16, 1)]⟩

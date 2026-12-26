@@ -1,0 +1,103 @@
+# The charts of the Chipped M18 (../solids/chipped-m18.txt). The format is
+# explained in ../chart-spec.h. They are M, U and R0 of septopert.txt; the other
+# lines are about the vertices. Pairs of vertices coincide in the shadow, or
+# they are ends of an edge that is a line there.
+
+# The view (1, 0, -1) is normal to a mirror: the mirror image of a pose near the
+# identity is near the identity too.
+chart M
+region M
+kind point
+e 1 0 -1
+b1 0 1 0
+b2 0 0 1
+size 1/4
+w0 0 1 0
+w1 1 0 1
+w2 1 0 -1
+spin_power 1
+spin_factor 4
+scalar 2
+chamber 0 1
+mirror 0 1 0 -1
+loose 0 2
+loose 2 0
+loose 5 6
+loose 6 5
+loose 11 13
+loose 13 11
+loose 15 17
+loose 17 15
+loose 9 14
+loose 14 9
+unused 3 4 7 8 10 12
+depth 24
+lean M TestsM c
+
+# The view (1, 0, 0), but one face of the rotations is left to R0.
+chart U
+region U
+kind point
+e 1 0 0
+b1 0 1 0
+b2 0 0 1
+size 1/8
+w0 0 1 0
+w1 0 0 1
+w2 1 0 0
+spin_power 1
+spin_factor 8
+scalar 2
+chamber 1 -1
+skip 2 3 3
+loose 0 18
+loose 0 1
+loose 18 0
+loose 18 1
+loose 1 0
+loose 1 18
+loose 0 2
+loose 0 6
+loose 18 2
+loose 18 6
+loose 2 0
+loose 2 18
+loose 2 6
+loose 6 0
+loose 6 18
+loose 6 2
+unused 3 4 5 7 8 11 12 13 14 15 16
+depth 24
+lean U TestsCorner c
+
+# Views (1, 0, q) with -1/8 <= q <= 0.
+chart R0
+region U
+kind curve
+e 1 0 0
+b1 0 1 0
+b2 0 0 -1
+size 1/8
+curve_range 0 1/8
+curve_denominator 8
+w0 1 0 0
+w1 0 1 0
+w2 0 0 1
+scalar 2
+chamber 1 1
+only_rotation_face 5
+loose 0 2
+loose 0 6
+loose 0 18
+loose 2 0
+loose 2 6
+loose 2 18
+loose 6 0
+loose 6 2
+loose 6 18
+loose 18 0
+loose 18 2
+loose 18 6
+unused 3 4 5 7 8 11 12 14 15 16
+depth 24
+lean U TestsCorner corner
