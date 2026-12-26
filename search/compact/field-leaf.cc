@@ -43,11 +43,35 @@ static constexpr double NEGLIGIBLE[] = {1e-5, 1e-8};
 
 // The scales for rounding are 2^(i / 4).
 static constexpr int NUM_SCALES = 120;
-static constexpr int64_t MAX_INTEGER = 1000000;
+// The linear program is solved at most this many times for a box and a number
+// of pairs, with different contacts left out.
+static constexpr int MAX_ATTEMPTS = 12;
+// See corners_are_close.
+static constexpr double CLOSE_CORNER = 1e-3;
+static constexpr int64_t MAX_INTEGER = int64_t{1} << 28;
+
+// The index of -v for each vertex v, or an empty list if one doesn't exist.
+static std::vector<int> OppositeVertices(
+    const std::vector<FieldPolyVec> &vertices) {
+  std::vector<int> opposite;
+  for (const FieldPolyVec &v : vertices) {
+    for (int k = 0; k < (int)vertices.size(); k++) {
+      const FieldPolyVec sum = v - Scale(vertices[k], FieldPoly(-1));
+      if (sum[0].IsZero() && sum[1].IsZero() && sum[2].IsZero()) {
+        opposite.push_back(k);
+        break;
+      }
+    }
+  }
+  if (opposite.size() < vertices.size()) opposite.clear();
+  return opposite;
+}
 
 FieldLeafSearch::FieldLeafSearch(const FieldCharts &charts,
                                  const FieldChart &chart) :
-    charts(charts), chart(chart), norm_squared(NormSquared(chart)) {
+    charts(charts), chart(chart),
+    opposite(OppositeVertices(charts.vertices)),
+    norm_squared(NormSquared(chart)) {
   const Field &field = charts.field;
   for (const FieldPolyVec &v : charts.vertices) {
     Vec3 approximate = {};
@@ -63,6 +87,12 @@ FieldLeafSearch::FieldLeafSearch(const FieldCharts &charts,
     view[i] = AtTheta(field, chart.view[i]);
   }
   size = AtTheta(field, chart.size);
+  corners_are_close = true;
+  for (const std::vector<BigRat> &corner : field.corners) {
+    if (std::abs(corner[1].ToDouble() - field.theta) > CLOSE_CORNER) {
+      corners_are_close = false;
+    }
+  }
 
   Exponents rotation_degree = {};
   RaiseDegree(chart.scalar, &rotation_degree);
@@ -79,7 +109,7 @@ FieldLeafSearch::FieldLeafSearch(const FieldCharts &charts,
     const FieldPoly g = FieldPoly() - CellInequality(chart);
     const FieldPoly x = FieldPoly::Variable(chart.multiplier_variable);
     for (const FieldPoly &p : {g, x * g}) {
-      subtracted.push_back(AtCorners(field, p));
+      subtracted.push_back(MakeCoefficient(p));
       RaiseDegree(p, &value_degree);
     }
   }
@@ -163,7 +193,11 @@ FieldLeafSearch::Guess FieldLeafSearch::GuessContacts(
         const auto &[gap, i] = gaps[rank];
         if (gap > MAX_GAP) continue;
         for (int j : {a, b}) {
-          scores[{i, j}] += (rank == 0 ? 1.0 : 0.3) * (i == j ? 2.0 : 1.0);
+          Pair pair = {i, j};
+          if (!opposite.empty()) {
+            pair = std::min(pair, Pair{opposite[i], opposite[j]});
+          }
+          scores[pair] += (rank == 0 ? 1.0 : 0.3) * (i == j ? 2.0 : 1.0);
         }
       }
     }
@@ -178,6 +212,12 @@ FieldLeafSearch::Guess FieldLeafSearch::GuessContacts(
   return guess;
 }
 
+FieldLeafSearch::Coefficient FieldLeafSearch::MakeCoefficient(
+    const FieldPoly &p) const {
+  return {.at_corners = AtCorners(charts.field, p),
+          .parts = Parts(charts.field, p)};
+}
+
 const FieldLeafSearch::Coefficients &FieldLeafSearch::Value(const Pair &pair) {
   auto [it, fresh] = values.try_emplace(pair);
   if (fresh) {
@@ -187,8 +227,7 @@ const FieldLeafSearch::Coefficients &FieldLeafSearch::Value(const Pair &pair) {
       Cross(turned[inner] - Scale(charts.vertices[outer], norm_squared),
             chart.view);
     for (int i = 0; i < 3; i++) {
-      it->second[i] =
-        AtCorners(charts.field, Dot(charts.basis[i], direction));
+      it->second[i] = MakeCoefficient(Dot(charts.basis[i], direction));
     }
   }
   return it->second;
@@ -201,8 +240,7 @@ const FieldLeafSearch::Coefficients &FieldLeafSearch::Support(int outer,
     const FieldPolyVec direction =
       Cross(charts.vertices[outer] - charts.vertices[other], chart.view);
     for (int i = 0; i < 3; i++) {
-      it->second[i] =
-        AtCorners(charts.field, Dot(charts.basis[i], direction));
+      it->second[i] = MakeCoefficient(Dot(charts.basis[i], direction));
     }
   }
   return it->second;
@@ -219,11 +257,11 @@ static Poly TimesPower(const Poly &p, int power) {
   return product;
 }
 
-// The rows of the equalities: for each power, the sum of the vectors is 0.
 template<class T>
-static std::vector<std::vector<T>> BalanceRows(
-    const std::vector<FieldContact> &contacts, size_t width) {
+std::vector<std::vector<T>> FieldLeafSearch::BalanceRows(
+    const std::vector<FieldContact> &contacts, size_t width) const {
   std::vector<std::vector<T>> rows;
+  if (!opposite.empty()) return rows;
   for (int power = 0; power <= MAX_FIELD_POWER; power++) {
     for (int i = 0; i < 3; i++) {
       std::vector<T> row(width, T(0));
@@ -265,7 +303,7 @@ static void AddRows(const std::vector<std::vector<double>> &columns, int first,
 
 std::optional<FieldWitness> FieldLeafSearch::Round(
     const ChartBox &box, const std::vector<FieldContact> &contacts,
-    const std::vector<double> &norm) {
+    const std::vector<double> &norm, std::vector<ContactId> *irrational) {
   ExactProgram program;
   program.num_free = 3 * (int)contacts.size();
   program.num_z = program.num_free + (int)subtracted.size();
@@ -273,52 +311,94 @@ std::optional<FieldWitness> FieldLeafSearch::Round(
   program.strict_margin = 2e-8;
   program.perturbation = 1e-10;
 
-  // The inequalities for some variables, from the first one on.
-  auto Add = [&program](const std::vector<std::vector<BigRat>> &columns,
-                        int first) {
-    for (size_t r = 0; r < columns[0].size(); r++) {
-      RatRow row(program.num_z);
-      for (size_t j = 0; j < columns.size(); j++) {
-        row[first + j] = columns[j][r];
+  // The rows of all inequalities, for one of the polynomials of each
+  // coefficient. Their order doesn't depend on which one it is.
+  auto Rows = [&](auto Get) {
+    std::vector<RatRow> rows;
+    // Adds the inequalities for some variables, from the first one on.
+    auto Add = [&](const std::vector<std::vector<BigRat>> &columns,
+                   int first) {
+      for (size_t r = 0; r < columns[0].size(); r++) {
+        RatRow row(program.num_z);
+        for (size_t j = 0; j < columns.size(); j++) {
+          row[first + j] = columns[j][r];
+        }
+        rows.push_back(row);
       }
-      if (!IsZeroRow(row)) program.inequalities.push_back(row);
-    }
-  };
-  const int num_corners = (int)charts.field.corners.size();
-  for (int corner = 0; corner < num_corners; corner++) {
+    };
     std::vector<std::vector<BigRat>> columns;
     for (int k = 0; k < (int)contacts.size(); k++) {
       const FieldContact &contact = contacts[k];
-      for (const CornerPoly &p : Value({contact.inner, contact.outer})) {
-        columns.push_back(BernsteinExact(TimesPower(p[corner], contact.power),
+      for (const Coefficient &p : Value({contact.inner, contact.outer})) {
+        columns.push_back(BernsteinExact(TimesPower(Get(p), contact.power),
                                          value_degree, box));
       }
       for (int other = 0; other < (int)vertices.size(); other++) {
         if (other == contact.outer) continue;
         std::vector<std::vector<BigRat>> support;
-        for (const CornerPoly &p : Support(contact.outer, other)) {
-          support.push_back(BernsteinExact(p[corner], support_degree, box));
+        for (const Coefficient &p : Support(contact.outer, other)) {
+          support.push_back(BernsteinExact(Get(p), support_degree, box));
         }
         Add(support, 3 * k);
       }
     }
-    for (const CornerPoly &p : subtracted) {
-      columns.push_back(BernsteinExact(p[corner], value_degree, box));
+    for (const Coefficient &p : subtracted) {
+      columns.push_back(BernsteinExact(Get(p), value_degree, box));
     }
     Add(columns, 0);
+    return rows;
+  };
+
+  std::vector<RatRow> at_corners;
+  for (int corner = 0; corner < (int)charts.field.corners.size(); corner++) {
+    for (const RatRow &row : Rows([corner](const Coefficient &p) {
+        return p.at_corners[corner];
+      })) {
+      if (!IsZeroRow(row)) at_corners.push_back(row);
+    }
   }
-  std::sort(program.inequalities.begin(), program.inequalities.end());
-  program.inequalities.erase(std::unique(program.inequalities.begin(),
-                                         program.inequalities.end()),
-                             program.inequalities.end());
+  std::sort(at_corners.begin(), at_corners.end());
+  at_corners.erase(std::unique(at_corners.begin(), at_corners.end()),
+                   at_corners.end());
   program.equalities = BalanceRows<BigRat>(contacts, program.num_z);
 
   std::vector<double> z;
+  if (corners_are_close) {
+    ExactProgram at_theta = program;
+    at_theta.theta = charts.field.theta;
+    for (int part = 0; part < charts.field.Degree(); part++) {
+      const std::vector<RatRow> rows = Rows([part](const Coefficient &p) {
+          return p.parts[part];
+        });
+      at_theta.field_inequalities.resize(rows.size());
+      for (size_t r = 0; r < rows.size(); r++) {
+        at_theta.field_inequalities[r].push_back(rows[r]);
+      }
+    }
+    std::erase_if(at_theta.field_inequalities,
+                  [](const std::vector<RatRow> &parts) {
+                    return std::all_of(parts.begin(), parts.end(), IsZeroRow);
+                  });
+    std::set<std::set<int>> rows;
+    if (!FindEqualities(&at_theta, &solver, &num_programs, &z, &rows)) {
+      std::set<int> indices;
+      for (const std::set<int> &variables : rows) {
+        for (int j : variables) indices.insert(j / 3);
+      }
+      for (int k : indices) {
+        irrational->push_back({{contacts[k].inner, contacts[k].outer},
+                               contacts[k].power});
+      }
+      return std::nullopt;
+    }
+    program.equalities = at_theta.equalities;
+  }
+  program.inequalities = at_corners;
   if (!FindEqualities(&program, &solver, &num_programs, &z)) {
     return std::nullopt;
   }
   const SolvedEqualities solved(program.equalities);
-  const InequalityTest test(program.inequalities);
+  const InequalityTest test(at_corners);
   std::vector<bool> is_pivot(program.num_z, false);
   for (int pivot : solved.pivots) is_pivot[pivot] = true;
   const double largest = MaxAbs(z);
@@ -348,11 +428,19 @@ std::optional<FieldWitness> FieldLeafSearch::Round(
     for (size_t k = 0; k < contacts.size(); k++) {
       FieldContact contact = contacts[k];
       for (int j = 0; j < 3; j++) contact.c[j] = ToInt(rounded[3 * k + j]);
-      if (contact.c != Int3{0, 0, 0}) witness.contacts.push_back(contact);
+      if (contact.c == Int3{0, 0, 0}) continue;
+      witness.contacts.push_back(contact);
+      if (opposite.empty()) continue;
+      witness.contacts.push_back({
+          .inner = opposite[contact.inner],
+          .outer = opposite[contact.outer],
+          .power = contact.power,
+          .c = {-contact.c[0], -contact.c[1], -contact.c[2]}});
     }
     for (size_t g = 0; g < subtracted.size(); g++) {
       const BigRat &x = rounded[program.num_free + g];
-      witness.multipliers[g] = ToInt(x);
+      // The opposite contacts double the value.
+      witness.multipliers[g] = (opposite.empty() ? 1 : 2) * ToInt(x);
       if (BigRat::Sign(x) < 0) fits = false;
     }
     if (fits && FindDirection(charts, chart, box, witness).has_value()) {
@@ -365,10 +453,14 @@ std::optional<FieldWitness> FieldLeafSearch::Round(
 FieldLeafSearch::Result FieldLeafSearch::CloseWith(const ChartBox &box,
                                                    const Guess &guess,
                                                    int max_pairs,
-                                                   bool want_witness) {
+                                                   const std::set<ContactId>
+                                                     &excluded,
+                                                   std::vector<ContactId>
+                                                     *irrational) {
   std::vector<FieldContact> contacts;
   for (int k = 0; k < std::min(max_pairs, (int)guess.pairs.size()); k++) {
     for (int power = 0; power <= MAX_FIELD_POWER; power++) {
+      if (excluded.contains({guess.pairs[k], power})) continue;
       contacts.push_back({.inner = guess.pairs[k].first,
                           .outer = guess.pairs[k].second,
                           .power = power});
@@ -393,8 +485,8 @@ FieldLeafSearch::Result FieldLeafSearch::CloseWith(const ChartBox &box,
       if (other == contacts[k].outer) continue;
       const Coefficients &p = Support(contacts[k].outer, other);
       for (int i = 0; i < 3; i++) {
-        Bernstein(p[i][0], support_degree, box, &support[i]);
-        program.norm[3 * k + i] += 0.04 * p[i][0].Eval(middle);
+        Bernstein(p[i].at_corners[0], support_degree, box, &support[i]);
+        program.norm[3 * k + i] += 0.04 * p[i].at_corners[0].Eval(middle);
       }
       AddRows(support, 3 * k, num_z, {}, &program);
     }
@@ -406,12 +498,12 @@ FieldLeafSearch::Result FieldLeafSearch::CloseWith(const ChartBox &box,
     for (int k = 0; k < (int)contacts.size(); k++) {
       const Coefficients &p = Value({contacts[k].inner, contacts[k].outer});
       for (int i = 0; i < 3; i++) {
-        Bernstein(TimesPower(p[i][corner], contacts[k].power), value_degree,
-                  box, &columns[3 * k + i]);
+        Bernstein(TimesPower(p[i].at_corners[corner], contacts[k].power),
+                  value_degree, box, &columns[3 * k + i]);
       }
     }
     for (size_t g = 0; g < subtracted.size(); g++) {
-      Bernstein(subtracted[g][corner], value_degree, box,
+      Bernstein(subtracted[g].at_corners[corner], value_degree, box,
                 &columns[program.num_free + g]);
     }
     AddRows(columns, 0, num_z, weights, &program);
@@ -422,9 +514,12 @@ FieldLeafSearch::Result FieldLeafSearch::CloseWith(const ChartBox &box,
   num_programs++;
   if (!solver.Solve(program, &solution)) return {};
   Result result = {.margin = solution.margin};
-  if (!want_witness || solution.margin < MIN_FIELD_MARGIN) return result;
+  if (irrational == nullptr || solution.margin < MIN_FIELD_MARGIN) {
+    return result;
+  }
 
   const double largest = MaxAbs(solution.z);
+  std::vector<FieldContact> previous;
   for (double negligible : NEGLIGIBLE) {
     std::vector<FieldContact> used;
     std::vector<double> norm;
@@ -435,24 +530,55 @@ FieldLeafSearch::Result FieldLeafSearch::CloseWith(const ChartBox &box,
       used.push_back(contacts[k]);
       for (int i = 0; i < 3; i++) norm.push_back(program.norm[3 * k + i]);
     }
+    if (used == previous) break;
+    previous = used;
     norm.resize(norm.size() + subtracted.size(), 0.0);
-    result.witness = Round(box, used, norm);
+    result.witness = Round(box, used, norm, irrational);
     if (result.witness.has_value()) break;
   }
   return result;
 }
 
 double FieldLeafSearch::Margin(const ChartBox &box) {
-  return CloseWith(box, GuessContacts(box), NUM_PAIRS, false).margin;
+  return CloseWith(box, GuessContacts(box), NUM_PAIRS, {}, nullptr).margin;
+}
+
+FieldLeafSearch::Result FieldLeafSearch::CloseWithout(const ChartBox &box,
+                                                      const Guess &guess,
+                                                      int max_pairs) {
+  Result first;
+  int attempts = 0;
+  std::set<std::set<ContactId>> tried;
+  // The last one is next, so this goes on with a set before it tries others.
+  std::vector<std::set<ContactId>> stack = {{}};
+  while (!stack.empty() && attempts < MAX_ATTEMPTS) {
+    const std::set<ContactId> excluded = stack.back();
+    stack.pop_back();
+    if (!tried.insert(excluded).second) continue;
+    std::vector<ContactId> irrational;
+    const Result result =
+      CloseWith(box, guess, max_pairs, excluded, &irrational);
+    if (result.witness.has_value()) return result;
+    if (attempts == 0) first = result;
+    attempts++;
+
+    std::reverse(irrational.begin(), irrational.end());
+    for (const ContactId &contact : irrational) {
+      std::set<ContactId> more = excluded;
+      more.insert(contact);
+      stack.push_back(more);
+    }
+  }
+  return first;
 }
 
 FieldLeafSearch::Result FieldLeafSearch::Close(const ChartBox &box) {
   const Guess guess = GuessContacts(box);
-  Result result = CloseWith(box, guess, NUM_PAIRS, true);
+  Result result = CloseWithout(box, guess, NUM_PAIRS);
   for (int num_pairs : OTHER_NUM_PAIRS) {
     if (result.witness.has_value()) break;
     if (result.margin < MIN_FIELD_MARGIN) break;
-    const Result other = CloseWith(box, guess, num_pairs, true);
+    const Result other = CloseWithout(box, guess, num_pairs);
     if (other.witness.has_value()) result = other;
   }
   return result;

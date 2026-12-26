@@ -27,6 +27,8 @@ quaternion 1, a, b,
 mirror 3: 1, -theta, 0
 parameters p, q; a, b
 half = x0/2
+quaternion_factor 7
+region scaled: v0*p, r0*theta*b
 region near: p/x0, 1 - x3,
   1 + x3
 
@@ -47,6 +49,7 @@ b = x4/3
 root 1/2 1, -1 1, 0 1, -1 1, -1 1
 size 1
 region far: x1
+use scaled
 region further: x2, x3
 )";
 
@@ -62,6 +65,9 @@ static void TestHeader() {
                                             FieldPoly(-1)}));
   CHECK(charts.vertices[1][1] == theta * theta);
   CHECK(charts.vertices[1][2] == FieldPoly(2) - FieldPoly(2) * theta);
+  CHECK(charts.lean_form.view_factor == 1);
+  CHECK(charts.lean_form.quaternion_factor == 7);
+  CHECK(!charts.lean_form.quaternion_has_view_scale);
   CHECK(charts.basis[2] == (FieldPolyVec{FieldPoly(), FieldPoly(), one}));
 }
 
@@ -90,8 +96,9 @@ static void TestCharts() {
 
   const FieldChart &second = charts.charts[1];
   CHECK(second.view[2].IsZero());
-  CHECK(second.regions.size() == 2);
-  CHECK(second.regions[1].name == "further");
+  CHECK(second.regions.size() == 3);
+  CHECK(second.regions[2].name == "further");
+  CHECK(second.regions[1].inequalities[1] == theta * X(4));
   CHECK(second.parameters.size() == 4);
   CHECK(second.parameters[1].of_view && second.parameters[1].name == "q");
   CHECK(!second.parameters[3].of_view && second.parameters[3].name == "b");

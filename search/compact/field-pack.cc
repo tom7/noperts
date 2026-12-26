@@ -51,19 +51,6 @@ static BigInt Size(const FieldPolyVec &v) {
   return Size(v[0]) + Size(v[1]) + Size(v[2]);
 }
 
-// The least common denominator of all coefficients.
-static BigInt CommonDenominator(const std::vector<FieldPoly> &polys) {
-  BigInt denominator(1);
-  for (const FieldPoly &p : polys) {
-    for (const auto &[e, x] : p.terms) {
-      for (const BigRat &a : x) {
-        denominator = BigInt::LCM(denominator, a.Denominator());
-      }
-    }
-  }
-  return denominator;
-}
-
 static FieldPoly Multiply(const FieldPoly &p, const BigInt &factor) {
   return FieldPoly(BigRat(factor)) * p;
 }
@@ -138,8 +125,6 @@ class Packer {
   const std::vector<std::vector<FieldPoly>> &Regions() const {
     return regions;
   }
-  const BigInt &ViewScale() const { return view_scale; }
-  const BigInt &RotationScale() const { return rotation_scale; }
 
  private:
   // Finds the largest power, the regions that are used, and the denominators.
@@ -157,6 +142,7 @@ class Packer {
   const FieldChart &chart;
   Bits out;
 
+  // The view and the quaternion in Lean have these factors.
   BigInt view_scale, rotation_scale;
   FieldPolyVec view;
   std::vector<std::vector<FieldPoly>> regions;
@@ -213,9 +199,12 @@ Packer::Packer(const FieldCharts &charts, const FieldChart &chart) :
   // With integers.
   const FieldPoly &q = chart.scalar;
   const FieldPolyVec &u = chart.rotation;
-  view_scale =
-    CommonDenominator({chart.view[0], chart.view[1], chart.view[2]});
-  rotation_scale = CommonDenominator({q, u[0], u[1], u[2]});
+  const FieldLeanForm &form = charts.lean_form;
+  const BigInt v0 = ParameterScale(chart.parameters, true);
+  view_scale = v0 * BigInt(form.view_factor);
+  rotation_scale = ParameterScale(chart.parameters, false) *
+    BigInt(form.quaternion_factor);
+  if (form.quaternion_has_view_scale) rotation_scale = rotation_scale * v0;
   BoundVec view_bound, u_bound;
   for (int i = 0; i < 3; i++) {
     view[i] = Multiply(chart.view[i], view_scale);
@@ -231,7 +220,12 @@ Packer::Packer(const FieldCharts &charts, const FieldChart &chart) :
   }
   value_degree[0] += max_power;
 
-  for (const std::vector<BigRat> &corner : charts.field.corners) {
+  for (std::vector<BigRat> corner : charts.field.corners) {
+    // In Lean, the corners always have three coordinates.
+    if (charts.field.Degree() == 2) {
+      const FieldNumber &rule = charts.field.rule;
+      corner.push_back(rule[0] * corner[0] + rule[1] * corner[1]);
+    }
     BigInt denominator(1), sum(0);
     for (const BigRat &x : corner) {
       denominator = BigInt::LCM(denominator, x.Denominator());
@@ -253,7 +247,7 @@ Packer::Packer(const FieldCharts &charts, const FieldChart &chart) :
     std::vector<FieldPoly> &region = regions.emplace_back();
     for (const FieldPoly &inequality : chart.regions[r].inequalities) {
       const FieldPoly reduced = Reduce(charts.field, inequality);
-      const FieldPoly p = Multiply(reduced, CommonDenominator({reduced}));
+      const FieldPoly p = Multiply(reduced, CommonDenominator(reduced));
       region.push_back(p);
       RaiseDegree(p, &region_degree);
       const BigInt size = Size(p);
@@ -499,7 +493,35 @@ set_option maxRecDepth 100000
 
 )";
 
+static bool IsFreeOfTheta(const FieldPoly &p) {
+  for (const auto &[e, x] : p.terms) {
+    if (x.size() > 1) return false;
+  }
+  return true;
+}
+
+// The last argument.
+static std::string LeanRegions(
+    const std::vector<std::vector<FieldPoly>> &regions) {
+  if (regions.empty()) return "";
+  std::string lists;
+  for (const std::vector<FieldPoly> &region : regions) {
+    std::vector<std::string> sums;
+    for (const FieldPoly &p : region) {
+      if (!IsFreeOfTheta(p)) {
+        CHECK(regions.size() == 1) << "More than one region with theta.";
+        return " true";
+      }
+      sums.push_back(LeanSum(p));
+    }
+    lists += std::format("{}[{}]", lists.empty() ? "" : ",\n     ",
+                         Util::Join(sums, ", "));
+  }
+  return std::format("\n    [{}]", lists);
+}
+
 std::string FieldChartsForLean(const std::string &module_name,
+                               const std::string &function,
                                const FieldCharts &charts) {
   const std::string name_space = module_name.substr(0, module_name.find('.'));
   std::string text = Util::Replace(
@@ -508,29 +530,22 @@ std::string FieldChartsForLean(const std::string &module_name,
   for (const FieldChart &chart : charts.charts) {
     CHECK(!chart.parameters.empty()) << chart.name << " has no parameters.";
     Packer packer(charts, chart);
+    const BigInt v0 = ParameterScale(chart.parameters, true);
+    const BigInt r0 = ParameterScale(chart.parameters, false);
     std::string arguments =
-      std::format("{} {}", packer.ViewScale().ToString(),
-                  packer.RotationScale().ToString());
+      std::format("{} {}", v0.ToString(), r0.ToString());
     for (const FieldParameter &parameter : chart.parameters) {
-      const BigInt &scale =
-        parameter.of_view ? packer.ViewScale() : packer.RotationScale();
-      arguments += " " + LeanSum(Multiply(parameter.value, scale));
+      const FieldPoly scaled =
+        Multiply(parameter.value, parameter.of_view ? v0 : r0);
+      arguments += " " + LeanSum(scaled);
     }
 
-    std::string regions;
-    for (const std::vector<FieldPoly> &region : packer.Regions()) {
-      std::vector<std::string> sums;
-      for (const FieldPoly &p : region) sums.push_back(LeanSum(p));
-      regions += std::format("{}[{}]", regions.empty() ? "" : ",\n     ",
-                             Util::Join(sums, ", "));
-    }
-    if (!regions.empty()) regions = std::format("\n    [{}]", regions);
-
-    text += std::format("theorem {} : (chart {}\n"
+    text += std::format("theorem {} : ({} {}\n"
                         "    {}{}).Ok {} :=\n"
                         "  Field.Chart.ok_of_check {} (by decide +kernel)\n\n",
-                        chart.name, arguments, packer.Dims(), regions,
-                        packer.RootBox(), packer.Tree().Hex());
+                        chart.name, function, arguments, packer.Dims(),
+                        LeanRegions(packer.Regions()), packer.RootBox(),
+                        packer.Tree().Hex());
   }
   text += std::format("end {}\n\nend\n", name_space);
   return text;

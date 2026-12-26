@@ -1,0 +1,76 @@
+# The deltoidal hexecontahedron, for the other files with this name. The format
+# is explained in ../field-spec.h, and the coordinates are those of
+# proof/CompactDeltoidalHexecontahedron/Frame.lean.
+
+# The golden ratio. Some vertices have large conjugates, so the corners have to
+# be close to each other.
+field 2: theta + 1
+theta 1.6180339887498949
+corner 1, 377/233
+corner 1, 610/377
+
+vertex 0, 0, 30 - 12*theta
+vertex 30 - 12*theta, 0, 0
+vertex 0, 30 - 12*theta, 0
+vertex 0, 0, -30 + 12*theta
+vertex -30 + 12*theta, 0, 0
+vertex 0, -30 + 12*theta, 0
+vertex -6 + 6*theta, 0, 6*theta
+vertex 6*theta, -6 + 6*theta, 0
+vertex 0, 6*theta, -6 + 6*theta
+vertex 6 - 6*theta, 0, 6*theta
+vertex 6*theta, 6 - 6*theta, 0
+vertex 0, 6*theta, 6 - 6*theta
+vertex -6 + 6*theta, 0, -6*theta
+vertex -6*theta, -6 + 6*theta, 0
+vertex 0, -6*theta, -6 + 6*theta
+vertex 6 - 6*theta, 0, -6*theta
+vertex -6*theta, 6 - 6*theta, 0
+vertex 0, -6*theta, 6 - 6*theta
+vertex 0, -4 + 6*theta, 6 + 2*theta
+vertex 6 + 2*theta, 0, -4 + 6*theta
+vertex -4 + 6*theta, 6 + 2*theta, 0
+vertex 0, 4 - 6*theta, 6 + 2*theta
+vertex 6 + 2*theta, 0, 4 - 6*theta
+vertex 4 - 6*theta, 6 + 2*theta, 0
+vertex 0, -4 + 6*theta, -6 - 2*theta
+vertex -6 - 2*theta, 0, -4 + 6*theta
+vertex -4 + 6*theta, -6 - 2*theta, 0
+vertex 0, 4 - 6*theta, -6 - 2*theta
+vertex -6 - 2*theta, 0, 4 - 6*theta
+vertex 4 - 6*theta, -6 - 2*theta, 0
+vertex 15 - 6*theta, -21 + 15*theta, -6 + 9*theta
+vertex -6 + 9*theta, 15 - 6*theta, -21 + 15*theta
+vertex -21 + 15*theta, -6 + 9*theta, 15 - 6*theta
+vertex 15 - 6*theta, 21 - 15*theta, -6 + 9*theta
+vertex -6 + 9*theta, 15 - 6*theta, 21 - 15*theta
+vertex 21 - 15*theta, -6 + 9*theta, 15 - 6*theta
+vertex -15 + 6*theta, -21 + 15*theta, -6 + 9*theta
+vertex -6 + 9*theta, -15 + 6*theta, -21 + 15*theta
+vertex -21 + 15*theta, -6 + 9*theta, -15 + 6*theta
+vertex -15 + 6*theta, 21 - 15*theta, -6 + 9*theta
+vertex -6 + 9*theta, -15 + 6*theta, 21 - 15*theta
+vertex 21 - 15*theta, -6 + 9*theta, -15 + 6*theta
+vertex 15 - 6*theta, -21 + 15*theta, 6 - 9*theta
+vertex 6 - 9*theta, 15 - 6*theta, -21 + 15*theta
+vertex -21 + 15*theta, 6 - 9*theta, 15 - 6*theta
+vertex 15 - 6*theta, 21 - 15*theta, 6 - 9*theta
+vertex 6 - 9*theta, 15 - 6*theta, 21 - 15*theta
+vertex 21 - 15*theta, 6 - 9*theta, 15 - 6*theta
+vertex -15 + 6*theta, -21 + 15*theta, 6 - 9*theta
+vertex 6 - 9*theta, -15 + 6*theta, -21 + 15*theta
+vertex -21 + 15*theta, 6 - 9*theta, -15 + 6*theta
+vertex -15 + 6*theta, 21 - 15*theta, 6 - 9*theta
+vertex 6 - 9*theta, -15 + 6*theta, 21 - 15*theta
+vertex 21 - 15*theta, 6 - 9*theta, -15 + 6*theta
+vertex 6, 6, 6
+vertex 6, -6, 6
+vertex 6, 6, -6
+vertex -6, 6, 6
+vertex -6, -6, 6
+vertex 6, -6, -6
+vertex -6, 6, -6
+vertex -6, -6, -6
+
+parameters w1, w2; a1, a2, a3
+s = x0/16

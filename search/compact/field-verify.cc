@@ -428,6 +428,8 @@ struct Reader {
       solid.basis.push_back(ReadVector());
       End();
     }
+    // This is for Lean.
+    if (NextIs("factors")) line++;
   }
 
   void ReadTree(const Box &box, int depth, Chart *chart) {

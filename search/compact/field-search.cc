@@ -27,7 +27,7 @@ FieldSearch::FieldSearch(const FieldCharts &charts, const FieldChart &chart,
     charts(charts), chart(chart), max_depth(max_depth),
     leaves(charts, chart) {}
 
-int FieldSearch::BestAxis(const ChartBox &box) {
+int FieldSearch::BestAxis(const ChartBox &box, bool try_halves) {
   // The sides, compared to the root box. (An interval around 0 counts as half
   // of its length.)
   auto Side = [&](int i) { return box.Width(i) / chart.root.hi[i]; };
@@ -49,6 +49,10 @@ int FieldSearch::BestAxis(const ChartBox &box) {
         score += 1.0;
         continue;
       }
+      if (try_halves && leaves.Close(half).witness.has_value()) {
+        score += 1.0;
+        continue;
+      }
       const double margin = leaves.Margin(half);
       if (margin > MIN_FIELD_MARGIN) score += 0.8 + std::min(0.2, margin);
     }
@@ -65,7 +69,7 @@ FieldTree FieldSearch::MakeTree(const ChartBox &box, int depth) {
   if (region.has_value()) {
     return FieldTree{.kind = FieldTree::Kind::SKIP, .region = region.value()};
   }
-  const std::optional<FieldWitness> witness = leaves.Close(box).witness;
+  const auto &[margin, witness] = leaves.Close(box);
   if (witness.has_value()) {
     CHECK(TestFieldLeaf(charts, chart, box, witness.value())) << chart.name <<
       ": the search and the test don't agree.";
@@ -73,7 +77,10 @@ FieldTree FieldSearch::MakeTree(const ChartBox &box, int depth) {
                      .witness = witness.value()};
   }
 
-  const int axis = depth < max_depth ? BestAxis(box) : -1;
+  // If only the rounding failed, the margins of the halves don't show whether
+  // it will succeed there.
+  const bool try_halves = margin >= MIN_FIELD_MARGIN;
+  const int axis = depth < max_depth ? BestAxis(box, try_halves) : -1;
   if (axis < 0) {
     open_boxes.push_back(box);
     return FieldTree{.kind = FieldTree::Kind::OPEN};

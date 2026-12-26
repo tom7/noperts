@@ -280,6 +280,16 @@ struct SpecParser {
       CHECK(multiplier_variable < NUM_VARIABLES);
       mirror = EvaluateVector({}, SplitList(vector));
 
+    } else if (key == "view_factor") {
+      result.lean_form.view_factor = SmallInt(value);
+
+    } else if (key == "quaternion_factor") {
+      const std::vector<std::string> words = Util::Tokenize(value, ' ');
+      CHECK(words.size() == 1 || (words.size() == 2 && words[1] == "view")) <<
+        "Bad factor: " << value;
+      result.lean_form.quaternion_factor = SmallInt(words[0]);
+      result.lean_form.quaternion_has_view_scale = words.size() == 2;
+
     } else if (key == "parameters") {
       const std::vector<std::string> groups = Util::Split(value, ';');
       CHECK(groups.size() == 2) << "Expected two groups of names.";
@@ -303,10 +313,6 @@ struct SpecParser {
     chart.rotation = {q[1], q[2], q[3]};
     chart.mirror = mirror;
     chart.multiplier_variable = multiplier_variable;
-    for (const Region &region : text.regions) {
-      chart.regions.push_back(FieldRegion{
-          region.name, EvaluateList(all, region.inequalities)});
-    }
     for (const std::string &name : view_parameters) {
       chart.parameters.push_back(FieldParameter{
           true, name, EvaluateList(all, {name})[0]});
@@ -314,6 +320,12 @@ struct SpecParser {
     for (const std::string &name : rotation_parameters) {
       chart.parameters.push_back(FieldParameter{
           false, name, EvaluateList(all, {name})[0]});
+    }
+    all["v0"] = ParameterScale(chart.parameters, true).ToString();
+    all["r0"] = ParameterScale(chart.parameters, false).ToString();
+    for (const Region &region : text.regions) {
+      chart.regions.push_back(FieldRegion{
+          region.name, EvaluateList(all, region.inequalities)});
     }
     CHECK(!text.root.empty() && !text.size.empty()) << text.name <<
       " needs lines `root` and `size`.";
@@ -362,8 +374,25 @@ FieldCharts ParseFieldSpec(std::string_view contents) {
   return parser.result;
 }
 
-FieldCharts ReadFieldSpec(const std::string &filename) {
-  std::optional<std::string> contents = Util::ReadFileOpt(filename);
+static std::string ReadWithIncludes(const std::string &filename) {
+  static constexpr std::string_view INCLUDE = "include ";
+  const std::optional<std::string> contents = Util::ReadFileOpt(filename);
   CHECK(contents.has_value()) << "Can't read " << filename;
-  return ParseFieldSpec(contents.value());
+  std::string text;
+  for (const std::string &line : Util::SplitToLines(contents.value())) {
+    if (line.starts_with(INCLUDE)) {
+      const std::string name = Trim(line.substr(INCLUDE.size()));
+      const std::string path =
+        Util::DirPlus(std::string(Util::PathOf(filename)), name);
+      CHECK(path != filename) << filename << " includes itself.";
+      text += ReadWithIncludes(path);
+    } else {
+      text += line + "\n";
+    }
+  }
+  return text;
+}
+
+FieldCharts ReadFieldSpec(const std::string &filename) {
+  return ParseFieldSpec(ReadWithIncludes(filename));
 }

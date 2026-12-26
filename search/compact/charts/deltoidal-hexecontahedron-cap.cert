@@ -1,0 +1,1565 @@
+field 2 1 1
+theta 1.6180339887498949
+corner 1 377/233
+corner 1 610/377
+vertex 0 0 0 0 30 -12
+vertex 30 -12 0 0 0 0
+vertex 0 0 30 -12 0 0
+vertex 0 0 0 0 -30 12
+vertex -30 12 0 0 0 0
+vertex 0 0 -30 12 0 0
+vertex -6 6 0 0 0 6
+vertex 0 6 -6 6 0 0
+vertex 0 0 0 6 -6 6
+vertex 6 -6 0 0 0 6
+vertex 0 6 6 -6 0 0
+vertex 0 0 0 6 6 -6
+vertex -6 6 0 0 0 -6
+vertex 0 -6 -6 6 0 0
+vertex 0 0 0 -6 -6 6
+vertex 6 -6 0 0 0 -6
+vertex 0 -6 6 -6 0 0
+vertex 0 0 0 -6 6 -6
+vertex 0 0 -4 6 6 2
+vertex 6 2 0 0 -4 6
+vertex -4 6 6 2 0 0
+vertex 0 0 4 -6 6 2
+vertex 6 2 0 0 4 -6
+vertex 4 -6 6 2 0 0
+vertex 0 0 -4 6 -6 -2
+vertex -6 -2 0 0 -4 6
+vertex -4 6 -6 -2 0 0
+vertex 0 0 4 -6 -6 -2
+vertex -6 -2 0 0 4 -6
+vertex 4 -6 -6 -2 0 0
+vertex 15 -6 -21 15 -6 9
+vertex -6 9 15 -6 -21 15
+vertex -21 15 -6 9 15 -6
+vertex 15 -6 21 -15 -6 9
+vertex -6 9 15 -6 21 -15
+vertex 21 -15 -6 9 15 -6
+vertex -15 6 -21 15 -6 9
+vertex -6 9 -15 6 -21 15
+vertex -21 15 -6 9 -15 6
+vertex -15 6 21 -15 -6 9
+vertex -6 9 -15 6 21 -15
+vertex 21 -15 -6 9 -15 6
+vertex 15 -6 -21 15 6 -9
+vertex 6 -9 15 -6 -21 15
+vertex -21 15 6 -9 15 -6
+vertex 15 -6 21 -15 6 -9
+vertex 6 -9 15 -6 21 -15
+vertex 21 -15 6 -9 15 -6
+vertex -15 6 -21 15 6 -9
+vertex 6 -9 -15 6 -21 15
+vertex -21 15 6 -9 -15 6
+vertex -15 6 21 -15 6 -9
+vertex 6 -9 -15 6 21 -15
+vertex 21 -15 6 -9 -15 6
+vertex 6 0 6 0 6 0
+vertex 6 0 -6 0 6 0
+vertex 6 0 6 0 -6 0
+vertex -6 0 6 0 6 0
+vertex -6 0 -6 0 6 0
+vertex 6 0 -6 0 -6 0
+vertex -6 0 6 0 -6 0
+vertex -6 0 -6 0 -6 0
+basis 17 -9 12 -7 -19 12
+basis 0 0 -28 20 -20 8
+basis -17 9 8 -1 -9 8
+factors 2 2 0
+
+chart cap_id_p2_p1
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 -7/8 5/8 1 0 0 0 0 1/4 -1/32 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -5/8 1/4 1 0 0 0 0 -9/32 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 1 51/128 -27/128 2 0 1 0 0
+quaternion 2 3 3/32 3/32 1 0 1 0 1 0 -3/32 1 0 1 1 0 9/32 -21/128 2 0 1 0 0
+quaternion 3 3 0 3/32 1 0 1 0 1 3/32 3/32 1 0 1 1 0 -57/128 9/32 2 0 1 0 0
+parameter view w1 1 1/16 0 1 0 0 0 0
+parameter view w2 1 1/16 0 1 1 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 0 0
+parameter quaternion a2 1 3/32 0 1 0 1 1 0
+parameter quaternion a3 1 3/32 0 1 0 1 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+split 3
+split 3
+leaf 0 0
+contact 23 23 0  0 2 -1
+contact 26 26 0  0 -2 1
+split 4
+leaf 0 0
+contact 23 23 0  543 30 -9
+contact 26 26 0  -543 -30 9
+contact 18 18 0  9 9 9
+contact 27 27 0  -9 -9 -9
+contact 21 44 0  -24 -8 24
+contact 24 41 0  24 8 -24
+split 2
+leaf 0 0
+contact 21 21 0  -3 -1 3
+contact 24 24 0  3 1 -3
+contact 23 23 1  1 1 -1
+contact 26 26 1  -1 -1 1
+leaf 0 0
+contact 35 35 0  -24576 12288 3552
+contact 50 50 0  24576 -12288 -3552
+contact 23 23 1  -5232 2616 -768
+contact 26 26 1  5232 -2616 768
+contact 21 44 0  -19704 -6568 19704
+contact 24 41 0  19704 6568 -19704
+contact 36 18 1  -18517 5081 5081
+contact 45 27 1  18517 -5081 -5081
+split 4
+leaf 0 0
+contact 18 18 0  3 3 3
+contact 27 27 0  -3 -3 -3
+contact 21 44 0  -3 -1 3
+contact 24 41 0  3 1 -3
+split 3
+leaf 0 0
+contact 21 21 0  -4 -1 4
+contact 24 24 0  4 1 -4
+contact 35 35 0  -64 32 9
+contact 50 50 0  64 -32 -9
+contact 18 18 1  -26 13 4
+contact 27 27 1  26 -13 -4
+leaf 0 0
+contact 18 18 0  -6 3 1
+contact 27 27 0  6 -3 -1
+
+chart cap_id_p2_m1
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 -7/8 5/8 1 0 0 0 0 1/4 -1/32 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -5/8 1/4 1 0 0 0 0 -9/32 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 1 -51/128 27/128 2 0 1 0 0
+quaternion 2 3 3/32 3/32 1 0 1 0 1 0 -3/32 1 0 1 1 0 -9/32 21/128 2 0 1 0 0
+quaternion 3 3 0 3/32 1 0 1 0 1 3/32 3/32 1 0 1 1 0 57/128 -9/32 2 0 1 0 0
+parameter view w1 1 1/16 0 1 0 0 0 0
+parameter view w2 1 1/16 0 1 1 0 0 0
+parameter quaternion a1 1 -3/64 0 2 0 1 0 0
+parameter quaternion a2 1 3/32 0 1 0 1 1 0
+parameter quaternion a3 1 3/32 0 1 0 1 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+split 3
+split 4
+leaf 0 0
+contact 23 41 0  3 3 -3
+contact 26 44 0  -3 -3 3
+contact 21 0 0  3 1 3
+contact 24 3 0  -3 -1 -3
+split 3
+leaf 0 0
+contact 23 23 0  -3 2 -1
+contact 26 26 0  3 -2 1
+split 4
+leaf 0 0
+contact 21 21 0  10 1 3
+contact 24 24 0  -10 -1 -3
+contact 23 23 1  1 1 -1
+contact 26 26 1  -1 -1 1
+split 2
+split 1
+leaf 0 0
+contact 21 0 1  3 1 3
+contact 24 3 1  -3 -1 -3
+leaf 0 0
+contact 21 21 0  7 0 1
+contact 24 24 0  -7 0 -1
+split 2
+leaf 0 0
+contact 21 0 0  6 2 6
+contact 24 3 0  -6 -2 -6
+contact 36 0 1  3 3 3
+contact 45 3 1  -3 -3 -3
+leaf 0 0
+contact 35 35 0  -21 12 -3
+contact 50 50 0  21 -12 3
+contact 21 0 0  57 19 57
+contact 24 3 0  -57 -19 -57
+contact 36 0 1  42 42 42
+contact 45 3 1  -42 -42 -42
+split 3
+leaf 0 0
+contact 18 18 1  -866 433 127
+contact 27 27 1  866 -433 -127
+contact 35 35 0  -1722 861 -249
+contact 50 50 0  1722 -861 249
+contact 35 35 1  -1044 522 -151
+contact 50 50 1  1044 -522 151
+leaf 0 0
+contact 18 18 0  -6 3 1
+contact 27 27 0  6 -3 -1
+contact 21 21 0  1 0 1
+contact 24 24 0  -1 0 -1
+
+chart cap_id_p2_p2
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 -7/8 5/8 1 0 0 0 0 1/4 -1/32 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -5/8 1/4 1 0 0 0 0 -9/32 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 1 51/128 -27/128 2 0 1 1 0
+quaternion 2 3 0 -3/32 1 0 1 0 0 3/32 3/32 1 0 1 0 1 9/32 -21/128 2 0 1 1 0
+quaternion 3 3 3/32 3/32 1 0 1 0 0 0 3/32 1 0 1 0 1 -57/128 9/32 2 0 1 1 0
+parameter view w1 1 1/16 0 1 0 0 0 0
+parameter view w2 1 1/16 0 1 1 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 1 0
+parameter quaternion a2 1 3/32 0 1 0 1 0 0
+parameter quaternion a3 1 3/32 0 1 0 1 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 18 18 0  -8 2 1
+contact 27 27 0  8 -2 -1
+
+chart cap_id_p2_m2
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 -7/8 5/8 1 0 0 0 0 1/4 -1/32 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -5/8 1/4 1 0 0 0 0 -9/32 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 1 51/128 -27/128 2 0 1 1 0
+quaternion 2 3 0 3/32 1 0 1 0 0 3/32 3/32 1 0 1 0 1 9/32 -21/128 2 0 1 1 0
+quaternion 3 3 -3/32 -3/32 1 0 1 0 0 0 3/32 1 0 1 0 1 -57/128 9/32 2 0 1 1 0
+parameter view w1 1 1/16 0 1 0 0 0 0
+parameter view w2 1 1/16 0 1 1 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 1 0
+parameter quaternion a2 1 -3/32 0 1 0 1 0 0
+parameter quaternion a3 1 3/32 0 1 0 1 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 23 23 0  -8 2 -1
+contact 26 26 0  8 -2 1
+
+chart cap_id_p2_p3
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 -7/8 5/8 1 0 0 0 0 1/4 -1/32 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -5/8 1/4 1 0 0 0 0 -9/32 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 0 51/128 -27/128 2 0 1 1 0
+quaternion 2 3 3/32 3/32 1 0 1 0 0 0 -3/32 1 0 1 0 1 9/32 -21/128 2 0 1 1 0
+quaternion 3 3 0 3/32 1 0 1 0 0 3/32 3/32 1 0 1 0 1 -57/128 9/32 2 0 1 1 0
+region tube 2 3 0 1 0 0 0 0 -8 0 1 1 0 0 0
+region tube 6 180224 0 2 0 0 0 0 -36864 -58368 2 0 1 0 1 -135168 0 2 0 1 1 0 36864 58368 2 1 1 0 0 4224 4224 4 0 1 0 0 3168 4224 4 1 1 0 1
+region tube 6 180224 0 2 0 0 0 0 36864 58368 2 0 1 0 1 135168 0 2 0 1 1 0 -36864 -58368 2 1 1 0 0 4224 4224 4 0 1 0 0 3168 4224 4 1 1 0 1
+region tube 6 5120 0 1 0 0 0 0 -24576 0 1 0 1 0 1 16384 0 1 1 0 0 0 120 120 3 0 1 0 0 18432 -10752 3 0 1 1 0 90 120 3 1 1 0 1
+region tube 6 5120 0 1 0 0 0 0 24576 0 1 0 1 0 1 -16384 0 1 1 0 0 0 120 120 3 0 1 0 0 -18432 10752 3 0 1 1 0 90 120 3 1 1 0 1
+region tube 5 21504 0 1 0 0 0 0 -24576 0 1 0 1 0 0 120 120 3 0 1 0 0 90 120 3 1 1 0 1 -6528 3456 3 1 1 1 0
+region tube 5 -11264 0 1 0 0 0 0 24576 0 1 0 1 0 0 120 120 3 0 1 0 0 90 120 3 1 1 0 1 6528 -3456 3 1 1 1 0
+parameter view w1 1 1/16 0 1 0 0 0 0
+parameter view w2 1 1/16 0 1 1 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 1 0
+parameter quaternion a2 1 3/32 0 1 0 1 0 1
+parameter quaternion a3 1 3/32 0 1 0 1 0 0
+root 0 5/16 0 1 0 1 -1 1 -1 1
+split 2
+leaf 0 0
+contact 21 21 0  0 0 1
+contact 24 24 0  0 0 -1
+split 3
+split 4
+split 4
+leaf 0 0
+contact 23 23 0  -2 3 -1
+contact 26 26 0  2 -3 1
+split 1
+split 2
+split 3
+leaf 0 0
+contact 21 0 0  6 2 6
+contact 24 3 0  -6 -2 -6
+contact 36 18 1  3 3 3
+contact 45 27 1  -3 -3 -3
+split 1
+split 4
+leaf 0 0
+contact 21 21 0  64 1 3
+contact 24 24 0  -64 -1 -3
+contact 21 44 0  -3 -1 3
+contact 24 41 0  3 1 -3
+contact 36 18 1  3 4 4
+contact 45 27 1  -3 -4 -4
+split 3
+leaf 0 0
+contact 21 0 0  6 2 6
+contact 24 3 0  -6 -2 -6
+contact 36 0 1  3 3 3
+contact 45 3 1  -3 -3 -3
+split 2
+leaf 0 0
+contact 21 0 0  3 1 3
+contact 24 3 0  -3 -1 -3
+contact 21 44 0  -3 -1 3
+contact 24 41 0  3 1 -3
+split 1
+split 4
+leaf 0 0
+contact 36 0 0  1 1 1
+contact 45 3 0  -1 -1 -1
+skip tube
+leaf 0 0
+contact 36 18 0  1 1 1
+contact 45 27 0  -1 -1 -1
+leaf 0 0
+contact 21 21 0  3 0 3
+contact 24 24 0  -3 0 -3
+contact 21 44 0  -6 -2 6
+contact 24 41 0  6 2 -6
+contact 9 18 0  3 3 3
+contact 12 27 0  -3 -3 -3
+leaf 0 0
+contact 36 0 0  1 1 1
+contact 45 3 0  -1 -1 -1
+leaf 0 0
+contact 36 18 0  1 1 1
+contact 45 27 0  -1 -1 -1
+split 4
+split 1
+split 2
+split 3
+leaf 0 0
+contact 21 0 0  3 1 3
+contact 24 3 0  -3 -1 -3
+contact 36 0 1  1 1 1
+contact 45 3 1  -1 -1 -1
+split 3
+split 1
+leaf 0 0
+contact 21 21 0  19 2 6
+contact 24 24 0  -19 -2 -6
+contact 2 41 1  1 1 -1
+contact 5 44 1  -1 -1 1
+contact 9 0 1  4 4 4
+contact 12 3 1  -4 -4 -4
+leaf 0 0
+contact 21 21 0  19 6 19
+contact 24 24 0  -19 -6 -19
+contact 36 0 1  8 8 8
+contact 45 3 1  -8 -8 -8
+contact 9 0 1  2 2 2
+contact 12 3 1  -2 -2 -2
+contact 2 23 1  2 3 -3
+contact 5 26 1  -2 -3 3
+split 2
+leaf 0 0
+contact 21 0 0  3 1 3
+contact 24 3 0  -3 -1 -3
+contact 21 44 0  -3 -1 3
+contact 24 41 0  3 1 -3
+split 2
+split 3
+leaf 0 0
+contact 21 0 0  12 4 12
+contact 24 3 0  -12 -4 -12
+contact 2 41 1  3 3 -3
+contact 5 44 1  -3 -3 3
+contact 36 0 1  6 6 6
+contact 45 3 1  -6 -6 -6
+split 2
+leaf 0 0
+contact 21 0 0  3 1 3
+contact 24 3 0  -3 -1 -3
+contact 21 44 0  -3 -1 3
+contact 24 41 0  3 1 -3
+split 1
+split 4
+skip tube
+split 4
+split 1
+leaf 0 0
+contact 2 23 0  1 1 -1
+contact 5 26 0  -1 -1 1
+skip tube
+leaf 0 0
+contact 18 18 0  4 3 1
+contact 27 27 0  -4 -3 -1
+split 1
+split 4
+split 4
+leaf 0 0
+contact 36 0 0  1 1 1
+contact 45 3 0  -1 -1 -1
+skip tube
+skip tube
+leaf 0 0
+contact 18 18 0  -146370 20230 5950
+contact 27 27 0  146370 -20230 -5950
+contact 36 0 0  3230 2380 2380
+contact 45 3 0  -3230 -2380 -2380
+contact 9 0 0  43561 42830 42830
+contact 12 3 0  -43561 -42830 -42830
+leaf 0 0
+contact 2 23 0  9 10 -10
+contact 5 26 0  -9 -10 10
+contact 36 0 0  9 9 9
+contact 45 3 0  -9 -9 -9
+leaf 0 0
+contact 2 23 0  1 1 -1
+contact 5 26 0  -1 -1 1
+contact 36 0 0  1 1 1
+contact 45 3 0  -1 -1 -1
+leaf 0 0
+contact 18 18 0  -54 27 8
+contact 27 27 0  54 -27 -8
+contact 36 0 0  30 29 29
+contact 45 3 0  -30 -29 -29
+contact 36 18 1  23 23 23
+contact 45 27 1  -23 -23 -23
+contact 21 0 0  12 4 12
+contact 24 3 0  -12 -4 -12
+leaf 0 0
+contact 18 18 0  -6 3 1
+contact 27 27 0  6 -3 -1
+split 4
+split 4
+leaf 0 0
+contact 23 23 0  0 2 -1
+contact 26 26 0  0 -2 1
+split 1
+split 2
+split 3
+split 1
+split 4
+leaf 0 0
+contact 21 44 0  -192 -64 192
+contact 24 41 0  192 64 -192
+contact 36 18 1  495 540 540
+contact 45 27 1  -495 -540 -540
+split 3
+split 2
+leaf 0 0
+contact 21 21 0  91 1 3
+contact 24 24 0  -91 -1 -3
+contact 21 44 0  -3 -1 3
+contact 24 41 0  3 1 -3
+split 1
+split 4
+leaf 0 0
+contact 36 18 0  1 1 1
+contact 45 27 0  -1 -1 -1
+skip tube
+leaf 0 0
+contact 36 18 0  1 1 1
+contact 45 27 0  -1 -1 -1
+leaf 0 0
+contact 21 44 0  -6 -2 6
+contact 24 41 0  6 2 -6
+contact 36 0 1  3 3 3
+contact 45 3 1  -3 -3 -3
+leaf 0 0
+contact 21 44 0  -12 -4 12
+contact 24 41 0  12 4 -12
+contact 36 18 0  3 3 3
+contact 45 27 0  -3 -3 -3
+leaf 0 0
+contact 21 44 0  -6 -2 6
+contact 24 41 0  6 2 -6
+contact 36 18 1  3 3 3
+contact 45 27 1  -3 -3 -3
+leaf 0 0
+contact 36 0 0  1 1 1
+contact 45 3 0  -1 -1 -1
+leaf 0 0
+contact 36 0 0  1 1 1
+contact 45 3 0  -1 -1 -1
+split 4
+split 1
+split 2
+split 3
+split 2
+leaf 0 0
+contact 21 21 0  -273 -3 9
+contact 24 24 0  273 3 -9
+contact 21 0 0  18 6 18
+contact 24 3 0  -18 -6 -18
+contact 21 44 0  -33 -11 33
+contact 24 41 0  33 11 -33
+split 3
+split 2
+split 3
+split 2
+leaf 0 0
+contact 21 0 0  57 19 57
+contact 24 3 0  -57 -19 -57
+contact 21 44 0  -69 -23 69
+contact 24 41 0  69 23 -69
+split 1
+split 4
+skip tube
+split 4
+split 1
+leaf 0 0
+contact 2 23 0  1 1 -1
+contact 5 26 0  -1 -1 1
+skip tube
+leaf 0 0
+contact 18 18 0  0 3 1
+contact 27 27 0  0 -3 -1
+split 4
+leaf 0 0
+contact 35 35 0  52 4 1
+contact 50 50 0  -52 -4 -1
+split 1
+skip tube
+leaf 0 0
+contact 18 18 0  -30770 1700 510
+contact 27 27 0  30770 -1700 -510
+contact 36 18 0  1449 2520 2520
+contact 45 27 0  -1449 -2520 -2520
+leaf 0 0
+contact 21 44 0  -48 -16 48
+contact 24 41 0  48 16 -48
+contact 2 23 1  21 21 -21
+contact 5 26 1  -21 -21 21
+contact 9 18 1  9 9 9
+contact 12 27 1  -9 -9 -9
+leaf 0 0
+contact 2 23 0  7 7 -7
+contact 5 26 0  -7 -7 7
+contact 2 41 1  1 1 -1
+contact 5 44 1  -1 -1 1
+contact 36 18 0  7 7 7
+contact 45 27 0  -7 -7 -7
+contact 11 41 0  1 1 -1
+contact 14 44 0  -1 -1 1
+leaf 0 0
+contact 21 44 0  -27 -9 27
+contact 24 41 0  27 9 -27
+contact 2 23 1  16 16 -16
+contact 5 26 1  -16 -16 16
+contact 9 18 1  10 10 10
+contact 12 27 1  -10 -10 -10
+leaf 0 0
+contact 21 44 0  -3 -1 3
+contact 24 41 0  3 1 -3
+contact 2 41 1  1 1 -1
+contact 5 44 1  -1 -1 1
+leaf 0 0
+contact 2 23 0  8 16 -16
+contact 5 26 0  -8 -16 16
+contact 36 18 0  -1 15 15
+contact 45 27 0  1 -15 -15
+contact 11 41 0  9 1 -1
+contact 14 44 0  -9 -1 1
+split 3
+leaf 0 0
+contact 21 21 0  -22 -7 22
+contact 24 24 0  22 7 -22
+contact 18 18 0  -54 27 8
+contact 27 27 0  54 -27 -8
+contact 36 18 0  23 29 29
+contact 45 27 0  -23 -29 -29
+leaf 0 0
+contact 18 18 1  -75 37 11
+contact 27 27 1  75 -37 -11
+contact 21 44 0  -36 -12 36
+contact 24 41 0  36 12 -36
+contact 35 18 1  -3 0 0
+contact 50 27 1  3 0 0
+contact 9 18 1  89 91 91
+contact 12 27 1  -89 -91 -91
+leaf 0 0
+contact 21 21 0  -1 0 1
+contact 24 24 0  1 0 -1
+contact 18 18 0  -38 19 6
+contact 27 27 0  38 -19 -6
+contact 36 18 0  -9 1 1
+contact 45 27 0  9 -1 -1
+
+chart cap_id_p2_m3
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 -7/8 5/8 1 0 0 0 0 1/4 -1/32 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -5/8 1/4 1 0 0 0 0 -9/32 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 3/32 0 1 0 1 0 0 51/128 -27/128 2 0 1 1 0
+quaternion 2 3 -3/32 -3/32 1 0 1 0 0 0 -3/32 1 0 1 0 1 9/32 -21/128 2 0 1 1 0
+quaternion 3 3 0 -3/32 1 0 1 0 0 3/32 3/32 1 0 1 0 1 -57/128 9/32 2 0 1 1 0
+parameter view w1 1 1/16 0 1 0 0 0 0
+parameter view w2 1 1/16 0 1 1 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 1 0
+parameter quaternion a2 1 3/32 0 1 0 1 0 1
+parameter quaternion a3 1 -3/32 0 1 0 1 0 0
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 23 41 0  1 1 -1
+contact 26 44 0  -1 -1 1
+contact 18 0 0  1 1 1
+contact 27 3 0  -1 -1 -1
+
+chart cap_id_m2_p1
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 7/8 -5/8 1 0 0 0 0 1/4 -1/32 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 5/8 -1/4 1 0 0 0 0 -9/32 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 1 51/128 -27/128 2 0 1 0 0
+quaternion 2 3 3/32 3/32 1 0 1 0 1 0 -3/32 1 0 1 1 0 9/32 -21/128 2 0 1 0 0
+quaternion 3 3 0 3/32 1 0 1 0 1 3/32 3/32 1 0 1 1 0 -57/128 9/32 2 0 1 0 0
+parameter view w1 1 -1/16 0 1 0 0 0 0
+parameter view w2 1 1/16 0 1 1 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 0 0
+parameter quaternion a2 1 3/32 0 1 0 1 1 0
+parameter quaternion a3 1 3/32 0 1 0 1 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+split 4
+leaf 0 0
+contact 41 41 0  284240 39032 -64872
+contact 44 44 0  -284240 -39032 64872
+contact 23 23 1  -497080 34521 -16320
+contact 26 26 1  497080 -34521 16320
+contact 21 21 0  -1873672 -58776 270504
+contact 24 24 0  1873672 58776 -270504
+contact 0 21 0  117096 39032 117096
+contact 3 24 0  -117096 -39032 -117096
+split 3
+leaf 0 0
+contact 36 9 0  -3 3 3
+contact 45 12 0  3 -3 -3
+contact 21 44 0  -3 -1 3
+contact 24 41 0  3 1 -3
+leaf 0 0
+contact 2 2 0  16 1 -1
+contact 5 5 0  -16 -1 1
+contact 35 35 0  -1 1 0
+contact 50 50 0  1 -1 0
+contact 36 36 0  10 1 1
+contact 45 45 0  -10 -1 -1
+contact 11 11 0  -13 3 -3
+contact 14 14 0  13 -3 3
+
+chart cap_id_m2_m1
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 7/8 -5/8 1 0 0 0 0 1/4 -1/32 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 5/8 -1/4 1 0 0 0 0 -9/32 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 1 -51/128 27/128 2 0 1 0 0
+quaternion 2 3 3/32 3/32 1 0 1 0 1 0 -3/32 1 0 1 1 0 -9/32 21/128 2 0 1 0 0
+quaternion 3 3 0 3/32 1 0 1 0 1 3/32 3/32 1 0 1 1 0 57/128 -9/32 2 0 1 0 0
+parameter view w1 1 -1/16 0 1 0 0 0 0
+parameter view w2 1 1/16 0 1 1 0 0 0
+parameter quaternion a1 1 -3/64 0 2 0 1 0 0
+parameter quaternion a2 1 3/32 0 1 0 1 1 0
+parameter quaternion a3 1 3/32 0 1 0 1 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+split 4
+leaf 0 0
+contact 0 0 0  -2 2 4
+contact 3 3 0  2 -2 -4
+contact 0 0 1  5 2 5
+contact 3 3 1  -5 -2 -5
+contact 41 41 0  38 2 -5
+contact 44 44 0  -38 -2 5
+contact 21 21 0  26 8 26
+contact 24 24 0  -26 -8 -26
+split 3
+leaf 0 0
+contact 23 23 0  23 2 -1
+contact 26 26 0  -23 -2 1
+contact 9 9 0  -4 3 3
+contact 12 12 0  4 -3 -3
+contact 2 2 0  -2 2 -2
+contact 5 5 0  2 -2 2
+leaf 0 0
+contact 2 2 0  -1 1 -1
+contact 5 5 0  1 -1 1
+contact 21 21 0  1 0 1
+contact 24 24 0  -1 0 -1
+
+chart cap_id_m2_p2
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 7/8 -5/8 1 0 0 0 0 1/4 -1/32 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 5/8 -1/4 1 0 0 0 0 -9/32 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 1 51/128 -27/128 2 0 1 1 0
+quaternion 2 3 0 -3/32 1 0 1 0 0 3/32 3/32 1 0 1 0 1 9/32 -21/128 2 0 1 1 0
+quaternion 3 3 3/32 3/32 1 0 1 0 0 0 3/32 1 0 1 0 1 -57/128 9/32 2 0 1 1 0
+parameter view w1 1 -1/16 0 1 0 0 0 0
+parameter view w2 1 1/16 0 1 1 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 1 0
+parameter quaternion a2 1 3/32 0 1 0 1 0 0
+parameter quaternion a3 1 3/32 0 1 0 1 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 2 2 0  8 1 -1
+contact 5 5 0  -8 -1 1
+contact 0 0 0  -16 1 1
+contact 3 3 0  16 -1 -1
+
+chart cap_id_m2_m2
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 7/8 -5/8 1 0 0 0 0 1/4 -1/32 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 5/8 -1/4 1 0 0 0 0 -9/32 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 1 51/128 -27/128 2 0 1 1 0
+quaternion 2 3 0 3/32 1 0 1 0 0 3/32 3/32 1 0 1 0 1 9/32 -21/128 2 0 1 1 0
+quaternion 3 3 -3/32 -3/32 1 0 1 0 0 0 3/32 1 0 1 0 1 -57/128 9/32 2 0 1 1 0
+parameter view w1 1 -1/16 0 1 0 0 0 0
+parameter view w2 1 1/16 0 1 1 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 1 0
+parameter quaternion a2 1 -3/32 0 1 0 1 0 0
+parameter quaternion a3 1 3/32 0 1 0 1 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 23 23 0  27 2 -1
+contact 26 26 0  -27 -2 1
+
+chart cap_id_m2_p3
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 7/8 -5/8 1 0 0 0 0 1/4 -1/32 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 5/8 -1/4 1 0 0 0 0 -9/32 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 0 51/128 -27/128 2 0 1 1 0
+quaternion 2 3 3/32 3/32 1 0 1 0 0 0 -3/32 1 0 1 0 1 9/32 -21/128 2 0 1 1 0
+quaternion 3 3 0 3/32 1 0 1 0 0 3/32 3/32 1 0 1 0 1 -57/128 9/32 2 0 1 1 0
+parameter view w1 1 -1/16 0 1 0 0 0 0
+parameter view w2 1 1/16 0 1 1 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 1 0
+parameter quaternion a2 1 3/32 0 1 0 1 0 1
+parameter quaternion a3 1 3/32 0 1 0 1 0 0
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 2 2 0  1 1 -1
+contact 5 5 0  -1 -1 1
+contact 36 9 0  -1 1 1
+contact 45 12 0  1 -1 -1
+
+chart cap_id_m2_m3
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 7/8 -5/8 1 0 0 0 0 1/4 -1/32 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 5/8 -1/4 1 0 0 0 0 -9/32 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 3/32 0 1 0 1 0 0 51/128 -27/128 2 0 1 1 0
+quaternion 2 3 -3/32 -3/32 1 0 1 0 0 0 -3/32 1 0 1 0 1 9/32 -21/128 2 0 1 1 0
+quaternion 3 3 0 -3/32 1 0 1 0 0 3/32 3/32 1 0 1 0 1 -57/128 9/32 2 0 1 1 0
+parameter view w1 1 -1/16 0 1 0 0 0 0
+parameter view w2 1 1/16 0 1 1 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 1 0
+parameter quaternion a2 1 3/32 0 1 0 1 0 1
+parameter quaternion a3 1 -3/32 0 1 0 1 0 0
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 0 21 0  3 1 3
+contact 3 24 0  -3 -1 -3
+contact 41 24 0  3 1 -3
+contact 44 21 0  -3 -1 3
+
+chart cap_id_p3_p1
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 0 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 1/4 -1/32 1 0 0 0 0 -7/8 5/8 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -9/32 1/4 1 0 0 0 0 -5/8 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 1 51/128 -27/128 2 0 1 0 0
+quaternion 2 3 3/32 3/32 1 0 1 0 1 0 -3/32 1 0 1 1 0 9/32 -21/128 2 0 1 0 0
+quaternion 3 3 0 3/32 1 0 1 0 1 3/32 3/32 1 0 1 1 0 -57/128 9/32 2 0 1 0 0
+parameter view w1 1 1/16 0 1 1 0 0 0
+parameter view w2 1 1/16 0 1 0 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 0 0
+parameter quaternion a2 1 3/32 0 1 0 1 1 0
+parameter quaternion a3 1 3/32 0 1 0 1 0 1
+root 0 5/16 -1 1 0 1 -1 1 -1 1
+split 1
+split 3
+leaf 0 0
+contact 36 36 1  15 9 9
+contact 45 45 1  -15 -9 -9
+contact 23 23 1  -64 32 -10
+contact 26 26 1  64 -32 10
+contact 35 35 0  -17 11 3
+contact 50 50 0  17 -11 -3
+split 4
+leaf 0 0
+contact 0 0 0  -2 1 2
+contact 3 3 0  2 -1 -2
+split 2
+leaf 0 0
+contact 35 35 0  -1 1 0
+contact 50 50 0  1 -1 0
+leaf 0 0
+contact 35 35 0  -262 173 50
+contact 50 50 0  262 -173 -50
+contact 21 21 0  -28 -9 28
+contact 24 24 0  28 9 -28
+contact 18 36 1  362 15 15
+contact 27 45 1  -362 -15 -15
+contact 2 41 1  32 25 -25
+contact 5 44 1  -32 -25 25
+split 3
+leaf 0 0
+contact 36 36 1  76 5 5
+contact 45 45 1  -76 -5 -5
+contact 23 23 1  -38 19 -6
+contact 26 26 1  38 -19 6
+contact 35 35 0  -14 7 2
+contact 50 50 0  14 -7 -2
+split 3
+leaf 0 0
+contact 35 35 0  -10 1 0
+contact 50 50 0  10 -1 0
+leaf 0 0
+contact 18 18 0  -6 3 1
+contact 27 27 0  6 -3 -1
+contact 36 9 0  -1 1 1
+contact 45 12 0  1 -1 -1
+
+chart cap_id_p3_m1
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 0 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 1/4 -1/32 1 0 0 0 0 -7/8 5/8 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -9/32 1/4 1 0 0 0 0 -5/8 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 1 -51/128 27/128 2 0 1 0 0
+quaternion 2 3 3/32 3/32 1 0 1 0 1 0 -3/32 1 0 1 1 0 -9/32 21/128 2 0 1 0 0
+quaternion 3 3 0 3/32 1 0 1 0 1 3/32 3/32 1 0 1 1 0 57/128 -9/32 2 0 1 0 0
+parameter view w1 1 1/16 0 1 1 0 0 0
+parameter view w2 1 1/16 0 1 0 0 0 0
+parameter quaternion a1 1 -3/64 0 2 0 1 0 0
+parameter quaternion a2 1 3/32 0 1 0 1 1 0
+parameter quaternion a3 1 3/32 0 1 0 1 0 1
+root 0 5/16 -1 1 0 1 -1 1 -1 1
+split 1
+split 4
+leaf 0 0
+contact 0 0 0  -93504 14304 21984
+contact 3 3 0  93504 -14304 -21984
+contact 23 23 1  -330672 8688 -8688
+contact 26 26 1  330672 -8688 8688
+contact 41 41 0  -43872 14304 -39696
+contact 44 44 0  43872 -14304 39696
+contact 41 41 1  48 25 -48
+contact 44 44 1  -48 -25 48
+contact 21 0 0  60354 20118 60354
+contact 24 3 0  -60354 -20118 -60354
+split 3
+leaf 0 0
+contact 36 36 0  10 1 1
+contact 45 45 0  -10 -1 -1
+contact 23 23 0  -76 2 -2
+contact 26 26 0  76 -2 2
+contact 9 9 0  -3 3 3
+contact 12 12 0  3 -3 -3
+split 2
+leaf 0 0
+contact 35 35 0  -38 4 -1
+contact 50 50 0  38 -4 1
+split 3
+leaf 0 0
+contact 35 35 0  -724 77 -22
+contact 50 50 0  724 -77 22
+contact 36 36 1  109 5 5
+contact 45 45 1  -109 -5 -5
+contact 2 41 1  11 1 -1
+contact 5 44 1  -11 -1 1
+split 1
+leaf 0 0
+contact 2 23 0  0 9 -9
+contact 5 26 0  0 -9 9
+contact 18 36 0  215 9 9
+contact 27 45 0  -215 -9 -9
+leaf 0 0
+contact 18 18 0  -54 27 8
+contact 27 27 0  54 -27 -8
+contact 2 23 0  -13 1 -1
+contact 5 26 0  13 -1 1
+contact 36 9 0  -15 8 8
+contact 45 12 0  15 -8 -8
+split 3
+split 4
+leaf 0 0
+contact 23 23 0  3 3 -3
+contact 26 26 0  -3 -3 3
+contact 21 0 0  3 1 3
+contact 24 3 0  -3 -1 -3
+leaf 0 0
+contact 9 9 0  -1 1 1
+contact 12 12 0  1 -1 -1
+leaf 0 0
+contact 18 18 1  61 37 14
+contact 27 27 1  -61 -37 -14
+contact 35 35 0  -91 45 -13
+contact 50 50 0  91 -45 13
+contact 36 9 1  -16 16 16
+contact 45 12 1  16 -16 -16
+
+chart cap_id_p3_p2
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 0 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 1/4 -1/32 1 0 0 0 0 -7/8 5/8 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -9/32 1/4 1 0 0 0 0 -5/8 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 1 51/128 -27/128 2 0 1 1 0
+quaternion 2 3 0 -3/32 1 0 1 0 0 3/32 3/32 1 0 1 0 1 9/32 -21/128 2 0 1 1 0
+quaternion 3 3 3/32 3/32 1 0 1 0 0 0 3/32 1 0 1 0 1 -57/128 9/32 2 0 1 1 0
+parameter view w1 1 1/16 0 1 1 0 0 0
+parameter view w2 1 1/16 0 1 0 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 1 0
+parameter quaternion a2 1 3/32 0 1 0 1 0 0
+parameter quaternion a3 1 3/32 0 1 0 1 0 1
+root 0 5/16 -1 1 0 1 -1 1 -1 1
+split 2
+leaf 0 0
+contact 0 0 0  -21280 1330 1330
+contact 3 3 0  21280 -1330 -1330
+contact 35 35 0  -389120 33943 -1673
+contact 50 50 0  389120 -33943 1673
+split 1
+leaf 0 0
+contact 18 36 0  23 1 1
+contact 27 45 0  -23 -1 -1
+contact 2 23 0  0 1 -1
+contact 5 26 0  0 -1 1
+leaf 0 0
+contact 18 18 0  -6 3 1
+contact 27 27 0  6 -3 -1
+
+chart cap_id_p3_m2
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 0 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 1/4 -1/32 1 0 0 0 0 -7/8 5/8 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -9/32 1/4 1 0 0 0 0 -5/8 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 1 51/128 -27/128 2 0 1 1 0
+quaternion 2 3 0 3/32 1 0 1 0 0 3/32 3/32 1 0 1 0 1 9/32 -21/128 2 0 1 1 0
+quaternion 3 3 -3/32 -3/32 1 0 1 0 0 0 3/32 1 0 1 0 1 -57/128 9/32 2 0 1 1 0
+parameter view w1 1 1/16 0 1 1 0 0 0
+parameter view w2 1 1/16 0 1 0 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 1 0
+parameter quaternion a2 1 -3/32 0 1 0 1 0 0
+parameter quaternion a3 1 3/32 0 1 0 1 0 1
+root 0 5/16 -1 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 23 23 0  -8 2 -1
+contact 26 26 0  8 -2 1
+
+chart cap_id_p3_p3
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 0 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 1/4 -1/32 1 0 0 0 0 -7/8 5/8 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -9/32 1/4 1 0 0 0 0 -5/8 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 1 0 0 51/128 -27/128 2 0 1 1 0
+quaternion 2 3 3/32 3/32 1 0 1 0 0 0 -3/32 1 0 1 0 1 9/32 -21/128 2 0 1 1 0
+quaternion 3 3 0 3/32 1 0 1 0 0 3/32 3/32 1 0 1 0 1 -57/128 9/32 2 0 1 1 0
+parameter view w1 1 1/16 0 1 1 0 0 0
+parameter view w2 1 1/16 0 1 0 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 1 0
+parameter quaternion a2 1 3/32 0 1 0 1 0 1
+parameter quaternion a3 1 3/32 0 1 0 1 0 0
+root 0 5/16 -1 1 0 1 -1 1 -1 1
+split 1
+leaf 0 0
+contact 36 9 0  -1 1 1
+contact 45 12 0  1 -1 -1
+leaf 0 0
+contact 36 36 0  0 11 11
+contact 45 45 0  0 -11 -11
+contact 18 18 0  -6 3 1
+contact 27 27 0  6 -3 -1
+
+chart cap_id_p3_m3
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 0 0 0 0
+view 1 3 6 -7/2 0 0 0 0 0 1/4 -1/32 1 0 0 0 0 -7/8 5/8 1 1 0 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -9/32 1/4 1 0 0 0 0 -5/8 1/4 1 1 0 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 3/32 0 1 0 1 0 0 51/128 -27/128 2 0 1 1 0
+quaternion 2 3 -3/32 -3/32 1 0 1 0 0 0 -3/32 1 0 1 0 1 9/32 -21/128 2 0 1 1 0
+quaternion 3 3 0 -3/32 1 0 1 0 0 3/32 3/32 1 0 1 0 1 -57/128 9/32 2 0 1 1 0
+parameter view w1 1 1/16 0 1 1 0 0 0
+parameter view w2 1 1/16 0 1 0 0 0 0
+parameter quaternion a1 1 3/64 0 2 0 1 1 0
+parameter quaternion a2 1 3/32 0 1 0 1 0 1
+parameter quaternion a3 1 -3/32 0 1 0 1 0 0
+root 0 5/16 -1 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 0 0 0  -54 3 4
+contact 3 3 0  54 -3 -4
+contact 23 23 0  1 1 -1
+contact 26 26 0  -1 -1 1
+
+chart cap_far_A_p1
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 -7/8 5/8 1 0 1 0 0 1/4 -1/32 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -5/8 1/4 1 0 1 0 0 -9/32 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 1 51/128 -27/128 2 0 0 0 0
+quaternion 2 3 3/32 3/32 1 0 0 0 1 0 -3/32 1 0 0 1 0 9/32 -21/128 2 0 0 0 0
+quaternion 3 3 0 3/32 1 0 0 0 1 3/32 3/32 1 0 0 1 0 -57/128 9/32 2 0 0 0 0
+parameter view w1 1 1/16 0 1 0 1 0 0
+parameter view w2 1 1/16 0 1 1 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 0 0
+parameter quaternion a2 1 3/32 0 1 0 0 1 0
+parameter quaternion a3 1 3/32 0 1 0 0 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+split 3
+split 3
+leaf 0 0
+contact 23 23 0  19 3 -1
+contact 26 26 0  -19 -3 1
+contact 36 0 0  2 1 1
+contact 45 3 0  -2 -1 -1
+leaf 0 0
+contact 23 23 1  -101 50 -15
+contact 26 26 1  101 -50 15
+contact 35 35 0  -128 64 18
+contact 50 50 0  128 -64 -18
+contact 36 0 1  18 14 14
+contact 45 3 1  -18 -14 -14
+split 4
+leaf 0 0
+contact 18 18 0  3 3 3
+contact 27 27 0  -3 -3 -3
+contact 21 44 0  -3 -1 3
+contact 24 41 0  3 1 -3
+split 3
+leaf 0 0
+contact 35 35 0  -228 114 33
+contact 50 50 0  228 -114 -33
+contact 18 18 1  -99 51 15
+contact 27 27 1  99 -51 -15
+contact 21 44 0  -6 -2 6
+contact 24 41 0  6 2 -6
+contact 11 41 1  6 6 -6
+contact 14 44 1  -6 -6 6
+leaf 0 0
+contact 18 18 0  -10 5 2
+contact 27 27 0  10 -5 -2
+contact 2 23 0  -6 1 -1
+contact 5 26 0  6 -1 1
+contact 36 18 0  -6 1 1
+contact 45 27 0  6 -1 -1
+
+chart cap_far_A_m1
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 -7/8 5/8 1 0 1 0 0 1/4 -1/32 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -5/8 1/4 1 0 1 0 0 -9/32 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 1 -51/128 27/128 2 0 0 0 0
+quaternion 2 3 3/32 3/32 1 0 0 0 1 0 -3/32 1 0 0 1 0 -9/32 21/128 2 0 0 0 0
+quaternion 3 3 0 3/32 1 0 0 0 1 3/32 3/32 1 0 0 1 0 57/128 -9/32 2 0 0 0 0
+parameter view w1 1 1/16 0 1 0 1 0 0
+parameter view w2 1 1/16 0 1 1 1 0 0
+parameter quaternion a1 1 -3/64 0 2 0 0 0 0
+parameter quaternion a2 1 3/32 0 1 0 0 1 0
+parameter quaternion a3 1 3/32 0 1 0 0 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+split 3
+split 4
+leaf 0 0
+contact 23 41 0  3 3 -3
+contact 26 44 0  -3 -3 3
+contact 21 0 0  3 1 3
+contact 24 3 0  -3 -1 -3
+split 4
+leaf 0 0
+contact 21 0 0  6 2 6
+contact 24 3 0  -6 -2 -6
+contact 9 18 1  3 3 3
+contact 12 27 1  -3 -3 -3
+leaf 0 0
+contact 35 35 0  -42 21 -6
+contact 50 50 0  42 -21 6
+contact 36 18 1  66 69 69
+contact 45 27 1  -66 -69 -69
+contact 21 0 0  42 14 42
+contact 24 3 0  -42 -14 -42
+split 3
+leaf 0 0
+contact 18 18 1  -59 30 9
+contact 27 27 1  59 -30 -9
+contact 35 35 0  -152 76 -22
+contact 50 50 0  152 -76 22
+contact 2 23 1  3 8 -8
+contact 5 26 1  -3 -8 8
+contact 36 0 1  8 3 3
+contact 45 3 1  -8 -3 -3
+leaf 0 0
+contact 18 18 0  -6 3 1
+contact 27 27 0  6 -3 -1
+
+chart cap_far_A_p2
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 -7/8 5/8 1 0 1 0 0 1/4 -1/32 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -5/8 1/4 1 0 1 0 0 -9/32 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 1 51/128 -27/128 2 0 0 1 0
+quaternion 2 3 0 -3/32 1 0 0 0 0 3/32 3/32 1 0 0 0 1 9/32 -21/128 2 0 0 1 0
+quaternion 3 3 3/32 3/32 1 0 0 0 0 0 3/32 1 0 0 0 1 -57/128 9/32 2 0 0 1 0
+parameter view w1 1 1/16 0 1 0 1 0 0
+parameter view w2 1 1/16 0 1 1 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 1 0
+parameter quaternion a2 1 3/32 0 1 0 0 0 0
+parameter quaternion a3 1 3/32 0 1 0 0 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 18 18 0  -5 3 1
+contact 27 27 0  5 -3 -1
+contact 2 23 0  -10 1 -1
+contact 5 26 0  10 -1 1
+
+chart cap_far_A_m2
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 -7/8 5/8 1 0 1 0 0 1/4 -1/32 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -5/8 1/4 1 0 1 0 0 -9/32 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 1 51/128 -27/128 2 0 0 1 0
+quaternion 2 3 0 3/32 1 0 0 0 0 3/32 3/32 1 0 0 0 1 9/32 -21/128 2 0 0 1 0
+quaternion 3 3 -3/32 -3/32 1 0 0 0 0 0 3/32 1 0 0 0 1 -57/128 9/32 2 0 0 1 0
+parameter view w1 1 1/16 0 1 0 1 0 0
+parameter view w2 1 1/16 0 1 1 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 1 0
+parameter quaternion a2 1 -3/32 0 1 0 0 0 0
+parameter quaternion a3 1 3/32 0 1 0 0 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 23 23 0  91 17 -5
+contact 26 26 0  -91 -17 5
+contact 23 41 0  11 1 -1
+contact 26 44 0  -11 -1 1
+
+chart cap_far_A_p3
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 -7/8 5/8 1 0 1 0 0 1/4 -1/32 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -5/8 1/4 1 0 1 0 0 -9/32 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 0 51/128 -27/128 2 0 0 1 0
+quaternion 2 3 3/32 3/32 1 0 0 0 0 0 -3/32 1 0 0 0 1 9/32 -21/128 2 0 0 1 0
+quaternion 3 3 0 3/32 1 0 0 0 0 3/32 3/32 1 0 0 0 1 -57/128 9/32 2 0 0 1 0
+parameter view w1 1 1/16 0 1 0 1 0 0
+parameter view w2 1 1/16 0 1 1 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 1 0
+parameter quaternion a2 1 3/32 0 1 0 0 0 1
+parameter quaternion a3 1 3/32 0 1 0 0 0 0
+root 0 5/16 0 1 0 1 -1 1 -1 1
+split 4
+leaf 0 0
+contact 36 0 0  1 1 1
+contact 45 3 0  -1 -1 -1
+leaf 0 0
+contact 2 23 0  1 2 -2
+contact 5 26 0  -1 -2 2
+contact 36 0 0  2 1 1
+contact 45 3 0  -2 -1 -1
+
+chart cap_far_A_m3
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 -7/8 5/8 1 0 1 0 0 1/4 -1/32 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -5/8 1/4 1 0 1 0 0 -9/32 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 3/32 0 1 0 0 0 0 51/128 -27/128 2 0 0 1 0
+quaternion 2 3 -3/32 -3/32 1 0 0 0 0 0 -3/32 1 0 0 0 1 9/32 -21/128 2 0 0 1 0
+quaternion 3 3 0 -3/32 1 0 0 0 0 3/32 3/32 1 0 0 0 1 -57/128 9/32 2 0 0 1 0
+parameter view w1 1 1/16 0 1 0 1 0 0
+parameter view w2 1 1/16 0 1 1 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 1 0
+parameter quaternion a2 1 3/32 0 1 0 0 0 1
+parameter quaternion a3 1 -3/32 0 1 0 0 0 0
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 23 23 0  1 1 -1
+contact 26 26 0  -1 -1 1
+contact 18 0 0  2 1 1
+contact 27 3 0  -2 -1 -1
+
+chart cap_far_C_p1
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 0 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 1/4 -1/32 1 0 1 0 0 -7/8 5/8 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -9/32 1/4 1 0 1 0 0 -5/8 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 1 51/128 -27/128 2 0 0 0 0
+quaternion 2 3 3/32 3/32 1 0 0 0 1 0 -3/32 1 0 0 1 0 9/32 -21/128 2 0 0 0 0
+quaternion 3 3 0 3/32 1 0 0 0 1 3/32 3/32 1 0 0 1 0 -57/128 9/32 2 0 0 0 0
+parameter view w1 1 1/16 0 1 1 1 0 0
+parameter view w2 1 1/16 0 1 0 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 0 0
+parameter quaternion a2 1 3/32 0 1 0 0 1 0
+parameter quaternion a3 1 3/32 0 1 0 0 0 1
+root 0 5/16 -1 1 0 1 -1 1 -1 1
+split 1
+split 3
+leaf 0 0
+contact 36 36 1  152 21 21
+contact 45 45 1  -152 -21 -21
+contact 23 23 1  -139 70 -21
+contact 26 26 1  139 -70 21
+contact 35 35 0  -38 25 7
+contact 50 50 0  38 -25 -7
+split 3
+leaf 0 0
+contact 35 35 0  -236 156 45
+contact 50 50 0  236 -156 -45
+contact 18 36 1  724 29 29
+contact 27 45 1  -724 -29 -29
+contact 2 41 1  4 1 -1
+contact 5 44 1  -4 -1 1
+leaf 0 0
+contact 35 35 0  -43 28 8
+contact 50 50 0  43 -28 -8
+contact 18 36 0  215 9 9
+contact 27 45 0  -215 -9 -9
+contact 2 23 0  6 7 -7
+contact 5 26 0  -6 -7 7
+split 3
+leaf 0 0
+contact 36 36 1  431 24 24
+contact 45 45 1  -431 -24 -24
+contact 23 23 1  -154 77 -23
+contact 26 26 1  154 -77 23
+contact 35 35 0  -47 32 9
+contact 50 50 0  47 -32 -9
+split 3
+leaf 0 0
+contact 18 18 1  33 20 8
+contact 27 27 1  -33 -20 -8
+contact 35 35 0  -108 54 15
+contact 50 50 0  108 -54 -15
+contact 2 23 1  -14 1 -1
+contact 5 26 1  14 -1 1
+leaf 0 0
+contact 18 18 0  -19 10 3
+contact 27 27 0  19 -10 -3
+contact 2 23 0  -5 1 -1
+contact 5 26 0  5 -1 1
+contact 36 9 0  -7 2 2
+contact 45 12 0  7 -2 -2
+
+chart cap_far_C_m1
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 0 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 1/4 -1/32 1 0 1 0 0 -7/8 5/8 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -9/32 1/4 1 0 1 0 0 -5/8 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 1 -51/128 27/128 2 0 0 0 0
+quaternion 2 3 3/32 3/32 1 0 0 0 1 0 -3/32 1 0 0 1 0 -9/32 21/128 2 0 0 0 0
+quaternion 3 3 0 3/32 1 0 0 0 1 3/32 3/32 1 0 0 1 0 57/128 -9/32 2 0 0 0 0
+parameter view w1 1 1/16 0 1 1 1 0 0
+parameter view w2 1 1/16 0 1 0 1 0 0
+parameter quaternion a1 1 -3/64 0 2 0 0 0 0
+parameter quaternion a2 1 3/32 0 1 0 0 1 0
+parameter quaternion a3 1 3/32 0 1 0 0 0 1
+root 0 5/16 -1 1 0 1 -1 1 -1 1
+split 1
+split 4
+leaf 0 0
+contact 0 0 0  -130 8 9
+contact 3 3 0  130 -8 -9
+contact 41 41 0  24 8 -24
+contact 44 44 0  -24 -8 24
+contact 41 41 1  140 47 -140
+contact 44 44 1  -140 -47 140
+contact 21 21 0  84 28 84
+contact 24 24 0  -84 -28 -84
+contact 18 36 1  512 21 21
+contact 27 45 1  -512 -21 -21
+split 3
+leaf 0 0
+contact 36 36 0  19 2 2
+contact 45 45 0  -19 -2 -2
+contact 23 23 0  -2 1 -1
+contact 26 26 0  2 -1 1
+contact 9 9 0  -18 3 3
+contact 12 12 0  18 -3 -3
+split 3
+leaf 0 0
+contact 35 35 0  -64 14 -4
+contact 50 50 0  64 -14 4
+contact 2 23 1  3 3 -3
+contact 5 26 1  -3 -3 3
+leaf 0 0
+contact 2 41 0  1 1 -1
+contact 5 44 0  -1 -1 1
+contact 18 36 0  16 1 1
+contact 27 45 0  -16 -1 -1
+split 3
+split 4
+leaf 0 0
+contact 23 23 0  3 3 -3
+contact 26 26 0  -3 -3 3
+contact 21 0 0  3 1 3
+contact 24 3 0  -3 -1 -3
+leaf 0 0
+contact 36 36 0  10 1 1
+contact 45 45 0  -10 -1 -1
+contact 23 23 0  -1448 47 -47
+contact 26 26 0  1448 -47 47
+contact 21 21 0  126 42 126
+contact 24 24 0  -126 -42 -126
+contact 9 36 0  -225 225 225
+contact 12 45 0  225 -225 -225
+split 3
+leaf 0 0
+contact 18 18 1  -39 20 6
+contact 27 27 1  39 -20 -6
+contact 35 35 0  -64 32 -9
+contact 50 50 0  64 -32 9
+contact 36 9 1  -13 7 7
+contact 45 12 1  13 -7 -7
+contact 2 23 1  -4 1 -1
+contact 5 26 1  4 -1 1
+leaf 0 0
+contact 18 18 0  -45 23 7
+contact 27 27 0  45 -23 -7
+contact 36 36 0  152 6 6
+contact 45 45 0  -152 -6 -6
+contact 2 41 0  9 1 -1
+contact 5 44 0  -9 -1 1
+
+chart cap_far_C_p2
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 0 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 1/4 -1/32 1 0 1 0 0 -7/8 5/8 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -9/32 1/4 1 0 1 0 0 -5/8 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 1 51/128 -27/128 2 0 0 1 0
+quaternion 2 3 0 -3/32 1 0 0 0 0 3/32 3/32 1 0 0 0 1 9/32 -21/128 2 0 0 1 0
+quaternion 3 3 3/32 3/32 1 0 0 0 0 0 3/32 1 0 0 0 1 -57/128 9/32 2 0 0 1 0
+parameter view w1 1 1/16 0 1 1 1 0 0
+parameter view w2 1 1/16 0 1 0 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 1 0
+parameter quaternion a2 1 3/32 0 1 0 0 0 0
+parameter quaternion a3 1 3/32 0 1 0 0 0 1
+root 0 5/16 -1 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 18 36 0  512 29 29
+contact 27 45 0  -512 -29 -29
+contact 18 35 1  -1 1 0
+contact 27 50 1  1 -1 0
+contact 2 23 0  13 19 -19
+contact 5 26 0  -13 -19 19
+contact 18 0 0  -36 2 2
+contact 27 3 0  36 -2 -2
+
+chart cap_far_C_m2
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 0 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 1/4 -1/32 1 0 1 0 0 -7/8 5/8 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -9/32 1/4 1 0 1 0 0 -5/8 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 1 51/128 -27/128 2 0 0 1 0
+quaternion 2 3 0 3/32 1 0 0 0 0 3/32 3/32 1 0 0 0 1 9/32 -21/128 2 0 0 1 0
+quaternion 3 3 -3/32 -3/32 1 0 0 0 0 0 3/32 1 0 0 0 1 -57/128 9/32 2 0 0 1 0
+parameter view w1 1 1/16 0 1 1 1 0 0
+parameter view w2 1 1/16 0 1 0 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 1 0
+parameter quaternion a2 1 -3/32 0 1 0 0 0 0
+parameter quaternion a3 1 3/32 0 1 0 0 0 1
+root 0 5/16 -1 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 23 23 0  -8 2 -1
+contact 26 26 0  8 -2 1
+
+chart cap_far_C_p3
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 0 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 1/4 -1/32 1 0 1 0 0 -7/8 5/8 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -9/32 1/4 1 0 1 0 0 -5/8 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 0 51/128 -27/128 2 0 0 1 0
+quaternion 2 3 3/32 3/32 1 0 0 0 0 0 -3/32 1 0 0 0 1 9/32 -21/128 2 0 0 1 0
+quaternion 3 3 0 3/32 1 0 0 0 0 3/32 3/32 1 0 0 0 1 -57/128 9/32 2 0 0 1 0
+parameter view w1 1 1/16 0 1 1 1 0 0
+parameter view w2 1 1/16 0 1 0 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 1 0
+parameter quaternion a2 1 3/32 0 1 0 0 0 1
+parameter quaternion a3 1 3/32 0 1 0 0 0 0
+root 0 5/16 -1 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 36 36 0  76 10 10
+contact 45 45 0  -76 -10 -10
+contact 2 41 0  9 7 -7
+contact 5 44 0  -9 -7 7
+contact 36 0 0  -17 1 1
+contact 45 3 0  17 -1 -1
+contact 9 0 0  -17 1 1
+contact 12 3 0  17 -1 -1
+
+chart cap_far_C_m3
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 0 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 1/4 -1/32 1 0 1 0 0 -7/8 5/8 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 -9/32 1/4 1 0 1 0 0 -5/8 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 3/32 0 1 0 0 0 0 51/128 -27/128 2 0 0 1 0
+quaternion 2 3 -3/32 -3/32 1 0 0 0 0 0 -3/32 1 0 0 0 1 9/32 -21/128 2 0 0 1 0
+quaternion 3 3 0 -3/32 1 0 0 0 0 3/32 3/32 1 0 0 0 1 -57/128 9/32 2 0 0 1 0
+parameter view w1 1 1/16 0 1 1 1 0 0
+parameter view w2 1 1/16 0 1 0 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 1 0
+parameter quaternion a2 1 3/32 0 1 0 0 0 1
+parameter quaternion a3 1 -3/32 0 1 0 0 0 0
+root 0 5/16 -1 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 0 0 0  8 3 8
+contact 3 3 0  -8 -3 -8
+contact 23 23 0  1 1 -1
+contact 26 26 0  -1 -1 1
+contact 18 36 0  91 4 4
+contact 27 45 0  -91 -4 -4
+contact 18 9 0  -8 1 1
+contact 27 12 0  8 -1 -1
+contact 23 41 0  17 6 -6
+contact 26 44 0  -17 -6 6
+
+chart cap_far_D_p1
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 7/8 -5/8 1 0 1 0 0 1/4 -1/32 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 5/8 -1/4 1 0 1 0 0 -9/32 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 1 51/128 -27/128 2 0 0 0 0
+quaternion 2 3 3/32 3/32 1 0 0 0 1 0 -3/32 1 0 0 1 0 9/32 -21/128 2 0 0 0 0
+quaternion 3 3 0 3/32 1 0 0 0 1 3/32 3/32 1 0 0 1 0 -57/128 9/32 2 0 0 0 0
+parameter view w1 1 -1/16 0 1 0 1 0 0
+parameter view w2 1 1/16 0 1 1 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 0 0
+parameter quaternion a2 1 3/32 0 1 0 0 1 0
+parameter quaternion a3 1 3/32 0 1 0 0 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+split 3
+split 3
+leaf 0 0
+contact 23 23 0  15 2 -1
+contact 26 26 0  -15 -2 1
+contact 36 36 0  16 2 2
+contact 45 45 0  -16 -2 -2
+leaf 0 0
+contact 23 23 1  -19 10 -3
+contact 26 26 1  19 -10 3
+contact 36 36 1  7 4 4
+contact 45 45 1  -7 -4 -4
+contact 35 35 0  -10 7 2
+contact 50 50 0  10 -7 -2
+split 4
+leaf 0 0
+contact 0 0 0  3 1 3
+contact 3 3 0  -3 -1 -3
+contact 21 44 0  -3 -1 3
+contact 24 41 0  3 1 -3
+leaf 0 0
+contact 2 2 0  16 1 -1
+contact 5 5 0  -16 -1 1
+contact 36 36 0  10 1 1
+contact 45 45 0  -10 -1 -1
+contact 35 35 0  -1 1 0
+contact 50 50 0  1 -1 0
+contact 11 11 0  -13 3 -3
+contact 14 14 0  13 -3 3
+
+chart cap_far_D_m1
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 7/8 -5/8 1 0 1 0 0 1/4 -1/32 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 5/8 -1/4 1 0 1 0 0 -9/32 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 1 -51/128 27/128 2 0 0 0 0
+quaternion 2 3 3/32 3/32 1 0 0 0 1 0 -3/32 1 0 0 1 0 -9/32 21/128 2 0 0 0 0
+quaternion 3 3 0 3/32 1 0 0 0 1 3/32 3/32 1 0 0 1 0 57/128 -9/32 2 0 0 0 0
+parameter view w1 1 -1/16 0 1 0 1 0 0
+parameter view w2 1 1/16 0 1 1 1 0 0
+parameter quaternion a1 1 -3/64 0 2 0 0 0 0
+parameter quaternion a2 1 3/32 0 1 0 0 1 0
+parameter quaternion a3 1 3/32 0 1 0 0 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+split 3
+split 4
+leaf 0 0
+contact 23 23 0  27 1 -1
+contact 26 26 0  -27 -1 1
+contact 21 0 0  3 1 3
+contact 24 3 0  -3 -1 -3
+leaf 0 0
+contact 36 36 0  23 1 1
+contact 45 45 0  -23 -1 -1
+contact 23 23 0  108 4 -4
+contact 26 26 0  -108 -4 4
+contact 9 9 0  -10 9 9
+contact 12 12 0  10 -9 -9
+contact 2 11 0  -7 7 -7
+contact 5 14 0  7 -7 7
+split 4
+leaf 0 0
+contact 0 0 0  -91 4 4
+contact 3 3 0  91 -4 -4
+contact 21 21 0  3 1 3
+contact 24 24 0  -3 -1 -3
+leaf 0 0
+contact 21 21 0  54 18 54
+contact 24 24 0  -54 -18 -54
+contact 35 35 0  -38 19 -5
+contact 50 50 0  38 -19 5
+contact 2 11 0  -38 38 -38
+contact 5 14 0  38 -38 38
+
+chart cap_far_D_p2
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 7/8 -5/8 1 0 1 0 0 1/4 -1/32 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 5/8 -1/4 1 0 1 0 0 -9/32 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 1 51/128 -27/128 2 0 0 1 0
+quaternion 2 3 0 -3/32 1 0 0 0 0 3/32 3/32 1 0 0 0 1 9/32 -21/128 2 0 0 1 0
+quaternion 3 3 3/32 3/32 1 0 0 0 0 0 3/32 1 0 0 0 1 -57/128 9/32 2 0 0 1 0
+parameter view w1 1 -1/16 0 1 0 1 0 0
+parameter view w2 1 1/16 0 1 1 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 1 0
+parameter quaternion a2 1 3/32 0 1 0 0 0 0
+parameter quaternion a3 1 3/32 0 1 0 0 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 18 36 0  45 2 2
+contact 27 45 0  -45 -2 -2
+contact 2 11 0  -13 3 -3
+contact 5 14 0  13 -3 3
+contact 18 9 0  -5 1 1
+contact 27 12 0  5 -1 -1
+
+chart cap_far_D_m2
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 7/8 -5/8 1 0 1 0 0 1/4 -1/32 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 5/8 -1/4 1 0 1 0 0 -9/32 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 1 51/128 -27/128 2 0 0 1 0
+quaternion 2 3 0 3/32 1 0 0 0 0 3/32 3/32 1 0 0 0 1 9/32 -21/128 2 0 0 1 0
+quaternion 3 3 -3/32 -3/32 1 0 0 0 0 0 3/32 1 0 0 0 1 -57/128 9/32 2 0 0 1 0
+parameter view w1 1 -1/16 0 1 0 1 0 0
+parameter view w2 1 1/16 0 1 1 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 1 0
+parameter quaternion a2 1 -3/32 0 1 0 0 0 0
+parameter quaternion a3 1 3/32 0 1 0 0 0 1
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 23 23 0  27 2 -1
+contact 26 26 0  -27 -2 1
+
+chart cap_far_D_p3
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 7/8 -5/8 1 0 1 0 0 1/4 -1/32 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 5/8 -1/4 1 0 1 0 0 -9/32 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 -3/32 0 1 0 0 0 0 51/128 -27/128 2 0 0 1 0
+quaternion 2 3 3/32 3/32 1 0 0 0 0 0 -3/32 1 0 0 0 1 9/32 -21/128 2 0 0 1 0
+quaternion 3 3 0 3/32 1 0 0 0 0 3/32 3/32 1 0 0 0 1 -57/128 9/32 2 0 0 1 0
+parameter view w1 1 -1/16 0 1 0 1 0 0
+parameter view w2 1 1/16 0 1 1 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 1 0
+parameter quaternion a2 1 3/32 0 1 0 0 0 1
+parameter quaternion a3 1 3/32 0 1 0 0 0 0
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 36 36 0  11 1 1
+contact 45 45 0  -11 -1 -1
+contact 2 2 0  1 1 -1
+contact 5 5 0  -1 -1 1
+contact 36 9 0  -3 1 1
+contact 45 12 0  3 -1 -1
+
+chart cap_far_D_m3
+view 0 2 17/2 -9/2 0 0 0 0 0 -17/32 9/32 1 1 1 0 0
+view 1 3 6 -7/2 0 0 0 0 0 7/8 -5/8 1 0 1 0 0 1/4 -1/32 1 1 1 0 0
+view 2 3 -19/2 6 0 0 0 0 0 5/8 -1/4 1 0 1 0 0 -9/32 1/4 1 1 1 0 0
+quaternion 0 1 1 0 0 0 0 0 0
+quaternion 1 2 3/32 0 1 0 0 0 0 51/128 -27/128 2 0 0 1 0
+quaternion 2 3 -3/32 -3/32 1 0 0 0 0 0 -3/32 1 0 0 0 1 9/32 -21/128 2 0 0 1 0
+quaternion 3 3 0 -3/32 1 0 0 0 0 3/32 3/32 1 0 0 0 1 -57/128 9/32 2 0 0 1 0
+parameter view w1 1 -1/16 0 1 0 1 0 0
+parameter view w2 1 1/16 0 1 1 1 0 0
+parameter quaternion a1 1 3/64 0 2 0 0 1 0
+parameter quaternion a2 1 3/32 0 1 0 0 0 1
+parameter quaternion a3 1 -3/32 0 1 0 0 0 0
+root 0 5/16 0 1 0 1 -1 1 -1 1
+leaf 0 0
+contact 41 41 0  2 1 -2
+contact 44 44 0  -2 -1 2
+contact 23 23 0  29 1 -1
+contact 26 26 0  -29 -1 1
+contact 18 36 0  181 8 8
+contact 27 45 0  -181 -8 -8
+contact 23 2 0  142 8 -8
+contact 26 5 0  -142 -8 8
+contact 0 21 0  -6 3 9
+contact 3 24 0  6 -3 -9

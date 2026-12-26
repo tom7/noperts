@@ -6,6 +6,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "base/logging.h"
@@ -85,6 +86,9 @@ struct Writer {
       Vector(v);
       Append("\n");
     }
+    Append("factors {} {} {}\n", charts.lean_form.view_factor,
+           charts.lean_form.quaternion_factor,
+           charts.lean_form.quaternion_has_view_scale ? 1 : 0);
   }
 
   void Tree(const FieldChart &chart, const FieldTree &tree) {
@@ -287,6 +291,14 @@ struct Parser {
       v = Vector();
       End();
     }
+    static constexpr int MAX_FACTOR = 1000;
+    Begin("factors");
+    charts.lean_form.view_factor = Index(MAX_FACTOR + 1);
+    charts.lean_form.quaternion_factor = Index(MAX_FACTOR + 1);
+    charts.lean_form.quaternion_has_view_scale = Index(2) == 1;
+    CHECK(charts.lean_form.view_factor > 0 &&
+          charts.lean_form.quaternion_factor > 0);
+    End();
   }
 
   FieldTree Tree(const FieldChart &chart) {
