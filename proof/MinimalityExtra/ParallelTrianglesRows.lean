@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.ParallelTrianglesBox
+public import MinimalityExtra.ParallelTrianglesPassages
 
 /-!
 # Two parallel triangles and a tip: all necessary conditions from views with one hill
@@ -10,6 +10,7 @@ All coordinates of a direction `α a + β b + γ c` are scaled so that `α + β 
 
 - `quad_row`: directions with an outline of four vertices `a`, `b`, `H - m a`, `c`. If there is no view with one hill, then `a` is the highest of `a`, `b`, `c`.
 - `corner_row`: directions with the outline `0`, `a`, `H - m c`, `H - m a`, `c`, close to the direction where `b` and `H - m c` are at the same place.
+- `equal_products`, `order_of_not_isRupert`: the first necessary conditions.
 - `Rows`: all the conditions together. They hold for every solid that is not Rupert (`rows_of_not_isRupert`).
 -/
 
@@ -23,6 +24,50 @@ namespace MinimalityExtra.ParallelTriangles
 open MinimalityExtra.LexView (LexPos3 hasInwardMotion_of_lexView)
 
 variable {a b c : ℝ³} {h₀ h₁ h₂ m t : ℝ}
+
+/-! ## Reversal, equal products, and the order of the lengths -/
+
+theorem solid_reverse (a b c : ℝ³) (h₀ h₁ h₂ m : ℝ) : solid c b a h₂ h₁ h₀ m = solid a b c h₀ h₁ h₂ m := by
+  rw [solid_rotate a c b, ← solid_swap, solid_rotate, solid_rotate]
+
+/-- **No one hill: the products are equal and not positive, and `m ≥ 1 / 2`.** -/
+theorem equal_products (hdet : det3 a b c ≠ 0) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (h0' : h₀ < 1) (h1' : h₁ < 1) (h2' : h₂ < 1)
+    (hN : ¬ IsRupert (solid a b c h₀ h₁ h₂ m)) :
+    1 / 2 ≤ m ∧ ∃ t : ℝ, 0 ≤ t ∧ ⟪a, b⟫ = -t ∧ ⟪b, c⟫ = -t ∧ ⟪a, c⟫ = -t := by
+  have M : ∀ {a b c : ℝ³}, det3 a b c ≠ 0 → Minimality.det3 a b c ≠ 0 := fun h h' => h (by simp only [Minimality.det3_expand] at h'; simp only [det3]; linarith)
+  have hm2 : 1 / 2 ≤ m := by by_contra! h; exact hN (isRupert_of_small hdet hm h h0 h1 h2)
+  have A : ∀ {a b c : ℝ³} {h₀ h₁ h₂ : ℝ}, det3 a b c ≠ 0 → m < h₀ → m < h₁ → m < h₂ → h₀ < 1 → h₂ < 1 → ¬ IsRupert (solid a b c h₀ h₁ h₂ m) → ⟪a, b⟫ ≤ 0 := by
+    intro a b c h₀ h₁ h₂ hd h0 h1 h2 h0' h2' hN
+    by_contra! h
+    exact hN (isLocallyRupert_of_acute (M hd) hm h0 h1 h2 h0' h2' (by linarith) h).isRupert
+  have hbc := det3_rotate hdet
+  have hca := det3_rotate hbc
+  have N1 : ¬ IsRupert (solid b c a h₁ h₂ h₀ m) := by rwa [solid_rotate]
+  have N2 : ¬ IsRupert (solid c a b h₂ h₀ h₁ m) := by rwa [solid_rotate, solid_rotate]
+  have a1 := A hdet h0 h1 h2 h0' h2' hN
+  have a2 := A hbc h1 h2 h0 h1' h0' N1
+  have a3 := A hca h2 h0 h1 h2' h1' N2
+  have B : ∀ {a b c : ℝ³} {h₀ h₁ h₂ : ℝ}, det3 a b c ≠ 0 → m < h₀ → m < h₁ → m < h₂ → ⟪a, b⟫ ≤ 0 → ¬ IsRupert (solid a b c h₀ h₁ h₂ m) →
+      ⟪b, c⟫ ≤ ⟪a, c⟫ := by
+    intro a b c h₀ h₁ h₂ hd h0 h1 h2 hp hN
+    by_contra! h
+    have ha : 0 < ⟪a, a⟫ := real_inner_self_pos.2 fun h => hd (by rw [h]; simp [det3])
+    refine hN (isLocallyRupert_of_not_perp (M hd) hm h0 h1 h2 (by linarith) (by rw [inner_sub_right]; linarith) ?_).isRupert
+    rw [inner_sub_right, real_inner_comm, real_inner_comm b c]; linarith
+  have s1 := real_inner_comm a b
+  have s2 := real_inner_comm b c
+  have s3 := real_inner_comm a c
+  have b1 := B hdet h0 h1 h2 a1 hN
+  have b2 := B hbc h1 h2 h0 a2 N1
+  have b3 := B hca h2 h0 h1 a3 N2
+  exact ⟨hm2, -⟪a, b⟫, by linarith, by linarith, by linarith, by linarith⟩
+
+/-- Without a passage by a reflection, the longer vector has the smaller coefficient. -/
+theorem order_of_not_isRupert (hdet : det3 a b c ≠ 0) (hc : ⟪a, c⟫ = ⟪b, c⟫) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂)
+    (h0' : h₀ < 1) (h2' : h₂ < 1) (hN : ¬ IsRupert (solid a b c h₀ h₁ h₂ m)) (hab : ‖a‖ ≤ ‖b‖) (hne : ‖a‖ ≠ ‖b‖ ∨ h₀ ≠ h₁) :
+    (h₀ + h₁ - m) * (‖b‖ ^ 2 - ‖a‖ ^ 2) < (h₀ - h₁) * ‖b - a‖ ^ 2 := by
+  by_contra! h
+  exact hN (isRupert_of_reflection hdet hc hab hm h0 h1 h2 h0' h2' h hne)
 
 /-! ## An outline with four vertices -/
 
@@ -366,12 +411,6 @@ structure Rows (h₀ h₁ h₂ m t W₀ W₁ W₂ : ℝ) : Prop where
   r201 : OrderedRows h₂ h₀ h₁ m t W₂ W₀ W₁
   r210 : OrderedRows h₂ h₁ h₀ m t W₂ W₁ W₀
 
-theorem Rows.swap {W₀ W₁ W₂ : ℝ} (H : Rows h₀ h₁ h₂ m t W₀ W₁ W₂) : Rows h₁ h₀ h₂ m t W₁ W₀ W₂ :=
-  ⟨H.hm, H.l1, H.l0, H.l2, H.u1, H.u0, H.u2, by linarith [H.hR], H.ht, H.w1, H.w0, H.w2, H.r102, H.r120, H.r012, H.r021, H.r210, H.r201⟩
-
-theorem Rows.rotate {W₀ W₁ W₂ : ℝ} (H : Rows h₀ h₁ h₂ m t W₀ W₁ W₂) : Rows h₁ h₂ h₀ m t W₁ W₂ W₀ :=
-  ⟨H.hm, H.l1, H.l2, H.l0, H.u1, H.u2, H.u0, by linarith [H.hR], H.ht, H.w1, H.w2, H.w0, H.r120, H.r102, H.r210, H.r201, H.r012, H.r021⟩
-
 /-- The first row gives the outline that the second one needs. -/
 theorem tie_row (hdet : det3 a b c ≠ 0) (hm : 1 / 2 ≤ m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (h0' : h₀ < 1) (h1' : h₁ < 1) (h2' : h₂ < 1) (ht : 0 ≤ t)
     (hab : ⟪a, b⟫ = -t) (hbc : ⟪b, c⟫ = -t) (hac : ⟪a, c⟫ = -t) (hN : ¬ IsLocallyRupert (solid a b c h₀ h₁ h₂ m)) :
@@ -420,16 +459,16 @@ theorem orderedRows_of_not_isRupert (hdet : det3 a b c ≠ 0) (hm : 1 / 2 ≤ m)
     rw [show h₀ + h₂ + h₁ - m - 1 = h₀ + h₁ + h₂ - m - 1 by ring] at this
     linarith
   · have hlt : ‖a‖ < ‖b‖ := lt_of_pow_lt_pow_left₀ 2 (norm_nonneg _) (by linarith)
-    have := order_of_not_isRupert hdet hc (by linarith) h0 h1 h2 h0' h2' (by linarith) hN hlt.le (.inl hlt.ne)
+    have := order_of_not_isRupert hdet hc (by linarith) h0 h1 h2 h0' h2' hN hlt.le (.inl hlt.ne)
     rw [hba] at this; linarith
   · by_contra hne
     have he : ‖a‖ = ‖b‖ := (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).1 (by linarith)
     have n0 : 0 < ‖b - a‖ ^ 2 := by rw [hba]; linarith
     rcases lt_or_gt_of_ne hne with h | h
-    · have := order_of_not_isRupert hdet hc (by linarith) h0 h1 h2 h0' h2' (by linarith) hN he.le (.inr hne)
+    · have := order_of_not_isRupert hdet hc (by linarith) h0 h1 h2 h0' h2' hN he.le (.inr hne)
       rw [he] at this
       linarith [mul_pos (sub_pos.2 h) n0]
-    · have := order_of_not_isRupert (det3_swap hdet) hc.symm (by linarith) h1 h0 h2 h1' h2' (by linarith) (by rwa [solid_swap]) he.ge (.inr (Ne.symm hne))
+    · have := order_of_not_isRupert (det3_swap hdet) hc.symm (by linarith) h1 h0 h2 h1' h2' (by rwa [solid_swap]) he.ge (.inr (Ne.symm hne))
       rw [he, norm_sub_rev] at this
       linarith [mul_pos (sub_pos.2 h) n0]
 
@@ -437,7 +476,7 @@ theorem orderedRows_of_not_isRupert (hdet : det3 a b c ≠ 0) (hm : 1 / 2 ≤ m)
 theorem rows_of_not_isRupert (hdet : det3 a b c ≠ 0) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (h0' : h₀ < 1) (h1' : h₁ < 1) (h2' : h₂ < 1)
     (hR : 1 + m < h₀ + h₁ + h₂) (hN : ¬ IsRupert (solid a b c h₀ h₁ h₂ m)) :
     ∃ t : ℝ, ⟪a, b⟫ = -t ∧ ⟪b, c⟫ = -t ∧ ⟪a, c⟫ = -t ∧ Rows h₀ h₁ h₂ m t (‖a‖ ^ 2 + t) (‖b‖ ^ 2 + t) (‖c‖ ^ 2 + t) := by
-  obtain ⟨hm2, t, ht, hab, hbc, hac⟩ := equal_products hdet hm h0 h1 h2 h0' h1' h2' (by linarith) hN
+  obtain ⟨hm2, t, ht, hab, hbc, hac⟩ := equal_products hdet hm h0 h1 h2 h0' h1' h2' hN
   have ba : ⟪b, a⟫ = -t := by rw [real_inner_comm, hab]
   have ca : ⟪c, a⟫ = -t := by rw [real_inner_comm, hac]
   have cb : ⟪c, b⟫ = -t := by rw [real_inner_comm, hbc]

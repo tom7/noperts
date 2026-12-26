@@ -265,7 +265,7 @@ theorem isRupert_of_reflection_aux (hdet : det3 a b c ≠ 0) (hc : ⟪a, c⟫ = 
 
 /-- **The reflection that fixes `0` and `c`**, for all `m`. If `m < 1 / 2`, then there is a triangular shadow. -/
 theorem isRupert_of_reflection (hdet : det3 a b c ≠ 0) (hc : ⟪a, c⟫ = ⟪b, c⟫) (hab : ‖a‖ ≤ ‖b‖) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂)
-    (h0' : h₀ < 1) (h2' : h₂ < 1) (hR : 1 < h₀ + h₁ + h₂ - m) (hD : (h₀ - h₁) * ‖b - a‖ ^ 2 ≤ (h₀ + h₁ - m) * (‖b‖ ^ 2 - ‖a‖ ^ 2))
+    (h0' : h₀ < 1) (h2' : h₂ < 1) (hD : (h₀ - h₁) * ‖b - a‖ ^ 2 ≤ (h₀ + h₁ - m) * (‖b‖ ^ 2 - ‖a‖ ^ 2))
     (hne : ‖a‖ ≠ ‖b‖ ∨ h₀ ≠ h₁) : IsRupert (solid a b c h₀ h₁ h₂ m) := by
   rcases lt_or_ge m (1 / 2) with h | h
   · exact isRupert_of_small hdet hm h h0 h1 h2

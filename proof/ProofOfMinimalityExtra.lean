@@ -171,8 +171,8 @@ public import MinimalityExtra.LeverAlongAnEdge
 public import MinimalityExtra.FoldedRoof
 public import MinimalityExtra.ReciprocalViews
 public import MinimalityExtra.LeverInAnyDirection
+public import MinimalityExtra.TwoFacesAtAPole
 public import MinimalityExtra.EdgeToTheCap
-public import MinimalityExtra.ParallelTrianglesBox
 public import MinimalityExtra.ParallelTrianglesSlideCloses
 public import MinimalityExtra.FreePentagon
 public import MinimalityExtra.ParallelTrianglesProducts
@@ -181,6 +181,7 @@ public import MinimalityExtra.DistortedTriangle
 public import MinimalityExtra.TipChordPassage
 public import MinimalityExtra.ContactScreen
 public import MinimalityExtra.HubInFront
+public import MinimalityExtra.TwoLargeCaps
 public import MinimalityExtra.TiltedRoof
 public import MinimalityExtra.LevelOnAPath
 public import MinimalityExtra.TiltedRoofCorner
@@ -2367,28 +2368,20 @@ theorem MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric : Mini
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeToTheCapIsLocallyRupert
 
 theorem MinimalityExtra.twoParallelTrianglesReflectionIsRupert : MinimalityExtra.TwoParallelTrianglesReflectionIsRupert :=
-  fun p _ _ hli hm h h0 h2 hR hc hab hne hD => MinimalityExtra.ParallelTriangles.isRupert_of_reflection
-    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hc hab hm (h 0) (h 1) (h 2) h0 h2 (by linarith) hD hne
+  fun p _ _ hli hm h h0 h2 hc hab hne hD => MinimalityExtra.ParallelTriangles.isRupert_of_reflection
+    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hc hab hm (h 0) (h 1) (h 2) h0 h2 hD hne
 
 theorem MinimalityExtra.twoParallelTrianglesNopertHasEqualProducts : MinimalityExtra.TwoParallelTrianglesNopertHasEqualProducts := by
-  intro p h m hli hm hh hR hN
+  intro p h m hli hm hh hN
   obtain ⟨h1, t, ht, h2, h3, h4⟩ := MinimalityExtra.ParallelTriangles.equal_products
-    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hm (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 1).2 (hh 2).2 (by linarith) hN
+    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hm (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 1).2 (hh 2).2 hN
   exact ⟨h1, by linarith, by linarith, by linarith⟩
-
-theorem MinimalityExtra.twoParallelTrianglesNearSeptopertAreRupertOrSymmetric : MinimalityExtra.TwoParallelTrianglesNearSeptopertAreRupertOrSymmetric :=
-  fun p _ _ hli h z hN => MinimalityExtra.ParallelTriangles.box
-    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) (h 0).1 (h 1).1 (h 2).1 (h 0).2 (h 1).2 (h 2).2
-    (z 0).1 (z 1).1 (z 2).1 (z 0).2 (z 1).2 (z 2).2 hN
 
 /-- info: 'MinimalityExtra.twoParallelTrianglesReflectionIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesReflectionIsRupert
 
 /-- info: 'MinimalityExtra.twoParallelTrianglesNopertHasEqualProducts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesNopertHasEqualProducts
-
-/-- info: 'MinimalityExtra.twoParallelTrianglesNearSeptopertAreRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesNearSeptopertAreRupertOrSymmetric
 
 theorem MinimalityExtra.twoParallelTrianglesNopertInequalities : MinimalityExtra.TwoParallelTrianglesNopertInequalities := by
   intro p h m t hli hm hh hR ht hN i j k hij hjk hik
@@ -2420,7 +2413,7 @@ theorem MinimalityExtra.freePentagonIsLocallyRupert : MinimalityExtra.FreePentag
 theorem MinimalityExtra.twoParallelTrianglesNopertHasTipAboveCenter : MinimalityExtra.TwoParallelTrianglesNopertHasTipAboveCenter := by
   intro p h m hli hm hh hR hN
   have hd := MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)
-  obtain ⟨h1, t, ht, h2, h3, h4⟩ := MinimalityExtra.ParallelTriangles.equal_products hd hm (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 1).2 (hh 2).2 (by linarith) hN
+  obtain ⟨h1, t, ht, h2, h3, h4⟩ := MinimalityExtra.ParallelTriangles.equal_products hd hm (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 1).2 (hh 2).2 hN
   obtain ⟨e1, e2⟩ := MinimalityExtra.ParallelTriangles.weights_eq hd h2 h3 h4 ht h1 (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 2).2 hR fun h => hN h.isRupert
   replace h2 : inner ℝ (p 0) (p 1) = -t := h2
   replace h3 : inner ℝ (p 1) (p 2) = -t := h3
@@ -2444,7 +2437,7 @@ theorem MinimalityExtra.twoParallelTrianglesNopertHasTipAboveCenter : Minimality
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesNopertHasTipAboveCenter
 
 theorem MinimalityExtra.twoParallelTrianglesAreRupertOrSymmetric : MinimalityExtra.TwoParallelTrianglesAreRupertOrSymmetric :=
-  fun p _ _ hli hm h hR hN => MinimalityExtra.ParallelTriangles.symmetric_of_not_isRupert'
+  fun p _ _ hli hm h hR hN => MinimalityExtra.ParallelTriangles.symmetric_of_not_isRupert
     (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hm (h 0).1 (h 1).1 (h 2).1 (h 0).2 (h 1).2 (h 2).2 hR hN
 
 /-- info: 'MinimalityExtra.twoParallelTrianglesNopertInequalities' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -2624,3 +2617,23 @@ theorem MinimalityExtra.tipAndTwoTrianglesOfDifferentLengthsAreRupert : Minimali
 
 /-- info: 'MinimalityExtra.nearlyFlatTiltedRoofIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nearlyFlatTiltedRoofIsLocallyRupert
+
+-- A tetrahedron with three caps: Two of the caps must be large, and views along an outer face.
+/-- info: 'MinimalityExtra.tricappedNopertsHaveTwoLargeCaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedNopertsHaveTwoLargeCaps
+
+/-- info: 'MinimalityExtra.tricappedWithHubNearOuterFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithHubNearOuterFacesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.viewAlongAnOuterFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewAlongAnOuterFaceIsLocallyRupert
+
+-- Two faces at a pole: a quadrilateral and a pentagon.
+/-- info: 'MinimalityExtra.twoFacesAtAPoleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoFacesAtAPoleIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoFacesAtAPoleWithAnIntervalIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoFacesAtAPoleWithAnIntervalIsLocallyRupert
+
+/-- info: 'MinimalityExtra.boxOfPentagonalBipyramidsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.boxOfPentagonalBipyramidsIsLocallyRupert

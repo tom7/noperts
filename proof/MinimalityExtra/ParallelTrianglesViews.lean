@@ -219,7 +219,7 @@ theorem chords_outline (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h
           ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, hm, h0, h1, hm2, hs])).trans_eq (AffineFamily.det_tilt a b c _ _ _ _ _ _ _ _ _).symm)
     · exact absurd h (hne 2)
 
-theorem not_perp_aux (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (h2' : h₂ < 1) (hs : 1 < h₀ + h₁)
+theorem not_perp_aux (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (hs : 1 < h₀ + h₁)
     (hA : 0 < ⟪a, a - b⟫) (hC : ⟪c, a - b⟫ < 0) : IsLocallyRupert (solid a b c h₀ h₁ h₂ m) := by
   have e1 := mul_pos hm hA
   have e2 := mul_pos hm (neg_pos.2 hC)
@@ -240,12 +240,12 @@ theorem not_perp_aux (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h�
     · exact .inr (L0 (lt_of_lt_of_eq (by linarith) (inner_coord a b c _ _ _ _ _ _ _).symm))
 
 /-- **Two parallel chords and one hill.** Look nearly along `a - b`. The outline is `0`, `a`, `H - m c`, `H - m a`, `c`, and one of the neighbors `a`, `H - m c` is the only peak. -/
-theorem isLocallyRupert_of_not_perp (hD : Minimality.det3 a b c ≠ 0) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (h2' : h₂ < 1) (hs : 1 < h₀ + h₁)
+theorem isLocallyRupert_of_not_perp (hD : Minimality.det3 a b c ≠ 0) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (hs : 1 < h₀ + h₁)
     (hA : 0 < ⟪a, a - b⟫) (hC : ⟪c, a - b⟫ < 0) : IsLocallyRupert (solid a b c h₀ h₁ h₂ m) := by
   rcases lt_or_gt_of_ne hD with h | h
   · have e : ∀ u v : ℝ³, ⟪-u, -v - -b⟫ = ⟪u, v - b⟫ := fun u v => by rw [show -v - -b = -(v - b) by abel, inner_neg_neg]
-    exact isLocallyRupert_of_neg (not_perp_aux (by rw [det_neg]; linarith) hm h0 h1 h2 h2' hs (by rwa [e]) (by rwa [e]))
-  · exact not_perp_aux h hm h0 h1 h2 h2' hs hA hC
+    exact isLocallyRupert_of_neg (not_perp_aux (by rw [det_neg]; linarith) hm h0 h1 h2 hs (by rwa [e]) (by rwa [e]))
+  · exact not_perp_aux h hm h0 h1 h2 hs hA hC
 
 /-! ## A tie of two depths -/
 

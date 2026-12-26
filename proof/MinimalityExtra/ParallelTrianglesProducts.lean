@@ -11,7 +11,7 @@ The solid is `ParallelTriangles.solid a b c h₀ h₁ h₂ m`. The three product
 - `weight_le`, `weights_eq`: if there is no locally Rupert passage, then `h₀ W₀ = h₁ W₁ = h₂ W₂`. So the tip, and the centers `h₀ a + h₁ b + h₂ c` of the similarity, are on the line through the orthocenter of the first triangle
 that is perpendicular to the planes of the two triangles.
 - `chordTest`: then the passage along the longest chord works if the least `hᵢ - m` is at least `24 / 100`. No cover with boxes is needed.
-- `symmetric_of_not_isRupert'`: the uniqueness theorem.
+- `symmetric_of_not_isRupert`: the uniqueness theorem.
 -/
 
 @[expose] public section
@@ -222,7 +222,7 @@ theorem chordTest {W₀ W₁ W₂ : ℝ} (H : Rows h₀ h₁ h₂ m t W₀ W₁ 
 
 /-! ## Uniqueness -/
 
-theorem symmetric_of_ordered' (hdet : det3 a b c ≠ 0) (hm : 0 < m) (l0 : m < h₀) (l1 : m < h₁) (l2 : m < h₂)
+theorem symmetric_of_ordered (hdet : det3 a b c ≠ 0) (hm : 0 < m) (l0 : m < h₀) (l1 : m < h₁) (l2 : m < h₂)
     (u0 : h₀ < 1) (u1 : h₁ < 1) (u2 : h₂ < 1) (hR : 1 + m < h₀ + h₁ + h₂) (h12 : h₁ ≤ h₂) (h20 : h₂ ≤ h₀) (hN : ¬ IsRupert (solid a b c h₀ h₁ h₂ m)) :
     (h₀ = h₁ ∧ h₁ = h₂) ∧ (‖a‖ = ‖b‖ ∧ ‖b‖ = ‖c‖) ∧ ⟪a, b⟫ = ⟪b, c⟫ ∧ ⟪b, c⟫ = ⟪a, c⟫ := by
   obtain ⟨t, hab, hbc, hac, H⟩ := rows_of_not_isRupert hdet hm l0 l1 l2 u0 u1 u2 hR hN
@@ -240,7 +240,7 @@ theorem symmetric_of_ordered' (hdet : det3 a b c ≠ 0) (hm : 0 < m) (l0 : m < h
     · exact isRupert_of_chordTest hdet hab hbc hac H h (chordTest H e1 e2 h12 h20 hs)
 
 /-- **Uniqueness of the family of the Septopert among the solids with two parallel triangles and a tip.** -/
-theorem symmetric_of_not_isRupert' (hdet : det3 a b c ≠ 0) (hm : 0 < m) (l0 : m < h₀) (l1 : m < h₁) (l2 : m < h₂)
+theorem symmetric_of_not_isRupert (hdet : det3 a b c ≠ 0) (hm : 0 < m) (l0 : m < h₀) (l1 : m < h₁) (l2 : m < h₂)
     (u0 : h₀ < 1) (u1 : h₁ < 1) (u2 : h₂ < 1) (hR : 1 + m < h₀ + h₁ + h₂) (hN : ¬ IsRupert (solid a b c h₀ h₁ h₂ m)) :
     (h₀ = h₁ ∧ h₁ = h₂) ∧ (‖a‖ = ‖b‖ ∧ ‖b‖ = ‖c‖) ∧ ⟪a, b⟫ = ⟪b, c⟫ ∧ ⟪b, c⟫ = ⟪a, c⟫ := by
   have d1 := det3_rotate hdet
@@ -252,7 +252,7 @@ theorem symmetric_of_not_isRupert' (hdet : det3 a b c ≠ 0) (hm : 0 < m) (l0 : 
   have s3 := real_inner_comm a c
   have fin : ∀ {x y z : ℝ³} {f g k : ℝ}, det3 x y z ≠ 0 → m < f → m < g → m < k → f < 1 → g < 1 → k < 1 → 1 + m < f + g + k → g ≤ k → k ≤ f → ¬ IsRupert (solid x y z f g k m) →
       (f = g ∧ g = k) ∧ (‖x‖ = ‖y‖ ∧ ‖y‖ = ‖z‖) ∧ ⟪x, y⟫ = ⟪y, z⟫ ∧ ⟪y, z⟫ = ⟪x, z⟫ :=
-    fun d a1 a2 a3 b1 b2 b3 r o1 o2 n => symmetric_of_ordered' d hm a1 a2 a3 b1 b2 b3 r o1 o2 n
+    fun d a1 a2 a3 b1 b2 b3 r o1 o2 n => symmetric_of_ordered d hm a1 a2 a3 b1 b2 b3 r o1 o2 n
   rcases le_total h₀ h₁ with k1 | k1 <;> rcases le_total h₁ h₂ with k2 | k2
   · obtain ⟨⟨e1, e2⟩, ⟨e3, e4⟩, e5, e6⟩ := fin d2 l2 l0 l1 u2 u0 u1 (by linarith) k1 k2 n2
     exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, by linarith, by linarith⟩

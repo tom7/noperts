@@ -835,7 +835,7 @@ theorem symmetric_of_matrix (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (hli
     simp only [solid, ParallelTriangles.solid']
     rw [show q j i - (q j i - q i i) = q i i by ring, show q i j - (q j i - q i i) = q j j by linarith, show q i k - (q j i - q i i) = q k k by linarith, e0, e1, e2]
   rw [E] at hN
-  obtain ⟨⟨r1, r2⟩, r3⟩ := ParallelTriangles.symmetric_of_not_isRupert' hdet (by linarith) (by linarith) (by linarith) (by linarith) b3 b2 b1 (by linarith) hN
+  obtain ⟨⟨r1, r2⟩, r3⟩ := ParallelTriangles.symmetric_of_not_isRupert hdet (by linarith) (by linarith) (by linarith) (by linarith) b3 b2 b1 (by linarith) hN
   refine ⟨⟨q i j, q i i, fun l m => ?_⟩, r3⟩
   rcases cases_eq hij hjk hik l with rfl | rfl | rfl <;> rcases cases_eq hij hjk hik m with rfl | rfl | rfl <;>
     simp only [hij, hjk, hik, hij.symm, hjk.symm, hik.symm, ite_true, ite_false] <;> linarith
