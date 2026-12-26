@@ -4,9 +4,8 @@ import SeptopertM18.PackedSolutionTree
 
 /-!
 Native executable that checks the far trees of the SeptopertM18 and, if they are all valid, constructs a proof of
-`FarTablesValid (1 / 200)`. By `MinimalityExtra.OnlyLocalM18.shadowFits_septopertM18_of_farTables` (a Lean proof) this
-gives `ShadowFitsOnlyNearSymmetry (septopertM18Pulled 0) (1 / 100)`: The solid fits into itself, even with contact, only near
-its trivial poses. (That theorem is not imported here, so that this program does not have to link `MinimalityExtra`.)
+`FarTablesValid (1 / 200)`: The solid fits into itself, even with contact, only near its trivial poses.
+(`CompactSeptopertM18.fits_trivial` says more, and needs no program.)
 
 Usage:
   checkSeptopertM18Far <chart directory>

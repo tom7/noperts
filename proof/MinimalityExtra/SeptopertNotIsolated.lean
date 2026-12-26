@@ -9,8 +9,8 @@ public import Pipeline.Similar
 
 Move the small triangle of the Septopert along the axis, by a small amount. The solid keeps its symmetry, the right
 angles at the apex and the ratio one half of the sides of the two triangles. So by the description of the noperts near
-the Septopert (`NopertsNearSeptopert`, a hypothesis here, proved from three checked tables in
-`NearSeptopertOfTables.lean`) it is a nopert. It is not similar to the Septopert, since the distance from the apex to
+the Septopert (`NopertsNearSeptopert`, a hypothesis here, proved in
+`CompactSeptopert/Family.lean`) it is a nopert. It is not similar to the Septopert, since the distance from the apex to
 the small triangle has changed, and the large triangle has not.
 -/
 
