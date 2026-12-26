@@ -9580,4 +9580,90 @@ def BipyramidSeenAlongAFaceIsLocallyRupert : Prop :=
 
 end LevelSideInAFacePlane
 
+section TwoWalls
+
+open scoped RealInnerProductSpace
+
+/-- **A bipyramid with two walls.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. `U i` and `V i` are the outer normals of the faces at the side from `i` to `i + 1` of the pentagon, with the apex `5` and with the apex `6`.
+Look at the solid along the views `w r = r • (x 1 - x 5) - (x 2 - x 5)`. They are in the plane of the face `125` and turn about its normal. A face is visible if its normal has a positive product with the view, and hidden if the product is negative. Suppose that `0 < b < a < 1`, and:
+* At `w a`, the face `345` is seen from the side, and `346` is hidden. The faces `045` and `046` are visible.
+* At `w b`, the face `346` is seen from the side. The faces `016` and `046` are visible.
+* The plane of `1`, `5`, `6` separates `4` from `2` and `3`.
+* The determinant of the directions `5 → 3`, `5 → 1`, `4 → 6` or that of `5 → 3`, `6 → 1`, `4 → 6` has the same sign as the determinant of `5 → 2`, `5 → 1`, `5 → 6`.
+
+All this does not change if a linear bijection `A` is applied to the solid. The statement is about all these images, so about every choice of the lengths and angles: The image is locally Rupert, or the angle at the edge `15` between the face `125` and the plane `156` is less than 90 degrees.
+
+Why: Suppose that the image is not locally Rupert. Next to `w a` the outline is the quadrilateral `1 5 4 6`, and the diagonal `14` is in front, so `1` and `4` are at least as high as `5` and `6` there. Next to `w b` the outline is `1 5 3 6`, and now `56` is in front, so `5` is at least as high as `1` and `3`.
+Therefore the view `w t` that is perpendicular to the edge `15` has `b ≤ t ≤ a`. If the angle is not less than 90 degrees, then `6` is at least as high as `1` and `5` in this view, and the five inequalities and the condition on the determinants show that `3` is lower than `5`, or `t = b`.
+Now tilt the view a little to the hidden side of the face `125`, such that `1` is higher than `5`. The outline is `1 5 3 4 6` or `1 5 3 6` or `1 5 4 6`, with increasing heights from `5` to `1` to `6`. In the pentagon, `3` is lower than `5`. So there is one hill, whatever the height of `4` is.
+If `t = b` and `3` has the same height as `5`, one can choose the tilt such that `3` becomes lower than `5` or that the outline is a quadrilateral.
+
+An example is given by the points `(1, 0, 0)`, `(0, 2, 0)`, `(-1, 1, 1)`, `(-1, 0, 1)`, `(1, -1, 0)`, `(0, 0, 1)`, `(0, -1, -1)`, with `a = 1 / 3` and `b = 2 / 7`. There the angle is more than 90 degrees, so this solid is locally Rupert. -/
+def BipyramidWithTwoWallsHasAnAcuteAngle : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    let w := fun r : ℝ => r • (x 1 - x 5) - (x 2 - x 5)
+    0 < b → b < a → a < 1 →
+    ⟪U 3, w a⟫ = 0 → ⟪V 3, w a⟫ < 0 → 0 < ⟪U 4, w a⟫ → 0 < ⟪V 4, w a⟫ →
+    ⟪V 3, w b⟫ = 0 → 0 < ⟪V 0, w b⟫ → 0 < ⟪V 4, w b⟫ →
+    let o := det3 (x 2 - x 5) (x 1 - x 5) (x 6 - x 5)
+    det3 (x 4 - x 5) (x 1 - x 5) (x 6 - x 5) * o < 0 → 0 < det3 (x 3 - x 5) (x 1 - x 5) (x 6 - x 5) * o →
+    (0 < det3 (x 3 - x 5) (x 1 - x 5) (x 6 - x 4) * o ∨ 0 < det3 (x 3 - x 5) (x 1 - x 6) (x 6 - x 4) * o) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i)) ∨
+      0 < ⟪cross (A (x 2 - x 5)) (A (x 1 - x 5)), cross (A (x 6 - x 5)) (A (x 1 - x 5))⟫
+
+end TwoWalls
+
+section EdgeViewOfABipyramid
+
+open scoped RealInnerProductSpace
+
+/-- **The heights in the view along an edge of a bipyramid.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. `U i` and `V i` are the outer normals of the faces at the side from `i` to `i + 1` of the pentagon, with the apex `5` and with the apex `6`.
+A face is visible in a view if its normal has a positive product with the view, and hidden if the product is negative. Suppose that:
+* In the view `w = x 6 - x 3` along the edge `36`, the faces `015` and `125` are visible, and `045` is hidden. Then the outline next to this view is the pentagon `0 4 3 2 5`. (In the view `w` itself, `3` and `6` are the same point of the screen.)
+* In the view `x 2 - x 3` along the edge `23`, the faces `015` and `016` are visible, and `045` and `046` are hidden. Then the outline next to this view is the quadrilateral `0 5 2 6`.
+
+These conditions do not change if a linear bijection `A` is applied to the solid, and the statement is about all these images, so about every choice of the lengths and angles. The height of a vertex is its product with the view `w`. If the image is not locally Rupert, then:
+* `2` is higher than `3`.
+* If in the view `x 0 - x 4` the faces `125` and `126` are not hidden and the face `235` is not visible, then `0` is higher than `4`.
+* If this is the case, or if the plane of `0`, `2`, `3` separates `4` from `6` (this means that in the view `w` the diagonal `03` of the pentagon passes in front of the diagonal `24`), then the apex `5` is not higher than `0`, and not higher than `2`.
+
+Why: Next to the view `x 2 - x 3` the outline is the quadrilateral `0 5 2 6`. If this outline never has one hill, then its views have a nonnegative product with each direction `z` for which its four corners turn to the left in the projection along `z`, and a positive product if all four turns are strict.
+The direction `w` has this property: The turns at `6` and `2` are strict because `0` and `5` are behind the plane of the face `236`. The turns at `5` and `0` are strict because `0 4 3 2 5` is the outline next to `w`, and `2 5 0` and `5 0 3` are triangles of this pentagon.
+So the product of `w` and `x 2 - x 3` is positive, and `2` is higher than `3`. The view `x 0 - x 4` is a limit of views with the outline `0 5 2 6`, too, if the condition in the second item is true. So `0` is higher than `4`.
+Now suppose that `5` is higher than `0` or `2`. Tilt the view `w` a little, such that all heights are different. The outline `0 4 3 2 5` does not have one hill, so it has two peaks. `3` is not a peak, because it is lower than `2`, and `0` and `2` are not both peaks, because `5` is not lower than both.
+If `4` and `5` are the peaks, both are higher than `0` and `3`. But the diagonal `03` passes in front of the edge `45`, because this edge is on the hidden side of the solid. At the crossing, the point in front is higher, a contradiction.
+If `2` and `4` are the peaks, both are higher than `0` and `3`. Then `0` is not higher than `4`, and `03` does not pass in front of `24`.
+
+An example is given by the points `(-2, 3, 3)`, `(-1, 0, -1)`, `(0, 0, -1)`, `(3, -3, 0)`, `(1, 0, 3)`, `(0, 2, 1)`, `(-1, -1, -1)`. It satisfies all conditions, also both in the third item. There `5` is higher than `2`, so this solid is locally Rupert. -/
+def HeightsInTheViewAlongAnEdgeOfABipyramid : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    0 < ⟪U 0, x 6 - x 3⟫ → 0 < ⟪U 1, x 6 - x 3⟫ → ⟪U 4, x 6 - x 3⟫ < 0 →
+    0 < ⟪U 0, x 2 - x 3⟫ → 0 < ⟪V 0, x 2 - x 3⟫ → ⟪U 4, x 2 - x 3⟫ < 0 → ⟪V 4, x 2 - x 3⟫ < 0 →
+    let c := 0 ≤ ⟪U 1, x 0 - x 4⟫ ∧ 0 ≤ ⟪V 1, x 0 - x 4⟫ ∧ ⟪U 2, x 0 - x 4⟫ ≤ 0
+    let front := det3 (x 2 - x 0) (x 3 - x 0) (x 4 - x 0) * det3 (x 2 - x 0) (x 3 - x 0) (x 6 - x 0) < 0
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, ¬ IsLocallyRupert (Finset.univ.image fun i => A (x i)) →
+      let h := fun i => ⟪A (x 6) - A (x 3), A (x i)⟫
+      h 3 < h 2 ∧ (c → h 4 < h 0) ∧ (c ∨ front → h 5 ≤ h 0 ∧ h 5 ≤ h 2)
+
+/-- **Two products at an edge of a bipyramid.** This is the last part of `HeightsInTheViewAlongAnEdgeOfABipyramid` with other names of the vertices: The pentagon is `0 1 2 3 4`, the apexes are `5` and `6`, and the view is along the edge `26`. `U i` and `V i` are the outer normals of the faces at the side from `i` to `i + 1`, with the apex `5` and with the apex `6`.
+If an image of the solid under a linear bijection is not locally Rupert, then the direction from `6` to `2` has nonnegative products with the directions from `3` to `5` and from `0` to `5`.
+
+Why: The names `0, 1, 2, 3, 4` here are the names `0, 4, 3, 2, 1` there. The two products are the differences of the heights of `3` and `5`, and of `0` and `5`, in the view from `2` to `6`. -/
+def ProductsAtAnEdgeOfABipyramid : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    0 < ⟪U 4, x 6 - x 2⟫ → 0 < ⟪U 3, x 6 - x 2⟫ → ⟪U 0, x 6 - x 2⟫ < 0 →
+    0 < ⟪U 4, x 3 - x 2⟫ → 0 < ⟪V 4, x 3 - x 2⟫ → ⟪U 0, x 3 - x 2⟫ < 0 → ⟪V 0, x 3 - x 2⟫ < 0 →
+    (0 ≤ ⟪U 3, x 0 - x 1⟫ ∧ 0 ≤ ⟪V 3, x 0 - x 1⟫ ∧ ⟪U 2, x 0 - x 1⟫ ≤ 0) ∨
+      det3 (x 3 - x 0) (x 2 - x 0) (x 1 - x 0) * det3 (x 3 - x 0) (x 2 - x 0) (x 6 - x 0) < 0 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, ¬ IsLocallyRupert (Finset.univ.image fun i => A (x i)) →
+      0 ≤ ⟪A (x 2) - A (x 6), A (x 5) - A (x 3)⟫ ∧ 0 ≤ ⟪A (x 2) - A (x 6), A (x 5) - A (x 0)⟫
+
+end EdgeViewOfABipyramid
+
 end MinimalityExtra

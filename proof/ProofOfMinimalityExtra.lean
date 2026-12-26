@@ -175,6 +175,8 @@ public import MinimalityExtra.TripleOfOutlines
 public import MinimalityExtra.CrossingOnASegment
 public import MinimalityExtra.PlaneThroughTwoEdges
 public import MinimalityExtra.LevelSideInAFacePlane
+public import MinimalityExtra.TwoWalls
+public import MinimalityExtra.EdgeViewOfABipyramid
 public import MinimalityExtra.MirrorPlaneView
 public import MinimalityExtra.ClosingMoves
 public import MinimalityExtra.ClosingRotations
@@ -3342,3 +3344,26 @@ example : (∃ m, MinimalityExtra.IsOuterNormal MinimalityExtra.AcuteBase.exampl
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidSeenAlongAFaceIsLocallyRupert
 /-- info: 'MinimalityExtra.LevelSideInAFacePlane.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LevelSideInAFacePlane.ex_isLocallyRupert
+
+-- A bipyramid with two walls.
+example : MinimalityExtra.BipyramidWithTwoWallsHasAnAcuteAngle := MinimalityExtra.bipyramidWithTwoWallsHasAnAcuteAngle
+/-- info: 'MinimalityExtra.bipyramidWithTwoWallsHasAnAcuteAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoWallsHasAnAcuteAngle
+/-- info: 'MinimalityExtra.TwoWalls.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoWalls.ex_isLocallyRupert
+/-- info: 'MinimalityExtra.TwoWalls.lower_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoWalls.lower_example
+/-- info: 'MinimalityExtra.TwoWalls.Walls.between' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoWalls.Walls.between
+
+-- The view along an edge of a bipyramid.
+example : MinimalityExtra.HeightsInTheViewAlongAnEdgeOfABipyramid := MinimalityExtra.heightsInTheViewAlongAnEdgeOfABipyramid
+/-- info: 'MinimalityExtra.heightsInTheViewAlongAnEdgeOfABipyramid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsInTheViewAlongAnEdgeOfABipyramid
+example : MinimalityExtra.ProductsAtAnEdgeOfABipyramid := MinimalityExtra.productsAtAnEdgeOfABipyramid
+/-- info: 'MinimalityExtra.productsAtAnEdgeOfABipyramid' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.productsAtAnEdgeOfABipyramid
+/-- info: 'MinimalityExtra.EdgeViewOfABipyramid.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EdgeViewOfABipyramid.ex_isLocallyRupert
+/-- info: 'MinimalityExtra.EdgeViewOfABipyramid.ex_front' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EdgeViewOfABipyramid.ex_front
