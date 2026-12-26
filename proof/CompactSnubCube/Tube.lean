@@ -1,7 +1,6 @@
 module
 
 public import CompactSnubCube.Charts
-public import Compact.Leaf
 
 @[expose] public section
 
@@ -33,46 +32,19 @@ theorem noPassage_one (μ Q : ℝ) : NoPassage t μ Q 0 0 0 := by
 
 /-! ### How to use a chart -/
 
-theorem in_box {den : V5 ℕ} {lo hi : V5 ℤ} {x : V5 ℝ} (h0 : (lo.x0 : ℝ) ≤ den.x0 * x.x0 ∧ (den.x0 : ℝ) * x.x0 ≤ hi.x0) (h1 : (lo.x1 : ℝ) ≤ den.x1 * x.x1 ∧ (den.x1 : ℝ) * x.x1 ≤ hi.x1)
-    (h2 : (lo.x2 : ℝ) ≤ den.x2 * x.x2 ∧ (den.x2 : ℝ) * x.x2 ≤ hi.x2) (h3 : (lo.x3 : ℝ) ≤ den.x3 * x.x3 ∧ (den.x3 : ℝ) * x.x3 ≤ hi.x3)
-    (h4 : (lo.x4 : ℝ) ≤ den.x4 * x.x4 ∧ (den.x4 : ℝ) * x.x4 ≤ hi.x4) : In den lo hi x := by
-  intro i; fin_cases i <;> assumption
-
 /-- A chart with regions, where the values of the coordinates are given. -/
-theorem of_chart (ht : t ^ 3 = t ^ 2 + t + 1) {v0 r0 : ℕ} {m q a b : Mono} {d : List Mono} {S : Dims} {regs : List (List (List Mono))} {lo hi : V5 ℤ}
+theorem of_chart (ht : t ^ 3 = t ^ 2 + t + 1) {v0 r0 : ℕ} {m q a b d : List Mono} {S : Dims} {regs : List (List (List Mono))} {lo hi : V5 ℤ}
     (h : (chart v0 r0 m q a b d S regs).Ok lo hi) (x : V5 ℝ) {μ Q α β δ : ℝ} (hv : 0 < v0 ∧ 0 < r0 ∧ lo.x0 = 0 ∧ 0 < S.den.x0) (hs : 0 < x.x0) (hx : In S.den lo hi x)
-    (e : m.val x / v0 = μ ∧ q.val x / (3 * v0) = Q ∧ 3 * a.val x / r0 = α ∧ 3 * b.val x / r0 = β ∧ sumR d x / r0 = δ) : (∃ R ∈ regs, ∀ p ∈ R, 0 ≤ sumR p x) ∨ NoPassage t μ Q α β δ := by
+    (e : sumR m x / v0 = μ ∧ sumR q x / (3 * v0) = Q ∧ 3 * sumR a x / r0 = α ∧ 3 * sumR b x / r0 = β ∧ sumR d x / r0 = δ) : (∃ R ∈ regs, ∀ p ∈ R, 0 ≤ sumR p x) ∨ NoPassage t μ Q α β δ := by
   obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := e
   have hd : (0 : ℝ) < S.den.x0 := by exact_mod_cast hv.2.2.2
   exact chart_noPassage ht h hv.1 hv.2.1 hx (by rw [hv.2.2.1, Int.cast_zero]; exact mul_pos hd hs) hs
 
 /-- The same without regions. -/
-theorem of_chart' (ht : t ^ 3 = t ^ 2 + t + 1) {v0 r0 : ℕ} {m q a b : Mono} {d : List Mono} {S : Dims} {lo hi : V5 ℤ}
+theorem of_chart' (ht : t ^ 3 = t ^ 2 + t + 1) {v0 r0 : ℕ} {m q a b d : List Mono} {S : Dims} {lo hi : V5 ℤ}
     (h : (chart v0 r0 m q a b d S).Ok lo hi) (x : V5 ℝ) {μ Q α β δ : ℝ} (hv : 0 < v0 ∧ 0 < r0 ∧ lo.x0 = 0 ∧ 0 < S.den.x0) (hs : 0 < x.x0) (hx : In S.den lo hi x)
-    (e : m.val x / v0 = μ ∧ q.val x / (3 * v0) = Q ∧ 3 * a.val x / r0 = α ∧ 3 * b.val x / r0 = β ∧ sumR d x / r0 = δ) : NoPassage t μ Q α β δ :=
+    (e : sumR m x / v0 = μ ∧ sumR q x / (3 * v0) = Q ∧ 3 * sumR a x / r0 = α ∧ 3 * sumR b x / r0 = β ∧ sumR d x / r0 = δ) : NoPassage t μ Q α β δ :=
   (of_chart ht h x hv hs hx e).resolve_left (by simp)
-
-/-- The conditions for a point of a chart: numbers, the box, and the values of the coordinates. -/
-macro "chart_side" : tactic => `(tactic| first
-  | decide
-  | (show (0 : ℝ) < 16 * _; linarith)
-  | (refine in_box ?_ ?_ ?_ ?_ ?_ <;> push_cast <;> constructor <;> linarith)
-  | (simp only [Mono.val, sumR, mon, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; push_cast; refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> ring))
-
-/-! ### The largest coordinate -/
-
-/-- Some numbers are `r` times numbers in `[-1, 1]`, one of which is 1 or -1. -/
-theorem polar {ι : Type*} [Finite ι] [Nonempty ι] (A : ι → ℝ) {m : ℝ} (h : ∀ i, |A i| ≤ m) :
-    ∃ (r : ℝ) (c : ι → ℝ), 0 ≤ r ∧ r ≤ m ∧ (∀ i, A i = r * c i ∧ (-1 ≤ c i ∧ c i ≤ 1) ∧ (0 ≤ A i → 0 ≤ c i)) ∧ ∃ i, c i = 1 ∨ c i = -1 := by
-  obtain ⟨i, hi⟩ := Finite.exists_max fun i => |A i|
-  rcases (abs_nonneg (A i)).eq_or_lt with h0 | h0
-  · refine ⟨0, fun _ => 1, le_rfl, h0.trans_le (h i), fun j => ⟨?_, by norm_num, fun _ => zero_le_one⟩, i, .inl rfl⟩
-    rw [zero_mul]; exact abs_nonpos_iff.mp ((hi j).trans h0.ge)
-  · refine ⟨|A i|, fun j => A j / |A i|, h0.le, h i, fun j => ⟨by field_simp, abs_le.mp ?_, fun h => div_nonneg h h0.le⟩, i, ?_⟩
-    · rw [abs_div, abs_abs]; exact (div_le_one h0).mpr (hi j)
-    · rcases abs_cases (A i) with ⟨e, _⟩ | ⟨e, _⟩
-      · left; show A i / |A i| = 1; rw [e, div_self (by rw [← e]; exact h0.ne')]
-      · right; show A i / |A i| = -1; rw [e, div_neg, div_self (by intro h; simp [h] at h0)]
 
 /-! ### Case A: near the curve -/
 
