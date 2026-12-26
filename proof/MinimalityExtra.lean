@@ -8284,6 +8284,51 @@ def PiercingNumbersOfRightAngledSolidThatIsNotLocallyRupert : Prop :=
 
 end RightAngledTipBounds
 
+section RightAnglesAtTheTip
+
+open scoped RealInnerProductSpace
+
+/-- **The products of the edges at the tip are comparable.** The solid is as in `AltitudesAtTheTipOfSolidThatIsNotLocallyRupert`: an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`. Let `m₁` and `m₂` be outer normals of the faces `x 1`, `x 3`, `x 5`
+and `x 2`, `x 3`, `x 4`, and suppose that both have a positive product with the edge from the tip to `x 0`. Start with this edge and subtract `r` times the edge from the tip to `x 2`, as long as the products with `m₁` and `m₂` are not negative. If the solid is not
+locally Rupert, then in this direction `x 1` is not higher than the tip.
+
+The meaning: If all products of the outer normals of the three faces next to the tip with the edges are positive, then the angles at the tip are not acute (`AltitudesAtTheTipOfSolidThatIsNotLocallyRupert`). So the theorem says that the size of the product of the edges to `x 0` and `x 1` is at least `r` times the size of the product of the edges to `x 1` and `x 2`.
+The largest `r` is positive. It depends only on the coordinates of `x 3`, `x 4`, `x 5` in the basis of the three edges, not on the lengths and the angles at the tip. One angle at the tip cannot be nearly right if another one is far from it. For another order of the vertices, change their names. The
+tenth face `x 3`, `x 4`, `x 5` is not needed.
+
+Why: Suppose that `x 1` is higher than the tip in the direction `u = (x 0 - x 6) - r (x 2 - x 6)`. Make `r` a little smaller and tilt `u` a little away from `x 1`. The outline is the tip, `x 1`, `x 3`, `x 2`. Now `x 1` is higher than the tip and `x 2` is lower. So the
+outline has only one hill, and the solid is locally Rupert (`OneHillNextToAViewIsLocallyRupert`). -/
+def ProductsAtTheTipOfSolidThatIsNotLocallyRupertAreComparable : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (m₁ m₂ : ℝ³) (r : ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    IsOuterNormal x {1, 3, 5} m₁ → IsOuterNormal x {2, 3, 4} m₂ → 0 < ⟪m₁, x 0 - x 6⟫ → 0 < ⟪m₂, x 0 - x 6⟫ → ¬ IsLocallyRupert (Finset.univ.image x) →
+    0 ≤ r → r * ⟪m₁, x 2 - x 6⟫ ≤ ⟪m₁, x 0 - x 6⟫ → r * ⟪m₂, x 2 - x 6⟫ ≤ ⟪m₂, x 0 - x 6⟫ → ⟪x 0 - x 6, x 1 - x 6⟫ ≤ r * ⟪x 1 - x 6, x 2 - x 6⟫
+
+/-- **One right angle at the tip forces three.** The solid is as in `AltitudesAtTheTipOfSolidThatIsNotLocallyRupert`. Suppose that the angle at the tip between the edges to `x 0` and `x 1` is not obtuse. Four products of outer normals with these two edges have
+to be positive: the normal of `x 0`, `x 4`, `x 5` with the edge to `x 1`, the normal of `x 1`, `x 3`, `x 5` with the edge to `x 0`, and the normal of `x 2`, `x 3`, `x 4` with both edges. If the solid is not locally Rupert, then all three angles at the tip are
+right angles. So if these products are positive for all three pairs of edges, then a solid with exactly one or exactly two right angles at the tip is locally Rupert.
+
+Why: This is `ProductsAtTheTipOfSolidThatIsNotLocallyRupertAreComparable` with a small positive `r`. If the product of the edges to `x 0` and `x 1` is zero, then the product of the edges to `x 1` and `x 2` is not negative. The same is true if `x 0` and `x 1`
+change places. The angles are not acute, so the products are zero. -/
+def OneRightAngleAtTheTipForcesThree : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ m, IsOuterNormal x {0, 4, 5} m → 0 < ⟪m, x 1 - x 6⟫) → (∀ m, IsOuterNormal x {1, 3, 5} m → 0 < ⟪m, x 0 - x 6⟫) →
+    (∀ m, IsOuterNormal x {2, 3, 4} m → 0 < ⟪m, x 0 - x 6⟫ ∧ 0 < ⟪m, x 1 - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    0 ≤ ⟪x 0 - x 6, x 1 - x 6⟫ → ⟪x 0 - x 6, x 1 - x 6⟫ = 0 ∧ ⟪x 0 - x 6, x 2 - x 6⟫ = 0 ∧ ⟪x 1 - x 6, x 2 - x 6⟫ = 0
+
+/-- **The angles at the tip are all right or all obtuse.** The solid is as in `AltitudesAtTheTipOfSolidThatIsNotLocallyRupert`, with all nine products positive. If it is not locally Rupert, then the three angles at the tip are three right angles or three obtuse
+angles. The first case occurs: an example is the SeptopertM18.
+
+Why: The angles are not acute, and `OneRightAngleAtTheTipForcesThree` applies to each of them. -/
+def AnglesAtTheTipAreAllRightOrAllObtuse : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) ∨ ∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ < 0
+
+end RightAnglesAtTheTip
+
 section ObliqueTip
 
 open scoped RealInnerProductSpace

@@ -57,6 +57,7 @@ public import MinimalityExtra.CompactFamily
 public import MinimalityExtra.RisingFaces
 public import MinimalityExtra.SolidTypes.Type33
 public import MinimalityExtra.OneHill
+public import MinimalityExtra.OneRightAngle
 public import MinimalityExtra.ArcCapPlane
 public import MinimalityExtra.ArcCap
 public import MinimalityExtra.RigidAtView
@@ -3030,3 +3031,22 @@ example : MinimalityExtra.HasQuadrilateralShadowAlong
 /-- The SeptopertM18 satisfies the conditions of the last two theorems. -/
 example : ¬ IsLocallyRupert (Finset.univ.image MinimalityExtra.RightAngledTipBounds.exampleM18) :=
   MinimalityExtra.RightAngledTipBounds.exampleM18_not_isLocallyRupert MinimalityExtra.rightAngledSolidsAroundSeptopertM18AreNotLocallyRupert
+
+-- One right angle at the tip forces three.
+/-- info: 'MinimalityExtra.productsAtTheTipOfSolidThatIsNotLocallyRupertAreComparable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.productsAtTheTipOfSolidThatIsNotLocallyRupertAreComparable
+
+/-- info: 'MinimalityExtra.oneRightAngleAtTheTipForcesThree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneRightAngleAtTheTipForcesThree
+
+/-- info: 'MinimalityExtra.anglesAtTheTipAreAllRightOrAllObtuse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.anglesAtTheTipAreAllRightOrAllObtuse
+
+open MinimalityExtra MinimalityExtra.RightAngledTipBounds in
+open scoped RealInnerProductSpace in
+/-- The SeptopertM18 satisfies all conditions of the three theorems: nine faces, positive products, and it is not locally Rupert. Its angles at the tip are right angles. In the first theorem, `r` can be any number from `0` to `17 / 86`. -/
+example : (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal exampleM18 t m) ∧
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal exampleM18 t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, exampleM18 i - exampleM18 6⟫) ∧
+    ¬ IsLocallyRupert (Finset.univ.image exampleM18) ∧ ⟪exampleM18 0 - exampleM18 6, exampleM18 1 - exampleM18 6⟫ = 0 :=
+  ⟨fun t ht => exampleM18_conditions.1 t (by simp only [Finset.mem_insert, Finset.mem_singleton] at ht ⊢; tauto), exampleM18_conditions.2.1,
+    exampleM18_not_isLocallyRupert rightAngledSolidsAroundSeptopertM18AreNotLocallyRupert, exampleM18_conditions.2.2.1 0 1 (by decide)⟩
