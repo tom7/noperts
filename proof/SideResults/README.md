@@ -14,8 +14,6 @@ established: often a hypothesis of a theorem in `MinimalityExtra.lean`, such as
 - Which solids close to a known nopert are noperts, too. This needs a sharper fact
   about the known solid: it fits into itself only in the trivial ways, even if the
   shadows may touch.
-  - Septopert: `checkSeptopertFar`, `checkSeptopertArcFit`,
-    `checkSeptopertCapFit`
   - a curve of noperts that ends at the snub cube: `checkSnubCubeCurveCap`
   - symmetry in a region of the Septopert's family: `checkSeptopertFamilyCubes`,
     `checkSeptopertFamilyWithin`

@@ -3,8 +3,7 @@ defaultTargets = [
   "Noperts", "Minimality", "ProofOfMainTheorem", "MinimalityExtra", "ProofOfMinimalityExtra", "NopertND", "SeptopertFamily", "Tests",
   "checkSeptopertFamilyCubes", "checkSeptopertFamilyWithin",
   # Septopert
-  "constructSeptopert", "checkSeptopertArc", "checkSeptopertAxis", "checkSeptopertPCap",
-  "checkSeptopertFar", "checkSeptopertArcFit", "checkSeptopertCapFit",
+  "CompactSeptopert",
   # SeptopertM12
   "CompactSeptopertM12",
   # SeptopertM18
@@ -95,14 +94,15 @@ globs = ["SeptopertFamilyKernel.+"]
 
 [[lean_lib]]
 name = "Septopert"
-globs = ["Septopert", "Septopert.+"]
+globs = ["Septopert.+"]
 
 # Optional, and not in the default targets: the library for compact kernel-checked proofs about solids with integer vertices.
 [[lean_lib]]
 name = "Compact"
 globs = ["Compact.+"]
 
-# Optional, and not in the default targets: the compact kernel-checked proofs that the Septopert and its siblings are noperts.
+# The compact kernel-checked proofs that the Septopert and its siblings are noperts, for ProofOfMainTheorem. The certificates are made by
+# search/compact-septopert.
 [[lean_lib]]
 name = "CompactSeptopert"
 globs = ["CompactSeptopert.+"]
@@ -232,21 +232,6 @@ root = "SideResults.checkSnubCubeCurveCap"
 buildType = "release"
 
 [[lean_exe]]
-name = "checkSeptopertFar"
-root = "SideResults.checkSeptopertFar"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertArcFit"
-root = "SideResults.checkSeptopertArcFit"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertCapFit"
-root = "SideResults.checkSeptopertCapFit"
-buildType = "release"
-
-[[lean_exe]]
 name = "checkSeptopertFamilyCubes"
 root = "SideResults.checkSeptopertFamilyCubes"
 buildType = "release"
@@ -254,26 +239,6 @@ buildType = "release"
 [[lean_exe]]
 name = "checkSeptopertFamilyWithin"
 root = "SideResults.checkSeptopertFamilyWithin"
-buildType = "release"
-
-[[lean_exe]]
-name = "constructSeptopert"
-root = "constructSeptopert"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertArc"
-root = "checkSeptopertArc"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertAxis"
-root = "checkSeptopertAxis"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertPCap"
-root = "checkSeptopertPCap"
 buildType = "release"
 
 [[lean_exe]]

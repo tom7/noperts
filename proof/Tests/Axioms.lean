@@ -1,4 +1,4 @@
-import Septopert
+import CompactSeptopert.Bridge
 import CompactSeptopertM12.Bridge
 import CompactSeptopertM18.Bridge
 import CompactSeptopertClassic.Bridge
@@ -26,7 +26,7 @@ elab "#assert_standard_axioms " id:ident : command => do
   unless axioms.qsort Name.lt == expected.qsort Name.lt do
     throwError "{name} depends on {axioms}"
 
-#assert_standard_axioms Septopert.isNopert_intVerts
+#assert_standard_axioms CompactSeptopert.isNopert_septopert_compact
 #assert_standard_axioms CompactSeptopertM12.isNopert_septopertM12_compact
 #assert_standard_axioms CompactSeptopertM18.isNopert_septopertM18_compact
 #assert_standard_axioms CompactSeptopertClassic.isNopert_septopertClassic_compact
@@ -37,4 +37,4 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms Nopert231.isNopert_of_certificatesValid
 #assert_standard_axioms seven_le_card_of_isNopert
 #assert_standard_axioms anySevenVertexNopertIsSimplicial
-#assert_standard_axioms minimalNopert_of_certificatesValid
+#assert_standard_axioms minimalNopert

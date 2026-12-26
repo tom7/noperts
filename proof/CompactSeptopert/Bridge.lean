@@ -7,7 +7,7 @@ public import Septopert.Vertices
 
 /-! # The statement for `Septopert.intVerts`
 
-`Septopert/Vertices.lean` defines the vertex set. The older proof is about the same set. -/
+`Septopert/Vertices.lean` defines the vertex set. -/
 
 namespace CompactSeptopert
 
@@ -17,7 +17,7 @@ theorem verts_eq : septopert.verts = Septopert.intVerts := septopert.verts_eq rf
   ext k
   fin_cases i <;> fin_cases k <;> simp [septopert, vec, toR3, Septopert.intVertexQ]
 
-/-- **The Septopert does not have Rupert's property**, for the vertex set of the older proof. -/
+/-- **The Septopert does not have Rupert's property**, for the vertex set of `Septopert/Vertices.lean`. -/
 theorem isNopert_septopert_compact : IsNopert Septopert.intVerts := verts_eq ▸ isNopert_septopert
 
 end CompactSeptopert

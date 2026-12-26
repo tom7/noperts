@@ -9,7 +9,7 @@ public import Minimality
 # Seven vertices is the smallest a nopert can be
 
 The statements of `MainTheorem.lean`, without hypotheses: the nopert is the Septopert, by the compact certificate, and the kernel
-checks everything. (`ProofOfMainTheorem.lean` has the same theorem from the hypothesis `CertificatesValid`.)
+checks everything.
 -/
 
 namespace CompactSeptopert

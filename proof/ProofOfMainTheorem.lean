@@ -1,14 +1,15 @@
 module
 
 public import Minimality
-public import Septopert
+public import CompactSeptopert.Bridge
 
 /-!
 # The vertex count of the smallest possible nopert is seven.
 
 This file brings together results from the rest of the repository,
-proving the main theorem in MainTheorem **assuming that
-`CertificatesValid` is true**.
+proving the main theorem in MainTheorem. It has no hypotheses:
+Lean's kernel checks everything, also the certificate that the
+Septopert is a nopert (`CompactSeptopert`).
 
 See `BUILDING.md` for more details.
 
@@ -34,24 +35,22 @@ theorem card_septopert_le_seven : septopert.card ≤ 7 := by
       ≤ (Finset.univ : Finset (Fin 7)).card := Finset.card_image_le
     _ = 7 := by simp
 
-/-- **There is a nontrivial 7-vertex polyhedron that is not Rupert**, given
-valid certificate data: the Septopert. -/
-theorem existsNonRupertPolyhedronSizeSeven_of_certificatesValid (h : CertificatesValid) :
-    ExistsNonRupertPolyhedronSizeSeven :=
+/-- **There is a nontrivial 7-vertex polyhedron that is not Rupert**: the
+Septopert. -/
+theorem existsNonRupertPolyhedronSizeSeven : ExistsNonRupertPolyhedronSizeSeven :=
   ⟨septopert, card_septopert_le_seven,
-    (isNopert_intVerts h).interior_nonempty,
-    (isNopert_intVerts h).2⟩
+    CompactSeptopert.isNopert_septopert_compact.interior_nonempty,
+    CompactSeptopert.isNopert_septopert_compact.2⟩
 
-/-- **Seven vertices is the smallest a nopert can be**, given valid
-certificate data. -/
-theorem minimalNopert_of_certificatesValid (h : CertificatesValid) : MinimalNopert :=
-  ⟨existsNonRupertPolyhedronSizeSeven_of_certificatesValid h,
+/-- **Seven vertices is the smallest a nopert can be.** -/
+theorem minimalNopert : MinimalNopert :=
+  ⟨existsNonRupertPolyhedronSizeSeven,
     notExistsNonRupertPolyhedronBelowSizeSeven⟩
 
 end
 
 /--
-info: 'minimalNopert_of_certificatesValid' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'minimalNopert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
-#print axioms minimalNopert_of_certificatesValid
+#print axioms minimalNopert

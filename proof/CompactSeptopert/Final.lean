@@ -10,7 +10,7 @@ public import Compact.SpecialViews
 # The Septopert is a nopert
 
 The proof uses the kernel only (`decide +kernel`, no `native_decide`). Everything it needs is in this directory, in `Compact`, Mathlib, and
-the files with the statements (`Nopert.lean`, `MainTheorem.lean`). `Bridge.lean` has the theorem for the vertex set of the older proof.
+the files with the statements (`Nopert.lean`, `MainTheorem.lean`). `Bridge.lean` has the theorem for the vertex set of `Septopert/Vertices.lean`.
 -/
 
 namespace CompactSeptopert
