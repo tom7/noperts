@@ -21,13 +21,13 @@ The results in this repository:
   * [Deltoidal Hexecontahedron](deltoidal-hexecontahedron.md) (Catalan)
   * [Snub Cube](snub-cube.md) (Archimedean)
 
-Elsewhere there are claimed proofs or verifications that the rhombicosidodecahedron<sup>[[1]](https://github.com/oscardssmith/Nopert.jl), [[2]](https://github.com/bence-hervay/nopert-rid)</sup>, [[3]](https://github.com/dwrensha/Rupert.lean) is Nopert, and we have solutions for the rest of the Platonic, Archimedean and Catalan solids. So this classifies all of the P/A/C solids at last!
+Elsewhere there are claimed proofs or verifications that the rhombicosidodecahedron<sup>[[1]](https://github.com/oscardssmith/Nopert.jl), [[2]](https://github.com/bence-hervay/nopert-rid), [[3]](https://github.com/dwrensha/Rupert.lean)</sup> is Nopert, and we have solutions for the rest of the Platonic, Archimedean and Catalan solids. So this classifies all of the P/A/C solids at last!
 
-* A Lean proof that my nopert [candidate #231](](nopert231.md) is indeed a Nopert. This looks visually identical to the solid I showed in my video (#214) and conjectured to be Nopert, but fixes the problem that [#214 is actually Rupert](https://youtu.be/XFeKRSN9l9w)!
+* A Lean proof that my nopert [candidate #231](nopert231.md) is indeed a Nopert. This looks visually identical to the solid I showed in my video (#214) and conjectured to be Nopert, but fixes the problem that [#214 is actually Rupert](https://youtu.be/XFeKRSN9l9w)!
 * The description and proof of the <b>[Septopert](septopert.md)</b>, a new 7-vertex Nopert. This is the smallest known Nopert.
-* A Lean proof (kernel-only) that this is also [the smallest possible](minimality.md); every convex polyhedron with six or fewer vertices is Rupert. Every seven-vertex nopert is simplicial, like the Septopert (10 faces).
+* A Lean proof that this is also [the smallest possible](minimality.md); every convex polyhedron with six or fewer vertices is Rupert. Every seven-vertex nopert is simplicial, like the Septopert (10 faces).
 
-Formerly, we called these proofs "verifications" because they involved external data files that were checked by a program that we proved correct. Due to recent technology, we now just have plain ol' kernel-checked Lean theorems here (see the history section below). The proofs have some embedded data which exhaust a modest-size case analysis. These are found by included [C++ code](search/). The C++ code does not need to be trusted; its output is checked by the lean kernel. You could use the tools to prove new noperts, perhaps. The proof techniques are described in [How the Nopert proofs work](nopert-proof.md).
+Formerly, we called these proofs "verifications" because they involved external data files that were checked by a program that we proved correct. Due to recent technology, we now just have plain ol' kernel-checked Lean theorems here (see the history section below). The proofs have some embedded data which exhaust a modest-size case analysis. These are found by included [C++ code](search/). The C++ code does not need to be trusted; its output is checked by the Lean kernel. You could use the tools to prove new noperts, perhaps. The proof techniques are described in [How the Nopert proofs work](nopert-proof.md).
 
 ## The Septopert
 
@@ -49,7 +49,7 @@ very nice integer coordinates:
 It has three-fold symmetry, so you see the same numbers over and over.
 And they are all 7s (3 + 4 = 7)!
 
-The Lean statement (`proof/Septopert/Integer.lean`) is about exactly these
+The Lean statement (`proof/Septopert/Vertices.lean`) is about exactly these
 points, and the vertices in the [STL file](web/septopert.stl) are exact.
 
 - Symmetry: C3v, with the 3-fold axis along (1, 1, 1).
@@ -62,8 +62,8 @@ points, and the vertices in the [STL file](web/septopert.stl) are exact.
   behind the center.
 - The apex, vertex 6, is a cube corner: its three edges are exactly
   perpendicular.
-- Its integer coordinates are the smallest possible for a Nopert of this
-  form: no member of the family can have all its integer coordinates in [-6, 6].
+- Its integer coordinates are the smallest possible for a nopert of this
+  form: no nopert of the family can have all its integer coordinates in [-6, 6].
 
 See the [Septopert page](septopert.md) for details. Other members of the
 family we proved Nopert: [Septopert Classic](septopert-classic.md),
@@ -80,9 +80,9 @@ while working on the minimality problem.
 
 * A nopert with acute dihedral angles, the [Chipped
   M18](chipped-m18.md). This is the [Septopert M18](septopert-m18.md)
-  with three of its vertices chipped off symetrically. This is the
+  with three of its vertices chipped off symmetrically. This is the
   first known nopert with acute dihedral angles (81.95°). For a while
-  we conjetured that acute angles were impossible (that they yield
+  we conjectured that acute angles were impossible (that they yield
   Rupert passages).
   
 ## Credits and brief history
@@ -93,13 +93,13 @@ AI: Embarrassingly much AI is involved here. David did the initial attempt at pr
 
 Meanwhile we learned that earlier this year, Tony Zeng [proposed](https://arxiv.org/pdf/2604.26531) a much smaller solid (8 vertices) as a candidate Nopert. David was able to [verify it](https://github.com/dwrensha/StellatedTetrahedron/tree/main) in Lean using the improved machinery. 
 
-This stood as the smallest proven Nopert for about one day. I had been simultaneously racing to verify a 7-vertex shape, now called [Septopert Classic](septopert-classic.md), that I found with computer search using my adversarial solvers. It is only just barely Nopert, so the proof requires a large certificate (7 gigabytes of packed data). I verified that on Oct 9, taking about 4 hours on a 64-core behemoth. This shape belongs to a small family, the Septopert family. About a month later I found a member with small integer coordinates at a special position and proved that nopert as well ([SeptopertM18](septopert-m18.md)). Then a census of the whole family by integer height turned up an even smaller one, made of 7s, in a doubly special position. That one is now the canonical Septopert.
+This stood as the smallest proven Nopert for about one day. I had been simultaneously racing to verify a 7-vertex shape, now called [Septopert Classic](septopert-classic.md), that I found with computer search using my adversarial solvers. It is only just barely Nopert, so the proof required a large certificate (7 gigabytes of packed data). I verified that on Oct 9, taking about 4 hours on a 64-core behemoth. This shape belongs to a small family, the Septopert family. About a month later I found a member with small integer coordinates at a special position and proved that nopert as well ([SeptopertM18](septopert-m18.md)). Then a census of the whole family by integer height turned up an even smaller one, made of 7s, in a doubly special position. That one is now the canonical Septopert.
 
-The natural question is then: Can we find a six-vertex Nopert? Or maybe we could prove that every tetrahedron is Rupert? Or every five-vertex solid? Starting from some ideas of Jason's from 2025 and I like to think some wise guidance from its academic advisor and taskmaster (me), Opus 5.5 was able to [prove this](minimality.md) in about a day (Lean kernel-only proof): All convex solids with six or fewer vertices are Rupert. That means that the Septopert is a minimal Nopert (by vertex count). We also proved that no 7-vertex noperts can exist with fewer than 10 faces, strengthening the minimality of the Septopert (there is no "better" shape with 7 vertices). This latter proof is a minor result but took over a month of effort from Opus 5.6, Fable 5.2, Gemini Carbon, and Astra 6.3. The original proof was 1.4 million lines of Lean, but we were able to simplify it down to merely "large" after the picture became clearer about the best techniques. We found a number of [MinimalityExtra.lean](side results) on the way.
+The natural question is then: Can we find a six-vertex Nopert? Or maybe we could prove that every tetrahedron is Rupert? Or every five-vertex solid? Starting from some ideas of Jason's from 2025 and I like to think some wise guidance from its academic advisor and taskmaster (me), Opus 5.5 was able to [prove this](minimality.md) in about a day (Lean kernel-only proof): All convex solids with six or fewer vertices are Rupert. That means that the Septopert is a minimal Nopert (by vertex count). We also proved that no 7-vertex noperts can exist with fewer than 10 faces, strengthening the minimality of the Septopert (there is no "better" shape with 7 vertices). This latter proof is a minor result but took over a month of effort from Opus 5.5/5.6, Fable 5.2, Gemini Carbon, and Astra 6.3. The original proof was over 1.9 million lines of Lean! We were able to simplify it down to merely "large" after the picture became clearer about the best techniques. We found a number of [side results](proof/MinimalityExtra.lean) on the way.
 
 The original nopert proofs had two annoyances: They required large certificates that were too big to reasonably ship with the repository (so you needed to run C++ programs to reproduce them) and they were too big to reasonably check with the kernel (so you needed to instead perform a "verification" with Lean). This achieved a high standard of machine-checkability, but did require trusting the Lean compiler and runtime (similar to a proof that uses native_decide). It also made it awkward to use the theorems to derive other kernel-checked facts. After the initial verifications, we took several more passes over the pipeline to improve the efficiency of search, certificates, and verification.
 
-David Renshaw pushed the efficiency further using OpenAI's Astra 6.3. His "Noperts Roundup" (now in [Rupert.lean](https://github.com/dwrensha/Rupert.lean)) managed to achieve modest-sized kernel proofs for the Archimedean and Catalan noperts. He nicely saved the honors of applying these techniques to the Septopert family. The proofs in this repository now absorb some of those same techniques. We have local [C++ code](search/README.md) for finding the certificates that these proofs use, but they are unnecessary unless you want to make a new proof for a new shape. As of December 26, 2027, all the results in this repository are now proved as normal kernel-checked proofs with nothing fancy going on at all.
+David Renshaw pushed the efficiency further using OpenAI's Astra 6.3. His "Noperts Roundup" (now in [Rupert.lean](https://github.com/dwrensha/Rupert.lean)) managed to achieve modest-sized kernel proofs for the Archimedean and Catalan noperts. He nicely saved the honors of applying these techniques to the Septopert family. The proofs in this repository now absorb some of those same techniques. We have local [C++ code](search/README.md) for finding the certificates that these proofs use, but they are unnecessary unless you want to make a new proof for a new shape. As of December 26, 2026, all the results in this repository are now proved as normal kernel-checked proofs with nothing fancy going on at all.
 
 ## License
 

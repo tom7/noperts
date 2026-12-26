@@ -6,15 +6,18 @@ achieve a tight bound: 7 is the smallest number of vertices for any
 Nopert.
 
 We also know something about the shape of a Nopert with 7 vertices: It
-is simplicial, meaning that all of its faces are triangles.
+is simplicial, meaning that it has ten faces and they are all triangles.
 
-The minimality theorem is a **Lean proof**: every step is checked by
-Lean's kernel and it depends only on the standard axioms (`propext`,
-`Classical.choice`, `Quot.sound`).
+These minimality results are proved in Lean, depending on only the
+standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The
+proof that you need at least 7 vertices is relatively small, and we
+found it in a day. The proof that you need 10 faces is considerably
+more epic: It took me and three frontier models a month to complete,
+and was originally 1.9 million lines of Lean!
 
 Lean entry point: [`proof/Minimality.lean`](proof/Minimality.lean).
 
-## The statement
+## Vertex minimality
 
 ```lean
 /-- A nopert: a finite set of points that do not all lie in one plane (so
@@ -89,19 +92,28 @@ included:
 - The obtuse corners of types 24 and 29, and types 02 and 18, have proofs
   by hand.
 
+We actually prove this via a sharper result: All of these shapes have
+*local* passages (a pose where the two shapes have arbirarily close
+rotations). This implies that the shape is Rupert. <!-- TODO link: In
+the general case, some convex polyhedra have only local passages, and
+some have only global passages. -->
+
 See [`proof/Minimality/README.md`](proof/Minimality/README.md) for the
 map from types to Lean files.
 
 ## How it is proved
 
-The proof finds an explicit passage for every possible solid. Each
-passage is "near the identity": The inner copy is rotated by a tiny
-amount relative to the outer one, viewed from a carefully chosen
-direction. The core idea comes from discussions that David and Jason
-and I had during my [2025 attempt](https://youtu.be/QH4MviUE0_s) to
-prove the snub cube Nopert. Jason noticed that when you view a
-paper-thin square face-on, there are Rupert passages arbitrarily close
-to the identity. Historic SageMath alert:
+The proof of vertex minimality is a case analysis that every possible
+solid with 6 or fewer vertices has a Rupert passage. This is a "local"
+passage, which is "near the identity": The inner copy is rotated by a
+tiny amount relative to the outer one, viewed from a carefully chosen
+direction. (The proof actually finds these view directions and uses a
+sufficiency lemma; it doesn't construct exact passages.) The core idea
+comes from discussions that David and Jason and I had during my [2025
+attempt](https://youtu.be/QH4MviUE0_s) to prove the snub cube Nopert.
+Jason noticed that when you view a paper-thin square face-on, there
+are Rupert passages arbitrarily close to the identity. Historic
+SageMath alert:
 
 ![The twice-rotated pink square fitting inside the unrotated blue square](web/jcreed-sagemath.png)
 
@@ -118,6 +130,22 @@ For tetrahedra, we can always look directly at one of the faces from the
 remaining vertex, so that it is in the hull. Then we just use the
 lemma above. Case analysis works for 5 vertices, and some more fancy
 machinery closes 6.
+
+For the simplicial result, the proof uses a variety of different
+techniques. Many construct a view like the vertex minimality proof.
+Some cases show that one view from a small finite menu must work (e.g.
+"look along the edge between the two quad faces, or look just off the
+triangular face's normal") because one's failure forces the other to
+work. Some show that a larger collection of views cannot all fail at
+once, using a large SAT encoding. Some are truly non-constructive,
+showing the existence of a view by contradiction. (If you like, you
+can think of it as a proof that a passage-finding algorithm that
+enumerates rationals will terminate successfully!)
+
+No classification of polyhedra by face structure is assumed; everything is
+derived from the coordinates. (This includes the 29 types above: The
+classification is itself proved in Lean.)
+
 
 A bit more detail:
 
@@ -152,7 +180,3 @@ A bit more detail:
    heights, look along the segment joining them: tilting hides one behind
    the other, and if the outline is still not unimodal from either end, a
    planar silhouette (2) exists with the face as the plane.
-
-No classification of polyhedra by face structure is assumed; everything is
-derived from the coordinates. (This includes the 29 types above: The
-classification is itself proved in Lean.)
