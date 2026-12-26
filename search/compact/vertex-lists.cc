@@ -14,11 +14,14 @@
 // constants below. The program computes the C_i, with exact arithmetic, and
 // checks that they are integers. It doesn't check the inequalities; that is a
 // part of the proof.
+//
+// Nopert #231 is another case; see FivefoldLists.
 
 #include <algorithm>
 #include <array>
 #include <cstdint>
 #include <cstdlib>
+#include <initializer_list>
 #include <string_view>
 #include <utility>
 #include <vector>
@@ -279,6 +282,136 @@ void WriteIcosahedral(std::string_view name, const std::vector<Point> &vertices,
   }
 }
 
+// Nopert #231 has 20 vertices: four seeds, turned by multiples of 72 degrees
+// around the z axis. This writes lists for all solids of this kind whose
+// vertices are close to the given ones, whatever numbers the seeds are.
+//
+// The five images of a seed have the same z, and their sum has x = y = 0. So
+// the vertices V are given by 36 of their coordinates: for each seed, x and y
+// of four images, and z. Let b_i be the absolute values of these coordinates;
+// then V = sum_i b_i C_i, where the entries of the lists C_i are 0, 1 and -1,
+// as long as no coordinate changes its sign. The lists W_j are as above.
+constexpr int NUM_SEEDS = 4;
+constexpr int NUM_PARTS = 9 * NUM_SEEDS;
+
+// The seeds, and the cosine and the sine of 72 degrees, over 10^18. (See
+// seedVertex in proof/Nopert231/Vertices.lean.)
+constexpr int64_t DECIMALS = 1'000'000'000'000'000'000;
+constexpr std::array<Int3, NUM_SEEDS> SEEDS = {
+  Int3{42458186590289326, 567100719501790307, 564825745458003459},
+  Int3{-170282101451296722, 938646125467219429, 299912408997539112},
+  Int3{-279581442950743275, 891515040028923345, -42130745709451967},
+  Int3{57446211266240166, 601378495420755943, -762954469906766075}};
+constexpr int64_t COSINE = 309016994374947424, SINE = 951056516295153572;
+
+// Each coordinate of a vertex may differ from the computed one by 1 / this.
+// The solids in the theorem are within 6 * 10^-16 of vertices that are within
+// 4 * 10^-16 of the turned seeds. The numbers above add less than 10^-17.
+constexpr int64_t INVERSE_TOLERANCE = 900'000'000'000'000;
+
+// The coordinates of the lists have about this many binary digits. With 30
+// digits the lists are too far from the solid for the certificate, and with 49
+// they are too close to it to have all the solids between them.
+constexpr int LIST_BITS = 40;
+constexpr int64_t LIST_D = 36;
+
+using List = std::array<Int3, 5 * NUM_SEEDS>;
+
+std::vector<List> FivefoldLists() {
+  // In the order of the lists: for each seed x for four images, y, and z.
+  std::vector<BigRat> b;
+  std::vector<List> parts;
+  auto AddPart = [&](const BigRat &value, std::initializer_list<int> plus,
+                     std::initializer_list<int> minus, int axis) {
+    const int64_t sign = BigRat::Sign(value);
+    CHECK(BigRat::Abs(value) > BigRat(1, INVERSE_TOLERANCE)) << "No sign.";
+    List part = {};
+    for (int v : plus) part[v][axis] = sign;
+    for (int v : minus) part[v][axis] = -sign;
+    b.push_back(BigRat::Abs(value));
+    parts.push_back(part);
+  };
+
+  const BigRat cosine(COSINE, DECIMALS), sine(SINE, DECIMALS);
+  for (int s = 0; s < NUM_SEEDS; s++) {
+    // Vertex 4k + s is seed s, turned k times.
+    std::array<std::array<BigRat, 4>, 2> images;
+    BigRat x(SEEDS[s][0], DECIMALS), y(SEEDS[s][1], DECIMALS);
+    for (int k = 0; k < 4; k++) {
+      images[0][k] = x;
+      images[1][k] = y;
+      const BigRat turned = cosine * x - sine * y;
+      y = sine * x + cosine * y;
+      x = turned;
+    }
+    for (int axis = 0; axis < 2; axis++) {
+      for (int k = 0; k < 4; k++) {
+        AddPart(images[axis][k], {4 * k + s}, {16 + s}, axis);
+      }
+    }
+    AddPart(BigRat(SEEDS[s][2], DECIMALS), {s, 4 + s, 8 + s, 12 + s, 16 + s},
+            {}, 2);
+  }
+  CHECK(b.size() == NUM_PARTS);
+
+  std::vector<int64_t> m;
+  int64_t total = LIST_D;
+  BigRat sum(0);
+  for (const BigRat &x : b) {
+    const BigInt rounded =
+      BigRat::Floor(x * BigRat(int64_t{1} << LIST_BITS) + BigRat(1, 2));
+    m.push_back(rounded.ToInt().value() - 1);
+    total += m.back();
+    sum = sum + x;
+  }
+
+  // The weight of W_j is positive for all the solids:
+  // b_j (d + sum_i m_i) - m_j sum_i b_i is linear in the b_i.
+  for (int j = 0; j < NUM_PARTS; j++) {
+    const BigRat change = BigRat(std::abs(total - m[j])) +
+      BigRat(NUM_PARTS - 1) * BigRat(std::abs(m[j]));
+    CHECK(b[j] * BigRat(total) - BigRat(m[j]) * sum >
+          change * BigRat(1, INVERSE_TOLERANCE))
+      << "A solid isn't between the lists.";
+  }
+
+  std::vector<List> lists;
+  for (int j = 0; j < NUM_PARTS; j++) {
+    List w = {};
+    for (size_t v = 0; v < w.size(); v++) {
+      for (int axis = 0; axis < 3; axis++) {
+        for (int i = 0; i < NUM_PARTS; i++) {
+          w[v][axis] += m[i] * parts[i][v][axis];
+        }
+        w[v][axis] += LIST_D * parts[j][v][axis];
+      }
+    }
+    lists.push_back(w);
+  }
+  return lists;
+}
+
+void WriteNopert231() {
+  Print("# Nopert #231. A multiple of each solid with exact fivefold symmetry "
+        "whose\n"
+        "# vertices are within 6 * 10^-16 of the published ones is a convex "
+        "combination\n"
+        "# of these {} lists of integer vertices.\n"
+        "symmetry data-all-charts\n"
+        "supports list\n"
+        "cell 0 0 40 13\n"
+        "multiplier_unit 4404222306\n"
+        "domain 0 0 1\n"
+        "domain 8 -11 0\n"
+        "domain 8 11 0\n\n", NUM_PARTS);
+  bool first = true;
+  for (const List &list : FivefoldLists()) {
+    if (!first) Print("list\n");
+    first = false;
+    for (const Int3 &v : list) Print("vertex {} {} {}\n", v[0], v[1], v[2]);
+  }
+}
+
 }  // namespace
 
 int main(int argc, char **argv) {
@@ -308,6 +441,9 @@ int main(int argc, char **argv) {
               Over(62, {8, 22, 1, -5, -3, 15})},
         .m = {-693701, 306782, 404357, -1122432, 883302, 1182734},
         .d = 5});
+
+  } else if (name == "nopert231") {
+    WriteNopert231();
 
   } else {
     LOG(FATAL) << "Unknown solid: " << name;

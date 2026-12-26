@@ -4,7 +4,9 @@
 //
 //   symmetry S3           or "none", or "tetrahedral", or "data": then there
 //                         is one view chart and one chart of the quaternion,
-//                         and the next two keywords describe the group
+//                         and the next keywords describe the group; or
+//                         "data-all-charts": the same with all charts, like
+//                         "none", and without flips
 //   cell A B C K          |(A, B, C) . u| <= K |t|
 //   flip_root D           1 or 2, before the next ones; 2 if it is absent
 //   flip M0 M1 M2 M3 K    |t (n.m) + u.(M0 n + m x n)| <= K sqrt(D) |n| |t|,
@@ -17,6 +19,7 @@
 //   region NAME           a set of poses that is handled elsewhere;
 //   view A B C              0 <= A + B p + C q
 //   rot A0 A1 A2 B          |A0 w0 + A1 w1 + A2 w2| <= B
+//   row A B C D0 D1 D2      0 <= A + B p + C q + D0 w0 + D1 w1 + D2 w2
 //
 // Everything after a # is a comment. A pose is a view n = (1, p, q) and a
 // relative rotation with quaternion (t, u); in a region it is (1, w).
@@ -59,6 +62,7 @@ struct Region {
   std::string name;
   std::vector<Int3> view;
   std::vector<std::array<int64_t, 4>> rot;
+  std::vector<std::array<int64_t, 6>> rows;
 };
 
 struct Solid {

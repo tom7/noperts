@@ -161,6 +161,20 @@ void LeafLP::SetBox(const Box &box) {
   constant_coordinate = box.chart - 1;
   const int identity = IdentityCorner(box);
   contact = identity >= 0;
+
+  view = {1.0, 0.0, 0.0};
+  view_scale = 1.0;
+  if (contact) {
+    view = {0.0, 0.0, 0.0};
+    for (const Vec3 &n : views) view = Add(view, Scale(n, 1.0 / views.size()));
+    double width = 1.0 / UNIT;
+    for (const Vec3 &n : views) {
+      for (int i = 1; i < 3; i++) {
+        width = std::max(width, std::abs(n[i] - view[i]));
+      }
+    }
+    view_scale = 1.0 / width;
+  }
   num_corners = 0;
   std::array<std::array<double, 4>, NUM_ROTATION_CORNERS> quats;
   for (int r = 0; r < NUM_ROTATION_CORNERS; r++) {
@@ -243,10 +257,23 @@ void LeafLP::ReadPoint(Simplex::Phase phase) {
   for (int i = 0; i < 3; i++) {
     double sum = 0.0;
     for (int k = 0; k < last; k++) {
-      point_c[i][k] = simplex.Price(phase, 1 + 3 * k + i);
+      const double x = view_scale * simplex.Price(phase, 1 + 3 * k);
+      point_c[i][k] = x * view[i] +
+        (i > 0 ? simplex.Price(phase, 1 + 3 * k + i) : 0.0);
       sum += point_c[i][k];
     }
     point_c[i][last] = -sum;
+  }
+
+  if (contact) {
+    point_h.fill(0.0);
+    for (int k = 0; k <= last; k++) {
+      const Vec3 c = {point_c[0][k], point_c[1][k], point_c[2][k]};
+      for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
+        point_h[v] += Dot(c, self[support[k]][v]);
+      }
+    }
+    return;
   }
 
   point_h[0] = phase == Simplex::OPTIMALITY ? 1.0 : 0.0;
@@ -344,18 +371,27 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
       }
     }
 
-    double &sum = shadow_excess[v];
-    double sum_self = 0.0;
+    double sum = 0.0;
     for (int k = 0; k < (int)support.size(); k++) {
-      sum += farthest[k];
       if (contact) {
         const Vec3 c = {point_c[0][k], point_c[1][k], point_c[2][k]};
-        sum_self += Dot(c, self[support[k]][v]);
+        const double excess = farthest[k] - Dot(c, self[support[k]][v]);
+        Consider(CONTACT, k * NUM_VIEW_CORNERS + v, -excess);
+        shadow_excess[v] += std::max(excess, 0.0);
       }
+      sum += farthest[k];
     }
-    Consider(OUTER, v, point_h[v] - sum);
-    if (contact) Consider(CONTACT, v, sum_self - point_h[v]);
-    sum -= sum_self;
+    if (!contact) {
+      Consider(OUTER, v, point_h[v] - sum);
+      shadow_excess[v] = sum;
+    }
+  }
+  if (contact) {
+    // H_0 = 1, as two inequalities. (Without the second one, the margin of a
+    // box that can't be closed would be 0, which tells nothing about it.)
+    const double one = phase == Simplex::OPTIMALITY ? 1.0 : 0.0;
+    Consider(NORM, 0, one - point_h[0]);
+    Consider(NORM, 1, point_h[0] - one);
   }
 
   // The values with the true outer shadow in place of the bounds H.
@@ -375,17 +411,22 @@ double LeafLP::MakeColumn(const Column &which) {
   // Add f times the vector, which belongs to the vertex number k of the
   // support. The last one is minus the sum of the others.
   auto AddVector = [&](int k, double f, const Vec3 &x) {
+    const Vec3 y = {view_scale * Dot(view, x), x[1], x[2]};
     if (k < num - 1) {
-      for (int i = 0; i < 3; i++) column[1 + 3 * k + i] += f * x[i];
+      for (int i = 0; i < 3; i++) column[1 + 3 * k + i] += f * y[i];
     } else {
       last_vector = Add(last_vector, Scale(x, f));
       for (int o = 0; o < num - 1; o++) {
-        for (int i = 0; i < 3; i++) column[1 + 3 * o + i] -= f * x[i];
+        for (int i = 0; i < 3; i++) column[1 + 3 * o + i] -= f * y[i];
       }
     }
   };
   // Add f H_v, where H_0 is 1 minus the multipliers. Returns the constant.
   auto AddH = [&](int v, double f) {
+    if (contact) {
+      for (int k = 0; k < num; k++) AddVector(k, f, self[support[k]][v]);
+      return 0.0;
+    }
     if (v > 0) {
       column[first_h_row + v - 1] += f;
       return 0.0;
@@ -429,10 +470,23 @@ double LeafLP::MakeColumn(const Column &which) {
     return AddH(index / 3, 1.0);
 
   case CONTACT:
-    for (int k = 0; k < num; k++) {
-      AddVector(k, 1.0, self[support[k]][index]);
+    {
+      const int k = index / NUM_VIEW_CORNERS, v = index % NUM_VIEW_CORNERS;
+      const Outer &shadow = outer[best_list[v][k]][v];
+      const Coefficients<MAX_VERTICES> &z = shadow.z;
+      const int64_t j = best_outer[v][k];
+      AddVector(k, 1.0, self[support[k]][v]);
+      AddVector(k, -1.0, {z[0][j], z[1][j], z[2][j]});
+      if (!shadow.shift.empty()) AddVector(k, -1.0, shadow.shift[support[k]]);
+      return 0.0;
     }
-    return AddH(index, -1.0);
+
+  case NORM:
+    {
+      const double sign = index == 0 ? 1.0 : -1.0;
+      AddH(0, -sign);
+      return sign;
+    }
 
   case BOUND:
     {
@@ -459,7 +513,8 @@ bool LeafLP::Solve(VertexSet support_mask, bool with_multipliers,
   if (num < 2) return false;
   num_used_multipliers = with_multipliers ? num_multipliers : 0;
   first_h_row = 1 + 3 * (num - 1);
-  first_multiplier_row = first_h_row + NUM_VIEW_CORNERS - 1;
+  // With contact, the bounds H aren't variables.
+  first_multiplier_row = first_h_row + (contact ? 0 : NUM_VIEW_CORNERS - 1);
   const int num_rows = first_multiplier_row + num_used_multipliers;
   column.resize(num_rows);
 
@@ -526,7 +581,7 @@ VertexSet LeafLP::SpreadVertices(VertexSet mask, int num) const {
 VertexSet LeafLP::UsefulVertices(VertexSet mask, int num) const {
   std::array<double, NUM_CORNERS> corner_weight = {};
   std::array<double, NUM_SQUARES> square_weight = {};
-  std::array<double, NUM_VIEW_CORNERS> outer_weight = {}, contact_weight = {};
+  std::array<double, NUM_VIEW_CORNERS> outer_weight = {};
   Vec3 last = {0.0, 0.0, 0.0};
   for (int row = 0; row < (int)basis.size(); row++) {
     if (!basis[row].has_value()) continue;
@@ -536,7 +591,6 @@ VertexSet LeafLP::UsefulVertices(VertexSet mask, int num) const {
     if (which.kind == CORNER) corner_weight[which.index] += weight;
     if (which.kind == SQUARE) square_weight[which.index] += weight;
     if (which.kind == OUTER) outer_weight[which.index] += weight;
-    if (which.kind == CONTACT) contact_weight[which.index] += weight;
   }
 
   // A point of the average of the outer shadows for the inner vertex s that is
@@ -574,9 +628,6 @@ VertexSet LeafLP::UsefulVertices(VertexSet mask, int num) const {
       for (int r = 0; r < NUM_SQUARES; r++) {
         image[i] -= square_weight[r] * square[s][i][r];
       }
-      for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
-        image[i] += contact_weight[v] * self[s][v][i];
-      }
     }
 
     // The distance of the image from the outer shadow, from below, with the
@@ -608,7 +659,8 @@ VertexSet LeafLP::UsefulVertices(VertexSet mask, int num) const {
 
 bool LeafLP::SolveRelevant(bool with_multipliers, double give_up,
                            LeafSolution *solution) {
-  if (NumVerticesIn(relevant) <= NUM_FIRST) {
+  // With contact, only a few vertices are relevant.
+  if (contact || NumVerticesIn(relevant) <= NUM_FIRST) {
     return Solve(relevant, with_multipliers, give_up, solution);
   }
 

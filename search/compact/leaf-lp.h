@@ -13,9 +13,12 @@
 // is found at once: take the maximum for each s.
 //
 // If a corner of the box is the identity, the form is 0 or less there. Then
-// it has to be 0: each s must itself be the outer maximum. In the form at the
-// other corners, s is then subtracted from its image before anything else. On
-// tiny boxes this avoids differences of large numbers.
+// it has to be 0: each s must itself be the outer maximum, for all four views.
+// So there are other columns instead of the second kind, for
+//   (n_v x c_s).(v_s - v_j) >= 0        for each view v and all s and j.
+// H_v is then sum_s (n_v x c_s).v_s, without a variable, and in the form at the
+// other corners, s is subtracted from its image before anything else. On tiny
+// boxes this avoids differences of large numbers, which spoil the result.
 //
 // If the solid has several lists of vertices, this looks only at the first one.
 // That is enough if the lists are close together, but not if the shadow has
@@ -104,10 +107,11 @@ class LeafLP {
   static constexpr int MAX_MULTIPLIERS = 32;
 
   // The kinds of columns.
-  enum Kind { CORNER, OUTER, SQUARE, CONTACT, SLACK, BOUND };
+  enum Kind { CORNER, OUTER, SQUARE, CONTACT, NORM, SLACK, BOUND };
   struct Column {
     Kind kind = CORNER;
-    // The index of a corner, view, square or multiplier. For a bound it is
+    // The index of a corner, view, square or multiplier. For contact it is
+    // 4 k + v for the vertex number k of the support; for a bound it is
     // 6 k + 2 i + 1 (or + 0 if the coordinate is negative) for coordinate i of
     // the vertex number k of the support.
     int index = 0;
@@ -143,6 +147,13 @@ class LeafLP {
   using Coefficients = std::array<std::array<double, N>, 3>;
 
   std::array<Vec3, NUM_VIEW_CORNERS> views;
+  // In the program, the coordinates of the vectors c are (x, y, z) with
+  //   c = view_scale x view + (0, y, z),
+  // where `view` is in the middle of the box. The part of c along the view
+  // hardly matters if the box is small. With this scale its coefficients are
+  // about as large as the others; otherwise the bases are nearly singular.
+  Vec3 view = {1.0, 0.0, 0.0};
+  double view_scale = 1.0;
   VertexSet relevant = 0;
   double largest_coordinate = LARGEST_COORDINATE;
   bool contact = false;

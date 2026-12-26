@@ -240,6 +240,11 @@ Solid ParseSolid(std::string_view contents) {
       const std::vector<int64_t> v = ParseIntegers(fields, 4);
       solid.handled.back().rot.push_back({v[0], v[1], v[2], v[3]});
 
+    } else if (keyword == "row") {
+      CHECK(!solid.handled.empty()) << "row outside of a region";
+      const std::vector<int64_t> v = ParseIntegers(fields, 6);
+      solid.handled.back().rows.push_back({v[0], v[1], v[2], v[3], v[4], v[5]});
+
     } else {
       LOG(FATAL) << "Unknown keyword: " << line;
     }
@@ -279,8 +284,8 @@ Solid ViewChart(const Solid &solid, int c) {
     for (BigInt3 &v : list) v = {v[c], v[(c + 1) % 3], v[(c + 2) % 3]};
   }
   for (Region &region : shifted.handled) {
-    CHECK(region.view.empty()) << "With several view charts, a region can't "
-      "have inequalities for the view.";
+    CHECK(region.view.empty() && region.rows.empty()) << "With several view "
+      "charts, a region can't have inequalities for the view.";
     for (std::array<int64_t, 4> &a : region.rot) {
       a = {a[c], a[(c + 1) % 3], a[(c + 2) % 3], a[3]};
     }
