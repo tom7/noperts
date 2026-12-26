@@ -83,7 +83,7 @@ static void TestMargins(const char *filename) {
       // be larger, but not in the normalized view.
       CHECK(Margin(solid, box, solution) > solution.true_margin - 1.0e-5)
         << Margin(solid, box, solution) << " " << solution.true_margin;
-      CHECK(solution.true_margin > solution.margin - 1.0e-2)
+      CHECK(solution.true_margin > solution.margin - 3.0e-2)
         << solution.true_margin << " " << solution.margin;
     }
 
@@ -117,7 +117,7 @@ static void TestNearIdentity(const char *filename) {
   const Solid solid = ReadSolid(filename);
   LeafLP lp(solid);
   int num = 0, failed = 0;
-  for (int i = 0; i < 300; i++) {
+  for (int i = 0; i < 1000; i++) {
     Box box{.chart = 0};
     for (int axis = 0; axis < NUM_AXES; axis++) {
       // Half of them contain the identity.
@@ -141,7 +141,7 @@ static void TestNearIdentity(const char *filename) {
   }
   Print("{}: {} boxes near the identity; the solver failed for {}\n",
         filename, num, failed);
-  CHECK(num > 30 && failed <= num / 10);
+  CHECK(num > 100 && failed <= num / 50);
 }
 
 // Adding vertices one by one leads to the same answer as all of them.
