@@ -48,7 +48,8 @@ through a copy of itself):
   (`isRupert_iff_of_card_le_six`);
 - a nopert with exactly 7 points has no face containing 5 or more of them,
   so its faces are triangles and quadrilaterals
-  (`facet_card_le_four_of_isNopert`, from `isRupert_of_card_seven_of_facet`).
+  (`facet_card_le_four_of_isFirstOrderNopert`, from
+  `hasInwardMotion_of_card_seven_of_facet`).
 
 ## Seven-vertex Noperts are simplicial
 
@@ -79,19 +80,22 @@ included:
   (see above).
 - Types 05, 10, 12, 13, 17, 19, 22, 23 and 25–28 have direct passages:
   Some view has a triangle for its shadow, and a slightly tilted view
-  gives a passage. The special positions where this fails are ruled out
-  using the faces of the type.
+  gives a passage. This leaves a few special positions. They are
+  impossible for the faces of the type, except for a right prism with a
+  cap (type 10), which has a passage at another view.
 - Types 07 and 14 (two quadrilaterals sharing a vertex) are similar, with
   one remaining rectangle position ruled out using the faces.
-- Types 08, 09, 16, 20, 21 and 29, and type 24 away from the obtuse
-  corner of its parameter space, use SAT: The signs of certain
-  determinants at a view are boolean variables, and an unsatisfiable core
-  shows that some view gives a passage. The unsatisfiability proofs (LRAT)
-  are checked in the kernel. Types 08 and 16 also need separate arguments
-  for some solids that the core leaves out (for type 08, the right prisms
-  over a quadrilateral).
-- The obtuse corners of types 24 and 29, and types 02 and 18, have proofs
-  by hand.
+- Types 02, 08, 09, 16, 18, 20, 21, 24 and 29 use SAT: The signs of
+  certain determinants at a view are boolean variables, and an
+  unsatisfiable core shows that some view gives a passage. The
+  unsatisfiability proofs (LRAT) are checked in the kernel.
+  - For types 09, 20 and 21, this covers every solid.
+  - For types 02, 08, 16 and 18, it leaves out some special solids (for
+    type 08, the right prisms over a quadrilateral). These have separate
+    proofs by hand.
+  - For types 24 and 29, it leaves out solids with an "obtuse corner": a
+    certain vertex where none of the face angles is acute. These have long
+    proofs by hand, and were the last ones that we finished.
 
 We actually prove this via a sharper result: All of these shapes have
 *local* passages (a pose where the two shapes have arbitrarily close

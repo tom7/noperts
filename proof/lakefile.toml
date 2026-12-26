@@ -83,7 +83,7 @@ globs = ["SeptopertFamilyWithin.+"]
 name = "Septopert"
 globs = ["Septopert.+"]
 
-# Optional, and not in the default targets: the library for compact kernel-checked proofs about solids with integer vertices.
+# The library for compact kernel-checked proofs about solids. The proofs below build what they need of it.
 [[lean_lib]]
 name = "Compact"
 globs = ["Compact.+"]
@@ -94,7 +94,7 @@ globs = ["Compact.+"]
 name = "CompactSeptopert"
 globs = ["CompactSeptopert.+"]
 
-# Optional, and not in the default targets: the compact kernel-checked proof that a solid with ten vertices and the symmetries of the tetrahedron is a nopert.
+# The compact kernel-checked proof that a solid with ten vertices and the symmetries of the tetrahedron is a nopert.
 [[lean_lib]]
 name = "CompactTetOct"
 globs = ["CompactTetOct.+"]
