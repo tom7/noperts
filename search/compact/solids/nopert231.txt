@@ -1,6 +1,6 @@
 # Nopert #231. A multiple of each solid with exact fivefold symmetry whose
-# vertices are within 6 * 10^-16 of the published ones is a convex combination
-# of these 36 lists of integer vertices.
+# seeds are within 10^-13 of the table in the definition is a convex
+# combination of these 36 lists of integer vertices.
 symmetry data-all-charts
 supports list
 cell 0 0 40 13

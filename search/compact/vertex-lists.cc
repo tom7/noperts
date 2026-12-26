@@ -23,6 +23,7 @@
 #include <cstdint>
 #include <cstdlib>
 #include <initializer_list>
+#include <string>
 #include <string_view>
 #include <utility>
 #include <vector>
@@ -33,6 +34,7 @@
 #include "bignum/big-overloads.h"
 #include "bignum/big.h"
 #include "snub-field.h"
+#include "util.h"
 #include "vec3.h"
 
 namespace {
@@ -261,7 +263,7 @@ void WriteSnubCube() {
 
 // Nopert #231 has 20 vertices: four seeds, turned by multiples of 72 degrees
 // around the z axis. This writes lists for all solids of this kind whose
-// vertices are close to the given ones, whatever numbers the seeds are.
+// seeds are close to the given ones, whatever numbers they are.
 //
 // The five images of a seed have the same z, and their sum has x = y = 0. So
 // the vertices V are given by 36 of their coordinates: for each seed, x and y
@@ -271,20 +273,21 @@ void WriteSnubCube() {
 constexpr int NUM_SEEDS = 4;
 constexpr int NUM_PARTS = 9 * NUM_SEEDS;
 
-// The seeds, and the cosine and the sine of 72 degrees, over 10^18. (See
-// seedVertex in proof/Nopert231/Vertices.lean.)
+// The seeds are read from the table seedVertex in this file.
+constexpr const char *DEFINITION = "../../proof/Nopert231/Definition.lean";
+
+// The cosine and the sine of 72 degrees, over 10^18.
 constexpr int64_t DECIMALS = 1'000'000'000'000'000'000;
-constexpr std::array<Int3, NUM_SEEDS> SEEDS = {
-  Int3{42458186590289326, 567100719501790307, 564825745458003459},
-  Int3{-170282101451296722, 938646125467219429, 299912408997539112},
-  Int3{-279581442950743275, 891515040028923345, -42130745709451967},
-  Int3{57446211266240166, 601378495420755943, -762954469906766075}};
 constexpr int64_t COSINE = 309016994374947424, SINE = 951056516295153572;
 
-// Each coordinate of a vertex may differ from the computed one by 1 / this.
-// The solids in the theorem are within 6 * 10^-16 of vertices that are within
-// 4 * 10^-16 of the turned seeds. The numbers above add less than 10^-17.
-constexpr int64_t INVERSE_TOLERANCE = 900'000'000'000'000;
+// In the theorem, each coordinate of a seed may be 10^-13 away from the table.
+// Then a coordinate of a turned seed changes by at most sqrt(2) times as much.
+// This also has room for the errors of the numbers above. (See coords_close in
+// proof/CompactNopert231/Models.lean.)
+const BigRat &Tolerance() {
+  static const BigRat tolerance(142, 1'000'000'000'000'000);
+  return tolerance;
+}
 
 // The coordinates of the lists have about this many binary digits. With 30
 // digits the lists are too far from the solid for the certificate, and with 49
@@ -293,6 +296,34 @@ constexpr int LIST_BITS = 40;
 constexpr int64_t LIST_D = 36;
 
 using List = std::array<Int3, 5 * NUM_SEEDS>;
+using Seed = std::array<BigRat, 3>;
+
+std::array<Seed, NUM_SEEDS> ReadSeeds() {
+  const std::string text = Util::ReadFile(DEFINITION);
+  CHECK(!text.empty()) << "Can't read " << DEFINITION;
+  static constexpr std::string_view START = "def seedVertex", OPEN = ":= ![";
+  size_t begin = text.find(START);
+  CHECK(begin != std::string::npos) << "No table in " << DEFINITION;
+  begin = text.find(OPEN, begin);
+  CHECK(begin != std::string::npos) << "No table in " << DEFINITION;
+  begin += OPEN.size();
+  const size_t end = text.find("\n]", begin);
+  CHECK(end != std::string::npos) << "The table has no end.";
+
+  // Without the brackets, the table is a list of fractions.
+  std::string table = text.substr(begin, end - begin);
+  for (char &c : table) {
+    if (c == '!' || c == '[' || c == ']' || c == ',' || c == '\n') c = ' ';
+  }
+  const std::vector<std::string> fractions = Util::Tokenize(table, ' ');
+  CHECK(fractions.size() == 3 * NUM_SEEDS) << fractions.size();
+
+  std::array<Seed, NUM_SEEDS> seeds;
+  for (int i = 0; i < 3 * NUM_SEEDS; i++) {
+    seeds[i / 3][i % 3] = BigRat(fractions[i]);
+  }
+  return seeds;
+}
 
 std::vector<List> FivefoldLists() {
   // In the order of the lists: for each seed x for four images, y, and z.
@@ -301,7 +332,7 @@ std::vector<List> FivefoldLists() {
   auto AddPart = [&](const BigRat &value, std::initializer_list<int> plus,
                      std::initializer_list<int> minus, int axis) {
     const int64_t sign = BigRat::Sign(value);
-    CHECK(BigRat::Abs(value) > BigRat(1, INVERSE_TOLERANCE)) << "No sign.";
+    CHECK(BigRat::Abs(value) > Tolerance()) << "No sign.";
     List part = {};
     for (int v : plus) part[v][axis] = sign;
     for (int v : minus) part[v][axis] = -sign;
@@ -309,11 +340,12 @@ std::vector<List> FivefoldLists() {
     parts.push_back(part);
   };
 
+  const std::array<Seed, NUM_SEEDS> seeds = ReadSeeds();
   const BigRat cosine(COSINE, DECIMALS), sine(SINE, DECIMALS);
   for (int s = 0; s < NUM_SEEDS; s++) {
     // Vertex 4k + s is seed s, turned k times.
     std::array<std::array<BigRat, 4>, 2> images;
-    BigRat x(SEEDS[s][0], DECIMALS), y(SEEDS[s][1], DECIMALS);
+    BigRat x = seeds[s][0], y = seeds[s][1];
     for (int k = 0; k < 4; k++) {
       images[0][k] = x;
       images[1][k] = y;
@@ -326,8 +358,7 @@ std::vector<List> FivefoldLists() {
         AddPart(images[axis][k], {4 * k + s}, {16 + s}, axis);
       }
     }
-    AddPart(BigRat(SEEDS[s][2], DECIMALS), {s, 4 + s, 8 + s, 12 + s, 16 + s},
-            {}, 2);
+    AddPart(seeds[s][2], {s, 4 + s, 8 + s, 12 + s, 16 + s}, {}, 2);
   }
   CHECK(b.size() == NUM_PARTS);
 
@@ -348,7 +379,7 @@ std::vector<List> FivefoldLists() {
     const BigRat change = BigRat(std::abs(total - m[j])) +
       BigRat(NUM_PARTS - 1) * BigRat(std::abs(m[j]));
     CHECK(b[j] * BigRat(total) - BigRat(m[j]) * sum >
-          change * BigRat(1, INVERSE_TOLERANCE))
+          change * Tolerance())
       << "A solid isn't between the lists.";
   }
 
@@ -371,9 +402,8 @@ std::vector<List> FivefoldLists() {
 void WriteNopert231() {
   Print("# Nopert #231. A multiple of each solid with exact fivefold symmetry "
         "whose\n"
-        "# vertices are within 6 * 10^-16 of the published ones is a convex "
-        "combination\n"
-        "# of these {} lists of integer vertices.\n"
+        "# seeds are within 10^-13 of the table in the definition is a convex\n"
+        "# combination of these {} lists of integer vertices.\n"
         "symmetry data-all-charts\n"
         "supports list\n"
         "cell 0 0 40 13\n"

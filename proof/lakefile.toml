@@ -42,24 +42,16 @@ name = "Noperts"
 roots = []
 globs = [
   "Basic",
-  "Bounding",
   "Cayley",
-  "ConvertPose",
   "EuclideanSpaceNotation",
   "MainTheorem",
   "MathlibSubset",
-  "MatrixPose",
   "Nopert",
   "Nopert2D",
-  "PointSym",
-  "Pose",
-  "PoseClasses",
   "RealMod",
-  "Util",
   "BalancedSupport.+",
   "Bounding.+",
   "Pipeline.+",
-  "RationalApprox.+",
   "Rupert.+",
 ]
 

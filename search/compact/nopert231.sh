@@ -1,6 +1,7 @@
 #!/bin/bash
-# Finds the certificate of #231 again, checks it, and writes
-# proof/CompactNopert231.
+# Finds a certificate of #231, checks it, and writes proof/CompactNopert231.
+# It isn't the committed certificate, but it is just as valid. The committed one
+# was found with five lists, and holds for all 36.
 # Usage: ./nopert231.sh [THREADS]
 set -e
 cd "$(dirname "$0")"

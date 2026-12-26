@@ -185,9 +185,9 @@ memory in the kernel. So the certificates are cut into 24 and 49 small files; a 
 ### #231
 
 `./nopert231.sh` does the same for #231, and writes `proof/CompactNopert231`. This solid has only the rotations around one axis by multiples of 72 degrees, so there are three view charts (`symmetry data-all-charts`).
-The 36 lists in its file are around all solids with this symmetry whose vertices are within 6 · 10⁻¹⁶ of the published ones; that is what `Between.lean` proves, which is written by hand like `Models.lean` and `Final.lean`.
+The 36 lists in its file are around all solids with this symmetry whose seeds are within 10⁻¹³ of the table `seedVertex` in `proof/Nopert231/Definition.lean`; that is what `Between.lean` proves, which is written by hand like `Models.lean`, `Planar.lean`, `NotIsolated.lean` and `Final.lean`.
 
-The certificate has 21,653 leaves and 1.98 million binary digits. It was found with five lists, which are around the two published solids only, in 4 minutes with 6 threads. It is also valid for the 36 lists.
-The script searches with the 36 lists, and finds another certificate in 10 minutes with 4 threads. A leaf takes about three times as long to check in the kernel as with the five lists. There are 288 files; each needs up to 4.8 GB, and all together about 10 minutes with 6 jobs.
+The committed certificate has 21,653 leaves and 1.98 million binary digits. It was found with five lists, which are around two of these solids only, in 4 minutes with 6 threads, and it holds for all 36 lists.
+The script searches with the 36 lists, in 10 minutes with 4 threads. It finds a different certificate, which is just as valid. A leaf takes about three times as long to check in the kernel as with the five lists. There are 288 files; each needs up to 4.8 GB, and all together about 10 minutes with 6 jobs.
 
-`./vertex-lists.exe nopert231` writes the lists, and checks with exact arithmetic that all these solids are positive combinations of them.
+`./vertex-lists.exe nopert231` reads the table, writes the lists, and checks with exact arithmetic that all these solids are positive combinations of them.
