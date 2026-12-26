@@ -12,7 +12,7 @@ set_option autoImplicit false
 /-!
 # Type 29: a needle has an inward motion
 
-The regions are `28 ≤ a` (both signs of `1 - k`) and `22.4 ≤ a`, `1 ≤ k`. From the rows of a solid in normal form we get
+The regions are `1 ≤ k` with `28 ≤ a` or with `22.4 ≤ a`, `R < 2.2`, and `k < 1` with `10 ≤ g`. From the rows of a solid in normal form we get
 `NeedleBounds`, then `ConeBounds`, then every corner condition of `hasInwardMotion_of_cones` except the one at `A`,
 and that one is `NeedleBounds.cone_A`.
 -/
@@ -203,6 +203,59 @@ theorem h_ge_of_one_le (R : NeedleRows N) (hb0 : 0 < N.b0) (hk1 : 1 ≤ N.h2) (h
     rw [a1, mul_assoc N.h0 (cr N * cx N), a2, mul_assoc N.h0 (_ + _), a3, ← b1]
     linarith
 
+/-- For `1 ≤ k` and `28 ≤ a`, the row `(1 - t) a ≤ s (b + h)` and the far row give a lower bound for `r`:
+`(1 - r) ≤ h (1 + l)` and `h (1 - r) (1 - ν - w) ≤ l + r`. -/
+theorem r_ge_of_one_le (R : NeedleRows N) (hb0 : 0 < N.b0) (hk1 : 1 ≤ N.h2) (ha : 28 ≤ -N.a0)
+    (hl : cl N ≤ 45 / 1000 * cr N) (hw : cw N ≤ 1 / -N.a0) (hν : cν N ≤ 0)
+    (hE01 : (1 - N.t) * -N.a0 ≤ N.s * (N.b0 + N.h0)) (hSZ : N.h2 - cl N - cq N < cr N)
+    (hFar : N.h2 * (1 - (N.h2 - cl N - cq N) * (N.b0 + (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2)) ≤
+      N.h0 * (1 + (N.h2 - cl N - cq N) * (-N.b2 / (1 + -N.a2 - N.h2)))) : 3067 / 10000 ≤ cr N := by
+  by_contra hr'
+  push Not at hr'
+  have hr := cr_pos R
+  have hl0 := cl_pos N R.hah
+  have hh := N.hh0
+  have hw28 : cw N ≤ 1 / 28 := hw.trans (one_div_le_one_div_of_le (by norm_num) ha)
+  -- `r f ≤ l`
+  have hf0 : 0 < -N.b2 / (1 + -N.a2 - N.h2) := div_pos R.he (cg_pos R)
+  have hrf : cr N * (-N.b2 / (1 + -N.a2 - N.h2)) ≤ cl N := by
+    have h1 := mul_le_mul_of_nonneg_left (show (N.s - 1) * (-N.b2 / (1 + -N.a2 - N.h2)) ≤ 1 by linarith [J_pos R, R.ht1]) hl0.le
+    have : cr N = (N.s - 1) * cl N := rfl
+    rw [this]; linarith
+  -- the far row
+  have h1 : 1 - cr N ≤ N.h0 * (1 + cl N) := by
+    have hp0 : 0 < N.b0 + (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2 :=
+      add_pos hb0 (mul_pos (div_pos (sub_pos.2 R.hah) (cg_pos R)) R.he)
+    have hp1 : N.b0 + (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2 ≤ 1 := by linarith [R.hδ]
+    have g1 : (N.h2 - cl N - cq N) * (N.b0 + (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2) ≤ cr N :=
+      (mul_le_mul_of_nonneg_right hSZ.le hp0.le).trans (mul_le_of_le_one_right hr.le hp1)
+    have g2 : (N.h2 - cl N - cq N) * (-N.b2 / (1 + -N.a2 - N.h2)) ≤ cl N :=
+      (mul_le_mul_of_nonneg_right hSZ.le hf0.le).trans hrf
+    calc 1 - cr N ≤ N.h2 * (1 - cr N) := le_mul_of_one_le_left (by linarith) hk1
+      _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith) (by linarith)
+      _ ≤ _ := hFar
+      _ ≤ _ := mul_le_mul_of_nonneg_left (by linarith) hh.le
+  -- the row of the edge 01
+  have h2 : N.h0 * (1 - cr N) * (27 / 28) ≤ cl N + cr N := by
+    have e1 : cz N = (N.a0 + N.h0) * cν N + N.h0 * cw N + N.b0 := rfl
+    have e2 : cy N = N.s * cν N + N.t := rfl
+    have e3 : cl N * N.s = cl N + cr N := by unfold cr; ring
+    have g1 := mul_le_mul_of_nonneg_left hE01 hl0.le
+    have g2 : cl N * ((1 - N.t) * -N.a0) = (1 - cy N) * (N.h0 * (1 + cl N)) + (cl N + cr N) * (-N.a0 * cν N) := by
+      rw [e2, ← cl_mul_a R, ← e3]; ring
+    have g3 : cl N * (N.s * (N.b0 + N.h0)) =
+        (cl N + cr N) * (cz N + N.h0 * (1 - (cν N + cw N)) + -N.a0 * cν N) := by rw [← mul_assoc, e3, e1]; ring
+    rw [g2, g3] at g1
+    have hm : 0 < cl N + cr N := by linarith
+    have g4 := mul_lt_mul_of_pos_left (cz_lt R) hm
+    have g5 := mul_le_mul_of_nonneg_right (row_UY R) (mul_pos hh (show 0 < 1 + cl N by linarith)).le
+    have g6 : N.h0 * (1 - cr N) * (27 / 28) ≤ N.h0 * (1 - cr N) * (1 - (cν N + cw N)) :=
+      mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg hh.le (by linarith))
+    linarith
+  have h3 := mul_le_mul_of_nonneg_right h1 (show 0 ≤ 1 - cr N by linarith)
+  have h4 := mul_le_mul_of_nonneg_right h2 (show 0 ≤ 1 + cl N by linarith)
+  nlinarith
+
 /-! ### The regions -/
 
 /-- **The bounds of the corners give the motion.** -/
@@ -277,96 +330,6 @@ theorem hasInwardMotion_of_one_le (R : NeedleRows N) (hb0 : 0 < N.b0) (hk1 : 1 �
     · exact Or.inl (hw28 h1)
     · exact Or.inr (Or.inl ⟨hk1, h2, hw1⟩)
 
-/-- For `28 ≤ a` and `k < 1` the rows exclude `g < 10`. -/
-theorem ten_le_g (R : NeedleRows N) (ha : 28 ≤ -N.a0) (hk0 : 884 / 1000 ≤ N.h2) (hk1 : N.h2 < 1) (hr0 : 3067 / 10000 ≤ cr N)
-    (hr1 : cr N < 1) (hl : cl N ≤ 79 / 1000 * cr N) (hw : cw N ≤ 1 / 28) : 10 ≤ 1 + -N.a2 - N.h2 := by
-  by_contra hg
-  push Not at hg
-  have hl0 := cl_pos N R.hah
-  have hw0 := cw_pos R hr1
-  have hh0 := N.hh0
-  have hl27 : 27 * cl N ≤ N.h0 := by
-    have := mul_le_mul_of_nonneg_left (show 27 ≤ -N.a0 - N.h0 by linarith [R.hh1]) hl0.le
-    linarith [cl_mul' R]
-  have hq9 : cq N ≤ 9 * cl N := by unfold cq; exact mul_le_mul_of_nonneg_right (by linarith) hl0.le
-  have hq3 : cq N ≤ N.h2 / 3 := by linarith [R.hhk]
-  have hν : cν N ≤ 0 := by
-    by_contra hν
-    push Not at hν
-    have h1 := row_AXp R hν.le
-    have h2 := row_CP R
-    have h3 := row_BC R
-    have hy1 : 0 < 1 - cy N := by
-      by_contra h
-      push Not at h
-      have h4 := mul_nonneg (mul_pos hν (cw_pos R hr1)).le hν.le
-      have h5 := y_gt R
-      have h6 := row_UY R
-      have h7 := row_ZY R
-      have h8 := mul_pos (cr_pos R) (hw0.trans_le (row_YT R))
-      have h9 : cl N * (N.h0 * (cw N + cν N)) ≤ cl N * 1 := by
-        refine mul_le_mul_of_nonneg_left ?_ hl0.le
-        by_contra hc
-        push Not at hc
-        have g1 : cl N * (cz N - N.h0 * (cw N + cν N)) < 0 := mul_neg_of_pos_of_neg hl0 (by linarith [cz_lt R])
-        have g2 : 0 < N.h0 * (1 + cl N) * cw N := by positivity
-        linarith
-      have h10 : 0 ≤ cl N * (cl N + cr N) := by positivity
-      have h11 := cl_cx R
-      have h12 : cl N * cx N ≤ 79 / 1000 * cw N := by
-        have := mul_le_mul_of_nonneg_right hl (hw0.trans_le (row_YT R)).le
-        linarith
-      have h13 : 0 < -N.b2 / (1 + -N.a2 - N.h2) := div_pos R.he (cg_pos R)
-      linarith
-    have ha' : 0 < cl N + cr N := by linarith
-    have h4 : cr N * cN N ≤ cM N := by
-      refine le_of_mul_le_mul_left ?_ ha'
-      have := mul_le_mul_of_nonneg_right (show cy N - cν N ≤ cw N by linarith [row_UY R]) hy1.le
-      linarith
-    have hM : 0 < cM N := pos_of_mul_pos_right ((mul_pos hy1 hw0).trans_le h2) ha'.le
-    have hNN := hM.trans_le (cM_le_cN R hr1)
-    have h5 := mul_le_mul_of_nonneg_left h4 (show 0 ≤ N.h2 by linarith)
-    have h6 : N.h2 * cr N ≤ cq N := le_of_mul_le_mul_right (by linarith) hNN
-    have h7 := mul_le_mul_of_nonneg_right hk0 (cr_pos R).le
-    linarith
-  have hM := cM_pos R hr1 hν (by linarith)
-  have hMN := cM_le_cN R hr1
-  have hNN := hM.trans_le hMN
-  have hML := cM_le_cL R hr1
-  have hrM := crN_le_M R hν (by linarith)
-  have hqN : cq N * cN N ≤ N.h2 * cM N := by
-    have h5 := mul_le_mul_of_nonneg_left hrM (show 0 ≤ N.h2 by linarith)
-    have h7 := mul_le_mul_of_nonneg_right hk0 (cr_pos R).le
-    have h8 := mul_le_mul_of_nonneg_right (show cq N ≤ N.h2 * cr N by linarith) hNN.le
-    linarith
-  have ha' : 0 < cl N + cr N := by linarith
-  have hη : 0 ≤ cη N := nonneg_of_mul_nonneg_right ((mul_nonneg ha'.le (sub_nonneg.2 hqN)).trans (row_AC R))
-    (by linarith [row_UY R])
-  have hkM := h_lower (D := N.h2 - cq N) rfl (by linarith) R.hhk.le hh0 hMN hML hw0 (row_YT R)
-    (add_pos hl0 (cq_pos R)) (sub_nonneg.2 hk1.le) hη hM (row_OA R) (row_AZ R)
-  have hD : N.h2 - cq N ≤ 112 / 100 * cr N := by
-    have h1 := mul_nonneg (sub_nonneg.2 R.hhk.le) (sub_nonneg.2 hML)
-    have h2 := mul_le_mul_of_nonneg_left (row_CP R) (show 0 ≤ N.h2 - cq N by linarith)
-    have h3 := mul_le_mul_of_nonneg_left (show (N.h2 - cq N) * cM N ≤ (cz N - cη N) * cw N by linarith [row_OA R]) ha'.le
-    have h4 := mul_le_mul_of_nonneg_left (show cz N - cη N ≤ 1 by linarith [cz_lt R]) (mul_pos ha' hw0).le
-    have h5 := mul_le_mul_of_nonneg_left (show 27 / 28 ≤ 1 - cy N by linarith [row_UY R])
-      (mul_nonneg (show 0 ≤ N.h2 - cq N by linarith) hw0.le)
-    have h6 : (N.h2 - cq N) * (27 / 28) ≤ cl N + cr N := by
-      refine le_of_mul_le_mul_right ?_ hw0; linarith
-    linarith
-  have hh : 436 / 1000 ≤ N.h0 := by
-    have h1 : N.h2 * cr N ≤ N.h0 := by
-      refine le_of_mul_le_mul_right ?_ hNN
-      have := mul_le_mul_of_nonneg_left hrM (show 0 ≤ N.h2 by linarith); linarith
-    have h2 := mul_le_mul hk0 (show 52 / 100 ≤ cr N by linarith) (by norm_num) (show 0 ≤ N.h2 by linarith)
-    linarith
-  have B := needleBounds_of_rows R hν hk0 (by linarith) hh (by linarith) hr1 (by linarith [R.hh1]) (by linarith)
-    (by have := mul_pos (cr_pos R) hNN; linarith)
-  have := q_lb B
-    { z_lt := cz_lt R, l_le := by linarith [R.hh1], l_le_r := hl, w_le_r := by linarith, r_ge := hr0
-      w_le := Or.inl hw, h_ge := fun _ => by have := mul_pos (show 0 < N.h2 by linarith) hM; linarith } hw
-  linarith
-
 open WallG10 in
 /-- The row `(1 - t) a ≤ s (b + h)` in the letters of `parOf N`. -/
 theorem row_E01 (R : NeedleRows N) (hg : 10 ≤ 1 + -N.a2 - N.h2)
@@ -389,35 +352,6 @@ theorem row_E01 (R : NeedleRows N) (hg : 10 ≤ 1 + -N.a2 - N.h2)
     change 1 + (N.s - 1) * cl N / cl N = _
     field_simp; ring
   rw [e1, e2, e3, e4]; exact hE01
-
-open WallG10 in
-/-- **The case `28 ≤ a`, `k < 1`.** Here `10 ≤ g`, so the bounds of the region `10 ≤ g` apply. -/
-theorem hasInwardMotion_of_lt_one (R : NeedleRows N) (hH : G10.Par.Hyp (parOf N)) (ha : 28 ≤ -N.a0)
-    (hk0 : 884 / 1000 ≤ N.h2) (hr0 : 3067 / 10000 ≤ cr N) (hl : cl N ≤ 79 / 1000 * cr N) (hw : cw N ≤ 1 / -N.a0)
-    (hE01 : (1 - N.t) * -N.a0 ≤ N.s * (N.b0 + N.h0)) : HasInwardMotion (univ.image x) := by
-  have hk1 : N.h2 < 1 := hH.hk1
-  have hr1 : cr N < 1 := hH.hr1
-  have hw28 : cw N ≤ 1 / 28 := hw.trans (one_div_le_one_div_of_le (by norm_num) ha)
-  have hg := ten_le_g R ha hk0 hk1 hr0 hr1 hl hw28
-  have hl0 := cl_pos N R.hah
-  have hz : (parOf N).z ≤ 1 / 10 := by
-    have : (parOf N).z = 1 / (1 + -N.a2 - N.h2) := rfl
-    rw [this, div_le_div_iff₀ (by linarith) (by norm_num)]; linarith
-  have hE := row_E01 R hg hE01
-  have B := G10.Motion.needleBounds hH hz hE
-  have hkM := G10.Motion.kMp_le_hNp hH hz
-  rw [parOf_Np N R.hah, parOf_Mp N R.hah] at hkM
-  rw [parOf_η N R.hah R.hck, parOf_z N R.hah, parOf_y N R.hah, parOf_nu N R.hah, parOf_q N, parOf_Np N R.hah,
-    parOf_Mp N R.hah, parOf_Lp N] at B
-  have hkM' : N.h2 * cM N ≤ N.h0 * cN N := hkM
-  have hM : 0 < cM N := B.M_pos
-  refine hasInwardMotion_of_sharp R.hah B
-    { z_lt := cz_lt R, l_le := ?_, l_le_r := hl, w_le_r := by linarith, r_ge := hr0
-      w_le := Or.inl hw28
-      h_ge := fun _ => by
-        have := mul_pos (show 0 < N.h2 by linarith) hM; linarith }
-  have := mul_le_mul_of_nonneg_left (show 27 ≤ -N.a0 - N.h0 by linarith [R.hh1]) hl0.le
-  linarith [cl_mul' R, R.hh1]
 
 open WallG10 in
 /-- **The region `10 ≤ g`, `k < 1`** (every `a`): the hypotheses at the place where it is used in `WallG10`. -/
@@ -451,30 +385,30 @@ theorem g10_needle_motion (R : NeedleRows N) (hH : G10.Par.Hyp (parOf N)) (hg : 
 /-! ### The call sites, in the letters of the regions -/
 
 open WallQuadRow in
-/-- `R < ρ` gives `1 / ρ < r`, and `ε < e` gives `l < e r`. -/
-theorem ranges_of (hs : 1 < N.s) (hah : N.h0 < -N.a0) {e ρ : ℝ} (hε : eps_of N.s ≤ e)
-    (hR : R_of (-N.a0) N.h0 N.s ≤ ρ) (hR1 : 1 < R_of (-N.a0) N.h0 N.s) :
-    cr N < 1 ∧ cl N ≤ e * cr N ∧ 1 ≤ ρ * cr N := by
+/-- `1 < R` gives `r < 1`, and `ε < e` gives `l < e r`. -/
+theorem ranges_of (hs : 1 < N.s) (hah : N.h0 < -N.a0) {e : ℝ} (hε : eps_of N.s ≤ e)
+    (hR1 : 1 < R_of (-N.a0) N.h0 N.s) : cr N < 1 ∧ cl N ≤ e * cr N := by
   have hl0 := cl_pos N hah
   have hr : 0 < cr N := mul_pos (sub_pos.2 hs) hl0
   have h1 := R_mul_cr N hah hs
   have h2 := eps_eq N hah
-  refine ⟨?_, ?_, ?_⟩
+  refine ⟨?_, ?_⟩
   · have := mul_lt_mul_of_pos_right hR1 hr; linarith
   · have h3 := mul_le_mul_of_nonneg_right hε hr.le
     rw [h2] at h3
     linear_combination h3 - cl N * h1
-  · have := mul_le_mul_of_nonneg_right hR hr.le; linarith
 
 theorem cw_eq : cw N = (⟪x 3 - x 1, x 5 - x 1⟫ - ⟪x 4 - x 1, x 5 - x 1⟫) / ⟪x 5 - x 1, x 5 - x 1⟫ := by
   rw [cw, ← inner_sub_left, sub_sub_sub_cancel_right]
 
 open WallQuadRow in
-/-- **The region `22.4 < a < 28`, `1 ≤ k`**: the hypotheses at the place where it is used in `WallK1Wrap`. -/
-theorem k1_needle_motion (R : NeedleRows N) (hb0 : 0 < N.b0) (hε : eps_of N.s < 42 / 1000) (ha : 224 / 10 < -N.a0)
-    (hR1 : 1 < R_of (-N.a0) N.h0 N.s) (hR : R_of (-N.a0) N.h0 N.s < 22 / 10) (hk1 : 1 ≤ N.h2) (hk : N.h2 < 1031 / 1000)
+/-- **The case `1 ≤ k`**, for `28 ≤ a` and for `22.4 < a` with `R < 2.2`, in the letters of `WallK1Wrap`. -/
+theorem k1_needle_motion (R : NeedleRows N) (hb0 : 0 < N.b0) (hε : eps_of N.s < 45 / 1000)
+    (hR1 : 1 < R_of (-N.a0) N.h0 N.s) (hk1 : 1 ≤ N.h2)
+    (hreg : 28 ≤ -N.a0 ∨ 224 / 10 < -N.a0 ∧ R_of (-N.a0) N.h0 N.s < 22 / 10 ∧ N.h2 < 1031 / 1000)
     (hν : ⟪x 4 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫ < 0)
     (hw : (⟪x 3 - x 1, x 5 - x 1⟫ - ⟪x 4 - x 1, x 5 - x 1⟫) / ⟪x 5 - x 1, x 5 - x 1⟫ ≤ 1 / -N.a0)
+    (hE01 : (1 - N.t) * -N.a0 ≤ N.s * (N.b0 + N.h0))
     (hSZ : N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s) (hAK : -N.a0 * (N.h2 - 1) < N.h2 * (1 - N.h0))
     (hFar : ((1 + -N.a2 - N.h2) * (N.h2 * N.b0 + N.h0 * -N.b2) + -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)) *
         (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) ≤
@@ -482,33 +416,23 @@ theorem k1_needle_motion (R : NeedleRows N) (hb0 : 0 < N.b0) (hε : eps_of N.s <
         -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)))
     (hF : ⟪(1 + -N.a2 - N.h2) • (x 4 - x 1) + (-N.b2) • (x 5 - x 1), (1 + -N.a2 - N.h2) • (x 4 - x 1) + (-N.b2) • (x 5 - x 1)⟫ ≤
       N.h2 * ⟪(1 + -N.a2 - N.h2) • (x 4 - x 1) + (-N.b2) • (x 5 - x 1), x 3 - x 4⟫) : HasInwardMotion (univ.image x) := by
-  obtain ⟨h1, h2, h3⟩ := ranges_of R.hs R.hah hε.le hR.le hR1
-  exact hasInwardMotion_of_one_le R hb0 hk1 (by linarith) hν.le h1 (by linarith [cr_pos R]) (cw_eq.trans_le hw)
-    (Or.inr ⟨ha.le, by linarith⟩) hSZ hAK hFar hF
-
-open WallQuadRow in
-/-- **The region `28 ≤ a`**: the hypotheses at the place where it is used in `WallA28`. For `k < 1` they include the
-hypotheses of the region `10 ≤ g`, which hold for every `k < 1`. -/
-theorem a28_needle_motion (R : NeedleRows N) (hb0 : 0 < N.b0) (ha : 28 ≤ -N.a0) (hε : eps_of N.s < 79 / 1000)
-    (hR1 : 1 < R_of (-N.a0) N.h0 N.s) (hR : R_of (-N.a0) N.h0 N.s < 326 / 100) (hk0 : 884 / 1000 < N.h2)
-    (hw : (⟪x 3 - x 1, x 5 - x 1⟫ - ⟪x 4 - x 1, x 5 - x 1⟫) / ⟪x 5 - x 1, x 5 - x 1⟫ ≤ 1 / -N.a0)
-    (hlt : N.h2 < 1 → G10.Par.Hyp (WallG10.parOf N) ∧ (1 - N.t) * -N.a0 ≤ N.s * (N.b0 + N.h0))
-    (hge : 1 ≤ N.h2 → N.h2 ≤ 1038 / 1000 ∧ ⟪x 4 - x 1, x 5 - x 1⟫ < 0 ∧ N.h2 * -N.a0 - N.h0 * -N.a2 < N.h0 * N.s ∧
-      -N.a0 * (N.h2 - 1) < N.h2 * (1 - N.h0) ∧
-      ((1 + -N.a2 - N.h2) * (N.h2 * N.b0 + N.h0 * -N.b2) + -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)) *
-        (N.h0 * -N.a2 + -N.a0 * (1 - N.h2)) ≤
-      (-N.a0 - N.h0) * ((1 + -N.a2 - N.h2) * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)) +
-        -N.b2 * (N.h2 * -N.a0 - N.h0 * -N.a2)) ∧
-      ⟪(1 + -N.a2 - N.h2) • (x 4 - x 1) + (-N.b2) • (x 5 - x 1), (1 + -N.a2 - N.h2) • (x 4 - x 1) + (-N.b2) • (x 5 - x 1)⟫ ≤
-        N.h2 * ⟪(1 + -N.a2 - N.h2) • (x 4 - x 1) + (-N.b2) • (x 5 - x 1), x 3 - x 4⟫) : HasInwardMotion (univ.image x) := by
-  obtain ⟨h1, h2, h3⟩ := ranges_of R.hs R.hah hε.le hR.le hR1
-  have hr0 : 3067 / 10000 ≤ cr N := by linarith
-  rcases lt_or_ge N.h2 1 with hk | hk
-  · obtain ⟨hH, hE⟩ := hlt hk
-    exact hasInwardMotion_of_lt_one R hH ha hk0.le hr0 h2 (cw_eq.trans_le hw) hE
-  · obtain ⟨g1, g2, g3, g4, g5, g6⟩ := hge hk
-    exact hasInwardMotion_of_one_le R hb0 hk g1 (div_neg_of_neg_of_pos g2 (cYY_pos N)).le h1 h2 (cw_eq.trans_le hw)
-      (Or.inl ⟨ha, hr0⟩) g3 g4 g5 g6
+  obtain ⟨h1, h2⟩ := ranges_of R.hs R.hah hε.le hR1
+  have hr := cr_pos R
+  have hw' : cw N ≤ 1 / -N.a0 := cw_eq.trans_le hw
+  have hh := N.hh0
+  have ha : 224 / 10 ≤ -N.a0 := by rcases hreg with h | h <;> linarith
+  refine hasInwardMotion_of_one_le R hb0 hk1 ?_ hν.le h1 (by linarith) hw' ?_ hSZ hAK hFar hF
+  · rcases hreg with h | ⟨-, -, h⟩
+    · have h3 := mul_le_mul_of_nonneg_right h (sub_nonneg.2 hk1)
+      have h4 := mul_pos (show 0 < N.h2 by linarith) hh
+      linarith
+    · linarith
+  · rcases hreg with h | ⟨h, hR, -⟩
+    · exact Or.inl ⟨h, r_ge_of_one_le R hb0 hk1 h h2 hw' hν.le hE01 (kq_lt R hSZ) (row_far R hFar)⟩
+    · refine Or.inr ⟨ha, ?_⟩
+      have := mul_le_mul_of_nonneg_right hR.le hr.le
+      rw [R_mul_cr N R.hah R.hs] at this
+      linarith
 
 end
 

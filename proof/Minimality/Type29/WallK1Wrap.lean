@@ -1,7 +1,8 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type29.WallA28
+public import Minimality.Type29.WallAK
+public import Minimality.Type29.WallE01
 public import Minimality.Type29.NeedleClose
 public import Minimality.Type29.WallK1Boot
 
@@ -333,7 +334,7 @@ set_option maxHeartbeats 1000000 in
 /-- The bootstrap: `0.0326 < ε < 0.042`, `22.4 < a`, `R < 2.2` and `k < 1.031` (a block of
 `wallK1_ofT`). -/
 private lemma k1w_boot_bounds {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ} (hk_ge : 1 ≤ k) (ht : t < 1)
-    (H : Cvx a b h c e k s t) (hha : h < a) (ha_lt28 : a < 28) (hAK' : a * (k - 1) < k * (1 - h))
+    (H : Cvx a b h c e k s t) (hha : h < a) (hAK' : a * (k - 1) < k * (1 - h))
     (hs1_ne : s - 1 ≠ 0) (h1ck_ne : 1 + c - k ≠ 0)
     (hperp_raw : a * h * -⟪x 4 - x 1, (1 / h) • (x 0 - x 1 - (⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x
       5 - x 1⟫) • (x 5 - x 1))⟫ ≤ (1 - ⟪x 0 - x 1, x 5 - x 1⟫ / ⟪x 5 - x 1, x 5 - x 1⟫) * (b * ⟪x 5
@@ -374,7 +375,7 @@ private lemma k1w_boot_bounds {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ} (hk_
       (hscale8 : ∀ {p : ℝ}, p = D0 / w → ε * (R * (N0 / D0) - 1) * p ≥ S * τ * p + w * (R * (x_ / w)
         - 1) * (1 + ε * (x_ / w))) (hτ_ub : τ ≤ ε * (R - 1) * (1 + f) / (R * (1 + ε)))
       (hδ_lt_ε : δ < ε),
-    (326 / 10000 < ε) ∧ (ε < 42 / 1000) ∧ (224 / 10 < a) ∧ (R < 22 / 10) ∧ (k < 1031 / 1000) := by
+    ε < 45 / 1000 ∧ (a < 28 → ε < 42 / 1000 ∧ 224 / 10 < a ∧ R < 22 / 10 ∧ k < 1031 / 1000) := by
   intro g ε u C R E f δ τ Δ M n T Hsc Hk S p0 lam1 YY X Y_v Z P ν v w x_ F N0 D0 σ z_val j0 b1
     hε_pos hg_pos hu_pos hC_pos hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hJ_pos hτ_pos hΔ_pos hΔ_lt1
     hT_pos hM_pos hτ_lt hS_pos hp0_pos hH_pos hHk_ge_H hHk_pos hH_lb hYY_pos hYY_ne hXY hX_eq hz_eq
@@ -433,7 +434,7 @@ private lemma k1w_boot_bounds {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ} (hk_
       rw [hlam_eq]; dsimp only [S, p0]
       field_simp [(by linarith only [hε_pos] : 1 + ε ≠ 0), h1fτ_p.ne']
     have hSp_gt1 : 1 + ε / R ≤ S * p0 := by
-      exact k1_Sp_gt1 H.ha H.hh H.hk hk_ge ha_lt28 hε_pos hε_lt01 hR_pos hR_lb rfl rfl hτ_lt
+      exact k1_Sp_gt1 H.ha H.hh H.hk hk_ge hε_pos hε_lt01 hR_pos hR_lb rfl rfl hτ_lt
         hτ_pos hf_pos hE_pos hJ_pos ht hax_lb hx_lb hw_pos hw_ub h27 hAK' h18 (le_max_right _ _)
         hΔ_pos h19
     have hm_pos : 0 < R * (N0 / D0) - 1 := by
@@ -515,11 +516,9 @@ private lemma k1w_boot_bounds {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ} (hk_
     k1_delta_bounds (δ := δ) (M := M) (p0 := p0) (E := E) (t := t) (τ := τ) H.hh hε_pos hR_pos hR_lb hf_eq
       hJ_pos ht hf_pos hp0_pos (by dsimp only [M, C, Δ]; linarith only [hΔ_lt1]) rfl h1δ_le hR_eq
       (by dsimp only [τ, tau_of, δ, del_of]; field_simp [H.hh.ne']) hτ_ub
-  obtain ⟨hε_lb_b, hε_ub_b, ha_lb_b, hR_ub_b, hk_ub_b⟩ :=
-    k1_boot_band H.ha ha_lt28 H.hh hε_pos hε_lt01 hR_lb hk_ge hΔ_pos hΔ_lt1
+  exact k1_boot_band H.ha H.hh hε_pos hε_lt01 hR_lb hk_ge hΔ_pos hΔ_lt1
       hb1_nn hb1_le_Δ hR_ge_db hf_pos hf_le_ε_b hJ_pos (by linarith only [hax_lb, hx_pos, hw_ub])
       hJ_R_b hR_eq hAK' h27 hδ_le_b h1δ_ae_b h28_raw
-  exact ⟨hε_lb_b, hε_ub_b, ha_lb_b, hR_ub_b, hk_ub_b⟩
 
 set_option linter.unusedVariables false in
 set_option maxHeartbeats 1000000 in
@@ -949,7 +948,7 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (
     (hPV : PerpV.WallPerpVNT N)
     (hBK1 : BranchK1.WallBranchK1NT N)
     (hAK : WallAK.WallAKNT N)
-    (hA28 : WallA28.WallA28NT N) :
+    (hE01 : WallE01.WallE01N N) :
     WallK1NT N := by
   intro hs1 hq hJ hm1ne
   by_contra hk_ge; push Not at hk_ge
@@ -961,7 +960,6 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (
   have hh1 : h ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
   have hhk : h < k := Edge34.hk_of H hh1 hq
   have hha : h < a := hA.ha (by linarith only [hq]) hhk
-  have ha_lt28 : a < 28 := hA28 hs1 hq hJ hm1ne
   have hHM : k * b + h * e < a * e + b * c := by
     have := hMH hs1.le (by linarith) hhk; linarith [mul_comm b k]
   have hordS : (1 - t) * (k * a - h * c) < s * (k * b + h * e - k + h) := by
@@ -1363,8 +1361,8 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (
     k1_delta_lt (S := S) (δ := δ) H.hh hh1 hε_pos hR_pos hR_lb hw_pos
       hD0_pos hax_ub hN0_le_D0 rfl hτ_lt hf_pos
       (by dsimp only [τ, tau_of, δ, del_of]; field_simp [H.hh.ne']) hhf_le (hscale8 rfl)
-  obtain ⟨hε_lb_b, hε_ub_b, ha_lb_b, hR_ub_b, hk_ub_b⟩ : (326 / 10000 < ε) ∧ (ε < 42 / 1000) ∧ (224 / 10 < a) ∧ (R < 22 / 10) ∧ (k < 1031 / 1000) :=
-    k1w_boot_bounds hk_ge ht H hha ha_lt28 hAK' hs1_ne h1ck_ne hperp_raw hε_pos hg_pos hu_pos hC_pos
+  obtain ⟨hε_ub_b, hlt28⟩ : ε < 45 / 1000 ∧ (a < 28 → ε < 42 / 1000 ∧ 224 / 10 < a ∧ R < 22 / 10 ∧ k < 1031 / 1000) :=
+    k1w_boot_bounds hk_ge ht H hha hAK' hs1_ne h1ck_ne hperp_raw hε_pos hg_pos hu_pos hC_pos
       hE_pos hf_pos hf_eq hR_lb hR_pos hR_eq hJ_pos hτ_pos hΔ_pos hΔ_lt1 hT_pos hM_pos hτ_lt hS_pos
       hp0_pos hH_pos hHk_ge_H hHk_pos hH_lb hYY_pos hYY_ne hXY hX_eq hz_eq hV_eq hax_ub hax_lb
       hx_pos hw_pos hx_lb hw_ub hF_Y_raw hN0_le hD0_pos hN0_pos hF_lin hY_lin hRN0_D0_pos hDQ
@@ -1373,7 +1371,7 @@ theorem wallK1_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (
   have hR : NeedleMotion.NeedleRows N :=
     NeedleMotion.needleRows_of_core N hCR hs1 hq hJ hm1ne hha hck hhk hh1 H.he hK_gt_h (hδ_of hs1 hq hJ hm1ne)
       (by linarith only [hgn1, H.ht]) ht hCP_raw hBC_raw
-  exact hN.2 (NeedleMotion.k1_needle_motion hR H.hb hε_ub_b ha_lb_b hR_lb hR_ub_b hk_ge hk_ub_b hnu_neg
-    (by rw [sub_div]; exact hw_ub) hSZ hAK' hFar' (hfar_raw hk_ge))
+  exact hN.2 (NeedleMotion.k1_needle_motion hR H.hb hε_ub_b hR_lb hk_ge ((le_or_gt 28 a).imp_right fun h28 => (hlt28 h28).2)
+    hnu_neg (by rw [sub_div]; exact hw_ub) (hE01 hs1 hq) hSZ hAK' hFar' (hfar_raw hk_ge))
 
 end Minimality.H29.WallK1Wrap

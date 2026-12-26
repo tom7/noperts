@@ -162,7 +162,7 @@ private lemma k1_eq29_of_eq28 {ε k R Δ b1 cA cL cR : ℝ}
 /-- Pure-scalar bootstrap `(30)`: extracted from `wallK1_of` so no `NF29`/`Euc(3)`
     context slows down `nlinarith`. -/
 lemma k1_boot_band {a h ε R k Δ b1 f δ J : ℝ}
-    (ha_pos : 0 < a) (ha_lt28 : a < 28) (hh_pos : 0 < h)
+    (ha_pos : 0 < a) (hh_pos : 0 < h)
     (hε_pos : 0 < ε) (hε_lt01 : ε < (1 : ℝ) / 10)
     (hR_lb : 1 < R) (hk_ge : 1 ≤ k) (hΔ_pos : 0 < Δ) (hΔ_lt1 : Δ < 1)
     (hb1_nn : 0 ≤ b1) (hb1_le_Δ : b1 ≤ Δ) (hR_ge_db : 1 + (Δ - b1) / k ≤ R)
@@ -175,8 +175,8 @@ lemma k1_boot_band {a h ε R k Δ b1 f δ J : ℝ}
     (h28_raw : ∀ cA cL : ℝ, 0 < cA → cA ≤ 1 - J / (1 + f) →
       0 < cL → cL ≤ 1 - (k - 1) * ε / k →
         4 * R * (R + ε) ^ 2 * (ε + b1) * cA * cL ≤ (1 + ε) * (Δ + ε) * (Δ + 2 * ε) ^ 2) :
-    (326 : ℝ) / 10000 < ε ∧ ε < (42 : ℝ) / 1000 ∧ (224 : ℝ) / 10 < a ∧
-      R < (22 : ℝ) / 10 ∧ k < (1031 : ℝ) / 1000 := by
+    ε < (45 : ℝ) / 1000 ∧ (a < 28 → ε < (42 : ℝ) / 1000 ∧ (224 : ℝ) / 10 < a ∧
+      R < (22 : ℝ) / 10 ∧ k < (1031 : ℝ) / 1000) := by
   have hR_pos : 0 < R := by linarith only [hR_lb]
   have hk_pos : 0 < k := by linarith only [hk_ge]
   have hJ_le_1a : J / (1 + f) ≤ 1 / a :=
@@ -237,6 +237,7 @@ lemma k1_boot_band {a h ε R k Δ b1 f δ J : ℝ}
         (by norm_num) (by have := (le_div_iff₀ hk_pos).mpr (by linarith only [hk3] : (946 : ℝ) / 1000 * k ≤ 1); linarith only [this])
         (by norm_num))
       (by norm_num)
+  refine ⟨hε3, fun ha_lt28 => ?_⟩
   have ha4 : (203 : ℝ) / 10 < a := by
     have h1 : (955 : ℝ) / 1045 < (1 - ε) / (1 + ε) := by
       rw [div_lt_div_iff₀ (by norm_num) (by linarith only [hε_pos])]; linarith only [hε3]
@@ -333,7 +334,7 @@ lemma k1_boot_band {a h ε R k Δ b1 f δ J : ℝ}
             linarith only [this])))
       (by norm_num)
   have ha_lb : (224 : ℝ) / 10 < a := by nlinarith only [hae, hε_ub, ha_pos]
-  exact ⟨hε_lb, hε_ub, ha_lb, hR_ub, hk_ub⟩
+  exact ⟨hε_ub, ha_lb, hR_ub, hk_ub⟩
 
 /-- `1 - δ ≤ h * M * p0 * R` from `(DQ)` and the lambda ratio. -/
 lemma k1_oneSubDelta_le {h k u n R M T Δ δ f p0 j0 Hk Hsc w x_ N0 D0 : ℝ}
@@ -437,7 +438,7 @@ lemma k1_bound27 {a h ε R δ M p0 E f t : ℝ}
 
 /-- `1 + ε / R ≤ S * p0`. -/
 lemma k1_Sp_gt1 {a h ε R k t E f τ w x_ b1 Δ S p0 : ℝ}
-    (ha : 0 < a) (hh : 0 < h) (hk0 : 0 < k) (hk_ge : 1 ≤ k) (ha_lt28 : a < 28)
+    (ha : 0 < a) (hh : 0 < h) (hk0 : 0 < k) (hk_ge : 1 ≤ k)
     (hε_pos : 0 < ε) (hε_lt01 : ε < (1 : ℝ) / 10) (hR_pos : 0 < R) (hR_lb : 1 < R)
     (hS : S = (R + ε) / (1 + f - τ)) (hp0 : p0 = (1 + f - (t - E)) / (1 + ε))
     (hτ_lt : τ < 1 + f) (hτ_pos : 0 < τ) (hf_pos : 0 < f) (hE_pos : 0 < E)
@@ -479,56 +480,51 @@ lemma k1_Sp_gt1 {a h ε R k t E f τ w x_ b1 Δ S p0 : ℝ}
         _ ≤ (1 - 1 / R) * (1 / a) := mul_le_mul_of_nonneg_left hw_ub h1R_nn
         _ = (1 - 1 / R) / a := by ring
     rw [le_div_iff₀ hlam1_p]
-    have ha1' : (818 : ℝ) / 100 < a := by
-      have h1'' : (9 : ℝ) / 11 < (1 - ε) / (1 + ε) := by
-        rw [div_lt_div_iff₀ (by norm_num) hlam1_p]; linarith only [hε_lt01]
-      nlinarith only [h1''.trans h27, hε_lt01, ha]
-    have hk1' : k < (114 : ℝ) / 100 := by
-      have h1'' : a * (k - 1) < k := hAK'.trans_le (by nlinarith only [hh, hk0])
-      nlinarith only [h1'', ha1', hk_ge]
-    have hε_gt029 : (292 : ℝ) / 10000 < ε := by
-      have h1'' : (9 : ℝ) / 11 < (1 - ε) / (1 + ε) := by
-        rw [div_lt_div_iff₀ (by norm_num) hlam1_p]; linarith only [hε_lt01]
-      nlinarith only [h1''.trans h27, ha_lt28, hε_pos]
-    have hΔ_gt038 : (38 : ℝ) / 100 < Δ := by
+    have hβ0 : 0 < 1 / a := div_pos one_pos ha
+    have hβ : 1 / a ≤ (12223 : ℝ) / 10000 * ε := by
+      rw [div_lt_iff₀ hlam1_p] at h27
+      rw [div_le_iff₀ ha]
+      nlinarith only [h27, mul_pos ha hε_pos, hε_lt01, hε_pos]
+    have hk1' : k ≤ 1 + (1393 : ℝ) / 1000 * ε := by
+      have h1'' : k * (1 - 1 / a) ≤ 1 := by
+        have h2'' : k - 1 ≤ k / a := by
+          rw [le_div_iff₀ ha]; linarith only [hAK', mul_pos hk0 hh]
+        rw [mul_one_sub, mul_one_div]; linarith only [h2'']
+      nlinarith only [h1'', hβ, hβ0, hk_ge, hε_lt01, hε_pos]
+    have hΔ_gt : 4 * ε < Δ := by
       by_contra hc; push Not at hc
-      have h18' : 4 * ε < (Δ + ε) * (Δ + 2 * ε) ^ 2 := by
-        have hb_nn : 0 ≤ b1 := hb_nn0
-        have h1'' : 1 < R * (R + ε) := by nlinarith only [hR_lb, hε_pos]
-        nlinarith only [h18, h1'', hb_nn, hε_pos]
-      rcases le_or_gt ε ((5 : ℝ) / 100) with hε_lo | hε_hi
-      · have h1'' : Δ + ε ≤ (43 : ℝ) / 100 := by linarith only [hc, hε_lo]
-        have h2'' : Δ + 2 * ε ≤ (48 : ℝ) / 100 := by linarith only [hc, hε_lo]
-        nlinarith only [h18', h1'', h2'', hε_gt029, hΔ_pos, hε_pos]
-      · have h1'' : Δ + ε ≤ (48 : ℝ) / 100 := by linarith only [hc, hε_lt01]
-        have h2'' : Δ + 2 * ε ≤ (58 : ℝ) / 100 := by linarith only [hc, hε_lt01]
-        nlinarith only [h18', h1'', h2'', hε_hi, hΔ_pos, hε_pos]
-    have hR1_lb : ((122 : ℝ) / 100) * ε < R - 1 := by
-      by_contra hc; push Not at hc
-      have hR_hi : R < (1122 : ℝ) / 1000 := by linarith only [hc, hε_lt01]
-      have hd_lb : (3386 : ℝ) / 10000 < Δ / R := by
-        rw [lt_div_iff₀ hR_pos]; nlinarith only [hΔ_gt038, hR_hi]
-      have hkd_ub : k - Δ / R < (8014 : ℝ) / 10000 := by linarith only [hk1', hd_lb]
-      have h1'' : (k - Δ / R) * (R - 1) ≤ ((8014 : ℝ) / 10000) * (((122 : ℝ) / 100) * ε) :=
-        mul_le_mul hkd_ub.le hc (by linarith only [hR_lb]) (by norm_num)
-      nlinarith only [h19, h1'', hε_pos]
+      have h1'' : 1 < R * (R + ε) := by nlinarith only [hR_lb, hε_pos]
+      have h2'' : 4 * ε < (Δ + ε) * (Δ + 2 * ε) ^ 2 := by
+        nlinarith only [h18, h1'', hb_nn0, hε_pos]
+      have h3'' : (Δ + ε) * (Δ + 2 * ε) ^ 2 ≤ (5 * ε) * (6 * ε) ^ 2 :=
+        mul_le_mul (by linarith only [hc]) (pow_le_pow_left₀ (by linarith only [hΔ_pos, hε_pos])
+          (by linarith only [hc]) 2) (sq_nonneg _) (by linarith only [hε_pos])
+      have h4'' : ε ^ 2 ≤ (1 : ℝ) / 100 := by nlinarith only [hε_lt01, hε_pos]
+      nlinarith only [h2'', h3'', h4'', hε_pos]
+    have hkey : (1 + ε) * (k * R - 4 * ε) ≤ R * (R - (R + ε) * (1 / a)) := by
+      have h1'' : (1 + ε) * (k * R - 4 * ε) ≤ (1 + ε) * ((1 + (1393 : ℝ) / 1000 * ε) * R - 4 * ε) :=
+        mul_le_mul_of_nonneg_left (by linarith only [mul_le_mul_of_nonneg_right hk1' hR_pos.le]) hlam1_p.le
+      have h2'' : R * (R - (R + ε) * ((12223 : ℝ) / 10000 * ε)) ≤ R * (R - (R + ε) * (1 / a)) := by
+        have := mul_le_mul_of_nonneg_left hβ (by linarith only [hR_pos, hε_pos] : 0 ≤ R + ε)
+        exact mul_le_mul_of_nonneg_left (by linarith only [this]) hR_pos.le
+      refine h1''.trans (le_trans ?_ h2'')
+      obtain ⟨ρ, hρ, rfl⟩ : ∃ ρ, 0 < ρ ∧ R = 1 + ρ := ⟨R - 1, by linarith only [hR_lb], by ring⟩
+      nlinarith only [mul_pos hρ hε_pos, mul_pos hρ hρ, mul_pos (mul_pos hρ hρ) (sub_pos.2 hε_lt01),
+        mul_pos (mul_pos hρ hε_pos) (sub_pos.2 hε_lt01), mul_pos hε_pos (sub_pos.2 hε_lt01), hε_lt01, hε_pos, hρ]
     have hdiff : (R + ε) * (1 - (1 - 1 / R) / a) - (1 + ε / R) * (1 + ε) =
-        (R - 1) * (1 - (R + ε) / (a * R)) - ε * (1 + ε) / R := by
+        ((R - 1) * (R - (R + ε) * (1 / a)) - ε * (1 + ε)) / R := by
       field_simp [hR_pos.ne', ha.ne']; ring
-    have hfac_lb : (865 : ℝ) / 1000 < 1 - (R + ε) / (a * R) := by
-      have : (R + ε) / (a * R) < (135 : ℝ) / 1000 := by
-        rw [div_lt_iff₀ (mul_pos ha hR_pos)]
-        nlinarith only [ha1', hR_lb, hε_lt01, hε_pos]
-      linarith only [this]
-    have hpos_d : 0 ≤ (R - 1) * (1 - (R + ε) / (a * R)) - ε * (1 + ε) / R := by
-      have h1'' : (((122 : ℝ) / 100) * ε) * ((865 : ℝ) / 1000) < (R - 1) * (1 - (R + ε) / (a * R)) :=
-        mul_lt_mul hR1_lb hfac_lb.le (by norm_num) (by linarith only [hR_lb])
-      have h2'' : ε * (1 + ε) / R < ε * (1 + ε) / ((1 : ℝ) + ((122 : ℝ) / 100) * ε) :=
-        div_lt_div_of_pos_left (mul_pos hε_pos hlam1_p) (by linarith only [hε_pos]) (by linarith only [hR1_lb])
-      have h3'' : ε * (1 + ε) / ((1 : ℝ) + ((122 : ℝ) / 100) * ε) ≤ (((122 : ℝ) / 100) * ε) * ((865 : ℝ) / 1000) := by
-        rw [div_le_iff₀ (by linarith only [hε_pos])]
-        nlinarith only [hε_pos, hε_lt01]
-      linarith only [h1'', h2'', h3'']
+    have hpos_d : 0 ≤ ((R - 1) * (R - (R + ε) * (1 / a)) - ε * (1 + ε)) / R := by
+      refine div_nonneg ?_ hR_pos.le
+      have h1'' : ε * R ≤ (k * R - 4 * ε) * (R - 1) := by
+        have h2'' : (k - Δ / R) * R = k * R - Δ := by field_simp [hR_pos.ne']
+        have h3'' := mul_lt_mul_of_pos_right h19 hR_pos
+        have h4'' : (k - Δ / R) * (R - 1) * R = (k * R - Δ) * (R - 1) := by rw [← h2'']; ring
+        nlinarith only [h3'', h4'', hΔ_gt, hR_lb]
+      have h5'' := mul_le_mul_of_nonneg_left h1'' hlam1_p.le
+      have h6'' := mul_le_mul_of_nonneg_left hkey (sub_nonneg.2 hR_lb.le)
+      refine le_of_mul_le_mul_right ?_ hR_pos
+      linarith only [h5'', h6'']
     have hmono : (R + ε) * (1 - (1 - 1 / R) / a) ≤ (R + ε) * (1 - (t - E) / (1 + f)) :=
       mul_le_mul_of_nonneg_left (by linarith only [hJ_R]) (by linarith only [hR_pos, hε_pos])
     linarith only [hdiff, hpos_d, hmono]

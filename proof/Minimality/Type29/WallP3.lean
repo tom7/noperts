@@ -1,7 +1,6 @@
 module
 
 public import Minimality.Type29.WallK1Boot
-public import Minimality.Type29.WallA28
 public import Minimality.Type29.WallAK
 public import Minimality.Type29.CoreRows
 public import Minimality.Type29.P3PerpV
@@ -17,7 +16,7 @@ public import Minimality.Type29.WallG10
 /-!
 # Type 29: piece P3 (the tie `t c = s e` on the main side) by the guard-free replay
 
-The main-side chain (`WallFarS`, `WallK2S`, `WallSZS`, `PerpV`, `CoreRows`, `BranchK1`, `WallAK`, `WallA28`,
+The main-side chain (`WallFarS`, `WallK2S`, `WallSZS`, `PerpV`, `CoreRows`, `BranchK1`, `WallAK`,
 `WallTau`, `WallQuadRow`, `TailInputs`, `G10`, `GBig`, `K1Wrap`) replayed with the guard `t c ≠ s e` deleted:
 every use of the guard fed either an input wall or a `Transport.endgame` call, now `EndgameTie.endgame'`.
 `m1 > 0` comes from `WallM.wallMT_of`.  The case split is that of the off-tie main side in `Final`.
@@ -69,37 +68,13 @@ private theorem wallDelta_of (N : NF29 x) (hD : StageGDomain N) (hGN : WallA185.
     rw [div_lt_iff₀ hg]; linarith only [hm]
   linarith only [e1, e2]
 
-/-- The root hypotheses give `WallA28NT` (inputs as for `WallQ68.wallNeedle2_root`, plus `WallE01N`, `WallAKNT`). -/
-private theorem wallA28_rootT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1) (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
-    (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsNT N) (hM : WallM.WallMN1T N)
-    (hUU : WallH4U.WallUUN N) (hFS : WallFarSNT N) (hK2 : WallK2SNT N)
-    (hSZ : Consolidate.WallSZSNT N) (hE : WallE01.WallE01N N) (hAK : WallAK.WallAKNT N)
-    (hBK1 : BranchK1.WallBranchK1NT N) (hδ : WallDeltaNT N) (hTau : WallTau.WallTauNT N) (hPV : PerpV.WallPerpVNT N) :
-    WallA28.WallA28NT N := by
-  have hck : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.h2 ≤ -N.a2 := by
-    intro hs hq hJ
-    have H := cvx_of N hD.ha2 hD.hb0
-    have h1 := hGN hs hq hJ
-    have : 0 < (N.s - 1) * -N.b2 := mul_pos (by linarith only [hs]) H.he
-    have h2 : 0 < N.t * (-N.a2 - N.h2) := by linarith only [h1.1, this]
-    have := pos_of_mul_pos_right h2 H.ht.le
-    linarith only [this]
-  refine WallA28.wallA28_ofT N hN hD ht hMH hA hOS hGN hCR hδ ?_ hSZ ?_
-    (fun hs hq _ _ => hE hs hq) hAK hBK1 (WallG10T.parHyp_ofT N hN hD ht hMH hA hGN hOS hK2 hM hUU hCR hPV hTau)
-  · intro hs hq hJ hm1ne
-    have r := hK2 hs hq hJ hm1ne
-    exact ⟨r.1, fun hk => ⟨(r.2 hk).1, (r.2 hk).2.1⟩⟩
-  · intro hs hq hJ hm1ne hk1
-    exact (hFS hs hq hJ hm1ne (hck hs hq hJ)).2 hk1
-
-/-- Glue: the root walls give the explicit hypotheses of `WallK1Wrap.wallK1_ofT` (pattern of `WallQ72.wallA28_root`). -/
+/-- Glue: the root walls give the explicit hypotheses of `WallK1Wrap.wallK1_ofT`. -/
 private theorem wallK1_rootT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1) (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hOS : OrdStrict.WallOrdSN N)
     (hGN : WallA185.WallGNN N) (hCR : CoreRows.CoreRowsNT N)
     (hUU : WallH4U.WallUUN N) (hFS : WallFarSNT N) (hK2 : WallK2SNT N)
     (hSZ : Consolidate.WallSZSNT N) (hPV : PerpV.WallPerpVNT N) (hBK1 : BranchK1.WallBranchK1NT N)
-    (hAK : WallAK.WallAKNT N) (hA28 : WallA28.WallA28NT N) (hδ : WallDeltaNT N) :
+    (hAK : WallAK.WallAKNT N) (hE : WallE01.WallE01N N) (hδ : WallDeltaNT N) :
     WallK1.WallK1NT N := by
   have hck : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 → N.h2 ≤ -N.a2 := by
     intro hs hq hJ
@@ -109,7 +84,7 @@ private theorem wallK1_rootT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x
     have h2 : 0 < N.t * (-N.a2 - N.h2) := by linarith only [h1.1, this]
     have := pos_of_mul_pos_right h2 H.ht.le
     linarith only [this]
-  refine WallK1Wrap.wallK1_ofT N hN hD ht hMH hA hOS hGN hUU ?_ hSZ ?_ hδ hCR hPV hBK1 hAK hA28
+  refine WallK1Wrap.wallK1_ofT N hN hD ht hMH hA hOS hGN hUU ?_ hSZ ?_ hδ hCR hPV hBK1 hAK hE
   · intro hs hq hJ hm1ne
     have r := hK2 hs hq hJ hm1ne
     exact ⟨r.1, fun hk => ⟨(r.2 hk).1, (r.2 hk).2.1⟩⟩
@@ -140,7 +115,6 @@ theorem openP3_full (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
   have hAK := WallAK.wallAK_ofT N hN hD ht hA hOS hGN hCR hPV hBK1
   have hTau := WallTau.wallTau_ofT N hN hD ht hMH hA hOS hGN hUU wK
   have hδ := wallDelta_of N hD hGN hM1 hH4U hUU
-  have hA28 := wallA28_rootT N hN hD ht hMH hA hOS hGN hCR hM1 hUU wF wK wZ hE hAK hBK1 hδ hTau hPV
   have H := cvx_of N hD.ha2 hD.hb0
   have hm1 : (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 := by
     have := hM hs hq hJ (hWC hs hq) (hH4U hs hq hJ) (hUU hs hq hJ)
@@ -150,6 +124,6 @@ theorem openP3_full (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
     have hsmall := WallG10T.wallG10_ofT N hN hD ht hMH hA hGN hOS wK hδ hCR hE
       (WallG10T.parHyp_ofT N hN hD ht hMH hA hGN hOS wK hM1 hUU hCR hPV hTau) hs hq hJ hm1 hk
     linarith only [hbig, hsmall]
-  · exact hk (wallK1_rootT N hN hD ht hMH hA hOS hGN hCR hUU wF wK wZ hPV hBK1 hAK hA28 hδ hs hq hJ hm1)
+  · exact hk (wallK1_rootT N hN hD ht hMH hA hOS hGN hCR hUU wF wK wZ hPV hBK1 hAK hE hδ hs hq hJ hm1)
 
 end Minimality.H29.P3R

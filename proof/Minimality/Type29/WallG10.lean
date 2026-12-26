@@ -9,7 +9,6 @@ public import Minimality.Type29.WallA185
 public import Minimality.Type29.Consolidate
 public import Minimality.Type29.WallM
 public import Minimality.Type29.WallE01
-public import Minimality.Type29.WallA28
 public import Minimality.Type29.NeedleClose
 
 @[expose] public section
