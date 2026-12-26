@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.FamilyCubeCheck
+public import MinimalityExtra.FamilyCube
 
 /-!
 # A checker for the size of the neighborhoods

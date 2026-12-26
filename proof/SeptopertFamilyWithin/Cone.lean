@@ -2,7 +2,7 @@ module
 
 public import MathlibSubset
 public import SeptopertFamilyWithin.Digits
-public import MinimalityExtra.FamilyCubeSound
+public import SeptopertFamilyWithin.Forms
 
 /-!
 # The cone steps of the kernel checker are correct

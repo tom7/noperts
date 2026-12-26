@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <cstdlib>
 #include <optional>
 #include <vector>
 
@@ -19,7 +20,6 @@ constexpr int64_t DERIVATIVE[3][5] = {
   {0, 15463, -14470, -7481, -1495},
   {0, 0, 13044, -14137, 15230},
 };
-constexpr int HALF_SIDE = 16;
 
 // Which of the numbers a, b, c, d, h is the coordinate k of the vertex v.
 int NumberAt(int v, int k) {
@@ -30,11 +30,9 @@ int NumberAt(int v, int k) {
 
 Int Abs(Int x) { return x < 0 ? -x : x; }
 
-// u . v > 0 on the cube. The value of a polynomial of degree 2 is at least
-// its constant term minus the absolute values of the other coefficients;
-// positive coefficients of squares do no harm. The callers keep the
-// coordinates of u below 2^45 and those of v below 2^76, so nothing
-// overflows.
+// u . v is positive on the box, by the size of its coefficients: the constant
+// term minus the absolute values of the other ones; positive coefficients of
+// squares do no harm.
 bool DotPositive(const Affine3 &u, const Affine3 &v) {
   Int c[4][4] = {};
   for (int k = 0; k < 3; k++)
@@ -47,24 +45,6 @@ bool DotPositive(const Affine3 &u, const Affine3 &v) {
     for (int j = i + 1; j < 4; j++) low -= Abs(c[i][j] + c[j][i]);
   }
   return low > 0;
-}
-
-Affine3 Edge(const Cube &cube, int a, int b) {
-  Affine3 e;
-  for (int k = 0; k < 3; k++)
-    for (int i = 0; i < 4; i++) e[k][i] = cube.x[b][k][i] - cube.x[a][k][i];
-  return e;
-}
-
-// dir x (edge from a to b).
-Affine3 SideNormal(const Cube &cube, const ViewDir &dir, int a, int b) {
-  const Affine3 e = Edge(cube, a, b);
-  Affine3 n;
-  for (int k = 0; k < 3; k++) {
-    const int p = (k + 1) % 3, q = (k + 2) % 3;
-    for (int i = 0; i < 4; i++) n[k][i] = dir[p] * e[q][i] - dir[q] * e[p][i];
-  }
-  return n;
 }
 
 }  // namespace
@@ -86,27 +66,66 @@ const std::vector<Center> &Centers() {
   return centers;
 }
 
-Cube::Cube(const Center &center) {
+std::array<Box, 2> Halves(const Box &box, int axis) {
+  std::array<Box, 2> out = {box, box};
+  for (int up : {0, 1}) {
+    out[up].half[axis] /= 2;
+    out[up].center[axis] += (up ? 1 : -1) * out[up].half[axis];
+  }
+  return out;
+}
+
+bool MeetsCubes(const Box &box) {
+  for (const Center &c : Centers()) {
+    bool meets = true;
+    for (int k = 0; k < 3; k++)
+      meets = meets && std::abs(c[k] - box.center[k]) < 16 + box.half[k];
+    if (meets) return true;
+  }
+  return false;
+}
+
+double SampleAt(int sample, int axis) {
+  if (sample == 0) return 0;
+  return ((sample - 1) >> axis) & 1 ? 1 : -1;
+}
+
+Solids::Solids(const Box &box) {
   for (int v = 0; v < 7; v++) {
     for (int k = 0; k < 3; k++) {
       const int n = NumberAt(v, k);
       Affine &a = x[v][k];
       a[0] = CLASSIC[n];
       for (int j = 0; j < 3; j++) {
-        a[0] += center[j] * DERIVATIVE[j][n];
-        a[1 + j] = HALF_SIDE * DERIVATIVE[j][n];
+        a[0] += box.center[j] * DERIVATIVE[j][n];
+        a[1 + j] = box.half[j] * DERIVATIVE[j][n];
       }
       for (int s = 0; s < 9; s++) {
-        Int value = a[0];
-        for (int j = 0; s > 0 && j < 3; j++)
-          value += ((s - 1) >> j) & 1 ? a[1 + j] : -a[1 + j];
-        solids[s][v][k] = (double)value / DIAMETER;
+        double value = (double)a[0];
+        for (int j = 0; j < 3; j++) value += SampleAt(s, j) * (double)a[1 + j];
+        samples[s][v][k] = value / DIAMETER;
       }
     }
   }
 }
 
-std::optional<View> MakeView(const Cube &cube, const ViewDir &dir) {
+Affine3 Edge(const Solids &solids, int a, int b) {
+  Affine3 e;
+  for (int k = 0; k < 3; k++)
+    for (int i = 0; i < 4; i++) e[k][i] = solids.x[b][k][i] - solids.x[a][k][i];
+  return e;
+}
+
+Affine3 Cross(const ViewDir &w, const Affine3 &v) {
+  Affine3 n;
+  for (int k = 0; k < 3; k++) {
+    const int p = (k + 1) % 3, q = (k + 2) % 3;
+    for (int i = 0; i < 4; i++) n[k][i] = w[p] * v[q][i] - w[q] * v[p][i];
+  }
+  return n;
+}
+
+std::optional<View> MakeView(const Solids &solids, const ViewDir &dir) {
   // left[a][b][c]: c is to the left of the side from a to b.
   bool left[7][7][7] = {};
   View view;
@@ -114,15 +133,14 @@ std::optional<View> MakeView(const Cube &cube, const ViewDir &dir) {
   std::array<int, 7> next, prev;
   next.fill(-1);
   prev.fill(-1);
-  std::array<std::array<Affine3, 7>, 7> normal;
   for (int a = 0; a < 7; a++) {
     for (int b = 0; b < 7; b++) {
       if (a == b) continue;
-      normal[a][b] = SideNormal(cube, dir, a, b);
+      const Affine3 normal = Cross(dir, Edge(solids, a, b));
       bool all = true;
       for (int c = 0; c < 7; c++) {
         if (c == a || c == b) continue;
-        left[a][b][c] = DotPositive(normal[a][b], Edge(cube, a, c));
+        left[a][b][c] = DotPositive(normal, Edge(solids, a, c));
         all = all && left[a][b][c];
       }
       if (all) {
@@ -139,54 +157,57 @@ std::optional<View> MakeView(const Cube &cube, const ViewDir &dir) {
   do {
     if (v < 0 || view.rim.size() == 7) return std::nullopt;
     view.rim.push_back(v);
-    if (next[v] >= 0) view.normal.push_back(normal[v][next[v]]);
     v = next[v];
   } while (v != start);
 
   for (int c = 0; c < 7; c++) {
     if (next[c] >= 0) {
       if (prev[c] < 0) return std::nullopt;
-      view.hold[c] = 343 + next[c] + 7 * prev[c];
+      view.outline[c] = {.a = next[c], .b = prev[c]};
       continue;
     }
-    view.hold[c] = -1;
-    for (int a = 0; a < 7; a++)
-      for (int b = a + 1; b < 7; b++)
-        for (int d = a + 1; d < 7; d++)
-          if (view.hold[c] < 0 && b != d && a != c && b != c && d != c &&
-              left[a][b][d] && left[a][b][c] && left[b][d][c] && left[d][a][c])
-            view.hold[c] = a + 7 * b + 49 * d;
-    if (view.hold[c] < 0) return std::nullopt;
+    bool found = false;
+    for (int a = 0; a < 7 && !found; a++) {
+      for (int b = a + 1; b < 7 && !found; b++) {
+        for (int d = a + 1; d < 7 && !found; d++) {
+          if (b != d && a != c && b != c && d != c && left[a][b][d] &&
+              left[a][b][c] && left[b][d][c] && left[d][a][c]) {
+            view.outline[c] = {.a = a, .b = b, .c = d};
+            found = true;
+          }
+        }
+      }
+    }
+    if (!found) return std::nullopt;
   }
   return view;
 }
 
-bool MotionWorks(const Cube &cube, const View &view, const Ray &y,
-                 const Motion &motion) {
-  const Int LIMIT = Int(1) << 76;
-  Int w[6];
-  for (int i = 0; i < 6; i++)
-    w[i] = Int(motion.w[i]) << (i < 3 ? motion.e : motion.g);
-  const int n = view.rim.size();
-  for (int j = 0; j < n; j++) {
-    const int v = view.rim[j];
-    const std::array<Int, 3> d = Displacement(y, v);
-    // The velocity 2^k d + w x (vertex) + translation.
-    Affine3 velocity;
-    for (int c = 0; c < 3; c++) {
-      const int p = (c + 1) % 3, q = (c + 2) % 3;
-      for (int i = 0; i < 4; i++)
-        velocity[c][i] = w[p] * cube.x[v][q][i] - w[q] * cube.x[v][p][i];
-      if (Abs(d[c]) >> (76 - motion.k)) return false;
-      velocity[c][0] += (d[c] << motion.k) + w[3 + c];
-      for (Int z : velocity[c])
-        if (Abs(z) > LIMIT) return false;
+std::vector<Side> Lefts(const Outline &outline) {
+  std::vector<Side> out;
+  for (int c = 0; c < 7; c++) {
+    const Hold &h = outline[c];
+    if (h.c < 0) {
+      out.push_back({h.b, c, h.a});
+    } else {
+      out.push_back({h.c, h.a, h.b});
+      out.push_back({c, h.a, h.b});
+      out.push_back({c, h.b, h.c});
+      out.push_back({c, h.c, h.a});
     }
-    if (!DotPositive(view.normal[j], velocity) ||
-        !DotPositive(view.normal[(j + n - 1) % n], velocity))
-      return false;
   }
-  return true;
+  return out;
+}
+
+std::vector<Side> Moves(const Outline &outline) {
+  std::vector<Side> out;
+  for (int c = 0; c < 7; c++) {
+    const Hold &h = outline[c];
+    if (h.c >= 0) continue;
+    out.push_back({c, c, h.a});
+    out.push_back({c, h.b, c});
+  }
+  return out;
 }
 
 }  // namespace family

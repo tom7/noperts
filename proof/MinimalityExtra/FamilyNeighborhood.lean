@@ -2,8 +2,7 @@ module
 
 public import MathlibSubset
 public import MinimalityExtra
-public import MinimalityExtra.FamilyCubes
-public import MinimalityExtra.FamilyCubeMarginSound
+public import MinimalityExtra.FamilyCubeBounds
 public import MinimalityExtra.FamilyDomain
 
 /-!
@@ -85,6 +84,10 @@ theorem exists_align {n N : ℝ³} (hn : ‖n‖ = 1) (hc : 0 < ⟪n, N⟫) : �
       _ = 2 * s⁻¹ * (‖cross n N‖ * ‖v‖) := by rw [h4]; ring
       _ ≤ c⁻¹ * (‖cross n N‖ * ‖v‖) := mul_le_mul_of_nonneg_right h5 (by positivity)
       _ = _ := by ring
+
+/-- `(c - a) (b - h) + (d - b) (h - a)`; it is not 0 if the vertices 0, 3 and 6 are not on a line. -/
+def spreadQ (M : Mem) : Q10 :=
+  (⟨M.c.sub M.a, M.d.sub M.b, ⟨0, 0, 0, 0⟩⟩ : L3).dot ⟨M.b.sub M.h, M.h.sub M.a, ⟨0, 0, 0, 0⟩⟩
 
 /-- The numbers of a cube that the alignment needs: within `ε` before, within `e` after it. -/
 def alignOK (ε e : Nat) (M : Mem) : Bool :=
@@ -528,6 +531,14 @@ theorem near_of_strong {ε e : ℕ} (he : e ≤ 1000) (hA : ∀ c ∈ centres, a
     simp only [PiLp.add_apply, PiLp.sub_apply] at h6
     linarith
 
+theorem mem_centres : ∀ c ∈ MinimalityExtra.septopertFamilyCubes, (⟨c.1, c.2.1, c.2.2⟩ : Cube.I3) ∈ centres := by decide +kernel
+
+theorem familyMember_eq (c : ℤ × ℤ × ℤ) (p : Fin 3 → ℝ) : MinimalityExtra.septopertFamilyMember p =
+    (member ⟨c.1, c.2.1, c.2.2⟩).pt ![(p 0 - c.1) / 16, (p 1 - c.2.1) / 16, (p 2 - c.2.2) / 16] := by
+  rw [Mem.pt_eq]
+  funext j; ext k
+  fin_cases j <;> fin_cases k <;> simp [MinimalityExtra.septopertFamilyMember, fam, member, L4.ev] <;> ring
+
 theorem _root_.MinimalityExtra.septopertFamilyIsUniqueWithin120_of_strong
     (hS : ∀ c ∈ centres, ∀ t : Fin 3 → ℝ, (∀ i, |t i| ≤ 1) → HalfStrong 800 ((member c).pt t)) :
     MinimalityExtra.SeptopertFamilyIsUniqueWithin120 := by
@@ -537,9 +548,9 @@ theorem _root_.MinimalityExtra.septopertFamilyIsUniqueWithin120_of_strong
     intro i
     rw [abs_le]
     fin_cases i <;> simp <;> constructor <;> linarith
-  rw [MinimalityExtra.familyMember_eq c p] at hw
-  exact near_of_strong (ε := 120) (e := 800) (by norm_num) alignOK_centres (MinimalityExtra.mem_centres c hc) ht
-    (by exact_mod_cast hS _ (MinimalityExtra.mem_centres c hc) _ ht) (by exact_mod_cast hw)
+  rw [familyMember_eq c p] at hw
+  exact near_of_strong (ε := 120) (e := 800) (by norm_num) alignOK_centres (mem_centres c hc) ht
+    (by exact_mod_cast hS _ (mem_centres c hc) _ ht) (by exact_mod_cast hw)
 
 /-- The bound without a size follows. -/
 theorem _root_.MinimalityExtra.septopertFamilyIsLocallyUnique_of_within (h : MinimalityExtra.SeptopertFamilyIsUniqueWithin120) :
@@ -601,5 +612,10 @@ theorem _root_.MinimalityExtra.symmetricNopertsAreUniqueWithin_of_family (H : Mi
     refine ⟨j, fun k => ?_⟩
     rw [key, key]
     simp only [PiLp.smul_apply, hj k]
+
+/-- The bound without a size follows. -/
+theorem _root_.MinimalityExtra.symmetricNopertsAreLocallyUnique_of_within (h : MinimalityExtra.SymmetricNopertsAreUniqueWithin) :
+    MinimalityExtra.SymmetricNopertsAreLocallyUnique :=
+  ⟨1 / 2000000, by norm_num, fun a p q hS hL w hw => h a p q hS hL w fun i => (hw i).le⟩
 
 end NearSept.Near

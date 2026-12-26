@@ -48,7 +48,6 @@ public import MinimalityExtra.FamilyDomain
 public import MinimalityExtra.SymmetricNoperts
 public import CompactSeptopert.Family
 public import MinimalityExtra.NearbyPassages
-public import MinimalityExtra.FamilyCubes
 public import SeptopertFamilyWithin.Theorem
 public import MinimalityExtra.NearSeptopert
 public import MinimalityExtra.SeptopertRigid

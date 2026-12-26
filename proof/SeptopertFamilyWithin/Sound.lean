@@ -167,33 +167,42 @@ theorem opens_of_check {H : List (List KHold)} : ∀ {T : KTree} {b : Box} {Q : 
 /-- `1` or `-1`. -/
 def sg (s i : ℕ) : ℤ := if s / 2 ^ i % 2 = 0 then -1 else 1
 
-/-- The rows of an orthant, with the dual rays. -/
-def rowsL (s : ℕ) : List (ℤ × V6 × V6) := [⟨sg s 0, 0, 0, 0, 0, 0⟩, ⟨0, sg s 1, 0, 0, 0, 0⟩, ⟨0, 0, sg s 2, 0, 0, 0⟩, ⟨0, 0, 0, sg s 3, 0, 0⟩,
-  ⟨0, 0, 0, 0, sg s 4, 0⟩, ⟨0, 0, 0, 0, 0, sg s 5⟩].map fun v => (1, v, v)
+theorem sg_sq (s i : ℕ) : (sg s i : ℝ) * sg s i = 1 := by unfold sg; split <;> norm_num
 
-def rowsO (s : ℕ) : List V6 := (rowsL s).map fun q => q.2.1
+/-- The rows of an orthant. They are also its rays. -/
+def rowsO (s : ℕ) : List V6 := [⟨sg s 0, 0, 0, 0, 0, 0⟩, ⟨0, sg s 1, 0, 0, 0, 0⟩, ⟨0, 0, sg s 2, 0, 0, 0⟩, ⟨0, 0, 0, sg s 3, 0, 0⟩,
+  ⟨0, 0, 0, 0, sg s 4, 0⟩, ⟨0, 0, 0, 0, 0, sg s 5⟩]
 
-theorem rowsL_ok : ∀ s < 64, basisOK 1 (rowsL s) = true ∧ (orthant s).map rv = (rowsL s).map (fun q => q.2.2) := by decide +kernel
+theorem orthant_rv : ∀ s < 64, (orthant s).map rv = rowsO s ∧ ∀ h ∈ rowsO s, ∀ v ∈ rowsO s, 0 ≤ h.dot v := by decide +kernel
 
 theorem orthant_ok : ∀ s < 64, ∀ r ∈ orthant s, r.p < 2 ^ 1344 ∧ (∀ i < 7, dg r.p i < 2 ^ 62) ∧
     crd r 0 + crd r 1 + crd r 2 + crd r 3 + crd r 4 + crd r 5 + crd r 6 = 0 ∧
     |crd r 0| + |crd r 1| + |crd r 2| + |crd r 3| + |crd r 4| + |crd r 5| ≤ r.s ∧ r.n = nz (rowsO s) (rv r) := by decide +kernel
 
 theorem orthant_good {s : ℕ} (hs : s < 64) : GoodK (rowsO s) (orthant s) := by
-  obtain ⟨h1, h2⟩ := rowsL_ok s hs
-  refine ⟨?_, fun r hr => ?_⟩
-  · have h3 := (basis_good h1).gen
-    refine (Set.ext fun x => ?_ : vecs (orthant s) = Cube.rays _) ▸ h3
-    constructor
-    · rintro ⟨r, hr, rfl⟩
-      obtain ⟨q, hq, e⟩ := List.mem_map.mp (h2 ▸ List.mem_map_of_mem hr : rv r ∈ (rowsL s).map fun q => q.2.2)
-      exact ⟨_, List.mem_map_of_mem hq, by rw [← e]⟩
-    · rintro ⟨r, hr, rfl⟩
-      obtain ⟨q, hq, rfl⟩ := List.mem_map.mp hr
-      obtain ⟨r, hr, e⟩ := List.mem_map.mp (h2 ▸ List.mem_map_of_mem hq : q.2.2 ∈ (orthant s).map rv)
-      exact ⟨r, hr, by rw [e]⟩
-  · obtain ⟨a, b, c, d, e⟩ := orthant_ok s hs r hr
-    exact ⟨a, b, c, d, e⟩
+  obtain ⟨h1, h2⟩ := orthant_rv s hs
+  have ray : ∀ {v}, v ∈ rowsO s → v.vec ∈ vecs (orthant s) := fun hv => by
+    rw [← h1] at hv
+    obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hv
+    exact ⟨r, hr, rfl⟩
+  refine ⟨⟨fun x hx => ?_, ?_, fun x hx => ?_⟩, fun r hr => let ⟨a, b, c, d, e⟩ := orthant_ok s hs r hr; ⟨a, b, c, d, e⟩⟩
+  · have hx : ∀ h ∈ rowsO s, h.form x = 0 := fun h hh => hx _ (mem_forms.mpr ⟨h, hh, rfl⟩)
+    have h0 : ∀ i, (sg s i : ℝ) ≠ 0 := fun i h => by simpa [h] using sg_sq s i
+    simp [rowsO, V6.form_apply, h0] at hx
+    funext i
+    fin_cases i <;> simp [hx]
+  · rintro _ ⟨r, hr, rfl⟩
+    refine sat_forms.mpr fun h hh => ?_
+    rw [V6.form_vec]
+    exact_mod_cast h2 h hh _ (h1 ▸ List.mem_map_of_mem hr)
+  · rw [sat_forms] at hx
+    simp [rowsO, V6.form_apply] at hx ray
+    obtain ⟨r0, r1, r2, r3, r4, r5⟩ := ray
+    obtain ⟨p0, p1, p2, p3, p4, p5⟩ := hx
+    convert Hull.add p0 r0 (.add p1 r1 (.add p2 r2 (.add p3 r3 (.add p4 r4 (.add p5 r5 .zero))))) using 1
+    have e : ∀ i y, (sg s i : ℝ) * y * sg s i = y := fun i y => by rw [mul_right_comm, sg_sq, one_mul]
+    funext i
+    fin_cases i <;> simp [V6.vec, e]
 
 theorem orthants_get {b : Box} {H : List (List KHold)} {Q : List Rows} : ∀ {T : List KTree} {s : ℕ}, orthants bas H b Q T s = true →
     ∀ i < T.length, ∃ T', check bas H T' b Q 6 (orthant (s + 2 * i)) = true
@@ -229,7 +238,7 @@ theorem exists_orthant {x : Fin 6 → ℝ} (hu : 0 ≤ x 0) : ∃ i < 32, ∀ h 
   refine ⟨b1 + 2 * b2 + 4 * b3 + 8 * b4 + 16 * b5, by omega, ?_⟩
   obtain ⟨e0, e1, e2, e3, e4, e5⟩ := bits_eq l1 l2 l3 l4 l5
   generalize 1 + 2 * (b1 + 2 * b2 + 4 * b3 + 8 * b4 + 16 * b5) = s at e0 e1 e2 e3 e4 e5 ⊢
-  simp only [rowsO, rowsL, List.map_cons, List.map_nil, List.forall_mem_cons, e0, e1, e2, e3, e4, e5, V6.form_apply]
+  simp only [rowsO, List.forall_mem_cons, e0, e1, e2, e3, e4, e5, V6.form_apply]
   push_cast
   refine ⟨by simpa using hu, by simpa using h1, by simpa using h2, by simpa using h3, by simpa using h4, by simpa using h5, fun _ h => absurd h List.not_mem_nil⟩
 

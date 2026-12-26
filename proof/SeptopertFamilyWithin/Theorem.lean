@@ -65,10 +65,10 @@ theorem septopertFamilyIsUniqueWithin120 : SeptopertFamilyIsUniqueWithin120 :=
 
 theorem septopertFamilyIsLocallyUnique : SeptopertFamilyIsLocallyUnique := septopertFamilyIsLocallyUnique_of_within septopertFamilyIsUniqueWithin120
 
-/-- **All symmetric Noperts with the faces of the Septopert.** -/
-theorem symmetricNopertsAreLocallyUnique : SymmetricNopertsAreLocallyUnique := symmetricNopertsAreLocallyUnique_of_family septopertFamilyIsLocallyUnique
-
 /-- **The size of the neighborhoods of all symmetric Noperts with the faces of the Septopert.** -/
 theorem symmetricNopertsAreUniqueWithin : SymmetricNopertsAreUniqueWithin := symmetricNopertsAreUniqueWithin_of_family septopertFamilyIsUniqueWithin120
+
+/-- **All symmetric Noperts with the faces of the Septopert.** -/
+theorem symmetricNopertsAreLocallyUnique : SymmetricNopertsAreLocallyUnique := symmetricNopertsAreLocallyUnique_of_within symmetricNopertsAreUniqueWithin
 
 end MinimalityExtra

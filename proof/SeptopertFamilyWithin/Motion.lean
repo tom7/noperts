@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import MinimalityExtra.FamilyCubeMarginSound
+public import MinimalityExtra.FamilyCubeBounds
 
 /-!
 # The terms of higher order

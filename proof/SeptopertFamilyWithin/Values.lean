@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import MinimalityExtra.FamilyCubeSound
+public import MinimalityExtra.FamilyCubeBounds
 public import SeptopertFamilyWithin.Poly
 
 /-!

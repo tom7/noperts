@@ -21,9 +21,9 @@ struct Contact {
   std::array<double, 5> coeff;
 };
 
-// A view with its contacts for the nine sample solids of a cube.
+// A view with its contacts for the nine samples of the solids of a box.
 struct Contacts {
-  Contacts(const Cube &cube, const View &view);
+  Contacts(const Solids &solids, const View &view);
   vec3 e1, e2;
   std::vector<Contact> contacts;
 };
