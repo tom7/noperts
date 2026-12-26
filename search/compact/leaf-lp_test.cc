@@ -81,30 +81,67 @@ static void TestMargins(const char *filename) {
       positive++;
       // The program can overestimate the outer side, so the true margin can
       // be larger, but not in the normalized view.
-      CHECK(Margin(solid, box, solution) > solution.margin - 1.0e-5)
-        << Margin(solid, box, solution) << " " << solution.margin;
+      CHECK(Margin(solid, box, solution) > solution.true_margin - 1.0e-5)
+        << Margin(solid, box, solution) << " " << solution.true_margin;
+      CHECK(solution.true_margin > solution.margin - 3.0e-2)
+        << solution.true_margin << " " << solution.margin;
     }
 
-    // Multipliers can only help.
+    // Multipliers can only help. (The program can end a little before the
+    // optimum.)
     LeafSolution other;
     CHECK(lp.Solve(lp.RelevantVertices(), true, -1.0e9, &other));
-    CHECK(other.margin > solution.margin - 1.0e-6);
+    CHECK(other.margin > solution.margin - 1.0e-2);
 
     // A smaller support can't be better.
     const VertexSet support = lp.RelevantVertices() & ~SingleVertex(1);
     if (lp.Solve(support, false, -1.0e9, &other)) {
-      CHECK(other.margin < solution.margin + 1.0e-6);
+      CHECK(other.margin < solution.margin + 1.0e-2);
       CHECK(other.c[1] == (Vec3{0.0, 0.0, 0.0}));
     }
 
     // Giving up is consistent.
-    CHECK(!lp.Solve(lp.RelevantVertices(), false, solution.margin + 1.0e-6,
+    CHECK(!lp.Solve(lp.RelevantVertices(), false, solution.margin + 1.0e-2,
                     &other));
   }
   Print("{}: {} of {} have a positive margin; the solver failed for {}\n",
         filename, positive, num, failed);
   CHECK(failed <= num / 100);
   CHECK(positive > num / 20);
+}
+
+// In tiny boxes near the identity, small errors of the program are large ones of
+// the margin. The solution knows about them.
+static void TestNearIdentity(const char *filename) {
+  ArcFour rc(filename);
+  const Solid solid = ReadSolid(filename);
+  LeafLP lp(solid);
+  int num = 0, failed = 0;
+  for (int i = 0; i < 1000; i++) {
+    Box box{.chart = 0};
+    for (int axis = 0; axis < NUM_AXES; axis++) {
+      // Half of them contain the identity.
+      const int lo = axis < 2 ? (int)RandTo(&rc, UNIT) :
+        i % 2 == 0 ? -(int)RandTo(&rc, 2) : (int)RandTo(&rc, 8) - 4;
+      box.side[axis] = Interval{lo, lo + 1};
+    }
+    if (OutsideViews(solid, box)) continue;
+    lp.SetBox(box);
+    num++;
+    LeafSolution solution;
+    if (!lp.SolveRelevant(false, -1.0e9, &solution)) {
+      failed++;
+      continue;
+    }
+    // The solids are noperts, and the boxes are tiny.
+    if (solution.true_margin <= 0.0) failed++;
+    const double margin = Margin(solid, box, solution);
+    CHECK(std::abs(margin - solution.true_margin) < 1.0e-6)
+      << margin << " " << solution.true_margin;
+  }
+  Print("{}: {} boxes near the identity; the solver failed for {}\n",
+        filename, num, failed);
+  CHECK(num > 100 && failed <= num / 50);
 }
 
 // Adding vertices one by one leads to the same answer as all of them.
@@ -138,6 +175,9 @@ int main(int argc, char **argv) {
   TestMargins("solids/septopert.txt");
   TestMargins("solids/small8.txt");
   TestMargins("solids/small14.txt");
+  TestNearIdentity("solids/septopert.txt");
+  TestNearIdentity("solids/chipped-m18.txt");
+  TestNearIdentity("solids/snub-dodecahedron.txt");
   TestRelevant("solids/small14.txt");
   TestRelevant("solids/chipped-m18.txt");
   Print("OK\n");

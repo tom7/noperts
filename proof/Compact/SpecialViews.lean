@@ -318,7 +318,7 @@ theorem Point.Tests.regionOK {V : Point} {S : Symmetry} (h : V.Tests P) (hV : V.
     constructor <;> refine (mul_eq_zero.mp (le_antisymm ?_ ?_)).resolve_left hk'.ne' <;> linarith
   rw [e1] at h1 h2
   rw [e2] at h3 h4
-  have s := spin_le two_pos hV.2 hw
+  have s := spin_le two_pos hV.2 hw.1
   refine point_good (S := V.charts P) (a := -16) (h0 := 1) (D0 := V.k) (σ := 1 / V.k) two_pos (Nat.zero_le _) rfl
     (by rw [mul_one_div_cancel hk'.ne']; simp) (mirrorOK_none rfl) hα hn
     (V.spec_w P 2 _ w) (abs_le_of_mul hV.2 ha (by linarith) (by linarith)) (abs_le_of_mul hV.2 ha (by linarith) (by linarith))
@@ -348,7 +348,7 @@ theorem Curve.Tests.regionOK {V : Curve} {S : Symmetry} (h : V.Tests P) (hV : V.
     · refine (mul_eq_zero.mp (le_antisymm ?_ ?_)).resolve_left hd'.ne' <;> linarith
   rw [e1] at h3 h4
   rw [e2] at h1 h2
-  have s := spin_le hV.2.2.1 hV.2.1 hw
+  have s := spin_le hV.2.2.1 hV.2.1 hw.1
   refine curve_good (S := V.charts P) (h0 := 1) (D0 := V.k) (D1 := V.d) (t0 := V.t0) (t1 := V.t1) (σ := 1 / V.k) hV.2.2.1 rfl rfl
     (by rw [mul_one_div_cancel hk'.ne']; simp) (mirrorOK_none rfl) hα ((add_right_comm _ _ _).trans hn) (V.spec_w P V.q _ w) ⟨le_of_mul_le_mul_right ?_ ha, le_of_mul_le_mul_right ?_ ha⟩
     (abs_le_of_mul hV.2.1 ha (by linarith) (by linarith)) (s 0) (s 1) (s 2) (by simp [Curve.charts, Frame.spec]) (fun i e _ => h.c1.all i e) ?_

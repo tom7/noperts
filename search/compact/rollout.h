@@ -36,7 +36,8 @@ struct OpenBoxes {
   // There is a margin, but no witness was found with numbers and contacts that
   // fit into the format.
   int64_t not_rounded = 0;
-  // The linear program couldn't be solved. This says nothing about the box.
+  // The linear program couldn't be solved, or not well enough to know if there
+  // is a margin. This says nothing about the box.
   int64_t solver_failed = 0;
 
   void Add(const OpenBoxes &other) {

@@ -13,7 +13,8 @@ To prove something about a solid with integer vertices, define it as a `Solid`, 
 certificate can be cut into parts for smaller boxes, with a theorem for each part, and `Covered.split` joins them.
 
 * `isNopert_of_covered`: a solid with all permutations of the coordinates as symmetries is a nopert, if its four root boxes are covered and if the identity is the only fit in
-  the regions. For a solid with all symmetries of the tetrahedron (`isNopert_of_covered_td`) there is one root box. Both are cases of one theorem about a `Symmetry`;
+  the regions. For a solid with all symmetries of the tetrahedron (`isNopert_of_covered_td`) there is one root box. Both are cases of one theorem about a `Symmetry`
+  (`Icosahedral.lean`, `IcosahedralFull.lean` and `Fivefold.lean` have the theorems for other groups);
   `handled_of_fits` is the statement for fits with contact, and `Unique.lean` proves that each of them comes from a symmetry. The regions of `SpecialCharts.lean` and `TetraViews.lean` have local charts, with certificates of their own.
 * `exists_region`: for a solid without symmetries there are twelve root boxes, four for each view chart, and the regions are small sets of rotations. If they are covered, a
   shadow fits into a shadow, also with contact, only if the relative rotation is in one of these sets. `Robust.lean` has the form for robust noperts.

@@ -1,7 +1,7 @@
 # The search for compact certificates
 
-The Lean side is `proof/Compact`, with a directory for each solid (`../compact-septopert/README.md` for the Septopert and its siblings). Solids can have up to 64
-vertices, with or without symmetries. A certificate is a tree of boxes of poses (five dimensions: the view and the relative rotation) with a small integer witness for each leaf; it shows
+The Lean side is `proof/Compact`, with a directory for each solid (`../compact-septopert/README.md` for the Septopert and its siblings). Solids can have up to 96
+vertices, with or without symmetries, and rational or irrational ones. A certificate is a tree of boxes of poses (five dimensions: the view and the relative rotation) with a small integer witness for each leaf; it shows
 that the solid is a nopert, except for poses in regions that are handled elsewhere.
 
 * `solids/*.txt` The solids: vertices, symmetry, unit of the multipliers, handled regions. The format is explained in `solid.h`.
@@ -11,6 +11,7 @@ that the solid is a nopert, except for poses in regions that are handled elsewhe
 * `exact-test.h` The exact test of a leaf. All the rest of the search is a heuristic.
 * `certificate.h` The format.
 * `stats-main.cc` counts the leaves of a certificate. `verify.cc` checks a certificate again; it shares no code with the search.
+* `vertex-lists.cc` writes the files of the solids with irrational vertices: several lists of integer vertices for one solid.
 * `write-lean.cc` writes a certificate as Lean files for `proof/Compact`. `tree-parts.h` cuts large trees into parts, with a theorem for each part.
 
 Build: `../../get-cc-lib.sh`, then `make -j 8`; `make test` runs the unit tests.
@@ -24,7 +25,11 @@ For the Septopert, level 0 gives about 210,000 bits, level 1 185,000 and level 2
 `-sample N` estimates the size of a certificate from N random parts.
 
 The vertices can be integers of any size; a solid with rational vertices is given by the numerators over the common denominator. The linear program sees such vertices
-with full double precision, and prefers short vectors: a witness that is much longer than necessary is lost when it is rounded.
+with full double precision, and prefers short vectors: a witness that is much longer than necessary is lost when it is rounded. Several lists of large vertices also work.
+
+At the end the search counts the open boxes for each reason: there is no witness (the solid or the region needs another idea), there is one but not with numbers that fit the
+format, or the linear program failed. The last one says nothing about the solid. In tiny boxes at the identity, a wrong "no witness" is still possible, but rare: near there, rounding
+errors of the solver count thousands of times for the margin.
 
 With `symmetry tetrahedral` there are 16 inequalities for the cell; see `SetSymmetry` in `solid.cc`.
 
@@ -71,6 +76,7 @@ there is `view_scale`.
 
 This writes `Solid.lean`, `Cert1.lean`, `Cert2.lean`, … and `Cert.lean` to `proof/CompactSmall8`; `./write-lean.exe` lists the options. The theorem `covered` in `Cert.lean` is what
 `isNopert_of_covered` or `isNopert_of_covered_td` (`Compact/Main.lean`, with symmetries) or `fitsOnlyWithin_of_covered` (`Compact/Robust.lean`, without) needs. The end of the proof, `Final.lean`, is written by hand.
+The inequalities for the symmetries must be those of a `Symmetry` in `Compact/Symmetry.lean`; for any others the program stops, and writes nothing.
 With `-import MODULE -solid NAME` the solid and its `regions` come from a module that is written by hand, instead of `Solid.lean`. If a new certificate needs fewer files than the old
 one, the program asks you to delete the rest.
 
@@ -127,7 +133,15 @@ the test for all six; then it holds for the true solid. The rotations of the ico
 | snub dodecahedron | 2,742 | 0.26 million | 1 min | 0.11 MB | 0.5 min |
 | pentagonal hexecontahedron | 3,243 | 0.29 million | 1.3 min | 0.15 MB | 1.3 min |
 
-These certificates are from an earlier version of the search program. With the present one the search for the snub dodecahedron takes three times as long, and the certificate has 3,108 leaves.
+These certificates are from an earlier version of the search program. The present one finds 2,596 and 2,894 leaves (0.26 and 0.27 million digits), in 1.6 and 3.3 minutes with 10 threads.
 
 A leaf takes about 9 and 17 times as long to check as one of small14, because of the six lists and the many vertices, and needs more
 memory in the kernel. So the certificates are cut into 24 and 49 small files; a file needs up to 3 and 4 GB.
+
+### #231
+
+`./nopert231.sh` does the same for #231, and writes `proof/CompactNopert231`. This solid has only the rotations around one axis by multiples of 72 degrees, so there are three view charts (`symmetry data-all-charts`).
+The 36 lists in its file are around all solids with this symmetry whose vertices are within 6 · 10⁻¹⁶ of the published ones; that is what `Between.lean` proves, which is written by hand like `Models.lean` and `Final.lean`.
+
+The certificate has 21,653 leaves and 1.98 million binary digits. It was found with five lists, which are around the two published solids only, in 4 minutes with 6 threads. It is also valid for the 36 lists;
+a new search with these can give another one. A leaf takes about three times as long to check in the kernel as with the five lists. There are 288 files; each needs up to 4.8 GB, and all together about 10 minutes with 6 jobs.

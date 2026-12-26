@@ -4,8 +4,13 @@
 //
 //   symmetry S3           or "none", or "tetrahedral", or "data": then there
 //                         is one view chart and one chart of the quaternion,
-//                         and the next two keywords describe the group
+//                         and the next keywords describe the group; or
+//                         "data-all-charts": the same with all charts, like
+//                         "none", and without flips
 //   cell A B C K          |(A, B, C) . u| <= K |t|
+//   flip_root D           1 or 2, before the next ones; 2 if it is absent
+//   flip M0 M1 M2 M3 K    |t (n.m) + u.(M0 n + m x n)| <= K sqrt(D) |n| |t|,
+//                         where m = (M1, M2, M3)
 //   domain A B C          0 <= A n0 + B n1 + C n2 for the views n
 //   supports list         see below; "mask" if this line is absent
 //   multiplier_unit K     see below; 1 if this line is absent
@@ -14,6 +19,7 @@
 //   region NAME           a set of poses that is handled elsewhere;
 //   view A B C              0 <= A + B p + C q
 //   rot A0 A1 A2 B          |A0 w0 + A1 w1 + A2 w2| <= B
+//   row A B C D0 D1 D2      0 <= A + B p + C q + D0 w0 + D1 w1 + D2 w2
 //
 // Everything after a # is a comment. A pose is a view n = (1, p, q) and a
 // relative rotation with quaternion (t, u); in a region it is (1, w).
@@ -43,10 +49,12 @@ inline constexpr bool HasVertex(VertexSet set, int s) { return set >> s & 1; }
 inline constexpr int NumVerticesIn(VertexSet set) {
   return std::popcount((uint64_t)set) + std::popcount((uint64_t)(set >> 64));
 }
-// If the coordinates in a file are larger, there are exact_vertices, and the
-// rounded vertices have coordinates up to ROUNDED_COORDINATE.
+// If the coordinates in a file are larger, there are exact_lists, and the
+// rounded vertices have coordinates up to this.
 inline constexpr int64_t MAX_COORDINATE = 1 << 28;
-inline constexpr int64_t ROUNDED_COORDINATE = 1 << 20;
+
+// The numbers of a flip line.
+inline constexpr int64_t MAX_FLIP = 128;
 
 using BigInt3 = std::array<BigInt, 3>;
 
@@ -54,15 +62,11 @@ struct Region {
   std::string name;
   std::vector<Int3> view;
   std::vector<std::array<int64_t, 4>> rot;
+  std::vector<std::array<int64_t, 6>> rows;
 };
 
 struct Solid {
   std::vector<Int3> vertices;
-
-  // Empty if the vertices above are exact. If a coordinate in the file is
-  // larger than MAX_COORDINATE, these are the true vertices, and the ones
-  // above are the nearest integers for a smaller copy of the solid.
-  std::vector<BigInt3> exact_vertices;
 
   // With several lists of vertices, a witness must pass the test for each of
   // them. Then it also excludes the poses for all solids whose list is a
@@ -72,10 +76,17 @@ struct Solid {
   // symmetries are those of the true solid.
   std::vector<std::vector<Int3>> other_lists;
 
+  // Empty if the vertices above are exact. If a coordinate in the file is
+  // larger than MAX_COORDINATE, these are all the true lists, and the ones
+  // above are the nearest integers for a smaller copy of the solid.
+  std::vector<std::vector<BigInt3>> exact_lists;
+
   // An integer multiplier in a certificate stands for so many units. With large
   // coordinates the multipliers wouldn't fit the format otherwise. It should be
   // about 1/7 of the largest coordinate.
   int64_t multiplier_unit = 1;
+  // The true one, if there are exact_lists. (The one above is rounded.)
+  BigInt exact_multiplier_unit;
 
   // How a certificate stores the vertices of a witness: as a mask with a digit
   // for each vertex of the solid, or their number and then their indices, in
@@ -85,14 +96,19 @@ struct Solid {
   // With symmetries, one only has to exclude the poses in a cell, those
   // whose rotation has the largest trace among the equivalent ones:
   //   |a . u| <= b |t|              for a in cell_axes, b in cell_bounds,
-  //   |t (n.m) + u.(m0 n + m x n)| <= sqrt(2) |n| |t|
-  //                                        for (m0, m) in cell_reflections.
+  //   |t (n.m) + u.(m0 n + m x n)| <= k sqrt(d) |n| |t|
+  //                                        for (m0, m) in cell_reflections,
+  // with k in reflection_bounds (all 1 if that is empty) and d = flip_root.
   // The first ones are for the rotations of the group. An improper symmetry is
-  // minus the rotation with the quaternion (m0, m), where m0^2 + |m|^2 = 2;
-  // for a mirror with the normal m this is a half-turn, and m0 = 0.
+  // minus the rotation with the quaternion (m0, m), and m0^2 + |m|^2 is at most
+  // k^2 d; for a mirror with the normal m this is a half-turn, and m0 = 0. At
+  // the identity only a mirror can have equality, for the view n = m, and only
+  // if |m|^2 = k^2 d. So d is 2 for normals like (0, 1, -1), 1 for (1, 0, 0).
   std::vector<Int3> cell_axes;
   std::vector<int64_t> cell_bounds;
   std::vector<std::array<int64_t, 4>> cell_reflections;
+  std::vector<int64_t> reflection_bounds;
+  int flip_root = 2;
 
   // The views are the (1, p, q) with p and q in [view_min, 1]. If they are
   // ordered, only q <= p.
@@ -113,14 +129,17 @@ struct Solid {
   int NumMultipliers() const {
     return (int)(cell_axes.size() + cell_reflections.size());
   }
+  int64_t ReflectionBound(size_t k) const {
+    return reflection_bounds.empty() ? 1 : reflection_bounds[k];
+  }
   // With many inequalities, a leaf stores only the multipliers that aren't 0.
   bool SparseMultipliers() const { return NumMultipliers() > 4; }
 };
 
-// The vertices, scaled so that the largest coordinate is `size`. This is more
-// precise than the rounded vertices: near the identity the margins can be less
-// than the error of those.
-std::vector<Vec3> ScaledVertices(const Solid &solid, double size);
+// All lists of vertices, scaled so that the largest coordinate is `size`. This
+// is more precise than the rounded vertices: near the identity the margins can
+// be less than the error of those.
+std::vector<std::vector<Vec3>> ScaledLists(const Solid &solid, double size);
 
 // These abort if the input isn't a solid.
 Solid ParseSolid(std::string_view contents);

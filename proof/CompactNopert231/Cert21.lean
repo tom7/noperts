@@ -1,0 +1,36 @@
+module
+
+public import CompactNopert231.Solid
+
+@[expose] public section
+
+/-!
+# The certificate, file 21 of 288
+
+Written by `search/compact/write-lean.cc`.
+-/
+
+namespace CompactNopert231
+
+open Compact
+
+set_option maxRecDepth 100000
+
+theorem part_0_0_85 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨8192, 12288, 16384, 24576, 16384, 24576, 8192, 16384, 8192, 16384⟩ :=
+  covered_chart hV 0 (fuel := 76) (D :=
+    0xa78e5717530b523761e02097a8dab185d9534f0c2999d041dd47ba5f615e5cd595b437a48196459c6e905ea1baf6a1f95e3cfb1d815fec2a1aba62cd182014154406d248c2a910b03e96cf362e6f36405329d40ccf1d427d0ffc070ce4338f760b9fd180482cfd2454717c68dea4a04107b26c9b188e9fc7857a06076374fa1bb542f4aa263a7ac9c4576ee63faf819ea18812cc1d3c45e98dea03a1c45c7f1286055ddda183c59cf5f168d453ca6efd74f5ca5c554314c18812a60727e86d1855f6b34a6df37b4617469848b0306c5789561354175c6f32fb4d9bc820bb2782748c253413d8075c15fac4a5419cf279fc1ec2cf7a24ab65a813dac506d68262c1691422079a965cfd52286156da285ef615ad29e961c2a48ddd1c9c86a02a16cc8ad745082ac8c41c2b249cc1b4696bf28b06aa813d8a0cb0833f302eed413d417445131900f3831b6613c40789681ef8113ac102f62c226174b2c519270500acdcc2cb7f015386e17b16205ad45400b3631e0d8c105aa99)
+    (by decide +kernel)
+
+theorem part_0_0_86 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨12288, 16384, 16384, 24576, 16384, 24576, 8192, 16384, 8192, 12288⟩ :=
+  covered_chart hV 0 (fuel := 76) (D :=
+    0x4e3d09a70aa4b342d6b8ad105567175764d3882ebdaa3448e0082e102598b9ee40d209d8b7a79f953141ed75a098d05a2)
+    (by decide +kernel)
+
+theorem part_0_0_87 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 0 ⟨12288, 16384, 16384, 24576, 16384, 20480, 8192, 16384, 12288, 14336⟩ :=
+  covered_chart hV 0 (fuel := 76) (D :=
+    0x358593d9a142d1ab21e3898e9b085d112696ccd7a86194404ab41d0639585a01ed58653820bf80798b6773582d589dc3769fbe636852bd687135417439a736a7ca7a73863a165ad8277b8830cb2f04f0fb393878cb36d744feef69061973ce94aa5f62d199e99c2f689d6fc20dc5c74ec861663c91cd8d8eb1edded20c41b6729971dfc0ae38a17904ef14e61fd6ba65a4d60bc8274ada90f7121a809f7541b59b242f689d97756e3260ac2cff8477a84175f52bdc587eb904f685d8fa0564fb37448f1bb05e413bd80a550b8138a281ed13af1d891cc85708f6080e9e7328980566e347826703d6277351351101eb13a19cf0d9e262bdbdda4c26a80ee22cc763a5a104d629d5012af73ae2f3cf10bd50dcdaf55b56e283daa05b1a)
+    (by decide +kernel)
+
+end CompactNopert231
+
+end
