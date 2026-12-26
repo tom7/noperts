@@ -59,25 +59,8 @@ theorem q0_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
     have i3 := mul_pos ht (sub_pos.2 hL)
     have i5 := mul_pos ha (sub_pos.2 hL)
     have i4 : a * (b * (1 - k) + e * (1 - h)) + h * (a * e + b * c) = a * e + b * c := by linear_combination b * hq
-    refine row_gen N hN ha2 hb0 L 0 (v := ![0, 1, 0]) (d := ![2 * a, 0, -(a + h)]) (fun i => ?_) 3
-    fin_cases i
-    · left; simp [rimSgn, ffp]; linarith [H.x0F4]
-    · right; constructor
-      · simp [rimSgn, ffp]
-      · simp [rimSgn, ffp]; linarith
-    · right; constructor
-      · simp [rimSgn, ffp]; linarith
-      · simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith [H.hk]
-    · right; constructor
-      · simp [rimSgn, ffp]
-      · simp [rimSgn, ffp]; linarith [H.hh]
-    · left; simp [rimSgn, ffp]; linarith [H.hc]
-    · right; constructor
-      · simp [rimSgn, ffp]; linarith
-      · simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
+    refine row_gen N hN ha2 hb0 L 0 (v := ![0, 1, 0]) (d := ![2 * a, 0, -(a + h)]) ?_ 3
+    facing_lex [rimSgn] [H.hc, H.hh, H.hk, H.x0F4]
   rcases cases34 N hN hOB (by rw [← L.hh, ← L.ha]; exact hL) hM with ⟨hC, h05⟩ | ⟨hC, -⟩
   · have hhs : h * s < a := by linarith [mul_nonneg H.hh.le (sub_nonneg.2 hs1)]
     have hsg : 0 < s + t - 1 := by linarith [H.hst]

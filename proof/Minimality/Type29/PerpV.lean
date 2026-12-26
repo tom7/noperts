@@ -982,8 +982,8 @@ private theorem perpVT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hO
     have hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e) :=
       add_pos (mul_pos H.ht H.x0F4)
         (mul_pos (sub_pos.2 hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)))
-    exact EndgameTie.endgame' N hN hOB (by linarith [L.hc, H.hc]) (by linarith [L.hb, H.hb])
-      L H hNn ht hg hhk hLpos hlt (Or.inr hF8)
+    exact EndgameTie.endgame N hN hOB (by linarith [L.hc, H.hc]) (by linarith [L.hb, H.hb])
+      L H hNn ht hg hhk hLpos hlt hF8
   have hg4 : h * e < k * (1 - b) := by
     have : (1 + c - k) * (k * (1 - b) - h * e) =
         k * ((1 + c - k) * (1 - b) - e * (a - h)) + e * (k * a - h * c - h) := by ring

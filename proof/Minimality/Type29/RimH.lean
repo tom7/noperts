@@ -1,11 +1,11 @@
 module
 
-public import Minimality.Type29.RimE
+public import Minimality.Type29.Edge34C
 
 /-!
-# Type 29: the rim 01465 along the edge 12, the joint failure
+# Type 29: the rim 01465 along the edge 12
 
-`w6_false` refuted three statements separately, with a long elimination for `z1 < z4`.  Here only `z4 < z6` (one row) and `z6 < z5` (one row) are proved.
+At the view `x2 - x1`, `z4 < z6` (`e < t k` and one row of the rim 0143 or 1435) and `z6 < z5` (one row of the rim 1235).
 Let `p i = ⟪x i - x 1, x 2 - x 1⟫`.  Given these two, the rim can only fail with `p4 ≤ 0`, `p0 ≤ 0` and `p0 ≤ p5` together (`modesE2`), and then `x2 - x1` has no positive square (`joint`):
 `h |x2 - x1|² = Z p4 - H p5 + k p0`, `Z = k a - h c`, `H = k b + h e`.
 No condition on `a e + b c` against `H`, and none on `h c` against `a (k - 1)`.
@@ -21,7 +21,16 @@ open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.RimH
-open Minimality.H29.Edge34 Minimality.H29.RimE
+open Minimality.H29.Edge34 Minimality.LexCell Minimality.GenQuad
+
+/-- The rim 01465, and the facets on its two sides. -/
+def cycE : ZMod 5 → Fin 7 := ![0, 1, 4, 6, 5]
+def upE : Finset (Fin 9) := {1, 5}
+def dnE : Finset (Fin 9) := {0, 2, 3, 4, 6, 7, 8}
+
+/-- The rows of one failure mode of the cycle `c` at the view `v`: the vertices at `B + b', B + d'` are weakly below those at `B, B + c'`. -/
+def modeRows {m : ℕ} [NeZero m] (c : ZMod m → Fin 7) (v : Fin 3 → ℝ) (B : ZMod m) (b' c' d' : ℕ) : List ((Fin 7 × Fin 7) × (Fin 3 → ℝ)) :=
+  [((c (B + b'), c B), v), ((c (B + b'), c (B + c')), v), ((c (B + d'), c B), v), ((c (B + d'), c (B + c')), v)]
 
 /-- The joint failure contradicts `0 < |x2 - x1|²`. -/
 private theorem joint {a b c e h k s t p0 p3 p4 p5 : ℝ} (hh : 0 < h) (hk0 : 0 < k) (hZ : 0 < k * a - h * c) (hH : 0 < k * b + h * e) (ht : 0 < t)
@@ -44,6 +53,43 @@ private theorem joint {a b c e h k s t p0 p3 p4 p5 : ℝ} (hh : 0 < h) (hk0 : 0 
 section geom
 variable {x : Fin 7 → ℝ³}
 
+/-- The row `z_i ≤ z_j` at its view. -/
+def Holds (N : NF29 x) (r : (Fin 7 × Fin 7) × (Fin 3 → ℝ)) : Prop :=
+  ⟪x r.1.1, Y N (r.2 0) (r.2 1) (r.2 2)⟫ ≤ ⟪x r.1.2, Y N (r.2 0) (r.2 1) (r.2 2)⟫
+
+/-- A rim of at least four vertices that fails at a view of its closed cone has a failure mode there. -/
+theorem rim_mode (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t)
+    {m : ℕ} [NeZero m] (hm : 4 ≤ m) {cyc : ZMod m → Fin 7} (hc : Function.Injective cyc) {U D : Finset (Fin 9)}
+    (hcyc : S0xCycUD s0x_S29 cyc U D) {v I : Fin 3 → ℝ}
+    (hU : ∀ i ∈ U, 0 ≤ ffp a b h c e k s t (v 0) (v 1) (v 2) i ∧ 0 < ffp a b h c e k s t (I 0) (I 1) (I 2) i)
+    (hD : ∀ i ∈ D, ffp a b h c e k s t (v 0) (v 1) (v 2) i ≤ 0 ∧ ffp a b h c e k s t (I 0) (I 1) (I 2) i < 0) :
+    ∃ (B : ZMod m) (b' c' d' : ℕ), 0 < b' ∧ b' < c' ∧ c' < d' ∧ d' < m ∧ ∀ r ∈ modeRows cyc v B b' c' d', Holds N r := by
+  by_contra hcon
+  push Not at hcon
+  have hD2 := stageG_D2pos N
+  have key : ∀ (w : Fin 3 → ℝ) (i : Fin 9), ⟪(s0x_fac29 N.facets).N i, Y N (w 0) (w 1) (w 2)⟫ =
+      N.D ^ 2 * ffp a b h c e k s t (w 0) (w 1) (w 2) i := by
+    intro w i; rw [inner_Y, ff_eq L]
+  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (GenQuad.lexAny_of_clauses (s0x_fac29 N.facets) hm hc hcyc
+    (Y N (v 0) (v 1) (v 2)) (Y N (I 0) (I 1) (I 2)) 0 (fun i hi => ?_) (fun i hi => ?_) ?_))
+  · obtain ⟨h1, h2⟩ := hU i hi
+    rw [key, key]
+    rcases h1.lt_or_eq with h1 | h1
+    · exact Or.inl (mul_pos hD2 h1)
+    · exact Or.inr ⟨by rw [← h1, mul_zero], Or.inl (mul_pos hD2 h2)⟩
+  · obtain ⟨h1, h2⟩ := hD i hi
+    rw [key, key]
+    rcases h1.lt_or_eq with h1 | h1
+    · exact Or.inl (neg_pos.2 (mul_neg_of_pos_of_neg hD2 h1))
+    · exact Or.inr ⟨by rw [h1, mul_zero, neg_zero], Or.inl (neg_pos.2 (mul_neg_of_pos_of_neg hD2 h2))⟩
+  · intro B b' c' d' hb hbc hcd hd
+    refine lexClause_of_notM fun ⟨h1, h2, h3, h4⟩ => ?_
+    obtain ⟨r, hr, hnr⟩ := hcon B b' c' d' hb hbc hcd hd
+    apply hnr
+    simp only [modeRows, List.mem_cons, List.not_mem_nil, or_false] at hr
+    rcases hr with rfl | rfl | rfl | rfl
+    exacts [h1, h2, h3, h4]
+
 /-- **The failure modes of 01465 as a joint statement**: if `y6 < y4` and `y5 < y6`, then the failure needs `y1 ≤ y4`, `y1 ≤ y0` and `y5 ≤ y0` together. -/
 theorem modesE2 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {v d : Fin 3 → ℝ}
     (hv : ∀ i, 0 < (if i ∈ upE then (1 : ℝ) else -1) * ffp a b h c e k s t (v 0) (v 1) (v 2) i ∨
@@ -56,7 +102,7 @@ theorem modesE2 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e
   have hlin : ∀ i, ffp a b h c e k s t (K * v 0 + d 0) (K * v 1 + d 1) (K * v 2 + d 2) i =
       K * ffp a b h c e k s t (v 0) (v 1) (v 2) i + ffp a b h c e k s t (d 0) (d 1) (d 2) i := by
     intro i; fin_cases i <;> simp [ffp] <;> ring
-  obtain ⟨B, b', c', d', h1, h2, h3, h4, hm⟩ := CertTree.rim_mode N hN L (m := 5) (by norm_num) (cyc := cycE) (by decide) (U := upE) (D := dnE)
+  obtain ⟨B, b', c', d', h1, h2, h3, h4, hm⟩ := rim_mode N hN L (m := 5) (by norm_num) (cyc := cycE) (by decide) (U := upE) (D := dnE)
     (by decide) (v := v) (I := ![K * v 0 + d 0, K * v 1 + d 1, K * v 2 + d 2])
     (fun i hi => by
       have h5 := hv i
@@ -141,42 +187,14 @@ theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
     have q8 := mul_pos hsg hal
     rcases lt_or_ge (h * (s + t - 1)) (t * a - (s - 1) * (1 - b - h)) with g1 | g1
     · have q1 := mul_pos ha (sub_pos.2 g1)
-      refine row_gen N hN ha2 hb0 L 0 (v := v37 a b h s t) (d := ![0, 0, 1]) (fun i => ?_) 1
-      fin_cases i
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · right; constructor
-        · refine le_of_eq ?_; simp [rimSgn, ffp, v37]; ring
-        · simp [rimSgn, ffp]; exact ha
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · right; constructor
-        · refine le_of_eq ?_; simp [rimSgn, ffp, v37]; ring
-        · simp [rimSgn, ffp]; exact ht
-      · left; simp [rimSgn, ffp, v37]; linarith
+      refine row_gen N hN ha2 hb0 L 0 (v := v37 a b h s t) (d := ![0, 0, 1]) ?_ 1
+      facing_lex [rimSgn, v37] []
     · have q1 := mul_nonneg ha.le (sub_nonneg.2 g1)
       have q1' := mul_pos hh ha
       have q3 := mul_pos ha hbt
       have q7 := mul_pos hs hbt
-      refine row_gen N hN ha2 hb0 L 2 (v := v37 a b h s t) (d := ![a, (1 - b - h) - (t * a - (s - 1) * (1 - b - h)), 0]) (fun i => ?_) 0
-      fin_cases i
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · right; constructor
-        · simp [rimSgn, ffp, v37]; linarith
-        · simp [rimSgn, ffp]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · right; constructor
-        · refine le_of_eq ?_; simp [rimSgn, ffp, v37]; ring
-        · simp [rimSgn, ffp]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · right; constructor
-        · refine le_of_eq ?_; simp [rimSgn, ffp, v37]; ring
-        · simp [rimSgn, ffp]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
+      refine row_gen N hN ha2 hb0 L 2 (v := v37 a b h s t) (d := ![a, (1 - b - h) - (t * a - (s - 1) * (1 - b - h)), 0]) ?_ 0
+      facing_lex [rimSgn, v37] []
   -- the frame
   have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
   have h2 : x 2 - x 1 = (-c) • (x 4 - x 1) + (-e) • (x 5 - x 1) + k • (x 3 - x 1) := by simpa [rimCpt] using coord N L 2
@@ -244,21 +262,8 @@ theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
         have q4 := mul_pos hk0 hn'
         have q6 := mul_nonneg hn'.le (by linarith : 0 ≤ 1 + c - k)
         have q6' := mul_pos ha he
-        refine row_gen N hN ha2 hb0 L 1 (v := ![a, 1 - b - h, 0]) (d := ![0, 0, -1]) (fun i => ?_) 0
-        fin_cases i
-        · left; simp [rimSgn, ffp]; linarith
-        · left; simp [rimSgn, ffp]; linarith
-        · right; constructor
-          · simp [rimSgn, ffp]; linarith
-          · simp [rimSgn, ffp]; linarith
-        · right; constructor
-          · refine le_of_eq ?_; simp [rimSgn, ffp]; ring
-          · simp [rimSgn, ffp]; exact ha
-        · left; simp [rimSgn, ffp]; linarith
-        · right; constructor <;> simp [rimSgn, ffp]
-        · left; simp [rimSgn, ffp]; linarith
-        · left; simp [rimSgn, ffp]; linarith
-        · left; simp [rimSgn, ffp]; linarith
+        refine row_gen N hN ha2 hb0 L 1 (v := ![a, 1 - b - h, 0]) (d := ![0, 0, -1]) ?_ 0
+        facing_lex [rimSgn] []
       have hYA : (s + t - 1) • Y N a (1 - b - h) 0 = ((1 - t) * a - s * b - s * h + s) • (x 4 - x 6) + (t * a - (s - 1) * (1 - b - h)) • (x 5 - x 6) := by
         have hY := frame_Y N L a (1 - b - h) 0
         have f8 : ffp a b h c e k s t a (1 - b - h) 0 8 = -((1 - t) * a - s * b - s * h + s) := by simp [ffp]; ring
@@ -275,21 +280,8 @@ theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
       linarith [mul_nonneg hbt.le (neg_nonneg.2 hcon), mul_pos hal (neg_pos.2 s46)]
     · have hp0 := hp (by linarith)
       have r21 : 0 ≤ ⟪x 2 - x 1, Y N 1 0 0⟫ := by
-        refine row_gen N hN ha2 hb0 L 1 (v := ![1, 0, 0]) (d := ![0, 0, -1]) (fun i => ?_) 0
-        fin_cases i
-        · left; simp [rimSgn, ffp]; linarith
-        · left; simp [rimSgn, ffp]; exact hh
-        · right; constructor
-          · simp [rimSgn, ffp]; linarith
-          · simp [rimSgn, ffp]; linarith
-        · right; constructor
-          · simp [rimSgn, ffp]; linarith
-          · simp [rimSgn, ffp]; exact ha
-        · right; constructor <;> simp [rimSgn, ffp]; exact he
-        · right; constructor <;> simp [rimSgn, ffp]
-        · left; simp [rimSgn, ffp]; exact he
-        · left; simp [rimSgn, ffp]; exact ht
-        · left; simp [rimSgn, ffp]; exact ht1
+        refine row_gen N hN ha2 hb0 L 1 (v := ![1, 0, 0]) (d := ![0, 0, -1]) ?_ 0
+        facing_lex [rimSgn] []
       have p := mul_nonneg hsg.le r21
       rw [← real_inner_smul_right, show Y N 1 0 0 = x 1 - x 4 by unfold Y; module, v14, inner_add_right, real_inner_smul_right, real_inner_smul_right,
         real_inner_comm (x 4 - x 6) (x 2 - x 1), real_inner_comm (x 5 - x 6) (x 2 - x 1)] at p
@@ -297,21 +289,8 @@ theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
       push Not at hcon
       linarith [mul_nonneg ht.le (neg_nonneg.2 hcon), mul_pos ht0 (neg_pos.2 s46)]
   -- the rim 01465
-  have hm := modesE2 N hN L (v := ![-c, -e, k]) (d := ![0, 0, -1]) (fun i => by
-    fin_cases i
-    · right; constructor
-      · refine le_of_eq ?_; simp [upE, ffp]; ring
-      · simp [upE, ffp]; linarith
-    · left; simp [upE, ffp]; linarith
-    · left; simp [upE, ffp]; linarith
-    · left; simp [upE, ffp]; linarith
-    · right; constructor
-      · refine le_of_eq ?_; simp [upE, ffp]; ring
-      · simp [upE, ffp]; exact he
-    · left; simp [upE, ffp]; exact hk0
-    · left; simp [upE, ffp]; linarith
-    · left; simp [upE, ffp]; linarith
-    · left; simp [upE, ffp]; linarith)
+  have hm := modesE2 N hN L (v := ![-c, -e, k]) (d := ![0, 0, -1]) (by
+    facing_lex [upE] [])
   have hYv : Y N (-c) (-e) k = -(x 2 - x 1) := by rw [h2]; unfold Y; module
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, hYv, inner_neg_right] at hm
   have i0 := congrArg (fun z => ⟪z, x 2 - x 1⟫) (show x 0 - x 1 = (-a) • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1) by simpa [rimCpt] using coord N L 0)

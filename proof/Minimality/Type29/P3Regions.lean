@@ -11,7 +11,7 @@ public import Minimality.Type29.EndgameTie
 # Type 29, P3 replay: the far and planar regions and wall M without the tie guard `t c ≠ s e`
 
 Copies of `FarRegion.belowF`, `PlanarRegion.belowP` with the field `hne` deleted from the regions
-(neither below-theorem uses it); the final endgame call becomes `EndgameTie.endgame'`.
+(neither below-theorem uses it); the final endgame call becomes `EndgameTie.endgame`.
 `WallM.wallMT_of`: `m1 > 0` on the main side with no tie and no `m1` guard (including the case `m1 ≤ 0`).
 -/
 
@@ -63,8 +63,8 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 private theorem farT_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionFarT a b h c e k s t) : False :=
-  EndgameTie.endgame' N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
-    R.ht1 R.hg R.hhk R.hL (belowFT N hN hOB ha2 hb0 L H R.toF0T) (Or.inr (F0_pos H R.ht1 R.h1 R.hhk R.hq))
+  EndgameTie.endgame N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
+    R.ht1 R.hg R.hhk R.hL (belowFT N hN hOB ha2 hb0 L H R.toF0T) (F0_pos H R.ht1 R.h1 R.hhk R.hq)
 
 /-- `RegionFarT` in the letters of the normal form. -/
 def RegionFarNT (N : NF29 x) : Prop := RegionFarT (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
@@ -110,8 +110,8 @@ variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 private theorem planarT_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (R : RegionPlanarT a b h c e k s t) : False :=
-  EndgameTie.endgame' N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
-    R.ht1 R.hg R.hhk R.hL (belowPT N hN hOB ha2 hb0 L H R.toP0T) (Or.inr (F0_pos H R.ht1 R.h1 R.hhk R.hq))
+  EndgameTie.endgame N hN hOB ha2 hb0 L H (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 R.hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
+    R.ht1 R.hg R.hhk R.hL (belowPT N hN hOB ha2 hb0 L H R.toP0T) (F0_pos H R.ht1 R.h1 R.hhk R.hq)
 
 /-- `RegionPlanarT` in the letters of the normal form. -/
 def RegionPlanarNT (N : NF29 x) : Prop := RegionPlanarT (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
@@ -129,7 +129,7 @@ open Minimality.H29.Edge34 Minimality.H29.Transport Minimality.H29.WallOrd
 variable {x : Fin 7 → ℝ³}
 
 /-- **Wall M without guards**: `m1 > 0` on the main side given `k ≤ c`, `h (1 + c) ≤ k a`, `u ≥ 0`
-(no tie `t c ≠ s e`, no `m1 ≠ 0`; the case `m1 ≤ 0` goes via `EndgameTie.endgame'`). -/
+(no tie `t c ≠ s e`, no `m1 ≠ 0`; the case `m1 ≤ 0` goes via `EndgameTie.endgame`). -/
 def WallMNT (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     N.h2 ≤ -N.a2 → N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0 →
@@ -152,10 +152,10 @@ theorem wallMT_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   have G : GuardT (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t :=
     ⟨hs, ht, by linarith, hhk, hah, by linarith [hHM, mul_comm N.b0 N.h2], hck, h4, by linarith, hu⟩
   obtain ⟨h0, h4', h34⟩ := rowsT N hN hD.ha2 hD.hb0 L H G hm
-  exact EndgameTie.endgame' N hN hD.hOB hD.ha2 hD.hb0 L H
+  exact EndgameTie.endgame N hN hD.hOB hD.ha2 hD.hb0 L H
     (add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he))))
     ht G.hg hhk hp.2 (below N L G (qP_pos N hN hD.hOB L H G hp.2 h34) (qT_of N L H G h0 h4' h34))
-    (Or.inr (F0_pos H ht h1 hhk hq))
+    (F0_pos H ht h1 hhk hq)
 
 /-- `WallMNT` in the shape of `WallMN` (the two guards are ignored). -/
 theorem wallMN_of_T (N : NF29 x) (hM : WallMNT N) : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 →

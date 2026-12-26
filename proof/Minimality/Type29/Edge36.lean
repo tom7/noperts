@@ -61,40 +61,16 @@ theorem edge36_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB 
   have E4 := sub_pos.2 hte
   -- the view along the edge 36
   have r14 : 0 ≤ ⟪x 1 - x 4, Y N s t (-1)⟫ := by
-    refine row_gen N hN ha2 hb0 L 2 (v := ![s, t, -1]) (d := ![0, 0, 1]) (fun i => ?_) 0
-    fin_cases i
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith [H.x0F8]
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]
-    · left; simp [rimSgn, ffp]; linarith [H.x2F7]
-    · right; constructor
-      · refine le_of_eq ?_; simp [rimSgn, ffp]; ring
-      · simp [rimSgn, ffp]; exact ht
-    · right; constructor
-      · refine le_of_eq ?_; simp [rimSgn, ffp]; ring
-      · simp [rimSgn, ffp]; exact hs
+    refine row_gen N hN ha2 hb0 L 2 (v := ![s, t, -1]) (d := ![0, 0, 1]) ?_ 0
+    facing_lex [rimSgn] [H.x0F8, H.x2F7]
   -- a view next to it
   obtain ⟨δ, hδ, d0, d1, d2, d3, d4, d6⟩ := small_step (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) (h * s)
     (s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h))) ((1 - t) * a - s * b - s * h + s) (-((1 - t) * k))
     (-(e * s) - (1 - t) * (1 + c - k)) E0 E1 T H.x0F8 E4 H.x2F7
   have r15 : 0 ≤ ⟪x 1 - x 5, Y N (s + δ * s) (t + δ * (t - 1)) (-1)⟫ := by
     have q7 := mul_pos hδ hsg
-    refine row_gen N hN ha2 hb0 L 2 (v := ![s + δ * s, t + δ * (t - 1), -1]) (d := ![0, 0, 1]) (fun i => ?_) 1
-    fin_cases i
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · right; constructor
-      · refine le_of_eq ?_; simp [rimSgn, ffp]; ring
-      · simp [rimSgn, ffp]; exact hs
+    refine row_gen N hN ha2 hb0 L 2 (v := ![s + δ * s, t + δ * (t - 1), -1]) (d := ![0, 0, 1]) ?_ 1
+    facing_lex [rimSgn] []
   -- the frame
   have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
   have h36 : x 3 - x 6 = (x 3 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel

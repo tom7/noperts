@@ -11,7 +11,7 @@ public import Minimality.Type29.TieM1Wire
 
 Letters as in `Type29.Transport`; `P = x3 - x4`, `D = x2 - x3`, `X = x4 - x1`, `Y = x5 - x1`, `T` the line of the facets 015 and 234 (`TT`), `Q` the line of 012 and 1456 (`QQ`),
 `K = k a - h c`, `H = k b + h e`, `g = 1 + c - k`, `α = h c + a (1 - k)`, `m₁ = g (1 - b) - e (a - h) > 0` (that is `m < 1`), `κ = h (1 + e) - k (1 - b)` (`κ < K` is the class inequality).
-Suppose `0 ≤ ⟪D, Q⟫` (otherwise `Transport.endgame` closes the shape).  In units of `⟪Y, P⟫ > 0`:
+Suppose `0 ≤ ⟪D, Q⟫` (otherwise `EndgameTie.endgame` closes the shape).  In units of `⟪Y, P⟫ > 0`:
 * `⟪Y, T⟫ ≤ 0` bounds `-⟪Y, D⟫` from below, and `0 ≤ ⟪D, Q⟫` bounds `-⟪X, D⟫` from below.
 * The exchange at `P` (`PRows.exchange2`) has two cases.  Either `κ/K ≤ ⟪X, P⟫ ≤ (1 - t)/s` and `⟪P, T⟫` is small, or `(1 - t)/s ≤ ⟪X, P⟫ ≤ κ/K` and it is large; so the shape decides the case.
 * So one inequality in the shape gives `0 < ⟪x2 - x4, D⟫` (`k < 1`) or `0 < ⟪x2 - x4, R⟫` (`1 ≤ k`), and the side conditions of the pentagon 20564 at the far end of the plane of 234 (`Far.row_D`, `Far.row_R`) follow.

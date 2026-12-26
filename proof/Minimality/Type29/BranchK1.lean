@@ -295,8 +295,8 @@ theorem wallBranchK1_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (
     by_contra hlt; push Not at hlt
     have hNn : 0 < t * K + (s - 1) * H' :=
       add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)))
-    exact EndgameTie.endgame' N hN hD.hOB (by linarith [L.hc, H.hc]) (by linarith [L.hb, H.hb])
-      L H hNn ht hg hhk hLpos hlt (Or.inr hF8)
+    exact EndgameTie.endgame N hN hD.hOB (by linarith [L.hc, H.hc]) (by linarith [L.hb, H.hb])
+      L H hNn ht hg hhk hLpos hlt hF8
   -- PerpV gives v ≤ b/a:
   have hPerp := PerpV.wallPerpV_ofT N hN hD ht hMH hA hGA hOS hCK hH4 hU hM hK2S hs hq hJ hm1ne
   set YY := ⟪x 5 - x 1, x 5 - x 1⟫

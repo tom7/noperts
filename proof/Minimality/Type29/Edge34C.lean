@@ -98,11 +98,6 @@ theorem bound_BC (N : NF29 x) (hOB : OB6 x) {a b h c e k s t : ℝ} (L : Lt N a 
 def v36 (a b h c e k : ℝ) : Fin 3 → ℝ := ![a * (e + (1 + c - k)), e * (a + 1 - b - h), (1 - b - h) * (1 + c - k) - a * e]
 def v37 (a b h s t : ℝ) : Fin 3 → ℝ := ![a * (t + (s - 1)), t * (a + 1 - b - h), (1 - b - h) * (s - 1) - a * t]
 
-/-- The signs of the facets on the cone of the rim 1435, oriented so that `⟪v, x3 - x4⟫ ≤ 0`. -/
-def sg1435 : Fin 9 → ℝ := ![1, 1, 1, 1, 1, -1, 1, -1, -1]
-
-theorem sg_eq (i : Fin 9) : -rimSgn 2 i = sg1435 i := by fin_cases i <;> simp [rimSgn, sg1435]
-
 end geom
 
 end Minimality.H29.Edge34

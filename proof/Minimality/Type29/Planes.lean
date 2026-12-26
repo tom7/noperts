@@ -118,17 +118,8 @@ theorem plane1456_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (h
     obtain ⟨i0, i1, i2, i3, i4, i5⟩ := hY y hy'
     have q4 := mul_pos hk0 i0
     have q6 := mul_nonneg hg0 i0.le
-    refine row_gen N hN ha2 hb0 L 1 (v := ![1, -y, 0]) (d := ![0, 0, -1]) (fun i => ?_)
-    fin_cases i
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith [H.hh]
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · right; constructor <;> simp [rimSgn, ffp]
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
+    refine row_gen N hN ha2 hb0 L 1 (v := ![1, -y, 0]) (d := ![0, 0, -1]) ?_
+    facing_lex [rimSgn] [H.hh]
   have r21 : 0 ≤ ⟪x 2 - x 1, Y N 1 (-y1) 0⟫ := by simpa [rimPair] using row y1 (Or.inl rfl) 0
   have r23 : 0 ≤ ⟪x 2 - x 3, Y N 1 (-y1) 0⟫ := by simpa [rimPair] using row y1 (Or.inl rfl) 1
   have r51 : 0 ≤ ⟪x 5 - x 1, Y N 1 (-y2) 0⟫ := by simpa [rimPair] using row y2 (Or.inr rfl) 2
@@ -192,39 +183,15 @@ theorem plane356_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hO
   have F3 : 0 < (1 - b - h) * (s * ((1 + c - k) + e)) - a * (e * (s + t - 1)) + a * (e * s + (1 + c - k) * (1 - t)) := by linarith
   -- row 1, 5 on the line 234/356
   have r15 : 0 ≤ ⟪x 1 - x 5, Y N (s * ((1 + c - k) + e)) (e * (s + t - 1)) (-(e * s + (1 + c - k) * (1 - t)))⟫ := by
-    refine row_gen N hN ha2 hb0 L 2 (v := ![s * ((1 + c - k) + e), e * (s + t - 1), -(e * s + (1 + c - k) * (1 - t))]) (d := ![0, 2, -1]) (fun i => ?_) 1
-    fin_cases i
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · right; constructor
-      · refine le_of_eq ?_; simp [rimSgn, ffp]; ring
-      · simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · right; constructor
-      · refine le_of_eq ?_; simp [rimSgn, ffp]; ring
-      · simp [rimSgn, ffp]; linarith
+    refine row_gen N hN ha2 hb0 L 2 (v := ![s * ((1 + c - k) + e), e * (s + t - 1), -(e * s + (1 + c - k) * (1 - t))]) (d := ![0, 2, -1]) ?_ 1
+    facing_lex [rimSgn] []
   -- row 1, 4 a little towards the edge 36
   obtain ⟨δ, hδ, d0, d1, d2, d3, d4, -⟩ := small_step (s * (k * b + h * e) + t * (k * a - h * c) - (a * e + b * c)) (h * s - a)
     (s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c)) (s * (1 - b - h) - t * a + a) (k * t - e) 0 F0 E1 F2 F3 q4 one_pos
   have r14 : 0 ≤ ⟪x 1 - x 4, Y N (s * ((1 + c - k) + e) + δ * s) (e * (s + t - 1) + δ * t) (-(e * s + (1 + c - k) * (1 - t)) - δ)⟫ := by
     have q6 := mul_pos hδ hY2
-    refine row_gen N hN ha2 hb0 L 2 (v := ![s * ((1 + c - k) + e) + δ * s, e * (s + t - 1) + δ * t, -(e * s + (1 + c - k) * (1 - t)) - δ]) (d := ![0, 2, -1]) (fun i => ?_) 0
-    fin_cases i
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · left; simp [rimSgn, ffp]; linarith
-    · right; constructor
-      · refine le_of_eq ?_; simp [rimSgn, ffp]; ring
-      · simp [rimSgn, ffp]; linarith
+    refine row_gen N hN ha2 hb0 L 2 (v := ![s * ((1 + c - k) + e) + δ * s, e * (s + t - 1) + δ * t, -(e * s + (1 + c - k) * (1 - t)) - δ]) (d := ![0, 2, -1]) ?_ 0
+    facing_lex [rimSgn] []
   -- the frame
   have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
   have h36 : x 3 - x 6 = (x 3 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel

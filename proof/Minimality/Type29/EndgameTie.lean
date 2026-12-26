@@ -3,12 +3,10 @@ module
 public import Minimality.Type29.Transport
 
 /-!
-# Type 29: the Transport endgame on the tie `t c = s e`
+# Type 29: the endgame
 
-`endgame_tie`: the hypotheses of `Transport.endgame` with its guard `hii` replaced by
-`t c = s e ∧ 0 < F0` give a contradiction (a first-order free view near the equal-depth
-view of x1, x2, x3, x6).  `endgame'` combines it with `Transport.endgame`, and `dq_nonneg`
-is the unguarded exchange row `DQ ≥ 0`.
+`endgame`: if `x2` is below `x3` at `Q`, the pentagons on the segment from `C` to `Q` (`Transport.moving`) lead to a view where `x1`, `x2`, `x3`, `x6` have equal depth.
+Off the tie `t c = s e` all seven depths are then equal.  On the tie a motion near that view separates the projections to first order (`coplanar_quad_hasInwardMotion`).
 -/
 
 @[expose] public section
@@ -773,12 +771,11 @@ private theorem coplanar_quad_hasInwardMotion (V : Finset ℝ³) (o e1 e2 e3 : �
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
 set_option maxHeartbeats 500000 in
-/-- `Transport.endgame` on the tie `t c = s e` with `0 < F0`. -/
-theorem endgame_tie (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
+/-- **The endgame**: `x2` is below `x3` at `Q`; the pentagons on the segment from `C` to `Q` lead to a view where `x1`, `x2`, `x3`, `x6` have equal depth. -/
+theorem endgame (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
     (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e))
     (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k)
     (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)) (h23 : ⟪x 2 - x 3, QQ x h k⟫ < 0)
-    (htie : t * c = s * e)
     (hF0 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h))) : False := by
   have hn : ¬ LexAny29 (s0x_fac29 N.facets) :=
     fun hX => hN.2 (Minimality.Gen.lexAny_hasInwardMotion (s0x_fac29 N.facets) N.inj hX)
@@ -863,6 +860,28 @@ theorem endgame_tie (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB :
   have hcc : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   have hγ : 0 < ⟪x 5 - x 6, WW x l0⟫ := by
     rw [af, real_inner_comm (x 4 - x 6) (x 5 - x 6)]; linarith only [mul_nonneg hlnn (neg_nonneg.2 hOB.2.2), hcc]
+  by_cases htie : t * c ≠ s * e
+  · -- off the tie, the seven depths are equal
+    have r6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by
+      rw [L.hs, L.ht, N.x1, N.x4, N.x5, N.x6]; simp only [nfP]; module
+    have r2 : x 2 - x 1 = k • (x 3 - x 1) - c • (x 4 - x 1) - e • (x 5 - x 1) := by
+      rw [L.hc, L.he, L.hk, N.x1, N.x2, N.x3, N.x4, N.x5]; simp only [nfP]; module
+    have g6 := congrArg (fun y => ⟪y, WW x l0⟫) r6
+    have g2 := congrArg (fun y => ⟪y, WW x l0⟫) r2
+    simp only [inner_add_left, inner_sub_left, real_inner_smul_left] at g6 g2 hD0 u1 v1 u2 v2 hγ
+    set z1 := ⟪x 1, WW x l0⟫
+    set z2 := ⟪x 2, WW x l0⟫
+    set z3 := ⟪x 3, WW x l0⟫
+    set z4 := ⟪x 4, WW x l0⟫
+    set z5 := ⟪x 5, WW x l0⟫
+    set z6 := ⟪x 6, WW x l0⟫
+    have q3 : z3 - z1 = 0 := by linarith
+    have q6 : z6 - z1 = 0 := by linarith
+    have q2 : z2 - z1 = 0 := by linarith
+    have j : (t * c - s * e) * (z5 - z1) = 0 := by linear_combination (-c) * g6 - s * g2 + c * q6 + s * q2 - s * k * q3
+    have q5 := (mul_eq_zero.1 j).resolve_left (sub_ne_zero.2 htie)
+    linarith
+  rw [not_not] at htie
   -- Translate to x1 = 0
   set X := x 4 - x 1
   set Y := x 5 - x 1
@@ -1327,19 +1346,5 @@ theorem endgame_tie (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB :
         · exact Or.inr (Or.inr (Or.inr (Or.inl r2')))
         · exact Or.inr (Or.inl r4')
         · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr r0')))))))
-
-/-- `Transport.endgame` without the disequality `t c ≠ s e` in its second guard. -/
-theorem endgame' (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (hNn : 0 < t * (k * a - h * c) + (s - 1) * (k * b + h * e))
-    (ht1 : t < 1) (hg : 0 < 1 + c - k) (hhk : h < k)
-    (hL : 0 < s * (k * b + h * e) - (1 - t) * (k * a - h * c)) (h23 : ⟪x 2 - x 3, QQ x h k⟫ < 0)
-    (hii : (0 ≤ s * k - (1 - t) * c - s * e ∧ 0 ≤ t * (c - k) - (s - 1) * e ∧
-        0 < (s * k - (1 - t) * c - s * e) + (t * (c - k) - (s - 1) * e)) ∨
-      0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h))) : False := by
-  rcases hii with h1 | hF0
-  · exact endgame N hN hOB ha2 hb0 L H hNn ht1 hg hhk hL h23 (Or.inl h1)
-  · by_cases htie : t * c = s * e
-    · exact endgame_tie N hN hOB ha2 hb0 L H hNn ht1 hg hhk hL h23 htie hF0
-    · exact endgame N hN hOB ha2 hb0 L H hNn ht1 hg hhk hL h23 (Or.inr ⟨htie, hF0⟩)
 
 end Minimality.H29.EndgameTie

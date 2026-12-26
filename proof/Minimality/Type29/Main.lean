@@ -67,7 +67,7 @@ private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsF
   have hWM := ChamberMH.wallMH_of N hN hD hC ht ha hP1
   have hWA := ChamberHA.wallHA_of N hN hD ht ha hP1 hWM
   have hWG := ChamberGA.wallGA_of N hN hD hC ht ha hP1 hE36 hWA
-  have hWJ := ChamberJ.wallJ_of N hN hD ht ha hWM hWA
+  have hWJ := ChamberJ.wallJ_of N hN hD ht hWM hWA
   have hOr := WallOrd.wallOrd_of N hN hD ht hC hW5 hWM hWA
   have hQ1 := TieS1.wallQ1_of N hN hD
   have hWC := WallCK.wallCKN_of hN hD ht ha hC hP1

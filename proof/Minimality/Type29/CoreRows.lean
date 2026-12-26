@@ -147,8 +147,8 @@ theorem coreRows_ofT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD :
     by_contra hlt'; push Not at hlt'
     have hNn : 0 < t * K + (s - 1) * H' :=
       add_pos (mul_pos H.ht H.x0F4) (mul_pos (sub_pos.2 hs) (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)))
-    exact EndgameTie.endgame' N hN hD.hOB (by linarith [LtN.hc, H.hc]) (by linarith [LtN.hb, H.hb])
-      LtN H hNn ht hg hhk hLpos hlt' (Or.inr hF8)
+    exact EndgameTie.endgame N hN hD.hOB (by linarith [LtN.hc, H.hc]) (by linarith [LtN.hb, H.hb])
+      LtN H hNn ht hg hhk hLpos hlt' hF8
   have hYY : 0 < YY := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   have hw_eq : wY = ⟪x 5 - x 1, x 3 - x 4⟫ := by
     dsimp only [wY, vY, nu]

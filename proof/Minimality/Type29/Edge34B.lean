@@ -25,6 +25,16 @@ namespace Minimality.H29.Edge34
 /-- The signs of the facets on the cone of the rim 0143, oriented so that `⟪v, x3 - x4⟫ ≤ 0`. -/
 def sg34 : Fin 9 → ℝ := ![1, -1, 1, -1, 1, -1, 1, -1, -1]
 
+/-- Proves the signs of the facings of a view and its tilt: `defs` are the definitions to unfold (the table of the signs), and every sign follows by linear
+arithmetic from the hypotheses and the given facts. -/
+macro "facing_lex" "[" defs:ident,* "]" "[" ts:term,* "]" : tactic => `(tactic| (
+  intro i
+  fin_cases i <;> simp only [$[$defs:ident],*, ffp, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.reduceEq, Finset.mem_insert,
+    Finset.mem_singleton, or_self, or_true, true_or, reduceIte] <;>
+  first
+  | exact Or.inl (by linarith [$ts,*])
+  | exact Or.inr ⟨by linarith [$ts,*], by linarith [$ts,*]⟩))
+
 theorem exists_K {n : ℕ} (A B : Fin n → ℝ) (h : ∀ i, 0 < A i ∨ (0 ≤ A i ∧ 0 < B i)) : ∃ K : ℝ, 0 < K ∧ ∀ i, 0 < K * A i + B i := by
   have h1 : ∀ i, ∀ᶠ K : ℝ in Filter.atTop, 0 < K * A i + B i := by
     intro i
