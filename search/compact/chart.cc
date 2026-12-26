@@ -149,7 +149,7 @@ Chart MakeChart(const Solid &solid, const ChartFamily &family,
   chart.root.lo = {0.0, low, face.region == 2 ? 0.0 : low, -1.0, -1.0};
   chart.root.hi = {size, 1.0, 1.0, 1.0, 1.0};
   // The margins depend less on s.
-  chart.weight[VAR_S] = 0.3 / size;
+  chart.weight[VAR_S] = family.keep_s ? 0.0 : 0.3 / size;
   if (family.curve) {
     chart.root.lo[VAR_X1] = family.curve_low.ToDouble();
     chart.root.hi[VAR_X1] = family.curve_high.ToDouble();

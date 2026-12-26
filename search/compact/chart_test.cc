@@ -110,6 +110,7 @@ int main(int argc, char **argv) {
 
   CheckPolynomials("septopert");
   CheckPolynomials("tetoct");
+  CheckPolynomials("triakis");
   TestOutside();
 
   Print("OK\n");

@@ -66,7 +66,7 @@ struct Chart {
   Poly turn;
 
   ChartBox root;
-  // To compare the sides of a box.
+  // To compare the sides of a box. With weight 0 it is never halved there.
   std::array<double, NUM_VARIABLES> weight = {1, 1, 1, 1, 1};
 
   // What belongs to a pair and its vector c.

@@ -246,7 +246,8 @@ static std::vector<Family> ReadFamilies(const std::string &filename) {
       }
     } else {
       // These only matter for the search.
-      CHECK(key == "loose" || key == "unused" || key == "depth") << key;
+      CHECK(key == "loose" || key == "unused" || key == "keep_s" ||
+            key == "depth") << key;
     }
   }
   return families;

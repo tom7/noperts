@@ -1,0 +1,54 @@
+# The charts for the triakis tetrahedron (../solids/triakis.txt). The format is
+# explained in ../chart-spec.h.
+
+# The view (1, 1, 0) is normal to a mirror: the mirror image of a pose near the
+# identity is near the identity too. The edge from 0 to 3 looks like a point.
+# The part of the domain 0 <= q <= p <= 1 next to this view is a wedge. The face
+# 0 3 5 is edge-on where 22 q = 9 (1 - p), so there are two wedges, one on each
+# side: M1 is next to q = 0, and M2 is next to p = 1.
+#
+# A rotation w (small, without the part around the view) moves 0 and 3 by the
+# same amount relative to that face if w is a multiple of (9, -9, +-22). With
+# these vectors w0, w1, w2 this is where u1 = +-u0 / 2.
+chart M1
+region M
+kind point
+e 22 22 0
+b1 0 -22 0
+b2 0 -22 9
+wedge
+size 1/4
+w0 0 0 11
+w1 9 -9 0
+w2 11 11 0
+spin_power 1
+spin_factor 4
+scalar 22
+mirror 0 1 1 0
+loose 0 3
+loose 3 0
+# These are inside the shadow.
+unused 4 7
+keep_s
+depth 20
+
+chart M2
+region M
+kind point
+e 22 22 0
+b1 0 -22 9
+b2 0 0 22
+wedge
+size 1/4
+w0 0 0 11
+w1 9 -9 0
+w2 11 11 0
+spin_power 1
+spin_factor 4
+scalar 22
+mirror 0 1 1 0
+loose 0 3
+loose 3 0
+unused 4 7
+keep_s
+depth 20

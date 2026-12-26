@@ -43,6 +43,7 @@ chamber 1 -1
 skip 2 1 5
 unused 3 4
 depth 7
+keep_s
 )");
   CHECK(families.size() == 2);
 
@@ -62,6 +63,7 @@ depth 7
   CHECK(y.chamber.size() == 1 && y.chamber[0][1] == -1);
   CHECK(y.unused == (std::vector<int>{3, 4}));
   CHECK(y.max_depth == 7);
+  CHECK(y.keep_s && !x.keep_s);
   CHECK(!y.mirror.has_value());
 }
 

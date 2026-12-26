@@ -164,6 +164,10 @@ static void SetField(const Fields &fields, ChartFamily *family) {
       family->unused.push_back((int)fields.Int(i));
     }
 
+  } else if (key == "keep_s") {
+    fields.CheckCount(0);
+    family->keep_s = true;
+
   } else if (key == "depth") {
     fields.CheckCount(1);
     family->max_depth = (int)fields.Int(0);

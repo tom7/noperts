@@ -43,6 +43,7 @@
 //                         a weight s: for vertices that are next to each other
 //                         in the shadow, and not I = J (which is always used)
 //   unused I ...          vertices that can't touch, inside of the shadow
+//   keep_s                for the search: s is never halved
 //   depth D               for the search: the largest depth of a tree
 
 #ifndef _COMPACT_CHART_SPEC_H
@@ -87,6 +88,8 @@ struct ChartFamily {
   // Pairs (inner, outer).
   std::vector<std::pair<int, int>> loose;
   std::vector<int> unused;
+  // For the search.
+  bool keep_s = false;
   int max_depth = 16;
 
   // The charts that need a tree: not the skipped ones, nor those whose views
