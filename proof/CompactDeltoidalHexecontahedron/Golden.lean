@@ -40,6 +40,7 @@ noncomputable def val (x : Gold) : ℝ := x.a + x.b * φ
 @[simp] theorem val_mul (x y : Gold) : (x * y).val = x.val * y.val := by
   show ((x.a * y.a + x.b * y.b : ℤ) : ℝ) + (x.a * y.b + x.b * y.a + x.b * y.b : ℤ) * φ = _
   simp only [val]; push_cast; linear_combination (-(x.b : ℝ) * y.b) * golden_sq
+theorem val_mk (a b : ℤ) : (⟨a, b⟩ : Gold).val = a + b * φ := rfl
 @[simp] theorem val_int (k : ℤ) : (k : Gold).val = k := by simp [val]
 
 /-- `0 ≤ a + b φ`, with two bounds for `φ`. -/
@@ -54,6 +55,20 @@ theorem val_nonneg {x : Gold} (h : x.nonneg = true) : 0 ≤ x.val := by
   have l : 0 ≤ 610 * φ - 987 := by nlinarith
   have u : 0 ≤ 1597 - 987 * φ := by nlinarith
   have := add_nonneg (mul_nonneg u h1) (mul_nonneg l h2)
+  unfold val; linarith
+
+/-- `0 < a + b φ` -/
+def pos (x : Gold) : Bool := decide (0 < 610 * x.a + 987 * x.b) && decide (0 < 987 * x.a + 1597 * x.b)
+
+theorem val_pos {x : Gold} (h : x.pos = true) : 0 < x.val := by
+  simp only [pos, Bool.and_eq_true, decide_eq_true_eq] at h
+  have h1 : (0 : ℝ) < 610 * x.a + 987 * x.b := by exact_mod_cast h.1
+  have h2 : (0 : ℝ) < 987 * x.a + 1597 * x.b := by exact_mod_cast h.2
+  have s := golden_sq
+  have p := golden_pos
+  have l : 0 < 610 * φ - 987 := by nlinarith
+  have u : 0 < 1597 - 987 * φ := by nlinarith
+  have := add_pos (mul_pos u h1) (mul_pos l h2)
   unfold val; linarith
 end Gold
 
