@@ -8182,4 +8182,65 @@ def SixTestsForRightAnglesAtTheTip : Prop :=
 
 end RightAngledTip
 
+section CyclicTriangle
+
+open scoped RealInnerProductSpace
+
+/-- **The faces of a tip and two triangles, in terms of the coefficients.** The solid is `tipAndTwoTriangles p q` with independent `p 0`, `p 1`, `p 2`. Write `A i = ∑ j, q i j • p j`, and take the `p j` as the basis. The conditions say
+that the solid has the following nine faces, the faces around the tip `0` and around `p 0`, `p 1`, `p 2` in the type of the Septopert:
+- `0`, `p j`, `p k`: The coefficients are positive.
+- `p j`, `p k`, `A i`: The plane is `∑ l, v l - v i / c i = 1`. The number `c i` is the piercing number `q i i / R i` with `R i = ∑ j, q i j - 1`, as in `ThreeStripsAtTheTipIsLocallyRupert`.
+- `p i`, `A j`, `A k`: The plane is `∑ l, b i l * v l = 1`. The equations determine the row `b i`. The numbers outside the diagonal can be negative.
+
+These are conditions for `q` alone: The lengths of the `p j` and the angles between them do not matter. -/
+def HasFacesAroundTheTip (q b : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) : Prop :=
+  (∀ i j, 0 < q i j) ∧ (∀ i, 0 < c i) ∧ (∀ i, c i * (∑ j, q i j - 1) = q i i) ∧ (∀ i l, i ≠ l → c i * (∑ j, q l j - 1) < q l i) ∧
+    (∀ i, b i i = 1) ∧ (∀ i l, i ≠ l → b i l < 1 ∧ ∑ m, b i m * q l m = 1) ∧ ∀ i, ∑ m, b i m * q i m < 1
+
+/-- **A cyclic second triangle, for all lengths and angles.** The solid has the tip `0`, any independent `p 0`, `p 1`, `p 2`, and the three points `d • p i + a • p (i + 1) + b • p (i + 2)` (the indices are modulo `3`). Suppose that `a + b
+= 1 + 2 * d`. This says that the three piercing numbers are `1 / 3`. If `a ≠ b` and both of them are at least `d + 1 / 3`, then the solid is locally Rupert.
+
+An example is `d = 1 / 3`, `a = 2 / 3`, `b = 1`. The Septopert has `d = 2 / 7` and `a = b = 11 / 14`, so only `a ≠ b` fails. The solid need not have any symmetry. If it has a third of a turn, then the second triangle is turned by at most
+30 degrees from the position opposite to the first one, and by more than 0 degrees.
+
+Why: Suppose that the solid is not locally Rupert. By `PiercingSumOneGivesEqualHeights` the three `p i` have the same height in the direction `p 0 + p 1 + p 2`. Now let `a < b` and look along `p i - p j`, for `i`, `j`, `k` in cyclic
+order, with a small tilt toward `p k`. The outline is a pentagon with the corners `0`, `p i`, `A k`, `A i`, `p k`. If `p k` is lower than the tip, there is one hill. So `⟪p j, p k⟫ ≤ ⟪p i, p k⟫`. The three inequalities of this kind form a
+cycle, so the three products are equal, and then the three lengths are equal. So the solid has a third of a turn, and it is locally Rupert by `TwistedSeptopertIsLocallyRupert`. -/
+def TipAndCyclicTriangleIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (d a b : ℝ), LinearIndependent ℝ p → 0 < d → a + b = 1 + 2 * d → a ≠ b → d + 1 / 3 ≤ a → d + 1 / 3 ≤ b →
+    IsLocallyRupert (tipAndTwoTriangles p ![![d, a, b], ![b, d, a], ![a, b, d]])
+
+/-- **Two views with the same quadrilateral outline, for all lengths and angles.** The numbers `b` and `c` are as in `HasFacesAroundTheTip`, and `∑ l, H l * v l = 1` is the plane of the tenth face `A 0`, `A 1`, `A 2`. Take the two
+directions `p j + r • p k` and `p j + s • p k` with `0 < r < s`. The conditions for `z = r` and `z = s` say that the outline next to these directions is `p j`, `p k`, `A j`, `A k`. For this `b i k` must be negative. (All conditions are
+linear in `z`, so they hold between `r` and `s`, too.) The numbers `h`, `A` and `B` are computed from the coefficients `q`. If `A` and `B` are positive and `s / r` is larger than `A / B` and `B / A`, then the solid is locally Rupert.
+
+No length and no angle is needed. The conditions are strict inequalities except `h ≤ 1`, so the test covers an open set of solids. One coefficient of `A j` can be larger than `1`. The Septopert does not satisfy the conditions, because all
+its numbers `b` are positive.
+
+Why: Suppose that the solid is not locally Rupert. The view next to `p j` has the outline `0`, `p i`, `A j`, `p k`, and so `⟪p j, p k⟫ ≤ 0`. Let `J` and `K` be the heights of `p j` and `p k` in the direction `p j + z • p k`. The depths of
+the quadrilateral alternate. So `p k` is higher than `p j` exactly if `A k` is higher than the point `h • A j + (1 - h) • p j` of the other diagonal. The difference of these two heights is `B * J - A * K`. So `J` and `K` are positive, and
+`K / J` is between `1` and `B / A`. But `⟪p j, p k⟫ ≤ 0` implies that `K / J` grows at least by the factor `s / r` from `r` to `s`. -/
+def TwoViewsWithTheSameQuadrilateralIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j k : Fin 3) (r s h A B : ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    i ≠ j → j ≠ k → i ≠ k → 0 < b i j → 0 < b k j → 0 < r →
+    (∀ z, z = r ∨ z = s → c j * (1 + z) < 1 ∧ c k * (1 + z) < z ∧ b i j + z * b i k < 0 ∧ 0 < 1 + z * b j k ∧ 0 < H j + z * H k) →
+    h * q j i = q k i → h ≤ 1 → A = h * q j k - q k k → B = q k j - 1 + h * (1 - q j j) → 0 < A → 0 < B → r * B < s * A → r * A < s * B → IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **The sum of the piercing numbers is one.** The solid is as in `ThreeStripsAtTheTipIsLocallyRupert`, with the nine faces that contain `x 0`, `x 1`, `x 2` or the tip `x 6`. If the sum of the three numbers `q i i / R i` is larger than
+`1`, then the solid is locally Rupert. Suppose that the sum is `1`, and that the solid is not locally Rupert. Then the three edges at the tip have the same height in the direction `u = ∑ l, (q l l / R l) • (x l - x 6)`. So `u` is
+perpendicular to the face `x 0`, `x 1`, `x 2` of the octahedron without the cap. The solid can be the Septopert: There the three numbers are `1 / 3`.
+
+The outer normals of the faces `x 0`, `x 4`, `x 5` and so on can have negative products with the edges at the tip.
+
+Why: In the direction `u` the three planes of the faces `x 1`, `x 2`, `x 3` and so on are seen as lines, and the shadows of `x 3`, `x 4`, `x 5` are on the sides of the triangle `x 0`, `x 1`, `x 2`. For a small tilt toward `x 0` the
+outline is the quadrilateral `x 0`, `x 1`, `x 3`, `x 2`. The point `x 3` is higher than the points of the side from `x 1` to `x 2`. The depths alternate, so `x 0` is not lower than `x 1` and `x 2`. The same is true for the other two
+tilts. -/
+def PiercingSumOneGivesEqualHeights : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R : Fin 3 → ℝ) (u : ℝ³),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → ∑ i, q i i / R i = 1 → u = ∑ i, (q i i / R i) • (![x 0, x 1, x 2] i - x 6) →
+    ¬ IsLocallyRupert (Finset.univ.image x) → ⟪x 0 - x 6, u⟫ = ⟪x 1 - x 6, u⟫ ∧ ⟪x 1 - x 6, u⟫ = ⟪x 2 - x 6, u⟫
+
+end CyclicTriangle
+
 end MinimalityExtra

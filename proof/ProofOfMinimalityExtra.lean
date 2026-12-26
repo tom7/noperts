@@ -187,6 +187,7 @@ public import MinimalityExtra.TwoLargeCaps
 public import MinimalityExtra.SkewAxes
 public import MinimalityExtra.TipPiercing
 public import MinimalityExtra.RightAngledTip
+public import MinimalityExtra.CyclicTriangle
 public import MinimalityExtra.TiltedRoof
 public import MinimalityExtra.LevelOnAPath
 public import MinimalityExtra.TiltedRoofCorner
@@ -2872,3 +2873,94 @@ theorem MinimalityExtra.sevenVertexNopertIsNotThin : MinimalityExtra.SevenVertex
 
 /-- info: 'MinimalityExtra.sixTestsForRightAnglesAtTheTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixTestsForRightAnglesAtTheTip
+
+/-! ## A tip and two triangles, for all lengths and angles -/
+
+section CyclicTriangle
+
+open scoped RealInnerProductSpace
+
+theorem MinimalityExtra.tipAndCyclicTriangleIsLocallyRupert : MinimalityExtra.TipAndCyclicTriangleIsLocallyRupert :=
+  fun _ _ _ _ hp hd hs hab ha hb => MinimalityExtra.TipPiercing.cyclic hp hd hs hab ha hb
+
+theorem MinimalityExtra.twoViewsWithTheSameQuadrilateralIsLocallyRupert : MinimalityExtra.TwoViewsWithTheSameQuadrilateralIsLocallyRupert := by
+  intro p q b c H i j k r s h A B hp ⟨h1, h2, h3, h4, h5, h6, h7⟩ hH hij hjk hik b1 b2 hr hz h0 hh eA eB hA hB hAB hBA
+  exact MinimalityExtra.TipPiercing.Shape.two_views ⟨h1, h2, h3, h4, h5, h6, h7⟩ hp hH hij hjk hik b1 b2 hr hz h0 hh eA eB hA hB hAB hBA
+
+theorem MinimalityExtra.piercingSumOneGivesEqualHeights : MinimalityExtra.PiercingSumOneGivesEqualHeights := by
+  intro x q R u h hq hR hs hu hN
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid h hq
+  have e : ∀ i, R i = q i 0 + q i 1 + q i 2 - 1 := fun i => by rw [hR, Fin.sum_univ_three]
+  have R0 : ∀ i, R i ≠ 0 := by
+    obtain ⟨a, b, c⟩ := H.excess.1
+    intro i
+    rw [e]
+    fin_cases i
+    exacts [a.ne', b.ne', c.ne']
+  rw [Fin.sum_univ_three] at hs hu
+  exact H.equal_heights hN (c := fun i => q i i / R i) (fun i => by rw [← e]; exact div_mul_cancel₀ _ (R0 i)) hs hu
+
+/-- info: 'MinimalityExtra.tipAndCyclicTriangleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MinimalityExtra.tipAndCyclicTriangleIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoViewsWithTheSameQuadrilateralIsLocallyRupert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MinimalityExtra.twoViewsWithTheSameQuadrilateralIsLocallyRupert
+
+/-- info: 'MinimalityExtra.piercingSumOneGivesEqualHeights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MinimalityExtra.piercingSumOneGivesEqualHeights
+
+/-- The conditions of `TipAndCyclicTriangleIsLocallyRupert` can be satisfied. -/
+example (p : Fin 3 → ℝ³) (hp : LinearIndependent ℝ p) : IsLocallyRupert (MinimalityExtra.tipAndTwoTriangles p ![![1 / 3, 2 / 3, 1], ![1, 1 / 3, 2 / 3], ![2 / 3, 1, 1 / 3]]) :=
+  MinimalityExtra.tipAndCyclicTriangleIsLocallyRupert p (1 / 3) (2 / 3) 1 hp (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- The conditions of `TwoViewsWithTheSameQuadrilateralIsLocallyRupert` can be satisfied, also with a coefficient larger than `1`. -/
+example (p : Fin 3 → ℝ³) (hp : LinearIndependent ℝ p) : IsLocallyRupert (MinimalityExtra.tipAndTwoTriangles p ![![1 / 4, 3 / 4, 3 / 4], ![5 / 4, 1 / 4, 7 / 8], ![3 / 4, 7 / 8, 1 / 4]]) := by
+  refine MinimalityExtra.twoViewsWithTheSameQuadrilateralIsLocallyRupert p _ ![![1, 2 / 5, -(2 / 5)], ![1 / 16, 1, 5 / 16], ![1 / 28, 9 / 28, 1]] ![1 / 3, 2 / 11, 2 / 7] ![4 / 13, 48 / 65, 32 / 65] 0 1 2
+    (11 / 10) 4 (3 / 5) (11 / 40) (13 / 40) hp ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ ?_ (by decide) (by decide) (by decide) ?_ ?_ (by norm_num) ?_ ?_ (by norm_num) ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  · intro i j; fin_cases i <;> fin_cases j <;> norm_num
+  · intro i; fin_cases i <;> norm_num
+  · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
+  · intro i j h; fin_cases i <;> fin_cases j <;> first | exact absurd rfl h | norm_num [Fin.sum_univ_three]
+  · intro i; fin_cases i <;> norm_num
+  · intro i j h; fin_cases i <;> fin_cases j <;> first | exact absurd rfl h | norm_num [Fin.sum_univ_three]
+  · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
+  · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
+  · norm_num
+  · norm_num
+  · rintro z (rfl | rfl) <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+/-- The Septopert does not satisfy the conditions of `TwoViewsWithTheSameQuadrilateralIsLocallyRupert`: Its numbers `b` are positive. -/
+example (b : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) (h : MinimalityExtra.HasFacesAroundTheTip ![![2 / 7, 11 / 14, 11 / 14], ![11 / 14, 2 / 7, 11 / 14], ![11 / 14, 11 / 14, 2 / 7]] b c) (i j l : Fin 3) (z : ℝ) (hz : 0 < z) :
+    ¬ b i j + z * b i l < 0 := by
+  obtain ⟨-, -, -, -, h1, h2, -⟩ := h
+  have k : ∀ i j, 0 < b i j := by
+    have a0 := h1 0
+    have a1 := h1 1
+    have a2 := h1 2
+    have b01 := (h2 0 1 (by decide)).2
+    have b02 := (h2 0 2 (by decide)).2
+    have b10 := (h2 1 0 (by decide)).2
+    have b12 := (h2 1 2 (by decide)).2
+    have b20 := (h2 2 0 (by decide)).2
+    have b21 := (h2 2 1 (by decide)).2
+    simp [Fin.sum_univ_three] at b01 b02 b10 b12 b20 b21
+    intro i j
+    fin_cases i <;> fin_cases j <;> simp <;> linarith
+  have k1 := k i j
+  have k2 := mul_pos hz (k i l)
+  linarith
+
+/-- The Septopert satisfies the conditions of `PiercingSumOneGivesEqualHeights` for the faces and the piercing numbers. -/
+example : ∃ t f g, MinimalityExtra.TipPiercing.Solid MinimalityExtra.TipPiercing.example34 (fun i j => if i = j then 2 / 7 else 11 / 14) t f g ∧
+    ∑ i : Fin 3, (2 / 7 : ℝ) / (∑ j : Fin 3, (if i = j then 2 / 7 else 11 / 14) - 1) = 1 :=
+  ⟨_, _, _, MinimalityExtra.TipPiercing.example_solid, by simp [Fin.sum_univ_three]; norm_num⟩
+
+end CyclicTriangle
