@@ -25,11 +25,12 @@
 Bits PackFieldTree(const FieldCharts &charts, const FieldChart &chart);
 
 // The file for Lean, with a theorem for each chart. The module defines the
-// function `chart`: its arguments are the common denominators of the parameters
-// for the view and of those for the quaternion, the parameters times these
-// numbers, the sizes (`Dims`), and the regions. The first part of the module's
-// name is the namespace.
+// function: its arguments are v0 and r0 (see FieldLeanForm), the parameters
+// times these numbers, the sizes (`Dims`), and the regions. If a region needs
+// theta, the function has to know its inequalities, and the last argument is
+// `true`. The first part of the module's name is the namespace.
 std::string FieldChartsForLean(const std::string &module_name,
+                               const std::string &function,
                                const FieldCharts &charts);
 
 #endif

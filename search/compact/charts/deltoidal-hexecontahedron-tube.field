@@ -1,0 +1,79 @@
+# The deltoidal hexecontahedron near a curve of poses where two different
+# shadows touch. They have the rotation 1 + w1 e3 + w2 e2.
+include deltoidal-hexecontahedron.field
+
+# The view b1 + w1 b2 + w2 b3. The basis here is twice b1, b2, b3.
+basis 17 - 9*theta, 12 - 7*theta, 12*theta - 19
+basis 0, 20*theta - 28, 8*theta - 20
+basis 9*theta - 17, 8 - theta, 8*theta - 9
+view (17 - 9*theta + w2*(9*theta - 17))/2,
+  (12 - 7*theta + w1*(20*theta - 28) + w2*(8 - theta))/2,
+  (12*theta - 19 + w1*(8*theta - 20) + w2*(8*theta - 9))/2
+view_factor 2
+
+# The quaternion (1, d) (1, t), with d = a1 e1 + a2 e2 + a3 e3 and
+# t = w1 e3 + w2 e2.
+d1 = a1*(17 - 9*theta)/2 - a3
+d2 = a1*(12 - 7*theta)/2 - a2*theta + a3*(1 + theta)
+d3 = a1*(12*theta - 19)/2 + a2*(1 + theta) + a3*theta
+t1 = -w1
+t2 = w1*(1 + theta) - w2*theta
+t3 = w1*theta + w2*(1 + theta)
+quaternion 1 - d1*t1 - d2*t2 - d3*t3, d1 + t1 + d2*t3 - d3*t2,
+  d2 + t2 + d3*t1 - d1*t3, d3 + t3 + d1*t2 - d2*t1
+quaternion_factor 2 view
+
+# The distance from the tie is x2. One of its coordinates is the largest.
+chart tube_p1
+w1 = s
+w2 = s*x1
+a1 = 16*s^2*x2
+a2 = 5/16*s*x2*x3
+a3 = 5/16*s*x2*x4
+root 0 5/4, 0 3/8, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart tube_m1
+w1 = s
+w2 = s*x1
+a1 = -16*s^2*x2
+a2 = 5/16*s*x2*x3
+a3 = 5/16*s*x2*x4
+root 0 5/4, 0 3/8, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart tube_p2
+w1 = s
+w2 = s*x1
+a1 = 16*s^2*x2*x3
+a2 = 5/16*s*x2
+a3 = 5/16*s*x2*x4
+root 0 5/4, 0 3/8, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart tube_m2
+w1 = s
+w2 = s*x1
+a1 = 16*s^2*x2*x3
+a2 = -5/16*s*x2
+a3 = 5/16*s*x2*x4
+root 0 5/4, 0 3/8, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart tube_p3
+w1 = s
+w2 = s*x1
+a1 = 16*s^2*x2*x3
+a2 = 5/16*s*x2*x4
+a3 = 5/16*s*x2
+root 0 5/4, 0 3/8, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart tube_m3
+w1 = s
+w2 = s*x1
+a1 = 16*s^2*x2*x3
+a2 = 5/16*s*x2*x4
+a3 = -5/16*s*x2
+root 0 5/4, 0 3/8, 0 1, -1 1, -1 1
+size x0^2*x2

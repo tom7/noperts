@@ -16,8 +16,12 @@
 //   parameters N, N; N    the names that the definition in Lean gets as
 //                         arguments: those for the view, and those for the
 //                         quaternion
+//   view_factor K         optional: integers for the definition in Lean (see
+//   quaternion_factor K   FieldLeanForm in field-chart.h); also
+//   quaternion_factor K view
 //   region NAME: E, ...   none of these are negative in the region
 //   N = E                 a name for an expression
+//   include FILE          the lines of a file in the same directory
 //
 //   chart NAME            begins a chart. Then there can be:
 //   N = E                 names for this chart
@@ -27,7 +31,8 @@
 //   use NAME              the chart uses this region from above
 //
 // The expressions above the charts are evaluated for each chart, so they can
-// have names that only the charts define.
+// have names that only the charts define. In regions, v0 and r0 are the common
+// denominators of the parameters for the view and for the quaternion.
 
 #ifndef _COMPACT_FIELD_SPEC_H
 #define _COMPACT_FIELD_SPEC_H
@@ -37,7 +42,8 @@
 
 #include "field-chart.h"
 
-// The trees are open. These abort if the input is malformed.
+// The trees are open. These abort if the input is malformed. The first one
+// doesn't know `include`.
 FieldCharts ParseFieldSpec(std::string_view contents);
 FieldCharts ReadFieldSpec(const std::string &filename);
 

@@ -30,6 +30,7 @@ vertex 0 0 -1 -1 0 0 0 1 0
 basis 1 1 0 -1 1 0 0 0 0
 basis 1 -1 0 1 1 0 0 0 0
 basis 0 0 0 0 0 0 1 0 0
+factors 1 1 0
 
 chart tie_q
 view 0 2 1 1 0 0 0 0 0 0 1/16 -1/16 0 1 0 0 0 0

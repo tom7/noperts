@@ -1,7 +1,10 @@
 #include "field-search.h"
 
 #include <array>
+#include <string>
 #include <string_view>
+#include <utility>
+#include <vector>
 
 #include "ansi.h"
 #include "base/logging.h"
@@ -51,6 +54,21 @@ static void TestSnubCube() {
   }
 }
 
+// These need equalities at the exact golden ratio, and the second one a mirror.
+static void TestGolden() {
+  for (const auto &[file, name] :
+       std::vector<std::pair<std::string, std::string>>{
+           {"tube", "tube_m1"}, {"m", "m_far_A_m2"}, {"cap", "cap_far_A_p3"}}) {
+    const FieldCharts charts =
+      ReadFieldSpec("charts/deltoidal-hexecontahedron-" + file + ".field");
+    const FieldChart &chart = Find(charts, name);
+    FieldSearch search(charts, chart, 10);
+    const FieldTree tree = search.MakeTree();
+    CHECK(search.OpenBoxes().empty()) << name;
+    CHECK(Correct(charts, chart, tree, chart.root)) << name;
+  }
+}
+
 static void TestLimit() {
   // This one can't be closed at once.
   const FieldCharts charts = ReadFieldSpec("charts/snub-cube.field");
@@ -65,6 +83,7 @@ int main(int argc, char **argv) {
   ANSI::Init();
 
   TestSnubCube();
+  TestGolden();
   TestLimit();
 
   Print("OK\n");

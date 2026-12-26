@@ -132,9 +132,65 @@ static void TestSnubCube() {
   CHECK(num_skipped > 0);
 }
 
+// The multipliers belong to the view and the quaternion of the chart, and Lean
+// has other multiples of these.
+static void TestMultipliers() {
+  const FieldCharts charts =
+    ReadFieldCertificate("charts/deltoidal-hexecontahedron-m.cert");
+  int num_multipliers = 0;
+  for (const FieldChart &chart : charts.charts) {
+    const Bits digits = PackFieldTree(charts, chart);
+    Decoder decoder(digits, charts, chart, MaxPower(chart.tree));
+    const FieldTree tree = decoder.Tree();
+    CHECK(decoder.reader.Position() == digits.Size()) << chart.name;
+    const FieldTree *leaf = &tree, *original = &chart.tree;
+    while (leaf->kind == FieldTree::Kind::SPLIT) {
+      leaf = &leaf->halves[1];
+      original = &original->halves[1];
+    }
+    const std::array<int64_t, 2> &multipliers = leaf->witness.multipliers;
+    for (int i = 0; i < 2; i++) {
+      const int64_t before = original->witness.multipliers[i];
+      CHECK((multipliers[i] == 0) == (before == 0)) << chart.name;
+      if (before == 0) continue;
+      num_multipliers++;
+      // The view is multiplied by 5 v0 = 80.
+      for (const FieldContact &contact : original->witness.contacts) {
+        bool found = false;
+        for (const FieldContact &other : leaf->witness.contacts) {
+          if (other.inner != contact.inner || other.outer != contact.outer ||
+              other.power != contact.power) continue;
+          found = true;
+          for (int j = 0; j < 3; j++) {
+            CHECK(other.c[j] * before == 80 * contact.c[j] * multipliers[i]) <<
+              chart.name;
+          }
+        }
+        CHECK(found) << chart.name;
+      }
+    }
+  }
+  CHECK(num_multipliers > 0);
+}
+
+// Lean has to know the inequalities of this region, since they need theta.
+static void TestRegionWithTheta() {
+  FieldCharts charts =
+    ReadFieldCertificate("charts/deltoidal-hexecontahedron-cap.cert");
+  std::erase_if(charts.charts, [](const FieldChart &chart) {
+    return chart.name != "cap_id_p2_p3" && chart.name != "cap_id_p2_p2";
+  });
+  CHECK(charts.charts.size() == 2);
+  const std::string text = FieldChartsForLean("Module.Part", "f", charts);
+  const size_t first = text.find(" true).Ok ");
+  CHECK(first != std::string::npos);
+  CHECK(text.find(" true).Ok ", first + 1) == std::string::npos);
+  CHECK(text.find("cap_id_p2_p3 : (f 16 64 ") < first);
+}
+
 static void TestText() {
   const FieldCharts charts = ReadFieldCertificate("charts/snub-cube.cert");
-  const std::string text = FieldChartsForLean("Module.Part", charts);
+  const std::string text = FieldChartsForLean("Module.Part", "chart", charts);
   CHECK(text.find("public import Module.Part\n") != std::string::npos);
   CHECK(text.find("namespace Module\n") != std::string::npos);
   for (const FieldChart &chart : charts.charts) {
@@ -147,6 +203,8 @@ int main(int argc, char **argv) {
   ANSI::Init();
 
   TestSnubCube();
+  TestMultipliers();
+  TestRegionWithTheta();
   TestText();
 
   Print("OK\n");
