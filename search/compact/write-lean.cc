@@ -42,7 +42,13 @@ static constexpr const char *USAGE =
                   Solid.lean is written
   -part N         cut the trees into parts with at most N binary digits (65536)
   -file N         put at most N binary digits into a file (196608)
+  -remove         delete the files of a larger certificate that are still
+                  there; otherwise the program names them, and stops
 )";
+
+// In each file. The program deletes only files with this line.
+static constexpr const char *WRITTEN_BY =
+  "Written by `search/compact/write-lean.cc`.\n";
 
 struct Options {
   std::string name;
@@ -51,6 +57,7 @@ struct Options {
   std::string import;
   int64_t part_digits = 65536;
   int64_t file_digits = 196608;
+  bool remove = false;
 };
 
 // The checker wants a number that is larger than the depth of the tree.
@@ -270,8 +277,7 @@ static std::string SolidText(const Options &options, const Solid &solid) {
       decide, decide, not_in_plane, RegionsText(solid));
   return ModuleText(
       {SoundnessModule(solid)},
-      "# The solid\n\n"
-      "Written by `search/compact/write-lean.cc`.\n",
+      std::format("# The solid\n\n{}", WRITTEN_BY),
       options.name, body);
 }
 
@@ -503,10 +509,29 @@ static std::string CertText(const Options &options, const Solid &solid,
   imports.push_back("Mathlib.Tactic.IntervalCases");
   return ModuleText(
       imports,
-      "# The certificate\n\n"
-      "Each fit is the identity or in one of the `regions`. The files `Cert1.lean`, … have the trees of boxes, cut into parts; here the parts are joined.\n\n"
-      "Written by `search/compact/write-lean.cc`.\n",
+      std::format(
+          "# The certificate\n\n"
+          "Each fit is the identity or in one of the `regions`. The files `Cert1.lean`, … have the trees of boxes, cut into parts; here the parts are joined.\n\n"
+          "{}", WRITTEN_BY),
       options.name, body);
+}
+
+static std::string CertFile(int number) {
+  return std::format("Cert{}.lean", number);
+}
+
+// The files that are left of a certificate with more than `num_files` files:
+// those with the next numbers. This aborts if one isn't by this program.
+static std::vector<std::string> SurplusFiles(const Options &options,
+                                             int num_files) {
+  std::vector<std::string> surplus;
+  for (int number = num_files + 1; true; number++) {
+    const std::string path = Util::DirPlus(options.dir, CertFile(number));
+    if (!Util::ExistsFile(path)) return surplus;
+    CHECK(Util::ReadFile(path).find(WRITTEN_BY) != std::string::npos)
+      << path << " is in the way, and isn't by this program.";
+    surplus.push_back(path);
+  }
 }
 
 static void Write(const Options &options, std::string_view file,
@@ -520,10 +545,11 @@ static void WriteLean(const Options &options, const Solid &solid,
   Writer writer(options, solid);
   const std::string cert = CertText(options, solid, roots, &writer);
   const int num_files = (int)writer.files.size();
-  const std::string extra =
-    Util::DirPlus(options.dir, std::format("Cert{}.lean", num_files + 1));
-  CHECK(!Util::ExistsFile(extra)) << "Files of a larger certificate are "
-    "still there. Please delete them, from " << extra;
+  const std::vector<std::string> surplus = SurplusFiles(options, num_files);
+  CHECK(options.remove || surplus.empty())
+    << "Nothing was written: these files of a larger certificate are still "
+    "there. Please delete them, or use -remove.\n" <<
+    Util::Join(surplus, "\n");
 
   std::string solid_module = options.import;
   if (solid_module.empty()) {
@@ -534,16 +560,19 @@ static void WriteLean(const Options &options, const Solid &solid,
   std::vector<std::string> imports = {solid_module};
   if (!options.import.empty()) imports.push_back(SoundnessModule(solid));
   for (int i = 0; i < num_files; i++) {
-    Write(options, std::format("Cert{}.lean", i + 1),
+    Write(options, CertFile(i + 1),
           ModuleText(imports,
                      std::format(
-                         "# The certificate, file {} of {}\n\n"
-                         "Written by `search/compact/write-lean.cc`.\n",
-                         i + 1, num_files),
+                         "# The certificate, file {} of {}\n\n{}",
+                         i + 1, num_files, WRITTEN_BY),
                      options.name,
                      "set_option maxRecDepth 100000\n\n" + writer.files[i]));
   }
   Write(options, "Cert.lean", cert);
+  for (const std::string &path : surplus) {
+    CHECK(Util::RemoveFile(path)) << "Can't delete " << path;
+    Print("Deleted {}, which was left of a larger certificate.\n", path);
+  }
   Print("{}: {} parts in {} files\n", options.dir, writer.num_parts,
         num_files);
 }
@@ -557,6 +586,11 @@ int main(int argc, char **argv) {
     const std::string_view arg = argv[i];
     if (!arg.starts_with("-")) {
       files.emplace_back(arg);
+      continue;
+    }
+
+    if (arg == "-remove") {
+      options.remove = true;
       continue;
     }
 

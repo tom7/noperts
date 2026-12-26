@@ -13,4 +13,5 @@ cert=work/nopert231.cert
 ./verify.exe $solid $cert "${1:-8}"
 # The kernel needs about 0.3 GB for 1,000 binary digits here, so the Lean files
 # must be small.
-./write-lean.exe -name CompactNopert231 -part 4096 -file 8192 $solid $cert
+./write-lean.exe -remove -name CompactNopert231 -part 4096 -file 8192 \
+  $solid $cert

@@ -1,6 +1,7 @@
-# The solid with nine faces (proof/NineFaces/SolidModel.lean), 14 vertices, no symmetry.
-# The vertices are rational; these are the numerators for the common
-# denominator, which has 403 binary digits.
+# The solid with nine faces, 14 vertices and no symmetry. Its planes are given by
+# nineFaceNormals in proof/MinimalityExtra.lean. The vertices are
+# rational; these are the numerators for the common denominator, which has 403
+# binary digits.
 symmetry none
 
 vertex 6759232537901703818421192998555702852607639050468565823899833198737822559568444094678513366054256969058915930700317591000 2440235154147320081748215671506025378635230280730325908329018541339586039959163298895079209163654515889967772095570279000 8371199658753664256172095887852141349398744210692025197071853724655215538088306400900306430868992213325557338781189778000

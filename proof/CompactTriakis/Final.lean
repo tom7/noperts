@@ -24,7 +24,7 @@ theorem regionOK_M : RegionOK triakis.vert regionM .td := testsM.regionOK
 
 /-- **The triakis tetrahedron does not have Rupert's property.** -/
 theorem isNopert_triakis : IsNopert triakis.verts :=
-  isNopert_of_covered_td triakis hasSymmetry_triakis (by simpa [regions] using ⟨regionOK_M, near_regionOK regionOK_M⟩) (check_sound check_0)
+  isNopert_of_covered_td triakis hasSymmetry_triakis (by simpa [regions] using ⟨regionOK_M, near_regionOK regionOK_M⟩) covered
 
 end CompactTriakis
 

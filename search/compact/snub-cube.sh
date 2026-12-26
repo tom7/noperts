@@ -13,7 +13,8 @@ cert=work/snub-cube.cert
 ./verify.exe $solid $cert "$threads"
 # The kernel needs up to 0.18 GB for 1,000 binary digits here, so the Lean files
 # must be small.
-./write-lean.exe -name CompactSnubCube -part 16384 -file 16384 $solid $cert
+./write-lean.exe -remove -name CompactSnubCube -part 16384 -file 16384 \
+  $solid $cert
 
 charts=charts/snub-cube
 ./field-charts.exe -threads "$threads" -o $charts.cert $charts.field

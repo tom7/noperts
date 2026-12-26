@@ -10,5 +10,5 @@ for n in 8 9 14; do
   cert=work/small$n.cert
   ./search.exe -level 1 -depth 60 -threads "${1:-8}" -o $cert $solid
   ./verify.exe $solid $cert "${1:-8}"
-  ./write-lean.exe -name CompactSmall$n $solid $cert
+  ./write-lean.exe -remove -name CompactSmall$n $solid $cert
 done

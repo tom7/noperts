@@ -8,7 +8,9 @@ mkdir -p work
 for n in eight nine; do
   solid=solids/$n-faces.txt
   cert=work/$n-faces.cert
+  ./plane-solid.exe $n-faces > $solid
   ./search.exe -level 0 -depth 75 -tasks 8 -threads "${1:-8}" -o $cert $solid
   ./verify.exe $solid $cert "${1:-8}"
-  ./write-lean.exe -name Compact${n^}Faces -part 40000 -file 120000 $solid $cert
+  ./write-lean.exe -remove -name Compact${n^}Faces -part 40000 -file 120000 \
+    $solid $cert
 done
