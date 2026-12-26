@@ -7977,8 +7977,10 @@ def TipAndTwoTrianglesChordIsRupert : Prop :=
 
 /-- **A tip and two triangles with weighted coefficients.** Suppose that the three products `⟪p i, p j⟫` have one value `-t`, and write `W l = ‖p l‖² + t`. Suppose that the two coefficients of `A l = ∑ m, q l m • p m` outside the diagonal are inversely
 proportional to the weights `W`. Then each `A l` is in the plane of `p l` and the normal vector of the plane of the `p i`. The second triangle can be distorted and tilted, and the lengths can be different.
-Let `σ` and `τ` be any two numbers for which the inequalities hold. For the Septopert one can take `σ = 3 / 7` and `τ = 4 / 5`. If the solid is not Rupert, then the three `p i` have the same length and the six coefficients outside the diagonal are equal.
-If the planes of the two triangles are parallel, too, then the solid is in the family of the Septopert.
+Let `σ` and `τ` be any two numbers for which the inequalities hold. For the Septopert one can take `σ = 3 / 7` and `τ = 4 / 5`.
+
+If the solid is not Rupert, then the three `p i` have the same length and the six coefficients outside the diagonal are equal. This alone is not the full symmetry of the Septopert: The three coefficients `q l l` can still be different, and then
+the plane of the second triangle is tilted. The theorem does not say whether such a tilted solid is Rupert. If the planes of the two triangles are parallel, then the `q l l` are equal, too, and the solid is in the family of the Septopert.
 
 Why: If `W i ≠ W j`, take the chord from `p i` to `p j` in `TipAndTwoTrianglesChordIsRupert`. This chord is perpendicular to `p k`, and by the weights also to `A k`. So the view is perpendicular to `A k - p k`, and there is a simple formula for `r`. The
 inequalities with `σ` and `τ` say that this view is not too high and not too low. If all `W` are equal, then the exchange of `p i` and `p j` is a reflection of the first triangle and the tip. If the coefficients of `A i` are larger than those of `A j` and
@@ -7993,7 +7995,7 @@ def TipAndTwoWeightedTrianglesAreRupertOrSymmetric : Prop :=
 
 /-- **A tip and two triangles with weighted coefficients, near the Septopert.** The products and the coefficients are as in `TipAndTwoWeightedTrianglesAreRupertOrSymmetric`. Let the coefficients be close to those of the Septopert, which has `2 / 7` on the
 diagonal and `11 / 14` outside. The angles at the tip can be a little acute or obtuse. If the solid is not Rupert, then the three `p i` have the same length and the six coefficients outside the diagonal are equal. If the planes of the two triangles are parallel,
-too, then the solid is in the family of the Septopert.
+then the solid is in the family of the Septopert. If they are not parallel, then the three coefficients on the diagonal can be different, and the theorem does not say whether the solid is Rupert.
 
 Why: The inequalities of `TipAndTwoWeightedTrianglesAreRupertOrSymmetric` hold with `σ = 3 / 7` and `τ = 4 / 5`. -/
 def TipAndTwoWeightedTrianglesNearSeptopertAreRupertOrSymmetric : Prop :=
