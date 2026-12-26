@@ -144,6 +144,8 @@ cuboids, which `regions` lists for each view chart, in its coordinates.
 file has six lists of integer vertices, close to a multiple of the true ones (`vertex-lists.cc` finds them), such that the true solid is a combination of the lists with positive weights. A leaf must pass
 the test for all six; then it holds for the true solid. The rotations of the icosahedron give the lines `cell` and `domain`.
 
+`./deltoidal-hexecontahedron.sh` does this for the deltoidal hexecontahedron, with its charts, and writes `proof/CompactDeltoidalHexecontahedron`.
+
 `Exact.lean` and the `Final.lean` of each solid are written by hand. They have the weights, and prove that the combination is the solid of the usual definition.
 
 | | leaves | binary digits | search (8 threads) | Lean files | check (6 jobs) |
