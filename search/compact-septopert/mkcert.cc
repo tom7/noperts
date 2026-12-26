@@ -15,7 +15,7 @@
 
 static constexpr std::string_view HEADER = R"(module
 
-public import CompactSeptopert.Nbhd
+public import CompactSeptopert.Septopert
 public import Compact.Main
 
 @[expose] public section
@@ -23,8 +23,8 @@ public import Compact.Main
 /-!
 # The certificate
 
-Four trees of boxes, one for each chart of the quaternion (made by `search/compact-septopert/far.cc` and `mkcert.cc`). `isNopert_of_local`: with the local charts
-(`LocalOK k`) the Septopert is a nopert.
+Four trees of boxes, one for each chart of the quaternion (made by `search/compact-septopert/far.cc` and `mkcert.cc`). `isNopert_of_regions`: the Septopert is a nopert
+if no pose of the regions is a passage.
 -/
 
 namespace CompactSeptopert
@@ -36,9 +36,9 @@ set_option maxRecDepth 100000
 )";
 
 static constexpr std::string_view THEOREM =
-  R"(/-- **The Septopert is a nopert, if the local charts are correct.** -/
-theorem isNopert_of_local (hloc : ∀ k, LocalOK k) : IsNopert septopert.verts :=
-  isNopert_of_covered septopert symmetric_septopert (regionOK_of_local hloc) fun c hc => by
+  R"(/-- **The Septopert is a nopert, if the regions are correct.** -/
+theorem isNopert_of_regions (h : ∀ R ∈ regions, RegionOK septopert.vert R) : IsNopert septopert.verts :=
+  isNopert_of_covered septopert symmetric_septopert h fun c hc => by
     interval_cases c
     exacts [check_sound check_0, check_sound check_1, check_sound check_2, check_sound check_3]
 

@@ -3,7 +3,8 @@
 // standard error.
 //
 // The polynomials of each chart are compared with the charts of the Lean
-// proof. FAMILIES has the data of LocalCharts.lean, and ExpectedPose makes the
+// proof. FAMILIES has the data of
+// proof/Compact/SpecialCharts.lean, and ExpectedPose makes the
 // charts as LocalSpec.lean does.
 
 #include <algorithm>
@@ -31,6 +32,8 @@ using IntVec = std::array<int, 3>;
 // One of the definitions `specM`, ... in LocalCharts.lean, with its names.
 struct Family {
   std::string_view name;
+  // The charts in Lean.
+  std::string_view spec;
   // The special view, and the directions of the view offset.
   IntVec e, b1, b2;
   // The directions of the rotation. The third one has the factor l s^k.
@@ -52,24 +55,31 @@ struct Family {
 };
 
 static const std::vector<Family> FAMILIES = {
-  {.name = "M", .e = {1, 0, -1}, .b1 = {0, 1, 0}, .b2 = {0, 0, 1},
+  {.name = "M", .spec = "(specM septopert)",
+   .e = {1, 0, -1}, .b1 = {0, 1, 0}, .b2 = {0, 0, 1},
    .w = {{{0, 1, 0}, {1, 0, 1}, {1, 0, -1}}}, .k = 1, .l = 4, .q = 2,
    .den = {4, 16, 16, 16, 16}, .mirror = true, .view_faces = {0, 1, 2}},
-  {.name = "A1", .e = {1, 1, 1}, .b1 = {1, 1, -2}, .b2 = {2, 0, -2},
+  {.name = "A1", .spec = "(specA1 septopert)",
+   .e = {1, 1, 1}, .b1 = {1, 1, -2}, .b2 = {2, 0, -2},
    .w = {{{1, -1, 0}, {1, 1, -2}, {1, 1, 1}}}, .view_faces = {0, 2}},
-  {.name = "A2", .e = {4, 4, 4}, .b1 = {8, 0, -8}, .b2 = {6, -3, -3},
+  {.name = "A2", .spec = "(specA2 septopert)",
+   .e = {4, 4, 4}, .b1 = {8, 0, -8}, .b2 = {6, -3, -3},
    .w = {{{1, -1, 0}, {1, 1, -2}, {1, 1, 1}}}, .view_scale = 4,
    .view_faces = {0, 2}},
-  {.name = "U", .e = {1, 0, 0}, .b1 = {0, 1, 0}, .b2 = {0, 0, 1},
+  {.name = "U", .spec = "(specU septopert)",
+   .e = {1, 0, 0}, .b1 = {0, 1, 0}, .b2 = {0, 0, 1},
    .w = {{{0, 1, 0}, {0, 0, 1}, {1, 0, 0}}}, .k = 1, .l = 8, .q = 2,
    .den = {8, 16, 16, 16, 16}, .view_faces = {0, 3}},
-  {.name = "R", .e = {1, 0, 0}, .b1 = {0, 1, 0}, .b2 = {0, 0, -1},
+  {.name = "R", .spec = "(specR septopert)",
+   .e = {1, 0, 0}, .b1 = {0, 1, 0}, .b2 = {0, 0, -1},
    .w = {{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}}, .q = 2,
    .den = {8, 8, 16, 16, 16}, .curve = true, .view_faces = {0, 1}},
-  {.name = "P", .e = {2, 1, 0}, .b1 = {1, -2, 1}, .b2 = {-1, 2, 5},
+  {.name = "P", .spec = "(specP septopert)",
+   .e = {2, 1, 0}, .b1 = {1, -2, 1}, .b2 = {-1, 2, 5},
    .w = {{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}},
    .den = {64, 256, 16, 16, 16}, .curve = true, .view_faces = {0, 1}},
-  {.name = "G", .e = {11, 4, -3}, .b1 = {0, 11, 0}, .b2 = {0, 0, 11},
+  {.name = "G", .spec = "specG",
+   .e = {11, 4, -3}, .b1 = {0, 11, 0}, .b2 = {0, 0, 11},
    .w = {{{1, 0, 0}, {0, 1, 0}, {0, 0, 1}}}, .q = 2,
    .view_faces = {0, 1, 2, 3}},
 };
@@ -100,8 +110,7 @@ static constexpr std::array<CertFile, 8> CERT_FILES = {{
 
 static constexpr std::string_view HEADER = R"(module
 
-public import CompactSeptopert.LocalCharts
-public import Compact.LocalPack
+public import CompactSeptopert.Septopert
 
 @[expose] public section
 
@@ -109,10 +118,10 @@ public import Compact.LocalPack
 # The certificates of the local charts
 
 Made by `search/compact-septopert/local.cc` and `mklocal.cc`; this file is generated. The names have the region of the charts and the faces of the view; each theorem
-is for all rotation faces in its list. `LocalPack.lean` has the format of the numbers.
+is for all rotation faces in its list. `Compact/LocalPack.lean` has the format of the numbers.
 -/
 
-namespace CompactSeptopert.Local
+namespace CompactSeptopert
 
 open Compact.Local
 
@@ -320,10 +329,10 @@ static void PrintGroup(const CertFile &file, const Family &family,
     faces = std::format("[{}]", Util::Join(list, ", "));
   }
 
-  Print("theorem {} : Oks (spec{}.{}{}{}{}) {} {} {} := oks_of_tests\n"
+  Print("theorem {} : Oks ({}.{}{}{}{}) {} {} {} := oks_of_tests\n"
         "  {}\n"
         "  (by decide +kernel)\n\n",
-        name, family.name, family.curve ? "cv" : "pt", region,
+        name, family.spec, family.curve ? "cv" : "pt", region,
         region == 1 ? "" : " ", face, group.lower, group.upper, faces,
         group.trees.ToHex());
 }
@@ -381,6 +390,6 @@ int main(int argc, char **argv) {
   CHECK(argc == 2) << "Usage: ./mklocal.exe cert > LocalCert.lean";
   Print("{}", HEADER);
   for (const CertFile &file : CERT_FILES) PrintFile(argv[1], file);
-  Print("end CompactSeptopert.Local\n\nend\n");
+  Print("end CompactSeptopert\n\nend\n");
   return 0;
 }

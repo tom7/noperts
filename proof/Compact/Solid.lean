@@ -51,8 +51,10 @@ def pick : List Pt → Nat → Pt
 def Solid.bits (P : Solid) : Nat := Nat.succ (Nat.log2 (Nat.sub P.pts.length 1))
 
 /-- All permutations of the coordinates are symmetries. -/
-abbrev Solid.Symmetric (P : Solid) : Prop :=
+def Solid.Symmetric (P : Solid) : Prop :=
   ∀ v ∈ P.pts, ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k → (coord i v, coord j v, coord k v) ∈ P.pts
+
+instance (P : Solid) : Decidable P.Symmetric := by unfold Solid.Symmetric; infer_instance
 
 /-- The point with shifted coordinates. -/
 def cyc (v : Pt) : Pt := (v.2.1, v.2.2, v.1)

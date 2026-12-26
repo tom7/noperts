@@ -8,12 +8,16 @@ public import Compact.Cyclic
 /-!
 # The theorems about a solid
 
-The hypotheses are claims `Covered` for the root boxes; `check_sound` proves them by computation, for a whole root box or in parts (`Covered.split`).
+To prove something about a solid with integer vertices, define it as a `Solid`, choose the regions near the identity that are left to other proofs, and let the search program
+(`search/`) find a certificate for each root box. A theorem `check … = true := by decide +kernel` checks a certificate, and `check_sound` turns it into `Covered`. A large
+certificate can be cut into parts for smaller boxes, with a theorem for each part, and `Covered.split` joins them.
 
-* `isNopert_of_covered`: a solid with all permutations of the coordinates as symmetries is a nopert, if its four root boxes are covered and if no pose in the regions is a passage.
-  `handled_of_fits` is the statement for fits with contact.
-* `exists_small_rotation`: for a solid without symmetries, if its twelve root boxes are covered, a shadow fits into a shadow, also with contact, only for small relative
-  rotations.
+* `isNopert_of_covered`: a solid with all permutations of the coordinates as symmetries is a nopert, if its four root boxes are covered and if no pose of the regions is a
+  passage. `handled_of_fits` is the statement for fits with contact. The regions of `SpecialCharts.lean` have local charts, with certificates of their own.
+* `exists_small_rotation`: for a solid without symmetries there are twelve root boxes, four for each view chart, and the region is a small cube of rotations. If they are
+  covered, a shadow fits into a shadow, also with contact, only if the relative rotation is in this cube. `Robust.lean` has the form for robust noperts.
+
+`Shadow.lean` relates `P.verts` to other definitions of the vertices, and `Similar.lean` treats a solid in another frame or scale.
 -/
 
 namespace Compact
