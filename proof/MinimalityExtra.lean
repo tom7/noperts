@@ -4218,6 +4218,47 @@ def QuadrilateralEdgeShadowIsLocallyRupert : Prop :=
     ¬ (⟪a - c, q - p⟫ = 0 ∧ ⟪b - c, q - p⟫ = 0) →
     IsLocallyRupert V
 
+/-- The shadow of the points `V` along `pq` is a convex quadrilateral with the corners `p`, `a`, `c`, `b` in this order (`q` has the same shadow as `p`), and all other
+points project into its interior. The line from the point between `p` and `c` with the weights `1 - m`, `m` in the direction from `p` to `q` meets the segment `ab`, after `t` times the length of `pq`.
+So `ab` passes below `pc` if `t < 0`, through the triangle `pqc` if `0 < t < 1 - m`, and above `qc` if `1 - m < t`. -/
+def HasQuadrilateralShadowAlong (V : Finset ℝ³) (p q a b c : ℝ³) (m t : ℝ) : Prop :=
+  (p ∈ V ∧ q ∈ V ∧ a ∈ V ∧ b ∈ V ∧ c ∈ V) ∧ AffineIndependent ℝ ![p, a, b, q] ∧ 0 < m ∧ m < 1 ∧
+    (1 - m) • p + m • c + t • (q - p) ∈ openSegment ℝ a b ∧
+    ∀ v ∈ V, v ≠ p → v ≠ q → v ≠ a → v ≠ b → v ≠ c →
+      ∃ s : ℝ, v + s • (q - p) ∈ intrinsicInterior ℝ (convexHull ℝ {p, a, c, b})
+
+/-- **An edge decides where the angles of its two faces are.** Let `pqa` and `pqb` be the faces at the edge `pq` of a solid that is not locally Rupert, and suppose that the shadow
+along `pq` is a quadrilateral `p`, `a`, `c`, `b`.
+* If the segment `ab` passes below `pc` or meets it, both faces have an angle of at least 90 degrees at `p`, and `a` and `b` are not higher than `c`. (Up is the direction from `p` to `q`.)
+* If `ab` passes above `qc` or meets it, both faces have an angle of at least 90 degrees at `q`, and `a` and `b` are not lower than `c`.
+* If `ab` passes through the triangle `pqc`, both faces have acute angles at `p` and at `q`. The points `a`, `b`, `c` have the same height, and the triangles `pac` and `pbc` have an angle of at least 90 degrees at `a`
+  and at `b`. The last two inequalities say the same with the edges `pb` and `pa` exchanged.
+
+The case depends only on the positions of the points. It does not change if we apply an affine map to the solid.
+
+Why: Tilt the view a little, such that `p` is a corner of the shadow and `q` is hidden, or the other way round. The outline is a quadrilateral, and it has two peaks only if one diagonal is higher than the other one. This gives the first
+two cases, and the equal heights in the third case. If the heights are equal, the tilt decides whether `c` is higher than `a`. We can tilt in the direction of any point of the angle `a p b`. If one of the four
+inequalities is wrong, some tilt puts `c` above `a` or above `b`, and there is only one peak. -/
+def EdgeWithAQuadrilateralShadowOfANopert : Prop :=
+  ∀ (V : Finset ℝ³) (p q a b c : ℝ³) (m t : ℝ), HasQuadrilateralShadowAlong V p q a b c m t → ¬ IsLocallyRupert V →
+    (t ≤ 0 → ⟪a - p, q - p⟫ ≤ 0 ∧ ⟪b - p, q - p⟫ ≤ 0 ∧ ⟪a - c, q - p⟫ ≤ 0 ∧ ⟪b - c, q - p⟫ ≤ 0) ∧
+    (1 - m ≤ t → ⟪a - q, p - q⟫ ≤ 0 ∧ ⟪b - q, p - q⟫ ≤ 0 ∧ 0 ≤ ⟪a - c, q - p⟫ ∧ 0 ≤ ⟪b - c, q - p⟫) ∧
+    (0 < t → t < 1 - m →
+      (0 < ⟪a - p, q - p⟫ ∧ 0 < ⟪b - p, q - p⟫ ∧ 0 < ⟪a - q, p - q⟫ ∧ 0 < ⟪b - q, p - q⟫) ∧
+      (⟪a - c, q - p⟫ = 0 ∧ ⟪b - c, q - p⟫ = 0) ∧
+      ⟪p - a, c - a⟫ ≤ 0 ∧ ⟪p - b, c - b⟫ ≤ 0 ∧ ⟪p - b, c - a⟫ ≤ 0 ∧ ⟪p - a, c - b⟫ ≤ 0)
+
+/-- **Two edges that disagree.** Let `p`, `q`, `r` be three vertices of a solid, for example the corners of a face. Suppose that the view along `pq` demands an angle of at least 90 degrees at `p` in the triangle
+`pqr` (the shadow is a quadrilateral `p`, `r`, `c`, `b`, and `rb` passes below `pc`). If the view along another side of the triangle demands an angle of at least 90 degrees at `q` or at `r`, or an acute angle at `p`, the solid is locally
+Rupert. This holds for all lengths and angles: If the conditions hold, they also hold for all affine images of the solid.
+
+Why: A triangle has at most one angle of at least 90 degrees. See `EdgeWithAQuadrilateralShadowOfANopert`. -/
+def TwoEdgesThatDisagreeAreLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (p q r b c b' c' : ℝ³) (m t m' t' : ℝ), HasQuadrilateralShadowAlong V p q r b c m t → t ≤ 0 →
+    HasQuadrilateralShadowAlong V q r p b' c' m' t' ∧ (t' ≤ 0 ∨ 1 - m' ≤ t') ∨
+      HasQuadrilateralShadowAlong V p r q b' c' m' t' ∧ 0 < t' →
+    IsLocallyRupert V
+
 /-- **An edge with two rising faces.** Let `p` be a vertex of a solid at which exactly four faces meet, and let these be the
 triangles `pqa`, `pac`, `pcb` and `pbq`. Call the direction from `p` to `q` up. Suppose that the faces beyond the sides `ac` and `bc` rise, that is, in the upward direction we
 move out of their planes. Then the solid is locally Rupert, with two possible exceptions:
@@ -6980,6 +7021,33 @@ def OuterFacesOfTricappedNoperts : Prop :=
 
 end OuterFaces
 
+section ThreeRightAngledCaps
+
+open scoped RealInnerProductSpace
+
+/-- **A tetrahedron with three right-angled caps is locally Rupert.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`: The ten triangles are its
+faces. Suppose that the three edges at each of the caps `4`, `5`, `6` are perpendicular to each other, so that each cap is the corner of a box. Then the solid is locally Rupert.
+
+Up to scale, these solids have five parameters, for example the ratios of the six edges of the tetrahedron. No other condition on them is needed. An example has the hub `0` at the origin, the
+base `(9,6,6)`, `(6,9,6)`, `(6,6,9)`, and the caps `(8,8,4)`, `(4,8,8)`, `(8,4,8)`. The proof does not work if only two of the caps are right-angled: Then the solid may have no view with one hill.
+
+Why: Write `B i` for the edges from the hub to the base and `m i j` for the scalar product of `B i` and `B j`. If two of the three products `m i j` are equal, or if the ranking of
+`OuterFacesOfTricappedNoperts` fails, then we are done. So let `m i k < m i j < m j k`, and let `C` be the cap on `0jk`. Look along `u = (B k - C) - r (B j - C)`, where `0 < r < 1`. This is
+perpendicular to the edge from the hub to `C`, and in the plane of the face `jkC`. Tilt the view so that `C` is a little higher than the hub. The outline is `0 i j C`, with the only peak `C`, if
+`i` is lower than the hub, if the cap on `0ik` is higher than its three neighbors, and if the cap on `0ij` is lower than its three neighbors. The first condition says that `r` is larger than some
+`r₀ < 1`. At `r₀` the hub, `i` and `C` have the same height, and the second condition holds there: Otherwise Parseval's identity in the box at the cap on `0ik` and the ranking give two
+inequalities that contradict each other. The second condition fails at `r = 1`. Take `r` just before it fails. There the third condition holds, because the solid is convex at the edge `0i`. -/
+def TetrahedraWithThreeRightAngledCapsAreLocallyRupert : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    (∀ s ∈ ({(4, 0, 1, 2), (5, 0, 2, 3), (6, 0, 1, 3)} : Finset (Fin 7 × Fin 7 × Fin 7 × Fin 7)),
+      let (p, a, b, c) := s
+      ⟪x a - x p, x b - x p⟫ = 0 ∧ ⟪x a - x p, x c - x p⟫ = 0 ∧ ⟪x b - x p, x c - x p⟫ = 0) →
+    IsLocallyRupert (Finset.univ.image x)
+
+end ThreeRightAngledCaps
+
 section HubInFront
 
 /-! ## Views of a tetrahedron with three caps in which the hub is in front
@@ -7972,8 +8040,10 @@ def TipAndTwoTrianglesChordIsRupert : Prop :=
 
 /-- **A tip and two triangles with weighted coefficients.** Suppose that the three products `⟪p i, p j⟫` have one value `-t`, and write `W l = ‖p l‖² + t`. Suppose that the two coefficients of `A l = ∑ m, q l m • p m` outside the diagonal are inversely
 proportional to the weights `W`. Then each `A l` is in the plane of `p l` and the normal vector of the plane of the `p i`. The second triangle can be distorted and tilted, and the lengths can be different.
-Let `σ` and `τ` be any two numbers for which the inequalities hold. For the Septopert one can take `σ = 3 / 7` and `τ = 4 / 5`. If the solid is not Rupert, then the three `p i` have the same length and the six coefficients outside the diagonal are equal.
-If the planes of the two triangles are parallel, too, then the solid is in the family of the Septopert.
+Let `σ` and `τ` be any two numbers for which the inequalities hold. For the Septopert one can take `σ = 3 / 7` and `τ = 4 / 5`.
+
+If the solid is not Rupert, then the three `p i` have the same length and the six coefficients outside the diagonal are equal. This alone is not the full symmetry of the Septopert: The three coefficients `q l l` can still be different, and then
+the plane of the second triangle is tilted. The theorem does not say whether such a tilted solid is Rupert. If the planes of the two triangles are parallel, then the `q l l` are equal, too, and the solid is in the family of the Septopert.
 
 Why: If `W i ≠ W j`, take the chord from `p i` to `p j` in `TipAndTwoTrianglesChordIsRupert`. This chord is perpendicular to `p k`, and by the weights also to `A k`. So the view is perpendicular to `A k - p k`, and there is a simple formula for `r`. The
 inequalities with `σ` and `τ` say that this view is not too high and not too low. If all `W` are equal, then the exchange of `p i` and `p j` is a reflection of the first triangle and the tip. If the coefficients of `A i` are larger than those of `A j` and
@@ -7988,7 +8058,7 @@ def TipAndTwoWeightedTrianglesAreRupertOrSymmetric : Prop :=
 
 /-- **A tip and two triangles with weighted coefficients, near the Septopert.** The products and the coefficients are as in `TipAndTwoWeightedTrianglesAreRupertOrSymmetric`. Let the coefficients be close to those of the Septopert, which has `2 / 7` on the
 diagonal and `11 / 14` outside. The angles at the tip can be a little acute or obtuse. If the solid is not Rupert, then the three `p i` have the same length and the six coefficients outside the diagonal are equal. If the planes of the two triangles are parallel,
-too, then the solid is in the family of the Septopert.
+then the solid is in the family of the Septopert. If they are not parallel, then the three coefficients on the diagonal can be different, and the theorem does not say whether the solid is Rupert.
 
 Why: The inequalities of `TipAndTwoWeightedTrianglesAreRupertOrSymmetric` hold with `σ = 3 / 7` and `τ = 4 / 5`. -/
 def TipAndTwoWeightedTrianglesNearSeptopertAreRupertOrSymmetric : Prop :=
@@ -8176,5 +8246,669 @@ def SixTestsForRightAnglesAtTheTip : Prop :=
       IsLocallyRupert (Finset.univ.image x)
 
 end RightAngledTip
+
+section RightAngledTipBounds
+
+open scoped RealInnerProductSpace
+
+/-- **Two sides with a common corner slide next to a right-angled tip.** The solid is as in `SixTestsForRightAnglesAtTheTip`: It has the type of the Septopert, the outer normals of the three faces that have one vertex next to the tip have positive
+products with the edges at the tip, and the three angles at the tip are right angles. The lengths of the edges are arbitrary. As before, `R l` is the height of the vertex `x (3 + l)` over the plane of `x 0`, `x 1`, `x 2`, in units of the height of
+this plane over the tip, and `q l l / R l` is the piercing number of this vertex. For each of the six orders `i`, `j`, `k` of the edges at the tip there is one test. If it succeeds for one number `u`, then the solid is locally Rupert. The test:
+- `u` is larger than `W j * W k / S`, and smaller than `W j / (W i + W j)` and the piercing number for `i`, and `1 - u` is larger than the piercing number for `j`.
+- One inequality that is quadratic in `u`. If `q j i + q j j = 1`, then it follows from the others.
+
+For equal lengths `W j * W k / S = 1 / 3`, so the test can only succeed if a piercing number is larger than `1 / 3`. In the SeptopertM7 (right angles, equal lengths, `q l l = 2 / 7`, `q l m = 11 / 14`) all three are equal to `1 / 3`. So there is no such `u`, as it must be.
+
+Why: Look along the point with the coordinates `u` for `i` and `1 - u` for `j`, in the plane of a face at the tip, and tilt the view a little toward the third edge. The shadow is a quadrilateral. Its corners are the ends of the three edges and the vertex
+opposite to the end of the edge `j`. The two sides at the end of the edge `j` slide along themselves (`AnySlidingSidesNextToAViewIsLocallyRupert`). The end of the edge `i` moves inward because `u` is larger than `W j * W k / S`: At the view with the coordinates
+`W j * W k / S`, `W i * W k / S`, `W i * W j / S` the three ends have the same height. The last inequality says that the fourth corner moves inward, too. In `SixTestsForRightAnglesAtTheTip` the shadow is a pentagon, and the sliding sides have no common corner. -/
+def TwoSidesWithACommonCornerSlideNextToARightAngledTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ (W R : Fin 3 → ℝ) (S u : ℝ), (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → (∀ l, R l = ∑ m, q l m - 1) → S = W i * W j + W j * W k + W k * W i →
+      W j * W k < S * u → (W i + W j) * u < W j → u * R i < q i i → q j j < (1 - u) * R j →
+      W i * W j ^ 2 * (q j i + q j j - 1) * (q j i - u * R j) * (1 - u) < (1 - q j k) * (W j - (W i + W j) * u) * (R j * W j * W k * (1 - u) + (S * u - W j * W k) * q j i) →
+      IsLocallyRupert (Finset.univ.image x)
+
+/-- **Six products for right angles and equal lengths at the tip.** The solid is as in `ViewFromTheTipTriangleOfSolidThatIsNotLocallyRupert`: It has the type of the Septopert with ten triangular faces, and the outer normals of the three faces that have one
+vertex next to the tip have positive products with the edges at the tip. The three angles at the tip are right angles, and the three edges there have the same length. If the solid is not locally Rupert, then for all six orders `i`, `j`, `k` the
+vertex opposite to `i` is higher than the one opposite to `j`, in the view from the end of the edge `k` to the vertex opposite to `i`. For the SeptopertM7 (`q i i = 2 / 7`, `q i j = 11 / 14`) all six products are `1 / 4`, if the edges have the length 1.
+
+This is a condition of `ViewFromTheTipTriangleOfSolidThatIsNotLocallyRupert`. So for right angles and equal lengths, the conclusion there is true without the condition.
+
+Why: The products for `i`, `j`, `k` and for `j`, `i`, `k` have a positive sum, so one of them is positive. Suppose that the product for `i`, `j`, `k` is not positive. Together with the theorem for `j`, `i`, `k`, this says that the coordinate `i` of the vertex opposite to
+`j` is very close to `1`. Now take the product for `k`, `j`, `i`. If it is positive, use the theorem for this order, and that the face with the end of the edge `i` has a normal with positive products. If it is not positive, use the theorem for `j`, `k`, `i`, and that
+another coordinate of the same vertex is very close to `1`, too. In both cases, this is a contradiction. (Besides this, we need `2 c i + c j ≤ 1`, see `PiercingNumbersOfRightAngledSolidThatIsNotLocallyRupert`.) -/
+def SixProductsOfRightAngledSolidThatIsNotLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (L : ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ i, ‖![x 0, x 1, x 2] i - x 6‖ = L) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → 0 < ⟪![x 3, x 4, x 5] i - ![x 3, x 4, x 5] j, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] k⟫
+
+/-- **For right angles and equal lengths at the tip, the piercing numbers are between .22 and .367.** The solid is as in `SixProductsOfRightAngledSolidThatIsNotLocallyRupert`, and `q` and `R` are as in `ThreeStripsAtTheTipIsLocallyRupert`. The line from
+the tip to the vertex opposite to `i` pierces the plane of `x 0`, `x 1`, `x 2`, and `c i = q i i / R i` says where. If the solid is not locally Rupert, then each of the three numbers is in this interval, and they are not very different from each other. In the
+SeptopertM7 (`q i i = 2 / 7`, `q i j = 11 / 14`) all three are `1 / 3`. So for right angles and equal lengths, a solid of this type is locally Rupert if one of these inequalities is false.
+
+Why: For `2 c i + c j ≤ 1` look along the point of the plane with the coordinates `c i`, `c j`, `1 - c i - c j`. After a small tilt, the shadow is a quadrilateral. The diagonal from the end of the edge `k` is in front, so its ends must be higher than
+those of the other one. The second inequality follows from `ViewFromTheTipTriangleOfSolidThatIsNotLocallyRupert`, because its condition is always true (`SixProductsOfRightAngledSolidThatIsNotLocallyRupert`). Both together give the upper bound. If the smallest
+number is at most `.22`, then the test of `SixTestsForRightAnglesAtTheTip` for the numbers in increasing order succeeds with `r = 3 / 5`. -/
+def PiercingNumbersOfRightAngledSolidThatIsNotLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R c : Fin 3 → ℝ) (L : ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → (∀ i, c i = q i i / R i) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ i, ‖![x 0, x 1, x 2] i - x 6‖ = L) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∀ i, 11 / 50 < c i ∧ c i ≤ (√3 - 1) / 2) ∧ ∀ i j, i ≠ j → 2 * c i + c j ≤ 1 ∧ c j ≤ c i / (1 - c i)
+
+end RightAngledTipBounds
+
+section RightAnglesAtTheTip
+
+open scoped RealInnerProductSpace
+
+/-- **The products of the edges at the tip are comparable.** The solid is as in `AltitudesAtTheTipOfSolidThatIsNotLocallyRupert`: an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`. Let `m₁` and `m₂` be outer normals of the faces `x 1`, `x 3`, `x 5`
+and `x 2`, `x 3`, `x 4`, and suppose that both have a positive product with the edge from the tip to `x 0`. Start with this edge and subtract `r` times the edge from the tip to `x 2`, as long as the products with `m₁` and `m₂` are not negative. If the solid is not
+locally Rupert, then in this direction `x 1` is not higher than the tip.
+
+The meaning: If all products of the outer normals of the three faces next to the tip with the edges are positive, then the angles at the tip are not acute (`AltitudesAtTheTipOfSolidThatIsNotLocallyRupert`). So the theorem says that the size of the product of the edges to `x 0` and `x 1` is at least `r` times the size of the product of the edges to `x 1` and `x 2`.
+The largest `r` is positive. It depends only on the coordinates of `x 3`, `x 4`, `x 5` in the basis of the three edges, not on the lengths and the angles at the tip. One angle at the tip cannot be nearly right if another one is far from it. For another order of the vertices, change their names. The
+tenth face `x 3`, `x 4`, `x 5` is not needed.
+
+Why: Suppose that `x 1` is higher than the tip in the direction `u = (x 0 - x 6) - r (x 2 - x 6)`. Make `r` a little smaller and tilt `u` a little away from `x 1`. The outline is the tip, `x 1`, `x 3`, `x 2`. Now `x 1` is higher than the tip and `x 2` is lower. So the
+outline has only one hill, and the solid is locally Rupert (`OneHillNextToAViewIsLocallyRupert`). -/
+def ProductsAtTheTipOfSolidThatIsNotLocallyRupertAreComparable : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (m₁ m₂ : ℝ³) (r : ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    IsOuterNormal x {1, 3, 5} m₁ → IsOuterNormal x {2, 3, 4} m₂ → 0 < ⟪m₁, x 0 - x 6⟫ → 0 < ⟪m₂, x 0 - x 6⟫ → ¬ IsLocallyRupert (Finset.univ.image x) →
+    0 ≤ r → r * ⟪m₁, x 2 - x 6⟫ ≤ ⟪m₁, x 0 - x 6⟫ → r * ⟪m₂, x 2 - x 6⟫ ≤ ⟪m₂, x 0 - x 6⟫ → ⟪x 0 - x 6, x 1 - x 6⟫ ≤ r * ⟪x 1 - x 6, x 2 - x 6⟫
+
+/-- **One right angle at the tip forces three.** The solid is as in `AltitudesAtTheTipOfSolidThatIsNotLocallyRupert`. Suppose that the angle at the tip between the edges to `x 0` and `x 1` is not obtuse. Four products of outer normals with these two edges have
+to be positive: the normal of `x 0`, `x 4`, `x 5` with the edge to `x 1`, the normal of `x 1`, `x 3`, `x 5` with the edge to `x 0`, and the normal of `x 2`, `x 3`, `x 4` with both edges. If the solid is not locally Rupert, then all three angles at the tip are
+right angles. So if these products are positive for all three pairs of edges, then a solid with exactly one or exactly two right angles at the tip is locally Rupert.
+
+Why: This is `ProductsAtTheTipOfSolidThatIsNotLocallyRupertAreComparable` with a small positive `r`. If the product of the edges to `x 0` and `x 1` is zero, then the product of the edges to `x 1` and `x 2` is not negative. The same is true if `x 0` and `x 1`
+change places. The angles are not acute, so the products are zero. -/
+def OneRightAngleAtTheTipForcesThree : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ m, IsOuterNormal x {0, 4, 5} m → 0 < ⟪m, x 1 - x 6⟫) → (∀ m, IsOuterNormal x {1, 3, 5} m → 0 < ⟪m, x 0 - x 6⟫) →
+    (∀ m, IsOuterNormal x {2, 3, 4} m → 0 < ⟪m, x 0 - x 6⟫ ∧ 0 < ⟪m, x 1 - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    0 ≤ ⟪x 0 - x 6, x 1 - x 6⟫ → ⟪x 0 - x 6, x 1 - x 6⟫ = 0 ∧ ⟪x 0 - x 6, x 2 - x 6⟫ = 0 ∧ ⟪x 1 - x 6, x 2 - x 6⟫ = 0
+
+/-- **The angles at the tip are all right or all obtuse.** The solid is as in `AltitudesAtTheTipOfSolidThatIsNotLocallyRupert`, with all nine products positive. If it is not locally Rupert, then the three angles at the tip are three right angles or three obtuse
+angles. The first case occurs: an example is the SeptopertM18.
+
+Why: The angles are not acute, and `OneRightAngleAtTheTipForcesThree` applies to each of them. -/
+def AnglesAtTheTipAreAllRightOrAllObtuse : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) ∨ ∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ < 0
+
+end RightAnglesAtTheTip
+
+section OtherTips
+
+/-!
+## A hidden vertex can be replaced
+
+A motion that opens a solid is found by looking at the outline of one shadow. A vertex that is not needed for this shadow has no influence. So it can be replaced by other points of the solid.
+Two tests for a tip with three right angles use only such views. So they are also tests for solids with a tip that is not right-angled: Compare with the right-angled tip over the same three points.
+-/
+
+open scoped RealInnerProductSpace
+
+/-- **A hidden vertex can be replaced.** Let `S` be a finite set of points and `O` one more point. Look at the solid with the vertices `S` and `O` along `u`, and suppose that `O` does not stick out of the shadow of `S`. If a rigid motion moves all
+points of `S` and `O` strictly inward at this view, then the same motion also moves all points of `V` strictly inward at the same view, for every finite set `V` that contains `S` and is contained in the hull of `S` and `O`. So all these solids are
+locally Rupert. The main case is `V = S ∪ {T}`: The vertex `O` is replaced by a point `T` in the hull of `S` and `O`.
+
+Why: All these solids have the same shadow. The velocity of a rigid motion is an affine function, and the points of this shadow that move strictly inward are a convex set. -/
+def HiddenVertexCanBeReplaced : Prop :=
+  ∀ (S V : Finset ℝ³) (O u ω τ : ℝ³), u ≠ 0 → (∃ r : ℝ, O + r • u ∈ convexHull ℝ (S : Set ℝ³)) → MovesInward (insert O S) u (fun x => cross ω x + τ) →
+    S ⊆ V → (V : Set ℝ³) ⊆ convexHull ℝ (insert O (S : Set ℝ³)) → MovesInward V u (fun x => cross ω x + τ) ∧ IsLocallyRupert V
+
+/-- **Six tests with another tip.** The seven points `x` satisfy the conditions of `SixTestsForRightAnglesAtTheTip`. In particular the three angles at `x 6` are right angles. If one of the six tests succeeds, then not only this solid is locally
+Rupert, but every solid whose vertices are `x 0`, ..., `x 5` and any points of the solid `x`. For example, `x 6` can be replaced by any point `T` of the solid, and then the angles at the tip `T` are usually not right angles. Nothing is assumed about the
+type of the new solid.
+
+So this is a test for a solid with a tip `T` over the triangle `x 0`, `x 1`, `x 2`, if this triangle is acute: Let `x 6` be the point on the side of `T` from which the three sides of the triangle are seen under right angles (there is exactly one).
+If `T` is in the hull of `x 0`, ..., `x 6`, compute the six tests for `x 6`.
+
+The SeptopertM7 is not a counterexample: The three angles at its tip are right angles, so the point `x 6` for this solid is its tip itself. And there (`q i i = 2 / 7`, `q i j = 11 / 14`, equal lengths) the last inequality is false for all `r`.
+
+Why: In the views of `SixTestsForRightAnglesAtTheTip`, and in the views with one hill that are used for its conditions, the tip is hidden behind the triangle `x 0`, `x 1`, `x 2`. So all these solids have the same outline there. -/
+def SixTestsWithAnotherTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ (W : Fin 3 → ℝ) (t r C E : ℝ), (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → 0 < r → r < 1 → t = r * W i / W j → C = q i j - t * q i i → E = t * q j i - q j j →
+      1 - q i k < C → t * (1 - q j k) < E → W k * (1 - q j k) * (q j i + r * (q j j + q j k - 1)) < W j * E * q j i →
+      W j * (q i i + q i j - 1) * (q j i + r * q j j) * (C * (1 - q j k) + E * (1 - q i k)) <
+        (1 - r) * (1 - q i k) * (W j * E * (q i j * q j i - q i i * q j j) + W k * (1 - q j k) * ((1 - q j k) * (q i i + r * q i j) - (1 - q i k) * (q j i + r * q j j))) →
+      ∀ V : Finset ℝ³, (∀ i, i ≠ 6 → x i ∈ V) → (V : Set ℝ³) ⊆ convexHull ℝ (Set.range x) → IsLocallyRupert V
+
+/-- **Two sides with a common corner slide, with another tip.** The seven points `x` satisfy the conditions of `TwoSidesWithACommonCornerSlideNextToARightAngledTip`. In particular the three angles at `x 6` are right angles. If the test succeeds for one
+number `u`, then every solid whose vertices are `x 0`, ..., `x 5` and any points of the solid `x` is locally Rupert. This is the same extension as `SixTestsWithAnotherTip`, for the seventh test.
+
+Why: The corners of the quadrilateral shadow are `x 0`, `x 1`, `x 2` and one of the opposite vertices (for the first order), and the tip is inside. -/
+def TwoSidesWithACommonCornerSlideWithAnotherTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ (W R : Fin 3 → ℝ) (S u : ℝ), (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → (∀ l, R l = ∑ m, q l m - 1) → S = W i * W j + W j * W k + W k * W i →
+      W j * W k < S * u → (W i + W j) * u < W j → u * R i < q i i → q j j < (1 - u) * R j →
+      W i * W j ^ 2 * (q j i + q j j - 1) * (q j i - u * R j) * (1 - u) < (1 - q j k) * (W j - (W i + W j) * u) * (R j * W j * W k * (1 - u) + (S * u - W j * W k) * q j i) →
+      ∀ V : Finset ℝ³, (∀ i, i ≠ 6 → x i ∈ V) → (V : Set ℝ³) ⊆ convexHull ℝ (Set.range x) → IsLocallyRupert V
+
+end OtherTips
+
+section EdgeWall
+
+open scoped RealInnerProductSpace
+
+/-- **Two opposite edges at an acute angle.** The solid has the type of the Septopert: ten triangular faces, the tip `x 6` with the neighbors `x 0`, `x 1`, `x 2`, and the vertices `x 3`, `x 4`, `x 5`, where `x (k + 3)` is opposite to `x k`. No symmetry is assumed, and the lengths and the
+angles are arbitrary. Suppose that the edge from `x 0` to `x 4` and the edge from `x 1` to `x 5` form an acute angle, as vectors. Then the solid is locally Rupert, under four conditions on the direction `e = x 4 - x 0`:
+
+* `x 5` is lower than `x 4`.
+* The outer normal `m₁` of the face `x 1`, `x 3`, `x 5` does not point down. In other words, `x 4` is not farther than `x 0` from the plane of this face.
+* If the outer normal `m₂` of the face `x 1`, `x 2`, `x 6` does not point down, then the tip is lower than `x 2`.
+* If `m₂` points down, then the outer normal `m₃` of the face `x 1`, `x 2`, `x 3` points up.
+
+Here "lower", "up" and "down" refer to the direction `e`. For another order of the vertices, change their names.
+
+For a solid with the symmetry of a triangular pyramid, the acute angle is the case in which the third condition of `SymmetricNopertsSatisfy` fails. For the Septopert the angle is slightly larger than 90 degrees.
+
+Why: Look along the edge from `x 0` to `x 4`, and tilt the view a little, such that `x 0` is hidden behind `x 4`. The outline is `x 4`, `x 5`, `x 1`, `x 6`, `x 2`, or `x 4`, `x 5`, `x 1`, `x 2` if the tip is hidden, too. The heights fall from `x 4` to `x 5` to `x 1`: The second step is
+the acute angle. The tip is lower than `x 2`. So only the neighbors `x 2` and `x 4` can be peaks. The outline has one hill, and the solid is locally Rupert (`OneHillNextToAViewIsLocallyRupert`). -/
+def OppositeEdgesAtAnAcuteAngleAreLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (m₁ m₂ m₃ : ℝ³),
+    (∀ t ∈ ({{0, 2, 6}, {0, 1, 6}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    IsOuterNormal x {1, 3, 5} m₁ → IsOuterNormal x {1, 2, 6} m₂ → IsOuterNormal x {1, 2, 3} m₃ →
+    0 < ⟪x 5 - x 1, x 4 - x 0⟫ → 0 < ⟪x 4 - x 5, x 4 - x 0⟫ → 0 ≤ ⟪m₁, x 4 - x 0⟫ →
+    (0 ≤ ⟪m₂, x 4 - x 0⟫ → 0 < ⟪x 2 - x 6, x 4 - x 0⟫) → (⟪m₂, x 4 - x 0⟫ < 0 → 0 < ⟪m₃, x 4 - x 0⟫) → IsLocallyRupert (Finset.univ.image x)
+
+/-- **Beyond the edge wall, every tip gives a locally Rupert solid.** Take the six vertices of a symmetric solid with right angles at the apex `0`: the three unit vectors, and the points `(d, x, x)`, `(x, d, x)`, `(x, x, d)` with `0 < d < x`. Replace the apex by any point `T` of the
+tetrahedron with the corners `0`, `(1, 0, 0)`, `(0, 1, 0)`, `(0, 0, 1)`, but not of its last face, where the coordinates have the sum 1. In general the new solid has no symmetry. If `x + d < x ^ 2 + 2 d x`, then it is locally Rupert.
+
+The inequality says that the edge from `(1, 0, 0)` to `(x, d, x)` and the edge from `(0, 1, 0)` to `(x, x, d)` form an acute angle. It is the opposite of the condition `edge` of `SeptopertWalls` for right angles at the apex, where `d` is called `z`. The tip does not occur in it. The
+SeptopertM7 has `x = 11 / 14` and `d = 2 / 7`, and there `x + d` is larger than `x ^ 2 + 2 d x` by `1 / 196`.
+
+Why: If `x` is not much larger than 1, all conditions of `OppositeEdgesAtAnAcuteAngleAreLocallyRupert` hold. The view is next to the edge from `(1, 0, 0)` to `(x, d, x)`, for all `T`. If `x` is so large that this fails, tilt this view the other way. Then the outline is a quadrilateral without the tip, and it also has one hill. -/
+def EveryTipBeyondTheEdgeWallIsLocallyRupert : Prop :=
+  ∀ (d x : ℝ) (T : ℝ³), 0 < d → d < x → x + d < x ^ 2 + 2 * d * x → (∀ i, 0 ≤ T i) → T 0 + T 1 + T 2 < 1 →
+    IsLocallyRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T}
+
+end EdgeWall
+
+section OffAxisTip
+
+open scoped RealInnerProductSpace
+
+/-- **A tip off the axis gives a Rupert solid.** Take the six vertices of `EveryTipBeyondTheEdgeWallIsLocallyRupert`: the three unit vectors, and the points `(d, x, x)`, `(x, d, x)`, `(x, x, d)` with `0 < d < x`. The seventh vertex is a point `T` of the
+tetrahedron with the corners `0`, `(1, 0, 0)`, `(0, 1, 0)`, `(0, 0, 1)`, but not of its last face, where the coordinates have the sum 1. If the three coordinates of `T` are not all equal, then the solid is Rupert.
+
+The six vertices have a third turn and three mirrors, and the axis of the turn is the line of the points with three equal coordinates. So a solid of this kind that is not Rupert has the same symmetries. The passage is usually not a small motion: The inner copy is
+close to a mirror image of the solid. For example, the SeptopertM7 has `d = 2 / 7`, `x = 11 / 14`, and `T = 0`. It is not Rupert, but if its tip moves into the solid and leaves the axis, then the solid is Rupert, no matter how small the step is.
+
+Why: Let `T 0 < T 1`. Look along `(2 b, -1, -1)` with a suitable `b < 1 / 2`. The shadow of the six vertices is a trapezoid with the corners `(0, 1, 0)`, `(0, 0, 1)`, `(x, x, d)`, `(x, d, x)`, or this trapezoid and the corner `(1, 0, 0)`. After a small tilt there is
+a motion that moves all six vertices strictly inside. The inner copy is the mirror image that exchanges the first two coordinates. It has the same six vertices, and its tip is strictly inside the shadow of the solid, since the step from `T` to its mirror image points into
+the angle between `(0, 1, 0)` and `(0, 0, 1)` on the screen. So the same small motion opens the mirror image. If `x` or `d` is so large that this view fails, then `EveryTipBeyondTheEdgeWallIsLocallyRupert` applies. -/
+def TipOffTheAxisIsRupert : Prop :=
+  ∀ (d x : ℝ) (T : ℝ³), 0 < d → d < x → (∀ i, 0 ≤ T i) → T 0 + T 1 + T 2 < 1 → ¬ (T 0 = T 1 ∧ T 1 = T 2) →
+    IsRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T}
+
+/-- **A tip away from the apex gives a locally Rupert solid.** The six vertices and `T` are as in `TipOffTheAxisIsRupert`, but now `T` can be on the axis, too. If one coordinate `T i` is positive and larger than `(d + x - 1) / (1 + x - d)` times the number
+`1 - T 0 - T 1 - T 2`, then the solid is locally Rupert. (This is the bound for `x < 1 + d`. For other `x` the solid is always locally Rupert.)
+
+For `d = 2 / 7` and `x = 11 / 14`, as in the SeptopertM7, the factor is `1 / 21`. So the tip `(t, t, t)` with `t > 1 / 24` gives a locally Rupert solid. The SeptopertM7 has `t = 0`.
+
+Why: Look along `(2 b, -1, -1)` as for `TipOffTheAxisIsRupert`, where `i = 0` and `b` is slightly larger than `(d + x - 1) / (2 x)` (and positive). The tip is strictly inside the triangle of the three unit vectors on the screen. So the motion that opens the other six
+vertices is enough. -/
+def TipAwayFromTheApexIsLocallyRupert : Prop :=
+  ∀ (d x : ℝ) (T : ℝ³) (i : Fin 3), 0 < d → d < x → (∀ j, 0 ≤ T j) → T 0 + T 1 + T 2 < 1 → 0 < T i → (d + x - 1) * (1 - T 0 - T 1 - T 2) < (1 + x - d) * T i →
+    IsLocallyRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T}
+
+/-- **A Nopert over six symmetric vertices is symmetric.** The six vertices and `T` are as in `TipOffTheAxisIsRupert`. If the solid is not Rupert, then `T = (t, t, t)`. So every permutation of the coordinates is a symmetry of the solid. Also `x ^ 2 + 2 d x ≤ x + d`, and
+`t = 0` or `t (4 x + 2 d - 2) ≤ d + x - 1`. For `d = 2 / 7` and `x = 11 / 14` this is `t ≤ 1 / 24`.
+
+Why: This combines `TipOffTheAxisIsRupert`, `EveryTipBeyondTheEdgeWallIsLocallyRupert` and `TipAwayFromTheApexIsLocallyRupert`. -/
+def NopertOverSixSymmetricVerticesIsSymmetric : Prop :=
+  ∀ (d x : ℝ) (T : ℝ³), 0 < d → d < x → (∀ i, 0 ≤ T i) → T 0 + T 1 + T 2 < 1 →
+    ¬ IsRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T} →
+      T 0 = T 1 ∧ T 1 = T 2 ∧ x ^ 2 + 2 * d * x ≤ x + d ∧ (0 < T 0 → T 0 * (4 * x + 2 * d - 2) ≤ d + x - 1)
+
+end OffAxisTip
+
+section EdgeViewWithALevelLine
+
+open scoped RealInnerProductSpace
+
+/-- **A view along an edge at the tip triangle.** The solid has nine faces of the type of the Septopert: The tip `x 6` has the three neighbors `x 0`, `x 1`, `x 2`, and the vertices `x 3`, `x 4`, `x 5` are opposite to them. The numbers `q i` are the
+coordinates of `x (3 + i)` in the basis of the three edges at the tip. The angles at the tip are arbitrary. Let `B l = x l` and `A l = x (3 + l)`. Look from `B k` to `B j`, for one of the six orders `i`, `j`, `k`. Suppose:
+- The first four inequalities say what the shadow is: On the screen, `A j` is closer than `B i` to the line through the tip and `B k`. If the view is tilted a little, such that `B j` moves away from `B k` on the screen, in the direction of the edge from the tip to `B i`, then `B j` is
+  behind the solid. The vertex `A k` is on the inner side of the lines through `B i`, `A j` and through `A j`, `A i`. So the outline is the pentagon tip, `B i`, `A j`, `A i`, `B k`.
+- The other four compare the heights, where the direction from `B j` to `B k` is up: The tip is not higher than `B i`, and `B k`, `A i`, `A j` are higher than `B i`.
+
+Then the solid is locally Rupert. The test has no free number: One only has to try the six orders.
+
+Why: Tilt the view as described, and turn the solid such that each point moves on the screen parallel to the side between the tip and `B k`, with a speed proportional to its height over `B i`. The tip moves inward along this side, and `B k`, `A i`, `A j` move in
+the other direction, also inward. `B i` stands still. So the level of `B i` separates the tip from the other corners, and `LevelLineOfRimIsLocallyRupert` applies at the corner `B i`. -/
+def EdgeViewWithALevelLineIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k →
+      q j i < 1 → 1 < q i j + q i k → (1 - q j i) * (q k j + q k k) < (1 - q k i) * (q j j + q j k) →
+      (q i j + q i k - q j j - q j k) * (q k i - q j i) < (q i i - q j i) * (q k j + q k k - q j j - q j k) →
+      (let B := ![x 0, x 1, x 2]
+       let A := ![x 3, x 4, x 5]
+       ⟪B k - B j, x 6 - B i⟫ ≤ 0 ∧ 0 < ⟪B k - B j, B k - B i⟫ ∧ 0 < ⟪B k - B j, A i - B i⟫ ∧ 0 < ⟪B k - B j, A j - B i⟫) →
+      IsLocallyRupert (Finset.univ.image x)
+
+/-- **A view along an edge, for right angles at the tip.** The solid is as in `EdgeViewWithALevelLineIsLocallyRupert`, and the three angles at the tip are right angles. Let `W l` be the squared length of the edge from the tip to `x l`. Then only two conditions on the
+heights are left: `W j * q i j < W k * q i k` and `W j * q j j < W k * q j k`. If they and the four conditions on the shadow hold for one of the six orders, then the solid is locally Rupert.
+
+An example has the tip at the origin, the ends `(47, 0, 0)`, `(0, 46, 0)`, `(0, 0, 47)` of the three edges, and the opposite vertices `(13, 36, 37)`, `(37, 13, 37)`, `(37, 36, 13)`, with the order `2`, `1`, `0`. The six tests of
+`SixTestsForRightAnglesAtTheTip` and the test of `TwoSidesWithACommonCornerSlideNextToARightAngledTip` fail for this solid.
+
+The test does not apply to the SeptopertM7 (`q i i = 2 / 7`, `q i j = 11 / 14`, equal lengths), as it must be. If a solid has a mirror that exchanges the edges `j` and `k`, then the third and the fourth inequality for the shadow and the first one for the heights
+are equalities: `x (3 + j)` and `x (3 + k)` have the same image on the screen, and `x (3 + i)` has the same height as the end of the edge `i`. So the test needs a solid without this mirror, but a small change of the solid can be enough.
+
+Why: At the view from `x k` to `x j` the tip and the end of the edge `i` have the same height. The small tilt makes the end of the edge higher. -/
+def EdgeViewOfRightAngledTipIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ W : Fin 3 → ℝ, (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) →
+      q j i < 1 → 1 < q i j + q i k → (1 - q j i) * (q k j + q k k) < (1 - q k i) * (q j j + q j k) →
+      (q i j + q i k - q j j - q j k) * (q k i - q j i) < (q i i - q j i) * (q k j + q k k - q j j - q j k) →
+      W j * q i j < W k * q i k → W j * q j j < W k * q j k →
+      IsLocallyRupert (Finset.univ.image x)
+
+end EdgeViewWithALevelLine
+
+section EdgeViewWithAFarCorner
+
+open scoped RealInnerProductSpace
+
+/-- **A view along an edge, when a corner sticks out.** The solid is as in `EdgeViewOfRightAngledTipIsLocallyRupert`: It has nine faces of the type of the Septopert, and the three angles at the tip are right angles. Let `B l = x l` and `A l = x (3 + l)`. The number `W l` is
+the squared length of the edge from the tip to `B l`, and `q i` are the coordinates of `A i` in the basis of these edges. Look from `B k` to `B j`, for one of the six orders `i`, `j`, `k`. On the screen, the edge from the tip to `B i` is perpendicular to the edge from the tip to `B k`.
+`EdgeViewOfRightAngledTipIsLocallyRupert` needs `q j i < 1`: The corner `A j` is closer than `B i` to the line through the tip and `B k`. Here we have the other case, `1 ≤ q j i`. Suppose:
+- `A j` is also farther than `A i` from this line.
+- The vertex `A k` is on the inner side of the lines through `B i`, `A j` and through `A j`, `A i`. So the outline is the pentagon tip, `B i`, `A j`, `A i`, `B k`. For the second line, `A k` can also be on the line, if the determinant of `q` is positive. Then a small tilt of the view
+  brings `A k` to the inner side.
+- `A i` and `A j` are higher than the tip and `B i`, where the direction from `B j` to `B k` is up.
+- The last inequality holds. It compares the two sides of the pentagon at `B i`, `A j` and at `A i`, `B k`.
+
+Then the solid is locally Rupert. The test has no free number. If `q j i = 1`, then the last inequality is always true, since its left side is zero.
+
+Why: Let `q j i > 1`. Turn the solid such that a point `v` with the coordinates `v i`, `v j`, `v k` moves with the speed `-W j * v j` parallel to the edge from the tip to `B i`, and with the speed `W i * v i - z * (W k * v k - W j * v j)` parallel to the edge from the tip to `B k`. For all
+numbers `z` this is a rigid motion. Add a small shift into the angle at the tip. Then the ends of the five sides move to the inner side if `z` is positive and satisfies one upper bound, from the side `B i`, `A j`, and three lower bounds. Since the pentagon is convex, two of the lower bounds
+are smaller than the upper bound or follow from the third one. The third one is from the side `A i`, `B k`, and it is smaller than the upper bound by the last inequality. A small tilt of the view hides `B j` and changes nothing else.
+
+If `q j i = 1`, then the sides from the tip to `B k` and from `B i` to `A j` are parallel. No motion is strictly inward at the view itself. Tilt the view by a small `e`. Now `B i` is higher than the tip, and a motion with speeds of the size `e` across these two sides is strictly
+inward. -/
+def EdgeViewWithAFarCornerIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ W : Fin 3 → ℝ, (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) →
+      1 ≤ q j i → q i i < q j i → (1 - q j i) * (q k j + q k k) < (1 - q k i) * (q j j + q j k) →
+      ((q i j + q i k - q j j - q j k) * (q k i - q j i) < (q i i - q j i) * (q k j + q k k - q j j - q j k) ∨
+        (q i j + q i k - q j j - q j k) * (q k i - q j i) = (q i i - q j i) * (q k j + q k k - q j j - q j k) ∧ 0 < Matrix.det (Matrix.of q)) →
+      W j * q i j < W k * q i k → W j * q j j < W k * q j k →
+      (W k * q j k - W j * q j j) * (q j i - 1) * (W i * q i i ^ 2 + W j * q i j * (q i j + q i k - 1)) <
+        (W k * q i k - W j * q i j) * q i i * (W i * q j i * (q j i - 1) + W j * q j j * (q j j + q j k)) →
+      IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two parallel triangles with perpendicular sides.** The solid has the tip `0` with right angles, and the ends `p 0`, `p 1`, `p 2` of the edges at the tip. The numbers `c i` are positive with the sum 1, and they are proportional to `1 / ‖p i‖ ^ 2`. So `∑ i, c i • p i` is the point of the
+plane of `p 0`, `p 1`, `p 2` that is closest to the tip. There are three more vertices `A 0`, `A 1`, `A 2`, and their coordinates in the basis `p` are given by the `c i` and one more number `R`. The plane of the second triangle is parallel to the plane of the first one, and its distance from the
+tip is larger by the factor `1 + R`. Each side of the second triangle is parallel to an altitude of the first one, so it is perpendicular to one of its sides.
+
+If `1 ≤ R`, then the solid is locally Rupert. So there is a family with three parameters, not counting the size, and the lengths of the three edges at the tip can be different.
+
+An example has the edges `(30, 0, 0)`, `(0, 30, 0)`, `(0, 0, 30)` and the vertices `(11, 21, 31)`, `(31, 11, 21)`, `(21, 31, 11)`, with `c i = 1 / 3` and `R = 11 / 10`.
+
+Why: The sum of the three numbers `c i * (R + (1 - c i) / (c 0 * c 1 + c 1 * c 2 + c 2 * c 0))` is `R + 2`. So one of them is at least 1. For this `i`, use the view of `EdgeViewWithAFarCornerIsLocallyRupert`, with `j = i + 1` and `k = i + 2`. At this view the second triangle is seen from the side: Its
+three vertices are on a line of the screen, and `A i` and `A j` have the same height. The difference of the two sides of the last inequality is a product of positive numbers. -/
+def ParallelTrianglesWithPerpendicularSidesAreLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (c : Fin 3 → ℝ) (s R : ℝ), (∀ i j, i ≠ j → ⟪p i, p j⟫ = 0) → (∀ i, 0 < c i) → c 0 + c 1 + c 2 = 1 → 0 < s → (∀ i, c i * ‖p i‖ ^ 2 = s) → 1 ≤ R →
+    let L := 1 / (c 0 * c 1 + c 1 * c 2 + c 2 * c 0)
+    IsLocallyRupert (tipAndTwoTriangles p
+      ![![R * c 0, c 1 * (R + L * c 0), c 2 * (R + L * (1 - c 2))],
+        ![c 0 * (R + L * (1 - c 0)), R * c 1, c 2 * (R + L * c 1)],
+        ![c 0 * (R + L * c 2), c 1 * (R + L * (1 - c 1)), R * c 2]])
+
+end EdgeViewWithAFarCorner
+
+section LengthsAtTheTip
+
+open scoped RealInnerProductSpace
+
+/-! ## Very different lengths at a right-angled tip -/
+
+/-- **A solid is Rupert if it contains a triangle that holds a box around one of its shadows.** Let `P`, `Q`, `T` be three points of the solid, such that the angles of the triangle at `P` and at `Q` are not obtuse. The number `S` is twice its area. Look at the solid on a screen with
+the axes `e 0` and `e 1`, and suppose that the shadow has at most the width `c` in the direction `e 0` and at most the width `a` in the direction `e 1`. A rectangle with the sides `c` and `a`, with the side `c` on `PQ`, fits into the triangle if `c + a ‖PQ‖² / S ≤ ‖PQ‖`. If the
+inequality is strict, then the solid is Rupert. Nothing else is assumed: The solid is any finite set of points whose hull has inner points, and `PQ` need not be an edge.
+
+An example is the triangle with the corners `0`, `(5, 0, 0)`, `(0, 5, 0)` in a solid between the planes `z = 0` and `z = 1`, with the side `PQ` of length `5 √2 = 7.07`. If the solid has at most the width 5 in the direction of the `x` axis, then the condition is `5 + 2 < 7.07`.
+
+Why: Cut the triangle parallel to `PQ`, a little farther from `PQ` than `a`. This gives a trapezoid that contains the rectangle, and `EdgeLongerThanShadowIsRupert` applies. -/
+def TriangleHoldsBoxAroundShadowIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (e : Fin 2 → ℝ³) (P Q T : ℝ³) (S a c : ℝ), Orthonormal ℝ e → (interior (convexHull ℝ (V : Set ℝ³))).Nonempty →
+    P ∈ convexHull ℝ (V : Set ℝ³) → Q ∈ convexHull ℝ (V : Set ℝ³) → T ∈ convexHull ℝ (V : Set ℝ³) →
+    0 ≤ ⟪T - P, Q - P⟫ → 0 ≤ ⟪T - Q, P - Q⟫ → 0 < S → S ^ 2 = ‖Q - P‖ ^ 2 * ‖T - P‖ ^ 2 - ⟪T - P, Q - P⟫ ^ 2 →
+    (∀ v ∈ V, ∀ w ∈ V, ⟪e 0, w - v⟫ ≤ c ∧ ⟪e 1, w - v⟫ ≤ a) → c + a * ‖Q - P‖ ^ 2 / S < ‖Q - P‖ → IsRupert V
+
+/-- **A solid in a box is Rupert if it contains a corner of the box and one edge of the box is short.** The box has the edges `L 0`, `L 1`, `L 2` in the directions `e 0`, `e 1`, `e 2`. The solid is any finite set of points in the box, such that its hull contains one corner `o` of the box and
+the three corners next to it. If one of the three edges is shorter than `(√2 - 1) / 2 = .2071` times each of the others, then the solid is Rupert.
+
+An example is the box with the edges `1`, `5`, `5`. The points `(0, 0, 0)`, `(1, 0, 0)`, `(0, 5, 0)`, `(0, 0, 5)`, with any other points of the box, are a Rupert solid.
+
+Why: Look along the longest edge. The shadow is in a rectangle with the sides `L i` and `m`, where `m` is the middle one of the three lengths. The solid contains a right-angled triangle with two legs of length `m`. The rectangle fits into this triangle, with the long side on the hypotenuse,
+if `m + 2 L i < √2 m` (`TriangleHoldsBoxAroundShadowIsRupert`). -/
+def BoxCornerWithAShortEdgeIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (e : Fin 3 → ℝ³) (L : Fin 3 → ℝ) (o : ℝ³), Orthonormal ℝ e → (∀ l, 0 < L l) →
+    (∀ v ∈ V, ∀ l, 0 ≤ ⟪e l, v - o⟫ ∧ ⟪e l, v - o⟫ ≤ L l) → o ∈ convexHull ℝ (V : Set ℝ³) → (∀ l, o + L l • e l ∈ convexHull ℝ (V : Set ℝ³)) →
+    ∀ i, (∀ j, j ≠ i → L i < (√2 - 1) / 2 * L j) → IsRupert V
+
+/-- **A solid in a box is Rupert if it contains a corner of the box and one edge of the box is long.** The solid and the box are as in `BoxCornerWithAShortEdgeIsRupert`. If one of the three edges is at least `2 + √2 = 3.4143` times as long as each of the others, then the solid is Rupert.
+
+An example is the box with the edges `7`, `2`, `2`. The points `(0, 0, 0)`, `(7, 0, 0)`, `(0, 2, 0)`, `(0, 0, 2)`, with any other points of the box, are a Rupert solid.
+
+Why: Look along the long edge. The shadow is in a rectangle with the two short lengths `m ≤ M` as sides. Take the triangle of the three corners next to `o`. Its shortest side `PQ` joins the ends of the two short edges, and its height over `PQ` is larger than the long edge.
+The rectangle fits into this triangle, with the side `m` on `PQ`: The length of `PQ` is at least `√2 m`, and at the height `M` the triangle has lost less than `1 / (2 + √2)` of its width (`TriangleHoldsBoxAroundShadowIsRupert`). -/
+def BoxCornerWithALongEdgeIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (e : Fin 3 → ℝ³) (L : Fin 3 → ℝ) (o : ℝ³), Orthonormal ℝ e → (∀ l, 0 < L l) →
+    (∀ v ∈ V, ∀ l, 0 ≤ ⟪e l, v - o⟫ ∧ ⟪e l, v - o⟫ ≤ L l) → o ∈ convexHull ℝ (V : Set ℝ³) → (∀ l, o + L l • e l ∈ convexHull ℝ (V : Set ℝ³)) →
+    ∀ i, (∀ j, j ≠ i → (2 + √2) * L j ≤ L i) → IsRupert V
+
+/-- **The lengths at a right-angled tip of a Nopert are not very different.** The solid is as in `SixTestsForRightAnglesAtTheTip`: It has the type of the Septopert, the outer normals of the three faces that have one vertex next to the tip have positive products with the
+edges at the tip, and the three angles at the tip are right angles. If the solid is not Rupert, then each edge at the tip is at least `.2071` times as long as the shorter one of the other two, and less than `3.4143` times as long as the longer one.
+
+Why: Such a solid is in a box with a corner at the tip. So `BoxCornerWithAShortEdgeIsRupert` and `BoxCornerWithALongEdgeIsRupert` apply. The passage is not a small motion. -/
+def LengthsAtTheRightAngledTipOfANopert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (L : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ l, L l = ‖![x 0, x 1, x 2] l - x 6‖) → ¬ IsRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → (√2 - 1) / 2 * min (L j) (L k) ≤ L i ∧ L i < (2 + √2) * max (L j) (L k)
+
+/-- **The view through two piercing points.** The solid is as in `PiercingPointsOfSolidThatIsNotLocallyRupert`, and `c i = q i i / R i` are the piercing numbers. The lengths and the angles are arbitrary. For two of the three edges at the tip, `i` and `j`, look from the tip along the point `u` of
+the plane of `x 0`, `x 1`, `x 2` with the coordinates `c i`, `c j`, and `1 - c i - c j` for the third edge `k`. If the solid is not locally Rupert, then the end of the edge `i` is not higher than the end of the edge `k` in this direction. By symmetry, the same is true for the edge `j`.
+
+Why: After a small tilt, the shadow is a quadrilateral. Its corners are the ends of the edges and the vertex opposite to `k`, and the diagonal from the end of the edge `k` is in front. So its ends must be higher than those of the other one. -/
+def ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R c : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → (∀ i, c i = q i i / R i) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ u, u = c i • (![x 0, x 1, x 2] i - x 6) + c j • (![x 0, x 1, x 2] j - x 6) + (1 - c i - c j) • (![x 0, x 1, x 2] k - x 6) →
+      ⟪![x 0, x 1, x 2] i - x 6, u⟫ ≤ ⟪![x 0, x 1, x 2] k - x 6, u⟫
+
+/-- **Piercing numbers and lengths at a right-angled tip.** The solid is as in `ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert`, and the three angles at the tip are right angles. Let `W l` be the squared length of the edge from the tip to `x l`. If the solid is not locally Rupert, then
+`W i * c i ≤ W k * (1 - c i - c j)` for all six orders. So `c i` is less than `W j / (W i + W j)`: The altitude from the tip in the face with the edges `i` and `j` divides the side in this ratio. For equal lengths this is `2 c i + c j ≤ 1`, see
+`PiercingNumbersOfRightAngledSolidThatIsNotLocallyRupert`. For the squared lengths `1`, `4`, `4` it says that the piercing number of a long edge is less than `1 / 5`.
+
+Why: This is `ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert`, with the products for right angles. -/
+def PiercingNumbersAndLengthsAtARightAngledTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R c W : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → (∀ i, c i = q i i / R i) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → W i * c i ≤ W k * (1 - c i - c j) ∧ c i * (W i + W j) < W j
+
+/-- The conditions of `SixTestsForRightAnglesAtTheTip` for the order `i`, `j`, `k` and the number `r`, multiplied by `W j`, where the last one is replaced: The heights `R i` and `R j` are in the places of `1 - q i k` and `1 - q j k`. -/
+def ShortTest (q : Fin 3 → Fin 3 → ℝ) (R W : Fin 3 → ℝ) (i j k : Fin 3) (r : ℝ) : Prop :=
+  let X := 1 - q i k
+  let Y := 1 - q j k
+  let C := W j * q i j - r * W i * q i i
+  let E := r * W i * q j i - W j * q j j
+  0 < r ∧ r < 1 ∧ W j * X < C ∧ r * W i * Y < E ∧ W k * Y * (q j i + r * (q j j - Y)) < E * q j i ∧
+    (q i i + q i j - 1) * (q j i + r * q j j) * (C * R j + E * R i) <
+      (1 - r) * R i * (E * (q i j * q j i - q i i * q j j) + W k * Y * (Y * (q i i + r * q i j) - X * (q j i + r * q j j)))
+
+/-- **Two short tests together.** The solid is as in `SixTestsForRightAnglesAtTheTip`. If the short tests for the two orders `i`, `j`, `k` and `j`, `i`, `k` both succeed, each for its own number, then the solid is locally Rupert. The lengths are arbitrary.
+
+This is useful if `q i k` and `q j k` are both almost `1`. Then both sides of the last condition of `SixTestsForRightAnglesAtTheTip` are almost zero, but those of the short tests are not.
+
+Why: If `(1 - q j k) / R j ≤ (1 - q i k) / R i`, then the short test for `i`, `j`, `k` implies the full one: Multiply by `(1 - q i k) / R i`. In the other case the same is true for `j`, `i`, `k`. -/
+def TwoShortTestsForRightAnglesAtTheTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R W : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ r s : ℝ, ShortTest q R W i j k r → ShortTest q R W j i k s → IsLocallyRupert (Finset.univ.image x)
+
+end LengthsAtTheTip
+
+section RightAngledComparison
+
+open scoped RealInnerProductSpace
+
+/-- **The base triangle is acute.** The solid has nine faces of the type of the Septopert, with the tip `x 6`, and the outer normals of the three faces that have one vertex next to the tip have positive products with the three edges at the tip. The angles at the tip and the
+lengths are arbitrary. If the solid is not locally Rupert, then the triangle `x 0`, `x 1`, `x 2` has three acute angles. The first inequality is stronger: The left side is not negative, since the angles at the tip are at least 90 degrees. The product for the angle at `x i` is the
+difference of the two sides, plus the number `-⟪x i - x 6, x k - x 6⟫`, which is not negative.
+
+So there is a point which sees the three sides of this triangle under right angles, see `RightAngledTipForSolidThatIsNotLocallyRupertExists`.
+
+The conditions can hold: `RightAngledComparison.exampleLowerTip` is a solid near the SeptopertM18 with a lower tip.
+
+Why: Let `c l` be the piercing numbers. The altitude from the tip in the face with the ends `x i` and `x j` bounds the product of the edges to `x j` and `x k` by the length of the edge to `x j`, with the factor `c j / (1 - c j)`. In the view through the piercing points of the edges `j`
+and `k`, the vertex `x j` is not higher than `x i` (`ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert`). Put the bound into this inequality. Then the factor `1 - c j - c k` cancels. -/
+def BaseOfSolidThatIsNotLocallyRupertIsAcute : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k →
+      -⟪![x 0, x 1, x 2] j - x 6, ![x 0, x 1, x 2] k - x 6⟫ < ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] i - ![x 0, x 1, x 2] j⟫ ∧
+      0 < ⟪![x 0, x 1, x 2] j - ![x 0, x 1, x 2] i, ![x 0, x 1, x 2] k - ![x 0, x 1, x 2] i⟫
+
+/-- **The right-angled tip exists.** The solid is as in `BaseOfSolidThatIsNotLocallyRupertIsAcute`. If it is not locally Rupert, then there is a point `O` on the side of the tip such that the edges from `O` to `x 0`, `x 1`, `x 2` are perpendicular. The numbers `t l` are the coordinates
+of the tip `x 6` in the basis of these edges, and `q i l` are those of `x 3`, `x 4`, `x 5`. The inequality `∑ l, t l < 1` says that `O` and the tip are on the same side of the plane of `x 0`, `x 1`, `x 2`.
+
+Why: The triangle is acute. Go from its orthocenter perpendicular to its plane. The height is the square root of `W 0 * W 1 * W 2 / (W 0 * W 1 + W 1 * W 2 + W 2 * W 0)`, where `W l` is the product of the two sides at `x l`. -/
+def RightAngledTipForSolidThatIsNotLocallyRupertExists : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∃ (O : ℝ³) (t : Fin 3 → ℝ) (q : Fin 3 → Fin 3 → ℝ), (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - O, ![x 0, x 1, x 2] j - O⟫ = 0) ∧ x 6 - O = ∑ l, t l • (![x 0, x 1, x 2] l - O) ∧ ∑ l, t l < 1 ∧
+      ∀ i, ![x 3, x 4, x 5] i - O = ∑ l, q i l • (![x 0, x 1, x 2] l - O)
+
+/-- **An arbitrary tip in the coordinates of the right-angled tip.** The solid is as in `BaseOfSolidThatIsNotLocallyRupertIsAcute`, and `O`, `t`, `q` are as in `RightAngledTipForSolidThatIsNotLocallyRupertExists`. Let `W l` be the squared length of the edge from `O` to `x l`, and
+`R i = ∑ l, q i l - 1`. If the solid is not locally Rupert, then
+- all numbers `q i l` and `R i` are positive.
+- The numbers `q i i / R i` satisfy the same inequalities as for a right-angled tip, see `PiercingNumbersAndLengthsAtARightAngledTip`. The place of the tip does not occur in them.
+- `∑ l, W l * t l ^ 2 ≤ W i * t i + W j * t j`: The angles at the tip are at least 90 degrees. So at most one of the coordinates of the tip is negative or zero, if the tip is not `O`.
+- For each `k` there are two upper bounds for `t k` over `1 - ∑ l, t l`. The first one is from the altitudes. The second one says that the coordinates of `x 3`, `x 4`, `x 5` in the basis of the edges from the old tip, with different indices, are less than `1`.
+
+For the solid M7, with `W l = 1`, `q i i = 2 / 7` and `q i j = 11 / 14`, and a tip on the axis, `t l = s`, the first bound is `s ≤ 1 / 24`.
+
+Why: The tip and `O` have different coordinates, but the differences are simple: The number `q i l / R i` is replaced by `(1 - ∑ m, t m) * (q i l / R i) + t l`. Take the inequalities of `PiercingPointsOfSolidThatIsNotLocallyRupert` and
+`ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert` for the tip. The coordinates of the tip cancel in some of them. The altitude in the face of `x i`, `x j` and the tip has the coordinates `W j * z`, `W i * z` and `-(W i + W j) * t k` with `z = 1 - ∑ l, t l + t k`. So after a
+division, only `t k / (1 - ∑ l, t l)` occurs in its inequality. The hard part is `0 < q i i` if one coordinate of the tip is negative. Then the other two are large enough, by the inequality for the angles, and the altitude for one of them gives the sign. -/
+def BoundsForAnArbitraryTipFromTheRightAngledTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (O : ℝ³) (t : Fin 3 → ℝ) (q : Fin 3 → Fin 3 → ℝ) (R W : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - O, ![x 0, x 1, x 2] j - O⟫ = 0) → x 6 - O = ∑ l, t l • (![x 0, x 1, x 2] l - O) → ∑ l, t l < 1 →
+    (∀ i, ![x 3, x 4, x 5] i - O = ∑ l, q i l • (![x 0, x 1, x 2] l - O)) → (∀ i, R i = ∑ l, q i l - 1) → (∀ l, W l = ‖![x 0, x 1, x 2] l - O‖ ^ 2) →
+    (∀ i, 0 < R i ∧ ∀ l, 0 < q i l) ∧
+    (∑ i, q i i / R i ≤ 1 ∧ ∀ i j k, i ≠ j → j ≠ k → i ≠ k → W i * (q i i / R i) ≤ W k * (1 - q i i / R i - q j j / R j)) ∧
+    (∀ i j, i ≠ j → ∑ l, W l * t l ^ 2 ≤ W i * t i + W j * t j ∧ (x 6 ≠ O → 0 < t i ∨ 0 < t j)) ∧
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k →
+      q i k / R i + (q i k / R i * ((W 0 * W 1 + W 1 * W 2 + W 2 * W 0) / (W i * W j)) - 1) * (t k / (1 - ∑ l, t l)) ≤ 1 ∧
+      R i * (t k / (1 - ∑ l, t l)) < 1 - q i k
+
+/-- **The comparison solid with a right-angled tip has the same faces.** The solid is as in `BaseOfSolidThatIsNotLocallyRupertIsAcute`, and `O` and `t` are as in `RightAngledTipForSolidThatIsNotLocallyRupertExists`. Suppose that the solid is not locally Rupert. Replace the tip by
+`O`. Then the ten triangles of the type of the Septopert that are faces before are faces after it, and an outer normal of a face without the tip is still an outer normal. If the coordinates `t l` of the old tip are not negative, then the outer normals of the three faces that have one
+vertex next to the tip have positive products with the new edges at the tip, too. So the new solid satisfies the conditions on the faces in the theorems about right-angled tips. It is not claimed that the new solid is not locally Rupert.
+
+Why: By `BoundsForAnArbitraryTipFromTheRightAngledTip` the coordinates `q i l` are positive. This gives the three faces at `O`. Take another face, with the outer normal `m`, and a vertex `x 3`, `x 4` or `x 5` of it, with the number `i`. The distance of `O` from its plane, times `R i`, is
+the sum of the distances of `x 0`, `x 1`, `x 2`, times `q i l`. So it is positive. -/
+def SolidWithTheRightAngledTipHasTheSameFaces : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (O : ℝ³) (t : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - O, ![x 0, x 1, x 2] j - O⟫ = 0) → x 6 - O = ∑ l, t l • (![x 0, x 1, x 2] l - O) → ∑ l, t l < 1 →
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal (Function.update x 6 O) s m) ∧
+    (∀ s ∈ ({{1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x s m → IsOuterNormal (Function.update x 6 O) s m) ∧
+    ((∀ l, 0 ≤ t l) → ∀ s ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal (Function.update x 6 O) s m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - O⟫)
+
+end RightAngledComparison
+
+section ObliqueTip
+
+open scoped RealInnerProductSpace
+
+/-- **Two sides slide next to a tip, for arbitrary angles.** Seven points: the tip `x 6`, three points `x 0`, `x 1`, `x 2` such that the edges to them from the tip are in general position, and three more points `x 3`, `x 4`, `x 5`. The
+numbers `q i j` are their coordinates in the basis of the three edges. The angles and the lengths at the tip are arbitrary. Look along `u = (x 0 - x 6) + t (x 1 - x 6)`, in the plane of a face at the tip, and tilt the view a little toward
+`x 2`. The shadow is then the pentagon `x 0`, `x 1`, `x 3`, `x 2`, `x 4`. The other numbers are determined by the edges and `t`:
+- `n` is the altitude from the plane of `x 0`, `x 1`, `x 6` to `x 2`, and `-w`, `-v` are the coordinates of its foot.
+- `r` is the height of `x 1` above the tip divided by the height of `x 0`. Heights are in the direction `u`.
+- `m` is the square of the length of `n` in a suitable unit. For right angles it is the squared length of the third edge divided by the one of the second edge.
+- `a₀`, `a₁` are the coordinates of the vector from `x 2` to `x 3`, after the projection along `n` to the plane of `x 0`, `x 1`, `x 6`. For `x 4` they are `b₀`, `b₁`. On the screen `x 4` is by `S` to the left of `x 2`.
+
+The solid is locally Rupert if these inequalities hold:
+- The first group says that the pentagon is convex and that `x 5` is strictly inside. This does not depend on the angles and the lengths. No condition about the faces of the solid is needed.
+- The second group is about heights: `x 2` is lower than `x 1`, and `x 1` is lower than `x 0` and `x 3`. The last inequality of the group says that `x 4` is not lower than `x 0` and `x 1` in the direction of the altitude from the
+  tip in the face `x 0`, `x 1`, `x 6`.
+- The last three inequalities are the test. They say that `x 1` moves to the inner side of the line through `x 1` and `x 3`, that `x 0` moves to the inner side of the line through `x 4` and `x 0`, and that `x 3` moves to the inner side of the line through `x 3` and `x 2`. The first two
+  imply that `x 4` is higher than `x 2`.
+
+For right angles at the tip `w` and `v` are zero, and the theorem contains `TwoSidesSlideNextToARightAngledTip`. The SeptopertM7 (right angles, equal lengths, `q i i = 2 / 7`, `q i j = 11 / 14`) violates the last inequality for all `t`, as it must.
+
+Why: Move the solid such that the sides from `x 0` to `x 1` and from `x 2` to `x 4` slide along their lines on the screen. The inequalities are the conditions of `FiveSidedShadowWithSlidingSidesIsFree`. If the third edge is replaced by its
+altitude `n`, then the screen has the perpendicular coordinates `v 1 - t v 0` and `v 2`, as for right angles. -/
+def TwoSidesSlideNextToATip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (u n : ℝ³) (t r w v m C E a₀ a₁ b₀ b₁ S : ℝ), (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    LinearIndependent ℝ ![x 0 - x 6, x 1 - x 6, x 2 - x 6] →
+    u = (x 0 - x 6) + t • (x 1 - x 6) → 0 < ⟪x 0 - x 6, u⟫ → ⟪x 1 - x 6, u⟫ = r * ⟪x 0 - x 6, u⟫ →
+    n = (x 2 - x 6) + w • (x 0 - x 6) + v • (x 1 - x 6) → ⟪x 0 - x 6, n⟫ = 0 → ⟪x 1 - x 6, n⟫ = 0 →
+    m * (‖x 0 - x 6‖ ^ 2 * ‖x 1 - x 6‖ ^ 2 - ⟪x 0 - x 6, x 1 - x 6⟫ ^ 2) = ‖n‖ ^ 2 * ⟪x 0 - x 6, u⟫ →
+    C = q 0 1 - t * q 0 0 → E = t * q 1 0 - q 1 1 →
+    a₀ = q 0 0 + w * (1 - q 0 2) → a₁ = q 0 1 + v * (1 - q 0 2) → b₀ = q 1 0 + w * (1 - q 1 2) → b₁ = q 1 1 + v * (1 - q 1 2) → S = t * b₀ - b₁ →
+    (0 < t ∧ 0 < q 0 2 ∧ q 0 2 < 1 ∧ 0 < q 1 2 ∧ q 1 2 < 1 ∧ 1 - q 0 2 < C ∧ t * (1 - q 1 2) < E ∧ 0 < q 2 2 ∧ q 0 2 * (q 2 1 - t * q 2 0 - 1) < (C - 1) * q 2 2 ∧
+      (1 - q 0 2) * (q 2 1 - t * q 2 0) < C * (1 - q 2 2) ∧ -(1 - q 1 2) * (q 2 1 - t * q 2 0) < E * (1 - q 2 2) ∧ 0 < (E - t) * q 2 2 + q 1 2 * (q 2 1 - t * q 2 0 + t)) →
+    (r < 1 ∧ 0 < w + r * (1 + v) ∧ w + r * (1 + v) < a₀ + r * a₁ ∧ 1 + (w + v) * q 1 2 ≤ q 1 0 + q 1 1) →
+    m * (1 - q 1 2) * (b₀ + r * b₁ - (1 - q 1 2) * (w + r * (1 + v))) < S * (b₀ * (1 + v) - b₁ * w) →
+    0 < S * (b₁ * (1 + w) - b₀ * v) + m * (1 - q 1 2) * (b₀ + r * b₁ - (1 - q 1 2) * (1 + w + r * v)) →
+    (a₀ + a₁ - (1 + w + v)) * (b₀ + r * b₁) * ((a₁ - t * a₀) * (1 - q 1 2) + S * (1 - q 0 2)) <
+      (1 - r) * (1 - q 0 2) * (S * (a₁ * b₀ - a₀ * b₁) + m * (1 - q 1 2) * ((1 - q 1 2) * (a₀ + r * a₁) - (1 - q 0 2) * (b₀ + r * b₁))) →
+    IsLocallyRupert (Finset.univ.image x)
+
+end ObliqueTip
+
+section CyclicTriangle
+
+open scoped RealInnerProductSpace
+
+/-- **The faces of a tip and two triangles, in terms of the coefficients.** The solid is `tipAndTwoTriangles p q` with independent `p 0`, `p 1`, `p 2`. Write `A i = ∑ j, q i j • p j`, and take the `p j` as the basis. The conditions say
+that the solid has the following nine faces, the faces around the tip `0` and around `p 0`, `p 1`, `p 2` in the type of the Septopert:
+- `0`, `p j`, `p k`: The coefficients are positive.
+- `p j`, `p k`, `A i`: The plane is `∑ l, v l - v i / c i = 1`. The number `c i` is the piercing number `q i i / R i` with `R i = ∑ j, q i j - 1`, as in `ThreeStripsAtTheTipIsLocallyRupert`.
+- `p i`, `A j`, `A k`: The plane is `∑ l, b i l * v l = 1`. The equations determine the row `b i`. The numbers outside the diagonal can be negative.
+
+These are conditions for `q` alone: The lengths of the `p j` and the angles between them do not matter. -/
+def HasFacesAroundTheTip (q b : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) : Prop :=
+  (∀ i j, 0 < q i j) ∧ (∀ i, 0 < c i) ∧ (∀ i, c i * (∑ j, q i j - 1) = q i i) ∧ (∀ i l, i ≠ l → c i * (∑ j, q l j - 1) < q l i) ∧
+    (∀ i, b i i = 1) ∧ (∀ i l, i ≠ l → b i l < 1 ∧ ∑ m, b i m * q l m = 1) ∧ ∀ i, ∑ m, b i m * q i m < 1
+
+/-- **A cyclic second triangle, for all lengths and angles.** The solid has the tip `0`, any independent `p 0`, `p 1`, `p 2`, and the three points `d • p i + a • p (i + 1) + b • p (i + 2)` (the indices are modulo `3`). Suppose that `a + b
+= 1 + 2 * d`. This says that the three piercing numbers are `1 / 3`. If `a ≠ b` and both of them are at least `d + 1 / 3`, then the solid is locally Rupert.
+
+An example is `d = 1 / 3`, `a = 2 / 3`, `b = 1`. The Septopert has `d = 2 / 7` and `a = b = 11 / 14`, so only `a ≠ b` fails. The solid need not have any symmetry. If it has a third of a turn, then the second triangle is turned by at most
+30 degrees from the position opposite to the first one, and by more than 0 degrees.
+
+Why: Suppose that the solid is not locally Rupert. By `PiercingSumOneGivesEqualHeights` the three `p i` have the same height in the direction `p 0 + p 1 + p 2`. Now let `a < b` and look along `p i - p j`, for `i`, `j`, `k` in cyclic
+order, with a small tilt toward `p k`. The outline is a pentagon with the corners `0`, `p i`, `A k`, `A i`, `p k`. If `p k` is lower than the tip, there is one hill. So `⟪p j, p k⟫ ≤ ⟪p i, p k⟫`. The three inequalities of this kind form a
+cycle, so the three products are equal, and then the three lengths are equal. So the solid has a third of a turn, and it is locally Rupert by `TwistedSeptopertIsLocallyRupert`. -/
+def TipAndCyclicTriangleIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (d a b : ℝ), LinearIndependent ℝ p → 0 < d → a + b = 1 + 2 * d → a ≠ b → d + 1 / 3 ≤ a → d + 1 / 3 ≤ b →
+    IsLocallyRupert (tipAndTwoTriangles p ![![d, a, b], ![b, d, a], ![a, b, d]])
+
+/-- **Two views with the same quadrilateral outline, for all lengths and angles.** The numbers `b` and `c` are as in `HasFacesAroundTheTip`, and `∑ l, H l * v l = 1` is the plane of the tenth face `A 0`, `A 1`, `A 2`. Take the two
+directions `p j + r • p k` and `p j + s • p k` with `0 < r < s`. The conditions for `z = r` and `z = s` say that the outline next to these directions is `p j`, `p k`, `A j`, `A k`. For this `b i k` must be negative. (All conditions are
+linear in `z`, so they hold between `r` and `s`, too.) The numbers `h`, `A` and `B` are computed from the coefficients `q`. If `A` and `B` are positive and `s / r` is larger than `A / B` and `B / A`, then the solid is locally Rupert.
+
+No length and no angle is needed. The conditions are strict inequalities except `h ≤ 1`, so the test covers an open set of solids. One coefficient of `A j` can be larger than `1`. The Septopert does not satisfy the conditions, because all
+its numbers `b` are positive.
+
+Why: Suppose that the solid is not locally Rupert. The view next to `p j` has the outline `0`, `p i`, `A j`, `p k`, and so `⟪p j, p k⟫ ≤ 0`. Let `J` and `K` be the heights of `p j` and `p k` in the direction `p j + z • p k`. The depths of
+the quadrilateral alternate. So `p k` is higher than `p j` exactly if `A k` is higher than the point `h • A j + (1 - h) • p j` of the other diagonal. The difference of these two heights is `B * J - A * K`. So `J` and `K` are positive, and
+`K / J` is between `1` and `B / A`. But `⟪p j, p k⟫ ≤ 0` implies that `K / J` grows at least by the factor `s / r` from `r` to `s`. -/
+def TwoViewsWithTheSameQuadrilateralIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j k : Fin 3) (r s h A B : ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    i ≠ j → j ≠ k → i ≠ k → 0 < b i j → 0 < b k j → 0 < r →
+    (∀ z, z = r ∨ z = s → c j * (1 + z) < 1 ∧ c k * (1 + z) < z ∧ b i j + z * b i k < 0 ∧ 0 < 1 + z * b j k ∧ 0 < H j + z * H k) →
+    h * q j i = q k i → h ≤ 1 → A = h * q j k - q k k → B = q k j - 1 + h * (1 - q j j) → 0 < A → 0 < B → r * B < s * A → r * A < s * B → IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **The sum of the piercing numbers is one.** The solid is as in `ThreeStripsAtTheTipIsLocallyRupert`, with the nine faces that contain `x 0`, `x 1`, `x 2` or the tip `x 6`. If the sum of the three numbers `q i i / R i` is larger than
+`1`, then the solid is locally Rupert. Suppose that the sum is `1`, and that the solid is not locally Rupert. Then the three edges at the tip have the same height in the direction `u = ∑ l, (q l l / R l) • (x l - x 6)`. So `u` is
+perpendicular to the face `x 0`, `x 1`, `x 2` of the octahedron without the cap. The solid can be the Septopert: There the three numbers are `1 / 3`.
+
+The outer normals of the faces `x 0`, `x 4`, `x 5` and so on can have negative products with the edges at the tip.
+
+Why: In the direction `u` the three planes of the faces `x 1`, `x 2`, `x 3` and so on are seen as lines, and the shadows of `x 3`, `x 4`, `x 5` are on the sides of the triangle `x 0`, `x 1`, `x 2`. For a small tilt toward `x 0` the
+outline is the quadrilateral `x 0`, `x 1`, `x 3`, `x 2`. The point `x 3` is higher than the points of the side from `x 1` to `x 2`. The depths alternate, so `x 0` is not lower than `x 1` and `x 2`. The same is true for the other two
+tilts. -/
+def PiercingSumOneGivesEqualHeights : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R : Fin 3 → ℝ) (u : ℝ³),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → ∑ i, q i i / R i = 1 → u = ∑ i, (q i i / R i) • (![x 0, x 1, x 2] i - x 6) →
+    ¬ IsLocallyRupert (Finset.univ.image x) → ⟪x 0 - x 6, u⟫ = ⟪x 1 - x 6, u⟫ ∧ ⟪x 1 - x 6, u⟫ = ⟪x 2 - x 6, u⟫
+
+end CyclicTriangle
+
+section MidpointPolygon
+
+/-! ## The polygon of the midpoints -/
+
+open scoped RealInnerProductSpace
+
+/-- **A passage can be tested with the points on the way.** The points `P i` move to the points `Q i` on straight lines. Stop each one somewhere before the end, at the point `M i`. For example, take all the midpoints. If each end point `Q i`
+is strictly inside the convex hull of the points `M j`, then each `Q i` is also strictly inside the convex hull of the starting points `P j`. This is true in each dimension.
+
+Use: `P i` and `Q i` are the pictures of the vertex `i` in the two poses of a passage. For a small motion, `P i` and `Q i` are close together, and both depend on the motion to first order. If the motion is made symmetrically, then the
+midpoints change only to second order. So their polygon is easier to control than the polygon of the points `P i`.
+
+Why: Suppose that some `M i` is outside the convex hull of the points `P j`. Then there is a direction in which it is farther than all the `P j`. Take the farthest `M i` in this direction. It is farther than `P i`, so the point `i` moves
+forward, and `Q i` is even farther than `M i`. But then `Q i` is not in the convex hull of the points `M j`. So the convex hull of the `M j` is contained in the one of the `P j`. -/
+def EndsInsideTheMidpointsAreInside : Prop :=
+  ∀ (n d : ℕ) (P Q : Fin n → Fin d → ℝ) (t : Fin n → ℝ), (∀ i, 0 ≤ t i ∧ t i < 1) →
+    (∀ i, Q i ∈ interior (convexHull ℝ (Set.range fun j => P j + t j • (Q j - P j)))) →
+    ∀ i, Q i ∈ interior (convexHull ℝ (Set.range P))
+
+/-- **A passage certificate with the polygon of the midpoints.** Take the points `Y i` of a solid, an isometry `J` of the space (for example the reflection in a plane), and a permutation `σ` of the labels. Let `E i` be the midpoint of `Y i`
+and `J (Y (σ i))`, and let `O i = Y i - E i`. If `J` is a symmetry of the solid, and `σ` is the inverse of the permutation it makes, then `O = 0`. So `O` says how far the solid is from this symmetry. Take also any two vectors `p 0`, `p 1` for
+the axes of the screen, any skew-symmetric linear map `S` (that is, `⟪x, S x⟫ = 0`), and any shift `b` of the screen. If the points with the coordinates `⟪p k, E i - S (O i)⟫ + (⟪p k, S (E i) - O i⟫ + b k)` are strictly inside the convex
+hull of the points `⟪p k, E j - S (O j)⟫`, then the solid is Rupert.
+
+No square roots are needed, and no equation is left to check: `p 0` and `p 1` do not have to be perpendicular or of length 1. If `O` and `S` and `b` are multiplied by a small number `s`, then the polygon changes only by a multiple of `s ^ 2`,
+and the second summand is exactly proportional to `s`.
+
+Why: Let the first screen show the point `y` at `⟪p k, y - S y⟫ - b k`, and let the second one show the solid after `J`, with `y` at `⟪p k, y + S y⟫ + b k`. The two screens are distorted in the same way, since `1 - S` and `1 + S` differ by a
+rotation. So this is a passage as in `PassageWithSkewAxesIsRupert`, if the second picture is strictly inside the first one. The points of the hypothesis are the midpoints of corresponding points, and the points of the second picture. Now use
+`EndsInsideTheMidpointsAreInside`. -/
+def PassageWithMidpointsIsRupert : Prop :=
+  ∀ (n : ℕ) (Y : Fin n → ℝ³) (J : ℝ³ ≃ᵃⁱ[ℝ] ℝ³) (σ : Equiv.Perm (Fin n)) (p : Fin 2 → ℝ³) (S : ℝ³ →ₗ[ℝ] ℝ³) (b : Fin 2 → ℝ), (∀ x, ⟪x, S x⟫ = 0) →
+    let E := fun i => (1 / 2 : ℝ) • (Y i + J (Y (σ i)))
+    let O := fun i => (1 / 2 : ℝ) • (Y i - J (Y (σ i)))
+    (∀ i, (fun k => ⟪p k, E i - S (O i)⟫ + (⟪p k, S (E i) - O i⟫ + b k)) ∈ interior (convexHull ℝ (Set.range fun j k => ⟪p k, E j - S (O j)⟫))) →
+    IsRupert (Finset.univ.image Y)
+
+end MidpointPolygon
 
 end MinimalityExtra

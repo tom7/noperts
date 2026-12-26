@@ -6,7 +6,7 @@ public import MinimalityExtra.TipPiercing
 /-!
 # Two sides slide next to a right-angled tip
 
-Proofs of `TwoSidesSlideNextToARightAngledTip`, `SixTestsForRightAnglesAtTheTip` and `PointsOnThreeDiagonalsOfABoxAreLocallyRupert`.
+Proofs of `TwoSidesSlideNextToARightAngledTip`, `SixTestsForRightAnglesAtTheTip`, `SixTestsWithAnotherTip` and `PointsOnThreeDiagonalsOfABoxAreLocallyRupert`.
 
 The seven points are the tip `0`, the three edges `p 0`, `p 1`, `p 2`, perpendicular to each other, and three points with the coordinates `q 0`, `q 1`, `q 2` in this basis. The view is `p 0 + t p 1`, tilted a little toward `p 2`. The
 squares of the lengths of `p 0` and `p 1` are written as `t s` and `r s`. Then all conditions of `ThreefoldFace.isLocallyRupert_of_tilt` are polynomial identities.
@@ -193,17 +193,15 @@ structure Slides (q : Fin 3 → Fin 3 → ℝ) (t r s w : ℝ) : Prop extends Pe
 
 /-- **Two sides slide**, for a basis of positive orientation. -/
 theorem of_slides {q : Fin 3 → Fin 3 → ℝ} {t r s w : ℝ} {p : Fin 3 → ℝ³} (H : Slides q t r s w) (hp : Perp p (t * s) (r * s) w) (hD : 0 < det3 (p 0) (p 1) (p 2)) :
-    IsLocallyRupert (Finset.univ.image fun i => comb p (cs q i)) := by
-  have hm : ∀ i, comb p (cs q i) ∈ Finset.univ.image fun i => comb p (cs q i) := fun i => Finset.mem_image_of_mem _ (Finset.mem_univ i)
-  have hinj : ∀ i j, comb p (cs q i) ≠ comb p (cs q j) → i ≠ j := fun i j h e => h (e ▸ rfl)
-  have side : ∀ i j, (∀ k, k ≠ i → k ≠ j → OnLeft q t i j k) → ∀ v ∈ Finset.univ.image fun i => comb p (cs q i),
+    Opens fun i => comb p (cs q i) := by
+  intro V hV
+  have hm : ∀ i, i ≠ 6 → comb p (cs q i) ∈ V := hV.mem
+  have side : ∀ i j, i ≠ 6 → j ≠ 6 → (∀ k, k ≠ i → k ≠ j → OnLeft q t i j k) → ∀ v ∈ V,
       v ≠ comb p (cs q i) → v ≠ comb p (cs q j) → 0 < det3 (comb p (cs q j) - comb p (cs q i)) (v - comb p (cs q i)) (comb p ![1, t, 0]) ∨
         det3 (comb p (cs q j) - comb p (cs q i)) (v - comb p (cs q i)) (comb p ![1, t, 0]) = 0 ∧
-          0 < det3 (comb p (cs q j) - comb p (cs q i)) (v - comb p (cs q i)) (comb p ![0, 0, 1]) := by
-    intro i j h v hv v1 v2
-    obtain ⟨k, -, rfl⟩ := Finset.mem_image.1 hv
+          0 < det3 (comb p (cs q j) - comb p (cs q i)) (v - comb p (cs q i)) (comb p ![0, 0, 1]) := fun i j hi hj h => hV.left hi hj fun k k1 k2 => by
     simp only [comb_sub, det3_comb]
-    exact (h k (hinj _ _ v1) (hinj _ _ v2)).imp (mul_pos hD) fun h => ⟨by rw [h.1, mul_zero], mul_pos hD h.2⟩
+    exact (h k k1 k2).imp (mul_pos hD) fun h => ⟨by rw [h.1, mul_zero], mul_pos hD h.2⟩
   have P := H.toPentagon
   have ts := mul_pos P.t0 H.s0
   have rs := mul_pos H.r0 H.s0
@@ -212,9 +210,9 @@ theorem of_slides {q : Fin 3 → Fin 3 → ℝ} {t r s w : ℝ} {p : Fin 3 → �
   have b0 : 0 < q 1 0 := (mul_pos_iff_of_pos_left P.t0).1 (by linarith [P.E0, H.a1])
   have hQ : 0 < q 1 0 + r * q 1 1 := add_pos b0 ra
   refine isLocallyRupert_of_tilt (a := comb p (cs q 0)) (b := comb p (cs q 1)) (c := comb p (cs q 3)) (d := comb p (cs q 2)) (e := comb p (cs q 4))
-    (u := comb p ![1, t, 0]) (w := comb p ![0, 0, 1]) (σ := 1) (hm 0) (hm 1) (hm 3) (hm 2) (hm 4) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    (u := comb p ![1, t, 0]) (w := comb p ![0, 0, 1]) (σ := 1) (hm 0 (by decide)) (hm 1 (by decide)) (hm 3 (by decide)) (hm 2 (by decide)) (hm 4 (by decide)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   · simp only [List.forall_mem_cons]
-    exact ⟨side 0 1 P.side01, side 1 3 P.side13, side 3 2 P.side32, side 2 4 P.side24, side 4 0 P.side40, by simp⟩
+    exact ⟨side 0 1 (by decide) (by decide) P.side01, side 1 3 (by decide) (by decide) P.side13, side 3 2 (by decide) (by decide) P.side32, side 2 4 (by decide) (by decide) P.side24, side 4 0 (by decide) (by decide) P.side40, by simp⟩
   all_goals simp only [comb_sub, det3_comb, hp.inner, hp.height, one_mul]
   · exact mul_pos hD (lt_of_lt_of_eq (mul_pos P.z' P.t1) (by vals; ring))
   · exact lt_of_lt_of_eq (mul_pos ts r') (by vals; ring)
@@ -234,16 +232,14 @@ theorem of_slides {q : Fin 3 → Fin 3 → ℝ} {t r s w : ℝ} {p : Fin 3 → �
 
 /-- **Two sides slide**, for all bases, and with a shift. -/
 theorem of_slides' {q : Fin 3 → Fin 3 → ℝ} {t r s w : ℝ} {p : Fin 3 → ℝ³} (a : ℝ³) (H : Slides q t r s w) (hp : Perp p (t * s) (r * s) w) :
-    IsLocallyRupert (Finset.univ.image fun i => a + comb p (cs q i)) := by
-  have h : IsLocallyRupert (Finset.univ.image fun i => comb p (cs q i)) := by
-    rcases lt_or_gt_of_ne (hp.det_ne (mul_pos H.t0 H.s0) (mul_pos H.r0 H.s0) H.w0) with hD | hD
-    · refine of_neg ?_
-      have := of_slides H hp.neg (by rw [det_neg]; linarith)
-      convert this using 3 with i
-      simp only [comb]; module
-    · exact of_slides H hp hD
-  have h1 := isLocallyRupert_image_add a _ h
-  rwa [Finset.image_image] at h1
+    Opens fun i => a + comb p (cs q i) := by
+  refine Opens.add ?_ a
+  rcases lt_or_gt_of_ne (hp.det_ne (mul_pos H.t0 H.s0) (mul_pos H.r0 H.s0) H.w0) with hD | hD
+  · refine Opens.of_neg ?_
+    have := of_slides H hp.neg (by rw [det_neg]; linarith)
+    convert this using 2 with i
+    simp only [comb]; module
+  · exact of_slides H hp hD
 
 /-- The seven points in the coordinates. -/
 theorem points {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} (hq : Coordinates x q) : ∀ i, x 6 + comb (fun l => ![x 0, x 1, x 2] l - x 6) (cs q i) = x i := by
@@ -260,16 +256,25 @@ theorem points {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} (hq : Coordin
   · exact add_eq_of_eq_sub' h2.symm
   · simp [comb, cs6]
 
-theorem _root_.MinimalityExtra.twoSidesSlideNextToARightAngledTip : TwoSidesSlideNextToARightAngledTip := by
-  intro x q t r C E hq h01 h02 h12 h2 r0 r1 t0 h1 e hC hE ⟨y0, y1, z0, z1, c, e', s01, s13, s32, s24, s40⟩ ⟨a0, a1, hh, hl, hm⟩ two three
-  subst hC hE
+/-- **Two sides slide**, for the seven points. -/
+theorem opens_of_pentagon {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t r : ℝ} (hq : Coordinates x q) (h01 : ⟪x 0 - x 6, x 1 - x 6⟫ = 0) (h02 : ⟪x 0 - x 6, x 2 - x 6⟫ = 0) (h12 : ⟪x 1 - x 6, x 2 - x 6⟫ = 0) (h2 : x 2 ≠ x 6)
+    (r0 : 0 < r) (r1 : r < 1) (h1 : x 1 ≠ x 6) (e : t * ‖x 1 - x 6‖ ^ 2 = r * ‖x 0 - x 6‖ ^ 2) (I : Pentagon q t) (a0 : 0 < q 0 0) (a1 : 0 < q 1 1) (hh : 1 ≤ q 0 0 + q 0 1) (hl : 1 ≤ q 1 1 + q 1 0) (hm : 1 ≤ q 1 0 + q 1 2)
+    (two : ‖x 2 - x 6‖ ^ 2 * (1 - q 1 2) * (q 1 0 + r * (q 1 1 + q 1 2 - 1)) < ‖x 1 - x 6‖ ^ 2 * (t * q 1 0 - q 1 1) * q 1 0)
+    (three : ‖x 1 - x 6‖ ^ 2 * (q 0 0 + q 0 1 - 1) * (q 1 0 + r * q 1 1) * ((q 0 1 - t * q 0 0) * (1 - q 1 2) + (t * q 1 0 - q 1 1) * (1 - q 0 2)) <
+      (1 - r) * (1 - q 0 2) * (‖x 1 - x 6‖ ^ 2 * (t * q 1 0 - q 1 1) * (q 0 1 * q 1 0 - q 0 0 * q 1 1) +
+        ‖x 2 - x 6‖ ^ 2 * (1 - q 1 2) * ((1 - q 1 2) * (q 0 0 + r * q 0 1) - (1 - q 0 2) * (q 1 0 + r * q 1 1)))) : Opens x := by
   have W1 : 0 < ‖x 1 - x 6‖ ^ 2 := pow_pos (norm_pos_iff.2 (sub_ne_zero.2 h1)) 2
   have k1 : r * (‖x 1 - x 6‖ ^ 2 / r) = ‖x 1 - x 6‖ ^ 2 := mul_div_cancel₀ _ r0.ne'
   have k0 : t * (‖x 1 - x 6‖ ^ 2 / r) = ‖x 0 - x 6‖ ^ 2 := by rw [← mul_div_assoc, e, mul_div_cancel_left₀ _ r0.ne']
   have H : Slides q t r (‖x 1 - x 6‖ ^ 2 / r) (‖x 2 - x 6‖ ^ 2) :=
-    ⟨⟨t0, y0, y1, z0, z1, c, e', s01, s13, s32, s24, s40⟩, r0, r1, div_pos W1 r0, pow_pos (norm_pos_iff.2 (sub_ne_zero.2 h2)) 2, a0, a1, by linarith, by linarith, by linarith, by rw [k1]; exact two, by rw [k1]; exact three⟩
+    ⟨I, r0, r1, div_pos W1 r0, pow_pos (norm_pos_iff.2 (sub_ne_zero.2 h2)) 2, a0, a1, by linarith, by linarith, by linarith, by rw [k1]; exact two, by rw [k1]; exact three⟩
   have := of_slides' (p := fun l => ![x 0, x 1, x 2] l - x 6) (x 6) H ⟨(real_inner_self_eq_norm_sq _).trans k0.symm, (real_inner_self_eq_norm_sq _).trans k1.symm, real_inner_self_eq_norm_sq _, h01, h02, h12⟩
   simpa only [points hq] using this
+
+theorem _root_.MinimalityExtra.twoSidesSlideNextToARightAngledTip : TwoSidesSlideNextToARightAngledTip := by
+  intro x q t r C E hq h01 h02 h12 h2 r0 r1 t0 h1 e hC hE ⟨y0, y1, z0, z1, c, e', s01, s13, s32, s24, s40⟩ ⟨a0, a1, hh, hl, hm⟩ two three
+  subst hC hE
+  exact (opens_of_pentagon hq h01 h02 h12 h2 r0 r1 h1 e ⟨t0, y0, y1, z0, z1, c, e', s01, s13, s32, s24, s40⟩ a0 a1 hh hl hm two three).self
 
 /-! ## Solids of the type of the Septopert -/
 
@@ -333,11 +338,12 @@ theorem inside {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {τ f g : Fin
 /-- Three different indices are a permutation of `0, 1, 2`. -/
 theorem exists_perm : ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k → ∃ e : Equiv.Perm (Fin 3), e 0 = i ∧ e 1 = j ∧ e 2 = k := by decide
 
-theorem _root_.MinimalityExtra.sixTestsForRightAnglesAtTheTip : SixTestsForRightAnglesAtTheTip := by
-  intro x q h hq hp hperp i j k hij hjk hik W t r C E hW r0 r1 ht hC hE c e two three
+theorem _root_.MinimalityExtra.sixTestsWithAnotherTip : SixTestsWithAnotherTip := by
+  intro x q h hq hp hperp i j k hij hjk hik W t r C E hW r0 r1 ht hC hE c e two three V hV hV'
+  refine Opens.between (x := x) ?_ hV hV'
   by_contra hN
   obtain ⟨τ, f, g, H⟩ := exists_solid h hq
-  have key := six (C := fun x q => (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+  have key := six_of (N := fun x => ¬ Opens x) not_swap' not_cycle' (C := fun x q => (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
       ⟪x 0 - x 6, x 1 - x 6⟫ = 0 → ⟪x 0 - x 6, x 2 - x 6⟫ = 0 → ⟪x 1 - x 6, x 2 - x 6⟫ = 0 → t = r * ‖x 0 - x 6‖ ^ 2 / ‖x 1 - x 6‖ ^ 2 → C = q 0 1 - t * q 0 0 → E = t * q 1 0 - q 1 1 →
       1 - q 0 2 < C → t * (1 - q 1 2) < E →
       ‖x 2 - x 6‖ ^ 2 * (1 - q 1 2) * (q 1 0 + r * (q 1 1 + q 1 2 - 1)) < ‖x 1 - x 6‖ ^ 2 * E * q 1 0 →
@@ -349,14 +355,13 @@ theorem _root_.MinimalityExtra.sixTestsForRightAnglesAtTheTip : SixTestsForRight
       have n (i : Fin 7) (hi : i ≠ 6) : 0 < ‖x i - x 6‖ := norm_pos_iff.2 (sub_ne_zero.2 (inj.ne hi))
       have t0 : 0 < t := by rw [ht]; exact div_pos (mul_pos r0 (pow_pos (n 0 (by decide)) 2)) (pow_pos (n 1 (by decide)) 2)
       have I := inside H P t0 (hC ▸ c) (hE ▸ e)
-      have g0 := H.coordinates P hN
-      have g1 := H.swap.coordinates P.swap (not_swap hN)
-      have g2 := H.swap.one (not_swap hN)
+      have g0 := H.coordinates' P h01.le h02.le h12.le hN
+      have g1 := H.swap.coordinates' P.swap ((real_inner_comm _ _).trans h01).le h12.le h02.le (not_swap' hN)
+      have g2 := H.swap.one' (not_swap' hN)
       simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at g1 g2
-      refine hN (twoSidesSlideNextToARightAngledTip x q t r C E hq h01 h02 h12 (inj.ne (by decide)) r0 r1 t0 (inj.ne (by decide)) ?_ hC hE ?_ ⟨H.pos.1.1, H.pos.2.1.2.1, g0, g1, g2.le⟩ two three)
-      · rw [ht, div_mul_cancel₀ _ (pow_pos (n 1 (by decide)) 2).ne']
-      · subst hC hE
-        exact ⟨I.y0, I.y1, I.z0, I.z1, I.C, I.E, I.s01, I.s13, I.s32, I.s24, I.s40⟩)
+      subst hC hE
+      refine hN (opens_of_pentagon hq h01 h02 h12 (inj.ne (by decide)) r0 r1 (inj.ne (by decide)) ?_ I H.pos.1.1 H.pos.2.1.2.1 g0 g1 g2.le two three)
+      rw [ht, div_mul_cancel₀ _ (pow_pos (n 1 (by decide)) 2).ne'])
     H (H.positive hp) hN i j k hij hjk hik
   have hq' : ∀ l, ![x 3, x 4, x 5] l - x 6 = q l i • (![x 0, x 1, x 2] i - x 6) + q l j • (![x 0, x 1, x 2] j - x 6) + q l k • (![x 0, x 1, x 2] k - x 6) := fun l => by
     obtain ⟨σ, rfl, rfl, rfl⟩ := exists_perm i j k hij hjk hik
@@ -366,6 +371,9 @@ theorem _root_.MinimalityExtra.sixTestsForRightAnglesAtTheTip : SixTestsForRight
   rw [Fin.sum_univ_three]
   fin_cases l
   exacts [hq' i, hq' j, hq' k]
+
+theorem _root_.MinimalityExtra.sixTestsForRightAnglesAtTheTip : SixTestsForRightAnglesAtTheTip := fun x q h hq hp hperp i j k hij hjk hik W t r C E hW r0 r1 ht hC hE c e two three =>
+  sixTestsWithAnotherTip x q h hq hp hperp i j k hij hjk hik W t r C E hW r0 r1 ht hC hE c e two three _ (image_between x).1 (image_between x).2
 
 /-- The coordinates of the solids with a symmetry of order 3. -/
 def sym (z x : ℝ) : Fin 3 → Fin 3 → ℝ := ![![z, x, x], ![x, z, x], ![x, x, z]]
@@ -622,7 +630,7 @@ theorem of_order (a : ℝ³) {p : Fin 3 → ℝ³} {d : Fin 3 → ℝ} (hp : ∀
     · rw [rs]
       linear_combination mul_lt_mul_of_pos_right t2 (R 1) - (⟪p 1, p 1⟫ + ⟪p 2, p 2⟫) * e 1
   rw [solid_eq]
-  exact of_slides' a H ⟨ts.symm, rs.symm, rfl, h 0 1 (by decide), h 0 2 (by decide), h 1 2 (by decide)⟩
+  exact (of_slides' a H ⟨ts.symm, rs.symm, rfl, h 0 1 (by decide), h 0 2 (by decide), h 1 2 (by decide)⟩).self
 
 theorem _root_.MinimalityExtra.pointsOnThreeDiagonalsOfABoxAreLocallyRupert : PointsOnThreeDiagonalsOfABoxAreLocallyRupert := by
   intro a p d hp h hd
