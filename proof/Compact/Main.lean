@@ -54,7 +54,9 @@ theorem handled_of_fits (hS : S.Reduces G) (hV : Acts G V) {T : List Region} (H 
   obtain ⟨g, hg, k, hk, p, q, -, hd, c, hc, x, y, z, hx, hy, hz, hcell, hf, -, hQ⟩ := exists_pose hS hV homogeneous_le hn hR h
   exact ⟨g, hg, k, hk, p, q, _, _, hd, hcell, H c hc p q x y z (inBox_symmetry_root hS hd hx hy hz) ⟨hd, hcell⟩ hf, hQ⟩
 
-theorem not_isRupert_of_covered [Fintype J] [Nonempty J] (hS : S.Reduces G) (hV : Acts G V) {T : List Region} (hT : ∀ R ∈ T, RegionOK V R S)
+/-- A solid isn't Rupert if no pose in the regions is a passage. This is weaker than `RegionOK`: other fits with contact are allowed. -/
+theorem not_isRupert_of_noPassage [Fintype J] [Nonempty J] (hS : S.Reduces G) (hV : Acts G V) {T : List Region}
+    (hT : ∀ R ∈ T, ∀ (p q : ℝ) (w : Fin 3 → ℝ), S.View p q → Cell S.rad S.walls ![1, p, q] 1 w → InRegion R p q w → ¬ Passage V ![1, p, q] 1 w)
     (H : ∀ c < S.charts, Covered V S T c S.root) : ¬ IsRupert (verts V) := by
   rintro ⟨I, hI, o, O, hO, h⟩
   have h2 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp (Matrix.mem_specialOrthogonalGroup_iff.mp hO).1
@@ -62,7 +64,11 @@ theorem not_isRupert_of_covered [Fintype J] [Nonempty J] (hS : S.Reduces G) (hV 
     exists_pose hS hV homogeneous_lt (view_ne_zero hO) (relative_mem hI hO) (insideM_of_rupert h2 h)
   rcases H c hc p q x y z (inBox_symmetry_root hS hd hx hy hz) ⟨hd, hcell⟩ (Passage.fits hpass) with h0 | ⟨h1, R, hR, hin⟩
   · rw [h0] at hpass; exact not_passage_identity _ _ hpass
-  · rw [h1] at hcell hpass; exact (hT R hR p q _ hd hcell hin).not_passage hpass
+  · rw [h1] at hcell hpass; exact hT R hR p q _ hd hcell hin hpass
+
+theorem not_isRupert_of_covered [Fintype J] [Nonempty J] (hS : S.Reduces G) (hV : Acts G V) {T : List Region} (hT : ∀ R ∈ T, RegionOK V R S)
+    (H : ∀ c < S.charts, Covered V S T c S.root) : ¬ IsRupert (verts V) :=
+  not_isRupert_of_noPassage hS hV (fun R hR p q w hd hc hin => (hT R hR p q w hd hc hin).not_passage) H
 
 end
 

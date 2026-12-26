@@ -299,6 +299,16 @@ static bool HasIcosahedralFlips(const Solid &solid) {
       34, 69, 69, 69, 69, 69, 69, 69, 69, 69};
 }
 
+// The rotations of the cube: `Symmetry.cube`.
+static bool HasCubeRotations(const Solid &solid) {
+  return solid.cell_axes == std::vector<Int3>{
+      {1, 1, 1}, {-1, 1, 1}, {1, -1, 1}, {1, 1, -1},
+      {70, 0, 0}, {0, 70, 0}, {0, 0, 70}} &&
+    solid.cell_bounds == std::vector<int64_t>{1, 1, 1, 1, 29, 29, 29} &&
+    solid.cell_reflections.empty() &&
+    solid.view_domain == std::vector<Int3>{{0, 0, 1}, {0, 1, -1}};
+}
+
 // The rotations around the z axis by multiples of 72 degrees: `Symmetry.c5`.
 static bool IsFivefold(const Solid &solid) {
   return solid.cell_axes == std::vector<Int3>{{0, 0, 40}} &&
@@ -321,6 +331,7 @@ static std::string SymmetryName(const Solid &solid,
     return std::format("(.c5 {})", view_chart);
   }
   if (!solid.view_domain.empty()) {
+    if (HasCubeRotations(solid)) return ".cube";
     CHECK(HasIcosahedralRotations(solid)) << UNDEFINED;
     if (solid.cell_reflections.empty()) return ".icosa";
     CHECK(HasIcosahedralFlips(solid)) << UNDEFINED;
