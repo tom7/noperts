@@ -55,6 +55,11 @@ class LeafSearch {
   bool Test(const Witness &witness);
   void Consider(const Witness &witness, Best *best) const;
 
+  // For a box that can't be split, takes the time to try more: it removes the
+  // vertices one by one so that the margin stays as large as possible, and
+  // tries many scales.
+  std::optional<Witness> TryHard(bool with_multipliers);
+
   // Tries increasing scales.
   void RoundSimply(const LeafSolution &solution, Best *best);
   // Removes one vertex after the other, and looks for the least scale of each

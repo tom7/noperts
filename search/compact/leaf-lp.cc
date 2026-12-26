@@ -188,10 +188,21 @@ void LeafLP::FindRelevant() {
   if (num_vertices <= FEW_VERTICES) return;
   if (num_vertices > MANY_VERTICES) {
     FindPromising();
-    return;
+  } else {
+    FindShadowCorners();
   }
+}
 
-  // The corners of a shadow of the inner solid, for some corner of the box.
+bool LeafLP::UseAllShadowCorners() {
+  if (num_vertices <= MANY_VERTICES) return false;
+  const VertexSet before = relevant;
+  FindShadowCorners();
+  relevant |= before;
+  return relevant != before;
+}
+
+// The corners of a shadow of the inner solid, for some corner of the box.
+void LeafLP::FindShadowCorners() {
   relevant = 0;
   std::vector<Vec3> rotated(num_vertices);
   for (int r = 0; r < num_corners / NUM_VIEW_CORNERS; r++) {

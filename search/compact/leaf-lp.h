@@ -60,8 +60,11 @@ class LeafLP {
   // Some inequality of the cell is violated somewhere in the current box.
   bool HasMultipliers() const { return num_multipliers > 0; }
 
-  // Use all lists of vertices, until the next box.
+  // Until the next box, these use all lists of vertices, and all inner vertices
+  // that are corners of a shadow (instead of the promising ones). The second one
+  // returns false if that changes nothing.
   void UseAllLists();
+  bool UseAllShadowCorners();
 
   // Only allow vectors whose coordinates are at most this, until the next box.
   // (Typical ones are about 0.1.) The part of a vector that is parallel to the
@@ -98,6 +101,7 @@ class LeafLP {
   enum Outcome { OPTIMAL, GAVE_UP, FAILED };
 
   void FindRelevant();
+  void FindShadowCorners();
   // For solids with many vertices: the vertices that matter most at the
   // corners of the box.
   void FindPromising();
