@@ -128,6 +128,12 @@ static std::string SolidText(const Options &options, const Solid &solid) {
       options.name, body);
 }
 
+// The `Symmetry` in Lean.
+static std::string SymmetryName(const Solid &solid) {
+  if (solid.num_view_charts == 3) return ".none";
+  return solid.num_rotation_charts == 1 ? ".td" : ".s3";
+}
+
 // Collects the theorems about the parts, and puts them into files.
 struct Writer {
   const Options &options;
@@ -148,15 +154,21 @@ struct Writer {
       std::format("{}_{}", root.view_chart, root.rotation_chart);
   }
 
+  // The root box in Lean.
+  std::string Root() const {
+    return solid.num_rotation_charts == 1 ? "Symmetry.td.root" : "root";
+  }
+
   // The statement that a box is covered.
   std::string Covered(std::string_view view_chart,
                       std::string_view rotation_chart,
                       std::string_view box) const {
     return solid.num_view_charts == 1 ?
-      std::format("Covered {}.vert true regions {} {}",
-                  options.solid, rotation_chart, box) :
-      std::format("Covered ({}.chart {}).vert false regions {} {}",
-                  options.solid, view_chart, rotation_chart, box);
+      std::format("Covered {}.vert {} regions {} {}",
+                  options.solid, SymmetryName(solid), rotation_chart, box) :
+      std::format("Covered ({}.chart {}).vert {} regions {} {}",
+                  options.solid, view_chart, SymmetryName(solid),
+                  rotation_chart, box);
   }
 
   void AddPart(const std::string &theorem, const std::string &statement,
@@ -218,12 +230,15 @@ static std::string CertText(const Options &options, const Solid &solid,
     body += std::format(
         "theorem {} : {} :=\n{}\n\n", covers.back(),
         writer->Covered(std::format("{}", root.view_chart),
-                        std::format("{}", root.rotation_chart), "root"),
+                        std::format("{}", root.rotation_chart), writer->Root()),
         proof);
   }
 
   body += "/-- **All root boxes are covered.** -/\n";
-  if (solid.num_view_charts == 1) {
+  if (roots.size() == 1) {
+    body += std::format("theorem covered : {} :=\n  {}\n",
+                        writer->Covered("0", "0", writer->Root()), covers[0]);
+  } else if (solid.num_view_charts == 1) {
     body += std::format("theorem covered : ∀ c < 4, {} := by\n"
                         "  intro c hc\n"
                         "  interval_cases c\n",
@@ -234,7 +249,9 @@ static std::string CertText(const Options &options, const Solid &solid,
                         "  interval_cases i <;> interval_cases c\n",
                         writer->Covered("i", "c", "root"));
   }
-  body += std::format("  exacts [{}]\n", Join(covers));
+  if (roots.size() > 1) {
+    body += std::format("  exacts [{}]\n", Join(covers));
+  }
 
   std::vector<std::string> imports;
   for (int i = 0; i < (int)writer->files.size(); i++) {
@@ -324,8 +341,6 @@ int main(int argc, char **argv) {
 
   const Solid solid = ReadSolid(files[0]);
   CHECK(solid.inflate == 0) << "proof/Compact needs exact vertices.";
-  CHECK(!solid.SparseMultipliers()) << "proof/Compact knows only the "
-    "symmetry S3.";
 
   // In the order of Lean's theorem.
   std::map<std::pair<int, int>, RootTree> by_chart;

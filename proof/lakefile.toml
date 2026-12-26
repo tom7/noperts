@@ -93,6 +93,16 @@ globs = ["Compact.+"]
 name = "CompactSeptopert"
 globs = ["CompactSeptopert.+"]
 
+# Optional, and not in the default targets: the compact kernel-checked proof that a solid with ten vertices and the symmetries of the tetrahedron is a nopert.
+[[lean_lib]]
+name = "CompactTetOct"
+globs = ["CompactTetOct.+"]
+
+# Optional, and not in the default targets: the compact cover of the triakis tetrahedron.
+[[lean_lib]]
+name = "CompactTriakis"
+globs = ["CompactTriakis.+"]
+
 [[lean_lib]]
 name = "ProofOfMainTheorem"
 globs = ["ProofOfMainTheorem"]

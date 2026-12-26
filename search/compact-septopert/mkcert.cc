@@ -68,7 +68,7 @@ int main(int argc, char **argv) {
           std::string_view::npos) << "Chart " << chart << " has no hex number";
 
     Print("/-- Chart {}. -/\n"
-          "theorem check_{} : check septopert true regions {} root 48\n"
+          "theorem check_{} : check septopert .s3 regions {} root 48\n"
           "    {} = true := by\n"
           "  decide +kernel\n\n", chart, chart, chart, tree);
   }

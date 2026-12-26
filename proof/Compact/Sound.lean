@@ -23,13 +23,6 @@ set_option exponentiation.threshold 100000
 
 namespace Kernel
 
-theorem zn_cast (x : ℤ) : ((zn x : ℕ) : ZMod M1) = (x : ZMod M1) := by
-  cases x with
-  | ofNat n => simp [zn]
-  | negSucc n =>
-    show ((N1 * (n + 1) : ℕ) : ZMod M1) = _
-    rw [Nat.cast_mul, N1_cast, Int.cast_negSucc]; push_cast; ring
-
 theorem viewRow_spec {n1 n2 : ℕ} {pv qv : ℕ → ℤ} (h1 : (n1 : ZMod M1) = P4 pv) (h2 : (n2 : ZMod M1) = P4 qv) (bp : ∀ v < 4, |pv v| ≤ 16384) (bq : ∀ v < 4, |qv v| ≤ 16384)
     {x : ℤ × ℤ × ℤ} (b0 : |x.1| ≤ 2 ^ 20) (b1 : |x.2.1| ≤ 2 ^ 20) (b2 : |x.2.2| ≤ 2 ^ 20) (h : viewRow n1 n2 x = true) :
     ∀ v < 4, 0 ≤ x.1 * 16384 + x.2.1 * pv v + x.2.2 * qv v := by
@@ -72,7 +65,7 @@ theorem rotRow_spec {b : Box} {r : ℤ × ℤ × ℤ × ℤ} (hB : 0 ≤ r.2.2.2
 end Kernel
 
 section
-variable {J : Type*} {V : J → Fin 3 → ℝ} {sym : Bool} {b : Box}
+variable {J : Type*} {V : J → Fin 3 → ℝ} {S : Symmetry} {b : Box}
 
 /-- The numbers of the region are small enough for the test. -/
 def Region.Small (R : Region) : Prop := (∀ x ∈ R.view, |x.1| ≤ 2 ^ 20 ∧ |x.2.1| ≤ 2 ^ 20 ∧ |x.2.2| ≤ 2 ^ 20) ∧ ∀ x ∈ R.rot, 0 ≤ x.2.2.2
@@ -84,7 +77,7 @@ theorem Region.small_of_test {R : Region} (h : smallRegion R = true) : R.Small :
     rw [Int.abs_eq_natAbs]; exact_mod_cast Nat.le_of_ble_eq_true h
   exact ⟨fun x hx => ⟨t (h.1 x hx).1, t (h.1 x hx).2.1, t (h.1 x hx).2.2⟩, h.2⟩
 
-theorem inRegion_sound {R : Region} (hR : R.Small) (o : b.Ordered) (h : inRegion sym R b = true) {p q x y z : ℝ} (hb : InBox b p q x y z)
+theorem inRegion_sound {sym : Bool} {R : Region} (hR : R.Small) (o : b.Ordered) (h : inRegion sym R b = true) {p q x y z : ℝ} (hb : InBox b p q x y z)
     (hs : sym = true → q ≤ p) : InRegion R p q (uv 0 1 x y z) := by
   unfold inRegion at h
   rw [Bool.and_eq_true] at h
@@ -104,7 +97,7 @@ theorem inRegion_sound {R : Region} (hR : R.Small) (o : b.Ordered) (h : inRegion
     linarith
   · exact rotRow_spec (hR.2 r hx) (List.all_eq_true.mp hr r hx) hb.x0 hb.x1 hb.y0 hb.y1 hb.z0 hb.z1
 
-theorem handled_sound {T : List Region} {c : ℕ} (hT : ∀ R ∈ T, R.Small) (i : ℕ) (o : b.Ordered) (h : handled sym T c i b = true) : Covered V sym T c b := by
+theorem handled_sound {T : List Region} {c : ℕ} (hT : ∀ R ∈ T, R.Small) (i : ℕ) (o : b.Ordered) (h : handled S T c i b = true) : Covered V S T c b := by
   unfold handled at h
   split at h
   · intro p q x y z hb hd _
@@ -112,7 +105,7 @@ theorem handled_sound {T : List Region} {c : ℕ} (hT : ∀ R ∈ T, R.Small) (i
     induction T generalizing i with
     | nil => exact absurd h (by simp)
     | cons R T ih => match i with
-      | 0 => exact ⟨R, List.mem_cons_self, inRegion_sound (hT R List.mem_cons_self) o h hb fun hs => (hd hs).1⟩
+      | 0 => exact ⟨R, List.mem_cons_self, inRegion_sound (hT R List.mem_cons_self) o h hb hd.1⟩
       | i + 1 =>
         obtain ⟨R', h1, h2⟩ := ih (fun R hR => hT R (List.mem_cons_of_mem _ hR)) i h
         exact ⟨R', List.mem_cons_of_mem _ h1, h2⟩
@@ -146,34 +139,32 @@ theorem InBox.lo_or_hi {p q x y z : ℝ} (h : InBox b p q x y z) (i : ℕ) : InB
   · exact (le_total (16384 * (z + 1)) (mid b.z0 b.z1 : ℕ)).imp (fun hl => { h with z1 := hl }) fun hl => { h with z0 := hl }
 
 /-- **A box is covered if its two halves are.** The axes 0 to 4 are `p`, `q`, `x`, `y`, `z`. -/
-theorem Covered.split {T : List Region} {c : ℕ} (i : ℕ) (h0 : Covered V sym T c (b.lo i)) (h1 : Covered V sym T c (b.hi i)) : Covered V sym T c b :=
+theorem Covered.split {T : List Region} {c : ℕ} (i : ℕ) (h0 : Covered V S T c (b.lo i)) (h1 : Covered V S T c (b.hi i)) : Covered V S T c b :=
   fun p q x y z hb => (hb.lo_or_hi i).elim (h0 p q x y z) (h1 p q x y z)
 
 end
 
 section
-variable {P : Solid} {sym : Bool} {T : List Region} {c : ℕ}
+variable {P : Solid} {S : Symmetry} {T : List Region} {c : ℕ}
 
 /-- What `run` proves. -/
-def RunOK (P : Solid) (sym : Bool) (T : List Region) (c : ℕ) (rec : ℕ → (ℕ → Bool) → Box → Bool) : Prop :=
-  ∀ D k b, b.Ordered → rec D k b = true → (∃ D', k D' = true) ∧ Covered P.vert sym T c b
+def RunOK (P : Solid) (S : Symmetry) (T : List Region) (c : ℕ) (rec : ℕ → (ℕ → Bool) → Box → Bool) : Prop :=
+  ∀ D k b, b.Ordered → rec D k b = true → (∃ D', k D' = true) ∧ Covered P.vert S T c b
 
-theorem node_sound (hc : c < 4) (hT : ∀ R ∈ T, R.Small) {rec : ℕ → (ℕ → Bool) → Box → Bool} (ih : RunOK P sym T c rec) : RunOK P sym T c (node P sym T c rec) := by
+theorem node_sound (hc : c < 4) (hT : ∀ R ∈ T, R.Small) {rec : ℕ → (ℕ → Bool) → Box → Bool} (ih : RunOK P S T c rec) : RunOK P S T c (node P S T c rec) := by
   intro D k b o h
   unfold node at h
   split at h
-  · obtain ⟨h1, pv, qv, hH, h2⟩ := leafA_spec hc o h
+  · obtain ⟨h1, pv, qv, hH, h2⟩ := leafA_spec S.walls hc o h
     exact ⟨h1, (leafGap_of_leafOK hc hH h2).covered T⟩
-  · rw [Bool.and_eq_true] at h
-    obtain ⟨rfl, h⟩ := h
-    obtain ⟨h1, pv, qv, hH, h2⟩ := leafB_spec hc o h
+  · obtain ⟨h1, pv, qv, hH, h2⟩ := leafB_spec hc o h
     exact ⟨h1, (leafGap_of_leafOK hc hH h2).covered T⟩
   · split at h
     · -- `p ≤ q`
       simp only [Bool.and_eq_true] at h
       refine ⟨⟨_, h.2⟩, fun p q x y z hb hd => ?_⟩
       exfalso
-      have e0 := (hd h.1.1).1
+      have e0 := hd.1 h.1.1
       have e1 : b.p1 ≤ b.q0 := Nat.le_of_ble_eq_true h.1.2.1
       have e2 : b.q0 + 1 ≤ 32768 := Nat.le_of_ble_eq_true h.1.2.2
       have e3 : (b.p1 : ℝ) ≤ b.q0 := by exact_mod_cast e1
@@ -186,12 +177,12 @@ theorem node_sound (hc : c < 4) (hT : ∀ R ∈ T, R.Small) {rec : ℕ → (ℕ 
     obtain ⟨hk, g2⟩ := ih _ _ _ (o.hi _) h2
     exact ⟨hk, g1.split _ g2⟩
 
-theorem run_sound (hc : c < 4) (hT : ∀ R ∈ T, R.Small) : ∀ fuel, RunOK P sym T c (run P sym T c fuel)
+theorem run_sound (hc : c < 4) (hT : ∀ R ∈ T, R.Small) : ∀ fuel, RunOK P S T c (run P S T c fuel)
   | 0 => fun _ _ _ _ h => absurd h (by simp [run])
   | n + 1 => node_sound hc hT (run_sound hc hT n)
 
 /-- **The checker is correct.** -/
-theorem check_sound {b : Box} {fuel D : ℕ} (h : check P sym T c b fuel D = true) : Covered P.vert sym T c b := by
+theorem check_sound {b : Box} {fuel D : ℕ} (h : check P S T c b fuel D = true) : Covered P.vert S T c b := by
   unfold check ordered at h
   simp only [Bool.and_eq_true, List.all_eq_true] at h
   obtain ⟨⟨⟨hc, ho⟩, hT⟩, h⟩ := h

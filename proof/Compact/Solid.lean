@@ -7,7 +7,7 @@ public import Mathlib.Tactic.TypeStar
 /-!
 # Solids with integer vertices
 
-A `Solid` is a list of integer points that aren't in a plane; the polyhedron is their convex hull. `Solid.Symmetric` says that all permutations of the coordinates are symmetries.
+A `Solid` is a list of integer points that aren't in a plane; the polyhedron is their convex hull.
 `Solid.cyc` is the same solid with shifted coordinates; solids without symmetries need it for the three view charts (`Solid.chart`).
 -/
 
@@ -49,12 +49,6 @@ def pick : List Pt → Nat → Pt
 
 /-- The number of binary digits for the number of a vertex. -/
 def Solid.bits (P : Solid) : Nat := Nat.succ (Nat.log2 (Nat.sub P.pts.length 1))
-
-/-- All permutations of the coordinates are symmetries. -/
-def Solid.Symmetric (P : Solid) : Prop :=
-  ∀ v ∈ P.pts, ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k → (coord i v, coord j v, coord k v) ∈ P.pts
-
-instance (P : Solid) : Decidable P.Symmetric := by unfold Solid.Symmetric; infer_instance
 
 /-- The point with shifted coordinates. -/
 def cyc (v : Pt) : Pt := (v.2.1, v.2.2, v.1)

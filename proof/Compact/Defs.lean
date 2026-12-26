@@ -83,29 +83,6 @@ theorem good_of_scale {c k : ℝ} (hc : c ≠ 0) (hk : k ≠ 0) (h : Good V (c �
 
 end
 
-/-! ### The cell, for solids with all permutations of the coordinates as symmetries -/
-
-/-- The normals of the three mirrors. -/
-def mir : Fin 3 → Fin 3 → ℝ := ![![0, 1, -1], ![-1, 0, 1], ![1, -1, 0]]
-
-/-- The cell of relative rotations at the view `n`: no other representative of the pose has a larger trace. -/
-structure Cell (n : Fin 3 → ℝ) (q₀ : ℝ) (u : Fin 3 → ℝ) : Prop where
-  sum : |u 0 + u 1 + u 2| ≤ |q₀|
-  mirror : ∀ i, (q₀ * (n ⬝ᵥ mir i) + u ⬝ᵥ (mir i ⨯₃ n)) ^ 2 ≤ 2 * q₀ ^ 2 * (n ⬝ᵥ n)
-
-theorem Cell.scale {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ} (h : Cell n q₀ u) {c k : ℝ} (hk : 0 ≤ k) : Cell (c • n) (k * q₀) (k • u) := by
-  refine ⟨?_, fun i => ?_⟩
-  · have := mul_le_mul_of_nonneg_left h.sum hk
-    rw [abs_mul, abs_of_nonneg hk]
-    refine le_of_eq_of_le ?_ this
-    rw [← abs_of_nonneg hk, ← abs_mul, abs_of_nonneg hk]; simp only [Pi.smul_apply, smul_eq_mul]; congr 1; ring
-  · have := mul_le_mul_of_nonneg_left (h.mirror i) (sq_nonneg (c * k))
-    simp only [smul_dotProduct, dotProduct_smul, map_smul, smul_eq_mul]
-    refine le_of_eq_of_le ?_ (this.trans_eq ?_) <;> ring
-
-/-- The poses that a cover treats. The view is `(1, p, q)` with `p` and `q` in `[-1, 1]`. If the symmetries are used (`sym`), then also `q ≤ p`, and the rotation is in the cell. -/
-def InDomain (sym : Bool) (p q q₀ : ℝ) (u : Fin 3 → ℝ) : Prop := sym = true → q ≤ p ∧ Cell ![1, p, q] q₀ u
-
 /-! ### The charts for the quaternion
 
 One coordinate of `(t, u)` is the large one, `e`: in chart 0 it is `t`, in chart `i + 1` it is `u i`. The others are `x`, `y`, `z`; in chart `i + 1` the one at the place `i` is `t`. -/

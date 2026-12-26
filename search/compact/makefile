@@ -1,6 +1,6 @@
 # The search for compact certificates, for any solid. See README.md.
 
-default : search.exe verify.exe stats.exe write-lean.exe tests
+default : search.exe verify.exe stats.exe write-lean.exe chart-verify.exe tests
 
 all : default
 
@@ -56,6 +56,11 @@ write-lean.exe : write-lean.o tree-parts.o $(EXACT_OBJECTS) $(CC_LIB_OBJECTS)
 
 # Shares nothing with the search.
 verify.exe : verify.o $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+	@$(CXX) $^ -o $@ $(LFLAGS)
+	@echo -n "!"
+
+# The local charts. This shares nothing with the search either.
+chart-verify.exe : chart-verify.o $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 

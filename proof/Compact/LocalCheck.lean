@@ -18,8 +18,8 @@ monomial in `x` times an integer vector, and `q` is a natural number.
 the sum 0. The conditions are polynomial inequalities on the box:
 
 * the support of the direction `n × c` is at the vertex `j`;
-* `∑ s ^ e c · ((N v_i - D v_j) × n) ≥ l₀ g + l₁ r g`, where `N / D` is the rotation, `g ≥ 0` is the condition of the cell for the mirror `(1, 0, -1)`, and `r` is
-  a power of `x₂`.
+* `∑ s ^ e c · ((N v_i - D v_j) × n) ≥ l₀ g + l₁ r g`, where `N / D` is the rotation, `g ≥ 0` is the condition of the cell for a mirror, and `r` is a power
+  of `x₂`.
 
 **Kernel arithmetic.** On a box write `den x = (lo + hi y) / (1 + y)` with `y ≥ 0`. A polynomial `F(x)` of degree `d` (in each variable), times `(den (1 + y)) ^ d`, is a
 polynomial in `y`; its coefficients are positive multiples of the Bernstein coefficients of `F`. If they are not negative then `F ≥ 0` on the box. To find all
@@ -89,8 +89,8 @@ structure Chart where
   /-- The digits for the inequality have `b + cb` binary digits, those for the supports `bs + cb`, if the numbers in the leaf are at most `2 ^ cb`; those
   for the chamber have `bc`. -/
   (b bs bc : Nat)
-  /-- The multipliers are used. -/
-  mir : Bool
+  /-- The normal of the mirror whose condition is used, if there is one. -/
+  mir : Option Pt
 
 /-- The certificate for a chart. -/
 inductive Tree where
@@ -218,12 +218,11 @@ def val (n0 n1 n2 Q u0 u1 u2 : Int) (S : Nat → Int) (L : List (List Contact)) 
 
 end
 
-/-- `2 a² + b² - z (2 c + z)`. -/
-def gc1 (a b c z : Int) : Int :=
-  Int.sub (Int.add (Int.mul 2 (Int.mul a a)) (Int.mul b b)) (Int.mul z (Int.add (Int.mul 2 c) z))
-/-- The condition of the cell: `2 Q² |n|² - (Q (n·m) + u·(m × n))²` for `m = (1, 0, -1)`. -/
-def gc (n0 n1 n2 Q u0 u1 u2 : Int) : Int :=
-  gc1 (Int.mul Q n1) (Int.mul Q (Int.add n0 n2)) (Int.mul Q (Int.sub n0 n2)) (Int.sub (Int.mul n1 (Int.add u0 u2)) (Int.mul u1 (Int.add n0 n2)))
+def gc1 (Q nn z : Int) : Int := Int.sub (Int.mul 2 (Int.mul (Int.mul Q Q) nn)) (Int.mul z z)
+/-- The condition of the cell for the mirror with the normal `m`: `2 Q² |n|² - (Q (n · m) + u · (m × n))²`. -/
+def gc (m : Pt) (n0 n1 n2 Q u0 u1 u2 : Int) : Int :=
+  gc1 Q (dot n0 n1 n2 n0 n1 n2)
+    (Int.add (Int.mul Q (dot m.1 m.2.1 m.2.2 n0 n1 n2)) (dot u0 u1 u2 (crs m.2.1 m.2.2 n1 n2) (crs m.2.2 m.1 n2 n0) (crs m.1 m.2.1 n0 n1)))
 
 /-! ## The supports -/
 
@@ -292,8 +291,8 @@ def gpart (C : Chart) (x w : V5 Int) (l0 l1 : Nat) (g : Int) : Int :=
 /-- The multipliers, if the chart has any. -/
 def gopt (C : Chart) (x w : V5 Int) (l0 l1 : Nat) : Int :=
   match C.mir with
-  | false => 0
-  | true => gpart C x w l0 l1 (withPose C x w gc)
+  | none => 0
+  | some m => gpart C x w l0 l1 (withPose C x w (gc m))
 
 /-- The left side minus the multipliers. -/
 def ineqN (C : Chart) (l0 l1 : Nat) (L : List (List Contact)) (x w : V5 Int) : Int :=
@@ -328,7 +327,7 @@ def mu (B : V5 Nat) (d : Deg) : Nat :=
 
 /-- With `N`, `U` the sums for the view and the rotation: the bound for the inequality, if the numbers in the leaf are at most 1. -/
 def Kb (P : Solid) (E q N U : Nat) : Nat :=
-  Nat.mul (Nat.mul (Nat.add q U) (Nat.add q U)) (Nat.add (Nat.mul (Nat.mul (Nat.mul 6144 P.m) (Nat.succ E)) N) (Nat.mul 32 (Nat.mul N N)))
+  Nat.mul (Nat.mul (Nat.add q U) (Nat.add q U)) (Nat.add (Nat.mul (Nat.mul (Nat.mul 6144 P.m) (Nat.succ E)) N) (Nat.mul 72 (Nat.mul N N)))
 /-- The bound for the supports. -/
 def Ks (P : Solid) (N : Nat) : Nat := Nat.mul (Nat.mul (Nat.mul 12 P.pts.length) P.m) N
 
@@ -347,11 +346,17 @@ def allCh (p : List STerm → Bool) : List (List STerm) → Bool
 
 def isZero (n : Nat) : Bool := Nat.beq n 0
 
+/-- The normal of the mirror has the entries 0, 1 and -1, and the condition has a degree that is small enough. -/
+def Chart.mirGood (C : Chart) : Bool :=
+  match C.mir with
+  | none => true
+  | some m => (Nat.ble m.1.natAbs 1 && (Nat.ble m.2.1.natAbs 1 && Nat.ble m.2.2.natAbs 1)) && (C.dg.le C.d && C.dgr.le C.d)
+
 /-- The degrees, the denominators and the numbers of digits are correct. -/
 def Chart.good (C : Chart) : Bool :=
   (allT (fun t => t.e.le C.dn) C.n && allT (fun t => t.e.le C.du) C.u) &&
   ((isZero C.dn.x3 && isZero C.dn.x4) &&
-  ((C.df.le C.d && (!C.mir || (C.dg.le C.d && C.dgr.le C.d))) &&
+  ((C.df.le C.d && C.mirGood) &&
   ((Nat.blt (Nat.mul (Kb C.P C.E C.q (sumT C.n) (sumT C.u)) (mu C.B C.d)) (Nat.pow 2 (Nat.sub C.b 1)) &&
     Nat.blt (Nat.mul (Ks C.P (sumT C.n)) (mu C.B C.dn)) (Nat.pow 2 (Nat.sub C.bs 1))) &&
   (allCh (fun l => allS (fun t => t.e.le C.dc) l && Nat.blt (Nat.mul (sumS l) (mu C.B C.dc)) (Nat.pow 2 (Nat.sub C.bc 1))) C.cham &&

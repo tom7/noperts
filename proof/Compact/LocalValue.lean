@@ -2,6 +2,7 @@ module
 
 public import Compact.LocalRep
 public import Compact.Leaf
+public import Compact.Symmetry
 
 @[expose] public section
 
@@ -140,26 +141,39 @@ theorem Rep.val (h0 : Rep K dn N n0 (n 0)) (h1 : Rep K dn N n1 (n 1)) (h2 : Rep 
   calc L.length * (64 * (96 * P.m * (A * N) * 2 ^ cb)) ≤ (E + 1) * (64 * (96 * P.m * (A * N) * 2 ^ cb)) := Nat.mul_le_mul_right _ hE
     _ = _ := by ring
 
-/-- `2 q² |n|² - (q (n·m) + u·(m × n))²` for `m = (1, 0, -1)`. -/
-def gR (n : Fin 3 → ℝ) (q : ℝ) (u : Fin 3 → ℝ) : ℝ :=
-  2 * q ^ 2 * (n 0 ^ 2 + n 1 ^ 2 + n 2 ^ 2) - (q * (n 0 - n 2) + (u 0 * n 1 - u 1 * (n 0 + n 2) + u 2 * n 1)) ^ 2
+/-- `2 q² |n|² - (q (n · m) + u · (m × n))²`. -/
+def gR (m : Pt) (n : Fin 3 → ℝ) (q : ℝ) (u : Fin 3 → ℝ) : ℝ := 2 * q ^ 2 * (n ⬝ᵥ n) - (q * (n ⬝ᵥ vec m) + u ⬝ᵥ (vec m ⨯₃ n)) ^ 2
 
-theorem Rep.gc (h0 : Rep K dn N n0 (n 0)) (h1 : Rep K dn N n1 (n 1)) (h2 : Rep K dn N n2 (n 2)) (hQ : Rep K du qn Q q)
+theorem Rep.gc {m : Pt} (hm0 : m.1.natAbs ≤ 1) (hm1 : m.2.1.natAbs ≤ 1) (hm2 : m.2.2.natAbs ≤ 1)
+    (h0 : Rep K dn N n0 (n 0)) (h1 : Rep K dn N n1 (n 1)) (h2 : Rep K dn N n2 (n 2)) (hQ : Rep K du qn Q q)
     (k0 : Rep K du U u0 (u 0)) (k1 : Rep K du U u1 (u 1)) (k2 : Rep K du U u2 (u 2)) :
-    Rep K ((du.add dn).add (du.add dn)) ((qn + U) * (qn + U) * (16 * (N * N))) (gc n0 n1 n2 Q u0 u1 u2) (gR n q u) := by
-  have a := hQ.mul h1
-  have b := hQ.mul (h0.add h2)
-  have c := hQ.mul (h0.sub h2)
-  have z1 := h1.mul (k0.add k2)
-  have z2 := k1.mul (h0.add h2)
-  rw [Deg.add_comm] at z1
-  have z := (z1.sub z2).mono (c' := 4 * (U * N)) (by apply le_of_eq; ring)
-  have two : (2 : ℤ).natAbs ≤ 2 := le_rfl
-  refine ((((a.mul a).smul' two).add (b.mul b)).sub (z.mul ((c.smul' two).add z))).mono ?_ |>.of_eq ?_
-  · have : (qn + U) * (qn + U) * (16 * (N * N)) = 2 * (qn * N * (qn * N)) + qn * (N + N) * (qn * (N + N)) +
-        4 * (U * N) * (2 * (qn * (N + N)) + 4 * (U * N)) + (10 * (qn * qn * (N * N)) + 16 * (qn * U * (N * N))) := by ring
+    Rep K ((du.add dn).add (du.add dn)) ((qn + U) * (qn + U) * (36 * (N * N))) (gc m n0 n1 n2 Q u0 u1 u2) (gR m n q u) := by
+  have nn := ((h0.mul h0).add (h1.mul h1)).add (h2.mul h2)
+  have z1 := hQ.mul (Rep.dotc hm0 hm1 hm2 h0 h1 h2)
+  have z2 := ((k0.mul (Rep.crsc hm1 hm2 h1 h2)).add (k1.mul (Rep.crsc hm2 hm0 h2 h0))).add (k2.mul (Rep.crsc hm0 hm1 h0 h1))
+  have z := z1.add z2
+  have a := ((hQ.mul hQ).mul nn).smul' (show (2 : ℤ).natAbs ≤ 2 from le_rfl)
+  rw [show (du.add du).add (dn.add dn) = (du.add dn).add (du.add dn) from Deg.ext' fun i => by simp only [Deg.at_add]; omega] at a
+  refine ((a.sub (z.mul z)).mono ?_).of_eq ?_
+  · have : (qn + U) * (qn + U) * (36 * (N * N)) = 2 * (qn * qn * (N * N + N * N + N * N)) +
+        (qn * (3 * (1 * N)) + (U * (2 * (1 * N)) + U * (2 * (1 * N)) + U * (2 * (1 * N)))) * (qn * (3 * (1 * N)) + (U * (2 * (1 * N)) + U * (2 * (1 * N)) + U * (2 * (1 * N)))) +
+        (21 * (qn * qn * (N * N)) + 36 * (qn * U * (N * N))) := by ring
     omega
-  · unfold gR; push_cast; ring
+  · simp only [gR, vec, dotProduct, Fin.sum_univ_three, crossProduct, LinearMap.mk₂_apply, Matrix.cons_val]; push_cast; ring
+
+/-- The condition of the cell for the mirror `m`, if there is one. -/
+def MirrorOK (m : Option Pt) (n : Fin 3 → ℝ) (q : ℝ) (u : Fin 3 → ℝ) : Prop := ∀ v ∈ m, (Wall.flip 0 v).Holds n q u
+
+theorem mirrorOK_none {m : Option Pt} (h : m = none) {n : Fin 3 → ℝ} {q : ℝ} {u : Fin 3 → ℝ} : MirrorOK m n q u := by
+  subst h; exact fun _ h => absurd h (by simp)
+
+theorem mirrorOK_some {W : List Wall} {n : Fin 3 → ℝ} {q : ℝ} {u : Fin 3 → ℝ} (h : Cell W n q u) {v : Pt} (hv : .flip 0 v ∈ W) : MirrorOK (some v) n q u := by
+  intro m hm; obtain rfl := Option.some_injective _ hm; exact h _ hv
+
+theorem gR_nonneg {m : Pt} {n : Fin 3 → ℝ} {q : ℝ} {u : Fin 3 → ℝ} (h : (Wall.flip 0 m).Holds n q u) : 0 ≤ gR m n q u := by
+  simp only [Wall.Holds] at h
+  rw [Int.cast_zero, zero_smul, zero_add] at h
+  exact sub_nonneg.mpr h
 
 end
 

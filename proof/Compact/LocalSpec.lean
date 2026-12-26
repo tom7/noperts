@@ -41,8 +41,8 @@ structure Spec where
   cham : List (Int × Int)
   /-- The denominators; they are bounds for the numerators also. -/
   den : V5 Nat
-  /-- The multipliers are used. -/
-  mir : Bool
+  /-- The normal of the mirror whose condition is used, if there is one. -/
+  mir : Option Pt
 
 def sg (odd : Nat) : Int := match odd with | 0 => 1 | _ => -1
 
@@ -66,8 +66,8 @@ def Spec.rot (S : Spec) (rf r : Nat) : List Term :=
 /-- The degree of the inequality. -/
 def Spec.deg (S : Spec) (dn : Deg) (r : Nat) : Deg :=
   match S.mir with
-  | false => ⟨2 * (S.k + 1) + dn.x0 + S.E, dn.x1, 2 * r + dn.x2, 2, 2⟩
-  | true => ⟨Nat.max (2 * (S.k + 1) + dn.x0 + S.E) (2 * (S.k + 1) + 2 * dn.x0), 2 * dn.x1, 3 * r + 2 * dn.x2, 2, 2⟩
+  | none => ⟨2 * (S.k + 1) + dn.x0 + S.E, dn.x1, 2 * r + dn.x2, 2, 2⟩
+  | some _ => ⟨Nat.max (2 * (S.k + 1) + dn.x0 + S.E) (2 * (S.k + 1) + 2 * dn.x0), 2 * dn.x1, 3 * r + 2 * dn.x2, 2, 2⟩
 
 /-- The chart with the view part `n` (degree `dn`) and the inequalities `cham` for the chamber. -/
 def Spec.chart (S : Spec) (n : List Term) (dn : Deg) (cham : List (List STerm)) (rf r : Nat) : Chart where
