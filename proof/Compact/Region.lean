@@ -58,7 +58,7 @@ def Handled (T : List Region) (p q q₀ : ℝ) (u : Fin 3 → ℝ) : Prop := u =
 
 /-- In the region, the identity is the only fit, also with contact, as far as the pose is in the domain for the symmetry. -/
 def RegionOK {J : Type*} (V : J → Fin 3 → ℝ) (R : Region) (S : Symmetry := .s3) : Prop :=
-  ∀ (p q : ℝ) (w : Fin 3 → ℝ), (S.low : ℝ) ≤ q → q ≤ p → p ≤ 1 → Cell S.walls ![1, p, q] 1 w → InRegion R p q w → Good V ![1, p, q] 1 w
+  ∀ (p q : ℝ) (w : Fin 3 → ℝ), S.View p q → Cell S.walls ![1, p, q] 1 w → InRegion R p q w → Good V ![1, p, q] 1 w
 
 end Compact
 

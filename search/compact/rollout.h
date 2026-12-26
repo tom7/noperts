@@ -29,6 +29,23 @@ struct RolloutOptions {
 
 inline constexpr int MAX_ROLLOUT_LEVEL = 3;
 
+// Why boxes stayed open.
+struct OpenBoxes {
+  // The linear program has no positive margin, so there is no witness.
+  int64_t no_witness = 0;
+  // There is a margin, but no witness was found with numbers and contacts that
+  // fit into the format.
+  int64_t not_rounded = 0;
+  // The linear program couldn't be solved. This says nothing about the box.
+  int64_t solver_failed = 0;
+
+  void Add(const OpenBoxes &other) {
+    no_witness += other.no_witness;
+    not_rounded += other.not_rounded;
+    solver_failed += other.solver_failed;
+  }
+};
+
 class Rollout {
  public:
   // The solid must outlive the object.
@@ -42,11 +59,15 @@ class Rollout {
   int64_t NumBoxes() const { return (int64_t)boxes.size(); }
   bool OutOfBudget() const { return NumBoxes() >= options.max_boxes; }
 
+  const OpenBoxes &Open() const { return open; }
+
   const LeafSearch &Leaves() const { return leaf_search; }
 
  private:
   struct Info {
     bool closed = false;
+    bool solver_failed = false;
+    bool positive = false;
     // For policy 0; at most a small number.
     float margin = 0.0f;
     // The digits of the tree, and the first axis, for each policy. The axis is
@@ -69,6 +90,7 @@ class Rollout {
   const Solid &solid;
   const RolloutOptions options;
   LeafSearch leaf_search;
+  OpenBoxes open;
   std::unordered_map<Box, Info, BoxHash> boxes;
 };
 

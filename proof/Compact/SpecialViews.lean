@@ -37,6 +37,11 @@ theorem inRegion_U : InRegion regionU p q w ↔ (|p| ≤ 1 / 8 ∧ -3 / 8 ≤ q 
   push_cast
   constructor <;> intro h <;> casesm* _ ∧ _ <;> constructorm* _ ∧ _ <;> linarith
 
+theorem inRegion_corner : InRegion regionCorner p q w ↔ (|p| ≤ 1 / 8 ∧ |q| ≤ 1 / 8) ∧ |w 0| ≤ 1 / 16 ∧ |w 1| ≤ 1 / 16 ∧ |w 2| ≤ 1 / 16 := by
+  simp only [InRegion, regionCorner, spin, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
+  push_cast
+  constructor <;> intro h <;> casesm* _ ∧ _ <;> constructorm* _ ∧ _ <;> linarith
+
 end
 
 /-! ### The regions are correct -/
@@ -56,7 +61,8 @@ theorem sg_one {f : Fin 2} {s y : ℝ} (hs : 0 < s) (h : y = s * sg f) (hy : 0 �
 
 /-- (M) -/
 theorem TestsM.regionOK (h : TestsM P) : RegionOK P.vert regionM := by
-  intro p q w hq1 _ _ hc hN
+  intro p q w hd hc hN
+  have hq1 := hd.low_q
   rw [s3_low] at hq1
   obtain ⟨⟨hp, hq⟩, w1, w0, w2⟩ := inRegion_M.mp hN
   rw [abs_le] at w0 w1 w2
@@ -80,7 +86,9 @@ theorem TestsM.regionOK (h : TestsM P) : RegionOK P.vert regionM := by
 
 /-- (A): two wedges, `t₁ ≤ t₂` and `t₂ ≤ t₁`, for the view `α ((1, 1, 1) + t₁ (1, -1, 0) + t₂ (1, 1, -2))`. -/
 theorem TestsA.regionOK (h : TestsA P) : RegionOK P.vert regionA := by
-  intro p q w _ hqp hp1 hc hN
+  intro p q w hd hc hN
+  have hqp := hd.sorted rfl
+  have hp1 := hd.p_le
   obtain ⟨⟨h1, h2⟩, w0, w1, w2⟩ := inRegion_A.mp hN
   rw [abs_le] at w0 w1 w2 h1 h2
   obtain ⟨β, hβ⟩ : ∃ β, β = (1 + p + q) / 3 := ⟨_, rfl⟩
@@ -152,7 +160,7 @@ theorem view_R (p q : ℝ) : (specR P).e.R + (-q) • (specR P).B2.R + p • (sp
   funext j; fin_cases j <;> simp [specR, IV.R]
 
 /-- The charts `R0`: near `(1, 0, 0)`, where the largest component of the rotation is `-z`. -/
-theorem TestsU.corner (T : TestsU P) {p q : ℝ} {w : Fin 3 → ℝ} (hqp : q ≤ p) (hq : -1 / 8 ≤ q ∧ q ≤ 0) (hp : |p| ≤ 1 / 8) {ρ a b : ℝ} (hρ : 0 < ρ)
+theorem TestsCorner.arc_face (T : TestsCorner P) {p q : ℝ} {w : Fin 3 → ℝ} (hqp : q ≤ p) (hq : -1 / 8 ≤ q ∧ q ≤ 0) (hp : |p| ≤ 1 / 8) {ρ a b : ℝ} (hρ : 0 < ρ)
     (hρ8 : ρ ≤ 1 / 8) (ha : |a| ≤ 1) (hb : |b| ≤ 1) (w0 : 2 * w 0 = ρ * a) (w1 : 2 * w 1 = ρ * b) (w2 : 2 * w 2 = -ρ) : Good P.vert ![1, p, q] 1 w := by
   have hu : ∀ j, |(![a, b, -1] : Fin 3 → ℝ) j| ≤ 1 := by intro j; fin_cases j <;> simp [ha, hb]
   have hi : (![a, b, -1] : Fin 3 → ℝ) 2 = sg (1 : Fin 2) := by simp [sg]
@@ -195,55 +203,62 @@ theorem TestsU.corner (T : TestsU P) {p q : ℝ} {w : Fin 3 → ℝ} (hqp : q �
       · exact T.corner20 5 (by decide)
       · exact T.corner21 5 (by decide)
 
-/-- (arc and U) -/
-theorem TestsU.regionOK (T : TestsU P) : RegionOK P.vert regionU := by
-  intro p q w _ hqp _ hc hN
-  obtain ⟨⟨hp, hq1, hq2⟩, w0, w1, w2⟩ := inRegion_U.mp hN
+/-- (U) without the arc -/
+theorem TestsCorner.regionOK (T : TestsCorner P) : RegionOK P.vert regionCorner := by
+  intro p q w hd hc hN
+  have hqp := hd.sorted rfl
+  obtain ⟨⟨hp, hq⟩, w0, w1, w2⟩ := inRegion_corner.mp hN
   have dbl : ∀ {x : ℝ}, |x| ≤ 1 / 16 → |2 * x| ≤ 1 / 8 := fun h => by rw [abs_le] at h ⊢; constructor <;> linarith
-  have wR : (specR P).Zw (2 * w 0) (2 * w 1) (2 * w 2) = ((specR P).q : ℝ) • w := by
-    funext j; fin_cases j <;> simp [specR, IV.R, Spec.Zw]
-  have cR : ∀ c ∈ (specR P).cham, 0 ≤ (c.1 : ℝ) * -q + c.2 * p := by simp [specR]; linarith
+  refine point_good (S := specU P) (a := -16) (h0 := 1) (D0 := 8) (σ := 1 / 8) (by simp [specU]) (by simp [specU]) rfl (by norm_num) (mirrorOK_none rfl) (α := 1) one_ne_zero
+    (y1 := p) (y2 := q) (Z0 := 2 * w 1) (Z1 := 2 * w 2) (Z2 := w 0 / 4) ?_ ?_ hp hq (dbl w1) (dbl w2) ?_ ?_ (fun s x _ hx _ => low16 hx) T.c1.all ?_ ?_
+  · funext j; fin_cases j <;> simp [specU, IV.R]
+  · funext j; fin_cases j <;> simp [specU, IV.R, Spec.Zw]; ring
+  · rw [abs_le] at w0; show |_| ≤ (1 / 8 : ℝ) ^ (1 + 1); rw [abs_le]; constructor <;> linarith
+  · simp [specU]; linarith
+  · intro f s x hs hx f3 f1 f2 i e
+    fin_cases f
+    · exact T.c20.all i e
+    · -- `p = -s`, but `q ≤ p`
+      exfalso
+      have hx1 : |x| < 1 := f3.resolve_left (by decide)
+      have := (abs_lt.mp hx1).1
+      simp [sg] at f1
+      nlinarith
+  · intro f s x hs hs8 hx hx1 f1 f2 i e r u hr hr1 hu hi g0 g1 g2
+    fin_cases f
+    · -- `q = s`, but `q ≤ p`
+      exfalso
+      simp [sg] at f2
+      nlinarith
+    by_cases hie : i = 1 ∧ e = 1
+    · right
+      obtain ⟨rfl, rfl⟩ := hie
+      have hu1 : u 1 = -1 := by rw [hi]; simp [sg]
+      have hsr : 0 < s * r := by positivity
+      have hsr8 : s * r ≤ 1 / 8 := by nlinarith
+      refine T.arc_face hqp ⟨by linarith [(abs_le.mp hq).1], by simp [sg] at f2; linarith⟩ hp hsr hsr8 (a := 8 * s * u 2) (b := u 0) ?_ (hu 0) ?_ g0 (by rw [g1, hu1]; ring)
+      · rw [abs_mul, abs_of_pos (by positivity)]
+        have := hu 2; have := abs_nonneg (u 2); nlinarith
+      · have g2 : w 0 / 4 = s ^ (1 + 1) * r * u 2 := g2
+        linear_combination 8 * g2
+    · left; exact T.c23 _ ((by decide : ∀ (i : Fin 3) (e : Fin 2), ¬(i = 1 ∧ e = 1) → 2 * (i : ℕ) + e ∈ [0, 1, 2, 4, 5]) i e hie)
+
+/-- (U) and the arc -/
+theorem TestsU.regionOK (T : TestsU P) : RegionOK P.vert regionU := by
+  intro p q w hd hc hN
+  obtain ⟨⟨hp, hq1, hq2⟩, w0, w1, w2⟩ := inRegion_U.mp hN
   rcases le_total q (-1 / 8) with hq | hq
-  · refine curve_good (S := specR P) (h0 := 1) (D0 := 8) (D1 := 8) (t0 := 1) (t1 := 3) (σ := 1 / 8) (by simp [specR]) rfl rfl (by norm_num) (mirrorOK_none rfl) one_ne_zero
+  · have dbl : ∀ {x : ℝ}, |x| ≤ 1 / 16 → |2 * x| ≤ 1 / 8 := fun h => by rw [abs_le] at h ⊢; constructor <;> linarith
+    have wR : (specR P).Zw (2 * w 0) (2 * w 1) (2 * w 2) = ((specR P).q : ℝ) • w := by
+      funext j; fin_cases j <;> simp [specR, IV.R, Spec.Zw]
+    have cR : ∀ c ∈ (specR P).cham, 0 ≤ (c.1 : ℝ) * -q + c.2 * p := by simp [specR]; linarith [hd.sorted rfl]
+    refine curve_good (S := specR P) (h0 := 1) (D0 := 8) (D1 := 8) (t0 := 1) (t1 := 3) (σ := 1 / 8) (by simp [specR]) rfl rfl (by norm_num) (mirrorOK_none rfl) one_ne_zero
       (view_R p q) wR (by push_cast; constructor <;> linarith) hp (dbl w0) (dbl w1) (dbl w2) cR (fun i e _ => T.arc1.all i e) ?_
     intro f i e _
     fin_cases f
     · exact T.arc20.all i e
     · exact T.arc21.all i e
-  · have hq' : |q| ≤ 1 / 8 := abs_le.mpr ⟨by linarith, hq2⟩
-    refine point_good (S := specU P) (a := -16) (h0 := 1) (D0 := 8) (σ := 1 / 8) (by simp [specU]) (by simp [specU]) rfl (by norm_num) (mirrorOK_none rfl) (α := 1) one_ne_zero
-      (y1 := p) (y2 := q) (Z0 := 2 * w 1) (Z1 := 2 * w 2) (Z2 := w 0 / 4) ?_ ?_ hp hq' (dbl w1) (dbl w2) ?_ ?_ (fun s x _ hx _ => low16 hx) T.c1.all ?_ ?_
-    · funext j; fin_cases j <;> simp [specU, IV.R]
-    · funext j; fin_cases j <;> simp [specU, IV.R, Spec.Zw]; ring
-    · rw [abs_le] at w0; show |_| ≤ (1 / 8 : ℝ) ^ (1 + 1); rw [abs_le]; constructor <;> linarith
-    · simp [specU]; linarith
-    · intro f s x hs hx f3 f1 f2 i e
-      fin_cases f
-      · exact T.c20.all i e
-      · -- `p = -s`, but `q ≤ p`
-        exfalso
-        have hx1 : |x| < 1 := f3.resolve_left (by decide)
-        have := (abs_lt.mp hx1).1
-        simp [sg] at f1
-        nlinarith
-    · intro f s x hs hs8 hx hx1 f1 f2 i e r u hr hr1 hu hi g0 g1 g2
-      fin_cases f
-      · -- `q = s`, but `q ≤ p`
-        exfalso
-        simp [sg] at f2
-        nlinarith
-      by_cases hie : i = 1 ∧ e = 1
-      · right
-        obtain ⟨rfl, rfl⟩ := hie
-        have hu1 : u 1 = -1 := by rw [hi]; simp [sg]
-        have hsr : 0 < s * r := by positivity
-        have hsr8 : s * r ≤ 1 / 8 := by nlinarith
-        refine T.corner hqp ⟨hq, by simp [sg] at f2; linarith⟩ hp hsr hsr8 (a := 8 * s * u 2) (b := u 0) ?_ (hu 0) ?_ g0 (by rw [g1, hu1]; ring)
-        · rw [abs_mul, abs_of_pos (by positivity)]
-          have := hu 2; have := abs_nonneg (u 2); nlinarith
-        · have g2 : w 0 / 4 = s ^ (1 + 1) * r * u 2 := g2
-          linear_combination 8 * g2
-      · left; exact T.c23 _ ((by decide : ∀ (i : Fin 3) (e : Fin 2), ¬(i = 1 ∧ e = 1) → 2 * (i : ℕ) + e ∈ [0, 1, 2, 4, 5]) i e hie)
+  · exact T.toTestsCorner.regionOK p q w hd hc (inRegion_corner.mpr ⟨⟨hp, abs_le.mpr ⟨by linarith, hq2⟩⟩, w0, w1, w2⟩)
 
 /-! ### Other views and curves -/
 
@@ -293,7 +308,7 @@ theorem abs_le_of_mul {y a : ℝ} {k : ℕ} (hk : 0 < k) (ha : 0 < a) (h1 : 0 �
 
 /-- **A special view.** -/
 theorem Point.Tests.regionOK {V : Point} {S : Symmetry} (h : V.Tests P) (hV : V.Pos ∧ 0 < V.k := by decide) : RegionOK P.vert V.region S := by
-  intro p q w _ _ _ _ ⟨hv, hw⟩
+  intro p q w _ _ ⟨hv, hw⟩
   have hk' : (0 : ℝ) < V.k := by exact_mod_cast hV.2
   simp only [Point.region, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, row_dot] at hv
   push_cast at hv
@@ -320,7 +335,7 @@ theorem Point.Tests.regionOK {V : Point} {S : Symmetry} (h : V.Tests P) (hV : V.
 
 /-- **A curve of special views.** -/
 theorem Curve.Tests.regionOK {V : Curve} {S : Symmetry} (h : V.Tests P) (hV : V.Pos ∧ 0 < V.k ∧ 0 < V.q ∧ 0 < V.d := by decide) : RegionOK P.vert V.region S := by
-  intro p q w _ _ _ _ ⟨hv, hw⟩
+  intro p q w _ _ ⟨hv, hw⟩
   have hk' : (0 : ℝ) < V.k := by exact_mod_cast hV.2.1
   have hd' : (0 : ℝ) < V.d := by exact_mod_cast hV.2.2.2
   simp only [Curve.region, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, row_dot] at hv

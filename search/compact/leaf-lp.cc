@@ -2,9 +2,13 @@
 
 #include <algorithm>
 #include <array>
+#include <bit>
 #include <cmath>
 #include <cstdint>
+#include <limits>
 #include <numbers>
+#include <optional>
+#include <utility>
 #include <vector>
 
 #include "base/logging.h"
@@ -19,10 +23,14 @@ static constexpr double SIZE = 7.0;
 
 // Only for solids with more vertices it pays to look for the relevant ones.
 static constexpr int FEW_VERTICES = 8;
+// The program begins with this many of them, and adds a few at a time, until
+// the margin is good enough.
+static constexpr int NUM_FIRST = 8;
+static constexpr int NUM_ADDED = 2;
+static constexpr double GOOD_MARGIN = 0.05;
+// Vertices that are nearer to the outer shadow than this count as inside.
+static constexpr double MIN_DISTANCE = 1e-6;
 
-// If there are more vertices than this, only the most promising ones are used.
-static constexpr int MANY_VERTICES = 16;
-static constexpr int MAX_PROMISING = 12;
 
 static constexpr int MAX_ITERATIONS = 8000;
 static constexpr double MIN_REDUCED_COST = -1e-10;
@@ -77,119 +85,9 @@ static Vec3 Displacement(const std::array<double, 4> &quat, const Vec3 &v) {
              Scale(Cross(u, v), 2.0 * t));
 }
 
-// At a single pose the outer shadow is given by its edges, with normals e_k,
-// and the inner one sticks out by g_k there, for a certain inner vertex. For
-// the best translation it sticks out by the maximum of sum_k l_k g_k for
-// weights l_k with sum_k l_k e_k = 0, sum_k l_k = 1; at most three aren't 0.
-void LeafLP::FindPromising() {
-  std::vector<double> importance(num_vertices, 0.0);
-  Simplex small;
-  for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
-    // The edges, from the corners in cyclic order.
-    const Vec3 &n = views[v];
-    const Vec3 a = Cross(n, Vec3{0.0, 1.0, 0.0});
-    const Vec3 b = Cross(n, a);
-    const Outer &shadow = outer[0][v];
-    const int num = shadow.num;
-    std::vector<Vec3> corners(num);
-    Vec3 middle = {0.0, 0.0, 0.0};
-    for (int j = 0; j < num; j++) {
-      corners[j] = {shadow.z[0][j], shadow.z[1][j], shadow.z[2][j]};
-      middle = Add(middle, Scale(corners[j], 1.0 / num));
-    }
-    std::vector<std::pair<double, int>> order(num);
-    for (int j = 0; j < num; j++) {
-      const Vec3 x = Add(corners[j], Scale(middle, -1.0));
-      order[j] = {std::atan2(Dot(b, x), Dot(a, x)), j};
-    }
-    std::sort(order.begin(), order.end());
-
-    std::vector<Vec3> normals(num);
-    std::vector<double> heights(num);
-    for (int k = 0; k < num; k++) {
-      const Vec3 &x = corners[order[k].second];
-      const Vec3 &y = corners[order[(k + 1) % num].second];
-      Vec3 e = Cross(Add(y, Scale(x, -1.0)), n);
-      if (Dot(e, Add(x, Scale(middle, -1.0))) < 0.0) e = Scale(e, -1.0);
-      normals[k] = Scale(e, 1.0 / std::sqrt(Dot(e, e)));
-      heights[k] = Dot(normals[k], x);
-    }
-
-    for (int r = v; r < num_corners; r += NUM_VIEW_CORNERS) {
-      std::vector<double> excess(num);
-      std::vector<int> vertex(num);
-      for (int k = 0; k < num; k++) {
-        double best = -1e9;
-        for (int s = 0; s < num_vertices; s++) {
-          double g = normals[k][0] * corner[s][0][r] +
-            normals[k][1] * corner[s][1][r] + normals[k][2] * corner[s][2][r];
-          g += contact ?
-            size[r] * (Dot(normals[k], self[s][v]) - heights[k]) :
-            -size[r] * heights[k];
-          if (g > best) {
-            best = g;
-            vertex[k] = s;
-          }
-        }
-        excess[k] = best;
-      }
-
-      // The rows: the two coordinates of the sum, and the sum of the weights.
-      small.Reset(std::array<double, 3>{1e-9, 1.7e-9, 1.0});
-      std::array<int, 3> basis = {-1, -1, -1};
-      Simplex::Phase phase = Simplex::FEASIBILITY;
-      for (int iteration = 0; iteration < 200; iteration++) {
-        int entering = -1;
-        double least = -1e-9;
-        auto Column = [&](int k) {
-          return std::array<double, 3>{Dot(a, normals[k]), Dot(b, normals[k]),
-                                       1.0};
-        };
-        for (int k = 0; k < num; k++) {
-          const std::array<double, 3> column = Column(k);
-          double cost = phase == Simplex::OPTIMALITY ? -excess[k] : 0.0;
-          for (int i = 0; i < 3; i++) cost += small.Price(phase, i) * column[i];
-          if (cost < least) {
-            least = cost;
-            entering = k;
-          }
-        }
-        if (entering < 0) {
-          if (phase == Simplex::OPTIMALITY) break;
-          phase = Simplex::OPTIMALITY;
-          continue;
-        }
-        const int leaving = small.Enter(Column(entering), -excess[entering]);
-        if (leaving < 0) break;
-        basis[leaving] = entering;
-      }
-      for (int i = 0; i < 3; i++) {
-        if (basis[i] >= 0) {
-          importance[vertex[basis[i]]] += std::max(0.0, small.Value(i));
-        }
-      }
-    }
-  }
-
-  std::vector<int> best;
-  for (int s = 0; s < num_vertices; s++) {
-    if (importance[s] > 1e-6) best.push_back(s);
-  }
-  std::stable_sort(best.begin(), best.end(), [&](int x, int y) {
-    return importance[x] > importance[y];
-  });
-  if (best.size() > MAX_PROMISING) best.resize(MAX_PROMISING);
-  relevant = 0;
-  for (int s : best) relevant |= SingleVertex(s);
-}
-
 void LeafLP::FindRelevant() {
   relevant = SingleVertex(num_vertices) - 1;
   if (num_vertices <= FEW_VERTICES) return;
-  if (num_vertices > MANY_VERTICES) {
-    FindPromising();
-    return;
-  }
 
   // The corners of a shadow of the inner solid, for some corner of the box.
   relevant = 0;
@@ -466,6 +364,7 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
 
 double LeafLP::MakeColumn(const Column &which) {
   std::fill(column.begin(), column.end(), 0.0);
+  last_vector = {0.0, 0.0, 0.0};
   const int num = (int)support.size();
   // Add f times the vector, which belongs to the vertex number k of the
   // support. The last one is minus the sum of the others.
@@ -473,6 +372,7 @@ double LeafLP::MakeColumn(const Column &which) {
     if (k < num - 1) {
       for (int i = 0; i < 3; i++) column[1 + 3 * k + i] += f * x[i];
     } else {
+      last_vector = Add(last_vector, Scale(x, f));
       for (int o = 0; o < num - 1; o++) {
         for (int i = 0; i < 3; i++) column[1 + 3 * o + i] -= f * x[i];
       }
@@ -565,9 +465,11 @@ bool LeafLP::Solve(VertexSet support_mask, bool with_multipliers,
       column[i] = size * PERTURBATIONS[i % 8] * (1.0 + i % 11 * 0.07);
     }
     simplex.Reset(column);
+    basis.assign(num_rows, std::nullopt);
     outcome = RunSimplex(give_up);
     if (outcome != FAILED) break;
   }
+  if (outcome == FAILED) num_failed++;
   if (outcome != OPTIMAL) return false;
 
   // The point is still the one of the last prices.
@@ -586,6 +488,141 @@ bool LeafLP::Solve(VertexSet support_mask, bool with_multipliers,
   return true;
 }
 
+// Takes a vertex of the mask, then always the one that is farthest from those
+// that it has.
+VertexSet LeafLP::SpreadVertices(VertexSet mask, int num) const {
+  // The squared distance from the chosen ones.
+  std::vector<double> distance(num_vertices, 0.0);
+  for (int s = 0; s < num_vertices; s++) {
+    if (HasVertex(mask, s)) distance[s] = Dot(vertices[s], vertices[s]);
+  }
+  VertexSet chosen = 0;
+  for (int i = 0; i < num; i++) {
+    const int next = (int)(std::max_element(distance.begin(), distance.end()) -
+                           distance.begin());
+    if (distance[next] == 0.0) break;
+    chosen |= SingleVertex(next);
+    for (int s = 0; s < num_vertices; s++) {
+      if (!HasVertex(mask, s)) continue;
+      const Vec3 d = Add(vertices[s], Scale(vertices[next], -1.0));
+      distance[s] = i == 0 ? Dot(d, d) : std::min(distance[s], Dot(d, d));
+    }
+  }
+  return chosen;
+}
+
+// The weights of the columns average the corners of the box, and the outer
+// vertices. In the average the rotated inner vertices of the support are inside
+// of the outer shadow (if the margin isn't positive). A vertex that isn't
+// inside would increase the margin.
+VertexSet LeafLP::UsefulVertices(VertexSet mask, int num) const {
+  std::array<double, NUM_CORNERS> corner_weight = {};
+  std::array<double, NUM_SQUARES> square_weight = {};
+  std::array<double, NUM_VIEW_CORNERS> outer_weight = {}, contact_weight = {};
+  Vec3 last = {0.0, 0.0, 0.0};
+  for (int row = 0; row < (int)basis.size(); row++) {
+    if (!basis[row].has_value()) continue;
+    const auto &[which, vector] = basis[row].value();
+    const double weight = simplex.Value(row);
+    last = Add(last, Scale(vector, weight));
+    if (which.kind == CORNER) corner_weight[which.index] += weight;
+    if (which.kind == SQUARE) square_weight[which.index] += weight;
+    if (which.kind == OUTER) outer_weight[which.index] += weight;
+    if (which.kind == CONTACT) contact_weight[which.index] += weight;
+  }
+
+  // A point of the average of the outer shadows for the inner vertex s that is
+  // far in direction d.
+  auto Farthest = [&](const Vec3 &d, int s) {
+    Vec3 sum = {0.0, 0.0, 0.0};
+    for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
+      if (outer_weight[v] == 0.0) continue;
+      Vec3 best = {0.0, 0.0, 0.0};
+      double reach = -std::numeric_limits<double>::infinity();
+      for (int l = 0; l < num_lists; l++) {
+        const Outer &shadow = outer[l][v];
+        for (int j = 0; j < shadow.num; j++) {
+          Vec3 z = {shadow.z[0][j], shadow.z[1][j], shadow.z[2][j]};
+          if (!shadow.shift.empty()) z = Add(z, shadow.shift[s]);
+          if (Dot(d, z) > reach) {
+            reach = Dot(d, z);
+            best = z;
+          }
+        }
+      }
+      sum = Add(sum, Scale(best, outer_weight[v]));
+    }
+    return sum;
+  };
+
+  std::vector<std::pair<double, int>> useful;
+  for (int s = 0; s < num_vertices; s++) {
+    if (!HasVertex(mask, s)) continue;
+    Vec3 image = Scale(last, -1.0);
+    for (int i = 0; i < 3; i++) {
+      for (int r = 0; r < num_corners; r++) {
+        image[i] += corner_weight[r] * corner[s][i][r];
+      }
+      for (int r = 0; r < NUM_SQUARES; r++) {
+        image[i] -= square_weight[r] * square[s][i][r];
+      }
+      for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
+        image[i] += contact_weight[v] * self[s][v][i];
+      }
+    }
+
+    // The distance of the image from the outer shadow, from below, with the
+    // method of Frank and Wolfe for the nearest point.
+    double distance = 0.0;
+    Vec3 nearest = Farthest(image, s);
+    for (int step = 0; step < 50; step++) {
+      const Vec3 d = Add(image, Scale(nearest, -1.0));
+      const double length = std::sqrt(Dot(d, d));
+      if (length < MIN_DISTANCE) break;
+      const Vec3 far = Farthest(d, s);
+      distance = std::max(distance,
+                          Dot(d, Add(image, Scale(far, -1.0))) / length);
+      const Vec3 move = Add(far, Scale(nearest, -1.0));
+      const double square = Dot(move, move);
+      if (square == 0.0 || Dot(d, move) <= 0.0) break;
+      nearest = Add(nearest,
+                    Scale(move, std::min(1.0, Dot(d, move) / square)));
+    }
+    if (distance > MIN_DISTANCE) useful.emplace_back(-distance, s);
+  }
+
+  std::sort(useful.begin(), useful.end());
+  if ((int)useful.size() > num) useful.resize(num);
+  VertexSet result = 0;
+  for (const auto &[distance, s] : useful) result |= SingleVertex(s);
+  return result;
+}
+
+bool LeafLP::SolveRelevant(bool with_multipliers, double give_up,
+                           LeafSolution *solution) {
+  if (NumVerticesIn(relevant) <= NUM_FIRST) {
+    return Solve(relevant, with_multipliers, give_up, solution);
+  }
+
+  VertexSet mask = SpreadVertices(relevant, NUM_FIRST);
+  bool success = false;
+  for (;;) {
+    // With more vertices the margin can be larger, so it can't give up.
+    LeafSolution next;
+    if (!Solve(mask, with_multipliers, -1e9, &next)) {
+      if (success) break;
+      return Solve(relevant, with_multipliers, give_up, solution);
+    }
+    success = true;
+    *solution = std::move(next);
+    if (solution->margin > GOOD_MARGIN) break;
+    const VertexSet more = UsefulVertices(relevant & ~mask, NUM_ADDED);
+    if (more == 0) break;
+    mask |= more;
+  }
+  return success && solution->margin > give_up;
+}
+
 LeafLP::Outcome LeafLP::RunSimplex(double give_up) {
   Simplex::Phase phase = Simplex::FEASIBILITY;
   for (int iteration = 0; iteration < MAX_ITERATIONS; iteration++) {
@@ -600,7 +637,9 @@ LeafLP::Outcome LeafLP::RunSimplex(double give_up) {
       Tolerance(iteration) : MIN_REDUCED_COST;
     if (entering.reduced_cost < tolerance) {
       const double cost = MakeColumn(entering);
-      if (simplex.Enter(column, cost) < 0) return FAILED;
+      const int row = simplex.Enter(column, cost);
+      if (row < 0) return FAILED;
+      basis[row] = BasisColumn{entering, last_vector};
       continue;
     }
     if (phase == Simplex::OPTIMALITY) return OPTIMAL;

@@ -65,6 +65,8 @@ const Rollout::Info &Rollout::GetInfo(const Box &box) {
     const LeafSearch::Result result =
       leaf_search.Close(box, options.level == 0);
     info.margin = (float)std::min(result.margin, 0.0);
+    info.solver_failed = result.solver_failed;
+    info.positive = result.margin > 0.0;
     if (result.witness.has_value()) {
       info.closed = true;
       info.margin = (float)std::min(result.margin, CLOSED_MARGIN);
@@ -140,6 +142,14 @@ void Rollout::WriteTree(const Box &box, int depth, Bits *out) {
     axis = boxes[box].axis[level];
   }
   if (axis < 0) {
+    const Info &info = GetInfo(box);
+    if (info.solver_failed) {
+      open.solver_failed++;
+    } else if (info.positive) {
+      open.not_rounded++;
+    } else {
+      open.no_witness++;
+    }
     PutHandled(OPEN_BOX, out);
     return;
   }
@@ -151,6 +161,7 @@ void Rollout::WriteTree(const Box &box, int depth, Bits *out) {
 
 Bits Rollout::MakeTree(const Box &box, int depth) {
   boxes.clear();
+  open = OpenBoxes{};
   Bits tree;
   WriteTree(box, depth, &tree);
   return tree;

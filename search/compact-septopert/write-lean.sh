@@ -13,3 +13,4 @@ solid septopert Septopert
 solid septopert-m12 SeptopertM12
 solid septopert-m18 SeptopertM18
 solid septopert-classic SeptopertClassic
+solid chipped-m18 ChippedM18

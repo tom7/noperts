@@ -22,7 +22,7 @@ open Compact TriakisTetrahedron
 open scoped Matrix
 
 /-- The symmetries permute the corners of the tetrahedron. -/
-theorem corner_perm : ∀ g ∈ Symmetry.td.mats, ∃ π : Equiv.Perm (Fin 4), ∀ i, g.mulVec (cornerZ i) = cornerZ (π i) := by decide +kernel
+theorem corner_perm : ∀ g ∈ Symmetry.tetra, ∃ π : Equiv.Perm (Fin 4), ∀ i, g.mulVec (cornerZ i) = cornerZ (π i) := by decide +kernel
 
 theorem solid_eq (i : Fin 8) : solid (11 / 20) i = (1 / 20 : ℝ) • WithLp.toLp 2 (triakis.vert i) := by
   ext k
@@ -41,7 +41,7 @@ theorem fitsOnlyTrivially : FitsOnlyTrivially (11 / 20) := by
     rw [LinearMap.image_convexHull, ← Set.range_comp] at h1
     simp only [e, sm, ← smul_add]
     exact h1
-  obtain ⟨g, hg, hs⟩ := shadow_symmetry_of_fits (V := triakis.vert) td_reduces hasSymmetry_triakis.acts (T := regions)
+  obtain ⟨_, ⟨g, hg, rfl⟩, hs⟩ := shadow_symmetry_of_fits (V := triakis.vert) td_reduces hasSymmetry_triakis.acts (T := regions)
     (by simpa [regions] using ⟨regionOK_M, near_regionOK regionOK_M⟩) (fun c hc => by obtain rfl := Nat.lt_one_iff.mp hc; exact check_sound check_0) hRi hRo h20
   obtain ⟨π, hπ⟩ := corner_perm g hg
   refine ⟨π, fun i => ?_⟩

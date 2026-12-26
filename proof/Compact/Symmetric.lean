@@ -1,44 +1,28 @@
 module
 
 public import Compact.Quaternion
+public import Compact.Group
 
 @[expose] public section
 
 /-!
 # The reduction for solids with symmetries
 
-Let `S` be a finite group of symmetries of the vertices (`Symmetry.Acts`). Then each pose is equivalent to one in the domain of the checker (`exists_pose`):
+Let `G` be a group of symmetries of the vertices (`Acts`). Then each pose is equivalent to one in the domain of the checker (`exists_pose`):
 
-* an element of `S` and a factor bring the view into the form `(1, p, q)` with `S.low ≤ q ≤ p ≤ 1`;
+* an element of `G` and a factor, perhaps a negative one, bring the view into the form `(1, p, q)` in the domain (`Symmetry.View`);
 * the group acts on the relative rotations at a fixed view `n` by `R ↦ R g`, if `g` is a rotation, and else by `R ↦ F R g`, where `F` is the reflection along `n` (`act`).
-  This changes neither the inequalities nor the determinant, and the element of the orbit with the largest trace lies in the cell (`cell_of_act_max`);
+  This changes neither the inequalities nor the determinant. No rotation in the orbit has a larger trace than some `R`, and this `R` lies in the cell;
 * the quaternion of the rotation is scaled so that it is in one of the first `S.charts` charts.
 
-`Symmetry.Reduces` has what depends on the group. `s3_reduces` and `td_reduces` prove it for the two groups.
+`Symmetry.Reduces` has what depends on the group. `s3_reduces` and `td_reduces` prove it for the two groups of integer matrices.
 -/
 
 namespace Compact
 
 open scoped Matrix
 
-variable {J J' : Type*} {V : J → Fin 3 → ℝ} {r : ℝ → ℝ → Prop} {S : Symmetry}
-
-/-- An integer matrix as a real one. -/
-abbrev real (g : Matrix (Fin 3) (Fin 3) ℤ) : Matrix (Fin 3) (Fin 3) ℝ := g.map (Int.castRingHom ℝ)
-
-/-- The symmetries permute the vertices. -/
-def Symmetry.Acts (S : Symmetry) (V : J → Fin 3 → ℝ) : Prop := ∀ g ∈ S.mats, ∀ i, ∃ i', real g *ᵥ V i = V i'
-
-theorem real_vec (g : Matrix (Fin 3) (Fin 3) ℤ) (v : Pt) : real g *ᵥ vec v = vec (apply g v) := by
-  funext i; fin_cases i <;> simp [vec, apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three]
-
-theorem Solid.HasSymmetry.acts {P : Solid} (h : P.HasSymmetry S) : S.Acts P.vert := by
-  intro g hg i
-  obtain ⟨i', hi⟩ := P.mem_vert (h g hg P.pts[i] (List.getElem_mem _))
-  exact ⟨i', by rw [hi, ← real_vec]; rfl⟩
-
-theorem Symmetry.real_orth (S : Symmetry) {g : Matrix (Fin 3) (Fin 3) ℤ} (hg : g ∈ S.mats) : real g * (real g)ᵀ = 1 := by
-  rw [real, ← Matrix.transpose_map, ← Matrix.map_mul, S.orth g hg]; simp
+variable {J J' : Type*} {V : J → Fin 3 → ℝ} {r : ℝ → ℝ → Prop} {G : Set (Matrix (Fin 3) (Fin 3) ℝ)} {g h : Matrix (Fin 3) (Fin 3) ℝ}
 
 /-! ### Operations that respect the inequalities -/
 
@@ -70,11 +54,11 @@ theorem InsideM.conj {n : Fin 3 → ℝ} {R g : Matrix (Fin 3) (Fin 3) ℝ} (hg 
   rw [e, hdot, hdot, hdot]
   exact hj
 
-theorem InsideM.move (hV : S.Acts V) {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : InsideM r V n R) {g : Matrix (Fin 3) (Fin 3) ℤ} (hg : g ∈ S.mats) :
-    InsideM r V (real g *ᵥ n) (real g * R * (real g)ᵀ) := by
-  refine (h.conj (S.real_orth hg)).congr (fun i' => ?_) (fun i => (hV g hg i).imp fun _ e => e.symm)
-  obtain ⟨i, hi⟩ := hV _ (S.inv g hg) i'
-  exact ⟨i, by rw [← hi, Matrix.mulVec_mulVec, real, real, Matrix.transpose_map, S.real_orth hg, Matrix.one_mulVec]⟩
+theorem InsideM.move (hG : IsFiniteGroup G) (hV : Acts G V) {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : InsideM r V n R) (hg : g ∈ G) :
+    InsideM r V (g *ᵥ n) (g * R * gᵀ) := by
+  refine (h.conj (hG.orth g hg)).congr (fun i' => ?_) (fun i => (hV g hg i).imp fun _ e => e.symm)
+  obtain ⟨i, hi⟩ := hV _ (hG.inv g hg) i'
+  exact ⟨i, by rw [← hi, Matrix.mulVec_mulVec, hG.orth g hg, Matrix.one_mulVec]⟩
 
 theorem conj_mem {R g : Matrix (Fin 3) (Fin 3) ℝ} (hg : g * gᵀ = 1) (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) : g * R * gᵀ ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
   rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff] at hR ⊢
@@ -88,16 +72,12 @@ theorem conj_mem {R g : Matrix (Fin 3) (Fin 3) ℝ} (hg : g * gᵀ = 1) (hR : R 
 /-- The reflection along `n`. -/
 noncomputable def refl (n : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ := 1 - (2 / (n ⬝ᵥ n)) • Matrix.vecMulVec n n
 
+open Classical in
 /-- The left factor in the action: a reflection for elements with determinant -1. -/
-noncomputable def lfac (n : Fin 3 → ℝ) (e : ℤ) : Matrix (Fin 3) (Fin 3) ℝ := if e = 1 then 1 else refl n
+noncomputable def lfac (n : Fin 3 → ℝ) (g : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) ℝ := if g.det = 1 then 1 else refl n
 
 /-- The action of the group on the relative rotations at the view `n`. -/
-noncomputable def act (n : Fin 3 → ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) (g : Matrix (Fin 3) (Fin 3) ℤ) : Matrix (Fin 3) (Fin 3) ℝ := lfac n g.det * R * real g
-
-theorem Symmetry.det_eq (S : Symmetry) {g : Matrix (Fin 3) (Fin 3) ℤ} (hg : g ∈ S.mats) : g.det = 1 ∨ g.det = -1 := by
-  have h := congrArg Matrix.det (S.orth g hg)
-  rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h
-  exact mul_self_eq_one_iff.mp h
+noncomputable def act (n : Fin 3 → ℝ) (R g : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) ℝ := lfac n g * R * g
 
 theorem refl_mul_self {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) : refl n * refl n = 1 := by
   have h : Matrix.vecMulVec n n * Matrix.vecMulVec n n = (n ⬝ᵥ n) • Matrix.vecMulVec n n := by
@@ -106,12 +86,13 @@ theorem refl_mul_self {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) : refl n * ref
   rw [div_mul_cancel₀ _ hn]
   module
 
-theorem act_act {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) (R : Matrix (Fin 3) (Fin 3) ℝ) {g h : Matrix (Fin 3) (Fin 3) ℤ} (hg : g ∈ S.mats) (hh : h ∈ S.mats) :
+theorem act_act (hG : IsFiniteGroup G) {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) (R : Matrix (Fin 3) (Fin 3) ℝ) (hg : g ∈ G) (hh : h ∈ G) :
     act n (act n R g) h = act n R (g * h) := by
-  have e : lfac n h.det * lfac n g.det = lfac n (g * h).det := by
+  have e : lfac n h * lfac n g = lfac n (g * h) := by
+    unfold lfac
     rw [Matrix.det_mul]
-    rcases S.det_eq hg with e | e <;> rcases S.det_eq hh with e' | e' <;> simp [lfac, e, e', refl_mul_self hn]
-  simp only [act, ← e, real, Matrix.map_mul, Matrix.mul_assoc]
+    rcases hG.det_eq hg with e | e <;> rcases hG.det_eq hh with e' | e' <;> norm_num [e, e', refl_mul_self hn]
+  simp only [act, ← e, Matrix.mul_assoc]
 
 theorem refl_transpose (n : Fin 3 → ℝ) : (refl n)ᵀ = refl n := by
   simp [refl, Matrix.transpose_sub, Matrix.transpose_smul, Matrix.transpose_vecMulVec]
@@ -125,26 +106,24 @@ theorem det_refl {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) : (refl n).det = -1
   rw [refl, h, div_mul_cancel₀ _ hn]
   norm_num
 
-theorem act_mem {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) {g : Matrix (Fin 3) (Fin 3) ℤ}
-    (hg : g ∈ S.mats) : act n R g ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
+theorem act_mem (hG : IsFiniteGroup G) {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (hg : g ∈ G) :
+    act n R g ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
   rw [Matrix.mem_specialOrthogonalGroup_iff] at hR ⊢
-  have hP : real g ∈ Matrix.orthogonalGroup (Fin 3) ℝ := (Matrix.mem_orthogonalGroup_iff _ _).mpr (S.real_orth hg)
+  have hP : g ∈ Matrix.orthogonalGroup (Fin 3) ℝ := (Matrix.mem_orthogonalGroup_iff _ _).mpr (hG.orth g hg)
   have hF : refl n ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
     rw [Matrix.mem_orthogonalGroup_iff, refl_transpose, refl_mul_self hn]
-  have hd : (real g).det = g.det := (Int.castRingHom ℝ).map_det g |>.symm
   unfold act lfac
   refine ⟨Submonoid.mul_mem _ (Submonoid.mul_mem _ ?_ hR.1) hP, ?_⟩
   · split_ifs
     exacts [Submonoid.one_mem _, hF]
-  · rw [Matrix.det_mul, Matrix.det_mul, hR.2, hd]
-    rcases S.det_eq hg with h | h <;> simp [h, det_refl hn]
+  · rw [Matrix.det_mul, Matrix.det_mul, hR.2]
+    rcases hG.det_eq hg with h | h <;> norm_num [h, det_refl hn]
 
-theorem InsideM.act (hV : S.Acts V) {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : InsideM r V n R) {g : Matrix (Fin 3) (Fin 3) ℤ} (hg : g ∈ S.mats) :
-    InsideM r V n (act n R g) := by
+theorem InsideM.act (hV : Acts G V) {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : InsideM r V n R) (hg : g ∈ G) : InsideM r V n (act n R g) := by
   obtain ⟨τ, h⟩ := h
   refine ⟨τ, fun d hd hd0 i => ?_⟩
   obtain ⟨i', hi'⟩ := hV g hg i
-  have e : ∀ x, d ⬝ᵥ (lfac n g.det *ᵥ x) = d ⬝ᵥ x := by
+  have e : ∀ x, d ⬝ᵥ (lfac n g *ᵥ x) = d ⬝ᵥ x := by
     intro x
     unfold lfac
     split_ifs
@@ -154,11 +133,10 @@ theorem InsideM.act (hV : S.Acts V) {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin
   exact h d hd hd0 i'
 
 /-- Some element of the orbit has the largest trace. -/
-theorem exists_act_max (S : Symmetry) {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) (R : Matrix (Fin 3) (Fin 3) ℝ) :
-    ∃ g ∈ S.mats, ∀ h ∈ S.mats, (Compact.act n (Compact.act n R g) h).trace ≤ (Compact.act n R g).trace := by
-  obtain ⟨g, hg, h⟩ := S.mats.toFinset.exists_max_image (fun g => (Compact.act n R g).trace) ⟨1, List.mem_toFinset.mpr S.one⟩
-  have hg := List.mem_toFinset.mp hg
-  exact ⟨g, hg, fun k hk => act_act hn R hg hk ▸ h _ (List.mem_toFinset.mpr (S.mul g hg k hk))⟩
+theorem exists_act_max (hG : IsFiniteGroup G) {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) (R : Matrix (Fin 3) (Fin 3) ℝ) :
+    ∃ g ∈ G, ∀ h ∈ G, (Compact.act n (Compact.act n R g) h).trace ≤ (Compact.act n R g).trace := by
+  obtain ⟨g, hg, h⟩ := hG.finite.exists_maximalFor (fun g => (Compact.act n R g).trace) _ ⟨1, hG.one⟩
+  exact ⟨g, hg, fun k hk => act_act hG hn R hg hk ▸ (le_total _ _).elim id (h (hG.mul g hg k hk))⟩
 
 /-! ### The cell -/
 
@@ -187,106 +165,139 @@ theorem real_smul (k : ℤ) (g : Matrix (Fin 3) (Fin 3) ℤ) : real (k • g) = 
 theorem real_turnMat (m₀ : ℤ) (m : Pt) : real (turnMat m₀ ![m.1, m.2.1, m.2.2]) = turnMat (m₀ : ℝ) (vec m) := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [turnMat, vec]
 
-/-- **The element of the orbit with the largest trace is in the cell.** -/
-theorem cell_of_act_max (S : Symmetry) {n : Fin 3 → ℝ} (hn : 0 < n ⬝ᵥ n) {R : Matrix (Fin 3) (Fin 3) ℝ} (h : ∀ g ∈ S.mats, (act n R g).trace ≤ R.trace) {q₀ : ℝ} {u : Fin 3 → ℝ}
-    (hq : 0 < qsq q₀ u) (hR : qsq q₀ u • R = turnMat q₀ u) : Cell S.walls n q₀ u := by
-  have h' : ∀ g ∈ S.mats, (lfac n g.det * turnMat q₀ u * real g).trace ≤ 4 * q₀ ^ 2 - qsq q₀ u := by
-    intro g hg
-    rw [← trace_turnMat, ← hR, Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul]
-    exact mul_le_mul_of_nonneg_left (h g hg) hq.le
-  -- the scale of the quaternion of an element
-  have hs : ∀ (g : Matrix (Fin 3) (Fin 3) ℤ) (k m₀ : ℤ) (m : Pt), g ∈ S.mats → k • g = turnMat m₀ ![m.1, m.2.1, m.2.2] →
-      k ^ 3 * g.det = (m₀ ^ 2 + ![m.1, m.2.1, m.2.2] ⬝ᵥ ![m.1, m.2.1, m.2.2]) ^ 3 := fun g k m₀ m _ e => by
-    rw [← det_turnMat, ← e, Matrix.det_smul]; rfl
-  have hv : ∀ (m₀ : ℤ) (m : Pt), qsq (m₀ : ℝ) (vec m) = ((m₀ ^ 2 + ![m.1, m.2.1, m.2.2] ⬝ᵥ ![m.1, m.2.1, m.2.2] : ℤ) : ℝ) := fun m₀ m => by
-    simp [qsq, vec, dotProduct, Fin.sum_univ_three]
-  have hp : ∀ (m₀ : ℤ) (m : Pt), 0 ≤ m₀ ^ 2 + ![m.1, m.2.1, m.2.2] ⬝ᵥ ![m.1, m.2.1, m.2.2] := fun m₀ m => by
-    exact add_nonneg (sq_nonneg _) (Finset.sum_nonneg fun i _ => mul_self_nonneg _)
-  intro w hw
-  have hin := S.walls_in w hw
-  cases w with
-  | turn a =>
-    have key : ∀ e : ℤ, (∃ g ∈ S.mats, (4 : ℤ) • g = turnMat e ![a.1, a.2.1, a.2.2]) → (q₀ * e - u ⬝ᵥ vec a) ^ 2 ≤ 4 * q₀ ^ 2 := by
-      rintro e ⟨g, hg, he⟩
-      have s := hs g 4 e a hg he
-      have hm := hv e a
-      have h0 := hp e a
-      generalize e ^ 2 + ![a.1, a.2.1, a.2.2] ⬝ᵥ ![a.1, a.2.1, a.2.2] = m at s hm h0
-      rcases S.det_eq hg with d | d <;> rw [d] at s
-      swap
-      · linarith [pow_nonneg h0 3]
-      obtain rfl : m = 4 := (pow_left_inj₀ h0 (by norm_num) three_ne_zero).mp (by linarith)
-      have t := h' g hg
-      have eg : (4 : ℝ) • real g = turnMat (e : ℝ) (vec a) := by rw [← real_turnMat, ← he, real_smul]; norm_num
-      have t2 := trace_mul_turnMat q₀ e u (vec a)
-      rw [← eg, Matrix.mul_smul, Matrix.trace_smul, hm] at t2
-      simp only [d, lfac, ite_true, Matrix.one_mul] at t
-      rw [smul_eq_mul] at t2
-      push_cast at t2
-      linarith
-    have k1 := key 1 hin.1
-    have k2 := key (-1) hin.2
-    push_cast at k1 k2
-    show |vec a ⬝ᵥ u| ≤ |q₀|
-    rw [dotProduct_comm]
-    have k : (|q₀| + |u ⬝ᵥ vec a|) ^ 2 ≤ (2 * |q₀|) ^ 2 := by
-      rw [add_sq, mul_pow, sq_abs, sq_abs, mul_assoc, ← abs_mul]
-      rcases abs_cases (q₀ * (u ⬝ᵥ vec a)) with ⟨h, _⟩ | ⟨h, _⟩ <;> rw [h] <;> linarith
-    linarith [(abs_le_of_sq_le_sq' k (by positivity)).2]
-  | flip m₀ m =>
-    obtain ⟨g, hg, he⟩ := hin
-    have he' : (-2 : ℤ) • g = turnMat m₀ ![m.1, m.2.1, m.2.2] := by rw [neg_smul]; exact neg_eq_iff_eq_neg.mpr he
-    have s := hs g (-2) m₀ m hg he'
-    have hm := hv m₀ m
-    have h0 := hp m₀ m
-    generalize m₀ ^ 2 + ![m.1, m.2.1, m.2.2] ⬝ᵥ ![m.1, m.2.1, m.2.2] = k at s hm h0
-    rcases S.det_eq hg with d | d <;> rw [d] at s
-    · linarith [pow_nonneg h0 3]
-    obtain rfl : k = 2 := (pow_left_inj₀ h0 (by norm_num) three_ne_zero).mp (by linarith)
-    have t := h' g hg
-    have eg : (-2 : ℝ) • real g = turnMat (m₀ : ℝ) (vec m) := by rw [← real_turnMat, ← he', real_smul]; norm_num
-    have t2 := trace_mul_turnMat (-(n ⬝ᵥ u)) m₀ (q₀ • n + n ⨯₃ u) (vec m)
-    rw [← eg, ← neg_neg (turnMat (-(n ⬝ᵥ u)) _), ← refl_mul_turnMat hn.ne', Matrix.mul_smul, Matrix.trace_smul, Matrix.neg_mul, Matrix.smul_mul, Matrix.trace_neg, Matrix.trace_smul, hm] at t2
-    have hq2 : qsq (-(n ⬝ᵥ u)) (q₀ • n + n ⨯₃ u) = (n ⬝ᵥ n) * qsq q₀ u := by
-      simp [qsq, dotProduct, Fin.sum_univ_three, crossProduct]; ring
-    have hs2 : -(n ⬝ᵥ u) * m₀ - (q₀ • n + n ⨯₃ u) ⬝ᵥ vec m = -(q₀ * (n ⬝ᵥ vec m) + u ⬝ᵥ ((m₀ : ℝ) • n + vec m ⨯₃ n)) := by
-      simp [dotProduct, Fin.sum_univ_three, crossProduct]; ring
-    rw [hq2, hs2] at t2
-    simp only [d, lfac, show ¬ (-1 : ℤ) = 1 by decide, ite_false] at t
-    have t3 := mul_le_mul_of_nonneg_left t hn.le
-    simp only [smul_eq_mul] at t2
-    push_cast at t2
-    show _ ≤ 2 * q₀ ^ 2 * (n ⬝ᵥ n)
-    linarith
+/-- No element of the orbit of `R` at the view `n` has a larger trace. -/
+def IsMax (G : Set (Matrix (Fin 3) (Fin 3) ℝ)) (n : Fin 3 → ℝ) (R : Matrix (Fin 3) (Fin 3) ℝ) : Prop := ∀ g ∈ G, (act n R g).trace ≤ R.trace
+
+section
+variable {n u m : Fin 3 → ℝ} {q₀ m₀ : ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ}
+
+/-- The inequality for a rotation `g` with the quaternion `(m₀, m)`. -/
+theorem IsMax.turn (h : IsMax G n R) (hq : 0 < qsq q₀ u) (hR : qsq q₀ u • R = turnMat q₀ u) (hg : g ∈ G) (hd : g.det = 1) (hm : 0 ≤ qsq m₀ m)
+    (he : qsq m₀ m • g = turnMat m₀ m) : (q₀ * m₀ - u ⬝ᵥ m) ^ 2 ≤ qsq m₀ m * q₀ ^ 2 := by
+  have h1 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (h g hg) hq.le) hm
+  have t2 := trace_mul_turnMat q₀ m₀ u m
+  have t1 := trace_turnMat q₀ u
+  rw [← hR, Matrix.trace_smul, smul_eq_mul] at t1
+  rw [← he, ← hR, Matrix.mul_smul, Matrix.smul_mul, Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul] at t2
+  rw [act, lfac, ite_eq_left hd, Matrix.one_mul, t2, t1] at h1
+  linarith
+
+/-- For `g` and its inverse together. Here `k` is the length of the quaternion. -/
+theorem IsMax.turn_abs (h : IsMax G n R) (hq : 0 < qsq q₀ u) (hR : qsq q₀ u • R = turnMat q₀ u) (hg : g ∈ G) (hg' : gᵀ ∈ G) (hd : g.det = 1) {k : ℝ} (hk : 0 ≤ k)
+    (hm : qsq m₀ m = k ^ 2) (he : k ^ 2 • g = turnMat m₀ m) : |u ⬝ᵥ m| ≤ (k - m₀) * |q₀| := by
+  have h1 := h.turn hq hR hg hd (hm ▸ sq_nonneg k) (hm ▸ he)
+  have e2 : qsq m₀ (-m) = k ^ 2 := by rw [← hm]; simp [qsq]
+  have h2 := h.turn hq hR hg' (by rw [Matrix.det_transpose, hd]) (m := -m) (e2 ▸ sq_nonneg k) (by
+    rw [e2, ← Matrix.transpose_smul, he]
+    ext i j; fin_cases i <;> fin_cases j <;> simp [turnMat] <;> ring)
+  rw [hm, ← mul_pow] at h1
+  rw [e2, ← mul_pow, dotProduct_neg, sub_neg_eq_add] at h2
+  have a1 := abs_le.mp (abs_le_of_sq_le_sq (by rwa [mul_pow, sq_abs, ← mul_pow]) (by positivity) : |q₀ * m₀ - u ⬝ᵥ m| ≤ k * |q₀|)
+  have a2 := abs_le.mp (abs_le_of_sq_le_sq (by rwa [mul_pow, sq_abs, ← mul_pow]) (by positivity) : |q₀ * m₀ + u ⬝ᵥ m| ≤ k * |q₀|)
+  rw [abs_le]
+  rcases abs_cases q₀ with ⟨e, _⟩ | ⟨e, _⟩ <;> rw [e] at a1 a2 ⊢ <;> constructor <;> linarith
+
+/-- The inequality for `g = -M`, where `M` is the rotation with the quaternion `(m₀, m)`. -/
+theorem IsMax.flip (h : IsMax G n R) (hn : 0 < n ⬝ᵥ n) (hq : 0 < qsq q₀ u) (hR : qsq q₀ u • R = turnMat q₀ u) (hg : g ∈ G) (hd : g.det = -1) (hm : 0 ≤ qsq m₀ m)
+    (he : qsq m₀ m • g = -turnMat m₀ m) : (q₀ * (n ⬝ᵥ m) + u ⬝ᵥ (m₀ • n + m ⨯₃ n)) ^ 2 ≤ qsq m₀ m * q₀ ^ 2 * (n ⬝ᵥ n) := by
+  have h1 := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (h g hg) hq.le) hn.le) hm
+  have t1 := trace_turnMat q₀ u
+  rw [← hR, Matrix.trace_smul, smul_eq_mul] at t1
+  have t2 := trace_mul_turnMat (-(n ⬝ᵥ u)) m₀ (q₀ • n + n ⨯₃ u) m
+  have e : turnMat (-(n ⬝ᵥ u)) (q₀ • n + n ⨯₃ u) * turnMat m₀ m = (qsq m₀ m * (qsq q₀ u * (n ⬝ᵥ n))) • (refl n * R * g) := by
+    rw [← neg_neg (turnMat (-(n ⬝ᵥ u)) _), ← refl_mul_turnMat hn.ne', ← hR, ← neg_neg (turnMat m₀ m), ← he]
+    simp only [Matrix.mul_smul, Matrix.smul_mul, Matrix.neg_mul, Matrix.mul_neg, smul_neg, neg_neg, smul_smul]
+    congr 1; ring
+  rw [e, Matrix.trace_smul, smul_eq_mul] at t2
+  have hq2 : qsq (-(n ⬝ᵥ u)) (q₀ • n + n ⨯₃ u) = (n ⬝ᵥ n) * qsq q₀ u := by
+    simp [qsq, dotProduct, Fin.sum_univ_three, crossProduct]; ring
+  have hs2 : -(n ⬝ᵥ u) * m₀ - (q₀ • n + n ⨯₃ u) ⬝ᵥ m = -(q₀ * (n ⬝ᵥ m) + u ⬝ᵥ (m₀ • n + m ⨯₃ n)) := by
+    simp [dotProduct, Fin.sum_univ_three, crossProduct]; ring
+  rw [hq2, hs2, neg_sq] at t2
+  rw [act, lfac, ite_eq_right (by rw [hd]; norm_num), t1] at h1
+  linarith
+
+end
 
 /-! ### The reduction -/
 
 /-- The parts of the reduction that depend on the group. -/
-structure Symmetry.Reduces (S : Symmetry) : Prop where
+structure Symmetry.Reduces (S : Symmetry) (G : Set (Matrix (Fin 3) (Fin 3) ℝ)) : Prop where
+  group : IsFiniteGroup G
   low : -1 ≤ S.low
-  /-- Each view has the form `(1, p, q)` with `S.low ≤ q ≤ p ≤ 1`, up to a symmetry and a factor. -/
-  view : ∀ n : Fin 3 → ℝ, n ≠ 0 → ∃ g ∈ S.mats, ∃ c p q : ℝ, c ≠ 0 ∧ (S.low : ℝ) ≤ q ∧ q ≤ p ∧ p ≤ 1 ∧ c • (real g *ᵥ n) = ![1, p, q]
+  /-- Each view has the form `(1, p, q)` in the domain, up to a symmetry and a factor of any sign. -/
+  view : ∀ n : Fin 3 → ℝ, n ≠ 0 → ∃ g ∈ G, ∃ c p q : ℝ, c ≠ 0 ∧ S.View p q ∧ c • (g *ᵥ n) = ![1, p, q]
+  /-- The rotation with the largest trace in its orbit is in the cell. -/
+  cell : ∀ {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ}, 0 < n ⬝ᵥ n → IsMax G n R → ∀ {q₀ : ℝ} {u : Fin 3 → ℝ}, 0 < qsq q₀ u → qsq q₀ u • R = turnMat q₀ u → Cell S.walls n q₀ u
   /-- The quaternions of the cell are in the charts. -/
   chart : ∀ {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ}, 0 < qsq q₀ u → Cell S.walls n q₀ u → InChart S.charts q₀ u
 
 /-- **Each pose is equivalent to one in the domain of the checker.** The view there is a multiple of `g n`, and the relative rotation is `act ![1, p, q] (g R gᵀ) h`, for two symmetries `g` and `h`. -/
-theorem exists_pose (hS : S.Reduces) (hV : S.Acts V) (hr : Homogeneous r) {n : Fin 3 → ℝ} (hn : n ≠ 0) {R : Matrix (Fin 3) (Fin 3) ℝ}
+theorem exists_pose {S : Symmetry} (hS : S.Reduces G) (hV : Acts G V) (hr : Homogeneous r) {n : Fin 3 → ℝ} (hn : n ≠ 0) {R : Matrix (Fin 3) (Fin 3) ℝ}
     (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM r V n R) :
-    ∃ g ∈ S.mats, ∃ h ∈ S.mats, ∃ p q : ℝ, (∃ l : ℝ, l • (real g *ᵥ n) = ![1, p, q]) ∧ (S.low : ℝ) ≤ q ∧ q ≤ p ∧ p ≤ 1 ∧ ∃ c < S.charts, ∃ x y z : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ |z| ≤ 1 ∧
+    ∃ g ∈ G, ∃ h ∈ G, ∃ p q : ℝ, (∃ l : ℝ, l • (g *ᵥ n) = ![1, p, q]) ∧ S.View p q ∧ ∃ c < S.charts, ∃ x y z : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ |z| ≤ 1 ∧
       Cell S.walls ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧ Inside r V ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧ 0 < qsq (tq c 1 x y z) (uv c 1 x y z) ∧
-      qsq (tq c 1 x y z) (uv c 1 x y z) • act ![1, p, q] (real g * R * (real g)ᵀ) h = turnMat (tq c 1 x y z) (uv c 1 x y z) := by
-  obtain ⟨g, hg, l, p, q, hl, hq, hqp, hp, hv⟩ := hS.view n hn
-  have h1 := (h.move hV hg).smul hl
+      qsq (tq c 1 x y z) (uv c 1 x y z) • act ![1, p, q] (g * R * gᵀ) h = turnMat (tq c 1 x y z) (uv c 1 x y z) := by
+  have hG := hS.group
+  obtain ⟨g, hg, l, p, q, hl, hd, hv⟩ := hS.view n hn
+  have h1 := (h.move hG hV hg).smul hl
   rw [hv] at h1
   have hn2 : 0 < (![1, p, q] : Fin 3 → ℝ) ⬝ᵥ ![1, p, q] := by
     simp [dotProduct, Fin.sum_univ_three]; nlinarith [mul_self_nonneg p, mul_self_nonneg q]
-  obtain ⟨k, hk, hmax⟩ := exists_act_max S hn2.ne' (real g * R * (real g)ᵀ)
-  obtain ⟨q₀, u, hpos, hQ⟩ := exists_quaternion _ (act_mem hn2.ne' (conj_mem (S.real_orth hg) hR) hk)
-  have hcell := cell_of_act_max S hn2 hmax hpos hQ
+  obtain ⟨k, hk, hmax⟩ := exists_act_max hG hn2.ne' (g * R * gᵀ)
+  obtain ⟨q₀, u, hpos, hQ⟩ := exists_quaternion _ (act_mem hG hn2.ne' (conj_mem (hG.orth g hg) hR) hk)
+  have hcell := hS.cell hn2 hmax hpos hQ
   obtain ⟨c, hc, x, y, z, hx, hy, hz, ⟨m, e1, e2⟩, hpos, hQ⟩ := (hS.chart hpos hcell).pose hpos hQ
   have hcell := hcell.scale 1 m
   rw [one_smul, e1, e2] at hcell
-  exact ⟨g, hg, k, hk, p, q, ⟨l, hv⟩, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, (h1.act hV hk).inside hr hpos hQ, hpos, hQ⟩
+  exact ⟨g, hg, k, hk, p, q, ⟨l, hv⟩, hd, c, hc, x, y, z, hx, hy, hz, hcell, (h1.act hV hk).inside hr hpos hQ, hpos, hQ⟩
+
+/-! ### The inequalities for groups of integer matrices -/
+
+/-- The length of the quaternion of an integer matrix `g` follows from the factor `k`: `k g` is the matrix of the quaternion. -/
+theorem qsq_of_smul {g : Matrix (Fin 3) (Fin 3) ℝ} (k m₀ : ℝ) (m : Fin 3 → ℝ) (hd : k ^ 3 * g.det = |k| ^ 3) (e : k • g = turnMat m₀ m) : qsq m₀ m = |k| := by
+  have h := congrArg Matrix.det e
+  rw [det_turnMat, Matrix.det_smul, Fintype.card_fin, hd] at h
+  exact ((pow_left_inj₀ (abs_nonneg k) (qsq_nonneg m₀ m) three_ne_zero).mp h).symm
+
+/-- **The rotation with the largest trace is in the cell**, if the list has the symmetries of the inequalities. -/
+theorem cell_of_isMax {L : List (Matrix (Fin 3) (Fin 3) ℤ)} (hL : IsIntegerGroup L) {W : List Wall} (hW : ∀ w ∈ W, w.In L) {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ}
+    (hn : 0 < n ⬝ᵥ n) (h : IsMax (reals L) n R) {q₀ : ℝ} {u : Fin 3 → ℝ} (hq : 0 < qsq q₀ u) (hR : qsq q₀ u • R = turnMat q₀ u) : Cell W n q₀ u := by
+  have hG := hL.isFiniteGroup
+  intro w hw
+  have hin := hW w hw
+  -- the determinant of an integer matrix `g` from the sign of `k`
+  have hs : ∀ {g : Matrix (Fin 3) (Fin 3) ℝ} {k m₀ : ℝ} {m : Fin 3 → ℝ}, g ∈ reals L → k ≠ 0 → k • g = turnMat m₀ m → k ^ 3 * g.det = |k| ^ 3 := fun {g k m₀ m} hg hk e => by
+    have h1 := congrArg Matrix.det e
+    rw [det_turnMat, Matrix.det_smul, Fintype.card_fin] at h1
+    have h0 : 0 ≤ k ^ 3 * g.det := h1 ▸ pow_nonneg (qsq_nonneg m₀ m) 3
+    rw [← abs_of_nonneg h0, abs_mul, abs_pow]
+    rcases hG.det_eq hg with d | d <;> simp [d]
+  cases w with
+  | turn a k =>
+    obtain ⟨rfl, ⟨g, hg, he⟩, -⟩ := hin
+    have hg : real g ∈ reals L := ⟨g, hg, rfl⟩
+    have e : (4 : ℝ) • real g = turnMat 1 (vec a) := by
+      rw [← Int.cast_one, ← real_turnMat, ← he]
+      ext i j; simp only [real, Matrix.map_apply, Matrix.smul_apply]; simp
+    have d := hs hg (by norm_num) e
+    have q := qsq_of_smul _ _ _ d e
+    norm_num at d q
+    have := h.turn_abs hq hR hg (hG.inv _ hg) (by linarith) (k := 2) (m₀ := 1) (m := vec a) (by norm_num) (by rw [q]; norm_num) (by rw [← e]; norm_num)
+    show |vec a ⬝ᵥ u| ≤ ((1 : ℕ) : ℝ) * |q₀|
+    rw [dotProduct_comm]
+    exact this.trans_eq (by norm_num)
+  | flip m₀ m =>
+    obtain ⟨g, hg, he⟩ := hin
+    have hg : real g ∈ reals L := ⟨g, hg, rfl⟩
+    have e : (-2 : ℝ) • real g = turnMat (m₀ : ℝ) (vec m) := by
+      rw [← real_turnMat, ← neg_eq_iff_eq_neg.mpr he]
+      ext i j; simp only [real, Matrix.map_apply, Matrix.neg_apply, Matrix.smul_apply]; simp
+    have d := hs hg (by norm_num) e
+    have q := qsq_of_smul _ _ _ d e
+    norm_num at d q
+    have := h.flip hn hq hR hg (by linarith) (m₀ := (m₀ : ℝ)) (m := vec m) (by rw [q]; norm_num) (by rw [q, ← e]; simp)
+    rwa [q] at this
 
 /-! ### The two groups -/
 
@@ -328,9 +339,14 @@ theorem perms_view (n : Fin 3 → ℝ) (hn : n ≠ 0) :
   rw [← e]; congr 1
   funext i; simp [Matrix.mulVec, dotProduct, h]
 
-theorem s3_reduces : Symmetry.s3.Reduces where
+theorem s3_reduces : Symmetry.s3.Reduces (reals Symmetry.perms) where
+  group := Symmetry.perms_group.isFiniteGroup
+  cell := cell_of_isMax Symmetry.perms_group (by decide +kernel)
   low := by decide
-  view n hn := by simpa [Symmetry.s3] using perms_view n hn
+  view n hn := by
+    obtain ⟨g, hg, c, p, q, hc, hq, hqp, hp, hv⟩ := perms_view n hn
+    have e : ((Symmetry.s3.low : ℤ) : ℝ) = -1 := by simp [Symmetry.s3]
+    exact ⟨_, ⟨g, hg, rfl⟩, c, p, q, hc, ⟨by linarith, by linarith, hp, by linarith, fun _ => hqp, by simp [Symmetry.s3]⟩, hv⟩
   chart h _ := inChart_four h
 
 /-- Up to a factor, an even number of changes of the sign makes all coordinates nonnegative. -/
@@ -350,7 +366,9 @@ theorem signs_view (n : Fin 3 → ℝ) : ∃ d ∈ Symmetry.signs, ∃ e : ℝ, 
   · exact key !![-1, 0, 0; 0, -1, 0; 0, 0, 1] (by decide +kernel) 1 (Or.inl rfl) (fun i => by fin_cases i <;> simp [h0, h1, h2])
   · exact key !![1, 0, 0; 0, 1, 0; 0, 0, 1] (by decide +kernel) (-1) (Or.inr rfl) (fun i => by fin_cases i <;> simp [h0, h1, h2])
 
-theorem td_reduces : Symmetry.td.Reduces where
+theorem td_reduces : Symmetry.td.Reduces (reals Symmetry.tetra) where
+  group := Symmetry.tetra_group.isFiniteGroup
+  cell := cell_of_isMax Symmetry.tetra_group (by decide +kernel)
   low := by decide
   view n hn := by
     obtain ⟨d, hd, e, he, h⟩ := signs_view n
@@ -364,13 +382,16 @@ theorem td_reduces : Symmetry.td.Reduces where
       have e2 : c * _ = q := congrFun hv 2
       have : 0 ≤ c := le_of_not_gt fun h => by nlinarith [h0 0]
       rw [← e2]; exact mul_nonneg this (h0 2)
-    refine ⟨g * d, ?_, c * e, p, q, mul_ne_zero hc (by rcases he with rfl | rfl <;> norm_num), by simpa [Symmetry.td] using hq, hqp, hp, ?_⟩
+    have e0 : ((Symmetry.td.low : ℤ) : ℝ) = 0 := by simp [Symmetry.td]
+    refine ⟨_, ⟨g * d, ?_, rfl⟩, c * e, p, q, mul_ne_zero hc (by rcases he with rfl | rfl <;> norm_num), 
+      ⟨by linarith, by linarith, hp, by linarith, fun _ => hqp, by simp [Symmetry.td]⟩, ?_⟩
     · exact List.mem_flatMap.mpr ⟨d, hd, List.mem_map.mpr ⟨g, hg, rfl⟩⟩
     · rw [← hv, real, Matrix.map_mul, ← Matrix.mulVec_mulVec, h, Matrix.mulVec_smul, smul_smul]
       congr 1
       rcases he with rfl | rfl <;> ring
   chart {n q₀ u} h hc := by
-    have w : ∀ a ∈ [((1, 1, 1) : Pt), (-1, 1, 1), (1, -1, 1), (1, 1, -1)], |vec a ⬝ᵥ u| ≤ |q₀| := fun a ha => hc (.turn a) (List.mem_append_left _ (List.mem_map_of_mem ha))
+    have w : ∀ a ∈ [((1, 1, 1) : Pt), (-1, 1, 1), (1, -1, 1), (1, 1, -1)], |vec a ⬝ᵥ u| ≤ |q₀| := fun a ha => by
+      simpa [Wall.Holds] using hc (.turn a) (List.mem_append_left _ (List.mem_map_of_mem (f := (Wall.turn · 1)) ha))
     have w0 := abs_le.mp (w (1, 1, 1) (by decide)); have w1 := abs_le.mp (w (-1, 1, 1) (by decide))
     have w2 := abs_le.mp (w (1, -1, 1) (by decide)); have w3 := abs_le.mp (w (1, 1, -1) (by decide))
     simp [vec, dotProduct, Fin.sum_univ_three] at w0 w1 w2 w3

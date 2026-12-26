@@ -42,8 +42,10 @@ theorem good_swap {p q : ℝ} {w : Fin 3 → ℝ} (h : Good triakis.vert ![1, q,
 
 /-- The identity is the only fit in the region `near`, if this is so in the region M. -/
 theorem near_regionOK (hM : RegionOK triakis.vert regionM .td) : RegionOK triakis.vert near .td := by
-  intro p q w hq hqp hp hc hN
-  have hq0 : 0 ≤ q := by simpa [Symmetry.td] using hq
+  intro p q w hd hc hN
+  have hq0 : 0 ≤ q := by simpa [Symmetry.td] using hd.low_q
+  have hqp := hd.sorted rfl
+  have hp := hd.p_le
   simp only [InRegion, near, cube, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, true_and, abs_le] at hN
   push_cast at hN
   obtain ⟨⟨a0, b0⟩, ⟨a1, b1⟩, a2, b2⟩ := hN
@@ -61,7 +63,7 @@ theorem near_regionOK (hM : RegionOK triakis.vert regionM .td) : RegionOK triaki
     linarith
   · simp only [TriakisNear.capG, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, rdot] at h
     push_cast at h
-    refine hM p q w hq hqp hp hc ?_
+    refine hM p q w hd hc ?_
     simp only [InRegion, regionM, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
     push_cast
     casesm* _ ∧ _
