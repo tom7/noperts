@@ -8245,4 +8245,43 @@ def PiercingSumOneGivesEqualHeights : Prop :=
 
 end CyclicTriangle
 
+section MidpointPolygon
+
+/-! ## The polygon of the midpoints -/
+
+open scoped RealInnerProductSpace
+
+/-- **A passage can be tested with the points on the way.** The points `P i` move to the points `Q i` on straight lines. Stop each one somewhere before the end, at the point `M i`. For example, take all the midpoints. If each end point `Q i`
+is strictly inside the convex hull of the points `M j`, then each `Q i` is also strictly inside the convex hull of the starting points `P j`. This is true in each dimension.
+
+Use: `P i` and `Q i` are the pictures of the vertex `i` in the two poses of a passage. For a small motion, `P i` and `Q i` are close together, and both depend on the motion to first order. If the motion is made symmetrically, then the
+midpoints change only to second order. So their polygon is easier to control than the polygon of the points `P i`.
+
+Why: Suppose that some `M i` is outside the convex hull of the points `P j`. Then there is a direction in which it is farther than all the `P j`. Take the farthest `M i` in this direction. It is farther than `P i`, so the point `i` moves
+forward, and `Q i` is even farther than `M i`. But then `Q i` is not in the convex hull of the points `M j`. So the convex hull of the `M j` is contained in the one of the `P j`. -/
+def EndsInsideTheMidpointsAreInside : Prop :=
+  ∀ (n d : ℕ) (P Q : Fin n → Fin d → ℝ) (t : Fin n → ℝ), (∀ i, 0 ≤ t i ∧ t i < 1) →
+    (∀ i, Q i ∈ interior (convexHull ℝ (Set.range fun j => P j + t j • (Q j - P j)))) →
+    ∀ i, Q i ∈ interior (convexHull ℝ (Set.range P))
+
+/-- **A passage certificate with the polygon of the midpoints.** Take the points `Y i` of a solid, an isometry `J` of the space (for example the reflection in a plane), and a permutation `σ` of the labels. Let `E i` be the midpoint of `Y i`
+and `J (Y (σ i))`, and let `O i = Y i - E i`. If `J` is a symmetry of the solid, and `σ` is the inverse of the permutation it makes, then `O = 0`. So `O` says how far the solid is from this symmetry. Take also any two vectors `p 0`, `p 1` for
+the axes of the screen, any skew-symmetric linear map `S` (that is, `⟪x, S x⟫ = 0`), and any shift `b` of the screen. If the points with the coordinates `⟪p k, E i - S (O i)⟫ + (⟪p k, S (E i) - O i⟫ + b k)` are strictly inside the convex
+hull of the points `⟪p k, E j - S (O j)⟫`, then the solid is Rupert.
+
+No square roots are needed, and no equation is left to check: `p 0` and `p 1` do not have to be perpendicular or of length 1. If `O` and `S` and `b` are multiplied by a small number `s`, then the polygon changes only by a multiple of `s ^ 2`,
+and the second summand is exactly proportional to `s`.
+
+Why: Let the first screen show the point `y` at `⟪p k, y - S y⟫ - b k`, and let the second one show the solid after `J`, with `y` at `⟪p k, y + S y⟫ + b k`. The two screens are distorted in the same way, since `1 - S` and `1 + S` differ by a
+rotation. So this is a passage as in `PassageWithSkewAxesIsRupert`, if the second picture is strictly inside the first one. The points of the hypothesis are the midpoints of corresponding points, and the points of the second picture. Now use
+`EndsInsideTheMidpointsAreInside`. -/
+def PassageWithMidpointsIsRupert : Prop :=
+  ∀ (n : ℕ) (Y : Fin n → ℝ³) (J : ℝ³ ≃ᵃⁱ[ℝ] ℝ³) (σ : Equiv.Perm (Fin n)) (p : Fin 2 → ℝ³) (S : ℝ³ →ₗ[ℝ] ℝ³) (b : Fin 2 → ℝ), (∀ x, ⟪x, S x⟫ = 0) →
+    let E := fun i => (1 / 2 : ℝ) • (Y i + J (Y (σ i)))
+    let O := fun i => (1 / 2 : ℝ) • (Y i - J (Y (σ i)))
+    (∀ i, (fun k => ⟪p k, E i - S (O i)⟫ + (⟪p k, S (E i) - O i⟫ + b k)) ∈ interior (convexHull ℝ (Set.range fun j k => ⟪p k, E j - S (O j)⟫))) →
+    IsRupert (Finset.univ.image Y)
+
+end MidpointPolygon
+
 end MinimalityExtra

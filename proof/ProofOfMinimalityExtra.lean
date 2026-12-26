@@ -188,6 +188,7 @@ public import MinimalityExtra.SkewAxes
 public import MinimalityExtra.TipPiercing
 public import MinimalityExtra.RightAngledTip
 public import MinimalityExtra.CyclicTriangle
+public import MinimalityExtra.MidpointPolygon
 public import MinimalityExtra.TiltedRoof
 public import MinimalityExtra.LevelOnAPath
 public import MinimalityExtra.TiltedRoofCorner
@@ -2964,3 +2965,10 @@ example : ∃ t f g, MinimalityExtra.TipPiercing.Solid MinimalityExtra.TipPierci
   ⟨_, _, _, MinimalityExtra.TipPiercing.example_solid, by simp [Fin.sum_univ_three]; norm_num⟩
 
 end CyclicTriangle
+
+-- The polygon of the midpoints.
+/-- info: 'MinimalityExtra.endsInsideTheMidpointsAreInside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.endsInsideTheMidpointsAreInside
+
+/-- info: 'MinimalityExtra.passageWithMidpointsIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passageWithMidpointsIsRupert
