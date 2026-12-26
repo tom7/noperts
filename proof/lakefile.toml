@@ -8,8 +8,7 @@ defaultTargets = [
   # SeptopertM12
   "CompactSeptopertM12",
   # SeptopertM18
-  "SeptopertM18", "constructSeptopertM18", "checkSeptopertM18Cap", "checkSeptopertM18Arc",
-  "checkSeptopertM18Far", "checkSeptopertM18ArcFit", "checkSeptopertM18CapFit",
+  "CompactSeptopertM18",
   # Septopert Classic
   "CompactSeptopertClassic",
   # Chipped M18
@@ -79,7 +78,7 @@ globs = ["SeptopertClassic.+"]
 
 [[lean_lib]]
 name = "SeptopertM18"
-globs = ["SeptopertM18", "SeptopertM18.+"]
+globs = ["SeptopertM18.+"]
 
 [[lean_lib]]
 name = "Minimality"
@@ -230,36 +229,6 @@ buildType = "release"
 [[lean_exe]]
 name = "checkSnubCubeCurveCap"
 root = "SideResults.checkSnubCubeCurveCap"
-buildType = "release"
-
-[[lean_exe]]
-name = "constructSeptopertM18"
-root = "constructSeptopertM18"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertM18Cap"
-root = "checkSeptopertM18Cap"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertM18Arc"
-root = "checkSeptopertM18Arc"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertM18ArcFit"
-root = "SideResults.checkSeptopertM18ArcFit"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertM18CapFit"
-root = "SideResults.checkSeptopertM18CapFit"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertM18Far"
-root = "SideResults.checkSeptopertM18Far"
 buildType = "release"
 
 [[lean_exe]]

@@ -11,7 +11,6 @@ whatever data it writes.
   `codebdd` (all but #231's), the diagnostics and renderings, the unit tests,
   and the build rules (`common.mk`).
 - [`septopert/`](septopert/): the Septopert's search (`septopert/rebuild.sh`).
-- [`septopert-m18/`](septopert-m18/): the SeptopertM18's search (`septopert-m18/rebuild.sh`).
 - [`chipped-m18/`](chipped-m18/): the Chipped M18's search (`chipped-m18/rebuild.sh`).
 - [`dh/`](dh/): the deltoidal hexecontahedron's search (`dh/rebuild.sh`).
 - [`ph/`](ph/): the pentagonal hexecontahedron's search (`ph/rebuild.sh`).
