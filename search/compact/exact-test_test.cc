@@ -163,6 +163,7 @@ static void TestLargeLeaves() {
 static void TestExactVertices() {
   Solid solid = Septopert();
   solid.cell_axes.clear();
+  solid.cell_bounds.clear();
   solid.cell_reflections.clear();
   Solid large = solid;
   const BigInt factor = BigInt::Pow(BigInt(10), 100);

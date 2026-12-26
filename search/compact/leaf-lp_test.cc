@@ -91,7 +91,7 @@ static void TestMargins(const char *filename) {
     CHECK(other.margin > solution.margin - 1.0e-6);
 
     // A smaller support can't be better.
-    const uint64_t support = lp.RelevantVertices() & ~uint64_t{2};
+    const VertexSet support = lp.RelevantVertices() & ~SingleVertex(1);
     if (lp.Solve(support, false, -1.0e9, &other)) {
       CHECK(other.margin < solution.margin + 1.0e-6);
       CHECK(other.c[1] == (Vec3{0.0, 0.0, 0.0}));

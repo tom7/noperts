@@ -131,12 +131,12 @@ void PutLeaf(const Solid &solid, const Witness &witness, Bits *out) {
     out->Put(witness.slope, SLOPE_DIGITS);
   }
 
-  uint64_t mask = 0;
+  VertexSet mask = 0;
   for (const Contact &contact : witness.contacts) {
-    mask |= uint64_t{1} << contact.vertex;
+    mask |= SingleVertex(contact.vertex);
   }
   const int width = ContactWidth(witness);
-  out->Put(mask, num_vertices);
+  for (int s = 0; s < num_vertices; s++) out->Put(HasVertex(mask, s) ? 1 : 0, 1);
   out->Put(witness.balance, IndexDigits(num_vertices));
   out->Put(width - 1, WIDTH_DIGITS);
   for (const Contact &contact : witness.contacts) {
@@ -171,7 +171,10 @@ static Witness GetWitness(const Solid &solid, bool with_multipliers,
     witness.slope = (int)reader->Get(SLOPE_DIGITS);
   }
 
-  const uint64_t mask = reader->Get(solid.NumVertices());
+  VertexSet mask = 0;
+  for (int s = 0; s < solid.NumVertices(); s++) {
+    if (reader->Get(1) == 1) mask |= SingleVertex(s);
+  }
   witness.balance = (int)reader->Get(IndexDigits(solid.NumVertices()));
   const int width = (int)reader->Get(WIDTH_DIGITS) + 1;
   for (int s = 0; s < solid.NumVertices(); s++) {

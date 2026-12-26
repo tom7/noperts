@@ -38,6 +38,7 @@ static void TestTree() {
     Solid solid;
     solid.vertices.assign(num_vertices, Int3{0, 0, 0});
     solid.cell_axes = {{1, 1, 1}};
+    solid.cell_bounds = {1};
     solid.cell_reflections = {{0, 0, 1, -1}};
 
     const Witness plain = {

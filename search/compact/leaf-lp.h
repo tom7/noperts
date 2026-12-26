@@ -47,7 +47,7 @@ class LeafLP {
 
   // The inner vertices that can matter for the current box, as a bit mask.
   // For solids with few vertices these are all.
-  uint64_t RelevantVertices() const { return relevant; }
+  VertexSet RelevantVertices() const { return relevant; }
 
   // Some inequality of the cell is violated somewhere in the current box.
   bool HasMultipliers() const { return num_multipliers > 0; }
@@ -61,7 +61,7 @@ class LeafLP {
   // Solves the program with the inner vertices of the mask only. Gives up as
   // soon as it is clear that the margin is at most give_up. Returns false if
   // it gave up, or if the solver failed.
-  bool Solve(uint64_t support, bool with_multipliers, double give_up,
+  bool Solve(VertexSet support, bool with_multipliers, double give_up,
              LeafSolution *solution);
 
   int64_t NumSolved() const { return num_solved; }
@@ -87,6 +87,9 @@ class LeafLP {
   enum Outcome { OPTIMAL, GAVE_UP, FAILED };
 
   void FindRelevant(const std::array<Vec3, NUM_VIEW_CORNERS> &views);
+  // For solids with many vertices: the vertices that matter most at the
+  // corners of the box.
+  void FindPromising(const std::array<Vec3, NUM_VIEW_CORNERS> &views);
   void SetMultipliers(const std::array<Vec3, NUM_VIEW_CORNERS> &views);
   // The column with the least reduced cost.
   Column FindColumn(Simplex::Phase phase);
@@ -107,12 +110,14 @@ class LeafLP {
   template<int N>
   using Coefficients = std::array<std::array<double, N>, 3>;
 
-  uint64_t relevant = 0;
+  VertexSet relevant = 0;
   double largest_coordinate = NO_BOUND;
   bool contact = false;
   // The corner with index r * 4 + v is for rotation r and view v.
   int num_corners = 0;
   std::array<double, NUM_CORNERS> norm = {};
+  // The factor of the corner times |Q|^2.
+  std::array<double, NUM_CORNERS> size = {};
   std::vector<Coefficients<NUM_CORNERS>> corner;
   // v x n for the outer vertices that are corners of the shadow.
   std::array<int, NUM_VIEW_CORNERS> num_outer = {0, 0, 0, 0};

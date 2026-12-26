@@ -20,6 +20,10 @@ static constexpr double SIZE = 7.0;
 // Only for solids with more vertices it pays to look for the relevant ones.
 static constexpr int FEW_VERTICES = 8;
 
+// If there are more vertices than this, only the most promising ones are used.
+static constexpr int MANY_VERTICES = 16;
+static constexpr int MAX_PROMISING = 12;
+
 static constexpr int MAX_ITERATIONS = 8000;
 static constexpr double MIN_REDUCED_COST = -1e-10;
 
@@ -48,7 +52,9 @@ LeafLP::LeafLP(const Solid &solid) :
   }
   scale = largest / SIZE;
   vertices = ScaledVertices(solid, SIZE);
-  for (const Int3 &a : solid.cell_axes) cell_axes.push_back(ToDouble(a));
+  for (size_t k = 0; k < solid.cell_axes.size(); k++) {
+    cell_axes.push_back(ToDouble(solid.cell_axes[k]));
+  }
   CHECK(2 * solid.NumMultipliers() <= MAX_MULTIPLIERS);
 
   corner.resize(num_vertices);
@@ -64,10 +70,118 @@ static Vec3 Displacement(const std::array<double, 4> &quat, const Vec3 &v) {
              Scale(Cross(u, v), 2.0 * t));
 }
 
+// At a single pose the outer shadow is given by its edges, with normals e_k,
+// and the inner one sticks out by g_k there, for a certain inner vertex. For
+// the best translation it sticks out by the maximum of sum_k l_k g_k for
+// weights l_k with sum_k l_k e_k = 0, sum_k l_k = 1; at most three aren't 0.
+void LeafLP::FindPromising(const std::array<Vec3, NUM_VIEW_CORNERS> &views) {
+  std::vector<double> importance(num_vertices, 0.0);
+  Simplex small;
+  for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
+    // The edges, from the corners in cyclic order.
+    const Vec3 &n = views[v];
+    const Vec3 a = Cross(n, Vec3{0.0, 1.0, 0.0});
+    const Vec3 b = Cross(n, a);
+    const int num = num_outer[v];
+    std::vector<Vec3> corners(num);
+    Vec3 middle = {0.0, 0.0, 0.0};
+    for (int j = 0; j < num; j++) {
+      corners[j] = {outer[v][0][j], outer[v][1][j], outer[v][2][j]};
+      middle = Add(middle, Scale(corners[j], 1.0 / num));
+    }
+    std::vector<std::pair<double, int>> order(num);
+    for (int j = 0; j < num; j++) {
+      const Vec3 x = Add(corners[j], Scale(middle, -1.0));
+      order[j] = {std::atan2(Dot(b, x), Dot(a, x)), j};
+    }
+    std::sort(order.begin(), order.end());
+
+    std::vector<Vec3> normals(num);
+    std::vector<double> heights(num);
+    for (int k = 0; k < num; k++) {
+      const Vec3 &x = corners[order[k].second];
+      const Vec3 &y = corners[order[(k + 1) % num].second];
+      Vec3 e = Cross(Add(y, Scale(x, -1.0)), n);
+      if (Dot(e, Add(x, Scale(middle, -1.0))) < 0.0) e = Scale(e, -1.0);
+      normals[k] = Scale(e, 1.0 / std::sqrt(Dot(e, e)));
+      heights[k] = Dot(normals[k], x);
+    }
+
+    for (int r = v; r < num_corners; r += NUM_VIEW_CORNERS) {
+      std::vector<double> excess(num);
+      std::vector<int> vertex(num);
+      for (int k = 0; k < num; k++) {
+        double best = -1e9;
+        for (int s = 0; s < num_vertices; s++) {
+          double g = normals[k][0] * corner[s][0][r] +
+            normals[k][1] * corner[s][1][r] + normals[k][2] * corner[s][2][r];
+          g += contact ?
+            size[r] * (Dot(normals[k], self[s][v]) - heights[k]) :
+            -size[r] * heights[k];
+          if (g > best) {
+            best = g;
+            vertex[k] = s;
+          }
+        }
+        excess[k] = best;
+      }
+
+      // The rows: the two coordinates of the sum, and the sum of the weights.
+      small.Reset(std::array<double, 3>{1e-9, 1.7e-9, 1.0});
+      std::array<int, 3> basis = {-1, -1, -1};
+      Simplex::Phase phase = Simplex::FEASIBILITY;
+      for (int iteration = 0; iteration < 200; iteration++) {
+        int entering = -1;
+        double least = -1e-9;
+        auto Column = [&](int k) {
+          return std::array<double, 3>{Dot(a, normals[k]), Dot(b, normals[k]),
+                                       1.0};
+        };
+        for (int k = 0; k < num; k++) {
+          const std::array<double, 3> column = Column(k);
+          double cost = phase == Simplex::OPTIMALITY ? -excess[k] : 0.0;
+          for (int i = 0; i < 3; i++) cost += small.Price(phase, i) * column[i];
+          if (cost < least) {
+            least = cost;
+            entering = k;
+          }
+        }
+        if (entering < 0) {
+          if (phase == Simplex::OPTIMALITY) break;
+          phase = Simplex::OPTIMALITY;
+          continue;
+        }
+        const int leaving = small.Enter(Column(entering), -excess[entering]);
+        if (leaving < 0) break;
+        basis[leaving] = entering;
+      }
+      for (int i = 0; i < 3; i++) {
+        if (basis[i] >= 0) {
+          importance[vertex[basis[i]]] += std::max(0.0, small.Value(i));
+        }
+      }
+    }
+  }
+
+  std::vector<int> best;
+  for (int s = 0; s < num_vertices; s++) {
+    if (importance[s] > 1e-6) best.push_back(s);
+  }
+  std::stable_sort(best.begin(), best.end(), [&](int x, int y) {
+    return importance[x] > importance[y];
+  });
+  if (best.size() > MAX_PROMISING) best.resize(MAX_PROMISING);
+  relevant = 0;
+  for (int s : best) relevant |= SingleVertex(s);
+}
+
 void LeafLP::FindRelevant(const std::array<Vec3, NUM_VIEW_CORNERS> &views) {
-  relevant = num_vertices == 64 ? ~uint64_t{0} :
-    (uint64_t{1} << num_vertices) - 1;
+  relevant = SingleVertex(num_vertices) - 1;
   if (num_vertices <= FEW_VERTICES) return;
+  if (num_vertices > MANY_VERTICES) {
+    FindPromising(views);
+    return;
+  }
 
   // The corners of a shadow of the inner solid, for some corner of the box.
   relevant = 0;
@@ -81,7 +195,7 @@ void LeafLP::FindRelevant(const std::array<Vec3, NUM_VIEW_CORNERS> &views) {
         if (contact) rotated[s] = self[s][v];
       }
       for (int s : ShadowCorners(rotated, views[v])) {
-        relevant |= uint64_t{1} << s;
+        relevant |= SingleVertex(s);
       }
     }
   }
@@ -129,13 +243,13 @@ void LeafLP::SetBox(const Box &box) {
     if (r == identity) continue;
     const std::array<int, 4> q = RotationCorner(box, r);
     std::array<double, 4> &quat = quats[num_corners / NUM_VIEW_CORNERS];
-    double size = 0.0;
+    double largest = 0.0;
     for (int i = 0; i < 4; i++) {
       quat[i] = q[i] / (double)UNIT;
-      if (i > 0) size = std::max(size, std::abs(quat[i]));
+      if (i > 0) largest = std::max(largest, std::abs(quat[i]));
     }
     // Near the identity the values are proportional to |u|.
-    const double factor = 1.0 / size;
+    const double factor = 1.0 / largest;
 
     double squares = 0.0;
     for (double x : quat) squares += x * x;
@@ -149,6 +263,7 @@ void LeafLP::SetBox(const Box &box) {
       }
     }
     for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
+      size[num_corners + v] = squares * factor;
       norm[num_corners + v] = contact ? 0.0 : squares * factor;
     }
     num_corners += NUM_VIEW_CORNERS;
@@ -169,7 +284,8 @@ void LeafLP::SetBox(const Box &box) {
         const Vec3 &n = views[r % NUM_VIEW_CORNERS];
         double excess = 0.0;
         if (k < (int)cell_axes.size()) {
-          excess = sign * Dot(cell_axes[k], u) - std::abs(t);
+          excess = sign * Dot(cell_axes[k], u) -
+            solid.cell_bounds[k] * std::abs(t);
         } else {
           const auto &[m0, m1, m2, m3] =
             solid.cell_reflections[k - cell_axes.size()];
@@ -383,7 +499,7 @@ double LeafLP::MakeColumn(const Column &which) {
   LOG(FATAL) << "Bad kind";
 }
 
-bool LeafLP::Solve(uint64_t support_mask, bool with_multipliers,
+bool LeafLP::Solve(VertexSet support_mask, bool with_multipliers,
                    double give_up, LeafSolution *solution) {
   support.clear();
   for (int s = 0; s < num_vertices; s++) {
@@ -440,7 +556,7 @@ LeafLP::Outcome LeafLP::RunSimplex(double give_up) {
       Tolerance(iteration) : MIN_REDUCED_COST;
     if (entering.reduced_cost < tolerance) {
       const double cost = MakeColumn(entering);
-      if (!simplex.Enter(column, cost)) return FAILED;
+      if (simplex.Enter(column, cost) < 0) return FAILED;
       continue;
     }
     if (phase == Simplex::OPTIMALITY) return OPTIMAL;

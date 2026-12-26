@@ -7,6 +7,7 @@
 #include <optional>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "base/logging.h"
@@ -20,8 +21,14 @@ static void SetSymmetry(std::string_view name, Solid *solid) {
 
   solid->num_view_charts = 1;
   solid->ordered_views = true;
-  if (name == "S3") {
+  if (name == "data") {
+    solid->ordered_views = false;
+    solid->view_min = 0;
+    solid->num_rotation_charts = 1;
+
+  } else if (name == "S3") {
     solid->cell_axes = {{1, 1, 1}};
+    solid->cell_bounds = {1};
     solid->cell_reflections = {{0, 0, 1, -1}, {0, -1, 0, 1}, {0, 1, -1, 0}};
 
   } else if (name == "tetrahedral") {
@@ -30,6 +37,7 @@ static void SetSymmetry(std::string_view name, Solid *solid) {
     solid->view_min = 0;
     solid->num_rotation_charts = 1;
     solid->cell_axes = {{1, 1, 1}, {-1, 1, 1}, {1, -1, 1}, {1, 1, -1}};
+    solid->cell_bounds = {1, 1, 1, 1};
     // Six mirrors, and six rotations by a quarter turn with a reflection.
     solid->cell_reflections = {
       {0, 0, 1, -1}, {0, -1, 0, 1}, {0, 1, -1, 0},
@@ -132,7 +140,7 @@ static BigInt3 ParseVertex(const std::vector<std::string> &fields) {
 
 Solid ParseSolid(std::string_view contents) {
   Solid solid;
-  std::vector<BigInt3> vertices;
+  std::vector<std::vector<BigInt3>> lists(1);
   for (std::string line : Util::SplitToLines(contents)) {
     line = line.substr(0, line.find('#'));
     const std::vector<std::string> fields =
@@ -148,8 +156,22 @@ Solid ParseSolid(std::string_view contents) {
       solid.multiplier_unit = ParseIntegers(fields, 1)[0];
       CHECK(solid.multiplier_unit > 0);
 
+    } else if (keyword == "cell") {
+      const std::vector<int64_t> v = ParseIntegers(fields, 4);
+      CHECK(v[3] > 0) << line;
+      solid.cell_axes.push_back({v[0], v[1], v[2]});
+      solid.cell_bounds.push_back(v[3]);
+
+    } else if (keyword == "domain") {
+      const std::vector<int64_t> v = ParseIntegers(fields, 3);
+      solid.view_domain.push_back({v[0], v[1], v[2]});
+
     } else if (keyword == "vertex") {
-      vertices.push_back(ParseVertex(fields));
+      lists.back().push_back(ParseVertex(fields));
+
+    } else if (keyword == "list") {
+      CHECK(!lists.back().empty()) << "An empty list.";
+      lists.emplace_back();
 
     } else if (keyword == "region") {
       CHECK(fields.size() == 2) << line;
@@ -170,7 +192,15 @@ Solid ParseSolid(std::string_view contents) {
     }
   }
 
-  SetVertices(vertices, &solid);
+  SetVertices(lists[0], &solid);
+  for (size_t k = 1; k < lists.size(); k++) {
+    Solid other;
+    SetVertices(lists[k], &other);
+    CHECK(solid.exact_vertices.empty() && other.exact_vertices.empty())
+      << "Large coordinates aren't supported together with several lists.";
+    CHECK(other.NumVertices() == solid.NumVertices());
+    solid.other_lists.push_back(std::move(other.vertices));
+  }
   CHECK(solid.exact_vertices.empty() || solid.NumMultipliers() == 0)
     << "Large coordinates aren't supported together with symmetries.";
   CHECK(solid.NumVertices() >= 4 && solid.NumVertices() <= MAX_VERTICES)
@@ -191,6 +221,9 @@ Solid ViewChart(const Solid &solid, int c) {
   Solid shifted = solid;
   for (Int3 &v : shifted.vertices) {
     v = {v[c], v[(c + 1) % 3], v[(c + 2) % 3]};
+  }
+  for (std::vector<Int3> &list : shifted.other_lists) {
+    for (Int3 &v : list) v = {v[c], v[(c + 1) % 3], v[(c + 2) % 3]};
   }
   for (BigInt3 &v : shifted.exact_vertices) {
     v = {v[c], v[(c + 1) % 3], v[(c + 2) % 3]};
