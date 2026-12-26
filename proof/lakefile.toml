@@ -132,6 +132,10 @@ name = "CompactSeptopertM18"
 globs = ["CompactSeptopertM18.+"]
 
 [[lean_lib]]
+name = "CompactChippedM18"
+globs = ["CompactChippedM18.+"]
+
+[[lean_lib]]
 name = "CompactSeptopertClassic"
 globs = ["CompactSeptopertClassic.+"]
 
