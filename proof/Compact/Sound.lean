@@ -65,6 +65,37 @@ theorem rotRow_spec {b : Box} {r : ℤ × ℤ × ℤ × ℤ} (hB : 0 ≤ r.2.2.2
   have g1 := g 1 (Or.inl rfl); have g2 := g (-1) (Or.inr rfl)
   rw [abs_le]; constructor <;> linarith
 
+theorem leastTerm_le (c : ℤ) {lo hi : ℕ} {x : ℝ} (h0 : (lo : ℝ) ≤ 16384 * (x + 1)) (h1 : 16384 * (x + 1) ≤ hi) : (leastTerm c lo hi : ℝ) ≤ 16384 * (c * x) := by
+  match c with
+  | .ofNat n =>
+    have := mul_le_mul_of_nonneg_left h0 (show (0 : ℝ) ≤ (Int.ofNat n : ℤ) by rw [Int.ofNat_eq_natCast, Int.cast_natCast]; exact n.cast_nonneg)
+    unfold leastTerm
+    push_cast at this ⊢
+    linarith
+  | .negSucc n =>
+    have := mul_le_mul_of_nonpos_left h1 (show ((Int.negSucc n : ℤ) : ℝ) ≤ 0 by exact_mod_cast (Int.negSucc_lt_zero n).le)
+    unfold leastTerm
+    rw [Int.cast_mul, Int.cast_sub]
+    push_cast at this ⊢
+    linarith
+
+theorem mixedRow_spec {b : Box} {r : Pt × Pt} (h : mixedRow b r = true) {p q x y z : ℝ} (hb : InBox b p q x y z) :
+    0 ≤ (r.1.1 : ℝ) + r.1.2.1 * p + r.1.2.2 * q + r.2.1 * x + r.2.2.1 * y + r.2.2.2 * z := by
+  unfold mixedRow at h
+  split at h
+  next n e =>
+    have e := congrArg (Int.cast (R := ℝ)) e
+    simp only [Int.ofNat_eq_natCast] at e
+    push_cast at e
+    have := leastTerm_le r.1.2.1 hb.p0 hb.p1'
+    have := leastTerm_le r.1.2.2 hb.q0 hb.q1
+    have := leastTerm_le r.2.1 hb.x0 hb.x1
+    have := leastTerm_le r.2.2.1 hb.y0 hb.y1
+    have := leastTerm_le r.2.2.2 hb.z0 hb.z1
+    have : (0 : ℝ) ≤ n := n.cast_nonneg
+    linarith
+  · exact absurd h (by simp)
+
 end Kernel
 
 section
@@ -83,10 +114,10 @@ theorem Region.small_of_test {R : Region} (h : smallRegion R = true) : R.Small :
 theorem inRegion_sound [Lane] (ht : 90 < top) {sym : Bool} {R : Region} (hR : R.Small) (o : b.Ordered) (h : inRegion sym R b = true) {p q x y z : ℝ} (hb : InBox b p q x y z)
     (hs : sym = true → q ≤ p) : InRegion R p q (uv 0 1 x y z) := by
   unfold inRegion at h
-  rw [Bool.and_eq_true] at h
-  obtain ⟨hr, hv⟩ := h
+  simp only [Bool.and_eq_true] at h
+  obtain ⟨⟨hr, hm⟩, hv⟩ := h
   obtain ⟨pv, qv, n1, n2, _, hv, hH, h1, h2, _⟩ := views_spec o hv
-  refine ⟨fun r hx => ?_, fun r hx => ?_⟩
+  refine ⟨fun r hx => ?_, fun r hx => ?_, fun r hx => mixedRow_spec (List.all_eq_true.mp hm r hx) hb⟩
   · obtain ⟨w, hw, h0, hp, hq⟩ := hH.hull (16384 * p) (16384 * q) (by linarith [hb.p0]) (by linarith [hb.p1']) (by linarith [hb.q0]) (by linarith [hb.q1])
       (fun h => by linarith [hs h])
     obtain ⟨c0, c1, c2⟩ := hR.1 r hx
