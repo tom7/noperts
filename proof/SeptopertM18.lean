@@ -1,6 +1,7 @@
 module
 
 public import SeptopertM18.IsNotRupert
+public import SeptopertM18.Vertices
 public import Nopert
 
 @[expose] public section
@@ -9,7 +10,7 @@ public import Nopert
 # The SeptopertM18 is not Rupert
 
 The **SeptopertM18** is the convex polyhedron whose vertices are the seven points
-`septopert` below. This file is the entry point for its result: it states
+`septopert` (`SeptopertM18/Vertices.lean`). This file is the entry point for its result: it states
 exactly what Lean has checked about it.
 
 ## What `IsRupert` means
@@ -62,17 +63,6 @@ rerun the verification, and the times it takes.
 namespace SeptopertM18
 
 open Noperts Noperts.Pipeline
-
-/-- The seven vertices of the SeptopertM18. They are exact rational numbers; written
-over the common denominator 32 they are integers (see `septopert.md`). -/
-noncomputable def septopert : Finset ℝ³ :=
-  {!₂[-9/16, 9/32, 9/32],
-   !₂[9/32, -9/16, 9/32],
-   !₂[9/32, 9/32, -9/16],
-   !₂[17/32, 3/32, 3/32],
-   !₂[3/32, 17/32, 3/32],
-   !₂[3/32, 3/32, 17/32],
-   !₂[-9/32, -9/32, -9/32]}
 
 /-- The certificate data is valid: there are four solution tables, one for each
 of the four charts that together cover every rotation, each passing Lean's

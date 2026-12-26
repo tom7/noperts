@@ -56,3 +56,7 @@ The random numbers have fixed seeds, so the files are always the same.
 - `motion-lp.h`: the linear program for the best motion.
 - `decompose.h`: the search for the tree of one cube, and the file format.
 - `make-cubes.cc`: the main program.
+- `write-kernel-data.cc`: writes a certificate as text for Lean.
+- `kernel-modules.h`: the Lean modules, from this text. A large certificate is
+  cut into parts.
+- `make-modules.cc`: the program that writes the modules.

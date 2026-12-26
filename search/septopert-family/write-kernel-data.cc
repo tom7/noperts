@@ -1,4 +1,4 @@
-// Writes the certificate of a cube as Lean data for SeptopertFamilyKernel/Check.lean, for make_modules.py.
+// Writes the certificate of a cube as Lean data for SeptopertFamilyKernel/Check.lean, for make-modules.cc.
 //   write-kernel-data X Y Z IN.cube OUT.txt      (IN.cube is a file written by make-cubes)
 #include <algorithm>
 #include <cstdio>

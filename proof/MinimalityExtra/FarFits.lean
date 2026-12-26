@@ -1,5 +1,6 @@
 module
 
+public import MinimalityExtra.IntegerSolid
 public import MinimalityExtra.NearShell
 public import Pipeline.AsymmetricModel
 public import Pipeline.FarTree
@@ -10,7 +11,7 @@ public import Pipeline.FarTree
 `fitsOnlyWithin_of_farTables`: Let `v` be rational points for which the four far tables of `Pipeline.FarTree` are valid, with the
 ball `|w| ≤ 1 / R`. Then a shadow of `v` fits into a shadow of `v`, even with contact, only if the relative rotation has a Cayley vector
 of length at most `1 / R` (`FitsOnlyWithin`). This is a Lean proof. The validity of the tables is its hypothesis, and for a particular solid
-a compiled program verifies it.
+a compiled program verifies it. `IntegerSolid.fitsOnlyWithin_points` is the same for integer points that are divided by a number.
 -/
 
 @[expose] public section
@@ -63,3 +64,28 @@ theorem fitsOnlyWithin_of_farTables {n : ℕ} [NeZero n] {v : Fin n → Fin 3 �
   exact mul_inv_le_one
 
 end MinimalityExtra
+
+namespace MinimalityExtra.IntegerSolid
+open Noperts Noperts.Pipeline
+open NearCover (V3)
+
+variable {n : ℕ} {P : List V3}
+
+/-- **The far part**: valid far tables of the rational points `q`, which are the integer points divided by `D`. -/
+theorem fitsOnlyWithin_points [NeZero n] {q : Fin n → Fin 3 → ℚ} {D : ℚ} {R : ℕ}
+    (hq : ∀ i, q i 0 = (entry P i).1 / D ∧ q i 1 = (entry P i).2.1 / D ∧ q i 2 = (entry P i).2.2 / D)
+    (hv : ∀ i, (1 / 100 : ℚ) ≤ q i 0 ^ 2 + q i 1 ^ 2 + q i 2 ^ 2 ∧ q i 0 ^ 2 + q i 1 ^ 2 + q i 2 ^ 2 ≤ (1 - 1 / 10 ^ 12) ^ 2)
+    (h : @FarTree.FarTablesValid (SolidModel.ofVertices n q hv) 0 (1 / R ^ 2)) : FitsOnlyWithin (points n P) R := by
+  refine FitsOnlyWithin.of_smul (c := 1 / (D : ℝ)) ?_
+  have e : (fun i => (1 / (D : ℝ)) • points n P i) = fun i => toR3 (q i) := by
+    funext i
+    obtain ⟨h0, h1, h2⟩ := hq i
+    ext c
+    fin_cases c
+    · simp [points, vec, toR3, h0]; ring
+    · simp [points, vec, toR3, h1]; ring
+    · simp [points, vec, toR3, h2]; ring
+  rw [e]
+  exact MinimalityExtra.fitsOnlyWithin_of_farTables hv h
+
+end MinimalityExtra.IntegerSolid

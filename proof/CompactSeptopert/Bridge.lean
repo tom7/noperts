@@ -1,13 +1,13 @@
 module
 
 public import CompactSeptopert.Final
-public import Septopert.Integer
+public import Septopert.Vertices
 
 @[expose] public section
 
 /-! # The statement for `Septopert.intVerts`
 
-Only this file imports the older proof, for its definition of the vertex set. Nothing in the compact proof needs it. -/
+`Septopert/Vertices.lean` defines the vertex set. The older proof is about the same set. -/
 
 namespace CompactSeptopert
 
