@@ -1,10 +1,10 @@
 module
 
 public import MinimalityExtra
-public import Pipeline.SymmetryDistance
+public import MinimalityExtra.SymmetryDistance
 public import MinimalityExtra.RobustCriterion
 public import MinimalityExtra.SymmetryLimit
-import Pipeline.CayleyNear
+import MinimalityExtra.CayleyNear
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.FieldSimp
 

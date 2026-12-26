@@ -14,8 +14,8 @@ rotation. Together the inequalities are the `Cell`; they follow from the fact th
 
 The cases are: `none`; `s3`, all permutations of the coordinates; `td`, all symmetries of the tetrahedron; `icosa`, the rotations of the icosahedron; `icosaFull`, all its symmetries;
 `cube`, the rotations of the cube; and `c5`, the rotations around one axis by multiples of a fifth of a turn. All numbers here are integers, but not those in the matrices for
-`icosa`, `icosaFull` and `c5`. `Group.lean` has the groups, and `Reduction.lean` proves that a pose can be moved to the domain, for all permutations of the coordinates and for
-the symmetries of the tetrahedron. `ViewCharts.lean` does this for solids without symmetries. The library has no such theorem for the other cases yet.
+`icosa`, `icosaFull` and `c5`. `Group.lean` has the groups, and `Reduction.lean`, `Icosahedral.lean`, `IcosahedralFull.lean`, `Cube.lean` and `Fivefold.lean` prove that a pose can be
+moved to the domain.
 -/
 
 namespace Compact

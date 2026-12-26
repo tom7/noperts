@@ -1,10 +1,12 @@
-# Certificates for the family of the Septopert
+# Two searches for the family of the Septopert
 
 The Septopert, the Septopert Classic and other solids with seven vertices belong
 to one family: solids with the symmetry of a triangular pyramid, with three
-parameters up to similarity. The program here makes the certificates for a Lean
-theorem about the family. The kernel of Lean checks them, so the C++ code need
-not be trusted.
+parameters up to similarity. The programs here make the certificates for two
+Lean theorems about the family. The kernel of Lean checks the certificates, so
+the C++ code need not be trusted.
+
+## Near the symmetric noperts
 
 `make-boxes.exe` makes `proof/SeptopertFamilyWithin/Box0.lean` to `Box9.lean`.
 All symmetric noperts with the faces of the Septopert are, up to similarity, in
@@ -20,7 +22,7 @@ The kernel needs about five minutes of CPU time for the ten files, and up to
 those in the repository. This takes about 20 minutes with 6 threads. The random
 numbers have fixed seeds, so the files are always the same.
 
-## What a certificate says
+### What a certificate says
 
 After a rigid motion, it is enough to consider displacements that are odd under
 a mirror of the solid. They are given by six numbers. Ten boxes contain the 49
@@ -39,7 +41,7 @@ rays of the cone. The coefficients are polynomials of degree 3 in the
 parameters. Lean tests their Bernstein coefficients, which is almost exact, so
 one box can be as large as 8 cubes. A rule can serve many cones.
 
-## How the program finds it
+### How the program finds it
 
 - It works with views that have the same outline for all solids of the box.
 - For a cone, it first tries the rules that it has. If none of them serves the
@@ -60,6 +62,35 @@ The kernel keeps all numbers of a theorem in memory. So each file has several
 theorems with at most about 150 cones each, for some of the 32 orthants or for a
 part of one of them.
 
+## Members with small coordinates
+
+`make-rules.exe` makes `proof/SeptopertFamily/Rules.lean`: Rupert passages for the
+members of height below 7. The Lean theorem
+`not_isNopert_of_familyHeight_lt_seven` says that none of them is a nopert, so
+the Septopert has the smallest possible integer coordinates. It has no
+hypothesis: the kernel checks the file in about 10 seconds.
+
+    make && ./make-rules.exe ../../proof/SeptopertFamily/Rules.lean
+
+This takes about 40 seconds with 8 threads. The random numbers have fixed seeds,
+so the file is always the same.
+
+A translation, a reflection and the exchange of the two triangles leave 22,493
+members. In 6,524 of them one vertex is in the hull of the others. The rest
+needs passages, but one rule serves many members: two rotations (integer
+quaternions), a translation that is linear in the parameters, and an outline of
+the outer shadow. The program
+
+- looks for two views with much room for each shape, by small random steps, first
+  from random views, and where that fails from the views of other shapes;
+- rounds them to small integers;
+- takes the pairs of views that serve most of the shapes that are left, finds
+  the best linear translation for each by weighted least squares, and keeps the
+  best rule, until every shape has one (266 rules).
+
+Which members a rule serves is decided in exact integers, by the same test as in
+Lean.
+
 ## Files
 
 - `family.h`: the solids, the boxes and the outlines of the views.
@@ -70,3 +101,6 @@ part of one of them.
 - `decompose.h`: the search for the trees of one box.
 - `lean-module.h`: writes the Lean modules.
 - `make-boxes.cc`: the main program.
+- `passages.h`: the members with small coordinates, the search for views, the
+  rules and their exact test, and the Lean file.
+- `make-rules.cc`: the program that finds the passages.

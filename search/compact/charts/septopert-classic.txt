@@ -1,5 +1,6 @@
 # The charts of Septopert Classic (../solids/septopert-classic.txt). The format
-# is explained in ../chart-spec.h. M is in proof/Compact/SpecialCharts.lean.
+# is explained in ../chart-spec.h. M is in proof/Compact/SpecialCharts.lean, and
+# the others in proof/CompactSeptopertClassic/SeptopertClassic.lean.
 
 # The view (1, 0, -1) is normal to a mirror: the mirror image of a pose near the
 # identity is near the identity too.

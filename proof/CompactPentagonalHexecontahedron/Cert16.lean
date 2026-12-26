@@ -1,0 +1,46 @@
+module
+
+public import CompactPentagonalHexecontahedron.Solid
+
+@[expose] public section
+
+/-!
+# The certificate, file 16 of 46
+
+Written by `search/compact/write-lean.cc`.
+-/
+
+namespace CompactPentagonalHexecontahedron
+
+open Compact
+
+set_option maxRecDepth 100000
+
+theorem part_0_29 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered V .icosa regions 0 ⟨16384, 24576, 16384, 24576, 8192, 16384, 20480, 24576, 12288, 16384⟩ :=
+  check_sound_between hV (fuel := 76) (D :=
+    0x109ada840a709e07d27061029c26289747e830a10d991e81029b7f28974b2dce2cea08204ab382bb0f03671bc85309384ab30166869411d50aa56361413b0703651438a339b8a82601559cb9482b032ac50c3aa720b118334215d333be05925fb056045542478cc07408c42abf7d501093449d79a8a4095090aecf309c98960857880b738ce6a4db1338a15d2122ef4ce9fb4866ab05577985b6be1aac865c8aacd55aac5383a1aae9811056c030c65ec804e67e62b026eac23bd7e10109344ee102126ab5958989424559dc9f1b1f3d37148c17485dec83bdf76342e8889760121b6552a0ed94282621823a8048234481d81e37b45dd78ad24d4656a8484052808acdd80c5504cf7445db96831b5891f7d4ac17425dca5a8b3337724fab2dd3b00a9a1e52a952c8942376279d9294b659a36ec4f0274301208d113216c6880b477131e6a8da5af4dc8b19bf39ec31ad398049634f0a0c12a0aaceb79adc2182ad544ba232e513094ab09ec569407b71a4e4c15862af58aa4c2acf5756a31ccac160a811487bd9b2e28eb5642f08077808ef58c4a01d1ca431b13e5b056ab58771a4a5a50c13d6211dfd5939a863056188974431bcb066d6237cb1198d69e11e9fa08dce6210485565f6155e8558d604b8640d84fd407b3636012d2c09b3cb3139090a1013b23cd2735a1889d5635981175de772f21be662a89af3d81f1a4dc3c76034209b12d5bf1a05d014d1616c6080b2)
+    (by decide +kernel)
+
+theorem part_0_30 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered V .icosa regions 0 ⟨16384, 24576, 16384, 24576, 8192, 16384, 24576, 32768, 0, 16384⟩ :=
+  check_sound_between hV (fuel := 76) (D :=
+    0x5b1899391e)
+    (by decide +kernel)
+
+theorem part_0_31 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered V .icosa regions 0 ⟨16384, 24576, 24576, 32768, 0, 16384, 16384, 32768, 0, 16384⟩ :=
+  check_sound_between hV (fuel := 76) (D :=
+    0x1c2d894c9c8f3bbfe85a41450255d93320b2d82b1c991cc296e4675a59b75a68242b30daef475d9cacb68cdd95a94964777125884fb2ee98ab96f62a645d395516ecac9208242ab4ee98f6daa44f2b3684413ae384420536301e843732c41199b0aeaf9f8414984557b133c9918a655ed939155762da548c5364dd1257cdeab1ae48a6cb8177ea127dd403049aa1a67d945a8dd4b8255d89b40be67f59810935809046e421029aba35a356db3c5bd06aafd091120a56d3e421029b3c09a8241029b5a51ce81b4e40ae90977599679fb38ce27ba36d55cb685c4cad79ab9c99d5d4b56aa6ca11c2d8a1016f62439309040aafbb6aaf8dea06097570e536d594e086609714ec2d85b14202d771d1056011524cb9a31989bdd208d8daedad4370446291165c332549da2589198e256baf5cd1581c3b77e04cb8a55d0a612b4702d8a1016b910114686117341077f9930424d7847b910424d6a867a664e40424d0243264005b12042ca05b138819e8c85b0ef8b0b2)
+    (by decide +kernel)
+
+theorem part_0_32 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered V .icosa regions 0 ⟨24576, 32768, 16384, 32768, 0, 16384, 16384, 32768, 0, 16384⟩ :=
+  check_sound_between hV (fuel := 76) (D :=
+    0x7)
+    (by decide +kernel)
+
+theorem part_0_33 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered V .icosa regions 0 ⟨16384, 24576, 16384, 24576, 0, 8192, 16384, 32768, 16384, 32768⟩ :=
+  check_sound_between hV (fuel := 76) (D :=
+    0x5b18f8b61e)
+    (by decide +kernel)
+
+end CompactPentagonalHexecontahedron
+
+end

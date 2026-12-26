@@ -35,22 +35,22 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   `SpecialTypes.lean`, `Cases.lean`).
 * Types 07, 14: two quadrilaterals sharing a vertex; the residual rectangle
   position is refuted from the facets.
-* Type 02: one sign-matrix SAT core (`H02.SAT.isRupert_type02`), and by hand the
-  rectangle positions it leaves out (`H02.SAT.isRupert_of_rectPos`, the corner
+* Type 02: one sign-matrix SAT core (`H02.SAT.hasInwardMotion_type02`), and by hand the
+  rectangle positions it leaves out (`H02.SAT.hasInwardMotion_of_rectPos`, the corner
   wedge).
-* Type 18: one sign-matrix SAT core (`H18.SAT.isRupert_type18`), and by hand the
-  tower positions it leaves out (`H18.SAT.isRupert_of_towerPos`, Theorem E*).
+* Type 18: one sign-matrix SAT core (`H18.SAT.hasInwardMotion_type18`), and by hand the
+  tower positions it leaves out (`H18.SAT.hasInwardMotion_of_towerPos`, Theorem E*).
 * Types 09, 20: one sign-matrix SAT core each, with no position left out
-  (`H09.SAT.isRupert_type09`, `H20.SAT.isRupert_type20`).
+  (`H09.SAT.hasInwardMotion_type09`, `H20.SAT.hasInwardMotion_type20`).
 * Type 08: one sign-matrix SAT core (`Type08SAT/`), and the right prisms over a
   quadrilateral by `Type08Sp.C2.k20_prism3` (`Prism08`).
 * Type 16: one sign-matrix SAT core (`H16.SAT.core16One`), and by hand the
-  solids it leaves out (`H16.SAT.isRupert_PL_le`: the Slide Lemma and split
-  leaves).  Entry: `H16.SAT.isRupert_type16`, at every metric.
+  solids it leaves out (`H16.SAT.hasInwardMotion_PL_le`: the Slide Lemma and split
+  leaves).  Entry: `H16.SAT.hasInwardMotion_type16`, at every metric.
 * Type 21: the sign-matrix SAT route, with no position left out; its clause set
-  is checked as two cores, A and B (`H21.SAT.type21_isRupert`).
+  is checked as two cores, A and B (`H21.SAT.type21_hasInwardMotion`).
 * Type 24 (`not_type24_closed`): off the obtuse corner `OB1`, one sign-matrix
-  SAT core, used for a shape and its mirror image (`T24.isRupert_offOB1`).  On
+  SAT core, used for a shape and its mirror image (`T24.hasInwardMotion_offOB1`).  On
   `OB1`, `T24.type24_rupert_or_hole` leaves the set `T24.Hole24`, which region
   lemmas close (`T24.ChamberAssembly`, `type24_coreRest`).
 * Type 29: the octahedron `K − 6` with its cap (`type29_cap`), in the normal
@@ -98,8 +98,8 @@ hold general lemmas and definitions; the module table lists them.
   `isRupert_of_admissibleViews_nonempty` (`Crossing.lean`): if, for a planar
   non-collinear `W ⊆ V`, some view projects every other point of `V` into the
   relative interior of `conv W`, then `V` is Rupert.  Crossing form
-  `isRupert_of_crossing`; the waist lemma `isRupert_of_waist` (`Pyramid.lean`).
-* Cor. 5.3 — `isRupert_of_pyramid`: pyramids.
+  `hasInwardMotion_of_crossing`; the waist lemma `hasInwardMotion_of_waist` (`Pyramid.lean`).
+* Cor. 5.3 — `hasInwardMotion_of_pyramid`: pyramids.
 * Cor. 5.6 — `hasInwardMotion_of_card_le_five`: at most 5 vertices.
 * Cor. 5.7 — `isRupert_bicappedTetrahedron`: bicapped tetrahedra (T7).
 
@@ -108,7 +108,7 @@ hold general lemmas and definitions; the module table lists them.
 | type | faces | description | Lean |
 |---|---|---|---|
 | T1 | 2 △ + 3 □ | triangular prism | `hasInwardMotion_frustum`, `hasInwardMotion_parallelPrism`, `hasInwardMotion_translationPrism_all`, `hasInwardMotion_of_all_partners` |
-| T2 | 1 ⬠ + 5 △ | pentagonal pyramid | `isRupert_of_pyramid` |
+| T2 | 1 ⬠ + 5 △ | pentagonal pyramid | `hasInwardMotion_of_pyramid` |
 | T3 | 2 □ + 4 △ | tetragonal antiwedge | `IsT3`, `isRupert_T3` |
 | T4 | 1 □ + 6 △ | octahedron with two adjacent faces coplanar | `IsT4`, `isRupert_T4` |
 | T5 | 1 □ + 6 △ | square pyramid with a cap on one lateral face | `IsCappedSquarePyramid`, `isRupert_cappedSquarePyramid_all` |
@@ -126,7 +126,7 @@ The coplanar-silhouette theorem covers T2, T7, most of T1 and most of T5
   horizontal double normal; so without one there is a passage.
 * Lemma 7.4 — `exists_badDir_of_hdn` (`BadViews.lean`): horizontal double
   normals occur only on finitely many great circles of views.
-* Theorem 7.5 — `isRupert_of_genericUnimodalView`.
+* Theorem 7.5 — `hasInwardMotion_of_genericUnimodalView`.
 * Theorem 7.7 — `hasInwardMotion_translationPrism` (`Prism.lean`).
 * Cor. 7.8 (Condition A) — `isRupert_octahedron_conditionA`.
 * Theorem 7.3 with ties (`RobustUnimodal.lean`, `RobustCert.lean`): the depths
@@ -150,7 +150,7 @@ The coplanar-silhouette theorem covers T2, T7, most of T1 and most of T5
   Lemma 9.8 — `arc_lemma`.
 * Octahedra in general position — `hasInwardMotion_octahedron_generic`.
 * Two parallel opposite faces — `hasInwardMotion_octahedron_parallel`, using
-  Lemma 9.11 — `hasInwardMotion_weak_edge`, and `isRupert_of_tilted_unimodal_σ`.
+  Lemma 9.11 — `hasInwardMotion_weak_edge`, and `hasInwardMotion_of_tilted_unimodal_σ`.
 
 **L10. The classification step** (step 5; `SixGale.lean`, `SixClass.lean`)
 * Theorem 10.0 — `hasInwardMotion_of_card_le_six`, `isRupert_of_card_le_six`.
@@ -164,10 +164,10 @@ The coplanar-silhouette theorem covers T2, T7, most of T1 and most of T5
 
 **L11. Seven points with a face of five or six** (`FaceChain.lean`,
 `FaceFive.lean`; Theorem A)
-* Theorem A — `isRupert_of_card_seven_of_facet`; at the entry point,
-  `facet_card_le_four_of_isNopert`.
-* `exists_lowerChain'`, `cross2_pos_of_consecutive'`, `isRupert_edgeOn_dir`,
-  `isRupert_cycle_edgeOn`, `isRupert_caseI`, `isRupert_caseII`.
+* Theorem A — `hasInwardMotion_of_card_seven_of_facet`; at the entry point,
+  `facet_card_le_four_of_isFirstOrderNopert`.
+* `exists_lowerChain'`, `cross2_pos_of_consecutive'`, `hasInwardMotion_edgeOn_dir`,
+  `hasInwardMotion_cycle_edgeOn`, `hasInwardMotion_caseI`, `hasInwardMotion_caseII`.
 
 **L12. The view along an edge between two quadrilaterals** (`EdgeView.lean`)
 * A cycle of distinct depths with one local minimum (or one local maximum) is
@@ -178,14 +178,14 @@ The coplanar-silhouette theorem covers T2, T7, most of T1 and most of T5
 
 **L13. The triangle-shadow lemma** (`Tri*.lean`; Lemma T)
 * Lemma T and its variants over an edge or at a vertex, with mixed tilts
-  (Lemma T′) and at ties: `isRupert_triShadow_gen`,
+  (Lemma T′) and at ties: `hasInwardMotion_triShadow_gen`,
   `TriGenFar`; the module table has the layers.
-* At the entry point: `not_two_quad_facets_vertex_obtuse_of_isNopert`.
-* The per-type theorems by Lemma T are `isRupert_type10` and its siblings
-  (`Type*.lean`), with `not_type10_of_isNopert_sv` and its siblings in
+* At the entry point: `not_two_quad_facets_vertex_obtuse_of_isFirstOrderNopert`.
+* The per-type theorems by Lemma T are `hasInwardMotion_type10` and its siblings
+  (`Type*.lean`), with `not_type10_of_isFirstOrderNopert_sv` and its siblings in
   `Cases.lean`.  Theorems with names ending in `_sv` ask general position only
-  off the special value of Lemma T′, which `isRupert_special` and
-  `isRupert_special3` settle (`SpecialValue.lean`).
+  off the special value of Lemma T′, which `hasInwardMotion_special` and
+  `hasInwardMotion_special3` settle (`SpecialValue.lean`).
 
 **Tools at special positions** (used by several types)
 * Slides along face circles (`Slide.lean`, `SlideDS.lean`, `SlideE.lean`).
@@ -216,9 +216,9 @@ and others) are not listed row by row.
 | `FirstOrder` | L1 | `eventually_forall_mem_interior`, `eventually_innerShadow_subset`, `HasInwardMotion`, `HasInwardMotion.exists_passages_near`, `HasInwardMotion.isRupert` |
 | `DoubleNormal` | L3, L4 | `exists_admissible_inward_field`, `isDoubleNormalDir_convexHull_cases`, `isDoubleNormalDir_proj_iff'` |
 | `Coplanar` | L2, L5 | `exists_motion_of_admissible`, `admissibleViews`, `exists_firstOrderInward_of_plane` |
-| `Pyramid` | waist lemma | `isRupert_of_waist` |
+| `Pyramid` | waist lemma | `hasInwardMotion_of_waist` |
 | `Planes` | plane utilities | `exists_plane_of_coplanar`, `det4`, `sum_smul_mem_interior_convexHull` |
-| `Crossing` | Theorem 5, Cor. 5.3, 5.4 | `isRupert_of_crossing`, `isRupert_of_admissibleViews_nonempty`, `isRupert_of_pyramid` |
+| `Crossing` | Theorem 5, Cor. 5.3, 5.4 | `hasInwardMotion_of_crossing`, `isRupert_of_admissibleViews_nonempty`, `hasInwardMotion_of_pyramid` |
 | `FewVertices` | Cor. 5.6 | `hasInwardMotion_of_card_le_five` |
 | `BicappedTetrahedron` | Cor. 5.7 | `hasInwardMotion_bicap_normalForm`, `isRupert_bicappedTetrahedron` |
 | `SixVertices` | L6, coplanar cases | `hasInwardMotion_frustum`, `hasInwardMotion_parallelPrism`, `isRupert_cappedSquarePyramid` |
@@ -227,11 +227,11 @@ and others) are not listed row by row.
 | `Thm73` | Theorem 7.3, glue and Step 5 | `IsCyclicUnimodal`, `HasHorizontalDoubleNormal`, `IsCyclicUnimodal.noZig`, `IsCcwPolygon.hdn_of_parallel` |
 | `BadViews` | Lemma 7.4 | `badDirs`, `exists_badDir_of_hdn` |
 | `Perturb` | genericity | `IsCcwPolygon.mem_interior_iff`, `eventually_isCcwPolygon`, `exists_rotation_near_avoiding` |
-| `Unimodal` | Lemma 7.1, Theorems 7.3, 7.5 | `exists_forces_of_not_firstOrderInward`, `isRupert_of_genericUnimodalView` |
+| `Unimodal` | Lemma 7.1, Theorems 7.3, 7.5 | `exists_forces_of_not_firstOrderInward`, `hasInwardMotion_of_genericUnimodalView` |
 | `Octahedron` | Cor. 7.8 | `IsOctahedron`, `isRupert_octahedron_conditionA` |
 | `Prism` | Theorem 7.7 | `hasInwardMotion_translationPrism` |
-| `Tilt` | Lemma 8.0, Cor. 8.0′ | `isRupert_of_tiltCert`, `isRupert_of_tilted_unimodal` |
-| `RightPrism` | Theorem 8.1 | `isRupert_rightPrism_gen`, `Type10RightPrism`, `hasInwardMotion_rightPrism`, `hasInwardMotion_translationPrism_all` |
+| `Tilt` | Lemma 8.0, Cor. 8.0′ | `hasInwardMotion_of_tiltCert`, `isRupert_of_tilted_unimodal` |
+| `RightPrism` | Theorem 8.1 | `hasInwardMotion_rightPrism_gen`, `Type10RightPrism`, `hasInwardMotion_rightPrism`, `hasInwardMotion_translationPrism_all` |
 | `L8Shapes` | Theorem 8.2, tools | `cmb`, `det3_cmb`, `NWS4`, `isRupert_cappedSquarePyramid_all` |
 | `L8T4` | Theorem 8.3 | `IsT4`, `isRupert_T4` |
 | `L8T3` | Theorem 8.4 | `IsT3`, `isRupert_T3` |
@@ -240,7 +240,7 @@ and others) are not listed row by row.
 | `Oct9Data` | L9, facets | `FacetFn`, `OctFacets` |
 | `Oct9Quad` | Lemma 9.3 | `hasInwardMotion_quad_edge` |
 | `Oct9Gale` | Gale diagram, general position | `IsDep`, `galeD`, `not_bad_of_dep`, `facet_lt_of_dep`, `GaleData`, `arc_lemma`, `hasInwardMotion_octahedron_generic` |
-| `Oct9Weak` | Lemma 9.11 | `isRupert_of_tilted_unimodal_σ`, `hasInwardMotion_weak_edge` |
+| `Oct9Weak` | Lemma 9.11 | `hasInwardMotion_of_tilted_unimodal_σ`, `hasInwardMotion_weak_edge` |
 | `Oct9Par` | parallel faces | `hasInwardMotion_octahedron_parallel` |
 | `OctahedronAll` | Theorem 9.9 | `hasInwardMotion_octahedron` |
 | `Planar` | flat sets | `isRupert_of_coplanar_of_not_collinear`, `not_isRupert_of_collinear`, `isRupert_empty` |
@@ -248,50 +248,50 @@ and others) are not listed row by row.
 | `SixGale` | Gale facts, Lemma 10.1, Prop. 10.2 | `IsDepOn`, `Six`, `GaleFrame`, `isFacetTriangle_of_gale`, `exists_split_of_no_partner`, `hasInwardMotion_of_all_partners` |
 | `SixClass` | Lemma 10.3, Theorems 10.4, 10.0 | `NF`, `NF.hasInwardMotion`, `hasInwardMotion_split_coplanar`, `isRupert_of_card_le_six` |
 | `FaceChain` | L11, the lower chain | `mem_convexHull_of_between`, `ConvPos`, `cross2_pos_of_consecutive'`, `exists_lowerChain'` |
-| `FaceFive` | L11, Theorem A | `isRupert_edgeOn_dir`, `isRupert_cycle_edgeOn`, `isRupert_caseI`, `isRupert_caseII`, `isRupert_of_card_seven_of_facet` |
+| `FaceFive` | L11, Theorem A | `hasInwardMotion_edgeOn_dir`, `hasInwardMotion_cycle_edgeOn`, `hasInwardMotion_caseI`, `hasInwardMotion_caseII`, `hasInwardMotion_of_card_seven_of_facet` |
 | `EdgeView` | L12: unimodality from a unique local extremum, tilt tests in oblique coordinates | `isCyclicUnimodal_of_localMin_unique`, `oblPt`, `tiltSign_obl`, `TiltOK` |
-| `TriShadow` | L13, Lemma T (triangle shadow), oblique frame | `tri_localMax_unique`, `oblPt_inj`, `isRupert_of_tilted_localMax`, `TriSeq` |
+| `TriShadow` | L13, Lemma T (triangle shadow), oblique frame | `tri_localMax_unique`, `oblPt_inj`, `hasInwardMotion_of_tilted_localMax`, `TriSeq` |
 | `TriShadow2` | L13, coordinate definitions for Lemma T over an edge (two vertices over the apex) | — |
-| `TriShadowChord` | L13, Lemma T′: a mixed tilt with the far-side test as `TiltOK`; a point on the far side hidden by the tilt | `isRupert_triShadow_tilt`, `chord_tiltOK` |
-| `TriShadow2Chord` | L13, the same over an edge | `vert_tiltOK_tilt`, `isRupert_triShadow2_tilt` |
-| `TriFacesChord` | L13, Lemma T′ from the faces' chains: one point on the far side | `isRupert_vertex_frame_chord`, `edge_core_chord`, `isRupert_edge_frame_chord` |
+| `TriShadowChord` | L13, Lemma T′: a mixed tilt with the far-side test as `TiltOK`; a point on the far side hidden by the tilt | `hasInwardMotion_triShadow_tilt`, `chord_tiltOK` |
+| `TriShadow2Chord` | L13, the same over an edge | `vert_tiltOK_tilt`, `hasInwardMotion_triShadow2_tilt` |
+| `TriFacesChord` | L13, Lemma T′ from the faces' chains: one point on the far side | `hasInwardMotion_vertex_frame_chord`, `edge_core_chord`, `hasInwardMotion_edge_frame_chord` |
 | `TriQuad` | L13, chains of quadrilaterals and triangles from a vertex or along an edge; two quadrilaterals sharing a vertex (Corollary T1), oblique frame | `ChainOK.far_eq` |
 | `HullChain` | L13, upper and lower chains of any finite point set with distinct `t` and no three collinear (gift wrapping), also with two points over the apex | `ChainFrom`, `exists_chainFrom`, `exists_chainOK`, `exists_chainOK_edge` |
-| `TriFacetsChord` | L13, Lemma T′ at a vertex for any two facets (one off point on the far side): frame, vertical, rotated, facet form | `isRupert_vertex_coords_chord`, `isRupert_facets_vertex_vertical_chord`, `isRupert_facets_vertex_chord`, `isRupert_of_facets_vertex_chord` |
-| `EdgeChord` | L13, Lemma T′ over an edge for any two facets sharing it (one off point on the far side): frame, vertical, rotated, facet form (`EdgeFar`) | `isRupert_edge_coords_chord`, `isRupert_facets_edge_vertical_chord`, `isRupert_facets_edge_chord`, `isRupert_of_facets_edge_chord` |
+| `TriFacetsChord` | L13, Lemma T′ at a vertex for any two facets (one off point on the far side): frame, vertical, rotated, facet form | `hasInwardMotion_vertex_coords_chord`, `hasInwardMotion_facets_vertex_vertical_chord`, `hasInwardMotion_facets_vertex_chord`, `hasInwardMotion_of_facets_vertex_chord` |
+| `EdgeChord` | L13, Lemma T′ over an edge for any two facets sharing it (one off point on the far side): frame, vertical, rotated, facet form (`EdgeFar`) | `hasInwardMotion_edge_coords_chord`, `hasInwardMotion_facets_edge_vertical_chord`, `hasInwardMotion_facets_edge_chord`, `hasInwardMotion_of_facets_edge_chord` |
 | `ParallelEdge` | At the special value of types 05, 10, 13, 17, 19, 23, 27 an edge is parallel to the line of the vertex view, so `TriGenFar` fails there | `not_triGenFar_of_parallel`, `eq_of_bary`, `bary_eq_one_of_mem`, `type05_special_parallel`, `type27_special_parallel` |
-| `TriTie` | L13, Lemma T at the tie: one concave run (`localMax_unique_of_run`, `RunSeq`), Lemma T in every sector with four modes that allow z(xa) = z(xb) (`isRupert_triShadow_gen`), chains monotone at an extreme, the frame to facet layers; the same over an edge | `isRupert_vertex_frame_tie`, `TieH`, `isRupert_of_facets_edge_tri`, `EdgePar` |
-| `Forces` | L7, Lemma 7.1 at a view without a rotation or silhouette: if every force system (forces orthogonal to the view, `⟪F v, y - v⟫ ≤ 0` at test points, in equilibrium with zero torque about the view) vanishes, Rupert; for force-estimate arguments ("Lemma T at the tie, robust form") | `isRupert_of_no_forces`, `interior_proj_convexHull_nonempty`, `force_mem_cone`, `det3_cramer` |
+| `TriTie` | L13, Lemma T at the tie: one concave run (`localMax_unique_of_run`, `RunSeq`), Lemma T in every sector with four modes that allow z(xa) = z(xb) (`hasInwardMotion_triShadow_gen`), chains monotone at an extreme, the frame to facet layers; the same over an edge | `hasInwardMotion_vertex_frame_tie`, `TieH`, `hasInwardMotion_of_facets_edge_tri`, `EdgePar` |
+| `Forces` | L7, Lemma 7.1 at a view without a rotation or silhouette: if every force system (forces orthogonal to the view, `⟪F v, y - v⟫ ≤ 0` at test points, in equilibrium with zero torque about the view) vanishes, Rupert; for force-estimate arguments ("Lemma T at the tie, robust form") | `hasInwardMotion_of_no_forces`, `interior_proj_convexHull_nonempty`, `force_mem_cone`, `det3_cramer` |
 | `TieForces` | L13, Lemma T at the tie, robust form: the scalar core of the force argument (mass on the corners above the tie is `O(δ)`, the far end loses its edge force, Cramer on the far ends' generators and torques) | `tie_core`, `cramer3`, `cramer3_bound` |
-| `TieRobust` | L13, Lemma T at the tie, robust form, geometric layer: tilted views `e_z + εv`, corner forces on their generators, the robust tie at one view and for all small tilts, Rupert (only test-point determinants and limits at `ε = 0` as hypotheses) | `tie_no_forces_at`, `tie_no_forces`, `isRupert_of_tie`, `isRupert_of_tilted_tie`, `force_eq_zero_of_left`, `IsForceSys`, `farDet` |
-| `TieFrame` | L13, Lemma T at the tie, robust form, in the oblique frame of `isRupert_triShadow_gen` (same-sign sector, corners on one side of the tie, the far determinant `λμρA (r1·(b−a))`, `farDet_obl`; at a right angle, where it vanishes, `isRupert_of_tilted_tie_right` from `TieRight`, so `TieHR`/`TieHER` need only the tie), from chains at a vertex and over an edge, and through the coords, vertical, rotated and facet layers | `isRupert_triShadow_robust`, `isRupert_vertex_frame_tieR`, `TieHR`, `edge_robust_core`, `isRupert_edge_frame_tieR`, `isRupert_of_facets_edge_tieR`, `EdgeTieR`, `TieHER` |
-| `TieRight` | L13, Lemma T at the tie, robust form, at a right angle of the far triangle (where `farDet` vanishes): torques about the other far end remove two unknowns, the corner generators are near `n2` (mass `O(δ²)`) or have nonnegative torque, the side generator's torque is `⟪a0 - a, w⟫⟪b - a, w⟫ = O(δ)` with a sign, and a `2 × 2` Cramer step finishes; scalar core, one view, small tilts, Rupert, both orientations | `tie_core_right`, `cramer2_bound`, `torque_about`, `tie_no_forces_at_right`, `tie_no_forces_right`, `isRupert_of_tie_right` |
-| `Chords` | Faces seen edge-on cost nothing: at a view `u₀`, let each *middle* `m = a + s (b − a) + δ u₀` (`0 < s < 1`, `δ ≠ 0`) lie over a chord `[a, b]` whose ends move strictly to its inner side; if every other point has a local certificate of strict inward motion at `u₀` (the polytope without its middles is first-order free), `V` is Rupert. The tilt `ω × u₀ + η v′` hides each middle or exposes it as a corner with a positive chord test (the velocity is affine in the point: `det3_vel_middle`) | `TiltCert.eventually_tilt`, `det3_vel_middle`, `exists_inner_ne_zero`, `ChordMiddle`, `eventually_tiltCert_middle`, `exists_tilt_chords`, `isRupert_of_chords` |
+| `TieRobust` | L13, Lemma T at the tie, robust form, geometric layer: tilted views `e_z + εv`, corner forces on their generators, the robust tie at one view and for all small tilts, Rupert (only test-point determinants and limits at `ε = 0` as hypotheses) | `tie_no_forces_at`, `tie_no_forces`, `hasInwardMotion_of_tie`, `hasInwardMotion_of_tilted_tie`, `force_eq_zero_of_left`, `IsForceSys`, `farDet` |
+| `TieFrame` | L13, Lemma T at the tie, robust form, in the oblique frame of `hasInwardMotion_triShadow_gen` (same-sign sector, corners on one side of the tie, the far determinant `λμρA (r1·(b−a))`, `farDet_obl`; at a right angle, where it vanishes, `hasInwardMotion_of_tilted_tie_right` from `TieRight`, so `TieHR`/`TieHER` need only the tie), from chains at a vertex and over an edge, and through the coords, vertical, rotated and facet layers | `hasInwardMotion_triShadow_robust`, `hasInwardMotion_vertex_frame_tieR`, `TieHR`, `edge_robust_core`, `hasInwardMotion_edge_frame_tieR`, `hasInwardMotion_of_facets_edge_tieR`, `EdgeTieR`, `TieHER` |
+| `TieRight` | L13, Lemma T at the tie, robust form, at a right angle of the far triangle (where `farDet` vanishes): torques about the other far end remove two unknowns, the corner generators are near `n2` (mass `O(δ²)`) or have nonnegative torque, the side generator's torque is `⟪a0 - a, w⟫⟪b - a, w⟫ = O(δ)` with a sign, and a `2 × 2` Cramer step finishes; scalar core, one view, small tilts, Rupert, both orientations | `tie_core_right`, `cramer2_bound`, `torque_about`, `tie_no_forces_at_right`, `tie_no_forces_right`, `hasInwardMotion_of_tie_right` |
+| `Chords` | Faces seen edge-on cost nothing: at a view `u₀`, let each *middle* `m = a + s (b − a) + δ u₀` (`0 < s < 1`, `δ ≠ 0`) lie over a chord `[a, b]` whose ends move strictly to its inner side; if every other point has a local certificate of strict inward motion at `u₀` (the polytope without its middles is first-order free), `V` is Rupert. The tilt `ω × u₀ + η v′` hides each middle or exposes it as a corner with a positive chord test (the velocity is affine in the point: `det3_vel_middle`) | `TiltCert.eventually_tilt`, `det3_vel_middle`, `exists_inner_ne_zero`, `ChordMiddle`, `eventually_tiltCert_middle`, `exists_tilt_chords`, `hasInwardMotion_of_chords` |
 | `EdgeChords` | Edge crossings (Lemma T over an edge with any far chain), in certificate form: two faces share the edge `vw`, `w = v − h u₀` (`h ≠ 0`, `u₀` along the edge), with far ends `A`, `B` and *middles* `c + s (A − c) + δ u₀` or `B + s (c − B) + δ u₀` (`c = v`, or `c = w` with `δ h < 0`; `EdgeMiddle`). If `K_v` (the hull without the middles and `w`) is first-order free at `u₀` (every other point has a `TiltCert`; `v` is the corner between `B` and `A` moving strictly inward; the far ends move strictly inward across the face sides), some tilt `u₀ + ε d` is free for all small `ε > 0` and `V` is Rupert. The tilt is chosen from the signs of `h G_j` (`G_j` the depth derivative of face `j`'s normal velocity): sector `S+` (`w` hidden), `S−` (`w` the corner between `B` and `A`), or a mixed sector near the boundary ray `h (A − v)` (resp. `h (B − v)`) with `w` a corner next to `v` on the apex edge. The unimodal corollary (Theorem 7.3 for `K_v`) is in `UnimodalCert` | `edge_middle_sign`, `EdgeMiddle`, `eventually_tiltCert_axle_hidden`, `eventually_tiltCert_axle_corner`, `eventually_tiltCert_axle_after`, `eventually_tiltCert_axle_before`, `eventually_tiltCert_edgeMiddle`, `exists_tilt_axle`, `exists_tilt_edgeChords`, `isRupert_of_edgeChords` |
-| `UnimodalCert` | Theorem 7.3 in certificate form, bridging it to `Chords` and `EdgeChords`: at a view `u₀` (`R u₀ = r e_z`, `r > 0`) where the silhouette is a strictly convex counterclockwise polygon `x` with cyclically unimodal depths and no horizontal double normal (other points strictly inside), some motion `(ω, τ)` has a `TiltCert` at every point and moves each corner strictly to the inner side of both its edges. Corners use their two neighbours; an interior point gets a corner certificate too (it need not lie strictly inside a triangle of points: the centre of a square), from a sign change of `cross2 (x l − q) ν` around the polygon, after perturbing `τ` so that its velocity `ν` is parallel to no `x j − q`. The bridge needs only some strictly inward first-order motion (`exists_tiltCert_of_firstOrderInward`, and likewise for the corollaries). Corollaries: `isRupert_of_chords` with `K′` (the points other than the middles) unimodal at `u₀` and the middles over its silhouette edges, and `isRupert_of_edgeChords` with `K_v` unimodal at `u₀`, `v` a silhouette corner with neighbours `A`, `B` | `TiltCert.mono`, `exists_pos_succ_neg`, `exists_cross2_pos_of_mem_interior`, `det3_corner_pos`, `corner_ne_axle`, `exists_tiltCert_of_firstOrderInward`, `isRupert_of_chords_of_firstOrderInward`, `isRupert_of_edgeChords_of_firstOrderInward`, `isRupert_of_chords_unimodal` |
-| `DepthSeparated` | Depth-separated parallel pair, generalizing Theorem 7.3: a ccw strictly convex polygon with an edge `e = [p a, p (a + 1)]` and a corner `c` with `−n_e ∈ N_c`, the corners from `c` to `a` strictly on one side of the level `z c` and those from `a + 1` back to `c` strictly on the other (`IsDepthSeparatedPair`). Corner forces in the normal cones with zero sum and zero depth moment are all parallel to `n_e` (the edge-force proof: `E2 − z_c E1` crossed with `n_e` is a sum of terms of one sign); with zero torque and not all zero they give a horizontal double normal. The stronger condition `−n_e ∈ int N_c` (a single parallel ray) is not needed for this. Rupert form at a view, certificate form (via `exists_tiltCert_of_firstOrderInward`), and `isRupert_of_chords` with a depth-separated `K′` | `IsDepthSeparatedPair`, `IsCcwPolygon.incr_outNormal`, `forces_parallel_of_depthSeparated`, `hasHorizontalDoubleNormal_of_forces_depthSeparated`, `exists_firstOrderInward_of_forces_hdn`, `exists_firstOrderInward_of_depthSeparated`, `isRupert_of_chords_depthSeparated` |
-| `DepthSepTorque` | Single ray and torque: at a depth-separated parallel pair `(e, c)` with `−n_e ∈ int N_c` (`PairInterior`: both neighbours of `c` strictly farther in `⟪n_e, ·⟫`; needed, since a neighbour parallel to `e` could carry force) the balanced corner forces in the normal cones are the single ray `f c = −s n_e`, `f a = α n_e`, `f (a+1) = β n_e`, zero elsewhere; its torque is `s · pairTorque` with `pairTorque = ⟪p c − q, d_e⟫` (`q` the point of `e` at depth `z c`), so `pairTorque ≠ 0` leaves no nonzero balanced zero-torque system, and `pairTorque = 0` is a horizontal double normal. Lemma 7.1 glue taking that criterion directly (no HDN hypothesis on the whole rim), and the Rupert forms (standard view, rotated view, `isRupert_of_chords`) with `¬HasHorizontalDoubleNormal` replaced by the pair's torque | `PairInterior`, `pairTorque`, `forces_supported_of_depthSeparated`, `sum_cross2_of_depthSeparated`, `no_balanced_zeroTorque_of_depthSeparated`, `exists_firstOrderInward_of_forces_zero`, `exists_firstOrderInward_of_depthSeparated_torque`, `exists_firstOrderInward_image_of_depthSeparated_torque`, `isRupert_of_chords_depthSeparated_torque` |
+| `UnimodalCert` | Theorem 7.3 in certificate form, bridging it to `Chords` and `EdgeChords`: at a view `u₀` (`R u₀ = r e_z`, `r > 0`) where the silhouette is a strictly convex counterclockwise polygon `x` with cyclically unimodal depths and no horizontal double normal (other points strictly inside), some motion `(ω, τ)` has a `TiltCert` at every point and moves each corner strictly to the inner side of both its edges. Corners use their two neighbours; an interior point gets a corner certificate too (it need not lie strictly inside a triangle of points: the centre of a square), from a sign change of `cross2 (x l − q) ν` around the polygon, after perturbing `τ` so that its velocity `ν` is parallel to no `x j − q`. The bridge needs only some strictly inward first-order motion (`exists_tiltCert_of_firstOrderInward`, and likewise for the corollaries). Corollaries: `hasInwardMotion_of_chords` with `K′` (the points other than the middles) unimodal at `u₀` and the middles over its silhouette edges, and `isRupert_of_edgeChords` with `K_v` unimodal at `u₀`, `v` a silhouette corner with neighbours `A`, `B` | `TiltCert.mono`, `exists_pos_succ_neg`, `exists_cross2_pos_of_mem_interior`, `det3_corner_pos`, `corner_ne_axle`, `exists_tiltCert_of_firstOrderInward`, `hasInwardMotion_of_chords_of_firstOrderInward`, `isRupert_of_edgeChords_of_firstOrderInward`, `hasInwardMotion_of_chords_unimodal` |
+| `DepthSeparated` | Depth-separated parallel pair, generalizing Theorem 7.3: a ccw strictly convex polygon with an edge `e = [p a, p (a + 1)]` and a corner `c` with `−n_e ∈ N_c`, the corners from `c` to `a` strictly on one side of the level `z c` and those from `a + 1` back to `c` strictly on the other (`IsDepthSeparatedPair`). Corner forces in the normal cones with zero sum and zero depth moment are all parallel to `n_e` (the edge-force proof: `E2 − z_c E1` crossed with `n_e` is a sum of terms of one sign); with zero torque and not all zero they give a horizontal double normal. The stronger condition `−n_e ∈ int N_c` (a single parallel ray) is not needed for this. Rupert form at a view, certificate form (via `exists_tiltCert_of_firstOrderInward`), and `hasInwardMotion_of_chords` with a depth-separated `K′` | `IsDepthSeparatedPair`, `IsCcwPolygon.incr_outNormal`, `forces_parallel_of_depthSeparated`, `hasHorizontalDoubleNormal_of_forces_depthSeparated`, `exists_firstOrderInward_of_forces_hdn`, `exists_firstOrderInward_of_depthSeparated`, `hasInwardMotion_of_chords_depthSeparated` |
+| `DepthSepTorque` | Single ray and torque: at a depth-separated parallel pair `(e, c)` with `−n_e ∈ int N_c` (`PairInterior`: both neighbours of `c` strictly farther in `⟪n_e, ·⟫`; needed, since a neighbour parallel to `e` could carry force) the balanced corner forces in the normal cones are the single ray `f c = −s n_e`, `f a = α n_e`, `f (a+1) = β n_e`, zero elsewhere; its torque is `s · pairTorque` with `pairTorque = ⟪p c − q, d_e⟫` (`q` the point of `e` at depth `z c`), so `pairTorque ≠ 0` leaves no nonzero balanced zero-torque system, and `pairTorque = 0` is a horizontal double normal. Lemma 7.1 glue taking that criterion directly (no HDN hypothesis on the whole rim), and the Rupert forms (standard view, rotated view, `hasInwardMotion_of_chords`) with `¬HasHorizontalDoubleNormal` replaced by the pair's torque | `PairInterior`, `pairTorque`, `forces_supported_of_depthSeparated`, `sum_cross2_of_depthSeparated`, `no_balanced_zeroTorque_of_depthSeparated`, `exists_firstOrderInward_of_forces_zero`, `exists_firstOrderInward_of_depthSeparated_torque`, `exists_firstOrderInward_image_of_depthSeparated_torque`, `hasInwardMotion_of_chords_depthSeparated_torque` |
 | `Global` | Global passages (not near the identity pose): a pose is a passage if every inner vertex is a combination of the outer projected vertices with all weights positive (the exact fixed-pose formulation; the base for anchored poses such as the corner placement) | `isRupert_of_pos_combinations`, `outerShadow_convexHull` |
-| `ParallelFar` | Segments parallel to the view line at a far end (codimension-2 tail): `tiltOK_farComp1/2` (a vertical companion of a far end passes the far-edge test under a tilt ratio leaning toward the other face), chains `ChainOKc` with `exists_chainOKc` (points may share verticals), the vertex and edge frames with companions | `ChainOKc`, `exists_chainOKc`, `vertex_core_par`, `isRupert_vertex_frame_par`, `edge_core_par`, `isRupert_edge_frame_par` |
-| `ParallelFacets` | The vertex bridge without the parallel-segment hypothesis: coordinates, vertical, rotated and facet layers; `TriGenFarP` (distinct far depths, one far end a single vertex) | `TriGenFarP`, `isRupert_of_facets_vertex_par` |
+| `ParallelFar` | Segments parallel to the view line at a far end (codimension-2 tail): `tiltOK_farComp1/2` (a vertical companion of a far end passes the far-edge test under a tilt ratio leaning toward the other face), chains `ChainOKc` with `exists_chainOKc` (points may share verticals), the vertex and edge frames with companions | `ChainOKc`, `exists_chainOKc`, `vertex_core_par`, `hasInwardMotion_vertex_frame_par`, `edge_core_par`, `hasInwardMotion_edge_frame_par` |
+| `ParallelFacets` | The vertex bridge without the parallel-segment hypothesis: coordinates, vertical, rotated and facet layers; `TriGenFarP` (distinct far depths, one far end a single vertex) | `TriGenFarP`, `hasInwardMotion_of_facets_vertex_par` |
 | `TriFacetsEdge` | L13, Lemma T over an edge for any two facets, with interior points: frame, vertical, rotated, facet form | `orient_ne_of_frame1'`, `EdgeFar` |
-| `Type10` | L13, type 10 from Lemma T by facet-functional coordinates; Cramer for affine functionals, proportional functionals | `affine_cramer`, `affine_vanish3`, `vanish3_ratio`, `isFacet_of_index`, `isRupert_type10` |
-| `Type19` | L13, type 19, same method | `isRupert_type19` |
-| `Type13` | L13, type 13, same method | `isRupert_type13` |
-| `Type17` | L13, type 17, same method | `isRupert_type17` |
-| `Type27` | L13, type 27, same method, three views | `isRupert_type27` |
-| `Type23` | L13, type 23, same method, three views | `isRupert_type23` |
-| `Type25` | L13, type 25, same method, three views | `isRupert_type25` |
-| `Type26` | L13, type 26, same method, with an automorphism | `type26_core`, `isRupert_type26` |
-| `Type12` | L13, type 12, same method | `isRupert_type12` |
-| `Type22` | L13, type 22, same method | `isRupert_type22` |
-| `Type28` | L13, type 28, same method | `isRupert_type28` |
-| `Type05` | L13, type 05 by Lemma T (facet level), same method | `isRupert_type05_facets` |
+| `Type10` | L13, type 10 from Lemma T by facet-functional coordinates; Cramer for affine functionals, proportional functionals | `affine_cramer`, `affine_vanish3`, `vanish3_ratio`, `isFacet_of_index`, `hasInwardMotion_type10` |
+| `Type19` | L13, type 19, same method | `hasInwardMotion_type19` |
+| `Type13` | L13, type 13, same method | `hasInwardMotion_type13` |
+| `Type17` | L13, type 17, same method | `hasInwardMotion_type17` |
+| `Type27` | L13, type 27, same method, three views | `hasInwardMotion_type27` |
+| `Type23` | L13, type 23, same method, three views | `hasInwardMotion_type23` |
+| `Type25` | L13, type 25, same method, three views | `hasInwardMotion_type25` |
+| `Type26` | L13, type 26, same method, with an automorphism | `type26_core`, `hasInwardMotion_type26` |
+| `Type12` | L13, type 12, same method | `hasInwardMotion_type12` |
+| `Type22` | L13, type 22, same method | `hasInwardMotion_type22` |
+| `Type28` | L13, type 28, same method | `hasInwardMotion_type28` |
+| `Type05` | L13, type 05 by Lemma T (facet level), same method | `hasInwardMotion_type05_facets` |
 | `Type08Lemmas` | Type 08: determinant identities | `det3_mul_det3`, `eq_zero_of_inner3`, `det3_rot3` |
 | `Type08Cases` | Determinant tests at a view: no horizontal double normal, and `ZMod 4` helpers | `NoHDNAt`, `IsCyclicUnimodal.smul`, `det3_ne_zero_of_affine3` |
 | `Slide` | Sliding along a face circle: pairs of directions of rim edges, edges apart, the depth determinant along a slide along a face circle, unimodality along the slide | `pairDirs`, `EdgesApart`, `SlideTest`, `StrictUnimodal`, `eventually_unimodal_of_strict` |
-| `SlideDS` | Depth-separated pairs along a face circle (a depth-separated pair in space at the view, strict, so it persists along the slide); Lemma 7.4 by edges with the feet of the double normal, and `NoBadNormalR` (a bad direction normal to the face only matters if the double normal's feet lie on the two edges: the persistent double normal); `isRupert_of_chords` at a view and along a slide, unimodal or depth-separated | `DepthSepAt`, `isDepthSeparatedPair_of_depthSepAt`, `eventually_depthSepAt`, `NoFeet`, `exists_pairDir_of_hdn'`, `NoBadNormalR`, `isRupert_of_chordViewG_or`, `isRupert_of_slideG`, `UniOrSep` |
-| `Type08Rd` | Type 08: orthonormal frames, and Rupert transported along the isometry of a frame | `IsFrame`, `orthoFrameMat`, `isRupert_of_frame_image` |
+| `SlideDS` | Depth-separated pairs along a face circle (a depth-separated pair in space at the view, strict, so it persists along the slide); Lemma 7.4 by edges with the feet of the double normal, and `NoBadNormalR` (a bad direction normal to the face only matters if the double normal's feet lie on the two edges: the persistent double normal); `hasInwardMotion_of_chords` at a view and along a slide, unimodal or depth-separated | `DepthSepAt`, `isDepthSeparatedPair_of_depthSepAt`, `eventually_depthSepAt`, `NoFeet`, `exists_pairDir_of_hdn'`, `NoBadNormalR`, `hasInwardMotion_of_chordViewG_or`, `hasInwardMotion_of_slideG`, `UniOrSep` |
+| `Type08Rd` | Type 08: orthonormal frames, and Rupert transported along the isometry of a frame | `IsFrame`, `orthoFrameMat`, `hasInwardMotion_of_frame_image` |
 | `Type29` | Type 29: the cap `IsCap29` over `O = K − 6` and the symmetry `σ = (0 2)(4 5)` | `IsCap29` |
 | `Type29NF` | Type 29: the normal form `NF29` and `σ` | `NF29`, `sigma29`, `image_sigma29`, `NF29.sigma` |
 | `Type29K4` | Type 29: shared definition for the class K4 and its `σ`-image | — |
@@ -302,14 +302,14 @@ and others) are not listed row by row.
 | `EdgePair` | Edge pairs: the parameter form of an edge crossing, hidden points and middles | `edgePair_param`, `EdgeHidden`, `EdgeMid` |
 | `Type16NF` | Type 16, the normal form: frames (`nfP`, `nfV`, `det3_nfV`), `NF16` with the type inequalities, `Type16.toNF` from the facets, R1 and R2 | `nfP`, `nfV`, `det3c`, `det3_nfV`, `NF16`, `Type16.nf_core`, `Type16.toNF` |
 | `Type16Limit` | Inner products in coordinates | `inner_coords` |
-| `SlideE` | The slide with only the persistent double normal excluded | `exists_pairDir_of_hdnE`, `NoPersistHDN`, `isRupert_of_slideP` |
+| `SlideE` | The slide with only the persistent double normal excluded | `exists_pairDir_of_hdnE`, `NoPersistHDN`, `hasInwardMotion_of_slideP` |
 | `EdgeSlide` | Unimodality of a cyclic sequence in strict form | `strictUnimodal_of_cyclic` |
 | `EdgeHDN` | A double normal of a rim along the normal of a face: one end on the face's side, the other on the far minimizers | `classify_face` |
 | `RobustUnimodal` | Robust unimodality (R1)–(R3), cyclic subsequences, triangles, planar rims, one tie, limits; Steps 2–4 of Theorem 7.3 with weakly monotone runs | `IsRobustUnimodal`, `deg_lemma_weak`, `forces_parallel_weak`, `hasHorizontalDoubleNormal_of_forces_robust` |
 | `RobustCert` | Theorem 7.3 with ties in certificate form (also with `Chords`, `EdgeChords` and determinant-test views) | `IsRobustUnimodal.smul`, `isRupert_of_edgeChords_robustUnimodal`, `isRupert_of_edgeView_robust` |
 | `CaseC09Frame`, `CaseC09Tests`, `CaseC09Cross` | Frames of the seven points at two quadrilaterals: the frame `Frame09`, coordinates `C3`, the tilt test `ST`, the general frame `Frame7`, the squared lengths and Gram form of `Frame09` | `Frame09`, `CaseC09.C3`, `CaseC09.ST`, `Frame7`, `Frame09.toFrame7` |
 | `CaseC18Alg`, `CaseC18Frame`, `CaseC18Tests` | Type 18: the shape parameters, the normal-form frame, two squared lengths of the frame and the case split on `Fin 7` | `Shape18`, `Frame18`, `fin7_cases` |
-| `CaseC18Step4` | Torque of a depth-separated pair at a view, and the passage when it is nonzero | `torque3`, `isRupert_of_chordView_torque` |
+| `CaseC18Step4` | Torque of a depth-separated pair at a view, and the passage when it is nonzero | `torque3`, `hasInwardMotion_of_chordView_torque` |
 | `CaseC18Fo` | The local first-order certificate, with spin, in frame coordinates | `FoCert`, `rupert_of_foCert`, `rupert_of_foCert_eventually` |
 | `CaseC18E` | Theorem E*: a normalised family of `Frame7` shapes (`EFam`) is Rupert by an explicit first-order motion with spin | `EFam`, `lemmaD`, `eStar_cert`, `rupert_of_EFam` |
 | `Type02Frame` | Type 02: the normal-form shape and frame, and relabelling of the image | `Shape02`, `Frame02`, `isRupert_image_comp_perm` |
@@ -319,16 +319,16 @@ and others) are not listed row by row.
 | `Sector` | Robustly unimodal depths have no weak two-peak pattern | `IsRobustUnimodal.not_weak_peaks` |
 | `Type21Limit` | Type 21: the facet data | `Facets21`, `Facets21.det_ne`, `Facets21.ofAffine` |
 | `Type21Ridge` | A cross product lemma for two vectors perpendicular to two others | `cross_eq_zero_of_perp2` |
-| `Type24` | Type 24: oblique coordinates at the cap `1` by Cramer's rule, the side coefficients `ω` and `Δ`, the sides of the window, the oblique and corner view frames | `cramer_vec`, `Type24`, `omega3`, `Delta24`, `isRupert_obliqueView_frame`, `isRupert_cornerView_frame` |
+| `Type24` | Type 24: oblique coordinates at the cap `1` by Cramer's rule, the side coefficients `ω` and `Δ`, the sides of the window, the oblique and corner view frames | `cramer_vec`, `Type24`, `omega3`, `Delta24`, `hasInwardMotion_obliqueView_frame`, `hasInwardMotion_cornerView_frame` |
 | `Type24Cap` | Type 24: oblique coordinates of affine combinations of vertices | — |
 | `Type24Corner` | Type 24: values of the oblique coordinates at corners | `oblX0_two`, `oblX6_six`, `oblX2_zero'` |
 | `Type24DS` | Depth-separated pairs on depth values | — |
 | `TriBridge` | L13, convex position of four points, the vertical and general bridges from facets | `TriGenFar` |
-| `TripleTie` | The triple tie at a vertex view (the far ends tied with the shared vertex), decided by sector tilts with the ties broken lexicographically (`LexS`, `isRupert_triShadow_lex`: `isRupert_triShadow_gen` with lexicographic runs); a one-sided face is hidden (cases (a), (b), any angle), an obtuse far angle makes the mixed sector unimodal (case (c)); lifted through the coords, vertical, rotated and facet layers (`TieHW`: the robust way out only under a flag, so the triangle-face route needs no solid); a triangle face is always one-sided at the triple tie (`oneSided_tri`), so `TriGenPar` (no parallel segment) suffices | `isRupert_vertex_frame_triple`, `TripleF`, `OneSidedF`, `isRupert_vertex_frame_tieW`, `TieHT`, `TieHW`, `OneSided`, `TriGenTieT`, `isRupert_of_facets_vertex_tieT`, `TriGenPar`, `TriGenPar.tieS`, `isRupert_of_facets_vertex_tieS_or` |
-| `SpecialFrame` | The frames of the readings of Lemma T′ at the special value: Lemma T′ over an edge in coordinates with the far ends tied, the far end of the first face its strict top or bottom; Lemma T′ at a vertex with a vertical edge over a far corner (an extension of Lemma T′, in its mixed sectors with one end hidden), any number of points on the far side on the side the tilt hides | `isRupert_edge_coords_mode_chord`, `vertex_core_parc`, `isRupert_vertex_coords_parc` |
-| `SpecialTriple` | The triple tie at the special value by sector tilts at the common view, ties broken lexicographically (`isRupert_triShadow_lex`): the bare level triangle (both apex sides hidden, a vertical companion over the apex allowed), and a two-sided face on side 1 with the sector chosen by the angle at its far corner; faces as point sets; three planes through a line (`det3_affine_zero`) and its consequences for facets | `det3_affine_zero`, `wedge_pos`, `sameSide_of_facet`, `isRupert_levelTri_frame`, `isRupert_levelTri_mid_frame`, `isRupert_levelTri_two_frame`, `isRupert_levelTri_faces`, `isRupert_levelTri_two_faces` |
-| `SpecialValue` | At the special value (three faces edge-on in one view, a vertical edge over one corner) a reading at some corner works unless the triple tie, which is the level triangle (`SpecLevel`, `specLevel_of_facet`; `Tri3Level`, `tri3Level_of_facet` for three single corners); the oblique frames at the other two corners (`oblPt_R2`, `oblPt_R3`); coordinates, vertical, rotated and facet layers; no parallel segment other than the edge when the three faces separate every other pair (`edgePar_of_cover`); index forms for labelled points; the same with three single corners (types 12, 22, 28) | `isRupert_special_coords`, `isRupert_special_vertical`, `SpecLevel`, `specLevel_of_facet`, `isRupert_special`, `edgePar_of_cover`, `isRupert_special_index`, `isRupert_special3_coords`, `isRupert_special3_vertical`, `Tri3Level`, `tri3Level_of_facet`, `isRupert_special3`, `isRupert_special3_index` |
-| `SpecialTypes` | Types 05, 10, 12, 13, 17, 19, 22, 23, 27, 28 with the special value settled: the statements of `Type*.lean` with their general position asked only off the special value, and nothing there (types 17, 19, 28 take one more facet) | `isRupert_type05_sv`, `isRupert_type10_sv`, `isRupert_type12_sv`, `isRupert_type13_sv`, `isRupert_type17_sv`, `isRupert_type19_sv`, `isRupert_type22_sv`, `isRupert_type23_sv`, `isRupert_type27_sv`, `isRupert_type28_sv` |
+| `TripleTie` | The triple tie at a vertex view (the far ends tied with the shared vertex), decided by sector tilts with the ties broken lexicographically (`LexS`, `hasInwardMotion_triShadow_lex`: `hasInwardMotion_triShadow_gen` with lexicographic runs); a one-sided face is hidden (cases (a), (b), any angle), an obtuse far angle makes the mixed sector unimodal (case (c)); lifted through the coords, vertical, rotated and facet layers (`TieHW`: the robust way out only under a flag, so the triangle-face route needs no solid); a triangle face is always one-sided at the triple tie (`oneSided_tri`), so `TriGenPar` (no parallel segment) suffices | `hasInwardMotion_vertex_frame_triple`, `TripleF`, `OneSidedF`, `hasInwardMotion_vertex_frame_tieW`, `TieHT`, `TieHW`, `OneSided`, `TriGenTieT`, `hasInwardMotion_of_facets_vertex_tieT`, `TriGenPar`, `TriGenPar.tieS`, `hasInwardMotion_of_facets_vertex_tieS_or` |
+| `SpecialFrame` | The frames of the readings of Lemma T′ at the special value: Lemma T′ over an edge in coordinates with the far ends tied, the far end of the first face its strict top or bottom; Lemma T′ at a vertex with a vertical edge over a far corner (an extension of Lemma T′, in its mixed sectors with one end hidden), any number of points on the far side on the side the tilt hides | `hasInwardMotion_edge_coords_mode_chord`, `vertex_core_parc`, `hasInwardMotion_vertex_coords_parc` |
+| `SpecialTriple` | The triple tie at the special value by sector tilts at the common view, ties broken lexicographically (`hasInwardMotion_triShadow_lex`): the bare level triangle (both apex sides hidden, a vertical companion over the apex allowed), and a two-sided face on side 1 with the sector chosen by the angle at its far corner; faces as point sets; three planes through a line (`det3_affine_zero`) and its consequences for facets | `det3_affine_zero`, `wedge_pos`, `sameSide_of_facet`, `hasInwardMotion_levelTri_frame`, `hasInwardMotion_levelTri_mid_frame`, `hasInwardMotion_levelTri_two_frame`, `hasInwardMotion_levelTri_faces`, `hasInwardMotion_levelTri_two_faces` |
+| `SpecialValue` | At the special value (three faces edge-on in one view, a vertical edge over one corner) a reading at some corner works unless the triple tie, which is the level triangle (`SpecLevel`, `specLevel_of_facet`; `Tri3Level`, `tri3Level_of_facet` for three single corners); the oblique frames at the other two corners (`oblPt_R2`, `oblPt_R3`); coordinates, vertical, rotated and facet layers; no parallel segment other than the edge when the three faces separate every other pair (`edgePar_of_cover`); index forms for labelled points; the same with three single corners (types 12, 22, 28) | `hasInwardMotion_special_coords`, `hasInwardMotion_special_vertical`, `SpecLevel`, `specLevel_of_facet`, `hasInwardMotion_special`, `edgePar_of_cover`, `hasInwardMotion_special_index`, `hasInwardMotion_special3_coords`, `hasInwardMotion_special3_vertical`, `Tri3Level`, `tri3Level_of_facet`, `hasInwardMotion_special3`, `hasInwardMotion_special3_index` |
+| `SpecialTypes` | Types 05, 10, 12, 13, 17, 19, 22, 23, 27, 28 with the special value settled: the statements of `Type*.lean` with their general position asked only off the special value, and nothing there (types 17, 19, 28 take one more facet) | `hasInwardMotion_type05_sv`, `hasInwardMotion_type10_sv`, `hasInwardMotion_type12_sv`, `hasInwardMotion_type13_sv`, `hasInwardMotion_type17_sv`, `hasInwardMotion_type19_sv`, `hasInwardMotion_type22_sv`, `hasInwardMotion_type23_sv`, `hasInwardMotion_type27_sv`, `hasInwardMotion_type28_sv` |
 | `Type08S/*` | Type 08 leftovers: the right prism over a triangle plus a base point (`C2K20A`–`D`, `k20_prism3`) | `k20_prism3` |
 
 ### The SAT routes and their shared layers
@@ -345,15 +345,15 @@ checks an LRAT proof that the clauses have no satisfying assignment.
 | `SAT/Lit` | compact literals for LRAT data (`lrat_steps%`, `lrat_cnf%`) |
 | `SATRow`, `SATTree` | certificate rows packed into naturals; search trees for the route tables |
 | `SATBlocks` | the tactic `decide_blocks`: row checks 25 at a time, to bound kernel memory |
-| `LexCellBase` | the lexicographic cell certificate: a cycle that passes the tilt tests with one peak of the lexicographic depths makes the solid Rupert (`LexCell`, `isRupert_of_lexCell`) |
-| `Type08SAT/*` | type 08: data, one core (`ChkEIGHT*`, `LratEIGHT`, `LinkEIGHT`), the right prisms (`Prism08`), and `Main08` (`isRupert_of_realizes08`) |
-| `Type16SAT/*` | type 16: data, one core (`ChkONEH*`, `LratONEH`, `LinkONEH`: `core16One`), the solids it leaves out (`PLSlide16`, `ResW16`, `ResA16`), and `Main16` (`isRupert_type16`) |
-| `Type21SAT/*` | type 21: data and certificates; `Main` (`type21_isRupert`) |
-| `Type24SAT/*` | type 24 off the obtuse corner: data; `Type24SAT/K24`: one core (`ChkALL*`, `LinkALL`), the strata its class clauses exclude (`Par*`, `StrS2`, `Cube5`), and `OffOB1` (`T24.isRupert_offOB1`) |
+| `LexCellBase` | the lexicographic cell certificate: a cycle that passes the tilt tests with one peak of the lexicographic depths makes the solid Rupert (`LexCell`, `hasInwardMotion_of_lexCell`) |
+| `Type08SAT/*` | type 08: data, one core (`ChkEIGHT*`, `LratEIGHT`, `LinkEIGHT`), the right prisms (`Prism08`), and `Main08` (`hasInwardMotion_of_realizes08`) |
+| `Type16SAT/*` | type 16: data, one core (`ChkONEH*`, `LratONEH`, `LinkONEH`: `core16One`), the solids it leaves out (`PLSlide16`, `ResW16`, `ResA16`), and `Main16` (`hasInwardMotion_type16`) |
+| `Type21SAT/*` | type 21: data and certificates; `Main` (`type21_hasInwardMotion`) |
+| `Type24SAT/*` | type 24 off the obtuse corner: data; `Type24SAT/K24`: one core (`ChkALL*`, `LinkALL`), the strata its class clauses exclude (`Par*`, `StrS2`, `Cube5`), and `OffOB1` (`T24.hasInwardMotion_offOB1`) |
 | `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 02, 08, 09, 16, 18, 20, 21, 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`, `CoreK`); each type gives its data in `Shape` and `RuleData` |
-| `Type02SAT/*` | type 02: data, one core, the positions it leaves out (`Rect`), and `Main` (`isRupert_type02`) |
-| `Type18SAT/*` | type 18: data, one core, the positions it leaves out (`Tower`), and `Main` (`isRupert_type18`) |
-| `Type09SAT/*`, `Type20SAT/*` | types 09 and 20: data and one core each; `Main` (`isRupert_type09`, `isRupert_type20`) |
+| `Type02SAT/*` | type 02: data, one core, the positions it leaves out (`Rect`), and `Main` (`hasInwardMotion_type02`) |
+| `Type18SAT/*` | type 18: data, one core, the positions it leaves out (`Tower`), and `Main` (`hasInwardMotion_type18`) |
+| `Type09SAT/*`, `Type20SAT/*` | types 09 and 20: data and one core each; `Main` (`hasInwardMotion_type09`, `hasInwardMotion_type20`) |
 | `Type29SAT/*`, `Type29/SAT`, `Type29/KSAT` | type 29: data, and the single core (`Type29/KSAT/*ONEN*`, assembled in `KSAT/OneFinal`) |
 
 The imports of the proof go through `MathlibSubset.lean` (at the root of

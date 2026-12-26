@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 430" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" role="img">
+<title>Blowing up a special view</title>
+<desc>Left: boxes get smaller without end towards the special point. Right: with distance and slope as coordinates, a few boxes are enough.</desc>
+<rect width="940" height="430" fill="#fff"/>
+<rect x="60.0" y="40.0" width="155.0" height="155.0" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="215.0" y="195.0" width="155.0" height="155.0" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="215.0" y="40.0" width="155.0" height="155.0" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="60.0" y="195.0" width="77.5" height="77.5" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="137.5" y="272.5" width="77.5" height="77.5" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="137.5" y="195.0" width="77.5" height="77.5" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="60.0" y="272.5" width="38.8" height="38.8" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="98.8" y="311.2" width="38.8" height="38.8" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="98.8" y="272.5" width="38.8" height="38.8" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="60.0" y="311.2" width="19.4" height="19.4" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="79.4" y="330.6" width="19.4" height="19.4" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="79.4" y="311.2" width="19.4" height="19.4" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="60.0" y="330.6" width="9.7" height="9.7" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="69.7" y="340.3" width="9.7" height="9.7" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="69.7" y="330.6" width="9.7" height="9.7" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="60.0" y="340.3" width="4.8" height="4.8" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="64.8" y="345.2" width="4.8" height="4.8" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="64.8" y="340.3" width="4.8" height="4.8" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="60.0" y="345.2" width="2.4" height="2.4" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="62.4" y="347.6" width="2.4" height="2.4" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="62.4" y="345.2" width="2.4" height="2.4" fill="#8fc1e3" stroke="#fff" stroke-width="1.5"/>
+<rect x="60.0" y="347.6" width="2.4" height="2.4" fill="#d55e00" stroke="none" stroke-width="1"/>
+<circle cx="60.0" cy="350.0" r="7" fill="#d55e00" stroke="#fff" stroke-width="1.5"/>
+<path d="M60.0 350.0L370.0 350.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M60.0 350.0L60.0 40.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="215.0" y="378.0" font-size="16" fill="#222" text-anchor="middle">distance from the special view</text>
+<text transform="translate(38 195.0) rotate(-90)" font-size="16" fill="#222" text-anchor="middle">size of the rotation</text>
+<path d="M405.0 195.0L486.0 195.0" fill="none" stroke="#222" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M500.0 195.0L486.0 202.0L486.0 188.0Z" fill="#222" stroke="#222" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="452.0" y="175.0" font-size="16" fill="#222" text-anchor="middle">zoom in</text>
+<text x="452.0" y="222.0" font-size="16" fill="#222" text-anchor="middle">at all scales</text>
+<rect x="560.0" y="244.6" width="155.0" height="105.4" fill="#8fc1e3" stroke="#fff" stroke-width="2"/>
+<rect x="715.0" y="244.6" width="155.0" height="105.4" fill="#8fc1e3" stroke="#fff" stroke-width="2"/>
+<rect x="560.0" y="142.3" width="310.0" height="102.3" fill="#8fc1e3" stroke="#fff" stroke-width="2"/>
+<rect x="560.0" y="40.0" width="155.0" height="102.3" fill="#8fc1e3" stroke="#fff" stroke-width="2"/>
+<rect x="715.0" y="40.0" width="155.0" height="102.3" fill="#8fc1e3" stroke="#fff" stroke-width="2"/>
+<path d="M560.0 350.0L870.0 350.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M560.0 350.0L560.0 40.0" fill="none" stroke="#d55e00" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="715.0" y="378.0" font-size="16" fill="#222" text-anchor="middle">scale s</text>
+<text transform="translate(538 195.0) rotate(-90)" font-size="16" fill="#222" text-anchor="middle">rotation : distance</text>
+<text x="715.0" y="406.0" font-size="16" fill="#d55e00" text-anchor="middle">The point has become an edge.</text>
+<text x="215.0" y="406.0" font-size="16" fill="#d55e00" text-anchor="middle">The boxes never end.</text>
+</svg>

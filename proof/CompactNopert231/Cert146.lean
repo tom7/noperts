@@ -1,0 +1,31 @@
+module
+
+public import CompactNopert231.Solid
+
+@[expose] public section
+
+/-!
+# The certificate, file 146 of 288
+
+Written by `search/compact/write-lean.cc`.
+-/
+
+namespace CompactNopert231
+
+open Compact
+
+set_option maxRecDepth 100000
+
+theorem part_0_2_44 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 2 ⟨16384, 24576, 16384, 24576, 16384, 32768, 0, 16384, 16384, 32768⟩ :=
+  covered_chart hV 0 (fuel := 76) (D :=
+    0x131987a77d3283caaf7b6098bc3cceef212668f102f506ef8142ec6131b878daa31ccd07aa1ccde389f1315ee96ca08131987a012561e95c5448001d29006dcaa1af39432c0ed45b528d29f4462b9a7778a9c08d22ec8e3940eb4ebf1412bf438dc06b0ae8bce596326264cae6aab390b269caac0cd83e88d28554c46131987a1874a118a5e917a4aeffdf2bcdc541b1ce2623cead89be7b4c12b3c1ce292865e02340ca6537fae69aaae97f894b17abf9c68e60ea4d0b38aaa31e2a8cb38abe26861cea4604822e712bbf0d92616af1d57c49e2f10c004a73b2f84c32f8a4a19b8001f9e6e7a0cb17adfad95aa5b3342c5eab6131b879ec18c595e782650cd497bf2fa21026330f36546bd3b9962e5bad731ed6ca658b56eb3ce358808774c6666b72c5cb7564cb121b394bd4ae5942f3bd1ae12b8f71e39b86945455b84d9b861456655a11a)
+    (by decide +kernel)
+
+theorem part_0_2_45 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 2 ⟨16384, 24576, 24576, 32768, 16384, 32768, 0, 16384, 16384, 32768⟩ :=
+  covered_chart hV 0 (fuel := 76) (D :=
+    0x261f0f132e57437aa9ea334bb862f2b6c74e667c8fce28e8205ed2b6d3a737fb61da8770536a6ce36c9e5f36b51caf72b2203882758b356555a69ec993e2551b1b04c461e2f4cc8f17aad69e03fa3cc151d0f946204c3e1e5a66c82d3aafa94f06171d3703e6e3a7730b8eaadc935370285c7519d8c62c9b41b36c56ac2a3809c1a7f11e2d56187c5ea40b96aa8230987c3d13cfc8658bd371be8f18b7490af0a6f6467692fef10b3926f67cd04c361e3bb7f4ca9099f52f920dc62c5ee34b0ff9ad12162f55970fc1c7a62e258bd457428dfd20d8c2f2a8f27c131187953a476d42c5cadbec995e8179553184c461e7e696095dcdc454327a9c792344204c3e1e7c85896d0a6f8c6990a3c014a5d39d8ce5982eb9a885ab55c7b3e7b30b569b0d19c7332e92e2e0bb13dae33185ab519ef9f71588bc30ea7d32f57b147b3c203172d52c11a)
+    (by decide +kernel)
+
+end CompactNopert231
+
+end

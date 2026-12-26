@@ -1,0 +1,31 @@
+module
+
+public import CompactNopert231.Solid
+
+@[expose] public section
+
+/-!
+# The certificate, file 136 of 288
+
+Written by `search/compact/write-lean.cc`.
+-/
+
+namespace CompactNopert231
+
+open Compact
+
+set_option maxRecDepth 100000
+
+theorem part_0_2_19 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 2 ⟨8192, 16384, 24576, 32768, 16384, 32768, 0, 16384, 0, 16384⟩ :=
+  covered_chart hV 0 (fuel := 76) (D :=
+    0x1afbf31964f500db19ee5ff1055d0b1705d6ab2dd46593d5c6575a3994298d5f2114dc8b272af9bacc328d4473ca16c0af930130e0b4378fe49122d32afdcd105a656059a87934e613ad3225ff972b135d69988576237694ae252d364628655540db7555b4fb46b045b192f3586c8e614ac04c382d1b4de71f4a7581c4a60bdc9707977a27b8ac134c62b82a0cb6098805a377a618ca108aa137b689698bb6068394c9cd0c81257726e29d8b10334a62b46cdbefa368e3205cd4b604d82618168deb9a214d2988b671daa87c44eb3200585bb3d8f8600b119f0d9a4a31563fee66804c382d2371626944ac2e1e4d389564bcdc70ce69934ee02b68eb52167756f4145a9702af99cc61d1a16901aced82362939876b4b5f1db4ee484149a975f72b72a94c61954ca226c52e5cb24526d30d306be8de9ce9fa25a355ee5f54124d3168dd6804c382d1a)
+    (by decide +kernel)
+
+theorem part_0_2_20 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered (fun j => V j ∘ shift 0) (.c5 0) regions 2 ⟨0, 8192, 16384, 32768, 16384, 32768, 0, 16384, 16384, 32768⟩ :=
+  covered_chart hV 0 (fuel := 76) (D :=
+    0x130987b4585e50a5d6dafbb510cde56bfae5759b2348af705ae66d6a88726e28526f3e8d6a54146373ca16d9af8a6e204c261e7624eb4b4b4a05cd335d87d7b94ca616992fcba055a09934e60bad388c26130f04c2e1e6daa7330cd2acf336417255775b4c4629a55be8b6131392ab51c40984c3d1f27a9702e340b5426b8c8cdcd771659d241454976f2853112aa388d04c3e1e829bcc5e1e519208886cfad5f38a4a1b38feb41561076d56892a19bcae7bd9cdc40687c3d16fa970006ae6e798a1965aac0ec40b8aaa71184c3e1e0989c3d0cfead8e18840cda973ab8d015d96dd4b0f2500a4e59c92e75a9ce388130f87a5d9b20c52a795d3c0e125a156f2453212aa388d1)
+    (by decide +kernel)
+
+end CompactNopert231
+
+end

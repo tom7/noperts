@@ -1,7 +1,7 @@
 module
 
 public import MinimalityExtra.OddMove
-public import DeltoidalHexecontahedron.Deformation
+public import DeltoidalHexecontahedron.SqrtFive
 
 /-!
 # Noperts near the rhombicosidodecahedron

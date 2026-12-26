@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" role="img">
+<title>Checking only the corners</title>
+<desc>The highest outer corner is a maximum of linear functions, so it is convex. The inner corner is linear. If it is higher at both ends of the box, it is higher in between.</desc>
+<rect width="900" height="380" fill="#fff"/>
+<rect x="110.0" y="40.0" width="680.0" height="260.0" fill="#f6f6f6" stroke="none" stroke-width="1"/>
+<path d="M110.0 85.0L790.0 75.0L790.0 105.0L778.7 107.7L767.3 110.3L756.0 113.0L744.7 115.7L733.3 118.3L722.0 121.0L710.7 123.7L699.3 126.3L688.0 129.0L676.7 131.7L665.3 134.3L654.0 137.0L642.7 139.7L631.3 142.3L620.0 145.0L608.7 147.7L597.3 150.3L586.0 153.0L574.7 155.7L563.3 158.3L552.0 161.0L540.7 163.2L529.3 163.6L518.0 164.0L506.7 164.4L495.3 164.8L484.0 165.1L472.7 165.5L461.3 165.9L450.0 166.2L438.7 166.6L427.3 167.0L416.0 165.9L404.7 164.0L393.3 162.0L382.0 160.0L370.7 158.0L359.3 156.0L348.0 154.1L336.7 152.1L325.3 150.1L314.0 148.1L302.7 146.1L291.3 144.2L280.0 142.2L268.7 140.2L257.3 138.2L246.0 136.2L234.7 134.3L223.3 132.3L212.0 130.3L200.7 128.3L189.3 126.4L178.0 124.4L166.7 122.4L155.3 120.4L144.0 118.4L132.7 116.5L121.3 114.5L110.0 112.5Z" fill="#0072b2" stroke="none" stroke-width="0" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.14"/>
+<path d="M110.0 112.5L790.0 231.2" fill="none" stroke="#b0843f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M110.0 177.5L790.0 155.0" fill="none" stroke="#b0843f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M110.0 265.0L790.0 105.0" fill="none" stroke="#b0843f" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M110.0 112.5L121.3 114.5L132.7 116.5L144.0 118.4L155.3 120.4L166.7 122.4L178.0 124.4L189.3 126.4L200.7 128.3L212.0 130.3L223.3 132.3L234.7 134.3L246.0 136.2L257.3 138.2L268.7 140.2L280.0 142.2L291.3 144.2L302.7 146.1L314.0 148.1L325.3 150.1L336.7 152.1L348.0 154.1L359.3 156.0L370.7 158.0L382.0 160.0L393.3 162.0L404.7 164.0L416.0 165.9L427.3 167.0L438.7 166.6L450.0 166.2L461.3 165.9L472.7 165.5L484.0 165.1L495.3 164.8L506.7 164.4L518.0 164.0L529.3 163.6L540.7 163.2L552.0 161.0L563.3 158.3L574.7 155.7L586.0 153.0L597.3 150.3L608.7 147.7L620.0 145.0L631.3 142.3L642.7 139.7L654.0 137.0L665.3 134.3L676.7 131.7L688.0 129.0L699.3 126.3L710.7 123.7L722.0 121.0L733.3 118.3L744.7 115.7L756.0 113.0L767.3 110.3L778.7 107.7L790.0 105.0" fill="none" stroke="#b0843f" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110.0 85.0L790.0 75.0" fill="none" stroke="#0072b2" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110.0 85.0L110.0 112.5" fill="none" stroke="#009e73" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="110.0" cy="85.0" r="6" fill="#0072b2" stroke="#fff" stroke-width="1.5"/>
+<circle cx="110.0" cy="112.5" r="6" fill="#b0843f" stroke="#fff" stroke-width="1.5"/>
+<path d="M790.0 75.0L790.0 105.0" fill="none" stroke="#009e73" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="790.0" cy="75.0" r="6" fill="#0072b2" stroke="#fff" stroke-width="1.5"/>
+<circle cx="790.0" cy="105.0" r="6" fill="#b0843f" stroke="#fff" stroke-width="1.5"/>
+<path d="M110.0 300.0L790.0 300.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M110.0 293.0L110.0 307.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M790.0 293.0L790.0 307.0" fill="none" stroke="#222" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="450.0" y="330.0" font-size="17" fill="#222" text-anchor="middle">one coordinate of the box</text>
+<text x="96.0" y="82.0" font-size="17" fill="#009e73" text-anchor="end">check</text>
+<text x="804.0" y="82.0" font-size="17" fill="#009e73" text-anchor="start">check</text>
+<text x="395.6" y="66.8" font-size="18" fill="#0072b2" text-anchor="middle" font-weight="bold">inner corner</text>
+<text x="463.6" y="149.8" font-size="18" fill="#7d5a1e" text-anchor="middle" font-weight="bold">highest outer corner</text>
+</svg>

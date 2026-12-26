@@ -92,10 +92,10 @@ theorem exists_isOddMove : ∃ d, IsOddMove vert d := by
     · rintro ⟨_, ⟨t, rfl⟩, rfl⟩
       exact ⟨t, by simp [Matrix.toLpLin_one]⟩
 
-/-- **If the deltoidal hexecontahedron is a nopert, it is not an isolated one**, by the general theorem on odd moves. -/
-theorem hasNopertsNearby (h : IsNopert mcCooey) : HasNopertsNearby vert := by
+/-- **The deltoidal hexecontahedron is not an isolated nopert**, by the general theorem on odd moves. -/
+theorem hasNopertsNearby : HasNopertsNearby vert := by
   obtain ⟨d, hd⟩ := exists_isOddMove
-  exact nopertWithOddMoveIsNotIsolated _ _ _ convexIndependent_vert (image_vert ▸ h) hd
+  exact nopertWithOddMoveIsNotIsolated _ _ _ convexIndependent_vert (image_vert ▸ CompactDeltoidalHexecontahedron.isNopert_mcCooey) hd
 
 end DeltoidalHexecontahedron.Deformation
 

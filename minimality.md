@@ -1,20 +1,24 @@
 # Minimality: Every nopert has at least 7 vertices
 
 Every convex polyhedron with 6 or fewer vertices is Rupert, and the
-[Septopert](septopert.md) is a Nopert witness with 7 vertices. So we
+[Septopert](septopert.md) is a nopert witness with 7 vertices. So we
 achieve a tight bound: 7 is the smallest number of vertices for any
 Nopert.
 
-We also know something about the shape of a Nopert with 7 vertices: It
-is simplicial, meaning that all of its faces are triangles.
+We also know something about the shape of a nopert with 7 vertices: It
+is simplicial, meaning that it ts faces are all triangles. A simplicial
+7-vertex nopert must have ten faces.
 
-The minimality theorem is a **Lean proof**: every step is checked by
-Lean's kernel and it depends only on the standard axioms (`propext`,
-`Classical.choice`, `Quot.sound`).
+These minimality results are proved in Lean, depending on only the
+standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The
+proof that you need at least 7 vertices is relatively small, and we
+found it in a day. The proof that you need 10 faces is considerably
+more epic: It took me and three frontier models over a month to
+complete, and was originally about 1.9 million lines of Lean!
 
 Lean entry point: [`proof/Minimality.lean`](proof/Minimality.lean).
 
-## The statement
+## Vertex minimality
 
 ```lean
 /-- A nopert: a finite set of points that do not all lie in one plane (so
@@ -44,7 +48,8 @@ through a copy of itself):
   (`isRupert_iff_of_card_le_six`);
 - a nopert with exactly 7 points has no face containing 5 or more of them,
   so its faces are triangles and quadrilaterals
-  (`facet_card_le_four_of_isNopert`, from `isRupert_of_card_seven_of_facet`).
+  (`facet_card_le_four_of_isFirstOrderNopert`, from
+  `hasInwardMotion_of_card_seven_of_facet`).
 
 ## Seven-vertex Noperts are simplicial
 
@@ -75,33 +80,45 @@ included:
   (see above).
 - Types 05, 10, 12, 13, 17, 19, 22, 23 and 25–28 have direct passages:
   Some view has a triangle for its shadow, and a slightly tilted view
-  gives a passage. The special positions where this fails are ruled out
-  using the faces of the type.
+  gives a passage. This leaves a few special positions. They are
+  impossible for the faces of the type, except for a right prism with a
+  cap (type 10), which has a passage at another view.
 - Types 07 and 14 (two quadrilaterals sharing a vertex) are similar, with
   one remaining rectangle position ruled out using the faces.
-- Types 08, 09, 16, 20, 21 and 29, and type 24 away from the obtuse
-  corner of its parameter space, use SAT: The signs of certain
-  determinants at a view are boolean variables, and an unsatisfiable core
-  shows that some view gives a passage. The unsatisfiability proofs (LRAT)
-  are checked in the kernel. Types 08 and 16 also need separate arguments
-  for some solids that the core leaves out (for type 08, the right prisms
-  over a quadrilateral).
-- The obtuse corners of types 24 and 29, and types 02 and 18, have proofs
-  by hand.
+- Types 02, 08, 09, 16, 18, 20, 21, 24 and 29 use SAT: The signs of
+  certain determinants at a view are boolean variables, and an
+  unsatisfiable core shows that some view gives a passage. The
+  unsatisfiability proofs (LRAT) are checked in the kernel.
+  - For types 09, 20 and 21, this covers every solid.
+  - For types 02, 08, 16 and 18, it leaves out some special solids (for
+    type 08, the right prisms over a quadrilateral). These have separate
+    proofs by hand.
+  - For types 24 and 29, it leaves out solids with an "obtuse corner": a
+    certain vertex where none of the face angles is acute. These have long
+    proofs by hand, and were the last ones that we finished.
+
+We actually prove this via a sharper result: All of these shapes have
+*local* passages (a pose where the two shapes have arbitrarily close
+rotations). This implies that the shape is Rupert. <!-- TODO link: In
+the general case, some convex polyhedra have only local passages, and
+some have only global passages. -->
 
 See [`proof/Minimality/README.md`](proof/Minimality/README.md) for the
 map from types to Lean files.
 
 ## How it is proved
 
-The proof finds an explicit passage for every possible solid. Each
-passage is "near the identity": The inner copy is rotated by a tiny
-amount relative to the outer one, viewed from a carefully chosen
-direction. The core idea comes from discussions that David and Jason
-and I had during my [2025 attempt](https://youtu.be/QH4MviUE0_s) to
-prove the snub cube Nopert. Jason noticed that when you view a
-paper-thin square face-on, there are Rupert passages arbitrarily close
-to the identity. Historic SageMath alert:
+The proof of vertex minimality is a case analysis that every possible
+solid with 6 or fewer vertices has a Rupert passage. This is a "local"
+passage, which is "near the identity": The inner copy is rotated by a
+tiny amount relative to the outer one, viewed from a carefully chosen
+direction. (The proof actually finds these view directions and uses a
+sufficiency lemma; it doesn't construct exact passages.) The core idea
+comes from discussions that David and Jason and I had during my [2025
+attempt](https://youtu.be/QH4MviUE0_s) to prove the snub cube Nopert.
+Jason noticed that when you view a paper-thin square face-on, there
+are Rupert passages arbitrarily close to the identity. Historic
+SageMath alert:
 
 ![The twice-rotated pink square fitting inside the unrotated blue square](web/jcreed-sagemath.png)
 
@@ -114,10 +131,26 @@ axis. The waist always forms such a planar hull.) Moreover this can be
 generalized (see below) to hull vertices whose depth doesn't zig-zag
 too much.
 
-For tetrahedra, we can always look directly at one of the faces from the
-remaining vertex, so that it is in the hull. Then we just use the
-lemma above. Case analysis works for 5 vertices, and some more fancy
-machinery closes 6.
+For tetrahedra, we can always look directly at one of the faces from
+the remaining vertex, so that the vertex's projection is in the hull.
+Then we just use the lemma above. Case analysis works for 5 vertices,
+and some more fancy machinery closes 6.
+
+For the simplicial result, the proof uses a variety of different
+techniques. Many construct a view like the vertex minimality proof.
+Some cases show that one view from a small finite menu must work (e.g.
+"look along the edge between the two quad faces, or look just off the
+triangular face's normal") because one's failure forces the other to
+work. Some show that a larger collection of views cannot all fail at
+once, using a large SAT encoding. Some are truly non-constructive,
+showing the existence of a view by contradiction. (If you like, you
+can think of it as a proof that a passage-finding algorithm that
+enumerates rationals will terminate successfully!)
+
+No classification of polyhedra by face structure is assumed; everything is
+derived from the coordinates. (This includes the 29 types above: The
+classification is itself proved in Lean.)
+
 
 A bit more detail:
 
@@ -152,7 +185,3 @@ A bit more detail:
    heights, look along the segment joining them: tilting hides one behind
    the other, and if the outline is still not unimodal from either end, a
    planar silhouette (2) exists with the face as the plane.
-
-No classification of polyhedra by face structure is assumed; everything is
-derived from the coordinates. (This includes the 29 types above: The
-classification is itself proved in Lean.)

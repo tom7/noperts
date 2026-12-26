@@ -14,7 +14,7 @@ int main(int argc, char **argv) {
   CHECK(argc == 6) <<
     "Usage: ./chart-lean.exe MODULE SOLID solids/NAME.txt charts/NAME.txt "
     "CERTIFICATE\n"
-    "For example, MODULE is CompactTetOct.Solid and SOLID tetOct.";
+    "For example, MODULE is CompactSeptopert.Septopert and SOLID septopert.";
   const Solid solid = ReadSolid(argv[3]);
   const std::vector<ChartFamily> families =
     FamiliesOfSolid(ReadChartFamilies(argv[4]), solid);

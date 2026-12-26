@@ -46,9 +46,8 @@ public import MinimalityExtra.ThreefoldEdge
 public import MinimalityExtra.ThreefoldFace
 public import MinimalityExtra.FamilyDomain
 public import MinimalityExtra.SymmetricNoperts
-public import MinimalityExtra.NearSeptopertOfTables
+public import CompactSeptopert.Family
 public import MinimalityExtra.NearbyPassages
-public import MinimalityExtra.NearSeptopertPassages
 public import SeptopertFamilyWithin.Theorem
 public import MinimalityExtra.NearSeptopert
 public import MinimalityExtra.SeptopertRigid
@@ -87,7 +86,7 @@ public import MinimalityExtra.ThreefoldShape
 public import MinimalityExtra.ThreefoldAcute
 public import MinimalityExtra.NearSeptopertM18Statements
 public import MinimalityExtra.NearSeptopertM18
-public import MinimalityExtra.NearSeptopertM18OfTables
+public import CompactSeptopertM18.Family
 public import MinimalityExtra.SeptopertM18Rigid
 public import MinimalityExtra.SmallNoperts
 public import MinimalityExtra.FreeCorners
@@ -133,19 +132,21 @@ public import MinimalityExtra.NineFacesRigid
 public import MinimalityExtra.NineFacesFar
 public import CompactNineFaces.Final
 public import MinimalityExtra.EightFacesRigid
-public import MinimalityExtra.OnlyLocalM18
 public import CompactSmall14.Final
 public import MinimalityExtra.QuadrilateralShadow
 public import MinimalityExtra.LevelSide
 public import MinimalityExtra.TricappedNoperts
 public import MinimalityExtra.TricappedViews
-public import MinimalityExtra.M12Fits
-public import MinimalityExtra.NearSeptopertClassicOfTables
+public import CompactSeptopertM12.Family
+public import MinimalityExtra.SeptopertM12Rigid
+public import CompactSeptopertClassic.Family
+public import MinimalityExtra.SeptopertClassicRigid
 public import MinimalityExtra.MinkowskiSum
 public import MinimalityExtra.OddMove
 public import MinimalityExtra.ChippedNopertsStatements
 public import MinimalityExtra.ChippedNopertsOfFits
-public import MinimalityExtra.ChippedFits
+public import CompactChippedM18.Bridge
+public import CompactChippedM18.Family
 public import MinimalityExtra.FamilyNeighborhood
 public import MinimalityExtra.ParallelFaces
 public import MinimalityExtra.SingularNoperts
@@ -266,7 +267,6 @@ public import MinimalityExtra.SevenVertexSymmetries
 public import CompactTriakis.Family
 public import MinimalityExtra.TriakisTetrahedronRigid
 public import MinimalityExtra.Rhombicosidodecahedron
-public import MinimalityExtra.SeptopertNotIsolated
 public import MinimalityExtra.OnlyGlobal
 public import MinimalityExtra.OnlyLocal
 public import MinimalityExtra.StrictSeptOnlyGlobal
@@ -1100,14 +1100,6 @@ info: 'MinimalityExtra.fiveTypesAreLocallyRupert' depends on axioms: [propext, C
 #print axioms MinimalityExtra.fiveTypesAreLocallyRupert
 
 /--
-info: 'MinimalityExtra.OnlyLocalM18.shadowFits_septopertM18_of_farTables' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.OnlyLocalM18.shadowFits_septopertM18_of_farTables
-
-/--
 info: 'MinimalityExtra.nineFacesNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
@@ -1295,25 +1287,19 @@ info: 'MinimalityExtra.sevenVertexNopertFacesStayApart' depends on axioms: [prop
 #guard_msgs in
 #print axioms MinimalityExtra.sevenVertexNopertFacesStayApart
 
--- The Noperts near the Septopert, given its three tables (`checkSeptopertFar`, `checkSeptopertArcFit`, `checkSeptopertCapFit`).
-/-- info: 'MinimalityExtra.nopertsNearSeptopert_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertsNearSeptopert_of_tables
+-- The Noperts near the Septopert, and its fits into itself.
+/-- info: 'CompactSeptopert.nopertsNearSeptopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopert.nopertsNearSeptopert
+/-- info: 'CompactSeptopert.shadowFitsOnlyNearSymmetry' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopert.shadowFitsOnlyNearSymmetry
 
--- The Noperts near the Septopert. The hypotheses say that a fit of the Septopert into itself has nearly equal orientations, and that
--- the fits near the views of two regions are trivial.
-/-- info: 'MinimalityExtra.M7Near.nopertsNearSeptopert_of_reduction' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.M7Near.nopertsNearSeptopert_of_reduction
-/-- info: 'MinimalityExtra.M7Near.near_or_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.M7Near.near_or_cap
-
--- The Noperts near the SeptopertM18. The hypotheses are tables that compiled programs check
--- (`checkSeptopertM18Far`, `checkSeptopertM18ArcFit`, `checkSeptopertM18CapFit`).
-/-- info: 'MinimalityExtra.nopertsNearSeptopertM18_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertsNearSeptopertM18_of_tables
-/-- info: 'MinimalityExtra.septopertM18FamilyOfNoperts_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.septopertM18FamilyOfNoperts_of_tables
-/-- info: 'MinimalityExtra.passagesOfPulledSeptopertM18Shrink_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesOfPulledSeptopertM18Shrink_of_tables
+-- The Noperts near the SeptopertM18.
+/-- info: 'CompactSeptopertM18.nopertsNearSeptopertM18' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopertM18.nopertsNearSeptopertM18
+/-- info: 'CompactSeptopertM18.septopertM18FamilyOfNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopertM18.septopertM18FamilyOfNoperts
+/-- info: 'CompactSeptopertM18.passagesOfPulledSeptopertM18Shrink' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopertM18.passagesOfPulledSeptopertM18Shrink
 
 /--
 info: 'MinimalityExtra.flatNopertsExist' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1456,14 +1442,13 @@ info: 'MinimalityExtra.robustNopertsFrom_of_far_near' depends on axioms: [propex
 /-- info: 'MinimalityExtra.fitsNearSymmetryBoundNearbySolids' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.fitsNearSymmetryBoundNearbySolids
 
--- The passages of the solids near the Septopert and the SeptopertM18, given their tables (`checkSeptopertFar`, `checkSeptopertArcFit`,
--- `checkSeptopertCapFit`, and the same for the SeptopertM18).
-/-- info: 'MinimalityExtra.passagesOfPulledSeptopertShrink_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesOfPulledSeptopertShrink_of_tables
-/-- info: 'MinimalityExtra.passagesNearSeptopertAreLocal_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesNearSeptopertAreLocal_of_tables
-/-- info: 'MinimalityExtra.passagesNearSeptopertM18AreLocal_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesNearSeptopertM18AreLocal_of_tables
+-- The passages of the solids near the Septopert and the SeptopertM18.
+/-- info: 'CompactSeptopert.passagesOfPulledSeptopertShrink' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopert.passagesOfPulledSeptopertShrink
+/-- info: 'CompactSeptopert.passagesNearSeptopertAreLocal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopert.passagesNearSeptopertAreLocal
+/-- info: 'CompactSeptopertM18.passagesNearSeptopertM18AreLocal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopertM18.passagesNearSeptopertM18AreLocal
 
 -- A level side of the shadow, and the view along an altitude of a face.
 /--
@@ -1500,11 +1485,8 @@ info: 'MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert' depends on ax
 #guard_msgs in #print axioms ThreefoldNear.Base.eventually_not_isRupert
 /-- info: 'ClassicRigid.hrig_classic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ClassicRigid.hrig_classic
--- Both hypotheses are checked by programs (`checkSeptopertClassicFar`, `checkSeptopertClassicCapFit`).
-/-- info: 'MinimalityExtra.nopertsNearSeptopertClassic_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertsNearSeptopertClassic_of_tables
-/-- info: 'MinimalityExtra.ClassicNear.near_holds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ClassicNear.near_holds
+/-- info: 'CompactSeptopertClassic.nopertsNearSeptopertClassic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopertClassic.nopertsNearSeptopertClassic
 
 -- Centrally symmetric noperts with an odd move are not isolated; the rhombicosidodecahedron; the Septopert.
 /-- info: 'MinimalityExtra.nopertWithOddMoveIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1513,8 +1495,8 @@ info: 'MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert' depends on ax
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oddMoveIffAsymmetricSummand
 /-- info: 'MinimalityExtra.rhombicosidodecahedronIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rhombicosidodecahedronIsNotIsolated
-/-- info: 'MinimalityExtra.SeptopertNotIsolated.hasNopertsNearby' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SeptopertNotIsolated.hasNopertsNearby
+/-- info: 'CompactSeptopert.hasNopertsNearby' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopert.hasNopertsNearby
 
 /--
 info: 'MinimalityExtra.minkowskiSumIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -1545,18 +1527,16 @@ theorem MinimalityExtra.triakisTetrahedronIsLocallyRupertIff : MinimalityExtra.T
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.triakisTetrahedronIsLocallyRupertIff
 
--- The Noperts near the SeptopertM12, given its three tables (`checkSeptopertM12Far`, `checkSeptopertM12ArcFit`, `checkSeptopertM12CapFit`). The second
--- theorem is the direction that needs no tables. The last one is the general theorem, for any solid of this kind.
-/-- info: 'MinimalityExtra.nopertsNearSeptopertM12_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertsNearSeptopertM12_of_tables
+-- The Noperts near the SeptopertM12. The second theorem is one direction, without the fits of the solid. The last one is the general theorem, for any solid
+-- of this kind.
+/-- info: 'CompactSeptopertM12.nopertsNearSeptopertM12' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopertM12.nopertsNearSeptopertM12
 /-- info: 'MinimalityExtra.nopertsNearSeptopertM12Satisfy' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertsNearSeptopertM12Satisfy
-/-- info: 'MinimalityExtra.passagesNearSeptopertM12AreLocal_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passagesNearSeptopertM12AreLocal_of_tables
+/-- info: 'CompactSeptopertM12.passagesNearSeptopertM12AreLocal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopertM12.passagesNearSeptopertM12AreLocal
 /-- info: 'M12Rigid.hrig_m12' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms M12Rigid.hrig_m12
-/-- info: 'MinimalityExtra.M12Near.near_or_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.M12Near.near_or_cap
 /-- info: 'ThreefoldNear.Base.exists_radius_walls' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ThreefoldNear.Base.exists_radius_walls
 
@@ -1585,16 +1565,13 @@ theorem MinimalityExtra.triakisTetrahedronIsLocallyRupertIff : MinimalityExtra.T
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.twoParallelFacesOutsideSpecialPositionsIsLocallyRupert
 
--- The Noperts near the Chipped M18 (`ChippedM18FamilyOfNoperts`), given its three tables (`checkChippedM18Far`, `checkChippedM18ArcFit`,
--- `checkChippedM18CapFit`). The second theorem needs no tables: no fit with a Cayley vector `0 < |w| ≤ 1/400` outside the regions of the two caps.
-/-- info: 'MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_tables
-/-- info: 'MinimalityExtra.ChippedCover.near_or_cap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedCover.near_or_cap
+-- The Chipped M18 is a Nopert, and so are the solids near it with an angle of at least 90 degrees at the apex (`ChippedM18FamilyOfNoperts`).
+/-- info: 'CompactChippedM18.isNopert_chippedM18_compact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactChippedM18.isNopert_chippedM18_compact
+/-- info: 'CompactChippedM18.chippedM18FamilyOfNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactChippedM18.chippedM18FamilyOfNoperts
 /-- info: 'MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_fits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedNear.chippedM18FamilyOfNoperts_of_fits
-/-- info: 'MinimalityExtra.ChippedNear.fitsOnlyTrivially_of_nearTrivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ChippedNear.fitsOnlyTrivially_of_nearTrivial
 /-- info: 'ChippedRupert.isRupert_chippedFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ChippedRupert.isRupert_chippedFamily
 /-- info: 'ChippedRigid.rigidAt_chipped' depends on axioms: [propext, Classical.choice, Quot.sound] -/

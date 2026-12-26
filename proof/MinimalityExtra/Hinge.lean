@@ -146,7 +146,7 @@ theorem proj_turn_axis (c : ℝ) (a : ℝ³) (s l : ℝ) :
   have h : (turn c a s).toEuclideanLin a =
       (rotCurve (tiltAxis c a) (s ^ 2)).toEuclideanLin ((rotCurve a s).toEuclideanLin a) := by
     simp [turn, Matrix.toLpLin_apply, Matrix.mulVec_mulVec]
-  rw [map_smul, h, rotCurve_axis, Noperts.Pipeline.proj_xy_smul, proj_tilt, Noperts.Pipeline.proj_xy_smul,
+  rw [map_smul, h, rotCurve_axis, Noperts.proj_xy_smul, proj_tilt, Noperts.proj_xy_smul,
     smul_comm]
 
 /-- The screen velocity of a point. -/

@@ -1,7 +1,7 @@
 module
 
 public import Nopert
-public import Pipeline.Similarity
+public import Rupert.Similarity
 
 @[expose] public section
 
@@ -14,7 +14,7 @@ frame, is similar to such a solid.
 
 namespace Compact
 
-open Noperts.Pipeline
+open Noperts
 open scoped Matrix
 
 /-- **A solid is a nopert if its image under a similarity is one.** The similarity is `v ↦ c + s • Q v` with a rotation `Q` and `s ≠ 0`;

@@ -27,5 +27,11 @@ solid() {
   esac
 }
 
+solid septopert septopert 2 CompactSeptopert.Septopert septopert
+solid septopert-m12 septopert 2 CompactSeptopertM12.SeptopertM12 septopertM12
+solid septopert-m18 septopert 2 CompactSeptopertM18.SeptopertM18 septopertM18
+solid septopert-classic septopert-classic 2 \
+  CompactSeptopertClassic.SeptopertClassic septopertClassic
+solid chipped-m18 chipped-m18 1 CompactChippedM18.ChippedM18 chippedM18
 solid tetoct tetoct 2 CompactTetOct.Solid tetOct
 solid triakis triakis 1 CompactTriakis.RegionM triakis

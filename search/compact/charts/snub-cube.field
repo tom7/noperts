@@ -1,0 +1,48 @@
+# The snub cube, near the poses where two different shadows touch and none of
+# them has room. The format is explained in ../field-spec.h; the coordinates and
+# the cases are in proof/CompactSnubCube.
+
+# The tribonacci constant.
+field 3: theta^2 + theta + 1
+theta 1.8392867552141612
+corner 1, 18293/10000, 33730/10000
+corner 1, 18593/10000, 33730/10000
+corner 1, 18293/10000, 34030/10000
+
+# In the order of ../solids/snub-cube.txt.
+vertex theta, 1, -theta^2
+vertex theta, -1, theta^2
+vertex -theta, 1, theta^2
+vertex -theta, -1, -theta^2
+vertex theta, theta^2, 1
+vertex theta, -theta^2, -1
+vertex -theta, theta^2, -1
+vertex -theta, -theta^2, 1
+vertex 1, theta, theta^2
+vertex 1, -theta, -theta^2
+vertex -1, theta, -theta^2
+vertex -1, -theta, theta^2
+vertex 1, theta^2, -theta
+vertex 1, -theta^2, theta
+vertex -1, theta^2, theta
+vertex -1, -theta^2, -theta
+vertex theta^2, theta, -1
+vertex theta^2, -theta, 1
+vertex -theta^2, theta, 1
+vertex -theta^2, -theta, -1
+vertex theta^2, 1, theta
+vertex theta^2, -1, -theta
+vertex -theta^2, 1, -theta
+vertex -theta^2, -1, theta
+
+# The view X, the direction E of the curve, and the axis.
+basis theta + 1, theta - 1, 0
+basis 1 - theta, theta + 1, 0
+basis 0, 0, 1
+
+# The view X + mu E + q Z, and the quaternion 1 + a X + b E + d Z. On the curve
+# mu = d, and the others are 0.
+view theta + 1 - mu*(theta - 1), theta - 1 + mu*(theta + 1), q
+quaternion 1, a*(theta + 1) - b*(theta - 1), a*(theta - 1) + b*(theta + 1), d
+parameters mu, q; a, b, d
+include snub-cube-common.field

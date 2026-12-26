@@ -1,7 +1,7 @@
 module
 
 public import MinimalityExtra.ParallelogramShadow
-public import Pipeline.Similarity
+public import Rupert.Similarity
 public import MinimalityExtra.MirrorSlideCore
 
 /-!
@@ -91,7 +91,7 @@ theorem isRupert_solid_of_basis {p : Fin 3 → ℝ³} {q : Fin 3 → Fin 3 → �
     · subst hij; simp [axis]; field_simp
     · simp [axis, hij]
   rw [solid_image, show (fun i => (k⁻¹ • M).toEuclideanLin (p i)) = fun i => (k • LinearMap.id : ℝ³ →ₗ[ℝ] ℝ³) (axis i) from funext e, ← solid_image]
-  exact Noperts.Pipeline.isRupert_image_smul k hk0 _ h
+  exact Noperts.isRupert_image_smul k hk0 _ h
 
 /-! ### The motion of the three common corners -/
 

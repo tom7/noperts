@@ -25,7 +25,8 @@ They are in an order for reading. Each group needs only the groups before it, an
 symmetries. `Region`: boxes, and the claim `Covered` that a certificate proves.
 
 **The reduction of all poses to the domain.** `Quaternion`: the four charts for a rotation. `Group`: groups of symmetries. `Reduction`: the general theorem, for one view chart.
-`Shift` and `ViewCharts`: three view charts. `Main`: this file.
+`Shift` and `ViewCharts`: three view charts. `Main`: this file. For other groups there are `Cube`, and with the golden ratio (`Golden`) and quaternions for the group (`Turns`)
+`Icosahedral`, `IcosahedralFull` and `Fivefold`.
 
 **The checker for the poses away from the identity.** `Check` has only definitions, and `Sound` proves that it is correct. The steps are: `Digits` and `Lanes`, numbers as lists of
 digits; `Arith`, `Forms` and `Contacts`, the arithmetic of the checker; `LeafTest`, what a successful test of a leaf says, in integers; `Gap`, `Corners` and `Multipliers`, why
@@ -36,6 +37,9 @@ These files and `Digits` don't depend on the others.
 
 **Local charts, for the poses near the identity.** `LocalCheck` and `LocalPack` have the checker, and `LocalSpec` the charts at a view and along a curve of views. `LocalValue`,
 `LocalLeaf`, `LocalTree` and `LocalCover` prove that it is correct. `SpecialCharts`, `SpecialViews` and `TetraViews` have the regions that solids with certain symmetries need.
+
+**Charts with coefficients in a number field**, where the exact vertices matter. `FieldCheck` has the checker; `FieldRep`, `FieldValue`, `FieldLeaf` and `FieldTree` prove that it is
+correct. `FieldForm` helps to use such charts, and `FieldHull` is for solids that depend on a parameter.
 
 **Consequences.** `Similar`: solids in another frame or scale. `Unique`: a solid fits into itself only by its symmetries. `Robust`: the form for robust noperts.
 -/

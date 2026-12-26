@@ -1,5 +1,9 @@
 # Nopert #231
 
+> **Note:** Parts of this page describe the first proof, which has been replaced
+> by a kernel-checked one in [`proof/CompactNopert231/Final.lean`](proof/CompactNopert231/Final.lean).
+> See [BUILDING.md](BUILDING.md) for how to check it.
+
 Nopert #231 is a convex polyhedron with 20 vertices, 27 faces (2
 pentagons, 20 triangles and 5 planar quadrilaterals) and fivefold
 rotational symmetry about an axis. It looks identical to candidate

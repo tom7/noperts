@@ -226,7 +226,7 @@ theorem isRupert_back {P Q : Fin 7 → ℝ³} {L : Matrix (Fin 3) (Fin 3) ℝ} (
   have hLL : L.transpose * L = 1 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hL
   have hLt : L.transpose ∈ Matrix.orthogonalGroup (Fin 3) ℝ := by
     rw [Matrix.mem_orthogonalGroup_iff]; simpa using hLL
-  have := Noperts.Pipeline.isRupert_image_similarity (-L.transpose.toEuclideanLin v) 1 one_pos L.transpose hLt _ h
+  have := Noperts.isRupert_image_similarity (-L.transpose.toEuclideanLin v) 1 one_pos L.transpose hLt _ h
   rw [image_image] at this
   rw [← Minimality.CaseC18.isRupert_image_comp_perm P π]
   convert this using 2
@@ -596,7 +596,7 @@ theorem _root_.MinimalityExtra.symmetricNopertsAreUniqueWithin_of_family (H : Mi
   rcases H c hc t ht w' h1 with h2 | ⟨f, hf⟩
   · left
     have h3 := Domain.image_affine g (w := fun i => s • w' i) (by
-      have := Noperts.Pipeline.isRupert_image_smul s hs.ne' _ h2
+      have := Noperts.isRupert_image_smul s hs.ne' _ h2
       rwa [Finset.image_image] at this)
     simpa only [← ew] using h3
   · right
