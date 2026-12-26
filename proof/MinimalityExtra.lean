@@ -7444,6 +7444,27 @@ end LeverInAnyDirection
 
 -- At the end of the section `AffineImagesOfTheFamily`, or in a new section:
 
+section FreePentagon
+
+open scoped RealInnerProductSpace
+
+/-- **A free view whose shadow is a pentagon.** In the direction `u` the shadow of the solid is a pentagon with the corners `r 0`, …, `r 4`, in counterclockwise order, and all other points are strictly inside. The solid can have any number of points. Suppose that
+* the corners `r 2`, `r 3`, `r 4` have increasing distances from the line through `r 0` and `r 1`,
+* the lowest corner is `r 0`, and the second lowest one is `r 4`,
+* the angle at `r 0` between the directions to `r 1` and `r 4` is at least 90 degrees (in space, not on the screen).
+Then the solid is locally Rupert. The three other corners can have their heights in any order, so there can be two hills.
+
+Why: Tilt the solid so that all points move along the side from `r 1` to `r 0`, in proportion to their height, and add a translation back that stops `r 4`. Then `r 1`, `r 2`, `r 3` move to the inside and `r 0` moves along its side. Now turn the picture
+slowly, and correct the translation so that `r 4` stays on its side to `r 0`. On the screen the angle at `r 0` is larger than 90 degrees, also if it is 90 degrees in space, because `r 1` and `r 4` are both higher than `r 0`. So `r 4` moves to the inner side of
+the line to `r 3`. A much smaller translation moves `r 0` and `r 4` away from the last two sides. -/
+def FreePentagonIsLocallyRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u : ℝ³) (r : ZMod 5 → ℝ³), (∀ i, r i ∈ V) →
+    (∀ i, ∀ x ∈ V, x ≠ r i → x ≠ r (i + 1) → 0 < det3 (r (i + 1) - r i) (x - r i) u) →
+    0 < det3 (r 1 - r 0) (r 2 - r 0) u → det3 (r 1 - r 0) (r 2 - r 0) u < det3 (r 1 - r 0) (r 3 - r 0) u → det3 (r 1 - r 0) (r 3 - r 0) u < det3 (r 1 - r 0) (r 4 - r 0) u →
+    ⟪r 0, u⟫ < ⟪r 4, u⟫ → ⟪r 4, u⟫ < ⟪r 1, u⟫ → ⟪r 4, u⟫ < ⟪r 2, u⟫ → ⟪r 4, u⟫ < ⟪r 3, u⟫ → ⟪r 1 - r 0, r 4 - r 0⟫ ≤ 0 → IsLocallyRupert V
+
+end FreePentagon
+
 section TwoParallelTriangles
 
 open scoped RealInnerProductSpace
@@ -7473,6 +7494,14 @@ Why: If one of these conditions fails, then there is a view with a triangular sh
 def TwoParallelTrianglesNopertHasEqualProducts : Prop :=
   ∀ (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m : ℝ), LinearIndependent ℝ p → 0 < m → (∀ i, m < h i ∧ h i < 1) → 1 + m < h 0 + h 1 + h 2 →
     ¬ IsRupert (twoParallelTriangles p h m) → 1 / 2 ≤ m ∧ ⟪p 0, p 1⟫ ≤ 0 ∧ ⟪p 0, p 1⟫ = ⟪p 1, p 2⟫ ∧ ⟪p 1, p 2⟫ = ⟪p 0, p 2⟫
+
+/-- **Two parallel triangles and a tip: the tip is straight above the center.** If such a solid is not Rupert, then the vector `H = h 0 p 0 + h 1 p 1 + h 2 p 2` from the tip toward the center of the similarity of the two triangles is perpendicular to their planes.
+By `TwoParallelTrianglesNopertHasEqualProducts` it goes through the orthocenter of the first triangle. So the lengths of the `p i` are determined by the coefficients, up to one number.
+
+Why: Look next to the direction from `p i` to `p j`, so that the outline is `0`, `p j`, `H - m p k`, `H - m p i`, `p k`. If `⟪H, p i⟫ < ⟪H, p j⟫`, then `FreePentagonIsLocallyRupert` applies. -/
+def TwoParallelTrianglesNopertHasTipAboveCenter : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m : ℝ), LinearIndependent ℝ p → 0 < m → (∀ i, m < h i ∧ h i < 1) → 1 + m < h 0 + h 1 + h 2 →
+    ¬ IsRupert (twoParallelTriangles p h m) → ∀ i j : Fin 3, ⟪h 0 • p 0 + h 1 • p 1 + h 2 • p 2, p i - p j⟫ = 0
 
 /-- **Two parallel triangles and a tip: three families of inequalities.** Suppose that such a solid is not Rupert. By `TwoParallelTrianglesNopertHasEqualProducts` the products `⟪p i, p j⟫` have one value `-t`.
 Write `W i = ‖p i‖² + t` and `R = h 0 + h 1 + h 2 - m - 1`. Then the three inequalities hold for all orders `i`, `j`, `k` of the three indices. The coefficients and the lengths are arbitrary.
@@ -7506,8 +7535,7 @@ family of the Septopert: the three `h i` are equal, and the three vectors have t
 
 Why: By `TwoParallelTrianglesNopertHasEqualProducts` and `TwoParallelTrianglesNopertInequalities` there are many inequalities between the coefficients and the lengths. By `TwoParallelTrianglesReflectionIsRupert` the longer
 of two vectors has the smaller coefficient. Suppose that the `h i` are not all equal. If one of the `h i - m` is small, then two sides of a copy slide along two sides of the solid. Otherwise take the shortest vector `p i`
-and the longest vector `p j`, and let `p k` be the third one. Then the copy fits with two different views perpendicular to `p k`, or `ChordAndTwoVerticesIsRupert` applies to the chord from `p i` to `p j`.
-That one of these two passages always works is an inequality in four variables. It is checked with natural numbers on 6263 boxes. `TwoParallelTrianglesNearSeptopertAreRupertOrSymmetric` does not need this computation. -/
+and the longest vector `p j`. By `TwoParallelTrianglesNopertHasTipAboveCenter` the lengths are determined by the coefficients, up to one number, and `ChordAndTwoVerticesIsRupert` applies to the chord from `p i` to `p j`. -/
 def TwoParallelTrianglesAreRupertOrSymmetric : Prop :=
   ∀ (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m : ℝ), LinearIndependent ℝ p → 0 < m → (∀ i, m < h i ∧ h i < 1) → 1 + m < h 0 + h 1 + h 2 →
     ¬ IsRupert (twoParallelTriangles p h m) →

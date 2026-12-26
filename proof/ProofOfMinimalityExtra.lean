@@ -174,7 +174,8 @@ public import MinimalityExtra.LeverInAnyDirection
 public import MinimalityExtra.EdgeToTheCap
 public import MinimalityExtra.ParallelTrianglesBox
 public import MinimalityExtra.ParallelTrianglesSlideCloses
-public import MinimalityExtra.ParallelTrianglesCoverCloses
+public import MinimalityExtra.FreePentagon
+public import MinimalityExtra.ParallelTrianglesProducts
 public import MinimalityExtra.HubInFront
 public import MinimalityExtra.TiltedRoof
 public import MinimalityExtra.RoofTiltedBack
@@ -2404,8 +2405,40 @@ theorem MinimalityExtra.twoParallelTrianglesNopertInequalities : MinimalityExtra
     | exact key H.r201 (show h 2 + h 0 + h 1 = _ by ring)
     | exact key H.r210 (show h 2 + h 1 + h 0 = _ by ring)
 
+theorem MinimalityExtra.freePentagonIsLocallyRupert : MinimalityExtra.FreePentagonIsLocallyRupert := by
+  intro V u r hr ho y0 y1 y2 z0 z1 z2 z3 hB
+  have e : ∀ x y : ℝ³, MinimalityExtra.det3 x y u = Minimality.det3 x y u := fun x y => by simp only [MinimalityExtra.det3, Minimality.det3_expand]
+  simp only [e] at ho y0 y1 y2
+  exact (Minimality.FreePentagon.hasInwardMotion_of_pentagon (hr 0) (hr 1) (hr 2) (hr 3) (hr 4) (ho 0) (ho 1) (ho 2) (ho 3) (ho 4) y0 y1 y2 z0 z1 z2 z3 hB).isLocallyRupert
+
+theorem MinimalityExtra.twoParallelTrianglesNopertHasTipAboveCenter : MinimalityExtra.TwoParallelTrianglesNopertHasTipAboveCenter := by
+  intro p h m hli hm hh hR hN
+  have hd := MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)
+  obtain ⟨h1, t, ht, h2, h3, h4⟩ := MinimalityExtra.ParallelTriangles.equal_products hd hm (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 1).2 (hh 2).2 (by linarith) hN
+  obtain ⟨e1, e2⟩ := MinimalityExtra.ParallelTriangles.weights_eq hd h2 h3 h4 ht h1 (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 2).2 hR fun h => hN h.isRupert
+  replace h2 : inner ℝ (p 0) (p 1) = -t := h2
+  replace h3 : inner ℝ (p 1) (p 2) = -t := h3
+  replace h4 : inner ℝ (p 0) (p 2) = -t := h4
+  replace e1 : h 0 * (‖p 0‖ ^ 2 + t) = h 1 * (‖p 1‖ ^ 2 + t) := e1
+  replace e2 : h 1 * (‖p 1‖ ^ 2 + t) = h 2 * (‖p 2‖ ^ 2 + t) := e2
+  have key : ∀ i : Fin 3, inner ℝ (h 0 • p 0 + h 1 • p 1 + h 2 • p 2) (p i) = h 0 * (‖p 0‖ ^ 2 + t) - t * (h 0 + h 1 + h 2) := by
+    have s1 := (real_inner_comm (p 0) (p 1)).trans h2
+    have s2 := (real_inner_comm (p 1) (p 2)).trans h3
+    have s3 := (real_inner_comm (p 0) (p 2)).trans h4
+    intro i
+    simp only [inner_add_left, real_inner_smul_left]
+    fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, h2, h3, h4, s1, s2, s3, real_inner_self_eq_norm_sq] <;> linarith
+  intro i j
+  rw [inner_sub_right, key, key, sub_self]
+
+/-- info: 'MinimalityExtra.freePentagonIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.freePentagonIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoParallelTrianglesNopertHasTipAboveCenter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesNopertHasTipAboveCenter
+
 theorem MinimalityExtra.twoParallelTrianglesAreRupertOrSymmetric : MinimalityExtra.TwoParallelTrianglesAreRupertOrSymmetric :=
-  fun p _ _ hli hm h hR hN => MinimalityExtra.ParallelTriangles.symmetric_of_not_isRupert MinimalityExtra.ParallelTriangles.slideCloses MinimalityExtra.ParallelTriangles.coverCloses
+  fun p _ _ hli hm h hR hN => MinimalityExtra.ParallelTriangles.symmetric_of_not_isRupert'
     (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hm (h 0).1 (h 1).1 (h 2).1 (h 0).2 (h 1).2 (h 2).2 hR hN
 
 /-- info: 'MinimalityExtra.twoParallelTrianglesNopertInequalities' depends on axioms: [propext, Classical.choice, Quot.sound] -/
