@@ -244,6 +244,21 @@ LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
     solution = std::move(smaller);
     RoundSimply(solution, &best);
   }
+  // Perhaps the witness was only wrong for the other lists of vertices.
+  if (!best.witness.has_value() && !solid.other_lists.empty()) {
+    lp.UseAllLists();
+    for (double largest : {1e9, 0.5, 0.1}) {
+      lp.SetLargestCoordinate(largest);
+      LeafSolution all;
+      if (!lp.Solve(lp.RelevantVertices(), multipliers, MIN_MARGIN, &all) ||
+          !(all.margin < MAX_MARGIN)) {
+        break;
+      }
+      solution = std::move(all);
+      RoundSimply(solution, &best);
+      if (best.witness.has_value()) break;
+    }
+  }
   // Without contacts, nothing is smaller.
   if (best.witness.has_value() &&
       (only_close || best.witness->contacts.empty())) {

@@ -52,6 +52,13 @@ LeafLP::LeafLP(const Solid &solid) :
   }
   scale = largest / SIZE;
   vertices = ScaledVertices(solid, SIZE);
+  for (const std::vector<Int3> &list : solid.other_lists) {
+    other_vertices.emplace_back();
+    for (const Int3 &v : list) {
+      other_vertices.back().push_back(Scale(ToDouble(v), 1.0 / scale));
+    }
+  }
+  outer.resize(1 + other_vertices.size());
   for (size_t k = 0; k < solid.cell_axes.size(); k++) {
     cell_axes.push_back(ToDouble(solid.cell_axes[k]));
   }
@@ -74,7 +81,7 @@ static Vec3 Displacement(const std::array<double, 4> &quat, const Vec3 &v) {
 // and the inner one sticks out by g_k there, for a certain inner vertex. For
 // the best translation it sticks out by the maximum of sum_k l_k g_k for
 // weights l_k with sum_k l_k e_k = 0, sum_k l_k = 1; at most three aren't 0.
-void LeafLP::FindPromising(const std::array<Vec3, NUM_VIEW_CORNERS> &views) {
+void LeafLP::FindPromising() {
   std::vector<double> importance(num_vertices, 0.0);
   Simplex small;
   for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
@@ -82,11 +89,12 @@ void LeafLP::FindPromising(const std::array<Vec3, NUM_VIEW_CORNERS> &views) {
     const Vec3 &n = views[v];
     const Vec3 a = Cross(n, Vec3{0.0, 1.0, 0.0});
     const Vec3 b = Cross(n, a);
-    const int num = num_outer[v];
+    const Outer &shadow = outer[0][v];
+    const int num = shadow.num;
     std::vector<Vec3> corners(num);
     Vec3 middle = {0.0, 0.0, 0.0};
     for (int j = 0; j < num; j++) {
-      corners[j] = {outer[v][0][j], outer[v][1][j], outer[v][2][j]};
+      corners[j] = {shadow.z[0][j], shadow.z[1][j], shadow.z[2][j]};
       middle = Add(middle, Scale(corners[j], 1.0 / num));
     }
     std::vector<std::pair<double, int>> order(num);
@@ -175,11 +183,11 @@ void LeafLP::FindPromising(const std::array<Vec3, NUM_VIEW_CORNERS> &views) {
   for (int s : best) relevant |= SingleVertex(s);
 }
 
-void LeafLP::FindRelevant(const std::array<Vec3, NUM_VIEW_CORNERS> &views) {
+void LeafLP::FindRelevant() {
   relevant = SingleVertex(num_vertices) - 1;
   if (num_vertices <= FEW_VERTICES) return;
   if (num_vertices > MANY_VERTICES) {
-    FindPromising(views);
+    FindPromising();
     return;
   }
 
@@ -201,9 +209,35 @@ void LeafLP::FindRelevant(const std::array<Vec3, NUM_VIEW_CORNERS> &views) {
   }
 }
 
+void LeafLP::SetOuter(const std::vector<int> &corners,
+                      const std::vector<Vec3> &list, int v,
+                      Outer *result) const {
+  result->num = (int)corners.size();
+  for (int j = 0; j < result->num; j++) {
+    const Vec3 z = Cross(list[corners[j]], views[v]);
+    for (int i = 0; i < 3; i++) result->z[i][j] = z[i];
+  }
+}
+
+void LeafLP::UseAllLists() {
+  num_lists = (int)outer.size();
+  for (int l = 1; l < num_lists; l++) {
+    const std::vector<Vec3> &list = other_vertices[l - 1];
+    for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
+      Outer *shadow = &outer[l][v];
+      SetOuter(ShadowCorners(list, views[v]), list, v, shadow);
+      shadow->shift.clear();
+      for (int s = 0; s < num_vertices; s++) {
+        const Vec3 difference = Add(vertices[s], Scale(list[s], -1.0));
+        shadow->shift.push_back(Cross(difference, views[v]));
+      }
+    }
+  }
+}
+
 void LeafLP::SetBox(const Box &box) {
   largest_coordinate = NO_BOUND;
-  std::array<Vec3, NUM_VIEW_CORNERS> views;
+  num_lists = 1;
   const std::array<std::array<int, 2>, NUM_VIEW_CORNERS> view_corners =
     ViewCorners(solid, box);
   for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
@@ -213,11 +247,7 @@ void LeafLP::SetBox(const Box &box) {
     const std::vector<int> corners = solid.exact_vertices.empty() ?
       ShadowCorners(solid.vertices, Int3{UNIT, p, q}) :
       ShadowCorners(vertices, views[v]);
-    num_outer[v] = (int)corners.size();
-    for (int j = 0; j < num_outer[v]; j++) {
-      const Vec3 z = Cross(vertices[corners[j]], views[v]);
-      for (int i = 0; i < 3; i++) outer[v][i][j] = z[i];
-    }
+    SetOuter(corners, vertices, v, &outer[0][v]);
     for (int s = 0; s < num_vertices; s++) {
       self[s][v] = Cross(vertices[s], views[v]);
     }
@@ -269,7 +299,7 @@ void LeafLP::SetBox(const Box &box) {
     num_corners += NUM_VIEW_CORNERS;
   }
 
-  FindRelevant(views);
+  FindRelevant();
 
   // The multipliers can't help at the identity.
   num_multipliers = 0;
@@ -386,9 +416,12 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
   static constexpr int LANES = 8;
   const int num_blocks = ((int)support.size() + LANES - 1) / LANES;
   for (int v = 0; v < NUM_VIEW_CORNERS; v++) {
-    const Coefficients<MAX_VERTICES> &z = outer[v];
     std::array<double, MAX_VERTICES> farthest;
-    for (int b = 0; b < num_blocks; b++) {
+    farthest.fill(-1e300);
+    for (int block = 0; block < num_lists * num_blocks; block++) {
+      const int list = block / num_blocks, b = block % num_blocks;
+      const Coefficients<MAX_VERTICES> &z = outer[list][v].z;
+      const std::vector<Vec3> &shift = outer[list][v].shift;
       const double *x = &point_c[0][b * LANES];
       const double *y = &point_c[1][b * LANES];
       const double *w = &point_c[2][b * LANES];
@@ -397,7 +430,7 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
       for (int l = 0; l < LANES; l++) {
         reach[l] = x[l] * z[0][0] + y[l] * z[1][0] + w[l] * z[2][0];
       }
-      for (int j = 1; j < num_outer[v]; j++) {
+      for (int j = 1; j < outer[list][v].num; j++) {
         for (int l = 0; l < LANES; l++) {
           const double r = x[l] * z[0][j] + y[l] * z[1][j] + w[l] * z[2][j];
           which[l] = r > reach[l] ? j : which[l];
@@ -405,8 +438,15 @@ LeafLP::Column LeafLP::FindColumn(Simplex::Phase phase) {
         }
       }
       for (int l = 0; l < LANES; l++) {
-        farthest[b * LANES + l] = reach[l];
-        best_outer[v][b * LANES + l] = which[l];
+        const int k = b * LANES + l;
+        if (list > 0 && k < (int)support.size()) {
+          reach[l] += Dot(Vec3{x[l], y[l], w[l]}, shift[support[k]]);
+        }
+        if (reach[l] > farthest[k]) {
+          farthest[k] = reach[l];
+          best_list[v][k] = list;
+          best_outer[v][k] = which[l];
+        }
       }
     }
 
@@ -465,9 +505,13 @@ double LeafLP::MakeColumn(const Column &which) {
 
   case OUTER:
     for (int k = 0; k < num; k++) {
-      const Coefficients<MAX_VERTICES> &z = outer[index];
+      const Outer &shadow = outer[best_list[index][k]][index];
+      const Coefficients<MAX_VERTICES> &z = shadow.z;
       const int64_t j = best_outer[index][k];
       AddVector(k, -1.0, {z[0][j], z[1][j], z[2][j]});
+      if (!shadow.shift.empty()) {
+        AddVector(k, -1.0, shadow.shift[support[k]]);
+      }
     }
     return AddH(index, 1.0);
 
