@@ -1,6 +1,6 @@
 # Numerical checks of facts about the solids that the proofs don't need.
 
-default : ph-crosscheck.exe real_test.exe
+default : ph-crosscheck.exe dh-boundary.exe real_test.exe
 
 all : default
 
@@ -35,6 +35,10 @@ ph-crosscheck.exe : ph-crosscheck.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
+dh-boundary.exe : dh-boundary.o $(CC_LIB_OBJECTS)
+	@$(CXX) $^ -o $@ $(LFLAGS)
+	@echo -n "!"
+
 real_test.exe : real_test.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
@@ -42,6 +46,7 @@ real_test.exe : real_test.o $(CC_LIB_OBJECTS)
 test : default
 	./real_test.exe
 	./ph-crosscheck.exe
+	./dh-boundary.exe
 
 clean :
 	rm -f *.o *.exe
