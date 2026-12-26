@@ -1,19 +1,20 @@
 # Minimality: Every nopert has at least 7 vertices
 
 Every convex polyhedron with 6 or fewer vertices is Rupert, and the
-[Septopert](septopert.md) is a Nopert witness with 7 vertices. So we
+[Septopert](septopert.md) is a nopert witness with 7 vertices. So we
 achieve a tight bound: 7 is the smallest number of vertices for any
 Nopert.
 
-We also know something about the shape of a Nopert with 7 vertices: It
-is simplicial, meaning that it has ten faces and they are all triangles.
+We also know something about the shape of a nopert with 7 vertices: It
+is simplicial, meaning that it ts faces are all triangles. A simplicial
+7-vertex nopert must have ten faces.
 
 These minimality results are proved in Lean, depending on only the
 standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The
 proof that you need at least 7 vertices is relatively small, and we
 found it in a day. The proof that you need 10 faces is considerably
-more epic: It took me and three frontier models a month to complete,
-and was originally 1.9 million lines of Lean!
+more epic: It took me and three frontier models over a month to
+complete, and was originally about 1.9 million lines of Lean!
 
 Lean entry point: [`proof/Minimality.lean`](proof/Minimality.lean).
 
@@ -93,7 +94,7 @@ included:
   by hand.
 
 We actually prove this via a sharper result: All of these shapes have
-*local* passages (a pose where the two shapes have arbirarily close
+*local* passages (a pose where the two shapes have arbitrarily close
 rotations). This implies that the shape is Rupert. <!-- TODO link: In
 the general case, some convex polyhedra have only local passages, and
 some have only global passages. -->
@@ -126,10 +127,10 @@ axis. The waist always forms such a planar hull.) Moreover this can be
 generalized (see below) to hull vertices whose depth doesn't zig-zag
 too much.
 
-For tetrahedra, we can always look directly at one of the faces from the
-remaining vertex, so that it is in the hull. Then we just use the
-lemma above. Case analysis works for 5 vertices, and some more fancy
-machinery closes 6.
+For tetrahedra, we can always look directly at one of the faces from
+the remaining vertex, so that the vertex's projection is in the hull.
+Then we just use the lemma above. Case analysis works for 5 vertices,
+and some more fancy machinery closes 6.
 
 For the simplicial result, the proof uses a variety of different
 techniques. Many construct a view like the vertex minimality proof.
