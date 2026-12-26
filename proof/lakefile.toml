@@ -123,11 +123,15 @@ globs = ["CompactEightFaces.+"]
 name = "CompactNineFaces"
 globs = ["CompactNineFaces.+"]
 
-# Optional, and not in the default targets: a compact kernel-checked proof that the snub dodecahedron is a nopert. The certificate is made by
-# search/compact.
+# Optional, and not in the default targets: compact kernel-checked proofs that the snub dodecahedron and its dual are noperts. The certificates
+# are made by search/compact.
 [[lean_lib]]
 name = "CompactSnubDodecahedron"
 globs = ["CompactSnubDodecahedron.+"]
+
+[[lean_lib]]
+name = "CompactPentagonalHexecontahedron"
+globs = ["CompactPentagonalHexecontahedron.+"]
 
 [[lean_lib]]
 name = "CompactSeptopertM12"
