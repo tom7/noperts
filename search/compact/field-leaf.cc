@@ -87,11 +87,14 @@ FieldLeafSearch::FieldLeafSearch(const FieldCharts &charts,
     view[i] = AtTheta(field, chart.view[i]);
   }
   size = AtTheta(field, chart.size);
-  // For rational numbers there is only one corner, and it is exact.
+  // For rational numbers there is only one corner, it has no coordinate for
+  // theta, and it is exact.
   corners_are_close = field.Degree() > 1;
-  for (const std::vector<BigRat> &corner : field.corners) {
-    if (std::abs(corner[1].ToDouble() - field.theta) > CLOSE_CORNER) {
-      corners_are_close = false;
+  if (corners_are_close) {
+    for (const std::vector<BigRat> &corner : field.corners) {
+      if (std::abs(corner[1].ToDouble() - field.theta) > CLOSE_CORNER) {
+        corners_are_close = false;
+      }
     }
   }
 
