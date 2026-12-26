@@ -21,6 +21,9 @@ open Noperts Noperts.Pipeline Nopert231
 theorem isNopert (P : C5Model) : IsNopert P.verts :=
   isNopert_of_covered P (covered (between P))
 
+/-- There are such solids. -/
+theorem nonempty_c5Model : Nonempty C5Model := ⟨exactModel⟩
+
 /-- The solid with the rational seeds, rotated exactly, is a nopert. -/
 theorem isNopert_exactVerts : IsNopert exactVerts :=
   exactModel_verts ▸ isNopert exactModel

@@ -1,9 +1,8 @@
 import DeltoidalHexecontahedron
 import Pipeline.NativeExecutable
 import DeltoidalHexecontahedron.NativeExecutable
-import Nopert231
+import Nopert231.SolidModel
 import SnubCube
-import Nopert231.NativeExecutable
 import ProofOfMainTheorem
 
 /-!
@@ -31,14 +30,11 @@ example : (inferInstance : Noperts.Pipeline.SparseLocalViewTree.CertificateViewC
     Noperts.Pipeline.SparseLocalViewTree.CertificateViewCheck.allVertices := rfl
 end
 
-/-! Candidate #231 is a `FivefoldSolid` (not icosahedral) inside its namespace;
-its checker also uses the tangent-cone check. -/
+/-! Nopert #231 is a `FivefoldSolid` (not icosahedral) inside its namespace. -/
 
 section
 open Nopert231
 example : (inferInstance : Noperts.Pipeline.FivefoldSolid) = Nopert231.fivefoldSolid := rfl
-example : (inferInstance : Noperts.Pipeline.SparseLocalViewTree.CertificateViewCheck) =
-    Nopert231.certificateViewCheck := rfl
 end
 
 /-! The snub cube is an `OctahedralSolid` inside its namespace, with its caps;

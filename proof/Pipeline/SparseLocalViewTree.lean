@@ -15,8 +15,7 @@ A certificate row's support conditions are checked by the solid's
 `CertificateViewCheck`. By default (`CertificateViewCheck.allVertices`) that
 is `Box.ViewValid` itself: the support conditions against every vertex (the
 identity tube has few rows). A solid may supply a cheaper sufficient check
-instead, as a scoped instance: candidate #231 checks each support vertex against
-its tangent-cone generators only (`Nopert231.SparseSupport`).
+instead, as a scoped instance.
 -/
 
 namespace Noperts.Pipeline.SparseLocalViewTree

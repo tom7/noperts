@@ -8,12 +8,10 @@ whatever data it writes.
   tube (`tube`, `tubetree`, `tubecode`, `tuberefine`,
   `export-codetrees-pack`), the 5D search and packing (`exact5d`, `geom5d`,
   `contacts5d`, `cert5d`, `rows5d`, `solve5d`, `search5d`, `pack5d`, ...),
-  `codebdd` (all but #231's), the diagnostics and renderings, the unit tests,
+  `codebdd`, the diagnostics and renderings, the unit tests,
   and the build rules (`common.mk`).
 - [`chipped-m18/`](chipped-m18/): the Chipped M18's search (`chipped-m18/rebuild.sh`).
 - [`dh/`](dh/): the deltoidal hexecontahedron's search (`dh/rebuild.sh`).
-- [`nopert231/`](nopert231/): candidate #231's search
-  (`nopert231/rebuild.sh`), with its history.
 
 - [`numerical-checks/`](numerical-checks/): checks of facts about the solids
   that the proofs don't need (`make test`). They need no files from the
@@ -21,9 +19,9 @@ whatever data it writes.
 
 Each solid's directory has its README, makefile, rebuild script, model
 files and Lean data generators, and the solid's own tools (the DH's cap
-certificates and tie tubes, #231's `codebdd`). The
+certificates and tie tubes). The
 result's page (in the repository root) says how to run it; the rebuilds
-write to `work/`, `work-dh/` and `work-231/` at the
+write to `work/` and `work-dh/` at the
 repository root.
 
 The shared code includes the solid's model headers by name
@@ -35,9 +33,7 @@ icosahedral or C3 cell prune, the half-turn or mirror prune, the tie
 leaves), and the few choices in which the searches differed (bridge
 contacts, outer dyadic triangles). So each solid builds the shared code in
 its own directory: `make -C search/<solid>` (`make` builds the unit tests,
-`make test` runs them, `make all` builds every tool). A source file in the
-solid's directory takes precedence over one of the same name in `common/`
-(make's `vpath`); only #231's `codebdd.cc` uses this.
+`make test` runs them, `make all` builds every tool).
 
 License: GPLv3 (`COPYING`), except the scripts that carry the header "THIS
 FILE ONLY: Uses APACHE 2.0 license" (Lean data generators derived from the

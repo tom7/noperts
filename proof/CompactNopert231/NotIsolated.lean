@@ -1,20 +1,21 @@
 module
 
-public import Nopert231
+public import CompactNopert231.Final
 public import Pipeline.Similar
 
 @[expose] public section
 
 /-!
-# Candidate #231 is not an isolated nopert
+# Nopert #231 is not an isolated nopert
 
 Scale the seed `0` by `1 + t`: the distances between its copies grow, those between the copies of seed `1`
 stay.
 -/
 
-namespace Nopert231
+namespace CompactNopert231
 
-open Noperts Noperts.Pipeline Filter
+open Noperts Nopert231 Filter
+open Noperts.Pipeline hiding VertexIndex SeedIndex rationalVertex
 open scoped Topology
 
 /-- The rational vertices are within `3.5 · 10⁻¹⁶` of the tight rotations of the seeds. -/
@@ -94,15 +95,15 @@ theorem exactModel_ne (a b : VertexIndex) (h : 1 / 1000 < |rationalVertices a 0 
   change |(rationalVertices a 0 : ℝ) - exactModel.vertex b 0| ≤ _ at h1
   linarith
 
-/-- **Candidate #231 is not an isolated nopert.**  Given valid certificate data, within every `ε` of the exact
+/-- **Nopert #231 is not an isolated nopert.** Within every `ε` of the exact
 model (vertex by vertex) there are noperts that are not similar to it. -/
-theorem not_isolated_of_certificatesValid (hS : CertificatesValid) {ε : ℝ} (hε : 0 < ε) :
+theorem not_isolated {ε : ℝ} (hε : 0 < ε) :
     ∃ v' : VertexIndex → ℝ³, IsNopert (Finset.univ.image v') ∧ (∀ i, dist (v' i) (exactModel.vertex i) < ε) ∧
       ¬ Similar (Finset.univ.image v') exactVerts := by
   rw [← exactModel_verts]
   have a : exactModel.vertex 0 ≠ exactModel.vertex 4 := exactModel_ne 0 4 (by decide +kernel)
   have b : exactModel.vertex 1 ≠ exactModel.vertex 5 := exactModel_ne 1 5 (by decide +kernel)
-  refine exists_nopert_not_similar_near exactModel.vertex motion 0 4 1 5 b ?_ ?_ (C5Model.not_coplanar exactModel)
+  refine exists_nopert_not_similar_near exactModel.vertex motion 0 4 1 5 b ?_ ?_ (isNopert exactModel).1
     ?_ hε
   · simp only [motion]
     rw [ite_eq_right (by decide), ite_eq_right (by decide)]
@@ -111,6 +112,12 @@ theorem not_isolated_of_certificatesValid (hS : CertificatesValid) {ε : ℝ} (h
     exact a
   · filter_upwards [eventually_model] with t ht
     obtain ⟨Q, hQ⟩ := ht
-    exact hQ ▸ not_isRupert_of_certificatesValid hS Q
+    exact hQ ▸ (isNopert Q).2
 
-end Nopert231
+end CompactNopert231
+
+end
+
+/-- info: 'CompactNopert231.not_isolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms CompactNopert231.not_isolated

@@ -23,7 +23,7 @@ translated pose of the atlas:
 * the relative rotation is written in one of the four bounded Cayley charts
   (`exists_fundamental_atlas_translated_pose`).
 
-This is the reduction of candidate #231's top layer. The icosahedral solids
+This was the reduction of candidate #231's top layer. The icosahedral solids
 reduce further, by the whole icosahedral group (`IModel` in `IcoView`), and
 Septopert Classic's C3 axis is not an Euler axis (`SeptopertClassic.Reduce`).
 -/
