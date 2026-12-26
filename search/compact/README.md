@@ -76,6 +76,7 @@ there is `view_scale`.
 
 This writes `Solid.lean`, `Cert1.lean`, `Cert2.lean`, … and `Cert.lean` to `proof/CompactSmall8`; `./write-lean.exe` lists the options. The theorem `covered` in `Cert.lean` is what
 `isNopert_of_covered` or `isNopert_of_covered_td` (`Compact/Main.lean`, with symmetries) or `fitsOnlyWithin_of_covered` (`Compact/Robust.lean`, without) needs. The end of the proof, `Final.lean`, is written by hand.
+The inequalities for the symmetries must be those of a `Symmetry` in `Compact/Symmetry.lean`; for any others the program stops, and writes nothing.
 With `-import MODULE -solid NAME` the solid and its `regions` come from a module that is written by hand, instead of `Solid.lean`. If a new certificate needs fewer files than the old
 one, the program asks you to delete the rest.
 

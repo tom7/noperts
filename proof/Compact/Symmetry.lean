@@ -12,8 +12,9 @@ public import Mathlib.LinearAlgebra.Matrix.Notation
 Many poses of a solid with symmetries are equivalent. A `Symmetry` says which of them a cover treats: the views of the domain, and inequalities (`Wall`) for the relative
 rotation. Together the inequalities are the `Cell`; they follow from the fact that no equivalent pose has a larger trace. A leaf can use multiples of them.
 
-There are four cases: `none`; `s3`, all permutations of the coordinates; `td`, all symmetries of the tetrahedron; and `icosa`, the rotations of the icosahedron. All numbers here
-are integers; the matrices of the last group are not. `Group.lean` has the groups, and `Symmetric.lean` and `Icosahedral.lean` prove that a pose can be moved to the domain.
+The cases are: `none`; `s3`, all permutations of the coordinates; `td`, all symmetries of the tetrahedron; `icosa`, the rotations of the icosahedron; `icosaFull`, all its symmetries;
+and `c5`, the rotations around one axis by multiples of a fifth of a turn. All numbers here are integers; the matrices of the last three groups are not. `Group.lean` has the groups,
+and `Symmetric.lean`, `Icosahedral.lean`, `IcosahedralFull.lean` and `Fivefold.lean` prove that a pose can be moved to the domain.
 -/
 
 namespace Compact
@@ -127,6 +128,34 @@ def icosa : Symmetry where
   low := 0
   rows := [(34, -89, -55)]
   charts := 1
+
+/-- All symmetries of the icosahedron. A view has no sign, so the domain of the views is the same as for the rotations. The first of the new inequalities is exact; the others are a
+little weaker than the true ones. -/
+def icosaFull : Symmetry where
+  walls := icosa.walls ++ [.flip 0 (34, 0, 0) 34, .flip 0 (55, 34, 21) 69, .flip 21 (-55, 0, -34) 69, .flip 21 (55, 0, 34) 69, .flip 0 (55, 34, -21) 69,
+    .flip 34 (-55, -21, 0) 69, .flip 34 (55, 21, 0) 69, .flip 0 (55, -34, 21) 69, .flip 0 (34, 21, 55) 69, .flip 0 (34, -21, 55) 69]
+  small := by decide
+  rad := 1
+  sorted := false
+  low := 0
+  rows := icosa.rows
+  charts := 1
+
+/-- The rotations around the `z`-axis by multiples of a fifth of a turn. There are three view charts, like without symmetries, and this is the domain in chart `i`: the coordinates are
+shifted `i` times. In the coordinates of the solid, the inequality is `|40 u_z| ≤ 13 |q₀|`, and the views have `0 ≤ z` and `11 |y| ≤ 8 x`. No view of chart 1 is in the domain. -/
+def c5 (i : Nat) : Symmetry where
+  walls := match i with
+    | 0 => [.turn (0, 0, 40) 13]
+    | 1 => [.turn (0, 40, 0) 13]
+    | _ => [.turn (40, 0, 0) 13]
+  small := by split <;> decide
+  sorted := false
+  low := -1
+  rows := match i with
+    | 0 => [(0, 0, 1), (8, -11, 0), (8, 11, 0)]
+    | 1 => [(0, 1, 0), (-11, 0, 8), (11, 0, 8)]
+    | _ => [(1, 0, 0), (0, 8, -11), (0, 8, 11)]
+  charts := 4
 
 end Symmetry
 

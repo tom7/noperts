@@ -230,7 +230,8 @@ void LeafLP::SetBox(const Box &box) {
           const Vec3 m = ToDouble({m1, m2, m3});
           const Vec3 factor = Add(Scale(n, (double)m0), Cross(m, n));
           excess = sign * (t * Dot(n, m) + Dot(u, factor)) -
-            std::sqrt(2.0 * Dot(n, n)) * std::abs(t);
+            (double)solid.ReflectionBound(k - cell_axes.size()) *
+            std::sqrt(solid.flip_root * Dot(n, n)) * std::abs(t);
         }
         // The same factor as for the form.
         excess *= norm[r] / (t * t + Dot(u, u));

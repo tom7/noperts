@@ -3,6 +3,8 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <cstdint>
+#include <format>
 #include <string>
 #include <vector>
 
@@ -232,6 +234,99 @@ static void TestIdentity() {
   }
 }
 
+// A witness that has only the multiplier of a flip excludes the poses that
+// aren't on the right side of it.
+static void TestFlips() {
+  static constexpr const char *VERTICES =
+    "vertex 1000 0 0\nvertex 0 1000 0\nvertex 0 0 1000\nvertex -9 -9 -9\n"
+    "multiplier_unit 100000\n";
+  struct Flip {
+    int root;
+    std::array<int64_t, 4> m;
+    int64_t bound;
+  };
+  const std::vector<Flip> flips = {
+    {1, {0, 34, 0, 0}, 34}, {1, {21, -55, 0, -34}, 69},
+    {1, {0, 55, 34, 21}, 80}, {2, {0, 0, 1, -1}, 1}, {2, {3, 4, 5, -6}, 7},
+  };
+  ArcFour rc("flips");
+  int excluded = 0, kept = 0;
+  for (const Flip &flip : flips) {
+    const auto &[m0, m1, m2, m3] = flip.m;
+    const Solid solid = ParseSolid(std::format(
+        "symmetry data\nflip_root {}\nflip {} {} {} {} {}\n{}",
+        flip.root, m0, m1, m2, m3, flip.bound, VERTICES));
+    for (int i = 0; i < 4000; i++) {
+      Box box;
+      for (int axis = 0; axis < NUM_AXES; axis++) {
+        const int range = axis < 2 ? UNIT : 2 * UNIT;
+        box.side[axis].lo = (int)RandTo(&rc, range) - (range - UNIT);
+        box.side[axis].hi = box.side[axis].lo + 1;
+      }
+      const Vec3 n = {1.0, box.side[0].lo / (double)UNIT,
+                      box.side[1].lo / (double)UNIT};
+      const Vec3 u = {box.side[2].lo / (double)UNIT,
+                      box.side[3].lo / (double)UNIT,
+                      box.side[4].lo / (double)UNIT};
+      const Vec3 m = {(double)m1, (double)m2, (double)m3};
+      const double value =
+        Dot(n, m) + Dot(u, Add(Scale(n, (double)m0), Cross(m, n)));
+      const double ratio =
+        std::abs(value) / (flip.bound * std::sqrt(flip.root * Dot(n, n)));
+      for (int slope : {0, 7, 15}) {
+        const Witness witness{.balance = 0,
+                              .multipliers = {value > 0.0 ? 1 : -1},
+                              .slope = slope};
+        const bool result = Excludes(solid, box, witness);
+        // The box is small, but not a point.
+        if (result) {
+          CHECK(ratio > 0.999) << ratio;
+          excluded++;
+        } else {
+          // The worst slope is far from the best one.
+          CHECK(ratio < 1.2) << ratio << " " << slope;
+          kept++;
+        }
+      }
+    }
+  }
+  Print("Flips: {} excluded, {} not\n", excluded, kept);
+  CHECK(excluded > 1000 && kept > 1000);
+}
+
+// For the view n next to the normal x of a mirror, the solid fits with the
+// product of the half-turns around n and x. If the inequality of the mirror is
+// tight at the identity, this pose isn't in the cell.
+static void TestTightFlip() {
+  auto IsExcluded = [](const char *flip, int p, const Int3 &w) {
+    const Solid solid = ParseSolid(
+        "symmetry data\nflip_root 1\n" + std::string(flip) +
+        "\nmultiplier_unit 100000\n"
+        "vertex 1000 0 0\nvertex 0 1000 0\nvertex 0 0 1000\nvertex 0 0 0\n");
+    Box box;
+    box.side = {Interval{p, p + 1}, Interval{0, 1}};
+    for (int i = 0; i < 3; i++) {
+      box.side[2 + i] = {(int)w[i], (int)w[i] + 1};
+    }
+    for (int slope = 0; slope < 16; slope++) {
+      for (int sign : {-1, 1}) {
+        if (Excludes(solid, box, Witness{.balance = 0, .multipliers = {sign},
+                                         .slope = slope})) {
+          return true;
+        }
+      }
+    }
+    return false;
+  };
+  static constexpr int P = UNIT / 8;
+  const char *TIGHT = "flip 0 34 0 0 34";
+  CHECK(IsExcluded(TIGHT, P, {0, 0, P}));
+  CHECK(!IsExcluded(TIGHT, P, {0, 0, 0}));
+  CHECK(!IsExcluded(TIGHT, 0, {0, 0, 0}));
+  // This one is correct too, but not tight.
+  CHECK(!IsExcluded("flip 0 34 0 0 35", P, {0, 0, P}));
+}
+
 int main(int argc, char **argv) {
   ANSI::Init();
   TestCertificate();
@@ -239,6 +334,8 @@ int main(int argc, char **argv) {
   TestLargeLeaves();
   TestExactLists();
   TestIdentity();
+  TestFlips();
+  TestTightFlip();
   Print("OK\n");
   return 0;
 }
