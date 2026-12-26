@@ -67,6 +67,34 @@ static void TestLargeCoordinates() {
   CHECK(shifted.exact_lists[0][1][0] == 1);
 }
 
+static void TestRegionRows() {
+  const Solid solid = ParseSolid(
+      "symmetry data-all-charts\n"
+      "vertex 1 0 0\nvertex 0 1 0\nvertex 0 0 1\nvertex -1 -1 -1\n"
+      "region tube\n"
+      "rot 0 8 0 1\n"
+      "row 1 -8 0 0 0 8\n"
+      "row 1 8 0 0 0 -8\n"
+      "row 0 0 200000000 0 0 0\n");
+  CHECK(solid.handled[0].rows.size() == 3);
+  // |z - p| <= 1/8, |y| <= 1/8 and 0 <= q.
+  const int a = UNIT / 16;
+  Box box{.side = {Interval{4 * a, 5 * a}, Interval{0, UNIT},
+                   Interval{-UNIT, UNIT}, Interval{0, 2 * a},
+                   Interval{3 * a, 6 * a}}};
+  CHECK(HandledRegion(solid, box) == 0);
+  box.side[4].hi++;
+  CHECK(HandledRegion(solid, box) == -1);
+  box.side[4] = {3 * a - 1, 6 * a};
+  CHECK(HandledRegion(solid, box) == -1);
+  box.side[4].lo++;
+  box.side[1].lo = -1;
+  CHECK(HandledRegion(solid, box) == -1);
+  box.side[1].lo = 0;
+  box.chart = 1;
+  CHECK(HandledRegion(solid, box) == -1);
+}
+
 static void TestViewChart() {
   const Solid solid = ParseSolid(EXAMPLE);
   const Solid shifted = ViewChart(solid, 1);
@@ -135,6 +163,7 @@ int main(int argc, char **argv) {
   ANSI::Init();
   TestParse();
   TestLargeCoordinates();
+  TestRegionRows();
   TestViewChart();
   TestBoxes();
   TestCube();

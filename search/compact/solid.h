@@ -14,6 +14,7 @@
 //   region NAME           a set of poses that is handled elsewhere;
 //   view A B C              0 <= A + B p + C q
 //   rot A0 A1 A2 B          |A0 w0 + A1 w1 + A2 w2| <= B
+//   row A B C D0 D1 D2      0 <= A + B p + C q + D0 w0 + D1 w1 + D2 w2
 //
 // Everything after a # is a comment. A pose is a view n = (1, p, q) and a
 // relative rotation with quaternion (t, u); in a region it is (1, w).
@@ -53,6 +54,7 @@ struct Region {
   std::string name;
   std::vector<Int3> view;
   std::vector<std::array<int64_t, 4>> rot;
+  std::vector<std::array<int64_t, 6>> rows;
 };
 
 struct Solid {

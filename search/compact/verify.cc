@@ -53,7 +53,7 @@ using Quaternion = std::array<BigInt, 4>;
 constexpr int ONE = 16384;
 
 struct Region {
-  std::vector<std::vector<int64_t>> view, rot;
+  std::vector<std::vector<int64_t>> view, rot, rows;
 };
 
 struct Problem {
@@ -215,6 +215,9 @@ static Problem ReadProblem(const std::string &filename) {
     } else if (words[0] == "rot") {
       CHECK(values.size() == 4 && !problem.regions.empty()) << line;
       problem.regions.back().rot.push_back(values);
+    } else if (words[0] == "row") {
+      CHECK(values.size() == 6 && !problem.regions.empty()) << line;
+      problem.regions.back().rows.push_back(values);
     } else {
       LOG(FATAL) << line;
     }
@@ -513,7 +516,9 @@ static bool InRegion(const Problem &problem, const Leaf &leaf) {
   if (leaf.region >= (int)problem.regions.size()) return false;
   if (leaf.rotation_chart != 0) return false;
   const Region &region = problem.regions[leaf.region];
-  if (!problem.symmetric && !region.view.empty()) return false;
+  if (!problem.symmetric && !(region.view.empty() && region.rows.empty())) {
+    return false;
+  }
   for (const auto &[p, q] : ViewPolygon(problem, leaf)) {
     for (const std::vector<int64_t> &a : region.view) {
       if (a[0] * ONE + a[1] * p + a[2] * q < 0) return false;
@@ -527,6 +532,17 @@ static bool InRegion(const Problem &problem, const Leaf &leaf) {
         value = value + BigInt(a[(i + leaf.view_chart) % 3]) * quat[1 + i];
       }
       if (BigInt::Abs(value) > BigInt(a[3]) * BigInt(ONE)) return false;
+    }
+  }
+  for (const std::vector<int64_t> &a : region.rows) {
+    // At all corners of the box.
+    for (int corner = 0; corner < 32; corner++) {
+      BigInt value = BigInt(a[0]) * BigInt(ONE);
+      for (int i = 0; i < 5; i++) {
+        const auto &[low, high] = leaf.box[i];
+        value = value + BigInt(a[1 + i]) * BigInt(corner >> i & 1 ? high : low);
+      }
+      if (value < 0) return false;
     }
   }
   return true;
