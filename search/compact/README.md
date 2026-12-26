@@ -41,6 +41,9 @@ Next to a few special views the boxes of the main cover would never end, because
 the solid's file; a `row` line lets the rotations of the region depend on the view) are covered with charts, which have other coordinates. `chart-spec.h` explains them and the format of `charts/*.txt`; `chart.h` has the inequality of
 a leaf. A leaf excludes also the fits with contact, except for the identity.
 
+A region is a set of poses with linear inequalities, or a `cap` or `tube` around a view for which two pairs of edges are pinned (`golden-region.h`, only for solids with coordinates
+in Z[phi]). Its definition is in `solid.h`. For Lean, each box in a cap or tube is a region of its own (`tiles` in `Solid.lean`), and Lean tests again that it is in the cap or tube.
+
 * `chart-main.cc` The main program (`./charts.exe`). `chart-search.h` finds the tree of a chart by rollout, like `rollout.h`.
 * `chart-leaf.h` finds a witness for a box, and makes it smaller. `max-margin.h` is its linear program. The solution is made exact over the rationals, since many of the
   coefficients have to be exactly 0.
@@ -82,6 +85,8 @@ and they allow other fits with contact.
 * `field-verify.cc` checks a certificate again, without code from the search. It doesn't check that the charts cover a region; only the proof in Lean does.
 * `field-pack.h`, `field-lean.cc` write a certificate for Lean, in the format of `FieldTree.lean`.
 * `snub-cube.sh` finds everything for the snub cube again, and writes the files for Lean.
+* `deltoidal-hexecontahedron-charts.sh` does this for the charts of the deltoidal hexecontahedron, in 1.5 minutes with 8 threads. They use a mirror and its condition for
+  the cell, and `exact-program.h` finds the equations that hold because the golden ratio is irrational: if `a + b θ = 0` for rational `a` and `b`, then both are 0.
 
 ## Lean files
 
@@ -156,6 +161,8 @@ cuboids, which `regions` lists for each view chart, in its coordinates.
 `./icosahedral.sh` does the same for these two solids, and writes `proof/CompactSnubDodecahedron` and `proof/CompactPentagonalHexecontahedron`. Their vertices are irrational. A solid
 file has six lists of integer vertices, close to a multiple of the true ones (`vertex-lists.cc` finds them), such that the true solid is a combination of the lists with positive weights. A leaf must pass
 the test for all six; then it holds for the true solid. The rotations of the icosahedron give the lines `cell` and `domain`.
+
+`./deltoidal-hexecontahedron.sh` does this for the deltoidal hexecontahedron, with its charts, and writes `proof/CompactDeltoidalHexecontahedron`.
 
 `Exact.lean` and the `Final.lean` of each solid are written by hand. They have the weights, and prove that the combination is the solid of the usual definition.
 

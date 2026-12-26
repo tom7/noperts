@@ -94,6 +94,7 @@ static std::string ModuleText(const std::vector<std::string> &imports,
 }
 
 static std::string RegionText(const Region &region) {
+  CHECK(!region.golden.has_value());
   if (region.view.empty() && region.rows.empty() && region.rot.size() == 3) {
     // The order of the rows doesn't matter; after a shift they are permuted.
     std::vector<std::array<int64_t, 4>> rows = region.rot;
@@ -136,6 +137,92 @@ static bool SameRegions(const Solid &solid) {
     if (RegionList(solid, c) != RegionList(solid, 0)) return false;
   }
   return true;
+}
+
+// A box in a cap or a tube. In Lean, each of these boxes is a region.
+struct Tile {
+  // The number of the frame: regions with the same frame have the same.
+  int image = 0;
+  bool tube = false;
+  Box box;
+};
+
+static bool HasTiles(const Solid &solid) {
+  for (const Region &region : solid.handled) {
+    if (region.golden.has_value()) return true;
+  }
+  return false;
+}
+
+// Changes the numbers of the regions in the tree so that each box in a cap or a
+// tube has one of its own, after those of the other regions.
+static RootTree NumberTiles(const Solid &solid, const RootTree &root,
+                            std::vector<Tile> *tiles) {
+  CHECK(solid.num_view_charts == 1);
+  std::vector<int> number, image;
+  int num_other = 0, num_frames = 0;
+  for (int i = 0; i < (int)solid.handled.size(); i++) {
+    const std::optional<GoldenRegion> &golden = solid.handled[i].golden;
+    number.push_back(golden.has_value() ? -1 : num_other++);
+    image.push_back(-1);
+    if (!golden.has_value()) continue;
+    for (int j = 0; j < i; j++) {
+      const std::optional<GoldenRegion> &other = solid.handled[j].golden;
+      if (other.has_value() && other->frame == golden->frame) {
+        image[i] = image[j];
+      }
+    }
+    if (image[i] < 0) image[i] = num_frames++;
+  }
+
+  RootTree result = {.view_chart = root.view_chart,
+                     .rotation_chart = root.rotation_chart};
+  int64_t copied = 0;
+  auto CopyUntil = [&](int64_t end) {
+    for (; copied < end; copied++) result.tree.Put(root.tree[copied] ? 1 : 0, 1);
+  };
+  BitReader reader(root.tree);
+  ReadTree(solid, RootBox(solid, root.rotation_chart), &reader,
+           [&](const CertificateLeaf &leaf) {
+    if (leaf.type != CertificateLeaf::HANDLED) return;
+    int region = number[leaf.region];
+    if (region < 0) {
+      region = num_other + (int)tiles->size();
+      CHECK(region < OPEN_BOX) << "Too many boxes in regions.";
+      tiles->push_back({
+          .image = image[leaf.region],
+          .tube = solid.handled[leaf.region].golden->kind == GoldenRegion::TUBE,
+          .box = leaf.box});
+    }
+    CopyUntil(reader.Position() - REGION_DIGITS);
+    result.tree.Put(region, REGION_DIGITS);
+    copied += REGION_DIGITS;
+  });
+  CopyUntil(root.tree.Size());
+  return result;
+}
+
+static std::string TilesText(const Solid &solid,
+                             const std::vector<Tile> &tiles) {
+  std::vector<std::string> others, texts;
+  for (const Region &region : solid.handled) {
+    if (!region.golden.has_value()) others.push_back(RegionText(region));
+  }
+  for (const Tile &tile : tiles) {
+    std::vector<std::string> fields = {
+      std::format("{}", tile.image), tile.tube ? "true" : "false"};
+    for (const Interval &side : tile.box.side) {
+      fields.push_back(std::format("{}", side.lo));
+      fields.push_back(std::format("{}", side.hi));
+    }
+    texts.push_back(std::format("⟨{}⟩", Join(fields)));
+  }
+  return std::format(
+      "/-- The boxes that are left to the charts, except those around the first view. -/\n"
+      "def tiles : List Tile :=\n  [{}]\n\n"
+      "/-- The poses that are left to another proof. -/\n"
+      "def regions : List Region := {} :: tiles.map Tile.region\n",
+      Util::Join(texts, ",\n   "), Join(others));
 }
 
 static std::string RegionsText(const Solid &solid) {
@@ -218,7 +305,8 @@ static std::string SoundnessModule(const Solid &solid) {
     "Compact.Cyclic" : "Compact.Sound";
 }
 
-static std::string SolidText(const Options &options, const Solid &solid) {
+static std::string SolidText(const Options &options, const Solid &solid,
+                             const std::vector<Tile> &tiles) {
   BigInt size(0);
   const std::vector<BigInt3> vertices =
     solid.exact_lists.empty() ? ExactVertices(solid.vertices) :
@@ -274,9 +362,12 @@ static std::string SolidText(const Options &options, const Solid &solid) {
       "  size := {}\n"
       "  hm := {}\n"
       "  solid := {}\n\n{}",
-      decide, decide, not_in_plane, RegionsText(solid));
+      decide, decide, not_in_plane,
+      HasTiles(solid) ? TilesText(solid, tiles) : RegionsText(solid));
+  std::vector<std::string> imports = {SoundnessModule(solid)};
+  if (HasTiles(solid)) imports.push_back(options.name + ".Tile");
   return ModuleText(
-      {SoundnessModule(solid)},
+      imports,
       std::format("# The solid\n\n{}", WRITTEN_BY),
       options.name, body);
 }
@@ -541,7 +632,8 @@ static void Write(const Options &options, std::string_view file,
 }
 
 static void WriteLean(const Options &options, const Solid &solid,
-                      const std::vector<RootTree> &roots) {
+                      const std::vector<RootTree> &roots,
+                      const std::vector<Tile> &tiles) {
   Writer writer(options, solid);
   const std::string cert = CertText(options, solid, roots, &writer);
   const int num_files = (int)writer.files.size();
@@ -553,7 +645,7 @@ static void WriteLean(const Options &options, const Solid &solid,
 
   std::string solid_module = options.import;
   if (solid_module.empty()) {
-    Write(options, "Solid.lean", SolidText(options, solid));
+    Write(options, "Solid.lean", SolidText(options, solid, tiles));
     solid_module = options.name + ".Solid";
   }
 
@@ -633,7 +725,10 @@ int main(int argc, char **argv) {
     << "Root boxes are missing.";
 
   std::vector<RootTree> roots;
-  for (const auto &[chart, root] : by_chart) roots.push_back(root);
-  WriteLean(options, solid, roots);
+  std::vector<Tile> tiles;
+  for (const auto &[chart, root] : by_chart) {
+    roots.push_back(HasTiles(solid) ? NumberTiles(solid, root, &tiles) : root);
+  }
+  WriteLean(options, solid, roots, tiles);
   return 0;
 }

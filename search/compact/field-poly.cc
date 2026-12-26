@@ -174,6 +174,17 @@ CornerPoly AtCorners(const Field &field, const FieldPoly &p) {
   return values;
 }
 
+std::vector<Poly> Parts(const Field &field, const FieldPoly &p) {
+  std::vector<Poly> parts(field.Degree());
+  const FieldPoly reduced = Reduce(field, p);
+  for (const auto &[e, x] : reduced.terms) {
+    for (size_t k = 0; k < x.size(); k++) {
+      if (!BigRat::IsZero(x[k])) parts[k].terms[e] = x[k];
+    }
+  }
+  return parts;
+}
+
 Poly AtTheta(const Field &field, const FieldPoly &p) {
   Poly value;
   for (const auto &[e, x] : p.terms) {
@@ -184,6 +195,16 @@ Poly AtTheta(const Field &field, const FieldPoly &p) {
     if (sum != 0.0) value.terms[e] = BigRat::FromDouble(sum);
   }
   return value;
+}
+
+BigInt CommonDenominator(const FieldPoly &p) {
+  BigInt denominator(1);
+  for (const auto &[e, x] : p.terms) {
+    for (const BigRat &a : x) {
+      denominator = BigInt::LCM(denominator, a.Denominator());
+    }
+  }
+  return denominator;
 }
 
 void RaiseDegree(const FieldPoly &p, Exponents *degree) {

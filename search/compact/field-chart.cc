@@ -28,6 +28,16 @@ FieldPolyVec FieldCharts::InBasis(const Int3 &c) const {
   return sum;
 }
 
+BigInt ParameterScale(const std::vector<FieldParameter> &parameters,
+                      bool of_view) {
+  BigInt scale(1);
+  for (const FieldParameter &parameter : parameters) {
+    if (parameter.of_view != of_view) continue;
+    scale = BigInt::LCM(scale, CommonDenominator(parameter.value));
+  }
+  return scale;
+}
+
 FieldPoly NormSquared(const FieldChart &chart) {
   return chart.scalar * chart.scalar + Dot(chart.rotation, chart.rotation);
 }

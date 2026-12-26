@@ -26,8 +26,9 @@ class FieldSearch {
 
  private:
   FieldTree MakeTree(const ChartBox &box, int depth);
-  // -1 if there is none.
-  int BestAxis(const ChartBox &box);
+  // -1 if there is none. This compares the margins of the halves, or with
+  // `try_halves` it tries to close them.
+  int BestAxis(const ChartBox &box, bool try_halves);
 
   const FieldCharts &charts;
   const FieldChart &chart;
