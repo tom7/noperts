@@ -1,8 +1,6 @@
 module
 
-public import MinimalityExtra.BelowRightAngles
-public import MinimalityExtra.TipBelow
-public import MinimalityExtra.EdgeViewLevelLine
+public import MinimalityExtra.CloseView
 
 /-!
 # Views between two edges, for right angles at the tip and coordinates below one
@@ -13,11 +11,11 @@ normals of the face that contains only `x i` of the triangle `x 0`, `x 1`, `x 2`
 
 - `pentagon`: the outline, from the signs of the products of the normals with the view.
 - `exists_between`, `segment_first`: a view on the segment for which the outline has one hill, for the order `0`, `1`, `2`. This needs the inequality `1 ≤ q 0 0 + q 0 2` for an altitude.
-- `shadow_signs`, `edge_view`: the conditions of `EdgeViewOfRightAngledTipIsLocallyRupert` from the two signs.
-- `segment`: one of the two views works, for an arbitrary order and with the inequality for the altitude.
-- `top_sign`: if the inequality for an altitude fails, then `segment` applies to another order, or a product with the normal of `x 3`, `x 4`, `x 5` has a sign.
+- `segment`: this view or the one of `close_limit` works, for an arbitrary order and with the inequality for the altitude.
+- `top_sign`: if the inequality for an altitude fails, then two products with the normal of `x 3`, `x 4`, `x 5` have a strict order.
 - `crowded`: with this sign, the exceptional case for the altitude is not possible in `segment`. So the inequality for the altitude is not needed.
-- `scale_top`, `twoSignsForCoordinatesBelowOne`, `altitudesForCoordinatesBelowOne`: the statements.
+- `two_signs`: the statement `TwoSignsForCoordinatesBelowOne`, where the products in the first condition may be zero.
+- `scale_top`, `twoSignsForCoordinatesBelowOne`, `AltitudeOrException`: the statements. The last one is weaker than `AltitudesForCoordinatesBelowOne`, which is proved from it in `MinimalityExtra.AllAltitudes`.
 - `exampleSegment`: a solid with a negative product and a view on the segment.
 -/
 
@@ -32,13 +30,6 @@ open TipPiercing RightAngledTipBounds
 variable {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t f g : Fin 3 → ℝ³}
 
 /-! ## The outline -/
-
-/-- The same side, seen from the other direction. -/
-theorem side_flip {u v : ℝ³} {m n : Fin 7} (h : Side x (-u) (-v) m n) : Side x u v n m := by
-  obtain ⟨F, G, S, S', hF, hG, hS, hd, a, b⟩ := h
-  simp only [inner_neg_right, neg_pos, neg_lt_zero, neg_eq_zero] at a b
-  refine ⟨G, F, S', S, hG, hF, by rw [Finset.inter_comm, hS, Finset.pair_comm], hd.trans_eq ?_, b, a⟩
-  simp only [det3, PiLp.sub_apply]; ring
 
 theorem pentagon_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6)) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) {u : ℝ³} (t0 : ⟪t 0, u⟫ < 0) (t1 : ⟪t 1, u⟫ < 0) (t2 : 0 < ⟪t 2, u⟫)
     (f0 : ⟪f 0, u⟫ = 0) (f1 : ⟪f 1, u⟫ < 0) (g0 : 0 < ⟪g 0, u⟫) (g1 : 0 < ⟪g 1, u⟫) (g2 : ⟪g 2, u⟫ < 0) (h0 : 0 < ⟪h, u⟫)
@@ -82,7 +73,7 @@ theorem exists_between {a b c e : ℝ} (ha : 0 < a) (hb : 0 < b) (hc : 0 ≤ c) 
 /-- **A view between two edges**, for the order `0`, `1`, `2`. It is on the segment from the direction `x 1 - x 2` to the direction `x 3 - x 2`. -/
 theorem segment_first (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) (y : q 0 2 < 1) (h01 : ⟪x 0 - x 6, x 1 - x 6⟫ = 0) (h02 : ⟪x 0 - x 6, x 2 - x 6⟫ = 0) (h12 : ⟪x 1 - x 6, x 2 - x 6⟫ = 0)
     {W₀ W₁ W₂ : ℝ} (hW0 : ⟪x 0 - x 6, x 0 - x 6⟫ = W₀) (hW1 : ⟪x 1 - x 6, x 1 - x 6⟫ = W₁) (hW2 : ⟪x 2 - x 6, x 2 - x 6⟫ = W₂) (w0 : 0 < W₀)
-    (b : ⟪g 0, x 2 - x 6⟫ < ⟪g 0, x 1 - x 6⟫) (b' : 0 < ⟪g 0, x 1 - x 6⟫) (hH : ⟪h, x 2 - x 6⟫ < ⟪h, x 1 - x 6⟫) (one : 1 < q 0 1 + q 0 2) (k0 : q 0 0 * (W₀ + W₂) < (q 0 0 + q 0 1 + q 0 2 - 1) * W₂) (k1 : W₁ * q 1 1 < W₂ * q 1 2)
+    (b : ⟪g 0, x 2 - x 6⟫ ≤ ⟪g 0, x 1 - x 6⟫) (b' : 0 < ⟪g 0, x 1 - x 6⟫) (hH : ⟪h, x 2 - x 6⟫ ≤ ⟪h, x 1 - x 6⟫) (one : 1 < q 0 1 + q 0 2) (k0 : q 0 0 * (W₀ + W₂) < (q 0 0 + q 0 1 + q 0 2 - 1) * W₂) (k1 : W₁ * q 1 1 < W₂ * q 1 2)
     (alt : 1 ≤ q 0 0 + q 0 2) (X : W₂ * q 0 2 ≤ W₁ * q 0 1) (C : W₂ * (1 - q 0 2) * q 1 2 + W₀ * q 0 0 * (1 - q 1 0) < W₁ * q 0 1 * q 1 1) : IsLocallyRupert (Finset.univ.image x) := by
   obtain ⟨⟨q00, q01, q02⟩, -, -⟩ := H.pos
   obtain ⟨⟨e1, e2⟩, ⟨e3, e4⟩, e5, e6⟩ := H.tip
@@ -110,14 +101,14 @@ theorem segment_first (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3
   · have c : 0 < q 0 0 + q 0 1 * ⟪g 0, x 1 - x 6⟫ + (q 0 2 - 1) * ⟪g 0, x 2 - x 6⟫ := by
       rcases le_or_gt ⟪g 0, x 2 - x 6⟫ 0 with s | s
       · linarith [mul_pos q01 b', mul_nonneg (sub_pos.2 y).le (neg_nonneg.2 s)]
-      · linarith [mul_pos q01 (sub_pos.2 b), mul_pos s (sub_pos.2 one)]
-    rw [hu', TipPiercing.comb, H.ng0]; linarith [mul_pos l0 c, mul_pos m0 (sub_pos.2 b)]
+      · linarith [mul_nonneg q01.le (sub_nonneg.2 b), mul_pos s (sub_pos.2 one)]
+    rw [hu', TipPiercing.comb, H.ng0]; linarith [mul_pos l0 c, mul_nonneg m0.le (sub_nonneg.2 b)]
   · have c := less H.g1 (i := 1) (j := 2) (by decide) (by decide)
     have c' : ⟪g 1, x 3 - x 2⟫ = ⟪g 1, x 1 - x 2⟫ := by rw [inner_sub_right, inner_sub_right, (H.g1 1 (by decide) 3).1 (by decide)]
     rw [val, c', d]; linarith
   · rw [val, inner_eq H.g2 (i := 2) (j := 3) (by decide) (by decide)]; linarith [mul_pos m0 (neg_pos.2 (inner_lt H.g2 (i := 2) (j := 1) (by decide) (by decide)))]
   · have c : 0 < ⟪h, x 3 - x 2⟫ := by rw [inner_sub_right]; exact sub_pos.2 ((hh 3 (by decide) 2).2 (by decide))
-    rw [val, d]; exact add_pos (mul_pos m0 (sub_pos.2 hH)) (mul_pos l0 c)
+    rw [val, d]; exact add_pos_of_nonneg_of_pos (mul_nonneg m0.le (sub_nonneg.2 hH)) (mul_pos l0 c)
   · rw [v0]; positivity
   · rw [H.a1, comb', v0, v1, v2]; linarith
   · rw [H.a1, H.a0, comb', comb', v0, v1, v2]; linarith
@@ -129,19 +120,6 @@ section Order
 variable {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
 include hij hjk hik
 
-/-- The products with the normal of `x 3`, `x 4`, `x 5`, if it is scaled such that the value there is 1. -/
-theorem top_values (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) (n : ⟪h, x 3 - x 6⟫ = 1) :
-    q i i * ⟪h, ![x 0, x 1, x 2] i - x 6⟫ + q i j * ⟪h, ![x 0, x 1, x 2] j - x 6⟫ + q i k * ⟪h, ![x 0, x 1, x 2] k - x 6⟫ = 1 ∧ ⟪h, ![x 0, x 1, x 2] i - x 6⟫ < 1 := by
-  have n' : ⟪h, ![x 3, x 4, x 5] i - x 6⟫ = 1 := by
-    fin_cases i
-    exacts [n, (same hh (by decide) (by decide)).trans n, (same hh (by decide) (by decide)).trans n]
-  have hh' := top_perm hh i j k hij hjk hik
-  refine ⟨?_, (less hh' (i := 3) (j := 0) (by decide) (by decide)).trans_eq n'⟩
-  have a := (H.perm hij hjk hik).a0
-  change ![x 3, x 4, x 5] i - x 6 = q i i • (![x 0, x 1, x 2] i - x 6) + q i j • (![x 0, x 1, x 2] j - x 6) + q i k • (![x 0, x 1, x 2] k - x 6) at a
-  rw [a, TipPiercing.comb] at n'
-  exact n'
-
 /-- The determinant of the coordinates is positive, for each order. -/
 theorem order_det (H : Solid x q t f g) (B : ∀ i l, i ≠ l → q i l < 1) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) :
     0 < q i i * (q j j * q k k - q j k * q k j) - q i j * (q j i * q k k - q j k * q k i) + q i k * (q j i * q k j - q j j * q k i) := by
@@ -149,68 +127,32 @@ theorem order_det (H : Solid x q t f g) (B : ∀ i l, i ≠ l → q i l < 1) (hN
   obtain ⟨m, hm, n⟩ := normal_top ⟨h, top_perm hh i j k hij hjk hik⟩ 3 (by decide) (by decide)
   exact ((H.perm hij hjk hik).numbers hm n (fun l m h => B _ _ (inj i j k hij hjk hik l m h)) (by rwa [image_perm hij hjk hik])).det_pos
 
-/-- **The shadow conditions of the view along an edge.** Each of them is the sign of one product with the direction of the view. -/
-theorem shadow_signs (H : Solid x q t f g) (B : ∀ i l, i ≠ l → q i l < 1) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) (n : ⟪h, x 3 - x 6⟫ = 1) (b : prod x g i k < prod x g i j)
-    (hH : ⟪h, ![x 0, x 1, x 2] k - x 6⟫ < ⟪h, ![x 0, x 1, x 2] j - x 6⟫) :
-    (1 - q j i) * (q k j + q k k) < (1 - q k i) * (q j j + q j k) ∧ (q i j + q i k - q j j - q j k) * (q k i - q j i) < (q i i - q j i) * (q k j + q k k - q j j - q j k) := by
-  have N := H.nums
-  constructor
-  · have m : q j j * q k k < q j k * q k j := by
-      have := products_lt (N.height' hij.symm hik hjk) (N.height' hik.symm hij hjk.symm) (N.pos k k) (N.pos j j) (a := q k k) (b := q j k) (c := q k j) (d := q j j)
-        (by linarith [N.pierce' hjk.symm hij.symm hik.symm]) (by linarith [N.pierce' hjk hik.symm hij.symm])
-      linarith
-    have e : (1 - q k i) * (q j j + q j k) - (1 - q j i) * (q k j + q k k) = (prod x g i j - prod x g i k) * (q j k * q k j - q j j * q k k) := by
-      linear_combination (q k j + q k k) * N.row hij hjk hik - (q j j + q j k) * N.row' hij hjk hik
-    linarith [mul_pos (sub_pos.2 b) (sub_pos.2 m)]
-  · have d := order_det hij hjk hik H B hN hh
-    have r1 := (top_values hij hjk hik H hh n).1
-    have r2 := (top_values hij.symm hik hjk H hh n).1
-    have r3 := (top_values hik.symm hij hjk.symm H hh n).1
-    generalize ⟪h, ![x 0, x 1, x 2] i - x 6⟫ = a₀ at *
-    generalize ⟪h, ![x 0, x 1, x 2] j - x 6⟫ = a₁ at *
-    generalize ⟪h, ![x 0, x 1, x 2] k - x 6⟫ = a₂ at *
-    have e : (q i i - q j i) * (q k j + q k k - q j j - q j k) - (q i j + q i k - q j j - q j k) * (q k i - q j i) =
-        (a₁ - a₂) * (q i i * (q j j * q k k - q j k * q k j) - q i j * (q j i * q k k - q j k * q k i) + q i k * (q j i * q k j - q j j * q k i)) := by
-      linear_combination (q j i * (q k j + q k k) - (q j j + q j k) * q k i) * r1 - (q i i * (q k j + q k k) - (q i j + q i k) * q k i) * r2 + (q i i * (q j j + q j k) - (q i j + q i k) * q j i) * r3
-    linarith [mul_pos (sub_pos.2 hH) d]
-
-/-- The inequality for the lengths, without fractions. -/
-theorem length_lt (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (B : ∀ i l, i ≠ l → q i l < 1) {W : Fin 3 → ℝ}
-    (hperp : ∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) (hW : ∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) :
-    q i i * (W i + W j) < (q i i + q i j + q i k - 1) * W j ∧ W i * q i i < W j * q i j := by
-  have a := (lengths_general H B (not_opens hN) (fun _ => rfl) hperp hW hij hjk hik).2
-  rw [div_mul_eq_mul_div, div_lt_iff₀ (H.nums.height i), sum_three _ hij hjk hik, mul_comm (W j)] at a
-  exact ⟨a, by linarith [mul_pos (length_pos H hW j) (sub_pos.2 (B i k hik))]⟩
-
 end Order
 
 /-! ## The two views -/
 
 /-- **One of the two views works.** This is the statement with the inequality for the altitude as a condition. -/
-theorem segment (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (h9 : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m)
-    (hq : Coordinates x q) (B : ∀ i l, i ≠ l → q i l < 1) {W : Fin 3 → ℝ} (hperp : ∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) (hW : ∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2)
-    {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) (n : ⟪h, x 3 - x 6⟫ = 1) {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (b : prod x g i k < prod x g i j)
-    (hH : ⟪h, ![x 0, x 1, x 2] k - x 6⟫ < ⟪h, ![x 0, x 1, x 2] j - x 6⟫) (alt : W k * q i k ≤ W j * q i j → 1 ≤ q i i + q i k)
+theorem segment (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (B : ∀ i l, i ≠ l → q i l < 1) {W : Fin 3 → ℝ} (hperp : ∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) (hW : ∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2)
+    {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) (n : ⟪h, x 3 - x 6⟫ = 1) {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (b : prod x g i k ≤ prod x g i j)
+    (hH : ⟪h, ![x 0, x 1, x 2] k - x 6⟫ ≤ ⟪h, ![x 0, x 1, x 2] j - x 6⟫) (alt : W k * q i k ≤ W j * q i j → 1 ≤ q i i + q i k)
     (C : W j * q i j < W k * q i k ∨ W k * (1 - q i k) * q j k + W i * q i i * (1 - q j i) < W j * q i j * q j j) : False := by
   have one := H.nums.one hij hjk hik (sum_le H.toCap (not_opens hN))
   have k1 := (length_lt hjk hik.symm hij.symm H hN B hperp hW).2
   rcases lt_or_ge (W j * q i j) (W k * q i k) with X | X
-  · obtain ⟨s1, s2⟩ := shadow_signs hij hjk hik H B hN hh n b hH
-    exact hN (edgeViewOfRightAngledTipIsLocallyRupert x q h9 hq hperp i j k hij hjk hik W hW (B j i hij.symm) one s1 s2 X k1)
+  · exact close_limit hij hjk hik H hh n hN B hperp hW b hH X
   · have k0 := (length_lt hik hjk.symm hij H hN B hperp hW).1
-    have b' : 0 < prod x g i j := (H.nums.not_both hij hjk hik (B j i hij.symm)).elim id fun h => h.trans b
+    have b' : 0 < prod x g i j := (H.nums.not_both hij hjk hik (B j i hij.symm)).elim id fun h => h.trans_le b
     refine hN ?_
     rw [← image_perm hij hjk hik]
     exact segment_first (H.perm hij hjk hik) (top_perm hh i j k hij hjk hik) (B i k hik) (hperp i j hij) (hperp i k hik) (hperp j k hjk) (W₀ := W i) (W₁ := W j) (W₂ := W k) ((real_inner_self_eq_norm_sq _).trans (hW i).symm)
       ((real_inner_self_eq_norm_sq _).trans (hW j).symm) ((real_inner_self_eq_norm_sq _).trans (hW k).symm) (length_pos H hW i) b b' hH one
       (k0.trans_eq (congrArg (· * W k) (by change _ = q i i + q i j + q i k - 1; ring))) k1 (alt X) X (C.resolve_left X.not_gt)
 
-/-- **The sign in the exceptional case of the altitudes.** If the normal at `x i` has a negative product with the altitude in the face with the edges `i` and `k`, then `segment` applies, or the normal of `x 3`, `x 4`, `x 5` has at least the same product with the edge to
-`x k` as with the edge to `x j`. -/
-theorem top_sign (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (h9 : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m)
-    (hq : Coordinates x q) (B : ∀ i l, i ≠ l → q i l < 1) {W : Fin 3 → ℝ} (hperp : ∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) (hW : ∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2)
+/-- **The third height in the exceptional case of the altitudes.** If the normal at `x i` has a negative product with the altitude in the face with the edges `i` and `k`, then the normal of `x 3`, `x 4`, `x 5` has a larger product with the edge to `x k` than with the edge to
+`x j`, because of `segment`. -/
+theorem top_sign (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (B : ∀ i l, i ≠ l → q i l < 1) {W : Fin 3 → ℝ} (hperp : ∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) (hW : ∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2)
     {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) (n : ⟪h, x 3 - x 6⟫ = 1) {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (hg : W k + W i * prod x g i k < 0) :
-    ⟪h, ![x 0, x 1, x 2] j - x 6⟫ ≤ ⟪h, ![x 0, x 1, x 2] k - x 6⟫ := by
+    ⟪h, ![x 0, x 1, x 2] j - x 6⟫ < ⟪h, ![x 0, x 1, x 2] k - x 6⟫ := by
   by_contra! hH
   have N := H.nums
   have wi := length_pos H hW i
@@ -220,7 +162,7 @@ theorem top_sign (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Finset.univ.ima
     by_contra! c
     linarith [mul_nonneg wi.le c]
   have b1 := (N.not_both hij hjk hik (B j i hij.symm)).resolve_right b0.not_gt
-  refine segment H hN h9 hq B hperp hW hh n hij hjk hik (b0.trans b1) hH (fun _ => alt) (.inr ?_)
+  refine segment H hN B hperp hW hh n hij hjk hik (b0.trans b1).le hH (fun _ => alt) (.inr ?_)
   have k1 := (length_lt hij hjk hik H hN B hperp hW).2
   have a1 := mul_nonneg (mul_pos wk (N.pos j k)).le (sub_nonneg.2 alt)
   have a2 := mul_pos (mul_pos (N.pos i i) (N.pos j k)) (neg_pos.2 hg)
@@ -367,6 +309,15 @@ theorem scale_top {n : ℝ³} (hn : IsOuterNormal x {3, 4, 5} n) : ∃ c : ℝ, 
   have k : 0 < ⟪n, x 3 - x 6⟫ := by have := less hn (i := 3) (j := 6) (by decide) (by decide); simpa using this
   exact ⟨_, inv_pos.2 k, scale hn (inv_pos.2 k), by rw [real_inner_smul_left, inv_mul_cancel₀ k.ne']⟩
 
+/-- **Two signs and one inequality.** This is `TwoSignsForCoordinatesBelowOne`, and the two products in the first condition may be zero. -/
+theorem two_signs (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (B : ∀ i l, i ≠ l → q i l < 1) {W : Fin 3 → ℝ}
+    (hperp : ∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) (hW : ∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) (n : ⟪h, x 3 - x 6⟫ = 1)
+    {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (b : prod x g i k ≤ prod x g i j) (hH : ⟪h, ![x 0, x 1, x 2] k - x 6⟫ ≤ ⟪h, ![x 0, x 1, x 2] j - x 6⟫)
+    (C : W j * q i j < W k * q i k ∨ W k * (1 - q i k) * q j k + W i * q i i * (1 - q j i) < W j * q i j * q j j) : False := by
+  refine segment H hN B hperp hW hh n hij hjk hik b hH (fun X => altitude H hh (not_opens hN) B hperp hW hik hjk.symm hij ?_) C
+  by_contra! hg
+  exact crowded H hN B hperp hW hh n hij hjk hik hg (top_sign H hN B hperp hW hh n hjk.symm hij.symm hik.symm hg).le X (C.resolve_left X.not_gt)
+
 theorem _root_.MinimalityExtra.twoSignsForCoordinatesBelowOne : TwoSignsForCoordinatesBelowOne := by
   intro x q W h hq B hperp hW i j k hij hjk hik m n hm hn sm sn C
   by_contra hN
@@ -379,11 +330,28 @@ theorem _root_.MinimalityExtra.twoSignsForCoordinatesBelowOne : TwoSignsForCoord
     rw [prod, prod, e, real_inner_smul_left, real_inner_smul_left]; exact mul_lt_mul_of_pos_left (sub_pos.1 sm) (inv_pos.2 p)
   have hH : ⟪c • n, ![x 0, x 1, x 2] k - x 6⟫ < ⟪c • n, ![x 0, x 1, x 2] j - x 6⟫ := by
     rw [real_inner_smul_left, real_inner_smul_left]; exact mul_lt_mul_of_pos_left (sub_pos.1 sn) c0
-  refine segment H hN h9 hq B hperp hW hh e' hij hjk hik b hH (fun X => altitude H hh (not_opens hN) B hperp hW hik hjk.symm hij ?_) C
-  by_contra! hg
-  exact crowded H hN B hperp hW hh e' hij hjk hik hg (top_sign H hN h9 hq B hperp hW hh e' hjk.symm hij.symm hik.symm hg) X (C.resolve_left X.not_gt)
+  exact two_signs H hN B hperp hW hh e' hij hjk hik b.le hH.le C
 
-theorem _root_.MinimalityExtra.altitudesForCoordinatesBelowOne : AltitudesForCoordinatesBelowOne := by
+/-- **An altitude at a right-angled tip, or an exception.** The solid is as in `PiercingNumbersAndLengthsForCoordinatesBelowOne`, and `x 3`, `x 4`, `x 5` is a face, too. If the solid is not locally Rupert, then `1 ≤ q i i + q i j`, as in
+`PiercingPointsOfSolidThatIsNotLocallyRupert`, with one possible exception: The outer normal of the face with `x j` as the only vertex next to the tip has a negative product with the direction `u` of the altitude from the tip in the face with the edges `i` and `j`.
+In this direction `x i` and `x j` have the same height. In the exceptional case
+- the inequality holds for the exchanged edges, `1 ≤ q j j + q j i`,
+- the piercing number of `j` is smaller than the one of `k`, and even `c j < c k * (1 - c k)`, and
+- the plane of `x 3`, `x 4`, `x 5` is not closer to `x k` than to `x i`.
+
+Why: Look along `u`, and turn the view a little such that `x i` is higher than `x j`. If `q i i + q i j < 1`, then `x (3 + i)` is lower than both, and the outline goes down from `x i` over `x j` and `x (3 + i)` to `x k`. It goes back to `x i` over `x (3 + j)`, or
+over `x (3 + j)` and `x (3 + k)`. In the second case `x (3 + k)` is higher than `x i`, so there is one hill in both cases. The outline is as described if the product in the exceptional case is not negative. If the plane of `x 3`, `x 4`, `x 5` is closer to `x k` than to
+`x i` in the exceptional case, then the solid is locally Rupert by `TwoSignsForCoordinatesBelowOne` for the order `j`, `k`, `i`. The inequality there follows from the one for the exchanged edges. -/
+def AltitudeOrException : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R c W : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → (∀ i, c i = q i i / R i) → (∀ i l, i ≠ l → q i l < 1) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → 1 ≤ q i i + q i j ∨
+      (∀ m, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) m → W j * ⟪m, ![x 0, x 1, x 2] i - x 6⟫ + W i * ⟪m, ![x 0, x 1, x 2] j - x 6⟫ < 0) ∧ 1 ≤ q j j + q j i ∧ c j < c k * (1 - c k) ∧
+        ∀ n, IsOuterNormal x {3, 4, 5} n → ⟪n, ![x 0, x 1, x 2] k⟫ ≤ ⟪n, ![x 0, x 1, x 2] i⟫
+
+theorem altitudeOrException : AltitudeOrException := by
   intro x q R c W h hq hR hc B hperp hW hN i j k hij hjk hik
   have h9 := nine h
   obtain ⟨n, hn⟩ := h {3, 4, 5} (by decide)
@@ -404,7 +372,7 @@ theorem _root_.MinimalityExtra.altitudesForCoordinatesBelowOne : AltitudesForCoo
     refine nonneg_of_mul_nonneg_right (a := ⟪m, ![x 0, x 1, x 2] j - x 6⟫) (k'.trans_eq ?_) p
     field_simp; ring
   · obtain ⟨r, r0, hh, e⟩ := scale_top hn'
-    have := top_sign H hN h9 hq B hperp hW hh e hjk hik.symm hij.symm hg
+    have := (top_sign H hN B hperp hW hh e hjk hik.symm hij.symm hg).le
     rw [real_inner_smul_left, real_inner_smul_left] at this
     have := le_of_mul_le_mul_left this r0
     rwa [inner_sub_right, inner_sub_right, sub_le_sub_iff_right] at this

@@ -70,6 +70,9 @@ public import MinimalityExtra.MirrorSlideSymmetry
 public import MinimalityExtra.LongerAxis
 public import MinimalityExtra.BelowRightAngles
 public import MinimalityExtra.SegmentView
+public import MinimalityExtra.CloseView
+public import MinimalityExtra.AltitudeOrder
+public import MinimalityExtra.AllAltitudes
 public import MinimalityExtra.TipBelow
 public import MinimalityExtra.EdgeViewFarCorner
 public import MinimalityExtra.ThreeRightAngledCaps
@@ -3250,6 +3253,26 @@ example : IsLocallyRupert (Finset.univ.image MinimalityExtra.HiddenVertex.ex) :=
 
 /-- info: 'MinimalityExtra.twoSignsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSignsForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.viewCloseToAnEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewCloseToAnEdgeIsLocallyRupert
+
+/-- info: 'MinimalityExtra.viewCloseToAnEdgeForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewCloseToAnEdgeForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.Below.two_signs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.Below.two_signs
+
+/-- info: 'MinimalityExtra.Below.exampleClose_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.Below.exampleClose_isLocallyRupert
+
+/-- info: 'MinimalityExtra.Below.exampleClose_negative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.Below.exampleClose_negative
+
+/-- info: 'MinimalityExtra.Below.exampleAltitude_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.Below.exampleAltitude_isLocallyRupert
+
+example : MinimalityExtra.AltitudesForCoordinatesBelowOne := MinimalityExtra.altitudesForCoordinatesBelowOne
 
 /-- info: 'MinimalityExtra.oneTestForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneTestForCoordinatesBelowOne
