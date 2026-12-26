@@ -3,6 +3,7 @@ module
 public import CompactSeptopert.Final
 public import Compact.UniqueFrame
 public import MinimalityExtra.NearSeptopertPassagesStatements
+public import MinimalityExtra.SeptopertNotIsolated
 import MinimalityExtra.SeptopertRigid
 import MinimalityExtra.OnlyLocal
 
@@ -36,6 +37,10 @@ theorem fits_trivial : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ²,
 theorem nopertsNearSeptopert : NopertsNearSeptopert :=
   M7Rigid.nopertsNearSeptopert_of_fits fits_trivial
 
+/-- **The Septopert is not an isolated nopert**: as close to it as we like is another nopert that is not similar to it. -/
+theorem hasNopertsNearby : HasNopertsNearby SeptopertNotIsolated.vert :=
+  SeptopertNotIsolated.hasNopertsNearby nopertsNearSeptopert
+
 theorem shadowFitsOnlyNearSymmetry {ε : ℝ} (hε : 0 < ε) : ShadowFitsOnlyNearSymmetry (septopertPulled 0) ε :=
   shadowFitsOnlyNearSymmetry_of_cap (by norm_num) (by norm_num) le_rfl sym_edgesM7 septopertPulled_eq fits_trivial hε
 
@@ -56,6 +61,12 @@ info: 'CompactSeptopert.nopertsNearSeptopert' depends on axioms: [propext, Class
 -/
 #guard_msgs in
 #print axioms CompactSeptopert.nopertsNearSeptopert
+
+/--
+info: 'CompactSeptopert.hasNopertsNearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms CompactSeptopert.hasNopertsNearby
 
 /--
 info: 'CompactSeptopert.passagesOfPulledSeptopertShrink' depends on axioms: [propext, Classical.choice, Quot.sound]

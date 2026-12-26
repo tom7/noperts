@@ -237,7 +237,6 @@ public import MinimalityExtra.SevenVertexSymmetries
 public import CompactTriakis.Family
 public import MinimalityExtra.TriakisTetrahedronRigid
 public import MinimalityExtra.Rhombicosidodecahedron
-public import MinimalityExtra.SeptopertNotIsolated
 public import MinimalityExtra.OnlyGlobal
 public import MinimalityExtra.OnlyLocal
 public import MinimalityExtra.StrictSeptOnlyGlobal
@@ -1489,8 +1488,8 @@ info: 'MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert' depends on ax
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oddMoveIffAsymmetricSummand
 /-- info: 'MinimalityExtra.rhombicosidodecahedronIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rhombicosidodecahedronIsNotIsolated
-/-- info: 'MinimalityExtra.SeptopertNotIsolated.hasNopertsNearby' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SeptopertNotIsolated.hasNopertsNearby
+/-- info: 'CompactSeptopert.hasNopertsNearby' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms CompactSeptopert.hasNopertsNearby
 
 /--
 info: 'MinimalityExtra.minkowskiSumIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
