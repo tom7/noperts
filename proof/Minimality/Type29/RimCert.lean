@@ -186,6 +186,4 @@ variable {x : Fin 7 → ℝ³}
 
 end geom2
 
-/-! ### Wiring -/
-
 end Minimality.H29.RimCerts

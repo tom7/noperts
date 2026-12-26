@@ -105,7 +105,7 @@ variable {x : Fin 7 → ℝ³}
 def WallCKN (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2
 
-theorem wallCK_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hC : ¬ StageGCells N)
+theorem wallCK_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hC : ¬ CellIII N)
     (hP : P1456N N) (hW9 : ¬ RegionW9N N) : WallCKN N := by
   intro hs hq
   by_contra hck
@@ -119,13 +119,13 @@ theorem wallCK_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   · have han : 0 < -N.a0 + (1 - N.b0 - N.h0) := by linarith [N.t345_0]
     obtain ⟨hk, hc⟩ := ChamberMH.cell3_of H han hs.le hbt
     have hg : 0 < gH N := by unfold gH; linarith [H.hc]
-    refine hC (Or.inr (Or.inr (Or.inl ⟨?_, hg, hk, ?_⟩)))
+    refine hC ⟨?_, hg, hk, ?_⟩
     · unfold M2A; exact add_pos (mul_pos (sub_pos.2 ht) hg) (mul_pos H.hs H.he)
     · unfold gH; linarith
 
 /-- `WallCKN` from the domain, `t < 1`, `a2 + h2 ≤ 1`, no cell, and `P1456N` (W9 is excluded by `regionW9_false`). -/
 theorem wallCKN_of {N : NF29 x} (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
-    (ha : N.a2 + N.h2 ≤ 1) (hC : ¬ StageGCells N) (hP : P1456N N) : WallCKN N :=
+    (ha : N.a2 + N.h2 ≤ 1) (hC : ¬ CellIII N) (hP : P1456N N) : WallCKN N :=
   wallCK_of N hN hD ht hC hP
     (fun R => regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hN hD) ha R)
 

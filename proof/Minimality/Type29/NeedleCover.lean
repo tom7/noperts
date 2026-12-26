@@ -589,19 +589,6 @@ theorem coneBounds_of_needleBounds (B : NeedleBounds N M L l r q h k w x ν η z
     exact T3_aux hk0 B.k_le B.r_le hrp hl0 S.l_le_r S.l_le hD6 (by ring) hw
       (hcase.imp id (Or.imp (fun h => ⟨h.2.1, h.1⟩) (fun h => ⟨h.2.1, h.1⟩))) h2
 
-/-- For `w ≤ 1/28` the number `q` is not small. -/
-theorem q_lb (B : NeedleBounds N M L l r q h k w x ν η z y) (S : Sharp N M l r q h k w z) (hw : w ≤ 1 / 28) :
-    364 / 1000 ≤ q := by
-  have hN := N_pos B
-  have hk0 := B.k_ge
-  obtain ⟨p, hp⟩ : ∃ p, M = p * N := ⟨M / N, (div_mul_cancel₀ _ hN.ne').symm⟩
-  have hrp : r ≤ p := le_of_mul_le_mul_right (hp ▸ rN_le_M B) hN
-  have hD6 := (coneBounds_of_needleBounds B S).kq
-  have hG := G_le B hp S.h_ge hw (by norm_num) hk0 (by norm_num) (show (0 : ℝ) ≤ 3206 / 10000 by norm_num) (by norm_num)
-  have := D_le_linear hk0 B.r_le hrp B.l_pos S.l_le_r hD6
-    (D_le_of B hw (by norm_num) (by norm_num)) (by linarith)
-  linarith
-
 /-- The row `0 ≤ (A - Z)·(k O - h A)` gives a lower bound for `h`, also for `k` a little more than `1`. -/
 theorem h_ge_of_row (B : NeedleBounds N M L l r q h k w x ν η z y)  (hl : l ≤ 79 / 1000 * r)
     (hw : w ≤ 447 / 10000) (hk1 : k ≤ 10255 / 10000)

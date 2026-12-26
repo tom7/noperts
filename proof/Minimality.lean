@@ -27,7 +27,6 @@ public import Minimality.Type24HoleReduce
 public import Minimality.SeamT1Wire
 public import Minimality.TailSplit
 public import Minimality.Type29.ChamberResidual
-public import Minimality.Type29.CapSegmentScreen
 public import Minimality.SilS0XD
 public import Minimality.SevenTypes
 public import Minimality.FaceBridge

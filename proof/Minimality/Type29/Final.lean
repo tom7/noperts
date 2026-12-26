@@ -32,9 +32,9 @@ namespace Minimality.H29.Final
 
 variable {x : Fin 7 → ℝ³}
 
-/-- **The contradiction**: the root walls and the closed cells `hC` are inconsistent. -/
+/-- **The contradiction**: the walls are inconsistent outside the cell III. -/
 theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
-    (hC : ¬ StageGCells N) (h1 : N.h0 ≤ 1) (ht : N.t < 1) (hP2 : Planes.P356N N)
+    (hC : ¬ CellIII N) (h1 : N.h0 ≤ 1) (ht : N.t < 1) (hP2 : Planes.P356N N)
     (hWs : Chamber.WallsN N) (hWM : ChamberMH.WallMHN N) (hWA : ChamberHA.WallHAN N)
     (hWG : ChamberGA.WallGAN N) (hWJ : ChamberJ.WallJN N) (hQ1 : TieS1c.WallQ1N N)
     (hWC : WallCK.WallCKN N) (hWE01 : WallE01.WallE01N N)

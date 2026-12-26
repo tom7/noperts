@@ -92,8 +92,6 @@ theorem Up_of_p {N : NF29 x} {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) 
 theorem Dn_edge {N : NF29 x} {v1 v2 v3 : ℝ} {w : ℝ³} {i : Fin 9} (h0 : ff N v1 v2 v3 i = 0) (h : tl N w i < 0) :
     Dn N v1 v2 v3 w i := Or.inr ⟨h0, h⟩
 
-/-! ### Part 1: the six-way split -/
-
 /-! ### Part 2: the five views (row orientation: `v3 > 0` or `v3 = 0`, 012, 015, 023, 035 down at `Y`).
 `vBE`: line 015/124, `vBI`: 015/356, `vDF`: 035/1456, `vBG`: 015/234, `vDG`: 035/234.  The arc ends are `P = -vBE`, `Q = -vBG`. -/
 
@@ -120,10 +118,6 @@ theorem rows_DG (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e
   have t6 : tl N (x 1 - x 3) 6 < 0 := facet_lt (by decide) (by decide)
   exact rows1435 N hN (v1 := vDG1 a c e k) (v2 := vDG2 a b h e) (v3 := vDG3 a b h c e k) (x 1 - x 3) h3
     (Dn_of_p L f0) (Dn_of_p L f1) (Dn_of_p L f2) (Dn_edge e3 t3) (Dn_of_p L f4) (Dn_edge e6 t6) (Up_of_p L f7) (Up_of_p L f8)
-
-/-! ### Part 3: rows and modes as linear forms in `UU, BB, CC, UB, UC, BC` (row_frame) -/
-
-/-! ### Satisfiability on a real shape (rounded second line of `t29G4/F.txt`) -/
 
 end QuadView
 

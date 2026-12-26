@@ -393,8 +393,4 @@ theorem weak_rows12 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 :
 
 end geom12
 
-/-! ### The old certificate is a special case -/
-
-/-! ### Step 4: wiring -/
-
 end Minimality.H29.RimCerts12

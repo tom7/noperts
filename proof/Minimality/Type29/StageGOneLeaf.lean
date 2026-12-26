@@ -3,10 +3,9 @@ module
 public import Minimality.Type29.StageGCells
 
 /-!
-# Type 29: two one-leaf cells (CellIII, CellIV) for Stage G
+# Type 29: the cell III
 
-CellIII: line view `V = M2 B + D2 C` (parallel to facets 1456 and 234), rim 1435, `H29GLinLeaf 5 6`.
-CellIV: segment view `x5 - x6` (rim 1235), `H29GSegLeaf 5 6 capSegment1235Pattern`.
+The line view `V = M2 B + D2 C`, parallel to the facets 1456 and 234, has the rim 1435. On `CellIII` it is a view with an inward motion.
 -/
 
 @[expose] public section
@@ -48,55 +47,6 @@ theorem h1_robUni (g e s t d1 d3 d4 d5 : ℝ) (hg : 0 < g) (he : 0 < e) (hst : 1
       have heS : 0 ≤ e * (s + t - 1) := (mul_pos he hS).le
       nlinarith [mul_nonneg (add_pos hM hD).le (neg_nonneg.2 hq), mul_nonneg heS (sub_nonneg.2 h)]
 
-/-- Sign lemma H3 (pure). `c = -a2`, `k = h2`, `e = -b2`. -/
-theorem h3_robUni (c k e s t d1 d2 d3 d5 : ℝ) (hc : 0 < c) (hsk : c < s * k) (hse : c * t < s * e)
-    (hs1 : 0 ≤ s * (1 - k) + c) (hd5 : 0 < d5) (hd3 : d3 ≤ 0)
-    (hid : (s * k - c) * (d3 - d2) =
-      (s * (1 - k) + c) * (d2 - d1) + (s * e - c * t) * (d5 - d1) + c * (0 - d3)) :
-    RobUni (tmZ4 d1 d2 d3 d5) := by
-  rw [robUni4_iff]
-  constructor
-  · rintro ⟨h1, h2, h3, h4⟩
-    linarith
-  · rintro ⟨h1, h2, h3, h4⟩
-    have hA : 0 ≤ (s * (1 - k) + c) * (d2 - d1) := mul_nonneg hs1 (by linarith)
-    have hB : 0 ≤ (s * e - c * t) * (d5 - d1) := mul_nonneg (by linarith) (by linarith)
-    have hC : 0 ≤ c * (0 - d3) := mul_nonneg hc.le (by linarith)
-    have hL : (s * k - c) * (d3 - d2) ≤ 0 :=
-      mul_nonpos_of_nonneg_of_nonpos (by linarith) (by linarith)
-    have hC0 : c * (0 - d3) = 0 := by linarith
-    have hB0 : (s * e - c * t) * (d5 - d1) = 0 := by linarith
-    have hL0 : (s * k - c) * (d3 - d2) = 0 := by linarith
-    have hd3' : d3 = 0 := by
-      rcases mul_eq_zero.1 hC0 with h | h
-      · exact absurd h hc.ne'
-      · linarith
-    have hd51 : d5 = d1 := by
-      rcases mul_eq_zero.1 hB0 with h | h
-      · linarith
-      · linarith
-    have hd2 : d3 = d2 := by
-      rcases mul_eq_zero.1 hL0 with h | h
-      · linarith
-      · linarith
-    linarith
-
-/-- `M2 > 0` in CellIV (pure). `c = -a2`, `k = h2`, `e = -b2`. -/
-private theorem m2_pos_of_cellIV (c k e s t : ℝ) (hc : 0 < c) (ht0 : 0 < t) (ht : t < 1)
-    (hst : 1 < s + t) (hse : c * t < s * e) (hs1 : 0 ≤ s * (1 - k) + c) :
-    0 < (1 - t) * (1 + c - k) + s * e := by
-  rcases le_total k 1 with hk | hk
-  · nlinarith [mul_nonneg (sub_pos.2 ht).le (by linarith : (0:ℝ) ≤ 1 + c - k)]
-  · nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ k - 1) (by linarith : (0:ℝ) ≤ s + t - 1)]
-
-/-- RobUni of a 4-cycle is invariant under negation. -/
-theorem robUni4_neg (a0 a1 a2 a3 : ℝ) (h : RobUni (tmZ4 a0 a1 a2 a3)) :
-    RobUni (tmZ4 (-a0) (-a1) (-a2) (-a3)) := by
-  rw [robUni4_iff] at h ⊢
-  obtain ⟨h1, h2⟩ := h
-  refine ⟨fun hh => h2 ⟨?_, ?_, ?_, ?_⟩, fun hh => h1 ⟨?_, ?_, ?_, ?_⟩⟩ <;>
-    linarith [hh.1, hh.2.1, hh.2.2.1, hh.2.2.2]
-
 /-! ### Shape quantities -/
 
 namespace StageGL5
@@ -123,22 +73,13 @@ open StageG StageGL5
 def CellIII (N : NF29 x) : Prop :=
   0 < M2A N ∧ 0 < gH N ∧ N.h2 < 1 ∧ 0 < gH N * (1 - N.b0 - N.h0) - N.a0 * N.b2
 
-/-- **Cell IV** (H3): `c > 0`, `s k > c`, `s e > c t`, `s(1-k)+c ≥ 0`, `t < 1`, and the facings of
-facets 012, 023 at `x5 - x6`. -/
-def CellIV (N : NF29 x) : Prop :=
-  N.a2 < 0 ∧ -N.a2 < N.s * N.h2 ∧ -N.a2 * N.t < N.s * (-N.b2) ∧ 0 ≤ N.s * (1 - N.h2) - N.a2 ∧
-    N.t < 1 ∧ 0 < (N.t - 1) * Q N + N.s * P N ∧ 0 < (N.t - 1) * g5 N + N.s * g4 N
-
 /-- hypothetical rim-1435 facing pattern. -/
 def patIII : Fin 9 → Bool := ![true, true, true, true, true, false, true, false, false]
 
 private theorem goodIII56 : (h29g_lin 5 6 patIII).Good s0x_S29 := by decide
 private theorem goodIII65 : (h29g_lin 6 5 patIII).Good s0x_S29 := by decide
-private theorem goodIV56 : (h29g_seg 5 6 capSegment1235Pattern).Good s0x_S29 := by decide
 
 /-! ### CellIII: closed forms of the facings at `VH` -/
-
-section III
 
 local macro "ev_simp" : tactic =>
   `(tactic| (
@@ -334,105 +275,7 @@ theorem cellIII_leaf (N : NF29 x) (hOB : OB6 x) (hC : CellIII N) :
   · left
     exact lin_view_leaf N 5 6 patIII hk _ hc (VH N) κ hpos hκ goodIII56 hfac hRob
 
-end III
-
-/-! ### CellIV -/
-
-section IV
-
-local macro "ev_simp" : tactic =>
-  `(tactic| (
-    try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue,
-      Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-    try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4,
-      StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst,
-      gH, M2A, D2A]))
-
-theorem slk56_0 (N : NF29 x) : slk N 0 6 - slk N 0 5 = (N.t - 1) * Q N + N.s * P N := by
-  rw [slk_012, slk_012]; ev_simp; ring
-theorem slk56_2 (N : NF29 x) : slk N 2 6 - slk N 2 5 = (N.t - 1) * g5 N + N.s * g4 N := by
-  rw [slk_023, slk_023]; ev_simp; ring
-theorem slk56_4 (N : NF29 x) : slk N 4 6 - slk N 4 5 = N.h2 * (N.t - 1) := by
-  rw [slk_124, slk_124]; ev_simp; ring
-theorem slk56_6 (N : NF29 x) : slk N 6 6 - slk N 6 5 = -M2A N := by
-  rw [slk_234, slk_234]; ev_simp; ring
-
-private theorem seg56_facings (N : NF29 x) (hC : CellIV N) :
-    ∀ t, (5 : Fin 7) ∉ s0x_S29 t → (6 : Fin 7) ∉ s0x_S29 t →
-      (capSegment1235Pattern t = true →
-        0 < (s0x_fac29 N.facets).f t (x 6) - (s0x_fac29 N.facets).f t (x 5)) ∧
-      (capSegment1235Pattern t = false →
-        (s0x_fac29 N.facets).f t (x 6) - (s0x_fac29 N.facets).f t (x 5) < 0) := by
-  obtain ⟨hc, hsk, hse, hs1, ht1, h0, h2⟩ := hC
-  have hD := stageG_D2pos N
-  have hM2 : 0 < M2A N := by
-    have := m2_pos_of_cellIV (-N.a2) N.h2 (-N.b2) N.s N.t (by linarith) N.ht ht1 N.hst
-      (by linarith) (by linarith)
-    unfold M2A gH
-    nlinarith
-  intro t hi hj
-  have ht : t = 0 ∨ t = 2 ∨ t = 4 ∨ t = 6 := by
-    have H : ∀ t : Fin 9, (5 : Fin 7) ∉ s0x_S29 t → (6 : Fin 7) ∉ s0x_S29 t →
-        t = 0 ∨ t = 2 ∨ t = 4 ∨ t = 6 := by decide
-    exact H t hi hj
-  rcases ht with rfl | rfl | rfl | rfl
-  · rw [stageG_fval, stageG_fval]
-    have := slk56_0 N
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD h0]⟩
-  · rw [stageG_fval, stageG_fval]
-    have := slk56_2 N
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hD h2]⟩
-  · rw [stageG_fval, stageG_fval]
-    have := slk56_4 N
-    exact ⟨fun _ => by nlinarith [mul_pos hD (mul_pos N.hh2 (sub_pos.2 ht1))],
-      fun h => absurd h (by decide)⟩
-  · rw [stageG_fval, stageG_fval]
-    have := slk56_6 N
-    exact ⟨fun _ => by nlinarith [mul_pos hD hM2], fun h => absurd h (by decide)⟩
-
-/-- Vector identity for H3. -/
-private theorem h3_vec (N : NF29 x) :
-    (N.s * N.h2 + N.a2) • (x 3 - x 2) =
-      (N.s * (1 - N.h2) - N.a2) • (x 2 - x 1) + (N.s * (-N.b2) + N.a2 * N.t) • (x 5 - x 1)
-        + (-N.a2) • (x 6 - x 3) := by
-  nf29_vec N
-
-/-- **Cell IV, geometric**: seg56 leaf with rim 1235. -/
-theorem cellIV_leaf (N : NF29 x) (hOB : OB6 x) (hC : CellIV N) :
-    H29GSegLeaf N.facets 5 6 capSegment1235Pattern := by
-  have hC' := hC
-  obtain ⟨hc, hsk, hse, hs1, ht1, h0, h2⟩ := hC
-  refine ⟨goodIV56, seg56_facings N hC', ?_⟩
-  have hC5 : x 5 - x 6 ≠ 0 := sub_ne_zero.2 (N.inj.ne (by decide))
-  have hd5 : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ := real_inner_self_pos.2 hC5
-  have hd3 : ⟪x 3 - x 6, x 5 - x 6⟫ ≤ 0 := hOB.2.1
-  have hid : (N.s * N.h2 + N.a2) * (⟪x 3 - x 6, x 5 - x 6⟫ - ⟪x 2 - x 6, x 5 - x 6⟫) =
-      (N.s * (1 - N.h2) - N.a2) * (⟪x 2 - x 6, x 5 - x 6⟫ - ⟪x 1 - x 6, x 5 - x 6⟫) +
-      (N.s * (-N.b2) + N.a2 * N.t) * (⟪x 5 - x 6, x 5 - x 6⟫ - ⟪x 1 - x 6, x 5 - x 6⟫) +
-      (-N.a2) * (0 - ⟪x 3 - x 6, x 5 - x 6⟫) := by
-    have := congrArg (fun w => ⟪w, x 5 - x 6⟫) (h3_vec N)
-    simp only [inner_add_left, real_inner_smul_left, inner_sub_left] at this
-    simp only [inner_sub_left] at *
-    linarith
-  have hRob0 := h3_robUni (-N.a2) N.h2 (-N.b2) N.s N.t ⟪x 1 - x 6, x 5 - x 6⟫ ⟪x 2 - x 6, x 5 - x 6⟫
-    ⟪x 3 - x 6, x 5 - x 6⟫ ⟪x 5 - x 6, x 5 - x 6⟫ (by linarith) (by linarith)
-    (by linarith) (by linarith) hd5 hd3 (by linarith)
-  have hRob1 := robUni4_neg _ _ _ _ hRob0
-  have e : tmZ4 (-⟪x 1 - x 6, x 5 - x 6⟫) (-⟪x 2 - x 6, x 5 - x 6⟫) (-⟪x 3 - x 6, x 5 - x 6⟫)
-      (-⟪x 5 - x 6, x 5 - x 6⟫) =
-      fun i : ZMod 4 => -⟪x ((![1, 2, 3, 5] : ZMod 4 → Fin 7) i) - x 6, x 5 - x 6⟫ := by
-    funext i; fin_cases i <;> rfl
-  rw [e] at hRob1
-  have hneg : ∀ y : ℝ³, ⟪y, x 6 - x 5⟫ = -⟪y, x 5 - x 6⟫ := by
-    intro y; rw [← inner_neg_right]; congr 1; abel
-  have hRob : RobUni (fun i : ZMod 4 => ⟪x ((![1, 2, 3, 5] : ZMod 4 → Fin 7) i), x 6 - x 5⟫) :=
-    CornerSnap.robUni_of_sub_eq (fun i j => by simp only [inner_sub_left, hneg]; ring) hRob1
-  exact h29g_robUni_tr capSegment1235Pattern (k := 4) (by decide) ![1, 2, 3, 5]
-    (by intro i; fin_cases i <;> decide) (x 6 - x 5) hRob
-
-end IV
-
-/-! ### Emptiness in the residual -/
+/-! ### The cell III contains no nopert -/
 
 theorem not_cellIII_of_genResid (N : NF29 x) (hOB : OB6 x) (hres : H29GenResid N.facets) :
     ¬ CellIII N := by
@@ -442,12 +285,43 @@ theorem not_cellIII_of_genResid (N : NF29 x) (hOB : OB6 x) (hres : H29GenResid N
   · exact hl _ _ _ h
   · exact hl _ _ _ h
 
-theorem not_cellIV_of_genResid (N : NF29 x) (hOB : OB6 x) (hres : H29GenResid N.facets) :
-    ¬ CellIV N := by
-  obtain ⟨hs, hl⟩ := hres
-  intro hC
-  exact hs _ _ _ (cellIV_leaf N hOB hC)
+/-! ### Generic helpers -/
 
-/-! ### Satisfiability (raw shape coordinates; `NF29` numeric fields and the cell inequalities) -/
+theorem fdiffB (N : NF29 x) (t : Fin 9) (i j : Fin 7) :
+    (s0x_fac29 N.facets).f t (x i) - (s0x_fac29 N.facets).f t (x j) =
+      -(N.D ^ 2) * (slk N t i - slk N t j) := by
+  rw [stageG_fval, stageG_fval]; ring
+
+theorem facetN_ne (N : NF29 x) (t : Fin 9) (a b : Fin 7) (ha : a ∈ s0x_S29 t)
+    (hb : b ∉ s0x_S29 t) : (s0x_fac29 N.facets).N t ≠ 0 := by
+  intro h0
+  have h := (s0x_fac29 N.facets).inner_sub t a b
+  rw [h0, inner_zero_left, (s0x_fac29 N.facets).zero t a ha] at h
+  have := (s0x_fac29 N.facets).neg t b hb
+  linarith
+
+theorem cross_ne_zero_of (A B w : ℝ³) (hA : A ≠ 0) (hAw : ⟪A, w⟫ = 0) (hBw : ⟪B, w⟫ ≠ 0) :
+    cross A B ≠ 0 := by
+  intro h0
+  have e := cross_cross_eq A B w
+  rw [h0, cross_zero_left29, hAw, zero_smul, zero_sub] at e
+  have : ⟪B, w⟫ • A = 0 := by rw [← neg_eq_zero]; exact e.symm
+  rcases smul_eq_zero.1 this with h | h
+  · exact hBw h
+  · exact hA h
+
+theorem inner_comb_add (u v w z : ℝ³) (a b c : ℝ) (h : a • v = b • w + c • z) :
+    a * ⟪u, v⟫ = b * ⟪u, w⟫ + c * ⟪u, z⟫ := by
+  have := congrArg (fun y => ⟪u, y⟫) h
+  simpa only [real_inner_smul_right, inner_add_right] using this
+
+/-! ### Facings of the edge 15 -/
+
+theorem slk15_2 (N : NF29 x) : slk N 2 5 - slk N 2 1 = g5 N := by
+  rw [slk_023, slk_023]; ev_simp; ring
+theorem slk15_6 (N : NF29 x) : slk N 6 5 - slk N 6 1 = gH N := by
+  rw [slk_234, slk_234]; ev_simp; ring
+theorem slk15_7 (N : NF29 x) : slk N 7 5 - slk N 7 1 = N.s - 1 := by
+  rw [slk_346, slk_346]; ev_simp; ring
 
 end Minimality.H29

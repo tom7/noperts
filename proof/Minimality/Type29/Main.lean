@@ -57,7 +57,8 @@ namespace Minimality.H29
 /-- **Type 29, flat assembly of the stage-G walls**: class K1a on `OB6` off `Z` contains no nopert.  One `have` per hypothesis of `Final.stageG_false`. -/
 private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) :
     False := by
-  have hC := not_stageGCells_of_genResid N hN hD (by_contra fun h => hN.2 (h29g_rule_hasInwardMotion N.facets h))
+  have hR : H29GenResid N.facets := by_contra fun h => hN.2 (h29g_rule_hasInwardMotion N.facets h)
+  have hC := not_cellIII_of_genResid N hD.hOB hR
   have hT := edgeTieResid N hN hD
   have ht := SlabT.t_lt_one N hN hD
   have ha := SlabT.a2_add_h2_le_one_of hT ht
@@ -65,7 +66,7 @@ private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsF
   have hE36 := Edge36.edge36N_of N hN hD.ha2 hD.hb0 hD.hOB ht
   have hP1 := Planes.p1456N_of hN hD ht ha
   have hP2 := Planes.p356N_of hN hD ht ha
-  have hWs := Chamber.walls_of N hN hD hC ht ha
+  have hWs := Chamber.walls_of N hN hD (not_cellV_of_genResid N hD hR) ht ha
   have hWM := ChamberMH.wallMH_of N hN hD hC ht ha hP1
   have hWA := ChamberHA.wallHA_of N hN hD ht ha hP1 hWM
   have hWS := TieS1.wallS1_of N hN hD ha

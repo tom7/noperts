@@ -99,7 +99,7 @@ theorem q0_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
     linarith
 
 /-- `q ≤ 0` off the plane `s = 1`. -/
-theorem g5_nonpos (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
+theorem g5_nonpos (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ CellV N) (ht1 : N.t < 1)
     (h1 : N.h0 ≤ 1) (hg : N.a2 + N.h2 ≤ 1) (hs : N.s ≠ 1) : g5 N ≤ 0 := by
   by_contra hq
   push Not at hq
@@ -110,12 +110,12 @@ theorem g5_nonpos (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
     rw [show 1 - N.h2 = N.a2 by linarith] at hq'
     nlinarith [mul_nonneg (neg_pos.2 hD.ha2).le (sub_nonneg.2 h1), mul_pos (neg_pos.2 N.ha0) (neg_pos.2 hD.ha2)]
   rcases lt_or_gt_of_ne hs with h | h
-  · exact hC (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨h, ht1, hq, hgl⟩)))))
+  · exact hC ⟨h, ht1, hq, hgl⟩
   · refine (Minimality.EdgeStrata.no_edge_cell_live_of_nopert N hN hD).2.2.2.2.2.2 ⟨?_, ?_⟩
     · rw [facing_eq, slk15_2]; exact mul_pos (stageG_D2pos N) hq
     · rw [facing_eq, slk15_7]; exact mul_pos (stageG_D2pos N) (sub_pos.2 h)
 
-theorem walls_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
+theorem walls_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ CellV N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) : WallsN N := by
   have h1 := Minimality.SlabH0.h0_le_one N hN hD
   have H := cvx_of N hD.ha2 hD.hb0

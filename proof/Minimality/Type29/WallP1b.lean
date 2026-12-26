@@ -16,7 +16,6 @@ public import Minimality.Type29.WallA185
 `openP1_full`: on `q = a (1 - k) - c (1 - h) = 0` the chamber conditions (1) hold, the exchange
 row `DQ ≥ 0` holds (`EndgameTie.dq_nonneg`), hence `m1 > 0`, and the rows (12) (`row12_0`),
 (13) (`Far.row_D`), (14) (`perpV0`), `(O - A) P ≥ 0` (`caseB0_rows`) contradict (`alg3c`).
-Replaces `WallP1.openP1_of` (no case split on `t c = s e`, `m1 = 0`, `RegionP1A/B`).
 -/
 
 @[expose] public section
@@ -147,13 +146,12 @@ private theorem row13_0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (L
   have := Far.row_D N hN L hg hJ hk1 hBD hCD hED
   linarith
 
-/-- **Piece P1 closed** (`q = 0`).  Root walls: `WallsN`, `WallMHN`, `WallHAN`, `WallHKCN` (as in
-`openP1_of`), `WallGAN` (`c > k`, `h s ≤ a`), `P356N` (`K ≥ h`, `u ≥ 0`), `¬ StageGCells` (the cell III of the
-strict order). -/
+/-- **`q = 0` is impossible**, given the walls `WallsN`, `WallMHN`, `WallHAN`, `WallHKCN`, `WallGAN` (`k < c`, `h s ≤ a`),
+`P356N` (`h ≤ K`, `0 ≤ u`), and without the cell III. -/
 theorem openP1_full (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hq : -N.a0 * (1 - N.h2) = -N.a2 * (1 - N.h0))
     (hWs : Chamber.WallsN N) (hWM : ChamberMH.WallMHN N) (hWA : ChamberHA.WallHAN N) (hHKC : WallA185.WallHKCN N)
-    (hWG : ChamberGA.WallGAN N) (hP : Planes.P356N N) (hC : ¬ StageGCells N) : False := by
+    (hWG : ChamberGA.WallGAN N) (hP : Planes.P356N N) (hC : ¬ CellIII N) : False := by
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have H := cvx_of N hD.ha2 hD.hb0
   have ER := edgeTieResid N hN hD
@@ -216,7 +214,7 @@ theorem openP1_full (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
     obtain ⟨hk, hc⟩ := WallOrd.cellIII_of H hs.le (by linarith)
     have hc0 := H.hc
     have hg : 0 < gH N := by unfold gH; linarith
-    refine hC (Or.inr (Or.inr (Or.inl ⟨?_, hg, hk, ?_⟩)))
+    refine hC ⟨?_, hg, hk, ?_⟩
     · unfold M2A; exact add_pos (mul_pos (sub_pos.2 ht) hg) (mul_pos H.hs H.he)
     · unfold gH; linarith
   set a := -N.a0 with ha_def

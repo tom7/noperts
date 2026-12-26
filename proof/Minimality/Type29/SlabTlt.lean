@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type29.ResidueT1
 public import Minimality.Type29.StageGTies
 
 /-!
@@ -11,7 +12,7 @@ The views in the plane of facet 346, `W N p q = -(p (x3 - x6) + q (x4 - x6))` wi
 * `viewB_closed`: facets 015, 035 up: rim 0143.
 
 Both rims are robustly unimodal for every `OB6` metric, except exact ties, and these fall to one tilt; the right-angle stratum at
-`t = 1` is the argument of `Type29/ResidueT1.lean`, which needs no bound on `s` (section `T1Right`).  Three choices of `(p, q)` suffice:
+`t = 1` falls to the views of `Type29/ResidueT1.lean` (section `T1Right`).  Three choices of `(p, q)` suffice:
 the view also edge-on to 035 (`E3 ≤ 0`), to 023 (`Bst > 0`), or close to the one edge-on to 015.
 -/
 
@@ -38,9 +39,7 @@ local macro "ev_simp3" : tactic =>
       StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst,
       gH, M2A, D2A]))
 
-/-! ### The right-angle stratum at `t = 1`, for every `s`
-
-Copy of the part of `Type29/ResidueT1.lean` that mentions `ShapeT1`, with the field `1 < s` replaced by `b0 + h0 < 1`. -/
+/-! ### The right angles at `t = 1`, for every `s` -/
 
 namespace T1Right
 

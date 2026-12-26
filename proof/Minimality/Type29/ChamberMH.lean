@@ -90,7 +90,7 @@ variable {x : Fin 7 → ℝ³}
 def WallMHN (N : NF29 x) : Prop :=
   1 ≤ N.s → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → N.b0 * N.h2 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2
 
-theorem wallMH_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ StageGCells N) (ht1 : N.t < 1)
+theorem wallMH_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ CellIII N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) (hP : P1456N N) : WallMHN N := by
   intro hs hq hhk
   by_contra hM
@@ -104,7 +104,7 @@ theorem wallMH_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   · exact regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht1 h1 hg (w9_of H ht1 han hs hM hq hE hb)
   · obtain ⟨k1, hK⟩ := cell3_of H han hs hb
     have hgH : 0 < gH N := by unfold gH; linarith [hD.ha2]
-    refine hC (Or.inr (Or.inr (Or.inl ⟨?_, hgH, k1, ?_⟩)))
+    refine hC ⟨?_, hgH, k1, ?_⟩
     · unfold M2A
       exact add_pos (mul_pos (sub_pos.2 ht1) hgH) (mul_pos H.hs H.he)
     · unfold gH; linarith

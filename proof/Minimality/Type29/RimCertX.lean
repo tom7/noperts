@@ -29,6 +29,4 @@ abbrev Row := (Fin 7 × Fin 7) × (Fin 3 → ℝ)
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ### The two cases of the exchange lemma -/
-
 end Minimality.H29.RimCertsX

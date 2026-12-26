@@ -216,19 +216,6 @@ theorem row_AXn (R : NeedleRows N) (hν : cν N ≤ 0) : cl N * (N.h2 * cM N - c
   rw [vA N R.hah, vX N R.hah, inner_comb] at h
   linarith [sgn_nonpos N h]
 
-theorem row_AXp (R : NeedleRows N) (hν : 0 ≤ cν N) : N.h2 * cM N ≤ cq N * cN N := by
-  have hG := cYY_pos N
-  have e0 : ⟪x 4 - x 1, x 5 - x 1⟫ = cν N * ⟪x 5 - x 1, x 5 - x 1⟫ := by rw [cν, div_mul_cancel₀ _ hG.ne']
-  have h := R.AXp (by rw [e0]; exact mul_nonneg hν hG.le)
-  have e : ⟪x 4 - x 1, x 5 - x 1⟫ • (x 5 - x 1) - ⟪x 5 - x 1, x 5 - x 1⟫ • (x 4 - x 1) =
-      (-(⟪x 5 - x 1, x 5 - x 1⟫ * cl N)) • cB N + (0 : ℝ) • cH N + (0 : ℝ) • (x 5 - x 1) := by
-    rw [e0]; conv_lhs => rw [vX N R.hah]
-    module
-  rw [e, vA N R.hah, inner_comb] at h
-  have h1 := sgn_nonneg N h
-  have h2 : 0 ≤ ⟪x 5 - x 1, x 5 - x 1⟫ * cl N * (cq N * cN N - N.h2 * cM N) := by linarith
-  linarith [nonneg_of_mul_nonneg_right h2 (mul_pos hG (cl_pos N R.hah))]
-
 theorem row_AC (R : NeedleRows N) :
     (cl N + cr N) * (N.h2 * cM N - cq N * cN N) ≤ (1 - cy N) * cη N := by
   have h := R.AC

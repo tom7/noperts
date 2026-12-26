@@ -66,7 +66,7 @@ def WallOrdN (N : NF29 x) : Prop :=
     (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
       (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) ≤ N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0))
 
-theorem wallOrd_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hC : ¬ StageGCells N)
+theorem wallOrd_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hC : ¬ CellIII N)
     (h5 : ¬ PRows.RegionW5N N) (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) : WallOrdN N := by
   intro hs hq hJ hm
   by_contra hcon
@@ -79,7 +79,7 @@ theorem wallOrd_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
   · obtain ⟨hk, hc⟩ := cellIII_of H hs h7
     have hc0 := H.hc
     have hg : 0 < gH N := by unfold gH; linarith
-    refine hC (Or.inr (Or.inr (Or.inl ⟨?_, hg, hk, ?_⟩)))
+    refine hC ⟨?_, hg, hk, ?_⟩
     · unfold M2A; exact add_pos (mul_pos (sub_pos.2 ht) hg) (mul_pos H.hs H.he)
     · unfold gH; linarith
 

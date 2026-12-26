@@ -217,10 +217,6 @@ theorem depB {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x) (hS : Sep013_24 x) :
   exact dep_normalize _ mu hsum hdep hne sB 4 (by decide)
     (fun i => by fin_cases i <;> assumption)
 
-/-! ### View `x 0 - x 1` (line F012xF015, facings `00++--?--`, F346 free) -/
-
-/-! ### View `x 2 - x 4` (line F124xF234, facings `+-+-0-0-?`, F356 free) -/
-
 /-! ### In the normal form: the circuit hypotheses are the K1a signs -/
 
 theorem sep123_05_of_nf {x : Fin 7 → ℝ³} (N : NF29 x) (ha2 : N.a2 < 0) : Sep123_05 x := by
@@ -316,10 +312,6 @@ theorem ps24501_pos (N : NF29 x) (hV : N.V < 0) : 0 < PlaneSide x 2 4 5 0 1 := b
   rw [ps24501_nf]; exact mul_pos (by nlinarith [N.hh2]) (nf_D2 N)
 
 end NF
-
-/-! ### Cell `e05b`: line F015xF035 = edge view (x 0 - x 5), facings +0+0----- (rep K1b_1, census cover 144) -/
-
-/-! ### Cell `e12b`: line F012xF124 = edge view (x 1 - x 2), facings 0+-+0+-++ (rep K1b_1, census cover 134) -/
 
 /-! ### Cell `e02a`: line F012xF023 = edge view (x 0 - x 2), facings 0+0+-+-++ (rep K1aG_32, census cover 135) -/
 
@@ -613,16 +605,6 @@ theorem e15a2_dep0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   · exact hk.2.2.2.2
   · rw [hz _ (by decide), sign_zero]; exact (by decide : ∀ b : SignType, (0 : SignType) = e15a2_s0 5 * e15a2_s0 4 * b) _
 
-/-! ### Cell `e02b`: line F012xF023 = edge view (x 0 - x 2), facings 0+0+----- (rep K1b_6, census cover 49) -/
-
-/-! ### Cell `e14b`: line F124xF1456 = edge view (x 1 - x 4), facings ++--00--- (rep K1b_25, census cover 29) -/
-
-/-! ### Cell `e14b2`: line F124xF1456 = edge view (x 1 - x 4), facings ++++00--+ (rep K1b_2, census cover 40) -/
-
-/-! ### Cell `e15a3`: line F015xF1456 = edge view (x 1 - x 5), facings +0+-+0+-- (rep K1aN_98, census cover 19) -/
-
-/-! ### Cell `e14b3`: line F124xF1456 = edge view (x 1 - x 4), facings ++++00--- (rep K1b_20, census cover 61) -/
-
 /-! ### Cell `e24a2`: line F124xF234 = edge view (x 2 - x 4), facings ++++0-0-- (rep K1aG_155, census cover 65) -/
 
 def e24a2_P : Fin 5 → Fin 7 := ![1, 2, 3, 4, 5]
@@ -687,8 +669,6 @@ theorem e24a2_dep0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   · exact hk.2.2.1
   · exact hk.2.2.2.1
   · exact hk.2.2.2.2
-
-/-! ### Cell `e05b2`: line F015xF035 = edge view (x 0 - x 5), facings +0+0+-+-- (rep K1b_42, census cover 13) -/
 
 /-! ### Cell `e03a`: line F023xF035 = edge view (x 0 - x 3), facings ++00----- (rep K1aN_2, census cover 20) -/
 
@@ -764,13 +744,5 @@ theorem e03a_dep0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S29 x)
   · exact hk.2.2.1
   · exact hk.2.2.2.1
   · exact hk.2.2.2.2
-
-/-! ### Cell `e23b`: line F023xF234 = edge view (x 2 - x 3), facings +-0-+-0-- (rep K1b_2, census cover 31) -/
-
-/-! ### Cell `l1456x234`: line F1456xF234 (non-edge view), facings -----00++ (rep K1aN_104, census cover 49) -/
-
-/-! ### Cell `l035x1456`: line F035xF1456 (non-edge view), facings ---0-0-++ (rep K1aN_58, census cover 48) -/
-
-/-! ### SINGLE29 cells in the normal form `NF29` -/
 
 end Minimality.PL29

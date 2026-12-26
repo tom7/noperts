@@ -360,8 +360,6 @@ theorem facet_lt {N : NF29 x} {t : Fin 9} {i j : Fin 7} (hi : i ∉ s0x_S29 t) (
 
 Letters `a = -a0, b = b0, h = h0, c = -a2, e = -b2, k = h2`; `n = 1 - b - h`, `w = 1 + c - k`. -/
 
-/-! ### Region theorem 2: three views with the rim 0143 -/
-
 /-! ### Satisfiability
 
 Shapes `(a0, b0, h0, a2, b2, h2, s, t)` of the domain (first line of each conjunction) in the two regions. -/
