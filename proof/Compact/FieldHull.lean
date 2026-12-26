@@ -41,8 +41,8 @@ def ineqV (vs : List Pt) (l0 l1 : Nat) (L : List (List Contact)) (x w : V5 Int) 
 
 /-- The conditions of a leaf that depend on the vertices, for each list in `l`: the supports at the point `x`, `w`, and the inequality at the point `x'`, `w'`.
 
-The view, the rotation and the vectors `n × b` are written with `C` and not with a chart that has the vertices `vs`. So they are the same terms for all lists, and the kernel evaluates them only
-once; otherwise the test takes two or three times as long. -/
+The view, the rotation and the vectors `n × b` are written with `C` and not with a chart that has the vertices `vs`. So they are the same terms for all lists, and the kernel evaluates them
+only once; otherwise the test takes two or three times as long. -/
 def leafV (b bs l0 l1 : Nat) (L : List (List Contact)) (z : Int) (x w x' w' : V5 Int) : List (List Pt) → Bool
   | [] => true
   | vs :: l =>

@@ -19,7 +19,7 @@
 static constexpr std::string_view HEADER = R"(module
 
 public import CompactSOLID.SOLID
-public import Compact.Main
+public import Compact.Sound
 
 @[expose] public section
 

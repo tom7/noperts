@@ -1,7 +1,7 @@
 module
 
 public import CompactTriakis.Solid
-public import Compact.Near
+public import CompactTriakis.NearCertificate
 public import MinimalityExtra.TriakisNearViews
 
 @[expose] public section
@@ -46,7 +46,7 @@ theorem near_regionOK (hM : RegionOK triakis.vert regionM .td) : RegionOK triaki
   have hq0 : 0 ≤ q := by simpa [Symmetry.td] using hd.low_q
   have hqp := hd.sorted rfl
   have hp := hd.p_le
-  simp only [InRegion, near, cube, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, true_and, abs_le] at hN
+  simp only [InRegion, near, Region.cube, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, true_and, abs_le] at hN
   push_cast at hN
   obtain ⟨⟨a0, b0⟩, ⟨a1, b1⟩, a2, b2⟩ := hN
   rcases TriakisNear.chamber (1, q, p) (by simp) (by

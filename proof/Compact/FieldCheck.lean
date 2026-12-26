@@ -20,7 +20,7 @@ polynomials at large integers, as in `PolyEval.lean`; a `Num` has them and a bou
 **Leaves.** The contacts are as in `LocalCheck.lean`, but a vector is `c₀ b₀ + c₁ b₁ + c₂ b₂` for a basis in the field. With `h = n × c`, the conditions on the box are
 
 * `h · (v_j - v_k) ≥ 0` for all vertices `v_k`;
-* `∑ s ^ e h · (N v_i - D v_j) ≥ (l₀ + l₁ x ^ v) g`, with a monomial `x ^ v`,, where `N / D` is the rotation and `g ≥ 0` is the condition of the cell for a mirror;
+* `∑ s ^ e h · (N v_i - D v_j) ≥ (l₀ + l₁ x ^ v) g`, with a monomial `x ^ v`, where `N / D` is the rotation and `g ≥ 0` is the condition of the cell for a mirror;
 * for one of the contacts, `h · g ≥ (den s - lo) ^ p`. So the direction isn't 0, unless `s` is at the lower end of the box.
 
 For a passage, the left side of the second inequality is negative.
@@ -46,7 +46,9 @@ structure Num where
   (a b c : Int)
 
 namespace Num
+/-- The number 0. -/
 def zero : Num := ⟨0, 0, 0, 0⟩
+/-- The sum and the difference of two numbers. -/
 def add (x y : Num) : Num := ⟨Nat.add x.m y.m, Int.add x.a y.a, Int.add x.b y.b, Int.add x.c y.c⟩
 def sub (x y : Num) : Num := ⟨Nat.add x.m y.m, Int.sub x.a y.a, Int.sub x.b y.b, Int.sub x.c y.c⟩
 /-- Multiply by an integer. -/
@@ -56,6 +58,7 @@ def scale (h : Int) (x : Num) : Num := ⟨x.m, Int.mul h x.a, Int.mul h x.b, Int
 /-- `p₀ + p₁ θ + p₂ θ² + p₃ θ³`, where `p₃` includes a part of the coefficient of `θ⁴`; the other part is `p₄ (r₀ θ + r₁ θ²)`. -/
 def red (F : Fld) (m : Nat) (p0 p1 p2 p3 p4 : Int) : Num :=
   ⟨Nat.mul F.k m, Int.add p0 (Int.mul F.r0 p3), Int.add p1 (Int.add (Int.mul F.r1 p3) (Int.mul F.r0 p4)), Int.add p2 (Int.add (Int.mul F.r2 p3) (Int.mul F.r1 p4))⟩
+/-- The product. -/
 def mul (F : Fld) (x y : Num) : Num :=
   red F (Nat.mul x.m y.m) (Int.mul x.a y.a) (Int.add (Int.mul x.a y.b) (Int.mul x.b y.a)) (Int.add (Int.mul x.a y.c) (Int.add (Int.mul x.b y.b) (Int.mul x.c y.a)))
     (Int.add (Int.add (Int.mul x.b y.c) (Int.mul x.c y.b)) (Int.mul F.r2 (Int.mul x.c y.c))) (Int.mul x.c y.c)
@@ -66,10 +69,14 @@ structure Vec where
   (x y z : Num)
 
 namespace Vec
+/-- The vector 0. -/
 def zero : Vec := ⟨Num.zero, Num.zero, Num.zero⟩
+/-- The sum of two vectors. -/
 def add (v w : Vec) : Vec := ⟨v.x.add w.x, v.y.add w.y, v.z.add w.z⟩
+/-- An integer times a vector, and a number times a vector. -/
 def smul (k : Int) (v : Vec) : Vec := ⟨v.x.smul k, v.y.smul k, v.z.smul k⟩
 def mul (F : Fld) (a : Num) (v : Vec) : Vec := ⟨a.mul F v.x, a.mul F v.y, a.mul F v.z⟩
+/-- The dot product and the cross product. -/
 def dot (F : Fld) (v w : Vec) : Num := ((v.x.mul F w.x).add (v.y.mul F w.y)).add (v.z.mul F w.z)
 def cross (F : Fld) (v w : Vec) : Vec :=
   ⟨(v.y.mul F w.z).sub (v.z.mul F w.y), (v.z.mul F w.x).sub (v.x.mul F w.z), (v.x.mul F w.y).sub (v.y.mul F w.x)⟩
@@ -82,11 +89,15 @@ abbrev Elt := Int × Int × Int
 /-- A point with coordinates in `ℤ[θ]`. -/
 abbrev Pt := Elt × Elt × Elt
 
+/-- The sum of the absolute values of the coefficients. -/
 def Elt.size (x : Elt) : Nat := Nat.add x.1.natAbs (Nat.add x.2.1.natAbs x.2.2.natAbs)
+/-- The element as a `Num`, where `m` is a bound. -/
 def Elt.num (m : Nat) (x : Elt) : Num := ⟨m, x.1, x.2.1, x.2.2⟩
+/-- A bound for the coefficients of the coordinates. -/
 def Pt.size (v : Pt) : Nat := Nat.add (Elt.size v.1) (Nat.add (Elt.size v.2.1) (Elt.size v.2.2))
 /-- The point as a `Vec`, where `m` is a bound. -/
 def Pt.vec (m : Nat) (v : Pt) : Vec := ⟨Elt.num m v.1, Elt.num m v.2.1, Elt.num m v.2.2⟩
+/-- The same with the bound `Pt.size`. -/
 def Pt.vec' (v : Pt) : Vec := Pt.vec (Pt.size v) v
 
 /-! ### Charts -/
@@ -96,6 +107,7 @@ structure FTerm where
   e : Deg
   a : Elt
 
+/-- A chart: a view and a quaternion that are polynomials in `x = (s, x₁, x₂, a, b)`. -/
 structure Chart where
   F : Fld
   /-- The vertices. -/
@@ -160,6 +172,7 @@ variable (F : Fld)
 def cval (vs : List Pt) (vm : Nat) (G0 G1 G2 M0 M1 M2 : Vec) (t : Contact) : Num :=
   Num.sub (Vec.dot F (Vec.lin t.c0 t.c1 t.c2 G0 G1 G2) (Pt.vec vm (vs.getD t.i default))) (Vec.dot F (Vec.lin t.c0 t.c1 t.c2 M0 M1 M2) (Pt.vec vm (vs.getD t.j default)))
 
+/-- The sum over a list of contacts. -/
 def csum (f : Contact → Num) : List Contact → Num
   | [] => Num.zero
   | t :: l => Num.add (f t) (csum f l)
@@ -200,10 +213,11 @@ end
 
 /-! ### The supports -/
 
-/-- `∑ z ^ k` and `∑ z ^ k v_k`. -/
+/-- `∑ z ^ k`. -/
 def ones (z : Int) : List Pt → Int
   | [] => 0
   | _ :: l => Int.add 1 (Int.mul z (ones z l))
+/-- `∑ z ^ k v_k`. -/
 def sums (z : Int) : List Pt → Vec
   | [] => Vec.zero
   | v :: l => ⟨Num.add (Elt.num 0 v.1) (Num.scale z (sums z l).x), Num.add (Elt.num 0 v.2.1) (Num.scale z (sums z l).y), Num.add (Elt.num 0 v.2.2) (Num.scale z (sums z l).z)⟩
@@ -233,6 +247,7 @@ def ds : Deg := ⟨C.dn.x0, C.dn.x1, C.dn.x2, Nat.sub C.vs.length 1, 0⟩
 
 /-- The view. -/
 def nv (x w : V5 Int) : Vec := ⟨evP x w C.dn C.n0, evP x w C.dn C.n1, evP x w C.dn C.n2⟩
+/-- The vector part and the scalar part of the quaternion. -/
 def uv (x w : V5 Int) : Vec := ⟨evP x w C.du C.u0, evP x w C.du C.u1, evP x w C.du C.u2⟩
 def qv (x w : V5 Int) : Num := evP x w C.du C.q
 /-- The vectors `n × b`. -/
@@ -273,6 +288,7 @@ def dirs (b : Nat) (g0 g1 g2 : Int) (L : List (List Contact)) (lo0 : Int) (z : I
   allL (allC (C.sup b (mask b C.ds.size) (Nat.mul C.vs.length (mu C.B C.dn)) (C.nb x w C.b0) (C.nb x w C.b1) (C.nb x w C.b2) (ones z C.vs) (sums z C.vs))) L &&
     C.nonzero b (mask b C.ds.size) (mu C.B C.dn) (C.nb x w C.b0) (C.nb x w C.b1) (C.nb x w C.b2) g0 g1 g2 lo0 x w (first L)
 
+/-- The test for a leaf. -/
 def leafOk (b bs : Nat) (g0 g1 g2 : Int) (l0 l1 : Nat) (L : List (List Contact)) (lo hi : V5 Int) : Bool :=
   (Nat.blt 0 b && (Nat.blt 0 bs && Nat.ble L.length (Nat.succ C.E))) && (allL (bal 0 0 0) L &&
     (C.dirs bs g0 g1 g2 L lo.x0 (ys bs C.ds).x3 (pts lo hi (ys bs C.ds)) (wts C.den (ys bs C.ds)) &&
@@ -297,14 +313,17 @@ def degs (d : Deg) : List FTerm → Bool
   | [] => true
   | t :: l => t.e.le d && degs d l
 
+/-- The test `p` for all polynomials. -/
 def allP (p : List FTerm → Bool) : List (List FTerm) → Bool
   | [] => true
   | l :: L => p l && allP p L
 
+/-- The test `p` for all polynomials of the regions. -/
 def allR (p : List FTerm → Bool) : List (List (List FTerm)) → Bool
   | [] => true
   | l :: L => allP p l && allR p L
 
+/-- The bound `m` for the vertices is correct. -/
 def smallV (m : Nat) : List Pt → Bool
   | [] => true
   | v :: l => Nat.ble (Pt.size v) m && smallV m l

@@ -136,6 +136,31 @@ theorem relative_mem {I O : Matrix (Fin 3) (Fin 3) ℝ} (hI : I ∈ Matrix.speci
   refine ⟨Submonoid.mul_mem _ ?_ hI.1, by rw [Matrix.det_mul, Matrix.det_transpose, hI.2, hO.2, one_mul]⟩
   rw [Matrix.mem_orthogonalGroup_iff, Matrix.transpose_transpose, h2]
 
+/-- If a solid is Rupert, it has a passage. -/
+theorem exists_insideM_of_isRupert (h : IsRupert (verts V)) :
+    ∃ n : Fin 3 → ℝ, n ≠ 0 ∧ ∃ R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ, InsideM (· < ·) V n R := by
+  obtain ⟨I, hI, o, O, hO, h⟩ := h
+  have h2 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp (Matrix.mem_specialOrthogonalGroup_iff.mp hO).1
+  exact ⟨O 2, view_ne_zero hO, Oᵀ * I, relative_mem hI hO, insideM_of_rupert h2 h⟩
+
+/-! ### Planes -/
+
+/-- The points of a plane satisfy an equation. -/
+theorem exists_normal {S : Set ℝ³} (h : Coplanar ℝ S) : ∃ a : Fin 3 → ℝ, a ≠ 0 ∧ ∃ c, ∀ x ∈ S, a ⬝ᵥ x.ofLp = c := by
+  rcases S.eq_empty_or_nonempty with rfl | ⟨y, hy⟩
+  · exact ⟨![1, 0, 0], fun h => by simpa using congrFun h 0, 0, fun _ h => absurd h (Set.notMem_empty _)⟩
+  have hlt : vectorSpan ℝ S < ⊤ := lt_top_iff_ne_top.mpr fun e => by
+    have := coplanar_iff_finrank_le_two.mp h
+    rw [e, finrank_top, finrank_euclideanSpace_fin] at this
+    omega
+  obtain ⟨f, hf, hle⟩ := Submodule.exists_le_ker_of_lt_top _ hlt
+  have e : ∀ v : ℝ³, f v = (fun i => f (EuclideanSpace.single i 1)) ⬝ᵥ v.ofLp := fun v => by
+    conv_lhs => rw [← (EuclideanSpace.basisFun (Fin 3) ℝ).sum_repr v]
+    simp [dotProduct, mul_comm]
+  refine ⟨fun i => f (EuclideanSpace.single i 1), fun h0 => hf (LinearMap.ext fun v => by rw [e, h0, zero_dotProduct, LinearMap.zero_apply]), f y, fun x hx => ?_⟩
+  rw [← e, ← sub_eq_zero, ← map_sub]
+  exact hle (vsub_mem_vectorSpan ℝ hx hy)
+
 /-- The vertices of a solid aren't in a plane. -/
 theorem Solid.not_coplanar (P : Solid) : ¬ Coplanar ℝ (P.verts : Set ℝ³) := by
   obtain ⟨a, ha, b, hb, c, hc, d, hd, h⟩ := P.solid

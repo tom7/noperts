@@ -31,7 +31,7 @@ theorem hasSymmetry_triakis : triakis.HasSymmetry Symmetry.tetra := by decide +k
 def regionM : Region := ⟨[(-7, 8, 0), (1, 0, -8)], [(16, 0, 0, 1), (0, 16, 0, 1), (0, 0, 16, 1)], []⟩
 
 /-- `|w i| ≤ 1/347`. -/
-def near : Region := cube 347
+def near : Region := Region.cube 347
 
 /-- The regions of the certificate. -/
 def regions : List Region := [regionM, near]

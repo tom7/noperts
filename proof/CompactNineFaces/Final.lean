@@ -21,7 +21,7 @@ open Compact MinimalityExtra IntegerSolid
 theorem regions_inBall : ∀ i < 3, ∀ A ∈ regions i, A.InBall 256 := by
   intro i hi A hA
   interval_cases i <;> simp only [regions, List.mem_cons, List.not_mem_nil, or_false] at hA <;> rcases hA with rfl | rfl | rfl | rfl <;>
-    exact cuboid_inBall (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    exact Region.cuboid_inBall (by norm_num) (by norm_num) (by norm_num) (by norm_num)
 
 theorem den_smul_nineVertices : (fun i => (NineFaces.den : ℝ) • nineVertices i) = points 14 solid.pts := by
   have hd : (NineFaces.den : ℝ) ≠ 0 := by exact_mod_cast NineFacesNear.den_pos.ne'

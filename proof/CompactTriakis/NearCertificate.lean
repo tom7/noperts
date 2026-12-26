@@ -1,22 +1,21 @@
 module
 
 public import Compact.Quaternion
-public import Compact.Leaf
 public import MinimalityExtra.NearMiddle
 
 @[expose] public section
 
 /-!
-# Regions near the identity, by the certificates of `MinimalityExtra`
+# Small rotations, by the certificates of `MinimalityExtra`
 
 `NearCover.lean` and `NearPack.lean` in `MinimalityExtra` have certificates that a rotation in a small ball around the identity gives no fit, also with contact, for the views of a
-cone. Here is what they say about the poses of this library.
+cone. Here is what they say about the poses of `Compact`.
 -/
 
-namespace Compact
+namespace CompactTriakis
 
 open scoped Matrix
-open Noperts MinimalityExtra.NearCover
+open Compact Noperts MinimalityExtra.NearCover
 
 /-- The Cayley matrix of `u` is the rotation with the quaternion `(1, u)`. -/
 theorem cayleyMatrix_mulVec (u x : Fin 3 → ℝ) : qsq 1 u • (cayleyMatrix (u 0) (u 1) (u 2) *ᵥ x) = turn 1 u x := by
@@ -50,6 +49,6 @@ theorem good_of_noFit {P : Solid} {D : Dat} {sides : List (V3 × V3 × V3)} (hro
   obtain ⟨h0, h1, h2⟩ := cayley_eq_zero_of_fitShift one_pos h hu (rows_of_fitShift hv hrows hu hfit)
   funext i; fin_cases i <;> assumption
 
-end Compact
+end CompactTriakis
 
 end

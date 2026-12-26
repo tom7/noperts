@@ -1,15 +1,14 @@
 module
 
-public import Compact.CellGap
-public import Compact.Region
+public import Compact.Multipliers
 
 @[expose] public section
 
 /-!
 # The leaves are correct
 
-`Covered` is the claim for a box: a pose of the box that fits, also with contact, is the identity or in one of the regions. The integer inequalities of a leaf give contacts
-whose gap is at least `|u|²`, up to a factor, for all poses of the box (`leafGap_of_leafOK`); so none of them fits, except for the identity. A box outside of the cell is a leaf
+`Covered` (in `Region.lean`) is the claim for a box: a pose of the box that fits, also with contact, is the identity or in one of the regions. The integer inequalities of a leaf
+give contacts whose gap is at least `|u|²`, up to a factor, for all poses of the box (`leafGap_of_leafOK`); so none of them fits, except for the identity. A box outside of the cell is a leaf
 without contacts: then the inequality says that the multipliers contribute something positive, which isn't possible in the cell.
 -/
 
@@ -19,30 +18,8 @@ open scoped Matrix
 
 open Kernel Finset
 
-/-- The point `(p, q, x, y, z)` is in the box. The upper end for `p` belongs to the box only at the end of the domain. -/
-structure InBox (b : Box) (p q x y z : ℝ) : Prop where
-  p0 : (b.p0 : ℝ) ≤ 16384 * (p + 1)
-  p1 : 16384 * (p + 1) < b.p1 ∨ b.p1 = 32768 ∧ 16384 * (p + 1) ≤ b.p1
-  q0 : (b.q0 : ℝ) ≤ 16384 * (q + 1)
-  q1 : 16384 * (q + 1) ≤ b.q1
-  x0 : (b.x0 : ℝ) ≤ 16384 * (x + 1)
-  x1 : 16384 * (x + 1) ≤ b.x1
-  y0 : (b.y0 : ℝ) ≤ 16384 * (y + 1)
-  y1 : 16384 * (y + 1) ≤ b.y1
-  z0 : (b.z0 : ℝ) ≤ 16384 * (z + 1)
-  z1 : 16384 * (z + 1) ≤ b.z1
-
-theorem InBox.p1' {b : Box} {p q x y z : ℝ} (h : InBox b p q x y z) : 16384 * (p + 1) ≤ b.p1 := by
-  rcases h.p1 with h | h
-  exacts [h.le, h.2]
-
 section
 variable {J : Type*} (V : J → Fin 3 → ℝ) (S : Symmetry)
-
-/-- **The claim for a box** in chart `c`, with the regions `T`. -/
-def Covered (T : List Region) (c : ℕ) (b : Box) : Prop :=
-  ∀ p q x y z : ℝ, InBox b p q x y z → InDomain S p q (tq c 1 x y z) (uv c 1 x y z) → Fits V ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) →
-    Handled T p q (tq c 1 x y z) (uv c 1 x y z)
 
 /-- One list of contacts serves all poses of the box. -/
 def LeafGap [Fintype J] [Nonempty J] (c : ℕ) (b : Box) : Prop :=
@@ -50,12 +27,6 @@ def LeafGap [Fintype J] [Nonempty J] (c : ℕ) (b : Box) : Prop :=
     a * (uv c 1 x y z ⬝ᵥ uv c 1 x y z) ≤ gap V C s ![1, p, q] (tq c 1 x y z) (uv c 1 x y z)
 
 variable {V S}
-
-/-- The order of the vertices doesn't matter. -/
-theorem Covered.congr {J' : Type*} {V' : J' → Fin 3 → ℝ} {T : List Region} {c : ℕ} {b : Box} (e : J ≃ J') (he : ∀ j, V' (e j) = V j) (h : Covered V' S T c b) :
-    Covered V S T c b := fun p q x y z hb hd ⟨τ, hf⟩ => h p q x y z hb hd ⟨τ, fun d hd hd0 i' => by
-  obtain ⟨j, hj⟩ := hf d hd hd0 (e.symm i')
-  exact ⟨e j, by rwa [he, ← e.apply_symm_apply i', he]⟩⟩
 
 theorem LeafGap.covered [Fintype J] [Nonempty J] {c : ℕ} {b : Box} (h : LeafGap V S c b) (T : List Region) : Covered V S T c b := by
   obtain ⟨C, s, a, hC, ha, h⟩ := h
@@ -185,9 +156,15 @@ theorem leafGap_of_leafOK {P : Solid} {V : Fin P.pts.length → Fin 3 → ℝ} (
     have g := le_gap C s (N v) W hh t U hW hhH
     have bf := box_form hc4 W hh (fun i => P.unit * lM μ ν v i) (P.unit * kM S.rad μ al ν v) A B
       (by simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; exact_mod_cast htr)
-      (by simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; exact fun hc => by have := s0 hc; exact_mod_cast (by linarith : ww ν γ xs 0 0 v - (ww ν γ xs 1 1 v + ww ν γ xs 2 2 v) - ∑ s ∈ range 8, m s v - 1 ≤ 0))
-      (by simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; exact fun hc => by have := s1 hc; exact_mod_cast (by linarith : ww ν γ xs 1 1 v - (ww ν γ xs 0 0 v + ww ν γ xs 2 2 v) - ∑ s ∈ range 8, m s v - 1 ≤ 0))
-      (by simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]; exact fun hc => by have := s2 hc; exact_mod_cast (by linarith : ww ν γ xs 2 2 v - (ww ν γ xs 0 0 v + ww ν γ xs 1 1 v) - ∑ s ∈ range 8, m s v - 1 ≤ 0))
+      (by
+        simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]
+        exact fun hc => by have := s0 hc; exact_mod_cast (by linarith : ww ν γ xs 0 0 v - (ww ν γ xs 1 1 v + ww ν γ xs 2 2 v) - ∑ s ∈ range 8, m s v - 1 ≤ 0))
+      (by
+        simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]
+        exact fun hc => by have := s1 hc; exact_mod_cast (by linarith : ww ν γ xs 1 1 v - (ww ν γ xs 0 0 v + ww ν γ xs 2 2 v) - ∑ s ∈ range 8, m s v - 1 ≤ 0))
+      (by
+        simp only [W, hh, Fin.val_zero, Fin.val_one, Fin.val_two]
+        exact fun hc => by have := s2 hc; exact_mod_cast (by linarith : ww ν γ xs 2 2 v - (ww ν γ xs 0 0 v + ww ν γ xs 1 1 v) - ∑ s ∈ range 8, m s v - 1 ≤ 0))
       hx hx' hy hy' hz hz' (fun r hr X Y Z hX hY hZ => ?_)
     · have e0 := eU 0; have e1 := eU 1; have e2 := eU 2
       simp only [Fin.val_zero, Fin.val_one, Fin.val_two] at e0 e1 e2

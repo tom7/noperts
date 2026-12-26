@@ -1,14 +1,15 @@
 module
 
-public import Compact.Icosahedral
+public import Compact.Golden
+public import Compact.Main
+public import Compact.Turns
 
 @[expose] public section
 
 /-!
 # The reduction for solids with one fivefold axis
 
-`not_isRupert_of_covered_charts` is for a group with three view charts, each with its own `Symmetry` (`Symmetry.ReducesCharts`). `c5_reduces` says that this holds for `Symmetry.c5` and every
-group that contains the rotation by a fifth of a turn around the `z`-axis.
+`c5_reduces`: the domains `Symmetry.c5` of the three view charts are enough for every group that contains the rotation by a fifth of a turn around the `z`-axis.
 
 The quaternion of that rotation is `(1, 0, 0, τ)`, where `τ` is the tangent of 36 degrees. The largest trace gives `|u_z| ≤ (2 / φ - 1) / τ |q₀|`. The view can be replaced by its negative
 and by its images under the five rotations. So it has `0 ≤ z`, and then the image with the largest `x` has `|y| ≤ τ x`.
@@ -19,63 +20,6 @@ namespace Compact
 open scoped Matrix
 
 local notation "φ" => golden
-
-/-! ### Several view charts -/
-
-section
-variable {J : Type*} {V : J → Fin 3 → ℝ} {G : Set (Matrix (Fin 3) (Fin 3) ℝ)} {S : ℕ → Symmetry}
-
-/-- The parts of the reduction that depend on the group, for three view charts. -/
-structure Symmetry.ReducesCharts (S : ℕ → Symmetry) (G : Set (Matrix (Fin 3) (Fin 3) ℝ)) : Prop where
-  group : IsFiniteGroup G
-  /-- Each view has the form `(1, p, q)` in the domain of a view chart, up to a symmetry and a factor of any sign. -/
-  view : ∀ n : Fin 3 → ℝ, n ≠ 0 → ∃ g ∈ G, ∃ (i : Fin 3) (c p q : ℝ), c ≠ 0 ∧ (S i).View p q ∧ c • ((g *ᵥ n) ∘ shift i) = ![1, p, q]
-  /-- The views of a chart are in its root box. -/
-  low : ∀ (i : Fin 3) (p q : ℝ), (S i).View p q → |p| ≤ 1 ∧ |q| ≤ 1
-  /-- The rotation with the largest trace in its orbit is in the cell of each view chart. -/
-  cell : ∀ {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ}, 0 < n ⬝ᵥ n → IsMax G n R → ∀ {q₀ : ℝ} {u : Fin 3 → ℝ}, 0 < qsq q₀ u → qsq q₀ u • R = turnMat q₀ u →
-    ∀ i : Fin 3, Cell (S i).rad (S i).walls (n ∘ shift i) q₀ (u ∘ shift i)
-
-/-- **Each pose is equivalent to one in the domain of a view chart.** -/
-theorem exists_pose_charts {r : ℝ → ℝ → Prop} (hS : Symmetry.ReducesCharts S G) (hV : Acts G V) (hr : Homogeneous r) {n : Fin 3 → ℝ} (hn : n ≠ 0)
-    {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM r V n R) :
-    ∃ (i : Fin 3) (p q : ℝ), (S i).View p q ∧ ∃ c < 4, ∃ x y z : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ |z| ≤ 1 ∧
-      Cell (S i).rad (S i).walls ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧ Inside r (fun j => V j ∘ shift i) ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) := by
-  have hG := hS.group
-  -- the view is in the domain of a chart
-  obtain ⟨g, hg, i, l, p, q, hl, hd, hv⟩ := hS.view n hn
-  have hn2 : 0 < (g *ᵥ n) ⬝ᵥ (g *ᵥ n) := by
-    refine lt_of_le_of_ne (Finset.sum_nonneg fun i _ => mul_self_nonneg _) fun h0 => ?_
-    rw [dotProduct_self_eq_zero.mp h0.symm] at hv
-    simpa using congrFun hv 0
-  -- the rotation is in the cell
-  obtain ⟨k, hk, hmax⟩ := exists_act_max hG hn2.ne' (g * R * gᵀ)
-  have hR := act_mem hG hn2.ne' (conj_mem (hG.orth g hg) hR) hk
-  obtain ⟨q₀, u, hpos, hQ⟩ := exists_quaternion _ hR
-  have hcell := hS.cell hn2 hmax hpos hQ i
-  -- the same with shifted coordinates
-  have h1 := (((h.move hG hV hg).act hV hk).perm (shift i)).smul hl
-  rw [hv] at h1
-  rw [← qsq_shift q₀ u i] at hpos hQ
-  have hQ : qsq q₀ (u ∘ shift i) • (act (g *ᵥ n) (g * R * gᵀ) k).submatrix (shift i) (shift i) = turnMat q₀ (u ∘ shift i) := by
-    rw [turnMat_shift, ← hQ, Matrix.submatrix_smul]; rfl
-  obtain ⟨c, hc, x, y, z, hx, hy, hz, ⟨m, e1, e2⟩, hpos, hQ⟩ := (inChart_four hpos).pose hpos hQ
-  have hcell := hcell.scale l m
-  rw [hv, e1, e2] at hcell
-  exact ⟨i, p, q, hd, c, hc, x, y, z, hx, hy, hz, hcell, h1.inside hr hpos hQ⟩
-
-theorem not_isRupert_of_covered_charts [Fintype J] [Nonempty J] (hS : Symmetry.ReducesCharts S G) (hV : Acts G V) {T : ℕ → List Region}
-    (hT : ∀ i : Fin 3, ∀ R ∈ T i, RegionOK (fun j => V j ∘ shift i) R (S i)) (H : ∀ i : Fin 3, ∀ c < 4, Covered (fun j => V j ∘ shift i) (S i) (T i) c root) :
-    ¬ IsRupert (verts V) := by
-  rintro ⟨I, hI, o, O, hO, h⟩
-  have h2 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp (Matrix.mem_specialOrthogonalGroup_iff.mp hO).1
-  obtain ⟨i, p, q, hd, c, hc, x, y, z, hx, hy, hz, hcell, hpass⟩ := exists_pose_charts hS hV homogeneous_lt (view_ne_zero hO) (relative_mem hI hO) (insideM_of_rupert h2 h)
-  obtain ⟨hp, hq⟩ := hS.low i p q hd
-  rcases H i c hc p q x y z (inBox_root hp hq hx hy hz) ⟨hd, hcell⟩ (Passage.fits hpass) with h0 | ⟨h1, R, hR, hin⟩
-  · rw [h0] at hpass; exact not_passage_identity _ _ hpass
-  · rw [h1] at hcell hpass; exact (hT i R hR p q _ hd hcell hin).not_passage hpass
-
-end
 
 /-! ### A fifth of a turn around the `z`-axis -/
 

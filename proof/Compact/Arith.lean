@@ -62,8 +62,6 @@ theorem P4_add (f g : ℕ → ℤ) : P4 f + P4 g = P4 fun v => f v + g v := by
   unfold P4; rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun _ _ => by push_cast; ring
 theorem P4_smul (c : ℤ) (f : ℕ → ℤ) : (c : ZMod M1) * P4 f = P4 fun v => c * f v := by
   unfold P4; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by push_cast; ring
-theorem P8_add (f g : ℕ → ℤ) : P8 f + P8 g = P8 fun v => f v + g v := by
-  unfold P8; rw [← Finset.sum_add_distrib]; exact Finset.sum_congr rfl fun _ _ => by push_cast; ring
 theorem P8_smul (c : ℤ) (f : ℕ → ℤ) : (c : ZMod M1) * P8 f = P8 fun v => c * f v := by
   unfold P8; rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun _ _ => by push_cast; ring
 theorem P32_add (f g : ℕ → ℕ → ℤ) : P32 f + P32 g = P32 fun j v => f j v + g j v := by

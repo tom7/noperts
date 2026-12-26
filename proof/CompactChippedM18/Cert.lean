@@ -1,7 +1,7 @@
 module
 
 public import CompactChippedM18.ChippedM18
-public import Compact.Main
+public import Compact.Sound
 
 @[expose] public section
 

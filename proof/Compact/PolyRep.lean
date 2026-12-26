@@ -70,6 +70,7 @@ variable (K : Ctx)
 /-- `∏ (den_i (1 + y_i)) ^ d_i`. -/
 noncomputable def Ctx.W (d : Deg) : ℝ := ∏ i : Fin 5, ((K.den.at i : ℝ) * (1 + K.y.at i)) ^ d.at i
 
+/-- `∏ (2 B_i) ^ d_i`: a bound for the coefficients of a monomial with the denominators `W ^ d`. -/
 def Ctx.m (d : Deg) : ℕ := ∏ i : Fin 5, (2 * K.B.at i) ^ d.at i
 
 theorem Ctx.W_add (d e : Deg) : K.W (d.add e) = K.W d * K.W e := by
@@ -86,6 +87,7 @@ theorem Ctx.W_pos (d : Deg) : 0 < K.W d :=
 theorem Ctx.m_eq (d : Deg) : K.m d = mu K.B d := by
   unfold Ctx.m; rw [Fin.prod_univ_five]; rfl
 
+/-- The integer `N` stands for the real number `F`: there is a polynomial `p` as described at the beginning. -/
 def Rep (d : Deg) (c : ℕ) (N : ℤ) (F : ℝ) : Prop :=
   ∃ p : P5, eval (fun i : Fin 5 => K.Y.at i) p = N ∧ aeval (fun i : Fin 5 => K.y.at i) p = K.W d * F ∧ (∀ i : Fin 5, p.degreeOf i ≤ d.at i) ∧
     nrm p ≤ c * K.m d
@@ -224,6 +226,7 @@ def mon (x : V5 ℝ) (e : Deg) : ℝ := x.x0 ^ e.x0 * x.x1 ^ e.x1 * x.x2 ^ e.x2 
 
 /-- The homogeneous coordinates of the point. -/
 abbrev Ctx.P (K : Ctx) : V5 ℤ := pts K.lo K.hi K.Y
+/-- The weights of the point: its denominators. -/
 abbrev Ctx.Q (K : Ctx) : V5 ℤ := wts K.den K.Y
 
 theorem Rep.hom {e : Deg} (he : e.le d = true) : Rep K d 1 (hom K.P K.Q d e) (mon K.x e) := by
@@ -261,6 +264,7 @@ def evTR (x : V5 ℝ) (k : ℕ) : List Term → ℝ
   | [] => 0
   | t :: l => t.v k * mon x t.e + evTR x k l
 
+/-- The value of a sum of terms. -/
 def evSR (x : V5 ℝ) : List STerm → ℝ
   | [] => 0
   | t :: l => t.c * mon x t.e + evSR x l

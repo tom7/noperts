@@ -8,7 +8,8 @@ public import Compact.LocalCheck
 # The trees of the local charts, packed into a number
 
 `Ok` asks for some tree that passes the test, so nothing has to be proved about the meaning of the digits: the test vouches for the tree that comes out. The lowest
-digits are first. A vertex has as many digits as the largest number of a vertex needs. A multiplier counts for `Solid.unit`. The contacts for each power of `s` have the sum 0, so the last one isn't stored.
+digits are first. A vertex has as many digits as the largest number of a vertex needs. A multiplier counts for `Solid.unit`. The contacts for each power of `s` have the sum 0,
+so the last one isn't stored.
 -/
 
 namespace Compact.Local

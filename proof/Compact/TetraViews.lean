@@ -16,9 +16,10 @@ namespace Compact.Local.Tetra
 open scoped Matrix
 
 /-- `p ≥ 3/4`, `q ≤ 1/4`; `|w₂|`, `|w₀ + w₁|/2`, `|w₀ - w₁|/2 ≤ 1/8`. -/
-def regionM : Region := ⟨[(-3, 4, 0), (1, 0, -4)], [(0, 0, 8, 1), (4, 4, 0, 1), (4, -4, 0, 1)], []⟩
+def regionMirror : Region := ⟨[(-3, 4, 0), (1, 0, -4)], [(0, 0, 8, 1), (4, 4, 0, 1), (4, -4, 0, 1)], []⟩
 
-def specM (P : Solid) : Spec where
+/-- The data of its charts. -/
+def specMirror (P : Solid) : Spec where
   P := P
   e := ⟨1, 1, 0⟩
   B1 := ⟨0, -1, 0⟩
@@ -35,30 +36,31 @@ def specM (P : Solid) : Spec where
   mir := some (1, 1, 0)
 
 /-- The tests for M. -/
-structure TestsM (P : Solid) : Prop where
-  c1 : Oks (specM P).pt1 ⟨0, 0, 0, -16, -16⟩ ⟨1, 16, 16, 16, 16⟩ faces
-  c20 : Oks ((specM P).pt2 0) ⟨0, 0, 0, -16, -16⟩ ⟨1, 16, 16, 16, 16⟩ faces
-  c22 : Oks ((specM P).pt2 2) ⟨0, 0, 0, -16, -16⟩ ⟨1, 16, 16, 16, 16⟩ faces
+structure TestsMirror (P : Solid) : Prop where
+  c1 : Oks (specMirror P).pt1 ⟨0, 0, 0, -16, -16⟩ ⟨1, 16, 16, 16, 16⟩ faces
+  c20 : Oks ((specMirror P).pt2 0) ⟨0, 0, 0, -16, -16⟩ ⟨1, 16, 16, 16, 16⟩ faces
+  c22 : Oks ((specMirror P).pt2 2) ⟨0, 0, 0, -16, -16⟩ ⟨1, 16, 16, 16, 16⟩ faces
 
 variable {P : Solid} {p q : ℝ} {w : Fin 3 → ℝ}
 
-theorem inRegion_M : InRegion regionM p q w ↔ (3 / 4 ≤ p ∧ q ≤ 1 / 4) ∧ |w 2| ≤ 1 / 8 ∧ |(w 0 + w 1) / 2| ≤ 1 / 8 ∧ |(w 0 - w 1) / 2| ≤ 1 / 8 := by
-  simp only [InRegion, regionM, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
+theorem inRegion_mirror : InRegion regionMirror p q w ↔ (3 / 4 ≤ p ∧ q ≤ 1 / 4) ∧ |w 2| ≤ 1 / 8 ∧ |(w 0 + w 1) / 2| ≤ 1 / 8 ∧ |(w 0 - w 1) / 2| ≤ 1 / 8 := by
+  simp only [InRegion, regionMirror, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, abs_le]
   push_cast
   constructor <;> intro h <;> casesm* _ ∧ _ <;> constructorm* _ ∧ _ <;> linarith
 
 /-- (M): the offset of the view is `(1 - p, q)`, and both numbers are at least 0. -/
-theorem TestsM.regionOK (h : TestsM P) : RegionOK P.vert regionM .td := by
+theorem TestsMirror.regionOK (h : TestsMirror P) : RegionOK P.vert regionMirror .td := by
   intro p q w hd hc hN
   have hq0 : 0 ≤ q := by simpa [Symmetry.td] using hd.low_q
   have hp1 := hd.p_le
-  obtain ⟨⟨hp, hq⟩, w2, w0, w1⟩ := inRegion_M.mp hN
+  obtain ⟨⟨hp, hq⟩, w2, w0, w1⟩ := inRegion_mirror.mp hN
   rw [abs_le] at w0 w1 w2
-  refine point_good (S := specM P) (a := 0) (h0 := 1) (D0 := 4) (σ := 1 / 4) (by simp [specM]) (by simp [specM]) rfl (by norm_num)
-    (mirrorOK_some hc (v := (1, 1, 0)) 1 (k := 1) (by simp [Symmetry.td]) one_ne_zero rfl) (α := 1) one_ne_zero (y1 := 1 - p) (y2 := q) (Z0 := 2 * w 2) (Z1 := w 0 - w 1) (Z2 := (w 0 + w 1) / 4)
-    ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by simp [specM]) (fun s x hs _ hx => ?_) h.c1.all ?_ ?_
-  · funext j; fin_cases j <;> simp [specM, IV.R]
-  · funext j; fin_cases j <;> simp [specM, IV.R, Spec.Zw] <;> ring
+  refine point_good (S := specMirror P) (a := 0) (h0 := 1) (D0 := 4) (σ := 1 / 4) (by simp [specMirror]) (by simp [specMirror]) rfl (by norm_num)
+    (mirrorOK_some hc (v := (1, 1, 0)) 1 (k := 1) (by simp [Symmetry.td]) one_ne_zero rfl) (α := 1) one_ne_zero (y1 := 1 - p) (y2 := q)
+    (Z0 := 2 * w 2) (Z1 := w 0 - w 1) (Z2 := (w 0 + w 1) / 4)
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_ (by simp [specMirror]) (fun s x hs _ hx => ?_) h.c1.all ?_ ?_
+  · funext j; fin_cases j <;> simp [specMirror, IV.R]
+  · funext j; fin_cases j <;> simp [specMirror, IV.R, Spec.Zw] <;> ring
   · rw [abs_le]; constructor <;> linarith
   · rw [abs_le]; constructor <;> linarith
   · rw [abs_le]; constructor <;> linarith

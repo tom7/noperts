@@ -13,8 +13,9 @@ Many poses of a solid with symmetries are equivalent. A `Symmetry` says which of
 rotation. Together the inequalities are the `Cell`; they follow from the fact that no equivalent pose has a larger trace. A leaf can use multiples of them.
 
 The cases are: `none`; `s3`, all permutations of the coordinates; `td`, all symmetries of the tetrahedron; `icosa`, the rotations of the icosahedron; `icosaFull`, all its symmetries;
-and `c5`, the rotations around one axis by multiples of a fifth of a turn. All numbers here are integers; the matrices of the last three groups are not. `Group.lean` has the groups,
-and `Symmetric.lean`, `Icosahedral.lean`, `IcosahedralFull.lean` and `Fivefold.lean` prove that a pose can be moved to the domain.
+`cube`, the rotations of the cube; and `c5`, the rotations around one axis by multiples of a fifth of a turn. All numbers here are integers, but not those in the matrices for
+`icosa`, `icosaFull` and `c5`. `Group.lean` has the groups, and `Reduction.lean`, `Icosahedral.lean`, `IcosahedralFull.lean`, `Cube.lean` and `Fivefold.lean` prove that a pose can be
+moved to the domain.
 -/
 
 namespace Compact

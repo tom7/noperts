@@ -1,7 +1,7 @@
 module
 
 public import CompactSeptopert.Final
-public import Compact.UniqueFrame
+public import Compact.Unique
 public import MinimalityExtra.NearSeptopertPassagesStatements
 public import MinimalityExtra.SeptopertNotIsolated
 import MinimalityExtra.SeptopertRigid
@@ -23,7 +23,7 @@ open Compact MinimalityExtra ThreefoldNear
 
 /-- **The Septopert fits into itself only by its symmetries**, also with contact. -/
 theorem fitsBySymmetry : FitsBySymmetry septopert.vert Symmetry.perms :=
-  fitsBySymmetry_of_checks (T := regions) (by decide) ⟨testsM.regionOK, testsA.regionOK, testsU.regionOK, testsP.regionOK⟩ check_0 check_1 check_2 check_3
+  fitsBySymmetry_of_covered (by decide) regionOK covered
 
 /-- The same in the terms of `ThreefoldNear`: the shadows of the three edges at the apex are the same, up to a permutation. -/
 theorem fits_trivial : ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o : ℝ²,

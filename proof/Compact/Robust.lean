@@ -55,10 +55,10 @@ theorem fitsOnlyWithin_of_regions (P : Solid) {n R : ℕ} (hn : P.pts.length = n
 
 /-- The same with a cube as the region. -/
 theorem fitsOnlyWithin_of_covered (P : Solid) {n k R : ℕ} (hn : P.pts.length = n) (hk : 0 < k) (hR : 3 * R ^ 2 ≤ k ^ 2)
-    (H : ∀ i < 3, ∀ c < 4, Covered (P.chart i).vert .none [cube k] c root) : FitsOnlyWithin (points n P.pts) R := by
-  refine fitsOnlyWithin_of_regions P hn (T := fun _ => [cube k]) (fun i _ A hA => ?_) H
+    (H : ∀ i < 3, ∀ c < 4, Covered (P.chart i).vert .none [Region.cube k] c root) : FitsOnlyWithin (points n P.pts) R := by
+  refine fitsOnlyWithin_of_regions P hn (T := fun _ => [Region.cube k]) (fun i _ A hA => ?_) H
   rw [List.mem_singleton.mp hA]
-  exact cuboid_inBall hk hk hk (by nlinarith [Nat.mul_le_mul_right (k ^ 4) hR])
+  exact Region.cuboid_inBall hk hk hk (by nlinarith [Nat.mul_le_mul_right (k ^ 4) hR])
 
 end Compact
 

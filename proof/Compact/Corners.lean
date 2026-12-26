@@ -1,6 +1,6 @@
 module
 
-public import Compact.Leaf
+public import Compact.Gap
 
 @[expose] public section
 
@@ -105,7 +105,8 @@ theorem box_form {c : ℕ} (hc : c < 4) (W : Fin 3 → Fin 3 → ℝ) (h : ℝ) 
   have n : ∀ {g : ℝ}, g ≤ 0 → 32768 * g ≤ 0 := fun hg => mul_nonpos_of_nonneg_of_nonpos (by norm_num) hg
   have hF' := fun r hr => hF r hr _ _ _ rfl rfl rfl
   interval_cases c
-  · exact box3 (fun x y z => GR W h l κ A B 16384 x y z) (n (h0 (by decide))) (n (h1 (by decide))) (n (h2 (by decide))) (fun a b s y z => by unfold GR FR; ring) (fun a b s x z => by unfold GR FR; ring)
+  · exact box3 (fun x y z => GR W h l κ A B 16384 x y z) (n (h0 (by decide))) (n (h1 (by decide))) (n (h2 (by decide)))
+      (fun a b s y z => by unfold GR FR; ring) (fun a b s x z => by unfold GR FR; ring)
       (fun a b s x y => by unfold GR FR; ring) hx hx' hy hy' hz hz' hF'
   · exact box3 (fun x y z => GR W h l κ A B x 16384 y z) (n ht) (n (h1 (by decide))) (n (h2 (by decide))) (fun a b s y z => by unfold GR FR; ring) (fun a b s x z => by unfold GR FR; ring)
       (fun a b s x y => by unfold GR FR; ring) hx hx' hy hy' hz hz' hF'

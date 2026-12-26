@@ -2,7 +2,7 @@ module
 
 public import Compact.LocalCheck
 public import Compact.PolyRep
-public import Compact.Leaf
+public import Compact.Gap
 public import Compact.Symmetry
 
 @[expose] public section
@@ -40,6 +40,7 @@ def Contact.c (t : Contact) : Fin 3 → ℝ := ![t.c0, t.c1, t.c2]
 def cvR (P : Solid) (n : Fin 3 → ℝ) (q : ℝ) (u : Fin 3 → ℝ) (t : Contact) : ℝ :=
   t.c ⬝ᵥ ((turn q u (vN P t.i) - qsq q u • vN P t.j) ⨯₃ n)
 
+/-- The sum over a list of contacts. -/
 def csumR (f : Contact → ℝ) : List Contact → ℝ
   | [] => 0
   | t :: l => f t + csumR f l

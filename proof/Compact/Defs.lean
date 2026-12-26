@@ -81,11 +81,37 @@ abbrev Fits (V : J → Fin 3 → ℝ) := Inside (· ≤ ·) V
 
 variable {V : J → Fin 3 → ℝ} {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ}
 
-theorem Passage.fits (h : Passage V n q₀ u) : Fits V n q₀ u :=
-  h.imp fun _ h d hd hd0 i => (h d hd hd0 i).imp fun _ => le_of_lt
+theorem Inside.fits {r : ℝ → ℝ → Prop} (hr : ∀ {a b}, r a b → a ≤ b) (h : Inside r V n q₀ u) : Fits V n q₀ u :=
+  h.imp fun _ h d hd hd0 i => (h d hd hd0 i).imp fun _ => hr
 
 /-- The pose is not a fit, not even with contact, unless the rotation is the identity. So it isn't a passage (`Good.not_passage`). -/
 def Good (V : J → Fin 3 → ℝ) (n : Fin 3 → ℝ) (q₀ : ℝ) (u : Fin 3 → ℝ) : Prop := Fits V n q₀ u → u = 0
+
+/-- The identity isn't a passage: a vertex that is extreme in the direction `d` doesn't move, for `d` and for `-d`. -/
+theorem not_passage_identity [Finite J] [Nonempty J] (n : Fin 3 → ℝ) (q₀ : ℝ) : ¬ Passage V n q₀ 0 := by
+  rintro ⟨τ, h⟩
+  have key : ∀ d : Fin 3 → ℝ, d ⬝ᵥ n = 0 → d ≠ 0 → d ⬝ᵥ τ < 0 := by
+    intro d hn hd
+    obtain ⟨i, hi⟩ := Finite.exists_max fun j => d ⬝ᵥ V j
+    obtain ⟨j, hj⟩ := h d hn hd i
+    have := mul_le_mul_of_nonneg_left (hi j) (sq_nonneg q₀)
+    simp only [turn, qsq, zero_dotProduct, dotProduct_zero, map_zero, LinearMap.zero_apply, mul_zero, sub_zero, add_zero, smul_zero, dotProduct_smul, smul_eq_mul] at hj this
+    linarith
+  obtain ⟨d, hn, hd⟩ : ∃ d : Fin 3 → ℝ, d ⬝ᵥ n = 0 ∧ d ≠ 0 := by
+    by_cases h0 : n 0 = 0
+    · exact ⟨![1, 0, 0], by simp [dotProduct, Fin.sum_univ_three, h0], fun h => by simpa using congrFun h 0⟩
+    · exact ⟨![-n 1, n 0, 0], by simp [dotProduct, Fin.sum_univ_three]; ring, fun h => h0 (by simpa using congrFun h 1)⟩
+  have h1 := key d hn hd
+  have h2 := key (-d) (by rw [neg_dotProduct, hn, neg_zero]) (neg_ne_zero.mpr hd)
+  rw [neg_dotProduct] at h2
+  linarith
+
+theorem good_identity (n : Fin 3 → ℝ) (q₀ : ℝ) : Good V n q₀ 0 := fun _ => rfl
+
+theorem Good.not_passage [Finite J] [Nonempty J] (h : Good V n q₀ u) : ¬ Passage V n q₀ u := by
+  intro hp
+  rw [h (hp.fits le_of_lt)] at hp
+  exact not_passage_identity n q₀ hp
 
 /-- View and quaternion can be multiplied by numbers. -/
 theorem good_of_scale {c k : ℝ} (hc : c ≠ 0) (hk : k ≠ 0) (h : Good V (c • n) (k * q₀) (k • u)) : Good V n q₀ u := by

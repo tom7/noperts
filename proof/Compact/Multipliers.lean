@@ -1,14 +1,14 @@
 module
 
 public import Compact.Corners
-public import Compact.LeafSpec
+public import Compact.LeafTest
 
 @[expose] public section
 
 /-!
 # The multipliers in the cell
 
-For a pose in the cell, the contribution of the multipliers is at most 0 (`mult_nonpos`). `LeafGood.lean` uses this for all poses of a box.
+For a pose in the cell, the contribution of the multipliers is at most 0 (`mult_nonpos`). `LeafGap.lean` uses this for all poses of a box.
 -/
 
 namespace Compact

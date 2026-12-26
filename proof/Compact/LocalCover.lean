@@ -26,6 +26,7 @@ theorem transport {J : Type*} {V : J → Fin 3 → ℝ} {n n' w u : Fin 3 → �
 
 /-! ### The coordinates of a chart -/
 
+/-- The vector with real entries. -/
 def IV.R (v : IV) : Fin 3 → ℝ := ![v.a0, v.a1, v.a2]
 
 /-- The rotation of a chart, without the factor `r`. -/

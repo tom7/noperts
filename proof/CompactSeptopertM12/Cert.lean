@@ -1,7 +1,7 @@
 module
 
 public import CompactSeptopertM12.SeptopertM12
-public import Compact.Main
+public import Compact.Sound
 
 @[expose] public section
 

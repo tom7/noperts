@@ -1,7 +1,8 @@
 module
 
+public import Compact.Golden
 public import Compact.Main
-public import Mathlib.Analysis.Real.Sqrt
+public import Compact.Turns
 
 @[expose] public section
 
@@ -12,7 +13,7 @@ public import Mathlib.Analysis.Real.Sqrt
 the coordinates. They generate the group of the 60 rotations of an icosahedron, but nothing here needs that: the other rotations in the proof are products of these two. The group
 can also have reflections, and then a smaller domain would be enough.
 
-It is simplest to multiply quaternions, of any length (`Turns`). Each of the six fivefold axes `a` gives `|a · u| ≤ (φ - 1) |q₀|` for the relative rotation, and the inequalities
+The rotations are given by quaternions (`Turns`). Each of the six fivefold axes `a` gives `|a · u| ≤ (φ - 1) |q₀|` for the relative rotation, and the inequalities
 of `Symmetry.icosa` follow from these. For the view, three half-turns `h` are used. Since a view has no sign, `-h` is as good as `h`, and it is a reflection. The three
 mirrors bound the domain.
 -/
@@ -21,22 +22,7 @@ namespace Compact
 
 open scoped Matrix
 
-/-- The golden ratio. -/
-noncomputable def golden : ℝ := (1 + √5) / 2
-
 local notation "φ" => golden
-
-theorem golden_sq : φ ^ 2 = φ + 1 := by
-  have := Real.sq_sqrt (show (0 : ℝ) ≤ 5 by norm_num)
-  unfold golden; linarith
-
-theorem golden_one_lt : 1 < φ := by
-  have := Real.lt_sqrt (x := 1) (y := 5) (by norm_num) |>.mpr (by norm_num)
-  unfold golden; linarith
-
-theorem golden_pos : 0 < φ := one_pos.trans golden_one_lt
-theorem golden_lower : 144 / 89 ≤ φ := by nlinarith [golden_sq, golden_one_lt]
-theorem golden_upper : φ ≤ 89 / 55 := by nlinarith [golden_sq, golden_one_lt]
 
 /-- The inequalities of `Symmetry.icosa` for two axes, from the true ones. -/
 theorem cell_of_axes {t a b : ℝ} (h1 : |a + φ * b| ≤ (φ - 1) * |t|) (h2 : |a - φ * b| ≤ (φ - 1) * |t|) : |55 * a + 89 * b| ≤ 34 * |t| ∧ |55 * a - 89 * b| ≤ 34 * |t| := by
@@ -58,58 +44,9 @@ theorem cell_of_axes {t a b : ℝ} (h1 : |a + φ * b| ≤ (φ - 1) * |t|) (h2 : 
     linarith [golden_sq]
   constructor <;> rw [abs_le] <;> constructor <;> linarith
 
-/-! ### Rotations and quaternions -/
-
-/-- The rotation with the quaternion `q₀ + u` is in `G`. -/
-def Turns (G : Set (Matrix (Fin 3) (Fin 3) ℝ)) (q₀ : ℝ) (u : Fin 3 → ℝ) : Prop := 0 < qsq q₀ u ∧ (qsq q₀ u)⁻¹ • turnMat q₀ u ∈ G
-
-variable {G : Set (Matrix (Fin 3) (Fin 3) ℝ)} {p₀ q₀ : ℝ} {u v : Fin 3 → ℝ}
-
-theorem turnMat_mul (p₀ q₀ : ℝ) (u v : Fin 3 → ℝ) : turnMat p₀ u * turnMat q₀ v = turnMat (p₀ * q₀ - u ⬝ᵥ v) (p₀ • v + q₀ • u + u ⨯₃ v) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [turnMat, Matrix.mul_apply, dotProduct, Fin.sum_univ_three, crossProduct] <;> ring
-
-theorem qsq_mul (p₀ q₀ : ℝ) (u v : Fin 3 → ℝ) : qsq (p₀ * q₀ - u ⬝ᵥ v) (p₀ • v + q₀ • u + u ⨯₃ v) = qsq p₀ u * qsq q₀ v := by
-  simp [qsq, dotProduct, Fin.sum_univ_three, crossProduct]; ring
-
-theorem Turns.mul (hG : IsFiniteGroup G) (h : Turns G p₀ u) (h' : Turns G q₀ v) : Turns G (p₀ * q₀ - u ⬝ᵥ v) (p₀ • v + q₀ • u + u ⨯₃ v) := by
-  refine ⟨by rw [qsq_mul]; exact mul_pos h.1 h'.1, ?_⟩
-  have := hG.mul _ h.2 _ h'.2
-  rwa [Matrix.smul_mul, Matrix.mul_smul, smul_smul, turnMat_mul, ← mul_inv, ← qsq_mul] at this
-
-theorem Turns.inv (hG : IsFiniteGroup G) (h : Turns G q₀ u) : Turns G q₀ (-u) := by
-  have e : qsq q₀ (-u) = qsq q₀ u := by simp [qsq]
-  refine ⟨e ▸ h.1, ?_⟩
-  have := hG.inv _ h.2
-  rw [Matrix.transpose_smul] at this
-  rw [e]
-  convert this using 2
-  ext i j; fin_cases i <;> fin_cases j <;> simp [turnMat] <;> ring
-
-/-- Only the direction of the quaternion matters. -/
-theorem Turns.of_smul {k : ℝ} (hk : k ≠ 0) (h : Turns G q₀ u) (e₀ : q₀ = k * p₀) (e : u = k • v) : Turns G p₀ v := by
-  subst e₀ e
-  have e1 : qsq (k * p₀) (k • v) = k ^ 2 * qsq p₀ v := by simp [qsq]; ring
-  have e2 : turnMat (k * p₀) (k • v) = k ^ 2 • turnMat p₀ v := by ext i j; fin_cases i <;> fin_cases j <;> simp [turnMat] <;> ring
-  obtain ⟨h0, h⟩ := h
-  rw [e1] at h0
-  refine ⟨pos_of_mul_pos_right h0 (sq_nonneg k), ?_⟩
-  rwa [e1, e2, smul_smul, mul_inv, mul_right_comm, inv_mul_cancel₀ (pow_ne_zero 2 hk), one_mul] at h
-
-theorem Turns.det (h : Turns G q₀ u) : ((qsq q₀ u)⁻¹ • turnMat q₀ u).det = 1 := by
-  have e : q₀ ^ 2 + u ⬝ᵥ u = qsq q₀ u := rfl
-  rw [Matrix.det_smul, det_turnMat, Fintype.card_fin, e, ← mul_pow, inv_mul_cancel₀ h.1.ne', one_pow]
-
-/-- If no image of the view, with either sign, has a larger product with `c`, then the view is on the side of `c` of the mirror of each half-turn. -/
-theorem Turns.mirror {m c r : Fin 3 → ℝ} (hr : Turns G 0 r) (h : ∀ g ∈ G, -(c ⬝ᵥ (g *ᵥ m)) ≤ c ⬝ᵥ m) (hc : 0 < c ⬝ᵥ r) : 0 ≤ r ⬝ᵥ m := by
-  have h1 := h _ hr.2
-  have e : qsq 0 r = r ⬝ᵥ r := by simp [qsq]
-  have h0 : 0 < r ⬝ᵥ r := e ▸ hr.1
-  rw [Matrix.smul_mulVec, turnMat_mulVec, dotProduct_smul, e, smul_eq_mul, ← mul_neg, inv_mul_le_iff₀ h0] at h1
-  have e2 : c ⬝ᵥ turn 0 r m = -(r ⬝ᵥ r) * (c ⬝ᵥ m) + 2 * (r ⬝ᵥ m) * (c ⬝ᵥ r) := by simp [turn, dotProduct_add, dotProduct_smul]
-  rw [e2] at h1
-  exact nonneg_of_mul_nonneg_left (by linarith : 0 ≤ (r ⬝ᵥ m) * (c ⬝ᵥ r)) hc
-
 /-! ### The group -/
+
+variable {G : Set (Matrix (Fin 3) (Fin 3) ℝ)} {u : Fin 3 → ℝ}
 
 /-- The rotation by a fifth of a turn around the axis `(0, 1, φ)`. -/
 noncomputable def fifthTurn : Matrix (Fin 3) (Fin 3) ℝ := (qsq (φ ^ 2) ![0, 1, φ])⁻¹ • turnMat (φ ^ 2) ![0, 1, φ]
@@ -305,22 +242,6 @@ theorem icosa_reduces (hG : Icosahedral G) : Symmetry.icosa.Reduces G where
 section
 variable {J : Type*} {V : J → Fin 3 → ℝ}
 
-/-- The points of a plane satisfy an equation. -/
-theorem exists_normal {S : Set ℝ³} (h : Coplanar ℝ S) : ∃ a : Fin 3 → ℝ, a ≠ 0 ∧ ∃ c, ∀ x ∈ S, a ⬝ᵥ x.ofLp = c := by
-  rcases S.eq_empty_or_nonempty with rfl | ⟨y, hy⟩
-  · exact ⟨![1, 0, 0], fun h => by simpa using congrFun h 0, 0, fun _ h => absurd h (Set.notMem_empty _)⟩
-  have hlt : vectorSpan ℝ S < ⊤ := lt_top_iff_ne_top.mpr fun e => by
-    have := coplanar_iff_finrank_le_two.mp h
-    rw [e, finrank_top, finrank_euclideanSpace_fin] at this
-    omega
-  obtain ⟨f, hf, hle⟩ := Submodule.exists_le_ker_of_lt_top _ hlt
-  have e : ∀ v : ℝ³, f v = (fun i => f (EuclideanSpace.single i 1)) ⬝ᵥ v.ofLp := fun v => by
-    conv_lhs => rw [← (EuclideanSpace.basisFun (Fin 3) ℝ).sum_repr v]
-    simp [dotProduct, mul_comm]
-  refine ⟨fun i => f (EuclideanSpace.single i 1), fun h0 => hf (LinearMap.ext fun v => by rw [e, h0, zero_dotProduct, LinearMap.zero_apply]), f y, fun x hx => ?_⟩
-  rw [← e, ← sub_eq_zero, ← map_sub]
-  exact hle (vsub_mem_vectorSpan ℝ hx hy)
-
 theorem thirdTurn_orth : thirdTurn * thirdTurnᵀ = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [thirdTurn, Matrix.mul_apply, Fin.sum_univ_three]
 
@@ -345,16 +266,6 @@ theorem eq_zero_of_shift (h3 : ∀ j, ∃ j', thirdTurn *ᵥ V j = V j') {j : J}
   · change _ * a 0 = 0; linear_combination (x ^ 2 - y * z) * e0 + (z ^ 2 - x * y) * e1 + (y ^ 2 - x * z) * e2
   · change _ * a 1 = 0; linear_combination (y ^ 2 - x * z) * e0 + (x ^ 2 - y * z) * e1 + (z ^ 2 - x * y) * e2
   · change _ * a 2 = 0; linear_combination (z ^ 2 - x * y) * e0 + (y ^ 2 - x * z) * e1 + (x ^ 2 - y * z) * e2
-
-/-- The vertices span the space, if only 0 is orthogonal to all of them. -/
-theorem span_eq_top (h0 : ∀ {a : Fin 3 → ℝ}, (∀ j, a ⬝ᵥ V j = 0) → a = 0) : Submodule.span ℝ (Set.range V) = ⊤ := by
-  by_contra hV
-  obtain ⟨f, hf, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.mpr hV)
-  have e : ∀ v, f v = (fun i => f (Pi.single i 1)) ⬝ᵥ v := fun v => by
-    rw [LinearMap.pi_apply_eq_sum_univ]
-    exact Finset.sum_congr rfl fun i _ => by rw [smul_eq_mul, mul_comm]; congr 2; funext j; simp [Pi.single_apply, eq_comm]
-  have h1 := h0 fun j => (e _).symm.trans (hle (Submodule.subset_span ⟨j, rfl⟩))
-  exact hf (LinearMap.ext fun v => by rw [e, h1, zero_dotProduct, LinearMap.zero_apply])
 
 /-- What the end theorems need of a solid with the rotations of the icosahedron: all its symmetries are a group with these rotations, and its vertices aren't in a plane. -/
 theorem icosahedral_symmetries [Fintype J] (h5 : ∀ j, ∃ j', fifthTurn *ᵥ V j = V j') (h3 : ∀ j, ∃ j', thirdTurn *ᵥ V j = V j') {j : J}

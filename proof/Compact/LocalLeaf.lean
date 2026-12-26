@@ -92,6 +92,7 @@ end
 
 /-! ### The conditions for a chart -/
 
+/-- What `Chart.good` tests. -/
 structure Chart.Good (C : Chart) : Prop where
   n : allT (fun t => t.e.le C.dn) C.n = true
   u : allT (fun t => t.e.le C.du) C.u = true
@@ -120,7 +121,8 @@ theorem Chart.Good.of_good {C : Chart} (h : C.good = true) : C.Good := by
   unfold Chart.good at h
   simp only [Bool.and_eq_true, isZero, Nat.blt_eq] at h
   obtain ⟨⟨h1, h2⟩, ⟨h3, h4⟩, ⟨h5, h6⟩, ⟨h7, h8⟩, h9, ⟨a0, a1, a2, a3, a4⟩, ⟨b1, b2, b3⟩, h10⟩ := h
-  refine ⟨h1, h2, Nat.eq_of_beq_eq_true h3, Nat.eq_of_beq_eq_true h4, h5, fun m hm => by simpa [Chart.mirGood, Option.mem_def.mp hm] using h6, h7, h8, fun l hl => ?_, fun i => ?_, b1, b2, b3, Deg.le_iff h10⟩
+  refine ⟨h1, h2, Nat.eq_of_beq_eq_true h3, Nat.eq_of_beq_eq_true h4, h5, fun m hm => by simpa [Chart.mirGood, Option.mem_def.mp hm] using h6, h7, h8,
+    fun l hl => ?_, fun i => ?_, b1, b2, b3, Deg.le_iff h10⟩
   · have := allCh_iff h9 l hl
     simp only [Bool.and_eq_true, Nat.blt_eq] at this
     exact this

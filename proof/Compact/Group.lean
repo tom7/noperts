@@ -42,6 +42,16 @@ def symmetries (V : J → Fin 3 → ℝ) : Set (Matrix (Fin 3) (Fin 3) ℝ) := {
 
 theorem acts_symmetries (V : J → Fin 3 → ℝ) : Acts (symmetries V) V := fun _ hg => hg.2
 
+/-- The vertices span the space, if only 0 is orthogonal to all of them. -/
+theorem span_eq_top {V : J → Fin 3 → ℝ} (h0 : ∀ {a : Fin 3 → ℝ}, (∀ j, a ⬝ᵥ V j = 0) → a = 0) : Submodule.span ℝ (Set.range V) = ⊤ := by
+  by_contra hV
+  obtain ⟨f, hf, hle⟩ := Submodule.exists_le_ker_of_lt_top _ (lt_top_iff_ne_top.mpr hV)
+  have e : ∀ v, f v = (fun i => f (Pi.single i 1)) ⬝ᵥ v := fun v => by
+    rw [LinearMap.pi_apply_eq_sum_univ]
+    exact Finset.sum_congr rfl fun i _ => by rw [smul_eq_mul, mul_comm]; congr 2; funext j; simp [Pi.single_apply, eq_comm]
+  have h1 := h0 fun j => (e _).symm.trans (hle (Submodule.subset_span ⟨j, rfl⟩))
+  exact hf (LinearMap.ext fun v => by rw [e, h1, zero_dotProduct, LinearMap.zero_apply])
+
 theorem symmetries_group [Finite J] {V : J → Fin 3 → ℝ} (hV : Submodule.span ℝ (Set.range V) = ⊤) : IsFiniteGroup (symmetries V) where
   finite := by
     -- the images of the vertices determine the matrix

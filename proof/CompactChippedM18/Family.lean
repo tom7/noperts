@@ -1,7 +1,7 @@
 module
 
 public import CompactChippedM18.Final
-public import Compact.UniqueFrame
+public import Compact.Unique
 public import MinimalityExtra.ChippedNopertsOfFits
 
 @[expose] public section
@@ -18,7 +18,7 @@ open Compact MinimalityExtra ChippedNear
 
 /-- **The Chipped M18 fits into itself only by its symmetries**, also with contact. -/
 theorem fitsBySymmetry : FitsBySymmetry chippedM18.vert Symmetry.perms :=
-  fitsBySymmetry_of_checks (T := regions) (by decide) ⟨testsM.regionOK, testsU.regionOK⟩ check_0 check_1 check_2 check_3
+  fitsBySymmetry_of_covered (by decide) regionOK covered
 
 theorem edge_eq (k : Fin 3) : (![!₂[-1 / 3, 2 / 3, 2 / 3], !₂[2 / 3, -1 / 3, 2 / 3], !₂[2 / 3, 2 / 3, -1 / 3]] : Fin 3 → ℝ³) k = chippedEdge 0 k := by
   ext i; fin_cases k <;> fin_cases i <;> simp [chippedEdge] <;> norm_num

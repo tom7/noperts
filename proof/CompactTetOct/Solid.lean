@@ -27,7 +27,7 @@ def tetOct : Solid where
 theorem hasSymmetry_tetOct : tetOct.HasSymmetry Symmetry.tetra := by decide +kernel
 
 /-- The regions of the certificate. -/
-def regions : List Region := [Tetra.regionM]
+def regions : List Region := [Tetra.regionMirror]
 
 end CompactTetOct
 

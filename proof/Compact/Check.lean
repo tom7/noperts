@@ -10,9 +10,9 @@ public import Compact.Digits
 
 This file has only definitions. `Sound.lean` proves that the test is correct.
 
-**Boxes.** All coordinates are integers over `S = 2 ^ 14`. The view is `(1, p, q)`. The quaternion `(t, u)` is in one of four charts: the coordinate that is largest is 1,
+**Boxes.** All coordinates are integers over `den = 2 ^ 14`. The view is `(1, p, q)`. The quaternion `(t, u)` is in one of four charts: the coordinate that is largest is 1,
 and the three others are `x`, `y`, `z`. In chart 0 it is `(1, x, y, z)`; in chart `i + 1` the entry `u i` is 1, and `t` is the coordinate at its place: `(x, 1, y, z)`,
-`(y, x, 1, z)` and `(z, x, y, 1)`. A box is a product of five intervals: `p + 1` is in `[p0, p1] / S`, and the same for `q`, `x`, `y`, `z`.
+`(y, x, 1, z)` and `(z, x, y, 1)`. A box is a product of five intervals: `p + 1` is in `[p0, p1] / den`, and the same for `q`, `x`, `y`, `z`.
 
 **Leaves.** A leaf has at most eight contacts: vertices `v_s` of the inner copy, each with an integer vector `c_s`; the sum of the vectors is 0. If the solid has
 symmetries (`S`), a leaf can have multipliers for the inequalities of the cell (`S.walls`): integers, with a sign, in multiples of `P.unit`. A box outside the cell is a leaf
@@ -37,37 +37,26 @@ set_option linter.concreteInstances false
 
 namespace Compact
 
-/-- A box: five intervals. The numbers are the coordinates plus 1, times `2 ^ 14`. -/
-structure Box where
-  (p0 p1 q0 q1 x0 x1 y0 y1 z0 z1 : Nat)
-
-/-- The box for a whole chart. -/
-def root : Box := ⟨0, 32768, 0, 32768, 0, 32768, 0, 32768, 0, 32768⟩
-
-/-- The box for a whole chart: the views have `S.low ≤ p` and `S.low ≤ q`. -/
-def Symmetry.root (S : Symmetry) : Box :=
-  { p0 := 16384 * (S.low + 1).toNat, p1 := 32768, q0 := 16384 * (S.low + 1).toNat, q1 := 32768, x0 := 0, x1 := 32768, y0 := 0, y1 := 32768, z0 := 0, z1 := 32768 }
-
 /-- The middle of an interval. -/
-def mid (x y : Nat) : Nat := Nat.shiftRight (Nat.add x y) 1
+def Box.mid (x y : Nat) : Nat := Nat.shiftRight (Nat.add x y) 1
 
 /-- The lower half of a box, for the split of axis `i`: 0 to 4 for `p`, `q`, `x`, `y`, `z`. -/
 def Box.lo (b : Box) (i : Nat) : Box :=
   match i with
-  | 0 => { b with p1 := mid b.p0 b.p1 }
-  | 1 => { b with q1 := mid b.q0 b.q1 }
-  | 2 => { b with x1 := mid b.x0 b.x1 }
-  | 3 => { b with y1 := mid b.y0 b.y1 }
-  | _ => { b with z1 := mid b.z0 b.z1 }
+  | 0 => { b with p1 := Box.mid b.p0 b.p1 }
+  | 1 => { b with q1 := Box.mid b.q0 b.q1 }
+  | 2 => { b with x1 := Box.mid b.x0 b.x1 }
+  | 3 => { b with y1 := Box.mid b.y0 b.y1 }
+  | _ => { b with z1 := Box.mid b.z0 b.z1 }
 
 /-- The upper half of a box. -/
 def Box.hi (b : Box) (i : Nat) : Box :=
   match i with
-  | 0 => { b with p0 := mid b.p0 b.p1 }
-  | 1 => { b with q0 := mid b.q0 b.q1 }
-  | 2 => { b with x0 := mid b.x0 b.x1 }
-  | 3 => { b with y0 := mid b.y0 b.y1 }
-  | _ => { b with z0 := mid b.z0 b.z1 }
+  | 0 => { b with p0 := Box.mid b.p0 b.p1 }
+  | 1 => { b with q0 := Box.mid b.q0 b.q1 }
+  | 2 => { b with x0 := Box.mid b.x0 b.x1 }
+  | 3 => { b with y0 := Box.mid b.y0 b.y1 }
+  | _ => { b with z0 := Box.mid b.z0 b.z1 }
 
 namespace Kernel
 
@@ -84,9 +73,11 @@ variable [Lane]
 /-- The digit number `i` begins here. -/
 def L (i : Nat) : Nat := Nat.pow 2 (Nat.mul (Nat.succ top) i)
 
-def S : Nat := 16384
-def SS : Nat := 268435456
-def S2' : Nat := 32768
+/-- The denominator of the coordinates of a box, `2 ^ 14`; its square; and twice the denominator, the largest coordinate. -/
+def den : Nat := 16384
+def denSq : Nat := 268435456
+def den2 : Nat := 32768
+/-- The digits with the value 1 at the places 1, 2, 3, 4 and 8. -/
 def X1 : Nat := L 1
 def X2 : Nat := L 2
 def X3 : Nat := L 3
@@ -96,19 +87,25 @@ def X8 : Nat := L 8
 def M1 : Nat := L 44
 /-- `-1` modulo `M1`. -/
 def N1 : Nat := M1 - 1
+/-- Ones for the four corner views. -/
 def one4 : Nat := 1 + X1 + X2 + X3
 /-- Ones for the corners of a rectangle. -/
 def oneab : Nat := (1 + X4) * (1 + X8)
+/-- Ones for half of the 32 digits: those with the lower end for `z`. -/
 def one16 : Nat := one4 * oneab
+/-- The step from the lower to the upper end for `z`. -/
 def R1 : Nat := L 16
+/-- Ones for all 32 digits. -/
 def one32 : Nat := one16 * (1 + R1)
 /-- Ones for the eight corners of the box for the rotation. -/
 def one8 : Nat := oneab * (1 + R1)
-def E4 : Nat := S * one4
-/-- `-S` in four digits. -/
+/-- `den` in four digits. -/
+def E4 : Nat := den * one4
+/-- `-den` in four digits. -/
 def nE4 : Nat := N1 * E4
-/-- `-S`. -/
-def nS : Nat := N1 * S
+/-- `-den`. -/
+def negDen : Nat := N1 * den
+/-- Ones for the corner views with `p = p0`, `p = p1`, `q = q0` and `q = q1`. -/
 def p0c : Nat := 1 + X2
 def p1c : Nat := X1 * p0c
 def q0c : Nat := 1 + X1
@@ -143,6 +140,7 @@ end
 /-- `x - y` modulo `M1`. -/
 def sb (x y : Nat) : Nat := Nat.add x (Nat.mul N1 y)
 
+/-- The steps of `mx`: `T` becomes the mask of the places where `x` is larger, and `u` is `x - y` there. -/
 def mx2 (y u t : Nat) : Nat := Nat.add y (Nat.land u (Nat.sub t (Nat.shiftRight t top)))
 def mx1 (y u T : Nat) : Nat := mx2 y u (Nat.land u T)
 /-- The larger digit at each place, for digits less than `2 ^ top`. The digits of `T` are `2 ^ top`. -/
@@ -170,7 +168,7 @@ def lx (x0 x1 : Nat) : Nat := Nat.mul (Nat.add x0 (Nat.mul x1 X4)) (Nat.mul (1 +
 def ly (y0 y1 : Nat) : Nat := Nat.mul (Nat.add y0 (Nat.mul y1 X8)) (Nat.mul (1 + X4) (1 + R1))
 def lz (z0 z1 : Nat) : Nat := Nat.mul (Nat.add z0 (Nat.mul z1 R1)) oneab
 
-/-- The products of the coordinates `(t, u)` of the quaternion, from those of the coordinates `(e, x, y, z)` of the chart (`e` is the one that is `S`). -/
+/-- The products of the coordinates `(t, u)` of the quaternion, from those of the coordinates `(e, x, y, z)` of the chart (`e` is the one that is `den`). -/
 def prods1 (c ee ex ey ez xx xy xz yy yz zz : Nat) (k : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
   match c with
   | 0 => k ee ex ey ez xx xy xz yy yz zz
@@ -180,7 +178,7 @@ def prods1 (c ee ex ey ez xx xy xz yy yz zz : Nat) (k : Nat → Nat → Nat → 
 
 /-- The products `t²`, `t u₀`, `t u₁`, `t u₂`, `u₀²`, `u₀ u₁`, `u₀ u₂`, `u₁²`, `u₁ u₂`, `u₂²` at the corners. The ends of the intervals have their signs here. -/
 def prods (c x0 x1 y0 y1 z0 z1 : Nat) (k : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
-  prods1 c (Nat.mul SS one8) (Nat.mul S (lx x0 x1)) (Nat.mul S (ly y0 y1)) (Nat.mul S (lz z0 z1))
+  prods1 c (Nat.mul denSq one8) (Nat.mul den (lx x0 x1)) (Nat.mul den (ly y0 y1)) (Nat.mul den (lz z0 z1))
     (lx (Nat.mul x0 x0) (Nat.mul x1 x1)) (Nat.mul (Nat.mul (Nat.add x0 (Nat.mul x1 X4)) (Nat.add y0 (Nat.mul y1 X8))) (1 + R1))
     (Nat.mul (Nat.mul (Nat.add x0 (Nat.mul x1 X4)) (Nat.add z0 (Nat.mul z1 R1))) (1 + X8))
     (ly (Nat.mul y0 y0) (Nat.mul y1 y1)) (Nat.mul (Nat.mul (Nat.add y0 (Nat.mul y1 X8)) (Nat.add z0 (Nat.mul z1 R1))) (1 + X4))
@@ -192,11 +190,14 @@ def dist (x o : Nat) : Nat := Nat.add (Nat.sub x o) (Nat.sub o x)
 /-- `t`, `u₀`, `u₁`, `u₂` and `|t|` at the corners. -/
 def lins (c x0 x1 y0 y1 z0 z1 : Nat) (k : Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
   match c with
-  | 0 => k (Nat.mul S one8) (lx (Nat.add x0 nS) (Nat.add x1 nS)) (ly (Nat.add y0 nS) (Nat.add y1 nS)) (lz (Nat.add z0 nS) (Nat.add z1 nS)) (Nat.mul S one8)
-  | 1 => k (lx (Nat.add x0 nS) (Nat.add x1 nS)) (Nat.mul S one8) (ly (Nat.add y0 nS) (Nat.add y1 nS)) (lz (Nat.add z0 nS) (Nat.add z1 nS)) (lx (dist x0 S) (dist x1 S))
-  | 2 => k (ly (Nat.add y0 nS) (Nat.add y1 nS)) (lx (Nat.add x0 nS) (Nat.add x1 nS)) (Nat.mul S one8) (lz (Nat.add z0 nS) (Nat.add z1 nS)) (ly (dist y0 S) (dist y1 S))
+  | 0 => k (Nat.mul den one8) (lx (Nat.add x0 negDen) (Nat.add x1 negDen)) (ly (Nat.add y0 negDen) (Nat.add y1 negDen)) (lz (Nat.add z0 negDen) (Nat.add z1 negDen)) (Nat.mul den one8)
+  | 1 => k (lx (Nat.add x0 negDen) (Nat.add x1 negDen)) (Nat.mul den one8) (ly (Nat.add y0 negDen) (Nat.add y1 negDen)) (lz (Nat.add z0 negDen) (Nat.add z1 negDen))
+      (lx (dist x0 den) (dist x1 den))
+  | 2 => k (ly (Nat.add y0 negDen) (Nat.add y1 negDen)) (lx (Nat.add x0 negDen) (Nat.add x1 negDen)) (Nat.mul den one8) (lz (Nat.add z0 negDen) (Nat.add z1 negDen))
+      (ly (dist y0 den) (dist y1 den))
   | .succ (.succ (.succ _)) =>
-    k (lz (Nat.add z0 nS) (Nat.add z1 nS)) (lx (Nat.add x0 nS) (Nat.add x1 nS)) (ly (Nat.add y0 nS) (Nat.add y1 nS)) (Nat.mul S one8) (lz (dist z0 S) (dist z1 S))
+    k (lz (Nat.add z0 negDen) (Nat.add z1 negDen)) (lx (Nat.add x0 negDen) (Nat.add x1 negDen)) (ly (Nat.add y0 negDen) (Nat.add y1 negDen)) (Nat.mul den one8)
+      (lz (dist z0 den) (dist z1 den))
 
 /-! ## The test -/
 
@@ -219,7 +220,7 @@ def squares (c g00 g11 g22 : Nat) : Nat :=
 /-- The form is at least 0 at all corners, together with the contribution `ex` of the multipliers, and its square coefficients aren't positive. -/
 def test3 (c x0 x1 y0 y1 z0 z1 ex gt g0 g1 g2 g00 g01 g02 g11 g12 g22 : Nat) : Bool :=
   prods c x0 x1 y0 y1 z0 z1 (fun tt t0 t1 t2 a00 a01 a02 a11 a12 a22 =>
-    nn (Nat.add ex (Nat.mul S2' (quad tt t0 t1 t2 a00 a01 a02 a11 a12 a22 gt g0 g1 g2 g00 g01 g02 g11 g12 g22)))) &&
+    nn (Nat.add ex (Nat.mul den2 (quad tt t0 t1 t2 a00 a01 a02 a11 a12 a22 gt g0 g1 g2 g00 g01 g02 g11 g12 g22)))) &&
   nn (Nat.mul N1 (squares c g00 g11 g22))
 
 /-- The coefficients of the form. Here `nh` is minus the outer side, and `nu = nh - 1`: the form is lowered by `|u|²`, so it is positive for all poses except the
@@ -298,30 +299,30 @@ def mults (W : List Wall) (D w o : Nat) (k : Nat → Sums → Bool) : Bool :=
   | true => sums w o k W 15 D ⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩
   | false => sums w o k W (Nat.mod D (Nat.pow 2 W.length)) (Nat.shiftRight D W.length) ⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩
 
-/-- The contribution of the multipliers. `nq` are the squares `d |n|²`, where `d` is `Symmetry.rad`; `al` is about `S² / (√d |n|)`. (`al x² + S⁴ / al ≥ 2 S² x`.) -/
+/-- The contribution of the multipliers. `nq` are the squares `d |n|²`, where `d` is `Symmetry.rad`; `al` is about `den² / (√d |n|)`. (`al x² + den⁴ / al ≥ 2 den² x`.) -/
 def ext (n1 n2 nq : Nat) (s : Sums) (al T U0 U1 U2 AT : Nat) : Nat :=
   Nat.add (Nat.mul 536870912 (Nat.add (Nat.mul T (Nat.add (Nat.mul s.m1 E4) (Nat.add (Nat.mul s.m2 n1) (Nat.mul s.m3 n2))))
       (Nat.add (Nat.mul U0 (Nat.add (Nat.mul (Nat.add s.a0 s.m0) E4) (sb (Nat.mul s.m2 n2) (Nat.mul s.m3 n1))))
         (Nat.add (Nat.mul U1 (Nat.add (Nat.mul (Nat.add s.a1 s.m3) E4) (sb (Nat.mul s.m0 n1) (Nat.mul s.m1 n2))))
           (Nat.mul U2 (Nat.add (Nat.mul (sb s.a2 s.m2) E4) (Nat.add (Nat.mul s.m1 n1) (Nat.mul s.m0 n2))))))))
     (Nat.mul (Nat.mul N1 AT)
-      (Nat.add (Nat.mul (Nat.add (Nat.mul 8796093022208 s.av) (Nat.mul (Nat.mul SS s.mv) (Nat.add (Nat.div SS al) 1))) one4) (Nat.mul (Nat.mul s.mv al) nq)))
+      (Nat.add (Nat.mul (Nat.add (Nat.mul 8796093022208 s.av) (Nat.mul (Nat.mul denSq s.mv) (Nat.add (Nat.div denSq al) 1))) one4) (Nat.mul (Nat.mul s.mv al) nq)))
 
 /-! ## Leaves -/
 
-/-- `x` for the four corner views, minus `S`. -/
+/-- `x` for the four corner views, minus `den`. -/
 def pack (x0 x1 c0 c1 : Nat) : Nat := Nat.add nE4 (Nat.add (Nat.mul x0 c0) (Nat.mul x1 c1))
-/-- `(x - S)²` for the four corner views. -/
-def packsq (x0 x1 c0 c1 : Nat) : Nat := Nat.add (Nat.mul (Nat.mul (dist x0 S) (dist x0 S)) c0) (Nat.mul (Nat.mul (dist x1 S) (dist x1 S)) c1)
+/-- `(x - den)²` for the four corner views. -/
+def packsq (x0 x1 c0 c1 : Nat) : Nat := Nat.add (Nat.mul (Nat.mul (dist x0 den) (dist x0 den)) c0) (Nat.mul (Nat.mul (dist x1 den) (dist x1 den)) c1)
 
 /-- `p`, `q` and `p² + q²` for the four corner views. If the domain is `q ≤ p` and the box meets the diagonal `p = q`, two corners can move to the diagonal. -/
 def views (sym : Bool) (p0 p1 q0 q1 : Nat) (k : Nat → Nat → Nat → Bool) : Bool :=
   match sym && (Nat.ble p0 q0 && Nat.ble q1 p1) with
   | true => k (Nat.add (pack q0 q1 1 X2) (Nat.mul p1 p1c)) (pack q0 q1 q0c q1c)
-      (Nat.add (Nat.add (packsq q0 q1 1 X2) (packsq p1 S p1c 0)) (packsq q0 q1 q0c q1c))
+      (Nat.add (Nat.add (packsq q0 q1 1 X2) (packsq p1 den p1c 0)) (packsq q0 q1 q0c q1c))
   | false => match sym && (Nat.ble q0 p0 && Nat.ble p1 q1) with
     | true => k (pack p0 p1 p0c p1c) (Nat.add (pack p0 p1 X2 X3) (Nat.mul q0 q0c))
-        (Nat.add (packsq p0 p1 p0c p1c) (Nat.add (packsq p0 p1 X2 X3) (packsq q0 S q0c 0)))
+        (Nat.add (packsq p0 p1 p0c p1c) (Nat.add (packsq p0 p1 X2 X3) (packsq q0 den q0c 0)))
     | false => k (pack p0 p1 p0c p1c) (pack q0 q1 q0c q1c) (Nat.add (packsq p0 p1 p0c p1c) (packsq q0 q1 q0c q1c))
 
 /-- The test of a leaf on one list of the vertices. `read` reads the contacts, and the digits after the first `h` are: the number of the vertex with minus the sum, the number
@@ -330,7 +331,7 @@ def leaf1 (Q : Points) (c n1 n2 : Nat) (b : Box) (D ex : Nat) (k : Nat → Bool)
     (read : Nat → Nat → Nat → (Nat → Nat → Nat → Nat → Bool) → Nat → Nat → Nat → Nat → Nat → Bool) : Bool :=
   let e := Nat.mod (Nat.shiftRight D (Nat.add h Q.bits)) 16
   read (Nat.add e 1) (Nat.mul N1 (Nat.pow 2 e)) (Nat.add 1 (mat Q (pick Q.pts (Nat.mod (Nat.shiftRight D h) (Nat.pow 2 Q.bits)))))
-    (fun D' C0 C1 C2 => leaf2 Q c (Nat.add b.x0 nS) (Nat.add b.x1 nS) (Nat.add b.y0 nS) (Nat.add b.y1 nS) (Nat.add b.z0 nS) (Nat.add b.z1 nS) ex
+    (fun D' C0 C1 C2 => leaf2 Q c (Nat.add b.x0 negDen) (Nat.add b.x1 negDen) (Nat.add b.y0 negDen) (Nat.add b.y1 negDen) (Nat.add b.z0 negDen) (Nat.add b.z1 negDen) ex
       (crb n1 C2 n2 C1) (crb n2 C0 E4 C2) (crb E4 C1 n1 C0) && k D')
     7 (Nat.shiftRight D (Nat.add h (Nat.add Q.bits 4))) 0 0 0
 
@@ -344,10 +345,10 @@ def leafOn (Q : Points) (listed : Bool) (c n1 n2 : Nat) (b : Box) (D ex : Nat) (
 def leaf (P : Solid) (c n1 n2 : Nat) (b : Box) (D ex : Nat) (k : Nat → Bool) : Bool :=
   P.more.rec true (fun l _ rec => leafOn ⟨l, P.m⟩ P.listed c n1 n2 b D ex (fun _ => true) && rec) && leafOn P.toPoints P.listed c n1 n2 b D ex k
 
-/-- `d (S² + p² + q²)`. -/
-def sqs (d R : Nat) : Nat := Nat.mul d (Nat.add (Nat.mul SS one4) R)
+/-- `d (den² + p² + q²)`. -/
+def sqs (d R : Nat) : Nat := Nat.mul d (Nat.add (Nat.mul denSq one4) R)
 
-/-- The number `al` for the digit `i` of the certificate. The range fits the views of the domain: `S² / (√d |n|)` is between `S / √(3 d)` and `S / √d`. -/
+/-- The number `al` for the digit `i` of the certificate. The range fits the views of the domain: `den² / (√d |n|)` is between `den / √(3 d)` and `den / √d`. -/
 def slope (d i : Nat) : Nat :=
   match d with
   | 1 => Nat.add 9984 (Nat.mul 480 i)
@@ -371,7 +372,7 @@ def viewRow (n1 n2 : Nat) (x : Int × Int × Int) : Bool :=
 
 /-- `|A₀ x + A₁ y + A₂ z| ≤ B` at a corner. -/
 def rotCorner (r : Int × Int × Int × Int) (x y z : Nat) : Bool :=
-  Nat.ble (Int.natAbs (r.1 * ((x : Int) - 16384) + r.2.1 * ((y : Int) - 16384) + r.2.2.1 * ((z : Int) - 16384))) (Nat.mul (Int.toNat r.2.2.2) S)
+  Nat.ble (Int.natAbs (r.1 * ((x : Int) - 16384) + r.2.1 * ((y : Int) - 16384) + r.2.2.1 * ((z : Int) - 16384))) (Nat.mul (Int.toNat r.2.2.2) den)
 
 /-- An inequality for the rotation, for the box. -/
 def rotRow (b : Box) (r : Int × Int × Int × Int) : Bool :=
@@ -408,7 +409,7 @@ def rowNeg (r : Pt) (p q : Nat) : Bool :=
 
 /-- No view of the box is in the domain. (The upper end of the range of `p` belongs to the next box.) -/
 def outside (S : Symmetry) (b : Box) : Bool :=
-  (S.sorted && (Nat.ble b.p1 b.q0 && Nat.ble (Nat.add b.q0 1) S2')) ||
+  (S.sorted && (Nat.ble b.p1 b.q0 && Nat.ble (Nat.add b.q0 1) den2)) ||
     S.rows.any fun r => (rowNeg r b.p0 b.q0 && rowNeg r b.p0 b.q1) && (rowNeg r b.p1 b.q0 && rowNeg r b.p1 b.q1)
 
 /-! ## The tree -/
@@ -435,8 +436,8 @@ def smallRegion (R : Region) : Bool :=
 
 /-- The intervals of the box are in order. -/
 def ordered (b : Box) : Bool :=
-  (Nat.ble b.p0 b.p1 && Nat.ble b.p1 S2') && (Nat.ble b.q0 b.q1 && Nat.ble b.q1 S2') && (Nat.ble b.x0 b.x1 && Nat.ble b.x1 S2') &&
-    (Nat.ble b.y0 b.y1 && Nat.ble b.y1 S2') && (Nat.ble b.z0 b.z1 && Nat.ble b.z1 S2')
+  (Nat.ble b.p0 b.p1 && Nat.ble b.p1 den2) && (Nat.ble b.q0 b.q1 && Nat.ble b.q1 den2) && (Nat.ble b.x0 b.x1 && Nat.ble b.x1 den2) &&
+    (Nat.ble b.y0 b.y1 && Nat.ble b.y1 den2) && (Nat.ble b.z0 b.z1 && Nat.ble b.z1 den2)
 
 -- Only for the elaborator, which should not compute these numbers.
 attribute [irreducible] L M1 N1 Kv Kc hoff mat T32 beta32 beta R1 X1 X2 X3 X4 X8

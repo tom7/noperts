@@ -159,9 +159,6 @@ theorem refl_mul_turnMat {n : Fin 3 → ℝ} (hn : n ⬝ᵥ n ≠ 0) (q₀ : ℝ
   congr 1
   ext i j; fin_cases i <;> fin_cases j <;> simp [turnMat, Matrix.mul_apply, dotProduct, Fin.sum_univ_three, crossProduct] <;> ring
 
-theorem real_smul (k : ℤ) (g : Matrix (Fin 3) (Fin 3) ℤ) : real (k • g) = (k : ℝ) • real g := by
-  ext i j; simp only [real, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, map_mul, eq_intCast]
-
 theorem real_turnMat (m₀ : ℤ) (m : Pt) : real (turnMat m₀ ![m.1, m.2.1, m.2.2]) = turnMat (m₀ : ℝ) (vec m) := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [turnMat, vec]
 
@@ -232,7 +229,8 @@ structure Symmetry.Reduces (S : Symmetry) (G : Set (Matrix (Fin 3) (Fin 3) ℝ))
   /-- The quaternions of the cell are in the charts. -/
   chart : ∀ {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ}, 0 < qsq q₀ u → Cell S.rad S.walls n q₀ u → InChart S.charts q₀ u
 
-/-- **Each pose is equivalent to one in the domain of the checker.** The view there is a multiple of `g n`, and the relative rotation is `act ![1, p, q] (g R gᵀ) h`, for two symmetries `g` and `h`. -/
+/-- **Each pose is equivalent to one in the domain of the checker.** The view there is a multiple of `g n`, and the relative rotation is
+`act ![1, p, q] (g R gᵀ) h`, for two symmetries `g` and `h`. -/
 theorem exists_pose {S : Symmetry} (hS : S.Reduces G) (hV : Acts G V) (hr : Homogeneous r) {n : Fin 3 → ℝ} (hn : n ≠ 0) {R : Matrix (Fin 3) (Fin 3) ℝ}
     (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM r V n R) :
     ∃ g ∈ G, ∃ h ∈ G, ∃ p q : ℝ, (∃ l : ℝ, l • (g *ᵥ n) = ![1, p, q]) ∧ S.View p q ∧ ∃ c < S.charts, ∃ x y z : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ |z| ≤ 1 ∧

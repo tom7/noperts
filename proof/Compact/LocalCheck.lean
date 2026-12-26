@@ -32,6 +32,7 @@ structure Contact where
   (i j : Nat)
   (c0 c1 c2 : Int)
 
+/-- A chart: a view and a quaternion that are polynomials in `x = (s, x₁, x₂, a, b)`. -/
 structure Chart where
   P : Solid
   /-- The view. -/
@@ -89,6 +90,7 @@ def cval (Y00 Y01 Y02 Y10 Y11 Y12 Y20 Y21 Y22 m0 m1 m2 : Int) (t : Contact) : In
   dot t.c0 t.c1 t.c2 (side P t.i Y00 Y10 Y20 (crs (vy P t.j) (vz P t.j) m1 m2)) (side P t.i Y01 Y11 Y21 (crs (vz P t.j) (vx P t.j) m2 m0))
     (side P t.i Y02 Y12 Y22 (crs (vx P t.j) (vy P t.j) m0 m1))
 
+/-- The sum over a list of contacts. -/
 def csum (f : Contact → Int) : List Contact → Int
   | [] => 0
   | t :: l => Int.add (f t) (csum f l)
@@ -118,6 +120,7 @@ def val (n0 n1 n2 Q u0 u1 u2 : Int) (S : Nat → Int) (L : List (List Contact)) 
 
 end
 
+/-- The last step of `gc`. -/
 def gc1 (mm Q nn z : Int) : Int := Int.sub (Int.mul mm (Int.mul (Int.mul Q Q) nn)) (Int.mul z z)
 /-- The condition of the cell for the mirror with the normal `m`: `|m|² Q² |n|² - (Q (n · m) + u · (m × n))²`. -/
 def gc (m : Pt) (n0 n1 n2 Q u0 u1 u2 : Int) : Int :=
@@ -136,6 +139,7 @@ def dif (P : Solid) (f : Pt → Int) (z : Int) (j : Nat) : Int := Int.sub (Int.m
 /-- `n · (c × w)`. -/
 def tri (n0 n1 n2 c0 c1 c2 w0 w1 w2 : Int) : Int := dot n0 n1 n2 (crs c1 c2 w1 w2) (crs c2 c0 w2 w0) (crs c0 c1 w0 w1)
 
+/-- `|c| ≤ 2 ^ cb`. -/
 def small (cb : Nat) (c : Int) : Bool := Nat.ble (Int.natAbs c) (Nat.pow 2 cb)
 
 /-- The conditions for one contact: its size, and the support. -/
@@ -143,6 +147,7 @@ def sup (P : Solid) (T cb : Nat) (n0 n1 n2 z : Int) (t : Contact) : Bool :=
   small cb t.c0 && (small cb t.c1 && (small cb t.c2 &&
     pos T (tri n0 n1 n2 t.c0 t.c1 t.c2 (dif P (·.1) z t.j) (dif P (·.2.1) z t.j) (dif P (·.2.2) z t.j))))
 
+/-- `x = 0`. -/
 def isZ (x : Int) : Bool := match x with | .ofNat n => Nat.beq n 0 | .negSucc _ => false
 
 /-- The sum of the vectors and of `(a, b, c)` is 0. -/
@@ -150,6 +155,7 @@ def bal (a b c : Int) : List Contact → Bool
   | [] => isZ a && (isZ b && isZ c)
   | t :: l => bal (Int.add a t.c0) (Int.add b t.c1) (Int.add c t.c2) l
 
+/-- The test `p` for all contacts of a list, and of all lists. -/
 def allC (p : Contact → Bool) : List Contact → Bool
   | [] => true
   | t :: l => p t && allC p l
@@ -164,6 +170,7 @@ def allL (p : List Contact → Bool) : List (List Contact) → Bool
 def Chart.df (C : Chart) : Deg := ((C.du.add C.du).add C.dn).add (Deg.s C.E)
 /-- The degree of the condition for the cell. -/
 def Chart.dg (C : Chart) : Deg := (C.du.add C.dn).add (C.du.add C.dn)
+/-- The degree of the condition, times the power of `x₂` in its second multiplier. -/
 def Chart.dgr (C : Chart) : Deg := C.dg.add (Deg.r C.r)
 /-- The degree of the supports: the digits for the outer vertices are at the place of the fourth variable. -/
 def Chart.ds (C : Chart) : Deg := ⟨C.dn.x0, C.dn.x1, C.dn.x2, Nat.sub C.P.pts.length 1, 0⟩
@@ -190,12 +197,14 @@ def ineqN (C : Chart) (l0 l1 : Nat) (L : List (List Contact)) (x w : V5 Int) : I
       Int.sub (val C.P n0 n1 n2 Q u0 u1 u2 (fun e => hom x w (Deg.s C.E) (Deg.s e)) L) (Int.mul (wt x w (C.dn.add (Deg.s C.E))) (dot u0 u1 u2 u0 u1 u2)))))
     (gopt C x w l0 l1)
 
+/-- The conditions for all contacts. -/
 def supports (C : Chart) (cb : Nat) (L : List (List Contact)) (x w : V5 Int) : Bool :=
   allL (allC (sup C.P (mask (Nat.add C.bs cb) C.ds.size) cb (evT x w C.dn 0 C.n) (evT x w C.dn 1 C.n) (evT x w C.dn 2 C.n) (ys (Nat.add C.bs cb) C.ds).x3)) L
 
 /-- At most `2 ^ 6` contacts for each power, and `E + 1` powers. -/
 def count (E : Nat) (L : List (List Contact)) : Bool := Nat.ble L.length (Nat.succ E) && allL (fun l => Nat.ble l.length 64) L
 
+/-- The test for a leaf. -/
 def leafOk (C : Chart) (cb l0 l1 : Nat) (L : List (List Contact)) (lo hi : V5 Int) : Bool :=
   count C.E L && (allL (bal 0 0 0) L && ((Nat.ble l0 (Nat.pow 2 cb) && Nat.ble l1 (Nat.pow 2 cb)) &&
     (supports C cb L (pts lo hi (ys (Nat.add C.bs cb) C.ds)) (wts C.den (ys (Nat.add C.bs cb) C.ds)) &&
@@ -209,10 +218,12 @@ def Kb (P : Solid) (E q N U : Nat) : Nat :=
 /-- The bound for the supports. -/
 def Ks (P : Solid) (N : Nat) : Nat := Nat.mul (Nat.mul (Nat.mul 12 P.pts.length) P.m) N
 
+/-- The test `p` for all inequalities of the chamber. -/
 def allCh (p : List STerm → Bool) : List (List STerm) → Bool
   | [] => true
   | l :: L => p l && allCh p L
 
+/-- `n = 0`. -/
 def isZero (n : Nat) : Bool := Nat.beq n 0
 
 /-- The normal of the mirror has the entries 0, 1 and -1, and the condition has a degree that is small enough. -/
@@ -232,6 +243,7 @@ def Chart.good (C : Chart) : Bool :=
   ((Nat.blt 0 C.den.x0 && (Nat.blt 0 C.den.x1 && (Nat.blt 0 C.den.x2 && (Nat.blt 0 C.den.x3 && Nat.blt 0 C.den.x4)))) &&
   ((Nat.blt 0 C.b && (Nat.blt 0 C.bs && Nat.blt 0 C.bc)) && Deg.le C.den C.B))))))
 
+/-- `x < y`. -/
 def intLt (x y : Int) : Bool := match Int.sub y x with | .ofNat n => Nat.blt 0 n | .negSucc _ => false
 
 /-- The monomial is one variable. -/
@@ -244,6 +256,7 @@ def linIn (i : Nat) : Bool → List STerm → Bool
     | 0 => linIn i b l
     | .succ _ => t.e.one && (intLt 0 t.c && linIn i true l)
 
+/-- The inequality `k` of the chamber. If there is none, it is empty, and then `linIn` is false. -/
 def nth : Nat → List (List STerm) → List STerm
   | _, [] => []
   | 0, l :: _ => l

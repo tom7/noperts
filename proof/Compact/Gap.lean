@@ -5,13 +5,13 @@ public import Compact.Defs
 @[expose] public section
 
 /-!
-# The leaf
+# The gap of a leaf
 
 Contacts are vectors `c k` with `∑ c k = 0`, each with an inner vertex `s k`. The directions `n × c k` are perpendicular to the view, and their sum is 0, so a translation doesn't
 change the weighted sum of the heights. `gap` is this sum for the inner vertices minus the sum of the outer supports. If it is positive, the inner shadow doesn't fit
 (`not_fits_of_gap_pos`), not even with contact.
 
-`good_of_contacts` is a more general form for passages; the local charts use it. `good_identity`: the identity isn't a passage.
+`good_of_contacts` is a more general form for passages; the local charts use it.
 -/
 
 namespace Compact
@@ -85,33 +85,6 @@ theorem not_fits_of_gap_pos {ι : Type*} [Fintype ι] {n : Fin 3 → ℝ} {q₀ 
   rw [Finset.sum_add_distrib, h0, add_zero, ← Finset.mul_sum] at this
   unfold gap at h
   linarith
-
-/-- The identity isn't a passage: a vertex that is extreme in the direction `d` doesn't move, for `d` and for `-d`. -/
-theorem not_passage_identity (n : Fin 3 → ℝ) (q₀ : ℝ) : ¬ Passage V n q₀ 0 := by
-  rintro ⟨τ, h⟩
-  have key : ∀ d : Fin 3 → ℝ, d ⬝ᵥ n = 0 → d ≠ 0 → d ⬝ᵥ τ < 0 := by
-    intro d hn hd
-    obtain ⟨i, hi⟩ := Finite.exists_max fun j => d ⬝ᵥ V j
-    obtain ⟨j, hj⟩ := h d hn hd i
-    have := mul_le_mul_of_nonneg_left (hi j) (sq_nonneg q₀)
-    simp only [turn, qsq, zero_dotProduct, dotProduct_zero, map_zero, LinearMap.zero_apply, mul_zero, sub_zero, add_zero, smul_zero, dotProduct_smul, smul_eq_mul] at hj this
-    linarith
-  obtain ⟨d, hn, hd⟩ : ∃ d : Fin 3 → ℝ, d ⬝ᵥ n = 0 ∧ d ≠ 0 := by
-    by_cases h0 : n 0 = 0
-    · exact ⟨![1, 0, 0], by simp [dotProduct, Fin.sum_univ_three, h0], fun h => by simpa using congrFun h 0⟩
-    · exact ⟨![-n 1, n 0, 0], by simp [dotProduct, Fin.sum_univ_three]; ring, fun h => h0 (by simpa using congrFun h 1)⟩
-  have h1 := key d hn hd
-  have h2 := key (-d) (by rw [neg_dotProduct, hn, neg_zero]) (neg_ne_zero.mpr hd)
-  rw [neg_dotProduct] at h2
-  linarith
-
-omit [Nonempty J] [Fintype J] in
-theorem good_identity (n : Fin 3 → ℝ) (q₀ : ℝ) : Good V n q₀ 0 := fun _ => rfl
-
-theorem Good.not_passage {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ} (h : Good V n q₀ u) : ¬ Passage V n q₀ u := by
-  intro hp
-  rw [h hp.fits] at hp
-  exact not_passage_identity n q₀ hp
 
 /-- The support function is sublinear. -/
 theorem H_sum_le {κ : Type*} (S : Finset κ) (w : κ → ℝ) (hw : ∀ i ∈ S, 0 ≤ w i) (d : κ → Fin 3 → ℝ) :

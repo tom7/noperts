@@ -1,7 +1,7 @@
 module
 
 public import Compact.FieldTree
-public import Compact.Leaf
+public import Compact.Gap
 
 @[expose] public section
 
