@@ -7,7 +7,8 @@ public import CompactTetOct.Solid
 /-!
 # The certificates of the local charts
 
-The trees of boxes for the region M, with 55 leaves in all. The names have the region of the charts and the face of the view; each theorem is for all rotation faces. `Compact/LocalPack.lean` has the format of the numbers.
+The trees of boxes for the region M, with 55 leaves in all. The names have the region of the charts and the face of the view; each theorem is for all
+rotation faces. `Compact/LocalPack.lean` has the format of the numbers.
 -/
 
 namespace CompactTetOct

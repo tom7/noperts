@@ -98,6 +98,11 @@ globs = ["CompactSeptopert.+"]
 name = "CompactTetOct"
 globs = ["CompactTetOct.+"]
 
+# Optional, and not in the default targets: the compact cover of the triakis tetrahedron.
+[[lean_lib]]
+name = "CompactTriakis"
+globs = ["CompactTriakis.+"]
+
 [[lean_lib]]
 name = "ProofOfMainTheorem"
 globs = ["ProofOfMainTheorem"]
