@@ -1,6 +1,10 @@
 // Generic LP leaf on a box of a polynomial chart: view n(x), rotation w(x), x in R^5.
 #pragma once
 #include "lpleaf.h"
+#ifndef SOLID
+#define SOLID "solid-septopert.h"
+#endif
+#include SOLID
 #include <cstdio>
 #include <cstdlib>
 #include <string>
@@ -17,7 +21,7 @@ static Poly operator+(const Poly&a,const Poly&b){Poly r=a;for(auto&[e,v]:b.t){Qq
 static Poly operator*(const Poly&a,const Poly&b){Poly r;for(auto&[e,v]:a.t)for(auto&[f,w]:b.t){Ex g;for(int i=0;i<NX;i++)g[i]=e[i]+f[i];Qq&x=r.t[g];x+=v*w;if(x==0)r.t.erase(g);}return r;}
 static Poly operator*(double c,const Poly&a){return Poly(c)*a;}static Poly operator-(const Poly&a,const Poly&b){return a+Poly(-1)*b;}
 typedef array<Poly,3> PV;static PV operator+(const PV&a,const PV&b){return{a[0]+b[0],a[1]+b[1],a[2]+b[2]};}static PV operator-(const PV&a,const PV&b){return{a[0]-b[0],a[1]-b[1],a[2]-b[2]};}static PV operator*(const Poly&p,const PV&a){return{p*a[0],p*a[1],p*a[2]};}static PV pv(const V3&v){return{Poly(v[0]),Poly(v[1]),Poly(v[2])};}static Poly pdot(const PV&a,const PV&b){return a[0]*b[0]+a[1]*b[1]+a[2]*b[2];}static PV pcx(const PV&a,const PV&b){return{a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]};}
-static const V3 V[7]={{-7,7,7},{7,-7,7},{7,7,-7},{3,-4,-4},{-4,3,-4},{-4,-4,3},{7,7,7}};
+static const std::array<V3,7> V=[]{std::array<V3,7> r;for(int s=0;s<7;s++)for(int i=0;i<3;i++)r[s][i]=VX[s][i];return r;}();
 struct XBox{double lo[NX],hi[NX];};
 // dense tensor with fixed degrees
 struct Ten{Ex d;vector<double>c;};

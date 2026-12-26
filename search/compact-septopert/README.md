@@ -4,8 +4,8 @@ The Lean side is `proof/CompactSeptopert`; the theorem is `isNopert_septopert` i
 statement files and Mathlib. Two programs find the certificates; both use floating-point linear programs to propose
 integer witnesses and then check them exactly.
 
-* `far.cc` (with `lpleaf.h`, `check.h`): the main cover, a tree of boxes over the views and relative rotations. `check.h` is a literal
-  port of the Lean checker (`Check.lean`) to GMP, and a leaf is accepted only if that port accepts it. Output `far.txt` (4 roots, one for each chart of the quaternion);
+* `far.cc` (with `lpleaf.h`, `check.h`): the main cover, a tree of boxes over the views and relative rotations. The exact test is `testQ` in `far.cc`, with integers of 128 bits; it is the test of `Check.lean` without
+  the packing. `check.h` has the format of the certificate. Output `far.txt` (4 roots, one for each chart of the quaternion);
   `python3 mkcert.py far.txt` prints `Cert.lean`. The split axes are chosen by rollout: `-lev 1` tries every axis and compares the trees that the
   policy of level 0 finds, `-lev 2` those of level 1. With `-bits` the size of a tree is its number of binary digits, otherwise its number of leaves.
   With `-all3` the linear program requires in each chart that the square coefficients of all three coordinates of `u` aren't positive, as the leaf does.

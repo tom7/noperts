@@ -1,6 +1,11 @@
 // Search with exact verification: LP leaves on boxes in the coordinates of Check.lean.
 #include "lpleaf.h"
 #include "check.h"
+#include <gmpxx.h>
+#ifndef SOLID
+#define SOLID "solid-septopert.h"
+#endif
+#include SOLID
 #include <cstdio>
 #include <climits>
 #include <functional>
@@ -13,7 +18,7 @@
 #include <map>
 #include <unordered_map>
 using namespace std;using chk::IBox;using chk::Cert;using chk::Bits;
-static const V3 V[7]={{-7,7,7},{7,-7,7},{7,7,-7},{3,-4,-4},{-4,3,-4},{-4,-4,3},{7,7,7}};
+static const array<V3,7> V=[]{array<V3,7> r;for(int s=0;s<7;s++)for(int i=0;i<3;i++)r[s][i]=VX[s][i];return r;}();
 static const V3 MI[3]={{0,1,-1},{-1,0,1},{1,-1,0}};static const double S=16384;
 static int MAXD=30;static double LKW=4.5;
 struct DB{double lo[5],hi[5];};static DB dbl(const IBox&b){DB d;for(int i=0;i<5;i++){double o=1;d.lo[i]=b.x[i][0]/S-o;d.hi[i]=b.x[i][1]/S-o;}return d;}
@@ -34,8 +39,8 @@ static void build(const IBox&ib,const DB&b,Leaf&L,vector<MulId>&ids){L.clear();i
 typedef __int128 I128;typedef array<long,3> L3;static inline L3 lx(const L3&a,const L3&b){return{a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]};}
 // exact test
 static bool testQ(const IBox&b,const Cert&C){long P[4][2];{long p0=b.x[0][0],p1=b.x[0][1],q0=b.x[1][0],q1=b.x[1][1];if(p0<=q0&&q1<=p1){long z[4][2]={{q0,q0},{p1,q0},{q1,q1},{p1,q1}};memcpy(P,z,sizeof z);}else if(q0<=p0&&p1<=q1){long z[4][2]={{p0,q0},{p1,q0},{p0,p0},{p1,p1}};memcpy(P,z,sizeof z);}else{long z[4][2]={{p0,q0},{p1,q0},{p0,q1},{p1,q1}};memcpy(P,z,sizeof z);}}
- static const long VV[7][3]={{-7,7,7},{7,-7,7},{7,7,-7},{3,-4,-4},{-4,3,-4},{-4,-4,3},{7,7,7}},MM_[3][3]={{0,1,-1},{-1,0,1},{1,-1,0}};const long T=16384;
- for(auto&pq:P){L3 n={T,pq[0]-T,pq[1]-T};I128 M[3][3]={},h=0;for(int s=0;s<7;s++){L3 c={C.c[s][0],C.c[s][1],C.c[s][2]};if(!c[0]&&!c[1]&&!c[2])continue;L3 d=lx(n,c);long m=LONG_MIN;for(auto&v:VV)m=max(m,d[0]*v[0]+d[1]*v[1]+d[2]*v[2]);h+=m;for(int i=0;i<3;i++)for(int j=0;j<3;j++)M[i][j]+=(I128)d[i]*VV[s][j];}
+ static const long MM_[3][3]={{0,1,-1},{-1,0,1},{1,-1,0}};const long T=16384;
+ for(auto&pq:P){L3 n={T,pq[0]-T,pq[1]-T};I128 M[3][3]={},h=0;for(int s=0;s<7;s++){L3 c={C.c[s][0],C.c[s][1],C.c[s][2]};if(!c[0]&&!c[1]&&!c[2])continue;L3 d=lx(n,c);long m=LONG_MIN;for(auto&v:VX)m=max(m,d[0]*v[0]+d[1]*v[1]+d[2]*v[2]);h+=m;for(int i=0;i<3;i++)for(int j=0;j<3;j++)M[i][j]+=(I128)d[i]*VX[s][j];}
   I128 tr=M[0][0]+M[1][1]+M[2][2];for(int i=0;i<3;i++)if((ALL3||!b.kind||i!=b.f)&&2*M[i][i]-tr-h>0)return false;
   long nn=n[0]*n[0]+n[1]*n[1]+n[2]*n[2];long al=C.al(),U2=al*2*nn+268435456*(268435456/al+1); // >= 2 S^2 sqrt(2) |n|
   L3 mx={0,0,0};long nm=0,av=0;L3 ms={0,0,0};for(int k=0;k<3;k++){av+=labs(C.v[k+1]);for(int i=0;i<3;i++)ms[i]+=C.v[k+1]*MM_[k][i];}for(int i=0;i<3;i++)nm+=n[i]*ms[i];mx=lx(ms,n);
@@ -46,7 +51,7 @@ static bool testQ(const IBox&b,const Cert&C){long P[4][2];{long p0=b.x[0][0],p1=
    if(F<0)return false;}}
  return true;}
 // ---- local neighbourhoods
-struct Loc{int kind;double sg,tilt,spin,t0,t1;};static vector<Loc> LOC={{0,.25,.125,.125,0,0},{1,.0625,.0625,.0625,0,0},{2,.125,.0625,.0625,0,.375},{3,.0625,.0625,.0625,-.03125,.125},{4,.0625,.03125,.03125,0,0}};
+struct Loc{int kind;double sg,tilt,spin,t0,t1;};static vector<Loc> LOC={LOCAL_REGIONS};
 static bool inLoc(const IBox&ib,const DB&b,const Loc&L){double w1=0,w2=0,w3=0;for(int c=0;c<8;c++){double Q[4];quat(ib,c&1?b.hi[2]:b.lo[2],c&2?b.hi[3]:b.lo[3],c&4?b.hi[4]:b.lo[4],Q);double u[3];for(int i=0;i<3;i++)u[i]=Q[i+1];double x=u[0],y=u[1],z=u[2],a1,a2,a3;if(L.kind==0){a1=y;a2=(x+z)/2;a3=(x-z)/2;}else if(L.kind==1){a1=(x-y)/2;a2=(x+y-2*z)/6;a3=(x+y+z)/3;}else{a1=y;a2=z;a3=x;}w1=max(w1,fabs(a1));w2=max(w2,fabs(a2));w3=max(w3,fabs(a3));}
  const double ep=1e-12;if(w1>L.tilt+ep||w2>L.tilt+ep||w3>L.spin+ep)return false;double pq[4][2];corners(ib,b,pq);
  for(auto&z:pq){double p=z[0],q=z[1];if(L.kind==0){if(fabs(p)>L.sg||fabs(q+1)>L.sg)return false;}else if(L.kind==1){double al=(1+p+q)/3,t1=(1-p)/2,t2=(1+p-2*q)/6;if(al<=0||max(fabs(t1),fabs(t2))>L.sg*al)return false;}else if(L.kind==2){if(fabs(p)>L.sg||q<-L.t1||q>L.sg)return false;}else if(L.kind==3){double al=(2+p)/5,t=(-1+2*p+5*q)/30/al,x=(1-2*p+q)/6/al;if(t<L.t0||t>L.t1||fabs(x)>L.sg)return false;}else if(fabs(p-4/11.)>L.sg||fabs(q+3/11.)>L.sg)return false;}return true;}
@@ -107,5 +112,5 @@ int main(int c,char**v){int th=16,up=6;string out;for(int i=1;i<c;i++){string a=
  if(SHR){vector<Node*>lv;for(auto&r:roots)leaves(*r,lv);atomic<size_t>ny{0};vector<thread>t2;for(int t=0;t<th;t++)t2.emplace_back([&]{for(;;){size_t i=ny++;if(i>=lv.size())break;shrink(*lv[i]);}});for(auto&t:t2)t.join();printf("leaf bits %ld -> %ld, with multipliers %ld -> %ld\n",sb0.load(),sb1.load(),nmu0.load(),nmu1.load());}
 
  {function<void(Node&)>go=[&](Node&N){if(N.kind<5){go(*N.a);go(*N.b);}else if(N.kind==9){DB d=dbl(N.box);printf("OPEN kind %d f %d t %g:",N.box.kind,N.box.f,N.t);for(int i=0;i<5;i++)printf(" [%g,%g]",d.lo[i],d.hi[i]);printf("\n");}};for(auto&r:roots)go(*r);}
- Cnt T;size_t bits=0;FILE*fo=out.size()?fopen(out.c_str(),"w"):nullptr;for(size_t i=0;i<roots.size();i++){Cnt C;count(*roots[i],C);count(*roots[i],T);Bits B;emitTree(*roots[i],B);bits+=B.b.size();const IBox&b=roots[i]->box;(void)b;if(fo){Z x=0;for(size_t j=0;j<B.b.size();j++)if(B.b[j])mpz_setbit(x.get_mpz_t(),j);fprintf(fo,"%zu %zu %zu 0x%s\n",i,(size_t)0,(size_t)0,x.get_str(16).c_str());}}if(fo)fclose(fo);
+ Cnt T;size_t bits=0;FILE*fo=out.size()?fopen(out.c_str(),"w"):nullptr;for(size_t i=0;i<roots.size();i++){Cnt C;count(*roots[i],C);count(*roots[i],T);Bits B;emitTree(*roots[i],B);bits+=B.b.size();const IBox&b=roots[i]->box;(void)b;if(fo){mpz_class x=0;for(size_t j=0;j<B.b.size();j++)if(B.b[j])mpz_setbit(x.get_mpz_t(),j);fprintf(fo,"%zu %zu %zu 0x%s\n",i,(size_t)0,(size_t)0,x.get_str(16).c_str());}}if(fo)fclose(fo);
  printf("leaves %ld (at identity %ld, with multipliers %ld), outside cell %ld, chamber %ld, local %ld, OPEN %ld; bits %zu; LPs %ld failed %ld; rounding failed %ld, exact tests %ld\n contacts:",T.l,T.z,T.mu,T.lc,T.out,T.loc,T.o,bits,nlp.load(),nfail.load(),nrf.load(),nex.load());for(long x:T.kc)printf(" %ld",x);printf("; exponent:");for(auto&x:eh)printf(" %ld",x.load());printf("\n");}
