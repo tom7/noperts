@@ -220,7 +220,7 @@ static std::string CubeText(std::string_view name, const CubeCentre &centre,
       "public import SeptopertFamilyKernel.Check\n\n"
       "/-!\n"
       "# The cube with the centre `({})`{}\n\n"
-      "Written by `generator/make_modules.py`.\n"
+      "Written by `search/septopert-family/kernel-modules.cc`.\n"
       "-/\n\n"
       "@[expose] public section\n\n"
       "namespace NearSept.Kernel.{}\n"
