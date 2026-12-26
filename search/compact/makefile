@@ -1,6 +1,6 @@
 # The search for compact certificates, for any solid. See README.md.
 
-default : search.exe verify.exe stats.exe chart-verify.exe tests
+default : search.exe verify.exe stats.exe charts.exe chart-verify.exe chart-lean.exe tests
 
 all : default
 
@@ -30,9 +30,12 @@ BIG_OBJECTS=$(CC_LIB)/bignum/big.o $(CC_LIB)/bignum/big-numbers.o
 EXACT_OBJECTS=solid.o certificate.o exact-test.o stats.o
 SEARCH_OBJECTS=$(EXACT_OBJECTS) shadow.o simplex.o leaf-lp.o leaf-search.o rollout.o tree-search.o
 
-TESTS=solid_test.exe certificate_test.exe exact-test_test.exe shadow_test.exe simplex_test.exe leaf-lp_test.exe leaf-search_test.exe tree-search_test.exe
+CHART_OBJECTS=solid.o chart-spec.o chart-poly.o chart.o chart-certificate.o max-margin.o chart-leaf.o chart-search.o certificate.o chart-pack.o
 
-tests : $(TESTS)
+TESTS=solid_test.exe certificate_test.exe exact-test_test.exe shadow_test.exe simplex_test.exe leaf-lp_test.exe leaf-search_test.exe tree-search_test.exe
+CHART_TESTS=chart-spec_test.exe chart-poly_test.exe chart_test.exe max-margin_test.exe chart-certificate_test.exe chart-leaf_test.exe chart-search_test.exe chart-pack_test.exe
+
+tests : $(TESTS) $(CHART_TESTS)
 
 $(CC_LIB)/%.o : $(CC_LIB)/%.cc
 	@$(CXX) $(CXXFLAGS) -c $< -o $@
@@ -55,8 +58,20 @@ verify.exe : verify.o $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
-# The local charts. This shares nothing with the search either.
+charts.exe : chart-main.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+	@$(CXX) $^ -o $@ $(LFLAGS)
+	@echo -n "!"
+
+chart-lean.exe : chart-lean.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+	@$(CXX) $^ -o $@ $(LFLAGS)
+	@echo -n "!"
+
+# For the local charts. This shares nothing with the search either.
 chart-verify.exe : chart-verify.o $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
+	@$(CXX) $^ -o $@ $(LFLAGS)
+	@echo -n "!"
+
+$(CHART_TESTS) : %_test.exe : %_test.o $(CHART_OBJECTS) $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
@@ -65,7 +80,7 @@ chart-verify.exe : chart-verify.o $(CC_LIB_OBJECTS) $(BIG_OBJECTS)
 	@echo -n "!"
 
 test : tests
-	@for t in $(TESTS); do echo "== $$t"; ./$$t || exit 1; done
+	@for t in $(TESTS) $(CHART_TESTS); do echo "== $$t"; ./$$t || exit 1; done
 
 clean :
 	rm -f *.o *.exe
