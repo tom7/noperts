@@ -103,6 +103,20 @@ globs = ["CompactTetOct.+"]
 name = "CompactTriakis"
 globs = ["CompactTriakis.+"]
 
+# Optional, and not in the default targets: compact kernel-checked proofs that three solids without symmetry are robust noperts. The certificates
+# are made by search/compact.
+[[lean_lib]]
+name = "CompactSmall8"
+globs = ["CompactSmall8.+"]
+
+[[lean_lib]]
+name = "CompactSmall9"
+globs = ["CompactSmall9.+"]
+
+[[lean_lib]]
+name = "CompactSmall14"
+globs = ["CompactSmall14.+"]
+
 [[lean_lib]]
 name = "CompactSeptopertM12"
 globs = ["CompactSeptopertM12.+"]
