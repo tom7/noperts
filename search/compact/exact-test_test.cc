@@ -279,10 +279,14 @@ static void TestFlips() {
                               .slope = slope};
         const bool result = Excludes(solid, box, witness);
         // The box is small, but not a point.
-        if (result) CHECK(ratio > 0.999) << ratio;
-        // The worst slope is far from the best one.
-        if (!result) CHECK(ratio < 1.2) << ratio << " " << slope;
-        if (result) excluded++; else kept++;
+        if (result) {
+          CHECK(ratio > 0.999) << ratio;
+          excluded++;
+        } else {
+          // The worst slope is far from the best one.
+          CHECK(ratio < 1.2) << ratio << " " << slope;
+          kept++;
+        }
       }
     }
   }
