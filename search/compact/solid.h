@@ -6,7 +6,7 @@
 //                         is one view chart and one chart of the quaternion,
 //                         and the next two keywords describe the group
 //   cell A B C K          |(A, B, C) . u| <= K |t|
-//   domain A B C          0 <= A + B p + C q for the views
+//   domain A B C          0 <= A n0 + B n1 + C n2 for the views n
 //   supports list         see below; "mask" if this line is absent
 //   multiplier_unit K     see below; 1 if this line is absent
 //   vertex X Y Z          of any size
@@ -43,7 +43,10 @@ inline constexpr bool HasVertex(VertexSet set, int s) { return set >> s & 1; }
 inline constexpr int NumVerticesIn(VertexSet set) {
   return std::popcount((uint64_t)set) + std::popcount((uint64_t)(set >> 64));
 }
-inline constexpr int64_t MAX_COORDINATE = 1 << 20;
+// If the coordinates in a file are larger, there are exact_vertices, and the
+// rounded vertices have coordinates up to ROUNDED_COORDINATE.
+inline constexpr int64_t MAX_COORDINATE = 1 << 28;
+inline constexpr int64_t ROUNDED_COORDINATE = 1 << 20;
 
 using BigInt3 = std::array<BigInt, 3>;
 
@@ -96,6 +99,7 @@ struct Solid {
   int view_min = -1;
   bool ordered_views = false;
   // Or they are in the polygon 0 <= A + B p + C q for all these rows.
+  // (With several view charts, the rows are shifted like the vertices.)
   std::vector<Int3> view_domain;
   // Without symmetries the largest coordinate of the view can also be the
   // second or third: then there are three view charts (see ViewChart).

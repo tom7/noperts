@@ -70,6 +70,7 @@ struct Problem {
   std::vector<int64_t> bounds;
   bool support_as_list = false;
   bool symmetric = false;
+  int view_charts = 3;
   // Only the views with q <= p.
   bool ordered = false;
   // Only the views with 0 <= a + b p + c q for these rows.
@@ -122,8 +123,9 @@ static Problem ReadProblem(const std::string &filename) {
 
     if (words[0] == "symmetry") {
       CHECK(words.size() == 2);
-      if (words[1] == "none") continue;
+      if (words[1] == "none" || words[1] == "data-all-charts") continue;
       problem.symmetric = true;
+      problem.view_charts = 1;
       if (words[1] == "data") {
         problem.lowest = 0;
         problem.rotation_charts = 1;
@@ -558,13 +560,30 @@ static int LeastTop(const Problem &problem) {
   return top;
 }
 
-static bool Correct(const Problem &problem,
-                    const std::vector<std::vector<std::vector<Vector>>> &lists,
-                    const Leaf &leaf) {
+// The coordinates in view chart c: the first one is the largest of the view.
+template<class T>
+static void Shift(int c, T *v) {
+  std::rotate(v->begin(), v->begin() + c, v->begin() + 3);
+}
+
+// The same problem, with the coordinates of a view chart. Only the regions
+// are not changed.
+static Problem InViewChart(const Problem &problem, int c) {
+  Problem shifted = problem;
+  for (std::vector<Vector> &list : shifted.lists) {
+    for (Vector &v : list) Shift(c, &v);
+  }
+  for (auto &a : shifted.axes) Shift(c, &a);
+  for (auto &a : shifted.domain) Shift(c, &a);
+  CHECK(c == 0 || shifted.improper.empty());
+  return shifted;
+}
+
+static bool Correct(const Problem &problem, const Leaf &leaf) {
   switch (leaf.kind) {
   case 5:
   case 6:
-    for (const std::vector<Vector> &list : lists[leaf.view_chart]) {
+    for (const std::vector<Vector> &list : problem.lists) {
       if (!CorrectWitness(problem, list, leaf)) return false;
     }
     return true;
@@ -589,22 +608,13 @@ int main(int argc, char **argv) {
   const int threads = argc > 3 ? atoi(argv[3]) : 8;
   CheckLimits(problem);
 
-  // If the largest coordinate of the view isn't the first one, the
-  // coordinates are shifted.
-  const int num_view_charts = problem.symmetric ? 1 : 3;
-  std::vector<std::vector<std::vector<Vector>>> lists(num_view_charts);
-  for (int chart = 0; chart < num_view_charts; chart++) {
-    for (const std::vector<Vector> &list : problem.lists) {
-      lists[chart].emplace_back();
-      for (const Vector &v : list) {
-        lists[chart].back().push_back(
-            {v[chart], v[(chart + 1) % 3], v[(chart + 2) % 3]});
-      }
-    }
+  std::vector<Problem> charts;
+  for (int c = 0; c < problem.view_charts; c++) {
+    charts.push_back(InViewChart(problem, c));
   }
 
   std::set<std::pair<int, int>> missing;
-  for (int v = 0; v < num_view_charts; v++) {
+  for (int v = 0; v < problem.view_charts; v++) {
     for (int r = 0; r < problem.rotation_charts; r++) missing.emplace(v, r);
   }
 
@@ -629,7 +639,7 @@ int main(int argc, char **argv) {
 
   std::vector<char> correct(leaves.size(), 0);
   ParallelComp(leaves.size(), [&](int64_t i) {
-    correct[i] = Correct(problem, lists, leaves[i]) ? 1 : 0;
+    correct[i] = Correct(charts[leaves[i].view_chart], leaves[i]) ? 1 : 0;
   }, threads);
 
   std::array<int64_t, 9> kinds = {};

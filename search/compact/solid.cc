@@ -17,7 +17,7 @@
 #include "vec3.h"
 
 static void SetSymmetry(std::string_view name, Solid *solid) {
-  if (name == "none") return;
+  if (name == "none" || name == "data-all-charts") return;
 
   solid->num_view_charts = 1;
   solid->ordered_views = true;
@@ -107,8 +107,8 @@ std::vector<Vec3> ScaledVertices(const Solid &solid, double size) {
 // If the vertices are small, they are used as they are.
 static void SetVertices(const std::vector<BigInt3> &vertices, Solid *solid) {
   const BigInt largest = LargestCoordinate(vertices);
-  const BigInt limit(MAX_COORDINATE);
-  const bool small = largest <= limit;
+  const BigInt limit(ROUNDED_COORDINATE);
+  const bool small = largest <= BigInt(MAX_COORDINATE);
   for (const BigInt3 &v : vertices) {
     Int3 rounded;
     for (int i = 0; i < 3; i++) {
@@ -230,6 +230,13 @@ Solid ViewChart(const Solid &solid, int c) {
   for (std::vector<Int3> &list : shifted.other_lists) {
     for (Int3 &v : list) v = {v[c], v[(c + 1) % 3], v[(c + 2) % 3]};
   }
+  for (Int3 &a : shifted.view_domain) {
+    a = {a[c], a[(c + 1) % 3], a[(c + 2) % 3]};
+  }
+  for (Int3 &a : shifted.cell_axes) {
+    a = {a[c], a[(c + 1) % 3], a[(c + 2) % 3]};
+  }
+  CHECK(shifted.cell_reflections.empty());
   for (BigInt3 &v : shifted.exact_vertices) {
     v = {v[c], v[(c + 1) % 3], v[(c + 2) % 3]};
   }

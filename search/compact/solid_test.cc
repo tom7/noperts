@@ -42,10 +42,10 @@ static void TestLargeCoordinates() {
       "vertex 0 0 -1000000000000000000000000000000\n"
       "vertex -1 -1 250000000000000000000000000001\n");
   CHECK(solid.exact_vertices.size() == 4);
-  CHECK(solid.vertices[0] == (Int3{MAX_COORDINATE, 0, 0}));
-  CHECK(solid.vertices[1] == (Int3{0, -MAX_COORDINATE / 2, 0}));
-  CHECK(solid.vertices[2] == (Int3{0, 0, -MAX_COORDINATE}));
-  CHECK(solid.vertices[3] == (Int3{0, 0, MAX_COORDINATE / 4}));
+  CHECK(solid.vertices[0] == (Int3{ROUNDED_COORDINATE, 0, 0}));
+  CHECK(solid.vertices[1] == (Int3{0, -ROUNDED_COORDINATE / 2, 0}));
+  CHECK(solid.vertices[2] == (Int3{0, 0, -ROUNDED_COORDINATE}));
+  CHECK(solid.vertices[3] == (Int3{0, 0, ROUNDED_COORDINATE / 4}));
   const std::vector<Vec3> scaled = ScaledVertices(solid, 7.0);
   CHECK(scaled[0] == (Vec3{7.0, 0.0, 0.0}));
   CHECK(std::abs(scaled[1][2] - 7e-30) < 1e-17);
@@ -98,6 +98,26 @@ static void TestCube() {
   CHECK(HandledRegion(solid, box) == -1);
 }
 
+// Inequalities as data, and two lists of vertices.
+static void TestData() {
+  const Solid solid = ParseSolid(
+      "symmetry data-all-charts\n"
+      "supports list\n"
+      "cell 1 2 3 4\n"
+      "domain 5 6 7\n"
+      "vertex 1 0 0\nvertex 0 1 0\nvertex 0 0 1\nvertex 0 0 0\n"
+      "list\n"
+      "vertex 9 8 0\nvertex 0 9 0\nvertex 0 0 9\nvertex 1 1 1\n");
+  CHECK(solid.support_as_list);
+  CHECK(solid.other_lists.size() == 1);
+  CHECK(solid.num_view_charts == 3 && solid.num_rotation_charts == 4);
+  const Solid shifted = ViewChart(solid, 1);
+  CHECK(shifted.cell_axes[0] == (Int3{2, 3, 1}));
+  CHECK(shifted.cell_bounds[0] == 4);
+  CHECK(shifted.view_domain[0] == (Int3{6, 7, 5}));
+  CHECK(shifted.other_lists[0][0] == (Int3{8, 0, 9}));
+}
+
 int main(int argc, char **argv) {
   ANSI::Init();
   TestParse();
@@ -105,6 +125,7 @@ int main(int argc, char **argv) {
   TestViewChart();
   TestBoxes();
   TestCube();
+  TestData();
   Print("OK\n");
   return 0;
 }
