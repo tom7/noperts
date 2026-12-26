@@ -1,4 +1,5 @@
 import Septopert
+import CompactSeptopertClassic.Bridge
 import DeltoidalHexecontahedron
 import PentagonalHexecontahedron
 import SnubDodecahedron
@@ -24,6 +25,7 @@ elab "#assert_standard_axioms " id:ident : command => do
     throwError "{name} depends on {axioms}"
 
 #assert_standard_axioms Septopert.isNopert_intVerts
+#assert_standard_axioms CompactSeptopertClassic.isNopert_septopertClassic_compact
 #assert_standard_axioms DeltoidalHexecontahedron.isNopert_of_certificatesValid
 #assert_standard_axioms PentagonalHexecontahedron.isNopert_of_certificatesValid
 #assert_standard_axioms SnubDodecahedron.isNopert_of_certificatesValid

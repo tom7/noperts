@@ -13,8 +13,6 @@ whatever data it writes.
 - [`septopert/`](septopert/), [`septopert-m12/`](septopert-m12/): the Septopert's and SeptopertM12's searches (`rebuild.sh` in each).
 - [`septopert-m18/`](septopert-m18/): the SeptopertM18's search (`septopert-m18/rebuild.sh`).
 - [`chipped-m18/`](chipped-m18/): the Chipped M18's search (`chipped-m18/rebuild.sh`).
-- [`septopert-classic/`](septopert-classic/): Septopert Classic's search
-  (`septopert-classic/rebuild.sh`).
 - [`dh/`](dh/): the deltoidal hexecontahedron's search (`dh/rebuild.sh`).
 - [`ph/`](ph/): the pentagonal hexecontahedron's search (`ph/rebuild.sh`).
 - [`sd/`](sd/): the snub dodecahedron's search (`sd/rebuild.sh`).
@@ -26,8 +24,8 @@ whatever data it writes.
   searches.
 
 Each solid's directory has its README, makefile, rebuild script, model
-files and Lean data generators, and the solid's own tools (Septopert Classic's
-and the DH's cap certificates, the DH's tie tubes, #231's `codebdd`). The
+files and Lean data generators, and the solid's own tools (the DH's cap
+certificates and tie tubes, #231's `codebdd`). The
 result's page (in the repository root) says how to run it; the rebuilds
 write to `work/`, `work-dh/`, `work-ph/`, `work-sd/` and `work-231/` at the
 repository root.
