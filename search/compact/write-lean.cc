@@ -340,7 +340,8 @@ int main(int argc, char **argv) {
   if (options.dir.empty()) options.dir = "../../proof/" + options.name;
 
   const Solid solid = ReadSolid(files[0]);
-  CHECK(solid.inflate == 0) << "proof/Compact needs exact vertices.";
+  CHECK(solid.exact_vertices.empty())
+      << "The coordinates are too large for proof/Compact.";
 
   // In the order of Lean's theorem.
   std::map<std::pair<int, int>, RootTree> by_chart;
