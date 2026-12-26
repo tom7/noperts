@@ -89,8 +89,7 @@ static std::string ModuleText(const std::vector<std::string> &imports,
 static std::string RegionText(const Region &region) {
   CHECK(!region.golden.has_value()) << region.name
                                     << " can't be written for Lean yet.";
-  CHECK(region.rows.empty()) << region.name << " has rows.";
-  if (region.view.empty() && region.rot.size() == 3) {
+  if (region.view.empty() && region.rows.empty() && region.rot.size() == 3) {
     // The order of the rows doesn't matter; after a shift they are permuted.
     std::vector<std::array<int64_t, 4>> rows = region.rot;
     std::sort(rows.begin(), rows.end(), std::greater<>());
@@ -103,14 +102,18 @@ static std::string RegionText(const Region &region) {
     }
   }
 
-  std::vector<std::string> view, rot;
+  std::vector<std::string> view, rot, mixed;
   for (const auto &[a, b, c] : region.view) {
     view.push_back(std::format("({}, {}, {})", a, b, c));
   }
   for (const auto &[a, b, c, d] : region.rot) {
     rot.push_back(std::format("({}, {}, {}, {})", a, b, c, d));
   }
-  return std::format("⟨[{}], [{}]⟩", Join(view), Join(rot));
+  for (const auto &[a, b, c, d0, d1, d2] : region.rows) {
+    mixed.push_back(std::format("(({}, {}, {}), ({}, {}, {}))",
+                                a, b, c, d0, d1, d2));
+  }
+  return std::format("⟨[{}], [{}], [{}]⟩", Join(view), Join(rot), Join(mixed));
 }
 
 // The regions in the coordinates of a view chart, as a Lean list.

@@ -27,7 +27,7 @@ def spin (k : ℕ) : List (ℤ × ℤ × ℤ × ℤ) := [(k, 0, 0, 1), (0, k, 0,
 /-! ### M -/
 
 /-- `|p| ≤ 1/4`, `|q + 1| ≤ 1/4`; `|w₁|`, `|w₀ + w₂|/2`, `|w₀ - w₂|/2 ≤ 1/8`. -/
-def regionM : Region := ⟨[(1, 4, 0), (1, -4, 0), (5, 0, 4), (-3, 0, -4)], [(0, 8, 0, 1), (4, 0, 4, 1), (4, 0, -4, 1)]⟩
+def regionM : Region := ⟨[(1, 4, 0), (1, -4, 0), (5, 0, 4), (-3, 0, -4)], [(0, 8, 0, 1), (4, 0, 4, 1), (4, 0, -4, 1)], []⟩
 
 def specM (P : Solid) : Spec where
   P := P
@@ -55,7 +55,7 @@ structure TestsM (P : Solid) : Prop where
 /-! ### A -/
 
 /-- With `α = (1 + p + q)/3`: `|(1 - p)/2| ≤ α/16`, `|(1 + p - 2 q)/6| ≤ α/16`; `|w₀ - w₁|/2`, `|w₀ + w₁ - 2 w₂|/6`, `|w₀ + w₁ + w₂|/3 ≤ 1/16`. -/
-def regionA : Region := ⟨[(-23, 25, 1), (25, -23, 1), (-7, -7, 17), (9, 9, -15)], [(8, -8, 0, 1), (8, 8, -16, 3), (16, 16, 16, 3)]⟩
+def regionA : Region := ⟨[(-23, 25, 1), (25, -23, 1), (-7, -7, 17), (9, 9, -15)], [(8, -8, 0, 1), (8, 8, -16, 3), (16, 16, 16, 3)], []⟩
 
 /-- The first wedge at the axis: `p` and `q` with `E₁ = (1, 1, -2)`, `E₂ = (2, 0, -2)`. -/
 def specA1 (P : Solid) : Spec where
@@ -103,10 +103,10 @@ structure TestsA (P : Solid) : Prop where
 /-! ### U and the arc -/
 
 /-- `|p| ≤ 1/8`, `-3/8 ≤ q ≤ 1/8`, `|w i| ≤ 1/16`. -/
-def regionU : Region := ⟨[(1, 8, 0), (1, -8, 0), (3, 0, 8), (1, 0, -8)], spin 16⟩
+def regionU : Region := ⟨[(1, 8, 0), (1, -8, 0), (3, 0, 8), (1, 0, -8)], spin 16, []⟩
 
 /-- The part of it with `|q| ≤ 1/8`. A solid without the arc needs only this. -/
-def regionCorner : Region := ⟨[(1, 8, 0), (1, -8, 0), (1, 0, 8), (1, 0, -8)], spin 16⟩
+def regionCorner : Region := ⟨[(1, 8, 0), (1, -8, 0), (1, 0, 8), (1, 0, -8)], spin 16, []⟩
 
 def specU (P : Solid) : Spec where
   P := P
@@ -196,7 +196,7 @@ structure Point extends Frame where
 
 /-- The neighbourhood of a special view. -/
 def Point.region (V : Point) : Region :=
-  ⟨[V.a0.row 1 (-V.k) V.a1, V.a0.row 1 V.k V.a1, V.a0.row 1 (-V.k) V.a2, V.a0.row 1 V.k V.a2], spin (2 * V.k)⟩
+  ⟨[V.a0.row 1 (-V.k) V.a1, V.a0.row 1 V.k V.a1, V.a0.row 1 (-V.k) V.a2, V.a0.row 1 V.k V.a2], spin (2 * V.k), []⟩
 
 /-- The charts at a special view. -/
 def Point.charts (V : Point) (P : Solid) : Spec := V.spec P 2 ⟨V.k, 16, 16, 16, 16⟩
@@ -216,7 +216,7 @@ structure Curve extends Frame where
 
 /-- The neighbourhood of a curve. -/
 def Curve.region (V : Curve) : Region :=
-  ⟨[V.a2.row V.d (-V.t0) V.a0, V.a2.row (-V.d) V.t1 V.a0, V.a0.row 1 (-V.k) V.a1, V.a0.row 1 V.k V.a1], spin (V.q * V.k)⟩
+  ⟨[V.a2.row V.d (-V.t0) V.a0, V.a2.row (-V.d) V.t1 V.a0, V.a0.row 1 (-V.k) V.a1, V.a0.row 1 V.k V.a1], spin (V.q * V.k), []⟩
 
 /-- The charts along a curve. -/
 def Curve.charts (V : Curve) (P : Solid) : Spec := V.spec P V.q ⟨V.k, V.d, 16, 16, 16⟩

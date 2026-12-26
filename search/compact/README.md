@@ -143,6 +143,8 @@ memory in the kernel. So the certificates are cut into 24 and 49 small files; a 
 
 ### #231
 
-`./vertex-lists.exe nopert231` writes 36 lists of vertices, such that all solids with exact fivefold symmetry within 6 · 10⁻¹⁶ of the published vertices are positive
-combinations of them. The program checks this with exact arithmetic. One certificate is enough for all these solids: 21,708 leaves, 1.98 million binary digits, found in
-4.5 minutes with 10 threads.
+`./nopert231.sh` does the same for #231, and writes `proof/CompactNopert231`. This solid has only the rotations around one axis by multiples of 72 degrees, so there are three view charts (`symmetry data-all-charts`).
+The 36 lists in its file are around all solids with this symmetry whose vertices are within 6 · 10⁻¹⁶ of the published ones; that is what `Between.lean` proves, which is written by hand like `Models.lean` and `Final.lean`.
+
+The certificate has 21,653 leaves and 1.98 million binary digits. It was found with five lists, which are around the two published solids only, in 4 minutes with 6 threads. It is also valid for the 36 lists;
+a new search with these can give another one. A leaf takes about three times as long to check in the kernel as with the five lists. There are 288 files; each needs up to 4.8 GB, and all together about 10 minutes with 6 jobs.
