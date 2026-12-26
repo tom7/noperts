@@ -17,6 +17,7 @@ static void TestArithmetic() {
   CHECK_CLOSE(third + third + third, Real(1));
   CHECK_CLOSE(third * Real(-6), Real(-2));
   CHECK_CLOSE(Real(-1) / Real(4), Real::FromDecimal("-0.25"));
+  CHECK_CLOSE(Real(-7) / Real(4), Real::FromDecimal("-1.75"));
   CHECK((-third).ToDouble() == -1.0 / 3.0);
   CHECK(Real(2) > third && -third < 0 && Abs(-third) == third);
 }

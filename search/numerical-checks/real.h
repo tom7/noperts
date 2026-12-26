@@ -38,7 +38,7 @@ struct Real {
   }
 
   static Real FromDecimal(std::string_view s) {
-    // BigRat::FromDecimal ignores the sign of -0.25.
+    // BigRat::FromDecimal doesn't negate the digits after the point.
     const bool negative = s.starts_with("-");
     if (negative) s.remove_prefix(1);
     const Real r = FromRat(BigRat::FromDecimal(s));
