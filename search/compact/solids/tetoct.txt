@@ -1,5 +1,5 @@
-# The candidate C_{7/4} with ten vertices, times 4: a tetrahedron and an octahedron.
-# Not known to be a nopert.
+# C_{7/4} with ten vertices, times 4: a tetrahedron and an octahedron. It is a
+# nopert: proof/CompactTetOct.
 symmetry tetrahedral
 
 vertex 4 4 4
