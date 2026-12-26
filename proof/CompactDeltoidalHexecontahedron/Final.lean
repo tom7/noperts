@@ -18,7 +18,7 @@ two different shadows touch, and there no pose is a passage (`Ties.lean`). So it
 
 namespace CompactDeltoidalHexecontahedron
 
-open Compact Compact.Field Noperts DeltoidalHexecontahedron.DH
+open Compact Compact.Field Noperts DeltoidalHexecontahedron DeltoidalHexecontahedron.DH
 open scoped Matrix
 
 local notation "φ" => Compact.golden
@@ -111,6 +111,9 @@ theorem isNopert : ∀ V : Finset ℝ³, IsDeltoidalHexecontahedron V → IsNope
       exact ⟨y, hy, (l y).symm⟩
   rw [e]
   exact isNopert_image isNopert_verts c (by positivity) (mul_mem hM swap_mem)
+
+/-- McCooey's deltoidal hexecontahedron is a nopert. -/
+theorem isNopert_mcCooey : IsNopert mcCooey := isNopert mcCooey isDeltoidalHexecontahedron_mcCooey
 
 end CompactDeltoidalHexecontahedron
 

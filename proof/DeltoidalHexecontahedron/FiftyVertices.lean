@@ -9,7 +9,7 @@ Let `C` be the deltoidal hexecontahedron.  This file gives a solid `K` with 50 v
 
   `K - K = 2 C`.
 
-So if `C` is a nopert, so is `K` (`MinimalityExtra.isNopert_of_differences`).
+`C` is a nopert (`CompactDeltoidalHexecontahedron.isNopert`), so `K` is one too (`MinimalityExtra.isNopert_of_differences`).
 
 **Where `K` comes from.**  `C` is centrally symmetric.  A solid with `K - K = 2 C` is a summand of `2 C`,
 so its normal fan is at most as fine as that of `C`, and its facets have support numbers `h + η_f` with
@@ -249,7 +249,7 @@ theorem hull_differences :
 /-- `K` does not lie in a plane, since `2 C` does not. -/
 theorem not_coplanar_K : ¬ Coplanar ℝ (K : Set ℝ³) := by
   intro hK
-  refine not_coplanar_of_isDeltoidalHexecontahedron isDeltoidalHexecontahedron_twice ?_
+  refine (CompactDeltoidalHexecontahedron.isNopert twice isDeltoidalHexecontahedron_twice).1 ?_
   rw [coplanar_iff_finrank_le_two] at hK ⊢
   refine (Submodule.finrank_mono ?_).trans hK
   have hsub : (twice : Set ℝ³) ⊆ vectorSpan ℝ (K : Set ℝ³) := by
@@ -271,18 +271,17 @@ theorem interior_nonempty_K : (interior (convexHull ℝ (K : Set ℝ³))).Nonemp
   rw [finrank_euclideanSpace_fin]
   omega
 
-/-- **A nopert with 50 vertices.**  If the certificate data of the deltoidal hexecontahedron is valid (see
-`CertificatesValid`), then `K` is a nopert.  Its difference body is twice the deltoidal hexecontahedron. -/
-theorem isNopert_K_of_certificatesValid (hC : CertificatesValid) : IsNopert K :=
+/-- **A nopert with 50 vertices.**  Its difference body is twice the deltoidal hexecontahedron. -/
+theorem isNopert_K : IsNopert K :=
   MinimalityExtra.isNopert_of_differences hull_differences
-    (isNopert_of_certificatesValid hC twice isDeltoidalHexecontahedron_twice)
+    (CompactDeltoidalHexecontahedron.isNopert twice isDeltoidalHexecontahedron_twice)
 
 /-- The same as an existence statement: there is a nopert with 50 vertices, in convex position, whose
 hull has an interior point. -/
-theorem exists_nopert_fifty_of_certificatesValid (hC : CertificatesValid) :
+theorem exists_nopert_fifty :
     ∃ V : Finset ℝ³, V.card = 50 ∧ ConvexIndependent ℝ ((↑) : V → ℝ³) ∧
       (interior (convexHull ℝ (V : Set ℝ³))).Nonempty ∧ IsNopert V :=
-  ⟨K, card_K, convexIndependent_K, interior_nonempty_K, isNopert_K_of_certificatesValid hC⟩
+  ⟨K, card_K, convexIndependent_K, interior_nonempty_K, isNopert_K⟩
 
 end DeltoidalHexecontahedron.FiftyVertices
 

@@ -21,7 +21,7 @@ defaultTargets = [
   # #231
   "CompactNopert231",
   # Deltoidal hexecontahedron
-  "DeltoidalHexecontahedron", "constructDeltoidalHexecontahedron",
+  "CompactDeltoidalHexecontahedron", "DeltoidalHexecontahedron",
   # Snub cube
   "SnubCube", "constructSnubCube", "checkSnubCubeCap", "checkSnubCubeCurveCap",
 ]
@@ -202,7 +202,7 @@ globs = ["Tests.+"]
 
 [[lean_lib]]
 name = "DeltoidalHexecontahedron"
-globs = ["DeltoidalHexecontahedron", "DeltoidalHexecontahedron.+"]
+globs = ["DeltoidalHexecontahedron.+"]
 
 [[lean_lib]]
 name = "PentagonalHexecontahedron"
@@ -247,11 +247,6 @@ buildType = "release"
 [[lean_exe]]
 name = "checkSeptopertFamilyWithin"
 root = "SideResults.checkSeptopertFamilyWithin"
-buildType = "release"
-
-[[lean_exe]]
-name = "constructDeltoidalHexecontahedron"
-root = "constructDeltoidalHexecontahedron"
 buildType = "release"
 
 [[lean_lib]]

@@ -1,6 +1,6 @@
 module
 
-public import DeltoidalHexecontahedron
+public import CompactDeltoidalHexecontahedron.Final
 public import DeltoidalHexecontahedron.SqrtFive
 public import MinimalityExtra.DifferenceBody
 
@@ -12,7 +12,8 @@ small real number, with `W 0 = C` and
 
   `W s - W s = 2 C`  for all small `s`.
 
-So the difference body of `W s` is a deltoidal hexecontahedron.  If that is a nopert, so is `W s`
+So the difference body of `W s` is a deltoidal hexecontahedron.  That is a nopert
+(`CompactDeltoidalHexecontahedron.isNopert`), so `W s` is one too
 (`MinimalityExtra.isNopert_of_differences`).  For `s ≠ 0` the solid `W s` has no center of symmetry, so it is
 not similar to `C`.  It has 62 vertices, and they tend to those of `C` as `s` tends to `0`.
 
@@ -492,14 +493,13 @@ theorem not_isDeltoidalHexecontahedron {s : ℝ} (h0 : s ≠ 0)
   apply h0
   linarith
 
-/-- **Noperts close to the deltoidal hexecontahedron.**  If the certificate data of the deltoidal
-hexecontahedron `C` is valid (see `CertificatesValid`), then for every `ε > 0` there is a nopert with 62
+/-- **Noperts close to the deltoidal hexecontahedron** `C`.  For every `ε > 0` there is a nopert with 62
 vertices that is not similar to `C`, and such that every vertex is within `ε` of a vertex of `C`, and every
 vertex of `C` is within `ε` of one of its vertices.
 
 Why: `C` can be changed so that its difference body stays the same, up to a factor 2.  A solid whose
 difference body is a nopert is a nopert. -/
-theorem exists_nopert_near_of_certificatesValid (hC : CertificatesValid) (ε : ℝ) (hε : 0 < ε) :
+theorem exists_nopert_near (ε : ℝ) (hε : 0 < ε) :
     ∃ V : Finset ℝ³, V.card = 62 ∧ ConvexIndependent ℝ ((↑) : V → ℝ³) ∧
       (∀ x ∈ V, ∃ v ∈ mcCooey, dist x v < ε) ∧ (∀ v ∈ mcCooey, ∃ x ∈ V, dist x v < ε) ∧
       IsNopert V ∧ ¬ IsDeltoidalHexecontahedron V := by
@@ -521,7 +521,7 @@ theorem exists_nopert_near_of_certificatesValid (hC : CertificatesValid) (ε : �
     obtain ⟨t, -, rfl⟩ := Finset.mem_image.mp hv
     exact ⟨_, mem_W.mpr ⟨t, rfl⟩, hn t⟩
   · exact MinimalityExtra.isNopert_of_differences (hull_differences hside)
-      (isNopert_of_certificatesValid hC twice isDeltoidalHexecontahedron_twice)
+      (CompactDeltoidalHexecontahedron.isNopert twice isDeltoidalHexecontahedron_twice)
 
 end DeltoidalHexecontahedron.Deformation
 

@@ -10,7 +10,6 @@ whatever data it writes.
   `contacts5d`, `cert5d`, `rows5d`, `solve5d`, `search5d`, `pack5d`, ...),
   `codebdd`, the diagnostics and renderings, the unit tests,
   and the build rules (`common.mk`).
-- [`dh/`](dh/): the deltoidal hexecontahedron's search (`dh/rebuild.sh`).
 - [`nopert231/`](nopert231/): the seeds from which #231 was made. Its search is
   `compact/nopert231.sh`.
 
@@ -19,10 +18,9 @@ whatever data it writes.
   searches.
 
 Each solid's directory has its README, makefile, rebuild script, model
-files and Lean data generators, and the solid's own tools (the DH's cap
-certificates and tie tubes). The
+files and Lean data generators, and the solid's own tools. The
 result's page (in the repository root) says how to run it; the rebuilds
-write to `work/` and `work-dh/` at the
+write to `work*/` directories at the
 repository root.
 
 The shared code includes the solid's model headers by name
@@ -38,6 +36,4 @@ its own directory: `make -C search/<solid>` (`make` builds the unit tests,
 
 License: GPLv3 (`COPYING`), except the scripts that carry the header "THIS
 FILE ONLY: Uses APACHE 2.0 license" (Lean data generators derived from the
-Apache-2.0 Noperthedron project; license text: `APACHE20.txt`). The other
-scripts, including those that write Lean data (`dh/dh-cap-lean.py`,
-`dh/dh-tie-lean.py`, `dh/ico-group.py`, ...), are GPLv3.
+Apache-2.0 Noperthedron project; license text: `APACHE20.txt`).

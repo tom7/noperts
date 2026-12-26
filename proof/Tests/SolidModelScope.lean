@@ -1,6 +1,4 @@
-import DeltoidalHexecontahedron
 import Pipeline.NativeExecutable
-import DeltoidalHexecontahedron.NativeExecutable
 import Nopert231.SolidModel
 import SnubCube
 import ProofOfMainTheorem
@@ -20,16 +18,6 @@ open Lean Meta in
   if (← synthInstance? (mkConst ``Noperts.Pipeline.SolidModel)).isSome then
     throwError "a SolidModel instance is in scope without opening a solid's namespace"
 
-/-! The native local-table checker's certificate-row check
-(`SparseLocalViewTree.CertificateViewCheck`) is the default (every vertex) for
-the deltoidal hexecontahedron. -/
-
-section
-open DeltoidalHexecontahedron
-example : (inferInstance : Noperts.Pipeline.SparseLocalViewTree.CertificateViewCheck) =
-    Noperts.Pipeline.SparseLocalViewTree.CertificateViewCheck.allVertices := rfl
-end
-
 /-! Nopert #231 is a `FivefoldSolid` (not icosahedral) inside its namespace. -/
 
 section
@@ -38,7 +26,7 @@ example : (inferInstance : Noperts.Pipeline.FivefoldSolid) = Nopert231.fivefoldS
 end
 
 /-! The snub cube is an `OctahedralSolid` inside its namespace, with its caps;
-its checker uses the default certificate-row check. -/
+its checker uses the default certificate-row check (every vertex). -/
 
 section
 open SnubCube

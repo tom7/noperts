@@ -49,4 +49,17 @@ def IsDeltoidalHexecontahedron (V : Finset ℝ³) : Prop :=
 
 end DeltoidalHexecontahedron.DH
 
+namespace DeltoidalHexecontahedron
+
+/-- McCooey's 62 points (`DH.deltoidalHexecontahedron`) as a `Finset`. -/
+noncomputable def mcCooey : Finset ℝ³ :=
+  Finset.univ.image fun t : Fin 5 × Fin 8 × Fin 3 => DH.mcPoint t.1 t.2.1 t.2.2
+
+theorem isDeltoidalHexecontahedron_mcCooey : DH.IsDeltoidalHexecontahedron mcCooey := by
+  refine ⟨0, 1, 1, one_pos, one_mem _, ?_⟩
+  ext v
+  simp [mcCooey, DH.deltoidalHexecontahedron, eq_comm]
+
+end DeltoidalHexecontahedron
+
 end

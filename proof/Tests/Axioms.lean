@@ -6,7 +6,7 @@ import CompactChippedM18.Bridge
 import CompactSnubDodecahedron.NotIsolated
 import CompactPentagonalHexecontahedron.NotIsolated
 import CompactNopert231.NotIsolated
-import DeltoidalHexecontahedron
+import CompactDeltoidalHexecontahedron.Final
 import SnubCube
 import Minimality
 import ProofOfMainTheorem
@@ -32,7 +32,7 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms CompactSeptopertM18.isNopert_septopertM18_compact
 #assert_standard_axioms CompactSeptopertClassic.isNopert_septopertClassic_compact
 #assert_standard_axioms CompactChippedM18.isNopert_chippedM18_compact
-#assert_standard_axioms DeltoidalHexecontahedron.isNopert_of_certificatesValid
+#assert_standard_axioms CompactDeltoidalHexecontahedron.isNopert
 #assert_standard_axioms CompactPentagonalHexecontahedron.isNopert
 #assert_standard_axioms CompactSnubDodecahedron.isNopert
 #assert_standard_axioms SnubCube.isNopert_of_certificatesValid
