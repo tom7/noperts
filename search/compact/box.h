@@ -1,0 +1,131 @@
+// Boxes of poses.
+//
+// The view is n = (1, p, q). The quaternion (t, u) is in one of four charts:
+// its largest coordinate is 1, and the others are x, y, z. In chart 0 it is
+// (1, x, y, z); in chart i + 1, u[i] is 1 and t takes its place: (x, 1, y, z)
+// has t = x, u = (1, y, z), and so on. A box is a product of five intervals.
+// All coordinates are integers over UNIT.
+
+#ifndef _COMPACT_BOX_H
+#define _COMPACT_BOX_H
+
+#include <algorithm>
+#include <array>
+#include <utility>
+
+#include "solid.h"
+
+inline constexpr int NUM_AXES = 5;
+inline constexpr int NUM_VIEW_CORNERS = 4;
+inline constexpr int NUM_ROTATION_CORNERS = 8;
+
+struct Interval {
+  int lo = 0, hi = 0;
+  int Width() const { return hi - lo; }
+  bool operator==(const Interval &other) const = default;
+};
+
+struct Box {
+  // The chart of the quaternion, 0 to 3.
+  int chart = 0;
+  // For p, q, x, y, z.
+  std::array<Interval, NUM_AXES> side;
+
+  // The lower and the upper half.
+  std::pair<Box, Box> Halves(int axis) const {
+    std::pair<Box, Box> halves = {*this, *this};
+    const int middle = (side[axis].lo + side[axis].hi) / 2;
+    halves.first.side[axis].hi = middle;
+    halves.second.side[axis].lo = middle;
+    return halves;
+  }
+
+  int WidestAxis() const {
+    int widest = 0;
+    for (int a = 1; a < NUM_AXES; a++) {
+      if (side[a].Width() > side[widest].Width()) widest = a;
+    }
+    return widest;
+  }
+
+  bool operator==(const Box &other) const = default;
+};
+
+inline Box RootBox(const Solid &solid, int chart) {
+  const Interval view = {solid.view_min * UNIT, UNIT};
+  const Interval all = {-UNIT, UNIT};
+  return Box{.chart = chart, .side = {view, view, all, all, all}};
+}
+
+// The box has no views of the domain, except perhaps some that are also in
+// another box.
+inline bool OutsideViews(const Solid &solid, const Box &box) {
+  return solid.ordered_views && box.side[0].hi <= box.side[1].lo &&
+    box.side[1].lo < UNIT;
+}
+
+// The convex hull of these (p, q) contains all views of the box that are in
+// the domain. If the box meets the diagonal p = q of an ordered domain, two
+// corners can move onto it.
+inline std::array<std::array<int, 2>, NUM_VIEW_CORNERS>
+ViewCorners(const Solid &solid, const Box &box) {
+  const auto &[p0, p1] = box.side[0];
+  const auto &[q0, q1] = box.side[1];
+  if (solid.ordered_views) {
+    if (p0 <= q0 && q1 <= p1) return {{{q0, q0}, {p1, q0}, {q1, q1}, {p1, q1}}};
+    if (q0 <= p0 && p1 <= q1) return {{{p0, q0}, {p1, q0}, {p0, p0}, {p1, p1}}};
+  }
+  return {{{p0, q0}, {p1, q0}, {p0, q1}, {p1, q1}}};
+}
+
+// The quaternion (t, u0, u1, u2) at a corner of the box, 0 to 7.
+inline std::array<int, 4> RotationCorner(const Box &box, int corner) {
+  std::array<int, 4> quat = {UNIT, 0, 0, 0};
+  for (int i = 0; i < 3; i++) {
+    const Interval &side = box.side[2 + i];
+    quat[1 + i] = (corner >> i & 1) ? side.hi : side.lo;
+  }
+  if (box.chart > 0) std::swap(quat[0], quat[box.chart]);
+  return quat;
+}
+
+// The corner of the box that is the identity, or -1.
+inline int IdentityCorner(const Box &box) {
+  if (box.chart != 0) return -1;
+  for (int r = 0; r < NUM_ROTATION_CORNERS; r++) {
+    const std::array<int, 4> quat = RotationCorner(box, r);
+    if (quat[1] == 0 && quat[2] == 0 && quat[3] == 0) return r;
+  }
+  return -1;
+}
+
+// The box is in the region.
+inline bool InRegion(const Solid &solid, const Region &region,
+                     const Box &box) {
+  if (box.chart != 0) return false;
+  for (const auto &[p, q] : ViewCorners(solid, box)) {
+    for (const Int3 &a : region.view) {
+      if (a[0] * UNIT + a[1] * p + a[2] * q < 0) return false;
+    }
+  }
+
+  for (int r = 0; r < NUM_ROTATION_CORNERS; r++) {
+    const std::array<int, 4> quat = RotationCorner(box, r);
+    for (const std::array<int64_t, 4> &a : region.rot) {
+      const int64_t value =
+        a[0] * quat[1] + a[1] * quat[2] + a[2] * quat[3];
+      if (std::abs(value) > a[3] * UNIT) return false;
+    }
+  }
+  return true;
+}
+
+// The index of the first region that contains the box, or -1.
+inline int HandledRegion(const Solid &solid, const Box &box) {
+  for (int i = 0; i < (int)solid.handled.size(); i++) {
+    if (InRegion(solid, solid.handled[i], box)) return i;
+  }
+  return -1;
+}
+
+#endif

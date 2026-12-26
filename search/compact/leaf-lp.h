@@ -1,0 +1,144 @@
+// The best witness for a box, as a linear program.
+//
+// The unknowns are real vectors c_s for the inner vertices and nonnegative
+// multipliers. With H_v = sum_s max_j (n_v x c_s).v_j for the four corner
+// views n_v, maximize the smallest value of the form at the 32 corners, with
+// H_0 plus the multipliers normalized to 1, subject to the conditions for the
+// squares (see exact-test.h). The dual has few rows; its columns are
+//   - a corner of the box,
+//   - for a view, a choice of an outer vertex j(s) for each inner vertex s,
+//     which stands for H_v >= sum_s (n_v x c_s).v_j(s),
+//   - a condition for a square.
+// The second kind has exponentially many columns, but the most violated one
+// is found at once: take the maximum for each s.
+//
+// If a corner of the box is the identity, the form is 0 or less there. Then
+// it has to be 0: each s must itself be the outer maximum. In the form at the
+// other corners, s is then subtracted from its image before anything else. On
+// tiny boxes this avoids differences of large numbers.
+
+#ifndef _COMPACT_LEAF_LP_H
+#define _COMPACT_LEAF_LP_H
+
+#include <array>
+#include <cstdint>
+#include <vector>
+
+#include "box.h"
+#include "simplex.h"
+#include "solid.h"
+#include "vec3.h"
+
+struct LeafSolution {
+  // The smallest value at the corners. The box can be closed if it is
+  // positive.
+  double margin = 0.0;
+  // For all vertices of the solid; 0 for those that weren't used.
+  std::vector<Vec3> c;
+  // With signs, for the inequalities of the cell; in multiplier units.
+  std::vector<double> multipliers;
+};
+
+class LeafLP {
+ public:
+  explicit LeafLP(const Solid &solid);
+
+  void SetBox(const Box &box);
+
+  // The inner vertices that can matter for the current box, as a bit mask.
+  // For solids with few vertices these are all.
+  uint64_t RelevantVertices() const { return relevant; }
+
+  // Some inequality of the cell is violated somewhere in the current box.
+  bool HasMultipliers() const { return num_multipliers > 0; }
+
+  // Solves the program with the inner vertices of the mask only. Gives up as
+  // soon as it is clear that the margin is at most give_up. Returns false if
+  // it gave up, or if the solver failed.
+  bool Solve(uint64_t support, bool with_multipliers, double give_up,
+             LeafSolution *solution);
+
+  int64_t NumSolved() const { return num_solved; }
+
+ private:
+  static constexpr int NUM_CORNERS = NUM_VIEW_CORNERS * NUM_ROTATION_CORNERS;
+  static constexpr int NUM_SQUARES = NUM_VIEW_CORNERS * 3;
+  // One for each sign of an inequality.
+  static constexpr int MAX_MULTIPLIERS = 20;
+
+  // The kinds of columns.
+  enum Kind { CORNER, OUTER, SQUARE, CONTACT, SLACK };
+  struct Column {
+    Kind kind = CORNER;
+    // The index of a corner, view, square or multiplier.
+    int index = 0;
+    double reduced_cost = 0.0;
+  };
+
+  enum Outcome { OPTIMAL, GAVE_UP, FAILED };
+
+  void FindRelevant(const std::array<Vec3, NUM_VIEW_CORNERS> &views);
+  void SetMultipliers(const std::array<Vec3, NUM_VIEW_CORNERS> &views);
+  // The column with the least reduced cost.
+  Column FindColumn(Simplex::Phase phase);
+  // Writes the column to `column`, and returns its cost.
+  double MakeColumn(const Column &which);
+  void ReadPoint(Simplex::Phase phase);
+  Outcome RunSimplex(double give_up);
+
+  const int num_vertices = 0;
+  // Divided by the scale.
+  double scale = 1.0;
+  std::vector<Vec3> vertices;
+  // Signed: the inequalities of the cell.
+  std::vector<Vec3> cell_axes, cell_mirrors;
+  const Solid &solid;
+
+  // ---- The box. Coefficients of c_s are given for each coordinate i.
+  template<int N>
+  using Coefficients = std::array<std::array<double, N>, 3>;
+
+  uint64_t relevant = 0;
+  bool contact = false;
+  // The corner with index r * 4 + v is for rotation r and view v.
+  int num_corners = 0;
+  std::array<double, NUM_CORNERS> norm = {};
+  std::vector<Coefficients<NUM_CORNERS>> corner;
+  // v x n for the outer vertices that are corners of the shadow.
+  std::array<int, NUM_VIEW_CORNERS> num_outer = {0, 0, 0, 0};
+  std::array<Coefficients<MAX_VERTICES>, NUM_VIEW_CORNERS> outer;
+  // The same for the vertex s itself.
+  std::vector<std::array<Vec3, NUM_VIEW_CORNERS>> self;
+  std::vector<Coefficients<NUM_SQUARES>> square;
+
+  struct Multiplier {
+    int inequality = 0;
+    // The sign, divided by the scale of the values.
+    double factor = 0.0;
+    std::array<double, NUM_CORNERS> value;
+  };
+  int num_multipliers = 0;
+  std::array<Multiplier, MAX_MULTIPLIERS> multipliers;
+
+  // ---- The current program. The rows are: the sum of the weights of the
+  // corners; three for each vertex of the support but the last one; H_1, H_2,
+  // H_3; the multipliers.
+  Simplex simplex;
+  std::vector<int> support;
+  int num_used_multipliers = 0;
+  int first_h_row = 0;
+  int first_multiplier_row = 0;
+  std::vector<double> column;
+
+  // The prices are a point of the original program:
+  double minus_margin = 0.0;
+  std::vector<Vec3> point_c;
+  std::array<double, NUM_VIEW_CORNERS> point_h = {};
+  // The outer vertices with the maximum, for each view and vertex of the
+  // support.
+  std::array<std::vector<int>, NUM_VIEW_CORNERS> best_outer;
+
+  int64_t num_solved = 0;
+};
+
+#endif

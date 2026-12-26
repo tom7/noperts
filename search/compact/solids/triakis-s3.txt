@@ -1,0 +1,12 @@
+# The triakis tetrahedron, times 40 (proof/TriakisTetrahedron/SolidModel.lean).
+symmetry S3
+multiplier_unit 3
+
+vertex 20 20 20
+vertex 20 -20 -20
+vertex -20 20 -20
+vertex -20 -20 20
+vertex -11 -11 -11
+vertex -11 11 11
+vertex 11 -11 11
+vertex 11 11 -11

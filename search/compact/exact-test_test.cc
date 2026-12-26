@@ -1,0 +1,203 @@
+#include "exact-test.h"
+
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <string>
+#include <vector>
+
+#include "ansi.h"
+#include "arcfour.h"
+#include "base/logging.h"
+#include "base/print.h"
+#include "box.h"
+#include "certificate.h"
+#include "randutil.h"
+#include "solid.h"
+#include "vec3.h"
+
+static Solid Septopert() { return ReadSolid("solids/septopert.txt"); }
+
+// How far the inner solid reaches beyond the outer one, for the directions
+// n x c_s together, divided by the size of the pose; from the definition.
+static double Excess(const Solid &solid, const Witness &witness,
+                     const Vec3 &n, const std::array<double, 4> &quat) {
+  const auto &[t, x, y, z] = quat;
+  const Vec3 u = {x, y, z};
+  std::vector<Contact> contacts = witness.contacts;
+  contacts.push_back({witness.balance, witness.BalanceVector()});
+  double excess = 0.0;
+  for (const Contact &contact : contacts) {
+    const Vec3 d = Cross(n, ToDouble(contact.c));
+    const Vec3 v = ToDouble(solid.vertices[contact.vertex]);
+    const Vec3 image =
+      Add(Add(Scale(v, t * t - Dot(u, u)), Scale(u, 2.0 * Dot(u, v))),
+          Scale(Cross(u, v), 2.0 * t));
+    double support = -1.0e300;
+    for (const Int3 &w : solid.vertices) {
+      support = std::max(support, Dot(d, ToDouble(w)));
+    }
+    excess += Dot(d, image) - (t * t + Dot(u, u)) * support;
+  }
+  return excess;
+}
+
+static double RandIn(ArcFour *rc, const Interval &side) {
+  return (side.lo + RandDouble(rc) * side.Width()) / UNIT;
+}
+
+// All leaves of the certificate pass the test, and poses in their boxes are
+// excluded by the definition.
+static void TestCertificate() {
+  ArcFour rc("exact");
+  const Solid solid = Septopert();
+  int num_wrong_accepted = 0, num = 0;
+  for (const RootTree &root : ReadCertificate("test-certificate.txt")) {
+    BitReader reader(root.tree);
+    ReadTree(solid, RootBox(solid, root.rotation_chart), &reader,
+             [&](const CertificateLeaf &leaf) {
+      if (leaf.type != CertificateLeaf::WITNESS) return;
+      CHECK(Excludes(solid, leaf.box, leaf.witness));
+
+      // A wrong witness, which could still be correct by accident.
+      if (!leaf.witness.contacts.empty()) {
+        Witness wrong = leaf.witness;
+        wrong.contacts[0].c = Scale<int64_t>(wrong.contacts[0].c, -1);
+        if (Excludes(solid, leaf.box, wrong)) num_wrong_accepted++;
+        num++;
+      }
+
+      // With multipliers the pose would have to be in the cell.
+      if (!leaf.witness.multipliers.empty()) return;
+      for (int i = 0; i < 10; i++) {
+        const double p = RandIn(&rc, leaf.box.side[0]);
+        const double q = RandIn(&rc, leaf.box.side[1]);
+        if (q > p) continue;
+        std::array<double, 4> quat = {1.0, RandIn(&rc, leaf.box.side[2]),
+                                      RandIn(&rc, leaf.box.side[3]),
+                                      RandIn(&rc, leaf.box.side[4])};
+        std::swap(quat[0], quat[leaf.box.chart]);
+        CHECK(Excess(solid, leaf.witness, {1.0, p, q}, quat) > 0.0);
+      }
+    });
+  }
+  CHECK(num > 1000);
+  CHECK(num_wrong_accepted < num / 100);
+}
+
+// The largest numbers that are allowed. A solid that is scaled by a power of
+// two must give the same result, if there is no overflow; and the test must
+// agree with floating point.
+static void TestLargeNumbers() {
+  ArcFour rc("large");
+  for (int i = 0; i < 2000; i++) {
+    Solid small, large;
+    for (int s = 0; s < MAX_VERTICES; s++) {
+      Int3 v;
+      for (int64_t &x : v) x = (int64_t)RandTo(&rc, 3) - 1;
+      small.vertices.push_back(v);
+      large.vertices.push_back(Scale(v, MAX_COORDINATE));
+    }
+    Witness witness{.balance = 0};
+    // Mostly the same vector, so that the sums are large.
+    for (int s = 1; s < MAX_VERTICES; s++) {
+      const int64_t sign = RandTo(&rc, 8) == 0 ? -1 : 1;
+      witness.contacts.push_back(
+          {s, {sign * 32767, -sign * 32767, sign * 32767}});
+    }
+
+    Box box{.chart = (int)RandTo(&rc, 4)};
+    for (Interval &side : box.side) {
+      side.lo = RandTo(&rc, 2) == 0 ? -UNIT : UNIT - 2;
+      side.hi = side.lo + 2;
+    }
+    const bool result = Excludes(large, box, witness);
+    CHECK(result == Excludes(small, box, witness));
+    if (result) {
+      const Vec3 n = {1.0, box.side[0].lo / (double)UNIT,
+                      box.side[1].lo / (double)UNIT};
+      std::array<double, 4> quat;
+      for (int j = 0; j < 4; j++) {
+        quat[j] = RotationCorner(box, 0)[j] / (double)UNIT;
+      }
+      CHECK(Excess(large, witness, n, quat) > 0.0);
+    }
+  }
+}
+
+// The leaves of the certificate with the largest numbers: more vertices, and
+// larger coordinates and witnesses. They are still correct.
+static void TestLargeLeaves() {
+  Solid solid = Septopert();
+  static constexpr int64_t FACTOR = 1 << 17;
+  for (Int3 &v : solid.vertices) v = Scale(v, FACTOR);
+  solid.multiplier_unit = FACTOR;
+  solid.vertices.resize(MAX_VERTICES, Int3{0, 0, 0});
+  for (const RootTree &root : ReadCertificate("test-certificate.txt")) {
+    const Solid small = Septopert();
+    BitReader reader(root.tree);
+    ReadTree(small, RootBox(small, root.rotation_chart), &reader,
+             [&](const CertificateLeaf &leaf) {
+      if (leaf.type != CertificateLeaf::WITNESS) return;
+      Witness large = leaf.witness;
+      while (FitsFormat(large)) {
+        for (Contact &contact : large.contacts) {
+          contact.c = Scale<int64_t>(contact.c, 2);
+        }
+        for (int64_t &x : large.multipliers) x *= 2;
+      }
+      for (Contact &contact : large.contacts) {
+        for (int64_t &x : contact.c) x /= 2;
+      }
+      for (int64_t &x : large.multipliers) x /= 2;
+      CHECK(Excludes(solid, leaf.box, large));
+    });
+  }
+}
+
+// With larger outer cubes the test must become stricter.
+static void TestInflate() {
+  Solid solid = Septopert();
+  for (const RootTree &root : ReadCertificate("test-certificate.txt")) {
+    int accepted = 0, still_accepted = 0;
+    BitReader reader(root.tree);
+    ReadTree(solid, RootBox(solid, root.rotation_chart), &reader,
+             [&](const CertificateLeaf &leaf) {
+      if (leaf.type != CertificateLeaf::WITNESS) return;
+      accepted++;
+      Solid larger = solid;
+      larger.inflate = 1;
+      if (Excludes(larger, leaf.box, leaf.witness)) still_accepted++;
+    });
+    CHECK(still_accepted < accepted);
+  }
+}
+
+// At the identity every solid fits.
+static void TestIdentity() {
+  const Solid solid = Septopert();
+  Box box;
+  box.side = {Interval{0, UNIT}, Interval{-UNIT, 0}, Interval{-2, 2},
+              Interval{-2, 2}, Interval{-2, 2}};
+  ArcFour rc("identity");
+  for (int i = 0; i < 1000; i++) {
+    Witness witness{.balance = 6};
+    for (int s = 0; s < 3; s++) {
+      Contact contact{.vertex = (int)RandTo(&rc, 6)};
+      for (int64_t &x : contact.c) x = (int64_t)RandTo(&rc, 21) - 10;
+      witness.contacts.push_back(contact);
+    }
+    CHECK(!Excludes(solid, box, witness));
+  }
+}
+
+int main(int argc, char **argv) {
+  ANSI::Init();
+  TestCertificate();
+  TestLargeNumbers();
+  TestLargeLeaves();
+  TestInflate();
+  TestIdentity();
+  Print("OK\n");
+  return 0;
+}

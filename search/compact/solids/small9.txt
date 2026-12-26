@@ -1,0 +1,18 @@
+# small9: 9 vertices, no symmetry (proof/Small9/SolidModel.lean).
+symmetry none
+
+vertex -47 26 61
+vertex -7 22 -93
+vertex -58 21 -78
+vertex 34 -82 19
+vertex 31 73 -14
+vertex 71 -33 3
+vertex 7 76 60
+vertex 74 25 -4
+vertex -51 -30 13
+
+# In the ball |w| <= 1/176 (small9_near in proof/MinimalityExtra).
+region near
+rot 512 0 0 1
+rot 0 512 0 1
+rot 0 0 512 1

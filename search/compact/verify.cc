@@ -1,0 +1,497 @@
+// Checks a certificate again, from the definitions. This shares no code with
+// the search: it has its own readers and geometry, computes with integers of
+// any size, and compares with square roots exactly. It isn't a part of the
+// proof either; proof/ has that.
+//
+// What it checks: the certificate has a tree for each root box, so the leaves
+// cover all poses of the domain (views (1, p, q), quaternions (t, u)), and
+// each leaf is correct:
+//
+//   witness   Let d_s = n x c_s, where the integer vectors c_s have the sum 0,
+//             M(Q) the matrix of the quaternion, which is |Q|^2 times a
+//             rotation, and
+//               g(n, Q) = sum_s d_s.(M(Q) v_s) - |Q|^2 sum_s max_j d_s.v_j
+//                         - |u|^2 + (multipliers times inequalities).
+//             At a pose where the inner shadow fits into the outer one, in
+//             the cell of the symmetries, g < 0 unless u = 0. The leaf shows
+//             g >= 0 at the corners of the box, and that g is concave in each
+//             variable.
+//   outside   The box has no views of the domain.
+//   handled   The box is in a region of the solid's file.
+
+#include <algorithm>
+#include <array>
+#include <cstdint>
+#include <cstdlib>
+#include <optional>
+#include <set>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include "ansi.h"
+#include "base/logging.h"
+#include "base/print.h"
+#include "bignum/big-overloads.h"
+#include "bignum/big.h"
+#include "threadutil.h"
+#include "util.h"
+
+namespace {
+
+using Vector = std::array<BigInt, 3>;
+using Quaternion = std::array<BigInt, 4>;
+
+// The coordinates of the boxes are integers over this.
+constexpr int ONE = 16384;
+
+struct Region {
+  std::vector<std::vector<int64_t>> view, rot;
+};
+
+struct Problem {
+  std::vector<std::array<int64_t, 3>> vertices;
+  std::vector<Region> regions;
+  int64_t inflate = 0;
+  int64_t multiplier_unit = 1;
+  // Inequalities |a.u| <= |t|, and mirrors with normal m.
+  std::vector<std::array<int64_t, 3>> axes, mirrors;
+  bool symmetric = false;
+  // The views have p, q >= lowest.
+  int lowest = -ONE;
+  int rotation_charts = 4;
+};
+
+struct Leaf {
+  int view_chart = 0;
+  int rotation_chart = 0;
+  std::array<std::pair<int, int>, 5> box;
+  // 5, 6: witness, 7: outside, 8: handled.
+  int kind = 0;
+  int region = 0;
+  std::vector<int64_t> multipliers;
+  // For all vertices.
+  std::vector<std::array<int64_t, 3>> c;
+};
+
+}  // namespace
+
+static BigInt DotProduct(const Vector &a, const Vector &b) {
+  return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+
+static Vector CrossProduct(const Vector &a, const Vector &b) {
+  return {a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2],
+          a[0] * b[1] - a[1] * b[0]};
+}
+
+static Vector ToBig(const std::array<int64_t, 3> &a) {
+  return {BigInt(a[0]), BigInt(a[1]), BigInt(a[2])};
+}
+
+static Problem ReadProblem(const std::string &filename) {
+  Problem problem;
+  const std::vector<std::string> lines = Util::ReadFileToLines(filename);
+  CHECK(!lines.empty()) << "Can't read " << filename;
+  for (const std::string &line : lines) {
+    std::vector<std::string> words;
+    for (const std::string &word : Util::Tokenize(line, ' ')) {
+      if (word.starts_with("#")) break;
+      words.push_back(word);
+    }
+    if (words.empty()) continue;
+
+    if (words[0] == "symmetry") {
+      CHECK(words.size() == 2);
+      if (words[1] == "none") continue;
+      problem.symmetric = true;
+      problem.axes = {{1, 1, 1}};
+      problem.mirrors = {{0, 1, -1}, {-1, 0, 1}, {1, -1, 0}};
+      if (words[1] == "tetrahedral") {
+        for (int i = 0; i < 3; i++) {
+          std::array<int64_t, 3> a = {1, 1, 1};
+          a[i] = -1;
+          problem.axes.push_back(a);
+          std::array<int64_t, 3> m = {1, 1, 1};
+          m[i] = 0;
+          problem.mirrors.push_back(m);
+        }
+        problem.lowest = 0;
+        problem.rotation_charts = 1;
+      } else {
+        CHECK(words[1] == "S3") << line;
+      }
+      continue;
+    }
+
+    std::vector<int64_t> values;
+    if (words[0] != "region") {
+      for (size_t i = 1; i < words.size(); i++) {
+        const std::optional<int64_t> value = Util::ParseInt64Opt(words[i]);
+        CHECK(value.has_value()) << line;
+        values.push_back(value.value());
+      }
+    }
+    if (words[0] == "vertex") {
+      CHECK(values.size() == 3) << line;
+      problem.vertices.push_back({values[0], values[1], values[2]});
+    } else if (words[0] == "inflate") {
+      CHECK(values.size() == 1) << line;
+      problem.inflate = values[0];
+    } else if (words[0] == "multiplier_unit") {
+      CHECK(values.size() == 1 && values[0] > 0) << line;
+      problem.multiplier_unit = values[0];
+    } else if (words[0] == "region") {
+      problem.regions.emplace_back();
+    } else if (words[0] == "view") {
+      CHECK(values.size() == 3 && !problem.regions.empty()) << line;
+      problem.regions.back().view.push_back(values);
+    } else if (words[0] == "rot") {
+      CHECK(values.size() == 4 && !problem.regions.empty()) << line;
+      problem.regions.back().rot.push_back(values);
+    } else {
+      LOG(FATAL) << line;
+    }
+  }
+
+  // The vertices are a symmetric set if the group is not trivial. It is
+  // enough to look at some generators.
+  auto Has = [&](std::array<int64_t, 3> v) {
+    return std::find(problem.vertices.begin(), problem.vertices.end(), v) !=
+      problem.vertices.end();
+  };
+  for (const auto &[x, y, z] : problem.vertices) {
+    if (!problem.symmetric) break;
+    CHECK(Has({y, x, z}) && Has({x, z, y})) << "Not symmetric.";
+    if (problem.lowest == 0) {
+      CHECK(Has({x, -y, -z})) << "Not tetrahedral.";
+    }
+  }
+  return problem;
+}
+
+namespace {
+// Reads a tree, starting with the last hexadecimal digit.
+class TreeReader {
+ public:
+  TreeReader(const Problem &problem, const std::string &hex,
+             std::vector<Leaf> *leaves) :
+    problem(problem), hex(hex), leaves(leaves) {
+    CHECK(hex.starts_with("0x"));
+    num_digits = 4 * ((int64_t)hex.size() - 2);
+  }
+
+  void Read(const Leaf &node) {
+    const int kind = (int)Number(3);
+    if (kind < 5) {
+      const auto &[lo, hi] = node.box[kind];
+      CHECK(hi - lo >= 2) << "A box is too small to be split.";
+      Leaf half = node;
+      half.box[kind] = {lo, (lo + hi) / 2};
+      Read(half);
+      half.box[kind] = {(lo + hi) / 2, hi};
+      Read(half);
+      return;
+    }
+
+    Leaf leaf = node;
+    leaf.kind = kind;
+    if (kind == 7) {
+      if (Number(1) == 1) {
+        leaf.kind = 8;
+        leaf.region = (int)Number(12);
+      }
+
+    } else {
+      if (kind == 6) {
+        const int width = (int)Number(4) + 1;
+        const size_t num = problem.axes.size() + problem.mirrors.size();
+        for (size_t i = 0; i < num; i++) {
+          leaf.multipliers.push_back(Signed(width));
+        }
+        // This is for a bound that isn't needed here.
+        Number(4);
+      }
+      const int num = (int)problem.vertices.size();
+      std::vector<bool> used;
+      for (int s = 0; s < num; s++) used.push_back(Number(1) == 1);
+      int index_width = 0;
+      while ((1 << index_width) < num) index_width++;
+      const int last = (int)Number(index_width);
+      CHECK(last < num);
+      const int width = (int)Number(4) + 1;
+      leaf.c.assign(num, {0, 0, 0});
+      for (int s = 0; s < num; s++) {
+        if (!used[s]) continue;
+        for (int i = 0; i < 3; i++) {
+          const int64_t x = Signed(width);
+          leaf.c[s][i] += x;
+          leaf.c[last][i] -= x;
+        }
+      }
+    }
+    leaves->push_back(leaf);
+  }
+
+  bool AtEnd() const { return position >= num_digits - 3; }
+
+ private:
+  int64_t Number(int width) {
+    int64_t value = 0;
+    for (int i = 0; i < width; i++) {
+      // The leading zeros of the number aren't in the file.
+      if (position < num_digits) {
+        const char c = hex[hex.size() - 1 - position / 4];
+        const int digit = c <= '9' ? c - '0' : c - 'a' + 10;
+        CHECK(digit >= 0 && digit < 16);
+        value |= (int64_t)(digit >> (position % 4) & 1) << i;
+      }
+      position++;
+    }
+    return value;
+  }
+
+  int64_t Signed(int width) {
+    return Number(width) - ((int64_t)1 << (width - 1));
+  }
+
+  const Problem &problem;
+  const std::string &hex;
+  std::vector<Leaf> *leaves;
+  int64_t num_digits = 0;
+  int64_t position = 0;
+};
+}  // namespace
+
+// The corners of the set of views: the rectangle, and only q <= p if the
+// solid is symmetric.
+static std::vector<std::pair<int, int>> ViewPolygon(const Problem &problem,
+                                                    const Leaf &leaf) {
+  const auto &[p0, p1] = leaf.box[0];
+  const auto &[q0, q1] = leaf.box[1];
+  std::vector<std::pair<int, int>> corners;
+  for (int p : {p0, p1}) {
+    for (int q : {q0, q1}) {
+      if (!problem.symmetric || q <= p) corners.emplace_back(p, q);
+    }
+    // The line p = q crosses the edge.
+    if (problem.symmetric && q0 < p && p < q1) corners.emplace_back(p, p);
+  }
+  for (int q : {q0, q1}) {
+    if (problem.symmetric && p0 < q && q < p1) corners.emplace_back(q, q);
+  }
+  return corners;
+}
+
+static std::vector<Quaternion> RotationCorners(const Leaf &leaf) {
+  std::vector<Quaternion> corners;
+  for (int x : {leaf.box[2].first, leaf.box[2].second}) {
+    for (int y : {leaf.box[3].first, leaf.box[3].second}) {
+      for (int z : {leaf.box[4].first, leaf.box[4].second}) {
+        const BigInt one(ONE), bx(x), by(y), bz(z);
+        switch (leaf.rotation_chart) {
+        case 0: corners.push_back({one, bx, by, bz}); break;
+        case 1: corners.push_back({bx, one, by, bz}); break;
+        case 2: corners.push_back({by, bx, one, bz}); break;
+        case 3: corners.push_back({bz, bx, by, one}); break;
+        default: LOG(FATAL) << "Bad chart";
+        }
+      }
+    }
+  }
+  return corners;
+}
+
+static Vector Rotate(const Quaternion &quat, const Vector &v) {
+  const auto &[t, x, y, z] = quat;
+  const BigInt two(2);
+  const std::array<Vector, 3> rows = {
+    Vector{t * t + x * x - y * y - z * z, two * (x * y - t * z),
+           two * (x * z + t * y)},
+    Vector{two * (x * y + t * z), t * t - x * x + y * y - z * z,
+           two * (y * z - t * x)},
+    Vector{two * (x * z - t * y), two * (y * z + t * x),
+           t * t - x * x - y * y + z * z}};
+  return {DotProduct(rows[0], v), DotProduct(rows[1], v),
+          DotProduct(rows[2], v)};
+}
+
+// a - b sqrt(c) >= 0, where b and c aren't negative.
+static bool AtLeastRoot(const BigInt &a, const BigInt &b, const BigInt &c) {
+  return a >= 0 && a * a >= b * b * c;
+}
+
+static bool CorrectWitness(const Problem &problem,
+                           const std::vector<Vector> &vertices,
+                           const Leaf &leaf) {
+  const int num = (int)vertices.size();
+  const std::vector<Quaternion> corners = RotationCorners(leaf);
+  for (const auto &[p, q] : ViewPolygon(problem, leaf)) {
+    const Vector n = {BigInt(ONE), BigInt(p), BigInt(q)};
+    std::vector<Vector> directions;
+    BigInt outer(0);
+    for (int s = 0; s < num; s++) {
+      directions.push_back(CrossProduct(n, ToBig(leaf.c[s])));
+      const Vector &d = directions.back();
+      BigInt farthest = DotProduct(d, vertices[0]);
+      for (const Vector &v : vertices) {
+        BigInt reach = DotProduct(d, v);
+        if (reach > farthest) farthest = std::move(reach);
+      }
+      outer = outer + farthest + BigInt(problem.inflate) *
+        (BigInt::Abs(d[0]) + BigInt::Abs(d[1]) + BigInt::Abs(d[2]));
+    }
+
+    // Without the multipliers.
+    auto Form = [&](const Quaternion &quat) {
+      const auto &[t, x, y, z] = quat;
+      const BigInt uu = x * x + y * y + z * z;
+      BigInt value = BigInt(0) - (t * t + uu) * outer - uu;
+      for (int s = 0; s < num; s++) {
+        if (leaf.c[s] == std::array<int64_t, 3>{0, 0, 0}) continue;
+        value = value + DotProduct(directions[s], Rotate(quat, vertices[s]));
+      }
+      return value;
+    };
+
+    // It is a quadratic form in the quaternion, so these are its coefficients
+    // for the squares.
+    const BigInt zero(0), one(1);
+    if (Form({zero, one, zero, zero}) > 0 ||
+        Form({zero, zero, one, zero}) > 0 ||
+        Form({zero, zero, zero, one}) > 0) {
+      return false;
+    }
+
+    for (const Quaternion &quat : corners) {
+      const Vector u = {quat[1], quat[2], quat[3]};
+      const BigInt t_size = BigInt::Abs(quat[0]);
+      BigInt value = Form(quat);
+      // The number of times that sqrt(2) |n| |t| is subtracted.
+      BigInt roots(0);
+      for (size_t i = 0; i < leaf.multipliers.size(); i++) {
+        // The value has the unit ONE^3.
+        const BigInt weight =
+          BigInt(leaf.multipliers[i]) * BigInt(problem.multiplier_unit);
+        if (i < problem.axes.size()) {
+          const Vector a = ToBig(problem.axes[i]);
+          value = value + BigInt(ONE) * BigInt(ONE) *
+            (weight * DotProduct(a, u) - BigInt::Abs(weight) * t_size);
+        } else {
+          const Vector m = ToBig(problem.mirrors[i - problem.axes.size()]);
+          value = value + BigInt(ONE) * weight *
+            (quat[0] * DotProduct(n, m) + DotProduct(u, CrossProduct(m, n)));
+          roots = roots + BigInt::Abs(weight) * t_size * BigInt(ONE);
+        }
+      }
+      if (!AtLeastRoot(value, roots, BigInt(2) * DotProduct(n, n))) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+static bool InRegion(const Problem &problem, const Leaf &leaf) {
+  if (leaf.region >= (int)problem.regions.size()) return false;
+  if (leaf.rotation_chart != 0) return false;
+  const Region &region = problem.regions[leaf.region];
+  if (!problem.symmetric && !region.view.empty()) return false;
+  for (const auto &[p, q] : ViewPolygon(problem, leaf)) {
+    for (const std::vector<int64_t> &a : region.view) {
+      if (a[0] * ONE + a[1] * p + a[2] * q < 0) return false;
+    }
+  }
+  for (const Quaternion &quat : RotationCorners(leaf)) {
+    for (const std::vector<int64_t> &a : region.rot) {
+      // The coordinates are shifted in the other charts of the view.
+      BigInt value(0);
+      for (int i = 0; i < 3; i++) {
+        value = value + BigInt(a[(i + leaf.view_chart) % 3]) * quat[1 + i];
+      }
+      if (BigInt::Abs(value) > BigInt(a[3]) * BigInt(ONE)) return false;
+    }
+  }
+  return true;
+}
+
+static bool Correct(const Problem &problem,
+                    const std::vector<std::vector<Vector>> &vertices,
+                    const Leaf &leaf) {
+  switch (leaf.kind) {
+  case 5:
+  case 6:
+    return CorrectWitness(problem, vertices[leaf.view_chart], leaf);
+  case 7:
+    // The views with p = q in the box are also in the box above the diagonal,
+    // or at its right.
+    return problem.symmetric && leaf.box[0].second <= leaf.box[1].first &&
+      leaf.box[1].first < ONE;
+  case 8:
+    return InRegion(problem, leaf);
+  default:
+    return false;
+  }
+}
+
+int main(int argc, char **argv) {
+  ANSI::Init();
+  CHECK(argc == 3 || argc == 4)
+    << "Usage: ./verify.exe solids/NAME.txt CERTIFICATE [THREADS]";
+  const Problem problem = ReadProblem(argv[1]);
+  const int threads = argc > 3 ? atoi(argv[3]) : 8;
+
+  // If the largest coordinate of the view isn't the first one, the
+  // coordinates are shifted.
+  const int num_view_charts = problem.symmetric ? 1 : 3;
+  std::vector<std::vector<Vector>> vertices(num_view_charts);
+  for (int chart = 0; chart < num_view_charts; chart++) {
+    for (const std::array<int64_t, 3> &v : problem.vertices) {
+      vertices[chart].push_back(
+          ToBig({v[chart], v[(chart + 1) % 3], v[(chart + 2) % 3]}));
+    }
+  }
+
+  std::set<std::pair<int, int>> missing;
+  for (int v = 0; v < num_view_charts; v++) {
+    for (int r = 0; r < problem.rotation_charts; r++) missing.emplace(v, r);
+  }
+
+  std::vector<Leaf> leaves;
+  for (const std::string &line :
+         Util::NormalizeLines(Util::ReadFileToLines(argv[2]))) {
+    const std::vector<std::string> words = Util::Tokenize(line, ' ');
+    CHECK(words.size() == 3) << "Bad line in " << argv[2];
+    Leaf root{.view_chart = atoi(words[0].c_str()),
+              .rotation_chart = atoi(words[1].c_str())};
+    CHECK(missing.erase({root.view_chart, root.rotation_chart}) == 1)
+      << "Unexpected root box.";
+    const std::pair<int, int> views = {problem.lowest, ONE};
+    const std::pair<int, int> all = {-ONE, ONE};
+    root.box = {views, views, all, all, all};
+    TreeReader reader(problem, words[2], &leaves);
+    reader.Read(root);
+    CHECK(reader.AtEnd()) << "There are digits after the tree.";
+  }
+  CHECK(missing.empty()) << missing.size() << " root boxes are missing.";
+
+  std::vector<char> correct(leaves.size(), 0);
+  ParallelComp(leaves.size(), [&](int64_t i) {
+    correct[i] = Correct(problem, vertices, leaves[i]) ? 1 : 0;
+  }, threads);
+
+  std::array<int64_t, 9> kinds = {};
+  int64_t wrong = 0;
+  for (size_t i = 0; i < leaves.size(); i++) {
+    kinds[leaves[i].kind]++;
+    if (correct[i] == 0) wrong++;
+  }
+  Print("{} witnesses, {} with multipliers, {} outside, {} handled\n",
+        kinds[5], kinds[6], kinds[7], kinds[8]);
+  if (wrong > 0) {
+    Print(ARED("{} leaves are wrong or open") "\n", wrong);
+    return 1;
+  }
+  Print(AGREEN("OK") "\n");
+  return 0;
+}

@@ -1,0 +1,23 @@
+# small14: 14 vertices, no symmetry (proof/Small14/SolidModel.lean).
+symmetry none
+
+vertex -14 49 -83
+vertex 36 -84 0
+vertex 39 47 68
+vertex -55 -5 25
+vertex 70 15 -52
+vertex 65 70 30
+vertex 8 1 -86
+vertex -7 -39 -65
+vertex 2 77 38
+vertex -14 10 64
+vertex 73 -2 16
+vertex -81 25 -53
+vertex 4 -99 16
+vertex 67 -19 -72
+
+# In the ball |w| <= 1/64 (small14_near in proof/MinimalityExtra).
+region near
+rot 128 0 0 1
+rot 0 128 0 1
+rot 0 0 128 1
