@@ -4,7 +4,7 @@ public import Compact.Similar
 public import Compact.Cube
 public import CompactSnubCube.Solid
 public import CompactSnubCube.Tie
-public import SnubCube.Statement
+public import SnubCube.Definition
 
 @[expose] public section
 
