@@ -138,6 +138,11 @@ globs = ["CompactPentagonalHexecontahedron.+"]
 name = "CompactSnubCube"
 globs = ["CompactSnubCube.+"]
 
+# Optional, and not in the default targets: a compact kernel-checked proof that the deltoidal hexecontahedron is a nopert. The certificates are made by search/compact.
+[[lean_lib]]
+name = "CompactDeltoidalHexecontahedron"
+globs = ["CompactDeltoidalHexecontahedron.+"]
+
 # Optional, and not in the default targets: a compact kernel-checked proof that #231 is a nopert. The certificate is made by search/compact.
 [[lean_lib]]
 name = "CompactNopert231"
