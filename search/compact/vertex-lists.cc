@@ -9,7 +9,8 @@
 //   W_j = sum_i m_i C_i + d C_j,        j = 0, ..., k - 1.
 //
 // If b_j (d + sum_i m_i) > m_j sum_i b_i for each j, then V is a combination
-// of the W_j with positive weights. So m has to be nearly proportional to b.
+// of the W_j with positive weights. (With < instead if d + sum_i m_i < 0.) So m
+// has to be nearly proportional to b.
 // It isn't possible with fewer than k lists. The numbers b, m and d are
 // constants below. The program computes the C_i, with exact arithmetic, and
 // checks that they are integers. It doesn't check the inequalities; that is a
