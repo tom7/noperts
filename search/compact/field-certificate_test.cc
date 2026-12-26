@@ -27,6 +27,8 @@ basis 0, 0, 1
 view 1, p, q
 quaternion 1, a, 0, theta
 mirror 3: 1, -theta, 0
+view_factor 3
+quaternion_factor 5 view
 parameters p, q; a
 chart first
 p = x0*x1
@@ -72,6 +74,8 @@ static void TestRoundTrip() {
   CHECK(copy.vertices.size() == 3);
   CHECK(copy.vertices[1][1] == Reduce(field, charts.vertices[1][1]));
   CHECK(copy.basis == charts.basis);
+  CHECK(copy.lean_form.view_factor == 3);
+  CHECK(copy.lean_form == charts.lean_form);
   CHECK(copy.charts.size() == 2);
   for (int i = 0; i < 2; i++) {
     const FieldChart &a = charts.charts[i], &b = copy.charts[i];

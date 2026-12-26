@@ -19,5 +19,5 @@ cert=work/snub-cube.cert
 charts=charts/snub-cube
 ./field-charts.exe -threads "$threads" -o $charts.cert $charts.field
 ./field-verify.exe $charts.cert "$threads"
-./field-lean.exe CompactSnubCube.Tie $charts.cert \
+./field-lean.exe CompactSnubCube.Tie chart $charts.cert \
   > ../../proof/CompactSnubCube/Charts.lean

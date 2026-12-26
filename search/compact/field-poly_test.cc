@@ -53,6 +53,24 @@ static void TestReduce() {
   CHECK(Reduce(field, theta * theta - theta - one).IsZero());
 }
 
+static void TestParts() {
+  const Field field = Golden();
+  const FieldPoly theta = FieldPoly::Theta();
+  const FieldPoly p = theta * theta * X(1) + FieldPoly(3) * X(2);
+  const std::vector<Poly> parts = Parts(field, p);
+  CHECK(parts.size() == 2);
+  const std::array<double, NUM_VARIABLES> x = {2.0, 5.0, 7.0, 1.0, 1.0};
+  CHECK(parts[0].Eval(x) == 26.0);
+  CHECK(parts[1].Eval(x) == 5.0);
+}
+
+static void TestDenominator() {
+  const FieldPoly theta = FieldPoly::Theta();
+  CHECK(CommonDenominator(FieldPoly()) == 1);
+  CHECK(CommonDenominator(FieldPoly(Ratio(1, 6)) * X(0) +
+                          FieldPoly(Ratio(3, 4)) * theta) == 12);
+}
+
 static void TestSigns() {
   const Field field = Golden();
   const FieldPoly theta = FieldPoly::Theta();
@@ -99,6 +117,8 @@ int main(int argc, char **argv) {
 
   TestArithmetic();
   TestReduce();
+  TestParts();
+  TestDenominator();
   TestSigns();
   TestTheta();
 

@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
+#include <set>
 #include <vector>
 
 #include "base/logging.h"
@@ -13,6 +14,8 @@
 
 // Coefficients below this count as 0.
 static constexpr double TINY = 1e-9;
+// A sum below this fraction of its terms counts as 0.
+static constexpr double CANCELLED = 1e-12;
 static constexpr double DUAL_TOLERANCE = 1e-6;
 static constexpr int MAX_REDUCTIONS = 40;
 
@@ -27,6 +30,34 @@ double MaxAbs(const std::vector<double> &row) {
 bool IsZeroRow(const RatRow &row) {
   for (const BigRat &x : row) {
     if (!BigRat::IsZero(x)) return false;
+  }
+  return true;
+}
+
+static FloatRow ToFloat(const RatRow &exact) {
+  FloatRow row;
+  for (const BigRat &x : exact) row.push_back(x.ToDouble());
+  return row;
+}
+
+// The row must not be 0.
+static FloatRow Normalized(FloatRow row) {
+  const double largest = MaxAbs(row);
+  for (double &x : row) x /= largest;
+  return row;
+}
+
+// Whether all rows are multiples of the first one.
+static bool AreParallel(const std::vector<FloatRow> &rows) {
+  auto Product = [](const FloatRow &x, const FloatRow &y) {
+    double sum = 0.0;
+    for (size_t j = 0; j < x.size(); j++) sum += x[j] * y[j];
+    return sum;
+  };
+  for (const FloatRow &row : rows) {
+    const double xy = Product(rows[0], row);
+    const double xxyy = Product(rows[0], rows[0]) * Product(row, row);
+    if (xy * xy < (1.0 - TINY) * xxyy) return false;
   }
   return true;
 }
@@ -81,24 +112,41 @@ struct FloatSpan {
 }  // namespace
 
 bool FindEqualities(ExactProgram *program, MaxMargin *solver,
-                    int64_t *num_programs, std::vector<double> *z) {
-  const int num_rows = (int)program->inequalities.size();
+                    int64_t *num_programs, std::vector<double> *z,
+                    std::set<std::set<int>> *irrational) {
   const int num_bounds = program->num_z - program->num_free;
 
-  // With numbers of similar size.
+  // With numbers of similar size. `parts` has the equations that hold if the
+  // inequality is an equality.
   std::vector<FloatRow> rows;
+  std::vector<std::vector<FloatRow>> parts;
   for (const RatRow &exact : program->inequalities) {
-    FloatRow row;
-    for (const BigRat &x : exact) row.push_back(x.ToDouble());
-    const double largest = MaxAbs(row);
-    for (double &x : row) x /= largest;
-    rows.push_back(row);
+    rows.push_back(Normalized(ToFloat(exact)));
+    parts.push_back({rows.back()});
   }
+  for (const std::vector<RatRow> &exact : program->field_inequalities) {
+    std::vector<FloatRow> &part = parts.emplace_back();
+    FloatRow sum(program->num_z, 0.0), size(program->num_z, 0.0);
+    double power = 1.0;
+    for (const RatRow &row : exact) {
+      const FloatRow x = ToFloat(row);
+      for (int j = 0; j < program->num_z; j++) {
+        sum[j] += power * x[j];
+        size[j] += std::abs(power * x[j]);
+      }
+      if (!IsZeroRow(row)) part.push_back(Normalized(x));
+      power *= program->theta;
+    }
+    // Without the errors from cancellation.
+    for (int j = 0; j < program->num_z; j++) {
+      if (std::abs(sum[j]) < CANCELLED * size[j]) sum[j] = 0.0;
+    }
+    rows.push_back(Normalized(sum));
+  }
+  const int num_rows = (int)rows.size();
   std::vector<FloatRow> balance;
   for (const RatRow &exact : program->equalities) {
-    FloatRow row;
-    for (const BigRat &x : exact) row.push_back(x.ToDouble());
-    balance.push_back(row);
+    balance.push_back(Normalized(ToFloat(exact)));
   }
   auto UnitRow = [&](int bound) {
     FloatRow row(program->num_z, 0.0);
@@ -113,7 +161,8 @@ bool FindEqualities(ExactProgram *program, MaxMargin *solver,
     FloatSpan span;
     for (const FloatRow &row : balance) span.Add(row);
     for (int r = 0; r < num_rows; r++) {
-      if (is_equality[r]) span.Add(rows[r]);
+      if (!is_equality[r]) continue;
+      for (const FloatRow &row : parts[r]) span.Add(row);
     }
     for (int g = 0; g < num_bounds; g++) {
       if (is_zero[g]) span.Add(UnitRow(g));
@@ -156,6 +205,15 @@ bool FindEqualities(ExactProgram *program, MaxMargin *solver,
       if (solution.dual[i] > DUAL_TOLERANCE) {
         is_equality[ids[i]] = true;
         progress = true;
+        if (irrational != nullptr && !AreParallel(parts[ids[i]])) {
+          std::set<int> variables;
+          for (const FloatRow &row : parts[ids[i]]) {
+            for (int j = 0; j < program->num_free; j++) {
+              if (row[j] != 0.0) variables.insert(j);
+            }
+          }
+          irrational->insert(variables);
+        }
       }
     }
     for (int g = 0; g < num_bounds; g++) {
@@ -168,9 +226,15 @@ bool FindEqualities(ExactProgram *program, MaxMargin *solver,
   }
   if (!done) return false;
 
+  const int num_rational = (int)program->inequalities.size();
   for (int r = 0; r < num_rows; r++) {
-    if (is_equality[r]) {
+    if (!is_equality[r]) continue;
+    if (r < num_rational) {
       program->equalities.push_back(program->inequalities[r]);
+      continue;
+    }
+    for (const RatRow &row : program->field_inequalities[r - num_rational]) {
+      if (!IsZeroRow(row)) program->equalities.push_back(row);
     }
   }
   for (int g = 0; g < num_bounds; g++) {

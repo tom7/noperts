@@ -7,9 +7,10 @@
 #include "field-pack.h"
 
 int main(int argc, char **argv) {
-  CHECK(argc == 3) <<
-    "Usage: ./field-lean.exe MODULE CERTIFICATE\n"
-    "For example, MODULE is CompactSnubCube.Tie.";
-  Print("{}", FieldChartsForLean(argv[1], ReadFieldCertificate(argv[2])));
+  CHECK(argc == 4) <<
+    "Usage: ./field-lean.exe MODULE FUNCTION CERTIFICATE\n"
+    "For example, MODULE is CompactSnubCube.Tie and FUNCTION is chart.";
+  Print("{}", FieldChartsForLean(argv[1], argv[2],
+                                 ReadFieldCertificate(argv[3])));
   return 0;
 }

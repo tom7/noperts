@@ -98,6 +98,53 @@ static void TestRegionRows() {
   CHECK(HandledRegion(solid, box) == -1);
 }
 
+static void TestGoldenRegions() {
+  // b1 = (1, 0, 0), b2 = (0, 1, 0), b3 = (0, 0, phi), e2 = (0, -phi, 0) and
+  // e3 = (0, 0, 1).
+  const std::string frame =
+    "golden_frame 2 0 0 0 0 0  0 0 2 0 0 0  0 0 0 0 0 2  "
+    "0 0 0 -2 0 0  0 0 0 0 2 0\n";
+  const std::string solid_text =
+    "symmetry data\n"
+    "vertex 1 0 0\nvertex 0 1 0\nvertex 0 0 1\nvertex -1 -1 -1\n";
+  const Solid cap = ParseSolid(
+      solid_text + "region cap\n" + frame + "cap 1/4 1/2 1\n");
+  // p <= 1/4, q <= phi / 4 (0.4045), |w0| <= 1/16, |w1| <= phi / 8 (0.2023),
+  // |w2| <= 1/8.
+  const Box inside{.side = {Interval{0, UNIT / 4}, Interval{0, 6627},
+                            Interval{-UNIT / 16, UNIT / 16},
+                            Interval{-3313, 3313},
+                            Interval{-UNIT / 8, UNIT / 8}}};
+  CHECK(HandledRegion(cap, inside) == 0);
+  for (int axis = 0; axis < NUM_AXES; axis++) {
+    Box box = inside;
+    box.side[axis].hi++;
+    CHECK(HandledRegion(cap, box) == -1) << axis;
+  }
+
+  // N = 1, W1 = p, W2 = q / phi, T = (0, -q, p), and for p = 1/4 and q = 0:
+  // D = (1 + w2 / 4, w0 - w1 / 4, w1 + w0 / 4, w2 - 1/4).
+  const Solid tube = ParseSolid(
+      solid_text + "region tube\n" + frame + "tube 1/4 1 1/2 1\n");
+  const int quarter = UNIT / 4, small = UNIT / 32;
+  Box box{.side = {Interval{quarter - 1, quarter}, Interval{0, 1},
+                   Interval{-small, small}, Interval{-small, small},
+                   Interval{quarter - small, quarter + small}}};
+  CHECK(HandledRegion(tube, box) == 0);
+  box.side[0] = {quarter, quarter + 1};
+  CHECK(HandledRegion(tube, box) == -1);
+  box.side[0] = {0, quarter};
+  CHECK(HandledRegion(tube, box) == -1);
+  box.side[0] = {quarter - 1, quarter};
+  box.side[2].hi = UNIT / 8;
+  CHECK(HandledRegion(tube, box) == -1);
+  box.side[2].hi = small;
+  box.side[4].hi = UNIT / 2;
+  CHECK(HandledRegion(tube, box) == -1);
+  box.side[4] = {-quarter, -quarter};
+  CHECK(HandledRegion(tube, box) == -1);
+}
+
 static void TestViewChart() {
   const Solid solid = ParseSolid(EXAMPLE);
   const Solid shifted = ViewChart(solid, 1);
@@ -188,6 +235,7 @@ int main(int argc, char **argv) {
   TestParse();
   TestLargeCoordinates();
   TestRegionRows();
+  TestGoldenRegions();
   TestViewChart();
   TestBoxes();
   TestCube();

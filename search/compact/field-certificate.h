@@ -10,6 +10,8 @@
 //   corner W0 W1 ...      D lines (see field-poly.h)
 //   vertex X Y Z          elements
 //   basis X Y Z           three lines
+//   factors V Q S         only for Lean: FieldLeanForm in field-chart.h, with
+//                         0 or 1 for S
 //
 //   chart NAME            begins a chart (see field-chart.h)
 //   view I P              polynomials, for I = 0, 1, 2

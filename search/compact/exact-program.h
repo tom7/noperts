@@ -10,6 +10,7 @@
 #define _COMPACT_EXACT_PROGRAM_H
 
 #include <cstdint>
+#include <set>
 #include <vector>
 
 #include "bignum/big.h"
@@ -29,6 +30,11 @@ struct ExactProgram {
   int num_free = 0;
   int num_z = 0;
   std::vector<RatRow> inequalities;
+  // Inequalities with coefficients in a number field: the sum of
+  // theta^k row[k].z isn't negative. If it is 0 for rational z, then all
+  // row[k].z are 0.
+  std::vector<std::vector<RatRow>> field_inequalities;
+  double theta = 0.0;
   std::vector<RatRow> equalities;
   std::vector<double> norm;
 
@@ -53,8 +59,13 @@ struct SolvedEqualities {
 // and moves them (also z_i >= 0). Then all the others can be strict, and
 // `z` is a solution for which they are, by a margin. Returns false if the
 // solver failed, or if there is no solution.
+//
+// An equality over the number field can be more than one equation for rational
+// z. This adds the set of its free variables to `irrational`, if that isn't
+// null. When there is no solution, it can help to leave out some of these.
 bool FindEqualities(ExactProgram *program, MaxMargin *solver,
-                    int64_t *num_programs, std::vector<double> *z);
+                    int64_t *num_programs, std::vector<double> *z,
+                    std::set<std::set<int>> *irrational = nullptr);
 
 // Decides whether all inequalities hold for some z. They are multiplied by
 // positive numbers first, so that they have small integers.

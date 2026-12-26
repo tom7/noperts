@@ -1,0 +1,355 @@
+# The deltoidal hexecontahedron near the view b1 and the rotation 1, where the
+# ties of deltoidal-hexecontahedron-tube.field begin.
+include deltoidal-hexecontahedron.field
+
+# The view b1 + w1 b2 + w2 b3. The basis here is twice b1, b2, b3.
+basis 17 - 9*theta, 12 - 7*theta, 12*theta - 19
+basis 0, 20*theta - 28, 8*theta - 20
+basis 9*theta - 17, 8 - theta, 8*theta - 9
+view (17 - 9*theta + w2*(9*theta - 17))/2,
+  (12 - 7*theta + w1*(20*theta - 28) + w2*(8 - theta))/2,
+  (12*theta - 19 + w1*(8*theta - 20) + w2*(8*theta - 9))/2
+view_factor 2
+quaternion 1, a1*(17 - 9*theta)/2 - a3,
+  a1*(12 - 7*theta)/2 - a2*theta + a3*(1 + theta),
+  a1*(12*theta - 19)/2 + a2*(1 + theta) + a3*theta
+quaternion_factor 2
+
+# In the tube: the three coordinates of (1, a) (1, -t) are small. Lean has these
+# polynomials with the same factors.
+D0 = 1 + (3 + 4*theta)*w2*a2 + (4 + 4*theta)*w1*a3
+D1 = 11*a1 + (24 + 38*theta)*(w1*a2 - w2*a3)
+D2 = a2 - w2 + (14*theta - 24)*w1*a1
+D3 = 2*a3 - 2*w1 + (17 - 9*theta)*w2*a1
+region tube: v0*(3*w1 - 8*w2),
+  v0^3*r0*(176*w1^2*D0 - D1), v0^3*r0*(176*w1^2*D0 + D1),
+  v0^2*r0*(5*w1*D0 - 16*D2), v0^2*r0*(5*w1*D0 + 16*D2),
+  v0^2*r0*(5*w1*D0 - 8*D3), v0^2*r0*(5*w1*D0 + 8*D3)
+
+# The largest coordinate of the view is x0 / 16, and the rotation is smaller:
+# x2 is its size.
+chart cap_id_p2_p1
+w1 = s
+w2 = s*x1
+a1 = 12*s^2*x2
+a2 = 3/2*s*x2*x3
+a3 = 3/2*s*x2*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_p2_m1
+w1 = s
+w2 = s*x1
+a1 = -12*s^2*x2
+a2 = 3/2*s*x2*x3
+a3 = 3/2*s*x2*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_p2_p2
+w1 = s
+w2 = s*x1
+a1 = 12*s^2*x2*x3
+a2 = 3/2*s*x2
+a3 = 3/2*s*x2*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_p2_m2
+w1 = s
+w2 = s*x1
+a1 = 12*s^2*x2*x3
+a2 = -3/2*s*x2
+a3 = 3/2*s*x2*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_p2_p3
+w1 = s
+w2 = s*x1
+a1 = 12*s^2*x2*x3
+a2 = 3/2*s*x2*x4
+a3 = 3/2*s*x2
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+use tube
+
+chart cap_id_p2_m3
+w1 = s
+w2 = s*x1
+a1 = 12*s^2*x2*x3
+a2 = 3/2*s*x2*x4
+a3 = -3/2*s*x2
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_m2_p1
+w1 = -s
+w2 = s*x1
+a1 = 12*s^2*x2
+a2 = 3/2*s*x2*x3
+a3 = 3/2*s*x2*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_m2_m1
+w1 = -s
+w2 = s*x1
+a1 = -12*s^2*x2
+a2 = 3/2*s*x2*x3
+a3 = 3/2*s*x2*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_m2_p2
+w1 = -s
+w2 = s*x1
+a1 = 12*s^2*x2*x3
+a2 = 3/2*s*x2
+a3 = 3/2*s*x2*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_m2_m2
+w1 = -s
+w2 = s*x1
+a1 = 12*s^2*x2*x3
+a2 = -3/2*s*x2
+a3 = 3/2*s*x2*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_m2_p3
+w1 = -s
+w2 = s*x1
+a1 = 12*s^2*x2*x3
+a2 = 3/2*s*x2*x4
+a3 = 3/2*s*x2
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_m2_m3
+w1 = -s
+w2 = s*x1
+a1 = 12*s^2*x2*x3
+a2 = 3/2*s*x2*x4
+a3 = -3/2*s*x2
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_p3_p1
+w1 = s*x1
+w2 = s
+a1 = 12*s^2*x2
+a2 = 3/2*s*x2*x3
+a3 = 3/2*s*x2*x4
+root 0 5/16, -1 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_p3_m1
+w1 = s*x1
+w2 = s
+a1 = -12*s^2*x2
+a2 = 3/2*s*x2*x3
+a3 = 3/2*s*x2*x4
+root 0 5/16, -1 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_p3_p2
+w1 = s*x1
+w2 = s
+a1 = 12*s^2*x2*x3
+a2 = 3/2*s*x2
+a3 = 3/2*s*x2*x4
+root 0 5/16, -1 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_p3_m2
+w1 = s*x1
+w2 = s
+a1 = 12*s^2*x2*x3
+a2 = -3/2*s*x2
+a3 = 3/2*s*x2*x4
+root 0 5/16, -1 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_p3_p3
+w1 = s*x1
+w2 = s
+a1 = 12*s^2*x2*x3
+a2 = 3/2*s*x2*x4
+a3 = 3/2*s*x2
+root 0 5/16, -1 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart cap_id_p3_m3
+w1 = s*x1
+w2 = s
+a1 = 12*s^2*x2*x3
+a2 = 3/2*s*x2*x4
+a3 = -3/2*s*x2
+root 0 5/16, -1 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+# The rotation is larger, and x2 is the size of the view.
+chart cap_far_A_p1
+w1 = s*x2
+w2 = s*x2*x1
+a1 = 12*s^2
+a2 = 3/2*s*x3
+a3 = 3/2*s*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_A_m1
+w1 = s*x2
+w2 = s*x2*x1
+a1 = -12*s^2
+a2 = 3/2*s*x3
+a3 = 3/2*s*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_A_p2
+w1 = s*x2
+w2 = s*x2*x1
+a1 = 12*s^2*x3
+a2 = 3/2*s
+a3 = 3/2*s*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_A_m2
+w1 = s*x2
+w2 = s*x2*x1
+a1 = 12*s^2*x3
+a2 = -3/2*s
+a3 = 3/2*s*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_A_p3
+w1 = s*x2
+w2 = s*x2*x1
+a1 = 12*s^2*x3
+a2 = 3/2*s*x4
+a3 = 3/2*s
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_A_m3
+w1 = s*x2
+w2 = s*x2*x1
+a1 = 12*s^2*x3
+a2 = 3/2*s*x4
+a3 = -3/2*s
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_C_p1
+w1 = s*x2*x1
+w2 = s*x2
+a1 = 12*s^2
+a2 = 3/2*s*x3
+a3 = 3/2*s*x4
+root 0 5/16, -1 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_C_m1
+w1 = s*x2*x1
+w2 = s*x2
+a1 = -12*s^2
+a2 = 3/2*s*x3
+a3 = 3/2*s*x4
+root 0 5/16, -1 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_C_p2
+w1 = s*x2*x1
+w2 = s*x2
+a1 = 12*s^2*x3
+a2 = 3/2*s
+a3 = 3/2*s*x4
+root 0 5/16, -1 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_C_m2
+w1 = s*x2*x1
+w2 = s*x2
+a1 = 12*s^2*x3
+a2 = -3/2*s
+a3 = 3/2*s*x4
+root 0 5/16, -1 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_C_p3
+w1 = s*x2*x1
+w2 = s*x2
+a1 = 12*s^2*x3
+a2 = 3/2*s*x4
+a3 = 3/2*s
+root 0 5/16, -1 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_C_m3
+w1 = s*x2*x1
+w2 = s*x2
+a1 = 12*s^2*x3
+a2 = 3/2*s*x4
+a3 = -3/2*s
+root 0 5/16, -1 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_D_p1
+w1 = -s*x2
+w2 = s*x2*x1
+a1 = 12*s^2
+a2 = 3/2*s*x3
+a3 = 3/2*s*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_D_m1
+w1 = -s*x2
+w2 = s*x2*x1
+a1 = -12*s^2
+a2 = 3/2*s*x3
+a3 = 3/2*s*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_D_p2
+w1 = -s*x2
+w2 = s*x2*x1
+a1 = 12*s^2*x3
+a2 = 3/2*s
+a3 = 3/2*s*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_D_m2
+w1 = -s*x2
+w2 = s*x2*x1
+a1 = 12*s^2*x3
+a2 = -3/2*s
+a3 = 3/2*s*x4
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_D_p3
+w1 = -s*x2
+w2 = s*x2*x1
+a1 = 12*s^2*x3
+a2 = 3/2*s*x4
+a3 = 3/2*s
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart cap_far_D_m3
+w1 = -s*x2
+w2 = s*x2*x1
+a1 = 12*s^2*x3
+a2 = 3/2*s*x4
+a3 = -3/2*s
+root 0 5/16, 0 1, 0 1, -1 1, -1 1
+size x0^2

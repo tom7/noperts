@@ -20,9 +20,35 @@
 //   view A B C              0 <= A + B p + C q
 //   rot A0 A1 A2 B          |A0 w0 + A1 w1 + A2 w2| <= B
 //   row A B C D0 D1 D2      0 <= A + B p + C q + D0 w0 + D1 w1 + D2 w2
+//   golden_frame F1 .. F30  see below, before one of the next two; then the
+//   cap S K1 K2             region has no other lines. The numbers of cap and
+//   tube S R K1 K2          tube are a/b.
 //
 // Everything after a # is a comment. A pose is a view n = (1, p, q) and a
 // relative rotation with quaternion (t, u); in a region it is (1, w).
+//
+// The regions cap and tube. The golden frame consists of the vectors
+// b1, b2, b3, e2, e3. Each has three coordinates a + b phi, which are given as
+// the two integers 2a, 2b, where phi^2 = phi + 1. The vectors b_i are
+// orthogonal, e2 = b1 x b3 / |b1|^2 and e3 = b1 x b2 / |b1|^2. Let
+//
+//   N = n.b1 / |b1|^2,  W1 = n.b2 / |b2|^2,  W2 = n.b3 / |b3|^2,
+//   T = W1 e3 + W2 e2,  D = (1, w) (N, -T) = (N + w.T, N w - T - w x T).
+//
+// (N, T) is the rotation for which two edges are pinned. For the quaternions
+// Q = (1, w) and D the coordinates are Q1 = w.b1 / |b1|^2, Q2 = w.e2 / |e2|^2,
+// Q3 = w.e3 / |e3|^2, and D1, D2, D3 with the vector part of D instead of w; D0
+// is the real part of D. The regions are
+//
+//   cap:   0 < N,  |W1|, |W2| <= S N,  |Q1| <= K2 S^2,  |Q2|, |Q3| <= K1 S;
+//   tube:  0 < N,  0 < W1 <= S N,  |W2| <= R W1,  0 < D0,
+//          N^2 |D1| <= K2 W1^2 D0,  N |D2|, N |D3| <= K1 W1 D0.
+//
+// A box is in such a region if this holds at the corners of its polygon of
+// views times its cube of w, where in the last line of the tube, N and W1 are
+// from any two corners of the polygon, and not only from the one of D. An
+// inequality of numbers a + b phi has to hold with 987/610 and with 1597/987 in
+// place of phi. There is only one view chart then.
 
 #ifndef _COMPACT_SOLID_H
 #define _COMPACT_SOLID_H
@@ -30,11 +56,13 @@
 #include <array>
 #include <bit>
 #include <cstdint>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>
 
 #include "bignum/big.h"
+#include "golden-region.h"
 #include "vec3.h"
 
 // The coordinates of boxes are integers over UNIT.
@@ -63,6 +91,8 @@ struct Region {
   std::vector<Int3> view;
   std::vector<std::array<int64_t, 4>> rot;
   std::vector<std::array<int64_t, 6>> rows;
+  // A cap or a tube.
+  std::optional<GoldenRegion> golden;
 };
 
 struct Solid {

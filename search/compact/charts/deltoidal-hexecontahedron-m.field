@@ -1,0 +1,231 @@
+# The deltoidal hexecontahedron near the view (1, 0, 0) and the rotation 1.
+# These charts need the condition of the cell for the mirror x = 0.
+include deltoidal-hexecontahedron.field
+
+# The view b1 + w1 b2 + w2 b3. The basis here is five times b1, b2, b3.
+basis 5, 0, 0
+basis 0, 0, 5
+basis 0, -2 - theta, 0
+view 1, -w2*(2 + theta)/5, w1
+view_factor 5
+quaternion 1, a1, -a3, a2
+mirror 2: 1, 0, 0
+
+# The largest coordinate of the view is x0 / 16, and the rotation is smaller:
+# x2 is its size.
+chart m_id_p2_p1
+w1 = s
+w2 = s*x1
+a1 = 16*s^2*x2
+a2 = s*x2*x3
+a3 = s*x2*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart m_id_p2_m1
+w1 = s
+w2 = s*x1
+a1 = -16*s^2*x2
+a2 = s*x2*x3
+a3 = s*x2*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart m_id_p2_p2
+w1 = s
+w2 = s*x1
+a1 = 16*s^2*x2*x3
+a2 = s*x2
+a3 = s*x2*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart m_id_p2_m2
+w1 = s
+w2 = s*x1
+a1 = 16*s^2*x2*x3
+a2 = -s*x2
+a3 = s*x2*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart m_id_p2_p3
+w1 = s
+w2 = s*x1
+a1 = 16*s^2*x2*x3
+a2 = s*x2*x4
+a3 = s*x2
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart m_id_p2_m3
+w1 = s
+w2 = s*x1
+a1 = 16*s^2*x2*x3
+a2 = s*x2*x4
+a3 = -s*x2
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart m_id_p3_p1
+w1 = s*x1
+w2 = s
+a1 = 16*s^2*x2
+a2 = s*x2*x3
+a3 = s*x2*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart m_id_p3_m1
+w1 = s*x1
+w2 = s
+a1 = -16*s^2*x2
+a2 = s*x2*x3
+a3 = s*x2*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart m_id_p3_p2
+w1 = s*x1
+w2 = s
+a1 = 16*s^2*x2*x3
+a2 = s*x2
+a3 = s*x2*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart m_id_p3_m2
+w1 = s*x1
+w2 = s
+a1 = 16*s^2*x2*x3
+a2 = -s*x2
+a3 = s*x2*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart m_id_p3_p3
+w1 = s*x1
+w2 = s
+a1 = 16*s^2*x2*x3
+a2 = s*x2*x4
+a3 = s*x2
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+chart m_id_p3_m3
+w1 = s*x1
+w2 = s
+a1 = 16*s^2*x2*x3
+a2 = s*x2*x4
+a3 = -s*x2
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2*x2
+
+# The rotation is larger, and x2 is the size of the view.
+chart m_far_A_p1
+w1 = s*x2
+w2 = s*x2*x1
+a1 = 16*s^2
+a2 = s*x3
+a3 = s*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart m_far_A_m1
+w1 = s*x2
+w2 = s*x2*x1
+a1 = -16*s^2
+a2 = s*x3
+a3 = s*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart m_far_A_p2
+w1 = s*x2
+w2 = s*x2*x1
+a1 = 16*s^2*x3
+a2 = s
+a3 = s*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart m_far_A_m2
+w1 = s*x2
+w2 = s*x2*x1
+a1 = 16*s^2*x3
+a2 = -s
+a3 = s*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart m_far_A_p3
+w1 = s*x2
+w2 = s*x2*x1
+a1 = 16*s^2*x3
+a2 = s*x4
+a3 = s
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart m_far_A_m3
+w1 = s*x2
+w2 = s*x2*x1
+a1 = 16*s^2*x3
+a2 = s*x4
+a3 = -s
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart m_far_C_p1
+w1 = s*x2*x1
+w2 = s*x2
+a1 = 16*s^2
+a2 = s*x3
+a3 = s*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart m_far_C_m1
+w1 = s*x2*x1
+w2 = s*x2
+a1 = -16*s^2
+a2 = s*x3
+a3 = s*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart m_far_C_p2
+w1 = s*x2*x1
+w2 = s*x2
+a1 = 16*s^2*x3
+a2 = s
+a3 = s*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart m_far_C_m2
+w1 = s*x2*x1
+w2 = s*x2
+a1 = 16*s^2*x3
+a2 = -s
+a3 = s*x4
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart m_far_C_p3
+w1 = s*x2*x1
+w2 = s*x2
+a1 = 16*s^2*x3
+a2 = s*x4
+a3 = s
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2
+
+chart m_far_C_m3
+w1 = s*x2*x1
+w2 = s*x2
+a1 = 16*s^2*x3
+a2 = s*x4
+a3 = -s
+root 0 3/2, 0 1, 0 1, -1 1, -1 1
+size x0^2

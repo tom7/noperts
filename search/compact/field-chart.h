@@ -38,6 +38,7 @@
 #include <string>
 #include <vector>
 
+#include "bignum/big.h"
 #include "chart-poly.h"
 #include "field-poly.h"
 #include "vec3.h"
@@ -121,8 +122,24 @@ struct FieldChart {
   FieldTree tree;
 };
 
+// The function in Lean that defines a chart gets the parameters times their
+// common denominator: v0 for those of the view, and r0 for those of the
+// quaternion. It multiplies the view and the quaternion by these numbers, and
+// by integers.
+struct FieldLeanForm {
+  // The view is multiplied by v0 times this.
+  int view_factor = 1;
+  // The quaternion is multiplied by r0 times this, and by v0 if its formula has
+  // parameters of the view too.
+  int quaternion_factor = 1;
+  bool quaternion_has_view_scale = false;
+
+  bool operator==(const FieldLeanForm &other) const = default;
+};
+
 struct FieldCharts {
   Field field;
+  FieldLeanForm lean_form;
   // Constants.
   std::vector<FieldPolyVec> vertices;
   std::array<FieldPolyVec, 3> basis;
@@ -133,6 +150,11 @@ struct FieldCharts {
 };
 
 // |q|^2
+// The common denominator of the parameters for the view (v0), or of those for
+// the quaternion (r0).
+BigInt ParameterScale(const std::vector<FieldParameter> &parameters,
+                      bool of_view);
+
 FieldPoly NormSquared(const FieldChart &chart);
 // N(v)
 FieldPolyVec Turn(const FieldChart &chart, const FieldPolyVec &v);
