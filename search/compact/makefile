@@ -1,6 +1,6 @@
 # The search for compact certificates, for any solid. See README.md.
 
-default : search.exe verify.exe stats.exe write-lean.exe charts.exe chart-verify.exe chart-lean.exe field-charts.exe field-verify.exe field-lean.exe vertex-lists.exe tests
+default : search.exe verify.exe stats.exe write-lean.exe charts.exe chart-verify.exe chart-lean.exe field-charts.exe field-verify.exe field-lean.exe vertex-lists.exe plane-solid.exe tests
 
 all : default
 
@@ -60,6 +60,10 @@ write-lean.exe : write-lean.o tree-parts.o $(EXACT_OBJECTS) $(CC_LIB_OBJECTS)
 	@echo -n "!"
 
 vertex-lists.exe : vertex-lists.o $(CC_LIB_OBJECTS)
+	@$(CXX) $^ -o $@ $(LFLAGS)
+	@echo -n "!"
+
+plane-solid.exe : plane-solid.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 

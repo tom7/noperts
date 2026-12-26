@@ -16,6 +16,6 @@ for name in SnubDodecahedron PentagonalHexecontahedron; do
   cert=work/$file.cert
   ./search.exe -level 0 -depth 75 -threads "${1:-8}" -o $cert $solid
   ./verify.exe $solid $cert "${1:-8}"
-  ./write-lean.exe -name Compact$name -part $digits -file $digits \
+  ./write-lean.exe -remove -name Compact$name -part $digits -file $digits \
     $solid $cert
 done

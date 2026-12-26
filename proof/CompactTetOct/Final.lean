@@ -23,7 +23,7 @@ theorem regionOK : ∀ R ∈ regions, RegionOK tetOct.vert R .td := by
   exact testsM.regionOK
 
 /-- **The solid with these ten vertices does not have Rupert's property.** -/
-theorem isNopert_tetOct : IsNopert tetOct.verts := isNopert_of_covered_td tetOct hasSymmetry_tetOct regionOK (check_sound check_0)
+theorem isNopert_tetOct : IsNopert tetOct.verts := isNopert_of_covered_td tetOct hasSymmetry_tetOct regionOK covered
 
 /-- The vertices in the usual size, `(1, 1, 1)`, … and `±7/4` on each axis. -/
 noncomputable def vertices : Finset ℝ³ :=

@@ -42,7 +42,7 @@ theorem fitsOnlyTrivially : FitsOnlyTrivially (11 / 20) := by
     simp only [e, sm, ← smul_add]
     exact h1
   obtain ⟨_, ⟨g, hg, rfl⟩, hs⟩ := shadow_symmetry_of_fits (V := triakis.vert) td_reduces hasSymmetry_triakis.acts (T := regions)
-    (by simpa [regions] using ⟨regionOK_M, near_regionOK regionOK_M⟩) (fun c hc => by obtain rfl := Nat.lt_one_iff.mp hc; exact check_sound check_0) hRi hRo h20
+    (by simpa [regions] using ⟨regionOK_M, near_regionOK regionOK_M⟩) (fun c hc => by obtain rfl := Nat.lt_one_iff.mp hc; exact covered) hRi hRo h20
   obtain ⟨π, hπ⟩ := corner_perm g hg
   refine ⟨π, fun i => ?_⟩
   have c : ∀ i, corner i = WithLp.toLp 2 fun k => (cornerZ i k : ℝ) := fun i => by ext k; fin_cases k <;> rfl

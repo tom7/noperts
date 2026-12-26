@@ -11,7 +11,8 @@ that the solid is a nopert, except for poses in regions that are handled elsewhe
 * `exact-test.h` The exact test of a leaf. All the rest of the search is a heuristic.
 * `certificate.h` The format.
 * `stats-main.cc` counts the leaves of a certificate. `verify.cc` checks a certificate again; it shares no code with the search.
-* `vertex-lists.cc` writes the files of the solids with irrational vertices: several lists of integer vertices for one solid.
+* `vertex-lists.cc` writes the files of the solids with irrational vertices: several lists of integer vertices for one solid. `plane-solid.cc` writes those of the solids with eight and
+  nine faces, from the normals of the planes. The other files in `solids/` were written by hand.
 * `write-lean.cc` writes a certificate as Lean files for `proof/Compact`. `tree-parts.h` cuts large trees into parts, with a theorem for each part.
 
 Build: `../../get-cc-lib.sh`, then `make -j 8`; `make test` runs the unit tests.
@@ -91,7 +92,7 @@ This writes `Solid.lean`, `Cert1.lean`, `Cert2.lean`, … and `Cert.lean` to `pr
 `isNopert_of_covered` or `isNopert_of_covered_td` (`Compact/Main.lean`, with symmetries) or `fitsOnlyWithin_of_covered` (`Compact/Robust.lean`, without) needs. The end of the proof, `Final.lean`, is written by hand.
 The inequalities for the symmetries must be those of a `Symmetry` in `Compact/Symmetry.lean`; for any others the program stops, and writes nothing.
 With `-import MODULE -solid NAME` the solid and its `regions` come from a module that is written by hand, instead of `Solid.lean`. If a new certificate needs fewer files than the old
-one, the program asks you to delete the rest.
+one, the program names the rest, and writes nothing. With `-remove`, as in the scripts below, it deletes them: only the files `CertN.lean` with the next numbers that it wrote itself.
 
 ### The certificates in git, and a new search
 
@@ -102,6 +103,12 @@ smaller. The numbers of leaves and digits below are those of the certificates in
 
 So a script that searches changes the files in `proof/`, or a `cover.cert` in `../compact-septopert`. `git diff` shows this; it isn't an error. The proofs don't depend on the search,
 because Lean checks the certificate. (The local charts in `charts/*.cert` were not searched again for this comparison.)
+
+### The solids with the symmetries of the tetrahedron
+
+`./tetrahedral.sh` finds the main covers of the triakis tetrahedron and of tetoct, the solid with ten vertices, again, checks them, and writes them to `proof/CompactTriakis` and
+`proof/CompactTetOct`. The solid and its regions are in `Solid.lean` there, which is written by hand. They have 785 and 694 leaves, and the search takes 1.5 minutes with 3 threads.
+`./charts.sh` does the same for the local charts.
 
 ### The three solids without symmetry
 
@@ -128,7 +135,7 @@ The data is in the Lean files as hexadecimal numbers. More than 80 % of the time
 
 ### The solids with eight and nine faces
 
-`./faces.sh` does the same for the two solids whose vertices are rational with a large common denominator, and writes `proof/CompactEightFaces` and `proof/CompactNineFaces`. The search takes a
+`./faces.sh` does the same for the two solids whose vertices are rational with a large common denominator, and writes their files in `solids/`, `proof/CompactEightFaces` and `proof/CompactNineFaces`. The search takes a
 few minutes for each. Limit the number of jobs for the check, since a file needs about 4 GB:
 
 ```sh

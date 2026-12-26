@@ -1,6 +1,7 @@
-# The solid with eight faces (proof/EightFaceNopert/SolidModel.lean), 12 vertices, no symmetry.
-# The vertices are rational; these are the numerators for the common
-# denominator, which has 326 binary digits.
+# The solid with eight faces, 12 vertices and no symmetry. Its planes are given by
+# eightFaceNopertNormals in proof/MinimalityExtra.lean. The vertices are
+# rational; these are the numerators for the common denominator, which has 326
+# binary digits.
 symmetry none
 
 vertex -43383546443432762882275324357470606721649121264734043991858483741384940419984102561262786596431000 94074500310295774100269942933400707666785691231806500818520921581003199389288108161418776202745500 84373526472582035096337934484810305920164772387397992746790410297657789664740491679288078619358000
