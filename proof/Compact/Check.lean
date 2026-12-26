@@ -382,9 +382,21 @@ def rotRow (b : Box) (r : Int × Int × Int × Int) : Bool :=
   (rotCorner r b.x0 b.y0 b.z0 && rotCorner r b.x1 b.y0 b.z0 && (rotCorner r b.x0 b.y1 b.z0 && rotCorner r b.x1 b.y1 b.z0)) &&
     (rotCorner r b.x0 b.y0 b.z1 && rotCorner r b.x1 b.y0 b.z1 && (rotCorner r b.x0 b.y1 b.z1 && rotCorner r b.x1 b.y1 b.z1))
 
+/-- The least value of `c x` for `x` in an interval. -/
+def leastTerm (c : Int) (lo hi : Nat) : Int :=
+  match c with
+  | .ofNat _ => c * ((lo : Int) - 16384)
+  | .negSucc _ => c * ((hi : Int) - 16384)
+
+/-- `A + B p + C q + D₀ x + D₁ y + D₂ z` isn't negative in the box. -/
+def mixedRow (b : Box) (r : Pt × Pt) : Bool :=
+  match r.1.1 * 16384 + leastTerm r.1.2.1 b.p0 b.p1 + leastTerm r.1.2.2 b.q0 b.q1 + leastTerm r.2.1 b.x0 b.x1 + leastTerm r.2.2.1 b.y0 b.y1 + leastTerm r.2.2.2 b.z0 b.z1 with
+  | .ofNat _ => true
+  | .negSucc _ => false
+
 /-- The box is in the region. -/
 def inRegion (sym : Bool) (R : Region) (b : Box) : Bool :=
-  R.rot.all (rotRow b) && views sym b.p0 b.p1 b.q0 b.q1 (fun n1 n2 _ => R.view.all (viewRow n1 n2))
+  R.rot.all (rotRow b) && R.mixed.all (mixedRow b) && views sym b.p0 b.p1 b.q0 b.q1 (fun n1 n2 _ => R.view.all (viewRow n1 n2))
 
 /-- The box is in region `i` of the list. The regions are in chart 0. -/
 def handled (S : Symmetry) (T : List Region) (c i : Nat) (b : Box) : Bool :=

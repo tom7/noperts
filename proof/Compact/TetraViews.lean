@@ -16,7 +16,7 @@ namespace Compact.Local.Tetra
 open scoped Matrix
 
 /-- `p ≥ 3/4`, `q ≤ 1/4`; `|w₂|`, `|w₀ + w₁|/2`, `|w₀ - w₁|/2 ≤ 1/8`. -/
-def regionM : Region := ⟨[(-3, 4, 0), (1, 0, -4)], [(0, 0, 8, 1), (4, 4, 0, 1), (4, -4, 0, 1)]⟩
+def regionM : Region := ⟨[(-3, 4, 0), (1, 0, -4)], [(0, 0, 8, 1), (4, 4, 0, 1), (4, -4, 0, 1)], []⟩
 
 def specM (P : Solid) : Spec where
   P := P
