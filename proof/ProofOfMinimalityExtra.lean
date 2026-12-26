@@ -56,6 +56,15 @@ public import MinimalityExtra.CompactFamily
 public import MinimalityExtra.RisingFaces
 public import MinimalityExtra.SolidTypes.Type33
 public import MinimalityExtra.OneHill
+public import MinimalityExtra.OneRightAngle
+public import MinimalityExtra.HiddenVertex
+public import MinimalityExtra.EdgeWall
+public import MinimalityExtra.OffAxisTip
+public import MinimalityExtra.EdgeViewLevelLine
+public import MinimalityExtra.TipLengths
+public import MinimalityExtra.RightAngledComparison
+public import MinimalityExtra.EdgeViewFarCorner
+public import MinimalityExtra.ThreeRightAngledCaps
 public import MinimalityExtra.ArcCapPlane
 public import MinimalityExtra.ArcCap
 public import MinimalityExtra.RigidAtView
@@ -103,6 +112,7 @@ public import MinimalityExtra.RobustMargin
 public import MinimalityExtra.RobustNopertsExist
 public import MinimalityExtra.PlaneView
 public import MinimalityExtra.EdgeQuadShadow
+public import MinimalityExtra.EdgeVote
 public import MinimalityExtra.Hinge
 public import MinimalityExtra.WidestPair
 public import MinimalityExtra.ScreenAxis
@@ -189,6 +199,10 @@ public import MinimalityExtra.TwoLargeCaps
 public import MinimalityExtra.SkewAxes
 public import MinimalityExtra.TipPiercing
 public import MinimalityExtra.RightAngledTip
+public import MinimalityExtra.RightAngledTipBounds
+public import MinimalityExtra.ObliqueTip
+public import MinimalityExtra.CyclicTriangle
+public import MinimalityExtra.MidpointPolygon
 public import MinimalityExtra.TiltedRoof
 public import MinimalityExtra.LevelOnAPath
 public import MinimalityExtra.TiltedRoofCorner
@@ -2688,7 +2702,7 @@ theorem MinimalityExtra.oneAltitudeAtTheTipOfSolidThatIsNotLocallyRupert : Minim
   rw [hw, inner_add_right, real_inner_smul_right, real_inner_smul_right] at k1 k3
   rw [H.ng0, mul_one] at k0
   rw [H.ng1, mul_one] at k1
-  exact H.one_le h01 h02 h12 (H.pair h01 h02 h12 hq2 (H.two hN) k0 k1 k2 k3 hN)
+  exact H.one_le h01 h02 h12 (H.pair h01 h02 h12 hq2 (H.two hN) k0 k1 k2 k3 (MinimalityExtra.TipPiercing.not_opens hN))
 
 theorem MinimalityExtra.tipAnglesOfSolidThatIsNotLocallyRupert : MinimalityExtra.TipAnglesOfSolidThatIsNotLocallyRupert := by
   intro x q R c h hq hR hc hp hN
@@ -2803,3 +2817,317 @@ theorem MinimalityExtra.sevenVertexNopertIsNotThin : MinimalityExtra.SevenVertex
 
 /-- info: 'MinimalityExtra.sixTestsForRightAnglesAtTheTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixTestsForRightAnglesAtTheTip
+
+/-! ## A tip and two triangles, for all lengths and angles -/
+
+section CyclicTriangle
+
+open scoped RealInnerProductSpace
+
+theorem MinimalityExtra.tipAndCyclicTriangleIsLocallyRupert : MinimalityExtra.TipAndCyclicTriangleIsLocallyRupert :=
+  fun _ _ _ _ hp hd hs hab ha hb => MinimalityExtra.TipPiercing.cyclic hp hd hs hab ha hb
+
+theorem MinimalityExtra.twoViewsWithTheSameQuadrilateralIsLocallyRupert : MinimalityExtra.TwoViewsWithTheSameQuadrilateralIsLocallyRupert := by
+  intro p q b c H i j k r s h A B hp ⟨h1, h2, h3, h4, h5, h6, h7⟩ hH hij hjk hik b1 b2 hr hz h0 hh eA eB hA hB hAB hBA
+  exact MinimalityExtra.TipPiercing.Shape.two_views ⟨h1, h2, h3, h4, h5, h6, h7⟩ hp hH hij hjk hik b1 b2 hr hz h0 hh eA eB hA hB hAB hBA
+
+theorem MinimalityExtra.piercingSumOneGivesEqualHeights : MinimalityExtra.PiercingSumOneGivesEqualHeights := by
+  intro x q R u h hq hR hs hu hN
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid h hq
+  have e : ∀ i, R i = q i 0 + q i 1 + q i 2 - 1 := fun i => by rw [hR, Fin.sum_univ_three]
+  have R0 : ∀ i, R i ≠ 0 := by
+    obtain ⟨a, b, c⟩ := H.excess.1
+    intro i
+    rw [e]
+    fin_cases i
+    exacts [a.ne', b.ne', c.ne']
+  rw [Fin.sum_univ_three] at hs hu
+  exact H.equal_heights hN (c := fun i => q i i / R i) (fun i => by rw [← e]; exact div_mul_cancel₀ _ (R0 i)) hs hu
+
+/-- info: 'MinimalityExtra.tipAndCyclicTriangleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MinimalityExtra.tipAndCyclicTriangleIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoViewsWithTheSameQuadrilateralIsLocallyRupert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms MinimalityExtra.twoViewsWithTheSameQuadrilateralIsLocallyRupert
+
+/-- info: 'MinimalityExtra.piercingSumOneGivesEqualHeights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms MinimalityExtra.piercingSumOneGivesEqualHeights
+
+/-- The conditions of `TipAndCyclicTriangleIsLocallyRupert` can be satisfied. -/
+example (p : Fin 3 → ℝ³) (hp : LinearIndependent ℝ p) : IsLocallyRupert (MinimalityExtra.tipAndTwoTriangles p ![![1 / 3, 2 / 3, 1], ![1, 1 / 3, 2 / 3], ![2 / 3, 1, 1 / 3]]) :=
+  MinimalityExtra.tipAndCyclicTriangleIsLocallyRupert p (1 / 3) (2 / 3) 1 hp (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- The conditions of `TwoViewsWithTheSameQuadrilateralIsLocallyRupert` can be satisfied, also with a coefficient larger than `1`. -/
+example (p : Fin 3 → ℝ³) (hp : LinearIndependent ℝ p) : IsLocallyRupert (MinimalityExtra.tipAndTwoTriangles p ![![1 / 4, 3 / 4, 3 / 4], ![5 / 4, 1 / 4, 7 / 8], ![3 / 4, 7 / 8, 1 / 4]]) := by
+  refine MinimalityExtra.twoViewsWithTheSameQuadrilateralIsLocallyRupert p _ ![![1, 2 / 5, -(2 / 5)], ![1 / 16, 1, 5 / 16], ![1 / 28, 9 / 28, 1]] ![1 / 3, 2 / 11, 2 / 7] ![4 / 13, 48 / 65, 32 / 65] 0 1 2
+    (11 / 10) 4 (3 / 5) (11 / 40) (13 / 40) hp ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ ?_ (by decide) (by decide) (by decide) ?_ ?_ (by norm_num) ?_ ?_ (by norm_num) ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  · intro i j; fin_cases i <;> fin_cases j <;> norm_num
+  · intro i; fin_cases i <;> norm_num
+  · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
+  · intro i j h; fin_cases i <;> fin_cases j <;> first | exact absurd rfl h | norm_num [Fin.sum_univ_three]
+  · intro i; fin_cases i <;> norm_num
+  · intro i j h; fin_cases i <;> fin_cases j <;> first | exact absurd rfl h | norm_num [Fin.sum_univ_three]
+  · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
+  · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
+  · norm_num
+  · norm_num
+  · rintro z (rfl | rfl) <;> norm_num
+  · norm_num
+  · norm_num
+  · norm_num
+
+/-- The Septopert does not satisfy the conditions of `TwoViewsWithTheSameQuadrilateralIsLocallyRupert`: Its numbers `b` are positive. -/
+example (b : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) (h : MinimalityExtra.HasFacesAroundTheTip ![![2 / 7, 11 / 14, 11 / 14], ![11 / 14, 2 / 7, 11 / 14], ![11 / 14, 11 / 14, 2 / 7]] b c) (i j l : Fin 3) (z : ℝ) (hz : 0 < z) :
+    ¬ b i j + z * b i l < 0 := by
+  obtain ⟨-, -, -, -, h1, h2, -⟩ := h
+  have k : ∀ i j, 0 < b i j := by
+    have a0 := h1 0
+    have a1 := h1 1
+    have a2 := h1 2
+    have b01 := (h2 0 1 (by decide)).2
+    have b02 := (h2 0 2 (by decide)).2
+    have b10 := (h2 1 0 (by decide)).2
+    have b12 := (h2 1 2 (by decide)).2
+    have b20 := (h2 2 0 (by decide)).2
+    have b21 := (h2 2 1 (by decide)).2
+    simp [Fin.sum_univ_three] at b01 b02 b10 b12 b20 b21
+    intro i j
+    fin_cases i <;> fin_cases j <;> simp <;> linarith
+  have k1 := k i j
+  have k2 := mul_pos hz (k i l)
+  linarith
+
+/-- The Septopert satisfies the conditions of `PiercingSumOneGivesEqualHeights` for the faces and the piercing numbers. -/
+example : ∃ t f g, MinimalityExtra.TipPiercing.Solid MinimalityExtra.TipPiercing.example34 (fun i j => if i = j then 2 / 7 else 11 / 14) t f g ∧
+    ∑ i : Fin 3, (2 / 7 : ℝ) / (∑ j : Fin 3, (if i = j then 2 / 7 else 11 / 14) - 1) = 1 :=
+  ⟨_, _, _, MinimalityExtra.TipPiercing.example_solid, by simp [Fin.sum_univ_three]; norm_num⟩
+
+end CyclicTriangle
+
+-- The polygon of the midpoints.
+/-- info: 'MinimalityExtra.endsInsideTheMidpointsAreInside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.endsInsideTheMidpointsAreInside
+
+/-- info: 'MinimalityExtra.passageWithMidpointsIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passageWithMidpointsIsRupert
+
+-- Arbitrary angles at the tip.
+/-- info: 'MinimalityExtra.twoSidesSlideNextToATip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSidesSlideNextToATip
+
+-- An edge decides where the angles of its two faces are.
+/-- info: 'MinimalityExtra.edgeWithAQuadrilateralShadowOfANopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeWithAQuadrilateralShadowOfANopert
+
+/-- info: 'MinimalityExtra.twoEdgesThatDisagreeAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoEdgesThatDisagreeAreLocallyRupert
+
+/-- The Septopert, with its tip at the origin. Along an edge at the tip the shadow is a quadrilateral, and `t` is negative. So the theorem demands angles of at least 90 degrees at the tip. They are right angles. -/
+example : MinimalityExtra.HasQuadrilateralShadowAlong
+    ({!₂[0, 0, 0], !₂[14, 0, 0], !₂[0, 14, 0], !₂[0, 0, 14], !₂[4, 11, 11], !₂[11, 4, 11], !₂[11, 11, 4]} : Finset ℝ³)
+    !₂[0, 0, 0] !₂[14, 0, 0] !₂[0, 14, 0] !₂[0, 0, 14] !₂[4, 11, 11] (7 / 11) (-2 / 11) := by
+  refine ⟨by simp, ?_, by norm_num, by norm_num, ⟨1 / 2, 1 / 2, by norm_num, by norm_num, by norm_num, ?_⟩, ?_⟩
+  · rw [affineIndependent_iff_linearIndependent_vsub ℝ _ (0 : Fin 4), ← linearIndependent_equiv (finSuccAboveEquiv (0 : Fin 4)), Fintype.linearIndependent_iff]
+    intro g h
+    have h0 := congrArg (fun v : ℝ³ => v 0) h
+    have h1 := congrArg (fun v : ℝ³ => v 1) h
+    have h2 := congrArg (fun v : ℝ³ => v 2) h
+    simp [Fin.sum_univ_three, finSuccAboveEquiv] at h0 h1 h2
+    intro i; fin_cases i <;> simp <;> assumption
+  · ext i; fin_cases i <;> simp <;> norm_num
+  · intro v hv n1 n2 n3 n4 n5
+    simp only [Finset.mem_insert, Finset.mem_singleton] at hv
+    rcases hv with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+    · exact absurd rfl n1
+    · exact absurd rfl n2
+    · exact absurd rfl n3
+    · exact absurd rfl n4
+    · exact absurd rfl n5
+    · refine ⟨-7 / 10, ?_⟩
+      convert MinimalityExtra.mem_intrinsicInterior_four (c := !₂[0, 0, 0]) (p := !₂[0, 14, 0]) (q := !₂[4, 11, 11]) (r := !₂[0, 0, 14])
+        (show (0 : ℝ) < 1 / 10 by norm_num) (show (0 : ℝ) < 1 / 20 by norm_num) (show (0 : ℝ) < 3 / 10 by norm_num) (show (0 : ℝ) < 11 / 20 by norm_num) (by norm_num) using 1
+      ext i; fin_cases i <;> simp <;> norm_num
+    · refine ⟨-7 / 10, ?_⟩
+      convert MinimalityExtra.mem_intrinsicInterior_four (c := !₂[0, 0, 0]) (p := !₂[0, 14, 0]) (q := !₂[4, 11, 11]) (r := !₂[0, 0, 14])
+        (show (0 : ℝ) < 1 / 10 by norm_num) (show (0 : ℝ) < 11 / 20 by norm_num) (show (0 : ℝ) < 3 / 10 by norm_num) (show (0 : ℝ) < 1 / 20 by norm_num) (by norm_num) using 1
+      ext i; fin_cases i <;> simp <;> norm_num
+
+-- Right angles at the tip: seventh test, six products, piercing numbers.
+/-- info: 'MinimalityExtra.twoSidesWithACommonCornerSlideNextToARightAngledTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSidesWithACommonCornerSlideNextToARightAngledTip
+
+/-- info: 'MinimalityExtra.sixProductsOfRightAngledSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixProductsOfRightAngledSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.piercingNumbersOfRightAngledSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.piercingNumbersOfRightAngledSolidThatIsNotLocallyRupert
+
+/-- The SeptopertM18 satisfies the conditions of the last two theorems. -/
+example : ¬ IsLocallyRupert (Finset.univ.image MinimalityExtra.RightAngledTipBounds.exampleM18) :=
+  MinimalityExtra.RightAngledTipBounds.exampleM18_not_isLocallyRupert MinimalityExtra.rightAngledSolidsAroundSeptopertM18AreNotLocallyRupert
+
+-- One right angle at the tip forces three.
+/-- info: 'MinimalityExtra.productsAtTheTipOfSolidThatIsNotLocallyRupertAreComparable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.productsAtTheTipOfSolidThatIsNotLocallyRupertAreComparable
+
+/-- info: 'MinimalityExtra.oneRightAngleAtTheTipForcesThree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneRightAngleAtTheTipForcesThree
+
+/-- info: 'MinimalityExtra.anglesAtTheTipAreAllRightOrAllObtuse' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.anglesAtTheTipAreAllRightOrAllObtuse
+
+open MinimalityExtra MinimalityExtra.RightAngledTipBounds in
+open scoped RealInnerProductSpace in
+/-- The SeptopertM18 satisfies all conditions of the three theorems: nine faces, positive products, and it is not locally Rupert. Its angles at the tip are right angles. In the first theorem, `r` can be any number from `0` to `17 / 86`. -/
+example : (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal exampleM18 t m) ∧
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal exampleM18 t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, exampleM18 i - exampleM18 6⟫) ∧
+    ¬ IsLocallyRupert (Finset.univ.image exampleM18) ∧ ⟪exampleM18 0 - exampleM18 6, exampleM18 1 - exampleM18 6⟫ = 0 :=
+  ⟨fun t ht => exampleM18_conditions.1 t (by simp only [Finset.mem_insert, Finset.mem_singleton] at ht ⊢; tauto), exampleM18_conditions.2.1,
+    exampleM18_not_isLocallyRupert rightAngledSolidsAroundSeptopertM18AreNotLocallyRupert, exampleM18_conditions.2.2.1 0 1 (by decide)⟩
+
+-- A hidden vertex can be replaced; two tests with another tip.
+/-- info: 'MinimalityExtra.hiddenVertexCanBeReplaced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hiddenVertexCanBeReplaced
+
+/-- info: 'MinimalityExtra.sixTestsWithAnotherTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixTestsWithAnotherTip
+
+/-- info: 'MinimalityExtra.twoSidesWithACommonCornerSlideWithAnotherTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSidesWithACommonCornerSlideWithAnotherTip
+
+-- Two opposite edges at an acute angle; every tip beyond the edge wall.
+/-- info: 'MinimalityExtra.oppositeEdgesAtAnAcuteAngleAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oppositeEdgesAtAnAcuteAngleAreLocallyRupert
+
+/-- info: 'MinimalityExtra.everyTipBeyondTheEdgeWallIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.everyTipBeyondTheEdgeWallIsLocallyRupert
+
+open MinimalityExtra.EdgeWall in
+open scoped RealInnerProductSpace in
+/-- A solid without symmetry (all 21 distances of its vertices are different) and with obtuse angles at the tip. `OppositeEdgesAtAnAcuteAngleAreLocallyRupert` says that it is locally Rupert. -/
+example : (⟪ex 0 - ex 6, ex 1 - ex 6⟫ < 0 ∧ ⟪ex 0 - ex 6, ex 2 - ex 6⟫ < 0 ∧ ⟪ex 1 - ex 6, ex 2 - ex 6⟫ < 0) ∧ IsLocallyRupert (Finset.univ.image ex) :=
+  ⟨ex_obtuse, ex_isLocallyRupert⟩
+
+/-- A tip away from the axis of the six other vertices. -/
+example : IsLocallyRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[3 / 10, 21 / 25, 21 / 25], !₂[21 / 25, 3 / 10, 21 / 25], !₂[21 / 25, 21 / 25, 3 / 10], !₂[1 / 10, 1 / 20, 1 / 5]} :=
+  MinimalityExtra.everyTipBeyondTheEdgeWallIsLocallyRupert (3 / 10) (21 / 25) _ (by norm_num) (by norm_num) (by norm_num) (fun i => by fin_cases i <;> simp) (by simp; norm_num)
+
+-- A tetrahedron with three right-angled caps.
+/-- info: 'MinimalityExtra.tetrahedraWithThreeRightAngledCapsAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tetrahedraWithThreeRightAngledCapsAreLocallyRupert
+
+/-- The caps `(8,8,4)`, `(4,8,8)`, `(8,4,8)` on the tetrahedron with the corners `(0,0,0)`, `(9,6,6)`, `(6,9,6)`, `(6,6,9)`. -/
+example : IsLocallyRupert (Finset.univ.image Minimality.TricappedInterval.exampleBoxes) :=
+  Minimality.TricappedInterval.exampleBoxes_isLocallyRupert
+
+-- A tip off the axis of six symmetric vertices.
+/-- info: 'MinimalityExtra.tipOffTheAxisIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipOffTheAxisIsRupert
+
+/-- info: 'MinimalityExtra.tipAwayFromTheApexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAwayFromTheApexIsLocallyRupert
+
+/-- info: 'MinimalityExtra.nopertOverSixSymmetricVerticesIsSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertOverSixSymmetricVerticesIsSymmetric
+
+/-- The six vertices of the SeptopertM7 with a tip near its tip, but not on the axis. -/
+example : IsRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[2 / 7, 11 / 14, 11 / 14], !₂[11 / 14, 2 / 7, 11 / 14], !₂[11 / 14, 11 / 14, 2 / 7], !₂[1 / 1000, 1 / 500, 1 / 1000]} :=
+  MinimalityExtra.tipOffTheAxisIsRupert (2 / 7) (11 / 14) _ (by norm_num) (by norm_num) (fun i => by fin_cases i <;> simp) (by simp; norm_num) (by norm_num)
+
+/-- The same six vertices with a tip on the axis. The bound is `1 / 24`. -/
+example : IsLocallyRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[2 / 7, 11 / 14, 11 / 14], !₂[11 / 14, 2 / 7, 11 / 14], !₂[11 / 14, 11 / 14, 2 / 7], !₂[1 / 23, 1 / 23, 1 / 23]} :=
+  MinimalityExtra.tipAwayFromTheApexIsLocallyRupert (2 / 7) (11 / 14) _ 0 (by norm_num) (by norm_num) (fun i => by fin_cases i <;> simp) (by simp; norm_num) (by simp) (by norm_num)
+
+-- A view along an edge at the tip triangle.
+/-- info: 'MinimalityExtra.edgeViewWithALevelLineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeViewWithALevelLineIsLocallyRupert
+
+/-- info: 'MinimalityExtra.edgeViewOfRightAngledTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeViewOfRightAngledTipIsLocallyRupert
+
+-- Very different lengths at a right-angled tip.
+/-- info: 'MinimalityExtra.triangleHoldsBoxAroundShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.triangleHoldsBoxAroundShadowIsRupert
+
+/-- info: 'MinimalityExtra.boxCornerWithAShortEdgeIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.boxCornerWithAShortEdgeIsRupert
+
+/-- info: 'MinimalityExtra.boxCornerWithALongEdgeIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.boxCornerWithALongEdgeIsRupert
+
+/-- info: 'MinimalityExtra.lengthsAtTheRightAngledTipOfANopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.lengthsAtTheRightAngledTipOfANopert
+
+/-- info: 'MinimalityExtra.viewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.piercingNumbersAndLengthsAtARightAngledTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.piercingNumbersAndLengthsAtARightAngledTip
+
+/-- info: 'MinimalityExtra.twoShortTestsForRightAnglesAtTheTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoShortTestsForRightAnglesAtTheTip
+
+/-- The box with the edges `1`, `5`, `5`, and seven points with the type of the Septopert. -/
+example : IsRupert {!₂[0, 0, 0], !₂[1, 0, 0], !₂[0, 5, 0], !₂[0, 0, 5], !₂[13 / 50, 19 / 5, 19 / 5], !₂[19 / 25, 13 / 10, 19 / 5], !₂[19 / 25, 19 / 5, 13 / 10]} := by
+  have r : (141 / 100 : ℝ) < √2 := by rw [Real.lt_sqrt] <;> norm_num
+  refine MinimalityExtra.boxCornerWithAShortEdgeIsRupert _ (fun l => EuclideanSpace.single l 1) ![1, 5, 5] !₂[0, 0, 0] EuclideanSpace.orthonormal_single (fun l => by fin_cases l <;> norm_num) ?_ (subset_convexHull ℝ _ (by simp)) (fun l => subset_convexHull ℝ _ ?_) 0 fun j hj => ?_
+  · simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq, Fin.forall_fin_succ]
+    norm_num [PiLp.inner_apply, Fin.sum_univ_three]
+  · have k : !₂[(0 : ℝ), 0, 0] + (![1, 5, 5] : Fin 3 → ℝ) l • EuclideanSpace.single l (1 : ℝ) = ![!₂[1, 0, 0], !₂[0, 5, 0], !₂[0, 0, 5]] l := by
+      ext m; fin_cases l <;> fin_cases m <;> simp
+    rw [k]; fin_cases l <;> simp
+  · fin_cases j <;> simp at hj ⊢ <;> linarith
+
+/-- The box with the edges `7`, `2`, `2`, and seven points with the type of the Septopert. -/
+example : IsRupert {!₂[0, 0, 0], !₂[7, 0, 0], !₂[0, 2, 0], !₂[0, 0, 2], !₂[91 / 50, 38 / 25, 38 / 25], !₂[133 / 25, 13 / 25, 38 / 25], !₂[133 / 25, 38 / 25, 13 / 25]} := by
+  have r : √2 < (3 / 2 : ℝ) := by rw [Real.sqrt_lt'] <;> norm_num
+  refine MinimalityExtra.boxCornerWithALongEdgeIsRupert _ (fun l => EuclideanSpace.single l 1) ![7, 2, 2] !₂[0, 0, 0] EuclideanSpace.orthonormal_single (fun l => by fin_cases l <;> norm_num) ?_ (subset_convexHull ℝ _ (by simp)) (fun l => subset_convexHull ℝ _ ?_) 0 fun j hj => ?_
+  · simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq, Fin.forall_fin_succ]
+    norm_num [PiLp.inner_apply, Fin.sum_univ_three]
+  · have k : !₂[(0 : ℝ), 0, 0] + (![7, 2, 2] : Fin 3 → ℝ) l • EuclideanSpace.single l (1 : ℝ) = ![!₂[7, 0, 0], !₂[0, 2, 0], !₂[0, 0, 2]] l := by
+      ext m; fin_cases l <;> fin_cases m <;> simp
+    rw [k]; fin_cases l <;> simp
+  · fin_cases j <;> simp at hj ⊢ <;> linarith
+
+/-- The conditions of the two short tests can hold together: The tip and the three edges are at right angles, `q i i = 13 / 50`, `q i j = 19 / 25`, and `r = s = 4 / 5`. -/
+example : IsLocallyRupert (Finset.univ.image MinimalityExtra.HiddenVertex.ex) := by
+  refine MinimalityExtra.twoShortTestsForRightAnglesAtTheTip _ (MinimalityExtra.RightAngledTip.sym (13 / 50) (19 / 25)) (fun _ => 39 / 50) (fun _ => 10000) MinimalityExtra.HiddenVertex.ex_faces ?_ ?_ MinimalityExtra.HiddenVertex.ex_positive ?_ ?_ 0 1 2 (by decide) (by decide) (by decide) (4 / 5) (4 / 5) ?_ ?_
+  · intro i
+    ext l
+    rw [Fin.sum_univ_three]
+    fin_cases i <;> fin_cases l <;> simp [MinimalityExtra.HiddenVertex.ex, MinimalityExtra.RightAngledTip.sym] <;> norm_num
+  · intro i
+    rw [Fin.sum_univ_three]
+    fin_cases i <;> simp [MinimalityExtra.RightAngledTip.sym] <;> norm_num
+  · intro i j hij
+    fin_cases i <;> fin_cases j <;> first
+    | exact absurd rfl hij
+    | simp [MinimalityExtra.HiddenVertex.ex, PiLp.inner_apply, Fin.sum_univ_three]
+  · intro l
+    fin_cases l <;> simp [MinimalityExtra.HiddenVertex.ex, EuclideanSpace.norm_sq_eq, Fin.sum_univ_three] <;> norm_num
+  all_goals norm_num [MinimalityExtra.ShortTest, MinimalityExtra.RightAngledTip.sym]
+
+-- A view along an edge, when a corner sticks out.
+/-- info: 'MinimalityExtra.edgeViewWithAFarCornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeViewWithAFarCornerIsLocallyRupert
+
+/-- info: 'MinimalityExtra.parallelTrianglesWithPerpendicularSidesAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.parallelTrianglesWithPerpendicularSidesAreLocallyRupert
+
+-- An arbitrary tip compared with the right-angled tip.
+/-- info: 'MinimalityExtra.baseOfSolidThatIsNotLocallyRupertIsAcute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.baseOfSolidThatIsNotLocallyRupertIsAcute
+
+/-- info: 'MinimalityExtra.rightAngledTipForSolidThatIsNotLocallyRupertExists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipForSolidThatIsNotLocallyRupertExists
+
+/-- info: 'MinimalityExtra.boundsForAnArbitraryTipFromTheRightAngledTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.boundsForAnArbitraryTipFromTheRightAngledTip
+
+/-- info: 'MinimalityExtra.solidWithTheRightAngledTipHasTheSameFaces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidWithTheRightAngledTipHasTheSameFaces
