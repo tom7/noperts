@@ -57,7 +57,7 @@ theorem TestsM.regionOK (h : TestsM triakis) : RegionOK triakis.vert regionM .td
   have hp1 := hd.p_le
   obtain ⟨⟨hp, hq⟩, w0, w1, w2⟩ := inRegion_M.mp hN
   rw [abs_le] at w0 w1 w2
-  have hc := mirrorOK_some hc (v := (1, 1, 0)) (by simp [Symmetry.td])
+  have hc := mirrorOK_some hc (v := (1, 1, 0)) 1 (k := 1) (by simp [Symmetry.td]) one_ne_zero rfl
   have hlow : ∀ {y1 y2 : ℝ}, 0 ≤ y1 → 0 ≤ y2 → ∀ s x : ℝ, 0 < s → |x| ≤ 1 → y1 = s * x ∨ y2 = s * x → ((0 : ℤ) : ℝ) ≤ 16 * x := by
     intro y1 y2 h1 h2 s x hs _ e
     have : 0 ≤ x := nonneg_of_mul_nonneg_right (by rcases e with e | e <;> rw [← e] <;> assumption) hs

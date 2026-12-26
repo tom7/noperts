@@ -228,15 +228,15 @@ structure Symmetry.Reduces (S : Symmetry) (G : Set (Matrix (Fin 3) (Fin 3) ℝ))
   /-- Each view has the form `(1, p, q)` in the domain, up to a symmetry and a factor of any sign. -/
   view : ∀ n : Fin 3 → ℝ, n ≠ 0 → ∃ g ∈ G, ∃ c p q : ℝ, c ≠ 0 ∧ S.View p q ∧ c • (g *ᵥ n) = ![1, p, q]
   /-- The rotation with the largest trace in its orbit is in the cell. -/
-  cell : ∀ {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ}, 0 < n ⬝ᵥ n → IsMax G n R → ∀ {q₀ : ℝ} {u : Fin 3 → ℝ}, 0 < qsq q₀ u → qsq q₀ u • R = turnMat q₀ u → Cell S.walls n q₀ u
+  cell : ∀ {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ}, 0 < n ⬝ᵥ n → IsMax G n R → ∀ {q₀ : ℝ} {u : Fin 3 → ℝ}, 0 < qsq q₀ u → qsq q₀ u • R = turnMat q₀ u → Cell S.rad S.walls n q₀ u
   /-- The quaternions of the cell are in the charts. -/
-  chart : ∀ {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ}, 0 < qsq q₀ u → Cell S.walls n q₀ u → InChart S.charts q₀ u
+  chart : ∀ {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ}, 0 < qsq q₀ u → Cell S.rad S.walls n q₀ u → InChart S.charts q₀ u
 
 /-- **Each pose is equivalent to one in the domain of the checker.** The view there is a multiple of `g n`, and the relative rotation is `act ![1, p, q] (g R gᵀ) h`, for two symmetries `g` and `h`. -/
 theorem exists_pose {S : Symmetry} (hS : S.Reduces G) (hV : Acts G V) (hr : Homogeneous r) {n : Fin 3 → ℝ} (hn : n ≠ 0) {R : Matrix (Fin 3) (Fin 3) ℝ}
     (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM r V n R) :
     ∃ g ∈ G, ∃ h ∈ G, ∃ p q : ℝ, (∃ l : ℝ, l • (g *ᵥ n) = ![1, p, q]) ∧ S.View p q ∧ ∃ c < S.charts, ∃ x y z : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ |z| ≤ 1 ∧
-      Cell S.walls ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧ Inside r V ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧ 0 < qsq (tq c 1 x y z) (uv c 1 x y z) ∧
+      Cell S.rad S.walls ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧ Inside r V ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) ∧ 0 < qsq (tq c 1 x y z) (uv c 1 x y z) ∧
       qsq (tq c 1 x y z) (uv c 1 x y z) • act ![1, p, q] (g * R * gᵀ) h = turnMat (tq c 1 x y z) (uv c 1 x y z) := by
   have hG := hS.group
   obtain ⟨g, hg, l, p, q, hl, hd, hv⟩ := hS.view n hn
@@ -262,7 +262,7 @@ theorem qsq_of_smul {g : Matrix (Fin 3) (Fin 3) ℝ} (k m₀ : ℝ) (m : Fin 3 �
 
 /-- **The rotation with the largest trace is in the cell**, if the list has the symmetries of the inequalities. -/
 theorem cell_of_isMax {L : List (Matrix (Fin 3) (Fin 3) ℤ)} (hL : IsIntegerGroup L) {W : List Wall} (hW : ∀ w ∈ W, w.In L) {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ}
-    (hn : 0 < n ⬝ᵥ n) (h : IsMax (reals L) n R) {q₀ : ℝ} {u : Fin 3 → ℝ} (hq : 0 < qsq q₀ u) (hR : qsq q₀ u • R = turnMat q₀ u) : Cell W n q₀ u := by
+    (hn : 0 < n ⬝ᵥ n) (h : IsMax (reals L) n R) {q₀ : ℝ} {u : Fin 3 → ℝ} (hq : 0 < qsq q₀ u) (hR : qsq q₀ u • R = turnMat q₀ u) : Cell 2 W n q₀ u := by
   have hG := hL.isFiniteGroup
   intro w hw
   have hin := hW w hw
@@ -287,8 +287,8 @@ theorem cell_of_isMax {L : List (Matrix (Fin 3) (Fin 3) ℤ)} (hL : IsIntegerGro
     show |vec a ⬝ᵥ u| ≤ ((1 : ℕ) : ℝ) * |q₀|
     rw [dotProduct_comm]
     exact this.trans_eq (by norm_num)
-  | flip m₀ m =>
-    obtain ⟨g, hg, he⟩ := hin
+  | flip m₀ m k =>
+    obtain ⟨rfl, g, hg, he⟩ := hin
     have hg : real g ∈ reals L := ⟨g, hg, rfl⟩
     have e : (-2 : ℝ) • real g = turnMat (m₀ : ℝ) (vec m) := by
       rw [← real_turnMat, ← neg_eq_iff_eq_neg.mpr he]
@@ -297,7 +297,8 @@ theorem cell_of_isMax {L : List (Matrix (Fin 3) (Fin 3) ℤ)} (hL : IsIntegerGro
     have q := qsq_of_smul _ _ _ d e
     norm_num at d q
     have := h.flip hn hq hR hg (by linarith) (m₀ := (m₀ : ℝ)) (m := vec m) (by rw [q]; norm_num) (by rw [q, ← e]; simp)
-    rwa [q] at this
+    rw [q] at this
+    simpa only [Wall.Holds, Nat.cast_ofNat, Nat.cast_one, one_pow, mul_one] using this
 
 /-! ### The two groups -/
 
@@ -383,7 +384,7 @@ theorem td_reduces : Symmetry.td.Reduces (reals Symmetry.tetra) where
       have : 0 ≤ c := le_of_not_gt fun h => by nlinarith [h0 0]
       rw [← e2]; exact mul_nonneg this (h0 2)
     have e0 : ((Symmetry.td.low : ℤ) : ℝ) = 0 := by simp [Symmetry.td]
-    refine ⟨_, ⟨g * d, ?_, rfl⟩, c * e, p, q, mul_ne_zero hc (by rcases he with rfl | rfl <;> norm_num), 
+    refine ⟨_, ⟨g * d, ?_, rfl⟩, c * e, p, q, mul_ne_zero hc (by rcases he with rfl | rfl <;> norm_num),
       ⟨by linarith, by linarith, hp, by linarith, fun _ => hqp, by simp [Symmetry.td]⟩, ?_⟩
     · exact List.mem_flatMap.mpr ⟨d, hd, List.mem_map.mpr ⟨g, hg, rfl⟩⟩
     · rw [← hv, real, Matrix.map_mul, ← Matrix.mulVec_mulVec, h, Matrix.mulVec_smul, smul_smul]

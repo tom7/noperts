@@ -210,7 +210,7 @@ theorem wall {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : IsMax G n
   exact this.trans_eq (by rw [golden_sq]; ring)
 
 theorem cell {n : Fin 3 → ℝ} {R : Matrix (Fin 3) (Fin 3) ℝ} (h : IsMax G n R) {t : ℝ} (hq : 0 < qsq t u) (hR : qsq t u • R = turnMat t u) :
-    Cell Symmetry.icosa.walls n t u := by
+    Cell Symmetry.icosa.rad Symmetry.icosa.walls n t u := by
   have a1 := hG.turns_fifth
   have a2 := hG.turns_fifth'
   have w := fun {a : Fin 3 → ℝ} (ha : Turns G (φ ^ 2) a) hn => hG.wall h hq hR ha hn

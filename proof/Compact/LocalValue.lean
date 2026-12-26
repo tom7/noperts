@@ -141,8 +141,8 @@ theorem Rep.val (h0 : Rep K dn N n0 (n 0)) (h1 : Rep K dn N n1 (n 1)) (h2 : Rep 
   calc L.length * (64 * (96 * P.m * (A * N) * 2 ^ cb)) ≤ (E + 1) * (64 * (96 * P.m * (A * N) * 2 ^ cb)) := Nat.mul_le_mul_right _ hE
     _ = _ := by ring
 
-/-- `2 q² |n|² - (q (n · m) + u · (m × n))²`. -/
-def gR (m : Pt) (n : Fin 3 → ℝ) (q : ℝ) (u : Fin 3 → ℝ) : ℝ := 2 * q ^ 2 * (n ⬝ᵥ n) - (q * (n ⬝ᵥ vec m) + u ⬝ᵥ (vec m ⨯₃ n)) ^ 2
+/-- `|m|² q² |n|² - (q (n · m) + u · (m × n))²`. -/
+def gR (m : Pt) (n : Fin 3 → ℝ) (q : ℝ) (u : Fin 3 → ℝ) : ℝ := (vec m ⬝ᵥ vec m) * q ^ 2 * (n ⬝ᵥ n) - (q * (n ⬝ᵥ vec m) + u ⬝ᵥ (vec m ⨯₃ n)) ^ 2
 
 theorem Rep.gc {m : Pt} (hm0 : m.1.natAbs ≤ 1) (hm1 : m.2.1.natAbs ≤ 1) (hm2 : m.2.2.natAbs ≤ 1)
     (h0 : Rep K dn N n0 (n 0)) (h1 : Rep K dn N n1 (n 1)) (h2 : Rep K dn N n2 (n 2)) (hQ : Rep K du qn Q q)
@@ -152,28 +152,39 @@ theorem Rep.gc {m : Pt} (hm0 : m.1.natAbs ≤ 1) (hm1 : m.2.1.natAbs ≤ 1) (hm2
   have z1 := hQ.mul (Rep.dotc hm0 hm1 hm2 h0 h1 h2)
   have z2 := ((k0.mul (Rep.crsc hm1 hm2 h1 h2)).add (k1.mul (Rep.crsc hm2 hm0 h2 h0))).add (k2.mul (Rep.crsc hm0 hm1 h0 h1))
   have z := z1.add z2
-  have a := ((hQ.mul hQ).mul nn).smul' (show (2 : ℤ).natAbs ≤ 2 from le_rfl)
+  have hmm : (m.1 * m.1 + m.2.1 * m.2.1 + m.2.2 * m.2.2).natAbs ≤ 3 := by
+    have b : ∀ {x : ℤ}, x.natAbs ≤ 1 → (x * x).natAbs ≤ 1 := fun h => by rw [Int.natAbs_mul]; exact Nat.mul_le_mul h h
+    have := b hm0; have := b hm1; have := b hm2; omega
+  have a := ((hQ.mul hQ).mul nn).smul' hmm
   rw [show (du.add du).add (dn.add dn) = (du.add dn).add (du.add dn) from Deg.ext' fun i => by simp only [Deg.at_add]; omega] at a
   refine ((a.sub (z.mul z)).mono ?_).of_eq ?_
-  · have : (qn + U) * (qn + U) * (36 * (N * N)) = 2 * (qn * qn * (N * N + N * N + N * N)) +
+  · have : (qn + U) * (qn + U) * (36 * (N * N)) = 3 * (qn * qn * (N * N + N * N + N * N)) +
         (qn * (3 * (1 * N)) + (U * (2 * (1 * N)) + U * (2 * (1 * N)) + U * (2 * (1 * N)))) * (qn * (3 * (1 * N)) + (U * (2 * (1 * N)) + U * (2 * (1 * N)) + U * (2 * (1 * N)))) +
-        (21 * (qn * qn * (N * N)) + 36 * (qn * U * (N * N))) := by ring
+        (18 * (qn * qn * (N * N)) + 36 * (qn * U * (N * N))) := by ring
     omega
   · simp only [gR, vec, dotProduct, Fin.sum_univ_three, crossProduct, LinearMap.mk₂_apply, Matrix.cons_val]; push_cast; ring
 
 /-- The condition of the cell for the mirror `m`, if there is one. -/
-def MirrorOK (m : Option Pt) (n : Fin 3 → ℝ) (q : ℝ) (u : Fin 3 → ℝ) : Prop := ∀ v ∈ m, (Wall.flip 0 v).Holds n q u
+def MirrorOK (m : Option Pt) (n : Fin 3 → ℝ) (q : ℝ) (u : Fin 3 → ℝ) : Prop := ∀ v ∈ m, 0 ≤ gR v n q u
 
 theorem mirrorOK_none {m : Option Pt} (h : m = none) {n : Fin 3 → ℝ} {q : ℝ} {u : Fin 3 → ℝ} : MirrorOK m n q u := by
   subst h; exact fun _ h => absurd h (by simp)
 
-theorem mirrorOK_some {W : List Wall} {n : Fin 3 → ℝ} {q : ℝ} {u : Fin 3 → ℝ} (h : Cell W n q u) {v : Pt} (hv : .flip 0 v ∈ W) : MirrorOK (some v) n q u := by
-  intro m hm; obtain rfl := Option.some_injective _ hm; exact h _ hv
+/-- An inequality of the cell with a multiple of `v` is enough, if the bound is exact. -/
+theorem mirrorOK_some {d : ℕ} {W : List Wall} {n : Fin 3 → ℝ} {q : ℝ} {u : Fin 3 → ℝ} (h : Cell d W n q u) {v : Pt} (c : ℤ) {k : ℕ}
+    (hv : .flip 0 (c * v.1, c * v.2.1, c * v.2.2) k ∈ W) (hc : c ≠ 0) (hk : d * k ^ 2 = c ^ 2 * (v.1 ^ 2 + v.2.1 ^ 2 + v.2.2 ^ 2)) : MirrorOK (some v) n q u := by
+  intro m hm; obtain rfl := Option.some_injective _ hm
+  have h := h _ hv
+  have hc : (0 : ℝ) < (c : ℝ) ^ 2 := by positivity
+  have hk : (d : ℝ) * k ^ 2 = c ^ 2 * (v.1 ^ 2 + v.2.1 ^ 2 + v.2.2 ^ 2) := by exact_mod_cast hk
+  refine nonneg_of_mul_nonneg_right ?_ hc
+  simp only [Wall.Holds, hk] at h
+  refine (sub_nonneg.mpr h).trans_eq ?_
+  simp only [gR, vec, dotProduct, Fin.sum_univ_three, crossProduct, LinearMap.mk₂_apply, Matrix.cons_val, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+  push_cast; ring
 
-theorem gR_nonneg {m : Pt} {n : Fin 3 → ℝ} {q : ℝ} {u : Fin 3 → ℝ} (h : (Wall.flip 0 m).Holds n q u) : 0 ≤ gR m n q u := by
-  simp only [Wall.Holds] at h
-  rw [Int.cast_zero, zero_smul, zero_add] at h
-  exact sub_nonneg.mpr h
+theorem gR_scale (m : Pt) (n u : Fin 3 → ℝ) (α q c : ℝ) : gR m (α • n) (c * q) (c • u) = (c * α) ^ 2 * gR m n q u := by
+  simp only [gR, dotProduct, Fin.sum_univ_three, crossProduct, LinearMap.mk₂_apply, Matrix.cons_val, Pi.smul_apply, smul_eq_mul]; ring
 
 end
 

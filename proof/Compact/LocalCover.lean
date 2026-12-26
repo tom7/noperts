@@ -20,7 +20,7 @@ open scoped Matrix
 theorem transport {J : Type*} {V : J → Fin 3 → ℝ} {n n' w u : Fin 3 → ℝ} {α q : ℝ} {m : Option Pt} (hα : α ≠ 0) (hq : 0 < q) (hn : n' = α • n) (hu : u = q • w)
     (h : MirrorOK m n' q u → Good V n' q u) (hc : MirrorOK m n 1 w) : Good V n 1 w := by
   subst hn hu
-  have hc : MirrorOK m (α • n) (q * 1) (q • w) := fun v hv => (hc v hv).scale α q
+  have hc : MirrorOK m (α • n) (q * 1) (q • w) := fun v hv => (mul_nonneg (sq_nonneg _) (hc v hv)).trans_eq (gR_scale v n w α 1 q).symm
   rw [mul_one] at hc
   exact good_of_scale hα hq.ne' (by rw [mul_one]; exact h hc)
 

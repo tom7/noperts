@@ -54,35 +54,35 @@ structure Mul.Le (μ : Mul) (B : ℤ) : Prop where
   mv : |μ.mv| ≤ B
 
 /-- The combination of the inequalities of the cell holds. -/
-structure Mul.Holds (μ : Mul) (n : Fin 3 → ℝ) (t : ℝ) (u : Fin 3 → ℝ) : Prop where
+structure Mul.Holds (μ : Mul) (d : ℕ) (n : Fin 3 → ℝ) (t : ℝ) (u : Fin 3 → ℝ) : Prop where
   av : 0 ≤ μ.av
   mv : 0 ≤ μ.mv
   turn : μ.a0 * u 0 + μ.a1 * u 1 + μ.a2 * u 2 ≤ μ.av * |t|
-  flip : ∀ Y : ℝ, 0 ≤ Y → Y ^ 2 = 2 * (n ⬝ᵥ n) →
+  flip : ∀ Y : ℝ, 0 ≤ Y → Y ^ 2 = d * (n ⬝ᵥ n) →
     t * (n ⬝ᵥ ![(μ.m1 : ℝ), μ.m2, μ.m3]) + u ⬝ᵥ ((μ.m0 : ℝ) • n + ![(μ.m1 : ℝ), μ.m2, μ.m3] ⨯₃ n) ≤ μ.mv * (|t| * Y)
 
 /-- The contribution of the multipliers; `at'` stands for `|t|`. -/
-def Mz (μ : Mul) (al : ℕ) (ν : ℕ → ℕ → ℤ) (t u0 u1 u2 at' : ℤ) (v : ℕ) : ℤ :=
+def Mz (d : ℕ) (μ : Mul) (al : ℕ) (ν : ℕ → ℕ → ℤ) (t u0 u1 u2 at' : ℤ) (v : ℕ) : ℤ :=
   536870912 * (t * (μ.m1 * ν 0 v + (μ.m2 * ν 1 v + μ.m3 * ν 2 v)) +
     (u0 * ((μ.a0 + μ.m0) * ν 0 v + (μ.m2 * ν 2 v + -(μ.m3 * ν 1 v))) + (u1 * ((μ.a1 + μ.m3) * ν 0 v + (μ.m0 * ν 1 v + -(μ.m1 * ν 2 v))) +
       u2 * ((μ.a2 + -μ.m2) * ν 0 v + (μ.m1 * ν 1 v + μ.m0 * ν 2 v))))) +
-  -at' * ((8796093022208 * μ.av + 268435456 * μ.mv * (268435456 / al + 1 : ℕ)) + μ.mv * al * (2 * (ν 0 v ^ 2 + ν 1 v ^ 2 + ν 2 v ^ 2)))
+  -at' * ((8796093022208 * μ.av + 268435456 * μ.mv * (268435456 / al + 1 : ℕ)) + μ.mv * al * (d * (ν 0 v ^ 2 + ν 1 v ^ 2 + ν 2 v ^ 2)))
 
 /-- The integer inequalities of a leaf for the vertices `l`: `μ` are the multipliers, `γ` the contacts, `x` their vertices, and `m` bounds the outer supports. -/
-def ListOK (l : List Pt) (unit : ℕ) (μ : Mul) (al : ℕ) (γ : ℕ → ℕ → ℤ) (x : ℕ → Pt) (c : ℕ) (pv qv : ℕ → ℤ) (b : Box) : Prop :=
+def ListOK (d : ℕ) (l : List Pt) (unit : ℕ) (μ : Mul) (al : ℕ) (γ : ℕ → ℕ → ℤ) (x : ℕ → Pt) (c : ℕ) (pv qv : ℕ → ℤ) (b : Box) : Prop :=
   ∃ m : ℕ → ℕ → ℤ, (∀ s < 8, ∀ v < 4, ∀ y ∈ l,
       dd (nu pv qv) γ 0 s v * coord 0 y + dd (nu pv qv) γ 1 s v * coord 1 y + dd (nu pv qv) γ 2 s v * coord 2 y ≤ m s v) ∧
     (∀ v < 4, (c ≠ 1 → ww (nu pv qv) γ x 0 0 v - ww (nu pv qv) γ x 1 1 v - ww (nu pv qv) γ x 2 2 v - ∑ s ∈ Finset.range 8, m s v - 1 ≤ 0) ∧
       (c ≠ 2 → ww (nu pv qv) γ x 1 1 v - ww (nu pv qv) γ x 0 0 v - ww (nu pv qv) γ x 2 2 v - ∑ s ∈ Finset.range 8, m s v - 1 ≤ 0) ∧
       (c ≠ 3 → ww (nu pv qv) γ x 2 2 v - ww (nu pv qv) γ x 0 0 v - ww (nu pv qv) γ x 1 1 v - ∑ s ∈ Finset.range 8, m s v - 1 ≤ 0)) ∧
     ∀ r < 8, ∀ v < 4,
-      0 ≤ unit * Mz μ al (nu pv qv) (tC c b r) (uC c b 0 r) (uC c b 1 r) (uC c b 2 r) |tC c b r| v +
+      0 ≤ unit * Mz d μ al (nu pv qv) (tC c b r) (uC c b 0 r) (uC c b 1 r) (uC c b 2 r) |tC c b r| v +
         32768 * Fz (ww (nu pv qv) γ x) (fun v => ∑ s ∈ Finset.range 8, m s v) (tC c b r) (uC c b 0 r) (uC c b 1 r) (uC c b 2 r) v
 
 /-- The inequalities hold for all lists of the vertices, with the same multipliers, contacts and numbers `idx` of their vertices. -/
-def LeafOK (P : Solid) (W : List Wall) (c : ℕ) (pv qv : ℕ → ℤ) (b : Box) : Prop :=
-  ∃ (μ : Mul) (al : ℕ), 4096 ≤ al ∧ (∀ n t u, Cell W n t u → μ.Holds n t u) ∧ ∃ (γ : ℕ → ℕ → ℤ) (idx : ℕ → ℕ), (∀ i, ∑ s ∈ Finset.range 8, γ i s = 0) ∧
-    ∀ l ∈ P.lists, ListOK l P.unit μ al γ (fun s => pick l (idx s)) c pv qv b
+def LeafOK (P : Solid) (d : ℕ) (W : List Wall) (c : ℕ) (pv qv : ℕ → ℤ) (b : Box) : Prop :=
+  ∃ (μ : Mul) (al : ℕ), 4096 ≤ al ∧ (∀ n t u, Cell d W n t u → μ.Holds d n t u) ∧ ∃ (γ : ℕ → ℕ → ℤ) (idx : ℕ → ℕ), (∀ i, ∑ s ∈ Finset.range 8, γ i s = 0) ∧
+    ∀ l ∈ P.lists, ListOK d l P.unit μ al γ (fun s => pick l (idx s)) c pv qv b
 
 /-- The four corner views hull all views of the box; with `sym`, those with `q ≤ p`. -/
 structure Hull (sym : Bool) (b : Box) (pv qv : ℕ → ℤ) : Prop where
@@ -121,8 +121,8 @@ theorem nu_bd {sym : Bool} {b : Box} {pv qv : ℕ → ℤ} (h : Hull sym b pv qv
 
 /-! ### The multipliers -/
 
-theorem Mz_bd {μ : Mul} (hμ : μ.Le (2 ^ 26)) {al : ℕ} (hal : 4096 ≤ al) (hal' : al < 12288) {ν : ℕ → ℕ → ℤ} {t u0 u1 u2 : ℤ} {v : ℕ} (hν : ∀ i, |ν i v| ≤ 16384)
-    (bt : |t| ≤ 16384) (b0 : |u0| ≤ 16384) (b1 : |u1| ≤ 16384) (b2 : |u2| ≤ 16384) : |Mz μ al ν t u0 u1 u2 |t| v| ≤ 2 ^ 90 := by
+theorem Mz_bd {d : ℕ} (hd : d ≤ 2) {μ : Mul} (hμ : μ.Le (2 ^ 26)) {al : ℕ} (hal : 4096 ≤ al) (hal' : al < 2 ^ 15) {ν : ℕ → ℕ → ℤ} {t u0 u1 u2 : ℤ} {v : ℕ} (hν : ∀ i, |ν i v| ≤ 16384)
+    (bt : |t| ≤ 16384) (b0 : |u0| ≤ 16384) (b1 : |u1| ≤ 16384) (b2 : |u2| ≤ 16384) : |Mz d μ al ν t u0 u1 u2 |t| v| ≤ 2 ^ 90 := by
   have ad : ∀ {x y A B : ℤ}, |x| ≤ A → |y| ≤ B → |x + y| ≤ A + B := fun h1 h2 => (abs_add_le _ _).trans (add_le_add h1 h2)
   have ne : ∀ {x A : ℤ}, |x| ≤ A → |-x| ≤ A := fun h => (abs_neg _).trans_le h
   have m1 : ∀ {x i}, |x| ≤ 2 ^ 26 → |x * ν i v| ≤ 2 ^ 40 := fun h => (abs_mul_le h (hν _)).trans (by norm_num)
@@ -134,11 +134,11 @@ theorem Mz_bd {μ : Mul} (hμ : μ.Le (2 ^ 26)) {al : ℕ} (hal : 4096 ≤ al) (
   have hdiv : |((268435456 / al + 1 : ℕ) : ℤ)| ≤ 2 ^ 17 := by
     have : 268435456 / al ≤ 268435456 / 4096 := Nat.div_le_div_left hal (by norm_num)
     rw [abs_of_nonneg (by positivity)]; exact_mod_cast (by omega : 268435456 / al + 1 ≤ 2 ^ 17)
-  have ha : |(al : ℤ)| ≤ 2 ^ 14 := by rw [abs_of_nonneg (by positivity)]; exact_mod_cast hal'.le.trans (by norm_num)
+  have ha : |(al : ℤ)| ≤ 2 ^ 15 := by rw [abs_of_nonneg (by positivity)]; exact_mod_cast hal'.le
   have sq : ∀ i, |ν i v ^ 2| ≤ 16384 * 16384 := fun i => by rw [pow_two]; exact abs_mul_le (hν i) (hν i)
   have num : ∀ k : ℕ, |(k : ℤ)| ≤ k := fun k => (Nat.abs_cast k).le
   have k0 := ad (ad (abs_mul_le (num 8796093022208) hμ.av) (abs_mul_le (abs_mul_le (num 268435456) hμ.mv) hdiv))
-    (abs_mul_le (abs_mul_le hμ.mv ha) (abs_mul_le (num 2) (ad (ad (sq 0) (sq 1)) (sq 2))))
+    (abs_mul_le (abs_mul_le hμ.mv ha) (abs_mul_le ((num d).trans (Nat.cast_le.mpr hd)) (ad (ad (sq 0) (sq 1)) (sq 2))))
   have at' : |(-|t|)| ≤ 16384 := by rw [abs_neg, abs_abs]; exact bt
   exact (ad (abs_mul_le (num 536870912) (ad a0 (ad a1 (ad a2 a3)))) (abs_mul_le at' k0)).trans (by norm_num)
 
@@ -146,9 +146,9 @@ theorem Mz_bd {μ : Mul} (hμ : μ.Le (2 ^ 26)) {al : ℕ} (hal : 4096 ≤ al) (
 def Mul.add (μ : Mul) (v : ℤ) (w : Wall) : Mul :=
   match w with
   | .turn a k => { μ with a0 := μ.a0 + v * a.1, a1 := μ.a1 + v * a.2.1, a2 := μ.a2 + v * a.2.2, av := μ.av + |v| * k }
-  | .flip m₀ m => { μ with m0 := μ.m0 + v * m₀, m1 := μ.m1 + v * m.1, m2 := μ.m2 + v * m.2.1, m3 := μ.m3 + v * m.2.2, mv := μ.mv + |v| }
+  | .flip m₀ m k => { μ with m0 := μ.m0 + v * m₀, m1 := μ.m1 + v * m.1, m2 := μ.m2 + v * m.2.1, m3 := μ.m3 + v * m.2.2, mv := μ.mv + |v| * k }
 
-theorem Mul.Holds.add {μ : Mul} {n : Fin 3 → ℝ} {t : ℝ} {u : Fin 3 → ℝ} (h : μ.Holds n t u) (v : ℤ) {w : Wall} (hw : w.Holds n t u) : (μ.add v w).Holds n t u := by
+theorem Mul.Holds.add {d : ℕ} {μ : Mul} {n : Fin 3 → ℝ} {t : ℝ} {u : Fin 3 → ℝ} (h : μ.Holds d n t u) (v : ℤ) {w : Wall} (hw : w.Holds d n t u) : (μ.add v w).Holds d n t u := by
   have p : ∀ {x X : ℝ}, |x| ≤ X → v * x ≤ |(v : ℝ)| * X := fun {x X} h => (le_abs_self _).trans (by rw [abs_mul]; exact mul_le_mul_of_nonneg_left h (abs_nonneg _))
   cases w with
   | turn a k =>
@@ -157,9 +157,9 @@ theorem Mul.Holds.add {μ : Mul} {n : Fin 3 → ℝ} {t : ℝ} {u : Fin 3 → �
     simp only [vec, dotProduct, Fin.sum_univ_three, Matrix.cons_val] at this
     simp only [Mul.add]; push_cast
     linarith [h.turn]
-  | flip m₀ m =>
-    refine { h with mv := add_nonneg h.mv (abs_nonneg v), flip := fun Y hY hY2 => ?_ }
-    have := p (abs_le_of_sq_le_sq (hw.trans_eq (by rw [mul_pow, sq_abs, hY2]; ring)) (mul_nonneg (abs_nonneg t) hY))
+  | flip m₀ m k =>
+    refine { h with mv := add_nonneg h.mv (mul_nonneg (abs_nonneg v) (Nat.cast_nonneg k)), flip := fun Y hY hY2 => ?_ }
+    have := p (abs_le_of_sq_le_sq (hw.trans_eq (by rw [mul_pow, mul_pow, sq_abs, hY2]; ring)) (mul_nonneg (Nat.cast_nonneg k) (mul_nonneg (abs_nonneg t) hY)))
     have h2 := h.flip Y hY hY2
     simp only [vec, dotProduct, Fin.sum_univ_three, Matrix.cons_val, crossProduct, LinearMap.mk₂_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul] at this h2 ⊢
     simp only [Mul.add]; push_cast
@@ -170,21 +170,23 @@ theorem Mul.Le.add {μ : Mul} {B X v : ℤ} (h : μ.Le B) (hv : |v| ≤ X) {w : 
   have ad : ∀ {x y : ℤ}, |x| ≤ B → y.natAbs ≤ 128 → |x + v * y| ≤ B + 128 * X := fun {x y} h1 h2 =>
     (abs_add_le _ _).trans (add_le_add h1 ((abs_mul_le hv (by rw [Int.abs_eq_natAbs]; exact_mod_cast h2 : |y| ≤ 128)).trans_eq (mul_comm _ _)))
   have le : ∀ {x : ℤ}, |x| ≤ B → |x| ≤ B + 128 * X := fun h => by linarith
-  have aa : ∀ {x : ℤ}, |x| ≤ B → |x + (|v|)| ≤ B + 128 * X := fun h => (abs_add_le _ _).trans (add_le_add h (by rw [abs_abs]; linarith))
+  have aa : ∀ {x : ℤ} {k : ℕ}, |x| ≤ B → k ≤ 128 → |x + |v| * k| ≤ B + 128 * X := fun {x k} h hk => by
+    have := mul_le_mul hv (show (k : ℤ) ≤ 128 by exact_mod_cast hk) (Nat.cast_nonneg k) hX
+    exact (abs_add_le _ _).trans (add_le_add h (by rw [abs_mul, abs_abs, Nat.abs_cast]; linarith))
   cases w with
-  | turn a k =>
-    have av : |μ.av + |v| * k| ≤ B + 128 * X := by
-      have := mul_le_mul hv (show (k : ℤ) ≤ 128 by exact_mod_cast hw.2.2.2) (Nat.cast_nonneg k) hX
-      exact (abs_add_le _ _).trans (add_le_add h.av (by rw [abs_mul, abs_abs, Nat.abs_cast]; linarith))
-    exact ⟨ad h.a0 hw.1, ad h.a1 hw.2.1, ad h.a2 hw.2.2.1, av, le h.m0, le h.m1, le h.m2, le h.m3, le h.mv⟩
-  | flip m₀ m => exact ⟨le h.a0, le h.a1, le h.a2, le h.av, ad h.m0 hw.1, ad h.m1 hw.2.1, ad h.m2 hw.2.2.1, ad h.m3 hw.2.2.2, aa h.mv⟩
+  | turn a k => exact ⟨ad h.a0 hw.1, ad h.a1 hw.2.1, ad h.a2 hw.2.2.1, aa h.av hw.2.2.2, le h.m0, le h.m1, le h.m2, le h.m3, le h.mv⟩
+  | flip m₀ m k => exact ⟨le h.a0, le h.a1, le h.a2, le h.av, ad h.m0 hw.1, ad h.m1 hw.2.1, ad h.m2 hw.2.2.1, ad h.m3 hw.2.2.2.1, aa h.mv hw.2.2.2.2⟩
 
 theorem Mul.none_le : Mul.none.Le 0 := by constructor <;> simp [Mul.none]
-theorem Mul.none_holds (n : Fin 3 → ℝ) (t : ℝ) (u : Fin 3 → ℝ) : Mul.none.Holds n t u := by
+theorem Mul.none_holds (d : ℕ) (n : Fin 3 → ℝ) (t : ℝ) (u : Fin 3 → ℝ) : Mul.none.Holds d n t u := by
   refine ⟨le_rfl, le_rfl, by simp [Mul.none], fun Y _ _ => ?_⟩
   simp [Mul.none, dotProduct, Fin.sum_univ_three, crossProduct]
 
 theorem fld_lt (D b i : ℕ) : fld D b i < 2 ^ b := Nat.mod_lt _ (Nat.two_pow_pos b)
+
+theorem slope_le (d : ℕ) {i : ℕ} (h : i < 16) : 4096 ≤ slope d i ∧ slope d i < 2 ^ 15 := by
+  unfold slope
+  split <;> simp only [natAdd, natMul] <;> omega
 
 /-! ### The corner views, packed -/
 
@@ -283,10 +285,10 @@ structure Sums.Is (s : Sums) (μ : Mul) : Prop where
   m3 : (s.m3 : ZMod M1) = (μ.m3 : ZMod M1)
   mv : (s.mv : ℤ) = μ.mv
 
-theorem ext_spec {n1 n2 nq T U0 U1 U2 AT : ℕ} {s : Sums} {μ : Mul} {al : ℕ} {ν : ℕ → ℕ → ℤ} {t u0 u1 u2 a : ℕ → ℤ} (hs : s.Is μ) (h0 : ν 0 = fun _ => 16384)
-    (h1 : (n1 : ZMod M1) = P4 (ν 1)) (h2 : (n2 : ZMod M1) = P4 (ν 2)) (hnn : (nq : ZMod M1) = P4 fun v => 2 * (ν 0 v ^ 2 + ν 1 v ^ 2 + ν 2 v ^ 2))
+theorem ext_spec {d n1 n2 nq T U0 U1 U2 AT : ℕ} {s : Sums} {μ : Mul} {al : ℕ} {ν : ℕ → ℕ → ℤ} {t u0 u1 u2 a : ℕ → ℤ} (hs : s.Is μ) (h0 : ν 0 = fun _ => 16384)
+    (h1 : (n1 : ZMod M1) = P4 (ν 1)) (h2 : (n2 : ZMod M1) = P4 (ν 2)) (hnn : (nq : ZMod M1) = P4 fun v => d * (ν 0 v ^ 2 + ν 1 v ^ 2 + ν 2 v ^ 2))
     (hT : (T : ZMod M1) = P8 t) (hU0 : (U0 : ZMod M1) = P8 u0) (hU1 : (U1 : ZMod M1) = P8 u1) (hU2 : (U2 : ZMod M1) = P8 u2) (hA : (AT : ZMod M1) = P8 a) :
-    ((ext n1 n2 nq s al T U0 U1 U2 AT : ℕ) : ZMod M1) = P32 fun r v => Mz μ al ν (t r) (u0 r) (u1 r) (u2 r) (a r) v := by
+    ((ext n1 n2 nq s al T U0 U1 U2 AT : ℕ) : ZMod M1) = P32 fun r v => Mz d μ al ν (t r) (u0 r) (u1 r) (u2 r) (a r) v := by
   have hE : ((E4 : ℕ) : ZMod M1) = P4 (ν 0) := by rw [h0]; exact E4_P4
   have e1 : ∀ {m n : ℕ} {z : ℤ} {g : ℕ → ℤ}, (m : ZMod M1) = (z : ZMod M1) → (n : ZMod M1) = P4 g → ((Nat.mul m n : ℕ) : ZMod M1) = P4 fun v => z * g v := fun a b => by
     rw [natMul, Nat.cast_mul, a, b, P4_smul]
@@ -294,7 +296,7 @@ theorem ext_spec {n1 n2 nq T U0 U1 U2 AT : ℕ} {s : Sums} {μ : Mul} {al : ℕ}
     rw [natAdd, Nat.cast_add, a, b, Int.cast_add]
   have su : ((sb s.a2 s.m2 : ℕ) : ZMod M1) = ((μ.a2 + -μ.m2 : ℤ) : ZMod M1) := by rw [sb_cast, hs.a2, hs.m2]; push_cast; ring
   have e2 : ((Nat.add (Nat.mul (Nat.add (Nat.mul 8796093022208 s.av) (Nat.mul (Nat.mul SS s.mv) (Nat.add (Nat.div SS al) 1))) one4) (Nat.mul (Nat.mul s.mv al) nq) : ℕ) : ZMod M1) =
-      P4 fun v => (8796093022208 * μ.av + 268435456 * μ.mv * (268435456 / al + 1 : ℕ)) + μ.mv * al * (2 * (ν 0 v ^ 2 + ν 1 v ^ 2 + ν 2 v ^ 2)) := by
+      P4 fun v => (8796093022208 * μ.av + 268435456 * μ.mv * (268435456 / al + 1 : ℕ)) + μ.mv * al * (d * (ν 0 v ^ 2 + ν 1 v ^ 2 + ν 2 v ^ 2)) := by
     rw [← hs.av, ← hs.mv]
     show (((8796093022208 * s.av + 268435456 * s.mv * (268435456 / al + 1)) * one4 + s.mv * al * nq : ℕ) : ZMod M1) = _
     generalize 268435456 / al + 1 = be
@@ -314,17 +316,15 @@ theorem ext_spec {n1 n2 nq T U0 U1 U2 AT : ℕ} {s : Sums} {μ : Mul} {al : ℕ}
 theorem Sums.Is.add {s : Sums} {μ : Mul} (h : s.Is μ) {x d : ℕ} {v : ℤ} (hx : (x : ZMod M1) = (v : ZMod M1)) (hd : (d : ℤ) = |v|) (w : Wall) : (s.add x d w).Is (μ.add v w) := by
   have ad : ∀ {a : ℕ} {b z : ℤ}, (a : ZMod M1) = (b : ZMod M1) → ((Nat.add a (Nat.mul x (zn z)) : ℕ) : ZMod M1) = ((b + v * z : ℤ) : ZMod M1) := fun h => by
     rw [natAdd, natMul, Nat.cast_add, Nat.cast_mul, h, hx, zn_cast]; push_cast; ring
-  have aa : ∀ {a : ℕ} {b : ℤ}, (a : ℤ) = b → ((Nat.add a d : ℕ) : ℤ) = b + |v| := fun h => by rw [natAdd, Nat.cast_add, h, hd]
+  have aa : ∀ {a k : ℕ} {b : ℤ}, (a : ℤ) = b → ((Nat.add a (Nat.mul d k) : ℕ) : ℤ) = b + |v| * k := fun h => by rw [natAdd, natMul, Nat.cast_add, Nat.cast_mul, h, hd]
   cases w with
   | turn a k =>
-    exact { h with
-      a0 := ad h.a0, a1 := ad h.a1, a2 := ad h.a2
-      av := show ((Nat.add s.av (Nat.mul d k) : ℕ) : ℤ) = μ.av + |v| * k by rw [natAdd, natMul, Nat.cast_add, Nat.cast_mul, h.av, hd] }
-  | flip m₀ m => exact { h with m0 := ad h.m0, m1 := ad h.m1, m2 := ad h.m2, m3 := ad h.m3, mv := aa h.mv }
+    exact { h with a0 := ad h.a0, a1 := ad h.a1, a2 := ad h.a2, av := aa h.av }
+  | flip m₀ m k => exact { h with m0 := ad h.m0, m1 := ad h.m1, m2 := ad h.m2, m3 := ad h.m3, mv := aa h.mv }
 
-theorem sums_spec {e : ℕ} (he : e < 16) {k : ℕ → Sums → Bool} : ∀ (l : List Wall) (m D : ℕ) (s : Sums) (μ : Mul) (B : ℤ), (∀ w ∈ l, w.Small) → s.Is μ → μ.Le B →
+theorem sums_spec {d e : ℕ} (he : e < 16) {k : ℕ → Sums → Bool} : ∀ (l : List Wall) (m D : ℕ) (s : Sums) (μ : Mul) (B : ℤ), (∀ w ∈ l, w.Small) → s.Is μ → μ.Le B →
     sums (Nat.add e 1) (Nat.pow 2 e) k l m D s = true →
-    ∃ D' s' μ', k D' s' = true ∧ s'.Is μ' ∧ μ'.Le (B + l.length * 2 ^ 22) ∧ ∀ n t u, μ.Holds n t u → Cell l n t u → μ'.Holds n t u
+    ∃ D' s' μ', k D' s' = true ∧ s'.Is μ' ∧ μ'.Le (B + l.length * 2 ^ 22) ∧ ∀ n t u, μ.Holds d n t u → Cell d l n t u → μ'.Holds d n t u
   | [], _, D, s, μ, B, _, hs, hB, h => ⟨D, s, μ, h, hs, by simpa using hB, fun _ _ _ h _ => h⟩
   | w :: l, m, D, s, μ, B, hw, hs, hB, h => by
     have hl : ∀ w ∈ l, w.Small := fun w h => hw w (List.mem_cons_of_mem _ h)
@@ -349,15 +349,15 @@ theorem sums_spec {e : ℕ} (he : e < 16) {k : ℕ → Sums → Bool} : ∀ (l :
       rwa [show B + ((w :: l).length : ℤ) * 2 ^ 22 = B + 128 * 2 ^ 15 + (l.length : ℤ) * 2 ^ 22 by rw [List.length_cons]; push_cast; ring]
 
 theorem Mul.none_is : (⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩ : Sums).Is .none := by constructor <;> simp [Mul.none]
-theorem mults_spec {W : List Wall} (hW : W.length ≤ 16) (hs : ∀ w ∈ W, w.Small) {e D : ℕ} (he : e < 16) {k : ℕ → Sums → Bool}
-    (h : mults W D (Nat.add e 1) (Nat.pow 2 e) k = true) : ∃ D' s μ, k D' s = true ∧ s.Is μ ∧ μ.Le (2 ^ 26) ∧ ∀ n t u, Cell W n t u → μ.Holds n t u := by
+theorem mults_spec {d : ℕ} {W : List Wall} (hW : W.length ≤ 16) (hs : ∀ w ∈ W, w.Small) {e D : ℕ} (he : e < 16) {k : ℕ → Sums → Bool}
+    (h : mults W D (Nat.add e 1) (Nat.pow 2 e) k = true) : ∃ D' s μ, k D' s = true ∧ s.Is μ ∧ μ.Le (2 ^ 26) ∧ ∀ n t u, Cell d W n t u → μ.Holds d n t u := by
   have g : ∀ m D, sums (Nat.add e 1) (Nat.pow 2 e) k W m D ⟨0, 0, 0, 0, 0, 0, 0, 0, 0⟩ = true →
-      ∃ D' s μ, k D' s = true ∧ s.Is μ ∧ μ.Le (2 ^ 26) ∧ ∀ n t u, Cell W n t u → μ.Holds n t u := fun m D h => by
+      ∃ D' s μ, k D' s = true ∧ s.Is μ ∧ μ.Le (2 ^ 26) ∧ ∀ n t u, Cell d W n t u → μ.Holds d n t u := fun m D h => by
     obtain ⟨D', s, μ, h1, h2, h3, h4⟩ := sums_spec he W m D _ _ _ hs Mul.none_is Mul.none_le h
     have : (0 : ℤ) + W.length * 2 ^ 22 ≤ 2 ^ 26 := by have : (W.length : ℤ) ≤ 16 := by exact_mod_cast hW
                                                       linarith
     exact ⟨D', s, μ, h1, h2, ⟨h3.a0.trans this, h3.a1.trans this, h3.a2.trans this, h3.av.trans this, h3.m0.trans this, h3.m1.trans this, h3.m2.trans this, h3.m3.trans this, h3.mv.trans this⟩,
-      fun n t u => h4 n t u (Mul.none_holds n t u)⟩
+      fun n t u => h4 n t u (Mul.none_holds d n t u)⟩
   unfold mults at h
   split at h <;> exact g _ _ h
 
@@ -366,12 +366,12 @@ theorem mults_spec {W : List Wall} (hW : W.length ≤ 16) (hs : ∀ w ∈ W, w.S
 section
 variable {P : Solid} {c D : ℕ} {b : Box} {k : ℕ → Bool}
 
-theorem leafOn_spec (hP : P.Fits) {l : List Pt} (hl : l ∈ P.lists) {listed sym : Bool} {n1 n2 ex : ℕ} {pv qv : ℕ → ℤ} {μ : Mul} {al : ℕ} (hc : c < 4) (o : b.Ordered)
-    (hH : Hull sym b pv qv) (h1 : (n1 : ZMod M1) = P4 pv) (h2 : (n2 : ZMod M1) = P4 qv) (hμ : μ.Le (2 ^ 26)) (ha : 4096 ≤ al) (ha' : al < 12288)
-    (hx : (ex : ZMod M1) = P32 fun r v => P.unit * Mz μ al (nu pv qv) (tC c b r) (uC c b 0 r) (uC c b 1 r) (uC c b 2 r) |tC c b r| v)
+theorem leafOn_spec {d : ℕ} (hd : d ≤ 2) (hP : P.Fits) {l : List Pt} (hl : l ∈ P.lists) {listed sym : Bool} {n1 n2 ex : ℕ} {pv qv : ℕ → ℤ} {μ : Mul} {al : ℕ} (hc : c < 4) (o : b.Ordered)
+    (hH : Hull sym b pv qv) (h1 : (n1 : ZMod M1) = P4 pv) (h2 : (n2 : ZMod M1) = P4 qv) (hμ : μ.Le (2 ^ 26)) (ha : 4096 ≤ al) (ha' : al < 2 ^ 15)
+    (hx : (ex : ZMod M1) = P32 fun r v => P.unit * Mz d μ al (nu pv qv) (tC c b r) (uC c b 0 r) (uC c b 1 r) (uC c b 2 r) |tC c b r| v)
     (h : leafOn ⟨l, P.m⟩ listed c n1 n2 b D ex k = true) :
     let r := Reading.leaf listed l.length (⟨l, P.m⟩ : Points).bits D
-    (∃ D', k D' = true) ∧ (∀ i, ∑ s ∈ Finset.range 8, r.γ i s = 0) ∧ ListOK l P.unit μ al r.γ (fun s => pick l (r.idx s)) c pv qv b := by
+    (∃ D', k D' = true) ∧ (∀ i, ∑ s ∈ Finset.range 8, r.γ i s = 0) ∧ ListOK d l P.unit μ al r.γ (fun s => pick l (r.idx s)) c pv qv b := by
   intro r
   have hQ := (P.lists_ok hl).2
   have hne := P.lists_ne hl
@@ -442,14 +442,14 @@ theorem leafOn_spec (hP : P.Fits) {l : List Pt} (hl : l ∈ P.lists) {listed sym
     (by exact_mod_cast hm1) (fun i l v hv => ?_) bm (fun r _ v hv => ?_) hT h
   · rw [← dw]; exact (b1 i (8 + l) (by omega) v hv).trans (by linarith)
   · have d := cC_bd (c := c) o r
-    exact (abs_mul_le (Nat.abs_cast P.unit).le (Mz_bd hμ ha ha' (fun i => hν i v hv) d.1 (d.2 0) (d.2 1) (d.2 2))).trans_eq (mul_comm _ _)
+    exact (abs_mul_le (Nat.abs_cast P.unit).le (Mz_bd hd hμ ha ha' (fun i => hν i v hv) d.1 (d.2 0) (d.2 1) (d.2 2))).trans_eq (mul_comm _ _)
 
-theorem leaf_spec (hP : P.Fits) {sym : Bool} {W : List Wall} {n1 n2 ex : ℕ} {pv qv : ℕ → ℤ} {μ : Mul} {al : ℕ} (hc : c < 4) (o : b.Ordered) (hH : Hull sym b pv qv)
-    (h1 : (n1 : ZMod M1) = P4 pv) (h2 : (n2 : ZMod M1) = P4 qv) (hμ : μ.Le (2 ^ 26)) (ha : 4096 ≤ al) (ha' : al < 12288)
-    (hμ0 : ∀ n t u, Cell W n t u → μ.Holds n t u)
-    (hx : (ex : ZMod M1) = P32 fun r v => P.unit * Mz μ al (nu pv qv) (tC c b r) (uC c b 0 r) (uC c b 1 r) (uC c b 2 r) |tC c b r| v)
-    (h : leaf P c n1 n2 b D ex k = true) : (∃ D', k D' = true) ∧ LeafOK P W c pv qv b := by
-  have hs := fun {l : List Pt} (hl : l ∈ P.lists) {k : ℕ → Bool} => leafOn_spec (k := k) (D := D) (listed := P.listed) hP hl hc o hH h1 h2 hμ ha ha' hx
+theorem leaf_spec {d : ℕ} (hd : d ≤ 2) (hP : P.Fits) {sym : Bool} {W : List Wall} {n1 n2 ex : ℕ} {pv qv : ℕ → ℤ} {μ : Mul} {al : ℕ} (hc : c < 4) (o : b.Ordered) (hH : Hull sym b pv qv)
+    (h1 : (n1 : ZMod M1) = P4 pv) (h2 : (n2 : ZMod M1) = P4 qv) (hμ : μ.Le (2 ^ 26)) (ha : 4096 ≤ al) (ha' : al < 2 ^ 15)
+    (hμ0 : ∀ n t u, Cell d W n t u → μ.Holds d n t u)
+    (hx : (ex : ZMod M1) = P32 fun r v => P.unit * Mz d μ al (nu pv qv) (tC c b r) (uC c b 0 r) (uC c b 1 r) (uC c b 2 r) |tC c b r| v)
+    (h : leaf P c n1 n2 b D ex k = true) : (∃ D', k D' = true) ∧ LeafOK P d W c pv qv b := by
+  have hs := fun {l : List Pt} (hl : l ∈ P.lists) {k : ℕ → Bool} => leafOn_spec (k := k) (D := D) (listed := P.listed) hd hP hl hc o hH h1 h2 hμ ha ha' hx
   have he : ∀ {l : List Pt}, l ∈ P.lists → Reading.leaf P.listed l.length (⟨l, P.m⟩ : Points).bits D = Reading.leaf P.listed P.pts.length P.bits D :=
     fun hl => by unfold Points.bits; rw [(P.lists_ok hl).1]
   unfold leaf at h
@@ -469,26 +469,26 @@ theorem leaf_spec (hP : P.Fits) {sym : Bool} {W : List Wall} {n1 n2 ex : ℕ} {p
   · have := (hs hl (hmore _ h.1 l hl')).2.2
     rwa [he hl] at this
 
-theorem sqs_cast {R : ℕ} {pv qv : ℕ → ℤ} (h : (R : ZMod M1) = P4 fun v => pv v ^ 2 + qv v ^ 2) :
-    ((sqs R : ℕ) : ZMod M1) = P4 fun v => 2 * (nu pv qv 0 v ^ 2 + nu pv qv 1 v ^ 2 + nu pv qv 2 v ^ 2) := by
-  show ((2 * (SS * one4 + R) : ℕ) : ZMod M1) = _
+theorem sqs_cast {d R : ℕ} {pv qv : ℕ → ℤ} (h : (R : ZMod M1) = P4 fun v => pv v ^ 2 + qv v ^ 2) :
+    ((sqs d R : ℕ) : ZMod M1) = P4 fun v => d * (nu pv qv 0 v ^ 2 + nu pv qv 1 v ^ 2 + nu pv qv 2 v ^ 2) := by
+  show ((d * (SS * one4 + R) : ℕ) : ZMod M1) = _
   rw [Nat.cast_mul, Nat.cast_add, Nat.cast_mul, h, one4_cast]
   unfold P4 SS nu; simp only [Finset.sum_range_succ, Finset.sum_range_zero]; push_cast; ring
 
-theorem leafA_spec (hP : P.Fits) {sym : Bool} (W : List Wall) (hc : c < 4) (o : b.Ordered) (h : leafA P sym c D k b = true) :
-    (∃ D', k D' = true) ∧ ∃ pv qv, Hull sym b pv qv ∧ LeafOK P W c pv qv b := by
+theorem leafA_spec (hP : P.Fits) {sym : Bool} (d : ℕ) (hd : d ≤ 2) (W : List Wall) (hc : c < 4) (o : b.Ordered) (h : leafA P sym c D k b = true) :
+    (∃ D', k D' = true) ∧ ∃ pv qv, Hull sym b pv qv ∧ LeafOK P d W c pv qv b := by
   obtain ⟨pv, qv, n1, n2, R, h, hH, h1, h2, _⟩ := views_spec o h
-  have := leaf_spec hP (W := W) (μ := .none) (al := 4096) hc o hH h1 h2 (by constructor <;> simp [Mul.none]) le_rfl (by norm_num) (fun n t u _ => Mul.none_holds n t u)
+  have := leaf_spec hd hP (W := W) (μ := .none) (al := 4096) hc o hH h1 h2 (by constructor <;> simp [Mul.none]) le_rfl (by norm_num) (fun n t u _ => Mul.none_holds d n t u)
     (by simp [Mz, Mul.none, ← P32_zero]) h
   exact ⟨this.1, pv, qv, hH, this.2⟩
 
 theorem leafB_spec (hP : P.Fits) {S : Symmetry} (hc : c < 4) (o : b.Ordered) (h : leafB P S c D k b = true) :
-    (∃ D', k D' = true) ∧ ∃ pv qv, Hull S.sorted b pv qv ∧ LeafOK P S.walls c pv qv b := by
+    (∃ D', k D' = true) ∧ ∃ pv qv, Hull S.sorted b pv qv ∧ LeafOK P S.rad S.walls c pv qv b := by
   obtain ⟨pv, qv, n1, n2, R, h, hH, h1, h2, hR⟩ := views_spec o h
   obtain ⟨T, U0, U1, U2, AT, h, hT, hU0, hU1, hU2, hA⟩ := lins_spec hc h
-  obtain ⟨D', s, μ, h, hs, hμ, hμ0⟩ := mults_spec S.small.1 S.small.2 (Nat.mod_lt _ (by norm_num)) h
-  have := leaf_spec hP (al := Nat.add 6656 (Nat.mul 320 (Nat.mod D' 16))) hc o hH h1 h2 hμ (by rw [natAdd]; omega)
-    (by rw [natAdd, natMul]; have := Nat.mod_lt D' (show 0 < 16 by norm_num); show 6656 + 320 * (D' % 16) < 12288; omega) hμ0
+  obtain ⟨D', s, μ, h, hs, hμ, hμ0⟩ := mults_spec (d := S.rad) S.small.1 S.small.2 (Nat.mod_lt _ (by norm_num)) h
+  have hal := slope_le S.rad (i := Nat.mod D' 16) (Nat.mod_lt _ (by norm_num))
+  have := leaf_spec S.rad_le hP hc o hH h1 h2 hμ hal.1 hal.2 hμ0
     (by rw [natMul, Nat.cast_mul, ext_spec (ν := nu pv qv) hs rfl h1 h2 (sqs_cast hR) hT hU0 hU1 hU2 hA, ← P32_smul, Int.cast_natCast]) h
   exact ⟨this.1, pv, qv, hH, this.2⟩
 
