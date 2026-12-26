@@ -142,6 +142,59 @@ public import MinimalityExtra.SliceMirror
 public import MinimalityExtra.SliceMirrorType34
 public import MinimalityExtra.ChordWalls
 public import MinimalityExtra.ChordWallsMirror
+public import MinimalityExtra.AltitudeWall
+public import MinimalityExtra.AltitudeWallMirror
+public import MinimalityExtra.LeverPentagon
+public import MinimalityExtra.PentagonOutline
+public import MinimalityExtra.MirrorPlaneView
+public import MinimalityExtra.ClosingMoves
+public import MinimalityExtra.ClosingRotations
+public import MinimalityExtra.HeldVertices
+public import MinimalityExtra.LevelWideAngle
+public import MinimalityExtra.PentagonalCone
+public import MinimalityExtra.SelfPolarApex
+public import MinimalityExtra.TwoShears
+public import MinimalityExtra.SectionShadow
+public import MinimalityExtra.ParallelogramShadow
+public import MinimalityExtra.ObliqueBox
+public import MinimalityExtra.LevelSideConverging
+public import MinimalityExtra.EdgeOnSection
+public import MinimalityExtra.MirrorTip
+public import MinimalityExtra.LongerChord
+public import MinimalityExtra.AcuteAngle
+public import MinimalityExtra.TipFaceView
+public import MinimalityExtra.OuterFaceOrder
+public import MinimalityExtra.MirrorViews
+public import MinimalityExtra.ParallelogramSection
+public import MinimalityExtra.RoofSection
+public import MinimalityExtra.LeverAlongAnEdge
+public import MinimalityExtra.FoldedRoof
+public import MinimalityExtra.ReciprocalViews
+public import MinimalityExtra.LeverInAnyDirection
+public import MinimalityExtra.TwoFacesAtAPole
+public import MinimalityExtra.AnEdgeAndOneMoreView
+public import MinimalityExtra.NopertWidth
+public import MinimalityExtra.EdgeToTheCap
+public import MinimalityExtra.ParallelTrianglesSlideCloses
+public import MinimalityExtra.FreePentagon
+public import MinimalityExtra.ParallelTrianglesProducts
+public import MinimalityExtra.TwistedTriangles
+public import MinimalityExtra.DistortedTriangle
+public import MinimalityExtra.TipChordPassage
+public import MinimalityExtra.ContactScreen
+public import MinimalityExtra.HubInFront
+public import MinimalityExtra.TwoLargeCaps
+public import MinimalityExtra.SkewAxes
+public import MinimalityExtra.TipPiercing
+public import MinimalityExtra.RightAngledTip
+public import MinimalityExtra.TiltedRoof
+public import MinimalityExtra.LevelOnAPath
+public import MinimalityExtra.TiltedRoofCorner
+public import MinimalityExtra.RoofTiltedBack
+public import MinimalityExtra.RightPrismSection
+public import MinimalityExtra.ContactMirror
+public import MinimalityExtra.AffineFamilyNear
+public import MinimalityExtra.EdgeSlab
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
 public import MinimalityExtra.ChordRoom
@@ -153,6 +206,13 @@ public import MinimalityExtra.FacePairWall
 public import MinimalityExtra.SeptopertRegion
 public import MinimalityExtra.ClosedFitBelow
 public import MinimalityExtra.ClosedFitBelowRegion
+public import MinimalityExtra.SeptopertRegionBox
+public import MinimalityExtra.BelowFifthPlane
+public import MinimalityExtra.SeptopertIsland
+public import MinimalityExtra.TurningBlock
+public import MinimalityExtra.CoveringPair
+public import MinimalityExtra.SingularFlex
+public import MinimalityExtra.SingularStretch
 public import MinimalityExtra.ThreefoldForces
 public import MinimalityExtra.ThreefoldForcesWide
 public import MinimalityExtra.ThreefoldRightAngles
@@ -1894,3 +1954,921 @@ theorem MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert :
 
 /-- info: 'ClosedFitBelow.isRupert_below' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ClosedFitBelow.isRupert_below
+
+-- Half a turn of the outline in a block of deep corners; two disjoint faces that contain all vertices.
+/-- info: 'MinimalityExtra.turningBlockIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.turningBlockIsLocallyRupert
+
+/-- info: 'MinimalityExtra.levelSlopesForTwoFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelSlopesForTwoFacesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.oneHillForTwoFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneHillForTwoFacesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoDisjointFacesThatContainAllVerticesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoDisjointFacesThatContainAllVerticesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoDisjointFacesFarFromTheirLineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoDisjointFacesFarFromTheirLineIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoDisjointFacesAtARightAngleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoDisjointFacesAtARightAngleIsLocallyRupert
+
+-- Isolated noperts: moves that are always possible.
+/-- info: 'MinimalityExtra.criticalLengthsKeepNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.criticalLengthsKeepNopert
+
+/-- info: 'MinimalityExtra.flexibleNopertIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.flexibleNopertIsNotIsolated
+
+/-- info: 'MinimalityExtra.separatedNopertIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.separatedNopertIsNotIsolated
+
+/-- info: 'MinimalityExtra.hiddenVertexCanMove' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hiddenVertexCanMove
+
+/-- info: 'MinimalityExtra.stretchedNopertIsNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.stretchedNopertIsNopert
+
+/-- info: 'MinimalityExtra.oneExceptionalRotationIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneExceptionalRotationIsNotIsolated
+
+-- The island of Septopert Classic: its size, and the fifth wall.
+/-- info: 'MinimalityExtra.septopertRegionIsSmall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.septopertRegionIsSmall
+
+/-- info: 'MinimalityExtra.solidsBelowAPlaneAreRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidsBelowAPlaneAreRupert
+
+/-- info: 'MinimalityExtra.outsideSeptopertIslandIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.outsideSeptopertIslandIsRupert
+
+-- Two chords perpendicular to a plane, seen along a line of the plane.
+theorem MinimalityExtra.highChordIsLocallyRupert : MinimalityExtra.HighChordIsLocallyRupert :=
+  fun _ _ _ _ _ _ _ _ _ _ hn he hf hef hen hfn hb₁ hb₂ ha₁ ha₂ hA hF hkF hkA hl =>
+    MinimalityExtra.AltitudeWall.isLocallyRupert_of_high_chord
+      ⟨hn, he, hf, hef, hen, hfn, hb₁, hb₂, ha₁, ha₂, hA, hF, hkA, hkF⟩ fun q hq => Or.inl (hl q hq)
+
+theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWallIsLocallyRupert := by
+  intro F B A Y n f e b a h d hh hd hn he hf hef hen hfn hb ha hA hF hkF hkA hY hmax hc
+  simp only [hh, hd] at hkF hkA hmax hc
+  exact MinimalityExtra.AltitudeWall.isLocallyRupert_of_altitudes
+    ⟨hn, he, hf, hef, hen, hfn, hb, hb, ha, ha, hA, hF, hkA, hkF⟩ hY hmax hc
+
+/-- info: 'MinimalityExtra.highChordIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.highChordIsLocallyRupert
+
+/-- info: 'MinimalityExtra.altitudeWallIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.altitudeWallIsLocallyRupert
+
+-- One end of the second chord outside the triangle, the other inside: always locally Rupert.
+/-- info: 'MinimalityExtra.AltitudeWall.isLocallyRupert_of_one_end' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AltitudeWall.isLocallyRupert_of_one_end
+
+-- A solid of type 34 with a mirror that is not locally Rupert is behind four more walls.
+/-- info: 'MinimalityExtra.AltitudeWall.altitudeWalls_of_mirror' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AltitudeWall.altitudeWalls_of_mirror
+
+-- A pentagon as the outline: four paths, and a condition on the shape at a vertex of degree 5.
+/-- info: 'MinimalityExtra.pentagonWithATriangleInFrontIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonWithATriangleInFrontIsLocallyRupert
+
+/-- info: 'MinimalityExtra.leverAtAVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.leverAtAVertexIsLocallyRupert
+
+-- Moves of the vertices that close all contacts.
+/-- info: 'MinimalityExtra.closingMoveKeepsNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.closingMoveKeepsNopert
+
+/-- info: 'MinimalityExtra.closingMoveKeepsNopertWithFreeMotions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.closingMoveKeepsNopertWithFreeMotions
+
+/-- info: 'MinimalityExtra.closableNopertIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.closableNopertIsNotIsolated
+
+/-- info: 'MinimalityExtra.independentWallsDoNotIsolate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.independentWallsDoNotIsolate
+
+-- What a pentagonal outline tells about the heights of its corners.
+/-- info: 'MinimalityExtra.pentagonalOutlineInequalities' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonalOutlineInequalities
+
+-- Every pentagonal outline with corners that are not coplanar has the numbering that this needs.
+/-- info: 'MinimalityExtra.pentagonalOutlineHasNumbering' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonalOutlineHasNumbering
+
+-- Coplanar corners of the outline, for any number of corners.
+/-- info: 'MinimalityExtra.flatOutlineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.flatOutlineIsLocallyRupert
+
+-- A view in a mirror plane: The depth increases along half of the outline.
+/-- info: 'MinimalityExtra.viewInAMirrorPlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewInAMirrorPlaneIsLocallyRupert
+
+-- The same without a mirror.
+/-- info: 'MinimalityExtra.MirrorPlaneView.isLocallyRupert_of_climbs' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.MirrorPlaneView.isLocallyRupert_of_climbs
+
+-- Held vertices: what stops a vertex of a nopert that cannot move into the solid, or out of it.
+/-- info: 'MinimalityExtra.vertexIsHeldFromInside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.vertexIsHeldFromInside
+
+/-- info: 'MinimalityExtra.vertexIsHeldFromOutside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.vertexIsHeldFromOutside
+
+/-- info: 'MinimalityExtra.heldCornerDoesNotMove' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heldCornerDoesNotMove
+
+/-- info: 'MinimalityExtra.symmetryHoldsAllVertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.symmetryHoldsAllVertices
+
+-- An extremal nopert has many held vertices.
+/-- info: 'MinimalityExtra.compactKindHasHeldNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.compactKindHasHeldNopert
+
+/-- info: 'MinimalityExtra.simplicialTypeIsCompact' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.simplicialTypeIsCompact
+
+/-- info: 'MinimalityExtra.sevenVertexTypeHasHeldNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenVertexTypeHasHeldNopert
+
+-- A level side of the shadow with a wide angle.
+/-- info: 'MinimalityExtra.levelSideWithWideAngleIsFree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelSideWithWideAngleIsFree
+
+/-- info: 'MinimalityExtra.levelSideBetweenParallelSidesIsFree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelSideBetweenParallelSidesIsFree
+
+-- Every pentagonal cone is self-polar for exactly one inner product.
+/-- info: 'MinimalityExtra.pentagonalConeIsSelfPolar' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonalConeIsSelfPolar
+
+/-- info: 'MinimalityExtra.pentagonalConeHasSelfPolarImage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonalConeHasSelfPolarImage
+
+/-- info: 'MinimalityExtra.selfPolarApexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.selfPolarApexIsLocallyRupert
+
+-- Two perpendicular shears of the shadow add up to a turn.
+/-- info: 'MinimalityExtra.viewIsFreeIffSomeMotionIsInward' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewIsFreeIffSomeMotionIsInward
+
+/-- info: 'MinimalityExtra.twoPerpendicularShearsMakeAFreeView' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoPerpendicularShearsMakeAFreeView
+
+/-- info: 'MinimalityExtra.rightAngleOfShearsMakesAFreeView' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngleOfShearsMakesAFreeView
+
+/-- info: 'MinimalityExtra.shearsForAnOrderOfDepthsMakeAnAcuteAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shearsForAnOrderOfDepthsMakeAnAcuteAngle
+
+-- A plane section that holds an enlarged shadow; affine maps into the solid; solids near boxes.
+/-- info: 'MinimalityExtra.sectionHoldsShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sectionHoldsShadowIsRupert
+
+/-- info: 'MinimalityExtra.affineSelfMapIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.affineSelfMapIsRupert
+
+/-- info: 'MinimalityExtra.solidNearBoxIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearBoxIsRupert
+
+/-- info: 'MinimalityExtra.solidNearCubeIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearCubeIsRupert
+
+/-- info: 'MinimalityExtra.inwardAffineFieldIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.inwardAffineFieldIsLocallyRupert
+
+-- A parallelogram as a shadow: Rupert near the half-turn, or a double normal through the axis.
+/-- info: 'MinimalityExtra.parallelogramShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.parallelogramShadowIsRupert
+
+/-- info: 'MinimalityExtra.nopert_parallelogramShadow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopert_parallelogramShadow
+
+/-- info: 'SameShadow.parallelogramShadow_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms SameShadow.parallelogramShadow_example
+
+-- Boxes without a corner, right and oblique.
+/-- info: 'MinimalityExtra.boxWithoutCornerHasLargeSection' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.boxWithoutCornerHasLargeSection
+
+/-- info: 'MinimalityExtra.solidWithBoxWithoutCornerIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidWithBoxWithoutCornerIsRupert
+
+/-- info: 'MinimalityExtra.solidNearObliqueBoxWithoutCornerIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearObliqueBoxWithoutCornerIsRupert
+
+/-- info: 'MinimalityExtra.obliqueBoxWithoutCornerHasOneHill' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.obliqueBoxWithoutCornerHasOneHill
+
+/-- info: 'MinimalityExtra.sevenPointsNearObliqueBoxAreRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenPointsNearObliqueBoxAreRupert
+
+-- A level side of the shadow whose neighbors come together.
+/-- info: 'MinimalityExtra.levelSideWithConvergingNeighborsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelSideWithConvergingNeighborsIsLocallyRupert
+
+-- A shadow laid along an edge, in a plane section through this edge.
+/-- info: 'MinimalityExtra.shadowInQuadrilateralSectionIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shadowInQuadrilateralSectionIsRupert
+
+/-- info: 'MinimalityExtra.edgeLongerThanShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeLongerThanShadowIsRupert
+
+/-- info: 'MinimalityExtra.isRupert_of_edge_two_bounds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isRupert_of_edge_two_bounds
+
+/-- info: 'EdgeOnSection.edgeMap_example' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms EdgeOnSection.edgeMap_example
+
+-- Two chords perpendicular to a pentagon: open sides, or an obtuse corner.
+theorem MinimalityExtra.chordsAtOpenSidesIsLocallyRupert : MinimalityExtra.ChordsAtOpenSidesIsLocallyRupert :=
+  MinimalityExtra.MirrorTip.isLocallyRupert_of_open_sides
+
+theorem MinimalityExtra.chordsAtAnObtuseCornerIsLocallyRupert : MinimalityExtra.ChordsAtAnObtuseCornerIsLocallyRupert :=
+  MinimalityExtra.MirrorTip.isLocallyRupert_of_obtuse_corner
+
+/-- info: 'MinimalityExtra.chordsAtOpenSidesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.chordsAtOpenSidesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.chordsAtAnObtuseCornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.chordsAtAnObtuseCornerIsLocallyRupert
+
+-- The faces of the Septopert, a mirror, and an obtuse corner at the tip.
+/-- info: 'MinimalityExtra.MirrorTip.obtuseTip_of_mirror' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.MirrorTip.obtuseTip_of_mirror
+
+-- An octahedron with one cap and a mirror: the longer chord is away from the tip.
+/-- info: 'MinimalityExtra.longerChordAwayFromTheTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.longerChordAwayFromTheTipIsLocallyRupert
+
+-- A view along the line through two vertices: three vertices around a corner of the shadow.
+/-- info: 'Minimality.EdgeViewFan.fan_of_edgeView' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.EdgeViewFan.fan_of_edgeView
+
+-- An axis parallel to the screen with at most two lowest and at most two highest vertices, and double normals.
+theorem MinimalityExtra.edgeSlabIsLocallyRupert : MinimalityExtra.EdgeSlabIsLocallyRupert :=
+  fun _ _ _ _ _ _ _ _ hflat hturn hlow htop =>
+    Minimality.EdgeSlab.isLocallyRupert hflat hturn (fun v => Set.ext_iff.1 hlow v) fun v => Set.ext_iff.1 htop v
+
+theorem MinimalityExtra.doubleNormalIsLocallyRupert : MinimalityExtra.DoubleNormalIsLocallyRupert :=
+  fun _ _ _ _ _ p q _ hu hoff hlow htop hp hq hquad =>
+    Minimality.EdgeSlab.isLocallyRupert_of_doubleNormal (n := q - p) (by rw [real_inner_comm]; exact hu) hoff
+      (fun v => Set.ext_iff.1 hlow v) (fun v => Set.ext_iff.1 htop v) hp (by rwa [add_sub_cancel]) hquad
+
+/-- info: 'MinimalityExtra.edgeSlabIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeSlabIsLocallyRupert
+
+/-- info: 'MinimalityExtra.doubleNormalIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.doubleNormalIsLocallyRupert
+
+-- An example with crossing edges, where `ScreenAxisIsLocallyRupert` does not apply at the same view.
+/-- info: 'Minimality.EdgeSlab.isLocallyRupert_crossing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.EdgeSlab.isLocallyRupert_crossing
+
+/-- info: 'Minimality.EdgeSlab.not_separated_crossing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.EdgeSlab.not_separated_crossing
+
+-- A capped octahedron with a mirror: an acute angle at the tip, and the three theorems together.
+/-- info: 'MinimalityExtra.acuteAngleAtTheTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.acuteAngleAtTheTipIsLocallyRupert
+
+/-- info: 'MinimalityExtra.obtuseTipOfMirrorSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.obtuseTipOfMirrorSolidThatIsNotLocallyRupert
+
+-- An octahedron with one cap: a view in the plane of a face at the tip, and a view along an edge.
+theorem MinimalityExtra.hiddenPairAtATipFaceIsLocallyRupert : MinimalityExtra.HiddenPairAtATipFaceIsLocallyRupert :=
+  fun _ _ H hu h2 h5 => Minimality.TipFaceView.isLocallyRupert_of_face_view H
+    (by rw [hu, Minimality.TipFaceView.cross_eq, Minimality.TipFaceView.cross_eq]) h2 h5
+
+theorem MinimalityExtra.edgeNextToTheTipIsLocallyRupert : MinimalityExtra.EdgeNextToTheTipIsLocallyRupert :=
+  fun _ H hA hB h35 h3 => Minimality.TipFaceView.isLocallyRupert_of_edge H hA hB h35 h3
+
+/-- info: 'MinimalityExtra.hiddenPairAtATipFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hiddenPairAtATipFaceIsLocallyRupert
+
+/-- info: 'MinimalityExtra.edgeNextToTheTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeNextToTheTipIsLocallyRupert
+
+-- The outer faces of a tetrahedron with three caps.
+/-- info: 'MinimalityExtra.outerFacesOfTricappedNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.outerFacesOfTricappedNoperts
+
+-- The interval lemma, and an example of the type.
+/-- info: 'Minimality.TricappedInterval.interval' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedInterval.interval
+
+/-- info: 'Minimality.TricappedInterval.folds' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedInterval.folds
+
+/-- info: 'Minimality.TricappedInterval.example30_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedInterval.example30_isLocallyRupert
+
+-- The pentagon lemma for tetrahedra with three caps, and the difference of the scalar products.
+/-- info: 'Minimality.TricappedInterval.caps_above_hub_closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedInterval.caps_above_hub_closed
+
+/-- info: 'Minimality.TricappedInterval.gap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedInterval.gap
+
+-- A capped octahedron with a mirror: four views.
+/-- info: 'MinimalityExtra.viewsOfMirrorSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewsOfMirrorSolidThatIsNotLocallyRupert
+
+-- A shadow in a parallelogram section, tested by two widths, and roofs over a tetragon.
+/-- info: 'MinimalityExtra.parallelogramSectionIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.parallelogramSectionIsRupert
+
+/-- info: 'MinimalityExtra.roofIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.roofIsRupert
+
+-- Passages with a copy that has two or three points in common with the solid.
+theorem MinimalityExtra.copyWithContactsInATriangleIsRupert : MinimalityExtra.CopyWithContactsInATriangleIsRupert :=
+  fun _ hV _ hg _ _ _ _ h₀ h₁ h₂ hc h => MinimalityExtra.ContactPassage.isRupert_of_triangle hg h₀ h₁ h₂ hV
+    (MinimalityExtra.ContactPassage.cross_ne_zero_of_not_collinear hc) h
+
+theorem MinimalityExtra.chordAndTwoVerticesIsRupert : MinimalityExtra.ChordAndTwoVerticesIsRupert :=
+  fun _ _ _ _ _ _ _ hli hr hd hNt hNa ht ha hC hC' h => MinimalityExtra.ContactMirror.isRupert_of_chord hli hr hd hNt hNa ht ha hC hC' h
+
+theorem MinimalityExtra.movedVertexInSeptopertFamilyIsRupert : MinimalityExtra.MovedVertexInSeptopertFamilyIsRupert :=
+  fun _ _ _ _ _ hli hn hi h1 h2 hz hzx hZ hZX hX hne => MinimalityExtra.ContactMirror.isRupert_of_moved_vertex hli hn hi h1 h2 hz hzx hZ hZX hX hne
+
+/-- info: 'MinimalityExtra.copyWithContactsInATriangleIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.copyWithContactsInATriangleIsRupert
+
+/-- info: 'MinimalityExtra.chordAndTwoVerticesIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.chordAndTwoVerticesIsRupert
+
+/-- info: 'MinimalityExtra.movedVertexInSeptopertFamilyIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.movedVertexInSeptopertFamilyIsRupert
+
+/-- info: 'MinimalityExtra.ContactMirror.isRupert_of_moved_tip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ContactMirror.isRupert_of_moved_tip
+
+/-- info: 'MinimalityExtra.ContactMirror.example_chord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ContactMirror.example_chord
+
+/-- info: 'MinimalityExtra.ContactMirror.example_moved_vertex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ContactMirror.example_moved_vertex
+
+-- Affine images of the Septopert's family.
+theorem MinimalityExtra.copyWithContactsOnAnySegmentIsRupert : MinimalityExtra.CopyWithContactsOnAnySegmentIsRupert :=
+  fun _ hV _ hg _ _ _ hp hq h => MinimalityExtra.AffineFamily.isRupert_of_any_segment hg hV hp hq h
+
+theorem MinimalityExtra.affineImageOfSeptopertFamilyIsRupertOrSymmetric : MinimalityExtra.AffineImageOfSeptopertFamilyIsRupertOrSymmetric :=
+  fun p _ _ hli hz hzx h1 h hN => MinimalityExtra.AffineFamily.symmetric_of_not_isRupert
+    (by convert hli using 1; funext i; fin_cases i <;> rfl) hz hzx h1 (h 0 1 (by decide)) (h 1 2 (by decide)) (h 2 0 (by decide)) hN
+
+theorem MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric : MinimalityExtra.AffineImageNearSeptopertFamilyIsRupertOrSymmetric :=
+  fun e x z f hli h1 hg hz hz' hx hxz h0 hf hN => MinimalityExtra.AffineFamily.symmetric_of_affine_image e x z f hli h1 hg hz hz' hx hxz h0 hf hN
+
+/-- info: 'MinimalityExtra.copyWithContactsOnAnySegmentIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.copyWithContactsOnAnySegmentIsRupert
+
+/-- info: 'MinimalityExtra.affineImageOfSeptopertFamilyIsRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.affineImageOfSeptopertFamilyIsRupertOrSymmetric
+
+/-- info: 'MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric
+
+/-- info: 'MinimalityExtra.AffineFamily.isLocallyRupert_of_chords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AffineFamily.isLocallyRupert_of_chords
+
+/-- info: 'MinimalityExtra.AffineFamily.close_of_box' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AffineFamily.close_of_box
+
+/-- info: 'MinimalityExtra.AffineFamily.example_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AffineFamily.example_affine
+
+-- A lever along an edge, and folded roofs.
+/-- info: 'MinimalityExtra.leverAlongAnEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.leverAlongAnEdgeIsLocallyRupert
+
+/-- info: 'MinimalityExtra.foldedRoofIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.foldedRoofIsLocallyRupert
+
+/-- info: 'MinimalityExtra.roof_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.roof_isLocallyRupert
+
+/-- info: 'MinimalityExtra.tiltedRoofIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tiltedRoofIsLocallyRupert
+
+-- Two views that talk back to each other, and the middle pair of a capped octahedron.
+/-- info: 'MinimalityExtra.viewsWithoutMetricAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewsWithoutMetricAreLocallyRupert
+
+/-- info: 'MinimalityExtra.reciprocalViewsAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.reciprocalViewsAreLocallyRupert
+
+/-- info: 'MinimalityExtra.middlePairIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.middlePairIsLocallyRupert
+
+/-- info: 'MinimalityExtra.cyclic_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cyclic_isLocallyRupert
+
+/-- info: 'MinimalityExtra.leverInAnyDirectionIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.leverInAnyDirectionIsLocallyRupert
+
+/-- info: 'MinimalityExtra.edgeToTheCapIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeToTheCapIsLocallyRupert
+
+theorem MinimalityExtra.twoParallelTrianglesReflectionIsRupert : MinimalityExtra.TwoParallelTrianglesReflectionIsRupert :=
+  fun p _ _ hli hm h h0 h2 hc hab hne hD => MinimalityExtra.ParallelTriangles.isRupert_of_reflection
+    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hc hab hm (h 0) (h 1) (h 2) h0 h2 hD hne
+
+theorem MinimalityExtra.twoParallelTrianglesNopertHasEqualProducts : MinimalityExtra.TwoParallelTrianglesNopertHasEqualProducts := by
+  intro p h m hli hm hh hN
+  obtain ⟨h1, t, ht, h2, h3, h4⟩ := MinimalityExtra.ParallelTriangles.equal_products
+    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hm (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 1).2 (hh 2).2 hN
+  exact ⟨h1, by linarith, by linarith, by linarith⟩
+
+/-- info: 'MinimalityExtra.twoParallelTrianglesReflectionIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesReflectionIsRupert
+
+/-- info: 'MinimalityExtra.twoParallelTrianglesNopertHasEqualProducts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesNopertHasEqualProducts
+
+theorem MinimalityExtra.twoParallelTrianglesNopertInequalities : MinimalityExtra.TwoParallelTrianglesNopertInequalities := by
+  intro p h m t hli hm hh hR ht hN i j k hij hjk hik
+  obtain ⟨t', h1, h2, h3, H⟩ := MinimalityExtra.ParallelTriangles.rows_of_not_isRupert
+    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hm (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 1).2 (hh 2).2 hR hN
+  obtain rfl : t = t' := by linarith
+  have key : ∀ {x y z X Y Z : ℝ}, MinimalityExtra.ParallelTriangles.OrderedRows x y z m t X Y Z → x + y + z = h 0 + h 1 + h 2 →
+      (y - m) * Y ≤ (x + m - 1) * X ∧ t * (h 0 + h 1 + h 2 - m - 1) * (X + Y) ≤ (x + y - m - 1) * (X * Y) ∧
+      x * (x - m) * X ≤ (1 - y) * (y - m) * Y + z * (1 - z) * Z + t * (h 0 + h 1 + h 2 - m - 1) ^ 2 := by
+    intro x y z X Y Z O e
+    rw [← e]; exact ⟨O.q, O.k, O.e⟩
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> first
+    | exact absurd rfl hij
+    | exact absurd rfl hjk
+    | exact absurd rfl hik
+    | exact key H.r012 (show h 0 + h 1 + h 2 = _ by ring)
+    | exact key H.r021 (show h 0 + h 2 + h 1 = _ by ring)
+    | exact key H.r102 (show h 1 + h 0 + h 2 = _ by ring)
+    | exact key H.r120 (show h 1 + h 2 + h 0 = _ by ring)
+    | exact key H.r201 (show h 2 + h 0 + h 1 = _ by ring)
+    | exact key H.r210 (show h 2 + h 1 + h 0 = _ by ring)
+
+theorem MinimalityExtra.freePentagonIsLocallyRupert : MinimalityExtra.FreePentagonIsLocallyRupert := by
+  intro V u r hr ho y0 y1 y2 z0 z1 z2 z3 hB
+  have e : ∀ x y : ℝ³, MinimalityExtra.det3 x y u = Minimality.det3 x y u := fun x y => by simp only [MinimalityExtra.det3, Minimality.det3_expand]
+  simp only [e] at ho y0 y1 y2
+  exact (Minimality.FreePentagon.hasInwardMotion_of_pentagon (hr 0) (hr 1) (hr 2) (hr 3) (hr 4) (ho 0) (ho 1) (ho 2) (ho 3) (ho 4) y0 y1 y2 z0 z1 z2 z3 hB).isLocallyRupert
+
+theorem MinimalityExtra.twoParallelTrianglesNopertHasTipAboveCenter : MinimalityExtra.TwoParallelTrianglesNopertHasTipAboveCenter := by
+  intro p h m hli hm hh hR hN
+  have hd := MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)
+  obtain ⟨h1, t, ht, h2, h3, h4⟩ := MinimalityExtra.ParallelTriangles.equal_products hd hm (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 1).2 (hh 2).2 hN
+  obtain ⟨e1, e2⟩ := MinimalityExtra.ParallelTriangles.weights_eq hd h2 h3 h4 ht h1 (hh 0).1 (hh 1).1 (hh 2).1 (hh 0).2 (hh 2).2 hR fun h => hN h.isRupert
+  replace h2 : inner ℝ (p 0) (p 1) = -t := h2
+  replace h3 : inner ℝ (p 1) (p 2) = -t := h3
+  replace h4 : inner ℝ (p 0) (p 2) = -t := h4
+  replace e1 : h 0 * (‖p 0‖ ^ 2 + t) = h 1 * (‖p 1‖ ^ 2 + t) := e1
+  replace e2 : h 1 * (‖p 1‖ ^ 2 + t) = h 2 * (‖p 2‖ ^ 2 + t) := e2
+  have key : ∀ i : Fin 3, inner ℝ (h 0 • p 0 + h 1 • p 1 + h 2 • p 2) (p i) = h 0 * (‖p 0‖ ^ 2 + t) - t * (h 0 + h 1 + h 2) := by
+    have s1 := (real_inner_comm (p 0) (p 1)).trans h2
+    have s2 := (real_inner_comm (p 1) (p 2)).trans h3
+    have s3 := (real_inner_comm (p 0) (p 2)).trans h4
+    intro i
+    simp only [inner_add_left, real_inner_smul_left]
+    fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, h2, h3, h4, s1, s2, s3, real_inner_self_eq_norm_sq] <;> linarith
+  intro i j
+  rw [inner_sub_right, key, key, sub_self]
+
+/-- info: 'MinimalityExtra.freePentagonIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.freePentagonIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoParallelTrianglesNopertHasTipAboveCenter' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesNopertHasTipAboveCenter
+
+theorem MinimalityExtra.twoParallelTrianglesAreRupertOrSymmetric : MinimalityExtra.TwoParallelTrianglesAreRupertOrSymmetric :=
+  fun p _ _ hli hm h hR hN => MinimalityExtra.ParallelTriangles.symmetric_of_not_isRupert
+    (MinimalityExtra.ContactMirror.det3_ne_zero (by convert hli using 1; funext i; fin_cases i <;> rfl)) hm (h 0).1 (h 1).1 (h 2).1 (h 0).2 (h 1).2 (h 2).2 hR hN
+
+/-- info: 'MinimalityExtra.twoParallelTrianglesNopertInequalities' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesNopertInequalities
+
+/-- info: 'MinimalityExtra.twoParallelTrianglesAreRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoParallelTrianglesAreRupertOrSymmetric
+
+-- Views of a tetrahedron with three caps in which the hub is in front.
+/-- info: 'MinimalityExtra.heightsNextToALowCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsNextToALowCap
+
+/-- info: 'MinimalityExtra.threeHeightsOfAHexagon' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeHeightsOfAHexagon
+
+/-- info: 'MinimalityExtra.twoCornersKeepTheirOrder' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoCornersKeepTheirOrder
+
+/-- info: 'MinimalityExtra.viewAlongAHubFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewAlongAHubFaceIsLocallyRupert
+
+-- A wide upright rectangle in a slab.
+theorem MinimalityExtra.wideRectangleInSlabIsRupert : MinimalityExtra.WideRectangleInSlabIsRupert :=
+  fun _ _ _ _ _ _ _ _ _ _ hu hn hn2 hz hw h00 h10 h01 h11 hb ht hy =>
+    MinimalityExtra.UprightRectangle.isRupert_of_rectangle hu hn hn2 hz hw h00 h10 h01 h11 hb ht hy
+
+theorem MinimalityExtra.solidNearWideRectangleInSlabIsRupert : MinimalityExtra.SolidNearWideRectangleInSlabIsRupert :=
+  fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hu hn hn2 hz hw h00 h10 h01 h11 hb ht h1 h2 h3 h4 hD hb0 hy hr hVW hWV =>
+    MinimalityExtra.UprightRectangle.isRupert_of_near hu hn hn2 hz hw h00 h10 h01 h11 hb ht h1 h2 h3 h4 hD hb0 hy hr hVW hWV
+
+theorem MinimalityExtra.rightPrismWithoutCornersIsRupert : MinimalityExtra.RightPrismWithoutCornersIsRupert := by
+  classical
+  intro B T p q r hr h1 h2 h3 h4 h5 h6 h7
+  convert MinimalityExtra.UprightRectangle.isRupert_of_prism hr h1 h2 h3 h4 (by convert h5) (by convert h6) (by convert h7)
+
+theorem MinimalityExtra.rightPrismWithoutCornerIsRupert : MinimalityExtra.RightPrismWithoutCornerIsRupert := by
+  classical
+  intro p k q r hli hr h1 h2 h3 h4 h5 h6 h7
+  convert MinimalityExtra.UprightRectangle.isRupert_of_tetragon hr h1 h2 h3 hli h4 h5 h6 h7
+
+theorem MinimalityExtra.solidNearKitePrismWithoutCornerIsRupert : MinimalityExtra.SolidNearKitePrismWithoutCornerIsRupert := by
+  classical
+  intro p q r f b ρ V W hf0 hf1 hp hq hpq hr hrp hrq hb hρ hV hVW hWV
+  subst hV
+  exact MinimalityExtra.UprightRectangle.isRupert_near_kite hf0 hf1 hp hq hpq hr hrp hrq hb hρ (by convert hVW) (by convert hWV)
+
+/-- info: 'MinimalityExtra.wideRectangleInSlabIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.wideRectangleInSlabIsRupert
+
+/-- info: 'MinimalityExtra.solidNearWideRectangleInSlabIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearWideRectangleInSlabIsRupert
+
+/-- info: 'MinimalityExtra.rightPrismWithoutCornersIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightPrismWithoutCornersIsRupert
+
+/-- info: 'MinimalityExtra.rightPrismWithoutCornerIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightPrismWithoutCornerIsRupert
+
+/-- info: 'MinimalityExtra.solidNearKitePrismWithoutCornerIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearKitePrismWithoutCornerIsRupert
+
+-- Roofs that are tilted against the fold.
+/-- info: 'MinimalityExtra.twoSlopesOfAPentagonGiveAThird' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSlopesOfAPentagonGiveAThird
+
+/-- info: 'MinimalityExtra.tiltedBackRoofIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tiltedBackRoofIsLocallyRupert
+
+-- A tip and two triangles, the second one distorted.
+theorem MinimalityExtra.tipAndTwoTrianglesFaceReflectionIsRupert : MinimalityExtra.TipAndTwoTrianglesFaceReflectionIsRupert :=
+  fun _ _ _ _ _ _ _ _ _ hij hjk hik hli hs hd ho h1 h2 hp hν hX hY r1 r2 =>
+    MinimalityExtra.DistortedTriangle.isRupert_of_face_reflection hij hjk hik hli hs hd ho h1 h2 hp hν hX hY r1 r2
+
+theorem MinimalityExtra.tipAndTwoTrianglesEdgeReflectionIsRupert : MinimalityExtra.TipAndTwoTrianglesEdgeReflectionIsRupert :=
+  fun _ _ _ _ _ hij hjk hik hli hp hp' h0 h => MinimalityExtra.DistortedTriangle.isRupert_of_edge_reflection hij hjk hik hli hp hp' h0 h
+
+theorem MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned : MinimalityExtra.TipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned :=
+  fun _ _ hli hp hp' h0 h1 h2 hr hc hN => MinimalityExtra.DistortedTriangle.symmetric_or_turned hli hp hp' h0 h1 h2 hr hc hN
+
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesFaceReflectionIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoTrianglesFaceReflectionIsRupert
+
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesEdgeReflectionIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoTrianglesEdgeReflectionIsRupert
+
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned
+
+theorem MinimalityExtra.tipAndTwoParallelPlanesInequalities : MinimalityExtra.TipAndTwoParallelPlanesInequalities := by
+  intro p q n i j k hij hjk hik hli H T T' hD hn hN
+  obtain ⟨h1, h2, h3⟩ := MinimalityExtra.TwistedTriangles.rows_of_matrix hij hjk hik hli H T T' hD hN
+  exact ⟨h1, h2, h3 n hn⟩
+
+theorem MinimalityExtra.tipAndTurnedTriangleIsLocallyRupertOrParallel : MinimalityExtra.TipAndTurnedTriangleIsLocallyRupertOrParallel :=
+  fun _ _ _ _ _ hij hjk hik hli H T₀ T₁ T₂ h₀ h₁ h₂ hN => MinimalityExtra.TwistedTriangles.undistorted_of_matrix hij hjk hik hli H T₀ T₁ T₂ h₀ h₁ h₂ hN
+
+theorem MinimalityExtra.tipAndTurnedTriangleIsRupertOrSymmetric : MinimalityExtra.TipAndTurnedTriangleIsRupertOrSymmetric :=
+  fun _ _ _ _ _ hij hjk hik hli H T₀ T₁ T₂ h₀ h₁ h₂ hN => MinimalityExtra.TwistedTriangles.symmetric_of_matrix hij hjk hik hli H T₀ T₁ T₂ h₀ h₁ h₂ hN
+
+theorem MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetric : MinimalityExtra.TipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetric := by
+  intro p q hli hp hp' h0 h1 hs h2 hr hc hN
+  -- the diagonal coefficient is the smallest one in its column, too, by the first and the third inequality
+  have hd : ∀ i j, i ≠ j → q j j < q i j := fun i j hij =>
+    MinimalityExtra.TwistedTriangles.diag_lt h0 h1 (fun i j k a b c => ⟨(h2 i j k a b c).1, (h2 i j k a b c).2.2⟩) hij
+  have H : MinimalityExtra.TwoTrianglesInParallelPlanes q := ⟨h0, hd, hs, hr, fun i j k a b c => (h2 i j k a b c).1⟩
+  have T := fun i j k a b c => (h2 i j k a b c).2.2
+  rcases MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetricOrTurned p q hli hp hp' h0 h1 (fun i j k a b c => ⟨(h2 i j k a b c).1, (h2 i j k a b c).2.1⟩) hr hc hN with h | h | h
+  · exact h
+  · have := MinimalityExtra.tipAndTurnedTriangleIsLocallyRupertOrParallel p q 1 0 2 (by decide) (by decide) (by decide) hli H (T _ _ _ (by decide) (by decide) (by decide))
+      (T _ _ _ (by decide) (by decide) (by decide)) (T _ _ _ (by decide) (by decide) (by decide)) (h 0).2.le (h 2).2.le (h 1).2.le fun h => hN h.isRupert
+    exact absurd this.1 (h 0).2.ne
+  · have := MinimalityExtra.tipAndTurnedTriangleIsLocallyRupertOrParallel p q 0 1 2 (by decide) (by decide) (by decide) hli H (T _ _ _ (by decide) (by decide) (by decide))
+      (T _ _ _ (by decide) (by decide) (by decide)) (T _ _ _ (by decide) (by decide) (by decide)) (h 0).2.le (h 1).2.le (h 2).2.le fun h => hN h.isRupert
+    exact absurd this.1 (h 0).2.ne
+
+/-- info: 'MinimalityExtra.tipAndTwoParallelPlanesInequalities' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoParallelPlanesInequalities
+
+/-- info: 'MinimalityExtra.tipAndTurnedTriangleIsLocallyRupertOrParallel' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTurnedTriangleIsLocallyRupertOrParallel
+
+/-- info: 'MinimalityExtra.tipAndTurnedTriangleIsRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTurnedTriangleIsRupertOrSymmetric
+
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoTrianglesWithEqualSumsAreRupertOrSymmetric
+
+-- Three contacts that agree only on the screen.
+theorem MinimalityExtra.copyWithContactsOnTheScreenIsRupert : MinimalityExtra.CopyWithContactsOnTheScreenIsRupert :=
+  fun _ hV _ hT _ _ _ _ _ _ _ _ hw h0 h1 h2 h11 h12 h22 hD h => MinimalityExtra.ContactScreen.isRupert_of_screen_contacts_image hT hV hw h0 h1 h2 h11 h12 h22 hD h
+
+/-- info: 'MinimalityExtra.copyWithContactsOnTheScreenIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.copyWithContactsOnTheScreenIsRupert
+
+-- A tip and two triangles: the passage with two contacts.
+theorem MinimalityExtra.tipAndTwoTrianglesChordIsRupert : MinimalityExtra.TipAndTwoTrianglesChordIsRupert := by
+  intro p q i j k r F H u hij hjk hik hli hR hF hH hu hPQ hprop hr h
+  refine MinimalityExtra.TipChordPassage.isRupert_of_tip_chord hij hjk hik hli hr hR hF hH (by rw [hu, hH, hF]; module) hPQ hprop fun X hX => ?_
+  have hm := div_mul_cancel₀ (∑ l, X l - 1) (sub_ne_zero.2 hR)
+  exact ⟨_, hm, h X _ hX hm⟩
+
+theorem MinimalityExtra.tipAndTwoWeightedTrianglesAreRupertOrSymmetric : MinimalityExtra.TipAndTwoWeightedTrianglesAreRupertOrSymmetric := by
+  intro p q W R t σ τ hli ht hW hq hR hR0 h0 hd hτ1 hτ hσ hs hN
+  have h := MinimalityExtra.TipChordPassage.equal_of_not_isRupert hli ht hW hq hR hR0 hτ1 h0 hd hσ hτ hs hN
+  exact ⟨h.1, h.2, fun hr => MinimalityExtra.TipChordPassage.symmetric_of_equal hr h.2⟩
+
+theorem MinimalityExtra.tipAndTwoWeightedTrianglesNearSeptopertAreRupertOrSymmetric : MinimalityExtra.TipAndTwoWeightedTrianglesNearSeptopertAreRupertOrSymmetric := by
+  intro p q W t hli ht hW hq hd ho htW hN
+  have h := MinimalityExtra.TipChordPassage.equal_of_not_isRupert_of_box hli ht hW hq hd ho htW hN
+  exact ⟨h.1, h.2, fun hr => MinimalityExtra.TipChordPassage.symmetric_of_equal hr h.2⟩
+
+theorem MinimalityExtra.tipAndTwoTrianglesOfDifferentLengthsAreRupert : MinimalityExtra.TipAndTwoTrianglesOfDifferentLengthsAreRupert :=
+  fun _ _ _ _ _ _ _ _ hij hjk hik hli hW hW1 h0 h1 hd ho he he1 hE hq hne =>
+    MinimalityExtra.TipChordPassage.isRupert_of_different_weights hij hjk hik hli hW hW1 ⟨h0, h1⟩ hd ho he he1 hE hq hne
+
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesChordIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoTrianglesChordIsRupert
+
+/-- info: 'MinimalityExtra.tipAndTwoWeightedTrianglesAreRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoWeightedTrianglesAreRupertOrSymmetric
+
+/-- info: 'MinimalityExtra.tipAndTwoWeightedTrianglesNearSeptopertAreRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoWeightedTrianglesNearSeptopertAreRupertOrSymmetric
+
+/-- info: 'MinimalityExtra.tipAndTwoTrianglesOfDifferentLengthsAreRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTwoTrianglesOfDifferentLengthsAreRupert
+
+-- Two corners that become level on a path of views, and roofs with a small tilt.
+/-- info: 'MinimalityExtra.twoCornersBecomeLevelOnAPathOfViews' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoCornersBecomeLevelOnAPathOfViews
+
+/-- info: 'MinimalityExtra.pentagonOrQuadrilateralOnAPathOfViews' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonOrQuadrilateralOnAPathOfViews
+
+/-- info: 'MinimalityExtra.roofWithSmallTiltIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.roofWithSmallTiltIsLocallyRupert
+
+/-- info: 'MinimalityExtra.nearlyFlatTiltedRoofIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nearlyFlatTiltedRoofIsLocallyRupert
+
+-- A tetrahedron with three caps: Two of the caps must be large, and views along an outer face.
+/-- info: 'MinimalityExtra.tricappedNopertsHaveTwoLargeCaps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedNopertsHaveTwoLargeCaps
+
+/-- info: 'MinimalityExtra.tricappedWithHubNearOuterFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithHubNearOuterFacesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.viewAlongAnOuterFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewAlongAnOuterFaceIsLocallyRupert
+
+-- Two faces at a pole: a quadrilateral and a pentagon.
+/-- info: 'MinimalityExtra.twoFacesAtAPoleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoFacesAtAPoleIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoFacesAtAPoleWithAnIntervalIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoFacesAtAPoleWithAnIntervalIsLocallyRupert
+
+/-- info: 'MinimalityExtra.boxOfPentagonalBipyramidsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.boxOfPentagonalBipyramidsIsLocallyRupert
+
+-- A passage certificate without square roots.
+/-- info: 'MinimalityExtra.passageWithSkewAxesIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passageWithSkewAxesIsRupert
+
+/-- info: 'MinimalityExtra.passageInCoordinatesIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.passageInCoordinatesIsRupert
+
+/-- info: 'MinimalityExtra.SkewAxes.Example.cube_isRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SkewAxes.Example.cube_isRupert
+
+/-! ## The piercing points -/
+
+section PiercingPoints
+
+open scoped RealInnerProductSpace
+
+theorem MinimalityExtra.threeStripsAtTheTipIsLocallyRupert : MinimalityExtra.ThreeStripsAtTheTipIsLocallyRupert := by
+  intro x q R h hq hR hc
+  obtain ⟨t, f, H⟩ := MinimalityExtra.TipPiercing.exists_cap h hq
+  refine H.triangle ?_
+  simpa only [Fin.sum_univ_three, hR] using hc
+
+theorem MinimalityExtra.altitudesAtTheTipOfSolidThatIsNotLocallyRupert : MinimalityExtra.AltitudesAtTheTipOfSolidThatIsNotLocallyRupert := by
+  intro x h hp hN
+  obtain ⟨q, hq⟩ := MinimalityExtra.TipPiercing.exists_coordinates (x := x) fun s hs => h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; tauto)
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid h hq
+  have P := H.positive hp
+  have third : ∀ i j : Fin 3, i ≠ j → ∃ k, j ≠ k ∧ i ≠ k := by decide
+  refine ⟨fun i j hij => ?_, fun i j hij => ?_⟩
+  · obtain ⟨k, h1, h2⟩ := third i j hij
+    exact MinimalityExtra.TipPiercing.six (C := fun x _ => ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0) (fun H P hN => (H.tips P hN).1) H P hN i j k hij h1 h2
+  · obtain ⟨k, h1, h2⟩ := third i j hij
+    exact MinimalityExtra.TipPiercing.six (C := fun x _ => ∀ (s t : ℝ) (u : ℝ³), u = s • (x 0 - x 6) + t • (x 1 - x 6) → ⟪u, x 0 - x 1⟫ = 0 → 0 < ⟪u, x 0 - x 6⟫ → 0 ≤ ⟪u, x 3 - x 0⟫)
+      (fun H P hN _ _ _ => H.altitude P hN) H P hN i j k hij h1 h2
+
+/-- The inequalities of `Solid.bounds` for all orders of the indices. -/
+theorem MinimalityExtra.TipPiercing.bounds_all {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {R : Fin 3 → ℝ} {t f g : Fin 3 → ℝ³} (H : Solid x q t f g) (P : Pos x g) (hR : ∀ i, R i = ∑ j, q i j - 1)
+    (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (i j k : Fin 3) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
+    R i = q i i + q i j + q i k - 1 ∧ 0 < R i ∧ 1 ≤ q i i + q i j ∧ q i i / R i < 1 ∧ q k k / R k < q i k / R i ∧ 1 - q i i / R i < q i k / R i ∧ q i k / R i ≤ 1 := by
+  have e : ∀ l, R l = q l i + q l j + q l k - 1 := fun l => by
+    rw [hR, Fin.sum_univ_three]
+    revert hij hjk hik
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> simp <;> ring
+  have h := MinimalityExtra.TipPiercing.six (C := fun _ q => 0 < q 0 0 + q 0 1 + q 0 2 - 1 ∧ 1 ≤ q 0 0 + q 0 1 ∧ q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) < 1 ∧
+    q 2 2 / (q 2 0 + q 2 1 + q 2 2 - 1) < q 0 2 / (q 0 0 + q 0 1 + q 0 2 - 1) ∧ 1 - q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) < q 0 2 / (q 0 0 + q 0 1 + q 0 2 - 1) ∧ q 0 2 / (q 0 0 + q 0 1 + q 0 2 - 1) ≤ 1)
+    (fun H P hN => H.bounds P hN) H P hN i j k hij hjk hik
+  rw [e i, e k]
+  exact ⟨rfl, h⟩
+
+theorem MinimalityExtra.piercingPointsOfSolidThatIsNotLocallyRupert : MinimalityExtra.PiercingPointsOfSolidThatIsNotLocallyRupert := by
+  intro x q R h hq hR hp hN
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid h hq
+  have B := MinimalityExtra.TipPiercing.bounds_all H (H.positive hp) hR hN
+  have third : ∀ i j : Fin 3, i ≠ j → ∃ k, j ≠ k ∧ i ≠ k := by decide
+  have two : ∀ i : Fin 3, ∃ j k, i ≠ j ∧ j ≠ k ∧ i ≠ k := by decide
+  refine ⟨?_, fun i j hij => ?_, fun i k hik => ?_, fun i => ?_⟩
+  · simpa only [Fin.sum_univ_three, hR] using H.sum_le hN
+  · obtain ⟨k, h1, h2⟩ := third i j hij
+    exact (B i j k hij h1 h2).2.2.1
+  · obtain ⟨j, h1, h2⟩ := third i k hik
+    exact (B i j k h2 h1.symm hik).2.2.2.2
+  · obtain ⟨j, k, h1, h2, h3⟩ := two i
+    obtain ⟨e, R0, -, c1, -, k1, k2⟩ := B i j k h1 h2 h3
+    obtain ⟨-, -, -, -, -, j1, j2⟩ := B i k j h3 h2.symm h1
+    have s : q i i / R i + q i j / R i + q i k / R i = 1 + 1 / R i := by field_simp; linarith
+    have r : 1 / R i * R i = 1 := by field_simp
+    have c0 : 0 < 1 + q i i / R i := by
+      have := MinimalityExtra.TipPiercing.six (C := fun _ q => 0 < q 0 0) (fun H _ _ => H.pos.1.1) H (H.positive hp) hN i j k h1 h2 h3
+      exact add_pos one_pos (div_pos this R0)
+    constructor
+    · rw [div_le_iff₀ c0]
+      have := mul_le_mul_of_nonneg_right (show 1 / R i ≤ 1 + q i i / R i by linarith) R0.le
+      linarith
+    · rw [lt_div_iff₀ (sub_pos.2 c1)]
+      have := mul_lt_mul_of_pos_right (show 1 - q i i / R i < 1 / R i by linarith) R0
+      linarith
+
+theorem MinimalityExtra.tiltOfSolidThatIsNotLocallyRupert : MinimalityExtra.TiltOfSolidThatIsNotLocallyRupert := by
+  intro x q R c h' m h hq hR hc hp hN hm h1 hH i j k hij hjk hik
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid h hq
+  have B := MinimalityExtra.TipPiercing.bounds_all H (H.positive hp) hR hN
+  obtain ⟨e, R0, -, c1, -, k1, k2⟩ := B i j k hij hjk hik
+  obtain ⟨-, -, -, -, -, j1, j2⟩ := B i k j hik hjk.symm hij
+  have a : ∀ l, ⟪m, ![x 3, x 4, x 5] l - x 6⟫ = 1 := fun l => by
+    rw [← h1]; fin_cases l
+    · rfl
+    · exact MinimalityExtra.TipPiercing.same hm (i := 3) (j := 4) (by decide) (by decide)
+    · exact MinimalityExtra.TipPiercing.same hm (i := 3) (j := 5) (by decide) (by decide)
+  have b : ∀ l, h' l < 1 := fun l => by
+    rw [hH, ← h1]; fin_cases l
+    · exact MinimalityExtra.TipPiercing.less hm (i := 3) (j := 0) (by decide) (by decide)
+    · exact MinimalityExtra.TipPiercing.less hm (i := 3) (j := 1) (by decide) (by decide)
+    · exact MinimalityExtra.TipPiercing.less hm (i := 3) (j := 2) (by decide) (by decide)
+  have s : q i i * h' i + q i j * h' j + q i k * h' k = 1 := by
+    rw [← a i, hq i, inner_sum, Fin.sum_univ_three]
+    simp only [real_inner_smul_right, ← hH]
+    revert hij hjk hik
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> simp <;> ring
+  exact MinimalityExtra.TipPiercing.tilt R0 e (hc i) rfl rfl s (b j) (b k) (by rw [hc]; exact c1) (by rw [hc]; exact j1) (by rw [hc]; exact k1) j2 k2
+
+theorem MinimalityExtra.oneAltitudeAtTheTipOfSolidThatIsNotLocallyRupert : MinimalityExtra.OneAltitudeAtTheTipOfSolidThatIsNotLocallyRupert := by
+  intro x q R v w h hq hR hv hw h0 h1 h2 h01 h02 h12 hq2 hN
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid h hq
+  have r0 : R 0 - q 0 0 = q 0 1 + q 0 2 - 1 := by rw [hR, Fin.sum_univ_three]; ring
+  have r1 : R 1 - q 1 1 = q 1 0 + q 1 2 - 1 := by rw [hR, Fin.sum_univ_three]; ring
+  rw [r0] at hv
+  rw [r1] at hw
+  have k0 := h0 _ H.g0
+  have k1 := h1 _ H.g1
+  obtain ⟨k2, k3⟩ := h2 _ H.g2
+  rw [hv, inner_add_right, real_inner_smul_right, real_inner_smul_right] at k0 k2
+  rw [hw, inner_add_right, real_inner_smul_right, real_inner_smul_right] at k1 k3
+  rw [H.ng0, mul_one] at k0
+  rw [H.ng1, mul_one] at k1
+  exact H.one_le h01 h02 h12 (H.pair h01 h02 h12 hq2 (H.two hN) k0 k1 k2 k3 hN)
+
+theorem MinimalityExtra.tipAnglesOfSolidThatIsNotLocallyRupert : MinimalityExtra.TipAnglesOfSolidThatIsNotLocallyRupert := by
+  intro x q R c h hq hR hc hp hN
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid h hq
+  have P := H.positive hp
+  have e : ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k → c i = q i i / (q i i + q i j + q i k - 1) := fun i j k a b d => by
+    rw [hc, (MinimalityExtra.TipPiercing.bounds_all H P hR hN i j k a b d).1]
+  have r : ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k → -⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] k - x 6⟫ ≤ c i / (1 - c i) * ‖![x 0, x 1, x 2] i - x 6‖ ^ 2 ∧
+      -⟪![x 0, x 1, x 2] j - x 6, ![x 0, x 1, x 2] k - x 6⟫ ≤ c i / (1 - c i) * ‖![x 0, x 1, x 2] j - x 6‖ ^ 2 := fun i j k a b d => by
+    rw [e i j k a b d, ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq]
+    exact MinimalityExtra.TipPiercing.six (C := fun x q => -⟪x 0 - x 6, x 2 - x 6⟫ ≤ q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) / (1 - q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1)) * ⟪x 0 - x 6, x 0 - x 6⟫ ∧
+      -⟪x 1 - x 6, x 2 - x 6⟫ ≤ q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) / (1 - q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1)) * ⟪x 1 - x 6, x 1 - x 6⟫) (fun H P hN => H.ratio P hN) H P hN i j k a b d
+  have third : ∀ i j : Fin 3, i ≠ j → ∃ k, j ≠ k ∧ i ≠ k := by decide
+  have eq : ∀ i j k m : Fin 3, i ≠ j → j ≠ k → i ≠ k → m ≠ i → m = j ∨ m = k := by decide
+  have b : ∀ i j m : Fin 3, i ≠ j → m ≠ i → -⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ ≤ c m / (1 - c m) * ‖![x 0, x 1, x 2] j - x 6‖ ^ 2 := fun i j m hij hm => by
+    obtain ⟨k, h1, h2⟩ := third i j hij
+    rw [real_inner_comm]
+    rcases eq i j k m hij h1 h2 hm with rfl | rfl
+    · exact (r m k i h1 h2.symm hij.symm).1
+    · exact (r m j i h1.symm hij.symm h2.symm).2
+  refine ⟨b, fun i j hij => ?_⟩
+  obtain ⟨k, h1, h2⟩ := third i j hij
+  have cp : ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k → 0 < c i := fun i j k a b d => by
+    rw [hc]
+    exact div_pos (MinimalityExtra.TipPiercing.six (C := fun _ q => 0 < q 0 0) (fun H _ _ => H.pos.1.1) H P hN i j k a b d) (MinimalityExtra.TipPiercing.bounds_all H P hR hN i j k a b d).2.1
+  have s : c i + c j + c k ≤ 1 := by
+    have s := H.sum_le hN
+    have s' : c 0 + c 1 + c 2 ≤ 1 := by simpa only [hc, hR, Fin.sum_univ_three] using s
+    revert hij h1 h2
+    fin_cases i <;> fin_cases j <;> fin_cases k <;> simp <;> linarith
+  have n : ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ ≤ 0 := (MinimalityExtra.altitudesAtTheTipOfSolidThatIsNotLocallyRupert x h hp hN).1 i j hij
+  refine neg_le.1 (MinimalityExtra.TipPiercing.angle_le (norm_nonneg _) (norm_nonneg _) (neg_nonneg.2 n) (cp i j k hij h1 h2) (cp j i k hij.symm h2 h1) (cp k i j h2.symm hij h1.symm) s
+    (b i j j hij hij.symm) (b i j k hij h2.symm) ?_ ?_)
+  · rw [real_inner_comm]; exact b j i i hij.symm hij
+  · rw [real_inner_comm]; exact b j i k hij.symm h1.symm
+
+theorem MinimalityExtra.viewFromTheTipTriangleOfSolidThatIsNotLocallyRupert : MinimalityExtra.ViewFromTheTipTriangleOfSolidThatIsNotLocallyRupert := by
+  rintro x h hp hN i j k hij hjk hik u rfl
+  obtain ⟨m, hm⟩ := h {3, 4, 5} (by decide)
+  obtain ⟨q, hq⟩ := MinimalityExtra.TipPiercing.exists_coordinates (x := x) fun s hs => h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; tauto)
+  obtain ⟨t, f, g, H⟩ := MinimalityExtra.TipPiercing.exists_solid (fun s hs => h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; tauto)) hq
+  have key := MinimalityExtra.TipPiercing.six (C := fun x _ => MinimalityExtra.IsOuterNormal x {3, 4, 5} m → 0 < ⟪x 0 - x 6, x 4 - x 2⟫ → 0 < ⟪x 4 - x 3, x 4 - x 2⟫ → ⟪x 3 - x 1, x 4 - x 2⟫ ≤ 0)
+    (fun {x} {_} {_} {_} {_} H P hN hh k0 k1 => by
+      have e : ∀ a b, ⟪x a - x b, x 4 - x 2⟫ = ⟪x a - x 6, x 4 - x 2⟫ - ⟪x b - x 6, x 4 - x 2⟫ := fun a b => by rw [← inner_sub_left, sub_sub_sub_cancel_right]
+      rw [e] at k1 ⊢
+      exact sub_nonpos.2 (H.doubled P hN hh k0 (sub_pos.1 k1))) H (H.positive hp) hN i j k hij hjk hik
+  exact key (MinimalityExtra.TipPiercing.top_perm hm i j k hij hjk hik)
+
+/-- info: 'MinimalityExtra.threeStripsAtTheTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeStripsAtTheTipIsLocallyRupert
+
+/-- info: 'MinimalityExtra.altitudesAtTheTipOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.altitudesAtTheTipOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.piercingPointsOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.piercingPointsOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.tiltOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tiltOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.oneAltitudeAtTheTipOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneAltitudeAtTheTipOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.tipAnglesOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAnglesOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.viewFromTheTipTriangleOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewFromTheTipTriangleOfSolidThatIsNotLocallyRupert
+
+/-- The solid with the coordinates of the Septopert and right angles at the tip satisfies the hypotheses on the faces and on the normals, and the inequalities for the coordinates. -/
+example : ∃ (q : Fin 3 → Fin 3 → ℝ) (t f g : Fin 3 → ℝ³), MinimalityExtra.TipPiercing.Solid MinimalityExtra.TipPiercing.example34 q t f g ∧ MinimalityExtra.TipPiercing.Pos MinimalityExtra.TipPiercing.example34 g ∧
+    (∃ m, MinimalityExtra.IsOuterNormal MinimalityExtra.TipPiercing.example34 {3, 4, 5} m) ∧
+    ∑ i, q i i / (∑ j, q i j - 1) ≤ 1 ∧ ∀ i j, i ≠ j → 1 ≤ q i i + q i j ∧ q i j / (∑ j, q i j - 1) ≤ 1 := by
+  refine ⟨_, _, _, _, MinimalityExtra.TipPiercing.example_solid, MinimalityExtra.TipPiercing.example_pos, ⟨_, MinimalityExtra.TipPiercing.example_top⟩, ?_, fun i j hij => ?_⟩
+  · simp [Fin.sum_univ_three]; norm_num
+  · fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_three] at hij ⊢ <;> norm_num
+
+end PiercingPoints
+
+-- One edge of a solid and one more view.
+/-- info: 'MinimalityExtra.quadrilateralAtAnEdgeIsPerpendicular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.quadrilateralAtAnEdgeIsPerpendicular
+
+/-- info: 'MinimalityExtra.quadrilateralAtAnEdgeWithARowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.quadrilateralAtAnEdgeWithARowIsLocallyRupert
+
+/-- info: 'MinimalityExtra.pentagonAtAnEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonAtAnEdgeIsLocallyRupert
+
+/-- info: 'MinimalityExtra.pentagonAtAnEdgeWithARowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonAtAnEdgeWithARowIsLocallyRupert
+
+-- A nopert is not thin.
+theorem MinimalityExtra.nopertIsNotThin : MinimalityExtra.NopertIsNotThin :=
+  fun _ hsol hR _ hx _ hy _ hn => MinimalityExtra.NopertWidth.le_width_of_not_isRupert hsol hR hx hy hn
+
+theorem MinimalityExtra.sevenVertexNopertIsNotThin : MinimalityExtra.SevenVertexNopertIsNotThin :=
+  fun _ hV hsol hR _ hx _ hy _ hn => MinimalityExtra.NopertWidth.seven_le_width_of_not_isRupert hV hsol hR hx hy hn
+
+/-- info: 'MinimalityExtra.nopertIsNotThin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertIsNotThin
+
+/-- info: 'MinimalityExtra.sevenVertexNopertIsNotThin' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenVertexNopertIsNotThin
+
+-- Right angles at the tip.
+/-- info: 'MinimalityExtra.pointsOnThreeDiagonalsOfABoxAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pointsOnThreeDiagonalsOfABoxAreLocallyRupert
+
+/-- info: 'MinimalityExtra.twoSidesSlideNextToARightAngledTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSidesSlideNextToARightAngledTip
+
+/-- info: 'MinimalityExtra.sixTestsForRightAnglesAtTheTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixTestsForRightAnglesAtTheTip
