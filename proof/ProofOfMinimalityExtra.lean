@@ -177,6 +177,8 @@ public import MinimalityExtra.ParallelTrianglesSlideCloses
 public import MinimalityExtra.ParallelTrianglesCoverCloses
 public import MinimalityExtra.HubInFront
 public import MinimalityExtra.TiltedRoof
+public import MinimalityExtra.RoofTiltedBack
+public import MinimalityExtra.RightPrismSection
 public import MinimalityExtra.ContactMirror
 public import MinimalityExtra.AffineFamilyNear
 public import MinimalityExtra.EdgeSlab
@@ -2424,3 +2426,50 @@ theorem MinimalityExtra.twoParallelTrianglesAreRupertOrSymmetric : MinimalityExt
 
 /-- info: 'MinimalityExtra.viewAlongAHubFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewAlongAHubFaceIsLocallyRupert
+
+-- A wide upright rectangle in a slab.
+theorem MinimalityExtra.wideRectangleInSlabIsRupert : MinimalityExtra.WideRectangleInSlabIsRupert :=
+  fun _ _ _ _ _ _ _ _ _ _ hu hn hn2 hz hw h00 h10 h01 h11 hb ht hy =>
+    MinimalityExtra.UprightRectangle.isRupert_of_rectangle hu hn hn2 hz hw h00 h10 h01 h11 hb ht hy
+
+theorem MinimalityExtra.solidNearWideRectangleInSlabIsRupert : MinimalityExtra.SolidNearWideRectangleInSlabIsRupert :=
+  fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ hu hn hn2 hz hw h00 h10 h01 h11 hb ht h1 h2 h3 h4 hD hb0 hy hr hVW hWV =>
+    MinimalityExtra.UprightRectangle.isRupert_of_near hu hn hn2 hz hw h00 h10 h01 h11 hb ht h1 h2 h3 h4 hD hb0 hy hr hVW hWV
+
+theorem MinimalityExtra.rightPrismWithoutCornersIsRupert : MinimalityExtra.RightPrismWithoutCornersIsRupert := by
+  classical
+  intro B T p q r hr h1 h2 h3 h4 h5 h6 h7
+  convert MinimalityExtra.UprightRectangle.isRupert_of_prism hr h1 h2 h3 h4 (by convert h5) (by convert h6) (by convert h7)
+
+theorem MinimalityExtra.rightPrismWithoutCornerIsRupert : MinimalityExtra.RightPrismWithoutCornerIsRupert := by
+  classical
+  intro p k q r hli hr h1 h2 h3 h4 h5 h6 h7
+  convert MinimalityExtra.UprightRectangle.isRupert_of_tetragon hr h1 h2 h3 hli h4 h5 h6 h7
+
+theorem MinimalityExtra.solidNearKitePrismWithoutCornerIsRupert : MinimalityExtra.SolidNearKitePrismWithoutCornerIsRupert := by
+  classical
+  intro p q r f b ρ V W hf0 hf1 hp hq hpq hr hrp hrq hb hρ hV hVW hWV
+  subst hV
+  exact MinimalityExtra.UprightRectangle.isRupert_near_kite hf0 hf1 hp hq hpq hr hrp hrq hb hρ (by convert hVW) (by convert hWV)
+
+/-- info: 'MinimalityExtra.wideRectangleInSlabIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.wideRectangleInSlabIsRupert
+
+/-- info: 'MinimalityExtra.solidNearWideRectangleInSlabIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearWideRectangleInSlabIsRupert
+
+/-- info: 'MinimalityExtra.rightPrismWithoutCornersIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightPrismWithoutCornersIsRupert
+
+/-- info: 'MinimalityExtra.rightPrismWithoutCornerIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightPrismWithoutCornerIsRupert
+
+/-- info: 'MinimalityExtra.solidNearKitePrismWithoutCornerIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearKitePrismWithoutCornerIsRupert
+
+-- Roofs that are tilted against the fold.
+/-- info: 'MinimalityExtra.twoSlopesOfAPentagonGiveAThird' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSlopesOfAPentagonGiveAThird
+
+/-- info: 'MinimalityExtra.tiltedBackRoofIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tiltedBackRoofIsLocallyRupert

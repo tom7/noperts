@@ -6488,6 +6488,93 @@ def SevenPointsNearObliqueBoxAreRupert : Prop :=
 
 end BoxWithoutCorner
 
+section UprightRectangle
+
+open scoped RealInnerProductSpace
+
+/-! ## A wide upright rectangle in a slab -/
+
+/-- **A solid between two parallel planes is Rupert if it contains an upright rectangle that is wider than the solid.** The planes are perpendicular to `u 2`, and their distance is `h`. The rectangle has the
+corner `p`, the side `D` in the direction `u 0`, and the side `h` in the direction `u 2`, so it reaches from one plane to the other. In some direction `n` parallel to the planes, the width of the solid is less than `D`.
+The solid also has a point in the lower plane and a point in the upper plane whose (signed) distances `y₁` and `y₀` from the plane of the rectangle are different. One of the two points can be a corner of the rectangle.
+The number of vertices does not matter.
+
+The last condition is needed only because the height must become larger, too. Examples are right prisms, also without some of the corners (`RightPrismWithoutCornersIsRupert`).
+
+Why: Look at the solid along the direction parallel to the planes and perpendicular to `n`. The shadow is in a rectangle with the height `h` and a width less than `D`. Then look at it perpendicular to the plane of the
+rectangle, and tilt this direction a little, by the slope `b`. The rectangle now looks lower, but the loss is only of the order `b²`. The two other points move up or down by `b y₀` and `b y₁`, so between the ends of the rectangle
+the shadow becomes higher by an amount of the order `b`. So it contains a rectangle that is higher than `h`, and only a little narrower than `D`. -/
+def WideRectangleInSlabIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (u : Fin 3 → ℝ³) (n p : ℝ³) (D h x₀ x₁ y₀ y₁ : ℝ), Orthonormal ℝ u → ‖n‖ = 1 → ⟪n, u 2⟫ = 0 →
+    (∀ x ∈ V, 0 ≤ ⟪u 2, x - p⟫ ∧ ⟪u 2, x - p⟫ ≤ h) → (∀ x ∈ V, ∀ y ∈ V, ⟪n, x - y⟫ < D) →
+    p ∈ convexHull ℝ (V : Set ℝ³) → p + D • u 0 ∈ convexHull ℝ (V : Set ℝ³) →
+    p + h • u 2 ∈ convexHull ℝ (V : Set ℝ³) → p + (D • u 0 + h • u 2) ∈ convexHull ℝ (V : Set ℝ³) →
+    p + (x₁ • u 0 + y₁ • u 1) ∈ convexHull ℝ (V : Set ℝ³) → p + (x₀ • u 0 + y₀ • u 1 + h • u 2) ∈ convexHull ℝ (V : Set ℝ³) →
+    y₀ ≠ y₁ → IsRupert V
+
+/-- **Solids near a solid with a wide upright rectangle are Rupert, with an explicit distance.** The solid `V` is as in `WideRectangleInSlabIsRupert`, with the width `w` in the direction `n`. The two other points have the
+positions `x₀` and `x₁` along the rectangle, and `L` is at least their distance from both ends of it. (`L = D` is always possible if they are between the ends, and `L = D / 2` if both are in the middle.) Let `b` be any
+slope, and `k = b (y₀ - y₁) / L`. The solid `W` is near `V`: Each vertex of `V` has a vertex of `W` at distance at most `r`, and each vertex of `W` has a vertex of `V` at distance at most `r`. If
+`2 r (2 √(1 + b²) + k) < k (D - w) / 2 - (√(1 + b²) - 1) h`, then `W` is Rupert. `W` can have more vertices than `V`.
+
+For `w < D` and `y₁ < y₀` there is always a positive `r`: Let `g = (D - w) (y₀ - y₁) / (2 L)`, and take `b = g / h` if `g ≤ h`, and `b = 1` otherwise.
+
+Why: This is the same passage. The four corners of the larger rectangle are on the segments from the corners of the upright rectangle to the two other points, and the number `r` is subtracted for both solids on each side. -/
+def SolidNearWideRectangleInSlabIsRupert : Prop :=
+  ∀ (V W : Finset ℝ³) (u : Fin 3 → ℝ³) (n p : ℝ³) (D h w L x₀ x₁ y₀ y₁ b r : ℝ), Orthonormal ℝ u → ‖n‖ = 1 → ⟪n, u 2⟫ = 0 →
+    (∀ x ∈ V, 0 ≤ ⟪u 2, x - p⟫ ∧ ⟪u 2, x - p⟫ ≤ h) → (∀ x ∈ V, ∀ y ∈ V, ⟪n, x - y⟫ ≤ w) →
+    p ∈ convexHull ℝ (V : Set ℝ³) → p + D • u 0 ∈ convexHull ℝ (V : Set ℝ³) →
+    p + h • u 2 ∈ convexHull ℝ (V : Set ℝ³) → p + (D • u 0 + h • u 2) ∈ convexHull ℝ (V : Set ℝ³) →
+    p + (x₁ • u 0 + y₁ • u 1) ∈ convexHull ℝ (V : Set ℝ³) → p + (x₀ • u 0 + y₀ • u 1 + h • u 2) ∈ convexHull ℝ (V : Set ℝ³) →
+    x₀ ≤ L → D - x₀ ≤ L → x₁ ≤ L → D - x₁ ≤ L → 0 ≤ D → 0 ≤ b → y₁ ≤ y₀ →
+    2 * r * (2 * √(1 + b ^ 2) + b * (y₀ - y₁) / L) < (D - w) / 2 * (b * (y₀ - y₁) / L) - (√(1 + b ^ 2) - 1) * h →
+    (∀ x ∈ V, ∃ y ∈ W, dist y x ≤ r) → (∀ y ∈ W, ∃ x ∈ V, dist y x ≤ r) →
+    IsRupert W
+
+open Classical in
+/-- **Right prisms with a wide section are Rupert, also without some of the corners.** The bottom has the corners `B`, and the top has the corners `x + r` for `x` in `T`. All these `x` are in one plane perpendicular to `r`.
+Both sets contain `p` and `q`, and all other points are strictly between `p` and `q` in the direction of `q - p`. (So `pq` is a side or a diagonal of the base.) At least one point is not on the line `pq`. Then the solid is Rupert, for each height.
+Any of the other corners can be missing in the bottom or in the top. For example, five corners are enough: `p`, `q`, `p + r`, `q + r`, and one more.
+
+For a prism with all corners it is known that there is a view with one hill, so it is even locally Rupert. The passage here is a different one. It has room (`SolidNearWideRectangleInSlabIsRupert`).
+
+Why: The section through `p`, `q` and the corners above them is a rectangle. In the direction of `q - p` the solid is exactly as wide as this rectangle, and only the corners at `p` and `q` are at the ends. Turn the direction
+a little. Then the width is less, and `WideRectangleInSlabIsRupert` applies. -/
+def RightPrismWithoutCornersIsRupert : Prop :=
+  ∀ (B T : Finset ℝ³) (p q r : ℝ³), r ≠ 0 → p ∈ B → q ∈ B → p ∈ T → q ∈ T → (∀ x ∈ B ∪ T, ⟪r, x - p⟫ = 0) →
+    (∀ x ∈ B ∪ T, x = p ∨ x = q ∨ 0 < ⟪x - p, q - p⟫ ∧ ⟪x - p, q - p⟫ < ‖q - p‖ ^ 2) →
+    (∃ x ∈ B ∪ T, ∀ t : ℝ, x ≠ p + t • (q - p)) →
+    IsRupert (B ∪ T.image (· + r))
+
+/-- **A right prism over a tetragon is Rupert without one of its corners, if the angles of the base at the two corners next to the missing one are not obtuse, and also in some other cases.** The base has the corners `0`, `p`, `k`, `q`, and `r` is perpendicular to it. The corner
+`k + r` is missing. The condition is that the perpendiculars from `0` and from `k` to the line `pq` meet it strictly between `p` and `q`. This is so if the angles of the base at `p` and `q` are at most 90 degrees. The height
+of the prism does not matter.
+
+Why: This is `RightPrismWithoutCornersIsRupert` with the diagonal `pq`. -/
+def RightPrismWithoutCornerIsRupert : Prop :=
+  ∀ p k q r : ℝ³, LinearIndependent ℝ ![p, q] → r ≠ 0 → ⟪r, p⟫ = 0 → ⟪r, k⟫ = 0 → ⟪r, q⟫ = 0 →
+    ⟪p, q - p⟫ < 0 → 0 < ⟪q, q - p⟫ → ⟪p, q - p⟫ < ⟪k, q - p⟫ → ⟪k, q - p⟫ < ⟪q, q - p⟫ →
+    IsRupert {0, p, k, q, r, p + r, q + r}
+
+/-- **Solids near a right prism over a kite with two right angles, without a corner, are Rupert, with an explicit distance.** The base has the corners `0`, `p`, `k`, `q` with `‖p‖ = ‖q‖ = 1`, the angle `2 f` at `0`, and right angles at `p` and `q`,
+so `k = (p + q) / (1 + cos (2 f))`. The corner `k + r` is missing. The solid `W` has the distance at most `ρ` from the seven corners, as in `SolidNearWideRectangleInSlabIsRupert`. The slope `b` can be chosen.
+
+For each `f` between 0 and 90 degrees and each height there is a positive `ρ`: Let `g = (1 - max (sin f) (cos f)) / cos f`, and take for `b` the smaller one of 1 and `g / ‖r‖`. For the cube with the edge 1
+without a corner (`f` = 45 degrees), `ρ = 0.0148` is possible.
+
+Why: The section over `pq` has the width `2 sin f`. Look along the longer sides of the base: along `p` if `f` is at most 45 degrees, and along `k - p` otherwise. The width of this shadow is `2 sin f max (sin f) (cos f)`. The perpendiculars
+from `0` and `k` both meet `pq` in the middle, and the sum of their lengths is `1 / cos f`. -/
+def SolidNearKitePrismWithoutCornerIsRupert : Prop :=
+  ∀ (p q r : ℝ³) (f b ρ : ℝ) (V W : Finset ℝ³), 0 < f → f < Real.pi / 2 → ‖p‖ = 1 → ‖q‖ = 1 → ⟪p, q⟫ = Real.cos (2 * f) →
+    r ≠ 0 → ⟪r, p⟫ = 0 → ⟪r, q⟫ = 0 → 0 ≤ b →
+    2 * ρ * (2 * √(1 + b ^ 2) + b / (Real.sin f * Real.cos f)) <
+      (1 - max (Real.sin f) (Real.cos f)) * (b / Real.cos f) - (√(1 + b ^ 2) - 1) * ‖r‖ →
+    V = {0, p, (1 + Real.cos (2 * f))⁻¹ • (p + q), q, r, p + r, q + r} →
+    (∀ x ∈ V, ∃ y ∈ W, dist y x ≤ ρ) → (∀ y ∈ W, ∃ x ∈ V, dist y x ≤ ρ) →
+    IsRupert W
+
+end UprightRectangle
+
 section EdgeOnSection
 
 open scoped RealInnerProductSpace
@@ -7094,6 +7181,38 @@ def TiltedRoofIsLocallyRupert : Prop :=
     |p| ≤ 1 / 10 → |q| ≤ 1 / 5 → 0 < m → m ≤ 1 / 5 →
     0 < d → d ≤ 1 / 5 → d * b ≤ 3 / 5 → -1 / 3 ≤ b → -1 ≤ a → a * (1 + t) < r →
     IsLocallyRupert (Finset.univ.image (tiltedRoof e f g r h t p q m a b d))
+
+open scoped RealInnerProductSpace in
+/-- **Two slopes of a pentagon give a third one.** In a view of a solid with a pentagonal outline `c 0`, ..., `c 4`, suppose that `c 2` is lower than its neighbor `c 1`, and that `c 3` is lower than its
+other neighbor `c 4`. If the solid is not locally Rupert, then `c 0` is not higher than `c 1`, and not higher than `c 4`.
+
+Why: The vertices `c 2` and `c 3` are not peaks. If `c 0` were higher than `c 1`, then `c 1` would not be a peak either. Only the neighbors `c 0` and `c 4` could be peaks. This is a view with one hill. -/
+def TwoSlopesOfAPentagonGiveAThird : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (u : ℝ³) (c : Fin 5 → Fin n), Function.Injective c → HasOutline x u c → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ⟪x (c 2), u⟫ < ⟪x (c 1), u⟫ → ⟪x (c 3), u⟫ < ⟪x (c 4), u⟫ → ⟪x (c 0), u⟫ ≤ ⟪x (c 1), u⟫ ∧ ⟪x (c 0), u⟫ ≤ ⟪x (c 4), u⟫
+
+/-- **Roofs that are tilted against the fold are locally Rupert.** Let `e`, `f`, `g` be any three independent vectors, with any lengths and angles. The solid is `tiltedRoof` with the tilt `t = -s < 0`.
+(In `TiltedRoofIsLocallyRupert`, the tilt and the fold are positive. Here the fold `h` can have both signs.) The conditions are:
+* The ridge is shorter than the diagonal below it: `1/2 ≤ r` and `r + |h| ≤ 9/10`, with `|h| ≤ 1/4`. The tilt is not very small: `1/25 ≤ s ≤ 1/5`.
+* The two diagonals of the base nearly intersect at their midpoints: `|p|`, `|q|` are at most `1/200`, and `0 < m ≤ 1/1000`.
+* The last vertex is very close to `-f`: `0 < d ≤ 1/200`. The displacement has the direction `a e + b f - g` with `0 ≤ a ≤ b - 3/5` and `1 ≤ b ≤ 5/2`, and `a` is not large:
+  `a (1 + s) + r + |h| ≤ 47/50 + (3/2) b s / r`.
+
+So the interior of this region is an open set of shapes, and no bound on the angles is needed.
+
+Why: Suppose that the solid is not locally Rupert. In a view with a quadrilateral outline, the diagonal in front is then higher than the other one. We use two kinds of these views:
+* `g + x e + y f` with small `x`, `y`: The outline is `0`, `5`, `2`, `6`, and `02` is in front. If `g` has the length `1/√m`, this bounds all products of `e`, `f`, `g` except `⟪g, g⟫`.
+* `e + y f + z g` with `|h + r y| ≤ s - r z` and `|z| < m`: The outline is `1`, `5`, `4`, `6`, and `14` is in front. The vertex `3` is just inside. At one end of this interval of `y`, it follows that
+  `⟪e, f⟫` is at most a little larger than `-(s - h) / r ⟪f, f⟫`. The other end gives a lower bound for `⟪e, e⟫`, and with the view `g - u e` an upper bound for `⟪f, f⟫` in terms of `⟪e, e⟫`.
+
+In the view `f - 4/5 e - 1/25 g` the outline is `1`, `0`, `4`, `3`, `2`. Here `4` is lower than `0`, and `3` is lower than `2`, because `g` is long. So `1` is not higher than `0`
+(`TwoSlopesOfAPentagonGiveAThird`). This says that `⟪f, f⟫` is not much smaller than `4/5 ⟪e, e⟫`, and it contradicts the upper bound. -/
+def TiltedBackRoofIsLocallyRupert : Prop :=
+  ∀ (e f g : ℝ³) (r h s p q m a b d : ℝ), LinearIndependent ℝ ![e, f, g] →
+    1 / 2 ≤ r → |h| ≤ 1 / 4 → r + |h| ≤ 9 / 10 → 1 / 25 ≤ s → s ≤ 1 / 5 →
+    |p| ≤ 1 / 200 → |q| ≤ 1 / 200 → 0 < m → m ≤ 1 / 1000 → 0 < d → d ≤ 1 / 200 →
+    0 ≤ a → a + 3 / 5 ≤ b → 1 ≤ b → b ≤ 5 / 2 → r * (a * (1 + s) + r + |h| - 47 / 50) ≤ 3 / 2 * (b * s) →
+    IsLocallyRupert (Finset.univ.image (tiltedRoof e f g r h (-s) p q m a b d))
 
 end LeverAlongAnEdge
 
