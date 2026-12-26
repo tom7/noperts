@@ -59,7 +59,7 @@ int main(int argc, char **argv) {
   CHECK(files.size() == 2) << USAGE;
 
   const Solid solid = ReadSolid(files[0]);
-  std::vector<ChartFamily> families = 
+  std::vector<ChartFamily> families =
     FamiliesOfSolid(ReadChartFamilies(files[1]), solid);
   if (!only.empty()) families = {GetChartFamily(families, only)};
 
