@@ -4,7 +4,9 @@
 //
 //   symmetry S3           or "none", or "tetrahedral", or "data": then there
 //                         is one view chart and one chart of the quaternion,
-//                         and the next two keywords describe the group
+//                         and the next keywords describe the group; or
+//                         "data-all-charts": the same with all charts, like
+//                         "none", and without flips
 //   cell A B C K          |(A, B, C) . u| <= K |t|
 //   flip_root D           1 or 2, before the next ones; 2 if it is absent
 //   flip M0 M1 M2 M3 K    |t (n.m) + u.(M0 n + m x n)| <= K sqrt(D) |n| |t|,
