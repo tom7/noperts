@@ -122,11 +122,12 @@ the test for all six; then it holds for the true solid. The rotations of the ico
 
 `Exact.lean` and the `Final.lean` of each solid are written by hand. They have the weights, and prove that the combination is the solid of the usual definition.
 
-| | leaves | binary digits | search (8 threads) | Lean files | check (3 jobs) |
+| | leaves | binary digits | search (8 threads) | Lean files | check (6 jobs) |
 |---|---|---|---|---|---|
-| snub dodecahedron | 2,742 | 0.26 million | 1 min | 0.10 MB | 0.7 min |
-| pentagonal hexecontahedron | 3,243 | 0.29 million | 1.3 min | 0.11 MB | 1.3 min |
+| snub dodecahedron | 2,742 | 0.26 million | 1 min | 0.11 MB | 0.5 min |
+| pentagonal hexecontahedron | 3,243 | 0.29 million | 1.3 min | 0.15 MB | 1.3 min |
 
 These certificates are from an earlier version of the search program. With the present one the search for the snub dodecahedron takes three times as long, and the certificate has 3,108 leaves.
 
-A leaf takes about 9 and 17 times as long to check as one of small14, because of the six lists and the many vertices, and a file needs up to 8 GB.
+A leaf takes about 9 and 17 times as long to check as one of small14, because of the six lists and the many vertices, and needs more
+memory in the kernel. So the certificates are cut into 24 and 49 small files; a file needs up to 3 and 4 GB.
