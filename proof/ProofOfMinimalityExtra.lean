@@ -49,7 +49,6 @@ public import MinimalityExtra.SymmetricNoperts
 public import MinimalityExtra.NearSeptopertOfTables
 public import MinimalityExtra.NearbyPassages
 public import MinimalityExtra.NearSeptopertPassages
-public import MinimalityExtra.FamilyCubes
 public import SeptopertFamilyWithin.Theorem
 public import MinimalityExtra.NearSeptopert
 public import MinimalityExtra.SeptopertRigid
@@ -1430,13 +1429,9 @@ info: 'MinimalityExtra.Small9Far.robustNopertsFrom_nine_of_farTables' depends on
 /-- info: 'ThreefoldNear.isLocallyRupert_cap_face' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms ThreefoldNear.isLocallyRupert_cap_face
 
--- One `ε` for a region of the Septopert's family. The hypothesis `NearSept.Cube.CubeTablesValid` is checked by the native
--- program `checkSeptopertFamilyCubes`.
-/--
-info: 'MinimalityExtra.septopertFamilyIsLocallyUnique_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.septopertFamilyIsLocallyUnique_of_tables
+-- One `ε` for a region of the Septopert's family.
+/-- info: 'MinimalityExtra.septopertFamilyIsLocallyUnique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.septopertFamilyIsLocallyUnique
 
 -- Noperts with nine faces. The hypothesis `NineFaces.FarTablesValid` is checked by the native program `checkNineFacesFar`.
 /--
@@ -1464,13 +1459,9 @@ info: 'MinimalityExtra.NineFacesFar.existsNopertWithNineFaces_of_farTables' depe
 /-- info: 'MinimalityExtra.symmetricNopertsLieInCubes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.symmetricNopertsLieInCubes
 
--- One `ε` for all symmetric Noperts with the faces of the Septopert. The hypothesis `NearSept.Cube.CubeTablesValid` is checked by the native
--- program `checkSeptopertFamilyCubes`.
-/--
-info: 'MinimalityExtra.symmetricNopertsAreLocallyUnique_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.symmetricNopertsAreLocallyUnique_of_tables
+-- One `ε` for all symmetric Noperts with the faces of the Septopert.
+/-- info: 'MinimalityExtra.symmetricNopertsAreLocallyUnique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in #print axioms MinimalityExtra.symmetricNopertsAreLocallyUnique
 
 -- Passages of all solids near a given solid.
 /-- info: 'MinimalityExtra.fitsOfNearbySolids' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1642,27 +1633,6 @@ theorem TriakisTetrahedron.triakisTetrahedraAreNoperts_of_tables (hF : TriakisTe
 #guard_msgs (whitespace := lax) in #print axioms ChippedRigid.rigidAlong_chipped
 /-- info: 'ApexEdgeView.fit_trivial' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ApexEdgeView.fit_trivial
-
--- The size of the neighborhood of the Septopert family, from the tables that the program `checkSeptopertFamilyWithin` checks.
-/--
-info: 'MinimalityExtra.septopertFamilyIsUniqueWithin120_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.septopertFamilyIsUniqueWithin120_of_tables
-
-/--
-info: 'MinimalityExtra.symmetricNopertsAreUniqueWithin_of_tables' depends on axioms: [propext, Classical.choice, Quot.sound]
--/
-#guard_msgs in
-#print axioms MinimalityExtra.symmetricNopertsAreUniqueWithin_of_tables
-
--- One `ε` for a region of the Septopert's family.
-/-- info: 'MinimalityExtra.septopertFamilyIsLocallyUnique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms MinimalityExtra.septopertFamilyIsLocallyUnique
-
--- One `ε` for all symmetric Noperts with the faces of the Septopert.
-/-- info: 'MinimalityExtra.symmetricNopertsAreLocallyUnique' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs in #print axioms MinimalityExtra.symmetricNopertsAreLocallyUnique
 
 -- Near a symmetric Nopert with the faces of the Septopert, only symmetric solids can be Noperts, with an explicit size.
 /-- info: 'MinimalityExtra.septopertFamilyIsUniqueWithin120' depends on axioms: [propext, Classical.choice, Quot.sound] -/
