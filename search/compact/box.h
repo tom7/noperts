@@ -99,6 +99,15 @@ inline int IdentityCorner(const Box &box) {
   return -1;
 }
 
+// The identity is in the box.
+inline bool ContainsIdentity(const Box &box) {
+  if (box.chart != 0) return false;
+  for (int axis = 2; axis < NUM_AXES; axis++) {
+    if (box.side[axis].lo > 0 || box.side[axis].hi < 0) return false;
+  }
+  return true;
+}
+
 // The box is in the region.
 inline bool InRegion(const Solid &solid, const Region &region,
                      const Box &box) {

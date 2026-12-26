@@ -31,9 +31,13 @@ static constexpr double MAX_MULTIPLIER = 30000.0;
 // Up to this number of vertices, Improve tries all sets.
 static constexpr int FEW_VERTICES = 8;
 // Otherwise the sets with at most this number, among a limited number of
-// vertices.
+// vertices. (With 16 candidates the leaves are only 0.1 % smaller.)
 static constexpr int SMALL_SUPPORT = 4;
-static constexpr int MAX_CANDIDATES = 16;
+static constexpr int MAX_CANDIDATES = 9;
+
+// In larger sets of vertices, RemoveVertices takes the shortest vector away
+// that can be removed, without comparing all of them.
+static constexpr int LARGE_SUPPORT = 7;
 
 LeafSearch::LeafSearch(const Solid &solid) : solid(solid), lp(solid) {}
 
@@ -182,10 +186,23 @@ void LeafSearch::RemoveVertices(bool with_multipliers,
 
     // Remove the vertex that is needed least.
     if (std::popcount(support) <= 2) return;
+    std::vector<int> candidates;
+    for (int s = 0; s < solid.NumVertices(); s++) {
+      if (support >> s & 1) candidates.push_back(s);
+    }
+    const bool take_first = candidates.size() > LARGE_SUPPORT;
+    if (take_first) {
+      std::stable_sort(candidates.begin(), candidates.end(),
+                       [&](int a, int b) {
+        return Dot(solution.c[a], solution.c[a]) <
+          Dot(solution.c[b], solution.c[b]);
+      });
+    }
+
     LeafSolution next{.margin = MIN_MARGIN};
     uint64_t next_support = 0;
-    for (int s = 0; s < solid.NumVertices(); s++) {
-      if (!(support >> s & 1)) continue;
+    for (int s : candidates) {
+      if (take_first && next_support != 0) break;
       const uint64_t without = support & ~(uint64_t{1} << s);
       LeafSolution candidate;
       if (lp.Solve(without, with_multipliers, next.margin, &candidate) &&
