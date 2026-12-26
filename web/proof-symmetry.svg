@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" role="img">
+<title>Using the symmetries</title>
+<desc>Left: the cube of view directions, cut into triangles by the mirrors. One is enough. Right: turns around the axis; those near a third of a turn are equivalent to small ones.</desc>
+<rect width="900" height="430" fill="#fff"/>
+<path d="M81.4 285.0L220.0 365.0L220.0 205.0L81.4 125.0Z" fill="#fdf7ee" stroke="#b0843f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M81.4 285.0L220.0 205.0" fill="none" stroke="#b0843f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M358.6 285.0L358.6 125.0L220.0 205.0L220.0 365.0Z" fill="#faefe0" stroke="#b0843f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M358.6 285.0L220.0 205.0" fill="none" stroke="#b0843f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M220.0 45.0L81.4 125.0L220.0 205.0L358.6 125.0Z" fill="#f3e2c8" stroke="#b0843f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M220.0 45.0L220.0 205.0" fill="none" stroke="#b0843f" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M81.4 285.0L220.0 365.0L220.0 205.0Z" fill="#0072b2" stroke="#0072b2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.3"/>
+<text x="220.0" y="405.0" font-size="18" fill="#222" text-anchor="middle">The views: one triangle of twelve</text>
+<path d="M655.0 50.0L662.3 50.2L669.6 50.8L676.9 51.7L684.1 53.1L691.2 54.8L698.3 56.9L705.2 59.3L711.9 62.1L718.6 65.3L725.0 68.8L731.2 72.6L737.3 76.7L743.1 81.2L748.7 86.0L754.0 91.0L759.0 96.3L763.8 101.9L768.3 107.7L772.4 113.8L776.2 120.0L779.7 126.4L782.9 133.1L785.7 139.8L788.1 146.7L790.2 153.8L791.9 160.9L793.3 168.1L794.2 175.4L794.8 182.7L795.0 190.0L794.8 197.3L794.2 204.6L793.3 211.9L791.9 219.1L790.2 226.2L788.1 233.3L785.7 240.2L782.9 246.9L779.7 253.6L776.2 260.0L772.4 266.2L768.3 272.3L763.8 278.1L759.0 283.7L754.0 289.0L748.7 294.0L743.1 298.8L737.3 303.3L731.2 307.4L725.0 311.2L718.6 314.7L711.9 317.9L705.2 320.7L698.3 323.1L691.2 325.2L684.1 326.9L676.9 328.3L669.6 329.2L662.3 329.8L655.0 330.0L647.7 329.8L640.4 329.2L633.1 328.3L625.9 326.9L618.8 325.2L611.7 323.1L604.8 320.7L598.1 317.9L591.4 314.7L585.0 311.2L578.8 307.4L572.7 303.3L566.9 298.8L561.3 294.0L556.0 289.0L551.0 283.7L546.2 278.1L541.7 272.3L537.6 266.2L533.8 260.0L530.3 253.6L527.1 246.9L524.3 240.2L521.9 233.3L519.8 226.2L518.1 219.1L516.7 211.9L515.8 204.6L515.2 197.3L515.0 190.0L515.2 182.7L515.8 175.4L516.7 168.1L518.1 160.9L519.8 153.8L521.9 146.7L524.3 139.8L527.1 133.1L530.3 126.4L533.8 120.0L537.6 113.8L541.7 107.7L546.2 101.9L551.0 96.3L556.0 91.0L561.3 86.0L566.9 81.2L572.7 76.7L578.8 72.6L585.0 68.8L591.4 65.3L598.1 62.1L604.8 59.3L611.7 56.9L618.8 54.8L625.9 53.1L633.1 51.7L640.4 50.8L647.7 50.2Z" fill="#f4f4f4" stroke="#888" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M655.0 190.0L533.8 120.0L537.6 113.8L541.7 107.7L546.2 101.9L551.0 96.3L556.0 91.0L561.3 86.0L566.9 81.2L572.7 76.7L578.8 72.6L585.0 68.8L591.4 65.3L598.1 62.1L604.8 59.3L611.7 56.9L618.8 54.8L625.9 53.1L633.1 51.7L640.4 50.8L647.7 50.2L655.0 50.0L662.3 50.2L669.6 50.8L676.9 51.7L684.1 53.1L691.2 54.8L698.3 56.9L705.2 59.3L711.9 62.1L718.6 65.3L725.0 68.8L731.2 72.6L737.3 76.7L743.1 81.2L748.7 86.0L754.0 91.0L759.0 96.3L763.8 101.9L768.3 107.7L772.4 113.8L776.2 120.0Z" fill="#0072b2" stroke="#0072b2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.25"/>
+<circle cx="655.0" cy="50.0" r="8" fill="#d55e00" stroke="#fff" stroke-width="1.5"/>
+<text x="655.0" y="30.0" font-size="17" fill="#222" text-anchor="middle">0°</text>
+<path d="M655.0 74.9L626.3 124.6L683.7 124.6Z" fill="#faefe0" stroke="#b0843f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="655.0" cy="74.9" r="3.5" fill="#222" stroke="#fff" stroke-width="1.5"/>
+<circle cx="776.2" cy="260.0" r="8" fill="#d55e00" stroke="#fff" stroke-width="1.5"/>
+<text x="807.4" y="284.0" font-size="17" fill="#222" text-anchor="middle">120°</text>
+<path d="M754.7 247.6L726.0 197.9L697.3 247.6Z" fill="#faefe0" stroke="#b0843f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="754.7" cy="247.6" r="3.5" fill="#222" stroke="#fff" stroke-width="1.5"/>
+<circle cx="533.8" cy="260.0" r="8" fill="#d55e00" stroke="#fff" stroke-width="1.5"/>
+<text x="502.6" y="284.0" font-size="17" fill="#222" text-anchor="middle">240°</text>
+<path d="M555.3 247.6L612.7 247.6L584.0 197.9Z" fill="#faefe0" stroke="#b0843f" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="555.3" cy="247.6" r="3.5" fill="#222" stroke="#fff" stroke-width="1.5"/>
+<text x="655.0" y="405.0" font-size="18" fill="#222" text-anchor="middle">The turns: those closest to 0° are enough</text>
+</svg>

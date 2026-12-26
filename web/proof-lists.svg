@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" role="img">
+<title>Irrational vertices</title>
+<desc>A solid with irrational coordinates is an average of a few solids with integer coordinates.</desc>
+<rect width="800" height="330" fill="#fff"/>
+<path d="M90.0 275.0L560.0 250.0L330.0 40.0Z" fill="#0072b2" stroke="#0072b2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.13"/>
+<path d="M305.7 181.3L90.0 275.0" fill="none" stroke="#888" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M305.7 181.3L560.0 250.0" fill="none" stroke="#888" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M305.7 181.3L330.0 40.0" fill="none" stroke="#888" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 5"/>
+<path d="M56.9 268.0L108.6 245.0L107.8 297.1L80.2 293.6Z" fill="#fff" stroke="#0072b2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M526.0 243.9L578.9 224.2L579.2 256.4L579.2 268.3L548.1 265.6Z" fill="#fff" stroke="#0072b2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M299.0 37.9L345.5 16.8L347.7 44.3L346.7 58.1L320.2 51.5Z" fill="#fff" stroke="#0072b2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M276.0 178.5L320.6 153.7L320.6 203.4L298.3 195.7Z" fill="#faefe0" stroke="#b0843f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="152.0" y="305.0" font-size="16" fill="#0072b2" text-anchor="start">integer list 1</text>
+<text x="616.0" y="256.0" font-size="16" fill="#0072b2" text-anchor="start">integer list 2</text>
+<text x="386.0" y="46.0" font-size="16" fill="#0072b2" text-anchor="start">integer list 3</text>
+<text x="339.7" y="169.3" font-size="16" fill="#7d5a1e" text-anchor="start" font-weight="bold">true solid</text>
+</svg>

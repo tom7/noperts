@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520" font-family="Helvetica, Arial, DejaVu Sans, sans-serif" role="img">
+<title>Three contacts</title>
+<desc>Two placements of the turned shadow. In both, the distances by which three corners stick out add up to the same positive number.</desc>
+<rect width="980" height="520" fill="#fff"/>
+<path d="M63.5 209.1L192.1 308.0L320.7 352.4L320.7 65.8Z" fill="#faefe0" stroke="#b0843f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M90.2 126.4L213.9 396.3L308.5 274.1L384.8 154.0L246.7 139.2Z" fill="#0072b2" stroke="#0072b2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.22"/>
+<path d="M200.3 132.9L37.8 223.4" fill="none" stroke="#d55e00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<path d="M119.0 178.2L90.2 126.4" fill="none" stroke="#d55e00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="90.2" cy="126.4" r="6" fill="#d55e00" stroke="#fff" stroke-width="1.5"/>
+<path d="M118.4 368.5L303.8 353.7" fill="none" stroke="#009e73" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<path d="M211.1 361.1L213.9 396.3" fill="none" stroke="#009e73" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="213.9" cy="396.3" r="6" fill="#009e73" stroke="#fff" stroke-width="1.5"/>
+<path d="M387.5 251.9L324.7 76.8" fill="none" stroke="#9b4f96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<path d="M356.1 164.4L384.8 154.0" fill="none" stroke="#9b4f96" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="384.8" cy="154.0" r="6" fill="#9b4f96" stroke="#fff" stroke-width="1.5"/>
+<text x="115.0" y="492.0" font-size="20" fill="#d55e00" text-anchor="middle" font-weight="bold">4.8</text>
+<text x="155.0" y="492.0" font-size="20" fill="#222" text-anchor="middle">+</text>
+<text x="195.0" y="492.0" font-size="20" fill="#009e73" text-anchor="middle" font-weight="bold">2.9</text>
+<text x="235.0" y="492.0" font-size="20" fill="#222" text-anchor="middle">+</text>
+<text x="275.0" y="492.0" font-size="20" fill="#9b4f96" text-anchor="middle" font-weight="bold">1.1</text>
+<text x="315.0" y="492.0" font-size="20" fill="#222" text-anchor="middle">=</text>
+<text x="357.0" y="492.0" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">8.8</text>
+<path d="M573.5 209.1L702.1 308.0L830.7 352.4L830.7 65.8Z" fill="#faefe0" stroke="#b0843f" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M631.6 182.8L755.3 452.7L849.9 330.5L926.2 210.4L788.1 195.6Z" fill="#0072b2" stroke="#0072b2" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" fill-opacity="0.22"/>
+<path d="M710.3 132.9L547.8 223.4" fill="none" stroke="#d55e00" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<path d="M629.0 178.2L631.6 182.8" fill="none" stroke="#d55e00" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="631.6" cy="182.8" r="6" fill="#d55e00" stroke="#fff" stroke-width="1.5"/>
+<path d="M655.2 366.3L840.6 351.6" fill="none" stroke="#009e73" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<path d="M747.9 359.0L755.3 452.7" fill="none" stroke="#009e73" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="755.3" cy="452.7" r="6" fill="#009e73" stroke="#fff" stroke-width="1.5"/>
+<path d="M919.0 311.8L856.2 136.7" fill="none" stroke="#9b4f96" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="7 5"/>
+<path d="M887.6 224.2L926.2 210.4" fill="none" stroke="#9b4f96" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="926.2" cy="210.4" r="6" fill="#9b4f96" stroke="#fff" stroke-width="1.5"/>
+<text x="625.0" y="492.0" font-size="20" fill="#d55e00" text-anchor="middle" font-weight="bold">−0.4</text>
+<text x="665.0" y="492.0" font-size="20" fill="#222" text-anchor="middle">+</text>
+<text x="705.0" y="492.0" font-size="20" fill="#009e73" text-anchor="middle" font-weight="bold">7.8</text>
+<text x="745.0" y="492.0" font-size="20" fill="#222" text-anchor="middle">+</text>
+<text x="785.0" y="492.0" font-size="20" fill="#9b4f96" text-anchor="middle" font-weight="bold">1.4</text>
+<text x="825.0" y="492.0" font-size="20" fill="#222" text-anchor="middle">=</text>
+<text x="867.0" y="492.0" font-size="20" fill="#222" text-anchor="middle" font-weight="bold">8.8</text>
+<text x="235.0" y="30.0" font-size="18" fill="#222" text-anchor="middle">All three corners stick out.</text>
+<text x="745.0" y="30.0" font-size="18" fill="#222" text-anchor="middle">Pushed in at one corner, out at the others.</text>
+<path d="M512.5 168.4L481.0 111.8" fill="none" stroke="#d55e00" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M475.7 102.2L485.8 109.1L476.2 114.5Z" fill="#d55e00" stroke="#d55e00" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M475.7 102.2L480.9 168.5" fill="none" stroke="#009e73" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M481.8 179.4L475.4 168.9L486.4 168.0Z" fill="#009e73" stroke="#009e73" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M481.8 179.4L502.2 172.1" fill="none" stroke="#9b4f96" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M512.5 168.4L504.1 177.3L500.3 166.9Z" fill="#9b4f96" stroke="#9b4f96" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="490.0" y="240.0" font-size="15" fill="#222" text-anchor="middle">the directions</text>
+<text x="490.0" y="259.0" font-size="15" fill="#222" text-anchor="middle">add up to 0</text>
+</svg>
