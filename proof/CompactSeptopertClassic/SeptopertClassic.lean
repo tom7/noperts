@@ -46,11 +46,11 @@ def pointG : Point := { e := ⟨988426, 376317, -279863⟩, B1 := ⟨0, 0, 2 ^ 2
 
 /-- Views from which the face 0 2 6 looks like a line. -/
 def curveW0 : Curve :=
-  { e := ⟨841858, 841858, -426431⟩, B1 := ⟨0, 0, -2 ^ 20⟩, B2 := ⟨2 ^ 20, 0, -2 ^ 20⟩, t0 := 1, t1 := 12, d := 16, k := 16, q := 2 }
+  { e := ⟨841858, 841858, -426431⟩, B1 := ⟨0, 0, -2 ^ 20⟩, B2 := ⟨2 ^ 20, 0, -2 ^ 20⟩, t0 := 4, t1 := 48, d := 64, k := 16, q := 2 }
 
 /-- Views from which the face 1 2 6 looks like a line. -/
 def curveW1 : Curve :=
-  { e := ⟨841858, 841858, -426431⟩, B1 := ⟨0, 0, -2 ^ 20⟩, B2 := ⟨0, -2 ^ 20, 2 ^ 20⟩, t0 := 7, t1 := 10, d := 16, k := 8, q := 2 }
+  { e := ⟨841858, 841858, -426431⟩, B1 := ⟨0, 0, -2 ^ 20⟩, B2 := ⟨0, -2 ^ 20, 2 ^ 20⟩, t0 := 28, t1 := 40, d := 64, k := 8, q := 2 }
 
 /-- The regions, in the order of the certificate. -/
 abbrev regions : List Region := [regionM, pointE.region, pointG.region, curveW0.region, curveW1.region]
