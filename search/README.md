@@ -21,6 +21,9 @@ whatever data it writes.
 - [`nopert231/`](nopert231/): candidate #231's search
   (`nopert231/rebuild.sh`), with its history.
 
+- [`seven-faces/`](seven-faces/): views and motions for the solids with seven
+  faces and a symmetry of order three, which are locally Rupert
+  (`seven-faces/rebuild.sh`).
 - [`numerical-checks/`](numerical-checks/): checks of facts about the solids
   that the proofs don't need (`make test`). They need no files from the
   searches.

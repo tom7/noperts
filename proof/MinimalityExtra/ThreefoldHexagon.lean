@@ -490,14 +490,21 @@ theorem check_sound {g B' s l : ℝ} : ∀ (T : Tree) (b : Box), b.Mem g B' s l 
   | .leaf k x, b, hb, h => leafCheck_sound 12 b x hb h
   | .inside, b, hb, h => absurd h (by simp [check])
 
+/-- There are a view and a motion for all parameters. -/
+def HasWitnesses : Prop :=
+  ∀ c y s l : ℝ, 0 ≤ c → c ≤ 1 → 0 ≤ y → y ≤ 1 → 0 ≤ s → s ≤ 1 → 0 ≤ l → l ≤ 1 → HasWitness c y s l
+
+theorem hasWitnesses_of_check {T : Tree} (h : check T (root true) = true) : HasWitnesses :=
+  fun _ _ _ _ hc hc1 hy hy1 hs hs1 hl hl1 => check_sound T _ (mem_root_true hc hc1 hy hy1 hs hs1 hl hl1) h
+
 /-- **Seven faces, a threefold axis and a hexagon on the axis.** The solids `sevenFaces g β s h` with a hexagonal face `z = 0`, for all slopes `β` and all
 heights `h`: a triangular pyramid with its three lower corners cut off by planes that a third of a turn permutes. -/
 def HexagonOnThreefoldAxisIsLocallyRupert : Prop :=
   ∀ (V : Finset ℝ³) (g β s h : ℝ), 1 < g → g < (2 - s) ^ 2 / (1 - s + s ^ 2) → 0 ≤ s → s < 1 → 0 < h → ConvexIndependent ℝ ((↑) : V → ℝ³) →
     convexHull ℝ (V : Set ℝ³) = sevenFaces g β s h → IsLocallyRupert V
 
-/-- If the checker accepts a tree of boxes for all parameters, then all the solids are locally Rupert. -/
-theorem isLocallyRupert_of_check {T : Tree} (hT : check T (root true) = true) : HexagonOnThreefoldAxisIsLocallyRupert := by
+/-- If there are witnesses for all parameters, then all the solids are locally Rupert. -/
+theorem isLocallyRupert_of_witnesses (hW : HasWitnesses) : HexagonOnThreefoldAxisIsLocallyRupert := by
   intro V g β s h hg hg1 hs hs1 hh hV hS
   have hs0 : 0 < 1 + s := by linarith
   have hcard := three_le_card (by linarith) hs hs1 hS
@@ -515,11 +522,14 @@ theorem isLocallyRupert_of_check {T : Tree} (hT : check T (root true) = true) : 
   have hsize : size c s = g := by rw [size, hc]; field_simp; ring
   have hE := sevenFaces_eq H
   rw [hsize] at hE
-  obtain ⟨W, fr, hF⟩ := check_sound (g := c) (B' := β / (1 + s)) (s := s) (l := h * h / (1 + h * h)) T _
-    (mem_root_true hc0.le hc1.le (by positivity) ((div_le_one hs0).2 hst) hs hs1.le (by positivity)
-      ((div_le_one (by positivity)).2 (by linarith))) hT
+  obtain ⟨W, fr, hF⟩ := hW c (β / (1 + s)) s (h * h / (1 + h * h)) hc0.le hc1.le (by positivity) ((div_le_one hs0).2 hst) hs hs1.le
+    (by positivity) ((div_le_one (by positivity)).2 (by linarith))
   simp only [par, Int.cast_one, div_mul_cancel₀ _ hs0.ne'] at hF
   exact (hasInwardMotion_of_free H (by field_simp; ring) hF ((simple H).range_eq hV (hS.trans hE))).isLocallyRupert
+
+/-- If the checker accepts a tree of boxes for all parameters, then all the solids are locally Rupert. -/
+theorem isLocallyRupert_of_check {T : Tree} (hT : check T (root true) = true) : HexagonOnThreefoldAxisIsLocallyRupert :=
+  isLocallyRupert_of_witnesses (hasWitnesses_of_check hT)
 
 /-- The solids exist: for all parameters there is a finite set of vertices, and it has ten elements at the points `vertex c β s h`. -/
 theorem exists_vertices {c β s h : ℝ} (hc : 0 < c) (hc1 : c < 1) (hβ : 0 ≤ β) (hs : 0 ≤ s) (hs1 : s < 1) (hh : 0 < h) :
