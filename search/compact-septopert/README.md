@@ -5,10 +5,10 @@ statement files and Mathlib. Two programs find the certificates; both use floati
 integer witnesses and then check them exactly.
 
 * `far.cc` (with `lpleaf.h`, `check.h`): the main cover, a tree of boxes over the views and relative rotations. `check.h` is a literal
-  port of the Lean checker (`Check.lean`) to GMP, and a leaf is accepted only if that port accepts it. Output `far.txt` (12 roots);
+  port of the Lean checker (`Check.lean`) to GMP, and a leaf is accepted only if that port accepts it. Output `far.txt` (4 roots, one for each chart of the quaternion);
   `python3 mkcert.py far.txt` prints `Cert.lean`. The split axes are chosen by rollout: `-lev 1` tries every axis and compares the trees that the
   policy of level 0 finds, `-lev 2` those of level 1. With `-bits` the size of a tree is its number of binary digits, otherwise its number of leaves.
-  The linear program requires that the square coefficients of `a` and `b` aren't positive, as the leaf does.
+  With `-all3` the linear program requires in each chart that the square coefficients of all three coordinates of `u` aren't positive, as the leaf does.
   For each closed box the cheapest certificate is taken: the program tries all sets of contacts, with and without multipliers, and all scales.
 * `local.cc` (with `chart.h`, `lpleaf.h`): the charts at the special views, where the cover above would never end. `runloc.sh` has
   the parameters. Output `cert/*.txt`. Equalities that hold for every witness are found from the dual solution and solved over the
@@ -18,7 +18,7 @@ integer witnesses and then check them exactly.
   neighbourhoods. They aren't part of the proof.
 
 Build: `g++ -std=gnu++20 -O3 -march=native far.cc -o far -lgmpxx -lgmp -lpthread`, and the same for `local.cc`.
-Run: `./far -d 32 -lev 2 -bits -o far.txt` (about 10 minutes) and `./runloc.sh` (3 minutes).
+Run: `./far -d 40 -lev 2 -bits -all3 -o far.txt` (about 10 minutes) and `./runloc.sh` (3 minutes).
 
 The idea of certifying whole boxes of poses with balanced witnesses comes from David Renshaw's NopertsRoundup; the leaf, the charts and the
 code here are new.

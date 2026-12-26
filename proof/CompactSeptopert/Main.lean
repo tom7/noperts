@@ -8,15 +8,15 @@ public import CompactSeptopert.Reduce
 /-!
 # The Septopert is a nopert, if the certificates and the local charts are correct
 
-`isNopert_of_checks` reduces the theorem to twelve computations and the five local statements `LocalOK k`.
+`isNopert_of_checks` reduces the theorem to four computations and the five local statements `LocalOK k`.
 -/
 
 namespace CompactSeptopert
 
-theorem isNopert_of_checks (hloc : ∀ k, LocalOK k) (h : ∀ f, ∀ kind < 2, ∀ neg, ∃ fuel D, check f kind neg fuel D = true) : IsNopert verts :=
-  isNopert_of_allGood (allGood_of_roots fun f kind hk neg => by
-    obtain ⟨_, _, h⟩ := h f kind hk neg
-    exact check_sound hk hloc h)
+theorem isNopert_of_checks (hloc : ∀ k, LocalOK k) (h : ∀ c < 4, ∃ fuel D, check c fuel D = true) : IsNopert verts :=
+  isNopert_of_allGood (allGood_of_roots fun c hc => by
+    obtain ⟨_, _, h⟩ := h c hc
+    exact check_sound hc hloc h)
 
 end CompactSeptopert
 

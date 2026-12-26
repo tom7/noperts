@@ -51,18 +51,25 @@ structure Cell (n : Fin 3 → ℝ) (q₀ : ℝ) (u : Fin 3 → ℝ) : Prop where
   sum : |u 0 + u 1 + u 2| ≤ |q₀|
   mirror : ∀ i, (q₀ * (n ⬝ᵥ mir i) + u ⬝ᵥ (mir i ⨯₃ n)) ^ 2 ≤ 2 * q₀ ^ 2 * (n ⬝ᵥ n)
 
-/-- The vector with `1` at the place `f`, then `a` and `b` (cyclically). -/
-def ev (f : Fin 3) (a b : ℝ) : Fin 3 → ℝ :=
-  match f with
-  | 0 => ![1, a, b]
-  | 1 => ![b, 1, a]
-  | 2 => ![a, b, 1]
+/-! ### The charts for the quaternion
 
-/-- The representatives that a cover has to treat: views `(1, p, q)` with `-1 ≤ q ≤ p ≤ 1`, and quaternions `t + s e` where one
-coordinate of `e` is `1` and the other two are in `[-1, 1]`; and `t = 1`, `|s| ≤ 1` or the other way round. -/
+One coordinate of `(t, u)` is the large one, `e`: in chart 0 it is `t`, in chart `i + 1` it is `u i`. The others are `x`, `y`, `z`; in chart `i + 1` the one at the place `i` is `t`. -/
+
+section
+variable {α : Type*}
+
+/-- The scalar part in chart `c`. -/
+def tq (c : ℕ) (e x y z : α) : α := match c with | 0 => e | 1 => x | 2 => y | _ => z
+/-- The coordinates of the vector part in chart `c`. -/
+def uq (c : ℕ) (e x y z : α) (i : ℕ) : α := match i with | 0 => if c = 1 then e else x | 1 => if c = 2 then e else y | _ => if c = 3 then e else z
+/-- The vector part in chart `c`. -/
+def uv (c : ℕ) (e x y z : α) : Fin 3 → α := fun i => uq c e x y z i
+end
+
+/-- The representatives that a cover has to treat: views `(1, p, q)` with `-1 ≤ q ≤ p ≤ 1`, and quaternions with one coordinate `1` and the others in `[-1, 1]`. -/
 def AllGood : Prop :=
-  ∀ p q : ℝ, -1 ≤ q → q ≤ p → p ≤ 1 → ∀ (f : Fin 3) (a b t s : ℝ), |a| ≤ 1 → |b| ≤ 1 →
-    (t = 1 ∧ |s| ≤ 1 ∨ s = 1 ∧ |t| ≤ 1) → Cell ![1, p, q] t (s • ev f a b) → Good ![1, p, q] t (s • ev f a b)
+  ∀ p q : ℝ, -1 ≤ q → q ≤ p → p ≤ 1 → ∀ c < 4, ∀ x y z : ℝ, |x| ≤ 1 → |y| ≤ 1 → |z| ≤ 1 →
+    Cell ![1, p, q] (tq c 1 x y z) (uv c 1 x y z) → Good ![1, p, q] (tq c 1 x y z) (uv c 1 x y z)
 
 end CompactSeptopert
 

@@ -54,10 +54,10 @@ static bool test(const IBox&b,const Cert&C){const Z sg=b.neg?k.N1:Z(1);Views vw=
  Z Us=k.m16+M.y2+2*(k.oneabS2*(W00+nh+k.N1*(W11+W22))+AA*(W11+nh+k.N1*(W00+W22))+BB*(W22+nh+k.N1*(W00+W11))+2*(k.S*(A*(W01+W10)+B*(W02+W20))+AB*(W12+W21)));
  Z P2=k.oneab*sb(Z(W00+W22),Z(W11+nh)),P3=k.oneab*sb(Z(W00+W11),Z(W22+nh));
  return last(t2,tr,r2,bi(Ut),bi(Ur),bi(Us),bi(P2),bi(P3));}
-struct Bits{std::vector<bool> b;void put(uint64_t v,int n){for(int i=0;i<n;i++)b.push_back(v>>i&1);}void app(const Bits&o){b.insert(b.end(),o.b.begin(),o.b.end());}};
+static int LMASK=0;struct Bits{std::vector<bool> b;void put(uint64_t v,int n){for(int i=0;i<n;i++)b.push_back(v>>i&1);}void app(const Bits&o){b.insert(b.end(),o.b.begin(),o.b.end());}};
 static int width(long v){int w=1;while(v>=(1L<<(w-1))||v<-(1L<<(w-1)))w++;return w;}
 static bool fits(const Cert&C){for(auto&r:C.c)for(long v:r)if(width(v)>16)return false;for(long v:C.v)if(width(v)>16)return false;return C.l8<65536&&C.l9<65536;}
 static void emit(const Cert&C,Bits&o){o.put(C.mul?6:5,3);
- if(C.mul){int w=1;for(long v:C.v)w=std::max(w,width(v));for(long v:{C.l8,C.l9})while(v>=(1L<<w))w++;o.put(w-1,4);for(long v:C.v)o.put(v+(1L<<(w-1)),w);o.put(C.l8,w);o.put(C.l9,w);o.put(C.ia,4);}
+ if(C.mul){int w=1;for(long v:C.v)w=std::max(w,width(v));for(long v:{C.l8,C.l9})while(v>=(1L<<w))w++;o.put(w-1,4);for(long v:C.v)o.put(v+(1L<<(w-1)),w);if(LMASK&1)o.put(C.l8,w);if(LMASK&2)o.put(C.l9,w);o.put(C.ia,4);}
  {int w=1,m=0;for(int s=0;s<7;s++)if(s!=C.l)for(int i=0;i<3;i++)if(C.c[s][i]){m|=1<<s;w=std::max(w,width(C.c[s][i]));}o.put(m,7);o.put(C.l,3);o.put(w-1,4);for(int s=0;s<7;s++)if(m>>s&1)for(int i=0;i<3;i++)o.put(C.c[s][i]+(1L<<(w-1)),w);}}
 }

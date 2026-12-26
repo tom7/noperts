@@ -136,46 +136,6 @@ theorem gap_view {ι κ : Type*} [Fintype ι] (S : Finset κ) (w : κ → ℝ) (
   unfold gap
   exact sub_le_sub_left (mul_le_mul_of_nonneg_left (Finset.sum_le_sum fun k _ => h1 k) hq) _
 
-/-! ### Cyclic permutations of the coordinates -/
-
-/-- `x` with its coordinates shifted by `f`. -/
-def rot (f : Fin 3) (x : Fin 3 → ℝ) : Fin 3 → ℝ := fun i => x (i + f)
-
-theorem dot_rot (f : Fin 3) (x y : Fin 3 → ℝ) : rot f x ⬝ᵥ rot f y = x ⬝ᵥ y := by
-  fin_cases f <;> simp [rot, dotProduct, Fin.sum_univ_three] <;> ring
-
-theorem turn_rot (f : Fin 3) (q₀ : ℝ) (u x : Fin 3 → ℝ) : turn q₀ (rot f u) (rot f x) = rot f (turn q₀ u x) := by
-  unfold turn
-  rw [dot_rot, dot_rot]
-  funext i
-  fin_cases f <;> fin_cases i <;> simp [rot, crossProduct]
-
-theorem exists_vR_rot (f : Fin 3) (i : Fin 7) : ∃ i', rot f (vR i) = vR i' := by
-  have h : ∀ f : Fin 3, ∀ i : Fin 7, ∃ i', ∀ k, V i (k + f) = V i' k := by decide
-  obtain ⟨i', hi⟩ := h f i
-  exact ⟨i', funext fun k => by simp [vR, rot, hi k]⟩
-
-theorem rot_rot_neg (f : Fin 3) (x : Fin 3 → ℝ) : rot f (rot (-f) x) = x := by
-  funext i; simp [rot]
-
-/-- The Septopert has a threefold axis: it is enough to treat a pose with its coordinates shifted. -/
-theorem good_of_rot (f : Fin 3) {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 → ℝ} (h : Good (rot f n) q₀ (rot f u)) : Good n q₀ u := by
-  rintro ⟨τ, hτ⟩
-  refine h ⟨rot f τ, fun d hd hd0 i => ?_⟩
-  obtain ⟨i', hi'⟩ := exists_vR_rot (-f) i
-  have e1 : rot f (rot (-f) d) = d := rot_rot_neg f d
-  have e2 : rot f (vR i') = vR i := by rw [← hi']; exact rot_rot_neg f _
-  obtain ⟨j, hj⟩ := hτ (rot (-f) d) (by rw [← dot_rot f, e1, hd]) (fun h0 => hd0 (by
-    rw [← e1, h0]; rfl)) i'
-  obtain ⟨j', hj'⟩ := exists_vR_rot f j
-  refine ⟨j', ?_⟩
-  rw [← e1, ← e2, ← hj', turn_rot, dot_rot, dot_rot, dot_rot, qsq, dot_rot]
-  exact hj
-
-theorem rot_ev (f : Fin 3) (a b s : ℝ) : rot f (s • ev f a b) = s • ev 0 a b := by
-  funext i
-  fin_cases f <;> fin_cases i <;> simp [rot, ev]
-
 end CompactSeptopert
 
 end

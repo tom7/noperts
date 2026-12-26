@@ -21,9 +21,6 @@ def vt (i j : ℕ) : ℕ := (vtab >>> (12 * j + 4 * i)) % 16
 
 /-! ### Reading the contacts -/
 
-/-- A value for each contact. -/
-def P8 (f : ℕ → ℤ) : ZMod M1 := ∑ s ∈ Finset.range 8, Bz (ZMod M1) ^ (4 * s) * (f s : ZMod M1)
-
 theorem P8_step (γ : ℕ → ℤ) (z : ℤ) {s l : ℕ} (hs : s < 8) (hl : l < 8) :
     P8 γ + (z : ZMod M1) * (Bz (ZMod M1) ^ (4 * s) + (-1) * Bz (ZMod M1) ^ (4 * l)) =
       P8 fun j => γ j + ((if j = s then z else 0) - if j = l then z else 0) := by
@@ -100,7 +97,7 @@ theorem crb_spec {n1 C2 n2 C1 : ℕ} {ν1 ν2 γ1 γ2 : ℕ → ℤ} (h1 : (n1 :
   refine mod_digits (by norm_num) (fun k => ν1 (k % 4) * γ2 (k / 4) - ν2 (k % 4) * γ1 (k / 4)) (2 ^ 34) (fun i hi => ?_) ?_
   · have := abs_lt.mp (hb (i / 4) (by omega) (i % 4) (by omega))
     push_cast; constructor <;> linarith [this.1, this.2]
-  · have hB : ((beta32 : ℕ) : ZMod M1) = 2 ^ 34 * ((one16 : ℕ) * (1 + Bz (ZMod M1) ^ 16)) := by unfold beta32 one32; push_cast; rw [L_cast]; norm_num
+  · have hB : ((beta32 : ℕ) : ZMod M1) = 2 ^ 34 * ((one16 : ℕ) * (1 + Bz (ZMod M1) ^ 16)) := by unfold beta32 one32; push_cast; rw [R1_cast]; norm_num
     rw [natAdd, Nat.cast_add, sb_cast, natMul, natMul, Nat.cast_mul, Nat.cast_mul, h1, h2, k1, k2, hB, one16_cast]
     unfold P4 P8
     simp only [Finset.sum_range_succ, Finset.sum_range_zero]
@@ -196,10 +193,9 @@ theorem K0_eq : K0 = pk (112 * 32) 8 (vt 0) := by unfold K0 J L; decide +kernel
 theorem K1_eq : K1 = pk (112 * 32) 8 (vt 1) := by unfold K1 J L; decide +kernel
 theorem K2_eq : K2 = pk (112 * 32) 8 (vt 2) := by unfold K2 J L; decide +kernel
 theorem Kc_eq : Kc = pk (112 * 32) 8 (fun j => kc j * pk 112 32 fun _ => 2 ^ 34) := by
-  unfold Kc beta32 one32 one16 one4 oneab X1 X2 X3 X4 X8 J L; decide +kernel
-theorem T32_eq : T32 = pk 112 32 fun _ => 2 ^ 111 := by unfold T32 one32 one16 one4 oneab X1 X2 X3 X4 X8 L; decide +kernel
-theorem T64_eq : T64 = pk 112 64 fun _ => 2 ^ 111 := by unfold T64 T32 one32 one16 one4 oneab X1 X2 X3 X4 X8 L; decide +kernel
-theorem T128_eq : T128 = pk 112 128 fun _ => 2 ^ 111 := by unfold T128 T64 T32 one32 one16 one4 oneab X1 X2 X3 X4 X8 L; decide +kernel
+  unfold Kc beta32 one32 one16 one4 oneab R1 X1 X2 X3 X4 X8 J L; decide +kernel
+theorem T64_eq : T64 = pk 112 64 fun _ => 2 ^ 111 := by unfold T64 T32 one32 one16 one4 oneab R1 X1 X2 X3 X4 X8 L; decide +kernel
+theorem T128_eq : T128 = pk 112 128 fun _ => 2 ^ 111 := by unfold T128 T64 T32 one32 one16 one4 oneab R1 X1 X2 X3 X4 X8 L; decide +kernel
 
 theorem supp_spec {d0 d1 d2 : ℕ → ℕ → ℤ} (h0 : ∀ s < 8, ∀ v < 4, |d0 s v| < 2 ^ 34) (h1 : ∀ s < 8, ∀ v < 4, |d1 s v| < 2 ^ 34)
     (h2 : ∀ s < 8, ∀ v < 4, |d2 s v| < 2 ^ 34) :

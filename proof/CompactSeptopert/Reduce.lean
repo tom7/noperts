@@ -311,22 +311,10 @@ theorem quatK_mul {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrt
   obtain ⟨⟨c1, c2, c3⟩, ⟨c4, c5, c6⟩, c7, c8, c9⟩ := h3
   fin_cases c <;> fin_cases i <;> fin_cases j <;> simp [quatK] <;> linarith
 
-/-- A vector whose largest coordinate is at the place `i` is a multiple of some `ev i a b`. -/
-theorem exists_ev (u : Fin 3 → ℝ) (i : Fin 3) (h : ∀ k, |u k| ≤ |u i|) : ∃ a b, |a| ≤ 1 ∧ |b| ≤ 1 ∧ u i • ev i a b = u := by
-  have hdiv : ∀ k, |u k / u i| ≤ 1 := fun k => by rw [abs_div]; exact div_le_one_of_le₀ (h k) (abs_nonneg _)
-  have hmul : ∀ k, u i * (u k / u i) = u k := fun k => by
-    by_cases h0 : u i = 0
-    · have := h k
-      rw [h0, abs_zero] at this
-      simp [h0, abs_eq_zero.mp (le_antisymm this (abs_nonneg _))]
-    · field_simp
-  refine ⟨u (i + 1) / u i, u (i + 2) / u i, hdiv _, hdiv _, funext fun k => ?_⟩
-  fin_cases i <;> fin_cases k <;> simp [ev] <;> exact hmul _
-
 /-- A quaternion for a rotation, scaled so that its largest coordinate is `1`. -/
 theorem exists_quaternion (R : Matrix (Fin 3) (Fin 3) ℝ) (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) :
-    ∃ (f : Fin 3) (a b t s : ℝ), |a| ≤ 1 ∧ |b| ≤ 1 ∧ (t = 1 ∧ |s| ≤ 1 ∨ s = 1 ∧ |t| ≤ 1) ∧
-      0 < qsq t (s • ev f a b) ∧ qsq t (s • ev f a b) • R = turnMat t (s • ev f a b) := by
+    ∃ c < 4, ∃ x y z : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ |z| ≤ 1 ∧ 0 < qsq (tq c 1 x y z) (uv c 1 x y z) ∧
+      qsq (tq c 1 x y z) (uv c 1 x y z) • R = turnMat (tq c 1 x y z) (uv c 1 x y z) := by
   have hK := quatK_mul hR
   obtain ⟨c, hc⟩ := Finite.exists_max fun c => quatK R c c
   have hsum : quatK R 0 0 + quatK R 1 1 + quatK R 2 2 + quatK R 3 3 = 4 := by simp [quatK]; ring
@@ -349,26 +337,24 @@ theorem exists_quaternion (R : Matrix (Fin 3) (Fin 3) ℝ) (hR : R ∈ Matrix.sp
     rw [e]
     ext i j
     fin_cases i <;> fin_cases j <;> simp [turnMat, sq, hqq] <;> simp [quatK] <;> ring
-  obtain ⟨i, hi, hts⟩ : ∃ i : Fin 3, (∀ k, |![q 1, q 2, q 3] k| ≤ |![q 1, q 2, q 3] i|) ∧
-      (q 0 = 1 ∧ |![q 1, q 2, q 3] i| ≤ 1 ∨ ![q 1, q 2, q 3] i = 1 ∧ |q 0| ≤ 1) := by
-    have hle : ∀ k, |![q 1, q 2, q 3] k| ≤ 1 := fun k => by fin_cases k <;> exact hq1 _
-    induction c using Fin.cases with
-    | zero =>
-      obtain ⟨i, hi⟩ := Finite.exists_max fun i => |![q 1, q 2, q 3] i|
-      exact ⟨i, hi, Or.inl ⟨hqc, hle i⟩⟩
-    | succ i =>
-      have h1 : ![q 1, q 2, q 3] i = 1 := by fin_cases i <;> exact hqc
-      exact ⟨i, fun k => by rw [h1, abs_one]; exact hle k, Or.inr ⟨h1, hq1 0⟩⟩
-  obtain ⟨a, b, ha, hb, hab⟩ := exists_ev _ i hi
-  exact ⟨i, a, b, q 0, _, ha, hb, hts, hu _ hab⟩
+  have fin : ∀ c' < 4, ∀ x y z : ℝ, |x| ≤ 1 → |y| ≤ 1 → |z| ≤ 1 → tq c' 1 x y z = q 0 → uv c' 1 x y z = ![q 1, q 2, q 3] →
+      ∃ c < 4, ∃ x y z : ℝ, |x| ≤ 1 ∧ |y| ≤ 1 ∧ |z| ≤ 1 ∧ 0 < qsq (tq c 1 x y z) (uv c 1 x y z) ∧
+        qsq (tq c 1 x y z) (uv c 1 x y z) • R = turnMat (tq c 1 x y z) (uv c 1 x y z) := by
+    intro c' hc' x y z hx hy hz h1 h2
+    exact ⟨c', hc', x, y, z, hx, hy, hz, by rw [h1]; exact (hu _ h2).1, by rw [h1]; exact (hu _ h2).2⟩
+  fin_cases c
+  · exact fin 0 (by norm_num) _ _ _ (hq1 1) (hq1 2) (hq1 3) hqc.symm (by funext i; fin_cases i <;> rfl)
+  · exact fin 1 (by norm_num) _ _ _ (hq1 0) (hq1 2) (hq1 3) rfl (by funext i; fin_cases i; exacts [hqc.symm, rfl, rfl])
+  · exact fin 2 (by norm_num) _ _ _ (hq1 1) (hq1 0) (hq1 3) rfl (by funext i; fin_cases i; exacts [rfl, hqc.symm, rfl])
+  · exact fin 3 (by norm_num) _ _ _ (hq1 1) (hq1 2) (hq1 0) rfl (by funext i; fin_cases i; exacts [rfl, rfl, hqc.symm])
 
 /-! ### The theorem -/
 
 theorem not_passageM_of_allGood (H : AllGood) (n : Fin 3 → ℝ) (hn : n ≠ 0) (R : Matrix (Fin 3) (Fin 3) ℝ)
     (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) : ¬ PassageM n R := by
   intro h
-  obtain ⟨σ, c, p, q, hc, hq, hqp, hp, hv⟩ := exists_view_form n hn
-  have h1 := (h.perm σ).smul hc
+  obtain ⟨σ, l, p, q, hl, hq, hqp, hp, hv⟩ := exists_view_form n hn
+  have h1 := (h.perm σ).smul hl
   rw [hv] at h1
   have hR1 : R.submatrix σ σ ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by
     rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff] at hR ⊢
@@ -377,8 +363,8 @@ theorem not_passageM_of_allGood (H : AllGood) (n : Fin 3 → ℝ) (hn : n ≠ 0)
   have hn2 : 0 < (![1, p, q] : Fin 3 → ℝ) ⬝ᵥ ![1, p, q] := by
     simp [dotProduct, Fin.sum_univ_three]; nlinarith [mul_self_nonneg p, mul_self_nonneg q]
   obtain ⟨τ, hmax⟩ := exists_act_max hn2.ne' (R.submatrix σ σ)
-  obtain ⟨f, a, b, t, s, ha, hb, hts, hpos, hQ⟩ := exists_quaternion _ (act_mem hn2.ne' hR1 τ)
-  exact H p q hq hqp hp f a b t s ha hb hts (cell_of_act_max hn2 hmax hpos hQ) (Passage.of_passageM (h1.act τ) hpos hQ)
+  obtain ⟨c, hc4, x, y, z, hx, hy, hz, hpos, hQ⟩ := exists_quaternion _ (act_mem hn2.ne' hR1 τ)
+  exact H p q hq hqp hp c hc4 x y z hx hy hz (cell_of_act_max hn2 hmax hpos hQ) (Passage.of_passageM (h1.act τ) hpos hQ)
 
 /-- If the representatives in `AllGood` are not passages, the Septopert is not Rupert. -/
 theorem not_isRupert_of_allGood (H : AllGood) : ¬ IsRupert verts := by
