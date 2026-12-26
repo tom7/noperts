@@ -8903,6 +8903,32 @@ def NopertNearTheSeptopertIsInTheFamily : Prop :=
     ¬ IsRupert ({t • (p 0 + p 1 + p 2), p 0, p 1, p 2} ∪ Finset.univ.image fun k => ∑ l, q k l • p l) →
     ∃ z' x', ∀ k l, q k l = if k = l then z' else x'
 
+/-- **Close to the Septopert, a solid with two different lengths of the axes is Rupert.** The points `p 0`, `p 1`, `p 2` are on three perpendicular axes, at the distances `L 0`, `L 1`, `L 2` from the origin. The solid has these three vertices, the
+tip `0`, and three more vertices with the coordinates `q i 0`, `q i 1`, `q i 2`. As in `SolidNearTheSeptopertWithoutAMirrorIsRupert`, the matrix `q` is close to one with `z` on the diagonal and `x` everywhere else, here with errors up to
+`3 / 500`. The axis `i` is longer than the axis `k`. Let `M` be the mean of these two lengths. They differ by at most `M / 25`, and the third length is within `M / 50` of `M`. It can be anywhere in this range, also longer than `L i` or
+shorter than `L k`.
+
+The exchange of the axes `i` and `k` may change the entries of `q`, but not too much: by at most `(L i - L k) / (2 (L i + L k))`. So the difference of the lengths dominates. The lengths are positive by these hypotheses. They can hold:
+`LongerAxis.Example.isRupert` is the SeptopertM7 with the lengths 1.01, 1, 0.99.
+
+Why: Compare the solid with its image under the exchange of the axes `i` and `k`, in a view with a pentagon as shadow, and let one side of the pentagon slide along itself. The vertex on the third axis stays where it is. In this view the change of
+the two lengths moves both upper corners of the inner copy down and to the inside. -/
+def SolidNearTheSeptopertWithALongerAxisIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (z x : ℝ) (L : Fin 3 → ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    L k < L i → L i - L k ≤ (L i + L k) / 50 → |2 * L j - (L i + L k)| ≤ (L i + L k) / 50 → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →
+    1 / 2 ≤ x - z → 2 * x + z ≤ 1868 / 1000 → 237 / 100 ≤ 2 * x + 3 * z → (∀ a b, |q a b - if a = b then z else x| ≤ 3 / 500) →
+    (∀ a b, 2 * (L i + L k) * |q a b - q (Equiv.swap i k a) (Equiv.swap i k b)| ≤ L i - L k) →
+    IsRupert ({0, p 0, p 1, p 2} ∪ Finset.univ.image fun a => ∑ b, q a b • p b)
+
+/-- **A member of the Septopert family with unequal axes is Rupert.** The solid has the tip `0`, the vertices `p 0`, `p 1`, `p 2` on three perpendicular axes, and the vertices `z p 0 + x p 1 + x p 2`, `x p 0 + z p 1 + x p 2`,
+`x p 0 + x p 1 + z p 2`. If the three lengths are not all equal, but differ by at most 4 percent of their mean, then the solid is Rupert. The inequality for the lengths also says that they are positive.
+
+Why: Use `SolidNearTheSeptopertWithALongerAxisIsRupert` for the longest axis and the shortest one. No exchange changes the matrix. -/
+def SeptopertWithUnequalAxesIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (z x : ℝ) (L : Fin 3 → ℝ), (∀ i j, L i - L j ≤ (L i + L j) / 50) → (∃ i j, L i ≠ L j) → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →
+    1 / 2 ≤ x - z → 2 * x + z ≤ 1868 / 1000 → 237 / 100 ≤ 2 * x + 3 * z →
+    IsRupert ({0, p 0, p 1, p 2} ∪ Finset.univ.image fun a => ∑ b, (if a = b then z else x) • p b)
+
 end NearTheSeptopertFamily
 
 section CoordinatesBelowOne

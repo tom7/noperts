@@ -67,6 +67,7 @@ public import MinimalityExtra.RightAngledComparison
 public import MinimalityExtra.TipLengthsAnyTip
 public import MinimalityExtra.OppositeEdges
 public import MinimalityExtra.MirrorSlideSymmetry
+public import MinimalityExtra.LongerAxis
 public import MinimalityExtra.BelowRightAngles
 public import MinimalityExtra.SegmentView
 public import MinimalityExtra.TipBelow
@@ -3230,6 +3231,12 @@ example : IsLocallyRupert (Finset.univ.image MinimalityExtra.HiddenVertex.ex) :=
 
 /-- info: 'MinimalityExtra.nopertNearTheSeptopertIsInTheFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertNearTheSeptopertIsInTheFamily
+
+/-- info: 'MinimalityExtra.solidNearTheSeptopertWithALongerAxisIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearTheSeptopertWithALongerAxisIsRupert
+
+/-- info: 'MinimalityExtra.septopertWithUnequalAxesIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.septopertWithUnequalAxesIsRupert
 
 -- The type of the Septopert, coordinates below one.
 /-- info: 'MinimalityExtra.viewThroughTwoPiercingPointsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
