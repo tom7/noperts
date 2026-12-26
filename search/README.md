@@ -11,6 +11,8 @@ whatever data it writes.
   `codebdd`, the diagnostics and renderings, the unit tests,
   and the build rules (`common.mk`).
 - [`dh/`](dh/): the deltoidal hexecontahedron's search (`dh/rebuild.sh`).
+- [`nopert231/`](nopert231/): the seeds from which #231 was made. Its search is
+  `compact/nopert231.sh`.
 
 - [`numerical-checks/`](numerical-checks/): checks of facts about the solids
   that the proofs don't need (`make test`). They need no files from the
