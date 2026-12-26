@@ -73,9 +73,6 @@ def p : ℝ := P.w ^ 2 / P.M
 def H : ℝ := P.H0 / P.B0
 def R : ℝ := P.K0 / (P.k * P.B0)
 def G : ℝ := P.m * (1 - P.h) - P.n * (P.h + P.l)
-/-- Σ of (13). -/
-noncomputable def Sig : ℝ :=
-  if P.z ≤ 1 / 2 then (1 - P.th + 2 * P.th * P.z) ^ 2 / 4 else P.z ^ 2
 /-- Wall18's λ. -/
 def lam18 : ℝ := (P.b * P.n + P.e * (1 - P.h)) / (P.c * (1 - P.h) - P.a * P.n)
 /-- Transverse Gram entries (B = F - xY, U = P - wY). -/

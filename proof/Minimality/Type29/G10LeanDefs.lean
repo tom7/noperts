@@ -49,12 +49,4 @@ def Branch {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
   1 < N.s ∧ -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 ∧ -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 ∧
   (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2
 
-/-- `WallG10NT`: main side, off both ties, `k < 1` gives `g < 10`. -/
-def WallG10NT {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
-  1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
-  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 →
-    N.h2 < 1 → 1 + -N.a2 - N.h2 < 10
-
 end Minimality.H29.WallG10T

@@ -7,14 +7,11 @@ public import Minimality.Type29.WallP3
 public import Minimality.Type29.WallS1J
 
 /-!
-# Type 29: the final assembly of the open statement `WallQ75.StageGOpen29Q75`
+# Type 29: the last case split
 
-A case split through the root walls:
-* `q > 0` is excluded (`WallsN.hq`, `WallQ1N`); `q = 0` is piece P1, closed uniformly by `P1A205.openP1_full` (using `EndgameTie.dq_nonneg`);
-* `J >= 0`: `s < 1` is closed by `WallS1J.openP2b_of`; `s >= 1` leaves only the tie `t c = s e` (`WallJN`), closed by `WallJTieN`;
-* `J < 0` forces `s > 1` (`WallsN.hs`); the tie `t c = s e` is piece P3, closed by `P3R.openP3_full` (the main-side walls without the tie guard, via `EndgameTie.dq_nonneg`);
-  the tie `m1 = 0` is closed by `WallM1KN` (`k >= 1`) and `WallM1LowN` (`k < 1`);
-* main side, off ties: `k >= 1` by `WallK1N`; `k < 1` by `WallGBigN` (`g > 10`) against the wall `g < 10` (`WallG10N`).
+* `q > 0` is excluded (`WallsN.hq`, `WallQ1N`), and `q = 0` by `P1A205.openP1_full`;
+* `J ≥ 0`: `s < 1` is closed by `WallS1J.openP2b_of`; `1 ≤ s` leaves only the tie `t c = s e` (`WallJN`), closed by `WallJTie.wallJTie_of`;
+* `J < 0` forces `1 < s` (`WallsN.hs`): the main side, `P3R.openP3_full`.
 -/
 
 @[expose] public section
@@ -35,8 +32,7 @@ namespace Minimality.H29.Final
 
 variable {x : Fin 7 → ℝ³}
 
-/-- **The type-29 contradiction**: the root walls (and the closed regions packaged in `hC`) are inconsistent.
-Weakest form of `stageGOpen29Q75_proof`: only the hypotheses actually used. -/
+/-- **The contradiction**: the root walls and the closed cells `hC` are inconsistent. -/
 theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (hC : ¬ StageGCells N) (h1 : N.h0 ≤ 1) (ht : N.t < 1) (hP2 : Planes.P356N N)
     (hWs : Chamber.WallsN N) (hWM : ChamberMH.WallMHN N) (hWA : ChamberHA.WallHAN N)
@@ -44,8 +40,7 @@ theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert
     (hWC : WallCK.WallCKN N) (hWE01 : WallE01.WallE01N N)
     (hWOS : OrdStrict.WallOrdSN N)
     (hH4U : WallH4UN N) (hUU : WallH4U.WallUUN N)
-    (hGN : WallA185.WallGNN N) (hHKC : WallA185.WallHKCN N)
-    (h14 : WallA185.Wall14NN N) : False := by
+    (hGN : WallA185.WallGNN N) (hHKC : WallA185.WallHKCN N) : False := by
   have H := cvx_of N hD.ha2 hD.hb0
   -- q <= 0 everywhere
   have hqle : -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) := by
@@ -79,6 +74,6 @@ theorem stageG_false {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert
     · exact hWA.hM hs1 hqle hhk
     · exact hWM (le_of_not_gt hs1) hqle hhk
   have hs : 1 < N.s := hWs.hs hha hMM (by linarith only [hJ]) hqle
-  exact P3R.openP3_full N hI hD ht hs hq hJ hWM hWA hWG hWOS hWC hGN h14 hH4U hUU hWE01
+  exact P3R.openP3_full N hI hD ht hs hq hJ hWM hWA hWG hWOS hWC hGN hH4U hUU hWE01
 
 end Minimality.H29.Final

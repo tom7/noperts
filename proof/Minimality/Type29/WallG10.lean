@@ -10,6 +10,7 @@ public import Minimality.Type29.Consolidate
 public import Minimality.Type29.WallM
 public import Minimality.Type29.WallE01
 public import Minimality.Type29.NeedleClose
+public import Minimality.Type29.TailFalse
 
 @[expose] public section
 
@@ -87,8 +88,8 @@ theorem parHyp_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (
      fld_hnupos N hB hha hck hCR, hτ,
      fld_hDG N hB hha hck hQ hτ, fld_hW18 N hB hk hha hck hCR⟩
 
-/-- **On the main side with `k < 1`, `g < 10`.** Otherwise the solid is a needle, and it has an inward motion. -/
-theorem wallG10_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
+/-- **The main side with `k < 1` is impossible.** By `Tail.z_lt`, `g > 10`: the solid is a needle, and it has an inward motion. -/
+theorem lt_one_false {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
     (hD : StageGDomain N) (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGN : WallA185.WallGNN N)
     (hOS : OrdStrict.WallOrdSN N) (hK2S : Consolidate.WallK2SNT N)
@@ -97,11 +98,15 @@ theorem wallG10_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert 
         0 < 1 - N.b0 - (-N.a0 - N.h0) / (1 + -N.a2 - N.h2) * -N.b2)
     (hCR : CoreRows.CoreRowsNT N) (hE01 : WallE01.WallE01N N)
     (hHyp : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 → N.h2 < 1 → G10.Par.Hyp (parOf N)) :
-    WallG10NT N := by
-  intro hs1 hq hJ hm1ne hk
-  by_contra hz
-  push Not at hz
+      (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2 → N.h2 < 1 → G10.Par.Hyp (parOf N))
+    (hs1 : 1 < N.s) (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0) (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
+    (hm1ne : (1 - N.b0) * (1 + -N.a2 - N.h2) ≠ (-N.a0 - N.h0) * -N.b2) (hk : N.h2 < 1) : False := by
+  have hP := hHyp hs1 hq hJ hm1ne hk
+  have hz : 10 ≤ 1 + -N.a2 - N.h2 := by
+    have h := Tail.z_lt hP
+    have hg : 1 < 1 + -N.a2 - N.h2 := hP.hg1
+    rw [show (parOf N).z = 1 / (1 + -N.a2 - N.h2) from rfl, div_lt_div_iff₀ (by linarith) (by norm_num)] at h
+    linarith
   have H : Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := cvx_of N hD.ha2 hD.hb0
   have LtN : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have h1 : N.h0 ≤ 1 := Minimality.SlabH0.h0_le_one N hN hD
@@ -118,6 +123,6 @@ theorem wallG10_ofT {x : Fin 7 → ℝ³} (N : NF29 x) (hN : IsFirstOrderNopert 
     NeedleMotion.needleRows_of_core N hCR hs1 hq hJ hm1ne hha (by linarith only [hz, hk, h1, hhk, H.hh]) hhk h1 H.he
       (hK2S hs1 hq hJ hm1ne).1 (hδ_of hs1 hq hJ hm1ne) (by linarith only [hgn1, H.ht]) ht
       (WallGN.CP_nonpos N hN hD.hOB LtN H hs1 hhk hha hHM hordS) hD.hOB.2.2
-  exact hN.2 (NeedleMotion.g10_needle_motion hR (hHyp hs1 hq hJ hm1ne hk) hz (hE01 hs1 hq))
+  exact hN.2 (NeedleMotion.g10_needle_motion hR hP hz (hE01 hs1 hq))
 
 end Minimality.H29.WallG10T

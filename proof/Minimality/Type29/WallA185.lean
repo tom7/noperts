@@ -2,26 +2,16 @@ module
 
 public import Minimality.Type29.WallGN
 public import Minimality.Type29.WallHKClose
-public import Minimality.Type29.Wall14N
 public import Minimality.Type29.ChamberMH
 public import Minimality.Type29.ChamberHA
 public import Minimality.Type29.ChamberGA
 public import Minimality.Type29.SlabH0
 
 /-!
-# Type 29: N-level walls on the main side
+# Type 29: two walls on the main side
 
-Provides the three N-level walls matching the `Consolidate.wallSZS_of` /
-`WallM1K.wallM1K_of` convention for wiring into `WallM1K.StageGOpen29Q57`:
-
-1. `WallGNN`  / `wallGN_of`  : main side → `0 < t*(c - k) - (s - 1)*e ∧ h*s < a`.
-2. `WallHKCN` / `wallHKC_of` : `¬ (N.h0 = 1 ∧ N.h2 = 1)` (unconditional under `hD`, `ht`).
-3. `Wall14NN` / `wall14N_of` : main side, `c ≤ k*s` → `0 < e*(a - h) - h*t*g ∧ (14)`.
-
-Every wall antecedent (`WallMHN`, `WallHAN`, `WallGAN`, and the verbatim `Prop` types
-of `OrdStrict.WallOrdSN`, `WallCK.WallCKN`, `WallH4U.WallH4UN`, `WallH4U.WallUUN`)
-is already present in `WallM1K.StageGOpen29Q57`.
-
+* `WallGNN` (`wallGN_of`): `0 < t (c - k) - (s - 1) e` and `h s < a`;
+* `WallHKCN` (`wallHKC_of`): not `h = k = 1`, everywhere.
 -/
 
 @[expose] public section
@@ -49,16 +39,6 @@ def WallGNN (N : NF29 x) : Prop :=
 /-- **Wall `WallHKCN`**: complete closure of the `h = k = 1` tie. -/
 def WallHKCN (N : NF29 x) : Prop :=
   ¬ (N.h0 = 1 ∧ N.h2 = 1)
-
-/-- **Wall `Wall14NN`**: on the main side with `c ≤ k * s`, the quadratic wall `(14)` holds. -/
-def Wall14NN (N : NF29 x) : Prop :=
-  1 < N.s →
-  -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 →
-  -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-  -N.a2 ≤ N.h2 * N.s →
-    0 < -N.b2 * (-N.a0 - N.h0) - N.h0 * N.t * (1 + -N.a2 - N.h2) ∧
-    (N.h2 * N.s - -N.a2) * (1 - N.t) * (-N.a0 - N.h0) * (N.t * (1 + -N.a2 - N.h2) - (N.s - 1) * -N.b2) <
-      N.s * (N.t * (-N.a2 - N.h2) - (N.s - 1) * -N.b2) * (-N.b2 * (-N.a0 - N.h0) - N.h0 * N.t * (1 + -N.a2 - N.h2))
 
 /-- Helper: derive the common sign bundle from `Q57` antecedents. -/
 private theorem main_bundle (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
@@ -164,23 +144,5 @@ theorem wallHKC_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
     push Not at hall
     exact hD.hZ hall
   exact WallHKClose.wallHK_false N hN hD.hOB L H hh1 hk1 ht hnnz
-
-/-- **`wall14N_of`**: proves `Wall14NN` from `Q57` antecedents. -/
-theorem wall14N_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
-    (ht : N.t < 1)
-    (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N)
-    (hOS : 1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)))
-    (hCK : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2)
-    (hH4 : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      N.h0 * (1 + -N.a2) ≤ N.h2 * -N.a0)
-    (hU : 1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
-      0 ≤ (1 - N.t) * (-N.a0 * (1 + -N.a2 - N.h2)) + N.s * (-N.b2 * (-N.a0 - N.h0) - N.h0 * (1 + -N.a2 - N.h2))) :
-    Wall14NN N := by
-  intro hs hq hJ hcks
-  have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  obtain ⟨H, h1, _, hha, hg, hLpos, hGpos, hCP, hYP, hCY, hUC, hUY, hUB, hahs, hYT⟩ :=
-    main_bundle N hN hD ht hMH hA hGA hOS hCK hH4 hU hs hq hJ
-  exact Wall14N.wall14 N hN L H hs ht hg h1 hha hahs hq.le hLpos hGpos hcks hCP hYP hCY hUC hUY hUB hYT
 
 end Minimality.H29.WallA185

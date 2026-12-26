@@ -8,18 +8,14 @@ public import Minimality.Type29.BranchK1
 public import Minimality.Type29.WallQuadRow
 public import Minimality.Type29.P3Consolidate
 public import Minimality.Type29.WallK1Wrap
-public import Minimality.Type29.WallGBig
-public import Minimality.Type29.TailInputsOf
 public import Minimality.Type29.WallTau
 public import Minimality.Type29.WallG10
 
 /-!
-# Type 29: piece P3 (the tie `t c = s e` on the main side) by the guard-free replay
+# Type 29: the main side `1 < s`, `q < 0`, `J < 0`
 
-The main-side chain (`WallFarS`, `WallK2S`, `WallSZS`, `PerpV`, `CoreRows`, `BranchK1`, `WallAK`,
-`WallTau`, `WallQuadRow`, `TailInputs`, `G10`, `GBig`, `K1Wrap`) replayed with the guard `t c ≠ s e` deleted:
-every use of the guard fed either an input wall or a `Transport.endgame` call, now `EndgameTie.endgame'`.
-`m1 > 0` comes from `WallM.wallMT_of`.  The case split is that of the off-tie main side in `Final`.
+`openP3_full`: the rows and walls of the main side, one after another, and then `1 ≤ k` (`wallK1_rootT`) or `k < 1` (`WallG10T.lt_one_false`).
+`m₁ > 0` comes from `WallM.wallMT_of`.
 -/
 
 @[expose] public section
@@ -91,12 +87,11 @@ private theorem wallK1_rootT (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x
   · intro hs hq hJ hm1ne hk1
     exact (hFS hs hq hJ hm1ne (hck hs hq hJ)).2 hk1
 
-/-- **The main side** (`1 < s`, `q < 0`, `J < 0`) is impossible, given the tie-free root walls: for `k < 1` two walls put
-`g` on both sides of 10, and `k < 1` is itself a wall. -/
+/-- **The main side** (`1 < s`, `q < 0`, `J < 0`) is impossible, given the root walls. -/
 theorem openP3_full (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hs : 1 < N.s) (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0) (hJ : -N.a0 * (N.h2 - 1) < N.h0 * -N.a2)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) (hGA : ChamberGA.WallGAN N) (hOS : OrdStrict.WallOrdSN N)
-    (hWC : WallCK.WallCKN N) (hGN : WallA185.WallGNN N) (h14 : WallA185.Wall14NN N)
+    (hWC : WallCK.WallCKN N) (hGN : WallA185.WallGNN N)
     (hH4U : WallH4U.WallH4UN N) (hUU : WallH4U.WallUUN N) (hE : WallE01.WallE01N N) : False := by
   have hM := WallM.wallMT_of N hN hD ht hMH hA hOS
   have hM1 := WallM.wallMN1T_of N hM
@@ -120,10 +115,8 @@ theorem openP3_full (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
     have := hM hs hq hJ (hWC hs hq) (hH4U hs hq hJ) (hUU hs hq hJ)
     intro h; linarith
   by_cases hk : N.h2 < 1
-  · have hbig := WallGBig.wallGBig_ofT N hN hD ht hMH hA hOS hGN h14 wK hM1 hH4U hUU hCR hPV hTau hAK hs hq hJ hm1 hk
-    have hsmall := WallG10T.wallG10_ofT N hN hD ht hMH hA hGN hOS wK hδ hCR hE
+  · exact WallG10T.lt_one_false N hN hD ht hMH hA hGN hOS wK hδ hCR hE
       (WallG10T.parHyp_ofT N hN hD ht hMH hA hGN hOS wK hM1 hUU hCR hPV hTau) hs hq hJ hm1 hk
-    linarith only [hbig, hsmall]
   · exact hk (wallK1_rootT N hN hD ht hMH hA hOS hGN hCR hUU wF wK wZ hPV hBK1 hAK hE hδ hs hq hJ hm1)
 
 end Minimality.H29.P3R

@@ -294,6 +294,7 @@ and others) are not listed row by row.
 | `Type08Rd` | Type 08: orthonormal frames, and Rupert transported along the isometry of a frame | `IsFrame`, `orthoFrameMat`, `hasInwardMotion_of_frame_image` |
 | `Type29` | Type 29: the cap `IsCap29` over `O = K − 6` and the symmetry `σ = (0 2)(4 5)` | `IsCap29` |
 | `Type29NF` | Type 29: the normal form `NF29` and `σ` | `NF29`, `sigma29`, `image_sigma29`, `NF29.sigma` |
+| `BoxCert` | Systems of polynomial inequalities on a box in at most five variables, contradictory by a certificate: a tree of boxes with multipliers, whose Bernstein coefficients the kernel computes with `Compact/PolyEval` | `BoxCert.Tree.sound` |
 | `Type29K4` | Type 29: shared definition for the class K4 and its `σ`-image | — |
 | `Type29Facets` | Type 29 from its facets: the normal form of an `IsCap29` point set | `facet_ratio`, `IsCap29.nf29_core`, `IsCap29.det_ne`, `IsCap29.toNF29` |
 | `Type16` | Type 16: the facet data `Type16`, the symmetry `σ = (0 6)(1 2)`, face functionals and frames | `affine_frame3`, `Face16`, `Type16`, `sigma16`, `Type16.sigma` |
