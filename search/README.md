@@ -10,7 +10,7 @@ whatever data it writes.
   `contacts5d`, `cert5d`, `rows5d`, `solve5d`, `search5d`, `pack5d`, ...),
   `codebdd` (all but #231's), the diagnostics and renderings, the unit tests,
   and the build rules (`common.mk`).
-- [`septopert/`](septopert/), [`septopert-m12/`](septopert-m12/): the Septopert's and SeptopertM12's searches (`rebuild.sh` in each).
+- [`septopert/`](septopert/): the Septopert's search (`septopert/rebuild.sh`).
 - [`septopert-m18/`](septopert-m18/): the SeptopertM18's search (`septopert-m18/rebuild.sh`).
 - [`chipped-m18/`](chipped-m18/): the Chipped M18's search (`chipped-m18/rebuild.sh`).
 - [`dh/`](dh/): the deltoidal hexecontahedron's search (`dh/rebuild.sh`).

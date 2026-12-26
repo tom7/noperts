@@ -6,8 +6,7 @@ defaultTargets = [
   "constructSeptopert", "checkSeptopertArc", "checkSeptopertAxis", "checkSeptopertPCap",
   "checkSeptopertFar", "checkSeptopertArcFit", "checkSeptopertCapFit",
   # SeptopertM12
-  "constructSeptopertM12", "checkSeptopertM12Arc", "checkSeptopertM12Axis", "checkSeptopertM12PCap",
-  "checkSeptopertM12Far", "checkSeptopertM12ArcFit", "checkSeptopertM12CapFit",
+  "CompactSeptopertM12",
   # SeptopertM18
   "SeptopertM18", "constructSeptopertM18", "checkSeptopertM18Cap", "checkSeptopertM18Arc",
   "checkSeptopertM18Far", "checkSeptopertM18ArcFit", "checkSeptopertM18CapFit",
@@ -88,7 +87,7 @@ globs = ["Minimality", "Minimality.+"]
 
 [[lean_lib]]
 name = "SeptopertM12"
-globs = ["SeptopertM12", "SeptopertM12.+"]
+globs = ["SeptopertM12.+"]
 
 # Optional, and not in the default targets: its tables are made by search/septopert-family/make-tables.sh.
 [[lean_lib]]
@@ -274,21 +273,6 @@ root = "SideResults.checkSeptopertArcFit"
 buildType = "release"
 
 [[lean_exe]]
-name = "checkSeptopertM12Far"
-root = "SideResults.checkSeptopertM12Far"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertM12ArcFit"
-root = "SideResults.checkSeptopertM12ArcFit"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertM12CapFit"
-root = "SideResults.checkSeptopertM12CapFit"
-buildType = "release"
-
-[[lean_exe]]
 name = "checkSeptopertCapFit"
 root = "SideResults.checkSeptopertCapFit"
 buildType = "release"
@@ -304,21 +288,6 @@ root = "SideResults.checkSeptopertFamilyWithin"
 buildType = "release"
 
 [[lean_exe]]
-name = "constructSeptopertM12"
-root = "constructSeptopertM12"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertM12Arc"
-root = "checkSeptopertM12Arc"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertM12Axis"
-root = "checkSeptopertM12Axis"
-buildType = "release"
-
-[[lean_exe]]
 name = "constructSeptopert"
 root = "constructSeptopert"
 buildType = "release"
@@ -331,11 +300,6 @@ buildType = "release"
 [[lean_exe]]
 name = "checkSeptopertAxis"
 root = "checkSeptopertAxis"
-buildType = "release"
-
-[[lean_exe]]
-name = "checkSeptopertM12PCap"
-root = "checkSeptopertM12PCap"
 buildType = "release"
 
 [[lean_exe]]
