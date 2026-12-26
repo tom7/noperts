@@ -19,7 +19,7 @@ Build: `../../get-cc-lib.sh`, then `make -j 8`; `make test` runs the unit tests.
 ./verify.exe solids/septopert.txt septopert.cert
 ```
 
-For the Septopert, level 0 gives about 210,000 bits and level 1 185,000. A longer search can be stopped and continued with `-journal FILE`.
+For the Septopert, level 0 gives about 210,000 bits, level 1 185,000 and level 2 176,000. A longer search can be stopped and continued with `-journal FILE`.
 `-sample N` estimates the size of a certificate from N random parts.
 
 The vertices can be integers of any size; a solid with rational vertices is given by the numerators over the common denominator. The linear program must see
