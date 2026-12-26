@@ -1,7 +1,7 @@
 # The search for compact certificates
 
-The Lean side is `proof/CompactSeptopert`. These programs do the same as `../compact-septopert/far.cc`, but for solids with up to 64 vertices, with or without
-symmetries. A certificate is a tree of boxes of poses (five dimensions: the view and the relative rotation) with a small integer witness for each leaf; it shows
+The Lean side is `proof/Compact`, with a directory for each solid (`../compact-septopert/README.md` for the Septopert and its siblings). Solids can have up to 64
+vertices, with or without symmetries. A certificate is a tree of boxes of poses (five dimensions: the view and the relative rotation) with a small integer witness for each leaf; it shows
 that the solid is a nopert, except for poses in regions that are handled elsewhere.
 
 * `solids/*.txt` The solids: vertices, symmetry, unit of the multipliers, handled regions. The format is explained in `solid.h`.

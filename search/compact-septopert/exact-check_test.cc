@@ -1,4 +1,4 @@
-// Runs on the certificates in cert/, from the solid's directory.
+// Runs on the certificates of the Septopert, from this directory.
 
 #include "exact-check.h"
 
@@ -15,32 +15,24 @@
 #include "base/print.h"
 #include "util.h"
 
-#ifndef SOLID
-#define SOLID "solid-septopert.h"
-#endif
-#include SOLID
-
 // These have every kind of node: M has multipliers, and U has boxes outside of
 // the chamber.
 static const std::vector<std::string> FILES = {"M", "R0", "U"};
 
-static SolidVertices Vertices() {
-  SolidVertices vertices;
-  for (int v = 0; v < 7; v++) {
-    for (int i = 0; i < 3; i++) vertices[v][i] = VX[v][i];
-  }
-  return vertices;
-}
+static constexpr SolidVertices VERTICES = {{
+  {-7, 7, 7}, {7, -7, 7}, {7, 7, -7}, {3, -4, -4}, {-4, 3, -4}, {-4, -4, 3},
+  {7, 7, 7},
+}};
 
 static std::vector<std::string> ReadLines(const std::string &name) {
   std::vector<std::string> lines =
-    Util::ReadFileToLines(std::format("cert/{}.txt", name));
-  CHECK(!lines.empty()) << "Can't read cert/" << name << ".txt";
+    Util::ReadFileToLines(std::format("septopert/{}.txt", name));
+  CHECK(!lines.empty()) << "Can't read septopert/" << name << ".txt";
   return lines;
 }
 
 static CheckResult CheckLines(const std::vector<std::string> &lines) {
-  return CheckLocalCharts(Vertices(), Util::Join(lines, "\n"));
+  return CheckLocalCharts(VERTICES, Util::Join(lines, "\n"));
 }
 
 #define CHECK_REJECTED(lines) do {                              \
@@ -210,7 +202,7 @@ static void TestRejectsMalformed() {
 }
 
 static void TestRejectsWrongSolid() {
-  SolidVertices vertices = Vertices();
+  SolidVertices vertices = VERTICES;
   for (std::array<int64_t, 3> &vertex : vertices) vertex[0] *= 2;
   const std::string contents = Util::Join(ReadLines("R0"), "\n");
   CHECK(!CheckLocalCharts(vertices, contents).errors.empty());

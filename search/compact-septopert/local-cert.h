@@ -1,4 +1,4 @@
-// The exact local charts, as local.cc writes them to cert/*.txt.
+// The exact local charts of a solid, as local.cc writes them.
 
 #ifndef _COMPACT_SEPTOPERT_LOCAL_CERT_H
 #define _COMPACT_SEPTOPERT_LOCAL_CERT_H

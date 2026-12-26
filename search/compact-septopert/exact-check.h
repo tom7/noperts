@@ -1,4 +1,4 @@
-// An exact check of the local charts in cert/*.txt.
+// An exact check of the local charts of a solid.
 //
 // It is independent of the programs that make and convert them: it has its own
 // reader and shares nothing with chart.h, local.cc or local-cert.h. (All use
