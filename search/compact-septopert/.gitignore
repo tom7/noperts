@@ -1,4 +1,1 @@
-# Built by the makefile without a suffix (runloc.sh runs ./local), and the output of runloc.sh.
-/far
-/local
-/x.txt
+*.log

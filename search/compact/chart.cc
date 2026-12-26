@@ -58,6 +58,7 @@ static Poly SetView(const ChartFamily &family, Chart *chart) {
 
   chart->view = Add(ToPoly(family.e), Add(Scale(ToPoly(family.b1), c1),
                                           Scale(ToPoly(family.b2), c2)));
+  for (Poly &p : chart->view) p = Poly(BigRat(1, family.view_scale)) * p;
   for (const auto &[a, b] : family.chamber) {
     chart->chamber.push_back(Poly(a) * t1 + Poly(b) * t2);
   }
@@ -130,6 +131,7 @@ Chart MakeChart(const Solid &solid, const ChartFamily &family,
                            face.view_face, face.rotation_face);
   chart.face = face;
   chart.unit = BigRat(solid.multiplier_unit);
+  chart.turn_weight = BigRat(1) / (chart.unit * family.view_scale);
   for (const Int3 &v : solid.vertices) {
     Vec<BigRat> scaled;
     for (int i = 0; i < 3; i++) scaled[i] = BigRat(v[i], solid.multiplier_unit);
@@ -148,13 +150,13 @@ Chart MakeChart(const Solid &solid, const ChartFamily &family,
   const double low = family.wedge ? 0.0 : -1.0;
   chart.root.lo = {0.0, low, face.region == 2 ? 0.0 : low, -1.0, -1.0};
   chart.root.hi = {size, 1.0, 1.0, 1.0, 1.0};
-  // The margins depend less on s.
-  chart.weight[VAR_S] = family.keep_s ? 0.0 : 0.3 / size;
+  chart.denominators[VAR_S] = family.size.Denominator().ToInt().value();
   if (family.curve) {
     chart.root.lo[VAR_X1] = family.curve_low.ToDouble();
     chart.root.hi[VAR_X1] = family.curve_high.ToDouble();
     chart.weight[VAR_X1] =
       1.0 / (chart.root.hi[VAR_X1] - chart.root.lo[VAR_X1]);
+    chart.denominators[VAR_X1] = family.curve_denominator;
   }
   for (int i = 0; i < 3; i++) {
     const BigRat ends[2] = {
@@ -191,6 +193,13 @@ Chart MakeChart(const Solid &solid, const ChartFamily &family,
   }
   for (const Poly &p : chart.multipliers) RaiseDegree(p, &chart.degree);
   return chart;
+}
+
+bool Chart::CanHalve(const ChartBox &box, int axis) const {
+  if (axis == VAR_S) return false;
+  const double middle =
+    (box.lo[axis] + box.hi[axis]) / 2.0 * (double)denominators[axis];
+  return middle == std::floor(middle);
 }
 
 std::optional<OutsideReason> Outside(const Chart &chart, const ChartBox &box) {

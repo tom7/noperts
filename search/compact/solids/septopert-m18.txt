@@ -1,0 +1,30 @@
+# SeptopertM18, in a frame where three edges are parallel to the axes.
+# The regions are those of proof/Compact/SpecialCharts.lean.
+symmetry S3
+multiplier_unit 12
+
+vertex -81 81 81
+vertex 81 -81 81
+vertex 81 81 -81
+vertex 37 -47 -47
+vertex -47 37 -47
+vertex -47 -47 37
+vertex 81 81 81
+
+region M
+view 1 4 0
+view 1 -4 0
+view 5 0 4
+view -3 0 -4
+rot 0 8 0 1
+rot 4 0 4 1
+rot 4 0 -4 1
+
+region U
+view 1 8 0
+view 1 -8 0
+view 3 0 8
+view 1 0 -8
+rot 16 0 0 1
+rot 0 16 0 1
+rot 0 0 16 1

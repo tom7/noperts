@@ -22,7 +22,6 @@ static constexpr const char *USAGE =
   -level L        policy for the axes, 0 to 3 (2)
   -depth D        boxes at this depth stay open; the file can have a smaller
                   depth for each chart (40)
-  -strict 1       the leaves also have to exclude fits with contact
   -threads N      (8)
 )";
 
@@ -51,8 +50,6 @@ int main(int argc, char **argv) {
       options.level = number;
     } else if (arg == "-depth") {
       options.max_depth = number;
-    } else if (arg == "-strict") {
-      options.strict = number != 0;
     } else if (arg == "-threads") {
       threads = number;
     } else {
@@ -62,7 +59,8 @@ int main(int argc, char **argv) {
   CHECK(files.size() == 2) << USAGE;
 
   const Solid solid = ReadSolid(files[0]);
-  std::vector<ChartFamily> families = ReadChartFamilies(files[1]);
+  std::vector<ChartFamily> families =
+    FamiliesOfSolid(ReadChartFamilies(files[1]), solid);
   if (!only.empty()) families = {GetChartFamily(families, only)};
 
   const std::vector<ChartCertificate> certificates =

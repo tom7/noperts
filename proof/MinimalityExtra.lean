@@ -2182,7 +2182,7 @@ def TriakisTetrahedronIsLocallyRupertIff : Prop :=
 `-a p` are the tops of pyramids on its faces. If `a` is close enough to `11/20`, then this triakis tetrahedron is not Rupert, and two of them are similar
 only if `a` is the same. So these Noperts can be deformed, with their symmetries, and stay Noperts.
 
-This is proved from two facts about `a = 11/20`, which the programs `checkTriakisTetrahedronFar` and `checkTriakisTetrahedronCapFit` check. -/
+`CompactTriakis/Family.lean` proves this with the kernel only. -/
 def TriakisTetrahedraAreNoperts : Prop :=
   let solid (a : ℝ) : Fin 8 → EuclideanSpace ℝ (Fin 3) :=
     ![!₂[1, 1, 1], !₂[1, -1, -1], !₂[-1, 1, -1], !₂[-1, -1, 1], !₂[-a, -a, -a], !₂[-a, a, a], !₂[a, -a, a], !₂[a, a, -a]]

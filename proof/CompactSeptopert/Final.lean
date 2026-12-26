@@ -15,17 +15,11 @@ the files with the statements (`Nopert.lean`, `MainTheorem.lean`). `Bridge.lean`
 
 namespace CompactSeptopert
 
-open Compact Compact.Local
-
-/-- No pose of the regions is a passage. -/
-theorem regionOK : ∀ R ∈ regions, RegionOK septopert.vert R := by
-  simp only [regions, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true]
-  exact ⟨TestsM.regionOK ⟨cM_1, cM_20, cM_21, cM_22⟩, TestsA.regionOK ⟨cA1_1, cA1_20, cA1_22, cA2_1, cA2_20, cA2_22⟩,
-    TestsU.regionOK ⟨cR_1, cR_20, cR_21, cR0_1, cR0_20, cR0_21, cU_1, cU_20, cU_23⟩, TestsP.regionOK ⟨cP_1, cP_20, cP_21⟩,
-    TestsPoint.regionOK (by decide) (by decide) ⟨cG_1, cG_20, cG_21, cG_22, cG_23⟩⟩
+open Compact
 
 /-- **The Septopert does not have Rupert's property.** -/
-theorem isNopert_septopert : IsNopert septopert.verts := isNopert_of_regions regionOK
+theorem isNopert_septopert : IsNopert septopert.verts :=
+  isNopert_of_checks (T := regions) (by decide) ⟨testsM.regionOK, testsA.regionOK, testsU.regionOK, testsP.regionOK⟩ check_0 check_1 check_2 check_3
 
 end CompactSeptopert
 

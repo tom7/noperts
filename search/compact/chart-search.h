@@ -23,8 +23,6 @@ struct ChartSearchOptions {
   int level = 2;
   // Boxes at this depth stay open.
   int max_depth = 16;
-  // Every leaf also excludes fits with contact.
-  bool strict = false;
 };
 
 inline constexpr int MAX_CHART_LEVEL = 3;
@@ -53,6 +51,7 @@ class ChartSearch {
 
   Info &GetInfo(const ChartBox &box);
   float TreeSize(const ChartBox &box, int level, int depth);
+  // -1 if the box can't be halved.
   int BestAxis(const ChartBox &box, int level, int depth);
   ChartTree MakeTree(const ChartBox &box, int depth);
 

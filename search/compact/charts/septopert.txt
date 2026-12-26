@@ -1,6 +1,7 @@
 # The charts of the Septopert (../solids/septopert.txt). The format is explained
-# in ../chart-spec.h. LocalCharts.lean in
-# proof/CompactSeptopert has the same data.
+# in ../chart-spec.h. proof/Compact/SpecialCharts.lean has the same data. The
+# relatives of the Septopert use this file too; charts for regions that a solid
+# doesn't have are ignored.
 
 # The view (1, 0, -1) is normal to a mirror: the mirror image of a pose near the
 # identity is near the identity too.
@@ -24,6 +25,7 @@ loose 2 0
 loose 3 5
 loose 5 3
 depth 16
+lean M TestsM c
 
 # The axis. The face 024 is edge-on for the views with n.(1,-2,1) = 0, so there
 # are two wedges, one on each side.
@@ -45,6 +47,7 @@ loose 4 2
 loose 5 0
 loose 5 1
 depth 14
+lean A TestsA a
 
 chart A2
 region A
@@ -64,16 +67,18 @@ loose 4 2
 loose 5 0
 loose 5 1
 depth 14
+lean A TestsA b
 
 # The arc from (1, 0, 0) to (1, 0, -3/8), where the first order vanishes.
 chart R
-region arc
+region U
 kind curve
 e 1 0 0
 b1 0 1 0
 b2 0 0 -1
 size 1/8
 curve_range 1/8 3/8
+curve_denominator 8
 w0 1 0 0
 w1 0 1 0
 w2 0 0 1
@@ -86,11 +91,12 @@ loose 6 0
 loose 2 6
 loose 6 2
 depth 14
+lean U TestsU arc
 
 # Its end at (1, 0, 0) has other charts, but one face of the rotations is
 # left to the arc.
 chart U
-region arc
+region U
 kind point
 e 1 0 0
 b1 0 1 0
@@ -111,15 +117,17 @@ loose 0 1
 loose 6 1
 loose 6 2
 depth 12
+lean U TestsU c
 
 chart R0
-region arc
+region U
 kind curve
 e 1 0 0
 b1 0 1 0
 b2 0 0 -1
 size 1/8
 curve_range 0 1/8
+curve_denominator 8
 w0 1 0 0
 w1 0 1 0
 w2 0 0 1
@@ -133,6 +141,7 @@ loose 6 0
 loose 2 6
 loose 6 2
 depth 14
+lean U TestsU corner
 
 # The curve where the face 024 is edge-on, from A through (2, 1, 0).
 chart P
@@ -143,6 +152,7 @@ b1 1 -2 1
 b2 -1 2 5
 size 1/16
 curve_range -1/32 1/8
+curve_denominator 256
 w0 1 0 0
 w1 0 1 0
 w2 0 0 1
@@ -153,27 +163,4 @@ loose 4 0
 loose 2 4
 loose 4 2
 depth 18
-
-# The view along the edge 0-4.
-chart G
-region G
-kind point
-e 11 4 -3
-b1 0 11 0
-b2 0 0 11
-size 1/16
-w0 1 0 0
-w1 0 1 0
-w2 0 0 1
-scalar 2
-loose 0 2
-loose 0 4
-loose 2 0
-loose 2 4
-loose 4 0
-loose 4 2
-loose 2 3
-loose 3 2
-loose 3 4
-loose 4 3
-depth 12
+lean P curveP.Tests c

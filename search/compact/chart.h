@@ -8,10 +8,13 @@
 //
 //   f(x) = sum s^e (n x c).(N v_i - |Q|^2 v_j)
 //
-// is negative for a passage. So it is enough that f >= 0 in the box, or that
-// f >= (l0 + l1 r) g, where g >= 0 is the inequality of the cell for a mirror.
-// In the strict form, f >= (l0 + l1 r) g + |u|^2: then there isn't even a fit
-// with contact, except for the identity.
+// isn't positive if the inner shadow fits, even with contact. So it is enough
+// that in the box
+//
+//   f >= (l0 + l1 r) g + |u|^2,
+//
+// where g >= 0 is the inequality of the cell for a mirror (if there is one):
+// then u = 0 for each fit, and the rotation is the identity.
 //
 // The support of n x c and f are polynomials whose coefficients are linear in
 // c and l. A Chart has these linear forms; a box is closed if there is a
@@ -56,18 +59,23 @@ struct Chart {
   // That unit.
   BigRat unit = BigRat(1);
 
+  // Divided by the view_scale.
   PolyVec view;
   // The quaternion (scalar, rotation).
   int64_t scalar = 1;
   PolyVec rotation;
   // Aren't negative in the cell: g, and r g in region 2.
   std::vector<Poly> multipliers;
-  // |u|^2.
+  // |u|^2, and its coefficient in the inequality, if f is for these vertices
+  // and this view.
   Poly turn;
+  BigRat turn_weight = BigRat(1);
 
   ChartBox root;
-  // To compare the sides of a box. With weight 0 it is never halved there.
+  // To compare the sides of a box.
   std::array<double, NUM_VARIABLES> weight = {1, 1, 1, 1, 1};
+  // In Lean the ends of the intervals are integers over these.
+  std::array<int64_t, NUM_VARIABLES> denominators = {1, 16, 16, 16, 16};
 
   // What belongs to a pair and its vector c.
   struct Force {
@@ -87,6 +95,10 @@ struct Chart {
 
   // The chamber: a polynomial that isn't negative at the views that matter.
   std::vector<Poly> chamber;
+
+  // Whether Lean can halve the box there. This is never so for s: the margins
+  // depend little on it.
+  bool CanHalve(const ChartBox &box, int axis) const;
 };
 
 Chart MakeChart(const Solid &solid, const ChartFamily &family,

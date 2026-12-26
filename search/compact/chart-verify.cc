@@ -16,13 +16,10 @@
 //             (i, j, e, c) the outer vertex j is extreme in the direction
 //             n x c; the vectors c with the same e have the sum 0, and two of
 //             them aren't parallel; and
-//               sum s^e (n x c).(N v_i - D v_j) >= (l0 + l1 r) g.
-//             Then the pose isn't a passage: the inner vertices would be
-//             strictly inside, and the left side negative.
-//   strict    The same with |u|^2 added to the right side, for the quaternion
-//             (q, u). Then the inner shadow doesn't fit even with contact,
-//             unless the rotation is the identity. The program says how many
-//             leaves have this property; it isn't required.
+//               sum s^e (n x c).(N v_i - D v_j) >= (l0 + l1 r) g + |u|^2,
+//             where N / D has the quaternion (q, u). If the inner shadow
+//             fits, even with contact, then the left side isn't positive. So
+//             u = 0, and the rotation is the identity.
 //   outside   The views of the box aren't in the chamber.
 //   regions   Each pose of the region of the solid's file, with a view in the
 //             domain, is in some chart. This is exact too: the views are cut
@@ -246,8 +243,9 @@ static std::vector<Family> ReadFamilies(const std::string &filename) {
       }
     } else {
       // These only matter for the search.
-      CHECK(key == "loose" || key == "unused" || key == "keep_s" ||
-            key == "depth") << key;
+      CHECK(key == "loose" || key == "unused" || key == "depth" ||
+            key == "curve_denominator" || key == "view_scale" ||
+            key == "lean") << key;
     }
   }
   return families;
@@ -578,14 +576,12 @@ static bool ContactsOk(const Problem &problem, const Leaf &leaf) {
   return true;
 }
 
-// Whether the leaf is correct, and whether it is strict.
-static std::pair<bool, bool> TestLeaf(const Problem &problem,
-                                      const Leaf &leaf) {
+static bool TestLeaf(const Problem &problem, const Leaf &leaf) {
   if (leaf.l0 < ZERO || leaf.l1 < ZERO || !ContactsOk(problem, leaf)) {
-    return {false, false};
+    return false;
   }
   if (!leaf.family->mirror.has_value() &&
-      (leaf.l0 != ZERO || leaf.l1 != ZERO)) return {false, false};
+      (leaf.l0 != ZERO || leaf.l1 != ZERO)) return false;
 
   const ChartMap chart(leaf);
   int max_power = 1;
@@ -596,9 +592,8 @@ static std::pair<bool, bool> TestLeaf(const Problem &problem,
   size_t size = 1;
   for (int d : degree) size *= d + 1;
 
-  std::vector<BigRat> values, squares;
+  std::vector<BigRat> values;
   values.reserve(size);
-  squares.reserve(size);
   for (size_t index = 0; index < size; index++) {
     std::array<BigRat, 5> y;
     size_t rest = index;
@@ -612,7 +607,7 @@ static std::pair<bool, bool> TestLeaf(const Problem &problem,
     const BigRat uu = DotProduct(pose.u, pose.u);
     const BigRat norm = pose.q * pose.q + uu;
 
-    BigRat value = ZERO;
+    BigRat value = ZERO - uu;
     for (const Contact &c : leaf.contacts) {
       const Vector d = CrossProduct(pose.n, c.c);
       value = value + Power(x[0], c.power) *
@@ -624,14 +619,9 @@ static std::pair<bool, bool> TestLeaf(const Problem &problem,
         CellInequality(pose, leaf.family->mirror.value());
     }
     values.push_back(value);
-    squares.push_back(uu);
   }
   Interpolate(degree, &values);
-  if (!AllNonnegative(values)) return {false, false};
-
-  Interpolate(degree, &squares);
-  for (size_t i = 0; i < size; i++) values[i] = values[i] - squares[i];
-  return {true, AllNonnegative(values)};
+  return AllNonnegative(values);
 }
 
 // ---- Do the charts cover the region?
@@ -939,7 +929,15 @@ int main(int argc, char **argv) {
   ANSI::Init();
   CHECK(argc >= 4) << "Usage: ./chart-verify.exe SOLID CHARTS CERTIFICATE";
   const Problem problem = ReadProblem(argv[1]);
-  const std::vector<Family> families = ReadFamilies(argv[2]);
+  // Related solids can share the file: only the families for the regions of
+  // this one count.
+  std::vector<Family> families = ReadFamilies(argv[2]);
+  std::erase_if(families, [&problem](const Family &family) {
+    for (const Region &region : problem.regions) {
+      if (region.name == family.region) return false;
+    }
+    return true;
+  });
   const Lines lines = ReadLines(argv[3]);
 
   std::vector<Leaf> leaves;
@@ -989,25 +987,24 @@ int main(int argc, char **argv) {
     }
   }
 
-  std::vector<char> good(leaves.size(), 0), strict(leaves.size(), 0);
+  std::vector<char> good(leaves.size(), 0);
   ParallelComp(leaves.size(), [&](int64_t i) {
     if (leaves[i].outside) {
       good[i] = IsOutside(leaves[i]);
     } else {
-      std::tie(good[i], strict[i]) = TestLeaf(problem, leaves[i]);
+      good[i] = TestLeaf(problem, leaves[i]);
     }
   }, 8);
 
   for (const Family &family : families) {
-    int num_leaves = 0, num_outside = 0, num_bad = 0, num_strict = 0;
+    int num_leaves = 0, num_outside = 0, num_bad = 0;
     for (size_t i = 0; i < leaves.size(); i++) {
       if (leaves[i].family != &family) continue;
       (leaves[i].outside ? num_outside : num_leaves)++;
       num_bad += good[i] ? 0 : 1;
-      num_strict += strict[i] ? 1 : 0;
     }
-    Print("{}: {} leaves, {} of them strict; {} outside; {} wrong\n",
-          family.name, num_leaves, num_strict, num_outside, num_bad);
+    Print("{}: {} leaves, {} outside, {} wrong\n", family.name, num_leaves,
+          num_outside, num_bad);
     if (num_bad > 0) all_ok = false;
   }
 

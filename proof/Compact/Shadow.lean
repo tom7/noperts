@@ -41,6 +41,12 @@ theorem Solid.verts_eq (P : Solid) {n : ℕ} (hn : P.pts.length = n) {f : Fin n 
   show WithLp.toLp 2 (vec P.pts[i]) = f i
   rw [h, ← List.getElem_eq_getD (h := i.2)]; rfl
 
+/-- The vertices as a list. -/
+theorem Solid.verts_eq_toFinset (P : Solid) : P.verts = (P.pts.map fun v => WithLp.toLp 2 (vec v)).toFinset := by
+  ext x
+  simp only [Compact.verts, Finset.mem_image, Finset.mem_univ, true_and, List.mem_toFinset, List.mem_map]
+  exact ⟨fun ⟨j, h⟩ => ⟨_, List.get_mem _ j, h⟩, fun ⟨v, hv, h⟩ => let ⟨j, hj⟩ := List.mem_iff_get.mp hv; ⟨j, by rw [← h, ← hj]; rfl⟩⟩
+
 variable [Nonempty J]
 
 /-- Each linear functional has its maximum over the hull at a vertex. -/

@@ -36,6 +36,7 @@ b1 0 1 0
 b2 0 0 1
 size 1/4
 curve_range -1/2 1/4
+curve_denominator 8
 w0 1 0 0
 w1 0 1 0
 w2 0 0 1
@@ -43,7 +44,7 @@ chamber 1 -1
 skip 2 1 5
 unused 3 4
 depth 7
-keep_s
+lean Name Some.Type c
 )");
   CHECK(families.size() == 2);
 
@@ -63,15 +64,18 @@ keep_s
   CHECK(y.chamber.size() == 1 && y.chamber[0][1] == -1);
   CHECK(y.unused == (std::vector<int>{3, 4}));
   CHECK(y.max_depth == 7);
-  CHECK(y.keep_s && !x.keep_s);
+  CHECK(y.curve_denominator == 8);
+  CHECK(y.lean_name == "Name" && y.lean_type == "Some.Type" &&
+        y.lean_prefix == "c");
   CHECK(!y.mirror.has_value());
 }
 
-// The number of charts for each family of the Septopert, as in
-// LocalCharts.lean.
+// The number of charts for each family, as in proof/Compact/SpecialCharts.lean.
 static void TestFaces() {
-  const std::vector<ChartFamily> families =
-    ReadChartFamilies("charts/septopert.txt");
+  std::vector<ChartFamily> families = ReadChartFamilies("charts/septopert.txt");
+  // A view where nothing is special.
+  families.push_back(GetChartFamily(
+      ReadChartFamilies("charts/septopert-classic.txt"), "G"));
   auto NumFaces = [&](const std::string &name) {
     const std::vector<ChartFace> faces =
       GetChartFamily(families, name).Faces();
@@ -90,11 +94,24 @@ static void TestFaces() {
   CHECK(NumFaces("G") == 30);
 }
 
+// The charts for regions that the solid doesn't have are ignored.
+static void TestFamiliesOfSolid() {
+  const std::vector<ChartFamily> families =
+    ReadChartFamilies("charts/septopert.txt");
+  auto Num = [&](const std::string &solid) {
+    return FamiliesOfSolid(families, ReadSolid("solids/" + solid + ".txt"))
+      .size();
+  };
+  CHECK(Num("septopert") == 7);
+  CHECK(Num("septopert-m18") == 4);
+}
+
 int main(int argc, char **argv) {
   ANSI::Init();
 
   TestParse();
   TestFaces();
+  TestFamiliesOfSolid();
 
   Print("OK\n");
   return 0;

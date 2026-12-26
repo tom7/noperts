@@ -15,7 +15,7 @@ A pose is a view `n` (the direction of the projection) and a relative rotation, 
 
 In terms of support functions, the inner shadow is inside the outer one if some translation `τ` has this property: in each direction `d ≠ 0` perpendicular to the view, each
 inner vertex is below some outer vertex. If it is strictly below, the pose is a passage (`Passage`); if not, it is a fit, perhaps with contact (`Fits`). Only one direction of
-this is needed: see `Shadow.lean`.
+this is needed: see `Shadow.lean`. A pose is good (`Good`) if it is no fit, or the identity.
 -/
 
 namespace Compact
@@ -61,13 +61,13 @@ variable {V : J → Fin 3 → ℝ} {n : Fin 3 → ℝ} {q₀ : ℝ} {u : Fin 3 �
 theorem Passage.fits (h : Passage V n q₀ u) : Fits V n q₀ u :=
   h.imp fun _ h d hd hd0 i => (h d hd hd0 i).imp fun _ => le_of_lt
 
-/-- The pose is not a passage. -/
-def Good (V : J → Fin 3 → ℝ) (n : Fin 3 → ℝ) (q₀ : ℝ) (u : Fin 3 → ℝ) : Prop := ¬ Passage V n q₀ u
+/-- The pose is not a fit, not even with contact, unless the rotation is the identity. So it isn't a passage (`Good.not_passage`). -/
+def Good (V : J → Fin 3 → ℝ) (n : Fin 3 → ℝ) (q₀ : ℝ) (u : Fin 3 → ℝ) : Prop := Fits V n q₀ u → u = 0
 
 /-- View and quaternion can be multiplied by numbers. -/
 theorem good_of_scale {c k : ℝ} (hc : c ≠ 0) (hk : k ≠ 0) (h : Good V (c • n) (k * q₀) (k • u)) : Good V n q₀ u := by
   rintro ⟨τ, hτ⟩
-  refine h ⟨(k ^ 2) • τ, fun d hd hd0 i => ?_⟩
+  refine (smul_eq_zero.mp (h ⟨(k ^ 2) • τ, fun d hd hd0 i => ?_⟩)).resolve_left hk
   have hd' : d ⬝ᵥ n = 0 := by
     rw [dotProduct_smul, smul_eq_mul] at hd; exact (mul_eq_zero.mp hd).resolve_left hc
   obtain ⟨j, hj⟩ := hτ d hd' hd0 i
@@ -79,7 +79,7 @@ theorem good_of_scale {c k : ℝ} (hc : c ≠ 0) (hk : k ≠ 0) (h : Good V (c �
   have e2 : qsq (k * q₀) (k • u) = k ^ 2 * qsq q₀ u := by
     unfold qsq; simp only [smul_dotProduct, dotProduct_smul, smul_eq_mul]; ring
   simp only [e1, e2, dotProduct_smul, smul_eq_mul, ← mul_add, mul_assoc]
-  exact mul_lt_mul_of_pos_left hj (by positivity)
+  exact mul_le_mul_of_nonneg_left hj (by positivity)
 
 end
 

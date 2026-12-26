@@ -7,7 +7,7 @@ public import Compact.LocalLeaf
 /-!
 # The tree of a local chart is correct
 
-`good_of_test`: if the test of a chart succeeds, then all poses of its root box that are in the chamber and in the cell and have `s > 0` are not passages.
+`good_of_test`: if the test of a chart succeeds, then in its root box the identity is the only fit, as far as the poses are in the chamber and in the cell.
 -/
 
 namespace Compact.Local
@@ -192,26 +192,26 @@ theorem out_false {C : Chart} (hC : C.Good) {R lo hi : V5 ℤ} (hl : InB C.B lo)
 
 /-! ### The tree -/
 
-theorem run_good {C : Chart} (hC : C.Good) (R : V5 ℤ) {x : V5 ℝ} (hs : 0 < x.x0) (hr : 0 ≤ x.x2 ^ C.r) (hn : C.nR x ≠ 0)
+theorem run_good {C : Chart} (hC : C.Good) (R : V5 ℤ) {x : V5 ℝ} (hs : 0 ≤ x.x0) (hr : 0 ≤ x.x2 ^ C.r)
     (hch : ∀ l ∈ C.cham, 0 ≤ evSR x l) (hcell : MirrorOK C.mir (C.nR x) C.q (C.uR x)) :
     ∀ (T : Tree) {lo hi : V5 ℤ}, InB C.B lo → InB C.B hi → run C R T lo hi = true → In2 C.den R lo hi x → Good C.P.vert (C.nR x) C.q (C.uR x)
   | .split i l r, lo, hi, hl, hh, h, hx => by
     simp only [run, Bool.and_eq_true] at h
     obtain ⟨b1, b2⟩ := hl.put hh i
     rcases hx.split i (mid (lo.at i) (hi.at i)) with h1 | h1
-    · exact run_good hC R hs hr hn hch hcell l hl b2 h.1 h1
-    · exact run_good hC R hs hr hn hch hcell r b1 hh h.2 h1
-  | .leaf cb l0 l1 c, lo, hi, hl, hh, h, hx => leaf_good hC hl hh h hx.1 hs hr hn hcell
+    · exact run_good hC R hs hr hch hcell l hl b2 h.1 h1
+    · exact run_good hC R hs hr hch hcell r b1 hh h.2 h1
+  | .leaf cb l0 l1 c, lo, hi, hl, hh, h, hx => leaf_good hC hl hh h hx.1 hs hr hcell
   | .out k i, lo, hi, hl, hh, h, hx => (out_false hC hl hh h hx hch).elim
 
 /-- **The chart is correct.** -/
-theorem good_of_test {C : Chart} {lo hi : V5 ℤ} (h : Ok C lo hi) {x : V5 ℝ} (hx : In C.den lo hi x) (hs : 0 < x.x0) (hr : 0 ≤ x.x2 ^ C.r) (hn : C.nR x ≠ 0)
+theorem good_of_test {C : Chart} {lo hi : V5 ℤ} (h : Ok C lo hi) {x : V5 ℝ} (hx : In C.den lo hi x) (hs : 0 ≤ x.x0) (hr : 0 ≤ x.x2 ^ C.r)
     (hch : ∀ l ∈ C.cham, 0 ≤ evSR x l) (hcell : MirrorOK C.mir (C.nR x) C.q (C.uR x)) : Good C.P.vert (C.nR x) C.q (C.uR x) := by
   obtain ⟨T, h⟩ := h
   unfold test at h
   simp only [Bool.and_eq_true] at h
   obtain ⟨h1, ⟨h2, h3⟩, h4⟩ := h
-  exact run_good (Chart.Good.of_good h1) hi hs hr hn hch hcell T (InB.of_inB h2) (InB.of_inB h3) h4 ⟨hx, fun _ _ => rfl⟩
+  exact run_good (Chart.Good.of_good h1) hi hs hr hch hcell T (InB.of_inB h2) (InB.of_inB h3) h4 ⟨hx, fun _ _ => rfl⟩
 
 end Compact.Local
 

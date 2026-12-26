@@ -12,9 +12,9 @@ To prove something about a solid with integer vertices, define it as a `Solid`, 
 (`search/`) find a certificate for each root box. A theorem `check … = true := by decide +kernel` checks a certificate, and `check_sound` turns it into `Covered`. A large
 certificate can be cut into parts for smaller boxes, with a theorem for each part, and `Covered.split` joins them.
 
-* `isNopert_of_covered`: a solid with all permutations of the coordinates as symmetries is a nopert, if its four root boxes are covered and if no pose of the regions is a
-  passage. For a solid with all symmetries of the tetrahedron (`isNopert_of_covered_td`) there is one root box. Both are cases of one theorem about a `Symmetry`;
-  `handled_of_fits` is the statement for fits with contact. The regions of `SpecialCharts.lean` and `TetraViews.lean` have local charts, with certificates of their own.
+* `isNopert_of_covered`: a solid with all permutations of the coordinates as symmetries is a nopert, if its four root boxes are covered and if the identity is the only fit in
+  the regions. For a solid with all symmetries of the tetrahedron (`isNopert_of_covered_td`) there is one root box. Both are cases of one theorem about a `Symmetry`;
+  `handled_of_fits` is the statement for fits with contact, and `Unique.lean` proves that each of them comes from a symmetry. The regions of `SpecialCharts.lean` and `TetraViews.lean` have local charts, with certificates of their own.
 * `exists_small_rotation`: for a solid without symmetries there are twelve root boxes, four for each view chart, and the region is a small cube of rotations. If they are
   covered, a shadow fits into a shadow, also with contact, only if the relative rotation is in this cube. `Robust.lean` has the form for robust noperts.
 
@@ -49,18 +49,18 @@ theorem handled_of_fits (hS : S.Reduces) (hV : S.Acts V) {T : List Region} (H : 
     {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (h : InsideM (· ≤ ·) V n R) :
     ∃ g ∈ S.mats, ∃ k ∈ S.mats, ∃ (p q q₀ : ℝ) (u : Fin 3 → ℝ), (S.low : ℝ) ≤ q ∧ q ≤ p ∧ p ≤ 1 ∧ Cell S.walls ![1, p, q] q₀ u ∧ Handled T p q q₀ u ∧
       qsq q₀ u • act ![1, p, q] (real g * R * (real g)ᵀ) k = turnMat q₀ u := by
-  obtain ⟨g, hg, k, hk, p, q, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, hf, hQ⟩ := exists_pose hS hV homogeneous_le hn hR h
+  obtain ⟨g, hg, k, hk, p, q, -, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, hf, -, hQ⟩ := exists_pose hS hV homogeneous_le hn hR h
   exact ⟨g, hg, k, hk, p, q, _, _, hq, hqp, hp, hcell, H c hc p q x y z (inBox_symmetry_root hS hq hqp hp hx hy hz) ⟨fun _ => hqp, hcell⟩ hf, hQ⟩
 
 theorem not_isRupert_of_covered [Fintype J] [Nonempty J] (hS : S.Reduces) (hV : S.Acts V) {T : List Region} (hT : ∀ R ∈ T, RegionOK V R S)
     (H : ∀ c < S.charts, Covered V S T c S.root) : ¬ IsRupert (verts V) := by
   rintro ⟨I, hI, o, O, hO, h⟩
   have h2 := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp (Matrix.mem_specialOrthogonalGroup_iff.mp hO).1
-  obtain ⟨g, -, k, -, p, q, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, hpass, -⟩ :=
+  obtain ⟨g, -, k, -, p, q, -, hq, hqp, hp, c, hc, x, y, z, hx, hy, hz, hcell, hpass, -, -⟩ :=
     exists_pose hS hV homogeneous_lt (view_ne_zero hO) (relative_mem hI hO) (insideM_of_rupert h2 h)
   rcases H c hc p q x y z (inBox_symmetry_root hS hq hqp hp hx hy hz) ⟨fun _ => hqp, hcell⟩ (Passage.fits hpass) with h0 | ⟨h1, R, hR, hin⟩
-  · rw [h0] at hpass; exact good_identity _ _ hpass
-  · rw [h1] at hcell hpass; exact hT R hR p q _ hq hqp hp hcell hin hpass
+  · rw [h0] at hpass; exact not_passage_identity _ _ hpass
+  · rw [h1] at hcell hpass; exact (hT R hR p q _ hq hqp hp hcell hin).not_passage hpass
 
 end
 
@@ -68,6 +68,14 @@ end
 theorem isNopert_of_covered (P : Solid) (hP : P.Symmetric) {T : List Region} (hT : ∀ R ∈ T, RegionOK P.vert R) (H : ∀ c < 4, Covered P.vert .s3 T c root) :
     IsNopert P.verts :=
   ⟨P.not_coplanar, not_isRupert_of_covered s3_reduces hP.acts hT H⟩
+
+/-- The same, with the certificates of the four root boxes. -/
+theorem isNopert_of_checks {P : Solid} (hP : P.Symmetric) {T : List Region} (hT : T.Forall (RegionOK P.vert)) {fuel D0 D1 D2 D3 : ℕ}
+    (h0 : check P .s3 T 0 root fuel D0 = true) (h1 : check P .s3 T 1 root fuel D1 = true) (h2 : check P .s3 T 2 root fuel D2 = true)
+    (h3 : check P .s3 T 3 root fuel D3 = true) : IsNopert P.verts :=
+  isNopert_of_covered P hP (List.forall_iff_forall_mem.mp hT) fun c hc => by
+    interval_cases c
+    exacts [check_sound h0, check_sound h1, check_sound h2, check_sound h3]
 
 /-- **A solid with the symmetries of the tetrahedron is a nopert**, if its root box is covered. -/
 theorem isNopert_of_covered_td (P : Solid) (hP : P.HasSymmetry .td) {T : List Region} (hT : ∀ R ∈ T, RegionOK P.vert R .td) (h : Covered P.vert .td T 0 Symmetry.td.root) :
