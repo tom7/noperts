@@ -1,6 +1,7 @@
 module
 
-public import Pipeline.IcoInstance
+public import EuclideanSpaceNotation
+public import Pipeline.Similarity
 
 @[expose] public section
 
@@ -125,6 +126,11 @@ theorem affineIndependent_of_det {a b c : ℝ³} (hd : det3 a b c ≠ 0) :
   · exact (mul_eq_zero.mp h1).resolve_right hd
   · exact (mul_eq_zero.mp h2).resolve_right hd
 
+/-- The map of a product of matrices. -/
+theorem toEuclideanLin_mul (A B : Matrix (Fin 3) (Fin 3) ℝ) (v : ℝ³) :
+    (A * B).toEuclideanLin v = A.toEuclideanLin (B.toEuclideanLin v) := by
+  simp [Matrix.toLpLin_apply, Matrix.mulVec_mulVec]
+
 theorem inner_toEuclideanLin (A : Matrix (Fin 3) (Fin 3) ℝ) (x y : ℝ³) :
     ⟪x, A.toEuclideanLin y⟫ = ⟪Aᵀ.toEuclideanLin x, y⟫ := by
   simp only [inner_eq3, Matrix.toLpLin_apply, Matrix.mulVec, dotProduct, Fin.sum_univ_three,
@@ -138,12 +144,12 @@ theorem facetPoles_map {S : Set ℝ³} {G : Matrix (Fin 3) (Fin 3) ℝ} (hG : G�
   obtain ⟨hle, a, ha, b, hb, c, hc, hind, hay, hby, hcy⟩ := hy
   have hpres : ∀ x, ⟪G.toEuclideanLin x, G.toEuclideanLin y⟫ = ⟪x, y⟫ := by
     intro x
-    rw [inner_toEuclideanLin, ← IModel.toEuclideanLin_mul, hG]
+    rw [inner_toEuclideanLin, ← toEuclideanLin_mul, hG]
     simp
   have hinj : Function.Injective G.toEuclideanLin := by
     intro u v huv
     have := congrArg Gᵀ.toEuclideanLin huv
-    rwa [← IModel.toEuclideanLin_mul, ← IModel.toEuclideanLin_mul, hG, Matrix.toLpLin_one,
+    rwa [← toEuclideanLin_mul, ← toEuclideanLin_mul, hG, Matrix.toLpLin_one,
       LinearMap.id_apply, LinearMap.id_apply] at this
   refine ⟨fun x hx => ?_, G.toEuclideanLin a, hS a ha, G.toEuclideanLin b, hS b hb,
     G.toEuclideanLin c, hS c hc, ?_, by rw [hpres]; exact hay, by rw [hpres]; exact hby,

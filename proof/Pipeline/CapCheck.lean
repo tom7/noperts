@@ -345,7 +345,7 @@ theorem chartGood_of_w_zero (st : Setup) (pr : Params) (V : List (Fin 3 → ℝ)
 /-- The unit vectors of K³. -/
 def kbasis (j : Fin 3) : KVec := fun i => if i = j then IcoQ.one else IcoQ.zero
 
-/-- capcert's cell polynomial 2 u·(N G u) − |u|² (tr(N G) + tr N), N = N(w) the Cayley numerator,
+/-- The cell polynomial 2 u·(N G u) − |u|² (tr(N G) + tr N), N = N(w) the Cayley numerator,
 for G given by its columns. -/
 def cellPoly (st : Setup) (id : ChartId) (Gcol : Fin 3 → KVec) : NPoly 5 :=
   let ch := makeChart st id

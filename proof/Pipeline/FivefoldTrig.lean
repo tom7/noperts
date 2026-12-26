@@ -8,9 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 # Six-decimal bounds for cos and sin of 2π/5
 
 The atlas covers outer views with azimuth in the wedge `[0, 2π/5]`
-(`AtlasPose.InViewWedge`), and the fivefold solids' fundamental-cell prune
-(`AtlasFundamentalPrune`) compares traces against the rotation by `2π/5`
-about the z axis. Both use rational six-decimal stand-ins for
+(`AtlasPose.InViewWedge`). It uses rational six-decimal stand-ins for
 `cos (2π/5) = (√5 - 1)/4 ≈ 0.309017` and `sin (2π/5) ≈ 0.951057`; these two
 lemmas bound the error of those stand-ins by `10⁻⁶`. They do not depend on
 any solid.

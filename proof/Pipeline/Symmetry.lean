@@ -13,9 +13,6 @@ Every `CyclicModel` is invariant under the solid's exact cyclic symmetry:
 `symmetryMatrix g` maps vertex `(k, s)` to vertex `(g + k, s)`
 (`rotate_vertex`), hence permutes the vertices and fixes the hull
 (`rotate_hull`). This is all the certificate pipeline uses of the symmetry.
-
-(For the icosahedral solids, whose symmetry is C5 about the Euler z axis,
-`FivefoldSymmetry` also reduces the Euler azimuths modulo `2π/5`.)
 -/
 
 namespace Noperts.Pipeline

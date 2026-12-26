@@ -14,7 +14,7 @@ interval bounds that do not scale with the rotation. The identity tube
 (`AtlasProjectiveLocalViewTree`) bounds the second-order terms crudely; here
 the rotations are blown up instead and balanced witnesses are checked as
 polynomials divided by the rotation size, exactly as in the snub cube's caps
-(`KCapCheck`), over a view triangle (`search/common/idcap.cc`).
+(`KCapCheck`), over a view triangle.
 
 For corners c₀, c₁, c₂ (projective view points) and a radius ρ, the chart
 of the cube face (a, σ) has variables y = (μ, α, β, p₁, p₂) in

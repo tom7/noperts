@@ -131,7 +131,7 @@ struct CapLeaf {
   BigRat r{0};
 };
 
-// An identity blow-up leaf (search/common/idcap.cc; Lean Row.idcap): the
+// An identity blow-up leaf (Lean Row.idcap): the
 // triangle's certificate with radius rho, as the tube pack row's tokens after
 // rho (vertex count, faces and their trees; comma-separated).
 struct IdCapLeaf {

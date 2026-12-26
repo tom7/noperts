@@ -1,5 +1,6 @@
 module
 
+public import ConvertPose
 public import MatrixPose
 
 @[expose] public section
@@ -10,10 +11,8 @@ public import MatrixPose
 The half-turn H_z about the projection axis (it negates the projection), the
 half-turn `halfTurnMat u` about the line through a view u, and their basic
 facts: H_u = outerRotᵀ H_z outerRot for the view of a pose
-(`halfTurnMat_view`) and H_u² = 1. Also `inner_lt_of_mem_interior`. Split
-out of `HalfTurn`, `AtlasHalfTurnPrune`, `HalfTurnReduce` and `CapWitness`
-(which import this) so that solids without the icosahedral layer can use
-them.
+(`halfTurnMat_view`) and H_u² = 1. Also `inner_lt_of_mem_interior`, and the
+view of Euler angles, `eulerView`.
 -/
 
 namespace Noperts.Pipeline
@@ -23,6 +22,14 @@ open scoped Matrix RealInnerProductSpace
 /-- The view of a pose: the third row of its outer rotation. -/
 noncomputable def _root_.MatrixPose.view (p : MatrixPose) : Fin 3 → ℝ :=
   fun k => p.outerRot.val 2 k
+
+/-- The view of Euler angles: the third row of `rotRM_mat θ φ α`. -/
+noncomputable def eulerView (θ φ : ℝ) : Fin 3 → ℝ :=
+  ![Real.cos θ * Real.sin φ, Real.sin θ * Real.sin φ, Real.cos φ]
+
+theorem rotRM_mat_row2 (θ φ α : ℝ) (k : Fin 3) : rotRM_mat θ φ α 2 k = eulerView θ φ k := by
+  fin_cases k <;>
+    simp [eulerView, rotRM_mat, Matrix.mul_apply, Rz_mat, Ry_mat, Fin.sum_univ_three] <;> ring
 
 /-- The half-turn about the projection axis z. -/
 def halfTurnZMat : Matrix (Fin 3) (Fin 3) ℝ := !![-1, 0, 0; 0, -1, 0; 0, 0, 1]

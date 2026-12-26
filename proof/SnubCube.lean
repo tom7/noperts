@@ -133,7 +133,7 @@ theorem not_coplanar_of_isSnubCube {V : Finset ℝ³} (hV : IsSnubCube V) : ¬ C
   have hg : ∀ x, g (c + s • M.toEuclideanLin x) = x := by
     intro x
     have hx : Mᵀ.toEuclideanLin (M.toEuclideanLin x) = x := by
-      rw [← IModel.toEuclideanLin_mul, hMM]
+      rw [← toEuclideanLin_mul', hMM]
       simp
     have hgy : ∀ y, g y = s⁻¹ • Mᵀ.toEuclideanLin y + -(s⁻¹ • Mᵀ.toEuclideanLin c) :=
       fun y => rfl

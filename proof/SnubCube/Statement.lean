@@ -2,7 +2,7 @@ module
 
 public import SnubCube.Caps
 public import SnubCube.Definition
-public import Pipeline.IcoInstance
+public import Pipeline.RatBox
 public import Pipeline.Similarity
 
 @[expose] public section
@@ -257,7 +257,7 @@ theorem snubCube_not_rupert (h : ¬ IsRupert snubOModel.toC4.verts) :
   funext x
   simp only [Function.comp, id, map_add, map_smul, smul_add, smul_smul, inv_mul_cancel₀ hs.ne',
     one_smul]
-  rw [← IModel.toEuclideanLin_mul, hMM]
+  rw [← toEuclideanLin_mul', hMM]
   simp
 
 /-- Wikipedia's vertices are themselves a snub cube (the identity similarity). -/

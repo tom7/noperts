@@ -10,16 +10,15 @@ public import Mathlib.Tactic.LinearCombination
 # The field K = ℚ(√5, sin 72°), in integer coordinates
 
 Every rotation of the icosahedral group, written in the snub dodecahedron's
-5-fold frame (z a 5-fold axis, x a 2-fold axis; `search/dh/README.md`,
-"Frame and exact algebra"), has entries in K = ℚ(√5, s), where s = sin 72°
-and s² = (5 + √5)/8. K has degree 4 over ℚ with basis 1, √5, s, s√5.
+5-fold frame (z a 5-fold axis, x a 2-fold axis), has entries in
+K = ℚ(√5, s), where s = sin 72° and s² = (5 + √5)/8. K has degree 4 over ℚ
+with basis 1, √5, s, s√5.
 
 In that frame every entry is an *integer* combination of the basis divided by
 20. So `IcoZ` stores four integers and `IcoZ.val` reads them as
 `a + b √5 + c s + d s √5` (without the 1/20); `IcoZ.mul8` multiplies exactly
 up to the factor 8 that s² introduces. Integer arithmetic (no `Rat`
-normalization) keeps the kernel's decided group computations fast:
-IcoGroup.lean decides the 180 generator products in seconds.
+normalization) keeps the kernel's decided group computations fast.
 
 `M3` is a 3 × 3 matrix of `IcoZ` with explicit fields, and `M3.toMatrix` its
 real matrix of values.

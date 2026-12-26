@@ -14,6 +14,10 @@ sc-model.exe : sc-model.o $(OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
+dfwhere.exe : dfwhere.o rigidity-margin.o $(OBJECTS_CORE) $(OBJECTS)
+	@$(CXX) $^ -o $@ $(LFLAGS)
+	@echo -n "!"
+
 # Identity tube:
 #  codebdd: exact rational model, codes and code triangles (codebdd.json).
 #  tubecode: restartable (journaled) Tag 1 tree synthesis per code.

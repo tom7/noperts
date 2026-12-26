@@ -5,9 +5,10 @@ public import Pipeline.CapPoly
 @[expose] public section
 
 /-!
-# The charts of the DH cap certificates
+# The charts of the cap certificates over K
 
-A Lean transcription of `MakeChart` in `search/dh/capcert.cc`. The chart
+The charts around a view x where the first-order margin is zero (u0 and ux are
+two such views of the deltoidal hexecontahedron). The chart
 variables are (μ, τ, p₀, p₁, p₂). With (A, B) the frame pair of the chart's
 side and a = A + τ B, the view is u = x + μ e a and the Cayley vector is
 
@@ -39,12 +40,12 @@ structure Setup where
   aniso : Bool
   halfTurn : Bool
   strongScale : ℕ
-  /-- The tie cone's strong-coordinate scale multiplier (capcert `--mcone_strong_mul`). -/
+  /-- The tie cone's strong-coordinate scale multiplier. -/
   mcm : ℕ
   x : KVec
   e1 : KVec
   e2 : KVec
-  /-- Base charts using the tie scheme (capcert `--tie_charts`) and their (Z₂, K, K'). -/
+  /-- Base charts using the tie scheme and their (Z₂, K, K'). -/
   tieCharts : List ((Kind × ℕ × ℕ × Bool) × (ℕ × ℕ × ℕ)) := []
 
 structure ChartId where
@@ -55,7 +56,7 @@ structure ChartId where
   ratio : ℕ
   ratioCoord : ℕ
   ratioSign : Bool
-  /-- The ratio blow-up's Z (capcert `--ratio_z`/`--z_override`, exported per chart). -/
+  /-- The ratio blow-up's Z. -/
   z : ℕ
 deriving DecidableEq, Repr
 
@@ -104,7 +105,7 @@ def ratioVar (st : Setup) (id : ChartId) (k : ℕ) : NPoly 5 :=
 def Setup.tieOf (st : Setup) (b : Kind × ℕ × ℕ × Bool) : Option (ℕ × ℕ × ℕ) :=
   (st.tieCharts.find? (fun e => decide (e.1 = b))).map (·.2)
 
-/-- (e, s₀) of chart m of the tie scheme (capcert ratio 10–17; p₀ = pv 0, s₀'s variable q = pv 1):
+/-- (e, s₀) of chart m of the tie scheme (p₀ = pv 0, s₀'s variable q = pv 1):
 10: (μ p₀, μ q); 11/12: (μ p₀, ±(K' μ + q)); 13: (K μ + p₀, μ q); 14: (K μ + p₀, −(Z μ + q));
 15: (e, e + μ q); 16: (e, e + Z₂ μ + q); 17: (e, Z μ + q (p₀ + (K − Z − Z₂) μ)), e = K μ + p₀. -/
 def tieES (m Z Z2 K Kp : ℕ) : NPoly 5 × NPoly 5 :=
@@ -196,13 +197,13 @@ def degs (p : NPoly 5) : Fin 5 → ℕ := fun i => NPoly.degIn 5 i p
 def boxOk (Q : Array (NPoly 5)) (box : Fin 5 → ℚ × ℚ) : Bool :=
   Q.all fun q => decide (0 ≤ NPoly.lowerDeg 5 (degs q) q box)
 
-/-! ### The chart list (capcert's enumeration) -/
+/-! ### The chart list -/
 
-/-- The cap's numeric parameters (exported by capcert). -/
+/-- The cap's numeric parameters. -/
 structure Params where
   mu0 : ℚ
   t0 : ℚ
-  /-- The tie cone's radius (capcert `--t0_mcone`). -/
+  /-- The tie cone's radius. -/
   t0m : ℚ
   tieCones : Bool
   ratioOn : Bool
@@ -271,7 +272,7 @@ def rootLoHiStd (st : Setup) (pr : Params) (id : ChartId) (v : ℕ) : ℚ × ℚ
     else baseLoHi st pr id.kind id.axis v
   else baseLoHi st pr id.kind id.axis v
 
-/-- A chart's coordinate bounds (lo, hi), as capcert's ChartId box. -/
+/-- A chart's coordinate bounds (lo, hi). -/
 def rootLoHi (st : Setup) (pr : Params) (id : ChartId) (v : ℕ) : ℚ × ℚ :=
   match st.tieLoHiOf id v with
   | some r => r

@@ -1,6 +1,6 @@
 module
 
-public import Pipeline.IcoInstance
+public import Pipeline.RatBox
 public import Pipeline.WikipediaSnub
 public import PentagonalHexecontahedron.PolarDual
 public import PentagonalHexecontahedron.PHStatementData
@@ -156,7 +156,7 @@ theorem mem_snub_iff (x : ℝ³) : x ∈ (snubDodecahedron : Set ℝ³) ↔ ∃ 
 theorem wiki_snubV {g h : Nat} (hg : g < 60) (hh : h < 60) :
     ∃ k < 60, (wiki g).toEuclideanLin (snubV h) = snubV k := by
   obtain ⟨k, hk, hmul⟩ := exists_wiki_mul g h hg hh
-  exact ⟨k, hk, by rw [snubV, snubV, ← IModel.toEuclideanLin_mul, hmul]⟩
+  exact ⟨k, hk, by rw [snubV, snubV, ← toEuclideanLin_mul, hmul]⟩
 
 theorem wiki_mem_snub {g : Nat} (hg : g < 60) {x : ℝ³} (hx : x ∈ (snubDodecahedron : Set ℝ³)) :
     (wiki g).toEuclideanLin x ∈ (snubDodecahedron : Set ℝ³) := by
@@ -177,7 +177,7 @@ theorem wiki_facetPoles {g : Nat} (hg : g < 60) {y : ℝ³} (hy : y ∈ pentagon
 
 theorem wiki_inner {g : Nat} (hg : g < 60) (x y : ℝ³) :
     ⟪(wiki g).toEuclideanLin x, (wiki g).toEuclideanLin y⟫ = ⟪x, y⟫ := by
-  rw [inner_toEuclideanLin, ← IModel.toEuclideanLin_mul, wiki_transpose_mul hg]
+  rw [inner_toEuclideanLin, ← toEuclideanLin_mul, wiki_transpose_mul hg]
   simp
 
 /-! ### Rational boxes around the vertices -/
@@ -572,11 +572,11 @@ theorem m1Axis_inner_orbit {m : Nat} (hm : m ∈ m1Orbit) : ⟪m1Axis, snubV m�
   have hT : snubM1ᵀ.toEuclideanLin m1Axis = m1Axis := by
     have horth : snubM1ᵀ * snubM1 = 1 := by rw [← wiki_one]; exact wiki_transpose_mul (by norm_num)
     conv_lhs => rw [← snubM1_axis]
-    rw [← IModel.toEuclideanLin_mul, horth]
+    rw [← toEuclideanLin_mul, horth]
     simp
   have step : ∀ g < 60, ⟪m1Axis, snubV (wikiLeft 0 g)⟫ = ⟪m1Axis, snubV g⟫ := by
     intro g hg
-    rw [snubV, (wikiLeft_zero hg).2, IModel.toEuclideanLin_mul, inner_toEuclideanLin, hT]
+    rw [snubV, (wikiLeft_zero hg).2, toEuclideanLin_mul, inner_toEuclideanLin, hT]
     rfl
   have h0 : (0 : Nat) < 60 := by norm_num
   have l1 := wikiLeft_zero h0
@@ -691,7 +691,7 @@ theorem baseStab_fix {o τ : Nat} (ho : o < 3) (hτ : τ ∈ baseStabOf o) :
   have hlev : ∀ i < 3, ⟪snubV (fv o i), (wiki τ).toEuclideanLin (basePole o)⟫ = 1 := by
     intro i hi
     obtain ⟨m, hm, hmul⟩ := hmap i hi
-    rw [inner_toEuclideanLin, ← hinvT, snubV, ← IModel.toEuclideanLin_mul,
+    rw [inner_toEuclideanLin, ← hinvT, snubV, ← toEuclideanLin_mul,
       wiki_mul_of_mul8' hmul]
     exact baseFace_level ho hm
   exact (eq_of_level hd l0 l1 l2 (hlev 0 (by norm_num)) (hlev 1 (by norm_num))
@@ -751,7 +751,7 @@ theorem faceVertexOK_spec {o h a m : Nat} (ho : o < 3) (hh : h < 60) (_ha : a < 
     ⟪snubV a, (wiki h).toEuclideanLin (basePole o)⟫ = 1 := by
   simp only [faceVertexOK, Bool.and_eq_true, List.contains_iff_mem, decide_eq_true_eq] at hok
   obtain ⟨hinv, hinvT⟩ := wiki_inv hh
-  rw [inner_toEuclideanLin, ← hinvT, snubV, ← IModel.toEuclideanLin_mul,
+  rw [inner_toEuclideanLin, ← hinvT, snubV, ← toEuclideanLin_mul,
     wiki_mul_of_mul8' hok.2]
   exact baseFace_level ho hok.1
 
@@ -838,7 +838,7 @@ theorem pentagonalHexecontahedron_eq : pentagonalHexecontahedron = (phPoles : Se
     set W := wiki (wikiInv g)
     have hW : ∀ x z, ⟪W.toEuclideanLin x, W.toEuclideanLin z⟫ = ⟪x, z⟫ := wiki_inner hgi
     have hWp : W.toEuclideanLin (snubV g) = snubV 0 := by
-      rw [snubV, ← IModel.toEuclideanLin_mul, hgiT, wiki_transpose_mul hg, snubV_zero]
+      rw [snubV, ← toEuclideanLin_mul, hgiT, wiki_transpose_mul hg, snubV_zero]
       simp
     obtain ⟨j, hj, hWj⟩ := wiki_snubV hgi hj₀
     obtain ⟨k, hk, hWk⟩ := wiki_snubV hgi hk₀
@@ -846,7 +846,7 @@ theorem pentagonalHexecontahedron_eq : pentagonalHexecontahedron = (phPoles : Se
     have hinj : Function.Injective W.toEuclideanLin := by
       intro u v huv
       have := congrArg (wiki g).toEuclideanLin huv
-      rwa [← IModel.toEuclideanLin_mul, ← IModel.toEuclideanLin_mul, hgiT,
+      rwa [← toEuclideanLin_mul, ← toEuclideanLin_mul, hgiT,
         wiki_mul_transpose hg, Matrix.toLpLin_one, LinearMap.id_apply, LinearMap.id_apply] at this
     have hind' : AffineIndependent ℝ ![snubV 0, snubV j, snubV k] := by
       have h := hind.map' (W.toEuclideanLin.toAffineMap) hinj
@@ -865,9 +865,9 @@ theorem pentagonalHexecontahedron_eq : pentagonalHexecontahedron = (phPoles : Se
     obtain ⟨m, hm, hmul⟩ := exists_wiki_mul g h hg hh
     refine ⟨m, hm, o, ho, ?_⟩
     have : y = (wiki g).toEuclideanLin (W.toEuclideanLin y) := by
-      rw [← IModel.toEuclideanLin_mul, hgiT, wiki_mul_transpose hg]
+      rw [← toEuclideanLin_mul, hgiT, wiki_mul_transpose hg]
       simp
-    rw [this, hyo, ← IModel.toEuclideanLin_mul, hmul]
+    rw [this, hyo, ← toEuclideanLin_mul, hmul]
   · rintro ⟨g, hg, o, ho, rfl⟩
     exact wiki_facetPoles hg (basePole_mem ho)
 

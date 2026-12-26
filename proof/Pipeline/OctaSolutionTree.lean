@@ -16,17 +16,14 @@ public import Pipeline.OctaView
 /-!
 # Solution trees for octahedral solids
 
-The solution trees of the shared pipeline (`Pipeline.AtlasProjectiveSolutionTree`),
-for an octahedral solid (`OctahedralSolid`): the same rows and checks, over
+The solution trees for an octahedral solid (`OctahedralSolid`), over
 the octahedral reduction (`Pipeline.OctaView`): the view lies in the Oh
 chamber (`AtlasPose.InOctaView`, the code triangles cover its triangle
 `octaViewTriangle`) and the relative rotation in the O cell
-(`AtlasPose.InOctaFundamentalDomain`). Differences from the icosahedral
-trees:
+(`AtlasPose.InOctaFundamentalDomain`):
 
-* the root interval is the whole atlas root (no fivefold narrowing; the O
-  cell prune `octaPrune`, pack tag 13, does the work);
-* no `viewRoot` (the fivefold wedge) and no fivefold `fundamentalPrune`;
+* the root interval is the whole atlas root (the O cell prune `octaPrune`,
+  pack tag 13, does the work);
 * `capLeaf` (pack tag 16): a chart-0 box and view triangle inside one of
   the solid's caps (`OctaCaps`), excluded by the cap claims (`CapsHold`),
   which the solid proves separately for the exact solid.
@@ -44,7 +41,7 @@ namespace Noperts.Pipeline
 open Noperts.Atlas.ProjectiveView AtlasProjectiveView
 
 /-- The code triangles of an octahedral solid and the tree that proves they
-cover its view triangle (the octahedral twin of `CodeTriangleCover`). -/
+cover its view triangle. -/
 class OctaCodeTriangleCover where
   codeTriangles : Array WedgeCover.Tri
   baseTriangle : WedgeCover.Tri

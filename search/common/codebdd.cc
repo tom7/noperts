@@ -421,7 +421,6 @@ void ExportRationalVertices(const std::vector<BigVecQ3> &verts, std::string_view
     } else {
       lean_out << "The model file's exact rational vertices (strictly inside the unit sphere).\n";
     }
-    lean_out << "scripts/update-vertices.py installs these rows into Vertices.lean.\n";
     lean_out << "-/\n\n";
     lean_out << "namespace Model\n\n";
     lean_out << "def rationalVertices : VertexIndex → Fin 3 → ℚ := ![\n";

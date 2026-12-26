@@ -10,6 +10,9 @@ whatever data it writes.
   `contacts5d`, `cert5d`, `rows5d`, `solve5d`, `search5d`, `pack5d`, ...),
   `codebdd`, the diagnostics and renderings, the unit tests,
   and the build rules (`common.mk`).
+- [`compact/`](compact/): the searches for the proofs that Lean's kernel checks,
+  for all solids.
+- [`sc/`](sc/): the snub cube's search for the older proof (`sc/rebuild.sh`).
 - [`nopert231/`](nopert231/): the seeds from which #231 was made. Its search is
   `compact/nopert231.sh`.
 
@@ -17,8 +20,8 @@ whatever data it writes.
   that the proofs don't need (`make test`). They need no files from the
   searches.
 
-Each solid's directory has its README, makefile, rebuild script, model
-files and Lean data generators, and the solid's own tools. The
+A solid's directory has its makefile, rebuild script and model files, and the
+solid's own tools. The
 result's page (in the repository root) says how to run it; the rebuilds
 write to `work*/` directories at the
 repository root.

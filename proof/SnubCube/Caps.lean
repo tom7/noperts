@@ -3,7 +3,7 @@ module
 public import Pipeline.KCapDecode
 public import Pipeline.RupertScale
 public import Pipeline.CapCheck
-public import Pipeline.IcoView
+public import Pipeline.HalfTurnBasic
 public import SnubCube.SolidModel
 
 @[expose] public section

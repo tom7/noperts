@@ -1,7 +1,7 @@
 // Polynomials in five chart variables over an exact scalar (or double), and
 // their tensor Bernstein bounds on boxes: the C++ side of Lean's
 // Pipeline/KPoly.lean, shared by the cap certificate generators
-// (search/sc/sccapcert.cc over Q(t), search/common/idcap.cc over Q).
+// (search/sc/sccapcert.cc over Q(t)).
 //
 // A scalar type T needs, in namespace kpoly: IsZeroT<T>, One<T>, FromQ<T>
 // (double's are here), and +, -, * (unary minus via T() - x).

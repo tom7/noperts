@@ -1,4 +1,4 @@
-import Pipeline.NativeExecutable
+import Pipeline.SparseLocalViewTree
 import Nopert231.SolidModel
 import SnubCube
 import ProofOfMainTheorem

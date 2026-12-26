@@ -1,6 +1,7 @@
 module
 
-public import Pipeline.IcoGroup
+public import Basic
+public import Pipeline.IcoField
 public import Pipeline.WikipediaSnubData
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Algebra.Polynomial
