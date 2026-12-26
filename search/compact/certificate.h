@@ -83,9 +83,8 @@ inline constexpr int KIND_DIGITS = 3;
 inline constexpr int WIDTH_DIGITS = 4;
 inline constexpr int SLOPE_DIGITS = 4;
 inline constexpr int REGION_DIGITS = 12;
+inline constexpr int COUNT_DIGITS = 3;
 inline constexpr int MAX_WIDTH = 1 << WIDTH_DIGITS;
-// Lean accepts this many contacts in a leaf, not counting the vertex `balance`.
-inline constexpr int MAX_CONTACTS = 7;
 
 enum NodeKind : int {
   // 0 to 4 are the axes.
@@ -100,7 +99,11 @@ inline constexpr int OPEN_BOX = (1 << REGION_DIGITS) - 1;
 // The least number of digits (at least 1) for the integer in two's complement.
 int SignedWidth(int64_t value);
 
-// The numbers have at most MAX_WIDTH digits.
+// With the vertex `balance` there can be one more.
+inline constexpr int MAX_STORED_CONTACTS = 7;
+
+// The numbers have at most MAX_WIDTH digits, and there are at most
+// MAX_STORED_CONTACTS contacts.
 bool FitsFormat(const Witness &witness);
 
 // The size of a leaf in a certificate.

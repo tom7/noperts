@@ -1,6 +1,6 @@
 # The search for compact certificates, for any solid. See README.md.
 
-default : search.exe verify.exe stats.exe write-lean.exe charts.exe chart-verify.exe chart-lean.exe tests
+default : search.exe verify.exe stats.exe write-lean.exe charts.exe chart-verify.exe chart-lean.exe vertex-lists.exe tests
 
 all : default
 
@@ -53,6 +53,10 @@ stats.exe : stats-main.o $(EXACT_OBJECTS) $(CC_LIB_OBJECTS)
 	@echo -n "!"
 
 write-lean.exe : write-lean.o tree-parts.o $(EXACT_OBJECTS) $(CC_LIB_OBJECTS)
+	@$(CXX) $^ -o $@ $(LFLAGS)
+	@echo -n "!"
+
+vertex-lists.exe : vertex-lists.o $(CC_LIB_OBJECTS)
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 

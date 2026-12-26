@@ -39,14 +39,6 @@ static constexpr int MAX_CANDIDATES = 9;
 // that can be removed, without comparing all of them.
 static constexpr int LARGE_SUPPORT = 7;
 
-// Added to the size of a leaf that Lean wouldn't accept, so that any other one
-// is better.
-static constexpr int TOO_MANY_CONTACTS = 1 << 20;
-
-static bool HasFewContacts(const Witness &witness) {
-  return witness.contacts.size() <= MAX_CONTACTS;
-}
-
 LeafSearch::LeafSearch(const Solid &solid) : solid(solid), lp(solid) {}
 
 void LeafSearch::SetBox(const Box &new_box) {
@@ -65,7 +57,7 @@ void LeafSearch::SetBox(const Box &new_box) {
 }
 
 std::optional<Witness> LeafSearch::Round(
-    const LeafSolution &solution, uint64_t support, int balance,
+    const LeafSolution &solution, VertexSet support, int balance,
     double scale) const {
   Witness witness;
   witness.balance = balance;
@@ -105,8 +97,7 @@ bool LeafSearch::Test(const Witness &witness) {
 }
 
 void LeafSearch::Consider(const Witness &witness, Best *best) const {
-  int size = LeafSize(solid, witness);
-  if (!HasFewContacts(witness)) size += TOO_MANY_CONTACTS;
+  const int size = LeafSize(solid, witness);
   if (!best->witness.has_value() || size < best->size) {
     best->size = size;
     best->witness = witness;
@@ -147,7 +138,7 @@ void LeafSearch::RoundSimply(const LeafSolution &solution, Best *best) {
   const bool has_contacts =
     largest_contact > 1e-6 * (largest_contact + largest);
   if (has_contacts) largest = std::max(largest, largest_contact);
-  const uint64_t support = has_contacts ? lp.RelevantVertices() : 0;
+  const VertexSet support = has_contacts ? lp.RelevantVertices() : 0;
   const int balance =
     has_contacts ? LongestVector(solution) : solid.NumVertices() - 1;
 
@@ -166,9 +157,9 @@ void LeafSearch::RoundSimply(const LeafSolution &solution, Best *best) {
 void LeafSearch::RemoveVertices(bool with_multipliers,
                                 const LeafSolution &start, Best *best) {
   LeafSolution solution = start;
-  uint64_t support = 0;
+  VertexSet support = 0;
   for (int s = 0; s < solid.NumVertices(); s++) {
-    if (solution.c[s] != Vec3{0.0, 0.0, 0.0}) support |= uint64_t{1} << s;
+    if (solution.c[s] != Vec3{0.0, 0.0, 0.0}) support |= SingleVertex(s);
   }
 
   for (;;) {
@@ -194,7 +185,7 @@ void LeafSearch::RemoveVertices(bool with_multipliers,
     if (smallest.has_value()) Consider(smallest.value(), best);
 
     // Remove the vertex that is needed least.
-    if (std::popcount(support) <= 2) return;
+    if (NumVerticesIn(support) <= 2) return;
     std::vector<int> candidates;
     for (int s = 0; s < solid.NumVertices(); s++) {
       if (support >> s & 1) candidates.push_back(s);
@@ -209,10 +200,10 @@ void LeafSearch::RemoveVertices(bool with_multipliers,
     }
 
     LeafSolution next{.margin = MIN_MARGIN};
-    uint64_t next_support = 0;
+    VertexSet next_support = 0;
     for (int s : candidates) {
       if (take_first && next_support != 0) break;
-      const uint64_t without = support & ~(uint64_t{1} << s);
+      const VertexSet without = support & ~SingleVertex(s);
       LeafSolution candidate;
       if (lp.Solve(without, with_multipliers, next.margin, &candidate) &&
           candidate.margin < MAX_MARGIN) {
@@ -253,10 +244,24 @@ LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
     solution = std::move(smaller);
     RoundSimply(solution, &best);
   }
+  // Perhaps the witness was only wrong for the other lists of vertices.
+  if (!best.witness.has_value() && !solid.other_lists.empty()) {
+    lp.UseAllLists();
+    for (double largest : {1e9, 0.5, 0.1}) {
+      lp.SetLargestCoordinate(largest);
+      LeafSolution all;
+      if (!lp.Solve(lp.RelevantVertices(), multipliers, MIN_MARGIN, &all) ||
+          !(all.margin < MAX_MARGIN)) {
+        break;
+      }
+      solution = std::move(all);
+      RoundSimply(solution, &best);
+      if (best.witness.has_value()) break;
+    }
+  }
   // Without contacts, nothing is smaller.
   if (best.witness.has_value() &&
-      ((only_close && HasFewContacts(best.witness.value())) ||
-       best.witness->contacts.empty())) {
+      (only_close || best.witness->contacts.empty())) {
     result.witness = best.witness;
     return result;
   }
@@ -273,13 +278,11 @@ LeafSearch::Result LeafSearch::Close(const Box &new_box, bool only_close) {
     RemoveVertices(multipliers, solution, &small);
   }
   if (small.witness.has_value()) Consider(small.witness.value(), &best);
-  if (best.witness.has_value() && HasFewContacts(best.witness.value())) {
-    result.witness = best.witness;
-  }
+  result.witness = best.witness;
   return result;
 }
 
-void LeafSearch::TryScales(const LeafSolution &solution, uint64_t support,
+void LeafSearch::TryScales(const LeafSolution &solution, VertexSet support,
                            Best *best) {
   const double largest = LargestCoordinate(solution);
   if (largest < 1e-7) return;
@@ -309,7 +312,7 @@ void LeafSearch::TryAllSupports(bool with_multipliers, Best *best) {
   std::vector<bool> works(all + 1, false);
   for (int size = num; size >= 2; size--) {
     for (uint32_t support = 0; support <= all; support++) {
-      if (std::popcount(support) != size) continue;
+      if (NumVerticesIn(support) != size) continue;
       bool possible = support == all;
       for (int s = 0; s < num && !possible; s++) {
         possible = !(support >> s & 1) && works[support | uint32_t{1} << s];
@@ -348,9 +351,9 @@ void LeafSearch::TrySmallSupports(bool with_multipliers, Best *best) {
   for (int size = 2; size <= SMALL_SUPPORT; size++) {
     for (uint32_t subset = 0; subset <= all; subset++) {
       if (std::popcount(subset) != size) continue;
-      uint64_t support = 0;
+      VertexSet support = 0;
       for (int i = 0; i < (int)candidates.size(); i++) {
-        if (subset >> i & 1) support |= uint64_t{1} << candidates[i];
+        if (subset >> i & 1) support |= SingleVertex(candidates[i]);
       }
       LeafSolution small;
       if (lp.Solve(support, with_multipliers, MIN_MARGIN, &small) &&

@@ -18,6 +18,13 @@
 //             variable.
 //   outside   The box has no views of the domain.
 //   handled   The box is in a region of the solid's file.
+//
+// The checker in Lean has limits, which are checked here too: a leaf has at
+// most eight contacts and a solid at most 16 inequalities; the numbers of a
+// region are small; and the numbers of a computation are less than 2^top,
+// where the solid can choose top (see LeastTop). The other limits hold for
+// each tree that can be read: the entries have at most 16 digits, and there are
+// at most 75 splits above a leaf, since the sides are at most 2^15 long.
 
 #include <algorithm>
 #include <array>
@@ -50,7 +57,8 @@ struct Region {
 };
 
 struct Problem {
-  std::vector<Vector> vertices;
+  // Usually one list. A witness must be correct for each of them.
+  std::vector<std::vector<Vector>> lists = {{}};
   std::vector<Region> regions;
   int64_t multiplier_unit = 1;
   // Inequalities |a.u| <= |t| for the rotations of the group, and the improper
@@ -58,7 +66,15 @@ struct Problem {
   // it is the half-turn around its normal.)
   std::vector<std::array<int64_t, 3>> axes;
   std::vector<std::array<int64_t, 4>> improper;
+  // The bounds of the axes: |a.u| <= bound |t|.
+  std::vector<int64_t> bounds;
+  bool support_as_list = false;
   bool symmetric = false;
+  int view_charts = 3;
+  // Only the views with q <= p.
+  bool ordered = false;
+  // Only the views with 0 <= a + b p + c q for these rows.
+  std::vector<std::vector<int64_t>> domain;
   // The views have p, q >= lowest.
   int lowest = -ONE;
   int rotation_charts = 4;
@@ -107,8 +123,15 @@ static Problem ReadProblem(const std::string &filename) {
 
     if (words[0] == "symmetry") {
       CHECK(words.size() == 2);
-      if (words[1] == "none") continue;
+      if (words[1] == "none" || words[1] == "data-all-charts") continue;
       problem.symmetric = true;
+      problem.view_charts = 1;
+      if (words[1] == "data") {
+        problem.lowest = 0;
+        problem.rotation_charts = 1;
+        continue;
+      }
+      problem.ordered = true;
       problem.axes = {{1, 1, 1}};
       problem.improper = {{0, 0, 1, -1}, {0, -1, 0, 1}, {0, 1, -1, 0}};
       if (words[1] == "tetrahedral") {
@@ -132,14 +155,24 @@ static Problem ReadProblem(const std::string &filename) {
       } else {
         CHECK(words[1] == "S3") << line;
       }
+      problem.bounds.assign(problem.axes.size(), 1);
       continue;
     }
 
     std::vector<int64_t> values;
     if (words[0] == "vertex") {
       CHECK(words.size() == 4) << line;
-      problem.vertices.push_back(
+      problem.lists.back().push_back(
           {BigInt(words[1]), BigInt(words[2]), BigInt(words[3])});
+      continue;
+    }
+    if (words[0] == "supports") {
+      CHECK(words.size() == 2 && (words[1] == "list" || words[1] == "mask"));
+      problem.support_as_list = words[1] == "list";
+      continue;
+    }
+    if (words[0] == "list") {
+      problem.lists.emplace_back();
       continue;
     }
     if (words[0] != "region") {
@@ -149,7 +182,14 @@ static Problem ReadProblem(const std::string &filename) {
         values.push_back(value.value());
       }
     }
-    if (words[0] == "multiplier_unit") {
+    if (words[0] == "cell") {
+      CHECK(values.size() == 4 && values[3] > 0) << line;
+      problem.axes.push_back({values[0], values[1], values[2]});
+      problem.bounds.push_back(values[3]);
+    } else if (words[0] == "domain") {
+      CHECK(values.size() == 3) << line;
+      problem.domain.push_back(values);
+    } else if (words[0] == "multiplier_unit") {
       CHECK(values.size() == 1 && values[0] > 0) << line;
       problem.multiplier_unit = values[0];
     } else if (words[0] == "region") {
@@ -167,12 +207,16 @@ static Problem ReadProblem(const std::string &filename) {
 
   // The vertices are a symmetric set if the group is not trivial. It is
   // enough to look at some generators.
+  const std::vector<Vector> &vertices = problem.lists[0];
+  for (const std::vector<Vector> &list : problem.lists) {
+    CHECK(list.size() == vertices.size()) << "The lists have different sizes.";
+  }
   auto Has = [&](const Vector &v) {
-    return std::find(problem.vertices.begin(), problem.vertices.end(), v) !=
-      problem.vertices.end();
+    return std::find(vertices.begin(), vertices.end(), v) != vertices.end();
   };
-  for (const auto &[x, y, z] : problem.vertices) {
-    if (!problem.symmetric) break;
+  for (const auto &[x, y, z] : vertices) {
+    if (!problem.ordered) break;
+    CHECK(problem.lists.size() == 1);
     CHECK(Has({y, x, z}) && Has({x, z, y})) << "Not symmetric.";
     if (problem.lowest == 0) {
       CHECK(Has({x, BigInt(0) - y, BigInt(0) - z})) << "Not tetrahedral.";
@@ -226,16 +270,24 @@ class TreeReader {
         }
         leaf.slope = (int)Number(4);
       }
-      const int num = (int)problem.vertices.size();
-      std::vector<bool> used;
-      int num_contacts = 0;
-      for (int s = 0; s < num; s++) {
-        used.push_back(Number(1) == 1);
-        num_contacts += used.back() ? 1 : 0;
-      }
-      CHECK(num_contacts <= 7) << "Lean accepts only 7 contacts.";
+      const int num = (int)problem.lists[0].size();
       int index_width = 0;
       while ((1 << index_width) < num) index_width++;
+      std::vector<bool> used(num, false);
+      if (problem.support_as_list) {
+        // Increasing indices.
+        const int count = (int)Number(3);
+        for (int k = 0, least = 0; k < count; k++) {
+          const int s = (int)Number(index_width);
+          CHECK(s >= least && s < num) << "Bad vertex.";
+          used[s] = true;
+          least = s + 1;
+        }
+      } else {
+        for (int s = 0; s < num; s++) used[s] = Number(1) == 1;
+      }
+      CHECK(std::count(used.begin(), used.end(), true) <= 7)
+        << "Lean accepts only 7 contacts, and the one with minus the sum.";
       const int last = (int)Number(index_width);
       CHECK(last < num);
       const int width = (int)Number(4) + 1;
@@ -291,13 +343,13 @@ static std::vector<std::pair<int, int>> ViewPolygon(const Problem &problem,
   std::vector<std::pair<int, int>> corners;
   for (int p : {p0, p1}) {
     for (int q : {q0, q1}) {
-      if (!problem.symmetric || q <= p) corners.emplace_back(p, q);
+      if (!problem.ordered || q <= p) corners.emplace_back(p, q);
     }
     // The line p = q crosses the edge.
-    if (problem.symmetric && q0 < p && p < q1) corners.emplace_back(p, p);
+    if (problem.ordered && q0 < p && p < q1) corners.emplace_back(p, p);
   }
   for (int q : {q0, q1}) {
-    if (problem.symmetric && p0 < q && q < p1) corners.emplace_back(q, q);
+    if (problem.ordered && p0 < q && q < p1) corners.emplace_back(q, q);
   }
   return corners;
 }
@@ -410,7 +462,8 @@ static bool CorrectWitness(const Problem &problem,
         if (i < problem.axes.size()) {
           const Vector a = ToBig(problem.axes[i]);
           value = value + BigInt(ONE) * BigInt(ONE) *
-            (weight * DotProduct(a, u) - BigInt::Abs(weight) * t_size);
+            (weight * DotProduct(a, u) -
+             BigInt::Abs(weight) * BigInt(problem.bounds[i]) * t_size);
         } else {
           // Let H be the half-turn around n. Then H R G has a trace that is at
           // most the one of R: the scalar part of the product of the three
@@ -460,17 +513,85 @@ static bool InRegion(const Problem &problem, const Leaf &leaf) {
   return true;
 }
 
-static bool Correct(const Problem &problem,
-                    const std::vector<std::vector<Vector>> &vertices,
-                    const Leaf &leaf) {
+// All views of the box violate the same inequality of the domain.
+static bool OutsideDomain(const Problem &problem, const Leaf &leaf) {
+  for (const std::vector<int64_t> &a : problem.domain) {
+    bool all_outside = true;
+    for (const auto &[p, q] : ViewPolygon(problem, leaf)) {
+      if (a[0] * ONE + a[1] * p + a[2] * q >= 0) all_outside = false;
+    }
+    if (all_outside) return true;
+  }
+  return false;
+}
+
+static void CheckLimits(const Problem &problem) {
+  CHECK(problem.axes.size() + problem.improper.size() <= 16);
+  for (const Region &region : problem.regions) {
+    for (const std::vector<int64_t> &a : region.view) {
+      for (int64_t x : a) CHECK(std::abs(x) <= 1 << 20) << "Large region.";
+    }
+    for (const std::vector<int64_t> &a : region.rot) {
+      CHECK(a[3] >= 0) << "Empty region.";
+    }
+  }
+}
+
+// The least `top` with 2^90 m + 2^83 k unit < 2^top. Here m is the largest
+// coordinate, and k the largest number in an inequality of the cell.
+static int LeastTop(const Problem &problem) {
+  BigInt m(0);
+  for (const std::vector<Vector> &list : problem.lists) {
+    for (const Vector &v : list) {
+      for (const BigInt &x : v) {
+        if (BigInt::Abs(x) > m) m = BigInt::Abs(x);
+      }
+    }
+  }
+  int64_t k = 1;
+  for (size_t i = 0; i < problem.axes.size(); i++) {
+    k = std::max(k, problem.bounds[i]);
+    for (int64_t x : problem.axes[i]) k = std::max(k, std::abs(x));
+  }
+  const BigInt size = BigInt::LeftShift(m, 90) +
+    BigInt::LeftShift(BigInt(k) * BigInt(problem.multiplier_unit), 83);
+  int top = 0;
+  while (BigInt::LeftShift(BigInt(1), top) <= size) top++;
+  return top;
+}
+
+// The coordinates in view chart c: the first one is the largest of the view.
+template<class T>
+static void Shift(int c, T *v) {
+  std::rotate(v->begin(), v->begin() + c, v->begin() + 3);
+}
+
+// The same problem, with the coordinates of a view chart. Only the regions
+// are not changed.
+static Problem InViewChart(const Problem &problem, int c) {
+  Problem shifted = problem;
+  for (std::vector<Vector> &list : shifted.lists) {
+    for (Vector &v : list) Shift(c, &v);
+  }
+  for (auto &a : shifted.axes) Shift(c, &a);
+  for (auto &a : shifted.domain) Shift(c, &a);
+  CHECK(c == 0 || shifted.improper.empty());
+  return shifted;
+}
+
+static bool Correct(const Problem &problem, const Leaf &leaf) {
   switch (leaf.kind) {
   case 5:
   case 6:
-    return CorrectWitness(problem, vertices[leaf.view_chart], leaf);
+    for (const std::vector<Vector> &list : problem.lists) {
+      if (!CorrectWitness(problem, list, leaf)) return false;
+    }
+    return true;
   case 7:
+    if (OutsideDomain(problem, leaf)) return true;
     // The views with p = q in the box are also in the box above the diagonal,
     // or at its right.
-    return problem.symmetric && leaf.box[0].second <= leaf.box[1].first &&
+    return problem.ordered && leaf.box[0].second <= leaf.box[1].first &&
       leaf.box[1].first < ONE;
   case 8:
     return InRegion(problem, leaf);
@@ -485,20 +606,15 @@ int main(int argc, char **argv) {
     << "Usage: ./verify.exe solids/NAME.txt CERTIFICATE [THREADS]";
   const Problem problem = ReadProblem(argv[1]);
   const int threads = argc > 3 ? atoi(argv[3]) : 8;
+  CheckLimits(problem);
 
-  // If the largest coordinate of the view isn't the first one, the
-  // coordinates are shifted.
-  const int num_view_charts = problem.symmetric ? 1 : 3;
-  std::vector<std::vector<Vector>> vertices(num_view_charts);
-  for (int chart = 0; chart < num_view_charts; chart++) {
-    for (const Vector &v : problem.vertices) {
-      vertices[chart].push_back(
-          {v[chart], v[(chart + 1) % 3], v[(chart + 2) % 3]});
-    }
+  std::vector<Problem> charts;
+  for (int c = 0; c < problem.view_charts; c++) {
+    charts.push_back(InViewChart(problem, c));
   }
 
   std::set<std::pair<int, int>> missing;
-  for (int v = 0; v < num_view_charts; v++) {
+  for (int v = 0; v < problem.view_charts; v++) {
     for (int r = 0; r < problem.rotation_charts; r++) missing.emplace(v, r);
   }
 
@@ -518,11 +634,12 @@ int main(int argc, char **argv) {
     reader.Read(root);
     CHECK(reader.AtEnd()) << "There are digits after the tree.";
   }
+  Print("The checker in Lean needs top >= {}\n", LeastTop(problem));
   CHECK(missing.empty()) << missing.size() << " root boxes are missing.";
 
   std::vector<char> correct(leaves.size(), 0);
   ParallelComp(leaves.size(), [&](int64_t i) {
-    correct[i] = Correct(problem, vertices, leaves[i]) ? 1 : 0;
+    correct[i] = Correct(charts[leaves[i].view_chart], leaves[i]) ? 1 : 0;
   }, threads);
 
   std::array<int64_t, 9> kinds = {};

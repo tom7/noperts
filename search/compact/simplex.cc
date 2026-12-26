@@ -33,7 +33,7 @@ static inline void AddMultiple(double f, const double *__restrict x,
   for (int i = 0; i < n; i++) y[i] += f * x[i];
 }
 
-bool Simplex::Enter(std::span<const double> column, double cost) {
+int Simplex::Enter(std::span<const double> column, double cost) {
   double *dir = direction.data();
   std::fill(direction.begin(), direction.end(), 0.0);
   dir[rows + OPTIMALITY] = cost;
@@ -58,7 +58,7 @@ bool Simplex::Enter(std::span<const double> column, double cost) {
       }
     }
   }
-  if (leaving < 0) return false;
+  if (leaving < 0) return -1;
 
   const double pivot = dir[leaving];
   dir[leaving] = 0.0;
@@ -70,5 +70,5 @@ bool Simplex::Enter(std::span<const double> column, double cost) {
       col[leaving] = f;
     }
   }
-  return true;
+  return leaving;
 }

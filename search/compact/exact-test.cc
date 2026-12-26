@@ -17,16 +17,18 @@
 
 using int128 = __int128;
 
-// The sizes of the numbers, for 64 vertices with coordinates up to 2^20:
+// The sizes of the numbers, for 8 contacts and coordinates up to 2^28:
 //   n                  2^14
-//   c_s                2^15, and 2^21 for the one that is minus the sum
-//   n x c_s            2^30                           2^36
-//   (n x c_s).v        2^52                           2^58
+//   c_s                2^15, and 2^18 for the one that is minus the sum
+//   n x c_s            2^30                           2^33
+//   (n x c_s).v        2^60                           2^63 (3 products, each
+//                                                     less than 7/8 of 2^61)
 //   sums over s        2^64  (so these need int128)
 //   |Q|^2 sum          2^94, with all terms of f less than 2^97
 //   times 2 UNIT       2^112
 // There are at most 16 multipliers, up to 2^15. What they add is less than
-// 2^87 for the unit 1, so less than 2^107 for units up to 2^20.
+// 2^87 for the unit 1 and inequalities with small numbers, so less than 2^122
+// for units up to 2^28 and numbers up to 2^7.
 static constexpr int64_t MAX_CONTACT = 1 << 15;
 static constexpr int64_t MAX_MULTIPLIER = 1 << 15;
 
@@ -37,11 +39,16 @@ static void CheckRanges(const Solid &solid, const Witness &witness) {
   CHECK(solid.multiplier_unit > 0 &&
         solid.multiplier_unit <= MAX_COORDINATE);
   CHECK(solid.NumMultipliers() <= 16);
-  for (const Int3 &v : solid.vertices) {
-    for (int64_t x : v) CHECK(std::abs(x) <= MAX_COORDINATE);
-  }
+  auto CheckList = [&](const std::vector<Int3> &list) {
+    CHECK(list.size() == solid.vertices.size());
+    for (const Int3 &v : list) {
+      for (int64_t x : v) CHECK(std::abs(x) <= MAX_COORDINATE);
+    }
+  };
+  CheckList(solid.vertices);
+  for (const std::vector<Int3> &list : solid.other_lists) CheckList(list);
 
-  CHECK(witness.contacts.size() < (size_t)MAX_VERTICES);
+  CHECK(witness.contacts.size() <= (size_t)MAX_STORED_CONTACTS);
   CHECK(witness.balance >= 0 && witness.balance < solid.NumVertices());
   for (const Contact &contact : witness.contacts) {
     CHECK(contact.vertex >= 0 && contact.vertex < solid.NumVertices());
@@ -112,10 +119,10 @@ class CellTerms {
     if (witness.multipliers.empty()) return;
 
     size_t next = 0;
-    for (const Int3 &a : solid.cell_axes) {
+    for (size_t k = 0; k < solid.cell_axes.size(); k++) {
       const int64_t v = witness.multipliers[next++];
-      axis = Add(axis, Scale(a, v));
-      axis_weight += std::abs(v);
+      axis = Add(axis, Scale(solid.cell_axes[k], v));
+      axis_weight += std::abs(v) * solid.cell_bounds[k];
     }
     int64_t scalar = 0;
     Int3 vector = {0, 0, 0};
@@ -170,11 +177,12 @@ static Form<Number, Coordinate> MakeForm(
   return form;
 }
 
-static bool ExcludesSmall(const Solid &solid, const Box &box,
+static bool ExcludesSmall(const Solid &solid,
+                          const std::vector<Int3> &vertices, const Box &box,
                           const Witness &witness) {
   for (const auto &[p, q] : ViewCorners(solid, box)) {
     const Int3 n = {UNIT, p, q};
-    const Form form = MakeForm<int128>(solid.vertices, witness, n);
+    const Form form = MakeForm<int128>(vertices, witness, n);
     for (int i = 0; i < 3; i++) {
       if (i != box.chart - 1 && form.SquareCoefficient(i) > 0) return false;
     }
@@ -249,9 +257,15 @@ static bool ExcludesLarge(const Solid &solid, const Box &box,
 
 bool Excludes(const Solid &solid, const Box &box, const Witness &witness) {
   CheckRanges(solid, witness);
-  if (solid.exact_vertices.empty()) return ExcludesSmall(solid, box, witness);
+  if (solid.exact_vertices.empty()) {
+    if (!ExcludesSmall(solid, solid.vertices, box, witness)) return false;
+    for (const std::vector<Int3> &list : solid.other_lists) {
+      if (!ExcludesSmall(solid, list, box, witness)) return false;
+    }
+    return true;
+  }
 
-  CHECK(witness.multipliers.empty());
+  CHECK(witness.multipliers.empty() && solid.other_lists.empty());
   switch (ExcludesRounded(solid, box, witness)) {
   case Verdict::NO: return false;
   case Verdict::YES: return true;

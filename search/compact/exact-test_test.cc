@@ -102,7 +102,7 @@ static void TestLargeNumbers() {
     }
     Witness witness{.balance = 0};
     // Mostly the same vector, so that the sums are large.
-    for (int s = 1; s < MAX_VERTICES; s++) {
+    for (int s = 1; s <= MAX_STORED_CONTACTS; s++) {
       const int64_t sign = RandTo(&rc, 8) == 0 ? -1 : 1;
       witness.contacts.push_back(
           {s, {sign * 32767, -sign * 32767, sign * 32767}});
@@ -163,6 +163,7 @@ static void TestLargeLeaves() {
 static void TestExactVertices() {
   Solid solid = Septopert();
   solid.cell_axes.clear();
+  solid.cell_bounds.clear();
   solid.cell_reflections.clear();
   Solid large = solid;
   const BigInt factor = BigInt::Pow(BigInt(10), 100);

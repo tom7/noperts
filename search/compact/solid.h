@@ -2,9 +2,15 @@
 //
 // A solid is a text file (solids/*.txt). Each line is a keyword and integers:
 //
-//   symmetry S3           or "none", or "tetrahedral"
+//   symmetry S3           or "none", or "tetrahedral", or "data": then there
+//                         is one view chart and one chart of the quaternion,
+//                         and the next two keywords describe the group
+//   cell A B C K          |(A, B, C) . u| <= K |t|
+//   domain A B C          0 <= A n0 + B n1 + C n2 for the views n
+//   supports list         see below; "mask" if this line is absent
 //   multiplier_unit K     see below; 1 if this line is absent
 //   vertex X Y Z          of any size
+//   list                  the vertices that follow are another list, see below
 //   region NAME           a set of poses that is handled elsewhere;
 //   view A B C              0 <= A + B p + C q
 //   rot A0 A1 A2 B          |A0 w0 + A1 w1 + A2 w2| <= B
@@ -16,6 +22,7 @@
 #define _COMPACT_SOLID_H
 
 #include <array>
+#include <bit>
 #include <cstdint>
 #include <string>
 #include <string_view>
@@ -27,8 +34,19 @@
 // The coordinates of boxes are integers over UNIT.
 inline constexpr int UNIT = 1 << 14;
 
-inline constexpr int MAX_VERTICES = 64;
-inline constexpr int64_t MAX_COORDINATE = 1 << 20;
+inline constexpr int MAX_VERTICES = 96;
+
+// Bit masks for vertices.
+using VertexSet = unsigned __int128;
+inline constexpr VertexSet SingleVertex(int s) { return VertexSet{1} << s; }
+inline constexpr bool HasVertex(VertexSet set, int s) { return set >> s & 1; }
+inline constexpr int NumVerticesIn(VertexSet set) {
+  return std::popcount((uint64_t)set) + std::popcount((uint64_t)(set >> 64));
+}
+// If the coordinates in a file are larger, there are exact_vertices, and the
+// rounded vertices have coordinates up to ROUNDED_COORDINATE.
+inline constexpr int64_t MAX_COORDINATE = 1 << 28;
+inline constexpr int64_t ROUNDED_COORDINATE = 1 << 20;
 
 using BigInt3 = std::array<BigInt, 3>;
 
@@ -46,26 +64,43 @@ struct Solid {
   // above are the nearest integers for a smaller copy of the solid.
   std::vector<BigInt3> exact_vertices;
 
+  // With several lists of vertices, a witness must pass the test for each of
+  // them. Then it also excludes the poses for all solids whose list is a
+  // convex combination: the form of the test is concave in the vertices. This
+  // is for solids with irrational vertices. The lists are close together, and
+  // the first one (`vertices`) is used where only one is needed. The
+  // symmetries are those of the true solid.
+  std::vector<std::vector<Int3>> other_lists;
+
   // An integer multiplier in a certificate stands for so many units. With large
   // coordinates the multipliers wouldn't fit the format otherwise. It should be
   // about 1/7 of the largest coordinate.
   int64_t multiplier_unit = 1;
 
+  // How a certificate stores the vertices of a witness: as a mask with a digit
+  // for each vertex of the solid, or their number and then their indices, in
+  // increasing order. The mask is shorter if there are at most 14 vertices.
+  bool support_as_list = false;
+
   // With symmetries, one only has to exclude the poses in a cell, those
   // whose rotation has the largest trace among the equivalent ones:
-  //   |a . u| <= |t|                                for a in cell_axes,
+  //   |a . u| <= b |t|              for a in cell_axes, b in cell_bounds,
   //   |t (n.m) + u.(m0 n + m x n)| <= sqrt(2) |n| |t|
   //                                        for (m0, m) in cell_reflections.
   // The first ones are for the rotations of the group. An improper symmetry is
   // minus the rotation with the quaternion (m0, m), where m0^2 + |m|^2 = 2;
   // for a mirror with the normal m this is a half-turn, and m0 = 0.
   std::vector<Int3> cell_axes;
+  std::vector<int64_t> cell_bounds;
   std::vector<std::array<int64_t, 4>> cell_reflections;
 
   // The views are the (1, p, q) with p and q in [view_min, 1]. If they are
   // ordered, only q <= p.
   int view_min = -1;
   bool ordered_views = false;
+  // Or they are in the polygon 0 <= A + B p + C q for all these rows.
+  // (With several view charts, the rows are shifted like the vertices.)
+  std::vector<Int3> view_domain;
   // Without symmetries the largest coordinate of the view can also be the
   // second or third: then there are three view charts (see ViewChart).
   int num_view_charts = 3;

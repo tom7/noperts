@@ -19,6 +19,9 @@
 // tried first, with a bound for the error. Only if that doesn't decide it, the
 // test is done with big integers.
 //
+// If there are several lists of vertices, this is tested for each of them, with
+// the same witness.
+//
 // In a symmetric solid, nonnegative multiples of the inequalities of the cell
 // can be added to f, because only the poses in the cell matter. (A multiplier
 // stands for Solid::multiplier_unit units.)
