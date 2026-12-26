@@ -18,6 +18,13 @@
 //             variable.
 //   outside   The box has no views of the domain.
 //   handled   The box is in a region of the solid's file.
+//
+// The checker in Lean has limits, which are checked here too: a leaf has at
+// most eight contacts and a solid at most 16 inequalities; the numbers of a
+// region are small; and the numbers of a computation are less than 2^top,
+// where the solid can choose top (see LeastTop). The other limits hold for
+// each tree that can be read: the entries have at most 16 digits, and there are
+// at most 75 splits above a leaf, since the sides are at most 2^15 long.
 
 #include <algorithm>
 #include <array>
@@ -516,6 +523,41 @@ static bool OutsideDomain(const Problem &problem, const Leaf &leaf) {
   return false;
 }
 
+static void CheckLimits(const Problem &problem) {
+  CHECK(problem.axes.size() + problem.improper.size() <= 16);
+  for (const Region &region : problem.regions) {
+    for (const std::vector<int64_t> &a : region.view) {
+      for (int64_t x : a) CHECK(std::abs(x) <= 1 << 20) << "Large region.";
+    }
+    for (const std::vector<int64_t> &a : region.rot) {
+      CHECK(a[3] >= 0) << "Empty region.";
+    }
+  }
+}
+
+// The least `top` with 2^90 m + 2^83 k unit < 2^top. Here m is the largest
+// coordinate, and k the largest number in an inequality of the cell.
+static int LeastTop(const Problem &problem) {
+  BigInt m(0);
+  for (const std::vector<Vector> &list : problem.lists) {
+    for (const Vector &v : list) {
+      for (const BigInt &x : v) {
+        if (BigInt::Abs(x) > m) m = BigInt::Abs(x);
+      }
+    }
+  }
+  int64_t k = 1;
+  for (size_t i = 0; i < problem.axes.size(); i++) {
+    k = std::max(k, problem.bounds[i]);
+    for (int64_t x : problem.axes[i]) k = std::max(k, std::abs(x));
+  }
+  const BigInt size = BigInt::LeftShift(m, 90) +
+    BigInt::LeftShift(BigInt(k) * BigInt(problem.multiplier_unit), 83);
+  int top = 0;
+  while (BigInt::LeftShift(BigInt(1), top) <= size) top++;
+  return top;
+}
+
 static bool Correct(const Problem &problem,
                     const std::vector<std::vector<std::vector<Vector>>> &lists,
                     const Leaf &leaf) {
@@ -545,6 +587,7 @@ int main(int argc, char **argv) {
     << "Usage: ./verify.exe solids/NAME.txt CERTIFICATE [THREADS]";
   const Problem problem = ReadProblem(argv[1]);
   const int threads = argc > 3 ? atoi(argv[3]) : 8;
+  CheckLimits(problem);
 
   // If the largest coordinate of the view isn't the first one, the
   // coordinates are shifted.
@@ -581,6 +624,7 @@ int main(int argc, char **argv) {
     reader.Read(root);
     CHECK(reader.AtEnd()) << "There are digits after the tree.";
   }
+  Print("The checker in Lean needs top >= {}\n", LeastTop(problem));
   CHECK(missing.empty()) << missing.size() << " root boxes are missing.";
 
   std::vector<char> correct(leaves.size(), 0);
