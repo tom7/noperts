@@ -16,7 +16,7 @@ integer witnesses and then check them exactly.
   neighbourhoods. They aren't part of the proof.
 
 Build: `g++ -std=gnu++20 -O3 -march=native far.cc -o far -lgmpxx -lgmp -lpthread`, and the same for `local.cc`.
-Run: `./far -d 32 -lev 1 -bits -o far.txt` (3 minutes) and `./runloc.sh` (seconds).
+Run: `./far -d 32 -lev 2 -bits -o far.txt` (about 10 minutes) and `./runloc.sh` (seconds).
 
 The idea of certifying whole boxes of poses with balanced witnesses comes from David Renshaw's NopertsRoundup; the leaf, the charts and the
 code here are new.
