@@ -20,8 +20,19 @@ static constexpr double SIZE = 7.0;
 // Only for solids with more vertices it pays to look for the relevant ones.
 static constexpr int FEW_VERTICES = 8;
 
-static constexpr int MAX_ITERATIONS = 3000;
+static constexpr int MAX_ITERATIONS = 8000;
 static constexpr double MIN_REDUCED_COST = -1e-10;
+
+// Typically there are a few hundred iterations. If a face of a solid is
+// parallel to the view, there can be thousands, most of them with little
+// progress. The point doesn't have to be optimal, so they end earlier.
+static double Tolerance(int iteration) {
+  if (iteration < 1000) return MIN_REDUCED_COST;
+  if (iteration < 2000) return -1e-5;
+  if (iteration < 3000) return -1e-4;
+  return -1e-3;
+}
+
 // The right-hand sides are 0 except for one, which would allow cycles. So
 // they are replaced by small numbers without obvious relations.
 // If this fails, try again with larger ones.
@@ -425,7 +436,9 @@ LeafLP::Outcome LeafLP::RunSimplex(double give_up) {
     }
 
     const Column entering = FindColumn(phase);
-    if (entering.reduced_cost < MIN_REDUCED_COST) {
+    const double tolerance = phase == Simplex::OPTIMALITY ?
+      Tolerance(iteration) : MIN_REDUCED_COST;
+    if (entering.reduced_cost < tolerance) {
       const double cost = MakeColumn(entering);
       if (!simplex.Enter(column, cost)) return FAILED;
       continue;
