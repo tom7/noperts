@@ -1,5 +1,9 @@
 # The snub cube
 
+> **Note:** Parts of this page describe the first proof, which has been replaced
+> by a kernel-checked one in [`proof/CompactSnubCube/Final.lean`](proof/CompactSnubCube/Final.lean).
+> See [BUILDING.md](BUILDING.md) for how to check it.
+
 The snub cube is the Archimedean solid with 38 faces (6 squares and 32
 triangles), 60 edges and 24 vertices. It is a Nopert. This page gives the
 exact statement, what Lean checked and how, and how to verify the result.

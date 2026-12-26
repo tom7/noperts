@@ -1,5 +1,9 @@
 # The deltoidal hexecontahedron
 
+> **Note:** Parts of this page describe the first proof, which has been replaced
+> by a kernel-checked one in [`proof/CompactDeltoidalHexecontahedron/Final.lean`](proof/CompactDeltoidalHexecontahedron/Final.lean).
+> See [BUILDING.md](BUILDING.md) for how to check it.
+
 The deltoidal hexecontahedron (DH) is the Catalan solid with 60 kite-shaped
 faces and 62 vertices, the dual of the rhombicosidodecahedron. It is not
 Rupert. This page gives the exact statement, what Lean checked and how, and

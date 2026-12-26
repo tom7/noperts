@@ -1,5 +1,9 @@
 # The snub dodecahedron
 
+> **Note:** Parts of this page describe the first proof, which has been replaced
+> by a kernel-checked one in [`proof/CompactSnubDodecahedron/Final.lean`](proof/CompactSnubDodecahedron/Final.lean).
+> See [BUILDING.md](BUILDING.md) for how to check it.
+
 The snub dodecahedron is the Archimedean solid with 92 faces (12 pentagons
 and 80 triangles), 150 edges and 60 vertices. It is not Rupert. This page
 gives the exact statement, what Lean checked and how, and how to verify the

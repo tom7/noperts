@@ -1,6 +1,10 @@
 # Septopert Classic
 Tom 7, 10 Oct 2026
 
+> **Note:** Parts of this page describe the first proof, which has been replaced
+> by a kernel-checked one in [`proof/CompactSeptopertClassic/Final.lean`](proof/CompactSeptopertClassic/Final.lean).
+> See [BUILDING.md](BUILDING.md) for how to check it.
+
 > [!NOTE]
 > **Septopert Classic** is the first 7-vertex nopert we found, the
 > holotype for which the Septopert family is named. The canonical
