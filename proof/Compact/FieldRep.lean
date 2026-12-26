@@ -1,6 +1,6 @@
 module
 
-public import Compact.LocalRep
+public import Compact.PolyRep
 public import Compact.FieldCheck
 public import Compact.Defs
 

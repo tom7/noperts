@@ -2,8 +2,8 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Degrees
 public import Mathlib.Tactic
-public import Compact.Lanes
-public import Compact.LocalCheck
+public import Compact.Digits
+public import Compact.PolyEval
 
 @[expose] public section
 
@@ -20,10 +20,12 @@ open MvPolynomial Compact.Kernel
 
 set_option exponentiation.threshold 100000
 
+/-- A polynomial in five variables. -/
 abbrev P5 := MvPolynomial (Fin 5) ℤ
 
 /-! ### The sum of the absolute values of the coefficients -/
 
+/-- The sum of the absolute values of the coefficients. -/
 noncomputable def nrm (p : P5) : ℕ := ∑ m ∈ p.support, (p.coeff m).natAbs
 
 theorem nrm_eq {p : P5} {S : Finset (Fin 5 →₀ ℕ)} (h : p.support ⊆ S) : nrm p = ∑ m ∈ S, (p.coeff m).natAbs :=

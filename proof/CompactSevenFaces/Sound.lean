@@ -1,6 +1,6 @@
 module
 
-public import Compact.LocalLeaf
+public import Compact.PolyBox
 public import CompactSevenFaces.Check
 
 @[expose] public section

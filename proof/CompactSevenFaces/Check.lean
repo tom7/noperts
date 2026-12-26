@@ -1,7 +1,6 @@
 module
 
-public import Compact.LocalRep
-public import Compact.LocalPack
+public import Compact.PolyEval
 public import MinimalityExtra.ThreefoldHexagon
 
 @[expose] public section
@@ -18,7 +17,7 @@ strict inequalities (`Free`): the view is on the right side of each face, and at
 **Leaves.** The parameters are in a box, and the nine numbers are linear functions of the parameters. So each inequality says that a polynomial is
 positive on the box. The polynomials are not written out: they come from the formulas in `ThreefoldBoxes.lean`, applied to expressions (`Expr`) in place of numbers.
 
-**Kernel arithmetic.** As in `Compact/LocalCheck.lean`: the Bernstein coefficients of a polynomial on the box are the digits of one large integer. The expressions
+**Kernel arithmetic.** As in `Compact/PolyEval.lean`: the Bernstein coefficients of a polynomial on the box are the digits of one large integer. The expressions
 and their degrees do not depend on the leaf, so the kernel works them out only once; only `Expr.ev` is computed for each leaf.
 -/
 

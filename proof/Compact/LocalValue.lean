@@ -1,6 +1,7 @@
 module
 
-public import Compact.LocalRep
+public import Compact.LocalCheck
+public import Compact.PolyRep
 public import Compact.Leaf
 public import Compact.Symmetry
 

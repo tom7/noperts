@@ -14,7 +14,7 @@ true solid helps, and the inequalities have no room. So the charts of this file 
 than the one of `Local.Chart`, which is for integer solids: **no pose of the chart is a passage**. A fit with contact is possible.
 
 **Numbers.** `ℤ[θ]` has the elements `a + b θ + c θ²`, where `θ³ = r₀ + r₁ θ + r₂ θ²`. For `θ` of degree 2 there is such an equation too. The integers `a`, `b`, `c` are values of
-polynomials at large integers, as in `LocalCheck.lean`; a `Num` has them and a bound `m`, so the checker computes the bounds for the digits itself. An element is not negative if
+polynomials at large integers, as in `PolyEval.lean`; a `Num` has them and a bound `m`, so the checker computes the bounds for the digits itself. An element is not negative if
 `w₀ a + w₁ b + w₂ c ≥ 0` for some vectors `w`, the corners, which have `(1, θ, θ²)` between them.
 
 **Leaves.** The contacts are as in `LocalCheck.lean`, but a vector is `c₀ b₀ + c₁ b₁ + c₂ b₂` for a basis in the field. With `h = n × c`, the conditions on the box are

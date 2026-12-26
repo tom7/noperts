@@ -1,6 +1,6 @@
 module
 
-public import Compact.LocalPoly
+public import Compact.PolyDigits
 
 @[expose] public section
 
@@ -46,9 +46,6 @@ theorem Deg.le_iff {d e : Deg} (h : d.le e = true) (i : Fin 5) : d.at i ≤ e.at
 
 theorem Deg.add_sub {d e : Deg} (h : d.le e = true) : d.add (e.sub d) = e :=
   Deg.ext' fun i => by rw [Deg.at_add, Deg.at_sub]; exact Nat.add_sub_cancel' (Deg.le_iff h i)
-
-/-- The degree `k` in variable `i`. -/
-def Deg.u (i k : ℕ) : Deg := V5.put ⟨0, 0, 0, 0, 0⟩ i k
 
 theorem Deg.u_add (i j k : ℕ) : (Deg.u i j).add (Deg.u i k) = Deg.u i (j + k) := by
   unfold Deg.u V5.put; split <;> rfl

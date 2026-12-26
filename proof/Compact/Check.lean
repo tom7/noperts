@@ -1,6 +1,7 @@
 module
 
 public import Compact.Region
+public import Compact.Digits
 
 @[expose] public section
 
@@ -71,11 +72,6 @@ def Box.hi (b : Box) (i : Nat) : Box :=
 namespace Kernel
 
 /-! ## Constants -/
-
-/-- The number with the digits `f 0`, …, `f (n - 1)` in the base `2 ^ b`, the lowest first. -/
-def pk (b : Nat) : Nat → (Nat → Nat) → Nat
-  | 0, _ => 0
-  | .succ n, f => Nat.add (Nat.mul (Nat.pow 2 b) (pk b n fun i => f (Nat.succ i))) (f 0)
 
 /-- The size of the digits: the base is `2 ^ (top + 1)`, so `2 ^ top` is the leading binary digit. A solid with large coordinates needs a large base (`Solid.top`). -/
 class Lane where

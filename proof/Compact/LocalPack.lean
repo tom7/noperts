@@ -15,9 +15,6 @@ namespace Compact.Local
 
 variable {α : Type}
 
-/-- `w` binary digits, for a number with sign. -/
-def num (w D : Nat) : Int := Int.sub (Int.ofNat (Nat.mod D (Nat.pow 2 w))) (Int.ofNat (Nat.pow 2 (Nat.sub w 1)))
-
 /-- `n` contacts with numbers of `w` digits, for a solid with at most `M` vertices; `s0`, `s1`, `s2` is the sum of those before. -/
 def rdContacts (M w : Nat) : Nat → Nat → Int → Int → Int → (List Contact → Nat → α) → α
   | 0, D, _, _, _, k => k [] D
