@@ -64,6 +64,7 @@ theorem Between3.map {V : List (ℝ × ℝ × ℝ)} {x y z : ℝ} (h : Between3 
 /-- The poses near the view `b₁` with a small rotation, for the quaternion `h + a₁ e₁ + a₂ e₂ + a₃ e₃`: `|W₁|, |W₂| ≤ S N`, `|a₂|, |a₃| ≤ 3 / 2 S` and `|a₁| ≤ 12 S²`, where `S = 5 / 256`. -/
 structure InCap (N W1 W2 h a1 a2 a3 : ℝ) : Prop where
   N_pos : 0 < N
+  h_pos : 0 < h
   W1_le : 256 * |W1| ≤ 5 * N
   W2_le : 256 * |W2| ≤ 5 * N
   a1_le : 16384 * |a1| ≤ 75 * h
@@ -124,6 +125,7 @@ theorem capTest_sound (ht : capTest V U h = true) (hh : 0 < h.val) (hV : Between
   have q6 := hU.of_val (15 * h.val) 0 0 512 fun v hv => by have := (val_within (h2 v hv).2.2).2; simp at this; linarith
   constructor
   · linarith
+  · exact hh
   · rcases abs_cases W1 with ⟨e, -⟩ | ⟨e, -⟩ <;> rw [e] <;> linarith
   · rcases abs_cases W2 with ⟨e, -⟩ | ⟨e, -⟩ <;> rw [e] <;> linarith
   · rcases abs_cases a1 with ⟨e, -⟩ | ⟨e, -⟩ <;> rw [e] <;> linarith

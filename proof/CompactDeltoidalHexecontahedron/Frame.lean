@@ -278,6 +278,15 @@ theorem Frame.chart_noPassage {f : Frame} {regs : List (List (List FTerm))} {mir
   · rw [hn, hq, hu]
     exact passage_scale (mul_ne_zero hk hv') (mul_ne_zero hk' hr') hp
 
+/-- The same, with names for the values of the lists. -/
+theorem Frame.chart_use {f : Frame} {regs : List (List (List FTerm))} {mir : Option Field.Pt} {dv : Deg} (h : (f.chart v0 r0 w1 w2 a1 a2 a3 S regs mir dv).Ok lo hi) (x : V5 ℝ)
+    (hf : 0 < f.kn ∧ 0 < f.ku) (hv : 0 < v0) (hr : 0 < r0) (hx : In S.den lo hi x) (h0 : lo.x0 < S.den.x0 * x.x0) (hs : 0 < x.x0) {W1 W2 b1 b2 b3 : ℝ}
+    (e : sumR w1 x / v0 = W1 ∧ sumR w2 x / v0 = W2 ∧ sumR a1 x / r0 = b1 ∧ sumR a2 x / r0 = b2 ∧ sumR a3 x / r0 = b3)
+    (hcell : ∀ m ∈ mir, 0 ≤ mon x dv ∧ 0 ≤ gR (Pt.val φ m) (f.view 1 W1 W2) 1 (f.rot b1 b2 b3)) :
+    (∃ R ∈ regs, ∀ p ∈ R, 0 ≤ evR φ x p) ∨ f.NoPassage 1 W1 W2 1 b1 b2 b3 := by
+  obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := e
+  exact Frame.chart_noPassage h hf hv hr hx h0 hs hcell
+
 theorem Tube.chart_noPassage (h : (Tube.chart v0 r0 w1 w2 a1 a2 a3 S).Ok lo hi) (hv : 0 < v0) (hr : 0 < r0) (hx : In S.den lo hi x) (h0 : lo.x0 < S.den.x0 * x.x0) (hs : 0 < x.x0)
     {W1 W2 d1 d2 d3 : ℝ} (e1 : sumR w1 x / v0 = W1) (e2 : sumR w2 x / v0 = W2) (e3 : sumR a1 x / r0 = d1) (e4 : sumR a2 x / r0 = d2) (e5 : sumR a3 x / r0 = d3) :
     tie.NoPassage 1 W1 W2 (1 - E2 * (W2 * d2) - E3 * (W1 * d3)) (d1 + k1 * (W1 * d2 - W2 * d3)) (d2 + W2 - k2 * (W1 * d1)) (d3 + W1 + k3 * (W2 * d1)) := by

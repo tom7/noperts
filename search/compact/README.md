@@ -40,7 +40,7 @@ the solid's file; a `row` line lets the rotations of the region depend on the vi
 a leaf. A leaf excludes also the fits with contact, except for the identity.
 
 A region is a set of poses with linear inequalities, or a `cap` or `tube` around a view for which two pairs of edges are pinned (`golden-region.h`, only for solids with coordinates
-in Z[phi]). Its definition is in `solid.h`.
+in Z[phi]). Its definition is in `solid.h`. For Lean, each box in a cap or tube is a region of its own (`tiles` in `Solid.lean`), and Lean tests again that it is in the cap or tube.
 
 * `chart-main.cc` The main program (`./charts.exe`). `chart-search.h` finds the tree of a chart by rollout, like `rollout.h`.
 * `chart-leaf.h` finds a witness for a box, and makes it smaller. `max-margin.h` is its linear program. The solution is made exact over the rationals, since many of the

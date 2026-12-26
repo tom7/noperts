@@ -24,7 +24,7 @@ The mirrors that fix the view are symmetries of the solid, and the regions are s
 
 namespace CompactDeltoidalHexecontahedron
 
-open Compact Compact.Field
+open Compact Compact.Field Compact.Local
 open scoped Matrix
 
 local notation "φ" => Compact.golden
@@ -59,6 +59,40 @@ theorem mirror_tie {N W1 W2 h a1 a2 a3 : ℝ} (H : tie.NoPassage N W1 (-W2) h (-
     · linear_combination (5 / 4 * a1 + a3) * s
     · linear_combination (1 / 2 * a1 - 1 / 2 * a2 + 1 / 2 * a3) * s
   rwa [e1, e2] at hp)
+
+/-! ### The region in a chart -/
+
+/-- The value of a list in a chart. -/
+macro "chart_val" : tactic => `(tactic|
+  (simp only [Mono.val, sumR, mon, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]; push_cast; ring))
+
+/-- The first coordinate of a point isn't 0. -/
+macro "chart_pos" : tactic => `(tactic| (show ((0 : ℤ) : ℝ) < ((_ : ℕ) : ℝ) * _; push_cast; linarith))
+
+/-- The polynomials of `tubeRegion` say that the pose is in the tube. -/
+theorem inTube_of_region {v0 r0 : ℕ} {w1 w2 l1 l2 l3 : List Mono} {x : V5 ℝ} (H : ∀ p ∈ tubeRegion v0 r0 w1 w2 l1 l2 l3, 0 ≤ evR φ x p) (hv : 0 < v0) (hr : 0 < r0) {W1 W2 a1 a2 a3 : ℝ}
+    (e : sumR w1 x / v0 = W1 ∧ sumR w2 x / v0 = W2 ∧ sumR l1 x / r0 = a1 ∧ sumR l2 x / r0 = a2 ∧ sumR l3 x / r0 = a3) (h0 : 0 < W1) (h1 : 64 * W1 ≤ 5) (h2 : 0 ≤ W2)
+    (hD : 0 < 1 + E2 * (W2 * a2) + E3 * (W1 * a3)) : InTube 1 W1 W2 1 a1 a2 a3 := by
+  have hv' : (0 : ℝ) < v0 := by exact_mod_cast hv
+  have hr' : (0 : ℝ) < r0 := by exact_mod_cast hr
+  obtain ⟨e1, e2, e3, e4, e5⟩ := e
+  rw [div_eq_iff hv'.ne'] at e1 e2
+  rw [div_eq_iff hr'.ne'] at e3 e4 e5
+  simp only [tubeRegion, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, evR_append, evR_scale, evR_mulF, sumR_mul, sumR_int, Elt.val, e1, e2, e3, e4, e5] at H
+  push_cast at H
+  obtain ⟨p0, p1, p2, p3, p4, p5, p6⟩ := H
+  have c : 0 < 11 * (v0 : ℝ) ^ 3 * r0 := by positivity
+  have c' : 0 < (v0 : ℝ) ^ 2 * r0 := by positivity
+  refine ⟨one_pos, h0, by linarith, ?_, by simpa using hD, ?_, ?_, ?_⟩
+  · rw [abs_of_nonneg h2]
+    refine le_of_mul_le_mul_left ?_ hv'
+    linarith
+  · rw [one_pow, mul_one, abs_le]
+    constructor <;> refine le_of_mul_le_mul_left ?_ c <;> simp only [k1, E2, E3] at * <;> linarith
+  · rw [mul_one, ← le_div_iff₀' (by norm_num), abs_le]
+    constructor <;> refine le_of_mul_le_mul_left ?_ c' <;> simp only [k2, E2, E3] at * <;> linarith
+  · rw [mul_one, ← le_div_iff₀' (by norm_num), abs_le]
+    constructor <;> refine le_of_mul_le_mul_left ?_ c' <;> simp only [k3, E2, E3] at * <;> linarith
 
 end CompactDeltoidalHexecontahedron
 
