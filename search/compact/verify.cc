@@ -50,9 +50,8 @@ struct Region {
 };
 
 struct Problem {
-  std::vector<std::array<int64_t, 3>> vertices;
+  std::vector<Vector> vertices;
   std::vector<Region> regions;
-  int64_t inflate = 0;
   int64_t multiplier_unit = 1;
   // Inequalities |a.u| <= |t| for the rotations of the group, and the improper
   // symmetries: -G for a rotation G with quaternion q / sqrt(2). (For a mirror
@@ -73,6 +72,8 @@ struct Leaf {
   int kind = 0;
   int region = 0;
   std::vector<int64_t> multipliers;
+  // Number of the upper bound for sqrt(2) |n|.
+  int slope = 0;
   // For all vertices.
   std::vector<std::array<int64_t, 3>> c;
 };
@@ -135,6 +136,12 @@ static Problem ReadProblem(const std::string &filename) {
     }
 
     std::vector<int64_t> values;
+    if (words[0] == "vertex") {
+      CHECK(words.size() == 4) << line;
+      problem.vertices.push_back(
+          {BigInt(words[1]), BigInt(words[2]), BigInt(words[3])});
+      continue;
+    }
     if (words[0] != "region") {
       for (size_t i = 1; i < words.size(); i++) {
         const std::optional<int64_t> value = Util::ParseInt64Opt(words[i]);
@@ -142,13 +149,7 @@ static Problem ReadProblem(const std::string &filename) {
         values.push_back(value.value());
       }
     }
-    if (words[0] == "vertex") {
-      CHECK(values.size() == 3) << line;
-      problem.vertices.push_back({values[0], values[1], values[2]});
-    } else if (words[0] == "inflate") {
-      CHECK(values.size() == 1) << line;
-      problem.inflate = values[0];
-    } else if (words[0] == "multiplier_unit") {
+    if (words[0] == "multiplier_unit") {
       CHECK(values.size() == 1 && values[0] > 0) << line;
       problem.multiplier_unit = values[0];
     } else if (words[0] == "region") {
@@ -166,7 +167,7 @@ static Problem ReadProblem(const std::string &filename) {
 
   // The vertices are a symmetric set if the group is not trivial. It is
   // enough to look at some generators.
-  auto Has = [&](std::array<int64_t, 3> v) {
+  auto Has = [&](const Vector &v) {
     return std::find(problem.vertices.begin(), problem.vertices.end(), v) !=
       problem.vertices.end();
   };
@@ -174,7 +175,7 @@ static Problem ReadProblem(const std::string &filename) {
     if (!problem.symmetric) break;
     CHECK(Has({y, x, z}) && Has({x, z, y})) << "Not symmetric.";
     if (problem.lowest == 0) {
-      CHECK(Has({x, -y, -z})) << "Not tetrahedral.";
+      CHECK(Has({x, BigInt(0) - y, BigInt(0) - z})) << "Not tetrahedral.";
     }
   }
   return problem;
@@ -223,8 +224,7 @@ class TreeReader {
         for (size_t i = 0; i < num; i++) {
           leaf.multipliers.push_back(used[i] ? Signed(width) : 0);
         }
-        // This is for a bound that isn't needed here.
-        Number(4);
+        leaf.slope = (int)Number(4);
       }
       const int num = (int)problem.vertices.size();
       std::vector<bool> used;
@@ -342,6 +342,15 @@ static bool AtLeastRoot(const BigInt &a, const BigInt &b, const BigInt &c) {
   return a >= 0 && a * a >= b * b * c;
 }
 
+// The checker in Lean has no square roots; the leaf tells which upper bound for
+// 2 ONE^2 sqrt(2 nn) it uses. (By the inequality between the arithmetic and the
+// geometric mean this is a bound for any slope.)
+static BigInt RootBound(int slope, const BigInt &nn) {
+  const int64_t a = 6656 + 320 * slope;
+  const int64_t one2 = int64_t{ONE} * ONE;
+  return BigInt(2 * a) * nn + BigInt(one2) * BigInt(one2 / a + 1);
+}
+
 static bool CorrectWitness(const Problem &problem,
                            const std::vector<Vector> &vertices,
                            const Leaf &leaf) {
@@ -359,8 +368,7 @@ static bool CorrectWitness(const Problem &problem,
         BigInt reach = DotProduct(d, v);
         if (reach > farthest) farthest = std::move(reach);
       }
-      outer = outer + farthest + BigInt(problem.inflate) *
-        (BigInt::Abs(d[0]) + BigInt::Abs(d[1]) + BigInt::Abs(d[2]));
+      outer = outer + farthest;
     }
 
     // Without the multipliers.
@@ -412,7 +420,11 @@ static bool CorrectWitness(const Problem &problem,
           roots = roots + BigInt::Abs(weight) * t_size * BigInt(ONE);
         }
       }
-      if (!AtLeastRoot(value, roots, BigInt(2) * DotProduct(n, n))) {
+      const BigInt nn = DotProduct(n, n);
+      if (!AtLeastRoot(value, roots, BigInt(2) * nn)) return false;
+      // The same with the bound, which is what Lean checks.
+      if (BigInt(2 * int64_t{ONE} * ONE) * value <
+          roots * RootBound(leaf.slope, nn)) {
         return false;
       }
     }
@@ -474,9 +486,9 @@ int main(int argc, char **argv) {
   const int num_view_charts = problem.symmetric ? 1 : 3;
   std::vector<std::vector<Vector>> vertices(num_view_charts);
   for (int chart = 0; chart < num_view_charts; chart++) {
-    for (const std::array<int64_t, 3> &v : problem.vertices) {
+    for (const Vector &v : problem.vertices) {
       vertices[chart].push_back(
-          ToBig({v[chart], v[(chart + 1) % 3], v[(chart + 2) % 3]}));
+          {v[chart], v[(chart + 1) % 3], v[(chart + 2) % 3]});
     }
   }
 

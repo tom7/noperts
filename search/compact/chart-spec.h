@@ -43,4 +43,65 @@
 //                         a weight s: for vertices that are next to each other
 //                         in the shadow, and not I = J (which is always used)
 //   unused I ...          vertices that can't touch, inside of the shadow
+//   keep_s                for the search: s is never halved
 //   depth D               for the search: the largest depth of a tree
+
+#ifndef _COMPACT_CHART_SPEC_H
+#define _COMPACT_CHART_SPEC_H
+
+#include <array>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <utility>
+#include <vector>
+
+#include "bignum/big.h"
+#include "vec3.h"
+
+// Which chart of a family.
+struct ChartFace {
+  int region = 1;
+  // 0 in region 1.
+  int view_face = 0;
+  int rotation_face = 0;
+
+  auto operator<=>(const ChartFace &other) const = default;
+};
+
+struct ChartFamily {
+  std::string name;
+  std::string region;
+  bool curve = false;
+  Int3 e = {0, 0, 0}, b1 = {0, 0, 0}, b2 = {0, 0, 0};
+  std::array<Int3, 3> w = {};
+  int spin_power = 0;
+  int64_t spin_factor = 1;
+  int64_t scalar = 1;
+  BigRat size;
+  bool wedge = false;
+  BigRat curve_low, curve_high;
+  // Pairs (A, B).
+  std::vector<std::array<int64_t, 2>> chamber;
+  std::optional<std::array<int64_t, 4>> mirror;
+  std::vector<ChartFace> skipped;
+  // Pairs (inner, outer).
+  std::vector<std::pair<int, int>> loose;
+  std::vector<int> unused;
+  // For the search.
+  bool keep_s = false;
+  int max_depth = 16;
+
+  // The charts that need a tree: not the skipped ones, nor those whose views
+  // are all outside of the chamber (or at the end of another face).
+  std::vector<ChartFace> Faces() const;
+};
+
+// These abort if the input is malformed.
+std::vector<ChartFamily> ParseChartFamilies(std::string_view contents);
+std::vector<ChartFamily> ReadChartFamilies(const std::string &filename);
+
+const ChartFamily &GetChartFamily(const std::vector<ChartFamily> &families,
+                                  std::string_view name);
+
+#endif

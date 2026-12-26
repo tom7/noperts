@@ -1,14 +1,17 @@
 #include "solid.h"
 
+#include <cmath>
+#include <vector>
+
 #include "ansi.h"
 #include "base/logging.h"
 #include "base/print.h"
+#include "bignum/big-overloads.h"
 #include "box.h"
 
 static constexpr const char *EXAMPLE = R"(
 # A comment.
 symmetry none
-inflate 2
 vertex 1 2 3     # Another comment.
 vertex -4 5 -6
 vertex 7 -8 9
@@ -23,11 +26,32 @@ static void TestParse() {
   const Solid solid = ParseSolid(EXAMPLE);
   CHECK(solid.NumVertices() == 4);
   CHECK(solid.vertices[1] == (Int3{-4, 5, -6}));
-  CHECK(solid.inflate == 2);
+  CHECK(solid.exact_vertices.empty());
   CHECK(solid.handled.size() == 1);
   CHECK(solid.handled[0].rot.size() == 3);
   CHECK(solid.NumMultipliers() == 0);
   CHECK(solid.num_view_charts == 3);
+}
+
+// Rounding, for coordinates that don't fit in 64 bits.
+static void TestLargeCoordinates() {
+  const Solid solid = ParseSolid(
+      "symmetry none\n"
+      "vertex 1000000000000000000000000000000 0 0\n"
+      "vertex 0 -500000000000000000000000000000 1\n"
+      "vertex 0 0 -1000000000000000000000000000000\n"
+      "vertex -1 -1 250000000000000000000000000001\n");
+  CHECK(solid.exact_vertices.size() == 4);
+  CHECK(solid.vertices[0] == (Int3{MAX_COORDINATE, 0, 0}));
+  CHECK(solid.vertices[1] == (Int3{0, -MAX_COORDINATE / 2, 0}));
+  CHECK(solid.vertices[2] == (Int3{0, 0, -MAX_COORDINATE}));
+  CHECK(solid.vertices[3] == (Int3{0, 0, MAX_COORDINATE / 4}));
+  const std::vector<Vec3> scaled = ScaledVertices(solid, 7.0);
+  CHECK(scaled[0] == (Vec3{7.0, 0.0, 0.0}));
+  CHECK(std::abs(scaled[1][2] - 7e-30) < 1e-17);
+  CHECK(std::abs(scaled[3][2] - 1.75) < 1e-15);
+  const Solid shifted = ViewChart(solid, 2);
+  CHECK(shifted.exact_vertices[1][0] == 1);
 }
 
 static void TestViewChart() {
@@ -77,6 +101,7 @@ static void TestCube() {
 int main(int argc, char **argv) {
   ANSI::Init();
   TestParse();
+  TestLargeCoordinates();
   TestViewChart();
   TestBoxes();
   TestCube();

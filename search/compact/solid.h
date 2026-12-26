@@ -3,9 +3,8 @@
 // A solid is a text file (solids/*.txt). Each line is a keyword and integers:
 //
 //   symmetry S3           or "none", or "tetrahedral"
-//   inflate K             see below; 0 if this line is absent
 //   multiplier_unit K     see below; 1 if this line is absent
-//   vertex X Y Z
+//   vertex X Y Z          of any size
 //   region NAME           a set of poses that is handled elsewhere;
 //   view A B C              0 <= A + B p + C q
 //   rot A0 A1 A2 B          |A0 w0 + A1 w1 + A2 w2| <= B
@@ -22,6 +21,7 @@
 #include <string_view>
 #include <vector>
 
+#include "bignum/big.h"
 #include "vec3.h"
 
 // The coordinates of boxes are integers over UNIT.
@@ -29,6 +29,8 @@ inline constexpr int UNIT = 1 << 14;
 
 inline constexpr int MAX_VERTICES = 64;
 inline constexpr int64_t MAX_COORDINATE = 1 << 20;
+
+using BigInt3 = std::array<BigInt, 3>;
 
 struct Region {
   std::string name;
@@ -39,11 +41,10 @@ struct Region {
 struct Solid {
   std::vector<Int3> vertices;
 
-  // The true vertices may differ from the integers: the test then holds for
-  // all solids whose vertices are in cubes around the given ones. K is the
-  // half side of the cube times 3 (rounded up), which is enough for the
-  // errors of the inner and of the outer solid together.
-  int64_t inflate = 0;
+  // Empty if the vertices above are exact. If a coordinate in the file is
+  // larger than MAX_COORDINATE, these are the true vertices, and the ones
+  // above are the nearest integers for a smaller copy of the solid.
+  std::vector<BigInt3> exact_vertices;
 
   // An integer multiplier in a certificate stands for so many units. With large
   // coordinates the multipliers wouldn't fit the format otherwise. It should be
@@ -80,6 +81,11 @@ struct Solid {
   // With many inequalities, a leaf stores only the multipliers that aren't 0.
   bool SparseMultipliers() const { return NumMultipliers() > 4; }
 };
+
+// The vertices, scaled so that the largest coordinate is `size`. This is more
+// precise than the rounded vertices: near the identity the margins can be less
+// than the error of those.
+std::vector<Vec3> ScaledVertices(const Solid &solid, double size);
 
 // These abort if the input isn't a solid.
 Solid ParseSolid(std::string_view contents);
