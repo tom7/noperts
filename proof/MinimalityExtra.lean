@@ -5741,6 +5741,140 @@ def BipyramidOverAFoldedPentagonIsLocallyRupert : Prop :=
 
 end PairOfOutlines
 
+section TripleOfOutlines
+
+/-- **Three or more outlines, and no lengths or angles.** This extends `TwoOutlinesWithOppositeTurnsAreLocallyRupert`. There are `m` outlines `r j` of one solid, with any number of corners. For each of them there are two vectors:
+* `u j` is a view with the outline `r j`, or a limit of such views.
+* `z j` is any vector such that the turns of `r j` do not have the wrong sign. As in `ConsecutiveCornersOfAnOutline`, `b j i` is the signed area for three consecutive corners of `r j`, and `b j i (z j)` must not have the
+  sign opposite to `b j i` on the views near `u j`.
+
+Suppose that the pairs are balanced: The sum of the products `u j p * z j q + u j q * z j p` is zero for all coordinates `p` and `q`. (In other words, the sum of `B (u j) (z j)` is zero for every symmetric bilinear form `B`.)
+Suppose also that one pair is strict: `u j` is a view with the outline `r j` and `z j ≠ 0`, or `u j ≠ 0` and no turn `b j i (z j)` is zero.
+
+Then the solid is locally Rupert, and so is its image under every linear bijection `A`.
+
+The simplest balanced pairs `(u, z)` are:
+* Two outlines: `(v, w)` and `(w, -v)`. This is `TwoOutlinesWithOppositeTurnsAreLocallyRupert`.
+* A middle outline: `(u, -(v + w))`, `(v, u)` and `(w, u)`. There are two separate conditions, one on `u` and one on `v + w`.
+* A cycle: `(u, v - w)`, `(v, w - u)` and `(w, u - v)`. An example is `ABipyramidWithThreeOutlinesIsLocallyRupert`.
+
+The two vectors of a pair have different roles, but the sum does not change if they are exchanged. So in each list any pair may be written in the other order. The signs are free, too: `-u` has the same outline as `u`.
+
+Why: Suppose that the image of the solid under `A` is not locally Rupert. Then `ConsecutiveCornersOfAnOutline` gives `⟪A (u j), A (z j)⟫ ≥ 0` for each `j`, and `> 0` for the strict pair. But the sum of these inner products is zero, because
+`⟪A u, A z⟫` is a symmetric bilinear form in `u` and `z`. -/
+def SeveralOutlinesWithBalancedTurnsAreLocallyRupert : Prop :=
+  ∀ (n m : ℕ) (x : Fin n → ℝ³) (k : Fin m → ℕ) (r : ∀ j, Fin (k j + 3) → Fin n) (u z : Fin m → ℝ³), (∀ j, Function.Injective (r j)) →
+    let b := fun j i => det3 (x (r j (i + 1)) - x (r j i)) (x (r j (i + 2)) - x (r j (i + 1)))
+    (∀ j, u j ∈ closure {u' | HasOutline x u' (r j) ∧ ∀ i, 0 ≤ b j i u' * b j i (z j)}) →
+    (∀ p q, ∑ j, (u j p * z j q + u j q * z j p) = 0) →
+    (∃ j, (HasOutline x (u j) (r j) ∧ z j ≠ 0) ∨ (u j ≠ 0 ∧ ∀ i, b j i (z j) ≠ 0)) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+/-- A bipyramid over a pentagon that is not flat. The apexes are the last two points. -/
+noncomputable def bipyramidWithThreeOutlines : Fin 7 → ℝ³ :=
+  ![!₂[21, 0, 2], !₂[1, -19, -1], !₂[-21, 0, 2], !₂[-13, 3, 20], !₂[13, -3, 22], !₂[0, 21, 0], !₂[0, -21, 0]]
+
+/-- **A bipyramid that needs three outlines.** All linear images of the solid `bipyramidWithThreeOutlines` are locally Rupert.
+
+Why: Use the cycle in `SeveralOutlinesWithBalancedTurnsAreLocallyRupert`. The views are `u = (21, 26, -2)` with the pentagon `0, 1, 2, 3, 4` as the outline, `v = (18, -1, -2)` with the quadrilateral `1, 5, 4, 6`, and
+`w = (26, -6, 3)` with the quadrilateral `1, 5, 3, 6`. All turns of the first outline are positive at `u` and at `v - w`, and so on.
+
+Two outlines are not enough for this solid: For any two of its outlines there is a symmetric bilinear form that is positive on all pairs that are allowed for them, so such pairs are never balanced. (This was computed with exact integers.
+It is not part of the Lean proof.) -/
+def ABipyramidWithThreeOutlinesIsLocallyRupert : Prop :=
+  ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (bipyramidWithThreeOutlines i))
+
+end TripleOfOutlines
+
+section CrossingOnASegment
+
+open scoped RealInnerProductSpace in
+/-- **A corner that passes between two others, along a segment of views.** Each point of the segment from `w₀` to `w₁` is a view with the pentagon `b, c, p, e, q` as the outline, or a limit of such views. Suppose:
+* At both ends of the segment, `p` is lower than `q`. (The height is measured along the view.)
+* At `w₀`, the corner `e` is not lower than `q`. At `w₁` it is lower.
+* At the vector `x b - x c`, no turn of the outline has the wrong sign. As in `ConsecutiveCornersOfAnOutline`, `a i` is the signed area for three consecutive corners. Two of the five numbers `a i (x b - x c)` are zero in any case.
+  This condition does not use lengths or angles.
+
+Then the solid is locally Rupert. No view of the segment is named, and equal heights at `w₀` are allowed.
+
+Why: On the segment, `e` comes down through the height of `q`. There `p` is lower than both. So a little later `p < e < q` (heights), and this is still true for a view next to the segment with this outline. If the solid is not locally
+Rupert, then `ConsecutiveCornersOfAnOutline` says that `b` is higher than `c` at this view. Now `p, e, q` go up and `b, c` go down. Whatever the other two sides do, the outline has one hill. -/
+def CornerThatPassesBetweenTwoOthersIsLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (b c p e q : Fin n) (w₀ w₁ : ℝ³), let r := ![b, c, p, e, q]
+    let a := fun i => det3 (x (r (i + 1)) - x (r i)) (x (r (i + 2)) - x (r (i + 1)))
+    Function.Injective r → segment ℝ w₀ w₁ ⊆ closure {w | HasOutline x w r ∧ ∀ i, 0 ≤ a i w * a i (x b - x c)} →
+    ⟪w₀, x p⟫ < ⟪w₀, x q⟫ → ⟪w₀, x q⟫ ≤ ⟪w₀, x e⟫ →
+    ⟪w₁, x p⟫ < ⟪w₁, x q⟫ → ⟪w₁, x e⟫ < ⟪w₁, x q⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- A pair of vectors `(u, z)` is a *row* of the solid if there is one of these two reasons for `⟪A u, A z⟫ ≥ 0`, for all linear images (under `A`) that are not locally Rupert:
+* `z` is a multiple of `u`, and the factor is not negative.
+* `u` is a view with an outline `r`, or a limit of such views, and no turn of `r` at `z` has the wrong sign. This is `ConsecutiveCornersOfAnOutline`.
+
+An example of the second kind: The outline is a quadrilateral, and `z = x i - x j`, where `i` is an end of the front diagonal and `j` is an end of the other diagonal (`CrossingOnASegment.front_diagonal`). -/
+def IsRow {n : ℕ} (x : Fin n → ℝ³) (u z : ℝ³) : Prop :=
+  (∃ s : ℝ, 0 ≤ s ∧ z = s • u) ∨
+  ∃ (k : ℕ) (r : Fin (k + 3) → Fin n), Function.Injective r ∧
+    let a := fun i => det3 (x (r (i + 1)) - x (r i)) (x (r (i + 2)) - x (r (i + 1)))
+    u ∈ closure {u' | HasOutline x u' r ∧ ∀ i, 0 ≤ a i u' * a i z}
+
+/-- A row `(u, z)` is *strict* if `u` and `z` are not zero and, in the second case, `u` itself is a view with the outline `r`, or no turn is zero at `z`. Then `⟪A u, A z⟫ > 0`. -/
+def IsStrictRow {n : ℕ} (x : Fin n → ℝ³) (u z : ℝ³) : Prop :=
+  u ≠ 0 ∧ z ≠ 0 ∧ ((∃ s : ℝ, 0 ≤ s ∧ z = s • u) ∨
+  ∃ (k : ℕ) (r : Fin (k + 3) → Fin n), Function.Injective r ∧
+    let a := fun i => det3 (x (r (i + 1)) - x (r i)) (x (r (i + 2)) - x (r (i + 1)))
+    u ∈ closure {u' | HasOutline x u' r ∧ ∀ i, 0 ≤ a i u' * a i z} ∧ (HasOutline x u r ∨ ∀ i, a i z ≠ 0))
+
+/-- The pair `(w, d)` is a sum of rows `(u j, z j)`: The symmetric matrix `w * dᵀ + d * wᵀ` is the sum of the matrices `u j * (z j)ᵀ + z j * (u j)ᵀ`. (Positive factors can be put into `z j`.) -/
+def IsSumOfRows {n : ℕ} (x : Fin n → ℝ³) (w d : ℝ³) : Prop :=
+  ∃ (m : ℕ) (u z : Fin m → ℝ³), (∀ j, IsRow x (u j) (z j)) ∧ ∀ s t, w s * d t + w t * d s = ∑ j, (u j s * z j t + u j t * z j s)
+
+/-- A sum of rows with at least one strict row. -/
+def IsStrictSumOfRows {n : ℕ} (x : Fin n → ℝ³) (w d : ℝ³) : Prop :=
+  ∃ (m : ℕ) (u z : Fin m → ℝ³), (∀ j, IsRow x (u j) (z j)) ∧ (∃ j, IsStrictRow x (u j) (z j)) ∧
+    ∀ s t, w s * d t + w t * d s = ∑ j, (u j s * z j t + u j t * z j s)
+
+open scoped RealInnerProductSpace in
+/-- **Sums of rows give comparisons of heights.** Suppose that the image of the solid under `A` is not locally Rupert. If `(w, d)` is a sum of rows, then `⟪A w, A d⟫ ≥ 0`, and `> 0` if one of the rows is strict. For `d = x i - x j`
+this says that `i` is higher than `j` in the view `A w` of the image. The sum does not depend on `A`.
+
+Why: This is true for each row, by `ConsecutiveCornersOfAnOutline`. The inner product `⟪A w, A d⟫` is linear in the symmetric matrix `w * dᵀ + d * wᵀ`. Compare `SeveralOutlinesWithBalancedTurnsAreLocallyRupert`: There the sum of the rows is
+zero, which is a contradiction. -/
+def SumsOfRowsAreNonnegative : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (w d : ℝ³) (A : ℝ³ ≃ₗ[ℝ] ℝ³), ¬ IsLocallyRupert (Finset.univ.image fun i => A (x i)) →
+    (IsSumOfRows x w d → 0 ≤ ⟪A w, A d⟫) ∧ (IsStrictSumOfRows x w d → 0 < ⟪A w, A d⟫)
+
+/-- **A crossing on a segment, and no lengths or angles.** The outline and the segment are as in `CornerThatPassesBetweenTwoOthersIsLocallyRupert`. Each of the four comparisons of heights (`p < q` at both ends, `q ≤ e` at `w₀` and
+`e < q` at `w₁`) is a sum of rows. Then the solid is locally Rupert, and so is its image under every linear bijection `A`.
+
+Why: Suppose that the image under `A` is not locally Rupert. By `SumsOfRowsAreNonnegative` the four comparisons are true for the image. The other conditions are the same for the solid and for its image. So
+`CornerThatPassesBetweenTwoOthersIsLocallyRupert` applies to the image.
+
+The view with one hill is somewhere on the segment, but its place depends on `A`. This is the difference from `SeveralOutlinesWithBalancedTurnsAreLocallyRupert`. -/
+def CrossingFromRowsIsLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (b c p e q : Fin n) (w₀ w₁ : ℝ³), let r := ![b, c, p, e, q]
+    let a := fun i => det3 (x (r (i + 1)) - x (r i)) (x (r (i + 2)) - x (r (i + 1)))
+    Function.Injective r → segment ℝ w₀ w₁ ⊆ closure {w | HasOutline x w r ∧ ∀ i, 0 ≤ a i w * a i (x b - x c)} →
+    IsStrictSumOfRows x w₀ (x q - x p) → IsSumOfRows x w₀ (x e - x q) →
+    IsStrictSumOfRows x w₁ (x q - x p) → IsStrictSumOfRows x w₁ (x q - x e) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+/-- A bipyramid over a pentagon that is not flat. The apexes are the last two points. -/
+noncomputable def bipyramidWithACrossing : Fin 7 → ℝ³ :=
+  ![!₂[19, -2, 2], !₂[0, -21, -1], !₂[-20, -3, 1], !₂[-16, -2, 17], !₂[15, -3, 21], !₂[2, 19, 1], !₂[-1, -22, 0]]
+
+/-- **A bipyramid that needs a crossing.** All linear images of the solid `bipyramidWithACrossing` are locally Rupert.
+
+Why: Use `CrossingFromRowsIsLocallyRupert` for the outline `1, 2, 5, 4, 6` and the segment from `w₀ = (293, -68, -19)` to `w₁ = (8, -1, -1)`. The corner `4` passes between `5` and `6`. The rows are from three other outlines: the pentagon
+`0, 1, 2, 3, 4` and the quadrilaterals `0, 5, 2, 6` and `1, 5, 4, 6`. Three of the comparisons are sums of six rows. The comparison of `4` and `6` at `w₀` is a row itself.
+
+Rows alone are not enough for this solid. Take the symmetric matrix `G` with the diagonal `90, 110, 497` and the other entries `G₁₂ = -23`, `G₁₃ = -3`, `G₂₃ = -23`. It is positive definite, and `uᵀ G z > 0` for all rows `(u, z)` with
+`u ≠ 0` and `z ≠ 0`, for all outlines of the solid. So the sum of such rows is never zero, and `SeveralOutlinesWithBalancedTurnsAreLocallyRupert` cannot be used. (This was computed with exact integers. It is not part of the Lean proof.) -/
+def ABipyramidWithACrossingIsLocallyRupert : Prop :=
+  ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (bipyramidWithACrossing i))
+
+end CrossingOnASegment
+
 section PentagonalCones
 
 open Matrix

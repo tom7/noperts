@@ -171,6 +171,8 @@ public import MinimalityExtra.AltitudeWallMirror
 public import MinimalityExtra.LeverPentagon
 public import MinimalityExtra.PentagonOutline
 public import MinimalityExtra.PairOfOutlines
+public import MinimalityExtra.TripleOfOutlines
+public import MinimalityExtra.CrossingOnASegment
 public import MinimalityExtra.MirrorPlaneView
 public import MinimalityExtra.ClosingMoves
 public import MinimalityExtra.ClosingRotations
@@ -3305,3 +3307,23 @@ All hypotheses together hold for the SeptopertM18, with positive products: `Mini
 example : (∃ m, MinimalityExtra.IsOuterNormal MinimalityExtra.AcuteBase.exampleObtuse {1, 3, 5} m ∧ ⟪m, MinimalityExtra.AcuteBase.exampleObtuse 2 - MinimalityExtra.AcuteBase.exampleObtuse 6⟫ < 0) ∧
     IsLocallyRupert (Finset.univ.image MinimalityExtra.AcuteBase.exampleObtuse) :=
   ⟨MinimalityExtra.AcuteBase.exampleObtuse_negative, MinimalityExtra.AcuteBase.exampleObtuse_isLocallyRupert⟩
+
+-- Three outlines whose turns are balanced: a test that is the same for all linear images of the solid.
+/-- info: 'MinimalityExtra.severalOutlinesWithBalancedTurnsAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.severalOutlinesWithBalancedTurnsAreLocallyRupert
+/-- info: 'MinimalityExtra.aBipyramidWithThreeOutlinesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.aBipyramidWithThreeOutlinesIsLocallyRupert
+/-- info: 'MinimalityExtra.TripleOfOutlines.faces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TripleOfOutlines.faces
+
+-- A corner of the outline passes between two others along a segment of views. With sums of rows this is a test for all linear images of the solid.
+/-- info: 'MinimalityExtra.cornerThatPassesBetweenTwoOthersIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cornerThatPassesBetweenTwoOthersIsLocallyRupert
+/-- info: 'MinimalityExtra.sumsOfRowsAreNonnegative' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sumsOfRowsAreNonnegative
+/-- info: 'MinimalityExtra.crossingFromRowsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.crossingFromRowsIsLocallyRupert
+/-- info: 'MinimalityExtra.aBipyramidWithACrossingIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.aBipyramidWithACrossingIsLocallyRupert
+/-- info: 'MinimalityExtra.CrossingOnASegment.faces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.CrossingOnASegment.faces
