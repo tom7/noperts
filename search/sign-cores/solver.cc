@@ -199,11 +199,8 @@ int Solver::TermExcluded(const Term &t, int before) const {
   int e = ALL_SIGNS & ~POS;
   if (a >= 0) {
     e = ExcludedBefore(a, before);
-    if (b == a) {
-      e = ExcludedSquare(e);
-    } else if (b >= 0) {
+    if (b >= 0)
       e = ExcludedProduct(e, ExcludedBefore(b, before));
-    }
   }
   return Scale(t.sign, e);
 }
@@ -232,8 +229,6 @@ void Solver::PropagateRelation(int c) {
     if (e == 0) continue;
     if (b < 0) {
       Exclude(a, e, c);
-    } else if (a == b) {
-      Exclude(a, ExcludedRoot(e), c);
     } else {
       const int ea = excluded[a];
       const int eb = excluded[b];
@@ -308,11 +303,9 @@ void Solver::ExplainTerm(const Term &t, int signs, int before,
   const auto &[a, b] = t.atoms;
   if (a < 0) return;
   signs = Scale(t.sign, signs);
-  if (b < 0 || a == b) {
-    for (int s = -1; s <= 1; s++) {
-      const int value = b < 0 ? s : s * s;
-      if (signs & SignBit(value)) why->Add(MakeFact(a, s + 1));
-    }
+  if (b < 0) {
+    for (int s = -1; s <= 1; s++)
+      if (signs & SignBit(s)) why->Add(MakeFact(a, s + 1));
     return;
   }
   const int ea = ExcludedBefore(a, before);
@@ -370,8 +363,6 @@ Solver::Explanation Solver::Explain(Fact f) const {
     const int other = t.atoms[0] == atom ? t.atoms[1] : t.atoms[0];
     if (other < 0) {
       need = SignBit(sign);
-    } else if (other == atom) {
-      need = SignBit(sign * sign);
     } else {
       const int eo = ExcludedBefore(other, before);
       for (int r = -1; r <= 1; r++)
