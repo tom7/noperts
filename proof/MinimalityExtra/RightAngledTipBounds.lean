@@ -325,7 +325,8 @@ theorem corner_aux (H : Solid x q t f g) (P : Pos x g) (hD : 0 < det3 (x 0 - x 6
     (h0 : u * (q 0 0 + q 0 1 + q 0 2 - 1) < q 0 0) (h1 : q 1 1 < (1 - u) * (q 1 0 + q 1 1 + q 1 2 - 1))
     (hT : W₀ * W₁ ^ 2 * (q 1 0 + q 1 1 - 1) * (q 1 0 - u * (q 1 0 + q 1 1 + q 1 2 - 1)) * (1 - u) <
       (1 - q 1 2) * (W₁ - (W₀ + W₁) * u) * ((q 1 0 + q 1 1 + q 1 2 - 1) * W₁ * W₂ * (1 - u) + ((W₀ * W₁ + W₁ * W₂ + W₂ * W₀) * u - W₁ * W₂) * q 1 0)) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    Opens x := by
+  intro V hV
   have u0 : 0 < u := pos_of_mul_pos_right ((mul_pos hW1 hW2).trans k1) (by positivity)
   have u1 : u < 1 := by
     by_contra! c
@@ -342,18 +343,11 @@ theorem corner_aux (H : Solid x q t f g) (P : Pos x g) (hD : 0 < det3 (x 0 - x 6
     have a := mul_lt_mul_of_pos_left h0 R1
     exact (mul_pos_iff_of_pos_right R0).1 (by linarith)
   refine anySlidingSidesNextToAViewIsLocallyRupert _ 4 (fun m => x ((![0, 1, 2, 4] : Fin 4 → Fin 7) m)) (comb (edges x) ![u, 1 - u, 0]) (x 2 - x 6) (0 : Fin 4) (1 : Fin 4) (-1) (by decide)
-    (fun m => Finset.mem_image_of_mem _ (Finset.mem_univ _)) ?_ ⟨?_, ?_⟩
-  · intro m v hv v1 v2
-    obtain ⟨k, -, rfl⟩ := Finset.mem_image.1 hv
-    have n1 := fun e => v1 (congrArg x e)
-    have n2 := fun e => v2 (congrArg x e)
-    revert n1 n2
-    clear v1 v2
-    revert m
-    change ∀ m : Fin 4, _
+    (fun m => hV.mem _ ((by decide : ∀ m : Fin 4, (![0, 1, 2, 4] : Fin 4 → Fin 7) m ≠ 6) m)) ?_ ⟨?_, ?_⟩
+  · change ∀ m : Fin 4, _
     intro m
     fin_cases m
-    exacts [side_left s1, side_left s2, side_left s3, side_left s4]
+    exacts [hV.left (by decide) (by decide) fun _ => side_left s1, hV.left (by decide) (by decide) fun _ => side_left s2, hV.left (by decide) (by decide) fun _ => side_left s3, hV.left (by decide) (by decide) fun _ => side_left s4]
   · change det3 (x 1 - x 0) (x 2 - x 1) _ ≠ 0
     rw [diff H.toCap, diff H.toCap 2 1, comb_sub, comb_sub, det3_comb]
     refine mul_ne_zero hD.ne' ?_
@@ -404,9 +398,9 @@ theorem corner (H : Solid x q t f g) (P : Pos x g) {W₀ W₁ W₂ u : ℝ} (hp 
     (h0 : u * (q 0 0 + q 0 1 + q 0 2 - 1) < q 0 0) (h1 : q 1 1 < (1 - u) * (q 1 0 + q 1 1 + q 1 2 - 1))
     (hT : W₀ * W₁ ^ 2 * (q 1 0 + q 1 1 - 1) * (q 1 0 - u * (q 1 0 + q 1 1 + q 1 2 - 1)) * (1 - u) <
       (1 - q 1 2) * (W₁ - (W₀ + W₁) * u) * ((q 1 0 + q 1 1 + q 1 2 - 1) * W₁ * W₂ * (1 - u) + ((W₀ * W₁ + W₁ * W₂ + W₂ * W₀) * u - W₁ * W₂) * q 1 0)) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    Opens x := by
   rcases lt_or_gt_of_ne H.det_ne with hD | hD
-  · refine of_neg (corner_aux H.neg ?_ ?_ (perp_neg hp) hW0 hW1 hW2 l k1 k2 h0 h1 hT)
+  · refine Opens.of_neg (corner_aux H.neg ?_ ?_ (perp_neg hp) hW0 hW1 hW2 l k1 k2 h0 h1 hT)
     · constructor <;> simp only [neg_sub', inner_neg_neg]
       exacts [P.b01, P.b02, P.b10, P.b12, P.b20, P.b21]
     · simp only [neg_sub', det_neg]; linarith
@@ -417,17 +411,18 @@ theorem sum_three (a : Fin 3 → ℝ) {i j k : Fin 3} (hij : i ≠ j) (hjk : j �
   obtain ⟨σ, rfl, rfl, rfl⟩ := exists_perm i j k hij hjk hik
   exact (Equiv.sum_comp σ a).symm.trans (Fin.sum_univ_three _)
 
-theorem _root_.MinimalityExtra.twoSidesWithACommonCornerSlideNextToARightAngledTip : TwoSidesWithACommonCornerSlideNextToARightAngledTip := by
-  intro x q h hq hp hperp i j k hij hjk hik W R S u hW hR hS k1 k2 h0 h1 hT
+theorem _root_.MinimalityExtra.twoSidesWithACommonCornerSlideWithAnotherTip : TwoSidesWithACommonCornerSlideWithAnotherTip := by
+  intro x q h hq hp hperp i j k hij hjk hik W R S u hW hR hS k1 k2 h0 h1 hT V hV hV'
+  refine Opens.between (x := x) ?_ hV hV'
   by_contra hN
   obtain ⟨τ, f, g, H⟩ := exists_solid h hq
   subst hS
   simp only [hR, sum_three _ hij hjk hik] at h0 h1 hT
-  refine six (C := fun x q => Perp (edges x) (W i) (W j) (W k) → 0 < W i → 0 < W j → 0 < W k → u * (q 0 0 + q 0 1 + q 0 2 - 1) < q 0 0 → q 1 1 < (1 - u) * (q 1 0 + q 1 1 + q 1 2 - 1) →
+  refine six_of (N := fun x => ¬ Opens x) not_swap' not_cycle' (C := fun x q => Perp (edges x) (W i) (W j) (W k) → 0 < W i → 0 < W j → 0 < W k → u * (q 0 0 + q 0 1 + q 0 2 - 1) < q 0 0 → q 1 1 < (1 - u) * (q 1 0 + q 1 1 + q 1 2 - 1) →
       W i * W j ^ 2 * (q 1 0 + q 1 1 - 1) * (q 1 0 - u * (q 1 0 + q 1 1 + q 1 2 - 1)) * (1 - u) <
         (1 - q 1 2) * (W j - (W i + W j) * u) * ((q 1 0 + q 1 1 + q 1 2 - 1) * W j * W k * (1 - u) + ((W i * W j + W j * W k + W k * W i) * u - W j * W k) * q 1 0) → False)
     (fun {x q τ f g} H P hN hp w0 w1 w2 h0 h1 hT => hN (corner H P hp w0 w1 w2 ?_ k1 k2 h0 h1 hT)) H (H.positive hp) hN i j k hij hjk hik ?_ ?_ ?_ ?_ h0 h1 hT
-  · have := H.swap.coordinates P.swap (not_swap hN)
+  · have := H.swap.coordinates' P.swap ((real_inner_comm _ _).trans hp.h01).le hp.h12.le hp.h02.le (not_swap' hN)
     simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at this
     linarith
   · refine ⟨?_, ?_, ?_, hperp i j hij, hperp i k hik, hperp j k hjk⟩ <;> rw [hW] <;> exact real_inner_self_eq_norm_sq _
@@ -438,6 +433,9 @@ theorem _root_.MinimalityExtra.twoSidesWithACommonCornerSlideNextToARightAngledT
   · fin_cases i <;> exact inj.ne (by decide)
   · fin_cases j <;> exact inj.ne (by decide)
   · fin_cases k <;> exact inj.ne (by decide)
+
+theorem _root_.MinimalityExtra.twoSidesWithACommonCornerSlideNextToARightAngledTip : TwoSidesWithACommonCornerSlideNextToARightAngledTip := fun x q h hq hp hperp i j k hij hjk hik W R S u hW hR hS k1 k2 h0 h1 hT =>
+  twoSidesWithACommonCornerSlideWithAnotherTip x q h hq hp hperp i j k hij hjk hik W R S u hW hR hS k1 k2 h0 h1 hT _ (image_between x).1 (image_between x).2
 
 /-! ## Two piercing numbers -/
 

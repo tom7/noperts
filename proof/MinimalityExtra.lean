@@ -8329,6 +8329,65 @@ def AnglesAtTheTipAreAllRightOrAllObtuse : Prop :=
 
 end RightAnglesAtTheTip
 
+section OtherTips
+
+/-!
+## A hidden vertex can be replaced
+
+A motion that opens a solid is found by looking at the outline of one shadow. A vertex that is not needed for this shadow has no influence. So it can be replaced by other points of the solid.
+Two tests for a tip with three right angles use only such views. So they are also tests for solids with a tip that is not right-angled: Compare with the right-angled tip over the same three points.
+-/
+
+open scoped RealInnerProductSpace
+
+/-- **A hidden vertex can be replaced.** Let `S` be a finite set of points and `O` one more point. Look at the solid with the vertices `S` and `O` along `u`, and suppose that `O` does not stick out of the shadow of `S`. If a rigid motion moves all
+points of `S` and `O` strictly inward at this view, then the same motion also moves all points of `V` strictly inward at the same view, for every finite set `V` that contains `S` and is contained in the hull of `S` and `O`. So all these solids are
+locally Rupert. The main case is `V = S ∪ {T}`: The vertex `O` is replaced by a point `T` in the hull of `S` and `O`.
+
+Why: All these solids have the same shadow. The velocity of a rigid motion is an affine function, and the points of this shadow that move strictly inward are a convex set. -/
+def HiddenVertexCanBeReplaced : Prop :=
+  ∀ (S V : Finset ℝ³) (O u ω τ : ℝ³), u ≠ 0 → (∃ r : ℝ, O + r • u ∈ convexHull ℝ (S : Set ℝ³)) → MovesInward (insert O S) u (fun x => cross ω x + τ) →
+    S ⊆ V → (V : Set ℝ³) ⊆ convexHull ℝ (insert O (S : Set ℝ³)) → MovesInward V u (fun x => cross ω x + τ) ∧ IsLocallyRupert V
+
+/-- **Six tests with another tip.** The seven points `x` satisfy the conditions of `SixTestsForRightAnglesAtTheTip`. In particular the three angles at `x 6` are right angles. If one of the six tests succeeds, then not only this solid is locally
+Rupert, but every solid whose vertices are `x 0`, ..., `x 5` and any points of the solid `x`. For example, `x 6` can be replaced by any point `T` of the solid, and then the angles at the tip `T` are usually not right angles. Nothing is assumed about the
+type of the new solid.
+
+So this is a test for a solid with a tip `T` over the triangle `x 0`, `x 1`, `x 2`, if this triangle is acute: Let `x 6` be the point on the side of `T` from which the three sides of the triangle are seen under right angles (there is exactly one).
+If `T` is in the hull of `x 0`, ..., `x 6`, compute the six tests for `x 6`.
+
+The SeptopertM7 is not a counterexample: The three angles at its tip are right angles, so the point `x 6` for this solid is its tip itself. And there (`q i i = 2 / 7`, `q i j = 11 / 14`, equal lengths) the last inequality is false for all `r`.
+
+Why: In the views of `SixTestsForRightAnglesAtTheTip`, and in the views with one hill that are used for its conditions, the tip is hidden behind the triangle `x 0`, `x 1`, `x 2`. So all these solids have the same outline there. -/
+def SixTestsWithAnotherTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ (W : Fin 3 → ℝ) (t r C E : ℝ), (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → 0 < r → r < 1 → t = r * W i / W j → C = q i j - t * q i i → E = t * q j i - q j j →
+      1 - q i k < C → t * (1 - q j k) < E → W k * (1 - q j k) * (q j i + r * (q j j + q j k - 1)) < W j * E * q j i →
+      W j * (q i i + q i j - 1) * (q j i + r * q j j) * (C * (1 - q j k) + E * (1 - q i k)) <
+        (1 - r) * (1 - q i k) * (W j * E * (q i j * q j i - q i i * q j j) + W k * (1 - q j k) * ((1 - q j k) * (q i i + r * q i j) - (1 - q i k) * (q j i + r * q j j))) →
+      ∀ V : Finset ℝ³, (∀ i, i ≠ 6 → x i ∈ V) → (V : Set ℝ³) ⊆ convexHull ℝ (Set.range x) → IsLocallyRupert V
+
+/-- **Two sides with a common corner slide, with another tip.** The seven points `x` satisfy the conditions of `TwoSidesWithACommonCornerSlideNextToARightAngledTip`. In particular the three angles at `x 6` are right angles. If the test succeeds for one
+number `u`, then every solid whose vertices are `x 0`, ..., `x 5` and any points of the solid `x` is locally Rupert. This is the same extension as `SixTestsWithAnotherTip`, for the seventh test.
+
+Why: The corners of the quadrilateral shadow are `x 0`, `x 1`, `x 2` and one of the opposite vertices (for the first order), and the tip is inside. -/
+def TwoSidesWithACommonCornerSlideWithAnotherTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ (W R : Fin 3 → ℝ) (S u : ℝ), (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → (∀ l, R l = ∑ m, q l m - 1) → S = W i * W j + W j * W k + W k * W i →
+      W j * W k < S * u → (W i + W j) * u < W j → u * R i < q i i → q j j < (1 - u) * R j →
+      W i * W j ^ 2 * (q j i + q j j - 1) * (q j i - u * R j) * (1 - u) < (1 - q j k) * (W j - (W i + W j) * u) * (R j * W j * W k * (1 - u) + (S * u - W j * W k) * q j i) →
+      ∀ V : Finset ℝ³, (∀ i, i ≠ 6 → x i ∈ V) → (V : Set ℝ³) ⊆ convexHull ℝ (Set.range x) → IsLocallyRupert V
+
+end OtherTips
+
 section ObliqueTip
 
 open scoped RealInnerProductSpace

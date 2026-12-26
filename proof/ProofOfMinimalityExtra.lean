@@ -58,6 +58,7 @@ public import MinimalityExtra.RisingFaces
 public import MinimalityExtra.SolidTypes.Type33
 public import MinimalityExtra.OneHill
 public import MinimalityExtra.OneRightAngle
+public import MinimalityExtra.HiddenVertex
 public import MinimalityExtra.ArcCapPlane
 public import MinimalityExtra.ArcCap
 public import MinimalityExtra.RigidAtView
@@ -2763,7 +2764,7 @@ theorem MinimalityExtra.oneAltitudeAtTheTipOfSolidThatIsNotLocallyRupert : Minim
   rw [hw, inner_add_right, real_inner_smul_right, real_inner_smul_right] at k1 k3
   rw [H.ng0, mul_one] at k0
   rw [H.ng1, mul_one] at k1
-  exact H.one_le h01 h02 h12 (H.pair h01 h02 h12 hq2 (H.two hN) k0 k1 k2 k3 hN)
+  exact H.one_le h01 h02 h12 (H.pair h01 h02 h12 hq2 (H.two hN) k0 k1 k2 k3 (MinimalityExtra.TipPiercing.not_opens hN))
 
 theorem MinimalityExtra.tipAnglesOfSolidThatIsNotLocallyRupert : MinimalityExtra.TipAnglesOfSolidThatIsNotLocallyRupert := by
   intro x q R c h hq hR hc hp hN
@@ -3050,3 +3051,13 @@ example : (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0
     ¬ IsLocallyRupert (Finset.univ.image exampleM18) ∧ ⟪exampleM18 0 - exampleM18 6, exampleM18 1 - exampleM18 6⟫ = 0 :=
   ⟨fun t ht => exampleM18_conditions.1 t (by simp only [Finset.mem_insert, Finset.mem_singleton] at ht ⊢; tauto), exampleM18_conditions.2.1,
     exampleM18_not_isLocallyRupert rightAngledSolidsAroundSeptopertM18AreNotLocallyRupert, exampleM18_conditions.2.2.1 0 1 (by decide)⟩
+
+-- A hidden vertex can be replaced; two tests with another tip.
+/-- info: 'MinimalityExtra.hiddenVertexCanBeReplaced' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hiddenVertexCanBeReplaced
+
+/-- info: 'MinimalityExtra.sixTestsWithAnotherTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixTestsWithAnotherTip
+
+/-- info: 'MinimalityExtra.twoSidesWithACommonCornerSlideWithAnotherTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSidesWithACommonCornerSlideWithAnotherTip

@@ -51,6 +51,144 @@ theorem det_comb (p q r : ℝ³) (a b c : ℝ) : det3 q r (a • p + b • q + c
     det3 p q (a • p + b • q + c • r) = c * det3 p q r := by
   refine ⟨?_, ?_, ?_⟩ <;> simp only [det3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] <;> ring
 
+/-! ## Other tips -/
+
+/-- `w` is a convex combination of the seven points in which the tip `x 6` has a positive coefficient. -/
+def NearTip (x : Fin 7 → ℝ³) (w : ℝ³) : Prop := ∃ c : Fin 7 → ℝ, (∀ i, 0 ≤ c i) ∧ 0 < c 6 ∧ ∑ i, c i = 1 ∧ w = ∑ i, c i • x i
+
+/-- `V` contains the points `x (l i)`, and each other point of `V` is one of the seven points or, if the tip is not among the `x (l i)`, a point as in `NearTip`. So a closed path `l` that is the outline of the seven points is also the outline of `V`. -/
+def HasPath {ι : Type*} (x : Fin 7 → ℝ³) (l : ι → Fin 7) (V : Finset ℝ³) : Prop :=
+  (∀ i, x (l i) ∈ V) ∧ ∀ w ∈ V, (∃ i, w = x i) ∨ (∀ i, l i ≠ 6) ∧ NearTip x w
+
+/-- `V` contains `x 0`, ..., `x 5`, and the other points of `V` are as in `NearTip`. -/
+structure NewTip (x : Fin 7 → ℝ³) (V : Finset ℝ³) : Prop where
+  mem : ∀ i, i ≠ 6 → x i ∈ V
+  sub : ∀ w ∈ V, (∃ i, w = x i) ∨ NearTip x w
+
+/-- The solid is locally Rupert, and this does not depend on the tip: The tip can be replaced by any points as in `NearTip`. -/
+def Opens (x : Fin 7 → ℝ³) : Prop := ∀ V, NewTip x V → IsLocallyRupert V
+
+theorem HasPath.image {ι : Type*} (x : Fin 7 → ℝ³) (l : ι → Fin 7) : HasPath x l (Finset.univ.image x) :=
+  ⟨fun _ => Finset.mem_image_of_mem _ (Finset.mem_univ _), fun _ h => .inl ((Finset.mem_image.1 h).imp fun _ h => h.2.symm)⟩
+
+theorem NewTip.path {ι : Type*} {x : Fin 7 → ℝ³} {V : Finset ℝ³} (h : NewTip x V) {l : ι → Fin 7} (hl : ∀ i, l i ≠ 6) : HasPath x l V :=
+  ⟨fun i => h.mem _ (hl i), fun w hw => (h.sub w hw).imp_right fun k => ⟨hl, k⟩⟩
+
+theorem Opens.self {x : Fin 7 → ℝ³} (h : Opens x) : IsLocallyRupert (Finset.univ.image x) :=
+  h _ ⟨fun _ _ => Finset.mem_image_of_mem _ (Finset.mem_univ _), fun w hw => ((HasPath.image x id).2 w hw).imp_right And.right⟩
+
+theorem not_opens {x : Fin 7 → ℝ³} (h : ¬ IsLocallyRupert (Finset.univ.image x)) : ¬ Opens x := fun k => h k.self
+
+theorem inner_sum_sub {x : Fin 7 → ℝ³} {c : Fin 7 → ℝ} (h : ∑ i, c i = 1) (m p : ℝ³) : ⟪m, ∑ i, c i • x i - p⟫ = ∑ i, c i * ⟪m, x i - p⟫ := by
+  simp only [inner_sub_right, mul_sub, Finset.sum_sub_distrib, ← Finset.sum_mul, h, one_mul, inner_sum, real_inner_smul_right]
+
+/-- A face plane of the solid is also a supporting plane at the new points, and they are in it only if the tip is. -/
+theorem NearTip.inner_le {x : Fin 7 → ℝ³} {w : ℝ³} (h : NearTip x w) {m p : ℝ³} (hm : ∀ i, ⟪m, x i - p⟫ ≤ 0) : ⟪m, w - p⟫ ≤ 0 ∧ (⟪m, w - p⟫ = 0 → ⟪m, x 6 - p⟫ = 0) := by
+  obtain ⟨c, c0, c6, hc, rfl⟩ := h
+  rw [inner_sum_sub hc]
+  have k : ∀ i ∈ Finset.univ, c i * ⟪m, x i - p⟫ ≤ 0 := fun i _ => mul_nonpos_of_nonneg_of_nonpos (c0 i) (hm i)
+  exact ⟨Finset.sum_nonpos k, fun h => (mul_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonpos k).1 h 6 (Finset.mem_univ _))).resolve_left c6.ne'⟩
+
+/-- A side of the shadow that does not end at the tip is also a side for the new points. -/
+theorem NewTip.left {x : Fin 7 → ℝ³} {V : Finset ℝ³} (hV : NewTip x V) {i j : Fin 7} (hi : i ≠ 6) (hj : j ≠ 6) {u v : ℝ³}
+    (h : ∀ k, k ≠ i → k ≠ j → 0 < det3 (x j - x i) (x k - x i) u ∨ det3 (x j - x i) (x k - x i) u = 0 ∧ 0 < det3 (x j - x i) (x k - x i) v) :
+    ∀ w ∈ V, w ≠ x i → w ≠ x j → 0 < det3 (x j - x i) (w - x i) u ∨ det3 (x j - x i) (w - x i) u = 0 ∧ 0 < det3 (x j - x i) (w - x i) v := by
+  intro w hw w1 w2
+  rcases hV.sub w hw with ⟨k, rfl⟩ | ⟨c, c0, c6, hc, rfl⟩
+  · exact h k (fun e => w1 (e ▸ rfl)) fun e => w2 (e ▸ rfl)
+  have e : ∀ a y z : ℝ³, det3 a z y = ⟪cross y a, z⟫ := fun a y z => by
+    simp only [det3, cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
+    ring
+  have z : ∀ y : ℝ³, det3 (x j - x i) (x i - x i) y = 0 ∧ det3 (x j - x i) (x j - x i) y = 0 := fun y => by
+    constructor <;> simp only [det3, PiLp.sub_apply] <;> ring
+  have s : ∀ y : ℝ³, det3 (x j - x i) (∑ i, c i • x i - x i) y = ∑ k, c k * det3 (x j - x i) (x k - x i) y := fun y => by
+    simp only [e]; exact inner_sum_sub hc _ _
+  have n : ∀ k, 0 ≤ det3 (x j - x i) (x k - x i) u := fun k => by
+    by_cases h1 : k = i
+    · rw [h1, (z u).1]
+    by_cases h2 : k = j
+    · rw [h2, (z u).2]
+    exact (h k h1 h2).elim le_of_lt fun h => h.1.ge
+  have p : ∀ k ∈ Finset.univ, 0 ≤ c k * det3 (x j - x i) (x k - x i) u := fun k _ => mul_nonneg (c0 k) (n k)
+  rw [s, s]
+  rcases (Finset.sum_nonneg p).lt_or_eq with h0 | h0
+  · exact .inl h0
+  refine .inr ⟨h0.symm, ?_⟩
+  have zero : ∀ k, c k = 0 ∨ det3 (x j - x i) (x k - x i) u = 0 := fun k => mul_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonneg p).1 h0.symm k (Finset.mem_univ _))
+  refine Finset.sum_pos' (fun k _ => ?_) ⟨6, Finset.mem_univ _, mul_pos c6 ?_⟩
+  · rcases zero k with h1 | h1
+    · rw [h1, zero_mul]
+    by_cases h2 : k = i
+    · rw [h2, (z v).1, mul_zero]
+    by_cases h3 : k = j
+    · rw [h3, (z v).2, mul_zero]
+    exact mul_nonneg (c0 k) ((h k h2 h3).resolve_left h1.not_gt).2.le
+  · exact ((h 6 hi.symm hj.symm).resolve_left ((zero 6).resolve_left c6.ne').not_gt).2
+
+theorem NearTip.map {x : Fin 7 → ℝ³} {w : ℝ³} (h : NearTip x w) (s : ℝ) (a : ℝ³) : NearTip (fun i => a + s • x i) (a + s • w) := by
+  obtain ⟨c, c0, c6, hc, rfl⟩ := h
+  refine ⟨c, c0, c6, hc, ?_⟩
+  simp only [smul_add, Finset.sum_add_distrib, ← Finset.sum_smul, hc, one_smul, Finset.smul_sum]
+  exact congrArg (a + ·) (Finset.sum_congr rfl fun i _ => smul_comm _ _ _)
+
+theorem Opens.of_neg {x : Fin 7 → ℝ³} (h : Opens fun i => -x i) : Opens x := by
+  classical
+  intro V hV
+  refine Minimality.Frame.isLocallyRupert_neg _ (h _ ⟨fun i hi => Finset.mem_image_of_mem _ (hV.mem i hi), fun w hw => ?_⟩)
+  obtain ⟨w, hv, rfl⟩ := Finset.mem_image.1 hw
+  refine (hV.sub w hv).imp (fun ⟨i, h⟩ => ⟨i, by rw [h]⟩) fun h => ?_
+  simpa using h.map (-1) 0
+
+theorem Opens.add {x : Fin 7 → ℝ³} (h : Opens x) (a : ℝ³) : Opens fun i => a + x i := by
+  classical
+  intro V hV
+  have := isLocallyRupert_image_add a (V.image fun w => -a + w) (h _ ⟨fun i hi => Finset.mem_image.2 ⟨_, hV.mem i hi, neg_add_cancel_left _ _⟩, fun w hw => ?_⟩)
+  · rw [Finset.image_image] at this
+    convert this
+    exact (Finset.image_id.symm.trans (congrArg (Finset.image · V) (funext fun w => (add_neg_cancel_left a w).symm)))
+  obtain ⟨w, hv, rfl⟩ := Finset.mem_image.1 hw
+  refine (hV.sub w hv).imp (fun ⟨i, h⟩ => ⟨i, by rw [h, neg_add_cancel_left]⟩) fun h => ?_
+  simpa using h.map 1 (-a)
+
+theorem Opens.comp {x : Fin 7 → ℝ³} (e : Equiv.Perm (Fin 7)) (e6 : e 6 = 6) (h : Opens (x ∘ e)) : Opens x := fun V hV => by
+  refine h V ⟨fun i hi => hV.mem _ fun k => hi (e.injective (k.trans e6.symm)), fun w hw => (hV.sub w hw).imp (fun ⟨i, h⟩ => ⟨e.symm i, by simp [h]⟩) ?_⟩
+  rintro ⟨c, c0, c6, hc, rfl⟩
+  exact ⟨c ∘ e, fun i => c0 _, by simpa [e6] using c6, (Equiv.sum_comp e c).trans hc, (Equiv.sum_comp e fun i => c i • x i).symm⟩
+
+/-- **All solids between the six points and the seven points.** If `Opens x`, then every set of points of the solid that contains `x 0`, ..., `x 5` is locally Rupert. -/
+theorem Opens.between {x : Fin 7 → ℝ³} (h : Opens x) {V : Finset ℝ³} (h1 : ∀ i, i ≠ 6 → x i ∈ V) (h2 : (V : Set ℝ³) ⊆ convexHull ℝ (Set.range x)) : IsLocallyRupert V := by
+  classical
+  have h3 : convexHull ℝ (Set.range x) ⊆ {w | ∃ c : Fin 7 → ℝ, (∀ i, 0 ≤ c i) ∧ ∑ i, c i = 1 ∧ w = ∑ i, c i • x i} := by
+    refine convexHull_min ?_ ?_
+    · rintro _ ⟨i, rfl⟩
+      exact ⟨Pi.single i 1, fun j => by by_cases k : j = i <;> simp [k], by simp, by simp [Pi.single_apply]⟩
+    · rintro _ ⟨c, c0, hc, rfl⟩ _ ⟨d, d0, hd, rfl⟩ a b a0 b0 hab
+      refine ⟨fun i => a * c i + b * d i, fun i => add_nonneg (mul_nonneg a0 (c0 i)) (mul_nonneg b0 (d0 i)), ?_, ?_⟩
+      · rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hc, hd, mul_one, mul_one, hab]
+      · simp only [add_smul, mul_smul, Finset.sum_add_distrib, Finset.smul_sum]
+  -- the points of the hull of `x 0`, ..., `x 5` are not needed
+  have k := h (V.filter fun w => (∃ i, w = x i) ∨ NearTip x w) ⟨fun i hi => Finset.mem_filter.2 ⟨h1 i hi, .inl ⟨i, rfl⟩⟩, fun w hw => (Finset.mem_filter.1 hw).2⟩
+  have e : convexHull ℝ ((V.filter fun w => (∃ i, w = x i) ∨ NearTip x w : Finset ℝ³) : Set ℝ³) = convexHull ℝ (V : Set ℝ³) := by
+    refine (convexHull_mono (Finset.coe_subset.2 (Finset.filter_subset _ _))).antisymm (convexHull_min (fun w hw => ?_) (convex_convexHull ℝ _))
+    obtain ⟨c, c0, hc, rfl⟩ := h3 (h2 hw)
+    rcases (c0 6).lt_or_eq with c6 | c6
+    · exact subset_convexHull ℝ _ (Finset.mem_coe.2 (Finset.mem_filter.2 ⟨hw, .inr ⟨c, c0, c6, hc, rfl⟩⟩))
+    · have : ∑ i, c i • x i = ∑ i, c i • (if i = 6 then x 0 else x i) := Finset.sum_congr rfl fun i _ => by
+        by_cases k : i = 6
+        · rw [k, ← c6, zero_smul, zero_smul]
+        · simp only [k, ite_false]
+      rw [this]
+      refine (convex_convexHull ℝ _).sum_mem (fun i _ => c0 i) hc fun i _ => subset_convexHull ℝ _ (Finset.mem_coe.2 (Finset.mem_filter.2 ?_))
+      by_cases k : i = 6
+      · simp only [k, ite_true]; exact ⟨h1 0 (by decide), .inl ⟨0, rfl⟩⟩
+      · simp only [k, ite_false]; exact ⟨h1 i k, .inl ⟨i, rfl⟩⟩
+  unfold IsLocallyRupert at k ⊢
+  rwa [e] at k
+
+/-- The solid itself is one of these sets. -/
+theorem image_between (x : Fin 7 → ℝ³) : (∀ i, i ≠ 6 → x i ∈ Finset.univ.image x) ∧ ((Finset.univ.image x : Finset ℝ³) : Set ℝ³) ⊆ convexHull ℝ (Set.range x) :=
+  ⟨fun _ _ => Finset.mem_image_of_mem _ (Finset.mem_univ _), by simpa using subset_convexHull ℝ (Set.range x)⟩
+
 /-! ## The outline -/
 
 /-- The edge from `x m` to `x n` is between a face that is visible along `u` (after a small tilt toward `v`) and a hidden face. -/
@@ -69,16 +207,27 @@ theorem inner_le {x : Fin 7 → ℝ³} {s : Finset (Fin 7)} {m : ℝ³} (h : IsO
   · exact (inner_eq h hi hj).le
   · exact (inner_lt h hi hj).le
 
-theorem rim {x : Fin 7 → ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (k : ℕ) (hk : 4 ≤ k) (l : ZMod k → Fin 7) (hl : Function.Injective l) (hs : ∀ i, Side x u v (l i) (l (i + 1)))
+theorem rim_of {x : Fin 7 → ℝ³} {V : Finset ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (k : ℕ) (hk : 4 ≤ k) (l : ZMod k → Fin 7) (hl : Function.Injective l) (hV : HasPath x l V) (hs : ∀ i, Side x u v (l i) (l (i + 1)))
     (hp : ∀ i j, j ≠ i → j ≠ i + 1 → i ≠ j + 1 → ⟪x (l (i - 1)), u⟫ ≤ ⟪x (l i), u⟫ → ⟪x (l (i + 1)), u⟫ ≤ ⟪x (l i), u⟫ →
-      ⟪x (l (j - 1)), u⟫ ≤ ⟪x (l j), u⟫ → ⟪x (l (j + 1)), u⟫ ≤ ⟪x (l j), u⟫ → False) : IsLocallyRupert (Finset.univ.image x) := by
+      ⟪x (l (j - 1)), u⟫ ≤ ⟪x (l j), u⟫ → ⟪x (l (j + 1)), u⟫ ≤ ⟪x (l j), u⟫ → False) : IsLocallyRupert V := by
   choose F G S S' hF hG hS hd hFv hGv using hs
   have m1 : ∀ i, l i ∈ S i ∧ l i ∈ S' i := fun i => Finset.mem_inter.1 (by rw [hS]; simp)
   have m2 : ∀ i, l (i + 1) ∈ S i ∧ l (i + 1) ∈ S' i := fun i => Finset.mem_inter.1 (by rw [hS]; simp)
   refine oneHillNextToAViewIsLocallyRupert _ u v k (fun i => x (l i)) F G hu hk (hx.comp hl)
-    (fun i => ⟨by simp, inner_eq (hF i) (m1 i).1 (m2 i).1, inner_eq (hG i) (m1 i).2 (m2 i).2, hd i⟩) ?_ hFv hGv hp
+    (fun i => ⟨hV.1 i, inner_eq (hF i) (m1 i).1 (m2 i).1, inner_eq (hG i) (m1 i).2 (m2 i).2, hd i⟩) ?_ hFv hGv hp
   intro i w hw
-  obtain ⟨j, -, rfl⟩ := Finset.mem_image.1 hw
+  rcases hV.2 w hw with ⟨j, rfl⟩ | ⟨h6, hw⟩
+  swap
+  · have a := hw.inner_le (inner_le (hF i) (m1 i).1)
+    have b := hw.inner_le (inner_le (hG i) (m1 i).2)
+    refine ⟨a.1, b.1, fun e1 e2 => ?_⟩
+    have h1 : 6 ∈ S i := by by_contra h; exact (inner_lt (hF i) (m1 i).1 h).ne (a.2 e1)
+    have h2 : 6 ∈ S' i := by by_contra h; exact (inner_lt (hG i) (m1 i).2 h).ne (b.2 e2)
+    have h3 : 6 ∈ S i ∩ S' i := Finset.mem_inter.2 ⟨h1, h2⟩
+    rw [hS] at h3
+    rcases Finset.mem_insert.1 h3 with h | h
+    · exact absurd h.symm (h6 i)
+    · exact absurd (Finset.mem_singleton.1 h).symm (h6 (i + 1))
   refine ⟨inner_le (hF i) (m1 i).1 j, inner_le (hG i) (m1 i).2 j, fun e1 e2 => ?_⟩
   have h1 : j ∈ S i := by by_contra h; exact (inner_lt (hF i) (m1 i).1 h).ne e1
   have h2 : j ∈ S' i := by by_contra h; exact (inner_lt (hG i) (m1 i).2 h).ne e2
@@ -88,16 +237,21 @@ theorem rim {x : Fin 7 → ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu 
   · exact .inl (by rw [h])
   · exact .inr (by rw [Finset.mem_singleton.1 h])
 
+theorem rim {x : Fin 7 → ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (k : ℕ) (hk : 4 ≤ k) (l : ZMod k → Fin 7) (hl : Function.Injective l) (hs : ∀ i, Side x u v (l i) (l (i + 1)))
+    (hp : ∀ i j, j ≠ i → j ≠ i + 1 → i ≠ j + 1 → ⟪x (l (i - 1)), u⟫ ≤ ⟪x (l i), u⟫ → ⟪x (l (i + 1)), u⟫ ≤ ⟪x (l i), u⟫ →
+      ⟪x (l (j - 1)), u⟫ ≤ ⟪x (l j), u⟫ → ⟪x (l (j + 1)), u⟫ ≤ ⟪x (l j), u⟫ → False) : IsLocallyRupert (Finset.univ.image x) :=
+  rim_of hx hu k hk l hl (.image x l) hs hp
+
 theorem heights {x : Fin 7 → ℝ³} {u : ℝ³} (m n : Fin 7) : ⟪x m, u⟫ ≤ ⟪x n, u⟫ ↔ ⟪x m - x 6, u⟫ ≤ ⟪x n - x 6, u⟫ := by
   rw [inner_sub_left, inner_sub_left, sub_le_sub_iff_right]
 
-theorem rim4 {x : Fin 7 → ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (a b c d : Fin 7) (hn : Function.Injective ![a, b, c, d])
+theorem rim4_of {x : Fin 7 → ℝ³} {V : Finset ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (a b c d : Fin 7) (hn : Function.Injective ![a, b, c, d]) (hV : HasPath x ![a, b, c, d] V)
     (h1 : Side x u v a b) (h2 : Side x u v b c) (h3 : Side x u v c d) (h4 : Side x u v d a)
     (p1 : ⟪x b - x 6, u⟫ ≤ ⟪x a - x 6, u⟫ → ⟪x d - x 6, u⟫ ≤ ⟪x a - x 6, u⟫ → ⟪x b - x 6, u⟫ ≤ ⟪x c - x 6, u⟫ → ⟪x d - x 6, u⟫ ≤ ⟪x c - x 6, u⟫ → False)
     (p2 : ⟪x a - x 6, u⟫ ≤ ⟪x b - x 6, u⟫ → ⟪x c - x 6, u⟫ ≤ ⟪x b - x 6, u⟫ → ⟪x a - x 6, u⟫ ≤ ⟪x d - x 6, u⟫ → ⟪x c - x 6, u⟫ ≤ ⟪x d - x 6, u⟫ → False) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    IsLocallyRupert V := by
   simp only [← heights] at p1 p2
-  refine rim (v := v) hx hu 4 le_rfl (![a, b, c, d] : Fin 4 → Fin 7) hn ?_ ?_
+  refine rim_of (v := v) hx hu 4 le_rfl (![a, b, c, d] : Fin 4 → Fin 7) hn hV ?_ ?_
   · intro i; fin_cases i
     exacts [h1, h2, h3, h4]
   · intro i j e1 e2 e3
@@ -110,14 +264,21 @@ theorem rim4 {x : Fin 7 → ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu
     | exact fun k1 k2 k3 k4 => p2 k1 k2 k4 k3
     | exact fun k1 k2 k3 k4 => p2 k3 k4 k2 k1
 
-theorem rim5 {x : Fin 7 → ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (a b c d e : Fin 7) (hn : Function.Injective ![a, b, c, d, e])
+theorem rim4 {x : Fin 7 → ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (a b c d : Fin 7) (hn : Function.Injective ![a, b, c, d])
+    (h1 : Side x u v a b) (h2 : Side x u v b c) (h3 : Side x u v c d) (h4 : Side x u v d a)
+    (p1 : ⟪x b - x 6, u⟫ ≤ ⟪x a - x 6, u⟫ → ⟪x d - x 6, u⟫ ≤ ⟪x a - x 6, u⟫ → ⟪x b - x 6, u⟫ ≤ ⟪x c - x 6, u⟫ → ⟪x d - x 6, u⟫ ≤ ⟪x c - x 6, u⟫ → False)
+    (p2 : ⟪x a - x 6, u⟫ ≤ ⟪x b - x 6, u⟫ → ⟪x c - x 6, u⟫ ≤ ⟪x b - x 6, u⟫ → ⟪x a - x 6, u⟫ ≤ ⟪x d - x 6, u⟫ → ⟪x c - x 6, u⟫ ≤ ⟪x d - x 6, u⟫ → False) :
+    IsLocallyRupert (Finset.univ.image x) :=
+  rim4_of hx hu a b c d hn (.image x _) h1 h2 h3 h4 p1 p2
+
+theorem rim5_of {x : Fin 7 → ℝ³} {V : Finset ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (a b c d e : Fin 7) (hn : Function.Injective ![a, b, c, d, e]) (hV : HasPath x ![a, b, c, d, e] V)
     (h1 : Side x u v a b) (h2 : Side x u v b c) (h3 : Side x u v c d) (h4 : Side x u v d e) (h5 : Side x u v e a)
     (p1 : ⟪x b - x 6, u⟫ < ⟪x a - x 6, u⟫) (p2 : ⟪x c - x 6, u⟫ < ⟪x b - x 6, u⟫) (p3 : ⟪x d - x 6, u⟫ < ⟪x c - x 6, u⟫) :
-    IsLocallyRupert (Finset.univ.image x) := by
+    IsLocallyRupert V := by
   have q1 := lt_of_not_ge fun h => not_le.2 p1 ((heights _ _).1 h)
   have q2 := lt_of_not_ge fun h => not_le.2 p2 ((heights _ _).1 h)
   have q3 := lt_of_not_ge fun h => not_le.2 p3 ((heights _ _).1 h)
-  refine rim (v := v) hx hu 5 (by norm_num) (![a, b, c, d, e] : Fin 5 → Fin 7) hn ?_ ?_
+  refine rim_of (v := v) hx hu 5 (by norm_num) (![a, b, c, d, e] : Fin 5 → Fin 7) hn hV ?_ ?_
   · intro i; fin_cases i
     exacts [h1, h2, h3, h4, h5]
   · intro i j e1 e2 e3
@@ -131,6 +292,12 @@ theorem rim5 {x : Fin 7 → ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu
     | exact fun k1 k2 k3 k4 => not_le.2 q2 k3
     | exact fun k1 k2 k3 k4 => not_le.2 q3 k1
     | exact fun k1 k2 k3 k4 => not_le.2 q3 k3
+
+theorem rim5 {x : Fin 7 → ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (a b c d e : Fin 7) (hn : Function.Injective ![a, b, c, d, e])
+    (h1 : Side x u v a b) (h2 : Side x u v b c) (h3 : Side x u v c d) (h4 : Side x u v d e) (h5 : Side x u v e a)
+    (p1 : ⟪x b - x 6, u⟫ < ⟪x a - x 6, u⟫) (p2 : ⟪x c - x 6, u⟫ < ⟪x b - x 6, u⟫) (p3 : ⟪x d - x 6, u⟫ < ⟪x c - x 6, u⟫) :
+    IsLocallyRupert (Finset.univ.image x) :=
+  rim5_of hx hu a b c d e hn (.image x _) h1 h2 h3 h4 h5 p1 p2 p3
 
 theorem rim5' {x : Fin 7 → ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (a b c d e : Fin 7) (hn : Function.Injective ![a, b, c, d, e])
     (h1 : Side x u v a b) (h2 : Side x u v b c) (h3 : Side x u v c d) (h4 : Side x u v d e) (h5 : Side x u v e a)
@@ -298,6 +465,10 @@ theorem Solid.injective (H : Solid x q t f g) : Function.Injective x := by
 theorem relabel {s s' : Finset (Fin 7)} {m : ℝ³} (h : IsOuterNormal x s m) (π : Fin 7 → Fin 7) (hs : ∀ i, i ∈ s' ↔ π i ∈ s) : IsOuterNormal (x ∘ π) s' m := fun i hi j =>
   ⟨fun hj => (h (π i) ((hs i).1 hi) (π j)).1 ((hs j).1 hj), fun hj => (h (π i) ((hs i).1 hi) (π j)).2 fun k => hj ((hs j).2 k)⟩
 
+theorem not_swap' (hN : ¬ Opens x) : ¬ Opens (x ∘ ![1, 0, 2, 4, 3, 5, 6]) := fun h => hN (Opens.comp (.ofBijective ![1, 0, 2, 4, 3, 5, 6] (by decide)) rfl h)
+
+theorem not_cycle' (hN : ¬ Opens x) : ¬ Opens (x ∘ ![1, 2, 0, 4, 5, 3, 6]) := fun h => hN (Opens.comp (.ofBijective ![1, 2, 0, 4, 5, 3, 6] (by decide)) rfl h)
+
 theorem image_comp (π : Fin 7 → Fin 7) (hπ : Function.Surjective π) : Finset.univ.image (x ∘ π) = Finset.univ.image x := by
   rw [← Finset.image_image, Finset.image_univ_of_surjective hπ]
 
@@ -392,8 +563,9 @@ theorem coef {R S d y r : ℝ} (hR : 0 < R) (hS : 1 < S) (hd : 0 < d) (hr : 0 < 
   linarith [mul_lt_mul_of_pos_left h2 hR]
 
 /-- **The triangular shadow.** -/
-theorem Cap.triangle (H : Cap x q t f)
-    (hc : 1 < q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) + q 1 1 / (q 1 0 + q 1 1 + q 1 2 - 1) + q 2 2 / (q 2 0 + q 2 1 + q 2 2 - 1)) : IsLocallyRupert (Finset.univ.image x) := by
+theorem Cap.triangle' (H : Cap x q t f)
+    (hc : 1 < q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) + q 1 1 / (q 1 0 + q 1 1 + q 1 2 - 1) + q 2 2 / (q 2 0 + q 2 1 + q 2 2 - 1)) : Opens x := by
+  intro V hV
   obtain ⟨⟨p00, p01, p02⟩, ⟨p10, p11, p12⟩, p20, p21, p22⟩ := H.pos
   obtain ⟨⟨R0, R1, R2⟩, ⟨c01, c02⟩, ⟨c10, c12⟩, c20, c21⟩ := H.excess
   have a0 := H.a0
@@ -441,12 +613,26 @@ theorem Cap.triangle (H : Cap x q t f)
     nth_rewrite 1 [this]
     module
   refine triangularShadowIsLocallyRupert _ (Minimality.TriangularShadow.hasTriangularShadow_of_weights (u := v₀ • (x 0 - x 6) + v₁ • (x 1 - x 6) + v₂ • (x 2 - x 6))
-    (a := x 0) (b := x 1) (c := x 2) (by simp) (by simp) (by simp) ?_ ?_)
+    (a := x 0) (b := x 1) (c := x 2) (hV.mem 0 (by decide)) (hV.mem 1 (by decide)) (hV.mem 2 (by decide)) ?_ ?_)
   · have : Minimality.det3 (x 1 - x 0) (x 2 - x 0) (v₀ • (x 0 - x 6) + v₁ • (x 1 - x 6) + v₂ • (x 2 - x 6)) = (v₀ + v₁ + v₂) * det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6) := by
       rw [← det_eq]; simp only [det3, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul]; ring
     rw [this, hv, one_mul]; exact hD
   · intro y hy n0 n1 n2
-    obtain ⟨i, -, rfl⟩ := Finset.mem_image.1 hy
+    rcases hV.sub y hy with ⟨i, rfl⟩ | ⟨c, c0, c6, hc, rfl⟩
+    swap
+    · -- the coordinates of a convex combination
+      rw [Fin.sum_univ_seven] at hc
+      have pos : ∀ {a b d e : ℝ}, 0 < a → 0 < b → 0 < d → 0 < e → ∀ l, 0 ≤ c l → 0 < c l + c 3 * a + c 4 * b + c 5 * d + c 6 * e := fun ha hb hd he l hl => by
+        linarith [mul_nonneg (c0 3) ha.le, mul_nonneg (c0 4) hb.le, mul_nonneg (c0 5) hd.le, mul_pos c6 he]
+      refine key _ (c 0 + c 3 * q 0 0 + c 4 * q 1 0 + c 5 * q 2 0) (c 1 + c 3 * q 0 1 + c 4 * q 1 1 + c 5 * q 2 1) (c 2 + c 3 * q 0 2 + c 4 * q 1 2 + c 5 * q 2 2)
+        (c 3 * r₀ + c 4 * r₁ + c 5 * r₂ - c 6) ?_ ?_ ?_ ?_ ?_
+      · have : ∑ i, c i • x i - x 6 = c 0 • (x 0 - x 6) + c 1 • (x 1 - x 6) + c 2 • (x 2 - x 6) + c 3 • (x 3 - x 6) + c 4 • (x 4 - x 6) + c 5 • (x 5 - x 6) := by
+          rw [Fin.sum_univ_seven]; linear_combination (norm := module) hc • x 6
+        rw [this, a0, a1, a2]; module
+      · linear_combination hc + c 3 * r0 + c 4 * r1 + c 5 * r2
+      · exact lt_of_lt_of_eq (pos z00 z10 z20 w0 0 (c0 0)) (by ring)
+      · exact lt_of_lt_of_eq (pos z01 z11 z21 w1 1 (c0 1)) (by ring)
+      · exact lt_of_lt_of_eq (pos z02 z12 z22 w2 2 (c0 2)) (by ring)
     fin_cases i
     · exact absurd rfl n0
     · exact absurd rfl n1
@@ -455,6 +641,10 @@ theorem Cap.triangle (H : Cap x q t f)
     · exact key _ _ _ _ _ a1 r1 z10 z11 z12
     · exact key _ _ _ _ _ a2 r2 z20 z21 z22
     · exact key (x 6) 0 0 0 (-1) (by simp) (by norm_num) (by linarith) (by linarith) (by linarith)
+
+theorem Cap.triangle (H : Cap x q t f)
+    (hc : 1 < q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) + q 1 1 / (q 1 0 + q 1 1 + q 1 2 - 1) + q 2 2 / (q 2 0 + q 2 1 + q 2 2 - 1)) : IsLocallyRupert (Finset.univ.image x) :=
+  (H.triangle' hc).self
 
 /-! ## The edges of the outlines -/
 
@@ -556,7 +746,7 @@ theorem Solid.tip_view (H : Solid x q t f g) (hs : 1 < q 0 1 + q 0 2) (h1 : 0 < 
 /-- **The outline with four corners.** In the direction `u`, the plane of `x 0`, `x 2`, `x 4` is seen as a line. -/
 theorem Solid.quad_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6)) {s₀ s₁ : ℝ} (h0 : 0 < s₀) (h1 : 0 < s₁) {u : ℝ³} (hu : u = s₀ • (x 0 - x 6) + s₁ • (x 1 - x 6) + (0 : ℝ) • (x 2 - x 6))
     (hf0 : ⟪f 0, u⟫ < 0) (hf1 : ⟪f 1, u⟫ = 0) (hg1 : 0 < ⟪g 1, u⟫) (hg2 : 0 < ⟪g 2, u⟫) (hZ : ⟪x 2 - x 6, u⟫ ≤ 0)
-    (h : ⟪x 0 - x 6, u⟫ < ⟪x 1 - x 6, u⟫ ∨ ⟪x 3 - x 6, u⟫ < ⟪x 0 - x 6, u⟫ ∧ ⟪x 2 - x 6, u⟫ < ⟪x 3 - x 6, u⟫) (hJ : ⟪x 0 - x 6, u⟫ ≤ ⟪x 1 - x 6, u⟫) : IsLocallyRupert (Finset.univ.image x) := by
+    (h : ⟪x 0 - x 6, u⟫ < ⟪x 1 - x 6, u⟫ ∨ ⟪x 3 - x 6, u⟫ < ⟪x 0 - x 6, u⟫ ∧ ⟪x 2 - x 6, u⟫ < ⟪x 3 - x 6, u⟫) (hJ : ⟪x 0 - x 6, u⟫ ≤ ⟪x 1 - x 6, u⟫) : Opens x := by
   obtain ⟨⟨e1, e2⟩, ⟨e3, e4⟩, e5, e6⟩ := H.tip
   obtain ⟨⟨h1', h2', h3'⟩, ⟨d0, d1, -⟩, ⟨-, c1, -⟩, -, ⟨k3, -⟩, -⟩ := H.next
   obtain ⟨⟨p00, p01, p02⟩, -⟩ := H.pos
@@ -574,7 +764,7 @@ theorem Solid.quad_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x
   have w1 : ⟪t 1, u⟫ = -s₁ := by rw [hu, comb, H.nt1, e3, e4]; ring
   have w2 : ⟪t 2, u⟫ = 0 := by rw [hu, comb, e5, e6]; ring
   obtain ⟨m1, m2, m3, m4, -⟩ := H.sides hD u (x 2 - x 6)
-  refine rim4 (v := x 2 - x 6) H.injective hu0 0 1 3 2 (by decide) (m1 (.inl (by linarith)) (.inr ⟨w2, by rw [H.nt2]; norm_num⟩)) (m2 (.inl hg1) (.inl hf0)) (m3 (.inl hg2) (.inl hf0))
+  refine fun V hV => rim4_of (v := x 2 - x 6) H.injective hu0 0 1 3 2 (by decide) (hV.path (by decide)) (m1 (.inl (by linarith)) (.inr ⟨w2, by rw [H.nt2]; norm_num⟩)) (m2 (.inl hg1) (.inl hf0)) (m3 (.inl hg2) (.inl hf0))
     (m4 (.inr ⟨hf1, by rw [H.nf1]; norm_num⟩) (.inl (by linarith))) ?_ ?_
   · intro a b c d
     rcases h with h | h <;> linarith
@@ -610,21 +800,21 @@ theorem Solid.quad_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x
 /-- **The outline with five corners.** -/
 theorem Solid.pentagon_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6)) {s₀ s₁ : ℝ} (h0 : 0 < s₀) (h1 : 0 < s₁) {u : ℝ³} (hu : u = s₀ • (x 0 - x 6) + s₁ • (x 1 - x 6) + (0 : ℝ) • (x 2 - x 6))
     (hf0 : ⟪f 0, u⟫ < 0) (hf1 : ⟪f 1, u⟫ < 0) (hg0 : 0 < ⟪g 0, u⟫) (hg1 : 0 < ⟪g 1, u⟫) (hg2 : 0 < ⟪g 2, u⟫)
-    (hI : ⟪x 1 - x 6, u⟫ < ⟪x 0 - x 6, u⟫) (hP : ⟪x 3 - x 6, u⟫ < ⟪x 1 - x 6, u⟫) (hZ : ⟪x 2 - x 6, u⟫ < ⟪x 3 - x 6, u⟫) : IsLocallyRupert (Finset.univ.image x) := by
+    (hI : ⟪x 1 - x 6, u⟫ < ⟪x 0 - x 6, u⟫) (hP : ⟪x 3 - x 6, u⟫ < ⟪x 1 - x 6, u⟫) (hZ : ⟪x 2 - x 6, u⟫ < ⟪x 3 - x 6, u⟫) : Opens x := by
   obtain ⟨⟨e1, e2⟩, -, e5, e6⟩ := H.tip
   obtain ⟨⟨h1', h2', h3'⟩, -⟩ := H.next
   have hu0 : u ≠ 0 := fun k => by rw [k, inner_zero_right] at hf0; exact lt_irrefl _ hf0
   have v2 : ⟪f 2, u⟫ = s₀ + s₁ := by rw [hu, comb, H.nf2, h3']; ring
   have w2 : ⟪t 2, u⟫ = 0 := by rw [hu, comb, e5, e6]; ring
   obtain ⟨m1, m2, m3, -, m5, m6, -⟩ := H.sides hD u (x 2 - x 6)
-  exact rim5 (v := x 2 - x 6) H.injective hu0 0 1 3 2 4 (by decide) (m1 (.inl (by linarith)) (.inr ⟨w2, by rw [H.nt2]; norm_num⟩)) (m2 (.inl hg1) (.inl hf0)) (m3 (.inl hg2) (.inl hf0))
+  exact fun V hV => rim5_of (v := x 2 - x 6) H.injective hu0 0 1 3 2 4 (by decide) (hV.path (by decide)) (m1 (.inl (by linarith)) (.inr ⟨w2, by rw [H.nt2]; norm_num⟩)) (m2 (.inl hg1) (.inl hf0)) (m3 (.inl hg2) (.inl hf0))
     (m5 (.inl hg2) (.inl hf1)) (m6 (.inl hg0) (.inl hf1)) hI hP hZ
 
 theorem Solid.quad (H : Solid x q t f g) {s₀ s₁ : ℝ} (h0 : 0 < s₀) (h1 : 0 < s₁) {u : ℝ³} (hu : u = s₀ • (x 0 - x 6) + s₁ • (x 1 - x 6) + (0 : ℝ) • (x 2 - x 6))
     (hf0 : ⟪f 0, u⟫ < 0) (hf1 : ⟪f 1, u⟫ = 0) (hg1 : 0 < ⟪g 1, u⟫) (hg2 : 0 < ⟪g 2, u⟫) (hZ : ⟪x 2 - x 6, u⟫ ≤ 0)
-    (h : ⟪x 0 - x 6, u⟫ < ⟪x 1 - x 6, u⟫ ∨ ⟪x 3 - x 6, u⟫ < ⟪x 0 - x 6, u⟫ ∧ ⟪x 2 - x 6, u⟫ < ⟪x 3 - x 6, u⟫) (hJ : ⟪x 0 - x 6, u⟫ ≤ ⟪x 1 - x 6, u⟫) : IsLocallyRupert (Finset.univ.image x) := by
+    (h : ⟪x 0 - x 6, u⟫ < ⟪x 1 - x 6, u⟫ ∨ ⟪x 3 - x 6, u⟫ < ⟪x 0 - x 6, u⟫ ∧ ⟪x 2 - x 6, u⟫ < ⟪x 3 - x 6, u⟫) (hJ : ⟪x 0 - x 6, u⟫ ≤ ⟪x 1 - x 6, u⟫) : Opens x := by
   rcases lt_or_gt_of_ne H.det_ne with hD | hD
-  · refine of_neg (H.neg.quad_aux (u := -u) ?_ h0 h1 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
+  · refine Opens.of_neg (H.neg.quad_aux (u := -u) ?_ h0 h1 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
     · simp only [neg_sub', det_neg]; linarith
     · rw [hu]; simp only [neg_sub', smul_neg, neg_add]
     all_goals simp only [neg_sub', inner_neg_neg]; assumption
@@ -632,9 +822,9 @@ theorem Solid.quad (H : Solid x q t f g) {s₀ s₁ : ℝ} (h0 : 0 < s₀) (h1 :
 
 theorem Solid.pentagon (H : Solid x q t f g) {s₀ s₁ : ℝ} (h0 : 0 < s₀) (h1 : 0 < s₁) {u : ℝ³} (hu : u = s₀ • (x 0 - x 6) + s₁ • (x 1 - x 6) + (0 : ℝ) • (x 2 - x 6))
     (hf0 : ⟪f 0, u⟫ < 0) (hf1 : ⟪f 1, u⟫ < 0) (hg0 : 0 < ⟪g 0, u⟫) (hg1 : 0 < ⟪g 1, u⟫) (hg2 : 0 < ⟪g 2, u⟫)
-    (hI : ⟪x 1 - x 6, u⟫ < ⟪x 0 - x 6, u⟫) (hP : ⟪x 3 - x 6, u⟫ < ⟪x 1 - x 6, u⟫) (hZ : ⟪x 2 - x 6, u⟫ < ⟪x 3 - x 6, u⟫) : IsLocallyRupert (Finset.univ.image x) := by
+    (hI : ⟪x 1 - x 6, u⟫ < ⟪x 0 - x 6, u⟫) (hP : ⟪x 3 - x 6, u⟫ < ⟪x 1 - x 6, u⟫) (hZ : ⟪x 2 - x 6, u⟫ < ⟪x 3 - x 6, u⟫) : Opens x := by
   rcases lt_or_gt_of_ne H.det_ne with hD | hD
-  · refine of_neg (H.neg.pentagon_aux (u := -u) ?_ h0 h1 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
+  · refine Opens.of_neg (H.neg.pentagon_aux (u := -u) ?_ h0 h1 ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
     · simp only [neg_sub', det_neg]; linarith
     · rw [hu]; simp only [neg_sub', smul_neg, neg_add]
     all_goals simp only [neg_sub', inner_neg_neg]; assumption
@@ -659,7 +849,7 @@ theorem Solid.pair (H : Solid x q t f g) (h01 : ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0
     (hc : q 0 0 * (q 1 0 + q 1 1 + q 1 2 - 1) + q 1 1 * (q 0 0 + q 0 1 + q 0 2 - 1) < (q 0 0 + q 0 1 + q 0 2 - 1) * (q 1 0 + q 1 1 + q 1 2 - 1))
     (g0 : 0 < q 0 0 + (q 0 1 + q 0 2 - 1) * ⟪g 0, x 1 - x 6⟫) (g1 : 0 < (q 1 0 + q 1 2 - 1) * ⟪g 1, x 0 - x 6⟫ + q 1 1)
     (g2 : 0 < q 0 0 * ⟪g 2, x 0 - x 6⟫ + (q 0 1 + q 0 2 - 1) * ⟪g 2, x 1 - x 6⟫) (g2' : 0 < (q 1 0 + q 1 2 - 1) * ⟪g 2, x 0 - x 6⟫ + q 1 1 * ⟪g 2, x 1 - x 6⟫)
-    (hN : ¬ IsLocallyRupert (Finset.univ.image x)) :
+    (hN : ¬ Opens x) :
     q 0 2 * -((⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫) * ⟪x 0 - x 6, x 2 - x 6⟫ + (⟪x 0 - x 6, x 0 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫) * ⟪x 1 - x 6, x 2 - x 6⟫) ≤
       (q 0 0 + q 0 1 - 1) * (⟪x 0 - x 6, x 0 - x 6⟫ * ⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫ ^ 2) ∧
     0 < ⟪x 0 - x 6, x 0 - x 6⟫ * ⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫ ^ 2 := by
@@ -705,8 +895,7 @@ theorem Solid.pair (H : Solid x q t f g) (h01 : ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0
     obtain ⟨i0, i1, i2, -⟩ := hh s₀ s₁
     obtain ⟨j0, j1⟩ := hf s₀ s₁
     obtain ⟨l0, -, l2⟩ := hg s₀ s₁
-    have hN' : ¬ IsLocallyRupert (Finset.univ.image (x ∘ ![1, 0, 2, 4, 3, 5, 6])) := by rwa [image_comp _ (by decide)]
-    refine hN' (H.swap.quad (u := s₀ • (x 0 - x 6) + s₁ • (x 1 - x 6) + (0 : ℝ) • (x 2 - x 6)) h1 h0 e ?_ ?_ ?_ ?_ ?_ (.inl ?_) ?_)
+    refine not_swap' hN (H.swap.quad (u := s₀ • (x 0 - x 6) + s₁ • (x 1 - x 6) + (0 : ℝ) • (x 2 - x 6)) h1 h0 e ?_ ?_ ?_ ?_ ?_ (.inl ?_) ?_)
     · exact neg_of_mul_neg_right (a := q 1 1) (j1.trans_lt (by linarith)) p11.le
     · exact (mul_eq_zero.1 (j0.trans (by linarith))).resolve_left p00.ne'
     · exact k3.trans_eq l0.symm
@@ -831,23 +1020,34 @@ theorem not_swap (hN : ¬ IsLocallyRupert (Finset.univ.image x)) : ¬ IsLocallyR
 
 theorem not_cycle (hN : ¬ IsLocallyRupert (Finset.univ.image x)) : ¬ IsLocallyRupert (Finset.univ.image (x ∘ ![1, 2, 0, 4, 5, 3, 6])) := by rwa [image_comp _ (by decide)]
 
-theorem Cap.sum_le (H : Cap x q t f) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) :
-    q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) + q 1 1 / (q 1 0 + q 1 1 + q 1 2 - 1) + q 2 2 / (q 2 0 + q 2 1 + q 2 2 - 1) ≤ 1 := not_lt.1 fun h => hN (H.triangle h)
+theorem Cap.sum_le' (H : Cap x q t f) (hN : ¬ Opens x) :
+    q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) + q 1 1 / (q 1 0 + q 1 1 + q 1 2 - 1) + q 2 2 / (q 2 0 + q 2 1 + q 2 2 - 1) ≤ 1 := not_lt.1 fun h => hN (H.triangle' h)
 
-theorem Cap.two (H : Cap x q t f) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) :
+theorem Cap.sum_le (H : Cap x q t f) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) :
+    q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) + q 1 1 / (q 1 0 + q 1 1 + q 1 2 - 1) + q 2 2 / (q 2 0 + q 2 1 + q 2 2 - 1) ≤ 1 :=
+  H.sum_le' (not_opens hN)
+
+theorem Cap.two' (H : Cap x q t f) (hN : ¬ Opens x) :
     q 0 0 * (q 1 0 + q 1 1 + q 1 2 - 1) + q 1 1 * (q 0 0 + q 0 1 + q 0 2 - 1) < (q 0 0 + q 0 1 + q 0 2 - 1) * (q 1 0 + q 1 1 + q 1 2 - 1) := by
-  have h := H.sum_le hN
+  have h := H.sum_le' hN
   obtain ⟨⟨R0, R1, R2⟩, -⟩ := H.excess
   have h2 := div_pos H.pos.2.2.2.2 R2
   have h3 : q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) + q 1 1 / (q 1 0 + q 1 1 + q 1 2 - 1) < 1 := by linarith
   rw [div_add_div _ _ R0.ne' R1.ne', div_lt_one (mul_pos R0 R1)] at h3
   linarith
 
-theorem Cap.one (H : Cap x q t f) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) : 1 < q 0 1 + q 0 2 := by
-  have h := H.two hN
+theorem Cap.two (H : Cap x q t f) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) :
+    q 0 0 * (q 1 0 + q 1 1 + q 1 2 - 1) + q 1 1 * (q 0 0 + q 0 1 + q 0 2 - 1) < (q 0 0 + q 0 1 + q 0 2 - 1) * (q 1 0 + q 1 1 + q 1 2 - 1) :=
+  H.two' (not_opens hN)
+
+theorem Cap.one' (H : Cap x q t f) (hN : ¬ Opens x) : 1 < q 0 1 + q 0 2 := by
+  have h := H.two' hN
   obtain ⟨⟨R0, R1, -⟩, -⟩ := H.excess
   have : 0 < (q 1 0 + q 1 1 + q 1 2 - 1) * (q 0 1 + q 0 2 - 1) := by linarith [mul_pos H.pos.2.1.2.1 R0]
   linarith [pos_of_mul_pos_right this R1.le]
+
+theorem Cap.one (H : Cap x q t f) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) : 1 < q 0 1 + q 0 2 :=
+  H.one' (not_opens hN)
 
 theorem Solid.tips (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) :
     ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0 ∧ ⟪x 0 - x 6, x 2 - x 6⟫ ≤ 0 ∧ ⟪x 1 - x 6, x 2 - x 6⟫ ≤ 0 :=
@@ -865,19 +1065,25 @@ theorem Solid.lt_one' (H : Solid x q t f g) (P : Pos x g) : q 0 1 < 1 := by
   linarith [mul_pos H.pos.1.1 P.b10, mul_pos H.pos.1.2.2 P.b12]
 
 /-- The conclusion of `Solid.pair` if all products are positive. -/
-theorem Solid.row (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) :
+theorem Solid.row' (H : Solid x q t f g) (P : Pos x g) (h1 : ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0) (h2 : ⟪x 0 - x 6, x 2 - x 6⟫ ≤ 0) (h3 : ⟪x 1 - x 6, x 2 - x 6⟫ ≤ 0) (hN : ¬ Opens x) :
     q 0 2 * -((⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫) * ⟪x 0 - x 6, x 2 - x 6⟫ + (⟪x 0 - x 6, x 0 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫) * ⟪x 1 - x 6, x 2 - x 6⟫) ≤
       (q 0 0 + q 0 1 - 1) * (⟪x 0 - x 6, x 0 - x 6⟫ * ⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫ ^ 2) ∧
     0 < ⟪x 0 - x 6, x 0 - x 6⟫ * ⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫ ^ 2 := by
-  obtain ⟨h1, h2, h3⟩ := H.tips P hN
-  have l := H.one hN
-  have r := H.swap.one (not_swap hN)
+  have l := H.one' hN
+  have r := H.swap.one' (not_swap' hN)
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at r
   obtain ⟨⟨p0, -⟩, ⟨-, p1, -⟩, -⟩ := H.pos
   have l' := sub_pos.2 l
   have r' := sub_pos.2 r
-  exact H.pair h1 h2 h3 (H.lt_one P).le (H.two hN) (add_pos p0 (mul_pos l' P.b01)) (add_pos (mul_pos r' P.b10) p1) (add_pos (mul_pos p0 P.b20) (mul_pos l' P.b21))
+  exact H.pair h1 h2 h3 (H.lt_one P).le (H.two' hN) (add_pos p0 (mul_pos l' P.b01)) (add_pos (mul_pos r' P.b10) p1) (add_pos (mul_pos p0 P.b20) (mul_pos l' P.b21))
     (add_pos (mul_pos r' P.b20) (mul_pos p1 P.b21)) hN
+
+theorem Solid.row (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) :
+    q 0 2 * -((⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫) * ⟪x 0 - x 6, x 2 - x 6⟫ + (⟪x 0 - x 6, x 0 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫) * ⟪x 1 - x 6, x 2 - x 6⟫) ≤
+      (q 0 0 + q 0 1 - 1) * (⟪x 0 - x 6, x 0 - x 6⟫ * ⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫ ^ 2) ∧
+    0 < ⟪x 0 - x 6, x 0 - x 6⟫ * ⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫ ^ 2 :=
+  have h := H.tips P hN
+  H.row' P h.1 h.2.1 h.2.2 (not_opens hN)
 
 theorem Cap.one_le (H : Cap x q t f) (h1 : ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0) (h2 : ⟪x 0 - x 6, x 2 - x 6⟫ ≤ 0) (h3 : ⟪x 1 - x 6, x 2 - x 6⟫ ≤ 0)
     (h : q 0 2 * -((⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫) * ⟪x 0 - x 6, x 2 - x 6⟫ + (⟪x 0 - x 6, x 0 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫) * ⟪x 1 - x 6, x 2 - x 6⟫) ≤
@@ -891,9 +1097,12 @@ theorem Cap.one_le (H : Cap x q t f) (h1 : ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0) (h2
   linarith [nonneg_of_mul_nonneg_left this hD]
 
 /-- **The coordinates.** -/
-theorem Solid.coordinates (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) : 1 ≤ q 0 0 + q 0 1 := by
-  obtain ⟨h1, h2, h3⟩ := H.tips P hN
-  exact H.one_le h1 h2 h3 (H.row P hN)
+theorem Solid.coordinates' (H : Solid x q t f g) (P : Pos x g) (h1 : ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0) (h2 : ⟪x 0 - x 6, x 2 - x 6⟫ ≤ 0) (h3 : ⟪x 1 - x 6, x 2 - x 6⟫ ≤ 0) (hN : ¬ Opens x) : 1 ≤ q 0 0 + q 0 1 := by
+  exact H.one_le h1 h2 h3 (H.row' P h1 h2 h3 hN)
+
+theorem Solid.coordinates (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) : 1 ≤ q 0 0 + q 0 1 :=
+  have h := H.tips P hN
+  H.coordinates' P h.1 h.2.1 h.2.2 (not_opens hN)
 
 /-- **The altitude.** -/
 theorem Solid.altitude (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) {u : ℝ³} {s₀ s₁ : ℝ} (hu : u = s₀ • (x 0 - x 6) + s₁ • (x 1 - x 6))
@@ -1006,21 +1215,26 @@ theorem exists_coordinates (h : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}} : F
   exact ⟨c, hc⟩
 
 /-- The six orders of the three indices. -/
-theorem six {C : (Fin 7 → ℝ³) → (Fin 3 → Fin 3 → ℝ) → Prop} (h : ∀ {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t f g : Fin 3 → ℝ³}, Solid x q t f g → Pos x g → ¬ IsLocallyRupert (Finset.univ.image x) → C x q)
-    (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (i j k : Fin 3) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
+theorem six_of {N : (Fin 7 → ℝ³) → Prop} (hs : ∀ {x}, N x → N (x ∘ ![1, 0, 2, 4, 3, 5, 6])) (hc : ∀ {x}, N x → N (x ∘ ![1, 2, 0, 4, 5, 3, 6])) {C : (Fin 7 → ℝ³) → (Fin 3 → Fin 3 → ℝ) → Prop} (h : ∀ {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t f g : Fin 3 → ℝ³}, Solid x q t f g → Pos x g → N x → C x q)
+    (H : Solid x q t f g) (P : Pos x g) (hN : N x) (i j k : Fin 3) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
     C ![![x 0, x 1, x 2] i, ![x 0, x 1, x 2] j, ![x 0, x 1, x 2] k, ![x 3, x 4, x 5] i, ![x 3, x 4, x 5] j, ![x 3, x 4, x 5] k, x 6] (fun l m => q (![i, j, k] l) (![i, j, k] m)) := by
   have e : ∀ {y y' : Fin 7 → ℝ³} {r r' : Fin 3 → Fin 3 → ℝ}, C y r → (∀ i, y i = y' i) → (∀ i j, r i j = r' i j) → C y' r' := fun h h1 h2 => by
     rwa [← funext h1, ← funext fun i => funext (h2 i)]
   have s1 := H.cycle
   have p1 := P.cycle
-  have n1 := not_cycle hN
+  have n1 := hc hN
   fin_cases i <;> fin_cases j <;> fin_cases k <;> (try exact absurd rfl hij) <;> (try exact absurd rfl hjk) <;> (try exact absurd rfl hik)
   · exact e (h H P hN) (fun i => by fin_cases i <;> rfl) (fun i j => by fin_cases i <;> fin_cases j <;> rfl)
-  · exact e (h s1.cycle.swap p1.cycle.swap (not_swap (not_cycle n1))) (fun i => by fin_cases i <;> rfl) (fun i j => by fin_cases i <;> fin_cases j <;> rfl)
-  · exact e (h H.swap P.swap (not_swap hN)) (fun i => by fin_cases i <;> rfl) (fun i j => by fin_cases i <;> fin_cases j <;> rfl)
+  · exact e (h s1.cycle.swap p1.cycle.swap (hs (hc n1))) (fun i => by fin_cases i <;> rfl) (fun i j => by fin_cases i <;> fin_cases j <;> rfl)
+  · exact e (h H.swap P.swap (hs hN)) (fun i => by fin_cases i <;> rfl) (fun i j => by fin_cases i <;> fin_cases j <;> rfl)
   · exact e (h s1 p1 n1) (fun i => by fin_cases i <;> rfl) (fun i j => by fin_cases i <;> fin_cases j <;> rfl)
-  · exact e (h s1.cycle p1.cycle (not_cycle n1)) (fun i => by fin_cases i <;> rfl) (fun i j => by fin_cases i <;> fin_cases j <;> rfl)
-  · exact e (h s1.swap p1.swap (not_swap n1)) (fun i => by fin_cases i <;> rfl) (fun i j => by fin_cases i <;> fin_cases j <;> rfl)
+  · exact e (h s1.cycle p1.cycle (hc n1)) (fun i => by fin_cases i <;> rfl) (fun i j => by fin_cases i <;> fin_cases j <;> rfl)
+  · exact e (h s1.swap p1.swap (hs n1)) (fun i => by fin_cases i <;> rfl) (fun i j => by fin_cases i <;> fin_cases j <;> rfl)
+
+theorem six {C : (Fin 7 → ℝ³) → (Fin 3 → Fin 3 → ℝ) → Prop} (h : ∀ {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t f g : Fin 3 → ℝ³}, Solid x q t f g → Pos x g → ¬ IsLocallyRupert (Finset.univ.image x) → C x q)
+    (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (i j k : Fin 3) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
+    C ![![x 0, x 1, x 2] i, ![x 0, x 1, x 2] j, ![x 0, x 1, x 2] k, ![x 3, x 4, x 5] i, ![x 3, x 4, x 5] j, ![x 3, x 4, x 5] k, x 6] (fun l m => q (![i, j, k] l) (![i, j, k] m)) :=
+  six_of (N := fun x => ¬ IsLocallyRupert (Finset.univ.image x)) not_swap not_cycle h H P hN i j k hij hjk hik
 
 /-- All inequalities for the coordinates, in one order of the indices. -/
 theorem Solid.bounds (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) :
