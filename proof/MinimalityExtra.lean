@@ -9052,6 +9052,33 @@ def NopertNearTheSeptopertIsInTheFamily : Prop :=
     ¬ IsRupert ({t • (p 0 + p 1 + p 2), p 0, p 1, p 2} ∪ Finset.univ.image fun k => ∑ l, q k l • p l) →
     ∃ z' x', ∀ k l, q k l = if k = l then z' else x'
 
+/-- **Close to the Septopert, a solid is Rupert if the difference of two lengths dominates.** The points `p 0`, `p 1`, `p 2` are on three perpendicular axes, at the distances `L 0`, `L 1`, `L 2` from the origin. The solid has these three vertices, the
+tip `0`, and three more vertices `A a` with the coordinates `q a 0`, `q a 1`, `q a 2`, in units of the axes. The matrix `q` is close to one with `z` on the diagonal and `x` everywhere else: The errors are at most `1 / 50`. The three inequalities for `z` and
+`x` describe a triangle around the numbers `2 / 7` and `11 / 14` of the SeptopertM7.
+
+The axis `i` is longer than the axis `k`. Let `M` be the mean of these two lengths. They differ by at most `M / 25`, and the third length is within `M / 50` of `M`. It can be anywhere in this range, also longer than `L i` or shorter than `L k`. The other
+hypotheses say that the solid is almost symmetric under the exchange of the axes `i` and `k`, compared with the difference of the lengths:
+* The numbers `q i i` and `q k k` differ by at most `(L i - L k) / (2 (L i + L k))`. The same is true for `q i k` and `q k i`, and for `q i j` and `q k j`.
+* The vertex `A j` has the coordinates `L i * q j i` and `L k * q j k` on the two axes. The first one is not smaller than the second one, and the difference is at most `5 / 4 * (L i - L k)`. This is true if `q j i` and `q j k` differ by at most
+  `(L i - L k) / (2 (L i + L k))`, too, because these two numbers are about `0.8`.
+
+There is no condition for the mean values of the entries, and none for `q j j`, except the distance `1 / 50` from the family.
+
+Example: The lengths are 1.01, 1, 0.99, and the rows of `q` are (0.295, 0.805, 0.765), (0.765, 0.255, 0.78), (0.765, 0.805, 0.295). Here `z = 0.275` and `x = 0.785`. The middle vertex has the coordinates `1.01 * 0.765 = 0.77265` and
+`0.99 * 0.78 = 0.7722`. The difference is 0.00045, between 0 and 0.025. This is `LongerAxis.Example.wide_isRupert`.
+
+Why: Compare the solid with its image under the exchange of the axes `i` and `k`. In the view with the rows `(1, 0, 2.55)` and `(0, 1, 1.2)`, in the order `i`, `j`, `k`, the shadow is a pentagon with one side on the horizontal line. Let the two copies
+slide along this side, in opposite directions, by an amount given by the difference of the lengths, so that the vertex on the axis `j` stays where it is. Let the lengths be `1 + e` and `1 - e`. Then the upper corner `A i` of the inner copy is lower than the corner
+of the outline by at least `0.6 e`, and it is to the right of that corner by at most `0.3 e`. If it is to the left, then it is still below the next side, which has a slope below `0.37`. The upper corner `A j` is to the left of its corner of the outline by at least `0.9 e`, and it is not higher.
+The other points are inside with a distance that does not go to zero with `e`. -/
+def SolidWithADominantLengthDifferenceIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (z x : ℝ) (L : Fin 3 → ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    L k < L i → L i - L k ≤ (L i + L k) / 50 → |2 * L j - (L i + L k)| ≤ (L i + L k) / 50 → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →
+    1 / 2 ≤ x - z → 2 * x + z ≤ 1868 / 1000 → 237 / 100 ≤ 2 * x + 3 * z → (∀ a b, |q a b - if a = b then z else x| ≤ 1 / 50) →
+    2 * (L i + L k) * |q i i - q k k| ≤ L i - L k → 2 * (L i + L k) * |q i k - q k i| ≤ L i - L k → 2 * (L i + L k) * |q i j - q k j| ≤ L i - L k →
+    0 ≤ L i * q j i - L k * q j k → 4 * (L i * q j i - L k * q j k) ≤ 5 * (L i - L k) →
+    IsRupert ({0, p 0, p 1, p 2} ∪ Finset.univ.image fun a => ∑ b, q a b • p b)
+
 /-- **Close to the Septopert, a solid with two different lengths of the axes is Rupert.** The points `p 0`, `p 1`, `p 2` are on three perpendicular axes, at the distances `L 0`, `L 1`, `L 2` from the origin. The solid has these three vertices, the
 tip `0`, and three more vertices with the coordinates `q i 0`, `q i 1`, `q i 2`. As in `SolidNearTheSeptopertWithoutAMirrorIsRupert`, the matrix `q` is close to one with `z` on the diagonal and `x` everywhere else, here with errors up to
 `3 / 500`. The axis `i` is longer than the axis `k`. Let `M` be the mean of these two lengths. They differ by at most `M / 25`, and the third length is within `M / 50` of `M`. It can be anywhere in this range, also longer than `L i` or
@@ -9060,8 +9087,7 @@ shorter than `L k`.
 The exchange of the axes `i` and `k` may change the entries of `q`, but not too much: by at most `(L i - L k) / (2 (L i + L k))`. So the difference of the lengths dominates. The lengths are positive by these hypotheses. They can hold:
 `LongerAxis.Example.isRupert` is the SeptopertM7 with the lengths 1.01, 1, 0.99.
 
-Why: Compare the solid with its image under the exchange of the axes `i` and `k`, in a view with a pentagon as shadow, and let one side of the pentagon slide along itself. The vertex on the third axis stays where it is. In this view the change of
-the two lengths moves both upper corners of the inner copy down and to the inside. -/
+Why: This is a special case of `SolidWithADominantLengthDifferenceIsRupert`: The errors are smaller, and the exchange of the axes changes every entry only a little. So the vertex on the side of the axis `j` satisfies the two inequalities for its coordinates, because these are about `0.8` times the lengths. -/
 def SolidNearTheSeptopertWithALongerAxisIsRupert : Prop :=
   ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (z x : ℝ) (L : Fin 3 → ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
     L k < L i → L i - L k ≤ (L i + L k) / 50 → |2 * L j - (L i + L k)| ≤ (L i + L k) / 50 → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →

@@ -3205,6 +3205,8 @@ example : IsLocallyRupert (Finset.univ.image MinimalityExtra.HiddenVertex.ex) :=
 /-- info: 'MinimalityExtra.nopertNearTheSeptopertIsInTheFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertNearTheSeptopertIsInTheFamily
 
+/-- info: 'MinimalityExtra.solidWithADominantLengthDifferenceIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidWithADominantLengthDifferenceIsRupert
 /-- info: 'MinimalityExtra.solidNearTheSeptopertWithALongerAxisIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearTheSeptopertWithALongerAxisIsRupert
 
