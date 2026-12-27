@@ -50,6 +50,22 @@ std::vector<Relation> SplitRelations(const View &view) {
   return relations;
 }
 
+std::vector<Relation> ParallelRelations(const SolidType &type, int a, int b) {
+  std::vector<int> basis;
+  for (int e = 0; e < NUM_EDGES; e++) basis.push_back(e);
+  for (int t = 0; t < type.NumFaces(); t++) basis.push_back(NORMAL + t);
+  std::vector<Relation> relations;
+  for (int i = 0; i < (int)basis.size(); i++) {
+    relations.push_back({.schema = Relation::PARALLEL,
+        .f = {.kind = Functional::DOT, .v = {basis[i], 0}}, .v = {a, b}});
+    for (int j = i + 1; j < (int)basis.size(); j++)
+      relations.push_back({.schema = Relation::PARALLEL,
+          .f = {.kind = Functional::DET, .v = {basis[i], basis[j]}},
+          .v = {a, b}});
+  }
+  return relations;
+}
+
 std::vector<Relation> AllRelations(const SolidType &type,
                                    const std::vector<View> &views,
                                    int level) {

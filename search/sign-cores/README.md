@@ -6,7 +6,8 @@ and inner products of cross products of the edges and the outer normals of the
 solid. It has
 
 * relations between these numbers: the sum of a linear function around a
-  triangle, Cramer's rule, and the double cross product;
+  triangle, Cramer's rule, and the double cross product. One more says that
+  linear functions are zero at the cross product of parallel vectors;
 * leaves: a view from which the solid passes through itself, and the signs that
   show this;
 * lemmas, each of them a set of signs that is impossible, with the constraints
@@ -37,11 +38,13 @@ valid.
 lines are directions that are good to look along, for plain and split leaves;
 `r` lines are relations from an earlier core; `c` lines are the exceptions, sets
 of signs for which the core claims nothing, in the orientation of the type in
-`solid-type.cc` (determinants have the opposite sign in the mirror image).
-`line.h` describes the lines; the programs stop at one that they don't
-understand. The checker doesn't depend on these files. Without the `r` lines
-(tried for type 09) the search takes longer, and the core is about 3 times as
-large. `make hints09` replaces them by the relations of the core that is there.
-In these files and in the cores, 0 to 20 are the edges `ab` with `a < b` in
-lexicographic order, `32 + t` is the normal of face `t`, a pair is a cross
-product, and `-1` stands for no second factor.
+`solid-type.cc` (determinants have the opposite sign in the mirror image). A
+line `parallel a b` says that the vectors `a` and `b` are parallel in some
+solids; only then the search uses the relations for this. `line.h` describes the
+lines; the programs stop at one that they don't understand. The checker doesn't
+depend on these files. Without the `r` lines (tried for type 09) the search
+takes longer, and the core is about 3 times as large. `make hints09` replaces
+them by the relations of the core that is there. In these files and in the
+cores, 0 to 20 are the edges `ab` with `a < b` in lexicographic order, `32 + t`
+is the normal of face `t`, a pair is a cross product, and `-1` stands for no
+second factor.

@@ -7,8 +7,8 @@ public import Minimality.SignCore.Leaf
 /-!
 # Sign cores (6): the checker
 
-A core is a list of numbers, one for each constraint: a relation, a leaf with the clause that it proves, or a lemma with the constraints from which it follows. `check` reads and
-checks them one after the other. If one of them is the empty clause, then every solid of the type has an inward motion (`check_sound`).
+A core is a list of numbers, one for each constraint: a relation, a leaf with the clause that it proves, a pair of vectors that may be parallel, or a lemma with the constraints from
+which it follows. `check` reads and checks them one after the other. If one of them is the empty clause, then every solid of the type has an inward motion (`check_sound`).
 -/
 
 set_option autoImplicit false
@@ -50,10 +50,14 @@ def readLeaf {α : Type} (E : ℕ) (k : Leaf → ℕ → α) : α :=
     digit 4 E fun split E => digit 8 E fun side E => digit 8 E fun corner E => digit 8 E fun m E => readPoints m E fun ps E =>
       k ⟨f, g, readSign turn, n, readSign tilt, readSign split, side, corner, ps⟩ E
 
-/-- A clause of `n` atoms, each with a set of signs, joined to `C`. -/
-def readClause {α : Type} : ℕ → ℕ → ℕ → (ℕ → ℕ → α) → α
-  | 0, C, E, k => k C E
-  | n + 1, C, E, k => digit 8 E fun m E => digit 4096 E fun i E => force (Nat.lor C (fact m i)) fun C => readClause n C E k
+/-- A clause of `n` atoms, each with a set of signs, joined to `C`. An atom has the 12 bits after the 3 bits of its set. -/
+def readClause {α : Type} (n C E : ℕ) (k : ℕ → ℕ → α) : α :=
+  Nat.rec k (fun _ next C E => digit 32768 E fun q E => force (Nat.lor C (fact (Nat.land q 7) (Nat.shiftRight q 3))) fun C => next C E) n C E
+
+theorem readClause_zero {α : Type} (C E : ℕ) (k : ℕ → ℕ → α) : readClause 0 C E k = k C E := rfl
+
+theorem readClause_succ {α : Type} (n C E : ℕ) (k : ℕ → ℕ → α) : readClause (n + 1) C E k =
+    digit 32768 E fun q E => force (Nat.lor C (fact (Nat.land q 7) (Nat.shiftRight q 3))) fun C => readClause n C E k := rfl
 
 /-! ### Lemmas -/
 
@@ -61,29 +65,28 @@ def readClause {α : Type} : ℕ → ℕ → ℕ → (ℕ → ℕ → α) → α
 def depth : ℕ := 14
 
 /-- Runs `n` steps from the state `S`, and tells whether they end in a contradiction. A step with a clause of which all but one atom are used up names this atom, and gives the facts
-about it. For a relation the step says which atom gets facts, and which. -/
+about it. For a relation the step has 6 bits: 3 for the signs that an atom doesn't have, 1 for the factor that is this atom, and 2 for the term. -/
 noncomputable def follow (db : Known) (n : ℕ) : ℕ → ℕ → Bool :=
   Nat.rec (fun _ _ => false) (fun _ next S E => digit 16384 E fun c E => Constraint.rec
     (fun C => (Constraint.clause C).violated S || digit 4096 E fun i E => force (factsAt C i) fun g => (Constraint.clause C).violated (Nat.lor S (fact g i)) &&
       force (Nat.lor S (fact (Nat.xor 7 g) i)) fun S => next S E)
-    (fun ts => digit 8 E fun m E => digit 2 E fun side E => digit 4 E fun t E => Term.rec false
-      (fun _ i j => force (bif Nat.beq side 0 then i else j) fun i => (Constraint.relation ts).violated (Nat.lor S (fact (Nat.xor 7 m) i)) &&
-        (Nat.beq m 7 || force (Nat.lor S (fact m i)) fun S => next S E)) (ts.getD t .unknown)) (db.get c)) n
+    (fun ts => digit 64 E fun q E => Term.rec false
+      (fun _ i j => force (bif Nat.beq (Nat.land q 8) 0 then i else j) fun i => (Constraint.relation ts).violated (Nat.lor S (fact (Nat.xor 7 (Nat.land q 7)) i)) &&
+        (Nat.beq (Nat.land q 7) 7 || force (Nat.lor S (fact (Nat.land q 7) i)) fun S => next S E)) (ts.getD (Nat.shiftRight q 4) .unknown)) (db.get c)) n
 
 theorem follow_succ (db : Known) (n S E : ℕ) : follow db (n + 1) S E = digit 16384 E fun c E => match db.get c with
     | .clause C => (Constraint.clause C).violated S || digit 4096 E fun i E => force (factsAt C i) fun g => (Constraint.clause C).violated (Nat.lor S (fact g i)) &&
         force (Nat.lor S (fact (Nat.xor 7 g) i)) fun S => follow db n S E
-    | .relation ts => digit 8 E fun m E => digit 2 E fun side E => digit 4 E fun t E => match ts.getD t .unknown with
+    | .relation ts => digit 64 E fun q E => match ts.getD (Nat.shiftRight q 4) .unknown with
       | .unknown => false
-      | .mk _ i j => force (bif Nat.beq side 0 then i else j) fun i => (Constraint.relation ts).violated (Nat.lor S (fact (Nat.xor 7 m) i)) &&
-        (Nat.beq m 7 || force (Nat.lor S (fact m i)) fun S => follow db n S E) := by
+      | .mk _ i j => force (bif Nat.beq (Nat.land q 8) 0 then i else j) fun i => (Constraint.relation ts).violated (Nat.lor S (fact (Nat.xor 7 (Nat.land q 7)) i)) &&
+        (Nat.beq (Nat.land q 7) 7 || force (Nat.lor S (fact (Nat.land q 7) i)) fun S => follow db n S E) := by
   refine congrArg (digit 16384 E) (funext fun c => funext fun E => ?_)
   cases db.get c with
   | clause C => rfl
   | relation ts =>
-    refine congrArg (digit 8 E) (funext fun m => funext fun E => congrArg (digit 2 E) (funext fun side => funext fun E =>
-      congrArg (digit 4 E) (funext fun t => funext fun E => ?_)))
-    cases ts.getD t .unknown <;> rfl
+    refine congrArg (digit 64 E) (funext fun q => funext fun E => ?_)
+    cases ts.getD (Nat.shiftRight q 4) .unknown <;> rfl
 
 theorem follow_sound {σ : ℕ → SignType} {db : Known} (hdb : db.Holds σ) : ∀ {n S E : ℕ}, follow db n S E = true → ¬ Valid σ S
   | 0, _, _, h => absurd h Bool.false_ne_true
@@ -111,8 +114,8 @@ theorem follow_sound {σ : ℕ → SignType} {db : Known} (hdb : db.Holds σ) : 
       · simp at h
       · rename_i i j _
         generalize (bif Nat.beq _ 0 then i else j) = i at h
-        have hm : Nat.mod (Nat.div E 16384) 8 < 8 := Nat.mod_lt _ (by norm_num)
-        generalize Nat.mod (Nat.div E 16384) 8 = m at h hm
+        have hm : Nat.land (Nat.mod (Nat.div E 16384) 64) 7 < 8 := Nat.lt_succ_of_le Nat.and_le_right
+        generalize Nat.land (Nat.mod (Nat.div E 16384) 64) 7 = m at h hm
         rw [Bool.and_eq_true, Bool.or_eq_true] at h
         have := valid_step hS hc hm h.1
         rcases h.2 with h | h
@@ -134,15 +137,30 @@ def start (K : ℕ) : ℕ → ℕ
 
 /-- Checks the entries of a core. The state `S` is known to be true, and `n` constraints are known already. The label of the constraint number `n` is `n`. For the proof of a lemma
 all bits that such labels use are set, so that they don't matter for `violated`, and the number of the lemma comes above them. -/
-noncomputable def check (F : List Face) (K S : ℕ) : List ℕ → ℕ → Known → Bool
-  | [], _, _ => false
-  | E :: es, n, db => digit 4 E fun kind E => match kind with
-    | 0 => evaluated ((readRelation E).terms F K) fun ts => db.insertThen (.relation ts) depth n fun db => force (Nat.succ n) fun n => check F K S es n db
+noncomputable def check (F : List Face) (K S : ℕ) : List ℕ → ℕ → Known → Bool :=
+  List.rec (fun _ _ => false) fun E _ next n db => digit 4 E fun kind E => match kind with
+    | 0 => evaluated ((readRelation E).terms F K) fun ts => insertThen (.relation ts) depth db n fun db => force (Nat.succ n) fun n => next n db
     | 1 => readLeaf E fun l E => digit 256 E fun m E => readClause m (Nat.lor S (label n)) E fun C _ =>
-        l.applies F K C && db.insertThen (.clause C) depth n fun db => force (Nat.succ n) fun n => check F K S es n db
+        l.applies F K C && insertThen (.clause C) depth db n fun db => force (Nat.succ n) fun n => next n db
+    | 3 => readFunctional E fun f E => digits3 E fun a b _ _ => match parallelState F K f a b with
+      | none => false
+      | some C => force (Nat.lor C (label n)) fun C => insertThen (.clause C) depth db n fun db => force (Nat.succ n) fun n => next n db
     | _ => digit 256 E fun m E => digit 4096 E fun steps E => readClause m (Nat.lor S (label n)) E fun C E =>
         force (Nat.lor C (label (Nat.add (Nat.mul 65536 n) 65535))) (fun S => follow db steps S E) &&
-        (Nat.beq m 0 || db.insertThen (.clause C) depth n fun db => force (Nat.succ n) fun n => check F K S es n db)
+        (Nat.beq m 0 || insertThen (.clause C) depth db n fun db => force (Nat.succ n) fun n => next n db)
+
+theorem check_cons (F : List Face) (K S E : ℕ) (es : List ℕ) (n : ℕ) (db : Known) : check F K S (E :: es) n db = digit 4 E fun kind E => match kind with
+    | 0 => evaluated ((readRelation E).terms F K) fun ts => insertThen (.relation ts) depth db n fun db => force (Nat.succ n) fun n => check F K S es n db
+    | 1 => readLeaf E fun l E => digit 256 E fun m E => readClause m (Nat.lor S (label n)) E fun C _ =>
+        l.applies F K C && insertThen (.clause C) depth db n fun db => force (Nat.succ n) fun n => check F K S es n db
+    | 3 => readFunctional E fun f E => digits3 E fun a b _ _ => match parallelState F K f a b with
+      | none => false
+      | some C => force (Nat.lor C (label n)) fun C => insertThen (.clause C) depth db n fun db => force (Nat.succ n) fun n => check F K S es n db
+    | _ => digit 256 E fun m E => digit 4096 E fun steps E => readClause m (Nat.lor S (label n)) E fun C E =>
+        force (Nat.lor C (label (Nat.add (Nat.mul 65536 n) 65535))) (fun S => follow db steps S E) &&
+        (Nat.beq m 0 || insertThen (.clause C) depth db n fun db => force (Nat.succ n) fun n => check F K S es n db) := by
+  refine congrArg (digit 4 E) (funext fun kind => funext fun E => ?_)
+  rfl
 
 /-- A condition on a solid: none of these numbers has a sign in its set. Such a set is a number, with bit 0 for negative, 1 for zero and 2 for positive. -/
 abbrev Condition := List (Key × ℕ)
@@ -161,7 +179,7 @@ noncomputable def checkExcept (F : List Face) (K S : ℕ) (es : List ℕ) : List
   | [], n, db => check F K S es n db
   | c :: cs, n, db => match c.state K with
     | none => false
-    | some C => force C fun C => db.insertThen (.clause C) depth n fun db => force (Nat.succ n) fun n => checkExcept F K S es cs n db
+    | some C => force C fun C => insertThen (.clause C) depth db n fun db => force (Nat.succ n) fun n => checkExcept F K S es cs n db
 
 theorem Condition.state_sound {v : ℕ → ℝ³} {K : ℕ} : ∀ {c : Condition} {C : ℕ}, c.state K = some C → Valid (atomSign v K) C → c.Holds v
   | [], _, _, _ => by simp [Condition.Holds]
@@ -203,7 +221,7 @@ theorem start_sound (v : ℕ → ℝ³) (K : ℕ) : ∀ n, Valid (atomSign v K) 
 
 theorem readClause_eq {α : Type} {k : ℕ → ℕ → α} : ∀ n C E, ∃ C' E', readClause n C E k = k C' E'
   | 0, C, E => ⟨C, E, rfl⟩
-  | n + 1, C, E => by simp only [readClause, digit, force_eq]; exact readClause_eq n _ _
+  | n + 1, C, E => by simp only [readClause_succ, digit, force_eq]; exact readClause_eq n _ _
 
 theorem readPoints_eq {α : Type} : ∀ n E (k : List ℕ → ℕ → α), ∃ ps E', readPoints n E k = k ps E'
   | 0, E, k => ⟨[], E, rfl⟩
@@ -229,7 +247,7 @@ theorem check_sound (hS : Solid F x N) (hV : Valid (atomSign (vec x N) K) S) (G 
     ∀ {es : List ℕ} {n : ℕ} {db : Known}, db.Holds (atomSign (vec x N) K) → check F K S es n db = true → False
   | [], _, _, _, h => by simp [check] at h
   | E :: es, n, db, hdb, h => by
-    simp only [check, digit, force_eq, evaluated_eq, Known.insertThen_eq] at h
+    simp only [check_cons, digit, force_eq, evaluated_eq, insertThen_eq] at h
     split at h
     · exact check_sound hS hV G hx hN hy hb hno (db.insert_holds (Relation.terms_sound hS K _ (readRelation_lt _)) _ _ hdb) h
     · simp only [readLeaf, readFunctional, digits3, digit, force_eq] at h
@@ -238,13 +256,19 @@ theorem check_sound (hS : Solid F x N) (hV : Valid (atomSign (vec x N) K) S) (G 
       obtain ⟨C, E'', e⟩ := readClause_eq _ _ _
       rw [e, Bool.and_eq_true] at h
       exact check_sound hS hV G hx hN hy hb hno (db.insert_holds (c := .clause C) (fun hC => hno (Leaf.applies_sound _ hS hC G hx hN hy hb h.1)) _ _ hdb) h.2
+    · simp only [readFunctional, digits3, digit, force_eq] at h
+      split at h
+      · simp at h
+      · rename_i C hC
+        exact check_sound hS hV G hx hN hy hb hno (db.insert_holds (c := .clause (Nat.lor C (label n)))
+          (fun h => parallelState_sound hS hC fun i => (Bool.or_eq_false_iff.1 ((Nat.testBit_or C (label n) _).symm.trans (h i))).1) _ _ hdb) h
     · generalize Nat.mod (Nat.div E 4) 256 = m at h
       cases hm : Nat.beq m 0
       · obtain ⟨C, E', e⟩ := readClause_eq _ _ _
         rw [e, hm, Bool.false_or, Bool.and_eq_true] at h
         exact check_sound hS hV G hx hN hy hb hno (db.insert_holds (c := .clause C) (fun hC => follow_sound hdb h.1 (valid_or hC (valid_label _ _))) _ _ hdb) h.2
       · obtain rfl := Nat.eq_of_beq_eq_true hm
-        rw [readClause, Bool.and_eq_true] at h
+        rw [readClause_zero, Bool.and_eq_true] at h
         exact follow_sound hdb h.1 (valid_or (valid_or hV (valid_label _ _)) (valid_label _ _))
 
 theorem checkExcept_sound (hS : Solid F x N) (hV : Valid (atomSign (vec x N) K) S) (G : H21.S0xFac F.length (vertices F) y) (hx : ∀ i : Fin 7, x i = y i)
@@ -256,7 +280,7 @@ theorem checkExcept_sound (hS : Solid F x N) (hV : Valid (atomSign (vec x N) K) 
     split at h
     · simp at h
     · rename_i C hC
-      rw [force_eq, Known.insertThen_eq, force_eq] at h
+      rw [force_eq, insertThen_eq, force_eq] at h
       exact checkExcept_sound hS hV G hx hN hy hb hno (fun c' h' => hc c' (List.mem_cons_of_mem _ h'))
         (db.insert_holds (c := .clause C) (fun hV => hc c List.mem_cons_self (Condition.state_sound hC hV)) _ _ hdb) h
 

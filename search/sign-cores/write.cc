@@ -82,7 +82,7 @@ struct CheckerTerm {
 
 struct Entry {
   // The exceptions come first, and aren't in the list of numbers.
-  enum Kind { RELATION, LEAF, LEMMA, EXCEPTION };
+  enum Kind { RELATION, LEAF, LEMMA, PARALLEL, EXCEPTION };
   Kind kind = RELATION;
   Relation relation;
   std::vector<CheckerTerm> terms;
@@ -104,7 +104,8 @@ struct Writer {
     for (const std::string &text : ReadLines(filename)) {
       lines.push_back(ParseLine(text));
       CHECK(lines.back().kind != Line::VIEW &&
-            lines.back().kind != Line::SPLIT) <<
+            lines.back().kind != Line::SPLIT &&
+            lines.back().kind != Line::PARALLEL) <<
         "Not a line of a core: " << text;
     }
   }
@@ -117,12 +118,21 @@ struct Writer {
     return GetSolidType(number, flip);
   }
 
+  static bool IsParallel(const Line &line) {
+    return line.kind == Line::RELATION &&
+      line.relation.schema == Relation::PARALLEL;
+  }
+
   void Convert() {
     // The atoms that occur.
     std::set<int> used;
     std::vector<std::vector<Algebra::Product>> products(lines.size());
     for (int i = 0; i < (int)lines.size(); i++) {
-      if (lines[i].kind == Line::RELATION) {
+      if (IsParallel(lines[i])) {
+        const auto p = algebra.Parallel(lines[i].relation);
+        CHECK(p.has_value());
+        used.insert({p->first, p->second});
+      } else if (lines[i].kind == Line::RELATION) {
         products[i] = algebra.Products(lines[i].relation);
         for (const auto &[sign, x, y] : products[i])
           if (x.sign != 0 && y.sign != 0)
@@ -172,8 +182,14 @@ struct Writer {
         e.clause.push_back({Atom(algebra.AtomIndex(key)), signs});
       switch (line.kind) {
       case Line::RELATION:
-        e.kind = Entry::RELATION;
         e.relation = line.relation;
+        if (IsParallel(line)) {
+          const auto p = algebra.Parallel(line.relation);
+          e.kind = Entry::PARALLEL;
+          e.clause = {{Atom(p->first), NEG | POS}, {Atom(p->second), ZERO}};
+          break;
+        }
+        e.kind = Entry::RELATION;
         for (const auto &[sign, x, y] : products[i]) {
           CheckerTerm t;
           t.sign = sign * x.sign * y.sign;
@@ -385,6 +401,10 @@ struct Writer {
         p.Digit(4, s.term);
       }
       break;
+    case Entry::PARALLEL:
+      PackFunctional(e.relation.f, &p);
+      for (int i = 0; i < 2; i++) p.Digit(128, BasisCode(e.relation.v[i]));
+      break;
     case Entry::EXCEPTION:
       LOG(FATAL) << "Exceptions aren't in the list.";
     }
@@ -536,7 +556,7 @@ struct Writer {
 
   // What the core consists of, with the number of leaves for each direction.
   std::string Summary() const {
-    std::array<int, 4> counts = {0, 0, 0, 0};
+    std::array<int, 5> counts = {0, 0, 0, 0, 0};
     std::map<std::pair<int, int>, int> views;
     for (const Entry &e : entries) {
       counts[e.kind]++;
@@ -564,7 +584,8 @@ struct Writer {
         "directions, where `ab` is the edge from vertex `b`\nto vertex `a` "
         "and `Nt` is the normal of face `t` (in parentheses, the number of "
         "leaves):\n\n{}\n",
-        counts[Entry::RELATION], counts[Entry::LEAF], counts[Entry::LEMMA],
+        counts[Entry::RELATION] + counts[Entry::PARALLEL], counts[Entry::LEAF],
+        counts[Entry::LEMMA],
         directions);
   }
 

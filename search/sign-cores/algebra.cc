@@ -5,6 +5,7 @@
 #include <bit>
 #include <cstdint>
 #include <format>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -339,8 +340,20 @@ std::vector<Algebra::Product> Algebra::Products(const Relation &r) {
             {1, Dot(a, c), Apply(f, b)},
             {-1, Dot(b, c), Apply(f, a)}};
   }
+  case Relation::PARALLEL: break;
   }
   LOG(FATAL) << "Bad schema.";
+}
+
+std::optional<std::pair<int, int>> Algebra::Parallel(const Relation &r) {
+  CHECK(r.schema == Relation::PARALLEL && r.f.kind != Functional::WEDGE);
+  const auto &[a, b, c, d] = r.v;
+  const Quantity square = Wedge(a, b, a, b);
+  const Quantity value = r.f.kind == Functional::DOT ? Det(a, b, r.f.v[0]) :
+    Wedge(r.f.v[0], r.f.v[1], a, b);
+  if (square.atom < 0 || value.atom < 0 || value.sign == 0 ||
+      square.atom == value.atom) return std::nullopt;
+  return {{square.atom, value.atom}};
 }
 
 std::vector<Term> Algebra::Terms(const Relation &r) {
@@ -377,7 +390,7 @@ std::string FunctionalString(const Functional &f) {
 
 std::string RelationString(const Relation &r) {
   static constexpr const char *names[] =
-    {"triangle", "cramer", "double"};
+    {"triangle", "cramer", "double", "parallel"};
   return std::format("{} {} {} {} {} {}", names[r.schema],
                      FunctionalString(r.f), r.v[0], r.v[1], r.v[2], r.v[3]);
 }
