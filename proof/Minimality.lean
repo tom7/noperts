@@ -25,8 +25,7 @@ public import Minimality.Type24SAT.K24.Wire24Res
 public import Minimality.Type24Z0
 public import Minimality.Type24HoleReduce
 public import Minimality.TailSplit
-public import Minimality.Type29.ChamberResidual
-public import Minimality.Type29.CapSegmentScreen
+public import Minimality.NeedleBox
 public import Minimality.SilS0XD
 public import Minimality.SevenTypes
 public import Minimality.FaceBridge
@@ -52,7 +51,6 @@ public import Minimality.DepthSepTorque
 public import Minimality.SignCore.Core02
 public import Minimality.Type02Frame
 public import Minimality.Type02X
-public import Minimality.Type29.GA
 public import Minimality.A33Rows
 public import Minimality.B2Pos
 public import Minimality.A34

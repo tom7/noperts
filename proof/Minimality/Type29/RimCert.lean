@@ -1,23 +1,21 @@
 module
 
-public import MathlibSubset
 public import Minimality.Type29.Arc6
 
 /-!
-# Type 29: one certificate from the three 4-rims 0143, 1235, 1435
-`RimCertL`: twelve views (one per row of the three rims), each in its closed sign cone; for each cone a strict member or
-four zero views; the sum of the twelve rows (in the corner frame `U, B, C`) has diagonal coefficients `>= 0` (one `> 0`)
-and off-diagonal coefficients `<= 0`.  `rim_cert_false`: a Nopert with OB6 has no such certificate.
-One view per row is enough: the rows are linear in the view and the cones are convex, so several rows of one kind add up to one.
+# Type 29: the rows of the three 4-rims 0143, 1235, 1435
+
+`rimSgn` has the signs of the facings on the open cone of each rim, `rimPair` its four rows, and `strict_rows` says that a Nopert satisfies the rows at every view of the open cone.
 -/
+
 
 @[expose] public section
 
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell Minimality.GenQuad
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
+open Minimality.H21 Minimality.H29K1 Minimality.LexCell Minimality.GenQuad
+open Minimality.H29 Minimality.H29.QuadView Minimality.H29.StageG
 
 namespace Minimality.H29.RimCerts
 
@@ -25,9 +23,6 @@ namespace Minimality.H29.RimCerts
 def rimSgn : Fin 3 → Fin 9 → ℝ :=
   ![![-1, 1, -1, 1, -1, 1, -1, 1, 1], ![-1, -1, -1, -1, 1, 1, 1, 1, 1], ![-1, -1, -1, -1, -1, 1, -1, 1, 1]]
 
-/-- The closed cone: `sigma_i * f_i(v) >= 0`. -/
-def ConeW (σ : Fin 9 → ℝ) (a b h c e k s t : ℝ) (v : Fin 3 → ℝ) : Prop :=
-  ∀ i, 0 ≤ σ i * ffp a b h c e k s t (v 0) (v 1) (v 2) i
 /-- The open cone. -/
 def ConeS (σ : Fin 9 → ℝ) (a b h c e k s t : ℝ) (v : Fin 3 → ℝ) : Prop :=
   ∀ i, 0 < σ i * ffp a b h c e k s t (v 0) (v 1) (v 2) i
@@ -61,17 +56,6 @@ theorem coord (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (j
 
 lemma sgnNeg {σ f : ℝ} (h : σ = -1) (hv : 0 < σ * f) : f < 0 := by subst h; linarith
 lemma sgnPos {σ f : ℝ} (h : σ = 1) (hv : 0 < σ * f) : 0 < f := by subst h; linarith
-
-lemma le_of_pert (A B : ℝ) (h : ∀ ε : ℝ, 0 < ε → A + ε * B ≤ 0) : A ≤ 0 := by
-  by_contra hn
-  push Not at hn
-  have hB : 0 < 2 * (|B| + 1) := by positivity
-  have hε : 0 < A / (2 * (|B| + 1)) := div_pos hn hB
-  have e : A / (2 * (|B| + 1)) * (2 * (|B| + 1)) = A := by field_simp
-  have h1 := h _ hε
-  have h2 : A / (2 * (|B| + 1)) * (-|B|) ≤ A / (2 * (|B| + 1)) * B :=
-    mul_le_mul_of_nonneg_left (neg_abs_le B) hε.le
-  nlinarith [abs_nonneg B]
 
 private theorem strict0 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
     (L : Lt N a b h c e k s t) {v : Fin 3 → ℝ} (hv : ConeS (rimSgn 0) a b h c e k s t v) :
@@ -148,44 +132,6 @@ theorem strict_rows (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 :
     fin_cases i
     exacts [r1, r2, r3, r4]
 
-lemma ffp_lin (a b h c e k s t : ℝ) (v I : Fin 3 → ℝ) (ε : ℝ) (i : Fin 9) :
-    ffp a b h c e k s t (v 0 + ε * I 0) (v 1 + ε * I 1) (v 2 + ε * I 2) i =
-      ffp a b h c e k s t (v 0) (v 1) (v 2) i + ε * ffp a b h c e k s t (I 0) (I 1) (I 2) i := by
-  fin_cases i <;> simp [ffp] <;> ring
-
-lemma Y_lin (N : NF29 x) (v I : Fin 3 → ℝ) (ε : ℝ) (p : Fin 7) :
-    ⟪x p, Y N (v 0 + ε * I 0) (v 1 + ε * I 1) (v 2 + ε * I 2)⟫ =
-      ⟪x p, Y N (v 0) (v 1) (v 2)⟫ + ε * ⟪x p, Y N (I 0) (I 1) (I 2)⟫ := by
-  simp only [Y, inner_neg_right, inner_add_right, real_inner_smul_right]; ring
-
-theorem weak_rows (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (m : Fin 3) {v I : Fin 3 → ℝ}
-    (hI : ConeS (rimSgn m) a b h c e k s t I) (hv : ConeW (rimSgn m) a b h c e k s t v) (i : Fin 4) :
-    ⟪x (rimPair m i).1, Y N (v 0) (v 1) (v 2)⟫ ≤ ⟪x (rimPair m i).2, Y N (v 0) (v 1) (v 2)⟫ := by
-  have key : ∀ ε : ℝ, 0 < ε →
-      (⟪x (rimPair m i).1, Y N (v 0) (v 1) (v 2)⟫ - ⟪x (rimPair m i).2, Y N (v 0) (v 1) (v 2)⟫) +
-      ε * (⟪x (rimPair m i).1, Y N (I 0) (I 1) (I 2)⟫ - ⟪x (rimPair m i).2, Y N (I 0) (I 1) (I 2)⟫) ≤ 0 := by
-    intro ε hε
-    have hS : ConeS (rimSgn m) a b h c e k s t (fun n => v n + ε * I n) := by
-      intro j
-      have h1 := hv j
-      have h2 := hI j
-      show 0 < rimSgn m j * ffp a b h c e k s t (v 0 + ε * I 0) (v 1 + ε * I 1) (v 2 + ε * I 2) j
-      rw [ffp_lin]
-      nlinarith [mul_pos hε h2]
-    have := strict_rows N hN ha2 hb0 L m hS i
-    simp only [Y_lin] at this
-    linarith
-  have := le_of_pert _ _ key
-  linarith
-
 end geom
-
-section geom2
-variable {x : Fin 7 → ℝ³}
-
-end geom2
-
-/-! ### Wiring -/
 
 end Minimality.H29.RimCerts

@@ -52,9 +52,23 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
 * Type 29: the octahedron `K − 6` with its cap (`type29_cap`), in the normal
   form `NF29`.  One sign-matrix SAT core (`H29K.SAT.core29One`) and one use of
   the Slide Lemma leave only class K1 on the obtuse corner `OB6`
-  (`H29K.SAT.rupert_or_K1OB`), which is closed by the flat assembly
+  (`H29K.SAT.rupert_or_K1OB`), which is closed by hand:
   `H29.type29_K1_OB6_false` (`Type29/Main.lean`).  Entry:
   `H29K.SAT.hasInwardMotion_type29`.
+
+  The proof by hand supposes that there is no inward motion.  Then no view has a
+  rim that the lexicographic criterion accepts, so each view gives an inequality
+  between the eight coordinates of `NF29`.  Views in the plane of a facet or
+  along an edge, slightly tilted, give the first bounds (`h0 ≤ 1`, `t < 1`,
+  `a2 + h2 ≤ 1`: `EdgeStrata`, `SlabTlt`, `SlabAH`) and then, one after another,
+  the *walls*, the hypotheses of `Final.stageG_false`.  For the wall `J < 0` the
+  views can end at one where four corners have equal depth; there an explicit
+  motion helps (`EndgameTie`, `TieMotion`).  On the *main side*, where all walls
+  hold, the rows of the views are polynomial inequalities between inner products
+  (`MainSide`, `MainPar`).  Certificates that the kernel checks (`BoxCert`,
+  `NeedleTrees`) and short estimates show that the solid is close to a needle
+  (`NeedleBounds`, `NeedleClose`), and an explicit motion moves every needle
+  inward (`NeedleMotion`, `NeedleCones`).
 
 The SAT cores of types 16, 21, 24 and 29 are tied to the geometry by
 the shared bridge `SignSAT/`.  Some modules named after types 08, 16, 21 and 29
@@ -290,6 +304,7 @@ and others) are not listed row by row.
 | `Type08Rd` | Type 08: orthonormal frames, and Rupert transported along the isometry of a frame | `IsFrame`, `orthoFrameMat`, `hasInwardMotion_of_frame_image` |
 | `Type29` | Type 29: the cap `IsCap29` over `O = K − 6` and the symmetry `σ = (0 2)(4 5)` | `IsCap29` |
 | `Type29NF` | Type 29: the normal form `NF29` and `σ` | `NF29`, `sigma29`, `image_sigma29`, `NF29.sigma` |
+| `BoxCert` | Systems of polynomial inequalities on a box in at most five variables, contradictory by a certificate: a tree of boxes with multipliers, whose Bernstein coefficients the kernel computes with `Compact/PolyEval` | `BoxCert.Tree.sound` |
 | `Type29K4` | Type 29: shared definition for the class K4 and its `σ`-image | — |
 | `Type29Facets` | Type 29 from its facets: the normal form of an `IsCap29` point set | `facet_ratio`, `IsCap29.nf29_core`, `IsCap29.det_ne`, `IsCap29.toNF29` |
 | `Type16` | Type 16: the facet data `Type16`, the symmetry `σ = (0 6)(1 2)`, face functionals and frames | `affine_frame3`, `Face16`, `Type16`, `sigma16`, `Type16.sigma` |

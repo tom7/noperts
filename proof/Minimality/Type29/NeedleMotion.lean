@@ -55,7 +55,7 @@ variable {B H Y : ℝ³} {G N M L : ℝ}
 noncomputable def om (B H Y : ℝ³) (G tau mu : ℝ) : ℝ³ :=
   (1 / G) • (cross B ((2 : ℝ) • B + H) + tau • cross B Y + mu • cross ((2 : ℝ) • B + H) Y)
 
-private theorem cross_comb (a b c p : ℝ³) (g t m : ℝ) :
+theorem cross_comb (a b c p : ℝ³) (g t m : ℝ) :
     cross (g • (a + t • b + m • c)) p = g • (cross a p + t • cross b p + m • cross c p) := by
   ext i
   fin_cases i <;> simp [cross] <;> ring
@@ -202,74 +202,10 @@ theorem cone_Y {N M L lam tau mu sig l r h z y : ℝ} (hh : 0 < h) (hlr : 0 < l 
   have h4 := mul_pos hlr (sub_pos.2 hs)
   refine ⟨?_, ?_, ?_⟩ <;> simp only [sdet, velA, velB] <;> linarith
 
-/-- The cone at `X`, when `X` moves towards positive first coordinate. `gX = M + 2 N` is the depth of `X` over `l`. -/
-theorem cone_X {N M L lam tau mu sig l r q k η y ν : ℝ} (hl : 0 < l) (hr : 0 < r) (hN : 0 < N) (hM : 0 ≤ M)
-    (hlam : 0 ≤ lam) (ht : 0 < tau) (hmu : 0 ≤ mu) (hν : ν ≤ 0) (hqk : 0 ≤ q + 2 * k) (hη : 0 ≤ η) (hk : 0 < lam * k)
-    (hy : ν < y) (hyr : (y - ν) * tau ≤ r * sig) (hsig : 0 ≤ sig) (hmul : sig ≤ mu * lam)
-    (hv : l * (M + 2 * N) ≤ tau * (1 - ν)) :
-    Cone N M L lam tau mu sig l 0 ν (l + r) 0 y (-q) k η := by
-  have a1 : 0 < l * N := mul_pos hl hN
-  have a2 : 0 ≤ l * (M + 2 * N) := mul_nonneg hl.le (by linarith)
-  have a3 : 0 < (lam + tau) * (l * N) := mul_pos (by linarith) a1
-  have a4 : 0 ≤ mu * (l * (M + 2 * N)) := mul_nonneg hmu a2
-  have a5 : 0 ≤ mu * lam * -ν := mul_nonneg (mul_nonneg hmu hlam) (by linarith)
-  have hA : 0 < η + lam * k - ν := by linarith
-  -- the second velocity coordinate
-  have b1 : 0 < (lam + tau) * (l * N) + mu * (l * (M + 2 * N)) + mu * lam * -ν + sig := by linarith
-  refine ⟨?_, ?_, ?_⟩ <;> simp only [sdet, velA, velB]
-  · have := mul_pos hr hA
-    have h2 : 0 ≤ (y - ν) * (q + 2 * k + l) := mul_nonneg (by linarith) (by linarith)
-    linarith
-  · have h1 := mul_pos hr a3
-    have h2 := mul_nonneg hr.le a4
-    have h3 : 0 ≤ r * -ν * (mu * lam - sig) :=
-      mul_nonneg (mul_nonneg hr.le (by linarith)) (by linarith)
-    have h4 : 0 ≤ (r * sig - (y - ν) * tau) * (1 - ν) := mul_nonneg (by linarith) (by linarith)
-    have h5 : 0 ≤ (y - ν) * (l * (M + 2 * N)) := mul_nonneg (by linarith) a2
-    linarith
-  · have h1 : 0 ≤ (tau * (1 - ν) - l * (M + 2 * N)) * (η + lam * k - ν) :=
-      mul_nonneg (by linarith) hA.le
-    have h2 := mul_pos (show 0 < q + 2 * k + l by linarith) b1
-    linarith
-
 /-- The depth of `Q` minus the depth of `A` along the view, from the upper bound `L ≤ M + l (N - M)`. -/
 theorem depth_gap {N M L l r q k : ℝ} (hk : 0 ≤ k) (hL : L ≤ M + l * (N - M)) :
     (l + r + q - k) * (M + 2 * N) + k * (2 - l) * (N - M) ≤
       (l + r) * (M + 2 * N) - (k * (L + 2 * M) - q * (M + 2 * N)) := by
   nlinarith [mul_le_mul_of_nonneg_left hL hk]
-
-/-- The depth of `O` along the view is at most zero. -/
-theorem depth_O {N M L l h : ℝ} (hh : 0 ≤ h) (hl : l ≤ 2) (hMN : M ≤ N) (hL : L ≤ M + l * (N - M)) :
-    -h * (M + 2 * N) + h * (L + 2 * M) ≤ 0 := by
-  have h1 : 0 ≤ (2 - l) * (N - M) := mul_nonneg (by linarith) (by linarith)
-  nlinarith [mul_nonneg hh (show 0 ≤ 2 * N - M - L by nlinarith)]
-
-/-- `O` against `A`: from the row `0 ≤ (O - A)·P` and the row `0 ≤ (A - Z)·(k O - h A)`, `k M ≤ h N`. -/
-theorem h_lower {N M L h k q m n w x z η D : ℝ} (hD : D = k - q) (hDp : 0 < D) (hhk : h ≤ k) (hh : 0 < h)
-    (hMN : M ≤ N) (hML : M ≤ L) (hw : 0 < w) (hwx : w ≤ x) (hm : 0 < m) (hn : 0 ≤ n)
-    (hη : 0 ≤ η) (hM : 0 < M)
-    (hOA : (k - q) * M + (k - h) * (L - M) ≤ (z - η) * w)
-    (hAZOA : (m * x + n * w) * (k * z - h * η) ≤ h * D * (m * N + n * M)) :
-    k * M ≤ h * N := by
-  have a1 : D * M ≤ (z - η) * w := by
-    have := mul_nonneg (sub_nonneg.2 hhk) (sub_nonneg.2 hML); rw [hD]; linarith
-  have hk : 0 < k := lt_of_lt_of_le hh hhk
-  have a2 : k * (z - η) ≤ k * z - h * η := by nlinarith [mul_nonneg (sub_nonneg.2 hhk) hη]
-  have hz' : 0 < z - η := pos_of_mul_pos_left (lt_of_lt_of_le (mul_pos hDp hM) a1) hw.le
-  have a3 : (m + n) * w * (k * (z - η)) ≤ (m * x + n * w) * (k * z - h * η) := by
-    refine mul_le_mul ?_ a2 (mul_pos hk hz').le ?_
-    · nlinarith [mul_le_mul_of_nonneg_left hwx hm.le]
-    · exact add_nonneg (mul_nonneg hm.le (hw.le.trans hwx)) (mul_nonneg hn hw.le)
-  have a4 : h * D * (m * N + n * M) ≤ (m + n) * (h * D * N) := by
-    have := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hMN hn) (mul_pos hh hDp).le
-    linarith
-  have hmn : 0 < m + n := by linarith
-  have a5 : w * (k * (z - η)) ≤ h * D * N := by
-    have : (m + n) * (w * (k * (z - η))) ≤ (m + n) * (h * D * N) := by linarith
-    exact le_of_mul_le_mul_left this hmn
-  have a6 : D * (k * M) ≤ D * (h * N) := by
-    have := mul_le_mul_of_nonneg_left a1 hk.le
-    linarith
-  exact le_of_mul_le_mul_left a6 hDp
 
 end Minimality.H29.NeedleMotion

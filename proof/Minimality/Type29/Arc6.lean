@@ -1,8 +1,5 @@
 module
 
-public import MathlibSubset
-public import Minimality.TailClassALits
-public import Minimality.TailK2Closed
 public import Minimality.Type29.QuadViews
 
 /-!
@@ -17,13 +14,13 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell Minimality.GenQuad
+open Minimality.H21 Minimality.H29K1 Minimality.LexCell Minimality.GenQuad
 
 namespace Minimality.H29
 
 variable {x : Fin 7 → ℝ³}
 
-open StageG StageGL5
+open StageG
 
 namespace QuadView
 
@@ -76,6 +73,11 @@ theorem ff_eq {N : NF29 x} {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (v
   · rw [ff_7, ffp_7]
   · rw [ff_8, ffp_8]
 
+/-- The facings of a view in the frame `x 4 - x 1`, `x 5 - x 1`, `x 3 - x 1`. -/
+theorem inner_N_Y {N : NF29 x} {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (v1 v2 v3 : ℝ) (i : Fin 9) :
+    ⟪(s0x_fac29 N.facets).N i, Y N v1 v2 v3⟫ = N.D ^ 2 * ffp a b h c e k s t v1 v2 v3 i := by
+  rw [inner_Y, ff_eq L]
+
 /-- The tilt value of facet `t` along `w`. -/
 noncomputable abbrev tl (N : NF29 x) (w : ℝ³) (t : Fin 9) : ℝ := ⟪(s0x_fac29 N.facets).N t, w⟫
 /-- A facet is down (facing polynomial `f`), or a tie turned down by the tilt. -/
@@ -89,41 +91,6 @@ theorem Dn_of_p {N : NF29 x} {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) 
 theorem Up_of_p {N : NF29 x} {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {v1 v2 v3 : ℝ} {w : ℝ³} {i : Fin 9}
     (hp : upF (ffp a b h c e k s t v1 v2 v3 i) (tl N w i)) : Up N v1 v2 v3 w i := by
   unfold Up; rw [ff_eq L]; exact hp
-theorem Dn_edge {N : NF29 x} {v1 v2 v3 : ℝ} {w : ℝ³} {i : Fin 9} (h0 : ff N v1 v2 v3 i = 0) (h : tl N w i < 0) :
-    Dn N v1 v2 v3 w i := Or.inr ⟨h0, h⟩
-
-/-! ### Part 1: the six-way split -/
-
-/-! ### Part 2: the five views (row orientation: `v3 > 0` or `v3 = 0`, 012, 015, 023, 035 down at `Y`).
-`vBE`: line 015/124, `vBI`: 015/356, `vDF`: 035/1456, `vBG`: 015/234, `vDG`: 035/234.  The arc ends are `P = -vBE`, `Q = -vBG`. -/
-
-def vDG1 (a c e k : ℝ) : ℝ := (-a*(c + e - k + 1))
-def vDG2 (a b h e : ℝ) : ℝ := (-e*(a - b - h + 1))
-def vDG3 (a b h c e k : ℝ) : ℝ := (a*e + b*c - b*k + b + c*h - c - h*k + h + k - 1)
-noncomputable def YDG (N : NF29 x) (a b h c e k : ℝ) : ℝ³ := Y N (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k)
-
-/-- **Rows at the view DG** (rim 1435).  Edge-on facets (3, 6) are handled by the tilt `w = (x 1 - x 3)`; the others are given as explicit
-polynomials. -/
-theorem rows_DG (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) (h3 : 0 < vDG3 a b h c e k)
-    (f0 : dnF (ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 0) (tl N (x 1 - x 3) 0))
-    (f1 : dnF (ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 1) (tl N (x 1 - x 3) 1))
-    (f2 : dnF (ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 2) (tl N (x 1 - x 3) 2))
-    (f4 : dnF (ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 4) (tl N (x 1 - x 3) 4))
-    (f7 : upF (ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 7) (tl N (x 1 - x 3) 7))
-    (f8 : upF (ffp a b h c e k s t (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 8) (tl N (x 1 - x 3) 8)) :
-    ⟪x 1, YDG N a b h c e k⟫ ≤ ⟪x 4, YDG N a b h c e k⟫ ∧ ⟪x 1, YDG N a b h c e k⟫ ≤ ⟪x 5, YDG N a b h c e k⟫ ∧ ⟪x 3, YDG N a b h c e k⟫ ≤ ⟪x 4, YDG N a b h c e k⟫ ∧ ⟪x 3, YDG N a b h c e k⟫ ≤ ⟪x 5, YDG N a b h c e k⟫ := by
-  have e3 : ff N (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 3 = 0 := by
-    rw [ff_eq L]; simp only [ffp_3, vDG1, vDG2, vDG3]; ring
-  have t3 : tl N (x 1 - x 3) 3 < 0 := facet_lt (by decide) (by decide)
-  have e6 : ff N (vDG1 a c e k) (vDG2 a b h e) (vDG3 a b h c e k) 6 = 0 := by
-    rw [ff_eq L]; simp only [ffp_6, vDG1, vDG2, vDG3]; ring
-  have t6 : tl N (x 1 - x 3) 6 < 0 := facet_lt (by decide) (by decide)
-  exact rows1435 N hN (v1 := vDG1 a c e k) (v2 := vDG2 a b h e) (v3 := vDG3 a b h c e k) (x 1 - x 3) h3
-    (Dn_of_p L f0) (Dn_of_p L f1) (Dn_of_p L f2) (Dn_edge e3 t3) (Dn_of_p L f4) (Dn_edge e6 t6) (Up_of_p L f7) (Up_of_p L f8)
-
-/-! ### Part 3: rows and modes as linear forms in `UU, BB, CC, UB, UC, BC` (row_frame) -/
-
-/-! ### Satisfiability on a real shape (rounded second line of `t29G4/F.txt`) -/
 
 end QuadView
 
