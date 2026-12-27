@@ -197,6 +197,8 @@ public import MinimalityExtra.VisibleFace
 public import MinimalityExtra.CoefficientEqualOne
 public import MinimalityExtra.SmallDiagonalNumbers
 public import MinimalityExtra.SmallDiagonal
+public import MinimalityExtra.LargeDiagonalNumbers
+public import MinimalityExtra.LargeDiagonal
 public import MinimalityExtra.TwoEdgeViews
 public import MinimalityExtra.KiteShadow
 public import MinimalityExtra.TrapezoidShadow
@@ -220,6 +222,7 @@ public import MinimalityExtra.CentersOfABipyramid
 public import MinimalityExtra.CommonDiagonal
 public import MinimalityExtra.OneBalancedVertex
 public import MinimalityExtra.TwoWideAngles
+public import MinimalityExtra.OutlineOverASide
 public import MinimalityExtra.FiveWrongOrdersAlgebra
 public import MinimalityExtra.FiveWrongOrdersChart
 public import MinimalityExtra.FiveWrongOrders
@@ -4159,3 +4162,44 @@ example : MinimalityExtra.HeightsInTheViewsInAFacePlane := MinimalityExtra.heigh
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.HeightsInAFacePlane.ex_isLocallyRupert
 /-- info: 'MinimalityExtra.HeightsInAFacePlane.ex'_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.HeightsInAFacePlane.ex'_isLocallyRupert
+
+example : MinimalityExtra.LargeCoefficientOnAShortEdgeIsLocallyRupert := MinimalityExtra.largeCoefficientOnAShortEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.largeCoefficientOnAShortEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.largeCoefficientOnAShortEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.OneLargeCoefficient.flat_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneLargeCoefficient.flat_isLocallyRupert
+/-- info: 'MinimalityExtra.OneLargeCoefficient.diagonal_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneLargeCoefficient.diagonal_lt
+
+example : MinimalityExtra.BipyramidWithViewsToBothApexesIsLocallyRupert := MinimalityExtra.bipyramidWithViewsToBothApexesIsLocallyRupert
+example : MinimalityExtra.BipyramidWithAnOutlineAroundASideIsLocallyRupert := MinimalityExtra.bipyramidWithAnOutlineAroundASideIsLocallyRupert
+example : MinimalityExtra.BipyramidWithTwoOutlinesAroundASideIsLocallyRupert := MinimalityExtra.bipyramidWithTwoOutlinesAroundASideIsLocallyRupert
+example : MinimalityExtra.BipyramidWithTwoWideAnglesAndOutlinesAroundASideIsLocallyRupert := MinimalityExtra.bipyramidWithTwoWideAnglesAndOutlinesAroundASideIsLocallyRupert
+example : MinimalityExtra.BipyramidWithFourViewsFromASideToTheApexesIsLocallyRupert := MinimalityExtra.bipyramidWithFourViewsFromASideToTheApexesIsLocallyRupert
+example : MinimalityExtra.BipyramidWithTwoWideAnglesIsLocallyRupert := MinimalityExtra.bipyramidWithTwoWideAnglesIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithViewsToBothApexesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithViewsToBothApexesIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAnOutlineAroundASideIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAnOutlineAroundASideIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoOutlinesAroundASideIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoOutlinesAroundASideIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoWideAnglesAndOutlinesAroundASideIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoWideAnglesAndOutlinesAroundASideIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithFourViewsFromASideToTheApexesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithFourViewsFromASideToTheApexesIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoWideAnglesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoWideAnglesIsLocallyRupert
+/-- info: 'MinimalityExtra.OutlineOverASide.exS_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineOverASide.exS_isLocallyRupert
+/-- info: 'MinimalityExtra.OutlineOverASide.exO_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineOverASide.exO_isLocallyRupert
+/-- info: 'MinimalityExtra.OutlineOverASide.exW_no4' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineOverASide.exW_no4
+/-- info: 'MinimalityExtra.OutlineOverASide.exW_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineOverASide.exW_isLocallyRupert
+/-- info: 'MinimalityExtra.OutlineOverASide.exW_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineOverASide.exW_isLocallyRupert'
+/-- info: 'MinimalityExtra.OutlineOverASide.exW_isLocallyRupert''' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineOverASide.exW_isLocallyRupert''
+/-- info: 'MinimalityExtra.OutlineOverASide.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineOverASide.ex_isLocallyRupert
