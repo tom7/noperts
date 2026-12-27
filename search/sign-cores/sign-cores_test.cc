@@ -63,7 +63,8 @@ static void TestQuantities(int number, ArcFour *rc) {
 static void TestRelations(int number, ArcFour *rc) {
   const SolidType type = GetSolidType(number, false);
   Algebra algebra(type);
-  std::vector<Relation> relations = AllRelations(type, AllViews(type));
+  std::vector<Relation> relations =
+    AllRelations(type, AllViews(type), MAX_MENU_LEVEL, true);
   for (const View &v : AllViews(type)) {
     if (v.face != 0) continue;
     for (const Relation &r : SplitRelations(v)) relations.push_back(r);
@@ -130,6 +131,7 @@ static void TestExceptions() {
       num_positive == 3 ? Solver::Result::UNSAT : Solver::Result::SAT;
     CHECK(solver.Solve(1000) == expected) << num_positive;
   }
+  CHECK(ParseLine("determinants").kind == Line::DETERMINANTS);
   Print("Exceptions OK\n");
 }
 

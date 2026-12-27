@@ -96,6 +96,7 @@ struct Refiner {
       case Line::VIEW:
       case Line::SPLIT:
       case Line::PARALLEL:
+      case Line::DETERMINANTS:
         LOG(FATAL) << "Not a line of a pool: " << text;
       }
       sources.push_back(source);

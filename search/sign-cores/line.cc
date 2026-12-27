@@ -50,6 +50,8 @@ Line ParseLine(const std::string &line) {
       Line::PARALLEL;
     out.a = Int();
     out.b = Int();
+  } else if (word == "determinants") {
+    out.kind = Line::DETERMINANTS;
   } else {
     LOG(FATAL) << "Unknown kind of line: " << line;
   }
