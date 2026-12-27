@@ -1,6 +1,5 @@
 module
 
-public import Minimality.Type29.StageGOneLeaf
 public import Minimality.Type29.EdgeStrata
 public import Minimality.GenQuad
 
@@ -24,21 +23,20 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell Minimality.GenQuad
+open Minimality.H21 Minimality.H29K1 Minimality.LexCell Minimality.GenQuad
 
 namespace Minimality.H29
 
 variable {x : Fin 7 → ℝ³}
 
-open StageG StageGL5
+open StageG
 
 local macro "ev_simp3" : tactic =>
   `(tactic| (
     try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue,
       Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
     try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4,
-      StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst,
-      gH, M2A, D2A]))
+      StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]))
 
 namespace SlabT
 

@@ -20,8 +20,8 @@ Then `h < a` follows for every `s`: `a ≤ h` and `h c < k a` give `c < k`, so `
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
+open Minimality.H21 Minimality.H29K1
+open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.ChamberHA

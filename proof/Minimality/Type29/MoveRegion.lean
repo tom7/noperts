@@ -15,7 +15,7 @@ the sides of the facets 023 and 035.  Each closes the shape if `x2`, `x3`, `x4` 
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29 Minimality.H29.QuadView Minimality.H29.Edge34 Minimality.EdgeTie
+open Minimality.H21 Minimality.H29 Minimality.H29.QuadView Minimality.H29.Edge34 Minimality.EdgeTie
 
 namespace Minimality.H29.MoveRegion
 

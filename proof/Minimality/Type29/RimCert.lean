@@ -14,8 +14,8 @@ public import Minimality.Type29.Arc6
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell Minimality.GenQuad
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
+open Minimality.H21 Minimality.H29K1 Minimality.LexCell Minimality.GenQuad
+open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG
 
 namespace Minimality.H29.RimCerts
 

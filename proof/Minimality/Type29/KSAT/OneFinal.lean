@@ -21,7 +21,7 @@ open Finset
 open Minimality Minimality.H21
 
 namespace Minimality.H29K.SAT
-open Minimality.H29.SAT Minimality.H29T.SAT Minimality.H29K1 Minimality.H29S Minimality.H29
+open Minimality.H29.SAT Minimality.H29T.SAT Minimality.H29K1 Minimality.H29
 
 variable {x : Fin 7 → ℝ³}
 

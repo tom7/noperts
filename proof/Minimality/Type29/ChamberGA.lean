@@ -16,8 +16,8 @@ Letters as in `Type29.Chamber`; `ga = t (k - c) - (1 - s) e`, `be = s k - (1 - t
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
+open Minimality.H21 Minimality.H29K1
+open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.ChamberGA
@@ -66,7 +66,7 @@ structure WallGA (a h c e k s t : ℝ) : Prop where
 def WallGAN (N : NF29 x) : Prop :=
   1 ≤ N.s → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → WallGA (-N.a0) N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t
 
-theorem wallGA_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ CellIII N) (ht1 : N.t < 1)
+theorem wallGA_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) (hP : P1456N N) (hE36 : Edge36N N) (hA : ChamberHA.WallHAN N) : WallGAN N := by
   intro hs hq hhk
   have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
@@ -81,11 +81,7 @@ theorem wallGA_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
     rcases lt_or_ge 0 (N.t * -N.a0 - (N.s - 1) * (1 - N.b0 - N.h0)) with hb | hb
     · exact regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht1 h1 hg (w9_of_ga H hs hL hq (hP' hck) hck hga hb)
     · obtain ⟨k1, hK⟩ := ChamberMH.cell3_of H han hs hb
-      have hgH : 0 < gH N := by unfold gH; linarith [hD.ha2]
-      refine hC ⟨?_, hgH, k1, ?_⟩
-      · unfold M2A
-        exact add_pos (mul_pos (sub_pos.2 ht1) hgH) (mul_pos H.hs H.he)
-      · unfold gH; linarith
+      exact CellIII.cell_false N hN hD.hOB hD.ha2 hD.hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ H ht1 (by linarith [H.hc]) k1 (by linarith)
   refine ⟨?_, k2, ?_⟩
   · by_contra ha
     push Not at ha

@@ -17,8 +17,8 @@ noncomputable section
 open Finset
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
+open Minimality.H21 Minimality.H29K1
+open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG
 open Minimality.H29.RimCerts
 open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.WallCK Minimality.H29.TieHK
 

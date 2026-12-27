@@ -2,7 +2,7 @@ module
 
 public import Minimality.SVCCells
 public import Minimality.SVCLex
-public import Minimality.Type29.StageGOpen
+public import Minimality.Type29.StageGCells
 
 @[expose] public section
 
@@ -412,7 +412,7 @@ private theorem tie45 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m w : 
   have e2 := le_antisymm (key_base k2) hv.2.1
   exact ⟨e1, e2, key_tilt k1 e1, key_tilt k2 e2⟩
 
-open Minimality.SVCC Minimality.H29 Minimality.H29K1 Minimality.H29S Minimality.H29.StageG
+open Minimality.SVCC Minimality.H29 Minimality.H29K1 Minimality.H29.StageG
 
 /-! ### Circuits
 
@@ -626,13 +626,13 @@ theorem e15a3_closed (N : NF29 x) (hOB : OB6 x) (hn : ¬ LexAny29 (s0x_fac29 N.f
     real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   linarith [hOB.1]
 
-/-- **Cell W** (`g5 > 0`, `1 - a2 - h2 > 0`, `s < 1`): contains `CellT1` and `CellV`, without `h0 ≤ 1` / `t < 1`. -/
+/-- **Cell W** (`g5 > 0`, `1 - a2 - h2 > 0`, `s < 1`): no condition on `h0` and `t`. -/
 theorem cellW_closed (N : NF29 x) (hOB : OB6 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hb0 : 0 < N.b0)
     (hg : 0 < g5 N) (hH : N.a2 + N.h2 < 1) (hs : N.s < 1) : False := by
   have hD2 := stageG_D2pos N
   refine e15a3_closed N hOB hn hb0 ?_ ?_ ?_
   · rw [facing_eq, slk15_2]; exact mul_pos hD2 hg
-  · rw [facing_eq, slk15_6]; exact mul_pos hD2 (by unfold StageGL5.gH; linarith)
+  · rw [facing_eq, slk15_6]; exact mul_pos hD2 (by linarith)
   · rw [facing_eq, slk15_7]; nlinarith
 
 /-! ### At most one live cell -/

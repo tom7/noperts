@@ -14,13 +14,13 @@ depths `z_i = ⟪x i, P⟫` satisfy `z6 ≤ z5`, `z0 ≤ z5`, `z0 ≤ z2` (case 
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell Minimality.GenQuad
+open Minimality.H21 Minimality.H29K1 Minimality.LexCell Minimality.GenQuad
 
 namespace Minimality.H29.Exchange
 
 variable {x : Fin 7 → ℝ³}
 
-open StageG StageGL5 QuadView
+open StageG QuadView
 
 /-- `r` or `s` is strictly below `p` or `q` in depth: the clause of the quadruple holds. -/
 def Cl (d : ZMod 5 → ℝ) (p q r s : ZMod 5) : Prop :=

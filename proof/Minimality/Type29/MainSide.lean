@@ -1,7 +1,6 @@
 module
 
 public import Minimality.Type29.Numbers
-public import Minimality.Type29.StageGOpen
 public import Minimality.Type29.EndgameTie
 public import Minimality.Type29.Edge34
 public import Minimality.Type29.MoveRegion
@@ -21,7 +20,7 @@ The other edges are `B = x4 - x6`, `C = x5 - x6`, `U = x3 - x6`, `A = x2 - x1`, 
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29 Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.Edge34 Minimality.H29.Transport
+open Minimality.H21 Minimality.H29K1 Minimality.H29 Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.Edge34 Minimality.H29.Transport
 open Minimality.EdgeTie Minimality.LexCell
 
 namespace Minimality.H29

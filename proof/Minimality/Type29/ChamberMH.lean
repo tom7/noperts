@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type29.Planes
 public import Minimality.Type29.RimH
+public import Minimality.Type29.CellIII
 
 /-!
 # Type 29: the wall `M > H` for `1 ≤ s`
@@ -18,8 +19,8 @@ No new view is used.
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
+open Minimality.H21 Minimality.H29K1
+open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.ChamberMH
@@ -89,7 +90,7 @@ variable {x : Fin 7 → ℝ³}
 def WallMHN (N : NF29 x) : Prop :=
   1 ≤ N.s → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) → N.h0 < N.h2 → N.b0 * N.h2 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2
 
-theorem wallMH_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ CellIII N) (ht1 : N.t < 1)
+theorem wallMH_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) (hP : P1456N N) : WallMHN N := by
   intro hs hq hhk
   by_contra hM
@@ -102,11 +103,7 @@ theorem wallMH_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   rcases lt_or_ge 0 (N.t * -N.a0 - (N.s - 1) * (1 - N.b0 - N.h0)) with hb | hb
   · exact regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht1 h1 hg (w9_of H ht1 han hs hM hq hE hb)
   · obtain ⟨k1, hK⟩ := cell3_of H han hs hb
-    have hgH : 0 < gH N := by unfold gH; linarith [hD.ha2]
-    refine hC ⟨?_, hgH, k1, ?_⟩
-    · unfold M2A
-      exact add_pos (mul_pos (sub_pos.2 ht1) hgH) (mul_pos H.hs H.he)
-    · unfold gH; linarith
+    exact CellIII.cell_false N hN hD.hOB hD.ha2 hD.hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ H ht1 (by linarith [H.hc]) k1 (by linarith)
 
 end geom
 

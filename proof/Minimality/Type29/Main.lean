@@ -18,7 +18,7 @@ there (K1b by the mirror labelling).  The only inputs are the five facts of `Sta
 noncomputable section
 
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29
+open Minimality.H21 Minimality.H29K1 Minimality.H29
 open scoped RealInnerProductSpace
 
 namespace Minimality.H29
@@ -26,22 +26,20 @@ namespace Minimality.H29
 /-- **Type 29, assembly of the walls**: class K1a on `OB6` off `Z` contains no nopert.  One `have` per hypothesis of `Final.stageG_false`. -/
 private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) :
     False := by
-  have hR : H29GenResid N.facets := by_contra fun h => hN.2 (h29g_rule_hasInwardMotion N.facets h)
-  have hC := not_cellIII_of_genResid N hD.hOB hR
   have ht := SlabT.t_lt_one N hN hD
   have ha := (Minimality.SlabAH.slab N hN hD).1
   have hE36 := Edge36.edge36N_of N hN hD.ha2 hD.hb0 hD.hOB ht
   have hP1 := Planes.p1456N_of hN hD ht ha
   have hP2 := Planes.p356N_of hN hD ht ha
-  have hWs := Chamber.walls_of N hN hD (not_cellV_of_genResid N hD hR) ht ha
-  have hWM := ChamberMH.wallMH_of N hN hD hC ht ha hP1
+  have hWs := Chamber.walls_of N hN hD ht ha
+  have hWM := ChamberMH.wallMH_of N hN hD ht ha hP1
   have hWA := ChamberHA.wallHA_of N hN hD ht ha hP1 hWM
-  have hWG := ChamberGA.wallGA_of N hN hD hC ht ha hP1 hE36 hWA
+  have hWG := ChamberGA.wallGA_of N hN hD ht ha hP1 hE36 hWA
   have hWJ := ChamberJ.wallJ_of N hN hD ht hWM hWA
   have hQ1 := TieS1.wallQ1_of N hN hD
-  have hWC := WallCK.wallCKN_of hN hD ht ha hC hP1
+  have hWC := WallCK.wallCKN_of hN hD ht ha hP1
   have hWE01 := WallE01.wallE01_of N hN hD hWA hWC
-  have hWOS := WallOrd.wallOrdS_of N hN hD ht hC hWM hWA
+  have hWOS := WallOrd.wallOrdS_of N hN hD ht hWM hWA
   have hH4U := WallH4U.wallH4U_of N hN hD ht hP2 hWA
   have hUU := WallH4U.wallUU_of N hN hD hP2 hWA hH4U
   exact Final.stageG_false hN hD (Minimality.EdgeStrata.h0_le_one N hN hD) ht hWs hWM hWA hWG hWJ hQ1 hWC hWE01 hWOS hH4U hUU

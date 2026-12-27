@@ -18,7 +18,7 @@ A triple `(α, β, γ)` stands for the vector `α X + β Y + γ P`: `crd` has th
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29 Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.Edge34 Minimality.H29.Transport
+open Minimality.H21 Minimality.H29 Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.Edge34 Minimality.H29.Transport
 open Minimality.EdgeTie Minimality.LexCell Minimality.SVC
 
 namespace Minimality.H29

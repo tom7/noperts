@@ -1,5 +1,6 @@
 module
 
+public import Minimality.Type29.CellIII
 public import Minimality.Type29.TieHK
 public import Minimality.Type29.ChamberHA
 
@@ -21,8 +22,8 @@ public import Minimality.Type29.ChamberHA
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
+open Minimality.H21 Minimality.H29K1
+open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.WallOrd
@@ -165,7 +166,7 @@ def WallOrdSN (N : NF29 x) : Prop :=
   1 ≤ N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → -N.a0 * (N.h2 - 1) < N.h0 * -N.a2 →
     (1 - N.t) * (N.h2 * -N.a0 - N.h0 * -N.a2) < N.s * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0))
 
-theorem wallOrdS_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hC : ¬ CellIII N)
+theorem wallOrdS_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) : WallOrdSN N := by
   intro hs hq hJ
   by_contra hcon
@@ -177,10 +178,7 @@ theorem wallOrdS_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : 
   · exact order_false N hN hD.hOB hD.ha2 hD.hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ H hJ (hA.ha (by linarith) hhk) (hMH hs (by linarith) hhk) hhk hs hq h1
       (by linarith) (by linarith)
   · obtain ⟨hk, hc⟩ := cellIII_of H hs h7
-    have hg : 0 < gH N := by unfold gH; linarith [H.hc]
-    refine hC ⟨?_, hg, hk, ?_⟩
-    · unfold M2A; exact add_pos (mul_pos (sub_pos.2 ht) hg) (mul_pos H.hs H.he)
-    · unfold gH; linarith
+    exact CellIII.cell_false N hN hD.hOB hD.ha2 hD.hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ H ht (by linarith [H.hc]) hk (by linarith)
 
 end geom
 

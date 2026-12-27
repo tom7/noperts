@@ -20,13 +20,13 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell Minimality.GenQuad
+open Minimality.H21 Minimality.H29K1 Minimality.LexCell Minimality.GenQuad
 
 namespace Minimality.H29
 
 variable {x : Fin 7 → ℝ³}
 
-open StageG StageGL5
+open StageG
 
 namespace QuadView
 

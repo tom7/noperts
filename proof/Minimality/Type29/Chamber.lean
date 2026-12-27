@@ -8,7 +8,7 @@ public import Minimality.Type29.TieHK
 Simple inequalities that hold on the whole open region.  They follow from the cells, the edge cells and the rows at the edge 34.
 Letters: `a = -a0`, `b = b0`, `h = h0`, `c = -a2`, `e = -b2`, `k = h2`;  `q = a (1 - k) - c (1 - h)`,  `J = a (k - 1) - h c`,  `H = b k + h e`,  `M = a e + b c`.
 
-* `q ≤ 0` unless `s = 1`: cell V for `s < 1`, the edge cell `E15a2` for `1 < s`.
+* `q ≤ 0` unless `s = 1`: the cell W for `s < 1`, the edge cell `E15a2` for `1 < s`.
 * `h < k` unless `s = 1` or `h = k = 1`: `k q = (1 - k) (k a - h c) + c (h - k)`.
 * `1 < s` if `J ≤ 0`, `q ≤ 0`, `h < a`, `H < M` (`s_le_one_false`).  For `s ≤ 1` the common direction of the facets 015 and 023 is in the closed cone of the rim 0143, which gives the row
   `3, 4` there.  In both cases of the exchange of 3 and 4 a combination with the row of `x0, x5` or of `x2, x0` is refuted by `OB6`.
@@ -20,8 +20,8 @@ Letters: `a = -a0`, `b = b0`, `h = h0`, `c = -a2`, `e = -b2`, `k = h2`;  `q = a 
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
+open Minimality.H21 Minimality.H29K1
+open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.Chamber
@@ -94,7 +94,7 @@ theorem s_le_one_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hO
     linarith [mul_nonneg H.x0F4.le a7]
 
 /-- `q ≤ 0` off the plane `s = 1`. -/
-theorem g5_nonpos (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ CellV N) (ht1 : N.t < 1)
+theorem g5_nonpos (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (h1 : N.h0 ≤ 1) (hg : N.a2 + N.h2 ≤ 1) (hs : N.s ≠ 1) : g5 N ≤ 0 := by
   by_contra hq
   push Not at hq
@@ -104,17 +104,13 @@ theorem g5_nonpos (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
     refine lt_of_le_of_ne hg fun h => ?_
     rw [show 1 - N.h2 = N.a2 by linarith] at hq'
     nlinarith [mul_nonneg (neg_pos.2 hD.ha2).le (sub_nonneg.2 h1), mul_pos (neg_pos.2 N.ha0) (neg_pos.2 hD.ha2)]
-  rcases lt_or_gt_of_ne hs with h | h
-  · exact hC ⟨h, ht1, hq, hgl⟩
-  · refine (Minimality.EdgeStrata.no_edge_cell_live_of_nopert N hN hD).2.2.2.2.2.2 ⟨?_, ?_⟩
-    · rw [facing_eq, slk15_2]; exact mul_pos (stageG_D2pos N) hq
-    · rw [facing_eq, slk15_7]; exact mul_pos (stageG_D2pos N) (sub_pos.2 h)
+  exact hs (Minimality.EdgeStrata.s_eq_one N hN hD hq hgl)
 
-theorem walls_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ CellV N) (ht1 : N.t < 1)
+theorem walls_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) : WallsN N := by
   have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
   have H := cvx_of N hD.ha2 hD.hb0
-  have hq5 := g5_nonpos N hN hD hC ht1 h1 hg
+  have hq5 := g5_nonpos N hN hD h1 hg
   unfold g5 at hq5
   unfold WallsN
   have hq : N.s ≠ 1 → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) := fun h => by linarith [hq5 h]
@@ -122,7 +118,7 @@ theorem walls_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Sta
   have hs1 : N.h0 < -N.a0 → N.b0 * N.h2 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2 → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) →
       -N.a0 * (N.h2 - 1) ≤ N.h0 * -N.a2 → N.s ≤ 1 → False := fun x1 x2 x3 =>
     s_le_one_false N hN hD.hOB hD.ha2 hD.hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ H ht1 h1 (TieHK.hk_lt N hN hD (by linarith)) x1 x2 (by linarith)
-  clear hq5 hg hN hD hC
+  clear hq5 hg hN hD
   generalize -N.a0 = a, N.b0 = b, N.h0 = h, -N.a2 = c, -N.b2 = e, N.h2 = k, N.s = s, N.t = t at *
   refine ⟨hq, fun h' => ?_, fun hL hM hJ hq' => ?_, fun hJ => ?_⟩
   · by_contra hc

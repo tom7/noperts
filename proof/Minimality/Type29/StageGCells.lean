@@ -1,6 +1,5 @@
 module
 
-public import Minimality.Type29.TwoMask
 public import Minimality.Type29.Hole
 
 /-!
@@ -17,7 +16,7 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
+open Minimality.H21 Minimality.H29K1
 
 namespace Minimality.H29
 
@@ -211,22 +210,13 @@ theorem stageG_pos (N : NF29 x) (hb0 : 0 < N.b0) :
   have := N.ht
   positivity
 
-/-! ### RobUni bookkeeping -/
+/-! ### Facings of the edge 15 -/
 
-theorem robUni_smul29 {k : ℕ} {z : ZMod k → ℝ} (hz : RobUni z) {κ : ℝ} (hκ : 0 < κ) :
-    RobUni (fun i => κ * z i) := by
-  intro B b c d h1 h2 h3 h4 ⟨e1, e2, e3, e4⟩
-  exact hz B b c d h1 h2 h3 h4 ⟨le_of_mul_le_mul_left e1 hκ, le_of_mul_le_mul_left e2 hκ,
-    le_of_mul_le_mul_left e3 hκ, le_of_mul_le_mul_left e4 hκ⟩
-
-/-! ### The linCH leaf -/
-
-theorem cross_zero_left29 (n : ℝ³) : cross 0 n = 0 := by
-  ext i
-  fin_cases i <;> simp [cross]
-
-theorem cross_swap29 (a b : ℝ³) : cross a b = -cross b a := by
-  ext i
-  fin_cases i <;> simp [cross] <;> ring
+theorem slk15_2 (N : NF29 x) : slk N 2 5 - slk N 2 1 = g5 N := by
+  rw [slk_023, slk_023]; simp [g5]; ring
+theorem slk15_6 (N : NF29 x) : slk N 6 5 - slk N 6 1 = 1 - N.a2 - N.h2 := by
+  rw [slk_234, slk_234]; simp; ring
+theorem slk15_7 (N : NF29 x) : slk N 7 5 - slk N 7 1 = N.s - 1 := by
+  rw [slk_346, slk_346]; simp; ring
 
 end Minimality.H29

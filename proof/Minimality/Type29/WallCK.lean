@@ -15,8 +15,8 @@ Suppose `c < k`.  The wall `P1456N` gives `s e ≤ t c`.  For `0 < t a - (s - 1)
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
+open Minimality.H21 Minimality.H29K1
+open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.WallCK
@@ -104,7 +104,7 @@ variable {x : Fin 7 → ℝ³}
 def WallCKN (N : NF29 x) : Prop :=
   1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → N.h2 ≤ -N.a2
 
-theorem wallCK_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hC : ¬ CellIII N)
+theorem wallCK_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hP : P1456N N) (hW9 : ¬ RegionW9N N) : WallCKN N := by
   intro hs hq
   by_contra hck
@@ -117,15 +117,12 @@ theorem wallCK_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   · exact hW9 (w9_of_ck H ht hs.le (by linarith) hck hE hbt)
   · have han : 0 < -N.a0 + (1 - N.b0 - N.h0) := by linarith [N.t345_0]
     obtain ⟨hk, hc⟩ := ChamberMH.cell3_of H han hs.le hbt
-    have hg : 0 < gH N := by unfold gH; linarith [H.hc]
-    refine hC ⟨?_, hg, hk, ?_⟩
-    · unfold M2A; exact add_pos (mul_pos (sub_pos.2 ht) hg) (mul_pos H.hs H.he)
-    · unfold gH; linarith
+    exact CellIII.cell_false N hN hD.hOB hD.ha2 hD.hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ H ht (by linarith [H.hc]) hk (by linarith)
 
-/-- `WallCKN` from the domain, `t < 1`, `a2 + h2 ≤ 1`, no cell, and `P1456N` (W9 is excluded by `regionW9_false`). -/
+/-- `WallCKN` from the domain, `t < 1`, `a2 + h2 ≤ 1`, and `P1456N` (W9 is excluded by `regionW9_false`). -/
 theorem wallCKN_of {N : NF29 x} (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
-    (ha : N.a2 + N.h2 ≤ 1) (hC : ¬ CellIII N) (hP : P1456N N) : WallCKN N :=
-  wallCK_of N hN hD ht hC hP
+    (ha : N.a2 + N.h2 ≤ 1) (hP : P1456N N) : WallCKN N :=
+  wallCK_of N hN hD ht hP
     (fun R => regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht (Minimality.EdgeStrata.h0_le_one N hN hD) ha R)
 
 end wall

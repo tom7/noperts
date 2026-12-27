@@ -52,7 +52,6 @@ public import Minimality.DepthSepTorque
 public import Minimality.SignCore.Type02
 public import Minimality.Type02Frame
 public import Minimality.Type02X
-public import Minimality.Type29.GA
 public import Minimality.A33Rows
 public import Minimality.B2Pos
 public import Minimality.A34

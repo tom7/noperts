@@ -23,7 +23,7 @@ set_option autoImplicit false
 open Finset
 open scoped RealInnerProductSpace
 open Minimality Minimality.H21 Minimality.LexCell Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView
-open Minimality.H29.StageG Minimality.EdgeTie Minimality.H29K1 Minimality.H29S Minimality.H29.Edge34
+open Minimality.H29.StageG Minimality.EdgeTie Minimality.H29K1 Minimality.H29.Edge34
 
 namespace Minimality.SlabAH
 
