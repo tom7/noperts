@@ -287,6 +287,8 @@ public import MinimalityExtra.SymmetryLimit
 public import MinimalityExtra.RobustCriterion
 public import MinimalityExtra.SeptopertsNeedSymmetry
 public import MinimalityExtra.Stieltjes
+public import MinimalityExtra.ObtuseCornerTest
+public import MinimalityExtra.PiercedTriangle
 public import MinimalityExtra.QuadEdge
 public import MinimalityExtra.AcuteEdge
 public import MinimalityExtra.Slide
@@ -3327,3 +3329,17 @@ example : (∃ m, MinimalityExtra.IsOuterNormal MinimalityExtra.AcuteBase.exampl
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.aBipyramidWithACrossingIsLocallyRupert
 /-- info: 'MinimalityExtra.CrossingOnASegment.faces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.CrossingOnASegment.faces
+
+-- Which expressions in the inner products of the edges are negative at every corner without an acute angle.
+/-- info: 'MinimalityExtra.expressionsThatAreNegativeAtObtuseCorners' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.expressionsThatAreNegativeAtObtuseCorners
+/-- info: 'MinimalityExtra.ObtuseCornerTest.neg_at_obtuse_corner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ObtuseCornerTest.neg_at_obtuse_corner
+
+-- A segment from a vertex of degree 3 passes through the triangle of its neighbors. In type 24 this makes one of two views along an edge good.
+/-- info: 'MinimalityExtra.segmentFromVertexOfDegreeThreeMeetsTriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.segmentFromVertexOfDegreeThreeMeetsTriangle
+/-- info: 'MinimalityExtra.PiercedTriangle.segment_56_meets_023' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PiercedTriangle.segment_56_meets_023
+/-- info: 'MinimalityExtra.twoViewsAlongAnEdgeOfType24' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoViewsAlongAnEdgeOfType24
