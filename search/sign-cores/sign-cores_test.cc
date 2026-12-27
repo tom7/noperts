@@ -130,6 +130,60 @@ static void TestExceptions() {
   Print("Exceptions OK\n");
 }
 
+// If |a x b|^2 = 0, then the other atom is zero.
+static void TestParallel(ArcFour *rc) {
+  const SolidType type = GetSolidType(24, false);
+  // The edge 34 and the normal of the face 046.
+  const int edge = 15, normal = NORMAL + 4;
+  const std::vector<Relation> relations =
+    ParallelRelations(type, edge, normal);
+
+  // The inequality of Cauchy and Schwarz.
+  Algebra algebra(type);
+  int num = 0;
+  for (int round = 0; round < 10; round++) {
+    const Solid solid = RandomSolid(type, rc);
+    for (const Relation &r : relations) {
+      const auto p = algebra.Parallel(r);
+      if (!p.has_value()) continue;
+      num++;
+      const double square = solid.Value(
+          {.kind = AtomKey::WEDGE, .v = {edge, normal, edge, normal}});
+      const auto &[u, v] = r.f.v;
+      const double value = solid.Value(r.f.kind == Functional::DOT ?
+          AtomKey{.kind = AtomKey::DET, .v = {edge, normal, u, 0}} :
+          AtomKey{.kind = AtomKey::WEDGE, .v = {u, v, edge, normal}});
+      const double length = solid.Value(r.f.kind == Functional::DOT ?
+          AtomKey{.kind = AtomKey::DOT, .v = {u, u, 0, 0}} :
+          AtomKey{.kind = AtomKey::WEDGE, .v = {u, v, u, v}});
+      CHECK(value * value <= square * length * (1.0 + 1e-9) + 1e-11) <<
+        RelationString(r);
+      // The atoms stand for these numbers.
+      const double a = solid.Value(algebra.atoms[p->first]);
+      const double b = solid.Value(algebra.atoms[p->second]);
+      CHECK(std::abs(square) < 1e-11 || std::abs(a) > 1e-13);
+      CHECK(std::abs(value) < 1e-11 || std::abs(b) > 1e-13);
+    }
+  }
+  CHECK(num > 0);
+
+  for (int square_signs : {(int)ZERO, (int)POS}) {
+    for (int value_signs : {(int)ZERO, NEG | POS}) {
+      Solver solver(type, {}, 1);
+      solver.AddRelations(relations);
+      CHECK(!solver.relations.empty());
+      solver.UseRelation(0);
+      const auto p = solver.algebra.Parallel(solver.relations[0]);
+      CHECK(p.has_value());
+      solver.AddClause({{p->first, square_signs}});
+      solver.AddClause({{p->second, value_signs}});
+      const bool possible = square_signs == POS || value_signs == ZERO;
+      CHECK((solver.Solve(1000) == Solver::Result::SAT) == possible);
+    }
+  }
+  Print("Parallel vectors OK\n");
+}
+
 int main(int argc, char **argv) {
   ArcFour rc("sign-cores");
   for (int number : {2, 8, 9, 16, 18, 20, 21, 24, 29}) {
@@ -137,6 +191,7 @@ int main(int argc, char **argv) {
     TestRelations(number, &rc);
   }
   TestExceptions();
+  TestParallel(&rc);
   Print("OK\n");
   return 0;
 }

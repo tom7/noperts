@@ -50,11 +50,11 @@ struct Leaf {
 };
 
 struct Constraint {
-  enum Kind { GIVEN, LEAF, LEARNED, RELATION };
+  enum Kind { GIVEN, LEAF, LEARNED, RELATION, PARALLEL };
   Kind kind = GIVEN;
   // One of these holds, except for a relation.
   std::vector<Literal> clause;
-  // For relations.
+  // For relations. (PARALLEL is a relation, too, but has a clause.)
   std::vector<Term> terms;
   // The number of the relation or leaf.
   int id = -1;
@@ -189,6 +189,7 @@ struct Solver {
   int conflict_atom = -1;
   bool refuted = false;
 
+  // For PARALLEL, there is a term for each of its two atoms.
   std::vector<std::vector<Term>> relation_terms;
   std::vector<int> relation_cost;
   std::vector<uint8_t> relation_used;

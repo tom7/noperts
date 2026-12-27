@@ -369,7 +369,7 @@ hand.
 |---|---|
 | `SignCore/Signs` | sets of signs as numbers, the constraints, and the step of a proof (`valid_step`) |
 | `SignCore/Numbers`, `SignCore/NumbersSound` | a type as a list of faces, its solids (`Solid`), and the names that a number has: what the type says about its sign, or simpler numbers with the same sign |
-| `SignCore/Relation` | the atoms of a core and the three relations |
+| `SignCore/Relation` | the atoms of a core, the three relations, and the rule for parallel vectors |
 | `SignCore/Leaf` | the leaves, plain and split (`Leaf.applies_sound`) |
 | `SignCore/Check` | the checker and its soundness (`check`, `check_sound`) |
 | `SignCore/Main` | the orientation of the faces, and the theorem for a type (`hasInwardMotion_of_core`, `hasInwardMotion_of_core_except`) |

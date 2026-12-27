@@ -87,7 +87,13 @@ void Solver::Activate(int a) {
 
 void Solver::AddRelations(const std::vector<Relation> &rels, int cost) {
   for (const Relation &r : rels) {
-    const std::vector<Term> terms = algebra.Terms(r);
+    std::vector<Term> terms;
+    if (r.schema != Relation::PARALLEL) {
+      terms = algebra.Terms(r);
+    } else if (const auto p = algebra.Parallel(r)) {
+      terms = {{.sign = 1, .atoms = {p->first, -1}},
+               {.sign = 1, .atoms = {p->second, -1}}};
+    }
     if (terms.empty()) continue;
     relations.push_back(r);
     relation_terms.push_back(terms);
@@ -101,6 +107,13 @@ void Solver::UseRelation(int id) {
   if (relation_used[id]) return;
   relation_used[id] = 1;
   const std::vector<Term> &terms = relation_terms[id];
+  if (relations[id].schema == Relation::PARALLEL) {
+    for (const Term &t : terms) Activate(t.atoms[0]);
+    WatchClause(AddConstraint({.kind = Constraint::PARALLEL,
+        .clause = {{terms[0].atoms[0], NEG | POS}, {terms[1].atoms[0], ZERO}},
+        .id = id}));
+    return;
+  }
   const int c = AddConstraint(
       {.kind = Constraint::RELATION, .terms = terms, .id = id});
   std::vector<int> atoms;
@@ -617,7 +630,13 @@ int Solver::AddViolated() {
       if (a >= 0 && !active[a]) cost += 3;
       if (b >= 0 && !active[b]) cost += 3;
     }
-    if (nonzero && (common & (NEG | POS))) violated.emplace_back(cost, i);
+    bool bad = nonzero && (common & (NEG | POS));
+    if (relations[i].schema == Relation::PARALLEL) {
+      const auto &terms = relation_terms[i];
+      bad = !(model[terms[0].atoms[0]] & ZERO) &&
+        (model[terms[1].atoms[0]] & ZERO);
+    }
+    if (bad) violated.emplace_back(cost, i);
   }
   // First what has no cost, then a leaf at a good view, then the rest. This way
   // the leaves are for choices of signs that are nearly possible.

@@ -7,8 +7,8 @@ public import Minimality.SignCore.Leaf
 /-!
 # Sign cores (6): the checker
 
-A core is a list of numbers, one for each constraint: a relation, a leaf with the clause that it proves, or a lemma with the constraints from which it follows. `check` reads and
-checks them one after the other. If one of them is the empty clause, then every solid of the type has an inward motion (`check_sound`).
+A core is a list of numbers, one for each constraint: a relation, a leaf with the clause that it proves, a pair of vectors that may be parallel, or a lemma with the constraints from
+which it follows. `check` reads and checks them one after the other. If one of them is the empty clause, then every solid of the type has an inward motion (`check_sound`).
 -/
 
 set_option autoImplicit false
@@ -140,6 +140,9 @@ noncomputable def check (F : List Face) (K S : ℕ) : List ℕ → ℕ → Known
     | 0 => evaluated ((readRelation E).terms F K) fun ts => db.insertThen (.relation ts) depth n fun db => force (Nat.succ n) fun n => check F K S es n db
     | 1 => readLeaf E fun l E => digit 256 E fun m E => readClause m (Nat.lor S (label n)) E fun C _ =>
         l.applies F K C && db.insertThen (.clause C) depth n fun db => force (Nat.succ n) fun n => check F K S es n db
+    | 3 => readFunctional E fun f E => digits3 E fun a b _ _ => match parallelState F K f a b with
+      | none => false
+      | some C => force (Nat.lor C (label n)) fun C => db.insertThen (.clause C) depth n fun db => force (Nat.succ n) fun n => check F K S es n db
     | _ => digit 256 E fun m E => digit 4096 E fun steps E => readClause m (Nat.lor S (label n)) E fun C E =>
         force (Nat.lor C (label (Nat.add (Nat.mul 65536 n) 65535))) (fun S => follow db steps S E) &&
         (Nat.beq m 0 || db.insertThen (.clause C) depth n fun db => force (Nat.succ n) fun n => check F K S es n db)
@@ -238,6 +241,12 @@ theorem check_sound (hS : Solid F x N) (hV : Valid (atomSign (vec x N) K) S) (G 
       obtain ⟨C, E'', e⟩ := readClause_eq _ _ _
       rw [e, Bool.and_eq_true] at h
       exact check_sound hS hV G hx hN hy hb hno (db.insert_holds (c := .clause C) (fun hC => hno (Leaf.applies_sound _ hS hC G hx hN hy hb h.1)) _ _ hdb) h.2
+    · simp only [readFunctional, digits3, digit, force_eq] at h
+      split at h
+      · simp at h
+      · rename_i C hC
+        exact check_sound hS hV G hx hN hy hb hno (db.insert_holds (c := .clause (Nat.lor C (label n)))
+          (fun h => parallelState_sound hS hC fun i => (Bool.or_eq_false_iff.1 ((Nat.testBit_or C (label n) _).symm.trans (h i))).1) _ _ hdb) h
     · generalize Nat.mod (Nat.div E 4) 256 = m at h
       cases hm : Nat.beq m 0
       · obtain ⟨C, E', e⟩ := readClause_eq _ _ _

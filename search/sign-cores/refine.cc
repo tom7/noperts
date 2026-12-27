@@ -71,6 +71,13 @@ struct Refiner {
         // It finds its own.
         continue;
       case Line::RELATION:
+        if (line.relation.schema == Relation::PARALLEL) {
+          const auto p = algebra.Parallel(line.relation);
+          CHECK(p.has_value()) << text;
+          source.clauses = {{Variable(p->first, 0), Variable(p->first, 2),
+                             Variable(p->second, 1)}};
+          break;
+        }
         source.clauses = RelationClauses(algebra.Terms(line.relation));
         break;
       case Line::EXCEPTION:
@@ -88,6 +95,7 @@ struct Refiner {
       }
       case Line::VIEW:
       case Line::SPLIT:
+      case Line::PARALLEL:
         LOG(FATAL) << "Not a line of a pool: " << text;
       }
       sources.push_back(source);
