@@ -208,32 +208,4 @@ theorem depth_gap {N M L l r q k : ℝ} (hk : 0 ≤ k) (hL : L ≤ M + l * (N - 
       (l + r) * (M + 2 * N) - (k * (L + 2 * M) - q * (M + 2 * N)) := by
   nlinarith [mul_le_mul_of_nonneg_left hL hk]
 
-/-- `O` against `A`: from the row `0 ≤ (O - A)·P` and the row `0 ≤ (A - Z)·(k O - h A)`, `k M ≤ h N`. -/
-theorem h_lower {N M L h k q m n w x z η D : ℝ} (hD : D = k - q) (hDp : 0 < D) (hhk : h ≤ k) (hh : 0 < h)
-    (hMN : M ≤ N) (hML : M ≤ L) (hw : 0 < w) (hwx : w ≤ x) (hm : 0 < m) (hn : 0 ≤ n)
-    (hη : 0 ≤ η) (hM : 0 < M)
-    (hOA : (k - q) * M + (k - h) * (L - M) ≤ (z - η) * w)
-    (hAZOA : (m * x + n * w) * (k * z - h * η) ≤ h * D * (m * N + n * M)) :
-    k * M ≤ h * N := by
-  have a1 : D * M ≤ (z - η) * w := by
-    have := mul_nonneg (sub_nonneg.2 hhk) (sub_nonneg.2 hML); rw [hD]; linarith
-  have hk : 0 < k := lt_of_lt_of_le hh hhk
-  have a2 : k * (z - η) ≤ k * z - h * η := by nlinarith [mul_nonneg (sub_nonneg.2 hhk) hη]
-  have hz' : 0 < z - η := pos_of_mul_pos_left (lt_of_lt_of_le (mul_pos hDp hM) a1) hw.le
-  have a3 : (m + n) * w * (k * (z - η)) ≤ (m * x + n * w) * (k * z - h * η) := by
-    refine mul_le_mul ?_ a2 (mul_pos hk hz').le ?_
-    · nlinarith [mul_le_mul_of_nonneg_left hwx hm.le]
-    · exact add_nonneg (mul_nonneg hm.le (hw.le.trans hwx)) (mul_nonneg hn hw.le)
-  have a4 : h * D * (m * N + n * M) ≤ (m + n) * (h * D * N) := by
-    have := mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hMN hn) (mul_pos hh hDp).le
-    linarith
-  have hmn : 0 < m + n := by linarith
-  have a5 : w * (k * (z - η)) ≤ h * D * N := by
-    have : (m + n) * (w * (k * (z - η))) ≤ (m + n) * (h * D * N) := by linarith
-    exact le_of_mul_le_mul_left this hmn
-  have a6 : D * (k * M) ≤ D * (h * N) := by
-    have := mul_le_mul_of_nonneg_left a1 hk.le
-    linarith
-  exact le_of_mul_le_mul_left a6 hDp
-
 end Minimality.H29.NeedleMotion

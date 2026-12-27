@@ -1,7 +1,6 @@
 module
 
 public import Minimality.Type29.NeedleCornerA
-public import Minimality.Type29.NeedleCover
 public import Minimality.Type29.MainPar
 
 @[expose] public section
@@ -22,25 +21,22 @@ namespace Minimality.H29
 
 /-- The bounds of a needle. -/
 def Needle (P : G10.Par) : Prop :=
-  NeedleMotion.NeedleBounds P.Np P.Mp P.Lp P.l P.r P.q P.h P.k P.w P.x P.nu P.zA P.zO P.zQ ∧
-    NeedleMotion.Sharp P.Np P.Mp P.l P.r P.q P.h P.k P.w P.zO
+  NeedleMotion.NeedleBounds P.Np P.Mp P.Lp P.l P.r P.q P.h P.k P.w P.x P.nu P.zA P.zO P.zQ
 
 namespace MainPar
 open NeedleMotion G10.Par
 
 variable {x : Fin 7 → ℝ³} {N : NF29 x} {P : G10.Par}
 
-theorem inwardMotion (h : MainPar N P) (hB : Needle P) : HasInwardMotion (univ.image x) := by
-  obtain ⟨B, Sh⟩ := hB
+theorem inwardMotion (h : MainPar N P) (B : Needle P) : HasInwardMotion (univ.image x) := by
   have hl := B.l_pos.ne'
-  have C := coneBounds_of_needleBounds B Sh
   have hw := B.w_pos
-  have hr : 0 < P.r := by linarith [B.r_ge]
+  have hr := B.r_pos
   have hlam := Real.sqrt_pos.2 (show 0 < 9 / 25 * P.w by linarith)
   have hlam2 := Real.sq_sqrt (show 0 ≤ 9 / 25 * P.w by linarith)
   have hsig := div_mul_cancel₀ (tauOf P.Np P.Mp P.Lp P.l P.r P.q P.k * P.w) hr.ne'
   have hmu := div_mul_cancel₀ (tauOf P.Np P.Mp P.Lp P.l P.r P.q P.k * P.w / P.r + P.h * P.r * P.Np / 10) hlam.ne'
-  obtain ⟨c1, cX, cQ, cO, cY, z0, z1, z2, z3⟩ := cones_of_bounds C hlam hlam2 hsig hmu
+  obtain ⟨c1, cX, cQ, cO, cY, z0, z1, z2, z3⟩ := B.cones hlam hlam2 hsig hmu
   obtain ⟨D, σ, d, h1, h2, M, S⟩ := h
   have X : ∀ i, x i - x 1 = _ := fun i => frv_crd M.L i
   have ip : ∀ u v : ℝ × ℝ × ℝ, ⟪frv x u, frv x v⟫ = _ := S.inner
@@ -48,7 +44,7 @@ theorem inwardMotion (h : MainPar N P) (hB : Needle P) : HasInwardMotion (univ.i
   have eH : (x 3 - x 4) - P.w • (x 5 - x 1) = frv x (0, -P.w, 1) := by simp only [frv]; module
   have eY : x 5 - x 1 = frv x (0, 1, 0) := by simp only [frv]; module
   refine hasInwardMotion_of_cones (B := (1 / P.l) • ((x 4 - x 1) - P.nu • (x 5 - x 1))) (H := (x 3 - x 4) - P.w • (x 5 - x 1)) (Y := x 5 - x 1) S.pos S.YY ?_ ?_ ?_ ?_ ?_ ?_
-    ?_ ?_ ?_ ?_ ?_ rfl c1 cX cQ (B.cone_A _ _ _ hlam hlam2 hsig hmu) cO cY z0 z1 z2 z3
+    ?_ ?_ ?_ ?_ ?_ rfl c1 cX cQ (B.cone_A hlam hlam2 hsig hmu) cO cY z0 z1 z2 z3
   · rw [eB, eY, ip]; simp only [gr]; par_simp; field_simp; ring
   · rw [eH, eY, ip]; simp only [gr]; ring
   · rw [eB, ip]; simp only [gr]; par_simp; field_simp; ring

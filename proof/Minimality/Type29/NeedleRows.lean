@@ -126,9 +126,10 @@ theorem rN_le_M (hν : P.nu ≤ 0) (hw : P.w < 1) : P.r * P.Np ≤ P.Mp :=
   le_of_mul_le_mul_left (by linarith [R.rN_le hν hw, R.row_CP]) (add_pos R.hl0 R.hr0)
 
 /-- **The rows and numerical ranges give `NeedleBounds`.** -/
-theorem needleBounds (hν : P.nu ≤ 0) (hk0 : 884 / 1000 ≤ P.k) (hk1 : P.k ≤ 1038 / 1000)
-    (hh : 436 / 1000 ≤ P.h) (hr0 : 3 / 10 ≤ P.r) (hl : P.l ≤ 47 / 1000)
-    (hw : P.w ≤ 447 / 10000) (hq : P.q * P.Np ≤ P.k * P.Mp + 79 / 1000 * P.r * P.Np) :
+theorem needleBounds (hν : P.nu ≤ 0) (hk0 : 96 / 100 ≤ P.k) (hk1 : P.k ≤ 10255 / 10000)
+    (hh : 436 / 1000 ≤ P.h ∨ (1 ≤ P.k ∧ P.k - P.l - P.q < P.r ∧ 1 - P.r ≤ P.h * (1 + P.l)))
+    (hr0 : 3067 / 10000 ≤ P.r) (hl : P.l ≤ 1 / 25) (hlr : P.l ≤ 79 / 1000 * P.r) (hw : P.w ≤ 1 / 28)
+    (hq : P.q * P.Np ≤ P.k * P.Mp + 79 / 1000 * P.r * P.Np) :
     NeedleBounds P.Np P.Mp P.Lp P.l P.r P.q P.h P.k P.w P.x P.nu P.zA P.zO P.zQ := by
   have hl0 := R.hl0
   have hw0 := R.w_pos
@@ -149,13 +150,12 @@ theorem needleBounds (hν : P.nu ≤ 0) (hk0 : 884 / 1000 ≤ P.k) (hk1 : P.k �
     have h6 := mul_le_mul_of_nonneg_left (show P.zO - P.h * (P.w + P.nu) ≤ 106 / 100 by linarith [R.z_lt]) hl0.le
     linarith
   exact
-    { l_pos := hl0, l_le := by linarith, r_ge := by linarith, r_le := R.hr1.le, h_ge := hh, h_le := R.hhk.le,
+    { l_pos := hl0, l_le := hl, l_le_r := hlr, r_ge := hr0, r_le := R.hr1.le, h_pos := R.hh0, h_or := hh, h_le := R.hhk.le,
       h_le_one := R.hh1, k_ge := hk0, k_le := hk1, q_nonneg := R.q_pos.le, lq_le := R.lq_lt.le, w_pos := hw0
-      w_le := by linarith, w_le_k := by linarith, w_le_l := hwl, w_le_x := R.hwx, M_pos := R.M_pos hw1 hν
+      w_le := hw, w_le_l := hwl, w_le_x := R.hwx, M_pos := R.M_pos hw1 hν
       M_le := R.M_le_N, M_le_L := R.M_le_L, L_le := R.row_ZV, ν_nonpos := hν, η_eq := P.zA_eq
-      ν_lt_y := R.y_gt, y_le := R.row_UY, z_le := R.z_lt.le, z_ge := R.row_OY, N_le := R.row_BC, M_ge := R.row_CP
-      AX := R.row_AXn hν, AQ := R.row_AC, q_le := hq, OA := R.row_OA
-      range := Or.inl ⟨by linarith, hl, hr0⟩ }
+      ν_lt_y := R.y_gt, y_le := R.row_UY, z_lt := R.z_lt, z_ge := R.row_OY, N_le := R.row_BC, M_ge := R.row_CP
+      AX := R.row_AXn hν, AQ := R.row_AC, q_le := hq, OA := R.row_OA, AZ := R.row_AZ }
 
 end Rows
 

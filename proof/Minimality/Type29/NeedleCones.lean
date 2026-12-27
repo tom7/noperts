@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.NeedleMotion
+public import Minimality.Type29.NeedleFacts
 
 @[expose] public section
 
@@ -11,7 +11,7 @@ set_option autoImplicit false
 
 The lemmas are about real numbers only. The letters are those of `hasInwardMotion_of_cones`. The parameters of the motion are
 `tau` (a depth between the depths of `A` and `Q`), `sig = tau w / r` and `mu` with `mu lam = sig + h r N / 10`, and `lam ^ 2` is
-about `0.36 w`. The structure `ConeBounds` lists the numeric bounds that are used; it implies every condition of
+about `0.36 w`. `NeedleBounds.cones` shows that the bounds of a needle imply every condition of
 `hasInwardMotion_of_cones` except the corner at `A`.
 -/
 
@@ -21,11 +21,11 @@ namespace Minimality.H29.NeedleMotion
 bounds `w / r`. -/
 theorem cone_Q {N M L lam tau mu sig l r h w y ν e ω : ℝ} (hl : 0 ≤ l) (hr : 0 < r) (hN : 0 < N)
     (hMN : M ≤ N) (hNM : 2 / 5 * N ≤ M) (hh : 0 ≤ h) (hh1 : h ≤ 1) (hw : 0 < w) (hNw : r ^ 2 * N ≤ w)
-    (hy : 0 ≤ y) (hy1 : y < 1) (hνy : ν < y) (ht : 0 ≤ tau) (hgap : tau ≤ 91 / 125 * ((l + r) * (M + 2 * N)))
+    (hy : 0 ≤ y) (hy1 : y < 1) (hνy : ν < y) (ht : 0 ≤ tau) (hgap : tau ≤ 93 / 125 * ((l + r) * (M + 2 * N)))
     (hsig : sig * r = tau * w) (hlam : 0 < lam) (hlam1 : 35 / 100 * w ≤ lam ^ 2) (hmu : mu * lam = sig + h * r * N / 10)
     (hyl : h * y ≤ 10 * lam) (he : l + r ≤ e * r) (hω : w ≤ ω * r)
-    (hnum : lam * (5 / 12 * (l + r) + (273 / 125 * e ^ 2 * ω + e / 10) * (20 / 7)) + 91 / 125 * w * (e + e ^ 2) <
-      34 / 125 * (1 - y)) :
+    (hnum : lam * (5 / 12 * (l + r) + (279 / 125 * e ^ 2 * ω + e / 10) * (20 / 7)) + 93 / 125 * w * (e + e ^ 2) <
+      32 / 125 * (1 - y)) :
     Cone N M L lam tau mu sig (l + r) 0 y 0 0 1 l 0 ν := by
   obtain ⟨S, hS⟩ : ∃ S, S = M + 2 * N := ⟨_, rfl⟩
   obtain ⟨a, ha⟩ : ∃ a, a = l + r := ⟨_, rfl⟩
@@ -51,20 +51,20 @@ theorem cone_Q {N M L lam tau mu sig l r h w y ν e ω : ℝ} (hl : 0 ≤ l) (hr
     have h1 := mul_le_mul_of_nonneg_right hea hN.le
     have h2 := mul_le_mul_of_nonneg_left hNw (sq_nonneg e)
     linarith
-  have n2 : tau * (a * N) ≤ 91 / 125 * w * e ^ 2 * S := by
+  have n2 : tau * (a * N) ≤ 93 / 125 * w * e ^ 2 * S := by
     have h1 := mul_le_mul_of_nonneg_right hgap (mul_pos ha0 hN).le
     have h2 := mul_le_mul_of_nonneg_right haN hS0.le
     linarith
-  have n3 : sig ≤ 91 / 125 * w * e * S := by
+  have n3 : sig ≤ 93 / 125 * w * e * S := by
     refine le_of_mul_le_mul_right ?_ hr
     have h1 := mul_le_mul_of_nonneg_right hgap hw.le
     have h2 := mul_le_mul_of_nonneg_right he (mul_pos hS0 hw).le
     rw [hsig]; linarith
-  have n4 : mu * (a * S) ≤ lam * ((273 / 125 * e ^ 2 * ω + e / 10) * (20 / 7)) * S := by
-    have b1 : a * sig ≤ 273 / 125 * e ^ 2 * ω * w := by
+  have n4 : mu * (a * S) ≤ lam * ((279 / 125 * e ^ 2 * ω + e / 10) * (20 / 7)) * S := by
+    have b1 : a * sig ≤ 279 / 125 * e ^ 2 * ω * w := by
       have h1 : a * sig ≤ e * (tau * w) := by
         have := mul_le_mul_of_nonneg_right he hsig0; rw [← hsig]; linarith
-      have h2 : tau ≤ 273 / 125 * (a * N) := by
+      have h2 : tau ≤ 279 / 125 * (a * N) := by
         have := mul_le_mul_of_nonneg_left (show S ≤ 3 * N by linarith) ha0.le; linarith
       have h3 : a * N * w ≤ e * ω * w := by
         have g1 := mul_le_mul_of_nonneg_right he (mul_pos hN hw).le
@@ -79,20 +79,20 @@ theorem cone_Q {N M L lam tau mu sig l r h w y ν e ω : ℝ} (hl : 0 ≤ l) (hr
       have g2 := mul_le_mul_of_nonneg_right hh1 (mul_pos (pow_pos hr 2) hN).le
       have g3 := mul_le_mul_of_nonneg_left (g2.trans (show 1 * (r ^ 2 * N) ≤ w by linarith)) he0.le
       linarith
-    have b3 : a * (mu * lam) ≤ (273 / 125 * e ^ 2 * ω + e / 10) * (20 / 7 * lam ^ 2) := by
-      have hc : 0 ≤ 273 / 125 * e ^ 2 * ω + e / 10 := by positivity
+    have b3 : a * (mu * lam) ≤ (279 / 125 * e ^ 2 * ω + e / 10) * (20 / 7 * lam ^ 2) := by
+      have hc : 0 ≤ 279 / 125 * e ^ 2 * ω + e / 10 := by positivity
       have := mul_le_mul_of_nonneg_left (show w ≤ 20 / 7 * lam ^ 2 by linarith) hc
       rw [hmu]; linarith
-    have b4 : a * mu ≤ (273 / 125 * e ^ 2 * ω + e / 10) * (20 / 7 * lam) := by
+    have b4 : a * mu ≤ (279 / 125 * e ^ 2 * ω + e / 10) * (20 / 7 * lam) := by
       refine le_of_mul_le_mul_right ?_ hlam
       linarith
     have := mul_le_mul_of_nonneg_right b4 hS0.le
     linarith
-  have tot : (lam + tau) * (a * N) + mu * (a * S) + sig < 34 / 125 * (1 - y) * S := by
+  have tot : (lam + tau) * (a * N) + mu * (a * S) + sig < 32 / 125 * (1 - y) * S := by
     have := mul_lt_mul_of_pos_right hnum hS0
     linarith
   have hsy : 0 ≤ mu * lam * y := mul_nonneg (mul_nonneg hmu0 hlam.le) hy
-  have hdep : 34 / 125 * (a * S) ≤ a * S - tau * (1 - y) := by have := mul_nonneg ht hy; linarith
+  have hdep : 32 / 125 * (a * S) ≤ a * S - tau * (1 - y) := by have := mul_nonneg ht hy; linarith
   have hy1' : 0 < 1 - y := by linarith
   have e1 : l = a - r := by linarith
   refine ⟨?_, ?_, ?_⟩ <;> simp only [sdet, velA, velB]
@@ -253,8 +253,8 @@ theorem cone_X' {N M L lam tau mu sig l r q k η y ν : ℝ} (hl : 0 < l) (hr : 
 
 /-- `Z` is strictly inside the shadow of the triangle `A Q Y`: the four determinants. -/
 theorem Z_hidden {lam l r q k w ν η y : ℝ} (hl : 0 < l) (hl1 : l ≤ 1 / 10) (hr : 0 < r) (hr1 : r ≤ 1)
-    (hqk : 0 ≤ q + 2 * k) (hqk2 : 2 - l ≤ q + 2 * k) (hk1 : k ≤ 21 / 20) (hw : 0 < w) (hlw : 12 / 5 * w ≤ lam)
-    (hwl : w + lam ≤ 1 / 2) (hν : ν ≤ 0) (hνw : -(3 / 5 * w) ≤ ν) (hη0 : -(w / 10) ≤ η) (hη : η ≤ 3 / 5 * w)
+    (hqk : 0 ≤ q + 2 * k) (hqk2 : 2 - l ≤ q + 2 * k) (hk1 : k ≤ 21 / 20) (hw : 0 < w) (hlw : 3 * w ≤ lam)
+    (hwl : w + lam ≤ 1 / 2) (hν : ν ≤ 0) (hνw : -(7 / 10 * w) ≤ ν) (hη0 : -(w / 10) ≤ η) (hη : η ≤ 3 / 5 * w)
     (hηk : η + lam * k ≤ 1 / 4) (hy0 : 0 ≤ y) (hy : y ≤ w) (hy1 : y ≤ 1 / 10)
     (hm : 11 / 25 ≤ l + r + q - k * r) (hT : 2 + (q + 2 * k + 1 / 5) * w + lam * (q + k * l) < q + 2 * k) :
     0 < sdet lam (l + r - -q) (0 - k) (y - η) (0 - -q) (0 - k) (1 - η) ∧
@@ -266,7 +266,7 @@ theorem Z_hidden {lam l r q k w ν η y : ℝ} (hl : 0 < l) (hl1 : l ≤ 1 / 10)
     have h2 := mul_nonneg hqk (show 0 ≤ 1 - y by linarith)
     linarith
   · have h1 := mul_le_mul_of_nonneg_right hlw (show 0 ≤ l + r + q - k * r by linarith)
-    have h2 := mul_le_mul_of_nonneg_left (show 2 / 5 * w ≤ ν + w by linarith)
+    have h2 := mul_le_mul_of_nonneg_left (show 3 / 10 * w ≤ ν + w by linarith)
       (show 0 ≤ l + r + (q + 2 * k) by linarith)
     have h3 := mul_le_mul_of_nonneg_left hη (show 0 ≤ 2 + r by linarith)
     have h4 := mul_le_mul_of_nonneg_right hy (show 0 ≤ l + (q + 2 * k) - 2 by linarith)
@@ -283,81 +283,41 @@ theorem Z_hidden {lam l r q k w ν η y : ℝ} (hl : 0 < l) (hl1 : l ≤ 1 / 10)
     have h3 := mul_pos hl hw
     linarith
 
-/-- The numeric bounds that hold when a solid of type 29 is close to a needle. -/
-structure ConeBounds (N M L l r q h k w ν η z y : ℝ) : Prop where
-  l0 : 0 < l
-  lr : l ≤ r / 10
-  r0 : 1 / 4 ≤ r
-  r1 : r ≤ 1
-  N0 : 0 < N
-  NM : 2 / 5 * N ≤ M
-  MN : M ≤ N
-  ML : M ≤ L
-  LM : L ≤ M + l * (N - M)
-  w0 : 0 < w
-  w1 : w ≤ 447 / 10000
-  wr : w ≤ r / 8
-  Nw : r ^ 2 * N ≤ w
-  h0 : 1 / 5 ≤ h
-  h1 : h ≤ 1
-  hk : h ≤ k
-  k0 : 4 / 5 ≤ k
-  k1 : k ≤ 21 / 20
-  qk : q + 2 * k ≤ 25 / 8
-  mr : 11 / 25 ≤ l + r + q - k * r
-  AC : (k - q) * N ≤ 2 * (N - M)
-  kq : k - q ≤ 3 / 5
-  ν0 : ν ≤ 0
-  ν1 : -(3 / 5 * w) ≤ ν
-  η0 : -(w / 10) ≤ η
-  η1 : η ≤ 3 / 5 * w
-  z0 : 9 / 10 ≤ z
-  z1 : z < 1
-  y0 : 0 ≤ y
-  yν : ν < y
-  yw : y - ν ≤ w
-  yr : r * y < (l + r) * w
-  gap : 17 / 25 * ((l + r) * (M + 2 * N)) ≤ (l + r) * (M + 2 * N) - (k * (L + 2 * M) - q * (M + 2 * N))
-  gap2 : -((l + r) * (M + 2 * N)) ≤ k * (L + 2 * M) - q * (M + 2 * N)
-  T3 : ∀ lam : ℝ, 0 < lam → lam ^ 2 = 9 / 25 * w → 2 + (q + 2 * k + 1 / 5) * w + lam * (q + k * l) < q + 2 * k
-
-/-- The bounds are consistent: one numerical instance. -/
-example : ConeBounds (1 / 25) (3 / 100) (3 / 100) (1 / 100) (1 / 2) (7 / 10) (3 / 5) 1 (1 / 50) (-1 / 200) (1 / 200)
-    (99 / 100) (1 / 100) := by
-  constructor
-  case T3 =>
-    intro lam h0 h1
-    have : lam ≤ 1 / 10 := by nlinarith
-    linarith
-  all_goals norm_num
-
 /-- `tau = 0.6 (depth of Q) + 0.4 (depth of A)`. -/
 noncomputable def tauOf (N M L l r q k : ℝ) : ℝ :=
   3 / 5 * ((l + r) * (M + 2 * N)) + 2 / 5 * (k * (L + 2 * M) - q * (M + 2 * N))
 
 /-- The numeric condition of `cone_Q` with `ω = w / r`, `e = 11 / 10`. -/
-theorem num_Q {lam l r w y : ℝ} (hlr : l ≤ r / 10) (hr : 1 / 4 ≤ r) (hr1 : r ≤ 1) (hw : 0 < w)
-    (hw1 : w ≤ 447 / 10000) (hwr : w ≤ r / 8) (hlam : 0 < lam) (hlam1 : lam ≤ 127 / 1000) (hy : y ≤ 1 / 20) :
-    lam * (5 / 12 * (l + r) + (273 / 125 * (11 / 10) ^ 2 * (w / r) + (11 / 10) / 10) * (20 / 7)) +
-      91 / 125 * w * (11 / 10 + (11 / 10) ^ 2) < 34 / 125 * (1 - y) := by
-  obtain ⟨ω, hω⟩ : ∃ ω, ω = w / r := ⟨_, rfl⟩
+private theorem num_Q {lam l r w y : ℝ} (hlr : l ≤ r / 10) (hr : 3067 / 10000 ≤ r) (hr1 : r ≤ 1) (hw : 0 < w)
+    (hw1 : w ≤ 1 / 28) (hlam : 0 < lam) (hlam1 : lam ≤ 1134 / 10000) (hy : y ≤ 1 / 20) :
+    lam * (5 / 12 * (l + r) + (279 / 125 * (11 / 10) ^ 2 * (w / r) + (11 / 10) / 10) * (20 / 7)) +
+      93 / 125 * w * (11 / 10 + (11 / 10) ^ 2) < 32 / 125 * (1 - y) := by
   have hr0 : 0 < r := by linarith
-  have e1 : ω * r = w := by rw [hω]; field_simp
-  have hω1 : ω ≤ 1 / 8 := by rw [hω, div_le_iff₀ hr0]; linarith
-  have hω0 : 0 < ω := by rw [hω]; positivity
-  rw [← hω]
-  have f1 : 5 / 12 * (l + r) + (273 / 125 * (11 / 10) ^ 2 * ω + (11 / 10) / 10) * (20 / 7) ≤ 143 / 100 := by
+  have f1 : 5 / 12 * (l + r) + (279 / 125 * (11 / 10) ^ 2 * (w / r) + (11 / 10) / 10) * (20 / 7) ≤ 143 / 100 := by
     refine le_of_mul_le_mul_right ?_ hr0
-    have g1 := mul_nonneg (show 0 ≤ r - 8 * w by linarith) (show 0 ≤ 1 - r by linarith)
-    have g2 := mul_le_mul_of_nonneg_right hw1 hr0.le
-    have g3 := mul_le_mul_of_nonneg_right hlr hr0.le
-    nlinarith
-  have f2 := mul_le_mul_of_nonneg_left f1 hlam.le
-  linarith
+    have e1 : w / r * r = w := div_mul_cancel₀ _ hr0.ne'
+    linarith [mul_nonneg (sub_nonneg.2 hr) (sub_nonneg.2 hr1), mul_le_mul_of_nonneg_right hlr hr0.le]
+  linarith [mul_le_mul_of_nonneg_left f1 hlam.le]
 
-set_option maxHeartbeats 1000000 in
-/-- **All corners except the one at `A`**, and `Z` hidden, from the numeric bounds. -/
-theorem cones_of_bounds {N M L l r q h k w ν η z y lam mu sig : ℝ} (H : ConeBounds N M L l r q h k w ν η z y)
+namespace NeedleBounds
+variable {N M L l r q h k w x ν η z y lam mu sig : ℝ}
+
+/-- `tau` is between `0.6` and `0.744` times the depth of `Q`. -/
+theorem tauOf_le (B : NeedleBounds N M L l r q h k w x ν η z y) : tauOf N M L l r q k ≤ 93 / 125 * ((l + r) * (M + 2 * N)) := by
+  unfold tauOf; linarith [B.depth_A_le_depth_Q]
+
+theorem lam_le (B : NeedleBounds N M L l r q h k w x ν η z y) (hlam2 : lam ^ 2 = 9 / 25 * w) : lam ≤ 1134 / 10000 := by
+  refine le_of_sq_le_sq ?_ (by norm_num)
+  rw [hlam2]; linarith [B.w_le]
+
+/-- The depth of `A` is at least `-0.158 r N`. -/
+theorem depth_A_ge (B : NeedleBounds N M L l r q h k w x ν η z y) :
+    -(158 / 1000 * (r * N)) ≤ k * (L + 2 * M) - q * (M + 2 * N) := by
+  linarith [B.q_le, mul_le_mul_of_nonneg_left B.M_le_L B.k_pos.le,
+    mul_nonneg (show 0 ≤ k - q by linarith [B.lq_le, B.l_pos]) B.M_pos.le]
+
+/-- **All corners except the one at `A`**, and `Z` hidden, from the bounds of a needle. -/
+theorem cones (B : NeedleBounds N M L l r q h k w x ν η z y)
     (hlam : 0 < lam) (hlam2 : lam ^ 2 = 9 / 25 * w) (hsig : sig * r = tauOf N M L l r q k * w)
     (hmu : mu * lam = sig + h * r * N / 10) :
     Cone N M L lam (tauOf N M L l r q k) mu sig 0 0 0 (l + r) 0 y (-q) k η ∧
@@ -369,93 +329,79 @@ theorem cones_of_bounds {N M L l r q h k w ν η z y lam mu sig : ℝ} (H : Cone
     0 < sdet lam (l + r - -q) (0 - k) (y - η) (l - -q) (1 - k) (ν + w - η) ∧
     0 < sdet lam (0 - (l + r)) (0 - 0) (1 - y) (l - (l + r)) (1 - 0) (ν + w - y) ∧
     0 < sdet lam (-q - 0) (k - 0) (η - 1) (l - 0) (1 - 0) (ν + w - 1) := by
-  obtain ⟨tau, htau⟩ : ∃ tau, tau = tauOf N M L l r q k := ⟨_, rfl⟩
-  rw [← htau] at hsig ⊢
-  unfold tauOf at htau
-  obtain ⟨l0, lr, r0, r1, N0, NM, MN, ML, LM, w0, w1, wr, Nw, h0, h1, hk, k0, k1, qk, mr, AC, kq, ν0, ν1, η0, η1, z0, z1,
-    y0, yν, yw, yr, gap, gap2, T3⟩ := H
-  have r0' : 0 < r := by linarith
-  have ha : 0 < l + r := by linarith
-  have hS : 0 < M + 2 * N := by linarith
-  have hZQ : 0 < (l + r) * (M + 2 * N) := mul_pos ha hS
-  have t1 : tau ≤ 91 / 125 * ((l + r) * (M + 2 * N)) := by linarith
-  have t2 : 1 / 5 * ((l + r) * (M + 2 * N)) ≤ tau := by linarith
+  have t1 := B.tauOf_le
+  have t2 : 1 / 5 * ((l + r) * (M + 2 * N)) ≤ tauOf N M L l r q k := by
+    unfold tauOf
+    linarith [B.depth_A_ge, mul_pos B.r_pos B.N_pos, mul_pos B.l_pos B.N_pos, mul_pos B.lr_pos B.M_pos]
+  have l0 := B.l_pos
+  have r0 := B.r_pos
+  have k0 := B.k_pos
+  have w0 := B.w_pos
+  have N0 := B.N_pos
+  have ha := B.lr_pos
+  have hS : 0 < M + 2 * N := by linarith [B.M_pos]
+  generalize tauOf N M L l r q k = tau at *
+  have hZQ := mul_pos ha hS
   have t0 : 0 < tau := by linarith
-  have hrN : 0 < r * N := mul_pos r0' N0
-  have t3 : tau ≤ 2403 / 1000 * (r * N) := by
-    have := mul_le_mul (show l + r ≤ 11 / 10 * r by linarith) (show M + 2 * N ≤ 3 * N by linarith) hS.le (by linarith)
+  have hrN := mul_pos r0 N0
+  have t3 : tau ≤ 2456 / 1000 * (r * N) := by
+    have := mul_le_mul (show l + r ≤ 11 / 10 * r by linarith [B.l_le_r]) (show M + 2 * N ≤ 3 * N by linarith [B.M_le]) hS.le (by linarith)
     linarith
-  have hrN8 : r * N ≤ 1 / 8 := by
-    refine le_of_mul_le_mul_right ?_ r0'
-    linarith
-  have lam1 : lam ≤ 127 / 1000 := by
-    refine le_of_sq_le_sq ?_ (by norm_num)
-    rw [hlam2]; linarith
-  have lam3 : 12 / 5 * w ≤ lam := by
+  have wr : w ≤ r / 8 := by linarith [B.w_le, B.r_ge]
+  have y0 := B.y_nonneg
+  have Nw : r ^ 2 * N ≤ w := by linarith [B.rN_le, mul_nonneg y0 w0.le, mul_pos l0 hrN]
+  have hrN8 : r * N ≤ 1 / 8 := le_of_mul_le_mul_right (by linarith) r0
+  have lam1 := B.lam_le hlam2
+  have lam3 : 3 * w ≤ lam := by
     refine le_of_sq_le_sq ?_ hlam.le
-    have := mul_le_mul_of_nonneg_left w1 w0.le
-    rw [hlam2]; linarith
-  have hk0 : 0 < k := by linarith
-  have hlk : lam * k ≤ 134 / 1000 := by
-    have := mul_le_mul lam1 k1 hk0.le (by norm_num); linarith
-  have hηk : η + lam * k ≤ 1 / 4 := by linarith
-  have hηk0 : 0 < η + lam * k := by
-    have := mul_le_mul lam3 (show 1 / 5 ≤ k by linarith) (by norm_num) hlam.le; linarith
-  have sig0 : 0 < sig := pos_of_mul_pos_left (hsig ▸ mul_pos t0 w0) r0'.le
-  have hhN : 0 < h * r * N := by have : 0 < h := by linarith
-                                 positivity
-  have hsm : sig < mu * lam := by rw [hmu]; linarith
+    rw [hlam2]; linarith [mul_le_mul_of_nonneg_left B.w_le w0.le]
+  have hlk : lam * k ≤ 117 / 1000 := by linarith [mul_le_mul lam1 B.k_le k0.le (by norm_num)]
+  have η0 := B.η_ge
+  have η1 := B.η_le
+  have hηk0 : 0 < η + lam * k := by linarith [mul_le_mul lam3 B.k_ge (by norm_num) hlam.le]
+  have hηk : η + lam * k ≤ 1 / 4 := by linarith [B.ν_nonpos, B.w_le]
+  have sig0 : 0 < sig := pos_of_mul_pos_left (hsig ▸ mul_pos t0 w0) r0.le
+  have hsm : sig < mu * lam := by rw [hmu]; linarith [mul_pos (mul_pos B.h_pos r0) N0]
   have mu0 : 0 < mu := pos_of_mul_pos_left (sig0.trans hsm) hlam.le
-  have hy54 : y ≤ 11 / 10 * w := by
-    refine le_of_mul_le_mul_right ?_ r0'
-    have := mul_le_mul_of_nonneg_right lr w0.le
-    linarith
-  have hq0 : 0 ≤ q := by linarith
-  have hqk0 : 0 ≤ q + 2 * k := by linarith
+  have yw := B.y_le_w
+  have hqk0 : 0 ≤ q + 2 * k := by linarith [B.q_nonneg]
+  have hq2 : 228 / 100 ≤ q + 2 * k := by linarith [B.D_le, B.k_ge]
+  have hyν : ν < y := by linarith [B.ν_lt_y, mul_pos r0 (w0.trans_le B.w_le_x)]
   have mu1 : mu ≤ 1 / 2 := by
-    -- `lam / r ≤ 0.425`
-    have u1 : lam ≤ 17 / 40 * r := by
-      refine le_of_sq_le_sq ?_ (by linarith)
-      have := mul_le_mul_of_nonneg_left r0 r0'.le
-      rw [hlam2]; linarith
-    have u2 : sig ≤ tau / 8 := by
-      refine le_of_mul_le_mul_right ?_ r0'
-      have := mul_le_mul_of_nonneg_left wr t0.le
-      linarith
-    have u3 : mu * lam ≤ 401 / 1000 * (r * N) := by
-      have := mul_le_mul_of_nonneg_right h1 hrN.le
-      rw [hmu]; linarith
+    have u1 : lam ≤ 17 / 40 * r := by linarith [B.r_ge]
+    have u2 : sig ≤ tau / 8 := le_of_mul_le_mul_right (by linarith [mul_le_mul_of_nonneg_left wr t0.le]) r0
+    have u3 : mu * lam ≤ 407 / 1000 * (r * N) := by
+      rw [hmu]; linarith [mul_le_mul_of_nonneg_right B.h_le_one hrN.le]
     have u4 : mu * lam * lam ≤ 1 / 2 * lam * lam := by
-      have v1 := mul_le_mul u3 u1 hlam.le (by linarith)
-      linarith
+      linarith [mul_le_mul u3 u1 hlam.le (by linarith)]
     exact le_of_mul_le_mul_right (le_of_mul_le_mul_right u4 hlam) hlam
-  have hqkl : 0 ≤ q + k * l := by have := mul_pos hk0 l0; linarith
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
   · refine cone_one t0 sig0.le hqk0 hηk0 ?_ ?_
-    · refine lt_of_mul_lt_mul_right ?_ r0'.le
-      have := mul_lt_mul_of_pos_left yr t0
-      have e : (l + r) * sig * r = (l + r) * (tau * w) := by rw [← hsig]; ring
-      rw [e]; linarith
-    · have := mul_pos ha hηk0; have := mul_nonneg y0 hqk0; linarith
-  · refine cone_X' l0 r0' N0 (by linarith) hlam.le t0 mu0.le ν0 hqk0 hηk0 yν ?_ sig0.le hsm.le ?_
-    · have := mul_le_mul_of_nonneg_right yw t0.le; linarith
-    · have g1 := mul_nonneg t0.le (neg_nonneg.2 ν0)
-      have g2 := mul_le_mul_of_nonneg_right (show l ≤ 1 / 5 * (l + r) by linarith) hS.le
-      linarith
-  · refine cone_Q (e := 11 / 10) (ω := w / r) l0.le r0' N0 MN NM (by linarith) h1 w0 Nw y0 (by linarith) yν t0.le t1 hsig
-      hlam (by linarith) hmu ?_ (by linarith) (by rw [div_mul_cancel₀ _ r0'.ne'])
-      (num_Q lr r0 r1 w0 w1 wr hlam lam1 (by linarith))
-    have := mul_le_mul_of_nonneg_right h1 y0; linarith
-  · refine cone_O (by linarith) r0' r1 N0 MN ML LM h0 hk hqk0 qk kq AC z0 z1 hηk (by linarith) hlam w0.le t0
+    · refine lt_of_mul_lt_mul_right ?_ r0.le
+      have := mul_lt_mul_of_pos_left (show r * y < (l + r) * w by linarith [mul_le_mul_of_nonneg_left yw r0.le, mul_pos l0 w0]) t0
+      rw [show (l + r) * sig * r = (l + r) * (tau * w) by rw [← hsig]; ring]; linarith
+    · linarith [mul_pos ha hηk0, mul_nonneg y0 hqk0]
+  · refine cone_X' l0 r0 N0 B.M_pos.le hlam.le t0 mu0.le B.ν_nonpos hqk0 hηk0 hyν ?_ sig0.le hsm.le ?_
+    · linarith [mul_le_mul_of_nonneg_right (show y - ν ≤ w by linarith [B.y_le]) t0.le]
+    · linarith [mul_nonneg t0.le (neg_nonneg.2 B.ν_nonpos),
+        mul_le_mul_of_nonneg_right (show l ≤ 1 / 5 * (l + r) by linarith [B.l_le_r]) hS.le]
+  · refine cone_Q (e := 11 / 10) (ω := w / r) l0.le r0 N0 B.M_le B.M_ge_N B.h_pos.le B.h_le_one w0 Nw y0
+      (by linarith [B.w_le]) hyν t0.le t1 hsig hlam (by linarith) hmu ?_ (by linarith [B.l_le_r]) (by rw [div_mul_cancel₀ _ r0.ne'])
+      (num_Q (by linarith [B.l_le_r]) B.r_ge B.r_le w0 B.w_le hlam lam1 (by linarith [B.w_le]))
+    linarith [mul_le_mul_of_nonneg_right B.h_le_one y0]
+  · refine cone_O (by linarith [B.l_le]) r0 B.r_le N0 B.M_le B.M_le_L B.L_le (by linarith [B.h_ge]) B.h_le hqk0
+      (by linarith [B.lq_le, B.k_le]) B.D_le B.AC_le (by linarith [B.z_lb, B.h_le_one]) B.z_lt hηk (by linarith) hlam w0.le t0
       (by linarith) hsig hmu mu0.le mu1 (by linarith) ?_
-    have := mul_le_mul_of_nonneg_right lam1 r0'.le; linarith
-  · refine cone_Y (by linarith) ha z1.le ?_ hsm
-    have := mul_le_mul lam1 (show l + r ≤ 11 / 10 by linarith) ha.le (by norm_num); linarith
-  · refine Z_hidden l0 (by linarith) r0' r1 hqk0 ?_ k1 w0 lam3 (by linarith) ν0 ν1 η0 η1 hηk y0 (by linarith)
-      (by linarith) mr (T3 lam hlam hlam2)
-    have := mul_nonneg hqk0 w0.le
-    have := T3 lam hlam hlam2
-    have := mul_nonneg hlam.le hqkl
-    linarith
+    linarith [mul_le_mul_of_nonneg_right lam1 r0.le]
+  · refine cone_Y B.h_pos ha B.z_lt.le ?_ hsm
+    linarith [mul_le_mul lam1 (show l + r ≤ 11 / 10 by linarith [B.l_le, B.r_le]) ha.le (by norm_num), B.w_le]
+  · refine Z_hidden l0 (by linarith [B.l_le]) r0 B.r_le hqk0 (by linarith) (by linarith [B.k_le]) w0 lam3 (by linarith [B.w_le])
+      B.ν_nonpos (by linarith) (by linarith) (by linarith [B.ν_nonpos]) hηk y0 yw (by linarith [B.w_le]) B.mr_ge ?_
+    have hq := B.lq_le
+    have a1 := mul_le_mul_of_nonneg_left B.w_le (show 0 ≤ q + 2 * k + 1 / 5 by linarith)
+    have a2 := mul_le_mul_of_nonneg_right lam1 (add_nonneg B.q_nonneg (mul_pos k0 l0).le)
+    linarith [mul_le_mul_of_nonneg_right B.k_le l0.le, B.l_le, B.D_le, B.k_le, B.k_ge]
+
+end NeedleBounds
 
 end Minimality.H29.NeedleMotion
