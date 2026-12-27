@@ -656,68 +656,75 @@ theorem numbers {x z g t f r L : ℝ} (x0 : 79 / 100 ≤ x) (x1 : x ≤ 81 / 100
   have tt1 : t ^ 2 ≤ 1 / 25 := by nlinarith only [t0, t1]
   have ff0 : 729 / 10000 ≤ f ^ 2 := by nlinarith only [f0]
   have ff1 : f ^ 2 ≤ 121 / 625 := by nlinarith only [f0, f1]
+  have g0' : 0 ≤ -g := by linarith only [g1]
+  have g1' : 0 ≤ 1 - g := by linarith only [g1]
+  have gg : 0 ≤ g + 3 / 200 := by linarith only [g0]
+  have tp : 0 ≤ t := by linarith only [t0]
+  have xz : 0 ≤ 2 * x + z - 1 := by linarith only [x0, z0]
+  have fp : 0 ≤ 1 - f ^ 2 := by linarith only [ff1]
   have r0 : 29 / 50 ≤ r := by
     refine le_of_sq_le ?_ hr.le
-    rw [hr2]; linarith only [g0, tt0, mul_nonneg (neg_nonneg.2 g1) (sq_nonneg t)]
+    rw [hr2]; linarith only [g0, tt0, mul_nonneg g0' (sq_nonneg t)]
   have r1 : r ≤ 63 / 100 := by
     refine le_of_sq_le ?_ (by norm_num)
-    rw [hr2]; linarith only [g1, mul_nonneg (show 0 ≤ 1 - g by linarith only [g1]) (sub_nonneg.2 tt1)]
+    rw [hr2]; linarith only [g1, mul_nonneg g1' (sub_nonneg.2 tt1)]
   have L0 : 63 / 50 ≤ L := by
     refine le_of_sq_le ?_ hL.le
-    rw [hL2]; linarith only [hr, ff1, r1, mul_nonneg (neg_nonneg.2 g1) (show 0 ≤ 1 - f ^ 2 by linarith only [hr, ff1, r1])]
+    rw [hL2]; linarith only [ff1, mul_nonneg g0' fp]
   have L1 : L ≤ 69 / 50 := by
     refine le_of_sq_le ?_ (by norm_num)
-    rw [hL2]; linarith only [g0, hr, r1, mul_nonneg (show 0 ≤ 1 - g by linarith only [g1, hr, r1]) (sub_nonneg.2 ff0)]
+    rw [hL2]; linarith only [g0, mul_nonneg g1' (sub_nonneg.2 ff0)]
   -- `f / r`, and the products with `t`
   obtain ⟨φ, hφ⟩ : ∃ φ, φ = f / r := ⟨_, rfl⟩
   have φ0 : 3 / 7 ≤ φ := by rw [hφ, le_div_iff₀ hr]; linarith only [f0, r1]
   have φ1 : φ ≤ 22 / 29 := by rw [hφ, div_le_iff₀ hr]; linarith only [f1, r0]
-  have tφ0 : 1 / 10 * (3 / 7) ≤ t * φ := mul_lo t0 φ0 (by norm_num) (by norm_num)
-  have tφ1 : t * φ ≤ 1 / 5 * (22 / 29) := mul_hi t1 φ1 (by linarith only [hr, r1, φ0]) (by norm_num)
+  have φp : 0 ≤ φ := by linarith only [φ0]
+  have tφ0 : 1 / 10 * (3 / 7) ≤ t * φ := by apply mul_lo t0 φ0 <;> norm_num
+  have tφ1 : t * φ ≤ 1 / 5 * (22 / 29) := by apply mul_hi t1 φ1 φp; norm_num
   have eU : cU g t f r L = L / 2 + 3 * (1 - g) / 2 * (t * φ) := by rw [hφ]; unfold cU; ring
-  have U0 : 69 / 100 ≤ cU g t f r L := by
-    rw [eU]; linarith only [hr, r1, L0, tφ0, mul_nonneg (neg_nonneg.2 g1) (show 0 ≤ t * φ by linarith only [hr, r1, tφ0])]
-  have U1 : cU g t f r L ≤ 1 := by
-    rw [eU]; linarith only [g0, hr, r1, L1, mul_nonneg (show 0 ≤ 1 - g by linarith only [g1, hr, r1]) (sub_nonneg.2 tφ1)]
-  have Y0 : 57 / 100 ≤ cY x z t := by
-    unfold cY; linarith only [x0, z1, hr, r1, mul_nonneg (show 0 ≤ 2 * x + z - 1 by linarith only [x0, z0, hr, r1]) (sub_nonneg.2 t0)]
-  have Y1 : cY x z t ≤ 18 / 25 := by
-    unfold cY; linarith only [x1, z0, hr, r1, mul_nonneg (show 0 ≤ 2 * x + z - 1 by linarith only [x0, z0, hr, r1]) (sub_nonneg.2 t1)]
+  have U0 : 69 / 100 ≤ cU g t f r L := by rw [eU]; linarith only [L0, tφ0, mul_nonneg g0' (mul_nonneg tp φp)]
+  have U1 : cU g t f r L ≤ 1 := by rw [eU]; linarith only [g0, L1, mul_nonneg g1' (sub_nonneg.2 tφ1)]
+  have Y0 : 57 / 100 ≤ cY x z t := by unfold cY; linarith only [x0, z1, mul_nonneg xz (sub_nonneg.2 t0)]
+  have Y1 : cY x z t ≤ 18 / 25 := by unfold cY; linarith only [x1, z0, mul_nonneg xz (sub_nonneg.2 t1)]
+  have Yp : 0 ≤ cY x z t := by linarith only [Y0]
+  -- the two terms of `cX`
   obtain ⟨N, hN⟩ : ∃ N, N = (2 * x + z - 1) * (1 + 2 * g) / 3 - (1 + x - z) * (1 - g) / 2 * t := ⟨_, rfl⟩
-  have k0 : 151 / 100 * (1 / 10) ≤ (1 + x - z) * t := mul_lo (by linarith only [x0, z1]) t0 (by norm_num) (by norm_num)
-  have k1 : (1 + x - z) * t ≤ 157 / 100 * (1 / 5) := mul_hi (by linarith only [x1, z0]) t1 (by linarith only [t0, hr, r1]) (by norm_num)
-  have k2 : 0 ≤ (1 + x - z) * t := by linarith only [hr, r1, k0]
-  have N0 : 1 / 10 ≤ N := by
-    rw [hN]; linarith only [x0, z0, hr, r1, k1, mul_nonneg (show 0 ≤ 2 * x + z - 1 by linarith only [x0, z0, hr,
-      r1]) (show 0 ≤ g + 3 / 200 by linarith only [g0]), mul_nonneg k2 (show 0 ≤ g + 3 / 200 by linarith only [g0])]
-  have N1 : N ≤ 23 / 100 := by
-    rw [hN]; linarith only [x1, z1, hr, r1, k0, mul_nonneg (show 0 ≤ 2 * x + z - 1 by linarith only [x0, z0]) (neg_nonneg.2 g1),
-      mul_nonneg k2 (neg_nonneg.2 g1)]
+  have b0 : 151 / 100 ≤ 1 + x - z := by linarith only [x0, z1]
+  have b1 : 1 + x - z ≤ 157 / 100 := by linarith only [x1, z0]
+  have c0 : 43 / 200 ≤ (1 + z - x) / 2 := by linarith only [x1, z0]
+  have c1 : (1 + z - x) / 2 ≤ 49 / 200 := by linarith only [x0, z1]
+  have k0 : 151 / 100 * (1 / 10) ≤ (1 + x - z) * t := by apply mul_lo b0 t0 <;> norm_num
+  have k1 : (1 + x - z) * t ≤ 157 / 100 * (1 / 5) := by apply mul_hi b1 t1 tp; norm_num
+  have k2 : 0 ≤ (1 + x - z) * t := by linarith only [k0]
+  have N0 : 1 / 10 ≤ N := by rw [hN]; linarith only [x0, z0, k1, mul_nonneg xz gg, mul_nonneg k2 gg]
+  have N1 : N ≤ 23 / 100 := by rw [hN]; linarith only [x1, z1, k0, mul_nonneg xz g0', mul_nonneg k2 g0']
   have eX : cX x z g t f r L = (1 + z - x) / 2 * L - N * φ := by rw [hφ, hN]; unfold cX; ring
-  have l0 : 43 / 200 * (63 / 50) ≤ (1 + z - x) / 2 * L := mul_lo (by linarith only [x1, z0]) L0 (by norm_num) (by norm_num)
-  have l1 : (1 + z - x) / 2 * L ≤ 49 / 200 * (69 / 50) := mul_hi (by linarith only [x0, z1]) L1 hL.le (by norm_num)
-  have n0 : 1 / 10 * (3 / 7) ≤ N * φ := mul_lo N0 φ0 (by norm_num) (by norm_num)
-  have n1 : N * φ ≤ 23 / 100 * (22 / 29) := mul_hi N1 φ1 (by linarith only [hr, r1, φ0]) (by norm_num)
-  have X0 : 9 / 100 ≤ cX x z g t f r L := by rw [eX]; linarith only [hr, r1, l0, n1]
-  have X1 : cX x z g t f r L ≤ 3 / 10 := by rw [eX]; linarith only [hr, r1, l1, n0]
-  refine ⟨⟨r0, r1⟩, ⟨L0, L1⟩, ?_, ?_, by linarith only [g1, U1], ?_, ?_, ?_⟩
-  · have h1 : L * t ≤ 69 / 50 * (1 / 5) := mul_hi L1 t1 (by linarith only [t0, hr, r1]) (by norm_num)
-    have h2 : 29 / 50 * (27 / 100) ≤ r * f := mul_lo r0 f0 (by norm_num) (by norm_num)
-    linarith only [hr, r1, h1, h2]
-  · have h1 : (1 - g) / 2 * t + (1 + 2 * g) / 3 ≤ 9 / 20 := by
-      have := mul_hi (show (1 - g) / 2 ≤ 203 / 400 by linarith only [g0]) t1 (by linarith only [t0, hr, r1]) (by norm_num)
-      linarith only [g1, hr, r1, this]
-    have h2 : ((1 - g) / 2 * t + (1 + 2 * g) / 3) * f ≤ 9 / 20 * f := mul_le_mul_of_nonneg_right h1 (by linarith only [f0, hr, r1])
-    have h3 : 63 / 50 * (29 / 50) ≤ L * r := mul_lo L0 r0 (by norm_num) (by norm_num)
-    linarith only [f1, hr, r1, h2, h3]
-  · have : 69 / 100 * (57 / 100) ≤ cU g t f r L * cY x z t := mul_lo U0 Y0 (by norm_num) (by norm_num)
-    linarith only [hr, r1, eX, l1, n0, this]
-  · have h1 : 29 / 50 * (9 / 100) ≤ r * cX x z g t f r L := mul_lo r0 X0 (by norm_num) (by norm_num)
-    have h2 : (-g) * cY x z t ≤ 3 / 200 * (18 / 25) := mul_hi (by linarith only [g0]) Y1 (by linarith only [hr, r1, Y0]) (by norm_num)
-    linarith only [hr, r1, h1, h2]
-  · have := mul_hi (show 2 * x - 1 ≤ 31 / 50 by linarith only [x1]) (show L - 1 ≤ 19 / 50 by linarith only [L1])
-      (by linarith only [hr, r1, L0]) (by norm_num)
-    linarith only [hr, r1, this]
+  have l0 : 43 / 200 * (63 / 50) ≤ (1 + z - x) / 2 * L := by apply mul_lo c0 L0 <;> norm_num
+  have l1 : (1 + z - x) / 2 * L ≤ 49 / 200 * (69 / 50) := by apply mul_hi c1 L1 hL.le; norm_num
+  have n0 : 1 / 10 * (3 / 7) ≤ N * φ := by apply mul_lo N0 φ0 <;> norm_num
+  have n1 : N * φ ≤ 23 / 100 * (22 / 29) := by apply mul_hi N1 φ1 φp; norm_num
+  have X0 : 9 / 100 ≤ cX x z g t f r L := by rw [eX]; linarith only [l0, n1]
+  refine ⟨⟨r0, r1⟩, ⟨L0, L1⟩, ?_, ?_, U1.trans ?_, ?_, ?_, ?_⟩
+  · have h1 : L * t ≤ 69 / 50 * (1 / 5) := by apply mul_hi L1 t1 tp; norm_num
+    have h2 : 29 / 50 * (27 / 100) ≤ r * f := by apply mul_lo r0 f0 <;> norm_num
+    linarith only [h1, h2]
+  · have h0 : (1 - g) / 2 ≤ 203 / 400 := by linarith only [g0]
+    have h1 : (1 - g) / 2 * t ≤ 203 / 400 * (1 / 5) := by apply mul_hi h0 t1 tp; norm_num
+    have h2 : (1 - g) / 2 * t + (1 + 2 * g) / 3 ≤ 9 / 20 := by linarith only [g1, h1]
+    have h3 : 63 / 50 * (29 / 50) ≤ L * r := by apply mul_lo L0 r0 <;> norm_num
+    linarith only [f1, h3, mul_le_mul_of_nonneg_right h2 (show 0 ≤ f by linarith only [f0])]
+  · linarith only [g1]
+  · have : 69 / 100 * (57 / 100) ≤ cU g t f r L * cY x z t := by apply mul_lo U0 Y0 <;> norm_num
+    linarith only [eX, l1, n0, this]
+  · have h0 : -g ≤ 3 / 200 := by linarith only [g0]
+    have h1 : 29 / 50 * (9 / 100) ≤ r * cX x z g t f r L := by apply mul_lo r0 X0 <;> norm_num
+    have h2 : (-g) * cY x z t ≤ 3 / 200 * (18 / 25) := by apply mul_hi h0 Y1 Yp; norm_num
+    linarith only [h1, h2]
+  · have h1 : 2 * x - 1 ≤ 31 / 50 := by linarith only [x1]
+    have h2 : L - 1 ≤ 19 / 50 := by linarith only [L1]
+    have h3 : 0 ≤ L - 1 := by linarith only [L0]
+    have h4 : (2 * x - 1) * (L - 1) ≤ 31 / 50 * (19 / 50) := by apply mul_hi h1 h2 h3; norm_num
+    linarith only [h4]
 
 /-- **Solids below a closed fit, with numbers.** Six inequalities remain, and the solids go down to `z' = 6/25`. -/
 theorem isRupert_below_num [DecidableEq ℝ³] {x z z' g t f r L U X Y : ℝ} {p : Fin 3 → ℝ³} (hp : Sym g p)
@@ -769,7 +776,6 @@ theorem isRupert_below_vertex_num [DecidableEq ℝ³] {x z z' g t f r L U X Y : 
 
 /-! ## A box of Rupert solids -/
 
-set_option maxHeartbeats 800000 in
 /-- A box of solids below the closed fits with `t = 29/200`, `f = 707/2000`. -/
 theorem isRupert_box [DecidableEq ℝ³] {x z g : ℝ} {p : Fin 3 → ℝ³} (hp : Sym g p) (x0 : 161 / 200 ≤ x) (x1 : x ≤ 8051 / 10000)
     (z0 : 6 / 25 ≤ z) (z1 : z ≤ 51 / 200) (g0 : -1 / 20000 ≤ g) (g1 : g ≤ 0) : IsRupert (Finset.univ.image (cap x z p)) := by
@@ -782,61 +788,70 @@ theorem isRupert_box [DecidableEq ℝ³] {x z g : ℝ} {p : Fin 3 → ℝ³} (hp
   generalize √(2 * (1 - g) * (1 - (707 / 2000 : ℝ) ^ 2)) = L at hL hL2
   have r0 : 6040 / 10000 ≤ r := by refine le_of_sq_le ?_ hr.le; rw [hr2]; linarith only [g0]
   have r1 : r ≤ 60405 / 100000 := by refine le_of_sq_le ?_ (by norm_num); rw [hr2]; linarith only [g1]
-  have L0 : 13228 / 10000 ≤ L := by refine le_of_sq_le ?_ hL.le; rw [hL2]; linarith only [g1, hr, r1]
-  have L1 : L ≤ 1323 / 1000 := by refine le_of_sq_le ?_ (by norm_num); rw [hL2]; linarith only [g0, hr, r1]
+  have L0 : 13228 / 10000 ≤ L := by refine le_of_sq_le ?_ hL.le; rw [hL2]; linarith only [g1]
+  have L1 : L ≤ 1323 / 1000 := by refine le_of_sq_le ?_ (by norm_num); rw [hL2]; linarith only [g0]
+  have g0' : -g ≤ 1 / 20000 := by linarith only [g0]
+  have g1' : 0 ≤ -g := by linarith only [g1]
+  have xp : 0 ≤ x := by linarith only [x0]
   obtain ⟨φ, hφ⟩ : ∃ φ, φ = 707 / 2000 / r := ⟨_, rfl⟩
-  have φ0 : 5852 / 10000 ≤ φ := by rw [hφ, le_div_iff₀ hr]; linarith only [hr, r1]
-  have φ1 : φ ≤ 5853 / 10000 := by rw [hφ, div_le_iff₀ hr]; linarith only [hr, r0]
-  have gφ : 0 ≤ (-g) * φ := mul_nonneg (by linarith only [g1]) (by linarith only [hr, r1, φ0])
-  have gφ' : (-g) * φ ≤ 1 / 20000 * (5853 / 10000) := mul_hi (by linarith only [g0]) φ1 (by linarith only [hr, r1, φ0]) (by norm_num)
+  have φ0 : 5852 / 10000 ≤ φ := by rw [hφ, le_div_iff₀ hr]; linarith only [r1]
+  have φ1 : φ ≤ 5853 / 10000 := by rw [hφ, div_le_iff₀ hr]; linarith only [r0]
+  have φp : 0 ≤ φ := by linarith only [φ0]
+  have gφ := mul_nonneg g1' φp
+  have gφ' : (-g) * φ ≤ 1 / 20000 * (5853 / 10000) := by apply mul_hi g0' φ1 φp; norm_num
   obtain ⟨U, hU⟩ : ∃ U, U = cU g (29 / 200) (707 / 2000) r L := ⟨_, rfl⟩
   obtain ⟨X, hX⟩ : ∃ X, X = cX x (2551 / 10000) g (29 / 200) (707 / 2000) r L := ⟨_, rfl⟩
   obtain ⟨Y, hY⟩ : ∃ Y, Y = cY x (2551 / 10000) (29 / 200) := ⟨_, rfl⟩
   have eU : U = L / 2 + 87 / 400 * (1 - g) * φ := by rw [hU, hφ]; unfold cU; ring
-  have U0 : 7886 / 10000 ≤ U := by rw [eU]; linarith only [hr, r1, L0, φ0, gφ]
-  have U1 : U ≤ 7889 / 10000 := by rw [eU]; linarith only [hr, r1, L1, φ1, gφ']
-  have Y0 : 64206 / 100000 ≤ Y := by rw [hY]; unfold cY; linarith only [x0, hr, r1]
-  have Y1 : Y ≤ 64215 / 100000 := by rw [hY]; unfold cY; linarith only [x1, hr, r1]
+  have U0 : 7886 / 10000 ≤ U := by rw [eU]; linarith only [L0, φ0, gφ]
+  have U1 : U ≤ 7889 / 10000 := by rw [eU]; linarith only [L1, φ1, gφ']
+  have Y0 : 64206 / 100000 ≤ Y := by rw [hY]; unfold cY; linarith only [x0]
+  have Y1 : Y ≤ 64215 / 100000 := by rw [hY]; unfold cY; linarith only [x1]
   obtain ⟨N, hN⟩ : ∃ N, N = (2 * x + 2551 / 10000 - 1) * (1 + 2 * g) / 3 - (1 + x - 2551 / 10000) * (1 - g) / 2 * (29 / 200) := ⟨_, rfl⟩
-  have xg : 0 ≤ (-g) * x := mul_nonneg (by linarith only [g1]) (by linarith only [x0, hr, r1])
-  have xg' : (-g) * x ≤ 1 / 20000 * (8051 / 10000) := mul_hi (by linarith only [g0]) x1 (by linarith only [x0, hr, r1]) (by norm_num)
-  have N0 : 1759 / 10000 ≤ N := by rw [hN]; linarith only [x0, g1, hr, r1, xg']
-  have N1 : N ≤ 1761 / 10000 := by rw [hN]; linarith only [x1, g0, hr, r1, xg]
+  have xg := mul_nonneg g1' xp
+  have xg' : (-g) * x ≤ 1 / 20000 * (8051 / 10000) := by apply mul_hi g0' x1 xp; norm_num
+  have N0 : 1759 / 10000 ≤ N := by rw [hN]; linarith only [x0, g1, xg']
+  have N1 : N ≤ 1761 / 10000 := by rw [hN]; linarith only [x1, g0, xg]
   have eX : X = (1 + 2551 / 10000 - x) / 2 * L - N * φ := by rw [hX, hφ, hN]; unfold cX; ring
-  have l0 : 44999 / 200000 * (13228 / 10000) ≤ (1 + 2551 / 10000 - x) / 2 * L := mul_lo (by linarith only [x1, hr, r1]) L0 (by norm_num)
-    (by norm_num)
-  have l1 : (1 + 2551 / 10000 - x) / 2 * L ≤ 4501 / 20000 * (1323 / 1000) := mul_hi (by linarith only [x0]) L1 hL.le (by norm_num)
-  have n0 : 1759 / 10000 * (5852 / 10000) ≤ N * φ := mul_lo N0 φ0 (by norm_num) (by norm_num)
-  have n1 : N * φ ≤ 1761 / 10000 * (5853 / 10000) := mul_hi N1 φ1 (by linarith only [hr, r1, φ0]) (by norm_num)
-  have X0 : 1945 / 10000 ≤ X := by rw [eX]; linarith only [hr, r1, l0, n1]
-  have X1 : X ≤ 19485 / 100000 := by rw [eX]; linarith only [hr, r1, l1, n0]
-  have rx : 2 * x * r ≤ 8051 / 5000 * (60405 / 100000) := mul_hi (by linarith only [x1]) r1 hr.le (by norm_num)
-  refine isRupert_below_num (z := 2551 / 10000) (t := 29 / 200) (f := 707 / 2000) hp (by linarith only [x0, hr, r1])
-    (by linarith only [x1, hr, r1]) (by linarith only [g0, hr, r1]) g1 (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num)
-      (by norm_num) hr hr2 hL hL2 hU hX hY (by linarith only [hr, r1, rx]) ?_ ?_ ?_ ?_ z0 (by linarith only [z1, hr, r1])
-  · have := mul_hi r1 (show x + 2551 / 10000 ≤ 10602 / 10000 by linarith only [x1]) (by linarith only [x0, hr, r1]) (by norm_num)
-    linarith only [hr, r1, Y0, rx]
+  have c0 : 44999 / 200000 ≤ (1 + 2551 / 10000 - x) / 2 := by linarith only [x1]
+  have c1 : (1 + 2551 / 10000 - x) / 2 ≤ 4501 / 20000 := by linarith only [x0]
+  have l0 : 44999 / 200000 * (13228 / 10000) ≤ (1 + 2551 / 10000 - x) / 2 * L := by apply mul_lo c0 L0 <;> norm_num
+  have l1 : (1 + 2551 / 10000 - x) / 2 * L ≤ 4501 / 20000 * (1323 / 1000) := by apply mul_hi c1 L1 hL.le; norm_num
+  have n0 : 1759 / 10000 * (5852 / 10000) ≤ N * φ := by apply mul_lo N0 φ0 <;> norm_num
+  have n1 : N * φ ≤ 1761 / 10000 * (5853 / 10000) := by apply mul_hi N1 φ1 φp; norm_num
+  have X0 : 1945 / 10000 ≤ X := by rw [eX]; linarith only [l0, n1]
+  have X1 : X ≤ 19485 / 100000 := by rw [eX]; linarith only [l1, n0]
+  have x2 : 2 * x ≤ 8051 / 5000 := by linarith only [x1]
+  have rx : 2 * x * r ≤ 8051 / 5000 * (60405 / 100000) := by apply mul_hi x2 r1 hr.le; norm_num
+  have y1 : x + 2551 / 10000 ≤ 10602 / 10000 := by linarith only [x1]
+  have yp : 0 ≤ x + 2551 / 10000 := by linarith only [x0]
+  refine isRupert_below_num (z := 2551 / 10000) (t := 29 / 200) (f := 707 / 2000) hp ?_ ?_ ?_ g1 ?_ ?_ ?_ ?_ ?_ hr hr2 hL hL2 hU hX hY ?_ ?_ ?_ ?_ ?_ z0 ?_
+  · linarith only [x0]
+  · linarith only [x1]
+  · linarith only [g0]
+  iterate 5 norm_num
+  · linarith only [rx]
+  · have : r * (x + 2551 / 10000) ≤ 60405 / 100000 * (10602 / 10000) := by apply mul_hi r1 y1 yp; norm_num
+    linarith only [Y0, this]
   · have e : r * U = r * L / 2 + 87 / 400 * (1 - g) * (707 / 2000) := by rw [hU]; unfold cU; field_simp; ring
-    have h : r * L ≤ 60405 / 100000 * L := mul_le_mul_of_nonneg_right r1 hL.le
     unfold side1
-    linarith only [g0, hr, r1, L0, e, h]
-  · have h1 : r * X ≤ 60405 / 100000 * (19485 / 100000) := mul_hi r1 X1 (by linarith only [hr, r1, eX, l0, n1]) (by norm_num)
-    have h2 : r * X * (x + 2551 / 10000) ≤ 60405 / 100000 * (19485 / 100000) * (10602 / 10000) :=
-      mul_hi h1 (by linarith only [x1]) (by linarith only [x0, hr, r1]) (by norm_num)
-    have h3 : 64206 / 100000 * (1949 / 10000) ≤ Y * (1 - x - g * (x + 2551 / 10000)) := mul_lo Y0 (by linarith only [x1, g1, xg])
-      (by norm_num) (by norm_num)
+    linarith only [g0, L0, e, mul_le_mul_of_nonneg_right r1 hL.le]
+  · have Xp : 0 ≤ X := by linarith only [X0]
+    have h1 : r * X ≤ 60405 / 100000 * (19485 / 100000) := by apply mul_hi r1 X1 Xp; norm_num
+    have h2 : r * X * (x + 2551 / 10000) ≤ 60405 / 100000 * (19485 / 100000) * (10602 / 10000) := by apply mul_hi h1 y1 yp; norm_num
+    have h3 : 1949 / 10000 ≤ 1 - x - g * (x + 2551 / 10000) := by linarith only [x1, g1, xg]
+    have h4 : 64206 / 100000 * (1949 / 10000) ≤ Y * (1 - x - g * (x + 2551 / 10000)) := by apply mul_lo Y0 h3 <;> norm_num
     unfold side3
-    linarith only [hr, r1, h2, h3]
-  · have h1 : -(441 / 10000) ≤ 1 - 2551 / 10000 - 2 * g * x - U := by linarith only [hr, r1, L1, φ1, gφ', eU, xg]
-    have h2 : -(441 / 10000) * (35794 / 100000) ≤ (1 - 2551 / 10000 - 2 * g * x - U) * (1 - Y) := by
-      have a := mul_le_mul_of_nonneg_right h1 (show 0 ≤ 1 - Y by linarith only [hr, r1, Y1])
-      linarith only [Y0, a]
-    have h3 : 59375 / 100000 * (2735 / 100000) ≤ (U - X) * (1 - 2 * x * r) :=
-      mul_lo (by linarith only [hr, r1, L0, φ0, gφ, eU, eX, l1, n0]) (by linarith only [hr, r1, rx]) (by norm_num) (by norm_num)
+    linarith only [h2, h4]
+  · have h1 : -(441 / 10000) ≤ 1 - 2551 / 10000 - 2 * g * x - U := by linarith only [U1, xg]
+    have h2 : 0 ≤ 1 - Y := by linarith only [Y1]
+    have h3 : 59375 / 100000 ≤ U - X := by linarith only [U0, X1]
+    have h4 : 2735 / 100000 ≤ 1 - 2 * x * r := by linarith only [rx]
+    have h5 : 59375 / 100000 * (2735 / 100000) ≤ (U - X) * (1 - 2 * x * r) := by apply mul_lo h3 h4 <;> norm_num
     have e : side2 r U X Y (1 - 2551 / 10000 - 2 * g * x) (2 * x) =
         (1 - 2551 / 10000 - 2 * g * x - U) * (1 - Y) + (U - X) * (1 - 2 * x * r) := by unfold side2; ring
     rw [e]
-    linarith only [hr, r1, h2, h3]
+    linarith only [Y0, mul_le_mul_of_nonneg_right h1 h2, h5]
+  · linarith only [z1]
 
 end ClosedFitBelow

@@ -41,6 +41,17 @@ theorem cramer_inner' (a b w u m : ℝ³) :
 theorem cramer_det (a b d w u : ℝ³) :
     det3 a b u * det3 d w u = det3 w b u * det3 d a u + det3 a w u * det3 d b u := by coords
 
+/-- Twice the area of a triangle in the picture along `u`, from the next corner. -/
+private theorem area_next (a b c u : ℝ³) : det3 (b - a) (c - a) u = det3 (c - b) (a - b) u := by coords
+
+private theorem area_neg_view (a b u : ℝ³) : det3 a b (-u) = det3 b a u := by coords
+
+private theorem area_neg_base (a b w u : ℝ³) : det3 (a - b) w (-u) = det3 (b - a) w u := by coords
+
+private theorem area_swap (a b u : ℝ³) : det3 b a u = -det3 a b u := by coords
+
+private theorem det3_self (a u : ℝ³) : det3 a a u = 0 := by coords
+
 theorem inner_cross_cross (m u d w : ℝ³) (h : ⟪m, u⟫ = 0) : ⟪m, cross (cross u d) w⟫ = ⟪m, d⟫ * ⟪u, w⟫ := by
   have e : ⟪m, cross (cross u d) w⟫ = ⟪m, d⟫ * ⟪u, w⟫ - ⟪m, u⟫ * ⟪d, w⟫ := by coords
   rw [e, h, zero_mul, sub_zero]
@@ -315,6 +326,39 @@ theorem hasInwardMotion_of_levelLine {r : ℝ³} (hr : r ∈ V) (hs : s ∈ V) (
   have e : s + (r - s) = r := by abel
   exact hasInwardMotion (d := r - s) (by rwa [e]) hs hT hdet hlow hhigh (by rwa [e])
 
+/-- The corners of the outline turn counterclockwise around `y 0`. -/
+private theorem corners_turn {k : ℕ} {y : ℕ → ℝ³} (hV : ∀ i < k, y i ∈ V) (hinj : ∀ i < k, ∀ j < k, y i = y j → i = j)
+    (hsup : ∀ i < k, ∀ v ∈ V, v ≠ y i → v ≠ y (i + 1) → 0 < det3 (y (i + 1) - y i) (v - y i) u)
+    {i j : ℕ} (hi : 0 < i) (hij : i < j) (hj : j < k) : 0 < det3 (y i - y 0) (y j - y 0) u := by
+  have hne : ∀ i < k, ∀ j < k, i ≠ j → y i ≠ y j := fun i hi j hj h e => h (hinj i hi j hj e)
+  have hT := hV 0 (by omega)
+  have hE1 : ∀ v ∈ V, v ≠ y 0 → v ≠ y 1 → 0 < det3 (y 1 - y 0) (v - y 0) u := hsup 0 (by omega)
+  revert hj
+  induction j, hij using Nat.le_induction with
+  | base =>
+    intro hj
+    rw [area_next]
+    exact hsup i (by omega) (y 0) hT (hne 0 (by omega) i (by omega) (by omega)) (hne 0 (by omega) _ hj (by omega))
+  | succ j hij ih =>
+    intro hj
+    have h1 := ih (by omega)
+    have h2 : 0 < det3 (y j - y 0) (y (j + 1) - y 0) u := by
+      rw [area_next]
+      exact hsup j (by omega) (y 0) hT (hne 0 (by omega) j (by omega) (by omega)) (hne 0 (by omega) _ hj (by omega))
+    have pj := hE1 (y j) (hV j (by omega)) (hne _ (by omega) _ (by omega) (by omega))
+      (hne _ (by omega) _ (by omega) (by omega))
+    have pj1 := hE1 (y (j + 1)) (hV _ hj) (hne _ (by omega) _ (by omega) (by omega))
+      (hne _ (by omega) _ (by omega) (by omega))
+    have pi : 0 ≤ det3 (y 1 - y 0) (y i - y 0) u := by
+      rcases eq_or_ne i 1 with rfl | h
+      · exact (det3_self _ _).ge
+      · exact (hE1 (y i) (hV i (by omega)) (hne _ (by omega) _ (by omega) (by omega))
+          (hne _ (by omega) _ (by omega) (by omega))).le
+    have e : det3 (y 1 - y 0) (y j - y 0) u * det3 (y i - y 0) (y (j + 1) - y 0) u =
+        det3 (y 1 - y 0) (y i - y 0) u * det3 (y j - y 0) (y (j + 1) - y 0) u +
+        det3 (y 1 - y 0) (y (j + 1) - y 0) u * det3 (y i - y 0) (y j - y 0) u := by coords
+    exact (mul_pos_iff_of_pos_left pj).1 (by rw [e]; linarith only [mul_nonneg pi h2.le, mul_pos pj1 h1])
+
 /-- **The corners of the outline are given.** -/
 theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (hak : a + 1 < k) (hyk : y k = y 0)
     (hV : ∀ i < k, y i ∈ V) (hinj : ∀ i < k, ∀ j < k, y i = y j → i = j)
@@ -334,40 +378,8 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
   have hE1 : ∀ v ∈ V, v ≠ y 0 → v ≠ y 1 → 0 < det3 (y 1 - y 0) (v - y 0) u := hsup 0 (by omega)
   have hE2 : ∀ v ∈ V, v ≠ y (k - 1) → v ≠ y 0 → 0 < det3 (v - y 0) (y (k - 1) - y 0) u := fun v hv h1 h2 => by
     have h := hsup (k - 1) (by omega) v hv h1 (by rwa [hk1])
-    rw [hk1] at h
-    have e : det3 (y 0 - y (k - 1)) (v - y (k - 1)) u = det3 (v - y 0) (y (k - 1) - y 0) u := by coords
-    rwa [← e]
-  have hself : ∀ x : ℝ³, det3 x x u = 0 := fun x => by coords
-  -- the corners turn counterclockwise around `y 0`
-  have fan : ∀ i j, 0 < i → i < j → j < k → 0 < det3 (y i - y 0) (y j - y 0) u := by
-    intro i j hi hij
-    induction j, hij using Nat.le_induction with
-    | base =>
-      intro hj
-      have h := hsup i (by omega) (y 0) hT (hne 0 (by omega) i (by omega) (by omega)) (hne 0 (by omega) _ hj (by omega))
-      have e : det3 (y (i + 1) - y i) (y 0 - y i) u = det3 (y i - y 0) (y (i + 1) - y 0) u := by coords
-      rwa [← e]
-    | succ j hij ih =>
-      intro hj
-      have h1 := ih (by omega)
-      have h2 : 0 < det3 (y j - y 0) (y (j + 1) - y 0) u := by
-        have h := hsup j (by omega) (y 0) hT (hne 0 (by omega) j (by omega) (by omega))
-          (hne 0 (by omega) _ hj (by omega))
-        have e : det3 (y (j + 1) - y j) (y 0 - y j) u = det3 (y j - y 0) (y (j + 1) - y 0) u := by coords
-        rwa [← e]
-      have pj := hE1 (y j) (hV j (by omega)) (hne _ (by omega) _ (by omega) (by omega))
-        (hne _ (by omega) _ (by omega) (by omega))
-      have pj1 := hE1 (y (j + 1)) (hV _ hj) (hne _ (by omega) _ (by omega) (by omega))
-        (hne _ (by omega) _ (by omega) (by omega))
-      have pi : 0 ≤ det3 (y 1 - y 0) (y i - y 0) u := by
-        rcases eq_or_ne i 1 with rfl | h
-        · exact (hself _).ge
-        · exact (hE1 (y i) (hV i (by omega)) (hne _ (by omega) _ (by omega) (by omega))
-            (hne _ (by omega) _ (by omega) (by omega))).le
-      have e : det3 (y 1 - y 0) (y j - y 0) u * det3 (y i - y 0) (y (j + 1) - y 0) u =
-          det3 (y 1 - y 0) (y i - y 0) u * det3 (y j - y 0) (y (j + 1) - y 0) u +
-          det3 (y 1 - y 0) (y (j + 1) - y 0) u * det3 (y i - y 0) (y j - y 0) u := by coords
-      exact (mul_pos_iff_of_pos_left pj).1 (by rw [e]; linarith only [mul_nonneg pi h2.le, mul_pos pj1 h1])
+    rwa [hk1, area_next] at h
+  have fan := fun i j hi hij hj => corners_turn hV hinj hsup (i := i) (j := j) hi hij hj
   have hdet : 0 < det3 (y (a + 1) - y a) (y 0 - y a) u :=
     hsup a (by omega) _ hT (hne _ (by omega) _ (by omega) (by omega)) (hne _ (by omega) _ hak (by omega))
   -- `y 0` is a farthest corner, and at most one other vertex is equally far
@@ -378,7 +390,7 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
     by_cases h0 : v = y 0
     · exact ⟨by rw [h0, sub_self]; simp [det3], fun _ => Or.inl h0⟩
     by_cases h1 : v = y 1
-    · exact ⟨by rw [h1, hself], fun _ => Or.inr h1⟩
+    · exact ⟨by rw [h1, det3_self], fun _ => Or.inr h1⟩
     · have := hE1 v hv h0 h1
       exact ⟨this.le, fun h => absurd h this.ne'⟩
   have hw2 : ∀ v ∈ V, 0 ≤ det3 (v - y 0) (y (k - 1) - y 0) u ∧
@@ -387,7 +399,7 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
     by_cases h0 : v = y 0
     · exact ⟨by rw [h0, sub_self]; simp [det3], fun _ => Or.inl h0⟩
     by_cases h1 : v = y (k - 1)
-    · exact ⟨by rw [h1, hself], fun _ => Or.inr h1⟩
+    · exact ⟨by rw [h1, det3_self], fun _ => Or.inr h1⟩
     · have := hE2 v hv h1 h0
       exact ⟨this.le, fun h => absurd h this.ne'⟩
   have hfar : ∀ v ∈ V, det3 (y (a + 1) - y a) (v - y 0) u ≤ 0 := fun v hv => by
@@ -416,7 +428,7 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
     by_cases h0 : v = y a
     · exact ⟨by rw [h0, sub_self]; simp [det3], fun _ => Or.inl h0⟩
     by_cases h1 : v = y (a + 1)
-    · exact ⟨by rw [h1, hself], fun _ => Or.inr h1⟩
+    · exact ⟨by rw [h1, det3_self], fun _ => Or.inr h1⟩
     · have := hsup a (by omega) v hv h0 h1
       exact ⟨this.le, fun h => absurd h this.ne'⟩
   -- the three kinds of vertices
@@ -430,11 +442,9 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
       · exact Or.inl rfl
       rcases le_or_gt i a with hia | hia
       · refine Or.inr (Or.inr (Or.inr ⟨?_, hleft i hi0 hia⟩))
-        have e : det3 (y 0 - y (a + 1)) (y i - y (a + 1)) u = det3 (y i - y 0) (y (a + 1) - y 0) u := by coords
-        rw [e]; exact fan i (a + 1) hi0 (by omega) hak
+        rw [area_next]; exact fan i (a + 1) hi0 (by omega) hak
       · refine Or.inr (Or.inr (Or.inl ⟨?_, hright i hia hi⟩))
-        have e : det3 (y i - y a) (y 0 - y a) u = det3 (y a - y 0) (y i - y 0) u := by coords
-        rw [e]; exact fan a i (by omega) hia hi
+        rw [← area_next]; exact fan a i (by omega) hia hi
     · push Not at hrim
       refine Or.inr (Or.inl fun m hm hmu => ?_)
       by_contra! hc
@@ -453,17 +463,13 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
       have d1 := hsup j hj v hv (hrim j hj) (by rw [hnj]; exact hrim n hn)
       have d2 := hsup p hp v hv (hrim p hp) (by rw [hpj]; exact hrim j hj)
       rw [hnj] at d1
-      rw [hpj] at d2
+      rw [hpj, area_next] at d2
       have m1 : ⟪m, y n - y j⟫ ≤ 0 := by rw [inner_sub_right]; linarith [hjm' n hn]
       have m2 : ⟪m, y p - y j⟫ ≤ 0 := by rw [inner_sub_right]; linarith [hjm' p hp]
       have m3 : 0 ≤ ⟪m, v - y j⟫ := by rw [inner_sub_right]; linarith [hc _ (hV j hj)]
-      have e2 : det3 (y j - y p) (v - y p) u = det3 (v - y j) (y p - y j) u := by coords
-      rw [e2] at d2
       have hpos : 0 < det3 (y n - y j) (y p - y j) u := by
         have := hsup j hj (y p) (hV p hp) (fun h => by rw [h, sub_self] at d2; simp [det3] at d2) (fun h => by
-          rw [h, hnj] at d2
-          have e : det3 (v - y j) (y n - y j) u = -det3 (y n - y j) (v - y j) u := by coords
-          rw [e] at d2; linarith)
+          rw [h, hnj, area_swap] at d2; linarith)
         rwa [hnj] at this
       -- `m` is zero on both edges, so it is zero
       have c1 := cramer_inner' (y n - y j) (y p - y j) (v - y j) u m
@@ -499,18 +505,17 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
         have h' := htc h
         rw [← sub_eq_zero] at h' ⊢
         rw [← h']; abel
-  · have n1 : ∀ v, det3 (y a - y (a + 1)) (v - y (a + 1)) (-u) = det3 (y (a + 1) - y a) (v - y a) u := fun v => by coords
-    have n2 : ∀ v, det3 (y a - y (a + 1)) (v - y 0) (-u) = det3 (y (a + 1) - y a) (v - y 0) u := fun v => by coords
-    have n3 : ∀ v w x : ℝ³, det3 (v - x) (w - x) (-u) = det3 (w - x) (v - x) u := fun v w x => by coords
+  · have n1 : ∀ v, det3 (y a - y (a + 1)) (v - y (a + 1)) (-u) = det3 (y (a + 1) - y a) (v - y a) u := fun v => by
+      rw [area_neg_view, ← area_next]
     have n4 : ∀ w : ℝ³, σ * ⟪-u, w⟫ = -(σ * ⟪u, w⟫) := fun w => by rw [inner_neg_left, mul_neg]
     refine hasInwardMotion_of_levelLine (u := -u) (σ := σ) hs hr hT (by rw [n1]; exact hdet)
       (fun v hv => ⟨by rw [n1]; exact (hbase v hv).1, fun h => ?_⟩)
-      (fun v hv => ⟨by rw [n2]; exact hfar v hv, fun h => ?_⟩) (fun v hv => ?_)
+      (fun v hv => ⟨by rw [area_neg_base]; exact hfar v hv, fun h => ?_⟩) (fun v hv => ?_)
     · rw [n1] at h
       rcases (hbase v hv).2 h with rfl | rfl
       · exact ⟨0, 1, le_rfl, by rw [e2, zero_smul, add_zero]⟩
       · exact ⟨0, 0, le_rfl, by simp⟩
-    · rw [n2] at h
+    · rw [area_neg_base] at h
       rcases hq v hv h with rfl | rfl
       · exact ⟨0, 0, le_rfl, by simp⟩
       · refine ⟨-t, -c, neg_nonneg.2 ht, ?_⟩
@@ -520,8 +525,8 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
     · rcases hcl v hv with h | h | ⟨h1, h2⟩ | ⟨h1, h2⟩
       · exact Or.inl h
       · exact Or.inr (Or.inl fun m hm hmu => h m hm (by simpa using hmu))
-      · exact Or.inr (Or.inr (Or.inr ⟨by rw [n3]; exact h1, by rw [n4]; linarith⟩))
-      · exact Or.inr (Or.inr (Or.inl ⟨by rw [n3]; exact h1, by rw [n4]; linarith⟩))
+      · exact Or.inr (Or.inr (Or.inr ⟨by rw [area_neg_view]; exact h1, by rw [n4]; linarith⟩))
+      · exact Or.inr (Or.inr (Or.inl ⟨by rw [area_neg_view]; exact h1, by rw [n4]; linarith⟩))
 
 /-- **An outline with one hill has a level line.** The corners `y 0, y 1, …` of the outline, with period `k` and counterclockwise, become
 less deep from `y 0` to `y q`, and then deeper up to `y k = y 0`. No two corners on the two sides have the same depth. Then there
