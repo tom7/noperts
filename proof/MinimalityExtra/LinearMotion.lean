@@ -10,7 +10,7 @@ Proofs of `TricappedWithCapsInTheOtherOrderIsLocallyRupert`, `TricappedWithTwoCo
 The numbers of the caps are `d` and `b`, the vectors from the hub to `1`, `2`, `3` are `l`, `m`, `w`, and the view is `ray x 0 z = z w - l`.
 
 * `caps_order`, `isLocallyRupert_of_caps_order`: In the view along the edge `03`, the cap `6` is not higher than the cap `5`.
-* `guard`: Two inequalities for the numbers of the caps, if `d 3 ≤ 1`. `isLocallyRupert_of_level`: The theorem with two corners at one level.
+* `isLocallyRupert_of_level`: The theorem with two corners at one level.
 * `Beyond`, `beyond_of_not`: The conditions for the view, and why they are true for a solid that is not locally Rupert. `front`, `back`, `outline`: The faces and the outline.
 * `det_screen`, `velocity`: The determinant and the velocity in coordinates. `strict_of_side`: The side of an outline as a determinant.
 * `T`, `Tests`: The ten numbers. `Tests.add`, `Tests.smul`: They are linear in the products and in the shift. `isLocallyRupert_of_tests`: The theorem with the motion.
@@ -54,25 +54,6 @@ theorem caps_order (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupe
     ⟪x 3 - x 0, x 6 - x 0⟫ ≤ ⟪x 3 - x 0, x 5 - x 0⟫ := by
   have := not_lt.1 fun h => hN (isLocallyRupert_of_caps_order hS F h12 h3 h3' h)
   rw [inner_sub_right _ (x 6), inner_sub_right _ (x 5)]; linarith
-
-/-- The inequalities `b 2 3 < b 1 3` and `d 2 * d 3 < b 3 1`, also if `d 3 = 1`. -/
-theorem guard (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1) :
-    b 2 3 < b 1 3 ∧ d 2 * d 3 < b 3 1 := by
-  have d1 := F.T.ci.d0
-  have h2 := lt_of_fold F h12
-  have h13 := (LevelOfACorner.ranking hS F hN h12 h23).1
-  have lt : b 2 3 < b 1 3 := by
-    have := mul_pos (sub_pos.2 ((div_lt_one F.T.cj.b0).2 h2)) (add_pos d1 F.T.cj.b0)
-    linarith [not_similar hS F hN h12 h3 h3']
-  refine ⟨lt, ?_⟩
-  have k := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_hill' hS F h12 h23 h3 h3' h)
-  refine lt_of_mul_lt_mul_left (a := d 1) ?_ d1.le
-  have k1 := mul_lt_mul_of_pos_left F.T.jk d1
-  have k2 := mul_le_mul_of_nonneg_left k F.T.cj.b1.le
-  have k3 := mul_nonneg (mul_pos F.T.cj.b1 F.T.ck.b0).le (sub_nonneg.2 h13)
-  have k4 := mul_pos (sub_pos.2 lt) F.T.ck.b0
-  have k5 := mul_nonneg (sub_nonneg.2 h13) F.T.ck.b0.le
-  linarith
 
 /-- **Two corners at one level.** The condition on the caps follows from `guard`. -/
 theorem isLocallyRupert_of_level (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1)

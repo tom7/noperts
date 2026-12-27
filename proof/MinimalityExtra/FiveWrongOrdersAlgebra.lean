@@ -5,7 +5,7 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 /-!
 # Inequalities for a bipyramid over a pentagon
 
-The inequalities for `BipyramidWithFiveWrongOrdersIsLocallyRupert`, in terms of nine positive numbers. The vertex `3` is the origin, and `p`, `e`, `q` are the vertices `5`, `4`, `6`.
+The inequalities for `BipyramidWithWrongOrdersIsLocallyRupert`, if all five vertices are balanced, in terms of nine positive numbers. The vertex `3` is the origin, and `p`, `e`, `q` are the vertices `5`, `4`, `6`.
 The other vertices are `0 = J p + c e + k q`, `1 = i p - d e + f q` and `a 2 = p - b e + m q`. The normals are scaled such that one product is `1`.
 
 - `Nums`: The numbers and the conditions for the faces. The normals of `015`, `016`, `125`, `126`, `045`, `046` are `(1, t, G)`, `(H, s, 1)`, `(1, u₁, G₁)`, `(H₁, r₁, 1)`, `(1, 1, G₄)`, `(H₄, 1, 1)`.
@@ -13,6 +13,7 @@ The other vertices are `0 = J p + c e + k q`, `1 = i p - d e + f q` and `a 2 = p
 - `sides`: The plane of `3`, `0`, `1` separates `5` and `4` from `6` and `2`, or the same with `5` and `6` exchanged.
 - `criterion`, `s_nonpos`: Conditions for `Hidden2`. The views are close to the edge from `6` to `2` or to the side `01`.
 - `limit_a`, `limit_b`: A limit view in the plane of `016`.
+- `no_view_between`: If no view between `0 - 3` and `1 - 3` hides the faces at `3`, then two faces are hidden in the views `0 - 5` and `1 - 6`.
 - `parallel`: `125` and `046` are parallel, if no view between `0 - 3` and `1 - 3` hides the faces at `3`.
 - `front`, `back`, `hidden3_a`, `hidden3_b`: Conditions for the view along the edge `26`.
 -/
@@ -386,11 +387,11 @@ theorem label_slope {r : ℝ} (hu : 0 < u₁) (v3 : a * r * (1 - i) - (1 - a * i
 
 /-! ### Lemma T5 -/
 
-theorem parallel (h1 : J * f < k * i) (h2 : (b * J + c) * (b * f - m * d) < (b * i - d) * (b * k + m * c)) (e2 : H₄ ≤ i * H₄ - d + f) (f2 : G₁ ≤ J + c * u₁ + k * G₁)
-    (hD : ¬ Hidden3 b m u₁ G₁ H₁ r₁ G₄ H₄) : G₁ < 0 ∧ u₁ = G₁ ∧ G₁ * H₄ = 1 := by
+/-- No view between `0 - 3` and `1 - 3` hides the faces at `3`. So `125` is hidden in the view `0 - 5`, and `046` is hidden in the view `1 - 6`, and the product is not small. -/
+theorem no_view_between (h1 : J * f < k * i) (h2 : (b * J + c) * (b * f - m * d) < (b * i - d) * (b * k + m * c)) (hD : ¬ Hidden3 b m u₁ G₁ H₁ r₁ G₄ H₄) :
+    J + c * u₁ + k * G₁ < 0 ∧ i * H₄ - d + f < 0 ∧ 1 ≤ (J + c * u₁ + k * G₁) * (i * H₄ - d + f) := by
   have I0 := sub_pos.2 N.vB₂
   have F0 := sub_pos.2 N.uB₂
-  have cd := cd0 N
   have b0 := N.b0
   -- the other faces
   have w4 : i * H₄ - d + f < i - d + f * G₄ := by
@@ -410,12 +411,6 @@ theorem parallel (h1 : J * f < k * i) (h2 : (b * J + c) * (b * f - m * d) < (b *
     · linarith [congrArg (Y * ·) N.vB₁, mul_pos X0 (sub_pos.2 w1)]
     · linarith [congrArg (X * ·) N.uA₄, mul_pos Y0 (sub_pos.2 w4)]
     · linarith [congrArg (X * ·) N.vA₄]
-  have eH : c * (i * H₄ - d + f) + d = (c * i + d * J) * H₄ + (c * f + d * k) := by linear_combination (-d) * N.vA₄
-  have eG : c + d * (J + c * u₁ + k * G₁) = (c * i + d * J) + (c * f + d * k) * G₁ := by linear_combination (-c) * N.uB₁
-  have ν0 : 0 < c * f + d * k := add_pos (mul_pos N.c0 N.f0) (mul_pos N.d0 N.k0)
-  have μν : c + d < (c * i + d * J) + (c * f + d * k) := by
-    have e1 : (c * f + d * k) * G = (c + d) - (c * i + d * J) := by linear_combination d * N.uA + c * N.uB
-    linarith [mul_pos ν0 (sub_pos.2 N.G1)]
   set g := J + c * u₁ + k * G₁ with hg
   set h := i * H₄ - d + f with hh
   have g0 : g < 0 := by
@@ -429,6 +424,19 @@ theorem parallel (h1 : J * f < k * i) (h2 : (b * J + c) * (b * f - m * d) < (b *
     obtain ⟨y, y1, y2⟩ := exists_between (show -g < 1 / -h by rw [lt_div_iff₀ (neg_pos.2 h0)]; linarith)
     rw [lt_div_iff₀ (neg_pos.2 h0)] at y2
     exact key 1 y one_pos (by linarith) (by linarith) (by linarith)
+  exact ⟨g0, h0, gh⟩
+
+theorem parallel (h1 : J * f < k * i) (h2 : (b * J + c) * (b * f - m * d) < (b * i - d) * (b * k + m * c)) (e2 : H₄ ≤ i * H₄ - d + f) (f2 : G₁ ≤ J + c * u₁ + k * G₁)
+    (hD : ¬ Hidden3 b m u₁ G₁ H₁ r₁ G₄ H₄) : G₁ < 0 ∧ u₁ = G₁ ∧ G₁ * H₄ = 1 := by
+  obtain ⟨g0, h0, gh⟩ := no_view_between N h1 h2 hD
+  have eH : c * (i * H₄ - d + f) + d = (c * i + d * J) * H₄ + (c * f + d * k) := by linear_combination (-d) * N.vA₄
+  have eG : c + d * (J + c * u₁ + k * G₁) = (c * i + d * J) + (c * f + d * k) * G₁ := by linear_combination (-c) * N.uB₁
+  have ν0 : 0 < c * f + d * k := add_pos (mul_pos N.c0 N.f0) (mul_pos N.d0 N.k0)
+  have μν : c + d < (c * i + d * J) + (c * f + d * k) := by
+    have e1 : (c * f + d * k) * G = (c + d) - (c * i + d * J) := by linear_combination d * N.uA + c * N.uB
+    linarith [mul_pos ν0 (sub_pos.2 N.G1)]
+  set g := J + c * u₁ + k * G₁ with hg
+  set h := i * H₄ - d + f with hh
   have G0 : G₁ < 0 := by linarith
   have H0 : H₄ < 0 := by linarith
   -- `X` and `Y`

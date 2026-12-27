@@ -7,7 +7,7 @@ public import MinimalityExtra.ThreeBalancedVerticesAlgebra
 /-!
 # Bipyramids over a pentagon with three balanced vertices
 
-Proofs of `BipyramidWithThreeBalancedVerticesIsLocallyRupert` and `BipyramidWithAnUnbalancedVertexIsLocallyRupert`. The inequalities are in `ThreeBalancedVerticesAlgebra`.
+The case of `BipyramidWithWrongOrdersIsLocallyRupert` in which some vertex is not balanced (`unbalanced`). Then one or three vertices are balanced. The inequalities are in `ThreeBalancedVerticesAlgebra`.
 
 - `pt`, `Chart`, `chart`: The bipyramid in coordinates. The wide angle is at `A`, which is `x 4`. The vertices `B`, `C`, `D`, `E` are `x 0`, `x 1`, `x 2`, `x 3`. The numbers are those of `ThreeBalancedVerticesAlgebra`.
 - `Chart.cenD`, `Chart.lab`, `Chart.closure`: The views of `ThreeBalancedVerticesAlgebra` as views of the solid. `Chart.cone`: The outline around `B`, in a view from a point of `AC` to a point of `PQ`.
@@ -15,8 +15,7 @@ Proofs of `BipyramidWithThreeBalancedVerticesIsLocallyRupert` and `BipyramidWith
 - `edge_b`: The theorem about an apex edge, for the edge from `B` to `Q`. `all_cases`: Everything together, for one of the two orders of the apexes.
 - `Hyp`: The conditions with normalized normals. `Hyp.flip`: The exchange of the apexes. `Pre`: The conditions for all normals.
 - `At`: The conditions at one vertex. `At.step`, `At.mirror`: The symmetries of the pentagon. `At.pair`: There are not outlines on both sides of the vertex.
-- `balanced`: Which vertices are balanced. `three`: The first theorem. `two_wide`: Two wide angles. `wide_all`, `wide_of_not`: All rotations.
-- `contains`: The second theorem contains the first one and `BipyramidWithOneBalancedVertexIsLocallyRupert`.
+- `balanced`: Which vertices are balanced. `three`: Three balanced vertices. `two_wide`: Two wide angles. `wide_all`, `wide_of_not`: All rotations.
 - `ex`: An example with integers.
 -/
 
@@ -933,50 +932,16 @@ theorem wide_of_not (F : Faces x U V) (k : Fin 5) (h : ¬ Balanced x k) : ∃ j,
   · exact ⟨_, wide_next k F h⟩
   · exact ⟨k + 4, by fin_cases k <;> exact h⟩
 
-/-! ### The theorems -/
+/-! ### The theorem -/
 
 theorem faces_of (hU : ∀ i : Fin 5, IsOuterNormal x {Fin.castAdd 2 i, Fin.castAdd 2 (i + 1), 5} (U i)) (hV : ∀ i : Fin 5, IsOuterNormal x {Fin.castAdd 2 i, Fin.castAdd 2 (i + 1), 6} (V i)) : Faces x U V :=
   ⟨rename (hU 0) id (by decide), rename (hU 1) id (by decide), rename (hU 2) id (by decide), rename (hU 3) id (by decide), rename (hU 4) id (by decide),
     rename (hV 0) id (by decide), rename (hV 1) id (by decide), rename (hV 2) id (by decide), rename (hV 3) id (by decide), rename (hV 4) id (by decide)⟩
 
-theorem _root_.MinimalityExtra.bipyramidWithAnUnbalancedVertexIsLocallyRupert : BipyramidWithAnUnbalancedVertexIsLocallyRupert := by
-  intro x U V hU hV y o b ⟨k, hk⟩ hw hn L
-  have F := faces_of hU hV
+/-- The vertex `k` is not balanced. -/
+theorem unbalanced (F : Faces x U V) {k : Fin 5} (hk : ¬ Balanced x k) (A : ∀ k, Balanced x k → At x U V k) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
   obtain ⟨j, W⟩ := wide_of_not F k hk
-  exact wide_all j F W (fun k B => ⟨hw k B, fun ⟨r, r0, h⟩ => (hn k B r r0).1 h, fun ⟨r, r0, h⟩ => (hn k B r r0).2.1 h, fun ⟨r, r0, h⟩ => (hn k B r r0).2.2.1 h, fun ⟨r, r0, h⟩ => (hn k B r r0).2.2.2 h⟩) L
-
-theorem _root_.MinimalityExtra.bipyramidWithThreeBalancedVerticesIsLocallyRupert : BipyramidWithThreeBalancedVerticesIsLocallyRupert := by
-  intro x U V hU hV y o h b1 b4 hw hn L
-  have A : ∀ k : Fin 5, k ≠ 1 → k ≠ 4 → At x U V k := fun k k1 k4 => ⟨hw k k1 k4, fun ⟨r, r0, h⟩ => (hn k k1 k4 r r0).1 h, fun ⟨r, r0, h⟩ => (hn k k1 k4 r r0).2.1 h,
-    fun ⟨r, r0, h⟩ => (hn k k1 k4 r r0).2.2.1 h, fun ⟨r, r0, h⟩ => (hn k k1 k4 r r0).2.2.2 h⟩
-  exact three (faces_of hU hV) h b1 b4 (A 0 (by decide) (by decide)) (A 2 (by decide) (by decide)) (A 3 (by decide) (by decide)) L
-
-/-- `BipyramidWithAnUnbalancedVertexIsLocallyRupert` contains the theorems for three balanced vertices and for one balanced vertex. -/
-theorem contains (H : BipyramidWithAnUnbalancedVertexIsLocallyRupert) : BipyramidWithThreeBalancedVerticesIsLocallyRupert ∧ BipyramidWithOneBalancedVertexIsLocallyRupert := by
-  constructor
-  · intro x U V hU hV y o h b1 b4 hw hn
-    have F := faces_of hU hV
-    have n1 : ¬ Balanced x 1 := fun B => not_lt.2 h B.2
-    have n4 : ¬ Balanced x 4 := fun B => not_lt.2 ((wide_flip F).1 h) B.1
-    have ne : ∀ k, Balanced x k → k ≠ 1 ∧ k ≠ 4 := fun k B => ⟨by rintro rfl; exact n1 B, by rintro rfl; exact n4 B⟩
-    exact H x U V hU hV ⟨1, n1⟩ (fun k B => hw k (ne k B).1 (ne k B).2) fun k B => hn k (ne k B).1 (ne k B).2
-  · intro x U V a0 a1 a2 a3 a4 c0 c1 c2 c3 c4 o h1 h4 hw hn
-    have F : Faces x U V := ⟨a0, a1, a2, a3, a4, c0, c1, c2, c3, c4⟩
-    have F2 := step_faces (step_faces F)
-    have n1 : ¬ Balanced x 1 := fun B => not_lt.2 h1 B.1
-    have n4 : ¬ Balanced x 4 := fun B => not_lt.2 h4 B.2
-    have n3 : ¬ Balanced x 3 := fun B => not_lt.2 ((wide_flip F2).2 h1) B.2
-    have n2 : ¬ Balanced x 2 := fun B => not_lt.2 ((wide_flip (step_faces F2)).1 h4) B.1
-    have ne : ∀ k, Balanced x k → k = 0 := fun k B => by
-      fin_cases k
-      exacts [rfl, (n1 B).elim, (n2 B).elim, (n3 B).elim, (n4 B).elim]
-    refine H x U V ?_ ?_ ⟨1, n1⟩ (fun k B => ?_) fun k B => ?_
-    · intro i; fin_cases i
-      exacts [rename a0 id (by decide), rename a1 id (by decide), rename a2 id (by decide), rename a3 id (by decide), rename a4 id (by decide)]
-    · intro i; fin_cases i
-      exacts [rename c0 id (by decide), rename c1 id (by decide), rename c2 id (by decide), rename c3 id (by decide), rename c4 id (by decide)]
-    · obtain rfl := ne k B; exact hw
-    · obtain rfl := ne k B; exact hn
+  exact wide_all j F W A L
 
 /-! ### An example -/
 
@@ -1009,40 +974,5 @@ theorem exV_normal : ∀ i : Fin 5, IsOuterNormal ex {Fin.castAdd 2 i, Fin.castA
   have h4 : IsOuterNormal ex {0, 4, 6} !₂[-6, 0, -2] := PlaneThroughTwoEdges.outer_of 6 (by face ex)
   intro i; fin_cases i
   exacts [rename h0 id (by decide), rename h1 id (by decide), rename h2 id (by decide), rename h3 id (by decide), rename h4 id (by decide)]
-
-theorem ex_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (ex i)) := by
-  refine bipyramidWithThreeBalancedVerticesIsLocallyRupert ex exU exV exU_normal exV_normal ?_ ?_ ?_ ?_ ?_ L
-  · norm_num [ex, det3]
-  · norm_num [ex, det3]
-  · norm_num [ex, det3]
-  · intro k k1 k4; fin_cases k <;> simp at k1 k4 <;> simp [ex, exU, exV, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
-  · intro k k1 k4 r r0
-    fin_cases k <;> simp at k1 k4 <;> simp [ex, exU, exV, PiLp.inner_apply, Fin.sum_univ_three] <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> intros <;> linarith
-
-/-- The hypotheses of `BipyramidWithAnUnbalancedVertexIsLocallyRupert` hold for `ex`. -/
-theorem ex_isLocallyRupert' (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (ex i)) := by
-  refine bipyramidWithAnUnbalancedVertexIsLocallyRupert ex exU exV exU_normal exV_normal ⟨1, ?_⟩ ?_ ?_ L
-  · norm_num [ex, det3]
-  · intro k B
-    fin_cases k <;> simp [ex, det3] at B <;> norm_num at B <;> simp [ex, exU, exV, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
-  · intro k B r r0
-    fin_cases k <;> simp [ex, det3] at B <;> norm_num at B <;> simp [ex, exU, exV, PiLp.inner_apply, Fin.sum_univ_three] <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> intros <;> linarith
-
-/-- The hypotheses of `BipyramidWithAnUnbalancedVertexIsLocallyRupert` hold for `OneBalancedVertex.ex`, where only the vertex `0` is balanced. -/
-theorem ex_oneBalancedVertex (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (OneBalancedVertex.ex i)) := by
-  have F := ex_faces
-  have B0 : ∀ k : Fin 5, Balanced OneBalancedVertex.ex k → k = 0 := fun k B => by
-    fin_cases k <;> simp [Balanced, O, OneBalancedVertex.ex, det3] at B ⊢ <;> norm_num at B
-  refine bipyramidWithAnUnbalancedVertexIsLocallyRupert OneBalancedVertex.ex OneBalancedVertex.exU OneBalancedVertex.exV ?_ ?_ ⟨1, fun B => absurd (B0 1 B) (by decide)⟩ ?_ ?_ L
-  · intro i; fin_cases i
-    exacts [rename F.a0 id (by decide), rename F.a1 id (by decide), rename F.a2 id (by decide), rename F.a3 id (by decide), rename F.a4 id (by decide)]
-  · intro i; fin_cases i
-    exacts [rename F.b0 id (by decide), rename F.b1 id (by decide), rename F.b2 id (by decide), rename F.b3 id (by decide), rename F.b4 id (by decide)]
-  · intro k B
-    obtain rfl := B0 k B
-    exact ex_wrong
-  · intro k B
-    obtain rfl := B0 k B
-    exact ex_noView
 
 end MinimalityExtra.ThreeBalancedVertices

@@ -6,7 +6,7 @@ public import MinimalityExtra.EdgeMeetsPlane
 /-!
 # Two neighboring wide angles of a bipyramid over a pentagon
 
-Proofs of `BipyramidWithAnEdgeAtAWideAngleIsLocallyRupert`, `BipyramidWithTwoWideAnglesIsLocallyRupert` and `BipyramidWithOneBalancedVertexIsLocallyRupert`. The pentagon is `A B C D E`, the apexes are `P`, `Q`. The notation is that of `OneBalancedVertex`. The angle at `B`, from `A` over `B` to `C`, is at least 180 degrees in the projection along `PQ`.
+Proofs of `BipyramidWithAnEdgeAtAWideAngleIsLocallyRupert` and `BipyramidWithTwoWideAnglesIsLocallyRupert`. The pentagon is `A B C D E`, the apexes are `P`, `Q`. The notation is that of `OneBalancedVertex`. The angle at `B`, from `A` over `B` to `C`, is at least 180 degrees in the projection along `PQ`.
 
 - `Ring.signs`, `Ring.shadow`: The shadow along the edge `BC` is the quadrilateral `B P A Q`, if the plane through `PQ` parallel to `BC` does not separate `E` strictly from `BC`.
 - `Ring.meets`, `Ring.edge`: The plane of `A`, `P`, `Q` meets the edge `BC`. So `EdgeThroughThePlaneOfItsShadowIsLocallyRupert` can be used.
@@ -370,13 +370,6 @@ theorem _root_.MinimalityExtra.bipyramidWithTwoWideAnglesIsLocallyRupert : Bipyr
       exact ⟨u, outline_of C⟩
   · exact Faces.missing F h1 h4 n4 L
 
-theorem _root_.MinimalityExtra.bipyramidWithOneBalancedVertexIsLocallyRupert : BipyramidWithOneBalancedVertexIsLocallyRupert := by
-  intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o h1 h4 hw hn L
-  have W := Faces.bal ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4⟩ h1 h4
-  refine bipyramidWithTwoWideAnglesIsLocallyRupert x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 h1 h4 (fun ⟨⟨u', C'⟩, u, C⟩ => ?_) L
-  exact W.pair (CentersOfABipyramid.cen_of C) (CentersOfABipyramid.cen_of C') hw (fun ⟨r, r0, h⟩ => (hn r r0).1 h) (fun ⟨r, r0, h⟩ => (hn r r0).2.1 h)
-    (fun ⟨r, r0, h⟩ => (hn r r0).2.2.1 h) (fun ⟨r, r0, h⟩ => (hn r r0).2.2.2 h)
-
 /-! ### Examples -/
 
 theorem _root_.MinimalityExtra.OneBalancedVertex.Faces.cell4 (F : Faces x U V) (C : Cen x 3 0 5 6 u) : ∃ v, Cell (U 3) (U 4) (U 0) (U 1) (U 2) (V 3) (V 4) (V 0) (V 1) (V 2) v :=
@@ -402,11 +395,6 @@ theorem exE_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (uni
   refine bipyramidWithAnEdgeAtAWideAngleIsLocallyRupert exE exEU exEV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ L
   · simp [exE, det3]
   · simp [exE, det3]; norm_num
-
-/-- The hypotheses of `BipyramidWithOneBalancedVertexIsLocallyRupert` hold for `ex`. -/
-theorem ex_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (ex i)) := by
-  have F := ex_faces
-  exact bipyramidWithOneBalancedVertexIsLocallyRupert ex exU exV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ex_side1 ex_side4 ex_wrong ex_noView L
 
 /-- The hypotheses of `BipyramidWithTwoWideAnglesIsLocallyRupert` hold for `ex`. -/
 theorem ex_isLocallyRupert' (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (ex i)) := by
