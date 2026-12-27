@@ -3,7 +3,7 @@ module
 public import MathlibSubset
 public import Minimality.Type29.Edge34
 public import Minimality.Type29.Rim
-public import Minimality.Type29.SlabH0
+public import Minimality.Type29.EdgeStrata
 
 /-!
 # Type 29: the tie `h = k = 1`, and `h < k`
@@ -204,7 +204,7 @@ theorem hk_lt (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageG
     (hq : -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0) : N.h0 < N.h2 := by
   have H := cvx_of N hD.ha2 hD.hb0
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
+  have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
   rcases h1.lt_or_eq with h1 | h1
   · by_contra! hk
     have k1 := mul_le_mul_of_nonneg_left (sub_le_sub_left hk 1) H.ha.le

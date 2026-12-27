@@ -95,7 +95,7 @@ theorem wallMH_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   intro hs hq hhk
   by_contra hM
   push Not at hM
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
+  have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
   have H := cvx_of N hD.ha2 hD.hb0
   have han : 0 < -N.a0 + (1 - N.b0 - N.h0) := by linarith [N.t345_0]
   have hck := c_lt_k H hM

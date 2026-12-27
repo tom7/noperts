@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type29.Final
-public import Minimality.Type29.StageGTies
+public import Minimality.Type29.EdgeStrata
 public import Minimality.Type29.SlabAH
 public import Minimality.Type29.SlabTlt
 public import Minimality.Type29.WallOrd
@@ -29,7 +29,6 @@ private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsF
     False := by
   have hR : H29GenResid N.facets := by_contra fun h => hN.2 (h29g_rule_hasInwardMotion N.facets h)
   have hC := not_cellIII_of_genResid N hD.hOB hR
-  have hT := edgeTieResid N hN hD
   have ht := SlabT.t_lt_one N hN hD
   have ha := (Minimality.SlabAH.slab N hN hD).1
   have hW5 := PRows.not_regionW5N_of hN hD
@@ -48,7 +47,7 @@ private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsF
   have hWOS := OrdStrict.wallOrdS_of N hN hD hOr hWM hWA
   have hH4U := WallH4U.wallH4U_of N hN hD ht hP2 hWA
   have hUU := WallH4U.wallUU_of N hN hD hP2 hWA hH4U
-  exact Final.stageG_false hN hD hT.h0 ht hWs hWM hWA hWG hWJ hQ1 hWC hWE01 hWOS hH4U hUU
+  exact Final.stageG_false hN hD (Minimality.EdgeStrata.h0_le_one N hN hD) ht hWs hWM hWA hWG hWJ hQ1 hWC hWE01 hWOS hH4U hUU
 
 private theorem sigma_V {x : Fin 7 → ℝ³} (N : NF29 x) : N.sigma.V = -N.V := by
   unfold NF29.V

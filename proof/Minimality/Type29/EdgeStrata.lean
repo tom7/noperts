@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.SlabH0
+public import Minimality.Type29.EdgeTies
 
 @[expose] public section
 
@@ -27,6 +27,15 @@ open Minimality Minimality.H21 Minimality.SVC Minimality.SVCC Minimality.LexCell
 open Minimality.H29.StageG Minimality.EdgeTie
 
 namespace Minimality.EdgeStrata
+
+theorem key_third {y z b e d : ℝ³} (h : lexKey y b e d ≤ lexKey z b e d) (h0 : ⟪y, b⟫ = ⟪z, b⟫)
+    (h1 : ⟪y, e⟫ = ⟪z, e⟫) : ⟪y, d⟫ ≤ ⟪z, d⟫ := by
+  unfold lexKey at h
+  rw [Prod.Lex.toLex_le_toLex, Prod.Lex.toLex_le_toLex] at h
+  rcases h with h | ⟨-, h | h⟩
+  · exact absurd h (by rw [h0]; exact lt_irrefl _)
+  · exact absurd h (by rw [h1]; exact lt_irrefl _)
+  · exact h.2
 
 /-! ### The view normal to the plane `u v m` (any facet family) -/
 
@@ -661,7 +670,7 @@ private theorem e15a2_tie (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (hs1 : 1 
     refine close4 (s0x_fac29 N.facets) hn (c0 := 1) (c1 := 5) (c2 := 3) (c3 := 4) (b := w) (e := M) (d := x 5 - x 1)
       ⟨fun k => not_key (by linarith) k.2.1, fun k => ?_⟩ (by decide) (U := {0, 1, 2, 3, 4, 6}) (Dn := {5, 7, 8})
       (by unfold S0xCycUD; decide) (by nface hp hq) (by nface hp hq)
-    exact absurd (Minimality.SlabH0.key_third k.1 (by linarith) h15.symm) (not_le.2 hf)
+    exact absurd (key_third k.1 (by linarith) h15.symm) (not_le.2 hf)
   · -- the view `M`: rim `5 0 2 4 6`
     obtain ⟨g4', g0⟩ := hpos hz
     have e42 : ⟪x 2, x 4 - x 2⟫ < ⟪x 4, x 4 - x 2⟫ := forced_edge (N.inj.ne (by decide))
@@ -821,11 +830,6 @@ theorem not_liveE15a2 (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hV : N.V <
   rw [facing_eq, slk15_7] at h7
   linarith [(mul_pos_iff_of_pos_left (stageG_D2pos N)).1 h7]
 
-/-- The slab `1 < h0` is closed, without `OB6` (compare `SlabH0.h0_le_one_of_noLex`). -/
-theorem h0_le_one_of_noLex (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
-    N.h0 ≤ 1 :=
-  not_lt.1 fun h => not_liveE03a N ha2 hn ((liveE03a_iff N hb0).2 h)
-
 /-- **No edge cell is live** on the class `a2 < 0 < b0`, `V < 0` without a lexicographic leaf. -/
 theorem no_edge_cell_live (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hV : N.V < 0)
     (hn : ¬ LexAny29 (s0x_fac29 N.facets)) :
@@ -837,5 +841,32 @@ theorem no_edge_cell_live (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hV : N
 theorem no_edge_cell_live_of_nopert (N : NF29 x) (hN : IsFirstOrderNopert (Finset.univ.image x)) (hD : StageGDomain N) :
     ¬ LiveE01 N ∧ ¬ LiveE03a N ∧ ¬ LiveE24 N ∧ ¬ LiveE02a N ∧ ¬ LiveE24a2 N ∧ ¬ LiveE15a N ∧ ¬ LiveE15a2 N :=
   no_edge_cell_live N hD.ha2 hD.hb0 hD.hV fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)
+
+/-! ### Slabs -/
+
+/-- `1 < h0` are the facings of `E03a`. -/
+theorem h0_le_one (N : NF29 x) (hN : IsFirstOrderNopert (Finset.univ.image x)) (hD : StageGDomain N) : N.h0 ≤ 1 :=
+  not_lt.1 fun h => (no_edge_cell_live_of_nopert N hN hD).2.1 ((liveE03a_iff N hD.hb0).2 h)
+
+/-- The cells W (`s < 1`) and `E15a2` (`1 < s`) together. -/
+theorem s_eq_one (N : NF29 x) (hN : IsFirstOrderNopert (Finset.univ.image x)) (hD : StageGDomain N) (hg : 0 < g5 N)
+    (hH : N.a2 + N.h2 < 1) : N.s = 1 :=
+  le_antisymm
+    (not_lt.1 fun h => (no_edge_cell_live_of_nopert N hN hD).2.2.2.2.2.2 ((liveE15a2_iff N).2 ⟨hg, h⟩))
+    (not_lt.1 (cellW_closed N hD.hOB (fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)) hD.hb0 hg hH))
+
+/-- The slab `h2 ≤ h0`.  Vertex 5 is strictly below facet 012: `a0 h2 < a2 h0`.  With `h2 ≤ h0 ≤ 1` this forces `0 < g5`,
+except when `h0 = h2 = 1`. -/
+theorem slab_h2 (N : NF29 x) (hN : IsFirstOrderNopert (Finset.univ.image x)) (hD : StageGDomain N) (h : N.h2 ≤ N.h0) :
+    (0 < g5 N ∧ N.s = 1) ∨ (N.h0 = 1 ∧ N.h2 = 1) := by
+  have h0 := h0_le_one N hN hD
+  have ha2 := hD.ha2
+  have hac : N.a0 < N.a2 := by nlinarith [mul_nonneg (neg_pos.2 ha2).le (sub_nonneg.2 h), N.hh0, N.hF5, N.hh2]
+  rcases lt_or_eq_of_le (h.trans h0) with hk | hk
+  · have hg : 0 < g5 N := by
+      unfold g5
+      nlinarith [mul_pos (sub_pos.2 hac) (sub_pos.2 hk), mul_nonneg (neg_pos.2 ha2).le (sub_nonneg.2 h)]
+    exact Or.inl ⟨hg, s_eq_one N hN hD hg (by linarith)⟩
+  · exact Or.inr ⟨le_antisymm h0 (hk ▸ h), hk⟩
 
 end Minimality.EdgeStrata

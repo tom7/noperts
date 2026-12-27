@@ -135,7 +135,7 @@ theorem wallJ_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Sta
     (hMH : ChamberMH.WallMHN N) (hA : ChamberHA.WallHAN N) : WallJN N := by
   intro hq hhk
   by_contra! hJ
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
+  have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
   have H := cvx_of N hD.ha2 hD.hb0
   have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have hah := hA.ha hq hhk

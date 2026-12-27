@@ -73,7 +73,7 @@ theorem wallOrd_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
   by_contra hcon
   push Not at hcon
   have H := cvx_of N hD.ha2 hD.hb0
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
+  have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
   have hhk : N.h0 < N.h2 := TieHK.hk_lt N hN hD hq
   rcases le_or_gt 0 ((N.s - 1) * (N.h0 * (1 + -N.b2) - N.h2 * (1 - N.b0)) + N.t * (N.h2 * -N.a0 - N.h0 * -N.a2)) with h7 | h7
   · exact h5 ⟨hJ, hA.ha (by linarith) hhk, by linarith [hMH hs (by linarith) hhk], hq, hs, hm, by linarith, by linarith⟩

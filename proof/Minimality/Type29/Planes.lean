@@ -257,10 +257,10 @@ end geom
 
 theorem p1456N_of {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1) (ha : N.a2 + N.h2 ≤ 1) : P1456N N :=
-  (walls_of N hI hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hI hD) ha).1
+  (walls_of N hI hD.ha2 hD.hb0 hD.hOB ht (Minimality.EdgeStrata.h0_le_one N hI hD) ha).1
 
 theorem p356N_of {x : Fin 7 → ℝ³} {N : NF29 x} (hI : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N)
     (ht : N.t < 1) (ha : N.a2 + N.h2 ≤ 1) : P356N N :=
-  (walls_of N hI hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hI hD) ha).2
+  (walls_of N hI hD.ha2 hD.hb0 hD.hOB ht (Minimality.EdgeStrata.h0_le_one N hI hD) ha).2
 
 end Minimality.H29.Planes

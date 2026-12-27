@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type29.ResidueT1
-public import Minimality.Type29.StageGTies
+public import Minimality.Type29.EdgeStrata
 
 /-!
 # Type 29: a Nopert on the Stage G domain has `t < 1`
@@ -960,8 +960,7 @@ private theorem D2_le_P0 (N : NF29 x) (hl : ¬ EdgeTie.LiveE02a N) (hk : N.h0 < 
 theorem t_lt_one (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) : N.t < 1 := by
   by_contra ht
   push Not at ht
-  have hT := edgeTieResid N hN hD
-  have hh1 := hT.h0
+  have hh1 := Minimality.EdgeStrata.h0_le_one N hN hD
   have hg := bh_lt_one N ht
   have hg4 := g4_pos N hD.ha2 hD.hb0 hg
   have hq := q3_pos N
@@ -973,10 +972,10 @@ theorem t_lt_one (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Sta
   have hr_eq : r N = (1 - N.s) * g4 N - N.t * g5 N := by unfold r R J4; ring
   -- the view edge-on to 023, once its three signs are known
   have key : 0 < r N → 0 < Bst N → False := fun hr hB => by
-    refine closed_023 N hN hD ht hh1 hr hB (D2_le_P0 N hT.live.2.2.2.2.1 ?_)
+    refine closed_023 N hN hD ht hh1 hr hB (D2_le_P0 N (Minimality.EdgeStrata.no_edge_cell_live_of_nopert N hN hD).2.2.2.1 ?_)
     by_contra hk
     push Not at hk
-    rcases hT.h20 hk with ⟨h5, hs⟩ | ⟨h, -⟩
+    rcases Minimality.EdgeStrata.slab_h2 N hN hD hk with ⟨h5, hs⟩ | ⟨h, -⟩
     · rw [hr_eq, hs] at hr; linarith only [mul_pos N.ht h5, hr, h5]
     · linarith [hD.hb0]
   have hp : 0 < p3 N := by have := E3_eq N; linarith only [mul_pos hh hS, hE, this, hh, hS]
@@ -988,7 +987,7 @@ theorem t_lt_one (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Sta
       by_contra hn
       push Not at hn
       rcases lt_or_ge (N.a2 + N.h2) 1 with h | h
-      · exact hs.ne (hT.g5s hn h)
+      · exact hs.ne (Minimality.EdgeStrata.s_eq_one N hN hD hn h)
       · unfold g5 at hn
         linarith only [mul_nonneg (neg_pos.2 hD.ha2).le (sub_nonneg.2 hh1),
           mul_nonneg ha.le (by linarith [hD.ha2] : 0 ≤ N.h2 - 1), h, hn, hh1, ha]

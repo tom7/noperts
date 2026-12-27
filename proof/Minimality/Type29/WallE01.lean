@@ -34,7 +34,7 @@ theorem wallE01_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
     (hA : ChamberHA.WallHAN N) (hCK : WallCKN N) : WallE01N N := by
   intro hs hq
   have H := cvx_of N hD.ha2 hD.hb0
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
+  have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
   have hhk : N.h0 < N.h2 := TieHK.hk_lt N hN hD hq
   have hha := hA.ha (by linarith) hhk
   have hck := hCK hs hq

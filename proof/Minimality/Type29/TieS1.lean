@@ -2,7 +2,7 @@ module
 
 public import Minimality.Type29.Edge34
 public import Minimality.Type29.Rim
-public import Minimality.Type29.SlabH0
+public import Minimality.Type29.EdgeStrata
 
 /-!
 # Type 29: `q ≤ 0` at `s = 1`
@@ -104,7 +104,7 @@ theorem wallQ1_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   have hUC := c2 ▸ hD.hOB.2.1
   have hU : 0 < ⟪x 3 - x 6, x 3 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   rw [c5] at hU
-  exact scalar_false (fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)) L H G hd hdet (Minimality.SlabH0.h0_le_one N hN hD) hq
+  exact scalar_false (fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)) L H G hd hdet (Minimality.EdgeStrata.h0_le_one N hN hD) hq
     (nonneg_of_mul_nonneg_right (by linarith) H.ht) (by linarith) fun h => by linarith [congrArg (N.t * ·) h]
 
 end Minimality.H29.TieS1

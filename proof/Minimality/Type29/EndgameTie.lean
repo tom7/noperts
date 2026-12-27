@@ -779,7 +779,7 @@ theorem endgame (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6
     (hF0 : 0 < s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h))) : False := by
   have hn : ¬ LexAny29 (s0x_fac29 N.facets) :=
     fun hX => hN.2 (Minimality.Gen.lexAny_hasInwardMotion (s0x_fac29 N.facets) N.inj hX)
-  have hh1 : h ≤ 1 := by rw [L.hh]; exact EdgeStrata.h0_le_one_of_noLex N ha2 hb0 hn
+  have hh1 : h ≤ 1 := by rw [L.hh]; exact not_lt.1 fun h => EdgeStrata.not_liveE03a N ha2 hn ((EdgeTie.liveE03a_iff N hb0).2 h)
   have hsg : 0 < s + t - 1 := by linarith only [H.hst]
   have hK := H.x0F4
   have hJ : 0 < k * b + h * e := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)

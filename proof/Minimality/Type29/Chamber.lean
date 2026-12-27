@@ -100,7 +100,7 @@ theorem g5_nonpos (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
 
 theorem walls_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ CellV N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) : WallsN N := by
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
+  have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
   have H := cvx_of N hD.ha2 hD.hb0
   have hq5 := g5_nonpos N hN hD hC ht1 h1 hg
   have hR : ¬ Region34N N := fun R => region34_false N hN hD.ha2 hD.hb0 hD.hOB ht1 h1 R

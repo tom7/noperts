@@ -94,7 +94,7 @@ theorem wallH4U_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
     (hA : ChamberHA.WallHAN N) : WallH4UN N := by
   intro hs hq hJ
   have H := cvx_of N hD.ha2 hD.hb0
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
+  have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
   have hhk : N.h0 < N.h2 := TieHK.hk_lt N hN hD hq
   have hV : N.h0 * (1 + -N.a2 + -N.b2) - N.h2 * (1 + -N.a0 - N.b0) < 0 := by
     have := hD.hV
@@ -121,7 +121,7 @@ theorem wallUU_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
     (hA : ChamberHA.WallHAN N) (hH : WallH4UN N) : WallUUN N := by
   intro hs hq hJ
   have H := cvx_of N hD.ha2 hD.hb0
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
+  have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
   have hhk : N.h0 < N.h2 := TieHK.hk_lt N hN hD hq
   exact u_of_h4 (hA.ha (by linarith) hhk) H.hst (by linarith [hH hs hq hJ]) (fun h => hP hs (by rw [← mul_assoc]; exact h))
 
