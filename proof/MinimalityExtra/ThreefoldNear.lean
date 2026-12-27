@@ -181,11 +181,11 @@ theorem sh_eq_zero_of_view {R : M₃} (hR : R ∈ SO3) {c : ℝ} {y : ℝ³} (h 
 theorem exists_orth {g : ℝ} (hg : |g| ≤ 1 / 4) {p p' : Fin 3 → ℝ³} (h : Sym g p) (h' : Sym g p') :
     ∃ G ∈ Matrix.orthogonalGroup (Fin 3) ℝ, ∀ i, G.toEuclideanLin (p i) = p' i := by
   have hg' := abs_le.1 hg
-  have g2 : g ^ 2 ≤ 1 / 16 := by nlinarith
+  have g2 : g ^ 2 ≤ 1 / 16 := by nlinarith only [hg']
   have hc : 0 < √((1 + g) / 2 - g ^ 2) := Real.sqrt_pos.2 (by linarith)
   have hh : 0 < √((1 - g) / 2) := Real.sqrt_pos.2 (by linarith)
   have hc2 := Real.sq_sqrt (by linarith : 0 ≤ (1 + g) / 2 - g ^ 2)
-  have hh2 := Real.sq_sqrt (by linarith : 0 ≤ (1 - g) / 2)
+  have hh2 := Real.sq_sqrt (by linarith only [hg'] : 0 ≤ (1 - g) / 2)
   obtain ⟨F, hF, F0, F1, F2, -⟩ := exists_frame hc hh hc2 hh2 h.edges
   obtain ⟨F', hF', F0', F1', F2', -⟩ := exists_frame hc hh hc2 hh2 h'.edges
   have hFF : Fᵀ * F = 1 := mul_eq_one_comm.mp hF
@@ -358,7 +358,7 @@ theorem no_pass_near_of {P : ℝ → ℝ → ℝ → Prop} {x₀ z₀ g₀ : ℝ
   · obtain ⟨i, j, hij, c, hc⟩ := hdeg
     obtain ⟨ρ, rfl, rfl⟩ := exists_perm i j hij
     have hU := sh_eq_zero_of_view hR hc
-    obtain ⟨δ, hδ, H⟩ := mirror_cap hz hzx hx1 (by linarith) (abs_lt.2 ⟨by linarith, by linarith⟩) hside
+    obtain ⟨δ, hδ, H⟩ := mirror_cap hz hzx hx1 (by linarith only [hx, hz]) (abs_lt.2 ⟨by linarith, by linarith⟩) hside
     have lU : Tendsto (fun k => sh (Ro (θ k)) (p (θ k) (ρ 0) - p (θ k) (ρ 2))) atTop (𝓝 0) := by
       rw [← hU]
       exact tendsto_sh lR' (((lp (ρ 0)).sub (lp (ρ 2))).comp hθ)
@@ -417,7 +417,7 @@ theorem arc_no_limit {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz 
     have h1 := ld.norm.eventually (gt_mem_nhds (by simpa using hδ : ‖(0 : M₃)‖ < δ))
     exact h1.mono fun k hk i j => (Matrix.norm_lt_iff hδ).1 hk i j
   have hx0 : 0 < x₀ := by linarith
-  have hzx' : z₀ < x₀ := by nlinarith
+  have hzx' : z₀ < x₀ := by nlinarith only [hx, hx1, hzx]
   have hU := sh_eq_zero_of_view hR hc
   obtain ⟨δ, hδ, H⟩ := arc_cap hx hx1 hz hzx hk hS
   have ht2 : t ≤ 1 := ht1.trans ((div_le_one hx0).2 hzx'.le)
@@ -478,7 +478,8 @@ theorem no_pass_near_of_right {P : ℝ → ℝ → Prop} {x₀ z₀ : ℝ} (hx :
       (∀ k, Pass (cap (x k) (z k) (p k)) (Ri k) (o k) (Ro k)) → False) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ (x z g : ℝ) (p : Fin 3 → ℝ³), P x z → |x - x₀| < ε → |z - z₀| < ε → |g| < ε → g ≤ 0 → Sym g p →
       (∀ i, ‖p i - q i‖ < ε) → ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o, ¬ Pass (cap x z p) Ri o Ro := by
-  obtain ⟨ε, hε, H⟩ := no_pass_near_of (P := fun x z g => P x z ∧ g ≤ 0) hx hx1 hz (by nlinarith) (by norm_num) le_rfl (by linarith)
+  obtain ⟨ε, hε, H⟩ := no_pass_near_of (P := fun x z g => P x z ∧ g ≤ 0) hx hx1 hz (by nlinarith only [hx, hx1, hzx])
+    (by norm_num) le_rfl (by linarith)
     (by linarith) hq hfit fun x z g p R hR Ri Ro o hm lx lz lg lp hs hP₀ hRi hRo lRi lRo hP => by
       by_cases hdeg : Degenerate (z₀ / x₀) q (view R)
       · obtain ⟨i, j, hij, c, hc | ⟨t, ht0, ht1, hc⟩⟩ := hdeg

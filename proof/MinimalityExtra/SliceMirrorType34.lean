@@ -181,7 +181,7 @@ theorem cone_of_pentagon {T B0 pA A0 pB d : ℝ × ℝ} {b α : ℝ} (hP : Penta
   obtain ⟨ε, hε, hεr⟩ : ∃ ε : ℝ, 0 < ε ∧ 0 < c + ε * r := by
     refine ⟨c / (|r| + 1), div_pos hr (by positivity), ?_⟩
     have h1 : c / (|r| + 1) * |r| < c := by
-      rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]; nlinarith
+      rw [div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]; linarith only [hr]
     have h2 : -(c / (|r| + 1) * |r|) ≤ c / (|r| + 1) * r := by
       rw [← mul_neg]
       exact mul_le_mul_of_nonneg_left (neg_abs_le r) (div_pos hr (by positivity)).le
@@ -218,15 +218,15 @@ theorem cone_of_pentagon {T B0 pA A0 pB d : ℝ × ℝ} {b α : ℝ} (hP : Penta
     refine ⟨?_, ?_, ?_, ?_, ?_⟩
     · have q : det2 (pA - B0) (B0 - pA) = 0 := by simp only [det2, Prod.fst_sub, Prod.snd_sub]; ring
       rw [lin, ht, two, q]
-      nlinarith [mul_nonneg t2n k1.le, mul_pos hε p1]
+      linarith only [mul_nonneg t2n k1.le, mul_pos hε p1]
     · have q : det2 (A0 - pA) (B0 - pA) = det2 (pA - B0) (A0 - pA) := by
         simp only [det2, Prod.fst_sub, Prod.snd_sub]; ring
       rw [lin, ht, two, q, self]
-      nlinarith [mul_nonneg t1n k1.le, mul_pos hε p2]
+      linarith only [mul_nonneg t1n k1.le, mul_pos hε p2]
     · rw [lin, hs, two, self, swp (pB - A0) (pB - T)]
-      nlinarith [mul_nonneg s1n k2.le, mul_pos hε (neg_pos.2 p3)]
+      linarith only [mul_nonneg s1n k2.le, mul_pos hε (neg_pos.2 p3)]
     · rw [lin, hs, two, self]
-      nlinarith [mul_nonneg s2n k2.le, mul_pos hε p4]
+      linarith only [mul_nonneg s2n k2.le, mul_pos hε p4]
     · refine lt_of_lt_of_eq hεr ?_
       simp only [hcdef, hrdef, Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd,
         smul_eq_mul, Prod.fst_sub, Prod.snd_sub]

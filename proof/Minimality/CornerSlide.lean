@@ -55,7 +55,7 @@ private theorem ev_pos_add {f : ℝ → ℝ} (c0 : ℝ) (m : ℕ) (g1 : ℝ) (g2
     ∀ᶠ s in 𝓝[>] (0:ℝ), 0 < f s := by
   filter_upwards [ev_pos_pow (f := fun s => s ^ m * (g1 + s * g2 s)) m g1 g2 hg h1 (fun _ => rfl)]
     with s hs
-  rw [hfg]; linarith
+  rw [hfg]; linarith only [hc, hs]
 
 /-! ### The certificate -/
 
@@ -150,8 +150,7 @@ private theorem rowB_mid_zero (L H κ : ℝ) (p : ℝ³) (hL : 0 < L) (hκ : 0 <
   exact ev_pos_add (p 0 * (p 2 - H)) 1 (κ * p 0 ^ 2 + (p 2 - H) * (L / 2 + κ * p 2))
     (fun s => p 0 ^ 2 + s * p 0 * (-(3 * L / 2))) (by fun_prop)
     (mul_nonneg h0.le (by linarith))
-    (by nlinarith [mul_nonneg (sub_nonneg.2 h2) (show 0 ≤ L / 2 + κ * p 2 by positivity),
-      mul_pos hκ (mul_pos h0 h0)])
+    (by linarith only [mul_nonneg (sub_nonneg.2 h2) (show 0 ≤ L / 2 + κ * p 2 by positivity), mul_pos hκ (mul_pos h0 h0)])
     (fun s => by corner_simp; simp only [h1]; ring)
 
 /-- Row of a deep point beyond the hypotenuse (`H p₁ + L p₂ ≥ L H`): `y₀ = J`, `y₁ = M`. -/
@@ -165,7 +164,7 @@ private theorem row_B (L H κ : ℝ) (p : ℝ³) (hL : 0 < L) (hH : 0 < H) (hκ 
     rcases h1.lt_or_eq with h1 | h1
     · exact rowB_mid_pos L H κ p h0 h2 (hK2 h1)
     · refine rowB_mid_zero L H κ p hL hκ h0 h1.symm ?_ hH
-      rw [← h1] at hB; nlinarith
+      rw [← h1] at hB; nlinarith only [hL, hB]
   exact (ev_pos_add (H * p 1 + L * p 2 - L * H) 1 (H * p 0) (fun _ => L * p 0) (by fun_prop)
       (by linarith) (by positivity) (fun s => by corner_simp; ring)).and <| hmid.and
     (ev_pos_pow 0 (p 0 * (κ * (L - p 1) - p 2))
@@ -246,7 +245,7 @@ private theorem exists_kappa {n : ℕ} (x : Fin n → ℝ³) (J : Fin n) (L H : 
   have hle : ∀ i, t i ≤ ∑ j, t j := fun i =>
     Finset.single_le_sum (fun j _ => ht0 j) (mem_univ i)
   have hsum : 0 ≤ ∑ j, t j := Finset.sum_nonneg fun j _ => ht0 j
-  refine ⟨1 + ∑ j, t j, by linarith, fun i hi => ?_, fun i hi => ?_⟩
+  refine ⟨1 + ∑ j, t j, by linarith only [hsum], fun i hi => ?_, fun i hi => ?_⟩
   · have hp := sub_pos.2 (hNj i hi)
     have : x i 2 / (L - x i 1) < 1 + ∑ j, t j := by
       have := hle i; have := hd2 i; simp only [ht] at *; linarith
@@ -341,9 +340,9 @@ theorem corner_euclid {n : ℕ} (x : Fin n → ℝ³) (c J M : Fin n) (e f g : �
       simp only [hd, pt_one]
       have := hNj i hi
       rw [hee] at this
-      rw [inv_mul_lt_iff₀ hL]; nlinarith
+      rw [inv_mul_lt_iff₀ hL]; linarith only [this]
     · simp only [hd, pt_two]
-      rw [lt_inv_mul_iff₀ hH]; nlinarith
+      rw [lt_inv_mul_iff₀ hH]; linarith only [hff, hq]
   apply hasInwardMotion_of_frame_image (univ.image x) (v := x c) hFr
   rw [Finset.image_image]
   convert hcR using 2

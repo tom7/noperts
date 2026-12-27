@@ -132,7 +132,18 @@ theorem c5_fail {b m f c g : ℝ} (h : ¬ RobUni (c5 b m f c g)) :
   rcases hB with rfl | rfl | rfl | rfl | rfl <;>
   · simp only [Nat.cast_ofNat, Nat.cast_one, e01, e02, e03, e04, e11, e12, e13, e14, e21, e22, e23, e24, e31, e32, e33, e34, e41, e42, e43, e44] at h
     simp [c5] at h
-    first | (exact Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩) | (exact Or.inr (Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩)) | (exact Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩))) | (exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩)))) | (exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩))))) | (exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩)))))) | (exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩))))))) | (exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩)))))))) | (exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith, by linarith⟩))))))))) | (exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (⟨by linarith, by linarith, by linarith, by linarith⟩))))))))))
+    first | (exact Or.inl ⟨by linarith only [h], by linarith only [h], by linarith,
+      by linarith⟩) | (exact Or.inr (Or.inl ⟨by linarith only [h], by linarith, by linarith,
+      by linarith⟩)) | (exact Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith,
+      by linarith⟩))) | (exact Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith, by linarith,
+      by linarith⟩)))) | (exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith only [h], by linarith, by linarith,
+      by linarith⟩))))) | (exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith only [h], by linarith only [h], by linarith,
+      by linarith⟩)))))) | (exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith only [h], by linarith only [h],
+      by linarith, by linarith⟩))))))) | (exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith only [h],
+      by linarith, by linarith,
+      by linarith⟩)))))))) | (exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inl ⟨by linarith, by linarith,
+      by linarith, by linarith⟩))))))))) | (exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (Or.inr (⟨by linarith,
+      by linarith only [h], by linarith only [h], by linarith only [h]⟩))))))))))
 end Cyc
 
 section Core1
@@ -345,11 +356,11 @@ theorem b6H2 (S : QS a b m f c g) (hgb : b ≤ g) (hgc : c ≤ g) (hfc : c ≤ f
     have t5 : 0 ≤ M * c' * (m - c) := mul_nonneg (mul_nonneg hMp.le hc'0) (by linarith)
     have e1 : f - c = 0 := zero_of_pos_mul (mul_pos (add_pos hGp hMp) hFp) (by linarith)
     have e2 : g - b = 0 := zero_of_pos_mul (mul_pos hGp hdbp) (by linarith)
-    have e4 : m - b = 0 := zero_of_pos_mul (mul_pos hMp hdbp) (by linarith)
+    have e4 : m - b = 0 := zero_of_pos_mul (mul_pos hMp hdbp) (by linarith only [hz, t1, t2, t3, t4, t5])
     refine ⟨fun hlt => ?_, by linarith, by linarith⟩
     have e3 : g - c = 0 := zero_of_pos_mul (mul_pos hGp (hcp hlt)) (by linarith)
     have hfb : f = b := by linarith
-    have hmb' : m = b := by linarith
+    have hmb' : m = b := by linarith only [hmb, e4]
     rw [hfb, hmb'] at r0
     have : (1 - t) * (b - a) = 0 := by linear_combination (-1) * r0
     have := mul_pos ht' (sub_pos.2 hab)

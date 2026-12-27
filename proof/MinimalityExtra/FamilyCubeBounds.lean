@@ -41,7 +41,7 @@ theorem neg_natAbs_le (n : ℤ) {s : ℝ} (hs : |s| ≤ 1) : -((n.natAbs : ℤ) 
   rw [Int.natCast_natAbs, Int.cast_abs]
   have h1 := neg_abs_le ((n : ℝ) * s)
   rw [abs_mul] at h1
-  nlinarith [mul_le_mul_of_nonneg_left hs (abs_nonneg (n : ℝ))]
+  linarith only [h1, mul_le_mul_of_nonneg_left hs (abs_nonneg (n : ℝ))]
 
 theorem min_zero_le (n : ℤ) {s : ℝ} (hs : |s| ≤ 1) : ((min n 0 : ℤ) : ℝ) ≤ n * s ^ 2 := by
   have h1 : s ^ 2 ≤ 1 := (sq_le_one_iff_abs_le_one s).mpr hs
@@ -53,7 +53,7 @@ theorem min_zero_le (n : ℤ) {s : ℝ} (hs : |s| ≤ 1) : ((min n 0 : ℤ) : �
 
 theorem Quadratic.lowerBound_le (u : Quadratic) {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) : (u.lowerBound : ℝ) ≤ u.eval t := by
   have h2 : ∀ i j, |t i * t j| ≤ 1 := fun i j => by
-    rw [abs_mul]; nlinarith [ht i, ht j, abs_nonneg (t i), abs_nonneg (t j)]
+    rw [abs_mul]; nlinarith only [ht i, ht j, abs_nonneg (t j)]
   unfold lowerBound eval
   simp only [Int.cast_sub, Int.cast_add]
   linarith [neg_natAbs_le u.q (ht 0), neg_natAbs_le u.r (ht 1), neg_natAbs_le u.s (ht 2), min_zero_le u.qq (ht 0),
@@ -66,7 +66,7 @@ theorem le_newton (n : ℕ) {g : ℕ} (hg : 0 < g) : n ≤ (((g.add (n.div g)).d
   have h2 : g + (n / g + 1) ≤ 2 * ((g + n / g) / 2 + 1) := by omega
   generalize n / g + 1 = q at *
   generalize (g + n / g) / 2 + 1 = r at *
-  nlinarith [sq_nonneg ((g : ℤ) - q), Nat.mul_self_le_mul_self h2, four_mul_le_sq_add g q]
+  linarith only [h1, sq_nonneg ((g : ℤ) - q), Nat.mul_self_le_mul_self h2]
 
 theorem le_sqrtUp (n : ℕ) : n ≤ sqrtUp n ^ 2 := by
   simp only [sqrtUp, letNat_eq]
@@ -78,13 +78,13 @@ theorem norm_le_intLenBound (x y z : ℤ) : ‖(!₂[(x : ℝ), (y : ℝ), (z : 
   have h := le_sqrtUp (x * x + y * y + z * z).toNat
   rw [sq] at h
   have h1 : ((x * x + y * y + z * z).toNat : ℤ) = x * x + y * y + z * z :=
-    Int.toNat_of_nonneg (by nlinarith [mul_self_nonneg x, mul_self_nonneg y, mul_self_nonneg z])
+    Int.toNat_of_nonneg (by linarith only [mul_self_nonneg x, mul_self_nonneg y, mul_self_nonneg z])
   have h2 : (x * x + y * y + z * z : ℤ) ≤ intLenBound x y z * intLenBound x y z := by
     rw [← h1]; exact_mod_cast h
   have h3 : ((x * x + y * y + z * z : ℤ) : ℝ) ≤ ((intLenBound x y z * intLenBound x y z : ℤ) : ℝ) := by exact_mod_cast h2
   push_cast at h3
   simp [Fin.sum_univ_three]
-  nlinarith
+  linarith only [h3]
 
 theorem AffineVec.norm_eval_le (u : AffineVec) {t : Fin 3 → ℝ} (ht : ∀ i, |t i| ≤ 1) : ‖u.eval t‖ ≤ u.lenBound := by
   have e : u.eval t = !₂[(u.x.p : ℝ), (u.y.p : ℝ), (u.z.p : ℝ)] + t 0 • !₂[(u.x.q : ℝ), (u.y.q : ℝ), (u.z.q : ℝ)] +

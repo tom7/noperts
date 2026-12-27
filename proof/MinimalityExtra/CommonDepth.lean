@@ -94,7 +94,7 @@ theorem hasInwardMotion_of_support {V : Finset ℝ³} {n u B f₁ f₂ g₁ g₂
     · filter_upwards [SidePlane.neg_of_side hN _ _ _ _ _ _ _ _ (sub_nonneg.2 (hF v hv h).2.1)
         fun h0 => sub_pos.2 ((hF v hv h).2.2.2 (by linarith)),
         SidePlane.neg_of_side hN _ _ _ _ _ _ _ _ (sub_nonneg.2 (hF v hv h).1)
-        fun h0 => sub_pos.2 ((hF v hv h).2.2.1 (by linarith))] with ε k1 k2 _ using ⟨k1, k2⟩
+        fun h0 => sub_pos.2 ((hF v hv h).2.2.1 (by linarith only [h0]))] with ε k1 k2 _ using ⟨k1, k2⟩
     · exact Eventually.of_forall fun _ h' => absurd h' h
   have sG : ∀ᶠ ε : ℝ in 𝓝[>] 0, ∀ v ∈ V, ⟪n, v⟫ = 0 →
       (∀ a β : ℝ, 0 < a → 0 ≤ β → β * (1 - ε * (⟪u, f₁⟫ - ⟪u, v⟫)) ≤ a * (⟪e, v⟫ - ⟪e, f₁⟫) →
@@ -108,7 +108,7 @@ theorem hasInwardMotion_of_support {V : Finset ℝ³} {n u B f₁ f₂ g₁ g₂
     · filter_upwards [SidePlane.neg_of_side hN _ _ _ _ _ _ _ _ (sub_nonneg.2 (hG v hv h).2.1)
         fun h0 => sub_pos.2 ((hG v hv h).2.2.2 (by linarith)),
         SidePlane.neg_of_side hN _ _ _ _ _ _ _ _ (sub_nonneg.2 (hG v hv h).1)
-        fun h0 => sub_pos.2 ((hG v hv h).2.2.1 (by linarith))] with ε k1 k2 _ using ⟨k1, k2⟩
+        fun h0 => sub_pos.2 ((hG v hv h).2.2.1 (by linarith only [h0]))] with ε k1 k2 _ using ⟨k1, k2⟩
     · exact Eventually.of_forall fun _ h' => absurd h' h
   have ev1 : ∀ᶠ ε : ℝ in 𝓝[>] 0, ∀ v ∈ V, ∀ w ∈ V, ε * (⟪u, v⟫ - ⟪u, w⟫) < 1 := by
     refine (eventually_all_finset V).2 fun v _ => (eventually_all_finset V).2 fun w _ => ?_
@@ -140,7 +140,7 @@ theorem hasInwardMotion_of_support {V : Finset ℝ³} {n u B f₁ f₂ g₁ g₂
   set t := ⟪n, m⟫ / N with ht
   have hum : ⟪u, m⟫ = -(ε * U * t) := by
     rw [inner_add_right, real_inner_smul_right, real_inner_comm u m, real_inner_comm n m] at hmw
-    rw [ht]; field_simp; field_simp at hmw; linarith
+    rw [ht]; field_simp; field_simp at hmw; linarith only [hmw]
   have hmX : ∀ X, ⟪m, X⟫ = a * ⟪e, X⟫ + t * (⟪n, X⟫ - ε * ⟪u, X⟫) := by
     intro X
     have h := hfr m X
@@ -184,7 +184,7 @@ theorem hasInwardMotion_of_support {V : Finset ℝ³} {n u B f₁ f₂ g₁ g₂
         have h := hsup w hw
         rw [hw0, hv0, ea] at h
         refine le_of_mul_le_mul_left ?_ hd
-        linarith
+        linarith only [h]
       have h := mul_neg_of_pos_of_neg hd (hεG v hv t' _ hm')
       refine lt_of_eq_of_lt ?_ h
       rw [ea]; simp only [hT]; ring
@@ -195,16 +195,16 @@ theorem hasInwardMotion_of_support {V : Finset ℝ³} {n u B f₁ f₂ g₁ g₂
       rw [hg₂.2, hv0] at k2
       rw [hg₁.2, hv0] at k3
       rcases lt_trichotomy a 0 with ha0 | ha0 | ha0
-      · have := (hεG' v hv hv0).2 (-a) t (neg_pos.2 ha0) ht0 (by linarith) (by linarith)
-        linarith
+      · have := (hεG' v hv hv0).2 (-a) t (neg_pos.2 ha0) ht0 (by linarith) (by linarith only [k3])
+        linarith only [this]
       · refine absurd ⟨ha0, ?_⟩ hnz
         rw [ha0] at k1
         have k5 := hε1 f₁ hf₁.1 v hv
         by_contra h
         have k6 := mul_pos (lt_of_le_of_ne ht0 (Ne.symm h)) (sub_pos.2 k5)
-        linarith
-      · have := (hεG' v hv hv0).1 a t ha0 ht0 (by linarith) (by linarith)
-        linarith
+        linarith only [k1, k6]
+      · have := (hεG' v hv hv0).1 a t ha0 ht0 (by linarith only [k1]) (by linarith only [k2])
+        linarith only [this]
   · rcases lt_or_ge 0 t with ht0 | ht0
     · have hd : 0 < t * ε := mul_pos ht0 hε
       set t' := a / (t * ε) with ht'
@@ -213,7 +213,7 @@ theorem hasInwardMotion_of_support {V : Finset ℝ³} {n u B f₁ f₂ g₁ g₂
         have h := hsup w hw
         rw [hw0, hv1, ea] at h
         refine le_of_mul_le_mul_left ?_ hd
-        linarith
+        linarith only [h]
       have h := mul_neg_of_pos_of_neg hd (hεF v hv t' _ hm')
       refine lt_of_eq_of_lt ?_ h
       rw [ea]; simp only [hT]; ring
@@ -224,16 +224,16 @@ theorem hasInwardMotion_of_support {V : Finset ℝ³} {n u B f₁ f₂ g₁ g₂
       rw [hf₂.2, hv1] at k2
       rw [hf₁.2, hv1] at k3
       rcases lt_trichotomy a 0 with ha0 | ha0 | ha0
-      · have := (hεF' v hv hv1).2 (-a) (-t) (neg_pos.2 ha0) (neg_nonneg.2 ht0) (by linarith) (by linarith)
-        linarith
+      · have := (hεF' v hv hv1).2 (-a) (-t) (neg_pos.2 ha0) (neg_nonneg.2 ht0) (by linarith only [k1]) (by linarith only [k3])
+        linarith only [this]
       · refine absurd ⟨ha0, ?_⟩ hnz
         rw [ha0] at k1
         have k5 := hε1 v hv g₁ hg₁.1
         by_contra h
         have k6 := mul_neg_of_neg_of_pos (lt_of_le_of_ne ht0 h) (sub_pos.2 k5)
-        linarith
-      · have := (hεF' v hv hv1).1 a (-t) ha0 (neg_nonneg.2 ht0) (by linarith) (by linarith)
-        linarith
+        linarith only [k1, k6]
+      · have := (hεF' v hv hv1).1 a (-t) ha0 (neg_nonneg.2 ht0) (by linarith only [k1]) (by linarith only [k2])
+        linarith only [this]
 
 /-- A linear function that is positive on a closed set `S` of slopes, and grows where `S` is not bounded, has a margin. -/
 theorem exists_margin {S : Set ℝ} (hS : IsClosed S) {Y T : ℝ} (h : ∀ t ∈ S, 0 < t * Y - T) (h1 : 0 < Y ∨ BddAbove S)

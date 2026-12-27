@@ -212,32 +212,32 @@ theorem hasInwardMotion_view {V : Finset ℝ³} (h1 : e₁ ≠ 0) (h2 : e₂ ≠
           (Y - (-(3 * α + β) / 2)) * (-(α + β) / 2 - (β - α) / 2))) := by
     intro X Y Z hZ
     rcases hα.lt_or_eq with h | h
-    · left; nlinarith [mul_pos hZ (neg_pos.2 h)]
+    · left; linarith only [mul_pos hZ (neg_pos.2 h)]
     · refine Or.inr ⟨by rw [h]; ring, Or.inl ?_⟩
-      rw [h]; nlinarith [mul_pos hZ (neg_pos.2 hβ0)]
+      rw [h]; linarith only [mul_pos hZ (neg_pos.2 hβ0)]
   rcases lt_or_ge 0 ((1 - (-(3 * α + β) / 2)) * (1 - -k) - (0 - -k) * (0 - (-(3 * α + β) / 2)))
     with t | t
   · -- `b₁` is a corner of the shadow
     refine hasInwardMotion_quad frameSign_or h1 n1 mv m1 m2 ⟨sl hD (Or.inl ?_), sl hD (Or.inl ?_)⟩
       ⟨sl hD (Or.inl ?_), sl hD (Or.inl ?_)⟩ ⟨sl hD (Or.inl ?_), sl hD (Or.inl ?_)⟩
       ⟨sl hD (Or.inl ?_), sl hD (Or.inl ?_)⟩ ?_ (U ?_) (U ?_) (U ?_)
-    · nlinarith
-    · nlinarith
-    · nlinarith
-    · nlinarith
-    · nlinarith
-    · nlinarith
-    · nlinarith
-    · nlinarith
+    · linarith only [hk, hβ]
+    · linarith only [t]
+    · nlinarith only [hk, hα, hαβ, hβ]
+    · linarith only [hk, hβ]
+    · nlinarith only [hk, hα, hαβ]
+    · nlinarith only [hk, hα, hαβ, hβ]
+    · linarith only [t]
+    · nlinarith only [hk, hα, hαβ]
     · intro y hy q1 q2 q3 q4
       rcases hV y hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl
       · exact absurd rfl q3
       · exact absurd rfl q4
       · refine ⟨sl hD (Or.inl ?_), sl hD (Or.inl ?_), sl hD (Or.inr ⟨by ring, Or.inr ⟨by ring, ?_⟩⟩),
           sl hD (hM (by linarith))⟩
-        · nlinarith
-        · nlinarith
-        · nlinarith [mul_pos (neg_pos.2 hβ0) (neg_pos.2 hβ0), mul_nonneg (neg_nonneg.2 hα) (neg_nonneg.2 hβ0.le)]
+        · linarith only [hα, t]
+        · nlinarith only [hk, hαβ]
+        · nlinarith only [hα, mul_pos (neg_pos.2 hβ0) (neg_pos.2 hβ0)]
       · exact absurd rfl q1
       · refine ⟨sl hD (Or.inl ?_), sl hD (Or.inl ?_), sl hD (Or.inl ?_), sl hD (Or.inl ?_)⟩ <;>
           nlinarith
@@ -253,7 +253,7 @@ theorem hasInwardMotion_view {V : Finset ℝ³} (h1 : e₁ ≠ 0) (h2 : e₂ ≠
     refine hasInwardMotion_tri frameSign_or h1 mv m1 m2 ⟨sl hD (Or.inl ?_), sl hD (Or.inl ?_),
       sl hD (Or.inl ?_)⟩ ?_ (U ?_) (U ?_)
     · nlinarith
-    · nlinarith
+    · nlinarith only [hk, hα, hαβ, t]
     · nlinarith
     · intro y hy q2 q3 q4
       rcases hV y hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl
@@ -261,15 +261,15 @@ theorem hasInwardMotion_view {V : Finset ℝ³} (h1 : e₁ ≠ 0) (h2 : e₂ ≠
       · exact absurd rfl q4
       · refine ⟨sl hD (Or.inl ?_), sl hD (Or.inr ⟨by ring, Or.inr ⟨by ring, ?_⟩⟩),
           sl hD (hM (by linarith))⟩
-        · nlinarith
-        · nlinarith [mul_pos (neg_pos.2 hβ0) (neg_pos.2 hβ0), mul_nonneg (neg_nonneg.2 hα) (neg_nonneg.2 hβ0.le)]
+        · nlinarith only [hk, hαβ]
+        · nlinarith only [hα, mul_pos (neg_pos.2 hβ0) (neg_pos.2 hβ0)]
       · refine ⟨sl hD (Or.inl ?_), sl hD (Or.inl ?_), sl hD ?_⟩
-        · nlinarith
-        · nlinarith
+        · linarith only [hk, hαβ, t]
+        · nlinarith only [hk, hα, hαβ]
         · rcases t.lt_or_eq with t | t
-          · left; nlinarith
+          · left; linarith only [t]
           · refine Or.inr ⟨by nlinarith, Or.inl ?_⟩
-            nlinarith
+            linarith only [hαβ]
       · refine ⟨sl hD (Or.inl ?_), sl hD (Or.inl ?_), sl hD (Or.inl ?_)⟩ <;> nlinarith
       · refine ⟨sl hD (Or.inl ?_), sl hD (Or.inl ?_), sl hD (Or.inl ?_)⟩ <;> nlinarith
       · exact absurd rfl q2
@@ -431,10 +431,10 @@ theorem exists_frame {x : Fin 7 → ℝ³} (hx : ConvexIndependent ℝ x) (g : �
   rw [← x1, ← x3, inner_sub_left] at i3
   have b2 : β ≤ -(3 * α + β) / 2 := by
     by_contra h
-    nlinarith [mul_pos hE (sub_pos.2 (not_le.1 h))]
+    linarith only [l2, i2, mul_pos hE (sub_pos.2 (not_le.1 h))]
   have b3 : β ≤ (3 * α - β) / 2 := by
     by_contra h
-    nlinarith [mul_pos hE (sub_pos.2 (not_le.1 h))]
+    linarith only [l3, i3, mul_pos hE (sub_pos.2 (not_le.1 h))]
   exact ⟨c, e₁, e₂, e₃, α, β, k, h1, h2, h3, h12, h13, h23, x0, x1, x2, x3, x4, x5, x6, b2, b3⟩
 
 /-- The middle of `x 5, x 6` is strictly inside the shadow. -/
@@ -470,16 +470,16 @@ theorem Frame.ins {x : Fin 7 → ℝ³} {c e₁ e₂ e₃ : ℝ³} {α β k : �
     have v2 := val 0 0 1
     rw [h, inner_zero_left, inner_zero_left] at v1 v2
     rcases hst with h | h
-    · exact h (by linarith)
-    · exact h (by linarith)
+    · exact h (by linarith only [v1])
+    · exact h (by linarith only [v2])
   have all : ∀ i, ⟪u, x i⟫ ≤ ⟪u, c⟫ + m := by
-    have y0 : ⟪u, x 0⟫ ≤ ⟪u, c⟫ + m := by rw [x0, val]; linarith
-    have y1 : ⟪u, x 1⟫ ≤ ⟪u, c⟫ + m := by rw [x1, val]; linarith
-    have y2 : ⟪u, x 2⟫ ≤ ⟪u, c⟫ + m := by rw [x2, val]; linarith
-    have y3 : ⟪u, x 3⟫ ≤ ⟪u, c⟫ + m := by rw [x3, val]; linarith
-    have y4 : ⟪u, x 4⟫ ≤ ⟪u, c⟫ + m := by rw [x4, val]; linarith
-    have y5 : ⟪u, x 5⟫ ≤ ⟪u, c⟫ + m := by rw [x5, val]; linarith
-    have y6 : ⟪u, x 6⟫ ≤ ⟪u, c⟫ + m := by rw [x6, val]; linarith
+    have y0 : ⟪u, x 0⟫ ≤ ⟪u, c⟫ + m := by rw [x0, val]; linarith only [c0]
+    have y1 : ⟪u, x 1⟫ ≤ ⟪u, c⟫ + m := by rw [x1, val]; linarith only [c1]
+    have y2 : ⟪u, x 2⟫ ≤ ⟪u, c⟫ + m := by rw [x2, val]; linarith only [c2]
+    have y3 : ⟪u, x 3⟫ ≤ ⟪u, c⟫ + m := by rw [x3, val]; linarith only [c3]
+    have y4 : ⟪u, x 4⟫ ≤ ⟪u, c⟫ + m := by rw [x4, val]; linarith only [c4]
+    have y5 : ⟪u, x 5⟫ ≤ ⟪u, c⟫ + m := by rw [x5, val]; linarith only [c5]
+    have y6 : ⟪u, x 6⟫ ≤ ⟪u, c⟫ + m := by rw [x6, val]; linarith only [c5]
     intro i
     fin_cases i
     exacts [y0, y1, y2, y3, y4, y5, y6]
@@ -489,7 +489,7 @@ theorem Frame.ins {x : Fin 7 → ℝ³} {c e₁ e₂ e₃ : ℝ³} {α β k : �
   rw [innerSL_apply_apply, midpoint_eq_smul_add, inner_smul_right, inner_add_right, x5, x6, val, val]
     at key
   norm_num at key
-  linarith
+  linarith only [key]
 
 /-- The solid: a rotation (or any isometry) `g` fixes `x 0` and permutes `x 1, x 2, x 3` and
 `x 4, x 5, x 6` cyclically. Here `x 1` is the point of its triangle that is farthest from `x 4`, measured
@@ -507,13 +507,13 @@ theorem hasInwardMotion_of_min {x : Fin 7 → ℝ³} (hx : ConvexIndependent ℝ
   obtain ⟨h1, h2, h3, h12, h13, h23, x0, x1, x2, x3, x4, x5, x6, b2, b3⟩ := F
   have hk0 : 0 < k := by
     by_contra h
-    have := ins 0 (-1) 0 (Or.inr (by norm_num)) (by norm_num) (by linarith) (by linarith) (by linarith)
+    have := ins 0 (-1) 0 (Or.inr (by norm_num)) (by norm_num) (by linarith only [h]) (by linarith only [h]) (by linarith)
       le_rfl (by norm_num)
     norm_num at this
   have hβ : 2 * β + (1 + k) < 0 := by
     by_contra h
-    have := ins (-(1 + k)) (-β) ((1 + k) / 2) (Or.inl (by linarith)) (by linarith) (by nlinarith)
-      (by nlinarith) (by nlinarith) (by linarith) (by linarith)
+    have := ins (-(1 + k)) (-β) ((1 + k) / 2) (Or.inl (by linarith)) (by linarith only [h]) (by linarith only [h])
+      (by nlinarith only [b2, hk0, h]) (by nlinarith only [b3, hk0, h]) (by linarith) (by linarith)
     linarith
   have hβ0 : β < 0 := by linarith
   -- a point of the triangle `b` is not in the hull of `v` and the triangle `a`
@@ -521,7 +521,7 @@ theorem hasInwardMotion_of_min {x : Fin 7 → ℝ³} (hx : ConvexIndependent ℝ
     rw [sub_nonneg]; exact one_div_le_one_div_of_le (by linarith) (by linarith)
   have hμ0 : 0 ≤ 1 / (2 * (-β)) := by apply one_div_nonneg.2; linarith
   have hμ1 : 0 ≤ 1 - 1 / (1 + k) := by
-    rw [sub_nonneg, div_le_one (by linarith)]; linarith
+    rw [sub_nonneg, div_le_one (by linarith)]; linarith only [hk0]
   have hkk : (1 + k) ≠ 0 := by linarith
   have hββ : β ≠ 0 := hβ0.ne
   have n1 : β ≠ α := by
@@ -539,7 +539,7 @@ theorem hasInwardMotion_of_min {x : Fin 7 → ℝ³} (hx : ConvexIndependent ℝ
       (1 / (2 * (-β)) + (1 / (1 + k) - 1 / (2 * (-β))) / 3) ((1 / (1 + k) - 1 / (2 * (-β))) / 3)
       ((1 / (1 + k) - 1 / (2 * (-β))) / 3) (1 - 1 / (1 + k)) (by positivity) (by positivity)
       (by positivity) hμ1 (by ring) ?_
-    have h' : α = -β := by linarith
+    have h' : α = -β := by linarith only [b2, h]
     rw [x5, x1, x2, x3, x0, h']
     unfold Q
     match_scalars <;> field_simp <;> ring
@@ -564,8 +564,8 @@ theorem hasInwardMotion_of_min {x : Fin 7 → ℝ³} (hx : ConvexIndependent ℝ
     have x6' : x 6 = Q c (-e₁) e₂ e₃ (1 / 2) (-1 / 2) 0 := by rw [x6, neg]; congr 1; norm_num
     have x5' : x 5 = Q c (-e₁) e₂ e₃ (-1 / 2) (-1 / 2) 0 := by rw [x5, neg]; congr 1; norm_num
     refine hasInwardMotion_view (c := c) (neg_ne_zero.2 h1) h2 h3 (by rw [inner_neg_left, h12, neg_zero])
-      (by rw [inner_neg_left, h13, neg_zero]) h23 hk0 (α := -α) (by linarith)
-      (lt_of_le_of_ne (by linarith) n2) hβ (x1' ▸ mem 1) (x3' ▸ mem 3) (x4' ▸ mem 4) (x0' ▸ mem 0) ?_
+      (by rw [inner_neg_left, h13, neg_zero]) h23 hk0 (α := -α) (by linarith only [hα])
+      (lt_of_le_of_ne (by linarith only [b2]) n2) hβ (x1' ▸ mem 1) (x3' ▸ mem 3) (x4' ▸ mem 4) (x0' ▸ mem 0) ?_
     intro y hy
     obtain ⟨i, -, rfl⟩ := mem_image.1 hy
     rw [← x0', ← x1', ← x2', ← x3', ← x4', ← x5', ← x6']

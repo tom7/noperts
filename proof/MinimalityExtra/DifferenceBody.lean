@@ -73,7 +73,7 @@ theorem isLocallyRupert_add_smul {V D : Finset ℝ³} (μ : ℝ)
   refine ⟨R, hR, (1 + μ) • o, O, hO, fun i j => (hRO i j).trans_le hle, ?_, ?_⟩
   · rw [norm_smul, Real.norm_eq_abs]
     rw [lt_div_iff₀ h1] at ho
-    nlinarith [norm_nonneg o, abs_nonneg (1 + μ)]
+    linarith only [ho, norm_nonneg o]
   · simp only [hD]
     exact shadow_subset_add_smul R O o _ μ hs
 

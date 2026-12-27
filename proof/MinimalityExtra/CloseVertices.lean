@@ -28,7 +28,7 @@ theorem norm_add_smul_cross_le (w e : ℝ³) (s : ℝ) : ‖e + s • cross w e�
     simp only [← real_inner_self_eq_norm_sq, cross, PiLp.inner_apply, Fin.sum_univ_three, PiLp.add_apply,
       PiLp.smul_apply, smul_eq_mul, RCLike.inner_apply, conj_trivial, Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val]
-    nlinarith [mul_nonneg (sq_nonneg s) (sq_nonneg (w 0 * e 0 + w 1 * e 1 + w 2 * e 2))]
+    linarith only [mul_nonneg (sq_nonneg s) (sq_nonneg (w 0 * e 0 + w 1 * e 1 + w 2 * e 2))]
   calc ‖e + s • cross w e‖ = √(‖e + s • cross w e‖ ^ 2) := (Real.sqrt_sq (norm_nonneg _)).symm
     _ ≤ √((1 + s ^ 2 * ‖w‖ ^ 2) * ‖e‖ ^ 2) := Real.sqrt_le_sqrt h
     _ = √(1 + s ^ 2 * ‖w‖ ^ 2) * ‖e‖ := by

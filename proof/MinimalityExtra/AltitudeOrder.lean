@@ -48,8 +48,8 @@ theorem second_vertex {d x y r s h β B I J K : ℝ} (d0 : 0 < d) (x0 : 0 < x) (
   have p : 0 < K - β * I := by
     refine pos_of_mul_pos_right (a := x) ?_ x0.le
     have e : x * (K - β * I) = K * (1 - y * B) + -β * (1 - y * J) := by linear_combination K * g1 - β * k1
-    have c1 : y * B < 1 := by nlinarith
-    have c2 : y * J < 1 := by nlinarith
+    have c1 : y * B < 1 := by nlinarith only [y0, y1, b1]
+    have c2 : y * J < 1 := by nlinarith only [y0, y1, hJ]
     rw [e]; exact add_pos (mul_pos (J0.trans_le o) (sub_pos.2 c1)) (mul_pos (neg_pos.2 b0) (sub_pos.2 c2))
   have e : (1 - I) * (y - h) = (K - β * I) * (r * y - d * h) := by linear_combination h * (k1 - I * g1) - y * (k2 - I * g2)
   exact sub_pos.1 (pos_of_mul_pos_right (e ▸ mul_pos p (sub_pos.2 m)) (sub_pos.2 hI).le)
@@ -76,7 +76,7 @@ theorem products_order {d x y p e z r s h β B I J K v w : ℝ} (g1 : x + y * B 
   have T := deficits_third (S := d + x) (E := p + e - (d + x)) (D := r + s - (d + x)) (y := y) (z := z) (h := h) hS (by linarith) (by linarith) (by
     have e : (y - z) * (r + s - (d + x)) - (y - h) * (p + e - (d + x)) = (K - I) * (d * (e * h - z * s) - x * (p * h - z * r) + y * (p * s - e * r)) := by
       linear_combination (y * (p + e) - (d + x) * z) * k2 - (h * (p + e) - (r + s) * z) * k1 + (h * (d + x) - (r + s) * y) * k3
-    linarith [mul_nonneg (sub_nonneg.2 o') det.le]) (by linarith)
+    linarith only [e, mul_nonneg (sub_nonneg.2 o') det.le]) (by linarith)
   have e : (1 - z) * (d + x) - (1 - y) * (d + x + (p + e - (d + x))) = (v - w) * (x * p - d * e) := by linear_combination (p + e) * r1 - (d + x) * r2
   exact sub_pos.1 (pos_of_mul_pos_left (e ▸ sub_pos.2 T) (sub_pos.2 m').le)
 
@@ -94,7 +94,8 @@ include hij hjk hik
 /-- A diagonal product is smaller than the other one. -/
 theorem minor (H : Solid x q t f g) : q i i * q j j < q i j * q j i := by
   have N := H.nums
-  have := products_lt (N.height' hij hjk hik) (N.height' hij.symm hik hjk) (N.pos j j) (N.pos i i) (a := q j j) (b := q i j) (c := q j i) (d := q i i) (by linarith [N.pierce' hij.symm hik hjk]) (by linarith [N.pierce' hij hjk hik])
+  have := products_lt (N.height' hij hjk hik) (N.height' hij.symm hik hjk) (N.pos j j) (N.pos i i) (a := q j j) (b := q i j) (c := q j i)
+    (d := q i i) (by linarith only [N.pierce' hij.symm hik hjk]) (by linarith [N.pierce' hij hjk hik])
   linarith
 
 /-- **The order of the heights**, if the altitude in the face with the edges `i` and `j` is the exception. -/
@@ -115,17 +116,20 @@ theorem order_of_exception (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal
     by_contra! c
     linarith [mul_nonneg wj.le c]
   have b1 := (N.not_both hij.symm hik hjk (B i j hij)).resolve_left b0.not_gt
-  have g1 : q i j + q i k * prod x g j k + q i i * prod x g j i = 1 := by linarith [N.row hij.symm hik hjk]
+  have g1 : q i j + q i k * prod x g j k + q i i * prod x g j i = 1 := by linarith only [N.row hij.symm hik hjk]
   have g2 : q k j + q k k * prod x g j k + q k i * prod x g j i = 1 := by linarith [N.row' hij.symm hik hjk]
   obtain ⟨k1, l1⟩ := top_values hij hjk hik H hh n
   obtain ⟨k3, l3⟩ := top_values hij.symm hik hjk H hh n
   obtain ⟨k2, l2⟩ := top_values hik.symm hij hjk.symm H hh n
   have m := minor hik hjk.symm hij H
-  obtain ⟨J0, yh⟩ := second_vertex (N.pos i i) (N.pos i j) (N.pos i k) (B i k hik) g1 g2 k1 (by linarith) (by linarith) b0 (N.below j k hjk) l3 l2 l1 o.le a
+  obtain ⟨J0, yh⟩ := second_vertex (N.pos i i) (N.pos i j) (N.pos i k) (B i k hik) g1 g2 k1 (by linarith only [k2])
+    (by linarith) b0 (N.below j k hjk) l3 l2 l1 o.le a
   refine ⟨J0, o, ?_⟩
   by_contra! c
   have s1 := N.one hik.symm hij hjk.symm hs
-  have b := products_order g1 g2 k1 (by linarith) (by linarith) (N.row hik.symm hij hjk.symm) (N.row' hik.symm hij hjk.symm) (by linarith) (minor hij hjk hik H) (order_det hij hjk hik H B hN hh) (b0.trans b1) (N.below j k hjk) l3 l1 o.le c
+  have b := products_order g1 g2 k1 (by linarith only [k2]) (by linarith only [k3]) (N.row hik.symm hij hjk.symm)
+    (N.row' hik.symm hij hjk.symm) (by linarith) (minor hij hjk hik H) (order_det hij hjk hik H B hN hh) (b0.trans b1)
+    (N.below j k hjk) l3 l1 o.le c
     (add_pos (N.pos i i) (N.pos i j)) (by linarith) (by linarith)
   refine close_limit hik.symm hij hjk.symm H hh n hN B hperp hW b.le c ?_
   -- the vertex `x (3 + k)`

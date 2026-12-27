@@ -36,7 +36,7 @@ theorem price {p q α h t β : ℝ} (hp : 0 < p) (hq : 0 < q) (h1 : 2 * p + q �
     (p ^ 2 + (1 - p) ^ 2) * t < 2 * q * (1 - p - p ^ 2) - (1 - 2 * p) := by
   have b0 : 0 < 1 - q + β := by linarith
   have p2 : 0 < 1 - 2 * p := by linarith
-  have p3 : 0 < 1 - 2 * p ^ 2 := by nlinarith
+  have p3 : 0 < 1 - 2 * p ^ 2 := by nlinarith only [hp, hq, h1]
   have C0 : 0 ≤ p ^ 2 + (1 - p) ^ 2 := by positivity
   -- the lower bound of the left side
   have k1 : (1 + α - h) * (p ^ 2 + (1 - p) ^ 2 + (1 - 2 * p ^ 2) * α + (p ^ 2 + (1 - p) ^ 2) * h) ≤ p ^ 2 + (1 - p + α) ^ 2 + α ^ 2 := by
@@ -63,7 +63,7 @@ theorem F_le_p {p q : ℝ} (hp : 0 < p) (h1 : 2 * p < 1) (h2 : 2 * q + p ≤ 1) 
 theorem F_le_q {p q : ℝ} (hp : 0 < p) (hq : 0 < q) (h1 : 2 * p + q ≤ 1) (h3 : 3 * q ≤ 1) : 2 * q * (1 - p - p ^ 2) - (1 - 2 * p) ≤ q ^ 3 := by
   have a : 0 ≤ q * ((1 - 3 * q) * (1 - q)) := mul_nonneg hq.le (mul_nonneg (by linarith) (by linarith))
   have b : 0 ≤ 1 - q * (1 + (1 - q) / 2 + p) := by nlinarith
-  linarith [mul_nonneg (by linarith : 0 ≤ 1 - q - 2 * p) b]
+  linarith only [a, mul_nonneg (by linarith only [h1] : 0 ≤ 1 - q - 2 * p) b]
 
 /-- The lower bound for `t` from the face at the end of the first edge. -/
 theorem lower {q s t e m n : ℝ} (hq : 0 < q) (hs : 0 < s) (h1 : 2 * s + q ≤ 1) (hn : 0 < n) (ht : 0 ≤ t) (htq : t ≤ q) (he : 0 ≤ e)
@@ -90,7 +90,7 @@ theorem lower {q s t e m n : ℝ} (hq : 0 < q) (hs : 0 < s) (h1 : 2 * s + q ≤ 
 /-- The first case. -/
 theorem case1 {p q t : ℝ} (hp : 0 < p) (hq : 0 < q) (h1 : 2 * p + q ≤ 1) (h2 : 2 * q + p ≤ 1) (hl : 2 * q ^ 3 < t * (1 + q ^ 2))
     (hF : (p ^ 2 + (1 - p) ^ 2) * t < 2 * q * (1 - p - p ^ 2) - (1 - 2 * p)) : False := by
-  have C0 : 0 < p ^ 2 + (1 - p) ^ 2 := by nlinarith [sq_nonneg (2 * p - 1)]
+  have C0 : 0 < p ^ 2 + (1 - p) ^ 2 := by linarith only [hp, hq, h1, sq_nonneg (2 * p - 1)]
   have G0 : 0 < 1 + q ^ 2 := by positivity
   have k1 := mul_lt_mul_of_pos_left hl C0
   have k2 := mul_lt_mul_of_pos_right hF G0
@@ -121,7 +121,7 @@ theorem case2 {p q s t β : ℝ} (hp : 0 < p) (hs : 0 < s) (h1 : 2 * q + p ≤ 1
   have b3 := mul_le_mul b1 b2 (mul_nonneg hs.le (by linarith)) (by norm_num)
   have b4 := mul_le_mul_of_nonneg_left b3 (by positivity : 0 ≤ 4 * (p ^ 2 * s ^ 2))
   have : 0 < p ^ 2 * s ^ 2 := by positivity
-  linarith
+  linarith only [a3, b4, this]
 
 /-- The third inequality of the test. -/
 theorem test_three {q β : ℝ} (q0 : 0 < q) (hq : q ≤ 11 / 39) (hβ : β ≤ q) (rb : q * (1 - 2 * q) ≤ β) :
@@ -129,7 +129,7 @@ theorem test_three {q β : ℝ} (q0 : 0 < q) (hq : q ≤ 11 / 39) (hβ : β ≤ 
   obtain ⟨z, hz⟩ : ∃ z, z = q - β := ⟨_, rfl⟩
   have z0 : 0 ≤ z := by linarith
   have z1 : z ≤ 4 / 25 := by linarith [mul_nonneg q0.le (sub_nonneg.2 hq)]
-  obtain rfl : β = q - z := by linarith
+  obtain rfl : β = q - z := by linarith only [hz]
   linarith [mul_nonneg (sub_nonneg.2 hq) (sub_nonneg.2 z1), sq_nonneg z]
 
 /-- The estimate that needs `p ≤ .22`. -/
@@ -144,10 +144,10 @@ theorem test_small {p q K : ℝ} (hpq : p ≤ q) (q0 : 0 < q) (hq : q ≤ 11 / 3
     have a2 := mul_nonneg (mul_nonneg (sub_nonneg.2 hpq) qq) q1.le
     have b0 := mul_nonneg (sub_nonneg.2 h) (by linarith : 0 ≤ 39 / 50 - q)
     have b1 := mul_nonneg (sub_nonneg.2 h) qq
-    have b2 : 27 / 100 ≤ 3 / 5 - q - 14 / 5 * (q * q) * (1 - q) := by linarith
-    have b3 := mul_le_mul b2 (by linarith : 39 / 50 ≤ 1 - q) (by norm_num) (by linarith)
-    have b4 := mul_nonneg (sub_nonneg.2 h) (by linarith : 0 ≤ 11 / 50 + q)
-    linarith
+    have b2 : 27 / 100 ≤ 3 / 5 - q - 14 / 5 * (q * q) * (1 - q) := by linarith only [q0, h, b0, b1]
+    have b3 := mul_le_mul b2 (by linarith only [h] : 39 / 50 ≤ 1 - q) (by norm_num) (by linarith only [q0, h, b0, b1])
+    have b4 := mul_nonneg (sub_nonneg.2 h) (by linarith only [q0, h] : 0 ≤ 11 / 50 + q)
+    linarith only [q0, h, a1, a2, b3, b4]
   · have a1 := mul_nonneg (sub_nonneg.2 hp') (by linarith : 0 ≤ 1 + q)
     have a2 := mul_nonneg (mul_nonneg (sub_nonneg.2 hp') qq) q1.le
     linarith [sq_nonneg (q - 11 / 50), mul_nonneg (sq_nonneg (q - 11 / 50)) q1.le]
@@ -156,15 +156,16 @@ theorem test_small {p q K : ℝ} (hpq : p ≤ q) (q0 : 0 < q) (hq : q ≤ 11 / 3
 theorem test_left {p q α β m : ℝ} (hp : 0 < p) (hpq : p ≤ q) (hp' : p ≤ 11 / 50) (ha : 0 < α) (rα : q * (1 - 2 * p) ≤ α * (1 - q)) (m0 : 0 < m) (B : β * (3 / 5 - q) ≤ q * m) :
     (3 / 5 - q) * ((1 - p + α - 3 / 5 * p) * β + m * α) ≤ m * α * (69 / 40 - q) := by
   have a1 : (1 - q) * (1 - 8 / 5 * p) ≤ (1 - 2 * p) * (9 / 8 - q) := by
-    linarith [mul_nonneg hp.le (sub_nonneg.2 hpq), mul_nonneg hp.le (sub_nonneg.2 hp'), mul_nonneg (sub_nonneg.2 hp') (by linarith : 0 ≤ 39 / 50 - p)]
+    linarith [mul_nonneg hp.le (sub_nonneg.2 hpq), mul_nonneg hp.le (sub_nonneg.2 hp'), mul_nonneg (sub_nonneg.2 hp')
+      (by linarith only [hp, hp'] : 0 ≤ 39 / 50 - p)]
   have a2 : q * (1 - 8 / 5 * p) ≤ α * (9 / 8 - q) := by
-    refine le_of_mul_le_mul_right ?_ (by linarith : 0 < 1 - 2 * p)
-    have b1 := mul_le_mul_of_nonneg_right rα (by linarith : 0 ≤ 1 - 8 / 5 * p)
+    refine le_of_mul_le_mul_right ?_ (by linarith only [hp, hp'] : 0 < 1 - 2 * p)
+    have b1 := mul_le_mul_of_nonneg_right rα (by linarith only [hp, hp'] : 0 ≤ 1 - 8 / 5 * p)
     have b2 := mul_le_mul_of_nonneg_left a1 ha.le
-    linarith
-  have a3 := mul_le_mul_of_nonneg_right B (by linarith : 0 ≤ 1 - p + α - 3 / 5 * p)
+    linarith only [b1, b2]
+  have a3 := mul_le_mul_of_nonneg_right B (by linarith only [hp, hp', ha] : 0 ≤ 1 - p + α - 3 / 5 * p)
   have a4 := mul_le_mul_of_nonneg_left a2 m0.le
-  linarith
+  linarith only [a3, a4]
 
 /-- The right side of the last inequality. Here `D` is a determinant, and `J` is the other term. -/
 theorem test_right {p q β m D J : ℝ} (hp : 0 < p) (q0 : 0 < q) (q6 : 0 < 3 / 5 - q) (m0 : 0 < m) (hb : 0 < β) (A : J ≤ p * (2 / 5 + 4 / 5 * q)) (B : β * (3 / 5 - q) ≤ q * m) (C : 1 - 4 * (p * q) ≤ D) :
@@ -184,7 +185,7 @@ theorem test_both {q α m K Q X Y L : ℝ} (q6 : 0 < 3 / 5 - q) (ha : 0 < α) (m
   have s2 := mul_le_mul_of_nonneg_left E (mul_nonneg hK ma.le)
   have s3 := mul_lt_mul_of_pos_left F ma
   have s5 := mul_le_mul_of_nonneg_left hY (by positivity : 0 ≤ 2 / 5 * α)
-  linarith
+  linarith only [s1, s2, s3, s5]
 
 /-- The test with `r = 3 / 5` succeeds if the smallest number `p` is at most `.22`. -/
 theorem test {p q α β K : ℝ} (hp : 0 < p) (hpq : p ≤ q) (hq : q ≤ 11 / 39) (hp' : p ≤ 11 / 50) (hqp : q * (1 - p) ≤ p) (ha : 0 < α) (hα : α ≤ p) (rα : q * (1 - 2 * p) ≤ α * (1 - q))
@@ -198,18 +199,20 @@ theorem test {p q α β K : ℝ} (hp : 0 < p) (hpq : p ≤ q) (hq : q ≤ 11 / 3
   have q2 : 0 < 1 - 2 * q := by linarith
   have rb : q * (1 - 2 * q) ≤ β := by
     refine le_of_mul_le_mul_right ?_ p2
-    linarith [mul_le_mul_of_nonneg_right hqp q2.le]
+    linarith only [rβ, mul_le_mul_of_nonneg_right hqp q2.le]
   have m0 : 0 < 3 / 5 * (1 - q + β) - q := by linarith
   have B : β * (3 / 5 - q) ≤ q * (3 / 5 * (1 - q + β) - q) := by
-    linarith [mul_nonneg (sub_nonneg.2 hβ) (by linarith : 0 ≤ 3 / 5 - 8 / 5 * q)]
+    linarith [mul_nonneg (sub_nonneg.2 hβ) (by linarith only [hp, hq, hp'] : 0 ≤ 3 / 5 - 8 / 5 * q)]
   have A : α * (1 - q + β + 3 / 5 * q) - β * (p + 3 / 5 * (1 - p + α)) ≤ p * (2 / 5 + 4 / 5 * q) := by
-    have a1 := mul_nonneg (sub_nonneg.2 hα) (by linarith : 0 ≤ 1 - 2 / 5 * q + 2 / 5 * β)
-    linarith [mul_pos hp hb]
-  have C : 1 - 4 * (p * q) ≤ (1 - p + α) * (1 - q + β) - p * q := by linarith [mul_pos ha hb]
+    have a1 := mul_nonneg (sub_nonneg.2 hα) (by linarith only [hp, hq, hp', hb] : 0 ≤ 1 - 2 / 5 * q + 2 / 5 * β)
+    linarith only [rβ, a1, mul_pos hp hb]
+  have C : 1 - 4 * (p * q) ≤ (1 - p + α) * (1 - q + β) - p * q := by linarith only [rα, rβ, mul_pos ha hb]
   have E : (1 - q + β + 3 / 5 * q) * (69 / 40 - q) ≤ 173 / 100 := by
-    have := mul_nonneg (sub_nonneg.2 hβ) (by linarith : 0 ≤ 69 / 40 - q)
-    linarith [sq_nonneg (q - 7 / 240)]
-  exact ⟨by linarith, by linarith, test_three q0 hq hβ rb, test_both q6 ha m0 hK (by linarith) E (test_small hpq q0 hq hp' rK) (test_left hp hpq hp' ha rα m0 B) (test_right hp q0 q6 m0 hb A B C)⟩
+    have := mul_nonneg (sub_nonneg.2 hβ) (by linarith only [hp, hq, hp'] : 0 ≤ 69 / 40 - q)
+    linarith only [hp, hp', hβ, B, sq_nonneg (q - 7 / 240)]
+  exact ⟨by linarith only [hp, hp'], by linarith only [hp, hq, hp'], test_three q0 hq hβ rb,
+    test_both q6 ha m0 hK (by linarith only [hp, hq, hp', hb]) E (test_small hpq q0 hq hp' rK) (test_left hp hpq hp' ha rα m0 B)
+    (test_right hp q0 q6 m0 hb A B C)⟩
 
 variable {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t f g : Fin 3 → ℝ³}
 
@@ -456,14 +459,14 @@ theorem two_aux (H : Solid x q t f g) (P : Pos x g) (hD : 0 < det3 (x 0 - x 6) (
   have uu : 0 < ⟪U, U⟫ := by
     refine real_inner_self_pos.2 fun k => ?_
     have : ⟪t 1, U⟫ = -a := by rw [hU, inner_comb, H.nt1, e3, e4]; ring
-    rw [k, inner_zero_right] at this; linarith
+    rw [k, inner_zero_right] at this; linarith only [a0, this]
   obtain ⟨m1, m2, m3, m4, -⟩ := H.sides hD U V
   have f0 : ⟪f 0, U⟫ < 0 ∨ ⟪f 0, U⟫ = 0 ∧ ⟪f 0, V⟫ < 0 := by
     have k : ⟪f 0, U⟫ ≤ 0 := by
       refine nonpos_of_mul_nonpos_right (a := q 0 0) ?_ p00
-      rw [hU, inner_comb, H.nf0, h1']; linarith [congrArg (· * (1 - a - b)) d0]
+      rw [hU, inner_comb, H.nf0, h1']; linarith only [hs, congrArg (· * (1 - a - b)) d0]
     refine k.lt_or_eq.imp id fun k => ⟨k, ?_⟩
-    rw [hV, inner_comb, H.nf0, h1']; linarith
+    rw [hV, inner_comb, H.nf0, h1']; linarith only [c0]
   have f1 : ⟪f 1, U⟫ = 0 := by
     refine (mul_eq_zero.1 (?_ : q 1 1 * ⟪f 1, U⟫ = 0)).resolve_left p11.ne'
     rw [hU, inner_comb, H.nf1, h2']; linear_combination a * d1 - ha
@@ -477,7 +480,7 @@ theorem two_aux (H : Solid x q t f g) (P : Pos x g) (hD : 0 < det3 (x 0 - x 6) (
   · rw [hU, inner_comb, H.ng1]; linarith [mul_pos s0 P.b10, mul_pos b0 P.b12]
   · rw [hU, inner_comb, H.ng2]; linarith [mul_pos s0 P.b20, mul_pos a0 P.b21]
   · rw [hV, inner_comb, H.nf1, h2']; linarith
-  · rw [hU, inner_comb, H.nt1, e3, e4]; linarith
+  · rw [hU, inner_comb, H.nt1, e3, e4]; linarith only [a0]
   · -- the diagonal from `x 0` to `x 3` is in front of the diagonal from `x 1` to `x 2`
     intro k1 k2 k3 k4
     have e : ⟪U, U⟫ = (1 - a - b) * ⟪x 0 - x 6, U⟫ + a * ⟪x 1 - x 6, U⟫ + b * ⟪x 2 - x 6, U⟫ := by
@@ -485,10 +488,10 @@ theorem two_aux (H : Solid x q t f g) (P : Pos x g) (hD : 0 < det3 (x 0 - x 6) (
     have c3 : ⟪x 3 - x 6, U⟫ = q 0 0 * ⟪x 0 - x 6, U⟫ + q 0 1 * ⟪x 1 - x 6, U⟫ + q 0 2 * ⟪x 2 - x 6, U⟫ := by rw [H.a0, comb']
     have g1 : 0 < q 0 1 - (q 0 0 + q 0 1 + q 0 2 - 1) * a := by
       refine (mul_pos_iff_of_pos_left R1).1 ?_
-      linarith [congrArg (· * (q 0 0 + q 0 1 + q 0 2 - 1)) ha]
+      linarith only [x01, congrArg (· * (q 0 0 + q 0 1 + q 0 2 - 1)) ha]
     have g2 : 0 < q 0 2 - (q 0 0 + q 0 1 + q 0 2 - 1) * b := by
       refine (mul_pos_iff_of_pos_left R2).1 ?_
-      linarith [congrArg (· * (q 0 0 + q 0 1 + q 0 2 - 1)) hb]
+      linarith only [x02, congrArg (· * (q 0 0 + q 0 1 + q 0 2 - 1)) hb]
     have r := mul_pos R0 uu
     rw [e] at r
     generalize ⟪x 0 - x 6, U⟫ = I at *
@@ -663,13 +666,14 @@ theorem nums (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finse
   have g0 := inner_gv H.toCap hp e00 e01 e02 e10 e11 e12 r0 r1
   have g1 : ⟪x 4 - x 3, x 4 - x 2⟫ = W * R₁ ^ 2 * R₀ * gv c₁ c₀ d₁₀ d₁₂ d₀₁ d₀₂ := by
     have hp' : Perp (edges (x ∘ ![1, 0, 2, 4, 3, 5, 6])) W W W := ⟨hp.h1, hp.h0, hp.h2, (real_inner_comm _ _).trans hp.h01, hp.h12, hp.h02⟩
-    exact inner_gv H.swap.toCap hp' e11 e10 e12 e01 e00 e02 (by linarith) (by linarith)
+    exact inner_gv H.swap.toCap hp' e11 e10 e12 e01 e00 e02 (by linarith only [hR1, e11, e10, e12])
+      (by linarith only [hR0, e00, e01, e02])
   have pg : 0 < W * R₁ ^ 2 * R₀ := by positivity
   have ne : x 3 ≠ x 4 := H.injective.ne (by decide)
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [hc0]; exact div_pos p00 R0
   · rw [h01]; exact div_pos (sub_pos.2 (H.lt_one' P)) R0
-  · rw [h01, hc0]; exact div_le_div_of_nonneg_right (by linarith [H.coordinates P hN]) R0.le
+  · rw [h01, hc0]; exact div_le_div_of_nonneg_right (by linarith only [H.coordinates P hN]) R0.le
   · rw [h02]; exact div_pos (sub_pos.2 (H.lt_one P)) R0
   · have k := two H P hN (a := c₁) (b := c₂) (by rw [← hR1, e11]; ring) (by rw [← hR2, e22]; ring)
     have i00 : ⟪x 0 - x 6, x 0 - x 6⟫ = W := hp.h0
@@ -678,8 +682,8 @@ theorem nums (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finse
     have i02 : ⟪x 0 - x 6, x 2 - x 6⟫ = 0 := hp.h02
     have i12 : ⟪x 1 - x 6, x 2 - x 6⟫ = 0 := hp.h12
     rw [inner_comb, inner_comb, real_inner_comm (x 0 - x 6) (x 1 - x 6), i00, i11, i01, i02, i12] at k
-    have : 0 ≤ W * (1 - 2 * c₁ - c₂) := by linarith
-    linarith [nonneg_of_mul_nonneg_right this hW]
+    have : 0 ≤ W * (1 - 2 * c₁ - c₂) := by linarith only [k]
+    linarith only [nonneg_of_mul_nonneg_right this hW]
   · intro k
     have s : 0 < ⟪x 3 - x 4, x 3 - x 2⟫ + ⟪x 4 - x 3, x 4 - x 2⟫ := by
       have : ⟪x 3 - x 4, x 3 - x 2⟫ + ⟪x 4 - x 3, x 4 - x 2⟫ = ⟪x 3 - x 4, x 3 - x 4⟫ := by
@@ -687,16 +691,16 @@ theorem nums (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finse
       rw [this]; exact real_inner_self_pos.2 (sub_ne_zero.2 ne)
     rw [g0, g1] at s
     have : W * R₀ ^ 2 * R₁ * gv c₀ c₁ d₀₁ d₀₂ d₁₀ d₁₂ ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) k
-    exact (mul_pos_iff_of_pos_left pg).1 (by linarith)
+    exact (mul_pos_iff_of_pos_left pg).1 (by linarith only [s, this])
   · intro k
     have k1 : 0 < ⟪x 4 - x 3, x 4 - x 2⟫ := by rw [g1]; exact mul_pos pg k
     have ea : ∀ a b, ⟪x a - x b, x 4 - x 2⟫ = ⟪x a - x 6, x 4 - x 2⟫ - ⟪x b - x 6, x 4 - x 2⟫ := fun a b => by rw [← inner_sub_left, sub_sub_sub_cancel_right]
     have v : ∀ i, ⟪x i - x 6, x 4 - x 2⟫ = ip W W W (cs q i - cs q 6) (cs q 4 - cs q 2) := fun i => by rw [diff H.toCap, diff H.toCap 4 2, comb_sub, comb_sub, hp.inner]
     have k0 : 0 < ⟪x 0 - x 6, x 4 - x 2⟫ := by
       rw [v]; simp only [ip, cs0, cs2, cs4, cs6, Pi.sub_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-      linarith [mul_pos hW p10]
+      linarith only [mul_pos hW p10]
     rw [ea] at k1
-    have k2 := H.doubled P hN hm k0 (by linarith)
+    have k2 := H.doubled P hN hm k0 (by linarith only [k1])
     have f01 : q 0 1 = R₀ * (1 - c₀ + d₀₂) := by linear_combination e01 - r0
     have f02 : q 0 2 = R₀ * (1 - c₀ + d₀₁) := by linear_combination e02 - r0
     have f10 : q 1 0 = R₁ * (1 - c₁ + d₁₂) := by linear_combination e10 - r1
@@ -705,8 +709,8 @@ theorem nums (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finse
     have k3 : 0 ≤ W * R₀ * R₁ * (d₀₁ * c₁ + d₁₂ * (1 - c₀ + d₀₁) - c₀ * (1 - c₁ + d₁₂)) := by
       rw [e00, f02, f10, e11, e12] at k2
       have : W * (R₁ * c₁) * (R₀ * d₀₁) = W * (R₁ * c₁) * (1 - q 0 1) := by rw [e01]; ring
-      linarith
-    linarith [nonneg_of_mul_nonneg_right k3 (by positivity)]
+      linarith only [k2, this]
+    linarith only [nonneg_of_mul_nonneg_right k3 (by positivity)]
   · have h1 := (same H.g0 (i := 0) (j := 4) (by decide) (by decide)).trans H.ng0
     have h2 := (same H.g0 (i := 0) (j := 5) (by decide) (by decide)).trans H.ng0
     rw [H.a1, TipPiercing.comb, H.ng0] at h1
@@ -784,10 +788,10 @@ theorem to_six {W R₀ R₁ p q α' α β y₀₀ y₀₁ y₀₂ y₁₀ y₁�
   obtain ⟨h1, h2, h3, h4⟩ := h
   rw [e, e00, e01, e02, e10, e11, e12]
   refine ⟨?_, ?_, ?_, ?_⟩
-  · linarith [mul_lt_mul_of_pos_left h1 R0]
-  · linarith [mul_lt_mul_of_pos_left h2 R1]
-  · linarith [mul_lt_mul_of_pos_left h3 (mul_pos hW (mul_pos R1 R1))]
-  · linarith [mul_lt_mul_of_pos_left h4 (mul_pos hW (mul_pos (mul_pos R0 R0) (mul_pos R1 R1)))]
+  · linarith only [mul_lt_mul_of_pos_left h1 R0]
+  · linarith only [mul_lt_mul_of_pos_left h2 R1]
+  · linarith only [mul_lt_mul_of_pos_left h3 (mul_pos hW (mul_pos R1 R1))]
+  · linarith only [mul_lt_mul_of_pos_left h4 (mul_pos hW (mul_pos (mul_pos R0 R0) (mul_pos R1 R1)))]
 
 theorem _root_.MinimalityExtra.piercingNumbersOfRightAngledSolidThatIsNotLocallyRupert : PiercingNumbersOfRightAngledSolidThatIsNotLocallyRupert := by
   intro x q R c L h hq hR hc hp hperp hL hN

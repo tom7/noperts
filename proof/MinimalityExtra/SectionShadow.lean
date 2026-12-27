@@ -196,7 +196,7 @@ theorem adjoint_longer {L : ℝ³ →ₗ[ℝ] ℝ³} {v : ℝ³} (h : ‖v‖ < 
   have h2 := norm_nonneg v
   have h3 := norm_nonneg (LinearMap.adjoint L (L v))
   by_contra hc
-  nlinarith [not_lt.mp hc]
+  nlinarith only [h, h1, h2, hc]
 
 end SectionShadow
 
@@ -225,7 +225,7 @@ theorem affineSelfMapIsRupert : AffineSelfMapIsRupert := by
     rw [hAi, real_inner_self_eq_norm_sq] at hle
     have h3 := norm_nonneg (L v)
     by_contra hc
-    nlinarith [not_lt.mp hc, sq_nonneg ‖L v‖]
+    nlinarith only [h2, hle, h3, hc, sq_nonneg ‖L v‖]
   have hs1 : 1 < √μ := by rw [Real.lt_sqrt zero_le_one]; simpa using hμ1
   have hs0 : 0 < √μ := by linarith
   have hsq : √μ * √μ = μ := Real.mul_self_sqrt (by linarith)
@@ -363,7 +363,7 @@ theorem solidNearBoxIsRupert : SolidNearBoxIsRupert := by
     rcases (Real.sqrt_nonneg (a ^ 2 + b ^ 2)).eq_or_lt with h | h
     · have : a = 0 := by
         have h' : d = 0 := h.symm
-        rw [h'] at hdd; nlinarith [sq_nonneg a, sq_nonneg b]
+        rw [h'] at hdd; nlinarith only [hd, hdd, hr, h, sq_nonneg b]
       change 0 = d at h
       linarith
     · exact h
@@ -568,7 +568,7 @@ theorem inwardAffineFieldIsLocallyRupert : InwardAffineFieldIsLocallyRupert := b
     have h2 := hM w hw
     have h3 : 0 < ‖w‖ ^ 2 := by have := norm_pos_iff.mpr hw0; positivity
     by_contra hc
-    nlinarith [not_le.mp hc]
+    nlinarith only [hle, h2, h3, hc]
   let N : ℝ³ →ₗ[ℝ] ℝ³ := M - (μ / 2) • LinearMap.id
   have hN : ∀ x, N x = M x - (μ / 2) • x := fun x => rfl
   rw [hAi] at h0 h1 h01
@@ -592,7 +592,7 @@ theorem inwardAffineFieldIsLocallyRupert : InwardAffineFieldIsLocallyRupert := b
   have h4 : ⟪m, M x + v⟫ < 0 := by
     rw [inner_add_right, real_inner_smul_right] at h2
     by_contra hc
-    nlinarith [mul_nonneg ht.le (not_lt.mp hc)]
+    linarith only [h2, mul_nonneg ht.le (not_lt.mp hc)]
   have h5 : ⟪m, Minimality.cross w x⟫ = ⟪m, N x⟫ := by
     conv_lhs => rw [mem_plane hf hm]
     conv_rhs => rw [mem_plane hf hm]
@@ -600,6 +600,6 @@ theorem inwardAffineFieldIsLocallyRupert : InwardAffineFieldIsLocallyRupert := b
   change ⟪m, Minimality.cross w x + (v + (μ / 2) • z)⟫ < 0
   rw [inner_add_right, h5, hN, inner_sub_right, inner_add_right, real_inner_smul_right, real_inner_smul_right]
   rw [inner_add_right] at h4
-  nlinarith [mul_nonneg hμ0 (sub_pos.mpr h3).le]
+  linarith only [h4, mul_nonneg hμ0 (sub_pos.mpr h3).le]
 
 end MinimalityExtra

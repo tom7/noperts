@@ -103,7 +103,7 @@ theorem noBetween_of_fac {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n �
   have e1 := F.hN T (x i) (x p)
   have e2 := F.hN T (x q) (x p)
   rw [he, add_sub_cancel_left, real_inner_smul_right, ← e2, ← he] at e1
-  nlinarith
+  nlinarith only [ht0, ht1, fi, fp, fq, e1]
 
 /-! ### Rows under reversal of the cycle -/
 
@@ -237,7 +237,7 @@ theorem hidden_of_rim {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : Fin n → ℝ³
         by_contra hc
         apply hmin
         refine ⟨by omega, ?_⟩
-        rw [show s - 1 + 1 = s by omega]; linarith
+        rw [show s - 1 + 1 = s by omega]; linarith only [hc]
       exact lt_of_le_of_ne hge (gne s (by omega) (by omega)).symm
   have hrs := hrim m (s : ZMod k) (hm _) (hm _)
   have e1 : ((s : ℕ) : ZMod k) + 1 = ((s + 1 : ℕ) : ZMod k) := by push_cast; ring
@@ -249,7 +249,7 @@ theorem hidden_of_rim {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : Fin n → ℝ³
     x (lab ((s + 1 : ℕ) : ZMod k)), mem_image_of_mem x (mem_univ _), ?_, gs, hrs, h3⟩
   rw [det3_fan _ _ _ (x m)]
   have : 0 < det3 (x (lab (s : ZMod k)) - x (lab 0)) (x m - x (lab 0)) w := gs
-  linarith
+  linarith only [gs, hrs, h3]
 
 /-! ### The core: a strict rim with strict rows gives a free view nearby -/
 
@@ -316,7 +316,7 @@ theorem split_core {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : Fin n → ℝ³) (
     have h2 : (⟪x (lab c) - x (lab a), w⟫ / ⟪d, w⟫ - κ) * ⟪d, d⟫ = 0 := by rw [sub_mul]; exact h
     have h3 := (mul_eq_zero.1 h2).resolve_right hdd.ne'
     rw [sub_eq_zero, div_eq_iff hD] at h3
-    linarith
+    linarith only [h3]
   have hhid : HiddenInTriangles x w lab := by
     refine hidden_of_rim hk x hx hseg w lab hinj hR fun m hm j hj hcr => ?_
     rw [det3_eq_inner_cross]
@@ -365,8 +365,8 @@ theorem rim_of_fac {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.Inject
     have na := D.nA i q
     have nb := D.nB i q
     rcases D.strict i q h0 h1 with h | h
-    · nlinarith [mul_nonneg (neg_nonneg.2 nb) hA.le, mul_pos_of_neg_of_neg h hB]
-    · nlinarith [mul_nonneg_of_nonpos_of_nonpos na hB.le, mul_pos (neg_pos.2 h) hA]
+    · linarith only [mul_nonneg (neg_nonneg.2 nb) hA.le, mul_pos_of_neg_of_neg h hB]
+    · linarith only [mul_nonneg_of_nonpos_of_nonpos na hB.le, mul_pos (neg_pos.2 h) hA]
   rcases h21b_sign_agree hk hx hc D μ hμ0 hd with hp | hn
   · left
     intro q i h0 h1

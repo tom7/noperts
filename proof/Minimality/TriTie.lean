@@ -119,8 +119,8 @@ theorem triShadow_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
       · exact absurd c.1 (hcam _ _ l h2).ne
       · exact l
       · exact absurd c.1 (hcam _ _ l h1).ne'
-    · have := hcbm 0 (m + n + 1 - wj) (by omega) (by omega); rw [hcb0] at this; linarith [c.2.1]
-    · have := hcbm 0 (m + n + 1 - wi) (by omega) (by omega); rw [hcb0] at this; linarith [c.2.1]
+    · have := hcbm 0 (m + n + 1 - wj) (by omega) (by omega); rw [hcb0] at this; linarith only [h1, h2, this, c.2.1]
+    · have := hcbm 0 (m + n + 1 - wi) (by omega) (by omega); rw [hcb0] at this; linarith only [h1, h2, this, c.2.1]
     · rcases lt_trichotomy (m + n + 1 - wi) (m + n + 1 - wj) with l | l | l
       · exact absurd c.2.1 (hcbm _ _ l (by omega)).ne
       · omega
@@ -266,7 +266,7 @@ theorem triShadow_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     by_contra hcon
     push Not at hcon
     rw [le_min_iff] at hcon
-    nlinarith [mul_nonneg (sub_nonneg.mpr d1.le) (sub_nonneg.mpr (hcon.2)),
+    linarith only [hc, mul_nonneg (sub_nonneg.mpr d1.le) (sub_nonneg.mpr (hcon.2)),
       mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hcon.1) (sub_nonpos.mpr d2.le)]
   have hconvZ : ∀ l : ℕ, m + 2 ≤ l → l ≤ m + (n) → t * Z (l : ZMod (m + n + 1)) <
       max (t * Z ((l - 1 : ℕ) : ZMod (m + n + 1))) (t * Z ((l + 1 : ℕ) : ZMod (m + n + 1))) := by
@@ -288,7 +288,7 @@ theorem triShadow_core (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) {m n : ℕ}
     by_contra hcon
     push Not at hcon
     rw [max_le_iff] at hcon
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr e1.le) (sub_nonpos.mpr hcon.2),
+    linarith only [hc, mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr e1.le) (sub_nonpos.mpr hcon.2),
       mul_nonneg (sub_nonneg.mpr hcon.1) (sub_nonneg.mpr e2.le)]
   have hw : ∀ v : ℕ, ((m + n + 1 + v : ℕ) : ZMod (m + n + 1)) = (v : ZMod (m + n + 1)) := by
     intro v; rw [Nat.cast_add, ZMod.natCast_self, zero_add]
@@ -404,7 +404,7 @@ theorem ChainOK.conc {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca cz : 
   by_contra hcon
   push Not at hcon
   rw [le_min_iff] at hcon
-  nlinarith [mul_nonneg (sub_nonneg.mpr d1.le) (sub_nonneg.mpr (hcon.2)),
+  linarith only [hc, mul_nonneg (sub_nonneg.mpr d1.le) (sub_nonneg.mpr (hcon.2)),
     mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hcon.1) (sub_nonpos.mpr d2.le)]
 
 /-- If the far end is the face's strict top in `s z`, `s z` rises strictly

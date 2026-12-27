@@ -76,16 +76,16 @@ theorem isRupert_of_hull_rectangle (V : Finset ℝ³)
   set c : ℝ³ := ∑ v ∈ V, (1 / n) • v with hc
   set η : ℝ := min ((L - μ) / (2 * L)) ((H - w) / (2 * H)) with hη
   have hη0 : 0 < η := lt_min
-    (div_pos (by linarith) (by linarith)) (div_pos (by linarith) (by linarith))
+    (div_pos (by linarith only [hμL]) (by linarith)) (div_pos (by linarith) (by linarith))
   have hηL : η * (2 * L) ≤ L - μ := (le_div_iff₀ (by linarith)).1 (min_le_left _ _)
   have hηH : η * (2 * H) ≤ H - w := (le_div_iff₀ (by linarith)).1 (min_le_right _ _)
   have hη1 : η < 1 := by
     by_contra h
     push Not at h
-    nlinarith
+    nlinarith only [hμL, hμ, hη0, hηL, h]
   refine isRupert_of_box_frame V hsol e e' hee he'e' hee' (frameMat_mem_SO3 f g hff hgg hfg)
     a b μ w ((1 - η) * x + η * ⟪f, c⟫) ((1 - η) * y + η * ⟪g, c⟫) ((1 - η) * L) ((1 - η) * H)
-    (mul_pos (by linarith) hL) (mul_pos (by linarith) hH) (by nlinarith) (by nlinarith) hbox ?_
+    (mul_pos (by linarith) hL) (mul_pos (by linarith) hH) (by linarith only [hμL, hηL]) (by linarith only [hwH, hηH]) hbox ?_
   intro s t hs ht
   obtain ⟨P, ⟨ν, hν, hν1, hP⟩, h1, h2⟩ := hcorner s t hs ht
   refine ⟨fun v => (1 - η) * ν v + η * (1 / n), ?_, ?_, ?_⟩
@@ -131,7 +131,7 @@ theorem isRupert_of_perpendicular_shadow_chords (V : Finset ℝ³)
   have hD0 : 0 < D := pos_of_mul_pos_left hDH hH
   have hH0 : 0 < H := pos_of_mul_pos_right hDH hD
   have hlt : E / D < (H - W) / H := by
-    rw [div_lt_div_iff₀ hD0 hH0]; nlinarith
+    rw [div_lt_div_iff₀ hD0 hH0]; linarith only [h]
   obtain ⟨s, hs1, hs2⟩ := exists_between hlt
   have hs0 : 0 < s := lt_of_le_of_lt (div_nonneg hE hD) hs1
   have hsD : E < s * D := (div_lt_iff₀ hD0).1 hs1
@@ -142,7 +142,7 @@ theorem isRupert_of_perpendicular_shadow_chords (V : Finset ℝ³)
   have h1s : 0 ≤ 1 - s := by linarith
   refine isRupert_of_hull_rectangle V hsol e e' f g hee he'e' hee' hff hgg hfg a b E W
     ((1 - s) * ⟪f, y⟫ + s * ⟪f, p⟫) ((1 - s) * ⟪g, y⟫ + s * ⟪g, p⟫) (s * D) ((1 - s) * H)
-    hsD (by nlinarith) hbox ?_
+    hsD (by linarith only [hsH]) hbox ?_
   intro σ t hσ ht
   have hσ01 : 0 ≤ σ ∧ σ ≤ 1 := by rcases hσ with rfl | rfl <;> norm_num
   have ht01 : 0 ≤ t ∧ t ≤ 1 := by rcases ht with rfl | rfl <;> norm_num
@@ -272,7 +272,7 @@ theorem isRupert_of_perpendicular_chords_poly (V : Finset ℝ³)
     exact hW'
   have hH : 0 < ‖z - y‖ := by
     have h3 : 0 ≤ ‖e'‖⁻¹ * W := mul_nonneg (inv_nonneg.2 he'.le) hW0
-    exact pos_of_mul_pos_right (lt_of_le_of_lt h3 h2) (by linarith)
+    exact pos_of_mul_pos_right (lt_of_le_of_lt h3 h2) (by linarith only [hs1])
   have hunit : ∀ x : ℝ³, 0 < ‖x‖ → ⟪‖x‖⁻¹ • x, ‖x‖⁻¹ • x⟫ = 1 := by
     intro x hx
     rw [real_inner_smul_left, real_inner_smul_right, real_inner_self_eq_norm_sq]

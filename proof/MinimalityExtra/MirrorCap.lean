@@ -113,10 +113,10 @@ theorem finish {x z g k a b c d e f : ℝ} (hk : 0 < k) (hz : 0 < z) (hzx : z < 
   have h1 : 0 ≤ (1 - x) * (e + b) := mul_nonneg (by linarith) c3
   have h2 : f + d ≤ 0 := by
     by_contra! h
-    linarith [mul_pos (by linarith : 0 < x + z) h]
+    linarith [mul_pos (by linarith only [hz, hzx] : 0 < x + z) h]
   have h3 : 0 ≤ b + d := by
     by_contra! h
-    linarith [mul_neg_of_pos_of_neg (by linarith : 0 < x - z) h, mul_nonneg hx.le c9]
+    linarith [mul_neg_of_pos_of_neg (by linarith only [hzx] : 0 < x - z) h, mul_nonneg hx.le c9]
   rcases hg with rfl | ⟨hg, hs, hW, hV⟩
   · have d0 : d = 0 := by
       have h4 : 0 ≤ d := by
@@ -124,7 +124,7 @@ theorem finish {x z g k a b c d e f : ℝ} (hk : 0 < k) (hz : 0 < z) (hzx : z < 
         linarith [mul_neg_of_pos_of_neg hk h]
       linarith
     subst d0
-    obtain rfl : f = 0 := by linarith
+    obtain rfl : f = 0 := by linarith only [c2, h2]
     have hb : e + b = 0 := (mul_eq_zero.1 (by linarith : (1 - x) * (e + b) = 0)).resolve_left (by linarith)
     obtain rfl : e = 0 := by linarith
     obtain rfl : b = 0 := by linarith
@@ -146,17 +146,17 @@ theorem finish {x z g k a b c d e f : ℝ} (hk : 0 < k) (hz : 0 < z) (hzx : z < 
     have hb : 0 ≤ b := by linarith
     have ha : 0 ≤ a := by
       have q1 : 0 ≤ (g * z + k * (2 * x - 1)) * (z * b - (2 * x - 1) * d) :=
-        mul_nonneg hW (by linarith [mul_nonneg hz.le hb, mul_nonneg (by linarith : 0 ≤ 2 * x - 1) hd])
+        mul_nonneg hW (by linarith [mul_nonneg hz.le hb, mul_nonneg (by linarith only [hs] : 0 ≤ 2 * x - 1) hd])
       have q2 : 0 ≤ z * a - (2 * x - 1) * c := nonneg_of_mul_nonneg_right (by linarith) hV
-      exact nonneg_of_mul_nonneg_right (by linarith [mul_nonneg (by linarith : 0 ≤ 2 * x - 1) hc] : 0 ≤ z * a) hz
+      exact nonneg_of_mul_nonneg_right (by linarith [mul_nonneg (by linarith only [hs] : 0 ≤ 2 * x - 1) hc] : 0 ≤ z * a) hz
     have r1 := mul_nonneg hx.le ha
     have r2 := mul_nonneg hx.le hc
     have r3 := mul_nonneg hz.le h3
     obtain rfl : a = 0 := (mul_eq_zero.1 (by linarith : x * a = 0)).resolve_left hx.ne'
     obtain rfl : c = 0 := (mul_eq_zero.1 (by linarith : x * c = 0)).resolve_left hx.ne'
-    have hbd : b + d = 0 := (mul_eq_zero.1 (by linarith : z * (b + d) = 0)).resolve_left hz.ne'
+    have hbd : b + d = 0 := (mul_eq_zero.1 (by linarith only [c1, c2, r3, c6] : z * (b + d) = 0)).resolve_left hz.ne'
     have d0 : 0 ≤ d := nonneg_of_mul_nonneg_right (by linarith : 0 ≤ k * d) hk
-    exact ⟨rfl, by linarith, rfl, by linarith, by linarith, by linarith⟩
+    exact ⟨rfl, by linarith only [c2, h2, h3, hbd, d0], rfl, by linarith, by linarith, by linarith⟩
 
 /-- **The rows at a corner in the oblique frame.** `μ` is a direction in which the corner `i` is extreme, and `ν` one in which only this corner (with its
 mirror image) is extreme. The motion has the matrix `(α, β; γ, δ)` and the offset `(ε, φ)` in the oblique frame. -/
@@ -207,7 +207,7 @@ theorem rigidAlong_cap {c g h x z : ℝ} (hc : 0 < c) (hh : 0 < h) (hc2 : c ^ 2 
   have p3 : 0 < x * z := mul_pos hx hz
   have C := corner_oblique hc hh (k := (1 + g) / 2) (by linarith) K
   have r0 := fun μ0 μ1 hm => C 0 μ0 μ1 (-1) (-1) hm (by
-    intro j; fin_cases j <;> simp [outX, outY, flip] <;> linarith)
+    intro j; fin_cases j <;> simp [outX, outY, flip] <;> linarith only [hz, hzx])
   have r1 := fun μ0 μ1 hm => C 1 μ0 μ1 z (-(2 * x)) hm (by
     intro j; fin_cases j <;> simp [outX, outY, flip] <;> linarith)
   have r2 := fun μ0 μ1 hm => C 2 μ0 μ1 (-x) (x + z) hm (by
@@ -218,7 +218,7 @@ theorem rigidAlong_cap {c g h x z : ℝ} (hc : 0 < c) (hh : 0 < h) (hc2 : c ^ 2 
     intro j; fin_cases j <;> simp [outX, outY, flip] <;> linarith)
   have c1 := (r0 (-1) 0 (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).1 rfl
   have c2 := (r0 0 (-1) (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).1 rfl
-  have c3 := (r2 (-1) 0 (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).1 rfl
+  have c3 := (r2 (-1) 0 (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith only [hz, hzx])).1 rfl
   have c4 := (r2 (1 - x) (x + z) (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).1 rfl
   have c5 := (r5 z (-(2 * x - 1)) (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).1 rfl
   have c6 := (r5 1 1 (by intro j; fin_cases j <;> simp [outX, outY] <;> linarith)).1 rfl
@@ -235,10 +235,11 @@ theorem rigidAlong_cap {c g h x z : ℝ} (hc : 0 < c) (hh : 0 < h) (hc2 : c ^ 2 
   rw [← hα] at c1 c2 c3 c4 c5 c6 c7 c8 c9
   rw [← hγ, ← hδ] at c1 c2 c3 c4 c5 c6 c7 c8 c9
   have c9' : 0 ≤ α + γ + (b + δ) / 2 :=
-    nonneg_of_mul_nonneg_right (by linarith : 0 ≤ (1 - g) * (α + γ + (b + δ) / 2)) (by linarith)
+    nonneg_of_mul_nonneg_right (by linarith only [c9] : 0 ≤ (1 - g) * (α + γ + (b + δ) / 2)) (by linarith only [hg1])
   obtain ⟨rfl, rfl, rfl, rfl, rfl, rfl⟩ := finish (a := α) (b := b) (c := γ) (d := δ) (e := e) (f := f) (k := (1 + g) / 2)
-    (by linarith [sq_nonneg g, pow_pos hc 2]) hz hzx hx1 hxz hg (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
-    (by linarith) (by linarith) (by linarith) c9'
+    (by linarith only [hc2, sq_nonneg g, pow_pos hc 2]) hz hzx hx1 hxz hg (by linarith only [c1]) (by linarith only [c2])
+      (by linarith only [c3]) (by linarith only [c4]) (by linarith only [c5])
+    (by linarith only [c6]) (by linarith only [c7]) (by linarith only [c8]) c9'
   obtain rfl : a = 0 := by linarith
   obtain rfl : d = 0 := by linarith
   have : γ' = 0 := (mul_eq_zero.1 (by linarith : c * γ' = 0)).resolve_left hc.ne'
@@ -377,9 +378,9 @@ theorem mirror_cap {x₀ z₀ g₀ : ℝ} (hz : 0 < z₀) (hzx : z₀ < x₀) (h
         convexHull ℝ (Set.range fun j => sh Ro (capSolid x z p₀ p₁ p₂ j))) →
       o = 0 ∧ (Ri = Ro ∨ (sh Ri p₀ = sh Ro p₂ ∧ sh Ri p₁ = sh Ro p₁ ∧ sh Ri p₂ = sh Ro p₀)) := by
   have g1 := abs_lt.1 hg₀
-  have g3 : g₀ ^ 2 ≤ 1 / 16 := by nlinarith
+  have g3 : g₀ ^ 2 ≤ 1 / 16 := by nlinarith only [g1]
   have k1 : 0 < (1 + g₀) / 2 - g₀ ^ 2 := by linarith
-  have r0 : 0 < √((1 - g₀) / 2) := Real.sqrt_pos.2 (by linarith)
+  have r0 : 0 < √((1 - g₀) / 2) := Real.sqrt_pos.2 (by linarith only [hz, hzx, hx1, g1])
   obtain ⟨η, hη, key⟩ := MirrorView.exists_radius (v := model √((1 + g₀) / 2 - g₀ ^ 2) g₀ √((1 - g₀) / 2) x₀ z₀) (σ := flip) (by
     intro i h0
     rw [(model_eq _ _ _ _ _ i).2.2] at h0
@@ -392,16 +393,16 @@ theorem mirror_cap {x₀ z₀ g₀ : ℝ} (hz : 0 < z₀) (hzx : z₀ < x₀) (h
   refine ⟨min (min δ (η / 4)) (1 / 4 - |g₀|), lt_min (by positivity) (by linarith), ?_⟩
   intro x z g ex ez eg p₀ p₁ p₂ E Ri hRi Ro hRo hU hd o hfit
   simp only [lt_min_iff] at ex ez eg hU hd
-  have eg' : -(1 / 4) < g ∧ g < 1 / 4 := abs_lt.1 (by linarith [abs_sub_abs_le_abs_sub g g₀, eg.2])
-  have g2 : g ^ 2 ≤ 1 / 16 := by nlinarith
+  have eg' : -(1 / 4) < g ∧ g < 1 / 4 := abs_lt.1 (by linarith only [abs_sub_abs_le_abs_sub g g₀, eg.2])
+  have g2 : g ^ 2 ≤ 1 / 16 := by nlinarith only [eg']
   have hnear := hball x z g ex.1.1 ez.1.1 eg.1.1
-  have hc : 0 < √((1 + g) / 2 - g ^ 2) := Real.sqrt_pos.2 (by linarith)
-  have hh : 0 < √((1 - g) / 2) := Real.sqrt_pos.2 (by linarith)
-  have hc2 := Real.sq_sqrt (by linarith : 0 ≤ (1 + g) / 2 - g ^ 2)
-  have hh2 := Real.sq_sqrt (by linarith : 0 ≤ (1 - g) / 2)
+  have hc : 0 < √((1 + g) / 2 - g ^ 2) := Real.sqrt_pos.2 (by linarith only [hz, hzx, hx1, eg', g2])
+  have hh : 0 < √((1 - g) / 2) := Real.sqrt_pos.2 (by linarith only [hz, hzx, hx1, eg'])
+  have hc2 := Real.sq_sqrt (by linarith only [hz, hzx, hx1, eg', g2] : 0 ≤ (1 + g) / 2 - g ^ 2)
+  have hh2 := Real.sq_sqrt (by linarith only [hz, hzx, hx1, eg'] : 0 ≤ (1 - g) / 2)
   generalize √((1 + g) / 2 - g ^ 2) = c at hnear hc hc2
   generalize √((1 - g) / 2) = h at hnear hh hh2
-  have hh1 : 1 ≤ 2 * h := by nlinarith
+  have hh1 : 1 ≤ 2 * h := by nlinarith only [eg', hh, hh2]
   obtain ⟨F, hF, F0, F1, F2, F3⟩ := exists_frame hc hh hc2 hh2 E
   have hw : ∀ i, F.toEuclideanLin (model c g h x z i) = capSolid x z p₀ p₁ p₂ i := by
     intro i; rw [model, map_capSolid, F0, F1, F2]
@@ -416,7 +417,7 @@ theorem mirror_cap {x₀ z₀ g₀ : ℝ} (hz : 0 < z₀) (hzx : z₀ < x₀) (h
     rw [hview, abs_mul, abs_of_pos (by positivity : 0 < (2 * h)⁻¹)]
     have h1 : (2 * h)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hh1
     have h2 := mul_le_mul_of_nonneg_right h1 (abs_nonneg (sh Ro (p₀ - p₂) i))
-    linarith [(hU i).1.2]
+    linarith only [hη, h2, (hU i).1.2]
   have mR : ∀ {R : M₃}, R ∈ SO3 → R * Rᵀ = 1 := fun hR => mul_eq_one_comm.mp (transpose_mul_self_of_mem hR)
   obtain ⟨ho, hr⟩ := key (model c g h x z) hnear (mirror_model _ _ _ _ _) (Ro * F) (Ri * F)
     (mul_transpose_mul (mR hRo) hF) (mul_transpose_mul (mR hRi) hF) (hview' 0) (hview' 1) (by
@@ -427,8 +428,8 @@ theorem mirror_cap {x₀ z₀ g₀ : ℝ} (hz : 0 < z₀) (hzx : z₀ < x₀) (h
         intro k
         rw [abs_mul]
         have := mul_le_mul (hd i k).1.2.le (abs_entry_le hF k j) (abs_nonneg _) (by positivity)
-        linarith
-      linarith [h1 0, h1 1, h1 2]) o (by
+        linarith only [this]
+      linarith only [hη, h1 0, h1 1, h1 2]) o (by
       refine fits_of_hull fun i => ?_
       simp only [sh_mul, hw]
       exact hfit i)

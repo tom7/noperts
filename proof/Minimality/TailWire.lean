@@ -1,6 +1,8 @@
 module
 
-public import Minimality.TailEVT
+public import Minimality.EdgeTiltBD
+public import Minimality.EdgeViewLink
+public import MathlibSubset
 public import Minimality.ResidueRows5
 public import Minimality.RDispatch24
 
@@ -24,7 +26,7 @@ namespace Minimality.TailWire
 
 open scoped RealInnerProductSpace
 open Finset Filter Topology Minimality Minimality.H21 Minimality.EdgeTilt Minimality.Frame
-  Minimality.TailEVT Minimality.T24 Minimality.T24.SAT Minimality.T24.M4
+  Minimality.T24 Minimality.T24.SAT Minimality.T24.M4
   Minimality.T24.TailCerts Minimality.T24.ResidueRows
 
 /-! ### W5: Dichotomy gap and coherent tail split -/

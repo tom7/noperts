@@ -80,7 +80,7 @@ theorem ball_subset_hull {E : Type*} [NormedAddCommGroup E] [InnerProductSpace �
       inner_sub_right, inner_add_right, real_inner_smul_right, real_inner_self_eq_norm_sq]
     field_simp
   have h5 := mul_le_mul_of_nonneg_left hd hN.le
-  nlinarith [pow_pos hN 2]
+  linarith only [h2, h3, h4, h5, pow_pos hN 2]
 
 /-- The points `y i` move with velocities `dy i`.  A point that starts at `y k` with velocity
 `dy k + l (z - y k)`, `z` inside the hull, is inside the moving hull for all small positive times. -/
@@ -464,7 +464,7 @@ theorem exists_tilted_diameter {ι : Type*} [Finite ι] (v : ι → ℝ³) (i₁
     refine lt_of_lt_of_le ?_ (hX ▸ hY ▸ hab i₁ i₂)
     by_contra hle
     apply hne
-    constructor <;> nlinarith [sq_nonneg (v i₁ 0 - v i₂ 0), sq_nonneg (v i₁ 1 - v i₂ 1)]
+    constructor <;> nlinarith only [hle, sq_nonneg (v i₁ 0 - v i₂ 0), sq_nonneg (v i₁ 1 - v i₂ 1)]
   -- a positive number stays positive after a small change
   have small : ∀ A B : ℝ, 0 < A → ∀ᶠ δ in 𝓝[>] (0 : ℝ), 0 < A + δ * B := fun A B hA => by
     have hc : Continuous fun δ : ℝ => A + δ * B := by fun_prop
@@ -481,8 +481,8 @@ theorem exists_tilted_diameter {ι : Type*} [Finite ι] (v : ι → ℝ³) (i₁
       have h2 : 0 < (v a 0 - v i 0) ^ 2 + (v a 1 - v i 1) ^ 2 := by
         by_contra hle
         apply h
-        constructor <;> nlinarith [sq_nonneg (v a 0 - v i 0), sq_nonneg (v a 1 - v i 1)]
-      rw [hX, hY]; nlinarith
+        constructor <;> nlinarith only [hle, sq_nonneg (v a 0 - v i 0), sq_nonneg (v a 1 - v i 1)]
+      rw [hX, hY]; linarith only [h1, h2]
   have hb : ∀ i, ∀ᶠ δ in 𝓝[>] (0 : ℝ), (v i 0 = v b 0 ∧ v i 1 = v b 1) ∨
       0 < X * (v i 0 - v b 0) + Y * (v i 1 - v b 1) +
         δ * (-Y * (v i 0 - v b 0) + X * (v i 1 - v b 1)) := fun i => by
@@ -493,8 +493,8 @@ theorem exists_tilted_diameter {ι : Type*} [Finite ι] (v : ι → ℝ³) (i₁
       have h2 : 0 < (v i 0 - v b 0) ^ 2 + (v i 1 - v b 1) ^ 2 := by
         by_contra hle
         apply h
-        constructor <;> nlinarith [sq_nonneg (v i 0 - v b 0), sq_nonneg (v i 1 - v b 1)]
-      rw [hX, hY]; nlinarith
+        constructor <;> nlinarith only [hle, sq_nonneg (v i 0 - v b 0), sq_nonneg (v i 1 - v b 1)]
+      rw [hX, hY]; linarith only [h1, h2]
   obtain ⟨δ, ⟨h1, h2⟩, hδ⟩ := (((eventually_all.mpr ha).and (eventually_all.mpr hb)).and
     self_mem_nhdsWithin).exists
   have hδ : 0 < δ := hδ
@@ -557,9 +557,9 @@ theorem exists_direction_half_turn {ι : Type*} [Fintype ι] (v : ι → ℝ³) 
     · simp [hor_apply, h.1, h.2]
     · exact h.le
   have hwa : hor p q w < hor p q (v a) :=
-    lt_of_mem_interior hw _ !₂[p, q, 0] (by simp [hor_apply]; nlinarith) (hull_le _ hle)
+    lt_of_mem_interior hw _ !₂[p, q, 0] (by simp [hor_apply]; linarith only [hpq]) (hull_le _ hle)
   have hwc : hor p q (v c) < hor p q w := by
-    have := lt_of_mem_interior hw (hor (-p) (-q)) !₂[-p, -q, 0] (by simp [hor_apply]; nlinarith)
+    have := lt_of_mem_interior hw (hor (-p) (-q)) !₂[-p, -q, 0] (by simp [hor_apply]; linarith only [hpq])
       (m := -hor p q (v c)) (hull_le _ fun i => by have := hge i; simp only [hor_apply] at this ⊢; linarith)
     simp only [hor_apply] at this ⊢
     linarith
@@ -588,22 +588,22 @@ theorem exists_direction_half_turn {ι : Type*} [Fintype ι] (v : ι → ℝ³) 
     · have e1 : hor p q (v i) = hor p q (v a) := by simp [hor_apply, h.1, h.2]
       have e2 : hor (-q) p (v i) = hor (-q) p (v a) := by simp [hor_apply, h.1, h.2]
       refine fin (2 / (hor p q (v a) - hor p q (v c))) (by positivity) ?_ ?_ <;>
-        rw [e1, e2, hta, neg_div, two] <;> linarith
+        rw [e1, e2, hta, neg_div, two] <;> linarith only [hwa, hwc]
     rcases hc i with h' | h'
     · have e1 : hor p q (v i) = hor p q (v c) := by simp [hor_apply, h'.1, h'.2]
       have e2 : hor (-q) p (v i) = hor (-q) p (v c) := by simp [hor_apply, h'.1, h'.2]
       refine fin (2 / (hor p q (v a) - hor p q (v c))) (by positivity) ?_ ?_ <;>
-        rw [e1, e2, htc, two] <;> linarith
+        rw [e1, e2, htc, two] <;> linarith only [hwa, hwc]
     · generalize -ρ * hor (-q) p (v i) + τ = m at fin ⊢
       obtain ⟨g, hg0, hg1, hg2⟩ : ∃ g > 0, g ≤ hor p q (v a) - hor p q (v i) ∧
           g ≤ hor p q (v i) - hor p q (v c) :=
-        ⟨min _ _, lt_min (by linarith) (by linarith), min_le_left _ _, min_le_right _ _⟩
+        ⟨min _ _, lt_min (by linarith) (by linarith only [h']), min_le_left _ _, min_le_right _ _⟩
       have hm : |m / ((|m| + 1) / g)| < g := by
         rw [abs_div, abs_of_pos (show 0 < (|m| + 1) / g by positivity), div_div_eq_mul_div,
           div_lt_iff₀ (by positivity)]
-        nlinarith
+        linarith only [hg0]
       obtain ⟨h1, h2⟩ := abs_lt.mp hm
-      exact fin ((|m| + 1) / g) (by positivity) (by linarith) (by linarith)
+      exact fin ((|m| + 1) / g) (by positivity) (by linarith) (by linarith only [hg2, h1])
   choose l hl z hz hzv using hz
   let η : ι → ℝ := fun i => (hor q (-p) (spin ρ 0 (v i) + !₂[τ * p, τ * q, 0] - l i • (z i - v i)) +
     (spin ρ 0 (v i) + !₂[τ * p, τ * q, 0] - l i • (z i - v i)) 2) / 2

@@ -123,11 +123,11 @@ theorem neg_of_rows {p m α : Fin 3 → ℝ} (hp : ∀ i, p i ≠ 0) (hα : ∀ 
       linear_combination m i * hs
     have h4 : α j * (p i * m j - p j * m i) + α k * (p i * m k - p k * m i) < 0 := by
       rcases (hα j).lt_or_eq with h5 | h5
-      · nlinarith [mul_pos h5 (neg_pos.2 h1), mul_nonneg (hα k) (neg_pos.2 h2).le]
+      · linarith only [mul_pos h5 (neg_pos.2 h1), mul_nonneg (hα k) (neg_pos.2 h2).le]
       · have : 0 < α k := by linarith
-        nlinarith [mul_pos this (neg_pos.2 h2), mul_nonneg (hα j) (neg_pos.2 h1).le]
+        linarith only [mul_pos this (neg_pos.2 h2), mul_nonneg (hα j) (neg_pos.2 h1).le]
     by_contra h5
-    nlinarith [mul_nonneg hi.le (not_lt.1 h5)]
+    linarith only [h3, h4, mul_nonneg hi.le (not_lt.1 h5)]
   have key' : ∀ i j k : Fin 3, p i < 0 → 0 < p j → 0 < p k → α i * p i + α j * p j + α k * p k = 0 → (α i ≠ 0 ∨ α j ≠ 0 ∨ α k ≠ 0) →
       α i * m i + α j * m j + α k * m k < 0 := by
     intro i j k hi hj hk hs hn
@@ -145,11 +145,11 @@ theorem neg_of_rows {p m α : Fin 3 → ℝ} (hp : ∀ i, p i ≠ 0) (hα : ∀ 
       linear_combination (-m i) * hs
     have h4 : α j * (p j * m i - p i * m j) + α k * (p k * m i - p i * m k) < 0 := by
       rcases (hα j).lt_or_eq with h5 | h5
-      · nlinarith [mul_pos h5 (neg_pos.2 h1), mul_nonneg (hα k) (neg_pos.2 h2).le]
+      · linarith only [mul_pos h5 (neg_pos.2 h1), mul_nonneg (hα k) (neg_pos.2 h2).le]
       · have : 0 < α k := by linarith
-        nlinarith [mul_pos this (neg_pos.2 h2), mul_nonneg (hα j) (neg_pos.2 h1).le]
+        linarith only [mul_pos this (neg_pos.2 h2), mul_nonneg (hα j) (neg_pos.2 h1).le]
     by_contra h5
-    nlinarith [mul_nonneg (neg_pos.2 hi).le (not_lt.1 h5)]
+    linarith only [h3, h4, mul_nonneg (neg_pos.2 hi).le (not_lt.1 h5)]
   have hn : α 0 ≠ 0 ∨ α 1 ≠ 0 ∨ α 2 ≠ 0 := by
     obtain ⟨i, hi⟩ := hne
     fin_cases i <;> simp_all
@@ -401,7 +401,7 @@ theorem isLocallyRupert_of_oneFront [Finite κ] [Nonempty ι] {V : Finset ℝ³}
   · intro f hfo
     rw [inner_add_right, inner_smul_right]
     have hT : 0 < T (P w) := div_pos (by linarith) ho
-    nlinarith [S.le f w, mul_pos hT (neg_pos.2 (hf f hfo))]
+    linarith only [S.le f w, mul_pos hT (neg_pos.2 (hf f hfo))]
 end Simple
 end Simple
 
@@ -480,14 +480,14 @@ theorem Range.facts (H : Range a b r s h) : 0 < (mkPar a b r s).m ∧ 0 < (mkPar
     0 < (mkPar a b r s).m * (mkPar a b r s).m - (mkPar a b r s).g * (mkPar a b r s).q ∧ 0 < (mkPar a b r s).g ∧ 0 < (mkPar a b r s).β := by
   obtain ⟨ha, hb, hr, hs, hs1, hg, hh⟩ := H
   have hm : 0 < 2 - s := by linarith
-  have hq : 0 < 1 - s + s * s := by nlinarith
+  have hq : 0 < 1 - s + s * s := by nlinarith only [hs1]
   have hg0 := mul_pos hr ha
   simp only [mkPar, Int.cast_ofNat, Int.cast_one]
   refine ⟨hm, hq, by positivity, by linarith, ?_, ?_, hg0, mul_pos hr hb⟩
   · rcases le_total 0 (1 - 2 * s) with h1 | h1
     · linarith [mul_nonneg hg0.le h1]
-    · nlinarith
-  · nlinarith
+    · nlinarith only [hs, hs1, hg, hg0]
+  · nlinarith only [hs1, hg]
 
 theorem slack_eq (H : Range a b r s h) (f : Fin 7) (v : Fin 10) :
     let P := mkPar a b r s
@@ -666,7 +666,7 @@ theorem isLocallyRupert_of_steep {g β s h : ℝ} (hg : 0 < g) (hg1 : g < 1) (hs
   have hs0 : 0 < 1 + s := by linarith
   have h1 : 1 < β / (1 + s) := (one_lt_div hs0).2 hβ
   have h2 : β / (1 + s) * (1 + s) = β := div_mul_cancel₀ _ hs0.ne'
-  have h3 : μ * (1 + s) < 2 * β := by rw [hμ]; nlinarith
+  have h3 : μ * (1 + s) < 2 * β := by rw [hμ]; linarith only [hβ, h2]
   have hμ2 : 2 < μ := by linarith
   refine S.isLocallyRupert_of_oneFront hV hR hcard (d := pl 1 h μ 0 1) 0 ?_ fun f hf => ?_
   · rw [normal, inner_nrm one_ne_zero hh.ne']
@@ -727,7 +727,7 @@ theorem isLocallyRupert_of_witnesses (h₁ : HasWitnesses true) (h₂ : HasWitne
   · set r := g + β with hr
     have hr0 : 0 < r := by linarith
     have hc := h₂ r (β / r) s (h * h / (r * r + h * h)) hr0.le hsm (by positivity) ((div_le_one hr0).2 (by linarith)) hs hs1.le (by positivity)
-      ((div_le_one (by positivity)).2 (by nlinarith))
+      ((div_le_one (by positivity)).2 (by nlinarith only []))
     rcases hc with ⟨hc, -⟩ | ⟨W, fr, hF⟩
     · exact absurd hc (by decide)
     · have e1 : r * (1 - β / r) = g := by field_simp; linarith

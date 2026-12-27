@@ -196,11 +196,11 @@ theorem hasInwardMotion_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
         field_simp; linear_combination fA (x 1) * cE + fE (x 4) * cA
       rw [k]
       have : β * (fA (x 2) / fA (x 1) - 1) ≤ β * (-(fD (x 2) / fD (x 5))) := by
-        apply mul_le_mul_of_nonpos_left _ hβ.le; linarith
+        apply mul_le_mul_of_nonpos_left _ hβ.le; linarith only [h2lt]
       have hs : 0 < fD (x 6) / fD (x 5) := div_pos_of_neg_of_neg d6 d5
       have hk : fD (x 6) / fD (x 5) = 1 - (α + β + γ) + β * (fD (x 2) / fD (x 5)) := by
         field_simp; linear_combination cD
-      linarith
+      linarith only [hD6, this]
   · -- `P` fails at `6`: the view `Q1` along the planes of `014` and `156`
     have hΔ : vol3 (x 4 - x 1) (x 5 - x 1) (x 6 - x 1) ≠ 0 := by
       intro h0
@@ -239,7 +239,7 @@ theorem hasInwardMotion_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     have hA3 : (1 - (α3 + β3 + γ3)) + γ3 * (fA (x 6) / fA (x 1)) = 0 := by
       field_simp; linear_combination -cA3
     have hγ3 : γ3 < 0 := by
-      have : γ3 * (fA (x 6) / fA (x 1)) < 0 := by linarith
+      have : γ3 * (fA (x 6) / fA (x 1)) < 0 := by linarith only [hσ3, hA3]
       have : 0 < fA (x 6) / fA (x 1) := div_pos_of_neg_of_neg a6 a1
       exact neg_of_mul_neg_left ‹γ3 * (fA (x 6) / fA (x 1)) < 0› this.le
     have hiv : QD ∩ QH = {x 1} := by
@@ -279,15 +279,15 @@ theorem hasInwardMotion_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
           field_simp; linear_combination fD (x 5) * cH2 + fH (x 4) * cD2
         rw [k]
         have : -γ2 * (1 - fD (x 6) / fD (x 5)) ≤ -γ2 * (fA (x 6) / fA (x 1)) := by
-          apply mul_le_mul_of_nonneg_left _ (by linarith); linarith
-        nlinarith only [this, hA2]
+          apply mul_le_mul_of_nonneg_left _ (by linarith only [hγ2]); linarith only [h6lt']
+        linarith only [hA2, this]
       · rw [e2' 3, e1' 3]
         have k : fH (x 3) / fH (x 4) + fD (x 3) / fD (x 5) =
             (α3 + β3 + γ3) - γ3 * (1 - fD (x 6) / fD (x 5)) := by
           field_simp; linear_combination fD (x 5) * cH3 + fH (x 4) * cD3
         rw [k]
         have : -γ3 * (1 - fD (x 6) / fD (x 5)) < -γ3 * (fA (x 6) / fA (x 1)) := by
-          apply mul_lt_mul_of_pos_left _ (by linarith); linarith
+          apply mul_lt_mul_of_pos_left _ (by linarith only [hγ3]); linarith only [h6lt']
         nlinarith only [this, hA3]
     -- `P_6 = 1`: the view `P` along the edge `04` has `x6` on its far side and `x2`
     -- strictly inside; Lemma T′ over the edge
@@ -322,7 +322,7 @@ theorem hasInwardMotion_type23 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     have k2 : fA (x 2) / fA (x 1) + fD (x 2) / fD (x 5) =
         1 - α2 + γ2 * (fA (x 6) / fA (x 1) + fD (x 6) / fD (x 5) - 1) := by
       field_simp; linear_combination fD (x 5) * cA2 + fA (x 1) * cD2
-    rw [k2, ← h6eq, sub_self, mul_zero]; linarith
+    rw [k2, ← h6eq, sub_self, mul_zero]; linarith only [hα2]
 
 end Minimality
 

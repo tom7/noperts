@@ -12,7 +12,7 @@ public import Minimality.CaseC18Fo
 
 `Frame7.rupert_of_EFam`: every frame in the normalised family `EFam` is Rupert, by a first-order motion
 with spin (`eStar_cert`, with the velocity lemma `lemmaD`; the bridge is `rupert_of_foCert_eventually`).
-`Type18SAT/Tower.lean` applies this to the positions that the SAT core of type 18 leaves out.
+`SignCore/Type18.lean` applies this to the positions that the sign core of type 18 leaves out.
 -/
 
 namespace Minimality.CaseC18

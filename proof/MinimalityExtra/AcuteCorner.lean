@@ -105,7 +105,7 @@ theorem pos_weights4 {c p q r x : ℝ³} (hx : x ∈ intrinsicInterior ℝ (conv
   have hε1 : (1 + ε) ≠ 0 := by positivity
   refine ⟨(m₀ + ε / 4) / (1 + ε), (m₁ + ε / 4) / (1 + ε), (m₂ + ε / 4) / (1 + ε), (m₃ + ε / 4) / (1 + ε),
     by positivity, by positivity, by positivity, by positivity, ?_, ?_⟩
-  · field_simp; linarith
+  · field_simp; linarith only [hm]
   · have e' : (1 + ε) • x = (m₀ + ε / 4) • c + (m₁ + ε / 4) • p + (m₂ + ε / 4) • q + (m₃ + ε / 4) • r := by
       linear_combination (norm := module) e
     rw [← inv_smul_smul₀ hε1 x, e']
@@ -122,7 +122,7 @@ def Hidden (c p q r u v : ℝ³) : Prop :=
 
 theorem Hidden.swap {c p q r u v : ℝ³} (h : Hidden c p q r u v) : Hidden c r q p u v := by
   obtain ⟨m₀, m₁, m₂, m₃, t, h0, h1, h2, h3, hm, e, a1, a2, a3, a4⟩ := h
-  exact ⟨m₀, m₃, m₂, m₁, t, h0, h3, h2, h1, by linarith, by rw [e]; abel, by tauto, by tauto, by tauto,
+  exact ⟨m₀, m₃, m₂, m₁, t, h0, h3, h2, h1, by linarith, by rw [e]; abel, by clear * - a1 a2 a3 a4; tauto, by tauto, by tauto,
     by tauto⟩
 
 /-- The three positions allowed in `AcuteCornerIsLocallyRupert`. -/
@@ -239,12 +239,12 @@ theorem hasInwardMotion_of_quad {V : Finset ℝ³} {c p q r u : ℝ³} {a b g : 
   have E0 : ∀ (v : ℝ³) (x y z : ℝ), v - c = x • P + y • R + z • u → (0 < y ∨ y = 0 ∧ 0 < z) →
       TiltSign (p - c) (v - c) u (c - q) := fun v x y z hv h =>
     T hD 1 0 0 x y z a b g (by rw [hP]; module) hv (by rw [eq']; abel)
-      (h.imp (fun h => by linarith) fun h => ⟨by linarith [h.1], by nlinarith [mul_pos hb h.2]⟩)
+      (h.imp (fun h => by linarith) fun h => ⟨by linarith [h.1], by linarith only [mul_pos hb h.2]⟩)
   have E3 : ∀ (v : ℝ³) (x y z : ℝ), v - c = x • P + y • R + z • u → (0 < x ∨ x = 0 ∧ 0 < z) →
       TiltSign (c - r) (v - r) u (c - q) := fun v x y z hv h =>
     T hD 0 (-1) 0 x (y - 1) z a b g (by rw [er]; module)
       (by rw [er]; linear_combination (norm := module) hv) (by rw [eq']; abel)
-      (h.imp (fun h => by linarith) fun h => ⟨by linarith [h.1], by nlinarith [mul_pos ha h.2]⟩)
+      (h.imp (fun h => by linarith) fun h => ⟨by linarith [h.1], by linarith only [mul_pos ha h.2]⟩)
   have E1 : ∀ (v : ℝ³) (x y z : ℝ), v - c = x • P + y • R + z • u →
       (0 < (a - 1) * y - b * (x - 1) ∨ (a - 1) * y - b * (x - 1) = 0 ∧
         0 < b * ((a - 1) * z - g * (x - 1)) - a * (b * z - g * y)) →
@@ -273,8 +273,8 @@ theorem hasInwardMotion_of_quad {V : Finset ℝ³} {c p q r u : ℝ³} {a b g : 
     · exact E0 r _ _ _ cr (.inl one_pos)
     · exact E1 r _ _ _ cr (.inl (by linarith))
     · exact E1 c _ _ _ cc (.inl (by linarith))
-    · exact E2 c _ _ _ cc (.inl (by nlinarith))
-    · exact E2 p _ _ _ cp (.inl (by nlinarith))
+    · exact E2 c _ _ _ cc (.inl (by linarith only [ha]))
+    · exact E2 p _ _ _ cp (.inl (by linarith only [hab]))
     · exact E3 p _ _ _ cp (.inl one_pos)
     · exact E3 q _ _ _ e (.inl ha)
   · intro v hv hne i
@@ -313,7 +313,7 @@ theorem hasInwardMotion_of_quad {V : Finset ℝ³} {c p q r u : ℝ³} {a b g : 
         refine .inr ⟨h.symm, ?_⟩
         have : m₁ = 1 - m₂ := by linarith
         rw [z3, this]
-        nlinarith [mul_pos a2 hb]
+        linarith only [mul_pos a2 hb]
     · refine E2 v _ _ _ co ?_
       have key : -a * (m₃ + m₂ * b - b) - (1 - b) * (m₁ + m₂ * a - a) = m₀ * a + m₁ * (a + b - 1) := by
         linear_combination -a * hm
@@ -326,7 +326,7 @@ theorem hasInwardMotion_of_quad {V : Finset ℝ³} {c p q r u : ℝ³} {a b g : 
         refine .inr ⟨h.symm, ?_⟩
         have : m₃ = 1 - m₂ := by linarith
         rw [z1, this]
-        nlinarith [mul_pos a3 ha]
+        linarith only [mul_pos a3 ha]
     · refine E3 v _ _ _ co ?_
       rcases lt_or_eq_of_le (add_nonneg k1 i2a) with h | h
       · exact .inl h
@@ -365,8 +365,8 @@ theorem hasInwardMotion_of_quadCorner {V : Finset ℝ³} {c p q r u : ℝ³} (hc
     (mul_nonneg ht (real_inner_self_nonneg (x := u))) (height_of_crossing e u) h1
   rcases lt_or_gt_of_ne hD with hD | hD
   · refine hasInwardMotion_of_quad (a := m / l) (b := m' / l) (g := t / l) hc hr hq hp ?_ ?_
-      (by positivity) (by positivity) (by linarith)
-      (fun v hv v1 v2 v3 v4 => (hV v hv v1 v4 v3 v2).swap) (by tauto) (by tauto)
+      (by positivity) (by positivity) (by linarith only [hab])
+      (fun v hv v1 v2 v3 v4 => (hV v hv v1 v4 v3 v2).swap) (by clear * - h1 h2; tauto) (by clear * - h1 h2; tauto)
     · linarith [det3_swap (r - c) (p - c) u]
     · rw [eq']; abel
   · exact hasInwardMotion_of_quad hc hp hq hr hD eq' (by positivity) (by positivity) hab hV h1 h2

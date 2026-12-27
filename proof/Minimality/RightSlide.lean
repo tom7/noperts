@@ -151,7 +151,7 @@ private theorem row_mid (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : 0 < p 0) (
     (fun s => -p 0 * p 2 + L * p 2 / 2 - p 2 ^ 2 * s + p 1 ^ 2 * s - κ * p 0 * p 1 * s +
       p 0 * p 1 * s ^ 2 - L * p 1 * s ^ 2 / 2 + κ * p 2 ^ 2 * s ^ 2 + κ * p 1 ^ 2 * s ^ 2 +
       p 1 * p 2 * s ^ 3 + p 0 * s ^ 3 - κ * p 0 * p 2 * s ^ 3 - p 1 * s ^ 4) (by fun_prop)
-    (by nlinarith [mul_pos hY (neg_pos.2 hZ0)]) (fun s => by slide_simp; ring))
+    (by linarith only [mul_pos hY (neg_pos.2 hZ0)]) (fun s => by slide_simp; ring))
 
 /-- Row of a deep point of `F` beyond `b` (`z = 0`, `x > L`): `y₀ = b`, `y₁ = a'`;
 uses `κ (x - L) < y`. -/
@@ -168,7 +168,7 @@ private theorem row_Fbeyond (L h κ : ℝ) (p : ℝ³) (hh : 0 < h) (hX : L < p 
     (by positivity) (fun s => by slide_simp; simp only [hZ]; ring)).and
   (ev_pos_pow 2 (p 1 ^ 2 - κ * p 0 * p 1 + κ * L * p 1)
     (fun s => p 0 * p 1 - L * p 1 / 2 + κ * p 1 ^ 2 + p 0 * s - L * s - p 1 * s ^ 2)
-    (by fun_prop) (by nlinarith [mul_pos hY (sub_pos.2 hK)])
+    (by fun_prop) (by linarith only [mul_pos hY (sub_pos.2 hK)])
     (fun s => by slide_simp; simp only [hZ]; ring))
 
 /-- Row of a deep point of `F` over the edge (`z = 0`, `0 < x ≤ L`): inside the projected
@@ -436,7 +436,7 @@ private theorem kdich {ℓ X0 X3 Y0 Y3 : ℝ} (hℓ : 0 < ℓ) (hX0 : 0 < X0) (h
     exact ⟨κ, (div_lt_iff₀ hX3).1 h1, fun _ => (lt_div_iff₀ p0).1 h2⟩
   · right
     rw [not_lt] at hc
-    have hc' : Y0 * (X3 - ℓ) < Y3 * X0 := by nlinarith [mul_pos hY0 hℓ, mul_pos hY3 hℓ]
+    have hc' : Y0 * (X3 - ℓ) < Y3 * X0 := by linarith only [hc, mul_pos hY0 hℓ, mul_pos hY3 hℓ]
     obtain ⟨κ, h1, h2⟩ := exists_between
       (show Y0 / X0 < Y3 / (X3 - ℓ) by rw [div_lt_div_iff₀ hX0 p3]; linarith)
     exact ⟨κ, (div_lt_iff₀ hX0).1 h1, fun _ => (lt_div_iff₀ p3).1 h2⟩

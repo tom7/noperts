@@ -96,13 +96,13 @@ theorem not_edge_apexes (H : ∀ f ∈ bfs, Face x f) : ¬ Edge x 5 6 := by
   have m2' := (h2 _).2 n2'
   have m4 := (h4 _).2 n4
   have m4' := (h4 _).2 n4'
-  have hβ : 0 < β := by by_contra hc; nlinarith
-  have hα : 0 < α := by by_contra hc; nlinarith
+  have hβ : 0 < β := by by_contra hc; nlinarith only [g1, m1, m1', hc]
+  have hα : 0 < α := by by_contra hc; nlinarith only [g2, m2, m2', hc]
   have hs : 0 < α + β + γ - 1 := by
     have : (α + β + γ - 1) * φ₄ (x 5) < 0 := by
       have := mul_neg_of_pos_of_neg hβ m4
       linarith
-    by_contra hc; nlinarith
+    by_contra hc; nlinarith only [m4', this, hc]
   have i1 := hi (i + 1)
   have i4 := hi (i + 4)
   have hM := hψ (pt i)

@@ -165,7 +165,7 @@ theorem not_two_peaks {a b c d m u : ℝ³} {s : ℝ} (h1 : 0 < s * det3 (b - a)
   have e5 := mul_neg_of_neg_of_pos hD u0
   rcases le_total ⟪c, u⟫ ⟪a, u⟫ with h | h
   · linarith [mul_nonneg h1.le (sub_nonneg.2 da), mul_nonneg h2.le (sub_nonneg.2 ba), mul_nonneg h3.le (sub_nonneg.2 h)]
-  · nlinarith [mul_nonneg h1.le (sub_nonneg.2 dc), mul_nonneg h2.le (sub_nonneg.2 bc), mul_nonneg h4.le (sub_nonneg.2 h)]
+  · linarith only [e, e5, mul_nonneg h1.le (sub_nonneg.2 dc), mul_nonneg h2.le (sub_nonneg.2 bc), mul_nonneg h4.le (sub_nonneg.2 h)]
 
 theorem fin5 {P : Fin 5 → Prop} (h0 : P 0) (h1 : P 1) (h2 : P 2) (h3 : P 3) (h4 : P 4) : ∀ i, P i := by
   intro i; fin_cases i; exacts [h0, h1, h2, h3, h4]

@@ -119,7 +119,7 @@ theorem exists_pos_lower {α : Type*} (s : Finset α) (f : α → ℝ) (h : ∀ 
     single_le_sum (f := fun y => 1 / f y) (fun y hy => (one_div_pos.mpr (h y hy)).le) hxs
   rw [div_le_iff₀ (by positivity)]
   have : f x * (1 / f x) = 1 := by field_simp
-  nlinarith
+  nlinarith only [hx, hle, this]
 
 /-- The far system's determinant: the far ends' generators `Ga` (at `a`), `G3`
 (the edge `a b`), `Gb` (at `b`) by their screen components and torques. -/
@@ -218,7 +218,7 @@ theorem tie_no_forces_at (V X : Finset ℝ³) (w a b a0 b1 m p : ℝ³) (nb0 nb1
     simp only [sum_inner, inner_zero_left] at h
     rw [split (fun y => ⟪F y, x⟫) (fun y hy => by rw [hy, inner_zero_left]), lin, hFa, hFb] at h
     simp only [inner_add_left, real_inner_smul_left] at h
-    linarith
+    linarith only [h]
   have E2r : ∑ y ∈ V, ⟪y - a, w⟫ • F y = 0 := by
     have : ∑ y ∈ V, ⟪y - a, w⟫ • F y = ∑ y ∈ V, ⟪y, w⟫ • F y - ⟪a, w⟫ • ∑ y ∈ V, F y := by
       rw [smul_sum, ← sum_sub_distrib]
@@ -236,7 +236,7 @@ theorem tie_no_forces_at (V X : Finset ℝ³) (w a b a0 b1 m p : ℝ³) (nb0 nb1
       rw [hFX y hy, inner_add_left, real_inner_smul_left, real_inner_smul_left]; ring
     rw [hX] at h
     simp only [inner_add_left, real_inner_smul_left] at h
-    linarith
+    linarith only [h]
   have E2d : ∀ x : ℝ³, ∑ j ∈ J, l j * (σ * ⟪j.1 - a, w⟫) * ⟪G j, x⟫ + δ * (κ3 * ⟪G3, x⟫ + κ2 * ⟪Gb, x⟫) = 0 := by
     intro x
     have h := E2d0 x
@@ -244,7 +244,7 @@ theorem tie_no_forces_at (V X : Finset ℝ³) (w a b a0 b1 m p : ℝ³) (nb0 nb1
       rw [mul_sum]; exact sum_congr rfl fun j _ => by ring
     rw [e, hδdef]
     have : σ * (∑ j ∈ J, l j * ⟪j.1 - a, w⟫ * ⟪G j, x⟫ + ⟪b - a, w⟫ * (κ3 * ⟪G3, x⟫ + κ2 * ⟪Gb, x⟫)) = 0 := by rw [h, mul_zero]
-    linarith
+    linarith only [this]
   have E3d : ∑ j ∈ J, l j * ⟪cross j.1 (G j), w⟫ + π1 * ⟪cross a Ga, w⟫ + π3 * ⟪cross a G3, w⟫ +
       κ3 * ⟪cross b G3, w⟫ + κ2 * ⟪cross b Gb, w⟫ = 0 := by
     rw [split (fun y => ⟪cross y (F y), w⟫) (fun y hy => by
@@ -256,7 +256,7 @@ theorem tie_no_forces_at (V X : Finset ℝ³) (w a b a0 b1 m p : ℝ³) (nb0 nb1
         real_inner_smul_left]
     rw [hX, hFa, hFb, cross_add_smul_right, cross_add_smul_right] at hE3
     simp only [inner_add_left, real_inner_smul_left] at hE3
-    linarith
+    linarith only [hE3]
   -- the scalar core
   have hl : ∀ j ∈ J, 0 ≤ l j := by
     intro j hj
@@ -438,7 +438,7 @@ theorem tie_no_forces (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 nb1 : 
   obtain ⟨κ, hκ, hκle⟩ := exists_pos_lower J (fun j => ⟪tgen nb0 nb1 ez j, m⟫ / 2)
     (fun j hj => by have := hm j hj; positivity)
   obtain ⟨η, hη, hηle⟩ := exists_pos_lower X (fun y => σ * (y 2 - a 2) / 2)
-    (fun y hy => by have := hXz y hy; linarith)
+    (fun y hy => by have := hXz y hy; linarith only [this])
   set Z := ∑ y ∈ X, (|σ * (y 2 - a 2)| + |σ * ⟪y - a, v⟫|) with hZdef
   have hZ : 0 ≤ Z := sum_nonneg fun _ _ => by positivity
   obtain ⟨K1, hK1, evJ⟩ := ev_gen_bounds J nb0 nb1 v p
@@ -474,7 +474,7 @@ theorem tie_no_forces (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 nb1 : 
         simp only [mul_zero, add_zero, abs_zero] at h2
         exact (le_abs_self _).trans (h2.trans hsum)
   have evP3 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ⟪cross (b - a) (tw v ε), p⟫ ≤ -c3 :=
-    (ev_half (B := -⟪cross (b - a) v, p⟫) (show 0 < -⟪cross (b - a) ez, p⟫ by linarith)).mono
+    (ev_half (B := -⟪cross (b - a) v, p⟫) (show 0 < -⟪cross (b - a) ez, p⟫ by linarith only [hp3])).mono
       fun ε h => by
         rw [inner_gen_right]; rw [hc3def]; linarith
   have evDet : ∀ᶠ ε in 𝓝[>] (0 : ℝ), c ≤ |farDet (cross (tw v ε) (a0 - a)) (cross (b - a) (tw v ε))
@@ -490,8 +490,8 @@ theorem tie_no_forces (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 nb1 : 
     hfar hP3ε hdetε hsmallε
   obtain ⟨hε0, -⟩ := hε01
   obtain ⟨f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, -⟩ := hfar
-  have wK2 : ∀ {x : ℝ}, x ≤ K2 → x ≤ K := fun h => by rw [hKdef]; linarith
-  have wK1 : ∀ {x : ℝ}, x ≤ K1 → x ≤ K := fun h => by rw [hKdef]; linarith
+  have wK2 : ∀ {x : ℝ}, x ≤ K2 → x ≤ K := fun h => by rw [hKdef]; linarith only [hK1, h]
+  have wK1 : ∀ {x : ℝ}, x ≤ K1 → x ≤ K := fun h => by rw [hKdef]; linarith only [hK2, h]
   intro F hF
   refine tie_no_forces_at V X (tw v ε) a b a0 b1 m p nb0 nb1 hXV ha hb hab haX hbX ha0 hb1 hnb0 hnb1
     hcX hca hcb hIn σ κ η Z K L c3 c hκ hη hc3 hc hL hZ (by rw [hδε]; positivity) hMε
@@ -510,12 +510,12 @@ theorem tie_no_forces (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 nb1 : 
     have h3 : ε * (-|⟪tgen' nb0 nb1 v j, p⟫|) ≤ ε * ⟪tgen' nb0 nb1 v j, p⟫ :=
       mul_le_mul_of_nonneg_left h1 hε0.le
     have h4 : ε * |⟪tgen' nb0 nb1 v j, p⟫| ≤ ε * sp := mul_le_mul_of_nonneg_left h2 hε0.le
-    nlinarith
+    linarith only [h0, h3, h4]
   · rw [inner_gen_left, hpa, zero_add, hδε, hLδ, abs_mul, abs_of_pos hε0]
     have : |⟪cross v (a0 - a), p⟫| ≤ sp := by
       rw [hsp]; have := sum_nonneg fun j (_ : j ∈ J) => abs_nonneg ⟪tgen' nb0 nb1 v j, p⟫; linarith
     exact mul_le_mul_of_nonneg_left this hε0.le
-  · rw [hδε]; nlinarith
+  · rw [hδε]; linarith only [hsmallε]
 
 theorem tw_ne_zero (v : ℝ³) (ε : ℝ) (h : v 2 = 0) : tw v ε ≠ 0 := by
   intro e

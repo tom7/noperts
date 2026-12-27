@@ -31,7 +31,7 @@ theorem isLocallyRupert_of_sevenFaces {V : Finset ℝ³} {g β s h : ℝ} (hg : 
   · exact isLocallyRupert_of_witnesses_closed h₁ h₂ hg hg1 hs hs1 hh hV hi hS
   rcases lt_or_ge β 0 with hβ | hβ
   · exact isLocallyRupert_of_neg hh hβ hV (three_le_card_of_interior hi) hS
-  have hq : 0 < 1 - s + s * s := by nlinarith
+  have hq : 0 < 1 - s + s * s := by nlinarith only [hs]
   have hm : 0 < 2 - s := by linarith
   have hz : 0 ≤ w 2 / h := by positivity
   have h4 : g * (1 - s + s * s) / (2 - s) < 2 - s := by
@@ -41,13 +41,13 @@ theorem isLocallyRupert_of_sevenFaces {V : Finset ℝ³} {g β s h : ℝ} (hg : 
     have e : ⟪s • third 1 - (1 - s) • third 2, w⟫ = ⟪third 1, w⟫ + (1 - s) * ⟪third 0, w⟫ := by
       simp [third, PiLp.inner_apply, Fin.sum_univ_three]; ring
     rw [e]
-    nlinarith [mul_le_mul_of_nonneg_left a0 (sub_nonneg.2 hs1), mul_nonneg hβ hz, mul_nonneg (sub_nonneg.2 hs1) hz]
+    linarith only [hz, a1, mul_le_mul_of_nonneg_left a0 (sub_nonneg.2 hs1), mul_nonneg hβ hz, mul_nonneg (sub_nonneg.2 hs1) hz]
   rw [div_lt_iff₀ hm] at h4
   have hs1' : s < 1 := by
     refine lt_of_le_of_ne hs1 ?_
     rintro rfl; linarith
   refine ThreefoldHexagon.isLocallyRupert_of_witnesses h₃ V g β s h hg1 ?_ hs hs1' hh hV hS
-  rw [lt_div_iff₀ (by nlinarith)]; nlinarith
+  rw [lt_div_iff₀ (by linarith only [hq])]; linarith only [h4]
 
 end Witnesses
 
@@ -65,9 +65,9 @@ theorem exists_frame {a : Fin 3 → ℝ³} {e : ℝ³} (h1 : ∀ i, ⟪a i, a i�
   have i01 : ⟪a 0, a 1⟫ = -1 / 2 := by linarith
   have i02 : ⟪a 0, a 2⟫ = -1 / 2 := by linarith
   have i12 : ⟪a 1, a 2⟫ = -1 / 2 := by linarith
-  have i10 : ⟪a 1, a 0⟫ = -1 / 2 := by linarith
-  have i20 : ⟪a 2, a 0⟫ = -1 / 2 := by linarith
-  have i21 : ⟪a 2, a 1⟫ = -1 / 2 := by linarith
+  have i10 : ⟪a 1, a 0⟫ = -1 / 2 := by linarith only [c10, c20, c21, k0, k1, k2]
+  have i20 : ⟪a 2, a 0⟫ = -1 / 2 := by linarith only [c10, c20, c21, k0, k1, k2]
+  have i21 : ⟪a 2, a 1⟫ = -1 / 2 := by linarith only [c10, c20, c21, k0, k1, k2]
   have hea : ∀ i, ⟪e, a i⟫ = 0 := fun i => by rw [real_inner_comm, hae]
   have h3 : (0 : ℝ) < √3 := by positivity
   have hn : ∀ i, ‖a i‖ = 1 := fun i => by rw [norm_eq_sqrt_real_inner, h1, Real.sqrt_one]
@@ -75,7 +75,7 @@ theorem exists_frame {a : Fin 3 → ℝ³} {e : ℝ³} (h1 : ∀ i, ⟪a i, a i�
   have hn12 : ‖(√3)⁻¹ • (a 1 - a 2)‖ = 1 := by
     rw [norm_eq_sqrt_real_inner, Real.sqrt_eq_one, inner_smul_left, inner_smul_right, inner_sub_left, inner_sub_right, inner_sub_right, h1, h1, i12, i21,
       RCLike.conj_to_real]
-    field_simp; linarith [sqrt3]
+    field_simp; linarith only [sqrt3]
   let v : Fin 3 → ℝ³ := ![a 0, (√3)⁻¹ • (a 1 - a 2), e]
   have hon : Orthonormal ℝ v := by
     rw [orthonormal_iff_ite]
@@ -89,7 +89,7 @@ theorem exists_frame {a : Fin 3 → ℝ³} {e : ℝ³} (h1 : ∀ i, ⟪a i, a i�
     rw [hB]
     fin_cases i <;> fin_cases j <;>
       simp [v, third, inner_smul_left, inner_sub_left, i01, i02, i12, i10, i20, i21, hea, hn] <;>
-      (field_simp; linarith [sqrt3])
+      (field_simp; linarith only [sqrt3])
   · ext j
     rw [hB]
     fin_cases j <;> simp [v, inner_smul_left, inner_sub_left, hne, hae]
@@ -172,7 +172,7 @@ theorem isLocallyRupert_of_frame {V : Finset ℝ³} (hV : ConvexIndependent ℝ 
     change f '' interior _ = interior (f '' _) at this
     rw [← this]; exact hi.image f
   have hm : 0 < 2 - s := by linarith
-  have hq : 0 < 1 - s + s * s := by nlinarith
+  have hq : 0 < 1 - s + s * s := by nlinarith only [hs]
   -- the forms in the new coordinates
   have ka : ∀ i x, ⟪a i, x - p⟫ = R * ⟪third i, f x⟫ := fun i x => by
     rw [← hΦ, inner_smul_right, Φ.inner_map_map]; field_simp
@@ -187,7 +187,7 @@ theorem isLocallyRupert_of_frame {V : Finset ℝ³} (hV : ConvexIndependent ℝ 
     rw [hg]; field_simp
   have cA : ∀ i x, ⟪a i, x - p⟫ + t * ⟪e, x - p⟫ ≤ R ↔ ⟪third i, f x⟫ + (f x) 2 / (1 / t) ≤ 1 := fun i x => by
     rw [ka, ke, div_div_eq_mul_div, div_one, show R * ⟪third i, f x⟫ + t * (R * (f x) 2) = R * (⟪third i, f x⟫ + (f x) 2 * t) by ring]
-    exact ⟨fun h5 => le_of_mul_le_mul_left (by linarith) hR, fun h5 => by nlinarith⟩
+    exact ⟨fun h5 => le_of_mul_le_mul_left (by linarith) hR, fun h5 => by nlinarith only [hR, h5]⟩
   have cB : ∀ i i' x, l * ⟪s • a i - (1 - s) • a i', x - p⟫ + t' * ⟪e, x - p⟫ ≤ D ↔
       ⟪s • third i - (1 - s) • third i', f x⟫ - -(t' / (l * t)) * ((f x) 2 / (1 / t)) ≤ g * (1 - s + s * s) / (2 - s) := fun i i' x => by
     rw [kb, ke, hgc, le_div_iff₀ (mul_pos hl hR)]
@@ -232,7 +232,7 @@ theorem isLocallyRupert_of_order {V : Finset ℝ³} (hV : ConvexIndependent ℝ 
   set x1 := ⟪L a, b⟫ with hx1
   set x2 := ⟪L (L a), b⟫ with hx2
   have h12 : 0 < x1 - x2 := by
-    refine lt_of_le_of_ne (by linarith) fun h => hbA ⟨?_, ?_, ?_⟩ <;> linarith
+    refine lt_of_le_of_ne (by linarith) fun h => hbA ⟨?_, ?_, ?_⟩ <;> linarith only [o1, o2, hsum, h]
   set l := 2 / 3 * (x1 - x2) with hl
   set s := (x1 - x0) / (x1 - x2) with hs
   have hl0 : 0 < l := by positivity
@@ -243,9 +243,9 @@ theorem isLocallyRupert_of_order {V : Finset ℝ³} (hV : ConvexIndependent ℝ 
     rw [real_inner_comm, ← L.inner_map_map, hL]
   have i00 := congrArg (fun y => ⟪y, a⟫) ha0
   simp only [inner_add_left, inner_zero_left, ha, i20] at i00
-  have j10 : ⟪L a, a⟫ = -1 / 2 := by linarith
-  have j20 : ⟪L (L a), a⟫ = -1 / 2 := by linarith
-  have j21 : ⟪L (L a), L a⟫ = -1 / 2 := by linarith
+  have j10 : ⟪L a, a⟫ = -1 / 2 := by linarith only [i00]
+  have j20 : ⟪L (L a), a⟫ = -1 / 2 := by linarith only [i20, i00]
+  have j21 : ⟪L (L a), L a⟫ = -1 / 2 := by linarith only [i10, i00]
   have eb : b = l • (s • L a - (1 - s) • L (L a)) := by
     refine sub_eq_zero.1 (eq_zero_of_frame hA1 hA0 he hAe (fun i => ?_) ?_)
     · have k : ∀ y : ℝ³, ⟪y, b - l • (s • L a - (1 - s) • L (L a))⟫ =
@@ -258,9 +258,9 @@ theorem isLocallyRupert_of_order {V : Finset ℝ³} (hV : ConvexIndependent ℝ 
       have n2 : ⟪L (L a), L (L a)⟫ = 1 := hA1 2
       rw [k]
       fin_cases i <;> simp only [A, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-      · rw [show ⟪a, L a⟫ = -1 / 2 by linarith, show ⟪a, L (L a)⟫ = -1 / 2 by linarith, ← hx0]; linarith
-      · rw [n1, show ⟪L a, L (L a)⟫ = -1 / 2 by linarith, ← hx1]; linarith
-      · rw [n2, j21, ← hx2]; linarith
+      · rw [show ⟪a, L a⟫ = -1 / 2 by linarith only [i00, c1], show ⟪a, L (L a)⟫ = -1 / 2 by linarith only [i20, i00, c2], ← hx0]; linarith only [hsum]
+      · rw [n1, show ⟪L a, L (L a)⟫ = -1 / 2 by linarith only [i10, i00, c3], ← hx1]; linarith only [hsum]
+      · rw [n2, j21, ← hx2]; linarith only [hsum]
     · have c1 : ⟪e, L a⟫ = 0 := by rw [real_inner_comm]; exact hAe 1
       have c2 : ⟪e, L (L a)⟫ = 0 := by rw [real_inner_comm]; exact hAe 2
       have c0 : ⟪e, b⟫ = 0 := by rw [real_inner_comm, hbe]
@@ -273,7 +273,8 @@ theorem isLocallyRupert_of_order {V : Finset ℝ³} (hV : ConvexIndependent ℝ 
   have b1 : ∀ z, ⟪L b, z⟫ = l * ⟪s • L (L a) - (1 - s) • a, z⟫ := fun z => by rw [← hin, ← eb1]
   have b2 : ∀ z, ⟪L (L b), z⟫ = l * ⟪s • a - (1 - s) • L a, z⟫ := fun z => by rw [← hin, ← eb2]
   refine isLocallyRupert_of_frame h₁ h₂ h₃ hV hi hA1 hA0 he hAe (p := p) (t' := t') ht hR hD hl0 (s := s)
-    (div_nonneg (by linarith) h12.le) ((div_le_one h12).2 (by linarith)) (fun x => ?_) hw (fun i => ?_) ((b0 (w - p)) ▸ hw2)
+    (div_nonneg (by linarith only [o1]) h12.le) ((div_le_one h12).2 (by linarith only [o2])) (fun x => ?_) hw (fun i => ?_)
+      ((b0 (w - p)) ▸ hw2)
   · rw [hK, b0, b1, b2]
     constructor
     · rintro ⟨h, ⟨x1, x2, x3⟩, y1, y2, y3⟩

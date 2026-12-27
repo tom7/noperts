@@ -1,6 +1,29 @@
 module
 
-public import Minimality.OpenSeven
+public import Minimality.TailClassALits
+public import Minimality.TailK2Closed
+public import MathlibSubset
+public import Minimality.SeamT1Neg
+public import Minimality.SeamT1Pos
+public import Minimality.MidG0SeamT1
+public import Minimality.FaceTieBridge
+public import Minimality.ResidueRows
+public import Minimality.FaceCircleClosed
+public import Minimality.SeamInstances
+public import Minimality.SeamRouteFrame
+public import Minimality.MidG0SeamS
+public import Minimality.K02General
+public import Minimality.SeamRouteLits
+public import Minimality.SeamRowC05264
+public import Minimality.SeamCovers
+public import Minimality.Type24A1Tie
+public import Minimality.MidG0SeamT1B
+public import Minimality.Type24CornerOpen
+public import Minimality.Type24HoleStatement
+public import Minimality.EdgeTiltBD
+public import Minimality.EdgeViewLink
+import Mathlib.Topology.GDelta.MetrizableSpace
+public import Minimality.TailSplit
 public import Minimality.TailLam2Neg
 public import Minimality.HeadMirrorMid
 
@@ -12,49 +35,13 @@ set_option maxHeartbeats 4000000
 namespace Minimality.OffBandWlog
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
-  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly Minimality.T24
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
+  Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly Minimality.T24
   Minimality.Frame Minimality.T24.TailCerts Minimality.T24.ResidueRows Minimality.TailFlipFacet
   Minimality.T24.Corner Minimality.T24.Stmt Minimality.TailWire Minimality.TailSplit
   Minimality.TailK2Wire Minimality.TailK2Close Minimality.T24.Sym Minimality.TailMirror
-  Minimality.TailLam2Split Minimality.OpenSeven Minimality.HeadMirrorMid
+    Minimality.HeadMirrorMid
   Minimality.T24.ChamberAssembly Minimality.T24.M4
-
-/-- Step 1: the off-band class-B core with `0 ≤ LamD` (the `LamD < 0` half is free). -/
-def OffBandL : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → HasInwardMotion (univ.image x)
-
-theorem offBand_of_L (h : OffBandL) : TailClassBOffBandOpen := by
-  intro x F s t hdom hT hr hL hC
-  have C := tailCtx_of hdom hT
-  by_cases hL' : 0 ≤ LamD (Yf x)
-  · exact h x F s t hdom hT hr hL hC hL'
-  · exact Minimality.TailLam2Neg.tail_lam_neg_rupert' F C.hs C.ht C.hx3
-      (T24.TailCerts.frameE_det_ne_of_fac F) (not_le.1 hL') C.hnf
-
-/-- `sigma = f8(x2) - f8(x5)`. -/
-noncomputable def sigma542 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : ℝ :=
-  F.f 8 (x 2) - F.f 8 (x 5)
-
-/-- `tau = f6(x6) - f6(x4)`. -/
-noncomputable def tau542 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : ℝ :=
-  F.f 6 (x 6) - F.f 6 (x 4)
-
-/-- Half with `g' < 0` and `Delta = sigma - tau <= 0`. -/
-def OffBandHalf : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) < 0 →
-      sigma542 F ≤ tau542 F → HasInwardMotion (univ.image x)
-
-/-- Residue: the mirror lies on the seam `g' = 0`. -/
-def OffBandSeamTie : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
-    CoreRestDomain x F s t → Tail x → ⟪F.N 0, x 3 - x 6⟫ < 0 → 0 ≤ Lam2 x →
-      0 ≤ ⟪F.N 2, x 6 - x 3⟫ → 0 ≤ LamD (Yf x) → gdet (x ∘ pi24) = 0 →
-      HasInwardMotion (univ.image x)
 
 /-- `mirror_or_hole` remembering that the mirror facet data is `sym24 F` as functions. -/
 private theorem mirror_or_hole' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
@@ -87,31 +74,6 @@ theorem mirror_dom' {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
   by_cases hRup : HasInwardMotion (univ.image (x ∘ pi24))
   · exact Or.inl (hasInwardMotion_of_comp_pi24 hRup)
   · exact Or.inr ⟨G, hGf, hO', hG, hL, hF, ht, hs, hx3', hRup⟩
-
-/-- Mirror swaps `Lam2` and `LamD`. -/
-theorem lam_mirror {x : Fin 7 → ℝ³} (hdet : (frameE x 1 0 2 6).det ≠ 0) :
-    Lam2 (x ∘ pi24) = LamD (Yf x) ∧ LamD (Yf (x ∘ pi24)) = Lam2 x := by
-  have hf : Yf (x ∘ pi24) = fun j => Yf x (pi24 j) ∘ TailLam2Neg.sg :=
-    funext (TailLam2Neg.frameY_pi24 hdet)
-  have e4 : pi24 4 = 5 := rfl
-  have e5 : pi24 5 = 4 := rfl
-  have e0 : pi24 0 = 0 := rfl
-  have e6 : pi24 6 = 2 := rfl
-  have e3 : pi24 3 = 3 := rfl
-  have e2 : pi24 2 = 6 := rfl
-  constructor
-  · unfold Lam2 LamD aD
-    rw [hf]
-    simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Pi.sub_apply, Function.comp_apply]
-    simp [e4, e5, e0, e6, e3, e2, TailLam2Neg.sg, Equiv.swap_apply_def]
-    ring
-  · unfold Lam2 LamD aD
-    rw [hf]
-    simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val, Pi.sub_apply, Function.comp_apply]
-    simp [e4, e5, e0, e6, e3, e2, TailLam2Neg.sg, Equiv.swap_apply_def]
-    ring
 
 /-- Off band (`0 ≤ ⟪N2, x6 - x3⟫`) forces `g' ≤ 0`. -/
 private theorem gdet_mirror_nonpos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
@@ -154,45 +116,5 @@ private theorem gdet_mirror_nonpos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val, Pi.sub_apply] at hD ⊢
   linarith
-
-theorem offBandL_of (h1 : OffBandHalf) (h2 : OffBandSeamTie) : OffBandL := by
-  intro x F s t hdom hT hr hL hC hLD
-  have hdet := frameE_det_ne_of_fac F
-  have hg' := gdet_mirror_nonpos F hC
-  rcases hg'.lt_or_eq with hlt | heq
-  · by_cases hst : sigma542 F ≤ tau542 F
-    · exact h1 x F s t hdom hT hr hL hC hLD hlt hst
-    · rcases mirror_dom' hdom with hR | ⟨G, hGf, hd⟩
-      · exact hR
-      have C := tailCtx_of hdom hT
-      have hlam := lam_mirror hdet
-      have hcc : (x ∘ pi24) ∘ pi24 = x := by
-        funext i; simp [Function.comp_apply, pi24_pi24]
-      have eN : ∀ (u : Fin 9) (a b : ℝ³), ⟪G.N u, a - b⟫ = F.f (sig24 u) a - F.f (sig24 u) b := by
-        intro u a b
-        rw [← G.hN, hGf, hGf]
-      have hB : ⟪G.N 0, (x ∘ pi24) 3 - (x ∘ pi24) 6⟫ < 0 := by
-        rw [eN]
-        have := F.hN 1 (x 2) (x 3)
-        have hC1 := C.hB
-        change F.f 1 (x 3) - F.f 1 (x 2) < 0
-        linarith
-      have hO : 0 ≤ ⟪G.N 2, (x ∘ pi24) 6 - (x ∘ pi24) 3⟫ := by
-        rw [eN]
-        have := F.hN 4 (x 2) (x 3)
-        have hC1 := C.hE
-        change 0 ≤ F.f 4 (x 2) - F.f 4 (x 3)
-        linarith
-      have hsig : sigma542 G ≤ tau542 G := by
-        unfold sigma542 tau542
-        rw [hGf, hGf, hGf, hGf]
-        unfold sigma542 tau542 at hst
-        change F.f 6 (x 6) - F.f 6 (x 4) ≤ F.f 8 (x 2) - F.f 8 (x 5)
-        linarith
-      have hT' : Tail (x ∘ pi24) := hlt
-      have hr' := h1 (x ∘ pi24) G t s hd hT' hB (by rw [hlam.1]; exact hLD) hO
-        (by rw [hlam.2]; exact hL) (by rw [hcc]; exact hT) hsig
-      exact hasInwardMotion_of_comp_pi24 hr'
-  · exact h2 x F s t hdom hT hr hL hC hLD heq
 
 end Minimality.OffBandWlog

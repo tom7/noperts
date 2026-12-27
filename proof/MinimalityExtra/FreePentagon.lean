@@ -80,7 +80,7 @@ theorem eventually_quad {A B C : ℝ} (h : LexPos3 A B C) : ∀ᶠ e in 𝓝[>] 
   rcases h with h | ⟨rfl, h | ⟨rfl, h⟩⟩
   · exact hc _ (by fun_prop) (by simpa using h)
   · filter_upwards [hc (fun e => B + e * C) (by fun_prop) (by simpa using h), h0] with e h1 h2
-    have := mul_pos h2 h1; nlinarith
+    have := mul_pos h2 h1; linarith only [this]
   · filter_upwards [h0] with e h2
     have := mul_pos (pow_pos h2 2) h; linarith
 
@@ -191,11 +191,11 @@ theorem hasInwardMotion_of_pentagon {V : Finset ℝ³} {u T B F D L : ℝ³} (mT
   have nl : ∀ y : ℝ³, det3 (-l) y u = det3 y l u := fun y => by simp only [det3_expand, PiLp.neg_apply]; ring
   have v0 := vel b T (.inr ⟨by rw [b0, mul_zero], .inr ⟨by rw [b0, sub_self, n0]; ring, by rw [b0]; linarith⟩⟩)
   have v1 := vel b B (.inr ⟨by rw [b0, mul_zero], .inl (by rw [b0, ← hb]; linarith)⟩)
-  have v2 := vel (f - b) B (.inl (by rw [sb, b0, ← hb]; nlinarith))
-  have v3 := vel (f - b) F (.inl (by rw [sb, b0, ← hf]; nlinarith))
-  have v4 := vel (d - f) F (.inl (by rw [sb, ← hf]; nlinarith))
-  have v5 := vel (d - f) D (.inl (by rw [sb, ← hd]; nlinarith))
-  have v6 := vel (l - d) D (.inl (by rw [sb, ← hd]; nlinarith))
+  have v2 := vel (f - b) B (.inl (by rw [sb, b0, ← hb]; nlinarith only [z₁, y₀, wb, wl]))
+  have v3 := vel (f - b) F (.inl (by rw [sb, b0, ← hf]; nlinarith only [z₂, y₀, wf, wl]))
+  have v4 := vel (d - f) F (.inl (by rw [sb, ← hf]; nlinarith only [z₂, y₁, wf, wl]))
+  have v5 := vel (d - f) D (.inl (by rw [sb, ← hd]; nlinarith only [z₃, y₁, wd, wl]))
+  have v6 := vel (l - d) D (.inl (by rw [sb, ← hd]; nlinarith only [z₃, y₂, wd, wl]))
   have v7 := vel (l - d) L (.inr ⟨by rw [← hl, sub_self, zero_mul], .inl (by rw [sb, ← hl]; linarith)⟩)
   have v8 := vel (-l) L (.inr ⟨by rw [← hl, sub_self, zero_mul], .inr ⟨by
     rw [nl, ← hl, hκ]; simp only [shadowInner, inner_neg_left]; ring, by rw [nl, nl, l0]; linarith⟩⟩)

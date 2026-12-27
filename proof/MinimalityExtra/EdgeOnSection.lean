@@ -50,7 +50,7 @@ theorem mem_of_sides {K : Set ℝ³} (hK : Convex ℝ K) {f g p : ℝ³} {c x₀
     (hl : x₀ * Y < x₁ * X) (hr : y₁ * (X - c) < (y₀ - c) * Y) (ht : (y₀ - x₀) * (Y - x₁) < (y₁ - x₁) * (X - x₀)) :
     p + X • f + Y • g ∈ K := by
   obtain ⟨α, β, γ, δ, hα, hβ, hγ, hδ, hs, h⟩ := combo_of_turns (a := ![-X, -Y]) (b := ![c - X, -Y])
-    (x := ![x₀ - X, x₁ - Y]) (y := ![y₀ - X, y₁ - Y]) (by simp; nlinarith [mul_nonneg hc hY]) (by simp; linarith)
+    (x := ![x₀ - X, x₁ - Y]) (y := ![y₀ - X, y₁ - Y]) (by simp; linarith only [mul_nonneg hc hY]) (by simp; linarith)
     (by simp; linarith) (by simp; linarith)
   have k0 := h 0
   have k1 := h 1
@@ -78,7 +78,7 @@ theorem mem_of_level {K : Set ℝ³} (hK : Convex ℝ K) {f g p : ℝ³} {c h x�
   set l := x₀ / h * Y with hl'
   set r := c - (c - y₀) / h * Y with hr'
   have hd : 0 < r - l := by linarith
-  have hm := hK hL hR (div_nonneg (by linarith : 0 ≤ r - X) hd.le) (div_nonneg (by linarith : 0 ≤ X - l) hd.le)
+  have hm := hK hL hR (div_nonneg (by linarith only [hr] : 0 ≤ r - X) hd.le) (div_nonneg (by linarith : 0 ≤ X - l) hd.le)
     (by field_simp; ring)
   convert hm using 1
   have eL : (1 - Y / h) • p + (Y / h) • (p + x₀ • f + h • g) = p + l • f + Y • g := by
@@ -183,8 +183,8 @@ theorem edgeLongerThanShadowIsRupert : EdgeLongerThanShadowIsRupert := by
     near_one (a := Y) (b := 0) (a' := 0) (b' := h) (by linarith),
     near_one (a := x₀ / h * Y) (b := 0) (a' := t + X) (b' := 0) (by linarith),
     near_one (a := t + X) (b := 0) (a' := -((c - y₀) / h * Y)) (b' := c) (by linarith)] with s hs kt kl kr
-  have hs0 : (0 : ℝ) ≤ s := by have : (1 : ℝ) < s := hs; linarith
-  exact mem_of_level (convex_convexHull ℝ _) h1 h2 h3 h4 (mul_nonneg hs0 k0) (by linarith) (by linarith) (by linarith)
+  have hs0 : (0 : ℝ) ≤ s := by have : (1 : ℝ) < s := hs; linarith only [this]
+  exact mem_of_level (convex_convexHull ℝ _) h1 h2 h3 h4 (mul_nonneg hs0 k0) (by linarith only [kt]) (by linarith only [kl]) (by linarith)
 
 /-- The general case with `t` eliminated, if `y` is farther from the edge than `x`: two inequalities for each pair of points. -/
 theorem isRupert_of_edge_two_bounds {V : Finset ℝ³} {e f : Fin 2 → ℝ³} {o p : ℝ³} {c x₀ x₁ y₀ y₁ : ℝ} (he : Orthonormal ℝ e)
@@ -201,7 +201,7 @@ theorem isRupert_of_edge_two_bounds {V : Finset ℝ³} {e f : Fin 2 → ℝ³} {
       have := hw v hv w hw'
       rw [show w - v = (w - o) - (v - o) by abel, inner_sub_right] at this
       rw [sub_lt_iff_lt_add]
-      exact max_lt (by linarith) (by linarith))
+      exact max_lt (by linarith only [this]) (by linarith))
   refine shadowInQuadrilateralSectionIsRupert V e f (o - t • e 0) p c x₀ x₁ y₀ y₁ he hf hV hc h1 h2 h3 h4 fun v hv => ?_
   obtain ⟨kl, kr⟩ := ht v hv
   obtain ⟨s0, s1⟩ := shift_coord he o v t

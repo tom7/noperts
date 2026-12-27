@@ -42,9 +42,9 @@ theorem twoEdges_ineq {x y z h M P Q B : ℝ} (hs : x + y + z = 1) (hz : 0 ≤ z
   have h2 : (1 - x) * Q * M ≤ (1 - x) * B * M :=
     mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hB (by linarith)) hM0.le
   have h3 : 0 ≤ z * (Q - P) * M := mul_nonneg hzP hM0.le
-  refine ⟨hx1, by rw [e]; nlinarith, fun h0 => ?_⟩
+  refine ⟨hx1, by rw [e]; linarith only [h1, h2, h3], fun h0 => ?_⟩
   rw [e] at h0
-  have h4 : z * (Q - P) * M = 0 := by nlinarith
+  have h4 : z * (Q - P) * M = 0 := by linarith only [h1, h2, h3, h0]
   exact (mul_eq_zero.1 ((mul_eq_zero.1 h4).resolve_right hM0.ne')).resolve_right (by linarith)
 
 /-- An affine function in affine coordinates. -/
@@ -87,11 +87,11 @@ theorem triangularAt_of_closer {V : Finset ℝ³} {χ φ ψ α : ℝ³ →ᵃ[�
     have e2 := affine_combo χ h0
     have e3 := affine_combo α h0
     rw [φp, φm, φq] at e1
-    have g2 : g 2 = 0 := (mul_eq_zero.1 (show g 2 * φ t = 0 by linarith)).resolve_right φt
+    have g2 : g 2 = 0 := (mul_eq_zero.1 (show g 2 * φ t = 0 by linarith only [e1])).resolve_right φt
     rw [χp, χq, g2] at e2
-    have g0 : g 0 = 0 := (mul_eq_zero.1 (show g 0 * χ m = 0 by linarith)).resolve_right χm.ne
+    have g0 : g 0 = 0 := (mul_eq_zero.1 (show g 0 * χ m = 0 by linarith only [e2])).resolve_right χm.ne
     rw [αm, αq, g2, g0] at e3
-    have g1 : g 1 = 0 := (mul_eq_zero.1 (show g 1 * α p = 0 by linarith)).resolve_right αp.ne
+    have g1 : g 1 = 0 := (mul_eq_zero.1 (show g 1 * α p = 0 by linarith only [e3])).resolve_right αp.ne
     intro i; fin_cases i <;> assumption
   -- a point of the face `φ`
   have key : ∀ u ∈ V, φ u = 0 → χ u * ψ b + ψ u * χ a ≤ χ a * ψ b ∧
@@ -103,7 +103,7 @@ theorem triangularAt_of_closer {V : Finset ℝ³} {χ φ ψ α : ℝ³ →ᵃ[�
     have e3 := affine_combo α h
     have e4 := affine_combo ψ h
     rw [φp, φm, φq, hφu] at e1
-    have z0 : z = 0 := (mul_eq_zero.1 (show z * φ t = 0 by linarith)).resolve_right φt
+    have z0 : z = 0 := (mul_eq_zero.1 (show z * φ t = 0 by linarith only [e1])).resolve_right φt
     rw [z0] at e2 e3 e4 h
     have e2' : χ u = x * χ m := by rw [e2, χp, χq]; ring
     have e4' : ψ u = y * ψ q + (1 - x - y) * ψ p := by rw [e4, ψm]; ring
@@ -111,23 +111,24 @@ theorem triangularAt_of_closer {V : Finset ℝ³} {χ φ ψ α : ℝ³ →ᵃ[�
       have h1 : (1 - x - y) * α p ≤ 0 := by
         have := hα u hu
         rw [e3, αm, αq] at this
-        linarith
+        linarith only [this]
       by_contra hc
-      linarith [mul_pos_of_neg_of_neg (not_le.1 hc) αp]
+      linarith only [h1, mul_pos_of_neg_of_neg (not_le.1 hc) αp]
     obtain ⟨hx1, h1, h2⟩ := twoEdges_ineq (x := x) (y := y) (z := 1 - x - y) (h := -χ m) (M := -χ a) (P := -ψ p)
-      (Q := -ψ q) (B := -ψ b) (by ring) hz (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
-      (by linarith [(hV u hu).1]) (by linarith [(hV u hu).2.2.1])
-    refine ⟨by rw [e2', e4']; linarith, fun h0 => ?_⟩
-    have hz0 := h2 (by rw [e2', e4'] at h0; linarith)
+      (Q := -ψ q) (B := -ψ b) (by ring) hz (by linarith only [χm]) (by linarith only [am]) (by linarith only [ψp])
+        (by linarith only [hψ]) (by linarith only [bq])
+      (by linarith only [e2', (hV u hu).1]) (by linarith only [e4', (hV u hu).2.2.1])
+    refine ⟨by rw [e2', e4']; linarith only [h1], fun h0 => ?_⟩
+    have hz0 := h2 (by rw [e2', e4'] at h0; linarith only [h1, h0])
     -- `u` is on the line `mq`
-    have hy : y = 1 - x := by linarith
+    have hy : y = 1 - x := by linarith only [hz, hz0]
     subst hy
     by_cases hum : u = m
     · right; rw [hum, ψm]
     by_cases huq : u = q
     · left; rw [huq, χq]
     exfalso
-    have hmq : m ≠ q := by rintro rfl; linarith
+    have hmq : m ≠ q := by rintro rfl; linarith only [χm, χq]
     apply hline q hq m hm u hu hmq.symm (Ne.symm huq) (Ne.symm hum)
     have : u - q = x • (m - q) := by
       calc u - q = (u - p) - (q - p) := by abel
@@ -173,17 +174,18 @@ theorem closer_or_closer {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p q r s : ℝ³} (φp 
   -- `l ≤ k` and `l' ≤ k'`, so both are equal
   have d1 : l ≤ k := by
     by_contra h
-    nlinarith [mul_pos_of_neg_of_neg (show k - l < 0 by linarith) (show ψ p < 0 by linarith), mul_nonneg hk (sub_pos.2 c1).le]
+    linarith only [b1, b2, mul_pos_of_neg_of_neg (show k - l < 0 by linarith only [h]) (show ψ p < 0 by linarith only [ψq, c1]),
+      mul_nonneg hk (sub_pos.2 c1).le]
   have d2 : l' ≤ k' := by
     by_contra h
-    nlinarith [mul_pos_of_neg_of_neg (show k' - l' < 0 by linarith) (show φ r < 0 by linarith),
+    linarith only [a1, a2, mul_pos_of_neg_of_neg (show k' - l' < 0 by linarith only [h]) (show φ r < 0 by linarith only [φs, c2]),
       mul_nonneg hk' (sub_pos.2 c2).le]
   have e1 : k = l := by linarith
   have e2 : k' = l' := by linarith
   subst e1 e2
   have g1 := (mul_eq_zero.1 (show k * (ψ p - ψ q) = 0 by linarith)).resolve_right (by linarith)
   have g2 := (mul_eq_zero.1 (show k' * (φ r - φ s) = 0 by linarith)).resolve_right (by linarith)
-  linarith
+  linarith only [hkk, g1, g2]
 
 /-- **Two edges of a face.** -/
 theorem hasInwardMotion_of_twoEdges {V : Finset ℝ³} {χ φ ψ α β : ℝ³ →ᵃ[ℝ] ℝ} {p q r s m n : ℝ³}
@@ -210,7 +212,7 @@ theorem hasInwardMotion_of_twoEdges {V : Finset ℝ³} {χ φ ψ α β : ℝ³ �
       · exact ⟨q, fun h1 => hψ (h0.trans h1.symm)⟩
       · exact ⟨p, h0⟩
     obtain ⟨a, ha, b, hb, hS⟩ := triangularAt_of_closer hci hs hn
-      (fun v hv => ⟨(hV v hv).1, (hV v hv).2.2.1, (hV v hv).2.1, by have := (hV v hv).2.2.2; tauto⟩)
+      (fun v hv => ⟨(hV v hv).1, (hV v hv).2.2.1, (hV v hv).2.1, by have := (hV v hv).2.2.2; clear * - this; tauto⟩)
       χr χs ψr ψs ht ψn φn χn βn βs βr hβ (hV r hr).2.1 h
     exact hS.hasInwardMotion hci hp hq hpq χp χq φp φq hb ha
 

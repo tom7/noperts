@@ -217,13 +217,13 @@ theorem _root_.MinimalityExtra.quadrilateralOutlineAlternates : QuadrilateralOut
       have : MinimalityExtra.det3 (x (r 1) - x (r 0)) (x (r 2) - x (r 0)) (-u) = -MinimalityExtra.det3 (x (r 1) - x (r 0)) (x (r 2) - x (r 0)) u := by
         simp only [MinimalityExtra.det3, PiLp.neg_apply]; ring
       rw [this]; linarith
-    rcases alternates_pos hx n1 (neg_ne_zero.2 hu) (neg h1) (neg h2) (neg h3) (neg h4) hB hL with h | h <;> simp only [inner_neg_right, neg_le_neg_iff] at h <;> tauto
+    rcases alternates_pos hx n1 (neg_ne_zero.2 hu) (neg h1) (neg h2) (neg h3) (neg h4) hB hL with h | h <;> simp only [inner_neg_right, neg_le_neg_iff] at h <;> (clear * - h; tauto)
   · obtain ⟨m, p1, q1, s1⟩ := h1
     obtain ⟨m', p2, q2, s2⟩ := h2
     have := s2 (r 0) (ne 0 1 (by decide)) (ne 0 2 (by decide))
     refine absurd hA (area_ne hu p1 q1 (s1 (r 2) (ne 2 0 (by decide)) (ne 2 1 (by decide))) p2 fun h0 => ?_)
     rw [inner_sub_right] at h0 this; linarith
-  · rcases alternates_pos hx n1 hu h1 h2 h3 h4 hA hL with h | h <;> tauto
+  · rcases alternates_pos hx n1 hu h1 h2 h3 h4 hA hL with h | h <;> (clear * - h; tauto)
 
 /-! ### The bipyramid -/
 

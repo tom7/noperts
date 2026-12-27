@@ -130,24 +130,24 @@ theorem tie_core {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → ℝ)
     have p3 : δ * κ3 * (-M3) ≤ δ * κ3 * K := mul_le_mul_of_nonneg_left e3 (by positivity)
     have pb : δ * κ2 * (-Mb) ≤ δ * κ2 * K := mul_le_mul_of_nonneg_left eb (by positivity)
     have pν : δ * K * (κ3 + κ2) ≤ δ * K * ν :=
-      mul_le_mul_of_nonneg_left (by rw [hνdef]; linarith) (by positivity)
-    have e : ∑ j ∈ J, l j * ζ j * M j = δ * κ3 * (-M3) + δ * κ2 * (-Mb) := by linarith
+      mul_le_mul_of_nonneg_left (by rw [hνdef]; linarith only [h1, h3]) (by positivity)
+    have e : ∑ j ∈ J, l j * ζ j * M j = δ * κ3 * (-M3) + δ * κ2 * (-Mb) := by linarith only [E2m]
     have e2 : δ * κ3 * K + δ * κ2 * K = δ * K * (κ3 + κ2) := by ring
     linarith only [sA, e, p3, pb, pν, e2]
-  have hμ : μ ≤ δ * K * ν / (η * κ) := by rw [le_div_iff₀ hηκ]; linarith
+  have hμ : μ ≤ δ * K * ν / (η * κ) := by rw [le_div_iff₀ hηκ]; linarith only [hA]
   -- (B) E2 dotted with `p`
   have sB : -(L * δ * Z * μ) ≤ ∑ j ∈ J, l j * ζ j * P j := by
     rw [hμdef, mul_sum, ← sum_neg_distrib]
     refine sum_le_sum fun j hj => ?_
     have hz : 0 ≤ ζ j := hη.le.trans (hζ j hj)
-    have h1 : l j * ζ j * (P j + L * δ) ≥ 0 := mul_nonneg (mul_nonneg (hl j hj) hz) (by linarith [hP j hj])
+    have h1 : l j * ζ j * (P j + L * δ) ≥ 0 := mul_nonneg (mul_nonneg (hl j hj) hz) (by linarith only [hP j hj])
     have h2 : l j * (L * δ) * ζ j ≤ l j * (L * δ) * Z :=
       mul_le_mul_of_nonneg_left (hζZ j hj) (mul_nonneg (hl j hj) (mul_nonneg hL hδ.le))
     linarith only [h1, h2]
   have hB : κ3 * P3 + κ2 * Pb ≤ L * Z * μ := by
     have : δ * (κ3 * P3 + κ2 * Pb) ≤ δ * (L * Z * μ) := by
-      have e : δ * (κ3 * P3 + κ2 * Pb) = -(∑ j ∈ J, l j * ζ j * P j) := by linarith
-      rw [e]; linarith
+      have e : δ * (κ3 * P3 + κ2 * Pb) = -(∑ j ∈ J, l j * ζ j * P j) := by linarith only [E2p]
+      rw [e]; linarith only [sB]
     exact le_of_mul_le_mul_left this hδ
   -- (C) E1 dotted with `p`
   have sC : |∑ j ∈ J, l j * P j| ≤ K * μ := by
@@ -158,7 +158,8 @@ theorem tie_core {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → ℝ)
   have hC : -(K * μ) - L * δ * ν ≤ (π3 + κ3) * P3 + κ2 * Pb := by
     have e1 := le_abs_self (∑ j ∈ J, l j * P j)
     have e2 : π1 * Pa ≤ π1 * (L * δ) := mul_le_mul_of_nonneg_left ((le_abs_self Pa).trans hPa) h1
-    have e3 : π1 * (L * δ) ≤ ν * (L * δ) := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
+    have e3 : π1 * (L * δ) ≤ ν * (L * δ) := mul_le_mul_of_nonneg_right (by linarith only [h3, k3,
+        k2]) (by positivity)
     have e4 : ν * (L * δ) = L * δ * ν := by ring
     linarith only [E1p, e1, e2, e3, e4, sC]
   -- (D) `π3 = O(δ ν)`
@@ -170,7 +171,7 @@ theorem tie_core {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → ℝ)
     have hKL : 0 ≤ K + L * Z := by positivity
     have e1 : (K + L * Z) * μ ≤ (K + L * Z) * (δ * K * ν / (η * κ)) :=
       mul_le_mul_of_nonneg_left hμ hKL
-    have e2 : π3 ≤ ((K + L * Z) * μ + L * δ * ν) / c3 := by rw [le_div_iff₀ hc3]; linarith
+    have e2 : π3 ≤ ((K + L * Z) * μ + L * δ * ν) / c3 := by rw [le_div_iff₀ hc3]; linarith only [hD]
     calc π3 ≤ ((K + L * Z) * (δ * K * ν / (η * κ)) + L * δ * ν) / c3 := by
           refine e2.trans ?_; gcongr
       _ = δ * ν * Q := by rw [hQ]; field_simp
@@ -193,19 +194,27 @@ theorem tie_core {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → ℝ)
   have r1 := hR X1 X13 hX1 hX13
   have r2 := hR X2 X23 hX2 hX23
   have r3 := hR T T3a hT hT3a
-  have q1 : π1 * X1a + κ3 * X13 + κ2 * X1b = -(∑ j ∈ J, l j * X1 j) - π3 * X13 := by linarith
-  have q2 : π1 * X2a + κ3 * X23 + κ2 * X2b = -(∑ j ∈ J, l j * X2 j) - π3 * X23 := by linarith
-  have q3 : π1 * Ta + κ3 * T3b + κ2 * Tb = -(∑ j ∈ J, l j * T j) - π3 * T3a := by linarith
+  have q1 : π1 * X1a + κ3 * X13 + κ2 * X1b = -(∑ j ∈ J, l j * X1 j) - π3 * X13 := by
+    linarith only [E1x]
+  have q2 : π1 * X2a + κ3 * X23 + κ2 * X2b = -(∑ j ∈ J, l j * X2 j) - π3 * X23 := by
+    linarith only [E1y]
+  have q3 : π1 * Ta + κ3 * T3b + κ2 * Tb = -(∑ j ∈ J, l j * T j) - π3 * T3a := by linarith only [E3]
   have b1 := cramer3_bound q1 q2 q3 hX13 hX23 hT3b hX1b hX2b hTb r1 r2 r3 hc hdet
-  have q1' : κ3 * X13 + π1 * X1a + κ2 * X1b = -(∑ j ∈ J, l j * X1 j) - π3 * X13 := by linarith
-  have q2' : κ3 * X23 + π1 * X2a + κ2 * X2b = -(∑ j ∈ J, l j * X2 j) - π3 * X23 := by linarith
-  have q3' : κ3 * T3b + π1 * Ta + κ2 * Tb = -(∑ j ∈ J, l j * T j) - π3 * T3a := by linarith
+  have q1' : κ3 * X13 + π1 * X1a + κ2 * X1b = -(∑ j ∈ J, l j * X1 j) - π3 * X13 := by
+    linarith only [E1x]
+  have q2' : κ3 * X23 + π1 * X2a + κ2 * X2b = -(∑ j ∈ J, l j * X2 j) - π3 * X23 := by
+    linarith only [E1y]
+  have q3' : κ3 * T3b + π1 * Ta + κ2 * Tb = -(∑ j ∈ J, l j * T j) - π3 * T3a := by
+    linarith only [E3]
   have b2 := cramer3_bound q1' q2' q3' hX1a hX2a hTa hX1b hX2b hTb r1 r2 r3 hc (by
       refine hdet.trans (le_of_eq ?_)
       rw [← abs_neg]; congr 1; ring)
-  have q1'' : κ2 * X1b + π1 * X1a + κ3 * X13 = -(∑ j ∈ J, l j * X1 j) - π3 * X13 := by linarith
-  have q2'' : κ2 * X2b + π1 * X2a + κ3 * X23 = -(∑ j ∈ J, l j * X2 j) - π3 * X23 := by linarith
-  have q3'' : κ2 * Tb + π1 * Ta + κ3 * T3b = -(∑ j ∈ J, l j * T j) - π3 * T3a := by linarith
+  have q1'' : κ2 * X1b + π1 * X1a + κ3 * X13 = -(∑ j ∈ J, l j * X1 j) - π3 * X13 := by
+    linarith only [E1x]
+  have q2'' : κ2 * X2b + π1 * X2a + κ3 * X23 = -(∑ j ∈ J, l j * X2 j) - π3 * X23 := by
+    linarith only [E1y]
+  have q3'' : κ2 * Tb + π1 * Ta + κ3 * T3b = -(∑ j ∈ J, l j * T j) - π3 * T3a := by
+    linarith only [E3]
   have b3 := cramer3_bound q1'' q2'' q3'' hX1a hX2a hTa hX13 hX23 hT3b r1 r2 r3 hc (by
       refine hdet.trans (le_of_eq ?_)
       congr 1; ring)
@@ -218,7 +227,7 @@ theorem tie_core {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → ℝ)
         have := add_le_add (add_le_add b1 b2) b3
         calc π1 + κ3 + κ2 ≤ _ := this
           _ = 18 * r * K ^ 2 / c := by ring
-      linarith
+      linarith only [this]
     have hr' : r ≤ K * (δ * K * ν / (η * κ)) + K * (δ * ν * Q) := by
       rw [hr]; exact add_le_add (mul_le_mul_of_nonneg_left hμ hK) (mul_le_mul_of_nonneg_left hπ3 hK)
     calc ν ≤ 18 * r * K ^ 2 / c + π3 := e
@@ -227,10 +236,10 @@ theorem tie_core {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → ℝ)
       _ = δ * ν * S := by rw [hS]; field_simp
   have hν : ν = 0 := by
     have : ν * (1 - δ * S) ≤ 0 := by linarith only [hνS]
-    have hpos : 0 < 1 - δ * S := by rw [hS, hQ]; linarith
-    exact le_antisymm (nonpos_of_mul_nonpos_left (by linarith) hpos) hν0
+    have hpos : 0 < 1 - δ * S := by rw [hS, hQ]; linarith only [hsmall]
+    exact le_antisymm (nonpos_of_mul_nonpos_left (by linarith only [hνS]) hpos) hν0
   have hμ' : μ = 0 := le_antisymm (hμ.trans (by rw [hν]; simp)) hμ0
-  refine ⟨fun j hj => (sum_eq_zero_iff_of_nonneg hl).mp hμ' j hj, ?_, ?_, ?_, ?_⟩ <;> linarith
+  refine ⟨fun j hj => (sum_eq_zero_iff_of_nonneg hl).mp hμ' j hj, ?_, ?_, ?_, ?_⟩ <;> linarith only [h1, h3, k3, k2, hν]
 
 end Minimality
 

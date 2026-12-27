@@ -142,10 +142,10 @@ theorem Solid.central (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Finset.uni
   have k2 : 0 < c 2 := pos_of_mul_pos_left (by rw [hc2]; exact p22) R2.le
   have w1 : 0 < q 0 1 - (q 0 0 + q 0 1 + q 0 2 - 1) * c 1 := by
     refine pos_of_mul_pos_left (b := q 1 0 + q 1 1 + q 1 2 - 1) ?_ R1.le
-    linarith [congrArg (fun y => (q 0 0 + q 0 1 + q 0 2 - 1) * y) hc1]
+    linarith only [c01, congrArg (fun y => (q 0 0 + q 0 1 + q 0 2 - 1) * y) hc1]
   have w2 : 0 < q 0 2 - (q 0 0 + q 0 1 + q 0 2 - 1) * c 2 := by
     refine pos_of_mul_pos_left (b := q 2 0 + q 2 1 + q 2 2 - 1) ?_ R2.le
-    linarith [congrArg (fun y => (q 0 0 + q 0 1 + q 0 2 - 1) * y) hc2]
+    linarith only [c02, congrArg (fun y => (q 0 0 + q 0 1 + q 0 2 - 1) * y) hc2]
   have b12 := (less H.g1 (i := 1) (j := 2) (by decide) (by decide)).trans_eq H.ng1
   have b21 := (less H.g2 (i := 2) (j := 1) (by decide) (by decide)).trans_eq H.ng2
   have g1 : ⟪g 1, x 3 - x 6⟫ = 1 := (same H.g1 (i := 1) (by decide) (by decide)).trans H.ng1
@@ -155,14 +155,14 @@ theorem Solid.central (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Finset.uni
     nth_rewrite 1 [hu]; rw [comb']
   rw [H.a0, comb, H.ng1] at g1
   rw [H.a0, comb, H.ng2] at g2
-  have t0 : ⟪t 0, u⟫ < 0 := by rw [hu, comb, H.nt0, e1, e2]; linarith
+  have t0 : ⟪t 0, u⟫ < 0 := by rw [hu, comb, H.nt0, e1, e2]; linarith only [k0]
   have hu0 : u ≠ 0 := fun k => by rw [k, inner_zero_right] at t0; exact lt_irrefl _ t0
   have U : 0 < ⟪u, u⟫ := real_inner_self_pos.2 hu0
   refine (H.level_or hN (u := u) ?_ ?_ ?_ ?_).elim id fun h => ?_
   · intro i; fin_cases i
     · exact t0
-    · change ⟪t 1, u⟫ < 0; rw [hu, comb, H.nt1, e3, e4]; linarith
-    · change ⟪t 2, u⟫ < 0; rw [hu, comb, H.nt2, e5, e6]; linarith
+    · change ⟪t 1, u⟫ < 0; rw [hu, comb, H.nt1, e3, e4]; linarith only [k1]
+    · change ⟪t 2, u⟫ < 0; rw [hu, comb, H.nt2, e5, e6]; linarith only [k2]
   · intro i; fin_cases i
     · change ⟪f 0, u⟫ = 0
       rw [hu, comb, H.nf0, a1]
@@ -198,7 +198,7 @@ theorem Solid.central (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Finset.uni
     have m4 : (q 0 1 - R * c 1) + (q 0 2 - R * c 2) = 1 := by linear_combination hR - R * hs + hc0
     have m5 : (q 0 1 - R * c 1) * ⟪x 3 - x 6, u⟫ + (q 0 2 - R * c 2) * ⟪x 3 - x 6, u⟫ = ⟪x 3 - x 6, u⟫ := by rw [← add_mul, m4, one_mul]
     have m6 : R * c 0 * ⟪x 0 - x 6, u⟫ = q 0 0 * ⟪x 0 - x 6, u⟫ := by rw [← hc0]; ring
-    linarith
+    linarith only [c3, m1, m2, m3, m5, m6]
 
 /-- **The three edges at the tip have the same height.** -/
 theorem Solid.equal_heights (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) {c : Fin 3 → ℝ} (hc : ∀ i, c i * (q i 0 + q i 1 + q i 2 - 1) = q i i)
@@ -322,19 +322,21 @@ theorem Solid.two_views (H : Solid x q t f g) {m : ℝ³} (hm : IsOuterNormal x 
     have u4 : ⟪x 4 - x 6, u⟫ = q 1 0 * ⟪x 0 - x 6, u⟫ + q 1 1 * ⟪x 1 - x 6, u⟫ + q 1 2 * ⟪x 2 - x 6, u⟫ := by rw [H.a1, comb']
     have u5 : ⟪x 5 - x 6, u⟫ = q 2 0 * ⟪x 0 - x 6, u⟫ + q 2 1 * ⟪x 1 - x 6, u⟫ + q 2 2 * ⟪x 2 - x 6, u⟫ := by rw [H.a2, comb']
     have uu : ⟪u, u⟫ = ⟪x 1 - x 6, u⟫ + z * ⟪x 2 - x 6, u⟫ := by nth_rewrite 1 [hu]; rw [comb']; ring
-    have f0 : 0 < ⟪f 0, u⟫ := by rw [hu, comb, H.nf0, a1]; linarith
+    have f0 : 0 < ⟪f 0, u⟫ := by rw [hu, comb, H.nf0, a1]; linarith only [z0]
     have hu0 : u ≠ 0 := fun k => by rw [k, inner_zero_right] at f0; exact lt_irrefl _ f0
     have U : 0 < ⟪u, u⟫ := real_inner_self_pos.2 hu0
     have b21 := h21
-    have F := H.facing hm nm hN (u := u) f0 (by rw [hu, comb, e1, e2]; ring) (by rw [hu, comb, H.nf1]; linarith) (by rw [hu, comb, a3]; linarith) (by rw [hu, comb]; linarith)
-      (by rw [hu, comb, H.ng1]; linarith) (by rw [hu, comb, H.ng2]; linarith) (by rw [hu, comb]; linarith)
+    have F := H.facing hm nm hN (u := u) f0 (by rw [hu, comb, e1, e2]; ring) (by rw [hu, comb, H.nf1]; linarith only [z1])
+      (by rw [hu, comb, a3]; linarith only [z2]) (by rw [hu, comb]; linarith only [z3])
+      (by rw [hu, comb, H.ng1]; linarith only [z4]) (by rw [hu, comb, H.ng2]; linarith only [h21, z0])
+        (by rw [hu, comb]; linarith only [z5])
     have W : ⟪x 5 - x 6, u⟫ - (h * ⟪x 4 - x 6, u⟫ + (1 - h) * ⟪x 1 - x 6, u⟫) = B * ⟪x 1 - x 6, u⟫ - A * ⟪x 2 - x 6, u⟫ := by
       rw [u4, u5, eA, eB]; linear_combination (-⟪x 0 - x 6, u⟫) * h0
     rw [← u1, ← u2, ← uu]
     refine ⟨U, ?_⟩
     rcases F with ⟨F1, F2, F3⟩ | ⟨F1, F2, F3⟩
-    · exact .inl ⟨F1, by linarith [mul_nonneg hh.le (sub_nonneg.2 F3), mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 F2)]⟩
-    · exact .inr ⟨F1, by linarith [mul_nonneg hh.le (sub_nonneg.2 F3), mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 F2)]⟩
+    · exact .inl ⟨F1, by linarith only [W, mul_nonneg hh.le (sub_nonneg.2 F3), mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 F2)]⟩
+    · exact .inr ⟨F1, by linarith only [W, mul_nonneg hh.le (sub_nonneg.2 F3), mul_nonneg (sub_nonneg.2 h1) (sub_nonneg.2 F2)]⟩
   obtain ⟨p1, o1⟩ := key r hr (.inl rfl)
   obtain ⟨p2, o2⟩ := key s hs (.inr rfl)
   exact ratio_false hA hB e hr hAB hBA p1 p2 o1 o2
@@ -355,7 +357,7 @@ theorem Solid.pentagon_aux' (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 
   have w : ∀ n : ℝ³, ⟪n, u⟫ = ⟪n, x 0 - x 6⟫ - ⟪n, x 1 - x 6⟫ := fun n => by rw [hu, inner_sub_right]
   refine rim5' (v := x 2 - x 6) H.injective hu0 3 2 6 0 5 (by decide) (m1 (.inl ?_) (.inl ?_)) (m2 (.inl ?_) (.inl ?_)) (m3 (.inl ?_) (.inr ⟨?_, ?_⟩)) (m4 (.inl ?_) (.inr ⟨?_, hf⟩))
     (m5 (.inr ⟨?_, e'⟩) (.inl ?_)) h3 (by rwa [sub_self, inner_zero_left]) (by rwa [sub_self, inner_zero_left])
-  all_goals simp only [w, H.nf0, H.nt1, H.nt0, H.nt2, H.ng0, H.ng1, H.nf2, a3, e1, e3, e5, e6]; linarith
+  all_goals simp only [w, H.nf0, H.nt1, H.nt0, H.nt2, H.ng0, H.ng1, H.nf2, a3, e1, e3, e5, e6]; linarith only [hb, c0, b01, e, b10]
 
 /-- **The outline `x 3`, `x 2`, `x 6`, `x 0`, `x 5`** next to the direction from `x 1` to `x 0`. -/
 theorem Solid.pentagon' (H : Solid x q t f g) {m : ℝ³} (hm : IsOuterNormal x {3, 4, 5} m) (nm : ⟪m, x 3 - x 6⟫ = 1)
@@ -469,22 +471,22 @@ theorem Shape.solid (S : Shape q b c) (hD : det3 (p 0) (p 1) (p 2) ≠ 0) :
   refine ⟨![t0, t1, t2], ![f0, f1, f2], ![g0, g1, g2], ⟨⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_⟩, ?_, ?_⟩
   · change IsOuterNormal _ _ t0
     refine level (l := 0) (.inr ⟨by decide, ?_⟩) (.inl ⟨by decide, ?_⟩) (.inl ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inl ⟨by decide, rfl⟩) <;>
-      simp only [a00, a01, a02] <;> linarith
+      simp only [a00, a01, a02] <;> linarith only [P00, P10, P20]
   · change IsOuterNormal _ _ t1
     refine level (l := 0) (.inl ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inl ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inl ⟨by decide, rfl⟩) <;>
-      simp only [a10, a11, a12] <;> linarith
+      simp only [a10, a11, a12] <;> linarith only [P01, P11, P21]
   · change IsOuterNormal _ _ t2
     refine level (l := 0) (.inl ⟨by decide, ?_⟩) (.inl ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inl ⟨by decide, rfl⟩) <;>
-      simp only [a20, a21, a22] <;> linarith
+      simp only [a20, a21, a22] <;> linarith only [P02, P12, P22]
   · change IsOuterNormal _ _ f0
     refine level (l := 1) (.inr ⟨by decide, ?_⟩) (.inl ⟨by decide, ?_⟩) (.inl ⟨by decide, ?_⟩) (.inl ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inr ⟨by decide, one_pos⟩) <;>
-      simp only [b00, b01, b02] <;> linarith
+      simp only [b00, b01, b02] <;> linarith only [i0, k0, k01, k02]
   · change IsOuterNormal _ _ f1
     refine level (l := 1) (.inl ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inl ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inl ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inr ⟨by decide, one_pos⟩) <;>
-      simp only [b10, b11, b12] <;> linarith
+      simp only [b10, b11, b12] <;> linarith only [i1, k10, k1, k12]
   · change IsOuterNormal _ _ f2
     refine level (l := 1) (.inl ⟨by decide, ?_⟩) (.inl ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inr ⟨by decide, ?_⟩) (.inl ⟨by decide, ?_⟩) (.inr ⟨by decide, one_pos⟩) <;>
-      simp only [b20, b21, b22] <;> linarith
+      simp only [b20, b21, b22] <;> linarith only [i2, k20, k21, k2]
   · rw [x6, sub_zero]; exact a00
   · rw [x6, sub_zero]; exact a11
   · rw [x6, sub_zero]; exact a22
@@ -574,7 +576,7 @@ theorem Shape.two_views (S : Shape q b c) (hp : LinearIndependent ℝ p) (hh : �
   have j2 : 1 + z < z / c (π 2) := by rw [lt_div_iff₀ (S.c_pos _)]; linarith
   have j3 : z * (1 - 1 / c (π 2)) = z - z / c (π 2) := by ring
   refine ⟨?_, ?_, z3, z4, z5⟩
-  · change 1 - 1 / c (π 1) + z < 0; linarith
+  · change 1 - 1 / c (π 1) + z < 0; linarith only [j1]
   · change 1 + z * (1 - 1 / c (π 2)) < 0; linarith
 
 /-! ## A cyclic second triangle -/
@@ -585,7 +587,7 @@ def cyc (d a b : ℝ) : Fin 3 → Fin 3 → ℝ := ![![d, a, b], ![b, d, a], ![a
 /-- The faces of the solid with a cyclic matrix. Here `a + b = 1 + 2 * d` means that the three piercing numbers are `1 / 3`. -/
 theorem cyc_shape {d a b : ℝ} (hd : 0 < d) (ha : d < a) (hb : d < b) (hs : a + b = 1 + 2 * d) :
     ∃ m n : ℝ, Shape (cyc d a b) (cyc 1 m n) (fun _ => 1 / 3) ∧ (a < b → n < m) := by
-  have hΔ : 0 < a * b - d ^ 2 := by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 hb)]
+  have hΔ : 0 < a * b - d ^ 2 := by nlinarith only [hd, ha, hb, mul_pos (sub_pos.2 ha) (sub_pos.2 hb)]
   obtain ⟨m, hm⟩ : ∃ m, m = (a * (1 - a) - d * (1 - b)) / (a * b - d ^ 2) := ⟨_, rfl⟩
   obtain ⟨n, hn⟩ : ∃ n, n = (b * (1 - b) - d * (1 - a)) / (a * b - d ^ 2) := ⟨_, rfl⟩
   have hm' : m * (a * b - d ^ 2) = a * (1 - a) - d * (1 - b) := by rw [hm, div_mul_cancel₀ _ hΔ.ne']
@@ -595,29 +597,29 @@ theorem cyc_shape {d a b : ℝ} (hd : 0 < d) (ha : d < a) (hb : d < b) (hs : a +
   have m1 : m < 1 := by
     refine lt_of_mul_lt_mul_right (a := a * b - d ^ 2) ?_ hΔ.le
     rw [hm']
-    nlinarith [mul_pos (sub_pos.2 ha) hd]
+    nlinarith only [ha, hs, mul_pos (sub_pos.2 ha) hd]
   have n1 : n < 1 := by
     refine lt_of_mul_lt_mul_right (a := a * b - d ^ 2) ?_ hΔ.le
     rw [hn']
-    nlinarith [mul_pos (sub_pos.2 hb) hd]
+    nlinarith only [hb, hs, mul_pos (sub_pos.2 hb) hd]
   have e3 : d + a * m + b * n < 1 := by
     refine lt_of_mul_lt_mul_right (a := a * b - d ^ 2) ?_ hΔ.le
     have : (d + a * m + b * n) * (a * b - d ^ 2) = d * (a * b - d ^ 2) + a * (a * (1 - a) - d * (1 - b)) + b * (b * (1 - b) - d * (1 - a)) := by linear_combination a * hm' + b * hn'
     rw [this]
-    obtain rfl : b = 1 + 2 * d - a := by linarith
+    obtain rfl : b = 1 + 2 * d - a := by linarith only [hs]
     nlinarith [sq_nonneg (2 * a - 1 - 2 * d), mul_nonneg hd.le (sq_nonneg (2 * a - 1 - 2 * d)), mul_pos hd hd]
   refine ⟨m, n, ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, fun hab => ?_⟩
-  · intro i j; fin_cases i <;> fin_cases j <;> simp [cyc] <;> linarith
+  · intro i j; fin_cases i <;> fin_cases j <;> simp [cyc] <;> linarith only [hd, ha, hb]
   · intro i; norm_num
-  · intro i; fin_cases i <;> simp [cyc, Fin.sum_univ_three] <;> linarith
+  · intro i; fin_cases i <;> simp [cyc, Fin.sum_univ_three] <;> linarith only [hs]
   · intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | (simp [cyc, Fin.sum_univ_three]; linarith)
   · intro i; fin_cases i <;> simp [cyc]
   · intro i l h
     fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | (simp only [cyc, Fin.sum_univ_three]; refine ⟨?_, ?_⟩ <;> simp <;> linarith)
-  · intro i; fin_cases i <;> simp [cyc, Fin.sum_univ_three] <;> linarith
+  · intro i; fin_cases i <;> simp [cyc, Fin.sum_univ_three] <;> linarith only [e3]
   · refine lt_of_mul_lt_mul_right (a := a * b - d ^ 2) ?_ hΔ.le
     rw [hm', hn']
-    nlinarith [mul_pos (sub_pos.2 hab) hd]
+    nlinarith only [ha, hb, hs, mul_pos (sub_pos.2 hab) hd]
 
 /-- A face in the form of `ThirdTurnMirrors.lean`. -/
 theorem face_of_normal {s : Finset (Fin 7)} {m : ℝ³} (h : IsOuterNormal x s m) (hs : s.Nonempty) : SymmetricTricapped.Face x s := by
@@ -647,7 +649,7 @@ theorem cyc_step {d a b m n : ℝ} (hab : a < b) (h2 : b + d ≤ 2 * a) (hmn : n
   rw [← hu] at L
   nth_rewrite 1 [hu] at L
   rw [inner_sub_left] at L
-  have r : ⟪x 0 - x 6, u⟫ + ⟪x 1 - x 6, u⟫ + ⟪x 2 - x 6, u⟫ = 0 := by linarith
+  have r : ⟪x 0 - x 6, u⟫ + ⟪x 1 - x 6, u⟫ + ⟪x 2 - x 6, u⟫ = 0 := by linarith only [s0, s1, u0, u1, u2]
   have u2' : ⟪x 2 - x 6, u⟫ < 0 := by linarith
   refine hN (H.pentagon' hw nw e e' (by rw [hg.1, hg.2]; exact hmn) hf hu (by linarith) u2' ?_)
   rw [a0, a2, comb', comb']
@@ -660,7 +662,7 @@ theorem cyc_step {d a b m n : ℝ} (hab : a < b) (h2 : b + d ≤ 2 * a) (hmn : n
   have j2 := mul_nonneg (sub_nonneg.2 h2) j1.le
   have j3 := mul_pos (sub_pos.2 hab) (neg_pos.2 u2')
   have j4 := mul_pos (sub_pos.2 hab) j1
-  nlinarith
+  nlinarith only [h2, k, u2, j2, j3]
 
 theorem cyclic_aux {d a b : ℝ} (hp : LinearIndependent ℝ p) (hd : 0 < d) (hs : a + b = 1 + 2 * d) (hab : a < b) (ha : d + 1 / 3 ≤ a) : IsLocallyRupert (tipAndTwoTriangles p (cyc d a b)) := by
   obtain ⟨m, n, S, hmn⟩ := cyc_shape hd (by linarith) (by linarith) hs
@@ -668,9 +670,10 @@ theorem cyclic_aux {d a b : ℝ} (hp : LinearIndependent ℝ p) (hd : 0 < d) (hs
   have hD : det3 (p 0) (p 1) (p 2) ≠ 0 := DistortedTriangle.det3_ne_zero_of_distinct hp (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide)
   obtain ⟨t, f, g, H, hg, hf⟩ := S.solid hD
   have h0 : (0 : ℝ) < 1 / (1 + 3 * d) := by positivity
-  obtain ⟨w, hw, nw, vw⟩ := exists_top (h := fun _ => 1 / (1 + 3 * d)) (q := cyc d a b) hD fun i => ⟨by rw [div_lt_one (by linarith)]; linarith, by
+  obtain ⟨w, hw, nw, vw⟩ := exists_top (h := fun _ => 1 / (1 + 3 * d)) (q :=
+    cyc d a b) hD fun i => ⟨by rw [div_lt_one (by linarith only [hd])]; linarith, by
     rw [← Finset.mul_sum, one_div, inv_mul_eq_div, div_eq_one_iff_eq (by linarith)]
-    fin_cases i <;> simp [cyc, Fin.sum_univ_three] <;> linarith⟩
+    fin_cases i <;> simp [cyc, Fin.sum_univ_three] <;> linarith only [hs]⟩
   rw [← image_pts]
   by_contra hN
   have x6 : pts p (cyc d a b) 6 = 0 := rfl
@@ -696,11 +699,12 @@ theorem cyclic_aux {d a b : ℝ} (hp : LinearIndependent ℝ p) (hd : 0 < d) (hs
   have hw1 : IsOuterNormal (pts p (cyc d a b) ∘ ![1, 2, 0, 4, 5, 3, 6]) {3, 4, 5} w := relabel hw _ (by decide)
   have hw2 : IsOuterNormal ((pts p (cyc d a b) ∘ ![1, 2, 0, 4, 5, 3, 6]) ∘ ![1, 2, 0, 4, 5, 3, 6]) {3, 4, 5} w := relabel hw1 _ (by decide)
   have k0 : ⟪p 1, p 2⟫ ≤ ⟪p 0, p 2⟫ := by
-    have := cyc_step hab (by linarith) hmn H (by rw [x0, x1, hg, hg]; exact ⟨rfl, rfl⟩) (by rw [x2]; exact f2 2) hw nw (by rw [x0, x1, vw, vw]) (by rw [x2, vw]; exact h0) hN
-      (S := ⟪p 0, p 0⟫ + ⟪p 0, p 1⟫ + ⟪p 0, p 2⟫) (by rw [x0, x1, x2]) (by rw [x0, x1, x2]; linarith)
+    have := cyc_step hab (by linarith only [hs, ha]) hmn H (by rw [x0, x1, hg, hg]; exact ⟨rfl, rfl⟩)
+      (by rw [x2]; exact f2 2) hw nw (by rw [x0, x1, vw, vw]) (by rw [x2, vw]; exact h0) hN
+      (S := ⟪p 0, p 0⟫ + ⟪p 0, p 1⟫ + ⟪p 0, p 2⟫) (by rw [x0, x1, x2]) (by rw [x0, x1, x2]; linarith only [q1, c10])
     rwa [x0, x1, x2] at this
   have k1 : ⟪p 2, p 0⟫ ≤ ⟪p 1, p 0⟫ := by
-    have := cyc_step hab (by linarith) hmn H1 (m := m) (n := n)
+    have := cyc_step hab (by linarith only [hs, ha]) hmn H1 (m := m) (n := n)
       (by change ⟪g 0, pts p (cyc d a b) 1 - pts p (cyc d a b) 6⟫ = m ∧ ⟪g 0, pts p (cyc d a b) 2 - pts p (cyc d a b) 6⟫ = n; rw [x1, x2, hg, hg]; exact ⟨rfl, rfl⟩)
       (by change ⟪f 0, pts p (cyc d a b) 0 - pts p (cyc d a b) 6⟫ < 0; rw [x0]; exact f2 0) hw1 w4
       (by change ⟪w, pts p (cyc d a b) 1 - pts p (cyc d a b) 6⟫ = ⟪w, pts p (cyc d a b) 2 - pts p (cyc d a b) 6⟫; rw [x1, x2, vw, vw])
@@ -709,11 +713,11 @@ theorem cyclic_aux {d a b : ℝ} (hp : LinearIndependent ℝ p) (hd : 0 < d) (hs
         change ⟪p 1 - 0, p 1 - 0⟫ + ⟪p 1 - 0, p 2 - 0⟫ + ⟪p 1 - 0, p 0 - 0⟫ = _
         simp only [sub_zero]) (by
         change ⟪p 1 - 0, p 2 - 0⟫ + ⟪p 2 - 0, p 2 - 0⟫ + ⟪p 2 - 0, p 0 - 0⟫ = _
-        simp only [sub_zero]; linarith)
+        simp only [sub_zero]; linarith only [q2, c21])
     change ⟪p 2 - 0, p 0 - 0⟫ ≤ ⟪p 1 - 0, p 0 - 0⟫ at this
     simpa only [sub_zero] using this
   have k2 : ⟪p 0, p 1⟫ ≤ ⟪p 2, p 1⟫ := by
-    have := cyc_step hab (by linarith) hmn H2 (m := m) (n := n)
+    have := cyc_step hab (by linarith only [hs, ha]) hmn H2 (m := m) (n := n)
       (by change ⟪g 1, pts p (cyc d a b) 2 - pts p (cyc d a b) 6⟫ = m ∧ ⟪g 1, pts p (cyc d a b) 0 - pts p (cyc d a b) 6⟫ = n; rw [x0, x2, hg, hg]; exact ⟨rfl, rfl⟩)
       (by change ⟪f 1, pts p (cyc d a b) 1 - pts p (cyc d a b) 6⟫ < 0; rw [x1]; exact f2 1) hw2 w5
       (by change ⟪w, pts p (cyc d a b) 2 - pts p (cyc d a b) 6⟫ = ⟪w, pts p (cyc d a b) 0 - pts p (cyc d a b) 6⟫; rw [x0, x2, vw, vw])
@@ -722,20 +726,20 @@ theorem cyclic_aux {d a b : ℝ} (hp : LinearIndependent ℝ p) (hd : 0 < d) (hs
         change ⟪p 2 - 0, p 2 - 0⟫ + ⟪p 2 - 0, p 0 - 0⟫ + ⟪p 2 - 0, p 1 - 0⟫ = _
         simp only [sub_zero]) (by
         change ⟪p 2 - 0, p 0 - 0⟫ + ⟪p 0 - 0, p 0 - 0⟫ + ⟪p 0 - 0, p 1 - 0⟫ = _
-        simp only [sub_zero]; linarith)
+        simp only [sub_zero]; linarith only [q1, q2, c20])
     change ⟪p 0 - 0, p 1 - 0⟫ ≤ ⟪p 2 - 0, p 1 - 0⟫ at this
     simpa only [sub_zero] using this
   -- the third of a turn
   obtain ⟨L, hL⟩ := NearSept.Domain.exists_isometry_of_inner (u := fun i => p (i + 1)) (v := p) (fun i j => by
     fin_cases i <;> fin_cases j
-    · change ⟪p 1, p 1⟫ = ⟪p 0, p 0⟫; linarith
-    · change ⟪p 1, p 2⟫ = ⟪p 0, p 1⟫; linarith
-    · change ⟪p 1, p 0⟫ = ⟪p 0, p 2⟫; linarith
-    · change ⟪p 2, p 1⟫ = ⟪p 1, p 0⟫; linarith
-    · change ⟪p 2, p 2⟫ = ⟪p 1, p 1⟫; linarith
-    · change ⟪p 2, p 0⟫ = ⟪p 1, p 2⟫; linarith
-    · change ⟪p 0, p 1⟫ = ⟪p 2, p 0⟫; linarith
-    · change ⟪p 0, p 2⟫ = ⟪p 2, p 1⟫; linarith
+    · change ⟪p 1, p 1⟫ = ⟪p 0, p 0⟫; linarith only [q1, c10, c20, c21, k0, k1, k2]
+    · change ⟪p 1, p 2⟫ = ⟪p 0, p 1⟫; linarith only [c10, c20, c21, k0, k1, k2]
+    · change ⟪p 1, p 0⟫ = ⟪p 0, p 2⟫; linarith only [c10, c20, c21, k0, k1, k2]
+    · change ⟪p 2, p 1⟫ = ⟪p 1, p 0⟫; linarith only [c10, c20, c21, k0, k1, k2]
+    · change ⟪p 2, p 2⟫ = ⟪p 1, p 1⟫; linarith only [q2, c10, c20, c21, k0, k1, k2]
+    · change ⟪p 2, p 0⟫ = ⟪p 1, p 2⟫; linarith only [c10, c20, c21, k0, k1, k2]
+    · change ⟪p 0, p 1⟫ = ⟪p 2, p 0⟫; linarith only [c10, c20, c21, k0, k1, k2]
+    · change ⟪p 0, p 2⟫ = ⟪p 2, p 1⟫; linarith only [c10, c20, c21, k0, k1, k2]
     · change ⟪p 0, p 0⟫ = ⟪p 2, p 2⟫; linarith) (by rw [← det_eq]; exact hD)
   have L0 : L (p 0) = p 1 := (hL 0).symm
   have L1 : L (p 1) = p 2 := (hL 1).symm
@@ -773,7 +777,7 @@ theorem cyclic_aux {d a b : ℝ} (hp : LinearIndependent ℝ p) (hd : 0 < d) (hs
   have g4 : (b - a) • (p 1 - p 2) = 0 := by
     rw [show (b - a) • (p 1 - p 2) = (d • p 0 + a • p 2 + b • p 1) - (d • p 0 + a • p 1 + b • p 2) by module, g3, sub_self]
   rcases smul_eq_zero.1 g4 with h | h
-  · linarith
+  · linarith only [hab, h]
   · exact absurd (hp.injective (sub_eq_zero.1 h)) (by decide)
 
 /-- **A cyclic second triangle.** -/
@@ -785,6 +789,6 @@ theorem cyclic {d a b : ℝ} (hp : LinearIndependent ℝ p) (hd : 0 < d) (hs : a
     have e : (fun i j => cyc d a b (Equiv.swap 1 2 i) (Equiv.swap 1 2 j)) = cyc d b a := by
       ext i j; fin_cases i <;> fin_cases j <;> rfl
     rw [e]
-    exact cyclic_aux (hp.comp _ (Equiv.injective _)) hd (by linarith) h hb
+    exact cyclic_aux (hp.comp _ (Equiv.injective _)) hd (by linarith only [hs]) h hb
 
 end MinimalityExtra.TipPiercing

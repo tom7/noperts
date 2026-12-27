@@ -171,13 +171,13 @@ theorem cap_le (hF : ∀ t ∈ tricappedFaces, ∃ φ, IsFaceOf x t φ) (hR : ¬
   · refine ⟨mem_image_of_mem x (mem_univ _), mem_image_of_mem x (mem_univ _), mem_image_of_mem x (mem_univ _),
       fun v hv => ⟨face_nonpos hB v hv, face_nonpos hg v hv, face_nonpos hh v hv⟩, ⟨(hB _).2 ?_, (hB _).1 (by simp), (hB _).1 (by simp)⟩,
       ⟨(hg _).1 (by simp), (hg _).2 ?_, (hg _).1 (by simp)⟩, (hh _).1 (by simp), (hh _).1 (by simp), (hh _).2 ?_⟩ <;>
-    · simp only [mem_insert, mem_singleton]; tauto
+    · simp only [mem_insert, mem_singleton]; clear * - hd; tauto
   · intro v hv v1 v2 v3
     obtain ⟨i, -, rfl⟩ := mem_image.1 hv
     refine (hk i).2 ?_
     simp only [mem_insert, mem_singleton, not_or]
     exact ⟨fun e => v2 (e ▸ rfl), fun e => v3 (e ▸ rfl), fun e => v1 (e ▸ rfl)⟩
-  · simp only [mem_insert, mem_singleton]; tauto
+  · simp only [mem_insert, mem_singleton]; clear * - hd; tauto
 
 /-- The plane of the triangle `0 a b` at the cap `e`. -/
 theorem exists_capPlane (hF : ∀ t ∈ tricappedFaces, ∃ φ, IsFaceOf x t φ) (hR : ¬ IsLocallyRupert (univ.image x)) {e a b : Fin 7}
@@ -450,7 +450,7 @@ theorem _root_.MinimalityExtra.anglesAtCapsOfTricappedNoperts : AnglesAtCapsOfTr
         ⟨(hl _).1 (by simp), (hl _).1 (by simp), (hl _).1 (by simp), (hl _).2 ?_, (hl _).2 ?_⟩
         ⟨(hm _).1 (by simp), (hm _).1 (by simp), (hm _).1 (by simp), (hm _).2 ?_, (hm _).2 ?_⟩
         ⟨(hn _).1 (by simp), (hn _).1 (by simp), (hn _).1 (by simp), (hn _).2 ?_, (hn _).2 ?_⟩ ?_ hang)
-      any_goals (simp only [mem_insert, mem_singleton]; tauto)
+      any_goals (simp only [mem_insert, mem_singleton]; clear * - hd hq hang; tauto)
       intro v hv v1 v2 v3 v4 v5
       obtain ⟨i, -, rfl⟩ := mem_image.1 hv
       refine hi i ?_

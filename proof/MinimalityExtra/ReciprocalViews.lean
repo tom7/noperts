@@ -481,6 +481,6 @@ theorem cyclic_isLocallyRupert (e : Fin 3 → ℝ³) (he : LinearIndependent ℝ
     simp only [q1, q2, det3, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
   have := mul_self_nonneg (det3 (e 0) (e 1) (e 2))
   simp only [← q0, ← q1, ← q2, D1, D2]
-  nlinarith
+  linarith only [this]
 
 end MinimalityExtra

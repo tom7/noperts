@@ -406,7 +406,7 @@ theorem wedge (C : Upright V v a b c e) (t0 : ⟪v 0 0 0, e⟫ = ⟪v 0 1 0, e�
     exact pos_of_mul_neg_left h2 qc0.le
   have p1 : ⟪a 1, p⟫ = 0 := by
     have h := P (a 1) (v 1 1 0 - v 1 0 0)
-    have h1 : ⟪v 1 1 0 - v 1 0 0, e⟫ = 0 := by rw [inner_sub_left]; linarith
+    have h1 : ⟪v 1 1 0 - v 1 0 0, e⟫ = 0 := by rw [inner_sub_left]; linarith only [b0]
     have h2 : ⟪v 1 1 0 - v 1 0 0, c 0⟫ = 0 := by rw [real_inner_comm]; exact C.c0 _ _ _ _ _
     rw [h1, h2, C.a0] at h
     have h3 : ⟪v 1 1 0 - v 1 0 0, p⟫ ≠ 0 := by
@@ -440,7 +440,7 @@ theorem wedge (C : Upright V v a b c e) (t0 : ⟪v 0 0 0, e⟫ = ⟪v 0 1 0, e�
     have b01 : ⟪b 0, b 1⟫ < 0 := by
       have := par p
       by_contra h; push Not at h
-      linarith [mul_pos b0p pb1, mul_nonneg h (neg_pos.2 pb0).le]
+      linarith only [this, mul_pos b0p pb1, mul_nonneg h (neg_pos.2 pb0).le]
     have b1q : ⟪b 1, q⟫ = 0 := by
       have := par q
       rw [qb, mul_zero] at this
@@ -450,7 +450,7 @@ theorem wedge (C : Upright V v a b c e) (t0 : ⟪v 0 0 0, e⟫ = ⟪v 0 1 0, e�
         ⟪b 0, v 0 1 0 - v 0 0 0⟫ < 0 → ⟪v 0 0 0, e⟫ = ⟪v 0 1 0, e⟫ → ⟪v 1 0 1, e⟫ < ⟪v 1 0 0, e⟫ →
         ⟪b 0, c 0⟫ < 0 → ⟪b 1, v 0 0 1 - v 0 0 0⟫ = 0 → IsLocallyRupert V := by
       intro v b C b01 pb0 t0 b1 hbc b1q
-      have pe : ⟪e, v 0 1 0 - v 0 0 0⟫ = 0 := by rw [real_inner_comm, inner_sub_left]; linarith
+      have pe : ⟪e, v 0 1 0 - v 0 0 0⟫ = 0 := by rw [real_inner_comm, inner_sub_left]; linarith only [t0]
       have pc : ⟪c 0, v 0 1 0 - v 0 0 0⟫ = 0 := C.c0 _ _ _ _ _
       have pn : v 0 1 0 - v 0 0 0 ≠ 0 := by intro h; rw [h] at pb0; simp at pb0
       have qc0 : ⟪c 0, v 0 0 1 - v 0 0 0⟫ < 0 := C.c1 _ _ _ _ _ _ h01.symm
@@ -478,7 +478,7 @@ theorem wedge (C : Upright V v a b c e) (t0 : ⟪v 0 0 0, e⟫ = ⟪v 0 1 0, e�
         exact mul_neg_of_pos_of_neg ε0 b01
       · rw [inner_add_right, real_inner_smul_right]; exact x1
       · rw [inner_add_right, real_inner_smul_right, real_inner_comm (b 0)]
-        linarith [mul_neg_of_pos_of_neg ε0 hbc]
+        linarith only [qc0, mul_neg_of_pos_of_neg ε0 hbc]
       · rw [← sub_pos, ← inner_sub_left, inner_add_right, real_inner_smul_right]; exact x2
     rcases lt_trichotomy ⟪b 0, c 0⟫ 0 with hbc | hbc | hbc
     · exact acute C b01 pb0 t0 b1 hbc b1q
@@ -535,7 +535,7 @@ theorem wedge (C : Upright V v a b c e) (t0 : ⟪v 0 0 0, e⟫ = ⟪v 0 1 0, e�
             have h6 : 0 < ⟪c 1, c 0⟫ * ⟪v i 1 1 - v i 0 1, c 0⟫ := by
               rw [← div_pos_iff_of_pos_right cp]; linarith
             have h7 := neg_of_mul_pos_right h6 cc.le
-            rw [inner_sub_left] at h7; linarith
+            rw [inner_sub_left] at h7; linarith only [h7]
           obtain ⟨w, hw, hw0⟩ := EdgeShadow.exists_generic_view
             ({-a 0, -a 1, b 0, -b 1, c 1, -c 0, v 0 1 1 - v 0 0 1, v 1 1 1 - v 1 0 1, v 0 0 1 - v 1 0 1} : Finset ℝ³) (-c 0) (b 0)
           have ne := fun (x : ℝ³) (h : 0 < ⟪-x, w⟫) => (by rwa [inner_neg_left, neg_pos] at h : ⟪x, w⟫ < 0)
@@ -543,8 +543,8 @@ theorem wedge (C : Upright V v a b c e) (t0 : ⟪v 0 0 0, e⟫ = ⟪v 0 1 0, e�
           have a2 := ne _ (hw (-a 1) (by simp) (Or.inl (by rw [inner_neg_neg]; exact A1)))
           have a3 := hw (b 0) (by simp) (Or.inr ⟨by rw [inner_neg_right, b0c, neg_zero], real_inner_self_pos.2 (C.ne0.2.1 0)⟩)
           have a4 := ne _ (hw (-b 1) (by simp) (Or.inr ⟨by rw [inner_neg_neg, b1c],
-            by rw [inner_neg_left, real_inner_comm]; linarith⟩))
-          have a5 := hw (c 1) (by simp) (Or.inl (by rw [inner_neg_right]; linarith))
+            by rw [inner_neg_left, real_inner_comm]; linarith only [b01]⟩))
+          have a5 := hw (c 1) (by simp) (Or.inl (by rw [inner_neg_right]; linarith only [cc]))
           have a6 := ne _ (hw (-c 0) (by simp) (Or.inl (by rw [inner_neg_neg]; exact cp)))
           have r' : ∀ i, ⟪v i 0 1, w⟫ < ⟪v i 1 1, w⟫ := by
             intro i
@@ -646,7 +646,7 @@ theorem wedge (C : Upright V v a b c e) (t0 : ⟪v 0 0 0, e⟫ = ⟪v 0 1 0, e�
       have a1 := hw (a 0) (by simp) (Or.inl C.up)
       have a2 := ne _ (hw (-a 1) (by simp) (Or.inl (by rw [inner_neg_left]; linarith [C.down])))
       have a3 := ne _ (hw (-b 0) (by simp) (Or.inr ⟨by rw [inner_neg_left, C.b_e, neg_zero], by rw [inner_neg_left]; linarith⟩))
-      have a4 := ne _ (hw (-b 1) (by simp) (Or.inr ⟨by rw [inner_neg_left, C.b_e, neg_zero], by rw [inner_neg_left]; linarith⟩))
+      have a4 := ne _ (hw (-b 1) (by simp) (Or.inr ⟨by rw [inner_neg_left, C.b_e, neg_zero], by rw [inner_neg_left]; linarith only [d1]⟩))
       have a5 := hw (c 0) (by simp) (Or.inr ⟨C.c_e 0, by linarith⟩)
       have a6 := ne _ (hw (-c 1) (by simp) (Or.inr ⟨by rw [inner_neg_left, C.c_e, neg_zero], by rw [inner_neg_left]; linarith⟩))
       have r0 := hw (v 0 0 1 - v 0 0 0) (by simp) (Or.inl (by rw [inner_sub_left]; linarith))

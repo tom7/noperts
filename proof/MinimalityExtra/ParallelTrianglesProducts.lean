@@ -76,7 +76,7 @@ theorem weight_aux (hD : Minimality.det3 a b c < 0) (hm : 0 < m) (h0 : m < h₀)
     simp only [inner_add_right, real_inner_smul_right, ca, cb]
     rcases ht.eq_or_lt with h | h
     · subst h
-      exact L2 (by ring) (by ring) (by linarith)
+      exact L2 (by ring) (by ring) (by linarith only [hc])
     · exact L1 (by ring) (by linarith)
   · rw [ht', ht']; linarith
   · rw [ht', ht']; linarith
@@ -100,7 +100,8 @@ theorem weight_le (hD : Minimality.det3 a b c ≠ 0) (hm : 0 < m) (h0 : m < h₀
 theorem weights_eq (hdet : det3 a b c ≠ 0) (hab : ⟪a, b⟫ = -t) (hbc : ⟪b, c⟫ = -t) (hac : ⟪a, c⟫ = -t) (ht : 0 ≤ t) (hm : 1 / 2 ≤ m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂)
     (h0' : h₀ < 1) (h2' : h₂ < 1) (hR : 1 + m < h₀ + h₁ + h₂) (hN : ¬ IsLocallyRupert (solid a b c h₀ h₁ h₂ m)) :
     h₀ * (‖a‖ ^ 2 + t) = h₁ * (‖b‖ ^ 2 + t) ∧ h₁ * (‖b‖ ^ 2 + t) = h₂ * (‖c‖ ^ 2 + t) := by
-  have M : ∀ {a b c : ℝ³}, det3 a b c ≠ 0 → Minimality.det3 a b c ≠ 0 := fun h h' => h (by simp only [Minimality.det3_expand] at h'; simp only [det3]; linarith)
+  have M : ∀ {a b c : ℝ³}, det3 a b c ≠ 0 → Minimality.det3 a b c ≠ 0 :=
+    fun h h' => h (by simp only [Minimality.det3_expand] at h'; simp only [det3]; linarith only [h'])
   have hm0 : 0 < m := by linarith
   have ca := (real_inner_comm a c).trans hac
   have cb := (real_inner_comm b c).trans hbc
@@ -124,13 +125,13 @@ theorem m_le {x y z R : ℝ} (hR : R = x + y + z + 2 * m - 1) (hy : 24 / 100 ≤
   obtain ⟨r, rfl⟩ : ∃ r, x = 24 / 100 + p + q + r := ⟨x - (24 / 100 + p + q), by ring⟩
   obtain ⟨n, rfl⟩ : ∃ n, m = 615 / 1000 + n := ⟨m - 615 / 1000, by ring⟩
   subst hR
-  have hp : 0 ≤ p := by linarith
-  have hq : 0 ≤ q := by linarith
-  have hr : 0 ≤ r := by linarith
-  have hn : 0 < n := by linarith
-  have hS : p + q + r + n < 145 / 1000 := by linarith
-  nlinarith [mul_nonneg hp hq, mul_nonneg hp hr, mul_nonneg hp hn.le, mul_nonneg hq hr, mul_nonneg hq hn.le, mul_nonneg hr hn.le, mul_nonneg hp (sub_nonneg.2 hS.le),
-    mul_nonneg hq (sub_nonneg.2 hS.le), mul_nonneg hr (sub_nonneg.2 hS.le), mul_nonneg hn.le (sub_nonneg.2 hS.le), mul_nonneg hp hp, mul_nonneg hq hq]
+  have hp : 0 ≤ p := by linarith only [hy]
+  have hq : 0 ≤ q := by linarith only [hyz]
+  have hr : 0 ≤ r := by linarith only [hzx]
+  have hn : 0 < n := by linarith only [h]
+  have hS : p + q + r + n < 145 / 1000 := by linarith only [hx]
+  linarith only [hy, hyz, hzx, hx, E, hn, mul_nonneg hp hr, mul_nonneg hp hn.le, mul_nonneg hq hr, mul_nonneg hq hn.le,
+    mul_nonneg hr hn.le, mul_nonneg hp (sub_nonneg.2 hS.le), mul_nonneg hq (sub_nonneg.2 hS.le), mul_nonneg hp hp]
 
 /-- The upper bound for the length of the slide along the chord, if the two larger numbers are equal. -/
 theorem upper_eq {y z : ℝ} (hm : 1 / 2 ≤ m) (hm' : m ≤ 615 / 1000) (hy : 24 / 100 ≤ y) (hyz : y ≤ z) (hz : m + z < 1) :
@@ -138,19 +139,19 @@ theorem upper_eq {y z : ℝ} (hm : 1 / 2 ≤ m) (hm' : m ≤ 615 / 1000) (hy : 2
   obtain ⟨p, rfl⟩ : ∃ p, y = 24 / 100 + p := ⟨y - 24 / 100, by ring⟩
   obtain ⟨q, rfl⟩ : ∃ q, z = 24 / 100 + p + q := ⟨z - (24 / 100 + p), by ring⟩
   obtain ⟨n, rfl⟩ : ∃ n, m = 615 / 1000 - n := ⟨615 / 1000 - m, by ring⟩
-  have hp : 0 ≤ p := by linarith
-  have hq : 0 ≤ q := by linarith
-  have hn : 0 ≤ n := by linarith
-  have hn' : n ≤ 115 / 1000 := by linarith
-  have hS : 0 < 145 / 1000 + n - p - q := by linarith
+  have hp : 0 ≤ p := by linarith only [hy]
+  have hq : 0 ≤ q := by linarith only [hyz]
+  have hn : 0 ≤ n := by linarith only [hm']
+  have hn' : n ≤ 115 / 1000 := by linarith only [hm]
+  have hS : 0 < 145 / 1000 + n - p - q := by linarith only [hz]
   have a1 := mul_nonneg hp hq
   have a2 := mul_nonneg hp hn
   have a3 := mul_nonneg hq hn
   have a4 := mul_nonneg hp hS.le
   have a5 := mul_nonneg hq hS.le
   have a6 := mul_nonneg hn (sub_nonneg.2 hn')
-  nlinarith [mul_nonneg a1 hS.le, mul_nonneg a5 hq, mul_nonneg a5 hp, mul_nonneg a3 hS.le, mul_nonneg a1 hn, mul_nonneg a3 (sub_nonneg.2 hn'), mul_nonneg hq hq, mul_nonneg hp hp,
-    mul_nonneg a3 hq, mul_nonneg a1 hq, mul_nonneg a1 hp]
+  nlinarith only [hy, hyz, hm, hm', a1, a6, mul_nonneg a1 hS.le, mul_nonneg a5 hq, mul_nonneg a1 hn, mul_nonneg a3 (sub_nonneg.2 hn'),
+    mul_nonneg a3 hq, mul_nonneg a1 hq]
 
 /-- **The passage along the longest chord works** if all `hᵢ - m` are at least `24 / 100`. -/
 theorem chordTest {W₀ W₁ W₂ : ℝ} (H : Rows h₀ h₁ h₂ m t W₀ W₁ W₂) (e1 : h₀ * W₀ = h₁ * W₁) (e2 : h₁ * W₁ = h₂ * W₂) (h12 : h₁ ≤ h₂) (h20 : h₂ ≤ h₀)
@@ -159,7 +160,7 @@ theorem chordTest {W₀ W₁ W₂ : ℝ} (H : Rows h₀ h₁ h₂ m t W₀ W₁ 
   have hR := H.hR
   have u0 := H.u0
   have ht := H.ht
-  have p0 : 0 < h₀ := by linarith
+  have p0 : 0 < h₀ := by linarith only [h12, h20, hz, hm, u0]
   have p1 : 0 < h₁ := by linarith
   have p2 : 0 < h₂ := by linarith
   obtain ⟨K, hK⟩ : ∃ K, K = h₀ * W₀ := ⟨_, rfl⟩
@@ -186,37 +187,39 @@ theorem chordTest {W₀ W₁ W₂ : ℝ} (H : Rows h₀ h₁ h₂ m t W₀ W₁ 
     have s2 : (1 - h₁) * (h₁ - m) * (K / h₁) + h₂ * (1 - h₂) * (K / h₂) + y * K / R * R ^ 2 = ((1 - h₁) * (h₁ - m) + (1 - h₂) * h₁ + R * (y * h₁)) * (K / h₁) := by field_simp
     rw [s1, s2] at e
     have := le_of_mul_le_mul_right e (show 0 < K / h₁ by positivity)
-    linarith
-  have y1 : y * h₁ ≤ (h₁ + h₂ - m - 1) / 2 := by nlinarith [mul_nonneg y0 (sub_nonneg.2 h12)]
+    linarith only [this]
+  have y1 : y * h₁ ≤ (h₁ + h₂ - m - 1) / 2 := by linarith only [k', mul_nonneg y0 (sub_nonneg.2 h12)]
   have y2 : y * h₂ ≤ (h₁ + h₂ - m - 1) * (1 / 2 + (h₂ - h₁) / (29 / 10)) := by
-    have s1 : y * (29 / 20) ≤ h₁ + h₂ - m - 1 := by nlinarith
-    nlinarith [mul_nonneg (sub_nonneg.2 s1) (sub_nonneg.2 h12)]
+    have s1 : y * (29 / 20) ≤ h₁ + h₂ - m - 1 := by nlinarith only [hz, hm, y0, y1]
+    linarith only [k', mul_nonneg (sub_nonneg.2 s1) (sub_nonneg.2 h12)]
   have hm' : m ≤ 615 / 1000 := by
-    refine m_le (x := h₀ - m) (y := h₁ - m) (z := h₂ - m) (R := R) (by rw [hRd]; ring) hz (by linarith) (by linarith) (by linarith) ?_
+    refine m_le (x := h₀ - m) (y := h₁ - m) (z := h₂ - m) (R := R) (by rw [hRd]; ring) hz (by linarith only [h12])
+      (by linarith only [h20]) (by linarith only [u0]) ?_
     have := mul_le_mul_of_nonneg_left y1 R0.le
     refine le_trans (le_trans (le_of_eq (by ring)) e') (this.trans (le_of_eq (by ring)))
-  have up := upper_eq (y := h₁ - m) (z := h₂ - m) hm hm' hz (by linarith) (by linarith)
+  have up := upper_eq (y := h₁ - m) (z := h₂ - m) hm hm' hz (by linarith only [h12]) (by linarith only [h20, u0])
   have hS : 0 ≤ h₁ + h₂ - m - 1 := le_trans (by positivity) k'
-  have Q : (h₁ + h₂ - m - 1) * (1 / 2 + (h₂ - h₁) / (29 / 10)) ≤ h₂ - 1 / 2 := by nlinarith [mul_nonneg hS (sub_nonneg.2 h12)]
+  have Q : (h₁ + h₂ - m - 1) * (1 / 2 + (h₂ - h₁) / (29 / 10)) ≤ h₂ - 1 / 2 := by nlinarith only [h12, h20, hm, u0, hS]
   have up' : R * (1 + m - h₂ + y * h₂) < (1 + m) * (h₀ + h₁ - 2 * m) := by
     have s1 := mul_le_mul_of_nonneg_left y2 R0.le
-    have s2 := mul_nonneg (sub_nonneg.2 h20) (show 0 ≤ (1 + m) - (1 + m - h₂ + (h₁ + h₂ - m - 1) * (1 / 2 + (h₂ - h₁) / (29 / 10))) by linarith)
+    have s2 := mul_nonneg (sub_nonneg.2 h20) (show 0 ≤ (1 + m) - (1 + m - h₂ + (h₁ + h₂ - m - 1) * (1 / 2 + (h₂ - h₁) / (29 / 10))) by linarith only [h12, h20, hm, u0, hS, Q])
     rw [hRd] at s1 ⊢
-    linarith
+    linarith only [up, s1, s2]
   have lo : (1 + m) * (h₀ - h₁) < R * (1 + m - h₂ + y * h₂) := by
     have s1 := mul_nonneg R0.le (mul_nonneg y0 p2.le)
     have s2 := mul_nonneg R0.le (sub_nonneg.2 h20)
     have s3 : (1 + m) * (h₀ - h₁) < R * (1 + m - h₀) := by
-      have a1 := mul_le_mul_of_nonneg_left (show h₀ - h₁ ≤ h₀ - m - 24 / 100 by linarith) (show 0 ≤ 1 + m by linarith)
-      have a2 := mul_le_mul_of_nonneg_right (show h₀ ≤ R by linarith) (show 0 ≤ 1 + m - h₀ by linarith)
+      have a1 := mul_le_mul_of_nonneg_left (show h₀ - h₁ ≤ h₀ - m - 24 / 100 by linarith only [hz]) (show 0 ≤ 1 + m by linarith only [hm])
+      have a2 := mul_le_mul_of_nonneg_right (show h₀ ≤ R by linarith only [hRd, hS]) (show 0 ≤ 1 + m - h₀ by linarith only [hm, u0])
       have a3 := mul_nonneg (sub_nonneg.2 u0.le) p0.le
       have a4 := mul_nonneg (sub_nonneg.2 hm) (sub_nonneg.2 hm)
-      linarith
-    linarith
-  have m1 : 0 < 1 + m := by linarith
-  refine ⟨(K / h₀ + K / h₁) / 4, (h₀ - h₁) / (h₀ + h₁), R * (1 + m - h₂ + y * h₂) / (1 + m), rfl, by field_simp; ring, ?_, by rw [lt_div_iff₀ m1]; linarith, by rw [div_lt_iff₀ m1]; linarith⟩
+      linarith only [h12, h20, hm, u0, hS, a1, a2, a3, a4]
+    linarith only [s1, s2, s3]
+  have m1 : 0 < 1 + m := by linarith only [hm]
+  refine ⟨(K / h₀ + K / h₁) / 4, (h₀ - h₁) / (h₀ + h₁), R * (1 + m - h₂ + y * h₂) / (1 + m), rfl,
+    by field_simp; ring, ?_, by rw [lt_div_iff₀ m1]; linarith only [lo], by rw [div_lt_iff₀ m1]; linarith only [up']⟩
   rw [← hRd]
-  obtain rfl : h₂ = R + m + 1 - h₀ - h₁ := by linarith
+  obtain rfl : h₂ = R + m + 1 - h₀ - h₁ := by linarith only [hRd]
   field_simp
   ring
 
@@ -260,7 +263,7 @@ theorem symmetric_of_not_isRupert (hdet : det3 a b c ≠ 0) (hm : 0 < m) (l0 : m
     · obtain ⟨⟨e1, e2⟩, ⟨e3, e4⟩, e5, e6⟩ := fin (det3_swap hdet) l1 l0 l2 u1 u0 u2 (by linarith) k3 k2 (by rwa [solid_swap])
       exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, by linarith, by linarith⟩
     · obtain ⟨⟨e1, e2⟩, ⟨e3, e4⟩, e5, e6⟩ := fin d1 l1 l2 l0 u1 u2 u0 (by linarith) k3 k1 n1
-      exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, by linarith, by linarith⟩
+      exact ⟨⟨by linarith only [k1, k3, e1], by linarith⟩, ⟨by linarith, by linarith⟩, by linarith, by linarith⟩
   · rcases le_total h₀ h₂ with k3 | k3
     · obtain ⟨⟨e1, e2⟩, ⟨e3, e4⟩, e5, e6⟩ := fin (det3_swap d1) l2 l1 l0 u2 u1 u0 (by linarith) k1 k3 (by rwa [solid_swap])
       exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, by linarith, by linarith⟩

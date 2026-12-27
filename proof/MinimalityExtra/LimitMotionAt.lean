@@ -169,7 +169,7 @@ theorem limit_row_freq {n : ℕ → ℝ³} {n₀ : ℝ³} (hn : Tendsto n atTop 
   push Not at hc
   obtain ⟨k, ⟨h1, h2, h3⟩, h4⟩ := (h.and_eventually ((M.tendsto_vel hn (v i)).eventually (lt_mem_nhds hc))).exists
   have := M.row k h1 h2 h3 i
-  nlinarith [mul_pos (M.hη k) h4]
+  linarith only [this, mul_pos (M.hη k) h4]
 
 theorem inner_cross_self (d u : ℝ³) : ⟪cross d u, u⟫ = 0 := by simp only [inner3]; simp [cross]; ring
 

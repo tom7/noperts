@@ -34,7 +34,8 @@ theorem solid_reverse (a b c : ℝ³) (h₀ h₁ h₂ m : ℝ) : solid c b a h�
 theorem equal_products (hdet : det3 a b c ≠ 0) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (h0' : h₀ < 1) (h1' : h₁ < 1) (h2' : h₂ < 1)
     (hN : ¬ IsRupert (solid a b c h₀ h₁ h₂ m)) :
     1 / 2 ≤ m ∧ ∃ t : ℝ, 0 ≤ t ∧ ⟪a, b⟫ = -t ∧ ⟪b, c⟫ = -t ∧ ⟪a, c⟫ = -t := by
-  have M : ∀ {a b c : ℝ³}, det3 a b c ≠ 0 → Minimality.det3 a b c ≠ 0 := fun h h' => h (by simp only [Minimality.det3_expand] at h'; simp only [det3]; linarith)
+  have M : ∀ {a b c : ℝ³}, det3 a b c ≠ 0 → Minimality.det3 a b c ≠ 0 :=
+    fun h h' => h (by simp only [Minimality.det3_expand] at h'; simp only [det3]; linarith only [h'])
   have hm2 : 1 / 2 ≤ m := by by_contra! h; exact hN (isRupert_of_small hdet hm h h0 h1 h2)
   have A : ∀ {a b c : ℝ³} {h₀ h₁ h₂ : ℝ}, det3 a b c ≠ 0 → m < h₀ → m < h₁ → m < h₂ → h₀ < 1 → h₂ < 1 → ¬ IsRupert (solid a b c h₀ h₁ h₂ m) → ⟪a, b⟫ ≤ 0 := by
     intro a b c h₀ h₁ h₂ hd h0 h1 h2 h0' h2' hN
@@ -81,7 +82,7 @@ theorem quad_outline (hD : 0 < Minimality.det3 a b c) (hm : 1 / 2 ≤ m) (h0 : m
   classical
   rw [← solid'_eq]
   refine Minimality.HasInwardMotion.isLocallyRupert ?_
-  obtain rfl : α = h₀ + h₁ + h₂ - m - 1 - β - γ := by linarith
+  obtain rfl : α = h₀ + h₁ + h₂ - m - 1 - β - γ := by linarith only [hs]
   have hR : 0 < h₀ + h₁ + h₂ - m - 1 := by linarith
   have m0 : 0 < m := by linarith
   have z0 := sub_pos.2 h0
@@ -148,7 +149,7 @@ theorem quad_aux (hD : 0 < Minimality.det3 a b c) (hm : 1 / 2 ≤ m) (h0 : m < h
       nth_rewrite 1 [hu]
       simp only [inner_add_left, real_inner_smul_left]
     rw [e]; ring
-  have hα : 0 < α - (h₀ - m) := by linarith
+  have hα : 0 < α - (h₀ - m) := by linarith only [hm, hs, g1, g2]
   have hu0 : 0 < ⟪u, u⟫ := by
     refine real_inner_self_pos.2 ?_
     have := ne_of_coord hD (x₀ := 0) (y₀ := 0) (z₀ := 0) (x₁ := α) (y₁ := β) (z₁ := γ) (.inl (by linarith))
@@ -188,7 +189,7 @@ theorem quad_aux (hD : 0 < Minimality.det3 a b c) (hm : 1 / 2 ≤ m) (h0 : m < h
       have e2 := mul_nonneg (show 0 ≤ h₂ - γ by linarith) (show 0 ≤ ⟪c, u⟫ - max ⟪a, u⟫ P by linarith [max_le n2 n1])
       have e3 := mul_nonneg hα.le (show 0 ≤ max ⟪a, u⟫ P - ⟪a, u⟫ by linarith [le_max_left ⟪a, u⟫ P])
       have e4 := le_max_right ⟪a, u⟫ P
-      have e5 : (h₁ - β + (h₂ - γ)) * max ⟪a, u⟫ P = (α - (h₀ - m) + 1) * max ⟪a, u⟫ P := by congr 1; linarith
+      have e5 : (h₁ - β + (h₂ - γ)) * max ⟪a, u⟫ P = (α - (h₀ - m) + 1) * max ⟪a, u⟫ P := by congr 1; linarith only [hs]
       linarith
     rcases lex_total (ne_of_coord hD (x₀ := 0) (y₀ := 0) (z₀ := 1) (x₁ := h₀ - m) (y₁ := h₁) (z₁ := h₂) (.inl (by linarith))) u c with k | k
     · refine quad_outline hD hm h0 h1 h2 h1' h2' hs hβ hγ g1 g2 (((h₀ - m) • a + h₁ • b + h₂ • c) - ((0 : ℝ) • a + (0 : ℝ) • b + (1 : ℝ) • c)) 2 _ rfl fun i hi => ?_
@@ -228,10 +229,11 @@ theorem quad_row (hD : Minimality.det3 a b c ≠ 0) (hm : 1 / 2 ≤ m) (h0 : m <
   have he2 := lt_min_iff.1 he1
   have hs : h₀ + m - 1 + 2 * e + (h₁ - m - e) + (h₂ - m - e) = h₀ + h₁ + h₂ - m - 1 := by ring
   rcases lt_or_gt_of_ne hD with hd | hd
-  · refine isLocallyRupert_of_neg (quad_aux (by rw [det_neg]; linarith) hm h0 h1 h2 h1' h2' hs (by linarith) (by linarith) (by linarith) (by linarith) ?_)
+  · refine isLocallyRupert_of_neg (quad_aux (by rw [det_neg]; linarith only [hd]) hm h0 h1 h2 h1' h2' hs (by linarith)
+      (by linarith only [he2]) (by linarith) (by linarith) ?_)
     obtain ⟨k1, k2, -⟩ := heights (a := -a) (b := -b) (c := -c) (t := t) (by rw [inner_neg_neg, hab]) (by rw [inner_neg_neg, hbc]) (by rw [inner_neg_neg, hac])
       (h₀ + m - 1 + 2 * e) (h₁ - m - e) (h₂ - m - e)
-    rw [k1, k2, norm_neg, norm_neg]; linarith
+    rw [k1, k2, norm_neg, norm_neg]; linarith only [he]
   · refine quad_aux hd hm h0 h1 h2 h1' h2' hs (by linarith) (by linarith) (by linarith) (by linarith) ?_
     obtain ⟨k1, k2, -⟩ := heights hab hbc hac (h₀ + m - 1 + 2 * e) (h₁ - m - e) (h₂ - m - e)
     rw [k1, k2]; linarith
@@ -249,7 +251,7 @@ theorem corner_outline (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h
   classical
   rw [← solid'_eq]
   refine Minimality.HasInwardMotion.isLocallyRupert ?_
-  obtain rfl : α = h₀ + h₁ + h₂ - m - 1 - β - γ := by linarith
+  obtain rfl : α = h₀ + h₁ + h₂ - m - 1 - β - γ := by linarith only [hs]
   have R0 : 0 < h₀ + h₁ + h₂ - m - 1 := by linarith
   have z1 := sub_pos.2 h1
   have z2 := sub_pos.2 h2
@@ -363,7 +365,8 @@ theorem corner_row (hD : Minimality.det3 a b c ≠ 0) (hm : 0 < m) (h0 : m < h�
       h₀ (-(1 - h₁) - e) (h₂ - m + e)
     rw [hs, ← hRd, norm_neg] at q1 q2 q3
     rw [← hA] at q1; rw [← hB] at q2; rw [← hC] at q3
-    refine isLocallyRupert_of_neg (corner_aux (by rw [det_neg]; linarith) hm h0 h1 h2 h0' h1' h2' hR hs (by linarith) (by linarith) (by linarith) (by linarith) ?_ ?_ ?_)
+    refine isLocallyRupert_of_neg (corner_aux (by rw [det_neg]; linarith) hm h0 h1 h2 h0' h1' h2' hR hs (by linarith) (by linarith)
+      (by linarith only [hm]) (by linarith) ?_ ?_ ?_)
     · rw [q1]; linarith
     · rw [q1, q3]; linarith
     · rw [q1, q2, q3]; linarith
@@ -415,13 +418,13 @@ structure Rows (h₀ h₁ h₂ m t W₀ W₁ W₂ : ℝ) : Prop where
 theorem tie_row (hdet : det3 a b c ≠ 0) (hm : 1 / 2 ≤ m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (h0' : h₀ < 1) (h1' : h₁ < 1) (h2' : h₂ < 1) (ht : 0 ≤ t)
     (hab : ⟪a, b⟫ = -t) (hbc : ⟪b, c⟫ = -t) (hac : ⟪a, c⟫ = -t) (hN : ¬ IsLocallyRupert (solid a b c h₀ h₁ h₂ m)) :
     t * (h₀ + h₁ + h₂ - m - 1) * (‖a‖ ^ 2 + t + (‖b‖ ^ 2 + t)) ≤ (h₀ + h₁ - m - 1) * ((‖a‖ ^ 2 + t) * (‖b‖ ^ 2 + t)) := by
-  have hD : Minimality.det3 a b c ≠ 0 := fun h' => hdet (by simp only [Minimality.det3_expand] at h'; simp only [det3]; linarith)
+  have hD : Minimality.det3 a b c ≠ 0 := fun h' => hdet (by simp only [Minimality.det3_expand] at h'; simp only [det3]; linarith only [h'])
   have hD' : Minimality.det3 b a c ≠ 0 := fun h' => hD (by simp only [Minimality.det3_expand] at h' ⊢; linarith)
   have q1 := quad_row hD hm h0 h1 h2 h1' h2' hab hbc hac hN
   have q2 := quad_row hD' hm h1 h0 h2 h0' h2' (by rw [real_inner_comm, hab]) hac hbc (by rwa [solid_swap])
   have hsq := sq_lt hdet hab
-  have ha : 0 < ‖a‖ ^ 2 := by by_contra! h; nlinarith [sq_nonneg ‖b‖, sq_nonneg t]
-  have hb : 0 < ‖b‖ ^ 2 := by by_contra! h; nlinarith [sq_nonneg ‖a‖, sq_nonneg t]
+  have ha : 0 < ‖a‖ ^ 2 := by by_contra! h; nlinarith only [hsq, h, sq_nonneg ‖b‖, sq_nonneg t]
+  have hb : 0 < ‖b‖ ^ 2 := by by_contra! h; nlinarith only [hsq, h, sq_nonneg ‖a‖, sq_nonneg t]
   have e1 := mul_pos (sub_pos.2 h2) (show 0 < ‖a‖ ^ 2 + t by linarith)
   have e2 := mul_pos (sub_pos.2 h2) (show 0 < ‖b‖ ^ 2 + t by linarith)
   by_contra! hK
@@ -432,19 +435,19 @@ theorem orderedRows_of_not_isRupert (hdet : det3 a b c ≠ 0) (hm : 1 / 2 ≤ m)
     (ht : 0 ≤ t) (hab : ⟪a, b⟫ = -t) (hbc : ⟪b, c⟫ = -t) (hac : ⟪a, c⟫ = -t) (hN : ¬ IsRupert (solid a b c h₀ h₁ h₂ m)) :
     OrderedRows h₀ h₁ h₂ m t (‖a‖ ^ 2 + t) (‖b‖ ^ 2 + t) (‖c‖ ^ 2 + t) := by
   have hNl : ¬ IsLocallyRupert (solid a b c h₀ h₁ h₂ m) := fun h => hN h.isRupert
-  have hD : Minimality.det3 a b c ≠ 0 := fun h' => hdet (by simp only [Minimality.det3_expand] at h'; simp only [det3]; linarith)
+  have hD : Minimality.det3 a b c ≠ 0 := fun h' => hdet (by simp only [Minimality.det3_expand] at h'; simp only [det3]; linarith only [h'])
   have hba : ‖b - a‖ ^ 2 = ‖a‖ ^ 2 + ‖b‖ ^ 2 + 2 * t := by rw [norm_sub_sq_real, real_inner_comm, hab]; ring
   have hc : ⟪a, c⟫ = ⟪b, c⟫ := by rw [hac, hbc]
   have hq := quad_row hD hm h0 h1 h2 h1' h2' hab hbc hac hNl
   have hk := tie_row hdet hm h0 h1 h2 h0' h1' h2' ht hab hbc hac hNl
   have hsq := sq_lt hdet hab
-  have ha : 0 < ‖a‖ ^ 2 := by by_contra! h; nlinarith [sq_nonneg ‖b‖, sq_nonneg t]
-  have hb : 0 < ‖b‖ ^ 2 := by by_contra! h; nlinarith [sq_nonneg ‖a‖, sq_nonneg t]
+  have ha : 0 < ‖a‖ ^ 2 := by by_contra! h; nlinarith only [hsq, h, sq_nonneg ‖b‖, sq_nonneg t]
+  have hb : 0 < ‖b‖ ^ 2 := by by_contra! h; nlinarith only [hsq, h, sq_nonneg ‖a‖, sq_nonneg t]
   have w0 : 0 < ‖a‖ ^ 2 + t := by linarith
   have w1 : 0 < ‖b‖ ^ 2 + t := by linarith
   refine ⟨hq, hk, ?_, fun h => ?_, fun h => ?_⟩
   · -- the doubled corner, with `b` and `c` exchanged
-    have hD' : Minimality.det3 a c b ≠ 0 := fun h' => hD (by simp only [Minimality.det3_expand] at h' ⊢; linarith)
+    have hD' : Minimality.det3 a c b ≠ 0 := fun h' => hD (by simp only [Minimality.det3_expand] at h' ⊢; linarith only [h'])
     have cb : ⟪c, b⟫ = -t := by rw [real_inner_comm, hbc]
     have k1 : t * (h₀ + h₁ + h₂ - m - 1) < h₀ * (‖a‖ ^ 2 + t) := by
       refine lt_of_mul_lt_mul_right (a := ‖a‖ ^ 2 + t + (‖b‖ ^ 2 + t)) (hk.trans_lt ?_) (by linarith)

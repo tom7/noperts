@@ -82,7 +82,7 @@ theorem symm_corner (π : Equiv.Perm (Fin 4)) (j : Fin 4) : (symm π).toEuclidea
   have e : ∀ i, corner i r = (cornerZ i r : ℝ) := fun i => by fin_cases r <;> rfl
   rw [e]
   simp only [corner, Matrix.cons_val]
-  linarith
+  linarith only [h]
 
 /-- A symmetry acts on the vertices of all the solids in the same way. -/
 theorem exists_index (π : Equiv.Perm (Fin 4)) :
@@ -127,7 +127,7 @@ theorem Sym.all {a : ℝ} (h0 : 0 < a) (h1 : a < 1) {G : M₃} (h : Sym a G) :
     · have h3 := hin (corner k) (corner k)
       rw [← h2, hl, solid_top, inner_smul_left, inner_smul_right, n, n] at h3
       simp at h3
-      nlinarith
+      nlinarith only [h0, h1, h3]
   choose f hf using key
   have hinj : Function.Injective f := by
     intro i j hij
@@ -294,12 +294,12 @@ theorem norm_solid_le {a : ℝ} (ha : |a| ≤ 1) (i : Fin 8) : ‖solid a i‖ �
   rcases cases8 i with ⟨k, rfl⟩ | ⟨k, rfl⟩
   · rw [solid_tip]; exact n k
   · rw [solid_top, norm_smul, norm_neg, Real.norm_eq_abs]
-    nlinarith [n k, norm_nonneg (corner k), abs_nonneg a]
+    nlinarith only [ha, n k, norm_nonneg (corner k)]
 
 /-- **No passages of the solids near a given one**, if this one has only the trivial fits and its views are rigid, except the normals of the mirrors. -/
 theorem no_pass_near {a₀ : ℝ} (h0 : 1 / 3 < a₀) (h1 : 3 * a₀ ^ 2 < 1) (hfit : FitsOnlyTrivially a₀) (hgood : ∀ u : ℝ³, u ≠ 0 → Good a₀ {normal} u) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ a, |a - a₀| < ε → ∀ Ri ∈ SO3, ∀ Ro ∈ SO3, ∀ o, ¬ Pass (solid a) Ri o Ro := by
-  have hlt : a₀ < 1 := by nlinarith
+  have hlt : a₀ < 1 := by nlinarith only [h0, h1]
   by_contra hcon
   have key : ∀ k : ℕ, ∃ a, |a - a₀| < 1 / ((k : ℝ) + 1) ∧ ∃ Ri ∈ SO3, ∃ Ro ∈ SO3, ∃ o, Pass (solid a) Ri o Ro := by
     intro k
@@ -428,10 +428,10 @@ theorem eq_of_similar {a b : ℝ} (a0 : 0 < a) (a1 : a ≤ 3 / 5) (b0 : 0 < b) (
   have d2 := dist_sq_le a0 a1 (σ.symm 0) (σ.symm 1)
   have d3 := le_dist_sq b0 b1 (i := σ 4) (j := σ 5) (fun h => absurd (σ.injective h) (by decide))
   have d4 := le_dist_sq a0 a1 (i := σ.symm 4) (j := σ.symm 5) (fun h => absurd (σ.symm.injective h) (by decide))
-  have r1 : (r : ℝ) ^ 2 = 1 := by nlinarith
+  have r1 : (r : ℝ) ^ 2 = 1 := by nlinarith only [e1, e2, d1, d2]
   rw [r1] at e3 e4
-  have : a ^ 2 = b ^ 2 := by linarith
-  nlinarith
+  have : a ^ 2 = b ^ 2 := by linarith only [e3, e4, d3, d4]
+  nlinarith only [a0, b0, e3, e4, d3, d4]
 
 /-- **The triakis tetrahedra with `a` close to `11/20` are Noperts, and no two of them are similar**, if the one with `a = 11/20` has only the trivial fits, and if its views
 `(x, y, z)` with `0 ≤ z ≤ y ≤ x` and `(1 - a) (x - y) ≤ 2 a z` are rigid to first order, except the normal `(1, 1, 0)`. -/
@@ -443,6 +443,6 @@ theorem family_of_fits (hfit : FitsOnlyTrivially (11 / 20))
   refine ⟨min ε (1 / 20), lt_min hε (by norm_num), fun a ha => H a (ha.trans_le (min_le_left _ _)), fun a b ha hb ⟨σ, h⟩ => ?_⟩
   have a1 := abs_lt.1 (ha.trans_le (min_le_right _ _))
   have b1 := abs_lt.1 (hb.trans_le (min_le_right _ _))
-  exact eq_of_similar (by linarith) (by linarith) (by linarith) (by linarith) h
+  exact eq_of_similar (by linarith only [a1]) (by linarith) (by linarith only [b1]) (by linarith only [b1]) h
 
 end TriakisTetrahedron

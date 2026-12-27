@@ -200,8 +200,8 @@ theorem isRupert_of_weights {V : Finset ℝ³} {A : ℝ³} {P : ℝ} (hP : 4 / 3
     (hV : ∀ v ∈ V, v = axis 0 ∨ v = axis 1 ∨ v = axis 2 ∨ ∃ d r : ℝ, 0 < d ∧ r = 1 - (v 0 + v 1 + v 2) + d * (A 0 + A 1 + A 2 - 1) ∧
       0 < (P + 2) * v 1 + r * P - (P + 2) * (d * A 0) ∧ 0 < (P + 2) * v 0 + r - (P + 2) * (d * A 1) ∧ 0 < (P + 2) * v 2 + r - (P + 2) * (d * A 2)) :
     IsRupert V := by
-  have hP1 : 0 < P - 1 := by linarith
-  have hP0 : 0 < P := by linarith
+  have hP1 : 0 < P - 1 := by linarith only [hP]
+  have hP0 : 0 < P := by linarith only [hP1]
   have k1 : ∀ᶠ l in 𝓝[>] (0 : ℝ), ∀ v ∈ V, v = axis 0 ∨ v = axis 1 ∨ v = axis 2 ∨ ∃ s : ℝ, exchange.toEuclideanLin v + s • view P l ∈ interior (convexHull ℝ (V : Set ℝ³)) := by
     refine (Finset.eventually_all V).2 fun v hv => ?_
     rcases hV v hv with h | h | h | ⟨d, r, hd, hr, w0, w1, w2⟩
@@ -233,7 +233,7 @@ theorem isRupert_of_weights {V : Finset ℝ³} {A : ℝ³} {P : ℝ} (hP : 4 / 3
   have e0 : exchange.toEuclideanLin (axis 0) = axis 1 := by rw [exchange_apply]; ext i; fin_cases i <;> simp [axis]
   have e1 : exchange.toEuclideanLin (axis 1) = axis 0 := by rw [exchange_apply]; ext i; fin_cases i <;> simp [axis]
   have e2 : exchange.toEuclideanLin (axis 2) = axis 2 := by rw [exchange_apply]; ext i; fin_cases i <;> simp [axis]
-  have q0 : 0 < 11 * P - 8 := by linarith
+  have q0 : 0 < 11 * P - 8 := by linarith only [hP1]
   refine SameShadow.isRupert_of_corners exchange_mem 0 (spin P l) (drift P l) 0 hu fun v hv => ?_
   rcases g1 v hv with rfl | rfl | rfl | h
   · refine .inr ⟨axis 0, h0, axis 1, h1, A, hAV, 0, by simp [e0], by rw [turn_one]; exact g4, ?_, ?_⟩ <;> rw [zero_smul, add_zero, zero_mul, add_zero]
@@ -256,14 +256,14 @@ theorem exists_weight {P a b c A0 A1 A2 : ℝ} (hP : 0 < P) (k0 : 0 < P * (A0 + 
     (hb : 2 * (P + 2) * b - 2 * (a + b + c) < 3 / 2) (hc : 2 * (P + 2) * c - 2 * (a + b + c) < 3 / 2) :
     ∃ n < 1, n * (P * (A0 + A1 + A2 - 1) - (P + 2) * A0) < P * (2 * (a + b + c)) - 2 * (P + 2) * a ∧
       2 * (P + 2) * b - 2 * (a + b + c) < n * ((P + 2) * A1 - (A0 + A1 + A2 - 1)) ∧ 2 * (P + 2) * c - 2 * (a + b + c) < n * ((P + 2) * A2 - (A0 + A1 + A2 - 1)) := by
-  have k1' : 0 < (P + 2) * A1 - (A0 + A1 + A2 - 1) := by linarith
-  have k2' : 0 < (P + 2) * A2 - (A0 + A1 + A2 - 1) := by linarith
-  have hN : 0 < 2 * (P + 2) := by linarith
+  have k1' : 0 < (P + 2) * A1 - (A0 + A1 + A2 - 1) := by linarith only [k1, h1, h2, hb, hc]
+  have k2' : 0 < (P + 2) * A2 - (A0 + A1 + A2 - 1) := by linarith only [k2, h1, h2, hb, hc]
+  have hN : 0 < 2 * (P + 2) := by linarith only [hP, h1, h2, hb, hc]
   have e1 := mul_pos hN (sub_pos.2 h1)
   have e2 := mul_pos hN (sub_pos.2 h2)
   obtain ⟨n, n1, n2⟩ := _root_.exists_between (a₁ := max ((2 * (P + 2) * b - 2 * (a + b + c)) / ((P + 2) * A1 - (A0 + A1 + A2 - 1))) ((2 * (P + 2) * c - 2 * (a + b + c)) / ((P + 2) * A2 - (A0 + A1 + A2 - 1))))
     (a₂ := min 1 ((P * (2 * (a + b + c)) - 2 * (P + 2) * a) / (P * (A0 + A1 + A2 - 1) - (P + 2) * A0))) (by
-      refine max_lt (lt_min ((div_lt_one k1').2 (by linarith)) ?_) (lt_min ((div_lt_one k2').2 (by linarith)) ?_)
+      refine max_lt (lt_min ((div_lt_one k1').2 (by linarith only [k1, hb])) ?_) (lt_min ((div_lt_one k2').2 (by linarith)) ?_)
       · rw [div_lt_div_iff₀ k1' k0]; linear_combination e1
       · rw [div_lt_div_iff₀ k2' k0]; linear_combination e2)
   obtain ⟨n3, n4⟩ := max_lt_iff.1 n1
@@ -317,8 +317,9 @@ theorem View.last {z x P m M A0 A1 A2 v0 v1 v2 : ℝ} (hP : View z P m M) (h : T
       0 < (P + 2) * v1 + r * P - (P + 2) * (d * A0) ∧ 0 < (P + 2) * v0 + r - (P + 2) * (d * A1) ∧ 0 < (P + 2) * v2 + r - (P + 2) * (d * A2) := by
   obtain ⟨t1, t2, t3⟩ := h
   rcases hP with ⟨rfl, k, -⟩ | ⟨rfl, k, -⟩ | ⟨rfl, -⟩
-  · exact ⟨1 / 1000, _, by norm_num, rfl, by linarith, by linarith, by linarith⟩
-  · exact ⟨1 / 1000, _, by norm_num, rfl, by linarith, by linarith, by linarith⟩
+  · exact ⟨1 / 1000, _, by norm_num, rfl, by linarith only [h0, h1, h2, k0, k1, k2, t1, k],
+      by linarith only [h0, h1, h2, k0, k1, k2, t1, t3], by linarith⟩
+  · exact ⟨1 / 1000, _, by norm_num, rfl, by linarith only [h0, h1, h2, k0, k1, k2, t1, t2], by linarith, by linarith⟩
   · exact ⟨1 / 5, _, by norm_num, rfl, by linarith, by linarith, by linarith⟩
 
 /-- **Only the two sides at the fourth corner matter.** -/
@@ -337,13 +338,14 @@ theorem isRupert_of_corner {q : Fin 3 → Fin 3 → ℝ} {z x t P m M a b c : �
   have b22 := near_bounds ht hq 2 2
   simp only [Fin.isValue, reduceIte, Fin.reduceEq] at b00 b01 b02 b10 b11 b12 b20 b21 b22
   obtain ⟨s1, s2, s3, s4, s5, s6, s7, s8⟩ := hP.sides h b00 b01 b02
-  obtain ⟨s9, s10⟩ := hP.small (a := a) (b := b) (c := c) (by rw [ha, abs_le]; constructor <;> linarith) (by rw [hb, abs_le]; constructor <;> linarith) (by rw [hc, abs_le]; constructor <;> linarith)
-  obtain ⟨n, n1, n2, n3, n4⟩ := exists_weight (P := P) (by linarith) s2 s3 s4 h1 h2 s9 s10
+  obtain ⟨s9, s10⟩ := hP.small (a := a) (b := b) (c := c) (by rw [ha, abs_le]; constructor <;> linarith only [b00, b11])
+    (by rw [hb, abs_le]; constructor <;> linarith only [b01, b10]) (by rw [hc, abs_le]; constructor <;> linarith only [b02, b12])
+  obtain ⟨n, n1, n2, n3, n4⟩ := exists_weight (P := P) (by linarith only [h1, h2, s1, s9, s10]) s2 s3 s4 h1 h2 s9 s10
   have hAe : ∀ i k, (∑ j, q i j • axis j) k = q i k := by
     intro i k
     fin_cases k <;> simp [Fin.sum_univ_three, axis]
   refine isRupert_of_weights (A := ∑ j, q 0 j • axis j) (P := P) s1 (by simp [solid]) (by simp [solid]) (by simp [solid]) (by simp [solid]) ?_ ?_ ?_ ?_ ?_ ?_ <;> simp only [hAe]
-  · intro h'; linarith [h.1, h.2.1, h.2.2]
+  · intro h'; linarith only [h1, h2, b00, b01, b02, s9, s10, h', h.1, h.2.2]
   · exact s5
   · exact s6
   · exact s7
@@ -364,7 +366,7 @@ theorem isRupert_of_corner {q : Fin 3 → Fin 3 → ℝ} {z x t P m M a b c : �
     fin_cases i
     · exact hP.first h b00 b01 b02
     · -- the fourth corner of the image
-      refine ⟨1 - n, _, by linarith, rfl, ?_, ?_, ?_⟩ <;> simp only [Fin.mk_one]
+      refine ⟨1 - n, _, by linarith only [n1], rfl, ?_, ?_, ?_⟩ <;> simp only [Fin.mk_one]
       · linear_combination n2 - 2 * (P + 2) * ha + 2 * P * (ha + hb + hc)
       · linear_combination n3 - 2 * (P + 2) * hb + 2 * (ha + hb + hc)
       · linear_combination n4 - 2 * (P + 2) * hc + 2 * (ha + hb + hc)
@@ -379,7 +381,7 @@ theorem isRupert_of_forall {q : Fin 3 → Fin 3 → ℝ} {z x t P m M : ℝ} (hP
   have b02 := near_bounds ht hq 0 2
   simp at b00 b01 b02
   have d1 : 0 < 1 + q 0 1 - q 0 2 := by linarith
-  have d2 : 0 < 1 + q 0 2 - q 0 1 := by linarith
+  have d2 : 0 < 1 + q 0 2 - q 0 1 := by linarith only [b01, b02]
   refine isRupert_of_corner hP ht ht1 h hq rfl rfl rfl ?_ ?_ <;> obtain ⟨t1, t2, t3⟩ := h
   · have := H ((P * (1 - q 0 2) + q 0 0) / (1 + q 0 1 - q 0 2)) ((P * q 0 1 - q 0 0) / (1 + q 0 1 - q 0 2)) ?_ ?_ ?_ ?_
     · rw [div_mul_eq_mul_div, div_mul_eq_mul_div, ← add_div, lt_div_iff₀ d1] at this
@@ -394,7 +396,8 @@ theorem isRupert_of_forall {q : Fin 3 → Fin 3 → ℝ} {z x t P m M : ℝ} (hP
     · rw [le_div_iff₀ d2]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
     · rw [div_le_iff₀ d2]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
     · rw [le_div_iff₀ d2]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
-    · rw [div_le_iff₀ d2]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith
+    · rw [div_le_iff₀ d2]; rcases hP with ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, k, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;> linarith only [b00, b01, b02, t1,
+        t3]
 
 /-! ### Both directions -/
 

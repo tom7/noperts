@@ -9,10 +9,10 @@ set_option autoImplicit false
 namespace Minimality.SeamRoute2
 
 open scoped RealInnerProductSpace Topology
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
-  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
-  Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0 Minimality.MidG0Seam
-  Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
+  Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
+
+  Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
   Minimality.MidG0SeamS Minimality.EdgeTieBridge
   Minimality.EdgeTieBridge.SeamInst
 

@@ -111,7 +111,8 @@ theorem pos_near {N W Z : ℝ³} (h0 : 0 ≤ ⟪N, W⟫) (h1 : 0 < ⟪N, W⟫ �
     exact add_pos_of_nonneg_of_pos h0 (mul_pos hε h1)
 
 theorem neg_near {N W Z : ℝ³} (h0 : ⟪N, W⟫ ≤ 0) (h1 : ⟪N, W⟫ < 0 ∨ ⟪N, Z⟫ < 0) : ∀ᶠ ε : ℝ in 𝓝[>] 0, ⟪N, W + ε • Z⟫ < 0 := by
-  refine (pos_near (N := -N) (W := W) (Z := Z) (by rw [inner_neg_left]; linarith) ?_).mono fun ε h => by rw [inner_neg_left] at h; linarith
+  refine (pos_near (N := -N) (W := W) (Z := Z)
+    (by rw [inner_neg_left]; linarith only [h0]) ?_).mono fun ε h => by rw [inner_neg_left] at h; linarith
   rw [inner_neg_left, inner_neg_left, neg_pos, neg_pos]; exact h1
 
 theorem mem_closure_of_near {W Z : ℝ³} {s : Set ℝ³} (h : ∀ᶠ ε : ℝ in 𝓝[>] 0, W + ε • Z ∈ s) : W ∈ closure s := by
@@ -167,19 +168,20 @@ theorem edgeToTheCapIsLocallyRupert : EdgeToTheCapIsLocallyRupert := by
     have p1 := (hf 1).2.1
     have k1 := uq (f 1)
     have k2 := uq (f 2)
-    have k3 : ⟪f 2, u⟫ = 0 := by simp only [u, inner_sub_right]; linarith
+    have k3 : ⟪f 2, u⟫ = 0 := by simp only [u, inner_sub_right]; linarith only [f21, f2q]
     rw [f10.1, ((hf 1).2.2 2 (by decide)).1] at k1
     rw [f20.1, f21.1, k3] at k2
     generalize ⟪f 2, e 2⟫ = c at *
     generalize ⟪f 1, e 1⟫ = p at *
-    have w1 : a 2 1 = 1 - a 2 0 - c * a 2 2 := by linarith
+    have w1 : a 2 1 = 1 - a 2 0 - c * a 2 2 := by linarith only [k2]
     rw [w1] at k1
-    linarith [mul_nonneg (sub_nonneg.2 p1.le) (add_nonneg (ha 2 0).le (mul_nonneg (not_lt.1 k) (ha 2 2).le)), mul_pos (ha 2 2) (sub_pos.2 c1)]
+    linarith only [f1u, k1, mul_nonneg (sub_nonneg.2 p1.le) (add_nonneg (ha 2 0).le (mul_nonneg (not_lt.1 k) (ha 2 2).le)),
+      mul_pos (ha 2 2) (sub_pos.2 c1)]
   -- the view along the edge
-  have f0u : ⟪f 0, u⟫ < 0 := by simp only [u, inner_sub_right]; linarith
-  have f2u : ⟪f 2, u⟫ = 0 := by simp only [u, inner_sub_right]; linarith
-  have g0u : 0 < ⟪g 0, u⟫ := by simp only [u, inner_sub_right]; linarith
-  have g1u : ⟪g 1, u⟫ = 0 := by simp only [u, inner_sub_right]; linarith
+  have f0u : ⟪f 0, u⟫ < 0 := by simp only [u, inner_sub_right]; linarith only [f01, f02]
+  have f2u : ⟪f 2, u⟫ = 0 := by simp only [u, inner_sub_right]; linarith only [f21, f2q]
+  have g0u : 0 < ⟪g 0, u⟫ := by simp only [u, inner_sub_right]; linarith only [g01, g02]
+  have g1u : ⟪g 1, u⟫ = 0 := by simp only [u, inner_sub_right]; linarith only [g12', g1e]
   have hu : 0 < ⟪h, u⟫ := by simp only [u, inner_sub_right]; linarith
   have c2u : 0 < ⟪c2, u⟫ := by simp only [u, inner_sub_right]; rw [c2q, hc2.2.1]; linarith [ha 2 2]
   -- the first kind of views: the pair `0` is in front of the pair `1`
@@ -194,7 +196,7 @@ theorem edgeToTheCapIsLocallyRupert : EdgeToTheCapIsLocallyRupert := by
       simp only [det3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
     refine ⟨_, by decide, O, ⟨y, hy, z, hz, t, nonneg_of_mul_nonneg_left (b := κ) ?_ κ0, k⟩, F, hF, q 1, left_mem_segment _ _ _, 1, one_pos, (one_smul _ _).symm⟩
     rw [tκ, D]
-    linarith [mul_nonneg a8.le o]
+    linarith only [mul_nonneg a8.le o]
   -- the second kind of views: the pair `0` is behind the diagonal from `q 2` to `q 1`
   have B : ∀ F ∈ segment ℝ (e 0) (q 0), ∀ w, ⟪f 1, w⟫ < 0 → ⟪f 2, w⟫ < 0 → 0 < ⟪g 0, w⟫ → ⟪g 1, w⟫ < 0 → ⟪g 2, w⟫ < 0 → 0 < ⟪h, w⟫ →
       RisesInView (solid e q) (-w) (F - q 1) := by
@@ -211,12 +213,12 @@ theorem edgeToTheCapIsLocallyRupert : EdgeToTheCapIsLocallyRupert := by
       have y1 : ⟪h, y⟫ = 1 := by
         obtain ⟨b, b', -, -, b1, rfl⟩ := hy
         change ⟪h, b • q 2 + b' • q 1⟫ = 1
-        rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, h2.1, h1.1]; linarith
+        rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, h2.1, h1.1]; linarith only [b1]
       have z1 : ⟪h, z⟫ ≤ 1 := by
         obtain ⟨b, b', b0, b0', b1, rfl⟩ := hz
         change ⟪h, b • q 0 + b' • e 0⟫ ≤ 1
         rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, h0.1]
-        linarith [mul_le_mul_of_nonneg_left h0.2.le b0'.le]
+        linarith only [b1, mul_le_mul_of_nonneg_left h0.2.le b0'.le]
       refine nonneg_of_mul_nonneg_left (b := ⟪h, w⟫) ?_ a6
       rw [← real_inner_smul_right, ← k, inner_sub_right]; linarith
     have R : RisesInView (solid e q) w (q 1 - F) :=
@@ -247,23 +249,23 @@ theorem edgeToTheCapIsLocallyRupert : EdgeToTheCapIsLocallyRupert := by
     have p2 := hm _ (B F hF _ b1 b2 b3 b4 b5 b6)
     rw [inner_add_right, real_inner_smul_right] at p1
     rw [inner_neg_right, inner_add_right, real_inner_smul_right, inner_neg_right] at p2
-    exact pos_of_mul_pos_right (a := ε) (by linarith) (le_of_lt ε0)
+    exact pos_of_mul_pos_right (a := ε) (by linarith only [p1, p2]) (le_of_lt ε0)
   -- three comparisons
   have three : ∀ F ∈ segment ℝ (e 0) (q 0), ∀ m : ℝ³, (∀ w, RisesInView (solid e q) w (F - q 1) → 0 < ⟪m, w⟫) → 0 < ⟪m, e 1⟫ ∧ ⟪m, e 2⟫ < 0 ∧ ⟪m, q 1⟫ < ⟪m, q 2⟫ := by
     intro F hF m hm
     have k := key F hF m hm
     refine ⟨k _ (by linarith) (by linarith), ?_, ?_⟩
     · have := k (-e 2) (by rw [inner_neg_right]; linarith) (by rw [inner_neg_right]; linarith)
-      rw [inner_neg_right] at this; linarith
-    · have := k (q 2 - q 1) (by rw [inner_sub_right]; linarith) (by rw [inner_sub_right]; linarith)
-      rw [inner_sub_right] at this; linarith
+      rw [inner_neg_right] at this; linarith only [this]
+    · have := k (q 2 - q 1) (by rw [inner_sub_right]; linarith only [g12', g1q]) (by rw [inner_sub_right]; linarith only [f21, f2q])
+      rw [inner_sub_right] at this; linarith only [this]
   -- the pentagon
   have P : ∀ w, ⟪c0, w⟫ < 0 → 0 < ⟪c1, w⟫ → 0 < ⟪c2, w⟫ → ⟪f 1, w⟫ < 0 → ⟪f 2, w⟫ < 0 → ⟪g 0, w⟫ < 0 → 0 < ⟪g 1, w⟫ → 0 < ⟪g 2, w⟫ → 0 < ⟪h, w⟫ →
       HasOutline (solid e q) w ![6, 1, 5, 4, 2] := by
     intro w a1 a2 a3 a4 a5 a6 a7 a8 a9
-    have v0 : 0 < ⟪-c0, w⟫ := by rw [inner_neg_left]; linarith
-    have v1 : ⟪-c1, w⟫ < 0 := by rw [inner_neg_left]; linarith
-    have v2 : ⟪-c2, w⟫ < 0 := by rw [inner_neg_left]; linarith
+    have v0 : 0 < ⟪-c0, w⟫ := by rw [inner_neg_left]; linarith only [a1]
+    have v1 : ⟪-c1, w⟫ < 0 := by rw [inner_neg_left]; linarith only [a2]
+    have v2 : ⟪-c2, w⟫ < 0 := by rw [inner_neg_left]; linarith only [a3]
     refine ⟨by rintro rfl; simp at a9, fun i => ?_⟩
     fin_cases i
     · exact edge T0 T2 6 1 (by decide) v0 v2
@@ -287,20 +289,20 @@ theorem edgeToTheCapIsLocallyRupert : EdgeToTheCapIsLocallyRupert := by
     have d0 : q 0 - q 1 ≠ 0 := fun k => by
       have := congrArg (fun y => ⟪c0, y⟫) k
       simp only [inner_sub_right, c0q, inner_zero_right] at this
-      linarith
+      linarith only [v0, this]
     refine leverInAnyDirectionIsLocallyRupert 7 _ _ d0 fun m _ hm => ?_
     obtain ⟨m1, m2, m3⟩ := three (q 0) (right_mem_segment _ _ _) m hm
     refine ⟨2, ![6, 1, 5, 4, 2], by decide, near _ (q 1 - e 0) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_, 1, fun i i1 i2 => ?_⟩
     any_goals simp only [inner_sub_right, c0q, c1q, c2q, hc0.1, hc1.1, hc2.1]
-    · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inr (by linarith)⟩
-    · exact ⟨by linarith, .inr (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inr (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inr (by linarith)⟩
-    · exact ⟨by linarith, .inr (by linarith)⟩
+    · exact ⟨by linarith only [v0], .inl (by linarith only [v0])⟩
+    · exact ⟨by linarith only [v1], .inr (by linarith only [a11])⟩
+    · exact ⟨by linarith only [v2], .inr (by linarith only [a12])⟩
+    · exact ⟨by linarith only [f10, f1q], .inl (by linarith only [f10, f1q])⟩
+    · exact ⟨by linarith only [v3], .inr (by linarith only [f20, f21])⟩
+    · exact ⟨by linarith only [g01, g0q], .inl (by linarith only [g01, g0q])⟩
+    · exact ⟨by linarith only [g10, g1q], .inl (by linarith only [g10, g1q])⟩
+    · exact ⟨by linarith only [g20, g21], .inr (by linarith only [g20, g21])⟩
+    · exact ⟨by linarith only [h0, h1], .inr (by linarith only [h0, h1])⟩
     · have m0 : ⟪m, solid e q 6⟫ = 0 := inner_zero_right m
       fin_cases i
       · exact .inr (m0.trans_lt m1)
@@ -320,20 +322,20 @@ theorem edgeToTheCapIsLocallyRupert : EdgeToTheCapIsLocallyRupert := by
     simp only [inner_neg_left] at m1 m2 m3
     refine ⟨2, ![6, 1, 5, 4, 2], by decide, near _ (q 0 - e 0) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_, 3, fun i i1 i2 => ?_⟩
     any_goals simp only [inner_sub_right, c0q, c1q, c2q, hc0.1, hc1.1, hc2.1]
+    · exact ⟨by linarith, .inl (by linarith only [v0])⟩
+    · exact ⟨by linarith only [a11], .inl (by linarith only [a11])⟩
+    · exact ⟨by linarith only [a12], .inl (by linarith only [a12])⟩
+    · exact ⟨by linarith, .inr (by linarith only [f10])⟩
+    · exact ⟨by linarith, .inl (by linarith only [f20, f21])⟩
+    · exact ⟨by linarith only [g01, g0e], .inr (by linarith only [g0e, g0q])⟩
+    · exact ⟨by linarith only [v1], .inr (by linarith only [g10])⟩
     · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inr (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inr (by linarith)⟩
-    · exact ⟨by linarith, .inr (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
+    · exact ⟨by linarith only [h0, h1], .inl (by linarith only [h0, h1])⟩
     · have m0 : ⟪m, solid e q 6⟫ = 0 := inner_zero_right m
       fin_cases i
-      · exact .inl (m0.trans_lt (by linarith : 0 < ⟪m, e 2⟫))
-      · exact .inl ((by linarith : ⟪m, e 1⟫ < 0).trans_eq m0.symm)
-      · exact .inr (by linarith : ⟪m, q 2⟫ < ⟪m, q 1⟫)
+      · exact .inl (m0.trans_lt (by linarith only [m2] : 0 < ⟪m, e 2⟫))
+      · exact .inl ((by linarith only [m1] : ⟪m, e 1⟫ < 0).trans_eq m0.symm)
+      · exact .inr (by linarith only [m3] : ⟪m, q 2⟫ < ⟪m, q 1⟫)
       · exact absurd rfl i1
       · exact absurd rfl i2
 

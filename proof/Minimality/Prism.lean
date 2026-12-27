@@ -179,11 +179,11 @@ private theorem hasInwardMotion_prism_view {X Y Z w : ℝ³} {R₁ : Matrix (Fin
     (by
       simp only [cross2, PiLp.sub_apply, hS0, hS1, hP, Matrix.cons_val_zero,
         Matrix.cons_val_one]
-      nlinarith [mul_pos hs hlam])
+      nlinarith only [h1, mul_pos hs hlam])
     (by
       simp only [cross2, PiLp.sub_apply, hS0, hS1, hP, Matrix.cons_val_zero,
         Matrix.cons_val_one]
-      nlinarith [mul_pos hs hlam])
+      nlinarith only [h2, mul_pos hs hlam])
     (by
       simp only [cross2, PiLp.sub_apply, hP, Matrix.cons_val_zero,
         Matrix.cons_val_one]
@@ -221,7 +221,7 @@ private theorem hasInwardMotion_prism_view {X Y Z w : ℝ³} {R₁ : Matrix (Fin
       have e0 := hvx 0; have e1 := hvx 1; have e2 := hvx 2; have e3 := hvx 3; have e4 := hvx 4
       change v ≠ X at e0; change v ≠ X + w at e1; change v ≠ Y + w at e2; change v ≠ Y at e3
       change v ≠ Z at e4
-      tauto
+      clear * - h4ε hpent hv e0 e1 e2 e3 e4; tauto
     rw [hvZ, hPadd]; exact hpent.2 i
   · have hdw : (R₀.toEuclideanLin w) 2 = Real.cos ε * lam := by rw [hD, hw1, hw2]; ring
     have hpos : 0 < Real.cos ε * lam := mul_pos hc hlam
@@ -265,8 +265,8 @@ private theorem hasInwardMotion_prism_frame {X Y Z w : ℝ³} {R : Matrix (Fin 3
   have hpos : 0 < a 0 ^ 2 + a 1 ^ 2 := by
     by_contra hc; push Not at hc
     apply ha0; ext i; fin_cases i
-    · simp; nlinarith [sq_nonneg (a 0), sq_nonneg (a 1)]
-    · simp; nlinarith [sq_nonneg (a 0), sq_nonneg (a 1)]
+    · simp; nlinarith only [hc, sq_nonneg (a 1)]
+    · simp; nlinarith only [hc, sq_nonneg (a 0)]
   have hna0 : 0 < na := Real.sqrt_pos.mpr hpos
   have hna2 : na ^ 2 = a 0 ^ 2 + a 1 ^ 2 := Real.sq_sqrt hpos.le
   set c := a 0 / na
@@ -389,7 +389,7 @@ theorem exists_rotation_to_ez_pos (u : ℝ³) (hu : u ≠ 0) :
 private theorem exists_dir_between {e f : ℝ²} (h : 0 < cross2 e f) :
     ∃ a : ℝ², 0 < ⟪a, f⟫ ∧ 0 < ⟪a, e - f⟫ := by
   refine ⟨!₂[-((1 / 2 : ℝ) * e 1 - f 1), (1 / 2 : ℝ) * e 0 - f 0], ?_, ?_⟩ <;>
-    simp [cross2, PiLp.inner_apply, Fin.sum_univ_two] at h ⊢ <;> nlinarith
+    simp [cross2, PiLp.inner_apply, Fin.sum_univ_two] at h ⊢ <;> linarith only [h]
 
 /-- With an obtuse angle at `Z`, the direction can also put `Z` strictly behind
 `X` across it. -/
@@ -399,8 +399,8 @@ private theorem exists_dir_between_obtuse {e f : ℝ²} (h : 0 < cross2 e f) (ho
   set N := ⟪f, e - f⟫
   have hf : 0 < f 0 ^ 2 + f 1 ^ 2 := by
     by_contra hc; push Not at hc
-    have h0 : f 0 = 0 := by nlinarith [sq_nonneg (f 0), sq_nonneg (f 1)]
-    have h1 : f 1 = 0 := by nlinarith [sq_nonneg (f 0), sq_nonneg (f 1)]
+    have h0 : f 0 = 0 := by nlinarith only [hc, sq_nonneg (f 1)]
+    have h1 : f 1 = 0 := by nlinarith only [hc, sq_nonneg (f 0)]
     simp [C, cross2, h0, h1] at h
   set η := N / (2 * C)
   have hη : 0 < η := by positivity
@@ -408,12 +408,12 @@ private theorem exists_dir_between_obtuse {e f : ℝ²} (h : 0 < cross2 e f) (ho
   have hN : N = f 0 * (e 0 - f 0) + f 1 * (e 1 - f 1) := by
     simp [N, PiLp.inner_apply, Fin.sum_univ_two]; ring
   refine ⟨!₂[f 0 - η * f 1, f 1 + η * f 0], ?_, ?_, ?_⟩
-  · simp [PiLp.inner_apply, Fin.sum_univ_two]; nlinarith
+  · simp [PiLp.inner_apply, Fin.sum_univ_two]; linarith only [hf]
   · have e1 : ⟪(!₂[f 0 - η * f 1, f 1 + η * f 0] : ℝ²), e - f⟫ = N - η * C := by
       simp [PiLp.inner_apply, Fin.sum_univ_two]; rw [hN, hC]; ring
     have e2 : η * C = N / 2 := by simp only [η]; field_simp
     rw [e1, e2]; linarith
-  · simp [cross2]; nlinarith
+  · simp [cross2]; nlinarith only [hf, hη]
 
 /-- **Translation prisms, one vertex.**  For a labelling `X, Y, Z` of the
 triangle with `w` off its plane: if `Z` is strictly below `X` or `Y` along `w`,
@@ -467,7 +467,7 @@ private theorem hasInwardMotion_prism_vertex {X Y Z w : ℝ³} (hD : ⟪cross (Y
     intro h0; apply hD; rw [← hcr, h0, mul_zero]
   rcases lt_or_gt_of_ne hne with hneg | hpos
   · have hset : ({X, Y, Z, X + w, Y + w, Z + w} : Finset ℝ³) = {Y, X, Z, Y + w, X + w, Z + w} := by
-      ext v; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+      ext v; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * - hcase; tauto
     rw [hset]
     refine main Y X ?_ ?_
     · rcases hcase with hc | ⟨h1, h2, h3⟩
@@ -500,7 +500,7 @@ theorem hasInwardMotion_translationPrism (A B C w : ℝ³)
       simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
     rw [e]; exact neg_ne_zero.mpr hD
   have sBCA : ({B, C, A, B + w, C + w, A + w} : Finset ℝ³) = {A, B, C, A + w, B + w, C + w} := by
-    ext v; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    ext v; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * - h; tauto
   have sACB : ({A, C, B, A + w, C + w, B + w} : Finset ℝ³) = {A, B, C, A + w, B + w, C + w} := by
     ext v; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
   rw [inner_sub_right, inner_sub_right] at h

@@ -33,7 +33,7 @@ theorem eventually_acute : ∀ᶠ w in 𝓝 m18, Symm w → 0 < ⟪w 0 - w 6, w 
   have hg0 : 0 < g := by rw [hgs]; positivity
   rw [abs_lt] at ex ez eg
   rw [image_reindex hw]
-  exact isLocallyRupert_cap hs0 hp hg0 (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
+  exact isLocallyRupert_cap hs0 hp hg0 (by linarith only [eg, hg0]) (by linarith) (by linarith) (by linarith) (by linarith)
 
 /-- In a symmetric solid near the SeptopertM18 the three angles at the apex are equal. -/
 theorem eventually_angles : ∀ᶠ w in 𝓝 m18, Symm w →
@@ -137,10 +137,10 @@ theorem scale_le {w w' : Fin 7 → ℝ³} (h : Near w) (h' : Near w') {r : ℝ} 
   have n1 := norm_nonneg (w' (σ 0) - w' (σ 1))
   have hr0 : 0 < r := by
     by_contra hcon
-    nlinarith
+    nlinarith only [b1, e1, n1, hcon]
   constructor
-  · nlinarith
-  · nlinarith
+  · nlinarith only [b1, c1, e1, f1, hr0]
+  · nlinarith only [b1', c2, e2, f2, hr0]
 
 /-- **No two solids of the family are similar.** -/
 theorem family_inj {a c d a' c' d' : ℝ} (h : Near (septopertM18Family a c d)) (h' : Near (septopertM18Family a' c' d'))
@@ -179,31 +179,31 @@ theorem family_inj {a c d a' c' d' : ℝ} (h : Near (septopertM18Family a c d)) 
   have a3' : |d' - 3| < 1 / 1000 := co h' 3 1
   rw [abs_lt] at a1 a2 a3 a1' a2' a3'
   generalize (r : ℝ) = r at *
-  have r0 : 0 < r := by linarith
+  have r0 : 0 < r := by linarith only [r1]
   have q1 : 9 - a = r * (9 - a') := by
-    refine (pow_left_inj₀ (by linarith) (mul_nonneg r0.le (by linarith)) two_ne_zero).1 ?_
+    refine (pow_left_inj₀ (by linarith only [a1]) (mul_nonneg r0.le (by linarith only [a1'])) two_ne_zero).1 ?_
     linear_combination -k2 / 2
   have q2 : (1 - r) * (r * (9 - a') - 27 * (1 + r)) = 0 := by
-    have : a = 9 - r * (9 - a') := by linarith
+    have : a = 9 - r * (9 - a') := by linarith only [q1]
     rw [this] at k1
     linear_combination k1 / 36
   have hr1 : r = 1 := by
     rcases mul_eq_zero.1 q2 with h0 | h0
-    · linarith
-    · rw [← q1] at h0; linarith
+    · linarith only [h0]
+    · rw [← q1] at h0; linarith only [a1, r1, h0]
   subst hr1
   have q3 : c - d = c' - d' := by
-    refine (pow_left_inj₀ (by linarith) (by linarith) two_ne_zero).1 ?_
+    refine (pow_left_inj₀ (by linarith only [a2, a3]) (by linarith only [a2', a3']) two_ne_zero).1 ?_
     linear_combination -k3 / 2
   have q4 : (d - d') * (3 * (d + d' + 18) + 2 * (c - d)) = 0 := by
-    have e1 : c' = c - d + d' := by linarith
+    have e1 : c' = c - d + d' := by linarith only [q3]
     rw [e1] at k4
     linear_combination -k4
   have hd : d = d' := by
     rcases mul_eq_zero.1 q4 with h0 | h0
-    · linarith
-    · linarith
-  exact ⟨by linarith, by linarith, hd⟩
+    · linarith only [h0]
+    · linarith only [a2, a3, a3', h0]
+  exact ⟨by linarith only [k1, k2], by linarith only [q3, hd], hd⟩
 
 /-! ## Fits of symmetric solids -/
 

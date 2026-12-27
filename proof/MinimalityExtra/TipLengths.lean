@@ -193,21 +193,21 @@ theorem long_aux (he : Orthonormal ℝ e) (hL : ∀ l, 0 < L l) (hV : ∀ v ∈ 
   have hNpos : 0 < N := by
     by_contra! k0
     have : N = 0 := le_antisymm k0 N0
-    rw [this] at p2; nlinarith
+    rw [this] at p2; nlinarith only [m0, p2]
   obtain ⟨S, S0, hS⟩ : ∃ S, 0 < S ∧ S ^ 2 = N ^ 2 * L i ^ 2 + L j ^ 2 * L k ^ 2 := ⟨√(N ^ 2 * L i ^ 2 + L j ^ 2 * L k ^ 2), by positivity, Real.sq_sqrt (by positivity)⟩
   have hS' : N * L i < S := by
     refine lt_of_pow_lt_pow_left₀ 2 S0.le ?_
     rw [hS, mul_pow]; linarith [show 0 < L j ^ 2 * L k ^ 2 by positivity]
   have hk : √2 * L k ≤ N := by
     refine le_of_sq_le_sq ?_ N0
-    rw [mul_pow, r2, p2]; nlinarith
+    rw [mul_pow, r2, p2]; nlinarith only [h, m0]
   refine triangleHoldsBoxAroundShadowIsRupert V ![e k, e j] (o + L j • e j) (o + L k • e k) (o + L i • e i) S (L j) (L k) (two_axes he hjk) (solid_of_corner he hL ho hc) (hc j) (hc k) (hc i)
     (by rw [p1]; positivity) (by rw [q1]; positivity) S0 ?_ (fun v hv w hw => ⟨width hV k hv hw, width hV j hv hw⟩) ?_
   · rw [← hN, p1, p3, hS, p2]; ring
   · rw [← hN]
     have k1 : L j * N ^ 2 / S < (1 - √2 / 2) * N := by
       rw [div_lt_iff₀ S0]
-      have t : 0 < 1 - √2 / 2 := by nlinarith
+      have t : 0 < 1 - √2 / 2 := by nlinarith only [r2, r0]
       have e1 : (1 - √2 / 2) * (2 + √2) = 1 := by linear_combination (-1 / 2) * r2
       have a1 := mul_le_mul_of_nonneg_left h1 (mul_pos t (pow_pos hNpos 2)).le
       have a2 := mul_lt_mul_of_pos_left hS' (mul_pos t hNpos)

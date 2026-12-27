@@ -296,11 +296,11 @@ private theorem par_core {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeCol
   have ha2 : α2 * (a 0 - v 0) + β2 * (a 1 - v 1) + γ2 * (a 2 - v 2) ≠ 0 := by
     rw [← d2 v a, zg2 v hv2]
     have := ng2 a (h1V ha) haQ
-    linarith
+    linarith only [this]
   have hb1 : α1 * (b 0 - v 0) + β1 * (b 1 - v 1) + γ1 * (b 2 - v 2) ≠ 0 := by
     rw [← d1 v b, zg1 v hv1]
     have := ng1 b (h2V hb) hbQ
-    linarith
+    linarith only [this]
   have hne : e 0 ≠ 0 ∨ e 1 ≠ 0 ∨ e 2 ≠ 0 := by
     by_contra hcon
     push Not at hcon
@@ -328,11 +328,11 @@ private theorem par_core {V Q1 Q2 : Finset ℝ³} {v : ℝ³} (hgen : NoThreeCol
   ext i
   fin_cases i
   · show p 0 = q 0
-    linarith
+    linarith only [h0]
   · show p 1 = q 1
-    linarith
+    linarith only [h1]
   · show p 2 = q 2
-    linarith
+    linarith only [h2]
 
 /-- **`TriGenPar` or `TriGenFarP` for a pair of facets with a triangle**: for two facets `Q1`, `Q2` of `V`, no
 three points of `V` collinear, meeting in `v`, one of them a triangle, either no segment parallel to the
@@ -623,7 +623,7 @@ private theorem edgeDich_core {V Qa Qb : Finset ℝ³} {v w : ℝ³} (hgen : NoT
       rw [hq', inner_add_left, real_inner_smul_left]
       have : 0 < ⟪w - v, w - v⟫ := real_inner_self_pos.mpr hne
       intro h
-      have : c * ⟪w - v, w - v⟫ = 0 := by linarith
+      have : c * ⟪w - v, w - v⟫ = 0 := by linarith only [h]
       rcases mul_eq_zero.mp this with h | h
       · exact hc0 h
       · linarith
@@ -827,11 +827,11 @@ private theorem edge_dir {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hvw : v ≠ w) 
     ext i
     fin_cases i
     · show v 0 = w 0
-      linarith [hcon.1]
+      linarith only [hcon.1]
     · show v 1 = w 1
-      linarith [hcon.2.1]
+      linarith only [hcon.2.1]
     · show v 2 = w 2
-      linarith [hcon.2.2]
+      linarith only [hcon.2.2]
   obtain ⟨t, h0, h1, h2⟩ := ker_line α1 β1 γ1 α2 β2 γ2 (p' 0 - p 0) (p' 1 - p 1) (p' 2 - p 2)
     (w 0 - v 0) (w 1 - v 1) (w 2 - v 2) (a 0 - v 0) (a 1 - v 1) (a 2 - v 2)
     (b 0 - v 0) (b 1 - v 1) (b 2 - v 2) hu1 hu2 he1 he2 ha1 ha2 hb1 hne
@@ -841,9 +841,9 @@ private theorem edge_dir {V Q1 Q2 : Finset ℝ³} {v w : ℝ³} (hvw : v ≠ w) 
   · show p' 0 - p 0 = t * (w 0 - v 0)
     linarith
   · show p' 1 - p 1 = t * (w 1 - v 1)
-    linarith
+    linarith only [h1]
   · show p' 2 - p 2 = t * (w 2 - v 2)
-    linarith
+    linarith only [h2]
 
 /-- **`EdgePar`, `EdgeFarP` or the edge rectangle** (no assumption on the faces).  A non-`MidPair`
 segment parallel to the edge is a vertical far edge of one face, so that face has far ends at two

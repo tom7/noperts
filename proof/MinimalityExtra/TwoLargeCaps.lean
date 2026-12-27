@@ -109,11 +109,11 @@ theorem acute_of_lt (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN
   have s : 0 < α + β - 1 := by
     have := one_lt_D H.rot hx hN
     simp only [D, hα, hβ] at this
-    exact pos_of_mul_pos_left (b := d i) (by linarith) di.le
-  have a1 : 0 ≤ 1 - α := nonneg_of_mul_nonneg_left (b := d i) (by linarith) di
+    exact pos_of_mul_pos_left (b := d i) (by linarith only [this]) di.le
+  have a1 : 0 ≤ 1 - α := nonneg_of_mul_nonneg_left (b := d i) (by linarith only [h1, hα]) di
   rw [hα, hβ] at e3
   have e4 : 0 ≤ -(⟪x i - x 0, x j - x 0⟫ - ⟪x i - x 0, x k - x 0⟫) + α * (⟪x j - x 0, x j - x 0⟫ - ⟪x j - x 0, x k - x 0⟫) +
-      β * (⟪x j - x 0, x k - x 0⟫ - ⟪x k - x 0, x k - x 0⟫) := nonneg_of_mul_nonneg_left (b := d i) (by linarith) di
+      β * (⟪x j - x 0, x k - x 0⟫ - ⟪x k - x 0, x k - x 0⟫) := nonneg_of_mul_nonneg_left (b := d i) (by linarith only [e3]) di
   have id := acute_identity ⟪x i - x 0, x i - x 0⟫ ⟪x i - x 0, x j - x 0⟫ ⟪x i - x 0, x k - x 0⟫ ⟪x j - x 0, x j - x 0⟫ ⟪x j - x 0, x k - x 0⟫
     ⟪x k - x 0, x k - x 0⟫ α β (d k) (b k i) (b k j)
   have b1 := H.ck.b0
@@ -122,7 +122,7 @@ theorem acute_of_lt (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN
   have t2 := mul_nonneg (sub_nonneg.2 h2) e1
   have t3 := mul_pos (mul_pos b2 s) K
   have t4 := mul_nonneg b2.le e4
-  exact pos_of_mul_pos_right (a := b k i) (by linarith) b1.le
+  exact pos_of_mul_pos_right (a := b k i) (by linarith only [e2, t1, t2, t3, t4]) b1.le
 
 theorem one_lt_of_fold {a b c d : ℝ} (h : a * d < b * c) (hb : b ≤ a) (hb0 : 0 < b) (hc : 0 < c) : d < c := by
   have := mul_le_mul_of_nonneg_right hb hc.le
@@ -253,9 +253,10 @@ theorem isLocallyRupert_of_caps (H : Tent x d b i j k p q r) (hx : Function.Inje
   have ei : ⟪x i - x 0, view x i j k (1 - t) t⟫ = ⟪x i - x 0, x j - x 0⟫ - (1 - t) * ⟪x i - x 0, x i - x 0⟫ - t * ⟪x i - x 0, x k - x 0⟫ := inner_view' _ _ _
   have ek : ⟪x k - x 0, view x i j k (1 - t) t⟫ = ⟪x j - x 0, x k - x 0⟫ - (1 - t) * ⟪x i - x 0, x k - x 0⟫ - t * ⟪x k - x 0, x k - x 0⟫ := by
     rw [inner_view', real_inner_comm (x j - x 0) (x k - x 0), real_inner_comm (x i - x 0) (x k - x 0)]
-  have i0 : ⟪x i - x 0, view x i j k (1 - t) t⟫ < 0 := by rw [ei]; linarith [mul_pos t1' hH, mul_pos t0 (sub_pos.2 hY)]
+  have i0 : ⟪x i - x 0, view x i j k (1 - t) t⟫ < 0 := by rw [ei]; linarith only [mul_pos t1' hH, mul_pos t0 (sub_pos.2 hY)]
   have k0 : ⟪x k - x 0, view x i j k (1 - t) t⟫ < 0 := by rw [ek]; linarith [mul_pos t1' (sub_pos.2 hW), mul_pos t0 hK]
-  have ne : ⟪x i - x 0, view x i j k (1 - t) t⟫ - ⟪x k - x 0, view x i j k (1 - t) t⟫ ≠ 0 := fun h => hφ (by rw [ei, ek] at h; linarith)
+  have ne : ⟪x i - x 0, view x i j k (1 - t) t⟫ - ⟪x k - x 0, view x i j k (1 - t) t⟫ ≠ 0 :=
+    fun h => hφ (by rw [ei, ek] at h; linarith only [h])
   -- the distances
   have hD : ∀ᶠ ε in 𝓝[>] (0 : ℝ),
       (1 + b k j * (1 - (1 - ε) * (1 - t) - (1 - ε) * t)) * (d i - b i j * ((1 - ε) * (1 - t))) ≤
@@ -270,8 +271,8 @@ theorem isLocallyRupert_of_caps (H : Tent x d b i j k p q r) (hx : Function.Inje
       filter_upwards [e1, e2] with ε h1 h2
       exact ⟨(sub_pos.1 h1).le, (sub_pos.1 h2).le⟩
     · refine Eventually.of_forall fun ε => ?_
-      have e1 : b k j = b i j := by linarith
-      have e2 : d k = 1 + b i j - d i := by linarith
+      have e1 : b k j = b i j := by linarith only [g1, g2]
+      have e2 : d k = 1 + b i j - d i := by linarith only [g1]
       rw [e1, e2]
       exact ⟨le_of_eq (by ring), le_of_eq (by ring)⟩
   have c : Continuous fun ε : ℝ => view x i j k ((1 - ε) * (1 - t)) ((1 - ε) * t) := by unfold view; fun_prop
@@ -310,7 +311,7 @@ theorem cap_unique (H : Tent x d b i j k p q r) {b₁ b₂ d₁ D₁ : ℝ} (e :
   have hD : D d b i j k = 1 - d i + b i j + b i k := rfl
   have e' : D₁ • (x p - x 0) = -d₁ • (x i - x 0) + b₁ • (x j - x 0) + b₂ • (x k - x 0) := by
     have h : D₁ • x p = x 0 + b₁ • x j + b₂ • x k - d₁ • x i := by rw [e]; abel
-    have h2 : D₁ = 1 + b₁ + b₂ - d₁ := by linarith
+    have h2 : D₁ = 1 + b₁ + b₂ - d₁ := by linarith only [s]
     rw [smul_sub, h, h2]; module
   have K : ∀ m, D₁ * ⟪m, x p - x 0⟫ = -d₁ * ⟪m, x i - x 0⟫ + b₁ * ⟪m, x j - x 0⟫ + b₂ * ⟪m, x k - x 0⟫ := fun m => by
     have := congrArg (fun z => ⟪m, z⟫) e'
@@ -327,10 +328,10 @@ theorem cap_unique (H : Tent x d b i j k p q r) {b₁ b₂ d₁ D₁ : ℝ} (e :
   have D0 := H.ci.D0
   generalize D d b i j k = D' at *
   have g1 : D₁ * (1 - ⟪f1, x p - x 0⟫ - ⟪f2, x p - x 0⟫ - ⟪f3, x p - x 0⟫) = 1 := by linarith
-  have g2 : D' * (1 - ⟪f1, x p - x 0⟫ - ⟪f2, x p - x 0⟫ - ⟪f3, x p - x 0⟫) = 1 := by linarith
+  have g2 : D' * (1 - ⟪f1, x p - x 0⟫ - ⟪f2, x p - x 0⟫ - ⟪f3, x p - x 0⟫) = 1 := by linarith only [hD, c1, c2, c3]
   have g : D₁ = D' := mul_right_cancel₀ (right_ne_zero_of_mul_eq_one g2) (g1.trans g2.symm)
   subst g
-  exact ⟨by linarith, by linarith⟩
+  exact ⟨by linarith only [a1, c1], by linarith only [a2, c2]⟩
 
 theorem acute_angle {a c o : ℝ³} (h : 0 < ⟪a - o, a - o⟫ - ⟪a - o, c - o⟫) : ∠ o a c < Real.pi / 2 := by
   have e : ⟪o - a, c - a⟫ = ⟪a - o, a - o⟫ - ⟪a - o, c - o⟫ := by
@@ -388,14 +389,14 @@ theorem d_le_half (H : Tent x d b i j k p q r) {t : Finset (Fin 7)} (ht : t = {j
   simp only [D] at e
   rw [show ⟪m, x k - x 0⟫ = ⟪m, x j - x 0⟫ by linarith, show ⟪m, x p - x 0⟫ = ⟪m, x j - x 0⟫ by linarith] at e
   by_contra hd
-  have := mul_pos (sub_pos.2 (not_le.1 hd)) (by linarith : 0 < ⟪m, x j - x 0⟫ - ⟪m, x i - x 0⟫)
+  have := mul_pos (sub_pos.2 (not_le.1 hd)) (by linarith only [o3] : 0 < ⟪m, x j - x 0⟫ - ⟪m, x i - x 0⟫)
   linarith
 
 theorem near_outer_faces (H : Tent x d b i j k p q r) (hx : Function.Injective x) (h1 : d i ≤ 1 / 2) (h2 : d k ≤ 1 / 2)
     (g1 : ⟪x i - x 0, x j - x 0⟫ ≤ ⟪x i - x 0, x k - x 0⟫) (g2 : ⟪x j - x 0, x k - x 0⟫ ≤ ⟪x i - x 0, x k - x 0⟫) : IsLocallyRupert (univ.image x) := by
   by_contra hN
   obtain ⟨a1, a2⟩ := first_of_values H hx hN g1 g2
-  exact hN (isLocallyRupert_of_caps H hx a1 a2 (Or.inl (Or.inl (by linarith [H.ci.b0]))))
+  exact hN (isLocallyRupert_of_caps H hx a1 a2 (Or.inl (Or.inl (by linarith only [h1, h2, H.ci.b0]))))
 
 theorem _root_.MinimalityExtra.tricappedNopertsHaveTwoLargeCaps : TricappedNopertsHaveTwoLargeCaps := by
   intro x h hN s hs
@@ -420,8 +421,8 @@ theorem _root_.MinimalityExtra.tricappedWithHubNearOuterFacesIsLocallyRupert : T
     rcases le_total ⟪x 1 - x 0, x 2 - x 0⟫ ⟪x 2 - x 0, x 3 - x 0⟫ with g3 | g3
   all_goals first
     | exact near_outer_faces T h.injective d1 d3 (by linarith) (by linarith)
-    | exact near_outer_faces T' h.injective d2 d3 (by rw [real_inner_comm]; linarith) (by linarith)
-    | exact near_outer_faces T'' h.injective d1 d2 (by linarith) (by rw [real_inner_comm]; linarith)
+    | exact near_outer_faces T' h.injective d2 d3 (by rw [real_inner_comm]; linarith) (by linarith only [g2])
+    | exact near_outer_faces T'' h.injective d1 d2 (by linarith only [g1]) (by rw [real_inner_comm]; linarith)
 
 /-! ### An example -/
 
@@ -510,8 +511,8 @@ theorem hexagon_level_cap (hS : Solid x) (F : Frame x d b e f g) (h : HubAt d b 
   have q2 : N - (d 2 * N - b 2 1 * E) ≤ ⟪m, x 4 - x 0⟫ := by
     refine le_of_mul_le_mul_left (a := D d b 3 1 2) ?_ D4
     rw [c4]; simp only [D]
-    linarith [mul_nonneg (sub_nonneg.2 k2) (sub_pos.2 hN).le, mul_nonneg (sub_nonneg.2 k1) h2.le]
-  have q1 : E - (d 2 * N - b 2 1 * E) ≤ ⟪m, x 4 - x 0⟫ := by linarith
+    linarith only [mul_nonneg (sub_nonneg.2 k2) (sub_pos.2 hN).le, mul_nonneg (sub_nonneg.2 k1) h2.le]
+  have q1 : E - (d 2 * N - b 2 1 * E) ≤ ⟪m, x 4 - x 0⟫ := by linarith only [hN, q2]
   have w : ∀ a c : Fin 7, ⟪m, x a - x c⟫ = ⟪m, x a - x 0⟫ - ⟪m, x c - x 0⟫ := fun a c => by rw [← inner_sub_right]; congr 1; abel
   refine level (k := 5) (a := 2) (g := m) (r := ![4, 1, 6, 3, 5, 2]) (by decide) hO (by norm_num) (by norm_num) (fun l l1 l2 => ?_) (fun l l1 l2 => ?_) m0 ?_ ?_ ?_ ?_
   · interval_cases l
@@ -521,11 +522,11 @@ theorem hexagon_level_cap (hS : Solid x) (F : Frame x d b e f g) (h : HubAt d b 
   · show ⟪m, x 3 - x 6⟫ = 0
     rw [w, m3, m6, sub_self]
   · show 0 < ⟪m, x 4 - x 6⟫
-    rw [w, m6]; linarith
+    rw [w, m6]; linarith only [h2, hN, q2]
   · show ⟪m, x 1 - x 4⟫ ≤ 0
-    rw [w, m1]; linarith
+    rw [w, m1]; linarith only [hN, q2]
   · show ⟪m, x 2 - x 4⟫ ≤ 0
-    rw [w, m2]; linarith
+    rw [w, m2]; linarith only [q2]
 
 /-- The pentagon. The side `42` has the value 0, the corner `1` has the value `E`, and the corner `3` has the value `M`. -/
 theorem pentagon_level_corner (hS : Solid x) (F : Frame x d b e f g) (h : HubAt d b e f g u) (h2 : E2 d e f g u < 0)
@@ -539,7 +540,7 @@ theorem pentagon_level_corner (hS : Solid x) (F : Frame x d b e f g) (h : HubAt 
   obtain ⟨E, eE⟩ : ∃ E, E = d 3 * (-⟪e, u⟫ + -⟪f, u⟫ + -⟪g, u⟫) - -⟪g, u⟫ := ⟨_, rfl⟩
   obtain ⟨M, eM⟩ : ∃ M, M = b 3 1 * (-⟪e, u⟫ + -⟪f, u⟫ + -⟪g, u⟫) + -⟪e, u⟫ := ⟨_, rfl⟩
   rw [← eE] at h3
-  have q : M ≤ E := by rw [eM, eE]; linarith [mul_nonneg (sub_nonneg.2 k2) hs.le]
+  have q : M ≤ E := by rw [eM, eE]; linarith only [h2, mul_nonneg (sub_nonneg.2 k2) hs.le]
   obtain ⟨m, m1, m2, m3⟩ := F.form (E - (d 3 * M - b 3 1 * E)) (0 - (d 3 * M - b 3 1 * E)) (M - (d 3 * M - b 3 1 * E))
   have m0 : ⟪m, u⟫ = 0 := by rw [F.inner_eq m u, m1, m2, m3]; linear_combination E * eM - M * eE
   have c4 := F.T.ck.inner m
@@ -555,7 +556,7 @@ theorem pentagon_level_corner (hS : Solid x) (F : Frame x d b e f g) (h : HubAt 
   · show ⟪m, x 2 - x 4⟫ = 0
     rw [w, m2, m4, sub_self]
   · show 0 < ⟪m, x 1 - x 4⟫
-    rw [w, m1, m4]; linarith
+    rw [w, m1, m4]; linarith only [h3]
   · show ⟪m, x 4 - x 1⟫ ≤ 0
     rw [w, m1, m4]; linarith
   · show ⟪m, x 3 - x 1⟫ ≤ 0
@@ -607,7 +608,7 @@ theorem _root_.MinimalityExtra.viewAlongAnOuterFaceIsLocallyRupert : ViewAlongAn
       (near (G := fun w => b 2 1 * (-⟪e, w⟫ + -⟪f, w⟫ + -⟪g, w⟫) + -⟪e, w⟫ - E2 d e f g w) (by unfold E2; fun_prop) hN0)))))))).and self_mem_nhdsWithin).exists
     have t0 : 0 < t := t0
     have e0 : u + t • -m = u + (-t) • m := by module
-    have := pos_of_mul_pos_right (a := K) (b := E2 d e f g (u + t • -m)) (by rw [e0]; linarith [E2m (-t), mul_pos t0 mm]) K0.le
+    have := pos_of_mul_pos_right (a := K) (b := E2 d e f g (u + t • -m)) (by rw [e0]; linarith only [E2m (-t), mul_pos t0 mm]) K0.le
     exact hN (hexagon_level_cap hS F w1 this (sub_pos.1 w7) k1 k2 w2 w6 w3 w4 w5)
 
 /-- An example for `ViewAlongAnOuterFaceIsLocallyRupert`. -/

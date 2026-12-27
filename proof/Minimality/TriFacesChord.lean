@@ -95,12 +95,12 @@ theorem hasInwardMotion_vertex_frame_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r
         have e : s * (ca m * 1 - cb n * (2 * ca m / cb n)) * (cb n * (zc - cz m) - bc * (dz n - cz m)) =
             -(ca m) * (s * (cb n * (zc - cz m) - bc * (dz n - cz m))) := by
           field_simp; ring
-        rw [e]; nlinarith
+        rw [e]; nlinarith only [hA0, hneg]
       · refine ⟨1, 2 * cb n / ca m, one_pos, by positivity, ?_⟩
         have e : s * (ca m * (2 * cb n / ca m) - cb n * 1) * (cb n * (zc - cz m) - bc * (dz n - cz m)) =
             cb n * (s * (cb n * (zc - cz m) - bc * (dz n - cz m))) := by
           field_simp; ring
-        rw [e]; nlinarith
+        rw [e]; nlinarith only [hB0, hposD]
     refine hasInwardMotion_triShadow_tilt O r1 r2 hρ C1.one_le C2.one_le s hs hα hβ ca cz cb dz c10.1 c20.1
       (by rw [c10.2, c20.2]) C1.inc C2.inc V (fun l hl => hV1 _ _ (C1.mem l hl))
       (fun l hl => hV2 _ _ (C2.mem l hl)) ?_ hAB

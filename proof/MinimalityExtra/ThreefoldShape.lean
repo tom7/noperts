@@ -69,8 +69,8 @@ theorem sqd_eq {w w' : Fin 7 → ℝ³} (h : Near w) (h' : Near w') {i j k l : F
   have d2 := sq_norm_m18 k l
   generalize ‖m18 i - m18 j‖ = a at *
   generalize ‖m18 k - m18 l‖ = b at *
-  have e1 : (sqd k l : ℝ) < sqd i j + 1 := by nlinarith
-  have e2 : (sqd i j : ℝ) < sqd k l + 1 := by nlinarith
+  have e1 : (sqd k l : ℝ) < sqd i j + 1 := by nlinarith only [a3, a1, b1, c1, d1, a2, b2, d2]
+  have e2 : (sqd i j : ℝ) < sqd k l + 1 := by nlinarith only [a3, a1, b1, c1, d1, a2, c2, d2]
   norm_cast at e1 e2
   omega
 

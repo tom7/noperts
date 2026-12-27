@@ -200,9 +200,9 @@ private theorem det_ne_zero_of_cellAt {k : ℕ} [NeZero k] (hk : 3 ≤ k) (F : S
     rw [hQa, hQb]
     rcases hs (c 2) hc2 hc21 with h | h
     · have := F.neg a _ h
-      nlinarith [mul_nonneg (neg_nonneg.2 hqb) hua.le]
+      nlinarith only [hub, this, mul_nonneg (neg_nonneg.2 hqb) hua.le]
     · have := F.neg b _ h
-      nlinarith [mul_nonneg (neg_nonneg.2 hqa) (neg_nonneg.2 hub.le)]
+      nlinarith only [hua, this, mul_nonneg (neg_nonneg.2 hqa) (neg_nonneg.2 hub.le)]
   rw [h21_binet] at hQv
   have hcr : cross (F.N a) (F.N b) ≠ 0 := by
     intro h; rw [h, inner_zero_left] at hQv; exact lt_irrefl _ hQv
@@ -285,8 +285,8 @@ theorem exists_mixed_cellAt (F : S0xFac m S x) (hx : Function.Injective x)
       apply H
       refine ⟨u + ε • d, hεA, ?_⟩
       rcases lt_or_gt_of_ne hD with h | h
-      · exact ⟨⟨_, by rw [v01]; nlinarith⟩, ⟨_, by rw [v21]; nlinarith⟩⟩
-      · exact ⟨⟨_, by rw [v21]; nlinarith⟩, ⟨_, by rw [v01]; nlinarith⟩⟩
+      · exact ⟨⟨_, by rw [v01]; nlinarith only [hε, h]⟩, ⟨_, by rw [v21]; nlinarith only [hε, h]⟩⟩
+      · exact ⟨⟨_, by rw [v21]; nlinarith only [hε, h]⟩, ⟨_, by rw [v01]; nlinarith only [hε, h]⟩⟩
     obtain ⟨pn, hpn, hpnv⟩ := hn
     obtain ⟨pp, hpp, hppv⟩ := hp
     exact H (exists_mixed_sign_of_closure f hfc hAc hz (mem_closure_cell ha hg)

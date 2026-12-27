@@ -38,7 +38,7 @@ theorem exists_turned {V : Finset ℝ³} {a x y z w : ℝ³} {f g h k : ℝ³ �
   obtain ⟨ε, hε, ε0⟩ := (ev.and self_mem_nhdsWithin).exists
   replace ε0 : 0 < ε := ε0
   have e : ∀ v, (f - ε • k) v = f v - ε * k v := fun v => by simp
-  have hW : 0 < -(ε * k w) := by nlinarith
+  have hW : 0 < -(ε * k w) := by nlinarith only [kw, ε0]
   have hD : 0 < -f x + -(ε * k w) := by linarith
   set t := -f x / (-f x + -(ε * k w)) with ht
   have t0 : 0 < t := div_pos (by linarith) hD
@@ -53,14 +53,14 @@ theorem exists_turned {V : Finset ℝ³} {a x y z w : ℝ³} {f g h k : ℝ³ �
     by_cases vz : v = z
     · subst vz; rw [kz, a3]; simp
     by_cases va : v = a
-    · subst va; nlinarith [(hS v hv).1, mul_pos ε0 ka]
+    · subst va; linarith only [(hS v hv).1, mul_pos ε0 ka]
     · exact (hε v hv (hV v hv vx vy vz va)).le
   · simp only [e, kx, ky, kz, a2, a3, mul_zero, sub_zero, and_true]; exact a1
-  · rw [e]; nlinarith [(hS a ha).1, mul_pos ε0 ka]
+  · rw [e]; linarith only [(hS a ha).1, mul_pos ε0 ka]
   · rw [line, e, e, kx, fw, ht]; field_simp; ring
   · rw [line, b1, gw]; simp
   · rw [line, c1, hw]; simp
-  · rw [line, kx]; nlinarith
+  · rw [line, kx]; nlinarith only [kw, t0]
 
 /-- Proof of `PlanesAtCapMeetHasTriangularShadow`. -/
 theorem _root_.MinimalityExtra.planesAtCapMeetHasTriangularShadow : PlanesAtCapMeetHasTriangularShadow := by

@@ -49,7 +49,7 @@ lemma fn_zero (u d g : ℝ³) (hu : u ≠ 0) (hd : d ≠ 0) (hud : ⟪u, d⟫ = 
   have huu : 0 < ⟪u, u⟫ := real_inner_self_pos.2 hu
   have hdd : 0 < ⟪d, d⟫ := real_inner_self_pos.2 hd
   have hgg : ⟪g, g⟫ = 0 := by
-    have : ⟪g, g⟫ * (⟪u, u⟫ * ⟪d, d⟫) = 0 := by nlinarith
+    have : ⟪g, g⟫ * (⟪u, u⟫ * ⟪d, d⟫) = 0 := by linarith only [gram]
     rcases mul_eq_zero.1 this with h | h
     · exact h
     · exact absurd h (mul_pos huu hdd).ne'

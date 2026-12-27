@@ -139,7 +139,7 @@ theorem exists_motions {v : Fin n → ℝ³} {w : ℕ → Fin n → ℝ³} (lw :
     have h4 : (M (φ (ψ k)) * M₀ᵀ).det * (M (φ (ψ k)) * M₀ᵀ).det = 1 := by
       have := congrArg Matrix.det ((Matrix.mem_orthogonalGroup_iff _ _).1 (hOo (ψ k)))
       rwa [Matrix.det_one, Matrix.det_mul, Matrix.det_transpose] at this
-    nlinarith [hdet k]
+    nlinarith only [h4, hdet k]
   · have l := ((lw i₀).comp (hφ.comp hψ).tendsto_atTop).sub
       (tendsto_tel (lO.comp hψ.tendsto_atTop) (tendsto_const_nhds (x := v i₀)))
     simpa using l
@@ -467,7 +467,7 @@ theorem exists_axis_not_parallel {x y : ℝ³} (hx : x ≠ 0) (hy : y ≠ 0) :
       have : ⟪MinimalityExtra.cross f z, MinimalityExtra.cross f z⟫ = ⟪f, f⟫ * ⟪z, z⟫ - ⟪z, f⟫ ^ 2 := by
         simp only [inner3]; simp [MinimalityExtra.cross]; ring
       rw [h, hzf, inner_zero_left] at this
-      nlinarith [mul_pos hfpos (real_inner_self_pos.2 hz)]
+      linarith only [this, mul_pos hfpos (real_inner_self_pos.2 hz)]
     exact ⟨f, l1 x hx hxf, l1 y hy hfy⟩
   · refine ⟨x + y, fun h1 => h ?_, fun h1 => h ?_⟩
     · have : MinimalityExtra.cross (x + y) x = -MinimalityExtra.cross x y := by

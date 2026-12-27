@@ -272,7 +272,7 @@ theorem SixGood.extreme (h : SixGood N c) {x : ℝ³} (hx : x ∈ cut N c) {s : 
   rw [← e, inner_add_right, real_inner_smul_right, real_inner_smul_right] at hx'
   have hb' : β = 1 - α := by linarith
   subst hb'
-  have : ⟪N t, a⟫ = c t := le_antisymm (ha t) (by nlinarith [ha t, hb t])
+  have : ⟪N t, a⟫ = c t := le_antisymm (ha t) (by nlinarith only [hα, hβ, hx', hb t])
   rw [inner_sub_right, this, mem_T.1 (hs ht), sub_self]
 
 theorem SixGood.three_le {x : ℝ³} (hx : x ∈ (cut N c).extremePoints ℝ) : 3 ≤ (T N c x).card := by
@@ -388,7 +388,7 @@ theorem SixGood.edge (h : SixGood N c) {v : ℝ³} (hv : v ∈ (cut N c).extreme
   have jT : j ∉ T N c v := by
     rw [hT]
     simp only [mem_insert, mem_singleton, not_or]
-    refine ⟨fun e => ?_, fun e => ?_, fun e => ?_⟩ <;> rw [e] at jy <;> linarith
+    refine ⟨fun e => ?_, fun e => ?_, fun e => ?_⟩ <;> rw [e] at jy <;> linarith only [yk, jy, yf, yg]
   have jv : ⟪N j, v⟫ < c j := lt_of_le_of_ne (hv.1 j) fun e => jT (mem_T.2 e)
   set t : ℝ := (c j - ⟪N j, v⟫) / ⟪N j, y⟫ with ht
   have t0 : 0 < t := div_pos (by linarith) jy
@@ -401,7 +401,7 @@ theorem SixGood.edge (h : SixGood N c) {v : ℝ³} (hv : v ∈ (cut N c).extreme
     · have := hmin i (mem_filter.2 ⟨mem_univ _, hi⟩)
       rw [le_div_iff₀ hi] at this
       linarith
-    · nlinarith [hv.1 i]
+    · nlinarith only [t0, hi, hv.1 i]
   have wf : f ∈ T N c (v + t • y) := mem_T.2 (by rw [val, yf, mul_zero, add_zero, mem_T.1 hf])
   have wg : g ∈ T N c (v + t • y) := mem_T.2 (by rw [val, yg, mul_zero, add_zero, mem_T.1 hg])
   have wj : j ∈ T N c (v + t • y) := mem_T.2 (by rw [val, ht, div_mul_cancel₀ _ jy.ne']; ring)
@@ -566,7 +566,7 @@ theorem SixGood.weights (h : SixGood N c) (V : Finset ℝ³) (hV : ∀ v, v ∈ 
         intro μ hμ
         have := sum_supported (x := v) hμ out
         rw [hU, sum_insert (by simp [uw, ux]), sum_pair wx] at this
-        linarith
+        linarith only [this]
       have e1 := eq β hβ
       have e2 := eq γ hγ
       have su := s1 u nu
@@ -625,7 +625,7 @@ theorem SixGood.weights (h : SixGood N c) (V : Finset ℝ³) (hV : ∀ v, v ∈ 
           have := cyc x w u wx.symm ux.symm uw.symm (Or.inl (by rw [anti]; linarith))
             (Or.inl (by rw [anti]; linarith)) (Or.inl (by rw [anti]; linarith))
           rwa [show ({x, w, u} : Finset (Fin 6)) = {u, w, x} by
-            ext; simp only [mem_insert, mem_singleton]; tauto] at this
+            ext; simp only [mem_insert, mem_singleton, or_comm, or_left_comm]] at this
         · have l2 : 0 < ω x u := pos_of_mul_pos_left (k1 ▸ mul_pos l sw) su.le
           have l3 : 0 < ω u w := pos_of_mul_pos_left (k2 ▸ mul_pos l2 sx) sw.le
           exact cyc u w x uw ux wx (Or.inl l3) (Or.inl l) (Or.inl l2)
@@ -661,8 +661,8 @@ theorem SixGood.weights (h : SixGood N c) (V : Finset ℝ³) (hV : ∀ v, v ∈ 
       obtain ⟨a, b, hab⟩ := span μ hμ
       have ab : a ^ 2 + b ^ 2 ≠ 0 := by
         intro z
-        have a0 : a = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
-        have b0 : b = 0 := by nlinarith [sq_nonneg a, sq_nonneg b]
+        have a0 : a = 0 := by nlinarith only [z, sq_nonneg b]
+        have b0 : b = 0 := by nlinarith only [z, sq_nonneg a]
         exact hμ0 (by rw [hab, a0, b0]; simp)
       set ν : Fin 6 → ℝ := (-b / (a ^ 2 + b ^ 2)) • β + (a / (a ^ 2 + b ^ 2)) • γ with hν
       have νk : ν ∈ LinearMap.ker (dep N c) :=
@@ -724,7 +724,7 @@ theorem SixGood.weights (h : SixGood N c) (V : Finset ℝ³) (hV : ∀ v, v ∈ 
           exact bi (neg_eq_zero.1 (li _ _ mk).2)
         have : β = 0 := funext key
         exact one_ne_zero (li 1 0 (by rw [this]; simp)).1
-      have both : ν w * (c w - ⟪N w, v⟫) = -(ν u * (c u - ⟪N u, v⟫)) := by linarith
+      have both : ν w * (c w - ⟪N w, v⟫) = -(ν u * (c u - ⟪N u, v⟫)) := by linarith only [nueq]
       -- two planes with `μ t` of the sign that closes a cycle with `u`, `w`
       obtain ⟨x, y, ex, ey, hx, hy, hxy⟩ : ∃ x y : Finset (Fin 6), x ∈ Φ v ∧ y ∈ Φ v ∧ x ∈ C ∧ y ∈ C ∧ x ≠ y := by
         have main : ∀ (p q : Fin 6), p ≠ q → ({p, q} : Finset _) = {u, w} → R p q → ν p ≠ 0 →
@@ -778,7 +778,7 @@ theorem SixGood.weights (h : SixGood N c) (V : Finset ℝ³) (hV : ∀ v, v ∈ 
         · exact main u w uw rfl r νu (fun t => ω1 t u μu)
             (fun t => sign t u w μu μw _ _ su sw both)
         · exact main w u uw.symm (pair_comm _ _) r wνn (fun t => ω1 t w μw)
-            (fun t => sign t w u μw μu _ _ sw su (by linarith))
+            (fun t => sign t w u μw μu _ _ sw su (by linarith only [nueq]))
       rw [e]
       exact one_lt_card.2 ⟨x, ex, y, ey, hxy⟩
   calc ∑ v ∈ V, ((T N c v).card - 2) ≤ ∑ v ∈ V, (Φ v).card := sum_le_sum low
@@ -883,9 +883,9 @@ theorem SixGood.locallyRupert (h : SixGood N c) : ∃ V : Finset ℝ³, convexHu
       obtain ⟨α, β, hα, hβ, h1, e⟩ := hs
       have hx' := hx.2
       rw [← e, inner_add_right, real_inner_smul_right, real_inner_smul_right] at hx'
-      have hb' : β = 1 - α := by linarith
+      have hb' : β = 1 - α := by linarith only [h1]
       subst hb'
-      exact le_antisymm (ha f) (by nlinarith [ha f, hb f])
+      exact le_antisymm (ha f) (by nlinarith only [hα, hβ, hx', hb f])
     have conv : Convex ℝ face := convex.inter (convex_hyperplane (innerₗ ℝ³ (N f)).isLinear (c f))
     have pts : face.extremePoints ℝ = (F f : Set ℝ³) := by
       rw [ext.extremePoints_eq]
@@ -924,10 +924,10 @@ theorem SixGood.locallyRupert (h : SixGood N c) : ∃ V : Finset ℝ³, convexHu
         have mid : ∀ x y z : ℝ³, x ∈ face.extremePoints ℝ → y ∈ face → z ∈ face → ∀ rx ry rz : ℝ,
             x = rx • d + p0 → y = ry • d + p0 → z = rz • d + p0 → ry < rx → rx < rz → x ≠ y → False := by
           intro x y z hx hy hz rx ry rz ex1 ey ez l1 l2 ne
-          have pos : 0 < rz - ry := by linarith
+          have pos : 0 < rz - ry := by linarith only [l1, l2]
           have : x ∈ openSegment ℝ y z := by
-            refine ⟨(rz - rx) / (rz - ry), (rx - ry) / (rz - ry), div_pos (by linarith) pos,
-              div_pos (by linarith) pos, by field_simp; ring, ?_⟩
+            refine ⟨(rz - rx) / (rz - ry), (rx - ry) / (rz - ry), div_pos (by linarith only [l2]) pos,
+              div_pos (by linarith only [l1]) pos, by field_simp; ring, ?_⟩
             rw [ex1, ey, ez]
             match_scalars <;> field_simp <;> ring
           exact ne (hx.2 hy hz this).symm
@@ -939,7 +939,7 @@ theorem SixGood.locallyRupert (h : SixGood N c) : ∃ V : Finset ℝ³, convexHu
         rcases lt_or_gt_of_ne n1 with l1 | l1 <;> rcases lt_or_gt_of_ne n2 with l2 | l2 <;>
           rcases lt_or_gt_of_ne n3 with l3 | l3
         all_goals first
-          | (exfalso; linarith)
+          | (exfalso; linarith only [l1, l2, l3])
           | exact mid a b e (ex a ha) (Ff b hb) (Ff e he) ra rb re hra hrb hre l1 l2 ab
           | exact mid a e b (ex a ha) (Ff e he) (Ff b hb) ra re rb hra hre hrb l2 l1 ae
           | exact mid b a e (ex b hb) (Ff a ha) (Ff e he) rb ra re hrb hra hre l1 l3 ab.symm
@@ -1003,7 +1003,7 @@ theorem SixGood.locallyRupert (h : SixGood N c) : ∃ V : Finset ℝ³, convexHu
     have φv : ∀ f x, φ f x = ⟪N f, x⟫ - c f := fun f x => rfl
     have φ0 : ∀ f x, f ∈ T N c x → φ f x = 0 := fun f x hx => by rw [φv, mem_T.1 hx, sub_self]
     have φle : ∀ f, ∀ x ∈ V, φ f x ≤ 0 := fun f x hx => by
-      rw [φv]; linarith [((hV x).1 hx).1 f]
+      rw [φv]; linarith only [((hV x).1 hx).1 f]
     have ne : ∀ f, ∃ x ∈ V, φ f x ≠ 0 := by
       intro f
       by_contra hc
@@ -1012,7 +1012,7 @@ theorem SixGood.locallyRupert (h : SixGood N c) : ∃ V : Finset ℝ³, convexHu
         refine mem_filter.2 ⟨hx, mem_T.2 ?_⟩
         have := hc x hx
         rw [φv] at this
-        linarith
+        linarith only [this]
       have := (card_le_card this).trans (F5 f)
       omega
     refine twoFacesWithAllVerticesIsLocallyRupert V (φ f) (φ g) p q ?_ pV qV pq (φ0 _ _ fp) (φ0 _ _ fq)
@@ -1346,7 +1346,7 @@ theorem SixGood.locallyRupert (h : SixGood N c) : ∃ V : Finset ℝ³, convexHu
     refine ⟨fun e => by rw [φv, ← e, mem_T.1 hi, sub_self], fun ne => ?_⟩
     have : ⟪N (X s), v⟫ < c (X s) := lt_of_le_of_ne (((hV v).1 hv).1 _) fun e =>
       ne (onlyv X hX v hv i hi s (mem_T.2 e))
-    rw [φv]; linarith
+    rw [φv]; linarith only [this]
   have cube : IsCombinatorialCube w (fun s => φ (A s)) (fun s => φ (B s)) (fun s => φ (C s)) := by
     intro i j k s
     have a := face A XA _ (wV i j k) i (wa i j k) s
@@ -1461,7 +1461,7 @@ theorem solidsWithAtMostSixFacesAreLocallyRupert : SolidsWithAtMostSixFacesAreLo
     have := le _ (H (show dist (ε / 2) 0 < ε by simp [abs_of_pos hε]; linarith))
     rw [inner_add_right, real_inner_smul_right, e] at this
     have pos : 0 < ⟪N' f, N' f⟫ := real_inner_self_pos.2 h0
-    nlinarith [mul_pos (half_pos hε) pos]
+    linarith only [this, mul_pos (half_pos hε) pos]
   obtain ⟨V, hV, lr⟩ := SixFaces.locallyRupert_of_six _ N' c' rfl zs ⟨z, strict⟩ (same ▸ bdd)
   exact ⟨V, hV.trans same, lr⟩
 

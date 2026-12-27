@@ -240,19 +240,19 @@ theorem face_apex {A B C h X Y Z : ℝ} (hh : 0 < h) (p0 : A * 1 + B * 0 + C * -
     (q2 : A * (-(1 / 2) * X + √3 / 2 * Y) + B * (-(√3 / 2) * X - 1 / 2 * Y) + C * Z < 0) : 2 * h * -X < -Z ∧ Z < 0 := by
   have hs : 0 < √3 := by positivity
   have hB : B = 0 := by
-    have : B * √3 = 0 := by linarith
+    have : B * √3 = 0 := by linarith only [p1, p2]
     exact (mul_eq_zero.1 this).resolve_right hs.ne'
   subst hB
-  have hA : A = -(2 * C * h) := by linarith
+  have hA : A = -(2 * C * h) := by linarith only [p1]
   have hC : 0 < C := by
     rw [hA] at p0
     by_contra hc
-    nlinarith [mul_nonneg (sub_nonneg.2 (not_lt.1 hc)) hh.le]
+    linarith only [p0, mul_nonneg (sub_nonneg.2 (not_lt.1 hc)) hh.le]
   constructor
   · refine lt_of_mul_lt_mul_left ?_ hC.le
-    rw [hA] at q0; linarith
+    rw [hA] at q0; linarith only [q0]
   · by_contra hz
-    nlinarith [mul_nonneg hC.le (not_lt.1 hz)]
+    linarith only [q0, q1, q2, mul_nonneg hC.le (not_lt.1 hz)]
 
 /-- The plane of the triangle `q`. -/
 theorem face_base {A B C D h X Y Z : ℝ} (hZ : Z < 0) (o : D < 0) (p0 : A * 1 + B * 0 + C * -h + D < 0)
@@ -262,9 +262,9 @@ theorem face_base {A B C D h X Y Z : ℝ} (hZ : Z < 0) (o : D < 0) (p0 : A * 1 +
   have e : C * Z = -D := by linarith
   have hC : C < 0 := by
     by_contra hc
-    nlinarith [mul_nonneg (not_lt.1 hc) (neg_nonneg.2 hZ.le)]
+    linarith only [o, q0, q1, q2, mul_nonneg (not_lt.1 hc) (neg_nonneg.2 hZ.le)]
   by_contra hz
-  nlinarith [mul_nonneg (neg_nonneg.2 hC.le) (sub_nonneg.2 (not_lt.1 hz))]
+  linarith only [p0, p1, p2, q0, q1, q2, mul_nonneg (neg_nonneg.2 hC.le) (sub_nonneg.2 (not_lt.1 hz))]
 
 /-- The plane of `p 1`, `p 2` and `q 0`. -/
 theorem face_side {A B C D h X Y Z : ℝ} (p0 : A * 1 + B * 0 + C * -h + D < 0)
@@ -274,17 +274,17 @@ theorem face_side {A B C D h X Y Z : ℝ} (p0 : A * 1 + B * 0 + C * -h + D < 0)
     X < 0 ∧ Y ^ 2 < 3 * X ^ 2 := by
   have hs : 0 < √3 := by positivity
   have hB : B = 0 := by
-    have : B * √3 = 0 := by linarith
+    have : B * √3 = 0 := by linarith only [p1, p2]
     exact (mul_eq_zero.1 this).resolve_right hs.ne'
   subst hB
-  have hA : A < 0 := by linarith
+  have hA : A < 0 := by linarith only [p0, p1]
   have h1 : 0 < -(3 / 2) * X - √3 / 2 * Y := by
     by_contra hc
-    nlinarith [mul_nonneg (neg_nonneg.2 hA.le) (neg_nonneg.2 (not_lt.1 hc))]
+    linarith only [q0, q1, mul_nonneg (neg_nonneg.2 hA.le) (neg_nonneg.2 (not_lt.1 hc))]
   have h2 : 0 < -(3 / 2) * X + √3 / 2 * Y := by
     by_contra hc
-    nlinarith [mul_nonneg (neg_nonneg.2 hA.le) (neg_nonneg.2 (not_lt.1 hc))]
-  exact ⟨by linarith, by nlinarith [mul_pos h1 h2, s3]⟩
+    linarith only [q0, q2, mul_nonneg (neg_nonneg.2 hA.le) (neg_nonneg.2 (not_lt.1 hc))]
+  exact ⟨by linarith only [h1, h2], by nlinarith only [mul_pos h1 h2, s3]⟩
 
 /-! ### The solid with a turned base triangle -/
 
@@ -312,7 +312,7 @@ theorem isLocallyRupert_of_turned {h k X Y : ℝ} (h0 : 0 < h) (k0 : 0 < k) (hX 
     have h2 : -X ≤ ‖z‖ * (1 / 2) := by rw [← hc]; exact mul_le_mul_of_nonneg_left h1 hr.le
     have h3 : ‖z‖ ^ 2 = X ^ 2 + Y ^ 2 := by
       linear_combination (-‖z‖ ^ 2) * Real.sin_sq_add_cos_sq z.arg + (‖z‖ * Real.cos z.arg - X) * hc + (‖z‖ * Real.sin z.arg - Y) * hsn
-    nlinarith
+    nlinarith only [hX, hXY, hr, hc, h1, h2, h3]
   have key := twistedSeptopertIsLocallyRupert ‖z‖ h k z.arg hr h0 k0 ha ha' (by rw [hc]; exact hf)
   rw [image_three, image_three] at key
   have c1 : Real.cos (2 * Real.pi / 3) = -(1 / 2) := by
@@ -335,7 +335,7 @@ theorem isLocallyRupert_of_turned {h k X Y : ℝ} (h0 : 0 < h) (k0 : 0 < k) (hX 
   ext y
   simp only [mem_insert, mem_singleton]
   ring_nf
-  tauto
+  clear * -; tauto
 
 /-! ### Mirrors -/
 
@@ -490,7 +490,7 @@ theorem symmetry_of_turn (H : ∀ f ∈ ofs, Face x f) (hR : ¬ IsLocallyRupert 
   have hY : Y = 0 := by
     by_contra hY
     have h1 := ThreefoldNormalForm.isLocallyRupert_image_isometry Φ hρ.ne' (x 6 - ρ • Φ !₂[0, 0, h])
-      (isLocallyRupert_of_turned h0 (k := -Z - h) (by linarith) hX hY hXY (by linarith))
+      (isLocallyRupert_of_turned h0 (k := -Z - h) (by linarith only [hk]) hX hY hXY (by linarith only [hf]))
     refine hR ?_
     have mv : ∀ i (X' Y' Z' W : ℝ), x i - x 6 = ρ • Φ !₂[X', Y', Z'] → W = Z' + h →
         x 6 - ρ • Φ !₂[0, 0, h] + ρ • Φ !₂[X', Y', W] = x i := by

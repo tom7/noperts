@@ -120,10 +120,10 @@ theorem thirdSq {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ Matrix.specialOrtho
   have hn1 : inner ℝ (R.toEuclideanLin n) (R.toEuclideanLin n) = (1 : ℝ) := by
     rw [rotInner hR, real_inner_self_eq_norm_sq, hn]; norm_num
   have hxy : inner ℝ (proj_xy (R.toEuclideanLin n)) (proj_xy (R.toEuclideanLin n)) = (0 : ℝ) := by
-    rw [inner_proj_xy, hn1]; nlinarith
+    rw [inner_proj_xy, hn1]; linarith only [h3]
   have hz : proj_xy (R.toEuclideanLin n) = 0 := by
     rw [real_inner_self_eq_norm_sq] at hxy
-    have : ‖proj_xy (R.toEuclideanLin n)‖ = 0 := by nlinarith [norm_nonneg (proj_xy (R.toEuclideanLin n))]
+    have : ‖proj_xy (R.toEuclideanLin n)‖ = 0 := by nlinarith only [hxy, norm_nonneg (proj_xy (R.toEuclideanLin n))]
     exact norm_eq_zero.mp this
   have h0 : (R.toEuclideanLin n) 0 = 0 := by
     have := congrArg (fun v : EuclideanSpace ℝ (Fin 2) => v 0) hz; simpa [proj_xy] using this
@@ -190,7 +190,7 @@ theorem pictureSymmetricPoseNoPassage : PictureSymmetricPoseNoPassage := by
     have hm : ‖m‖ = 1 := by
       have h2 : ‖m‖ ^ 2 = 1 := by
         rw [hmdef, normsq_proj_xy, rotNorm ho, hn, h0o]; norm_num
-      nlinarith [norm_nonneg m]
+      nlinarith only [h2, norm_nonneg m]
     have hout : ∀ p : ℝ³, inner ℝ m (proj_xy (Ro.toEuclideanLin p)) = inner ℝ n p := by
       intro p
       rw [hmdef, inner_proj_xy, rotInner ho, h0o]; ring

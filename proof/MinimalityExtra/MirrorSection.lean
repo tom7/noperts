@@ -90,13 +90,13 @@ theorem isLocallyRupert_of_climb {V : Finset ℝ³} {C D D' w : ℝ × ℝ} {σ 
   have n1 : ‖pt (-σ) 0‖ = 1 := by
     have : ‖pt (-σ) 0‖ ^ 2 = 1 := by
       rw [← real_inner_self_eq_norm_sq, ip]; simp [pt]; exact ss
-    nlinarith [norm_nonneg (pt (-σ) 0)]
+    nlinarith only [this, norm_nonneg (pt (-σ) 0)]
   have n0 : pt (-σ) 0 ≠ 0 := by intro e; rw [e] at n1; simp at n1
   have nw : ⟪pt (-σ) 0, pt 0 w⟫ = 0 := by rw [ip]; simp [pt]
   have nx : ∀ x P, ⟪pt (-σ) 0, pt x P - 0⟫ = -σ * x := fun x P => by rw [sub_zero, ip]; simp [pt]
   have ww : 0 < w.1 ^ 2 + w.2 ^ 2 := by
     have := real_inner_self_pos.2 w0
-    rw [ip] at this; simp [pt] at this; nlinarith
+    rw [ip] at this; simp [pt] at this; linarith only [this]
   obtain ⟨h1, h2⟩ := climbs_of_mirror (V := V) (o := 0) n1 nw (by
     have r : ∀ x P, pt x P - (2 * ⟪pt x P - 0, pt (-σ) 0⟫) • pt (-σ) 0 = pt (-x) P := fun x P => by
       rw [real_inner_comm, nx]
@@ -130,7 +130,7 @@ theorem isLocallyRupert_of_climb {V : Finset ℝ³} {C D D' w : ℝ × ℝ} {σ 
         have c0 : c = 0 := by
           rcases lt_trichotomy c 0 with g | g | g
           · rcases h1 with h1 | h1
-            · have := mul_pos_of_neg_of_neg g (sub_neg.2 h1); linarith
+            · have := mul_pos_of_neg_of_neg g (sub_neg.2 h1); linarith only [c1, this]
             · have := mul_pos_of_neg_of_neg g (sub_neg.2 h1); linarith
           · exact g
           · have := mul_pos g (sub_pos.2 h2); linarith
@@ -210,8 +210,8 @@ theorem isLocallyRupert_of_angles (h : Section L a b B A R) (hz : B.2 ≤ A.2) (
   have e0 : f = 0 → 0 < e := fun g => by rw [g] at hs; exact pos_of_mul_pos_right (by linarith : 0 < A.1 * e) yA.le
   have E : 0 < e * e + f * f := by
     rcases f0.eq_or_lt with g | g
-    · have := mul_pos (e0 g.symm) (e0 g.symm); nlinarith
-    · have := mul_pos g g; nlinarith [mul_self_nonneg e]
+    · have := mul_pos (e0 g.symm) (e0 g.symm); nlinarith only [this]
+    · have := mul_pos g g; linarith only [this, mul_self_nonneg e]
   have BA : 0 < B.1 * f - B.2 * e := by rw [hA1, hA2] at h013; linarith
   have hA : 0 < A.1 * e + A.2 * f := by linarith
   have ex : ∀ {P : ℝ → Prop}, (∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), P t) → ∃ t, 0 < t ∧ P t := fun hP =>
@@ -248,7 +248,7 @@ theorem isLocallyRupert_of_angles (h : Section L a b B A R) (hz : B.2 ≤ A.2) (
     · simp only [up]; linarith
     · simp only [up]; linarith
     · simp only [up]; linarith
-    · simp only [up]; intro hc; apply k1; linarith
+    · simp only [up]; intro hc; apply k1; linarith only [hc]
     · left; simp only [up]; linarith
     · simp only [up]; exact k2.imp (fun _ => by linarith) fun _ => by linarith
     · simp only [dot]; linarith
@@ -280,7 +280,7 @@ theorem isLocallyRupert_of_angles (h : Section L a b B A R) (hz : B.2 ≤ A.2) (
     have tE := mul_pos t0 E
     refine isLocallyRupert_of_climb (B := B) (A := A) (C := R) (D := (0, 0)) (D' := (0, L)) (w := (f - t * e, -e - t * f)) (σ := -1) (fun x => ?_) hi ha hb (Or.inr rfl)
       ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · simp only [mirrorSolid, Finset.mem_insert, Finset.mem_singleton]; tauto
+    · simp only [mirrorSolid, Finset.mem_insert, Finset.mem_singleton]; clear * - e0; tauto
     · simp only [up, hA1, hA2]; linarith
     · simp only [up]; linarith
     · simp only [up]; linarith

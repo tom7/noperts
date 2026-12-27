@@ -59,7 +59,7 @@ private theorem exists_two_of_mem_convexHull_of_isMin (W : Finset E) (ℓ : E �
   have hoff : ∀ y ∈ W, y ∉ W₀ → w y = 0 := by
     intro y hy hy0
     have hne : ℓ y - ℓ x ≠ 0 := by
-      intro h0; exact hy0 (Finset.mem_filter.mpr ⟨hy, by linarith⟩)
+      intro h0; exact hy0 (Finset.mem_filter.mpr ⟨hy, by linarith only [h0]⟩)
     exact (mul_eq_zero.mp (hzero y hy)).resolve_right hne
   have hx0 : x ∈ convexHull ℝ (W₀ : Set E) := by
     refine Finset.mem_convexHull.mpr ⟨w, fun y hy => hw0 y (Finset.filter_subset _ _ hy), ?_, ?_⟩
@@ -193,11 +193,11 @@ private theorem exists_strict_separation_real {A B : Set ℝ} (hA : IsCompact A)
   have hBb := hB.bddBelow; have hBa := hB.bddAbove
   by_cases h1 : sSup A < sInf B
   · refine ⟨1, (sSup A + sInf B) / 2, fun y hy => ?_, fun y hy => ?_⟩
-    · have := le_csSup hAa hy; linarith
+    · have := le_csSup hAa hy; linarith only [h1, this]
     · have := csInf_le hBb hy; linarith
   by_cases h2 : sSup B < sInf A
   · refine ⟨-1, (sSup B + sInf A) / 2, fun y hy => ?_, fun y hy => ?_⟩
-    · have := csInf_le hAb hy; linarith
+    · have := csInf_le hAb hy; linarith only [h2, this]
     · have := le_csSup hBa hy; linarith
   exfalso
   push Not at h1 h2
@@ -222,7 +222,7 @@ private theorem exists_pos_add_smul_neg {X : Type*} [TopologicalSpace X] {K : Se
     have hgn : g n < 0 := by
       by_contra hc; push Not at hc
       exact (Set.eq_empty_iff_forall_notMem.mp he) n ⟨hn, hc⟩
-    linarith [hf0 n hn]
+    linarith only [hgn, hf0 n hn]
   obtain ⟨n₁, hn₁, hmax₁⟩ := hK'.exists_isMaxOn hne hf.continuousOn
   obtain ⟨n₂, hn₂, hmax₂⟩ := hK'.exists_isMaxOn hne hg.continuousOn
   have hm : f n₁ < 0 := lt_of_le_of_ne (hf0 n₁ hn₁.1) (fun h => by
@@ -235,7 +235,7 @@ private theorem exists_pos_add_smul_neg {X : Type*} [TopologicalSpace X] {K : Se
     have h3 : -f n₁ / (g n₂ + 1) * g n ≤ -f n₁ / (g n₂ + 1) * g n₂ :=
       mul_le_mul_of_nonneg_left h2 (div_pos (by linarith) (by linarith)).le
     have h4 : -f n₁ / (g n₂ + 1) * g n₂ < -f n₁ := by
-      rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]; nlinarith
+      rw [div_mul_eq_mul_div, div_lt_iff₀ (by linarith)]; linarith only [hm]
     linarith
   · push Not at hgn
     have := mul_neg_of_pos_of_neg (div_pos (by linarith : 0 < -f n₁) (by linarith : 0 < g n₂ + 1)) hgn
@@ -384,14 +384,14 @@ theorem exists_admissible_inward_field (W : Finset ℝ²)
   have hθ : ∀ p ∈ F, 0 ≤ (⟪u, p⟫ - ⟪u, a⟫) / L ∧ (⟪u, p⟫ - ⟪u, a⟫) / L ≤ 1 := by
     intro p hp
     refine ⟨div_nonneg (by linarith [hmin' p hp]) hLpos.le, ?_⟩
-    rw [div_le_one hLpos]; linarith [hmax' p hp]
+    rw [div_le_one hLpos]; linarith only [hmax' p hp]
   have hwF : ∀ p ∈ F, p + w p ∈ F := by
     intro p hp
     obtain ⟨h0, h1⟩ := hθ p hp
     have : p + w p = (1 - (⟪u, p⟫ - ⟪u, a⟫) / L) • a + ((⟪u, p⟫ - ⟪u, a⟫) / L) • b := by
       simp only [hw]; module
     rw [this]
-    exact hFconv haF hbF (by linarith) h0 (by ring)
+    exact hFconv haF hbF (by linarith only [h1]) h0 (by ring)
   have hzu : ∀ p, ⟪u, z p⟫ = σ p := by
     intro p
     simp only [hz, inner_add_right, real_inner_smul_right, huu, huw]
@@ -432,7 +432,7 @@ theorem exists_admissible_inward_field (W : Finset ℝ²)
         rw [← inner_sub_right, ← this]
         exact mul_nonpos_of_nonneg_of_nonpos hu2.le (hN q hq)
       have hfin : ‖u‖ ^ 2 * ⟪n, z p⟫ < 0 → ⟪n, z p⟫ < 0 := fun h => by
-        by_contra hc; push Not at hc; have := mul_nonneg hu2.le hc; linarith
+        by_contra hc; push Not at hc; have := mul_nonneg hu2.le hc; linarith only [h, this]
       rcases lt_or_gt_of_ne hx with hneg | hpos
       · have h1 := hq a haF
         have hpa : ⟪u, p⟫ = ⟪u, a⟫ := by
@@ -475,7 +475,7 @@ theorem exists_admissible_inward_field (W : Finset ℝ²)
         intro hlt
         have hs : sn ≤ 0 := by
           by_contra hc; push Not at hc
-          have := mul_pos (show 0 < 1 - θ by linarith) hc; linarith
+          have := mul_pos (show 0 < 1 - θ by linarith) hc; linarith only [h2, this]
         rw [hza]
         refine (hinw a haF μa hμa0).inner_neg hn0 (fun q hq => ?_)
         have := hN q hq
@@ -486,12 +486,12 @@ theorem exists_admissible_inward_field (W : Finset ℝ²)
         intro hgt
         have hs : 0 ≤ sn := by
           by_contra hc; push Not at hc
-          have := mul_pos hgt (show 0 < -sn by linarith); linarith
+          have := mul_pos hgt (show 0 < -sn by linarith); linarith only [h1, this]
         rw [hzb]
         refine (hinw b hbF μb hμb0).inner_neg hn0 (fun q hq => ?_)
         have := hN q hq
         rw [show q - b = (q - p) - (b - p) by abel, inner_sub_right, hnb]
-        have := mul_nonneg (show 0 ≤ 1 - θ by linarith) hs
+        have := mul_nonneg (show 0 ≤ 1 - θ by linarith only [hθ1]) hs
         linarith
       rw [hpθ, hzaff, inner_add_right, real_inner_smul_right, real_inner_smul_right]
       rcases eq_or_lt_of_le hθ0 with h0 | h0
@@ -500,9 +500,9 @@ theorem exists_admissible_inward_field (W : Finset ℝ²)
       rcases eq_or_lt_of_le hθ1 with h1' | h1'
       · rw [h1']; simp only [sub_self, zero_mul, one_mul, zero_add]
         exact hB (by rw [h1']; exact zero_lt_one)
-      have h3 := mul_neg_of_pos_of_neg (show 0 < 1 - θ by linarith) (hA h1')
+      have h3 := mul_neg_of_pos_of_neg (show 0 < 1 - θ by linarith only [h1']) (hA h1')
       have h4 := mul_neg_of_pos_of_neg h0 (hB h0)
-      linarith
+      linarith only [h3, h4]
   -- a uniform `δ` by compactness
   set Kp : ℝ² → Set ℝ² := fun p => {n | ‖n‖ = 1} ∩ ⋂ q ∈ F, {n | ⟪n, q - p⟫ ≤ 0} with hKp
   have hKpc : ∀ p, IsCompact (Kp p) := fun p =>
@@ -568,7 +568,7 @@ theorem exists_admissible_inward_field (W : Finset ℝ²)
     have := hδK (p, n') (Set.mem_biUnion hp ⟨rfl, hn'⟩)
     simp only [n', real_inner_smul_left] at this
     rw [inner_add_right, real_inner_smul_right]
-    have h2 : 1 / ‖n‖ * (⟪n, w p⟫ + δ * ⟪n, z p⟫) < 0 := by linarith
+    have h2 : 1 / ‖n‖ * (⟪n, w p⟫ + δ * ⟪n, z p⟫) < 0 := by linarith only [this]
     by_contra hc
     push Not at hc
     have := mul_nonneg (show 0 ≤ 1 / ‖n‖ by positivity) hc

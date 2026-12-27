@@ -46,10 +46,10 @@ private theorem tiltOK_nm_vert1 {s α β A zP zM a b z : ℝ} (hα : 0 < α) (h�
   refine ⟨by ring, ?_⟩
   have hX : (a - A) * β - b * α < 0 := by
     rcases hne with h | h
-    · nlinarith [mul_pos (sub_pos.mpr h) hβ, mul_nonneg hb hα.le]
+    · linarith only [mul_pos (sub_pos.mpr h) hβ, mul_nonneg hb hα.le]
     · nlinarith [mul_pos h hα, mul_nonneg (sub_nonneg.mpr ha) hβ.le]
   have h := mul_pos_of_neg_of_neg (show s * (zM - zP) < 0 by linarith) hX
-  nlinarith [h]
+  linarith only [h]
 
 /-- The vertical cycle edge `M2 → Q` over the second far end `B`. -/
 private theorem tiltOK_nm_vert2 {s α β B zM zQ a b z : ℝ} (hα : 0 < α) (hβ : 0 < β)
@@ -59,10 +59,10 @@ private theorem tiltOK_nm_vert2 {s α β B zM zQ a b z : ℝ} (hα : 0 < α) (h�
   refine ⟨by ring, ?_⟩
   have hX : 0 < a * β + (B - b) * α := by
     rcases hne with h | h
-    · nlinarith [mul_pos h hβ, mul_nonneg (sub_nonneg.mpr hb) hα.le]
-    · nlinarith [mul_pos (sub_pos.mpr h) hα, mul_nonneg ha hβ.le]
+    · linarith only [mul_pos h hβ, mul_nonneg (sub_nonneg.mpr hb) hα.le]
+    · linarith only [mul_pos (sub_pos.mpr h) hα, mul_nonneg ha hβ.le]
   have h := mul_pos (show 0 < s * (zQ - zM) by linarith) hX
-  nlinarith [h]
+  linarith only [h]
 
 /-- The chord `M1 → M2` (the level edge) against the first far end `P` over `A`. -/
 private theorem tiltOK_nm_chordP {s α β A B zM1 zM2 zP : ℝ} (hα : 0 < α) (hβ : 0 < β) (hA : 0 < A)
@@ -72,7 +72,7 @@ private theorem tiltOK_nm_chordP {s α β A B zM1 zM2 zP : ℝ} (hα : 0 < α) (
   refine ⟨by ring, ?_⟩
   have h := mul_pos (show 0 < s * (zP - zM1) by linarith)
     (show 0 < A * β + B * α by positivity)
-  nlinarith [h]
+  linarith only [h]
 
 /-- The chord `M1 → M2` against the second far end `Q` over `B`. -/
 private theorem tiltOK_nm_chordQ {s α β A B zM1 zM2 zQ : ℝ} (hα : 0 < α) (hβ : 0 < β) (hA : 0 < A)
@@ -82,7 +82,7 @@ private theorem tiltOK_nm_chordQ {s α β A B zM1 zM2 zQ : ℝ} (hα : 0 < α) (
   refine ⟨by ring, ?_⟩
   have h := mul_pos (show 0 < s * (zQ - zM2) by linarith)
     (show 0 < A * β + B * α by positivity)
-  nlinarith [h]
+  linarith only [h]
 
 
 set_option maxHeartbeats 4000000 in
@@ -149,7 +149,7 @@ theorem vertex_core_nm (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ �
       tiltOK_nm_vert2 hα hα hQM (hpos1 a z hq) hB0.le (Or.inr hB0)
     rcases hale.lt_or_eq with hlt | rfl
     · exact ⟨Or.inl (tiltOK_nm_vert1 hα hα hPM hlt.le le_rfl (Or.inl hlt)),
-        Or.inl (far_tiltOK (by nlinarith)), Or.inl h3⟩
+        Or.inl (far_tiltOK (by nlinarith only [hB0, hlt])), Or.inl h3⟩
     · rcases hcard1 z hq with rfl | rfl
       · exact ⟨Or.inr (Or.inl rfl), Or.inl (tiltOK_nm_chordP hα hα hA0 hB0 hPM), Or.inl h3⟩
       · exact ⟨Or.inr (Or.inr rfl), Or.inr (Or.inl rfl), Or.inl h3⟩
@@ -169,7 +169,7 @@ theorem vertex_core_nm (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ �
     have h1 : TiltOK (ca m) 0 (cz m) (ca m) 0 zM1 0 b z (s * 1) (s * 1) :=
       tiltOK_nm_vert1 hα hα hPM hA0.le (hpos2 b z hq) (Or.inl hA0)
     rcases hble.lt_or_eq with hlt | rfl
-    · exact ⟨Or.inl h1, Or.inl (far_tiltOK (by nlinarith)),
+    · exact ⟨Or.inl h1, Or.inl (far_tiltOK (by nlinarith only [hA0, hlt])),
         Or.inl (tiltOK_nm_vert2 hα hα hQM le_rfl hlt.le (Or.inr hlt))⟩
     · rcases hcard2 z hq with rfl | rfl
       · exact ⟨Or.inl h1, Or.inl (tiltOK_nm_chordQ hα hα hA0 hB0 hQM), Or.inr (Or.inr rfl)⟩
@@ -190,8 +190,8 @@ theorem vertex_core_nm (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ �
   · refine ⟨a, b, z, rfl, ha.le, hb.le, Or.inl (tiltOK_nm_vert1 hα hα hPM ?_ hb.le (Or.inr hb)),
       Or.inl (far_tiltOK hin), Or.inl (tiltOK_nm_vert2 hα hα hQM ha.le ?_ (Or.inl ha)),
       fun h => absurd h hb.ne', fun h => absurd h ha.ne'⟩
-    · nlinarith
-    · nlinarith
+    · nlinarith only [hA0, hB0, hb, hin]
+    · nlinarith only [hA0, hB0, ha, hin]
 
 end Minimality
 

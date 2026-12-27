@@ -552,7 +552,7 @@ theorem family {p : Fin 3 → ℝ³} {c : Fin 3 → ℝ} {s R L : ℝ} (hp : ∀
   have e : tipAndTwoTriangles p q = univ.image x := by
     rw [hx]; ext y; simp only [tipAndTwoTriangles, mem_union, mem_insert, mem_singleton, mem_image, mem_univ, true_and, Fin.exists_fin_succ, eq_comm (a := y)]
     simp
-    tauto
+    clear * - h; tauto
   have b (l : Fin 3) : ![x 0, x 1, x 2] l - x 6 = p l := by rw [hx]; fin_cases l <;> simp
   have a (l : Fin 3) : ![x 3, x 4, x 5] l - x 6 = ∑ j, q l j • p j := by rw [hx]; fin_cases l <;> simp
   rw [← hq, e]
@@ -596,6 +596,6 @@ example : IsLocallyRupert {0, !₂[(30 : ℝ), 0, 0], !₂[0, 30, 0], !₂[0, 0,
   rw [e0, e1, e2]
   simp only [tipAndTwoTriangles, mem_union, mem_insert, mem_singleton, mem_image, mem_univ, true_and, Fin.exists_fin_succ, Fin.sum_univ_three, eq_comm (a := y)]
   norm_num
-  tauto
+  clear * -; tauto
 
 end MinimalityExtra.EdgeViewFarCorner

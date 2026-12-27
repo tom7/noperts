@@ -387,9 +387,9 @@ theorem capOpensInward {x : Fin 7 → ℝ³} (hR : ¬ IsLocallyRupert (univ.imag
   obtain ⟨⟨d1, d2, d3, d4, d5, d6⟩, ⟨d7, d8, d9, d10, d11⟩, ⟨d12, d13, d14, d15⟩, ⟨d16, d17, d18⟩, ⟨d19, d20⟩, d21⟩ := hd
   have zero : ∀ {s φ i}, IsFaceOf x s φ → i ∈ s → φ (x i) = 0 := fun H hi => (H _).1 hi
   have neg : ∀ {s φ i}, IsFaceOf x s φ → i ∉ s → φ (x i) < 0 := fun H hi => (H _).2 hi
-  have lp : l (x p) < 0 := neg hl (by simp only [mem_insert, mem_singleton]; tauto)
-  have mq : m (x q) < 0 := neg hm (by simp only [mem_insert, mem_singleton]; tauto)
-  have nr : n (x r) < 0 := neg hn (by simp only [mem_insert, mem_singleton]; tauto)
+  have lp : l (x p) < 0 := neg hl (by simp only [mem_insert, mem_singleton]; clear * - d1 d7 d8; tauto)
+  have mq : m (x q) < 0 := neg hm (by simp only [mem_insert, mem_singleton]; clear * - d2 d7 d12; tauto)
+  have nr : n (x r) < 0 := neg hn (by simp only [mem_insert, mem_singleton]; clear * - d3 d8 d12; tauto)
   have la : l (x a) = 0 := zero hl (by simp)
   have lq : l (x q) = 0 := zero hl (by simp)
   have lr : l (x r) = 0 := zero hl (by simp)
@@ -431,8 +431,8 @@ theorem capOpensInward {x : Fin 7 → ℝ³} (hR : ¬ IsLocallyRupert (univ.imag
   have ga : g (x a) < 0 := neg hg (by simp only [mem_insert, mem_singleton]; tauto)
   have ha : h (x a) < 0 := neg hh (by simp only [mem_insert, mem_singleton]; tauto)
   have fp : f (x p) < 0 := neg hf (by simp only [mem_insert, mem_singleton]; tauto)
-  have gq : g (x q) < 0 := neg hg (by simp only [mem_insert, mem_singleton]; tauto)
-  have hr : h (x r) < 0 := neg hh (by simp only [mem_insert, mem_singleton]; tauto)
+  have gq : g (x q) < 0 := neg hg (by simp only [mem_insert, mem_singleton]; clear * - d7 d12 d14; tauto)
+  have hr : h (x r) < 0 := neg hh (by simp only [mem_insert, mem_singleton]; clear * - d8 d12 d18; tauto)
   have fq : f (x q) = 0 := zero hf (by simp)
   have fr : f (x r) = 0 := zero hf (by simp)
   have gr : g (x r) = 0 := zero hg (by simp)

@@ -417,6 +417,55 @@ theorem ConvPos.image_linear {S : Finset ℝ²} (hS : ConvPos S) (f : ℝ² →�
 coordinate along `u × ez`, scaled by `|u|`). -/
 def tval (u y : ℝ³) : ℝ := u 1 * y 0 - u 0 * y 1
 
+/-- A rotation around the vertical axis that maps the horizontal vector `u` to `r • ey`, where `r` is the length of `u`.
+The map `g` is its planar part. -/
+private theorem exists_rot_to_ey {u : ℝ³} (hu2 : u 2 = 0) (hu : u ≠ 0) :
+    ∃ R ∈ SO3, ∃ (r : ℝ) (g : ℝ² →ₗ[ℝ] ℝ²), 0 < r ∧ r * r = ⟪u, u⟫ ∧
+      (∀ y, R.toEuclideanLin y 0 = tval u y / r) ∧ (∀ y, R.toEuclideanLin y 1 = ⟪y, u⟫ / r) ∧
+      (∀ y, R.toEuclideanLin y 2 = y 2) ∧ (∀ y, proj_xy (R.toEuclideanLin y) = g (proj_xy y)) ∧
+      Function.Injective R.toEuclideanLin ∧ Function.Injective g := by
+  have hr2 : 0 < u 0 ^ 2 + u 1 ^ 2 := by
+    by_contra hc; push Not at hc
+    apply hu; ext i; fin_cases i
+    · show u 0 = 0; nlinarith only [sq_nonneg (u 0), sq_nonneg (u 1), hc]
+    · show u 1 = 0; nlinarith only [sq_nonneg (u 0), sq_nonneg (u 1), hc]
+    · exact hu2
+  obtain ⟨r, hr0, hrr⟩ : ∃ r : ℝ, 0 < r ∧ r * r = u 0 ^ 2 + u 1 ^ 2 :=
+    ⟨_, Real.sqrt_pos.mpr hr2, Real.mul_self_sqrt hr2.le⟩
+  have hcs : (u 1 / r) ^ 2 + (u 0 / r) ^ 2 = 1 := by
+    rw [div_pow, div_pow, ← add_div, add_comm, ← hrr, sq]; exact div_self (mul_pos hr0 hr0).ne'
+  obtain ⟨g, hg⟩ : ∃ g : ℝ² →ₗ[ℝ] ℝ², ∀ s,
+      g s = !₂[u 1 / r * s 0 - u 0 / r * s 1, u 0 / r * s 0 + u 1 / r * s 1] :=
+    ⟨{ toFun := fun s => !₂[u 1 / r * s 0 - u 0 / r * s 1, u 0 / r * s 0 + u 1 / r * s 1]
+       map_add' := fun a b => by ext i; fin_cases i <;> simp <;> ring
+       map_smul' := fun a b => by ext i; fin_cases i <;> simp <;> ring }, fun _ => rfl⟩
+  have hf2 : ∀ y, (rotZ (u 1 / r) (u 0 / r)).toEuclideanLin y 2 = y 2 := fun y => by simp [rotZ_apply]
+  have hgf : ∀ y, proj_xy ((rotZ (u 1 / r) (u 0 / r)).toEuclideanLin y) = g (proj_xy y) := fun y => by
+    ext i; fin_cases i <;> simp [hg, rotZ_apply, proj_xy]
+  have hginj : Function.Injective g := fun a b hab => by
+    rw [hg, hg] at hab
+    have h0 : u 1 / r * a 0 - u 0 / r * a 1 = u 1 / r * b 0 - u 0 / r * b 1 :=
+      congrArg (fun v : ℝ² => v 0) hab
+    have h1 : u 0 / r * a 0 + u 1 / r * a 1 = u 0 / r * b 0 + u 1 / r * b 1 :=
+      congrArg (fun v : ℝ² => v 1) hab
+    ext i; fin_cases i
+    · show a 0 = b 0
+      linear_combination u 1 / r * h0 + u 0 / r * h1 - (a 0 - b 0) * hcs
+    · show a 1 = b 1
+      linear_combination -(u 0 / r) * h0 + u 1 / r * h1 - (a 1 - b 1) * hcs
+  have huu : ⟪u, u⟫ = u 0 ^ 2 + u 1 ^ 2 := by
+    rw [PiLp.inner_apply]; simp [Fin.sum_univ_three, hu2]
+  refine ⟨_, rotZ_mem_SO3 hcs, r, g, hr0, hrr.trans huu.symm, fun y => ?_, fun y => ?_, hf2, hgf,
+    fun a b hab => ?_, hginj⟩
+  · simp only [rotZ_apply, tval]; simp; ring
+  · simp only [rotZ_apply]; simp [PiLp.inner_apply, Fin.sum_univ_three, hu2]; ring
+  · have h := hginj (((hgf a).symm.trans (congrArg proj_xy hab)).trans (hgf b))
+    have h2 : a 2 = b 2 := by rw [← hf2 a, ← hf2 b, hab]
+    ext i; fin_cases i
+    · exact congrArg (fun v : ℝ² => v 0) h
+    · exact congrArg (fun v : ℝ² => v 1) h
+    · exact h2
+
 /-- **The edge-on lemma at any horizontal view `u`** (`hasInwardMotion_edgeOn` after a
 rotation about the vertical axis taking `u` to `ey`). -/
 theorem hasInwardMotion_edgeOn_dir (V : Finset ℝ³) (h : ℝ) (u A B p : ℝ³) (hu2 : u 2 = 0)
@@ -432,49 +481,11 @@ theorem hasInwardMotion_edgeOn_dir (V : Finset ℝ³) (h : ℝ) (u A B p : ℝ³
       0 < det3 (p - B) (y - B) u ∧ 0 < det3 (A - p) (y - p) u)
     (hpAB : ⟪A, u⟫ < ⟪p, u⟫ ∨ ⟪B, u⟫ < ⟪p, u⟫) : HasInwardMotion V := by
   classical
-  have hr2 : 0 < u 0 ^ 2 + u 1 ^ 2 := by
-    by_contra hc; push Not at hc
-    apply hu; ext i; fin_cases i
-    · show u 0 = 0; nlinarith only [sq_nonneg (u 0), sq_nonneg (u 1), hc]
-    · show u 1 = 0; nlinarith only [sq_nonneg (u 0), sq_nonneg (u 1), hc]
-    · exact hu2
-  set r := Real.sqrt (u 0 ^ 2 + u 1 ^ 2) with hr
-  have hr0 : 0 < r := Real.sqrt_pos.mpr hr2
-  have hrr : r * r = u 0 ^ 2 + u 1 ^ 2 := Real.mul_self_sqrt hr2.le
-  set cc := u 1 / r
-  set ss := u 0 / r
-  have hr2' : r ^ 2 = u 0 ^ 2 + u 1 ^ 2 := by rw [sq]; exact hrr
-  have hcs : cc ^ 2 + ss ^ 2 = 1 := by
-    simp only [cc, ss, div_pow]; rw [← add_div, hr2', add_comm]; exact div_self hr2.ne'
-  set R := rotZ cc ss with hR
-  have hRSO : R ∈ SO3 := rotZ_mem_SO3 hcs
-  set f := R.toEuclideanLin with hf
-  have hf0 : ∀ y, f y 0 = tval u y / r := fun y => by
-    simp only [hf, hR, rotZ_apply, tval, cc, ss]; simp; ring
-  have hf1 : ∀ y, f y 1 = ⟪y, u⟫ / r := fun y => by
-    simp only [hf, hR, rotZ_apply, cc, ss]
-    simp [PiLp.inner_apply, Fin.sum_univ_three, hu2]; ring
-  have hf2 : ∀ y, f y 2 = y 2 := fun y => by simp [hf, hR, rotZ_apply]
-  have hfinj : Function.Injective f := fun a b hab => by
-    have h0 := congrArg (fun v : ℝ³ => v 0) hab
-    have h1 := congrArg (fun v : ℝ³ => v 1) hab
-    have h2 := congrArg (fun v : ℝ³ => v 2) hab
-    simp only [hf, hR, rotZ_apply] at h0 h1 h2
-    simp at h0 h1 h2
-    ext i; fin_cases i
-    · show a 0 = b 0
-      have e : (cc ^ 2 + ss ^ 2) * a 0 = (cc ^ 2 + ss ^ 2) * b 0 := by
-        linear_combination cc * h0 + ss * h1
-      rwa [hcs, one_mul, one_mul] at e
-    · show a 1 = b 1
-      have e : (cc ^ 2 + ss ^ 2) * a 1 = (cc ^ 2 + ss ^ 2) * b 1 := by
-        linear_combination -ss * h0 + cc * h1
-      rwa [hcs, one_mul, one_mul] at e
-    · exact h2
+  obtain ⟨R, hRSO, r, g, hr0, -, hf0, hf1, hf2, hgf, -, hginj⟩ := exists_rot_to_ey hu2 hu
+  set f := R.toEuclideanLin
   have hdet : ∀ a b : ℝ³, det3 (f a) (f b) ey = det3 a b u / r := fun a b => by
-    rw [det3_ey]
-    simp only [hf, hR, rotZ_apply, det3, cross, cc, ss]
-    simp [PiLp.inner_apply, Fin.sum_univ_three, hu2]; field_simp; ring
+    rw [det3_ey, hf2, hf2, hf0, hf0]
+    simp [det3, cross, tval, PiLp.inner_apply, Fin.sum_univ_three, hu2]; ring
   have hfsub : ∀ a b : ℝ³, f a - f b = f (a - b) := fun a b => (map_sub f a b).symm
   apply hasInwardMotion_of_hasInwardMotion_image_rotation R hRSO V
   set V' := V.image f with hV'
@@ -483,26 +494,6 @@ theorem hasInwardMotion_edgeOn_dir (V : Finset ℝ³) (h : ℝ) (u A B p : ℝ³
     constructor
     · rintro ⟨⟨z, hz, rfl⟩, hzh⟩; exact ⟨z, ⟨hz, by rwa [hf2] at hzh⟩, rfl⟩
     · rintro ⟨z, ⟨hz, hzh⟩, rfl⟩; exact ⟨⟨z, hz, rfl⟩, by rw [hf2]; exact hzh⟩
-  -- the planar part of `f`
-  set g : ℝ² →ₗ[ℝ] ℝ² :=
-    { toFun := fun s => !₂[cc * s 0 - ss * s 1, ss * s 0 + cc * s 1]
-      map_add' := fun a b => by ext i; fin_cases i <;> simp <;> ring
-      map_smul' := fun a b => by ext i; fin_cases i <;> simp <;> ring } with hg
-  have hgf : ∀ y, proj_xy (f y) = g (proj_xy y) := fun y => by
-    ext i; fin_cases i <;> simp [hg, hf, hR, rotZ_apply, proj_xy]
-  have hginj : Function.Injective g := fun a b hab => by
-    have h0 := congrArg (fun v : ℝ² => v 0) hab
-    have h1 := congrArg (fun v : ℝ² => v 1) hab
-    simp [hg] at h0 h1
-    ext i; fin_cases i
-    · show a 0 = b 0
-      have e : (cc ^ 2 + ss ^ 2) * a 0 = (cc ^ 2 + ss ^ 2) * b 0 := by
-        linear_combination cc * h0 + ss * h1
-      rwa [hcs, one_mul, one_mul] at e
-    · show a 1 = b 1
-      have e : (cc ^ 2 + ss ^ 2) * a 1 = (cc ^ 2 + ss ^ 2) * b 1 := by
-        linear_combination -ss * h0 + cc * h1
-      rwa [hcs, one_mul, one_mul] at e
   have hmemV' : ∀ y ∈ V', ∃ z ∈ V, f z = y := fun y hy => by
     obtain ⟨z, hz, rfl⟩ := mem_image.mp hy; exact ⟨z, hz, rfl⟩
   have hdivlt : ∀ a b : ℝ, a < b → a / r < b / r := fun a b hab => div_lt_div_of_pos_right hab hr0
@@ -1696,181 +1687,113 @@ private theorem exists_interior_pair {S : Finset ℝ²} (hint : (interior (conve
   rw [e]
   exact sum_smul_mem_interior_convexHull S (fun y => μ y + c y) hμ'pos hμ'1 hint
 
-set_option maxHeartbeats 1000000 in
+/-- The case of `fallback_witness` with `C` beyond the side `aH bH`, seen in the direction of `lam`, which may be negative. -/
+private theorem interior_pair_of_beyond (aL aH bL bH C : ℝ²) {lam s : ℝ} (hs0 : 0 < s) (hs1 : s < 1)
+    (hxa : aL 0 = aH 0) (hxb : bL 0 = bH 0) (hab : aH 0 < bH 0) (hCx : C 0 = (1 - s) * aH 0 + s * bH 0)
+    (hA : 1 ≤ (aH 1 - aL 1) / lam) (hB : 1 ≤ (bH 1 - bL 1) / lam)
+    (hC : 0 < (C 1 - ((1 - s) * aH 1 + s * bH 1)) / lam)
+    (hint : (interior (convexHull ℝ (({aL, aH, bL, bH, C} : Finset ℝ²) : Set ℝ²))).Nonempty) :
+    ∃ w, w ∈ interior (convexHull ℝ (({aL, aH, bL, bH, C} : Finset ℝ²) : Set ℝ²)) ∧
+      w + !₂[0, lam] ∈ interior (convexHull ℝ (({aL, aH, bL, bH, C} : Finset ℝ²) : Set ℝ²)) := by
+  classical
+  have hlam : lam ≠ 0 := by rintro rfl; norm_num at hA
+  -- the five points are distinct
+  have hxC1 : aH 0 < C 0 := by rw [hCx]; linarith only [mul_pos hs0 (sub_pos.2 hab)]
+  have hxC2 : C 0 < bH 0 := by rw [hCx]; linarith only [mul_pos (sub_pos.2 hs1) (sub_pos.2 hab)]
+  have ha : aL ≠ aH := by rintro rfl; norm_num at hA
+  have hb : bL ≠ bH := by rintro rfl; norm_num at hB
+  have ne : ∀ {y z : ℝ²}, y 0 < z 0 → y ≠ z ∧ z ≠ y := fun h => ⟨fun e => h.ne (by rw [e]), fun e => h.ne' (by rw [e])⟩
+  have h1 := ne (hxa ▸ hxb ▸ hab : aL 0 < bL 0)
+  have h2 := ne (hxa ▸ hab : aL 0 < bH 0)
+  have h3 := ne (hxb ▸ hab : aH 0 < bL 0)
+  have h4 := ne hab
+  have h5 := ne (hxa ▸ hxC1 : aL 0 < C 0)
+  have h6 := ne hxC1
+  have h7 := ne (hxb ▸ hxC2 : C 0 < bL 0)
+  have h8 := ne hxC2
+  have hsum : ∀ {M : Type} [AddCommMonoid M] (g : ℝ² → M),
+      ∑ y ∈ ({aL, aH, bL, bH, C} : Finset ℝ²), g y = g aL + (g aH + (g bL + (g bH + g C))) := by
+    intro M _ g
+    rw [sum_insert, sum_insert, sum_insert, sum_insert, sum_singleton] <;> simp [*]
+  -- half the reciprocal lengths of the chords, and the weight `k * m` of `C`
+  obtain ⟨a, haL, ha0, ha1⟩ : ∃ a, 2 * a * (aH 1 - aL 1) = lam ∧ 0 < a ∧ 2 * a ≤ 1 :=
+    ⟨((aH 1 - aL 1) / lam)⁻¹ / 2, by have : aH 1 - aL 1 ≠ 0 := fun h => by norm_num [h] at hA
+                                     field_simp, by positivity, by linarith only [inv_le_one_of_one_le₀ hA]⟩
+  obtain ⟨b, hbL, hb0, hb1⟩ : ∃ b, 2 * b * (bH 1 - bL 1) = lam ∧ 0 < b ∧ 2 * b ≤ 1 :=
+    ⟨((bH 1 - bL 1) / lam)⁻¹ / 2, by have : bH 1 - bL 1 ≠ 0 := fun h => by norm_num [h] at hB
+                                     field_simp, by positivity, by linarith only [inv_le_one_of_one_le₀ hB]⟩
+  obtain ⟨m, hm0, hma, hmb⟩ : ∃ m, 0 < m ∧ m ≤ a ∧ m ≤ b := ⟨min a b, lt_min ha0 hb0, min_le_left _ _, min_le_right _ _⟩
+  obtain ⟨r, hr⟩ : ∃ r, r = (C 1 - ((1 - s) * aH 1 + s * bH 1)) / lam := ⟨_, rfl⟩
+  rw [← hr] at hC
+  have hrl : r * lam = C 1 - ((1 - s) * aH 1 + s * bH 1) := by rw [hr]; field_simp
+  obtain ⟨k, hk0, hk1, hk⟩ : ∃ k, 0 < k ∧ k < 1 ∧ k + k * m * r = 1 :=
+    ⟨(1 + m * r)⁻¹, by positivity, inv_lt_one_of_one_lt₀ (by linarith only [mul_pos hm0 hC]), by field_simp⟩
+  have hka := mul_le_mul_of_nonneg_left hma hk0.le
+  have hkb := mul_le_mul_of_nonneg_left hmb hk0.le
+  have hkm := mul_pos hk0 hm0
+  have hks := mul_pos hkm hs0
+  have hks' := mul_pos hkm (sub_pos.2 hs1)
+  refine exists_interior_pair hint (fun y => if y = aL then -(k * a) else if y = aH then k * a - k * m * (1 - s) else
+    if y = bL then -(k * b) else if y = bH then k * b - k * m * s else k * m) _ ?_ ?_ ?_
+  · rw [hsum]; simp [*, ha.symm, hb.symm]; ring
+  · rw [hsum]
+    ext i; fin_cases i
+    · simp [*, ha.symm, hb.symm]; ring
+    · simp [*, ha.symm, hb.symm]; linear_combination k / 2 * haL + k / 2 * hbL - k * m * hrl + lam * hk
+  · rw [hsum]
+    simp only [h1.1, h1.2, h2.1, h2.2, h3.1, h3.2, h4.1, h4.2, h5.2, h6.2, h7.1, h8.1, ha.symm, hb.symm, ite_true, ite_false, neg_neg]
+    rw [max_eq_right (by linarith only [hka, hkm]), max_eq_left (by linarith only [hka, hks]), max_eq_right (by linarith only [hkb, hkm]),
+      max_eq_left (by linarith only [hkb, hks']), max_eq_left (by linarith only [hkm])]
+    linarith only [mul_le_mul_of_nonneg_left ha1 hk0.le, mul_le_mul_of_nonneg_left hb1 hk0.le, hk1]
+
 /-- **The witness of the fallback** (plane picture): the ends of the face are
 vertical chords `aL aH`, `bL bH` of length at least `lam`, and the fifth point
 `C` lies strictly between them, above the top side or below the bottom side.
 Then two interior points are `(0, lam)` apart. -/
 private theorem fallback_witness (aL aH bL bH C : ℝ²) {lam : ℝ} (hlam : 0 < lam)
-    (hxa : aL 0 = aH 0) (hxb : bL 0 = bH 0) (hab : aH 0 < bH 0) (hC1 : aH 0 < C 0)
+    (hxa : aL 0 = aH 0) (hxb : bL 0 = bH 0) (hC1 : aH 0 < C 0)
     (hC2 : C 0 < bH 0) (hlA : lam ≤ aH 1 - aL 1) (hlB : lam ≤ bH 1 - bL 1)
-    (hCaL : C ≠ aL) (hCaH : C ≠ aH) (hCbL : C ≠ bL) (hCbH : C ≠ bH)
     (hCpos : 0 < cross2 (bH - aH) (C - aH) ∨ cross2 (bL - aL) (C - aL) < 0) :
     ∃ w, w ∈ interior (convexHull ℝ (({aL, aH, bL, bH, C} : Finset ℝ²) : Set ℝ²)) ∧
       w + !₂[0, lam] ∈ interior (convexHull ℝ (({aL, aH, bL, bH, C} : Finset ℝ²) : Set ℝ²)) := by
   classical
-  have hab' : aL 0 < bL 0 := by rw [hxa, hxb]; exact hab
-  have hLA : 0 < aH 1 - aL 1 := by linarith only [hlA, hlam]
-  have hLB : 0 < bH 1 - bL 1 := by linarith only [hlB, hlam]
-  have haLH : aL ≠ aH := fun e => by rw [e] at hLA; linarith only [hLA]
-  have hbLH : bL ≠ bH := fun e => by rw [e] at hLB; linarith only [hLB]
-  have haLbL : aL ≠ bL := fun e => by rw [e] at hab'; linarith only [hab']
-  have haLbH : aL ≠ bH := fun e => by rw [e, ← hxb] at hab'; linarith only [hab']
-  have haHbL : aH ≠ bL := fun e => by rw [← e, hxa] at hab'; linarith only [hab']
-  have haHbH : aH ≠ bH := fun e => by rw [e] at hab; linarith only [hab]
-  set S : Finset ℝ² := {aL, aH, bL, bH, C} with hS
+  have hab := hC1.trans hC2
+  have hab0 := sub_pos.2 hab
   -- the interior is nonempty: the centroid of `aL bL aH`
-  have hint : (interior (convexHull ℝ (S : Set ℝ²))).Nonempty := by
-    set g : ℝ² := (1 / 3 : ℝ) • (aL + bL + aH)
+  have hint : (interior (convexHull ℝ (({aL, aH, bL, bH, C} : Finset ℝ²) : Set ℝ²))).Nonempty := by
     have h0 : 0 < cross2 (bL - aL) (aH - aL) := by
-      simp only [cross2, PiLp.sub_apply, hxa]; ring_nf; nlinarith only [hC1, hC2, hab, hlA, hlam, hxb]
-    refine ⟨g, interior_mono (convexHull_mono ?_) (mem_interior_tri h0 ?_ ?_ ?_)⟩
+      simp only [cross2, PiLp.sub_apply, hxa, hxb]
+      linarith only [mul_pos hab0 (hlam.trans_le hlA)]
+    refine ⟨(1 / 3 : ℝ) • (aL + bL + aH), interior_mono (convexHull_mono ?_) (mem_interior_tri h0 ?_ ?_ ?_)⟩
     · rintro y ⟨i, rfl⟩
       have hcase : ∀ i : ZMod 3, i = 0 ∨ i = 1 ∨ i = 2 := by decide
-      rcases hcase i with rfl | rfl | rfl <;> simp [tri, hS]
-    · simp only [g, cross2, PiLp.sub_apply, PiLp.smul_apply, PiLp.add_apply, smul_eq_mul] at h0 ⊢
+      rcases hcase i with rfl | rfl | rfl <;> simp [tri]
+    all_goals
+      simp only [cross2, PiLp.sub_apply, PiLp.smul_apply, PiLp.add_apply, smul_eq_mul] at h0 ⊢
       linarith only [h0]
-    · simp only [g, cross2, PiLp.sub_apply, PiLp.smul_apply, PiLp.add_apply, smul_eq_mul] at h0 ⊢
-      linarith only [h0]
-    · simp only [g, cross2, PiLp.sub_apply, PiLp.smul_apply, PiLp.add_apply, smul_eq_mul] at h0 ⊢
-      linarith only [h0]
-  -- the parameters
-  set xa := aH 0
-  set xb := bH 0
-  set sp := (C 0 - xa) / (xb - xa) with hsp
-  have hsp0 : 0 < sp := div_pos (by linarith only [hC1]) (by linarith only [hC1, hC2])
-  have hsp1 : sp < 1 := (div_lt_one (by linarith only [hC1, hC2])).mpr (by linarith only [hC2])
-  have hne : xb - xa ≠ 0 := by simp only [xa, xb]; linarith only [hC1, hC2]
-  have hspx : C 0 = (1 - sp) * xa + sp * xb := by rw [hsp]; field_simp; ring
-  set αA := lam / (2 * (aH 1 - aL 1)) with hαA
-  set αB := lam / (2 * (bH 1 - bL 1)) with hαB
-  have hαA0 : 0 < αA := div_pos hlam (by linarith only [hlA, hlam])
-  have hαB0 : 0 < αB := div_pos hlam (by linarith only [hlB, hlam])
-  have hαA1 : αA ≤ 1 / 2 := by rw [hαA, div_le_iff₀ (by linarith only [hlA, hlam])]; linarith only [hlA]
-  have hαB1 : αB ≤ 1 / 2 := by rw [hαB, div_le_iff₀ (by linarith only [hlB, hlam])]; linarith only [hlB]
-  have hαAl : αA * (aH 1 - aL 1) = lam / 2 := by rw [hαA]; field_simp
-  have hαBl : αB * (bH 1 - bL 1) = lam / 2 := by rw [hαB]; field_simp
-  set α := min αA αB
-  have hα0 : 0 < α := lt_min hαA0 hαB0
-  have hαA' : α ≤ αA := min_le_left _ _
-  have hαB' : α ≤ αB := min_le_right _ _
-  have hd : ∀ y ∈ S, True := fun _ _ => trivial
-  -- the sums over the five points
-  have hsum : ∀ g : ℝ² → ℝ, ∑ y ∈ S, g y = g aL + g aH + g bL + g bH + g C := by
-    intro g
-    rw [hS, sum_insert (by simp [haLH, haLbL, haLbH, Ne.symm hCaL]),
-      sum_insert (by simp [haHbL, haHbH, Ne.symm hCaH]),
-      sum_insert (by simp [hbLH, Ne.symm hCbL]), sum_insert (by simp [Ne.symm hCbH]),
-      sum_singleton]; ring
-  have hsumv : ∀ g : ℝ² → ℝ, ∑ y ∈ S, g y • y = g aL • aL + g aH • aH + g bL • bL + g bH • bH +
-      g C • C := by
-    intro g
-    rw [hS, sum_insert (by simp [haLH, haLbL, haLbH, Ne.symm hCaL]),
-      sum_insert (by simp [haHbL, haHbH, Ne.symm hCaH]),
-      sum_insert (by simp [hbLH, Ne.symm hCbL]), sum_insert (by simp [Ne.symm hCbH]),
-      sum_singleton]; abel
-  -- the coefficients, `C` above or below
-  rcases hCpos with habove | hbelow
-  · set T := aH 1 + sp * (bH 1 - aH 1)
-    have hT : 0 < C 1 - T := by
-      simp only [cross2, PiLp.sub_apply] at habove
-      have : (bH 0 - aH 0) * (C 1 - T) = (bH 0 - aH 0) * (C 1 - aH 1) - (bH 1 - aH 1) * (C 0 - aH 0) := by
-        simp only [T]; rw [hspx]; ring
-      have hpos : 0 < (bH 0 - aH 0) * (C 1 - T) := by rw [this]; linarith only [habove]
-      exact pos_of_mul_pos_right hpos (by linarith only [hC1, hC2])
-    set r := (C 1 - T) / lam
-    have hr : 0 < r := div_pos hT hlam
-    set ε := α * r / (1 + α * r)
-    have hε0 : 0 < ε := div_pos (mul_pos hα0 hr) (by positivity)
-    have hε1 : ε < 1 := (div_lt_one (by positivity)).mpr (by linarith only [hsp0, hsp1])
-    set κ := (1 - ε) * α
-    have hκ : κ * (C 1 - T) = ε * lam := by
-      simp only [κ, ε, r]; field_simp; ring
-    have hκ0 : 0 < κ := mul_pos (by linarith only [hε1]) hα0
-    set c : ℝ² → ℝ := fun y => if y = aL then -(1 - ε) * αA else if y = aH then
-      (1 - ε) * αA - κ * (1 - sp) else if y = bL then -(1 - ε) * αB else if y = bH then
-      (1 - ε) * αB - κ * sp else κ with hc
-    have caL : c aL = -(1 - ε) * αA := by simp [hc]
-    have caH : c aH = (1 - ε) * αA - κ * (1 - sp) := by simp [hc, Ne.symm haLH]
-    have cbL : c bL = -(1 - ε) * αB := by simp [hc, Ne.symm haLbL, Ne.symm haHbL]
-    have cbH : c bH = (1 - ε) * αB - κ * sp := by
-      simp [hc, Ne.symm haLbH, Ne.symm haHbH, Ne.symm hbLH]
-    have cC : c C = κ := by simp [hc, hCaL, hCaH, hCbL, hCbH]
-    refine exists_interior_pair hint c _ ?_ ?_ ?_
-    · rw [hsum, caL, caH, cbL, cbH, cC]; ring
-    · rw [hsumv, caL, caH, cbL, cbH, cC]
-      ext i; fin_cases i
-      · simp; rw [hxa, hxb, hspx]; ring
-      · simp
-        have : (1 - ε) * (αA * (aH 1 - aL 1) + αB * (bH 1 - bL 1)) + κ * (C 1 - T) = lam := by
-          rw [hαAl, hαBl, hκ]; ring
-        simp only [T] at this; linarith only [this]
-    · rw [hsum, caL, caH, cbL, cbH, cC]
-      have h1 : κ * (1 - sp) ≤ (1 - ε) * αA := by
-        simp only [κ]; nlinarith only [mul_le_mul_of_nonneg_left hαA' (show (0:ℝ) ≤ 1 - ε by linarith), hsp0, hε1, hκ0]
-      have h2 : κ * sp ≤ (1 - ε) * αB := by
-        simp only [κ]; nlinarith only [mul_le_mul_of_nonneg_left hαB' (show (0:ℝ) ≤ 1 - ε by linarith), hsp1, hε1, hκ0]
-      have hA0 : 0 ≤ (1 - ε) * αA := mul_nonneg (by linarith only [hε1]) hαA0.le
-      have hB0 : 0 ≤ (1 - ε) * αB := mul_nonneg (by linarith only [hε1]) hαB0.le
-      have m1 : max 0 (-(-(1 - ε) * αA)) = (1 - ε) * αA := by rw [neg_mul, neg_neg]; exact max_eq_right hA0
-      have m2 : max 0 (-((1 - ε) * αA - κ * (1 - sp))) = 0 := max_eq_left (by linarith only [h1])
-      have m3 : max 0 (-(-(1 - ε) * αB)) = (1 - ε) * αB := by rw [neg_mul, neg_neg]; exact max_eq_right hB0
-      have m4 : max 0 (-((1 - ε) * αB - κ * sp)) = 0 := max_eq_left (by linarith only [h2])
-      have m5 : max 0 (-κ) = 0 := max_eq_left (by linarith only [hκ0])
-      rw [m1, m2, m3, m4, m5]
-      have : (1 - ε) * (αA + αB) ≤ (1 - ε) * 1 := mul_le_mul_of_nonneg_left (by linarith only [hαA1, hαB1]) (by linarith only [hε1])
-      linarith only [hε0, this]
-  · set Bt := aL 1 + sp * (bL 1 - aL 1)
-    have hB : 0 < Bt - C 1 := by
-      simp only [cross2, PiLp.sub_apply] at hbelow
-      have : (bL 0 - aL 0) * (Bt - C 1) = -((bL 0 - aL 0) * (C 1 - aL 1) - (bL 1 - aL 1) * (C 0 - aL 0)) := by
-        simp only [Bt]; rw [hspx, hxa, hxb]; ring
-      have hpos : 0 < (bL 0 - aL 0) * (Bt - C 1) := by rw [this]; linarith only [hbelow]
-      exact pos_of_mul_pos_right hpos (by linarith only [hab'])
-    set r := (Bt - C 1) / lam
-    have hr : 0 < r := div_pos hB hlam
-    set ε := α * r / (1 + α * r)
-    have hε0 : 0 < ε := div_pos (mul_pos hα0 hr) (by positivity)
-    have hε1 : ε < 1 := (div_lt_one (by positivity)).mpr (by linarith only [hsp0, hsp1])
-    set κ := (1 - ε) * α
-    have hκ : κ * (Bt - C 1) = ε * lam := by
-      simp only [κ, ε, r]; field_simp; ring
-    have hκ0 : 0 < κ := mul_pos (by linarith only [hε1]) hα0
-    set c : ℝ² → ℝ := fun y => if y = aL then -(1 - ε) * αA + κ * (1 - sp) else if y = aH then
-      (1 - ε) * αA else if y = bL then -(1 - ε) * αB + κ * sp else if y = bH then
-      (1 - ε) * αB else -κ with hc
-    have caL : c aL = -(1 - ε) * αA + κ * (1 - sp) := by simp [hc]
-    have caH : c aH = (1 - ε) * αA := by simp [hc, Ne.symm haLH]
-    have cbL : c bL = -(1 - ε) * αB + κ * sp := by simp [hc, Ne.symm haLbL, Ne.symm haHbL]
-    have cbH : c bH = (1 - ε) * αB := by
-      simp [hc, Ne.symm haLbH, Ne.symm haHbH, Ne.symm hbLH]
-    have cC : c C = -κ := by simp [hc, hCaL, hCaH, hCbL, hCbH]
-    refine exists_interior_pair hint c _ ?_ ?_ ?_
-    · rw [hsum, caL, caH, cbL, cbH, cC]; ring
-    · rw [hsumv, caL, caH, cbL, cbH, cC]
-      ext i; fin_cases i
-      · simp; rw [hxa, hxb, hspx]; ring
-      · simp
-        have : (1 - ε) * (αA * (aH 1 - aL 1) + αB * (bH 1 - bL 1)) + κ * (Bt - C 1) = lam := by
-          rw [hαAl, hαBl, hκ]; ring
-        simp only [Bt] at this; linarith only [this]
-    · rw [hsum, caL, caH, cbL, cbH, cC]
-      have h1 : κ * (1 - sp) ≤ (1 - ε) * αA := by
-        simp only [κ]; nlinarith only [mul_le_mul_of_nonneg_left hαA' (show (0:ℝ) ≤ 1 - ε by linarith), hsp0, hε1, hκ0]
-      have h2 : κ * sp ≤ (1 - ε) * αB := by
-        simp only [κ]; nlinarith only [mul_le_mul_of_nonneg_left hαB' (show (0:ℝ) ≤ 1 - ε by linarith), hsp1, hε1, hκ0]
-      have hA0 : 0 ≤ (1 - ε) * αA := mul_nonneg (by linarith only [hε1]) hαA0.le
-      have hB0 : 0 ≤ (1 - ε) * αB := mul_nonneg (by linarith only [hε1]) hαB0.le
-      have m1 : max 0 (-(-(1 - ε) * αA + κ * (1 - sp))) = (1 - ε) * αA - κ * (1 - sp) := by
-        rw [max_eq_right (by linarith only [h1])]; ring
-      have m2 : max 0 (-((1 - ε) * αA)) = 0 := max_eq_left (by linarith only [hA0])
-      have m3 : max 0 (-(-(1 - ε) * αB + κ * sp)) = (1 - ε) * αB - κ * sp := by
-        rw [max_eq_right (by linarith only [h2])]; ring
-      have m4 : max 0 (-((1 - ε) * αB)) = 0 := max_eq_left (by linarith only [hB0])
-      have m5 : max 0 (-(-κ)) = κ := by rw [neg_neg]; exact max_eq_right hκ0.le
-      rw [m1, m2, m3, m4, m5]
-      have : (1 - ε) * (αA + αB) ≤ (1 - ε) * 1 := mul_le_mul_of_nonneg_left (by linarith only [hαA1, hαB1]) (by linarith only [hε1])
-      linarith only [hε0, this]
+  obtain ⟨s, hs⟩ : ∃ s, s * (bH 0 - aH 0) = C 0 - aH 0 := ⟨(C 0 - aH 0) / (bH 0 - aH 0), div_mul_cancel₀ _ hab0.ne'⟩
+  have hs0 : 0 < s := pos_of_mul_pos_left (by rw [hs]; exact sub_pos.2 hC1) hab0.le
+  have hs1 : s < 1 := lt_of_mul_lt_mul_right (by linarith only [hs, hC2]) hab0.le
+  have hCx : C 0 = (1 - s) * aH 0 + s * bH 0 := by linarith only [hs]
+  rcases hCpos with h | h
+  · refine interior_pair_of_beyond aL aH bL bH C hs0 hs1 hxa hxb hab hCx ((one_le_div hlam).2 hlA) ((one_le_div hlam).2 hlB)
+      (div_pos ?_ hlam) hint
+    refine pos_of_mul_pos_right ?_ hab0.le
+    simp only [cross2, PiLp.sub_apply, ← hs] at h
+    linarith only [h]
+  · -- the picture upside down
+    have hset : ({aL, aH, bL, bH, C} : Finset ℝ²) = {aH, aL, bH, bL, C} := by rw [insert_comm, insert_comm bL]
+    have hl := neg_lt_zero.2 hlam
+    have hC : C 1 - ((1 - s) * aL 1 + s * bL 1) < 0 := by
+      refine neg_of_mul_neg_right ?_ hab0.le
+      simp only [cross2, PiLp.sub_apply, hxa, hxb, ← hs] at h
+      linarith only [h]
+    rw [hset] at hint ⊢
+    obtain ⟨w, h1, h2⟩ := interior_pair_of_beyond aH aL bH bL C hs0 hs1 hxa.symm hxb.symm (by rwa [hxa, hxb]) (by rwa [hxa, hxb])
+      ((le_div_iff_of_neg hl).2 (by linarith only [hlA])) ((le_div_iff_of_neg hl).2 (by linarith only [hlB])) (div_pos_of_neg_of_neg hC hl) hint
+    refine ⟨_, h2, ?_⟩
+    convert h1 using 1
+    ext i; fin_cases i <;> simp
 
 /-- **The fallback of case II**: both `x`-ends of
 the face carry a point at least as deep as `p` and a point at most as deep as
@@ -1981,13 +1904,9 @@ private theorem hasInwardMotion_caseII_fallback (V : Finset ℝ³) (h : ℝ) (p 
       (by simp [proj_xy, hxb]; linarith only [hCx2]) (by simpa [proj_xy] using hab) (by simp [proj_xy]; linarith only [hCx1])
       (by simp [proj_xy]; linarith only [hCx2]) hc.2 hc.1
   -- the witness in the plane
-  have hpne : ∀ y z : ℝ³, y ≠ z → y ∈ Q → z ∈ Q → proj_xy y ≠ proj_xy z := fun y z hne hy hz e =>
-    hne (hprojinj _ hy _ hz e)
   obtain ⟨w, hw1, hw2⟩ := fallback_witness (proj_xy aL) (proj_xy aH) (proj_xy bL) (proj_xy bH)
-    (proj_xy C) hlam (by simp [proj_xy, hxa]) (by simp [proj_xy, hxb]) (by simpa [proj_xy] using hab)
-    (by simpa [proj_xy] using hCx1) (by simpa [proj_xy] using hCx2) (by simpa [proj_xy] using hlA)
-    (by simpa [proj_xy] using hlB) (hpne _ _ hCaL hCQ haLQ) (hpne _ _ hCaH hCQ haQ)
-    (hpne _ _ hCbL hCQ hbLQ) (hpne _ _ hCbH hCQ hbQ) hCpos
+    (proj_xy C) hlam (by simp [proj_xy, hxa]) (by simp [proj_xy, hxb]) (by simpa [proj_xy] using hCx1)
+    (by simpa [proj_xy] using hCx2) (by simpa [proj_xy] using hlA) (by simpa [proj_xy] using hlB) hCpos
   have hSeq : Q.image proj_xy = {proj_xy aL, proj_xy aH, proj_xy bL, proj_xy bH, proj_xy C} := by
     rw [hQeq]; simp [image_insert]
   rw [← hSeq] at hw1 hw2
@@ -2125,68 +2044,20 @@ theorem hasInwardMotion_caseII (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : 
   classical
   set u := p - q with hu
   have hu2 : u 2 = 0 := by simp [hu, hz]
-  have hr2 : 0 < u 0 ^ 2 + u 1 ^ 2 := by
-    by_contra hc; push Not at hc
-    apply hpq; rw [← sub_eq_zero]; ext i; fin_cases i
-    · show u 0 = 0; nlinarith only [sq_nonneg (u 0), sq_nonneg (u 1), hc]
-    · show u 1 = 0; nlinarith only [sq_nonneg (u 0), sq_nonneg (u 1), hc]
-    · exact hu2
-  set r := Real.sqrt (u 0 ^ 2 + u 1 ^ 2) with hr
-  have hr0 : 0 < r := Real.sqrt_pos.mpr hr2
-  have hrr : r * r = u 0 ^ 2 + u 1 ^ 2 := Real.mul_self_sqrt hr2.le
-  set cc := u 1 / r
-  set ss := u 0 / r
-  have hr2' : r ^ 2 = u 0 ^ 2 + u 1 ^ 2 := by rw [sq]; exact hrr
-  have hcs : cc ^ 2 + ss ^ 2 = 1 := by
-    simp only [cc, ss, div_pow]; rw [← add_div, hr2', add_comm]; exact div_self hr2.ne'
-  set R := rotZ cc ss with hR
-  have hRSO : R ∈ SO3 := rotZ_mem_SO3 hcs
-  set f := R.toEuclideanLin with hf
-  have hf2 : ∀ y, f y 2 = y 2 := fun y => by simp [hf, hR, rotZ_apply]
-  have hfinj : Function.Injective f := fun a b hab => by
-    have h0 := congrArg (fun v : ℝ³ => v 0) hab
-    have h1 := congrArg (fun v : ℝ³ => v 1) hab
-    have h2 := congrArg (fun v : ℝ³ => v 2) hab
-    simp only [hf, hR, rotZ_apply] at h0 h1 h2
-    simp at h0 h1 h2
-    ext i; fin_cases i
-    · show a 0 = b 0
-      have e : (cc ^ 2 + ss ^ 2) * a 0 = (cc ^ 2 + ss ^ 2) * b 0 := by
-        linear_combination cc * h0 + ss * h1
-      rwa [hcs, one_mul, one_mul] at e
-    · show a 1 = b 1
-      have e : (cc ^ 2 + ss ^ 2) * a 1 = (cc ^ 2 + ss ^ 2) * b 1 := by
-        linear_combination -ss * h0 + cc * h1
-      rwa [hcs, one_mul, one_mul] at e
-    · exact h2
+  have hu0 : u ≠ 0 := sub_ne_zero.2 hpq
+  obtain ⟨R, hRSO, r, g, hr0, hrr, hf0, hf1, hf2, hgf, hfinj, hginj⟩ := exists_rot_to_ey hu2 hu0
+  set f := R.toEuclideanLin
   have hfu : f q = f p - r • ey := by
     have hpq' : q = p - u := by rw [hu]; abel
     rw [hpq', map_sub]
     congr 1
-    simp only [hf, hR, rotZ_apply, cc, ss]
     ext i; fin_cases i
-    · simp [ey]; field_simp; ring
-    · simp [ey]; field_simp; linarith only [hrr]
-    · simp [ey, hu2]
-  set g : ℝ² →ₗ[ℝ] ℝ² :=
-    { toFun := fun s => !₂[cc * s 0 - ss * s 1, ss * s 0 + cc * s 1]
-      map_add' := fun a b => by ext i; fin_cases i <;> simp <;> ring
-      map_smul' := fun a b => by ext i; fin_cases i <;> simp <;> ring } with hg
-  have hgf : ∀ y, proj_xy (f y) = g (proj_xy y) := fun y => by
-    ext i; fin_cases i <;> simp [hg, hf, hR, rotZ_apply, proj_xy]
-  have hginj : Function.Injective g := fun a b hab => by
-    have h0 := congrArg (fun v : ℝ² => v 0) hab
-    have h1 := congrArg (fun v : ℝ² => v 1) hab
-    simp [hg] at h0 h1
-    ext i; fin_cases i
-    · show a 0 = b 0
-      have e : (cc ^ 2 + ss ^ 2) * a 0 = (cc ^ 2 + ss ^ 2) * b 0 := by
-        linear_combination cc * h0 + ss * h1
-      rwa [hcs, one_mul, one_mul] at e
-    · show a 1 = b 1
-      have e : (cc ^ 2 + ss ^ 2) * a 1 = (cc ^ 2 + ss ^ 2) * b 1 := by
-        linear_combination -ss * h0 + cc * h1
-      rwa [hcs, one_mul, one_mul] at e
+    · show f u 0 = (r • ey) 0
+      rw [hf0]; simp [ey, tval, mul_comm]
+    · show f u 1 = (r • ey) 1
+      rw [hf1, ← hrr, mul_div_cancel_right₀ _ hr0.ne']; simp [ey]
+    · show f u 2 = (r • ey) 2
+      rw [hf2]; simp [ey, hu2]
   apply hasInwardMotion_of_hasInwardMotion_image_rotation R hRSO V
   set V' := V.image f with hV'
   have hmemV' : ∀ y ∈ V', ∃ z ∈ V, f z = y := fun y hy => by
@@ -2423,7 +2294,9 @@ example : HasInwardMotion ({!₂[2, 0, 0], !₂[1, 2, 0], !₂[-1, 2, 0], !₂[-
     · simp only [Finset.mem_insert, Finset.mem_singleton] at hx
       rcases hx with rfl | rfl | rfl | rfl | rfl <;> simp [ez]
     · simp only [Finset.mem_insert, Finset.mem_singleton] at hx hxF
-      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp_all [ez]
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+      iterate 5 exact absurd (by simp) hxF
+      all_goals simp [ez]
 
 end Minimality
 

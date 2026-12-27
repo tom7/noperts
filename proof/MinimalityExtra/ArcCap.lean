@@ -71,15 +71,15 @@ theorem abs_coord_le {E F y : ℝ²} (hD : 1 / 2 ≤ |E 0 * F 1 - E 1 * F 0|) (h
     have := mul_le_mul h1 h2 (abs_nonneg _) hη
     have := mul_le_mul h3 h4 (abs_nonneg _) hη
     linarith
-  have hp : 0 < |E 0 * F 1 - E 1 * F 0| := by linarith
+  have hp : 0 < |E 0 * F 1 - E 1 * F 0| := by linarith only [hD]
   constructor
   · rw [cX, abs_div, div_le_iff₀ hp]
     have := h _ _ _ _ (hy 0) (hF 1) (hy 1) (hF 0)
-    nlinarith
+    nlinarith only [hD, hη, this]
   · rw [cY, abs_div, div_le_iff₀ hp]
     have := h _ _ _ _ (hy 1) (hE 0) (hy 0) (hE 1)
     rw [mul_comm (y 1), mul_comm (y 0)] at this
-    nlinarith
+    nlinarith only [hD, hη, this]
 
 theorem inner2 (a b : ℝ²) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 := by
   simp [PiLp.inner_apply, Fin.sum_univ_two]; ring
@@ -139,7 +139,7 @@ theorem norm_offset_le {ι : Type*} [Finite ι] [Nonempty ι] {v w : ι → ℝ�
   by_contra hcon
   push Not at hcon
   have h5 : 0 < ‖o‖ := ((norm_nonneg _).trans (hd i)).trans_lt hcon
-  nlinarith
+  nlinarith only [h1, hcon, h5]
 
 /-! ## From the motion to a point of the parameter space -/
 
@@ -183,7 +183,7 @@ theorem exists_fit {x z g t b A0 A1 B0 B1 S D O0 O1 : ℝ}
   have a8 := abs_nonneg O1
   have hm0 : 0 < m := by
     refine lt_of_le_of_ne (by rw [hm]; positivity) fun h => hne ?_
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> refine abs_eq_zero.1 ?_ <;> linarith
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> refine abs_eq_zero.1 ?_ <;> linarith only [hm, a1, a2, a3, a4, a5, a6, a7, a8, h]
   have hs : ∀ y : ℝ, ∃ y', y = m * y' := fun y => ⟨y / m, by field_simp⟩
   have hab : ∀ y : ℝ, |m * y| = m * |y| := fun y => by rw [abs_mul, abs_of_pos hm0]
   obtain ⟨a0, rfl⟩ := hs A0
@@ -199,7 +199,7 @@ theorem exists_fit {x z g t b A0 A1 B0 B1 S D O0 O1 : ℝ}
   · simp only [hab] at hm
     refine mul_left_cancel₀ hm0.ne' ?_
     change m * (|a0| + |a1| + |b0| + |b1| + |s| + |d| + |o0| + |o1|) = m * 1
-    linarith
+    linarith only [hm]
   · refine (mul_eq_zero.1 (?_ : m * _ = 0)).resolve_left hm0.ne'
     simp only [Pt.G00, Pt.K00, Pt.K01, Pt.K11, Pt.Q, Pt.q, Pt.U0, Pt.U1, Pt.u0,
       Pt.t, Pt.b, Pt.g, Pt.mu, Pt.a0, Pt.a1, Pt.s, Pt.d, Matrix.cons_val]
@@ -241,7 +241,7 @@ theorem eq_of_sh_eq {g : ℝ} (hg : -(1 / 10) ≤ g) (hg0 : g ≤ 0) {p₀ p₁ 
         _ = _ := by rw [h3, Matrix.det_fin_three]; simp; ring
     intro h3
     rw [h3] at h
-    nlinarith [mul_nonneg (neg_nonneg.2 hg0) (by linarith : 0 ≤ g + 1 / 10), sq_nonneg g]
+    nlinarith only [hg, h, mul_nonneg (neg_nonneg.2 hg0) (by linarith only [hg] : 0 ≤ g + 1 / 10), sq_nonneg g]
   have row : ∀ i : Fin 2, ∀ j, R (Fin.castSucc i) j = R' (Fin.castSucc i) j := by
     intro i
     have h3 : (fun j => R (Fin.castSucc i) j - R' (Fin.castSucc i) j) ᵥ* N = 0 := by
@@ -319,9 +319,9 @@ theorem sq_bounds {g t b : ℝ} (hg : -(1 / 10) ≤ g) (hg0 : g ≤ 0) (ht : |t|
     0 < sq g t b ∧ sq g t b ≤ 5 / 2 := by
   have ht' := abs_le.1 ht
   have hb' := abs_le.1 hb
-  have t2 : t ^ 2 ≤ 121 / 100 := by nlinarith
-  have b2 : b ^ 2 ≤ 1 / 100 := by nlinarith
-  have hg2 : |g| ≤ 1 / 10 := abs_le.2 ⟨by linarith, by linarith⟩
+  have t2 : t ^ 2 ≤ 121 / 100 := by nlinarith only [ht']
+  have b2 : b ^ 2 ≤ 1 / 100 := by nlinarith only [hb']
+  have hg2 : |g| ≤ 1 / 10 := abs_le.2 ⟨by linarith only [hg], by linarith only [hg0]⟩
   have m1 := abs_le.1 ((abs_mul t g).le.trans (mul_le_mul ht hg2 (abs_nonneg _) (by norm_num)))
   have m2 := abs_le.1 ((abs_mul b g).le.trans (mul_le_mul hb hg2 (abs_nonneg _) (by norm_num)))
   have m3 : |t * b * g| ≤ 11 / 10 * (1 / 10) * (1 / 10) := by
@@ -351,11 +351,11 @@ theorem half_le_abs_det {g t b : ℝ} (hg : -(1 / 10) ≤ g) (hg0 : g ≤ 0) (hs
   rw [← hD]
   by_contra hcon
   have h3 : D ^ 2 ≤ 1 / 4 := by
-    rw [← sq_abs]; nlinarith [abs_nonneg D]
+    rw [← sq_abs]; nlinarith only [hcon, abs_nonneg D]
   have h4 : D ^ 2 * sq g t b ≤ 1 / 4 * (5 / 2) := mul_le_mul h3 hsq' hsq.le (by norm_num)
-  have h5 : g ^ 2 ≤ 1 / 100 := by nlinarith
-  have h6 : -(1 / 100) ≤ g ^ 3 := by nlinarith [sq_nonneg g]
-  linarith
+  have h5 : g ^ 2 ≤ 1 / 100 := by nlinarith only [hg, hg0, hsq', hD2, h3]
+  have h6 : -(1 / 100) ≤ g ^ 3 := by nlinarith only [hg, hD2, h4, h5, sq_nonneg g]
+  linarith only [hD2, h4, h5, h6]
 
 /-- The shadow of a unit vector lies in the unit disk. -/
 theorem abs_sh_le_one {R : M₃} (hR : R ∈ SO3) {p : ℝ³} (hp : ⟪p, p⟫ = 1) (i : Fin 2) : |sh R p i| ≤ 1 := by
@@ -396,7 +396,7 @@ theorem exists_change {A0 A1 B0 B1 α β δ : ℝ} (hδ : δ ≤ 1 / 1000) (hA0 
     have h3 := mul_le_mul ha hu (abs_nonneg _) (by positivity)
     have h4 := mul_le_mul hc hw (abs_nonneg _) (by positivity)
     have h5 := mul_le_mul_of_nonneg_left hΔ0 hδ0
-    linarith
+    linarith only [hδ0, h3, h4, h5]
   refine ⟨(α * (1 + B1) - β * B0) / Δ, (β * (1 + A0) - α * A1) / Δ, ?_, ?_,
     quot _ _ _ _ hα hβ (abs_le.2 ⟨by linarith, by linarith⟩) (by linarith),
     quot _ _ _ _ hβ hα (abs_le.2 ⟨by linarith, by linarith⟩) (by linarith)⟩
@@ -516,7 +516,7 @@ theorem exists_fit_of_shadow {x z g t b δ : ℝ} (hδ : δ ≤ 1 / 1000) (hx0 :
     have h2 := abs_coord_le hD hE1 hF1 (hmove p₀)
     rw [n0] at h2
     rw [sub_eq_iff_eq_add] at h1
-    refine ⟨cX E F (sh Ri p₀ - sh Ro p₀), cY E F (sh Ri p₀ - sh Ro p₀), h1.trans ?_, by linarith [h2.1], by linarith [h2.2]⟩
+    refine ⟨cX E F (sh Ri p₀ - sh Ro p₀), cY E F (sh Ri p₀ - sh Ro p₀), h1.trans ?_, by linarith only [h2.1], by linarith only [h2.2]⟩
     nth_rw 3 [hE]
     module
   obtain ⟨B0, B1, eB, bB0, bB1⟩ : ∃ B0 B1, sh Ri p₁ = B0 • E + (1 + B1) • F ∧ |B0| ≤ 12 * δ ∧ |B1| ≤ 12 * δ := by
@@ -524,7 +524,7 @@ theorem exists_fit_of_shadow {x z g t b δ : ℝ} (hδ : δ ≤ 1 / 1000) (hx0 :
     have h2 := abs_coord_le hD hE1 hF1 (hmove p₁)
     rw [n1] at h2
     rw [sub_eq_iff_eq_add] at h1
-    refine ⟨cX E F (sh Ri p₁ - sh Ro p₁), cY E F (sh Ri p₁ - sh Ro p₁), h1.trans ?_, by linarith [h2.1], by linarith [h2.2]⟩
+    refine ⟨cX E F (sh Ri p₁ - sh Ro p₁), cY E F (sh Ri p₁ - sh Ro p₁), h1.trans ?_, by linarith only [h2.1], by linarith only [h2.2]⟩
     nth_rw 3 [hF]
     module
   obtain ⟨α, β, eC, bα, bβ⟩ : ∃ α β, sh Ri (p₂ - t • p₀ - b • p₁) = α • E + β • F ∧ |α| ≤ 36 * δ ∧ |β| ≤ 36 * δ := by
@@ -533,14 +533,14 @@ theorem exists_fit_of_shadow {x z g t b δ : ℝ} (hδ : δ ≤ 1 / 1000) (hx0 :
       have h4 := norm_sub_le p₂ (t • p₀)
       rw [norm_smul, n1, Real.norm_eq_abs] at h3
       rw [norm_smul, n0, n2, Real.norm_eq_abs] at h4
-      linarith
+      linarith only [hδ, ht, hb, hδ0, h3, h4]
     have h2 := abs_coord_le hD hE1 hF1 (y := sh Ri (p₂ - t • p₀ - b • p₁)) (η := 9 * δ) (by
       intro i
       have h5 := hmove (p₂ - t • p₀ - b • p₁) i
       rw [hU, sub_zero] at h5
       have := mul_le_mul_of_nonneg_left nU (by positivity : 0 ≤ 3 * δ)
-      linarith)
-    exact ⟨_, _, eq_coord hDne _, by linarith [h2.1], by linarith [h2.2]⟩
+      linarith only [h5, this])
+    exact ⟨_, _, eq_coord hDne _, by linarith only [h2.1], by linarith only [h2.2]⟩
   obtain ⟨D, S, eα, eβ, bD, bS⟩ := exists_change hδ bA0 bA1 bB0 bB1 bα bβ
   -- the second pose looks along `p₂ - (t + D) p₀ - (b + S) p₁`
   have hU' : sh Ri (p₂ - (t + D) • p₀ - (b + S) • p₁) = 0 := by
@@ -557,11 +557,11 @@ theorem exists_fit_of_shadow {x z g t b δ : ℝ} (hδ : δ ≤ 1 / 1000) (hx0 :
   have bo : ‖o‖ ≤ 2 * (9 * δ) := by
     refine norm_offset_le (fun i => norm_le_of_coord fun j => (hmove _ j).trans ?_) hfit
     have := mul_le_mul_of_nonneg_left (norm_capSolid_le hx0 hx hz0 hz n0 n1 n2 i) (by positivity : 0 ≤ 3 * δ)
-    linarith
+    linarith only [this]
   obtain ⟨O0, O1, eO, bO0, bO1⟩ : ∃ O0 O1, o = O0 • E + O1 • F ∧ |O0| ≤ 72 * δ ∧ |O1| ≤ 72 * δ := by
     have h2 := abs_coord_le hD hE1 hF1 (y := o) (η := 18 * δ) fun i =>
-      (PiLp.norm_apply_le o i).trans (bo.trans (by linarith))
-    exact ⟨_, _, eq_coord hDne _, by linarith [h2.1], by linarith [h2.2]⟩
+      (PiLp.norm_apply_le o i).trans (bo.trans (by linarith only []))
+    exact ⟨_, _, eq_coord hDne _, by linarith only [h2.1], by linarith only [h2.2]⟩
   have eP : sh Ro p₂ = t • E + b • F := by
     rw [sh_sub_right, sh_sub_right, sh_smul_right, sh_smul_right, hE, hF, sub_sub, sub_eq_zero] at hU
     exact hU
@@ -585,7 +585,7 @@ theorem exists_fit_of_shadow {x z g t b δ : ℝ} (hδ : δ ≤ 1 / 1000) (hx0 :
     (by linear_combination (-sq g t b) * i11 + sq g (t + D) (b + S) * (B0 ^ 2 * o00 + 2 * B0 * (1 + B1) * o01
           + (1 + B1) ^ 2 * o11))
     (fun _ _ _ _ => rfl) hrows
-  exact ⟨p, hp, px, pz, pg, pt, pb, by rw [pm]; linarith⟩
+  exact ⟨p, hp, px, pz, pg, pt, pb, by rw [pm]; linarith only [hδ0, bA0, bA1, bB0, bB1, bD, bS, bO0, bO1]⟩
 
 /-- **The arc cap.** Take a solid `capSolid x₀ z₀` with a right angle at the apex, with the inequalities below for its shape
 (they hold for the SeptopertM18). Then there is a `δ > 0` with the following property. Let `x`, `z` be within `δ` of `x₀`,
@@ -600,7 +600,7 @@ theorem arc_cap {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz : 0 <
         convexHull ℝ (Set.range fun j => sh Ro (capSolid x z p₀ p₁ p₂ j))) → Ri = Ro ∧ o = 0 := by
   by_contra hcon
   have hx0 : 0 < x₀ := by linarith
-  have hz1 : z₀ < x₀ := by nlinarith
+  have hz1 : z₀ < x₀ := by nlinarith only [hx, hx1, hzx]
   have hq : z₀ / x₀ < 1 := (div_lt_one hx0).2 hz1
   obtain ⟨c, hc, hc1, hc2, hc3⟩ : ∃ c : ℝ, 0 < c ∧ c ≤ 1 / 1000 ∧ c ≤ z₀ ∧ c ≤ 1 - x₀ :=
     ⟨min (1 / 1000) (min z₀ (1 - x₀)), lt_min (by norm_num) (lt_min hz (by linarith)), min_le_left _ _,
@@ -617,13 +617,16 @@ theorem arc_cap {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz : 0 <
     by_contra hne
     have ex' := abs_lt.1 ex
     have ez' := abs_lt.1 ez
-    obtain ⟨p, hp, px, pz, pg, pt, pb, pm⟩ := exists_fit_of_shadow (hδc.trans hc1) (by linarith) (by linarith)
-      (by linarith) (by linarith) (by linarith) eg0 (abs_le.2 ⟨by linarith, by linarith⟩) (by linarith) e hRi
+    obtain ⟨p, hp, px, pz, pg, pt, pb, pm⟩ := exists_fit_of_shadow (hδc.trans hc1) (by linarith only [hx, hc, hc1, hδc, ex'])
+      (by linarith only [hc3, hδc, ex'])
+      (by linarith only [hc2, hδc, ez']) (by linarith only [hz1, hc3, hδc, ez'])
+        (by linarith only [hc, hc1, hδc, eg]) eg0 (abs_le.2 ⟨by linarith only [hc, hc1, hδc, et],
+        by linarith only [hq, hc, hc1, hδc, et1]⟩) (by linarith only [hc, hc1, hδc, eb]) e hRi
       hRo hU hd hfit hne
     refine hk' ⟨p, hp, by rw [pg]; exact eg0, by rw [px]; exact ex.le, by rw [pz]; exact ez.le, ?_, by rw [pb]; exact eb.le,
       by rw [abs_of_pos hp.mu_pos]; exact pm, by rw [pt]; exact et.le, by rw [pt]; exact et1.le⟩
     rw [pg, abs_le]
-    exact ⟨eg.le, by linarith⟩
+    exact ⟨eg.le, by linarith only [hδ, eg0]⟩
   choose q hq1 hq2 hq3 hq4 hq5 hq6 hq7 hq8 hq9 using key
   have hδc : ∀ k : ℕ, c / ((k : ℝ) + 1) ≤ 1 / 1000 := fun k =>
     (div_le_self hc.le (by linarith [Nat.cast_nonneg (α := ℝ) k])).trans hc1
@@ -645,19 +648,19 @@ theorem arc_cap {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz : 0 <
     have a8 := abs_nonneg (q k).o1
     fin_cases i
     · exact ⟨by change -3 ≤ (q k).x; linarith, by change (q k).x ≤ 3; linarith⟩
-    · exact ⟨by change -3 ≤ (q k).z; linarith, by change (q k).z ≤ 3; linarith⟩
-    · exact w (q k).g (by linarith [hq5 k])
-    · exact ⟨by change -3 ≤ (q k).t; linarith [hq8 k], by change (q k).t ≤ 3; linarith [hq9 k]⟩
-    · exact w (q k).b (by linarith [hq6 k])
-    · exact w (q k).mu (by linarith [hq7 k])
-    · exact w (q k).a0 (by linarith)
-    · exact w (q k).a1 (by linarith)
-    · exact w (q k).b0 (by linarith)
-    · exact w (q k).b1 (by linarith)
-    · exact w (q k).s (by linarith)
-    · exact w (q k).d (by linarith)
-    · exact w (q k).o0 (by linarith)
-    · exact w (q k).o1 (by linarith)
+    · exact ⟨by change -3 ≤ (q k).z; linarith only [hz, hc, hc1, e, e4], by change (q k).z ≤ 3; linarith only [hx1, hz1, hc, hc1, e, e4]⟩
+    · exact w (q k).g (by linarith only [hc, hc1, e, hq5 k])
+    · exact ⟨by change -3 ≤ (q k).t; linarith only [hc, hc1, e, hq8 k], by change (q k).t ≤ 3; linarith only [hq, hc, hc1, e, hq9 k]⟩
+    · exact w (q k).b (by linarith only [hc, hc1, e, hq6 k])
+    · exact w (q k).mu (by linarith only [hc, hc1, e, hq7 k])
+    · exact w (q k).a0 (by linarith only [hc, hc1, n, a2, a3, a4, a5, a6, a7, a8])
+    · exact w (q k).a1 (by linarith only [hc, hc1, n, a1, a3, a4, a5, a6, a7, a8])
+    · exact w (q k).b0 (by linarith only [hc, hc1, n, a1, a2, a4, a5, a6, a7, a8])
+    · exact w (q k).b1 (by linarith only [hc, hc1, n, a1, a2, a3, a5, a6, a7, a8])
+    · exact w (q k).s (by linarith only [hc, hc1, n, a1, a2, a3, a4, a6, a7, a8])
+    · exact w (q k).d (by linarith only [hc, hc1, n, a1, a2, a3, a4, a5, a7, a8])
+    · exact w (q k).o0 (by linarith only [hc, hc1, n, a1, a2, a3, a4, a5, a6, a8])
+    · exact w (q k).o1 (by linarith only [hc, hc1, n, a1, a2, a3, a4, a5, a6, a7])
   obtain ⟨P, φ, hφ, lP⟩ : ∃ P : Pt, ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (q ∘ φ) atTop (𝓝 P) := by
     obtain ⟨P, -, φ, hφ, lP⟩ := (isCompact_univ_pi fun _ : Fin 14 => isCompact_Icc).tendsto_subseq hbox
     exact ⟨P, φ, hφ, lP⟩
@@ -674,10 +677,10 @@ theorem arc_cap {x₀ z₀ : ℝ} (hx : 1 / 2 < x₀) (hx1 : x₀ < 1) (hz : 0 <
   have S : Shape P := by
     have ex : P.x = x₀ := by
       have := lim0 (F := fun p => p.x - x₀) (by fun_prop) 1 (fun k => by rw [one_mul]; exact hq3 k)
-      linarith
+      linarith only [this]
     have ez : P.z = z₀ := by
       have := lim0 (F := fun p => p.z - z₀) (by fun_prop) 1 (fun k => by rw [one_mul]; exact hq4 k)
-      linarith
+      linarith only [this]
     have et : 0 ≤ P.t := by
       have := ge_of_tendsto' ((lim Pt.continuous_t).add l0) (b := 0) fun k => by linarith [hq8 (φ k)]
       simpa using this

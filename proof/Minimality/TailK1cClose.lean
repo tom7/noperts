@@ -20,7 +20,7 @@ open Finset Matrix Minimality Minimality.TailK1Facts Minimality.H21 Minimality.R
   Minimality.TailWire Minimality.T24.TailCerts Minimality.TailFlipFacet Minimality.TailRowsC
   Minimality.MidAssembly
   Minimality.SeamRoute2 Minimality.MidG0SeamS Minimality.EdgeTieBridge Minimality.EdgeViewLink
-  Minimality.SeamGeView32 Minimality.EdgeTieBridge.SeamInst Minimality.RowC01234N
+  Minimality.EdgeTieBridge.SeamInst Minimality.RowC01234N
 
 /-! ### Part 1: frame identities at the view `v = x3 - x6` (P3 P4 P5 level) -/
 

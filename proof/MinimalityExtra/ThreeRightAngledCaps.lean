@@ -40,13 +40,13 @@ theorem algebra {a b s e x y P L : ℝ} (a0 : 0 < a) (b0 : 0 < b) (s0 : 0 < s) (
   have k4 : 0 ≤ (L - P) * (x ^ 2 * a) - y ^ 2 * b * P := by rw [hP]; linarith
   have k5 : 0 < P - b := by rw [hP]; linarith [mul_nonneg (sub_nonneg.2 y1) b0.le]
   have k6 := mul_nonneg k4 k5.le
-  have y2 : 0 ≤ y ^ 2 - 1 := by nlinarith
+  have y2 : 0 ≤ y ^ 2 - 1 := by nlinarith only [y1]
   have k7 : 0 < y ^ 2 * (L - b) - x ^ 2 * a := by
     have L0 : 0 < L := by rw [hL]; positivity
     have := mul_nonneg y2 L0.le
-    nlinarith
+    linarith only [e0, hL, this]
   have k8 := mul_pos (mul_pos P0 b0) k7
-  nlinarith
+  linarith only [h2, k6, k8]
 
 /-- `end_view` in terms of the scalar products of the vectors: `L₁`, `L₂`, `L₃` are the squares of the lengths, `g = ⟪B₁, B₂⟫`, `s = ⟪B₁, C⟫`, `s' = ⟪B₂, C'⟫` and `κ = ⟪C, C'⟫`. The height of
 `C'` at the view `r₀` is a multiple of `h`. -/
@@ -57,7 +57,7 @@ theorem end_scalar {L₁ L₂ L₃ g c P s s' κ a b x y M τ σ N : ℝ} (M0 : 
     y * b < x * a ∧ x * a * M - (x * a - y * b) * y < σ * (y * b * M + (x * a - y * b) * x) := by
   subst ha hb
   have y0 : 0 < y := by linarith
-  obtain rfl : g = s + x * a := by linarith
+  obtain rfl : g = s + x * a := by linarith only [f4, f2]
   obtain rfl : P = s + y * b := by linarith
   have w0 : 0 < x * a - y * b := by linarith
   have Yb := mul_pos y0 b0
@@ -72,11 +72,11 @@ theorem end_scalar {L₁ L₂ L₃ g c P s s' κ a b x y M τ σ N : ℝ} (M0 : 
         linear_combination this - f1 + f5 - x * (g1 - g4)
       exact sub_pos.1 (pos_of_mul_pos_right this M0.le)
     by_contra! k2
-    have k3 : (c - s) * (c - s) < (c - κ) * (c - κ) := by nlinarith
+    have k3 : (c - s) * (c - s) < (c - κ) * (c - κ) := by nlinarith only [c0, k1, k2]
     have k4 : (c - s) * (c - s) < c * (c - s) := by
       refine (k3.trans_le cs).trans_le (mul_le_mul_of_nonneg_left ?_ c0.le)
       linarith [mul_nonneg (sub_nonneg.2 y1) b0.le]
-    nlinarith
+    nlinarith only [c0, k2, k4]
   refine ⟨by linarith, ?_⟩
   by_contra! hn
   -- the coordinates of the view, in the box at `C'`
@@ -104,7 +104,7 @@ theorem end_scalar {L₁ L₂ L₃ g c P s s' κ a b x y M τ σ N : ℝ} (M0 : 
     have := mul_le_mul_of_nonneg_left h1 N0.le
     rw [e1] at this
     refine le_of_mul_le_mul_left (a := a * b) ?_ (mul_pos a0 b0)
-    linarith
+    linarith only [this]
   have i2 : y * (s + y * b) ≤ x * (L₁ - s - x * a) := by
     have L0 : 0 < L₁ := by linarith
     have k1 := mul_le_mul_of_nonneg_right i1 P0.le
@@ -115,12 +115,12 @@ theorem end_scalar {L₁ L₂ L₃ g c P s s' κ a b x y M τ σ N : ℝ} (M0 : 
     have L0 : 0 < L₁ := by linarith
     have B0 : 0 < x * a * b := by positivity
     have k1 : M * (a * b * (x ^ 2 * a + y ^ 2 * b)) ≤ x * a * b * q := by
-      rw [e4]; linarith [mul_nonneg (sub_nonneg.2 h1) (sub_pos.2 pq).le]
+      rw [e4]; linarith only [mul_nonneg (sub_nonneg.2 h1) (sub_pos.2 pq).le]
     have k2 := mul_le_mul_of_nonneg_right k1 (mul_pos P0 Q0).le
     have k3 : x * a * b * (M * h * L₁) ≤ x * a * b * (M * (x * a * b) * L₁) := by gcongr
     refine le_of_mul_le_mul_left (a := M * (a * b)) ?_ (by positivity)
     linear_combination k2 + k3 + x * a * b * e3
-  exact algebra a0 b0 hs (div_pos (pow_pos hs 2) c0) x0 y1 (by linarith) rfl hL i2 i3
+  exact algebra a0 b0 hs (div_pos (pow_pos hs 2) c0) x0 y1 (by linarith only [hg]) rfl hL i2 i3
 
 /-- The view `r₀`. The numbers `M`, `N` are positive because the caps are outside the tetrahedron. -/
 theorem end_view {B₁ B₂ B₃ C C' : ℝ³} {x y M τ σ N : ℝ} (M0 : 0 < M) (N0 : 0 < N) (e : M • C = -B₁ + x • B₂ + y • B₃) (e' : N • C' = -B₂ + τ • B₁ + σ • B₃)
@@ -308,15 +308,15 @@ theorem box_view (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hp : 
       have e2 := inner_of_scaled (m := x p - x 0) ep
       rw [p1, p3, real_inner_comm (x i - x 0) (x j - x 0)] at e1
       rw [real_inner_comm (x i - x 0), real_inner_comm (x j - x 0), real_inner_comm (x k - x 0), p1, p2] at e2
-      rw [hα]; linarith
+      rw [hα]; linarith only [e1, e2]
     have i2 : ⟪x i - x 0, x k - x 0⟫ - ⟪x i - x 0, x p - x 0⟫ = Y * β := by
       have e1 := inner_of_scaled (m := x k - x 0) ep
       have e2 := inner_of_scaled (m := x p - x 0) ep
       rw [p2, real_inner_comm (x j - x 0) (x k - x 0), p3, real_inner_comm (x i - x 0) (x k - x 0)] at e1
       rw [real_inner_comm (x i - x 0), real_inner_comm (x j - x 0), real_inner_comm (x k - x 0), p1, p2] at e2
-      rw [hβ]; linarith
+      rw [hβ]; linarith only [e1, e2]
     rw [U, i1, i2, ← s1]
-    linarith [mul_pos (sub_pos.2 s2) Xa]
+    linarith only [mul_pos (sub_pos.2 s2) Xa]
   obtain ⟨n1, h1⟩ := h1
   obtain ⟨n2, h2⟩ := h2
   obtain ⟨n3, h3⟩ := h3
@@ -348,7 +348,7 @@ theorem box_view (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hp : 
     have o1 := on h3 j k (by simp) (by simp)
     have o2 := off h3 p k (by simp only [mem_insert, mem_singleton]; grind) (by simp)
     rw [w] at o1 o2
-    rw [U, show ⟪n3, x j - x 0⟫ = ⟪n3, x k - x 0⟫ by linarith]
+    rw [U, show ⟪n3, x j - x 0⟫ = ⟪n3, x k - x 0⟫ by linarith only [o1]]
     linarith [mul_pos s6 (neg_pos.2 o2)]
   have S4 : ⟪n4, u⟫ < 0 := by
     have o1 := on h4 i r (by simp) (by simp)
@@ -369,8 +369,10 @@ theorem box_view (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hp : 
       refine neg_of_mul_neg_right (a := M) ?_ M0.le
       linear_combination k + mul_neg_of_pos_of_neg M0 Hj + o6 - o7 + (M - (1 - s) * Y) * (o5 - o8)
     have h2 : M * ⟪x r - x 0, u⟫ * ⟪n4, x r - x 0⟫ = M * ⟪n4, u⟫ * ⟪x r - x 0, x r - x 0⟫ := by
-      rw [show ⟪n4, x i - x 0⟫ = ⟪n4, x r - x 0⟫ by linarith, show ⟪n4, x j - x 0⟫ = ⟪n4, x r - x 0⟫ by linarith] at o4
-      rw [o6, UM n4, show ⟪n4, x i - x 0⟫ = ⟪n4, x r - x 0⟫ by linarith, show ⟪n4, x j - x 0⟫ = ⟪n4, x r - x 0⟫ by linarith]
+      rw [show ⟪n4, x i - x 0⟫ = ⟪n4, x r - x 0⟫ by linarith only [o1], show ⟪n4, x j - x 0⟫ = ⟪n4,
+        x r - x 0⟫ by linarith only [o2]] at o4
+      rw [o6, UM n4, show ⟪n4, x i - x 0⟫ = ⟪n4, x r - x 0⟫ by linarith only [o1], show ⟪n4, x j - x 0⟫ = ⟪n4,
+        x r - x 0⟫ by linarith only [o2]]
       linear_combination (M - (1 - s) * Y) * (⟪n4, x r - x 0⟫ * o5 - ⟪x r - x 0, x r - x 0⟫ * o4)
     have h3 := mul_neg_of_neg_of_pos (mul_neg_of_pos_of_neg M0 h1) o3
     rw [h2] at h3
@@ -409,7 +411,7 @@ theorem box_view (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hp : 
     · exact side h7 h6 v7 v6 p 0 (by simp only [mem_insert, mem_singleton]; grind)
   · rw [inner_sub_left] at vi vj vp
     fin_cases l
-    exacts [absurd rfl l2, Or.inl (sub_neg.1 vi), Or.inr (show ⟪x j, _⟫ < ⟪x p, _⟫ by linarith), absurd rfl l1]
+    exacts [absurd rfl l2, Or.inl (sub_neg.1 vi), Or.inr (show ⟪x j, _⟫ < ⟪x p, _⟫ by linarith only [vj, vp]), absurd rfl l1]
 
 end
 

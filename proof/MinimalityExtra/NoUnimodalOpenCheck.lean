@@ -151,22 +151,20 @@ theorem sign_contra {w1 w2 w3 w4 y1 y2 y3 y4 : ℝ} (hy1 : 0 < y1) (hy2 : 0 < y2
     (hy4 : 0 < y4) (hw : (0 < w1 ∧ 0 < w2 ∧ 0 < w3 ∧ 0 < w4) ∨ (w1 < 0 ∧ w2 < 0 ∧ w3 < 0 ∧ w4 < 0))
     (h0 : w1 * y1 + w2 * y2 + w3 * y3 + w4 * y4 = 0) : False := by
   rcases hw with ⟨a, b, c, d⟩ | ⟨a, b, c, d⟩
-  · nlinarith [mul_pos a hy1, mul_pos b hy2, mul_pos c hy3, mul_pos d hy4]
-  · nlinarith [mul_neg_of_neg_of_pos a hy1, mul_neg_of_neg_of_pos b hy2,
-      mul_neg_of_neg_of_pos c hy3, mul_neg_of_neg_of_pos d hy4]
+  · linarith only [h0, mul_pos a hy1, mul_pos b hy2, mul_pos c hy3, mul_pos d hy4]
+  · linarith only [h0, mul_neg_of_neg_of_pos a hy1, mul_neg_of_neg_of_pos b hy2, mul_neg_of_neg_of_pos c hy3, mul_neg_of_neg_of_pos d hy4]
 
 theorem sign_contra3 {w1 w2 w3 y1 y2 y3 : ℝ} (hy1 : 0 < y1) (hy2 : 0 < y2) (hy3 : 0 < y3)
     (hw : (0 < w1 ∧ 0 < w2 ∧ 0 < w3) ∨ (w1 < 0 ∧ w2 < 0 ∧ w3 < 0))
     (h0 : w1 * y1 + w2 * y2 + w3 * y3 = 0) : False := by
   rcases hw with ⟨a, b, c⟩ | ⟨a, b, c⟩
-  · nlinarith [mul_pos a hy1, mul_pos b hy2, mul_pos c hy3]
-  · nlinarith [mul_neg_of_neg_of_pos a hy1, mul_neg_of_neg_of_pos b hy2,
-      mul_neg_of_neg_of_pos c hy3]
+  · linarith only [h0, mul_pos a hy1, mul_pos b hy2, mul_pos c hy3]
+  · linarith only [h0, mul_neg_of_neg_of_pos a hy1, mul_neg_of_neg_of_pos b hy2, mul_neg_of_neg_of_pos c hy3]
 
 theorem sign_contra2 {w1 w2 y1 y2 : ℝ} (hy1 : 0 < y1) (hy2 : 0 < y2)
     (hw : (0 < w1 ∧ 0 < w2) ∨ (w1 < 0 ∧ w2 < 0)) (h0 : w1 * y1 + w2 * y2 = 0) : False := by
   rcases hw with ⟨a, b⟩ | ⟨a, b⟩
-  · nlinarith [mul_pos a hy1, mul_pos b hy2]
+  · linarith only [h0, mul_pos a hy1, mul_pos b hy2]
   · nlinarith [mul_neg_of_neg_of_pos a hy1, mul_neg_of_neg_of_pos b hy2]
 
 theorem certB_sound {P : ℕ → V ℝ} {u : V ℝ} {ps ds} (hpl : Planar P) (hS : PosSide P u ps)

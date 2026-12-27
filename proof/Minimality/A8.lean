@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Cell3
+public import Minimality.G11bN3Close
 public import Minimality.Cell2CrownA
 public import Minimality.Type24VVFree
 public import Minimality.E9Lex
@@ -39,7 +40,7 @@ public import Minimality.TailK2Wire
 public import Minimality.TailClassALits
 public import Minimality.TailTies
 public import Minimality.Type24Chamber
-public import Minimality.Type24ViewCell
+public import Minimality.Type24ViewGen
 public import Minimality.RCell24
 public import Minimality.ViewP
 

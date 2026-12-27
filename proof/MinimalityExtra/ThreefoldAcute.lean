@@ -34,7 +34,7 @@ theorem isLocallyRupert_capSolid {c e₀ e₁ e₂ : ℝ³} {x z : ℝ} (hdet : 
   obtain ⟨l, hl0, hlz⟩ : ∃ l, max 0 ((x + z - 1) / (2 * x - 1)) < l ∧ l < z / x := by
     refine exists_between (max_lt (div_pos hz0 hx0) ?_)
     rw [div_lt_div_iff₀ (by linarith) hx0]
-    nlinarith [mul_pos (sub_pos.mpr hzx) (sub_pos.mpr h2)]
+    linarith only [mul_pos (sub_pos.mpr hzx) (sub_pos.mpr h2)]
   have hl1 : 0 < l := (le_max_left _ _).trans_lt hl0
   have hl2 : x + z - 1 < l * (2 * x - 1) :=
     (div_lt_iff₀ (by linarith)).mp ((le_max_right _ _).trans_lt hl0)
@@ -96,6 +96,6 @@ theorem isLocallyRupert_cap {a : ℝ³} {s x z g : ℝ} {p : Fin 3 → ℝ³} (h
   have h4 : 0 < s ^ 6 * ((1 - g) ^ 2 * (1 + 2 * g)) := by
     have := sub_pos.2 hg1
     positivity
-  nlinarith
+  linarith only [h3, h4]
 
 end ThreefoldNear

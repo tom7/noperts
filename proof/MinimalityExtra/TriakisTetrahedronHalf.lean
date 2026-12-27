@@ -79,7 +79,7 @@ theorem balance_S {e00 e01 e02 e10 e11 e12 e20 e21 e22 s0 s1 s2 x y z h : ℝ} (
     rw [hl, hm, hW]; simp only [hV]
     linear_combination (16 * y + 24 * z) * a00 + (22 * x + 16 * z) * a11 + (42 * x + 8 * y) * a22 + (-16 * x - 22 * y - 34 * z) * a01 +
       (-24 * x - 6 * y - 42 * z) * a02 + (40 * x - 16 * y - 8 * z) * a12
-  nlinarith
+  linarith only [r1, r2, r3, r4, r5, g0, g2, g, id]
 
 /-- At the view `(5,3,1)` the motions with weakly inward vertices `1`, `2`, `5`, `3` are the multiples of one motion. -/
 theorem ray_S {b : Fin 3 → Fin 3 → ℝ} {t : Fin 3 → ℝ} (h : ∀ i j, b i j + b j i = 0) (ht : 5 * t 0 + 3 * t 1 + t 2 = 0)
@@ -288,16 +288,16 @@ theorem altitude {nA gA gL gc nc : ℝ} (h1 : gA + gL / 2 < nA) (h1' : gA - gL /
     (hn : gA ^ 2 / 6 + gL ^ 2 / 8 + 4 * gc ^ 2 / 3 = nA ^ 2 / 6 + 4 * nc ^ 2 / 3) (s1 : gL < nA / 4) (s2 : -(nA / 4) < gL) (s3 : gc < nA / 16)
     (s4 : nA / 2 < gA) : False := by
   obtain ⟨d, hd⟩ : ∃ d, d = nA - gA := ⟨_, rfl⟩
-  have d0 : 0 < d := by rw [hd]; linarith
-  have n0 : 0 < nA := by linarith
+  have d0 : 0 < d := by rw [hd]; linarith only [h1, h1']
+  have n0 : 0 < nA := by linarith only [h1, h1', s4]
   have k1 : gL ^ 2 ≤ d * nA / 2 := by
     rcases le_total 0 gL with h | h <;> nlinarith
   have k2 : d * (nA + gA) = 3 / 4 * gL ^ 2 + 8 * (gc ^ 2 - nc ^ 2) := by rw [hd]; linear_combination (-6) * hn
   have k3 : 0 < d * nA := mul_pos d0 n0
-  have k4 : d * nA < 8 * (gc ^ 2 - nc ^ 2) := by nlinarith
+  have k4 : d * nA < 8 * (gc ^ 2 - nc ^ 2) := by nlinarith only [h1, h1', hn, s1, s2, s4, hd, k2]
   rcases le_total gc 0 with h | h
-  · nlinarith
-  · nlinarith [mul_nonneg h (show 0 ≤ d - gc by linarith)]
+  · nlinarith only [h1, h1', hg, d0, k2, k4, h]
+  · nlinarith only [h1, h1', h2, hn, s3, hd, k2, k4, mul_nonneg h (show 0 ≤ d - gc by linarith only [h2, hd])]
 
 /-- The top `q` of a pyramid does not move over its side `a b` of the triangle, although it need not be extreme. `P` is the opposite vertex. -/
 theorem top_row (M : LimitMotion (solid (1 / 2)) !₂[1, 1, 1]) {a b P q : Fin 8} {L A c : ℝ³} (hL : solid (1 / 2) b = solid (1 / 2) a + L)
@@ -369,20 +369,20 @@ theorem top_row (M : LimitMotion (solid (1 / 2)) !₂[1, 1, 1]) {a b P q : Fin 8
   have Hg : ∀ᶠ k in atTop, 0 < ⟪cross L (M.u k), (M.E k).toEuclideanLin c⟫ := by
     have l1 := (M.tendsto_vel (M.tendsto_cross L) c).sub (M.tendsto_vel (M.tendsto_cross L) 0)
     refine (l1.eventually (lt_mem_nhds (a := 0) ?_)).mono fun k h => ?_
-    · rw [lin, lin, map_zero, inner_zero_right]; linarith
-    · rw [lin, lin, map_zero, inner_zero_right] at h; linarith
+    · rw [lin, lin, map_zero, inner_zero_right]; linarith only [hc']
+    · rw [lin, lin, map_zero, inner_zero_right] at h; linarith only [h]
   have nA0 : 0 < ⟪cross L !₂[1, 1, 1], A⟫ := by
     have h1 := hP a hPa.symm
     rw [hA, inner_sub_right, inner_add_right, real_inner_smul_right, nL] at h1
-    linarith
+    linarith only [h1]
   have lA : Tendsto (fun k => ⟪cross L (M.u k), A⟫) atTop (𝓝 ⟪cross L !₂[1, 1, 1], A⟫) := (M.tendsto_cross L).inner tendsto_const_nhds
   have lc : Tendsto (fun k => ⟪cross L (M.u k), c⟫) atTop (𝓝 0) := by
     have := (M.tendsto_cross L).inner (𝕜 := ℝ) (tendsto_const_nhds (x := c))
     rwa [hc] at this
-  have S1 := (small L).eventually_lt (lA.div_const 4) (by linarith)
-  have S2 := (lA.div_const 4).neg.eventually_lt (small L) (by linarith)
-  have S3 := (lc.add (small c)).eventually_lt (lA.div_const 16) (by linarith)
-  have S4 := (lA.div_const 2).eventually_lt (lA.add (small A)) (by linarith)
+  have S1 := (small L).eventually_lt (lA.div_const 4) (by linarith only [nA0])
+  have S2 := (lA.div_const 4).neg.eventually_lt (small L) (by linarith only [nA0])
+  have S3 := (lc.add (small c)).eventually_lt (lA.div_const 16) (by linarith only [nA0])
+  have S4 := (lA.div_const 2).eventually_lt (lA.add (small A)) (by linarith only [nA0])
   obtain ⟨k, k1, k2, k3, k4, k5, k6, k7, k8⟩ := (Hs.and (HP.and (Hc.and (Hg.and (S1.and (S2.and (S3.and S4))))))).exists
   have hη := M.hη k
   have top : ∀ j, ⟪cross L (M.u k), solid (1 / 2) j⟫ ≤ ⟪cross L (M.u k), solid (1 / 2) a⟫ := by
@@ -392,7 +392,7 @@ theorem top_row (M : LimitMotion (solid (1 / 2)) !₂[1, 1, 1]) {a b P q : Fin 8
     by_cases jb : j = b
     · rw [jb, vb]
     by_cases jq : j = q
-    · rw [jq, vq]; linarith
+    · rw [jq, vq]; linarith only [k3]
     · exact (k1 j ja jb jq).le
   have row := M.row k (LimitMotion.inner_cross_self L _) top ⟨P, k1 P hPa hPb hPq⟩
   have ra := row a
@@ -426,8 +426,9 @@ theorem top_row (M : LimitMotion (solid (1 / 2)) !₂[1, 1, 1]) {a b P q : Fin 8
       ⟪cross L (M.u k), cross L (M.u k)⟫ := by
     rw [inner_transpose, ← MinimalityExtra.tel_mul, hG]; simp
   rw [hn, hn (cross L (M.u k)), gx, gx, gx, nL, zero_add] at gg
-  exact altitude (nA := ⟪cross L (M.u k), A⟫) (nc := ⟪cross L (M.u k), c⟫) (by linarith) (by linarith) (by linarith)
-    (by nlinarith [mul_pos hη k4]) (by rw [gg]; ring) k5 k6 k7 k8
+  exact altitude (nA := ⟪cross L (M.u k), A⟫) (nc := ⟪cross L (M.u k), c⟫) (by linarith only [rb, rP]) (by linarith only [ra, rP])
+    (by linarith only [rq, rP])
+    (by linarith only [mul_pos hη k4]) (by rw [gg]; ring) k5 k6 k7 k8
 
 /-- At the view `(1,1,1)` only the zero motion is weakly inward at the triangle and at the tops `5`, `6`, `7`. -/
 theorem ray_O {b : Fin 3 → Fin 3 → ℝ} {t : Fin 3 → ℝ} (h : ∀ i j, b i j + b j i = 0) (ht : t 0 + t 1 + t 2 = 0)
@@ -581,7 +582,7 @@ theorem rigidAt_at3_half {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤
     rcases le_total z' (3 * x') with g | g
     · -- M, Q, m
       refine cellMQN.rigidAt3 halfMQN_check hT ha (l := x' - z' / 3) (m := t) (n := z' / 3) (by linarith) t0 (by linarith) ?_ no no no ?_ hO
-      · rintro - ⟨rfl, g'⟩; exact hM ⟨by simp, by linarith⟩
+      · rintro - ⟨rfl, g'⟩; exact hM ⟨by simp, by linarith only [z0, g']⟩
       · ext k; fin_cases k <;> simp [at3, cellMQN, comb, vE, vQ, vO, vM, vm, PVec.ev, ev, ev_padd, ev_pmul] <;> ring
     · -- Q, m, O
       refine cellQNO.rigidAt3 halfQNO_check hT ha (l := t) (m := x') (n := z' - 3 * x') t0 x0 (by linarith) no no ?_ no ?_ hO
@@ -594,9 +595,9 @@ theorem rigidAt_at3_half {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤
     obtain ⟨Y, eY⟩ : ∃ Y, Y = y' - s * (95 / 27) := ⟨_, rfl⟩
     obtain ⟨Z, eZ⟩ : ∃ Z, Z = t - s * (10 / 27) := ⟨_, rfl⟩
     rw [← eX] at x1 h; rw [← eY] at y1 h; rw [← eZ] at t1 h
-    obtain rfl : x' = X + s * (5 / 3) := by linarith
-    obtain rfl : y' = Y + s * (95 / 27) := by linarith
-    obtain rfl : t = Z + s * (10 / 27) := by linarith
+    obtain rfl : x' = X + s * (5 / 3) := by linarith only [eX]
+    obtain rfl : y' = Y + s * (95 / 27) := by linarith only [eY]
+    obtain rfl : t = Z + s * (10 / 27) := by linarith only [eZ]
     by_cases hX : X = 0
     · -- E, R, Q
       subst hX
@@ -613,13 +614,15 @@ theorem rigidAt_at3_half {x y z : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (hz : 0 ≤
     · subst h
       rcases le_or_gt X Y with g | g
       · -- E, S, R
-        refine halfESR.rigidAt3 halfESR_check hT ha (l := Y - X) (m := X / 5) (n := s) (by linarith) (by linarith) s0 ?_ ?_ no no ?_ hO
-        · rintro - ⟨g1, rfl⟩; exact hX (by linarith)
-        · rintro - ⟨g1, rfl⟩; exact hS ⟨by linarith, by simp⟩
+        refine halfESR.rigidAt3 halfESR_check hT ha (l := Y - X) (m := X / 5) (n := s) (by linarith only [g])
+          (by linarith only [x1]) s0 ?_ ?_ no no ?_ hO
+        · rintro - ⟨g1, rfl⟩; exact hX (by linarith only [x1, g1])
+        · rintro - ⟨g1, rfl⟩; exact hS ⟨by linarith only [g, g1], by simp⟩
         · ext k; fin_cases k <;> simp [at3, halfESR, cellESR, comb, vE, vO, vM, vR, vS, PVec.ev, ev, ev_padd, ev_pmul] <;> ring
       · -- M, S, R
-        refine halfMSR.rigidAt3 halfMSR_check hT ha (l := X - Y) (m := Y / 5) (n := s) (by linarith) (by linarith) s0 ?_ no no (fun _ => by linarith) ?_ hO
-        · rintro - ⟨g1, rfl⟩; exact hM ⟨by linarith, by simp⟩
+        refine halfMSR.rigidAt3 halfMSR_check hT ha (l := X - Y) (m := Y / 5) (n := s) (by linarith only [g])
+          (by linarith only [y1]) s0 ?_ no no (fun _ => by linarith only [g]) ?_ hO
+        · rintro - ⟨g1, rfl⟩; exact hM ⟨by linarith only [y1, g1], by simp⟩
         · ext k; fin_cases k <;> simp [at3, halfMSR, cellMSR, comb, vE, vO, vM, vR, vS, PVec.ev, ev, ev_padd, ev_pmul] <;> ring
 
 /-- **For `a = 1/2` the solid is not locally Rupert.** -/
@@ -638,9 +641,9 @@ theorem not_isLocallyRupert_half : ¬ IsLocallyRupert (univ.image (solid (1 / 2)
   have e : !₂[x, y, z] = at3 (1 / 2) (y - z) (x - y) (z - (x - y) / 2) := by
     ext k; fin_cases k <;> simp [at3] <;> ring
   rw [e]
-  refine Or.inl (rigidAt_at3_half (by linarith) (by linarith) (by linarith) ?_ ?_ ?_)
-  · rintro ⟨g1, g2⟩; exact hM ⟨by linarith, by linarith⟩
-  · rintro ⟨g1, g2⟩; exact hO ⟨by linarith, by linarith⟩
+  refine Or.inl (rigidAt_at3_half (by linarith only [hy]) (by linarith) (by linarith) ?_ ?_ ?_)
+  · rintro ⟨g1, g2⟩; exact hM ⟨by linarith only [hx, g1], by linarith only [hz, g1, g2]⟩
+  · rintro ⟨g1, g2⟩; exact hO ⟨by linarith only [hx, g2], by linarith only [hy, g1]⟩
   · rintro ⟨g1, g2⟩; exact hS ⟨by linarith, by linarith⟩
 
 end TriakisTetrahedron

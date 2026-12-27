@@ -58,7 +58,7 @@ theorem segMeet_of_sides {p q r s u : ℝ³}
   have hΔ0 : Δ ≠ 0 := by
     rw [hΔD]; intro h0
     have : Ds = Dr := by linarith
-    rw [this] at hD; nlinarith [mul_self_nonneg Dr]
+    rw [this] at hD; linarith only [hD, mul_self_nonneg Dr]
   set t := -Dr / Δ with ht
   set l := Ep / Δ with hl
   have htΔ : t * Δ = -Dr := by rw [ht]; field_simp
@@ -81,10 +81,10 @@ theorem segMeet_of_sides {p q r s u : ℝ³}
   have hbounds : ∀ {x y : ℝ}, x * y < 0 → 0 ≤ x / (x - y) ∧ x / (x - y) ≤ 1 := by
     intro x y hxy
     rcases lt_or_gt_of_ne (show x ≠ 0 by rintro rfl; simp at hxy) with hx | hx
-    · have hy : 0 < y := by nlinarith
+    · have hy : 0 < y := by nlinarith only [hxy, hx]
       exact ⟨div_nonneg_of_nonpos hx.le (by linarith), (div_le_one_of_neg (by linarith)).mpr
         (by linarith)⟩
-    · have hy : y < 0 := by nlinarith
+    · have hy : y < 0 := by nlinarith only [hxy, hx]
       exact ⟨div_nonneg hx.le (by linarith), (div_le_one (by linarith)).mpr (by linarith)⟩
   have ht' : t = Dr / (Dr - Ds) := by
     rw [ht, hΔD, show Ds - Dr = -(Dr - Ds) by ring]; field_simp

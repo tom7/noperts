@@ -145,7 +145,7 @@ theorem eventually_tiltCert_middle {V : Finset ℝ³} {u₀ v ω τ a b r : ℝ�
       filter_upwards [self_mem_nhdsWithin] with ε hε
       rw [hm, det3_middle_corner, det3_add_smul, hu, zero_add]
       have : ε * (δ * det3 (b - a) u₀ v) < 0 := mul_neg_of_pos_of_neg hε he
-      nlinarith
+      linarith only [this]
     have e1 := eventually_det3_pos v (show 0 < det3 (b - m) (cross ω m + τ) u₀ by
       rw [hm, det3_middle_b_vel]; exact mul_pos (by linarith) hvel)
     have e2 := eventually_det3_pos v (show 0 < det3 (m - a) (cross ω m + τ) u₀ by
@@ -181,7 +181,7 @@ theorem exists_tilt_chords {ι : Type*} (I : Finset ι) (u₀ ω τ : ℝ³) (a 
       have hsw : δ i * det3 (b i - a i) g u₀ = -A := by
         simp only [A]; rw [det3_swap23 (b i - a i) u₀ g]; ring
       have := ha i hi; have := hb i hi; have := hs0 i hi; have := hs1 i hi
-      nlinarith [mul_pos (show 0 < 1 - s i by linarith) (ha i hi), mul_pos (hs0 i hi) (hb i hi)]
+      linarith only [hA, hsw, mul_pos (show 0 < 1 - s i by linarith) (ha i hi), mul_pos (hs0 i hi) (hb i hi)]
     have hlin : ∀ η : ℝ, δ i * det3 (b i - a i) u₀ (g + η • v') = A + η * B := by
       intro η; simp only [A, B, det3_add_smul]; ring
     rcases lt_trichotomy A 0 with hA | hA | hA

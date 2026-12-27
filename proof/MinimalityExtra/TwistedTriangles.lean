@@ -75,21 +75,22 @@ theorem Coefficients.orientation (H : Coefficients R d₀ a₀ b₀ b₁ d₁ a�
   obtain ⟨R0, _, _, _, _, _, _, _, _, _, s0, s1, s2, c01, c02, c10, c12, c20, c21, _, _, _, _, _, _⟩ := H
   rcases le_total a₁ b₀ with h | h
   · exact add_pos_of_pos_of_nonneg (mul_pos (by linarith) (by linarith)) (mul_nonneg (by linarith) (by linarith))
-  · have e : 0 < (b₁ - d₀) * (b₀ - d₂) + (a₁ - b₀) * (a₂ - d₀) := add_pos_of_pos_of_nonneg (mul_pos (by linarith) (by linarith)) (mul_nonneg (by linarith) (by linarith))
-    obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith
-    obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith
-    obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith
+  · have e : 0 < (b₁ - d₀) * (b₀ - d₂) + (a₁ - b₀) * (a₂ - d₀) := add_pos_of_pos_of_nonneg (mul_pos (by linarith) (by linarith)) (mul_nonneg
+      (by linarith only [h]) (by linarith only [c02]))
+    obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith only [s0]
+    obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith only [s1]
+    obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith only [s2]
     linarith
 
 theorem lt_one_aux {x y d e p q : ℝ} (hd : 0 < d) (he : 0 < e) (hp : d < p) (hq : e < q) (h1 : (1 - x) * d < (1 - y) * p) (h2 : (1 - y) * e < (1 - x) * q) : x < 1 := by
   by_contra! h
   have hy : 1 - y < 0 := by
     by_contra! k
-    nlinarith [mul_nonneg k he.le, mul_nonneg (sub_nonneg.2 h) (he.trans hq).le]
+    linarith only [h2, mul_nonneg k he.le, mul_nonneg (sub_nonneg.2 h) (he.trans hq).le]
   have k1 := mul_lt_mul_of_pos_right h1 (he.trans hq)
   have k2 := mul_lt_mul_of_pos_right h2 hd
   have k3 : d * e < p * q := mul_lt_mul'' hp hq hd.le he.le
-  nlinarith [mul_pos (neg_pos.2 hy) (sub_pos.2 k3)]
+  linarith only [k1, k2, mul_pos (neg_pos.2 hy) (sub_pos.2 k3)]
 
 theorem Coefficients.b₀_lt (H : Coefficients R d₀ a₀ b₀ b₁ d₁ a₁ a₂ b₂ d₂) : b₀ < 1 := lt_one_aux H.pd₁ H.pd₀ H.c10 H.c01 H.g201 H.g210
 
@@ -98,19 +99,21 @@ theorem Coefficients.a₀_lt (H : Coefficients R d₀ a₀ b₀ b₁ d₁ a₁ a
 /-- Exchange the last two indices. -/
 theorem Coefficients.swap (H : Coefficients R d₀ a₀ b₀ b₁ d₁ a₁ a₂ b₂ d₂) : Coefficients R d₀ b₀ a₀ a₂ d₂ b₂ b₁ a₁ d₁ := by
   obtain ⟨R0, h1, h2, h3, h4, h5, h6, h7, h8, h9, s0, s1, s2, c01, c02, c10, c12, c20, c21, g1, g2, g3, g4, g5, g6⟩ := H
-  exact ⟨R0, h1, h3, h2, h7, h9, h8, h4, h6, h5, by linarith, by linarith, by linarith, c02, c01, c20, c21, c10, c12, g2, g1, g5, g6, g3, g4⟩
+  exact ⟨R0, h1, h3, h2, h7, h9, h8, h4, h6, h5, by linarith only [s0], by linarith, by linarith only [s1], c02, c01, c20, c21, c10, c12,
+    g2, g1, g5, g6, g3, g4⟩
 
 /-- In the direction of `a`, the third point of the small triangle is hidden behind the edge from the first one to `c`. -/
 theorem Coefficients.hidden (H : Coefficients R d₀ a₀ b₀ b₁ d₁ a₁ a₂ b₂ d₂) (hd : d₀ < R) : (1 - b₀) * b₂ < a₀ * (1 - d₂) := by
   have hE := H.orientation
   obtain ⟨R0, h1, h2, h3, h4, h5, h6, h7, h8, h9, s0, s1, s2, c01, c02, c10, c12, c20, c21, g1, g2, g3, g4, g5, g6⟩ := H
   have hX : 0 < (1 - a₁) * a₀ - (1 - b₀) * d₁ := by linarith
-  have hΔ : 0 < a₀ * b₁ - d₀ * d₁ := by nlinarith [mul_pos (sub_pos.2 c10) (sub_pos.2 c01), mul_pos h5 (sub_pos.2 c01), mul_pos h1 (sub_pos.2 c10)]
+  have hΔ : 0 < a₀ * b₁ - d₀ * d₁ := by
+    linarith only [mul_pos (sub_pos.2 c10) (sub_pos.2 c01), mul_pos h5 (sub_pos.2 c01), mul_pos h1 (sub_pos.2 c10)]
   have key : (d₀ * ((1 - a₁) * a₀ - (1 - b₀) * d₁) + (R - d₀) * (a₀ * b₁ - d₀ * d₁)) * (a₀ * (1 - d₂) - (1 - b₀) * b₂) =
       a₀ * (((1 - a₁) * a₀ - (1 - b₀) * d₁) * R * (a₂ - d₀) + (R - d₀) * (R * ((a₀ - d₁) * (a₁ - d₂) + (b₀ - a₁) * (b₂ - d₁)))) := by
     obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith
-    obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith
-    obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith
+    obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith only [s1]
+    obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith only [s2]
     ring
   have p1 : 0 < d₀ * ((1 - a₁) * a₀ - (1 - b₀) * d₁) + (R - d₀) * (a₀ * b₁ - d₀ * d₁) := add_pos (mul_pos h1 hX) (mul_pos (sub_pos.2 hd) hΔ)
   have p2 := mul_pos h2 (add_pos (mul_pos (mul_pos hX R0) (sub_pos.2 c02)) (mul_pos (sub_pos.2 hd) (mul_pos R0 hE)))
@@ -211,10 +214,10 @@ theorem acute_aux (hD : 0 < Minimality.det3 a b c) (H : Coefficients R d₀ a₀
     have k3 := mul_pos pa hP
     have k5 : 0 < ⟪a, c⟫ := by
       by_contra! h
-      nlinarith [mul_nonneg (neg_nonneg.2 h) (sub_nonneg.2 hb1.le)]
+      linarith only [pd, k2, k3, mul_nonneg (neg_nonneg.2 h) (sub_nonneg.2 hb1.le)]
     rcases le_total ⟪a, b⟫ ⟪a, c⟫ with k | k
-    · nlinarith [mul_nonneg pb.le (sub_nonneg.2 k), mul_pos (sub_pos.2 hs) hP]
-    · nlinarith [mul_nonneg pa.le (sub_nonneg.2 k), mul_pos (sub_pos.2 hs) k5]
+    · linarith only [pd, k1, mul_nonneg pb.le (sub_nonneg.2 k), mul_pos (sub_pos.2 hs) hP]
+    · linarith only [pd, k2, mul_nonneg pa.le (sub_nonneg.2 k), mul_pos (sub_pos.2 hs) k5]
   have ic := fun x₀ y₀ z₀ x₁ y₁ z₁ => inner_coord a b c ((1 : ℝ) • a + (0 : ℝ) • b + (0 : ℝ) • c) x₀ y₀ z₀ x₁ y₁ z₁
   simp only [i1, i2, i3] at ic
   rcases hcases with h | h
@@ -271,9 +274,9 @@ theorem chord_outline (hD : 0 < Minimality.det3 a b c) (H : Coefficients R d₀ 
   have hu : m • a + (-l) • b + (l - m) • c ≠ 0 := by
     have := ne_of_coord hD (x₀ := 0) (y₀ := 0) (z₀ := 0) (x₁ := m) (y₁ := -l) (z₁ := l - m) (.inl (by linarith))
     simpa only [zero_smul, add_zero] using this
-  obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith
-  obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith
-  obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith
+  obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith only [s0]
+  obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith only [s1]
+  obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith only [s2]
   have q := sub_nonneg.2 hl
   have k3 := k1.trans_le k2
   have q1 := mul_pos R0 hm
@@ -359,7 +362,7 @@ theorem chord_aux (hD : 0 < Minimality.det3 a b c) (H : Coefficients R d₀ a₀
         ⟪((0 : ℝ) • a + (0 : ℝ) • b + (1 : ℝ) • c) - (d₀ • a + a₀ • b + b₀ • c), (0 : ℝ) • a + (0 : ℝ) • b + (1 : ℝ) • c⟫
         ⟪((0 : ℝ) • a + (0 : ℝ) • b + (1 : ℝ) • c) - (d₀ • a + a₀ • b + b₀ • c), v₂⟫ := fun v₂ => by
     rcases pk with h | h
-    · exact .inr (L0 (lt_of_lt_of_eq (by linarith) (ic _ _ _ _ _ _).symm))
+    · exact .inr (L0 (lt_of_lt_of_eq (by linarith only [h]) (ic _ _ _ _ _ _).symm))
     · exact .inl (L0 (lt_of_lt_of_eq (by linarith) (ic _ _ _ _ _ _).symm))
   rcases lex_total (ne_of_coord hD (x₀ := 1) (y₀ := 0) (z₀ := 0) (x₁ := a₂) (y₁ := b₂) (z₁ := d₂) (.inr (.inl (by linarith [H.pb₂])))) (m • a + (-l) • b + (l - m) • c)
       ((0 : ℝ) • a + (0 : ℝ) • b + (1 : ℝ) • c) with k | k
@@ -418,40 +421,40 @@ theorem pentagon_aux (hD : Minimality.det3 a b c < 0) (H : Coefficients R d₀ a
     refine pos_of_mul_pos_right (a := b₂) ?_ h8.le
     have e1 := mul_pos h2 hR
     have e2 := mul_pos (neg_pos.2 hI) (sub_pos.2 T)
-    linarith
+    linarith only [e1, e2]
   have hlam : 0 < b₁ - d₀ := sub_pos.2 c01
   -- the order on the screen
   have y1 : 0 < l * (b₀ - d₂) - m * (a₂ - d₀) := by
     refine pos_of_mul_pos_right (a := b₁ - d₀) ?_ hlam.le
     have e1 := mul_le_mul_of_nonneg_right hml (sub_pos.2 c02).le
     have e2 := mul_pos hl hE
-    obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith
-    obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith
-    obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith
-    linarith
+    obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith only [s0]
+    obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith only [s1]
+    obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith only [s2]
+    linarith only [e1, e2]
   have y2 : 0 < l * (1 - b₀) - m * d₀ := by
     refine pos_of_mul_pos_right (a := b₁ - d₀) ?_ hlam.le
     have e1 := mul_le_mul_of_nonneg_right hml h1.le
     have e2 := mul_pos hl (sub_pos.2 g6)
-    linarith
+    linarith only [e1, e2]
   have y3 : 0 < l * (a₁ - d₂) - m * (a₂ - b₁) := by
     rcases le_total a₂ b₁ with h | h
     · have e1 := mul_pos hl (sub_pos.2 c21)
       have e2 := mul_nonneg hm (sub_nonneg.2 h)
-      linarith
+      linarith only [e1, e2]
     · refine pos_of_mul_pos_right (a := b₁ - d₀) ?_ hlam.le
       have e1 := mul_le_mul_of_nonneg_right hml (sub_nonneg.2 h)
       have e2 := mul_pos hl hE
-      obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith
-      obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith
-      obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith
-      linarith
+      obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith only [s0]
+      obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith only [s1]
+      obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith only [s2]
+      linarith only [e1, e2]
   have hlm : 0 < l - m := by
     refine pos_of_mul_pos_right (a := b₁ - d₀) ?_ hlam.le
     have e2 := mul_pos hl (sub_pos.2 c10)
-    obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith
-    obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith
-    linarith
+    obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith only [s0]
+    obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith only [s1]
+    linarith only [e2, hml]
   have q1 := mul_pos R0 hl
   have q2 := mul_nonneg R0.le hm
   have q3 := mul_pos R0 y1
@@ -476,9 +479,9 @@ theorem pentagon_aux (hD : Minimality.det3 a b c < 0) (H : Coefficients R d₀ a
     (by simp [solid]) (by simp [solid]) (by simp [solid]) (by simp [solid]) (by simp [solid]) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
   iterate 5
     · intro x hx n1 n2
-      obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith
-      obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith
-      obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith
+      obtain rfl : b₀ = 1 + R - d₀ - a₀ := by linarith only [s0]
+      obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith only [s1]
+      obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith only [s2]
       simp only [solid, Finset.mem_insert, Finset.mem_singleton] at hx
       rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
       first
@@ -497,7 +500,7 @@ theorem pentagon_aux (hD : Minimality.det3 a b c < 0) (H : Coefficients R d₀ a
     rcases hbc.eq_or_lt with h | h
     · rw [h]; exact .inr ⟨by ring, .inr ⟨by ring, by linarith⟩⟩
     · exact L1 (by ring) (by linarith)
-  · rw [ht', ht']; linarith
+  · rw [ht', ht']; linarith only [hJ]
   · rw [ht', ht']; linarith
   · rw [ht', ht']; linarith
   · simpa only [zero_smul, one_smul, add_zero, zero_add, sub_zero] using hbc
@@ -531,7 +534,8 @@ theorem det_swap₁₂ (h : Minimality.det3 a b c ≠ 0) : Minimality.det3 a c b
 /-- Exchange the first two indices. -/
 theorem Coefficients.swap₀₁ (H : Coefficients R d₀ a₀ b₀ b₁ d₁ a₁ a₂ b₂ d₂) : Coefficients R d₁ b₁ a₁ a₀ d₀ b₀ b₂ a₂ d₂ := by
   obtain ⟨R0, h1, h2, h3, h4, h5, h6, h7, h8, h9, s0, s1, s2, c01, c02, c10, c12, c20, c21, g1, g2, g3, g4, g5, g6⟩ := H
-  exact ⟨R0, h5, h4, h6, h2, h1, h3, h8, h7, h9, by linarith, by linarith, by linarith, c10, c12, c01, c02, c21, c20, g3, g4, g1, g2, g6, g5⟩
+  exact ⟨R0, h5, h4, h6, h2, h1, h3, h8, h7, h9, by linarith, by linarith only [s0], by linarith, c10, c12, c01, c02, c21, c20, g3, g4, g1,
+    g2, g6, g5⟩
 
 /-- The smallest coefficients are not large. -/
 theorem small (hD : Minimality.det3 a b c ≠ 0) (H : Coefficients R d₀ a₀ b₀ b₁ d₁ a₁ a₂ b₂ d₂) (hN : ¬ IsLocallyRupert (solid a b c d₀ a₀ b₀ b₁ d₁ a₁ a₂ b₂ d₂)) :
@@ -558,7 +562,8 @@ theorem first_row (hD : Minimality.det3 a b c ≠ 0) (H : Coefficients R d₀ a�
   obtain ⟨k0, _, k2⟩ := small hD H hN
   obtain ⟨n1, _, _⟩ := inners_nonpos hD H hN
   obtain ⟨p1, p2, _⟩ := self_pos hD
-  have := chord_row (l := 1) (m := 1) hD H k0 k2 T one_pos le_rfl (by linarith [H.s₁, H.s₂, H.c21]) (by linarith [H.s₀, H.s₁]) (by linarith) (by linarith) hN
+  have := chord_row (l := 1) (m := 1) hD H k0 k2 T one_pos le_rfl (by linarith [H.s₁, H.s₂, H.c21]) (by linarith only [hab, H.s₀, H.s₁])
+    (by linarith) (by linarith) hN
   linarith
 
 /-- **The second inequality.** Look nearly along the side of the small triangle that belongs to `a` and `b`. -/
@@ -573,14 +578,14 @@ theorem second_row (hD : Minimality.det3 a b c ≠ 0) (H : Coefficients R d₀ a
   have s2 := H.s₂
   have hm : 0 < a₀ - d₁ := sub_pos.2 H.c10
   have hl : 0 < b₁ - d₀ := sub_pos.2 H.c01
-  have e : b₁ - d₀ - (a₀ - d₁) = b₀ - a₁ := by linarith
+  have e : b₁ - d₀ - (a₀ - d₁) = b₀ - a₁ := by linarith only [s0, s1]
   have ba := real_inner_comm a b
   by_contra! hM
   have hI : 0 < (a₀ - d₁) * ⟪b, b⟫ - (b₁ - d₀) * ⟪b, a⟫ + (b₀ - a₁) * ⟪b, c⟫ := by
     have y0 : 0 < ⟪c, c⟫ - ⟪b, c⟫ := by linarith
     have cs := real_inner_mul_inner_self_le b c
     refine pos_of_mul_pos_right (a := ⟪c, c⟫ - ⟪b, c⟫) ?_ y0.le
-    have x1 : (b₀ - a₁) * (⟪c, c⟫ - ⟪b, c⟫) < (b₁ - d₀) * -⟪b, c⟫ := by nlinarith [mul_nonneg hl.le (neg_nonneg.2 n2)]
+    have x1 : (b₀ - a₁) * (⟪c, c⟫ - ⟪b, c⟫) < (b₁ - d₀) * -⟪b, c⟫ := by linarith only [hM, mul_nonneg hl.le (neg_nonneg.2 n2)]
     have x2 := mul_le_mul_of_nonneg_right x1.le (neg_nonneg.2 n3)
     have x3 := mul_pos (sub_pos.2 x1) p2
     have x4 := mul_nonneg hl.le (sub_nonneg.2 cs)
@@ -599,7 +604,7 @@ theorem second_row (hD : Minimality.det3 a b c ≠ 0) (H : Coefficients R d₀ a
       obtain rfl : a₁ = 1 + R - b₁ - d₁ := by linarith
       obtain rfl : d₂ = 1 + R - a₂ - b₂ := by linarith
       linarith) (by linarith) (by rw [e]; exact hI) (by rw [e]; exact hJ) (by rwa [solid_swap₀₁])
-  rw [e, show a₀ - d₁ = b₁ - d₀ - (b₀ - a₁) by linarith] at this
+  rw [e, show a₀ - d₁ = b₁ - d₀ - (b₀ - a₁) by linarith only [s0, s1]] at this
   linarith
 
 theorem inner_sq_lt (hD : Minimality.det3 a b c ≠ 0) : ⟪b, c⟫ ^ 2 < ⟪b, b⟫ * ⟪c, c⟫ := by
@@ -616,12 +621,12 @@ theorem third_row (hD : Minimality.det3 a b c ≠ 0) (H : Coefficients R d₀ a�
   obtain ⟨m1, m2, m3⟩ := inners_nonpos hD H hN
   obtain ⟨p1, p2, p3⟩ := self_pos hD
   have cs := inner_sq_lt hD
-  have hl : 0 < ⟪c, c⟫ - ⟪b, c⟫ := by linarith
-  have hlm : 0 < ⟪c, c⟫ - ⟪b, c⟫ - (⟪a, c⟫ - ⟪b, c⟫) := by linarith
+  have hl : 0 < ⟪c, c⟫ - ⟪b, c⟫ := by linarith only [r1, m2, p3]
+  have hlm : 0 < ⟪c, c⟫ - ⟪b, c⟫ - (⟪a, c⟫ - ⟪b, c⟫) := by linarith only [m2, p3]
   have hI : -(⟪c, c⟫ - ⟪b, c⟫) * ⟪a, a⟫ + (⟪c, c⟫ - ⟪b, c⟫ - (⟪a, c⟫ - ⟪b, c⟫)) * ⟪a, b⟫ + (⟪a, c⟫ - ⟪b, c⟫) * ⟪a, c⟫ < 0 := by
-    linarith [mul_pos hl p1, mul_nonneg hlm.le (neg_nonneg.2 m1), mul_nonneg (sub_nonneg.2 r1) (neg_nonneg.2 m2)]
+    linarith only [mul_pos hl p1, mul_nonneg hlm.le (neg_nonneg.2 m1), mul_nonneg (sub_nonneg.2 r1) (neg_nonneg.2 m2)]
   have hJ : 0 < -(⟪c, c⟫ - ⟪b, c⟫) * ⟪a, b⟫ + (⟪c, c⟫ - ⟪b, c⟫ - (⟪a, c⟫ - ⟪b, c⟫)) * ⟪b, b⟫ + (⟪a, c⟫ - ⟪b, c⟫) * ⟪b, c⟫ := by
-    linarith [mul_nonneg hl.le (neg_nonneg.2 m1), mul_nonneg (neg_nonneg.2 m2) (show 0 ≤ ⟪b, b⟫ - ⟪b, c⟫ by linarith)]
+    linarith [mul_nonneg hl.le (neg_nonneg.2 m1), mul_nonneg (neg_nonneg.2 m2) (show 0 ≤ ⟪b, b⟫ - ⟪b, c⟫ by linarith only [r1, m2, p2])]
   have r3 := pentagon_row hD H hab T (sub_nonneg.2 r1) hl r2 m3 (by ring) hI hJ hN
   obtain ⟨I, eI⟩ : ∃ I, I = -(⟪c, c⟫ - ⟪b, c⟫) * ⟪a, a⟫ + (⟪c, c⟫ - ⟪b, c⟫ - (⟪a, c⟫ - ⟪b, c⟫)) * ⟪a, b⟫ + (⟪a, c⟫ - ⟪b, c⟫) * ⟪a, c⟫ := ⟨_, rfl⟩
   obtain ⟨J, eJ⟩ : ∃ J, J = -(⟪c, c⟫ - ⟪b, c⟫) * ⟪a, b⟫ + (⟪c, c⟫ - ⟪b, c⟫ - (⟪a, c⟫ - ⟪b, c⟫)) * ⟪b, b⟫ + (⟪a, c⟫ - ⟪b, c⟫) * ⟪b, c⟫ := ⟨_, rfl⟩
@@ -644,7 +649,8 @@ theorem third_row (hD : Minimality.det3 a b c ≠ 0) (H : Coefficients R d₀ a�
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, real_inner_comm a b, real_inner_comm a c, real_inner_comm b c]; ring
     rw [e₀, e₁, e₂] at q2
     rcases le_total 0 n₂ with h2 | h2
-    · rw [show n₀ * ⟪a, a⟫ + n₁ * ⟪a, b⟫ = 1 - n₂ * ⟪a, c⟫ by linarith, show n₀ * ⟪a, b⟫ + n₁ * ⟪b, b⟫ = 1 - n₂ * ⟪b, c⟫ by linarith] at q1
+    · rw [show n₀ * ⟪a, a⟫ + n₁ * ⟪a, b⟫ = 1 - n₂ * ⟪a, c⟫ by linarith only [e₀], show n₀ * ⟪a, b⟫ + n₁ * ⟪b, b⟫ = 1 - n₂ * ⟪b,
+        c⟫ by linarith only [e₁]] at q1
       linarith [mul_nonneg h2 (mul_nonneg (neg_nonneg.2 h0.le) (neg_nonneg.2 m2)), mul_nonneg h2 (mul_nonneg (neg_nonneg.2 h.le) (neg_nonneg.2 m3))]
     · linarith
   refine le_of_mul_le_mul_right ?_ (neg_pos.2 hI)
@@ -657,7 +663,7 @@ theorem weight_row (hD : Minimality.det3 a b c ≠ 0) (H : Coefficients R d₀ a
     (hN : ¬ IsLocallyRupert (solid a b c d₀ a₀ b₀ b₁ d₁ a₁ a₂ b₂ d₂)) : b₂ * (⟪b, b⟫ - ⟪a, b⟫) ≤ a₂ * (⟪a, a⟫ - ⟪a, b⟫) := by
   obtain ⟨m1, _, m3⟩ := inners_nonpos hD H hN
   obtain ⟨p1, p2, _⟩ := self_pos hD
-  have := pentagon_row (l := 1) (m := 0) hD H hab T le_rfl one_pos (by linarith) m3 (by linarith) (by linarith) (by linarith) hN
+  have := pentagon_row (l := 1) (m := 0) hD H hab T le_rfl one_pos (by linarith only [hab]) m3 (by linarith) (by linarith) (by linarith) hN
   linarith
 
 /-- **Three deviations of one sign.** If there is no locally Rupert passage, then the small triangle is not distorted. -/
@@ -827,18 +833,21 @@ theorem symmetric_of_matrix (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (hli
   have b2 := C.a₀_lt
   have b3 := C.swap₀₁.a₀_lt
   have hD := det_ne hli hij hjk hik
-  have hdet : MinimalityExtra.det3 (p i) (p j) (p k) ≠ 0 := fun h => hD (by simp only [Minimality.det3_expand]; simp only [MinimalityExtra.det3] at h; linarith)
+  have hdet : MinimalityExtra.det3 (p i) (p j) (p k) ≠ 0 :=
+    fun h => hD (by simp only [Minimality.det3_expand]; simp only [MinimalityExtra.det3] at h; linarith only [h])
   obtain ⟨R0, x0, x1, x2, x3, x4, x5, x6, x7, x8, s0, s1, s2, c01, c02, c10, c12, c20, c21, _, _, _, _, _, _⟩ := C
   rw [← solid_eq p q hij hjk hik] at hN
   have E : solid (p i) (p j) (p k) (q i i) (q i j) (q i k) (q j i) (q j j) (q j k) (q k i) (q k j) (q k k) = ParallelTriangles.solid (p i) (p j) (p k) (q j i) (q i j) (q i k) (q j i - q i i) := by
     rw [← ParallelTriangles.solid'_eq]
     simp only [solid, ParallelTriangles.solid']
-    rw [show q j i - (q j i - q i i) = q i i by ring, show q i j - (q j i - q i i) = q j j by linarith, show q i k - (q j i - q i i) = q k k by linarith, e0, e1, e2]
+    rw [show q j i - (q j i - q i i) = q i i by ring, show q i j - (q j i - q i i) = q j j by linarith only [h₀, e0, s0, s1],
+      show q i k - (q j i - q i i) = q k k by linarith only [h₁, h₂, e1, e2, s0, s2], e0, e1, e2]
   rw [E] at hN
   obtain ⟨⟨r1, r2⟩, r3⟩ := ParallelTriangles.symmetric_of_not_isRupert hdet (by linarith) (by linarith) (by linarith) (by linarith) b3 b2 b1 (by linarith) hN
   refine ⟨⟨q i j, q i i, fun l m => ?_⟩, r3⟩
   rcases cases_eq hij hjk hik l with rfl | rfl | rfl <;> rcases cases_eq hij hjk hik m with rfl | rfl | rfl <;>
-    simp only [hij, hjk, hik, hij.symm, hjk.symm, hik.symm, ite_true, ite_false] <;> linarith
+    simp only [hij, hjk, hik, hij.symm, hjk.symm, hik.symm, ite_true,
+      ite_false] <;> linarith only [r2, r1, h₀, e0, s0, s1, h₁, e1, h₂, e2, s2]
 
 end Matrix
 

@@ -24,7 +24,7 @@ open scoped RealInnerProductSpace Topology Matrix
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT
   Minimality.T24 Minimality.Frame Minimality.CoverOB1 Minimality.T24.ResidueRows
   Minimality.SeamRoute2 Minimality.MidG0SeamS Minimality.EdgeTieBridge Minimality.EdgeViewLink
-  Minimality.TailK2Facts Minimality.SeamGeView32 Minimality.EdgeTieBridge.SeamInst
+  Minimality.TailK2Facts Minimality.EdgeTieBridge.SeamInst
   Minimality.TailK1Facts Minimality.TailSplit Minimality.T24.TailCerts Minimality.T24.M4
 open Minimality.TailK2Close (Yf Gm Gm_symm Gm_pd Delta_ne60)
 

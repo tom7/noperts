@@ -100,8 +100,7 @@ private theorem isCyclicUnimodal_Q5a {z : ZMod 5 → ℝ} (hinj : Function.Injec
   rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
     rcases zmod5_cases j with rfl | rfl | rfl | rfl | rfl <;>
     simp only [a0, a1, a2, a3, a4, b0, b1, b2, b3, b4] at hi hj <;>
-    first | rfl | (exfalso; rcases h with h | h <;> linarith [hi.1, hi.2, hj.1, hj.2, h.1,
-      h.2.1, h.2.2.1, h.2.2.2])
+    first | rfl | (exfalso; rcases h with h | h <;> linarith only [hi.1, hi.2, hj.1, hj.2, h.1, h.2.1, h.2.2.1, h.2.2.2])
 
 private theorem isCyclicUnimodal_Q5b {z : ZMod 5 → ℝ} (hinj : Function.Injective z)
     (h : Q5b z ∨ Q5b fun i => -z i) : IsCyclicUnimodal z := by
@@ -113,7 +112,7 @@ private theorem isCyclicUnimodal_Q5b {z : ZMod 5 → ℝ} (hinj : Function.Injec
     rcases zmod5_cases j with rfl | rfl | rfl | rfl | rfl <;>
     simp only [a0, a1, a2, a3, a4, b0, b1, b2, b3, b4] at hi hj <;>
     first | rfl | (exfalso; rcases h with ⟨h1, h2, h3, h4 | h4⟩ | ⟨h1, h2, h3, h4 | h4⟩ <;>
-      linarith [hi.1, hi.2, hj.1, hj.2])
+      linarith only [h1, h3, h4, h2, hi.1, hi.2, hj.1, hj.2])
 
 private theorem isOpen_Q5a : IsOpen {z : ZMod 5 → ℝ | Q5a z ∨ Q5a fun i => -z i} := by
   have hlt : ∀ i j : ZMod 5, IsOpen {z : ZMod 5 → ℝ | z i < z j} := fun i j =>
@@ -136,7 +135,7 @@ private theorem isOpen_Q5b : IsOpen {z : ZMod 5 → ℝ | Q5b z ∨ Q5b fun i =>
 private theorem Q5a_scale {z : ZMod 5 → ℝ} {c : ℝ} (hc : 0 < c) (h : Q5a z ∨ Q5a fun i => -z i) :
     Q5a (fun i => c * z i) ∨ Q5a fun i => -(c * z i) := by
   simp only [Q5a] at h ⊢
-  have k : ∀ {x y : ℝ}, x < y → c * x < c * y := fun hxy => by nlinarith
+  have k : ∀ {x y : ℝ}, x < y → c * x < c * y := fun hxy => by nlinarith only [hc, hxy]
   have k' : ∀ {x y : ℝ}, -x < -y → -(c * x) < -(c * y) := fun hxy => by nlinarith
   rcases h with ⟨h1, h2, h3, h4⟩ | ⟨h1, h2, h3, h4⟩
   · exact Or.inl ⟨k h1, k h2, k h3, k h4⟩
@@ -182,8 +181,7 @@ private theorem t3_nws_iii {a b c c' a' b' : ℝ} (hcc : c < c') (hA : a < a' �
   simp only [NWS4, quad_0, quad_1, quad_2, quad_3, not_and_or, not_or, not_lt] at h1 h2 h3
   rcases h1 with h1 | h1 <;> rcases h2 with h2 | h2 <;> rcases h3 with h3 | h3 <;>
     rcases hA with hA | hA <;> rcases hB with hB | hB <;>
-    linarith [h1.1, h1.2.1, h1.2.2.1, h1.2.2.2, h2.1, h2.2.1, h2.2.2.1, h2.2.2.2,
-      h3.1, h3.2.1, h3.2.2.1, h3.2.2.2]
+    linarith only [hA, hcc, hB, h1.1, h1.2.2.2, h2.2.1, h2.2.2.1, h2.2.2.2, h3.2.1, h3.2.2.1]
 
 private theorem t3_nws_b1 {a b c c' a' b' : ℝ} (hcc : c < c') (hA : a < a' ∨ c' < a') (hbb : b < b') :
     NWS4 (quad a b' b c) ∨ NWS4 (quad a b' c' c) ∨ Q5a (quint a b b' c' a') := by
@@ -258,7 +256,7 @@ private theorem IsT3.exists_normalForm {A B C A' B' C' : ℝ³} (h : IsT3 A B C 
   have e1 := ev1 q₁
   rw [q₁A', q₁A, q₁C, q₁C'] at e1
   have hlB : lB = 0 := by
-    have : lB * q₁ B = 0 := by linarith
+    have : lB * q₁ B = 0 := by linarith only [e1]
     exact (mul_eq_zero.mp this).resolve_right q₁B.ne
   have e2 := ev2 q₂
   rw [q₂B', q₂B, q₂C, q₂C'] at e2
@@ -269,12 +267,12 @@ private theorem IsT3.exists_normalForm {A B C A' B' C' : ℝ³} (h : IsT3 A B C 
   rw [q₂B, q₂C, q₂C'] at e3
   have hα : 0 < lA := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hc q₂A.le]
+    linarith only [q₂A', e3, mul_nonneg_of_nonpos_of_nonpos hc q₂A.le]
   have e4 := ev2 q₁
   rw [q₁A, q₁C, q₁C'] at e4
   have hβ : 0 < mB := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hc q₁B.le]
+    linarith only [q₁B', e4, mul_nonneg_of_nonpos_of_nonpos hc q₁B.le]
   -- the triangle `ABC`
   obtain ⟨g, gA, gB, gC, hg⟩ := h.facet_ABC
   have gC' := hg C' (by simp) (Ne.symm hAC') (Ne.symm hBC') (Ne.symm hCC')
@@ -284,10 +282,10 @@ private theorem IsT3.exists_normalForm {A B C A' B' C' : ℝ³} (h : IsT3 A B C 
   rw [ev2, gA, gB, gC] at gB'
   have hα' : 0 < lC' := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hc gC'.le]
+    linarith only [gA', mul_nonneg_of_nonpos_of_nonpos hc gC'.le]
   have hβ' : 0 < mC' := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hc gC'.le]
+    linarith only [gB', mul_nonneg_of_nonpos_of_nonpos hc gC'.le]
   -- the bent quad `ABB'A'`
   obtain ⟨k, kA, kB, kB', hk⟩ := h.facet_ABB'
   have kC := hk C (by simp) (Ne.symm hAC) (Ne.symm hBC) hCB'
@@ -299,32 +297,32 @@ private theorem IsT3.exists_normalForm {A B C A' B' C' : ℝ³} (h : IsT3 A B C 
   have nC := hn C (by simp) (Ne.symm hAC) hCB' hCA'
   have nC' := hn C' (by simp) (Ne.symm hAC') (Ne.symm hB'C') (Ne.symm hA'C')
   rw [ev1, nA] at nA'
-  have hmC : mC = 1 - mB - mC' := by linarith
-  have hlC : lC = 1 - lA - lC' := by linarith
-  have hB0 : mC * k C + mC' * k C' = 0 := by linarith
+  have hmC : mC = 1 - mB - mC' := by linarith only [hs2, hmA]
+  have hlC : lC = 1 - lA - lC' := by linarith only [hs1, hlB]
+  have hB0 : mC * k C + mC' * k C' = 0 := by linarith only [kB']
   have hA0 : lC * k C + lC' * k C' < 0 := by linarith
-  have hN0 : lC * n C + lC' * n C' = 0 := by rw [hlB] at nA'; linarith
+  have hN0 : lC * n C + lC' * n C' = 0 := by rw [hlB] at nA'; linarith only [nA']
   have hbb : 1 < mB + mC' := by
     have h1 : mC' * k C' < 0 := mul_neg_of_pos_of_neg hβ' kC'
     have h2 : 0 < mC * k C := by linarith
     have h3 : mC < 0 := by
       by_contra hc; push Not at hc
-      linarith [mul_nonpos_of_nonneg_of_nonpos hc kC.le]
+      linarith only [kB', h1, mul_nonpos_of_nonneg_of_nonpos hc kC.le]
     linarith
   have haa : 1 < lA + lC' := by
     have h1 : lC' * n C' < 0 := mul_neg_of_pos_of_neg hα' nC'
     have h2 : 0 < lC * n C := by linarith
     have h3 : lC < 0 := by
       by_contra hc; push Not at hc
-      linarith [mul_nonpos_of_nonneg_of_nonpos hc nC.le]
+      linarith only [hN0, h1, mul_nonpos_of_nonneg_of_nonpos hc nC.le]
     linarith
   have hbent : lC' * (1 - mB) < mC' * (1 - lA) := by
     have h1 : mC' * (lC * k C + lC' * k C') < 0 := mul_neg_of_pos_of_neg hβ' hA0
     have h2 : k C * (mC' * lC - lC' * mC) < 0 := by linear_combination h1 - lC' * hB0
     have h3 : 0 < mC' * lC - lC' * mC := by
       by_contra hc; push Not at hc
-      linarith [mul_nonneg_of_nonpos_of_nonpos kC.le hc]
-    rw [hmC, hlC] at h3; linarith
+      linarith only [h2, mul_nonneg_of_nonpos_of_nonpos kC.le hc]
+    rw [hmC, hlC] at h3; linarith only [h3]
   refine ⟨lA, lC', mB, mC', hα, hα', hβ, hβ', haa, hbb, hbent, ?_, ?_⟩
   · rw [hA', hlB, hlC]; simp only [cmb]; module
   · rw [hB', hmA, hmC]; simp only [cmb]; module
@@ -446,7 +444,7 @@ private theorem hasInwardMotion_T3_ii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B 
     simp only [a0, a1, a2, tri_0, tri_1, tri_2, hP, add_cmb_sub, hu₀] <;>
     first
       | exact tiltSign_pos hD (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _)
-          (by simp only [detc]; clear * - hα hβ Q1 Q2 Q3 hbb Q4; linarith)
+          (by simp only [detc]; linarith only [hβ, Q1])
   · intro z hz hzx i
     have hx0 := hzx 0; have hx1 := hzx 1; have hx2 := hzx 2
     simp only [tri_0, tri_1, tri_2] at hx0 hx1 hx2
@@ -510,12 +508,12 @@ private theorem hasInwardMotion_T3_iii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B
   replace hbb := sub_pos.mpr hbb
   have hA : ⟪f₁, f₃⟫ < α * ⟪f₁, f₃⟫ + α' * ⟪f₃, f₃⟫ ∨ ⟪f₃, f₃⟫ < α * ⟪f₁, f₃⟫ + α' * ⟪f₃, f₃⟫ := by
     rcases le_or_gt ⟪f₁, f₃⟫ ⟪f₃, f₃⟫ with h | h
-    · left; nlinarith
-    · right; nlinarith
+    · left; nlinarith only [haa, hs0, h1α, h]
+    · right; nlinarith only [hα, haa, hs0, h]
   have hB : ⟪f₂, f₃⟫ < 0 ∨ ⟪f₂, f₃⟫ < β * ⟪f₂, f₃⟫ + β' * ⟪f₃, f₃⟫ := by
     rcases lt_or_ge ⟪f₂, f₃⟫ 0 with h | h
     · left; exact h
-    · right; nlinarith
+    · right; nlinarith only [hβ', hs0, h1β, h]
   rcases t3_nws_iii hs0 hA hB with h | h | h
   · -- LU = (A, B', C', C)
     have hQ : NWS4 fun i => ⟪quad (P 1 0 0) (P 0 β β') (P 0 0 1) (P 0 0 0) i, u₀⟫ := by
@@ -662,9 +660,9 @@ private theorem hasInwardMotion_T3_b1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B 
   have Q2 := mul_pos hα' hβ'
   have hA : ⟪f₁, f₃⟫ < α * ⟪f₁, f₃⟫ + α' * ⟪f₃, f₃⟫ ∨ ⟪f₃, f₃⟫ < α * ⟪f₁, f₃⟫ + α' * ⟪f₃, f₃⟫ := by
     rcases le_or_gt ⟪f₁, f₃⟫ ⟪f₃, f₃⟫ with h | h
-    · left; nlinarith
-    · right; nlinarith
-  have hbb : ⟪f₂, f₃⟫ < ⟪f₂, f₃⟫ + β' * ⟪f₃, f₃⟫ := by nlinarith
+    · left; nlinarith only [hs0, h1α, haa, h]
+    · right; nlinarith only [hα, hs0, haa, h]
+  have hbb : ⟪f₂, f₃⟫ < ⟪f₂, f₃⟫ + β' * ⟪f₃, f₃⟫ := by nlinarith only [hβ', hs0]
   rcases t3_nws_b1 hs0 hA hbb with h | h | h
   · -- LL = (A, B', B, C)
     have hQ : NWS4 fun i => ⟪quad (P 1 0 0) (P 0 1 β') (P 0 1 0) (P 0 0 0) i, u₀⟫ := by
@@ -812,11 +810,11 @@ private theorem hasInwardMotion_T3_a1 {A B C C' : ℝ³} (hΔ : det3 (A - C) (B 
   have R1 := mul_pos hβ hα'
   have R2 := mul_pos hβ hβ'
   have R3 := mul_pos hβ h1β
-  have haa : ⟪f₁, f₃⟫ < 1 * ⟪f₁, f₃⟫ + α' * ⟪f₃, f₃⟫ := by nlinarith
+  have haa : ⟪f₁, f₃⟫ < 1 * ⟪f₁, f₃⟫ + α' * ⟪f₃, f₃⟫ := by nlinarith only [hα', hs0]
   have hB : ⟪f₂, f₃⟫ < 0 ∨ ⟪f₂, f₃⟫ < β * ⟪f₂, f₃⟫ + β' * ⟪f₃, f₃⟫ := by
     rcases lt_or_ge ⟪f₂, f₃⟫ 0 with h | h
     · left; exact h
-    · right; nlinarith
+    · right; nlinarith only [hβ', hs0, h1β, h]
   rcases t3_nws_a1 hs0 haa hB with h | h | h
   · -- LU = (A, B', C', C)
     have hQ : NWS4 fun i => ⟪quad (P 1 0 0) (P 0 β β') (P 0 0 1) (P 0 0 0) i, u₀⟫ := by
@@ -939,11 +937,11 @@ theorem hasInwardMotion_T3 {A B C A' B' C' : ℝ³} (h : IsT3 A B C A' B' C') :
   · subst h1
     have h2 : 1 < β := by
       by_contra hc; push Not at hc
-      nlinarith [mul_nonneg hα'.le (sub_nonneg.mpr hc)]
+      linarith only [hbent, mul_nonneg hα'.le (sub_nonneg.mpr hc)]
     exact hasInwardMotion_T3_a1 hΔ hα' hβ hβ' h2 hbb
   · have h2 : 1 < β := by
       by_contra hc; push Not at hc
-      nlinarith [mul_nonneg hα'.le (sub_nonneg.mpr hc), mul_pos hβ' (sub_pos.mpr h1)]
+      linarith only [hbent, mul_nonneg hα'.le (sub_nonneg.mpr hc), mul_pos hβ' (sub_pos.mpr h1)]
     exact hasInwardMotion_T3_ii hΔ hα hβ h1 h2 haa hbb
 
 /-- `hasInwardMotion_T3`, as a passage. -/

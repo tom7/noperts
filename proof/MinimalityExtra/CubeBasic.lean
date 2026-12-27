@@ -543,8 +543,8 @@ theorem oneFace (C : Cube V v a b c) {i i' j j' : Fin 2} (hi : i ≠ i') (hj : j
     by_contra hne
     have hlt : p0 < 0 := lt_of_le_of_ne b0 hne
     rcases le_total 0 g02 with g | g
-    · nlinarith [mul_nonneg b1 g, mul_pos (neg_pos.2 hlt) a2, mul_nonneg (neg_nonneg.2 b2) a1.le]
-    · nlinarith [mul_nonneg b3 (neg_nonneg.2 g), mul_pos (neg_pos.2 hlt) a3, mul_nonneg (neg_nonneg.2 b2) a4.le]
+    · linarith only [e1, mul_nonneg b1 g, mul_pos (neg_pos.2 hlt) a2, mul_nonneg (neg_nonneg.2 b2) a1.le]
+    · linarith only [e2, mul_nonneg b3 (neg_nonneg.2 g), mul_pos (neg_pos.2 hlt) a3, mul_nonneg (neg_nonneg.2 b2) a4.le]
   have E1 := threeTerm (c k) (a i) (b j) (a i') w
   have E2 := threeTerm (c k) (a i') (b j') (a i) w
   rw [show det3 (c k) (a i') (a i) = -det3 (c k) (a i) (a i') by simp only [det3_expand]; ring] at E2

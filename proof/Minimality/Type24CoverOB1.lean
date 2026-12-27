@@ -3,7 +3,11 @@ module
 public import MathlibSubset
 public import Minimality.CornerFrame
 public import Minimality.PivotSpinOB1
-public import Minimality.Type24Cell
+public import Minimality.Type24HoleStatement
+public import Minimality.Type24BeltCell
+public import Minimality.SplitEdgePlane
+public import Minimality.Type24HoleAtlas
+public import Minimality.MonoCorner
 
 /-!
 # OB1 cover certificates: a per-shape closure statement

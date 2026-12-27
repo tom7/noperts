@@ -57,7 +57,8 @@ theorem hasTriangularShadow {a : ℝ} (h0 : -1 < a) (h1 : a < 1 / 2) : HasTriang
     · exact absurd rfl v3
     · refine key (a - 1 / 3) (1 / 3) (1 / 3) (1 / 3) 4 (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?_
       ext k; fin_cases k <;> simp [solid] <;> ring
-    · refine key (-(1 + a) / 3) ((1 - 2 * a) / 3) ((1 + a) / 3) ((1 + a) / 3) 5 (by linarith) (by linarith) (by linarith) (by ring) ?_
+    · refine key (-(1 + a) / 3) ((1 - 2 * a) / 3) ((1 + a) / 3) ((1 + a) / 3) 5 (by linarith only [h1]) (by linarith) (by linarith)
+        (by ring) ?_
       ext k; fin_cases k <;> simp [solid] <;> ring
     · refine key (-(1 + a) / 3) ((1 + a) / 3) ((1 - 2 * a) / 3) ((1 + a) / 3) 6 (by linarith) (by linarith) (by linarith) (by ring) ?_
       ext k; fin_cases k <;> simp [solid] <;> ring
@@ -227,25 +228,25 @@ theorem force_lt {k z s t : ℝ} (hk : 0 ≤ k) (hk' : 0 < 1 - k) (hz : 0 ≤ z)
 /-- At the views `(x, y, z)` with `0 ≤ z ≤ y ≤ x` and `2 a z < (1 - a) (x - y)` the forces at the four vertices of the tetrahedron are in balance. -/
 theorem rigidAt_axis {a x y z : ℝ} (ha : 1 / 2 ≤ a) (ha' : a < 1) (hz : 0 ≤ z) (hy : z ≤ y) (h : 2 * a * z < (1 - a) * (x - y)) :
     Robust.RigidAt (solid a) !₂[x, y, z] := by
-  have hb : 0 < 1 - a := by linarith
+  have hb : 0 < 1 - a := by linarith only [ha']
   have ht : 0 < x - y := by
     by_contra hc
-    nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ a) hz, mul_nonneg hb.le (by linarith : 0 ≤ y - x)]
+    linarith only [h, mul_nonneg (by linarith : (0 : ℝ) ≤ a) hz, mul_nonneg hb.le (by linarith only [hc] : 0 ≤ y - x)]
   obtain ⟨t, rfl⟩ : ∃ t, x = y + t := ⟨x - y, by ring⟩
   obtain ⟨s, rfl⟩ : ∃ s, y = z + s := ⟨y - z, by ring⟩
   obtain ⟨k, rfl⟩ : ∃ k, a = (1 + k) / 2 := ⟨2 * a - 1, by ring⟩
-  have hs : 0 ≤ s := by linarith
-  have hk : 0 ≤ k := by linarith
-  have hk' : 0 < 1 - k := by linarith
-  have ht' : 0 < t := by linarith
+  have hs : 0 ≤ s := by linarith only [hy]
+  have hk : 0 ≤ k := by linarith only [ha]
+  have hk' : 0 < 1 - k := by linarith only [ha']
+  have ht' : 0 < t := by linarith only [ht]
   refine rigidAt_of_forces {0, 1, 2, 3} (fun i => force ((1 + k) / 2) (z + s + t) (z + s) z (solid ((1 + k) / 2) i)) ?_ ?_ ?_ ?_ ?_
   · intro i _
     simp only [Robust.inner3]; simp [force, cross]; ring
-  · exact force_lt hk hk' hz hs ht' (by linarith)
+  · exact force_lt hk hk' hz hs ht' (by linarith only [h])
   · ext i; fin_cases i <;> simp [force, cross, solid] <;> ring
   · ext i; fin_cases i <;> simp [force, cross, solid] <;> ring
   · refine ⟨1, by simp, 2, by simp, 3, by simp, ?_, fun h => ?_⟩
-    · simp only [Robust.inner3]; simp [solid]; intro h; linarith
+    · simp only [Robust.inner3]; simp [solid]; intro h; linarith only [ht, h]
     · have := congrFun (congrArg (fun v : ℝ³ => v.ofLp) h) 0
       norm_num [cross, solid] at this
 
@@ -285,27 +286,27 @@ theorem edge61 {a k f : ℝ} (ha : 1 / 2 < a) (ha1 : a < 1) (h2 : k ^ 2 < f) (h3
   · fin_cases v
     · refine (ev_pos (c₀ := (-2) + (6) * a ^ 1) (c₁ := (2) + (-2) * k ^ 1 + (2) * a ^ 1 + (2) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · exact Eventually.of_forall fun _ _ h => absurd rfl h
     · refine (ev_pos (c₀ := (4) + (4) * a ^ 1) (c₁ := 0) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · refine (ev_pos (c₀ := (-2) + (6) * a ^ 1) (c₁ := (-2) + (2) * k ^ 1 + (-2) * a ^ 1 + (-2) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · refine (ev_pos (c₀ := (6) * a ^ 1 + (-2) * a ^ 2) (c₁ := (-2) * a ^ 1 + (2) * a ^ 1 * k ^ 1 + (-2) * a ^ 2 + (-2) * a ^ 2 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1, mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
     · refine (ev_pos (c₀ := (4) * a ^ 1 + (4) * a ^ 2) (c₁ := 0) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
       · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
     · exact Eventually.of_forall fun _ h _ => absurd rfl h
     · refine (ev_pos (c₀ := (6) * a ^ 1 + (-2) * a ^ 2) (c₁ := (2) * a ^ 1 + (-2) * a ^ 1 * k ^ 1 + (2) * a ^ 2 + (2) * a ^ 2 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1, mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
   · refine (ev_pos (c₀ := 0) (c₁ := (-2) * f ^ 1 + (4) * a ^ 1 + (2) * a ^ 1 * f ^ 1 + (-2) * a ^ 1 * k ^ 2 + (4) * a ^ 2 + (2) * a ^ 2 * k ^ 2) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h => h
     · simp [det3, cross, solid, tiltView, tiltRot]; ring
-    · exact Or.inr ⟨rfl, by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1), mul_pos (sub_pos.2 ha) (sub_pos.2 h3), mul_pos (sub_pos.2 ha1) (sub_pos.2 h3), sq_nonneg k]⟩
+    · exact Or.inr ⟨rfl, by linarith only [ha, ha1, mul_pos (sub_pos.2 ha1) (sub_pos.2 h3)]⟩
   · refine (ev_pos (c₀ := 0) (c₁ := (4) + (-2) * f ^ 1 + (2) * k ^ 2 + (4) * a ^ 1 + (2) * a ^ 1 * f ^ 1 + (-2) * a ^ 1 * k ^ 2) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h => h
     · simp [det3, cross, solid, tiltView, tiltRot]; ring
     · exact Or.inr ⟨rfl, by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1), mul_pos (sub_pos.2 ha) (sub_pos.2 h3), mul_pos (sub_pos.2 ha1) (sub_pos.2 h3), sq_nonneg k]⟩
@@ -315,60 +316,60 @@ theorem edge12 {a k f : ℝ} (ha : 1 / 2 < a) (ha1 : a < 1) (h2 : k ^ 2 < f) : �
   · fin_cases v
     · refine (ev_pos (c₀ := (8)) (c₁ := (4) * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · exact Eventually.of_forall fun _ h _ => absurd rfl h
     · exact Eventually.of_forall fun _ _ h => absurd rfl h
     · refine (ev_pos (c₀ := (8)) (c₁ := (-4) * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · refine (ev_pos (c₀ := (4) + (-4) * a ^ 1) (c₁ := (-4) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha1])
     · refine (ev_pos (c₀ := (4) + (4) * a ^ 1) (c₁ := 0) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · refine (ev_pos (c₀ := (4) + (4) * a ^ 1) (c₁ := 0) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · refine (ev_pos (c₀ := (4) + (-4) * a ^ 1) (c₁ := (4) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha1])
   · refine (ev_pos (c₀ := 0) (c₁ := (4) * f ^ 1 + (-4) * k ^ 2) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h => h
     · simp [det3, cross, solid, tiltView, tiltRot]; ring
-    · exact Or.inr ⟨rfl, by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1), sq_nonneg k]⟩
+    · exact Or.inr ⟨rfl, by linarith only [h2]⟩
   · refine (ev_pos (c₀ := 0) (c₁ := (4) * f ^ 1 + (-4) * k ^ 2) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h => h
     · simp [det3, cross, solid, tiltView, tiltRot]; ring
-    · exact Or.inr ⟨rfl, by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1), sq_nonneg k]⟩
+    · exact Or.inr ⟨rfl, by linarith only [h2]⟩
 
 theorem edge25 {a k f : ℝ} (ha : 1 / 2 < a) (ha1 : a < 1) (h2 : k ^ 2 < f) (h3 : a * k ^ 2 + f < 2 * (1 - a)) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Edge a k f 2 5 ε := by
   refine (eventually_all.2 fun v => ?_).and (Eventually.and ?_ ?_)
   · fin_cases v
     · refine (ev_pos (c₀ := (-2) + (6) * a ^ 1) (c₁ := (-2) + (-2) * k ^ 1 + (-2) * a ^ 1 + (2) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · refine (ev_pos (c₀ := (4) + (4) * a ^ 1) (c₁ := 0) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · exact Eventually.of_forall fun _ h _ => absurd rfl h
     · refine (ev_pos (c₀ := (-2) + (6) * a ^ 1) (c₁ := (2) + (2) * k ^ 1 + (2) * a ^ 1 + (-2) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · refine (ev_pos (c₀ := (6) * a ^ 1 + (-2) * a ^ 2) (c₁ := (2) * a ^ 1 + (2) * a ^ 1 * k ^ 1 + (2) * a ^ 2 + (-2) * a ^ 2 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1, mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
     · exact Eventually.of_forall fun _ _ h => absurd rfl h
     · refine (ev_pos (c₀ := (4) * a ^ 1 + (4) * a ^ 2) (c₁ := 0) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
       · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
     · refine (ev_pos (c₀ := (6) * a ^ 1 + (-2) * a ^ 2) (c₁ := (-2) * a ^ 1 + (-2) * a ^ 1 * k ^ 1 + (-2) * a ^ 2 + (2) * a ^ 2 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1, mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
   · refine (ev_pos (c₀ := 0) (c₁ := (4) + (-2) * f ^ 1 + (2) * k ^ 2 + (4) * a ^ 1 + (2) * a ^ 1 * f ^ 1 + (-2) * a ^ 1 * k ^ 2) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h => h
     · simp [det3, cross, solid, tiltView, tiltRot]; ring
     · exact Or.inr ⟨rfl, by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1), mul_pos (sub_pos.2 ha) (sub_pos.2 h3), mul_pos (sub_pos.2 ha1) (sub_pos.2 h3), sq_nonneg k]⟩
   · refine (ev_pos (c₀ := 0) (c₁ := (-2) * f ^ 1 + (4) * a ^ 1 + (2) * a ^ 1 * f ^ 1 + (-2) * a ^ 1 * k ^ 2 + (4) * a ^ 2 + (2) * a ^ 2 * k ^ 2) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h => h
     · simp [det3, cross, solid, tiltView, tiltRot]; ring
-    · exact Or.inr ⟨rfl, by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1), mul_pos (sub_pos.2 ha) (sub_pos.2 h3), mul_pos (sub_pos.2 ha1) (sub_pos.2 h3), sq_nonneg k]⟩
+    · exact Or.inr ⟨rfl, by linarith only [ha, ha1, mul_pos (sub_pos.2 ha1) (sub_pos.2 h3)]⟩
 
 theorem edge50 {a k f : ℝ} (ha : 1 / 2 < a) (ha1 : a < 1) (h1 : 1 - a < a * k) (h3 : a * k ^ 2 + f < 2 * (1 - a)) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Edge a k f 5 0 ε := by
   refine (eventually_all.2 fun v => ?_).and (Eventually.and ?_ ?_)
@@ -376,29 +377,29 @@ theorem edge50 {a k f : ℝ} (ha : 1 / 2 < a) (ha1 : a < 1) (h1 : 1 - a < a * k)
     · exact Eventually.of_forall fun _ _ h => absurd rfl h
     · refine (ev_pos (c₀ := (2) + (2) * a ^ 1) (c₁ := (-2) + (2) * k ^ 1 + (-2) * a ^ 1 + (2) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · refine (ev_pos (c₀ := (-2) + (6) * a ^ 1) (c₁ := (-2) + (-2) * k ^ 1 + (-2) * a ^ 1 + (2) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · refine (ev_pos (c₀ := 0) (c₁ := (4) + (-4) * a ^ 1 + (4) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inr ⟨rfl, by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1), mul_pos (sub_pos.2 ha) (sub_pos.2 h3), mul_pos (sub_pos.2 ha1) (sub_pos.2 h3), sq_nonneg k]⟩
+      · exact Or.inr ⟨rfl, by linarith only [ha1, h1]⟩
     · refine (ev_pos (c₀ := (2) * a ^ 1 + (2) * a ^ 2) (c₁ := (-2) * a ^ 1 + (2) * a ^ 1 * k ^ 1 + (-2) * a ^ 2 + (2) * a ^ 2 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by nlinarith only [ha, ha1])
     · exact Eventually.of_forall fun _ h _ => absurd rfl h
     · refine (ev_pos (c₀ := (4) * a ^ 1 + (-4) * a ^ 2) (c₁ := (4) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha1, mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
     · refine (ev_pos (c₀ := (2) * a ^ 1 + (2) * a ^ 2) (c₁ := (-6) * a ^ 1 + (2) * a ^ 1 * k ^ 1 + (2) * a ^ 2 + (-2) * a ^ 2 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by nlinarith only [ha, ha1])
   · refine (ev_pos (c₀ := 0) (c₁ := (4) * a ^ 1 + (-2) * a ^ 1 * f ^ 1 + (-4) * a ^ 2 + (-2) * a ^ 2 * k ^ 2) (c₂ := (2) * f ^ 1 + (4) * a ^ 1 * k ^ 1 + (2) * a ^ 1 * k ^ 2) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h => h
     · simp [det3, cross, solid, tiltView, tiltRot]; ring
-    · exact Or.inr ⟨rfl, by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1), mul_pos (sub_pos.2 ha) (sub_pos.2 h3), mul_pos (sub_pos.2 ha1) (sub_pos.2 h3), sq_nonneg k]⟩
+    · exact Or.inr ⟨rfl, by linarith only [h3, mul_pos (sub_pos.2 ha) (sub_pos.2 h3)]⟩
   · refine (ev_pos (c₀ := (-4) + (4) * a ^ 1 + (4) * a ^ 1 * k ^ 1) (c₁ := (-8) * k ^ 1 + (-2) * a ^ 1 * f ^ 1 + (-2) * a ^ 1 * k ^ 2) (c₂ := (2) * f ^ 1 + (2) * k ^ 2) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h => h
     · simp [det3, cross, solid, tiltView, tiltRot]; ring
-    · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+    · exact Or.inl (by linarith only [h1])
 
 theorem edge06 {a k f : ℝ} (ha : 1 / 2 < a) (ha1 : a < 1) (h1 : 1 - a < a * k) (h3 : a * k ^ 2 + f < 2 * (1 - a)) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Edge a k f 0 6 ε := by
   refine (eventually_all.2 fun v => ?_).and (Eventually.and ?_ ?_)
@@ -406,43 +407,43 @@ theorem edge06 {a k f : ℝ} (ha : 1 / 2 < a) (ha1 : a < 1) (h1 : 1 - a < a * k)
     · exact Eventually.of_forall fun _ h _ => absurd rfl h
     · refine (ev_pos (c₀ := (-2) + (6) * a ^ 1) (c₁ := (2) + (-2) * k ^ 1 + (2) * a ^ 1 + (2) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · refine (ev_pos (c₀ := (2) + (2) * a ^ 1) (c₁ := (2) + (2) * k ^ 1 + (2) * a ^ 1 + (2) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha, ha1])
     · refine (ev_pos (c₀ := 0) (c₁ := (-4) + (4) * a ^ 1 + (4) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inr ⟨rfl, by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1), mul_pos (sub_pos.2 ha) (sub_pos.2 h3), mul_pos (sub_pos.2 ha1) (sub_pos.2 h3), sq_nonneg k]⟩
+      · exact Or.inr ⟨rfl, by linarith only [h1]⟩
     · refine (ev_pos (c₀ := (2) * a ^ 1 + (2) * a ^ 2) (c₁ := (2) * a ^ 1 + (2) * a ^ 1 * k ^ 1 + (2) * a ^ 2 + (2) * a ^ 2 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by nlinarith only [ha, ha1])
     · refine (ev_pos (c₀ := (4) * a ^ 1 + (-4) * a ^ 2) (c₁ := (4) * a ^ 1 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by linarith only [ha1, mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
     · exact Eventually.of_forall fun _ _ h => absurd rfl h
     · refine (ev_pos (c₀ := (2) * a ^ 1 + (2) * a ^ 2) (c₁ := (6) * a ^ 1 + (2) * a ^ 1 * k ^ 1 + (-2) * a ^ 2 + (-2) * a ^ 2 * k ^ 1) (c₂ := 0) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h _ _ => h
       · simp [det3, solid, tiltView]; ring
-      · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+      · exact Or.inl (by nlinarith only [ha, ha1])
   · refine (ev_pos (c₀ := (4) + (-4) * a ^ 1 + (4) * a ^ 1 * k ^ 1) (c₁ := (8) * k ^ 1 + (-2) * a ^ 1 * f ^ 1 + (-2) * a ^ 1 * k ^ 2) (c₂ := (-2) * f ^ 1 + (-2) * k ^ 2) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h => h
     · simp [det3, cross, solid, tiltView, tiltRot]; ring
-    · exact Or.inl (by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1)])
+    · exact Or.inl (by linarith only [ha1, h1])
   · refine (ev_pos (c₀ := 0) (c₁ := (4) * a ^ 1 + (-2) * a ^ 1 * f ^ 1 + (-4) * a ^ 2 + (-2) * a ^ 2 * k ^ 2) (c₂ := (-2) * f ^ 1 + (4) * a ^ 1 * k ^ 1 + (-2) * a ^ 1 * k ^ 2) (c₃ := 0) (fun ε => ?_) ?_).mono fun _ h => h
     · simp [det3, cross, solid, tiltView, tiltRot]; ring
-    · exact Or.inr ⟨rfl, by nlinarith [mul_pos (sub_pos.2 ha) (sub_pos.2 ha1), mul_pos (sub_pos.2 ha) (sub_pos.2 h3), mul_pos (sub_pos.2 ha1) (sub_pos.2 h3), sq_nonneg k]⟩
+    · exact Or.inr ⟨rfl, by linarith only [h3, mul_pos (sub_pos.2 ha) (sub_pos.2 h3)]⟩
 /-- With high pyramids the solid is locally Rupert. -/
 theorem isLocallyRupert_of_gt {a : ℝ} (h0 : 0 < a) (h : 1 < 3 * a ^ 2) (h1 : a < 1) : IsLocallyRupert (univ.image (solid a)) := by
-  have ha : 1 / 2 < a := by nlinarith
+  have ha : 1 / 2 < a := by nlinarith only [h0, h, h1]
   -- the direction `k` of the tilt and the translation `f`
   obtain ⟨k, k1, k2⟩ : ∃ k, 1 - a < a * k ∧ (1 + a) * k ^ 2 < 2 * (1 - a) := by
     have c : Continuous fun k : ℝ => (1 + a) * k ^ 2 := by fun_prop
     have h2 : (1 + a) * ((1 - a) / a) ^ 2 < 2 * (1 - a) := by
       rw [div_pow, mul_div_assoc', div_lt_iff₀ (by positivity)]
-      nlinarith [mul_pos (sub_pos.2 h1) (sub_pos.2 h)]
+      linarith only [mul_pos (sub_pos.2 h1) (sub_pos.2 h)]
     have l := ((c.tendsto _).eventually (gt_mem_nhds h2)).filter_mono (nhdsWithin_le_nhds (s := Set.Ioi ((1 - a) / a)))
     obtain ⟨k, k2, k1⟩ := (l.and self_mem_nhdsWithin).exists
     refine ⟨k, ?_, k2⟩
     have := (div_lt_iff₀ h0).1 (Set.mem_Ioi.1 k1)
-    linarith
+    linarith only [this]
   obtain ⟨f, f1, f2⟩ := exists_between (show k ^ 2 < 2 * (1 - a) - a * k ^ 2 by linarith)
   have h3 : a * k ^ 2 + f < 2 * (1 - a) := by linarith
   obtain ⟨ε, e1, e2, e3, e4, e5⟩ := ((edge61 ha h1 f1 h3).and ((edge12 ha h1 f1).and ((edge25 ha h1 f1 h3).and
@@ -503,17 +504,17 @@ theorem still_of_row {v : Fin 8 → ℝ³} {A B C D E F : ℝ} (H : ∀ m0 m1 : 
   constructor <;> linarith
 
 theorem rigidAlong {a : ℝ} (h0 : 1 / 3 < a) (h : 3 * a ^ 2 < 1) : MirrorView.RigidAlong (turned a) := by
-  have h1 : a < 1 := by nlinarith
+  have h1 : a < 1 := by nlinarith only [h0, h]
   have w2 : √2 * √2 = 2 := Real.mul_self_sqrt (by norm_num)
   obtain ⟨w, hw⟩ : ∃ w, w = √2 := ⟨_, rfl⟩
   rw [← hw] at w2
   -- the forces
   obtain ⟨r, hr⟩ : ∃ r, r = (1 - a) / (2 * a) := ⟨_, rfl⟩
   have r0 : 2 * a * r = 1 - a := by rw [hr]; field_simp
-  have rp : 0 < r := by rw [hr]; exact div_pos (by linarith) (by linarith)
-  have r1 : r < 1 := by nlinarith
-  have q1 : a * r < (1 + a) * r ^ 2 := by nlinarith
-  have q2 : 2 * (1 - a) * r < 1 + a := by nlinarith
+  have rp : 0 < r := by rw [hr]; exact div_pos (by linarith only [h1]) (by linarith)
+  have r1 : r < 1 := by nlinarith only [h0, h1, r0]
+  have q1 : a * r < (1 + a) * r ^ 2 := by nlinarith only [h0, h, r0, rp]
+  have q2 : 2 * (1 - a) * r < 1 + a := by linarith only [r0, r1]
   obtain ⟨e, e1, e2⟩ : ∃ e, r < e ∧ a * e < (1 + a) * r ^ 2 ∧ 2 * (1 - a) * e < 1 + a := by
     have c1 : Continuous fun e : ℝ => a * e := by fun_prop
     have c2 : Continuous fun e : ℝ => 2 * (1 - a) * e := by fun_prop
@@ -526,13 +527,13 @@ theorem rigidAlong {a : ℝ} (h0 : 1 / 3 < a) (h : 3 * a ^ 2 < 1) : MirrorView.R
     obtain ⟨μ, h, he⟩ := ((l.filter_mono nhdsWithin_le_nhds).and (self_mem_nhdsWithin : ∀ᶠ e in 𝓝[<] r, e ∈ Set.Iio r)).exists
     exact ⟨μ, h.2, he, h.1⟩
   obtain ⟨g, hg⟩ : ∃ g, g = (1 + a) * μ ^ 2 - a * e := ⟨_, rfl⟩
-  have g0 : 0 < g := by rw [hg]; linarith
+  have g0 : 0 < g := by rw [hg]; linarith only [m2]
   have x1 : 1 - a < 2 * a * e := by rw [← r0]; exact mul_lt_mul_of_pos_left e1 (by linarith)
   have x2 : 2 * a * μ < 1 - a := by rw [← r0]; exact mul_lt_mul_of_pos_left m1 (by linarith)
   have x3 : 0 < a * g := mul_pos (by linarith) g0
   have x4 : 0 < a * μ := mul_pos (by linarith) m0
   have x5 : 0 < e := rp.trans e1
-  have x6 : a * g < g := by nlinarith
+  have x6 : a * g < g := by nlinarith only [h0, h, m2, hg, x3]
   have y1 : w * g * w = 2 * g := by linear_combination g * w2
   have y2 : w * g * (a * w) = 2 * (a * g) := by linear_combination a * g * w2
   have y3 : w * e * w = 2 * e := by linear_combination e * w2
@@ -587,7 +588,7 @@ theorem rigidAlong {a : ℝ} (h0 : 1 / 3 < a) (h : 3 * a ^ 2 < 1) : MirrorView.R
   have t2 : 0 ≤ A * (w * -μ) ^ 2 + (B + C) * (w * -μ) * 1 + D * 1 ^ 2 := by
     obtain ⟨k, k1, -, k2⟩ := H (w * -μ) 1
     exact k2 (top (-μ) (Or.inr rfl) k k1)
-  have t3 := mul_nonneg (by linarith : 0 ≤ 1 + a) (add_nonneg t1 t2)
+  have t3 := mul_nonneg (by linarith only [h0, x2, x4] : 0 ≤ 1 + a) (add_nonneg t1 t2)
   have sum : (w * g) * (E + A * turned a 2 0 + B * turned a 2 1) + (-1) * (F + C * turned a 2 0 + D * turned a 2 1)
       + ((-(w * g)) * (E + A * turned a 1 0 + B * turned a 1 1) + (-1) * (F + C * turned a 1 0 + D * turned a 1 1))
       + ((w * e) * (E + A * turned a 5 0 + B * turned a 5 1) + 1 * (F + C * turned a 5 0 + D * turned a 5 1))

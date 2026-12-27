@@ -180,11 +180,12 @@ theorem le_of_similar {w w' : ℝ} (hw : |w| ≤ 1 / 2000) (hw' : |w'| ≤ 1 / 2
   have h4 := mul_le_mul_of_nonneg_left (le_dist hw' (σ.injective.ne (by decide : (0 : Fin 19) ≠ 1))) (sq_nonneg (r : ℝ))
   rw [abs_le] at hw hw'
   have r0 : (0 : ℝ) ≤ r := r.2
-  have k1 : 53 / 54 - w ≤ r * (53 / 54 - w') := le_of_sq_le_sq (by rw [mul_pow]; linarith) (mul_nonneg r0 (by linarith))
-  have k2 : r * (1 / 54 + w') ≤ 1 / 54 + w := le_of_sq_le_sq (by rw [mul_pow]; linarith) (by linarith)
-  have k3 := mul_le_mul_of_nonneg_right k1 (by linarith : 0 ≤ 1 / 54 + w')
-  have k4 := mul_le_mul_of_nonneg_right k2 (by linarith : 0 ≤ 53 / 54 - w')
-  linarith
+  have k1 : 53 / 54 - w ≤ r * (53 / 54 - w') := le_of_sq_le_sq (by rw [mul_pow]; linarith only [h1, h3])
+    (mul_nonneg r0 (by linarith only [hw']))
+  have k2 : r * (1 / 54 + w') ≤ 1 / 54 + w := le_of_sq_le_sq (by rw [mul_pow]; linarith only [h2, h4]) (by linarith only [hw])
+  have k3 := mul_le_mul_of_nonneg_right k1 (by linarith only [hw'] : 0 ≤ 1 / 54 + w')
+  have k4 := mul_le_mul_of_nonneg_right k2 (by linarith only [hw'] : 0 ≤ 53 / 54 - w')
+  linarith only [k3, k4]
 
 /-- **No two of the solids that differ only in `N` are similar**, whatever the order of the vertices. -/
 theorem eq_of_similar {N N' : ℝ} (hN : |N - 53 / 54| ≤ 1 / 2000) (hN' : |N' - 53 / 54| ≤ 1 / 2000) {σ : Equiv.Perm (Fin 19)}

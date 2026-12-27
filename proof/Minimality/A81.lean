@@ -5,7 +5,8 @@ public import Minimality.A80
 public import Minimality.A46b
 public import Minimality.A59
 public import Minimality.A61
-public import Minimality.Type24CollarA2S
+public import MathlibSubset
+public import Minimality.Type24TailHinge
 
 @[expose] public section
 

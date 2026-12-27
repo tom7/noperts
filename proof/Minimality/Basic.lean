@@ -188,8 +188,8 @@ theorem exists_rotation_to_ez (u : ℝ³) (hu : u ≠ 0) :
   obtain ⟨c, s, hcs, h0, h1⟩ : ∃ c s : ℝ, c ^ 2 + s ^ 2 = 1 ∧ c * u 0 - s * u 1 = 0 ∧
       s * u 0 + c * u 1 = ρ := by
     by_cases hρ0 : ρ = 0
-    · have hu0 : u 0 = 0 := by nlinarith [sq_nonneg (u 0), sq_nonneg (u 1)]
-      have hu1 : u 1 = 0 := by nlinarith [sq_nonneg (u 0), sq_nonneg (u 1)]
+    · have hu0 : u 0 = 0 := by nlinarith only [hρ2, hρ0, sq_nonneg (u 1)]
+      have hu1 : u 1 = 0 := by nlinarith only [hρ2, hρ0, sq_nonneg (u 0)]
       exact ⟨1, 0, by norm_num, by simp [hu0, hu1], by simp [hu0, hu1, hρ0]⟩
     · refine ⟨u 1 / ρ, u 0 / ρ, ?_, ?_, ?_⟩
       · field_simp; linarith
@@ -224,7 +224,7 @@ theorem IsInwardAt.inner_neg {E : Type*} [NormedAddCommGroup E] [InnerProductSpa
   have h2 : 0 < r / 2 / ‖n‖ * ‖n‖ ^ 2 := by positivity
   by_contra hcon
   push Not at hcon
-  nlinarith [mul_nonneg hε.le hcon]
+  linarith only [this, h2, mul_nonneg hε.le hcon]
 
 /-- Converse of `IsInwardAt.inner_neg` (separation plus compactness of the
 unit sphere). -/

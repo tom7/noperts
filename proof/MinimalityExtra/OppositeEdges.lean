@@ -93,7 +93,7 @@ theorem row (H : Solid x q t f g) (P : Pos x g) (h : Top x) : ⟪x 4 - x 5, x 4 
 theorem _root_.MinimalityExtra.oppositeEdgesOfSolidThatIsNotLocallyRupert : OppositeEdgesOfSolidThatIsNotLocallyRupert := by
   intro x h hp hN i j k hij hjk hik
   have h' : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m := fun s hs =>
-    h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; tauto)
+    h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; clear * - hs; tauto)
   obtain ⟨q, hq⟩ := exists_coordinates fun s hs => h s (by simp only [Finset.mem_insert, Finset.mem_singleton] at hs ⊢; tauto)
   obtain ⟨t, f, g, H⟩ := exists_solid h' hq
   exact six_of (N := Top) (C := fun x _ => ⟪x 4 - x 5, x 4 - x 0⟫ ≤ 0 ∨ ⟪x 5 - x 1, x 4 - x 0⟫ ≤ 0) Top.swap Top.cycle row H (H.positive hp) ⟨hN, h _ (by decide)⟩ i j k hij hjk hik

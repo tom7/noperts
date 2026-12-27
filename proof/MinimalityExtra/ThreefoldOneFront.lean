@@ -62,7 +62,7 @@ theorem isLocallyRupert_of_oneFrontFace {ι : Type*} [Finite ι] {V : Finset ℝ
   · intro i
     have hT : T v < 0 := div_neg_of_neg_of_pos (by linarith) hn
     rw [inner_add_right, inner_smul_right]
-    nlinarith [(hle v hv).2 i, mul_pos (neg_pos.2 hT) (hk i)]
+    linarith only [(hle v hv).2 i, mul_pos (neg_pos.2 hT) (hk i)]
 
 /-- The half-spaces of `sevenFaces`: the three upper ones and the three lower ones. -/
 noncomputable def side (β s h : ℝ) : Fin 3 ⊕ Fin 3 → ℝ³ :=
