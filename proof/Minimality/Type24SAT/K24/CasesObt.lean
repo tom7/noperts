@@ -1,6 +1,6 @@
 module
 
-public import Minimality.SignSAT.CoreK
+public import Minimality.SignSAT.ClassDec
 public import Minimality.Type24SAT.K24.CasesSplit
 public import Minimality.Type24SAT.K24.StrS2
 public import Minimality.Type24SAT.K24.ParOffOB1

@@ -81,8 +81,8 @@ theorem exists_motion_of_admissible (g : ℝ²) (hg : g ≠ 0) (c : ℝ) (M : �
   have hN : g 0 ^ 2 + g 1 ^ 2 ≠ 0 := by
     intro h0
     apply hg
-    have h0' : g 0 = 0 := by nlinarith [sq_nonneg (g 0), sq_nonneg (g 1)]
-    have h1' : g 1 = 0 := by nlinarith [sq_nonneg (g 0), sq_nonneg (g 1)]
+    have h0' : g 0 = 0 := by nlinarith only [h0, sq_nonneg (g 1)]
+    have h1' : g 1 = 0 := by nlinarith only [h0, sq_nonneg (g 0)]
     ext i; fin_cases i <;> simp [h0', h1']
   obtain ⟨N, hNd⟩ : ∃ N, N = g 0 ^ 2 + g 1 ^ 2 := ⟨_, rfl⟩
   rw [← hNd] at hN

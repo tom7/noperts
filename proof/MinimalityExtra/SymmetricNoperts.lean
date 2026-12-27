@@ -173,15 +173,16 @@ theorem shape_of_faces {a : ℝ³} {s x z : ℝ} {p q P : Fin 3 → ℝ³} (hs :
     rw [sp, eq, sub_self, inner_zero_right, zero_sub, ← mul_neg] at k3
     rw [sp, ep, eq, ← mul_sub] at k4
     have k1 : ⟪n, P 1⟫ - ⟪n, P 0⟫ = 0 := (mul_eq_zero.1 (by linarith [hs0 k1] : (z - x) * (⟪n, P 1⟫ - ⟪n, P 0⟫) = 0)).resolve_left (sub_ne_zero.2 hzx)
-    have k2 : ⟪n, P 2⟫ - ⟪n, P 0⟫ = 0 := (mul_eq_zero.1 (by linarith [hs0 k2] : (z - x) * (⟪n, P 2⟫ - ⟪n, P 0⟫) = 0)).resolve_left (sub_ne_zero.2 hzx)
+    have k2 : ⟪n, P 2⟫ - ⟪n, P 0⟫ = 0 := (mul_eq_zero.1 (by linarith only [hs0 k2] : (z - x) * (⟪n, P 2⟫ - ⟪n,
+      P 0⟫) = 0)).resolve_left (sub_ne_zero.2 hzx)
     have k3 := hsm k3
     have k4 := hsm k4
     rw [sub_eq_zero.1 k1, sub_eq_zero.1 k2] at k3 k4
     have k5 : 0 < ⟪n, P 0⟫ := by
       by_contra! h
-      nlinarith [mul_nonneg (by linarith : 0 ≤ 2 * x + z) (neg_nonneg.2 h)]
+      linarith only [k3, mul_nonneg (by linarith only [hz, hx] : 0 ≤ 2 * x + z) (neg_nonneg.2 h)]
     by_contra! h
-    nlinarith [mul_nonneg (sub_nonneg.2 h) k5.le]
+    linarith only [k4, mul_nonneg (sub_nonneg.2 h) k5.le]
   refine ⟨hz, ?_, hn⟩
   rw [sub_eq_zero.1 g1] at g2
   -- `z` times the inequality at `q 0` is `(x - z) (2 x + z - 1)` times a positive number
@@ -238,7 +239,7 @@ theorem _root_.MinimalityExtra.symmetricNopertsSatisfy : SymmetricNopertsSatisfy
       rw [← sub_sub_sub_cancel_right (q 0) (q 1) a, hq, hq]; module
     rw [dist_eq_norm, dist_eq_norm, d1, d2, norm_smul, norm_smul, norm_sub_rev (P 1), Real.norm_eq_abs, Real.norm_eq_abs, abs_of_pos hs,
       abs_of_pos (mul_pos hs (by linarith))]
-    nlinarith [mul_nonneg hs.le (norm_nonneg (P 0 - P 1))]
+    nlinarith only [hz, hx1, hxz, mul_nonneg hs.le (norm_nonneg (P 0 - P 1))]
   · have d1 : q 1 - p 2 = s • comb P ![x, z, x - 1] := by
       rw [← sub_sub_sub_cancel_right (q 1) (p 2) a, hq, hp, Fin.sum_univ_three]
       change _ = s • (x • P 0 + z • P 1 + (x - 1) • P 2); module
@@ -255,7 +256,7 @@ theorem _root_.MinimalityExtra.symmetricNopertsSatisfy : SymmetricNopertsSatisfy
     have m2 := (mul_eq_zero.1 m2).resolve_left hs.ne'
     rw [hp, hq, real_inner_smul_right, real_inner_smul_right, inner_add_right, real_inner_smul_right, real_inner_smul_right, Fin.sum_univ_three,
       inner_add_right, inner_add_right, m1, m2]
-    nlinarith
+    nlinarith only [hx1, m0]
   · have d1 : q 1 - p 0 = s • comb P ![x - 1, z, x] := by
       rw [← sub_sub_sub_cancel_right (q 1) (p 0) a, hq, hp, Fin.sum_univ_three]
       change _ = s • ((x - 1) • P 0 + z • P 1 + x • P 2); module

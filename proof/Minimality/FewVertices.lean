@@ -287,7 +287,7 @@ theorem hasInwardMotion_of_card_le_five (V : Finset ℝ³) (hV : V.card ≤ 5)
     rw [Finset.coe_pair, convexHull_pair, segment_eq_image'] at hXT
     obtain ⟨θ, -, rfl⟩ := hXT
     have hmem : ∀ x, x ∈ V' ↔ x = D ∨ x = E ∨ x = A ∨ x = B ∨ x = C := fun x => by
-      rw [← hTT']; simp; tauto
+      rw [← hTT']; simp; clear * -; tauto
     refine hasInwardMotion_five V' (fun x hx => ?_) ((hmem A).mpr (by simp))
         ((hmem B).mpr (by simp))
       ((hmem C).mpr (by simp)) ((hmem D).mpr (by simp)) ((hmem E).mpr (by simp))

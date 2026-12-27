@@ -321,8 +321,8 @@ theorem mergeLemma : MergeLemma := by
     intro lam h
     have := hdiff lam
     constructor
-    · intro hp; nlinarith [mul_pos hp (sub_pos.mpr h)]
-    · intro hp; nlinarith [mul_pos_of_neg_of_neg hp (sub_neg.mpr h)]
+    · intro hp; linarith only [hcross, mul_pos hp (sub_pos.mpr h)]
+    · intro hp; linarith only [hcross, mul_pos_of_neg_of_neg hp (sub_neg.mpr h)]
   have L : ∀ lam, lam < lam0 →
       (0 < β 1 - β 0 → α 1 + β 1 * lam < α 0 + β 0 * lam) ∧
         (β 1 - β 0 < 0 → α 0 + β 0 * lam < α 1 + β 1 * lam) := by
@@ -330,7 +330,7 @@ theorem mergeLemma : MergeLemma := by
     have := hdiff lam
     constructor
     · intro hp; nlinarith [mul_neg_of_pos_of_neg hp (sub_neg.mpr h)]
-    · intro hp; nlinarith [mul_pos_of_neg_of_neg hp (sub_neg.mpr h)]
+    · intro hp; linarith only [hcross, mul_pos_of_neg_of_neg hp (sub_neg.mpr h)]
   refine ⟨ε, hε, ?_⟩
   by_cases hc2 : m (0 + 1) < m 0 ∧ m 0 < m (0 - 1)
   · have hc1 : ¬ (m (0 - 1) < m 0 ∧ m 0 < m (0 + 1)) := by

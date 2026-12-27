@@ -63,6 +63,74 @@ theorem gram_det3 (a b c : ℝ³) : det3 a b c ^ 2 = ⟪a, a⟫ * ⟪b, b⟫ * �
   simp
   ring
 
+/-! #### `s > 1`, view `u = x3 - x4` -/
+
 end gram
+
+/-! ### Instance `I43` (rim `x2 x5 x3 x6`, edge `x3 -> x6`, hub `x5`) -/
+
+def I43 : EdgeInst 9 7 s0x_S24 where
+  k := 4
+  hk := by norm_num
+  c := ![2, 5, 3, 6]
+  hc := by
+    intro i j h; fin_cases i <;> fin_cases j <;> first | rfl | (simp at h)
+  U := {6, 7}
+  Dn := {2, 3, 5, 8}
+  a := 2
+  b := 1
+
+theorem cyc43 : S0xCycUD s0x_S24 I43.c I43.U I43.Dn := by decide +kernel
+
+private theorem shape43 : InstShape I43 5 {2, 6} {3} := by
+  have hv : (I43.a - I43.b).val = 1 := by decide
+  refine ⟨by decide, Or.inr ⟨?_, ?_⟩⟩
+  · intro s h0 h1; rw [hv] at h1
+    obtain rfl : s = 1 := by omega
+    decide
+  · intro s h0 h1; rw [hv] at h0
+    have h1' : s < 4 := h1
+    interval_cases s
+    all_goals first | omega | decide
+
+theorem cover43 {x : Fin 7 → ℝ³} (u : ℝ³)
+    (f25 : 0 < ⟪x 5 - x 2, u⟫) (f65 : 0 < ⟪x 5 - x 6, u⟫) (f53 : 0 < ⟪x 3 - x 5, u⟫) :
+    ∀ w : ℝ³, (∀ a b, 0 < ⟪x b - x a, u⟫ → 0 < ⟪x b - x a, w⟫) →
+      (∀ a b, a ≠ b → ⟪x b - x a, w⟫ ≠ 0) →
+      ∃ I ∈ ({I43} : Set (EdgeInst 9 7 s0x_S24)),
+        DepthSepZ (fun i => ⟪x (I.c i), w⟫) I.a I.b := by
+  intro w hw _
+  have g : ∀ a b, 0 < ⟪x b - x a, u⟫ → ⟪x a, w⟫ < ⟪x b, w⟫ := fun a b h => by
+    have := hw a b h; rw [inner_sub_left] at this; linarith
+  refine ⟨I43, by simp, depthSepZ_of_shape I43 shape43 (fun v => ⟪x v, w⟫) ?_ ?_⟩
+  · intro i hi; simp only [Finset.mem_insert, Finset.mem_singleton] at hi
+    rcases hi with rfl | rfl
+    · exact g _ _ f25
+    · exact g 6 5 (by rw [← neg_sub, inner_neg_left] at f65 ⊢; exact f65)
+  · intro j hj; simp only [Finset.mem_singleton] at hj; subst hj; exact g _ _ f53
+
+/-- facet 5 / facet 2 facings at `x3 - x4` for `s > 1`. -/
+theorem fF2_down {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
+    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (hs1 : 1 < s) :
+    ⟪F.N 2, x 3 - x 4⟫ < 0 := by
+  have := fC34_of F hx3 hs1
+  rw [show x 3 - x 4 = -(x 4 - x 3) by abel, inner_neg_right]; linarith
+
+/-! ### `s < 1`, view `u = x4 - x3`, rim `(x0, x4, x6, x2)` -/
+
+section lt
+variable {x : Fin 7 → ℝ³} {B A s t : ℝ}
+
+end lt
+
+/-! #### Instances -/
+
+/-! #### ParPair literals -/
+
+/-! #### Covers -/
+
+/-! #### Facings at `x4 - x3` -/
+
+/-! ### Public theorems, both orientations -/
 
 end Minimality.SeamT1Neg

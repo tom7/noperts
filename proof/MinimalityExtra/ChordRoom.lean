@@ -53,7 +53,7 @@ theorem abs_det3_le_norms (a b c : ℝ³) : |Minimality.det3 a b c| ≤ ‖a‖ 
     rw [mul_pow, ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq]
     simp only [Minimality.cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial,
       Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-    nlinarith [sq_nonneg (a 0 * b 0 + a 1 * b 1 + a 2 * b 2)]
+    linarith only [sq_nonneg (a 0 * b 0 + a 1 * b 1 + a 2 * b 2)]
   exact (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right h (norm_nonneg _))
 
 /-- If all corners except `t` have a higher neighbor, then there is one hill. -/
@@ -178,18 +178,18 @@ theorem view_facts (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Minima
   have hle : ‖e - g‖ ≤ 1.01 := by
     refine abs_le_of_sq_le_sq' ?_ (by norm_num) |>.2
     rw [hsq]
-    nlinarith [norm_nonneg g, D.m1]
+    nlinarith only [hm, hgn, norm_nonneg g, D.m1]
   rw [hu]
   refine ⟨fun h => ?_, ?_, fun q hq => ?_⟩
   · rw [h, norm_zero] at hsq
-    nlinarith [sq_nonneg ‖g‖]
+    linarith only [hsq, sq_nonneg ‖g‖]
   · have hw := D.w0
     have h3 : c * ‖e - g‖ ≤ m ^ 4 * w ^ 2 / 600 * 1.01 :=
       (mul_le_mul_of_nonneg_right D.c1 (norm_nonneg _)).trans (mul_le_mul_of_nonneg_left hle (by positivity))
     have h4 : w ^ 2 / 2 * (m ^ 4 / 256) ≤ Minimality.det3 v R e * (m ^ 4 / 256) :=
       mul_le_mul_of_nonneg_right hJ (by positivity)
     have h5 : 0 < m ^ 4 * w ^ 2 := by positivity
-    linarith
+    linarith only [h3, h4, h5]
   · refine (abs_real_inner_le_norm _ _).trans ?_
     exact (mul_le_of_le_one_left (norm_nonneg _) hq).trans hgn
 
@@ -203,8 +203,8 @@ theorem depth_facts (D : Data K B v R e a b l n m c w) {α β : ℝ}
   have hS := h _ D.S1
   refine ⟨⟪B, e - α • v - β • R⟫, _, fun d => rfl, ?_, ?_, ?_, ?_, ?_⟩
   · rw [inner_pt D]; simp; ring
-  · rw [inner_pt D]; simp only [one_smul, zero_smul, add_zero]; linarith [D.ma, hv.1]
-  · rw [inner_pt D]; simp only [one_smul, zero_smul, add_zero]; linarith [D.ma, hv.2]
+  · rw [inner_pt D]; simp only [one_smul, zero_smul, add_zero]; linarith only [hm, D.ma, hv.1]
+  · rw [inner_pt D]; simp only [one_smul, zero_smul, add_zero]; linarith only [hm, D.ma, hv.2]
   · rw [inner_pt D, show l • v + -n • R = l • v - n • R by rw [neg_smul, sub_eq_add_neg]]
     rw [show ∀ x y : ℝ, x + 0 - y - x = -y by intros; ring, abs_neg]; exact hS
   · rw [inner_pt D, zero_smul, one_smul, zero_add]
@@ -250,7 +250,8 @@ theorem turns_far {p q l n κ : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (p1 : p ≤ 1 /
   have κ5 : n * q ≤ n := mul_le_of_le_one_right hn0.le (by linarith)
   have κ6 : n * p ≤ n * (1 / 32) := mul_le_mul_of_nonneg_left p1 hn0.le
   simp only [turn]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith only [κ0, κ3, κ6, hq0, hl, κ1, hp0,
+    hln, κ5, p1, q1, κ2]
 
 /-- The turns of the rim and the room at `B` in the second case, `g = τ (v + R)`. -/
 theorem turns_hidden {p q l n κ : ℝ} (np : 4 * n < p) (nq : 4 * n < q) (p1 : p ≤ 1 / 32) (q1 : q ≤ 1 / 32) (hl : 0 < l)
@@ -275,8 +276,8 @@ theorem turns_hidden {p q l n κ : ℝ} (np : 4 * n < p) (nq : 4 * n < q) (p1 : 
       0 < turn (0, 1) (-q, -q) (l, -n) ∧
       0 < turn (0, 1) (-q, -q) (q, q) ∧
       κ ≤ turn (0, 1) (-q, -q) (0, 0) := by
-  have hp0 : 0 < p := by linarith
-  have hq0 : 0 < q := by linarith
+  have hp0 : 0 < p := by linarith only [np, hn0]
+  have hq0 : 0 < q := by linarith only [nq, hn0]
   have κ1 : 0 < n * p := by positivity
   have κ2 : 0 < n * q := by positivity
   have κ3 : 0 < p * l := by positivity
@@ -287,10 +288,10 @@ theorem turns_hidden {p q l n κ : ℝ} (np : 4 * n < p) (nq : 4 * n < q) (p1 : 
   have κ7 : n * q ≤ n * (1 / 32) := mul_le_mul_of_nonneg_left q1 hn0.le
   have κ8 : p * q ≤ p * (1 / 32) := mul_le_mul_of_nonneg_left q1 hp0.le
   have κ9 : p * q ≤ (1 / 32) * q := mul_le_mul_of_nonneg_right p1 hq0.le
-  have κa : p * l ≤ p := mul_le_of_le_one_right hp0.le (by linarith)
-  have κb : q * l ≤ q := mul_le_of_le_one_right hq0.le (by linarith)
+  have κa : p * l ≤ p := mul_le_of_le_one_right hp0.le (by linarith only [hnl, κ1, κ6])
+  have κb : q * l ≤ q := mul_le_of_le_one_right hq0.le (by linarith only [hnl, κ1, κ6])
   have κc : 4 * n * l ≤ p * l := mul_le_mul_of_nonneg_right np.le hl.le
-  have κd : 4 * n * (1 - l) ≤ q * (1 - l) := mul_le_mul_of_nonneg_right nq.le (by linarith)
+  have κd : 4 * n * (1 - l) ≤ q * (1 - l) := mul_le_mul_of_nonneg_right nq.le (by linarith only [hnl, κ1, κ6])
   simp only [turn]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
 
@@ -322,8 +323,8 @@ theorem turns_corner {p q s n κ : ℝ} (np : 4 * n < p) (nq : 4 * n < q) (p1 : 
       0 < turn (0, 1) (-q, -(q / 2)) (1 + p, p / 2) ∧
       0 < turn (0, 1) (-q, -(q / 2)) (q, q / 2) ∧
       κ ≤ turn (0, 1) (-q, -(q / 2)) (0, 0) := by
-  have hp0 : 0 < p := by linarith
-  have hq0 : 0 < q := by linarith
+  have hp0 : 0 < p := by linarith only [np, hn0]
+  have hq0 : 0 < q := by linarith only [nq, hn0]
   have κ1 : 0 < n * p := by positivity
   have κ2 : 0 < n * q := by positivity
   have κ5 : 0 < p * q := by positivity
@@ -331,13 +332,13 @@ theorem turns_corner {p q s n κ : ℝ} (np : 4 * n < p) (nq : 4 * n < q) (p1 : 
   have κ7 : n * q ≤ n * (1 / 32) := mul_le_mul_of_nonneg_left q1 hn0.le
   have κ8 : p * q ≤ p * (1 / 32) := mul_le_mul_of_nonneg_left q1 hp0.le
   have κ9 : p * q ≤ (1 / 32) * q := mul_le_mul_of_nonneg_right p1 hq0.le
-  have κa : p * s ≤ p * n := mul_le_mul_of_nonneg_left (by linarith) hp0.le
-  have κb : q * s ≤ q * n := mul_le_mul_of_nonneg_left (by linarith) hq0.le
-  have κc : -(p * n) ≤ p * s := by nlinarith
-  have κd : -(q * n) ≤ q * s := by nlinarith
-  have κe : n * n ≤ n * (1 / 128) := mul_le_mul_of_nonneg_left (by linarith) hn0.le
-  have κf : n * s ≤ n * n := mul_le_mul_of_nonneg_left (by linarith) hn0.le
-  have κg : -(n * n) ≤ n * s := by nlinarith
+  have κa : p * s ≤ p * n := mul_le_mul_of_nonneg_left (by linarith only [hs1]) hp0.le
+  have κb : q * s ≤ q * n := mul_le_mul_of_nonneg_left (by linarith only [hs1]) hq0.le
+  have κc : -(p * n) ≤ p * s := by nlinarith only [np, hs0, hs1]
+  have κd : -(q * n) ≤ q * s := by nlinarith only [nq, hs0, hs1]
+  have κe : n * n ≤ n * (1 / 128) := mul_le_mul_of_nonneg_left (by linarith only [np, p1]) hn0.le
+  have κf : n * s ≤ n * n := mul_le_mul_of_nonneg_left (by linarith only [hs1]) hn0.le
+  have κg : -(n * n) ≤ n * s := by nlinarith only [hs0, hs1]
   have κh : p * p ≤ p * (1 / 32) := mul_le_mul_of_nonneg_left p1 hp0.le
   have κi : q * q ≤ q * (1 / 32) := mul_le_mul_of_nonneg_left q1 hq0.le
   have κj : 0 < p * p := by positivity
@@ -360,7 +361,7 @@ theorem motion_far (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Minima
   have hln := D.ln
   have hmb := D.mb
   rw [abs_le] at f4 f5
-  have κ1 : m ^ 4 / 256 ≤ n * q := by nlinarith [sq_nonneg m, mul_le_mul hn q0 (by positivity) hn0.le]
+  have κ1 : m ^ 4 / 256 ≤ n * q := by linarith only [mul_le_mul hn q0 (by positivity) hn0.le]
   obtain ⟨t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19⟩ := turns_far hp0 hq0 p1 q1 hl hn0 D.n1 hln κ1
   obtain ⟨C, c0, c1, c2, c3⟩ : ∃ C : ZMod 4 → ℝ × ℝ × ℝ, C 0 = (0, 0, -b) ∧ C 1 = (l, -n, 0) ∧ C 2 = (1, 0, a) ∧
       C 3 = (0, 1, 0) := ⟨![(0, 0, -b), (l, -n, 0), (1, 0, a), (0, 1, 0)], rfl, rfl, rfl, rfl⟩
@@ -372,7 +373,7 @@ theorem motion_far (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Minima
   have s6 : sh (m / 8) (m / 8 * 0) (0, 0, b) = (q, 0) := by simp [sh, hq]
   obtain ⟨a0, a1, a2, a3⟩ := zmod4_add_one
   have hS : ∀ i, Six a b l n (C i) := fun i => by
-    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, Six] <;> tauto
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, Six] <;> simp
   refine hasInwardMotion_of_room (by norm_num) rfl u0 hJ0 C 2 (fun i => D.mem _ (hS i)) (fun i j h1 h2 => ?_)
     (fun i hi => ?_) (fun i => D.len _ _ (hS _) (hS _)) hκ (fun i => ?_) fun x hx hne => ?_
   · rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
@@ -382,10 +383,10 @@ theorem motion_far (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Minima
       | (simp only [a0, a1, a2, a3, c0, c1, c2, c3, s1, s2, s3, s4]; assumption)
   · simp only [hf]
     rcases zmod4_cases i with rfl | rfl | rfl | rfl
-    · left; rw [a0, c0, c1]; linarith
-    · left; rw [a1, c1, c2]; linarith
+    · left; rw [a0, c0, c1]; linarith only [hm, f1, f4, hmb]
+    · left; rw [a1, c1, c2]; linarith only [hm, f3, f4]
     · exact absurd rfl hi
-    · right; rw [show (3 : ZMod 4) - 1 = 2 by decide, c3, c2]; linarith
+    · right; rw [show (3 : ZMod 4) - 1 = 2 by decide, c3, c2]; linarith only [hm, f3, f5]
   · rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
       (simp only [a0, a1, a2, a3, c0, c1, c2, c3, s1, s2, s3, s4]; assumption)
   · refine (D.near x hx).imp_left ?_
@@ -412,13 +413,14 @@ theorem motion_hidden (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Min
   have hl := D.l0
   have hn0 := D.n0
   have hmb := D.mb
-  have hp0 : 0 < p := by linarith
-  have hq0 : 0 < q := by linarith
-  have np : 4 * n < p := by linarith
-  have nq : 4 * n < q := by linarith
+  have hp0 : 0 < p := by linarith only [hn, p0, hn0]
+  have hq0 : 0 < q := by linarith only [hn, q0, hn0]
+  have np : 4 * n < p := by linarith only [hn, p0]
+  have nq : 4 * n < q := by linarith only [hn, q0]
   rw [abs_le] at f4 f5
-  have κ0 : m ^ 4 / 256 ≤ m ^ 2 / 64 := by nlinarith [D.m1, sq_nonneg m, mul_pos hm hm]
-  obtain ⟨t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19⟩ := turns_hidden (κ := m ^ 4 / 256) np nq p1 q1 hl hn0 hnl (by linarith) (by linarith)
+  have κ0 : m ^ 4 / 256 ≤ m ^ 2 / 64 := by nlinarith only [p0, p1]
+  obtain ⟨t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19⟩ := turns_hidden (κ :=
+    m ^ 4 / 256) np nq p1 q1 hl hn0 hnl (by linarith only [p0, κ0]) (by linarith only [q0, κ0])
   obtain ⟨C, c0, c1, c2, c3⟩ : ∃ C : ZMod 4 → ℝ × ℝ × ℝ, C 0 = (0, 0, -b) ∧ C 1 = (1, 0, -a) ∧ C 2 = (1, 0, a) ∧
       C 3 = (0, 1, 0) := ⟨![(0, 0, -b), (1, 0, -a), (1, 0, a), (0, 1, 0)], rfl, rfl, rfl, rfl⟩
   have s1 : sh (m / 8) (m / 8 * 1) (0, 0, -b) = (-q, -q) := by simp [sh, hq]
@@ -429,7 +431,7 @@ theorem motion_hidden (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Min
   have s6 : sh (m / 8) (m / 8 * 1) (0, 0, b) = (q, q) := by simp [sh, hq]
   obtain ⟨a0, a1, a2, a3⟩ := zmod4_add_one
   have hS : ∀ i, Six a b l n (C i) := fun i => by
-    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, Six] <;> tauto
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, Six] <;> simp
   refine hasInwardMotion_of_room (by norm_num) rfl u0 hJ0 C 2 (fun i => D.mem _ (hS i)) (fun i j h1 h2 => ?_)
     (fun i hi => ?_) (fun i => D.len _ _ (hS _) (hS _)) hκ (fun i => ?_) fun x hx hne => ?_
   · rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
@@ -439,10 +441,10 @@ theorem motion_hidden (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Min
       | (simp only [a0, a1, a2, a3, c0, c1, c2, c3, s1, s3, s4, s5]; assumption)
   · simp only [hf]
     rcases zmod4_cases i with rfl | rfl | rfl | rfl
-    · right; rw [show (0 : ZMod 4) - 1 = 3 by decide, c0, c3]; linarith
-    · left; rw [a1, c1, c2]; linarith
+    · right; rw [show (0 : ZMod 4) - 1 = 3 by decide, c0, c3]; linarith only [hm, f1, f5, hmb]
+    · left; rw [a1, c1, c2]; linarith only [hm, f2, f3]
     · exact absurd rfl hi
-    · right; rw [show (3 : ZMod 4) - 1 = 2 by decide, c3, c2]; linarith
+    · right; rw [show (3 : ZMod 4) - 1 = 2 by decide, c3, c2]; linarith only [hm, f3, f5]
   · rcases zmod4_cases i with rfl | rfl | rfl | rfl <;>
       (simp only [a0, a1, a2, a3, c0, c1, c2, c3, s1, s3, s4, s5]; assumption)
   · refine (D.near x hx).imp_left ?_
@@ -469,15 +471,16 @@ theorem motion_corner (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Min
   have hln := D.ln
   have hn0 := D.n0
   have hmb := D.mb
-  have hp0 : 0 < p := by linarith
-  have hq0 : 0 < q := by linarith
-  have np : 4 * n < p := by linarith
-  have nq : 4 * n < q := by linarith
+  have hp0 : 0 < p := by linarith only [hn, p0, hn0]
+  have hq0 : 0 < q := by linarith only [hn, q0, hn0]
+  have np : 4 * n < p := by linarith only [hn, p0]
+  have nq : 4 * n < q := by linarith only [hn, q0]
   rw [abs_le] at f4 f5
-  have κ0 : m ^ 4 / 256 ≤ m ^ 2 / 64 := by nlinarith [D.m1, sq_nonneg m, mul_pos hm hm]
+  have κ0 : m ^ 4 / 256 ≤ m ^ 2 / 64 := by nlinarith only [p0, p1]
   obtain ⟨s, rfl⟩ : ∃ s, l = 1 + s := ⟨l - 1, by ring⟩
-  obtain ⟨t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, t20, t21, t22, t23, t24⟩ := turns_corner (κ := m ^ 4 / 256) (s := s) np nq p1 q1 (by linarith) (by linarith) hn0
-    (by linarith) (by linarith)
+  obtain ⟨t0, t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13, t14, t15, t16, t17, t18, t19, t20, t21, t22, t23, t24⟩ :=
+    turns_corner (κ := m ^ 4 / 256) (s := s) np nq p1 q1 (by linarith only [hnl]) (by linarith only [hln]) hn0
+    (by linarith only [p0, κ0]) (by linarith only [q0, κ0])
   obtain ⟨C, c0, c1, c2, c3, c4⟩ : ∃ C : ZMod 5 → ℝ × ℝ × ℝ, C 0 = (0, 0, -b) ∧ C 1 = (1, 0, -a) ∧
       C 2 = (1 + s, -n, 0) ∧ C 3 = (1, 0, a) ∧ C 4 = (0, 1, 0) :=
     ⟨![(0, 0, -b), (1, 0, -a), (1 + s, -n, 0), (1, 0, a), (0, 1, 0)], rfl, rfl, rfl, rfl, rfl⟩
@@ -493,7 +496,7 @@ theorem motion_corner (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Min
     rw [← hq]; ext <;> simp only [sh] <;> ring
   obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
   have hS : ∀ i, Six a b (1 + s) n (C i) := fun i => by
-    rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, c4, Six] <;> tauto
+    rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, c4, Six] <;> simp
   refine hasInwardMotion_of_room (by norm_num) rfl u0 hJ0 C 3 (fun i => D.mem _ (hS i)) (fun i j h1 h2 => ?_)
     (fun i hi => ?_) (fun i => D.len _ _ (hS _) (hS _)) hκ (fun i => ?_) fun x hx hne => ?_
   · rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;> rcases zmod5_cases j with rfl | rfl | rfl | rfl | rfl <;>
@@ -503,11 +506,11 @@ theorem motion_corner (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Min
       | (simp only [a0, a1, a2, a3, a4, c0, c1, c2, c3, c4, s1, s2, s3, s4, s5]; assumption)
   · simp only [hf]
     rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl
-    · right; rw [show (0 : ZMod 5) - 1 = 4 by decide, c0, c4]; linarith
-    · left; rw [a1, c1, c2]; linarith
-    · left; rw [a2, c2, c3]; linarith
+    · right; rw [show (0 : ZMod 5) - 1 = 4 by decide, c0, c4]; linarith only [hm, f1, f5, hmb]
+    · left; rw [a1, c1, c2]; linarith only [hm, f2, f4]
+    · left; rw [a2, c2, c3]; linarith only [hm, f3, f4]
     · exact absurd rfl hi
-    · right; rw [show (4 : ZMod 5) - 1 = 3 by decide, c4, c3]; linarith
+    · right; rw [show (4 : ZMod 5) - 1 = 3 by decide, c4, c3]; linarith only [hm, f3, f5]
   · rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;>
       (simp only [a0, a1, a2, a3, a4, c0, c1, c2, c3, c4, s1, s2, s3, s4, s5]; assumption)
   · refine (D.near x hx).imp_left ?_
@@ -603,7 +606,7 @@ theorem area_ge {e v R S : ℝ³} {l n s r w : ℝ} (he : ‖e‖ = 1) (hv : ⟪
       have := spread h 0 ⟪h, v⟫ he' le_rfl h3 ⟨h3, le_rfl⟩ h4 (hSR ▸ h4)
       rw [abs_of_nonneg h3] at h2; linarith
     · have h4 : ⟪h, v⟫ ≤ ⟪h, R⟫ ∧ ⟪h, R⟫ ≤ 0 := by
-        rw [h1]; constructor <;> nlinarith
+        rw [h1]; constructor <;> nlinarith only [hs1, h3, hs0]
       have := spread h ⟪h, v⟫ 0 he' h3 le_rfl ⟨le_rfl, h3⟩ h4 (hSR ▸ h4)
       rw [abs_of_nonpos h3] at h2; linarith
   have hvw : w ≤ ‖v‖ := by
@@ -626,7 +629,7 @@ theorem area_ge {e v R S : ℝ³} {l n s r w : ℝ} (he : ‖e‖ = 1) (hv : ⟪
   have h6 := spread _ (-|Minimality.det3 v R e|) |Minimality.det3 v R e| (hcr v) (by simp) (abs_nonneg _)
     (by rw [hcv]; simp) (by rw [hJ]; exact abs_le.1 le_rfl) (by rw [hJS]; exact abs_le.1 h5)
   rw [norm_cross_of_inner_eq_zero he hv] at h6
-  nlinarith
+  nlinarith only [hw, hvw, h6]
 
 /-- The theorem, if `S` is not farther from the line `AB` than `R`. -/
 theorem hasInwardMotion_of_ratio {K : Finset ℝ³} {A B S R e : ℝ³} {a b w s r : ℝ} (he : ‖e‖ = 1) (ha : 0 < a)
@@ -656,7 +659,7 @@ theorem hasInwardMotion_of_ratio {K : Finset ℝ³} {A B S R e : ℝ³} {a b w s
   have hle : ∀ x : ℝ³, ⟪e, x⟫ = 0 → ∀ z : ℝ, ‖x‖ ≤ ‖x + z • e‖ := fun x hx z => by
     refine (abs_le_of_sq_le_sq' (?_ : _ ^ 2 ≤ _ ^ 2) (norm_nonneg _)).2
     rw [norm_add_sq_real, real_inner_smul_right, real_inner_comm, hx]
-    nlinarith [sq_nonneg ‖z • e‖]
+    linarith only [sq_nonneg ‖z • e‖]
   have mS : S ∈ O := (hO _).2 (by simp)
   have mR : R ∈ O := (hO _).2 (by simp)
   have mA : A + a • e ∈ O := (hO _).2 (by simp)
@@ -666,7 +669,7 @@ theorem hasInwardMotion_of_ratio {K : Finset ℝ³} {A B S R e : ℝ³} {a b w s
   have half : ∀ (X : ℝ³) (z : ℝ), 0 < z → dist (X + z • e) (X - z • e) ≤ 1 → z ≤ 1 / 2 := fun X z hz h => by
     rw [dist_eq_norm, show X + z • e - (X - z • e) = (2 * z) • e by module, norm_smul, he, mul_one, Real.norm_eq_abs,
       abs_of_pos (by positivity)] at h
-    linarith
+    linarith only [h]
   have hee : ⟪e, e⟫ = 1 := by rw [real_inner_self_eq_norm_sq, he, one_pow]
   have hv1 : ‖A - B‖ ≤ 1 := by
     refine (hle _ hA (a - b)).trans ?_
@@ -697,12 +700,12 @@ theorem hasInwardMotion_of_ratio {K : Finset ℝ³} {A B S R e : ℝ³} {a b w s
       n0 := n0
       n1 := n1
       ln := by rw [← sub_pos, show 1 + r / (1 - r) - s / (1 - r) = (1 - s) / (1 - r) by field_simp; ring]
-               exact div_pos (by linarith) hr2
+               exact div_pos (by linarith only [hs1]) hr2
       w0 := hw
       c1 := le_rfl }
   refine motion D (area_ge he hA hR hS hw hs0 hs1 hcross hS' n0 n1 fun h lo hi h0 h1 h2 h3 h4 h5 => ?_)
   rcases eq_or_ne h 0 with rfl | hne
-  · rw [norm_zero, mul_zero]; linarith
+  · rw [norm_zero, mul_zero]; linarith only [h1, h2]
   have hn : 0 < ‖h‖ := norm_pos_iff.2 hne
   obtain ⟨p, hp, q, hq, hpq⟩ := hwidth (‖h‖⁻¹ • h) (by rw [norm_smul, norm_inv, norm_norm, inv_mul_cancel₀ hn.ne'])
     (by rw [real_inner_smul_right, h0, mul_zero])
@@ -722,7 +725,7 @@ theorem hasInwardMotion_of_ratio {K : Finset ℝ³} {A B S R e : ℝ³} {a b w s
   have h6 : w * ‖h‖ ≤ ⟪h, p - q⟫ := by
     rwa [real_inner_smul_left, inv_mul_eq_div, le_div_iff₀ hn] at hpq
   rw [show p - q = p - B - (q - B) by abel, inner_sub_right] at h6
-  linarith [(val p hp).2, (val q hq).1]
+  linarith only [h6, (val p hp).2, (val q hq).1]
 
 /-- **Room at the midpoint of a chord.** Let `O` be two points `S`, `R` of a plane and the ends of two chords perpendicular to
 the plane, with midpoints `A`, `B` in the plane and half lengths `a`, `b`. The segments `AB` and `SR` cross. Let `O` have
@@ -738,8 +741,8 @@ theorem hasInwardMotion_of_close_to_chord_midpoint {K : Finset ℝ³} {A B S R e
   have hO' : ∀ p, p ∈ O ↔ p = S ∨ p = R ∨ p = A + a • e ∨ p = A - a • e ∨ p = B + b • e ∨ p = B - b • e := fun p => by
     rw [← Finset.mem_coe, hO]; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]
   obtain ⟨x, ⟨s, s', hs, hs', hss, h1⟩, ⟨r', r, hr', hr, hrr, h2⟩⟩ := hcross
-  obtain rfl : s' = 1 - s := by linarith
-  obtain rfl : r' = 1 - r := by linarith
+  obtain rfl : s' = 1 - s := by linarith only [hss]
+  obtain rfl : r' = 1 - r := by linarith only [hrr]
   have key : (1 - r) • (S - B) + r • (R - B) = s • (A - B) := by
     have : (1 - r) • S + r • R = s • A + (1 - s) • B := h2.trans h1.symm
     rw [show (1 - r) • (S - B) + r • (R - B) = (1 - r) • S + r • R - B by module, this]

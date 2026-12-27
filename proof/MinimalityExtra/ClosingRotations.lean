@@ -306,7 +306,7 @@ theorem Approach.corner_nonpos (A : Approach v d t s F F₀ σ τ u' u) {i : Fin
     rw [inner_add_left, real_inner_smul_left, ← hr, ← hq]
     have h1 : r / (|q| + 1) * (|q| + 1) = r := by field_simp
     have h2 : 0 < r / (|q| + 1) := by positivity
-    nlinarith [neg_abs_le q]
+    nlinarith only [h1, h2, neg_abs_le q]
   obtain ⟨z, hz⟩ : ∃ z, z = y₀ + η • m := ⟨_, rfl⟩
   rw [← hz] at hr
   have hzu : ⟪z, u⟫ = 0 := by rw [hz, inner_add_left, real_inner_smul_left, hyu, hmu]; ring
@@ -327,7 +327,7 @@ theorem Approach.corner_nonpos (A : Approach v d t s F F₀ σ τ u' u) {i : Fin
       linarith [mul_pos (A.hs k) hk]
     · refine A.not_far lz ?_
       rw [hz, inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left]
-      nlinarith [hmax j, hm j hj]
+      nlinarith only [hη, hmax j, hm j hj]
   obtain ⟨k, h1, h2, h3⟩ := (e1.and ((lz.eventually_ne hz0).and
     (((tendsto_const_nhds (x := u)).inner (𝕜 := ℝ) A.lu).eventually_ne huu))).exists
   obtain ⟨j, hj⟩ := A.pass k _ h2 (by rw [inner_sub_left, real_inner_smul_left, div_mul_cancel₀ _ h3, sub_self]) i
@@ -352,7 +352,7 @@ theorem Approach.corner (A : Approach v d t s F F₀ σ τ u' u) {i : Fin n} (hi
     rw [inner_add_left, real_inner_smul_left, add_right_comm, ← hr, ← hq]
     have h1 : r / (|q| + 1) * (|q| + 1) = r := by field_simp
     have h2 : 0 < r / (|q| + 1) := by positivity
-    nlinarith [neg_abs_le q]
+    nlinarith only [h1, h2, neg_abs_le q]
   obtain ⟨χ, hχ⟩ : ∃ χ, χ = ψ + ε • m := ⟨_, rfl⟩
   rw [← hχ] at hr
   have hχu : ⟪χ, u⟫ + ⟪y₀, w⟫ = 0 := by rw [hχ, inner_add_left, real_inner_smul_left, hmu, mul_zero, add_zero, hψu]
@@ -454,8 +454,8 @@ theorem Approach.hidden (A : Approach v d t s F F₀ σ τ u' u) {a b c : Fin n}
     have ha := lim a
     have hb := lim b
     rw [he, inner_sub_right]
-    have h2 : ⟪y₀, v c⟫ - ⟪y₀, v a⟫ = 0 := by nlinarith
-    have h3 : ⟪y₀, v c⟫ - ⟪y₀, v b⟫ = 0 := by nlinarith
+    have h2 : ⟪y₀, v c⟫ - ⟪y₀, v a⟫ = 0 := by nlinarith only [hμ0, hμ1, h1, ha, hb]
+    have h3 : ⟪y₀, v c⟫ - ⟪y₀, v b⟫ = 0 := by nlinarith only [hμ0, h1, ha, hb, h2]
     linarith
   obtain ⟨ρ, hρ⟩ : ∃ ρ : ℝ, y₀ = ρ • N := by
     refine ⟨⟪N, N⟫⁻¹ * ⟪y₀, N⟫, ?_⟩
@@ -501,7 +501,7 @@ theorem Approach.hidden (A : Approach v d t s F F₀ σ τ u' u) {a b c : Fin n}
       by_cases hjc : j = c
       · subst hjc
         filter_upwards [(A.lrow lz' j).eventually_const_lt hr] with k hk _ _ h
-        linarith [mul_pos (A.hs k) hk]
+        linarith only [h, mul_pos (A.hs k) hk]
       · rcases (lim j).lt_or_eq with h | h
         · exact (A.not_far lz' h).mono fun k h1 _ _ => h1
         · refine Eventually.of_forall fun k ha hb => ?_
@@ -586,7 +586,7 @@ theorem Approach.hidden (A : Approach v d t s F F₀ σ τ u' u) {a b c : Fin n}
   have h3 : |ρ| * |Y| = ρ * Y := by rw [← abs_mul, abs_of_pos hr]
   have h4 := neg_abs_le (ρ * X)
   rw [abs_mul] at h4
-  nlinarith
+  nlinarith only [hM, h1, h2, h3, h4]
 
 /-- If the two copies coincide in the limit, the difference of the poses has a limit direction `E₀`, and this gives a free
 motion of the limit solid. This is `exists_free_motion` with the limit of the offsets. -/
@@ -855,8 +855,8 @@ theorem Approach.false {v d : Fin n → ℝ³} {t s : ℕ → ℝ} {F : ℕ → 
         have hb := lim (b i₀)
         have hy0e : ⟪y₀, v (b i₀) - v (a i₀)⟫ = 0 := by
           rw [inner_sub_right]
-          have h2 : ⟪y₀, v i₀⟫ - ⟪y₀, v (a i₀)⟫ = 0 := by nlinarith
-          have h3 : ⟪y₀, v i₀⟫ - ⟪y₀, v (b i₀)⟫ = 0 := by nlinarith
+          have h2 : ⟪y₀, v i₀⟫ - ⟪y₀, v (a i₀)⟫ = 0 := by nlinarith only [hμ0, hμ1, h1, ha, hb]
+          have h3 : ⟪y₀, v i₀⟫ - ⟪y₀, v (b i₀)⟫ = 0 := by nlinarith only [hμ0, h1, ha, hb, h2]
           linarith
         have h2 := congrArg (fun x => ⟪x, F₀.toEuclideanLin (v i₀) + τ⟫) (frame_identity (e := v (b i₀) - v (a i₀)) hy0u)
         simp only [hy0e, zero_smul, add_zero, real_inner_smul_left, h0, mul_zero] at h2

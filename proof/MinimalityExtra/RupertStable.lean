@@ -45,7 +45,7 @@ theorem proj_norm (v : ℝ³) : ‖proj_xy v‖ ≤ ‖v‖ := by
   apply le_of_sq_le_sq _ (norm_nonneg _)
   rw [EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
   simp [Fin.sum_univ_succ, proj_xy]
-  nlinarith [sq_nonneg (v 2)]
+  linarith only [sq_nonneg (v 2)]
 
 theorem gL_dist {R : Matrix (Fin 3) (Fin 3) ℝ}
     (hR : R ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ) (p q : ℝ³) :
@@ -120,7 +120,7 @@ theorem clearanceStable {V W : Finset ℝ³} {δ ε₁ ε₂ : ℝ} (h : Minimal
     have hz0z : ⟪n, z0⟫ ≤ ⟪n, z⟫ := by
       have : ⟪n, z - z0⟫ = ‖n‖ ^ 2 := by rw [← hn]; exact real_inner_self_eq_norm_sq n
       rw [inner_sub_right] at this
-      nlinarith [sq_nonneg ‖n‖]
+      linarith only [this, sq_nonneg ‖n‖]
     set a := c' + (δ / ‖n‖) • n with ha
     have hε2 : 0 ≤ ε₂ := le_trans dist_nonneg (hV2 q hq).choose_spec.2
     have hδ : 0 ≤ δ := by linarith [dist_nonneg (x := p) (y := q)]
@@ -139,18 +139,18 @@ theorem clearanceStable {V W : Finset ℝ³} {δ ε₁ ε₂ : ℝ} (h : Minimal
       rw [inner_sub_right] at e1; linarith
     have e3 : ⟪n, a⟫ ≤ ⟪n, gL Ro b0⟫ + ‖n‖ * ε₂ := by
       have := inner_le_add n a (gL Ro b0)
-      nlinarith
+      nlinarith only [hnpos, hab, this]
     have e4 : ⟪n, a⟫ = ⟪n, c'⟫ + δ * ‖n‖ := by
       rw [ha, inner_add_right, inner_smul_right, real_inner_self_eq_norm_sq]
       field_simp
     have e5 : ⟪n, c⟫ ≤ ⟪n, c'⟫ + ‖n‖ * ε₁ := by
       have := inner_le_add n c c'
-      nlinarith
+      nlinarith only [hcc, hnpos, this]
     have e6 : ⟪n, z⟫ < ⟪n, c⟫ + ‖n‖ * ρ := by
       have := inner_le_add n z c
       have hd : dist z c < ρ := Metric.mem_ball.1 hz
-      nlinarith
-    nlinarith
+      nlinarith only [hnpos, hz0z, e2, e3, e4, e5, this, hd]
+    linarith only [hz0z, e2, e3, e4, e5, e6]
   exact mem_interior.2 ⟨_, hball, Metric.isOpen_ball, Metric.mem_ball_self hρpos⟩
 
 theorem exists_clearance {W : Finset ℝ³} (h : IsRupert W) : ∃ δ > 0, MinimalityExtra.HasClearance W δ := by

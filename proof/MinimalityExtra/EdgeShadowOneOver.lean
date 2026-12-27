@@ -51,27 +51,27 @@ theorem no_peak_lowerA (hl : l < 0) (hd0 : 0 < hd) (Dx : 0 ≤ x.2.1) (Dy' : 0 �
   obtain ⟨z1, z2, z3⟩ := y'
   simp only [SideK, br, secK, dep] at *
   subst hy
-  have hx2 : x2 = 0 := by nlinarith [a1.1]
+  have hx2 : x2 = 0 := by nlinarith only [Dx, h1, a1.1]
   subst hx2
-  have hz2 : z2 = 0 := by nlinarith [p2.1]
+  have hz2 : z2 = 0 := by nlinarith only [h0, Dy', p2.1]
   subst hz2
   have e1 : y1 ≤ x1 := by linarith [b1.1]
   have e2 : z1 ≤ y1 := by linarith [b2.1]
   have hsec : ∀ t : ℝ, k * 0 - l * t ≤ 0 → t ≤ 0 := fun t ht => by
     by_contra hc
-    nlinarith [mul_pos_of_neg_of_neg hl (show -t < 0 by linarith)]
+    linarith only [ht, mul_pos_of_neg_of_neg hl (show -t < 0 by linarith only [hc])]
   have e1' : y1 < x1 := by
     refine lt_of_le_of_ne e1 fun e => ?_
     subst e
-    have h3 : 0 < y3 - x3 := by nlinarith
+    have h3 : 0 < y3 - x3 := by nlinarith only [hd0, l1]
     have := hsec ((y3 - x3) * y1) (by have := p1.2 (by ring); linarith)
-    nlinarith
+    nlinarith only [hd0, h0, l1, this]
   have e2' : z1 < y1 := by
     refine lt_of_le_of_ne e2 fun e => ?_
     subst e
-    have h3 : 0 < y3 - z3 := by nlinarith
+    have h3 : 0 < y3 - z3 := by nlinarith only [hd0, l2]
     have := hsec ((y3 - z3) * (1 - z1)) (by have := a2.2 (by ring); linarith)
-    nlinarith
+    nlinarith only [hd0, h1, l2, this]
   have k1 : (y1 - x1) * (z3 - x3) - (y3 - x3) * (z1 - x1) ≤ 0 :=
     hsec _ (by have := s.2 (by ring); linarith)
   have k2 := mul_le_mul_of_nonneg_right k1 hd0.le
@@ -93,27 +93,27 @@ theorem no_peak_lowerB (hk : k < 0) (hd0 : 0 < hd) (Dx : 0 ≤ x.1) (Dy' : 0 ≤
   obtain ⟨z1, z2, z3⟩ := y'
   simp only [SideK, br, secK, dep] at *
   subst hy
-  have hx1 : x1 = 0 := by nlinarith [p1.1]
+  have hx1 : x1 = 0 := by nlinarith only [Dx, h0, p1.1]
   subst hx1
-  have hz1 : z1 = 0 := by nlinarith [b2.1]
+  have hz1 : z1 = 0 := by nlinarith only [h1, Dy', b2.1]
   subst hz1
   have e1 : x2 ≤ y2 := by linarith [a1.1]
   have e2 : y2 ≤ z2 := by linarith [a2.1]
   have hsec : ∀ t : ℝ, k * t - l * 0 ≤ 0 → 0 ≤ t := fun t ht => by
     by_contra hc
-    nlinarith [mul_pos_of_neg_of_neg hk (not_le.1 hc)]
+    linarith only [ht, mul_pos_of_neg_of_neg hk (not_le.1 hc)]
   have e1' : x2 < y2 := by
     refine lt_of_le_of_ne e1 fun e => ?_
     subst e
-    have h3 : 0 < y3 - x3 := by nlinarith
+    have h3 : 0 < y3 - x3 := by nlinarith only [hd0, l1]
     have := hsec (-((y3 - x3) * (1 - x2))) (by have := b1.2 (by ring); linarith)
-    nlinarith
+    nlinarith only [hd0, h1, l1, this]
   have e2' : y2 < z2 := by
     refine lt_of_le_of_ne e2 fun e => ?_
     subst e
-    have h3 : 0 < y3 - z3 := by nlinarith
+    have h3 : 0 < y3 - z3 := by nlinarith only [hd0, l2]
     have := hsec (-((y3 - z3) * y2)) (by have := p2.2 (by ring); linarith)
-    nlinarith
+    nlinarith only [hd0, h0, l2, this]
   have k1 : 0 ≤ (y2 - x2) * (z3 - x3) - (y3 - x3) * (z2 - x2) :=
     hsec _ (by have := s.2 (by ring); linarith)
   have k2 := mul_nonneg k1 hd0.le
@@ -132,18 +132,18 @@ theorem upper_rightK (hk : 0 < k) (hd0 : 0 < hd) (Dy' : 0 ≤ y'.1) (hy : y.1 = 
   obtain ⟨z1, z2, z3⟩ := y'
   simp only [SideK, br, secK, dep] at *
   subst hy hz
-  have hz1 : z1 = 0 := by nlinarith [b2.1]
+  have hz1 : z1 = 0 := by nlinarith only [h1, Dy', b2.1]
   subst hz1
   have e2 : y2 ≤ z2 := by linarith [a2.1]
   have hsec : ∀ t : ℝ, k * t - l * 0 ≤ 0 → t ≤ 0 := fun t ht => by
     by_contra hc
-    nlinarith [mul_pos hk (not_le.1 hc)]
+    linarith only [ht, mul_pos hk (not_le.1 hc)]
   have e2' : y2 < z2 := by
     refine lt_of_le_of_ne e2 fun e => ?_
     subst e
-    have h3 : 0 < y3 - z3 := by nlinarith
+    have h3 : 0 < y3 - z3 := by nlinarith only [hd0, l2]
     have := hsec ((y3 - z3) * (1 - y2)) (by have := b2.2 (by ring); linarith)
-    nlinarith
+    nlinarith only [hd0, h1, l2, this]
   have k1 : (z2 - y2) * (x3 - y3) - (z3 - y3) * (x2 - y2) ≤ 0 :=
     hsec _ (by have := s.2 (by ring); linarith)
   have k2 := mul_le_mul_of_nonneg_right k1 hd0.le
@@ -161,18 +161,18 @@ theorem upper_leftK (hk : 0 < k) (hd0 : 0 < hd) (Dx : 0 ≤ x.1) (hy : y.1 = 0) 
   obtain ⟨x1, x2, x3⟩ := x
   simp only [SideK, br, secK, dep] at *
   subst hy hz
-  have hx1 : x1 = 0 := by nlinarith [p1.1]
+  have hx1 : x1 = 0 := by nlinarith only [h0, Dx, p1.1]
   subst hx1
   have e1 : x2 ≤ y2 := by linarith [a1.1]
   have hsec : ∀ t : ℝ, k * t - l * 0 ≤ 0 → t ≤ 0 := fun t ht => by
     by_contra hc
-    nlinarith [mul_pos hk (not_le.1 hc)]
+    linarith only [ht, mul_pos hk (not_le.1 hc)]
   have e1' : x2 < y2 := by
     refine lt_of_le_of_ne e1 fun e => ?_
     subst e
-    have h3 : 0 < y3 - x3 := by nlinarith
+    have h3 : 0 < y3 - x3 := by nlinarith only [hd0, l1]
     have := hsec ((y3 - x3) * x2) (by have := p1.2 (by ring); linarith)
-    nlinarith
+    nlinarith only [hd0, h0, l1, this]
   have k1 : (y2 - x2) * (z3 - x3) - (y3 - x3) * (z2 - x2) ≤ 0 :=
     hsec _ (by have := s.2 (by ring); linarith)
   have k2 := mul_le_mul_of_nonneg_right k1 hd0.le
@@ -189,17 +189,17 @@ theorem no_peak_corner (hd0 : 0 < hd) {X Y Z c e : ℝ} (hX : 0 < X) (hY : 0 < Y
     (wa : hA < X * hA + Y * hB + Z * hd) (wb : hB < X * hA + Y * hB + Z * hd) : False := by
   have s1 : hA + c * hd < 0 := by
     by_contra h
-    nlinarith [mul_nonneg hx1.le (not_lt.1 h), mul_le_mul_of_nonneg_right hx hd0.le]
+    linarith only [l1, mul_nonneg hx1.le (not_lt.1 h), mul_le_mul_of_nonneg_right hx hd0.le]
   have s2 : hB + e * hd < 0 := by
     by_contra h
-    nlinarith [mul_nonneg hy2.le (not_lt.1 h), mul_le_mul_of_nonneg_right hy hd0.le]
+    linarith only [l2, mul_nonneg hy2.le (not_lt.1 h), mul_le_mul_of_nonneg_right hy hd0.le]
   have h1 : X * hA + Y * hB + Z * hd = X * (hA + c * hd) + Y * (hB + e * hd) := by rw [hZ]; ring
   rw [h1] at wa wb
   have c1 := mul_nonneg_of_nonpos_of_nonpos hc (neg_nonpos.2 hd0.le)
   have c2 := mul_nonneg_of_nonpos_of_nonpos he (neg_nonpos.2 hd0.le)
   rcases le_total (hA + c * hd) (hB + e * hd) with h | h
-  · nlinarith [mul_le_mul_of_nonneg_left h hX.le, mul_pos (sub_pos.2 hXY) (neg_pos.2 s2)]
-  · nlinarith [mul_le_mul_of_nonneg_left h hY.le, mul_pos (sub_pos.2 hXY) (neg_pos.2 s1)]
+  · linarith only [wb, c2, mul_le_mul_of_nonneg_left h hX.le, mul_pos (sub_pos.2 hXY) (neg_pos.2 s2)]
+  · linarith only [wa, c1, mul_le_mul_of_nonneg_left h hY.le, mul_pos (sub_pos.2 hXY) (neg_pos.2 s1)]
 
 end
 
@@ -427,12 +427,12 @@ theorem br_neg (h : QuadShadow V p q a b w c) : ∀ z ∈ V, z ≠ w →
   constructor <;> intro hne
   · have hB := hB hne
     rcases hs with e | e <;> subst e
-    · nlinarith [mul_pos o1 (sub_pos.2 hB)]
-    · nlinarith [mul_nonneg o2.le n1]
+    · linarith only [mul_pos o1 (sub_pos.2 hB)]
+    · nlinarith only [lA, o1, o2, o3, mul_nonneg o2.le n1]
   · have hA := hA hne
     rcases hs with e | e <;> subst e
-    · nlinarith [mul_nonneg o1.le n2]
-    · nlinarith [mul_pos o2 (sub_pos.2 hA)]
+    · nlinarith only [lB, o1, o2, o3, mul_nonneg o1.le n2]
+    · linarith only [mul_pos o2 (sub_pos.2 hA)]
 
 /-- The height of `w` is between those of `a` and `b`. -/
 theorem hasInwardMotion_of_between (h : QuadShadow V p q a b w c) {k l : ℝ} (hk : 0 < k) (hl : l < 0)
@@ -592,8 +592,8 @@ theorem hasInwardMotion_of_above (h : QuadShadow V p q a b w c) {k l : ℝ} (hk 
     obtain ⟨z1, z2, z3⟩ := t
     obtain ⟨X, Y, Z⟩ := W
     simp only [SideK, br, secK, dep] at *
-    have hx2 : x2 = 0 := by linarith [sa1.1]
-    have hz1 : z1 = 0 := by linarith [sb2.1]
+    have hx2 : x2 = 0 := by linarith only [Dx, sa1.1]
+    have hz1 : z1 = 0 := by linarith only [Dz, sb2.1]
     subst hx2 hz1
     exact no_peak_corner (hA := ⟪a - y, w'⟫) (hB := ⟪b - y, w'⟫) (x1 := x1) (x3 := x3) (y2 := z2) (y3 := z3) hd0 o.1 o.2.1 o.2.2 hr hs hwp
       (lt_of_le_of_ne Dx.1 fun e => nx e.symm rfl) (lt_of_le_of_ne Dz.2 fun e => nz rfl e.symm)
@@ -606,7 +606,7 @@ theorem hasInwardMotion_of_above (h : QuadShadow V p q a b w c) {k l : ℝ} (hk 
       generalize c z = t at *
       obtain ⟨z1, z2, z3⟩ := t
       simp only [SideK, br, secK] at *
-      have hz1 : z1 = 0 := by linarith [sb2.1]
+      have hz1 : z1 = 0 := by linarith only [Dz, sb2.1]
       subst hz1
       have := sp2.2 (by ring)
       refine ⟨rfl, le_antisymm ?_ Dz.2⟩
@@ -658,12 +658,12 @@ theorem hasInwardMotion_of_above' (h : QuadShadow V p q a b w c) {k l : ℝ} (hk
     have h4 := mul_neg_of_pos_of_neg (sub_pos.2 (not_le.1 hc)) αq
     have m1 : -(α a / α q) * α q * (c v).1 = -α a * (c v).1 := by rw [k1]
     have m2 : -(α b / α q) * α q * (c v).2.1 = -α b * (c v).2.1 := by rw [k2]
-    linarith
+    linarith only [h3, h4, m1, m2]
   · have h3 := e w h.hw
     rw [αw] at h3
     have h4 : ((c w).2.2 - (-(α a / α q) * (c w).1 + -(α b / α q) * (c w).2.1)) * α q = 0 := by
       linear_combination -h3 - (c w).1 * k1 - (c w).2.1 * k2
-    linarith [(mul_eq_zero.1 h4).resolve_right αq.ne]
+    linarith only [(mul_eq_zero.1 h4).resolve_right αq.ne]
 
 /-- `w` is level with `a`, and higher than `b`. -/
 theorem hasInwardMotion_of_level (h : QuadShadow V p q a b w c) (h1 : ⟪a, q - p⟫ = ⟪w, q - p⟫)
@@ -674,7 +674,7 @@ theorem hasInwardMotion_of_level (h : QuadShadow V p q a b w c) (h1 : ⟪a, q - 
     refine ⟨x / (2 * (|y| + 1)), by positivity, ?_⟩
     have h3 : x / (2 * (|y| + 1)) * (2 * (|y| + 1)) = x := div_mul_cancel₀ _ (by positivity)
     have h4 : 0 < x / (2 * (|y| + 1)) := by positivity
-    nlinarith [mul_nonneg h4.le (show 0 ≤ y + |y| by linarith [neg_abs_le y])]
+    linarith only [hx, h3, h4, mul_nonneg h4.le (show 0 ≤ y + |y| by linarith only [neg_abs_le y])]
   rcases lt_or_gt_of_ne hne with hn | hn
   · obtain ⟨δ, hδ, hpos⟩ := small (-⟪w - a, a - p⟫) (-⟪w - a, b - p⟫) (by linarith)
     refine h.hasInwardMotion_of_above' (k := -1) (l := -δ) (by norm_num) (by linarith) (Or.inr ⟨h1, ?_⟩) (Or.inl h2) hα αp αw αq
@@ -714,7 +714,7 @@ theorem hasInwardMotion_of_twoFacesButOne {V : Finset ℝ³} {φ ψ α β : ℝ�
     rw [φp, φa, φq] at e1
     rw [ψp, ψb, ψq] at e2
     have g1 : g 1 = 0 := (mul_eq_zero.1 (show g 1 * φ b = 0 by linarith)).resolve_right φb.ne
-    have g0 : g 0 = 0 := (mul_eq_zero.1 (show g 0 * ψ a = 0 by linarith)).resolve_right ψa.ne
+    have g0 : g 0 = 0 := (mul_eq_zero.1 (show g 0 * ψ a = 0 by linarith only [e2])).resolve_right ψa.ne
     rw [αp, g0, g1] at e3
     have g2 : g 2 = 0 := (mul_eq_zero.1 (show g 2 * α q = 0 by linarith)).resolve_right αq.ne
     intro i; fin_cases i <;> assumption
@@ -742,12 +742,12 @@ theorem hasInwardMotion_of_twoFacesButOne {V : Finset ℝ³} {φ ψ α β : ℝ�
     have := amin v hv h1 h2
     rw [eψ v] at this
     by_contra h
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.2 (not_lt.1 h)) ψa.le]
+    linarith only [this, mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.2 (not_lt.1 h)) ψa.le]
   have f2 : ∀ v ∈ V, v ≠ w → v ≠ b → (c v).2.1 < 1 := fun v hv h1 h2 => by
     have := bmin v hv h1 h2
     rw [eφ v] at this
     by_contra h
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.2 (not_lt.1 h)) φb.le]
+    linarith only [this, mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.2 (not_lt.1 h)) φb.le]
   have w1 : 0 < (c w).1 := lt_of_le_of_ne (n1 w hw) fun h => by
     have := eψ w
     rw [← h, zero_mul] at this

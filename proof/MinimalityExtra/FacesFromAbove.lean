@@ -102,7 +102,7 @@ theorem exists_third {V : Finset ℝ³} {n m e g₁ f₁ g₂ f₂ : ℝ³} (hpl
       have c2 : Continuous fun δ : ℝ => (1 - δ) * M + (1 - (1 - δ) ^ 2) * E := by fun_prop
       exact (c1.continuousAt.eventually_lt c2.continuousAt (by simpa using h)).filter_mono nhdsWithin_le_nhds
     · filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 by norm_num)] with δ hδ
-      have := mul_pos (show 0 < 1 - (1 - δ) ^ 2 by nlinarith [hδ.1, hδ.2]) (sub_pos.2 (h2 h))
+      have := mul_pos (show 0 < 1 - (1 - δ) ^ 2 by nlinarith only [hδ.1, hδ.2]) (sub_pos.2 (h2 h))
       rw [h]; linarith
   have ev1 : ∀ᶠ δ : ℝ in 𝓝[>] 0, ∀ g ∈ G, ⟪ν (1 - δ), g⟫ < ⟪ν (1 - δ), f₁⟫ := by
     refine (eventually_all_finset G).2 fun g hg => ?_
@@ -128,7 +128,7 @@ theorem exists_third {V : Finset ℝ³} {n m e g₁ f₁ g₂ f₂ : ℝ³} (hpl
   have p1 : 0 ≤ φ (1 - δ) := sub_nonneg.2 (sup'_le _ _ fun g hg => (k1 g hg).le.trans (le_sup' (fun x => ⟪ν (1 - δ), x⟫) (mem_filter.2 ⟨hf₁, n2⟩)))
   have p2 : φ (-(1 - δ)) ≤ 0 := sub_nonpos.2 (sup'_le _ _ fun f hf => (k2 f hf).le.trans (le_sup' (fun x => ⟪ν (-(1 - δ)), x⟫) (mem_filter.2 ⟨hg₂, n3⟩)))
   obtain ⟨s, hs, hs0⟩ := intermediate_value_Icc (by linarith [hδ.2]) cφ.continuousOn ⟨p2, p1⟩
-  have hs1 : 0 < 1 - s ^ 2 := by nlinarith [hs.1, hs.2, hδ.1, hδ.2]
+  have hs1 : 0 < 1 - s ^ 2 := by nlinarith only [hs.1, hs.2, hδ.1, hδ.2]
   obtain ⟨f, hf, ef⟩ := exists_mem_eq_sup' neF fun x => ⟪ν s, x⟫
   obtain ⟨g, hg, eg⟩ := exists_mem_eq_sup' neG fun x => ⟪ν s, x⟫
   have efg : ⟪ν s, g⟫ = ⟪ν s, f⟫ := by simp only [hφ] at hs0; linarith

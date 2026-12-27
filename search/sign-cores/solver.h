@@ -58,9 +58,6 @@ struct Constraint {
   std::vector<Term> terms;
   // The number of the relation or leaf.
   int id = -1;
-  // For learned clauses, the constraints that imply it by propagation, in
-  // this order.
-  std::vector<int> antecedents;
   double activity = 0.0;
   // The number of levels when it was learned.
   int glue = 0;
@@ -88,10 +85,6 @@ struct Solver {
   void UseLeaf(const Leaf &leaf, const std::vector<Literal> &clause);
   // Whether the signs of the atoms in use satisfy the constraints in use.
   Result Solve(int64_t max_conflicts);
-
-  // The constraints that the refutation uses, in order. The last one is the
-  // empty clause.
-  std::vector<int> UsedConstraints() const;
 
   const SolidType &type;
   Algebra algebra;
@@ -157,7 +150,6 @@ struct Solver {
                    Explanation *why) const;
   // The facts before f from which the constraint implies it.
   Explanation Explain(Fact f) const;
-  int UnitFor(Fact f);
 
   // The sign of the first nonzero one, or 0 if it isn't known.
   int LexSign(const Quantity *q, const int *scale, int n) const;
@@ -173,7 +165,7 @@ struct Solver {
 
   // Learns from facts that the constraints exclude together. False if that's
   // a refutation.
-  bool Learn(const std::vector<Fact> &facts, int constraint);
+  bool Learn(const std::vector<Fact> &facts);
   void Backtrack(int new_level);
   void Bump(int atom);
   bool Decide();
@@ -181,7 +173,7 @@ struct Solver {
 
   ArcFour rc;
   // Per fact.
-  std::vector<int> position, level, reason, unit;
+  std::vector<int> position, level, reason;
   std::vector<uint8_t> seen;
   // Per atom.
   std::vector<std::vector<int>> clause_watches, relation_watches;

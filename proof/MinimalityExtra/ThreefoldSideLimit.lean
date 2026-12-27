@@ -110,8 +110,8 @@ theorem middle_row_of_sym {x₀ z₀ g₀ : ℝ} (hg : -(1 / 2) < g₀) (hg1 : g
     · refine ((lcap i).eventually_lt o0 ?_).mono fun k hk _ => hk
       rcases hi with rfl | rfl | rfl
       · rw [c0]; exact r0
-      · rw [c4]; nlinarith
-      · rw [c6]; nlinarith
+      · rw [c4]; nlinarith only [hg1, hxz₀]
+      · rw [c6]; nlinarith only [hg1, hxz₀]
     · exact Eventually.of_forall fun k h => absurd h hi
   have elow : ∀ᶠ k in atTop, ∀ i, ⟪m k, sh (Ro k) (p k 1)⟫ ≤ ⟪m k, sh (Ro k) (cap (x k) (z k) (p k) i)⟫ := by
     refine eventually_all.2 fun i => ?_
@@ -123,9 +123,9 @@ theorem middle_row_of_sym {x₀ z₀ g₀ : ℝ} (hg : -(1 / 2) < g₀) (hg1 : g
       · change _ < ⟪sideNormal q 1, q 0⟫; rw [n0]; linarith
       · exact absurd rfl hi
       · change _ < ⟪sideNormal q 1, q 2⟫; rw [n2]; linarith
-      · change _ < ⟪sideNormal q 1, cap x₀ z₀ q 4⟫; rw [c4]; nlinarith
-      · change _ < ⟪sideNormal q 1, cap x₀ z₀ q 5⟫; rw [c5]; nlinarith
-      · change _ < ⟪sideNormal q 1, cap x₀ z₀ q 6⟫; rw [c6]; nlinarith
+      · change _ < ⟪sideNormal q 1, cap x₀ z₀ q 4⟫; rw [c4]; nlinarith only [hg1, hx1, hz]
+      · change _ < ⟪sideNormal q 1, cap x₀ z₀ q 5⟫; rw [c5]; nlinarith only [hg1, hxz₀]
+      · change _ < ⟪sideNormal q 1, cap x₀ z₀ q 6⟫; rw [c6]; nlinarith only [hg1, hx1, hz]
   have e10 := o1.eventually_lt o0 (by linarith)
   have ea : ∀ᶠ k in atTop, 0 < ⟪m k, sh (Ri k) (p k 0)⟫ + ⟪m k, sh (Ri k) (p k 2)⟫ - 2 * ⟪m k, sh (Ri k) (p k 1)⟫ :=
     ((i0.add i2).sub (i1.const_mul 2)).eventually (lt_mem_nhds (by linarith))
@@ -138,7 +138,7 @@ theorem middle_row_of_sym {x₀ z₀ g₀ : ℝ} (hg : -(1 / 2) < g₀) (hg1 : g
       have e1 : 1 - g₀ + -2 * (1 - g₀) + (1 - g₀) = 0 := by ring
       have := mul_pos (by linarith : 0 < 2 * ((2 * x₀ + z₀ - 1) / 3)) (mul_pos (by linarith : 0 < 1 + 2 * g₀) (by linarith : 0 < 12 * (1 - g₀)))
       rw [e1, sub_self, abs_zero]
-      linarith)
+      linarith only [this])
   have eg : ∀ᶠ k in atTop, g k < 1 := lg.eventually (gt_mem_nhds hg1)
   have eg' : ∀ᶠ k in atTop, 0 < 1 + 2 * g k := lG.eventually (lt_mem_nhds (by linarith))
   have ez : ∀ᶠ k in atTop, 0 < z k := lz.eventually (lt_mem_nhds hz)

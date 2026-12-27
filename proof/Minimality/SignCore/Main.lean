@@ -332,4 +332,53 @@ theorem hasInwardMotion_of_core {F : List Face} {fs : List (Finset (Fin 7))} {es
     HasInwardMotion (univ.image y) :=
   hasInwardMotion_of_core_except (cs := []) hF hfs ho hc (by simp) hR
 
+/-! ### For the proofs of the exceptions -/
+
+section
+variable {F : List Face} {y : Fin 7 → ℝ³} {N : ℕ → ℝ³}
+
+theorem Solid.injective (hS : Solid F (extend y) N) : Function.Injective y := by
+  intro i j hij
+  by_contra hne
+  have := hS.vertex_ne i.isLt j.isLt fun h => hne (Fin.ext h)
+  rw [extend_fin, extend_fin] at this; exact this hij
+
+theorem Solid.inner_eq_zero (hS : Solid F (extend y) N) (t : ℕ) (a b : Fin 7) (ha : (face F t).has a = true) (hb : (face F t).has b = true) :
+    ⟪N t, y a - y b⟫ = 0 := by
+  have := hS.plane ha hb
+  rwa [extend_fin, extend_fin] at this
+
+theorem Solid.inner_neg (hS : Solid F (extend y) N) (t : ℕ) (a b : Fin 7) (ha : (face F t).has a = false) (hb : (face F t).has b = true) :
+    ⟪N t, y a - y b⟫ < 0 := by
+  have := hS.above hb ha a.isLt
+  rw [extend_fin, extend_fin, ← neg_sub, inner_neg_right] at this; linarith
+
+theorem vec_extend (a b : Fin 7) : vec (extend y) N (8 * a + b) = y a - y b := by
+  have := vec_edge (x := extend y) (N := N) (a := a) (b := b) (by omega) (by omega)
+  rwa [extend_fin, extend_fin] at this
+
+theorem isZero_iff {r : ℝ} : (0b101 : ℕ).testBit (bit (SignType.sign r)) = false ↔ r = 0 := by
+  rw [← sign_eq_zero_iff]; cases SignType.sign r <;> decide
+
+theorem isNeg_iff {r : ℝ} : (0b110 : ℕ).testBit (bit (SignType.sign r)) = false ↔ r < 0 := by
+  rw [← sign_eq_neg_one_iff]; cases SignType.sign r <;> decide
+
+theorem isPos_iff {r : ℝ} : (0b011 : ℕ).testBit (bit (SignType.sign r)) = false ↔ 0 < r := by
+  rw [← sign_eq_one_iff]; cases SignType.sign r <;> decide
+
+end
+
+/-- A vector orthogonal to three pairwise orthogonal nonzero vectors is zero. -/
+theorem eq_zero_of_orth3 {a b c z : ℝ³} (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0) (hab : ⟪a, b⟫ = 0) (hac : ⟪a, c⟫ = 0)
+    (hbc : ⟪b, c⟫ = 0) (h1 : ⟪z, a⟫ = 0) (h2 : ⟪z, b⟫ = 0) (h3 : ⟪z, c⟫ = 0) : z = 0 := by
+  by_contra hz
+  have key : LinearIndependent ℝ ![a, b, c, z] := by
+    refine linearIndependent_of_ne_zero_of_inner_eq_zero ?_ ?_
+    · intro i; fin_cases i <;> simpa using ‹_›
+    · intro i j hij
+      fin_cases i <;> fin_cases j <;> simp at hij ⊢ <;>
+        first | assumption | rwa [real_inner_comm]
+  have := key.fintype_card_le_finrank
+  simp at this
+
 end Minimality.SignCore

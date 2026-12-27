@@ -154,21 +154,21 @@ private theorem IsCcwPolygon.cross2_fan_pos {k : ℕ} [NeZero k] {p : ZMod k →
     rcases eq_or_lt_of_le h1 with h | h
     · subst h
       have := hlst 1 le_rfl (by omega)
-      rw [cross2_self]; linarith
+      rw [cross2_self]; linarith only [this]
     rcases eq_or_lt_of_le h2 with h' | h'
     · subst h'
       have := hfirst (k - 1) (by omega) (by omega)
-      rw [cross2_self]; linarith
-    linarith [hfirst m (by omega) (by omega), hlst m (by omega) h']
+      rw [cross2_self]; linarith only [this]
+    linarith only [hfirst m (by omega) (by omega), hlst m (by omega) h']
   -- transitivity of the orientation inside the half-plane left of `d`
   have htrans : ∀ x y w : ℝ², 0 < cross2 d x → 0 < cross2 d y → 0 < cross2 d w →
       0 < cross2 x y → 0 < cross2 y w → 0 < cross2 x w := by
     intro x y w hx hy hw hxy hyw
     have id : cross2 x y * cross2 d w + cross2 y w * cross2 d x + cross2 w x * cross2 d y = 0 := by
       simp only [cross2]; ring
-    have : cross2 w x * cross2 d y < 0 := by nlinarith [mul_pos hxy hw, mul_pos hyw hx]
+    have : cross2 w x * cross2 d y < 0 := by linarith only [id, mul_pos hxy hw, mul_pos hyw hx]
     have : cross2 w x < 0 := by
-      by_contra hc; push Not at hc; nlinarith [mul_nonneg hc hy.le]
+      by_contra hc; push Not at hc; linarith only [this, mul_nonneg hc hy.le]
     rw [cross2_comm]; linarith
   have key : ∀ n : ℕ, ∀ b, b = a + 1 + n → b < k → 0 < cross2 (v a) (v b) := by
     intro n
@@ -289,7 +289,7 @@ theorem hasHorizontalDoubleNormal_of_forces_robust {k : ℕ} [NeZero k] (p : ZMo
         rcases Nat.eq_zero_or_pos a with rfl | ha0
         · have hk0 : ζ d = ζ 0 := by rw [← hmod d, hdk', Nat.mod_self]
           rw [hk0]
-          exact ⟨fun h => by linarith [h.1, h.2], fun h => by linarith [h.1, h.2]⟩
+          exact ⟨fun h => by linarith [h.1, h.2], fun h => by linarith only [e, h.1, h.2]⟩
         -- rotate so that the wrap-around position comes last
         have key := hz.noLevelRun (B + a) 0 (b - a) (c - a) (d - a) (by omega) (by omega)
           (by omega) (by omega)

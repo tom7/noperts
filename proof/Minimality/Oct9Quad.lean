@@ -68,9 +68,9 @@ private theorem far_edge_pos {V : Finset ℝ³} {x x' y P Q : ℝ³} (G : FacetF
     have hα : 0 < H.f y - H.f x := by linarith
     have hβ : 0 < -(G.f y - G.f x) := by rw [G.hP]; linarith
     by_cases hzx : z = x
-    · subst hzx; rw [G.hP]; nlinarith [H.neg z hz hxx' hzQ hzP]
+    · subst hzx; rw [G.hP]; nlinarith only [hGy, H.neg z hz hxx' hzQ hzP]
     by_cases hzx' : z = x'
-    · subst hzx'; rw [H.hP]; nlinarith [G.neg z hz (Ne.symm hxx') hzQ hzP]
+    · subst hzx'; rw [H.hP]; nlinarith only [hq, G.neg z hz (Ne.symm hxx') hzQ hzP]
     nlinarith [G.neg z hz hzx hzQ hzP, H.neg z hz hzx' hzQ hzP]
   refine det3_pos_of_combo G.hN H.hN G.hR G.hQ H.hR H.hQ ?_ href (key r hr hrP hrQ)
     (key w hw hwP hwQ)
@@ -176,13 +176,13 @@ theorem quad_edge_lower {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
     have e : ⟪F.ab'c.N, L⟫ = lam * F.ab'c.f y := by
       rw [← hGu, ← real_inner_smul_right, ← hpar]
     rw [hGL] at e
-    nlinarith
+    nlinarith only [hS₄, hGp', hGy, e]
   have huu : 0 < ⟪u, u⟫ := real_inner_self_pos.mpr hu
   have hLu : ⟪L, u⟫ < 0 := by
     have : ⟪L, u⟫ = lam * ⟪u, u⟫ := by
       conv_lhs => rw [hpar]
       rw [real_inner_smul_left]
-    rw [this]; nlinarith
+    rw [this]; nlinarith only [hlam, huu]
   simp only [L, inner_sub_left, inner_add_left, real_inner_smul_left] at hLu
   linarith
 
@@ -376,7 +376,7 @@ theorem hasInwardMotion_quad_edge {x x' y y' p p' : ℝ³} (F : OctFacets x x' y
       (by rw [det3_swap12]; linarith) (by rwa [min_comm]) (by
         rintro ⟨h1, h2, h3⟩; exact htouch ⟨h1.symm, by linarith, h3⟩)
     convert this using 1
-    ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * - htouch; tauto
   · exact hasInwardMotion_quad_edge_core F hq₁ hq₂ hpos hgood htouch
 
 end Minimality

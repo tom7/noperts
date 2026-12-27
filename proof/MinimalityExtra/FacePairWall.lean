@@ -514,7 +514,8 @@ theorem hasInwardMotion {u : ℝ³} (hV : ConvexIndependent ℝ ((↑) : V → �
         change 0 < ρ * det3 (b - d) (v.1 - d) u₁
         rw [det_flip b d v.1]
         by_contra! hc
-        nlinarith [mul_neg_of_neg_of_pos h h3, mul_nonneg (sq_nonneg s) (show 0 ≤ ρ * det3 (d - b) (v.1 - b) u₁ by linarith)]
+        linarith only [mul_neg_of_neg_of_pos h h3,
+          mul_nonneg (sq_nonneg s) (show 0 ≤ ρ * det3 (d - b) (v.1 - b) u₁ by linarith only [hc])]
       exact hda (congrArg Subtype.val (sdb.tail_unique sab))
     · rcases mul_eq_zero.1 h with h | h
       · rw [h, zero_mul] at ha'; exact absurd ha' (lt_irrefl _)
@@ -525,7 +526,7 @@ theorem hasInwardMotion {u : ℝ³} (hV : ConvexIndependent ℝ ((↑) : V → �
         rw [det_smul]
         change 0 < ρ * det3 (d - b) (v.1 - b) u₁
         by_contra! hc
-        nlinarith [mul_pos h h3, mul_nonneg (sq_nonneg s) (show 0 ≤ -(ρ * det3 (d - b) (v.1 - b) u₁) by linarith)]
+        linarith only [mul_pos h h3, mul_nonneg (sq_nonneg s) (show 0 ≤ -(ρ * det3 (d - b) (v.1 - b) u₁) by linarith)]
       exact h12.head_unique sbd
   set x : ZMod k → ℝ³ := fun i => (l i).1 with hx
   have hxinj : Function.Injective x := fun i j h => hlinj (Subtype.ext h)

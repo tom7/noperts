@@ -101,9 +101,10 @@ theorem Corner.tip_left (H : Corner q) : 0 < q 1 0 * (q 0 1 + q 0 2) - q 0 0 * (
   have h := H.h
   rcases le_total (q 0 0) (q 1 0) with k | k
   · linarith
-  · have h1 : (q 1 1 + q 1 2 - 1) * q 0 0 < (q 0 1 + q 0 2 - 1) * q 0 0 := by nlinarith [mul_le_mul_of_nonneg_left k (sub_pos.2 h).le]
+  · have h1 : (q 1 1 + q 1 2 - 1) * q 0 0 < (q 0 1 + q 0 2 - 1) * q 0 0 :=
+      by linarith only [f1, mul_le_mul_of_nonneg_left k (sub_pos.2 h).le]
     have h2 := lt_of_mul_lt_mul_right h1 (H.pos 0 0).le
-    nlinarith [mul_nonneg (sub_nonneg.2 k) (add_pos (H.pos 1 1) (H.pos 1 2)).le, mul_pos (sub_pos.2 w) (sub_pos.2 h2)]
+    linarith only [s, h2]
 
 /-- The part of the screen determinant at `e = 0`. -/
 def C0 (a b c : Fin 3 → ℝ) : ℝ := (b 0 - a 0) * ((c 1 - a 1) + (c 2 - a 2)) - ((b 1 - a 1) + (b 2 - a 2)) * (c 0 - a 0)
@@ -236,17 +237,19 @@ theorem corner (hF : ∀ s ∈ Faces, ∃ m, IsOuterNormal x s m) (hq : Coordina
   rw [k2] at k3 k4 k5
   rw [l2] at l3 l4 l5
   rw [l1'] at l5'
-  have r1 := face_sum (m := ⟪n, x 1 - x 6⟫) (b := q 1 0) (c := q 1 2) l0 (pos 1 1) (by linarith) l1
-  have x0 := face_value (m := ⟪n, x 1 - x 6⟫) (b := q 1 0) (c := q 1 2) (u := q 0 1) (v := q 0 0) (d := q 0 2) l0 (pos 1 1) (by linarith) (by linarith)
-  have x2 := face_value (m := ⟪n, x 1 - x 6⟫) (b := q 1 0) (c := q 1 2) (u := q 2 1) (v := q 2 0) (d := q 2 2) l0 (pos 1 1) (by linarith) (by linarith)
+  have r1 := face_sum (m := ⟪n, x 1 - x 6⟫) (b := q 1 0) (c := q 1 2) l0 (pos 1 1) (by linarith only [l4]) l1
+  have x0 := face_value (m := ⟪n, x 1 - x 6⟫) (b := q 1 0) (c := q 1 2) (u := q 0 1) (v := q 0 0) (d := q 0 2) l0 (pos 1 1)
+    (by linarith only [l4]) (by linarith)
+  have x2 := face_value (m := ⟪n, x 1 - x 6⟫) (b := q 1 0) (c := q 1 2) (u := q 2 1) (v := q 2 0) (d := q 2 2) l0 (pos 1 1)
+    (by linarith only [l4]) (by linarith)
   exact {
     pos := pos
     r0 := face_sum k0 (pos 0 0) k3 k1
     r1 := by linarith
-    r2 := by linarith [face_sum (m := ⟪n', x 2 - x 6⟫) (b := q 2 0) (c := q 2 1) l0' (pos 2 2) (by linarith) l2']
+    r2 := by linarith [face_sum (m := ⟪n', x 2 - x 6⟫) (b := q 2 0) (c := q 2 1) l0' (pos 2 2) (by linarith only [l5']) l2']
     f1 := face_value k0 (pos 0 0) k3 k4
     f2 := face_value k0 (pos 0 0) k3 k5
-    s := first_convex j0 j4 j5 j2 j3 (by linarith) x0 x2 a
+    s := first_convex j0 j4 j5 j2 j3 (by linarith only [r1]) x0 x2 a
     w := w
     h := h
     a := a

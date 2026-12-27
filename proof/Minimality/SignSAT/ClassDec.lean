@@ -73,4 +73,43 @@ theorem holdsW_atom_ne {g : Geo} {a : V} (h : rho g a = decide (0 < g.atom a)) {
     show evalL (rho g) (true, a) = true
     simp [evalL, h, hl]
 
+/-! ### What the literals of a class clause say -/
+
+/-- Both signs of a `T` atom: the inner product is not zero. -/
+theorem holds_ne_iff (g : Geo) (e f : Nat) (C : List LitW) :
+    HoldsW (rhoW g) ((true, W.base (V.tp e f)) :: (true, W.base (V.tq e f)) :: C) ↔
+      (⟪g.vv e, g.vv f⟫ ≠ 0 ∨ HoldsW (rhoW g) C) := by
+  have h : ∀ l, HoldsW (rhoW g) (l :: C) ↔ evalW (rhoW g) l = true ∨ HoldsW (rhoW g) C := fun l => by simp [HoldsW]
+  have h1 : evalW (rhoW g) (true, W.base (V.tp e f)) = true ↔ 0 < ⟪g.vv e, g.vv f⟫ := by
+    show evalL (rho g) (true, V.tp e f) = true ↔ _
+    simp [evalL, rho]
+  have h2 : evalW (rhoW g) (true, W.base (V.tq e f)) = true ↔ ⟪g.vv e, g.vv f⟫ < 0 := by
+    show evalL (rho g) (true, V.tq e f) = true ↔ _
+    simp [evalL, rho]
+  have h3 : HoldsW (rhoW g) ((true, W.base (V.tp e f)) :: (true, W.base (V.tq e f)) :: C) ↔
+      evalW (rhoW g) (true, W.base (V.tp e f)) = true ∨ evalW (rhoW g) (true, W.base (V.tq e f)) = true ∨
+        HoldsW (rhoW g) C := by simp [HoldsW]
+  rw [h3, h1, h2, ← or_assoc, or_comm (a := 0 < _), ← lt_or_lt_iff_ne]
+
+/-- A negated `T` atom: the inner product is not positive. -/
+theorem holds_npos_iff (g : Geo) (e f : Nat) (C : List LitW) :
+    HoldsW (rhoW g) ((false, W.base (V.tp e f)) :: C) ↔ (⟪g.vv e, g.vv f⟫ ≤ 0 ∨ HoldsW (rhoW g) C) := by
+  have h1 : evalW (rhoW g) (false, W.base (V.tp e f)) = true ↔ ⟪g.vv e, g.vv f⟫ ≤ 0 := by
+    show evalL (rho g) (false, V.tp e f) = true ↔ _
+    simp [evalL, rho]
+  rw [← h1]; simp [HoldsW]
+
+/-- A negated `T` atom: the inner product is not negative. -/
+theorem holds_nneg_iff (g : Geo) (e f : Nat) (C : List LitW) :
+    HoldsW (rhoW g) ((false, W.base (V.tq e f)) :: C) ↔ (0 ≤ ⟪g.vv e, g.vv f⟫ ∨ HoldsW (rhoW g) C) := by
+  have h1 : evalW (rhoW g) (false, W.base (V.tq e f)) = true ↔ 0 ≤ ⟪g.vv e, g.vv f⟫ := by
+    show evalL (rho g) (false, V.tq e f) = true ↔ _
+    simp [evalL, rho]
+  rw [← h1]; simp [HoldsW]
+
+/-- An edge view of the real data. -/
+theorem vv_geoF (F : S0xFac Shape.nF fS x) (e : Nat) (h : e < 21) {a b : Fin 7} (ha : EA e = a.val) (hb : EB e = b.val) :
+    (geoF F).vv e = x a - x b := by
+  rw [vv_lt _ h, Geo.dv, ha, hb, geoF_x, geoF_x]
+
 end Minimality.SignSAT

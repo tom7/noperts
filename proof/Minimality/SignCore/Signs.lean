@@ -7,7 +7,7 @@ public import MathlibSubset
 /-!
 # Sign cores (1): refutations with the signs of numbers
 
-Some real numbers, the atoms, have unknown signs `σ i`. A state is a set of facts "atom `i` does not have the sign `s`", stored as the bit `3 i + s` of a
+Some real numbers, the atoms, have unknown signs `σ i`. A state is a set of facts "atom `i` does not have the sign `s`", stored as the bit `32 + 3 i + s` of a
 natural number (`s` is 0, 1, 2 for negative, zero, positive). It is `Valid` if its facts are true. What we know about the atoms are constraints:
 
 * a clause `C`: the facts of the state `C` are not all true;
@@ -15,6 +15,9 @@ natural number (`s` is 0, 1, 2 for negative, zero, positive). It is `Valid` if i
 
 A lemma is a new clause `C`. Its proof starts from the state `C` and adds facts, each of them by one constraint, until a constraint is violated. `follow` (in `Check`) runs such a proof and
 `follow_sound` says that it can be trusted.
+
+The lowest 32 bits of a state say nothing; they are a label. The kernel looks up the terms that it has evaluated by a hash, and the hash of a number depends only on its lowest 64
+bits. Without labels most states would have the same hash, and the time would grow with the square of their number.
 -/
 
 namespace Minimality.SignCore
@@ -26,13 +29,22 @@ def bit : SignType → ℕ
   | .pos => 2
 
 /-- The facts of the state are true: no atom has a sign that the state excludes. -/
-def Valid (σ : ℕ → SignType) (S : ℕ) : Prop := ∀ i, S.testBit (3 * i + bit (σ i)) = false
+def Valid (σ : ℕ → SignType) (S : ℕ) : Prop := ∀ i, S.testBit (32 + (3 * i + bit (σ i))) = false
 
-/-- The excluded signs of an atom, or any three bits from the place `3 i`. -/
+/-- The digit number `i` in base 8. -/
 def at3 (S i : ℕ) : ℕ := Nat.land (Nat.shiftRight S (Nat.mul 3 i)) 7
 
-/-- The set `m` of signs at the atom `i`. -/
+/-- The digit `m` at the place `i`. -/
 def put (m i : ℕ) : ℕ := Nat.shiftLeft m (Nat.mul 3 i)
+
+/-- The excluded signs of the atom `i`. -/
+def factsAt (S i : ℕ) : ℕ := Nat.land (Nat.shiftRight S (Nat.add 32 (Nat.mul 3 i))) 7
+
+/-- The state that excludes the set `m` of signs for the atom `i`. -/
+def fact (m i : ℕ) : ℕ := Nat.shiftLeft m (Nat.add 32 (Nat.mul 3 i))
+
+/-- A state without facts. -/
+def label (n : ℕ) : ℕ := Nat.land n 4294967295
 
 /-- Evaluates a number before it is used. -/
 def force {α : Type} (n : ℕ) (f : ℕ → α) : α := Nat.rec (f 0) (fun m _ => f (Nat.succ m)) n
@@ -48,20 +60,31 @@ theorem testBit_at3 (S i : ℕ) {b : ℕ} (hb : b < 3) : (at3 S i).testBit b = S
 
 theorem at3_lt (S i : ℕ) : at3 S i < 8 := Nat.lt_succ_of_le Nat.and_le_right
 
-theorem Valid.at3 {σ : ℕ → SignType} {S : ℕ} (h : Valid σ S) (i : ℕ) : (at3 S i).testBit (bit (σ i)) = false := by
-  rw [testBit_at3 _ _ (bit_lt _), h i]
+theorem testBit_factsAt (S i : ℕ) {b : ℕ} (hb : b < 3) : (factsAt S i).testBit b = S.testBit (32 + (3 * i + b)) := by
+  have h7 : (7 : ℕ).testBit b = true := by interval_cases b <;> rfl
+  show (S >>> (32 + 3 * i) &&& 7).testBit b = _
+  rw [Nat.testBit_and, Nat.testBit_shiftRight, h7, Bool.and_true, Nat.add_assoc]
+
+theorem factsAt_lt (S i : ℕ) : factsAt S i < 8 := Nat.lt_succ_of_le Nat.and_le_right
+
+theorem Valid.factsAt {σ : ℕ → SignType} {S : ℕ} (h : Valid σ S) (i : ℕ) : (factsAt S i).testBit (bit (σ i)) = false := by
+  rw [testBit_factsAt _ _ (bit_lt _), h i]
+
+theorem valid_label (σ : ℕ → SignType) (n : ℕ) : Valid σ (label n) := fun i => by
+  show (n &&& 4294967295).testBit _ = false
+  rw [Nat.testBit_and, Nat.testBit_lt_two_pow (x := 4294967295) (lt_of_lt_of_le (b := 2 ^ 32) (by norm_num) (Nat.pow_le_pow_right two_pos (by omega))), Bool.and_false]
 
 theorem valid_or {σ : ℕ → SignType} {S T : ℕ} (hS : Valid σ S) (hT : Valid σ T) : Valid σ (Nat.lor S T) := fun i => by
   show (S ||| T).testBit _ = false
   rw [Nat.testBit_or, hS i, hT i]; rfl
 
 /-- What a set at one atom says. -/
-theorem valid_put {σ : ℕ → SignType} {m i : ℕ} (hm : m < 8) (h : m.testBit (bit (σ i)) = false) : Valid σ (put m i) := fun j => by
-  show (m <<< (3 * i)).testBit _ = false
+theorem valid_put {σ : ℕ → SignType} {m i : ℕ} (hm : m < 8) (h : m.testBit (bit (σ i)) = false) : Valid σ (fact m i) := fun j => by
+  show (m <<< (32 + 3 * i)).testBit _ = false
   rw [Nat.testBit_shiftLeft]
   rcases lt_trichotomy i j with hij | rfl | hij
   · rw [Nat.testBit_lt_two_pow (x := m) (lt_of_lt_of_le (b := 2 ^ 3) (by omega) (Nat.pow_le_pow_right two_pos (by omega)))]; simp
-  · simp [h]
+  · rw [show 32 + (3 * i + bit (σ i)) - (32 + 3 * i) = bit (σ i) by omega, h, Bool.and_false]
   · have := bit_lt (σ j)
     rw [decide_eq_false (by omega)]; rfl
 
@@ -79,7 +102,7 @@ inductive Term where
 /-- The signs that a term can't have in this state. -/
 def Term.excluded (S : ℕ) : Term → ℕ
   | .unknown => 0
-  | .mk s i j => at3 productTable (Nat.add (Nat.mul 64 (bit s)) (Nat.add (Nat.mul 8 (at3 S i)) (at3 S j)))
+  | .mk s i j => at3 productTable (Nat.add (Nat.mul 64 (bit s)) (Nat.add (Nat.mul 8 (factsAt S i)) (factsAt S j)))
 
 /-- The number `r` is a value of the term. -/
 def Term.Value (σ : ℕ → SignType) : Term → ℝ → Prop
@@ -95,7 +118,7 @@ theorem Term.excluded_sound {σ : ℕ → SignType} {S : ℕ} (hS : Valid σ S) 
   | unknown => exact Nat.zero_testBit _
   | mk s i j =>
     rw [show SignType.sign r = _ from h]
-    exact productTable_ok _ _ _ _ (at3_lt _ _) _ (at3_lt _ _) (hS.at3 i) (hS.at3 j)
+    exact productTable_ok _ _ _ _ (factsAt_lt _ _) _ (factsAt_lt _ _) (hS.factsAt i) (hS.factsAt j)
 
 /-! ### Constraints -/
 
@@ -212,7 +235,7 @@ theorem Constraint.violated_sound {σ : ℕ → SignType} {S : ℕ} (hS : Valid 
 
 /-- **One step.** If the constraint is violated as soon as atom `i` has a sign in `m`, then it has none of them. -/
 theorem valid_step {σ : ℕ → SignType} {S : ℕ} (hS : Valid σ S) {c : Constraint} (hc : c.Holds σ) {m i : ℕ} (hm : m < 8)
-    (h : c.violated (Nat.lor S (put (Nat.xor 7 m) i)) = true) : Valid σ (Nat.lor S (put m i)) := by
+    (h : c.violated (Nat.lor S (fact (Nat.xor 7 m) i)) = true) : Valid σ (Nat.lor S (fact m i)) := by
   refine valid_or hS (valid_put hm ?_)
   by_contra hn
   refine Constraint.violated_sound (valid_or hS (valid_put (Nat.xor_lt_two_pow (n := 3) (by norm_num) hm) ?_)) h hc
@@ -233,11 +256,11 @@ def Known.Holds (σ : ℕ → SignType) : Known → Prop
   | .one c => c.Holds σ
   | .node a b => a.Holds σ ∧ b.Holds σ
 
-/-- The constraint with the number `n`; one that says nothing if there is none. -/
-def Known.get : ℕ → Known → ℕ → Constraint
-  | _, .one c, _ => c
-  | d + 1, .node a b, n => bif Nat.beq (Nat.land n 1) 0 then a.get d (Nat.shiftRight n 1) else b.get d (Nat.shiftRight n 1)
-  | _, _, _ => .relation []
+/-- The constraint with the number `n`; one that says nothing if there is none. (This and `follow` use recursors, because the kernel needs less time for them than for a recursive
+definition.) -/
+noncomputable def Known.get : Known → ℕ → Constraint :=
+  Known.rec (fun _ => .relation []) (fun c _ => c)
+    fun _ _ left right n => bif Nat.beq (Nat.land n 1) 0 then left (Nat.shiftRight n 1) else right (Nat.shiftRight n 1)
 
 /-- With the constraint `c` as number `n`. -/
 def Known.insert (c : Constraint) : ℕ → Known → ℕ → Known
@@ -290,14 +313,14 @@ theorem Known.insertThen_eq {α : Type} (c : Constraint) : ∀ (d : ℕ) (t : Kn
     · simp
     · simp
 
-theorem Known.get_holds {σ : ℕ → SignType} : ∀ (d : ℕ) (k : Known) (n : ℕ), k.Holds σ → (k.get d n).Holds σ
-  | 0, .none, _, _ | 0, .node _ _, _, _ | _ + 1, .none, _, _ => ⟨[], .nil, rfl⟩
-  | 0, .one _, _, h | _ + 1, .one _, _, h => h
-  | d + 1, .node a b, n, h => by
-    rw [Known.get]
+theorem Known.get_holds {σ : ℕ → SignType} : ∀ (k : Known) (n : ℕ), k.Holds σ → (k.get n).Holds σ
+  | .none, _, _ => ⟨[], .nil, rfl⟩
+  | .one _, _, h => h
+  | .node a b, n, h => by
+    show (bif Nat.beq (Nat.land n 1) 0 then a.get (Nat.shiftRight n 1) else b.get (Nat.shiftRight n 1)).Holds σ
     cases Nat.beq (Nat.land n 1) 0
-    · exact b.get_holds d _ h.2
-    · exact a.get_holds d _ h.1
+    · exact b.get_holds _ h.2
+    · exact a.get_holds _ h.1
 
 theorem Known.insert_holds {σ : ℕ → SignType} {c : Constraint} (hc : c.Holds σ) : ∀ (d : ℕ) (k : Known) (n : ℕ), k.Holds σ → (k.insert c d n).Holds σ
   | 0, _, _, _ => hc

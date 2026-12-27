@@ -605,7 +605,7 @@ theorem Cap.triangle' (H : Cap x q t f)
     intro y a b c r hy hs h0 h1 h2
     have hs' : a - r * v₀ + (b - r * v₁) + (c - r * v₂) = 1 := by linear_combination hs - r * hv
     refine ⟨-r, _, _, _, h0, h1, h2, hs', ?_⟩
-    have e : (a - r * v₀) = 1 - (b - r * v₁) - (c - r * v₂) := by linarith
+    have e : (a - r * v₀) = 1 - (b - r * v₁) - (c - r * v₂) := by linarith only [hs']
     have hy' : y = x 6 + (a • (x 0 - x 6) + b • (x 1 - x 6) + c • (x 2 - x 6)) := by rw [← hy]; abel
     rw [hy']
     have : (1 : ℝ) • x 6 = (a - r * v₀ + (b - r * v₁) + (c - r * v₂)) • x 6 := by rw [hs']
@@ -623,7 +623,7 @@ theorem Cap.triangle' (H : Cap x q t f)
     · -- the coordinates of a convex combination
       rw [Fin.sum_univ_seven] at hc
       have pos : ∀ {a b d e : ℝ}, 0 < a → 0 < b → 0 < d → 0 < e → ∀ l, 0 ≤ c l → 0 < c l + c 3 * a + c 4 * b + c 5 * d + c 6 * e := fun ha hb hd he l hl => by
-        linarith [mul_nonneg (c0 3) ha.le, mul_nonneg (c0 4) hb.le, mul_nonneg (c0 5) hd.le, mul_pos c6 he]
+        linarith only [hl, mul_nonneg (c0 3) ha.le, mul_nonneg (c0 4) hb.le, mul_nonneg (c0 5) hd.le, mul_pos c6 he]
       refine key _ (c 0 + c 3 * q 0 0 + c 4 * q 1 0 + c 5 * q 2 0) (c 1 + c 3 * q 0 1 + c 4 * q 1 1 + c 5 * q 2 1) (c 2 + c 3 * q 0 2 + c 4 * q 1 2 + c 5 * q 2 2)
         (c 3 * r₀ + c 4 * r₁ + c 5 * r₂ - c 6) ?_ ?_ ?_ ?_ ?_
       · have : ∑ i, c i • x i - x 6 = c 0 • (x 0 - x 6) + c 1 • (x 1 - x 6) + c 2 • (x 2 - x 6) + c 3 • (x 3 - x 6) + c 4 • (x 4 - x 6) + c 5 • (x 5 - x 6) := by
@@ -764,8 +764,9 @@ theorem Solid.quad_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x
   have w1 : ⟪t 1, u⟫ = -s₁ := by rw [hu, comb, H.nt1, e3, e4]; ring
   have w2 : ⟪t 2, u⟫ = 0 := by rw [hu, comb, e5, e6]; ring
   obtain ⟨m1, m2, m3, m4, -⟩ := H.sides hD u (x 2 - x 6)
-  refine fun V hV => rim4_of (v := x 2 - x 6) H.injective hu0 0 1 3 2 (by decide) (hV.path (by decide)) (m1 (.inl (by linarith)) (.inr ⟨w2, by rw [H.nt2]; norm_num⟩)) (m2 (.inl hg1) (.inl hf0)) (m3 (.inl hg2) (.inl hf0))
-    (m4 (.inr ⟨hf1, by rw [H.nf1]; norm_num⟩) (.inl (by linarith))) ?_ ?_
+  refine fun V hV => rim4_of (v := x 2 - x 6) H.injective hu0 0 1 3 2 (by decide) (hV.path (by decide))
+    (m1 (.inl (by linarith only [h0, h1, v2])) (.inr ⟨w2, by rw [H.nt2]; norm_num⟩)) (m2 (.inl hg1) (.inl hf0)) (m3 (.inl hg2) (.inl hf0))
+    (m4 (.inr ⟨hf1, by rw [H.nf1]; norm_num⟩) (.inl (by linarith only [h1, w1]))) ?_ ?_
   · intro a b c d
     rcases h with h | h <;> linarith
   · intro a b c d
@@ -784,7 +785,7 @@ theorem Solid.quad_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x
       have α : 0 < q 0 1 * (s₀ + s₁) - (q 0 0 + q 0 1 + q 0 2 - 1) * s₁ := by
         have := mul_pos h1 (sub_pos.2 k3)
         have e : q 0 1 * (s₀ + s₁ * φ₁) = 0 := by rw [hf1, mul_zero]
-        linarith
+        linarith only [this, e]
       have ρ : 0 < (q 0 0 + q 0 1 + q 0 2 - 1) * s₀ - q 0 0 * (s₀ + s₁) := by
         have := mul_pos p00 (neg_pos.2 hf0)
         have e : s₀ * (q 0 0 * φ₀ + q 0 1 + q 0 2) = s₀ * 1 := by rw [d0]
@@ -896,11 +897,11 @@ theorem Solid.pair (H : Solid x q t f g) (h01 : ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0
     obtain ⟨j0, j1⟩ := hf s₀ s₁
     obtain ⟨l0, -, l2⟩ := hg s₀ s₁
     refine not_swap' hN (H.swap.quad (u := s₀ • (x 0 - x 6) + s₁ • (x 1 - x 6) + (0 : ℝ) • (x 2 - x 6)) h1 h0 e ?_ ?_ ?_ ?_ ?_ (.inl ?_) ?_)
-    · exact neg_of_mul_neg_right (a := q 1 1) (j1.trans_lt (by linarith)) p11.le
-    · exact (mul_eq_zero.1 (j0.trans (by linarith))).resolve_left p00.ne'
+    · exact neg_of_mul_neg_right (a := q 1 1) (j1.trans_lt (by linarith only [k2])) p11.le
+    · exact (mul_eq_zero.1 (j0.trans (by linarith only [k1]))).resolve_left p00.ne'
     · exact k3.trans_eq l0.symm
     · exact k4.trans_eq l2.symm
-    · exact i2.trans_le (by linarith [mul_nonneg h0.le (neg_nonneg.2 h02), mul_nonneg h1.le (neg_nonneg.2 h12)])
+    · exact i2.trans_le (by linarith only [mul_nonneg h0.le (neg_nonneg.2 h02), mul_nonneg h1.le (neg_nonneg.2 h12)])
     · exact i1.trans_lt (k5.trans_eq i0.symm)
     · exact (i1.trans_lt (k5.trans_eq i0.symm)).le
   have hA : ∀ s₀ s₁ : ℝ, 0 < s₀ → 0 < s₁ → s₁ * q 0 0 < s₀ * (q 0 1 + q 0 2 - 1) → s₀ * q 1 1 = s₁ * (q 1 0 + q 1 2 - 1) → 0 < s₀ * ⟪g 1, x 0 - x 6⟫ + s₁ * 1 → 0 < s₀ * ⟪g 2, x 0 - x 6⟫ + s₁ * ⟪g 2, x 1 - x 6⟫ →
@@ -914,9 +915,9 @@ theorem Solid.pair (H : Solid x q t f g) (h01 : ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0
     obtain ⟨-, l1, l2⟩ := hg s₀ s₁
     rw [← i0, ← i1, ← i2] at k6
     refine hN (H.quad h0 h1 rfl ?_ ?_ (k3.trans_eq l1.symm) (k4.trans_eq l2.symm) ?_ k6 (i0.trans_le (k5.trans_eq i1.symm)))
-    · exact neg_of_mul_neg_right (a := q 0 0) (j0.trans_lt (by linarith)) p00.le
-    · exact (mul_eq_zero.1 (j1.trans (by linarith))).resolve_left p11.ne'
-    · exact i2.trans_le (by linarith [mul_nonneg h0.le (neg_nonneg.2 h02), mul_nonneg h1.le (neg_nonneg.2 h12)])
+    · exact neg_of_mul_neg_right (a := q 0 0) (j0.trans_lt (by linarith only [k1])) p00.le
+    · exact (mul_eq_zero.1 (j1.trans (by linarith only [k2]))).resolve_left p11.ne'
+    · exact i2.trans_le (by linarith only [mul_nonneg h0.le (neg_nonneg.2 h02), mul_nonneg h1.le (neg_nonneg.2 h12)])
   have hC : ∀ s₀ s₁ : ℝ, 0 < s₀ → 0 < s₁ → s₁ * q 0 0 < s₀ * (q 0 1 + q 0 2 - 1) → s₀ * q 1 1 < s₁ * (q 1 0 + q 1 2 - 1) → 0 < s₀ * 1 + s₁ * ⟪g 0, x 1 - x 6⟫ → 0 < s₀ * ⟪g 1, x 0 - x 6⟫ + s₁ * 1 →
       0 < s₀ * ⟪g 2, x 0 - x 6⟫ + s₁ * ⟪g 2, x 1 - x 6⟫ →
       s₀ * ⟪x 0 - x 6, x 1 - x 6⟫ + s₁ * ⟪x 1 - x 6, x 1 - x 6⟫ < s₀ * ⟪x 0 - x 6, x 0 - x 6⟫ + s₁ * ⟪x 0 - x 6, x 1 - x 6⟫ →
@@ -927,8 +928,8 @@ theorem Solid.pair (H : Solid x q t f g) (h01 : ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0
     obtain ⟨j0, j1⟩ := hf s₀ s₁
     obtain ⟨l0, l1, l2⟩ := hg s₀ s₁
     refine hN (H.pentagon h0 h1 rfl ?_ ?_ (k3.trans_eq l0.symm) (k4.trans_eq l1.symm) (k5.trans_eq l2.symm) (i1.trans_lt (k6.trans_eq i0.symm)) (k7.trans_eq i1.symm) (i2.trans_lt k8))
-    · exact neg_of_mul_neg_right (a := q 0 0) (j0.trans_lt (by linarith)) p00.le
-    · exact neg_of_mul_neg_right (a := q 1 1) (j1.trans_lt (by linarith)) p11.le
+    · exact neg_of_mul_neg_right (a := q 0 0) (j0.trans_lt (by linarith only [k1])) p00.le
+    · exact neg_of_mul_neg_right (a := q 1 1) (j1.trans_lt (by linarith only [k2])) p11.le
   have hGram : 0 < ⟪x 0 - x 6, x 0 - x 6⟫ * ⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫ ^ 2 := by
     obtain ⟨w, hw⟩ : ∃ w, w = ⟪x 1 - x 6, x 1 - x 6⟫ • (x 0 - x 6) + (-⟪x 0 - x 6, x 1 - x 6⟫) • (x 1 - x 6) + (0 : ℝ) • (x 2 - x 6) := ⟨_, rfl⟩
     have w0 : w ≠ 0 := fun k => by
@@ -967,39 +968,41 @@ theorem Solid.pair (H : Solid x q t f g) (h01 : ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0
   refine ⟨?_, hD⟩
   rw [← eS, ← eT]
   by_contra! hP
-  have hZ : 0 ≤ -(S * G₀₂ + T * G₁₂) := by linarith [mul_nonneg S0.le (neg_nonneg.2 h02), mul_nonneg T0.le (neg_nonneg.2 h12)]
+  have hZ : 0 ≤ -(S * G₀₂ + T * G₁₂) := by linarith only [mul_nonneg S0.le (neg_nonneg.2 h02), mul_nonneg T0.le (neg_nonneg.2 h12)]
   have I1 : S * L₀ + T * G₀₁ = L₀ * L₁ - G₀₁ ^ 2 := by rw [eS, eT]; ring
   have I2 : S * G₀₁ + T * L₁ = L₀ * L₁ - G₀₁ ^ 2 := by rw [eS, eT]; ring
   have P1 : 0 < (S * G₀₁ + T * L₁) - (q 0 0 * (S * L₀ + T * G₀₁) + q 0 1 * (S * G₀₁ + T * L₁) + q 0 2 * (S * G₀₂ + T * G₁₂)) := by rw [I1, I2]; linarith
   have P2 : 0 < (q 0 0 * (S * L₀ + T * G₀₁) + q 0 1 * (S * G₀₁ + T * L₁) + q 0 2 * (S * G₀₂ + T * G₁₂)) - (S * G₀₂ + T * G₁₂) := by
-    rw [I1, I2]; linarith [mul_pos p00 hD, mul_pos p01 hD, mul_nonneg (sub_nonneg.2 hq) hZ]
+    rw [I1, I2]; linarith only [mul_pos p00 hD, mul_pos p01 hD, mul_nonneg (sub_nonneg.2 hq) hZ]
   have hl : S * l < T * q 0 0 → False := fun k =>
-    hB (q 0 0) l p00 l0 (by ring) hΔ (by linarith) g2 (by rw [eS, eT] at k; linarith)
+    hB (q 0 0) l p00 l0 (by ring) hΔ (by linarith only [g0]) g2 (by rw [eS, eT] at k; linarith only [k])
   have hl' : T * q 0 0 ≤ S * l := not_lt.1 hl
   have g0' : 0 < r * 1 + q 1 1 * b₀₁ := by
     refine pos_of_mul_pos_right (a := l) ?_ l0.le
-    linarith [mul_pos p11 g0]
+    linarith only [hΔ, mul_pos p11 g0]
   have g1' : 0 < q 0 0 * b₁₀ + l * 1 := by
     refine pos_of_mul_pos_right (a := r) ?_ r0.le
-    linarith [mul_pos p00 g1]
-  have g0'' : 0 < q 0 0 * 1 + l * b₀₁ := by linarith
-  have g1'' : 0 < r * b₁₀ + q 1 1 * 1 := by linarith
+    linarith only [hΔ, mul_pos p00 g1]
+  have g0'' : 0 < q 0 0 * 1 + l * b₀₁ := by linarith only [g0]
+  have g1'' : 0 < r * b₁₀ + q 1 1 * 1 := by linarith only [g1]
   rcases lt_trichotomy (S * q 1 1) (T * r) with k | k | k
   · obtain ⟨ε, ε0, w1, w2, w3⟩ := small (B₁ := -q 1 1) (B₂ := G₀₁ - (q 0 0 * L₀ + q 0 1 * G₀₁ + q 0 2 * G₀₂)) (B₃ := q 0 0 * L₀ + q 0 1 * G₀₁ + q 0 2 * G₀₂ - G₀₂) (sub_pos.2 k) P1 P2
-    have c1 : 0 ≤ T * r - (S + ε) * q 1 1 := by linarith
-    have c2 : 0 < (S + ε) * l - T * q 0 0 := by linarith [mul_pos ε0 l0]
-    refine hC (S + ε) T (by linarith) T0 (by linarith) (by linarith) (cone hΔ g0'' g0' c1 c2) (cone hΔ g1' g1'' c1 c2) (cone hΔ g2 g2' c1 c2) ?_ (by linarith) (by linarith)
+    have c1 : 0 ≤ T * r - (S + ε) * q 1 1 := by linarith only [w1]
+    have c2 : 0 < (S + ε) * l - T * q 0 0 := by linarith only [hl', mul_pos ε0 l0]
+    refine hC (S + ε) T (by linarith only [L1, h01, eS, ε0]) T0 (by linarith only [c2]) (by linarith only [w1]) (cone hΔ g0'' g0' c1 c2)
+      (cone hΔ g1' g1'' c1 c2) (cone hΔ g2 g2' c1 c2) ?_ (by linarith only [w2]) (by linarith only [w3])
     have := mul_pos ε0 T0
     rw [eT] at this
-    linarith
+    linarith only [I1, I2, this]
   · have c2 : 0 < S * l - T * q 0 0 := by
       refine pos_of_mul_pos_right (a := q 1 1) ?_ p11.le
       have := mul_pos T0 (sub_pos.2 hΔ)
-      linarith [congrArg (· * l) k]
-    have c1 : 0 ≤ T * r - S * q 1 1 := by linarith
-    exact hA S T S0 T0 (by linarith) k (cone hΔ g1' g1'' c1 c2) (cone hΔ g2 g2' c1 c2) (by linarith) (.inr ⟨by linarith, by linarith⟩)
-  · have k' : r * L₀ + q 1 1 * G₀₁ < r * G₀₁ + q 1 1 * L₁ := by rw [eS, eT] at k; linarith
-    exact hA r (q 1 1) r0 p11 (by linarith) (by ring) g1'' g2' k'.le (.inl k')
+      linarith only [this, congrArg (· * l) k]
+    have c1 : 0 ≤ T * r - S * q 1 1 := by linarith only [k]
+    exact hA S T S0 T0 (by linarith only [c2]) k (cone hΔ g1' g1'' c1 c2) (cone hΔ g2 g2' c1 c2) (by linarith only [I1, I2])
+      (.inr ⟨by linarith only [I1, I2, P1], by linarith only [P2]⟩)
+  · have k' : r * L₀ + q 1 1 * G₀₁ < r * G₀₁ + q 1 1 * L₁ := by rw [eS, eT] at k; linarith only [k]
+    exact hA r (q 1 1) r0 p11 (by linarith only [hΔ]) (by ring) g1'' g2' k'.le (.inl k')
 
 /-! ## All normals of the faces `x 0`, `x 4`, `x 5` and so on have positive products with the edges at the tip -/
 
@@ -1034,7 +1037,7 @@ theorem Cap.two' (H : Cap x q t f) (hN : ¬ Opens x) :
   have h2 := div_pos H.pos.2.2.2.2 R2
   have h3 : q 0 0 / (q 0 0 + q 0 1 + q 0 2 - 1) + q 1 1 / (q 1 0 + q 1 1 + q 1 2 - 1) < 1 := by linarith
   rw [div_add_div _ _ R0.ne' R1.ne', div_lt_one (mul_pos R0 R1)] at h3
-  linarith
+  linarith only [h3]
 
 theorem Cap.two (H : Cap x q t f) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) :
     q 0 0 * (q 1 0 + q 1 1 + q 1 2 - 1) + q 1 1 * (q 0 0 + q 0 1 + q 0 2 - 1) < (q 0 0 + q 0 1 + q 0 2 - 1) * (q 1 0 + q 1 1 + q 1 2 - 1) :=
@@ -1043,7 +1046,7 @@ theorem Cap.two (H : Cap x q t f) (hN : ¬ IsLocallyRupert (Finset.univ.image x)
 theorem Cap.one' (H : Cap x q t f) (hN : ¬ Opens x) : 1 < q 0 1 + q 0 2 := by
   have h := H.two' hN
   obtain ⟨⟨R0, R1, -⟩, -⟩ := H.excess
-  have : 0 < (q 1 0 + q 1 1 + q 1 2 - 1) * (q 0 1 + q 0 2 - 1) := by linarith [mul_pos H.pos.2.1.2.1 R0]
+  have : 0 < (q 1 0 + q 1 1 + q 1 2 - 1) * (q 0 1 + q 0 2 - 1) := by linarith only [h, mul_pos H.pos.2.1.2.1 R0]
   linarith [pos_of_mul_pos_right this R1.le]
 
 theorem Cap.one (H : Cap x q t f) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) : 1 < q 0 1 + q 0 2 :=
@@ -1093,7 +1096,8 @@ theorem Cap.one_le (H : Cap x q t f) (h1 : ⟪x 0 - x 6, x 1 - x 6⟫ ≤ 0) (h2
   have L0 : 0 ≤ ⟪x 0 - x 6, x 0 - x 6⟫ := real_inner_self_nonneg
   have L1 : 0 ≤ ⟪x 1 - x 6, x 1 - x 6⟫ := real_inner_self_nonneg
   have e := mul_nonneg H.pos.1.2.2.le (add_nonneg (mul_nonneg (sub_nonneg.2 (h1.trans L1)) (neg_nonneg.2 h2)) (mul_nonneg (sub_nonneg.2 (h1.trans L0)) (neg_nonneg.2 h3)))
-  have : 0 ≤ (q 0 0 + q 0 1 - 1) * (⟪x 0 - x 6, x 0 - x 6⟫ * ⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫ ^ 2) := by linarith
+  have : 0 ≤ (q 0 0 + q 0 1 - 1) * (⟪x 0 - x 6, x 0 - x 6⟫ * ⟪x 1 - x 6, x 1 - x 6⟫ - ⟪x 0 - x 6, x 1 - x 6⟫ ^ 2) := by
+    linarith only [k, e]
   linarith [nonneg_of_mul_nonneg_left this hD]
 
 /-- **The coordinates.** -/
@@ -1113,7 +1117,7 @@ theorem Solid.altitude (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRup
   have w1 : ⟪u, x 1 - x 6⟫ = s₀ * ⟪x 0 - x 6, x 1 - x 6⟫ + s₁ * ⟪x 1 - x 6, x 1 - x 6⟫ := by rw [hu, inner_add_left, real_inner_smul_left, real_inner_smul_left]
   have w2 : ⟪u, x 2 - x 6⟫ = s₀ * ⟪x 0 - x 6, x 2 - x 6⟫ + s₁ * ⟪x 1 - x 6, x 2 - x 6⟫ := by rw [hu, inner_add_left, real_inner_smul_left, real_inner_smul_left]
   have e : ⟪u, x 0 - x 6⟫ = ⟪u, x 1 - x 6⟫ := by
-    rw [show x 0 - x 1 = (x 0 - x 6) - (x 1 - x 6) by abel, inner_sub_right] at h; linarith
+    rw [show x 0 - x 1 = (x 0 - x 6) - (x 1 - x 6) by abel, inner_sub_right] at h; linarith only [h]
   have w3 : ⟪u, x 3 - x 0⟫ = (q 0 0 + q 0 1 - 1) * ⟪u, x 0 - x 6⟫ + q 0 2 * ⟪u, x 2 - x 6⟫ := by
     rw [show x 3 - x 0 = (x 3 - x 6) - (x 0 - x 6) by abel, inner_sub_right, H.a0, comb, ← e]; ring
   rw [w3, w2]
@@ -1247,7 +1251,7 @@ theorem Solid.bounds (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRuper
   refine ⟨R0, k, ?_, ?_, ?_, ?_⟩
   · rw [div_lt_one R0]; linarith
   · rw [div_lt_div_iff₀ R2 R0]; linarith
-  · rw [sub_lt_iff_lt_add, ← add_div, one_lt_div R0]; linarith
+  · rw [sub_lt_iff_lt_add, ← add_div, one_lt_div R0]; linarith only [m]
   · rw [div_le_one R0]; linarith
 
 /-! ## Upper bounds for the products of the edges at the tip -/
@@ -1280,19 +1284,19 @@ theorem Solid.ratio (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert
   obtain ⟨b, rfl⟩ : ∃ b, G₀₂ = -b := ⟨-G₀₂, by ring⟩
   obtain ⟨c, rfl⟩ : ∃ c, G₁₂ = -c := ⟨-G₁₂, by ring⟩
   have ha : 0 ≤ a := by linarith
-  have hb : 0 ≤ b := by linarith
+  have hb : 0 ≤ b := by linarith only [h2]
   have hc : 0 ≤ c := by linarith
   obtain ⟨D, eD⟩ : ∃ D, D = L₀ * L₁ - (-a) ^ 2 := ⟨_, rfl⟩
   obtain ⟨Z, eZ⟩ : ∃ Z, Z = (L₁ + a) * b + (L₀ + a) * c := ⟨_, rfl⟩
   rw [← eD] at k hD
-  have k1 : q 0 2 * Z ≤ (q 0 0 + q 0 1 - 1) * D := by rw [eZ]; linarith
+  have k1 : q 0 2 * Z ≤ (q 0 0 + q 0 1 - 1) * D := by rw [eZ]; linarith only [k]
   have Z0 : 0 ≤ Z := by rw [eZ]; positivity
   -- the ratio `Z / D` is at most `q 0 0 / (q 0 1 + q 0 2 - 1)`
   have k2 : (q 0 1 + q 0 2 - 1) * Z ≤ q 0 0 * D := by
-    linarith [mul_nonneg (sub_pos.2 m).le Z0, mul_nonneg (sub_pos.2 m).le hD.le]
+    linarith only [k1, mul_nonneg (sub_pos.2 m).le Z0, mul_nonneg (sub_pos.2 m).le hD.le]
   have z0 : b * D ≤ Z * L₀ := by
     have : 0 ≤ a * b * L₀ + (L₀ + a) * c * L₀ + b * a ^ 2 := by positivity
-    rw [eD, eZ]; linarith
+    rw [eD, eZ]; linarith only [this]
   have z1 : c * D ≤ Z * L₁ := by
     have : 0 ≤ a * c * L₁ + (L₁ + a) * b * L₁ + c * a ^ 2 := by positivity
     rw [eD, eZ]; linarith
@@ -1306,9 +1310,9 @@ theorem Solid.ratio (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert
 
 theorem quarter {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) (h : a + 2 * b ≤ 1) : a / (1 - a) * (b / (1 - b)) ≤ 1 / 4 := by
   have h1 : 0 < 1 - a := by linarith
-  have h2 : 0 < 1 - b := by linarith
+  have h2 : 0 < 1 - b := by linarith only [ha, hab, h]
   rw [div_mul_div_comm, div_le_div_iff₀ (mul_pos h1 h2) (by norm_num)]
-  nlinarith [mul_nonneg ha.le (sub_nonneg.2 h), mul_nonneg h1.le (sub_nonneg.2 h), mul_nonneg h1.le (show 0 ≤ 1 - 3 * a by linarith)]
+  linarith only [h, mul_nonneg ha.le (sub_nonneg.2 h), mul_nonneg h1.le (show 0 ≤ 1 - 3 * a by linarith only [hab, h])]
 
 /-- The angle is at most 120 degrees. -/
 theorem angle_le {A B a c₀ c₁ c₂ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (ha : 0 ≤ a) (h0 : 0 < c₀) (h1 : 0 < c₁) (h2 : 0 < c₂) (hs : c₀ + c₁ + c₂ ≤ 1)
@@ -1319,14 +1323,14 @@ theorem angle_le {A B a c₀ c₁ c₂ : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (ha 
     have := mul_le_mul_of_nonneg_right h5 (sq_nonneg (A * B))
     linarith
   rcases le_total c₀ c₁ with h | h <;> rcases le_total c₁ c₂ with h' | h' <;> rcases le_total c₀ c₂ with h'' | h''
-  · exact key _ _ b1 a1 (by rw [mul_comm]; exact quarter h0 h (by linarith))
-  · exact key _ _ b1 a1 (by rw [mul_comm]; exact quarter h0 h (by linarith))
+  · exact key _ _ b1 a1 (by rw [mul_comm]; exact quarter h0 h (by linarith only [hs, h']))
+  · exact key _ _ b1 a1 (by rw [mul_comm]; exact quarter h0 h (by linarith only [hs, h']))
   · exact key _ _ b2 a1 (by rw [mul_comm]; exact quarter h0 h'' (by linarith))
   · exact key _ _ b2 a1 (quarter h2 h'' (by linarith))
-  · exact key _ _ b1 a1 (quarter h1 h (by linarith))
-  · exact key _ _ b1 a2 (quarter h1 h' (by linarith))
-  · exact key _ _ b2 a2 (by have e : c₂ = c₁ := by linarith
-                            subst e; exact quarter h2 le_rfl (by linarith))
+  · exact key _ _ b1 a1 (quarter h1 h (by linarith only [hs, h'']))
+  · exact key _ _ b1 a2 (quarter h1 h' (by linarith only [hs, h'']))
+  · exact key _ _ b2 a2 (by have e : c₂ = c₁ := by linarith only [h, h', h'']
+                            subst e; exact quarter h2 le_rfl (by linarith only [hs, h]))
   · exact key _ _ b1 a2 (by rw [mul_comm]; exact quarter h2 h' (by linarith))
 
 /-! ## The view from `x 2` to `x 4` -/
@@ -1349,7 +1353,7 @@ theorem Solid.doubled_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 
   have v2 : ⟪t 2, x 4 - x 2⟫ = 1 - q 1 2 := by rw [eu, comb, H.nt2, e5, e6]; ring
   have w1 : 0 < ⟪g 1, x 4 - x 2⟫ := by
     rw [eu, comb, H.ng1]
-    linarith [mul_pos p10 b10, mul_pos (sub_pos.2 h12) (sub_pos.2 b12)]
+    linarith only [hs, mul_pos p10 b10, mul_pos (sub_pos.2 h12) (sub_pos.2 b12)]
   have w0 : 0 < ⟪g 0, x 4 - x 2⟫ := by rw [inner_sub_right]; exact sub_pos.2 ((H.g0 4 (by decide) 2).2 (by decide))
   have w3 : 0 < ⟪h, x 4 - x 2⟫ := by rw [inner_sub_right]; exact sub_pos.2 ((hh 4 (by decide) 2).2 (by decide))
   have w4 : ⟪f 0, x 4 - x 2⟫ < 0 := inner_lt H.f0 (by decide) (by decide)
@@ -1358,12 +1362,13 @@ theorem Solid.doubled_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 
   have Δ : 0 < q 0 1 * q 1 0 - q 0 0 * q 1 1 := by
     have := mul_lt_mul'' c01 c10 (mul_pos R0 p11).le (mul_pos R1 p00).le
     refine pos_of_mul_pos_right (a := (q 0 0 + q 0 1 + q 0 2 - 1) * (q 1 0 + q 1 1 + q 1 2 - 1)) ?_ (mul_pos R0 R1).le
-    linarith
+    linarith only [this]
   obtain ⟨-, m2, -, -, -, m6, m7, -⟩ := H.sides hD (x 4 - x 2) (-(x 2 - x 6))
-  refine rim5' (v := -(x 2 - x 6)) H.injective u0 6 1 3 4 0 (by decide) (m7 (.inl (by linarith)) (.inl (by linarith))) (m2 (.inl w1) (.inl w4))
+  refine rim5' (v := -(x 2 - x 6)) H.injective u0 6 1 3 4 0 (by decide) (m7 (.inl (by linarith only [h12, v2]))
+    (.inl (by linarith only [p10, v0]))) (m2 (.inl w1) (.inl w4))
     ⟨h, g 2, _, _, hh, H.g2, by decide, ?_, .inl w3, .inr ⟨w6, by rw [inner_neg_right, H.ng2]; norm_num⟩⟩
     (m6 (.inl w0) (.inr ⟨w5, by rw [inner_neg_right, H.nf1]; norm_num⟩))
-    ⟨t 2, t 1, _, _, H.t2, H.t1, by decide, ?_, .inl (by linarith), .inl (by linarith)⟩ ?_ k2 k1
+    ⟨t 2, t 1, _, _, H.t2, H.t1, by decide, ?_, .inl (by linarith), .inl (by linarith only [h12, hs, v1])⟩ ?_ k2 k1
   · refine orient (p := x 2 - x 3) (q := x 6 - x 3) (inner_eq hh (by decide) (by decide)) (inner_eq H.g2 (by decide) (by decide)) (mul_pos ?_ ?_)
     · rw [inner_eq H.g2 (i := 3) (j := 2) (by decide) (by decide), mul_zero, sub_zero]
       exact mul_pos_of_neg_of_neg (inner_lt hh (by decide) (by decide)) (inner_lt H.g2 (by decide) (by decide))
@@ -1373,7 +1378,7 @@ theorem Solid.doubled_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 
       exact mul_pos Δ hD
   · refine orient (p := x 1 - x 6) (q := x 2 - x 6) (inner_eq H.t2 (by decide) (by decide)) (inner_eq H.t1 (by decide) (by decide)) ?_
     have : det3 (x 1 - x 6) (x 2 - x 6) (x 6 - x 0) = -det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6) := by simp only [det3, PiLp.sub_apply]; ring
-    rw [this, H.nt2, H.nt1, e6]; linarith
+    rw [this, H.nt2, H.nt1, e6]; linarith only [hD]
   · rw [sub_self, inner_zero_left]; exact k0
 
 theorem Solid.doubled (H : Solid x q t f g) (P : Pos x g) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h)

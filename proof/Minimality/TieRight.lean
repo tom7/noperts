@@ -105,14 +105,14 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
     have p3 : δ * κ3 * (-M3) ≤ δ * κ3 * K := mul_le_mul_of_nonneg_left e3 (by positivity)
     have pb : δ * κ2 * (-Mb) ≤ δ * κ2 * K := mul_le_mul_of_nonneg_left eb (by positivity)
     have pν : δ * K * (κ3 + κ2) ≤ δ * K * ν :=
-      mul_le_mul_of_nonneg_left (by rw [hνdef]; linarith) (by positivity)
-    have e : ∑ j ∈ J, l j * ζ j * M j = δ * κ3 * (-M3) + δ * κ2 * (-Mb) := by linarith
+      mul_le_mul_of_nonneg_left (by rw [hνdef]; linarith only [h1, h3]) (by positivity)
+    have e : ∑ j ∈ J, l j * ζ j * M j = δ * κ3 * (-M3) + δ * κ2 * (-Mb) := by linarith only [E2m]
     have e2 : δ * κ3 * K + δ * κ2 * K = δ * K * (κ3 + κ2) := by ring
     linarith only [sA, e, p3, pb, pν, e2]
   set a := K / (η * κ) with ha
   have hμ : μ ≤ δ * ν * a := by
     rw [ha, show δ * ν * (K / (η * κ)) = δ * K * ν / (η * κ) by ring, le_div_iff₀ hηκ]
-    linarith
+    linarith only [hA]
   -- (B) E2 dotted with `p`
   have hζsum : ∑ j ∈ J, l j * ζ j ≤ Z * μ := by
     rw [hμdef, mul_sum]
@@ -121,14 +121,14 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
     rw [hμdef, mul_sum, ← sum_neg_distrib]
     refine sum_le_sum fun j hj => ?_
     have hz : 0 ≤ ζ j := hη.le.trans (hζ j hj)
-    have h1 : l j * ζ j * (P j + L * δ) ≥ 0 := mul_nonneg (mul_nonneg (hl j hj) hz) (by linarith [hP j hj])
+    have h1 : l j * ζ j * (P j + L * δ) ≥ 0 := mul_nonneg (mul_nonneg (hl j hj) hz) (by linarith only [hP j hj])
     have h2 : l j * (L * δ) * ζ j ≤ l j * (L * δ) * Z :=
       mul_le_mul_of_nonneg_left (hζZ j hj) (mul_nonneg (hl j hj) (mul_nonneg hL hδ.le))
     linarith only [h1, h2]
   have hB : κ3 * P3 + κ2 * Pb ≤ L * Z * μ := by
     have : δ * (κ3 * P3 + κ2 * Pb) ≤ δ * (L * Z * μ) := by
-      have e : δ * (κ3 * P3 + κ2 * Pb) = -(∑ j ∈ J, l j * ζ j * P j) := by linarith
-      rw [e]; linarith
+      have e : δ * (κ3 * P3 + κ2 * Pb) = -(∑ j ∈ J, l j * ζ j * P j) := by linarith only [E2p]
+      rw [e]; linarith only [sB]
     exact le_of_mul_le_mul_left this hδ
   -- (C) E1 dotted with `p`
   have sC : |∑ j ∈ J, l j * P j| ≤ K * μ := by
@@ -138,8 +138,8 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
     exact mul_le_mul_of_nonneg_right (hPK j hj) (hl j hj)
   have hπ1Pa : π1 * Pa ≤ L * δ * ν := by
     have e2 : π1 * Pa ≤ π1 * (L * δ) := mul_le_mul_of_nonneg_left ((le_abs_self Pa).trans hPa) h1
-    have e3 : π1 * (L * δ) ≤ ν * (L * δ) := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
-    linarith
+    have e3 : π1 * (L * δ) ≤ ν * (L * δ) := mul_le_mul_of_nonneg_right (by linarith only [h3, k3, k2]) (by positivity)
+    linarith only [e2, e3]
   have hC : -(K * μ) - L * δ * ν ≤ (π3 + κ3) * P3 + κ2 * Pb := by
     have e1 := le_abs_self (∑ j ∈ J, l j * P j)
     linarith only [E1p, e1, hπ1Pa, sC]
@@ -151,7 +151,7 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
   have hπ3 : π3 ≤ δ * ν * Q := by
     have hKL : 0 ≤ K + L * Z := by positivity
     have e1 : (K + L * Z) * μ ≤ (K + L * Z) * (δ * ν * a) := mul_le_mul_of_nonneg_left hμ hKL
-    have e2 : π3 ≤ ((K + L * Z) * μ + L * δ * ν) / c3 := by rw [le_div_iff₀ hc3]; linarith
+    have e2 : π3 ≤ ((K + L * Z) * μ + L * δ * ν) / c3 := by rw [le_div_iff₀ hc3]; linarith only [hD]
     calc π3 ≤ ((K + L * Z) * (δ * ν * a) + L * δ * ν) / c3 := by
           refine e2.trans ?_; gcongr
       _ = δ * ν * Q := by rw [hQ]; ring
@@ -163,11 +163,11 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
     have hlj := hl j hj
     have hz : 0 ≤ ζ j := hη.le.trans (hζ j hj)
     have hq : 0 ≤ l j * ζ j * (P j + L * δ) :=
-      mul_nonneg (mul_nonneg hlj hz) (by linarith [hP j hj])
+      mul_nonneg (mul_nonneg hlj hz) (by linarith only [hP j hj])
     have hLl : 0 ≤ L * δ * l j := by positivity
     rcases hsplit j hj with h2 | h2
-    · have hTj : -K ≤ T j := by have := neg_abs_le (T j); linarith [hT j hj]
-      have hPL : c2 ≤ P j + L * δ := by have := mul_nonneg hL hδ.le; linarith
+    · have hTj : -K ≤ T j := by have := neg_abs_le (T j); linarith only [this, hT j hj]
+      have hPL : c2 ≤ P j + L * δ := by have := mul_nonneg hL hδ.le; linarith only [h2, this]
       have e1 : l j * (η * c2) ≤ l j * (ζ j * (P j + L * δ)) :=
         mul_le_mul_of_nonneg_left (mul_le_mul (hζ j hj) hPL hc2.le hz) hlj
       have e2 : W * (l j * (η * c2)) = K * l j := by
@@ -193,9 +193,9 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
   have hζP : ∑ j ∈ J, l j * ζ j * P j ≤ δ * (K * μ + L * δ * ν) := by
     have e : ∑ j ∈ J, l j * ζ j * P j = δ * (∑ j ∈ J, l j * P j + π1 * Pa + π3 * P3) := by
       linear_combination E2p - δ * E1p
-    have h3P : π3 * P3 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h3 (by linarith)
+    have h3P : π3 * P3 ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h3 (by linarith only [hc3, hP3])
     rw [e]
-    exact mul_le_mul_of_nonneg_left (by linarith [le_abs_self (∑ j ∈ J, l j * P j)]) hδ.le
+    exact mul_le_mul_of_nonneg_left (by linarith only [E1p, hC, h3P]) hδ.le
   -- (F) `π1 = O(δ ν)` from the torque about `b`
   set R := ((L + W * K + W * L * Z) * a + W * L) / c1 with hR
   have hπ1 : π1 ≤ δ * ν * R := by
@@ -205,20 +205,20 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
       mul_le_mul_of_nonneg_left hζsum (by positivity)
     have hw : W * (∑ j ∈ J, l j * ζ j * P j + L * δ * ∑ j ∈ J, l j * ζ j) ≤
         W * (δ * (K * μ + L * δ * ν) + L * δ * (Z * μ)) :=
-      mul_le_mul_of_nonneg_left (by linarith) hW0
+      mul_le_mul_of_nonneg_left (by linarith only [hζP, hz]) hW0
     have key : δ * (c1 * π1) ≤ δ * ((L + W * K + W * L * Z) * μ + W * L * δ * ν) := by
       have e1 : δ * ((L + W * K + W * L * Z) * μ + W * L * δ * ν) =
           L * δ * μ + W * (δ * (K * μ + L * δ * ν) + L * δ * (Z * μ)) := by ring
       have e2 : δ * (c1 * π1) = π1 * (c1 * δ) := by ring
-      have e3 : π1 * Ta = -(∑ j ∈ J, l j * T j) - π3 * T3a := by linarith
+      have e3 : π1 * Ta = -(∑ j ∈ J, l j * T j) - π3 * T3a := by linarith only [E3]
       have e4 : -(L * δ) * μ = -(L * δ * μ) := by ring
-      rw [e1, e2]; linarith
+      rw [e1, e2]; linarith only [E3, sT, t1, t3, hw]
     have k2' := le_of_mul_le_mul_left key hδ
     have hm : (L + W * K + W * L * Z) * μ ≤ (L + W * K + W * L * Z) * (δ * ν * a) :=
       mul_le_mul_of_nonneg_left hμ (by positivity)
     have hcR : c1 * (δ * ν * R) = (L + W * K + W * L * Z) * (δ * ν * a) + W * L * δ * ν := by
       rw [hR]; field_simp
-    exact le_of_mul_le_mul_left (by rw [hcR]; linarith) hc1
+    exact le_of_mul_le_mul_left (by rw [hcR]; linarith only [k2', hm]) hc1
   -- (G) `κ3, κ2` by Cramer on `G3, Gb`
   set s := μ + π1 + π3 with hs
   have hR' : ∀ (U : ι → ℝ) (ua u3 : ℝ), (∀ j ∈ J, |U j| ≤ K) → |ua| ≤ K → |u3| ≤ K →
@@ -241,8 +241,8 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
           refine (abs_add_le _ _).trans ?_; rw [abs_neg, abs_neg]
       _ ≤ K * μ + K * π1 + K * π3 := by gcongr
       _ = K * s := by rw [hs]; ring
-  have q1 : κ3 * X13 + κ2 * X1b = -(∑ j ∈ J, l j * X1 j) - π1 * X1a - π3 * X13 := by linarith
-  have q2 : κ3 * X23 + κ2 * X2b = -(∑ j ∈ J, l j * X2 j) - π1 * X2a - π3 * X23 := by linarith
+  have q1 : κ3 * X13 + κ2 * X1b = -(∑ j ∈ J, l j * X1 j) - π1 * X1a - π3 * X13 := by linarith only [E1x]
+  have q2 : κ3 * X23 + κ2 * X2b = -(∑ j ∈ J, l j * X2 j) - π1 * X2a - π3 * X23 := by linarith only [E1y]
   obtain ⟨b3, b2⟩ := cramer2_bound q1 q2 hX13 hX23 hX1b hX2b (hR' X1 X1a X13 hX1 hX1a hX13)
     (hR' X2 X2a X23 hX2 hX2a hX23) hc hdet
   rw [abs_of_nonneg k3] at b3; rw [abs_of_nonneg k2] at b2
@@ -255,23 +255,23 @@ theorem tie_core_right {ι : Type*} (J : Finset ι) (l ζ M P X1 X2 T : ι → �
         calc κ3 + κ2 ≤ _ := this
           _ = 4 * K ^ 2 / c * s := by ring
       have e' : (1 + 4 * K ^ 2 / c) * s = s + 4 * K ^ 2 / c * s := by ring
-      linarith
+      linarith only [hμ0, this]
     have hs' : s ≤ δ * ν * (a + Q + R) := by
       have e' : δ * ν * (a + Q + R) = δ * ν * a + δ * ν * Q + δ * ν * R := by ring
-      linarith
+      linarith only [hμ, hπ3, hπ1]
     calc ν ≤ (1 + 4 * K ^ 2 / c) * s := e
       _ ≤ (1 + 4 * K ^ 2 / c) * (δ * ν * (a + Q + R)) :=
           mul_le_mul_of_nonneg_left hs' (by positivity)
       _ = δ * ν * S := by rw [hS]; ring
   have hν : ν = 0 := by
     have e : ν * (1 - δ * S) = ν - δ * ν * S := by ring
-    have : ν * (1 - δ * S) ≤ 0 := by linarith
+    have : ν * (1 - δ * S) ≤ 0 := by linarith only [hνS]
     have hpos : 0 < 1 - δ * S := by
       convert sub_pos.mpr hsmall using 2
       rw [hS, hQ, ha]; ring
-    exact le_antisymm (nonpos_of_mul_nonpos_left (by linarith) hpos) hν0
+    exact le_antisymm (nonpos_of_mul_nonpos_left (by linarith only [hνS]) hpos) hν0
   have hμ' : μ = 0 := le_antisymm (hμ.trans (by rw [hν]; simp)) hμ0
-  refine ⟨fun j hj => (sum_eq_zero_iff_of_nonneg hl).mp hμ' j hj, ?_, ?_, ?_, ?_⟩ <;> linarith
+  refine ⟨fun j hj => (sum_eq_zero_iff_of_nonneg hl).mp hμ' j hj, ?_, ?_, ?_, ?_⟩ <;> linarith only [h1, h3, k3, k2, hν]
 
 private theorem inner_cross_swap (b F w : ℝ³) : ⟪cross b F, w⟫ = ⟪F, cross w b⟫ := by
   simp only [cross, PiLp.inner_apply, Fin.sum_univ_three]; simp; ring
@@ -366,7 +366,7 @@ theorem tie_no_forces_at_right (V X : Finset ℝ³) (w a b a0 b1 m p : ℝ³) (n
     simp only [sum_inner, inner_zero_left] at h
     rw [split (fun y => ⟪F y, x⟫) (fun y hy => by rw [hy, inner_zero_left]), lin, hFa, hFb] at h
     simp only [inner_add_left, real_inner_smul_left] at h
-    linarith
+    linarith only [h]
   have E2r : ∑ y ∈ V, ⟪y - a, w⟫ • F y = 0 := by
     have : ∑ y ∈ V, ⟪y - a, w⟫ • F y = ∑ y ∈ V, ⟪y, w⟫ • F y - ⟪a, w⟫ • ∑ y ∈ V, F y := by
       rw [smul_sum, ← sum_sub_distrib]
@@ -384,7 +384,7 @@ theorem tie_no_forces_at_right (V X : Finset ℝ³) (w a b a0 b1 m p : ℝ³) (n
       rw [hFX y hy, inner_add_left, real_inner_smul_left, real_inner_smul_left]; ring
     rw [hX] at h
     simp only [inner_add_left, real_inner_smul_left] at h
-    linarith
+    linarith only [h]
   have E2d : ∀ x : ℝ³, ∑ j ∈ J, l j * (σ * ⟪j.1 - a, w⟫) * ⟪G j, x⟫ + δ * (κ3 * ⟪G3, x⟫ + κ2 * ⟪Gb, x⟫) = 0 := by
     intro x
     have h := E2d0 x
@@ -392,7 +392,7 @@ theorem tie_no_forces_at_right (V X : Finset ℝ³) (w a b a0 b1 m p : ℝ³) (n
       rw [mul_sum]; exact sum_congr rfl fun j _ => by ring
     rw [e, hδdef]
     have : σ * (∑ j ∈ J, l j * ⟪j.1 - a, w⟫ * ⟪G j, x⟫ + ⟪b - a, w⟫ * (κ3 * ⟪G3, x⟫ + κ2 * ⟪Gb, x⟫)) = 0 := by rw [h, mul_zero]
-    linarith
+    linarith only [this]
   have E3d : ∑ j ∈ J, l j * ⟪cross (j.1 - b) (G j), w⟫ + π1 * ⟪cross (a - b) Ga, w⟫ +
       π3 * ⟪cross (a - b) G3, w⟫ = 0 := by
     rw [split (fun y => ⟪cross (y - b) (F y), w⟫) (fun y hy => by
@@ -406,7 +406,7 @@ theorem tie_no_forces_at_right (V X : Finset ℝ³) (w a b a0 b1 m p : ℝ³) (n
       rw [sub_self]; simp [cross, PiLp.inner_apply, Fin.sum_univ_three]
     rw [hX, hb0, hFa, cross_add_smul_right] at hE3b
     simp only [inner_add_left, real_inner_smul_left] at hE3b
-    linarith
+    linarith only [hE3b]
   have hl : ∀ j ∈ J, 0 ≤ l j := by
     intro j hj
     obtain ⟨hy, -⟩ := mem_product.mp hj
@@ -524,9 +524,9 @@ theorem tie_no_forces_right (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 
   have hc3 : 0 < c3 := by rw [hc3def]; linarith
   set det0 := cross (b - a) ez 0 * cross (b1 - b) ez 1 - cross (b - a) ez 1 * cross (b1 - b) ez 0
   set c := |det0| / 2 with hcdef
-  have hc : 0 < c := by rw [hcdef]; have := abs_pos.mpr hdet; linarith
+  have hc : 0 < c := by rw [hcdef]; have := abs_pos.mpr hdet; linarith only [this]
   set c1 := σ * (a0 2 - a 2) / 2 with hc1def
-  have hc1 : 0 < c1 := by rw [hc1def]; linarith
+  have hc1 : 0 < c1 := by rw [hc1def]; linarith only [ha0z]
   set S := (1 + 4 * K ^ 2 / c) * (K / (η * κ) + ((K + L * Z) * K / (η * κ) + L) / c3 +
     ((L + K / (η * c2) * K + K / (η * c2) * L * Z) * (K / (η * κ)) + K / (η * c2) * L) / c1)
   -- eventual facts
@@ -547,9 +547,9 @@ theorem tie_no_forces_right (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 
         simp only [mul_zero, add_zero, abs_zero] at h2
         exact (le_abs_self _).trans (h2.trans hsum)
   have evP3 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ⟪cross (b - a) (tw v ε), p⟫ ≤ -c3 :=
-    (ev_half (B := -⟪cross (b - a) v, p⟫) (show 0 < -⟪cross (b - a) ez, p⟫ by linarith)).mono
+    (ev_half (B := -⟪cross (b - a) v, p⟫) (show 0 < -⟪cross (b - a) ez, p⟫ by linarith only [hp3])).mono
       fun ε h => by
-        rw [inner_gen_right]; rw [hc3def]; linarith
+        rw [inner_gen_right]; rw [hc3def]; linarith only [h]
   have evDet : ∀ᶠ ε in 𝓝[>] (0 : ℝ), c ≤ |cross (b - a) (tw v ε) 0 * cross (b1 - b) (tw v ε) 1 -
       cross (b - a) (tw v ε) 1 * cross (b1 - b) (tw v ε) 0| := by
     have hcont := (continuous_det2 v a b b1).abs.continuousAt (x := 0)
@@ -578,7 +578,7 @@ theorem tie_no_forces_right (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 
     by_cases h0 : 0 < ⟪tgen nb0 nb1 ez j, p⟫
     · refine (ev_half (B := ⟪tgen' nb0 nb1 v j, p⟫) h0).mono fun ε h => Or.inl ?_
       have := hc2le j hj; simp only [h0, ite_true] at this
-      rw [hgenε]; linarith
+      rw [hgenε]; linarith only [h, this]
     · have hT0 := (hsplit j hj).resolve_left h0
       have hcont := (continuous_tgen_torque_at nb0 nb1 v b j).continuousAt (x := 0)
       have : ∀ᶠ ε in 𝓝 (0 : ℝ), 0 < ⟪cross (j.1 - b) (tgen nb0 nb1 (tw v ε) j), tw v ε⟫ := by
@@ -591,9 +591,9 @@ theorem tie_no_forces_right (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 
     hIn hMε hζε' hJε hfar hTε hP3ε hdetε hTaε hsplitε hsmallε
   obtain ⟨hε0, -⟩ := hε01
   obtain ⟨f1, f2, f3, f4, -, f6, f7, -, -, f10, f11, -, -⟩ := hfar
-  have wK2 : ∀ {x : ℝ}, x ≤ K2 → x ≤ K := fun h => by rw [hKdef]; linarith
-  have wK1 : ∀ {x : ℝ}, x ≤ K1 → x ≤ K := fun h => by rw [hKdef]; linarith
-  have wK3 : ∀ {x : ℝ}, x ≤ K3 → x ≤ K := fun h => by rw [hKdef]; linarith
+  have wK2 : ∀ {x : ℝ}, x ≤ K2 → x ≤ K := fun h => by rw [hKdef]; linarith only [hK1, hK3, h]
+  have wK1 : ∀ {x : ℝ}, x ≤ K1 → x ≤ K := fun h => by rw [hKdef]; linarith only [hK2, hK3, h]
+  have wK3 : ∀ {x : ℝ}, x ≤ K3 → x ≤ K := fun h => by rw [hKdef]; linarith only [hK1, hK2, h]
   have hδpos : 0 < σ * ⟪b - a, tw v ε⟫ := by rw [hδε]; positivity
   intro F hF
   refine tie_no_forces_at_right V X (tw v ε) a b a0 b1 m p nb0 nb1 hXV ha hb hab haX hbX ha0 hb1
@@ -619,10 +619,10 @@ theorem tie_no_forces_right (V X : Finset ℝ³) (v a b a0 b1 m p : ℝ³) (nb0 
     · exact Or.inl h
     · refine Or.inr (le_trans ?_ h.le)
       have : 0 ≤ L * (σ * ⟪b - a, tw v ε⟫) := mul_nonneg hL hδpos.le
-      linarith
+      linarith only [this]
   · rw [inner_gen_left, hpa, zero_add, hδε, hLδ, abs_mul, abs_of_pos hε0]
     have : |⟪cross v (a0 - a), p⟫| ≤ sp := by
-      rw [hsp]; have := sum_nonneg fun j (_ : j ∈ J) => abs_nonneg ⟪tgen' nb0 nb1 v j, p⟫; linarith
+      rw [hsp]; have := sum_nonneg fun j (_ : j ∈ J) => abs_nonneg ⟪tgen' nb0 nb1 v j, p⟫; linarith only [this]
     exact mul_le_mul_of_nonneg_left this hε0.le
   · rw [hδε]; linarith only [hsmallε]
 

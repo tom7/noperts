@@ -65,7 +65,7 @@ theorem hasInwardMotion_of_row {V : Finset ℝ³} {p q a b c : ℝ³} (hp : p �
   · have key : ∀ x : ℝ³, ⟪x - c, q - p⟫ = 0 → ⟪w, c - x⟫ < 0 → ⟪x, q - p - ε • w⟫ < ⟪c, q - p - ε • w⟫ := fun x h0 h => by
       have h3 : ⟪c - x, q - p⟫ = 0 := by rw [← neg_sub, inner_neg_left, h0, neg_zero]
       rw [← sub_pos, ← inner_sub_left, inner_sub_right, inner_smul_right, h3, real_inner_comm w]
-      nlinarith [mul_pos hε (neg_pos.2 h)]
+      linarith only [mul_pos hε (neg_pos.2 h)]
     exact h.elim (fun h => .inr (.inr (.inl (key a h1 h)))) fun h => .inr (.inr (.inr (key b h2 h)))
 
 /-- The four inequalities. -/
@@ -147,7 +147,7 @@ theorem edgeWithAQuadrilateralShadowOfANopert : EdgeWithAQuadrilateralShadowOfAN
     simp only [inner_add_left, real_inner_smul_left, ea, eb] at e₁
     have e₂ : (1 - m) * ⟪c - p, q - p⟫ = t * ⟪q - p, q - p⟫ := by linear_combination e₁ - ⟪c - p, q - p⟫ * hs
     have pc : 0 < ⟪c - p, q - p⟫ := (mul_pos_iff_of_pos_left (show 0 < 1 - m by linarith)).1 (by rw [e₂]; positivity)
-    have cq : ⟪c - p, q - p⟫ < ⟪q - p, q - p⟫ := by nlinarith
+    have cq : ⟪c - p, q - p⟫ < ⟪q - p, q - p⟫ := by nlinarith only [hm1, pq, h1, e₂]
     have aq : ∀ x : ℝ³, ⟪x - q, p - q⟫ = ⟪q - p, q - p⟫ - ⟪x - p, q - p⟫ := fun x => by
       rw [flip, ← inner_sub_left, ← inner_neg_left]; congr 1; abel
     refine ⟨⟨by rwa [ea], by rwa [eb], by rw [aq, ea]; linarith, by rw [aq, eb]; linarith⟩, lev, ?_⟩

@@ -40,13 +40,13 @@ theorem isLocallyRupert_of_climb_axis {V : Finset ℝ³} {a b : ℝ} {A B C D Q 
   have n1 : ‖pt (-σ) 0‖ = 1 := by
     have : ‖pt (-σ) 0‖ ^ 2 = 1 := by
       rw [← real_inner_self_eq_norm_sq, ip]; simp [pt]; exact ss
-    nlinarith [norm_nonneg (pt (-σ) 0)]
+    nlinarith only [this, norm_nonneg (pt (-σ) 0)]
   have n0 : pt (-σ) 0 ≠ 0 := by intro e; rw [e] at n1; simp at n1
   have nw : ⟪pt (-σ) 0, pt 0 w⟫ = 0 := by rw [ip]; simp [pt]
   have nx : ∀ x P, ⟪pt (-σ) 0, pt x P - 0⟫ = -σ * x := fun x P => by rw [sub_zero, ip]; simp [pt]
   have ww : 0 < w.1 ^ 2 + w.2 ^ 2 := by
     have := real_inner_self_pos.2 w0
-    rw [ip] at this; simp [pt] at this; nlinarith
+    rw [ip] at this; simp [pt] at this; linarith only [this]
   obtain ⟨h1, h2⟩ := climbs_of_mirror (V := V) (o := 0) n1 nw (by
     have r : ∀ x P, pt x P - (2 * ⟪pt x P - 0, pt (-σ) 0⟫) • pt (-σ) 0 = pt (-x) P := fun x P => by
       rw [real_inner_comm, nx]
@@ -94,7 +94,7 @@ theorem isLocallyRupert_of_climb_axis {V : Finset ℝ³} {a b : ℝ} {A B C D Q 
           · exact g
           · rcases g2 with g2 | g2
             · have := mul_pos g (sub_pos.2 g2); linarith
-            · have := mul_pos g (sub_pos.2 g2); linarith
+            · have := mul_pos g (sub_pos.2 g2); linarith only [m1, fb, this]
         rw [c0] at m1
         exact fz (abs_eq_zero.1 (le_antisymm (nonpos_of_mul_nonpos_left (by linarith) hb) (abs_nonneg _))) c0
       have hidA : ∀ s, |s| = a → ¬ ∀ v ∈ V, ⟪f, v⟫ ≤ ⟪f, pt s A⟫ := by
@@ -112,9 +112,9 @@ theorem isLocallyRupert_of_climb_axis {V : Finset ℝ³} {a b : ℝ} {A B C D Q 
         have k3' := mul_le_mul_of_nonneg_left k3 (sub_pos.2 hab).le
         have c0 : c = 0 := by
           rcases lt_trichotomy c 0 with g | g | g
-          · have := mul_pos (neg_pos.2 g) (sub_pos.2 H1); linarith
+          · have := mul_pos (neg_pos.2 g) (sub_pos.2 H1); linarith only [k1', k2', this]
           · exact g
-          · have := mul_pos g (sub_pos.2 H2); linarith
+          · have := mul_pos g (sub_pos.2 H2); linarith only [k1', k3', this]
         rw [c0] at k1
         refine fz (abs_eq_zero.1 ?_) c0
         rw [← hF]
@@ -301,13 +301,13 @@ theorem height_le (h : Section L a b (p, q) (y, z) (u, w)) (q0 : 0 < q) (hN : ¬
   have p0 : 0 < p := pos_of_mul_pos_left h014 hL.le
   have y0 : 0 < y := pos_of_mul_pos_left h034 hL.le
   have u0 : 0 < u := pos_of_mul_pos_left h024 hL.le
-  have z0 : 0 < z := pos_of_mul_pos_right (by nlinarith : 0 < p * z) p0.le
+  have z0 : 0 < z := pos_of_mul_pos_right (by nlinarith only [q0, h013, y0] : 0 < p * z) p0.le
   by_contra hw
   push Not at hw
   have yu : y < u := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_le_mul_of_nonneg_right hc z0.le, mul_lt_mul_of_pos_left hw y0]
+    linarith only [h023, mul_le_mul_of_nonneg_right hc z0.le, mul_lt_mul_of_pos_left hw y0]
   have cone : ∀ (d1 d2 s1 s2 t1 t2 : ℝ), 0 ≤ s1 → 0 ≤ s2 → 0 ≤ t1 → 0 ≤ t2 → d1 = s1 * p + s2 * (p - u) → d2 = s1 * q + s2 * (q - w) →
       d1 = t1 * (0 - y) + t2 * (u - y) → d2 = t1 * (L - z) + t2 * (w - z) → L * d2 ≤ 0 := by
     intro d1 d2 s1 s2 t1 t2 a1 a2 a3 a4 e1 e2 e3 e4
@@ -318,11 +318,11 @@ theorem height_le (h : Section L a b (p, q) (y, z) (u, w)) (q0 : 0 < q) (hN : ¬
     obtain ⟨Q, hQ⟩ : ∃ Q, Q = (u - y) * (z - L) - (w - z) * y := ⟨_, rfl⟩
     have Q0 : 0 < Q := by linarith
     have s0 : 0 < p * (z - L) - q * y := by
-      have : 0 < (u - y) * (p * (z - L) - q * y) := by nlinarith [mul_pos p0 Q0, mul_nonneg y0.le g]
+      have : 0 < (u - y) * (p * (z - L) - q * y) := by nlinarith only [h234, p0, mul_nonneg y0.le g]
       exact pos_of_mul_pos_right this (sub_pos.2 yu).le
     have := cone p q 1 0 ((p * (w - z) - q * (u - y)) / Q) ((p * (z - L) - q * y) / Q) (by norm_num) le_rfl (div_nonneg g Q0.le) (div_nonneg s0.le Q0.le)
       (by ring) (by ring) (by field_simp; rw [hQ]; ring) (by field_simp; rw [hQ]; ring)
-    nlinarith
+    nlinarith only [q0, hL, this]
   · -- `R - A` is in both cones
     obtain ⟨ρ, hρ⟩ : ∃ ρ, ρ = p * w - q * u := ⟨_, rfl⟩
     have ρ0 : 0 < ρ := by linarith
@@ -330,7 +330,7 @@ theorem height_le (h : Section L a b (p, q) (y, z) (u, w)) (q0 : 0 < q) (hN : ¬
     have := cone (u - y) (w - z) (((u - y) * (w - q) - (w - z) * (u - p)) / ρ) (-(p * (w - z) - q * (u - y)) / ρ) 0 1
       (div_nonneg N0.le ρ0.le) (div_nonneg (by linarith) ρ0.le) le_rfl (by norm_num)
       (by field_simp; rw [hρ]; ring) (by field_simp; rw [hρ]; ring) (by ring) (by ring)
-    nlinarith
+    nlinarith only [hL, hw, this]
 
 /-- **The views in the mirror plane.** -/
 theorem acute_of_not_locallyRupert (h : Section L a b (p, q) (y, z) (u, w)) (hab : a < b) (HB : a * p < b * y) (q0 : 0 < q)
@@ -356,7 +356,7 @@ theorem acute_of_not_locallyRupert (h : Section L a b (p, q) (y, z) (u, w)) (hab
     have py : p < y := by
       by_contra hc'
       push Not at hc'
-      nlinarith [mul_nonneg (sub_nonneg.2 hc') (sub_nonneg.2 wz), mul_nonneg (sub_nonneg.2 hc) (sub_nonneg.2 qz)]
+      linarith only [h123, mul_nonneg (sub_nonneg.2 hc') (sub_nonneg.2 wz), mul_nonneg (sub_nonneg.2 hc) (sub_nonneg.2 qz)]
     have qz' : q < z := by
       by_contra hc'
       nlinarith [mul_pos q0 (sub_pos.2 py)]
@@ -369,10 +369,10 @@ theorem acute_of_not_locallyRupert (h : Section L a b (p, q) (y, z) (u, w)) (hab
       nlinarith
   have qw : q < w := by
     rcases le_or_gt p u with g | g
-    · have : 0 < p * (w - q) := by nlinarith [mul_nonneg q0.le (sub_nonneg.2 g)]
+    · have : 0 < p * (w - q) := by linarith only [h012, mul_nonneg q0.le (sub_nonneg.2 g)]
       linarith [pos_of_mul_pos_right this p0.le]
-    · have : 0 < (w - q) * (p - y) := by nlinarith [mul_nonneg (sub_pos.2 g).le (sub_nonneg.2 qz)]
-      linarith [pos_of_mul_pos_left this (by linarith)]
+    · have : 0 < (w - q) * (p - y) := by linarith only [h123, mul_nonneg (sub_pos.2 g).le (sub_nonneg.2 qz)]
+      linarith only [pos_of_mul_pos_left this (by linarith only [yu, g])]
   have HA : b * (u - y) ≤ a * (u - p) := by
     by_contra hc
     push Not at hc

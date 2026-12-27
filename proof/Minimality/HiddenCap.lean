@@ -205,11 +205,11 @@ theorem hiddenAt_of_cone (O : Finset ℝ³) (v a b c : ℝ³) (ha : a ∈ O) (hb
   have lb := lk b hb
   have lc := lk c hc
   have la0 : det3 (B - A) (a - v) u = 0 := by
-    nlinarith [mul_nonneg hca.le la, mul_nonneg hcb.le lb, mul_nonneg hcc.le lc]
+    nlinarith only [hca, hLu, hexp, la, mul_nonneg hcb.le lb, mul_nonneg hcc.le lc]
   have lb0 : det3 (B - A) (b - v) u = 0 := by
-    nlinarith [mul_nonneg hca.le la, mul_nonneg hcb.le lb, mul_nonneg hcc.le lc]
+    nlinarith only [hcb, hLu, hexp, lb, mul_nonneg hca.le la, mul_nonneg hcc.le lc]
   have lc0 : det3 (B - A) (c - v) u = 0 := by
-    nlinarith [mul_nonneg hca.le la, mul_nonneg hcb.le lb, mul_nonneg hcc.le lc]
+    nlinarith only [hcc, hLu, hexp, lc, mul_nonneg hca.le la, mul_nonneg hcb.le lb]
   obtain ⟨x₁, x₂, x₃, hx⟩ := span_of_indep3 hli (z0 - v)
   have : det3 (B - A) (z0 - v) u = 0 := by
     rw [hx, det3_comb_mid, la0, lb0, lc0]; ring

@@ -147,10 +147,10 @@ lemma exists_sep {k : ℕ} [NeZero k] (x : ZMod k → Fin 3 → ℝ)
   have gd : g (d : ZMod k) = 0 := by
     rw [gv 3]; exact ite_eq_right (by show ¬(d = a ∨ d = c); omega)
   refine ⟨a, b, c, d, hab, hbc, hcd, hdk, n, ?_, ?_, ?_, ?_⟩
-  · rw [key 1, key 0, gb, ga]; linarith
-  · rw [key 1, key 2, gb, gc]; linarith
-  · rw [key 3, key 0, gd, ga]; linarith
-  · rw [key 3, key 2, gd, gc]; linarith
+  · rw [key 1, key 0, gb, ga]; linarith only []
+  · rw [key 1, key 2, gb, gc]; linarith only []
+  · rw [key 3, key 0, gd, ga]; linarith only []
+  · rw [key 3, key 2, gd, gc]; linarith only []
 
 
 
@@ -174,11 +174,11 @@ lemma arc_peak {k : ℕ} [NeZero k] (hk : 2 ≤ k) (z : ZMod k → ℝ) (hz : Fu
     hmax r (Finset.mem_Icc.2 ⟨hpr.le, hrq.le⟩)
   have hjp : p < j := by
     rcases eq_or_lt_of_le hj.1 with h | h
-    · subst h; linarith
+    · subst h; linarith only [h1, hrj]
     · exact h
   have hjq : j < q := by
     rcases eq_or_lt_of_le hj.2 with h | h
-    · subst h; linarith
+    · subst h; linarith only [hrj, h2]
     · exact h
   refine ⟨j, hjp, hjq, ?_, ?_⟩
   · have e : ((j : ZMod k) - 1) = ((j - 1 : ℕ) : ZMod k) := by
@@ -328,7 +328,7 @@ theorem twoPeakedRimOpenSetOfMetrics : TwoPeakedRimOpenSetOfMetrics := by
         have ho : IsOpen {t : ℝ | Hi (l + t • v)} := oHi.preimage hmap
         obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.1 ho 0 (by simpa using hl)
         have ht : ε / 2 ∈ Metric.ball (0 : ℝ) ε := by
-          rw [Metric.mem_ball, Real.dist_eq]; rw [abs_of_pos (by linarith)]; linarith
+          rw [Metric.mem_ball, Real.dist_eq]; rw [abs_of_pos (by linarith)]; linarith only [hε]
         refine ⟨l + (ε / 2) • v, hball ht, ?_⟩
         show 0 < (l + (ε / 2) • v) ⬝ᵥ v
         rw [add_dotProduct, smul_dotProduct, h, zero_add]
@@ -336,7 +336,7 @@ theorem twoPeakedRimOpenSetOfMetrics : TwoPeakedRimOpenSetOfMetrics := by
           rcases (dotProduct_self_star_nonneg v).lt_or_eq with h' | h'
           · simpa using h'
           · exact absurd (dotProduct_self_eq_zero.1 (by simpa using h'.symm)) hv
-        simpa using mul_pos (by linarith : (0:ℝ) < ε / 2) this
+        simpa using mul_pos (by linarith only [hε] : (0:ℝ) < ε / 2) this
       · left; exact ⟨l, hl, h⟩
     have hdense := dense_generic x hinj
     have finish : ∀ ℓ : Fin 3 → ℝ, 0 < ℓ ⬝ᵥ v →

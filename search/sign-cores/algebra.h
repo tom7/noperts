@@ -86,7 +86,8 @@ struct Algebra {
   // The same without the terms that are identically zero.
   std::vector<Term> Terms(const Relation &r);
 
-  // The number of the atom with this key.
+  // The number of the atom with this key. Aborts if the type forces the sign of
+  // this number, or if it is a multiple of a simpler one.
   int AtomIndex(const AtomKey &key);
 
   const SolidType &type;

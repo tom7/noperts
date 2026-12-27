@@ -126,7 +126,7 @@ theorem abs_sub_le_of_level {V : Finset ℝ³} {e g : ℝ³} {M : ℝ} (hM : 0 �
   have fin : ∀ L : ℝ, 0 < L → |L * (⟪g + t • e, a⟫ - ⟪g + t • e, c⟫)| ≤ M * L → False := by
     intro L hL h
     rw [abs_mul, abs_of_pos hL] at h
-    nlinarith
+    nlinarith only [hcon, hL, h]
   rcases (h1.trans h2).lt_or_eq with h3 | h3
   · have := H a ha b hb c hc (by rintro rfl; exact lt_irrefl _ h3) hac hbc h1 h2 h3
     rw [hf, inner_tri, ← hab] at this
@@ -223,7 +223,7 @@ theorem exists_direction (V : Finset ℝ³) (e : ℝ³) (he : ⟪e, e⟫ = 1) (�
         have := hpar u
         rw [hu] at this
         simp only
-        linarith
+        linarith only [this]
       exact (pow_left_inj₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1 h1
     constructor
     · rw [← hn, Complex.norm_mul_cos_arg]
@@ -238,7 +238,7 @@ theorem exists_direction (V : Finset ℝ³) (e : ℝ³) (he : ⟪e, e⟫ = 1) (�
     · exact ⟨0, inner_zero_right _, fun a b c _ _ _ hs => (h ⟨a, b, c, hs⟩).elim⟩
   choose T hT0 hT using hT
   obtain ⟨φ, hφ⟩ := FlatSolids.exists_angle (V.powersetCard 3) (fun s => A (T s)) (fun _ => β) (fun _ _ => hβ)
-    (by rw [sum_const, card_powersetCard, nsmul_eq_mul]; linarith)
+    (by rw [sum_const, card_powersetCard, nsmul_eq_mul]; linarith only [hN])
   have hd : ∀ v, ⟪Real.cos φ • f + Real.sin φ • g, v⟫ = Real.cos φ * ⟪f, v⟫ + Real.sin φ * ⟪g, v⟫ := by
     intro v; rw [inner_add_left, real_inner_smul_left, real_inner_smul_left]
   refine ⟨Real.cos φ • f + Real.sin φ • g, ?_, ?_, fun a ha b hb c hc h1 h2 h3 => ?_⟩
@@ -303,7 +303,7 @@ theorem exists_chord (V : Finset ℝ³) (e p : ℝ³) (hp : p ∈ V) :
       module
     rw [← h2, smul_smul, inv_mul_cancel₀ hL0.ne', one_smul]
   refine ⟨c, sub hc, z, ?_, ?_, fun a' ha' b' hb' c' hc' h1' h2' h3' => ?_⟩
-  · exact (convex_convexHull ℝ _) (sub ha) (sub hb) (div_nonneg (by linarith) hL0.le) (div_nonneg (by linarith) hL0.le)
+  · exact (convex_convexHull ℝ _) (sub ha) (sub hb) (div_nonneg (by linarith only [h2]) hL0.le) (div_nonneg (by linarith) hL0.le)
       (by rw [← add_div, div_eq_one_iff_eq hL0.ne', hL]; ring)
   · rw [hzc, real_inner_smul_right, inner_self_tri, mul_zero]
   · have := hmax _ (mem a' ha' b' hb' c' hc' h1' h2' h3')
@@ -340,7 +340,7 @@ theorem across_le {V : Finset ℝ³} {e p q : ℝ³} {d h : ℝ} (hd : 0 < d) (h
       linear_combination (⟪e, v⟫ - ⟪e, p⟫) * f1 - (⟪f, v⟫ - ⟪f, p⟫) * e1
     rw [a5, abs_neg, abs_mul, abs_of_pos hd] at a4
     rw [e1] at a3
-    exact le_of_mul_le_mul_left (by linarith) hd
+    exact le_of_mul_le_mul_left (by linarith only [a3, a4]) hd
   intro y hy z hz
   have b1 := (abs_le.1 (key y hy)).2
   have b2 := (abs_le.1 (key z hz)).1
@@ -398,10 +398,10 @@ theorem exists_long_chord {V : Finset ℝ³} (hsol : (interior (convexHull ℝ (
   have hpos : 0 < ‖z - y‖ := by
     obtain ⟨f, hff, hfe, -⟩ := exists_unit_orth e e
     obtain ⟨a, ha, b, hb, h⟩ := exists_pos hsol f hff
-    linarith [hac f hff hfe a ha b hb]
+    linarith only [h, hac f hff hfe a ha b hb]
   refine ⟨y, hy, z, hz, hyz, hpos, ?_, hmain⟩
   obtain ⟨g, hgg, hge, hg⟩ := exists_direction V e he β hβ hβ2 hN
-  have hc0 : 0 ≤ Real.cos β := Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith [Real.pi_pos]) hβ2
+  have hc0 : 0 ≤ Real.cos β := Real.cos_nonneg_of_neg_pi_div_two_le_of_le (by linarith only [hβ, hβ2]) hβ2
   have e1 : ⟪e, q⟫ - ⟪e, p⟫ = d := by rw [← inner_sub_right, hpq, real_inner_smul_right, he, mul_one]
   have hM : 0 ≤ ‖z - y‖ * Real.cos β := by positivity
   obtain ⟨t, ht⟩ := exists_tilt (V := V) (e := e) (g := g) hM (by
@@ -414,7 +414,7 @@ theorem exists_long_chord {V : Finset ℝ³} (hsol : (interior (convexHull ℝ (
       real_inner_smul_right, hgg, hge, real_inner_comm g e, hge, he]; ring
   set r := Real.sqrt (1 + t ^ 2) with hr
   have hr2 : r ^ 2 = 1 + t ^ 2 := Real.sq_sqrt (by positivity)
-  have hr1 : 1 ≤ r := Real.one_le_sqrt.2 (by nlinarith [sq_nonneg t])
+  have hr1 : 1 ≤ r := Real.one_le_sqrt.2 (by linarith only [sq_nonneg t])
   have hr0 : 0 < r := by linarith
   have h7 := hmain (r⁻¹ • (g + t • e)) (by
     rw [real_inner_smul_left, real_inner_smul_right, hn2, ← hr2]; field_simp) (‖z - y‖ * Real.cos β) (by
@@ -438,9 +438,9 @@ theorem across_of_long {V : Finset ℝ³} {e p q y z n : ℝ³} {d : ℝ} (hd : 
     have h1 : ∀ x ∈ convexHull ℝ (V : Set ℝ³), ∀ x' ∈ convexHull ℝ (V : Set ℝ³), ⟪m, x - x'⟫ ≤ w := by
       intro x hx x' hx'
       have a1 : ∀ b ∈ V, ⟪m, x⟫ ≤ w + ⟪m, b⟫ := fun b hb => CommonDepth.le_of_mem_hull (fun a ha => by
-        have := h a ha b hb; rw [inner_sub_right] at this; linarith) hx
+        have := h a ha b hb; rw [inner_sub_right] at this; linarith only [this]) hx
       have a2 : ⟪-m, x'⟫ ≤ w - ⟪m, x⟫ := CommonDepth.le_of_mem_hull (fun b hb => by
-        rw [inner_neg_left]; linarith [a1 b hb]) hx'
+        rw [inner_neg_left]; linarith only [a1 b hb]) hx'
       rw [inner_neg_left] at a2
       rw [inner_sub_right]; linarith
     intro x hx x' hx'
@@ -456,18 +456,18 @@ theorem across_of_long {V : Finset ℝ³} {e p q y z n : ℝ³} {d : ℝ} (hd : 
   have n1 := hull n _ hw q (sub hq) p (sub hp)
   have n2 := hull n _ hw z hz y hy
   rw [hpq, real_inner_smul_right, abs_mul, abs_of_pos hd] at g1 n1
-  have g1' : |⟪g, e⟫| ≤ 0.3 := le_of_mul_le_mul_left (by linarith) hd
-  have n1' : |⟪n, e⟫| ≤ 1 / 32 := le_of_mul_le_mul_left (by linarith) hd
+  have g1' : |⟪g, e⟫| ≤ 0.3 := le_of_mul_le_mul_left (by linarith only [g1]) hd
+  have n1' : |⟪n, e⟫| ≤ 1 / 32 := le_of_mul_le_mul_left (by linarith only [n1]) hd
   -- Parseval in a frame along `e` and the chord
   obtain ⟨f, k, -, hkk, -, -, -, -, -, hf, -, hpar⟩ := exists_shadow_frame e (z - y) he h h0 (by rw [hyz]; ring)
   have hf' : ∀ v, ⟪f, v⟫ * h = ⟪v, z - y⟫ := by
     intro v; rw [hf, hyz, zero_mul, sub_zero, div_mul_cancel₀ _ h0.ne', real_inner_comm]
   have g2' : |⟪f, g⟫| ≤ 0.67 := by
     refine le_of_mul_le_mul_right ?_ h0
-    rw [← abs_of_pos h0, ← abs_mul, abs_of_pos h0, hf']; linarith
+    rw [← abs_of_pos h0, ← abs_mul, abs_of_pos h0, hf']; linarith only [hh, h0, g2]
   have n2' : |⟪f, n⟫| ≤ 0.07 := by
     refine le_of_mul_le_mul_right ?_ h0
-    rw [← abs_of_pos h0, ← abs_mul, abs_of_pos h0, hf']; linarith
+    rw [← abs_of_pos h0, ← abs_mul, abs_of_pos h0, hf']; linarith only [hh, h0, n2]
   have p1 := hpar g
   have p2 := hpar n
   rw [← real_inner_self_eq_norm_sq, hg, real_inner_comm g e, real_inner_comm g k] at p1
@@ -483,14 +483,14 @@ theorem across_of_long {V : Finset ℝ³} {e p q y z n : ℝ³} {d : ℝ} (hd : 
   have q4 := sq_le_sq' (abs_le.1 n2').1 (abs_le.1 n2').2
   have q5 := sq_nonneg ⟪k', k⟫
   norm_num at q1 q2 q3 q4 p3
-  nlinarith
+  linarith only [p1, p2, q5, q1, q2, q3, q4, p3]
 
 /-! ## The bounds -/
 
 theorem cos_le (x : ℝ) (h0 : 0 ≤ x) (h1 : x ≤ 0.4) : x ^ 2 * (1 / 2 - x ^ 2 * (5 / 96)) ≤ 1 - Real.cos x := by
   have h := (abs_le.1 (Real.cos_bound (x := x) (by rw [abs_of_nonneg h0]; linarith))).2
   rw [abs_of_nonneg h0] at h
-  linarith
+  linarith only [h]
 
 /-- A solid has at least four vertices. -/
 theorem four_le_card {V : Finset ℝ³} (hsol : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) : 4 ≤ V.card := by
@@ -527,7 +527,7 @@ theorem seven_le_width_of_not_isRupert {V : Finset ℝ³} (hV : V.card ≤ 7) (h
   have hn' : ⟪n, n⟫ = 1 := by rw [real_inner_self_eq_norm_sq, hn, one_pow]
   by_contra! hcon
   have hw : ∀ a ∈ V, ∀ b ∈ V, ⟪n, a - b⟫ ≤ d / 2000 := fun a ha b hb => by
-    linarith [hcon a ha b hb, hdiam x hx y hy]
+    linarith only [hcon a ha b hb, hdiam x hx y hy]
   have hpi := Real.pi_gt_d4
   have hK : (V.card.choose 3 : ℝ) ≤ 35 := by
     have : V.card.choose 3 ≤ Nat.choose 7 3 := Nat.choose_le_choose 3 hV
@@ -539,29 +539,30 @@ theorem seven_le_width_of_not_isRupert {V : Finset ℝ³} (hV : V.card ≤ 7) (h
   have h5 : 0.0005016 * d ≤ h := by
     have := mul_le_mul_of_nonneg_left h4 hd.le
     norm_num at this ⊢
-    linarith
+    linarith only [h0, h1, this]
   rcases le_or_gt h (0.45 * d) with h6 | h6
   · have i1 := mul_nonneg (sub_nonneg.2 h5) (sub_nonneg.2 h6)
     have i2 := mul_le_mul_of_nonneg_left h5 hd.le
     have i3 := mul_pos hd hd
-    nlinarith
-  · exact hR (isRupert_of_flat_seven V hsol hV n hn' d p q hp hq hpqd hdiam (fun a ha b hb => by linarith [hw a ha b hb])
+    linarith only [h3, i1, i2, i3]
+  · exact hR (isRupert_of_flat_seven V hsol hV n hn' d p q hp hq hpqd hdiam (fun a ha b hb => by linarith only [hd, hw a ha b hb])
       fun g hg hgn => by
-        obtain ⟨a, ha, b, hb, h⟩ := across_of_long hd hp hq he hpq hu hv huv h6.le hn' (fun a ha b hb => by linarith [hw a ha b hb]) g hg hgn
-        exact ⟨a, ha, b, hb, by linarith⟩)
+        obtain ⟨a, ha, b, hb,
+          h⟩ := across_of_long hd hp hq he hpq hu hv huv h6.le hn' (fun a ha b hb => by linarith only [hd, hw a ha b hb]) g hg hgn
+        exact ⟨a, ha, b, hb, by linarith only [hd, h]⟩)
 
 /-- The inequality for `isRupert_of_flat_shadow`, with `X = 1 / N²` and `Y = 1 / n²`. -/
 theorem plate_general {X Y s : ℝ} (hX : 0 < X) (hXY : X ≤ Y) (hY : Y ≤ 1 / 16) (h0 : 0.3 ≤ s) (h1 : s ≤ 1 - Y) :
     0.501 * X * (1 + Real.sqrt (1 - s ^ 2)) < s * (1 - s) := by
   rcases le_total s 0.9 with h | h
-  · have h2 : Real.sqrt (1 - s ^ 2) ≤ 1 := Real.sqrt_le_one.2 (by nlinarith)
+  · have h2 : Real.sqrt (1 - s ^ 2) ≤ 1 := Real.sqrt_le_one.2 (by nlinarith only [])
     have h3 := mul_nonneg (sub_nonneg.2 h0) (sub_nonneg.2 h)
     have h4 := mul_le_mul_of_nonneg_left h2 hX.le
-    nlinarith
+    linarith only [hX, hXY, hY, h1, h3, h4]
   · have h2 : Real.sqrt (1 - s ^ 2) ≤ 0.44 := Real.sqrt_le_iff.2 ⟨by norm_num, by nlinarith⟩
     have h3 := mul_le_mul_of_nonneg_left h2 hX.le
-    have h4 := mul_le_mul h (le_sub_comm.1 h1) (by linarith) (by linarith)
-    nlinarith
+    have h4 := mul_le_mul h (le_sub_comm.1 h1) (by linarith only [hX, hXY]) (by linarith)
+    linarith only [hX, hXY, h3, h4]
 
 theorem le_choose_three {k : ℕ} (hk : 4 ≤ k) : k ≤ k.choose 3 := by
   induction k, hk using Nat.le_induction with
@@ -583,7 +584,7 @@ theorem le_width_of_not_isRupert {V : Finset ℝ³} (hsol : (interior (convexHul
   have hkK : (V.card : ℝ) ≤ V.card.choose 3 := by exact_mod_cast le_choose_three h4
   set K : ℝ := (V.card.choose 3 : ℝ) with hK
   set k : ℝ := (V.card : ℝ) with hk
-  have hk0 : 0 < k := by linarith
+  have hk0 : 0 < k := by linarith only [hk4]
   have hK0 : 0 < K := by linarith
   set X := K⁻¹ ^ 2 with hX
   set Y := k⁻¹ ^ 2 with hY
@@ -602,29 +603,31 @@ theorem le_width_of_not_isRupert {V : Finset ℝ³} (hsol : (interior (convexHul
     exact h1.le.trans (mul_le_mul_of_nonneg_left (hdiam x hx y hy) (by positivity))
   have hpi := Real.pi_gt_d4
   obtain ⟨u, hu, v, hv, huv, h0, h1, h2⟩ := exists_long_chord hsol hR hd hp hq he hpq hdiam (1.55 * K⁻¹) (by positivity) (by linarith)
-    (by rw [← hK, show 2 * K * (1.55 * K⁻¹) = 3.1 * (K * K⁻¹) by ring, mul_inv_cancel₀ hK0.ne']; linarith)
+    (by rw [← hK, show 2 * K * (1.55 * K⁻¹) = 3.1 * (K * K⁻¹) by ring, mul_inv_cancel₀ hK0.ne']; linarith only [X0, XY, Y1, hpi])
   have h3 := h2 n hn' _ hw
-  have h4 := cos_le (1.55 * K⁻¹) (by positivity) (by linarith)
+  have h4 := cos_le (1.55 * K⁻¹) (by positivity) (by linarith only [ki, Ki, X0, XY, Y1])
   set h := ‖v - u‖ with hh
   have h5 : 0.59 * X * d ≤ h := by
     have i1 : 1.18 * X ≤ 1 - Real.cos (1.55 * K⁻¹) := by
       refine le_trans ?_ h4
       rw [mul_pow, ← hX]
-      nlinarith
+      nlinarith only [X0, XY, Y1]
     have := mul_le_mul_of_nonneg_left i1 hd.le
-    linarith
+    linarith only [h1, this]
   rcases le_or_gt h (0.45 * d) with h6 | h6
   · have i1 := mul_nonneg (sub_nonneg.2 h5) (sub_nonneg.2 h6)
-    have i2 : 0 ≤ (0.1 - 1.18 * X) * (d * h) := mul_nonneg (by linarith) (by positivity)
+    have i2 : 0 ≤ (0.1 - 1.18 * X) * (d * h) := mul_nonneg (by linarith only [X0, XY, Y1]) (by positivity)
     have i3 : 0 < X * (d * d) := by positivity
-    nlinarith
+    linarith only [h3, i1, i2, i3]
   · refine hR (isRupert_of_flat_shadow V hsol n hn' d p q hp hq hpqd hdiam V.card card_image_le (X / 2) 0.999 (0.501 * X) 0.3 (1 - Y)
-      (1.5 * k⁻¹) (by positivity) (by norm_num) (by nlinarith) (by linarith) (by norm_num) (mul_nonneg (by norm_num) ki0.le)
-      (by rw [← hk, show 2 * k * (1.5 * k⁻¹) = 3 * (k * k⁻¹) by ring, mul_inv_cancel₀ hk0.ne']; linarith) ?_
+      (1.5 * k⁻¹) (by positivity) (by norm_num) (by nlinarith only [X0, XY, Y1]) (by linarith only [X0]) (by norm_num) (mul_nonneg
+        (by norm_num) ki0.le)
+      (by rw [← hk, show 2 * k * (1.5 * k⁻¹) = 3 * (k * k⁻¹) by ring, mul_inv_cancel₀ hk0.ne']; linarith only [X0, XY, Y1, hpi]) ?_
       (fun s s0 s1 => plate_general X0 XY Y1 s0 s1) hw
-      fun g hg hgn => across_of_long hd hp hq he hpq hu hv huv h6.le hn' (fun a ha b hb => (hw a ha b hb).trans (by nlinarith)) g hg hgn)
-    have i1 := cos_le (1.5 * k⁻¹) (mul_nonneg (by norm_num) ki0.le) (by linarith)
+      fun g hg hgn => across_of_long hd hp hq he hpq hu hv huv h6.le hn' (fun a ha b hb => (hw a ha b hb).trans
+        (by nlinarith only [hd, XY, Y1])) g hg hgn)
+    have i1 := cos_le (1.5 * k⁻¹) (mul_nonneg (by norm_num) ki0.le) (by linarith only [ki, X0, XY, Y1])
     rw [mul_pow, ← hY] at i1
-    nlinarith
+    nlinarith only [X0, XY, Y1, i1]
 
 end MinimalityExtra.NopertWidth

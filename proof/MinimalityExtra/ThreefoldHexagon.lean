@@ -103,7 +103,7 @@ variable {c b s h : ℝ}
 theorem Range.facts (H : Range c b s h) : 0 < (hexPar c b s).m ∧ 0 < (hexPar c b s).q ∧ 0 < (hexPar c b s).h ∧ 0 < (hexPar c b s).g := by
   obtain ⟨hc, hc1, hb, hs, hs1, hh⟩ := H
   have hm : 0 < 2 - s := by linarith
-  have hq : 0 < 1 - s + s * s := by nlinarith
+  have hq : 0 < 1 - s + s * s := by nlinarith only [hs1]
   have hu : 0 < c * (1 - s) := mul_pos hc (by linarith)
   simp only [hexPar, Int.cast_ofNat, Int.cast_one]
   exact ⟨hm, hq, by positivity, hu⟩
@@ -213,7 +213,7 @@ theorem sevenFaces_eq (H : Range c b s h) :
     sevenFaces (size c s) b s h = {x | ∀ f : Fin 7, ⟪normal c b s h f, x⟫ ≤ con (hexPar c b s) f} := by
   have hh := H.h
   have hm : 0 < 2 - s := by linarith [H.s1]
-  have hq : 0 < 1 - s + s * s := by nlinarith [H.s, H.s1]
+  have hq : 0 < 1 - s + s * s := by nlinarith only [H.s1]
   ext x
   simp only [sevenFaces, Set.mem_ofPred_eq]
   have q0 : ⟪normal c b s h 0, x⟫ = ⟪third 0, x⟫ + x 2 / h := by
@@ -290,7 +290,7 @@ theorem three_le_card {g β s h : ℝ} (hg : 0 < g) (hs : 0 ≤ s) (hs1 : s < 1)
       have h2 := (abs_le.1 (e (i + 2))).1
       rw [inner_sub_left, inner_smul_left, inner_smul_left]
       simp only [Matrix.cons_val, zero_div, mul_zero, sub_zero, RCLike.conj_to_real, ← hk]
-      nlinarith [mul_le_mul_of_nonneg_left h1 hs, mul_le_mul_of_nonneg_left h2 (sub_nonneg.2 hs1.le)]
+      linarith only [hδk, hxy, mul_le_mul_of_nonneg_left h1 hs, mul_le_mul_of_nonneg_left h2 (sub_nonneg.2 hs1.le)]
   by_contra hcard
   have h2 : V.card ≤ 2 := by omega
   obtain ⟨v, w, hvw⟩ : ∃ v w : ℝ³, (V : Set ℝ³) ⊆ {v, w} := by
@@ -322,7 +322,7 @@ theorem three_le_card {g β s h : ℝ} (hg : 0 < g) (hs : 0 ≤ s) (hs1 : s < 1)
   have b1 := congrArg (fun x : ℝ³ => x 1) e₁
   have b2 := congrArg (fun x : ℝ³ => x 1) e₂
   simp at a0 a1 b0 b1 b2
-  have c1 : (r₁ - r₀) * (w 0 - v 0) = δ := by linarith
+  have c1 : (r₁ - r₀) * (w 0 - v 0) = δ := by linarith only [a0, a1]
   have c2 : (r₁ - r₀) * (w 1 - v 1) = 0 := by linarith
   have c3 : (r₂ - r₀) * (w 1 - v 1) = δ := by linarith
   rcases mul_eq_zero.1 c2 with h6 | h6
@@ -370,12 +370,12 @@ theorem isLocallyRupert_of_witnesses (hW : HasWitnesses) : HexagonOnThreefoldAxi
   · exact isLocallyRupert_of_neg hh hβ hV hcard hS
   rcases lt_or_ge (1 + s) β with hst | hst
   · exact isLocallyRupert_of_steep' hs hh hst hV hcard hS
-  have hq : 0 < 1 - s + s * s := by nlinarith
+  have hq : 0 < 1 - s + s * s := by nlinarith only [hs1]
   have h1s : 0 < 1 - s := by linarith
   rw [show 1 - s + s ^ 2 = 1 - s + s * s by ring, lt_div_iff₀ hq] at hg1
   set c := (g - 1) * (1 - s + s * s) / (3 * (1 - s)) with hc
   have hc0 : 0 < c := div_pos (mul_pos (by linarith) hq) (by linarith)
-  have hc1 : c < 1 := (div_lt_one (by linarith)).2 (by nlinarith)
+  have hc1 : c < 1 := (div_lt_one (by linarith)).2 (by linarith only [hg1])
   have H : Range c β s h := ⟨hc0, hc1, hβ, hs, hs1, hh⟩
   have hsize : size c s = g := by rw [size, hc]; field_simp; ring
   have hE := sevenFaces_eq H

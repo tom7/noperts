@@ -41,7 +41,7 @@ theorem singleViewFarkas : SingleViewFarkas := by
     refine Finset.sum_nonneg fun q hq => mul_nonneg (hc q hq) ?_
     rw [sub_dotProduct]; linarith [hreal q hq]
   rw [neg_dotProduct] at h1
-  linarith
+  linarith only [hpos, h1, h2]
 
 theorem circleReduction : CircleReduction := by
   intro G n d m v r _ _ hd _ _ hnr

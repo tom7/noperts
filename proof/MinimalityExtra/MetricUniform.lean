@@ -93,10 +93,10 @@ lemma cramer_neg (l n e w y : Fin 3 → ℝ) (hn : n ≠ 0) (he : n ⬝ᵥ e = 0
     simp only [tripleProduct, dotProduct, Fin.sum_univ_three]; ring
   rw [h0, zero_mul, add_zero] at key
   have : tripleProduct e w n * (l ⬝ᵥ y) < 0 := by
-    rw [key]; nlinarith [mul_neg_of_pos_of_neg hA hle, mul_neg_of_pos_of_neg hB hlw]
+    rw [key]; linarith only [mul_neg_of_pos_of_neg hA hle, mul_neg_of_pos_of_neg hB hlw]
   by_contra hh
   push Not at hh
-  nlinarith [mul_nonneg hD.le hh]
+  linarith only [this, mul_nonneg hD.le hh]
 
 /-- a local maximum of an affine function on a strictly convex planar cycle is the global
 strict maximum -/
@@ -270,7 +270,7 @@ lemma exists_two_peak_functional (x : ZMod 4 → Fin 3 → ℝ) (v : Fin 3 → �
         abs_nonneg (x 2 j - x 0 j), abs_nonneg (x 3 j - x 0 j)]
     calc δ * |x p j - x 0 j| ≤ δ * S := by gcongr
       _ < 1 / 4 := by
-        rw [hδ, div_mul_eq_mul_div, one_mul, div_lt_iff₀ (by positivity)]; nlinarith
+        rw [hδ, div_mul_eq_mul_div, one_mul, div_lt_iff₀ (by positivity)]; linarith only []
   -- the perturbed functional
   have hpert : ∀ ε : ℝ, |ε| = δ → (l0 + ε • Pi.single j 1) ⬝ᵥ v = l0 ⬝ᵥ v + ε * v j := by
     intro ε _; simp [mul_comm]
@@ -281,7 +281,7 @@ lemma exists_two_peak_functional (x : ZMod 4 → Fin 3 → ℝ) (v : Fin 3 → �
     by_cases hc : l0 ⬝ᵥ v + δ * v j = 0
     · refine ⟨-δ, by rw [abs_neg, abs_of_pos hδ0], ?_⟩
       intro h; apply hj
-      have : 2 * δ * v j = 0 := by linarith
+      have : 2 * δ * v j = 0 := by linarith only [hc, h]
       rcases mul_eq_zero.mp this with h | h
       · exfalso; linarith
       · exact h

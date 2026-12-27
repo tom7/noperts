@@ -181,8 +181,8 @@ theorem bound_of_mem {g β s h : ℝ} (hh : 0 < h) {x : ℝ³} (hx : x ∈ seven
   have h3 : 3 / 2 < √3 := Real.lt_sqrt_of_sq_lt (by norm_num)
   have hz1 : x 2 / h ≤ 1 := by linarith
   refine ⟨abs_le.2 ⟨by linarith, by linarith⟩, abs_le.2 ⟨?_, ?_⟩, h0, (div_le_one hh).1 hz1⟩
-  · by_contra hc; nlinarith [mul_pos (sub_pos.2 h3) (show 0 < -2 - x 1 by linarith)]
-  · by_contra hc; nlinarith [mul_pos (sub_pos.2 h3) (show 0 < x 1 - 2 by linarith)]
+  · by_contra hc; linarith only [a0, a2, hz, h3, hc, mul_pos (sub_pos.2 h3) (show 0 < -2 - x 1 by linarith only [hc])]
+  · by_contra hc; linarith only [a0, a1, hz, h3, hc, mul_pos (sub_pos.2 h3) (show 0 < x 1 - 2 by linarith only [hc])]
 
 /-- The point in the middle of the axis is at a distance from all faces. -/
 theorem slack_axis (g β s : ℝ) {h : ℝ} (hh : 0 < h) (f : Fin 7) :
@@ -208,12 +208,12 @@ theorem cover_open {β s h : ℝ} (hβ : 0 < β) (hs : 0 ≤ s) (hs1 : s < 1) (h
     have k : ∀ y z B : ℝ, |z| ≤ B → y * z ≤ |y| * B := fun y z B hz =>
       (le_abs_self _).trans ((abs_mul y z).trans_le (mul_le_mul_of_nonneg_left hz (abs_nonneg _)))
     rw [e]
-    nlinarith [k (x 0) _ _ b0, k (x 1) _ _ b1, k (x 2) _ _ b2', mul_nonneg hh.le (abs_nonneg (x 2))]
+    linarith only [k (x 0) _ _ b0, k (x 1) _ _ b1, k (x 2) _ _ b2', mul_nonneg hh.le (abs_nonneg (x 2))]
   have hsl : ∀ f : Fin 7, 1 / 8 ≤ con (mkPar (1 / 2) β 1 s) f - ⟪normal (1 / 2) β 1 s h f, (!₂[0, 0, h / 2] : ℝ³)⟫ := fun f => by
     have hq : 1 / 8 ≤ 1 / 2 * (1 - s + s * s) / (2 - s) := by
-      rw [le_div_iff₀ (by linarith)]; nlinarith [sq_nonneg (s - 1 / 2)]
+      rw [le_div_iff₀ (by linarith)]; linarith only [hs, sq_nonneg (s - 1 / 2)]
     rw [slack_axis _ _ _ hh]
-    fin_cases f <;> simp [con, mkPar] <;> norm_num at hq ⊢ <;> linarith
+    fin_cases f <;> simp [con, mkPar] <;> norm_num at hq ⊢ <;> linarith only [hβ, hq]
   rw [hx] at h1
   simp only [inner_add_left, inner_smul_left, RCLike.conj_to_real, inner_sub_right] at h1
   rw [S.on v 0, S.on v 1, S.on v 2] at h1
@@ -245,7 +245,8 @@ theorem cover {β s h : ℝ} (hβ : 0 ≤ β) (hs : 0 ≤ s) (hs1 : s ≤ 1) (hh
     set ε : ℝ := 1 / ((k : ℝ) + 1) with hε
     have hε0 : 0 < ε := by positivity
     have hε1 : ε ≤ 1 := by rw [hε, div_le_one (by positivity)]; linarith [(Nat.cast_nonneg k : (0 : ℝ) ≤ k)]
-    obtain ⟨v, α, hα, hαM, hx⟩ := cover_open (β := β + ε) (s := s * (1 - ε)) (by linarith) (mul_nonneg hs (by linarith)) (by nlinarith) hh x
+    obtain ⟨v, α, hα, hαM, hx⟩ := cover_open (β := β + ε) (s := s * (1 - ε)) (by linarith) (mul_nonneg hs (by linarith))
+      (by nlinarith only [hs1, hε0, hε1]) hh x
     exact Set.mem_iUnion.2 ⟨v, (ε, α), ⟨⟨hε0.le, hε1⟩, fun i => hα i, fun i => hαM i⟩, Prod.ext rfl hx.symm⟩
   have hlim : Filter.Tendsto (fun k : ℕ => ((1 / ((k : ℝ) + 1), x) : ℝ × ℝ³)) Filter.atTop (nhds (0, x)) :=
     (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).prodMk_nhds tendsto_const_nhds
@@ -274,14 +275,14 @@ theorem facts (H : ClosedRange a b r s h) : 0 < (mkPar a b r s).m ∧ 0 < (mkPar
     0 ≤ (mkPar a b r s).m * (mkPar a b r s).m - (mkPar a b r s).g * (mkPar a b r s).q ∧ 0 < (mkPar a b r s).g ∧ 0 ≤ (mkPar a b r s).β := by
   obtain ⟨ha, hb, hr, hs, hs1, hg, hh⟩ := H
   have hm : 0 < 2 - s := by linarith
-  have hq : 0 < 1 - s + s * s := by nlinarith
+  have hq : 0 < 1 - s + s * s := by nlinarith only [hs]
   have hg0 := mul_pos hr ha
   simp only [mkPar, Int.cast_ofNat, Int.cast_one]
   refine ⟨hm, hq, by positivity, by linarith, ?_, ?_, hg0, mul_nonneg hr.le hb⟩
   · rcases le_total 0 (1 - 2 * s) with h1 | h1
     · linarith [mul_nonneg hg0.le h1]
-    · nlinarith
-  · nlinarith
+    · nlinarith only [hs, hs1, hg, hg0]
+  · nlinarith only [hs1, hg]
 
 theorem slack_eq (H : ClosedRange a b r s h) (f : Fin 7) (v : Fin 10) :
     let P := mkPar a b r s
@@ -412,7 +413,7 @@ theorem hasInwardMotion_of_free (H : ClosedRange a b r s h) {l : ℝ} (hl : r * 
     have hh := H.h
     have hb := H.b
     have hq : 0 < a * (1 - s + s * s) / (2 - s) :=
-      div_pos (mul_pos H.a (by nlinarith [sq_nonneg (s - 1 / 2)])) (by linarith [H.s1])
+      div_pos (mul_pos H.a (by linarith only [sq_nonneg (s - 1 / 2)])) (by linarith [H.s1])
     rw [normal, inner_nrm']
     have e : ∀ y : ℝ, 1 / h * (y / 2 * (h / 2)) = y / 4 := fun y => by field_simp; ring
     fin_cases f <;> simp only [cov, mkPar, twice, con, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, mul_zero,
@@ -465,7 +466,7 @@ theorem isLocallyRupert_of_witnesses_closed (h₁ : HasWitnesses true) (h₂ : H
   · set r := g + β with hr
     have hr0 : 0 < r := by linarith
     have hc := h₂ r (β / r) s (h * h / (r * r + h * h)) hr0.le hsm (by positivity) ((div_le_one hr0).2 (by linarith)) hs hs1 (by positivity)
-      ((div_le_one (by positivity)).2 (by nlinarith))
+      ((div_le_one (by positivity)).2 (by nlinarith only []))
     rcases hc with ⟨hc, -⟩ | ⟨W, fr, hF⟩
     · exact absurd hc (by decide)
     · have e1 : r * (1 - β / r) = g := by field_simp; linarith

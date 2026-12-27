@@ -101,8 +101,8 @@ theorem Frame.ar_ne (F : Frame x) : ar (x 0 1) (x 0 2) (x 1 1) (x 1 2) (x 2 1) (
   have hd : 0 < (x 1 1 - x 0 1) ^ 2 + (x 1 2 - x 0 2) ^ 2 := by
     by_contra hn
     push Not at hn
-    have e1 : x 1 1 = x 0 1 := by nlinarith [sq_nonneg (x 1 1 - x 0 1), sq_nonneg (x 1 2 - x 0 2)]
-    have e2 : x 1 2 = x 0 2 := by nlinarith [sq_nonneg (x 1 1 - x 0 1), sq_nonneg (x 1 2 - x 0 2)]
+    have e1 : x 1 1 = x 0 1 := by nlinarith only [hn, sq_nonneg (x 1 2 - x 0 2)]
+    have e2 : x 1 2 = x 0 2 := by nlinarith only [hn, sq_nonneg (x 1 1 - x 0 1)]
     refine F.ext 1 0 0 0 0 (by decide) (by decide) (by decide) (by decide) 1 0 0 0 (by simp)
       (by simp) (by simp) (by simp) (by simp) ?_
     ext l; fin_cases l <;> simp [F.h0, F.h1, e1, e2]
@@ -234,8 +234,8 @@ theorem Frame.hasInwardMotion_of_beyond (F : Frame x) {ε : ℝ} (hε : ε = 1 �
       rcases hp with h | h
       exacts [⟨5, by simp, h.1⟩, ⟨6, by simp, h.2⟩]
     have n1 : iq ≠ ip := by rcases hiq with h | h <;> rcases hip with h' | h' <;> subst h h' <;> decide
-    have n2 : j ≠ iq := by rcases hiq with h | h <;> subst h <;> tauto
-    have n3 : j ≠ ip := by rcases hip with h | h <;> subst h <;> tauto
+    have n2 : j ≠ iq := by rcases hiq with h | h <;> subst h <;> (clear * - hε hj' hq hp hip; tauto)
+    have n3 : j ≠ ip := by rcases hip with h | h <;> subst h <;> (clear * - hε hj' hq hp hiq; tauto)
     rcases le_total Y X with c | c
     · refine F.ext ip j iq iq iq n3 n1 n1 n1 (1 - Y / X) (Y / X) 0 0
         (by rw [sub_nonneg]; exact div_le_one_of_le₀ c hX.le) (by positivity) le_rfl le_rfl
@@ -291,12 +291,12 @@ theorem Frame.hasInwardMotion_of_triangle (F : Frame x) {ε : ℝ} (hε : ε = 1
     refine ⟨by ring, h.imp (fun h => by linarith) fun h => ⟨by linarith, by linarith⟩⟩
   have hd : 0 < (x 0 1 - x 1 1) * (x 0 1 - x 1 1) + (x 0 2 - x 1 2) * (x 0 2 - x 1 2) := by
     rcases (ne_zero_of_ar (ε := ε) (c1 := x 3 1) (c2 := x 3 2) h1) with h | h
-    · nlinarith [mul_self_pos.2 h, mul_self_nonneg (x 1 1 - x 0 1)]
-    · nlinarith [mul_self_pos.2 h, mul_self_nonneg (x 1 2 - x 0 2)]
+    · linarith only [mul_self_pos.2 h, mul_self_nonneg (x 1 1 - x 0 1)]
+    · linarith only [mul_self_pos.2 h, mul_self_nonneg (x 1 2 - x 0 2)]
   have hd2 : 0 < (x 2 1 - x 0 1) * (x 2 1 - x 0 1) + (x 2 2 - x 0 2) * (x 2 2 - x 0 2) := by
     rcases (ne_zero_of_ar (ε := ε) (c1 := x 3 1) (c2 := x 3 2) h3) with h | h
-    · nlinarith [mul_self_pos.2 h, mul_self_nonneg (x 2 1 - x 0 1)]
-    · nlinarith [mul_self_pos.2 h, mul_self_nonneg (x 2 2 - x 0 2)]
+    · linarith only [mul_self_pos.2 h, mul_self_nonneg (x 2 1 - x 0 1)]
+    · linarith only [mul_self_pos.2 h, mul_self_nonneg (x 2 2 - x 0 2)]
   have rest : ∀ v w : ℝ³, ∀ y ∈ univ.image x, y ≠ x 0 → y ≠ x 1 → y ≠ x 2 →
       Left (P ε 0 0) v w (x 0) (x 1) y ∧ Left (P ε 0 0) v w (x 1) (x 2) y ∧
         Left (P ε 0 0) v w (x 2) (x 0) y := by
@@ -326,7 +326,7 @@ theorem Frame.hasInwardMotion_of_triangle (F : Frame x) {ε : ℝ} (hε : ε = 1
       (w := P 0 (x 2 1 - x 0 1) (x 2 2 - x 0 2))
       hu (mem 2) (mem 0) (mem 1) ⟨left _ _ ?_, left _ _ ?_, left _ _ ?_⟩ ?_
       (up _ _ _ _ F.h0 F.h2 ?_) (Or.inr (up _ _ _ _ F.h1 F.h0 (Or.inl hd)))
-    iterate 3 linarith
+    iterate 3 linarith only [h1, h2, h3]
     · intro y hy n2 n0 n1
       obtain ⟨r1, r2, r3⟩ := rest _ _ y hy n0 n1 n2
       exact ⟨r3, r1, r2⟩
@@ -377,7 +377,7 @@ theorem hasInwardMotion_of_mirror (hx : ConvexIndependent ℝ x) {n : ℝ³} {h 
         Real.norm_eq_abs, abs_of_pos hl] at this
       have e : ‖ez‖ = 1 := by simp [ez]
       rw [e] at this
-      nlinarith
+      nlinarith only [hl, this]
     refine ⟨!![0, 0, 1; 1, 0, 0; 0, 1, 0] * R, mul_mem ?_ hR, ?_⟩
     · rw [Matrix.mem_specialOrthogonalGroup_iff, Matrix.mem_orthogonalGroup_iff]
       constructor

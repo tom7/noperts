@@ -197,7 +197,7 @@ theorem end_row {v w Y : ℝ³} {c q s : ℝ} (hu : u ≠ 0) (hnu : ⟪n, u⟫ =
     have hE : 0 < E ^ 2 := by
       have : E ≠ 0 := by intro h; rw [h, zero_mul] at hz; exact lt_irrefl _ hz
       positivity
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos h1 hz.le, mul_neg_of_neg_of_pos hc hE]
+    linarith only [mul_nonneg_of_nonpos_of_nonpos h1 hz.le, mul_neg_of_neg_of_pos hc hE]
   have h3 : ⟪u, u⟫ * (⟪m, cross n (v - o)⟫ + ε * ⟪m, Y⟫) ≤
       ε * (⟪u, u⟫ * ⟪m, Y⟫ - q * ⟪m, n⟫ * (x + N * s * z)) := by
     have e : ε * (⟪u, u⟫ * ⟪m, Y⟫ - q * ⟪m, n⟫ * (x + N * s * z)) =
@@ -290,7 +290,7 @@ theorem hasInwardMotion_of_slopes {a b c d : ℝ³} {s r x₀ z₀ : ℝ} (hu : 
     · push Not at hmax
       obtain ⟨y, hy, hlt⟩ := hmax
       exact (pos (fun p => ⟪p.2, x⟫ - ⟪p.2, y⟫) (by fun_prop) (by simpa using hlt)).mono
-        fun p hp _ _ hm => absurd (hm y hy) (by linarith)
+        fun p hp _ _ hm => absurd (hm y hy) (by linarith only [hp])
     by_cases hmn : ∀ c : ℝ, m ≠ c • n
     · refine (pos (fun p => ⟪p.2, cross n (x - o)⟫ + p.1 * ⟪p.2, cross ω' (x - o) + k⟫) (by fun_prop) ?_).mono
         fun p hp _ _ _ => hp
@@ -303,7 +303,7 @@ theorem hasInwardMotion_of_slopes {a b c d : ℝ³} {s r x₀ z₀ : ℝ} (hu : 
     · rcases hlow x hx fun w hw => (mul_le_mul_left_of_neg ht).1 (hmax w hw) with rfl | rfl
       · exact end_row hu hnu hd hcd hr hc1 (low_row t _ ht hcx)
       · exact end_row (s := r) hu hnu hc (by rw [flip, hcd, neg_zero]) (by rw [flip, hr, flip (cross u n) c]; ring)
-          (by rw [flip]; linarith) (low_row t _ ht hdx)
+          (by rw [flip]; linarith only [hd1]) (low_row t _ ht hdx)
     · rcases htop x hx fun w hw => le_of_mul_le_mul_left (hmax w hw) ht with rfl | rfl
       · exact end_row hu hnu hb hab hs ha1 (top_row t _ ht hax)
       · exact end_row (s := s) hu hnu ha (by rw [flip, hab, neg_zero]) (by rw [flip, hs, flip (cross u n) a]; ring)
@@ -612,11 +612,11 @@ theorem end_row' {f v : ℝ³} {t : ℝ} (hn : n ≠ 0)
     refine lt_of_le_of_ne ?_ hne.symm
     by_contra! hc
     have ht2 : 0 < t ^ 2 := by positivity
-    nlinarith [mul_nonneg (neg_nonneg.2 h1) hp.le, mul_neg_of_pos_of_neg ht2 hc]
+    linarith only [mul_nonneg (neg_nonneg.2 h1) hp.le, mul_neg_of_pos_of_neg ht2 hc]
   have h3 : 0 < E⁻¹ * (⟪m, f⟫ * z) := by
     have e2 : E⁻¹ * (⟪m, f⟫ * z) = (E⁻¹) ^ 2 * (E * (⟪m, f⟫ * z)) := by field_simp
     rw [e2]; exact mul_pos (by have := inv_ne_zero hE; positivity) h2
-  linarith [mul_pos hN h3]
+  linarith only [mul_pos hN h3]
 
 /-- **Two parallel edges, or an edge and a vertex.** The direction of the edges is `f`. -/
 theorem hasInwardMotion_of_parallel {a c f : ℝ³} {t t' : ℝ} (hu : u ≠ 0) (hnu : ⟪n, u⟫ = 0)
@@ -657,7 +657,7 @@ theorem hasInwardMotion_of_parallel {a c f : ℝ³} {t t' : ℝ} (hu : u ≠ 0) 
       rcases hset w hw h with rfl | rfl
       · simp
       · rw [sub_add_cancel_left, inner_neg_right, real_inner_smul_right]
-        nlinarith [mul_self_nonneg (t * ⟪cross u n, f⟫)]
+        linarith only [mul_self_nonneg (t * ⟪cross u n, f⟫)]
   have loc : ∀ m ∈ Metric.sphere (0 : ℝ³) 1, ∀ᶠ p : ℝ × ℝ³ in 𝓝 ((0 : ℝ), m), ∀ x ∈ V,
       ⟪p.2, u + p.1 • n⟫ = 0 → (∀ c : ℝ, p.2 ≠ c • axis u n f p.1) → (∀ y ∈ V, ⟪p.2, y⟫ ≤ ⟪p.2, x⟫) →
       x = o ∨ ⟪p.2, cross (axis u n f p.1) (x - o)⟫ < 0 := by
@@ -1041,8 +1041,8 @@ theorem isLocallyRupert_of_doubleNormal {V : Finset ℝ³} {a b c d p n u : ℝ�
     rw [← hqn, inner_add_right] at k2 ⊢
     have k4 : ⟪m, n⟫ = 0 := by
       apply le_antisymm
-      · by_contra! h; nlinarith
-      · by_contra! h; nlinarith
+      · by_contra! h; nlinarith only [t1, k2, k3, h]
+      · by_contra! h; nlinarith only [t0, k1, k3, h]
     rw [k4, mul_zero, add_zero] at k3
     rw [k4, add_zero, ← k3]
     exact ⟨hmax, hmax⟩

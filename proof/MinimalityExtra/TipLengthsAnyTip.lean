@@ -56,14 +56,14 @@ theorem short_numbers {m M N S a : ℝ} (m0 : 0 < m) (h : m ≤ M) (N0 : 0 < N) 
   have r1 : 1 < √2 := by rw [Real.lt_sqrt] <;> norm_num
   have M0 : 0 < M := m0.trans_le h
   have S0 : 0 < S := (mul_pos M0 m0).trans hS
-  have h1 : √2 * m ≤ N := le_of_sq_le_sq (by rw [mul_pow, r2, hN]; nlinarith) N0.le
-  have h2 : N ≤ √2 * M := le_of_sq_le_sq (by rw [mul_pow, r2, hN]; nlinarith) (by positivity)
+  have h1 : √2 * m ≤ N := le_of_sq_le_sq (by rw [mul_pow, r2, hN]; nlinarith only [m0, h]) N0.le
+  have h2 : N ≤ √2 * M := le_of_sq_le_sq (by rw [mul_pow, r2, hN]; nlinarith only [m0, h]) (by positivity)
   have h3 : (√2 - 1) * N ≤ √2 * (N - m) := by linarith
   have h4 : (√2 - 1) * N * N ≤ √2 * (N - m) * (√2 * M) := mul_le_mul h3 h2 N0.le ((mul_nonneg (by linarith) N0.le).trans h3)
   have h5 : (√2 - 1) / 2 * N ^ 2 ≤ (N - m) * M := by
     have : √2 * (N - m) * (√2 * M) = 2 * ((N - m) * M) := by linear_combination (N - m) * M * r2
     linarith
-  have h6 : 0 < N - m := by nlinarith
+  have h6 : 0 < N - m := by nlinarith only [m0, r1, h1]
   have h7 : a * N ^ 2 < (N - m) * S := by
     have a1 := mul_le_mul_of_nonneg_right ha (sq_nonneg N)
     have a2 := mul_le_mul_of_nonneg_left h5 m0.le
@@ -81,7 +81,7 @@ theorem _root_.MinimalityExtra.triangleOnThreeAxesInANarrowSolidIsRupert : Trian
   have q1 := (triangle_products (o := o) he hik hjk.symm hij (L i) (L k) (L j)).1
   obtain ⟨N, hN⟩ : ∃ N, N = ‖(o + L k • e k) - (o + L j • e j)‖ := ⟨_, rfl⟩
   rw [← hN] at p2
-  have N0 : 0 < N := lt_of_le_of_ne (hN ▸ norm_nonneg _) fun h0 => by rw [← h0] at p2; nlinarith
+  have N0 : 0 < N := lt_of_le_of_ne (hN ▸ norm_nonneg _) fun h0 => by rw [← h0] at p2; nlinarith only [m0, p2]
   obtain ⟨S, S0, hS⟩ : ∃ S, 0 < S ∧ S ^ 2 = N ^ 2 * L i ^ 2 + L j ^ 2 * L k ^ 2 := ⟨√(N ^ 2 * L i ^ 2 + L j ^ 2 * L k ^ 2), by positivity, Real.sq_sqrt (by positivity)⟩
   have hS' : L j * L k < S := by
     refine lt_of_pow_lt_pow_left₀ 2 S0.le ?_
@@ -103,7 +103,7 @@ theorem long_aux' (he : Orthonormal ℝ e) (hL : ∀ l, 0 < L l) (hI : (interior
   have q1 := (triangle_products (o := o) he hik hjk.symm hij (L i) (L k) (L j)).1
   obtain ⟨N, hN⟩ : ∃ N, N = ‖(o + L k • e k) - (o + L j • e j)‖ := ⟨_, rfl⟩
   rw [← hN] at p2
-  have N0 : 0 < N := lt_of_le_of_ne (hN ▸ norm_nonneg _) fun h0 => by rw [← h0] at p2; nlinarith
+  have N0 : 0 < N := lt_of_le_of_ne (hN ▸ norm_nonneg _) fun h0 => by rw [← h0] at p2; nlinarith only [m0, p2]
   obtain ⟨S, S0, hS⟩ : ∃ S, 0 < S ∧ S ^ 2 = N ^ 2 * L i ^ 2 + L j ^ 2 * L k ^ 2 := ⟨√(N ^ 2 * L i ^ 2 + L j ^ 2 * L k ^ 2), by positivity, Real.sq_sqrt (by positivity)⟩
   have hS' : N * L i < S := by
     refine lt_of_pow_lt_pow_left₀ 2 S0.le ?_
@@ -117,7 +117,7 @@ theorem long_aux' (he : Orthonormal ℝ e) (hL : ∀ l, 0 < L l) (hI : (interior
   · rw [← hN]
     have k1 : L j * N ^ 2 / S < (1 - √2 / 2) * N := by
       rw [div_lt_iff₀ S0]
-      have t : 0 < 1 - √2 / 2 := by nlinarith
+      have t : 0 < 1 - √2 / 2 := by nlinarith only [r2, r0]
       have e1 : (1 - √2 / 2) * (2 + √2) = 1 := by linear_combination (-1 / 2) * r2
       have a1 := mul_le_mul_of_nonneg_left h1 (mul_pos t (pow_pos N0 2)).le
       have a2 := mul_lt_mul_of_pos_left hS' (mul_pos t N0)
@@ -163,7 +163,7 @@ theorem tip_le_one (T : Tip x O b v τ q R W F) (l : Fin 3) : τ l ≤ 1 := by
     have a2 := mul_pos (T.W0 j) (neg_pos.2 d)
     have a3 := mul_nonneg (T.W0 j).le (sq_nonneg (τ j))
     have a4 := mul_nonneg (T.W0 k).le (sq_nonneg (τ k))
-    nlinarith
+    linarith only [a, a1, a2, a3, a4]
   have := T.hF hlj hjk hlk
   linarith [T.F0, key hlj hjk hlk, key hlk hjk.symm hlj]
 

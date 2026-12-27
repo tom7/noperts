@@ -239,7 +239,7 @@ theorem hull_of_planes (hL : 0 < L) (hT : PlanesOk M c L P T) (hv : ∀ i, toR (
         - ((F.1 : ℝ) * (C.2.1 * A.2.2 - C.2.2 * A.2.1) + F.2.1 * (C.2.2 * A.1 - C.1 * A.2.2) + F.2.2 * (C.1 * A.2.1 - C.2.1 * A.1)) * g1
         - ((F.1 : ℝ) * (A.2.1 * B.2.2 - A.2.2 * B.2.1) + F.2.1 * (A.2.2 * B.1 - A.1 * B.2.2) + F.2.2 * (A.1 * B.2.1 - A.2.1 * B.1)) * g2
     rw [key] at h'
-    nlinarith [mul_le_mul_of_nonneg_left hf hD2.le]
+    linarith only [h', mul_le_mul_of_nonneg_left hf hD2.le]
 
 theorem isBounded_of_coords {S : Set ℝ³} (h : ∀ x ∈ S, ∀ k, |x k| ≤ 2) : Bornology.IsBounded S := by
   refine isBounded_iff_forall_norm_le.mpr ⟨4, fun x hx => ?_⟩
@@ -248,7 +248,7 @@ theorem isBounded_of_coords {S : Set ℝ³} (h : ∀ x ∈ S, ∀ k, |x k| ≤ 2
   have h2 := abs_le.mp (h x hx 2)
   refine le_of_sq_le_sq ?_ (by norm_num)
   rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-  nlinarith [h0.1, h0.2, h1.1, h1.2, h2.1, h2.2]
+  nlinarith only [h0.1, h0.2, h1.1, h1.2, h2.1, h2.2]
 
 theorem linearIndependent_of_det {a b d : V3} {x y z : ℝ³} (h : dtz a b d ≠ 0)
     (hx : toR a = (L : ℝ) • x) (hy : toR b = (L : ℝ) • y) (hz : toR d = (L : ℝ) • z) :
@@ -320,7 +320,7 @@ theorem solid {Q : List V3} (hn : Q.length = 14 ∧ n ≤ 14 ∧ 0 < L) (hpad : 
     have e := inner_toR (M := M) (P := fun i : Fin n => Q.getD i (0, 0, 0)) hv f i
     rw [h] at e
     push_cast at e
-    exact mul_left_cancel₀ hL' (by linarith)
+    exact mul_left_cancel₀ hL' (by linarith only [e])
   refine ⟨v, hull, vertex_of_planes hn.2.2 hT hv, fun f => ?_, rigid_of_covers (L := L) ⟨hn, fun i => ?_, hpad⟩ ?_ c00 c01 c10 c11 c20 c21⟩
   · obtain ⟨p, q, r, d⟩ := hF f
     exact ⟨_, _, _, linearIndependent_of_det d (hv _) (hv _) (hv _), on p, on q, on r⟩

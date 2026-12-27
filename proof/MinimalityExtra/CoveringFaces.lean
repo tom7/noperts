@@ -44,7 +44,7 @@ theorem _root_.MinimalityExtra.twoFacesAtAnObtuseAngleIsLocallyRupert : TwoFaces
   have hnm : ⟪n, m⟫ = ⟪m, n⟫ := real_inner_comm _ _
   have hC : ⟪m, n⟫ * ⟪m, n⟫ ≤ ⟪m, m⟫ * ⟪n, n⟫ := real_inner_mul_inner_self_le m n
   have hMN := mul_pos hM hN
-  have hK : 0 < 2 * (⟪m, m⟫ * ⟪n, n⟫) - ⟪m, n⟫ ^ 2 := by nlinarith
+  have hK : 0 < 2 * (⟪m, m⟫ * ⟪n, n⟫) - ⟪m, n⟫ ^ 2 := by linarith only [hC, hMN]
   set M := ⟪m, m⟫
   set N := ⟪n, n⟫
   set P := ⟪m, n⟫
@@ -54,7 +54,7 @@ theorem _root_.MinimalityExtra.twoFacesAtAnObtuseAngleIsLocallyRupert : TwoFaces
     simp only [inner_sub_left, real_inner_smul_left] at h1
     rw [hnm] at h1
     change 2 * N * M - P * P = 0 at h1
-    nlinarith
+    linarith only [hMN, hC, h1]
   · simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right]
     rw [hnm]
     change 2 * N * (N * P * M) - 2 * N * ((2 * (M * N) - P ^ 2) * P) - (P * (N * P * P) - P * ((2 * (M * N) - P ^ 2) * N)) = 0

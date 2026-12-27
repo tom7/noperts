@@ -33,7 +33,7 @@ theorem face1_lt {n₁ n₂ y A : ℝ³} {h₁ : ℝ} (hn : n₁ ≠ 0) (hy : �
   have := t1_rel n₁ n₂ (y - A) hu
   rw [inner_sub_right, inner_sub_right] at this
   have hp := real_inner_self_pos.mpr hn
-  nlinarith
+  nlinarith only [hlt, this, hp]
 
 theorem face2_lt {n₁ n₂ y A : ℝ³} {h₂ : ℝ} (hn : n₂ ≠ 0) (hy : ⟪n₂, y⟫ = h₂) (hA : ⟪n₂, A⟫ = h₂)
     (hlt : ⟪n₁, A⟫ < ⟪n₁, y⟫) : ⟪cross n₂ (cross n₁ n₂), A⟫ < ⟪cross n₂ (cross n₁ n₂), y⟫ := by
@@ -41,7 +41,7 @@ theorem face2_lt {n₁ n₂ y A : ℝ³} {h₂ : ℝ} (hn : n₂ ≠ 0) (hy : �
   have := t2_rel n₁ n₂ (y - A) hu
   rw [inner_sub_right, inner_sub_right] at this
   have hp := real_inner_self_pos.mpr hn
-  nlinarith
+  nlinarith only [hlt, this, hp]
 
 private theorem hidden_lt {n d e q : ℝ³} (hn : n ≠ 0) (hnd : ⟪n, d⟫ = 0) (hne : ⟪n, e⟫ = 0)
     (hpos : 0 < ⟪cross n d, e⟫) (hd : det3 e q d < 0) : ⟪n, q⟫ < 0 := by
@@ -50,7 +50,7 @@ private theorem hidden_lt {n d e q : ℝ³} (hn : n ≠ 0) (hnd : ⟪n, d⟫ = 0
   have h3 : det3 e n d = ⟪cross n d, e⟫ := by rw [det3_swap12, det3_nea]; ring
   rw [h3] at g
   have hp := real_inner_self_pos.mpr hn
-  nlinarith
+  nlinarith only [hpos, hd, g, hp]
 
 theorem IsPrismPair.A₁_ne_B₁ (P : IsPrismPair V F₁ F₂ H n₁ n₂ h₁ h₂) (E : PVEnds F₁ F₂ n₁ n₂ h₁ h₂) :
     E.A₁ ≠ E.B₁ := by
@@ -130,7 +130,7 @@ theorem row_chain {s : ℝ} {n d v : ℝ³} {F : Finset ℝ³} {h : ℝ} {A B : 
       · exact h'
     have := hc.turn ⟨i, by omega⟩ hi y hyF hy1 hy2
     rw [hnv]
-    nlinarith [mul_pos hd (neg_pos.mpr this)]
+    linarith only [hi, mul_pos hd (neg_pos.mpr this)]
 
 theorem row_bridge₁ (P : IsPrismPair V F₁ F₂ H n₁ n₂ h₁ h₂) (E : PVEnds F₁ F₂ n₁ n₂ h₁ h₂)
     (hH : ∀ p ∈ H, PVHidden E p) {y : ℝ³} (hy : y ∈ V) (h1 : y ≠ E.B₁) (h2 : y ≠ E.B₂) (v : ℝ³) :
@@ -146,13 +146,13 @@ theorem row_bridge₁ (P : IsPrismPair V F₁ F₂ H n₁ n₂ h₁ h₂) (E : P
     rw [det3_pair]
     simp only [inner_sub_right, real_inner_comm n₁, real_inner_comm n₂]
     rw [ha, hB1a, hB2b]
-    nlinarith [mul_pos (sub_pos.mpr hB2a) (sub_pos.mpr hb)]
+    linarith only [mul_pos (sub_pos.mpr hB2a) (sub_pos.mpr hb)]
   · have hb := P.on₂ _ hF
     have ha := E.B₂_far _ hF h2
     rw [det3_pair]
     simp only [inner_sub_right, real_inner_comm n₁, real_inner_comm n₂]
     rw [hb, hB1a, hB2b]
-    nlinarith [mul_pos (sub_pos.mpr hB1b) (sub_pos.mpr ha)]
+    linarith only [mul_pos (sub_pos.mpr hB1b) (sub_pos.mpr ha)]
   · have := (hH y hHH).2.1
     linarith
 
@@ -170,13 +170,13 @@ theorem row_bridge₂ (P : IsPrismPair V F₁ F₂ H n₁ n₂ h₁ h₂) (E : P
     rw [det3_pair]
     simp only [inner_sub_right, real_inner_comm n₁, real_inner_comm n₂]
     rw [ha, hA1a, hA2b]
-    nlinarith [mul_pos (sub_pos.mpr hA2a) (sub_pos.mpr hb)]
+    linarith only [mul_pos (sub_pos.mpr hA2a) (sub_pos.mpr hb)]
   · have hb := P.on₂ _ hF
     have ha := E.A₂_near _ hF h1
     rw [det3_pair]
     simp only [inner_sub_right, real_inner_comm n₁, real_inner_comm n₂]
     rw [hb, hA1a, hA2b]
-    nlinarith [mul_pos (sub_pos.mpr hA1b) (sub_pos.mpr ha)]
+    linarith only [mul_pos (sub_pos.mpr hA1b) (sub_pos.mpr ha)]
   · have := (hH y hHH).2.2.2
     linarith
 

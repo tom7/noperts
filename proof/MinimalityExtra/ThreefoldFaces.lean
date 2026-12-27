@@ -45,7 +45,7 @@ theorem exists_image {κ : Type*} [Finite κ] {n : κ → ℝ³} {c : κ → ℝ
       rw [inner_add_right, inner_smul_right, inner_sub_right]
     refine ⟨o + t • (x - o), ?_, fun j hj => ?_⟩
     · rw [k, ht, div_mul_cancel₀ _ h0.ne']; ring
-    · rw [k]; nlinarith [mul_pos (sub_pos.2 ht1) (sub_pos.2 (ho j)), mul_nonneg ht0.le (sub_nonneg.2 (hx' j hj))]
+    · rw [k]; linarith only [mul_pos (sub_pos.2 ht1) (sub_pos.2 (ho j)), mul_nonneg ht0.le (sub_nonneg.2 (hx' j hj))]
   have hgadd : ∀ x w : ℝ³, g (x + w) = g x + L w := fun x w => by rw [hg (x + w), hg x, map_add]; abel
   have hyK : ∀ j, ⟪n j, y⟫ ≤ c j := fun j => by
     by_cases e : j = i
@@ -83,7 +83,7 @@ theorem exists_image {κ : Type*} [Finite κ] {n : κ → ℝ³} {c : κ → ℝ
   have a3 : ⟪m - n i, m - n i⟫ ≤ 0 := by
     rw [inner_sub_left, inner_sub_right, inner_sub_right, hm1, hn]
     by_contra h3
-    nlinarith
+    nlinarith only [hc, a1, a2, h3]
   have hmi : m = n i := sub_eq_zero.1 (inner_self_eq_zero.1 (le_antisymm a3 real_inner_self_nonneg))
   have hLi : L (n i) = n j := by rw [← hmi, hm, hL]
   refine ⟨j, hLi, ?_⟩
@@ -149,7 +149,7 @@ theorem sum_eq_zero {L : ℝ³ →ₗᵢ[ℝ] ℝ³} (hL : ∀ x, L (L (L x)) = 
     have h1 : (μ - 1) * (μ ^ 2 + μ + 1) = 0 := by linear_combination hμ3
     rcases mul_eq_zero.1 h1 with h2 | h2
     · linarith
-    · nlinarith [sq_nonneg (μ + 1 / 2)]
+    · linarith only [h2, sq_nonneg (μ + 1 / 2)]
   rw [hμ1, one_smul] at hLw
   have hLxw : ∀ y, ⟪L y, w⟫ = ⟪y, w⟫ := fun y => by conv_lhs => rw [← hLw]
                                                     exact L.inner_map_map _ _
@@ -298,7 +298,7 @@ theorem isLocallyRupert_of_normals {V : Finset ℝ³} (hV : ConvexIndependent �
       linarith
     have s5 : ⟪n i, e⟫ * ⟪e, x - o⟫ ≤ d i := by linarith
     rcases lt_or_ge ⟪n i, e⟫ 0 with h2 | h2
-    · nlinarith
+    · nlinarith only [hx1, s1, s2, s3, s4, h2]
     · linarith [hd i, mul_nonneg h2 (hd f).le]
   -- the solid is bounded, so one of the orbits leans to the axis
   have hlean : 0 < ⟪n a, e⟫ ∨ 0 < ⟪n b, e⟫ := by

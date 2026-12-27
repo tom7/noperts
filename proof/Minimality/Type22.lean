@@ -250,10 +250,10 @@ theorem hasInwardMotion_type22 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     rcases hi with rfl | rfl
     · rw [e2' 0, e1' 0, hP _ _ _ _ _ cG0 cD0 cA0]
       have := mul_neg_of_neg_of_pos hγ0 hcg
-      linarith
+      linarith only [this]
     · rw [e2' 3, e1' 3, hP _ _ _ _ _ cG3 cD3 cA3]
       have := mul_neg_of_neg_of_pos hγ3 hcg
-      linarith
+      linarith only [this]
 
 end Minimality
 

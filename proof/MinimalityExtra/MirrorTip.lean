@@ -57,9 +57,9 @@ theorem obtuse_left (hP : Pentagon T B R A S) (ha : 0 < a) (hb : 0 < b) (HB : a 
   have uu : 0 < u.1 ^ 2 + u.2 ^ 2 := by
     have g : 0 ≤ u.1 ^ 2 + u.2 ^ 2 := by positivity
     refine g.lt_of_ne fun h => hP.h014.ne' ?_
-    have z1 : S.1 - T.1 = 0 := by have : u.1 = 0 := by nlinarith [sq_nonneg u.1, sq_nonneg u.2]
+    have z1 : S.1 - T.1 = 0 := by have : u.1 = 0 := by nlinarith only [h, sq_nonneg u.2]
                                   exact this
-    have z2 : S.2 - T.2 = 0 := by have : u.2 = 0 := by nlinarith [sq_nonneg u.1, sq_nonneg u.2]
+    have z2 : S.2 - T.2 = 0 := by have : u.2 = 0 := by nlinarith only [h, sq_nonneg u.1]
                                   exact this
     simp only [orient, det2, Prod.fst_sub, Prod.snd_sub, z1, z2]; ring
   set L := √(u.1 ^ 2 + u.2 ^ 2) with hL

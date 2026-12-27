@@ -26,6 +26,7 @@
 #include "base/logging.h"
 #include "base/print.h"
 #include "bignum/big.h"
+#include "line.h"
 #include "menu.h"
 #include "signs.h"
 #include "solid-type.h"
@@ -60,11 +61,6 @@ struct Packer {
     unit = BigInt::Times(unit, BigInt(base));
   }
   std::string Hex() const { return "0x" + value.ToString(16); }
-};
-
-struct Literal {
-  int atom = 0;
-  int signs = 0;
 };
 
 struct Step {
@@ -105,22 +101,13 @@ using State = std::vector<uint8_t>;
 struct Writer {
   explicit Writer(const std::string &filename) : type(Read(filename)),
                                                  algebra(type) {
-    std::ifstream file(filename);
-    std::string word;
-    int number, flip;
-    file >> word >> number >> flip;
-    while (file >> word) lines.push_back(ReadLine(word, &file));
+    for (const std::string &text : ReadLines(filename)) {
+      lines.push_back(ParseLine(text));
+      CHECK(lines.back().kind != Line::VIEW &&
+            lines.back().kind != Line::SPLIT) <<
+        "Not a line of a core: " << text;
+    }
   }
-
-  // What a line of the core file says.
-  struct Line {
-    char kind = 0;
-    Relation relation;
-    View view;
-    int turn = 0, tilt = 0, split_edge = -1, split_corner = -1;
-    std::vector<std::pair<AtomKey, int>> clause;
-    std::vector<int> antecedents;
-  };
 
   static SolidType Read(const std::string &filename) {
     std::ifstream file(filename);
@@ -130,47 +117,12 @@ struct Writer {
     return GetSolidType(number, flip);
   }
 
-  static Line ReadLine(const std::string &word, std::ifstream *file) {
-    Line line{.kind = word[0]};
-    if (line.kind == 'r') {
-      Relation &r = line.relation;
-      int schema, kind;
-      *file >> schema >> kind >> r.f.v[0] >> r.f.v[1] >> r.v[0] >> r.v[1] >>
-        r.v[2] >> r.v[3];
-      r.schema = (Relation::Schema)schema;
-      r.f.kind = (Functional::Kind)kind;
-      return line;
-    }
-    if (line.kind == 'l') {
-      *file >> line.view.a >> line.view.b >> line.view.face >> line.turn >>
-        line.tilt >> line.split_edge >> line.split_corner;
-    }
-    int size;
-    *file >> size;
-    while (size--) {
-      AtomKey key;
-      int kind, signs;
-      *file >> kind >> key.v[0] >> key.v[1] >> key.v[2] >> key.v[3] >> signs;
-      key.kind = (AtomKey::Kind)kind;
-      line.clause.emplace_back(key, signs);
-    }
-    if (line.kind == 'x') {
-      *file >> size;
-      while (size--) {
-        int a;
-        *file >> a;
-        line.antecedents.push_back(a);
-      }
-    }
-    return line;
-  }
-
   void Convert() {
     // The atoms that occur.
     std::set<int> used;
     std::vector<std::vector<Algebra::Product>> products(lines.size());
     for (int i = 0; i < (int)lines.size(); i++) {
-      if (lines[i].kind == 'r') {
+      if (lines[i].kind == Line::RELATION) {
         products[i] = algebra.Products(lines[i].relation);
         for (const auto &[sign, x, y] : products[i])
           if (x.sign != 0 && y.sign != 0)
@@ -203,10 +155,8 @@ struct Writer {
     }
 
     std::vector<int> number(lines.size(), -1);
-    // Clauses with one literal say that a square isn't negative, which the
-    // checker knows.
     for (int i = 0; i < (int)lines.size(); i++) {
-      if (lines[i].kind != 'c' || lines[i].clause.size() == 1) continue;
+      if (lines[i].kind != Line::EXCEPTION) continue;
       Entry e{.kind = Entry::EXCEPTION};
       for (const auto &[key, signs] : lines[i].clause)
         e.clause.push_back({Atom(algebra.AtomIndex(key)), signs});
@@ -216,12 +166,12 @@ struct Writer {
 
     for (int i = 0; i < (int)lines.size(); i++) {
       const Line &line = lines[i];
-      if (line.kind == 'c') continue;
+      if (line.kind == Line::EXCEPTION) continue;
       Entry e;
       for (const auto &[key, signs] : line.clause)
         e.clause.push_back({Atom(algebra.AtomIndex(key)), signs});
       switch (line.kind) {
-      case 'r':
+      case Line::RELATION:
         e.kind = Entry::RELATION;
         e.relation = line.relation;
         for (const auto &[sign, x, y] : products[i]) {
@@ -231,19 +181,21 @@ struct Writer {
           e.terms.push_back(t);
         }
         break;
-      case 'l':
+      case Line::LEAF:
         e.kind = Entry::LEAF;
-        e.view = line.view;
-        e.turn = line.turn;
-        e.tilt = line.tilt;
-        e.split_edge = line.split_edge;
-        e.split_corner = line.split_corner;
+        e.view = line.leaf.view;
+        e.turn = line.leaf.turn;
+        e.tilt = line.leaf.tilt;
+        e.split_edge = line.leaf.split_edge;
+        e.split_corner = line.leaf.split_corner;
         break;
-      case 'x': {
+      case Line::LEMMA: {
         e.kind = Entry::LEMMA;
         std::vector<int> antecedents;
-        for (int a : line.antecedents)
-          if (number[a] >= 0) antecedents.push_back(number[a]);
+        for (int a : line.antecedents) {
+          CHECK(a >= 0 && a < i && number[a] >= 0) << a;
+          antecedents.push_back(number[a]);
+        }
         e.steps = FindSteps(e.clause, antecedents);
         break;
       }
@@ -523,13 +475,21 @@ struct Writer {
       if (e.kind != Entry::EXCEPTION) continue;
       if (!out.empty()) out += ",\n   ";
       out += "[";
+      // The order in the core comes from the search. The hand proofs need one
+      // that doesn't change.
+      std::map<std::pair<int, std::array<int, 4>>, int> condition;
       for (const Literal &l : e.clause) {
-        if (&l != &e.clause[0]) out += ", ";
         const AtomKey &key = keys.at(codes[l.atom]);
+        condition[{(int)key.kind, key.v}] = l.signs;
+      }
+      const char *separator = "";
+      for (const auto &[key, signs] : condition) {
+        const auto &[kind, v] = key;
         static constexpr const char *NAMES[3] = {".dot", ".det", ".wedge"};
-        out += std::format("({}", NAMES[key.kind]);
-        for (int i = 0; i < key.kind + 2; i++) out += " " + BasisName(key.v[i]);
-        out += std::format(", 0b{:03b})", l.signs);
+        out += std::format("{}({}", separator, NAMES[kind]);
+        for (int i = 0; i < kind + 2; i++) out += " " + BasisName(v[i]);
+        out += std::format(", 0b{:03b})", signs);
+        separator = ", ";
       }
       out += "]";
     }
@@ -574,6 +534,40 @@ struct Writer {
     return out;
   }
 
+  // What the core consists of, with the number of leaves for each direction.
+  std::string Summary() const {
+    std::array<int, 4> counts = {0, 0, 0, 0};
+    std::map<std::pair<int, int>, int> views;
+    for (const Entry &e : entries) {
+      counts[e.kind]++;
+      if (e.kind == Entry::LEAF) views[{e.view.a, e.view.b}]++;
+    }
+    std::string directions;
+    std::string line;
+    for (const auto &[view, count] : views) {
+      const auto &[a, b] = view;
+      const std::string word = std::format(
+          "{}{}{} ({}){}", BasisString(a), b < 0 ? "" : "×",
+          b < 0 ? "" : BasisString(b), count,
+          view == views.rbegin()->first ? "." : ", ");
+      if (line.size() + word.size() > 118) {
+        directions += line.substr(0, line.size() - 1) + "\n";
+        line.clear();
+      }
+      line += word;
+    }
+    directions += line;
+    return std::format(
+        "It has {} relations between the numbers of the solid, {} leaves, and "
+        "{} lemmas; the last lemma is the empty set\nof signs. "
+        "`Minimality.SignCore.check` reads it. The leaves look along these "
+        "directions, where `ab` is the edge from vertex `b`\nto vertex `a` "
+        "and `Nt` is the normal of face `t` (in parentheses, the number of "
+        "leaves):\n\n{}\n",
+        counts[Entry::RELATION], counts[Entry::LEAF], counts[Entry::LEMMA],
+        directions);
+  }
+
   std::string LeanFile() const {
     const std::string number = std::format("{:02}", type.number);
     std::string faces;
@@ -604,14 +598,17 @@ struct Writer {
 
     const std::string exceptions = Exceptions();
     std::string lean = std::format(
-        "-- Generated by search/sign-cores; do not edit by hand.\n"
+        "-- Generated by `make core{0}` in search/sign-cores; do not edit by "
+        "hand.\n"
         "module\n\n"
         "public import Minimality.SignCore.Main\n\n"
         "@[expose] public section\n\n"
         "/-!\n"
         "# Type {0}: the sign core\n\n"
-        "The core is a list of relations between the numbers of the solid, "
-        "leaves, and lemmas; `Minimality.SignCore.check` reads it.\n"
+        "The core proves that every solid with these faces{7} has an inward "
+        "motion: every set of signs that its numbers can have\nis excluded by "
+        "the relations between them, or shows that one of the leaves "
+        "applies.\n\n{8}"
         "-/\n\n"
         "set_option autoImplicit false\n"
         "set_option maxRecDepth 100000\n"
@@ -627,7 +624,8 @@ struct Writer {
         "/-- The constraints and the lemmas. -/\n"
         "def core : List ℕ := [\n{6}]\n\n",
         number, type.number - 1, faces, Orientation(), codes.size(),
-        atoms.Hex(), core);
+        atoms.Hex(), core,
+        exceptions.empty() ? "" : ", apart from the `exceptions`,", Summary());
 
     const std::string conclusion = "HasInwardMotion (Finset.univ.image ";
     const std::string checks = "(by decide +kernel) (by decide +kernel) "

@@ -55,7 +55,7 @@ theorem _root_.MinimalityExtra.solidsBelowAClosedFitAreRupert : SolidsBelowAClos
   intro x z z' m g t f r L U X Y hg x0 x1 g0 g1 z1 t0 t1 f0 f1 hr hr2 hL hL2 hU hX hY hrx hrs j m' n hz' hzz
   refine isRupert_symmetricSeptopert (isRupert_below_num (hg ▸ sym_edgesM m) x0 x1 g0 g1 z1 t0 t1 f0 f1 hr hr2 hL hL2 hU hX hY hrx hrs ?_ m' n hz' hzz)
   unfold side1
-  linarith
+  linarith only [j]
 
 theorem cos_bounds {m : ℝ} (h0 : 1 / 2 ≤ m) (h1 : m ≤ 10001 / 20000) : -1 / 20000 ≤ septopertCos m ∧ septopertCos m ≤ 0 := by
   have hD : 0 < m ^ 2 + 2 := by positivity
@@ -84,13 +84,13 @@ theorem _root_.MinimalityExtra.septopertRegionContainsRupertSolids : SeptopertRe
       g * (4 * (161 / 200) ^ 2 + 6 * (161 / 200) * (51 / 200) - 4 * (161 / 200) + (51 / 200) ^ 2 - 3 * (51 / 200)) +
         (2 * (161 / 200) ^ 2 + 2 * (161 / 200) * (51 / 200) - 2 * (161 / 200) + (51 / 200) ^ 2 - 51 / 200 + 1) := ⟨_, rfl⟩
     rw [← hA, ← hB, ← hC]
-    have A0 : 3565 / 10000 ≤ A := by rw [hA]; linarith
-    have B0 : -11363 / 10000 ≤ B := by rw [hB]; linarith
-    have C0 : 9066 / 10000 ≤ C := by rw [hC]; linarith
-    have B1 : B ≤ 0 := by rw [hB]; linarith
+    have A0 : 3565 / 10000 ≤ A := by rw [hA]; linarith only [g0, gg0]
+    have B0 : -11363 / 10000 ≤ B := by rw [hB]; linarith only [g0, gg0]
+    have C0 : 9066 / 10000 ≤ C := by rw [hC]; linarith only [g1, gg0]
+    have B1 : B ≤ 0 := by rw [hB]; linarith only [g1, gg]
     clear hA hB hC
     rcases le_total 0 ρ with h | h
-    · nlinarith [mul_nonneg h (sub_nonneg.2 B0), mul_nonneg (sq_nonneg ρ) (sub_nonneg.2 C0), sq_nonneg (ρ - 11363 / 18132)]
-    · nlinarith [mul_nonneg_of_nonpos_of_nonpos B1 h, mul_nonneg (sq_nonneg ρ) (show 0 ≤ C by linarith)]
+    · linarith only [A0, mul_nonneg h (sub_nonneg.2 B0), mul_nonneg (sq_nonneg ρ) (sub_nonneg.2 C0), sq_nonneg (ρ - 11363 / 18132)]
+    · linarith only [A0, mul_nonneg_of_nonpos_of_nonpos B1 h, mul_nonneg (sq_nonneg ρ) (show 0 ≤ C by linarith only [C0])]
 
 end ClosedFitBelow

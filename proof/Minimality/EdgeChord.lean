@@ -173,7 +173,7 @@ theorem hasInwardMotion_edge_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1
           exact hcol p (h2V hp) p' (h2V hp') p'' (h2V hp'') (d2 n1 e1 e2 e1' e2')
             (d2 n2 e1 e2 e1'' e2'') (d2 n3 e1' e2' e1'' e2'') c)
       unfold orient2 at this; rwa [e1, e2, e1', e2', e1'', e2''] at this
-  have up : (1 : ℝ) * v 2 < 1 * w 2 := by linarith
+  have up : (1 : ℝ) * v 2 < 1 * w 2 := by linarith only [hvw]
   have lo : (-1 : ℝ) * w 2 < -1 * v 2 := by linarith
   -- the far ends, from the upper chains
   obtain ⟨m0, ca0, cz0, U1⟩ := chains1 1 w v (Or.inl rfl) (Or.inr ⟨rfl, rfl⟩) up
@@ -252,7 +252,7 @@ theorem hasInwardMotion_edge_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1
     · rcases mem12 p hp1 hp with rfl | rfl
       · exact Or.inl e2.symm
       · exact Or.inr e2.symm
-    · linarith [hb1' p (h2V hp) hp1]
+    · linarith only [e1, hb1' p (h2V hp) hp1]
   · intro x z h
     obtain ⟨p, hp, e1, e2⟩ := ofS1 x z h
     by_cases hp2 : p ∈ Q2
@@ -304,9 +304,9 @@ theorem hasInwardMotion_edge_coords_chord (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1
     have hb := hb1' y hy' h1
     have t1 : a y / ca m ≤ a y / a xa := div_le_div_of_nonneg_left ha.le hxa0 le1
     have t2 : b y / cb n ≤ b y / b xb := div_le_div_of_nonneg_left hb.le hxb0 le2
-    have : a y / ca m + b y / cb n < 1 := by linarith
+    have : a y / ca m + b y / cb n < 1 := by linarith only [k, t1, t2]
     rw [div_add_div _ _ hA.ne' hB.ne', div_lt_one (mul_pos hA hB)] at this
-    linarith
+    linarith only [this]
   · intro m ca cz n cb dz C1 C2 h
     obtain ⟨p, hp, e1, e2⟩ := ofS1 _ _ (C1.mem m le_rfl)
     obtain ⟨q, hq, f1, f2⟩ := ofS2 _ _ (C2.mem n le_rfl)
@@ -352,9 +352,9 @@ private theorem hasInwardMotion_facets_edge_vertical_lt_chord (V Q1 Q2 : Finset 
   obtain ⟨K2, α2, β2, γ2, h2⟩ := affine_xyz f2
   have v1 := z1 v hv1; have v2 := z2 v hv2
   have hγ1 : γ1 = 0 := by
-    rw [h1] at e1 v1; simp [ez] at e1; linarith
+    rw [h1] at e1 v1; simp [ez] at e1; linarith only [v1, e1]
   have hγ2 : γ2 = 0 := by
-    rw [h2] at e2 v2; simp [ez] at e2; linarith
+    rw [h2] at e2 v2; simp [ez] at e2; linarith only [v2, e2]
   have g1 : ∀ p, f1 p = α1 * (p 0 - v 0) + β1 * (p 1 - v 1) := by
     intro p; have := v1; rw [h1, hγ1] at this ⊢; linarith
   have g2 : ∀ p, f2 p = α2 * (p 0 - v 0) + β2 * (p 1 - v 1) := by
@@ -385,8 +385,8 @@ private theorem hasInwardMotion_facets_edge_vertical_lt_chord (V Q1 Q2 : Finset 
   have hy : ∀ p : ℝ³, p = oblPt O r1 r2 (a p) (b p) (p 2) := by
     intro p; obtain ⟨c0, c1⟩ := hxy p
     ext j; fin_cases j
-    · simp only [oblPt, hO]; simp; linarith
-    · simp only [oblPt, hO]; simp; linarith
+    · simp only [oblPt, hO]; simp; linarith only [c0]
+    · simp only [oblPt, hO]; simp; linarith only [c1]
     · simp [oblPt]
   have r10 : r1 0 = p1 0 - v 0 := by simp [hr1]
   have r11 : r1 1 = p1 1 - v 1 := by simp [hr1]
@@ -436,7 +436,7 @@ private theorem hasInwardMotion_facets_edge_vertical_lt_chord (V Q1 Q2 : Finset 
   rcases lt_or_gt_of_ne hρ with hneg | hpos
   · have hpos' : 0 < cross2 r2 r1 := by
       have : cross2 r2 r1 = -cross2 r1 r2 := by unfold cross2; ring
-      rw [this]; linarith
+      rw [this]; linarith only [hneg]
     have swap : ∀ p q z, oblPt O r2 r1 q p z = oblPt O r1 r2 p q z := by
       intro p q z; ext j; fin_cases j <;> simp [oblPt] <;> ring
     refine hasInwardMotion_edge_coords_chord O r2 r1 hpos' V Q2 Q1 v w hvw b a
@@ -484,7 +484,7 @@ theorem hasInwardMotion_facets_edge_vertical_chord (V Q1 Q2 : Finset ℝ³) (v w
         rw [show v + ez = ez +ᵥ v by rw [vadd_eq_add, add_comm]]; exact f.map_vadd v ez
       have k2 : f (w + ez) = f.linear ez + f w := by
         rw [show w + ez = ez +ᵥ w by rw [vadd_eq_add, add_comm]]; exact f.map_vadd w ez
-      rw [k2, hw0]; rw [k1, h0] at h1; linarith
+      rw [k2, hw0]; rw [k1, h0] at h1; linarith only [h1]
     have hv1 := (Finset.mem_inter.mp hvi).1; have hv2 := (Finset.mem_inter.mp hvi).2
     have hw1 := (Finset.mem_inter.mp hwi).1; have hw2 := (Finset.mem_inter.mp hwi).2
     refine hasInwardMotion_facets_edge_vertical_lt_chord V Q1 Q2 w v hgt h1V h2V
@@ -523,7 +523,7 @@ theorem hasInwardMotion_facets_edge_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³)
   have hgz : ∀ p, g p 2 = ⟪p, w - v⟫ / r := fun p => by
     have := inner_toEuclideanLin_SO3 hR p (w - v)
     rw [hRe, real_inner_smul_right, inner_ez] at this
-    field_simp; linarith
+    field_simp; linarith only [this]
   have hIe : I.symm ez = r⁻¹ • (w - v) := by
     apply I.injective
     rw [LinearIsometryEquiv.apply_symm_apply, map_smul, ← hgI, hRe, smul_smul,
@@ -581,13 +581,13 @@ theorem hasInwardMotion_facets_edge_chord (V Q1 Q2 : Finset ℝ³) (v w : ℝ³)
     apply hginj
     rw [map_smul, hRe]
     ext k; fin_cases k
-    · simp [ez, map_sub]; linarith
+    · simp [ez, map_sub]; linarith only [h0]
     · simp [ez, map_sub]; linarith
     · simp [ez]; field_simp
   · rw [hgz, hgz]
     intro h
     have k : ⟪v, w - v⟫ = ⟪w, w - v⟫ := by simpa [hr.ne'] using h
-    have : ⟪w - v, w - v⟫ = 0 := by rw [inner_sub_left]; linarith
+    have : ⟪w - v, w - v⟫ = 0 := by rw [inner_sub_left]; linarith only [k]
     exact hvw (sub_eq_zero.mp (inner_self_eq_zero.mp this)).symm
   · refine allg Q1 _ (fun p hp => allg Q2 _ (fun q hq => ?_))
     intro hpq h1 h2 h

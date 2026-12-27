@@ -130,7 +130,7 @@ theorem levelRim_sound (R : Realizes T p n c) (hT : T.ok = true) (hor : ∀ d, d
     · have := hl i h.1 h.2
       rw [← y0 i (mem_range.1 hi), ← y0 0 (by omega)] at this
       filter_upwards [eventually_pos_of_lex (y := -(σ * ⟪v, y i - y 0⟫)) (Or.inl (neg_pos.2 this))] with ε hε _ _
-      rw [inner_add_left, real_inner_smul_left]; linarith
+      rw [inner_add_left, real_inner_smul_left]; linarith only [hε]
     · exact Eventually.of_forall fun _ h1 h2 => absurd ⟨h1, h2⟩ h
   have ev3 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ i ∈ range ds.length, a < i → 0 < σ * ⟪u + ε • v, y i - y 0⟫ := by
     refine (eventually_all_finset _).2 fun i hi => ?_
@@ -317,7 +317,7 @@ theorem relClause_soundh (want : Bool) (r : List (Option ℕ × ℕ)) (m : ℕ) 
         cases hb : Nat.beq (m % 2) 1 <;> rw [hb] at h <;> cases want <;>
           simp only [Bool.cond_true, Bool.cond_false, List.mem_cons, forall_eq_or_imp, evh_ng] at h ⊢ <;>
           obtain ⟨h1, h2, h3⟩ := h <;> have i1 := (ih (m / 2) h3).1 <;> simp only [Bool.cond_true, Bool.cond_false] at i1 <;>
-          nlinarith
+          nlinarith only [h1, h2, i1]
       exact ⟨this.le, fun _ => this⟩
 
 end
@@ -473,7 +473,7 @@ theorem signCl_sound {B V x : ℕ} (hx : x < B) {d : ℕ × ℕ} (d1 : d.1 < B) 
   | some a =>
     rw [e] at h
     have := h _ List.mem_cons_self
-    cases want <;> simp only [Bool.cond_true, Bool.cond_false, evh_ng, evh?] at this ⊢ <;> linarith
+    cases want <;> simp only [Bool.cond_true, Bool.cond_false, evh_ng, evh?] at this ⊢ <;> linarith only [this]
 
 theorem sideLit_lex' {B i j f : ℕ} {si sj : Bool} (hi : i < B) (hj : j < B) (hf : f < B) (s : Bool) {v : ℝ³}
     (hiv : 0 < if si then ⟪n i, v⟫ else -⟪n i, v⟫) (hjv : 0 < if sj then ⟪n j, v⟫ else -⟪n j, v⟫)
@@ -570,7 +570,7 @@ theorem exists_tilt {i j : ℕ} (hi : i < T.faces) (hj : j < T.faces) {ds : List
       · exact Or.inl (neg_neg_iff_pos.2 k2))
     refine ⟨α, β, h3, h4, fun v v1 v2 => ⟨Or.inl (neg_pos.1 k1), Or.inr ?_⟩⟩
     obtain ⟨q1, q2⟩ := turn_pq hhow (hside _ (by omega)).1 (hside _ (by omega)).2 v1 v2 (rimDir T n ds len)
-    exact ⟨q1, by rw [show det3 (rimDir T n ds len) (rimDir T n ds (ds.length - 1)) v = _ from q2]; linarith⟩
+    exact ⟨q1, by rw [show det3 (rimDir T n ds len) (rimDir T n ds (ds.length - 1)) v = _ from q2]; linarith only [h5]⟩
   · have k1 := signCl_sound (x' _) b1 b2 n1 h1
     have k2 := signCl_sound (x _) c1 c2 n2 h2
     have C : ⟪n i, rimDir T n ds 0⟫ * ⟪n j, rimDir T n ds (ds.length - 1)⟫ ≤
@@ -581,7 +581,7 @@ theorem exists_tilt {i j : ℕ} (hi : i < T.faces) (hj : j < T.faces) {ds : List
         simp only [det3_expand, cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, Matrix.cons_val_zero,
           Matrix.cons_val_one, Matrix.cons_val]
         ring
-      linarith
+      linarith only [hC, this]
     obtain ⟨α, β, h3, h4, h5, h6⟩ := exists_tilt_two C (by
       by_cases e2 : t₁ = 2
       · subst e2
@@ -598,7 +598,7 @@ theorem exists_tilt {i j : ℕ} (hi : i < T.faces) (hj : j < T.faces) {ds : List
     have sw : ∀ a b c : ℝ³, det3 a b c = -det3 b a c := fun a b c => by simp only [det3_expand]; ring
     rw [sw (rimDir T n ds len) (rimDir T n ds 0), sw (rimDir T n ds len) (rimDir T n ds 0) v,
       sw (rimDir T n ds len) (rimDir T n ds (ds.length - 1)), sw (rimDir T n ds len) (rimDir T n ds (ds.length - 1)) v, q1, q2, q3, q4]
-    exact ⟨Or.inr ⟨neg_zero, by linarith⟩, Or.inr ⟨neg_zero, by linarith⟩⟩
+    exact ⟨Or.inr ⟨neg_zero, by linarith only [h5]⟩, Or.inr ⟨neg_zero, by linarith only [h6]⟩⟩
 
 /-- A level line at a view next to `n i × n j`. -/
 theorem zs_sound (R : Realizes T p n c) (hT : T.ok = true) (hor : ∀ d, d / 2 < T.edges.length → 0 < along p n (T.dart d))
@@ -684,7 +684,7 @@ theorem zs_sound (R : Realizes T p n c) (hT : T.ok = true) (hor : ∀ d, d / 2 <
     have y2 : 0 ≤ ⟪n (T.dart (ds.getD 0 0)).2.2.2, rimDir T n ds (ds.length - 1)⟫ :=
       nonneg_of_mul_nonneg_right (neg_nonpos.1 z2) hl
     rw [rimDir, det3_cross_left]
-    nlinarith [mul_nonneg y1 s2, mul_nonneg y2 s1]
+    linarith only [mul_nonneg y1 s2, mul_nonneg y2 s1]
   obtain ⟨α, β, hα, hβ, tilt⟩ := exists_tilt (V := T.verts) (p := p) hi hj (fun t ht => ⟨(facts t ht).f, (facts t ht).g⟩) hlen
     (fun t ht => hside _ (mem t ht)) hhow n1 n2 (fun l hl => h l (Or.inr (Or.inl hl))) (fun l hl => h l (Or.inr (Or.inr hl))) hC
   obtain ⟨v, v1, v2⟩ := exv (if si then α else -α) (if sj then β else -β)
@@ -693,14 +693,14 @@ theorem zs_sound (R : Realizes T p n c) (hT : T.ok = true) (hor : ∀ d, d / 2 <
     (fun t a1 a2 => ?_) (fun t a1 a2 => ?_) t1 t2
   · have := hgt t a1 (by omega)
     rw [show Nat.ble t len = true from Nat.ble_eq_true_of_le a2] at this
-    cases s <;> simp at this ⊢ <;> linarith
+    cases s <;> simp at this ⊢ <;> linarith only [this]
   · have := hgt t (by omega) a2
     have e : Nat.ble t len = false := by
       cases e : Nat.ble t len
       · rfl
       · exact absurd (Nat.le_of_ble_eq_true e) (by omega)
     rw [e] at this
-    cases s <;> simp at this ⊢ <;> linarith
+    cases s <;> simp at this ⊢ <;> linarith only [this]
 
 /-- If all literals of a clause fail, the solid has an inward motion. -/
 theorem levelRule_sound (R : Realizes T p n c) (hT : T.ok = true) (hor : ∀ d, d / 2 < T.edges.length → 0 < along p n (T.dart d))

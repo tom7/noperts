@@ -110,10 +110,12 @@ theorem inT0_iff : InT0 x z g ↔ 84000 * x + 45000 * z + 59000 * g < 79003 ∧ 
 theorem not_isLocallyRupert_of_systems (R : Rough x z g) (g1 : g < 0) (h : 1 / 2 < x - z) (hW : 14 * z < 9 * (2 * x - 1)) (S : SystemsAt (Loaded x z g) x z) (hp : Sym g p) {s : ℝ} (hs : 0 < s) (a : ℝ³) :
     ¬ IsLocallyRupert (Finset.univ.image fun i => a + s • cap x z p i) := by
   obtain ⟨x0, x1, z0, z1, g0, -⟩ := id R
-  have h1 : 0 < (g + 1 / 20) * z := mul_pos (by linarith) (by linarith)
-  have h2 : 0 < (g + 1 / 20) * (2 * x - 1) := mul_pos (by linarith) (by linarith)
-  exact not_isLocallyRupert_of_views (by linarith) (by linarith) (by linarith) (by linarith) (abs_lt.2 ⟨by linarith, by linarith⟩)
-    (Or.inr ⟨g1, by linarith, by linarith, by linarith⟩) hp (fun _ hu hM => rigidAt_of_systems hp R g1 h hW S hu hM) hs a
+  have h1 : 0 < (g + 1 / 20) * z := mul_pos (by linarith only [g0]) (by linarith)
+  have h2 : 0 < (g + 1 / 20) * (2 * x - 1) := mul_pos (by linarith only [g0]) (by linarith)
+  exact not_isLocallyRupert_of_views (by linarith) (by linarith only [g1, h, g0]) (by linarith only [g1, x1, g0])
+    (by linarith only [g1, h, z0, g0]) (abs_lt.2 ⟨by linarith only [g1, g0], by linarith only [g1, g0]⟩)
+    (Or.inr ⟨g1, by linarith, by linarith, by linarith only [g1, x1, z0, g0,
+      h2]⟩) hp (fun _ hu hM => rigidAt_of_systems hp R g1 h hW S hu hM) hs a
 
 /-! ### Rational coordinates -/
 

@@ -67,8 +67,8 @@ theorem exists_section {x : Fin 7 → ℝ³} {n o : ℝ³} (hx : HasType 4 x) (h
   obtain ⟨L, hL⟩ : ∃ L, L = √((S.1 - T.1) ^ 2 + (S.2 - T.2) ^ 2) := ⟨_, rfl⟩
   have pos : 0 < (S.1 - T.1) ^ 2 + (S.2 - T.2) ^ 2 := by
     rcases (add_nonneg (sq_nonneg (S.1 - T.1)) (sq_nonneg (S.2 - T.2))).eq_or_lt with g | g
-    · have g1 : S.1 - T.1 = 0 := by nlinarith [sq_nonneg (S.1 - T.1), sq_nonneg (S.2 - T.2)]
-      have g2 : S.2 - T.2 = 0 := by nlinarith [sq_nonneg (S.1 - T.1), sq_nonneg (S.2 - T.2)]
+    · have g1 : S.1 - T.1 = 0 := by nlinarith only [g, sq_nonneg (S.2 - T.2)]
+      have g2 : S.2 - T.2 = 0 := by nlinarith only [g, sq_nonneg (S.1 - T.1)]
       simp [orient, det2, g1, g2] at h014
     · exact g
   have L0 : 0 < L := by rw [hL]; exact Real.sqrt_pos.2 pos

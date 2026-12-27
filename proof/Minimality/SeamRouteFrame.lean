@@ -23,7 +23,30 @@ open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
 
 /-! ### Pure real algebra -/
 
+/-- `a6 = det (Y4 - Y0, Y5 - Y0, Y6 - Y0)`. -/
+def A6 (a b c d e f : ℝ) : ℝ := (a + c - 1) * e - b * (d + f - 1)
+
+/-- `Delta_v = e (p + r) - (q - 1)(d + f - 1) = s a6 + (d + e + f - 1)` (no hypothesis). -/
+theorem Dv_eq {a b c d e f s t p q r : ℝ} (hp : p = 1 + s * (a - 1) + t * (d - 1))
+    (hq : q = s * b + t * e) (hr : r = s * c + t * f) :
+    e * (p + r) - (q - 1) * (d + f - 1) = s * A6 a b c d e f + (d + e + f - 1) := by
+  subst hp hq hr; unfold A6; ring
+
 /-! ### Frame glue -/
+
+theorem coords3 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
+    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
+    frameY x 1 0 2 6 3 0 = 1 + s * (frameY x 1 0 2 6 4 0 - 1) + t * (frameY x 1 0 2 6 5 0 - 1) ∧
+    frameY x 1 0 2 6 3 1 = s * frameY x 1 0 2 6 4 1 + t * frameY x 1 0 2 6 5 1 ∧
+    frameY x 1 0 2 6 3 2 = s * frameY x 1 0 2 6 4 2 + t * frameY x 1 0 2 6 5 2 := by
+  have H := facts_of_fac F hs ht hx3
+  have hx := H.hx3
+  have e0 := congrFun hx 0
+  have e1 := congrFun hx 1
+  have e2 := congrFun hx 2
+  simp only [Pi.sub_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, H.hY0] at e0 e1 e2
+  simp at e0 e1 e2
+  exact ⟨by linarith, by linarith, by linarith⟩
 
 theorem gdet_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
     (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
@@ -35,5 +58,22 @@ theorem gdet_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs :
     Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY2, H.hY6]
   simp
   ring
+
+theorem facts_poly {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
+    0 < A6 (Y 4 0) (Y 4 1) (Y 4 2) (Y 5 0) (Y 5 1) (Y 5 2) ∧
+    0 < Y 5 0 * Y 3 2 - Y 5 2 * Y 3 0 := by
+  constructor
+  · have h := H.a6
+    simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY6] at h
+    simp at h
+    unfold A6; nlinarith [h]
+  · have h := H.f1
+    simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val, Pi.sub_apply, H.hY1, H.hY2] at h
+    simp at h
+    nlinarith [h]
+
+/-! ### Satisfiability: the derived inequalities at `xe` (`s = 26/25`, `t = 56/25`) -/
 
 end Minimality.SeamRoute3

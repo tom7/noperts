@@ -26,18 +26,18 @@ theorem close_of_near {e₁ e₂ a b : ℝ³} {x z : ℝ} (h1 : ‖e₁‖ = 1) 
     constructor <;> linarith
   obtain ⟨a1, a2⟩ := bd h1 ha
   obtain ⟨b1, b2⟩ := bd h2 hb
-  have s1 : 2 ≤ ‖e₁ - e₂‖ ^ 2 := by rw [norm_sub_sq_real, h1, h2]; linarith
-  have s2 : 1414 / 1000 ≤ ‖e₁ - e₂‖ := by nlinarith [norm_nonneg (e₁ - e₂)]
+  have s1 : 2 ≤ ‖e₁ - e₂‖ ^ 2 := by rw [norm_sub_sq_real, h1, h2]; linarith only [h]
+  have s2 : 1414 / 1000 ≤ ‖e₁ - e₂‖ := by nlinarith only [hx, hz, hxz, s1, norm_nonneg (e₁ - e₂)]
   have s3 : ‖e₁ - e₂‖ ≤ ‖a - b‖ + ‖a - e₁‖ + ‖b - e₂‖ := by
     calc ‖e₁ - e₂‖ = ‖(a - b) - (a - e₁) + (b - e₂)‖ := by congr 1; abel
-      _ ≤ _ := (norm_add_le _ _).trans (by linarith [norm_sub_le (a - b) (a - e₁)])
-  have s4 : 1254 / 1000 ≤ ‖a - b‖ := by linarith
+      _ ≤ _ := (norm_add_le _ _).trans (by linarith only [norm_sub_le (a - b) (a - e₁)])
+  have s4 : 1254 / 1000 ≤ ‖a - b‖ := by linarith only [ha, hb, s2, s3]
   have s5 : (1254 / 1000) ^ 2 ≤ ‖a - b‖ ^ 2 := by gcongr
-  have s6 : |‖a‖ ^ 2 - ‖b‖ ^ 2| ≤ 8 / 25 := by rw [abs_le]; constructor <;> nlinarith
+  have s6 : |‖a‖ ^ 2 - ‖b‖ ^ 2| ≤ 8 / 25 := by rw [abs_le]; constructor <;> nlinarith only [a1, b1, b2, a2]
   unfold Close
-  calc (2 * x + z - 1) * |‖a‖ ^ 2 - ‖b‖ ^ 2| ≤ (93 / 100) * (8 / 25) := by gcongr; linarith
+  calc (2 * x + z - 1) * |‖a‖ ^ 2 - ‖b‖ ^ 2| ≤ (93 / 100) * (8 / 25) := by gcongr; linarith only [hx, hz]
     _ < (19 / 100) * (1254 / 1000) ^ 2 := by norm_num
-    _ ≤ _ := by gcongr <;> linarith
+    _ ≤ _ := by gcongr <;> linarith only [hx, hz, hxz]
 
 theorem symmetric_of_affine_image (e : Fin 3 → ℝ³) (x z : ℝ) (f : ℝ³ ≃ᵃ[ℝ] ℝ³) (hli : LinearIndependent ℝ e) (h1 : ∀ i, ‖e i‖ = 1)
     (hg : ∀ i j, i ≠ j → ⟪e i, e j⟫ ≤ 0) (hz : 0 < z) (hz' : z ≤ 31 / 100) (hx' : x ≤ 81 / 100) (hxz : 1 < x + z)
@@ -83,7 +83,7 @@ theorem close_of_box {a b : ℝ³} {x z : ℝ} (hx : x ≤ 81 / 100) (hz : z ≤
   have s5 : 162 / 100 ≤ ‖a - b‖ ^ 2 := by rw [norm_sub_sq_real]; linarith [le_abs_self ⟪a, b⟫]
   have s6 : |‖a‖ ^ 2 - ‖b‖ ^ 2| ≤ 18 / 100 := by rw [abs_le]; constructor <;> linarith
   unfold Close
-  calc (2 * x + z - 1) * |‖a‖ ^ 2 - ‖b‖ ^ 2| ≤ (93 / 100) * (18 / 100) := by gcongr; linarith
+  calc (2 * x + z - 1) * |‖a‖ ^ 2 - ‖b‖ ^ 2| ≤ (93 / 100) * (18 / 100) := by gcongr; linarith only [hx, hz]
     _ < (19 / 100) * (162 / 100) := by norm_num
     _ ≤ _ := by gcongr <;> linarith
 

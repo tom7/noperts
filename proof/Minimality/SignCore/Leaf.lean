@@ -27,8 +27,8 @@ def excluded (K C : ℕ) (s : SignType) (ns : List Name) : ℕ :=
   | none => 0
   | some (t, i) => match s * t with
     | 0 => 5
-    | 1 => at3 C i
-    | -1 => at3 0o73516240 (at3 C i)
+    | 1 => factsAt C i
+    | -1 => at3 0o73516240 (factsAt C i)
 
 theorem excluded_sound {v : ℕ → ℝ³} {K C : ℕ} (hC : Valid (atomSign v K) C) {s : SignType} {ns : List Name} {q : ℝ} (hq : AllNamed v q ns) :
     (excluded K C s ns).testBit (bit (SignType.sign ((s : ℝ) * q))) = false := by
@@ -38,9 +38,9 @@ theorem excluded_sound {v : ℕ → ℝ³} {K C : ℕ} (hC : Valid (atomSign v K
   · exact Nat.zero_testBit _
   · rename_i t i h
     rw [sg, find_sound hq h, ← mul_assoc]
-    have h1 := hC.at3 i
-    have h2 := at3_lt C i
-    generalize at3 C i = e at h1 h2
+    have h1 := hC.factsAt i
+    have h2 := factsAt_lt C i
+    generalize factsAt C i = e at h1 h2
     generalize atomSign v K i = a at h1
     generalize s * t = r
     revert h1

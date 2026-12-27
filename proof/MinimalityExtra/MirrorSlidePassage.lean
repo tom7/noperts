@@ -181,7 +181,7 @@ theorem abs_tipX (h0 : 0 ≤ τ) (h1 : τ ≤ 1 / 24) (ht : 0 ≤ t) (ht1 : t �
   rw [abs_le]; unfold tipX; constructor <;> linarith
 
 theorem tipX_lt (h1 : τ ≤ 1 / 24) (ht : 0 < t) : tipX τ t < tipX τ (-t) := by
-  have : 0 < t * (117 / 100 - 291 / 100 * τ) := mul_pos ht (by linarith)
+  have : 0 < t * (117 / 100 - 291 / 100 * τ) := mul_pos ht (by linarith only [h1])
   unfold tipX; linarith
 
 theorem tipX_neg_bounds (h0 : 0 ≤ τ) (h1 : τ ≤ 1 / 24) (ht : 0 ≤ t) (ht1 : t ≤ 17 / 250) : 0 ≤ tipX τ (-t) ∧ tipX τ (-t) ≤ 6 / 25 := by
@@ -223,13 +223,13 @@ theorem Pentagon.entersAll (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u =
     (h4 : Xi * (Y - 1) - (Yi - 1) * X < 0 ∨ Enters r t u (Pi.single 1 1) w) :
     EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u w := by
   refine ⟨h0.elim (fun h => .inl ?_) id, h1.elim (fun h => .inl ?_) id, .inl ?_, .inl ?_, h4.elim (fun h => .inl ?_) id⟩
-  · rw [outer_j, outer_tip H.hr, hw]; simp only [area, cons_val_zero, cons_val_one]; linarith
+  · rw [outer_j, outer_tip H.hr, hw]; simp only [area, cons_val_zero, cons_val_one]; linarith only [h]
   · rw [outer_i, outer_tip H.hr, hw]; simp only [area, cons_val_zero, cons_val_one]
-    have h5 : 0 < 1 + 157 / 100 * t - tipX τ t := by linarith [H.tip_lt, H.t0]
-    linarith [mul_pos h5 (sub_pos.2 h)]
+    have h5 : 0 < 1 + 157 / 100 * t - tipX τ t := by linarith only [H.tip_lt, H.t0]
+    linarith only [mul_pos h5 (sub_pos.2 h)]
   · rw [outer_i, hv, hw]; simp only [area, cons_val_zero, cons_val_one]; linarith
-  · rw [hu, hv, hw]; simp only [area, cons_val_zero, cons_val_one]; linarith
-  · rw [hu, outer_j, hw]; simp only [area, cons_val_zero, cons_val_one]; linarith
+  · rw [hu, hv, hw]; simp only [area, cons_val_zero, cons_val_one]; linarith only [h3]
+  · rw [hu, outer_j, hw]; simp only [area, cons_val_zero, cons_val_one]; linarith only [h]
 
 theorem Pentagon.of_rows (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = ![Xi, Yi]) (hv : outer r t v = ![Xj, Yj]) (hw : inner r t w = ![X, Y])
     (R : Rows Xi Yi Xj Yj (1 + 157 / 100 * t) (-(157 / 100 * (r * t))) (tipX τ t) r X Y) : EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u w :=
@@ -238,10 +238,10 @@ theorem Pentagon.of_rows (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = !
 /-- The side at the tip, for a point far to the right. -/
 theorem Pentagon.row_tip (H : Pentagon Xi Yi Xj Yj r t τ) (hX : 1 ≤ X) (h1 : 1 ≤ Y) (h2 : Y ≤ 2) : tipX τ t * (1 - Y - r * X) < (1 - r) * X := by
   have hT := (abs_le.1 (abs_tipX H.τ0 H.τ1 H.t0.le H.t1)).1
-  have h0 := mul_nonneg H.r0 (by linarith : 0 ≤ X)
-  have h7 : 0 ≤ Y + r * X - 1 := by linarith
+  have h0 := mul_nonneg H.r0 (by linarith only [hX] : 0 ≤ X)
+  have h7 : 0 ≤ Y + r * X - 1 := by linarith only [h1, h0]
   have h8 : r * X ≤ 11 / 100 * X := mul_le_mul_of_nonneg_right H.r1 (by linarith)
-  nlinarith [mul_nonneg (by linarith : (0 : ℝ) ≤ tipX τ t + 1 / 5) h7]
+  nlinarith [mul_nonneg (by linarith only [hT] : (0 : ℝ) ≤ tipX τ t + 1 / 5) h7]
 
 theorem Pentagon.row_lower (H : Pentagon Xi Yi Xj Yj r t τ) (hX : 0 ≤ X) (h1 : 1 ≤ Y) : r < Y + r * X := by
   linarith [mul_nonneg H.r0 hX, H.r1]
@@ -251,7 +251,8 @@ theorem Pentagon.corner_i (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = 
     (x0 : 1 ≤ X) (x1 : X ≤ 13 / 5) (y0 : 8 / 5 ≤ Y) (y1 : Y ≤ 2)
     (h3 : (Yi - Yj) * (X - Xj) + (Xj - Xi) * (Y - Yj) < 0) (h4 : Xi * (Y - 1) - (Yi - 1) * X < 0) : EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u w := by
   have := H.xj; have := H.yj'; have := H.S.e; have := H.S.g
-  exact H.entersAll hu hv hw (.inl (H.row_tip x0 (by linarith) y1)) (.inl (H.row_lower (by linarith) (by linarith)))
+  exact H.entersAll hu hv hw (.inl (H.row_tip x0 (by linarith only [y0]) y1)) (.inl (H.row_lower (by linarith only [x0])
+    (by linarith only [y0])))
     (row_right H.S.g (by linarith) H.S.e' (by linarith) (by linarith)) h3 (.inl h4)
 
 /-- The point `A j` of the copy. The two sides at `A j` are hypotheses. -/
@@ -259,8 +260,10 @@ theorem Pentagon.corner_j (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = 
     (x0 : 14 / 5 ≤ X) (y0 : 1 ≤ Y) (y1 : Y ≤ 13 / 10)
     (h2 : (Yj - -(157 / 100 * (r * t))) * (X - Xj) - (Xj - (1 + 157 / 100 * t)) * (Y - Yj) < 0) (h3 : (Yi - Yj) * (X - Xj) + (Xj - Xi) * (Y - Yj) < 0) :
     EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u w := by
-  refine H.entersAll hu hv hw (.inl (H.row_tip (by linarith) y0 (by linarith))) (.inl (H.row_lower (by linarith) y0)) h2 h3 (.inl ?_)
-  nlinarith [mul_pos H.S.q (by linarith : 0 < 1 / 4 * X - (Y - 1)), mul_nonneg (sub_nonneg.2 H.S.s) (by linarith : 0 ≤ X)]
+  refine H.entersAll hu hv hw (.inl (H.row_tip (by linarith only [x0]) y0 (by linarith only [y1])))
+    (.inl (H.row_lower (by linarith only [x0]) y0)) h2 h3 (.inl ?_)
+  linarith only [mul_pos H.S.q (by linarith only [x0, y1] : 0 < 1 / 4 * X - (Y - 1)),
+    mul_nonneg (sub_nonneg.2 H.S.s) (by linarith only [x0] : 0 ≤ X)]
 
 /-- The points of the lower side. -/
 theorem Pentagon.on_lower (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = ![Xi, Yi]) (hv : outer r t v = ![Xj, Yj]) (hw : inner r t w = ![X, r - r * X])
@@ -269,11 +272,12 @@ theorem Pentagon.on_lower (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = 
   have h1 := mul_nonneg H.r0 x0
   have h2 : r * X ≤ 11 / 100 * X := mul_le_mul_of_nonneg_right H.r1 x0
   refine H.entersAll hu hv hw (.inl ?_) (.inr h) ?_ (row_upper H.S.a (by linarith) H.S.b' (by linarith) (by linarith)) (.inl ?_)
-  · nlinarith [mul_pos (by linarith : 0 < 1 - r) (sub_pos.2 x1)]
-  · have h3 : 0 ≤ (Xj - (1 + 157 / 100 * t)) * (r * (1 + 157 / 100 * t - X)) := mul_nonneg (by linarith) (mul_nonneg H.r0 (by linarith))
-    nlinarith [mul_pos H.S.g (sub_pos.2 x2)]
+  · linarith only [mul_pos (by linarith only [this] : 0 < 1 - r) (sub_pos.2 x1)]
+  · have h3 : 0 ≤ (Xj - (1 + 157 / 100 * t)) * (r * (1 + 157 / 100 * t - X)) := mul_nonneg (by linarith)
+      (mul_nonneg H.r0 (by linarith only [x2]))
+    linarith only [h3, mul_pos H.S.g (sub_pos.2 x2)]
   · have h3 : 0 ≤ (Yi - 1) * X := mul_nonneg (by linarith [H.S.q, H.S.s]) x0
-    nlinarith [mul_pos H.S.q (by linarith : 0 < 1 - (r - r * X))]
+    linarith only [h3, mul_pos H.S.q (by linarith only [this, h1] : 0 < 1 - (r - r * X))]
 
 theorem Pentagon.inside_tip (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = ![Xi, Yi]) (hv : outer r t v = ![Xj, Yj]) :
     EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u (fun _ => τ) := by
@@ -285,10 +289,12 @@ theorem Pentagon.inside_tip (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u 
     simp only [outerV, innerV, cons_val_zero, cons_val_one, Pi.single_apply]
     have k0 := mul_nonneg H.τ0 H.r0
     have k1 : τ * r ≤ 1 / 24 * (11 / 100) := mul_le_mul H.τ1 H.r1 H.r0 (by norm_num)
-    have k2 : 0 ≤ (tipX τ (-t) - tipX τ t) * (137 / 50 * (τ * r) + 17 / 100 * τ) := mul_nonneg (by linarith) (by linarith [H.τ0])
-    have k3 : 0 < (1 + 157 / 100 * t - tipX τ t) * (1 / 10 - 17 / 50 * τ - 137 / 25 * (τ * r)) := mul_pos (by linarith [H.tip_lt, H.t0]) (by linarith [H.τ1])
+    have k2 : 0 ≤ (tipX τ (-t) - tipX τ t) * (137 / 50 * (τ * r) + 17 / 100 * τ) := mul_nonneg (by linarith only [h1])
+      (by linarith only [k0, H.τ0])
+    have k3 : 0 < (1 + 157 / 100 * t - tipX τ t) * (1 / 10 - 17 / 50 * τ - 137 / 25 * (τ * r)) := mul_pos (by linarith only [b2, h1, H.t0])
+      (by linarith only [k1, H.τ1])
     simp
-    linarith
+    linarith only [k2, k3]
 
 theorem Pentagon.inside_i (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = ![Xi, Yi]) (hv : outer r t v = ![Xj, Yj]) :
     EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u (Pi.single 0 1) := by
@@ -296,13 +302,15 @@ theorem Pentagon.inside_i (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = 
   have ht := H.t0
   have ht1 := H.t1
   have e : inner r t (Pi.single 0 1) = ![1 - 157 / 100 * t, r - r * (1 - 157 / 100 * t)] := by rw [inner_i]; congr 2; ring
-  refine H.on_lower hu hv e (by linarith) (by linarith) (by linarith) (.inr ⟨?_, ?_⟩)
+  refine H.on_lower hu hv e (by linarith only [ht, ht1]) (by linarith) (by linarith only [ht]) (.inr ⟨?_, ?_⟩)
   · rw [outer_tip H.hr, outer_i, inner_i]; simp only [area, cons_val_zero, cons_val_one]; ring
   · rw [outer_tip H.hr, outer_i, inner_i]
     have k0 := mul_nonneg H.τ0 H.r0
     have k1 : τ * r ≤ 1 / 24 * (11 / 100) := mul_le_mul H.τ1 H.r1 H.r0 (by norm_num)
-    have k2 : 0 ≤ (1 - 157 / 100 * t - tipX τ t) * (137 / 50 * (τ * r) + 17 / 100 * τ) := mul_nonneg (by linarith) (by linarith [H.τ0])
-    have k3 : 0 < (1 + 157 / 100 * t - tipX τ t) * (1 / 10 - 17 / 100 * τ - 137 / 50 * (τ * r)) := mul_pos (by linarith) (by linarith [H.τ1])
+    have k2 : 0 ≤ (1 - 157 / 100 * t - tipX τ t) * (137 / 50 * (τ * r) + 17 / 100 * τ) := mul_nonneg (by linarith only [h1, ht, ht1])
+      (by linarith only [k0, H.τ0])
+    have k3 : 0 < (1 + 157 / 100 * t - tipX τ t) * (1 / 10 - 17 / 100 * τ - 137 / 50 * (τ * r)) := mul_pos (by linarith only [h1, ht, ht1])
+      (by linarith only [ht, ht1, k1, H.τ1])
     simp [outerV, innerV]
     linarith
 
@@ -310,12 +318,13 @@ theorem Pentagon.inside_j (H : Pentagon Xi Yi Xj Yj r t τ) (hu : outer r t u = 
     EntersAll r t (Pi.single 1 1) (fun _ => τ) (Pi.single 0 1) v u (Pi.single 1 1) := by
   have h1 := (abs_le.1 (abs_tipX H.τ0 H.τ1 H.t0.le H.t1)).2
   have := H.xj; have := H.yj; have := H.yj'; have := H.S.b; have := H.S.a; have := H.S.e; have := H.S.g; have := H.r0; have := H.r1
-  refine H.entersAll hu hv inner_j (.inr (.inr ⟨?_, ?_⟩)) (.inl (by linarith)) (row_right H.S.g (by linarith) H.S.e' (by linarith) (by linarith))
+  refine H.entersAll hu hv inner_j (.inr (.inr ⟨?_, ?_⟩)) (.inl (by linarith only [this]))
+    (row_right H.S.g (by linarith) H.S.e' (by linarith) (by linarith))
     (row_upper H.S.a (by linarith) H.S.b' (by linarith) (by linarith)) (.inr (.inr ⟨?_, ?_⟩))
   · rw [outer_tip H.hr, outer_j, inner_j]; simp only [area, cons_val_zero, cons_val_one]; ring
   · rw [outer_tip H.hr, outer_j, inner_j]
     simp [outerV, innerV]
-    nlinarith [mul_nonneg (sub_nonneg.2 h1) (by linarith : 0 ≤ 56 / 25 + 137 / 25 * r)]
+    linarith only [this, mul_nonneg (sub_nonneg.2 h1) (by linarith : 0 ≤ 56 / 25 + 137 / 25 * r)]
   · rw [hu, outer_j, inner_j]; simp only [area, cons_val_zero, cons_val_one]; ring
   · rw [hu, outer_j, inner_j]
     have k := H.S.q
@@ -414,7 +423,7 @@ theorem moving_i {r t τ U V : ℝ} {u v u' : Fin 3 → ℝ} (H : Pentagon (sx u
       (sx u - t * sf u) * ((sy u' - r * (t * sf u')) - 1) - ((sy u + r * (t * sf u)) - 1) * (sx u' + t * sf u') < 0 := by
   have k0 := mul_nonneg H.t0.le hF
   have k1 := corner_i_upper H.S.a H.S.b hV0 H.r0 k0 h2
-  have k2 := corner_i_left (S := sy u + r * (t * sf u) - 1) (by linarith [H.S.q, H.S.s]) H.S.s' hV0 H.r0 k0 h1
+  have k2 := corner_i_left (S := sy u + r * (t * sf u) - 1) (by linarith only [H.S.q, H.S.s]) H.S.s' hV0 H.r0 k0 h1
   subst hU hV
   exact ⟨by linear_combination 2 * k1, by linear_combination 2 * k2⟩
 
@@ -427,8 +436,8 @@ theorem moving_j {r t τ W Z : ℝ} {u v v' : Fin 3 → ℝ} (H : Pentagon (sx u
       ((sy u + r * (t * sf u)) - (sy v + r * (t * sf v))) * ((sx v' + t * sf v') - (sx v - t * sf v)) +
         ((sx v - t * sf v) - (sx u - t * sf u)) * ((sy v' - r * (t * sf v')) - (sy v + r * (t * sf v))) < 0 := by
   have k0 := mul_nonneg H.t0.le hH
-  have k3 := corner_j_upper H.S.a (by linarith [H.S.a, H.S.b]) H.S.b' H.r0 k0 h1 h2
-  have k4 := corner_j_right H.S.g (by linarith [H.S.g, H.S.e]) H.S.e' H.r0 k0 h1 h2
+  have k3 := corner_j_upper H.S.a (by linarith only [H.S.a, H.S.b]) H.S.b' H.r0 k0 h1 h2
+  have k4 := corner_j_right H.S.g (by linarith only [H.S.g, H.S.e]) H.S.e' H.r0 k0 h1 h2
   subst hW hZ
   exact ⟨by linear_combination 2 * k4, by linear_combination 2 * k3⟩
 
@@ -444,7 +453,7 @@ theorem isRupert_of_test {p : Fin 3 → ℝ³} {L : ℝ} (hL : L ≠ 0) (hp : �
   have r0 : 0 ≤ r := nonneg_of_mul_nonneg_left (by rw [hr]; positivity) hd
   have r1 : r ≤ 643 / 250 * τ := by
     refine le_of_mul_le_mul_right ?_ hd
-    rw [hr]; nlinarith [mul_nonneg h0 (sub_nonneg.2 h1)]
+    rw [hr]; linarith only [h0, mul_nonneg h0 (sub_nonneg.2 h1)]
   have hq' : Close (radius τ) (fun i => q (σ i) ∘ σ) z x := fun i j => by simpa only [Function.comp, EmbeddingLike.apply_eq_iff_eq] using hq (σ i) (σ j)
   have n0 : ∀ {q : Fin 3 → Fin 3 → ℝ}, Close (radius τ) q z x → Near (radius τ) (q 0) z x x := fun hq => ⟨by simpa using hq 0 0, by simpa using hq 0 1, by simpa using hq 0 2⟩
   have n1 : ∀ {q : Fin 3 → Fin 3 → ℝ}, Close (radius τ) q z x → Near (radius τ) (q 1) x z x := fun hq => ⟨by simpa using hq 1 0, by simpa using hq 1 1, by simpa using hq 1 2⟩
@@ -462,8 +471,8 @@ theorem isRupert_of_test {p : Fin 3 → ℝ³} {L : ℝ} (hL : L ≠ 0) (hp : �
   have g1' := (speed_j h h0 nv').1
   have H := pentagon_near h HT hr nu nv
   have hX := abs_tipX h0 h1 t0.le H.t1
-  obtain ⟨k1, k2⟩ := moving_i H rfl rfl hT.2.1 (by linarith) a1 a2
-  obtain ⟨k3, k4⟩ := moving_j H rfl rfl (by linarith) a3 a4
+  obtain ⟨k1, k2⟩ := moving_i H rfl rfl hT.2.1 (by linarith only [h0, t0, t1, f1, f1']) a1 a2
+  obtain ⟨k3, k4⟩ := moving_j H rfl rfl (by linarith only [h0, t0, t1, g1, g1']) a3 a4
   obtain ⟨b1, b2, b3, b4⟩ := inner_i_bounds h HT nu'
   obtain ⟨c1, c2, c3⟩ := inner_j_bounds h HT nv'
   exact H.isRupert hL hp rfl rfl σ (H.of_rows rfl rfl inner_k (rows_hidden h HT hX nu nv)) (H.corner_i rfl rfl rfl b1 b2 b3 b4 k1 k2)

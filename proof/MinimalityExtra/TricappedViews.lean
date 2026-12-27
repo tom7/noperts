@@ -42,7 +42,7 @@ theorem segment_cases {P0 P1 Q0 Q1 : ℝ} (hP : 0 < P0) (hQ : 0 < Q1) :
   push Not at h1 h2
   by_cases h3 : Q1 * P0 < Q0 * P1
   · exact Or.inr ⟨h1, h2, h3⟩
-  · exact Or.inl ⟨-P1, P0, by linarith, hP, by nlinarith, by nlinarith⟩
+  · exact Or.inl ⟨-P1, P0, by linarith, hP, by linarith only [], by nlinarith⟩
 
 theorem exists_big {d f : ℝ} (hd : 0 < d) (hf : 0 < f) (y z : ℝ) : ∃ T : ℝ, 0 < T ∧ y < T * d ∧ z < T * f := by
   refine ⟨1 + |y| / d + |z| / f, by positivity, ?_, ?_⟩
@@ -61,13 +61,13 @@ theorem triangle_cases {a b c d e f : ℝ} (x y z : ℝ) (ha : 0 < a) (hb : 0 < 
        (r * a + s * b - t * x = 0 ∧ -(r * y) + s * c + t * d = 0 ∧ r * e - s * z + t * f = 0)) := by
   by_cases hx : x ≤ 0
   · obtain ⟨T, T0, h1, h2⟩ := exists_big hd hf y z
-    exact ⟨1, 1, T, one_pos, one_pos, T0, Or.inl ⟨by nlinarith, by linarith, by linarith⟩⟩
+    exact ⟨1, 1, T, one_pos, one_pos, T0, Or.inl ⟨by nlinarith only [ha, hb, hx, T0], by linarith, by linarith⟩⟩
   by_cases hy : y ≤ 0
   · obtain ⟨T, T0, h1, h2⟩ := exists_big ha he x z
-    exact ⟨T, 1, 1, T0, one_pos, one_pos, Or.inl ⟨by linarith, by nlinarith, by linarith⟩⟩
+    exact ⟨T, 1, 1, T0, one_pos, one_pos, Or.inl ⟨by linarith, by nlinarith only [hc, hd, hy, T0], by linarith⟩⟩
   by_cases hz : z ≤ 0
   · obtain ⟨T, T0, h1, h2⟩ := exists_big hb hc x y
-    exact ⟨1, T, 1, one_pos, T0, one_pos, Or.inl ⟨by linarith, by linarith, by nlinarith⟩⟩
+    exact ⟨1, T, 1, one_pos, T0, one_pos, Or.inl ⟨by linarith, by linarith, by nlinarith only [he, hf, hz, T0]⟩⟩
   push Not at hx hy hz
   by_cases h : x * y ≤ d * a
   · refine ⟨x, (e * x + f * a) / (2 * z), a, hx, by positivity, ha, Or.inl ?_⟩
@@ -75,7 +75,7 @@ theorem triangle_cases {a b c d e f : ℝ} (x y z : ℝ) (ha : 0 < a) (hb : 0 < 
     have h2 : (e * x + f * a) / (2 * z) * z = (e * x + f * a) / 2 := by field_simp
     have h3 := mul_pos he hx
     have h4 := mul_pos hf ha
-    exact ⟨by nlinarith [mul_pos h1 hb], by nlinarith [mul_pos h1 hc], by nlinarith⟩
+    exact ⟨by linarith only [mul_pos h1 hb], by linarith only [h, mul_pos h1 hc], by linarith only [h2, h3, h4]⟩
   push Not at h
   set r := c * x + d * b with hr
   set s := x * y - d * a with hs
@@ -90,11 +90,13 @@ theorem triangle_cases {a b c d e f : ℝ} (x y z : ℝ) (ha : 0 < a) (hb : 0 < 
   rcases lt_trichotomy (r * e - s * z + t * f) 0 with h0 | h0 | h0
   · obtain ⟨ε, ⟨h1, h2⟩, ε0⟩ := (((eventually_pos (-1) s0).and (eventually_pos (-z) (neg_pos.2 h0))).and self_mem_nhdsWithin).exists
     replace ε0 : 0 < ε := ε0
-    exact ⟨r, s + ε * (-1), t, r0, h1, t0, Or.inr (Or.inl ⟨by nlinarith [mul_pos ε0 hb], by nlinarith [mul_pos ε0 hc], by nlinarith⟩)⟩
+    exact ⟨r, s + ε * (-1), t, r0, h1, t0, Or.inr (Or.inl ⟨by linarith only [tx, mul_pos ε0 hb], by linarith only [e2, mul_pos ε0 hc],
+      by linarith only [h2]⟩)⟩
   · exact ⟨r, s, t, r0, s0, t0, Or.inr (Or.inr ⟨by linarith, e2, h0⟩)⟩
   · obtain ⟨ε, h1, ε0⟩ := ((eventually_pos (-z) h0).and self_mem_nhdsWithin).exists
     replace ε0 : 0 < ε := ε0
-    exact ⟨r, s + ε, t, r0, by linarith, t0, Or.inl ⟨by nlinarith [mul_pos ε0 hb], by nlinarith [mul_pos ε0 hc], by nlinarith⟩⟩
+    exact ⟨r, s + ε, t, r0, by linarith, t0, Or.inl ⟨by linarith only [tx, mul_pos ε0 hb], by linarith only [e2, mul_pos ε0 hc],
+      by linarith only [h1]⟩⟩
 
 /-! ### Determinants -/
 
@@ -247,10 +249,10 @@ theorem visible014 {x : Fin 7 → ℝ³} {n016 n014 n123 n124 : ℝ³} (h016 : I
     have h2 := mul_pos_of_neg_of_neg C4 D0
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg h2.le (neg_nonneg.2 h)]
+    linarith only [g, h1, mul_nonneg h2.le (neg_nonneg.2 h)]
   by_contra h
   push Not at h
-  nlinarith [mul_pos (add_pos hs ht) L3, mul_nonneg_of_nonpos_of_nonpos A2.le h]
+  nlinarith only [hs, ht, h0, B2, L3, mul_nonneg_of_nonpos_of_nonpos A2.le h]
 
 /-- **The pentagon.** Without a triangular shadow, the outline of some view is `1 2 5 0 6`. -/
 theorem pentagon {x : Fin 7 → ℝ³} (h : Solid x) (hT : ¬ HasTriangularShadow (univ.image x)) :
@@ -306,8 +308,10 @@ theorem pentagon {x : Fin 7 → ℝ³} (h : Solid x) (hT : ¬ HasTriangularShado
     set g0 := ⟪n025, x 1 - x 3⟫
     set g1 := ⟪n025, x 2 - x 3⟫
     -- `α`, `β` are the coordinates between the two ends
-    have F : ∀ α β : ℝ, 0 < α → 0 < β → 0 < -((α * -f1 + β * g1) * f0 + (α * f0 + β * -g0) * f1) := fun α β _ hβ => by nlinarith
-    have G : ∀ α β : ℝ, 0 < α → 0 < β → 0 < -((α * -f1 + β * g1) * g0 + (α * f0 + β * -g0) * g1) := fun α β hα _ => by nlinarith
+    have F : ∀ α β : ℝ, 0 < α → 0 < β → 0 < -((α * -f1 + β * g1) * f0 + (α * f0 + β * -g0) * f1) :=
+      fun α β _ hβ => by nlinarith only [hfg, hβ]
+    have G : ∀ α β : ℝ, 0 < α → 0 < β → 0 < -((α * -f1 + β * g1) * g0 + (α * f0 + β * -g0) * g1) :=
+      fun α β hα _ => by nlinarith only [hfg, hα]
     have S : ∀ α β : ℝ, 0 < α → 0 < β → 0 < α * -f1 + β * g1 := fun α β _ _ => by nlinarith
     have T : ∀ α β : ℝ, 0 < α → 0 < β → 0 < α * f0 + β * -g0 := fun α β _ _ => by nlinarith
     rcases segment_cases (P1 := g1 * ⟪n014, x 1 - x 3⟫ + -g0 * ⟪n014, x 2 - x 3⟫) (Q0 := -f1 * ⟪n024, x 1 - x 3⟫ + f0 * ⟪n024, x 2 - x 3⟫)
@@ -423,7 +427,7 @@ theorem cap_lt {x : Fin 7 → ℝ³} {p n016 n123 n136 : ℝ³} (h016 : IsOuterN
   have A3 := off h016 3 1
   by_contra h
   push Not at h
-  nlinarith [mul_pos pp (mul_pos_of_neg_of_neg C6 A3), mul_nonneg (neg_nonneg.2 h31) (mul_pos_of_neg_of_neg C6 p016).le,
+  linarith only [g, mul_pos pp (mul_pos_of_neg_of_neg C6 A3), mul_nonneg (neg_nonneg.2 h31) (mul_pos_of_neg_of_neg C6 p016).le,
     mul_nonneg h (mul_pos p123 (neg_pos.2 A3)).le]
 
 /-- The orientation of an edge between two faces. -/
@@ -438,7 +442,7 @@ theorem orient {x : Fin 7 → ℝ³} {t t' : Finset (Fin 7)} {F G : ℝ³} (h : 
   have k' : 0 < det3 F G (x b - x a) := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hn hd.le]
+    linarith only [g, k, mul_nonneg_of_nonpos_of_nonpos hn hd.le]
   refine lt_of_lt_of_eq k' ?_
   simp only [MinimalityExtra.det3, det3_expand]
 
@@ -559,7 +563,7 @@ theorem ear_tie_aux {x : Fin 7 → ℝ³} (h : Solid x) {p : ℝ³} (hp : Tie x 
   have e' : ∀ m : ℝ³, ⟪m, p⟫ = r * ⟪m, x 1 - x 0⟫ + s * ⟪m, x 2 - x 0⟫ + t * ⟪m, x 3 - x 0⟫ := fun m => by
     rw [e]; simp only [inner_add_right, inner_smul_right]
   have p123 : 0 < ⟪n123, p⟫ := by
-    rw [e']; linarith [mul_pos hr (off' h123 1 0), mul_pos hs (off' h123 2 0), mul_pos ht (off' h123 3 0)]
+    rw [e']; linarith only [mul_pos hr (off' h123 1 0), mul_pos hs (off' h123 2 0), mul_pos ht (off' h123 3 0)]
   have p016 : ⟪n016, p⟫ < 0 := by
     rw [e', on h016 1 0]; linarith [mul_neg_of_pos_of_neg hs (off h016 2 0), mul_neg_of_pos_of_neg ht (off h016 3 0)]
   have p036 : ⟪n036, p⟫ < 0 := by

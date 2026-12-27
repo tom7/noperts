@@ -45,13 +45,13 @@ theorem isLocallyRupert_of_slide {V : Finset ℝ³} {a b : ℝ} {A B S D D' w : 
   have n1 : ‖pt (-σ) 0‖ = 1 := by
     have : ‖pt (-σ) 0‖ ^ 2 = 1 := by
       rw [← real_inner_self_eq_norm_sq, ip]; simp [pt]; exact ss
-    nlinarith [norm_nonneg (pt (-σ) 0)]
+    nlinarith only [this, norm_nonneg (pt (-σ) 0)]
   have n0 : pt (-σ) 0 ≠ 0 := by intro e; rw [e] at n1; simp at n1
   have nw : ⟪pt (-σ) 0, pt 0 w⟫ = 0 := by rw [ip]; simp [pt]
   have nx : ∀ x P, ⟪pt (-σ) 0, pt x P - 0⟫ = -σ * x := fun x P => by rw [sub_zero, ip]; simp [pt]
   have ww : 0 < w.1 ^ 2 + w.2 ^ 2 := by
     have := real_inner_self_pos.2 w0
-    rw [ip] at this; simp [pt] at this; nlinarith
+    rw [ip] at this; simp [pt] at this; linarith only [this]
   obtain ⟨h1, h2⟩ := climbs_of_mirror (V := V) (o := 0) n1 nw (by
     have r : ∀ x P, pt x P - (2 * ⟪pt x P - 0, pt (-σ) 0⟫) • pt (-σ) 0 = pt (-x) P := fun x P => by
       rw [real_inner_comm, nx]
@@ -115,7 +115,7 @@ theorem isLocallyRupert_of_slide {V : Finset ℝ³} {a b : ℝ} {A B S D D' w : 
             have := mul_nonneg F0 (sub_pos.2 hab).le
             linarith
           · exact g
-          · have := mul_pos g (sub_pos.2 H); linarith
+          · have := mul_pos g (sub_pos.2 H); linarith only [k1', k3', this]
         rw [c0] at k1
         refine fz (abs_eq_zero.1 ?_) c0
         rw [← hF]
@@ -220,7 +220,7 @@ theorem viewTP (h : Obtuse L a b p q y z u w) (hN : ¬ IsLocallyRupert (mirrorSo
   obtain ⟨sec, hab, HB, q0, qz, Bs⟩ := h
   have hL := sec.hL
   have pL := mul_pos p0 hL
-  have BB : 0 < p * p + q * q := by nlinarith [mul_pos p0 p0, mul_self_nonneg q]
+  have BB : 0 < p * p + q * q := by linarith only [mul_pos p0 p0, mul_self_nonneg q]
   have qL := mul_nonneg (neg_nonneg.2 q0) hL.le
   by_contra hc
   have H : (y - p) * p + (z - q) * q < 0 ∨ a * (p * L) < b * (q * y - p * (z - L)) := by
@@ -288,7 +288,7 @@ theorem viewPR (h : Obtuse L a b p q y z u w) (eB : 0 ≤ (y - p) * p + (z - q) 
   obtain ⟨sec, hab, HB, q0, qz, Bs⟩ := h
   have hL := sec.hL
   have rL := mul_pos r1 hL
-  have rr : 0 < (u - p) * (u - p) + (w - q) * (w - q) := by nlinarith [mul_pos r1 r1, mul_self_nonneg (w - q)]
+  have rr : 0 < (u - p) * (u - p) + (w - q) * (w - q) := by linarith only [mul_pos r1 r1, mul_self_nonneg (w - q)]
   have id : (y * (z - q) - (z - L) * (y - p)) * ((u - p) * (u - p) + (w - q) * (w - q)) =
       (y * (w - q) - (z - L) * (u - p)) * ((u - p) * (y - p) + (w - q) * (z - q)) +
       ((u - y) * (z - q) - (w - z) * (y - p)) * ((u - p) * y + (w - q) * (z - L)) := by ring
@@ -326,22 +326,23 @@ theorem viewPR (h : Obtuse L a b p q y z u w) (eB : 0 ≤ (y - p) * p + (z - q) 
       (fun x => ?_) sec.interior sec.ha sec.hb hσ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_)
     · simp only [mirrorSolid, Finset.mem_insert, Finset.mem_singleton]
     all_goals simp only [hre, hrs, hD', hK', hN'] at k2 k4 k5 k6 k7
-    · evm; linarith
-    · evm; linarith
-    · evm; linarith
-    · evm; linarith
-    · evm; linarith
-    · evm; linarith
-    · evm; linarith
+    · evm; linarith only [k1]
+    · evm; linarith only [tr]
+    · evm; linarith only [k2]
+    · evm; linarith only [k3]
+    · evm; linarith only [k4]
+    · evm; linarith only [k5]
+    · evm; linarith only [k6]
     · evm
       rcases k7 with g | ⟨g1, g2⟩
-      · left; exact ⟨hab, by linarith⟩
+      · left; exact ⟨hab, by linarith only [g]⟩
       · right; constructor <;> linarith
   rcases lt_or_ge re 0 with c1 | c1
   · have : 0 < rs := by
       by_contra hc
-      linarith [mul_pos D (neg_pos.2 c1), mul_nonneg N.le (neg_nonneg.2 (not_lt.1 hc))]
-    exact (go (-1) (Or.inr rfl) (Or.inl (by linarith)) (Or.inr ⟨Or.inl (by linarith), Or.inl (by linarith)⟩)).elim
+      linarith only [pr, mul_pos D (neg_pos.2 c1), mul_nonneg N.le (neg_nonneg.2 (not_lt.1 hc))]
+    exact (go (-1) (Or.inr rfl) (Or.inl (by linarith only [c1, this])) (Or.inr ⟨Or.inl (by linarith only [c1]),
+      Or.inl (by linarith only [this])⟩)).elim
   rcases lt_or_ge rs 0 with c2 | c2
   · have : 0 < re := by
       by_contra hc
@@ -352,7 +353,7 @@ theorem viewPR (h : Obtuse L a b p q y z u w) (eB : 0 ≤ (y - p) * p + (z - q) 
   rw [not_le] at hc
   rcases lt_trichotomy re rs with g | g | g
   · exact go (-1) (Or.inr rfl) (Or.inl (by linarith)) (Or.inl hc)
-  · exact go (-1) (Or.inr rfl) (Or.inr ⟨by rw [g]; ring, by linarith⟩) (Or.inl hc)
-  · exact go 1 (Or.inl rfl) (Or.inl (by linarith)) (Or.inl hc)
+  · exact go (-1) (Or.inr rfl) (Or.inr ⟨by rw [g]; ring, by linarith only [G, rL, hK']⟩) (Or.inl hc)
+  · exact go 1 (Or.inl rfl) (Or.inl (by linarith only [g])) (Or.inl hc)
 
 end MinimalityExtra.MirrorSection

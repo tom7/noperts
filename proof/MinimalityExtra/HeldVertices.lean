@@ -332,7 +332,7 @@ theorem _root_.MinimalityExtra.heldCornerDoesNotMove : HeldCornerDoesNotMove := 
       by_contra hne
       have h1 := hi k
       rw [inner_add_left, inner_add_left, real_inner_smul_left, real_inner_smul_left] at h1
-      nlinarith [hm i, mul_pos hε (sub_pos.2 (hm' i hne))]
+      linarith only [h1, hm i, mul_pos hε (sub_pos.2 (hm' i hne))]
     subst hik
     rwa [inner_add_left, real_inner_smul_left] at hr
   have l : Tendsto (fun ε : ℝ => ⟪m, cr ω (v k) + τ⟫ + ε * ⟪m', cr ω (v k) + τ⟫) (𝓝[>] 0) (𝓝 ⟪m, cr ω (v k) + τ⟫) := by
@@ -419,8 +419,8 @@ theorem spread_lt_inward {p q k : Fin n} {v : Fin n → ℝ³} (hpq : v p ≠ v 
     have e : v k + s • (v p - v k) - v p = (1 - s) • (v k - v p) := by module
     have h0 : 0 < ‖v k - v p‖ ^ 2 := pow_pos (norm_pos_iff.2 (sub_ne_zero.2 hkp)) 2
     rw [e, norm_smul, mul_pow, Real.norm_of_nonneg (by linarith)]
-    have : (1 - s) ^ 2 < 1 := by nlinarith
-    nlinarith
+    have : (1 - s) ^ 2 < 1 := by nlinarith only [hs, hs1]
+    nlinarith only [h0, this]
   have hpq' : Function.update v k (v k + s • (v p - v k)) p ≠ Function.update v k (v k + s • (v p - v k)) q := by
     rwa [Function.update_of_ne hp, Function.update_of_ne hkq.symm]
   have hpos := sum_pos_of_ne hpq'
@@ -469,10 +469,10 @@ theorem spread_lt_outward {p q : Fin n} {v : Fin n → ℝ³} (hs : (interior (c
       (Finset.mem_univ i) (Finset.mem_univ q) hiq
     have h2 : 0 < ‖v i - v p‖ ^ 2 := pow_pos (norm_pos_iff.2 (sub_ne_zero.2 hi)) 2
     rw [hD, ha]; linarith
-  have hc : 1 < (1 + s) ^ 2 := by nlinarith
+  have hc : 1 < (1 + s) ^ 2 := by nlinarith only [h0]
   unfold spread
-  rw [Function.update_of_ne hp, hsum, Function.update_self, hq, ← ha, ← hD, div_lt_div_iff₀ (by linarith) (by nlinarith)]
-  nlinarith [mul_pos (mul_pos ha0 (sub_pos.2 hc)) (sub_pos.2 haD)]
+  rw [Function.update_of_ne hp, hsum, Function.update_self, hq, ← ha, ← hD, div_lt_div_iff₀ (by linarith) (by nlinarith only [hq, haD])]
+  linarith only [mul_pos (mul_pos ha0 (sub_pos.2 hc)) (sub_pos.2 haD)]
 
 /-- At a nopert with the largest ratio, moves that make the ratio larger give Rupert solids. -/
 theorem isRupert_of_larger [NeZero n] {T : (Fin n → ℝ³) → Prop} (hO : IsOpen {v | T v})

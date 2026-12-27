@@ -185,11 +185,11 @@ theorem isRupert_of_six {V : Finset ℝ³} (hu : Orthonormal ℝ u) {n : ℝ³} 
     · obtain ⟨q, hq, hd⟩ := combine hK h0 h1 h11 ht
       have := tilted_near (b := b) hu hd
       rw [← hsdef, e1] at this
-      exact ⟨q, hq, by linarith, by linarith⟩
+      exact ⟨q, hq, by linarith only [hx₀', this], by linarith only [this]⟩
     · obtain ⟨q, hq, hd⟩ := combine hK h0 h1 h10 hb
       have := tilted_near (b := b) hu hd
       rw [← hsdef, e0] at this
-      exact ⟨q, hq, by linarith, by linarith⟩
+      exact ⟨q, hq, by linarith only [hx₁', this], by linarith⟩
     · obtain ⟨q, hq, hd⟩ := combine hK h0 h1 h01 ht
       have := tilted_near (b := b) hu hd
       rw [← hsdef, e1] at this
@@ -207,11 +207,11 @@ theorem exists_slope {h κ : ℝ} (hh : 0 ≤ h) (hκ : κ ≠ 0) : ∃ b : ℝ,
   refine ⟨κ / (h + 1), ?_⟩
   have h2 : √(1 + (κ / (h + 1)) ^ 2) ≤ 1 + (κ / (h + 1)) ^ 2 / 2 := by
     rw [Real.sqrt_le_left (by positivity)]
-    nlinarith [sq_nonneg ((κ / (h + 1)) ^ 2)]
+    linarith only [sq_nonneg ((κ / (h + 1)) ^ 2)]
   have h3 : κ / (h + 1) * κ = (κ / (h + 1)) ^ 2 * (h + 1) := by field_simp
   have h4 : 0 < (κ / (h + 1)) ^ 2 := by positivity
   rw [h3]
-  nlinarith [mul_le_mul_of_nonneg_right h2 hh, mul_nonneg h4.le hh]
+  linarith only [h4, mul_le_mul_of_nonneg_right h2 hh, mul_nonneg h4.le hh]
 
 /-- **A wide upright rectangle in a slab.** -/
 theorem isRupert_of_rectangle {V : Finset ℝ³} (hu : Orthonormal ℝ u) {n : ℝ³} (hn : ‖n‖ = 1) (hn2 : ⟪n, u 2⟫ = 0) {p : ℝ³} {D h x₀ x₁ y₀ y₁ : ℝ}
@@ -235,7 +235,7 @@ theorem isRupert_of_rectangle {V : Finset ℝ³} (hu : Orthonormal ℝ u) {n : �
   have hl0 : 0 < l := by positivity
   have hl1 : l ≤ 1 := (div_le_one (by positivity)).2 (by linarith)
   have hlB : l * B ≤ ρ := by
-    rw [hl, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]; nlinarith
+    rw [hl, div_mul_eq_mul_div, div_le_iff₀ (by positivity)]; nlinarith only [hD, hρ, hρ0]
   have key : ∀ x, x ≤ B → l * x ≤ ρ := fun x hx => (mul_le_mul_of_nonneg_left hx hl0.le).trans hlB
   obtain ⟨b, hb'⟩ := exists_slope hh (mul_ne_zero hl0.ne' (sub_ne_zero.2 hy))
   have a0 := le_abs_self x₀; have a1 := le_abs_self x₁; have a2 := neg_abs_le x₀; have a3 := neg_abs_le x₁
@@ -275,7 +275,7 @@ theorem isRupert_of_near {V W : Finset ℝ³} (hu : Orthonormal ℝ u) {n : ℝ�
   have q1 : 0 ≤ (s - 1) * h := mul_nonneg (by linarith) hh
   have q2 : 0 ≤ r * s := mul_nonneg hr0 (by linarith)
   have hprod : 4 * (r * s) + (s - 1) * h < ((D - w) / 2 - 2 * r) * k := by linarith
-  have hL0 : 0 ≤ L := by linarith
+  have hL0 : 0 ≤ L := by linarith only [hL₀, hL₀', hD]
   have hL : 0 < L := by
     refine lt_of_le_of_ne hL0 fun h => ?_
     rw [hk, ← h, div_zero] at hprod; linarith
@@ -293,13 +293,15 @@ theorem isRupert_of_near {V W : Finset ℝ³} (hu : Orthonormal ℝ u) {n : ℝ�
   have ex : ∀ {q q' : ℝ³}, q ∈ convexHull ℝ (V : Set ℝ³) → q = q' → ∃ y ∈ convexHull ℝ (W : Set ℝ³), dist y q' ≤ r :=
     fun hq e => e ▸ near_hull hVW hq
   refine isRupert_of_six hu hn hn2 (p := p) (D := D) (h := h) (c := ⟪n, xm⟫) (w := w) (x₀ := x₀) (x₁ := x₁) (y₀ := y₀) (y₁ := y₁) (b := b) (l := ρ / L) (ρ := ρ)
-    (r := r) hl0 ((div_le_one hL).2 (by linarith)) (key _ hL₀) (key _ hL₁) (key _ hL₀') (key _ hL₁') (fun x hx => ?_) (fun x hx => ?_)
-    (ex h00 (by module)) (ex h10 (by module)) (ex h01 (by module)) (ex h11 rfl) (ex hb (by module)) (ex ht rfl) (by linarith) (by rw [e, ← hsdef]; linarith)
+    (r := r) hl0 ((div_le_one hL).2 (by linarith only [hL₀, hL₀', hw0, hr0, h2])) (key _ hL₀) (key _ hL₁) (key _ hL₀') (key _ hL₁')
+      (fun x hx => ?_) (fun x hx => ?_)
+    (ex h00 (by module)) (ex h10 (by module)) (ex h01 (by module)) (ex h11 rfl) (ex hb (by module)) (ex ht rfl) (by linarith only [h2])
+      (by rw [e, ← hsdef]; linarith only [h1])
   · obtain ⟨y, hy, hd⟩ := hWV x hx
     have h1 := inner_near (hu.1 2) hd
     have h2 := hz y hy
     rw [inner_sub_right] at h2 ⊢
-    constructor <;> linarith
+    constructor <;> linarith only [h1, h2]
   · obtain ⟨y, hy, hd⟩ := hWV x hx
     have h1 := inner_near hn hd
     have h2 := hmin y hy

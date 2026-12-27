@@ -172,9 +172,9 @@ theorem planar_of_face (x : Fin 7 → ℝ³) (n : ℝ³) (h : ℝ) (hn : n ≠ 0
   refine ⟨uv n, h, ?_, ?_⟩
   · simp only [vdot, uv]
     by_contra hc
-    have h0 : n 0 = 0 := by nlinarith [sq_nonneg (n 0), sq_nonneg (n 1), sq_nonneg (n 2)]
-    have h1 : n 1 = 0 := by nlinarith [sq_nonneg (n 0), sq_nonneg (n 1), sq_nonneg (n 2)]
-    have h2 : n 2 = 0 := by nlinarith [sq_nonneg (n 0), sq_nonneg (n 1), sq_nonneg (n 2)]
+    have h0 : n 0 = 0 := by nlinarith only [hc]
+    have h1 : n 1 = 0 := by nlinarith only [hc]
+    have h2 : n 2 = 0 := by nlinarith only [hc]
     apply hn
     ext j; fin_cases j <;> simp [h0, h1, h2]
   · intro i hi

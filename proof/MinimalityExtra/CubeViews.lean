@@ -177,7 +177,7 @@ theorem alt (C : Cube V v a b c) (hi : i ≠ i') (hj : j ≠ j') (k : Fin 2) {u 
     have b1 : 0 < (s - q) * Y := lt_of_lt_of_le (mul_pos (by linarith) Xp) a2
     have Yp : 0 < Y := lt_of_le_of_ne Y0 (by rintro rfl; simp at b1)
     have := mul_le_mul a1 a2 (mul_pos (by linarith) Xp).le (le_trans (mul_pos (by linarith) Yp).le a1)
-    nlinarith [mul_pos (mul_pos Xp Yp) (sub_pos.2 cv)]
+    linarith only [this, mul_pos (mul_pos Xp Yp) (sub_pos.2 cv)]
   have YZ : Y = 0 := by
     by_contra hne
     have := mul_pos (neg_pos.2 hs) (lt_of_le_of_ne Y0 (Ne.symm hne))
@@ -223,7 +223,7 @@ theorem two_pos (C : Cube V v a b c) (hi : i ≠ i') (hj : j ≠ j') (hk : k ≠
     first
     | linarith
     | exact Vl (by linarith) (by linarith)
-    | exact Qa (by linarith) (by linarith) (by linarith)
+    | exact Qa (by linarith only [g, x4]) (by linarith) (by linarith only [x1])
     | exact Qb (by linarith) (by linarith) (by linarith)
 
 theorem two (C : Cube V v a b c) (hi : i ≠ i') (hj : j ≠ j') (hk : k ≠ k') {u : ℝ³}

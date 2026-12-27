@@ -68,7 +68,7 @@ theorem h21b_lp_sign {μ μ' a b a' b' : ℝ} (h1 : h21b_LP a b) (h2 : h21b_LP a
   have hn' : μ' < 0 := lt_of_le_of_ne (not_lt.1 hn) hμ'
   unfold h21b_LP at h1 h2
   rcases h1 with h1 | ⟨h1, h1'⟩ <;> rcases h2 with h2 | ⟨h2, h2'⟩
-  · nlinarith [mul_pos hμ h1, mul_neg_of_neg_of_pos hn' h2]
+  · linarith only [e0, mul_pos hμ h1, mul_neg_of_neg_of_pos hn' h2]
   · subst h2; nlinarith [mul_pos hμ h1]
   · subst h1; nlinarith [mul_neg_of_neg_of_pos hn' h2]
   · subst h1; subst h2; nlinarith [mul_pos hμ h1', mul_neg_of_neg_of_pos hn' h2']

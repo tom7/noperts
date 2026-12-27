@@ -149,7 +149,7 @@ theorem exists_chainOKc (S : Finset (ℝ × ℝ)) (z0 : ℝ) (h0 : (0, z0) ∈ S
       have e2 : s * ((ca (l + 1) - ca l) * (z - cz l) - (cz (l + 1) - cz l) * (a - ca l)) =
           s * ((ca (l + 1) - ca l) * (q'.2 - cz l) - (cz (l + 1) - cz l) * (q'.1 - ca l)) +
           (ca (l + 1) - ca l) * (s * z - s * q'.2) := by rw [e]; ring
-      rw [e2]; nlinarith [mul_pos hd (sub_pos.mpr hlt)]
+      rw [e2]; linarith only [hq'le, mul_pos hd (sub_pos.mpr hlt)]
 
 theorem ChainOKc.far_pos {Q : ℝ → ℝ → Prop} {z0 s : ℝ} {m : ℕ} {ca cz : ℕ → ℝ}
     (h : ChainOKc Q z0 s m ca cz) : 0 < ca m := by
@@ -213,7 +213,7 @@ theorem vertex_core_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ 
     by_cases h : a = ca m ∧ z = cz m
     · right; rw [h.1, h.2]
     rcases C1.far a z hq h with hlt | ⟨ea, hc⟩
-    · left; exact far_tiltOK (by nlinarith)
+    · left; exact far_tiltOK (by nlinarith only [hB0, hlt])
     · left; subst ea
       have hz : z ≠ cz m := fun e => by rw [e] at hc; simp at hc
       exact tiltOK_farComp1 hc (hr1 z hq hz)
@@ -224,7 +224,7 @@ theorem vertex_core_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ 
     by_cases h : b = cb n ∧ z = dz n
     · right; rw [h.1, h.2]
     rcases C2.far b z hq h with hlt | ⟨eb, hc⟩
-    · left; exact far_tiltOK (by nlinarith)
+    · left; exact far_tiltOK (by nlinarith only [hA0, hlt])
     · left; subst eb
       have hz : z ≠ dz n := fun e => by rw [e] at hc; simp at hc
       exact tiltOK_farComp2 (by linarith) (hr2 z hq hz)
@@ -401,7 +401,7 @@ theorem edge_core_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ �
     by_cases h : a = ca m ∧ z = cz m
     · right; rw [h.1, h.2]
     rcases C1.far a z hq h with hlt | ⟨ea, hc⟩
-    · left; exact far_tiltOK (by nlinarith)
+    · left; exact far_tiltOK (by nlinarith only [hB0, hlt])
     · left; subst ea
       have hz : z ≠ cz m := fun e => by rw [e] at hc; simp at hc
       exact tiltOK_farComp1 hc (hr1 z hq hz)
@@ -412,7 +412,7 @@ theorem edge_core_par (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ �
     by_cases h : b = cb n ∧ z = dz n
     · right; rw [h.1, h.2]
     rcases C2.far b z hq h with hlt | ⟨eb, hc⟩
-    · left; exact far_tiltOK (by nlinarith)
+    · left; exact far_tiltOK (by nlinarith only [hA0, hlt])
     · left; subst eb
       have hz : z ≠ dz n := fun e => by rw [e] at hc; simp at hc
       exact tiltOK_farComp2 (by linarith) (hr2 z hq hz)

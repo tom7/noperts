@@ -48,12 +48,12 @@ theorem slope_le {a a' s s' f' r H E : ℝ} (ha' : 0 ≤ a') (hH : 0 < H) (hE : 
   rw [← hf2] at e
   generalize |f'| = f at *
   have ha : 0 ≤ a := by linarith
-  have hs : s ≤ 0 := by nlinarith [mul_nonneg hE ha]
+  have hs : s ≤ 0 := by nlinarith only [hH, h3, mul_nonneg hE ha]
   have hsum : 0 ≤ a + a' := by linarith
   rcases le_or_gt s' 0 with h0 | h0
   · rw [abs_of_nonpos h0] at small
-    have q1 : r * (s' ^ 2 - s ^ 2) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hr (by nlinarith)
-    have q2 : f * (a + a') ≤ 3 * f * f := by nlinarith
+    have q1 : r * (s' ^ 2 - s ^ 2) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hr (by nlinarith only [hlt, h0])
+    have q2 : f * (a + a') ≤ 3 * f * f := by nlinarith only [ha', e, h1, hf, q1]
     have q3 : 3 * f < a + a' := by
       have : 0 ≤ r * -s' := mul_nonneg hr (by linarith)
       have h4 : 2 * H * (3 * f) < 2 * H * (a + a') := by linarith
@@ -61,20 +61,21 @@ theorem slope_le {a a' s s' f' r H E : ℝ} (ha' : 0 ≤ a') (hH : 0 < H) (hE : 
     rcases hf.eq_or_lt with h5 | h5
     · subst h5
       have q4 : 0 ≤ (a - a') * (a + a') := mul_nonneg (by linarith) hsum
-      have q5 : 0 < r * (s ^ 2 - s' ^ 2) := mul_pos hr0 (by nlinarith)
-      nlinarith
-    · nlinarith
+      have q5 : 0 < r * (s ^ 2 - s' ^ 2) := mul_pos hr0 (by nlinarith only [hlt, h0])
+      linarith only [e, q4, q5]
+    · nlinarith only [q2, q3, h5]
   · rw [abs_of_pos h0] at small
     have q0 : 0 ≤ E * a' := mul_nonneg hE ha'
     have q1 : 2 * H * s' ≤ a - a' := by linarith
-    have q2 : r * (s' ^ 2 - s ^ 2) ≤ r * s' ^ 2 := by nlinarith [mul_nonneg hr (sq_nonneg s)]
-    have pa : 0 < a - a' := by nlinarith
+    have q2 : r * (s' ^ 2 - s ^ 2) ≤ r * s' ^ 2 := by linarith only [mul_nonneg hr (sq_nonneg s)]
+    have pa : 0 < a - a' := by nlinarith only [hH, h2, h0, q0]
     -- `2 H (a - a') (a + a') ≤ (a - a') (r s' + 6 H f)`
     have q3 : 2 * H * s' * (r * s') ≤ (a - a') * (r * s') := mul_le_mul_of_nonneg_right q1 (mul_nonneg hr h0.le)
     have q4 : f * (6 * H * f) ≤ (a - a') * (6 * H * f) := mul_le_mul_of_nonneg_right (by linarith) (by positivity)
-    have q5 : 2 * H * ((a - a') * (a + a')) ≤ 2 * H * (r * s' ^ 2 + 3 * f ^ 2) := mul_le_mul_of_nonneg_left (by nlinarith) (by linarith)
+    have q5 : 2 * H * ((a - a') * (a + a')) ≤ 2 * H * (r * s' ^ 2 + 3 * f ^ 2) := mul_le_mul_of_nonneg_left (by linarith only [e, q2])
+      (by linarith)
     have q6 : (a - a') * (r * s' + 2 * H * (3 * f)) < (a - a') * (2 * H * (a + a')) := mul_lt_mul_of_pos_left small pa
-    nlinarith
+    linarith only [q3, q4, q5, q6]
 
 /-! ## The length of a direction from its products with the edges -/
 
@@ -138,7 +139,7 @@ theorem middle_inward {x z g : ℝ} {p : Fin 3 → ℝ³} (hp : Sym g p) (hg : g
       have hc : (i = 0 ∨ i = 4 ∨ i = 6) ∨ i = 1 ∨ i = 2 ∨ i = 3 := by
         clear hi hlt h5; revert i; decide
       rcases hc with hc | rfl | rfl | rfl
-      · linarith [htop i hc]
+      · linarith only [hw, h5, htop i hc]
       · exact absurd h5 (not_le.2 hw)
       · exact absurd h5 (not_le.2 (h10.trans hw))
       · exact absurd h5 (not_le.2 (by change ⟪m, sh Ro (p 2)⟫ < _; rwa [← h02]))
@@ -165,8 +166,8 @@ theorem middle_inward {x z g : ℝ} {p : Fin 3 → ℝ³} (hp : Sym g p) (hg : g
     have u0 : _ < _ := up 1
     have u2 : _ < _ := up 3
     have u5 := up 5
-    have eo := norm_sq_of_levels hp (by linarith) hRo m
-    have ei := norm_sq_of_levels hp (by linarith) hRi m
+    have eo := norm_sq_of_levels hp (by linarith only [hg]) hRo m
+    have ei := norm_sq_of_levels hp (by linarith only [hg]) hRi m
     rw [sh_sub, inner_add_right, inner_sub_right, lev, lev]
     rw [lev] at u5 hw
     change ⟪m, o⟫ + ⟪m, sh Ri (p 0)⟫ < _ at u0
@@ -179,17 +180,17 @@ theorem middle_inward {x z g : ℝ} {p : Fin 3 → ℝ³} (hp : Sym g p) (hg : g
     generalize ⟪m, sh Ri (p 2)⟫ = b2 at *
     generalize ⟪m, o⟫ = c at *
     subst h02
-    have hH : 0 < (2 * x + z - 1) / 3 := by linarith
-    have hE : 0 ≤ (2 * x - 2 * z - 1) / 6 := by linarith
+    have hH : 0 < (2 * x + z - 1) / 3 := by linarith only [hz, hxz]
+    have hE : 0 ≤ (2 * x - 2 * z - 1) / 6 := by linarith only [hxz]
     have hs : b0 + b1 + b2 ≤ a0 + a1 + a0 := by
       refine slope_le (a := a0 + a0 - 2 * a1) (a' := b0 + b2 - 2 * b1) (f' := b0 - b2) (r := 2 * (1 - g) / (1 + 2 * g))
-        (H := (2 * x + z - 1) / 3) (E := (2 * x - 2 * z - 1) / 6) ha' hH hE ?_ (div_pos (by linarith) hg') ?_ (by linarith) (by linarith) ?_
+        (H := (2 * x + z - 1) / 3) (E := (2 * x - 2 * z - 1) / 6) ha' hH hE ?_ (div_pos (by linarith only [hg]) hg') ?_ (by linarith only [dn, u5]) (by linarith only [hw]) ?_
       · refine mul_left_cancel₀ hg'.ne' ?_
         have e1 : ∀ X Y : ℝ, (1 + 2 * g) * (2 * (1 - g) / (1 + 2 * g) * X + 3 * Y) = 2 * (1 - g) * X + 3 * (1 + 2 * g) * Y := by
           intro X Y; field_simp
         rw [e1]
         linear_combination ei - eo
-      · rcases abs_cases (b0 - b2) with ⟨h, -⟩ | ⟨h, -⟩ <;> rw [h] <;> linarith
+      · rcases abs_cases (b0 - b2) with ⟨h, -⟩ | ⟨h, -⟩ <;> rw [h] <;> linarith only [u0, dn, u2]
       · refine lt_of_mul_lt_mul_left ?_ hg'.le
         have e1 : (1 + 2 * g) * (2 * (1 - g) / (1 + 2 * g) * |b0 + b1 + b2| + 2 * ((2 * x + z - 1) / 3) * (3 * |b0 - b2|)) =
             2 * (1 - g) * |b0 + b1 + b2| + 2 * ((2 * x + z - 1) / 3) * (3 * ((1 + 2 * g) * |b0 - b2|)) := by field_simp
@@ -198,8 +199,8 @@ theorem middle_inward {x z g : ℝ} {p : Fin 3 → ℝ³} (hp : Sym g p) (hg : g
         ring
     have k1 : (2 * x + z - 1) / 3 * (b0 + b1 + b2) ≤ (2 * x + z - 1) / 3 * (a0 + a1 + a0) := mul_le_mul_of_nonneg_left hs hH.le
     have k2 : (2 * x - 2 * z - 1) / 6 * (b0 + b2 - 2 * b1) ≤ (2 * x - 2 * z - 1) / 6 * (a0 + a0 - 2 * a1) :=
-      mul_le_mul_of_nonneg_left (by linarith) hE
-    linarith
+      mul_le_mul_of_nonneg_left (by linarith only [u0, dn, u2]) hE
+    linarith only [u0, u2, k1, k2]
 
 /-- The direction from `p k` to the opposite side, times 6: `∑ p j - 3 p k`. It is orthogonal to the axis. -/
 noncomputable def sideNormal (q : Fin 3 → ℝ³) (k : Fin 3) : ℝ³ := ∑ j, q j - (3 : ℝ) • q k

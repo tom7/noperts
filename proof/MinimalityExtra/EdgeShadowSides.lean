@@ -50,7 +50,7 @@ theorem det3_cross_ratio {u : ℝ³} (v z N M : ℝ³) (hu : ⟪M, u⟫ = 0) (h 
     ((v 1 * z 2 - v 2 * z 1) * N 0 + (v 2 * z 0 - v 0 * z 2) * N 1 + (v 0 * z 1 - v 1 * z 0) * N 2) * hu
 
 theorem mul_pos_trans {a b c : ℝ} (h1 : 0 < a * b) (h2 : 0 < b * c) : 0 < a * c := by
-  have h : 0 < (a * c) * (b * b) := by nlinarith [mul_pos h1 h2]
+  have h : 0 < (a * c) * (b * b) := by linarith only [mul_pos h1 h2]
   exact pos_of_mul_pos_left h (mul_self_nonneg b)
 
 section Cycles
@@ -273,7 +273,7 @@ theorem hasInwardMotion_of_prism {V : Finset ℝ³} {φ₀ φ₁ φ₂ : ℝ³ �
     refine ⟨r, s, t, h, ?_, ?_, ?_, fun e => ?_⟩
     · by_contra hc; linarith [mul_pos_of_neg_of_neg (not_le.1 hc) h₁.2.1]
     · by_contra hc; linarith [mul_pos_of_neg_of_neg (not_le.1 hc) h₂.2.1]
-    · by_contra hc; nlinarith [mul_pos_of_neg_of_neg (show 1 - (r + s) < 0 by linarith) h₀.2.1]
+    · by_contra hc; linarith only [e0, v0, mul_pos_of_neg_of_neg (show 1 - (r + s) < 0 by linarith only [hc]) h₀.2.1]
     · have h3 := hs v hv (by rw [e] at e0; linarith)
       have h4 : det3 (x₁ - x₀) (x₂ - x₀) (v - x₀) = t * det3 (x₁ - x₀) (x₂ - x₀) d := by
         rw [h]
@@ -358,7 +358,7 @@ theorem hasInwardMotion_of_prismSide {V : Finset ℝ³} {φ₀ φ₁ φ₂ χ : 
       rw [h3, h0, mul_zero]
   have hk' : -χ.linear d ≠ 0 := neg_ne_zero.2 hk
   rcases dir (-χ.linear d • d) (smul_ne_zero hk' hd) (lin _ _ d₀) (lin _ _ d₁) (lin _ _ d₂)
-    (by rw [map_smul, smul_eq_mul]; nlinarith [mul_self_nonneg (χ.linear d)])
+    (by rw [map_smul, smul_eq_mul]; linarith only [mul_self_nonneg (χ.linear d)])
     (by rw [map_smul, smul_eq_mul]; exact mul_ne_zero hk' hk) with h | ⟨h, h'⟩
   · exact Or.inl h
   · simp only [real_inner_smul_right] at h h'
@@ -517,7 +517,7 @@ theorem _root_.MinimalityExtra.threeFacesWithSidesIsLocallyRupert : MinimalityEx
     have scale : ∀ s t x : ℝ, 0 < s * t → 0 ≤ s * x → 0 ≤ t * x := fun s t x h1 h2 => by
       by_contra h
       have := mul_nonneg h1.le (mul_nonneg h2 (mul_self_nonneg s))
-      nlinarith [mul_pos_of_neg_of_neg (not_le.1 h) (neg_lt_zero.2 h1), mul_self_pos.2 (left_ne_zero_of_mul h1.ne')]
+      nlinarith only [h1, h2, h, mul_self_pos.2 (left_ne_zero_of_mul h1.ne')]
     have S1 : ∀ σ : ℝ, 0 < turn c N (a i) k * σ → HasSide V (fun i => φ (a i)) σ := fun σ h =>
       hasSide_of_side (i := i) (right_ne_zero_of_mul h.ne') (hN (a i)) ⟨hp, lt hp p0, p5, p6⟩ ⟨fi.1, lt fi.1 p2, p1, fi.2⟩
         ⟨fi'.1, lt fi'.1 p4, fi'.2, p3⟩ fun v hv h0 => scale _ _ _ h (ti v hv h0)

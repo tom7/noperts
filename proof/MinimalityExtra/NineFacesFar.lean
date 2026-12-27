@@ -98,7 +98,7 @@ theorem hull_moved : ∀ᶠ n in 𝓝 nineFaceNormals,
     have h2 := abs_le.mp (h 2)
     refine le_of_sq_le_sq ?_ (by norm_num)
     rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-    nlinarith [h0.1, h0.2, h1.1, h1.2, h2.1, h2.2]
+    nlinarith only [h0.1, h0.2, h1.1, h1.2, h2.1, h2.2]
   · simp only [NineFaces.nrm_eq, tdet_toR, inner_tpt_toR]
     exact_mod_cast simple₁ i
   · simp only [NineFaces.nrm_eq, tdet_toR, inner_tpt_toR]

@@ -148,11 +148,11 @@ theorem order {D x₂ y₂ x₃ y₃ x₄ y₄ α β γ δ : ℝ} (p₃ : 0 < x�
   push Not at hn
   have y32 : y₃ < y₂ := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg (sub_nonneg.2 h) (sub_pos.2 q₃).le, mul_nonneg r₃.le (sub_nonneg.2 hn)]
+    linarith only [h2, mul_nonneg (sub_nonneg.2 h) (sub_pos.2 q₃).le, mul_nonneg r₃.le (sub_nonneg.2 hn)]
   have q0 : 0 < x₃ - x₂ := by
     refine lt_of_le_of_ne (sub_nonneg.2 hn) fun h => ?_
     rw [← h] at hA
-    nlinarith [mul_pos hβ (sub_pos.2 y32)]
+    linarith only [hA, mul_pos hβ (sub_pos.2 y32)]
   have k1 : (y₂ - y₃) * (x₄ - x₃) + (x₃ - x₂) * (y₄ - y₃) < 0 := by
     have : β * ((y₂ - y₃) * (x₄ - x₃) + (x₃ - x₂) * (y₄ - y₃)) < 0 := by
       have e : β * ((y₂ - y₃) * (x₄ - x₃) + (x₃ - x₂) * (y₄ - y₃)) = (x₃ - x₂) * (α * (x₄ - x₃) + β * (y₄ - y₃)) := by
@@ -164,7 +164,7 @@ theorem order {D x₂ y₂ x₃ y₃ x₄ y₄ α β γ δ : ℝ} (p₃ : 0 < x�
     by_contra h; push Not at h
     have : y₃ < y₄ := by
       by_contra h'; push Not at h'
-      nlinarith [mul_nonneg r₃.le (sub_nonneg.2 h), mul_nonneg (sub_nonneg.2 h') p₃.le]
+      linarith only [h1, mul_nonneg r₃.le (sub_nonneg.2 h), mul_nonneg (sub_nonneg.2 h') p₃.le]
     linarith [mul_nonneg (sub_pos.2 y32).le (sub_nonneg.2 h), mul_pos q0 (sub_pos.2 this)]
   have e : δ * ((y₂ - y₃) * (x₄ - x₃) + (x₃ - x₂) * (y₄ - y₃)) = (x₄ - x₃) * (γ * (x₂ - x₃) + δ * (y₂ - y₃)) := by
     linear_combination (x₃ - x₂) * hB
@@ -278,9 +278,9 @@ theorem feet {x : Fin 7 → ℝ³} {u : ℝ³} {r : Fin 5 → Fin 7} (hr : Funct
   obtain ⟨u4, -⟩ := hi p4 q4 y4 (by linarith)
   have hβ : 0 < β := up l2 x2 y2 s20 s21
   have hδ : 0 < δ := up l3 u3 y3 s30 s31
-  have r1 : p3 < p2 := order (α := α) (γ := γ) l3 u3 y3 l3' u3' hβ hδ (by linarith) (by linarith) (by linarith) (by linarith)
+  have r1 : p3 < p2 := order (α := α) (γ := γ) l3 u3 y3 l3' u3' hβ hδ (by linarith) (by linarith) (by linarith only [s3]) (by linarith)
   have r2 : D - p3 < D - p4 := order (D := D) (x₂ := D - p4) (y₂ := q4) (x₃ := D - p3) (y₃ := q3) (x₄ := D - p2) (y₄ := q2) (α := -γ) (β := δ) (γ := -α) (δ := β)
-    (by linarith) (by linarith) y3 u3' (by linarith) hδ hβ (by linarith) (by linarith) (by linarith) (by linarith)
+    (by linarith) (by linarith) y3 u3' (by linarith) hδ hβ (by linarith only [s3]) (by linarith) (by linarith only [s2]) (by linarith)
   intro i i0
   rw [sub]
   fin_cases i
@@ -455,7 +455,7 @@ theorem wideHidden (h : Solid x) (hL : ¬ IsLocallyRupert (univ.image x)) {m l n
       rw [e1, iw]
       have cm : ⟪c, m⟫ ≠ 0 := fun h0 => by rw [iw, h0, zero_mul] at w0; exact lt_irrefl _ w0
       have := mul_pos (mul_self_pos.2 cm) (mul_pos (mul_pos dd uu) (neg_pos.2 (off hl 0 1)))
-      nlinarith
+      nlinarith only [e, this]
     rw [mul_one] at e2
     exact (pos_iff_pos_of_mul_pos e2).2 (neg_pos.2 w0)
   have cap : 0 < ⟪w, x 4 - x 1⟫ ∨ 0 ≤ ⟪l, u⟫ ∧ 0 < ⟪n, u⟫ ∧ 0 < ⟪n', u⟫ := by

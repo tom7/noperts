@@ -179,7 +179,7 @@ theorem deg3_real {A₁ B₁ G₁ A₂ B₂ G₂ A₃ B₃ G₃ a₁ b₁ c₁ a
     intro h0
     rw [h0, mul_zero] at hdet
     have := mul_pos (mul_pos p1 p2) p3
-    linarith
+    linarith only [hdet, this]
   obtain ⟨P, hP⟩ : ∃ P, P = s₁ * s₂ * s₃ * p + l₁ * s₂ * s₃ * A₁ + l₂ * s₁ * s₃ * A₂ + l₃ * s₁ * s₂ * A₃ :=
     ⟨_, rfl⟩
   obtain ⟨P', hP'⟩ : ∃ P, P = s₁ * s₂ * s₃ * q + l₁ * s₂ * s₃ * B₁ + l₂ * s₁ * s₃ * B₂ + l₃ * s₁ * s₂ * B₃ :=
@@ -213,8 +213,8 @@ theorem deg3_real {A₁ B₁ G₁ A₂ B₂ G₂ A₃ B₃ G₃ a₁ b₁ c₁ a
   have m1 := mul_nonneg n1 q1.le
   have m2 := mul_nonneg n2 q2.le
   have m3 := mul_nonneg n3 q3.le
-  exact ⟨(mul_eq_zero.1 (by linarith : l₁ * _ = 0)).resolve_right q1.ne',
-    (mul_eq_zero.1 (by linarith : l₂ * _ = 0)).resolve_right q2.ne'⟩
+  exact ⟨(mul_eq_zero.1 (by linarith only [sum, m1, m2, m3] : l₁ * _ = 0)).resolve_right q1.ne',
+    (mul_eq_zero.1 (by linarith only [sum, m1, m2, m3] : l₂ * _ = 0)).resolve_right q2.ne'⟩
 
 /-- Let `c` be a vertex of degree 3 with neighbors `i`, `j`, `k`. A plane perpendicular to `E` that touches the
 solid at `c`, and does not contain both `i` and `j`, contains no other vertex. -/
@@ -294,7 +294,7 @@ theorem View.side01 (D : Data t f h C T) {g₁ g₂ : Dir} (V : View t f h Q C T
 
 theorem View.ordh (D : Data t f h C T) {g₁ g₂ : Dir} (V : View t f h Q C T ⟨0, 0, 1⟩ g₁ g₂ S e d) {i j : Fin 7}
     (hij : h i < h j) : d i < d j :=
-  V.dpos _ _ (Or.inl (by simp only [dep]; nlinarith [mul_pos D.hT (sub_pos.2 hij)]))
+  V.dpos _ _ (Or.inl (by simp only [dep]; linarith only [mul_pos D.hT (sub_pos.2 hij)]))
 
 theorem View.ordf {g₂ : Dir} (V : View t f h Q C T ⟨0, 0, 1⟩ ⟨0, σ, 0⟩ g₂ S e d) {i j : Fin 7}
     (hij : h i = h j) (hf : 0 < σ * (f j - f i)) : d i < d j :=
@@ -461,8 +461,8 @@ theorem corner1 (D : Data t f h C T) (hV : Views Q t f h C T) (h2 : 0 < h 2) (h4
   have fz' : 0 < f z' := by rcases hz' with rfl | rfl | rfl <;> exact D.fpos _ (by decide) (by decide)
   have n := fun v => (w v).1
   have n' := fun v => (w' v).1
-  have p0 : 0 < J t f 1 z 0 := by rw [J1 D, D.f0, D.t0]; nlinarith [mul_pos fz D.hT]
-  have p0' : 0 < J t f 1 z' 0 := by rw [J1 D, D.f0, D.t0]; nlinarith [mul_pos fz' D.hT]
+  have p0 : 0 < J t f 1 z 0 := by rw [J1 D, D.f0, D.t0]; linarith only [mul_pos fz D.hT]
+  have p0' : 0 < J t f 1 z' 0 := by rw [J1 D, D.f0, D.t0]; linarith only [mul_pos fz' D.hT]
   have e0 : J t f 1 z z' = 0 := by
     have := n' z
     have := n z'
@@ -477,12 +477,12 @@ theorem corner1 (D : Data t f h C T) (hV : Views Q t f h C T) (h2 : 0 < h 2) (h4
     simp only [K₂, D.t1, D.h1, sub_zero] at k2
     have pp : 0 < h z * f z' - f z * h z' := by
       rcases a.lt_or_eq with a | a
-      · nlinarith [mul_pos a fz', mul_nonneg fz.le (neg_nonneg.2 b)]
-      · rw [← a] at c ⊢; nlinarith [mul_pos fz (by linarith : 0 < -h z')]
+      · linarith only [mul_pos a fz', mul_nonneg fz.le (neg_nonneg.2 b)]
+      · rw [← a] at c ⊢; linarith only [mul_pos fz (by linarith : 0 < -h z')]
     have q1 : (t z - T) * (h z * f z' - f z * h z') = f z * (h z * (t z' - T) - (t z - T) * h z') := by
       linear_combination h z * e0
     have q2 : 0 ≤ t z - T := nonneg_of_mul_nonneg_left (q1 ▸ mul_nonneg fz.le k2) pp
-    have q3 : 0 ≤ f z * (t z' - T) := by nlinarith [mul_nonneg q2 fz'.le]
+    have q3 : 0 ≤ f z * (t z' - T) := by linarith only [e0, mul_nonneg q2 fz'.le]
     exact ⟨by linarith, by linarith [nonneg_of_mul_nonneg_right q3 fz]⟩
   rcases hz with rfl | rfl | rfl
   · rcases hz' with rfl | rfl | rfl
@@ -496,14 +496,14 @@ theorem corner1 (D : Data t f h C T) (hV : Views Q t f h C T) (h2 : 0 < h 2) (h4
         have q' := (mul_eq_zero.1 q).resolve_left D.f5.ne'
         refine Or.inr (Or.inr (Or.inr ⟨q', n, a, ?_⟩))
         rw [J1 D] at q'
-        have : 0 ≤ f 2 * (t 3 - T) := by nlinarith [mul_nonneg (sub_nonneg.2 a) (D.fpos 3 (by decide) (by decide)).le]
+        have : 0 ≤ f 2 * (t 3 - T) := by linarith only [q', mul_nonneg (sub_nonneg.2 a) (D.fpos 3 (by decide) (by decide)).le]
         linarith [nonneg_of_mul_nonneg_right this fz]
       · refine Or.inr (Or.inl ⟨b, ?_⟩)
         rintro v (rfl | rfl)
         · exact lt_of_le_of_ne (n' 3) (Ne.symm h7)
         · refine lt_of_le_of_ne (n' 6) fun h8 => ?_
           exact absurd (self 5) (D.deg6 (by simp) h8.symm n' (Or.inl p0')).ne'
-  · exact absurd e0 (D.deg4 (by tauto) (self 4) n (Or.inl p0)).ne'
+  · exact absurd e0 (D.deg4 (by clear * - hz' slope; tauto) (self 4) n (Or.inl p0)).ne'
   · rcases hz' with rfl | rfl | rfl
     · obtain ⟨a, b⟩ := slope D.h5.ge h3.le (by rw [D.h5]; linarith)
       by_cases h7 : J t f 1 5 2 = 0
@@ -514,7 +514,7 @@ theorem corner1 (D : Data t f h C T) (hV : Views Q t f h C T) (h2 : 0 < h 2) (h4
         refine Or.inr (Or.inr (Or.inr ⟨q', fun v => ?_, ?_, b⟩))
         · exact nonneg_of_mul_nonneg_right (by rw [q]; exact mul_nonneg f2.le (n v)) D.f5
         · rw [J1 D] at h7
-          have : 0 ≤ f 5 * (t 2 - T) := by nlinarith [mul_nonneg (sub_nonneg.2 a) f2.le]
+          have : 0 ≤ f 5 * (t 2 - T) := by linarith only [h7, mul_nonneg (sub_nonneg.2 a) f2.le]
           linarith [nonneg_of_mul_nonneg_right this D.f5]
       · refine Or.inr (Or.inr (Or.inl ⟨a, ?_⟩))
         rintro v (rfl | rfl)
@@ -551,8 +551,8 @@ theorem not23 (D : Data t f h C T) (h2 : 0 < h 2) (h3 : h 3 < 0) (h23 : J t f 2 
   have hA : A < 0 := by
     by_contra hA
     push Not at hA
-    nlinarith [mul_nonneg hA D.hT.le]
-  have pp : 0 < h 2 * f 3 - h 3 * f 2 := by nlinarith [mul_pos h2 f3, mul_pos (neg_pos.2 h3) f2]
+    linarith only [k1, mul_nonneg hA D.hT.le]
+  have pp : 0 < h 2 * f 3 - h 3 * f 2 := by linarith only [mul_pos h2 f3, mul_pos (neg_pos.2 h3) f2]
   have a1 : (A * t 2 + B * f 2) * (h 2 * f 3 - h 3 * f 2) < 0 := by
     have : (A * t 2 + B * f 2) * (h 2 * f 3 - h 3 * f 2) =
         f 2 * (h 2 * (A * t 3 + B * f 3 + G * h 3)) := by
@@ -585,8 +585,8 @@ theorem corner0 (D : Data t f h C T) (hV : Views Q t f h C T) (h2 : 0 < h 2) (h4
   have fz' : 0 < f z' := by rcases hz' with rfl | rfl | rfl <;> exact D.fpos _ (by decide) (by decide)
   have n := fun v => (w v).1
   have n' := fun v => (w' v).1
-  have p1 : 0 < J t f z 0 1 := by rw [J0 D, D.f1, D.t1]; nlinarith [mul_pos fz D.hT]
-  have p1' : 0 < J t f z' 0 1 := by rw [J0 D, D.f1, D.t1]; nlinarith [mul_pos fz' D.hT]
+  have p1 : 0 < J t f z 0 1 := by rw [J0 D, D.f1, D.t1]; linarith only [mul_pos fz D.hT]
+  have p1' : 0 < J t f z' 0 1 := by rw [J0 D, D.f1, D.t1]; linarith only [mul_pos fz' D.hT]
   have e0 : J t f z 0 z' = 0 := by
     have := n' z
     have := n z'
@@ -601,12 +601,12 @@ theorem corner0 (D : Data t f h C T) (hV : Views Q t f h C T) (h2 : 0 < h 2) (h4
     simp only [K₂, D.t0, D.h0] at k2
     have pp : 0 < h z * f z' - f z * h z' := by
       rcases a.lt_or_eq with a | a
-      · nlinarith [mul_pos a fz', mul_nonneg fz.le (neg_nonneg.2 b)]
-      · rw [← a] at c ⊢; nlinarith [mul_pos fz (by linarith : 0 < -h z')]
+      · linarith only [mul_pos a fz', mul_nonneg fz.le (neg_nonneg.2 b)]
+      · rw [← a] at c ⊢; linarith only [mul_pos fz (by linarith : 0 < -h z')]
     have q1 : (-t z) * (h z * f z' - f z * h z') = f z * (t z * h z' - h z * t z') := by
       linear_combination h z * e0
     have q2 : 0 ≤ -t z := nonneg_of_mul_nonneg_left (q1 ▸ mul_nonneg fz.le (by linarith)) pp
-    have q3 : 0 ≤ f z * (-t z') := by nlinarith [mul_nonneg q2 fz'.le]
+    have q3 : 0 ≤ f z * (-t z') := by linarith only [e0, mul_nonneg q2 fz'.le]
     exact ⟨by linarith, by linarith [nonneg_of_mul_nonneg_right q3 fz]⟩
   rcases hz with rfl | rfl | rfl
   · rcases hz' with rfl | rfl | rfl
@@ -859,7 +859,7 @@ theorem tilt (D : Data t f h C T) (hV : Views Q t f h C T) (Z : Ray t f T) (hf :
     refine V.dpos_s hs (Or.inl ?_)
     have : h v = 0 := by rcases hv with rfl | rfl | rfl; exacts [D.h0, D.h1, D.h5]
     simp only [dep, this]
-    nlinarith [mul_pos hT (neg_pos.2 hl)]
+    linarith only [mul_pos hT (neg_pos.2 hl)]
   refine w (H.hill_no_high (o := 0) (i := 1) (c := 5) (l₁ := 3) (l₂ := 6) (u₁ := 2) (u₂ := 4) (by decide) s01 s50
     (not_mem H n2) (not_mem H n4) (V.dinj_s hs (by decide)) (fun v hv => ⟨low 3 h3 v hv, low 6 h6 v hv⟩)
     (V.dinj_s hs (by decide)) (V.dinj_s hs (by decide)) (c3.imp (fun hα => ?_) (fun hα => ?_)))
@@ -929,17 +929,17 @@ theorem along (D : Data t f h C T) (hV : Views Q t f h C T) {p q κ : ℝ} (hκ 
     rcases all7 v with rfl | rfl | rfl | (rfl | rfl) | (rfl | rfl)
     exacts [σ0 ▸ hσ3, b1, b5, absurd rfl hv3, b6, absurd rfl hv2, b4]
   have s32 : S 3 2 := (V.side _ _).2 ⟨by decide, fun v hv3 hv2 => V.pos _ _ _ (Or.inl (by
-    rw [hE, σ2]; nlinarith [mul_pos h23 (sub_pos.2 (lt3 v hv3 hv2))]))⟩
+    rw [hE, σ2]; linarith only [mul_pos h23 (sub_pos.2 (lt3 v hv3 hv2))]))⟩
   obtain ⟨R, H, r3, r2, w⟩ := V.win_s s32 hks
   have mid : ∀ v, v = 1 ∨ v = 5 → v ∉ R := by
     intro v hv
     have yv : y v = 0 := by rcases hv with rfl | rfl <;> assumption
-    obtain ⟨av, bv⟩ := hσ v (by tauto)
+    obtain ⟨av, bv⟩ := hσ v (by clear * - hκ hs hks w hv; tauto)
     refine not_mem H fun r => V.inside 0 3 2 v r (V.pos _ _ _ (Or.inl ?_))
       (((V.side _ _).1 s32).2 v (by rcases hv with rfl | rfl <;> decide)
         (by rcases hv with rfl | rfl <;> decide)) (V.pos _ _ _ (Or.inl ?_))
-    · rw [hE, σ0, y0, yv]; nlinarith [mul_pos (neg_pos.2 h3) av]
-    · rw [hE, σ0, y0, yv]; nlinarith [mul_pos h2 av]
+    · rw [hE, σ0, y0, yv]; linarith only [mul_pos (neg_pos.2 h3) av]
+    · rw [hE, σ0, y0, yv]; linarith only [mul_pos h2 av]
   have all : ∀ v ∈ R, v = 0 ∨ v = 2 ∨ v = 3 ∨ v = 4 ∨ v = 6 := by
     intro v hv
     have m1 := mid 1 (by simp)
@@ -957,7 +957,7 @@ theorem along (D : Data t f h C T) (hV : Views Q t f h C T) {p q κ : ℝ} (hκ 
         (y 2 - y 3) * (-y 6 * (σ 4 - σ 3) - y 4 * (σ 3 - σ 6)) := by ring
     rw [l2] at l1
     have l3 := nonneg_of_mul_nonneg_right l1 h23
-    linarith [mul_pos (neg_pos.2 h6) (sub_pos.2 b4), mul_pos h4 (sub_pos.2 b6)]
+    linarith only [l3, mul_pos (neg_pos.2 h6) (sub_pos.2 b4), mul_pos h4 (sub_pos.2 b6)]
   have D0 : ∀ v, κ * s * dep t f h C T ⟨κ * s * p, κ * s * q, 0⟩ v = p * C * t v + q * f v := by
     intro v
     have : κ * s * dep t f h C T ⟨κ * s * p, κ * s * q, 0⟩ v = κ * κ * (s * s) * (p * C * t v + q * f v) := by
@@ -968,18 +968,18 @@ theorem along (D : Data t f h C T) (hV : Views Q t f h C T) {p q κ : ℝ} (hκ 
   · intro v hv hs
     rcases all v hv with rfl | rfl | rfl | rfl | rfl
     · refine absurd hs (V.not_side (v := 3) ?_)
-      rw [hE, σ0, y0]; nlinarith [mul_pos a4 (neg_pos.2 h3), mul_pos h4 hσ3]
+      rw [hE, σ0, y0]; linarith only [mul_pos a4 (neg_pos.2 h3), mul_pos h4 hσ3]
     · rfl
     · refine absurd hs (V.not_side (v := 2) ?_)
-      rw [hE, σ2]; nlinarith [mul_pos (sub_pos.2 b4) h23]
+      rw [hE, σ2]; linarith only [mul_pos (sub_pos.2 b4) h23]
     · exact absurd hs (H.no2 _ _ hs)
     · exact absurd hs n64
   · intro v hv hs
     rcases all v hv with rfl | rfl | rfl | rfl | rfl
     · refine absurd hs (V.not_side (v := 2) ?_)
-      rw [hE, σ0, y0, σ2]; nlinarith [mul_pos a6 h2, mul_pos (neg_pos.2 h6) hσ3]
+      rw [hE, σ0, y0, σ2]; linarith only [mul_pos a6 h2, mul_pos (neg_pos.2 h6) hσ3]
     · refine absurd hs (V.not_side (v := 3) ?_)
-      rw [hE, σ2]; nlinarith [mul_pos (sub_pos.2 b6) h23]
+      rw [hE, σ2]; linarith only [mul_pos (sub_pos.2 b6) h23]
     · rfl
     · exact absurd hs n64
     · exact absurd hs (H.no2 _ _ hs)
@@ -1082,7 +1082,7 @@ theorem ray (D : Data t f h C T) (hV : Views Q t f h C T) (Z : Ray t f T) (hf : 
     · -- look along the edge `01`
       have h' : 0 < (f 3 - f 5) + (t 3 - t 5) := by
         by_contra hc
-        have a1 : f 3 = f 5 := by linarith
+        have a1 : f 3 = f 5 := by linarith only [x1, h, hc]
         have a2 : t 3 = t 5 := by linarith
         rw [a1, a2] at j53; linarith
       obtain ⟨η, h0, h1, h2, h3⟩ := small3 f5 (mul_pos hC t4) (mul_pos hC (sub_pos.2 t4')) (t 5) (-f 4)
@@ -1094,7 +1094,7 @@ theorem ray (D : Data t f h C T) (hV : Views Q t f h C T) (Z : Ray t f T) (hf : 
       · refine ⟨by linarith, ?_⟩
         rcases h.lt_or_eq with h5 | h5
         · linarith [mul_nonneg h0.le (sub_nonneg.2 x1)]
-        · linarith [mul_pos h0 (by linarith : 0 < t 3 - t 5)]
+        · linarith [mul_pos h0 (by linarith only [h', h5] : 0 < t 3 - t 5)]
       · exact ⟨by linarith [mul_pos h0 t4], by linarith [mul_pos h0 (sub_pos.2 t4')]⟩
       · exact ⟨by linarith [mul_pos h0 t6], by linarith [mul_pos h0 (sub_pos.2 t6')]⟩
     · -- look perpendicular to it

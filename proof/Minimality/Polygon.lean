@@ -92,8 +92,8 @@ theorem lt_of_localMax (hp : IsCcwPolygon p) {ν : ℝ²} (hν : ν ≠ 0) {s : 
   have hle : ⟪ν, w⟫ ≤ 0 := by
     have : cross2 a b * ⟪ν, w⟫ ≤ 0 := by
       rw [hinner]
-      nlinarith [mul_nonpos_of_nonneg_of_nonpos hα.le h2, mul_nonneg hβ.le h1]
-    by_contra hc; push Not at hc; nlinarith
+      linarith only [mul_nonpos_of_nonneg_of_nonpos hα.le h2, mul_nonneg hβ.le h1]
+    by_contra hc; push Not at hc; nlinarith only [hD, this, hc]
   rcases lt_or_eq_of_le hle with hlt | heq
   · simp only [w, inner_sub_right] at hlt; linarith
   · exfalso
@@ -150,7 +150,7 @@ theorem pattern_from_max (hp : IsCcwPolygon p) (ν : ℝ²) (B : ZMod k)
       · have : s = n1 + 1 := by omega
         subst this
         simp only [hx] at hx1
-        rw [show n1 + 1 - 1 = n1 by omega]; linarith
+        rw [show n1 + 1 - 1 = n1 by omega]; linarith only [hx1]
     have hr : v (s + 1) ≤ v s := by
       by_cases h : s + 1 ≤ n2
       · exact hsmax (s + 1) (Finset.mem_Icc.mpr ⟨by omega, h⟩)
@@ -173,14 +173,14 @@ theorem pattern_from_max (hp : IsCcwPolygon p) (ν : ℝ²) (B : ZMod k)
       subst this
       have h := hB (B + ((0 + 1 : ℕ) : ZMod k))
       simp only [hx, hv, Nat.cast_zero, add_zero] at hx1 h
-      linarith
+      linarith only [h, hx1]
     by_cases hsk : s = k - 1
     · have : n2 = k - 1 := by omega
       subst this
       have h := hB (B + ((k - 1 : ℕ) : ZMod k))
       simp only [hx, hv] at hx2 h
       rw [show k - 1 + 1 = k by omega, ZMod.natCast_self, add_zero] at hx2
-      linarith
+      linarith only [h, hx2]
     have hj1 : B ≠ B + (s : ZMod k) - 1 := by
       rw [add_sub_assoc, ← hcast1]
       exact ne_add_natCast (by omega) (by omega) B
@@ -189,7 +189,7 @@ theorem pattern_from_max (hp : IsCcwPolygon p) (ν : ℝ²) (B : ZMod k)
       rw [add_assoc, ← Nat.cast_succ]
       exact ne_add_natCast (by omega) (by omega) B
     have := hp.lt_of_localMax hν hlm hrm hj1 hj2 hj3
-    linarith [hB (B + (s : ZMod k))]
+    linarith only [this, hB (B + (s : ZMod k))]
   by_cases hex : ∃ n, n < k ∧ 0 < x n
   · refine ⟨Nat.find hex, (Nat.find_spec hex).1.le, fun n hn => ?_, fun n hn1 hn2 => ?_⟩
     · have := Nat.find_min hex hn
@@ -199,7 +199,7 @@ theorem pattern_from_max (hp : IsCcwPolygon p) (ν : ℝ²) (B : ZMod k)
       · exact absurd (lt_of_lt_of_le hn (Nat.find_spec hex).1.le) hnk
     · by_contra hc; push Not at hc
       rcases eq_or_lt_of_le hn1 with h | h
-      · rw [← h] at hc; linarith [(Nat.find_spec hex).2]
+      · rw [← h] at hc; linarith only [hex, hc, (Nat.find_spec hex).2]
       · exact hclaim ⟨_, n, h, hn2, (Nat.find_spec hex).2, hc⟩
   · push Not at hex
     exact ⟨k, le_rfl, fun n hn => hex n hn, fun n h1 h2 => by omega⟩

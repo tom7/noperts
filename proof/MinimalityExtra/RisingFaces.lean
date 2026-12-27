@@ -71,8 +71,8 @@ theorem exists_weight {y z Y Z : ℝ} (hy : 0 < y) (hz : 0 < z) (hY : 0 < Y) (hZ
   have hD : 0 < Y + Z - 1 := by linarith
   obtain ⟨s, h, h'⟩ := exists_between (show max 0 ((y + z - 1) / (Y + Z - 1)) < min (y / Y) (z / Z) by
     refine max_lt (lt_min (by positivity) (by positivity)) (lt_min ?_ ?_)
-    · rw [div_lt_div_iff₀ hD hY]; nlinarith
-    · rw [div_lt_div_iff₀ hD hZ]; nlinarith)
+    · rw [div_lt_div_iff₀ hD hY]; linarith only [ha]
+    · rw [div_lt_div_iff₀ hD hZ]; linarith only [hb])
   obtain ⟨h1, h2⟩ := max_lt_iff.mp h
   obtain ⟨h3, h4⟩ := lt_min_iff.mp h'
   exact ⟨s, h1, (lt_div_iff₀ hY).mp h3, (lt_div_iff₀ hZ).mp h4, (div_lt_iff₀ hD).mp h2⟩

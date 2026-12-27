@@ -34,7 +34,7 @@ theorem cap_beyond {A B D y z s M : ℝ} (hy : y < 0) (hz : z < 0) (e : A * y = 
     linarith [mul_nonneg (neg_nonneg.2 (not_lt.1 hn)) (sub_pos.2 hs).le, mul_pos (sub_pos.2 h) M0]
   refine ⟨A0, ?_⟩
   by_contra hn
-  linarith [mul_neg_of_pos_of_neg A0 hy, mul_nonneg_of_nonpos_of_nonpos (not_lt.1 hn) hz.le]
+  linarith only [e, mul_neg_of_pos_of_neg A0 hy, mul_nonneg_of_nonpos_of_nonpos (not_lt.1 hn) hz.le]
 
 /-- A linear function on the screen. -/
 theorem Tent.screen (H : Tent x d b i j k p q r) {α β : ℝ} {m : ℝ³} (h : ⟪m, view x i j k α β⟫ = 0) :
@@ -80,26 +80,30 @@ theorem outline_signs (H : Tent x d b i j k p q r) {α β : ℝ} (hO : HasOutlin
   have f1 := l5 k (by grind) (by grind)
   rw [w] at a0 a1 a2 b0 b1 c1 c2 c3 f0 f1
   rw [z] at a0 b0 f0
-  have p3' : ⟪m3, x p - x 0⟫ = 0 := by linarith
-  have r4' : ⟪m4, x r - x 0⟫ = 0 := by linarith
+  have p3' : ⟪m3, x p - x 0⟫ = 0 := by linarith only [v3]
+  have r4' : ⟪m4, x r - x 0⟫ = 0 := by linarith only [v4]
   rw [p3'] at p3 c1 c2 c3
   rw [r4'] at r4
   have s1 : (b i j * β + b i k) - (d i - b i j * α) < D d b i j k := by
-    refine lt_of_mul_lt_mul_right (a := ⟪m1, x i - x 0⟫) ?_ (by linarith)
-    have := mul_lt_mul_of_pos_left (by linarith : ⟪m1, x p - x 0⟫ < ⟪m1, x i - x 0⟫) D1
-    rw [p1, show ⟪m1, x k - x 0⟫ = ⟪m1, x i - x 0⟫ by linarith] at this
-    linarith
+    refine lt_of_mul_lt_mul_right (a := ⟪m1, x i - x 0⟫) ?_ (by linarith only [a0])
+    have := mul_lt_mul_of_pos_left (by linarith only [a1] : ⟪m1, x p - x 0⟫ < ⟪m1, x i - x 0⟫) D1
+    rw [p1, show ⟪m1, x k - x 0⟫ = ⟪m1, x i - x 0⟫ by linarith only [v1]] at this
+    linarith only [this]
   have s2 : (b k i + b k j * α) - (d k - b k j * β) < D d b k i j := by
-    refine lt_of_mul_lt_mul_right (a := ⟪m1, x i - x 0⟫) ?_ (by linarith)
-    have := mul_lt_mul_of_pos_left (by linarith : ⟪m1, x r - x 0⟫ < ⟪m1, x i - x 0⟫) D2
-    rw [r1, show ⟪m1, x k - x 0⟫ = ⟪m1, x i - x 0⟫ by linarith] at this
-    linarith
-  obtain ⟨g1, g2⟩ := cap_beyond (y := ⟪m3, x i - x 0⟫) (z := ⟪m3, x k - x 0⟫) (s := ⟪m2, x i - x 0⟫) (M := ⟪m2, x k - x 0⟫) (by linarith) (by linarith) (by linarith)
-    (by linarith) (by linarith) (by rw [show ⟪m2, x p - x 0⟫ = ⟪m2, x k - x 0⟫ by linarith] at p2; linarith) s1
-  obtain ⟨g3, g4⟩ := cap_beyond (y := ⟪m4, x k - x 0⟫) (z := ⟪m4, x i - x 0⟫) (s := ⟪m5, x k - x 0⟫) (M := ⟪m5, x i - x 0⟫) (by linarith) (by linarith) (by linarith)
-    (by linarith) (by linarith) (by rw [show ⟪m5, x r - x 0⟫ = ⟪m5, x i - x 0⟫ by linarith] at r5; linarith) s2
+    refine lt_of_mul_lt_mul_right (a := ⟪m1, x i - x 0⟫) ?_ (by linarith only [a0])
+    have := mul_lt_mul_of_pos_left (by linarith only [a2] : ⟪m1, x r - x 0⟫ < ⟪m1, x i - x 0⟫) D2
+    rw [r1, show ⟪m1, x k - x 0⟫ = ⟪m1, x i - x 0⟫ by linarith only [v1]] at this
+    linarith only [this]
+  obtain ⟨g1, g2⟩ := cap_beyond (y := ⟪m3, x i - x 0⟫) (z := ⟪m3, x k - x 0⟫) (s := ⟪m2, x i - x 0⟫) (M := ⟪m2, x k - x 0⟫)
+    (by linarith only [c1]) (by linarith only [c2]) (by linarith only [p3])
+    (by linarith only [b0]) (by linarith only [b1])
+      (by rw [show ⟪m2, x p - x 0⟫ = ⟪m2, x k - x 0⟫ by linarith only [v2]] at p2; linarith only [p2]) s1
+  obtain ⟨g3, g4⟩ := cap_beyond (y := ⟪m4, x k - x 0⟫) (z := ⟪m4, x i - x 0⟫) (s := ⟪m5, x k - x 0⟫) (M := ⟪m5, x i - x 0⟫) (by linarith)
+    (by linarith) (by linarith only [r4])
+    (by linarith) (by linarith only [v5, f1])
+      (by rw [show ⟪m5, x r - x 0⟫ = ⟪m5, x i - x 0⟫ by linarith only [v5]] at r5; linarith only [r5]) s2
   refine ⟨g1, g2, g4, g3, ?_, s1, s2⟩
-  have c3' : D d b k i j * ⟪m3, x r - x 0⟫ < 0 := mul_neg_of_pos_of_neg D2 (by linarith)
+  have c3' : D d b k i j * ⟪m3, x r - x 0⟫ < 0 := mul_neg_of_pos_of_neg D2 (by linarith only [c3])
   rw [r3] at c3'
   have h1 := mul_neg_of_pos_of_neg g2 c3'
   refine sub_pos.1 (pos_of_mul_neg_left (b := ⟪m3, x i - x 0⟫) ?_ (by linarith))
@@ -120,7 +124,7 @@ theorem peaks {di bij bik dk bki bkj α β I J K P R V Dp Dr : ℝ} (hJ : J = α
   have eR : Dr * R = (bki + bkj * α) * I - (dk - bkj * β) * K + bkj * V := by rw [hR, hJ]; ring
   have t1 := mul_pos bij0 V0
   have t2 := mul_pos bkj0 V0
-  have t3 : Dp * P < 0 := mul_neg_of_pos_of_neg (by linarith) P0
+  have t3 : Dp * P < 0 := mul_neg_of_pos_of_neg (by linarith only [Dp1]) P0
   -- if `i` is above the hub, then so is `r`
   have up : 0 < I → 0 < R := fun I0 => by
     refine pos_of_mul_pos_right (a := (bij * β + bik) * Dr) ?_ (mul_pos B0 Dr0).le
@@ -131,25 +135,27 @@ theorem peaks {di bij bik dk bki bkj α β I J K P R V Dp Dr : ℝ} (hJ : J = α
     have e : (bij * β + bik) * Dr * R = (bij * β + bik) * (Dr * R) := by ring
     rw [e, eR]
     rw [eP] at h2
-    linarith
+    linarith only [h1, h2, h3, h4]
   by_cases hk : K < I ∨ K < P
   · refine Or.inr ⟨hk, ?_⟩
     by_contra hn
     push Not at hn
     obtain ⟨⟨n1, n2⟩, n3⟩ := hn
     have I0 : I ≤ 0 := not_lt.1 fun h => absurd (up h) (not_lt.2 n3)
-    linarith [mul_nonneg E0.le (sub_nonneg.2 n1), mul_nonneg (sub_pos.2 s2).le (neg_nonneg.2 I0), mul_nonneg Dr0.le (sub_nonneg.2 n2)]
+    linarith only [eR, t2, mul_nonneg E0.le (sub_nonneg.2 n1), mul_nonneg (sub_pos.2 s2).le (neg_nonneg.2 I0),
+      mul_nonneg Dr0.le (sub_nonneg.2 n2)]
   · push Not at hk
     obtain ⟨k1, k2⟩ := hk
     have K0 : 0 ≤ K := by
       by_contra hn
-      linarith [mul_nonneg A0.le (sub_nonneg.2 k1), mul_pos (sub_pos.2 s1) (neg_pos.2 (not_le.1 hn)), mul_nonneg (by linarith : 0 ≤ Dp) (sub_nonneg.2 k2)]
-    have I0 : 0 < I := pos_of_mul_pos_right (a := di - bij * α) (by linarith [mul_nonneg B0.le K0]) A0.le
+      linarith [mul_nonneg A0.le (sub_nonneg.2 k1), mul_pos (sub_pos.2 s1) (neg_pos.2 (not_le.1 hn)),
+        mul_nonneg (by linarith only [Dp1] : 0 ≤ Dp) (sub_nonneg.2 k2)]
+    have I0 : 0 < I := pos_of_mul_pos_right (a := di - bij * α) (by linarith only [eP, t1, t3, mul_nonneg B0.le K0]) A0.le
     refine Or.inl ⟨up I0, ?_⟩
     have JI : J < I := lt_of_mul_lt_mul_left (a := bij) (by linarith [mul_nonneg bik0.le (sub_nonneg.2 k1), mul_pos (sub_pos.2 (hDp ▸ Dp1)) I0]) bij0.le
     refine lt_of_mul_lt_mul_left (a := Dr) ?_ Dr0.le
     rw [hR, hDr]
-    linarith [mul_pos bkj0 (sub_pos.2 JI), mul_nonneg dk0.le (sub_nonneg.2 k1)]
+    linarith only [I0, mul_pos bkj0 (sub_pos.2 JI), mul_nonneg dk0.le (sub_nonneg.2 k1)]
 
 theorem cap_above_hub (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN : ¬ IsLocallyRupert (univ.image x)) {α β : ℝ}
     (hO : HasOutline x (view x i j k α β) ![i, k, p, 0, r]) : 0 ≤ ⟪x p - x 0, view x i j k α β⟫ := by
@@ -159,7 +165,8 @@ theorem cap_above_hub (H : Tent x d b i j k p q r) (hx : Function.Injective x) (
   have hR := H.ck.inner (view x i j k α β)
   have hJ : ⟪view x i j k α β, view x i j k α β⟫ = _ := inner_view' (i := i) (j := j) (k := k) (x := x) (view x i j k α β) α β
   simp only [real_inner_comm _ (view x i j k α β)] at hP hR hJ
-  have hr := peaks (α := α) (β := β) (V := ⟪view x i j k α β, view x i j k α β⟫) (by linarith) hP hR (real_inner_self_pos.2 (H.view_ne α β)) rfl rfl
+  have hr := peaks (α := α) (β := β) (V := ⟪view x i j k α β, view x i j k α β⟫)
+    (by linarith only [hJ]) hP hR (real_inner_self_pos.2 (H.view_ne α β)) rfl rfl
     (D_symm (d := d) (b := b) ▸ one_lt_D H.rot hx hN) H.ck.D0 H.ck.d0 H.ci.b0 H.ci.b1 H.ck.b1 g1 g2 g4 g5 g6 g7 (not_le.1 hp)
   replace hp := not_le.1 hp
   have inj : Function.Injective ![i, k, p, 0, r] := by
@@ -241,9 +248,10 @@ theorem endpoint (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN : 
       ev0 (f := fun ε => d k - b k j * ((1 - ε) * (1 - t) + ε * t / 2)) (by fun_prop) (by simpa using h2),
       ev0 (f := fun ε => b j k - d j * ((1 - ε) * (1 - t) + ε * t / 2)) (by fun_prop) (by simpa using h3)] with ε e0 e1 e2 e3 e4
     have g0 := mul_pos e0 t0
-    have g1 := mul_pos e0 (by linarith : 0 < 1 - t / 2)
-    refine ⟨⟨mul_pos e1 t0, by linarith [mul_nonneg e1.le (sub_nonneg.2 t1)], by linarith, ?_⟩, by linarith, by linarith [mul_pos d2 g0], by linarith⟩
-    linarith [mul_pos d2 g0]
+    have g1 := mul_pos e0 (by linarith only [t1, e0, e1] : 0 < 1 - t / 2)
+    refine ⟨⟨mul_pos e1 t0, by linarith [mul_nonneg e1.le (sub_nonneg.2 t1)], by linarith only [g1], ?_⟩, by linarith,
+      by linarith only [h1, mul_pos d2 g0], by linarith⟩
+    linarith only [e2, mul_pos d2 g0]
   have key : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 ≤ ⟪x r - x 0, view x i j k ((1 - ε) * t) ((1 - ε) * (1 - t) + ε * t / 2)⟫ := by
     rcases ne with ne | ne
     · filter_upwards [ins, ne] with ε ⟨g, g2, g3, g4⟩ g1
@@ -280,37 +288,37 @@ theorem gap (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN : ¬ Is
   have b2 := H.ci.b1
   have b3 := H.ck.b0
   have Di : 1 < D d b i j k := D_symm (d := d) (b := b) ▸ one_lt_D H.rot hx hN
-  have Di' : d i < b i j + b i k := by simp only [D] at Di; linarith
+  have Di' : d i < b i j + b i k := by simp only [D] at Di; linarith only [Di]
   have g1 : 1 < g := by rw [hg, one_lt_div dk]; exact hT
-  have g0 : 0 < g := by linarith
+  have g0 : 0 < g := by linarith only [g1]
   have hkj : b k j = g * d k := by rw [hg]; field_simp
   have τ0 : 0 < b k i / d k := div_pos b3 dk
   have hki : b k i = b k i / d k * d k := by field_simp
-  have s0 : 0 < b i j + b i k := by linarith
+  have s0 : 0 < b i j + b i k := by linarith only [b1, b2]
   have t0 : 0 < t := by rw [ht]; exact lt_min one_pos (div_pos b1 di)
   have t1 : t ≤ 1 := ht ▸ min_le_left _ _
   have t2 : t ≤ b i j / d i := ht ▸ min_le_right _ _
-  have A0 : 0 < A := by linarith
-  have L0 : 0 < L := by linarith [mul_nonneg (sub_pos.2 g1).le (sub_nonneg.2 t1)]
+  have A0 : 0 < A := by linarith only [hA, g1, τ0]
+  have L0 : 0 < L := by linarith only [hL, mul_nonneg (sub_pos.2 g1).le (sub_nonneg.2 t1)]
   have δ0 : 0 < δ := by
     rw [hδ, sub_pos, ht, lt_min_iff, div_lt_one s0]
-    exact ⟨by linarith, div_lt_div_of_pos_left b1 di Di'⟩
+    exact ⟨by linarith only [b2], div_lt_div_of_pos_left b1 di Di'⟩
   -- the lower end of the interval
   have gi : g * (1 / g) = 1 := by field_simp
   obtain ⟨F1, F2, F3, -⟩ := interval H hx hN hT (s := 1 / g) (by rw [hkj]; exact le_of_eq (by field_simp)) (by rw [div_le_one g0]; exact g1.le) (by
     rw [mul_one_div, div_le_iff₀ g0, hg, ← mul_div_assoc, le_div_iff₀ dk]; exact H.jk.le)
   -- the other end, with `i` hidden
-  have F4 := endpoint H.rot.swap hx hN t0 t1 (by rw [le_div_iff₀ di] at t2; linarith) (by
+  have F4 := endpoint H.rot.swap hx hN t0 t1 (by rw [le_div_iff₀ di] at t2; linarith only [t2]) (by
       have F := folds H.rot.swap hx hN
       rcases min_choice 1 (b i j / d i) with h | h
-      · rw [ht, h]; linarith
-      · have l : d j / b j i < b i j / d i := by rw [div_lt_div_iff₀ H.cj.b0 di]; linarith [H.ij]
-        have e : 1 - t < d k / b k i := by rw [ht, h]; linarith
-        rw [lt_div_iff₀ b3] at e; linarith) (by
+      · rw [ht, h]; linarith only [dk]
+      · have l : d j / b j i < b i j / d i := by rw [div_lt_div_iff₀ H.cj.b0 di]; linarith only [H.ij]
+        have e : 1 - t < d k / b k i := by rw [ht, h]; linarith only [F, l]
+        rw [lt_div_iff₀ b3] at e; linarith only [e]) (by
       rcases min_choice 1 (b i j / d i) with h | h
-      · rw [ht, h]; linarith
+      · rw [ht, h]; linarith only [b2]
       · have e : d i * (b i j / d i) = b i j := by field_simp
-        rw [ht, h]; linarith)
+        rw [ht, h]; linarith only [Di', e])
   have F3' : 0 ≤ ⟪x i - x 0, view x i j k (1 - 1 / g) (1 / g)⟫ - ⟪x k - x 0, view x i j k (1 - 1 / g) (1 / g)⟫ := by
     rw [← inner_sub_left, show x i - x 0 - (x k - x 0) = x i - x k by abel]; exact F3
   rw [inner_view'] at F1 F2 F4
@@ -363,7 +371,7 @@ theorem inner_lt_inner (H : Tent x d b i j k p q r) (hx : Function.Injective x) 
     ⟪x i - x 0, x k - x 0⟫ < ⟪x i - x 0, x j - x 0⟫ := by
   obtain ⟨g1, A0, L0, δ0, W0, h⟩ := gap H hx hN hT rfl rfl rfl rfl rfl rfl
   have := (mul_pos (mul_pos δ0 (sub_pos.2 g1)) W0).trans_le h
-  exact sub_pos.1 (pos_of_mul_pos_right this (mul_pos (mul_pos (by linarith) A0) L0).le)
+  exact sub_pos.1 (pos_of_mul_pos_right this (mul_pos (mul_pos (by linarith only [g1]) A0) L0).le)
 
 /-- **No tie.** If both comparisons of `j` and `k` are strict, then the solid is locally Rupert. -/
 theorem no_tie (H : Tent x d b i j k p q r) (hx : Function.Injective x) (h1 : d k < b k j) (h2 : d j < b j k) : IsLocallyRupert (univ.image x) := by
@@ -377,7 +385,8 @@ theorem no_cycle (H : Tent x d b i j k p q r) (hx : Function.Injective x) (h1 : 
   have g1 := inner_lt_inner H hx hN h1
   have g2 := inner_lt_inner H.rot hx hN h2
   have g3 := inner_lt_inner H.rot.rot hx hN h3
-  linarith [real_inner_comm (x i - x 0) (x k - x 0), real_inner_comm (x j - x 0) (x k - x 0), real_inner_comm (x i - x 0) (x j - x 0)]
+  linarith only [g1, g2, g3, real_inner_comm (x i - x 0) (x k - x 0), real_inner_comm (x j - x 0) (x k - x 0),
+    real_inner_comm (x i - x 0) (x j - x 0)]
 
 /-- The comparison of the fold ratios is the comparison of the scalar products, and these are not equal. -/
 theorem lt_iff_inner_lt (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN : ¬ IsLocallyRupert (univ.image x)) :

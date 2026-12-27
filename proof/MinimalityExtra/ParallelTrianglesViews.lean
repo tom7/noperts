@@ -110,7 +110,7 @@ theorem acute_outline (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h�
   · subst hr
     intro i j hj hj'
     fin_cases i <;> fin_cases j <;> (try exact absurd rfl hj) <;> (try exact absurd rfl hj') <;>
-    exact L0 ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, q5, hm, h0, h2, hs])).trans_eq (dv _ _ _ _ _ _ _ _ _).symm)
+    exact L0 ((mul_pos hD (by linarith only [h0, q1, q4, hs, h2])).trans_eq (dv _ _ _ _ _ _ _ _ _).symm)
   · subst hr
     intro y hy hne i
     simp only [solid', Finset.mem_insert, Finset.mem_singleton] at hy
@@ -119,15 +119,15 @@ theorem acute_outline (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h�
     · exact absurd h (hne 3)
     · rw [h]
       fin_cases i <;> first
-      | exact L0 ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, q5, hm, h0, h2, hs])).trans_eq (dv _ _ _ _ _ _ _ _ _).symm)
+      | exact L0 ((mul_pos hD (by linarith only [h0, q1, q4, h2])).trans_eq (dv _ _ _ _ _ _ _ _ _).symm)
       | exact L1 ((dv _ _ _ _ _ _ _ _ _).trans (by ring))
-          ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, q5, hm, h0, h2, hs])).trans_eq (dt _ _ _ _ _ _ _ _ _).symm)
+          ((mul_pos hD (by linarith only [])).trans_eq (dt _ _ _ _ _ _ _ _ _).symm)
     · exact absurd h (hne 1)
     · rw [h]
-      fin_cases i <;> exact L0 ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, q5, hm, h0, h2, hs])).trans_eq (dv _ _ _ _ _ _ _ _ _).symm)
+      fin_cases i <;> exact L0 ((mul_pos hD (by linarith only [h0, q5, q2, h2, q1, q4])).trans_eq (dv _ _ _ _ _ _ _ _ _).symm)
     · exact absurd h (hne 2)
     · rw [h]
-      fin_cases i <;> exact L0 ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, q5, hm, h0, h2, hs])).trans_eq (dv _ _ _ _ _ _ _ _ _).symm)
+      fin_cases i <;> exact L0 ((mul_pos hD (by linarith only [h0, q1, q4, h2])).trans_eq (dv _ _ _ _ _ _ _ _ _).symm)
 
 theorem acute_aux (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (h0' : h₀ < 1) (h2' : h₂ < 1) (hs : 1 < h₀ + h₂)
     (hP : 0 < ⟪a, b⟫) : IsLocallyRupert (solid a b c h₀ h₁ h₂ m) := by
@@ -136,12 +136,12 @@ theorem acute_aux (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h₀) 
   have hcases : ⟪a, b⟫ < h₀ * ⟪a, b⟫ + (h₁ - m) * ⟪b, b⟫ + h₂ * ⟪c, b⟫ ∨ ⟪c, b⟫ < h₀ * ⟪a, b⟫ + (h₁ - m) * ⟪b, b⟫ + h₂ * ⟪c, b⟫ := by
     by_contra! h
     obtain ⟨k1, k2⟩ := h
-    have k3 : h₂ * ⟪c, b⟫ < h₂ * ⟪a, b⟫ := by nlinarith [mul_pos (show 0 < h₀ + h₂ - 1 by linarith) hP]
+    have k3 : h₂ * ⟪c, b⟫ < h₂ * ⟪a, b⟫ := by linarith only [hz, k1, mul_pos (show 0 < h₀ + h₂ - 1 by linarith) hP]
     have k4 := lt_of_mul_lt_mul_left k3 (by linarith)
     have k5 : 0 < ⟪c, b⟫ := by
       by_contra! h
-      nlinarith [mul_pos (show 0 < h₀ by linarith) hP, mul_nonneg_of_nonpos_of_nonpos h (show h₂ - 1 ≤ 0 by linarith)]
-    nlinarith [mul_pos (show 0 < h₀ + h₂ - 1 by linarith) k5, mul_pos (show 0 < h₀ by linarith) (sub_pos.2 k4)]
+      linarith only [hz, k2, mul_pos (show 0 < h₀ by linarith) hP, mul_nonneg_of_nonpos_of_nonpos h (show h₂ - 1 ≤ 0 by linarith)]
+    linarith only [hz, k2, mul_pos (show 0 < h₀ + h₂ - 1 by linarith) k5, mul_pos (show 0 < h₀ by linarith) (sub_pos.2 k4)]
   rcases hcases with h | h
   · rcases lex_total (ne_of_coord hD (x₀ := 0) (y₀ := 0) (z₀ := 1) (x₁ := h₀) (y₁ := h₁ - m) (z₁ := h₂) (.inl (by linarith))) b (-(a + c)) with k | k
     · refine acute_outline hD hm h0 h2 h0' h2' hs ((h₀ • a + (h₁ - m) • b + h₂ • c) - ((0 : ℝ) • a + (0 : ℝ) • b + (1 : ℝ) • c)) 2 _ rfl fun i hi => ?_
@@ -198,7 +198,7 @@ theorem chords_outline (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h
   · subst hr
     intro i j hj hj'
     fin_cases i <;> fin_cases j <;> (try exact absurd rfl hj) <;> (try exact absurd rfl hj') <;>
-    exact L0 ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, hm, h0, h1, hm2, hs])).trans_eq (AffineFamily.det_view a b c _ _ _ _ _ _ _ _ _).symm)
+    exact L0 ((mul_pos hD (by linarith only [hm2, hm, q2, hs, q1, q3, q4, h0, h1])).trans_eq (AffineFamily.det_view a b c _ _ _ _ _ _ _ _ _).symm)
   · subst hr
     intro y hy hne i
     simp only [solid', Finset.mem_insert, Finset.mem_singleton] at hy
@@ -207,16 +207,16 @@ theorem chords_outline (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h
     · exact absurd h (hne 1)
     · rw [h]
       fin_cases i <;> first
-      | exact L0 ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, hm, h0, h1, hm2, hs])).trans_eq (AffineFamily.det_view a b c _ _ _ _ _ _ _ _ _).symm)
+      | exact L0 ((mul_pos hD (by linarith only [q2, hm2, hs])).trans_eq (AffineFamily.det_view a b c _ _ _ _ _ _ _ _ _).symm)
       | exact L1 ((AffineFamily.det_view a b c _ _ _ _ _ _ _ _ _).trans (by ring))
-          ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, hm, h0, h1, hm2, hs])).trans_eq (AffineFamily.det_tilt a b c _ _ _ _ _ _ _ _ _).symm)
+          ((mul_pos hD (by linarith only [hs])).trans_eq (AffineFamily.det_tilt a b c _ _ _ _ _ _ _ _ _).symm)
     · exact absurd h (hne 4)
     · exact absurd h (hne 3)
     · rw [h]
       fin_cases i <;> first
-      | exact L0 ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, hm, h0, h1, hm2, hs])).trans_eq (AffineFamily.det_view a b c _ _ _ _ _ _ _ _ _).symm)
+      | exact L0 ((mul_pos hD (by linarith only [hm, hm2, q2, h0, h1])).trans_eq (AffineFamily.det_view a b c _ _ _ _ _ _ _ _ _).symm)
       | exact L1 ((AffineFamily.det_view a b c _ _ _ _ _ _ _ _ _).trans (by ring))
-          ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, hm, h0, h1, hm2, hs])).trans_eq (AffineFamily.det_tilt a b c _ _ _ _ _ _ _ _ _).symm)
+          ((mul_pos hD (by linarith only [q4, q3])).trans_eq (AffineFamily.det_tilt a b c _ _ _ _ _ _ _ _ _).symm)
     · exact absurd h (hne 2)
 
 theorem not_perp_aux (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (hs : 1 < h₀ + h₁)
@@ -337,7 +337,8 @@ theorem tie_aux (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h₀) (h
     rw [h1, h1, h1]
     unfold LexPos3
     simp only [neg_pos, neg_eq_zero]
-    rcases lt_trichotomy ⟪X - Y, w⟫ 0 with k | k | k <;> rcases lt_trichotomy ⟪X - Y, c⟫ 0 with k' | k' | k' <;> rcases lt_or_gt_of_ne k2 with k'' | k'' <;> tauto
+    rcases lt_trichotomy ⟪X - Y, w⟫ 0 with k | k | k <;> rcases lt_trichotomy ⟪X - Y, c⟫ 0 with k' | k' | k' <;> rcases lt_or_gt_of_ne k2 with k'' | k'' <;>
+      (clear * - k k' k''; tauto)
   rcases s2 with k | k
   · refine tie_outline hD hm h0 h1 h2 h2' hα hβ g0 g1 v₂ 4 _ rfl fun i hi => ?_
     fin_cases i
@@ -365,7 +366,7 @@ theorem sq_lt (hdet : det3 a b c ≠ 0) {t : ℝ} (hab : ⟪a, b⟫ = -t) : t ^ 
     simp only [det3]
     linear_combination c 0 * h3 + c 1 * h4 + c 2 * h5)
   rw [hab, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq] at h1
-  nlinarith
+  linarith only [h1, h2]
 
 /-- **A tie of two depths.** The three products of `a`, `b`, `c` are `-t` with `t ≥ 0`. Write `W₀ = ‖a‖² + t` and `W₁ = ‖b‖² + t`. Look along `W₁ a + W₀ b`. Then `a` and `b` have the same depth. If the vertex
 opposite `a` is lower, then there is a view with one hill. The first two conditions determine the outline. -/
@@ -375,8 +376,8 @@ theorem isLocallyRupert_of_tie (hD : Minimality.det3 a b c ≠ 0) (hm : 0 < m) (
     (hK : (h₀ + h₁ - m - 1) * (W₀ * W₁) < t * (h₀ + h₁ + h₂ - m - 1) * (W₀ + W₁)) : IsLocallyRupert (solid a b c h₀ h₁ h₂ m) := by
   have hdet : det3 a b c ≠ 0 := fun h => hD (by simp only [Minimality.det3_expand]; simp only [det3] at h; linarith)
   have hE0 := sub_pos.2 (sq_lt hdet hab)
-  have ha : 0 < ‖a‖ ^ 2 := by by_contra! h; nlinarith [sq_nonneg ‖b‖, sq_nonneg t]
-  have hb : 0 < ‖b‖ ^ 2 := by by_contra! h; nlinarith [sq_nonneg ‖a‖, sq_nonneg t]
+  have ha : 0 < ‖a‖ ^ 2 := by by_contra! h; nlinarith only [hE0, h, sq_nonneg ‖b‖, sq_nonneg t]
+  have hb : 0 < ‖b‖ ^ 2 := by by_contra! h; nlinarith only [hE0, h, sq_nonneg ‖a‖, sq_nonneg t]
   have e1 : ⟪a, W₁ • a + W₀ • b⟫ = ‖a‖ ^ 2 * ‖b‖ ^ 2 - t ^ 2 := by
     rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, real_inner_self_eq_norm_sq, hab, hW₀, hW₁]; ring
   have e2 : ⟪b, W₁ • a + W₀ • b⟫ = ‖a‖ ^ 2 * ‖b‖ ^ 2 - t ^ 2 := by
@@ -389,7 +390,7 @@ theorem isLocallyRupert_of_tie (hD : Minimality.det3 a b c ≠ 0) (hm : 0 < m) (
   have w2 : 0 ≤ t * (W₀ + W₁) := by positivity
   rw [e4] at hK
   have k1 : -(t * (W₀ + W₁)) < (h₀ - m) * (‖a‖ ^ 2 * ‖b‖ ^ 2 - t ^ 2) + h₁ * (‖a‖ ^ 2 * ‖b‖ ^ 2 - t ^ 2) + h₂ * -(t * (W₀ + W₁)) := by
-    nlinarith [mul_pos (sub_pos.2 h0) hE0, mul_pos (hm.trans h1) hE0, mul_nonneg (sub_nonneg.2 h2'.le) w2]
+    linarith only [mul_pos (sub_pos.2 h0) hE0, mul_pos (hm.trans h1) hE0, mul_nonneg (sub_nonneg.2 h2'.le) w2]
   have k2 : (h₀ - m) * (‖a‖ ^ 2 * ‖b‖ ^ 2 - t ^ 2) + h₁ * (‖a‖ ^ 2 * ‖b‖ ^ 2 - t ^ 2) + h₂ * -(t * (W₀ + W₁)) < ‖a‖ ^ 2 * ‖b‖ ^ 2 - t ^ 2 := by
     linarith
   rcases lt_or_gt_of_ne hD with h | h

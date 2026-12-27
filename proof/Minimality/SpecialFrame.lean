@@ -320,7 +320,7 @@ theorem vertex_core_parc (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ
     by_cases h : a = ca m ∧ z = cz m
     · right; rw [h.1, h.2]
     rcases C1.far a z hq h with hlt | ⟨ea, hc⟩
-    · left; exact far_tiltOK (by nlinarith)
+    · left; exact far_tiltOK (by nlinarith only [hB0, hlt])
     · left; subst ea
       have hz : z ≠ cz m := fun e => by rw [e] at hc; simp at hc
       exact tiltOK_farComp1 hc (hr1 z hq hz)
@@ -331,7 +331,7 @@ theorem vertex_core_parc (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2) (Q1 Q2 : ℝ
     by_cases h : b = cb n ∧ z = dz n
     · right; rw [h.1, h.2]
     rcases C2.far b z hq h with hlt | ⟨eb, hc⟩
-    · left; exact far_tiltOK (by nlinarith)
+    · left; exact far_tiltOK (by nlinarith only [hA0, hlt])
     · left; subst eb
       have hz : z ≠ dz n := fun e => by rw [e] at hc; simp at hc
       exact tiltOK_farComp2 (by linarith) (hr2 z hq hz)

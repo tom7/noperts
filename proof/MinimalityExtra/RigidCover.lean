@@ -91,7 +91,7 @@ theorem arc_div {x y n a b : ℝ} (hn : 0 < n) (hb : 0 < b) (h1 : x ≤ 0) (h2 :
     x / n ≤ 0 ∧ 0 ≤ y / n ∧ -(x / n) ≤ a / b * (y / n) := by
   refine ⟨div_nonpos_of_nonpos_of_nonneg h1 hn.le, div_nonneg h2 hn.le, ?_⟩
   rw [div_mul_div_comm, ← neg_div, div_le_div_iff₀ hn (mul_pos hb hn)]
-  nlinarith [mul_nonneg h hn.le]
+  linarith only [mul_nonneg h hn.le]
 
 /-- The bound `c` for the arcs is arbitrary. For `c < 0` there are no arcs, and only the normals of the mirrors are degenerate. -/
 theorem zMir_sound {ed : Fin 3 → V3} {n : ℕ} (hco : Coord ed n q) {T : Tri} {m : Msk} (h : zMir ed T m = true) (c : ℝ) {p q' r : ℝ}
@@ -127,7 +127,7 @@ theorem zOK_sound {ed : Fin 3 → V3} {n a b : ℕ} (hco : Coord ed n q) (hb : 0
   · have h1 := nn h1; have h2 := nn h2; have h3 := nn h3; have h4 := nn h4; have h5 := nn h5
     simp only [ip_neg, ip_smul3, ip_add3] at h1 h2 h3 h4 h5
     push_cast at h1 h2 h3 h4 h5
-    exact deg_arc hc hij hu (by rw [show ip (ed k) (pt T p q' r) = 0 by linarith, zero_div])
+    exact deg_arc hc hij hu (by rw [show ip (ed k) (pt T p q' r) = 0 by linarith only [h1, h2], zero_div])
       (Or.inl (arc_div hn hb (by linarith) (by linarith) (by linarith)))
   · have h1 := nn h1; have h2 := nn h2; have h3 := nn h3; have h4 := nn h4; have h5 := nn h5
     simp only [ip_neg, ip_smul3, ip_add3] at h1 h2 h3 h4 h5
@@ -135,7 +135,8 @@ theorem zOK_sound {ed : Fin 3 → V3} {n a b : ℕ} (hco : Coord ed n q) (hb : 0
     obtain ⟨k1, k2, k3⟩ := arc_div (a := (a : ℝ)) (x := -ip (ed i) (pt T p q' r)) (y := -ip (ed j) (pt T p q' r)) hn hb (by linarith) (by linarith) (by linarith)
     rw [neg_div] at k1 k2
     rw [neg_div, neg_div, mul_neg, neg_neg] at k3
-    exact deg_arc hc hij hu (by rw [show ip (ed k) (pt T p q' r) = 0 by linarith, zero_div]) (Or.inr ⟨neg_nonpos.1 k1, neg_nonneg.1 k2, k3⟩)
+    exact deg_arc hc hij hu (by rw [show ip (ed k) (pt T p q' r) = 0 by linarith only [h1, h2], zero_div]) (Or.inr ⟨neg_nonpos.1 k1,
+      neg_nonneg.1 k2, k3⟩)
 
 /-! ### The view along an edge
 

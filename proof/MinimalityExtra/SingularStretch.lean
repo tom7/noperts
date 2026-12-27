@@ -323,7 +323,7 @@ theorem exists_pass_of_growth {v : Fin n → ℝ³} (hv : (interior (convexHull 
   have hη0 : 0 < η := by rw [hη]; positivity
   have hηC : 3 * η * C ≤ l * c := by
     have h1 : 3 * η * (C + 1) = l * c := by rw [hη]; field_simp
-    nlinarith
+    linarith only [hη0, h1]
   have near : ∀ {f : ℕ → ℝ} {x : ℝ}, Tendsto f atTop (𝓝 x) → ∀ᶠ k in atTop, |f k - x| ≤ η := fun hf =>
     (Metric.tendsto_nhds.1 hf η hη0).mono fun k hk => by rw [Real.dist_eq] at hk; exact hk.le
   have ev0 : ∀ {f : ℕ → ℝ}, Tendsto f atTop (𝓝 1) → ∀ᶠ k in atTop, 0 < f k := fun hf => hf.eventually (lt_mem_nhds one_pos)
@@ -517,10 +517,10 @@ theorem stretched_not_similar {v : Fin n → ℝ³} {B : M₃} (hv : SpansNopert
       exact mul_le_mul_of_nonneg_left (hK y) ht.1.le
     have h4 : t * K ≤ 1 := by
       have h5 : t * (K + 1) < 1 := by rw [← lt_div_iff₀ (by positivity)]; exact ht.2
-      nlinarith [ht.1]
+      linarith only [h5, ht.1]
     have h6 : y = 0 := by
       rw [← norm_eq_zero]
-      nlinarith [norm_nonneg y, mul_le_mul_of_nonneg_right h4 (norm_nonneg y), mul_nonneg hr.le (norm_nonneg y)]
+      nlinarith only [hr, h3, h4, norm_nonneg y]
     rw [h6] at hy
     have h7 := sub_eq_zero.1 hy.symm
     rw [sub_smul, one_smul, ← h7]; abel

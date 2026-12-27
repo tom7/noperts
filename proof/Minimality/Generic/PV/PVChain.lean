@@ -57,7 +57,7 @@ theorem CU_chain_V : ∀ (n : ℕ) (A B R : List ℝ) (a e c : ℝ), A.length + 
         intro x hx
         apply hmin
         simp only [List.mem_append, List.mem_cons] at hx ⊢
-        tauto)
+        clear * - hdel hx; tauto)
     simp only [List.cons_append, List.append_assoc, List.nil_append] at hdel this ⊢
     exact hdel.trans this
   by_cases hB3 : 3 ≤ B.length
@@ -92,7 +92,7 @@ theorem CU_chain_V : ∀ (n : ℕ) (A B R : List ℝ) (a e c : ℝ), A.length + 
         intro x hx
         apply hmin
         simp only [List.mem_append, List.mem_cons] at hx ⊢
-        tauto)
+        clear * - hx; tauto)
     simp only [List.cons_append, List.append_assoc] at hdel this ⊢
     exact hdel.trans this
   -- base cases: |A|, |B| ≤ 2
@@ -204,7 +204,7 @@ theorem CU_chain_L : ∀ (n : ℕ) (A B R : List ℝ) (a e c : ℝ), A.length + 
         intro x hx
         apply hmin
         simp only [List.mem_append, List.mem_cons] at hx ⊢
-        tauto)
+        clear * - hdel hx; tauto)
     simp only [List.cons_append, List.append_assoc, List.nil_append] at hdel this ⊢
     exact hdel.trans this
   by_cases hB3 : 3 ≤ B.length
@@ -239,7 +239,7 @@ theorem CU_chain_L : ∀ (n : ℕ) (A B R : List ℝ) (a e c : ℝ), A.length + 
         intro x hx
         apply hmin
         simp only [List.mem_append, List.mem_cons] at hx ⊢
-        tauto)
+        clear * - hx; tauto)
     simp only [List.cons_append, List.append_assoc] at hdel this ⊢
     exact hdel.trans this
   -- base cases: |A|, |B| ≤ 2

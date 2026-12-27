@@ -261,7 +261,7 @@ theorem inwardMotionHasSpin : InwardMotionHasSpin := by
         have e : s * (p * (n ⬝ᵥ a) + q * (n ⬝ᵥ b)) = p * (s * (n ⬝ᵥ a)) + q * (s * (n ⬝ᵥ b)) := by ring
         have e2 : s * (n ⬝ᵥ x i) = (p + q) * (s * (n ⬝ᵥ x i)) := by rw [hpq]; ring
         rw [e]
-        nlinarith [mul_le_mul_of_nonneg_left ha hp, mul_le_mul_of_nonneg_left hb hq]
+        linarith only [e2, mul_le_mul_of_nonneg_left ha hp, mul_le_mul_of_nonneg_left hb hq]
     have hI : ∀ y ∈ interior (convexHull ℝ (Set.range x)), s * (n ⬝ᵥ y) < s * (n ⬝ᵥ x i) := by
       intro y hy
       have hnh : interior (convexHull ℝ (Set.range x)) ∈ nhds y := isOpen_interior.mem_nhds hy
@@ -280,7 +280,7 @@ theorem inwardMotionHasSpin : InwardMotionHasSpin := by
     simp only [dotProduct_add, dotProduct_smul, smul_eq_mul] at this
     have e : n ⬝ᵥ (t + z i • g) = n ⬝ᵥ t := by simp [dotProduct_add, dotProduct_smul, hng]
     rw [hng, mul_zero, add_zero] at this
-    nlinarith
+    nlinarith only [hε, this]
   obtain ⟨i, -, hi⟩ := Finset.exists_max_image Finset.univ (fun j => n ⬝ᵥ x j) Finset.univ_nonempty
   obtain ⟨j, -, hj⟩ := Finset.exists_min_image Finset.univ (fun j => n ⬝ᵥ x j) Finset.univ_nonempty
   have k1 := key 1 i (fun l => by simpa using hi l (Finset.mem_univ _)) one_ne_zero

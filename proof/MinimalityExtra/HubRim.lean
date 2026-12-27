@@ -153,7 +153,7 @@ theorem Rim.hill_low {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
     have hK : ∀ v ∈ R, v = o ∨ v = i ∨ v = l₁ ∨ v = l₂ := by
       have : R ⊆ {o, i, l₁, l₂} := by
         rcases hl with rfl | rfl
-        · refine (H.conn {o, i, a} ⟨o, by simp, ho⟩ ?_).trans (by intro v; simp; tauto)
+        · refine (H.conn {o, i, a} ⟨o, by simp, ho⟩ ?_).trans (by intro v; simp; clear * - pu pl hl1; tauto)
           intro v hv b hb
           simp only [mem_insert, mem_singleton] at hv ⊢
           rcases hv with rfl | rfl | rfl
@@ -238,7 +238,7 @@ theorem Rim.hill_low {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
       rcases all v with rfl | rfl | rfl | (rfl | rfl) | hv'
       · exact Or.inl (H.tail _ _ _ hao h ▸ hda)
       · exact easy _ (Or.inl rfl) _ _ h h'
-      · exact (hc5 _ _ h h').resolve_right (by tauto)
+      · exact (hc5 _ _ h h').resolve_right (by clear * - pl pu hl1 low hU hp; tauto)
       · exact easy _ (Or.inr (Or.inl rfl)) _ _ h h'
       · exact easy _ (Or.inr (Or.inr rfl)) _ _ h h'
       · exact hp' v hv hv' hvp _ _ h h'
@@ -606,7 +606,8 @@ theorem exists_generic {ι : Type*} [Finite ι] (y : ι → ℝ³) (u₀ u₁ u�
           (LexPos3 (-a) (-b) (-c) ∨ -a = 0 ∧ -b = 0 ∧ -c = 0 ∧ 0 < -f) := by
         simp only [LexPos3, neg_eq_zero, neg_pos]
         rcases lt_trichotomy a 0 with h | h | h <;> rcases lt_trichotomy b 0 with h' | h' | h' <;>
-          rcases lt_trichotomy c 0 with h'' | h'' | h'' <;> rcases hw'.lt_or_gt with h3 | h3 <;> tauto
+          rcases lt_trichotomy c 0 with h'' | h'' | h'' <;> rcases hw'.lt_or_gt with h3 | h3 <;>
+            (clear * - h h' h'' h3; tauto)
       rcases this with h | h
       · exact (ev_pos h).mono fun _ h _ => h.ne'
       · refine (ev_pos h).mono fun ε h _ h' => ?_

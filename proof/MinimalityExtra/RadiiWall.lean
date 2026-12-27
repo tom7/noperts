@@ -226,8 +226,8 @@ theorem rim_of_apexes (H : ∀ f ∈ bfs, Face x f) {i j : Fin 7} (F5 : {i, j, 5
   simp only [map_add, map_smul, smul_eq_mul, lin_sub, pi, pj, p5, qi, qj, q6, sub_zero, mul_zero, zero_add, add_zero] at g1 g2
   have pk := (p k).2 (by simp [ki, kj, k5])
   have qk := (q k).2 (by simp [ki, kj, k6])
-  have ht : 0 < t := by by_contra hc; nlinarith
-  have hs : 0 < s := by by_contra hc; nlinarith
+  have ht : 0 < t := by by_contra hc; nlinarith only [p6, g1, pk, hc]
+  have hs : 0 < s := by by_contra hc; nlinarith only [q5, g2, qk, hc]
   have : A x w i j k = s * A x w i j 5 + t * A x w i j 6 := by
     unfold A; rw [e]
     simp only [Minimality.det3_expand, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring

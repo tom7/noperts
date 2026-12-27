@@ -230,9 +230,9 @@ theorem sideOK_moved {T : Tri} {m : Msk} {r : Rw nv} (h : sideOK sd T m r = true
     exfalso
     rw [← h, mul_zero] at e
     have e := (mul_eq_zero.1 e).resolve_right hv.ne'
-    have a1 : (n.1 : ℝ) = 0 := by nlinarith [sq_nonneg (n.1 : ℝ), sq_nonneg (n.2.1 : ℝ), sq_nonneg (n.2.2 : ℝ)]
-    have a2 : (n.2.1 : ℝ) = 0 := by nlinarith [sq_nonneg (n.1 : ℝ), sq_nonneg (n.2.1 : ℝ), sq_nonneg (n.2.2 : ℝ)]
-    have a3 : (n.2.2 : ℝ) = 0 := by nlinarith [sq_nonneg (n.1 : ℝ), sq_nonneg (n.2.1 : ℝ), sq_nonneg (n.2.2 : ℝ)]
+    have a1 : (n.1 : ℝ) = 0 := by nlinarith only [e, sq_nonneg (n.2.1 : ℝ), sq_nonneg (n.2.2 : ℝ)]
+    have a2 : (n.2.1 : ℝ) = 0 := by nlinarith only [e, sq_nonneg (n.1 : ℝ), sq_nonneg (n.2.2 : ℝ)]
+    have a3 : (n.2.2 : ℝ) = 0 := by nlinarith only [e, sq_nonneg (n.1 : ℝ), sq_nonneg (n.2.1 : ℝ)]
     simp [ip, cr, a1, a2, a3] at k5
   · exact h
 
@@ -330,9 +330,9 @@ theorem ps_ip {σ f : V3} (hσ : Sgn σ) {ω : ℝ³} (ho : Oct σ ω) (h0 : ω 
   have k3 : (0 : ℝ) < (tw σ f).2.2 := by exact_mod_cast h3
   obtain ⟨o1, o2, o3⟩ := ho
   by_contra hc
-  have e1 : σ.1 * ω 0 = 0 := by nlinarith [mul_nonneg k1.le o1, mul_nonneg k2.le o2, mul_nonneg k3.le o3]
-  have e2 : σ.2.1 * ω 1 = 0 := by nlinarith [mul_nonneg k1.le o1, mul_nonneg k2.le o2, mul_nonneg k3.le o3]
-  have e3 : σ.2.2 * ω 2 = 0 := by nlinarith [mul_nonneg k1.le o1, mul_nonneg k2.le o2, mul_nonneg k3.le o3]
+  have e1 : σ.1 * ω 0 = 0 := by nlinarith only [k1, o1, hc, mul_nonneg k2.le o2, mul_nonneg k3.le o3]
+  have e2 : σ.2.1 * ω 1 = 0 := by nlinarith only [k2, o2, hc, mul_nonneg k1.le o1, mul_nonneg k3.le o3]
+  have e3 : σ.2.2 * ω 2 = 0 := by nlinarith only [k3, o3, hc, mul_nonneg k1.le o1, mul_nonneg k2.le o2]
   apply h0
   have n1 : (σ.1 : ℝ) ≠ 0 := by rcases hσ.1 with h | h <;> simp [h]
   have n2 : (σ.2.1 : ℝ) ≠ 0 := by rcases hσ.2.1 with h | h <;> simp [h]

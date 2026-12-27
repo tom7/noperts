@@ -581,9 +581,9 @@ theorem par_scale {σ : ℤ} {a : V3} {S : St} (h : Par σ a S) : ∃ s : ℝ, 0
   have h4 : (0 : ℝ) < σ * (S.2.1 * a.1 + S.2.2.1 * a.2.1 + S.2.2.2 * a.2.2) := by simp only [dot] at h4; exact_mod_cast h4
   have hq : (0 : ℝ) < (a.1 : ℝ) ^ 2 + a.2.1 ^ 2 + a.2.2 ^ 2 := by
     rcases (by positivity : (0 : ℝ) ≤ (a.1 : ℝ) ^ 2 + a.2.1 ^ 2 + a.2.2 ^ 2).eq_or_lt with h0 | h0
-    · have x1 : (a.1 : ℝ) = 0 := by nlinarith [sq_nonneg (a.1 : ℝ), sq_nonneg (a.2.1 : ℝ), sq_nonneg (a.2.2 : ℝ)]
-      have x2 : (a.2.1 : ℝ) = 0 := by nlinarith [sq_nonneg (a.1 : ℝ), sq_nonneg (a.2.1 : ℝ), sq_nonneg (a.2.2 : ℝ)]
-      have x3 : (a.2.2 : ℝ) = 0 := by nlinarith [sq_nonneg (a.1 : ℝ), sq_nonneg (a.2.1 : ℝ), sq_nonneg (a.2.2 : ℝ)]
+    · have x1 : (a.1 : ℝ) = 0 := by nlinarith only [h0, sq_nonneg (a.2.1 : ℝ), sq_nonneg (a.2.2 : ℝ)]
+      have x2 : (a.2.1 : ℝ) = 0 := by nlinarith only [h0, sq_nonneg (a.1 : ℝ), sq_nonneg (a.2.2 : ℝ)]
+      have x3 : (a.2.2 : ℝ) = 0 := by nlinarith only [h0, sq_nonneg (a.1 : ℝ), sq_nonneg (a.2.1 : ℝ)]
       rw [x1, x2, x3] at h4; simp at h4
     · exact h0
   refine ⟨_, div_pos h4 hq, fun p => ?_⟩
@@ -636,7 +636,7 @@ theorem frm_nonneg {H : ℕ} {w₁ w₂ w₃ : V3} {M : Mt ℤ} (h₁ : 0 ≤ li
   have a4 := mul_nonneg (mul_nonneg hp hq) t₁₂
   have a5 := mul_nonneg (mul_nonneg hp hr) t₁₃
   have a6 := mul_nonneg (mul_nonneg hq hr) t₂₃
-  nlinarith
+  linarith only [e, h, a1, a2, a3, a4, a5, a6]
 
 /-- What the test proves for one matrix: `δ = 1` means positive, `δ = 0` means nonnegative. -/
 def Tst (δ : ℤ) (H : ℕ) (w₁ w₂ w₃ : V3) (M : Mt ℤ) : Prop :=
@@ -931,11 +931,11 @@ theorem cone_of_pchkK (hs : Sml rs) {a b c : V3} (ha : Sm (2 ^ 100) a) (hb : Sm 
     have il := cone_of_pchkK hs ha hb hc hp hq hr hpq hex l H _ _ _ (fun p q r h1 h2 h3 h => by
       rw [show pt w₁ w₂ (comb 1 1 w₂ w₃) p q r = pt w₁ w₂ w₃ p (q + r) r by
         simp only [pt, comb, Prod.mk.injEq]; push_cast; refine ⟨?_, ?_, ?_⟩ <;> ring] at h
-      nlinarith [z p (q + r) r h1 (by linarith) h3 h, mul_nonneg hH h3]) h.1
+      linarith only [z p (q + r) r h1 (by linarith) h3 h, mul_nonneg hH h3]) h.1
     have ir := cone_of_pchkK hs ha hb hc hp hq hr hpq hex m H _ _ _ (fun p q r h1 h2 h3 h => by
       rw [show pt w₁ (comb 1 1 w₂ w₃) w₃ p q r = pt w₁ w₂ w₃ p q (q + r) by
         simp only [pt, comb, Prod.mk.injEq]; push_cast; refine ⟨?_, ?_, ?_⟩ <;> ring] at h
-      nlinarith [z p q (q + r) h1 h2 (by linarith) h, mul_nonneg hH h2]) h.2
+      linarith only [z p q (q + r) h1 h2 (by linarith) h, mul_nonneg hH h2]) h.2
     exact split_cases (Q := fun x => ∀ τ : ℝ × ℝ × ℝ, (D.R : ℝ) ^ 2 * (x.1 ^ 2 + x.2.1 ^ 2 + x.2.2 ^ 2) ≤ 1 →
       ¬ ∀ s ∈ rs, rowv s.c s.P (pt a b c p q r) x τ ≤ 0) one_pos one_pos il ir
   | .H g d H t, _, w₁, w₂, w₃, _, h => by
@@ -958,7 +958,7 @@ theorem hO_ok (R : ℕ) {s₁ s₂ s₃ : ℤ} (h₁ : s₁ ∈ ({1024, -1024} :
   have n : (0 : ℤ) ≤ (R : ℤ) * R := by positivity
   intro p q r hp hq hr h
   refine size_bound (g := (s₁ / 1024, s₂ / 1024, s₃ / 1024)) (d := 1024) (R := R) (by norm_num) ?_ ?_ ?_ ?_ hp hq hr h <;>
-    rcases h₁ with rfl | rfl <;> rcases h₂ with rfl | rfl <;> rcases h₃ with rfl | rfl <;> norm_num [dot] <;> nlinarith
+    rcases h₁ with rfl | rfl <;> rcases h₂ with rfl | rfl <;> rcases h₃ with rfl | rfl <;> norm_num [dot] <;> linarith only [k, n]
 
 theorem rim_of {r : Rw} (hn₁ : Sm (2 ^ 30) r.n₁) (hn₂ : Sm (2 ^ 30) r.n₂) {a b c : V3} (ha : Sm (2 ^ 100) a) (hb : Sm (2 ^ 100) b)
     (hc : Sm (2 ^ 100) c)

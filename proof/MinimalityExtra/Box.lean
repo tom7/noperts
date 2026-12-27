@@ -178,7 +178,7 @@ theorem glueLE (c : ℤ) (k p : ℝ) (hk : 0 < k) (h : c * sgR p ≤ 0) : (c : �
   unfold sgR at h
   split_ifs at h with h1 h2
   · have : (c : ℝ) ≤ 0 := by exact_mod_cast (by simpa using h)
-    nlinarith [mul_pos hk h1]
+    nlinarith only [this, mul_pos hk h1]
   · have : (0 : ℝ) ≤ c := by exact_mod_cast (by simpa using h)
     nlinarith [mul_pos hk (neg_pos.2 h2)]
   · have : p = 0 := by linarith [not_lt.1 h1, not_lt.1 h2]
@@ -188,9 +188,9 @@ theorem glueLT (c : ℤ) (k p : ℝ) (hk : 0 < k) (h : c * sgR p < 0) : (c : ℝ
   unfold sgR at h
   split_ifs at h with h1 h2
   · have : (c : ℝ) < 0 := by exact_mod_cast (by simpa using h)
-    nlinarith [mul_pos hk h1]
+    nlinarith only [this, mul_pos hk h1]
   · have : (0 : ℝ) < c := by exact_mod_cast (by simpa using h)
-    nlinarith [mul_pos hk (neg_pos.2 h2)]
+    nlinarith only [this, mul_pos hk (neg_pos.2 h2)]
   · simp at h
 
 theorem boxSign_eq (j : ℕ) (X : Fin 8) : boxSign j X = (sgZ j X : ℝ) := by
@@ -224,7 +224,7 @@ theorem depth_lt (a b c : ℝ) (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (u : ℝ³
   have g2 := glueLE _ c (u 2) hc l2
   push_cast at g0 g1 g2
   rcases l3 with l | l | l
-  · have := glueLT _ a (u 0) ha l; push_cast at this; linarith
+  · have := glueLT _ a (u 0) ha l; push_cast at this; linarith only [g1, g2, this]
   · have := glueLT _ b (u 1) hb l; push_cast at this; linarith
   · have := glueLT _ c (u 2) hc l; push_cast at this; linarith
 
@@ -252,7 +252,7 @@ theorem boxesHaveNoUnimodalView : BoxesHaveNoUnimodalView := by
     have g1 := glueLE _ (a * c) (u 1) (by positivity) c1
     have g2 := glueLE _ (a * b) (u 2) (by positivity) c2
     push_cast at g0 g1 g2
-    nlinarith
+    linarith only [d1, d2, g0, g1, g2]
   set xs : ℕ → Fin 8 := fun n => lab (n : ZMod k) with hxs
   have hx : ∀ n : ℕ, Sok e0 e1 e2 (xs n) (xs (n + 1)) := by
     intro n

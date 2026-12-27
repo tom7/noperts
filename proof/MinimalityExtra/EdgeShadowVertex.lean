@@ -63,8 +63,8 @@ theorem TriangularAt.of_threeFaces {V : Finset ℝ³} {φ ψ χ : ℝ³ →ᵃ[�
       exact div_le_div_of_nonneg_left (by linarith [(hV v hv).2.1]) (by linarith) (by linarith)
   refine ⟨a, ha, b, hb, fun v hv => ⟨(hV v hv).1, (hV v hv).2.1⟩, φa, ψa, ψb, φb, fun v hv => ?_, fun v hv e => ?_⟩
   · rcases (hV v hv).2.2 with h | h | h
-    · rw [h]; nlinarith [mul_nonneg (sub_nonneg.2 (amin v (mem_filter.2 ⟨hv, h⟩))) (neg_nonneg.2 φb.le)]
-    · rw [h]; nlinarith [mul_nonneg (sub_nonneg.2 (bmin v (mem_filter.2 ⟨hv, h⟩))) (neg_nonneg.2 ψa.le)]
+    · rw [h]; linarith only [mul_nonneg (sub_nonneg.2 (amin v (mem_filter.2 ⟨hv, h⟩))) (neg_nonneg.2 φb.le)]
+    · rw [h]; linarith only [mul_nonneg (sub_nonneg.2 (bmin v (mem_filter.2 ⟨hv, h⟩))) (neg_nonneg.2 ψa.le)]
     · obtain ⟨h1, h2⟩ := third v hv
       have := mul_le_mul_of_nonneg_right (show φ v / φ b + ψ v / ψ a ≤ 1 by linarith [(hχ v hv h).1]) hpos.le
       rw [key] at this

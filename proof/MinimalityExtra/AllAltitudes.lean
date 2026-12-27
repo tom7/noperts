@@ -77,7 +77,7 @@ theorem not_both {d x y p e z r s h a B w v t : ℝ} (g1 : x + y * B - d * a = 1
   have D0 := By.trans D1
   have f1 : e * D ≤ v * (1 - y) * z := by
     have : e * D = x * e - w * d * (1 - p) := by rw [hD, ← te]; ring
-    linarith
+    linarith only [first, this]
   have m' : (1 - y) * (1 + a - B * h + v) < (1 - h) * D := m.trans (mul_lt_mul_of_pos_left D1 h1')
   have vL := mul_pos v0 L0
   have f2 : v * (1 - y) * z ≤ v * (1 - y) := by linarith [mul_pos vL (sub_pos.2 z1)]
@@ -91,7 +91,7 @@ theorem not_both {d x y p e z r s h a B w v t : ℝ} (g1 : x + y * B - d * a = 1
     have b1 := mul_le_mul_of_nonneg_right f1 zh.le
     have b2 := mul_le_mul_of_nonneg_left second L0.le
     rw [← te] at b2
-    linarith
+    linarith only [b1, b2]
   have f4 : D * (1 - h) ≤ D * (z - h) + e * D := by linarith [mul_nonneg D0.le (sub_nonneg.2 alt)]
   have f5 : w * t * (p - r) < a * (1 - r) := by
     have wt := mul_pos w0 t0
@@ -106,7 +106,8 @@ theorem not_both_lengths {d x y p e z r s h a B W₀ W₁ W₂ : ℝ} (g1 : x + 
     (first : W₁ * x * e ≤ W₂ * (1 - y) * z + W₀ * d * (1 - p)) (second : W₂ * z * (z - h) ≤ W₁ * e * (s - e) + W₀ * (1 - p) * (p - r)) : False := by
   have c0 : W₀ / W₁ * W₁ = W₀ := div_mul_cancel₀ _ w1.ne'
   have c2 : W₂ / W₁ * W₁ = W₂ := div_mul_cancel₀ _ w1.ne'
-  refine not_both (w := W₀ / W₁) (v := W₂ / W₁) (t := (1 - p) / e) g1 g2 d0 y0 y1 e0 z1 r1 s0 h1 B1 (div_pos w0 w1) ((div_lt_iff₀ w1).2 wa) (div_pos w2 w1) (div_pos (sub_pos.2 p1) e0) ((div_le_one e0).2 (by linarith)) (div_mul_cancel₀ _ e0.ne') alt m ?_ ?_
+  refine not_both (w := W₀ / W₁) (v := W₂ / W₁) (t := (1 - p) / e) g1 g2 d0 y0 y1 e0 z1 r1 s0 h1 B1 (div_pos w0 w1) ((div_lt_iff₀ w1).2 wa)
+    (div_pos w2 w1) (div_pos (sub_pos.2 p1) e0) ((div_le_one e0).2 (by linarith only [alt'])) (div_mul_cancel₀ _ e0.ne') alt m ?_ ?_
   · refine le_of_mul_le_mul_right (a := W₁) ?_ w1
     generalize W₀ / W₁ = w at *
     generalize W₂ / W₁ = v at *
@@ -116,7 +117,7 @@ theorem not_both_lengths {d x y p e z r s h a B W₀ W₁ W₂ : ℝ} (g1 : x + 
     generalize W₀ / W₁ = w at *
     generalize W₂ / W₁ = v at *
     subst c0 c2
-    linarith
+    linarith only [second]
 
 /-- The edge `k` is short. Here `b` is the bound for the lengths of the edges `k` and `i`. -/
 theorem short {r s h a B W₀ W₁ W₂ : ℝ} (g2 : s + h * B - r * a = 1) (r1 : r < 1) (s1 : s < 1) (h0 : 0 < h) (h1 : h < 1) (a0 : 0 < a) (B0 : 0 < B) (s0 : 0 < s) (S : 0 < r + s - 1) (w1 : 0 < W₁) (wa : W₀ < a * W₁) (b : h * W₂ < (r + s - 1) * W₀) :
@@ -158,7 +159,7 @@ theorem first_products (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {
   refine close_right hik hjk.symm hij H hh hN B hperp hW s0 (by linarith) ?_ (by linarith) (.inl ?_)
   · rcases le_or_gt (prod x g i j) 0 with u | u
     · linarith [mul_nonneg s0.le (neg_nonneg.2 u)]
-    · linarith [mul_pos u (sub_pos.2 (l2.trans b1))]
+    · linarith only [c, mul_pos u (sub_pos.2 (l2.trans b1))]
   · rw [N.diag j]; linarith
 
 /-- **The test with two opposite edges**, for right angles at the tip. One of the two products is not positive. -/
@@ -221,7 +222,9 @@ theorem no_exception (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3,
   obtain ⟨k1, l1⟩ := top_values hij hjk hik H hh n
   obtain ⟨-, l3⟩ := top_values hij.symm hik hjk H hh n
   obtain ⟨k2, l2⟩ := top_values hik.symm hij hjk.symm H hh n
-  have yh := (second_vertex (r := q k i) (s := q k j) (h := q k k) (β := prod x g j i) (B := prod x g j k) (N.pos i i) (N.pos i j) (N.pos i k) (B i k hik) (by linarith) (by linarith) k1 (by linarith) (by linarith [minor hik hjk.symm hij H]) b0 b2 l3 l2 l1 o1.le a).2
+  have yh := (second_vertex (r := q k i) (s := q k j) (h := q k k) (β := prod x g j i) (B := prod x g j k) (N.pos i i) (N.pos i j)
+    (N.pos i k) (B i k hik) (by linarith only [g1]) (by linarith only [g2]) k1 (by linarith)
+    (by linarith [minor hik hjk.symm hij H]) b0 b2 l3 l2 l1 o1.le a).2
   have S : 0 < q k i + q k j - 1 := by linarith [N.one hik.symm hij hjk.symm hs]
   have two := N.two hik hjk.symm hij hs
   have h1 := N.diag_lt_one hik.symm hij hjk.symm hs (B i k hik) (B j k hjk)
@@ -229,9 +232,10 @@ theorem no_exception (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3,
   have wa : W i < -prod x g j i * W j := by linarith
   have a0 := neg_pos.2 b0
   obtain ⟨V1, V2⟩ := short (W₂ := W k) g2 (B k i hik.symm) (B k j hjk.symm) (N.pos k k) h1 a0 b1 (N.pos k j) S wj wa (by linarith)
-  have sl := slope g1 g2 k1 (by linarith) yh (add_pos a0 b1) (add_pos (o0.trans o1) (mul_pos a0 (o0.trans (o1.trans o2)))) o1.le o2 (by linarith)
+  have sl := slope g1 g2 k1 (by linarith only [k2]) yh (add_pos a0 b1) (add_pos (o0.trans o1)
+    (mul_pos a0 (o0.trans (o1.trans o2)))) o1.le o2 (by linarith only [b0, o0, o1, o2, l3])
   have ap := (apart g1 g2 sl (N.pos k k) S (by linarith) alt3 a).2
-  have m := margin (v := W k / W j) sl ap (B i k hik) (by linarith) ((div_le_one wj).2 (by linarith [mul_pos (sub_pos.2 b2) wj]))
+  have m := margin (v := W k / W j) sl ap (B i k hik) (by linarith) ((div_le_one wj).2 (by linarith only [V1, mul_pos (sub_pos.2 b2) wj]))
   -- the first test
   have T1 : W j * q i j * q j j ≤ W k * (1 - q i k) * q j k + W i * q i i * (1 - q j i) := by
     by_contra! C
@@ -243,12 +247,12 @@ theorem no_exception (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3,
   · exfalso
     have c1 : W j * q j j < W k * q j k := by
       have := (length_lt hjk hik.symm hij.symm H hN B hperp hW).2
-      linarith
+      linarith only [this]
     have c2 := mul_lt_mul_of_pos_left c1 (N.pos k k)
-    have c3 := mul_le_mul_of_nonneg_left (by linarith : 1 - q j i ≤ q j j) (mul_pos wi (N.pos k i)).le
+    have c3 := mul_le_mul_of_nonneg_left (by linarith only [alt1] : 1 - q j i ≤ q j j) (mul_pos wi (N.pos k i)).le
     have c4 := mul_lt_mul_of_pos_right wa (mul_pos (N.pos k i) (N.pos j j))
     have c5 := mul_pos (mul_pos wj (N.pos j j)) (mul_pos (N.pos k k) (sub_pos.2 b2))
-    linarith [congrArg (W j * q j j * ·) g2]
+    linarith only [T, c2, c3, c4, c5, congrArg (W j * q j j * ·) g2]
 
 end Order
 

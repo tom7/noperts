@@ -72,7 +72,7 @@ theorem ev_lexPos3 {a b c : ℝ} (h : LexPos3 a b c) :
   · filter_upwards [eventually_pos_affine (Or.inl h : 0 < b ∨ (b = 0 ∧ 0 < c)) |>.and
       self_mem_nhdsWithin] with ε ⟨h1, h2⟩
     have : (0 : ℝ) < ε := h2
-    nlinarith [mul_pos this h1]
+    linarith only [mul_pos this h1]
   · filter_upwards [self_mem_nhdsWithin] with ε hε
     have : (0 : ℝ) < ε := hε
     simpa using mul_pos (pow_pos this 2) h
@@ -83,7 +83,7 @@ private theorem ev_lexLt_inner (p q : ℝ³) (b d1 d2 : ℝ³)
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), ⟪p, b + ε • d1 + ε ^ 2 • d2⟫ < ⟪q, b + ε • d1 + ε ^ 2 • d2⟫ := by
   filter_upwards [ev_lexPos3 h] with ε hε
   simp only [inner_add_right, inner_smul_right] at hε ⊢
-  nlinarith
+  linarith only [hε]
 
 /-- **Lemma LXC (lexicographic closed cell).**  Facet signs are decided lexicographically at the
 point `b + ε d1 + ε² d2` (`ε → 0+`), and the rim depths are `RobUniLex` in the lexicographic

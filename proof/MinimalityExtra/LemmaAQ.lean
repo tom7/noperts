@@ -61,12 +61,12 @@ theorem arcs {k : ℕ} {z : ZMod k → ℝ} (hU : WeakAlternationFree z) (I J L 
   · obtain ⟨P1, P2⟩ := four hU I J S L (by omega) (by omega) (by omega) (by omega)
     rcases le_total (z (S : ZMod k)) (z (I : ZMod k)) with h | h <;>
       first
-      | exact P1 ⟨by linarith, by linarith, by linarith, by linarith⟩
+      | exact P1 ⟨by linarith only [e1], by linarith, by linarith, by linarith⟩
       | exact P2 ⟨by linarith, by linarith, by linarith, by linarith⟩
   · obtain ⟨P1, P2⟩ := four hU I J L S (by omega) (by omega) (by omega) (by omega)
     rcases le_total (z (S : ZMod k)) (z (I : ZMod k)) with h | h <;>
       first
-      | exact P1 ⟨by linarith, by linarith, by linarith, by linarith⟩
+      | exact P1 ⟨by linarith only [e1], by linarith only [e2], by linarith, by linarith⟩
       | exact P2 ⟨by linarith, by linarith, by linarith, by linarith⟩
 
 /-- Three equal entries at sorted positions give a contradiction (k ≥ 4). -/
@@ -117,12 +117,12 @@ theorem isRobustUnimodal_iff {k : ℕ} (hk : 4 ≤ k) (z : ZMod k → ℝ) :
       rcases lt_or_gt_of_ne dij with a | a <;> rcases lt_or_gt_of_ne djl with b | b <;>
         rcases lt_or_gt_of_ne dil with c | c <;>
         first
-        | exact sorted3 hU hk i.val j.val l.val (by omega) (by omega) (by omega) (by linarith) (by linarith)
-        | exact sorted3 hU hk i.val l.val j.val (by omega) (by omega) (by omega) (by linarith) (by linarith)
+        | exact sorted3 hU hk i.val j.val l.val (by omega) (by omega) (by omega) (by linarith only [eij]) (by linarith only [ejl])
+        | exact sorted3 hU hk i.val l.val j.val (by omega) (by omega) (by omega) (by linarith only [eij, ejl]) (by linarith only [ejl])
         | exact sorted3 hU hk j.val i.val l.val (by omega) (by omega) (by omega) (by linarith) (by linarith)
         | exact sorted3 hU hk j.val l.val i.val (by omega) (by omega) (by omega) (by linarith) (by linarith)
         | exact sorted3 hU hk l.val i.val j.val (by omega) (by omega) (by omega) (by linarith) (by linarith)
-        | exact sorted3 hU hk l.val j.val i.val (by omega) (by omega) (by omega) (by linarith) (by linarith)
+        | exact sorted3 hU hk l.val j.val i.val (by omega) (by omega) (by omega) (by linarith only [ejl]) (by linarith only [eij])
     · -- (R3) level pair inside a monotone run
       intro B a b c d hab hbc hcd hdk heq
       have rcb : B + b + ((c - b : ℕ) : ZMod k) = B + c := by

@@ -134,14 +134,14 @@ theorem side_arith {A C p q X₁ X₂ Y₂ : ℝ} (hA : A < 0) (hq : 0 < q)
     (X₁ = 0 ∧ X₂ = 0) ∨ (X₁ = 1 ∧ A * (1 - X₂ - Y₂) + Y₂ * C = 0) := by
   rcases h with ⟨h3, h4⟩ | ⟨h3, h4⟩
   · right
-    have h5 : X₁ ≤ 1 := by nlinarith
-    have h6 : X₁ = 1 := by nlinarith
+    have h5 : X₁ ≤ 1 := by nlinarith only [hA, h2]
+    have h6 : X₁ = 1 := by nlinarith only [hY, h3, h5]
     subst h6
     refine ⟨rfl, le_antisymm hy ?_⟩
     have h7 : q * (A * (1 - X₂ - Y₂) + Y₂ * C) = -A * ((X₂ - 1) * q - Y₂ * (p - 1)) := by linear_combination Y₂ * he
     exact nonneg_of_mul_nonneg_right (by rw [h7]; exact mul_nonneg (by linarith) h4) hq
   · left
-    have h5 : X₁ = 0 := by nlinarith
+    have h5 : X₁ = 0 := by nlinarith only [h1, hY, h3]
     subst h5
     exact ⟨rfl, by linarith⟩
 
@@ -177,11 +177,11 @@ theorem inside_arith {A B A' C p q X Y U W : ℝ} (hA : A < 0) (hA' : A' < 0) (h
       (q * (1 - X) + Y * (p - 1)) * (W * X - U * Y + U) = 0 := by ring
     have z2 := (mul_eq_zero.1 (show (p * (1 - Y) + X * (q - 1)) * (W * X - U * Y - W) = 0 by linarith)).resolve_left mb.ne'
     have z3 := (mul_eq_zero.1 (show (q * (1 - X) + Y * (p - 1)) * (W * X - U * Y + U) = 0 by linarith)).resolve_left mc.ne'
-    have hU : U = -W := by linarith
+    have hU : U = -W := by linarith only [gb, gc, z2, z3]
     subst hU
     have : W * (1 - p - q) = W * X - -W * Y + -W * q - W * p := by linear_combination -z2
     rw [← this] at ge
-    have : W ≤ 0 := by by_contra hc; nlinarith
+    have : W ≤ 0 := by by_contra hc; nlinarith only [hpq, ge, hc]
     have : W = 0 := by linarith
     exact ⟨by linarith, this⟩
 
@@ -354,7 +354,7 @@ theorem Quad.oneSide (h : Quad V φ ψ α β d a b c e) (hx : x ∈ V) (hy : y �
           (by linarith) (by linarith) (by linarith) (by linarith)
         exact ⟨by linarith [this.1], by linarith [this.2]⟩
     refine ⟨Z y - Z x, ?_⟩
-    rw [show y - x = (y - a) - (x - a) by abel, ev y, ev x, show X y = X x by linarith [key.1],
+    rw [show y - x = (y - a) - (x - a) by abel, ev y, ev x, show X y = X x by linarith only [key.1],
       show Y y = Y x by linarith [key.2]]
     module
 

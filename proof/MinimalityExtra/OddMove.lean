@@ -82,7 +82,7 @@ theorem eq_of_expose {v : ι → ℝ³} {i : ι} {n : ℝ³} (hn : ∀ j, j ≠ 
     rcases hx with hx | hx
     · rcases hy with hy | hy
       · left; rw [hx, hy, ← add_smul, hab, one_smul]
-      · right; rw [hx]; nlinarith
+      · right; rw [hx]; nlinarith only [hb, hxy, hy]
     · right; nlinarith [h2 y hy]
   have h3 : range v ⊆ {y | y = v i ∨ ⟪n, y⟫ < ⟪n, v i⟫} := by
     rintro _ ⟨j, rfl⟩
@@ -270,7 +270,7 @@ theorem _root_.MinimalityExtra.nopertWithOddMoveIsNotIsolated : NopertWithOddMov
   · have h1 : t * (M + 1) ≤ ε := by
       rw [← le_div_iff₀ (by positivity)]; exact min_le_right _ _
     rw [add_sub_cancel_left, norm_smul, Real.norm_eq_abs, abs_of_pos ht0]
-    nlinarith [hM i]
+    nlinarith only [ht0, ht1, h1, hM i]
   · obtain ⟨n, hn⟩ := exists_expose hv i
     exact ⟨n, fun j hj => strict_smul h ht0.le ht1 i n hn j hj⟩
   · rintro ⟨r, f, hr⟩

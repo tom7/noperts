@@ -69,10 +69,10 @@ theorem det3_pos_of_combo {f₁ f₂ : ℝ³ → ℝ} {N₁ N₂ : ℝ³}
     simp only [N, inner_add_left, real_inner_smul_left, ← h₁, ← h₂, h1P, h2P, sub_zero]
   have hNe : ⟪N, Q - P⟫ = 0 := by rw [hg, h1Q, h2Q]; ring
   have hNu : ⟪N, u⟫ = 0 := by
-    simp only [N, inner_add_left, real_inner_smul_left]; linarith
+    simp only [N, inner_add_left, real_inner_smul_left]; linarith only [hαβ]
   have key := det3_mul_inner_eq (w := w - P) (w' := r - P) hNe hNu
   rw [hg, hg] at key
-  nlinarith
+  nlinarith only [hr, hgr, hgw, key]
 
 /-- **Four points modulo a direction.**  `S_BCD A - S_ACD B + S_ABD C - S_ABC D`
 is parallel to `u` (`S_XYZ := det3 (Y - X) (Z - X) u`); its coefficients sum to
@@ -112,9 +112,9 @@ theorem axis_edge_pos {V : Finset ℝ³} {t t' P Q : ℝ³} (h₁ : IsFacetTrian
   have key : ∀ z ∈ V, z ≠ P → z ≠ Q → (-f₂ t) * f₁ z + (-f₁ t') * f₂ z < 0 := by
     intro z hz hzP hzQ
     by_cases hzt : z = t
-    · subst hzt; rw [f₁t]; nlinarith [hf₂ z hz htt hzP hzQ]
+    · subst hzt; rw [f₁t]; nlinarith only [f₁t', f₂t]
     by_cases hzt' : z = t'
-    · subst hzt'; rw [f₂t']; nlinarith
+    · subst hzt'; rw [f₂t']; nlinarith only [f₂t, f₁t']
     have := hf₁ z hz hzt hzP hzQ
     have := hf₂ z hz hzt' hzP hzQ
     nlinarith
@@ -134,7 +134,7 @@ theorem det3_zero_of_combo_ref {f₁ f₂ : ℝ³ → ℝ} {N₁ N₂ : ℝ³}
     simp only [N, inner_add_left, real_inner_smul_left, ← h₁, ← h₂, h1P, h2P, sub_zero]
   have hNe : ⟪N, Q - P⟫ = 0 := by rw [hg, h1Q, h2Q]; ring
   have hNu : ⟪N, u⟫ = 0 := by
-    simp only [N, inner_add_left, real_inner_smul_left]; linarith
+    simp only [N, inner_add_left, real_inner_smul_left]; linarith only [hαβ]
   have key := det3_mul_inner_eq (w := w - P) (w' := r - P) hNe hNu
   rw [hg, hg, hr, zero_mul] at key
   exact (mul_eq_zero.mp key).resolve_right hgr
@@ -170,7 +170,7 @@ theorem cross_ne_zero_of_affine {g : ℝ³ → ℝ} {N : ℝ³} (hg : ∀ y z, g
   have e : g R = ⟪N, R - P⟫ := by rw [← hg, hP, sub_zero]
   have e2 : ⟪N, Q - P⟫ = 0 := by rw [← hg, hP, hQ, sub_zero]
   rw [this, real_inner_smul_right, e2, mul_zero] at e
-  linarith
+  linarith only [hR, e]
 
 theorem det3_sub_left_eq (e x t t' : ℝ³) :
     det3 e (t - x) (t' - t) = det3 e (t - x) (t' - x) := by
