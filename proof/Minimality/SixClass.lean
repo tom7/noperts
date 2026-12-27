@@ -42,16 +42,25 @@ structure NF (V : Finset ℝ³) (D E P Q R S : ℝ³) (l m : ℝ³ → ℝ) : Pr
   H : ∃ a b : ℝ, 0 < a ∧ 0 < b ∧ 0 < a * l P + b * m P ∧ 0 < a * l Q + b * m Q ∧
     0 < a * l R + b * m R ∧ 0 < a * l S + b * m S
 
+/-- Permutation of a six-element `Finset` literal. -/
+macro "perm6" : tactic => `(tactic| first | with_reducible rfl |
+  (ext x; simp only [Finset.mem_insert, Finset.mem_singleton, or_comm, or_left_comm]))
+
+/-- `Nodup` of a list, from `h : l.Nodup` for a list `l` that has all its elements. -/
+macro "nodup6" h:ident : tactic => `(tactic|
+  (have h := $h
+   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, List.nodup_nil, and_true, not_false_eq_true,
+     eq_comm] at h ⊢
+   simp only [h, not_false_eq_true, and_self]))
+
 /-! ### Relabelling -/
 
 private theorem NF.swapPQ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) : NF V D E Q P R S l m := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, H⟩ := h
   refine ⟨six, ?_, ?_, hl, hm, lD, mD, lE, mE, ?_⟩
-  · rw [eq]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
-  · simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
-      List.nodup_nil, and_true, not_false_eq_true] at nodup ⊢
-    tauto
+  · rw [eq]; perm6
+  · nodup6 nodup
   · obtain ⟨a, b, ha, hb, h1, h2, h3, h4⟩ := H
     exact ⟨a, b, ha, hb, h2, h1, h3, h4⟩
 
@@ -59,10 +68,8 @@ private theorem NF.swapQR {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ 
     (h : NF V D E P Q R S l m) : NF V D E P R Q S l m := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, H⟩ := h
   refine ⟨six, ?_, ?_, hl, hm, lD, mD, lE, mE, ?_⟩
-  · rw [eq]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
-  · simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
-      List.nodup_nil, and_true, not_false_eq_true] at nodup ⊢
-    tauto
+  · rw [eq]; perm6
+  · nodup6 nodup
   · obtain ⟨a, b, ha, hb, h1, h2, h3, h4⟩ := H
     exact ⟨a, b, ha, hb, h1, h3, h2, h4⟩
 
@@ -70,10 +77,8 @@ private theorem NF.swapRS {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ 
     (h : NF V D E P Q R S l m) : NF V D E P Q S R l m := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, H⟩ := h
   refine ⟨six, ?_, ?_, hl, hm, lD, mD, lE, mE, ?_⟩
-  · rw [eq]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
-  · simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
-      List.nodup_nil, and_true, not_false_eq_true] at nodup ⊢
-    tauto
+  · rw [eq]; perm6
+  · nodup6 nodup
   · obtain ⟨a, b, ha, hb, h1, h2, h3, h4⟩ := H
     exact ⟨a, b, ha, hb, h1, h2, h4, h3⟩
 
@@ -82,21 +87,12 @@ theorem NF.mirror {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
     (h : NF V D E P Q R S l m) : NF V E D S R Q P m l := by
   obtain ⟨six, eq, nodup, hl, hm, lD, mD, lE, mE, H⟩ := h
   refine ⟨six, ?_, ?_, hm, hl, mE, lE, mD, lD, ?_⟩
-  · rw [eq]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
-  · simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
-      List.nodup_nil, and_true, not_false_eq_true] at nodup ⊢
-    tauto
+  · rw [eq]; perm6
+  · nodup6 nodup
   · obtain ⟨a, b, ha, hb, h1, h2, h3, h4⟩ := H
     exact ⟨b, a, hb, ha, by linarith, by linarith, by linarith, by linarith⟩
 
 /-! ### The case table (Theorem 10.4) -/
-
-/-- Permutation of a six-element `Finset` literal. -/
-macro "perm6" : tactic => `(tactic| first | with_reducible rfl | (ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; constructor <;> intro h <;> rcases h with h | h | h | h | h | h <;> simp only [h, true_or, or_true]))
-
-/-- `Nodup` of a permuted six-element list, from the pairwise distinctness in
-context. -/
-macro "nodup6" : tactic => `(tactic| (simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or, List.nodup_nil, and_true, not_false_eq_true]; (repeat' constructor); all_goals (intro h; subst h; contradiction)))
 
 /-- The order lemma for classes `I` and `III` (uses `(H)`). -/
 private theorem g_I_III {l m : ℝ³ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {x z : ℝ³}
@@ -155,29 +151,29 @@ private theorem NF.case_oct {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ�
   have hVs : V = {P, Q, D, E, R, S} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
   exact hasInwardMotion_octahedron ⟨
-    by nodup6,
-    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+    by nodup6 nodup,
+    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSQ),
-    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := R) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sRQ),
-    isFacetTriangle_of_gale (X := Q) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := Q) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sSQ),
-    isFacetTriangle_of_gale (X := Q) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := Q) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sRQ),
-    isFacetTriangle_of_gale (X := P) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSP),
-    isFacetTriangle_of_gale (X := P) (Y := E) (Z := R) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := E) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sRP),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sSP),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sRP)⟩
 
@@ -208,30 +204,30 @@ private theorem NF.case_bicap₁ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m :
   have hVs : V = {Q, P, S, R, E, D} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
   exact hasInwardMotion_bicappedTetrahedron ⟨
-    by nodup6,
-    affineIndependent_of_gale (X := E) (Y := D) six hl hm (by perm6) (by nodup6) (by norm_num [gED]),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6)
+    by nodup6 nodup,
+    affineIndependent_of_gale (X := E) (Y := D) six hl hm (by perm6) (by nodup6 nodup) (by norm_num [gED]),
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sRP),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := Q) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := Q) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sQP),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sSP),
-    isFacetTriangle_of_gale (X := R) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := R) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSR),
-    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSQ),
-    isFacetTriangle_of_gale (X := P) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSP),
-    isFacetTriangle_of_gale (X := D) (Y := R) (Z := E) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := D) (Y := R) (Z := E) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gDW]; linarith) (by rw [gWE]; linarith)
       (by norm_num [gED]),
-    isFacetTriangle_of_gale (X := D) (Y := Q) (Z := E) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := D) (Y := Q) (Z := E) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gDW]; linarith) (by rw [gWE]; linarith)
       (by rw [gED]; norm_num)⟩
 
@@ -262,30 +258,30 @@ private theorem NF.case_bicap₂ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m :
   have hVs : V = {R, D, Q, S, E, P} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
   exact hasInwardMotion_bicappedTetrahedron ⟨
-    by nodup6,
-    affineIndependent_of_gale (X := E) (Y := P) six hl hm (by perm6) (by nodup6) (by rw [gEW]; exact hPl.ne'),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6)
+    by nodup6 nodup,
+    affineIndependent_of_gale (X := E) (Y := P) six hl hm (by perm6) (by nodup6 nodup) (by rw [gEW]; exact hPl.ne'),
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sSP),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sRP),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := Q) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := Q) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sQP),
-    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSQ),
-    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := R) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sRQ),
-    isFacetTriangle_of_gale (X := D) (Y := Q) (Z := E) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := D) (Y := Q) (Z := E) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gDW]; linarith) (by rw [gWE]; linarith)
       (by norm_num [gED]),
-    isFacetTriangle_of_gale (X := P) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSP),
-    isFacetTriangle_of_gale (X := P) (Y := E) (Z := R) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := E) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sRP)⟩
 
@@ -315,28 +311,28 @@ private theorem NF.case_T4 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
   have hVs : V = {R, D, Q, S, E, P} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
   exact hasInwardMotion_T4 ⟨
-    by nodup6,
-    affineIndependent_of_gale (X := E) (Y := P) six hl hm (by perm6) (by nodup6) (by rw [gEW]; exact hPl.ne'),
-    isFacet_quad_of_gale (X := D) (Y := Q) six hl hm (by perm6) (by nodup6)
+    by nodup6 nodup,
+    affineIndependent_of_gale (X := E) (Y := P) six hl hm (by perm6) (by nodup6 nodup) (by rw [gEW]; exact hPl.ne'),
+    isFacet_quad_of_gale (X := D) (Y := Q) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gDW, hQm, neg_zero])
       (by rw [gDW, show galeD l m Q P = l Q * m P - m Q * l P from rfl, hQm]
-          nlinarith [mul_pos hQl (mul_pos_of_neg_of_neg hPm hPm)]),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6)
+          linarith only [mul_pos hQl (mul_pos_of_neg_of_neg hPm hPm)]),
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sSP),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sRP),
-    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSQ),
-    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := R) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sRQ),
-    isFacetTriangle_of_gale (X := P) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSP),
-    isFacetTriangle_of_gale (X := P) (Y := E) (Z := R) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := E) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sRP)⟩
 
@@ -366,28 +362,28 @@ private theorem NF.case_T5 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
   have hVs : V = {Q, P, R, E, S, D} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
   exact hasInwardMotion_cappedSquarePyramid_all ⟨
-    by nodup6,
-    affineIndependent_of_gale (X := S) (Y := D) six hl hm (by perm6) (by nodup6) (by rw [gWD]; exact hSm.ne'),
-    isFacet_quad_of_gale (X := D) (Y := Q) six hl hm (by perm6) (by nodup6)
+    by nodup6 nodup,
+    affineIndependent_of_gale (X := S) (Y := D) six hl hm (by perm6) (by nodup6 nodup) (by rw [gWD]; exact hSm.ne'),
+    isFacet_quad_of_gale (X := D) (Y := Q) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gDW, hQm, neg_zero])
       (by rw [gDW, show galeD l m Q S = l Q * m S - m Q * l S from rfl, hQm]
-          nlinarith [mul_pos hQl (mul_pos hSm hSm)]),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6)
+          linarith only [mul_pos hQl (mul_pos hSm hSm)]),
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sSP),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sRP),
-    isFacetTriangle_of_gale (X := D) (Y := R) (Z := E) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := D) (Y := R) (Z := E) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gDW]; linarith) (by rw [gWE]; linarith)
       (by norm_num [gED]),
-    isFacetTriangle_of_gale (X := R) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := R) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSR),
-    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
-      (by rw [gWE]; linarith) (by rw [gEW]; linarith)
+    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
+      (by rw [gWE]; linarith only [hQl]) (by rw [gEW]; linarith)
       (sSQ),
-    isFacetTriangle_of_gale (X := P) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSP)⟩
 
@@ -416,25 +412,25 @@ private theorem NF.case_T3 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
   have hVs : V = {R, D, P, E, Q, S} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
   exact hasInwardMotion_T3 ⟨
-    by nodup6,
-    affineIndependent_of_gale (X := E) (Y := Q) six hl hm (by perm6) (by nodup6) (by rw [gEW]; exact hQl.ne'),
-    isFacet_quad_of_gale (X := D) (Y := Q) six hl hm (by perm6) (by nodup6)
+    by nodup6 nodup,
+    affineIndependent_of_gale (X := E) (Y := Q) six hl hm (by perm6) (by nodup6 nodup) (by rw [gEW]; exact hQl.ne'),
+    isFacet_quad_of_gale (X := D) (Y := Q) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gDW, hQm, neg_zero])
       (by rw [gDE, gWE]; linarith),
-    isFacet_quad_of_gale (X := E) (Y := R) six hl hm (by perm6) (by nodup6)
+    isFacet_quad_of_gale (X := E) (Y := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gEW, hRl])
       (by rw [gEW, show galeD l m R Q = l R * m Q - m R * l Q from rfl, hRl, hQm]
-          nlinarith [mul_pos hRm (mul_pos hQl hQl)]),
-    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+          linarith only [mul_pos hRm (mul_pos hQl hQl)]),
+    isFacetTriangle_of_gale (X := Q) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSQ),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := R) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sRP),
-    isFacetTriangle_of_gale (X := P) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := E) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWE]; linarith) (by rw [gEW]; linarith)
       (sSP),
-    isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6)
+    isFacetTriangle_of_gale (X := P) (Y := D) (Z := S) six hl hm (by perm6) (by nodup6 nodup)
       (by rw [gWD]; linarith) (by rw [gDW]; linarith)
       (sSP)⟩
 
@@ -771,7 +767,7 @@ theorem hasInwardMotion_of_split {V : Finset ℝ³} (hS : Six V) {D E : ℝ³} (
       by_cases h2 : x = E; · exact Or.inr (Or.inl h2)
       have := (hmemW x).mpr ⟨h2, h1, hx⟩
       simp only [Finset.mem_insert, Finset.mem_singleton] at this
-      tauto
+      clear * - this h1 h2; tauto
     · rintro (rfl | rfl | rfl | rfl | rfl | rfl) <;> assumption
   have hnd : [D, E, P, Q, R, S].Nodup := by
     simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
