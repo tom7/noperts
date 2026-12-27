@@ -10123,6 +10123,110 @@ def RightAngledTipAndCyclicTriangleIsLocallyRupert : Prop :=
 
 end LargeCoordinates
 
+section LargeEntry
+
+/-! ## Right angles at the tip, and one coefficient larger than one
+
+The solid is `tipAndTwoTriangles p q`, with `A l = ∑ m, q l m • p m`. The matrix `b` and the numbers `c` describe the nine faces around the tip as in `HasFacesAroundTheTip`, and `∑ l, H l * v l = 1` is the plane of the tenth face `A 0`, `A 1`, `A 2`. -/
+
+open scoped RealInnerProductSpace
+
+/-- **The view through two piercing points.** The lengths and the angles are arbitrary, and the coefficients `q` can be larger than `1`. For two indices `i` and `j`, look from the tip along the point `u` of the plane of `p 0`, `p 1`, `p 2` with the coordinates `c i`, `c j`, and `1 - c i - c j` for the third index `k`. The two
+inequalities say that the faces `p i`, `A j`, `A k` and `p j`, `A i`, `A k` are visible in this direction. If the solid is not locally Rupert, then neither `p i` nor `p j` is higher than `p k` or `A k`. The same is true if the tip is replaced by any points of the solid: `V` contains the other six vertices, and it is a set of points
+of the solid. For example, `V` is the solid itself.
+
+`ViewThroughTwoPiercingPointsOfSolidThatIsNotLocallyRupert` has a stronger hypothesis: There, the `b l m` are positive, and this implies the two inequalities.
+
+For example, the Septopert (`q l l = 2 / 7` and `q l m = 11 / 14`) has `c l = 1 / 3`, and both inequalities are `2 / 7 < 11 / 14`. The three `p l` have the same height.
+
+Why: After a small tilt, the outline is `p i`, `p k`, `p j`, `A k`. The segment from `p i` to `p j` is an edge of the lower side of the solid, so the other diagonal, from `p k` to `A k`, is above it. If there are two hills, then `p k` and `A k` are the peaks. No other face matters: Four edges between a visible and a hidden face that
+form a closed path are the whole outline. -/
+def HeightsInTheViewThroughTwoPiercingPoints : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) (i j k : Fin 3) (V : Finset ℝ³), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → i ≠ j → j ≠ k → i ≠ k →
+    (∀ l, p l ∈ V) → (∀ l, ∑ m, q l m • p m ∈ V) → (V : Set ℝ³) ⊆ convexHull ℝ (tipAndTwoTriangles p q : Set ℝ³) → ¬ IsLocallyRupert V →
+    (1 - c i - c j) * (∑ m, q j m - 1) < q j k → (1 - c i - c j) * (∑ m, q i m - 1) < q i k →
+    let A := fun l => ∑ m, q l m • p m
+    let u := c i • p i + c j • p j + (1 - c i - c j) • p k
+    ⟪p i, u⟫ ≤ ⟪p k, u⟫ ∧ ⟪p j, u⟫ ≤ ⟪p k, u⟫ ∧ ⟪p i, u⟫ ≤ ⟪A k, u⟫ ∧ ⟪p j, u⟫ ≤ ⟪A k, u⟫
+
+/-- **All views with the outline `p j`, `p k`, `A j`, `A k`.** The conditions on `r` are those of `QuadrilateralViewWithOneHillIsLocallyRupert`, but with `0 < r i`: The tip is hidden in the direction `u`. The lengths and the angles are arbitrary. Suppose that the solid is not locally Rupert. (As in
+`HeightsInTheViewThroughTwoPiercingPoints`, the tip can also be replaced by any points `V` of the solid.) Then one inequality for the coefficients, which does not contain `r`, decides which two corners are the higher ones: If `q k i * (q j k + q j j - 1) ≤ q j i * (q k k + q k j - 1)`, then neither `p j` nor `A j` is
+higher than `p k` or `A k`. For `≥`, it is the other way round.
+
+For example, let `q l l = 1 / 2` and `q l m = 5 / 4` for `l ≠ m`, with `r i = 2`, `r j = r k = 7`. Then both sides of the inequality are equal, so all four corners must have the same height, or the solid is locally Rupert.
+
+Why: Two hills on four corners mean that both ends of one diagonal of the outline are higher than both ends of the other one. Then this diagonal is higher at the point where the two cross in the shadow. The two sides of the inequality compare the heights at this point, and the result is the same for all these views. -/
+def HeightsInAQuadrilateralView : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j k : Fin 3) (r : Fin 3 → ℝ) (V : Finset ℝ³), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    i ≠ j → j ≠ k → i ≠ k → (∀ l, p l ∈ V) → (∀ l, ∑ m, q l m • p m ∈ V) → (V : Set ℝ³) ⊆ convexHull ℝ (tipAndTwoTriangles p q : Set ℝ³) → ¬ IsLocallyRupert V →
+    let A := fun l => ∑ m, q l m • p m
+    let u := ∑ l, r l • p l
+    0 < r i → r i ≤ c i * ∑ l, r l → c j * ∑ l, r l ≤ r j → c k * ∑ l, r l ≤ r k →
+    ∑ l, b i l * r l ≤ 0 → 0 ≤ ∑ l, b j l * r l → 0 ≤ ∑ l, b k l * r l → 0 < ∑ l, H l * r l →
+    (q k i * (q j k + q j j - 1) ≤ q j i * (q k k + q k j - 1) → ⟪p j, u⟫ ≤ ⟪p k, u⟫ ∧ ⟪A j, u⟫ ≤ ⟪p k, u⟫ ∧ ⟪p j, u⟫ ≤ ⟪A k, u⟫ ∧ ⟪A j, u⟫ ≤ ⟪A k, u⟫) ∧
+    (q j i * (q k k + q k j - 1) ≤ q k i * (q j k + q j j - 1) → ⟪p k, u⟫ ≤ ⟪p j, u⟫ ∧ ⟪A k, u⟫ ≤ ⟪p j, u⟫ ∧ ⟪p k, u⟫ ≤ ⟪A j, u⟫ ∧ ⟪A k, u⟫ ≤ ⟪A j, u⟫)
+
+/-- **Right angles at the tip, and a coefficient larger than one.** Suppose that `p 0`, `p 1`, `p 2` are perpendicular to each other and that `q i j` is larger than `1`. The other coefficients are arbitrary. All conditions are inequalities for the coefficients, so the solid is locally Rupert for all lengths of the three edges at the
+tip. The tip can also be replaced by any points of the solid: `V` contains the other six vertices, and it is a set of points of the solid. In particular, the tip can be any point `∑ l, t l • p l` with `0 ≤ t l` and a sum of at most `1`.
+
+The conditions are, with `q i j + q i k - 1` as the coordinate `k` of a direction `v` whose coordinate `i` is `q i i` and whose coordinate `j` is `0`:
+- In the direction `v`, the face `p i`, `A j`, `A k` is not hidden, and the face `A 0`, `A 1`, `A 2` is visible.
+- In the view `u` of `HeightsInTheViewThroughTwoPiercingPoints`, the face `p i`, `A j`, `A k` is visible.
+- In this view the face `p j`, `A i`, `A k` is visible, too, or the inequality `D` holds, where `D` is `q k j * (q i k + q i i - 1) ≤ q i j * (q k k + q k i - 1)`.
+- `D` is false, or `q k k ≤ q i k` and `(1 - c i - c j) * (q k i - q i i) < (1 - c i) * (q i k - q k k)`. For the last inequality it is enough that `q k k < q i k` and `q k k + q k i ≤ q i i + q i k`.
+
+An example with `i`, `j`, `k = 0, 1, 2` is `q = ![![1/3, 4/3, 4/3], ![2/3, 1/3, 4/3], ![2/3, 1, 1/3]]`, where `D` is false. For `q = ![![1/3, 4/3, 2/3], ![2/3, 1/3, 4/3], ![2/3, 4/3, 1/3]]` it is true.
+
+Why: Suppose that the solid is not locally Rupert. The view `u` shows that `p i` is not higher than `p k`. For right angles this is an upper bound for the ratio of the squared lengths of `p i` and `p k`. Now look along `v`, with a small tilt. Because `q i j` is larger than `1`, the face `p j`, `A i`, `A k` is hidden, and the outline is
+`p i`, `p k`, `A i`, `A k`. (In the Septopert this face is visible in all directions between `p i` and `p k`.) By `HeightsInAQuadrilateralView` there are two cases. If `D` is false, then `p i` is not lower than `p k` in the direction `v`. If `D` is true, then `A i` is not higher than `A k`. Both contradict the upper bound. -/
+def RightAngledTipWithALargeCoefficientIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j k : Fin 3) (V : Finset ℝ³), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → i ≠ j → j ≠ k → i ≠ k → (∀ l, p l ∈ V) → (∀ l, ∑ m, q l m • p m ∈ V) → (V : Set ℝ³) ⊆ convexHull ℝ (tipAndTwoTriangles p q : Set ℝ³) →
+    1 < q i j → 0 ≤ q i i + b i k * (q i j + q i k - 1) → 0 < H i * q i i + H k * (q i j + q i k - 1) →
+    (1 - c i - c j) * (∑ m, q j m - 1) < q j k →
+    ((1 - c i - c j) * (∑ m, q i m - 1) < q i k ∨ q k j * (q i k + q i i - 1) ≤ q i j * (q k k + q k i - 1)) →
+    (q i j * (q k k + q k i - 1) < q k j * (q i k + q i i - 1) ∨ q k k ≤ q i k ∧ (1 - c i - c j) * (q k i - q i i) < (1 - c i) * (q i k - q k k)) →
+    IsLocallyRupert V
+
+/-- **One hill at the view along an edge of the triangle.** The lengths and the angles are arbitrary, and the coefficients can be larger than `1`. Look from `p k` to `p j`. The first two conditions say that the faces `p i`, `A j`, `A k` and `A 0`, `A 1`, `A 2` are hidden in the direction `u`. Then, after a small tilt, the outline is
+the pentagon tip, `p i`, `A j`, `A i`, `p k`. The tip has the height `0`. Suppose that `p k` is higher than the tip, that `A j` is higher than `p i`, and that `A i` is higher than one of its neighbors `A j` and `p k`. Then the solid is locally Rupert.
+
+An example is `q = ![![1/3, 7/6, 3/2], ![7/6, 1/2, 2/3], ![1/2, 3/2, 1/2]]`, with `i`, `j`, `k = 0, 1, 2` and perpendicular `p l` of length `1`. The heights of `p k`, `A j`, `A i` are `1`, `1/6`, `1/3`.
+
+Why: The tip is lower than `p k`, and `p i` is lower than `A j`. So only `A j`, `A i`, `p k` can be peaks, and `A i` is not lower than both neighbors. So there is one hill. -/
+def ViewAlongAnEdgeWithOneHillIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j k : Fin 3), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    i ≠ j → j ≠ k → i ≠ k → b i k < b i j → H k < H j →
+    let A := fun l => ∑ m, q l m • p m
+    let u := p k - p j
+    0 < ⟪p k, u⟫ → ⟪p i, u⟫ < ⟪A j, u⟫ → (⟪A j, u⟫ < ⟪A i, u⟫ ∨ ⟪p k, u⟫ < ⟪A i, u⟫) → IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **Right angles at the tip: a view through two piercing points and a view along an edge.** Suppose that `p 0`, `p 1`, `p 2` are perpendicular to each other. All conditions are inequalities for the coefficients, so the solid is locally Rupert for all lengths of the three edges at the tip. No coefficient has to be larger than `1`. Let
+`w = 1 - c i - c j`. The conditions are:
+- The first two are those of `HeightsInTheViewThroughTwoPiercingPoints`.
+- `b i k < b i j` and `H k < H j`: In the direction from `p k` to `p j`, the faces `p i`, `A j`, `A k` and `A 0`, `A 1`, `A 2` are hidden.
+- `q i j * w < q i k * c j` and `q j j * w < q j k * c j`.
+- `q j i` is smaller than `1`, or one of two other conditions holds. The first one says that `A i` is higher than `A j` in the view along the edge. The second one has two inequalities, each for `y = 0` and for `y = w`.
+
+An example with `i`, `j`, `k = 0, 1, 2` and all coefficients smaller than `1` is `q = ![![1/6, 2/3, 5/6], ![2/3, 1/3, 5/6], ![1/2, 5/6, 1/6]]`. Examples for the two other conditions are `![![1/3, 7/6, 3/2], ![7/6, 1/2, 2/3], ![1/2, 3/2, 1/2]]` and `![![1/3, 1/3, 4/3], ![4/3, 1/3, 4/3], ![1/3, 1, 1/3]]`.
+
+The theorem does not apply to the Septopert, as it must be: There `H j = H k`. This is so for each solid with a mirror that exchanges the edges `j` and `k`.
+
+Why: Let `W l` be the squared length of `p l`, and suppose that the solid is not locally Rupert. The view through two piercing points gives `W j * c j ≤ W k * w`. So the two inequalities with `w` say that `A i` and `A j` are higher than the tip in the direction from `p j` to `p k`. If `q j i < 1`, then `EdgeViewOfRightAngledTipIsLocallyRupert`
+applies. Otherwise use `ViewAlongAnEdgeWithOneHillIsLocallyRupert` or `EdgeViewWithAFarCornerIsLocallyRupert`. The last inequality there is linear in the ratio `W j / W k`, up to a positive factor, so it is enough to know it at both ends of the interval for this ratio. -/
+def RightAngledTipWithARowAndAnEdgeViewIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j k : Fin 3), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → i ≠ j → j ≠ k → i ≠ k →
+    let w := 1 - c i - c j
+    w * (∑ m, q j m - 1) < q j k → w * (∑ m, q i m - 1) < q i k → b i k < b i j → H k < H j →
+    q i j * w < q i k * c j → q j j * w < q j k * c j →
+    (q j i < 1 ∨ q j k ≤ q i k ∧ (q i j - q j j) * w < (q i k - q j k) * c j ∨
+      q i i < q j i ∧ ∀ y, y = 0 ∨ y = w → (q j k * c j - q j j * y) * q i i < (q i k * c j - q i j * y) * q j i ∧
+        (q j k * c j - q j j * y) * (q j i - 1) * (q i j * (q i j + q i k - 1)) < (q i k * c j - q i j * y) * q i i * (q j j * (q j j + q j k))) →
+    IsLocallyRupert (tipAndTwoTriangles p q)
+
+end LargeEntry
+
 section TipGoesDown
 
 /-! ## A vertex that moves into the solid

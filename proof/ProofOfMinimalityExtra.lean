@@ -189,6 +189,7 @@ public import MinimalityExtra.SameFacesBelowOne
 public import MinimalityExtra.LowerTipTests
 public import MinimalityExtra.LevelOfACorner
 public import MinimalityExtra.AltitudeFeet
+public import MinimalityExtra.LargeEntry
 public import MinimalityExtra.TwoEdgeViews
 public import MinimalityExtra.KiteShadow
 public import MinimalityExtra.TrapezoidShadow
@@ -3774,3 +3775,38 @@ example : MinimalityExtra.VerticesOverTheFeetOfTheAltitudesOfNopert := Minimalit
 
 /-- info: 'MinimalityExtra.AltitudeFeet.exampleFeet_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AltitudeFeet.exampleFeet_isLocallyRupert'
+
+-- A large coefficient, for a solid of the type of the Septopert with right angles at the tip.
+example : MinimalityExtra.HeightsInTheViewThroughTwoPiercingPoints := MinimalityExtra.heightsInTheViewThroughTwoPiercingPoints
+/-- info: 'MinimalityExtra.heightsInTheViewThroughTwoPiercingPoints' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsInTheViewThroughTwoPiercingPoints
+example : MinimalityExtra.HeightsInAQuadrilateralView := MinimalityExtra.heightsInAQuadrilateralView
+/-- info: 'MinimalityExtra.heightsInAQuadrilateralView' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsInAQuadrilateralView
+example : MinimalityExtra.RightAngledTipWithALargeCoefficientIsLocallyRupert := MinimalityExtra.rightAngledTipWithALargeCoefficientIsLocallyRupert
+/-- info: 'MinimalityExtra.rightAngledTipWithALargeCoefficientIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipWithALargeCoefficientIsLocallyRupert
+example : MinimalityExtra.ViewAlongAnEdgeWithOneHillIsLocallyRupert := MinimalityExtra.viewAlongAnEdgeWithOneHillIsLocallyRupert
+/-- info: 'MinimalityExtra.viewAlongAnEdgeWithOneHillIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewAlongAnEdgeWithOneHillIsLocallyRupert
+example : MinimalityExtra.RightAngledTipWithARowAndAnEdgeViewIsLocallyRupert := MinimalityExtra.rightAngledTipWithARowAndAnEdgeViewIsLocallyRupert
+/-- info: 'MinimalityExtra.rightAngledTipWithARowAndAnEdgeViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipWithARowAndAnEdgeViewIsLocallyRupert
+/-- info: 'MinimalityExtra.LargeEntry.large_simple' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeEntry.large_simple
+/-- info: 'MinimalityExtra.LargeEntry.low_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeEntry.low_isLocallyRupert
+/-- info: 'MinimalityExtra.LargeEntry.high_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeEntry.high_isLocallyRupert
+/-- info: 'MinimalityExtra.LargeEntry.small_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeEntry.small_isLocallyRupert
+/-- info: 'MinimalityExtra.LargeEntry.second_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeEntry.second_isLocallyRupert
+/-- info: 'MinimalityExtra.LargeEntry.second_view' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeEntry.second_view
+/-- info: 'MinimalityExtra.LargeEntry.third_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeEntry.third_isLocallyRupert
+/-- info: 'MinimalityExtra.LargeEntry.low_long' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeEntry.low_long
+/-- info: 'MinimalityExtra.LargeEntry.sixLarge_long' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeEntry.sixLarge_long
