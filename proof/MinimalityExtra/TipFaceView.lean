@@ -65,6 +65,19 @@ theorem det3_of_perp {a b c u : ℝ³} (hu : u ≠ 0) (ha : ⟪a, u⟫ = 0) (hb 
     ((c 1 * a 2 - c 2 * a 1) * u 0 + (c 2 * a 0 - c 0 * a 2) * u 1 + (c 0 * a 1 - c 1 * a 0) * u 2) * hb +
     ((a 1 * b 2 - a 2 * b 1) * u 0 + (a 2 * b 0 - a 0 * b 2) * u 1 + (a 0 * b 1 - a 1 * b 0) * u 2) * hc
 
+/-- The view along `u` shows a plane with the normal `N` as a line, and `p ↦ det3 p N u` is the position on it. The formula gives the side of the line on which a point `z` is seen. -/
+private theorem side_of_line {N p q u z : ℝ³} (hu : ⟪N, u⟫ = 0) (h : ⟪N, q - p⟫ = 0) :
+    ⟪N, N⟫ * det3 (q - p) (z - p) u = (det3 q N u - det3 p N u) * ⟪N, z - p⟫ := by
+  have e1 := congrArg (fun y => ⟪y, z - p⟫) (cross_of_perp hu h)
+  simp only [real_inner_smul_left] at e1
+  have e2 : ⟪cross u (q - p), z - p⟫ = det3 (q - p) (z - p) u := by rw [← det3_eq]; simp only [det3_expand, PiLp.sub_apply]; ring
+  have e3 : ⟪N, cross u (q - p)⟫ = det3 q N u - det3 p N u := by simp only [det3_expand, inner3]; simp [cross]; ring
+  rwa [e2, e3] at e1
+
+/-- The same points, from the next one. -/
+private theorem det3_next (a b c w : ℝ³) : det3 (b - a) (c - a) w = det3 (c - b) (a - b) w := by
+  simp only [det3_expand, PiLp.sub_apply]; ring
+
 /-- A linear function on a convex quadrilateral `0 a b c` does not have two opposite corners above the two others. -/
 theorem not_alternating {A B C a b c : ℝ} (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (h : B < A + C) (e : A * a + C * c = B * b)
     (a0 : a < 0) (c0 : c < 0) (ab : a < b) (cb : c < b) : False := by
@@ -418,7 +431,19 @@ theorem view_ne_zero {ε : ℝ} (hV : V = Finset.univ.image x) (hP : ∀ f ∈ f
     linarith
   · linarith [e y, weak_side hV F2 y hy]
 
-set_option maxHeartbeats 1000000 in
+/-- The normal of the face `0 1 6` from its vertices in any order. -/
+private theorem normal_of_order (x : Fin 7 → ℝ³) {i j k : Fin 7} (h : i = 0 ∧ j = 1 ∧ k = 6 ∨ i = 0 ∧ j = 6 ∧ k = 1 ∨ i = 1 ∧ j = 0 ∧ k = 6 ∨
+    i = 1 ∧ j = 6 ∧ k = 0 ∨ i = 6 ∧ j = 0 ∧ k = 1 ∨ i = 6 ∧ j = 1 ∧ k = 0) :
+    cross (x k - x i) (x j - x i) = cross (x 0 - x 6) (x 1 - x 6) ∨ cross (x k - x i) (x j - x i) = -cross (x 0 - x 6) (x 1 - x 6) := by
+  have swap : ∀ a b : ℝ³, cross a b = -cross b a := fun a b => by ext l; fin_cases l <;> simp [cross] <;> ring
+  rcases h with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
+  · right; rw [swap, ← cross_shift (x 6)]
+  · left; rw [← cross_shift (x 6)]
+  · left; rw [← cross_shift (x 0), ← cross_shift (x 6)]
+  · right; rw [swap, ← cross_shift (x 0), ← cross_shift (x 6)]
+  · right; rw [swap]
+  · left; rfl
+
 /-- **The view in the plane of the face `0 1 6`, perpendicular to the edge `3 4`.** -/
 theorem isLocallyRupert_of_face_view (H : ∀ f ∈ TypeOfFaces.capFaces, ∃ φ : ℝ³ →ᵃ[ℝ] ℝ, ∀ i, (i ∈ f → φ (x i) = 0) ∧ (i ∉ f → φ (x i) < 0))
     (hu : u = cross (cross (x 0 - x 6) (x 1 - x 6)) (x 3 - x 4))
@@ -463,18 +488,13 @@ theorem isLocallyRupert_of_face_view (H : ∀ f ∈ TypeOfFaces.capFaces, ∃ φ
     have pe : ⟪N, x j - x i⟫ = 0 := by
       have := onF i hi; have := onF j hj
       simp only [inner_sub_right] at *; linarith
-    have e1 := congrArg (fun p => ⟪p, x k - x i⟫) (cross_of_perp hNu pe)
-    simp only [real_inner_smul_left] at e1
-    have e2 : ⟪cross u (x j - x i), x k - x i⟫ = det3 (x j - x i) (x k - x i) u := by rw [← det3_eq]; simp only [det3_expand, PiLp.sub_apply]; ring
-    have e3 : ⟪N, cross u (x j - x i)⟫ = det3 (x j) N u - det3 (x i) N u := by simp only [det3_expand, inner3]; simp [cross]; ring
     have e4 : ⟪N, x k - x i⟫ = ⟪N, x k - x 6⟫ := by
       have := onF i hi
       simp only [inner_sub_right] at *; linarith
-    rw [e2, e3, e4] at e1
     rw [hL, hL] at h
     have e5 : ε * ε = 1 := by rcases hε with rfl | rfl <;> norm_num
     refine (pos_iff_pos_of_mul_pos ?_).1 NN
-    rw [e1]
+    rw [side_of_line hNu pe, e4]
     have := mul_pos (sub_pos.2 h) (hNz k k0 k6 k1)
     calc 0 < _ := this
       _ = (ε * ε) * ((det3 (x j) N u - det3 (x i) N u) * ⟪N, x k - x 6⟫) := by ring
@@ -506,12 +526,8 @@ theorem isLocallyRupert_of_face_view (H : ∀ f ∈ TypeOfFaces.capFaces, ∃ φ
     have fi : i = 0 ∨ i = 1 ∨ i = 6 := by omega
     have fj : j = 0 ∨ j = 1 ∨ j = 6 := by omega
     have fk : k = 0 ∨ k = 1 ∨ k = 6 := by omega
-    have a2 : ∀ p, 0 < det3 (x k - x j) (x p - x j) u → 0 < det3 (x p - x k) (x j - x k) u := fun p h => by
-      have : det3 (x p - x k) (x j - x k) u = det3 (x k - x j) (x p - x j) u := by simp only [det3_expand, PiLp.sub_apply]; ring
-      rwa [this]
-    have a3 : ∀ p, 0 < det3 (x j - x i) (x p - x i) u → 0 < det3 (x i - x p) (x j - x p) u := fun p h => by
-      have : det3 (x i - x p) (x j - x p) u = det3 (x j - x i) (x p - x i) u := by simp only [det3_expand, PiLp.sub_apply]; ring
-      rwa [this]
+    have a2 : ∀ p, 0 < det3 (x k - x j) (x p - x j) u → 0 < det3 (x p - x k) (x j - x k) u := fun p h => by rwa [← det3_next]
+    have a3 : ∀ p, 0 < det3 (x j - x i) (x p - x i) u → 0 < det3 (x i - x p) (x j - x p) u := fun p h => by rwa [det3_next]
     refine hasInwardMotion_of_ordered (q := x i) (e := x k) (g := x j) (X := x 3) (Y := x 4) (N := N) hcol (mem i) (mem k) (mem j) (mem 3) (mem 4) ?_ ?_
       (side i k fi fk 3 (by decide) (by decide) (by decide) (l1.trans l2)) (side i k fi fk 4 (by decide) (by decide) (by decide) (l1.trans l2))
       (a2 3 (side j k fj fk 3 (by decide) (by decide) (by decide) l2)) (a3 3 (side i j fi fj 3 (by decide) (by decide) (by decide) l1))
@@ -529,14 +545,7 @@ theorem isLocallyRupert_of_face_view (H : ∀ f ∈ TypeOfFaces.capFaces, ∃ φ
       have p2 : p ≠ k := fun h => h2 (by rw [h])
       have p3 : p ≠ j := fun h => h3 (by rw [h])
       exact side i k fi fk p (by omega) (by omega) (by omega) (l1.trans l2)
-    · rw [hN]
-      rcases hijk with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩
-      · right; ext l; fin_cases l <;> simp [cross] <;> ring
-      · left; ext l; fin_cases l <;> simp [cross] <;> ring
-      · left; ext l; fin_cases l <;> simp [cross] <;> ring
-      · right; ext l; fin_cases l <;> simp [cross] <;> ring
-      · right; ext l; fin_cases l <;> simp [cross] <;> ring
-      · left; ext l; fin_cases l <;> simp [cross]
+    · rw [hN]; exact normal_of_order x hijk
   refine HasInwardMotion.isLocallyRupert ?_
   rcases n60.lt_or_gt with h1 | h1 <;> rcases n16.lt_or_gt with h2 | h2 <;> rcases n01.lt_or_gt with h3 | h3
   · linarith
@@ -710,12 +719,12 @@ theorem le_of_edgeView {p₀ p₁ p₂ p₃ p₄ p₅ p₆ : ℝ³} {σ : ℝ} (
     rcases cls' Rx a1 with rfl | rfl | rfl | rfl <;> rcases cls' Ry a2 with rfl | rfl | rfl | rfl <;>
       first
       | exact absurd rfl a4
-      | exact (anti o1 (by assumption)).elim
+      | (refine (anti o1 ?_).elim; assumption)
       | (rcases cls' Rz a3 with rfl | rfl | rfl | rfl <;>
           first
           | exact absurd rfl a5
           | exact absurd rfl a6
-          | exact anti o2 (by assumption)
+          | (refine anti o2 ?_; assumption)
           | (rcases hk with ⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩ <;> linarith only [g1, g2, g3, g4, l26', l60', l35']))
   · have w04 := hd' p₃ m₃ p₀ m₀ p₄ m₄ (Or.inl h04)
     have w64 : 0 < σ * det3 (p₆ - p₃) (p₄ - p₃) w := by
@@ -728,12 +737,12 @@ theorem le_of_edgeView {p₀ p₁ p₂ p₃ p₄ p₅ p₆ : ℝ³} {σ : ℝ} (
     rcases cls Rx a1 with rfl | rfl | rfl | rfl | rfl <;> rcases cls Ry a2 with rfl | rfl | rfl | rfl | rfl <;>
       first
       | exact absurd rfl a4
-      | exact (anti o1 (by assumption)).elim
+      | (refine (anti o1 ?_).elim; assumption)
       | (rcases cls Rz a3 with rfl | rfl | rfl | rfl | rfl <;>
           first
           | exact absurd rfl a5
           | exact absurd rfl a6
-          | exact anti o2 (by assumption)
+          | (refine anti o2 ?_; assumption)
           | (rcases hk with ⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩ <;> rcases l4 with l4 | l4 <;> linarith only [g1, g2, g3, g4, l26', l60', l35', l4]))
 
 /-- Two points on the same side of a plane through three vertices, as a product of determinants. -/
