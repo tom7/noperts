@@ -42,6 +42,10 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
 * Type 16: a sign core (`H16.SAT.hasInwardMotion_type16`), and the Slide Lemma for the
   positions it leaves out.
 * Type 21: a sign core (`H21.SAT.type21_hasInwardMotion`), up to the reflection of the type.
+  A picture, from samples and not proved: look along `26`, the common edge of the two
+  quadrilaterals. For most of these solids this view already gives the inward motion. In every
+  sampled solid where it fails, the shadow is a quadrilateral, mostly with vertex `1` on one side
+  of the edge and the two corners next to it on the other.
 * Type 24 (`not_type24_closed`): off the obtuse corner `OB1`, one sign-matrix
   SAT core, used for a shape and its mirror image (`T24.hasInwardMotion_offOB1`).  On
   `OB1`, a second core closes a region where vertex `3` is further than `6` from

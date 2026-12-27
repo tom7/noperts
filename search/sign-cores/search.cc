@@ -83,8 +83,13 @@ struct Search {
     for (const auto &clause : given)
       solver.AddClause(MakeClause(&solver, clause));
     const Solver::Result result = solver.Refute(1000000, verbose);
-    CHECK(result == Solver::Result::UNSAT) <<
-      "Signs that nothing in the menu excludes";
+    // With the whole earlier core in the pool there is a proof anyway, and
+    // refine.exe checks this.
+    if (result != Solver::Result::UNSAT) {
+      CHECK(!earlier_core.empty()) << "Signs that nothing in the menu excludes";
+      Print("Signs that nothing in the menu excludes. The pool has what was "
+            "found so far, and the earlier core.\n");
+    }
     AddToPool(solver, pool);
   }
 

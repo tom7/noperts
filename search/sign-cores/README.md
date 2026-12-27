@@ -50,8 +50,10 @@ one that they don't understand. The checker doesn't depend on these files.
 Without the `r` lines (tried for type 09) the search takes longer, and the core
 is about 3 times as large. `make hints09` replaces the `r` and `l` lines by
 those of the core that is there. If there are `l` lines, then all these
-relations and leaves go to the pool in any case. For the large cores it is worth
-repeating `make hints21 core21` a few times and keeping the hints with the
-smallest core. In these files and in the cores, 0 to 20 are the edges `ab` with
-`a < b` in lexicographic order, `32 + t` is the normal of face `t`, a pair is a
-cross product, and `-1` stands for no second factor.
+relations and leaves go to the pool in any case. Then the search may also end
+with signs left over, since refine.exe finds the earlier proof in the pool. For
+the large cores it is worth repeating `make hints21 core21` a few times and
+keeping the hints with the smallest core. In these files and in the cores, 0 to
+20 are the edges `ab` with `a < b` in lexicographic order, `32 + t` is the
+normal of face `t`, a pair is a cross product, and `-1` stands for no second
+factor.
