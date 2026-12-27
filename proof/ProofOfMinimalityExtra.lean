@@ -204,6 +204,7 @@ public import MinimalityExtra.ViewsAlongAHubFace
 public import MinimalityExtra.FourViews
 public import MinimalityExtra.OneCloseOuterFace
 public import MinimalityExtra.LinearMotion
+public import MinimalityExtra.LinearMotionSlopes
 public import MinimalityExtra.WallsInTheOtherOrder
 public import MinimalityExtra.ThreeWalls
 public import MinimalityExtra.FourWalls
@@ -212,6 +213,11 @@ public import MinimalityExtra.SectionOfABipyramid
 public import MinimalityExtra.TwoViewsAtAVertex
 public import MinimalityExtra.ViewAlongAnApexEdge
 public import MinimalityExtra.CentersOfABipyramid
+public import MinimalityExtra.CommonDiagonal
+public import MinimalityExtra.OneBalancedVertex
+public import MinimalityExtra.FiveWrongOrdersAlgebra
+public import MinimalityExtra.FiveWrongOrdersChart
+public import MinimalityExtra.FiveWrongOrders
 public import MinimalityExtra.RightAngledTip.NonpositiveProduct
 public import MinimalityExtra.MirrorPlaneView
 public import MinimalityExtra.ClosingMoves
@@ -3931,9 +3937,6 @@ example : MinimalityExtra.HeightsInTheViewWithFiveCorners := MinimalityExtra.hei
 example : MinimalityExtra.HeightsForOneLargeCoefficientAtARightAngledTip := MinimalityExtra.heightsForOneLargeCoefficientAtARightAngledTip
 /-- info: 'MinimalityExtra.heightsForOneLargeCoefficientAtARightAngledTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsForOneLargeCoefficientAtARightAngledTip
-example : MinimalityExtra.BoundsForACoefficientOneAtARightAngledTip := MinimalityExtra.boundsForACoefficientOneAtARightAngledTip
-/-- info: 'MinimalityExtra.boundsForACoefficientOneAtARightAngledTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.boundsForACoefficientOneAtARightAngledTip
 /-- info: 'MinimalityExtra.OneLargeCoefficient.larger_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneLargeCoefficient.larger_isLocallyRupert
 /-- info: 'MinimalityExtra.OneLargeCoefficient.larger_heights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -4040,3 +4043,40 @@ example : MinimalityExtra.TricappedWithLinearMotionIsLocallyRupert := Minimality
 #guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotion.exC_isLocallyRupert
 /-- info: 'Minimality.LinearMotion.ex_level' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotion.ex_level
+
+-- Bipyramids over a pentagon with one balanced vertex: two quadrilateral outlines with a common diagonal, an outline next to a wide angle.
+example : MinimalityExtra.TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert := MinimalityExtra.twoQuadrilateralsWithACommonDiagonalAreLocallyRupert
+/-- info: 'MinimalityExtra.twoQuadrilateralsWithACommonDiagonalAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoQuadrilateralsWithACommonDiagonalAreLocallyRupert
+example : MinimalityExtra.BipyramidHasAQuadrilateralOutlineNextToAWideAngle := MinimalityExtra.bipyramidHasAQuadrilateralOutlineNextToAWideAngle
+/-- info: 'MinimalityExtra.bipyramidHasAQuadrilateralOutlineNextToAWideAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidHasAQuadrilateralOutlineNextToAWideAngle
+example : MinimalityExtra.BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert := MinimalityExtra.bipyramidWithoutAQuadrilateralOutlineIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithoutAQuadrilateralOutlineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithoutAQuadrilateralOutlineIsLocallyRupert
+example : MinimalityExtra.BipyramidWithOneBalancedVertexIsLocallyRupert := MinimalityExtra.bipyramidWithOneBalancedVertexIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithOneBalancedVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithOneBalancedVertexIsLocallyRupert
+/-- info: 'MinimalityExtra.OneBalancedVertex.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneBalancedVertex.ex_isLocallyRupert
+/-- info: 'MinimalityExtra.OneBalancedVertex.ex_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneBalancedVertex.ex_isLocallyRupert'
+/-- info: 'MinimalityExtra.OneBalancedVertex.ex_isLocallyRupert''' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneBalancedVertex.ex_isLocallyRupert''
+/-- info: 'MinimalityExtra.OneBalancedVertex.ex'_outline' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneBalancedVertex.ex'_outline
+
+example : MinimalityExtra.BipyramidWithFiveWrongOrdersIsLocallyRupert := MinimalityExtra.bipyramidWithFiveWrongOrdersIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithFiveWrongOrdersIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithFiveWrongOrdersIsLocallyRupert
+/-- info: 'MinimalityExtra.FiveWrongOrders.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.FiveWrongOrders.ex_isLocallyRupert
+
+-- The linear motion with the slopes of the sides.
+example : MinimalityExtra.TricappedWithLinearMotionAndSlopesIsLocallyRupert := MinimalityExtra.tricappedWithLinearMotionAndSlopesIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithLinearMotionAndSlopesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithLinearMotionAndSlopesIsLocallyRupert
+/-- info: 'Minimality.LinearMotion.isLocallyRupert_of_slopes'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotion.isLocallyRupert_of_slopes'
+/-- info: 'Minimality.LinearMotion.exT_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotion.exT_isLocallyRupert'

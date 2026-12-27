@@ -736,13 +736,6 @@ theorem _root_.MinimalityExtra.heightsForOneLargeCoefficientAtARightAngledTip : 
   intro p q b c H i j k hp S hH hr hij hjk hik q1 B alt hN
   exact heights_inner hp (shape_of S) hH hr hN hij hjk hik q1 B alt (guard hp (shape_of S) hH hr hN hij hjk hik q1 B alt)
 
-theorem _root_.MinimalityExtra.boundsForACoefficientOneAtARightAngledTip : BoundsForACoefficientOneAtARightAngledTip := by
-  intro p q b c H i j k hp S hH hr hij hjk hik q1 B alt hN
-  refine of_eq_one hp (shape_of S) hH hr hN hij hjk hik q1 B alt ?_
-  have N := visible hp (shape_of S) hH hr hN hij hjk hik q1.ge B (alt i j hij) (alt j k hjk) (alt k j hjk.symm)
-  rw [q1] at N
-  linarith
-
 /-! ## Examples -/
 
 /-- The matrix `larger` satisfies all conditions of `heightsForOneLargeCoefficientAtARightAngledTip` on the coefficients. -/

@@ -11,10 +11,10 @@ The solid is `tipAndTwoTriangles p q`, with `A l = ∑ m, q l m • p m`. The la
 
 - `Facts`: what is used about these numbers, for a solid that is not locally Rupert. `Low`: the letters after division, if `A k` is not higher than `p i` in the view from `p j` to `A i`.
 - `Low.row`, ..., `Low.false`: the case `Low` is impossible, one step in each lemma. `Facts.up`: the conclusion.
-- `d_lt_one`, `h_lt_y`: two inequalities if the large coefficient is equal to one.
+- `d_lt_one`: an inequality if the large coefficient is equal to one.
 - `pentagon`: the view with five corners, for all orders and any angles. `vertex`, `close`: views from a vertex and close to an edge, in the coefficients `q`. `det_pos`: the determinant of `q` is positive.
 - `vertex_right`, `close_right`, `row_right`, `pentagon_right`: the same views for right angles, as inequalities for the squared lengths.
-- `facts`: from the solid to the numbers. `heights`, `of_eq_one`: the results, with the condition `Guard`. In `MinimalityExtra.VisibleFace` this condition is proved.
+- `facts`: from the solid to the numbers. `heights`: the result, with the condition `Guard`. In `MinimalityExtra.VisibleFace` this condition is proved.
 -/
 
 @[expose] public section
@@ -574,44 +574,6 @@ theorem d_lt_one (a0 : x < 1) (d0 : 0 < d) (h0 : 0 < h) (y0 : 0 < y) (s0 : 0 < s
       linarith [mul_lt_mul_of_pos_left k4 d0, mul_lt_mul_of_pos_right m x0]
     linarith [mul_le_mul_of_nonneg_right c y0.le, mul_lt_mul_of_pos_left a0 X0]
 
-/-- The coefficient `h` is smaller than `y`. The number `f` is `1` minus two of the piercing numbers. -/
-theorem h_lt_y {f : ℝ} (d0 : 0 < d) (e0 : 0 < e) (z1 : z < 1) (p1 : p < 1) (x1 : x < 1) (y1 : y < 1) (s0 : 0 < s) (h0 : 0 < h) (t0 : 0 < t) (db : 1 - y ≤ d) (X0 : 0 < x + y - 1) (m : e * h < z * s)
-    (f0 : 0 < f) (hf : f * ((d + (x + y - 1)) * (h + s)) = (x + y - 1) * s - d * h) (cj : e ≤ f * (e + (p + z - 1))) (P21 : t * h ≤ f * (h + s)) (B : s * (s - e) ≤ t * h * (z - h)) : h < y := by
-  by_contra! c
-  have th := mul_pos t0 h0
-  have hs := add_pos h0 s0
-  have hz : h < z := by
-    by_contra! c'
-    have k2 : s - e ≤ 0 := nonpos_of_mul_nonpos_right (B.trans (mul_nonpos_of_nonneg_of_nonpos th.le (by linarith))) s0
-    linarith [mul_le_mul c' (by linarith : s ≤ e) s0.le h0.le]
-  have b := sub_pos.2 y1
-  obtain ⟨J, hJ⟩ : ∃ J, J = h + s - 1 := ⟨_, rfl⟩
-  have F1 : f * (h + s) ≤ h * J := by
-    refine le_of_mul_le_mul_left (a := d + (x + y - 1)) ?_ (add_pos d0 X0)
-    have k1 : (x + y - 1) * (1 - h) ≤ h * d := by
-      linarith [mul_le_mul_of_nonneg_left (by linarith : 1 - h ≤ 1 - y) X0.le, mul_lt_mul_of_pos_right (by linarith : x + y - 1 < y) b, mul_le_mul c db b.le h0.le]
-    have k2 := mul_le_mul_of_nonneg_right k1 hs.le
-    rw [hJ]; linarith
-  have J0 : 0 < J := pos_of_mul_pos_right ((mul_pos f0 hs).trans_le F1) h0.le
-  have k1 : e * (h + s - h * J) < h * J := by
-    have a1 := mul_lt_mul_of_pos_left (by linarith : e + (p + z - 1) < e + 1) (mul_pos f0 hs)
-    have a2 := mul_le_mul_of_nonneg_right cj hs.le
-    have a3 := mul_le_mul_of_nonneg_right F1 (by linarith : 0 ≤ e + 1)
-    linarith
-  have k2 : s * (s - e) < h * J * (1 - h) := by
-    have a1 := mul_le_mul_of_nonneg_right (P21.trans F1) (sub_pos.2 hz).le
-    have a2 := mul_lt_mul_of_pos_left z1 (mul_pos h0 J0)
-    linarith
-  obtain ⟨g, hg⟩ : ∃ g, g = 1 - h := ⟨_, rfl⟩
-  have g0 : 0 < g := by linarith
-  have eh : h = 1 - g := by linarith
-  have es : s = g + J := by linarith
-  have k3 := mul_lt_mul_of_pos_right k2 (by rw [eh, es]; linarith [mul_pos g0 J0] : 0 < h + s - h * J)
-  have k4 := mul_lt_mul_of_pos_left k1 s0
-  rw [eh, es] at k3 k4
-  have q1 := mul_pos g0 J0
-  linarith [mul_pos g0 g0, mul_pos g0 q1, mul_pos J0 q1, mul_pos g0 (mul_pos g0 q1), mul_pos q1 q1, mul_pos g0 (mul_pos q1 q1), mul_pos J0 (mul_pos J0 q1)]
-
 /-! ## Views, in coefficients -/
 
 section Views
@@ -1033,58 +995,6 @@ theorem heights_inner (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀
   rw [A, A, h1]
   constructor <;> linarith
 
-/-- **A coefficient equal to one**: two more inequalities. The second guard is true. -/
-theorem of_eq_one (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (hN : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
-    (q1 : q k i = 1) (B : ∀ l m, l ≠ m → l ≠ k ∨ m ≠ i → q l m < 1) (alt : ∀ l m, l ≠ m → 1 ≤ q l l + q l m) (v1 : 0 < q k k + q k j * n k j) : q i i < 1 ∧ q k k < q i k := by
-  have he : h i * q k i + h j * q k j + h k * q k k = 1 := by rw [← sum_three hij hjk hik fun m => h m * q k m]; exact (hh k).2
-  have eZ : q k i + q k j - 1 = q k j := by rw [q1]; ring
-  have v1' : 0 < q k k + (q k i + q k j - 1) * n k j := by rw [eZ]; exact v1
-  have v2 : 0 < (q k i + q k j - 1) * h j + q k k * h k := by rw [eZ]; rw [q1] at he; linarith [(hh i).1]
-  have Wj : 0 < ⟪p j, p j⟫ := real_inner_self_pos.2 (hp.ne_zero j)
-  obtain ⟨w, hw⟩ : ∃ w, ⟪p i, p i⟫ = w * ⟪p j, p j⟫ := ⟨_, (div_mul_cancel₀ _ Wj.ne').symm⟩
-  obtain ⟨t, ht⟩ : ∃ t, ⟪p k, p k⟫ = t * ⟪p j, p j⟫ := ⟨_, (div_mul_cancel₀ _ Wj.ne').symm⟩
-  have F := facts hp S hh hr hN hij hjk hik q1.ge B alt (.inl ⟨v1', v2⟩) hw ht
-  obtain ⟨-, V⟩ := heights hp S hh hr hN hij hjk hik q1.ge B alt (.inl ⟨v1', v2⟩)
-  have U := F.up
-  have cj := S.c_pos j
-  have hs := sum_le hp S hij hjk hik fun h => hN h.self
-  have Ri := Shape.R_pos S i
-  have Rk := Shape.R_pos S k
-  have di := S.diag i
-  have dj := S.diag j
-  have dk := S.diag k
-  have si : ∑ m, q i m = q i i + q i j + q i k := sum_three hij hjk hik _
-  have sj : ∑ m, q j m = q j i + q j j + q j k := sum_three hij hjk hik _
-  have sk : ∑ m, q k m = q k i + q k j + q k k := sum_three hij hjk hik _
-  rw [si] at di Ri
-  rw [sj] at dj
-  rw [sk, q1] at dk Rk
-  have r21 := row_right hp S hr hN hik.symm hij hjk.symm (.inl (B i k hik (.inl hik)).le) q1.le
-  rw [si, sk, ht, q1] at r21
-  have P21 : q k k * t * (q i i + (q i j + q i k - 1)) ≤ (q i j + q i k - 1) * q k j - q i i * q k k := le_of_mul_le_mul_right (by linarith) Wj
-  obtain ⟨f, hf⟩ : ∃ f, f = 1 - c i - c k := ⟨_, rfl⟩
-  have ef : f * ((q i i + (q i j + q i k - 1)) * (q k k + q k j)) = (q i j + q i k - 1) * q k j - q i i * q k k := by
-    rw [hf]; linear_combination (-(q k k + q k j)) * di - (q i i + (q i j + q i k - 1)) * dk
-  have R1 : 0 < q i i + (q i j + q i k - 1) := by linarith
-  have R2 : 0 < q k k + q k j := by linarith
-  have m : q i i * q k k < (q i j + q i k - 1) * q k j := by linarith [mul_pos (mul_pos F.h0 F.t0) R1]
-  rw [hw, ht, q1] at V
-  constructor
-  · rw [q1, sub_self, mul_zero, add_zero] at U
-    exact d_lt_one F.x1 F.d0 F.h0 F.y0 F.s0 F.s1 F.w0 F.X0 m U (le_of_mul_le_mul_right (by linarith) Wj)
-  · have f0 : 0 < f := by linarith
-    have P : t * q k k ≤ f * (q k k + q k j) := by
-      refine le_of_mul_le_mul_left (a := q i i + (q i j + q i k - 1)) ?_ R1
-      linarith
-    have low : t * q k k < q k j := by
-      refine lt_of_mul_lt_mul_left (a := q i i + (q i j + q i k - 1)) ?_ R1.le
-      linarith [mul_pos F.d0 F.h0, mul_pos F.d0 F.s0]
-    have b := F.pent low
-    refine h_lt_y F.d0 F.e0 F.z1 F.p1 F.x1 F.y1 F.s0 F.h0 F.t0 F.db F.X0 F.m12 f0 ef ?_ P b
-    have := mul_le_mul_of_nonneg_right (by linarith : c j ≤ f) (Shape.R_pos S j).le
-    rw [sj] at this
-    linarith
-
 end Solid
 
 /-! ## The statements -/
@@ -1132,7 +1042,7 @@ noncomputable def equal : Fin 3 → Fin 3 → ℝ := ![![1 / 4, 3 / 4, 3 / 4], !
 
 theorem equal_faces : HasFacesAroundTheTip equal ![![1, -(1 / 8), 3 / 8], ![2 / 11, 1, 3 / 11], ![1 / 4, 1 / 4, 1]] ![1 / 3, 1 / 3, 1 / 4] := by faces equal
 
-/-- The matrix `equal` satisfies all conditions of `boundsForACoefficientOneAtARightAngledTip` on the coefficients. -/
+/-- The matrix `equal` satisfies all conditions of `heightsForOneLargeCoefficientAtARightAngledTip` on the coefficients. -/
 theorem equal_conditions : (∀ l, (![8 / 17, 8 / 17, 12 / 17] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![8 / 17, 8 / 17, 12 / 17] : Fin 3 → ℝ) m * equal l m = 1) ∧ equal 2 0 = 1 ∧ (∀ l m, l ≠ m → l ≠ 2 ∨ m ≠ 0 → equal l m < 1) ∧ (∀ l m, l ≠ m → 1 ≤ equal l l + equal l m) := by
   refine ⟨fun l => ?_, by norm_num [equal], fun l m h h' => ?_, fun l m h => ?_⟩
   · fin_cases l <;> norm_num [equal, Fin.sum_univ_three]
@@ -1144,11 +1054,6 @@ example : Facts (1 / 12) (11 / 12) (11 / 12) (11 / 12) (1 / 2) (5 / 6) 1 (1 / 2)
   constructor <;> first
   | (norm_num; done)
   | (intro u u0 h1 h2; linarith)
-
-/-- An instance of the hypotheses of `h_lt_y`. -/
-example : ∃ d x y p e z s h t f : ℝ, 0 < d ∧ 0 < e ∧ z < 1 ∧ p < 1 ∧ x < 1 ∧ y < 1 ∧ 0 < s ∧ 0 < h ∧ 0 < t ∧ 1 - y ≤ d ∧ 0 < x + y - 1 ∧ e * h < z * s ∧ 0 < f ∧ f * ((d + (x + y - 1)) * (h + s)) = (x + y - 1) * s - d * h ∧
-    e ≤ f * (e + (p + z - 1)) ∧ t * h ≤ f * (h + s) ∧ s * (s - e) ≤ t * h * (z - h) :=
-  ⟨1 / 12, 11 / 12, 11 / 12, 11 / 12, 1 / 2, 5 / 6, 1 / 2, 1 / 2, 27 / 40, 9 / 22, by norm_num⟩
 
 end Statements
 
