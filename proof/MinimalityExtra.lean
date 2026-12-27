@@ -9993,28 +9993,30 @@ def RightAngledTipWithReciprocalLargePairIsLocallyRupert : Prop :=
     (1 - z) * a j j + z * a k j ≤ a i j → (1 - z) * a j k + z * a k k ≤ a i k → (1 - z) * (a j j + a j k) + z * (a k j + a k k) ≤ 1 →
     IsLocallyRupert (tipAndTwoTriangles p q)
 
-/-- **Right angles at the tip, and a row with two large coefficients.** Suppose that `p 0`, `p 1`, `p 2` are perpendicular to each other. Their lengths are arbitrary. Suppose that `q j i` and `q j k` are at least `1`. The solid is locally Rupert in each of these cases:
+/-- **Right angles at the tip, and a row with two large coefficients.** Suppose that `p 0`, `p 1`, `p 2` are perpendicular to each other. Their lengths are arbitrary. Suppose that `q j i` and `q j k` are at least `1`. Then the solid is locally Rupert, except possibly in two regions. Write `a l m` for `q l m / (∑ n, q l n - 1)`. The last
+two conditions exclude the two regions:
+- `a j k < a i k`, `a j i < a k i`, `q i j` and `q k j` are smaller than `1`, and one of `q i k`, `q k i` is larger than `1`.
+- `a i k < a j k`, `a k i < a j i`, `q i k` and `q k i` are smaller than `1`, and both sums `a i i + a j j + a i k` and `a k k + a j j + a k i` are smaller than `1`. Then `q i j` and `q k j` are larger than `1`.
 
-- `a j k ≤ a i k` and `a k i ≤ a j i`.
-- `q k j` is at least `1`, and one of the following is true: `q k i` is at least `1`, or `q i j` is smaller than `1`, or `a j k ≤ a i k`, or the last two inequalities are true.
+In particular, the solid is locally Rupert if the other four coefficients outside the diagonal are at most `1`, and also if one of the two other rows has only coefficients of at least `1` outside the diagonal.
 
-So it is enough that two rows have only large coefficients outside the diagonal. In particular, it is enough that at most one of the six coefficients outside the diagonal is smaller than `1`.
+Two examples with `i`, `j`, `k = 0, 1, 2` are `q = ![![1/4, 3/4, 7/8], ![1, 1/4, 1], ![7/8, 3/4, 1/4]]` and `q = ![![1/2, 7/8, 7/8], ![1, 1/4, 1], ![7/8, 7/8, 1/2]]`.
 
-An example of the first case is `q = ![![1/2, 3/4, 1], ![1, 1/4, 1], ![1, 7/8, 1/2]]` with `i`, `j`, `k = 0, 1, 2`. The inequalities are `4 / 5 ≤ 4 / 5` and `8 / 11 ≤ 4 / 5`. An example of the second case is `q = ![![1/2, 7/8, 5/4], ![1, 1/4, 3/2], ![1/2, 5/4, 1/2]]`, where `q i j` is smaller than `1`.
+Why: There is always a view with one hill, and the tip is hidden or a valley. For right angles, the height of `∑ m, v m • p m` in the direction `∑ m, r m • p m` is the sum of `v m * r m * ‖p m‖ ^ 2`. The comparison of `a j` with the other two rows gives three cases.
 
-Why: The first case. Because `a j k ≤ a i k`, there is a view with the outline `p j`, `p k`, `A j`, `A k` (`QuadrilateralViewWithOneHillIsLocallyRupert`). For right angles, the height of `∑ m, v m • p m` in the direction `∑ m, r m • p m` is the sum of `v m * r m * ‖p m‖ ^ 2`. So `A j` is higher than `p k`,
-because `q j k` is at least `1`. If there are two hills, then `p j` and `A j` are the peaks, and the segment between them is above the segment from `p k` to `A k` where the two cross in the shadow. The inequality `a k i ≤ a j i` says the opposite. If `q j i = 1`, then the view can be the direction from `p i`
-to `A j`, and the tip is on the outline. If `p k` is not lower than `p j` there, then `A k` is higher than `p j`, because `q k j + q k k` is larger than `1`, and there is one hill. Otherwise take another view next to this direction, with the outline `p j`, `p k`, `p i`, `A k`. There `p k` is lower than
-`p j`, and `p i` is lower than `p k`.
+First suppose that `a k i ≤ a j i`, and that `a j k ≤ a i k` or that the direction from `p i` to `A j` is on the right side of the faces. (If both inequalities point to row `j`, then this is true for `i` or for `k`, or the solid is in the second region or has three large coefficients as in
+`ThreeLargeCoefficientsBelowRightAnglesIsLocallyRupert`.) Then there is a view with the outline `p j`, `p k`, `A j`, `A k`, and `A j` is higher than `p k`. If there are two hills, then `p j` and `A j` are the peaks, and the segment between them is above the segment from `p k` to `A k` where the two cross in the shadow. The
+inequality `a k i ≤ a j i` says the opposite. If `q j i = 1`, the tip can be on the outline. Then there are two views next to the direction from `p i` to `A j`, and one of them has one hill.
 
-The second case. Now `A k` is also higher than `p j`, so any view with this outline is enough. If `q k i` is at least `1` or `a j k ≤ a i k`, it is one of the views of `RightAngledTipWithReciprocalLargePairIsLocallyRupert`. If the last two inequalities are true, it can be the direction from `p i` to `A j`. They
-follow if `q i j` is smaller than `1`. -/
+Now suppose that `a j k < a i k` and `a j i < a k i`. If `q i j` or `q k j` is at least `1`, there are three large coefficients. Otherwise use that the segment from `p j` to `A j` is not an edge. So `q j k * (1 - q i j) < q i k * (1 - q j j)`, or the same is true with `i` and `k` exchanged. Suppose the first. If
+`q j k * ‖p k‖ ^ 2 ≤ q j j * ‖p j‖ ^ 2`, look along the edge from `p k` to `p j`. The outline is `0`, `p j`, `A i`, `A j`, `p i`, and only `p j` and `A i` can be peaks. If not, there is a view with the outline `p j`, `p k`, `A j`, `A k`, and the first three have increasing heights. It is the direction from `p i` to `A j`, or
+a direction in the plane of the face `p j`, `p k`, `A i`. -/
 def RightAngledTipWithFullLargeRowIsLocallyRupert : Prop :=
   ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j k : Fin 3), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
     (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → i ≠ j → j ≠ k → i ≠ k → 1 ≤ q j i → 1 ≤ q j k →
     let a := fun l m => q l m / (∑ n, q l n - 1)
-    (a j k ≤ a i k ∧ a k i ≤ a j i ∨
-      1 ≤ q k j ∧ (1 ≤ q k i ∨ q i j < 1 ∨ a j k ≤ a i k ∨ a k i - a i i ≤ a i k - a k k ∧ 1 ≤ a i i + a j j + a i k)) →
+    (q i k ≤ 1 ∧ q k i ≤ 1 ∨ 1 ≤ q i j ∨ 1 ≤ q k j ∨ a i k ≤ a j k ∨ a k i ≤ a j i) →
+    (1 ≤ q i k ∨ 1 ≤ q k i ∨ a j k ≤ a i k ∨ a j i ≤ a k i ∨ 1 ≤ a i i + a j j + a i k ∨ 1 ≤ a k k + a j j + a k i) →
     IsLocallyRupert (tipAndTwoTriangles p q)
 
 /-- **A cyclic second triangle that is turned a lot, for all lengths and angles.** The solid has the tip `0`, any independent `p 0`, `p 1`, `p 2`, and the three points `d • p i + a • p (i + 1) + b • p (i + 2)` (the indices are modulo `3`), as in `TipAndCyclicTriangleIsLocallyRupert`. If `2 * a < b + d`, then the
@@ -10168,6 +10170,20 @@ Why: Two rows have only large coefficients outside the diagonal, and `ThreeLarge
 def FiveLargeCoefficientsBelowRightAnglesIsLocallyRupert : Prop :=
   ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H t : Fin 3 → ℝ) (i j : Fin 3), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
     (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → (∀ l, 0 ≤ t l) → ∑ l, t l < 1 → (∀ l m, l ≠ m → (l, m) ≠ (i, j) → 1 ≤ q l m) →
+    IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **A row with two large coefficients, for all tips below right angles.** The conditions are those of `RightAngledTipWithFullLargeRowIsLocallyRupert`. The tip is not `0`, but any point `∑ l, t l • p l` with `0 ≤ t l` and a sum smaller than `1`. The coefficients `q` belong to the comparison solid with the tip `0`. At the new
+tip the angles need not be right.
+
+An example is `q = ![![1/4, 3/4, 7/8], ![1, 1/4, 1], ![7/8, 3/4, 1/4]]` with `i`, `j`, `k = 0, 1, 2`, and `t l = 1 / 4`.
+
+Why: The views are the same as for the tip `0`. In each of them the faces away from the tip are visible or hidden as before, and the new tip is hidden, or it is a corner between the same two neighbors and lower than one of them. The heights of the other vertices do not change. -/
+def FullLargeRowBelowRightAnglesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H t : Fin 3 → ℝ) (i j k : Fin 3), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → (∀ l, 0 ≤ t l) → ∑ l, t l < 1 → i ≠ j → j ≠ k → i ≠ k → 1 ≤ q j i → 1 ≤ q j k →
+    let a := fun l m => q l m / (∑ n, q l n - 1)
+    (q i k ≤ 1 ∧ q k i ≤ 1 ∨ 1 ≤ q i j ∨ 1 ≤ q k j ∨ a i k ≤ a j k ∨ a k i ≤ a j i) →
+    (1 ≤ q i k ∨ 1 ≤ q k i ∨ a j k ≤ a i k ∨ a j i ≤ a k i ∨ 1 ≤ a i i + a j j + a i k ∨ 1 ≤ a k k + a j j + a k i) →
     IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
 
 end TipGoesDown
@@ -10408,5 +10424,171 @@ def LevelsInTheBasePlaneOfTricappedNoperts : Prop :=
     (0 ≤ 1 - d₂ + b₂₁ * (1 - d₃ / b₃₁) → 0 < 1 - d₃ + b₃₁ * (1 - d₂ / b₂₁) → ⟪y, y⟫ * ⟪z, w⟫ ≤ ⟪y, w⟫ * ⟪y, z⟫)
 
 end PathInTheBasePlane
+
+section AltitudeSigns
+
+/-! ## The altitude at the tip, from the signs of a few normals -/
+
+open scoped RealInnerProductSpace
+
+/-- **A view along an altitude at the tip.** The solid has the type of the Septopert: an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`. The numbers `q i l` are the coordinates of `x 3`, `x 4`, `x 5` from the tip, in the basis of the three edges at the tip. Take an order `i`, `j`, `k` of the edges
+at the tip. Suppose that the edge `k` is perpendicular to the edges `i` and `j`, and that the foot of the altitude `u` from the tip in the face with the edges `i` and `j` is inside the edge from `x i` to `x j`. Suppose that `q i i + q i j < 1`, so that `x (3 + i)` is on the same side as the tip of
+the plane through `x i` and `x j` that is parallel to the edge `k`. Then the solid is locally Rupert, if the face with only `x j` of the triangle `x 0`, `x 1`, `x 2` is not hidden along `u`, and one of these conditions holds:
+- The face with only `x k` is not hidden.
+- The two faces from `x k` to `x (3 + i)` and to `x (3 + j)` over an edge of the triangle are hidden, and the face `x 3`, `x 4`, `x 5` is visible. Then `x k` is hidden.
+- The first of these two faces is not hidden, and `1 < q j i + q j j`.
+
+The coordinates may be larger than one, and no other lengths or angles are needed. For the SeptopertM7 with its right angles, `q i i + q i j = 15 / 14`, so the statement does not apply, as it must be.
+
+Why: Along `u`, `x i` and `x j` have the same depth, `x (3 + i)` is lower, and `x k` and the tip are still lower. Turn the view a little such that `x i` is higher than `x j`. Then the outline goes down from `x i` to `x j`. If `x (3 + k)` is a corner, then it is not a valley: It is higher than `x i`, or else the
+solid is locally Rupert by `PiercingPointsOfSolidThatIsNotLocallyRupert`. So a second valley could only be at `x (3 + i)` or `x (3 + j)`. In each of the ten possible outlines the signs exclude this. In one of them, `x (3 + i)` is between `x (3 + j)` and `x (3 + k)`, and the face of these three points is hidden. Then `x k` is
+on the visible side of its plane, but lower than `x (3 + i)`, so `x (3 + i)` is not the lowest of the three. -/
+def AltitudeViewAtTheTipIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ (P : ℝ) (u : ℝ³), P = ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ → P < ‖![x 0, x 1, x 2] i - x 6‖ ^ 2 → P < ‖![x 0, x 1, x 2] j - x 6‖ ^ 2 →
+      ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] k - x 6⟫ = 0 → ⟪![x 0, x 1, x 2] j - x 6, ![x 0, x 1, x 2] k - x 6⟫ = 0 →
+      u = (‖![x 0, x 1, x 2] j - x 6‖ ^ 2 - P) • (![x 0, x 1, x 2] i - x 6) + (‖![x 0, x 1, x 2] i - x 6‖ ^ 2 - P) • (![x 0, x 1, x 2] j - x 6) → q i i + q i j < 1 →
+      (∀ m, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) m → 0 ≤ ⟪m, u⟫) →
+      ((∀ m, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) m → 0 ≤ ⟪m, u⟫) ∨
+        ((∀ m, IsOuterNormal x (![{1, 2, 3}, {0, 2, 4}, {0, 1, 5}] i) m → ⟪m, u⟫ < 0) ∧ (∀ m, IsOuterNormal x (![{1, 2, 3}, {0, 2, 4}, {0, 1, 5}] j) m → ⟪m, u⟫ < 0) ∧ ∀ m, IsOuterNormal x {3, 4, 5} m → 0 < ⟪m, u⟫) ∨
+        (∀ m, IsOuterNormal x (![{1, 2, 3}, {0, 2, 4}, {0, 1, 5}] i) m → 0 ≤ ⟪m, u⟫) ∧ 1 < q j i + q j j) →
+      IsLocallyRupert (Finset.univ.image x)
+
+/-- **The altitudes at a right-angled tip, with three coordinates below one.** The solid is as in `AltitudesForCoordinatesBelowOne`, with right angles at the tip, but only three of the six coordinates have to be below one. Take an order `i`, `j`, `k` of the edges at the tip, and suppose `q i k < 1`, `q j k < 1` and
+`q k j < 1`. Suppose that the outer normal of the face with only `x j` of the triangle `x 0`, `x 1`, `x 2` does not have a negative product with the altitude from the tip in the face with the edges `i` and `j`. If the solid is not locally Rupert, then `1 ≤ q i i + q i j` or `q j i + q j j ≤ 1`.
+The SeptopertM7 satisfies all these conditions.
+
+So `q j i` and `q k i` may be large. If `q j i ≥ 1`, then the second case is not possible. For example, if `q 1 0` is the only one of the six coordinates that is not below one, then `1 ≤ q 1 1 + q 1 0` is clear, and `1 ≤ q 0 0 + q 0 1` holds if the normal of `x 1`, `x 3`, `x 5` has the right sign.
+
+Why: This is `AltitudeViewAtTheTipIsLocallyRupert`. The view through two piercing points shows that the face `x i`, `x k`, `x (3 + j)` is hidden. If the face `x j`, `x k`, `x (3 + i)` is hidden, too, then the face with only `x k` is visible, because `q i k` and `q j k` are below one. If not, then the last case of
+that statement applies. -/
+def AltitudeWithThreeCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (W : Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → q i k < 1 → q j k < 1 → q k j < 1 →
+      (∀ m, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) m → 0 ≤ W j * ⟪m, ![x 0, x 1, x 2] i - x 6⟫ + W i * ⟪m, ![x 0, x 1, x 2] j - x 6⟫) → 1 ≤ q i i + q i j ∨ q j i + q j j ≤ 1
+
+end AltitudeSigns
+
+section SameFacesBelowOne
+
+open scoped RealInnerProductSpace
+
+/-- **The right-angled solid has the same faces, if the coordinates are below one.** The solid is as in `RightAngledTipExistsForCoordinatesBelowOne`, and `O`, `t`, `r` are as there: The edges from `O` to `x 0`, `x 1`, `x 2` are perpendicular, and `t l` and `r i l` are the coordinates of the tip `x 6` and of
+`x 3`, `x 4`, `x 5` in the basis of these edges. Suppose that no `t l` is negative. If the solid is not locally Rupert, then all `r i l` are positive, and `r i l < 1` for `i ≠ l`. If the tip is replaced by `O`, then the ten faces remain, and an outer normal of a face without the tip is still an outer normal.
+
+For example, let the tip be `O` itself, or a point a little below it. The conditions can hold: `SameFaces.exampleLowerTip_conditions` is a solid near the SeptopertM18 with `t l = 1 / 1000`.
+
+In `SolidWithTheRightAngledTipHasTheSameFaces` nine products of normals have to be positive, and here they can be negative. On the other hand, one of the `t l` can be negative there.
+
+Why: Let `C l` be the piercing number of `x (3 + l)`, that is, `q l l` divided by `∑ m, q l m - 1`. The hard part is `t i < C i`: Then `O` is on the inner side of the face with `x (3 + i)` that is next to the tip. Let `j`, `k` be the other two indices, with `C k ≤ C j`. By
+`PiercingNumberAndSideForCoordinatesBelowOne` for `x (3 + j)`, the outer normal of the face that contains only `x j` has a positive product with the altitude from the tip in the face with the edges `i` and `j`. So `AltitudeForCoordinatesBelowOneAtAnyMetric` applies. In the coordinates of `O` its conclusion
+says that `r i k` is not larger than `∑ l, r i l - 1`. Since `r i j < 1`, this gives `0 < r i i`. The other faces follow, because `x 3`, `x 4`, `x 5` have positive coordinates. -/
+def RightAngledSolidHasTheSameFacesForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (O : ℝ³) (t : Fin 3 → ℝ) (q r : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - O, ![x 0, x 1, x 2] j - O⟫ = 0) → x 6 - O = ∑ l, t l • (![x 0, x 1, x 2] l - O) → (∀ l, 0 ≤ t l) → ∑ l, t l < 1 →
+    (∀ i, ![x 3, x 4, x 5] i - O = ∑ l, r i l • (![x 0, x 1, x 2] l - O)) →
+    (∀ i, 1 < ∑ l, r i l ∧ t i < q i i / (∑ l, q i l - 1)) ∧ (∀ i l, 0 < r i l ∧ (i ≠ l → r i l < 1)) ∧
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal (Function.update x 6 O) s m) ∧
+    ∀ s ∈ ({{1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x s m → IsOuterNormal (Function.update x 6 O) s m
+
+end SameFacesBelowOne
+
+section LowerTipTests
+
+/-! ## Tests for tips below a right-angled point
+
+The solid has the vertices `p 0`, `p 1`, `p 2` and `A l = ∑ m, q l m • p m`, and the tip `T = ∑ l, t l • p l`. The coefficients `q` are those of the comparison solid with the tip `0`. That solid has ten faces. -/
+
+open scoped RealInnerProductSpace
+
+/-- **The direction `p j - r • p k`, for all tips below right angles.** The edges `p 0`, `p 1`, `p 2` are perpendicular, with any lengths. The conditions are for the comparison solid with the tip `0`, except the last one: The new tip is not lower than `0` in the direction `u = p j - r • p k`. For this direction, `A j` has to be lower than `0`, the face
+with `p i`, `A j`, `A k` is visible, and one of two things is true: The face with `p k`, `A i`, `A j` is visible, or the face `A 0`, `A 1`, `A 2` is visible and `A i` is also lower than `0`. The only bounds for the numbers are `q j i < 1` and `c j * (1 - r) < 1`. The second one is true if the piercing number `c j` is below `1`.
+
+For example, let `p` be orthonormal, `q l l = 1 / 5` and `q l m = 7 / 10` for `l ≠ m`, `r = 3 / 10`, and `t l = 1 / 4`. Then `c l`, and the normals `b i l` for `i ≠ l`, are `1 / 3`.
+
+Why: Look along `u - a • p i` with a small `a > 0`. Take the level line of `p i`. The outline goes from `p i` over the tip or `p j` to `p k`, and back over `A j`. Above the level line there are only `p j` and the tip. So the level line ends on the edge before `p k`. On the screen, `p i` is
+on the outer side of the parallel to this edge through each of its two neighbors, because `q j i < 1` and `t i < 1`. So `LevelLineOfRimIsLocallyRupert` applies. The edge before `p k` starts at `p j` or at the tip. The second case only occurs for `t i ≤ 0`. -/
+def EdgeDifferenceBelowRightAnglesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H t : Fin 3 → ℝ) (i j k : Fin 3) (r : ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → (∀ l, 0 ≤ t l) → ∑ l, t l < 1 → i ≠ j → j ≠ k → i ≠ k → 0 < r → r ≤ 1 → c j * (1 - r) < 1 → q j i < 1 →
+    r * b i k < b i j → q j j * ‖p j‖ ^ 2 < r * (q j k * ‖p k‖ ^ 2) → (r < b k j ∨ r * H k < H j ∧ q i j * ‖p j‖ ^ 2 < r * (q i k * ‖p k‖ ^ 2)) → r * (t k * ‖p k‖ ^ 2) ≤ t j * ‖p j‖ ^ 2 →
+    IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **The direction `p j - r • p k`, for tips next to the right-angled solid.** This is `EdgeDifferenceBelowRightAnglesIsLocallyRupert` without the condition that all `t l` are at least `0`. Instead, the sum is still below `1`, and the new tip is on the inner side of the seven faces of the comparison solid that do not contain the tip. These are the first four
+conditions for `t`. Also `t j` is not negative, `t i < 1`, and `t k + r * t j < 1`. If no `t l` is negative and the sum is below `1`, then all of this is true.
+
+For example, take the solid of `EdgeDifferenceBelowRightAnglesIsLocallyRupert` with `t i = -1 / 10`, `t j = 1 / 10` and `t k = 0`.
+
+Why: The proof is the same. The new solid has the same ten faces. If `t i` is negative, then the outline can go directly from the tip to `p k`. The conditions for this edge are linear in `t i`, and a negative number only helps. -/
+def EdgeDifferenceNextToRightAnglesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H t : Fin 3 → ℝ) (i j k : Fin 3) (r : ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → ∑ l, t l < 1 → (∀ l, 0 < (1 - ∑ m, t m) * c l + t l) → (∀ l, ∑ m, b l m * t m < 1) → ∑ m, H m * t m < 1 →
+    i ≠ j → j ≠ k → i ≠ k → 0 < r → r ≤ 1 → t i < 1 → 0 ≤ t j → t k + r * t j < 1 → c j * (1 - r) < 1 → q j i < 1 →
+    r * b i k < b i j → q j j * ‖p j‖ ^ 2 < r * (q j k * ‖p k‖ ^ 2) → (r < b k j ∨ r * H k < H j ∧ q i j * ‖p j‖ ^ 2 < r * (q i k * ‖p k‖ ^ 2)) → r * (t k * ‖p k‖ ^ 2) ≤ t j * ‖p j‖ ^ 2 →
+    IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **A view between three edge views, for all tips below right angles.** The view is `u = x • (p j - p k) + y • (A i - p k) + z • (A j - p k)`, and no weight is negative. The numbers `v l` are its coordinates. The face with `p i`, `A j`, `A k` and the face `A 0`, `A 1`, `A 2` are not hidden, but they can be edge-on. The face with `p j`, `A i`, `A k` is
+visible, or `z = 0`. The points `p i`, `A j`, `A i` are in this order of heights. Then the solid is locally Rupert for every tip `∑ l, t l • p l` with `0 ≤ t l` and a sum smaller than `1`. The lengths of the perpendicular edges `p l` are arbitrary.
+
+For example, let `p` be orthonormal, `q l l = 1 / 5` and `q l m = 9 / 10` for `l ≠ m`, `x = z = 0` and `y = 1`, and `t l = 1 / 4`. So the view is an edge view.
+
+Why: Tilt the view a little toward `A j - p k`. The outline is `p i`, `p j`, `A i`, `A j`, and between `p i` and `p j` there can be the tip. The tip is lower than one of the two, because the angles are right and only `v k` is negative. So there is one hill. -/
+def WeightedViewBelowRightAnglesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H t : Fin 3 → ℝ) (i j k : Fin 3) (x y z : ℝ) (v : Fin 3 → ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → (∀ l, 0 ≤ t l) → ∑ l, t l < 1 → i ≠ j → j ≠ k → i ≠ k → 0 ≤ x → 0 ≤ y → 0 ≤ z →
+    let A := fun l => ∑ m, q l m • p m
+    let u := ∑ l, v l • p l
+    v i = y * q i i + z * q j i → v j = x + y * q i j + z * q j j → v k = y * q i k + z * q j k - (x + y + z) → v k < 0 →
+    0 ≤ ∑ m, b i m * v m → 0 ≤ ∑ m, H m * v m → (z = 0 ∨ 0 < ∑ m, b j m * v m) → ⟪p i, u⟫ < ⟪A j, u⟫ → ⟪A j, u⟫ < ⟪A i, u⟫ → IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image A)
+
+/-- **A view between three edge views, for all lengths and angles.** This is `WeightedViewBelowRightAnglesIsLocallyRupert` without right angles, and some `t l` can be negative. The new tip is on the inner side of the seven faces of the comparison solid that do not contain the tip. The last condition says that in this view the
+tip is not on the outline, or that it is lower than `p i` or `p j`.
+
+For example, take the solid of `WeightedViewBelowRightAnglesIsLocallyRupert` with `t i = -1 / 10`, `t j = 1 / 10` and `t k = 0`.
+
+Why: The new solid has the same ten faces. The first number in the last condition is positive if the face with the tip, `p i` and `p j` is hidden. Otherwise the tip is between `p i` and `p j` on the outline, and there is one hill. -/
+def WeightedViewNextToTheTipIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H t : Fin 3 → ℝ) (i j k : Fin 3) (x y z : ℝ) (v : Fin 3 → ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    ∑ l, t l < 1 → (∀ l, 0 < (1 - ∑ m, t m) * c l + t l) → (∀ l, ∑ m, b l m * t m < 1) → ∑ m, H m * t m < 1 → i ≠ j → j ≠ k → i ≠ k → 0 ≤ x → 0 ≤ y → 0 ≤ z →
+    let A := fun l => ∑ m, q l m • p m
+    let u := ∑ l, v l • p l
+    v i = y * q i i + z * q j i → v j = x + y * q i j + z * q j j → v k = y * q i k + z * q j k - (x + y + z) → v k < 0 →
+    0 ≤ ∑ m, b i m * v m → 0 ≤ ∑ m, H m * v m → (z = 0 ∨ 0 < ∑ m, b j m * v m) → ⟪p i, u⟫ < ⟪A j, u⟫ → ⟪A j, u⟫ < ⟪A i, u⟫ →
+    (0 < (1 - ∑ m, t m) * v k + (∑ m, v m) * t k ∨ ⟪∑ l, t l • p l, u⟫ < ⟪p i, u⟫ ∨ ⟪∑ l, t l • p l, u⟫ < ⟪p j, u⟫) → IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image A)
+
+/-- **A cyclic second triangle with a coefficient of at least one, for all tips below right angles.** This is `RightAngledTipAndCyclicTriangleIsLocallyRupert` for every tip `∑ l, t l • p l` with `0 ≤ t l` and a sum smaller than `1`. The lengths of the perpendicular edges `p l` are arbitrary. At the new tip the coefficients are not cyclic.
+
+For example, let `d = 1 / 2`, `a = b = 1` and `t l = 1 / 4`.
+
+Why: Let `a ≤ b`. There are four cases, as in the proof for the tip `0`. If `a + b < 1 + 2 * d`, then the sum of the piercing numbers is larger than `1` at the new tip too. If `2 * a < b + d`, look along `p 2 - p 1` for a cyclic order of the indices in which `p 2` is not shorter than `p 1`. The outline is the tip, `p 0`, `A 1`, `A 0`, `p 2`, and there is one hill.
+In general there is a view with a quadrilateral as outline. The differences of heights do not depend on the tip, so their sum over the three cyclic orders is a multiple of the sum of the squared lengths, and the factor is negative. If both inequalities are equalities, then the piercing numbers have the sum `1`, and `PiercingSumOneGivesEqualHeights` shows
+that the three lengths are equal. If the `t l` are equal, use `TipAndCyclicTriangleIsLocallyRupert`. Otherwise look along `p 2 - p 1` with `t 2 < t 1`. -/
+def CyclicTriangleBelowRightAnglesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (d a b : ℝ) (t : Fin 3 → ℝ), LinearIndependent ℝ p → (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → (∀ l, 0 ≤ t l) → ∑ l, t l < 1 → 0 < d → d < a → d < b → (1 ≤ a ∨ 1 ≤ b) →
+    IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, (![![d, a, b], ![b, d, a], ![a, b, d]] : Fin 3 → Fin 3 → ℝ) l m • p m)
+
+/-- **The altitude in a face at the tip, if the base has a right or obtuse angle.** The solid is `tipAndTwoTriangles p q`. The angles at the tip `0` between `p i` and the two other edges are at least 90 degrees, and so is the angle of the triangle `p 0`, `p 1`, `p 2` at `p i`. The point `u = (1 - a) • p i + a • p j` is the foot of the altitude from the tip in the
+face `0`, `p i`, `p j`. The three faces with only one of the `p l` are visible in the direction `u`. If also `q j i < 1`, and `A i` is higher than `p k`, then the solid is locally Rupert.
+
+For example, let `p i = (1, 0, 0)`, `p j = (0, 1, 0)`, `p k = (0, -1, 1)`, `q l l = 1 / 5` and `q l m = 7 / 10` for `l ≠ m`. Then `a = 1 / 2`.
+
+In `BaseOfSolidThatIsNotLocallyRupertIsAcute` nine products of normals are positive. Here only three numbers have to be positive.
+
+Why: Look along `u` with a small tilt. If the sum of the piercing numbers is larger than `1`, use `ThreeStripsAtTheTipIsLocallyRupert`. Otherwise the outline is `p i`, `p j`, `A i`, `p k` without or with `A j`, or `p i`, `p j`, `p k`, `A j`. The points `p i` and `p j` have the same height, and `p k` is lower than `A i`. If `A j` is on the outline, then its piercing number is at most
+`a`. The angles and `q j i < 1` then show that `A j` is lower than `p i`. So there is one hill. -/
+def AltitudeWithObtuseBaseIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j k : Fin 3) (a : ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) → i ≠ j → j ≠ k → i ≠ k →
+    ⟪p i, p j⟫ ≤ 0 → ⟪p i, p k⟫ ≤ 0 → ⟪p j - p i, p k - p i⟫ ≤ 0 → a * ‖p i - p j‖ ^ 2 = ⟪p i, p i - p j⟫ →
+    0 < (1 - a) + a * b i j → 0 < (1 - a) * b j i + a → 0 < (1 - a) * b k i + a * b k j → q j i < 1 →
+    ⟪p k, (1 - a) • p i + a • p j⟫ < ⟪∑ m, q i m • p m, (1 - a) • p i + a • p j⟫ → IsLocallyRupert (tipAndTwoTriangles p q)
+
+end LowerTipTests
 
 end MinimalityExtra
