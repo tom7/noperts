@@ -609,7 +609,7 @@ theorem SixGood.weights (h : SixGood N c) (V : Finset ℝ³) (hV : ∀ v, v ∈ 
               first
               | (simp only [ω]; ring1)
               | assumption
-              | (rw [anti, neg_eq_zero]; assumption)
+              | rwa [anti, neg_eq_zero]
           have a := key (γ i) (-β i) (by have := m u (by simp); simp only [ω] at this; linear_combination -this)
             (by have := m w (by simp); simp only [ω] at this; linear_combination -this)
             (by have := m x (by simp); simp only [ω] at this; linear_combination -this)

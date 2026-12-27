@@ -172,10 +172,10 @@ theorem viewLine (h : Obtuse L a b p q y z u w) (r1 : 0 < u - p) (D : 0 < y * (w
       · rw [div_mul_eq_mul_div, div_lt_iff₀ b0]; linarith only [rs']
       · rw [div_mul_eq_mul_div, div_lt_iff₀ (mul_pos b0 r1)]; linarith
     obtain ⟨η, η0, hη⟩ := ex_pos ev
-    have m1 : 1 / b < max (1 / b) (p / (b * r)) + η := lt_of_le_of_lt (le_max_left _ _) (by linarith only [η0])
-    have m2 : p / (b * r) < max (1 / b) (p / (b * r)) + η := lt_of_le_of_lt (le_max_right _ _) (by linarith)
+    have m1 : 1 / b < max (1 / b) (p / (b * r)) + η := lt_of_le_of_lt (le_max_left _ _) (lt_add_of_pos_right _ η0)
+    have m2 : p / (b * r) < max (1 / b) (p / (b * r)) + η := lt_of_le_of_lt (le_max_right _ _) (lt_add_of_pos_right _ η0)
     refine ⟨max (1 / b) (p / (b * r)) + η, lt_trans (by positivity) m1, ?_, ?_, by linarith only [hη]⟩
-    · rw [div_lt_iff₀ b0] at m1; linarith
+    · rw [div_lt_iff₀ b0] at m1; linarith only [m1]
     · rw [div_lt_iff₀ (mul_pos b0 r1)] at m2; linarith only [m2]
   have rr : 0 < r * r + r' * r' := by linarith only [mul_pos r1 r1, mul_self_nonneg r']
   have bk := mul_pos b0 k0

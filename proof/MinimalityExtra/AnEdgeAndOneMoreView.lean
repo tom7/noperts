@@ -466,7 +466,7 @@ theorem twoFaces_of_pentagon (H : PentagonAtAnEdgeIsLocallyRupert) : TwoFacesAtA
   have z0 := row_nonneg hw (row_twoFaces L H')
   have a0 : 0 < -⟪w, A⟫ := by have w0 : 0 < ⟪w, 0 - A⟫ := w0; simpa using w0
   have := not_twoHills H' F (y := ⟪w, D⟫) a0 z0
-  convert this using 1; simp [inner_add_right, inner_sub_right, inner_smul_right]; ring
+  convert this using 1; simp [inner_add_right, inner_sub_right, inner_smul_right]; ring_nf
 
 end TwoFaces
 
