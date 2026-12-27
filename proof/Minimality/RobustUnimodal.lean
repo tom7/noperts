@@ -67,7 +67,7 @@ structure IsRobustUnimodal {k : ℕ} (z : ZMod k → ℝ) : Prop where
       ¬ (z (B + a) < z (B + b) ∧ z (B + c) < z (B + d)) ∧
       ¬ (z (B + b) < z (B + a) ∧ z (B + d) < z (B + c))
 
-theorem zmod_add_natCast_wrap {k : ℕ} (B : ZMod k) {a b : ℕ} (_hab : a < b) (hbk : b ≤ k) :
+theorem zmod_add_natCast_wrap {k : ℕ} (B : ZMod k) {a b : ℕ} (hbk : b ≤ k) :
     B + (b : ZMod k) + ((k - b + a : ℕ) : ZMod k) = B + a := by
   rw [Nat.cast_add, Nat.cast_sub hbk, ZMod.natCast_self]; ring
 
@@ -79,7 +79,7 @@ theorem IsRobustUnimodal.noPeaks' {k : ℕ} {z : ZMod k → ℝ} (hz : IsRobustU
   rintro ⟨h1, h2, h3, h4⟩
   have e1 := zmod_add_natCast_sub B hbc.le
   have e2 := zmod_add_natCast_sub B (hbc.trans hcd).le
-  have e3 := zmod_add_natCast_wrap B hab (by omega : b ≤ k)
+  have e3 := zmod_add_natCast_wrap (a := a) B (by omega : b ≤ k)
   refine hz.noPeaks (B + b) 0 (c - b) (d - b) (k - b + a) (by omega) (by omega) (by omega)
     (by omega) ?_
   rw [Nat.cast_zero, add_zero, e1, e2, e3]

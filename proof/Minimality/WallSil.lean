@@ -115,7 +115,7 @@ theorem isRupert_of_wallSil {n k : ℕ} [NeZero k] (hk : 3 ≤ k) {x : Fin n →
     obtain ⟨m, -, rfl⟩ := Finset.mem_image.1 hy
     exact ⟨m, rfl, fun j h => hyx j (by rw [h])⟩
   have hne : ∀ i j : ZMod k, j ≠ i → c j ≠ c i := fun i j h e => h (hc e)
-  rcases H21.h21b_sign_agree hk hx hc D μ hμ0 hd with hp | hn
+  rcases H21.h21b_sign_agree hk hc D μ hμ0 hd with hp | hn
   · refine isRupert_of_wallView _ u hu hk (fun i => x (c i)) (fun i => mem_image_of_mem _ (mem_univ _))
       ?_ ?_ hS
     · intro i j hj hj'

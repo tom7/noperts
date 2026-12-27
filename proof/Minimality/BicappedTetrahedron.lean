@@ -90,7 +90,7 @@ theorem exists_weights3 {A Q T v u : ℝ³} (hAQ : A ≠ Q) (hAT : A ≠ T) (hQT
 to `(A, P, Q, T)`; if `βγ' < qp'` and `γ' < p'`, the plane `AQT` has an
 admissible view `X - P`. -/
 theorem hasInwardMotion_bicap_case (A P Q T : ℝ³) (hind : AffineIndependent ℝ ![A, P, Q, T])
-    (a β q t a' p' γ' t' : ℝ) (ha : 0 < a) (hβ : 0 < β) (_hq : 0 < q) (ht : 0 < t)
+    (a β q t a' p' γ' t' : ℝ) (ha : 0 < a) (hβ : 0 < β) (ht : 0 < t)
     (ha' : 0 ≤ a') (hp' : 0 < p') (hγ' : 0 < γ') (ht' : 0 < t')
     (hs : a - β + q + t = 1) (hs' : a' + p' - γ' + t' = 1)
     (hconv : β * γ' < q * p') (hcase : γ' < p') :
@@ -215,7 +215,7 @@ theorem hasInwardMotion_bicap_normalForm (A B C T : ℝ³) (hind : AffineIndepen
     HasInwardMotion {A, B, C, T, a₁ • A - β₁ • B + c₁ • C + t₁ • T,
       a₂ • A + b₂ • B - γ₂ • C + t₂ • T} := by
   by_cases hy : γ₂ < b₂
-  · exact hasInwardMotion_bicap_case A B C T hind a₁ β₁ c₁ t₁ a₂ b₂ γ₂ t₂ ha₁ hβ₁ hc₁ ht₁ ha₂.le hb₂
+  · exact hasInwardMotion_bicap_case A B C T hind a₁ β₁ c₁ t₁ a₂ b₂ γ₂ t₂ ha₁ hβ₁ ht₁ ha₂.le hb₂
       hγ₂ ht₂ hsum₁ hsum₂ hAT hy
   · push Not at hy
     have hx : β₁ < c₁ := by
@@ -226,7 +226,7 @@ theorem hasInwardMotion_bicap_normalForm (A B C T : ℝ³) (hind : AffineIndepen
       have := hind.comp_embedding (Equiv.swap (1 : Fin 4) 2).toEmbedding
       convert this using 1
       funext i; fin_cases i <;> rfl
-    have h := hasInwardMotion_bicap_case A C B T hind' a₂ γ₂ b₂ t₂ a₁ c₁ β₁ t₁ ha₂ hγ₂ hb₂ ht₂
+    have h := hasInwardMotion_bicap_case A C B T hind' a₂ γ₂ b₂ t₂ a₁ c₁ β₁ t₁ ha₂ hγ₂ ht₂
         ha₁.le hc₁
       hβ₁ ht₁ (by linarith) (by linarith) (by linarith) hx
     have e1 : a₂ • A - γ₂ • C + b₂ • B + t₂ • T = a₂ • A + b₂ • B - γ₂ • C + t₂ • T := by module

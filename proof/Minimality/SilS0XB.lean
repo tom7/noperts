@@ -27,8 +27,6 @@ Here:
 -/
 
 set_option autoImplicit true
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace Topology
 open Finset Filter
 
@@ -91,7 +89,7 @@ private theorem s0x_sil_cell_lexUni_rim (hk : 3 ≤ k) (hx : Function.Injective 
     (hL : LexUni (fun i => ⟪x (c i), u₀⟫) (fun i => ⟪x (c i), v⟫)) :
     ∃ (v' : ℝ³) (y : ZMod k → ℝ³), (∀ i, ∃ j, y i = x (c j)) ∧ LexCell (univ.image x) u₀ v' y := by
   choose μ hμ0 hd using h21b_exists_mu hk hx hc D
-  rcases h21b_sign_agree hk hx hc D μ hμ0 hd with hp | hn
+  rcases h21b_sign_agree hk hc D μ hμ0 hd with hp | hn
   · obtain ⟨v', h⟩ := h21b_core_pos_rim hc hk D μ hp hd hL
     exact ⟨v', _, fun i => ⟨i, rfl⟩, h⟩
   · have hd' : ∀ i, x (c (-(i + 1))) - x (c (-i)) =

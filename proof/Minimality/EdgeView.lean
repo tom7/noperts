@@ -36,7 +36,7 @@ private theorem exists_localMin_window {k : ℕ} (z : ZMod k → ℝ) (hz : Func
   have hu1 := hmin 1 (Finset.mem_Ioo.mpr ⟨by omega, by omega⟩)
   have huL := hmin (L - 1) (Finset.mem_Ioo.mpr ⟨by omega, by omega⟩)
   obtain ⟨p, hp0, hpL, hp1, hp2⟩ := exists_localMax_window (fun i => -z i)
-    (fun a b h => hz (neg_injective h)) B L hL u hu.1 hu.2
+    (fun a b h => hz (neg_injective h)) B L hL u hu.2
     (by show -z B < -z (B + (u : ZMod k)); linarith only [h0, hu1])
     (by show -z (B + (L : ZMod k)) < -z (B + (u : ZMod k)); linarith only [h1, huL])
   exact ⟨p, hp0, hpL, by simpa using hp1, by simpa using hp2⟩

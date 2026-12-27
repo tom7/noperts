@@ -76,7 +76,7 @@ theorem cell_rim_dets {k : ℕ} [NeZero k] (hk : 3 ≤ k) (F : S0xFac m S x)
     rcases h21b_Q_pos D i q h0 h1 with h | ⟨_, h⟩
     · exact h
     · exact h
-  rcases h21b_sign_agree hk hx hc D μ hμ0 hd with hp | hn
+  rcases h21b_sign_agree hk hc D μ hμ0 hd with hp | hn
   · left; intro i q h0 h1
     rw [h21b_det_eq D i (μ i) (hd i) q u]; exact mul_pos (hp i) (hQ i q h0 h1)
   · right; intro i q h0 h1

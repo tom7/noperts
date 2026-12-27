@@ -7,13 +7,11 @@ public import Minimality.Type21Sl2A
 @[expose] public section
 
 set_option autoImplicit true
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace Topology
 open Finset Filter
 namespace Minimality
 namespace H21
-variable {n k : ℕ} [NeZero k] {x : Fin n → ℝ³} {c : ZMod k → Fin n} {u₀ v : ℝ³}
+variable {n k : ℕ} {x : Fin n → ℝ³} {c : ZMod k → Fin n} {u₀ v : ℝ³}
 
 private theorem h21b_cross_ne {A B u v w : ℝ³} (hu : h21b_LP ⟪A, u⟫ ⟪A, v⟫)
     (hd : h21b_LP (-⟪B, u⟫) (-⟪B, v⟫))

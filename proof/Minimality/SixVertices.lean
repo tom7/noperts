@@ -374,7 +374,7 @@ private theorem hasInwardMotion_cappedSquarePyramid_normalForm (A B C T : ℝ³)
     (hconv : β₁ * γ₂ < c₁ * b₂) (hpar : γ₂ ≠ b₂) :
     HasInwardMotion {A, B, C, T, a₁ • A - β₁ • B + c₁ • C + t₁ • T, b₂ • B - γ₂ • C + t₂ • T} := by
   rcases lt_or_gt_of_ne hpar with h | h
-  · have := hasInwardMotion_bicap_case A B C T hind a₁ β₁ c₁ t₁ 0 b₂ γ₂ t₂ ha₁ hβ₁ hc₁ ht₁ le_rfl
+  · have := hasInwardMotion_bicap_case A B C T hind a₁ β₁ c₁ t₁ 0 b₂ γ₂ t₂ ha₁ hβ₁ ht₁ le_rfl
       hb₂
       hγ₂ ht₂ hsum₁ (by linarith) hconv h
     simpa using this
