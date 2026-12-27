@@ -8,11 +8,11 @@ public import MinimalityExtra.TwoWideAngles
 Proofs of the statements in the section `OutlineOverASide` of `MinimalityExtra`. The pentagon is `A B C D E`, the apexes are `P`, `Q`. The notation is that of `OneBalancedVertex` and `TwoWideAngles`.
 
 - `Ring.reflect`, `Faces.neg`, `normalize`: One may assume that the normals are normalized and that the orientation is positive. The other orientation is that of the solid `-x`.
+- `Arm`: The four faces at a vertex of the pentagon. `turn_eq`: The turn of the pentagon there.
 - `lines`: The view in the planes of the faces `BCP` and `EAP`. On the screen, `B`, `C` are on one side of the line `PQ`, and `E`, `A` are on the other side.
 - `switch`: Conditions for this view to have the outline `A P B Q`, around the side `AB`. `wide_of`: They imply that the angle at `A` is at least 180 degrees.
 - `turns`: The turns of the pentagon in this view. Those at `A`, `B`, `C`, `E` are to one side.
 - `single`: This outline and the pentagon satisfy the conditions of `TwoOutlinesWithOppositeTurnsAreLocallyRupert`. `upper`, `both`: One of the two apexes gives such a view.
-- `parallel_side`: Outlines around `A` and `B`, or around `A` and `E`, if `C` does not have an outline and `E` is on the wrong side of the plane through `PQ` parallel to `BC`.
 - `spokes`: The outlines `A B C Q` and `B P D Q`, in views near `BP` and `CQ`.
 -/
 
@@ -28,6 +28,90 @@ open EdgeViewOfABipyramid (near)
 open PlaneThroughTwoEdges (outer_of)
 open CentersOfABipyramid (Cen)
 open OneBalancedVertex TwoWideAngles
+
+/-! ### Two faces at an edge to an apex, and the two faces below them -/
+
+section
+variable {A B C D E P Q a b c d e a' b' c' d' e' z w : ℝ³} {k s : ℝ}
+
+theorem br_axis (X : ℝ³) : br P Q X (P - Q) = 0 := by simp only [br, det3, PiLp.sub_apply]; ring
+
+/-- The plane through `X` and its two neighbors in the pentagon divides the segment from `Q` to `P` in the ratio `k : 1 - k`. The normals of the faces at `X` are `a`, `b` and `a'`, `b'`. -/
+structure Arm (X P Q a b a' b' : ℝ³) (k s : ℝ) : Prop where
+  k0 : 0 < k
+  k1 : k < 1
+  s0 : 0 < s
+  u : ∀ z, ⟪b, z⟫ = ⟪a, z⟫ + (1 - k) * s * br P Q X z
+  v : ∀ z, ⟪b', z⟫ = ⟪a', z⟫ + k * s * br P Q X z
+
+theorem arm_of {X : ℝ³} (J : Joint X P Q a b) (J' : Joint X P Q a' b') : ∃ k s, Arm X P Q a b a' b' k s := by
+  obtain ⟨m, m0, h⟩ := J
+  obtain ⟨m', m0', h'⟩ := J'
+  have p : 0 < m + m' := add_pos m0 m0'
+  have e : m' / (m + m') * (m + m') = m' := div_mul_cancel₀ _ p.ne'
+  refine ⟨m' / (m + m'), m + m', div_pos m0' p, (div_lt_one p).2 (by linarith), p, fun z => ?_, fun z => ?_⟩
+  · rw [h, sub_mul, e]; ring
+  · rw [h', e]
+
+theorem Arm.mirror {X : ℝ³} (J : Arm X P Q a b a' b' k s) : Arm X Q P b' a' b a (1 - k) s :=
+  ⟨by linarith [J.k1], by linarith [J.k0], J.s0, fun z => by rw [J.v, br_flip]; ring, fun z => by rw [J.u, br_flip]; ring⟩
+
+theorem Arm.reflect {X : ℝ³} (J : Arm X P Q a b a' b' k s) : Arm (-X) (-Q) (-P) (-a') (-b') (-a) (-b) (1 - k) s := by
+  have f : ∀ z, br (-Q) (-P) (-X) z = -br P Q X z := fun z => by simp only [br, det3, PiLp.sub_apply, PiLp.neg_apply]; ring
+  exact ⟨by linarith [J.k1], by linarith [J.k0], J.s0, fun z => by rw [inner_neg_left, inner_neg_left, J.v, f]; ring, fun z => by rw [inner_neg_left, inner_neg_left, J.u, f]; ring⟩
+
+/-- The number `k * ⟪b, z⟫ - (1 - k) * ⟪b', z⟫` is the same for the two sides at `X`. -/
+theorem Arm.turn {X : ℝ³} (J : Arm X P Q a b a' b' k s) (z : ℝ³) : k * ⟪b, z⟫ - (1 - k) * ⟪b', z⟫ = k * ⟪a, z⟫ - (1 - k) * ⟪a', z⟫ := by
+  rw [J.u, J.v]; ring
+
+theorem parallel {n x y g w : ℝ³} (hx : ⟪n, x⟫ = 0) (hy : ⟪n, y⟫ = 0) : det3 x y w * ⟪n, g⟫ = det3 x y g * ⟪n, w⟫ := by
+  have key : det3 x y w * ⟪n, g⟫ - det3 x y g * ⟪n, w⟫ = det3 y w g * ⟪n, x⟫ - det3 x w g * ⟪n, y⟫ := by simp only [FacePlane.in3, det3]; ring
+  rw [hx, hy] at key
+  linarith
+
+theorem side_w (S : Step A B C D E P Q a a') (z : ℝ³) : br P Q A (B - Q) * (⟪a, z⟫ + ⟪a', z⟫) = br P Q A z - br P Q B z := by
+  have := br_inner (P := P) (Q := Q) (a + a') A B z
+  simp only [inner_add_left, S.uA, S.uB, S.vA, S.vB, S.ug, S.vg] at this
+  linarith
+
+/-- The turn of the pentagon at `B`, in the view `w`. -/
+theorem turn_eq (S : Step A B C D E P Q a a') (T : Step B C D E A P Q b b') (J : Arm B P Q a b a' b' k s) (o : 0 < br P Q B (C - Q)) :
+    ∃ κ : ℝ, 0 < κ ∧ ∀ w, det3 (B - A) (C - B) w = κ * (k * ⟪b, w⟫ - (1 - k) * ⟪b', w⟫) := by
+  refine ⟨br P Q B (C - Q) * (1 - (⟪b, A - Q⟫ + ⟪b', A - Q⟫)), mul_pos o (by linarith [T.uE, T.vE]), fun w => ?_⟩
+  have ev : ∀ z, ⟪k • b - (1 - k) • b', z⟫ = k * ⟪b, z⟫ - (1 - k) * ⟪b', z⟫ := fun z => by rw [inner_sub_left, real_inner_smul_left, real_inner_smul_left]
+  have sp : ∀ n X Y : ℝ³, ⟪n, X - Y⟫ = ⟪n, X - Q⟫ - ⟪n, Y - Q⟫ := fun n X Y => by rw [← inner_sub_right, sub_sub_sub_cancel_right]
+  have e := parallel (n := k • b - (1 - k) • b') (x := B - A) (y := C - B) (g := P - Q) (w := w)
+    (by rw [ev, J.turn, sp a, sp a', S.uA, S.uB, S.vA, S.vB]; ring) (by rw [ev, sp b, sp b', T.uA, T.uB, T.vA, T.vB]; ring)
+  rw [ev, ev, T.ug, T.vg] at e
+  have f : det3 (B - A) (C - B) (P - Q) = br P Q B (C - Q) - (br P Q B (A - Q) - br P Q C (A - Q)) := by simp only [br, det3, PiLp.sub_apply]; ring
+  rw [f, ← side_w T] at e
+  linarith
+
+/-- The mirror image that exchanges `A` and `B`. -/
+theorem _root_.MinimalityExtra.OneBalancedVertex.Ring.other (R : Ring A B C D E P Q a b c d e a' b' c' d' e') : Ring B A E D C Q P a' e' d' c' b' a e d c b := R.mirror.rot
+
+/-- A limit of views. -/
+theorem limit {z w : ℝ³} (K : Cell a b c d e a' b' c' d' e' z) (h1 : ⟪a, w⟫ ≤ 0) (h2 : ⟪b, w⟫ ≤ 0) (h3 : 0 ≤ ⟪c, w⟫) (h4 : 0 ≤ ⟪d, w⟫) (h5 : 0 ≤ ⟪e, w⟫) (h1' : ⟪a', w⟫ ≤ 0) (h2' : ⟪b', w⟫ ≤ 0)
+    (h3' : 0 ≤ ⟪c', w⟫) (h4' : 0 ≤ ⟪d', w⟫) (h5' : 0 ≤ ⟪e', w⟫) : w ∈ closure {w | Cell a b c d e a' b' c' d' e' w} := by
+  have t : Tendsto (fun ε : ℝ => w + ε • z) (𝓝[>] 0) (𝓝 w) := by
+    have : Continuous fun ε : ℝ => w + ε • z := by fun_prop
+    simpa using (this.tendsto 0).mono_left nhdsWithin_le_nhds
+  refine mem_closure_of_tendsto t ?_
+  filter_upwards [self_mem_nhdsWithin] with ε hε
+  have ev : ∀ n : ℝ³, ⟪n, w + ε • z⟫ = ⟪n, w⟫ + ε * ⟪n, z⟫ := fun n => by rw [inner_add_right, real_inner_smul_right]
+  have n : ∀ {n : ℝ³}, ⟪n, w⟫ ≤ 0 → ⟪n, z⟫ < 0 → ⟪n, w + ε • z⟫ < 0 := fun h h' => by rw [ev]; linarith [mul_pos hε (neg_pos.2 h')]
+  have p : ∀ {n : ℝ³}, 0 ≤ ⟪n, w⟫ → 0 < ⟪n, z⟫ → 0 < ⟪n, w + ε • z⟫ := fun h h' => by rw [ev]; linarith [mul_pos hε h']
+  exact ⟨n h1 K.a, n h2 K.b, p h3 K.c, p h4 K.d, p h5 K.e, n h1' K.a', n h2' K.b', p h3' K.c', p h4' K.d', p h5' K.e'⟩
+
+
+theorem Step.reflect (S : Step A B C D E P Q a a') : Step (-A) (-B) (-C) (-D) (-E) (-Q) (-P) (-a') (-a) := by
+  have h : ∀ n X : ℝ³, ⟪-n, -X - -P⟫ = ⟪n, X - Q⟫ - ⟪n, P - Q⟫ := fun n X => by rw [← neg_sub', inner_neg_neg, ← inner_sub_right, sub_sub_sub_cancel_right]
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩ := S
+  constructor <;> simp only [h, sub_self, inner_zero_right, h11, h12] <;> linarith
+
+theorem all5 {p : Fin 5 → Prop} (h0 : p 0) (h1 : p 1) (h2 : p 2) (h3 : p 3) (h4 : p 4) (i : Fin 5) : p i := by fin_cases i <;> assumption
+
+end
 
 /-! ### The projection along the line of the apexes -/
 
@@ -192,7 +276,10 @@ theorem normalize {H : (Fin 7 → ℝ³) → (Fin 5 → ℝ³) → (Fin 5 → �
 
 /-- An edge between a visible and a hidden face is a side of the outline. -/
 theorem sd {i j : Fin 7} {t t' : Finset (Fin 7)} {n n' z : ℝ³} (h : IsOuterNormal x t n) (h' : IsOuterNormal x t' n') (hz : ⟪n, z⟫ * ⟪n', z⟫ < 0)
-    (ht : i ∈ t ∧ j ∈ t ∧ i ∈ t' ∧ j ∈ t' ∧ ∀ k ∈ t, k ∈ t' → k = i ∨ k = j := by decide) : Side x z i j := edge h h' ht z hz
+    (ht : i ∈ t ∧ j ∈ t ∧ i ∈ t' ∧ j ∈ t' ∧ ∀ k ∈ t, k ∈ t' → k = i ∨ k = j := by decide) : Side x z i j := by
+  rcases mul_neg_iff.1 hz with ⟨h1, h2⟩ | ⟨h1, h2⟩
+  · exact side h h' h1 h2 i j ht
+  · exact side h' h h2 h1 i j ⟨ht.2.2.1, ht.2.2.2.1, ht.1, ht.2.1, fun k a b => ht.2.2.2.2 k b a⟩
 
 theorem all4 {p : Fin 4 → Prop} (h0 : p 0) (h1 : p 1) (h2 : p 2) (h3 : p 3) (i : Fin 4) : p i := by fin_cases i <;> assumption
 
@@ -363,145 +450,6 @@ theorem both (F : Faces x U V) (G : Good x U V) (hw : 0 ≤ ⟪U 3, x 1 - x 6⟫
     exact ⟨s, s0, s1, fun i => m (h i)⟩
 
 /-! ### Two outlines around vertices, if `C` does not have one -/
-
-/-- If the vertex `1` is on the wrong side of the plane through `x 5`, `x 6` parallel to `34`, then there are outlines around `2` and `3`, or around `2` and `1`, with a common diagonal. -/
-theorem parallel_side (F : Faces x U V) (G : Good x U V) (q : 0 ≤ br (x 5) (x 6) (x 4) (x 2 - x 6)) (t : 0 ≤ br (x 5) (x 6) (x 3) (x 1 - x 6)) (nC : ¬ ∃ u, Cen x 3 0 5 6 u)
-    (hw : ⟪U 3, x 1 - x 6⟫ + ⟪V 3, x 1 - x 6⟫ < 0) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
-  have R := G.rot.rot
-  have DA := R.wide q
-  obtain ⟨r, -, -, K⟩ := R.straight q (miss R q fun ⟨z, K⟩ => nC ⟨z, F.cen4 K⟩).2
-  have z0 : ∀ X, br (x 5) (x 6) X (X - x 6) = 0 := fun X => br_self X
-  have m : ∀ {a b : ℝ}, a ≤ 0 → b ≤ 0 → 0 ≤ a * b := mul_nonneg_of_nonpos_of_nonpos
-  have CE : 0 < br (x 5) (x 6) (x 4) (x 1 - x 6) := by
-    have k := side_w R.s2 (x 1 - x 6)
-    linarith [mul_pos R.o2 (neg_pos.2 hw)]
-  -- the order of the faces in the direction of `x 1`
-  obtain ⟨m2, p2, j2⟩ := R.j2
-  obtain ⟨m3, p3, j3⟩ := R.j3
-  obtain ⟨m4, p4, j4⟩ := R.j4
-  obtain ⟨n2, q2, k2⟩ := R.k2
-  obtain ⟨n3, q3, k3⟩ := R.k3
-  obtain ⟨n4, q4, k4⟩ := R.k4
-  have ab := j2 (x 1 - x 6)
-  have bc := j3 (x 1 - x 6)
-  have cd := j4 (x 1 - x 6)
-  have ab' := k2 (x 1 - x 6)
-  have bc' := k3 (x 1 - x 6)
-  have cd' := k4 (x 1 - x 6)
-  have t2 := mul_nonneg p2.le t
-  have t3 := mul_pos p3 CE
-  have t4 := mul_pos p4 R.o4
-  have t2' := mul_nonneg q2.le t
-  have t3' := mul_pos q3 CE
-  have t4' := mul_pos q4 R.o4
-  have d1 := R.s4.uB
-  have d1' := R.s4.vB
-  have e1 := R.s5.uA
-  have e1' := R.s5.vA
-  rcases lt_or_ge (⟪U 4, x 1 - x 6⟫ + ⟪V 4, x 1 - x 6⟫) 0 with h | h
-  · obtain ⟨r', h1, h2⟩ : ∃ r' : ℝ, max ⟪U 4, x 1 - x 6⟫ (-⟪V 0, x 1 - x 6⟫) < r' ∧ r' < min (-⟪V 4, x 1 - x 6⟫) ⟪U 0, x 1 - x 6⟫ :=
-      exists_between (max_lt (lt_min (by linarith) (by linarith)) (lt_min (by linarith) (by linarith)))
-    obtain ⟨h1, h1'⟩ := max_lt_iff.1 h1
-    obtain ⟨h2, h2'⟩ := lt_min_iff.1 h2
-    have K' : Cell (U 0) (U 1) (U 2) (U 3) (U 4) (V 0) (V 1) (V 2) (V 3) (V 4) (r' • (x 5 - x 6) - (x 1 - x 6)) := by
-      constructor <;> rw [CentersOfABipyramid.view_inner]
-      · rw [R.s4.ug]; linarith
-      · rw [R.s5.ug]; linarith
-      · rw [R.s1.ug]; linarith
-      · rw [R.s2.ug]; linarith
-      · rw [R.s3.ug]; linarith
-      · rw [R.s4.vg]; linarith
-      · rw [R.s5.vg]; linarith
-      · rw [R.s1.vg]; linarith
-      · rw [R.s2.vg]; linarith
-      · rw [R.s3.vg]; linarith
-    -- the outlines `1 5 3 6` and `0 5 2 6`
-    refine isLocallyRupert_of (F.cen2 K) (F.cen1 K') (by decide) ?_ ?_ ?_ ?_ L <;> simp only [br_view]
-    · rw [br_anti, br_anti (x 2) (x 0)]; exact m (neg_nonpos.2 R.o5.le) (neg_nonpos.2 DA.le)
-    · rw [z0, mul_zero]
-    · rw [br_anti, br_anti (x 1) (x 3)]; exact m (neg_nonpos.2 R.o4.le) (neg_nonpos.2 t)
-    · rw [z0, mul_zero]
-  · obtain ⟨r', h1, h2, h3, h4⟩ : ∃ r' : ℝ, ⟪U 3, x 1 - x 6⟫ < r' ∧ r' < -⟪V 3, x 1 - x 6⟫ ∧ -⟪V 4, x 1 - x 6⟫ ≤ r' ∧ r' ≤ ⟪U 4, x 1 - x 6⟫ := by
-      rcases h.lt_or_eq with h | h
-      · obtain ⟨r', h1, h2⟩ := exists_between (max_lt (lt_min (show ⟪U 3, x 1 - x 6⟫ < -⟪V 3, x 1 - x 6⟫ by linarith) (show ⟪U 3, x 1 - x 6⟫ < ⟪U 4, x 1 - x 6⟫ by linarith))
-          (lt_min (show -⟪V 4, x 1 - x 6⟫ < -⟪V 3, x 1 - x 6⟫ by linarith) (show -⟪V 4, x 1 - x 6⟫ < ⟪U 4, x 1 - x 6⟫ by linarith)))
-        obtain ⟨h1, h1'⟩ := max_lt_iff.1 h1
-        obtain ⟨h2, h2'⟩ := lt_min_iff.1 h2
-        exact ⟨r', h1, h2, h1'.le, h2'.le⟩
-      · exact ⟨⟪U 4, x 1 - x 6⟫, by linarith, by linarith, by linarith, le_rfl⟩
-    obtain ⟨y, hy⟩ : ∃ y : ℝ³, y = (x 1 - x 6) - r' • (x 5 - x 6) := ⟨_, rfl⟩
-    obtain ⟨g, hg⟩ : ∃ g : ℝ³, g = (x 4 - x 6) - (1 / 2 : ℝ) • (x 5 - x 6) := ⟨_, rfl⟩
-    have ey : ∀ n : ℝ³, ⟪n, y⟫ = ⟪n, x 1 - x 6⟫ - r' * ⟪n, x 5 - x 6⟫ := fun n => by rw [hy, inner_sub_right, real_inner_smul_right]
-    have eg : ∀ n : ℝ³, ⟪n, g⟫ = ⟪n, x 4 - x 6⟫ - 1 / 2 * ⟪n, x 5 - x 6⟫ := fun n => by rw [hg, inner_sub_right, real_inner_smul_right]
-    obtain ⟨δ, δ0, H⟩ := small ![-⟪U 2, y⟫, -⟪U 3, y⟫, ⟪U 0, y⟫, ⟪U 1, y⟫, -⟪V 2, y⟫, -⟪V 3, y⟫, ⟪V 0, y⟫, ⟪V 1, y⟫]
-      ![-⟪U 2, g⟫, -⟪U 3, g⟫, ⟪U 0, g⟫, ⟪U 1, g⟫, -⟪V 2, g⟫, -⟪V 3, g⟫, ⟪V 0, g⟫, ⟪V 1, g⟫] (fun i => by
-        fin_cases i
-        · change 0 < -⟪U 2, y⟫; rw [ey, R.s1.ug]; linarith
-        · change 0 < -⟪U 3, y⟫; rw [ey, R.s2.ug]; linarith
-        · change 0 < ⟪U 0, y⟫; rw [ey, R.s4.ug]; linarith
-        · change 0 < ⟪U 1, y⟫; rw [ey, R.s5.ug]; linarith
-        · change 0 < -⟪V 2, y⟫; rw [ey, R.s1.vg]; linarith
-        · change 0 < -⟪V 3, y⟫; rw [ey, R.s2.vg]; linarith
-        · change 0 < ⟪V 0, y⟫; rw [ey, R.s4.vg]; linarith
-        · change 0 < ⟪V 1, y⟫; rw [ey, R.s5.vg]; linarith)
-    have ez : ∀ n : ℝ³, ⟪n, y + δ • g⟫ = ⟪n, y⟫ + δ * ⟪n, g⟫ := fun n => by rw [inner_add_right, real_inner_smul_right]
-    have H0 : 0 < -⟪U 2, y⟫ + δ * -⟪U 2, g⟫ := H 0
-    have H1 : 0 < -⟪U 3, y⟫ + δ * -⟪U 3, g⟫ := H 1
-    have H2 : 0 < ⟪U 0, y⟫ + δ * ⟪U 0, g⟫ := H 2
-    have H3 : 0 < ⟪U 1, y⟫ + δ * ⟪U 1, g⟫ := H 3
-    have H4 : 0 < -⟪V 2, y⟫ + δ * -⟪V 2, g⟫ := H 4
-    have H5 : 0 < -⟪V 3, y⟫ + δ * -⟪V 3, g⟫ := H 5
-    have H6 : 0 < ⟪V 0, y⟫ + δ * ⟪V 0, g⟫ := H 6
-    have H7 : 0 < ⟪V 1, y⟫ + δ * ⟪V 1, g⟫ := H 7
-    have K' : Cell (U 2) (U 3) (U 4) (U 0) (U 1) (V 2) (V 3) (V 4) (V 0) (V 1) (y + δ • g) := by
-      constructor <;> rw [ez]
-      · linarith
-      · linarith
-      · rw [ey, eg, R.s3.ug, R.s3.uA]; linarith
-      · exact H2
-      · exact H3
-      · linarith
-      · linarith
-      · rw [ey, eg, R.s3.vg, R.s3.vA]; linarith
-      · exact H6
-      · exact H7
-    have bz : ∀ X, br (x 5) (x 6) X (y + δ • g) = br (x 5) (x 6) X (x 1 - x 6) + δ * br (x 5) (x 6) X (x 4 - x 6) := fun X => by
-      rw [hy, hg]; simp only [br, det3, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
-    -- the outlines `1 5 3 6` and `4 5 2 6`
-    refine isLocallyRupert_of (F.cen2 K) (F.cen3 K').flip (by decide) ?_ ?_ ?_ ?_ L
-    · rw [br_view, br_view, br_anti, br_anti (x 2) (x 4)]; exact m (neg_nonpos.2 R.o5.le) (neg_nonpos.2 q)
-    · rw [br_view (x 2), z0, mul_zero]
-    · rw [bz, bz, z0, mul_zero, add_zero]
-      exact mul_nonneg CE.le (add_nonneg t (mul_pos δ0 R.o2).le)
-    · rw [bz, bz, z0, zero_add, br_anti (x 1) (x 4), br_anti (x 2) (x 1), br_anti (x 2) (x 4)]
-      exact m (by linarith [R.o5, mul_nonneg δ0.le q]) (by linarith [mul_pos δ0 CE])
-
-/-- The view from `x 3` to the apexes, if the face `125` is hidden in one of them and `126` in the other one. -/
-theorem from_corner (G : Good x U V) (t : 0 ≤ br (x 5) (x 6) (x 3) (x 1 - x 6)) :
-    (0 ≤ ⟪U 1, x 3 - x 6⟫ → ∀ i, 0 ≤ ⟪U i, x 3 - x 6⟫) ∧ (0 ≤ ⟪V 1, x 3 - x 5⟫ → ∀ i, 0 ≤ ⟪V i, x 3 - x 5⟫) := by
-  have R := G.rot.rot
-  have BD : 0 < br (x 5) (x 6) (x 3) (x 0 - x 6) := by
-    have := R.other.wide (by rwa [br_flip'])
-    rwa [br_flip'] at this
-  obtain ⟨m, p, j⟩ := R.j4
-  obtain ⟨m', p', j'⟩ := R.j5
-  obtain ⟨n, q, k⟩ := R.k4
-  obtain ⟨n', q', k'⟩ := R.k5
-  have e1 := j (x 3 - x 6)
-  have e2 := j' (x 3 - x 6)
-  have e3 := k (x 3 - x 6)
-  have e4 := k' (x 3 - x 6)
-  rw [br_anti] at e1 e2 e3 e4
-  have sp : ∀ n : ℝ³, ⟪n, x 3 - x 5⟫ = ⟪n, x 3 - x 6⟫ - ⟪n, x 5 - x 6⟫ := fun n => by rw [← inner_sub_right, sub_sub_sub_cancel_right]
-  constructor
-  · intro h
-    have h0 : 0 ≤ ⟪U 0, x 3 - x 6⟫ := by linarith [mul_nonneg p'.le t]
-    exact all5 h0 h (by rw [R.s1.uB]; exact zero_le_one) (by rw [R.s2.uA]; exact zero_le_one) (by linarith [mul_pos p BD])
-  · intro h
-    rw [sp, R.s5.vg] at h
-    have h0 : 0 ≤ ⟪V 0, x 3 - x 6⟫ + 1 := by linarith [mul_nonneg q'.le t]
-    exact all5 (by rw [sp, R.s4.vg]; linarith) (by rw [sp, R.s5.vg]; exact h) (by rw [sp, R.s1.vg, R.s1.vB]; norm_num) (by rw [sp, R.s2.vg, R.s2.vA]; norm_num)
-      (by rw [sp, R.s3.vg]; linarith [mul_pos q BD])
 
 /-! ### The views from two neighboring vertices to the two apexes -/
 
@@ -720,65 +668,6 @@ theorem _root_.MinimalityExtra.bipyramidWithTwoOutlinesAroundASideIsLocallyRuper
       rw [e, e, neg_mul_neg]; exact hw, ⟨by rw [nn]; exact h1, by rw [nn]; exact h2⟩, seg_neg cU, seg_neg cV⟩)
     (fun {x U V} F G ⟨hw, ⟨h1, h2⟩, cU, cV⟩ L => both F G (G.side_iff.1 hw) h1 h2 (seg cU) (seg cV) L) ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4⟩ ⟨hw, ⟨h1, h2⟩, cU, cV⟩ L
 
-theorem side_neg {v : ℝ³} {p q : Fin 7} (h : Side (fun i => -x i) v p q) : Side x v p q := by
-  obtain ⟨m, h1, h2, h3⟩ := h
-  have e : ∀ X Y : ℝ³, ⟪-m, X - Y⟫ = ⟪m, -X - -Y⟫ := fun X Y => by rw [← nn m (-X) (-Y), neg_neg, neg_neg]
-  exact ⟨-m, by rw [inner_neg_left, h1, neg_zero], by rw [e]; exact h2, fun j a b => by rw [e]; exact h3 j a b⟩
-
-theorem _root_.MinimalityExtra.bipyramidWithTwoWideAnglesAndOutlinesAroundASideIsLocallyRupert : BipyramidWithTwoWideAnglesAndOutlinesAroundASideIsLocallyRupert := by
-  intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o o1 o4 nC h1 h2 cU cV L
-  refine normalize (H := fun x U V => (O x 1 2 * O x 1 3 ≤ 0 ∧ O x 4 3 * O x 4 2 ≤ 0 ∧ ¬ ∃ u, Cen x 3 0 5 6 u) ∧ (0 < ⟪U 3, x 1 - x 2⟫ ∧ 0 < ⟪V 3, x 1 - x 2⟫) ∧
-      (∃ T ∈ segment ℝ (x 2) (x 3), ∀ i, ⟪U i, x 6 - T⟫ ≤ 0) ∧ ∃ T ∈ segment ℝ (x 2) (x 3), ∀ i, ⟪V i, x 5 - T⟫ ≤ 0)
-    (fun s0 t0 ⟨hw, ⟨h1, h2⟩, cU, cV⟩ => ⟨hw, ⟨pos_sm (s0 3) h1, pos_sm (t0 3) h2⟩, seg_smul s0 cU, seg_smul t0 cV⟩)
-    (fun {x U V} ⟨⟨o1, o4, nC⟩, ⟨h1, h2⟩, cU, cV⟩ => ⟨⟨by rw [O_neg, O_neg, neg_mul_neg]; exact o1, by rw [O_neg, O_neg, neg_mul_neg]; exact o4,
-      fun ⟨u, C⟩ => nC ⟨u, C.u0, side_neg C.bp, side_neg C.dp, side_neg C.bq, side_neg C.dq⟩⟩, ⟨by rw [nn]; exact h1, by rw [nn]; exact h2⟩, seg_neg cU, seg_neg cV⟩)
-    (fun {x U V} F G ⟨⟨o1, o4, nC⟩, ⟨h1, h2⟩, cU, cV⟩ L => ?_) ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4⟩ ⟨⟨o1, o4, fun ⟨u, C⟩ => nC ⟨u, outline_of C⟩⟩, ⟨h1, h2⟩, cU, cV⟩ L
-  rcases lt_or_ge (⟪U 3, x 1 - x 6⟫ + ⟪V 3, x 1 - x 6⟫) 0 with hw | hw
-  · exact parallel_side F G (Good.bad G.o4 o4) (Good.bad' G.o2 o1) nC hw L
-  · exact both F G hw h1 h2 (seg cU) (seg cV) L
-
-theorem _root_.MinimalityExtra.bipyramidWithFourViewsFromASideToTheApexesIsLocallyRupert : BipyramidWithFourViewsFromASideToTheApexesIsLocallyRupert := by
-  intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o o1 o4 nC c1 d1 c3 d3 L
-  refine normalize (H := fun x U V => (O x 1 2 * O x 1 3 ≤ 0 ∧ O x 4 3 * O x 4 2 ≤ 0 ∧ ¬ ∃ u, Cen x 3 0 5 6 u) ∧ (0 ≤ ⟪U 1, x 3 - x 6⟫ ∧ 0 ≤ ⟪V 1, x 3 - x 5⟫) ∧ 0 ≤ ⟪U 3, x 6 - x 2⟫ ∧ 0 ≤ ⟪V 3, x 5 - x 2⟫)
-    (fun s0 t0 ⟨h, ⟨c1, d1⟩, c3, d3⟩ => ⟨h, ⟨nonneg_sm (s0 1) c1, nonneg_sm (t0 1) d1⟩, nonneg_sm (s0 3) c3, nonneg_sm (t0 3) d3⟩)
-    (fun {x U V} ⟨⟨o1, o4, nC⟩, ⟨c1, d1⟩, c3, d3⟩ => ⟨⟨by rw [O_neg, O_neg, neg_mul_neg]; exact o1, by rw [O_neg, O_neg, neg_mul_neg]; exact o4,
-      fun ⟨u, C⟩ => nC ⟨u, C.u0, side_neg C.bp, side_neg C.dp, side_neg C.bq, side_neg C.dq⟩⟩, ⟨by rw [nn]; exact c1, by rw [nn]; exact d1⟩, by rw [nn]; exact c3, by rw [nn]; exact d3⟩)
-    (fun {x U V} F G ⟨⟨o1, o4, nC⟩, ⟨c1, d1⟩, c3, d3⟩ L => ?_) ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4⟩
-    ⟨⟨o1, o4, fun ⟨u, C⟩ => nC ⟨u, outline_of C⟩⟩, ⟨by rw [← neg_sub, inner_neg_right]; exact neg_nonneg.2 c1, by rw [← neg_sub, inner_neg_right]; exact neg_nonneg.2 d1⟩, c3, d3⟩ L
-  have R := G.rot.rot
-  have t := Good.bad' G.o2 o1
-  rcases lt_or_ge (⟪U 3, x 1 - x 6⟫ + ⟪V 3, x 1 - x 6⟫) 0 with hw | hw
-  · exact parallel_side F G (Good.bad G.o4 o4) t nC hw L
-  have sp : ∀ n X Y : ℝ³, ⟪n, X - Y⟫ = ⟪n, X - x 6⟫ - ⟪n, Y - x 6⟫ := fun n X Y => by rw [← inner_sub_right, sub_sub_sub_cancel_right]
-  rw [sp, sub_self, inner_zero_right] at c3
-  rw [sp, R.s2.vg] at d3
-  obtain ⟨hU, hV⟩ := from_corner G t
-  have e : ∀ X : ℝ³, (1 - (1 : ℝ)) • x 2 + (1 : ℝ) • x 3 - X = x 3 - X := fun X => by module
-  exact both F G hw (by rw [sp]; linarith [R.s2.vD]) (by rw [sp]; linarith [R.s2.uD]) ⟨1, zero_le_one, le_rfl, fun i => by rw [e]; exact hU c1 i⟩
-    ⟨1, zero_le_one, le_rfl, fun i => by rw [e]; exact hV d1 i⟩ L
-
-theorem _root_.MinimalityExtra.bipyramidWithTwoWideAnglesIsLocallyRupert : BipyramidWithTwoWideAnglesIsLocallyRupert := by
-  intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o h1 h4 hn h L
-  have F : Faces x U V := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4⟩
-  have c : ∀ {p q : Fin 7}, (∃ u, Cen x p q 5 6 u) ↔ ∃ u, HasOutline x u ![p, 5, q, 6] := ⟨fun ⟨u, C⟩ => ⟨u, outline_of C⟩, fun ⟨u, C⟩ => ⟨u, CentersOfABipyramid.cen_of C⟩⟩
-  simp only [← c] at hn h
-  rcases h with h | h | h | h
-  on_goal 4 => exact isLocallyRupert_of_missing F h1 h4 h.1 h.2 L
-  all_goals
-    by_cases n4 : ∃ u, Cen x 3 0 5 6 u
-    · have n1 : ¬ ∃ u, Cen x 0 2 5 6 u := fun k => hn ⟨k, n4⟩
-      have b : ∀ {p q : Fin 7}, (∃ u, Cen (fun i => x (CentersOfABipyramid.ρ i)) p q 5 6 u) → ∃ u, Cen x (CentersOfABipyramid.ρ q) (CentersOfABipyramid.ρ p) 5 6 u := fun ⟨u, C⟩ => ⟨u, (back ρρ ρρ C).flip⟩
-      refine of_mirror L (F.mirror.finish h4 h1 (fun h => n1 (b h)) ?_ L)
-      first
-        | exact .inl (h.imp fun u C => Cen.comp (σ := CentersOfABipyramid.ρ) (b := 4) (d := 1) (p := 5) (q := 6) CentersOfABipyramid.ρ_inj C.flip)
-        | exact .inr (.inr fun k => h (b k))
-        | exact .inr (.inl fun k => h (b k))
-    · refine F.finish h1 h4 n4 ?_ L
-      first
-        | exact .inl h
-        | exact .inr (.inl h)
-        | exact .inr (.inr h)
-
 /-! ### Examples -/
 
 local macro "face" d:ident : tactic => `(tactic| (intro j; fin_cases j <;> simp [$d:ident, PiLp.inner_apply, Fin.sum_univ_three, -inner_self_eq_norm_sq_to_K] <;> norm_num))
@@ -822,7 +711,7 @@ theorem exO_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (uni
   all_goals simp [exO, exOU, exOV, det3, PiLp.inner_apply, Fin.sum_univ_three]
   all_goals norm_num
 
-/-- The hypotheses of `BipyramidWithTwoOutlinesAroundASideIsLocallyRupert`, `BipyramidWithTwoWideAnglesAndOutlinesAroundASideIsLocallyRupert` and `BipyramidWithFourViewsFromASideToTheApexesIsLocallyRupert` hold for this solid. -/
+/-- The hypotheses of `BipyramidWithTwoOutlinesAroundASideIsLocallyRupert` hold for this solid, and also those of `BipyramidWithTwoWideAnglesIsLocallyRupert`. -/
 noncomputable def exW : Fin 7 → ℝ³ :=
   ![!₂[2, 1, 0], !₂[2, 2, -1], !₂[-1, 2, -1], !₂[0, -2, 1], !₂[1, -1, 1], !₂[0, 0, 2], !₂[0, 0, -2]]
 
@@ -851,20 +740,9 @@ theorem exW_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (uni
   have F := exW_faces
   refine bipyramidWithTwoOutlinesAroundASideIsLocallyRupert exW exWU exWV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ ?_ exW_pointU exW_pointV L <;>
     simp [exW, exWU, exWV, det3, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
-
+/-- Here the outline around `4` does not occur. -/
 theorem exW_isLocallyRupert' (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (exW i)) := by
   have F := exW_faces
-  refine bipyramidWithTwoWideAnglesAndOutlinesAroundASideIsLocallyRupert exW exWU exWV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ exW_no4 ?_ ?_ exW_pointU exW_pointV L <;>
-    simp [exW, exWU, exWV, det3, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
-
-theorem exW_isLocallyRupert'' (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (exW i)) := by
-  have F := exW_faces
-  refine bipyramidWithFourViewsFromASideToTheApexesIsLocallyRupert exW exWU exWV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ exW_no4 ?_ ?_ ?_ ?_ L <;>
-    simp [exW, exWU, exWV, det3, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
-
-/-- The hypotheses of `BipyramidWithTwoWideAnglesIsLocallyRupert` hold for the example of `OneBalancedVertex`. -/
-theorem ex_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (OneBalancedVertex.ex i)) := by
-  have F := ex_faces
-  exact bipyramidWithTwoWideAnglesIsLocallyRupert _ exU exV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ex_side1 ex_side4 (fun h => ex_no4 h.2) (.inl ⟨_, outline_of ex_cen0⟩) L
+  refine bipyramidWithTwoWideAnglesIsLocallyRupert exW exWU exWV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ (fun h => exW_no4 h.2) L <;> simp [exW, det3] <;> norm_num
 
 end MinimalityExtra.OutlineOverASide

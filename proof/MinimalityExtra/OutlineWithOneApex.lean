@@ -15,7 +15,6 @@ Proofs of the statements in the section `OutlineWithOneApex` of `MinimalityExtra
 - `explicit`: The views from `0` to `5` and from `1` to `6`.
 - `twoOutlinesWithACommonViewAreLocallyRupert`: One view and two outlines.
 - `normalize_to`: As `normalize`, for any conclusion.
-- `common`: The view from `1` to `5` and the outlines `0 5 2 6`, `0 1 2 6`.
 -/
 
 @[expose] public section
@@ -336,83 +335,6 @@ theorem normalize_to {C : (Fin 7 → ℝ³) → Prop} {H : (Fin 7 → ℝ³) →
   · exact key F' G h'
   · exact back (key F'.neg G (neg h'))
 
-/-! ### The view from `1` to `5` -/
-
-/-- In the direction from `X` to `6`, the outlines `0 5 2 6` and `0 1 2 6` have opposite turns. Here `X` is `x 0` or `x 2`. -/
-theorem common (F : Faces x U V) (G : Good x U V) (o : 0 ≤ br (x 5) (x 6) (x 0) (x 2 - x 6)) (h2 : 0 < ⟪V 2, x 5 - x 1⟫) (h4 : 0 < ⟪V 4, x 5 - x 1⟫) (L : ℝ³ ≃ₗ[ℝ] ℝ³) {X : ℝ³}
-    (hX : X = x 0 ∨ X = x 2) (ne : ⟪L (x 5 - x 1), L (X - x 6)⟫ ≠ 0) : IsLocallyRupert (univ.image fun i => L (x i)) := by
-  have R := G
-  have f5 : ∀ X Y, br (x 5) (x 6) X (x 5 - Y) = -br (x 5) (x 6) X (Y - x 6) := fun X Y => by simp only [br, det3, PiLp.sub_apply]; ring
-  have h3 : 0 < ⟪V 3, x 5 - x 1⟫ := (middle R.rot (by rw [f5, br_anti, neg_neg]; exact R.o2.le) (by rw [f5]; exact neg_nonpos.2 R.o1.le) R.k4 R.k5).elim h2.trans_le h4.trans_le
-  have sp : ∀ n X : ℝ³, ⟪n, x 5 - X⟫ = ⟪n, x 5 - x 6⟫ - ⟪n, X - x 6⟫ := fun n X => by rw [← inner_sub_right, sub_sub_sub_cancel_right]
-  have g : ∀ n : ℝ³, ⟪n, x 6 - x 5⟫ = -⟪n, x 5 - x 6⟫ := fun n => by rw [← inner_neg_right, neg_sub]
-  have n : ∀ {n w : ℝ³}, 0 < ⟪-n, w⟫ → ⟪n, w⟫ < 0 := fun h => by rwa [inner_neg_left, neg_pos] at h
-  have u0 : ⟪U 0, x 5 - x 1⟫ = 0 := by rw [sp, R.s1.ug, R.s1.uB, sub_self]
-  have u1 : ⟪U 1, x 5 - x 1⟫ = 0 := by rw [sp, R.s2.ug, R.s2.uA, sub_self]
-  have v0 : 0 < ⟪-V 0, x 5 - x 1⟫ := by rw [inner_neg_left, sp, R.s1.vg, R.s1.vB]; norm_num
-  have v1 : 0 < ⟪-V 1, x 5 - x 1⟫ := by rw [inner_neg_left, sp, R.s2.vg, R.s2.vA]; norm_num
-  -- the outline around `1`
-  have M : x 5 - x 1 ∈ closure {w | Cell (U 0) (U 1) (U 2) (U 3) (U 4) (V 0) (V 1) (V 2) (V 3) (V 4) w} := by
-    refine near ![-U 0, -U 1, U 2, U 3, U 4, -V 0, -V 1, V 2, V 3, V 4] _ (x 6 - x 5) (fun i => ?_) fun w h =>
-      ⟨n (h 0), n (h 1), h 2, h 3, h 4, n (h 5), n (h 6), h 7, h 8, h 9⟩
-    fin_cases i
-    exacts [.inr ⟨by change ⟪-U 0, _⟫ = 0; rw [inner_neg_left, u0, neg_zero], by change 0 < ⟪-U 0, _⟫; rw [inner_neg_left, g, R.s1.ug]; norm_num⟩,
-      .inr ⟨by change ⟪-U 1, _⟫ = 0; rw [inner_neg_left, u1, neg_zero], by change 0 < ⟪-U 1, _⟫; rw [inner_neg_left, g, R.s2.ug]; norm_num⟩,
-      .inl (by change 0 < ⟪U 2, _⟫; rw [sp, R.s3.ug]; linarith [R.s3.uE]), .inl (by change 0 < ⟪U 3, _⟫; rw [sp, R.s4.ug]; linarith [R.s4.uD]),
-      .inl (by change 0 < ⟪U 4, _⟫; rw [sp, R.s5.ug]; linarith [R.s5.uC]), .inl v0, .inl v1, .inl h2, .inl h3, .inl h4]
-  -- the outline without the apex `5`
-  have M' : x 5 - x 1 ∈ closure {w | 0 < ⟪U 0, w⟫ ∧ 0 < ⟪U 1, w⟫ ∧ ⟪V 0, w⟫ < 0 ∧ ⟪V 1, w⟫ < 0 ∧ 0 < ⟪V 2, w⟫ ∧ 0 < ⟪V 4, w⟫} := by
-    refine near ![U 0, U 1, -V 0, -V 1, V 2, V 4] _ (x 5 - x 6) (fun i => ?_) fun w h => ⟨h 0, h 1, n (h 2), n (h 3), h 4, h 5⟩
-    fin_cases i
-    exacts [.inr ⟨u0, by change 0 < ⟪U 0, _⟫; rw [R.s1.ug]; exact one_pos⟩, .inr ⟨u1, by change 0 < ⟪U 1, _⟫; rw [R.s2.ug]; exact one_pos⟩, .inl v0, .inl v1, .inl h2, .inl h4]
-  have f : ∀ z, det3 (x 0 - x 6) (x 1 - x 0) z = -(br (x 5) (x 6) (x 0) (x 1 - x 6) * ⟪V 0, z⟫) := fun z => by
-    have e : det3 (x 0 - x 6) (x 1 - x 0) z = det3 (x 0 - x 6) (x 1 - x 6) z := by simp only [det3, PiLp.sub_apply]; ring
-    have k := br_inner (P := x 5) (Q := x 6) (V 0) (x 0) (x 1) z
-    rw [R.s1.vA, R.s1.vB, R.s1.vg] at k
-    rw [e]; linarith
-  have e0 : 0 < det3 (x 0 - x 6) (x 1 - x 0) (x 2 - x 6) := by rw [f]; linarith [mul_pos R.o1 (neg_pos.2 R.s1.vC)]
-  have inj : Function.Injective (![0, 5, 2, 6] : Fin 4 → Fin 7) := by decide
-  have inj' : Function.Injective (![0, 1, 2, 6] : Fin 4 → Fin 7) := by decide
-  -- the turns in the direction from `X` to `6`
-  have t : ∀ i, 0 ≤ turn (k := 1) x ![0, 5, 2, 6] i (x 6 - X) := by
-    have e : ∀ {p : ℝ}, (p = 0 ∨ p = br (x 5) (x 6) (x 0) (x 2 - x 6)) → 0 ≤ p := by rintro p (rfl | rfl); exacts [le_rfl, o]
-    rcases hX with rfl | rfl
-    · exact all4 (e (.inr (by change det3 (x 5 - x 0) (x 2 - x 5) (x 6 - x 0) = _; simp only [br, det3, PiLp.sub_apply]; ring)))
-        (e (.inr (by change det3 (x 2 - x 5) (x 6 - x 2) (x 6 - x 0) = _; simp only [br, det3, PiLp.sub_apply]; ring)))
-        (e (.inl (by change det3 (x 6 - x 2) (x 0 - x 6) (x 6 - x 0) = _; simp only [det3, PiLp.sub_apply]; ring)))
-        (e (.inl (by change det3 (x 0 - x 6) (x 5 - x 0) (x 6 - x 0) = _; simp only [det3, PiLp.sub_apply]; ring)))
-    · exact all4 (e (.inr (by change det3 (x 5 - x 0) (x 2 - x 5) (x 6 - x 2) = _; simp only [br, det3, PiLp.sub_apply]; ring)))
-        (e (.inl (by change det3 (x 2 - x 5) (x 6 - x 2) (x 6 - x 2) = _; simp only [det3, PiLp.sub_apply]; ring)))
-        (e (.inl (by change det3 (x 6 - x 2) (x 0 - x 6) (x 6 - x 2) = _; simp only [det3, PiLp.sub_apply]; ring)))
-        (e (.inr (by change det3 (x 0 - x 6) (x 5 - x 0) (x 6 - x 2) = _; simp only [br, det3, PiLp.sub_apply]; ring)))
-  have t' : ∀ i, turn (k := 1) x ![0, 1, 2, 6] i (x 6 - X) ≤ 0 := by
-    have e : ∀ {p : ℝ}, (p = 0 ∨ p = -det3 (x 0 - x 6) (x 1 - x 0) (x 2 - x 6)) → p ≤ 0 := by rintro p (rfl | rfl); exacts [le_rfl, neg_nonpos.2 e0.le]
-    rcases hX with rfl | rfl
-    · exact all4 (e (.inr (by change det3 (x 1 - x 0) (x 2 - x 1) (x 6 - x 0) = _; simp only [det3, PiLp.sub_apply]; ring)))
-        (e (.inr (by change det3 (x 2 - x 1) (x 6 - x 2) (x 6 - x 0) = _; simp only [det3, PiLp.sub_apply]; ring)))
-        (e (.inl (by change det3 (x 6 - x 2) (x 0 - x 6) (x 6 - x 0) = _; simp only [det3, PiLp.sub_apply]; ring)))
-        (e (.inl (by change det3 (x 0 - x 6) (x 1 - x 0) (x 6 - x 0) = _; simp only [det3, PiLp.sub_apply]; ring)))
-    · exact all4 (e (.inr (by change det3 (x 1 - x 0) (x 2 - x 1) (x 6 - x 2) = _; simp only [det3, PiLp.sub_apply]; ring)))
-        (e (.inl (by change det3 (x 2 - x 1) (x 6 - x 2) (x 6 - x 2) = _; simp only [det3, PiLp.sub_apply]; ring)))
-        (e (.inl (by change det3 (x 6 - x 2) (x 0 - x 6) (x 6 - x 2) = _; simp only [det3, PiLp.sub_apply]; ring)))
-        (e (.inr (by change det3 (x 0 - x 6) (x 1 - x 0) (x 6 - x 2) = _; simp only [det3, PiLp.sub_apply]; ring)))
-  refine twoOutlinesWithACommonViewAreLocallyRupert 7 1 1 x ![0, 5, 2, 6] ![0, 1, 2, 6] (x 5 - x 1) (x 6 - X) inj inj' (closure_mono (fun w K => ?_) M) (closure_mono (fun w h => ?_) M') L ?_
-  · have K : Cell (U 0) (U 1) (U 2) (U 3) (U 4) (V 0) (V 1) (V 2) (V 3) (V 4) w := K
-    have O := outline_of (F.cen1 K)
-    have hA : br (x 5) (x 6) (x 0) w < 0 := by
-      obtain ⟨m, m0, j⟩ := R.j1
-      by_contra! k
-      linarith [j w, mul_nonneg m0.le k, K.a, K.e]
-    exact ⟨O, fun i => mul_nonneg (quad_pos inj O hA i).le (t i)⟩
-  · obtain ⟨a0, a1, b0, b1, b2, b4⟩ := h
-    have O : HasOutline x w ![0, 1, 2, 6] := ⟨by rintro rfl; simp at a0, all4 (sd F.a0 F.b0 (mul_neg_of_pos_of_neg a0 b0)) (sd F.a1 F.b1 (mul_neg_of_pos_of_neg a1 b1))
-      (sd F.b1 F.b2 (mul_neg_of_neg_of_pos b1 b2)) (sd F.b4 F.b0 (mul_neg_of_pos_of_neg b4 b0))⟩
-    have p : 0 < turn (k := 1) x ![0, 1, 2, 6] 3 w := by
-      change 0 < det3 (x 0 - x 6) (x 1 - x 0) w
-      rw [f]; linarith [mul_pos R.o1 (neg_pos.2 b0)]
-    exact ⟨O, fun i => mul_nonpos_of_nonneg_of_nonpos ((signs (k := 1) inj' O 3).1 p i).le (t' i)⟩
-  · rwa [← neg_sub X, map_neg, inner_neg_right, neg_ne_zero]
-
 /-! ### The theorems -/
 
 theorem nonpos_sm {n y : ℝ³} {r : ℝ} (h : 0 < r) (h' : ⟪n, y⟫ ≤ 0) : ⟪r • n, y⟫ ≤ 0 := by rw [sm]; exact mul_nonpos_of_nonneg_of_nonpos h.le h'
@@ -502,19 +424,6 @@ theorem _root_.MinimalityExtra.bipyramidWithViewsFromNeighborsToTheApexesIsLocal
     by_contra! k
     linarith [mul_pos_of_neg_of_neg n k]
 
-theorem _root_.MinimalityExtra.bipyramidWithAnEdgeThatIsNotPerpendicularIsLocallyRupert : BipyramidWithAnEdgeThatIsNotPerpendicularIsLocallyRupert := by
-  intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o h h2 h4
-  refine normalize_to (C := fun x => ∀ L : ℝ³ ≃ₗ[ℝ] ℝ³, ⟪L (x 5 - x 1), L (x 0 - x 6)⟫ ≠ 0 ∨ ⟪L (x 5 - x 1), L (x 2 - x 6)⟫ ≠ 0 → IsLocallyRupert (univ.image fun i => L (x i)))
-    (H := fun x _ V => 0 ≤ O x 0 1 * O x 0 2 ∧ 0 < ⟪V 2, x 5 - x 1⟫ ∧ 0 < ⟪V 4, x 5 - x 1⟫) (fun {x} h L k => ?_) (fun _ t0 ⟨h, h2, h4⟩ => ⟨h, pos_sm (t0 2) h2, pos_sm (t0 4) h4⟩)
-    (fun {x U V} ⟨h, h2, h4⟩ => ⟨by rw [O_neg, O_neg, neg_mul_neg]; exact h, by rw [nn]; exact h2, by rw [nn]; exact h4⟩) (fun {x U V} F G ⟨h, h2, h4⟩ L k => ?_)
-    ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4⟩ ⟨h, h2, h4⟩
-  · have e : ∀ X Y : ℝ³, ((LinearEquiv.neg ℝ).trans L) (-X - -Y) = L (X - Y) := fun X Y => by
-      rw [LinearEquiv.trans_apply, LinearEquiv.neg_apply]; congr 1; module
-    simpa using h ((LinearEquiv.neg ℝ).trans L) (by rw [e, e, e]; exact k)
-  · rw [O, O, o_eq, o_eq, neg_mul_neg] at h
-    have o := nonneg_of_mul_nonneg_right h G.o1
-    exact k.elim (common F G o h2 h4 L (.inl rfl)) (common F G o h2 h4 L (.inr rfl))
-
 /-! ### Examples -/
 
 local macro "face" d:ident : tactic => `(tactic| (intro j; fin_cases j <;> simp [$d:ident, PiLp.inner_apply, Fin.sum_univ_three, -inner_self_eq_norm_sq_to_K] <;> norm_num))
@@ -558,7 +467,7 @@ theorem exB_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (uni
   refine bipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert exB exBU exBV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ ?_ ?_ (.inr (.inr ?_)) L <;>
     simp [exB, exBU, exBV, det3, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
 
-/-- The hypotheses of `BipyramidWithAnEdgeThatIsNotPerpendicularIsLocallyRupert` hold for this solid. -/
+/-- An example for `BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert`. -/
 noncomputable def exC : Fin 7 → ℝ³ := ![!₂[2, 0, 0], !₂[1, -2, 1], !₂[-1, -1, 0], !₂[-1, 1, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[0, 0, -1]]
 /-- The outer normals of `exC` at the apex `5`. -/
 noncomputable def exCU : Fin 5 → ℝ³ := ![!₂[2, 1, 4], !₂[-2, -1, 3], !₂[-1, 0, 1], !₂[0, 1, 1], !₂[1, 2, 2]]
@@ -567,10 +476,5 @@ noncomputable def exCV : Fin 5 → ℝ³ := ![!₂[2, -3, -4], !₂[0, -1, -1], 
 
 theorem exC_faces : Faces exC exCU exCV := by
   refine ⟨outer_of 4 ?_, outer_of 3 ?_, outer_of 1 ?_, outer_of 1 ?_, outer_of 2 ?_, outer_of 4 ?_, outer_of 1 ?_, outer_of 1 ?_, outer_of 1 ?_, outer_of 2 ?_⟩ <;> simp only [exCU, exCV] <;> face exC
-
-theorem exC_isLocallyRupert : IsLocallyRupert (univ.image exC) := by
-  have F := exC_faces
-  refine bipyramidWithAnEdgeThatIsNotPerpendicularIsLocallyRupert exC exCU exCV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ?_ ?_ ?_ (LinearEquiv.refl ℝ ℝ³) (.inl ?_) <;>
-    simp [exC, exCV, det3, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
 
 end MinimalityExtra.OutlineWithOneApex

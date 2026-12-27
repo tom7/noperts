@@ -6,16 +6,16 @@ public import MinimalityExtra.CentersOfABipyramid
 /-!
 # Bipyramids over a pentagon with one balanced vertex
 
-Proof of `BipyramidHasAQuadrilateralOutlineNextToAWideAngle`, and parts of the proofs of `BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert` and `BipyramidWithOneBalancedVertexIsLocallyRupert`. The other parts are in `TwoWideAngles`.
+Proof of `BipyramidHasAQuadrilateralOutlineNextToAWideAngle`, and the notation for bipyramids over a pentagon. The theorems about two wide angles are in `TwoWideAngles`.
 
 - `br`: The side of the plane through an edge parallel to `P - Q`. It is the determinant of two vectors in the projection along `P - Q`.
 - `Ring`: A bipyramid over the pentagon `A B C D E` with the apexes `P`, `Q`. `a` is the normal of the face `ABP`, `a'` is the normal of `ABQ`, and so on. They are normalized such that the product with `P - Q` is `1` or `-1`. `Ring.rot`, `Ring.mirror`: The symmetries.
 - `Cell`: The views in which the faces at one vertex of the pentagon are hidden, and all others are visible.
 - `Ring.wide`: If the angle from `A` over `B` to `C` is at least 180 degrees, then the angle from `D` to `A` is less than 180 degrees.
 - `Ring.straight`, `Ring.along`, `Ring.next`: A quadrilateral outline next to a wide angle.
-- `Ring.turned`: From the outlines around `B` and `D`, a view with the outline around `B` such that `E` is not on the side of `B`.
 - `Faces`: The hypotheses. `Faces.ring`: The normalized normals.
-- `Faces.isLocallyRupert`: The outlines around `4` and `3`, or around `4` and `1`, satisfy the conditions of `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert`.
+- `isLocallyRupert_of`: `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert`, with the signs of `br`.
+- `Faces.bal`: If the angles at `2` and `3` are wide, then the vertex `0` is balanced.
 -/
 
 @[expose] public section
@@ -40,8 +40,6 @@ variable {P Q : ℝ³}
 
 theorem br_comb (X y z : ℝ³) (s t : ℝ) : br P Q X (s • y + t • z) = s * br P Q X y + t * br P Q X z := by
   simp only [br, det3, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
-
-theorem br_neg (X z : ℝ³) : br P Q X (-z) = -br P Q X z := by simp only [br, det3, PiLp.neg_apply]; ring
 
 theorem br_view (X A : ℝ³) (s : ℝ) : br P Q X (s • (P - Q) - (A - Q)) = br P Q A (X - Q) := by
   simp only [br, det3, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
@@ -244,39 +242,6 @@ theorem Ring.next (R : Ring A B C D E P Q a b c d e a' b' c' d' e') (h : 0 ≤ b
     exact .inl ⟨_, K.mirror⟩
   · exact .inl (R.along hA hC)
 
-/-- On the way from the outline around `B` to the opposite of the outline around `D`, only the faces at the side `EA` change. -/
-theorem Ring.turned (R : Ring A B C D E P Q a b c d e a' b' c' d' e') (h : 0 ≤ br P Q B (E - Q)) {y y' : ℝ³} (K : Cell a b c d e a' b' c' d' e' y) (K' : Cell c d e a b c' d' e' a' b' y') :
-    ∃ z, Cell a b c d e a' b' c' d' e' z ∧ br P Q E z ≤ 0 ∧ 0 ≤ br P Q B z := by
-  have side : ∀ {z}, Cell a b c d e a' b' c' d' e' z → br P Q E z ≤ 0 → 0 ≤ br P Q B z := fun {z} K hE => by
-    obtain ⟨m, m0, j⟩ := R.j1
-    have hA : br P Q A z < 0 := by
-      by_contra! k
-      linarith [j z, mul_nonneg m0.le k, K.a, K.e]
-    have e := br_three (P := P) (Q := Q) A B E z
-    refine nonneg_of_mul_nonneg_right (a := br P Q E (A - Q)) ?_ R.o5
-    linarith [mul_nonneg R.o1.le (neg_nonneg.2 hE), mul_nonneg h (neg_pos.2 hA).le]
-  rcases le_or_gt (br P Q E y) 0 with hy | hy
-  · exact ⟨y, K, hy, side K hy⟩
-  have hy' : 0 < br P Q E y' := by
-    obtain ⟨m, m0, j⟩ := R.j5
-    by_contra! k
-    linarith [j y', mul_nonneg m0.le (neg_nonneg.2 k), K'.b, K'.c]
-  have ev : ∀ n : ℝ³, ⟪n, br P Q E y' • y + (-br P Q E y) • y'⟫ = br P Q E y' * ⟪n, y⟫ - br P Q E y * ⟪n, y'⟫ := fun n => by
-    rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]; ring
-  have E0 : br P Q E (br P Q E y' • y + (-br P Q E y) • y') = 0 := by rw [br_comb]; ring
-  have n : ∀ {n : ℝ³}, ⟪n, y⟫ < 0 → 0 < ⟪n, y'⟫ → ⟪n, br P Q E y' • y + (-br P Q E y) • y'⟫ < 0 := fun h h' => by
-    rw [ev]; linarith [mul_pos hy' (neg_pos.2 h), mul_pos hy h']
-  have p : ∀ {n : ℝ³}, 0 < ⟪n, y⟫ → ⟪n, y'⟫ < 0 → 0 < ⟪n, br P Q E y' • y + (-br P Q E y) • y'⟫ := fun h h' => by
-    rw [ev]; linarith [mul_pos hy' h, mul_pos hy (neg_pos.2 h')]
-  have hd := p K.d K'.b
-  have hd' := p K.d' K'.b'
-  have L : Cell a b c d e a' b' c' d' e' (br P Q E y' • y + (-br P Q E y) • y') := by
-    obtain ⟨m, m0, j⟩ := R.j5
-    obtain ⟨m', m0', j'⟩ := R.k5
-    exact ⟨n K.a K'.d, n K.b K'.e, p K.c K'.a, hd, by rw [j, E0, mul_zero, add_zero]; exact hd,
-      n K.a' K'.d', n K.b' K'.e', p K.c' K'.a', hd', by rw [j', E0, mul_zero, add_zero]; exact hd'⟩
-  exact ⟨_, L, E0.le, side L E0.le⟩
-
 /-! ### The hypotheses -/
 
 /-- A bipyramid over the pentagon `0 1 2 3 4`. -/
@@ -475,44 +440,6 @@ theorem isLocallyRupert_of {a b c d : Fin 7} {v w : ℝ³} (hv : Cen x a b 5 6 v
   refine twoQuadrilateralsWithACommonDiagonalAreLocallyRupert 7 x a b c d 5 6 v w hn.1 hn.2 (outline_of hv) (outline_of hw) ?_ ?_ ?_ ?_ L <;> change 0 ≤ det3 (x 6 - x 5) _ _ * det3 (x 6 - x 5) _ _ <;> rw [e, e, neg_mul_neg]
   exacts [h1, h2, h3, h4]
 
-theorem Good.isLocallyRupert (G : Good x U V) (F : Faces x U V) (bA : 0 ≤ br (x 5) (x 6) (x 3) (x 1 - x 6)) (bB : 0 ≤ br (x 5) (x 6) (x 4) (x 2 - x 6))
-    (nC : ¬ ∃ u, Cen x 3 0 5 6 u) (h : (∃ u, Cen x 4 1 5 6 u) ∨ ¬ ∃ u, Cen x 2 4 5 6 u) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
-  -- `D E A B C` is `0 1 2 3 4`
-  have R := G.rot.rot
-  have DA := R.wide bB
-  obtain ⟨z, hz⟩ | ⟨s, -, -, K⟩ := R.next bB
-  · exact (nC ⟨z, F.cen4 hz⟩).elim
-  have m : ∀ {a b : ℝ}, a ≤ 0 → b ≤ 0 → 0 ≤ a * b := mul_nonneg_of_nonpos_of_nonpos
-  by_cases hB : ∃ u, Cen x 2 4 5 6 u
-  · obtain ⟨u, hD⟩ := h.resolve_right (not_not.2 hB)
-    obtain ⟨u', hB⟩ := hB
-    obtain ⟨y, Y⟩ := F.cell3 hB
-    obtain ⟨y', Y'⟩ := F.cell0 hD
-    obtain ⟨w, W, w1, w2⟩ := R.turned bA Y Y'
-    have wA : br (x 5) (x 6) (x 2) w ≤ 0 := by
-      obtain ⟨m, m0, j⟩ := R.j1
-      by_contra! k
-      linarith [j w, mul_pos m0 k, W.a, W.e]
-    have wC : 0 ≤ br (x 5) (x 6) (x 4) w := by
-      obtain ⟨m, m0, j⟩ := R.j3
-      by_contra! k
-      linarith [j w, mul_pos m0 (neg_pos.2 k), W.b, W.c]
-    -- the outlines `1 5 3 6` and `4 5 2 6`
-    refine isLocallyRupert_of (F.cen2 K) (F.cen3 W).flip (by decide) ?_ ?_ (mul_nonneg wC w2) (m wA w1) L <;> simp only [br_view]
-    · rw [br_anti, br_anti (x 2) (x 4)]; exact m (neg_nonpos.2 R.o5.le) (neg_nonpos.2 bB)
-    · rw [br_anti (x 2) (x 2)]
-      have : br (x 5) (x 6) (x 2) (x 2 - x 6) = 0 := by simp only [br, det3, PiLp.sub_apply]; ring
-      rw [this]; simp
-  · obtain ⟨z, hz⟩ | ⟨t, -, -, K'⟩ := R.rot.rot.rot.rot.next bA
-    · exact (hB ⟨z, F.cen3 hz⟩).elim
-    have z0 : ∀ X, br (x 5) (x 6) X (X - x 6) = 0 := fun X => by simp only [br, det3, PiLp.sub_apply]; ring
-    -- the outlines `1 5 3 6` and `0 5 2 6`
-    refine isLocallyRupert_of (F.cen2 K) (F.cen1 K') (by decide) ?_ ?_ ?_ ?_ L <;> simp only [br_view]
-    · rw [br_anti, br_anti (x 2) (x 0)]; exact m (neg_nonpos.2 R.o5.le) (neg_nonpos.2 DA.le)
-    · rw [z0, mul_zero]
-    · rw [br_anti, br_anti (x 1) (x 3)]; exact m (neg_nonpos.2 R.o4.le) (neg_nonpos.2 bA)
-    · rw [z0, mul_zero]
-
 /-- Other names of the vertices. -/
 theorem back {σ σ' : Fin 7 → Fin 7} (h : ∀ i, σ (σ' i) = i) (h' : ∀ i, σ' (σ i) = i) {i j p q : Fin 7} (C : Cen (fun i => x (σ i)) i j p q u) : Cen x (σ i) (σ j) (σ p) (σ q) u := by
   have t : (fun i => x (σ (σ' i))) = x := funext fun i => by rw [h]
@@ -564,18 +491,6 @@ theorem Good.bad' {k i j : ℝ³} {p q : ℝ³} (o : 0 < br p q k (i - q)) (h : 
   by_contra! k
   linarith [mul_pos o (neg_pos.2 k)]
 
-theorem Faces.isLocallyRupert (F : Faces x U V) (h1 : O x 1 2 * O x 1 3 ≤ 0) (h4 : O x 4 3 * O x 4 2 ≤ 0)
-    (nC : ¬ ∃ u, Cen x 3 0 5 6 u) (h : (∃ u, Cen x 4 1 5 6 u) ∨ ¬ ∃ u, Cen x 2 4 5 6 u) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
-  obtain ⟨U', V', F', G⟩ | ⟨U', V', F', G⟩ := F.ring
-  · exact G.isLocallyRupert F' (Good.bad' G.o2 h1) (Good.bad G.o4 h4) nC h L
-  · refine of_swap L (G.isLocallyRupert F' (Good.bad' G.o2 ?_) (Good.bad G.o4 ?_) ?_ ?_ L)
-    · change O (fun i => x (τ i)) 1 2 * O (fun i => x (τ i)) 1 3 ≤ 0
-      rwa [O_swap 1 2, O_swap 1 3, neg_mul_neg]
-    · change O (fun i => x (τ i)) 4 3 * O (fun i => x (τ i)) 4 2 ≤ 0
-      rwa [O_swap 4 3, O_swap 4 2, neg_mul_neg]
-    · rwa [cen_swap (by decide) (by decide)]
-    · rwa [cen_swap (by decide) (by decide), cen_swap (by decide) (by decide)]
-
 /-- The wide angle is at `0`. -/
 theorem Faces.next (F : Faces x U V) (h : O x 1 0 * O x 1 4 ≤ 0) : (∃ u, Cen x 0 2 5 6 u) ∨ ∃ s : ℝ, 0 < s ∧ s < 1 ∧ Cen x 3 0 5 6 (s • (x 5 - x 6) - (x 4 - x 6)) := by
   obtain ⟨U', V', F', G⟩ | ⟨U', V', F', G⟩ := F.ring
@@ -625,48 +540,6 @@ theorem Faces.rot (F : Faces x U V) : Faces (fun i => x (σ i)) ![U 3, U 4, U 0,
   ⟨rename F.a3 σ (by decide), rename F.a4 σ (by decide), rename F.a0 σ (by decide), rename F.a1 σ (by decide), rename F.a2 σ (by decide),
     rename F.b3 σ (by decide), rename F.b4 σ (by decide), rename F.b0 σ (by decide), rename F.b1 σ (by decide), rename F.b2 σ (by decide)⟩
 
-/-- The outline around `4` does not occur. -/
-theorem Faces.finish (F : Faces x U V) (h1 : O x 1 2 * O x 1 3 ≤ 0) (h4 : O x 4 3 * O x 4 2 ≤ 0) (nC : ¬ ∃ u, Cen x 3 0 5 6 u)
-    (h : (∃ u, Cen x 4 1 5 6 u) ∨ (¬ ∃ u, Cen x 1 3 5 6 u) ∨ ¬ ∃ u, Cen x 2 4 5 6 u) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
-  refine F.isLocallyRupert h1 h4 nC ?_ L
-  rcases h with h | h | h
-  · exact .inl h
-  · exfalso
-    -- the wide angle is at `3`
-    have W : (∃ u, Cen x 3 0 5 6 u) ∨ ∃ u, Cen x 1 3 5 6 u := by
-      have b : ∀ {u i j}, Cen (fun i => x (σ i)) i j 5 6 u → Cen x (σ i) (σ j) 5 6 u := fun C => back (σ' := ![2, 3, 4, 0, 1, 5, 6]) (by decide) (by decide) C
-      exact (F.rot.next h4).imp (fun ⟨u, C⟩ => ⟨u, b C⟩) fun ⟨_, _, _, C⟩ => ⟨_, b C⟩
-    exact W.elim nC h
-  · exact .inr h
-
-/-- At most one of the outlines around `1` and `4` occurs, and one of the outlines around `0`, `2`, `3` is as in the last condition. -/
-theorem Faces.oneBalanced (F : Faces x U V) (h1 : O x 1 2 * O x 1 3 ≤ 0) (h4 : O x 4 3 * O x 4 2 ≤ 0)
-    (hw : ⟪V 0, x 2 - x 3⟫ < 0 ∨ ⟪U 0, x 2 - x 3⟫ < 0 ∨ 0 < ⟪V 4, x 2 - x 3⟫ ∨ 0 < ⟪U 4, x 2 - x 3⟫)
-    (hn : ∀ r : ℝ, 0 < r →
-      let v := r • (x 6 - x 0) - (x 1 - x 0)
-      let v' := r • (x 5 - x 0) - (x 1 - x 0)
-      let w := r • (x 6 - x 0) - (x 4 - x 0)
-      let w' := r • (x 5 - x 0) - (x 4 - x 0)
-      ¬ (⟪U 2, v⟫ = 0 ∧ ⟪V 2, v⟫ < 0 ∧ 0 < ⟪V 3, v⟫ ∧ 0 < ⟪U 4, v⟫) ∧
-      ¬ (⟪V 2, v'⟫ = 0 ∧ ⟪U 2, v'⟫ < 0 ∧ 0 < ⟪U 3, v'⟫ ∧ 0 < ⟪V 4, v'⟫) ∧
-      ¬ (⟪U 2, w⟫ = 0 ∧ ⟪V 2, w⟫ < 0 ∧ 0 < ⟪V 1, w⟫ ∧ 0 < ⟪U 0, w⟫) ∧
-      ¬ (⟪V 2, w'⟫ = 0 ∧ ⟪U 2, w'⟫ < 0 ∧ 0 < ⟪U 1, w'⟫ ∧ 0 < ⟪V 0, w'⟫))
-    (h : (∃ u, HasOutline x u ![4, 5, 1, 6]) ∨ (¬ ∃ u, HasOutline x u ![1, 5, 3, 6]) ∨ ¬ ∃ u, HasOutline x u ![2, 5, 4, 6]) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
-  have W := F.bal h1 h4
-  have h' : (∃ u, Cen x 4 1 5 6 u) ∨ (¬ ∃ u, Cen x 1 3 5 6 u) ∨ ¬ ∃ u, Cen x 2 4 5 6 u :=
-    h.imp (fun ⟨u, C⟩ => ⟨u, cen_of C⟩) (Or.imp (fun h ⟨u, C⟩ => h ⟨u, outline_of C⟩) fun h ⟨u, C⟩ => h ⟨u, outline_of C⟩)
-  by_cases nC : ∃ u, Cen x 3 0 5 6 u
-  · obtain ⟨u, C⟩ := nC
-    have nE : ¬ ∃ u, Cen x 0 2 5 6 u := fun ⟨u', C'⟩ => W.pair C C' hw (fun ⟨r, r0, h⟩ => (hn r r0).1 h) (fun ⟨r, r0, h⟩ => (hn r r0).2.1 h)
-      (fun ⟨r, r0, h⟩ => (hn r r0).2.2.1 h) (fun ⟨r, r0, h⟩ => (hn r r0).2.2.2 h)
-    have back : ∀ {p q : Fin 7}, (∃ u, Cen (fun i => x (ρ i)) p q 5 6 u) → ∃ u, Cen x (ρ q) (ρ p) 5 6 u := fun ⟨u, C⟩ => ⟨u, (back ρρ ρρ C).flip⟩
-    refine of_mirror L (F.mirror.finish h4 h1 (fun h => nE (back h)) ?_ L)
-    rcases h' with ⟨u, C⟩ | h | h
-    · exact .inl ⟨u, Cen.comp (σ := ρ) (b := 4) (d := 1) (p := 5) (q := 6) ρ_inj C.flip⟩
-    · exact .inr (.inr fun k => h (back k))
-    · exact .inr (.inl fun k => h (back k))
-  · exact F.finish h1 h4 nC h' L
-
 /-! ### Examples -/
 
 local macro "face" d:ident : tactic => `(tactic| (intro j; fin_cases j <;> simp [$d:ident, PiLp.inner_apply, Fin.sum_univ_three, -inner_self_eq_norm_sq_to_K] <;> norm_num))
@@ -689,9 +562,6 @@ theorem ex_faces : Faces ex exU exV := by
 theorem ex_side1 : O ex 1 2 * O ex 1 3 ≤ 0 := by simp [O, ex, det3]
 
 theorem ex_side4 : O ex 4 3 * O ex 4 2 ≤ 0 := by simp [O, ex, det3]; norm_num
-
-/-- The outline around `0`. -/
-theorem ex_cen0 : Cen ex 4 1 5 6 !₂[-1, 0, 2] := ex_faces.cen0 (by signs)
 
 /-- The outline around `1`. -/
 theorem ex_cen1 : Cen ex 0 2 5 6 !₂[1, 4, 1] := ex_faces.cen1 (by signs)

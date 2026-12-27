@@ -12108,66 +12108,61 @@ def BipyramidHasAQuadrilateralOutlineNextToAWideAngle : Prop :=
     o 1 0 * o 1 4 ≤ 0 →
     (∃ u, HasOutline x u ![0, 5, 2, 6]) ∨ ∃ s : ℝ, 0 < s ∧ s < 1 ∧ HasOutline x (x 4 - (s • x 5 + (1 - s) • x 6)) ![3, 5, 0, 6]
 
-/-- **Two neighboring wide angles, and the bends of the pentagon.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The pentagon does not have to be flat. We say that a vertex of the pentagon has an outline if there is a view in which its four neighbors are the outline. Suppose that:
-* The plane of `1`, `5`, `6` does not have `2` and `3` strictly on the same side, and the plane of `4`, `5`, `6` does not have `3` and `2` strictly on the same side. So in the projection along `56`, the angles from `1` over `2` to `3` and from `2` over `3` to `4` are at least 180 degrees.
-* The paths `0 1 2 3` and `2 3 4 0` in the pentagon are not both right-handed screws, and they are not both left-handed screws. (A path `i j k l` is a screw of one or the other kind if the determinant of its three steps is positive or negative. If it is zero, the four points are in a plane. This is allowed.)
+/-- **An edge next to a wide angle.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The pentagon does not have to be flat. Suppose that:
+* The plane of `0`, `5`, `6` does not have `1` and `2` strictly on the same side. So it meets the edge `12`. In the projection along the line `56`, this line is a point, and the angle at this point from `0` over `1` to `2` is at least 180 degrees.
+* The plane that contains the line `56` and is parallel to the edge `12` does not separate `4` strictly from this edge.
 
-Then `1` or `4` has an outline. These are the other neighbors of `2` and `3`. No length and no angle in space occurs in this statement.
+Then the solid is locally Rupert, and so is every image of it under a linear bijection. No length and no angle in space occurs in this statement, and no view has to be found.
 
-An example is given by the points `(2, 1, 0)`, `(2, 0, -1)`, `(0, -1, 0)`, `(-3, 1, 2)`, `(0, 2, 0)`, `(0, 0, 2)`, `(0, 0, -3)`. Here `4` has an outline and `1` does not. The second condition is necessary: For the points `(1, 3, 1)`, `(-1, 2, 1)`, `(-2, -2, -1)`, `(1, -2, 0)`, `(2, 3, 1)`, `(0, 0, 2)`, `(0, 0, -1)` the first one is true, and neither `1` nor `4` has an outline.
+An example is given by the points `(0, 1, -2)`, `(-2, -1, 2)`, `(1, -2, 1)`, `(2, -2, 0)`, `(2, -1, 0)`, `(0, 0, 3)`, `(0, 0, -3)`.
 
-Why: Suppose that `1` and `4` do not have an outline. By the proof of `BipyramidHasAQuadrilateralOutlineNextToAWideAngle`, this fixes the order of the vertices `4`, `0`, `1` in the projection. Go from the view along the edge `01` to the view along the edge `40`, such that the direction in the projection is between those of the two edges. In all these views one can choose the height of the direction such that the faces at `01` and `12` are on one side of the outline, or seen from the side, and those at `34` and `40` are on the other side. Only the two faces at the edge `23` are missing. If both are like the faces at `01`, this is the outline around `4`, and if both are like the faces at `40`, this is the outline around `1`. The two screws say in which order `235` and `236` change on the way. If they are not of the same kind, then there is a view in which `235` is between the faces `405` and `015`, or one of the two ends of the way is good enough. In this view the height can be chosen such that `235` and `236` are both visible or both hidden. -/
-def BipyramidHasAnOutlineNextToTwoWideAngles : Prop :=
+The two conditions imply that the angle at `0`, from `4` over `0` to `1`, is also larger than 180 degrees. So the plane of `3`, `5`, `6` separates `4` and `0` from `1` and `2`, and no other vertex of the pentagon has this property.
+
+Why: Use `EdgeThroughThePlaneOfItsShadowIsLocallyRupert` for the edge `12`.
+* The two angles from `0` over `1` to `2` and from `2` to `0` the other way are together 360 degrees. So `2`, `3`, `4` are in this order in an angle of less than 180 degrees.
+* In the view from `1` to `2`, the faces at `12` are seen from the side, and the faces at `01` are hidden, because `2` is strictly behind their planes. The faces at `23` are visible, because `1` is strictly behind their planes. Go on around the pentagon. The faces at `34` are visible because `3` is on the side of `2` of the plane in the second condition, and those at `40` are visible because `4` is not on the other side of it.
+* So the shadow along the edge `12` is the quadrilateral of `1`, `5`, `0`, `6`, and `3` and `4` are strictly inside. By the first condition, the plane of `5`, `0`, `6` meets the edge. -/
+def BipyramidWithAnEdgeAtAWideAngleIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
     IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
     IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
     let o := fun k i => det3 (x 5 - x k) (x 6 - x k) (x i - x k)
-    o 1 2 * o 1 3 ≤ 0 → o 4 3 * o 4 2 ≤ 0 →
-    det3 (x 1 - x 0) (x 2 - x 1) (x 3 - x 2) * det3 (x 3 - x 2) (x 4 - x 3) (x 0 - x 4) ≤ 0 →
-    (∃ u, HasOutline x u ![0, 5, 2, 6]) ∨ ∃ u, HasOutline x u ![3, 5, 0, 6]
+    o 0 1 * o 0 2 ≤ 0 →
+    0 ≤ det3 (x 5 - x 6) (x 1 - x 2) (x 4 - x 6) * det3 (x 5 - x 6) (x 1 - x 2) (x 1 - x 6) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
-/-- **Two neighboring wide angles, and a missing outline.** The solid and the words are those of `BipyramidHasAnOutlineNextToTwoWideAngles`. Suppose that:
+/-- **Two neighboring wide angles.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The pentagon does not have to be flat. Suppose that:
 * The plane of `1`, `5`, `6` does not have `2` and `3` strictly on the same side, and the plane of `4`, `5`, `6` does not have `3` and `2` strictly on the same side. So both planes meet the edge `23`. In the projection along `56`, the angles from `1` over `2` to `3` and from `2` over `3` to `4` are at least 180 degrees.
-* The vertex `4` does not have an outline.
-* The vertex `0` has an outline, or the vertex `3` does not have one, or the vertex `1` does not have one.
+* The outlines `0 5 2 6` and `3 5 0 6`, around `1` and `4`, do not both occur.
 
-Then the solid is locally Rupert, and so is every image of it under a linear bijection. No length and no angle in space occurs in this statement.
+Then the solid is locally Rupert, and so is every image of it under a linear bijection. No length and no angle in space occurs in this statement. So if the first condition is true and the solid is not locally Rupert, then `1` and `4` both have such an outline.
 
-So if the first condition is true and the solid is not locally Rupert, then one of these is true: `1` and `4` both have an outline, or exactly `1`, `2`, `3` have one, or exactly `2`, `3`, `4` have one.
+An example is given by the points `(1, 0, 0)`, `(0, -3, -1)`, `(-1, -2, 2)`, `(0, 1, 1)`, `(1, 2, 0)`, `(0, 0, 3)`, `(0, 0, -3)`. Here only `4` does not have an outline. For the points `(2, 1, 0)`, `(2, 2, -1)`, `(-1, 2, -1)`, `(0, -2, 1)`, `(1, -1, 1)`, `(0, 0, 2)`, `(0, 0, -2)`, `4` does not have one either.
 
-An example is given by the points `(1, 3, 1)`, `(-1, 2, 1)`, `(-2, -2, -1)`, `(1, -2, 0)`, `(2, 3, 1)`, `(0, 0, 2)`, `(0, 0, -1)`. Here `2` and `3` have an outline, and no other vertex of the pentagon has one. For the points `(1, 0, 0)`, `(0, -3, -1)`, `(-1, -2, 2)`, `(0, 1, 1)`, `(1, 2, 0)`, `(0, 0, 3)`, `(0, 0, -3)`, all vertices except `4` have one.
-
-Why: By `BipyramidHasAQuadrilateralOutlineNextToAWideAngle` for the angle at `3`, the vertex `2` has an outline, in a view in the plane of `2`, `5`, `6`.
-* If `3` does not have an outline, then the same statement for the angle at `2` gives an outline for `1`, in a view in the plane of `1`, `5`, `6`. The outlines `1 5 3 6` and `0 5 2 6` of these two views satisfy the conditions of `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert`.
-* If `0` and `3` have outlines, take a view `y` with all faces at `3` hidden and all others visible, and a view `z` with all faces at `0` visible and all others hidden. On the way from `y` to `z` only the two faces at the edge `12` change from visible to hidden. As long as the line `56` on the screen has `1` and `2` not on different sides, this is a view of the wanted kind for `3`. Otherwise go to the view where `1` is on this line. There the faces at `12` are visible like those at `01`, so the outline is still `2 5 4 6`. The outlines `1 5 3 6` and `4 5 2 6` satisfy the conditions of the same statement.
-* If `1` and `4` do not have an outline, use the pentagon `0 1 2 3 4` as the first outline in `TwoOutlinesWithOppositeTurnsAreLocallyRupert`, and an outline around `2` or `3` as the second one.
-  - The view with the outline `0 1 2 3 4` is the line from an apex to the point where the plane of `2`, `5`, `6` meets the segment `13`, or the same for `3` and the segment `24`. If this point is too far from the line `56`, then this is not a view of the pentagon. But this does not happen for both vertices, if the apex for `2` is `5` and the apex for `3` is `6`, or the other way round.
-  - By `BipyramidHasAnOutlineNextToTwoWideAngles`, the paths `0 1 2 3` and `2 3 4 0` are screws of the same kind. So in the view along the edge `12`, the pentagon turns to one side at the corners `3` and `4`. It also does so at the corner `0`, or else the same is true for the view along the edge `34`. These two views are limits of views with the outline around `2` and around `3`.
-  - If the good segment and the good edge belong to different vertices, there is another limit view with the turns to one side: In the case of `2` and the segment `13` it is in the plane of a face at the edge `12`, along a line from `2` to a point of an edge from `1` to an apex. It is on the line in which this plane meets the plane of a face at `01`, or it is the edge from `2` to the apex. If the turns in the last view are not to one side, then `1` has an outline next to the view along `01`.
-  - For the views along `12` and `34` we also need this: Take the plane that contains the line `56` and is parallel to `12`. The vertex `4` is in it, or on the side of `1` and `2`. The same holds for `1` and the edge `34`. If this is not true, then the outlines `1 5 3 6` and `2 5 4 6` satisfy the conditions of `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert`. -/
-def BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert : Prop :=
+Why: The conditions do not change if the pentagon is reversed. So suppose that `4` does not have an outline. If the plane that contains the line `56` and is parallel to the edge `34` does not separate `1` strictly from this edge, use `BipyramidWithAnEdgeAtAWideAngleIsLocallyRupert` for the edge `34`. Now suppose that it does.
+* By the proof of `BipyramidHasAQuadrilateralOutlineNextToAWideAngle` for the angle at `3`, there is a view in the plane of `2`, `5`, `6` with the outline `1 5 3 6`, around `2`. In this view, `2` is on the line `56` on the screen, `1`, `0` and `4` are on one side of it, or on it, and `3` is on the other side.
+* Take the views in the plane of `1`, `5`, `6`, from a point of the line `56` to `1`. The faces at `40` and `01` are visible if the point is between `5` and `6`. If the plane parallel to the edge `40` separates `1` strictly from this edge, there is such a point for which all other faces are hidden. So the outline is `0 5 2 6`, around `1`.
+* If it does not, there is a point on the line `56` such that the faces at `23` and `34` are hidden and all others are visible. So the outline is `2 5 4 6`, around `3`. In the case between these two, change the direction a little to the direction of `4`.
+* In both cases, this outline and the one around `2` satisfy the conditions of `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert`. -/
+def BipyramidWithTwoWideAnglesIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
     IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
     IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
     let o := fun k i => det3 (x 5 - x k) (x 6 - x k) (x i - x k)
     o 1 2 * o 1 3 ≤ 0 → o 4 3 * o 4 2 ≤ 0 →
-    (¬ ∃ u, HasOutline x u ![3, 5, 0, 6]) →
-    ((∃ u, HasOutline x u ![4, 5, 1, 6]) ∨ (¬ ∃ u, HasOutline x u ![2, 5, 4, 6]) ∨ ¬ ∃ u, HasOutline x u ![0, 5, 2, 6]) →
+    ¬ ((∃ u, HasOutline x u ![0, 5, 2, 6]) ∧ ∃ u, HasOutline x u ![3, 5, 0, 6]) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
 /-- **Bipyramids over a pentagon with one balanced vertex.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. `U i` and `V i` are the outer normals of the faces at the side from `i` to `i + 1` of the pentagon, with the apex `5` and with the apex `6`. A vertex `k` of the pentagon is balanced if the plane of `k`, `5`, `6` separates its two next vertices in one direction from the two in the other direction. Suppose that:
 * The planes of `1`, `5`, `6` and of `4`, `5`, `6` both meet the edge `23`. Then `0` is balanced, and no other vertex is.
 * One of the four faces at the two sides of the pentagon at `0` has the wrong order of distances: Of the vertices `2` and `3`, the one that is next to the side has the larger distance.
 * None of the four views at `0` in `OutlinesOnBothSidesOfAVertexGiveAView` exists. (There are two views in that statement, and two more if the apexes are exchanged.)
-* There is a view with the outline `4 5 1 6`, around `0`. Or there is no view with the outline `1 5 3 6`, around `2`. Or there is no view with the outline `2 5 4 6`, around `3`. Or there are no views with the outlines `0 5 2 6` and `3 5 0 6`, around `1` and `4`.
 
 Then the solid is locally Rupert, and so is every image of it under a linear bijection.
 
-So if the first three conditions are true and the solid is not locally Rupert, then there are such outlines around exactly three vertices of the pentagon, and these are `1`, `2`, `3` or `2`, `3`, `4`.
+An example is given by the points `(1, 0, 0)`, `(0, -3, -1)`, `(-1, -2, 2)`, `(0, 1, 1)`, `(1, 2, 0)`, `(0, 0, 3)`, `(0, 0, -3)`.
 
-An example is given by the points `(1, 0, 0)`, `(0, -3, -1)`, `(-1, -2, 2)`, `(0, 1, 1)`, `(1, 2, 0)`, `(0, 0, 3)`, `(0, 0, -3)`. Here the first of the outlines in the last condition exists.
-
-Why: By `OutlinesOnBothSidesOfAVertexGiveAView`, the vertices `1` and `4` do not both have such an outline. The hypotheses do not change if the pentagon is reversed. So suppose that `4` does not have one. Then `2` has one, by `BipyramidHasAQuadrilateralOutlineNextToAWideAngle` for the wide angle at `3`. So `0` has one, or `3` or `1` does not, and `BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert` can be used. -/
+Why: By `OutlinesOnBothSidesOfAVertexGiveAView`, the vertices `1` and `4` do not both have an outline. So this is a case of `BipyramidWithTwoWideAnglesIsLocallyRupert`. -/
 def BipyramidWithOneBalancedVertexIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
     IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
@@ -12184,7 +12179,6 @@ def BipyramidWithOneBalancedVertexIsLocallyRupert : Prop :=
       ¬ (⟪V 2, v'⟫ = 0 ∧ ⟪U 2, v'⟫ < 0 ∧ 0 < ⟪U 3, v'⟫ ∧ 0 < ⟪V 4, v'⟫) ∧
       ¬ (⟪U 2, w⟫ = 0 ∧ ⟪V 2, w⟫ < 0 ∧ 0 < ⟪V 1, w⟫ ∧ 0 < ⟪U 0, w⟫) ∧
       ¬ (⟪V 2, w'⟫ = 0 ∧ ⟪U 2, w'⟫ < 0 ∧ 0 < ⟪U 1, w'⟫ ∧ 0 < ⟪V 0, w'⟫)) →
-    ((∃ u, HasOutline x u ![4, 5, 1, 6]) ∨ (¬ ∃ u, HasOutline x u ![1, 5, 3, 6]) ∨ (¬ ∃ u, HasOutline x u ![2, 5, 4, 6]) ∨ (¬ ∃ u, HasOutline x u ![0, 5, 2, 6]) ∧ ¬ ∃ u, HasOutline x u ![3, 5, 0, 6]) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
 end OneBalancedVertex
@@ -12270,71 +12264,6 @@ def BipyramidWithTwoOutlinesAroundASideIsLocallyRupert : Prop :=
     (∃ T ∈ segment ℝ (x 2) (x 3), ∀ i, ⟪V i, x 5 - T⟫ ≤ 0) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
-/-- **Two neighboring wide angles, a missing outline, and outlines around a side.** The solid and the words are those of `BipyramidWithViewsToBothApexesIsLocallyRupert`. Suppose that:
-* The plane of `1`, `5`, `6` does not have `2` and `3` strictly on the same side, and the plane of `4`, `5`, `6` does not have `3` and `2` strictly on the same side.
-* There is no view with the outline `3 5 0 6`, around `4`.
-* The last three conditions of `BipyramidWithTwoOutlinesAroundASideIsLocallyRupert` hold.
-
-Then the solid is locally Rupert, and so is every image of it under a linear bijection.
-
-This is about a case that `BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert` leaves open: Exactly the vertices `1`, `2`, `3` have such an outline. An example is given by the points `(2, 1, 0)`, `(2, 2, -1)`, `(-1, 2, -1)`, `(0, -2, 1)`, `(1, -1, 1)`, `(0, 0, 2)`, `(0, 0, -2)`.
-
-Why: If the plane that contains the line `56` and is parallel to `34` does not separate `1` strictly from the edge `34`, use `BipyramidWithTwoOutlinesAroundASideIsLocallyRupert`. Otherwise there is a view from the line `56` to `1`, or from `1` to this line, with an outline around `1` or `3`. If the plane that contains `56` and is parallel to the edge `40` separates `1` strictly from this edge, it is `0 5 2 6`, and otherwise it is `2 5 4 6` in this view or near it. By the proof of `BipyramidHasAQuadrilateralOutlineNextToAWideAngle`, there is a view in the plane of `2`, `5`, `6` with the outline `1 5 3 6`, because `4` does not have an outline. These two outlines satisfy the conditions of `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert`. -/
-def BipyramidWithTwoWideAnglesAndOutlinesAroundASideIsLocallyRupert : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
-    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
-    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
-    let o := fun k i => det3 (x 5 - x k) (x 6 - x k) (x i - x k)
-    o 1 2 * o 1 3 ≤ 0 → o 4 3 * o 4 2 ≤ 0 →
-    (¬ ∃ u, HasOutline x u ![3, 5, 0, 6]) →
-    0 < ⟪U 3, x 1 - x 2⟫ → 0 < ⟪V 3, x 1 - x 2⟫ →
-    (∃ T ∈ segment ℝ (x 2) (x 3), ∀ i, ⟪U i, x 6 - T⟫ ≤ 0) →
-    (∃ T ∈ segment ℝ (x 2) (x 3), ∀ i, ⟪V i, x 5 - T⟫ ≤ 0) →
-    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
-
-/-- **Two neighboring wide angles, a missing outline, and four views from a side to the apexes.** The solid and the words are those of `BipyramidWithViewsToBothApexesIsLocallyRupert`. Suppose that:
-* The plane of `1`, `5`, `6` does not have `2` and `3` strictly on the same side, and the plane of `4`, `5`, `6` does not have `3` and `2` strictly on the same side.
-* There is no view with the outline `3 5 0 6`, around `4`.
-* In the view from `3` to `6` the face `125` is hidden, and in the view from `3` to `5` the face `126` is hidden.
-* In the view from `2` to `6` the face `345` is visible, and in the view from `2` to `5` the face `346` is visible.
-
-In the last two conditions, the faces may also be seen from the side. Then the solid is locally Rupert, and so is every image of it under a linear bijection.
-
-An example is given by the points `(2, 1, 0)`, `(2, 2, -1)`, `(-1, 2, -1)`, `(0, -2, 1)`, `(1, -1, 1)`, `(0, 0, 2)`, `(0, 0, -2)`.
-
-Why: In the view from `3` to `6` all faces at `5` are hidden or seen from the side, because `125` is the one that is closest to being visible. In the same way, all faces at `6` are hidden or seen from the side in the view from `3` to `5`. If the plane that contains the line `56` and is parallel to the edge `34` does not separate `1` strictly from this edge, then the last condition implies that `345` and `346` are visible in the view from `2` to `1`. So `BipyramidWithTwoOutlinesAroundASideIsLocallyRupert` can be used, with `T = x 3`. Otherwise there are two outlines as in the proof of `BipyramidWithTwoWideAnglesAndOutlinesAroundASideIsLocallyRupert`. -/
-def BipyramidWithFourViewsFromASideToTheApexesIsLocallyRupert : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
-    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
-    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
-    let o := fun k i => det3 (x 5 - x k) (x 6 - x k) (x i - x k)
-    o 1 2 * o 1 3 ≤ 0 → o 4 3 * o 4 2 ≤ 0 →
-    (¬ ∃ u, HasOutline x u ![3, 5, 0, 6]) →
-    ⟪U 1, x 6 - x 3⟫ ≤ 0 → ⟪V 1, x 5 - x 3⟫ ≤ 0 → 0 ≤ ⟪U 3, x 6 - x 2⟫ → 0 ≤ ⟪V 3, x 5 - x 2⟫ →
-    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
-
-/-- **Two neighboring wide angles, without a condition about the order of distances.** The solid and the words are those of `BipyramidWithTwoWideAnglesAndOutlinesAroundASideIsLocallyRupert`. Suppose that:
-* The plane of `1`, `5`, `6` does not have `2` and `3` strictly on the same side, and the plane of `4`, `5`, `6` does not have `3` and `2` strictly on the same side.
-* The outlines `0 5 2 6` and `3 5 0 6`, around `1` and `4`, do not both occur.
-* There is a view with the outline `4 5 1 6`, around `0`. Or there is no view with the outline `1 5 3 6`, around `2`. Or there is no view with the outline `2 5 4 6`, around `3`. Or there are no views with the outlines `0 5 2 6` and `3 5 0 6`, around `1` and `4`.
-
-Then the solid is locally Rupert, and so is every image of it under a linear bijection.
-
-`BipyramidWithOneBalancedVertexIsLocallyRupert` is a special case. There the second condition is replaced by the conditions of `OutlinesOnBothSidesOfAVertexGiveAView` at the vertex `0`, and they imply it.
-
-An example is given by the points `(1, 0, 0)`, `(0, -3, -1)`, `(-1, -2, 2)`, `(0, 1, 1)`, `(1, 2, 0)`, `(0, 0, 3)`, `(0, 0, -3)`.
-
-Why: The conditions do not change if the pentagon is reversed. So suppose that `4` does not have an outline, and use `BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert`. If `2` does not have an outline, then `4` has one, by `BipyramidHasAQuadrilateralOutlineNextToAWideAngle` for the wide angle at `3`. -/
-def BipyramidWithTwoWideAnglesIsLocallyRupert : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
-    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
-    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
-    let o := fun k i => det3 (x 5 - x k) (x 6 - x k) (x i - x k)
-    o 1 2 * o 1 3 ≤ 0 → o 4 3 * o 4 2 ≤ 0 →
-    ¬ ((∃ u, HasOutline x u ![0, 5, 2, 6]) ∧ ∃ u, HasOutline x u ![3, 5, 0, 6]) →
-    ((∃ u, HasOutline x u ![4, 5, 1, 6]) ∨ (¬ ∃ u, HasOutline x u ![1, 5, 3, 6]) ∨ (¬ ∃ u, HasOutline x u ![2, 5, 4, 6]) ∨ (¬ ∃ u, HasOutline x u ![0, 5, 2, 6]) ∧ ¬ ∃ u, HasOutline x u ![3, 5, 0, 6]) →
-    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
-
 end OutlineOverASide
 
 section OutlineWithOneApex
@@ -12412,7 +12341,7 @@ def BipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert : Prop :=
 
 Let `A` be a linear bijection. If the image of the solid under `A` is not locally Rupert, then `A u` is perpendicular to `A z`. The statement says this the other way around.
 
-In `TwoOutlinesWithOppositeTurnsAreLocallyRupert`, one of the two views has its outline strictly, and then the solid is locally Rupert for every `A`. Here both may be limits. So only one equation for `A` is left, for each `z`. An example is `BipyramidWithAnEdgeThatIsNotPerpendicularIsLocallyRupert`.
+In `TwoOutlinesWithOppositeTurnsAreLocallyRupert`, one of the two views has its outline strictly, and then the solid is locally Rupert for every `A`. Here both may be limits. So only one equation for `A` is left, for each `z`.
 
 Why: Suppose that the image is not locally Rupert. By `ConsecutiveCornersOfAnOutline` for `r` and `z`, the inner product of `A u` and `A z` is not negative. By the same statement for `r'` and `-z`, it is not positive. -/
 def TwoOutlinesWithACommonViewAreLocallyRupert : Prop :=
@@ -12422,28 +12351,6 @@ def TwoOutlinesWithACommonViewAreLocallyRupert : Prop :=
     u ∈ closure {u' | HasOutline x u' r ∧ ∀ i, 0 ≤ b i u' * b i z} →
     u ∈ closure {u' | HasOutline x u' r' ∧ ∀ i, b' i u' * b' i z ≤ 0} →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, ⟪A u, A z⟫ ≠ 0 → IsLocallyRupert (Finset.univ.image fun i => A (x i))
-
-/-- **An edge that must be perpendicular to two others.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The pentagon does not have to be flat. `V i` is the outer normal of the face at the side from `i` to `i + 1` of the pentagon, with the apex `6`. Suppose that:
-* The plane of `0`, `5`, `6` does not separate `1` and `2` strictly.
-* In the view from `1` to `5`, the faces `236` and `406` are visible.
-
-Let `A` be a linear bijection. If the image of the solid under `A` is not locally Rupert, then its edge `15` is perpendicular to its edges `06` and `26`. The statement says this the other way around: If the edge is not perpendicular to one of them, then the image is locally Rupert. So the metric must satisfy two linear equations.
-
-An example is given by the points `(2, 0, 0)`, `(1, -2, 1)`, `(-1, -1, 0)`, `(-1, 1, 0)`, `(0, 1, 0)`, `(0, 0, 1)`, `(0, 0, -1)`. Here the inner product of `x 5 - x 1` and `x 0 - x 6` is `-2`. So the solid is locally Rupert.
-
-Why: Use `TwoOutlinesWithACommonViewAreLocallyRupert` with the view from `1` to `5`. The faces `015` and `125` are seen from the side, `016` and `126` are hidden, and all others are visible. For `346` this follows from the other conditions, because `1` is not between `3` and `4` in the projection along `56`.
-* Change the direction a little to the direction from `5` to `6`. Then the four faces at `1` are hidden, and the outline is `0 5 2 6`. By the first condition, the turns of this path are zero or have the same sign in the views from `0` to `6` and from `2` to `6`.
-* Change the direction a little to the direction from `6` to `5`. Then only `016` and `126` are hidden, and the outline is `0 1 2 6`. The turns of this path are zero or have the same sign in the views from `6` to `0` and from `6` to `2`, because `2` is on the inner side of the plane of `016`.
-
-So the two outlines have opposite turns in the directions of `06` and `26`. -/
-def BipyramidWithAnEdgeThatIsNotPerpendicularIsLocallyRupert : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
-    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
-    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
-    let o := fun k i => det3 (x 5 - x k) (x 6 - x k) (x i - x k)
-    0 ≤ o 0 1 * o 0 2 →
-    0 < ⟪V 2, x 5 - x 1⟫ → 0 < ⟪V 4, x 5 - x 1⟫ →
-    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, ⟪A (x 5 - x 1), A (x 0 - x 6)⟫ ≠ 0 ∨ ⟪A (x 5 - x 1), A (x 2 - x 6)⟫ ≠ 0 → IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
 end OutlineWithOneApex
 
@@ -12654,6 +12561,33 @@ def SixVerticesWithThreeLargeCoefficientsAreLocallyRupert : Prop :=
     let A := fun l => b l • P (l + 1) + g l • P (l + 2)
     (∀ l, P l ∈ V) → (∀ l, A l ∈ V) → (∀ v ∈ V, v ∈ convexHull ℝ (Set.range P ∪ Set.range A) ∨ ∃ c : Fin 3 → ℝ, (∀ l, 0 < c l) ∧ ∑ l, c l < 1 ∧ v = ∑ l, c l • P l) → IsLocallyRupert V
 
+/-- **A row with two large numbers, and a large answer.** `P 0`, `P 1`, `P 2` are independent, and `A l = b l • P (l + 1) + g l • P (l + 2)` with positive `b l` and `g l`. So the coefficients of `A 0`, `A 1`, `A 2` at `P 0`, `P 1`, `P 2` are the rows `(0, b 0, g 0)`, `(g 1, 0, b 1)`, `(b 2, g 2, 0)`. Suppose that:
+- `1 ≤ b 0` and `1 ≤ g 0`: both coefficients of `A 0` are large.
+- `1 ≤ g 1`: the coefficient of `A 1` at `P 0` is large. This is the answer to `b 0`, the coefficient of `A 0` at `P 1`. The case `g 0 = g 1 = 1 < b 0` is excluded.
+- `b 2 ≤ 1`, and `g 2 ≤ 1` or `b 1 * (b 0 - 1) ≤ g 0 * (g 1 - 1)`. The other two coefficients of `A 1` and `A 2` are arbitrary otherwise.
+- `1 < b 2 + g 2`, and two inequalities for `b` and `g`. They say that `A 2` is on the outer side of the plane of the three `P l`, and that `A 0` and `A 1` are on the inner side of the planes of `P 0`, `A 1`, `A 2` and of `P 1`, `A 2`, `A 0`. All other faces follow.
+
+Then the convex hull of the six points is locally Rupert. It stays locally Rupert if more points are added, as many as we like: each of them is a point of this hull, or a point `∑ l, c l • P l` with `0 < c l` and `∑ l, c l < 1`. By `TipsOfSixVertices` the points of the second kind are all possible tips. The lengths and the angles are arbitrary.
+The names of the `P l` can be permuted. So this is about any vertex `A i` with two large coefficients that is answered by one other `A j`.
+
+An example is `A 0 = 2 • P 1 + 2 • P 2`, `A 1 = 2 • P 0 + P 2 / 2`, `A 2 = (3/4) • P 0 + (3/4) • P 1`, for any independent `P l`. A tip is `(P 0 + P 1 + P 2) / 4`.
+
+Why: Suppose that it is not locally Rupert. Write `e l m` for the coefficient of `A l` at `P m`. A view in the cone of the `P l` hides every tip, and the signs of the other faces depend only on the coefficients. If the outline is a quadrilateral, then the two ends of its higher diagonal are at least as high as the two other corners. If it is a triangle, the solid is locally Rupert. Only a few views are needed.
+- Next to `P 2` the outline is `P 2`, `A 0`, `A 2`, `A 1`, or without `A 2`. So `A 0` and `A 1` are at least as high as `P 2`.
+- In the direction `P 1`, with a small tilt, the outline is `P 0`, `P 1`, `A 0`, `A 1`. The diagonal from `P 1` to `A 1` is the higher one if `e 1 2 * (e 0 1 - 1) ≤ e 0 2 * (e 1 0 - 1)`.
+- Suppose that this is true. In the direction `v = (e 0 1 - 1) • P 1 + e 0 2 • P 2` the outline is `P 1`, `P 2`, `A 1`, `A 2`. If the diagonal from `P 1` is the higher one, then `P 1` is not lower than `P 2` at `v`. But `A 0` is not higher than `P 1` in the direction `P 1`, and not lower than `P 2` in the direction `P 2`,
+and these three contradict each other. If the diagonal from `P 2` is the higher one, then `A 2` is not lower than `A 1` at `v`. But `A 1` is not lower than `P 0` in the direction `P 1`, and not lower than `P 2` in the direction `P 2`, and it follows that `A 1` is higher than `A 2` at `v`.
+- Suppose that it is false. Then `e 2 1 ≤ 1`. If `1 ≤ e 1 2`, exchange `P 0` and `P 1`. If `e 1 2 < 1`, take the direction `v = (e 0 2 - 1) * e 1 0 • P 0 + e 0 1 * (1 - e 1 2) • P 1`, where `P 2`, `A 0`, `A 1` are seen on a line. Now `P 0` is not lower than `A 1`. In a sum of the two inequalities for `P 2` the length of `P 2` cancels, and it follows that the height of `P 0` is not positive.
+But `P 0` is not lower than `P 1` in the direction `P 1`, so `⟪P 0, P 1⟫` is positive, a contradiction.
+
+If `b 0 = 1` or `g 1 = 1`, the first view need not exist. Then the direction `P 0` shows that `⟪P 0, P 2⟫` is not negative, or the direction `P 2` with another tilt shows that `P 2` is not higher than `P 0` and `A 0`, and this is enough. -/
+def SixVerticesWithAnAnsweredLargeRowAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (b g : Fin 3 → ℝ) (V : Finset ℝ³), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) → 1 < b 2 + g 2 →
+    b 0 * b 1 * (1 - b 2) + g 0 * g 2 * (1 - g 1) < b 1 * g 2 → b 1 * b 2 * (1 - b 0) + g 1 * g 0 * (1 - g 2) < b 2 * g 0 →
+    1 ≤ b 0 → 1 ≤ g 0 → 1 ≤ g 1 → (b 0 = 1 ∨ 1 < g 0 ∨ 1 < g 1) → b 2 ≤ 1 → (g 2 ≤ 1 ∨ b 1 * (b 0 - 1) ≤ g 0 * (g 1 - 1)) →
+    let A := fun l => b l • P (l + 1) + g l • P (l + 2)
+    (∀ l, P l ∈ V) → (∀ l, A l ∈ V) → (∀ v ∈ V, v ∈ convexHull ℝ (Set.range P ∪ Set.range A) ∨ ∃ c : Fin 3 → ℝ, (∀ l, 0 < c l) ∧ ∑ l, c l < 1 ∧ v = ∑ l, c l • P l) → IsLocallyRupert V
+
 /-- **All tips for six given vertices.** `P 0`, `P 1`, `P 2` are independent, and `A l = b l • P (l + 1) + g l • P (l + 2)` with positive `b l`, `g l` and `1 < b l + g l`. The last condition on `b` and `g` says that `A l` is strictly inside of the plane of `P l`, `A (l + 1)`, `A (l + 2)`. Then the solid with the tip
 `T = ∑ l, c l • P l` has the nine faces of `HasFacesAroundTheTip` if and only if all `c l` are positive and their sum is less than `1`. That is, `T` is strictly inside of the tetrahedron with the vertices `0`, `P 0`, `P 1`, `P 2`.
 
@@ -12846,5 +12780,76 @@ def HeightsInTheViewsInAFacePlane : Prop :=
         ∀ s, 0 ≤ ⟪U 3, w s⟫ ∨ ⟪V 0, w s⟫ ≤ 0 → 0 ≤ ⟪A (w s), A (x 5 - x 1)⟫ ∧ 0 ≤ ⟪A (w s), A (x 6 - x 1)⟫)
 
 end HeightsInAFacePlane
+
+section EdgeShadowRules
+
+/-! ## Edge shadows in the coefficients of a solid
+
+`EdgeThroughThePlaneOfItsShadowIsLocallyRupert` for the solids with a tip and two triangles, and for bipyramids over a pentagon. The hypotheses are inequalities for the coefficients, or signs of determinants. No length and no angle occurs. -/
+
+open scoped RealInnerProductSpace
+
+/-- **Three rules for the coefficients of a solid with a tip and two triangles.** The solid is `tipAndTwoTriangles p q`, with `A l = ∑ m, q l m • p m`. The matrix `b` and the numbers `c` describe the nine faces around the tip as in `HasFacesAroundTheTip`. Let `R l = ∑ m, q l m - 1`, so `q l l = c l * R l`. Let `i`, `j`, `k` be the three indices in any order. Suppose that the solid is not locally Rupert. Then:
+* If `1 + c i * R j < q j i` and `∑ m, b j m * q j m < b j i`, then `q i j / R i < q k j / R k`.
+* If `1 < q j i < 1 + c i * R j` and `b j i < ∑ m, b j m * q j m`, then `q k i / R k < q j i / R j`.
+* If `q i j < q j j` and `c k * (R j - R i) < q j k - q i k`, then `q i j / R i < q k j / R k`.
+
+The vectors `p m` are only independent, so the lengths and angles are arbitrary. In each rule the hypotheses say that the shadow along an edge is a quadrilateral.
+
+An example for the first rule is `q = ![![1/2, 5/4, 5/4], ![5/2, 1/2, 5/2], ![5/4, 5/4, 1/2]]` with `i = 0`, `j = 1`, `k = 2`. Here `R = (2, 9/2, 2)` and `c = (1/4, 1/9, 1/4)`, and the second row of `b` is `(-1/7, 1, -1/7)`. The hypotheses of the rule are `17/8 < 5/2` and `-3/14 < -1/7`. But `q 0 1 / R 0 = q 2 1 / R 2`. So this solid is locally Rupert for every choice of the `p m`.
+
+Why: Look along an edge. If the shadow is a quadrilateral and the plane of its three other corners meets the edge, then the solid is locally Rupert, by `EdgeThroughThePlaneOfItsShadowIsLocallyRupert`. The four sides of the shadow are edges between a visible and a hidden face, or belong to a face that is seen from the side. So the shadow follows from the signs of four faces.
+* Take the edge from `p i` to `A j`. The faces `p i`, `p k`, `A j` and `p i`, `A j`, `A k` are seen from the side. The first inequality of the first rule says that the face `p j`, `p k`, `A i` is hidden, and the second one says the same for `p j`, `A i`, `A k`. Then the shadow is `p i`, `p k`, `A i`, `A k`. The point `A j` is always on the inner side of the plane of the last three. The point `p i` is on the outer side
+  or in the plane if the conclusion is false.
+* If the same two faces are visible, and `1 < q j i`, then the shadow is `p i`, `p k`, `p j`, `A k`. The plane of `p k`, `p j`, `A k` has `p i` on one side, and it has `A j` on the other side or contains it if the conclusion is false.
+* Take the edge from `A i` to `A j`. The first inequality of the third rule says that the face `p i`, `p k` and the tip is hidden, and the second one says the same for the face `p i`, `p j`, `A k`. The shadow is `A i`, `p k`, `p i`, `A k`.
+
+The tenth face `A 0`, `A 1`, `A 2` need not be assumed. It follows from the nine others. -/
+def ShapeRulesForATipAndTwoTriangles : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → ¬ IsLocallyRupert (tipAndTwoTriangles p q) →
+    let R := fun l => ∑ m, q l m - 1
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k →
+      (1 + c i * R j < q j i → ∑ m, b j m * q j m < b j i → q i j * R k < q k j * R i) ∧
+      (1 < q j i → q j i < 1 + c i * R j → b j i < ∑ m, b j m * q j m → q k i * R j < q j i * R k) ∧
+      (q i j < q j j → c k * (R j - R i) < q j k - q i k → q i j * R k < q k j * R i)
+
+/-- **Six vertices with four large coefficients, for every tip.** The six vertices `P l` and `A l = b l • P (l + 1) + g l • P (l + 2)` and the tip `∑ l, c l • P l` are as in `TipsOfSixVertices`. The indices are modulo `3`. Suppose that both coefficients of one vertex `A j` are at least `1`. Suppose also that one of the following is true:
+* The coefficient of `A (j + 1)` at `P (j + 2)` and the coefficient of `A (j + 2)` at `P (j + 1)` are larger than `1`.
+* Both coefficients of `A j` are larger than `1`, the coefficients of the two other `A l` at `P j` are at least `1`, and one of these two is larger than `1`.
+
+Then the solid is locally Rupert. The tip is any possible tip, and the lengths and angles are arbitrary.
+
+An example for the first case is `A 0 = P 1 + P 2`, `A 1 = 2 • P 2 + (1/2) • P 0`, `A 2 = (1/2) • P 0 + 2 • P 1`. An example for the second case is `A 0 = 2 • P 1 + 2 • P 2`, `A 1 = (1/2) • P 2 + P 0`, `A 2 = (3/2) • P 0 + (1/2) • P 1`. In both cases `j = 0`, and `c l = 1/4` gives a tip.
+
+Why: Write `E l m` for the coefficient of `A l` at `P m`, and let `i`, `j`, `k` be the three indices. The first rule in `ShapeRulesForATipAndTwoTriangles` does not depend on the tip: If `1 < E j i`, and `E i j` and `E k j` are at least `1` and not both `1`, and the solid is not locally Rupert, then `E i j * (E k i - 1) < E k j * (E i k - 1)`. Suppose that it is not locally Rupert.
+* In the second case, use this for the edge from `P i` to `A j` and for the edge from `P k` to `A j`. The two inequalities contradict each other.
+* In the first case, use it for the edge from `P i` to `A k`. This gives `E i k * (E j i - 1) < E j k * (E i j - 1)`, so `1 < E i j`. Now `i` has the properties of `j` in the second case. -/
+def SixVerticesWithFourLargeCoefficientsAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ) (j : Fin 3), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) →
+    (∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) < b (l + 1) * g (l + 2)) → (∀ l, 0 < c l) → ∑ l, c l < 1 →
+    1 ≤ b j → 1 ≤ g j →
+    (1 < b (j + 1) ∧ 1 < g (j + 2) ∨ 1 < b j ∧ 1 < g j ∧ 1 ≤ g (j + 1) ∧ 1 ≤ b (j + 2) ∧ (1 < g (j + 1) ∨ 1 < b (j + 2))) →
+    IsLocallyRupert (Finset.univ.image P ∪ Finset.univ.image (fun l => b l • P (l + 1) + g l • P (l + 2)) ∪ {∑ l, c l • P l})
+
+/-- **A view along an edge from a narrow vertex to an apex.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The pentagon does not have to be flat. Suppose that:
+* The plane of `0`, `5`, `6` does not separate `1` and `2` strictly. This means: In the projection along `56`, the angle from `0` over `1` to `2` is at most 180 degrees.
+* In the view from `1` to `5`, the faces `236` and `046` are visible.
+
+Then the solid is locally Rupert, and so is every image of it under a linear bijection. So if a bipyramid is not locally Rupert and has such a view at `1`, then the angle at `1` is larger than 180 degrees.
+
+An example is given by the points `(2, 0, 0)`, `(1, -2, 1)`, `(-1, -1, 0)`, `(-1, 1, 0)`, `(0, 1, 0)`, `(0, 0, 1)`, `(0, 0, -1)`.
+
+Why: The edges `06` and `26` are between a visible and a hidden face, and the faces `015` and `125` are seen from the side. So the shadow along the edge from `1` to `5` is the quadrilateral `1 0 6 2`. Take `6` as the origin. The points `2` and `5` are on the same side of the plane of `0`, `1`, `6`, because this is the plane of a face. With the first condition it follows that the plane of `0`, `6`, `2` does not have
+`1` and `5` strictly on the same side. So it meets the edge, and `EdgeThroughThePlaneOfItsShadowIsLocallyRupert` applies. The other faces are not needed. -/
+def BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {0, 4, 6} (V 4) →
+    let o := fun k i => det3 (x 5 - x k) (x 6 - x k) (x i - x k)
+    0 ≤ o 0 1 * o 0 2 →
+    0 < ⟪V 2, x 5 - x 1⟫ → 0 < ⟪V 4, x 5 - x 1⟫ →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+end EdgeShadowRules
 
 end MinimalityExtra
