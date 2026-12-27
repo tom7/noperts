@@ -133,9 +133,11 @@ def Constraint.Holds (σ : ℕ → SignType) : Constraint → Prop
   | .relation ts => ∃ rs : List ℝ, List.Forall₂ (Term.Value σ) ts rs ∧ rs.sum = 0
 
 /-- The signs that no term has, and those that some term does not have. -/
-def common (S : ℕ) : List Term → ℕ → ℕ → (ℕ → ℕ → Bool) → Bool
-  | [], A, O, k => k A O
-  | t :: ts, A, O, k => force (t.excluded S) fun e => common S ts (Nat.land A e) (Nat.lor O e) k
+def common (S : ℕ) : List Term → ℕ → ℕ → (ℕ → ℕ → Bool) → Bool :=
+  List.rec (fun A O k => k A O) fun t _ next A O k => force (t.excluded S) fun e => next (Nat.land A e) (Nat.lor O e) k
+
+theorem common_cons (S : ℕ) (t : Term) (ts : List Term) (A O : ℕ) (k : ℕ → ℕ → Bool) :
+    common S (t :: ts) A O k = force (t.excluded S) fun e => common S ts (Nat.land A e) (Nat.lor O e) k := rfl
 
 /-- The constraint is violated in this state: all the facts of the clause are there; or the terms of the relation are all nonnegative, or all nonpositive, and not all zero. -/
 def Constraint.violated (S : ℕ) : Constraint → Bool
@@ -147,7 +149,7 @@ private theorem common_sound {S : ℕ} {k : ℕ → ℕ → Bool} : ∀ {ts : Li
       ∀ b, O'.testBit b = true → O.testBit b = true ∨ ∃ t ∈ ts, (t.excluded S).testBit b = true
   | [], A, O, h => ⟨A, O, h, by simp, by simp⟩
   | t :: ts, A, O, h => by
-    rw [common, force_eq] at h
+    rw [common_cons, force_eq] at h
     obtain ⟨A', O', hk, hA, hO⟩ := common_sound h
     refine ⟨A', O', hk, fun b hb => ?_, fun b hb => ?_⟩
     · have ⟨h1, h2⟩ := hA b hb
@@ -256,8 +258,8 @@ def Known.Holds (σ : ℕ → SignType) : Known → Prop
   | .one c => c.Holds σ
   | .node a b => a.Holds σ ∧ b.Holds σ
 
-/-- The constraint with the number `n`; one that says nothing if there is none. (This and `follow` use recursors, because the kernel needs less time for them than for a recursive
-definition.) -/
+/-- The constraint with the number `n`; one that says nothing if there is none. (This and the other functions that run for every number of a core use recursors, because the kernel
+needs less time for them than for a recursive definition.) -/
 noncomputable def Known.get : Known → ℕ → Constraint :=
   Known.rec (fun _ => .relation []) (fun c _ => c)
     fun _ _ left right n => bif Nat.beq (Nat.land n 1) 0 then left (Nat.shiftRight n 1) else right (Nat.shiftRight n 1)
@@ -277,17 +279,17 @@ def Term.evaluated {α : Type} (k : Term → α) : Term → α
     | 1 => k (.mk 1 i j)
     | -1 => k (.mk (-1) i j)
 
-def evaluated {α : Type} : List Term → (List Term → α) → α
-  | [], k => k []
-  | t :: ts, k => t.evaluated fun t => evaluated ts fun ts => k (t :: ts)
+def evaluated {α : Type} : List Term → (List Term → α) → α :=
+  List.rec (fun k => k []) fun t _ next k => t.evaluated fun t => next fun ts => k (t :: ts)
+
+theorem evaluated_cons {α : Type} (t : Term) (ts : List Term) (k : List Term → α) :
+    evaluated (t :: ts) k = t.evaluated fun t => evaluated ts fun ts => k (t :: ts) := rfl
 
 /-- `insert`, and then `k` for the evaluated tree. -/
-def Known.insertThen {α : Type} (c : Constraint) : ℕ → Known → ℕ → (Known → α) → α
-  | 0, _, _, k => k (.one c)
-  | d + 1, .node a b, n, k => force (Nat.shiftRight n 1) fun m =>
-      bif Nat.beq (Nat.land n 1) 0 then a.insertThen c d m fun a => k (.node a b) else b.insertThen c d m fun b => k (.node a b)
-  | d + 1, _, n, k => force (Nat.shiftRight n 1) fun m =>
-      bif Nat.beq (Nat.land n 1) 0 then Known.none.insertThen c d m fun a => k (.node a .none) else Known.none.insertThen c d m fun b => k (.node .none b)
+noncomputable def insertThen {α : Type} (c : Constraint) : ℕ → Known → ℕ → (Known → α) → α :=
+  Nat.rec (fun _ _ k => k (.one c)) fun _ next t n k => force (Nat.shiftRight n 1) fun m =>
+    let on (a b : Known) : α := bif Nat.beq (Nat.land n 1) 0 then next a m fun a => k (.node a b) else next b m fun b => k (.node a b)
+    Known.rec (on .none .none) (fun _ => on .none .none) (fun a b _ _ => on a b) t
 
 theorem Term.evaluated_eq {α : Type} (k : Term → α) (t : Term) : t.evaluated k = k t := by
   cases t with
@@ -296,22 +298,22 @@ theorem Term.evaluated_eq {α : Type} (k : Term → α) (t : Term) : t.evaluated
 
 theorem evaluated_eq {α : Type} : ∀ (ts : List Term) (k : List Term → α), evaluated ts k = k ts
   | [], _ => rfl
-  | t :: ts, k => by rw [evaluated, Term.evaluated_eq, evaluated_eq ts]
+  | t :: ts, k => by rw [evaluated_cons, Term.evaluated_eq, evaluated_eq ts]
 
-theorem Known.insertThen_eq {α : Type} (c : Constraint) : ∀ (d : ℕ) (t : Known) (n : ℕ) (k : Known → α), t.insertThen c d n k = k (t.insert c d n)
+theorem insertThen_eq {α : Type} (c : Constraint) : ∀ (d : ℕ) (t : Known) (n : ℕ) (k : Known → α), insertThen c d t n k = k (t.insert c d n)
   | 0, _, _, _ => rfl
-  | d + 1, .node a b, n, k => by
-    rw [Known.insertThen, Known.insert, force_eq]
-    cases Nat.beq (Nat.land n 1) 0
-    · exact b.insertThen_eq c d _ _
-    · exact a.insertThen_eq c d _ _
-  | d + 1, .none, n, k | d + 1, .one _, n, k => by
-    rw [Known.insertThen, Known.insert, force_eq]
-    · cases Nat.beq (Nat.land n 1) 0
-      · exact Known.none.insertThen_eq c d _ _
-      · exact Known.none.insertThen_eq c d _ _
-    · simp
-    · simp
+  | d + 1, t, n, k => by
+    have on (a b : Known) : force (Nat.shiftRight n 1) (fun m => bif Nat.beq (Nat.land n 1) 0 then insertThen c d a m fun a => k (.node a b)
+        else insertThen c d b m fun b => k (.node a b)) =
+        k (bif Nat.beq (Nat.land n 1) 0 then .node (a.insert c d (Nat.shiftRight n 1)) b else .node a (b.insert c d (Nat.shiftRight n 1))) := by
+      rw [force_eq]
+      cases Nat.beq (Nat.land n 1) 0
+      · exact insertThen_eq c d _ _ _
+      · exact insertThen_eq c d _ _ _
+    cases t with
+    | none => exact on .none .none
+    | one => exact on .none .none
+    | node a b => exact on a b
 
 theorem Known.get_holds {σ : ℕ → SignType} : ∀ (k : Known) (n : ℕ), k.Holds σ → (k.get n).Holds σ
   | .none, _, _ => ⟨[], .nil, rfl⟩
