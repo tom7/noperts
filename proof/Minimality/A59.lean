@@ -114,7 +114,7 @@ private theorem fac_lex (F : S0xFac 9 s0x_S24 x) (hr : oblX6 x 3 ≤ 1) (hω3 : 
     have f5 : F.f 5 (x 0) < 0 := F.neg 5 0 (by decide)
     refine Or.inl (neg_pos.2 ?_)
     rw [F.inner_sub, F.zero 5 6 (by decide)]
-    nlinarith [mul_pos hp (neg_pos.2 f5)]
+    linarith only [h, mul_pos hp (neg_pos.2 f5)]
   have L7 : LexPos3 (-⟪F.N 7, x 3 - x 6⟫) (-⟪F.N 7, x 2 - x 6⟫) (-⟪F.N 7, x 0 - x 1⟫) :=
     B17.lp_tie2 (by rw [F.inner_sub, F.zero 7 3 (by decide), F.zero 7 6 (by decide)]; ring)
       (by rw [F.inner_sub, F.zero 7 2 (by decide), F.zero 7 6 (by decide)]; ring)
@@ -353,7 +353,7 @@ theorem h40_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hc : 0 < oblX6 x 4 := T.X6_pos (v := 4) (by decide)
   have hw4 : oblX2 x 4 * omega4 x = oblX0 x 4 + oblX6 x 4 - 1 := by
     have := hb.ne'; unfold omega4; field_simp
-  have hac : 1 < oblX0 x 4 + oblX6 x 4 := by nlinarith [mul_pos hb hC.2.1]
+  have hac : 1 < oblX0 x 4 + oblX6 x 4 := by linarith only [hw4, mul_pos hb hC.2.1]
   have hpr := (A11.pq_pr_gt hCR hq hr).2
   obtain ⟨y0, -, y2⟩ := TailK1aClose.yf_obl F 3
   rw [y0, y2] at hpr
@@ -402,7 +402,7 @@ theorem s_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   have h1 : 0 ≤ -(oblX0 x 3 * (1 - oblX6 x 4) - oblX0 x 4 * (1 - oblX6 x 3)) * (-F.f 8 (x 1)) :=
     A585.nk_id F ▸ mul_nonneg (A585.aqbp_pos F).le hB
   have hK : oblX0 x 3 * (1 - oblX6 x 4) - oblX0 x 4 * (1 - oblX6 x 3) ≤ 0 := by
-    by_contra h; push Not at h; nlinarith [mul_pos h hk]
+    by_contra h; push Not at h; linarith only [h1, mul_pos h hk]
   have H : T24.ResidueRows.Facts (Yf x) s t := T24.ResidueRows.facts_of_fac F hCR.2.2.2.2.1 hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1
   have e0 := congrFun H.hx3 0
   have e2 := congrFun H.hx3 2
@@ -428,9 +428,10 @@ theorem s_lt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   have hpos : 0 < Yf x 3 0 * Yf x 5 2 - (1 - Yf x 5 0) * (1 - Yf x 3 2) := by
     rcases le_or_gt (1 - Yf x 5 0) 0 with hb | hb
     · linarith only [mul_pos hp hf, mul_nonneg (neg_nonneg.2 hb) (sub_nonneg.2 hr), hp, hf, hb, hr]
-    · linarith only [mul_nonneg hp.le (show 0 ≤ Yf x 5 2 - (1 - Yf x 5 0) by linarith), mul_pos hb (show 0 < Yf x 3 0 - (1 - Yf x 3 2) by linarith), df, hp, hb, hpr]
+    · linarith only [mul_nonneg hp.le (show 0 ≤ Yf x 5 2 - (1 - Yf x 5 0) by linarith only [df]),
+        mul_pos hb (show 0 < Yf x 3 0 - (1 - Yf x 3 2) by linarith only [hpr]), df, hp, hb, hpr]
   by_contra hs1; push Not at hs1
-  linarith only [mul_nonneg (sub_nonneg.2 hs1) (show 0 ≤ Yf x 3 0 + Yf x 3 2 - 1 by linarith),
+  linarith only [mul_nonneg (sub_nonneg.2 hs1) (show 0 ≤ Yf x 3 0 + Yf x 3 2 - 1 by linarith only [hpr]),
     mul_pos ht hpos, mul_nonneg hs.le (neg_nonneg.2 hK), hpr, hE, hs1, ht, hpos, hs, hK]
 
 /-- **Mirror**: `J8' >= 0` gives `t < 1`. -/

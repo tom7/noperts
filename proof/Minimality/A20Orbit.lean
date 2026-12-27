@@ -50,7 +50,7 @@ private theorem lam_gt (F : S0xFac 9 s0x_S24 x) (h2 : 0 ≤ ⟪F.N 2, footVec (x
   have := lam_mul F
   by_contra hn
   push Not at hn
-  nlinarith [mul_pos (sub_pos.2 hn) (neg_pos.2 h6)]
+  linarith only [h2, this, mul_pos (sub_pos.2 hn) (neg_pos.2 h6)]
 
 /-- `lambda < r`, from `omega3 > 0` (`p + q + r > 1`): the view is on the correct side of facet `012`. -/
 theorem lam_lt_r (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega3 x) : a20Lam F < oblX6 x 3 := by
@@ -69,7 +69,7 @@ theorem lam_lt_r (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega3 x) : a20Lam F < oblX
   have := lam_mul F
   by_contra hn
   push Not at hn
-  nlinarith [mul_nonneg (sub_nonneg.2 hn) (neg_nonneg.2 h6.le)]
+  linarith only [hpos2, this, mul_nonneg (sub_nonneg.2 hn) (neg_nonneg.2 h6.le)]
 
 /-! ### facet values at the view -/
 
@@ -110,14 +110,14 @@ private theorem n4_view (F : S0xFac 9 s0x_S24 x) (h4 : 0 ≤ ⟪F.N 4, footVec (
   rw [U36f.inner_V236, F.zero 4 6 (by decide)] at h4
   rw [inner_view, F.zero 4 6 (by decide)]
   have h2 := F.neg 4 2 (by decide)
-  nlinarith [mul_nonneg (sub_nonneg.2 hl) (neg_pos.2 h2).le]
+  linarith only [h4, mul_nonneg (sub_nonneg.2 hl) (neg_pos.2 h2).le]
 
 private theorem n3_view (F : S0xFac 9 s0x_S24 x) (h1 : a20Lam F < 1) : 0 < ⟪F.N 3, a20View F⟫ := by
   rw [inner_view, F.zero 3 3 (by decide)]
   have h2 := F.neg 3 2 (by decide)
   have h6 := F.neg 3 6 (by decide)
   have := lam_pos F
-  nlinarith [mul_pos (sub_pos.2 h1) (neg_pos.2 h2), mul_pos this (neg_pos.2 h6)]
+  linarith only [mul_pos (sub_pos.2 h1) (neg_pos.2 h2), mul_pos this (neg_pos.2 h6)]
 
 private theorem n6_view (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 6, a20View F⟫ := by
   rw [inner_view, F.zero 6 3 (by decide), F.zero 6 2 (by decide)]
@@ -147,7 +147,7 @@ theorem y26_view (F : S0xFac 9 s0x_S24 x) (hl : footLam (x 2) (x 6) (x 3) ≤ a2
     have c : ⟪x 2 - x 6, x 3 - x 2⟫ = -⟪x 2 - x 3, x 2 - x 6⟫ := by
       rw [show x 3 - x 2 = -(x 2 - x 3) by abel, inner_neg_right, real_inner_comm]
     rw [c, ← hlam]; ring
-  nlinarith [mul_nonneg (sub_nonneg.2 hl) hd.le]
+  linarith only [e, mul_nonneg (sub_nonneg.2 hl) hd.le]
 
 /-! ### the theorem -/
 

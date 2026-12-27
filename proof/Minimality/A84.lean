@@ -43,7 +43,7 @@ theorem pure_cap {X Y k i j β γ u : ℝ} (hYk : 0 < Y + k)
   have h2 : (X + k) * (β * X - γ * k) = γ * (X * Y - k ^ 2) := by linear_combination X * hD
   have hΔ : 0 < X * Y - k ^ 2 := by
     by_contra h; push Not at h
-    nlinarith [mul_pos hu0 hYk, mul_nonneg hβ.le (neg_nonneg.2 h)]
+    linarith only [h1, mul_pos hu0 hYk, mul_nonneg hβ.le (neg_nonneg.2 h)]
   refine ⟨hΔ, ?_⟩
   rw [div_mul_eq_mul_div, eq_div_iff hΔ.ne']
   linear_combination (-i) * h1 + (-j) * h2
@@ -95,7 +95,7 @@ theorem W_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
     rw [hW, hsub, inner_sub_right, real_inner_smul_right, F.inner_sub, F.inner_sub]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · rw [hW, hrep, n0_frame]; linarith only [mul_pos hh (neg_pos.2 (F.neg 0 6 (by decide))), hh]
-  · rw [hW, hrep, n1_frame]; nlinarith [mul_pos hm (neg_pos.2 (F.neg 1 2 (by decide)))]
+  · rw [hW, hrep, n1_frame]; linarith only [mul_pos hm (neg_pos.2 (F.neg 1 2 (by decide)))]
   · have := hR.1
     rw [show ⟪F.N 2, A65.Wv x⟫ = -⟪F.N 2, footVec (x 2) (x 6) (x 3)⟫ by
       unfold A65.Wv; rw [inner_neg_right]]
@@ -108,12 +108,12 @@ theorem W_signs (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
       unfold A65.Wv; rw [inner_neg_right]]
     linarith
   · rw [hW, hrep, N_frame, F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)]
-    nlinarith [mul_pos p0 (neg_pos.2 (F.neg 5 0 (by decide)))]
+    linarith only [mul_pos p0 (neg_pos.2 (F.neg 5 0 (by decide)))]
   · rw [e3, F.zero 6 3 (by decide), F.zero 6 2 (by decide)]
-    nlinarith [mul_pos hl0 (neg_pos.2 (F.neg 6 6 (by decide)))]
+    linarith only [mul_pos hl0 (neg_pos.2 (F.neg 6 6 (by decide)))]
   · rw [e3, F.zero 7 3 (by decide), F.zero 7 2 (by decide), F.zero 7 6 (by decide)]; ring
   · rw [e3, F.zero 8 3 (by decide), F.zero 8 6 (by decide)]
-    nlinarith [mul_pos (sub_pos.2 hl1) (neg_pos.2 (F.neg 8 2 (by decide)))]
+    linarith only [mul_pos (sub_pos.2 hl1) (neg_pos.2 (F.neg 8 2 (by decide)))]
 
 private theorem Vc_inner (F : S0xFac 9 s0x_S24 x) (k : Fin 9) :
     ⟪F.N k, Vc x⟫ = oblX0 x 3 * ⟪F.N k, A65.Tv x⟫ + (-A65.tau x) * ⟪F.N k, A65.Wv x⟫ := by
@@ -226,7 +226,7 @@ theorem V_low (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t
   have eC : ⟪x 6 - x 1, Vc x⟫ = β * Gm x 1 2 + γ * Gm x 2 2 := by
     rw [hfr, inner_add_right, real_inner_smul_right, real_inner_smul_right, cm, c12, c22]
   have htie : ⟪x 6 - x 1, Vc x⟫ = ⟪x 2 - x 1, Vc x⟫ := by
-    rw [inner_sub_left, inner_sub_left]; linarith
+    rw [inner_sub_left, inner_sub_left]; linarith only [tV]
   have hVV := congrArg (fun w => ⟪w, Vc x⟫) hfr
   simp only [inner_add_left, real_inner_smul_left] at hVV
   have hVV2 : ⟪Vc x, Vc x⟫ = (β + γ) * ⟪x 2 - x 1, Vc x⟫ := by rw [hVV, htie]; ring
@@ -241,7 +241,7 @@ theorem V_low (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t
     rw [c22]; exact real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (show (6 : Fin 7) ≠ 1 by decide)))
   have hD : β * (Gm x 1 1 + -Gm x 1 2) = γ * (Gm x 2 2 + -Gm x 1 2) := by linarith only [eC, eB, htie]
   have P := pure_cap (X := Gm x 1 1) (Y := Gm x 2 2) (k := -Gm x 1 2) (i := -Gm x 0 1)
-    (j := -Gm x 0 2) (β := β) (γ := γ) (u := β * Gm x 1 1 + γ * Gm x 1 2) (by linarith)
+    (j := -Gm x 0 2) (β := β) (γ := γ) (u := β * Gm x 1 1 + γ * Gm x 1 2) (by linarith only [k0, hY])
     hβ hD (by ring) hu
   have P2 : β * (-Gm x 0 1) + γ * (-Gm x 0 2) = muCap x * (β * Gm x 1 1 + γ * Gm x 1 2) := P.2
   have eC' : ⟪x 6 - x 1, Vc x⟫ = β * Gm x 1 1 + γ * Gm x 1 2 := by rw [htie, eB]

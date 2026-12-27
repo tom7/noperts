@@ -58,6 +58,6 @@ theorem h3_gt_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F
   have hc := x6_pos' F 4 (by simp)
   have hr := x6_pos' F 3 (by simp)
   by_contra h; push Not at h
-  nlinarith [mul_nonneg hr.le (sub_nonneg.2 h4ge), mul_nonneg hc.le (sub_nonneg.2 h)]
+  linarith only [hid, mul_nonneg hr.le (sub_nonneg.2 h4ge), mul_nonneg hc.le (sub_nonneg.2 h)]
 
 end Minimality.BoxV012Proof

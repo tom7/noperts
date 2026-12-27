@@ -63,17 +63,16 @@ theorem quad_not_low {z0 z1 z2 z3 al be : ℝ} (hal : 0 < al) (hbe : 0 < be) (ha
     (hr : z2 - z0 = al * (z3 - z0) + be * (z1 - z0)) (hne : z1 ≠ z0)
     (h1 : z1 ≤ z0) (h2 : z1 ≤ z2) (h3 : z3 ≤ z0) (h4 : z3 ≤ z2) : False := by
   have hle : z2 ≤ z0 := by
-    nlinarith [mul_nonneg hal.le (sub_nonneg.2 h3), mul_nonneg hbe.le (sub_nonneg.2 h1)]
+    linarith only [hr, mul_nonneg hal.le (sub_nonneg.2 h3), mul_nonneg hbe.le (sub_nonneg.2 h1)]
   have hge : z0 ≤ z2 := by
     by_contra hlt
     push Not at hlt
-    nlinarith [mul_pos (sub_pos.2 hab) (sub_pos.2 hlt), mul_nonneg hal.le (sub_nonneg.2 h4),
-      mul_nonneg hbe.le (sub_nonneg.2 h2)]
+    linarith only [hr, mul_pos (sub_pos.2 hab) (sub_pos.2 hlt), mul_nonneg hal.le (sub_nonneg.2 h4), mul_nonneg hbe.le (sub_nonneg.2 h2)]
   have he : z2 = z0 := le_antisymm hle hge
   apply hne
   by_contra hlt
   have hlt' : z1 < z0 := lt_of_le_of_ne h1 hlt
-  nlinarith [mul_pos hbe (sub_pos.2 hlt'), mul_nonneg hal.le (sub_nonneg.2 h3)]
+  linarith only [hr, hge, mul_pos hbe (sub_pos.2 hlt'), mul_nonneg hal.le (sub_nonneg.2 h3)]
 
 /-- Planar quadrilateral: the depths are robustly unimodal as soon as `z1 ≠ z0`. -/
 private theorem robUni_quad {z : ZMod 4 → ℝ} {al be : ℝ} (hal : 0 < al) (hbe : 0 < be) (hab : 1 < al + be)

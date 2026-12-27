@@ -79,8 +79,7 @@ theorem apex_inner_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) {v : Fin 7} (hv : o
   have e : x 1 - x 0 = -(x 0 - x 1) := by abel
   rw [e, hrep, inner_neg_left, inner_add_right, inner_add_right, real_inner_smul_right,
     real_inner_smul_right, real_inner_smul_right]
-  nlinarith [mul_pos (sub_pos.2 hv) pos, mul_nonneg hb.le (neg_nonneg.2 o1),
-    mul_nonneg hc.le (neg_nonneg.2 o2)]
+  linarith only [mul_pos (sub_pos.2 hv) pos, mul_nonneg hb.le (neg_nonneg.2 o1), mul_nonneg hc.le (neg_nonneg.2 o2)]
 
 /-- **`z0 < zw`** (`w = x4` or `x5`) from `F > 0`, `z1 < zm < zw` (`m = x6` or `x2`) (no `D >= 0` needed). -/
 theorem z0_lt_of_rows {N : ℝ³} {w m : ℝ³} (hF : 0 < ⟪x 1 - x 0, N⟫) (hB : ⟪x 1, N⟫ < ⟪m, N⟫)

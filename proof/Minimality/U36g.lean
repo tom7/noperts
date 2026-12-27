@@ -34,7 +34,7 @@ private theorem gram2_pos (u v : ℝ³) (hu : 0 < ⟪u, u⟫) (hind : ∀ α β 
     ⟪u, v⟫ ^ 2 < ⟪u, u⟫ * ⟪v, v⟫ := by
   have hC := real_inner_mul_inner_self_le u v
   by_contra hn
-  have h0 : ⟪u, u⟫ * ⟪v, v⟫ - ⟪u, v⟫ ^ 2 = 0 := by nlinarith
+  have h0 : ⟪u, u⟫ * ⟪v, v⟫ - ⟪u, v⟫ ^ 2 = 0 := by linarith only [hC, hn]
   have hww : ⟪⟪u, u⟫ • v - ⟪u, v⟫ • u, ⟪u, u⟫ • v - ⟪u, v⟫ • u⟫ = 0 := by
     simp only [inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right]
     have e3 : ⟪v, u⟫ = ⟪u, v⟫ := real_inner_comm _ _
@@ -57,7 +57,7 @@ private theorem pdX (F : S0xFac 9 s0x_S24 x) :
 
 private theorem pd_core {o3 g X i : ℝ} (hX : 0 < X) (h0 : 0 ≤ -g + o3 * X + (o3 - 1) * i) (hpd : i ^ 2 < g * X)
     (hi : 0 ≤ i) : i < o3 * X := by
-  have h1 : 0 < (X + i) * (o3 * X - i) := by nlinarith [mul_nonneg hX.le h0]
+  have h1 : 0 < (X + i) * (o3 * X - i) := by linarith only [hpd, mul_nonneg hX.le h0]
   have := (pos_iff_pos_of_mul_pos h1).1 (by linarith)
   linarith
 

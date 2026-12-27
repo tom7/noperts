@@ -25,15 +25,15 @@ theorem alg_u1 {α δ ε g X Y iAB iAC iBC : ℝ} (hα : 0 < α) (hδ : 0 ≤ δ
     (hX : 0 < X) (hY : 0 < Y) (h1 : iAB ≤ 0) (h2 : iAC ≤ 0) (h3 : iBC ≤ 0) (cs : iBC * iBC ≤ X * Y)
     (hB : 0 < α * iAB - δ * X - ε * iBC) :
     0 < α * g - δ * iAB - ε * iAC ∧ α * iAC - δ * iBC - ε * Y < 0 := by
-  refine ⟨by nlinarith [mul_pos hα hg, mul_nonneg hδ (neg_nonneg.2 h1), mul_nonneg hε.le (neg_nonneg.2 h2)], ?_⟩
-  have hk : δ * X < ε * (-iBC) := by nlinarith [mul_nonpos_of_nonneg_of_nonpos hα.le h1]
+  refine ⟨by linarith only [mul_pos hα hg, mul_nonneg hδ (neg_nonneg.2 h1), mul_nonneg hε.le (neg_nonneg.2 h2)], ?_⟩
+  have hk : δ * X < ε * (-iBC) := by linarith only [hB, mul_nonpos_of_nonneg_of_nonpos hα.le h1]
   have hac : α * iAC ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hα.le h2
   rcases h3.lt_or_eq with h | h
   · have hkp : 0 < -iBC := by linarith
-    have : X * (δ * (-iBC)) < X * (ε * Y) := by nlinarith [mul_pos hkp hkp, mul_lt_mul_of_pos_right hk hkp]
+    have : X * (δ * (-iBC)) < X * (ε * Y) := by nlinarith only [hε, cs, mul_lt_mul_of_pos_right hk hkp]
     have := lt_of_mul_lt_mul_left this hX.le
-    nlinarith
-  · rw [h]; nlinarith [mul_pos hε hY]
+    linarith only [hac, this]
+  · rw [h]; linarith only [hac, mul_pos hε hY]
 
 private theorem frame_rep (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :
     x v - x 1 = oblX0 x v • (x 0 - x 1) + oblX2 x v • (x 2 - x 1) + oblX6 x v • (x 6 - x 1) := by
@@ -83,7 +83,7 @@ private theorem n4T (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : t < 1)
   have h50 : ⟪F.N 4, x 5 - x 0⟫ < 0 := by
     rw [← F.hN, F.zero 4 0 (by decide)]; linarith [F.neg 4 5 (by decide)]
   rw [e, inner_add_right, real_inner_smul_right, real_inner_smul_right, h40]
-  nlinarith
+  nlinarith only [ht, h50]
 
 private theorem n5T (F : S0xFac 9 s0x_S24 x) (hdp : oblX0 x 3 < oblX0 x 5) : ⟪F.N 5, x 5 - x 3⟫ < 0 := by
   rw [nT0]; have := (Edge35.n5_pos_iff F).2 hdp; linarith

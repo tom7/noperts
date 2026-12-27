@@ -39,6 +39,6 @@ theorem n7_tilt (F : S0xFac 9 s0x_S24 x) (h3 : 0 < omega3 x) : ⟪F.N 7, x 0 - x
     F.zero 7 2 (by decide), F.zero 7 6 (by decide)] at e3
   by_contra hn
   push Not at hn
-  nlinarith [mul_nonneg hp.le hn, mul_pos hqr hk]
+  linarith only [e3, mul_nonneg hp.le hn, mul_pos hqr hk]
 
 end Minimality.A581

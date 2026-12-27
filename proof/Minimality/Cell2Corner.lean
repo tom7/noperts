@@ -51,7 +51,7 @@ theorem c2_gram_pos (F : S0xFac 9 s0x_S24 x) : 0 < cG00 x * cG11 x - ch01 x ^ 2 
     have e3 : ⟪v, u⟫ = ⟪u, v⟫ := real_inner_comm _ _
     have e4 : ch01 x ^ 2 = ⟪u, v⟫ * ⟪u, v⟫ := by simp [ch01]; ring
     rw [e1, e2, e3]
-    nlinarith [e4]
+    nlinarith only [hG, hC, hn, e4]
   have hz : cG00 x • v - ⟪u, v⟫ • u = 0 := inner_self_eq_zero.1 hww
   apply hdet
   have hv' : v = (⟪u, v⟫ / cG00 x) • u := by

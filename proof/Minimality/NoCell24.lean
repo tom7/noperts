@@ -112,7 +112,8 @@ private theorem inCone3_smul {k0 k1 k2 k3 : ℝ} (h0 : 0 < k0) (h1 : 0 < k1) (h2
       (mul_nonneg_iff_of_pos_left h023).1 hA,
       (mul_nonneg_iff_of_pos_left h103).1 hB,
       (mul_nonneg_iff_of_pos_left h120).1 hC⟩
-  · exact Or.inr ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩
+  · exact Or.inr ⟨by nlinarith only [h123, hD], by nlinarith only [h023, hA], by nlinarith only [h103, hB],
+      by nlinarith only [h120, hC]⟩
 
 private theorem zeroInConv4_smul {k1 k2 k3 k4 : ℝ} (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3) (h4 : 0 < k4)
     {n1 n2 n3 n4 : V3}
@@ -128,7 +129,8 @@ private theorem zeroInConv4_smul {k1 k2 k3 k4 : ℝ} (h1 : 0 < k1) (h2 : 0 < k2)
       (mul_nonneg_iff_of_pos_left h124).1 hC, ?_⟩
     · rw [← mul_neg] at hB; exact (mul_nonneg_iff_of_pos_left h134).1 hB
     · rw [← mul_neg] at hD; exact (mul_nonneg_iff_of_pos_left h123).1 hD
-  · refine Or.inr ⟨by nlinarith, by nlinarith, by nlinarith, by nlinarith⟩
+  · refine Or.inr ⟨by nlinarith only [h234, hA], by nlinarith only [h134, hB], by nlinarith only [h124, hC],
+      by nlinarith only [h123, hD]⟩
 
 private theorem quadMotzkin_smul {k0 k1 k2 k3 k4 : ℝ}
     (h0 : 0 < k0) (h1 : 0 < k1) (h2 : 0 < k2) (h3 : 0 < k3) (h4 : 0 < k4) {N n1 n2 n3 n4 : V3}
@@ -178,7 +180,7 @@ private lemma exists_pos_ray_2 {a b c d : ℝ} (ha : 0 < a) (hb : 0 ≤ b) (hc :
       linarith
     · simp [hb0, hd]
   · have hbp : 0 < b := lt_of_le_of_ne hb (Ne.symm hb0)
-    refine ⟨(-c) * b + a * (-d), 2 * a * b, by nlinarith, by nlinarith, ?_, ?_⟩
+    refine ⟨(-c) * b + a * (-d), 2 * a * b, by nlinarith only [ha, hb, hc, hd], by nlinarith, ?_, ?_⟩
     · have : a * ((-c) * b + a * (-d)) + c * (2 * a * b) = a * (-(a * d - c * b)) := by ring
       rw [this]; exact mul_pos ha (neg_pos.mpr had)
     · have : b * ((-c) * b + a * (-d)) + d * (2 * a * b) = b * (a * d - c * b) := by ring
@@ -202,8 +204,8 @@ private lemma exists_pos_ray_3_pad {α1 α2 α3 β1 β2 β3 : ℝ}
   have mA : y3 * (-|α3|) ≤ y3 * α3 := mul_le_mul_of_nonneg_left eA hy3.le
   have mB : y3 * β3 ≤ y3 * |β3| := mul_le_mul_of_nonneg_left eB hy3.le
   refine ⟨y1, y2, y3, hy1, hy2, hy3, ?_, ?_⟩
-  · nlinarith [mul_nonneg hy3.le (abs_nonneg β3)]
-  · nlinarith [mul_nonneg hy3.le (abs_nonneg α3)]
+  · linarith only [hA, hy3, hm1, mA, mul_nonneg hy3.le (abs_nonneg β3)]
+  · linarith only [hB, hy3, hm2, mB, mul_nonneg hy3.le (abs_nonneg α3)]
 
 private lemma exists_pos_ray_3_diag {α1 α2 α3 β1 β2 β3 : ℝ} (ha : 0 < α1) (hb : β1 < 0) :
     ∃ y1 y2 y3 : ℝ, 0 < y1 ∧ 0 < y2 ∧ 0 < y3 ∧
@@ -220,8 +222,8 @@ private lemma exists_pos_ray_3_diag {α1 α2 α3 β1 β2 β3 : ℝ} (ha : 0 < α
   have b2 : ε * β2 ≤ ε * |β2| := mul_le_mul_of_nonneg_left (le_abs_self β2) hε.le
   have b3 : ε * β3 ≤ ε * |β3| := mul_le_mul_of_nonneg_left (le_abs_self β3) hε.le
   refine ⟨1, ε, ε, one_pos, hε, hε, ?_, ?_⟩
-  · nlinarith [mul_nonneg hε.le (abs_nonneg β2), mul_nonneg hε.le (abs_nonneg β3)]
-  · nlinarith [mul_nonneg hε.le (abs_nonneg α2), mul_nonneg hε.le (abs_nonneg α3)]
+  · linarith only [ha, hε, hm1, a2, a3, mul_nonneg hε.le (abs_nonneg β2), mul_nonneg hε.le (abs_nonneg β3)]
+  · linarith only [hb, hε, hm2, b2, b3, mul_nonneg hε.le (abs_nonneg α2), mul_nonneg hε.le (abs_nonneg α3)]
 
 private lemma exists_pos_ray_3 {α1 α2 α3 β1 β2 β3 : ℝ}
     (hα : 0 < α1 ∨ 0 < α2 ∨ 0 < α3) (hβ : β1 < 0 ∨ β2 < 0 ∨ β3 < 0)
@@ -1121,10 +1123,10 @@ private theorem pos_of_facts {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fact
   rw [hp, hq, hr] at f6 d4
   refine ⟨H.hs, H.ht, H.p52, H.p41, ?_, ?_, ?_, ?_, ?_⟩
   · have := H.p30; simp only [cfgY, Cfg.p]; linarith
-  · simp only [gG6, cfgY]; nlinarith [a6]
-  · simp only [gF4, cfgY]; nlinarith [c4]
-  · simp only [gH6, cfgY]; nlinarith [f6]
-  · simp only [gD4, cfgY]; nlinarith [d4]
+  · simp only [gG6, cfgY]; linarith only [a6]
+  · simp only [gF4, cfgY]; linarith only [c4]
+  · simp only [gH6, cfgY]; linarith only [f6]
+  · simp only [gD4, cfgY]; linarith only [d4]
 
 /-- satisfiability: a shape with `Pos` (and the inequalities `A..F, H, I`). -/
 example : Pos (⟨9/4, 1, 9/4, 7/4, 2, 3/2, 7/4, 3/2⟩ : Cfg) := by

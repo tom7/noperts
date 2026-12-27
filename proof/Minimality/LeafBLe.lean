@@ -24,7 +24,7 @@ theorem le_case {g X Y i j k a b c d e f p q r w s t : ℝ}
   have hC5 : 0 < e + f - (1 - d) := by linarith [D.hbe, D.he, D.hfbe]
   have hlp : 0 < l := by linarith [D.hg, D.hi]
   have hi1 : i < 1 := by linarith [D.hX]
-  have hΔ0 : 0 < (l - i) * (1 - i) - i ^ 2 := by nlinarith [D.hgX]
+  have hΔ0 : 0 < (l - i) * (1 - i) - i ^ 2 := by linarith only [D.hgX]
   obtain ⟨Δ, hΔ⟩ : ∃ Δ, Δ = (l - i) * (1 - i) - i ^ 2 := ⟨_, rfl⟩
   rw [← hΔ] at hΔ0
   obtain ⟨μ, hμ⟩ : ∃ μ, μ = (j + l * k) / Δ := ⟨_, rfl⟩
@@ -73,44 +73,44 @@ theorem le_case {g X Y i j k a b c d e f p q r w s t : ℝ}
     exact this
   obtain ⟨R, hR⟩ : ∃ R, R = (1 - d) ^ 2 * (l - i) + e ^ 2 * (1 - i) + f ^ 2 * Y
       + 2 * (1 - d) * e * i + 2 * (1 - d) * f * j - 2 * e * f * k := ⟨_, rfl⟩
-  have hPN : (s + t) * R ≤ e + l * (1 - d) + f * (j - k) := by rw [hR]; linarith [D.pn]
+  have hPN : (s + t) * R ≤ e + l * (1 - d) + f * (j - k) := by rw [hR]; linarith only [D.pn]
   have hTR : (1 + l) * b ≤ (l - (l + (j - k)) * y) * (b + c - (1 - a)) := by
     have h1 : (1 + l) * b * (e + f - (1 - d)) ≤
         (b + c - (1 - a)) * (l * (e + f - (1 - d)) - (l + (j - k)) * f) := by
-      linarith [D.tr]
+      linarith only [D.tr]
     have h2 : (1 + l) * b * (e + f - (1 - d)) ≤
         ((l - (l + (j - k)) * y) * (b + c - (1 - a))) * (e + f - (1 - d)) := by
       have : ((l - (l + (j - k)) * y) * (b + c - (1 - a))) * (e + f - (1 - d)) =
           (b + c - (1 - a)) * (l * (e + f - (1 - d)) - (l + (j - k)) * f) := by
         linear_combination (-(b + c - (1 - a)) * (l + (j - k))) * hy
-      linarith
+      linarith only [h1, this]
     exact le_of_mul_le_mul_right h2 hC5
   have hP := SingleJK.scaled_premises (l := l) (i := i) (j := j) (k := k) (Y := Y) (a := a)
     (b := b) (c := c) (d := d) (e := e) (f := f) (p := p) (q := q) (r := r) (s := s) (t := t)
     (w := w) (u := u) (y := y) (μ := μ) (Δ := Δ) (det := det) (E := E) (B := B) (v := v)
-    (R := R) (c0 := c0) hlp D.hi D.hj D.hk (by linarith [D.hji]) hΔ hΔ0 hμΔ hdet hdet0
-    (by linarith [D.hal]) D.hb D.hc (by linarith [D.hbe]) D.hp D.hcal D.hebe D.hfbe D.hq1
+    (R := R) (c0 := c0) hlp D.hi D.hj D.hk (by linarith only [D.hji]) hΔ hΔ0 hμΔ hdet hdet0
+    (by linarith only [D.hal]) D.hb D.hc (by linarith only [D.hbe]) D.hp D.hcal D.hebe D.hfbe D.hq1
     D.hr1 D.hs D.ht D.ht1 D.hst D.ep D.eq D.er hut D.hw0 D.hw hy
-    (by rw [hΔ]; linarith [D.cap4])
-    (by linarith [D.a20]) D.k8 (by linarith [D.t8]) D.f2 hTR hR hPN hE hB hv hc0f
+    (by rw [hΔ]; linarith only [D.cap4])
+    (by linarith only [D.a20]) D.k8 (by linarith only [D.t8]) D.f2 hTR hR hPN hE hB hv hc0f
   obtain ⟨hB0, hB1, hMp, -, hVp, -, -, -, -, hQ, hkμ, h21, h19⟩ := hP
   have hkl : k < l := by
     have hy0 : 0 < y := by
       by_contra hh; push Not at hh
       have := mul_nonpos_of_nonpos_of_nonneg hh hC5.le
-      linarith
+      linarith only [hf, hy, this]
     have hμ0 : 0 ≤ μ := le_trans D.hk hkμ
     have hcap4' : μ * c ≤ b - (1 - a) := by
       by_contra hh; push Not at hh
       have e : μ * c * Δ = c * (j + l * k) := by linear_combination c * hμΔ
       have := mul_lt_mul_of_pos_right hh hΔ0
-      have h4 : c * (j + l * k) ≤ (b - (1 - a)) * Δ := by rw [hΔ]; linarith [D.cap4]
-      linarith
-    have hC4 : 0 < b + c - (1 - a) := by linarith [mul_nonneg hμ0 D.hc.le, D.hc]
+      have h4 : c * (j + l * k) ≤ (b - (1 - a)) * Δ := by rw [hΔ]; linarith only [D.cap4]
+      linarith only [e, this, h4]
+    have hC4 : 0 < b + c - (1 - a) := by linarith only [hcap4', mul_nonneg hμ0 D.hc.le, D.hc]
     have hTb : b < l * (c - (1 - a)) := by
       have h1 : 0 < (l + (j - k)) * y * (b + c - (1 - a)) :=
         mul_pos (mul_pos hQ hy0) hC4
-      linarith [hTR, h1]
+      linarith only [hTR, h1]
     have : k * c < l * c := by
       linarith [mul_le_mul_of_nonneg_right hkμ D.hc.le, D.hal, mul_pos hlp D.hal]
     exact lt_of_mul_lt_mul_right this D.hc.le
@@ -123,8 +123,8 @@ theorem le_case {g X Y i j k a b c d e f p q r w s t : ℝ}
       - (E + l * B + (j - k)) ^ 2)
     (det := det) (V := (E + l * B + (j - k)) - (1 + l) * v)
     hlp D.hi D.hj hjk hB0 hB1 hkl rfl hM0 rfl rfl rfl hΔ hΔ0 hμΔ (by rw [hM0]; exact hMp)
-    rfl rfl rfl hdet hdet0 (by linarith [h21]) hc0 hf (by rw [hE]; ring) (by rw [hB]; ring)
-    (by linarith [D.cap5]) hVp
+    rfl rfl rfl hdet hdet0 (by linarith only [h21]) hc0 hf (by rw [hE]; ring) (by rw [hB]; ring)
+    (by linarith only [D.cap5]) hVp
     (by rw [hM0]; exact le_of_eq_of_le (by ring) (le_of_le_of_eq h19 (by ring)))
 
 end Minimality.LeafB.P11d

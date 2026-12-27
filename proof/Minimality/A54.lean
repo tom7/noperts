@@ -30,7 +30,7 @@ theorem cs_strict {A B N : ℝ³} (hNA : ⟪N, A⟫ = 0) (hNB : ⟪N, B⟫ ≠ 0
     intro h0
     have := congrArg (fun v => ⟪N, v⟫) h0
     simp only [inner_sub_right, real_inner_smul_right, hNA, inner_zero_right] at this
-    exact hNB (by nlinarith [mul_pos hA hA])
+    exact hNB (by nlinarith only [hA, this])
   have hp := real_inner_self_pos.2 hv
   have hBA : ⟪B, A⟫ = ⟪A, B⟫ := real_inner_comm _ _
   have e : ⟪⟪A, A⟫ • B - ⟪A, B⟫ • A, ⟪A, A⟫ • B - ⟪A, B⟫ • A⟫ =

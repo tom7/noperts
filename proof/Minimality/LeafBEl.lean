@@ -281,7 +281,7 @@ theorem gram_pos_el {l i j k Y e β f E B R Δ μ det : ℝ} (hf : 0 < f) (hE : 
         - (E + l * B + (j - k)) ^ 2 := by
     by_contra hh; push Not at hh
     have h1 := mul_nonpos_of_nonpos_of_nonneg hh hΔ0.le
-    linarith only [mul_pos (by linarith : (0:ℝ) < 1 + l) hdet0,
+    linarith only [mul_pos (by linarith only [hl] : (0:ℝ) < 1 + l) hdet0,
       mul_nonneg (sq_nonneg Δ) (sq_nonneg (E - B - μ)), hl, hg, h1, hdet0]
   refine ⟨hpos, ?_⟩
   subst hE hB hR
@@ -406,45 +406,45 @@ theorem scaled_premises {l i j k Y a b c d e f p q r s t w u y μ Δ det E B v R
     have e1 : (e + f - (1 - d)) * ((1 + w) * y * (1 - (j - k))) = (1 + w) * f * (1 - (j - k)) := by
       linear_combination ((1 + w) * (1 - (j - k))) * hy
     by_contra hh; push Not at hh
-    linarith [mul_neg_of_pos_of_neg hC5 (sub_neg.2 hh)]
+    linarith only [hA20, e1, mul_neg_of_pos_of_neg hC5 (sub_neg.2 hh)]
   have hts := t_n_Lu hp0 hu hp hr hq hpw hy h4
   obtain ⟨S, hSdef⟩ : ∃ S, S = (a * l - b - (c - 1)) + (1 - (j - k)) * y * (b + c - (1 - a)) :=
     ⟨_, rfl⟩
   have h10 : s * S ≤ t * ((e + l * (1 - d) + f * (j - k)) - (1 + l) * u) := by
-    rw [hSdef]; linarith [hts]
+    rw [hSdef]; linarith only [hts]
   obtain ⟨hS0, hnLu⟩ := n_gt_Lu hs ht hA0 hJ hy0 hC4 hSdef h10
   obtain ⟨hG0, hcs⟩ := gram_pos_el hf0 hE hB hΔ hΔ0 hμ hdet hdet0 hl hR
-  obtain ⟨hRn, hnL⟩ := R_n_L hst hPN hcs (by linarith)
-  have hn0 : 0 < e + l * (1 - d) + f * (j - k) := by have := mul_pos hl hu0; linarith
+  obtain ⟨hRn, hnL⟩ := R_n_L hst hPN hcs (by linarith only [hl, ht, ht1])
+  have hn0 : 0 < e + l * (1 - d) + f * (j - k) := by have := mul_pos hl hu0; linarith only [hd1, hfd, hfu, hnLu, this]
   have hnf : 0 < (e + l * (1 - d) + f * (j - k)) - (l + (j - k)) * f := by
-    have h1 := mul_le_mul_of_nonneg_left hfu (by linarith : (0:ℝ) ≤ 1 + l)
+    have h1 := mul_le_mul_of_nonneg_left hfu (by linarith only [hl, ht, ht1] : (0:ℝ) ≤ 1 + l)
     have h2 := mul_pos hJ hf0
-    linarith
+    linarith only [hnLu, h1, h2]
   have hnu : 0 < (e + l * (1 - d) + f * (j - k)) - (l + (j - k)) * u := by
     have := mul_pos hJ hu0
-    linarith
+    linarith only [hnLu, this]
   have hnum : 0 < (e + l * (1 - d) + f * (j - k)) + (1 - (j - k)) * f - (1 + l) * u := by
     have := mul_pos hJ hf0
-    linarith
+    linarith only [hnLu, this]
   have hX : 0 ≤ (u - f) * ((a * l - b) + l * (c - 1)) - (e + l * (1 - d) - l * f) * (c - 1) := by
     by_contra hh; push Not at hh
     have := mul_neg_of_pos_of_neg ht hh
-    linarith
+    linarith only [hT8p, t8b, this]
   have h9 : ((e + l * (1 - d) + f * (j - k)) - (l + (j - k)) * f) * (c - 1)
-      ≤ (u - f) * ((a * l - b) + l * (c - 1)) := by linarith [hX]
+      ≤ (u - f) * ((a * l - b) + l * (c - 1)) := by linarith only [hX]
   have hLQJ : (1 + l) = (l + (j - k)) + (1 - (j - k)) := by ring
   have hAd : a * l - b - (c - 1) = ((a * l - b) + l * (c - 1)) - (1 + l) * (c - 1) := by ring
-  have hT' : (l + (j - k)) * y * (b + c - (1 - a)) ≤ (a * l - b) + l * (c - 1) := by linarith
-  have h12 := S12 (n := e + l * (1 - d) + f * (j - k)) (by linarith) hJ.le hLQJ hAd hSdef hnf hnum
+  have hT' : (l + (j - k)) * y * (b + c - (1 - a)) ≤ (a * l - b) + l * (c - 1) := by linarith only [hTR]
+  have h12 := S12 (n := e + l * (1 - d) + f * (j - k)) (by linarith only [hl, ht, ht1]) hJ.le hLQJ hAd hSdef hnf hnum
     h9 hT' (by positivity)
   have h13 := S13 (Q := l + (j - k)) (J := 1 - (j - k)) hLQJ rfl hAd hSdef hT'
   have hcμ : c * (1 + μ) ≤ b + c - (1 - a) := by linarith only [hcap4']
   have hy1 := theta_pos (L := 1 + l) (by linarith only [hl, ht, ht1]) hs ht ht1 hn0 hnL hu h10 h13 hcμ hμ0 hC4 hy0
   have h13' : (1 + l) * ((1 + μ) - (1 - y * (1 + μ)) * (b + c - (1 - a))) ≤ (1 + μ) * S := by
-    linarith only [mul_le_mul_of_nonneg_left h13 (by linarith : (0:ℝ) ≤ 1 + μ),
-      mul_le_mul_of_nonneg_left hcμ (by linarith : (0:ℝ) ≤ 1 + l), hk, ht, ht1, hkμ, h13, hcμ,
+    linarith only [mul_le_mul_of_nonneg_left h13 (by linarith only [hk, ht, ht1, hkμ] : (0:ℝ) ≤ 1 + μ),
+      mul_le_mul_of_nonneg_left hcμ (by linarith only [hl, ht, ht1] : (0:ℝ) ≤ 1 + l), hk, ht, ht1, hkμ, h13, hcμ,
       hl]
-  have hte : t * e < 1 := by linarith [mul_pos hs hb]
+  have hte : t * e < 1 := by linarith only [hq1, hq, mul_pos hs hb]
   obtain ⟨b1, h16⟩ := elim16 (L := 1 + l) (by linarith only [hl, ht, ht1, hy1]) hs ht hu hte hy0 hy hC5 hμ0 (by linarith only [hl, ht, ht1, hy1]) rfl
     hnf hnu hf0 h10 h12 h13'
   have h16s := scale16 hf0 hE hB hv h16
@@ -465,7 +465,7 @@ theorem scaled_premises {l i j k Y a b c d e f p q r s t w u y μ Δ det E B v R
     exact pos_of_mul_pos_right this hf0.le
   have hDp : 1 - (j - k) < E - l * (1 - B) := by
     have : 0 < f * ((E - l * (1 - B)) - (1 - (j - k))) := by
-      rw [hD]; linarith only [mul_le_mul_of_nonneg_left hfu (by linarith : (0:ℝ) ≤ 1 + l), hl, ht, ht1, hnLu, hfu]
+      rw [hD]; linarith only [mul_le_mul_of_nonneg_left hfu (by linarith only [hl, ht, ht1] : (0:ℝ) ≤ 1 + l), hl, ht, ht1, hnLu, hfu]
     have := pos_of_mul_pos_right this hf0.le
     linarith only [this]
   have hzQ : 0 < (E + l * B + (j - k)) - (l + (j - k)) * v := by

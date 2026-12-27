@@ -25,19 +25,19 @@ private theorem footb_103e {p K m h f d e i j y : ℝ} (hp : 0 < p) (hK : 0 < K)
   have hn : 0 < p + K := by linarith
   have h1 : (p + K) * f ≤ h * ((d + e - 1) + f) := by
     have : p + K = p + m + h := by linarith
-    rw [this]; nlinarith
+    rw [this]; linarith only [h5b]
   have hN : h * (1 + y + 2 * j) = K * (1 + j) - p * (i - j) := by
     subst hmh; linear_combination (-1) * ort
   have h2 : K * (1 + j) - p * (i - j) < (p + K) * (1 + j) := by
-    nlinarith [mul_nonneg hp.le hi]
+    linarith only [hp, mul_nonneg hp.le hi]
   have hMf : 0 < (d + e - 1) + f := by linarith
   have hy2 : 0 < 1 + y + 2 * j := by linarith
   have h3 : (p + K) * f * (1 + y + 2 * j) < (p + K) * (((d + e - 1) + f) * (1 + j)) := by
-    nlinarith [mul_le_mul_of_nonneg_right h1 hy2.le, mul_lt_mul_of_pos_left h2 hMf]
+    nlinarith only [hmh, hj, hy, hf, hM, ort, h5b, h1, hN, mul_le_mul_of_nonneg_right h1 hy2.le, mul_lt_mul_of_pos_left h2 hMf]
   have h4 : (p + K) * (f * (1 + y + 2 * j)) < (p + K) * (((d + e - 1) + f) * (1 + j)) := by
-    nlinarith [h3]
+    linarith only [h3]
   have := lt_of_mul_lt_mul_left h4 hn.le
-  nlinarith [this]
+  linarith only [this]
 
 set_option maxHeartbeats 1000000 in
 /-- `r μ' < n - 1`. -/
@@ -55,7 +55,7 @@ theorem shape_103e {p q r a b c d e f s t m h μ ν : ℝ} (hp : 0 < p) (hr1 : r
     by_contra hc'
     push Not at hc'
     have : (m - (p + h) * μ) * c ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hc' hc.le
-    nlinarith [mul_pos hn (sub_pos.2 ha)]
+    linarith only [k1, this, mul_pos hn (sub_pos.2 ha)]
   have k2 : (p + m + h) * (1 - d) ≤ (h - (p + m) * ν) * e := by
     linarith [mul_le_mul_of_nonneg_left cap2 (by linarith : 0 ≤ p + m)]
   have T1 := mul_le_mul_of_nonneg_left k1 hs.le
@@ -74,7 +74,7 @@ theorem shape_103e {p q r a b c d e f s t m h μ ν : ℝ} (hp : 0 < p) (hr1 : r
     have : 0 ≤ t * e := (mul_pos ht he).le
     simpa using mul_nonneg (mul_nonneg (by linarith : 0 ≤ p + m) hν) this
   have fin : (p + h) * μ * r < p * (p + m + h - 1) := by
-    have hq' : q = 1 + (m + h) - r := by linarith
+    have hq' : q = 1 + (m + h) - r := by linarith only [hmh]
     have t5' : 0 ≤ (p + m) * ν * (q - s * b) := by rw [← hte]; simpa using t5
     have id : p * (p + m + h - 1) - (p + h) * μ * r =
         ((m - (p + h) * μ) * (r - t * f) + (h - (p + m) * ν) * (q - s * b) - (p + m + h) * (1 - p)) +
@@ -85,7 +85,7 @@ theorem shape_103e {p q r a b c d e f s t m h μ ν : ℝ} (hp : 0 < p) (hr1 : r
     have := mul_nonneg hh.le (mul_nonneg hμ hr0.le)
     linarith
   have := lt_of_mul_lt_mul_left fin2 hp.le
-  nlinarith [this]
+  linarith only [hmh, this]
 
 /-- Monotonicity of `φ` against the A20 bound. -/
 private theorem mono_103e {g i j p K δ μ : ℝ} (hW : 0 < g - i ^ 2) (hi : 0 ≤ i) (hj : 0 < j) (hp : 0 < p)
@@ -93,9 +93,9 @@ private theorem mono_103e {g i j p K δ μ : ℝ} (hW : 0 < g - i ^ 2) (hi : 0 �
     (hA : p * (g + i) ≤ (1 + i) * (K - δ)) :
     0 < K - p * i ∧ j * (p + K) ≤ μ * (K - p * i) := by
   have hK : 0 < K - p * i := by
-    have h1 : p * (g + i) ≤ (1 + i) * K := by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ]
+    have h1 : p * (g + i) ≤ (1 + i) * K := by linarith only [hA, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ]
     have h2 : p * (g - i ^ 2) > 0 := mul_pos hp hW
-    have h5 : 0 < (1 + i) * (K - p * i) := by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ]
+    have h5 : 0 < (1 + i) * (K - p * i) := by linarith only [h1, h2]
     exact pos_of_mul_pos_right h5 (by linarith)
   refine ⟨hK, ?_⟩
   have key : (g - i ^ 2) * (j * (p + K)) ≤ (g - i ^ 2) * (μ * (K - p * i)) := by
@@ -103,15 +103,16 @@ private theorem mono_103e {g i j p K δ μ : ℝ} (hW : 0 < g - i ^ 2) (hi : 0 �
       linear_combination (K - p * i) * hμ
     rw [this]
     have h3 : 0 ≤ (1 + i) * ((1 + i) * K - p * (g + i)) := by
-      have := mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) (by nlinarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ] : 0 ≤ (1 + i) * K - p * (g + i))
+      have := mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i)
+        (by linarith only [hA, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ] : 0 ≤ (1 + i) * K - p * (g + i))
       exact this
     have h4 : (1 + g + 2 * i) * (K - p * i) - (g - i ^ 2) * (p + K) =
         (1 + i) * ((1 + i) * K - p * (g + i)) := by ring
     have h5 := mul_nonneg hj.le h3
     have h6 : j * ((1 + g + 2 * i) * (K - p * i)) ≥ j * ((g - i ^ 2) * (p + K)) := by
       have : (1 + g + 2 * i) * (K - p * i) - (g - i ^ 2) * (p + K) ≥ 0 := by rw [h4]; exact h3
-      nlinarith [mul_nonneg hj.le this]
-    nlinarith [h6]
+      linarith only [h5]
+    linarith only [h5]
   exact le_of_mul_le_mul_left key hW
 
 /-- guard failure in normalised coordinates, `k = j` -/
@@ -141,16 +142,14 @@ private theorem Zgt_103e {g i j y p q r d e f δ K : ℝ} (hi : 0 ≤ i) (hj : 0
     exact pos_of_mul_pos_left this hd2.le
   have hfd : d * i ≤ f := by
     have h1 : d * i * (y - j ^ 2) ≤ f * (y - j ^ 2) := by
-      nlinarith [mul_nonneg hd0.le (mul_nonneg hi (by nlinarith : 0 ≤ j + j ^ 2)),
-        mul_nonneg hd0.le (mul_pos hj hj).le, mul_nonneg (by linarith : 0 ≤ 1 - e) hY2.le,
-        mul_nonneg hd0.le hj.le, mul_nonneg (mul_nonneg hd0.le hj.le) hj.le]
+      linarith only [hB5, mul_nonneg hd0.le (mul_nonneg hi (by nlinarith only [hj] : 0 ≤ j + j ^ 2)),
+        mul_nonneg hd0.le (mul_pos hj hj).le, mul_nonneg (by linarith : 0 ≤ 1 - e) hY2.le, mul_nonneg hd0.le hj.le]
     exact le_of_mul_le_mul_right h1 hY2
   have hδi : (p + (q + r - 1)) * i ≤ δ * (1 + i) := by
     have h1 : (p + (q + r - 1)) * f ≤ δ * (d + f) := by
-      rw [← hδ]; nlinarith [mul_nonneg hδ0.le (by linarith : 0 ≤ 1 - e)]
+      rw [← hδ]; linarith only [mul_nonneg hδ0.le (by linarith : 0 ≤ 1 - e)]
     have h2 : (p + (q + r - 1)) * i * (d + f) ≤ δ * (1 + i) * (d + f) := by
-      nlinarith [mul_le_mul_of_nonneg_left hfd (by linarith : 0 ≤ p + (q + r - 1)),
-        mul_nonneg hi (by linarith : 0 ≤ p + (q + r - 1)), mul_nonneg hi hδ0.le,
+      linarith only [mul_le_mul_of_nonneg_left hfd (by linarith only [hp1, hq1, hr1, hn] : 0 ≤ p + (q + r - 1)),
         mul_le_mul_of_nonneg_left h1 (by linarith : 0 ≤ 1 + i)]
     exact le_of_mul_le_mul_right h2 (by linarith)
   have key7 : (1 - r) * ((r * y - p * g + (1 - q) * (j - i) + (r - p) * j) - q) =
@@ -161,9 +160,9 @@ private theorem Zgt_103e {g i j y p q r d e f δ K : ℝ} (hi : 0 ≤ i) (hj : 0
   have s1 : (1 - p + (1 - r)) * ((p + (q + r - 1)) * i) ≤ (1 - p + (1 - r)) * (δ * (1 + i)) :=
     mul_le_mul_of_nonneg_left hδi (by linarith)
   have s2 : (1 - p + (1 - r)) * i ≤ (1 - p + (1 - r)) * ((p + (q + r - 1)) * i) := by
-    nlinarith [mul_nonneg (mul_nonneg (by linarith : 0 ≤ 1 - p + (1 - r)) hi) (by linarith : 0 ≤ p + (q + r - 1) - 1)]
+    linarith only [mul_nonneg (mul_nonneg (by linarith only [hp1, hr1] : 0 ≤ 1 - p + (1 - r)) hi) (by linarith only [hn] : 0 ≤ p + (q + r - 1) - 1)]
   have s3 : 0 ≤ i * ((1 - p) + (1 - r) * (1 - p) + (1 - r) ^ 2) :=
-    mul_nonneg hi (by nlinarith)
+    mul_nonneg hi (by nlinarith only [hp0, hp1, hr1])
   have s4 : 0 ≤ (1 - p + (1 - r)) * ((1 + i) * ((q + r - 1) - δ) - p * (g + i)) :=
     mul_nonneg (by linarith) (by linarith)
   have hpos : 0 < (1 - r) * ((r * y - p * g + (1 - q) * (j - i) + (r - p) * j) - q) := by
@@ -192,7 +191,7 @@ private theorem egt_103e {g i j y p q r d e f u0 v0 : ℝ} (hg : 0 < g) (hy : 0 
       (f - e * v0) * (r * y - p * g + (1 - q) * (j - i) + (r - p) * j) -
       e * (1 - q) * (1 - u0 * i - v0 * j) := by
     unfold p5E; rw [hu0', hv0']; field_simp; ring
-  have hX : 1 - u0 * i - v0 * j ≤ 1 := by nlinarith [mul_nonneg hu00 hi, mul_nonneg hv00 hj.le]
+  have hX : 1 - u0 * i - v0 * j ≤ 1 := by linarith only [mul_nonneg hu00 hi, mul_nonneg hv00 hj.le]
   have hl : 0 ≤ 1 - q := by linarith
   have hDF : 0 ≤ (d - e * u0) + (f - e * v0) - 1 := by linarith
   have hFZ : (f - e * v0) * (r * y - p * g + (1 - q) * (j - i) + (r - p) * j) ≤ e * (1 - q) := by
@@ -202,7 +201,8 @@ private theorem egt_103e {g i j y p q r d e f u0 v0 : ℝ} (hg : 0 < g) (hy : 0 
     have hZ0 : 0 < r * y - p * g + (1 - q) * (j - i) + (r - p) * j := by linarith
     by_contra hc
     push Not at hc
-    linarith [mul_lt_mul_of_pos_right hc hZ0, mul_nonneg hl (by linarith : 0 ≤ (r * y - p * g + (1 - q) * (j - i) + (r - p) * j) - q),
+    linarith [mul_lt_mul_of_pos_right hc hZ0, mul_nonneg hl
+      (by linarith only [hZ] : 0 ≤ (r * y - p * g + (1 - q) * (j - i) + (r - p) * j) - q),
       mul_nonneg hl (sub_nonneg.2 hqe)]
   have hdd : e * (1 + u0) ≤ d := by linarith
   have hN0 : 0 ≤ (y + j) * i + (1 + j) * j := by positivity
@@ -212,7 +212,7 @@ private theorem egt_103e {g i j y p q r d e f u0 v0 : ℝ} (hg : 0 < g) (hy : 0 
       linear_combination ((y + j) * i + (1 + j) * j) * hu0 - (y - j ^ 2) * hv0
     have e2 : 0 < (g + i) * (y * ((y + j) * i + (1 + j) * j) - j * (y - j ^ 2)) := by
       apply mul_pos (by linarith)
-      nlinarith [mul_pos hy hj, mul_nonneg (mul_nonneg hy.le hi) (by linarith : 0 ≤ y + j), mul_pos (mul_pos hy hj) hj,
+      nlinarith [mul_pos hy hj, mul_nonneg (mul_nonneg hy.le hi) (by linarith only [hy, hj] : 0 ≤ y + j), mul_pos (mul_pos hy hj) hj,
         mul_pos (mul_pos hj hj) hj]
     rw [← e1] at e2
     exact pos_of_mul_pos_right e2 hΔ.le
@@ -228,7 +228,7 @@ private theorem h14_103e {i j y d e f NB : ℝ} (hj : 0 < j) (hy : 0 < y) (hM : 
   have h1 := mul_le_mul_of_nonneg_left h13 hM.le
   have h2 := mul_pos (mul_pos hj (by linarith : 0 < (d + e - 1) + f)) hX
   have h3 : (y + j) * ((d + e - 1) * (1 + i - NB) - f * ((d + e - 1) - j * f)) ≤ 0 := by
-    nlinarith [h1, h2]
+    linarith only [h1, h2]
   by_contra h
   push Not at h
   have := mul_pos (by linarith : 0 < y + j) (sub_pos.2 h)
@@ -245,8 +245,8 @@ private theorem nb15_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hj : 0 < j) (hf :
   have h2 : e * (1 + i - NB) - (f * e - j * f ^ 2) ≤ 0 := by
     by_contra h; push Not at h; have := mul_pos hM h; linarith
   have h3 : f * e - f ^ 2 * j ≤ NB * f := by
-    rw [hNB]; nlinarith [mul_nonneg hf.le (mul_nonneg hi (sub_nonneg.2 hd1))]
-  nlinarith [h2, h3]
+    rw [hNB]; linarith only [mul_nonneg hf.le (mul_nonneg hi (sub_nonneg.2 hd1))]
+  linarith only [h2, h3]
 
 /-- The case `d > 1`, `f < 1`. -/
 private theorem nb16_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hf : 0 < f) (he : 0 < e)
@@ -255,11 +255,11 @@ private theorem nb16_103e {i j d e f NB : ℝ} (hi : 0 ≤ i) (hf : 0 < f) (he :
     (1 + i) * e ≤ NB * (d + e + f - 1) := by
   obtain ⟨x, hx⟩ : ∃ x, x * (d + e - 1) = j * f := ⟨j * f / (d + e - 1), div_mul_cancel₀ _ hM.ne'⟩
   have hu : 1 + i - NB ≤ f * (1 - x) := by
-    have : (d + e - 1) * (1 + i - NB) ≤ (d + e - 1) * (f * (1 - x)) := by nlinarith [hx]
+    have : (d + e - 1) * (1 + i - NB) ≤ (d + e - 1) * (f * (1 - x)) := by nlinarith only [hf, h14, hx]
     exact le_of_mul_le_mul_left this hM
   have hNB2 : NB = e * (1 - x) - (d - 1) * (i + x) := by rw [hNB]; linear_combination hx
-  have h1 : 0 ≤ NB - f * (i + x) := by nlinarith [mul_nonneg hf.le (sub_nonneg.2 hf1.le), mul_nonneg hi hf.le]
-  nlinarith [mul_nonneg (sub_nonneg.2 hd1.le) h1, mul_nonneg he.le (sub_nonneg.2 hu)]
+  have h1 : 0 ≤ NB - f * (i + x) := by nlinarith only [hi, hf1, hu]
+  nlinarith only [hf, hNB, hx, mul_nonneg (sub_nonneg.2 hd1.le) h1, mul_nonneg he.le (sub_nonneg.2 hu)]
 
 /-- The `d <= 1` half: `(1 + i)(K - δ) < q (1 - U) N_B`. -/
 theorem dle1_103f {i p q r d e f U V δ NB : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (hq1 : q ≤ 1) (hr1 : r < 1)
@@ -279,7 +279,7 @@ theorem dle1_103f {i p q r d e f U V δ NB : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (h
   have hβ1 : β < 1 := by
     rw [hβdef, div_lt_one he0]; linarith
   have hFq : q * F < 1 := by
-    have : q * f < e := by nlinarith
+    have : q * f < e := by nlinarith only [hq0, hqe, hf1]
     rw [hFdef, ← mul_div_assoc, div_lt_one he0]; exact this
   set U' := β - F * V with hU'
   have hUU : U = U' := by
@@ -295,7 +295,7 @@ theorem dle1_103f {i p q r d e f U V δ NB : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (h
         linear_combination (-(p + (q + r - 1))) * hfF
       linear_combination e1 - e2 + hδ
     have := (mul_eq_zero.1 this).resolve_right he0.ne'
-    linarith
+    linarith only [this]
   have hinc' : p + q * U' + r * V = 1 := by rw [← hUU]; linarith
   have h5 := A103c.ineq5_103 hp0 hq0 hq1 hr1 hV hF0 hF hβ1 hFq hU' hinc' hδ' hn hδq
   rw [← hUU] at h5
@@ -308,7 +308,7 @@ theorem dle1_103f {i p q r d e f U V δ NB : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (h
     mul_lt_mul_of_pos_left h5e (by linarith)
   have s2 : (q * (1 - U)) * ((1 + i) * e) ≤ (q * (1 - U)) * (NB * (e + f)) :=
     mul_le_mul_of_nonneg_left hNB hW0
-  have s3 : (e + f) * ((1 + i) * (q + r - 1 - δ)) < (e + f) * (q * (1 - U) * NB) := by nlinarith [s1, s2]
+  have s3 : (e + f) * ((1 + i) * (q + r - 1 - δ)) < (e + f) * (q * (1 - U) * NB) := by linarith only [s1, s2]
   exact lt_of_mul_lt_mul_left s3 (by linarith)
 
 /-- The `d > 1` half. -/
@@ -321,7 +321,7 @@ theorem dgt1_103f {i p q r d e f U V δ NB : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (h
   have hM : 0 < d + e - 1 := by linarith
   have hD : 0 < d + e + f - 1 := by linarith
   have h1 : (d + e + f - 1) * (q + r - 1 - δ) < q * ((d + e - 1) + f * V) := by
-    nlinarith [hδ, mul_pos (sub_pos.2 hr1) hM, mul_pos hp0 hf0, mul_pos (mul_pos hq0 hf0) hV]
+    linarith only [hδ, mul_pos (sub_pos.2 hr1) hM, mul_pos hp0 hf0, mul_pos (mul_pos hq0 hf0) hV]
   have he1 : e * (1 - U) = (d + e - 1) + f * V := by linear_combination (-1) * inc5
   have hQ0 : 0 ≤ q * ((d + e - 1) + f * V) := by positivity
   have s1 : ((1 + i) * e) * ((d + e + f - 1) * (q + r - 1 - δ)) < ((1 + i) * e) * (q * ((d + e - 1) + f * V)) :=
@@ -331,7 +331,7 @@ theorem dgt1_103f {i p q r d e f U V δ NB : ℝ} (hp0 : 0 < p) (hq0 : 0 < q) (h
   have hid : (e * (d + e + f - 1)) * (q * (1 - U) * NB) = (q * ((d + e - 1) + f * V)) * (NB * (d + e + f - 1)) := by
     rw [← he1]; ring
   have s3 : (e * (d + e + f - 1)) * ((1 + i) * (q + r - 1 - δ)) < (e * (d + e + f - 1)) * (q * (1 - U) * NB) := by
-    rw [hid]; nlinarith [s1, s2]
+    rw [hid]; linarith only [s1, s2]
   exact lt_of_mul_lt_mul_left s3 (by positivity)
 
 set_option maxHeartbeats 1000000 in
@@ -354,7 +354,7 @@ theorem qe_103f {g i j y p q r d e f s t a b c m h δ μ u0 v0 : ℝ}
     (hA0 : 0 < p * g + (1 - q) * i - r * j) :
     q < e ∧ 1 < p + (q + r - 1) ∧ f * (y + j) < (1 + j) * (d + e - 1) ∧ 1 - d ≤ f := by
   have hg0 : 0 < g := by have := sq_nonneg i; linarith
-  have hy0 : 0 < y := by have := sq_nonneg j; linarith
+  have hy0 : 0 < y := by have := sq_nonneg j; linarith only [hY2, this]
   have hgi : 0 < g + i := by linarith
   have hμ0 : 0 ≤ μ := by
     by_contra hneg; push Not at hneg
@@ -430,11 +430,11 @@ theorem fin_103f {g i j y p q r d e f U V δ : ℝ}
       have hNB0 : 0 ≤ NB := by
         have : 0 ≤ NB * (d + e + f - 1) := le_trans (by positivity) hnb
         by_contra hneg; push Not at hneg
-        nlinarith [mul_neg_of_neg_of_pos hneg hd2]
+        linarith only [this, mul_neg_of_neg_of_pos hneg hd2]
       exact dgt1_103f hp0 hq0 hr1 hV hf0 he0 hd1 hi inc5 hδ hnb
   have hkey2 : p * (g + i) < q * (1 - U) * NB := lt_of_le_of_lt hA hkey
   have hNAB : NB ≤ NA := by rw [hNA, hNB]; linarith
-  have hpv : p + r * V = 1 - q * U := by linarith
+  have hpv : p + r * V = 1 - q * U := by linarith only [inc3]
   have h1 : (1 - q * U) * NB ≤ (1 - q * U) * NA :=
     mul_le_mul_of_nonneg_left hNAB (by rw [← hpv]; positivity)
   have h2 : p * NA + r * V * NA = (1 - q * U) * NA := by rw [← hpv]; ring
@@ -550,7 +550,7 @@ theorem foot_kj (c : Ctx F s t) :
     rw [e6] at hWE
     have : ⟪V3_103 x (oblX0 x 3) (WallEdges.mm x) (WallEdges.hh x), V3_103 x 0 (-1) 1⟫ = 0 := hWE
     rw [ipV_103, hp3] at this
-    linarith
+    linarith only [this]
   · unfold WallEdges.mm WallEdges.hh; rw [← y3.2.1, ← y3.2.2]; ring
   · have z40 := F.zero 4 0 (by decide)
     have z44 := F.zero 4 4 (by decide)
@@ -659,7 +659,7 @@ theorem a_lt_one_103f (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) :
         -Yf x 5 2 * F.f 2 (x 4) := by
       linear_combination (Yf x 5 2) * E4 - (Yf x 4 2) * E5
     have : 0 < (-F.f 2 (x 1)) * (Yf x 4 2 * (Yf x 5 0 + Yf x 5 1 - 1) + Yf x 5 2 * (1 - Yf x 4 0 - Yf x 4 1)) := by
-      rw [key]; nlinarith [mul_pos hf (neg_pos.2 n24)]
+      rw [key]; linarith only [mul_pos hf (neg_pos.2 n24)]
     exact pos_of_mul_pos_right this hA.le
   have hΔ : 0 < Yf x 4 2 * Yf x 5 1 - Yf x 4 1 * Yf x 5 2 := by
     have hh : (1 - Uq103 F) * (Yf x 4 2 * Yf x 5 1 - Yf x 4 1 * Yf x 5 2) =
@@ -674,10 +674,10 @@ theorem a_lt_one_103f (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) :
   by_contra hneg; push Not at hneg
   have he := yf51_pos F
   have hd1 : 1 < Yf x 5 0 := by
-    nlinarith [mul_nonneg (sub_nonneg.2 hneg) he.le, mul_pos hb he]
+    nlinarith only [hb, hVΔ, hpos, mul_nonneg (sub_nonneg.2 hneg) he.le]
   have hp := A95.hp3 F
   have hsum : 1 - Yf x 3 0 = s * (1 - Yf x 4 0) + t * (1 - Yf x 5 0) := e1
-  nlinarith [mul_nonneg hs.le (sub_nonneg.2 hneg), mul_pos ht (sub_pos.2 hd1)]
+  linarith only [hp1, e1, mul_nonneg hs.le (sub_nonneg.2 hneg), mul_pos ht (sub_pos.2 hd1)]
 
 theorem det02_103f (F : S0xFac 9 s0x_S24 x) : 0 < Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2 := by
   have g00 : Gm x 0 0 = ⟪x 0 - x 1, x 0 - x 1⟫ := by simp [Gm, Minimality.CoverOB1.frameGram]
@@ -700,7 +700,7 @@ theorem ij_zero_closed (c : Ctx F s t) (hi : Gm x 0 1 = 0) (hj : Gm x 0 2 = 0) (
   have hk' : Gm x 1 2 < Gm x 0 2 := by rw [hj]; exact lt_of_le_of_ne g12 (by rw [hj] at *; exact hk)
   have h := ineq5 c hk'
   rw [hi, hj] at h
-  nlinarith [mul_pos (mul_pos (A95.hp3 F) g00) (neg_pos.2 (by rw [hj] at hk'; exact hk' : Gm x 1 2 < 0))]
+  linarith only [h, mul_pos (mul_pos (A95.hp3 F) g00) (neg_pos.2 (by rw [hj] at hk'; exact hk' : Gm x 1 2 < 0))]
 
 theorem lexany_kj_103f (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hqe : Yf x 3 1 < Yf x 5 1)
     (hK : 1 < Yf x 3 1 + Yf x 3 2)

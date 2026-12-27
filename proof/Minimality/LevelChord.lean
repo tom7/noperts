@@ -108,7 +108,7 @@ theorem hasInwardMotion_levelChord' (V : Finset ℝ³) (n u₀ v : ℝ³) (h σ 
       · have := eventually_pos_affine (A := z₀ q - z₀ p) (B := ⟪x q, v⟫ - ⟪x p, v⟫)
           (Or.inl (sub_pos.2 h))
         filter_upwards [this] with ε hε _
-        rw [e1, e1]; simp only [hz₀] at hε; nlinarith
+        rw [e1, e1]; simp only [hz₀] at hε; linarith only [hε]
       · exact Eventually.of_forall fun _ h' => absurd h' h
     have hall := eventually_all.2 fun p => eventually_all.2 fun q => hpair p q
     have hd : ∀ ε : ℝ, ⟪x (0 + 1), u₀ + ε • v⟫ - ⟪x 0, u₀ + ε • v⟫ =

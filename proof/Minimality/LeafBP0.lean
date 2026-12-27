@@ -80,7 +80,7 @@ private theorem part1_facts (F : S0xFac 9 s0x_S24 x) :
   rw [← key] at hneg
   by_contra hc
   push Not at hc
-  nlinarith [mul_nonneg k2.le hc]
+  linarith only [hneg, mul_nonneg k2.le hc]
 
 theorem part1_one (F : S0xFac 9 s0x_S24 x) (hW : WW x ≤ 0) : 0 ≤ Uq F ∧ (WW (x ∘ Sym.pi24) ≤ 0 → 0 ≤ Vq F) := by
   obtain ⟨hu0, hU, h4, h5, h2⟩ := part1_facts F
@@ -91,7 +91,7 @@ theorem part1_one (F : S0xFac 9 s0x_S24 x) (hW : WW x ≤ 0) : 0 ≤ Uq F ∧ (W
     by_contra hc; push Not at hc
     have : WW x * ⟪F.N 3, x 0 - x 1⟫ ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hW hu0.le
     unfold WW at this
-    nlinarith [mul_pos hΔ (neg_pos.2 hc)]
+    linarith only [hWu, this, mul_pos hΔ (neg_pos.2 hc)]
   · intro hW'
     unfold Vq
     apply div_nonneg _ hu0.le
@@ -101,7 +101,7 @@ theorem part1_one (F : S0xFac 9 s0x_S24 x) (hW : WW x ≤ 0) : 0 ≤ Uq F ∧ (W
     rw [hW'e] at hW'
     have : ((1 - oblX0 x 5) * oblX2 x 4 - (1 - oblX0 x 4) * oblX2 x 5) * ⟪F.N 3, x 0 - x 1⟫ ≤ 0 :=
       mul_nonpos_of_nonpos_of_nonneg hW' hu0.le
-    nlinarith [mul_pos hΔ (neg_pos.2 hc)]
+    linarith only [hWu', this, mul_pos hΔ (neg_pos.2 hc)]
 
 theorem part1_proof : Part1_Division := by
   intro x F s t _ hW hW'

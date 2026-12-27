@@ -209,7 +209,7 @@ theorem epRows_of_splitRowsEx {k : ℕ} [NeZero k] (hk : 3 ≤ k) (X : ZMod k �
         have := hD0; rw [hi] at this; exact this
       have := hrow_prev
       rw [hA0, zero_mul, zero_add] at this
-      rw [hi]; linarith
+      rw [hi]; linarith only [this]
     · have hA0 : A_curr = 0 := by
         have := hD0; rw [h] at this; exact this
       have := hrow_curr
@@ -353,7 +353,7 @@ theorem split_core_ep_ex {n k : ℕ} [NeZero k] (hk : 3 ≤ k) (x : Fin n → �
     have h2 : (⟪x (lab c) - x (lab a), w⟫ / ⟪d, w⟫ - κ) * ⟪d, d⟫ = 0 := by rw [sub_mul]; exact h
     have h3 := (mul_eq_zero.1 h2).resolve_right hdd.ne'
     rw [sub_eq_zero, div_eq_iff hD] at h3
-    linarith
+    linarith only [h3]
   have hhid : HiddenInTriangles x w lab := by
     refine hidden_of_rim hk x hx hseg w lab hinj hR fun m hm j hj hcr => ?_
     rw [det3_eq_inner_cross]
@@ -1432,7 +1432,7 @@ private theorem ad1_NA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomai
   have h1 : ⟪x 2 - x 1, x 0 - x 1⟫ ≤ 0 := by rw [real_inner_comm]; exact o1
   have h2 : ⟪x 6 - x 1, x 0 - x 1⟫ ≤ 0 := by rw [real_inner_comm]; exact o2
   rw [ad1_N F hd, inner_add_left, real_inner_smul_left, real_inner_smul_left]
-  nlinarith [mul_nonneg hb.le (neg_nonneg.2 h1), mul_nonneg hc.le (neg_nonneg.2 h2)]
+  linarith only [mul_nonneg hb.le (neg_nonneg.2 h1), mul_nonneg hc.le (neg_nonneg.2 h2)]
 
 /-- `a = d = 1` with both ties: the frame data. -/
 private theorem ad1_both (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -1468,8 +1468,7 @@ private theorem flat_alg (b v w X Y ab ac bc : ℝ) (hb : 0 < b) (hv : 0 < -v) (
   have hj : 0 ≤ -ac := by linarith
   have hk : 0 ≤ -bc := by linarith
   have hsum : b * (-ab) + (-v) * (-ac) + w * (-bc) ≤ 0 := by
-    nlinarith only [R2, R5, mul_nonneg (sub_nonneg.2 hw1) (add_nonneg hi hj), r2, r5, e1, e2, hw1,
-      hi, hj]
+    linarith only [R2, R5, mul_nonneg (sub_nonneg.2 hw1) (add_nonneg hi hj)]
   have t1 := mul_nonneg hb.le hi
   have t2 := mul_nonneg hv.le hj
   have t3 := mul_nonneg hw.le hk
@@ -1502,7 +1501,7 @@ private theorem not_both_flat (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRe
   rw [e46, inner_add_left, real_inner_smul_left, hApD] at hb
   rw [e52, inner_add_left, real_inner_smul_left, hApD] at hf
   have hub : u + oblX2 x 4 = 0 := by
-    have : (u + oblX2 x 4) * ⟪x 2 - x 6, x 2 - x 6⟫ = 0 := by linarith
+    have : (u + oblX2 x 4) * ⟪x 2 - x 6, x 2 - x 6⟫ = 0 := by linarith only [hb]
     exact (mul_eq_zero.1 this).resolve_right hDpos.ne'
   have hue : u + oblX2 x 5 - 1 = 0 := by
     have : (u + oblX2 x 5 - 1) * ⟪x 2 - x 6, x 2 - x 6⟫ = 0 := by linarith
@@ -1569,7 +1568,7 @@ private theorem ad1_eb (F : S0xFac 9 s0x_S24 x) (ha : oblX0 x 4 = 1) (hd : oblX0
   have hΔ := ceBf_gt_Qs F
   rw [hQ, hcb] at hΔ
   by_contra h; push Not at h
-  nlinarith [mul_nonneg (sub_nonneg.2 h) (add_pos he hf).le]
+  linarith only [hΔ, mul_nonneg (sub_nonneg.2 h) (add_pos he hf).le]
 
 /-- `b0 > 0`: view `N`. -/
 private theorem simTie_b0pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -1671,7 +1670,7 @@ private theorem simTie_f0pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRes
     by_contra h; push Not at h; linarith [mul_pos (neg_pos.2 h) hDpos]
   have hf0 : u + oblX2 x 5 - 1 < 0 := by
     by_contra h; push Not at h; linarith [mul_nonneg h hDpos.le]
-  have hcb : oblX6 x 4 = oblX2 x 5 + oblX6 x 5 - oblX2 x 4 := by linarith
+  have hcb : oblX6 x 4 = oblX2 x 5 + oblX6 x 5 - oblX2 x 4 := by linarith only [huv4, huv5]
   have heb := ad1_eb F ha hd hcb
   have hDM : ⟪x 2 - x 6, x 4 - x 0⟫ = -rho x := by
     unfold rho; rw [neg_neg]; exact real_inner_comm (x 4 - x 0) (x 2 - x 6)
@@ -1701,7 +1700,7 @@ private theorem simTie_f0pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRes
   have hz1 : ⟪x 1, x 4 - x 0⟫ < ⟪x 5, x 4 - x 0⟫ := by linarith [mul_pos (neg_pos.2 hf0) hρ]
   have hm : 0 < ⟪x 5, x 4 - x 0⟫ - ⟪x 0, x 4 - x 0⟫ := by linarith [mul_pos (neg_pos.2 hf0) hρ]
   have hz3 : ⟪x 5, x 4 - x 0⟫ < ⟪x 3, x 4 - x 0⟫ := by
-    linarith [mul_pos hst hm, mul_pos hs (sub_pos.2 hz4)]
+    linarith only [h3, mul_pos hst hm, mul_pos hs (sub_pos.2 hz4)]
   have hq' := (ad1_quad F hCR).1
   have hbq : oblX2 x 4 < oblX2 x 3 := by
     rw [hq']; linarith [mul_pos ht (sub_pos.2 heb), mul_pos hst hb']
@@ -1809,9 +1808,8 @@ private theorem b0_alg (u v b c e f w X Y ab ac bc : ℝ) (hb : 0 < b) (hf : 0 <
     rw [this]; ring
   have rowN : 0 ≤ -e * i - f * j + w * (j - k) := by linarith only [r5, eN, hwk]
   have hj0 : j = 0 := by
-    nlinarith only [mul_nonneg (by linarith : 0 ≤ e - 1) hi, mul_nonneg hf.le hj,
-      mul_nonneg (sub_nonneg.2 hw1) hj, mul_nonneg hw.le hk, hb, hu, h, hac, r5, sj, eN, hwk, hi,
-      hw1, hj, hw, hk, hf]
+    nlinarith only [hf, hac, r5, sj, eN, hwk, mul_nonneg (by linarith only [hb, hu, h] : 0 ≤ e - 1) hi, mul_nonneg (sub_nonneg.2 hw1) hj,
+      mul_nonneg hw.le hk]
   subst hj0
   have hi0 : i = 0 := by nlinarith only [mul_nonneg hw.le hk, hab, hwk, r5, eN, hw, hk, he]
   have hk0 : k = 0 := by nlinarith only [mul_nonneg he.le hi, hbc, hwk, r5, eN, he, hi, hw]
@@ -1861,7 +1859,7 @@ private theorem singleEq4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
     have hst : 0 < s + t - 1 := TailHinge.s_add_t_gt_one F hCR.2.2.2.2.2.2.1
     have hx3 := hCR.2.2.2.2.2.2.1
     have hp := ad1_p F hCR ha hd
-    have hu : u = -oblX2 x 4 := by linarith
+    have hu : u = -oblX2 x 4 := by linarith only [hb0]
     have hcc : oblX6 x 4 = 1 - v := by linarith
     have gAB : ⟪x 0 - x 1, x 2 - x 1⟫ =
         -oblX2 x 4 * ⟪x 2 - x 1, x 2 - x 1⟫ + v * ⟪x 2 - x 1, x 6 - x 1⟫ := by
@@ -1892,7 +1890,7 @@ private theorem singleEq4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
       have c2 : ⟪x 2 - x 1, x 4 - x 0⟫ = ⟪x 4 - x 0, x 2 - x 1⟫ := real_inner_comm _ _
       by_contra h'; push Not at h'
       rw [c2] at h'
-      linarith [mul_pos hw (neg_pos.2 h')]
+      linarith only [hMA, h, mul_pos hw (neg_pos.2 h')]
     have hDM : ⟪x 2 - x 6, x 4 - x 0⟫ = -rho x := by
       unfold rho; rw [neg_neg]; exact real_inner_comm (x 4 - x 0) (x 2 - x 6)
     have hApM : ⟪Ap, x 4 - x 0⟫ = 0 := by
@@ -1915,7 +1913,7 @@ private theorem singleEq4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
     have hP : (s - 1) * ⟪x 4 - x 0, x 4 - x 0⟫ + t * ⟪x 4 - x 0, x 5 - x 0⟫ ≤ 0 := by
       have h : ⟪x 4 - x 0, x 3 - x 6⟫ ≤ 0 := hP4
       rw [x36, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right, hM46] at h
-      linarith
+      linarith only [h]
     have cMN : ⟪x 4 - x 0, x 5 - x 0⟫ = ⟪x 5 - x 0, x 4 - x 0⟫ := real_inner_comm _ _
     have c1 : ⟪x 4 - x 0, x 0 - x 1⟫ = ⟪x 0 - x 1, x 4 - x 0⟫ := real_inner_comm _ _
     have h3 : ⟪x 3 - x 0, x 4 - x 0⟫ = s * ⟪x 4 - x 0, x 4 - x 0⟫ + t * ⟪x 5 - x 0, x 4 - x 0⟫ := by
@@ -2041,7 +2039,7 @@ private theorem singleEq5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
       have c2 : ⟪x 6 - x 1, x 5 - x 0⟫ = ⟪x 5 - x 0, x 6 - x 1⟫ := real_inner_comm _ _
       by_contra h'; push Not at h'
       rw [c2] at h'
-      linarith [mul_pos hw (neg_pos.2 h')]
+      linarith only [hNA, h, mul_pos hw (neg_pos.2 h')]
     have d46 : x 4 - x 6 = Ap + (u + oblX2 x 4) • (x 2 - x 6) +
         (u + v + oblX2 x 4 + oblX6 x 4 - 1) • (x 6 - x 1) := by
       have c4 := coord_eq F 4

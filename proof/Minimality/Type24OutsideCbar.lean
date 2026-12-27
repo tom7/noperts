@@ -53,19 +53,19 @@ private theorem hasInwardMotion_outsideCbar_frame (V : Finset ℝ³) (o pa pb pc
     rcases hω with h | h | h
     · refine key (da := 1) (db := ε) (dc := ε) (by linarith) ?_ one_pos hε0 hε0
       intro A B C hA hB hC' s1 s2 s3
-      refine ⟨by nlinarith [mul_nonpos_of_nonpos_of_nonneg h hA.le], ?_, ?_⟩
-      · nlinarith [mul_pos hB (show 0 < 1 - ε * wac by linarith)]
-      · nlinarith [mul_pos hC' (show 0 < 1 - ε * wab by linarith)]
+      refine ⟨by nlinarith only [hε0, hA, s1, mul_nonpos_of_nonpos_of_nonneg h hA.le], ?_, ?_⟩
+      · nlinarith only [hε0, hB, s2, mul_pos hB (show 0 < 1 - ε * wac by linarith)]
+      · nlinarith only [hε0, hC', s3, mul_pos hC' (show 0 < 1 - ε * wab by linarith)]
     · refine key (da := ε) (db := 1) (dc := ε) (by linarith) ?_ hε0 one_pos hε0
       intro A B C hA hB hC' s1 s2 s3
-      refine ⟨?_, by nlinarith [mul_nonpos_of_nonpos_of_nonneg h hB.le], ?_⟩
-      · nlinarith [mul_pos hA (show 0 < 1 - ε * wbc by linarith)]
-      · nlinarith [mul_pos hC' (show 0 < 1 - ε * wab by linarith)]
+      refine ⟨?_, by nlinarith only [hε0, hB, s2, mul_nonpos_of_nonpos_of_nonneg h hB.le], ?_⟩
+      · nlinarith only [hε0, hA, s1, mul_pos hA (show 0 < 1 - ε * wbc by linarith)]
+      · nlinarith only [hε0, hC', s3, mul_pos hC' (show 0 < 1 - ε * wab by linarith)]
     · refine key (da := ε) (db := ε) (dc := 1) (by linarith) ?_ hε0 hε0 one_pos
       intro A B C hA hB hC' s1 s2 s3
-      refine ⟨?_, ?_, by nlinarith [mul_nonpos_of_nonpos_of_nonneg h hC'.le]⟩
-      · nlinarith [mul_pos hA (show 0 < 1 - ε * wbc by linarith)]
-      · nlinarith [mul_pos hB (show 0 < 1 - ε * wac by linarith)]
+      refine ⟨?_, ?_, by nlinarith only [hε0, hC', s3, mul_nonpos_of_nonpos_of_nonneg h hC'.le]⟩
+      · nlinarith only [hε0, hA, s1, mul_pos hA (show 0 < 1 - ε * wbc by linarith)]
+      · nlinarith only [hε0, hB, s2, mul_pos hB (show 0 < 1 - ε * wac by linarith)]
   · push Not at hω
     obtain ⟨h1, h2, h3⟩ := hω
     have hΔ : wac * wbc * wab - wac - wbc - wab - 2 < 0 := by

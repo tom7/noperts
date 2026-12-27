@@ -89,15 +89,15 @@ theorem L_facts (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L : ℝ} (hL : L * Ga = (x
   refine ⟨h0, ?_⟩
   have key : W * (x - A0) < Ga * (1 - Q) := by
     have := h.hWs
-    nlinarith [mul_nonneg (h.hyB.trans' h.hB0) (by linarith : (0:ℝ) ≤ W), h.hR0]
+    linarith only [hxy, this, mul_nonneg (h.hyB.trans' h.hB0) (by linarith : (0:ℝ) ≤ W), h.hR0]
   have h1H : 0 < 1 + H4 := by linarith [h.hH4]
   have k1 : Ga * (W * L) < Ga * ((1 - Q) * (1 + H4)) := by
     have e : W * (L * Ga) = W * ((x - A0) * (1 + H4)) := by rw [hL]
-    nlinarith [mul_pos (sub_pos.2 key) h1H]
+    linarith only [e, mul_pos (sub_pos.2 key) h1H]
   have k2 : W * L < (1 - Q) * (1 + H4) := lt_of_mul_lt_mul_left k1 hGa.le
   have k3 : (1 + H4) * L ≤ W * L := mul_le_mul_of_nonneg_right (by linarith [h.hH4w]) h0
   by_contra hn; push Not at hn
-  nlinarith [mul_le_mul_of_nonneg_right hn h1H.le]
+  linarith only [k2, k3, mul_le_mul_of_nonneg_right hn h1H.le]
 
 /-- the endpoint error bounds -/
 theorem eps_facts (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {M ε : ℝ}
@@ -195,7 +195,7 @@ theorem eps_facts (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {M ε : ℝ}
       linarith only [h.hxy, mul_le_mul_of_nonneg_right hn (by linarith : (0:ℝ) ≤ W)]
     have h2 : 0 < (1 - B0) / 2 - x := by
       by_contra hc; push Not at hc
-      linarith only [h1, mul_nonneg (neg_nonneg.2 hc) (by linarith : (0:ℝ) ≤ W)]
+      linarith only [h1, mul_nonneg (neg_nonneg.2 hc) (by linarith only [hya, hn, hc] : (0:ℝ) ≤ W)]
     have t1 := mul_le_mul_of_nonneg_right h1 (mul_pos hxp hB1).le
     have t2 := mul_lt_mul_of_pos_left hWb h2
     linarith only [t1, t2, mul_nonneg hxp.le hx0, mul_nonneg hB1.le h.hB0, mul_nonneg hB1.le hx0]
@@ -279,7 +279,8 @@ private theorem env (h : Sh A0 B0 x y H4 H5 Q R Ga Gb W) {L M ε g : ℝ} (hL : 
       linarith
     exact lt_of_mul_lt_mul_left B hA1.le
   have E3 : 1 - M ≤ (1 + H4) * (1 - ε) := by
-    have p1 : 0 ≤ H4 * ((1 + H4) - ε * (2 + H4)) := mul_nonneg hH4 (by linarith only [hH4, mul_le_mul_of_nonneg_left he2.le (by linarith : (0:ℝ) ≤ 2 + H4)])
+    have p1 : 0 ≤ H4 * ((1 + H4) - ε * (2 + H4)) := mul_nonneg hH4
+      (by linarith only [hH4, mul_le_mul_of_nonneg_left he2.le (by linarith only [hH4] : (0:ℝ) ≤ 2 + H4)])
     have e9 : (1 + H4) * ((1 + H4) * (1 - ε)) - (1 + H4) * (1 - M) = H4 * ((1 + H4) - ε * (2 + H4)) + ((1 + H4) * M - ε) := by ring
     have : (1 + H4) * (1 - M) ≤ (1 + H4) * ((1 + H4) * (1 - ε)) := by linarith only [e9, p1, he4]
     exact le_of_mul_le_mul_left this h1H
@@ -374,17 +375,17 @@ private theorem chain19 {g Y i j k w Wx e fb q' : ℝ} (hg : 0 < g) (hY : 0 < Y)
   have hu0 : 0 < Y + j := by linarith
   have hfb : 0 ≤ fb := by
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg he.le hi, mul_pos hg (neg_pos.2 hn)]
+    linarith only [hcap, mul_nonneg he.le hi, mul_pos hg (neg_pos.2 hn)]
   have hq0 : 0 ≤ q' := by
     by_contra hn; push Not at hn
-    nlinarith [mul_pos he (neg_pos.2 hn)]
+    linarith only [hq', hfb, mul_pos he (neg_pos.2 hn)]
   have hi' : i ≤ q' * g := by
-    have : e * i ≤ e * (q' * g) := by nlinarith [hcap, hq']
+    have : e * i ≤ e * (q' * g) := by nlinarith only [hg, hq', hcap]
     exact le_of_mul_le_mul_left this he
-  have hi'' : i ≤ q' * (g + j) := by nlinarith [mul_nonneg hq0 hj]
+  have hi'' : i ≤ q' * (g + j) := by linarith only [hi', mul_nonneg hq0 hj]
   have hγ : (g + j) / (Y + j) * (Y + j) = g + j := div_mul_cancel₀ _ hu0.ne'
   have key : (1 - Wx * q') * (g + j) ≤ (w - Wx) * (Y + j) := by
-    nlinarith [mul_le_mul_of_nonneg_left hi'' hWx, mul_nonneg hWx hk]
+    linarith only [h6, mul_le_mul_of_nonneg_left hi'' hWx, mul_nonneg hWx hk]
   have : ((1 - Wx * q') * ((g + j) / (Y + j))) * (Y + j) ≤ (w - Wx) * (Y + j) := by
     rw [mul_assoc, hγ]; exact key
   exact le_of_mul_le_mul_right this hu0
@@ -396,14 +397,14 @@ private theorem div6 {C b g j Y i k w : ℝ} (hC : 0 < C)
   have e2 : C * (((1 + w) * (b / C)) * (Y + j - i + k)) = (1 + w) * b * (Y + j - i + k) := by
     field_simp
   have : C * (g + j) ≤ C * (w * (Y + j) - ((1 + w) * (b / C)) * (Y + j - i + k)) := by
-    nlinarith [h6, e2]
+    linarith only [h6, e2]
   exact le_of_mul_le_mul_left this hC
 
 theorem gam_lt {g Y i j k w C b : ℝ} (hC : 0 < C) (hb : 0 < b) (hw1 : 0 < 1 + w) (hi : i < Y + j)
     (hk : 0 ≤ k) (h6 : C * (g + j) ≤ C * w * (Y + j) - (1 + w) * b * (Y + j - i + k)) :
     g + j < w * (Y + j) := by
   by_contra hn; push Not at hn
-  nlinarith [mul_le_mul_of_nonneg_left hn hC.le, mul_pos (mul_pos hw1 hb) (by linarith : 0 < Y + j - i + k)]
+  linarith only [h6, mul_le_mul_of_nonneg_left hn hC.le, mul_pos (mul_pos hw1 hb) (by linarith : 0 < Y + j - i + k)]
 
 theorem cap_i {g Y i j k e f β : ℝ} (hg : 0 < g) (hY : 0 < Y) (hi : 0 ≤ i) (hj : 0 ≤ j) (hk : 0 ≤ k)
     (hgY : j ^ 2 < g * Y) (he : 0 < e)
@@ -411,12 +412,11 @@ theorem cap_i {g Y i j k e f β : ℝ} (hg : 0 < g) (hY : 0 < Y) (hi : 0 ≤ i) 
   have hu0 : 0 < Y + j := by linarith
   have hfb : 0 ≤ f - β := by
     by_contra hn; push Not at hn
-    nlinarith [mul_pos (neg_pos.2 hn) (sub_pos.2 hgY), mul_nonneg he.le (mul_nonneg hu0.le hi),
+    linarith only [hcap, mul_pos (neg_pos.2 hn) (sub_pos.2 hgY), mul_nonneg he.le (mul_nonneg hu0.le hi),
       mul_nonneg he.le (mul_nonneg (by linarith : (0:ℝ) ≤ g + j) hk)]
   have h1 : e * ((Y + j) * i) ≤ (f - β) * (g * (Y + j)) := by
-    nlinarith [mul_nonneg he.le (mul_nonneg (by linarith : (0:ℝ) ≤ g + j) hk),
-      mul_nonneg hfb (mul_nonneg hg.le hj)]
-  have : (Y + j) * (e * i) ≤ (Y + j) * ((f - β) * g) := by nlinarith [h1]
+    nlinarith only [hcap, hfb, mul_nonneg he.le (mul_nonneg (by linarith : (0:ℝ) ≤ g + j) hk), mul_nonneg hfb (mul_nonneg hg.le hj)]
+  have : (Y + j) * (e * i) ≤ (Y + j) * ((f - β) * g) := by linarith only [h1]
   exact le_of_mul_le_mul_left this hu0
 
 /-! ### the raw scalar context -/
@@ -482,7 +482,7 @@ private theorem Raw.UVpos (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 0 
 
 theorem Raw.al_pos (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 0 < 1 - a := by
   rcases R.UVpos with hU | hV
-  · nlinarith [R.hα, mul_pos hU R.hb, mul_nonneg R.hV0 R.hc.le]
+  · linarith only [R.hα, mul_pos hU R.hb, mul_nonneg R.hV0 R.hc.le]
   · nlinarith [R.hα, mul_pos hV R.hc, mul_nonneg R.hU0 R.hb.le]
 
 theorem Raw.be_pos (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 0 < 1 - d := by
@@ -496,7 +496,7 @@ private theorem Raw.bal (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 1 - 
   have hA4 : 0 ≤ c * ((X + i) * j + (g + i) * k) :=
     mul_nonneg R.hc.le (add_nonneg (mul_nonneg (add_nonneg R.hX.le R.hi) R.hj)
       (mul_nonneg (add_nonneg R.hg.le R.hi) R.hk))
-  nlinarith [mul_pos (sub_pos.2 hn) hX2, R.hcap4]
+  linarith only [hA4, mul_pos (sub_pos.2 hn) hX2, R.hcap4]
 
 theorem Raw.fbe (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 1 - d ≤ f := by
   by_contra hn; push Not at hn
@@ -504,13 +504,13 @@ theorem Raw.fbe (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 1 - d ≤ f 
   have hA4 : 0 ≤ e * ((Y + j) * i + (g + j) * k) :=
     mul_nonneg R.he.le (add_nonneg (mul_nonneg (add_nonneg R.hY.le R.hj) R.hi)
       (mul_nonneg (add_nonneg R.hg.le R.hj) R.hk))
-  nlinarith [mul_pos (sub_pos.2 hn) hY2, R.hcap5]
+  linarith only [hA4, mul_pos (sub_pos.2 hn) hY2, R.hcap5]
 
 theorem Raw.cal (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 1 - a < c := by
   by_contra hn; push Not at hn
   have e1 : p * (1 + w) * b = (p + m + h) * b := by
     rw [show p * (1 + w) = p + p * w by ring, ← R.hmh]; ring
-  nlinarith [mul_nonneg R.hm.le (sub_nonneg.2 hn), mul_pos (add_pos R.hp R.hh) R.hb, R.hnb]
+  linarith only [e1, mul_nonneg R.hm.le (sub_nonneg.2 hn), mul_pos (add_pos R.hp R.hh) R.hb, R.hnb]
 
 theorem Raw.ebe (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 1 - d < e := by
   by_contra hn; push Not at hn
@@ -524,13 +524,13 @@ theorem Raw.d0 (R : Raw g X Y i j k a b c d e f p q r U V w m h) : U + V < 1 := 
   have hc := R.cal
   by_contra hn; push Not at hn
   have h1 : 1 - a ≥ (U + V) * (1 - a) + V * (c - (1 - a)) := by
-    nlinarith [mul_nonneg R.hU0 (sub_nonneg.2 hb), R.hα]
+    linarith only [mul_nonneg R.hU0 (sub_nonneg.2 hb), R.hα]
   have h2 : (U + V) * (1 - a) ≥ 1 - a := by nlinarith
   have h3 : V * (c - (1 - a)) ≤ 0 := by linarith
   have hV : V = 0 := by
     by_contra hV0
     have : 0 < V := lt_of_le_of_ne R.hV0 (Ne.symm hV0)
-    nlinarith [mul_pos this (sub_pos.2 hc)]
+    linarith only [h1, h2, mul_pos this (sub_pos.2 hc)]
   rw [hV] at hn; linarith [R.hU1]
 
 theorem Raw.hw1 (R : Raw g X Y i j k a b c d e f p q r U V w m h) : 0 < w := by
@@ -658,7 +658,7 @@ theorem double_false {g X Y i j k a b c d e f p q r U V w m h E D F E' D' F' : �
   have hM : ((f - (1 - d)) / d) * ((1 - U) / (1 - V)) =
       (f / (e + f - (1 - d)) - U / (1 - V)) * (1 + (e + f - 1) / d) := by
     have := L_alg (a := d) (b := f) (c := e) (U := V) (V := U) (C := e + f - (1 - d))
-      (by linarith [R.hβ]) R.hd (by ring) hC5 R.hV1
+      (by linarith only [R.hβ]) R.hd (by ring) hC5 R.hV1
     rw [show f + e - 1 = e + f - 1 by ring] at this; exact this
   -- the endpoint errors and the (19) chain
   have h15 : 1 + (e + f - 1) / d - (f - (1 - d)) / d = e / d := by
@@ -677,8 +677,8 @@ theorem double_false {g X Y i j k a b c d e f p q r U V w m h E D F E' D' F' : �
   have hε' : ((1 + w) * (f / (e + f - (1 - d))) * ((b - (1 - a)) / c)) * (1 + (b + c - 1) / a - (b - (1 - a)) / a)
       = (1 + w) * (f / (e + f - (1 - d))) * ((b - (1 - a)) / a) := by
     rw [h14]; field_simp
-  have hYj : 0 < Y + j := by linarith [R.hY, R.hj]
-  have hXi : 0 < X + i := by linarith [R.hX, R.hi]
+  have hYj : 0 < Y + j := by linarith only [R.hY, R.hj]
+  have hXi : 0 < X + i := by linarith only [R.hX, R.hi]
   have hg1 : (1 - (1 + w) * (b / (b + c - (1 - a))) * ((f - (1 - d)) / e)) * ((g + j) / (Y + j)) ≤
       (1 + w) - 1 - (1 + w) * (b / (b + c - (1 - a))) := by
     have := chain19 R.hg R.hY R.hi R.hj R.hk R.he hq'
@@ -695,22 +695,22 @@ theorem double_false {g X Y i j k a b c d e f p q r U V w m h E D F E' D' F' : �
     rw [hE, hD']; linear_combination (i * b) * R.hβ - (i * e) * R.hα
   have key2 : f * E' - c * D = (c * e - b * f) * (k - U * j) := by
     rw [hE', hD]; linear_combination (j * f) * R.hα - (j * c) * R.hβ
-  have k1 : e * D' ≤ b * E := by linarith [mul_nonneg R.hΔ.le (sub_nonneg.2 R.hkV), key1]
-  have k2 : c * D ≤ f * E' := by linarith [mul_nonneg R.hΔ.le (sub_nonneg.2 R.hkU), key2]
+  have k1 : e * D' ≤ b * E := by linarith only [key1, mul_nonneg R.hΔ.le (sub_nonneg.2 R.hkV)]
+  have k2 : c * D ≤ f * E' := by linarith only [key2, mul_nonneg R.hΔ.le (sub_nonneg.2 R.hkU)]
   have hbE0 : 0 < b * E := lt_of_lt_of_le (mul_pos R.he hD'pos) k1
   have hfE0 : 0 < f * E' := lt_of_lt_of_le (mul_pos R.hc hDpos) k2
   have hFg : F ≤ (g + j) / (Y + j) * D := by
-    rw [div_mul_eq_mul_div, le_div_iff₀ hYj]; linarith [hFD1]
+    rw [div_mul_eq_mul_div, le_div_iff₀ hYj]; linarith only [hFD1]
   have hFg' : F' ≤ (g + i) / (X + i) * D' := by
-    rw [div_mul_eq_mul_div, le_div_iff₀ hXi]; linarith [hFD2]
+    rw [div_mul_eq_mul_div, le_div_iff₀ hXi]; linarith only [hFD2]
   have hbE : b * E ≤ a * ((1 - c) / a + (g + j) / (Y + j)) * D := by
     have e1 : a * ((1 - c) / a + (g + j) / (Y + j)) * D = (1 - c) * D + a * ((g + j) / (Y + j) * D) := by
       field_simp
-    rw [e1]; linarith [mul_le_mul_of_nonneg_left hFg R.ha.le, hD4]
+    rw [e1]; linarith only [hD4, mul_le_mul_of_nonneg_left hFg R.ha.le]
   have hbE' : f * E' ≤ d * ((1 - e) / d + (g + i) / (X + i)) * D' := by
     have e1 : d * ((1 - e) / d + (g + i) / (X + i)) * D' = (1 - e) * D' + d * ((g + i) / (X + i) * D') := by
       field_simp
-    rw [e1]; linarith [mul_le_mul_of_nonneg_left hFg' R.hd.le, hD5]
+    rw [e1]; linarith only [hD5, mul_le_mul_of_nonneg_left hFg' R.hd.le]
   have hT : 0 < (1 - c) / a + (g + j) / (Y + j) := by
     by_contra hn; push Not at hn
     have : a * ((1 - c) / a + (g + j) / (Y + j)) * D ≤ 0 :=
@@ -840,7 +840,7 @@ theorem q_lt4 (F : S0xFac 9 s0x_S24 x) :
   -- p a0 + (q + r) κ = κ ; a0 = -w κ
   have ha0 : a0 = - omega3 x * κ := by
     have : oblX0 x 3 * (a0 + omega3 x * κ) = 0 := by
-      nlinarith [hpw]
+      nlinarith only [hpw, hk, c0]
     rcases mul_eq_zero.1 this with h | h
     · exact absurd h hp.ne'
     · linarith
@@ -849,7 +849,7 @@ theorem q_lt4 (F : S0xFac 9 s0x_S24 x) :
     rw [ha0] at this; rw [hκ] at this ⊢; linarith
   have h4' : κ * (-(oblX0 x 4) * omega3 x + oblX2 x 4 + oblX6 x 4 - 1) < 0 := by rw [← this]; exact h4
   have : -(oblX0 x 4) * omega3 x + oblX2 x 4 + oblX6 x 4 - 1 < 0 := by
-    by_contra h; push Not at h; nlinarith [mul_nonneg hκp.le h]
+    by_contra h; push Not at h; linarith only [h4, this, mul_nonneg hκp.le h]
   linarith
 
 theorem br_delta (F : S0xFac 9 s0x_S24 x) :
@@ -997,7 +997,8 @@ theorem br_raw {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t)
   have f2 : (-Gm x 0 2) ^ 2 < Gm x 0 0 * Gm x 2 2 := by rw [neg_sq]; linarith only [hgY']
   have f3 : oblX0 x 4 + oblX2 x 4 * Uq F + oblX6 x 4 * Vq F = 1 := e4
   refine ⟨g00, g11, hY, i0, j0, k0, f1, f2, ha, Tb, Tc, hd, Te, Tf, hp3,
-    hq', hr', by linarith, by linarith, hL.p1, hU0, hV0, hU1, hV1, by linarith, by linarith, by linarith,
+    hq', hr', by linarith only [y, hpq], by linarith only [y, hpq], hL.p1, hU0, hV0, hU1, hV1, by linarith only [e4],
+      by linarith only [e5], by linarith only [e3],
     by linarith only [hpw], by linarith only [hcap4], by linarith only [hcap5], hji, hij,
     by linarith only [c4, mul_nonneg ha.le hmu], by linarith only [c5, mul_nonneg hd.le hmu],
     hm, hh, by linarith only [hmh, hpw], by linarith only [hnb], by linarith only [hnf], by linarith only [hq4], by linarith only [hq5],

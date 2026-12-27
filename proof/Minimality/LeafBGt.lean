@@ -140,13 +140,13 @@ theorem gt_shape_core {l h μ E B v s t f S C V U D z m1 b α c C4 : ℝ}
   refine ⟨hsmall, ?_⟩
   have hUp : 0 < U := by
     have he : U = V + (1 - h) * v := by rw [hU, hV]; ring
-    linarith only [he, hVp, mul_pos (sub_pos.2 hh1) (by linarith : (0 : ℝ) < v)]
+    linarith only [he, hVp, mul_pos (sub_pos.2 hh1) (by linarith only [hh0, hh1, hv1] : (0 : ℝ) < v)]
   have hDp : 0 < D := by
     have he : D = V + (1 - h) + (1 + l) * (v - 1) := by rw [hD, hV]; ring
-    linarith only [he, hVp, hh1, mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + l) (sub_nonneg.2 hv1)]
+    linarith only [he, hVp, hh1, mul_nonneg (by linarith only [hl, hh0, hh1] : (0 : ℝ) ≤ 1 + l) (sub_nonneg.2 hv1)]
   have hzL : 0 < z - (1 + l) := by
     have he : z - (1 + l) = V + (1 + l) * (v - 1) := by rw [hV]; ring
-    linarith only [he, hVp, mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + l) (sub_nonneg.2 hv1)]
+    linarith only [he, hVp, mul_nonneg (by linarith only [hl, hh0, hh1] : (0 : ℝ) ≤ 1 + l) (sub_nonneg.2 hv1)]
   have hz0 : 0 < z := by linarith
   have e6 : s * ((1 + l) * C * U) ≤ s * (D * S) :=
     mul_le_mul_of_nonneg_left (by linarith [hb]) hs.le
@@ -175,16 +175,16 @@ theorem gt_shape_core {l h μ E B v s t f S C V U D z m1 b α c C4 : ℝ}
   have e14 : l * (1 + μ) < (1 - μ) * (z - (1 + l)) := by
     have : (E - B - μ) * (l * (1 + μ)) < (E - B - μ) * ((1 - μ) * (z - (1 + l))) := by
       rw [e13] at e12
-      linarith only [e12, mul_pos (mul_pos hμ0 (by linarith : (0 : ℝ) < 1 + μ)) hzL]
+      linarith only [e12, mul_pos (mul_pos hμ0 (by linarith only [hh0, hh1, hμ0] : (0 : ℝ) < 1 + μ)) hzL]
     exact lt_of_mul_lt_mul_left this (by linarith)
   have hμ1 : μ < 1 := by
     by_contra hh; push Not at hh
-    linarith only [hsmall, mul_le_mul_of_nonneg_right hh (by linarith : (0 : ℝ) ≤ (E - B) + 2)]
+    linarith only [hsmall, mul_le_mul_of_nonneg_right hh (by linarith only [hh0, hh1, hμM, hh] : (0 : ℝ) ≤ (E - B) + 2)]
   have e15 : 2 * l * μ < (1 - μ) * (z - (1 + l) - l) := by linarith only [e14]
   have e16 : 2 * h < z - (1 + l) - l := by
     have hX0 : 0 < z - (1 + l) - l := by
       by_contra hx; push Not at hx
-      linarith only [e15, mul_pos hl hμ0, mul_nonpos_of_nonneg_of_nonpos (by linarith : (0 : ℝ) ≤ 1 - μ) hx]
+      linarith only [e15, mul_pos hl hμ0, mul_nonpos_of_nonneg_of_nonpos (by linarith only [hμ1] : (0 : ℝ) ≤ 1 - μ) hx]
     linarith only [e15, hlμ, mul_pos hμ0 hX0]
   rw [hz] at e16
   linarith
@@ -258,7 +258,7 @@ theorem gt_shape_of {l j k μ a b c d e f p q r s t w u y E B v : ℝ}
   have hc' := gt_row_c (h := j - k) (α := 1 - a) hμ0.le hMp hyW hW hm1 hl hcμ hC hS
     (by linarith [hTQC])
   have hq1' : s * b + t * f * E ≤ 1 := by
-    have := hq1; rw [hq, hE] at this; linarith
+    have := hq1; rw [hq, hE] at this; linarith only [hq1, hq']
   have hC4 : b + c - (1 - a) = (E - B + 1) * C := by
     rw [hC]; linear_combination (-(b + c - (1 - a))) * hyW
   exact gt_shape_core (h := j - k) (α := 1 - a) (C4 := b + c - (1 - a)) hl hh0 hh1 hlμ hμ0 hMp
@@ -288,11 +288,13 @@ theorem gt_final {l i j k Y E B μ R0 z G0 det c0 c1 M0 V ν : ℝ}
       ≤ (1 + l) * (c1 * z - R0) * ((M0 - μ) / (1 + μ)) * (E - l * (1 - B)) * V) : False := by
   have hE : E = M0 + B := by linarith only [hM0]
   have hh0 : 0 < j - k := by linarith
-  have hM0p : 0 < M0 := by linarith only [mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + l) (by linarith : (0 : ℝ) ≤ 1 - B), hl, hkj, hJ, hB1, hshape]
+  have hM0p : 0 < M0 := by
+    linarith only [mul_nonneg (by linarith only [hl, hkj, hJ] : (0 : ℝ) ≤ 1 + l) (by linarith only [hB1] : (0 : ℝ) ≤ 1 - B), hl, hkj, hJ,
+    hB1, hshape]
   have hz0 : 0 < z := by rw [hz]; linarith [mul_pos hl hB0]
   have hR0p : 0 < R0 := by
     by_contra hh; push Not at hh
-    linarith only [mul_nonpos_of_nonneg_of_nonpos (by linarith : (0 : ℝ) ≤ 1 + l) hh,
+    linarith only [mul_nonpos_of_nonneg_of_nonpos (by linarith only [hl, hkj, hJ] : (0 : ℝ) ≤ 1 + l) hh,
       sq_nonneg z, hl, hkj, hJ, hG0, hG0p, hh]
   have hQ : 0 < l + (j - k) := by linarith
   obtain ⟨M1, hM1d⟩ : ∃ M1, M1 = (M0 - μ) / (1 + μ) := ⟨_, rfl⟩
@@ -301,7 +303,7 @@ theorem gt_final {l i j k Y E B μ R0 z G0 det c0 c1 M0 V ν : ℝ}
       - c1 * (l + (j - k)) * G0 - (1 - (j - k)) * z * R0 := ⟨_, rfl⟩
   have fd := JGKCore.final_disc (l := l) (i := i) (j := j) (k := k) (Y := Y) (B := B) (M := M0)
     (μ := μ) (m := ν) (M1 := M1) (c0 := c0) (c1 := c1) (R0 := R0) (z := z) (G0 := G0)
-    (det := det) (T1 := T1) hl hi hk0 hg hΔ hXY hdetpos hdet hh0 (by linarith) hB0 hB1
+    (det := det) (T1 := T1) hl hi hk0 hg hΔ hXY hdetpos hdet hh0 (by linarith only [hJ]) hB0 hB1
     (by rw [← hE]; exact cap) hkl hμ hsmall hshape (by rw [hc0, hE]) hν
     (by rw [hc1, hE]) (by rw [hR0, hE]; ring) (by rw [hz, hE]) hG0 hM1 hT1
   have hh19 : (c1 * G0 + R0 * V) * ((1 - (j - k)) * z + (l + (j - k)) * V)
@@ -313,8 +315,8 @@ theorem gt_final {l i j k Y E B μ R0 z G0 det c0 c1 M0 V ν : ℝ}
       - c1 * (l + (j - k)) * G0 - (1 - (j - k)) * z * R0 = T1 := by rw [hT1, hE]
   rw [hT1d] at s1 s2
   rcases fd with h | h
-  · linarith
-  · linarith
+  · linarith only [s1, h]
+  · linarith only [s2, h]
 
 /-- The `j > k` closer of `P11d.Inputs`. -/
 theorem gt_case {g X Y i j k a b c d e f p q r w s t : ℝ}
@@ -328,7 +330,7 @@ theorem gt_case {g X Y i j k a b c d e f p q r w s t : ℝ}
   have hC5 : 0 < e + f - (1 - d) := by linarith [D.hbe, D.he, D.hfbe]
   have hlp : 0 < l := by linarith [D.hg, D.hi]
   have hi1 : i < 1 := by linarith [D.hX]
-  have hΔ0' : 0 < (l - i) * (1 - i) - i ^ 2 := by nlinarith [D.hgX]
+  have hΔ0' : 0 < (l - i) * (1 - i) - i ^ 2 := by linarith only [D.hgX]
   obtain ⟨Δ, hΔ⟩ : ∃ Δ, Δ = (l - i) * (1 - i) - i ^ 2 := ⟨_, rfl⟩
   have hΔ0 : 0 < Δ := by rw [hΔ]; exact hΔ0'
   obtain ⟨μ, hμ⟩ : ∃ μ, μ = (j + l * k) / Δ := ⟨_, rfl⟩
@@ -403,7 +405,7 @@ theorem gt_case {g X Y i j k a b c d e f p q r w s t : ℝ}
     by_contra hh; push Not at hh
     have e : μ * c * Δ = c * (j + l * k) := by linear_combination c * hμΔ
     have := mul_lt_mul_of_pos_right hh hΔ0
-    have h4 : c * (j + l * k) ≤ (b - (1 - a)) * Δ := by rw [hΔ]; linarith [D.cap4]
+    have h4 : c * (j + l * k) ≤ (b - (1 - a)) * Δ := by rw [hΔ]; linarith only [D.cap4]
     linarith
   have hlμ : j - k ≤ l * μ := by
     have : Δ * μ ≤ l * μ := mul_le_mul_of_nonneg_right hΔl hμ0
@@ -414,25 +416,25 @@ theorem gt_case {g X Y i j k a b c d e f p q r w s t : ℝ}
   obtain ⟨c0, hc0⟩ : ∃ c0, c0 = E + 1 - i * (M0 + 1) := ⟨_, rfl⟩
   obtain ⟨R, hR⟩ : ∃ R, R = (1 - d) ^ 2 * (l - i) + e ^ 2 * (1 - i) + f ^ 2 * Y
       + 2 * (1 - d) * e * i + 2 * (1 - d) * f * j - 2 * e * f * k := ⟨_, rfl⟩
-  have hPN : (s + t) * R ≤ e + l * (1 - d) + f * (j - k) := by rw [hR]; linarith [D.pn]
+  have hPN : (s + t) * R ≤ e + l * (1 - d) + f * (j - k) := by rw [hR]; linarith only [D.pn]
   have hTR : (1 + l) * b ≤ (l - (l + (j - k)) * y) * (b + c - (1 - a)) := by
     have h1 : (1 + l) * b * (e + f - (1 - d)) ≤
         (b + c - (1 - a)) * (l * (e + f - (1 - d)) - (l + (j - k)) * f) := by
-      linarith [D.tr]
+      linarith only [D.tr]
     have h2 : (1 + l) * b * (e + f - (1 - d)) ≤
         ((l - (l + (j - k)) * y) * (b + c - (1 - a))) * (e + f - (1 - d)) := by
       have : ((l - (l + (j - k)) * y) * (b + c - (1 - a))) * (e + f - (1 - d)) =
           (b + c - (1 - a)) * (l * (e + f - (1 - d)) - (l + (j - k)) * f) := by
         linear_combination (-(b + c - (1 - a)) * (l + (j - k))) * hy
-      linarith
+      linarith only [h1, this]
     exact le_of_mul_le_mul_right h2 hC5
   have hP := SingleJK.scaled_premises (l := l) (i := i) (j := j) (k := k) (Y := Y) (a := a)
     (b := b) (c := c) (d := d) (e := e) (f := f) (p := p) (q := q) (r := r) (s := s) (t := t)
     (w := w) (u := u) (y := y) (μ := μ) (Δ := Δ) (det := det) (E := E) (B := B) (v := v)
-    (R := R) (c0 := c1) hlp D.hi D.hj D.hk (by linarith [D.hji]) hΔ hΔ0 hμΔ hdet hdet0
+    (R := R) (c0 := c1) hlp D.hi D.hj D.hk (by linarith only [D.hji]) hΔ hΔ0 hμΔ hdet hdet0
     (by linarith only [D.hal]) D.hb D.hc (by linarith only [D.hbe]) D.hp D.hcal D.hebe D.hfbe D.hq1
     D.hr1 D.hs D.ht D.ht1 D.hst D.ep D.eq D.er hut D.hw0 D.hw hy
-    (by rw [hΔ]; linarith [D.cap4])
+    (by rw [hΔ]; linarith only [D.cap4])
     (by linarith only [D.a20]) D.k8 (by linarith only [D.t8]) D.f2 hTR hR hPN hE hB hv hc1f
   obtain ⟨-, hB1, hMp, hv1, hVp, hJ, -, -, hG0, hQ, hkμ, -, h19⟩ := hP
   have hkl : k < l := by

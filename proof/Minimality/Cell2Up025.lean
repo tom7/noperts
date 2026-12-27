@@ -42,6 +42,6 @@ theorem robUni5_path {z : ZMod 5 → ℝ} (h12 : z 1 < z 2) (h23 : z 2 < z 3) (h
   rcases hB with rfl | rfl | rfl | rfl | rfl <;>
   simp only [Nat.cast_one, Nat.cast_ofNat, a01, a02, a03, a04, a11, a12, a13, a14, a21, a22, a23,
     a24, a31, a32, a33, a34, a41, a42, a43, a44] at h1 h2 h3 h4 <;>
-  linarith
+  linarith only [h23, h4, h12, h1, h04, h2, h3]
 
 end Minimality.C2Up025

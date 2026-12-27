@@ -38,7 +38,7 @@ private theorem cham_a3_le_alg {a3 b3 c3 o3 o4 : ℝ} (hb : 0 < b3) (h34 : 1 < o
   have : 0 < (1 + o3) * (o4 * b3 - a3) := by
     have : (1 + o3) * (o4 * b3 - a3) = (1 + o4 * b3 - a3 - c3) + b3 * (o3 * o4 - 1) := by
       linear_combination e3
-    rw [this]; nlinarith [mul_pos hb (sub_pos.mpr h34)]
+    rw [this]; linarith only [l, mul_pos hb (sub_pos.mpr h34)]
   have h1 : 0 < 1 + o3 := by linarith
   nlinarith [(mul_pos_iff_of_pos_left h1).mp this]
 

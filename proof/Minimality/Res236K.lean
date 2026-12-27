@@ -464,7 +464,7 @@ theorem x5x2_neg (F : S0xFac 9 s0x_S24 x) (hω5 : 0 < omega5 x)
       rw [e 3 0, e 4 0, e 5 0, cV 3, cV 4, cV 5] at h
       linear_combination (-1 : ℝ) * h
     refine alt_core (omega3 x) (oblX0 x 3) (-⟪V, x 0 - x 1⟫) (-⟪V, x 2 - x 1⟫) s t
-      (oblX2 x 3) (oblX6 x 3) hp hs0 ht (by linarith [C2E36.omega3_mul_X0 F]) hpos
+      (oblX2 x 3) (oblX6 x 3) hp hs0 ht (by linarith only [C2E36.omega3_mul_X0 F]) hpos
       (oblX0 x 4) (oblX2 x 4) (oblX6 x 4) (oblX0 x 5) (oblX2 x 5) (oblX6 x 5) a5
       (by linarith only [mul_pos hω5 f5, f5, e5, hω5]) c5 ?_ ?_ ?_ hrel
     · linarith [cV 4, z0, z4, h0.1]

@@ -62,16 +62,16 @@ theorem E_pos_scalar {g X Y i j k w d e f : ℝ} (hg : 0 < g) (hX : 0 < X) (hi :
     0 < e * X + (1 - d) * i - f * k := by
   have hEF : (e + f + (1 - d) * w) * (g + X + 2 * i) ≤
       (1 + w) * ((e * X + (1 - d) * i - f * k) + ((1 - d) * g + e * i + f * j)) := by
-    nlinarith [hrow]
+    linarith only [hrow]
   have hpos : 0 < (e + f + (1 - d) * w) * (g + X + 2 * i) := mul_pos hG (by linarith)
   have hEF0 : 0 < (e * X + (1 - d) * i - f * k) + ((1 - d) * g + e * i + f * j) := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg (show (0:ℝ) ≤ 1 + w by linarith) (neg_nonneg.2 hc)]
+    linarith only [hrow, hpos, mul_nonneg (show (0:ℝ) ≤ 1 + w by linarith) (neg_nonneg.2 hc)]
   by_contra hE; push Not at hE
   have hD : f * Y + (1 - d) * j - e * k < 0 := by linarith
   have hF : (1 - d) * g + e * i + f * j < 0 := by
     by_contra hc; push Not at hc
-    nlinarith [mul_nonneg hc hYj.le, mul_neg_of_pos_of_neg (show 0 < g + j by linarith) hD]
+    linarith only [hcap, mul_nonneg hc hYj.le, mul_neg_of_pos_of_neg (show 0 < g + j by linarith) hD]
   linarith
 
 theorem DP_pos_scalar {g X i j k b c α : ℝ} (hg : 0 < g) (hX : 0 < X) (hi : 0 ≤ i) (hj : 0 ≤ j)
@@ -81,13 +81,13 @@ theorem DP_pos_scalar {g X i j k b c α : ℝ} (hg : 0 < g) (hX : 0 < X) (hi : 0
   have h0 : 0 ≤ c * ((X + i) * j) := mul_nonneg hc.le (mul_nonneg (by linarith) hj)
   have hb : 0 ≤ b - α := by
     by_contra h; push Not at h
-    nlinarith [mul_neg_of_neg_of_pos h hT, mul_nonneg hc.le (mul_nonneg (by linarith : (0:ℝ) ≤ g + i) hk)]
-  have h1 : c * ((g + i) * k) ≤ (b - α) * (g * X - i ^ 2) := by nlinarith
+    linarith only [hcap, h0, mul_neg_of_neg_of_pos h hT, mul_nonneg hc.le (mul_nonneg (by linarith : (0:ℝ) ≤ g + i) hk)]
+  have h1 : c * ((g + i) * k) ≤ (b - α) * (g * X - i ^ 2) := by linarith only [hcap, h0]
   have h2 : (b - α) * (g * X - i ^ 2) ≤ (b - α) * ((g + i) * X) :=
-    mul_le_mul_of_nonneg_left (by nlinarith [mul_nonneg hi hX.le, sq_nonneg i]) hb
-  have h3 : (g + i) * (c * k) ≤ (g + i) * ((b - α) * X) := by nlinarith
+    mul_le_mul_of_nonneg_left (by linarith only [mul_nonneg hi hX.le, sq_nonneg i]) hb
+  have h3 : (g + i) * (c * k) ≤ (g + i) * ((b - α) * X) := by linarith only [hcap, h0, h2]
   have h4 := le_of_mul_le_mul_left h3 (by linarith : 0 < g + i)
-  nlinarith [mul_pos hα (show 0 < X + i by linarith)]
+  linarith only [h4, mul_pos hα (show 0 < X + i by linarith)]
 
 theorem n7_coef (F : S0xFac 9 s0x_S24 x) (hB : 0 < ⟪F.N 7, x 5 - x 0⟫) :
     0 < oblX2 x 5 + oblX6 x 5 + (1 - oblX0 x 5) * omega3 x := by
@@ -113,7 +113,7 @@ theorem n7_coef (F : S0xFac 9 s0x_S24 x) (hB : 0 < ⟪F.N 7, x 5 - x 0⟫) :
   have hκp : 0 < κ := by rw [hκ]; linarith
   have ha0 : a0 = - omega3 x * κ := by
     have : oblX0 x 3 * (a0 + omega3 x * κ) = 0 := by
-      nlinarith [hpw]
+      nlinarith only [hpw, hk, c0]
     rcases mul_eq_zero.1 this with h | h
     · exact absurd h hp.ne'
     · linarith

@@ -24,12 +24,12 @@ theorem z6u_core {g Y j k p q r w : ℝ} (hY : 0 < Y) (hj : 0 ≤ j) (hk : 0 ≤
     0 < r * Y - p * j + (1 - q) * k := by
   have h1 : 0 < w * Y - j := by
     by_contra hn; push Not at hn
-    nlinarith [mul_nonneg hY.le hrow, mul_nonneg (add_nonneg hY.le hj) (sub_nonneg.2 hn)]
+    linarith only [hcs, mul_nonneg hY.le hrow, mul_nonneg (add_nonneg hY.le hj) (sub_nonneg.2 hn)]
   have hr : r = p * w + 1 - q := by linarith
   have : r * Y - p * j + (1 - q) * k = p * (w * Y - j) + (1 - q) * (Y + k) := by rw [hr]; ring
   rw [this]
   have := mul_pos hp h1
-  nlinarith [mul_nonneg (sub_nonneg.2 hq) (add_nonneg hY.le hk)]
+  linarith only [this, mul_nonneg (sub_nonneg.2 hq) (add_nonneg hY.le hk)]
 
 /-- `z6(u) > 0` at `u = x3 - x2` (z relative to `x1`), from the fourth hole row,
 `q ≤ 1` and `OB1`. -/
@@ -62,7 +62,7 @@ theorem z6u_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x)
   have hcs : 0 < Gm x 2 2 * (Gm x 0 0 * Gm x 2 2 - Gm x 0 2 ^ 2) := by
     have := LC126Red.gm_quad F (Gm x 2 2) 0 (-Gm x 0 2) (by
       intro h; exact hY.ne' h.1)
-    nlinarith
+    linarith only [this]
   have hcs' : Gm x 0 2 ^ 2 < Gm x 0 0 * Gm x 2 2 := by
     have := (pos_iff_pos_of_mul_pos hcs).1 hY
     linarith
@@ -73,8 +73,8 @@ theorem z6u_pos (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRows x)
   have := z6u_core (g := ⟪x 0 - x 1, x 0 - x 1⟫) (Y := ⟪x 6 - x 1, x 6 - x 1⟫) (j := -⟪x 0 - x 1, x 6 - x 1⟫)
     (k := -⟪x 2 - x 1, x 6 - x 1⟫) (p := oblX0 x 3) (q := oblX2 x 3) (r := oblX6 x 3) (w := omega3 x)
     hY (by linarith [hO.2.1]) (by linarith [hO.2.2]) hp hq hw
-    (by nlinarith) (by linarith)
-  nlinarith
+    (by linarith only [hcs']) (by linarith)
+  linarith only [this]
 
 /-! ## (3) the narrowed residue -/
 

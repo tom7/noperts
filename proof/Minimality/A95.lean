@@ -255,7 +255,7 @@ private theorem uTp_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
   have hm0 : 0 < ((WallEdges.mm x + Yf x 3 0 * (1 - thx x))) * Gm x 1 1 +
       (WallEdges.hh x + Yf x 3 0 * thx x) * Gm x 1 2 := by
     by_contra hn; push Not at hn
-    linarith only [mul_nonneg (show 0 ≤ Gm x 2 2 - Gm x 1 2 by linarith) (neg_nonneg.2 hn),
+    linarith only [mul_nonneg (show 0 ≤ Gm x 2 2 - Gm x 1 2 by linarith only [g22, g12]) (neg_nonneg.2 hn),
       mul_pos hb hΔ, g22, g12, hmm, hn, hb, hΔ]
   have hneg : ⟪x 5 - x 2, ((WallEdges.mm x + Yf x 3 0 * (1 - thx x))) • (x 2 - x 1) +
       (WallEdges.hh x + Yf x 3 0 * thx x) • (x 6 - x 1)⟫ < 0 := by
@@ -449,7 +449,7 @@ theorem w0_z60 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   have hq3 : ⟪x 3 - x 0, w0 x⟫ = s * ⟪x 4 - x 0, w0 x⟫ + t * ⟪x 5 - x 0, w0 x⟫ := by
     rw [hx3, inner_add_left, real_inner_smul_left, real_inner_smul_left]
   simp only [inner_sub_left] at hq3 i3 dA dB dC
-  have hz50 : ⟪x 5, w0 x⟫ - ⟪x 0, w0 x⟫ = 1 - hh5 x := by linarith
+  have hz50 : ⟪x 5, w0 x⟫ - ⟪x 0, w0 x⟫ = 1 - hh5 x := by linarith only [dep25, dep0]
   rw [hz50] at hq3
   by_contra hn; push Not at hn
   linarith only [mul_nonneg hs.le (sub_nonneg.2 hn), mul_pos (sub_pos.2 ht1) (sub_pos.2 hh1), hP,
@@ -597,7 +597,7 @@ theorem guard_lex_n3neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDoma
     rw [← neg_sub (x 6) (x 2), inner_neg_right, inner_neg_right]; linarith [tie_E F]
   have hDJ : ⟪x 6, Jv x⟫ = ⟪x 2, Jv x⟫ := by
     have := Jv_perp F
-    rw [inner_sub_left] at this; linarith
+    rw [inner_sub_left] at this; linarith only [this]
   have hJ' : ⟪x 2, Jv x⟫ < ⟪x 5, Jv x⟫ := by
     rw [inner_neg_right, inner_neg_right] at hJ; linarith
   have z32 := w0_z32 F hCR

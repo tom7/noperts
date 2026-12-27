@@ -158,7 +158,7 @@ theorem a20row {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
       oblX0 x 3 * (1 + omega3 x) * oblX6 x 5 := by
     rcases mul_eq_zero.1 key with h | h
     · exact absurd h hκp.ne'
-    · linarith
+    · linarith only [h]
   have hC5 : 0 < oblX2 x 5 + oblX6 x 5 + oblX0 x 5 - 1 := by
     have h6 : F.f 2 (x 6) < 0 := F.neg 2 6 (by decide)
     have c6e : c6 = F.f 2 (x 6) - F.f 2 (x 1) := by rw [hc6, F.inner_sub]
@@ -178,9 +178,9 @@ theorem a20row {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s 
   have h4 : 0 ≤ oblX0 x 3 * ((oblX2 x 5 + oblX6 x 5 + oblX0 x 5 - 1) * omega3 x * (Gm x 1 1 + -Gm x 0 1) -
         (1 + omega3 x) * oblX6 x 5 * (Gm x 1 1 + -Gm x 0 1 - -Gm x 0 2 + -Gm x 1 2) -
         (oblX2 x 5 + oblX6 x 5 + oblX0 x 5 - 1) * (Gm x 0 0 + -Gm x 0 1)) := by
-    linarith [h3, mulJ, mulX]
+    linarith only [h3, mulJ, mulX]
   have := (mul_nonneg_iff_of_pos_left hp).1 h4
-  linarith
+  linarith only [this]
 
 /-! ### Part 7, conditional on `Residue236` and `η > 0` -/
 

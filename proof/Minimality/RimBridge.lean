@@ -48,11 +48,11 @@ theorem exists_smul_cross {n m d : ℝ³} (hc : cross n m ≠ 0) (hn : ⟪d, n�
   ext k
   fin_cases k
   · simp only [Fin.zero_eta, PiLp.smul_apply, smul_eq_mul, e0]
-    rw [div_mul_eq_mul_div, eq_div_iff hcc]; linarith [h0]
+    rw [div_mul_eq_mul_div, eq_div_iff hcc]; linarith only [h0]
   · simp only [Fin.mk_one, PiLp.smul_apply, smul_eq_mul, e1]
-    rw [div_mul_eq_mul_div, eq_div_iff hcc]; linarith [h1]
+    rw [div_mul_eq_mul_div, eq_div_iff hcc]; linarith only [h1]
   · simp only [Fin.reduceFinMk, PiLp.smul_apply, smul_eq_mul, e2]
-    rw [div_mul_eq_mul_div, eq_div_iff hcc]; linarith [h2]
+    rw [div_mul_eq_mul_div, eq_div_iff hcc]; linarith only [h2]
 
 private theorem rb_det3_smul_left (l : ℝ) (a b c : ℝ³) : det3 (l • a) b c = l * det3 a b c := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring

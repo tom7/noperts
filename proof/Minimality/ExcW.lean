@@ -207,8 +207,7 @@ private theorem Tsigns (F : S0xFac 9 s0x_S24 x) {κ : ℝ} (hκ0 : 0 < κ) (hκ1
       rw [nT, F.zero 5 2 (by decide), F.zero 5 6 (by decide), h3]; ring
     rw [e]; exact mul_neg_of_pos_of_neg hp (F.neg 5 0 (by decide))
   · rw [nT, F.zero 3 3 (by decide)]
-    nlinarith [mul_pos (sub_pos.2 hκ1) (neg_pos.2 (F.neg 3 2 (by decide))),
-      mul_pos hκ0 (neg_pos.2 (F.neg 3 6 (by decide)))]
+    linarith only [mul_pos (sub_pos.2 hκ1) (neg_pos.2 (F.neg 3 2 (by decide))), mul_pos hκ0 (neg_pos.2 (F.neg 3 6 (by decide)))]
   · rw [nT, F.zero 6 3 (by decide), F.zero 6 2 (by decide)]
     nlinarith [mul_pos hκ0 (neg_pos.2 (F.neg 6 6 (by decide)))]
   · rw [nT, F.zero 8 3 (by decide), F.zero 8 6 (by decide)]
@@ -293,7 +292,7 @@ theorem tcaseR (F : S0xFac 9 s0x_S24 x) (h2 : 0 < ⟪F.N 2, Vv x⟫)
     by_contra hn
     push Not at hn
     have h1 : 0 < oblX0 x 3 * (1 + omega3 x) := mul_pos hp (by linarith)
-    linarith only [mul_nonneg (neg_nonneg.2 hn) (show (0:ℝ) ≤ 1 + omega4 x by linarith), hl,
+    linarith only [mul_nonneg (neg_nonneg.2 hn) (show (0:ℝ) ≤ 1 + omega4 x by linarith only [hl]), hl,
       hwe, hkey, h1, hn]
   have hκ0 : 0 < κ := by linarith
   have hκ1 : κ < 1 := by linarith
@@ -325,13 +324,13 @@ theorem tcaseR (F : S0xFac 9 s0x_S24 x) (h2 : 0 < ⟪F.N 2, Vv x⟫)
   have hTT : ⟪Tv x κ, Tv x κ⟫ = γ * ⟪x 0 - x 6, Tv x κ⟫ := by
     have h := congrArg (fun y => ⟪y, Tv x κ⟫) hdec
     simp only [inner_add_left, real_inner_smul_left] at h
-    rw [hMT] at h; linarith
+    rw [hMT] at h; linarith only [h]
   have hP7 : ⟪F.N 7, x 0 - x 6⟫ < 0 := by
     rw [F.inner_sub, F.zero 7 6 (by decide)]; linarith [F.neg 7 0 (by decide)]
   have hγ7 : 0 = α * ⟪F.N 7, x 4 - x 0⟫ + γ * ⟪F.N 7, x 0 - x 6⟫ := by
     have h := congrArg (fun y => ⟪F.N 7, y⟫) hdec
     simp only [inner_add_right, real_inner_smul_right] at h
-    rw [t7] at h; linarith
+    rw [t7] at h; linarith only [h]
   have hγ0 : 0 ≤ γ := by
     by_contra hn; push Not at hn
     linarith only [hγ7, mul_nonneg hαpos.le hMN, mul_pos_of_neg_of_neg hn hP7]
@@ -404,7 +403,7 @@ theorem tcaseS (F : S0xFac 9 s0x_S24 x) (h2 : 0 < ⟪F.N 2, Vv x⟫)
     by_contra hn
     push Not at hn
     have h1 : 0 < oblX0 x 3 * (1 + omega3 x) := mul_pos hp (by linarith)
-    linarith only [mul_nonneg (neg_nonneg.2 hn) (show (0:ℝ) ≤ 1 + omega5 x by linarith), hv,
+    linarith only [mul_nonneg (neg_nonneg.2 hn) (show (0:ℝ) ≤ 1 + omega5 x by linarith only [hv]), hv,
       hwe, hkey, h1, hn]
   have hκ0 : 0 < κ := by linarith
   have hκ1 : κ < 1 := by linarith
@@ -436,13 +435,13 @@ theorem tcaseS (F : S0xFac 9 s0x_S24 x) (h2 : 0 < ⟪F.N 2, Vv x⟫)
   have hTT : ⟪Tv x κ, Tv x κ⟫ = γ * ⟪x 0 - x 2, Tv x κ⟫ := by
     have h := congrArg (fun y => ⟪y, Tv x κ⟫) hdec
     simp only [inner_add_left, real_inner_smul_left] at h
-    rw [hMT] at h; linarith
+    rw [hMT] at h; linarith only [h]
   have hP7 : ⟪F.N 7, x 0 - x 2⟫ < 0 := by
     rw [F.inner_sub, F.zero 7 2 (by decide)]; linarith [F.neg 7 0 (by decide)]
   have hγ7 : 0 = α * ⟪F.N 7, x 5 - x 0⟫ + γ * ⟪F.N 7, x 0 - x 2⟫ := by
     have h := congrArg (fun y => ⟪F.N 7, y⟫) hdec
     simp only [inner_add_right, real_inner_smul_right] at h
-    rw [t7] at h; linarith
+    rw [t7] at h; linarith only [h]
   have hγ0 : 0 ≤ γ := by
     by_contra hn; push Not at hn
     linarith only [hγ7, mul_nonneg hαpos.le hMN, mul_pos_of_neg_of_neg hn hP7]

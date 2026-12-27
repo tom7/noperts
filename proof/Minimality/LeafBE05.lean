@@ -557,7 +557,7 @@ theorem det_A (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
     have h1 : oblX2 x 4 + oblX6 x 4 - 1 < oblX0 x 4 * omega3 x :=
       lt_of_mul_lt_mul_left (by linarith : oblX0 x 3 * (oblX2 x 4 + oblX6 x 4 - 1) < oblX0 x 3 * (oblX0 x 4 * omega3 x)) hp.le
     linarith only [mul_pos hd1 (sub_pos.2 h1),
-      mul_pos ha (show 0 < oblX2 x 5 + oblX6 x 5 - (oblX0 x 5 - 1) * omega3 x by linarith),
+      mul_pos ha (show 0 < oblX2 x 5 + oblX6 x 5 - (oblX0 x 5 - 1) * omega3 x by linarith only [hco]),
       hco, hd1, h1, ha]
   refine ⟨det24 x, ?_, ?_, ?_, ?_⟩
   · -- g0
@@ -618,10 +618,10 @@ private theorem det_C (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
   · refine lex2 (Or.inr ⟨by rw [d3z]; ring, ?_⟩)
     rw [sw13]; have := (ph (x 6 - x 2)).2.1 p2; linarith only [this]
   · refine lex2 (Or.inr ⟨by rw [d3z]; ring, ?_⟩)
-    rw [sw13]; have := (ph (x 4 - x 6)).2.1 p3; nlinarith
+    rw [sw13]; have := (ph (x 4 - x 6)).2.1 p3; linarith only [this]
   · refine Or.inr ⟨by rw [d3z]; ring, Or.inr ⟨?_, ?_⟩⟩
     · rw [sw13, (ph (x 0 - x 4)).2.2 p4]; ring
-    · rw [hneg, negL]; have := (ph e).2.1 he; nlinarith
+    · rw [hneg, negL]; have := (ph e).2.1 he; linarith only [this]
 
 private theorem det_D (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
     (e : ℝ³) (he : 0 < ⟪F.N 3, e⟫) :
@@ -636,14 +636,14 @@ private theorem det_D (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (h : PW x F s t)
   · refine lex2 (Or.inr ⟨by rw [hn0, d3zD]; ring, ?_⟩)
     rw [vD]; have := (ph (x 2 - x 1)).1 p5; linarith only [this]
   · refine lex2 (Or.inr ⟨by rw [hn0, d3zD]; ring, ?_⟩)
-    rw [vD]; have := (ph (x 5 - x 2)).2.1 p6; nlinarith
+    rw [vD]; have := (ph (x 5 - x 2)).2.1 p6; linarith only [this]
   · refine Or.inr ⟨by rw [hn0, d3zD]; ring, Or.inr ⟨?_, ?_⟩⟩
     · rw [vD, (ph (x 4 - x 0)).2.2 p7]; ring
-    · rw [hn0, negM]; have := (ph e).2.1 he; nlinarith
+    · rw [hn0, negM]; have := (ph e).2.1 he; linarith only [this]
   · refine lex2 (Or.inr ⟨by rw [hn0, d3zD]; ring, ?_⟩)
-    rw [vD]; have := (ph (x 6 - x 4)).1 p8; nlinarith
+    rw [vD]; have := (ph (x 6 - x 4)).1 p8; linarith only [this]
   · refine lex2 (Or.inr ⟨by rw [hn0, d3zD]; ring, ?_⟩)
-    rw [vD]; have := (ph (x 1 - x 6)).1 p9; nlinarith
+    rw [vD]; have := (ph (x 1 - x 6)).1 p9; linarith only [this]
 
 end Dets
 

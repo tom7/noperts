@@ -459,17 +459,17 @@ theorem hasInwardMotion_cornerView_frame (V : Finset ℝ³) (o pa pb pc : ℝ³)
           -(wac * wbc * wab - wac - wbc - wab - 2) * A + da * (1 - (B + C - wbc * A)) := by
         simp only [da, db, dc]; ring
       rw [hid]
-      nlinarith [mul_pos hnΔ hA, mul_nonneg hda.le (sub_nonneg.mpr s1)]
+      linarith only [mul_pos hnΔ hA, mul_nonneg hda.le (sub_nonneg.mpr s1)]
     · have hid : B * (da + dc) + db * (1 - A - C) =
           -(wac * wbc * wab - wac - wbc - wab - 2) * B + db * (1 - (A + C - wac * B)) := by
         simp only [da, db, dc]; ring
       rw [hid]
-      nlinarith [mul_pos hnΔ hB, mul_nonneg hdb.le (sub_nonneg.mpr s2)]
+      linarith only [mul_pos hnΔ hB, mul_nonneg hdb.le (sub_nonneg.mpr s2)]
     · have hid : C * (da + db) + dc * (1 - A - B) =
           -(wac * wbc * wab - wac - wbc - wab - 2) * C + dc * (1 - (A + B - wab * C)) := by
         simp only [da, db, dc]; ring
       rw [hid]
-      nlinarith [mul_pos hnΔ hC, mul_nonneg hdc.le (sub_nonneg.mpr s3)]
+      linarith only [mul_pos hnΔ hC, mul_nonneg hdc.le (sub_nonneg.mpr s3)]
 
 end Minimality
 

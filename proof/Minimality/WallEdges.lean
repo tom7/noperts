@@ -769,7 +769,7 @@ private theorem closer_T5 (H : WallH x F) {s t : ℝ} (hs : 0 < s)
     · refine lp_neg ?_
       rw [f1]; linarith only [mul_nonneg hν (neg_nonneg.2 (nW0 F hS).le), mul_pos hA (neg_pos.2 (nE0 F)), hν, hA]
     · refine lp_neg ?_
-      rw [f1, nW2 F H.h2]; nlinarith [mul_pos hA (neg_pos.2 (Tie236.n2_E F))]
+      rw [f1, nW2 F H.h2]; linarith only [mul_pos hA (neg_pos.2 (Tie236.n2_E F))]
     · refine fd_of ?_ ?_
       · rw [f1, nE5 F]; linarith only [mul_nonneg hν (neg_nonneg.2 (nW5 F hS).le), hν]
       · intro h0
@@ -899,7 +899,7 @@ private theorem A4_pos (H : WallH x F) (hδ : 0 ≤ dlt x)
   rcases hδ.lt_or_eq with h | h
   · linarith
   · rw [A4_eq F H.hO H.hR, ← h]
-    nlinarith [mul_pos (F4_pos F H.hO H.hR H.hC) H.Qp]
+    linarith only [mul_pos (F4_pos F H.hO H.hR H.hC) H.Qp]
 
 private theorem nu_pos_pair (H : WallH x F) (hχ : 0 ≤ chi x) (hA4 : 0 < ⟪x 4 - x 0, Wv x⟫)
     (hA5 : 0 < ⟪x 5 - x 0, Wv x⟫) (hμ : 0 ≤ ⟪x 4 - x 0, x 6 - x 2⟫) :

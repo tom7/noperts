@@ -172,7 +172,7 @@ private theorem n8_pure {u0 u2 k p q r a b c A B : ℝ} (h80 : u0 - k < 0) (h82 
   have hrhs : (B * (a + c - 1) - A * b) * (p * u0 + (q + r - 1) * u2) +
         (A * (q + r - 1) - p * B) * ((a + c - 1) * u0 + b * u2) < 0 := by
     rcases c1.lt_or_eq with c1' | c1'
-    · nlinarith only [mul_nonneg c2 (neg_nonneg.mpr hE2.le), c2, hE2, hE1, c1']
+    · nlinarith only [hE1, c1', mul_nonneg c2 (neg_nonneg.mpr hE2.le)]
     · rcases c2.lt_or_eq with c2' | c2'
       · nlinarith only [h4, hE1, hE2, c2']
       · exfalso

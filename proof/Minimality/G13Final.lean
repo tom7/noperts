@@ -184,7 +184,7 @@ private theorem twoMax_pure {d e f p q r o4 W0 W2 W6 : ℝ} (hf : 0 < f) (ho4 : 
     (h53 : d * W0 + e * W2 + f * W6 ≤ p * W0 + q * W2 + r * W6) : False := by
   have hK : f * (q - 1) - r * (e - 1) < 0 := by
     by_contra h; push Not at h
-    nlinarith [mul_nonneg ho4.le h]
+    linarith only [hΔ, hS, mul_nonneg ho4.le h]
   have hQ : 0 ≤ (r - f) * (W2 - (d * W0 + e * W2 + f * W6)) +
       f * ((p * W0 + q * W2 + r * W6) - (d * W0 + e * W2 + f * W6)) :=
     add_nonneg (mul_nonneg (sub_nonneg.mpr hfr) (by linarith)) (mul_nonneg hf.le (by linarith))
@@ -193,12 +193,12 @@ private theorem twoMax_pure {d e f p q r o4 W0 W2 W6 : ℝ} (hf : 0 < f) (ho4 : 
       (f * (q - 1) - r * (e - 1)) * W2 - (d * r - p * f) * W0 := by ring
   rw [hid] at hQ
   rcases le_total 0 W0 with hW0 | hW0
-  · nlinarith [mul_neg_of_neg_of_pos hK (lt_of_le_of_lt hW0 hF2), mul_nonneg hΔ.le hW0]
+  · linarith only [hQ, mul_neg_of_neg_of_pos hK (lt_of_le_of_lt hW0 hF2), mul_nonneg hΔ.le hW0]
   · have hid2 : (f * (q - 1) - r * (e - 1)) * W2 - (d * r - p * f) * W0 =
         (f * (q - 1) - r * (e - 1)) * (o4 * W0 + W2) -
           (o4 * (f * (q - 1) - r * (e - 1)) + (d * r - p * f)) * W0 := by ring
     rw [hid2] at hQ
-    nlinarith [mul_neg_of_neg_of_pos hK hu, mul_nonneg (neg_nonneg.mpr hS) (neg_nonneg.mpr hW0)]
+    linarith only [hQ, mul_neg_of_neg_of_pos hK hu, mul_nonneg (neg_nonneg.mpr hS) (neg_nonneg.mpr hW0)]
 
 /-! ### 5. Frame forms -/
 
@@ -293,7 +293,7 @@ private theorem noTwoMax2_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : Core
   have hS : omega4 x * (Yf x 5 2 * (Yf x 3 1 - 1) - Yf x 3 2 * (Yf x 5 1 - 1)) +
       (Yf x 5 0 * Yf x 3 2 - Yf x 3 0 * Yf x 5 2) ≤ 0 := by
     by_contra hE; push Not at hE
-    nlinarith [mul_pos hk hE]
+    linarith only [h1, mul_pos hk hE]
   have g2 := (zA_le_iff x 5 2).mp (by
     have := LPv_nonneg l25
     unfold zA; rw [inner_sub_left] at this; linarith)

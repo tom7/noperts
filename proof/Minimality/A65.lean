@@ -473,7 +473,7 @@ theorem close_tie4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
   have h43 : ⟪x 4, Tv x⟫ < ⟪x 3, Tv x⟫ := by
     have L := depth3 hx3 (Tv x)
     rw [inner_sub_left, inner_sub_left, inner_sub_left] at L
-    linarith only [mul_pos ht (show 0 < ⟪x 5, Tv x⟫ - ⟪x 4, Tv x⟫ by linarith),
+    linarith only [mul_pos ht (show 0 < ⟪x 5, Tv x⟫ - ⟪x 4, Tv x⟫ by linarith only [h4, h5']),
       mul_pos hst (sub_pos.2 d4), h4, h5', L, ht, hst, d4]
   have hU := upN F hCR hq hr hR hs1 ht1 R (x 4 - x 6)
   have hD := dnN F hCR hq hr hR hs1 ht1 R (x 4 - x 6) h3 h5
@@ -513,7 +513,7 @@ theorem close_tie5 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
   have h53 : ⟪x 5, Tv x⟫ < ⟪x 3, Tv x⟫ := by
     have L := depth3 hx3 (Tv x)
     rw [inner_sub_left, inner_sub_left, inner_sub_left] at L
-    linarith only [mul_pos hs (show 0 < ⟪x 4, Tv x⟫ - ⟪x 5, Tv x⟫ by linarith),
+    linarith only [mul_pos hs (show 0 < ⟪x 4, Tv x⟫ - ⟪x 5, Tv x⟫ by linarith only [h5', h4]),
       mul_pos hst (sub_pos.2 d5), h5', h4, L, hs, hst, d5]
   have hU := upN F hCR hq hr hR hs1 ht1 R (x 5 - x 2)
   have hD := dnN F hCR hq hr hR hs1 ht1 R (x 5 - x 2) h3 h5
@@ -655,7 +655,7 @@ private theorem simTie_hH (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
   rw [eW, e32, d3, z6H] at hTW
   by_contra h; push Not at h
   linarith only [mul_pos hp (sub_pos.2 hh),
-    mul_nonneg (show 0 ≤ oblX0 x 3 + oblX2 x 3 + oblX6 x 3 - 1 by linarith) (neg_nonneg.2 h),
+    mul_nonneg (show 0 ≤ oblX0 x 3 + oblX2 x 3 + oblX6 x 3 - 1 by linarith only [hp, hqr]) (neg_nonneg.2 h),
     hTW, hp, hh, hqr, h]
 
 /-- The case `U = V` of step 2c: `a = d > 1`. -/
@@ -705,7 +705,7 @@ private theorem simTie_UV (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
       (⟪F.N 3, x 2 - x 1⟫ - ⟪F.N 3, x 0 - x 1⟫) * ⟪x 2 - x 1, Tv x⟫ := by
     linear_combination ⟪F.N 3, x 2 - x 1⟫ * e5h - ⟪x 2 - x 1, Tv x⟫ * E5
   have hY : (⟪F.N 3, x 2 - x 1⟫ - ⟪F.N 3, x 0 - x 1⟫) * ⟪x 2 - x 1, Tv x⟫ ≠ 0 :=
-    mul_ne_zero (by linarith) hH.ne'
+    mul_ne_zero (by linarith only [hκ, hU]) hH.ne'
   have hX : ⟪F.N 3, x 2 - x 1⟫ * ⟪x 0 - x 1, Tv x⟫ - ⟪F.N 3, x 0 - x 1⟫ * ⟪x 2 - x 1, Tv x⟫ ≠ 0 :=
     fun h0 => hY (by rw [← ea, h0, mul_zero])
   refine ⟨mul_right_cancel₀ hX (ea.trans ed.symm), ?_⟩
@@ -820,8 +820,7 @@ theorem core_R {A B C n T P4 P5 : ℝ³} (hli : LinearIndependent ℝ ![A, B, C]
     set δ := (c * d - f * a) / (2 * (|a| + 1)) with hδdef
     have hδ2 : δ * (2 * (|a| + 1)) = c * d - f * a := by rw [hδdef]; field_simp
     have haδ : a * δ < c * d - f * a := by
-      nlinarith only [le_abs_self a, abs_nonneg a, mul_pos hδ (show (0:ℝ) < |a| + 1 by positivity),
-        hcd, hδ, hδ2]
+      nlinarith only [hδ, hδ2, le_abs_self a, abs_nonneg a]
     have hk : (a * ((δ - (e - 1) * 1) / d) + b * 1 - 1) * d = a * δ - (c * d - f * a) := by
       have h0 : (a * ((δ - (e - 1) * 1) / d) + b * 1 - 1) * d = a * δ - a * (e - 1) + b * d - d := by
         field_simp
@@ -829,7 +828,7 @@ theorem core_R {A B C n T P4 P5 : ℝ³} (hli : LinearIndependent ℝ ![A, B, C]
     have : a * ((δ - (e - 1) * 1) / d) + b * 1 - 1 < 0 := by
       by_contra hh; push Not at hh
       linarith only [mul_nonneg hh hd.le, haδ, hk, hh, hd]
-    linarith
+    linarith only [this]
 
 /-! ## 2c, case `U < V`: the split on `rimP` -/
 
@@ -1013,12 +1012,12 @@ private theorem simTie_lt (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDo
     rw [hA] at e4h
     have : (oblX0 x 4 * h + oblX2 x 4 + oblX6 x 4 - 1) * ⟪x 2 - x 1, Tv x⟫ = 0 := by linarith only [e4h]
     have := (mul_eq_zero.1 this).resolve_right hH.ne'
-    linarith
+    linarith only [this]
   have e5 : oblX0 x 5 * h + oblX2 x 5 + oblX6 x 5 = 1 := by
     rw [hA] at e5h
     have : (oblX0 x 5 * h + oblX2 x 5 + oblX6 x 5 - 1) * ⟪x 2 - x 1, Tv x⟫ = 0 := by linarith
     have := (mul_eq_zero.1 this).resolve_right hH.ne'
-    linarith
+    linarith only [this]
   have hP1 := P1_025 F hf
   have hcd : oblX6 x 5 * oblX0 x 4 < oblX6 x 4 * oblX0 x 5 := by
     have key : (1 - h) * (oblX6 x 4 * oblX0 x 5 - oblX6 x 5 * oblX0 x 4) =
@@ -1740,7 +1739,7 @@ private theorem simTie_ad1 (hT : SimTieAD1Res) (F : S0xFac 9 s0x_S24 x) {s t : �
     rw [z6H, hd, hZ0] at d
     have : (u + v + oblX2 x 5 + oblX6 x 5 - 1) * ⟪x 2 - x 1, Tv x⟫ = 0 := by linarith only [d, e]
     have := (mul_eq_zero.1 this).resolve_right hH.ne'
-    linarith
+    linarith only [this]
   have e46 : x 4 - x 6 = Ap + (u + oblX2 x 4) • (x 2 - x 6) := by
     have h4' := hrep' F 4; unfold capView at h4'; rw [ha] at h4'
     have hc : oblX6 x 4 = 1 - v - (u + oblX2 x 4) := by linarith
@@ -1749,7 +1748,7 @@ private theorem simTie_ad1 (hT : SimTieAD1Res) (F : S0xFac 9 s0x_S24 x) {s t : �
     module
   have e52 : x 5 - x 2 = Ap + (u + oblX2 x 5 - 1) • (x 2 - x 6) := by
     have h5' := hrep' F 5; unfold capView at h5'; rw [hd] at h5'
-    have hf : oblX6 x 5 = 1 - v - (u + oblX2 x 5) := by linarith
+    have hf : oblX6 x 5 = 1 - v - (u + oblX2 x 5) := by linarith only [huv5]
     rw [show x 5 - x 2 = (x 5 - x 1) - (x 2 - x 1) by abel, h5',
       show x 2 - x 6 = (x 2 - x 1) - (x 6 - x 1) by abel, hA, hf]
     module

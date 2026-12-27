@@ -233,8 +233,8 @@ theorem hD4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     rw [show x 3 - x 2 = -(x 2 - x 3) by abel, show x 6 - x 2 = -(x 2 - x 6) by abel, inner_neg_left,
       inner_neg_right, neg_neg]
   constructor
-  · rw [e1, ← hlam]; nlinarith
-  · rw [e2, ← hlam]; nlinarith
+  · rw [e1, ← hlam]; nlinarith only [c2, hr', hd]
+  · rw [e2, ← hlam]; nlinarith only [c1, hq', hd]
 
 /-- **K1 side**: on the bare Res236W context, `P4 > 0` gives `LexAny`. -/
 theorem p4_lexAny (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)

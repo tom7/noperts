@@ -293,7 +293,7 @@ theorem alpha_pos {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU : 0
     linarith only [mul_pos hb hh, mul_nonneg hc.le hV, e4, h, hb, hh, hc, hV]
   have hV0 : Vq F ≤ 0 := by
     by_contra hh; push Not at hh
-    nlinarith [mul_pos hc hh, mul_nonneg hb.le hU]
+    linarith only [e4, h, mul_pos hc hh, mul_nonneg hb.le hU]
   have hU1 : Uq F = 0 := le_antisymm hU0 hU
   have hV1 : Vq F = 0 := le_antisymm hV0 hV
   rw [hU1, hV1] at e3
@@ -551,7 +551,7 @@ private theorem row1_W0 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (
         by_contra hh
         push Not at hh
         linarith only [mul_pos hl hk4,
-          mul_nonneg hu.le (show 0 ≤ F.f 4 (x 2) - F.f 4 (x 1) by linarith), hh, h', hl, hk4,
+          mul_nonneg hu.le (show 0 ≤ F.f 4 (x 2) - F.f 4 (x 1) by linarith only [hh]), hh, h', hl, hk4,
           hu]
     have z04 : LexPos3 ⟪x 4 - x 0, W0 x⟫ ⟪x 4 - x 0, dirv x 0 1 0⟫ ⟪x 4 - x 0, dirv x 0 0 1⟫ := by
       rcases z4.lt_or_eq with h | h
@@ -624,8 +624,8 @@ theorem Rs_uv {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) :
   by_contra hv
   push Not at hv
   linarith only [mul_nonneg hf.le k0, mul_nonneg j0 hs,
-    mul_pos (show 0 < Gm x 0 0 + -Gm x 0 1 - omega3 x * (-Gm x 0 2) by linarith) hu,
-    mul_nonneg (show 0 ≤ (Gm x 1 1 + -Gm x 0 1) - (-Gm x 0 2) by linarith) (neg_nonneg.2 hv),
+    mul_pos (show 0 < Gm x 0 0 + -Gm x 0 1 - omega3 x * (-Gm x 0 2) by linarith only [i0, hwj]) hu,
+    mul_nonneg (show 0 ≤ (Gm x 1 1 + -Gm x 0 1) - (-Gm x 0 2) by linarith only [hj]) (neg_nonneg.2 hv),
     htie, hf, k0, j0, hs, i0, hwj, hu, hj, hv]
 
 private theorem Rs_N7 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) : ⟪F.N 7, Rs x⟫ ≤ 0 := by
@@ -710,7 +710,7 @@ private theorem Rs_N6 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU
   have e : Rs x = (x 5 - x 2) + (1 - lam x) • (x 2 - x 0) := by unfold Rs; module
   rw [e, inner_add_right, real_inner_smul_right, F.inner_sub, F.inner_sub, F.zero 6 5 (by decide),
     F.zero 6 2 (by decide)]
-  nlinarith [mul_pos (sub_pos.2 hlam) (neg_pos.2 (F.neg 6 0 (by decide)))]
+  linarith only [mul_pos (sub_pos.2 hlam) (neg_pos.2 (F.neg 6 0 (by decide)))]
 
 private theorem Rs_N8 {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hL : LH x F s t) (hU : 0 ≤ Uq F) (hV : 0 ≤ Vq F)
     (hD5 : Dg5 x ≤ 0) : 0 < ⟪F.N 8, Rs x⟫ := by

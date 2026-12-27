@@ -32,7 +32,7 @@ theorem wall_small1 {a : ℝ} (b : ℝ) {η : ℝ} (h0 : 0 < η) (h1 : η ≤ a 
     0 < a + η * b := by
   have hb : 0 < |b| + 1 := by positivity
   have h2 : η * (|b| + 1) ≤ a := (le_div_iff₀ hb).1 h1
-  nlinarith [mul_nonneg h0.le (abs_nonneg b), mul_le_mul_of_nonneg_left (neg_abs_le b) h0.le]
+  linarith only [h0, h2, mul_le_mul_of_nonneg_left (neg_abs_le b) h0.le]
 
 theorem wall_Dpos_scalar {g Y i j k e f β : ℝ} (hg : 0 < g) (hY : 0 < Y) (hi : 0 ≤ i) (hj : 0 ≤ j)
     (he : 0 < e) (hf : 0 < f) (hβ : 0 < β)
@@ -74,7 +74,7 @@ theorem wall_V {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (h : UVCtx x F s t) (hU : Uq
   have hp1 : oblX0 x 3 < 1 := hL.p1
   have hV0 : 0 < Vq F := by
     by_contra hV; push Not at hV
-    nlinarith [mul_nonneg (neg_nonneg.2 hV) r0.le]
+    linarith only [e3, hp1, mul_nonneg (neg_nonneg.2 hV) r0.le]
   have hgt := (A11.pq_pr_gt hL.cr hL.q1 hL.r1).2
   have y := TailK1aClose.yf_obl F 3
   rw [y.1, y.2.2] at hgt

@@ -98,7 +98,7 @@ theorem split12536 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
     (det3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)) 1 (by linarith) (by linarith) (by linarith) ?_
     (by linarith) (by linarith) (by linarith) ?_
   · intro t
-    fin_cases t <;> simp [patA79] <;> linarith
+    fin_cases t <;> simp [patA79] <;> linarith only [n0, n1, n2, n3, n4, n5, n6, n7, n8]
   · linarith
   · simp only [inner_sub_left] at z1 ⊢; linarith
 

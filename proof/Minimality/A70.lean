@@ -31,7 +31,7 @@ theorem z0_neg (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   obtain ⟨-, h00, -, -, h01, h02⟩ := A585.slice_data F hCR.1
   rw [hR, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
     real_inner_smul_right]
-  nlinarith [mul_pos hx h00, mul_nonneg hy (neg_nonneg.2 h01), mul_nonneg hf (neg_nonneg.2 h02)]
+  linarith only [mul_pos hx h00, mul_nonneg hy (neg_nonneg.2 h01), mul_nonneg hf (neg_nonneg.2 h02)]
 
 /-- `z3 > z4` from `z5 > z4`, `z4 > z1`, `z0 < z1`-side: the identity
 `z3 - z4 = t (z5 - z4) + (s + t - 1)(z4 - z0)`. -/
@@ -44,7 +44,7 @@ theorem z3_gt_z4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   have e : ⟪x 3 - x 0, R⟫ = s * ⟪x 4 - x 0, R⟫ + t * ⟪x 5 - x 0, R⟫ := by
     rw [hx3, inner_add_left, real_inner_smul_left, real_inner_smul_left]
   simp only [inner_sub_left] at e h0 h41 h54 ⊢
-  nlinarith [mul_pos ht h54, mul_pos hst (show 0 < ⟪x 4, R⟫ - ⟪x 0, R⟫ by linarith)]
+  linarith only [e, mul_pos ht h54, mul_pos hst (show 0 < ⟪x 4, R⟫ - ⟪x 0, R⟫ by linarith)]
 
 /-- The four automatic facet signs. -/
 theorem auto_facets (F : S0xFac 9 s0x_S24 x) {xs y f : ℝ} (hx : 0 < xs) (hy : 0 < y) (hf : 0 < f) {R : ℝ³}
@@ -58,14 +58,14 @@ theorem auto_facets (F : S0xFac 9 s0x_S24 x) {xs y f : ℝ} (hx : 0 < xs) (hy : 
       real_inner_smul_right, F.inner_sub, F.inner_sub, F.inner_sub]
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [e, F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide)]
-    nlinarith [mul_pos hf (neg_pos.2 (F.neg 0 6 (by decide)))]
+    linarith only [mul_pos hf (neg_pos.2 (F.neg 0 6 (by decide)))]
   · rw [e, F.zero 1 0 (by decide), F.zero 1 1 (by decide), F.zero 1 6 (by decide)]
     nlinarith [mul_pos hy (neg_pos.2 (F.neg 1 2 (by decide)))]
   · rw [e, F.zero 5 1 (by decide), F.zero 5 2 (by decide), F.zero 5 6 (by decide)]
     nlinarith [mul_pos hx (neg_pos.2 (F.neg 5 0 (by decide)))]
   · rw [e, F.zero 7 2 (by decide), F.zero 7 6 (by decide)]
     rw [F.inner_sub] at hA7
-    nlinarith [mul_pos hx (neg_pos.2 hA7), mul_pos (add_pos hy hf) (neg_pos.2 (F.neg 7 1 (by decide)))]
+    linarith only [mul_pos hx (neg_pos.2 hA7), mul_pos (add_pos hy hf) (neg_pos.2 (F.neg 7 1 (by decide)))]
 
 /-- The two automatic determinant rises (edges `25` and `61`), times `dd`. -/
 theorem auto_dets (F : S0xFac 9 s0x_S24 x) {xs y f : ℝ} (hx : 0 < xs) (hf : 0 < f) {R : ℝ³}
@@ -86,8 +86,8 @@ theorem auto_dets (F : S0xFac 9 s0x_S24 x) {xs y f : ℝ} (hx : 0 < xs) (hf : 0 
   have E61 : x 1 - x 6 = (0 : ℝ) • (x 0 - x 1) + (0 : ℝ) • (x 2 - x 1) + (-1 : ℝ) • (x 6 - x 1) := by module
   constructor
   · rw [det3_cc E25 hB hRc]
-    nlinarith [mul_pos (add_pos (mul_pos hd hf) (mul_pos hx hf5)) hdd0]
+    linarith only [mul_pos (add_pos (mul_pos hd hf) (mul_pos hx hf5)) hdd0]
   · rw [det3_cc E61 hB hRc]
-    nlinarith [mul_pos hx hdd0]
+    linarith only [mul_pos hx hdd0]
 
 end Minimality.A70

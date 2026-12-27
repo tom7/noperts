@@ -133,10 +133,10 @@ theorem det3_sign_ridge {N nf : ℕ} {S : Fin nf → Finset (Fin N)} {x : Fin N 
       rcases hy with hy | hy'
       · have hf : F.f t (x y) < 0 := F.neg t y hy
         have hf' : F.f t' (x y) ≤ 0 := F.le t' y
-        nlinarith [h_opp.1, h_opp.2]
+        nlinarith only [h_inner, h_expand, hf, hf', h_opp.1, h_opp.2]
       · have hf : F.f t (x y) ≤ 0 := F.le t y
         have hf' : F.f t' (x y) < 0 := F.neg t' y hy'
-        nlinarith [h_opp.1, h_opp.2]
+        nlinarith only [h_inner, h_expand, hf, hf', h_opp.1, h_opp.2]
     linarith [h_inner, h_expand]
   · obtain ⟨κ, hκ_ne, hκ_eq⟩ := det3_ridge_facets F t t' P Q hP hQ u hu_cross hl
     refine ⟨-κ, neg_ne_zero.mpr hκ_ne, fun y hy => ?_⟩
@@ -315,10 +315,10 @@ theorem lemmaR_quad_signs {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {u : �
       ring
     have hk_neg : k < 0 := by
       rw [h2] at hN2
-      nlinarith
+      nlinarith only [hN6, hN2, hf2, hf6, h6]
     have hk_pos : 0 < k := by
       rw [h6] at hN6
-      nlinarith
+      nlinarith only [hN2, hN6, hf2, hf6, h2]
     linarith
 
   obtain ⟨σ₀, hσ₀_ne, hσ₀⟩ := det3_sign_ridge F 4 8 6 4 ⟨by decide, by decide⟩ ⟨by decide, by decide⟩ u ⟨hN4, hN8⟩ hne_64

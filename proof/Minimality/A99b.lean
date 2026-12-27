@@ -68,7 +68,7 @@ theorem tau_pos_of (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
     have : oblX0 x 5 = Yf x 5 0 := ((TailK1aClose.yf_obl F 5).1).symm
     linarith
   have : 0 < s * tau x := by
-    rw [key]; nlinarith [mul_nonneg hν.le (sub_nonneg.2 hp1), mul_pos hL (sub_pos.2 hd)]
+    rw [key]; linarith only [mul_nonneg hν.le (sub_nonneg.2 hp1), mul_pos hL (sub_pos.2 hd)]
   exact pos_of_mul_pos_right this hs.le |> fun h => by simpa using h
 
 /-- the `p >= 1` branch (`B5`, `pe < dq` not needed: `d > p` alone gives `tau > 0`) -/

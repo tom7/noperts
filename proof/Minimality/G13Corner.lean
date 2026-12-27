@@ -115,7 +115,7 @@ private theorem det_gen (F : S0xFac 9 s0x_S24 x) (B : TCBase F) {v1 : ℝ³} (hv
     have hvN : ⟪v1, F.N 0⟫ < 0 := by rw [real_inner_comm]; exact hv
     rw [hz, inner_zero_left, hVN] at h1
     have := real_inner_self_pos.mpr B.hVne
-    nlinarith [mul_neg_of_pos_of_neg this hvN]
+    linarith only [h1, mul_neg_of_pos_of_neg this hvN]
   have : Minimality.det3 (V012 x) v1 (Minimality.cross (V012 x) v1) =
       ⟪Minimality.cross (V012 x) v1, Minimality.cross (V012 x) v1⟫ := rfl
   rw [this]; exact (real_inner_self_pos.mpr hcr).ne'
@@ -175,7 +175,7 @@ private theorem n3_n6_not_par (F : S0xFac 9 s0x_S24 x) (B : TCBase F)
   have h2 := np6 F
   have h3 := F.neg 3 2 (by decide)
   have h4 := F.neg 6 0 (by decide)
-  nlinarith [mul_pos (neg_pos.2 h4) (neg_pos.2 h3)]
+  linarith only [h1, mul_pos (neg_pos.2 h4) (neg_pos.2 h3)]
 
 /-! ### 4. Pure unimodality lemmas -/
 

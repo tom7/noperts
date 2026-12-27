@@ -64,12 +64,12 @@ private theorem eo_n7 (F : S0xFac 9 s0x_S24 x) (hd : oblX0 x 5 < 1) (hω : 0 < o
   -- p (f0 - f1) = ω p f1
   have key : F.f 7 (x 0) - F.f 7 (x 1) = omega3 x * F.f 7 (x 1) := by
     have : oblX0 x 3 * (F.f 7 (x 0) - F.f 7 (x 1) - omega3 x * F.f 7 (x 1)) = 0 := by
-      nlinarith [q3, e3]
+      nlinarith only [e3, q3, h1]
     rcases mul_eq_zero.1 this with h | h
     · exact absurd h hp.ne'
     · linarith
   rw [← F.hN, e5]
-  nlinarith [mul_pos (mul_pos (sub_pos.2 hd) hω) (neg_pos.2 h1), mul_pos (add_pos he hf) (neg_pos.2 h1)]
+  nlinarith only [hd, key, mul_pos (mul_pos (sub_pos.2 hd) hω) (neg_pos.2 h1), mul_pos (add_pos he hf) (neg_pos.2 h1)]
 
 /-- facet `346` is up (`s < 1`, `t > 0`, lemma M). -/
 theorem eo_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t) (hs1 : s < 1)
@@ -80,7 +80,7 @@ theorem eo_n8 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (ht : 0 < t) (hs1 : s < 1)
     F.zero 8 4 (by decide)] at e
   have h0 := F.neg 8 0 (by decide)
   rw [← F.hN]
-  nlinarith [mul_pos (sub_pos.2 hs1) (neg_pos.2 h0)]
+  nlinarith only [ht, e, mul_pos (sub_pos.2 hs1) (neg_pos.2 h0)]
 
 private theorem wo_n2 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 2, x 1 - x 0⟫ < 0 := by
   rw [← F.hN, F.zero 2 0 (by decide)]; linarith [F.neg 2 1 (by decide)]
@@ -352,7 +352,7 @@ theorem edge_orbit_any (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0
   have f2 := z3_formula' hM
   by_cases hc : ⟪x 4, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫
   · have h43 : ⟪x 4, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫ := by
-      nlinarith [mul_pos ht (sub_pos.2 hc), mul_pos hst (sub_pos.2 h40)]
+      linarith only [f1, mul_pos ht (sub_pos.2 hc), mul_pos hst (sub_pos.2 h40)]
     by_cases hc2 : ⟪x 2, x 5 - x 0⟫ ≤ ⟪x 4, x 5 - x 0⟫
     · exact Or.inl (lexAny_edge_B F ht hs1 hM hd hω he hf hE (lt_of_le_of_lt hc2 hc) hB h64 h43)
     · push Not at hc2
@@ -360,7 +360,7 @@ theorem edge_orbit_any (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0
   · push Not at hc
     have h25 : ⟪x 2, x 5 - x 0⟫ < ⟪x 5, x 5 - x 0⟫ := h5.resolve_left (not_lt.2 hc)
     have h53 : ⟪x 5, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫ := by
-      nlinarith [mul_nonneg hs.le (sub_nonneg.2 hc), mul_pos hst (sub_pos.2 z50)]
+      linarith only [f1, mul_nonneg hs.le (sub_nonneg.2 hc), mul_pos hst (sub_pos.2 z50)]
     exact Or.inl (lexAny_edge_A F ht hs1 hM hd hω he hf hE h25 h53 hB h64)
 
 /-! ### Orientation rule, pure form -/

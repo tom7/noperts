@@ -21,7 +21,7 @@ theorem h8_108 {p q r d e f a b c : ℝ} (hp : 0 < p) (hc : 0 < c) (hb : b < 0) 
     d * (1 - r) < p * (1 - f) := by
   have h1 : p * (d * a + e * b + f * c) - p * c = c * (d * (1 - r) + p * f - p) + b * (p * e - d * q) := by
     linear_combination d * hv3
-  have h2 : p * (d * a + e * b + f * c) - p * c < 0 := by nlinarith
+  have h2 : p * (d * a + e * b + f * c) - p * c < 0 := by nlinarith only [hp, hv5]
   have h3 : 0 < b * (p * e - d * q) := mul_pos_of_neg_of_neg hb (by linarith)
   have h4 : c * (d * (1 - r) + p * f - p) < 0 := by linarith
   have h5 : d * (1 - r) + p * f - p < 0 := by
@@ -115,7 +115,7 @@ private theorem b4_108 {f1 f2 a b c : ℝ} (hf1 : f1 < 0) (hb : 0 < b) (hac : 1 
   have key : b * (f2 - f1) = f1 * (a + c - 1) := by linear_combination -E
   have : b * (f2 - f1) < 0 := by rw [key]; exact mul_neg_of_neg_of_pos hf1 (by linarith)
   by_contra hn; push Not at hn
-  nlinarith [mul_nonneg hb.le hn]
+  linarith only [this, mul_nonneg hb.le hn]
 
 /-- facet 4: `n4(R) < 0` -/
 private theorem n4_108 {f1 f2 y z : ℝ} (hf1 : f1 < 0) (hb4 : f2 - f1 < 0) (hz1 : z < 1)
@@ -135,7 +135,7 @@ private theorem n8_108 {p q r a b c y z : ℝ} (hp : 0 < p) (hc : 0 < c) (hb : b
   have h1 : p * z * c < (1 - r) * c := mul_lt_mul_of_pos_right hpz hc
   have h2 : p * a > p * (z * c) := by linarith only [mul_pos hq (neg_pos.2 hb), hv3, h1, hq, hb]
   have h3 : a > z * c := lt_of_mul_lt_mul_left h2 hp.le
-  nlinarith [mul_pos hy (neg_pos.2 hb)]
+  linarith only [h3, mul_pos hy (neg_pos.2 hb)]
 
 /-- facet 3 (0345): `n3(R) < 0` -/
 theorem n3_108 {f1 f2 f6 d e f μ z : ℝ} (hf1 : f1 < 0) (hf2 : f2 < 0) (hf6 : f6 < 0) (hf : 0 < f)
@@ -324,7 +324,7 @@ theorem a108_kj (c : Ctx F s t) (hp1 : Yf x 3 0 < 1) (hkk : Gm x 1 2 < Gm x 0 2)
     rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at E
     have hac : 1 < Yf x 4 0 + Yf x 4 2 := by
       by_contra hn; push Not at hn
-      have h1' := mul_nonpos_of_nonneg_of_nonpos hm.le (by linarith : Yf x 4 0 + Yf x 4 2 - 1 ≤ 0)
+      have h1' := mul_nonpos_of_nonneg_of_nonpos hm.le (by linarith only [hn] : Yf x 4 0 + Yf x 4 2 - 1 ≤ 0)
       have h2' := mul_pos (add_pos hp0 hh) hb
       linarith only [h5a, h5b, h1', h2']
     have hb4 := b4_108 (F.neg 4 1 (by decide)) hb hac E

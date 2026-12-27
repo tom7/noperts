@@ -56,7 +56,7 @@ theorem delta4_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
       ⟪x 0, footVec (x 2) (x 6) (x 3)⟫ - ⟪x 5, footVec (x 2) (x 6) (x 3)⟫ := by
     rw [inner_neg_right, inner_sub_left]; ring
   rw [hM, hN]
-  nlinarith [mul_pos (sub_pos.2 hR4) nu, mul_pos rho (sub_pos.2 hR5)]
+  linarith only [mul_pos (sub_pos.2 hR4) nu, mul_pos rho (sub_pos.2 hR5)]
 
 theorem delta5_eq (x : Fin 7 → ℝ³) : Res236K.Delta5 x = Res236K.Delta4 x := by
   have e1 : x 3 - x 6 = (x 3 - x 2) - (x 6 - x 2) := by abel

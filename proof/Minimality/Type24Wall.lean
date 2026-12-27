@@ -268,12 +268,12 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
   -- the face 025
   have h2B : 0 < ⟪N 2, B⟫ := by rw [hB]; exact n0 2 2 (by decide) (by decide)
   have h2A : ⟪N 2, A⟫ = ⟪N 2, B⟫ := by
-    have := z 2 0 2 (by decide) (by decide); rw [n, ← hA, ← hB] at this; linarith
+    have := z 2 0 2 (by decide) (by decide); rw [n, ← hA, ← hB] at this; linarith only [this]
   obtain ⟨m, hm⟩ : ∃ m, m = -⟪N 2, C⟫ / ⟪N 2, B⟫ := ⟨_, rfl⟩
   have h2C : ⟪N 2, C⟫ = -m * ⟪N 2, B⟫ := by rw [hm]; field_simp
   have hfm : f * m = d + e - 1 := by
     have := z 2 5 2 (by decide) (by decide); rw [n, n5, ← hB, h2A, h2C] at this
-    exact mul_right_cancel₀ h2B.ne' (by linarith)
+    exact mul_right_cancel₀ h2B.ne' (by linarith only [this])
   have hpm : p + q < m * (r - 1) := by
     rw [real_inner_comm, n, n3, h2A, h2C, ← hC, h2C] at h2
     exact lt_of_mul_lt_mul_right (by linarith) h2B.le
@@ -301,7 +301,7 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
     rw [hτ, div_lt_one_of_neg hD3]
     have e : det3 (x 0 - x 4) (x 3 - x 5) (N 3) = det3 (x 4 - x 0) (x 5 - x 0) (N 3) - det3 (x 4 - x 0) (x 3 - x 0) (N 3) := by
       simp only [det3_expand, PiLp.sub_apply]; ring
-    linarith
+    linarith only [ht, e]
   have hcoords : p - 1 = σ * (a - 1) + τ * (d - 1) ∧ q = σ * b + τ * e ∧ r = σ * c + τ * f := by
     have h (t : ℕ) : p * ⟪N t, A⟫ + q * ⟪N t, B⟫ + r * ⟪N t, C⟫ - ⟪N t, A⟫ =
         σ * (a * ⟪N t, A⟫ + b * ⟪N t, B⟫ + c * ⟪N t, C⟫ - ⟪N t, A⟫) +
@@ -311,19 +311,20 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
       rwa [n, n t 4 0, n t 5 0, n3, n4, n5, ← hA] at this
     have t0 := h 0; have t1 := h 1; have t5 := h 5
     rw [h0A, h0B] at t0; rw [h1A, h1C'] at t1; rw [h5B, h5C] at t5
-    exact ⟨mul_right_cancel₀ h5A.ne (by linarith), mul_right_cancel₀ h1B.ne (by linarith), mul_right_cancel₀ h1C.ne (by linarith)⟩
+    exact ⟨mul_right_cancel₀ h5A.ne (by linarith only [t5]), mul_right_cancel₀ h1B.ne (by linarith only [t1]), mul_right_cancel₀ h1C.ne
+      (by linarith only [t0])⟩
   -- the face 046
   have h4A : 0 < ⟪N 4, A⟫ := by rw [hA]; exact n0 4 0 (by decide) (by decide)
   have h4C : ⟪N 4, C⟫ = ⟪N 4, A⟫ := by
-    have := z 4 6 0 (by decide) (by decide); rw [n, ← hA, ← hC] at this; linarith
+    have := z 4 6 0 (by decide) (by decide); rw [n, ← hA, ← hC] at this; linarith only [this]
   obtain ⟨l, hl'⟩ : ∃ l, l = -⟪N 4, B⟫ / ⟪N 4, A⟫ := ⟨_, rfl⟩
   have h4B : ⟪N 4, B⟫ = -l * ⟪N 4, A⟫ := by rw [hl']; field_simp
   have hl0 : 0 < l := by
     rw [real_inner_comm, n, n1, ← hB, h4B] at hl
-    exact (pos_iff_pos_of_mul_pos (by linarith : 0 < l * ⟪N 4, A⟫)).2 h4A
+    exact (pos_iff_pos_of_mul_pos (by linarith only [hl] : 0 < l * ⟪N 4, A⟫)).2 h4A
   have hlb : l * b = a + c - 1 := by
     have := z 4 4 0 (by decide) (by decide); rw [n, n4, ← hA, h4B, h4C] at this
-    exact mul_right_cancel₀ h4A.ne' (by linarith)
+    exact mul_right_cancel₀ h4A.ne' (by linarith only [this])
   have h4u : (d - p) + l * (q - e) < r - f := by
     have h1 := s 4 0 5 (by decide) (by decide) (by decide)
     have h2 := congrArg (fun v => ⟪N 4, v⟫) hx3
@@ -331,34 +332,34 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
     rw [z 4 4 0 (by decide) (by decide), n, n 4 5 0, n3, n5, ← hA, h4B, h4C] at h2
     rw [n, n5, ← hA, h4B, h4C] at h1
     have h3 := mul_pos (sub_pos.2 hτ1) h1
-    exact lt_of_mul_lt_mul_right (by linarith) h4A.le
+    exact lt_of_mul_lt_mul_right (by linarith only [h2, h3]) h4A.le
   -- the face 235; the edge 16 is parallel to it
   have h6B : 0 < ⟪N 6, B⟫ := by rw [hB]; exact n0 6 2 (by decide) (by decide)
-  have h6C : ⟪N 6, C⟫ = 0 := by rw [real_inner_comm, n, n1, ← hC] at hw; linarith
+  have h6C : ⟪N 6, C⟫ = 0 := by rw [real_inner_comm, n, n1, ← hC] at hw; linarith only [hw]
   obtain ⟨L, hL'⟩ : ∃ L, L = ⟪N 6, A⟫ / ⟪N 6, B⟫ := ⟨_, rfl⟩
   have h6A : ⟪N 6, A⟫ = L * ⟪N 6, B⟫ := by rw [hL']; field_simp
   have E3 : L * p = 1 - q := by
     have := z 6 3 2 (by decide) (by decide); rw [n, n3, ← hB, h6A, h6C] at this
-    exact mul_right_cancel₀ h6B.ne' (by linarith)
+    exact mul_right_cancel₀ h6B.ne' (by linarith only [this])
   have E5 : L * d = 1 - e := by
     have := z 6 5 2 (by decide) (by decide); rw [n, n5, ← hB, h6A, h6C] at this
-    exact mul_right_cancel₀ h6B.ne' (by linarith)
+    exact mul_right_cancel₀ h6B.ne' (by linarith only [this])
   have S4 : L * a + b < 1 := by
     have := s 6 2 4 (by decide) (by decide) (by decide); rw [n, n4, ← hB, h6A, h6C] at this
-    exact lt_of_mul_lt_mul_right (by linarith) h6B.le
-  have hL0 : 0 < L := (pos_iff_pos_of_mul_pos (by linarith : 0 < L * p)).2 hp0
+    exact lt_of_mul_lt_mul_right (by linarith only [this]) h6B.le
+  have hL0 : 0 < L := (pos_iff_pos_of_mul_pos (by linarith only [hq1, E3] : 0 < L * p)).2 hp0
   -- the face 236
   have h7B : 0 < ⟪N 7, B⟫ := by rw [hB]; exact n0 7 2 (by decide) (by decide)
   have h7C : ⟪N 7, C⟫ = ⟪N 7, B⟫ := by
-    have := z 7 6 2 (by decide) (by decide); rw [n, ← hB, ← hC] at this; linarith
+    have := z 7 6 2 (by decide) (by decide); rw [n, ← hB, ← hC] at this; linarith only [this]
   obtain ⟨w, hw'⟩ : ∃ w, w = -⟪N 7, A⟫ / ⟪N 7, B⟫ := ⟨_, rfl⟩
   have h7A : ⟪N 7, A⟫ = -w * ⟪N 7, B⟫ := by rw [hw']; field_simp
   have hwp : w * p = q + r - 1 := by
     have := z 7 3 2 (by decide) (by decide); rw [n, n3, ← hB, h7A, h7C] at this
-    exact mul_right_cancel₀ h7B.ne' (by linarith)
+    exact mul_right_cancel₀ h7B.ne' (by linarith only [this])
   have h7 : b + c - 1 < w * a := by
     have := s 7 2 4 (by decide) (by decide) (by decide); rw [n, n4, ← hB, h7A, h7C] at this
-    exact lt_of_mul_lt_mul_right (by linarith) h7B.le
+    exact lt_of_mul_lt_mul_right (by linarith only [this]) h7B.le
   -- the face 346
   have h8C : 0 < ⟪N 8, C⟫ := by rw [hC]; exact n0 8 6 (by decide) (by decide)
   obtain ⟨I, hI'⟩ : ∃ I, I = ⟪N 8, A⟫ / ⟪N 8, C⟫ := ⟨_, rfl⟩
@@ -367,16 +368,16 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
   have h8B : ⟪N 8, B⟫ = J * ⟪N 8, C⟫ := by rw [hJ']; field_simp
   have e8a : I * p + J * q = 1 - r := by
     have := z 8 3 6 (by decide) (by decide); rw [n, n3, ← hC, h8A, h8B] at this
-    exact mul_right_cancel₀ h8C.ne' (by linarith)
+    exact mul_right_cancel₀ h8C.ne' (by linarith only [this])
   have e8b : I * a + J * b = 1 - c := by
     have := z 8 4 6 (by decide) (by decide); rw [n, n4, ← hC, h8A, h8B] at this
-    exact mul_right_cancel₀ h8C.ne' (by linarith)
+    exact mul_right_cancel₀ h8C.ne' (by linarith only [this])
   have hJ1 : J < 1 := by
     have := s 8 6 2 (by decide) (by decide) (by decide); rw [n, ← hB, ← hC, h8B] at this
-    exact lt_of_mul_lt_mul_right (by linarith) h8C.le
+    exact lt_of_mul_lt_mul_right (by linarith only [this]) h8C.le
   have hJI' : I ≤ J := by
     rw [real_inner_comm, n, ← hA, ← hB, h8A, h8B] at hJI
-    exact le_of_mul_le_mul_right (by linarith) h8C
+    exact le_of_mul_le_mul_right (by linarith only [hJI]) h8C
   -- the Gram matrix is positive
   have hX0 : 0 < X := by
     rw [hX]; refine real_inner_self_pos.2 fun h => hV.ne' ?_; rw [h]; simp [det3_expand]
@@ -401,7 +402,7 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
     have e : ⟪x 0 - x 6, x 1 - x 2⟫ = -⟪A, B⟫ - -⟪B, C⟫ := by
       rw [show x 0 - x 6 = A - C by rw [hA, hC]; abel, show x 1 - x 2 = -B by rw [hB]; abel, inner_neg_right, inner_sub_left,
         real_inner_comm B C]; ring
-    rw [e] at hik; linarith
+    rw [e] at hik; linarith only [hik, hi, hk]
   -- the edges in the frame
   have c02 : x 0 - x 2 = (1 : ℝ) • A + (-1 : ℝ) • B + (0 : ℝ) • C := by rw [hA, hB]; module
   have c26 : x 2 - x 6 = (0 : ℝ) • A + (1 : ℝ) • B + (-1 : ℝ) • C := by rw [hB, hC]; module
@@ -426,7 +427,7 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
   have nonneg {D φ v : ℝ} (hφ : 0 < φ) (hD : 0 ≤ D) (h : D * det3 A B C = φ * v) : 0 ≤ v :=
     (mul_nonneg_iff_of_pos_left hφ).1 (h ▸ mul_nonneg hD hV.le)
   have nonpos {D φ v : ℝ} (hφ : 0 < φ) (hD : D ≤ 0) (h : D * det3 A B C = φ * v) : v ≤ 0 :=
-    neg_nonneg.1 (nonneg (v := -v) hφ (neg_nonneg.2 hD) (by linarith))
+    neg_nonneg.1 (nonneg (v := -v) hφ (neg_nonneg.2 hD) (by linarith only [h]))
   have k3 : 0 ≤ w * (Y + j) - (g + j) := nonneg (mul_pos hNB h7B) hm2 (by
     rw [det3_mul_det3, dA _ _ _ _ c06, dB _ _ _ _ c06, dC _ _ _ _ c06, h1A, h1C', h7A, h7C]; ring)
   have k5 : 0 < Gq g i j k X Y (a - 1) b c 1 0 w := by
@@ -438,17 +439,17 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
   have k7 : 0 < Gq g i j k X Y 0 1 0 (p - d) (q - e) (r - f) := by
     have e1 : ⟪x 1 - x 2, x 3 - x 5⟫ = -⟪x 3 - x 5, B⟫ := by
       rw [real_inner_comm, show x 1 - x 2 = -B by rw [hB]; abel, inner_neg_right]
-    rw [e1, dB _ _ _ _ c35] at hBu; unfold Gq; linarith
-  have hw0 : 0 < w := (pos_iff_pos_of_mul_pos (by linarith : 0 < w * p)).2 hp0
-  have hk0 : 0 < k := by linarith
+    rw [e1, dB _ _ _ _ c35] at hBu; unfold Gq; linarith only [hBu]
+  have hw0 : 0 < w := (pos_iff_pos_of_mul_pos (by linarith only [he0, hr1, hbe', hwp] : 0 < w * p)).2 hp0
+  have hk0 : 0 < k := by linarith only [hi0, hik']
   have hL1 : L < 1 := by
-    have : 0 < (1 - L) * d := by linarith [mul_pos hf0 hm0]
-    linarith [(pos_iff_pos_of_mul_pos this).2 hd0]
+    have : 0 < (1 - L) * d := by linarith only [hfm, E5, mul_pos hf0 hm0]
+    linarith only [(pos_iff_pos_of_mul_pos this).2 hd0]
   -- the view along `Z z`, for a `z` between the zero `xB` of `⟪B, Z z⟫` and `L`
   have hbp : b * p < a * q := by
     have k1 : (a * q - b * p) * (1 - J) = p * (w * a - b - c + 1) := by linear_combination (-a) * hwp - a * e8a + p * e8b
-    have : 0 < (a * q - b * p) * (1 - J) := by rw [k1]; exact mul_pos hp0 (by linarith)
-    linarith [(pos_iff_pos_of_mul_pos this).2 (sub_pos.2 hJ1)]
+    have : 0 < (a * q - b * p) * (1 - J) := by rw [k1]; exact mul_pos hp0 (by linarith only [h7])
+    linarith only [(pos_iff_pos_of_mul_pos this).2 (sub_pos.2 hJ1)]
   have hbL : 0 < b - (1 - a) * L := by
     have e : (b - (1 - a) * L) * σ = (1 - τ) * (1 - L) := by
       linear_combination -(L * hcoords.1) - hcoords.2.1 + E3 - τ * E5
@@ -457,8 +458,8 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
     have h1 : 0 < (d - p) * (i + L * X - (1 + l * L) * k) := by
       have huL : q - e = L * (d - p) := by linear_combination E3 - E5
       unfold Gq at k7; rw [huL] at k7 h4u
-      linarith [mul_pos hk0 (sub_pos.2 h4u)]
-    linarith [(pos_iff_pos_of_mul_pos h1).1 (sub_pos.2 hpd')]
+      linarith only [k7, mul_pos hk0 (sub_pos.2 h4u)]
+    linarith only [(pos_iff_pos_of_mul_pos h1).1 (sub_pos.2 hpd')]
   have hXl0 : 0 < X - l * k := (pos_iff_pos_of_mul_pos ((sub_pos.2 hik').trans hXl)).1 hL0
   obtain ⟨z, hz1, hzL, hVz⟩ : ∃ z, (k - i) / (X - l * k) < z ∧ z < L ∧ 0 < Gq g i j k X Y a (b - 1) c (-1) z (1 + l * z) := by
     have h1 : 0 < Gq g i j k X Y a (b - 1) c (-(X - l * k)) (k - i) (X - l * i) := by
@@ -474,11 +475,11 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
             Gq g i j k X Y a (b - 1) c (-(X - l * k)) (k - i) (X - l * i) := by
           rw [add_mul, mul_assoc, div_mul_cancel₀ _ hXl0.ne']; unfold Gq; ring
         exact (pos_iff_pos_of_mul_pos (e ▸ h1)).2 hXl0)
-    exact ⟨z, h2, h3, by unfold Gq at h4 ⊢; linarith⟩
-  have hBz : 0 < i + z * X - (1 + l * z) * k := by have := (div_lt_iff₀ hXl0).1 hz1; linarith
+    exact ⟨z, h2, h3, by unfold Gq at h4 ⊢; linarith only [h4]⟩
+  have hBz : 0 < i + z * X - (1 + l * z) * k := by have := (div_lt_iff₀ hXl0).1 hz1; linarith only [this]
   have hz0 : 0 < z := lt_trans (div_pos (sub_pos.2 hik') hXl0) hz1
-  have hβ : 0 < b - z * (1 - a) := by linarith [mul_lt_mul_of_pos_right hzL (sub_pos.2 ha1)]
-  have hlz : 0 < 1 + l * z := by linarith [mul_pos hl0 hz0]
+  have hβ : 0 < b - z * (1 - a) := by linarith only [hbL, mul_lt_mul_of_pos_right hzL (sub_pos.2 ha1)]
+  have hlz : 0 < 1 + l * z := by linarith only [S4, hbL, hzL, hz0, mul_pos hl0 hz0]
   -- `P = A + w C` is positive on `Z z`, and `P' = A + w B` negative
   have hg0 : 0 < g := by
     rw [hg]; refine real_inner_self_pos.2 fun h => hV.ne' ?_; rw [h]; simp [det3_expand]
@@ -493,11 +494,12 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
     have e : b * -Gq g i j k X Y 1 w 0 (-1) z (1 + l * z) =
         z * -Gq g i j k X Y (a - 1) b c 1 w 0 + (b - z * (1 - a)) * (g + j + w * (k - i)) := by
       unfold Gq; linear_combination (z * (j + w * k)) * hlb
-    have h2 := add_pos_of_nonneg_of_pos (mul_nonneg hz0.le (neg_nonneg.2 h1)) (mul_pos hβ (by linarith [mul_pos hw0 (sub_pos.2 hik')] : 0 < g + j + w * (k - i)))
-    linarith [(pos_iff_pos_of_mul_pos (e ▸ h2)).1 hb0]
+    have h2 := add_pos_of_nonneg_of_pos (mul_nonneg hz0.le (neg_nonneg.2 h1)) (mul_pos hβ
+      (by linarith only [hj0, hg0, mul_pos hw0 (sub_pos.2 hik')] : 0 < g + j + w * (k - i)))
+    linarith only [(pos_iff_pos_of_mul_pos (e ▸ h2)).1 hb0]
   have hI0 : I < 0 := by
     by_contra h; push Not at h
-    linarith [mul_nonneg h hp0.le, mul_nonneg (h.trans hJI') hq0.le]
+    linarith only [hr1, e8a, mul_nonneg h hp0.le, mul_nonneg (h.trans hJI') hq0.le]
   obtain ⟨Z, hZ⟩ : ∃ Z, Z = (-1 : ℝ) • A + z • B + (1 + l * z) • C := ⟨_, rfl⟩
   have nZ (t : ℕ) : ⟪N t, Z⟫ = -⟪N t, A⟫ + z * ⟪N t, B⟫ + (1 + l * z) * ⟪N t, C⟫ := by
     rw [hZ]; simp only [inner_add_right, real_inner_smul_right]; ring
@@ -506,12 +508,12 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
   have ex (i : Fin 7) : x i = y i := by rw [hx]; exact extend_fin y i
   have e1 := ex 1; have e2 := ex 2; have e3 := ex 3; have e4 := ex 4; have e6 := ex 6
   norm_num at e1 e2 e3 e4 e6
-  have hqb : 0 < L * (p - a) + (q - b) := by linarith
+  have hqb : 0 < L * (p - a) + (q - b) := by linarith only [E3, S4]
   refine hasInwardMotion_of_view (hx ▸ hS) hV (by rw [hB, e1, e2]) (by rw [hC, e1, e6]) (by rw [← e3, ← e1, h3]) (by rw [← e4, ← e1, h4]) hZ
     ?_ ?_ ?_ ?_ ?_ h4A ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-  · rw [nZ, h0A, h0B]; linarith [mul_neg_of_pos_of_neg hlz h1C]
-  · rw [nZ, h1A, h1C']; linarith [mul_neg_of_pos_of_neg hz0 h1B]
-  · rw [nZ, h2A, h2C]; linarith [mul_pos (mul_pos hlz hm0) h2B, mul_pos (by linarith : 0 < 1 - z) h2B]
+  · rw [nZ, h0A, h0B]; linarith only [mul_neg_of_pos_of_neg hlz h1C]
+  · rw [nZ, h1A, h1C']; linarith only [mul_neg_of_pos_of_neg hz0 h1B]
+  · rw [nZ, h2A, h2C]; linarith [mul_pos (mul_pos hlz hm0) h2B, mul_pos (by linarith only [S4, hbL, hzL] : 0 < 1 - z) h2B]
   · have h30 : ⟪N 3, x 4 - x 0⟫ = 0 := h3n 4 (by decide)
     have h36 := s 3 0 6 (by decide) (by decide) (by decide)
     rw [n, n4, ← hA] at h30
@@ -519,35 +521,36 @@ theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx 
     have e : b * ⟪N 3, Z⟫ = -((b - z * (1 - a)) * (⟪N 3, A⟫ - ⟪N 3, C⟫)) := by
       rw [nZ]; linear_combination z * h30 + z * ⟪N 3, C⟫ * hlb
     have := mul_pos hβ h36
-    exact neg_of_mul_neg_right (by linarith : b * ⟪N 3, Z⟫ < 0) hb0.le
+    exact neg_of_mul_neg_right (by linarith only [e, this] : b * ⟪N 3, Z⟫ < 0) hb0.le
   · rw [nZ, h4B, h4C]; ring
-  · rw [nZ, h5B, h5C]; linarith
-  · rw [nZ, h6A, h6C]; linarith [mul_pos (sub_pos.2 hzL) h6B]
-  · rw [nZ, h7A, h7C]; linarith [mul_pos (by linarith : 0 < w + z + (1 + l * z)) h7B]
+  · rw [nZ, h5B, h5C]; linarith only [h5A]
+  · rw [nZ, h6A, h6C]; linarith only [mul_pos (sub_pos.2 hzL) h6B]
+  · rw [nZ, h7A, h7C]; linarith [mul_pos (by linarith only [hw0, hz0, hlz] : 0 < w + z + (1 + l * z)) h7B]
   · rw [nZ, h8A, h8B]
     have : 0 < -I + z * J + (1 + l * z) := by
       rcases le_or_gt 0 J with h | h
-      · linarith [mul_nonneg hz0.le h]
-      · linarith [mul_pos (by linarith : 0 < 1 - z) (neg_pos.2 h)]
-    linarith [mul_pos this h8C]
-  · rw [← e2, ← e1, dZ _ 0 1 0 (by rw [hB]; module)]; unfold Gq; linarith
+      · linarith only [hlz, hI0, mul_nonneg hz0.le h]
+      · linarith [mul_pos (by linarith only [S4, hbL, hzL] : 0 < 1 - z) (neg_pos.2 h)]
+    linarith only [mul_pos this h8C]
+  · rw [← e2, ← e1, dZ _ 0 1 0 (by rw [hB]; module)]; unfold Gq; linarith only [hBz]
   · rw [← e3, ← e2, dZ _ p (q - 1) r (by rw [← neg_sub, c23]; module)]
     have e : w * Gq g i j k X Y p (q - 1) r (-1) z (1 + l * z) = r * Gq g i j k X Y 1 0 w (-1) z (1 + l * z) +
         (1 - q) * -Gq g i j k X Y 1 w 0 (-1) z (1 + l * z) := by
       unfold Gq; linear_combination (-g - z * i - (1 + l * z) * j) * hwp
-    exact (pos_iff_pos_of_mul_pos (e ▸ add_pos (mul_pos (by linarith) hPZ) (mul_pos (sub_pos.2 hq1) (neg_pos.2 hPZ')))).1 hw0
+    exact (pos_iff_pos_of_mul_pos (e ▸ add_pos (mul_pos (by linarith only [hr1, S4, hbL, hzL, hz0]) hPZ) (mul_pos (sub_pos.2 hq1)
+      (neg_pos.2 hPZ')))).1 hw0
   · rw [← e4, ← e2, dZ _ a (b - 1) c (by rw [← neg_sub, c24]; module)]; exact hVz
   · rw [← e6, ← e2, dZ _ 0 (-1) 1 (by rw [← neg_sub, c26]; module)]
     have e : w * Gq g i j k X Y 0 (-1) 1 (-1) z (1 + l * z) = Gq g i j k X Y 1 0 w (-1) z (1 + l * z) +
         -Gq g i j k X Y 1 w 0 (-1) z (1 + l * z) := by unfold Gq; ring
     exact (pos_iff_pos_of_mul_pos (e ▸ add_pos hPZ (neg_pos.2 hPZ'))).1 hw0
-  · linarith [mul_lt_mul_of_pos_right hzL hp0]
+  · linarith only [E3, mul_lt_mul_of_pos_right hzL hp0]
   · rcases le_or_gt a p with h | h
     · have : 0 < q - b := by
-        have h1 : a * b < a * q := by linarith [mul_le_mul_of_nonneg_left h hb0.le]
-        linarith [lt_of_mul_lt_mul_left h1 ha0.le]
-      linarith [mul_nonneg (sub_nonneg.2 h) hz0.le]
-    · linarith [mul_pos (sub_pos.2 h) (sub_pos.2 hzL)]
-  · linarith [mul_pos ha0 hz0]
+        have h1 : a * b < a * q := by linarith only [hbp, mul_le_mul_of_nonneg_left h hb0.le]
+        linarith only [lt_of_mul_lt_mul_left h1 ha0.le]
+      linarith only [this, mul_nonneg (sub_nonneg.2 h) hz0.le]
+    · linarith only [E3, S4, mul_pos (sub_pos.2 h) (sub_pos.2 hzL)]
+  · linarith only [hz0, hβ]
 
 end Minimality.T24.Wall

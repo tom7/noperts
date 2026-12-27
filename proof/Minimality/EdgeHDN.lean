@@ -162,7 +162,7 @@ theorem classify_face {V : Finset ℝ³} {k : ℕ} (hk : 2 ≤ k) (R : ZMod k �
   rcases lt_or_gt_of_ne hr with hr | hr
   · -- `Y` on the face, `Y'` far
     have hmax : ∀ m, ⟪N, R m⟫ ≤ ⟪N, Y⟫ := fun m => by nlinarith only [hr, e2 m]
-    have hmin : ∀ m, ⟪N, Y'⟫ ≤ ⟪N, R m⟫ := fun m => by nlinarith [e1 m]
+    have hmin : ∀ m, ⟪N, Y'⟫ ≤ ⟪N, R m⟫ := fun m => by nlinarith only [hr, e1 m]
     obtain ⟨hF, hFmin⟩ := far_end hk R hRinj hcR hbR hlow hY' hmin
     exact ⟨Y, face_end hk R hRinj hRV hle hv hvR htop hY hmax, Y', hF, r, hr.ne, hYr, hFmin⟩
   · have hmax : ∀ m, ⟪N, R m⟫ ≤ ⟪N, Y'⟫ := fun m => by nlinarith only [hr, e1 m]

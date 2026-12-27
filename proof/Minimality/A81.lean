@@ -105,11 +105,11 @@ theorem ingredients (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   have hmu : 0 ≤ mu012 x := by
     rw [mu012_eq]
     apply div_nonneg _ hM.le
-    nlinarith [mul_nonneg (show 0 ≤ Gm x 1 1 - Gm x 0 1 by linarith) (show 0 ≤ -Gm x 0 2 by linarith),
+    linarith only [mul_nonneg (show 0 ≤ Gm x 1 1 - Gm x 0 1 by linarith) (show 0 ≤ -Gm x 0 2 by linarith),
       mul_nonneg (show 0 ≤ Gm x 0 0 - Gm x 0 1 by linarith) (show 0 ≤ -Gm x 1 2 by linarith)]
   have := mul_nonneg hr0 hmu
   refine ⟨hp, hr0, g11, g00, by linarith, by linarith, by linarith, e3, h1, ?_, h3.1, h3.2, ?_⟩
-  · nlinarith [h2]
+  · linarith only [h2]
   · linarith
 
 theorem pure_vBA {p q r w g X i j k : ℝ} (hp : 0 < p) (hq : q ≤ 1) (hi : 0 ≤ i) (hk : 0 ≤ k) (hw : 0 < w)
@@ -117,7 +117,7 @@ theorem pure_vBA {p q r w g X i j k : ℝ} (hp : 0 < p) (hq : q ≤ 1) (hi : 0 �
     -p * (g + i) - (1 - q) * (X + i) + r * (j - k) < 0 := by
   have e : r = 1 - q + p * w := by linarith
   subst e
-  nlinarith [mul_pos hp (show 0 < g - w * j + i + w * k by nlinarith [mul_nonneg hw.le hk]),
+  linarith only [mul_pos hp (show 0 < g - w * j + i + w * k by linarith only [hi, h1, mul_nonneg hw.le hk]),
     mul_nonneg (sub_nonneg.2 hq) (show 0 ≤ X + i - j + k by linarith)]
 
 theorem inner_vBA (A B C : ℝ³) (p q' r : ℝ) :

@@ -52,7 +52,7 @@ theorem core_facts {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
   have H : Facts (Yf x) s t := facts_of_fac F hCR.2.2.2.2.1 hCR.2.2.2.2.2.1 hCR.2.2.2.2.2.2.1
   have hf := H.p52
   rw [h012_eq F hM22] at h4 h5
-  refine ⟨hM0, by nlinarith, ?_, hbox⟩
+  refine ⟨hM0, by linarith only [h4], ?_, hbox⟩
   have ho := o5f F
   have : Yf x 5 2 * mu012 x < Yf x 5 2 * o5_of x := by rw [ho]; linarith
   exact lt_of_mul_lt_mul_left this hf.le

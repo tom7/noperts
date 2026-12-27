@@ -39,14 +39,14 @@ theorem cap_pure {p q r g X i j k w m : ℝ} (hp : 0 < p) (hg : 0 < g) (hr : 0 �
     w * j < g := by
   have h1 : j / g ≤ m := by
     rw [hm, div_le_div_iff₀ hg hD]
-    nlinarith [mul_nonneg (mul_nonneg hg.le hi) hj, mul_nonneg (sq_nonneg i) hj,
+    linarith only [mul_nonneg (mul_nonneg hg.le hi) hj, mul_nonneg (sq_nonneg i) hj,
       mul_nonneg (mul_nonneg hg.le (add_nonneg hg.le hi)) hk]
   have h2 := mul_le_mul_of_nonneg_left h1 hr
   have h3 : r * j / g < p := by rw [mul_div_assoc]; linarith
   have h4 : r * j < p * g := (div_lt_iff₀ hg).1 h3
   have h5 : p * w ≤ r := by linarith
   have h6 : p * w * j ≤ r * j := mul_le_mul_of_nonneg_right h5 hj
-  have h7 : p * (w * j) < p * g := by nlinarith
+  have h7 : p * (w * j) < p * g := by linarith only [h4, h6]
   exact lt_of_mul_lt_mul_left h7 hp.le
 
 theorem a46_gram (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) :
@@ -78,7 +78,7 @@ theorem cap_first {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F
     rw [y.2.2]; exact ((M4.type24OfFac F).X6_pos (v := 3) (by decide)).le
   refine cap_pure (X := Gm x 1 1) (i := -Gm x 0 1) (k := -Gm x 1 2) (m := mu012 x) hp g00 hr0
     (by linarith) (by linarith) (by linarith) ?_ hq hw ?_ P
-  · nlinarith [hM, neg_sq (Gm x 0 1)]
+  · linarith only [hM]
   · rw [mu012_eq]; congr 1; ring
 
 theorem gm_pi24_00' (x : Fin 7 → ℝ³) : Gm (x ∘ pi24) 0 0 = Gm x 0 0 := by

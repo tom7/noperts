@@ -47,16 +47,16 @@ theorem lexAny_of_e9 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : ℝ) (h
     rw [F.inner_sub, F.zero 1 6 (by decide), sub_zero]; exact F.neg 1 3 (by decide)
   have h3 : 0 < ⟪F.N 3, b⟫ := by
     have a := F.neg 3 6 (by decide); have c := F.neg 3 2 (by decide)
-    rw [e, F.zero 3 3 (by decide)]; nlinarith
+    rw [e, F.zero 3 3 (by decide)]; nlinarith only [ht, a, c]
   have h5 : ⟪F.N 5, b⟫ < 0 := by
     have a := F.neg 5 3 (by decide)
-    rw [e, F.zero 5 6 (by decide), F.zero 5 2 (by decide)]; nlinarith
+    rw [e, F.zero 5 6 (by decide), F.zero 5 2 (by decide)]; nlinarith only [ht, a]
   have h6 : 0 < ⟪F.N 6, b⟫ := by
     have a := F.neg 6 6 (by decide)
-    rw [e, F.zero 6 3 (by decide), F.zero 6 2 (by decide)]; nlinarith
+    rw [e, F.zero 6 3 (by decide), F.zero 6 2 (by decide)]; linarith only [a]
   have h8 : 0 < ⟪F.N 8, b⟫ := by
     have a := F.neg 8 2 (by decide)
-    rw [e, F.zero 8 3 (by decide), F.zero 8 6 (by decide)]; nlinarith
+    rw [e, F.zero 8 3 (by decide), F.zero 8 6 (by decide)]; nlinarith only [ht, a]
   have hU : RobUni (fun i => ⟪x (e9_cyc i), b⟫) :=
     robUni_four_of_pairs (by simpa [e9_cyc] using hA) (by simpa [e9_cyc] using hB)
   have hULex : RobUniLex (fun i => (⟪x (e9_cyc i), b⟫, ⟪x (e9_cyc i), x 3 - x 6⟫,

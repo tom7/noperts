@@ -134,7 +134,7 @@ theorem facings_A {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
     have a0 : F.f 7 (x 0) < 0 := F.neg 7 0 (by decide)
     by_contra h
     push Not at h
-    nlinarith [mul_nonneg hb'.le h, mul_pos (sub_pos.2 hc') (neg_pos.2 a0)]
+    linarith only [h7, a4, mul_nonneg hb'.le h, mul_pos (sub_pos.2 hc') (neg_pos.2 a0)]
   · have h8 := N8_u0 F
     have a0 : F.f 8 (x 0) < 0 := F.neg 8 0 (by decide)
     by_contra h

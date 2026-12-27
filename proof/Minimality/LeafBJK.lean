@@ -98,7 +98,7 @@ private theorem key28 {a0 μ M0 : ℝ} (ha0 : 0 ≤ a0) (haμ : a0 ≤ μ) (hμM
     apply div_nonneg
     · apply mul_nonneg (by linarith)
       have : 0 ≤ μ := by linarith
-      linarith only [mul_nonneg (sub_nonneg.2 haμ) hM0.le, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + a0) this]
+      linarith only [mul_nonneg (sub_nonneg.2 haμ) hM0.le, mul_nonneg (by linarith only [ha0] : (0:ℝ) ≤ 1 + a0) this]
     · positivity
   linarith
 
@@ -164,10 +164,10 @@ private theorem core27 {l a0 j μ M0 δ A1 B1 Q J : ℝ} (hl : 0 < l) (ha0 : 0 �
   have hp1a : a0 * (Q * A1 * ((1 + l))) ≤ a0 * (Q * A1 * (l + 2 - l * (1 + μ) * m)) := by
     apply mul_le_mul_of_nonneg_left _ ha0
     apply mul_le_mul_of_nonneg_left _ hQA
-    linarith only [hκ, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) (mul_nonneg hδ0 hm0.le)]
+    linarith only [hκ, mul_nonneg (by linarith only [hl] : (0:ℝ) ≤ 1 + l) (mul_nonneg hδ0 hm0.le)]
   have hp1 : (l ^ 2 + 2 * l) * A1 + B1 ≤ (l * Q + 2 * Q) * A1 + J * B1 + a0 * (Q * A1 * (1 + l) + J * B1) := by
     subst hQ hJ
-    linarith [mul_nonneg (mul_nonneg ha0 (by linarith : (0:ℝ) ≤ 2 + a0)) (sub_nonneg.2 hAB),
+    linarith [mul_nonneg (mul_nonneg ha0 (by linarith only [ha0] : (0:ℝ) ≤ 2 + a0)) (sub_nonneg.2 hAB),
       mul_nonneg (mul_nonneg (mul_nonneg ha0 hl.le) hQ0.le) hA.le]
   -- part 2
   have hq2 : Q * (M0 + δ) ≤ Q * A1 * (l + 2 - l * (1 + μ) * m) := by
@@ -188,7 +188,7 @@ private theorem core27 {l a0 j μ M0 δ A1 B1 Q J : ℝ} (hl : 0 < l) (ha0 : 0 �
       mul_le_mul_of_nonneg_left s2 hJp.le
     have s4 : M0 * (1 + (1 + a0) * m) = M0 + (1 + a0) * (M0 * m) := by ring
     rw [s4, hmM] at s3
-    linarith [mul_nonneg hJp.le (by linarith : (0:ℝ) ≤ 1 + a0 - δ)]
+    linarith [mul_nonneg hJp.le (by linarith only [ha0, hδ1] : (0:ℝ) ≤ 1 + a0 - δ)]
   have hbr : (1 + l) * (M0 + δ) ≤ Q * A1 * (l + 2 - l * (1 + μ) * m) + J * B1 + J * (1 + a0) * B1 * m := by
     have : (1 + l) * (M0 + δ) = Q * (M0 + δ) + J * (M0 + δ) := by rw [hQ, hJ]; ring
     linarith
@@ -245,7 +245,7 @@ private theorem jk_core {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J : ℝ}
   have hED : E = D + l * δ := by rw [hD]; ring
   have hEp : (1 + l) < E := by linarith only [h21, hED, ha0, mul_nonneg hl.le hμ0, mul_nonneg hl.le hδ0]
   have hE0 : 0 < E := by linarith
-  have hMl : l < M0 := by linarith only [h21, hMD, ha0, mul_nonneg hl.le hμ0, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ0]
+  have hMl : l < M0 := by linarith only [h21, hMD, ha0, mul_nonneg hl.le hμ0, mul_nonneg (by linarith only [hl] : (0:ℝ) ≤ 1 + l) hδ0]
   have hM0p : 0 < M0 := by linarith
   have hMμ : 0 < M0 - μ := by linarith
   have hS : M0 ≤ E + l * B := by linarith only [hM0, hB0, mul_pos hl hB0]
@@ -260,7 +260,7 @@ private theorem jk_core {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J : ℝ}
     have h1 : Δ * (Δ * (M0 - μ) ^ 2) ≤ Δ * G0 := by
       have : (E - B - μ) = M0 - μ := by rw [hM0]
       rw [this] at hGid
-      linarith only [hGid, mul_pos (by linarith : (0:ℝ) < 1 + l) hdetpos]
+      linarith only [hGid, mul_pos (by linarith only [hl] : (0:ℝ) < 1 + l) hdetpos]
     exact le_of_mul_le_mul_left h1 hΔpos
   have hG1 : l * D / (M0 + 1) * (M0 - μ) ^ 2 ≤ G0 :=
     le_trans (mul_le_mul_of_nonneg_right hΔ2 (sq_nonneg _)) hGΔ
@@ -280,10 +280,10 @@ private theorem jk_core {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J : ℝ}
     rw [hB1d, le_div_iff₀ hM0p]; nlinarith only [mul_nonneg hE0.le (sub_nonneg.2 hS)]
   have hAB : A1 ≤ B1 := le_trans hAE hEB1
   have hMB : M0 ≤ B1 := by
-    have : M0 ≤ E := by rw [hM0]; linarith
+    have : M0 ≤ E := by rw [hM0]; linarith only [hB0]
     exact le_trans this hEB1
   have h25 : M0 ≤ (1 + l) * A1 := by
-    have := eq25 (M0 := M0) (D := D) (δ := δ) (L := 1 + l) (by linarith) hδ1 hMD hDp.le
+    have := eq25 (M0 := M0) (D := D) (δ := δ) (L := 1 + l) (by linarith only [hl]) hδ1 hMD hDp.le
     rw [hA1, ← mul_div_assoc, le_div_iff₀ (by linarith only [hM0p])]
     nlinarith only [mul_le_mul_of_nonneg_left this hM0p.le]
   have hi24 := ineq24 (l := l) (E := E) (B := B) (M0 := M0) (δ := δ) (D := D) (A1 := A1) (B1 := B1)
@@ -306,9 +306,9 @@ private theorem jk_core {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J : ℝ}
     rw [e]
     exact mul_le_mul_of_nonneg_left h22 (by positivity)
   have hT2 := t2_bound (a0 := k - j) (μ := μ) (M0 := M0) (E := E) (S := E + l * B) (J := J)
-    (B1 := B1) (z := z) ha0 (by linarith) hμM hE0 hS hzS hB1d hJ
+    (B1 := B1) (z := z) ha0 (by linarith only [hj, hkμ]) hμM hE0 hS hzS hB1d hJ
   have h27 := core27 (l := l) (a0 := k - j) (j := j) (μ := μ) (M0 := M0) (δ := δ) (A1 := A1)
-    (B1 := B1) (Q := Q) (J := J) hl ha0 hj (by linarith) hQ hJ hQ0 hδ0 hδ1 hM hμM hA1p hAB hMB h25
+    (B1 := B1) (Q := Q) (J := J) hl ha0 hj (by linarith only [hkμ]) hQ hJ hQ0 hδ0 hδ1 hM hμM hA1p hAB hMB h25
   -- U1', U2'
   obtain ⟨U1, hU1d⟩ : ∃ U1, U1 = l * Q * A1 * ((1 + μ) * (M0 - μ) / M0) := ⟨_, rfl⟩
   obtain ⟨U2, hU2d⟩ : ∃ U2, U2 = J * (1 + μ) * E * z / (M0 - μ) := ⟨_, rfl⟩
@@ -326,7 +326,7 @@ private theorem jk_core {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J : ℝ}
     rw [e]
     apply div_le_div_of_nonneg_right _ hM0p.le
     linarith only [mul_nonneg (mul_nonneg hl.le hE0.le) (sub_nonneg.2 hJzS)]
-  have hQl : Q ≤ l := by rw [hQ]; linarith
+  have hQl : Q ≤ l := by rw [hQ]; linarith only [hjk]
   have hcr : Q * A1 ≤ l * J * E * z / M0 := by
     have : Q * A1 ≤ l * B1 := mul_le_mul hQl hAB hA1p.le hl.le
     linarith only [this, hlJ]
@@ -343,7 +343,7 @@ private theorem jk_core {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J : ℝ}
   · right
     push Not at hT
     have hΨ : (1 + l) * (c0 * z - R0) < (l ^ 2 + 2 * l) * A1 + B1 + (1 + l) * j * (M0 + δ) := by
-      have := mul_le_mul_of_nonneg_left h23 (by linarith : (0:ℝ) ≤ 1 + l)
+      have := mul_le_mul_of_nonneg_left h23 (by linarith only [hl] : (0:ℝ) ≤ 1 + l)
       linarith only [this, hi24]
     have hch : (1 + l) * (c0 * z - R0) * P
         < P * (2 * Q * A1 * (1 + μ)) + c0 * Q * G0 + J * z * R0 := by
@@ -353,7 +353,7 @@ private theorem jk_core {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J : ℝ}
       have s3 := mul_le_mul_of_nonneg_left s2 hPp.le
       linarith only [s1, s3, hU1, hU2]
     have hTlt : (1 + l) * (c0 * z - R0) * P - c0 * Q * G0 - J * z * R0 < P * (2 * Q * A1 * (1 + μ)) := by
-      linarith
+      linarith only [hch]
     have hsq := pow_lt_pow_left₀ hTlt hT (two_ne_zero)
     have hprod : (P * U1) * (P * U2) ≤ (c0 * Q * G0) * (J * z * R0) :=
       mul_le_mul hU1 hU2 (by positivity) (by positivity)
@@ -396,7 +396,7 @@ theorem jk_false {l i j k Y E B Δ μ R0 z G0 det c0 δ M0 D Q J V : ℝ}
   obtain ⟨h1, h2⟩ := sq_disc hc0p hQ0 hGp hJ0 hzp hRp hV
     (W := (1 + l) * (c0 * z - R0) * ((M0 - μ) / (1 + μ)) * D) h19
   rcases key with h | h
-  · linarith
+  · linarith only [h1, h]
   · linarith only [h, h2]
 
 /-- Satisfiability of the `jk_core` hypotheses: `l = 1, i = j = k = 0, B = 1, E = 3, Y = 1,

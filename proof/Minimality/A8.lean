@@ -98,17 +98,17 @@ private theorem crown_lt (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h3 : 0
       F.zero 1 6 (by decide)]
     have := F.neg 1 2 (by decide)
     have : omega3 x * F.f 1 (x 2) < 0 := mul_neg_of_pos_of_neg h3 this
-    nlinarith
+    nlinarith only [hκp, this]
   have n4 : ⟪F.N 4, (x 3 - x 2) + t • (x 3 - x 6)⟫ < 0 := by
     rw [sc, hcv, T24.Belt.inner_cap, F.zero 4 0 (by decide), F.zero 4 6 (by decide), WallFoot126.f4_rel F]
     have := F.neg 4 1 (by decide)
     have : 0 < (omega3 x * omega4 x - 1) * -F.f 4 (x 1) := mul_pos (by linarith) (by linarith)
-    nlinarith
+    nlinarith only [hκp, this]
   have n2 : 0 < ⟪F.N 2, (x 3 - x 2) + t • (x 3 - x 6)⟫ := by
     rw [sc, hcv, f2_capv]
     have := F.neg 2 1 (by decide)
     have : 0 < (1 + omega3 x) * -F.f 2 (x 1) := mul_pos (by linarith) (by linarith)
-    nlinarith
+    nlinarith only [hκp, this]
   by_contra hcon
   simp only [not_or] at hcon
   refine hL (E9Lex.lexAny_of_e9_mirror F t ht _ rfl n0 n1 n4 n2 ?_ ?_)
@@ -156,7 +156,7 @@ private theorem crown_eq (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h3 : 0
     rw [sc, hcv, f2_capv]
     have := F.neg 2 1 (by decide)
     have : 0 < (1 + omega3 x) * -F.f 2 (x 1) := mul_pos (by linarith) (by linarith)
-    nlinarith [mul_pos hp this]
+    linarith only [mul_pos hp this]
   have n3 : 0 < ⟪F.N 3, b⟫ := by
     rw [hb, F.inner_sub, F.zero 3 3 (by decide), zero_sub, neg_pos]; exact F.neg 3 6 (by decide)
   have n4 : ⟪F.N 4, b⟫ < 0 := by
@@ -247,7 +247,7 @@ theorem not_crown26 (F : S0xFac 9 s0x_S24 x) (hO : H24K.SAT.OB1 x) (h3 : 0 < ome
     have := f2_capv F w
     rw [← hu, h0, inner_zero_right] at this
     have h2 := F.neg 2 1 (by decide)
-    nlinarith
+    nlinarith only [h3, this, h2]
   have hpos : 0 < ⟪u, u⟫ := real_inner_self_pos.2 hne
   have hz6 : ⟪x 6, u⟫ - ⟪x 1, u⟫ ≤ 0 := by
     have e : ⟪x 6, u⟫ - ⟪x 1, u⟫ = ⟪x 0 - x 1, x 6 - x 1⟫ + w * ⟪x 2 - x 1, x 6 - x 1⟫ := by
@@ -264,15 +264,15 @@ theorem not_crown26 (F : S0xFac 9 s0x_S24 x) (hO : H24K.SAT.OB1 x) (h3 : 0 < ome
     have hk := F.neg 7 1 (by decide)
     have : F.f 7 (x 1) * (1 + a * w - b - c) < 0 := by rw [ev] at hn; linarith
     by_contra hh
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos hk.le (show 1 + a * w - b - c ≤ 0 by linarith)]
+    linarith only [ev, hn, mul_nonneg_of_nonpos_of_nonpos hk.le (show 1 + a * w - b - c ≤ 0 by linarith)]
   -- `w w4 > 1`: `b < w (a + c - 1)`
   have hww : b < w * (a + c - 1) := by
-    rw [← hw4]; nlinarith [mul_lt_mul_of_pos_left h34 hb]
+    rw [← hw4]; linarith only [mul_lt_mul_of_pos_left h34 hb]
   have hbaw : b < a * w := by
     by_contra hh
     push Not at hh
     have hc1 : c < 1 := by linarith
-    nlinarith [mul_pos h3 (show 0 < 1 - c by linarith)]
+    linarith only [hww, hh, mul_pos h3 (show 0 < 1 - c by linarith)]
   have e46 : (⟪x 4, u⟫ - ⟪x 1, u⟫) - (⟪x 6, u⟫ - ⟪x 1, u⟫) = a * ⟪u, u⟫ +
       (b - a * w) * ((⟪x 2, u⟫ - ⟪x 1, u⟫) - (⟪x 6, u⟫ - ⟪x 1, u⟫)) +
       (b + c - 1 - a * w) * (⟪x 6, u⟫ - ⟪x 1, u⟫) := by

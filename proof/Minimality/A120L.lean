@@ -20,7 +20,7 @@ private theorem expand_11 {q r δ c0 F u z n : ℝ} (hδ : δ = n * u) (hα : F 
 /-- elementary quadratic inequality -/
 private theorem quad_aux {a b L z : ℝ} (ha : 0 < a) (hab : 1 ≤ 4 * a * b) : L * z ≤ a * L ^ 2 + b * z ^ 2 := by
   have h : 0 ≤ 4 * a * (a * L ^ 2 + b * z ^ 2 - L * z) := by
-    nlinarith [sq_nonneg (2 * a * L - z), mul_nonneg (sq_nonneg z) (sub_nonneg.2 hab)]
+    linarith only [sq_nonneg (2 * a * L - z), mul_nonneg (sq_nonneg z) (sub_nonneg.2 hab)]
   have := nonneg_of_mul_nonneg_right h (by linarith)
   linarith
 
@@ -29,10 +29,14 @@ private theorem part23 {K q α z L : ℝ} (hK : 1 / 2 < K) (hK1 : K < 1) (hz0 : 
     (hq : 1 - z / 2 < q) (hα : 1 - z / 2 < α) (B : ℝ) (hB : K * z * (K + z) < B * (1 + K)) :
     K * L * z ≤ K * α * L ^ 2 + q * B * z := by
   have h4 : 1 ≤ 4 * α * (q * (K + z) / (1 + K)) := by
-    have h1 : 4 * α * q ≥ (2 - z) ^ 2 := by nlinarith only [mul_pos (by linarith : (0:ℝ) < α - (1 - z/2)) (by linarith : (0:ℝ) < q - (1 - z/2)), hα, hq, hK, hK1, hz1]
+    have h1 : 4 * α * q ≥ (2 - z) ^ 2 := by
+      nlinarith only [mul_pos (by linarith only [hα] : (0:ℝ) < α - (1 - z/2)) (by linarith only [hq] : (0:ℝ) < q - (1 - z/2)), hα, hq, hK,
+      hK1, hz1]
     have h2 : (K + z) / (1 + K) ≥ (1 + 2 * z) / 3 := by
-      rw [ge_iff_le, div_le_div_iff₀ (by norm_num) (by linarith)]; nlinarith
-    have h3 : (2 - z) ^ 2 * (1 + 2 * z) ≥ 3 := by nlinarith only [mul_nonneg (sub_nonneg.2 hz1.le) (by nlinarith : (0:ℝ) ≤ 1 + 5 * z - 2 * z ^ 2), hK, hK1, hz0, hz1]
+      rw [ge_iff_le, div_le_div_iff₀ (by norm_num) (by linarith)]; nlinarith only [hK, hz1]
+    have h3 : (2 - z) ^ 2 * (1 + 2 * z) ≥ 3 := by
+      nlinarith only [mul_nonneg (sub_nonneg.2 hz1.le) (by nlinarith only [hK, hK1, hz0, hz1] : (0:ℝ) ≤ 1 + 5 * z - 2 * z ^ 2), hK, hK1,
+      hz0, hz1]
     have hq0 : 0 < q := by linarith
     calc (1:ℝ) ≤ (2 - z) ^ 2 * ((1 + 2 * z) / 3) := by nlinarith only [h3]
       _ ≤ (4 * α * q) * ((K + z) / (1 + K)) := by
@@ -42,8 +46,7 @@ private theorem part23 {K q α z L : ℝ} (hK : 1 / 2 < K) (hK1 : K < 1) (hz0 : 
   have hqB : q * (K * z * (K + z) / (1 + K)) ≤ q * B := mul_le_mul_of_nonneg_left hB'.le (by linarith)
   have := quad_aux (L := L) (z := z) (a := α) (b := q * (K + z) / (1 + K)) (by linarith) h4
   have hb : K * (q * (K + z) / (1 + K) * z ^ 2) = q * (K * z * (K + z) / (1 + K)) * z := by ring
-  nlinarith only [mul_le_mul_of_nonneg_left this (by linarith : 0 ≤ K),
-    mul_le_mul_of_nonneg_right hqB hz0.le, hK, hK1, hb, this, hqB, hz0]
+  linarith only [hb, mul_le_mul_of_nonneg_left this (by linarith only [hK, hK1] : 0 ≤ K), mul_le_mul_of_nonneg_right hqB hz0.le]
 
 
 

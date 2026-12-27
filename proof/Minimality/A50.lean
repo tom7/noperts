@@ -31,7 +31,7 @@ theorem gamma_pos (u b N : ℝ³) (hb : ⟪N, b⟫ = 0) (hu : ⟪N, u⟫ ≠ 0) 
   have hcs := real_inner_mul_inner_self_le u b
   have hcs' : 0 ≤ ⟪u, u⟫ * ⟪b, b⟫ - ⟪u, b⟫ * ⟪u, b⟫ := by
     have := real_inner_comm u b
-    nlinarith
+    linarith only [hcs]
   rcases hcs'.lt_or_eq with h | h
   · exact h
   · exfalso

@@ -139,11 +139,11 @@ public theorem det3_edge_normals_iff {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24
   · intro hlt
     by_contra hle
     have hge : Minimality.det3 e u v ≤ 0 := not_lt.mp hle
-    nlinarith [mul_neg_of_neg_of_pos hlt hD2]
+    nlinarith only [hid, hneg_coeff, hle, mul_neg_of_neg_of_pos hlt hD2]
   · intro hgt
     have h1 : Minimality.det3 e (F.N a) (F.N b) * Minimality.det3 e u v ^ 2 < 0 := by
       rw [hid]; exact mul_neg_of_neg_of_pos hneg_coeff hgt
-    nlinarith
+    nlinarith only [h1]
 
 /-- Edge `2 → 3` of `0234` (`a = 7, b = 6`): `orientSign x * det3 (x 3 - x 2) (F.N 7) (F.N 6) < 0`. -/
 public theorem rim0234_edge1_orient {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
@@ -234,15 +234,15 @@ public theorem rim0234_edge1_orient {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
   · simp only [not_lt.mpr hlt.le, ↓reduceIte]
     have h0_neg : Minimality.det3 (x 3 - x 2) (x 6 - x 2) (x 0 - x 2) < 0 := by
       rw [hdet0]; exact mul_neg_of_pos_of_neg hsum_pos hlt
-    have hα_pos : 0 < α := by nlinarith
-    have h5_neg : Minimality.det3 (x 3 - x 2) (x 6 - x 2) (x 5 - x 2) < 0 := by nlinarith
+    have hα_pos : 0 < α := by nlinarith only [hα0, h70, h0_neg]
+    have h5_neg : Minimality.det3 (x 3 - x 2) (x 6 - x 2) (x 5 - x 2) < 0 := by nlinarith only [hα5, hα0, h75, h70, h0_neg]
     have h2 := hiff_neg.2 h5_neg
     linarith
   · simp only [hgt, ↓reduceIte]
     have h0_pos : 0 < Minimality.det3 (x 3 - x 2) (x 6 - x 2) (x 0 - x 2) := by
       rw [hdet0]; exact mul_pos hsum_pos hgt
-    have hα_neg : α < 0 := by nlinarith
-    have h5_pos : 0 < Minimality.det3 (x 3 - x 2) (x 6 - x 2) (x 5 - x 2) := by nlinarith
+    have hα_neg : α < 0 := by nlinarith only [hα0, h70, h0_pos]
+    have h5_pos : 0 < Minimality.det3 (x 3 - x 2) (x 6 - x 2) (x 5 - x 2) := by nlinarith only [hα5, hα0, h75, h70, h0_pos]
     have h2 := hiff.2 h5_pos
     linarith
 

@@ -138,7 +138,7 @@ private theorem shape120 : (p + h) * μ * r + h * (1 - q) < p * (p + m + h - 1) 
   have e1 := S.e1; have e2 := S.e2; have e3 := S.e3
   have hn : 0 < p + m + h := by linarith
   have k1 : (p + m + h) * (1 - a) ≤ (m - (p + h) * μ) * c := by
-    linarith only [mul_le_mul_of_nonneg_left cap1 (by linarith : 0 ≤ p + h), hp, hh, h5a,
+    linarith only [mul_le_mul_of_nonneg_left cap1 (by linarith only [hp, hh] : 0 ≤ p + h), hp, hh, h5a,
       cap1]
   have br1 : 0 < m - (p + h) * μ := by
     by_contra hc'
@@ -146,7 +146,7 @@ private theorem shape120 : (p + h) * μ * r + h * (1 - q) < p * (p + m + h - 1) 
     have : (m - (p + h) * μ) * c ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hc' hc.le
     linarith [mul_pos hn (sub_pos.2 ha)]
   have k2 : (p + m + h) * (1 - d) ≤ (h - (p + m) * (u0 + v0)) * e := by
-    linarith [mul_le_mul_of_nonneg_left cap2 (by linarith : 0 ≤ p + m)]
+    linarith [mul_le_mul_of_nonneg_left cap2 (by linarith only [hp, hm] : 0 ≤ p + m)]
   have T1 := mul_le_mul_of_nonneg_left k1 hs.le
   have T2 := mul_le_mul_of_nonneg_left k2 ht.le
   have E0 : (p + m + h) * (1 - p) = s * ((p + m + h) * (1 - a)) + t * ((p + m + h) * (1 - d)) := by
@@ -367,7 +367,7 @@ private theorem Zgt (F z w : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w 
           have : 0 ≤ 1 - r := by linarith
           positivity
         linarith
-      linarith only [this, mul_le_mul_of_nonneg_left h1 (by linarith : (0:ℝ) ≤ 1 - r)]
+      linarith only [this, mul_le_mul_of_nonneg_left h1 (by linarith only [hr1] : (0:ℝ) ≤ 1 - r)]
     have b2 : (1 - p + (1 - r)) * ((1 + i) * δ) * (1 + X) =
         (1 - p + (1 - r)) * (1 + i) * ((p + (q + r - 1)) * F) := by
       rw [← hδX]; ring
@@ -487,8 +487,8 @@ theorem hPalpha (F z w u c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw : w
   have hP1 : p * (g + i) + r * (k - j) ≤ (1 + i) * (q - (1 - c0) * ((1 - r) + δ)) := by
     have a1 : p * (g + i) ≤ (1 + i) * ((q + r - 1) - δ) := by linarith
     have a2 : 0 ≤ (1 + i) * q - p * (g + i) := by
-      linarith only [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ0.le,
-        mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) (by linarith [S.hr1] : (0:ℝ) ≤ 1 - r),
+      linarith only [mul_nonneg (by linarith only [hc00, hc01, hi] : (0:ℝ) ≤ 1 + i) hδ0.le,
+        mul_nonneg (by linarith only [hc00, hc01, hi] : (0:ℝ) ≤ 1 + i) (by linarith only [S.hr1] : (0:ℝ) ≤ 1 - r),
         hc00, hc01, hi, hA, h0, hδ0]
     have a3 := mul_le_mul_of_nonneg_left a1 (by linarith : (0:ℝ) ≤ 1 - c0)
     linarith
@@ -548,7 +548,7 @@ private theorem h13 (F z w c0 : ℝ) (hF : F * e = f) (hz : z * f = 1 - d) (hw :
   have a3 : (g + i) * X * (p + (q + r - 1)) ≤ (1 + i) * (q + r - 1) := by
     have t1 := mul_le_mul_of_nonneg_left a2 hn0.le
     have t2 : (p + (q + r - 1)) * ((1 + i) * ((q + r - 1) - δ)) ≤ (1 + i) * (q + r - 1) * ((p + (q + r - 1)) - δ) := by
-      linarith only [mul_nonneg (mul_nonneg (by linarith : (0:ℝ) ≤ 1 + i) hδ0.le) hp.le]
+      linarith only [mul_nonneg (mul_nonneg (by linarith only [hn1, hpK, hi, hr1, hq1] : (0:ℝ) ≤ 1 + i) hδ0.le) hp.le]
     have t3 := mul_le_mul_of_nonneg_right t2 hz0.le
     have t4 : (1 + i) * (q + r - 1) * ((p + (q + r - 1)) - δ) * z ≤ (1 + i) * (q + r - 1) * ((p + (q + r - 1)) - δ) :=
       mul_le_of_le_one_right (by positivity) hz1.le

@@ -450,7 +450,7 @@ theorem q45_Kplus_s_le_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   obtain ⟨ε, hε, h6, hN5_u, h6lo_u, hinj_u⟩ := ev_all.exists
   set u := b + ε • d
   have hu_Pi_eq : u = u_Pi x 1 ε := hu_Pi ε
-  have h8 : 0 < 1 * (1 - s) + ε * t := by nlinarith [hs, ht, hε]
+  have h8 : 0 < 1 * (1 - s) + ε * t := by nlinarith only [ht, hs, hε]
   have hN5_Pi : ⟪F.N 5, u_Pi x 1 ε⟫ < 0 := by rw [← hu_Pi_eq]; exact hN5_u
   have hsigns := lemma_signs_J0 F s t 1 ε hs0 ht hst hdecomp one_pos hε h8 h6 hN5_Pi
   rw [← hu_Pi_eq] at hsigns
@@ -798,7 +798,7 @@ theorem q45_Kminus_t_le_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
   obtain ⟨ε, hε, h8, hN5_u, h2lo_u, hinj_u⟩ := ev_all.exists
   set u := b + ε • d
   have hu_Pi_eq : u = u_Pi x ε 1 := hu_Pi ε
-  have h6 : 0 < ε * s + 1 * (1 - t) := by nlinarith [ht1, hs0, hε]
+  have h6 : 0 < ε * s + 1 * (1 - t) := by nlinarith only [hs0, ht1, hε]
   have hN5_Pi : ⟪F.N 5, u_Pi x ε 1⟫ < 0 := by rw [← hu_Pi_eq]; exact hN5_u
   have hsigns := lemma_signs_J0 F s t ε 1 hs0 ht hst hdecomp hε one_pos h8 h6 hN5_Pi
   rw [← hu_Pi_eq] at hsigns

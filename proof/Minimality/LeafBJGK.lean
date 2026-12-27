@@ -27,7 +27,7 @@ private theorem cap16 {l X j k Y B M c0 c1 R0 z m : ℝ}
     by_contra h; push Not at h
     linarith only [hXY, mul_nonpos_of_nonneg_of_nonpos hX.le h, sq_nonneg k]
   have hB1' : 0 ≤ 1 - B := by linarith
-  have hM0 : 0 < M := by linarith only [hM, hl, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hB1']
+  have hM0 : 0 < M := by linarith only [hM, hl, mul_nonneg (by linarith only [hh0, hh1, hl] : (0:ℝ) ≤ 1 + l) hB1']
   have hW : 0 < M + 1 := by linarith
   have hN : 0 ≤ (Y + k) * (1 - X) + (X + k) * j :=
     add_nonneg (mul_nonneg (by linarith) hi) (mul_nonneg (by linarith) hj.le)
@@ -86,7 +86,7 @@ private theorem cap16 {l X j k Y B M c0 c1 R0 z m : ℝ}
     have : ((c0 - c1) * P0 - c1 * a1) * c0 = 0 := by
       linear_combination (c0 - c1) * hP0c + c1 * h3 - c1 * ha1
     rcases mul_eq_zero.1 this with h | h
-    · linarith
+    · linarith only [h]
     · exact absurd h hc0pos.ne'
   -- identity (18) in multiplied form
   obtain ⟨Rb, hRb⟩ : ∃ Rb, Rb = R0 - Y := ⟨_, rfl⟩
@@ -98,23 +98,23 @@ private theorem cap16 {l X j k Y B M c0 c1 R0 z m : ℝ}
     rw [mul_one, this, hRb, hR0, hFd, hTd, hUd, hWd, hc0X]
     ring
   have hbr : 0 ≤ M - 1 + (1 + l) * B + 2 * (j - k) := by
-    linarith only [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hB1', hM, hl, hh0]
+    linarith only [hh0, hl, hM]
   have hPhi' : Wd * (c0 - X - k) ^ 2 ≤ c0 * (Rb - (T - a1)) := by
     rw [mul_one] at hPhi
     rw [hPhi]
     have : 0 ≤ B * (c0 * (M - 1 + (1 + l) * B + 2 * (j - k)) + (X + k) * (1 - (j - k))) := by
       apply mul_nonneg hB0.le
       apply add_nonneg (mul_nonneg hc0pos.le hbr)
-      exact mul_nonneg (by linarith) (by linarith)
-    linarith
+      exact mul_nonneg (by linarith only [hk, hX]) (by linarith only [hh1])
+    linarith only [this]
   have hFU : U ^ 2 ≤ F := by
     rw [hFd]
     have h1 : U ≤ X + k := by
-      have := mul_nonneg hX.le (by linarith : (0:ℝ) ≤ 1 - (j - k))
-      rw [hUd]; linarith
+      have := mul_nonneg hX.le (by linarith only [hh1] : (0:ℝ) ≤ 1 - (j - k))
+      rw [hUd]; linarith only [this]
     have h2 : F - U ^ 2 = U * (X + k - U) := by rw [hFd]; ring
     have := mul_nonneg hUpos.le (sub_nonneg.2 h1)
-    linarith
+    linarith only [this]
   have G1 : U ^ 2 * lam ^ 2 ≤ a1 * (Rb - (T - a1)) := by
     have hc2 : 0 < c0 ^ 2 := by positivity
     apply le_of_mul_le_mul_right _ hc2
@@ -135,28 +135,28 @@ private theorem cap16 {l X j k Y B M c0 c1 R0 z m : ℝ}
       have h2 : 2 * a1 * c0 = 2 * Wd * F := by linear_combination 2 * ha1
       linear_combination 2 * U * hlam + 2 * ha1 + 2 * Wd * hFd
     rcases mul_eq_zero.1 this with h | h
-    · linarith
+    · linarith only [h]
     · exact absurd h hc0pos.ne'
   -- square step S
   have hS : (2 * U * Wd - T) * P0 ≤ Y * P0 + a1 * R0 := by
-    have hR : R0 = Y + Rb := by linarith
-    have hT : 2 * U * Wd - T = 2 * U * lam + a1 - (T - a1) := by linarith
-    have hY' : Y = P0 - (T - a1) := by linarith
+    have hR : R0 = Y + Rb := by linarith only [hRb]
+    have hT : 2 * U * Wd - T = 2 * U * lam + a1 - (T - a1) := by linarith only [hlam2]
+    have hY' : Y = P0 - (T - a1) := by linarith only [hP0]
     have : Y * P0 + a1 * R0 - (2 * U * Wd - T) * P0
         = (P0 - U * lam) ^ 2 + (a1 * (Rb - (T - a1)) - U ^ 2 * lam ^ 2) := by
       rw [hT, hR]
       have : Y = P0 - (T - a1) := hY'
       rw [this]; ring
-    linarith [sq_nonneg (P0 - U * lam), G1, this]
+    linarith only [G1, this, sq_nonneg (P0 - U * lam)]
   have h20 : c1 * (2 * U * Wd - T - Y) ≤ (c0 - c1) * R0 := by
     have : P0 * ((c0 - c1) * R0 - c1 * (2 * U * Wd - T - Y)) ≥ 0 := by
       have : P0 * ((c0 - c1) * R0 - c1 * (2 * U * Wd - T - Y))
           = c1 * (Y * P0 + a1 * R0 - (2 * U * Wd - T) * P0) := by
         linear_combination R0 * H1
       rw [this]
-      exact mul_nonneg hc1pos.le (by linarith)
+      exact mul_nonneg hc1pos.le (by linarith only [hS])
     by_contra h; push Not at h
-    linarith [mul_pos hP0pos (sub_pos.2 h)]
+    linarith only [this, mul_pos hP0pos (sub_pos.2 h)]
   -- identity for c0 z - R0
   have K : c0 * z - R0 = ((1 + l) * (M + B) - l * (1 - B) * M + (j - k) * (M + (1 - B)) + 2 * k * M)
       - Y - (1 - X) * ((M + 1) * z - M ^ 2) := by
@@ -167,14 +167,14 @@ private theorem cap16 {l X j k Y B M c0 c1 R0 z m : ℝ}
         - (k * (1 - (j - k)) + (1 - X) * ((1 - (j - k)) * M + (1 + l) * B * (M + 1))) := by
     rw [hz, hTd, hUd, hWd]; ring
   have hnn : 0 ≤ k * (1 - (j - k)) + (1 - X) * ((1 - (j - k)) * M + (1 + l) * B * (M + 1)) := by
-    apply add_nonneg (mul_nonneg hk (by linarith))
+    apply add_nonneg (mul_nonneg hk (by linarith only [hh1]))
     apply mul_nonneg hi
-    apply add_nonneg (mul_nonneg (by linarith) hM0.le)
+    apply add_nonneg (mul_nonneg (by linarith only [hh1]) hM0.le)
     positivity
   have : c0 * c1 * z - c0 * R0 = c1 * (c0 * z - R0) - (c0 - c1) * R0 := by ring
   rw [this, K]
   have K3 := congrArg (HMul.hMul c1) K2
-  linarith [h20, K3, mul_nonneg hc1pos.le hnn]
+  linarith only [h20, K3, mul_nonneg hc1pos.le hnn]
 
 /-- A149 3a: `i W ≤ l δ` and `R0 ≥ E D`. -/
 private theorem metric3a {l i j k Y B M : ℝ}
@@ -290,16 +290,16 @@ private theorem cmp {l h μ B M ν B1 aL bL S : ℝ} (hl : 0 < l) (hh0 : 0 < h) 
     (1 + l) * ((1 + l) * (M + B) - l * (1 - B) * M - h * (M + B)) < aL + bL + 2 * S ∧
       S ^ 2 ≤ aL * bL ∧ 0 ≤ S := by
   have hδ : 0 ≤ 1 - B := by linarith
-  have hM0 : 0 < M := by linarith only [hM, hl, hh0, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
+  have hM0 : 0 < M := by linarith only [hM, hl, hh0, mul_nonneg (by linarith only [hl, hh0, hh1] : (0:ℝ) ≤ 1 + l) hδ]
   have hW : 0 < M + 1 := by linarith
   have hMμ : 0 < M - μ := by linarith only [hμM, hμ0, mul_pos hμ0 hM0]
   have hD1 : 0 < (M + B) - l * (1 - B) + 1 := by
-    linarith only [hM, hl, hh0, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
+    linarith only [hl, hh0, hM]
   have hν0 : 0 < ν := by
     have : 0 < ν * (M + 1) := by rw [hν]; exact hD1
     exact (mul_pos_iff_of_pos_right hW).1 this
-  have hlM : l < M := by linarith only [hM, hh0, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
-  have hQM : l + h < M := by linarith only [hM, mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
+  have hlM : l < M := by linarith only [hM, hh0, mul_nonneg (by linarith only [hl, hh0, hh1] : (0:ℝ) ≤ 1 + l) hδ]
+  have hQM : l + h < M := by linarith only [hM, mul_nonneg (by linarith only [hl, hh0, hh1] : (0:ℝ) ≤ 1 + l) hδ]
   have haL' : aL = l * (l + h) * ν * (1 + μ) * (M - μ) := by
     apply mul_right_cancel₀ hW.ne'
     linear_combination haL - (l * (l + h) * (1 + μ) * (M - μ)) * hν
@@ -380,12 +380,12 @@ private theorem cmp {l h μ B M ν B1 aL bL S : ℝ} (hl : 0 < l) (hh0 : 0 < h) 
     rw [hab, hS]
     have : ν * (1 + μ) ^ 2 * (l * (1 - h) * (l + h) * (((M + B) + l * B + h) * (M + B))
         - l * (1 - h) * (l * (1 - h)) * (M ^ 2 * ν)) ≥ 0 :=
-      mul_nonneg (by positivity) (by linarith)
+      mul_nonneg (by positivity) (by linarith only [q3])
     have e : ν * (1 + μ) ^ 2 * (l * (1 - h) * (l + h) * (((M + B) + l * B + h) * (M + B))
         - l * (1 - h) * (l * (1 - h)) * (M ^ 2 * ν))
         = l * (l + h) * ν * (1 + μ) * ((1 - h) * ((M + B) + l * B + h) * (M + B) * (1 + μ))
           - (l * (1 - h) * M * ν * (1 + μ)) ^ 2 := by ring
-    linarith
+    linarith only [this]
   · rw [hS]
     have : 0 ≤ 1 - h := by linarith
     positivity
@@ -433,7 +433,7 @@ theorem final_disc {l i j k Y B M μ m M1 c0 c1 R0 z G0 det T1 : ℝ}
     by_contra hc; push Not at hc
     linarith [mul_nonpos_of_nonneg_of_nonpos hX.le hc, sq_nonneg k]
   have hδ : 0 ≤ 1 - B := by linarith
-  have hM0 : 0 < M := by linarith [mul_nonneg (by linarith : (0:ℝ) ≤ 1 + l) hδ]
+  have hM0 : 0 < M := by linarith [mul_nonneg (by linarith only [hl, hh1, hh0] : (0:ℝ) ≤ 1 + l) hδ]
   have hW : 0 < M + 1 := by linarith
   have hE : 0 < M + B := by linarith
   obtain ⟨hc1p, hc01, hcap⟩ := cap16 (l := l) (X := 1 - i) (j := j) (k := k) (Y := Y) (B := B)
@@ -510,7 +510,7 @@ theorem final_disc {l i j k Y B M μ m M1 c0 c1 R0 z G0 det T1 : ℝ}
         = (1 + l) * (c0 * c1 * z - c0 * R0) := by
       linear_combination ((1 + l) * (c1 * z - R0)) * hφ
     rw [e]
-    linarith [mul_le_mul_of_nonneg_left hcap (by linarith : (0:ℝ) ≤ 1 + l)]
+    linarith [mul_le_mul_of_nonneg_left hcap (by linarith only [hl, hh1, hh0] : (0:ℝ) ≤ 1 + l)]
   -- a' >= aL
   have haa : aL ≤ φ * (c1 * (l + h) * G0) := by
     have hMD : 0 < M1 * D := mul_pos hM1p hDp
@@ -519,7 +519,7 @@ theorem final_disc {l i j k Y B M μ m M1 c0 c1 R0 z G0 det T1 : ℝ}
       linear_combination ((l + h) * G0) * hφ
     rw [e1, haLd]
     have e2 : l * (l + h) * ν * (1 + μ) * (M - μ) * (M1 * D) = (l + h) * ν * (l * D * (M - μ) ^ 2) := by
-      have : (1 + μ) * M1 = M - μ := by linarith
+      have : (1 + μ) * M1 = M - μ := by linarith only [hM1]
       calc l * (l + h) * ν * (1 + μ) * (M - μ) * (M1 * D)
           = l * (l + h) * ν * (M - μ) * D * ((1 + μ) * M1) := by ring
         _ = _ := by rw [this]; ring
@@ -527,10 +527,10 @@ theorem final_disc {l i j k Y B M μ m M1 c0 c1 R0 z G0 det T1 : ℝ}
     have f1 : ν * (l * D * (M - μ) ^ 2) ≤ (D + 1) * G0 := by
       have := mul_le_mul_of_nonneg_left hG0W hν0.le
       have e : ν * (G0 * (M + 1)) = (D + 1) * G0 := by linear_combination G0 * hν
-      linarith
+      linarith only [this, e]
     have f2 : (D + 1) * G0 ≤ c0 * G0 := mul_le_mul_of_nonneg_right hc0D hG0p.le
-    have hlh : 0 < l + h := by linarith
-    linarith [mul_le_mul_of_nonneg_left (le_trans f1 f2) hlh.le]
+    have hlh : 0 < l + h := by linarith only [hl, hh0]
+    linarith only [mul_le_mul_of_nonneg_left (le_trans f1 f2) hlh.le]
   -- b' >= bL
   have hbb : bL ≤ φ * ((1 - h) * z * R0) := by
     have hcM : 0 < c1 * M1 * D := by positivity
@@ -544,24 +544,24 @@ theorem final_disc {l i j k Y B M μ m M1 c0 c1 R0 z G0 det T1 : ℝ}
       have h3 : (bL * M1 - (1 - h) * z * (M + B)) * (1 + μ) = 0 := by
         linear_combination bL * hM1 + this
       rcases mul_eq_zero.1 h3 with h4 | h4
-      · linarith
+      · linarith only [h4]
       · exact absurd h4 (by positivity)
     have e3 : bL * (c1 * M1 * D) = (1 - h) * z * (M + B) * (c1 * D) := by
       linear_combination (c1 * D) * e2
     rw [e3]
     have j1 : c1 * ((M + B) * D) ≤ c0 * R0 := by
       exact mul_le_mul hc01 hRED (by positivity) hc0pos.le
-    have j2 : 0 ≤ (1 - h) * z := mul_nonneg (by linarith) hz0.le
-    linarith [mul_le_mul_of_nonneg_left j1 j2]
+    have j2 : 0 ≤ (1 - h) * z := mul_nonneg (by linarith only [hh1]) hz0.le
+    linarith only [mul_le_mul_of_nonneg_left j1 j2]
   have hbL0 : 0 ≤ bL := by
     rw [hbLd]
-    have : 0 ≤ 1 - h := by linarith
+    have : 0 ≤ 1 - h := by linarith only [hh1]
     positivity
   have hS2 : 0 ≤ S := hS0
   have hlt2 : φ * T1 < 2 * S := by
     have : φ * T1 = φ * ((1 + l) * (c1 * z - R0) * M1 * D) - φ * (c1 * (l + h) * G0)
         - φ * ((1 - h) * z * R0) := by rw [hT1]; ring
-    linarith [hTp, haa, hbb, hlt]
+    linarith only [hlt, hTp, haa, hbb, this]
   by_cases hneg : T1 < 0
   · exact Or.inl hneg
   · right
@@ -569,8 +569,8 @@ theorem final_disc {l i j k Y B M μ m M1 c0 c1 R0 z G0 det T1 : ℝ}
     have hpT : 0 ≤ φ * T1 := mul_nonneg hφp.le hneg
     have h1 : (φ * T1) ^ 2 < (2 * S) ^ 2 := by
       have e : (2 * S) ^ 2 - (φ * T1) ^ 2 = (2 * S - φ * T1) * (2 * S + φ * T1) := by ring
-      have := mul_pos (sub_pos.2 hlt2) (by linarith : 0 < 2 * S + φ * T1)
-      linarith
+      have := mul_pos (sub_pos.2 hlt2) (by linarith only [hlt2, hpT] : 0 < 2 * S + φ * T1)
+      linarith only [this]
     have h2 : aL * bL ≤ (φ * (c1 * (l + h) * G0)) * (φ * ((1 - h) * z * R0)) :=
       mul_le_mul haa hbb hbL0 (by positivity)
     have h3 : φ ^ 2 * T1 ^ 2 < φ ^ 2 * (4 * (c1 * (l + h) * G0) * ((1 - h) * z * R0)) := by
@@ -578,7 +578,7 @@ theorem final_disc {l i j k Y B M μ m M1 c0 c1 R0 z G0 det T1 : ℝ}
       have e2 : (φ * (c1 * (l + h) * G0)) * (φ * ((1 - h) * z * R0))
           = φ ^ 2 * ((c1 * (l + h) * G0) * ((1 - h) * z * R0)) := by ring
       have e3 : (2 * S) ^ 2 = 4 * S ^ 2 := by ring
-      linarith
+      linarith only [hSq, h1, h2]
     exact lt_of_mul_lt_mul_left h3 (by positivity)
 
 

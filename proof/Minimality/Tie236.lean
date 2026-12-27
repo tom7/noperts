@@ -573,13 +573,13 @@ theorem neg_excl (F : S0xFac 9 s0x_S24 x) (hC : CbarIn x) :
   rw [n2_eq, n4_eq]
   obtain ⟨c1, c2⟩ := c
   have g2 : ∀ B : ℝ, F.f 2 (x 1) * B ≤ 0 → 0 ≤ B := fun B h => by
-    by_contra hn; push Not at hn; nlinarith [mul_pos_of_neg_of_neg f2 hn]
+    by_contra hn; push Not at hn; linarith only [h, mul_pos_of_neg_of_neg f2 hn]
   have g2' : ∀ B : ℝ, F.f 2 (x 1) * B < 0 → 0 < B := fun B h => by
-    by_contra hn; push Not at hn; nlinarith [mul_nonneg_of_nonpos_of_nonpos f2.le hn]
+    by_contra hn; push Not at hn; linarith only [h, mul_nonneg_of_nonpos_of_nonpos f2.le hn]
   have g4 : ∀ B : ℝ, F.f 4 (x 1) * B ≤ 0 → 0 ≤ B := fun B h => by
-    by_contra hn; push Not at hn; nlinarith [mul_pos_of_neg_of_neg f4 hn]
+    by_contra hn; push Not at hn; linarith only [h, mul_pos_of_neg_of_neg f4 hn]
   have g4' : ∀ B : ℝ, F.f 4 (x 1) * B < 0 → 0 < B := fun B h => by
-    by_contra hn; push Not at hn; nlinarith [mul_nonneg_of_nonpos_of_nonpos f4.le hn]
+    by_contra hn; push Not at hn; linarith only [h, mul_nonneg_of_nonpos_of_nonpos f4.le hn]
   exact ⟨fun ⟨a, b⟩ => c1 ⟨g2 _ a, g4' _ b⟩, fun ⟨a, b⟩ => c2 ⟨g2' _ a, g4 _ b⟩⟩
 
 /-! ## the walls `N2 = 0` and `N4 = 0`: lex views `(V236, ±(x6 - x2), -N7)` -/

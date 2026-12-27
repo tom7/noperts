@@ -202,7 +202,7 @@ private theorem g8_pos (F : S0xFac 9 s0x_S24 x) : 0 < 1 - oblX2 x 4 - oblX6 x 4 
   have e : F.f 7 (x 4) = F.f 7 (x 1) * (1 - oblX2 x 4 - oblX6 x 4 + omega3 x * oblX0 x 4) := by
     linear_combination h
   by_contra hG; push Not at hG
-  nlinarith [mul_nonneg_of_nonpos_of_nonpos h1.le hG]
+  linarith only [h4, h, mul_nonneg_of_nonpos_of_nonpos h1.le hG]
 
 /-- `(p - a) n3(T(Z)) = -G8 n3(B)` at the crossing (`n3(x4 - x3) = 0`: `F.zero 3 3/4`). -/
 private theorem n3_TZ (F : S0xFac 9 s0x_S24 x) (Z : ℝ)
@@ -227,7 +227,7 @@ theorem k8_nonpos (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) : A59.K8 x ≤ 
   have h1 : 0 ≤ -(oblX0 x 3 * (1 - oblX6 x 4) - oblX0 x 4 * (1 - oblX6 x 3)) * (-F.f 8 (x 1)) :=
     A585.nk_id F ▸ mul_nonneg (A585.aqbp_pos F).le hB
   unfold A59.K8
-  by_contra h; push Not at h; nlinarith [mul_pos h hk]
+  by_contra h; push Not at h; linarith only [h1, mul_pos h hk]
 
 /-- `p (p - a) (z* - h) = -K8 >= 0`, so `h <= z*`; also `r <= c`. -/
 private theorem zstar_ge (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) (hpa : oblX0 x 4 < oblX0 x 3) :
@@ -249,7 +249,7 @@ theorem r_le_c (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) (hpa : oblX0 x 4 <
   have h0 : 0 ≤ (1 - oblX6 x 3) / oblX0 x 3 := div_nonneg (sub_nonneg.2 hr) hp.le
   have h2 : 0 ≤ zstar x := h0.trans (zstar_ge F hJ hpa)
   have h3 := zstar_cross (x := x) hpa
-  nlinarith [mul_nonneg (sub_pos.2 hpa).le h2]
+  linarith only [h3, mul_nonneg (sub_pos.2 hpa).le h2]
 
 /-! ## The finite-shift closer -/
 
@@ -490,7 +490,7 @@ theorem closeA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
     have h := n3_TZ F (zstar x) hcross
     have hG := g8_pos F
     by_contra hle; push Not at hle
-    nlinarith [mul_nonneg (sub_pos.2 hpa).le (neg_nonneg.2 hle), mul_pos hG (neg_pos.2 hU)]
+    linarith only [h, mul_nonneg (sub_pos.2 hpa).le (neg_nonneg.2 hle), mul_pos hG (neg_pos.2 hU)]
   have h02 : LL x (TZ x (zstar x)) (x 2 - x 6) (x 0 - x 1) 0 2 := by
     have h02' := A59.h02_of F hCR hq hr hA
     have hg : -⟪x 0 - x 1, x 6 - x 1⟫ < ⟪x 2 - x 1, x 2 - x 1⟫ + -⟪x 0 - x 1, x 2 - x 1⟫ :=
@@ -500,7 +500,7 @@ theorem closeA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
       simp only [inner_sub_left, inner_sub_right, real_inner_comm] at hg hk ⊢; linarith
     apply B17.ll_of_lt
     rw [inner_TZ, inner_TZ]
-    nlinarith [mul_pos (one_div_pos.2 hp) (sub_pos.2 h02'), mul_nonneg (sub_nonneg.2 hZ) hD.le]
+    linarith only [mul_pos (one_div_pos.2 hp) (sub_pos.2 h02'), mul_nonneg (sub_nonneg.2 hZ) hD.le]
   have h40 : LL x (TZ x (zstar x)) (x 2 - x 6) (x 0 - x 1) 4 0 := by
     have hP : ⟪x 4, x 3 - x 6⟫ ≤ ⟪x 0, x 3 - x 6⟫ := by
       have := hP4; unfold P4 at this; rw [inner_sub_left] at this; linarith
@@ -508,8 +508,7 @@ theorem closeA (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
       have := hMD; rw [inner_sub_left] at this; linarith
     apply B17.ll_of_le_tie
     · rw [inner_TZ, inner_TZ]
-      nlinarith [mul_nonneg (one_div_pos.2 hp).le (sub_nonneg.2 hP),
-        mul_nonneg (sub_nonneg.2 hZ) (sub_nonneg.2 hM.le)]
+      linarith only [mul_nonneg (one_div_pos.2 hp).le (sub_nonneg.2 hP), mul_nonneg (sub_nonneg.2 hZ) (sub_nonneg.2 hM.le)]
     · exact hM
   have h03 : LL x (TZ x (zstar x)) (x 2 - x 6) (x 0 - x 1) 0 3 := by
     apply B17.ll_of_lt
@@ -525,7 +524,7 @@ private theorem h40c_of (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) (hpa : ob
   have hc : 0 < oblX6 x 4 := Tt.X6_pos (v := 4) (by decide)
   have h0 : 0 ≤ (1 - oblX6 x 3) / oblX0 x 3 := div_nonneg (sub_nonneg.2 hr) hp.le
   have h2 : 0 ≤ zstar x := h0.trans (zstar_ge F hJ hpa)
-  nlinarith [mul_nonneg (sub_nonneg.2 ha) h2]
+  linarith only [hc, mul_nonneg (sub_nonneg.2 ha) h2]
 
 /-- Starting-depth sufficient condition for (13) (A61's intended route). -/
 theorem depth13_of_start (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) (hpa : oblX0 x 4 < oblX0 x 3)
@@ -534,7 +533,7 @@ theorem depth13_of_start (F : S0xFac 9 s0x_S24 x) (hJ : 0 ≤ A59.J8 F) (hpa : o
   have hZ := zstar_ge F hJ hpa
   unfold Depth13
   rw [inner_TZ]
-  nlinarith [mul_pos (one_div_pos.2 hp) hu, mul_nonneg (sub_nonneg.2 hZ) hK]
+  linarith only [mul_pos (one_div_pos.2 hp) hu, mul_nonneg (sub_nonneg.2 hZ) hK]
 
 /-! ## the starting depth -/
 
@@ -547,7 +546,7 @@ theorem start_LW (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F 
   have h4 : ⟪x 4 - x 0, footVec (x 2) (x 6) (x 3)⟫ < 0 := by rw [inner_sub_left]; linarith
   have h5 : ⟪x 5 - x 0, footVec (x 2) (x 6) (x 3)⟫ < 0 := by rw [inner_sub_left]; linarith
   rw [hCR.2.2.2.2.2.2.1, inner_add_left, real_inner_smul_left, real_inner_smul_left]
-  nlinarith [mul_neg_of_pos_of_neg hs h4, mul_neg_of_pos_of_neg ht h5]
+  linarith only [mul_neg_of_pos_of_neg hs h4, mul_neg_of_pos_of_neg ht h5]
 
 /-- `L . u = L . W + (1 - λ) K` (`u = W + (1 - λ) D`, `footVec_eq`), `λ < r <= 1`. -/
 theorem Lu_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -559,7 +558,7 @@ theorem Lu_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
       (1 - footLam (x 2) (x 6) (x 3)) • (x 2 - x 6) := by
     rw [footVec_eq]; module
   rw [e, inner_add_right, inner_neg_right, real_inner_smul_right]
-  nlinarith [start_LW F hCR hR, mul_nonneg (show 0 ≤ 1 - footLam (x 2) (x 6) (x 3) by linarith) hK]
+  linarith only [start_LW F hCR hR, mul_nonneg (show 0 ≤ 1 - footLam (x 2) (x 6) (x 3) by linarith) hK]
 
 /-- `L . v = L . W - λ K`, `λ > 1 - q >= 0`. -/
 theorem Lv_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
@@ -571,7 +570,7 @@ theorem Lv_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
       footLam (x 2) (x 6) (x 3) • (x 2 - x 6) := by
     rw [footVec_eq]; module
   rw [e, inner_sub_right, inner_neg_right, real_inner_smul_right]
-  nlinarith [start_LW F hCR hR, mul_nonneg (show 0 ≤ footLam (x 2) (x 6) (x 3) by linarith) (neg_nonneg.2 hK)]
+  linarith only [start_LW F hCR hR, mul_nonneg (show 0 ≤ footLam (x 2) (x 6) (x 3) by linarith) (neg_nonneg.2 hK)]
 
 /-! ## Mirror transport -/
 
@@ -633,11 +632,11 @@ theorem pgt_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x 
   have hcf : oblX6 x 5 < oblX6 x 4 := by
     by_contra h; push Not at h
     linarith [mul_nonneg (sub_pos.2 hs1).le (sub_nonneg.2 h),
-      mul_pos (show 0 < t - (1 - s) by linarith) hf0]
+      mul_pos (show 0 < t - (1 - s) by linarith only [hst]) hf0]
   have hbe : oblX2 x 4 < oblX2 x 5 := by
     by_contra h; push Not at h
     linarith [mul_nonneg (sub_pos.2 ht1).le (sub_nonneg.2 h),
-      mul_pos (show 0 < s - (1 - t) by linarith) hb0]
+      mul_pos (show 0 < s - (1 - t) by linarith only [hst]) hb0]
   have hΔ : 0 < oblX6 x 4 * oblX2 x 5 - oblX2 x 4 * oblX6 x 5 := by
     linarith [mul_pos hc0 (sub_pos.2 hbe), mul_pos hb0 (sub_pos.2 hcf)]
   -- (d)

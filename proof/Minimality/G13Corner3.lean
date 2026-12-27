@@ -37,13 +37,13 @@ theorem n7_neg_of_n4_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x
   rw [n7_v012 F hch]
   have a4 : 0 < (Gm x 1 1 - Gm x 0 1) - omega4 x * (Gm x 0 0 - Gm x 0 1) := by
     by_contra h; push Not at h
-    nlinarith [mul_nonpos_of_nonneg_of_nonpos hk4.le h]
+    linarith only [h4, mul_nonpos_of_nonneg_of_nonpos hk4.le h]
   have hp34 := hch.cham.p34
   have ho4 := hch.cham.po4
   by_contra h; push Not at h
   have a7 : 0 ≤ (Gm x 0 0 - Gm x 0 1) - omega3 x * (Gm x 1 1 - Gm x 0 1) := by
     by_contra h'; push Not at h'
-    nlinarith [mul_pos hk7 (neg_pos.2 h')]
-  nlinarith [mul_nonneg ho4.le a7, mul_pos hA (sub_pos.2 hp34)]
+    linarith only [h, mul_pos hk7 (neg_pos.2 h')]
+  linarith only [a4, mul_nonneg ho4.le a7, mul_pos hA (sub_pos.2 hp34)]
 
 end Minimality.G13Corner3Proof
