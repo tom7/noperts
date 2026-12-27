@@ -4,7 +4,6 @@ public import Minimality.Sym24Transport
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # Type 24: the relabelling `pi24` is an involution

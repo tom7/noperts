@@ -4,7 +4,6 @@ public import Minimality.CornerFrame
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # Type 24: the orientation of the frame at vertex `1`

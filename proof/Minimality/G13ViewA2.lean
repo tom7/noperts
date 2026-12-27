@@ -7,7 +7,6 @@ public import Minimality.RimBridge24
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # G13ViewA2: NoAlt / 5-rim / N6-dispatch extensions of view A (type-24 piece G13)
@@ -129,7 +128,7 @@ noncomputable def zl (u v1 v2 p : ℝ³) : Lex (ℝ × Lex (ℝ × ℝ)) := toLe
 theorem LPv_iff_lt (u v1 v2 a b : ℝ³) : LPv u v1 v2 (b - a) ↔ zl u v1 v2 a < zl u v1 v2 b := by
   unfold LPv zl LexPos3
   have e : ∀ p q : ℝ, (q - p = 0) ↔ (p = q) := fun p q => by constructor <;> intro h <;> linarith
-  simp only [inner_sub_left, Prod.Lex.toLex_lt_toLex, Prod.Lex.lt_iff, ofLex_toLex, sub_pos, e]
+  simp only [inner_sub_left, Prod.Lex.lt_iff, ofLex_toLex, sub_pos, e]
 
 private theorem zl_ne {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hω : 0 < omega4 x) {i j : Fin 7}
     (hij : i ≠ j) : zl (uViewA x) (v1A x) (v2A x) (x i) ≠ zl (uViewA x) (v1A x) (v2A x) (x j) := by

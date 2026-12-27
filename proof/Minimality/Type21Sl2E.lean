@@ -5,8 +5,6 @@ public import Minimality.Type21SilD
 @[expose] public section
 
 set_option autoImplicit true
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace Topology
 open Finset Filter
 namespace Minimality

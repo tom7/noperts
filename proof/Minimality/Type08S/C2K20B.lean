@@ -14,8 +14,6 @@ centre `M`, eventually in `λ`, for every `κ`, eventually in `ε`).
 -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit true
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 
 open scoped RealInnerProductSpace Topology
 open Finset Filter

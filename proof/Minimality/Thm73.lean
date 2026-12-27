@@ -43,7 +43,7 @@ def HasHorizontalDoubleNormal {k : ℕ} (p : ZMod k → ℝ²) (z : ZMod k → �
 
 /-- An interior maximum over a window of the cycle is a strict local maximum. -/
 theorem exists_localMax_window {k : ℕ} (z : ZMod k → ℝ) (hz : Function.Injective z)
-    (B : ZMod k) (L : ℕ) (hL : L < k) (u : ℕ) (_hu0 : 0 < u) (huL : u < L)
+    (B : ZMod k) (L : ℕ) (hL : L < k) (u : ℕ) (huL : u < L)
     (h0 : z B < z (B + u)) (hL' : z (B + L) < z (B + u)) :
     ∃ p : ℕ, 0 < p ∧ p < L ∧ z (B + p - 1) < z (B + p) ∧ z (B + p + 1) < z (B + p) := by
   obtain ⟨p, hp, hmax⟩ := (range (L + 1)).exists_max_image (fun q : ℕ => z (B + q))
@@ -115,11 +115,11 @@ theorem IsCyclicUnimodal.noZig {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (hz : I
       z (B + a) < z (B + d) → False := by
     intro a b c d hab hbc hcd hdk h1 h2 h3 h4
     obtain ⟨p1, hp1, hp1L, hl1, hr1⟩ := exists_localMax_window z hz.1 (B + a) (c - a) (by omega)
-      (b - a) (by omega) (by omega)
+      (b - a) (by omega)
       (by rw [zmod_add_natCast_sub B hab.le]; exact h1)
       (by rw [zmod_add_natCast_sub B (by omega : a ≤ c), zmod_add_natCast_sub B hab.le]; exact h2)
     obtain ⟨p2, hp2, hp2L, hl2, hr2⟩ := exists_localMax_window z hz.1 (B + c) (k - c + a)
-      (by omega) (d - c) (by omega) (by omega)
+      (by omega) (d - c) (by omega)
       (by rw [zmod_add_natCast_sub B hcd.le]; exact h3)
       (by
         rw [zmod_add_natCast_sub B hcd.le,
@@ -134,11 +134,11 @@ theorem IsCyclicUnimodal.noZig {k : ℕ} [NeZero k] {z : ZMod k → ℝ} (hz : I
   · exact key a b c d hab hbc hcd hdk h1 h2 h3 h4
   · -- rotate the pattern: windows around `c` and around `a`
     obtain ⟨p1, hp1, hp1L, hl1, hr1⟩ := exists_localMax_window z hz.1 (B + b) (d - b) (by omega)
-      (c - b) (by omega) (by omega)
+      (c - b) (by omega)
       (by rw [zmod_add_natCast_sub B hbc.le]; exact h2)
       (by rw [zmod_add_natCast_sub B (by omega : b ≤ d), zmod_add_natCast_sub B hbc.le]; exact h3)
     obtain ⟨p2, hp2, hp2L, hl2, hr2⟩ := exists_localMax_window z hz.1 (B + d) (k - d + b)
-      (by omega) (k - d + a) (by omega) (by omega)
+      (by omega) (k - d + a) (by omega)
       (by
         rw [show B + (d : ZMod k) + ((k - d + a : ℕ) : ZMod k) = B + a by
           rw [Nat.cast_add, Nat.cast_sub (by omega), hkz]; ring]

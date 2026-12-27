@@ -15,8 +15,6 @@ tilted down; `A−, C−` (through 0), `F+, I+` (through 5) forced; literals `E+
 -/
 
 set_option autoImplicit true
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace Topology
 open Finset Filter
 

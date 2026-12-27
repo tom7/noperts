@@ -6,7 +6,6 @@ public import Minimality.Type24SAT.Facets24
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # RimBridge24: shared rim-bridge helpers for type-24 views

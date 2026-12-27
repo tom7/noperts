@@ -6,7 +6,6 @@ public import Minimality.G13Carbon
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # Type 24: `⟪N 4, V012⟫ ≤ 0` on `CoreRestDomain`

@@ -367,7 +367,7 @@ theorem rim_of_fac {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.Inject
     rcases D.strict i q h0 h1 with h | h
     · linarith only [mul_nonneg (neg_nonneg.2 nb) hA.le, mul_pos_of_neg_of_neg h hB]
     · linarith only [mul_nonneg_of_nonpos_of_nonpos na hB.le, mul_pos (neg_pos.2 h) hA]
-  rcases h21b_sign_agree hk hx hc D μ hμ0 hd with hp | hn
+  rcases h21b_sign_agree hk hc D μ hμ0 hd with hp | hn
   · left
     intro q i h0 h1
     rw [hd i, det3_smul_cross]

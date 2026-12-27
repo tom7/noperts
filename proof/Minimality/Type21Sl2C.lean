@@ -7,15 +7,13 @@ public import Minimality.Type21Sl2B
 @[expose] public section
 
 set_option autoImplicit true
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace Topology
 open Finset Filter
 namespace Minimality
 namespace H21
 variable {n k : ℕ} [NeZero k] {x : Fin n → ℝ³} {c : ZMod k → Fin n} {u₀ v : ℝ³}
 
-theorem h21b_sign_agree (hk : 3 ≤ k) (hx : Function.Injective x) (hc : Function.Injective c)
+theorem h21b_sign_agree (hk : 3 ≤ k) (hc : Function.Injective c)
     (D : h21b_SilDataL k x c u₀ v) (μ : ZMod k → ℝ) (hμ0 : ∀ i, μ i ≠ 0)
     (hd : ∀ i, x (c (i + 1)) - x (c i) = μ i • cross (D.A i) (D.B i)) :
     (∀ i, 0 < μ i) ∨ (∀ i, μ i < 0) := by

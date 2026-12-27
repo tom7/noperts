@@ -4,7 +4,6 @@ public import Minimality.G13Corner
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # Type 24: the depths of vertices `3` and `4` in the view `V012`

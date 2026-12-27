@@ -4,7 +4,6 @@ public import Minimality.ChainTails16
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # EdgeOrient24: edge orientation table of type 24

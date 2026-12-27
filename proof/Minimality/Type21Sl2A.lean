@@ -6,8 +6,6 @@ public import Minimality.Type29Faces
 @[expose] public section
 
 set_option autoImplicit true
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace Topology
 open Finset Filter
 namespace Minimality
@@ -60,7 +58,7 @@ def h21b_SilDataL.rev {n k : ℕ} {x : Fin n → ℝ³} {c : ZMod k → Fin n} {
   up i := D.up _
   dn i := D.dn _
 
-variable {n k : ℕ} [NeZero k] {x : Fin n → ℝ³} {c : ZMod k → Fin n} {u₀ v : ℝ³}
+variable {n k : ℕ} {x : Fin n → ℝ³} {c : ZMod k → Fin n} {u₀ v : ℝ³}
 
 /-- Scalar core of `h21b_Q_pos`. -/
 theorem h21b_Q_scalar {fa fb a0 a1 b0 b1 : ℝ} (a : fa ≤ 0) (b : fb ≤ 0) (hs : fa < 0 ∨ fb < 0)

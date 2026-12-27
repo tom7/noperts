@@ -4,7 +4,6 @@ public import Minimality.G13TieC
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # Type 24: the depth of vertex `5` in the view `V012`

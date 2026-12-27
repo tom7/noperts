@@ -171,7 +171,7 @@ private theorem S13 {Q J L T0 C0 A0 S y C4 c : ℝ} (hLQJ : L = Q + J) (hC0 : C0
 theorem theta_pos {L S s t n u y C4 c μ : ℝ} (hL : 0 < L) (hs : 0 < s) (ht : 0 < t)
     (ht1 : t < 1) (hn0 : 0 < n) (hnL : n < L) (hsu : 1 - s = t * u)
     (h10 : s * S ≤ t * (n - L * u)) (h13 : L * (1 - c + y * C4) ≤ S)
-    (hcμ : c * (1 + μ) ≤ C4) (hμ : 0 ≤ μ) (hC4 : 0 < C4) (_hy : 0 < y) : y * (1 + μ) < 1 := by
+    (hcμ : c * (1 + μ) ≤ C4) (hμ : 0 ≤ μ) (hC4 : 0 < C4) : y * (1 + μ) < 1 := by
   by_contra hh; push Not at hh
   have h1 : c ≤ y * C4 := by
     have : (1 + μ) * c ≤ (1 + μ) * (y * C4) := by linarith [mul_le_mul_of_nonneg_right hh hC4.le]
@@ -439,7 +439,7 @@ theorem scaled_premises {l i j k Y a b c d e f p q r s t w u y μ Δ det E B v R
     h9 hT' (by positivity)
   have h13 := S13 (Q := l + (j - k)) (J := 1 - (j - k)) hLQJ rfl hAd hSdef hT'
   have hcμ : c * (1 + μ) ≤ b + c - (1 - a) := by linarith only [hcap4']
-  have hy1 := theta_pos (L := 1 + l) (by linarith only [hl, ht, ht1]) hs ht ht1 hn0 hnL hu h10 h13 hcμ hμ0 hC4 hy0
+  have hy1 := theta_pos (L := 1 + l) (by linarith only [hl, ht, ht1]) hs ht ht1 hn0 hnL hu h10 h13 hcμ hμ0 hC4
   have h13' : (1 + l) * ((1 + μ) - (1 - y * (1 + μ)) * (b + c - (1 - a))) ≤ (1 + μ) * S := by
     linarith only [mul_le_mul_of_nonneg_left h13 (by linarith only [hk, ht, ht1, hkμ] : (0:ℝ) ≤ 1 + μ),
       mul_le_mul_of_nonneg_left hcμ (by linarith only [hl, ht, ht1] : (0:ℝ) ≤ 1 + l), hk, ht, ht1, hkμ, h13, hcμ,

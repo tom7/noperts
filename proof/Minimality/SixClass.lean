@@ -96,8 +96,8 @@ theorem NF.mirror {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³ → ℝ}
 
 /-- The order lemma for classes `I` and `III` (uses `(H)`). -/
 private theorem g_I_III {l m : ℝ³ → ℝ} {a b : ℝ} (ha : 0 < a) (hb : 0 < b) {x z : ℝ³}
-    (hx : 0 < a * l x + b * m x) (hz : 0 < a * l z + b * m z) (_hxl : 0 < l x) (hxm : m x < 0)
-    (hzl : l z < 0) (_hzm : 0 < m z) : galeD l m z x < 0 := by
+    (hx : 0 < a * l x + b * m x) (hz : 0 < a * l z + b * m z) (hxm : m x < 0)
+    (hzl : l z < 0) : galeD l m z x < 0 := by
   have e1 : -(b * m x) < a * l x := by linarith
   have e2 : -(a * l z) < b * m z := by linarith
   have p1 : 0 < -(b * m x) := by nlinarith only [hb, hxm]
@@ -144,10 +144,10 @@ private theorem NF.case_oct {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ�
   have gEW : ∀ X, galeD l m E X = l X := fun X => by simp only [galeD, lE, mE]; ring
   have gED : galeD l m E D = -1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have gDE : galeD l m D E = 1 := by simp only [galeD, lD, mD, lE, mE]; ring
-  have sRP : galeD l m R P < 0 := g_I_III ha hb HP HR hPl hPm hRl hRm
-  have sRQ : galeD l m R Q < 0 := g_I_III ha hb HQ HR hQl hQm hRl hRm
-  have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPl hPm hSl hSm
-  have sSQ : galeD l m S Q < 0 := g_I_III ha hb HQ HS hQl hQm hSl hSm
+  have sRP : galeD l m R P < 0 := g_I_III ha hb HP HR hPm hRl
+  have sRQ : galeD l m R Q < 0 := g_I_III ha hb HQ HR hQm hRl
+  have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPm hSl
+  have sSQ : galeD l m S Q < 0 := g_I_III ha hb HQ HS hQm hSl
   have hVs : V = {P, Q, D, E, R, S} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
   exact hasInwardMotion_octahedron ⟨
@@ -198,7 +198,7 @@ private theorem NF.case_bicap₁ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m :
   have gDE : galeD l m D E = 1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have sQP : galeD l m Q P < 0 := by simp only [galeD]; nlinarith only [ha, HP, HQ, hPm, hQm]
   have sRP : galeD l m R P < 0 := by simp only [galeD]; nlinarith only [ha, HP, HR, hPm, hRm]
-  have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPl hPm hSl hSm
+  have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPm hSl
   have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HS, hQl, hSl]
   have sSR : galeD l m S R < 0 := by simp only [galeD]; nlinarith only [hb, HR, HS, hRl, hSl]
   have hVs : V = {Q, P, S, R, E, D} := by rw [eq]; perm6
@@ -251,9 +251,9 @@ private theorem NF.case_bicap₂ {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m :
   have gED : galeD l m E D = -1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have gDE : galeD l m D E = 1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have sQP : galeD l m Q P < 0 := by simp only [galeD]; nlinarith only [ha, HP, HQ, hPm, hQm]
-  have sRP : galeD l m R P < 0 := g_I_III ha hb HP HR hPl hPm hRl hRm
+  have sRP : galeD l m R P < 0 := g_I_III ha hb HP HR hPm hRl
   have sRQ : galeD l m R Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HR, hQl, hRl]
-  have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPl hPm hSl hSm
+  have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPm hSl
   have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HS, hQl, hSl]
   have hVs : V = {R, D, Q, S, E, P} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
@@ -304,9 +304,9 @@ private theorem NF.case_T4 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
   have gEW : ∀ X, galeD l m E X = l X := fun X => by simp only [galeD, lE, mE]; ring
   have gED : galeD l m E D = -1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have gDE : galeD l m D E = 1 := by simp only [galeD, lD, mD, lE, mE]; ring
-  have sRP : galeD l m R P < 0 := g_I_III ha hb HP HR hPl hPm hRl hRm
+  have sRP : galeD l m R P < 0 := g_I_III ha hb HP HR hPm hRl
   have sRQ : galeD l m R Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HR, hQl, hRl]
-  have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPl hPm hSl hSm
+  have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPm hSl
   have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HS, hQl, hSl]
   have hVs : V = {R, D, Q, S, E, P} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢
@@ -356,7 +356,7 @@ private theorem NF.case_T5 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
   have gED : galeD l m E D = -1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have gDE : galeD l m D E = 1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have sRP : galeD l m R P < 0 := by simp only [galeD]; nlinarith only [ha, HP, HR, hPm, hRm]
-  have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPl hPm hSl hSm
+  have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPm hSl
   have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HS, hQl, hSl]
   have sSR : galeD l m S R < 0 := by simp only [galeD]; nlinarith only [hb, HR, HS, hRl, hSl]
   have hVs : V = {Q, P, R, E, S, D} := by rw [eq]; perm6
@@ -407,7 +407,7 @@ private theorem NF.case_T3 {V : Finset ℝ³} {D E P Q R S : ℝ³} {l m : ℝ³
   have gED : galeD l m E D = -1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have gDE : galeD l m D E = 1 := by simp only [galeD, lD, mD, lE, mE]; ring
   have sRP : galeD l m R P < 0 := by simp only [galeD]; nlinarith only [hb, HP, HR, hPl, hRl]
-  have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPl hPm hSl hSm
+  have sSP : galeD l m S P < 0 := g_I_III ha hb HP HS hPm hSl
   have sSQ : galeD l m S Q < 0 := by simp only [galeD]; nlinarith only [hb, HQ, HS, hQl, hSl]
   have hVs : V = {R, D, P, E, Q, S} := by rw [eq]; perm6
   rw [hVs] at six hl hm ⊢

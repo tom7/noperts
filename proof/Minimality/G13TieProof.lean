@@ -6,7 +6,6 @@ public import Minimality.FootView012b
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # G13TieProof: V012 lex views at the G13 ties
