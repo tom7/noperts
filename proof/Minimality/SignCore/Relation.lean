@@ -86,24 +86,26 @@ def atom (K i : ℕ) : ℕ := Nat.land (Nat.shiftRight K (Nat.mul 32 i)) 4294967
 noncomputable def atomSign (v : ℕ → ℝ³) (K i : ℕ) : SignType := SignType.sign ((Key.decode (atom K i)).val v)
 
 /-- The last atom whose code is at least `n`, by bisection. -/
-def bisect (K n : ℕ) : List ℕ → ℕ → ℕ
-  | [], i => i
-  | b :: bs, i => force (Nat.add i b) fun j => bif Nat.ble n (atom K j) then bisect K n bs j else bisect K n bs i
+def bisect (K n : ℕ) : List ℕ → ℕ → ℕ :=
+  List.rec (fun i => i) fun b _ next i => force (Nat.add i b) fun j => bif Nat.ble n (atom K j) then next j else next i
 
 /-- A sign and an atom. -/
 abbrev Quantity := SignType × ℕ
 
 /-- The first of the names whose key is an atom. -/
-def find (K : ℕ) : List Name → Option Quantity
-  | [] => none
-  | (s, k) :: ns => force k.code fun n => force (bisect K n [2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1] 0) fun i =>
-      bif Nat.beq (atom K i) n && k.small then some (s, i) else find K ns
+def find (K : ℕ) : List Name → Option Quantity :=
+  List.rec none fun name _ rest => force name.2.code fun n => force (bisect K n [2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1] 0) fun i =>
+    bif Nat.beq (atom K i) n && name.2.small then some (name.1, i) else rest
+
+theorem find_cons (K : ℕ) (s : SignType) (k : Key) (ns : List Name) : find K ((s, k) :: ns) =
+    force k.code fun n => force (bisect K n [2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1] 0) fun i =>
+      bif Nat.beq (atom K i) n && k.small then some (s, i) else find K ns := rfl
 
 theorem find_sound {v : ℕ → ℝ³} {K : ℕ} {r : ℝ} {s : SignType} {i : ℕ} : ∀ {ns : List Name}, AllNamed v r ns → find K ns = some (s, i) →
     SignType.sign r = s * atomSign v K i
   | [], _, h => by simp [find] at h
   | (t, k) :: ns, hn, h => by
-    simp only [find, force_eq] at h
+    simp only [find_cons, force_eq] at h
     generalize bisect K k.code [2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1] 0 = j at h
     cases hc : Nat.beq (atom K j) k.code && k.small <;> rw [hc] at h
     · exact find_sound (fun n hm => hn n (List.mem_cons_of_mem _ hm)) h
