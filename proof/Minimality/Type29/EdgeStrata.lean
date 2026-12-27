@@ -877,13 +877,13 @@ theorem rightAngles_false (N : NF29 x) (hN : IsFirstOrderNopert (Finset.univ.ima
   have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)
   have f4 : ⟪(s0x_fac29 N.facets).N 4, x 3 - x 6⟫ = N.D ^ 2 * (N.b2 + N.h2) := by
     rw [facing_eq, slk_124, slk_124, ht]
-    simp only [Matrix.cons_val_one, Matrix.cons_val, Matrix.cons_val_zero, Fin.isValue]; ring
+    simp only [Matrix.cons_val, Fin.isValue]; ring
   rcases lt_or_ge (N.b2 + N.h2) 0 with h4 | h4
   · have l4 : LexPos3 (-⟪(s0x_fac29 N.facets).N 4, -(x 5 - x 6)⟫) (-⟪(s0x_fac29 N.facets).N 4, x 3 - x 6⟫)
         (-⟪(s0x_fac29 N.facets).N 4, x 0 - x 3⟫) :=
       Or.inr ⟨by rw [z4, neg_zero], Or.inl (neg_pos.2 (by rw [f4]; exact mul_neg_of_pos_of_neg hD2 h4))⟩
     exact close4 (s0x_fac29 N.facets) hn (c0 := 2) (c1 := 3) (c2 := 6) (c3 := 4) (b := -(x 5 - x 6)) (e := x 3 - x 6)
-      (d := x 0 - x 3) (by simp only [Uni4, k46, k43, k63, and_false, false_and, not_false_eq_true, and_self]) (by decide)
+      (d := x 0 - x 3) (by simp only [Uni4, k46, k63, and_false, false_and, not_false_eq_true, and_self]) (by decide)
       (U := {6, 7}) (Dn := {0, 1, 2, 3, 4, 5, 8}) (by unfold S0xCycUD; decide)
       (by
         intro t ht
@@ -903,7 +903,7 @@ theorem rightAngles_false (N : NF29 x) (hN : IsFirstOrderNopert (Finset.univ.ima
       refine Or.inr ⟨z4, h4.lt_or_eq.imp (fun h => by rw [f4]; exact mul_pos hD2 h) fun h => ⟨by rw [f4, ← h, mul_zero], ?_⟩⟩
       have h1 : 0 < N.D ^ 2 * (-N.b2 * (1 - N.b0 - N.h0)) := mul_pos hD2 (mul_pos (neg_pos.2 N.hb2) (by linarith))
       rw [facing_eq, slk_124, slk_124, show N.h2 = -N.b2 by linarith]
-      simp only [Matrix.cons_val_one, Matrix.cons_val, Matrix.cons_val_zero, Fin.isValue]
+      simp only [Matrix.cons_val, Fin.isValue]
       linarith only [h1]
     exact close5 (s0x_fac29 N.facets) hn (c0 := 2) (c1 := 3) (c2 := 6) (c3 := 4) (c4 := 1) (b := -(x 5 - x 6)) (e := x 3 - x 6)
       (d := x 0 - x 3)

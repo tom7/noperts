@@ -6,13 +6,12 @@ public import Minimality.Type29.Edge36
 # Type 29: two walls, views in the plane of one facet
 
 **The plane of 1456** (`plane1456_false`): `c ≤ k s` and `t c < s e` is impossible for `a (1 - k) < c (1 - h)`.
-The views `Y(y) = -(x4 - x1) + y (x5 - x1)` lie in the plane of the facet 1456; those in the cone of the rim 1235 form a nonempty open interval.  The rows 2, 1 and 2, 3 with the weights
-`s - k s + c` and `k s - c` add up to `c (x3 - x6) - (s e - t c) (x5 - x1)`, so `⟪x5 - x1, Y(y)⟫ ≤ 0`; the row 5, 1 says `0 ≤ ⟪x5 - x1, Y(y')⟫`.
-But this product grows with `y`, with the slope `|x5 - x1|²`.
+The views `Y(y) = -(x4 - x1) + y (x5 - x1)` lie in the plane of the facet 1456; one of them, `y`, is in the closed cone of the rim 1235.  The rows 2, 1 and 2, 3 with the weights
+`s - k s + c` and `k s - c` add up to `c (x3 - x6) - (s e - t c) (x5 - x1)`, so `⟪x5 - x1, Y(y)⟫ ≤ 0`.  So the row 5, 1 is `0 ≤` at the tilt `-(x5 - x1)`, which is false.
 
 **The plane of 356** (`plane356_false`): for `1 < s` the line 234/356 is not in the open cone of the rim 1435.
-At a view `X U + W C` the row 1, 4 gives `X |⟪U, C⟫| ≤ W |C|²` and the row 1, 5 gives `X |⟪U, C⟫| ≥ W |C|²`; two views with different `W / X` contradict each other.
-This is `RegionW10` without its conditions `hu1`, `hq` and `D`.
+At its direction `T = X U + W C` the rows 1, 4 and 1, 5 give `⟪B, T⟫ = ⟪C, T⟫ = 0`.  So the row 1, 4 is `0 ≤` at the tilt towards the edge 36, which gives `⟪U, B⟫ = ⟪U, C⟫ = 0`;
+then `⟪C, T⟫ = W |C|²` is positive.
 -/
 
 @[expose] public section
@@ -27,55 +26,46 @@ open Minimality.H29.RimCerts
 namespace Minimality.H29.Planes
 open Minimality.H29.Edge34 Minimality.H29.Edge36
 
-/-- The interval of views in the plane of 1456: two of its points. -/
-private theorem seg1456 {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hhk : h < k) :
-    ∃ y1 y2 : ℝ, y2 < y1 ∧ ∀ y, y = y1 ∨ y = y2 → 0 < y ∧ 0 < (k * b + h * e) - (k * a - h * c) * y ∧ 0 < (1 - b - h) + a * y ∧
-      0 < (b * (1 - k) + e * (1 - h)) - (a * (1 - k) - c * (1 - h)) * y ∧ 0 < (1 - t) - s * y ∧ 0 < t + (s - 1) * y := by
+/-- A view `(1, -y, 0)` in the plane of 1456, in the closed cone of the rim 1235. -/
+private theorem view1456 {a b h c e k s t : ℝ} (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hhk : h < k) :
+    ∃ y0 : ℝ, 0 < y0 ∧ 0 ≤ (k * b + h * e) - (k * a - h * c) * y0 ∧ 0 < (1 - b - h) + a * y0 ∧
+      0 < (b * (1 - k) + e * (1 - h)) - (a * (1 - k) - c * (1 - h)) * y0 ∧ 0 ≤ (1 - t) - s * y0 ∧ 0 < t + (s - 1) * y0 := by
   have ha := H.ha
   have hs := H.hs
   have ht0 : 0 < 1 - t := sub_pos.2 ht1
   have hZ := H.x0F4
   have hH : 0 < k * b + h * e := add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)
   have hM : 0 < a * e + b * c := add_pos (mul_pos ha H.he) (mul_pos H.hb H.hc)
-  obtain ⟨y0, p0, p1, p2, p3, p4, p5⟩ : ∃ y0 : ℝ, 0 < y0 ∧ 0 ≤ (k * b + h * e) - (k * a - h * c) * y0 ∧ 0 < (1 - b - h) + a * y0 ∧
-      0 < (b * (1 - k) + e * (1 - h)) - (a * (1 - k) - c * (1 - h)) * y0 ∧ 0 ≤ (1 - t) - s * y0 ∧ 0 < t + (s - 1) * y0 := by
-    rcases le_total (s * (k * b + h * e)) ((1 - t) * (k * a - h * c)) with hu | hu
-    · refine ⟨(k * b + h * e) / (k * a - h * c), div_pos hH hZ, ?_, ?_, ?_, ?_, ?_⟩
-      · rw [mul_div_cancel₀ _ hZ.ne', sub_self]
-      · rw [show (1 - b - h) + a * ((k * b + h * e) / (k * a - h * c)) = ((1 - b - h) * (k * a - h * c) + a * (k * b + h * e)) / (k * a - h * c) by
-          rw [eq_div_iff hZ.ne', add_mul, mul_assoc a, div_mul_cancel₀ _ hZ.ne']]
-        refine div_pos ?_ hZ
-        linarith [mul_pos H.hh H.x2F3, mul_pos ha (sub_pos.2 hhk)]
-      · rw [show (b * (1 - k) + e * (1 - h)) - (a * (1 - k) - c * (1 - h)) * ((k * b + h * e) / (k * a - h * c)) =
-          (k - h) * (a * e + b * c) / (k * a - h * c) by field_simp; ring]
-        exact div_pos (mul_pos (sub_pos.2 hhk) hM) hZ
-      · rw [show (1 - t) - s * ((k * b + h * e) / (k * a - h * c)) = ((1 - t) * (k * a - h * c) - s * (k * b + h * e)) / (k * a - h * c) by field_simp]
-        exact div_nonneg (sub_nonneg.2 hu) hZ.le
-      · rw [show t + (s - 1) * ((k * b + h * e) / (k * a - h * c)) = (t * (k * a - h * c) + s * (k * b + h * e) - (k * b + h * e)) / (k * a - h * c) by field_simp; ring]
-        refine div_pos ?_ hZ
-        have w : 0 < s * (t * (k * a - h * c) + s * (k * b + h * e) - (k * b + h * e)) := by
-          rcases le_total 1 s with h1s | h1s
-          · exact mul_pos hs (by linarith [mul_pos H.ht hZ, mul_nonneg (sub_nonneg.2 h1s) hH.le])
-          · linarith [mul_nonneg (sub_nonneg.2 h1s) (sub_nonneg.2 hu), mul_pos (sub_pos.2 H.hst) hZ]
-        exact (mul_pos_iff_of_pos_left hs).1 w
-    · refine ⟨(1 - t) / s, div_pos ht0 hs, ?_, ?_, ?_, ?_, ?_⟩
-      · rw [show (k * b + h * e) - (k * a - h * c) * ((1 - t) / s) = (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) / s by field_simp]
-        exact div_nonneg (sub_nonneg.2 hu) hs.le
-      · rw [show (1 - b - h) + a * ((1 - t) / s) = ((1 - t) * a - s * b - s * h + s) / s by field_simp; ring]
-        exact div_pos H.x0F8 hs
-      · rw [show (b * (1 - k) + e * (1 - h)) - (a * (1 - k) - c * (1 - h)) * ((1 - t) / s) =
-          ((1 - t) * (-(a * (1 - k) - c * (1 - h))) + s * (b * (1 - k) + e * (1 - h))) / s by field_simp; ring]
-        exact div_pos (by linarith [F0_pos H ht1 h1 hhk hq]) hs
-      · rw [mul_div_cancel₀ _ hs.ne', sub_self]
-      · rw [show t + (s - 1) * ((1 - t) / s) = (s + t - 1) / s by field_simp; ring]
-        exact div_pos (by linarith [H.hst]) hs
-  obtain ⟨δ, hδ, d0, d2, d3, d5, -, -⟩ := small_step (-2) (-2 * a) (2 * (a * (1 - k) - c * (1 - h))) (-2 * (s - 1)) 0 0 p0 p2 p3 p5 one_pos one_pos
-  have e1 := mul_pos hδ hZ
-  have e2 := mul_pos hδ hs
-  refine ⟨y0 - δ, y0 - 2 * δ, by linarith, ?_⟩
-  rintro y (rfl | rfl)
-  · refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩
-  · refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩
+  rcases le_total (s * (k * b + h * e)) ((1 - t) * (k * a - h * c)) with hu | hu
+  · refine ⟨(k * b + h * e) / (k * a - h * c), div_pos hH hZ, ?_, ?_, ?_, ?_, ?_⟩
+    · rw [mul_div_cancel₀ _ hZ.ne', sub_self]
+    · rw [show (1 - b - h) + a * ((k * b + h * e) / (k * a - h * c)) = ((1 - b - h) * (k * a - h * c) + a * (k * b + h * e)) / (k * a - h * c) by
+        rw [eq_div_iff hZ.ne', add_mul, mul_assoc a, div_mul_cancel₀ _ hZ.ne']]
+      refine div_pos ?_ hZ
+      linarith [mul_pos H.hh H.x2F3, mul_pos ha (sub_pos.2 hhk)]
+    · rw [show (b * (1 - k) + e * (1 - h)) - (a * (1 - k) - c * (1 - h)) * ((k * b + h * e) / (k * a - h * c)) =
+        (k - h) * (a * e + b * c) / (k * a - h * c) by field_simp; ring]
+      exact div_pos (mul_pos (sub_pos.2 hhk) hM) hZ
+    · rw [show (1 - t) - s * ((k * b + h * e) / (k * a - h * c)) = ((1 - t) * (k * a - h * c) - s * (k * b + h * e)) / (k * a - h * c) by field_simp]
+      exact div_nonneg (sub_nonneg.2 hu) hZ.le
+    · rw [show t + (s - 1) * ((k * b + h * e) / (k * a - h * c)) = (t * (k * a - h * c) + s * (k * b + h * e) - (k * b + h * e)) / (k * a - h * c) by field_simp; ring]
+      refine div_pos ?_ hZ
+      have w : 0 < s * (t * (k * a - h * c) + s * (k * b + h * e) - (k * b + h * e)) := by
+        rcases le_total 1 s with h1s | h1s
+        · exact mul_pos hs (by linarith [mul_pos H.ht hZ, mul_nonneg (sub_nonneg.2 h1s) hH.le])
+        · linarith [mul_nonneg (sub_nonneg.2 h1s) (sub_nonneg.2 hu), mul_pos (sub_pos.2 H.hst) hZ]
+      exact (mul_pos_iff_of_pos_left hs).1 w
+  · refine ⟨(1 - t) / s, div_pos ht0 hs, ?_, ?_, ?_, ?_, ?_⟩
+    · rw [show (k * b + h * e) - (k * a - h * c) * ((1 - t) / s) = (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) / s by field_simp]
+      exact div_nonneg (sub_nonneg.2 hu) hs.le
+    · rw [show (1 - b - h) + a * ((1 - t) / s) = ((1 - t) * a - s * b - s * h + s) / s by field_simp; ring]
+      exact div_pos H.x0F8 hs
+    · rw [show (b * (1 - k) + e * (1 - h)) - (a * (1 - k) - c * (1 - h)) * ((1 - t) / s) =
+        ((1 - t) * (-(a * (1 - k) - c * (1 - h))) + s * (b * (1 - k) + e * (1 - h))) / s by field_simp; ring]
+      exact div_pos (by linarith [F0_pos H ht1 h1 hhk hq]) hs
+    · rw [mul_div_cancel₀ _ hs.ne', sub_self]
+    · rw [show t + (s - 1) * ((1 - t) / s) = (s + t - 1) / s by field_simp; ring]
+      exact div_pos (by linarith [H.hst]) hs
 
 section geom
 variable {x : Fin 7 → ℝ³}
@@ -112,18 +102,15 @@ theorem plane1456_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (h
       have w2 := mul_nonneg (sub_nonneg.2 h1s) (sub_pos.2 hE).le
       have w3 : 0 < t * (s - k * s + c) := by linarith
       exact (mul_pos_iff_of_pos_left ht).1 w3
-  obtain ⟨y1, y2, hy, hY⟩ := seg1456 H ht1 h1 hq hhk
-  have row : ∀ y, y = y1 ∨ y = y2 → ∀ j, 0 ≤ ⟪x (rimPair 1 j).1 - x (rimPair 1 j).2, Y N 1 (-y) 0⟫ := by
-    intro y hy'
-    obtain ⟨i0, i1, i2, i3, i4, i5⟩ := hY y hy'
-    have q4 := mul_pos hk0 i0
-    have q6 := mul_nonneg hg0 i0.le
-    refine row_gen N hN ha2 hb0 L 1 (v := ![1, -y, 0]) (d := ![0, 0, -1]) ?_
-    facing_lex [rimSgn] [H.hh]
-  have r21 : 0 ≤ ⟪x 2 - x 1, Y N 1 (-y1) 0⟫ := by simpa [rimPair] using row y1 (Or.inl rfl) 0
-  have r23 : 0 ≤ ⟪x 2 - x 3, Y N 1 (-y1) 0⟫ := by simpa [rimPair] using row y1 (Or.inl rfl) 1
-  have r51 : 0 ≤ ⟪x 5 - x 1, Y N 1 (-y2) 0⟫ := by simpa [rimPair] using row y2 (Or.inr rfl) 2
-  obtain ⟨-, -, -, -, j4, j5⟩ := hY y1 (Or.inl rfl)
+  have hM : 0 < a * e + b * c := add_pos (mul_pos H.ha he) (mul_pos H.hb hc)
+  have hZ := H.x0F4
+  obtain ⟨y, i0, i1, i2, i3, j4, j5⟩ := view1456 H ht1 h1 hq hhk
+  have q4 := mul_pos hk0 i0
+  have q6 := mul_nonneg hg0 i0.le
+  have row := row_gen N hN ha2 hb0 L 1 (v := ![1, -y, 0]) (d := ![0, (a * e + b * c) + (k * a - h * c), -(k * a - h * c)]) (by
+    facing_lex [rimSgn] [H.hh, mul_pos hZ hZ, mul_pos hs hM])
+  have r21 : 0 ≤ ⟪x 2 - x 1, Y N 1 (-y) 0⟫ := row 0
+  have r23 : 0 ≤ ⟪x 2 - x 3, Y N 1 (-y) 0⟫ := row 1
   have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
   have h2 : x 2 - x 1 = (-c) • (x 4 - x 1) + (-e) • (x 5 - x 1) + k • (x 3 - x 1) := by simpa [rimCpt] using coord N L 2
   have h36 : x 3 - x 6 = (x 3 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
@@ -131,23 +118,25 @@ theorem plane1456_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (h
   have h56 : x 5 - x 6 = (x 5 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
   have comb : (s - k * s + c) • (x 2 - x 1) + (k * s - c) • (x 2 - x 3) = c • (x 3 - x 6) - (s * e - t * c) • (x 5 - x 1) := by
     rw [h36, show x 2 - x 3 = (x 2 - x 1) - (x 3 - x 1) by abel, h2]; module
-  have yBC : (s + t - 1) • Y N 1 (-y1) 0 = ((1 - t) - s * y1) • (x 4 - x 6) + (t + (s - 1) * y1) • (x 5 - x 6) := by rw [h46, h56]; unfold Y; module
-  have ydiff : Y N 1 (-y1) 0 = Y N 1 (-y2) 0 + (y1 - y2) • (x 5 - x 1) := by unfold Y; module
+  have yBC : (s + t - 1) • Y N 1 (-y) 0 = ((1 - t) - s * y) • (x 4 - x 6) + (t + (s - 1) * y) • (x 5 - x 6) := by rw [h46, h56]; unfold Y; module
   obtain ⟨hUB, hUC, hBC⟩ := hOB
-  have hUY : ⟪x 3 - x 6, Y N 1 (-y1) 0⟫ ≤ 0 := by
-    have p : (s + t - 1) * ⟪x 3 - x 6, Y N 1 (-y1) 0⟫ ≤ 0 := by
+  have hUY : ⟪x 3 - x 6, Y N 1 (-y) 0⟫ ≤ 0 := by
+    have p : (s + t - 1) * ⟪x 3 - x 6, Y N 1 (-y) 0⟫ ≤ 0 := by
       rw [← real_inner_smul_right, yBC, inner_add_right, real_inner_smul_right, real_inner_smul_right]
-      linarith [mul_nonneg j4.le (neg_nonneg.2 hUB), mul_nonneg j5.le (neg_nonneg.2 hUC)]
+      linarith [mul_nonneg j4 (neg_nonneg.2 hUB), mul_nonneg j5.le (neg_nonneg.2 hUC)]
     by_contra hcon
     linarith [mul_pos hsg (not_le.1 hcon)]
   have p1 := add_nonneg (mul_nonneg hm.le r21) (mul_nonneg (sub_nonneg.2 hks) r23)
   rw [← real_inner_smul_left, ← real_inner_smul_left, ← inner_add_left, comb, inner_sub_left, real_inner_smul_left, real_inner_smul_left] at p1
-  have p2 : ⟪x 5 - x 1, Y N 1 (-y1) 0⟫ ≤ 0 := by
+  have p2 : ⟪x 5 - x 1, Y N 1 (-y) 0⟫ ≤ 0 := by
     by_contra hcon
     linarith [mul_pos (sub_pos.2 hE) (not_le.1 hcon), mul_nonneg hc.le (neg_nonneg.2 hUY)]
-  rw [ydiff, inner_add_right, real_inner_smul_right] at p2
-  have h55 : 0 < ⟪x 5 - x 1, x 5 - x 1⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  linarith [mul_pos (sub_pos.2 hy) h55]
+  -- the row 5, 1 is `≤ 0` here, so it is `0 ≤` at the tilt `-(x5 - x1)`
+  have r51 : 0 ≤ ⟪x 5 - x 1, Y N 0 1 0⟫ := by
+    refine row_lex N hN ha2 hb0 L 1 (v := ![1, -y, 0]) (d := ![0, 1, 0]) (d' := ![0, 0, -1]) ?_ 2 p2
+    facing_lex [rimSgn] [H.hh]
+  rw [show Y N 0 1 0 = -(x 5 - x 1) by unfold Y; module, inner_neg_right] at r51
+  linarith [real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide : (5 : Fin 7) ≠ 1)))]
 
 /-- **The plane of 356**: for `1 < s` the line 234/356 is not in the open cone of 1435. -/
 theorem plane356_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
@@ -185,54 +174,42 @@ theorem plane356_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hO
   have r15 : 0 ≤ ⟪x 1 - x 5, Y N (s * ((1 + c - k) + e)) (e * (s + t - 1)) (-(e * s + (1 + c - k) * (1 - t)))⟫ := by
     refine row_gen N hN ha2 hb0 L 2 (v := ![s * ((1 + c - k) + e), e * (s + t - 1), -(e * s + (1 + c - k) * (1 - t))]) (d := ![0, 2, -1]) ?_ 1
     facing_lex [rimSgn] []
-  -- row 1, 4 a little towards the edge 36
-  obtain ⟨δ, hδ, d0, d1, d2, d3, d4, -⟩ := small_step (s * (k * b + h * e) + t * (k * a - h * c) - (a * e + b * c)) (h * s - a)
-    (s * (b * (1 - k) + e * (1 - h)) + t * (a * (1 - k) - c * (1 - h)) + (a * e + b * c)) (s * (1 - b - h) - t * a + a) (k * t - e) 0 F0 E1 F2 F3 q4 one_pos
-  have r14 : 0 ≤ ⟪x 1 - x 4, Y N (s * ((1 + c - k) + e) + δ * s) (e * (s + t - 1) + δ * t) (-(e * s + (1 + c - k) * (1 - t)) - δ)⟫ := by
-    have q6 := mul_pos hδ hY2
-    refine row_gen N hN ha2 hb0 L 2 (v := ![s * ((1 + c - k) + e) + δ * s, e * (s + t - 1) + δ * t, -(e * s + (1 + c - k) * (1 - t)) - δ]) (d := ![0, 2, -1]) ?_ 0
+  have r14 : 0 ≤ ⟪x 1 - x 4, Y N (s * ((1 + c - k) + e)) (e * (s + t - 1)) (-(e * s + (1 + c - k) * (1 - t)))⟫ := by
+    refine row_gen N hN ha2 hb0 L 2 (v := ![s * ((1 + c - k) + e), e * (s + t - 1), -(e * s + (1 + c - k) * (1 - t))]) (d := ![0, 2, -1]) ?_ 0
     facing_lex [rimSgn] []
-  -- the frame
+  -- the row 1, 4 towards the edge 36, if the first one is `≤ 0`
+  have r14' := row_lex N hN ha2 hb0 L 2 (v := ![s * ((1 + c - k) + e), e * (s + t - 1), -(e * s + (1 + c - k) * (1 - t))]) (d := ![s, t, -1])
+    (d' := ![0, 2, -1]) (by facing_lex [rimSgn] []) 0
   have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
   have h36 : x 3 - x 6 = (x 3 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
-  have h46 : x 4 - x 6 = (x 4 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
   have h56 : x 5 - x 6 = (x 5 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
-  have v14 : (s + t - 1) • (x 1 - x 4) = (1 - t) • (x 4 - x 6) + t • (x 5 - x 6) := by
-    rw [h46, h56, show x 1 - x 4 = -(x 4 - x 1) by abel]; module
-  have v15 : (s + t - 1) • (x 1 - x 5) = s • (x 4 - x 6) + (1 - s) • (x 5 - x 6) := by
-    rw [h46, h56, show x 1 - x 5 = -(x 5 - x 1) by abel]; module
   have y1 : Y N (s * ((1 + c - k) + e)) (e * (s + t - 1)) (-(e * s + (1 + c - k) * (1 - t))) =
       (e * s + (1 + c - k) * (1 - t)) • (x 3 - x 6) + (t * (1 + c - k) - (s - 1) * e) • (x 5 - x 6) := by rw [h36, h56]; unfold Y; module
-  have y2 : Y N (s * ((1 + c - k) + e) + δ * s) (e * (s + t - 1) + δ * t) (-(e * s + (1 + c - k) * (1 - t)) - δ) =
-      ((e * s + (1 + c - k) * (1 - t)) + δ) • (x 3 - x 6) + (t * (1 + c - k) - (s - 1) * e) • (x 5 - x 6) := by rw [h36, h56]; unfold Y; module
+  replace r14' : ⟪x 1 - x 4, Y N (s * ((1 + c - k) + e)) (e * (s + t - 1)) (-(e * s + (1 + c - k) * (1 - t)))⟫ ≤ 0 → 0 ≤ ⟪x 1 - x 4, Y N s t (-1)⟫ := r14'
+  rw [show Y N s t (-1) = x 3 - x 6 by rw [h36]; unfold Y; module] at r14'
   obtain ⟨hUB, hUC, hBC⟩ := hOB
   have hCC : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have pA := mul_nonneg hsg.le r15
-  rw [← real_inner_smul_left, v15, y1] at pA
-  have pB := mul_nonneg hsg.le r14
-  rw [← real_inner_smul_left, v14, y2] at pB
-  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right] at pA pB
-  rw [real_inner_comm (x 3 - x 6) (x 4 - x 6), real_inner_comm (x 3 - x 6) (x 5 - x 6)] at pA pB
-  generalize ⟪x 3 - x 6, x 4 - x 6⟫ = UB at *
-  generalize ⟪x 3 - x 6, x 5 - x 6⟫ = UC at *
-  generalize ⟪x 4 - x 6, x 5 - x 6⟫ = BC at *
-  generalize ⟪x 5 - x 6, x 5 - x 6⟫ = CC at *
-  generalize e * s + (1 + c - k) * (1 - t) = P at *
-  generalize t * (1 + c - k) - (s - 1) * e = W at *
-  have hs1' := sub_pos.2 hs1
-  have a1 : W * CC ≤ P * -UC := by
-    have : 0 ≤ (s - 1) * (P * -UC - W * CC) := by
-      linarith [mul_nonneg (mul_pos hs hP).le (neg_nonneg.2 hUB), mul_nonneg (mul_pos hs hY2).le (neg_nonneg.2 hBC)]
-    linarith [nonneg_of_mul_nonneg_right this hs1']
-  have a2 : (P + δ) * -UC ≤ W * CC := by
-    have : 0 ≤ t * (W * CC - (P + δ) * -UC) := by
-      linarith [mul_nonneg (mul_pos ht0 (add_pos hP hδ)).le (neg_nonneg.2 hUB), mul_nonneg (mul_pos ht0 hY2).le (neg_nonneg.2 hBC)]
-    linarith [nonneg_of_mul_nonneg_right this ht]
-  have a3 := mul_nonneg hδ.le (neg_nonneg.2 hUC)
-  have a4 : δ * -UC = 0 := by linarith
-  have a5 : -UC = 0 := (mul_eq_zero.1 a4).resolve_left hδ.ne'
-  rw [a5, mul_zero] at a1
-  linarith [mul_pos hY2 hCC]
+  generalize Y N _ _ (-(e * s + (1 + c - k) * (1 - t))) = T at *
+  have bT : ⟪x 4 - x 6, T⟫ = (e * s + (1 + c - k) * (1 - t)) * ⟪x 3 - x 6, x 4 - x 6⟫ + (t * (1 + c - k) - (s - 1) * e) * ⟪x 4 - x 6, x 5 - x 6⟫ := by
+    rw [y1, inner_add_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm (x 3 - x 6)]
+  have cT : ⟪x 5 - x 6, T⟫ = (e * s + (1 + c - k) * (1 - t)) * ⟪x 3 - x 6, x 5 - x 6⟫ + (t * (1 + c - k) - (s - 1) * e) * ⟪x 5 - x 6, x 5 - x 6⟫ := by
+    rw [y1, inner_add_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm (x 3 - x 6)]
+  -- both rows are zero at the first view `T`
+  have w14 := frame14 N L T
+  have b0 : ⟪x 4 - x 6, T⟫ ≤ 0 := by linarith [mul_nonneg hP.le (neg_nonneg.2 hUB), mul_nonneg hY2.le (neg_nonneg.2 hBC)]
+  have c0 : ⟪x 5 - x 6, T⟫ ≤ 0 := by
+    by_contra hc
+    linarith [frame15 N L T, mul_nonneg hsg.le r15, mul_nonneg hs.le (neg_nonneg.2 b0), mul_pos (sub_pos.2 hs1) (not_le.1 hc)]
+  have p := mul_nonneg hsg.le r14
+  have q1 := mul_nonneg ht0.le (neg_nonneg.2 b0)
+  have c1 : ⟪x 5 - x 6, T⟫ = 0 := (mul_eq_zero.1 (by linarith [mul_nonneg ht.le (neg_nonneg.2 c0)] : t * ⟪x 5 - x 6, T⟫ = 0)).resolve_left ht.ne'
+  -- so the row 1, 4 is `0 ≤` at the edge 36, and `⟪U, C⟫ = 0`
+  have z := mul_nonneg hsg.le (r14' (nonpos_of_mul_nonpos_right (by linarith [mul_nonneg ht.le (neg_nonneg.2 c0)] : (s + t - 1) * ⟪x 1 - x 4, T⟫ ≤ 0) hsg))
+  rw [frame14 N L, real_inner_comm (x 3 - x 6), real_inner_comm (x 3 - x 6)] at z
+  have u : ⟪x 3 - x 6, x 5 - x 6⟫ = 0 := (mul_eq_zero.1 (by linarith [mul_nonneg ht0.le (neg_nonneg.2 hUB), mul_nonneg ht.le (neg_nonneg.2 hUC)] :
+    t * ⟪x 3 - x 6, x 5 - x 6⟫ = 0)).resolve_left ht.ne'
+  rw [c1, u, mul_zero, zero_add] at cT
+  exact (mul_pos hY2 hCC).ne cT
 
 /-- The wall `P1456N` in the letters of the normal form (`a = -a0`, `c = -a2`, `e = -b2`). -/
 def P1456N (N : NF29 x) : Prop :=

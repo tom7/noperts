@@ -2,15 +2,14 @@ module
 
 public import MathlibSubset
 public import Minimality.Type29.TieHK
-public import Minimality.Type29.WallOrd
+public import Minimality.Type29.ChamberHA
 
 /-!
-# Type 29: the order wall `(1 - t) K ≤ s κ`
+# Type 29: the wall `k ≤ c` for `1 < s`, `q ≤ 0`
 
-`K = k a - h c`, `κ = h (1 + e) - k (1 - b)`.  On the main side (`1 ≤ s`, `q < 0`, `J < 0`, `h < a`, `H < M`) the inequality
-`s κ < (1 - t) K` is impossible off `m = 1`: the region W5 is exactly the part with `0 ≤ (s - 1) κ + t K`, and the rest is in the cell III.
-It gives `0 < κ` and `0 < L = s H - (1 - t) K`.
+Suppose `c < k`.  The wall `P1456N` gives `s e ≤ t c`.  For `0 < t a - (s - 1)(1 - b - h)` the shape is in the region W9 (`w9_of_ck`), else it is in the cell III.
 -/
+
 
 @[expose] public section
 
@@ -22,7 +21,7 @@ open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.WallCK
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.H29.WallOrd
+open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH
 
 section scalar
 

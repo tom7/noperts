@@ -3,7 +3,7 @@ module
 public import Minimality.Type29.Chamber
 public import Minimality.Type29.ChamberGA
 public import Minimality.Type29.ChamberJ
-public import Minimality.Type29.OrdStrict
+public import Minimality.Type29.WallOrd
 public import Minimality.Type29.TieHK
 public import Minimality.Type29.TieS1
 public import Minimality.Type29.WallCK
@@ -39,7 +39,7 @@ theorem MainSide.false {N : NF29 x} {a b h c e k s t : ℝ} (M : MainSide N a b 
 /-- **The contradiction**: the walls are inconsistent outside the cell III. -/
 theorem Final.stageG_false {N : NF29 x} (hI : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (h1 : N.h0 ≤ 1) (ht : N.t < 1)
     (hWs : Chamber.WallsN N) (hWM : ChamberMH.WallMHN N) (hWA : ChamberHA.WallHAN N) (hWG : ChamberGA.WallGAN N) (hWJ : ChamberJ.WallJN N)
-    (hQ1 : TieS1.WallQ1N N) (hWC : WallCK.WallCKN N) (hWE01 : WallE01.WallE01N N) (hWOS : OrdStrict.WallOrdSN N)
+    (hQ1 : TieS1.WallQ1N N) (hWC : WallCK.WallCKN N) (hWE01 : WallE01.WallE01N N) (hWOS : WallOrd.WallOrdSN N)
     (hH4U : WallH4U.WallH4UN N) (hUU : WallH4U.WallUUN N) : False := by
   have H := cvx_of N hD.ha2 hD.hb0
   -- `q ≤ 0` everywhere

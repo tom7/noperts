@@ -3,7 +3,7 @@ module
 public import Minimality.Type29.Numbers
 public import Minimality.Type29.StageGOpen
 public import Minimality.Type29.EndgameTie
-public import Minimality.Type29.PRows
+public import Minimality.Type29.Edge34
 public import Minimality.Type29.MoveRegion
 
 /-!
@@ -66,14 +66,14 @@ theorem corner (M : MainSide N a b h c e k s t) (S : Nums x δ R ν p w q) :
 
 /-- `⟪B, P⟫ < 0`. -/
 theorem BP (M : MainSide N a b h c e k s t) (S : Nums x δ R ν p w q) : 0 < (s - 1) * p + t * w := by
-  have h := (signsP N M.hD.hOB).1
+  have h := (Exchange.signsP N M.hD.hOB).1
   rw [frv_edge M.L, frv_edge M.L, S.neg] at h
   num_simp at h; linarith
 
 /-- The exchange of 3 and 4 at `P`: `⟪C, P⟫ ≤ 0`, `0 ≤ ⟪E, P⟫` and `0 ≤ ⟪x0 - x2, P⟫`. -/
 theorem rowsP (M : MainSide N a b h c e k s t) (S : Nums x δ R ν p w q) :
     (1 - t) * w ≤ s * p ∧ (a - h) * p + (1 - b) * w ≤ h * q ∧ (k - h) * q + (a + k - h - c) * p ≤ (b + e) * w := by
-  have h := PRows.exchange2 N M.hN M.hD.hOB (by linarith [M.L.ha, M.L.hh, M.hah])
+  have h := Exchange.exchange2 N M.hN M.hD.hOB (by linarith [M.L.ha, M.L.hh, M.hah])
     (by have := M.hHM; rw [M.L.ha, M.L.hb, M.L.hh, M.L.hc, M.L.he, M.L.hk] at this; linarith)
   simp only [frv_edge M.L, S.nonneg, S.nonpos] at h
   num_simp at h

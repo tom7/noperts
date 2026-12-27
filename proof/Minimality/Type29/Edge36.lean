@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type29.Edge34C
+public import Minimality.Type29.Edge34
 
 /-!
 # Type 29: the edge 36
@@ -23,18 +23,6 @@ open Minimality.H29.RimCerts
 
 namespace Minimality.H29.Edge36
 open Minimality.H29.Edge34
-
-/-- Finitely many strict inequalities survive a small step. -/
-theorem small_step {f0 f1 f2 f3 f4 f6 : ℝ} (g0 g1 g2 g3 g4 g6 : ℝ) (h0 : 0 < f0) (h1 : 0 < f1) (h2 : 0 < f2) (h3 : 0 < f3) (h4 : 0 < f4) (h6 : 0 < f6) :
-    ∃ δ : ℝ, 0 < δ ∧ 0 < f0 + δ * g0 ∧ 0 < f1 + δ * g1 ∧ 0 < f2 + δ * g2 ∧ 0 < f3 + δ * g3 ∧ 0 < f4 + δ * g4 ∧ 0 < f6 + δ * g6 := by
-  have key : ∀ {f : ℝ} (g : ℝ), 0 < f → ∀ᶠ δ in nhdsWithin (0 : ℝ) (Set.Ioi 0), 0 < f + δ * g := by
-    intro f g hf
-    have hc := (show Continuous (fun δ : ℝ => f + δ * g) by fun_prop).tendsto 0
-    simp only [zero_mul, add_zero] at hc
-    exact (hc.eventually (lt_mem_nhds hf)).filter_mono nhdsWithin_le_nhds
-  have hp : ∀ᶠ δ in nhdsWithin (0 : ℝ) (Set.Ioi 0), 0 < δ := eventually_mem_nhdsWithin
-  obtain ⟨δ, h⟩ := (hp.and ((key g0 h0).and ((key g1 h1).and ((key g2 h2).and ((key g3 h3).and ((key g4 h4).and (key g6 h6))))))).exists
-  exact ⟨δ, h⟩
 
 section geom
 variable {x : Fin 7 → ℝ³}
@@ -63,30 +51,15 @@ theorem edge36_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB 
   have r14 : 0 ≤ ⟪x 1 - x 4, Y N s t (-1)⟫ := by
     refine row_gen N hN ha2 hb0 L 2 (v := ![s, t, -1]) (d := ![0, 0, 1]) ?_ 0
     facing_lex [rimSgn] [H.x0F8, H.x2F7]
-  -- a view next to it
-  obtain ⟨δ, hδ, d0, d1, d2, d3, d4, d6⟩ := small_step (s * (k * b + h * e) - (1 - t) * (k * a - h * c)) (h * s)
-    (s * (b * (1 - k) + e * (1 - h)) - (1 - t) * (a * (1 - k) - c * (1 - h))) ((1 - t) * a - s * b - s * h + s) (-((1 - t) * k))
-    (-(e * s) - (1 - t) * (1 + c - k)) E0 E1 T H.x0F8 E4 H.x2F7
-  have r15 : 0 ≤ ⟪x 1 - x 5, Y N (s + δ * s) (t + δ * (t - 1)) (-1)⟫ := by
-    have q7 := mul_pos hδ hsg
-    refine row_gen N hN ha2 hb0 L 2 (v := ![s + δ * s, t + δ * (t - 1), -1]) (d := ![0, 0, 1]) ?_ 1
-    facing_lex [rimSgn] []
   -- the frame
   have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
   have h36 : x 3 - x 6 = (x 3 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
-  have h46 : x 4 - x 6 = (x 4 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
   have h56 : x 5 - x 6 = (x 5 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
-  have v14 : (s + t - 1) • (x 1 - x 4) = (1 - t) • (x 4 - x 6) + t • (x 5 - x 6) := by
-    rw [h46, h56, show x 1 - x 4 = -(x 4 - x 1) by abel]; module
-  have v15 : (s + t - 1) • (x 1 - x 5) = s • (x 4 - x 6) + (1 - s) • (x 5 - x 6) := by
-    rw [h46, h56, show x 1 - x 5 = -(x 5 - x 1) by abel]; module
   have y1 : Y N s t (-1) = x 3 - x 6 := by rw [h36]; unfold Y; module
-  have y2 : Y N (s + δ * s) (t + δ * (t - 1)) (-1) = (x 3 - x 6) + δ • (x 5 - x 6) := by rw [h36, h56]; unfold Y; module
   obtain ⟨hUB, hUC, hBC⟩ := hOB
   have hCC : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
   have p1 := mul_nonneg hsg.le r14
-  rw [← real_inner_smul_left, v14, y1, inner_add_left, real_inner_smul_left, real_inner_smul_left, real_inner_comm (x 3 - x 6) (x 4 - x 6),
-    real_inner_comm (x 3 - x 6) (x 5 - x 6)] at p1
+  rw [frame14 N L, y1, real_inner_comm (x 3 - x 6), real_inner_comm (x 3 - x 6)] at p1
   have a1 := mul_nonneg ht0.le (neg_nonneg.2 hUB)
   have a2 := mul_nonneg ht.le (neg_nonneg.2 hUC)
   have zB : ⟪x 3 - x 6, x 4 - x 6⟫ = 0 := by
@@ -95,13 +68,16 @@ theorem edge36_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB 
   have zC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0 := by
     have : t * ⟪x 3 - x 6, x 5 - x 6⟫ = 0 := by linarith
     exact (mul_eq_zero.1 this).resolve_left ht.ne'
+  -- so the row 1, 5 is zero, and the row next to it, towards `x5 - x6`, is `0 ≤`
+  have r15 : 0 ≤ ⟪x 1 - x 5, Y N s (t - 1) 0⟫ := by
+    refine row_lex N hN ha2 hb0 L 2 (v := ![s, t, -1]) (d := ![s, t - 1, 0]) (d' := ![0, 0, 1]) ?_ 1 (le_of_eq ?_)
+    · facing_lex [rimSgn] [H.x0F8, H.x2F7]
+    · have z : (s + t - 1) * ⟪x 1 - x 5, Y N s t (-1)⟫ = 0 := by
+        rw [frame15 N L, y1, real_inner_comm (x 3 - x 6), real_inner_comm (x 3 - x 6), zB, zC]; ring
+      exact (mul_eq_zero.1 z).resolve_left hsg.ne'
   have p2 := mul_nonneg hsg.le r15
-  rw [← real_inner_smul_left, v15, y2] at p2
-  simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right] at p2
-  rw [real_inner_comm (x 3 - x 6) (x 4 - x 6), real_inner_comm (x 3 - x 6) (x 5 - x 6), zB, zC] at p2
-  have b1 := mul_nonneg hδ.le (mul_nonneg hs.le (neg_nonneg.2 hBC))
-  have b2 := mul_pos hδ (mul_pos (sub_pos.2 hs1) hCC)
-  linarith
+  rw [show Y N s (t - 1) 0 = x 5 - x 6 by rw [h56]; unfold Y; module, frame15 N L] at p2
+  linarith [mul_nonneg hs.le (neg_nonneg.2 hBC), mul_pos (sub_pos.2 hs1) hCC]
 
 /-- The wall `Edge36N`: for `1 < s`, the edge 36 is not in the cone of 1435. -/
 def Edge36N (N : NF29 x) : Prop := 1 < N.s → -N.a0 < N.h0 * N.s → N.t * N.h2 ≤ -N.b2

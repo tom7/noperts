@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.Edge34C
+public import Minimality.Type29.Edge34
 
 /-!
 # Type 29: the rim 01465 along the edge 12
@@ -28,10 +28,6 @@ def cycE : ZMod 5 → Fin 7 := ![0, 1, 4, 6, 5]
 def upE : Finset (Fin 9) := {1, 5}
 def dnE : Finset (Fin 9) := {0, 2, 3, 4, 6, 7, 8}
 
-/-- The rows of one failure mode of the cycle `c` at the view `v`: the vertices at `B + b', B + d'` are weakly below those at `B, B + c'`. -/
-def modeRows {m : ℕ} [NeZero m] (c : ZMod m → Fin 7) (v : Fin 3 → ℝ) (B : ZMod m) (b' c' d' : ℕ) : List ((Fin 7 × Fin 7) × (Fin 3 → ℝ)) :=
-  [((c (B + b'), c B), v), ((c (B + b'), c (B + c')), v), ((c (B + d'), c B), v), ((c (B + d'), c (B + c')), v)]
-
 /-- The joint failure contradicts `0 < |x2 - x1|²`. -/
 private theorem joint {a b c e h k s t p0 p3 p4 p5 : ℝ} (hh : 0 < h) (hk0 : 0 < k) (hZ : 0 < k * a - h * c) (hH : 0 < k * b + h * e) (ht : 0 < t)
     (hm : s < 1 → (1 - s) * (k * b + h * e - k) ≤ t * (k * a - h * c)) (q4 : p4 ≤ 0) (q0 : p0 ≤ 0) (q05 : p0 ≤ p5) (q46 : p4 < s * p4 + t * p5)
@@ -53,42 +49,8 @@ private theorem joint {a b c e h k s t p0 p3 p4 p5 : ℝ} (hh : 0 < h) (hk0 : 0 
 section geom
 variable {x : Fin 7 → ℝ³}
 
-/-- The row `z_i ≤ z_j` at its view. -/
-def Holds (N : NF29 x) (r : (Fin 7 × Fin 7) × (Fin 3 → ℝ)) : Prop :=
-  ⟪x r.1.1, Y N (r.2 0) (r.2 1) (r.2 2)⟫ ≤ ⟪x r.1.2, Y N (r.2 0) (r.2 1) (r.2 2)⟫
-
-/-- A rim of at least four vertices that fails at a view of its closed cone has a failure mode there. -/
-theorem rim_mode (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t)
-    {m : ℕ} [NeZero m] (hm : 4 ≤ m) {cyc : ZMod m → Fin 7} (hc : Function.Injective cyc) {U D : Finset (Fin 9)}
-    (hcyc : S0xCycUD s0x_S29 cyc U D) {v I : Fin 3 → ℝ}
-    (hU : ∀ i ∈ U, 0 ≤ ffp a b h c e k s t (v 0) (v 1) (v 2) i ∧ 0 < ffp a b h c e k s t (I 0) (I 1) (I 2) i)
-    (hD : ∀ i ∈ D, ffp a b h c e k s t (v 0) (v 1) (v 2) i ≤ 0 ∧ ffp a b h c e k s t (I 0) (I 1) (I 2) i < 0) :
-    ∃ (B : ZMod m) (b' c' d' : ℕ), 0 < b' ∧ b' < c' ∧ c' < d' ∧ d' < m ∧ ∀ r ∈ modeRows cyc v B b' c' d', Holds N r := by
-  by_contra hcon
-  push Not at hcon
-  have hD2 := stageG_D2pos N
-  have key : ∀ (w : Fin 3 → ℝ) (i : Fin 9), ⟪(s0x_fac29 N.facets).N i, Y N (w 0) (w 1) (w 2)⟫ =
-      N.D ^ 2 * ffp a b h c e k s t (w 0) (w 1) (w 2) i := by
-    intro w i; rw [inner_Y, ff_eq L]
-  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (GenQuad.lexAny_of_clauses (s0x_fac29 N.facets) hm hc hcyc
-    (Y N (v 0) (v 1) (v 2)) (Y N (I 0) (I 1) (I 2)) 0 (fun i hi => ?_) (fun i hi => ?_) ?_))
-  · obtain ⟨h1, h2⟩ := hU i hi
-    rw [key, key]
-    rcases h1.lt_or_eq with h1 | h1
-    · exact Or.inl (mul_pos hD2 h1)
-    · exact Or.inr ⟨by rw [← h1, mul_zero], Or.inl (mul_pos hD2 h2)⟩
-  · obtain ⟨h1, h2⟩ := hD i hi
-    rw [key, key]
-    rcases h1.lt_or_eq with h1 | h1
-    · exact Or.inl (neg_pos.2 (mul_neg_of_pos_of_neg hD2 h1))
-    · exact Or.inr ⟨by rw [h1, mul_zero, neg_zero], Or.inl (neg_pos.2 (mul_neg_of_pos_of_neg hD2 h2))⟩
-  · intro B b' c' d' hb hbc hcd hd
-    refine lexClause_of_notM fun ⟨h1, h2, h3, h4⟩ => ?_
-    obtain ⟨r, hr, hnr⟩ := hcon B b' c' d' hb hbc hcd hd
-    apply hnr
-    simp only [modeRows, List.mem_cons, List.not_mem_nil, or_false] at hr
-    rcases hr with rfl | rfl | rfl | rfl
-    exacts [h1, h2, h3, h4]
+/-- The common direction of the facets 035 and 346. -/
+def v37 (a b h s t : ℝ) : Fin 3 → ℝ := ![a * (t + (s - 1)), t * (a + 1 - b - h), (1 - b - h) * (s - 1) - a * t]
 
 /-- **The failure modes of 01465 as a joint statement**: if `y6 < y4` and `y5 < y6`, then the failure needs `y1 ≤ y4`, `y1 ≤ y0` and `y5 ≤ y0` together. -/
 theorem modesE2 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {v d : Fin 3 → ℝ}
@@ -98,53 +60,13 @@ theorem modesE2 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e
     let y := fun i => ⟪x i, Y N (v 0) (v 1) (v 2)⟫
     y 4 ≤ y 6 ∨ y 6 ≤ y 5 ∨ (y 1 ≤ y 4 ∧ y 1 ≤ y 0 ∧ y 5 ≤ y 0) := by
   intro y
-  obtain ⟨K, hK, hKi⟩ := exists_K _ _ hv
-  have hlin : ∀ i, ffp a b h c e k s t (K * v 0 + d 0) (K * v 1 + d 1) (K * v 2 + d 2) i =
-      K * ffp a b h c e k s t (v 0) (v 1) (v 2) i + ffp a b h c e k s t (d 0) (d 1) (d 2) i := by
-    intro i; fin_cases i <;> simp [ffp] <;> ring
-  obtain ⟨B, b', c', d', h1, h2, h3, h4, hm⟩ := rim_mode N hN L (m := 5) (by norm_num) (cyc := cycE) (by decide) (U := upE) (D := dnE)
-    (by decide) (v := v) (I := ![K * v 0 + d 0, K * v 1 + d 1, K * v 2 + d 2])
-    (fun i hi => by
-      have h5 := hv i
-      have h6 := hKi i
-      simp only [hi, ite_true, one_mul] at h5 h6
-      refine ⟨h5.elim le_of_lt And.left, ?_⟩
-      show 0 < ffp a b h c e k s t (K * v 0 + d 0) (K * v 1 + d 1) (K * v 2 + d 2) i
-      rw [hlin]; exact h6)
-    (fun i hi => by
-      have hi' : i ∉ upE := by revert i; decide
-      have h5 := hv i
-      have h6 := hKi i
-      simp only [hi', ite_false] at h5 h6
-      refine ⟨by rcases h5 with h5 | h5 <;> linarith [h5], ?_⟩
-      show ffp a b h c e k s t (K * v 0 + d 0) (K * v 1 + d 1) (K * v 2 + d 2) i < 0
-      rw [hlin]; linarith)
-  have r1 := hm _ (List.mem_cons_self ..)
-  have r2 := hm _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))
-  have r3 := hm _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..)))
-  have r4 := hm _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))))
-  clear hm
-  have r1 : y (cycE (B + b')) ≤ y (cycE B) := r1
-  have r2 : y (cycE (B + b')) ≤ y (cycE (B + c')) := r2
-  have r3 : y (cycE (B + d')) ≤ y (cycE B) := r3
-  have r4 : y (cycE (B + d')) ≤ y (cycE (B + c')) := r4
-  have key : ∀ B : ZMod 5, ∀ b' c' d' : Fin 5, 0 < b' → b' < c' → c' < d' →
-      (cycE (B + (b' : ℕ)), cycE B, cycE (B + (c' : ℕ)), cycE (B + (d' : ℕ))) ∈
-        ([(1, 0, 4, 6), (1, 0, 4, 5), (1, 0, 6, 5), (4, 0, 6, 5), (4, 1, 6, 5), (4, 1, 6, 0), (4, 1, 5, 0), (6, 1, 5, 0), (6, 4, 5, 0), (6, 4, 5, 1), (6, 4, 0, 1), (5, 4, 0, 1), (5, 6, 0, 1), (5, 6, 0, 4), (5, 6, 1, 4), (0, 6, 1, 4), (0, 5, 1, 4), (0, 5, 1, 6), (0, 5, 4, 6), (1, 5, 4, 6)] : List (Fin 7 × Fin 7 × Fin 7 × Fin 7)) := by decide
-  have hq := key B ⟨b', by omega⟩ ⟨c', by omega⟩ ⟨d', h4⟩ h1 h2 h3
-  simp only at hq
-  generalize cycE (B + (b' : ℕ)) = p at *
-  generalize cycE B = q at *
-  generalize cycE (B + (c' : ℕ)) = r at *
-  generalize cycE (B + (d' : ℕ)) = u at *
-  clear key hv hKi hlin
-  by_contra hcon
-  push Not at hcon
-  obtain ⟨n1, n2, n3⟩ := hcon
+  have hm := Exchange.rim5 N hN L (r := cycE) (by decide) (U := upE) (D := dnE) (by decide) (by decide) hv
+  replace hm : ¬ Exchange.Cls (fun i => y (cycE i)) := hm
+  have b : cycE 0 = 0 ∧ cycE 1 = 1 ∧ cycE 2 = 4 ∧ cycE 3 = 6 ∧ cycE 4 = 5 := by decide
+  simp only [Exchange.Cls, Exchange.Cl, b] at hm
   clear_value y
-  simp only [List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hq
-  rcases hq with hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq <;> obtain ⟨rfl, rfl, rfl, rfl⟩ := hq <;>
-    first | linarith | (have := n3 (by linarith) (by linarith); linarith)
+  clear b hv
+  grind
 
 /-- **Region W9**: the cone of 01465 at the edge 12 (`hbe`, `hga`, `hF3`), the line of 035 and 346 in the cone of 0143 or 1435 (`hbt`, `g0`, `g2`), `e < t k`, and two conditions that only matter for `b + h ≤ 1` and for `s < 1`. -/
 structure RegionW9 (a b h c e k s t : ℝ) : Prop where

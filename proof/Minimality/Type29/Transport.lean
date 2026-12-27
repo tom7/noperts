@@ -168,16 +168,11 @@ theorem TT_eq (N : NF29 x) (L : Lt N a b h c e k s t) : TT x a h c e k = (h * c 
 /-- The exchange at `P = x3 - x4`, the branch `⟪C, P⟫ < 0`. -/
 theorem exchP (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (G : GuardT a b h c e k s t)
     (hc : ⟪x 5 - x 6, x 3 - x 4⟫ < 0) : ⟪x 2 - x 1, x 3 - x 4⟫ ≤ ⟪x 0 - x 1, x 3 - x 4⟫ := by
-  have E := (Exchange.exchange N hN hOB (by linarith [L.ha, L.hh, G.hah])
-    (by have := G.hHM; rw [L.ha, L.hb, L.hh, L.hc, L.he, L.hk] at this; linarith)).2.1 hc
-  rw [inner_sub_left (x 2), inner_sub_left (x 0)]; linarith
-
-/-- `⟪B, P⟫ < 0 < ⟪U, P⟫`. -/
-theorem signsP (N : NF29 x) (hOB : OB6 x) : ⟪x 4 - x 6, x 3 - x 4⟫ < 0 ∧ 0 < ⟪x 3 - x 6, x 3 - x 4⟫ := by
-  have hbb : 0 < ⟪x 4 - x 6, x 4 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have huu : 0 < ⟪x 3 - x 6, x 3 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have eP : x 3 - x 4 = (x 3 - x 6) - (x 4 - x 6) := by module
-  exact ⟨by rw [eP, inner_sub_right, real_inner_comm]; linarith [hOB.1], by rw [eP, inner_sub_right]; linarith [hOB.1]⟩
+  rcases Exchange.exchange2 N hN hOB (by linarith [L.ha, L.hh, G.hah]) (by have := G.hHM; rw [L.ha, L.hb, L.hh, L.hc, L.he, L.hk] at this; linarith) with
+    ⟨h, -, -⟩ | ⟨-, h, -⟩
+  · linarith
+  · rw [inner_sub_left] at h
+    rw [inner_sub_left (x 2), inner_sub_left (x 0)]; linarith
 
 /-- **`⟪Q, P⟫ > 0`**, from the rims at `T` and the exchange. -/
 theorem qP_pos (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t)
@@ -185,7 +180,7 @@ theorem qP_pos (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 
     (h34 : 0 ≤ ⟪x 3 - x 4, TT x a h c e k⟫) : 0 < ⟪QQ x h k, x 3 - x 4⟫ := by
   have hsg : 0 < s + t - 1 := by linarith [H.hst]
   have hs1 := sub_pos.2 G.hs
-  obtain ⟨hbp, -⟩ := signsP N hOB
+  obtain ⟨hbp, -⟩ := Exchange.signsP N hOB
   by_contra hq
   push Not at hq
   have fQ := congrArg (fun y => ⟪y, x 3 - x 4⟫) (frameQ N L)

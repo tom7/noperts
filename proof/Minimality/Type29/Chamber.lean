@@ -1,19 +1,18 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type29.Edge34C
+public import Minimality.Type29.TieHK
 
 /-!
 # Type 29: walls of the chamber
 
-Simple inequalities that hold on the whole open region.  They use no new view: each one follows from the cells, the edge cells and the region of the edge 34 that are already closed.
+Simple inequalities that hold on the whole open region.  They follow from the cells, the edge cells and the rows at the edge 34.
 Letters: `a = -a0`, `b = b0`, `h = h0`, `c = -a2`, `e = -b2`, `k = h2`;  `q = a (1 - k) - c (1 - h)`,  `J = a (k - 1) - h c`,  `H = b k + h e`,  `M = a e + b c`.
 
 * `q ≤ 0` unless `s = 1`: cell V for `s < 1`, the edge cell `E15a2` for `1 < s`.
 * `h < k` unless `s = 1` or `h = k = 1`: `k q = (1 - k) (k a - h c) + c (h - k)`.
-* `1 < s` if `J ≤ 0`, `q ≤ 0`, `h < a`, `H < M`: there `D3 = (s - 1) (a e - b J) + (a - h) t q < 0` for `s ≤ 1` and `q < 0`, the region `Region34`.
-  For `q = 0` look along the edge 15 with a tilt: the row `3, 4` of the rim 0143 is `0 ≤ ⟪P, x1 - x5⟫`, `P = x3 - x4`.  If `z5 ≤ z6` at `P`, then `OB6` refutes it.
-  If `z6 ≤ z5`, then also `z0 ≤ z5`, and the direction `F8(x0) (x1 - x5) + s (x5 - x0)` has `F8 = 0` and `F7 = (s + t - 1)(a - h s) > 0`, which `OB6` refutes.
+* `1 < s` if `J ≤ 0`, `q ≤ 0`, `h < a`, `H < M` (`s_le_one_false`).  For `s ≤ 1` the common direction of the facets 015 and 023 is in the closed cone of the rim 0143, which gives the row
+  `3, 4` there.  In both cases of the exchange of 3 and 4 a combination with the row of `x0, x5` or of `x2, x0` is refuted by `OB6`.
 * `h ≤ a` if `0 ≤ J`: `h c ≤ a (k - 1) ≤ a c`.
 -/
 
@@ -42,44 +41,58 @@ variable {x : Fin 7 → ℝ³}
 /-- `Walls` in the letters of the normal form. -/
 def WallsN (N : NF29 x) : Prop := Walls (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s
 
-/-- **The tie `q = 0`**: not with `s ≤ 1`, `h < a`, `H < M`.  The view along the edge 15. -/
-theorem q0_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
-    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (h1 : h ≤ 1) (hL : h < a)
-    (hM : N.h2 * N.b0 - N.h0 * N.b2 < N.a0 * N.b2 - N.a2 * N.b0) (hq : a * (1 - k) = c * (1 - h)) (hs1 : s ≤ 1) : False := by
-  have ha := H.ha
-  have hs := H.hs
-  have ht := H.ht
-  have hk1 : k ≤ 1 := by
-    have j : 0 ≤ a * (1 - k) := by rw [hq]; exact mul_nonneg H.hc.le (sub_nonneg.2 h1)
-    linarith [nonneg_of_mul_nonneg_right j ha]
-  have r : 0 ≤ ⟪x 3 - x 4, Y N 0 1 0⟫ := by
-    have hM0 : 0 < a * e + b * c := add_pos (mul_pos ha H.he) (mul_pos H.hb H.hc)
-    have i1 := mul_pos (add_pos ha H.hh) (sub_pos.2 hL)
-    have i2 := mul_pos hM0 (sub_pos.2 hL)
-    have i3 := mul_pos ht (sub_pos.2 hL)
-    have i5 := mul_pos ha (sub_pos.2 hL)
-    have i4 : a * (b * (1 - k) + e * (1 - h)) + h * (a * e + b * c) = a * e + b * c := by linear_combination b * hq
-    refine row_gen N hN ha2 hb0 L 0 (v := ![0, 1, 0]) (d := ![2 * a, 0, -(a + h)]) ?_ 3
-    facing_lex [rimSgn] [H.hc, H.hh, H.hk, H.x0F4]
-  rcases cases34 N hN hOB (by rw [← L.hh, ← L.ha]; exact hL) hM with ⟨hC, h05⟩ | ⟨hC, -⟩
-  · have hhs : h * s < a := by linarith [mul_nonneg H.hh.le (sub_nonneg.2 hs1)]
-    have hsg : 0 < s + t - 1 := by linarith [H.hst]
-    have d1 := diff_Y N L 0 5
-    simp [rimCpt] at d1
-    rw [← neg_sub (x 0) (x 5)] at d1
-    have k1 : 0 ≤ ⟪x 3 - x 4, Y N (s * (-a)) (((1 - t) * a - s * b - s * h + s) + s * (b - 1)) (s * h)⟫ := by
-      have e1 : Y N (s * (-a)) (((1 - t) * a - s * b - s * h + s) + s * (b - 1)) (s * h) =
-          ((1 - t) * a - s * b - s * h + s) • Y N 0 1 0 + s • Y N (-a) (b - 1) h := by unfold Y; module
-      rw [e1, d1, inner_add_right, real_inner_smul_right, real_inner_smul_right, inner_neg_right, real_inner_comm (x 0 - x 5) (x 3 - x 4)]
-      exact add_nonneg (mul_nonneg H.x0F8.le r) (mul_nonneg hs.le (by linarith))
-    have e8 : ffp a b h c e k s t (s * (-a)) (((1 - t) * a - s * b - s * h + s) + s * (b - 1)) (s * h) 8 = 0 := by simp [ffp]; ring
-    have e7 : ffp a b h c e k s t (s * (-a)) (((1 - t) * a - s * b - s * h + s) + s * (b - 1)) (s * h) 7 = (s + t - 1) * (a - h * s) := by
-      simp [ffp]; ring
-    have p := mul_pos hs H.hh
-    exact absurd k1 (not_le.2 (sep N hOB L H p.le e8.le (Or.inl p) (by rw [e7]; exact mul_nonneg (mul_nonneg hsg.le (by linarith)) hC)))
-  · have w := sep N hOB L H (w0 := 0) (w1 := 1) (w2 := 0) le_rfl (by simp [ffp]; linarith) (Or.inr (by simp [ffp]; linarith))
-      (by simp only [ffp]; simp; nlinarith [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 hC)])
-    linarith
+/-- **`1 < s`** for `a (k - 1) ≤ h c`, `q ≤ 0`, `h < a`, `H < M`, `h < k`.  The view is the common direction of the facets 015 and 023. -/
+theorem s_le_one_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
+    (L : Lt N a b h c e k s t) (H : Cvx a b h c e k s t) (ht1 : t < 1) (h1 : h ≤ 1) (hhk : h < k) (hL : h < a) (hM : b * k + h * e < a * e + b * c)
+    (hq : a * (1 - k) - c * (1 - h) ≤ 0) (hJ : a * (k - 1) ≤ h * c) (hs : s ≤ 1) : False := by
+  have hM0 : 0 < a * e + b * c := add_pos (mul_pos H.ha H.he) (mul_pos H.hb H.hc)
+  have hX := H.x5F2
+  have r8 : 0 < (1 - t) * a - s * b - s * h + s := H.x0F8
+  have hs' := sub_nonneg.2 hs
+  have hq' := neg_nonneg.2 hq
+  have i6 := mul_nonneg H.x24.le (sub_nonneg.2 hJ)
+  have f4 : 0 < (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h))) * k + h * (a * (1 - k) - c * (1 - h)) * e := by
+    refine (mul_pos_iff_of_pos_left (mul_pos hM0 H.x4F2)).1 ?_
+    linarith [mul_pos (mul_pos H.he H.x4F2) (mul_pos H.x0F4 hM0), mul_nonneg (mul_pos (add_pos (mul_pos H.hk H.hb) (mul_pos H.hh H.he)) hM0).le i6]
+  have f8 : 0 < -((1 - t) * (a * (a * (1 - k) - c * (1 - h)))) + s * ((h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h))) + h * (a * (1 - k) - c * (1 - h))) := by
+    refine (mul_pos_iff_of_pos_left (mul_pos H.ha H.hh)).1 ?_
+    linarith [mul_pos (mul_pos H.hs H.hh) (mul_pos H.ha H.x2F3), mul_nonneg (mul_pos H.ha r8).le (mul_nonneg H.hh.le hq')]
+  have f7 : 0 ≤ (1 - s) * (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h))) - (a - h) * t * (a * (1 - k) - c * (1 - h)) := by
+    linarith [mul_nonneg hs' (add_pos_of_pos_of_nonneg (mul_pos H.ha H.he) (mul_nonneg H.hb.le (sub_nonneg.2 hJ))).le,
+      mul_nonneg (mul_pos (sub_pos.2 hL) H.ht).le hq']
+  have r : 0 ≤ ⟪x 3 - x 4, Y N (-(a * (a * (1 - k) - c * (1 - h)))) (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h))) (h * (a * (1 - k) - c * (1 - h)))⟫ := by
+    rcases hq.lt_or_eq with hq0 | hq0
+    · refine row_gen N hN ha2 hb0 L 0 (v := ![-(a * (a * (1 - k) - c * (1 - h))), h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)), h * (a * (1 - k) - c * (1 - h))])
+        (d := ![0, 0, -1]) ?_ 3
+      facing_lex [rimSgn] [mul_pos H.x0F4 hM0, mul_pos H.ha H.x2F3, mul_pos H.hh (neg_pos.2 hq0), H.ha, H.he, mul_pos (mul_pos (sub_pos.2 hL) H.ht) (neg_pos.2 hq0),
+        mul_nonneg hs' (add_pos_of_pos_of_nonneg (mul_pos H.ha H.he) (mul_nonneg H.hb.le (sub_nonneg.2 hJ))).le]
+    · have hv : 0 < h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)) := by
+        rw [hq0, mul_zero, zero_mul, add_zero] at f4; exact pos_of_mul_pos_left f4 H.hk.le
+      have hk1 : 0 ≤ 1 - k := nonneg_of_mul_nonneg_right (a := a) (by linarith [mul_nonneg H.hc.le (sub_nonneg.2 h1)]) H.ha
+      have hla := sub_pos.2 hL
+      rw [hq0]
+      refine row_gen N hN ha2 hb0 L 0 (v := ![-(a * 0), h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)), h * 0]) (d := ![2 * a, 0, -(a + h)]) ?_ 3
+      have z := mul_eq_zero_of_right (h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h))) hq0
+      generalize hv' : h * (a * e + b * c) + a * (b * (1 - k) + e * (1 - h)) = v at hv z ⊢
+      facing_lex [rimSgn] [mul_pos H.x0F4 hv, mul_pos H.ha hv, mul_pos H.hk hv, mul_pos H.hs hv, mul_nonneg hs' hv.le, mul_nonneg hk1 hv.le, mul_pos H.hc hv,
+        H.ha, H.hh, mul_pos H.ha hla, mul_pos hM0 hla, mul_pos H.ht hla]
+  rcases cases34 N hN hOB L hL hM with ⟨hC, h05, -⟩ | ⟨hC, h20, -⟩
+  · -- the direction with `F8 = 0`
+    have hβ : 0 ≤ s * ((a * e + b * c) + (a * (1 - k) - c * (1 - h))) - (a * (1 - k) - c * (1 - h)) * ((1 - t) * a - s * b - s * h + s) := by
+      linarith [mul_pos H.hs hX, mul_nonneg hq' r8.le]
+    have p := mul_pos H.hh (mul_pos H.hs hX)
+    refine no_row34 N hOB L H (cone_row N one_pos r8.le hβ r h05 (one_mul _) (one_mul _) (one_mul _)) (by linarith) (by linarith) (Or.inl (by linarith)) (mul_nonneg ?_ hC)
+    linarith [mul_nonneg hX.le (mul_nonneg (sub_pos.2 H.hst).le (by linarith [mul_nonneg H.hh.le hs'] : 0 ≤ a - h * s))]
+  · -- the horizontal direction of the facets 1456 and 023
+    have p8 := mul_pos H.x0F4 (F0_pos H ht1 h1 hhk hq)
+    refine no_row34 N hOB L H (cone_row N one_pos (sub_pos.2 hhk).le (mul_nonneg hq' H.hh.le) r h20 (one_mul _) (one_mul _) (one_mul _)) (by linarith) (by linarith) (Or.inr (by linarith))
+      (mul_nonneg_of_nonpos_of_nonpos ?_ hC)
+    have a7 : 0 ≤ (1 - s) * (b * (1 - k) + e * (1 - h)) - t * (a * (1 - k) - c * (1 - h)) := by
+      rcases le_or_gt 0 (b * (1 - k) + e * (1 - h)) with hp | hp
+      · linarith [mul_nonneg hs' hp, mul_nonneg H.ht.le hq']
+      · refine nonneg_of_mul_nonneg_right (a := 1 - t) ?_ (sub_pos.2 ht1)
+        linarith [mul_pos H.ht (F0_pos H ht1 h1 hhk hq), mul_pos (sub_pos.2 H.hst) (neg_pos.2 hp)]
+    linarith [mul_nonneg H.x0F4.le a7]
 
 /-- `q ≤ 0` off the plane `s = 1`. -/
 theorem g5_nonpos (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hC : ¬ CellV N) (ht1 : N.t < 1)
@@ -103,15 +116,13 @@ theorem walls_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Sta
   have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
   have H := cvx_of N hD.ha2 hD.hb0
   have hq5 := g5_nonpos N hN hD hC ht1 h1 hg
-  have hR : ¬ Region34N N := fun R => region34_false N hN hD.ha2 hD.hb0 hD.hOB ht1 h1 R
   unfold g5 at hq5
   unfold WallsN
-  unfold Region34N at hR
   have hq : N.s ≠ 1 → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) := fun h => by linarith [hq5 h]
   have hg' : N.h2 - 1 ≤ -N.a2 := by linarith
-  have hQ0 : N.h0 < -N.a0 → N.b0 * N.h2 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2 → -N.a0 * (1 - N.h2) = -N.a2 * (1 - N.h0) →
-      N.s ≤ 1 → False := fun x1 x2 x3 x4 =>
-    q0_false N hN hD.hOB hD.ha2 hD.hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ H h1 x1 (by linarith) x3 x4
+  have hs1 : N.h0 < -N.a0 → N.b0 * N.h2 + N.h0 * -N.b2 < -N.a0 * -N.b2 + N.b0 * -N.a2 → -N.a0 * (1 - N.h2) ≤ -N.a2 * (1 - N.h0) →
+      -N.a0 * (N.h2 - 1) ≤ N.h0 * -N.a2 → N.s ≤ 1 → False := fun x1 x2 x3 =>
+    s_le_one_false N hN hD.hOB hD.ha2 hD.hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ H ht1 h1 (TieHK.hk_lt N hN hD (by linarith)) x1 x2 (by linarith)
   clear hq5 hg hN hD hC
   generalize -N.a0 = a, N.b0 = b, N.h0 = h, -N.a2 = c, -N.b2 = e, N.h2 = k, N.s = s, N.t = t at *
   refine ⟨hq, fun h' => ?_, fun hL hM hJ hq' => ?_, fun hJ => ?_⟩
@@ -133,16 +144,7 @@ theorem walls_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Sta
       · linarith
     exact hne (k2.trans k1) k1
   · by_contra hs
-    push Not at hs
-    rcases hq'.lt_or_eq with hq' | hq'
-    swap
-    · exact hQ0 hL hM hq' hs
-    refine hR ⟨hL, hM, hq', hJ, ?_⟩
-    have i1 : 0 < a * e + b * (h * c - a * (k - 1)) := add_pos_of_pos_of_nonneg (mul_pos H.ha H.he) (mul_nonneg H.hb.le (sub_nonneg.2 hJ))
-    have i2 := mul_nonneg (sub_nonneg.2 hs) i1.le
-    have i3 := mul_pos (mul_pos (sub_pos.2 hL) H.ht) (sub_pos.2 hq')
-    unfold D3
-    linarith
+    exact hs1 hL hM hq' hJ (not_lt.1 hs)
   · exact le_of_mul_le_mul_right (hJ.trans (mul_le_mul_of_nonneg_left hg' H.ha.le)) H.hc
 
 end geom

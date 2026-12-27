@@ -4,7 +4,6 @@ public import Minimality.Type29.Final
 public import Minimality.Type29.EdgeStrata
 public import Minimality.Type29.SlabAH
 public import Minimality.Type29.SlabTlt
-public import Minimality.Type29.WallOrd
 
 /-!
 # Type 29: the flat assembly
@@ -31,7 +30,6 @@ private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsF
   have hC := not_cellIII_of_genResid N hD.hOB hR
   have ht := SlabT.t_lt_one N hN hD
   have ha := (Minimality.SlabAH.slab N hN hD).1
-  have hW5 := PRows.not_regionW5N_of hN hD
   have hE36 := Edge36.edge36N_of N hN hD.ha2 hD.hb0 hD.hOB ht
   have hP1 := Planes.p1456N_of hN hD ht ha
   have hP2 := Planes.p356N_of hN hD ht ha
@@ -40,11 +38,10 @@ private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsF
   have hWA := ChamberHA.wallHA_of N hN hD ht ha hP1 hWM
   have hWG := ChamberGA.wallGA_of N hN hD hC ht ha hP1 hE36 hWA
   have hWJ := ChamberJ.wallJ_of N hN hD ht hWM hWA
-  have hOr := WallOrd.wallOrd_of N hN hD ht hC hW5 hWM hWA
   have hQ1 := TieS1.wallQ1_of N hN hD
   have hWC := WallCK.wallCKN_of hN hD ht ha hC hP1
   have hWE01 := WallE01.wallE01_of N hN hD hWA hWC
-  have hWOS := OrdStrict.wallOrdS_of N hN hD hOr hWM hWA
+  have hWOS := WallOrd.wallOrdS_of N hN hD ht hC hWM hWA
   have hH4U := WallH4U.wallH4U_of N hN hD ht hP2 hWA
   have hUU := WallH4U.wallUU_of N hN hD hP2 hWA hH4U
   exact Final.stageG_false hN hD (Minimality.EdgeStrata.h0_le_one N hN hD) ht hWs hWM hWA hWG hWJ hQ1 hWC hWE01 hWOS hH4U hUU
