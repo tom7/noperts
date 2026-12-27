@@ -30,7 +30,6 @@ positive from the class, region and type inequalities by explicit products (`lin
 product hints); middles are explicit combinations (`mid_comb`).
 -/
 
-
 namespace Minimality
 
 open scoped RealInnerProductSpace
