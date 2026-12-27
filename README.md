@@ -76,8 +76,18 @@ Here is [septopert.stl](web/septopert.stl), a model you could 3D print.
 ## Side results
 
 The repository contains side results about noperts that we discovered
-while working on the minimality problem.
+while working on the minimality problem and beyond.
 
+* The Rupert property naturally generalizes to n dimensions. Call an
+  n-dimensional convex solid that does not have the hyper-Rupert
+  property in n dimensions a **Nypert** (not-hyper-Rupert). We prove that
+  Nyperts exist for every dimension greater than 2D. The Septopert
+  witnesses 3D, and we have a six-vertex [4D Nypert](Nopert4D.lean)
+  (proved minimal), and a uniform construction for
+  [5D and up](NopertHighD.lean). As an exercise to remind me that I do
+  not like writing Lean proofs by hand, we also have a formalization of
+  the elementary result that all convex polygons are
+  [2D-Rupert](Rupert2D.lean).
 * A nopert with acute dihedral angles, the [Chipped
   M18](chipped-m18.md). This is the [Septopert M18](septopert-m18.md)
   with three of its vertices chipped off symmetrically. This is the
