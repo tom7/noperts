@@ -15,7 +15,8 @@ solid. It has
 * lemmas, each of them a set of signs that is impossible, with the constraints
   from which this follows. The last lemma is the empty set.
 
-The checker is `proof/Minimality/SignCore/Check.lean`.
+The checker is `proof/Minimality/SignCore/Check.lean`. `FORMAT.md` describes the
+certificates and the files of the search.
 
 * `search.exe` collects a pool of relations and leaves that together exclude all
   signs. It is a SAT solver in which a variable has three values and the
@@ -28,6 +29,8 @@ The checker is `proof/Minimality/SignCore/Check.lean`.
 * `write.exe` works out the steps of each lemma and writes the Lean file.
 * `sign-cores_test.exe` compares the relations and the rules for the names of the
   numbers with random solids of every type.
+
+Build: `../../get-cc-lib.sh`, then `make`.
 
 `make core09` runs the three programs for type 09 and writes
 `proof/Minimality/SignCore/Core09.lean`, and likewise for the other types. The
@@ -57,3 +60,7 @@ keeping the hints with the smallest core. In these files and in the cores, 0 to
 20 are the edges `ab` with `a < b` in lexicographic order, `32 + t` is the
 normal of face `t`, a pair is a cross product, and `-1` stands for no second
 factor.
+
+`hints/29.txt` is for the part of type 29 without the obtuse corner. No proof uses
+it. The search succeeds, but the best core that we found would be nearly twice as
+large as the SAT proof that is there, and would need more memory to check.

@@ -10,6 +10,9 @@ public import Minimality.Type08S.C2K20D
 They are the right prisms over the quadrilaterals `0123`, `0245` and `2356`.  `prism_rupert` is `k20_prism3` with the hypotheses read off
 the facets: a base quadrilateral `d p e q` in the plane with normal `N`, and three legs `a - d`, `b - p`, `c - q`, each orthogonal to the
 two sides `p - d`, `q - d`.
+
+They have to be exceptions: for the prism over a rectangle with the vertices `(0,0,0)`, `(6,0,0)`, `(0,8,0)`, `(6,8,0)`, `(0,0,30)`, `(0,8,30)`, `(6,8,5)` no view that a
+core can use works (computed with exact numbers, not proved here).
 -/
 
 set_option autoImplicit false

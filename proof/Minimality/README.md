@@ -52,8 +52,8 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   `0`, `2`, `6`. For `r > 1` there is a sign core (`H24.Obt.hasInwardMotion_of_ob1`), and
   for `q > 1` its mirror image. It leaves out two cases, which are by hand. In one,
   many edges are orthogonal (`S2.s2_level`). In the other, edge `16` is parallel to
-  the face `235`: there is a view just past the plane of that face, along which the
-  outline splits (`T24.Wall.hasInwardMotion_of_wall`, `Type24Wall.lean`). In the rest
+  the face `235`: there is a view parallel to the face `046`, just past the one in which
+  the edge `12` is level, along which the outline splits (`T24.Wall.hasInwardMotion_of_wall`, `Type24Wall.lean`). In the rest
   of that second case, either a view of the core applies, or the signs contradict each
   other, so that there is no such solid. For `q, r ≤ 1`,
   `T24.type24_rupert_or_hole` leaves the set `T24.Hole24`, which region lemmas
@@ -79,8 +79,10 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   (`NeedleBounds`, `NeedleClose`), and an explicit motion moves every needle
   inward (`NeedleMotion`, `NeedleCones`).
 
-The SAT cores of types 24 and 29 are tied to the geometry by
-the shared bridge `SignSAT/`.  Some modules named after types 08, 16, 21 and 29
+The parts of types 24 and 29 without the obtuse corner have an older kind of
+SAT proof, tied to the geometry by the shared bridge `SignSAT/`.  They keep it
+because for type 29 the best sign core that we found is larger and needs more
+memory, and for type 24 we have not tried one.  Some modules named after types 08, 16, 21 and 29
 hold general lemmas and definitions; the module table lists them.
 
 ## Parts and numbered statements
@@ -341,7 +343,7 @@ of region lemmas (`Type24*`, `Leaf*`, `A*`, `Type29/` and others) are not listed
 | `Type24Cap` | Type 24: oblique coordinates of affine combinations of vertices | — |
 | `Type24Corner` | Type 24: values of the oblique coordinates at corners | `oblX0_two`, `oblX6_six`, `oblX2_zero'` |
 | `Type24DS` | Depth-separated pairs on depth values | — |
-| `Type24Wall` | Type 24 with edge `16` parallel to the face `235`: the view just past the plane of that face, with the outline `12346` split along `16` | `hasInwardMotion_of_wall` |
+| `Type24Wall` | Type 24 with edge `16` parallel to the face `235`: the view parallel to the face `046`, just past the one in which `12` is level, with the outline `12346` split along `16` | `hasInwardMotion_of_wall` |
 | `MuReciprocal` | The altitudes of the three faces at a corner where no two edges have an acute angle | `mu_reciprocal_sum` |
 | `PerpVectors` | Vectors orthogonal to others: expansions and determinants | `span_of_perp`, `det3_mul_det3_of_perp`, `gram_det3` |
 | `TriBridge` | L13, convex position of four points, the vertical and general bridges from facets | `TriGenFar` |

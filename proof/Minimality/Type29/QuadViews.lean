@@ -8,9 +8,7 @@ public import Minimality.GenQuad
 
 A view `v = v1 (x4 - x1) + v2 (x5 - x1) + v3 (x3 - x1)` whose rim is one of the quadrilaterals 1435, 1235, 0143 fails in exactly
 one way: which diagonal pair is high is decided by the facing signs alone (`rows1435`, `rows1235`, `rows0143`; edge-on facets
-allowed, with a tilt).  Two region theorems follow by adding rows:
-* `closed_BI_DG`: views on the lines 015/356 (rim 1235) and 035/234 (rim 1435);
-* `closed_0143`: three views with the rim 0143.
+allowed, with a tilt).
 -/
 
 @[expose] public section

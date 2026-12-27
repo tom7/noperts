@@ -26,8 +26,7 @@ open Minimality.CoverOB1 Minimality.FootView012b Minimality.FootView126
 
 /-! ### 3. `mu126 ≤ ω3` and `h126 x 3 ≥ 1` -/
 
-/-- The hole rows `0, 1, 4, 5` (`Rows9pa.1`, `Rows9pa.2.1`, `Rows9a.1`, `Rows9a.2.1` of
-`Cell1Wire`), in `Gm` / `Yf` form (`h_kl = -Gm x k l`). -/
+/-- The hole rows `0, 1, 4, 5`, in `Gm` / `Yf` form (`h_kl = -Gm x k l`). -/
 def HoleRows (x : Fin 7 → ℝ³) : Prop :=
   0 ≤ -Gm x 0 0 + omega3 x * Gm x 1 1 + (omega3 x - 1) * (-Gm x 0 1) ∧
   0 ≤ (Yf x 4 0 - 1) * Gm x 0 0 + Yf x 4 1 * omega3 x * Gm x 1 1 +

@@ -10,7 +10,7 @@ public import Minimality.Type29.Arc6
 # Rims with one peak
 
 `rim_false`: a silhouette whose lexicographic depths increase along one part and decrease along the other is that of a view with an inward motion.
-`rim29` is the same for the nine facets of type 29, with facings and depths that are decided by two directions, and `rimY` has
+`rimY` is the same for type 29, with facings and depths that are decided by two directions, and with
 the views in the frame `x 4 - x 1`, `x 5 - x 1`, `x 3 - x 1`, where the facings are the polynomials `ffp`.
 -/
 

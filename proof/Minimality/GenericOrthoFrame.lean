@@ -8,8 +8,7 @@ public import Minimality.Type24SAT.Facets24
 /-!
 # GenericOrthoFrame
 
-Type-independent versions of the Type 24 TIE Fighter axis machinery (Type24TieFighterAxis,
-Type24KenobiEdgeView, Type24EdgeInst).  Everything is stated for any `S0xFac m S x`
+Views along the axes of an orthogonal frame, for solids of any type.  Everything is stated for any `S0xFac m S x`
 (any vertex count, any facet family) and any pairwise orthogonal frame `f : Fin 3 → ℝ³`
 (for example three tied edges at a corner, but also any other orthogonal triple).
 

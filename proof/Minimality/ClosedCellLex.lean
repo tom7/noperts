@@ -11,7 +11,7 @@ public import Minimality.GenericLeaves
 `H21.hasInwardMotion_of_closedCell_q4` (RimCellClosed.lean) finds a view in the OPEN cell where the 4-rim is robustly
 unimodal and concludes `IsRupert` through `hasInwardMotion_of_closedCell`.  That view is itself a lex cell (`d1 = d2 = 0`),
 so the same hypotheses give `Gen.LexAny F`.  Consequence: every leaf built on `hasInwardMotion_of_closedCell_q4` (the Q45
-corner cells `q45_B1_cell` .. `q45_C2_cell`, BandTwo, Cell0234, OrthoView2, ...) is excluded by `¬ LexAny`, i.e. by
+corner cells `q45_B1_cell` .. `q45_C2_cell`, for example) is excluded by `¬ LexAny`, i.e. by
 `HoleLeaf`.
 
 `exists_mixed_cellAt` is the mixed-view step of `hasInwardMotion_of_closedCell_q4`.

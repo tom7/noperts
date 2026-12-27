@@ -17,6 +17,8 @@ of this code needs to be trusted: Lean checks whatever it writes.
   (`seven-faces/rebuild.sh`).
 - [`box-certificate/`](box-certificate/): certificates that systems of polynomial
   inequalities have no solution in a box, for type 29 of the minimality proof.
+- [`sign-cores/`](sign-cores/): the sign cores of the minimality proof, certificates that
+  every solid of a type has a view with an inward motion.
 - [`numerical-checks/`](numerical-checks/): checks of facts about the solids
   that the proofs don't need (`make test`). They need no files from the
   searches.

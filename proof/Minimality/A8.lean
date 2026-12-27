@@ -31,10 +31,10 @@ public import Minimality.ViewP
 set_option autoImplicit false
 
 /-!
-# A8: the G11b branch is empty on `CoreRestDomain`
+# Type 24 on `OB1`, `r ≤ 1`: the depths at the view `capView x 1 ω3 0`
 
 * `crown_le`: for `r = oblX6 x 3 ≤ 1`, the 4-rim `0-2-6-4` depths at `u = capView x 1 ω3 0` are a crown
-  (copy of `Cell1Wire.e9p_fail` for `r < 1`; the new endpoint `r = 1` is the lex view `x3 - x6, x3 - x2, x2 - x0`
+  (for `r = 1` by the lex view `x3 - x6, x3 - x2, x2 - x0`
   on `VVFree.cV`).
 * `not_crown26`: the crown `z2, z4 ≤ z6` is impossible (OB1, CbarIn; no `r` hypothesis).
 * `n7V_nonpos`: `CoreRestDomain`, `r ≤ 1` ⟹ `⟪N7, V012⟫ ≤ 0`.
@@ -51,12 +51,12 @@ open Minimality.H24K.SAT (OB1)
 
 variable {x : Fin 7 → ℝ³}
 
-/-- `f2` at `capView x 1 o 0` (copy of `Cell1Wire.f2_capv`). -/
+/-- `f2` at `capView x 1 o 0`. -/
 private theorem f2_capv (F : S0xFac 9 s0x_S24 x) (o : ℝ) :
     ⟪F.N 2, capView x 1 o 0⟫ = -(1 + o) * F.f 2 (x 1) := by
   rw [T24.Belt.inner_cap, F.zero 2 0 (by decide), F.zero 2 2 (by decide)]; ring
 
-/-- `r < 1` half: copy of `Cell1Wire.e9p_fail` (Cell1Wire is not a module). -/
+/-- `crown_le` for `r < 1`. -/
 private theorem crown_lt (F : S0xFac 9 s0x_S24 x) (hL : ¬ Gen.LexAny F) (h3 : 0 < omega3 x)
     (h34 : 1 < omega3 x * omega4 x) (hr : oblX6 x 3 < 1) :
     (⟪x 2, capView x 1 (omega3 x) 0⟫ ≤ ⟪x 0, capView x 1 (omega3 x) 0⟫ ∧

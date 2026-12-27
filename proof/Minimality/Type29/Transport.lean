@@ -325,7 +325,7 @@ private theorem rim12364 (N : NF29 x) {q : ℝ³} (f0 : 0 < ⟪(s0x_fac29 N.face
       simp at m1 m2 m3 m4
       rcases hz with ⟨z, z'⟩ | ⟨z, z'⟩ <;> linarith only [m1, z, m2, m3, z', m4, z46]
 
-/-- `Transport.rim02365` with the facing of facet 2 allowed to vanish at `q` if it is
+/-- The rim 02365, with the facing of facet 2 allowed to vanish at `q` if it is
     positive at `x 3 - x 1`. -/
 private theorem rim02365L (N : NF29 x) {q : ℝ³} (f0 : ⟪(s0x_fac29 N.facets).N 0, q⟫ < 0) (f1 : ⟪(s0x_fac29 N.facets).N 1, q⟫ = 0)
     (f2 : 0 < ⟪(s0x_fac29 N.facets).N 2, q⟫ ∨ (⟪(s0x_fac29 N.facets).N 2, q⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N 2, x 3 - x 1⟫)) (f3 : 0 < ⟪(s0x_fac29 N.facets).N 3, q⟫) (f4 : ⟪(s0x_fac29 N.facets).N 4, q⟫ < 0)

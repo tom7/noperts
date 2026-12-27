@@ -224,7 +224,7 @@ theorem cone_O {N M L lam tau mu sig l r q h k w η z : ℝ} (hl : l ≤ 1 / 10)
     subst hV
     linarith only [e3, key]
 
-/-- The corner at `X`; as `cone_X`, but only the combination `η + lam k` has to be positive. -/
+/-- The corner at `X`. Only the combination `η + lam k` has to be positive. -/
 theorem cone_X' {N M L lam tau mu sig l r q k η y ν : ℝ} (hl : 0 < l) (hr : 0 < r) (hN : 0 < N) (hM : 0 ≤ M)
     (hlam : 0 ≤ lam) (ht : 0 < tau) (hmu : 0 ≤ mu) (hν : ν ≤ 0) (hqk : 0 ≤ q + 2 * k) (hη : 0 < η + lam * k)
     (hy : ν < y) (hyr : (y - ν) * tau ≤ r * sig) (hsig : 0 ≤ sig) (hmul : sig ≤ mu * lam)

@@ -30,7 +30,7 @@ variable {x : Fin 7 → ℝ³}
 /-- A box predicate (a property of the point `(x, F)`). -/
 abbrev BoxP : Type := ∀ x : Fin 7 → ℝ³, S0xFac 9 s0x_S24 x → Prop
 
-/-! ## Cell 1 (`q, r ≤ 1`) -/
+/-! ## The box `q, r ≤ 1` -/
 
 theorem yq (F : S0xFac 9 s0x_S24 x) : Yf x 3 1 = oblX2 x 3 := (TailK1aClose.yf_obl F 3).2.1
 theorem yr (F : S0xFac 9 s0x_S24 x) : Yf x 3 2 = oblX6 x 3 := (TailK1aClose.yf_obl F 3).2.2
@@ -48,7 +48,7 @@ theorem sig6_V236_le (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hR : LC126Red.HoleRo
   exact ⟨U36g.n0_V236 F c2, U36f.n1_V236 F c1, U36f.n5_V236 F, U36f.n3_V236 F c0 c3, U36f.n6_V236 F c0,
     U36g.n8_V236 F c3⟩
 
-/-! ### `HoleRows` on all of `C ∧ q, r ≤ 1` (no `Cell1Wire`): rows 0, 1 are `z0 ≤ z2`, `z0 ≤ z4` at `b'`
+/-! ### `HoleRows` on all of `C ∧ q, r ≤ 1`: rows 0, 1 are `z0 ≤ z2`, `z0 ≤ z4` at `b'`
 (`A8.z0_le_of_r_le`), rows 4, 5 the same at the mirror. -/
 
 /-- Rows 0 and 1 of `HoleRows` from `OB1`, `CbarIn`, `¬ LexAny` and `r ≤ 1` (via `A8.crown_le`, `A8.not_crown26`). -/
@@ -92,8 +92,7 @@ theorem holeRows01 (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x) (hL : �
     ring
   exact ⟨by linarith, by linarith⟩
 
-/-- **`HoleRows` from `OB1`, `CbarIn`, `¬ LexAny`, `q, r ≤ 1`** (all four rows, boundaries included; no
-`Cell1Wire`). -/
+/-- **`HoleRows` from `OB1`, `CbarIn`, `¬ LexAny`, `q, r ≤ 1`** (all four rows, boundaries included). -/
 theorem holeRows_of (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hC : CbarIn x) (hL : ¬ Gen.LexAny F)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) : LC126Red.HoleRows x := by
   obtain ⟨-, -, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
@@ -128,7 +127,7 @@ def Res236W (B : BoxP) : Prop :=
     ¬ ⟪x 2, A20.a20View F⟫ < ⟪x 0, A20.a20View F⟫ →
     ¬ ⟪x 6, A20Mirror.a20ViewMirror F⟫ < ⟪x 0, A20Mirror.a20ViewMirror F⟫ → False
 
-/-- **Cell 1 for a box `B`**: `C ∧ B ∧ q, r ≤ 1` is empty given the two leaves. -/
+/-- **The box `q, r ≤ 1` with the property `B`**: `C ∧ B ∧ q, r ≤ 1` is empty given the two leaves. -/
 private theorem cell1_of (B : BoxP) (hT : OffRes236W B) (hRes : Res236W B) {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hB : B x F) (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) : False := by
   have hHR := holeRows_of_qr hCR hq hr

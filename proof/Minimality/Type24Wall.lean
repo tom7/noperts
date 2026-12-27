@@ -11,20 +11,25 @@ public import Minimality.SplitLeaf
 This is about the solids of type 24 with an obtuse corner at vertex `1` and vertex `3` further from the face `012` than vertex `6` (`r > 1`), for which
 
 * the edge `16` is parallel to the face `235` (they are on the wall), and
-* vertex `4` is on the far side of the plane through the edge `12` along `N 4 × 12`, where `N 4` is the normal of the face `046`.
+* vertex `4` is higher than vertex `2` in the direction `N 4 × 12`, where `N 4` is the normal of the face `046`.  This is the direction parallel to that
+  face in which the edge `12` is level.
 
 The sign core `Minimality.H24.SAT.core` shows that the other solids with `r > 1` have an inward motion, apart from one family
 with many right angles (`S2.s2_level`).  That includes the rest of the wall: there either a view of the core applies, or the signs contradict each other, so that
-there is no such solid.  Here the reason for the motion is one view.
+there is no such solid.  So `hasInwardMotion_of_wall` isn't a theorem about all solids with these two properties: it assumes 13 more signs, those that
+the last case of the core leaves.  Here the reason for the motion is one view.
 
 In the frame `A = 01`, `B = 21`, `C = 61` with origin `x 1`, the directions parallel to the face `046` that aren't along `N 4 × N 5` are
-`Z z = -A + z B + (1 + l z) C`.  The plane through `12` along `N 4 × 12` is where `⟪B, Z z⟫ = 0`, for a number `z = zB > 0`.  We look along `Z z` with `z` a little
+`Z z = -A + z B + (1 + l z) C`.  The one along `N 4 × 12` has `⟪B, Z z⟫ = 0`, for a number `z = zB > 0`.  We look along `Z z` with `z` a little
 larger than `zB`, but smaller than the `L` at which the direction is parallel to the face `235`.  From there
 
 * the faces `126`, `236`, `346` are on the front and the others on the back, so the outline is `1 2 3 4 6` (`hasInwardMotion_of_view`; the face `046`
   itself is seen edge-on, and a small turn puts it on the back);
 * `1` is on one side of `2` in the direction of the view, and `3`, `4`, `6` are on the other.  `2` is where the outline changes from rising to falling across
   the edge `61`.
+
+Why `3` and `6` are above `2`: let `w = (q + r - 1) / p`, where `x 3 - x 1 = p A + q B + r C`.  The plane `236` meets the planes `016` and `012` in lines along
+`P = A + w C` and `P' = A + w B`.  In the direction of the view `P` rises and `P'` falls, and `w (x 3 - x 2) = r P - (1 - q) P'`, `w (x 6 - x 2) = P - P'`.
 
 So the outline splits along `61`, around the vertex `2`, and this gives the motion (`Split.split_tope_rupert`).  `hasInwardMotion_of_wall` derives the signs that
 the view needs from the signs of the solid.
@@ -177,7 +182,8 @@ theorem frame_pos {x N : ℕ → ℝ³} (hS : Solid faces x N) : 0 < det3 (x 0 -
   exact (pos_iff_pos_of_mul_pos h2).1 (real_inner_self_pos.2 (hS.normal_ne (by decide)))
 
 set_option maxHeartbeats 4000000 in
-/-- **The solids of the wall** with the vertex `4` beyond the plane through `12` along `N 4 × 12` (`hcB`) have an inward motion. -/
+/-- **The solids of the wall** (`hw`) with the vertex `4` higher than `2` in the direction `N 4 × 12` (`hcB`) have an inward motion.  The obtuse corner is `o1`, `o2`
+and a part of `hik`, and `hr` is `r > 1`.  The other hypotheses are the signs that the last case of the core leaves. -/
 theorem hasInwardMotion_of_wall {y : Fin 7 → ℝ³} {x N : ℕ → ℝ³} (hx : x = extend y) (hS : Solid faces x N)
     (o1 : 0 ≤ ⟪x 0 - x 1, x 1 - x 2⟫) (o2 : 0 ≤ ⟪x 0 - x 1, x 1 - x 6⟫) (hik : ⟪x 0 - x 6, x 1 - x 2⟫ < 0)
     (hr : ⟪x 3 - x 6, N 0⟫ < 0) (hq : ⟪x 2 - x 3, N 1⟫ < 0) (hw : ⟪x 1 - x 6, N 6⟫ = 0)
