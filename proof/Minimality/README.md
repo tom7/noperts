@@ -79,7 +79,7 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   (`NeedleBounds`, `NeedleClose`), and an explicit motion moves every needle
   inward (`NeedleMotion`, `NeedleCones`).
 
-The SAT cores of types 16, 21, 24 and 29 are tied to the geometry by
+The SAT cores of types 24 and 29 are tied to the geometry by
 the shared bridge `SignSAT/`.  Some modules named after types 08, 16, 21 and 29
 hold general lemmas and definitions; the module table lists them.
 
@@ -370,7 +370,7 @@ checks an LRAT proof that the clauses have no satisfying assignment.
 | `Type16SAT/TCore` | the sign-matrix SAT route: the variables and gates for the tie rules |
 | `Type21SAT/*` | lemmas about views and parallel edges for the sign cores and the sign-matrix SAT route |
 | `Type24SAT/*` | type 24: data; `Type24SAT/K24`: one core for everything off the obtuse corner (`ChkALL*`, `LinkALL`), the strata its class clauses exclude (`Par*`, `StrS2`, `Cube5`), and `OffOB1` (`T24.hasInwardMotion_offOB1`); `K24/OnOB1`: the obtuse corner with vertex `3` further from the face `012` than `6`, from the sign core and `Type24Wall` |
-| `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 16, 21, 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`); each type gives its data in `Shape` and `RuleData` |
+| `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`); each type gives its data in `Shape` and `RuleData` |
 | `Type29SAT/*`, `Type29/SAT`, `Type29/KSAT` | type 29: data, and the single core (`Type29/KSAT/*ONEN*`, assembled in `KSAT/OneFinal`) |
 
 Types 02, 08, 09, 16, 18, 20 and 21, and a part of type 24, have a *sign core* (`SignCore/`), which needs neither Boolean variables nor

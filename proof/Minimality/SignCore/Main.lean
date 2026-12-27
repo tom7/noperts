@@ -191,7 +191,7 @@ theorem step_sound {e : Step} (h : e.ok F = true) :
     have key := det3_mul_det3 (extend G.N e.t) (extend G.N e.s) (extend y e.a - extend y e.b) (extend y e.a - extend y e.b) (extend y e.a - extend y e.c) (extend G.N e.t)
     rw [h0, p1, p2, p3] at key
     have := mul_pos (mul_pos nt q2) (real_inner_self_pos.2 hne)
-    nlinarith [key]
+    linarith only [key, this]
   · have k1 := sign_of_mul_eq nt (det3_of_orth p1 p2 (extend y e.a - extend y e.d))
     have k2 := sign_of_mul_eq ns (det3_of_orth p3 p4 (extend y e.a - extend y e.c))
     rw [sign_pos q1, mul_one] at k1
