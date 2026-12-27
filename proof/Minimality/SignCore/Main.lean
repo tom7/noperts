@@ -336,6 +336,15 @@ theorem hasInwardMotion_of_core {F : List Face} {fs : List (Finset (Fin 7))} {es
 
 /-! ### For the proofs of the exceptions -/
 
+/-- A renaming of the vertices that maps faces to faces gives a solid of the same type. -/
+theorem _root_.Minimality.RealizesFaces.comp {x : Fin 7 → ℝ³} {fs : List (Finset (Fin 7))} (hR : RealizesFaces x fs) (σ : Equiv.Perm (Fin 7))
+    (h : ∀ f ∈ fs, f.map σ.toEmbedding ∈ fs) : RealizesFaces (x ∘ σ) fs := by
+  intro f hf
+  obtain ⟨φ, hφ⟩ := hR _ (h f hf)
+  refine ⟨φ, fun i => ?_⟩
+  have := hφ (σ i)
+  rwa [Finset.mem_map_equiv, Equiv.symm_apply_apply] at this
+
 section
 variable {F : List Face} {y : Fin 7 → ℝ³} {N : ℕ → ℝ³}
 

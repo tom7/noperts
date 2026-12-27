@@ -12,7 +12,7 @@ public import Minimality.B17Bridge
 public import Minimality.ExcW
 public import Minimality.ResS37
 public import Minimality.WallEdges
-public import Minimality.Type21SAT.Main
+public import Minimality.SignCore.Type21
 public import Minimality.Type29.KSAT.OneFinal
 public import Minimality.SignCore.Type08
 public import Minimality.Type16UW
@@ -329,7 +329,7 @@ Where the hard types are closed (each proof is complete):
 * Type 16: a sign core (`Minimality.H16.SAT.hasInwardMotion_type16`), and by the Slide Lemma the positions that
   it leaves out.
 * Types 02, 09, 18 and 20: a sign core (`SignCore/`), with no position left out.
-* Type 21: the sign-matrix SAT route, with no position left out.
+* Type 21: a sign core (`Minimality.H21.SAT.type21_hasInwardMotion`), up to the reflection of the type.
 * Type 24: `not_type24_closed`; closed off the obtuse corner `OB1` by one sign-matrix SAT core
   (`Minimality.T24.hasInwardMotion_offOB1`), and on `OB1` by the chain of `type24_coreRest`, ending in
   `Minimality.LeafB.Final.leafBRestP1T_proof'`.
@@ -691,9 +691,7 @@ theorem type29_of_not_hasInwardMotion (V : Finset ℝ³) (hcard : V.card ≤ 7)
   · -- type 20: closed by a sign core (`Minimality.H20.SAT.hasInwardMotion_type20`, SignCore/Core20):
     -- one core for every solid with these faces, with no general-position hypothesis.
     exact hN.2 (Minimality.H20.SAT.hasInwardMotion_type20 hR)
-  · -- type 21: closed by the sign-matrix SAT route (`Minimality.H21.SAT.type21_hasInwardMotion`, Type21SAT/):
-    -- every shape realizing the faces of type 21 has an inward motion, with no general-position hypothesis. The sign
-    -- cover is a kernel-checked LRAT proof (SAT/Checker, `check_sound`).
+  · -- type 21: a sign core (SignCore/Type21), for every solid with these faces
     exact hN.2 (Minimality.H21.SAT.type21_hasInwardMotion x hR)
   · -- type 22: `not_type22_of_isFirstOrderNopert_sv`; its general position (2 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there). Both views have the triangle `246`, so
