@@ -65,8 +65,8 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   The proof by hand supposes that there is no inward motion.  Then no view has a
   rim that the lexicographic criterion accepts, so each view gives an inequality
   between the eight coordinates of `NF29`.  Views in the plane of a facet or
-  along an edge, slightly tilted, give the first bounds (`t < 1`, `h0 ≤ 1`,
-  `a2 + h2 ≤ 1`: `SlabTlt`, `EdgeStrata`, `SlabAH`) and then, one after another,
+  along an edge, slightly tilted, give the first bounds (`h0 ≤ 1`, `t < 1`,
+  `a2 + h2 ≤ 1`: `EdgeStrata`, `SlabTlt`, `SlabAH`) and then, one after another,
   the *walls*, the hypotheses of `Final.stageG_false`.  For the wall `J < 0` the
   views can end at one where four corners have equal depth; there an explicit
   motion helps (`EndgameTie`, `TieMotion`).  On the *main side*, where all walls

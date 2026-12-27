@@ -103,8 +103,8 @@ theorem closedA (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Stag
   have r := row_gen N hN hD.ha2 hD.hb0 L 2 (v := ![p * s + q * (s - 1), (p + q) * t, -p]) (d := ![|1 - s| + 1, -t, 0]) (by
     have m0 := abs_nonneg (1 - s)
     have m1 := le_abs_self (1 - s)
-    facing_lex [rimSgn] [mul_nonneg m0 H.hh.le, H.hh, mul_nonneg m0 (sub_nonneg.2 hg.le), mul_pos H.ht H.ha, mul_pos (add_pos hp hq) H.x2F7,
-      mul_nonneg H.ht.le (sub_nonneg.2 m1), H.ht, mul_pos hq hS])
+    facing_lex only [rimSgn] [f0, f1, f2, f3, f4, hp, mul_nonneg m0 H.hh.le, H.hh, mul_nonneg m0 (sub_nonneg.2 hg.le), mul_pos H.ht H.ha, mul_pos (add_pos hp hq) H.x2F7,
+      mul_nonneg H.ht.le (sub_nonneg.2 m1), m0, H.ht, mul_pos hq hS, hg])
   have r4 := r 0
   have r5 := r 1
   simp only [rimPair, Matrix.cons_val, Fin.isValue] at r4 r5
@@ -126,8 +126,8 @@ theorem closedA (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Stag
   have hr := row_lex N hN hD.ha2 hD.hb0 L 2 (v := ![p * s + q * (s - 1), (p + q) * t, -p]) (d := ![|1 - s|, -t, 0]) (d' := ![1, 0, 0]) (by
     have m0 := abs_nonneg (1 - s)
     have m1 := le_abs_self (1 - s)
-    facing_lex [rimSgn] [mul_nonneg m0 H.hh.le, H.hh, mul_nonneg m0 (sub_nonneg.2 hg.le), mul_pos H.ht H.ha, mul_pos (add_pos hp hq) H.x2F7,
-      mul_nonneg H.ht.le (sub_nonneg.2 m1), H.ht, mul_pos hq hS]) 1 (by
+    facing_lex only [rimSgn] [f0, f1, f2, f3, f4, hp, mul_nonneg m0 H.hh.le, H.hh, mul_nonneg m0 (sub_nonneg.2 hg.le), mul_pos H.ht H.ha, mul_pos (add_pos hp hq) H.x2F7,
+      mul_nonneg H.ht.le (sub_nonneg.2 m1), m0, H.ht, mul_pos hq hS, hg]) 1 (by
     simp only [rimPair, Matrix.cons_val, Fin.isValue]
     exact nonpos_of_mul_nonpos_right (a := s + t - 1) (by rw [e5, z4]; linarith) hS)
   simp only [rimPair, Matrix.cons_val, Fin.isValue] at hr
@@ -157,7 +157,7 @@ theorem closedB (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Stag
   obtain ⟨h5, hV, h0⟩ := heights N hD.hOB hp hq hY
   simp only [fV, ffp, Matrix.cons_val, Fin.isValue] at f0 f1 f2 f3 f4
   have r := row_gen N hN hD.ha2 hD.hb0 L 0 (v := ![p * s + q * (s - 1), (p + q) * t, -p]) (d := ![a + 1, -b, -h]) (by
-    facing_lex [rimSgn] [mul_pos H.hk H.hb, mul_pos H.hh H.he, H.x4F2, mul_pos (add_pos hp hq) H.x2F7, H.x0F7, mul_pos hq hS])
+    facing_lex only [rimSgn] [f0, f1, f2, f3, f4, hp, mul_pos H.hk H.hb, mul_pos H.hh H.he, H.x4F2, mul_pos (add_pos hp hq) H.x2F7, H.x0F7, mul_pos hq hS])
   have r10 := r 0
   have r14 := r 1
   have r30 := r 2

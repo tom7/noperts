@@ -171,16 +171,14 @@ theorem plane356_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hO
   have F2 : 0 < (b * (1 - k) + e * (1 - h)) * (s * ((1 + c - k) + e)) + (a * (1 - k) - c * (1 - h)) * (e * (s + t - 1)) +
       (a * e + b * c) * (e * s + (1 + c - k) * (1 - t)) := by linarith
   have F3 : 0 < (1 - b - h) * (s * ((1 + c - k) + e)) - a * (e * (s + t - 1)) + a * (e * s + (1 + c - k) * (1 - t)) := by linarith
-  -- row 1, 5 on the line 234/356
-  have r15 : 0 ≤ ⟪x 1 - x 5, Y N (s * ((1 + c - k) + e)) (e * (s + t - 1)) (-(e * s + (1 + c - k) * (1 - t)))⟫ := by
-    refine row_gen N hN ha2 hb0 L 2 (v := ![s * ((1 + c - k) + e), e * (s + t - 1), -(e * s + (1 + c - k) * (1 - t))]) (d := ![0, 2, -1]) ?_ 1
-    facing_lex [rimSgn] []
-  have r14 : 0 ≤ ⟪x 1 - x 4, Y N (s * ((1 + c - k) + e)) (e * (s + t - 1)) (-(e * s + (1 + c - k) * (1 - t)))⟫ := by
-    refine row_gen N hN ha2 hb0 L 2 (v := ![s * ((1 + c - k) + e), e * (s + t - 1), -(e * s + (1 + c - k) * (1 - t))]) (d := ![0, 2, -1]) ?_ 0
-    facing_lex [rimSgn] []
+  -- the rows on the line 234/356
+  have r := row_gen N hN ha2 hb0 L 2 (v := ![s * ((1 + c - k) + e), e * (s + t - 1), -(e * s + (1 + c - k) * (1 - t))]) (d := ![0, 2, -1]) (by
+    facing_lex only [rimSgn] [F0, F2, F3, E1, q4, q7, hP, ht0, hs1, ht, hk0, he, hg0])
+  have r14 : 0 ≤ ⟪x 1 - x 4, Y N (s * ((1 + c - k) + e)) (e * (s + t - 1)) (-(e * s + (1 + c - k) * (1 - t)))⟫ := r 0
+  have r15 : 0 ≤ ⟪x 1 - x 5, Y N (s * ((1 + c - k) + e)) (e * (s + t - 1)) (-(e * s + (1 + c - k) * (1 - t)))⟫ := r 1
   -- the row 1, 4 towards the edge 36, if the first one is `≤ 0`
   have r14' := row_lex N hN ha2 hb0 L 2 (v := ![s * ((1 + c - k) + e), e * (s + t - 1), -(e * s + (1 + c - k) * (1 - t))]) (d := ![s, t, -1])
-    (d' := ![0, 2, -1]) (by facing_lex [rimSgn] []) 0
+    (d' := ![0, 2, -1]) (by facing_lex only [rimSgn] [F0, F2, F3, E1, q4, q7, hP, ht0, hsg, hs1, ht, hY2, hk0, he, hg0]) 0
   have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
   have h36 : x 3 - x 6 = (x 3 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel
   have h56 : x 5 - x 6 = (x 5 - x 1) - (s • (x 4 - x 1) + t • (x 5 - x 1)) := by rw [← h6]; abel

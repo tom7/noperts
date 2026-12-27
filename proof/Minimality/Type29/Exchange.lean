@@ -39,16 +39,16 @@ private theorem clause_of_Cl {p q r s b d1 d2 : ℝ³}
   rcases h with h | h | h | h <;> linarith
 
 /-- Proves the signs of the facings of views and tilts: `defs` are the definitions to unfold (the table of the signs), and every sign follows by linear
-arithmetic from the hypotheses and the given facts. -/
-macro "facing_lex" "[" defs:ident,* "]" "[" ts:term,* "]" : tactic => `(tactic| (
+arithmetic from the hypotheses and the given facts, or with `only` from the given facts. -/
+macro "facing_lex" o:"only"? "[" defs:ident,* "]" "[" ts:term,* "]" : tactic => `(tactic| (
   intro i
   fin_cases i <;> simp only [$[$defs:ident],*, ffp, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk, Fin.reduceEq, Finset.mem_insert,
     Finset.mem_singleton, or_self, or_true, true_or, reduceIte] <;>
   first
-  | exact Or.inl (by linarith [$ts,*])
-  | exact Or.inr ⟨by linarith [$ts,*], by linarith [$ts,*]⟩
-  | exact Or.inr ⟨by linarith [$ts,*], Or.inl (by linarith [$ts,*])⟩
-  | exact Or.inr ⟨by linarith [$ts,*], Or.inr ⟨by linarith [$ts,*], by linarith [$ts,*]⟩⟩))
+  | exact Or.inl (by linarith $[only%$o]? [$ts,*])
+  | exact Or.inr ⟨by linarith $[only%$o]? [$ts,*], by linarith $[only%$o]? [$ts,*]⟩
+  | exact Or.inr ⟨by linarith $[only%$o]? [$ts,*], Or.inl (by linarith $[only%$o]? [$ts,*])⟩
+  | exact Or.inr ⟨by linarith $[only%$o]? [$ts,*], Or.inr ⟨by linarith $[only%$o]? [$ts,*], by linarith $[only%$o]? [$ts,*]⟩⟩))
 
 /-- **A 5-rim at a view `v`, tilted by `d`, fails one of its clauses.** -/
 theorem rim5 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {r : ZMod 5 → Fin 7}

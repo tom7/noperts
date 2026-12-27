@@ -110,13 +110,13 @@ theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
     rcases lt_or_ge (h * (s + t - 1)) (t * a - (s - 1) * (1 - b - h)) with g1 | g1
     · have q1 := mul_pos ha (sub_pos.2 g1)
       refine row_gen N hN ha2 hb0 L 0 (v := v37 a b h s t) (d := ![0, 0, 1]) ?_ 1
-      facing_lex [rimSgn, v37] []
+      facing_lex only [rimSgn, v37] [q1, q4, q4', q6, q8, ha, hh, hbt, hsg, g0, g2, mul_pos ha hbt, hal, hM, ht]
     · have q1 := mul_nonneg ha.le (sub_nonneg.2 g1)
       have q1' := mul_pos hh ha
       have q3 := mul_pos ha hbt
       have q7 := mul_pos hs hbt
       refine row_gen N hN ha2 hb0 L 2 (v := v37 a b h s t) (d := ![a, (1 - b - h) - (t * a - (s - 1) * (1 - b - h)), 0]) ?_ 0
-      facing_lex [rimSgn, v37] []
+      facing_lex only [rimSgn, v37] [q1, q1', q3, q4, q4', q6, q7, q8, hbt, hsg, g0, g2, ha, hh, hal, hM]
   -- the frame
   have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
   have h2 : x 2 - x 1 = (-c) • (x 4 - x 1) + (-e) • (x 5 - x 1) + k • (x 3 - x 1) := by simpa [rimCpt] using coord N L 2
@@ -185,7 +185,7 @@ theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
         have q6 := mul_nonneg hn'.le (by linarith : 0 ≤ 1 + c - k)
         have q6' := mul_pos ha he
         refine row_gen N hN ha2 hb0 L 1 (v := ![a, 1 - b - h, 0]) (d := ![0, 0, -1]) ?_ 0
-        facing_lex [rimSgn] []
+        facing_lex only [rimSgn] [q0, q0', q1, q2, q4, q6, q6', hn', hal, hbt, ha, hM, hh]
       have hYA : (s + t - 1) • Y N a (1 - b - h) 0 = ((1 - t) * a - s * b - s * h + s) • (x 4 - x 6) + (t * a - (s - 1) * (1 - b - h)) • (x 5 - x 6) := by
         have hY := frame_Y N L a (1 - b - h) 0
         have f8 : ffp a b h c e k s t a (1 - b - h) 0 8 = -((1 - t) * a - s * b - s * h + s) := by simp [ffp]; ring
@@ -203,7 +203,7 @@ theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
     · have hp0 := hp (by linarith)
       have r21 : 0 ≤ ⟪x 2 - x 1, Y N 1 0 0⟫ := by
         refine row_gen N hN ha2 hb0 L 1 (v := ![1, 0, 0]) (d := ![0, 0, -1]) ?_ 0
-        facing_lex [rimSgn] []
+        facing_lex only [rimSgn] [hH, hh, hp0, hn, he, ht, ht0, hM, ha]
       have p := mul_nonneg hsg.le r21
       rw [← real_inner_smul_right, show Y N 1 0 0 = x 1 - x 4 by unfold Y; module, v14, inner_add_right, real_inner_smul_right, real_inner_smul_right,
         real_inner_comm (x 4 - x 6) (x 2 - x 1), real_inner_comm (x 5 - x 6) (x 2 - x 1)] at p
@@ -212,7 +212,7 @@ theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
       linarith [mul_nonneg ht.le (neg_nonneg.2 hcon), mul_pos ht0 (neg_pos.2 s46)]
   -- the rim 01465
   have hm := modesE2 N hN L (v := ![-c, -e, k]) (d := ![0, 0, -1]) (by
-    facing_lex [upE] [])
+    facing_lex only [upE] [hZ, hM, H.x24, H.x4F2, H.x5F2, H.x2F3, hF3, hbe, hga, ha, he, hk0, hs, ht])
   have hYv : Y N (-c) (-e) k = -(x 2 - x 1) := by rw [h2]; unfold Y; module
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, hYv, inner_neg_right] at hm
   have i0 := congrArg (fun z => ⟪z, x 2 - x 1⟫) (show x 0 - x 1 = (-a) • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1) by simpa [rimCpt] using coord N L 0)
