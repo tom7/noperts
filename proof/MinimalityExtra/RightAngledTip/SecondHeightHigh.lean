@@ -39,7 +39,7 @@ theorem Hyp.high_num (N : Hyp d x y p e z r s h w t) (P01 : w * d * (h + (r - (1
   exact {
     d0 := N.d_pos
     dp := N.dp
-    p1 := N.pr.trans N.r_lt
+    p1 := N.pr.trans_le N.r_lt
     dr := N.dp.trans N.pr
     r1 := N.r_lt
     dy := by linarith [N.db]

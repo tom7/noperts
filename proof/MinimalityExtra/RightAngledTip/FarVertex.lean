@@ -536,7 +536,8 @@ structure Shape (d x y p e z r s h b₀₁ b₀₂ b₁₀ b₁₂ H₀ H₁ H�
   y1 : y < 1
   p1 : p < 1
   z1 : z < 1
-  r1 : r < 1
+  /-- The case `r = 1` is allowed. -/
+  r1 : r ≤ 1
   s1 : s < 1
   h1 : h < 1
   dx : 1 ≤ d + x
@@ -584,7 +585,7 @@ theorem dr : d < r := by
   have r0 : 0 < r := by linarith [S.Z0, S.s1]
   have a1 : h < (x + y - 1) * s := by
     refine lt_of_mul_lt_mul_left (a := d) ?_ S.d0.le
-    have : r + s - 1 ≤ r * s := by nlinarith [mul_pos (sub_pos.2 S.r1) (sub_pos.2 S.s1)]
+    have : r + s - 1 ≤ r * s := by nlinarith [mul_nonneg (sub_nonneg.2 S.r1) (sub_pos.2 S.s1).le]
     linarith [S.two₀₂, mul_le_mul_of_nonneg_left this X0.le, mul_le_mul_of_nonneg_right c (mul_pos X0 S.s0).le]
   have a2 : h < y * s := a1.trans (mul_lt_mul_of_pos_right X1 S.s0)
   have b := S.b_pos
@@ -635,12 +636,15 @@ private theorem J0 : 0 ≤ s + h - 1 := by linarith [S.hs]
 
 /-- If the last coordinate of the second vertex is not larger than that of the third one, then `e < s`. -/
 private theorem es (c : z ≤ h) : e < s := by
-  have : (p + z - 1) * (r + s - 1) < z * s := mul_lt_mul'' (by linarith [S.p1]) (by linarith [S.r1]) S.Y0.le S.Z0.le
+  have : (p + z - 1) * (r + s - 1) < z * s := mul_lt_mul (by linarith [S.p1]) (by linarith [S.r1]) S.Z0 S.z0.le
   refine lt_of_mul_lt_mul_right (a := h) ?_ S.h0.le
   linarith [S.two₁₂, mul_le_mul_of_nonneg_right c S.s0.le]
 
 /-- The first coordinate of the third vertex is larger than that of the second one. Why: otherwise the three piercing numbers are too large. -/
 theorem pr : p < r := by
+  rcases S.r1.lt_or_eq with r1 | r1
+  swap
+  · rw [r1]; exact S.p1
   by_contra! c
   have dr := S.dr
   have sl := S.slope
@@ -650,12 +654,12 @@ theorem pr : p < r := by
   -- the two sums with the first normal
   have five : (1 - r) * z ≤ h * (1 - p) := by
     have : e * h < s * z := by
-      have : (p + z - 1) * (r + s - 1) < z * s := mul_lt_mul'' (by linarith [S.p1]) (by linarith [S.r1]) S.Y0.le S.Z0.le
+      have : (p + z - 1) * (r + s - 1) < z * s := mul_lt_mul (by linarith [S.p1]) (by linarith [S.r1]) S.Z0 S.z0.le
       linarith [S.two₁₂]
     have : (1 - r) * z = h * (1 - p) - -b₀₁ * (s * z - e * h) := by linear_combination h * S.g₀₁ - z * S.g₀₂
     linarith [mul_nonneg (neg_nonneg.2 S.sign) (sub_pos.2 ‹e * h < s * z›).le]
   have zh : z ≤ h := by
-    refine le_of_mul_le_mul_left (a := 1 - r) ?_ (sub_pos.2 S.r1)
+    refine le_of_mul_le_mul_left (a := 1 - r) ?_ (sub_pos.2 r1)
     linarith [mul_le_mul_of_nonneg_left c h0.le]
   have es := S.es zh
   have i1 := mul_pos (sub_pos.2 dr) (by linarith : 0 < (s + h - 1) - (e + z - 1))
@@ -665,7 +669,7 @@ theorem pr : p < r := by
     · exact sub_pos.2 k
   have JX : 0 < (x + y - 1) - (s + h - 1) := pos_of_mul_pos_right (by linarith : 0 < (p - r) * ((x + y - 1) - (s + h - 1))) p1.le
   have q1 : h * (p - r) ≤ (1 - r) * (h - z) := by linarith
-  have hz : 0 < h - z := pos_of_mul_pos_right ((mul_pos h0 p1).trans_le q1) (sub_pos.2 S.r1).le
+  have hz : 0 < h - z := pos_of_mul_pos_right ((mul_pos h0 p1).trans_le q1) (sub_pos.2 r1).le
   have six : r - d < (x + y - 1) - (s + h - 1) := by
     refine lt_of_mul_lt_mul_left (a := h * (h - z)) ?_ (mul_pos h0 hz).le
     have k1 := mul_lt_mul_of_pos_left (mul_lt_mul_of_pos_left (by linarith : h - z < (s + h - 1) - (e + z - 1)) (sub_pos.2 dr)) h0
@@ -779,7 +783,7 @@ private theorem small_d {d x y r s h F α : ℝ} (d0 : 3 * d ≤ r) (r1 : r ≤ 
     nlinarith [mul_le_mul_of_nonneg_right (by linarith : 1 - y ≤ y / 2) R0.le]
 
 /-- The bound with the failed view, after a division by `r`. Here `X = x + y - 1`. -/
-private theorem scaled_one {D X r s h T w : ℝ} (T0 : 0 < T) (r0 : 0 < r) (r1 : r < 1) (s0 : 0 < s) (s1 : s < 1) (h0 : 0 < h) (D0 : 0 < D) (D1 : D < 1) (X0 : 0 < X) (Z0 : 0 < r + s - 1) (sh : 1 ≤ s + h) (fail : T ≤ w * (D * r) * (r - D * r))
+private theorem scaled_one {D X r s h T w : ℝ} (T0 : 0 < T) (r0 : 0 < r) (r1 : r ≤ 1) (s0 : 0 < s) (s1 : s < 1) (h0 : 0 < h) (D0 : 0 < D) (D1 : D < 1) (X0 : 0 < X) (Z0 : 0 < r + s - 1) (sh : 1 ≤ s + h) (fail : T ≤ w * (D * r) * (r - D * r))
     (P : w * (D * r) * (h + (r + s - 1)) ≤ X * (r + s - 1) - D * r * h) : T * (1 + h) ≤ (1 - D) * (X - D * h) := by
   obtain ⟨k, hk⟩ : ∃ k, k = X * s - D * h := ⟨_, rfl⟩
   have B0 : 0 < h + (r + s - 1) := by linarith
@@ -787,15 +791,15 @@ private theorem scaled_one {D X r s h T w : ℝ} (T0 : 0 < T) (r0 : 0 < r) (r1 :
   have i1 : T * (h + (r + s - 1)) ≤ r * (1 - D) * (r * k) := by
     have j1 := mul_le_mul_of_nonneg_right fail B0.le
     have j3 : X * (r + s - 1) - D * r * h ≤ r * k := by
-      rw [hk]; linarith [mul_nonneg X0.le (mul_pos (sub_pos.2 r1) (sub_pos.2 s1)).le]
+      rw [hk]; linarith [mul_nonneg X0.le (mul_nonneg (sub_nonneg.2 r1) (sub_pos.2 s1).le)]
     have j4 := mul_le_mul_of_nonneg_right (P.trans j3) rd.le
     linarith
   have k0 : 0 < k := pos_of_mul_pos_right (pos_of_mul_pos_right ((mul_pos T0 B0).trans_le i1) (mul_pos r0 (sub_pos.2 D1)).le) r0.le
   have i2 : T * (s + h) ≤ (1 - D) * k := by
     refine le_of_mul_le_mul_right (a := h + (r + s - 1)) ?_ B0
     have q1 : r * r * (s + h) ≤ h + (r + s - 1) := by
-      have a1 := mul_nonneg (sub_nonneg.2 sh) (mul_pos (sub_pos.2 r1) (by linarith : 0 < 1 + r)).le
-      have a2 := mul_pos r0 (sub_pos.2 r1)
+      have a1 := mul_nonneg (sub_nonneg.2 sh) (mul_nonneg (sub_nonneg.2 r1) (by linarith : 0 ≤ 1 + r))
+      have a2 := mul_nonneg r0.le (sub_nonneg.2 r1)
       linarith
     have q2 := mul_le_mul_of_nonneg_right i1 (by linarith : 0 ≤ s + h)
     have q3 := mul_le_mul_of_nonneg_right q1 (mul_pos (sub_pos.2 D1) k0).le
@@ -835,7 +839,7 @@ theorem Shape.mid (S : Shape d x y p e z r s h b₀₁ b₀₂ b₁₀ b₁₂ H
   have F1 := M.F1
   -- a bound for `F`
   have far : d * h ≤ (y - F) * (d + (x + y - 1)) := by
-    have i1 := mul_lt_mul_of_pos_right S.r1 X0
+    have i1 := mul_le_mul_of_nonneg_right S.r1 X0.le
     have i2 := mul_nonneg (by linarith [S.dy] : 0 ≤ d - (1 - y)) X0.le
     linarith [mul_nonneg S.d0.le (sub_nonneg.2 xs)]
   have far₁ : (1 - x) * h ≤ y * (y - F) := by
@@ -901,7 +905,7 @@ private theorem Shape.scaled (S : Shape d x y p e z r s h b₀₁ b₀₂ b₁�
   have r0 : 0 < r := d0.trans S.dr
   have x0 : 0 < x := by linarith [S.y1]
   have α0 := M.α0
-  have dr' : d ≤ d / r := by rw [le_div_iff₀ r0]; linarith [mul_pos d0 (sub_pos.2 S.r1)]
+  have dr' : d ≤ d / r := by rw [le_div_iff₀ r0]; linarith [mul_nonneg d0.le (sub_nonneg.2 S.r1)]
   have hD : d = d / r * r := by field_simp
   have D1 : d / r < 1 := (div_lt_one r0).2 S.dr
   generalize d / r = D at dr' hD D1
@@ -912,7 +916,7 @@ private theorem Shape.scaled (S : Shape d x y p e z r s h b₀₁ b₀₂ b₁�
   rw [hD] at F1 fail P₀₁ p2
   refine ⟨sub_pos.2 S.x1, by linarith [S.dx], by linarith [S.dy], D1, S.y1, by linarith [S.s1], by linarith, by linarith [S.hs], M.hF, hy, by linarith [S.JX], t0, α0, M.α1, ?_, ?_, M.two, ?_⟩
   · have n0 : 0 < (x + y - 1) - D * (s + h - 1) := pos_of_mul_pos_right (a := r) (by linarith) r0.le
-    linarith [scaled_two S.r1.le X0 (by linarith [mul_pos D0 r0]) n0.le F1]
+    linarith [scaled_two S.r1 X0 (by linarith [mul_pos D0 r0]) n0.le F1]
   · linarith [scaled_one (mul_pos (mul_pos t0 y0) R0) r0 S.r1 S.s0 S.s1 h0 D0 D1 X0 S.Z0 (by linarith [S.hs]) fail P₀₁]
   · have i0 : e < t * (α * F) := by linarith [mul_pos t0 (sub_pos.2 S.z1), M.n1]
     have m0 : 0 < 1 - y + α * (y - h) := add_pos (sub_pos.2 S.y1) (mul_pos α0 R0)
@@ -994,7 +998,7 @@ theorem Shape.second (S : Shape d x y p e z r s h b₀₁ b₀₂ b₁₀ b₁�
         have e1 : (F + (s + h - 1)) * (d + (x + y - 1)) = (x + y - 1) * (r + (s + h - 1)) := by linear_combination F1
         have e2 : α * (F - h) * ((F + (s + h - 1)) * (d + (x + y - 1))) = α * (F - h) * ((x + y - 1) * (r + (s + h - 1))) := by rw [e1]
         linarith
-      have q := small_d c3 S.r1.le S.s1.le (by linarith [S.hs]) S.dx S.dy S.y1 hF' Fy hy far₂ α0 el
+      have q := small_d c3 S.r1 S.s1.le (by linarith [S.hs]) S.dx S.dy S.y1 hF' Fy hy far₂ α0 el
       have pd' : d * (1 + 2 * α) ≤ p := by rw [hp]; linarith [mul_nonneg α0.le (by linarith : 0 ≤ r - 3 * d)]
       linarith [mul_le_mul_of_nonneg_right q d0.le, mul_le_mul_of_nonneg_left pd' (mul_pos y0 R0).le]
     · have i2 := mul_lt_mul_of_pos_left xe' S.e0

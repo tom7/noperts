@@ -304,7 +304,7 @@ theorem branch_two (H : Hyp d x y p e z r s h w t) (ii : x * (x * (1 - z) - (1 -
     refine le_of_mul_le_mul_right (a := d + (x + y - 1)) ?_ A0
     have : (1 - c₀ * (1 + (s + h - 1))) * (d + (x + y - 1)) = d + (x + y - 1) - (c₀ * (d + (x + y - 1))) * (1 + (s + h - 1)) := by ring
     rw [this, hc, M.F1]
-    linarith [mul_nonneg X0.le (sub_pos.2 H.r_lt).le]
+    linarith [mul_nonneg X0.le (sub_nonneg.2 H.r_lt)]
   have t16 := sixteen x0 H.x_lt H.y_lt X0 H.s_pos H.da H.db hc J0 JU (by rw [hU]; linarith [mul_le_mul_of_nonneg_left hF y0.le]) H.sx hK
   have e1 : s - (1 - y) - (s + h - 1) = y - h := by ring
   rw [e1] at t16

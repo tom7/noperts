@@ -36,11 +36,11 @@ variable {d x y p e z r s h b₀₁ b₀₂ b₁₀ b₁₂ H₀ H₁ H₂ : ℝ
 include S
 
 /-- The minor of the rows `i` and `k`. -/
-private theorem D_pos : 0 < r * y - d * h := by
+theorem D_pos : 0 < r * y - d * h := by
   linarith [mul_pos (sub_pos.2 S.dr) (S.h0.trans S.hy), mul_pos S.d0 (sub_pos.2 S.hy)]
 
 /-- `H₁ - H₂` and `1 - H₁`, times the determinant and `r - d`. -/
-private theorem window {Δ : ℝ} (hΔ : Δ = d * (e * h - z * s) - x * (p * h - z * r) + y * (p * s - e * r)) :
+theorem window {Δ : ℝ} (hΔ : Δ = d * (e * h - z * s) - x * (p * h - z * r) + y * (p * s - e * r)) :
     (H₁ - H₂) * Δ = (r - d) * (e - (1 - z)) - (r - p) * (x + y - 1) - (p - d) * (s + h - 1) ∧
     (r - d) * ((1 - H₁) * Δ) = (r * (x + y - 1) - d * (s + h - 1)) * ((r - d) * ((1 - y) - (1 - z)) + (p - d) * (y - h)) - (r * y - d * h) * ((r - d) * (e - (1 - z)) - (r - p) * (x + y - 1) - (p - d) * (s + h - 1)) := by
   have v1 := S.value₁
@@ -53,7 +53,7 @@ private theorem window {Δ : ℝ} (hΔ : Δ = d * (e * h - z * s) - x * (p * h -
 end Shape
 
 /-- The number `l` for `Letters.edge`. -/
-private theorem exists_edge {a b c m : ℝ} (mc : m < c) (h : 0 < a - m * b) : ∃ l, m < l ∧ l < c ∧ 0 < a - l * b := by
+theorem exists_edge {a b c m : ℝ} (mc : m < c) (h : 0 < a - m * b) : ∃ l, m < l ∧ l < c ∧ 0 < a - l * b := by
   rcases le_or_gt b 0 with b0 | b0
   · obtain ⟨l, l1, l2⟩ := exists_between mc
     exact ⟨l, l1, l2, by linarith [mul_nonneg (sub_pos.2 l1).le (neg_nonneg.2 b0)]⟩
@@ -63,7 +63,7 @@ private theorem exists_edge {a b c m : ℝ} (mc : m < c) (h : 0 < a - m * b) : �
 /-! ## The views -/
 
 /-- Two linear functions of `l`. The first one is negative at 0 and positive at 1, and the sum of both is not negative at 0 and positive at 1. Then both are positive somewhere. -/
-private theorem crossing {p₀ p₁ s₀ s₁ : ℝ} (h0 : p₀ < 0) (h1 : 0 < p₁) (k0 : 0 ≤ s₀) (k1 : 0 < s₁) : ∃ l, 0 ≤ l ∧ l ≤ 1 ∧ 0 < (1 - l) * p₀ + l * p₁ ∧ (1 - l) * p₀ + l * p₁ < (1 - l) * s₀ + l * s₁ := by
+theorem crossing {p₀ p₁ s₀ s₁ : ℝ} (h0 : p₀ < 0) (h1 : 0 < p₁) (k0 : 0 ≤ s₀) (k1 : 0 < s₁) : ∃ l, 0 ≤ l ∧ l ≤ 1 ∧ 0 < (1 - l) * p₀ + l * p₁ ∧ (1 - l) * p₀ + l * p₁ < (1 - l) * s₀ + l * s₁ := by
   have w : 0 < p₁ - p₀ := by linarith
   obtain ⟨m, hm⟩ : ∃ m, m = -p₀ / (p₁ - p₀) := ⟨_, rfl⟩
   have m0 : 0 < m := hm ▸ div_pos (neg_pos.2 h0) w
@@ -192,7 +192,7 @@ theorem RightTip.shape (R : RightTip x q g W) (H : Solid x q t f g) {h : ℝ³} 
   have p2 := N.pierce' hik hjk.symm hij
   have r1 := L.row j i k hij.symm hik hjk
   have r2 := L.row j k i hjk hik.symm hij.symm
-  refine ⟨L.pos i i, L.pos j j, L.pos k k, L.pos j k, L.pos k j, L.below i j hij, L.below i k hik, L.below j i hij.symm, L.below j k hjk, L.below k i hik.symm, L.below k j hjk.symm,
+  refine ⟨L.pos i i, L.pos j j, L.pos k k, L.pos j k, L.pos k j, L.below i j hij, L.below i k hik, L.below j i hij.symm, L.below j k hjk, (L.below k i hik.symm).le, L.below k j hjk.symm,
     N.diag_lt_one hik.symm hij hjk.symm hs (L.below i k hik) (L.below j k hjk), L.altitude i j hij, L.altitude i k hik, L.altitude j k hjk, L.altitude k i hik.symm, L.altitude k j hjk.symm,
     by linarith [L.excess i j k hij hjk hik], by linarith [L.excess j i k hij.symm hik hjk], by linarith [L.excess k i j hik.symm hij hjk.symm], by linarith, by linarith, by linarith, by linarith,
     ?_, sign, by linarith, L.row i j k hij hjk hik, by linarith [L.row i k j hik hjk.symm hij], by linarith, by linarith, by linarith, L.normal j k hjk, T₀.1, by linarith [T₁.1], by linarith [T₂.1], T₁.2, o⟩

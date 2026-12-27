@@ -35,7 +35,7 @@ structure Ratios (d x y p e z r s h t f φ g H : ℝ) : Prop where
   two : f * (d + (x + y - 1)) ≤ t * ((x + y - 1) - d * f)
   one : H * (d + (x + y - 1)) * (1 + t) ≤ x + y - 1
   both : H * (d + (x + y - 1)) * (1 + f) ≤ (x + y - 1) - d * f
-  vH : 1 - s < H
+  vH : 1 - s ≤ H
 
 variable {d x y p e z r s h w t α F f φ g H : ℝ}
 
@@ -87,7 +87,7 @@ theorem Hyp.ratios (N : Hyp d x y p e z r s h w t) : ∃ f φ g H, Ratios d x y 
       refine le_of_mul_le_mul_right (a := h + (r - (1 - s))) ?_ hZ
       have e1 : r * H * (h + (r - (1 - s))) = r * h := by rw [mul_assoc, ← hH]
       rw [e1]; linarith [mul_nonneg Z0.le J0]
-    linarith [mul_lt_mul_of_pos_right N.r_lt H0]
+    linarith [mul_le_mul_of_nonneg_right N.r_lt H0.le]
 
 /-- If the second product is not positive, then the sum with `S2`. -/
 private theorem second_six (N : Hyp d x y p e z r s h w t) (hp : p = d + α * (r - d)) (α0 : 0 < α) (Q : Ratios d x y p e z r s h t f φ g H)
@@ -150,7 +150,7 @@ private theorem le_step_six {X : ℝ} (d0 : 0 < d) (X0 : 0 < X) (Xx : X ≤ x) (
   linarith
 
 /-- `c < y² f` for `f ≤ 1`. -/
-private theorem le_step_nine_low {X c a T : ℝ} (d0 : 0 < d) (X0 : 0 < X) (a0 : 0 < a) (hT : T = d + 1 - a) (XT : d + X ≤ T) (f0 : 0 < f) (f1 : f ≤ 1) (cH : c < H - a)
+private theorem le_step_nine_low {X c a T : ℝ} (d0 : 0 < d) (X0 : 0 < X) (a0 : 0 < a) (hT : T = d + 1 - a) (XT : d + X ≤ T) (f0 : 0 < f) (f1 : f ≤ 1) (cH : c ≤ H - a)
     (h4 : H * (d + X) * (1 + f) ≤ X - d * f) (h7 : 1 < φ * T) (h8 : φ ≤ y * f) : c < y ^ 2 * f := by
   have D0 : 0 < d + X := by linarith
   have T0 : 0 < T := by linarith
@@ -168,7 +168,7 @@ private theorem le_step_nine_low {X c a T : ℝ} (d0 : 0 < d) (X0 : 0 < X) (a0 :
   linarith [mul_le_mul_of_nonneg_left i4 f0.le]
 
 /-- `c < y² f` for `1 ≤ f`. -/
-private theorem le_step_nine_high {X c a : ℝ} (d0 : 0 < d) (X0 : 0 < X) (y0 : 0 < y) (a0 : 0 < a) (yb : 1 - y ≤ d) (y1 : y < 1) (Xy : X ≤ y) (f1 : 1 ≤ f) (cH : c < H - a)
+private theorem le_step_nine_high {X c a : ℝ} (d0 : 0 < d) (X0 : 0 < X) (y0 : 0 < y) (a0 : 0 < a) (yb : 1 - y ≤ d) (y1 : y < 1) (Xy : X ≤ y) (f1 : 1 ≤ f) (cH : c ≤ H - a)
     (h4 : H * (d + X) * (1 + f) ≤ X - d * f) (hb : 1 - y ≤ y * f) : c < y ^ 2 * f := by
   have D0 : 0 < d + X := by linarith
   have i1 : X ≤ y * (d + X) := by
@@ -221,7 +221,7 @@ theorem second_of_le (N : Hyp d x y p e z r s h w t) (Y : TySide d x y p e z r s
   have w0 := N.w_pos
   have y0 := h0.trans N.hy
   have p0 := d0.trans N.dp
-  have p1 := N.pr.trans N.r_lt
+  have p1 := N.pr.trans_le N.r_lt
   have a0 := sub_pos.2 N.x_lt
   have b0 := sub_pos.2 N.y_lt
   have L0 := sub_pos.2 N.z_lt
@@ -254,7 +254,7 @@ theorem second_of_le (N : Hyp d x y p e z r s h w t) (Y : TySide d x y p e z r s
       linarith [N.P10, mul_pos (mul_pos w0 e0) h0, mul_pos (mul_pos w0 L0) Z0, mul_pos (mul_pos w0 p0) h0]
     refine le_of_mul_le_mul_left (a := w * p) ?_ (mul_pos w0 p0)
     linarith [mul_le_mul_of_nonneg_right k1 A0.le]
-  have cH : x - s < H - (1 - x) := by linarith [Q.vH]
+  have cH : x - s ≤ H - (1 - x) := by linarith [Q.vH]
   have h5 : (x - d * φ) ^ 2 < (H - (1 - x)) * (1 + φ) := by
     have e1 : x - d * φ = (x - e) + (p - d) * φ := by linarith [Q.eφ]
     have k1 := mul_le_mul_of_nonneg_left h4 (mul_pos M0 φ0).le
@@ -262,7 +262,7 @@ theorem second_of_le (N : Hyp d x y p e z r s h w t) (Y : TySide d x y p e z r s
       rw [pow_two]; nth_rewrite 2 [e1]; ring
     have k3 := mul_le_mul_of_nonneg_right h3 (by linarith : 0 ≤ 1 + φ)
     have k4 := mul_lt_mul_of_pos_right (mul_lt_mul_of_pos_right M.α1 c0) (by linarith : 0 < 1 + φ)
-    have k5 := mul_lt_mul_of_pos_right cH (by linarith : 0 < 1 + φ)
+    have k5 := mul_le_mul_of_nonneg_right cH (by linarith : 0 ≤ 1 + φ)
     linarith
   have h6 := le_step_six (x := x) d0 X0 (by linarith) φ0 Q.φf.le H0 Q.both
   have h7 := le_step_seven rfl rfl (by linarith [N.x_pos]) a0 N.da φ0 M0 M1 h5 h6
@@ -494,7 +494,7 @@ theorem second_of_half (N : Hyp d x y p e z r s h w t) (Y : TySide d x y p e z r
   have x0 := N.x_pos
   have y0 := N.h_pos.trans N.hy
   have p0 := d0.trans N.dp
-  have p1 := N.pr.trans N.r_lt
+  have p1 := N.pr.trans_le N.r_lt
   have a0 := sub_pos.2 N.x_lt
   have b0 := sub_pos.2 N.y_lt
   have L0 := sub_pos.2 N.z_lt

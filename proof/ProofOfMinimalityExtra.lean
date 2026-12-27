@@ -193,6 +193,8 @@ public import MinimalityExtra.AltitudeFeet
 public import MinimalityExtra.AltitudeFeetKite
 public import MinimalityExtra.LargeEntry
 public import MinimalityExtra.OneLargeCoefficient
+public import MinimalityExtra.VisibleFace
+public import MinimalityExtra.CoefficientEqualOne
 public import MinimalityExtra.TwoEdgeViews
 public import MinimalityExtra.KiteShadow
 public import MinimalityExtra.TrapezoidShadow
@@ -201,10 +203,15 @@ public import MinimalityExtra.TwoCloseOuterFaces
 public import MinimalityExtra.ViewsAlongAHubFace
 public import MinimalityExtra.FourViews
 public import MinimalityExtra.OneCloseOuterFace
+public import MinimalityExtra.LinearMotion
 public import MinimalityExtra.WallsInTheOtherOrder
 public import MinimalityExtra.ThreeWalls
 public import MinimalityExtra.FourWalls
 public import MinimalityExtra.PerpendicularSide
+public import MinimalityExtra.SectionOfABipyramid
+public import MinimalityExtra.TwoViewsAtAVertex
+public import MinimalityExtra.ViewAlongAnApexEdge
+public import MinimalityExtra.CentersOfABipyramid
 public import MinimalityExtra.RightAngledTip.NonpositiveProduct
 public import MinimalityExtra.MirrorPlaneView
 public import MinimalityExtra.ClosingMoves
@@ -3955,3 +3962,81 @@ example : MinimalityExtra.TricappedWithHiddenHubIsLocallyRupert := MinimalityExt
 #guard_msgs (whitespace := lax) in #print axioms Minimality.OneCloseOuterFace.exB_isLocallyRupert
 /-- info: 'Minimality.OneCloseOuterFace.exH_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.OneCloseOuterFace.exH_isLocallyRupert
+
+-- Bipyramids over a pentagon: a side that crosses a plane, the regular bipyramid, two views at a vertex.
+example : MinimalityExtra.BipyramidWithASideAcrossAPlaneIsLocallyRupert := MinimalityExtra.bipyramidWithASideAcrossAPlaneIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithASideAcrossAPlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithASideAcrossAPlaneIsLocallyRupert
+example : MinimalityExtra.RegularPentagonalBipyramidIsLocallyRupert := MinimalityExtra.regularPentagonalBipyramidIsLocallyRupert
+/-- info: 'MinimalityExtra.regularPentagonalBipyramidIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.regularPentagonalBipyramidIsLocallyRupert
+example : MinimalityExtra.BipyramidWithTwoViewsAtAVertexIsLocallyRupert := MinimalityExtra.bipyramidWithTwoViewsAtAVertexIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoViewsAtAVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoViewsAtAVertexIsLocallyRupert
+/-- info: 'MinimalityExtra.TwoViewsAtAVertex.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoViewsAtAVertex.ex_isLocallyRupert
+
+-- A face next to a large coefficient.
+example : MinimalityExtra.FaceNextToALargeCoefficientIsVisible := MinimalityExtra.faceNextToALargeCoefficientIsVisible
+/-- info: 'MinimalityExtra.faceNextToALargeCoefficientIsVisible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.faceNextToALargeCoefficientIsVisible
+/-- info: 'MinimalityExtra.OneLargeCoefficient.hidden_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneLargeCoefficient.hidden_isLocallyRupert
+
+-- A coefficient equal to one.
+example : MinimalityExtra.ViewCloseToAnEdgeAtACoefficientOneIsLocallyRupert := MinimalityExtra.viewCloseToAnEdgeAtACoefficientOneIsLocallyRupert
+/-- info: 'MinimalityExtra.viewCloseToAnEdgeAtACoefficientOneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewCloseToAnEdgeAtACoefficientOneIsLocallyRupert
+example : MinimalityExtra.ACoefficientOneAtARightAngledTipIsLocallyRupert := MinimalityExtra.aCoefficientOneAtARightAngledTipIsLocallyRupert
+/-- info: 'MinimalityExtra.aCoefficientOneAtARightAngledTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.aCoefficientOneAtARightAngledTipIsLocallyRupert
+/-- info: 'MinimalityExtra.CoefficientEqualOne.equal_view' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.CoefficientEqualOne.equal_view
+/-- info: 'MinimalityExtra.CoefficientEqualOne.equal_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.CoefficientEqualOne.equal_isLocallyRupert
+
+-- Bipyramids over a pentagon: a view along an edge at an apex, three views at a side, quadrilateral outlines around two neighbors.
+example : MinimalityExtra.BipyramidWithAViewAlongAnApexEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithAViewAlongAnApexEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAViewAlongAnApexEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAViewAlongAnApexEdgeIsLocallyRupert
+example : MinimalityExtra.BipyramidWithThreeViewsAtASideIsLocallyRupert := MinimalityExtra.bipyramidWithThreeViewsAtASideIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithThreeViewsAtASideIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithThreeViewsAtASideIsLocallyRupert
+example : MinimalityExtra.OutlinesOnBothSidesOfAVertexGiveAView := MinimalityExtra.outlinesOnBothSidesOfAVertexGiveAView
+/-- info: 'MinimalityExtra.outlinesOnBothSidesOfAVertexGiveAView' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.outlinesOnBothSidesOfAVertexGiveAView
+example : MinimalityExtra.BipyramidHasTwoNeighboringQuadrilateralOutlines := MinimalityExtra.bipyramidHasTwoNeighboringQuadrilateralOutlines
+/-- info: 'MinimalityExtra.bipyramidHasTwoNeighboringQuadrilateralOutlines' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidHasTwoNeighboringQuadrilateralOutlines
+/-- info: 'MinimalityExtra.ViewAlongAnApexEdge.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ViewAlongAnApexEdge.ex_isLocallyRupert
+/-- info: 'MinimalityExtra.ViewAlongAnApexEdge.ex'_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ViewAlongAnApexEdge.ex'_isLocallyRupert
+/-- info: 'MinimalityExtra.CentersOfABipyramid.ex_outlines' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.CentersOfABipyramid.ex_outlines
+
+-- Tricapped tetrahedra with a close outer face: a linear motion.
+example : MinimalityExtra.TricappedWithCapsInTheOtherOrderIsLocallyRupert := MinimalityExtra.tricappedWithCapsInTheOtherOrderIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithCapsInTheOtherOrderIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithCapsInTheOtherOrderIsLocallyRupert
+example : MinimalityExtra.TricappedWithTwoCornersAtOneLevelAndACloseOuterFaceIsLocallyRupert := MinimalityExtra.tricappedWithTwoCornersAtOneLevelAndACloseOuterFaceIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithTwoCornersAtOneLevelAndACloseOuterFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoCornersAtOneLevelAndACloseOuterFaceIsLocallyRupert
+example : MinimalityExtra.OutlineBeyondABaseEdgeOfTricapped := MinimalityExtra.outlineBeyondABaseEdgeOfTricapped
+/-- info: 'MinimalityExtra.outlineBeyondABaseEdgeOfTricapped' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.outlineBeyondABaseEdgeOfTricapped
+example : MinimalityExtra.TricappedWithLinearMotionIsLocallyRupert := MinimalityExtra.tricappedWithLinearMotionIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithLinearMotionIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithLinearMotionIsLocallyRupert
+/-- info: 'Minimality.LinearMotion.isLocallyRupert_of_tests'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotion.isLocallyRupert_of_tests'
+/-- info: 'Minimality.LinearMotion.Tests.add' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotion.Tests.add
+/-- info: 'Minimality.LinearMotion.Tests.smul' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotion.Tests.smul
+/-- info: 'Minimality.LinearMotion.exT_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotion.exT_isLocallyRupert
+/-- info: 'Minimality.LinearMotion.exC_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotion.exC_isLocallyRupert
+/-- info: 'Minimality.LinearMotion.ex_level' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotion.ex_level

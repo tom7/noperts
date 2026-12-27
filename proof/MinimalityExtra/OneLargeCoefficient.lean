@@ -14,7 +14,7 @@ The solid is `tipAndTwoTriangles p q`, with `A l = ∑ m, q l m • p m`. The la
 - `d_lt_one`, `h_lt_y`: two inequalities if the large coefficient is equal to one.
 - `pentagon`: the view with five corners, for all orders and any angles. `vertex`, `close`: views from a vertex and close to an edge, in the coefficients `q`. `det_pos`: the determinant of `q` is positive.
 - `vertex_right`, `close_right`, `row_right`, `pentagon_right`: the same views for right angles, as inequalities for the squared lengths.
-- `facts`: from the solid to the numbers. `heights`, `of_eq_one`: the results.
+- `facts`: from the solid to the numbers. `heights`, `of_eq_one`: the results, with the condition `Guard`. In `MinimalityExtra.VisibleFace` this condition is proved.
 -/
 
 @[expose] public section
@@ -1101,14 +1101,6 @@ theorem _root_.MinimalityExtra.heightsInTheViewWithFiveCorners : HeightsInTheVie
   intro p q b c H i j k hp S hH hr hij hjk hik q1 alt v1 v2 hN low
   exact pentagon_right hp (shape_of S) hH hr hN hij hjk hik q1 alt v1 v2 low
 
-theorem _root_.MinimalityExtra.heightsForOneLargeCoefficientAtARightAngledTip : HeightsForOneLargeCoefficientAtARightAngledTip := by
-  intro p q b c H i j k hp S hH hr hij hjk hik q1 B alt g hN
-  exact heights_inner hp (shape_of S) hH hr hN hij hjk hik q1 B alt g
-
-theorem _root_.MinimalityExtra.boundsForACoefficientOneAtARightAngledTip : BoundsForACoefficientOneAtARightAngledTip := by
-  intro p q b c H i j k hp S hH hr hij hjk hik q1 B alt v1 hN
-  exact of_eq_one hp (shape_of S) hH hr hN hij hjk hik q1 B alt v1
-
 /-! ## Examples -/
 
 /-- Checks `HasFacesAroundTheTip` for numbers. -/
@@ -1135,25 +1127,14 @@ theorem larger_isLocallyRupert {p : Fin 3 → ℝ³} (hp : LinearIndependent ℝ
     simp only [Fin.sum_univ_three, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hr]
     norm_num [larger]
 
-/-- The matrix `larger` satisfies all conditions of `heightsForOneLargeCoefficientAtARightAngledTip` on the coefficients. -/
-theorem larger_heights {p : Fin 3 → ℝ³} (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (hN : ¬ IsLocallyRupert (tipAndTwoTriangles p larger)) :
-    ⟪p 0, ∑ m, larger 0 m • p m - p 1⟫ < ⟪∑ m, larger 2 m • p m, ∑ m, larger 0 m • p m - p 1⟫ ∧ ⟪∑ m, larger 0 m • p m, ∑ m, larger 0 m • p m - p 1⟫ ≤ ⟪∑ m, larger 2 m • p m, ∑ m, larger 0 m • p m - p 1⟫ := by
-  refine heightsForOneLargeCoefficientAtARightAngledTip p larger _ _ _ 0 1 2 hp larger_faces larger_top hr (by decide) (by decide) (by decide) ?_ ?_ ?_ (.inl ⟨?_, ?_⟩) hN
-  · norm_num [larger]
-  · intro l m h h'; fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | (norm_num [larger]; done) | (norm_num at h')
-  · intro l m h; fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | norm_num [larger]
-  · norm_num [larger]
-  · norm_num [larger]
-
 /-- One coefficient is equal to one. -/
 noncomputable def equal : Fin 3 → Fin 3 → ℝ := ![![1 / 4, 3 / 4, 3 / 4], ![3 / 4, 1 / 4, 3 / 4], ![1, 3 / 4, 1 / 4]]
 
 theorem equal_faces : HasFacesAroundTheTip equal ![![1, -(1 / 8), 3 / 8], ![2 / 11, 1, 3 / 11], ![1 / 4, 1 / 4, 1]] ![1 / 3, 1 / 3, 1 / 4] := by faces equal
 
 /-- The matrix `equal` satisfies all conditions of `boundsForACoefficientOneAtARightAngledTip` on the coefficients. -/
-theorem equal_conditions : (∀ l, (![8 / 17, 8 / 17, 12 / 17] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![8 / 17, 8 / 17, 12 / 17] : Fin 3 → ℝ) m * equal l m = 1) ∧ equal 2 0 = 1 ∧ (∀ l m, l ≠ m → l ≠ 2 ∨ m ≠ 0 → equal l m < 1) ∧ (∀ l m, l ≠ m → 1 ≤ equal l l + equal l m) ∧
-    0 < equal 2 2 + equal 2 1 * (1 / 4) := by
-  refine ⟨fun l => ?_, by norm_num [equal], fun l m h h' => ?_, fun l m h => ?_, by norm_num [equal]⟩
+theorem equal_conditions : (∀ l, (![8 / 17, 8 / 17, 12 / 17] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![8 / 17, 8 / 17, 12 / 17] : Fin 3 → ℝ) m * equal l m = 1) ∧ equal 2 0 = 1 ∧ (∀ l m, l ≠ m → l ≠ 2 ∨ m ≠ 0 → equal l m < 1) ∧ (∀ l m, l ≠ m → 1 ≤ equal l l + equal l m) := by
+  refine ⟨fun l => ?_, by norm_num [equal], fun l m h h' => ?_, fun l m h => ?_⟩
   · fin_cases l <;> norm_num [equal, Fin.sum_univ_three]
   · fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | (norm_num [equal]; done) | (norm_num at h')
   · fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | norm_num [equal]

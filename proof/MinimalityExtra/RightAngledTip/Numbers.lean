@@ -20,7 +20,8 @@ structure Hyp (d x y p e z r s h w t : ℝ) : Prop where
   d_pos : 0 < d
   dp : d < p
   pr : p < r
-  r_lt : r < 1
+  /-- The case `r = 1` is allowed. -/
+  r_lt : r ≤ 1
   x_pos : 0 < x
   x_lt : x < 1
   y_lt : y < 1
@@ -68,7 +69,7 @@ structure Mid (d x y p e z r s h t α F : ℝ) : Prop where
 variable {d x y p e z r s h w t : ℝ}
 
 /-- The numbers `α` and `F` exist. Why: these are two of the length bounds, with the inequality `eps` for the order of the heights. -/
-theorem exists_mid (d0 : 0 < d) (dp : d < p) (pr : p < r) (r1 : r < 1) (x1 : x < 1) (z1 : z < 1) (e0 : 0 < e) (h0 : 0 < h) (hv : 1 - s ≤ h) (X0 : 0 < x + y - 1) (db : 1 - y ≤ d) (t0 : 0 < t)
+theorem exists_mid (d0 : 0 < d) (dp : d < p) (pr : p < r) (r1 : r ≤ 1) (x1 : x < 1) (z1 : z < 1) (e0 : 0 < e) (h0 : 0 < h) (hv : 1 - s ≤ h) (X0 : 0 < x + y - 1) (db : 1 - y ≤ d) (t0 : 0 < t)
     (eps : (r - p) * (y - (1 - x)) + (p - d) * (h - (1 - s)) < (r - d) * (e - (1 - z))) (P12 : e * (d + (y - (1 - x))) ≤ t * ((y - (1 - x)) * (p - (1 - z)) - d * e))
     (P21 : (t * h + (1 - s)) * (d + (y - (1 - x))) ≤ r * (y - (1 - x)) - d * (h - (1 - s))) : ∃ α F, Mid d x y p e z r s h t α F := by
   have dr := sub_pos.2 (dp.trans pr)
@@ -108,7 +109,7 @@ theorem exists_mid (d0 : 0 < d) (dp : d < p) (pr : p < r) (r1 : r < 1) (x1 : x <
   have hF' : h < F := sub_pos.1 (pos_of_mul_pos_right (L0.trans n2) α0.le)
   have Fy : F < y := by
     refine lt_of_mul_lt_mul_right (a := d + (x + y - 1)) ?_ A0.le
-    have i1 := mul_lt_mul_of_pos_right r1 X0
+    have i1 := mul_le_mul_of_nonneg_right r1 X0.le
     have i2 := mul_nonneg (by linarith [db] : 0 ≤ d - (1 - y)) X0.le
     linarith [mul_nonneg d0.le J0, mul_pos d0 a0]
   exact ⟨α, F, α0, α1, hp, F1, seven, n1, two, n2, hF', Fy⟩

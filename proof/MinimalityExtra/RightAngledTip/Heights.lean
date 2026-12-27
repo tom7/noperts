@@ -101,8 +101,8 @@ private theorem Hyp.second_low (N : Hyp d x y p e z r s h w t) (alt : 1 - p ≤ 
   have α1 : (p - d) / (r - d) ≤ 1 := by rw [div_le_one dr]; linarith [N.pr]
   have f0 : 0 < f := Q.φ0.trans Q.φf
   have k := N.second_bound Q hp α0 Y (by linarith [N.db]) E
-  refine low_numbers (a := 1 - x) (X := x + y - 1) (e := e) (R := r) N.d_pos hd N.dp (N.pr.trans N.r_lt).le (sub_pos.2 N.x_lt).le N.da (by linarith [N.db]) N.y_lt.le (by ring) (by linarith [N.J_lt, N.hv])
-    f0 N.t_pos Q.H0 ?_ alt hp (N.dp.trans N.pr) N.r_lt.le α1 Q.two Q.one ty ?_
+  refine low_numbers (a := 1 - x) (X := x + y - 1) (e := e) (R := r) N.d_pos hd N.dp (N.pr.trans_le N.r_lt).le (sub_pos.2 N.x_lt).le N.da (by linarith [N.db]) N.y_lt.le (by ring) (by linarith [N.J_lt, N.hv])
+    f0 N.t_pos Q.H0 ?_ alt hp (N.dp.trans N.pr) N.r_lt α1 Q.two Q.one ty ?_
   · rw [Q.ef]; linarith [mul_pos f0 (sub_pos.2 N.z_lt)]
   · rw [show 1 - (1 - x) - e = x - e by ring]; exact k
 

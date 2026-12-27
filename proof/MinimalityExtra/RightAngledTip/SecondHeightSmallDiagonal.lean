@@ -52,7 +52,7 @@ private theorem second_two (H : Hyp d x y p e z r s h w t) (M : Mid d x y p e z 
   have r0 := p0.trans H.pr
   have F0 := H.h_pos.trans M.hF
   have g : r * ((1 - y) + α * ((x + y - 1) - (s + h - 1))) ≤ p := by
-    have i1 : r * (1 - y) ≤ d := by linarith [mul_le_mul_of_nonneg_right H.r_lt.le (sub_pos.2 H.y_lt).le, H.db]
+    have i1 : r * (1 - y) ≤ d := by linarith [mul_le_mul_of_nonneg_right H.r_lt (sub_pos.2 H.y_lt).le, H.db]
     have i2 : r * (x - (s + h - 1)) ≤ r := by linarith [mul_nonneg r0.le (by linarith [H.x_lt, H.hv] : 0 ≤ 1 - (x - (s + h - 1)))]
     linarith [mul_nonneg M.α0.le (sub_nonneg.2 i2), mul_nonneg (sub_pos.2 M.α1).le (sub_nonneg.2 i1), M.hp]
   have i1 := mul_lt_mul_of_pos_left (second_one H M E) r0
@@ -72,7 +72,7 @@ private theorem second_three (H : Hyp d x y p e z r s h w t) (ep : 1 - p ≤ e) 
   have L0 := sub_pos.2 H.z_lt
   have Z0 := H.Z_pos
   have e0 : 0 < e := L0.trans_le H.eL
-  have p1 := H.pr.trans H.r_lt
+  have p1 := H.pr.trans_le H.r_lt
   -- (P10) for the largest `Y` and `Z`
   have j1 : e * (1 + h) ≤ w * (p - e * h) := by
     have k1 := mul_pos (mul_pos w0 L0) Z0
@@ -167,7 +167,7 @@ theorem second_step (H : Hyp d x y p e z r s h w t) (ep : 1 - p ≤ e) (hd : 5 *
     linarith [mul_nonneg ty.le (by linarith [H.db] : 0 ≤ y - 4 / 5)]
   have c1 : x - s < 1 - s := by linarith [H.x_lt]
   rcases le_or_gt h (3 / 8) with q | q
-  · exact second_low a0 h0 q H.hv (by linarith [H.hv]) (by linarith [H.S1, mul_pos (mul_pos H.w_pos d0) (sub_pos.2 H.r_lt)]) k
+  · exact second_low a0 h0 q H.hv (by linarith [H.hv]) (by linarith [H.S1, mul_nonneg (mul_pos H.w_pos d0).le (sub_nonneg.2 H.r_lt)]) k
   have i := mul_le_mul_of_nonneg_right d1 (by linarith : 0 ≤ 1 + h)
   have m := second_three H ep (by linarith) E
   rcases le_or_gt h (1 / 2) with q' | q'

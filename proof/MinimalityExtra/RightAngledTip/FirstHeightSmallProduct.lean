@@ -80,11 +80,11 @@ private theorem low {d a X p e L al eta r t F c0 C h v W : ℝ} (hal : 0 < al) (
   exact lt_of_mul_lt_mul_left h9 hal.le
 
 /-- `F < y`. -/
-private theorem F_lt {d a b r J F : ℝ} (hd : 0 < d) (ha : 0 < a) (hb : b ≤ d) (hr : r < 1) (hJ : 0 ≤ J)
+private theorem F_lt {d a b r J F : ℝ} (hd : 0 < d) (ha : 0 < a) (hb : b ≤ d) (hr : r ≤ 1) (hJ : 0 ≤ J)
     (hX : 0 < 1 - b - a) (hF : F * (d + (1 - b - a)) = r * (1 - b - a) - d * J) : F < 1 - b := by
   have h1 : 0 < d * (a + J) := by positivity
   have h2 : 0 ≤ (1 - b - a) * (d - b) := mul_nonneg hX.le (by linarith)
-  have h3 : 0 < (1 - b - a) * (1 - r) := mul_pos hX (by linarith)
+  have h3 : 0 ≤ (1 - b - a) * (1 - r) := mul_nonneg hX.le (by linarith)
   by_contra hn
   have := mul_nonneg (sub_nonneg.2 (not_lt.1 hn)) (by linarith : 0 ≤ d + (1 - b - a))
   linarith
@@ -243,12 +243,12 @@ private theorem Q_lt {d a b r v h W t F c0 Ce : ℝ} (ht : 0 < t) (ha : 0 < a) (
 
 /-- The bound for `C`: `C (1+J) ≥ y h`. -/
 private theorem C_low {d a X r J h v t F c0 C : ℝ} (ht : 0 < t) (ha : 0 < a) (hX : 0 < X)
-    (hh1 : h ≤ 1) (had : a ≤ d) (hr : r < 1) (hJ : 0 ≤ J) (hJv : J = h - v)
+    (hh1 : h ≤ 1) (had : a ≤ d) (hr : r ≤ 1) (hJ : 0 ≤ J) (hJv : J = h - v)
     (hc0 : 0 < c0) (hc01 : c0 < 1) (hc : c0 * (d + X) = d) (hF : F = r - c0 * (r + J))
     (hN : t * h + v ≤ F) (hC : C * (1 + t) = X + c0 * (a + t * (a + X))) :
     (a + X) * h ≤ C * (1 + J) := by
   have h1 : h * (1 + t) ≤ (1 - c0) * (1 + J) := by
-    have : 0 < (1 - c0) * (1 - r) := mul_pos (by linarith) (by linarith)
+    have : 0 ≤ (1 - c0) * (1 - r) := mul_nonneg (by linarith) (by linarith)
     subst hF hJv
     linarith
   have h2 : a ≤ c0 * (a + X) := by
@@ -623,7 +623,7 @@ private theorem eight_or_fTwo {d x y p e z r s h w t : ℝ} (hdr : d < r)
 open BranchOne in
 /-- The three cases together, in the letters `a, b, L, v`, with `α`, `η` (`ε = α η`), `U = U₁`. -/
 private theorem core {d a b p e L r v h W t al eta U : ℝ}
-    (hd : 0 < d) (hdr : d < r) (hr : r < 1) (ha : 0 < a) (hb : 0 < b)
+    (hd : 0 < d) (hdr : d < r) (hr : r ≤ 1) (ha : 0 < a) (hb : 0 < b)
     (hv1 : v < 1) (hh : 0 < h) (hy : h < 1 - b) (hW : 0 < W) (ht : 0 < t)
     (had : a ≤ d) (hbd : b ≤ d) (hu : 1 - r ≤ h) (hvh : v ≤ h) (hX : 0 < 1 - b - a)
     (hvr : v < r) (hav : a < v)
@@ -707,7 +707,7 @@ private theorem core {d a b p e L r v h W t al eta U : ℝ}
         g_le_b hab ha.le (by linarith) hX.le hy.le hvh hF1,
         fun hS => ⟨B_b hab ha hX hav hvh hy hS hF1,
           V_b hab hb.le (by linarith) hX.le (by linarith) hvh hF1⟩⟩
-  have hFF := F_le hM0 hMd hr.le hJ hX hF hF1
+  have hFF := F_le hM0 hMd hr hJ hX hF hF1
   have hGg : (1 - b) * F - (1 - b - a) * h ≤ (1 - b) * F1 - (1 - b - a) * h := by
     have := mul_le_mul_of_nonneg_left hFF hy0.le
     linarith
@@ -760,7 +760,7 @@ private theorem core {d a b p e L r v h W t al eta U : ℝ}
       have e2 := mul_pos hh hP
       linarith
     have hN0 : 0 < (r - d) * (1 - v - t * h) + (1 - r) * (t * (1 - b - h) - (v - a)) :=
-      add_pos (mul_pos (by linarith) hsg) (mul_pos (by linarith) hP)
+      add_pos_of_pos_of_nonneg (mul_pos (by linarith) hsg) (mul_nonneg (by linarith) hP.le)
     have hNid : h * ((r - d) * (1 - v - t * h) + (1 - r) * (t * (1 - b - h) - (v - a)))
         = (1 - v - t * h) * (h * (r - d) - (1 - r) * (1 - b - h))
           + (1 - r) * ((1 - v) * (1 - b) - h * (1 - a)) := by ring
@@ -776,12 +776,17 @@ private theorem core {d a b p e L r v h W t al eta U : ℝ}
       refine lt_of_mul_lt_mul_left (a := t) ?_ ht.le
       linarith
     rcases le_total (h * (r - d)) ((1 - r) * (1 - b - h)) with hcs | hcs
-    · exact case_le (by linarith) hb.le hd.le hbd hX hr hr0 hu hav hvh hvr hS hsg hF hG0 hNid hst hcs
+    · have hr' : r < 1 := by
+        by_contra hn
+        have e1 := mul_pos hh (sub_pos.2 hdr)
+        have e2 := mul_nonneg (by linarith : 0 ≤ r - 1) (sub_pos.2 hy).le
+        linarith
+      exact case_le (by linarith) hb.le hd.le hbd hX hr' hr0 hu hav hvh hvr hS hsg hF hG0 hNid hst hcs
     · obtain ⟨hB, hV⟩ := hBV hS
       have hD0 : 0 < 1 - b - M * h := by
         have := mul_nonneg (by linarith : 0 ≤ 1 - M) hh.le
         linarith
-      exact case_gt hMd hrM hM1 hh hD0 hX hS hN0 hr.le ht hW hG hGg hi
+      exact case_gt hMd hrM hM1 hh hD0 hX hS hN0 hr ht hW hG hGg hi
         (by rw [show 1 - v - t * h + t * h = 1 - v by ring]; exact hB) hV hNid hst hcs
 
 /-- **The first product** with `Eight` or `FTwo` instead of `CC`. -/

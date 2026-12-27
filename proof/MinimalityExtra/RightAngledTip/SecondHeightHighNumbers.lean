@@ -323,13 +323,13 @@ theorem high_height {d n M K y a X H J r h v W : ℝ} (n0 : 0 < n) (hn : n = 1 -
   linarith
 
 /-- One bound for `α c`, for every `S` between `p` and 1. -/
-theorem high_alpha {α c p d r H A S : ℝ} (d0 : 0 ≤ d) (hp : p - d = α * (r - d)) (α0 : 0 ≤ α) (α1 : α ≤ 1) (c0 : 0 < c) (A0 : 0 ≤ A) (H0 : 0 < H) (r1 : r < 1)
+theorem high_alpha {α c p d r H A S : ℝ} (d0 : 0 ≤ d) (hp : p - d = α * (r - d)) (α0 : 0 ≤ α) (α1 : α ≤ 1) (c0 : 0 < c) (A0 : 0 ≤ A) (H0 : 0 < H) (r1 : r ≤ 1)
     (cH : c ≤ r * H - A) (pS : p < S) : α * c < S * (H - A) := by
-  have i1 : 0 < H - A := by linarith [mul_pos H0 (sub_pos.2 r1)]
+  have i1 : 0 < H - A := by linarith [mul_nonneg H0.le (sub_nonneg.2 r1)]
   refine lt_of_le_of_lt ?_ (mul_lt_mul_of_pos_right pS i1)
   rcases le_total α p with q | q
   · have := mul_le_mul_of_nonneg_right q c0.le
-    have := mul_le_mul_of_nonneg_left (by linarith [mul_pos H0 (sub_pos.2 r1)] : c ≤ H - A) (α0.trans q)
+    have := mul_le_mul_of_nonneg_left (by linarith [mul_nonneg H0.le (sub_nonneg.2 r1)] : c ≤ H - A) (α0.trans q)
     linarith
   · have := mul_le_mul_of_nonneg_left cH α0
     have := mul_nonneg (sub_nonneg.2 q) A0
@@ -501,7 +501,7 @@ structure HighNum (d y a X p e f h v H r α K b M W : ℝ) : Prop where
   dp : d < p
   p1 : p < 1
   dr : d < r
-  r1 : r < 1
+  r1 : r ≤ 1
   dy : 1 - d ≤ y
   y1 : y ≤ 1
   a0 : 0 ≤ a
@@ -542,7 +542,7 @@ theorem HighNum.main_lt (N : HighNum d y a X p e f h v H r α K b M W) (My : M �
   have y0 : 0 < y := N.M0.trans_le My
   have D : y ^ 2 ≤ (y + d) * (y + M) := by linarith [mul_pos y0 N.d0, mul_pos (add_pos y0 N.d0) N.M0]
   have H1 : H ≤ 1 := le_of_mul_le_mul_right (by linarith [N.H_le] : H * ((y + d) * (y + M)) ≤ 1 * ((y + d) * (y + M))) (mul_pos (add_pos y0 N.d0) (add_pos y0 N.M0))
-  have k := high_height (J := h - v) (by linarith [N.dp, N.p1] : 0 < 1 - d) rfl N.d0 (by linarith [N.dy]) N.M0 My yM N.MK N.a0 N.hX N.X0 N.H0 H1 N.dr N.r1.le (sub_nonneg.2 N.vh) N.hh rfl N.S2 N.P01 N.one fin
+  have k := high_height (J := h - v) (by linarith [N.dp, N.p1] : 0 < 1 - d) rfl N.d0 (by linarith [N.dy]) N.M0 My yM N.MK N.a0 N.hX N.X0 N.H0 H1 N.dr N.r1 (sub_nonneg.2 N.vh) N.hh rfl N.S2 N.P01 N.one fin
   have l0 : 0 ≤ d / y + M / (y + M) := by have := N.d0; have := N.M0; positivity
   have cH : v - a ≤ r * H - (a + (K - M) * (d / y + M / (y + M))) := by linarith [N.hh]
   have α0 : 0 ≤ α := (pos_of_mul_pos_left (N.hα ▸ sub_pos.2 N.dp) (sub_pos.2 N.dr).le).le
