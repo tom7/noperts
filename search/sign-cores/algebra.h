@@ -12,6 +12,7 @@
 #include <compare>
 #include <cstdint>
 #include <map>
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -59,6 +60,10 @@ struct Relation {
     // f((a x b) x c) = <a, c> f(b) - <b, c> f(a). If f is a determinant, then
     // the direction of a x b must be known.
     DOUBLE,
+    // If |a x b|^2 = 0, then f(a x b) = 0, where f is the inner product with a
+    // vector, or the determinant with two. This is the only one that isn't a
+    // sum.
+    PARALLEL,
   };
   Schema schema = TRIANGLE;
   Functional f;
@@ -83,6 +88,8 @@ struct Algebra {
     Quantity x, y;
   };
   std::vector<Product> Products(const Relation &r);
+  // For PARALLEL: the atoms of |a x b|^2 and f(a x b), if they are atoms.
+  std::optional<std::pair<int, int>> Parallel(const Relation &r);
   // The same without the terms that are identically zero.
   std::vector<Term> Terms(const Relation &r);
 

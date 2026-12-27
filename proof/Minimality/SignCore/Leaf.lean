@@ -61,10 +61,15 @@ theorem testBit_one (n : ℕ) : n.testBit 1 = !Nat.beq (Nat.land n 2) 0 := by
 
 /-- The sign of the first number that is not zero, if the state tells it. The state can leave open which one this is: then all until the last one have the same sign or are zero. The signs
 in the set `m` are excluded for the numbers before. -/
-def lexSign (K C : ℕ) : ℕ → List (SignType × List Name) → Option SignType
-  | _, [] => none
-  | m, (s, ns) :: l => force (excluded K C s ns) fun e => force (Nat.land m e) fun m =>
-      bif Nat.beq m 0 then none else bif Nat.beq (Nat.land e 2) 0 then lexSign K C m l else bif Nat.beq (Nat.land m 1) 0 then some (-1) else some 1
+def lexSign (K C m : ℕ) (l : List (SignType × List Name)) : Option SignType :=
+  List.rec (fun _ => none) (fun a _ next m => force (excluded K C a.1 a.2) fun e => force (Nat.land m e) fun m =>
+    bif Nat.beq m 0 then none else bif Nat.beq (Nat.land e 2) 0 then next m else bif Nat.beq (Nat.land m 1) 0 then some (-1) else some 1) l m
+
+theorem lexSign_nil (K C m : ℕ) : lexSign K C m [] = none := rfl
+
+theorem lexSign_cons (K C m : ℕ) (a : SignType × List Name) (l : List (SignType × List Name)) : lexSign K C m (a :: l) =
+    force (excluded K C a.1 a.2) fun e => force (Nat.land m e) fun m =>
+      bif Nat.beq m 0 then none else bif Nat.beq (Nat.land e 2) 0 then lexSign K C m l else bif Nat.beq (Nat.land m 1) 0 then some (-1) else some 1 := rfl
 
 /-- The sign of the first number that is not zero. -/
 noncomputable def firstSign : List ℝ → SignType
@@ -81,7 +86,7 @@ theorem lexSign_sound {v : ℕ → ℝ³} {K C : ℕ} (hC : Valid (atomSign v K)
     intro m hm h'
     obtain ⟨q, hq, rfl⟩ := h
     have he := excluded_sound hC (s := a.1) hq
-    simp only [lexSign, force_eq] at h'
+    simp only [lexSign_cons, force_eq] at h'
     generalize (a.1 : ℝ) * q = r at he
     generalize excluded K C a.1 a.2 = e at he h'
     have hm' : Nat.land (Nat.land m e) 5 = Nat.land m e := by
@@ -207,9 +212,7 @@ def side (U p q : ℕ) : Bool :=
   | _, _ => false
 
 /-- `f` is true for all numbers less than `n`. -/
-def all (f : ℕ → Bool) : ℕ → Bool
-  | 0 => true
-  | n + 1 => f n && all f n
+def all (f : ℕ → Bool) : ℕ → Bool := Nat.rec true fun n rest => f n && rest
 
 /-- The set `A` of pairs shows that no two vertices are at least as low as two others that separate them along the outline. -/
 def unimodal (A k : ℕ) : Bool :=
@@ -255,7 +258,7 @@ end Leaf
 
 theorem Leaf.all_iff {f : ℕ → Bool} : ∀ {n : ℕ}, Leaf.all f n = true ↔ ∀ i < n, f i = true
   | 0 => by simp [Leaf.all]
-  | n + 1 => by rw [Leaf.all, Bool.and_eq_true, Leaf.all_iff, Nat.forall_lt_succ_right, and_comm]
+  | n + 1 => by rw [show Leaf.all f (n + 1) = (f n && Leaf.all f n) from rfl, Bool.and_eq_true, Leaf.all_iff, Nat.forall_lt_succ_right, and_comm]
 
 theorem beq_bit {A n : ℕ} : Nat.beq (Nat.land (Nat.shiftRight A n) 1) 1 = A.testBit n := by
   have : Nat.beq (Nat.land (Nat.shiftRight A n) 1) 1 = Nat.beq (A >>> n &&& 1) 1 := rfl
@@ -368,7 +371,7 @@ theorem Leaf.slope_sound {p q r t : ℕ} (hp : p < 8) (hq : q < 8) (hr : r < 8) 
     · rw [h0, sign_zero]; exact h
     · exact h
   have nz (a : SignType) {ns : List Name} (h : lexSign K C 5 [(a, ns)] = some s) : s ≠ 0 := by
-    simp only [lexSign, force_eq] at h
+    simp only [lexSign_cons, lexSign_nil, force_eq] at h
     cases h1 : Nat.beq (Nat.land 5 (excluded K C a ns)) 0 <;> rw [h1] at h
     · cases h2 : Nat.beq (Nat.land (excluded K C a ns) 2) 0 <;> rw [h2] at h
       · rw [Bool.cond_false, Bool.cond_false] at h

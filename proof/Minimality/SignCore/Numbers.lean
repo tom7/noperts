@@ -87,11 +87,14 @@ def scale (s : SignType) (ns : List Name) : List Name := ns.map fun n => (s * n.
 /-! ### Cross products with a known direction -/
 
 /-- The first `some` among `f (n - 1)`, …, `f 0`. -/
-def first {α : Type} (f : ℕ → Option α) : ℕ → Option α
-  | 0 => none
-  | n + 1 => match f n with
+def first {α : Type} (f : ℕ → Option α) : ℕ → Option α :=
+  Nat.rec none fun n rest => match f n with
     | some a => some a
-    | none => first f n
+    | none => rest
+
+theorem first_succ {α : Type} (f : ℕ → Option α) (n : ℕ) : first f (n + 1) = match f n with
+    | some a => some a
+    | none => first f n := rfl
 
 /-- The sign of a difference of numbers with these signs, if it is known. -/
 def minus : SignType → SignType → Option SignType

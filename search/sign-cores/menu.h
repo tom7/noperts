@@ -36,6 +36,9 @@ inline constexpr int MAX_MENU_LEVEL = 5;
 // The definitions of <e x f, u> for edges e and f in the view.
 std::vector<Relation> SplitRelations(const View &view);
 
+// What it means for f(a x b) that the vectors a and b are parallel, for all f.
+std::vector<Relation> ParallelRelations(const SolidType &type, int a, int b);
+
 // All relations of the menu for the functionals that occur in the views.
 std::vector<Relation> AllRelations(const SolidType &type,
                                    const std::vector<View> &views,

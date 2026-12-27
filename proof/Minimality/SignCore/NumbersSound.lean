@@ -48,7 +48,7 @@ theorem minus_sound {a b : ℝ} {s : SignType} (h : minus (SignType.sign a) (Sig
 theorem first_some {α : Type} {f : ℕ → Option α} {a : α} : ∀ {n : ℕ}, first f n = some a → ∃ t < n, f t = some a
   | 0, h => by simp [first] at h
   | n + 1, h => by
-    rw [first] at h
+    rw [first_succ] at h
     cases hf : f n with
     | some b => rw [hf] at h; exact ⟨n, n.lt_succ_self, hf.trans h⟩
     | none => rw [hf] at h; obtain ⟨t, ht, h⟩ := first_some h; exact ⟨t, ht.trans n.lt_succ_self, h⟩

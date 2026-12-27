@@ -32,7 +32,7 @@ Line ParseLine(const std::string &line) {
   if (word == "r") {
     out.kind = Line::RELATION;
     Relation &r = out.relation;
-    r.schema = (Relation::Schema)UpTo(Relation::DOUBLE);
+    r.schema = (Relation::Schema)UpTo(Relation::PARALLEL);
     r.f.kind = (Functional::Kind)UpTo(Functional::WEDGE);
     for (int &v : r.f.v) v = Int();
     for (int &v : r.v) v = Int();
@@ -45,8 +45,9 @@ Line ParseLine(const std::string &line) {
     out.kind = Line::EXCEPTION;
   } else if (word == "x") {
     out.kind = Line::LEMMA;
-  } else if (word == "view" || word == "split") {
-    out.kind = word == "view" ? Line::VIEW : Line::SPLIT;
+  } else if (word == "view" || word == "split" || word == "parallel") {
+    out.kind = word == "view" ? Line::VIEW : word == "split" ? Line::SPLIT :
+      Line::PARALLEL;
     out.a = Int();
     out.b = Int();
   } else {

@@ -5,6 +5,7 @@
 //   c C                                    an exception
 //   x C n i1 .. in                         a lemma, and the lines that show it
 //   view a b, split a b                    a direction to look along
+//   parallel a b                           vectors that may be parallel
 //
 // C is a clause: the number of its literals, and for each one the kind of the
 // atom, its four vectors, and the set of signs. An exception can have any
@@ -25,7 +26,7 @@
 using KeyClause = std::vector<std::pair<AtomKey, int>>;
 
 struct Line {
-  enum Kind { RELATION, LEAF, EXCEPTION, LEMMA, VIEW, SPLIT };
+  enum Kind { RELATION, LEAF, EXCEPTION, LEMMA, VIEW, SPLIT, PARALLEL };
   Kind kind = RELATION;
   Relation relation;
   Leaf leaf;
@@ -33,7 +34,7 @@ struct Line {
   KeyClause clause;
   // For a lemma: numbers of earlier lines.
   std::vector<int> antecedents;
-  // For VIEW and SPLIT.
+  // For VIEW, SPLIT and PARALLEL.
   int a = 0, b = 0;
 };
 

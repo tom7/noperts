@@ -45,7 +45,7 @@ struct Search {
   // Adds what the solver put to use, as lines of the core file.
   static void AddToPool(const Solver &solver, std::set<std::string> *pool) {
     for (const Constraint &k : solver.constraints) {
-      if (k.kind == Constraint::RELATION) {
+      if (k.kind == Constraint::RELATION || k.kind == Constraint::PARALLEL) {
         const Relation &r = solver.relations[k.id];
         pool->insert(std::format("r {} {} {} {} {} {} {} {}", (int)r.schema,
                                  (int)r.f.kind, r.f.v[0], r.f.v[1], r.v[0],
@@ -78,6 +78,8 @@ struct Search {
                         Solver::HIGH_COST);
     for (const View &v : split_views)
       solver.AddRelations(SplitRelations(v), Solver::HIGH_COST);
+    for (const auto &[a, b] : parallel)
+      solver.AddRelations(ParallelRelations(type, a, b), Solver::HIGH_COST);
     for (const auto &clause : given)
       solver.AddClause(MakeClause(&solver, clause));
     const Solver::Result result = solver.Refute(1000000, verbose);
@@ -119,6 +121,9 @@ struct Search {
         CHECK(found) << "The type has no such view: " << text;
         break;
       }
+      case Line::PARALLEL:
+        parallel.emplace_back(line.a, line.b);
+        break;
       case Line::LEAF:
       case Line::LEMMA:
         LOG(FATAL) << "Not a hint: " << text;
@@ -132,6 +137,7 @@ struct Search {
   std::vector<Relation> good_relations;
   // What else is known about the solids.
   std::vector<KeyClause> given;
+  std::vector<std::pair<int, int>> parallel;
   std::set<View> good_views;
   std::set<View> split_views;
 

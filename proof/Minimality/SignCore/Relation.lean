@@ -12,6 +12,8 @@ A quantity is a sign and an atom.
 
 There are three relations between the numbers of a solid, all of them for a linear function `f` on the vectors: the sum around a triangle, Cramer's rule for four basis vectors, and the
 rule for a double cross product (which gives the inner product of two cross products, too).
+
+A fourth rule isn't a sum: if two vectors are parallel, then `f` is zero at their cross product.
 -/
 
 set_option autoImplicit false
@@ -84,24 +86,26 @@ def atom (K i : ℕ) : ℕ := Nat.land (Nat.shiftRight K (Nat.mul 32 i)) 4294967
 noncomputable def atomSign (v : ℕ → ℝ³) (K i : ℕ) : SignType := SignType.sign ((Key.decode (atom K i)).val v)
 
 /-- The last atom whose code is at least `n`, by bisection. -/
-def bisect (K n : ℕ) : List ℕ → ℕ → ℕ
-  | [], i => i
-  | b :: bs, i => force (Nat.add i b) fun j => bif Nat.ble n (atom K j) then bisect K n bs j else bisect K n bs i
+def bisect (K n : ℕ) : List ℕ → ℕ → ℕ :=
+  List.rec (fun i => i) fun b _ next i => force (Nat.add i b) fun j => bif Nat.ble n (atom K j) then next j else next i
 
 /-- A sign and an atom. -/
 abbrev Quantity := SignType × ℕ
 
 /-- The first of the names whose key is an atom. -/
-def find (K : ℕ) : List Name → Option Quantity
-  | [] => none
-  | (s, k) :: ns => force k.code fun n => force (bisect K n [2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1] 0) fun i =>
-      bif Nat.beq (atom K i) n && k.small then some (s, i) else find K ns
+def find (K : ℕ) : List Name → Option Quantity :=
+  List.rec none fun name _ rest => force name.2.code fun n => force (bisect K n [2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1] 0) fun i =>
+    bif Nat.beq (atom K i) n && name.2.small then some (name.1, i) else rest
+
+theorem find_cons (K : ℕ) (s : SignType) (k : Key) (ns : List Name) : find K ((s, k) :: ns) =
+    force k.code fun n => force (bisect K n [2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1] 0) fun i =>
+      bif Nat.beq (atom K i) n && k.small then some (s, i) else find K ns := rfl
 
 theorem find_sound {v : ℕ → ℝ³} {K : ℕ} {r : ℝ} {s : SignType} {i : ℕ} : ∀ {ns : List Name}, AllNamed v r ns → find K ns = some (s, i) →
     SignType.sign r = s * atomSign v K i
   | [], _, h => by simp [find] at h
   | (t, k) :: ns, hn, h => by
-    simp only [find, force_eq] at h
+    simp only [find_cons, force_eq] at h
     generalize bisect K k.code [2048, 1024, 512, 256, 128, 64, 32, 16, 8, 4, 2, 1] 0 = j at h
     cases hc : Nat.beq (atom K j) k.code && k.small <;> rw [hc] at h
     · exact find_sound (fun n hm => hn n (List.mem_cons_of_mem _ hm)) h
@@ -224,5 +228,55 @@ theorem Relation.terms_sound (hS : Solid F x N) (K : ℕ) (r : Relation) (hr : �
     refine ⟨[_, _, _], .cons (term_sound (doubleNames_sound hS f a b c) one neg) (.cons (term_sound (dotNames_sound hS _ _) (f.names_sound hS _) pos)
       (.cons (term_sound (dotNames_sound hS _ _) (f.names_sound hS _) neg) .nil)), ?_⟩
     simp only [List.sum_cons, List.sum_nil, inner_coords, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
+
+/-! ### Parallel vectors -/
+
+/-- Names of `f (a × b)`. -/
+def crossNames (F : List Face) (a b : ℕ) : Functional → List Name
+  | .dot c => detNames F a b c
+  | .det c d => wedgeNames F c d a b
+  | .wedge _ _ => []
+
+theorem crossNames_sound (hS : Solid F x N) (f : Functional) (a b : ℕ) :
+    AllNamed (vec x N) ⟪f.grad (vec x N), cross (vec x N a) (vec x N b)⟫ (crossNames F a b f) := by
+  cases f with
+  | dot c =>
+    rw [Functional.grad, show ⟪vec x N c, cross (vec x N a) (vec x N b)⟫ = det3 (vec x N a) (vec x N b) (vec x N c) by
+      simp only [det3_expand, inner_coords, cross_apply_zero, cross_apply_one, cross_apply_two]; ring]
+    exact detNames_sound hS a b c
+  | det c d => exact wedgeNames_sound hS c d a b
+  | wedge c d => simp [crossNames, AllNamed]
+
+/-- A state that is impossible: `|a × b|²` is zero, but not `f (a × b)`. -/
+def parallelState (F : List Face) (K : ℕ) (f : Functional) (a b : ℕ) : Option ℕ :=
+  match find K (wedgeNames F a b a b), find K (crossNames F a b f) with
+  | some (_, i), some (s, j) => match s with
+    | 0 => none
+    | _ => some (Nat.lor (fact 5 i) (fact 2 j))
+  | _, _ => none
+
+theorem parallelState_sound (hS : Solid F x N) {K : ℕ} {f : Functional} {a b C : ℕ} (h : parallelState F K f a b = some C) : ¬ Valid (atomSign (vec x N) K) C := by
+  unfold parallelState at h
+  split at h
+  · rename_i i s j hi hj
+    have hs : s ≠ 0 := by rintro rfl; simp at h
+    obtain rfl : Nat.lor (fact 5 i) (fact 2 j) = C := by revert h; cases s <;> simp at hs ⊢
+    intro hC
+    have facts {m k : ℕ} (h : Valid (atomSign (vec x N) K) (fact m k)) : m.testBit (bit (atomSign (vec x N) K k)) = false := by
+      have := h k
+      rwa [show fact m k = m <<< (32 + 3 * k) from rfl, Nat.testBit_shiftLeft, ← Nat.add_assoc, Nat.add_sub_cancel_left, decide_eq_true (Nat.le_add_right _ _), Bool.true_and] at this
+    have split (k : ℕ) := (Nat.testBit_or (fact 5 i) (fact 2 j) k).symm.trans (show (fact 5 i ||| fact 2 j).testBit k = _ from rfl)
+    have h1 : atomSign (vec x N) K i = 0 := by
+      have := facts fun k => (Bool.or_eq_false_iff.1 ((split _).trans (hC k))).1
+      revert this; cases atomSign (vec x N) K i <;> decide
+    have h2 : atomSign (vec x N) K j ≠ 0 := by
+      have := facts fun k => (Bool.or_eq_false_iff.1 ((split _).trans (hC k))).2
+      revert this; cases atomSign (vec x N) K j <;> decide
+    have hw := find_sound (wedgeNames_sound hS a b a b) hi
+    rw [h1, mul_zero, sign_eq_zero_iff, inner_self_eq_zero] at hw
+    have hq := find_sound (crossNames_sound hS f a b) hj
+    rw [hw, inner_zero_right, sign_zero] at hq
+    exact mul_ne_zero hs h2 hq.symm
+  · simp at h
 
 end Minimality.SignCore
