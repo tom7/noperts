@@ -7,7 +7,7 @@ public import MinimalityExtra.FiveWrongOrdersAlgebra
 /-!
 # Labels and coordinates for a bipyramid over a pentagon
 
-- `Five`: A bipyramid with five balanced vertices, without the four views at each. `Five.rot`, `Five.swap`, `Five.mir`: The symmetries.
+- `Five`: A bipyramid with five balanced vertices. `Five.rot`, `Five.swap`, `Five.mir`, `Five.flip`: The symmetries.
 - `side_of`, `outline_2`, `outline_3`, `outline_4`: From the signs of the faces to an outline.
 - `signs_4`, `signs_0`, `signs_1`: From an outline to the signs of all ten faces.
 - `Ev`: The products of a normal with a view in coordinates, up to a positive factor.
@@ -36,10 +36,14 @@ def ς : Fin 7 → Fin 7 := ![1, 2, 3, 4, 0, 5, 6]
 /-- The other direction of the pentagon. `0` and `1` are exchanged. -/
 def μ : Fin 7 → Fin 7 := ![1, 0, 4, 3, 2, 5, 6]
 
+/-- The other direction of the pentagon. `1` is fixed. -/
+def ν : Fin 7 → Fin 7 := ![2, 1, 0, 4, 3, 5, 6]
+
 theorem ς_inj : Function.Injective ς := by decide
 theorem μ_inj : Function.Injective μ := by decide
+theorem ν_inj : Function.Injective ν := by decide
 
-/-- A bipyramid with five balanced vertices, without the four views at each. -/
+/-- A bipyramid with five balanced vertices. -/
 structure Five (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) : Prop where
   hU : ∀ i : Fin 5, IsOuterNormal x {Fin.castAdd 2 i, Fin.castAdd 2 (i + 1), 5} (U i)
   hV : ∀ i : Fin 5, IsOuterNormal x {Fin.castAdd 2 i, Fin.castAdd 2 (i + 1), 6} (V i)
@@ -47,29 +51,28 @@ structure Five (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) : Prop where
     det3 (x 5 - x (Fin.castAdd 2 k)) (x 6 - x (Fin.castAdd 2 k)) (x (Fin.castAdd 2 (k + 2)) - x (Fin.castAdd 2 k))
   o4 : ∀ k : Fin 5, 0 < det3 (x 5 - x (Fin.castAdd 2 k)) (x 6 - x (Fin.castAdd 2 k)) (x (Fin.castAdd 2 (k + 4)) - x (Fin.castAdd 2 k)) *
     det3 (x 5 - x (Fin.castAdd 2 k)) (x 6 - x (Fin.castAdd 2 k)) (x (Fin.castAdd 2 (k + 3)) - x (Fin.castAdd 2 k))
-  n1 : ∀ k : Fin 5, ¬ Lab (U (k + 2)) (V (k + 2)) (V (k + 3)) (U (k + 4)) (x 6 - x (Fin.castAdd 2 k)) (x (Fin.castAdd 2 (k + 1)) - x (Fin.castAdd 2 k))
-  n2 : ∀ k : Fin 5, ¬ Lab (V (k + 2)) (U (k + 2)) (U (k + 3)) (V (k + 4)) (x 5 - x (Fin.castAdd 2 k)) (x (Fin.castAdd 2 (k + 1)) - x (Fin.castAdd 2 k))
-  n3 : ∀ k : Fin 5, ¬ Lab (U (k + 2)) (V (k + 2)) (V (k + 1)) (U k) (x 6 - x (Fin.castAdd 2 k)) (x (Fin.castAdd 2 (k + 4)) - x (Fin.castAdd 2 k))
-  n4 : ∀ k : Fin 5, ¬ Lab (V (k + 2)) (U (k + 2)) (U (k + 1)) (V k) (x 5 - x (Fin.castAdd 2 k)) (x (Fin.castAdd 2 (k + 4)) - x (Fin.castAdd 2 k))
 
 theorem Five.rot (F : Five x U V) : Five (fun i => x (ς i)) (fun i => U (i + 1)) (fun i => V (i + 1)) := by
-  refine ⟨fun i => rename (F.hU (i + 1)) ς (by clear * -; revert i; decide +kernel), fun i => rename (F.hV (i + 1)) ς (by clear * -; revert i; decide +kernel), ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+  refine ⟨fun i => rename (F.hU (i + 1)) ς (by clear * -; revert i; decide +kernel), fun i => rename (F.hV (i + 1)) ς (by clear * -; revert i; decide +kernel), ?_, ?_⟩ <;>
     intro k <;> fin_cases k
-  exacts [F.o1 1, F.o1 2, F.o1 3, F.o1 4, F.o1 0, F.o4 1, F.o4 2, F.o4 3, F.o4 4, F.o4 0, F.n1 1, F.n1 2, F.n1 3, F.n1 4, F.n1 0, F.n2 1, F.n2 2, F.n2 3, F.n2 4, F.n2 0,
-    F.n3 1, F.n3 2, F.n3 3, F.n3 4, F.n3 0, F.n4 1, F.n4 2, F.n4 3, F.n4 4, F.n4 0]
+  exacts [F.o1 1, F.o1 2, F.o1 3, F.o1 4, F.o1 0, F.o4 1, F.o4 2, F.o4 3, F.o4 4, F.o4 0]
 
 theorem Five.swap (F : Five x U V) : Five (fun i => x (τ i)) V U := by
   have sw : ∀ a b c d : ℝ³, det3 a b c * det3 a b d = det3 b a c * det3 b a d := fun a b c d => by simp only [det3]; ring
   have e : ∀ k : Fin 5, τ (Fin.castAdd 2 k) = Fin.castAdd 2 k := by decide
-  refine ⟨fun i => rename (F.hV i) τ (by clear * -; revert i; decide +kernel), fun i => rename (F.hU i) τ (by clear * -; revert i; decide +kernel), ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+  refine ⟨fun i => rename (F.hV i) τ (by clear * -; revert i; decide +kernel), fun i => rename (F.hU i) τ (by clear * -; revert i; decide +kernel), ?_, ?_⟩ <;>
     intro k <;> simp only [e]
-  exacts [(F.o1 k).trans_eq (sw _ _ _ _), (F.o4 k).trans_eq (sw _ _ _ _), F.n2 k, F.n1 k, F.n4 k, F.n3 k]
+  exacts [(F.o1 k).trans_eq (sw _ _ _ _), (F.o4 k).trans_eq (sw _ _ _ _)]
 
 theorem Five.mir (F : Five x U V) : Five (fun i => x (μ i)) (fun i => U (-i)) (fun i => V (-i)) := by
-  refine ⟨fun i => rename (F.hU (-i)) μ (by clear * -; revert i; decide +kernel), fun i => rename (F.hV (-i)) μ (by clear * -; revert i; decide +kernel), ?_, ?_, ?_, ?_, ?_, ?_⟩ <;>
+  refine ⟨fun i => rename (F.hU (-i)) μ (by clear * -; revert i; decide +kernel), fun i => rename (F.hV (-i)) μ (by clear * -; revert i; decide +kernel), ?_, ?_⟩ <;>
     intro k <;> fin_cases k
-  exacts [F.o4 1, F.o4 0, F.o4 4, F.o4 3, F.o4 2, F.o1 1, F.o1 0, F.o1 4, F.o1 3, F.o1 2, F.n3 1, F.n3 0, F.n3 4, F.n3 3, F.n3 2, F.n4 1, F.n4 0, F.n4 4, F.n4 3, F.n4 2,
-    F.n1 1, F.n1 0, F.n1 4, F.n1 3, F.n1 2, F.n2 1, F.n2 0, F.n2 4, F.n2 3, F.n2 2]
+  exacts [F.o4 1, F.o4 0, F.o4 4, F.o4 3, F.o4 2, F.o1 1, F.o1 0, F.o1 4, F.o1 3, F.o1 2]
+
+theorem Five.flip (F : Five x U V) : Five (fun i => x (ν i)) (fun i => U (1 - i)) (fun i => V (1 - i)) := by
+  refine ⟨fun i => rename (F.hU (1 - i)) ν (by clear * -; revert i; decide +kernel), fun i => rename (F.hV (1 - i)) ν (by clear * -; revert i; decide +kernel), ?_, ?_⟩ <;>
+    intro k <;> fin_cases k
+  exacts [F.o4 2, F.o4 1, F.o4 0, F.o4 4, F.o4 3, F.o1 2, F.o1 1, F.o1 0, F.o1 4, F.o1 3]
 
 theorem Five.bal (F : Five x U V) : Bal x U V :=
   ⟨rename (F.hU 0) id (by decide), rename (F.hU 1) id (by decide), rename (F.hU 2) id (by decide), rename (F.hU 3) id (by decide), rename (F.hU 4) id (by decide),

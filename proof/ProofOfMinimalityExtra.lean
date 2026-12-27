@@ -195,6 +195,8 @@ public import MinimalityExtra.LargeEntry
 public import MinimalityExtra.OneLargeCoefficient
 public import MinimalityExtra.VisibleFace
 public import MinimalityExtra.CoefficientEqualOne
+public import MinimalityExtra.SmallDiagonalNumbers
+public import MinimalityExtra.SmallDiagonal
 public import MinimalityExtra.TwoEdgeViews
 public import MinimalityExtra.KiteShadow
 public import MinimalityExtra.TrapezoidShadow
@@ -218,6 +220,7 @@ public import MinimalityExtra.OneBalancedVertex
 public import MinimalityExtra.FiveWrongOrdersAlgebra
 public import MinimalityExtra.FiveWrongOrdersChart
 public import MinimalityExtra.FiveWrongOrders
+public import MinimalityExtra.FiveWrongOrdersExamples
 public import MinimalityExtra.RightAngledTip.NonpositiveProduct
 public import MinimalityExtra.MirrorPlaneView
 public import MinimalityExtra.ClosingMoves
@@ -4080,3 +4083,25 @@ example : MinimalityExtra.TricappedWithLinearMotionAndSlopesIsLocallyRupert := M
 #guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotion.isLocallyRupert_of_slopes'
 /-- info: 'Minimality.LinearMotion.exT_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotion.exT_isLocallyRupert'
+
+example : MinimalityExtra.LargeCoefficientAndSmallDiagonalIsLocallyRupert := MinimalityExtra.largeCoefficientAndSmallDiagonalIsLocallyRupert
+/-- info: 'MinimalityExtra.largeCoefficientAndSmallDiagonalIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.largeCoefficientAndSmallDiagonalIsLocallyRupert
+/-- info: 'MinimalityExtra.OneLargeCoefficient.tall_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneLargeCoefficient.tall_isLocallyRupert
+
+example : MinimalityExtra.BipyramidWithTwoNeighboringOutlinesIsLocallyRupert := MinimalityExtra.bipyramidWithTwoNeighboringOutlinesIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoNeighboringOutlinesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoNeighboringOutlinesIsLocallyRupert
+example : MinimalityExtra.BipyramidWithAnOutlineAndTwoVisibleFacesIsLocallyRupert := MinimalityExtra.bipyramidWithAnOutlineAndTwoVisibleFacesIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAnOutlineAndTwoVisibleFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAnOutlineAndTwoVisibleFacesIsLocallyRupert
+example : MinimalityExtra.BipyramidWithAnOutlineAndTwoMissingOnesIsLocallyRupert := MinimalityExtra.bipyramidWithAnOutlineAndTwoMissingOnesIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAnOutlineAndTwoMissingOnesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAnOutlineAndTwoMissingOnesIsLocallyRupert
+/-- info: 'MinimalityExtra.FiveWrongOrders.exA_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.FiveWrongOrders.exA_isLocallyRupert
+/-- info: 'MinimalityExtra.FiveWrongOrders.exB_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.FiveWrongOrders.exB_isLocallyRupert
+/-- info: 'MinimalityExtra.FiveWrongOrders.exC_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.FiveWrongOrders.exC_isLocallyRupert

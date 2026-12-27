@@ -14,7 +14,7 @@ The other vertices are `0 = J p + c e + k q`, `1 = i p - d e + f q` and `a 2 = p
 - `criterion`, `s_nonpos`: Conditions for `Hidden2`. The views are close to the edge from `6` to `2` or to the side `01`.
 - `limit_a`, `limit_b`: A limit view in the plane of `016`.
 - `parallel`: `125` and `046` are parallel, if no view between `0 - 3` and `1 - 3` hides the faces at `3`.
-- `front`, `back`, `limit_1`, `hidden3_a`, `hidden3_b`: Conditions for the view along the edge `26`.
+- `front`, `back`, `hidden3_a`, `hidden3_b`: Conditions for the view along the edge `26`.
 -/
 
 @[expose] public section
@@ -509,52 +509,6 @@ theorem front (h : b * J + c < b * i - d) (e0 : b * i - d ≤ b) (bal : b < b * 
 theorem back (Z : 0 < b * t - 1 + (a - m) * G) (hC : ¬ Hidden2 b m t G H s u₁ G₁ H₁ r₁) : m < a := by
   by_contra! am
   exact hC (near_edge N (r := m - a) (by linarith) le_rfl (by linarith [N.a0]) (by linarith) (by linarith [N.vC]))
-
-/-- The first limit view. -/
-theorem limit_1 (b1 : 1 < b) (e0 : b * i - d ≤ b) (e2 : i * H₄ - d + f ≤ H₄) {α β γ : ℝ} (hγ : γ < 0) (u0 : α + β * t + γ * G < 0) (v0 : α * H + β * s + γ < 0)
-    (u1 : α + β * u₁ + γ * G₁ < 0) (v2 : b * α + β < 0) (u2 : m * β + b * γ < 0) (u4 : 0 < α + β + γ * G₄) (v4 : 0 < α * H₄ + β + γ) (uB₄ : i - d + f * G₄ < 1) :
-    ∃ M : ℝ, 0 < M ∧ -(1 - M) + (1 - M) * b * t + (-(1 - M) * m - M * a) * G ≤ 0 ∧ -(1 - M) * H + (1 - M) * b * s + (-(1 - M) * m - M * a) ≤ 0 ∧
-      -(1 - M) + (1 - M) * b * u₁ + (-(1 - M) * m - M * a) * G₁ ≤ 0 ∧ 0 ≤ -(1 - M) + (1 - M) * b + (-(1 - M) * m - M * a) * G₄ ∧ 0 ≤ -(1 - M) * H₄ + (1 - M) * b + (-(1 - M) * m - M * a) := by
-  have b0 := N.b0
-  have a0 := N.a0
-  -- the point `σ v + τ (5 - 1)` with `β = b h`
-  obtain ⟨σ, hσ⟩ : ∃ σ, σ = b - (b * i - d) := ⟨_, rfl⟩
-  obtain ⟨τ, hτ⟩ : ∃ τ, τ = -(b * α + β) := ⟨_, rfl⟩
-  have σ0 : 0 ≤ σ := by linarith
-  have τ0 : 0 < τ := by linarith
-  obtain ⟨h, hh⟩ : ∃ h, h = -(σ * α) + τ * (i - 1) := ⟨_, rfl⟩
-  obtain ⟨r, hr⟩ : ∃ r, r = -(σ * γ) + τ * f := ⟨_, rfl⟩
-  have hb : σ * β + τ * d = b * h := by rw [hh, hσ, hτ]; ring
-  have r0 : 0 < r := by linarith [mul_nonneg σ0 (neg_pos.2 hγ).le, mul_pos τ0 N.f0]
-  have rm : m * h < r := by
-    refine lt_of_mul_lt_mul_left (a := b) ?_ b0.le
-    have : b * (m * h) = m * (σ * β + τ * d) := by rw [hb]; ring
-    rw [this, hr]
-    linarith [mul_nonneg σ0 (neg_pos.2 u2).le, mul_pos τ0 (sub_pos.2 N.uB₂)]
-  have c4 : 0 ≤ -h * H₄ + b * h - r := by
-    rw [← hb, hh, hr]; linarith [mul_nonneg σ0 v4.le, mul_nonneg τ0.le (sub_nonneg.2 e2)]
-  have h0 : 0 < h := pos_of_mul_pos_left (b := b - H₄) (by linarith) (by linarith [N.H₄1])
-  have d4 : 0 ≤ -h + b * h - r * G₄ := by
-    rw [← hb, hh, hr]; linarith [mul_nonneg σ0 u4.le, mul_nonneg τ0.le (sub_pos.2 uB₄).le]
-  have c0 : -h + b * h * t - r * G ≤ 0 := by
-    rw [← hb, hh, hr]; linarith [mul_nonneg σ0 (neg_pos.2 u0).le, congrArg (τ * ·) N.uB]
-  have d0 : -h * H + b * h * s - r ≤ 0 := by
-    rw [← hb, hh, hr]; linarith [mul_nonneg σ0 (neg_pos.2 v0).le, congrArg (τ * ·) N.vB, mul_pos τ0 (sub_pos.2 N.H1)]
-  have c1 : -h + b * h * u₁ - r * G₁ ≤ 0 := by
-    rw [← hb, hh, hr]; linarith [mul_nonneg σ0 (neg_pos.2 u1).le, congrArg (τ * ·) N.uB₁]
-  -- the number `M`
-  have D0 : 0 < h * a + (r - m * h) := add_pos (mul_pos h0 a0) (sub_pos.2 rm)
-  obtain ⟨z, hz⟩ : ∃ z, z = a / (h * a + (r - m * h)) := ⟨_, rfl⟩
-  have z0 : 0 < z := by rw [hz]; exact div_pos a0 D0
-  have ez : z * (h * a + (r - m * h)) = a := by rw [hz, div_mul_cancel₀ _ D0.ne']
-  have M1 : 1 - (1 - z * h) = z * h := by ring
-  have e : -(z * h) * m - (1 - z * h) * a = -(z * r) := by linear_combination ez
-  refine ⟨1 - z * h, ?_, ?_⟩
-  · refine pos_of_mul_pos_left (b := a) ?_ a0.le
-    linarith [mul_pos z0 (sub_pos.2 rm)]
-  · rw [M1, e]
-    exact ⟨by linarith [mul_nonneg z0.le (neg_nonneg.2 c0)], by linarith [mul_nonneg z0.le (neg_nonneg.2 d0)], by linarith [mul_nonneg z0.le (neg_nonneg.2 c1)],
-      by linarith [mul_nonneg z0.le d4], by linarith [mul_nonneg z0.le c4]⟩
 
 theorem km (h1 : J * f < k * i) (h : m * i ≤ f) : m * J < k := by
   by_contra! g
