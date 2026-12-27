@@ -18,8 +18,8 @@ public import Minimality.Type08SAT.Main08
 public import Minimality.Type16UW
 public import Minimality.Type16GenA
 public import Minimality.Type16SAT.Main16
-public import Minimality.SignCore.Type09
-public import Minimality.Type20SAT.Main
+public import Minimality.SignCore.Core09
+public import Minimality.SignCore.Core20
 public import Minimality.Type24SAT.K24.Wire24
 public import Minimality.Type24SAT.K24.Wire24Res
 public import Minimality.Type24Z0
@@ -48,10 +48,10 @@ public import Minimality.CaseC18Frame
 public import Minimality.CaseC18Tests
 public import Minimality.CaseC18Step4
 public import Minimality.CaseC18Fo
-public import Minimality.Type18SAT.Main
+public import Minimality.SignCore.Type18
 public import Minimality.CaseC18E
 public import Minimality.DepthSepTorque
-public import Minimality.Type02SAT.Main
+public import Minimality.SignCore.Type02
 public import Minimality.Type02Frame
 public import Minimality.Type02X
 public import Minimality.Type29.GA
@@ -356,15 +356,16 @@ Where the hard types are closed (each proof is complete):
 * Types 13, 19 (`Minimality.not_edgeRect_type13`, `…type19`), 07, 14 (`QuadTripleRect`), 10
   (`Minimality.type10_rightPrism`) and the other triangle-pair types (`Minimality.triGenPar_or_farP_idx`,
   `Minimality.edgePar_or_farP_idx`): residual special positions refuted from the facets.
-* Type 02: one sign-matrix SAT core (`Minimality.H02.SAT.hasInwardMotion_type02`), and by hand the rectangle positions
+* Type 02: a sign core (`Minimality.H02.SAT.hasInwardMotion_type02`), and by hand the rectangle positions
   that it leaves out (`Minimality.H02.SAT.hasInwardMotion_of_rectPos`, the corner wedge).
-* Type 18: one sign-matrix SAT core (`Minimality.H18.SAT.hasInwardMotion_type18`), and by hand the tower positions that
+* Type 18: a sign core (`Minimality.H18.SAT.hasInwardMotion_type18`), and by hand the tower positions that
   it leaves out (`Minimality.H18.SAT.hasInwardMotion_of_towerPos`, Theorem E*).
 * Type 08: one sign-matrix SAT core (`Minimality.H08.SAT.hasInwardMotion_type08`), and the right prisms over a
   quadrilateral by `Minimality.Type08Sp.C2.k20_prism3`.
 * Type 16: one sign-matrix SAT core (`Minimality.H16.SAT.core16One`), and by hand the solids it leaves out
   (the Slide Lemma and split leaves, `Minimality.H16.SAT.hasInwardMotion_PL_le`).
-* Types 09, 20 and 21: the sign-matrix SAT route, with no position left out.
+* Types 09 and 20: a sign core (`SignCore/`), with no position left out.
+* Type 21: the sign-matrix SAT route, with no position left out.
 * Type 24: `not_type24_closed`; closed off the obtuse corner `OB1` by one sign-matrix SAT core
   (`Minimality.T24.hasInwardMotion_offOB1`), and on `OB1` by the chain of `type24_coreRest`, ending in
   `Minimality.LeafB.Final.leafBRestP1T_proof'`.
@@ -593,7 +594,7 @@ theorem type29_of_not_hasInwardMotion (V : Finset ℝ³) (hcard : V.card ≤ 7)
   exfalso
   fin_cases k
   · exact big {1, 2, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 01: Theorem A
-  · exact hN.2 (Minimality.H02.SAT.hasInwardMotion_type02 hR)  -- type 02: one SAT core, and the corner wedge by hand
+  · exact hN.2 (Minimality.H02.SAT.hasInwardMotion_type02 hR)  -- type 02: a sign core, and the corner wedge by hand
   · exact big {0, 2, 3, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 03: Theorem A
   · exact big {1, 2, 3, 5, 6} (by decide) (by decide) (by decide)  -- type 04: Theorem A
   · -- type 05: `not_type05_of_isFirstOrderNopert_sv`; its general position (2 hypotheses) is asked off the
@@ -627,7 +628,7 @@ theorem type29_of_not_hasInwardMotion (V : Finset ℝ³) (hcard : V.card ≤ 7)
      quadrilateral (`Type08SAT/LinkEIGHT.lean`), the prism lemma for the others (`Type08SAT/Prism08.lean`) -/
      exact not_type08_closed hx hN hR
 
-  · -- type 09: closed by a sign core (`Minimality.H09.SAT.hasInwardMotion_type09`, SignCore/Type09):
+  · -- type 09: closed by a sign core (`Minimality.H09.SAT.hasInwardMotion_type09`, SignCore/Core09):
     -- one core for every solid with these faces, with no general-position hypothesis.
     exact hN.2 (Minimality.H09.SAT.hasInwardMotion_type09 hR)
   · -- type 10: `not_type10_of_isFirstOrderNopert_sv` closes everything except the edge rectangle at the
@@ -705,7 +706,7 @@ theorem type29_of_not_hasInwardMotion (V : Finset ℝ³) (hcard : V.card ≤ 7)
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
       (fun _ => Minimality.triGenPar_or_farP_idx hx hgen {0, 2, 4, 6} {1, 3, 6} 6
         (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))
-  · exact hN.2 (Minimality.H18.SAT.hasInwardMotion_type18 hR)  -- type 18: one SAT core, and Theorem E* by hand
+  · exact hN.2 (Minimality.H18.SAT.hasInwardMotion_type18 hR)  -- type 18: a sign core, and Theorem E* by hand
   · -- type 19: `not_type19_of_isFirstOrderNopert_sv`; its general position (2 hypotheses) is asked off the
     -- special value of Lemma T′ (settled there). The vertex view has the triangle `046`
     -- (`triGenPar_or_farP_idx`); at the edge `35` of the quadrilaterals `0235`, `1356`,
@@ -724,7 +725,7 @@ theorem type29_of_not_hasInwardMotion (V : Finset ℝ³) (hcard : V.card ≤ 7)
       (by decide) (by decide) (by decide) (by decide)).imp_right fun h =>
       h.resolve_right (Minimality.not_edgeRect_type19 hx fE hfE)
     exact not_type19_of_isFirstOrderNopert_sv x hN hx fA fB fD fG fE hfA hfB hfD hfG hfE (fun _ => hE) (fun _ => hT)
-  · -- type 20: closed by the sign-matrix SAT route (`Minimality.H20.SAT.hasInwardMotion_type20`, Type20SAT/):
+  · -- type 20: closed by a sign core (`Minimality.H20.SAT.hasInwardMotion_type20`, SignCore/Core20):
     -- one core for every solid with these faces, with no general-position hypothesis.
     exact hN.2 (Minimality.H20.SAT.hasInwardMotion_type20 hR)
   · -- type 21: closed by the sign-matrix SAT route (`Minimality.H21.SAT.type21_hasInwardMotion`, Type21SAT/):

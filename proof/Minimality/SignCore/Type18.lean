@@ -1,25 +1,22 @@
 module
-public import Minimality.SignSAT.CoreK
+public import Minimality.SignCore.Core18
 public import Minimality.CaseC18E
-public import Minimality.Type18SAT.RuleData
 
 @[expose] public section
 
 /-!
-# Type 18: the positions that the SAT core leaves out
+# Type 18: the exceptions of the core
 
 `TowerPos x nD nE` (`nD`, `nE` normals of the facets `0356`, `1245`): the facet `1425` is a rectangle, the edges `01` and `26`
 are perpendicular to it, the line of the planes `0356`, `1245` is orthogonal to `35` and `45`, and `x 0`, `x 6` lie behind `x 3`
 seen from `x 5` along `35`.  At these positions no view of the core works.  `hasInwardMotion_of_towerPos`: they are the normalised
-family of `Frame7.rupert_of_EFam` (Theorem E*).  `towerClause_iff`: the class clause of the core says exactly that `x` is not such
-a position.
+family of `Frame7.rupert_of_EFam` (Theorem E*).
 -/
 
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21 Minimality.SignSAT Minimality.H16T.SAT
-attribute [local instance] Minimality.H18.SAT.shape Minimality.H18.SAT.ruleData Minimality.H18.SAT.tieData
+open Minimality.SignCore
 open Minimality.CaseC18 (Frame7)
 namespace Minimality.H18.SAT
 variable {x : Fin 7 → ℝ³}
@@ -284,51 +281,30 @@ theorem hasInwardMotion_of_towerPos (hx : Function.Injective x) {nA nD nE : ℝ�
   · rw [e12]; show ⟪w, w⟫ = _; linear_combination -⟪w, w⟫ * αT
   · show ⟪e, e⟫ = _; rw [mul_div_cancel₀ _ hU.ne']
 
-/-- Differences of points of a facet and of a point off it. -/
-private theorem fz {m : ℕ} {S : Fin m → Finset (Fin 7)} {y : Fin 7 → ℝ³} (F : S0xFac m S y) (t : Fin m) {a b : Fin 7} (ha : a ∈ S t)
-    (hb : b ∈ S t) : ⟪F.N t, y a - y b⟫ = 0 := by rw [F.inner_sub, F.zero t a ha, F.zero t b hb, sub_zero]
-private theorem fn {m : ℕ} {S : Fin m → Finset (Fin 7)} {y : Fin 7 → ℝ³} (F : S0xFac m S y) (t : Fin m) {a b : Fin 7} (ha : a ∉ S t)
-    (hb : b ∈ S t) : ⟪F.N t, y a - y b⟫ < 0 := by rw [F.inner_sub, F.zero t b hb, sub_zero]; exact F.neg t a ha
+private theorem det3_eq_inner_cross (u v w : ℝ³) : det3 u v w = ⟪u, cross v w⟫ := by
+  simp [det3_expand, cross, PiLp.inner_apply, Fin.sum_univ_three]
+  ring
 
-/-- The class clause: one of the nine products of `TowerPos` is not zero, or one of its two signs fails. -/
-noncomputable def towerClause : List LitW :=
-  [(true, .base (.tp 8 9)), (true, .base (.tq 8 9)),
-    (true, .base (.tp 12 13)), (true, .base (.tq 12 13)),
-    (true, .base (.tp 8 12)), (true, .base (.tq 8 12)),
-    (true, .base (.tp 0 8)), (true, .base (.tq 0 8)),
-    (true, .base (.tp 0 9)), (true, .base (.tq 0 9)),
-    (true, .base (.tp 12 14)), (true, .base (.tq 12 14)),
-    (true, .base (.tp 13 14)), (true, .base (.tq 13 14)),
-    (true, .base (.tp 16 32)), (true, .base (.tq 16 32)),
-    (true, .base (.tp 18 32)), (true, .base (.tq 18 32)),
-    (false, .base (.tq 2 16)), (false, .base (.tp 16 17))]
+/-- **The exceptions have an inward motion.** -/
+theorem hasInwardMotion_of_exception {N : ℕ → ℝ³} (hS : Solid faces (extend x) N) :
+    ∀ c ∈ exceptions, c.Holds (vec (extend x) N) → HasInwardMotion (univ.image x) := by
+  have fz := hS.inner_eq_zero
+  have fn := hS.inner_neg
+  simp only [exceptions, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, Condition.Holds,
+    isZero_iff, isNeg_iff, isPos_iff, Key.val]
+  rintro ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩
+  rw [det3_eq_inner_cross] at h10 h11
+  exact hasInwardMotion_of_towerPos hS.injective (nA := N 0) (nD := N 3) (nE := N 4)
+    (fun i hi => fz 0 i 0 ((by decide : ∀ i ∈ ({1, 4} : Finset (Fin 7)), (face faces 0).has i = true) i hi) (by decide))
+    (fn 0 3 0 (by decide) (by decide)) (fn 0 5 0 (by decide) (by decide))
+    (fun i hi => fz 3 i 5 ((by decide : ∀ i ∈ ({0, 3, 6} : Finset (Fin 7)), (face faces 3).has i = true) i hi) (by decide))
+    (fn 3 1 5 (by decide) (by decide))
+    (fun i hi => fz 4 i 5 ((by decide : ∀ i ∈ ({1, 2, 4} : Finset (Fin 7)), (face faces 4).has i = true) i hi) (by decide))
+    (fun i hi => fn 4 i 5 ((by decide : ∀ i ∈ ({0, 3, 6} : Finset (Fin 7)), (face faces 4).has i = false) i hi) (by decide))
+    ⟨h4, h6, h5, h1, h2, h7, h8, h10, h11, h3, h9⟩
 
-/-- **`towerClause` fails exactly at the tower positions.** -/
-theorem towerClause_iff (F : S0xFac Shape.nF fS x) : ¬ HoldsW (rhoW (geoF F)) towerClause ↔ TowerPos x (F.N 3) (F.N 4) := by
-  rw [towerClause]
-  simp only [holds_ne_iff, holds_nneg_iff, holds_npos_iff, holds_nil, vv_geoF F 0 (by decide) (a := 0) (b := 1) rfl rfl,
-    vv_geoF F 2 (by decide) (a := 0) (b := 3) rfl rfl,
-    vv_geoF F 8 (by decide) (a := 1) (b := 4) rfl rfl,
-    vv_geoF F 9 (by decide) (a := 1) (b := 5) rfl rfl,
-    vv_geoF F 12 (by decide) (a := 2) (b := 4) rfl rfl,
-    vv_geoF F 13 (by decide) (a := 2) (b := 5) rfl rfl,
-    vv_geoF F 14 (by decide) (a := 2) (b := 6) rfl rfl,
-    vv_geoF F 16 (by decide) (a := 3) (b := 5) rfl rfl,
-    vv_geoF F 17 (by decide) (a := 3) (b := 6) rfl rfl,
-    vv_geoF F 18 (by decide) (a := 4) (b := 5) rfl rfl,
-    vv_line_geoF F 32 (by decide) (s := 3) (t := 4) rfl, or_false, not_or, not_not, not_le]
-  rfl
-
-/-- **The stratum of the core has an inward motion.** -/
-theorem hasInwardMotion_of_clause (F : S0xFac Shape.nF fS x) :
-    ∀ C ∈ [towerClause], ¬ HoldsW (rhoW (geoF F)) C → HasInwardMotion (univ.image x) := by
-  intro C hC h
-  obtain rfl := List.mem_singleton.1 hC
-  refine hasInwardMotion_of_towerPos (inj_of_fac F) (nA := F.N 0) (nD := F.N 3) (nE := F.N 4) ?_ (fn F 0 (by decide) (by decide))
-    (fn F 0 (by decide) (by decide)) ?_ (fn F 3 (by decide) (by decide)) ?_ ?_ ((towerClause_iff F).1 h)
-  · exact fun i hi => fz F 0 ((by decide : ∀ i ∈ ({1, 4} : Finset (Fin 7)), i ∈ f18 0) i hi) (by decide)
-  · exact fun i hi => fz F 3 ((by decide : ∀ i ∈ ({0, 3, 6} : Finset (Fin 7)), i ∈ f18 3) i hi) (by decide)
-  · exact fun i hi => fz F 4 ((by decide : ∀ i ∈ ({1, 2, 4} : Finset (Fin 7)), i ∈ f18 4) i hi) (by decide)
-  · exact fun i hi => fn F 4 ((by decide : ∀ i ∈ ({0, 3, 6} : Finset (Fin 7)), i ∉ f18 4) i hi) (by decide)
+/-- **Type 18: every realizing solid has an inward motion**, with no hypothesis on its position. -/
+theorem hasInwardMotion_type18 {x : Fin 7 → ℝ³} (hR : RealizesFaces x (sevenTypeFaces 17)) : HasInwardMotion (univ.image x) :=
+  hasInwardMotion_of_exceptions hasInwardMotion_of_exception hR
 
 end Minimality.H18.SAT

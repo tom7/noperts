@@ -1,26 +1,22 @@
 module
-public import Minimality.SignSAT.CoreK
+public import Minimality.SignCore.Core02
 public import Minimality.Type02X
-public import Minimality.Type02SAT.RuleData
 
 @[expose] public section
 
 /-!
-# Type 02: the positions that the SAT core leaves out
+# Type 02: the exceptions of the core
 
 `RectPos x`: the facet `0235` is a rectangle, the edge `34` is perpendicular to it, and `01`, `56` are parallel to `34`
 (as right angles in the planes of `0134` and `3456`).  At these positions no view of the core works; the corner wedge
 `Frame7.wedge_rupert` does.  The symmetry `(0 1)(3 4)(5 6)` of the type gives the second family `RectPos (x ∘ sw)`.
-`rectClause_iff`, `rectClause'_iff`: the two class clauses of the core say exactly that `x` is in neither family.
 -/
 
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21 Minimality.SignSAT Minimality.H16T.SAT
-open Minimality.H29.SAT (V)
+open Minimality.SignCore
 open Minimality.CaseC18 (Frame7)
-attribute [local instance] Minimality.H02.SAT.shape Minimality.H02.SAT.ruleData Minimality.H02.SAT.tieData
 namespace Minimality.H02.SAT
 variable {x : Fin 7 → ℝ³}
 
@@ -136,89 +132,44 @@ theorem hasInwardMotion_of_rectPos (hx : Function.Injective x) {nB nC nD nF : �
         · rw [x6, hcc]; module }
   exact CaseC18.Frame7.wedge_rupert G c c0 (by linarith) h5 rfl
 
-/-- Differences of points of a facet and of a point off it. -/
-private theorem fz {m : ℕ} {S : Fin m → Finset (Fin 7)} {y : Fin 7 → ℝ³} (F : S0xFac m S y) (t : Fin m) {a b : Fin 7} (ha : a ∈ S t)
-    (hb : b ∈ S t) : ⟪F.N t, y a - y b⟫ = 0 := by rw [F.inner_sub, F.zero t a ha, F.zero t b hb, sub_zero]
-private theorem fn {m : ℕ} {S : Fin m → Finset (Fin 7)} {y : Fin 7 → ℝ³} (F : S0xFac m S y) (t : Fin m) {a b : Fin 7} (ha : a ∉ S t)
-    (hb : b ∈ S t) : ⟪F.N t, y a - y b⟫ < 0 := by rw [F.inner_sub, F.zero t b hb, sub_zero]; exact F.neg t a ha
+/-- **The exceptions have an inward motion.** -/
+theorem hasInwardMotion_of_exception {N : ℕ → ℝ³} (hS : Solid faces (extend x) N) :
+    ∀ c ∈ exceptions, c.Holds (vec (extend x) N) → HasInwardMotion (univ.image x) := by
+  have fz := hS.inner_eq_zero
+  have fn := hS.inner_neg
+  have hN : ∀ t < 6, N t ≠ 0 := fun t ht => hS.normal_ne ht
+  have all {S : Finset (Fin 7)} {t : ℕ} {b : Fin 7} (h : ∀ i ∈ S, (face faces t).has i = true)
+      (hb : (face faces t).has b = true) : ∀ i ∈ S, ⟪N t, x i - x b⟫ = 0 :=
+    fun i hi => fz t i b (h i hi) hb
+  simp only [exceptions, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, Condition.Holds,
+    isZero_iff, Key.val]
+  constructor
+  · rintro ⟨h1, h2, h3, h4, h5, h6, h7⟩
+    exact hasInwardMotion_of_rectPos hS.injective (nB := N 1) (nC := N 2) (nD := N 3) (nF := N 5)
+      (all (by decide) (by decide)) (fz 1 3 0 (by decide) (by decide)) (hN 1 (by decide)) (all (by decide) (by decide))
+      (hN 2 (by decide)) (all (by decide) (by decide)) (fn 3 0 2 (by decide) (by decide)) (fn 3 5 2 (by decide) (by decide))
+      (all (by decide) (by decide)) (hN 5 (by decide)) ⟨h3, h2, h5, h4, h6, h1, h7⟩
+  · rintro ⟨h1, h2, h3, h4, h5, h6, h7⟩
+    have image : univ.image x = univ.image (x ∘ sw) := by rw [← Finset.image_image, Finset.image_univ_equiv]
+    rw [image]
+    refine hasInwardMotion_of_rectPos (hS.injective.comp sw.injective) (nB := N 1) (nC := N 3) (nD := N 2) (nF := N 5)
+      (fun i hi => fz 1 (sw i) (sw 0) ((by decide : ∀ i ∈ ({1, 4} : Finset (Fin 7)), (face faces 1).has (sw i) = true) i hi) (by decide))
+      (fz 1 (sw 3) (sw 0) (by decide) (by decide)) (hN 1 (by decide))
+      (fun i hi => fz 3 (sw i) (sw 2) ((by decide : ∀ i ∈ ({0, 3, 5} : Finset (Fin 7)), (face faces 3).has (sw i) = true) i hi) (by decide))
+      (hN 3 (by decide))
+      (fun i hi => fz 2 (sw i) (sw 2) ((by decide : ∀ i ∈ ({1, 4, 6} : Finset (Fin 7)), (face faces 2).has (sw i) = true) i hi) (by decide))
+      (fn 2 (sw 0) (sw 2) (by decide) (by decide)) (fn 2 (sw 5) (sw 2) (by decide) (by decide))
+      (fun i hi => fz 5 (sw i) (sw 3) ((by decide : ∀ i ∈ ({4, 5, 6} : Finset (Fin 7)), (face faces 5).has (sw i) = true) i hi) (by decide))
+      (hN 5 (by decide)) ?_
+    have flip (a b : Fin 7) : x a - x b = -(x b - x a) := (neg_sub _ _).symm
+    show ⟪x 1 - x 2, x 2 - x 6⟫ = 0 ∧ ⟪x 1 - x 2, x 1 - x 4⟫ = 0 ∧ ⟪x 2 - x 6, x 4 - x 6⟫ = 0 ∧ ⟪x 1 - x 4, x 4 - x 3⟫ = 0 ∧
+      ⟪x 4 - x 3, x 4 - x 6⟫ = 0 ∧ ⟪x 1 - x 0, x 1 - x 4⟫ = 0 ∧ ⟪x 4 - x 6, x 6 - x 5⟫ = 0
+    rw [flip 4 3, flip 1 0, flip 6 5]
+    simp only [inner_neg_left, inner_neg_right, neg_eq_zero]
+    exact ⟨h3, h2, h5, h4, h6, h1, h7⟩
 
-/-- The first class clause: one of the seven products of `RectPos` is not zero. -/
-noncomputable def rectClause : List LitW :=
-  [(true, .base (.tp 1 13)), (true, .base (.tq 1 13)),
-    (true, .base (.tp 1 2)), (true, .base (.tq 1 2)),
-    (true, .base (.tp 13 16)), (true, .base (.tq 13 16)),
-    (true, .base (.tp 2 15)), (true, .base (.tq 2 15)),
-    (true, .base (.tp 15 16)), (true, .base (.tq 15 16)),
-    (true, .base (.tp 0 2)), (true, .base (.tq 0 2)),
-    (true, .base (.tp 16 20)), (true, .base (.tq 16 20))]
-
-/-- The second class clause, the image of `rectClause` under `(0 1)(3 4)(5 6)`. -/
-noncomputable def rectClause' : List LitW :=
-  [(true, .base (.tp 6 14)), (true, .base (.tq 6 14)),
-    (true, .base (.tp 6 8)), (true, .base (.tq 6 8)),
-    (true, .base (.tp 14 19)), (true, .base (.tq 14 19)),
-    (true, .base (.tp 8 15)), (true, .base (.tq 8 15)),
-    (true, .base (.tp 15 19)), (true, .base (.tq 15 19)),
-    (true, .base (.tp 0 8)), (true, .base (.tq 0 8)),
-    (true, .base (.tp 19 20)), (true, .base (.tq 19 20))]
-
-/-- **`rectClause` fails exactly at the rectangle positions.** -/
-theorem rectClause_iff (F : S0xFac Shape.nF fS x) : ¬ HoldsW (rhoW (geoF F)) rectClause ↔ RectPos x := by
-  rw [rectClause]
-  simp only [holds_ne_iff, holds_nil, vv_geoF F 0 (by decide) (a := 0) (b := 1) rfl rfl,
-    vv_geoF F 1 (by decide) (a := 0) (b := 2) rfl rfl,
-    vv_geoF F 2 (by decide) (a := 0) (b := 3) rfl rfl,
-    vv_geoF F 13 (by decide) (a := 2) (b := 5) rfl rfl,
-    vv_geoF F 15 (by decide) (a := 3) (b := 4) rfl rfl,
-    vv_geoF F 16 (by decide) (a := 3) (b := 5) rfl rfl,
-    vv_geoF F 20 (by decide) (a := 5) (b := 6) rfl rfl,
-    or_false, not_or, not_not]
-  rfl
-
-/-- **`rectClause'` fails exactly at the image of the rectangle positions.** -/
-theorem rectClause'_iff (F : S0xFac Shape.nF fS x) : ¬ HoldsW (rhoW (geoF F)) rectClause' ↔ RectPos (x ∘ sw) := by
-  rw [rectClause']
-  simp only [holds_ne_iff, holds_nil, vv_geoF F 0 (by decide) (a := 0) (b := 1) rfl rfl,
-    vv_geoF F 6 (by decide) (a := 1) (b := 2) rfl rfl,
-    vv_geoF F 8 (by decide) (a := 1) (b := 4) rfl rfl,
-    vv_geoF F 14 (by decide) (a := 2) (b := 6) rfl rfl,
-    vv_geoF F 15 (by decide) (a := 3) (b := 4) rfl rfl,
-    vv_geoF F 19 (by decide) (a := 4) (b := 6) rfl rfl,
-    vv_geoF F 20 (by decide) (a := 5) (b := 6) rfl rfl,
-    or_false, not_or, not_not]
-  have n : ∀ i j : Fin 7, x i - x j = -(x j - x i) := fun i j => (neg_sub _ _).symm
-  show _ ↔ ⟪x 1 - x 2, x 2 - x 6⟫ = 0 ∧ ⟪x 1 - x 2, x 1 - x 4⟫ = 0 ∧ ⟪x 2 - x 6, x 4 - x 6⟫ = 0 ∧ ⟪x 1 - x 4, x 4 - x 3⟫ = 0 ∧
-    ⟪x 4 - x 3, x 4 - x 6⟫ = 0 ∧ ⟪x 1 - x 0, x 1 - x 4⟫ = 0 ∧ ⟪x 4 - x 6, x 6 - x 5⟫ = 0
-  rw [n 4 3, n 1 0, n 6 5]
-  simp only [inner_neg_left, inner_neg_right, neg_eq_zero]
-
-/-- **Both strata of the core have an inward motion.** -/
-theorem hasInwardMotion_of_clause (F : S0xFac Shape.nF fS x) :
-    ∀ C ∈ [rectClause, rectClause'], ¬ HoldsW (rhoW (geoF F)) C → HasInwardMotion (univ.image x) := by
-  intro C hC h
-  have hx := inj_of_fac F
-  have n0 : ∀ (t : Fin 6) (a b : Fin 7), a ∉ f02 t → b ∈ f02 t → F.N t ≠ 0 := by
-    intro t a b ha hb h0
-    have := fn F t ha hb
-    rw [h0, inner_zero_left] at this; exact lt_irrefl _ this
-  rcases List.mem_cons.1 hC with rfl | hC
-  · refine hasInwardMotion_of_rectPos hx (nB := F.N 1) (nC := F.N 2) (nD := F.N 3) (nF := F.N 5) ?_ (fz F 1 (by decide) (by decide))
-      (n0 1 2 0 (by decide) (by decide)) ?_ (n0 2 1 0 (by decide) (by decide)) ?_ (fn F 3 (by decide) (by decide))
-      (fn F 3 (by decide) (by decide)) ?_ (n0 5 0 3 (by decide) (by decide)) ((rectClause_iff F).1 h)
-    · exact fun i hi => fz F 1 ((by decide : ∀ i ∈ ({1, 4} : Finset (Fin 7)), i ∈ f02 1) i hi) (by decide)
-    · exact fun i hi => fz F 2 ((by decide : ∀ i ∈ ({0, 3, 5} : Finset (Fin 7)), i ∈ f02 2) i hi) (by decide)
-    · exact fun i hi => fz F 3 ((by decide : ∀ i ∈ ({1, 4, 6} : Finset (Fin 7)), i ∈ f02 3) i hi) (by decide)
-    · exact fun i hi => fz F 5 ((by decide : ∀ i ∈ ({4, 5, 6} : Finset (Fin 7)), i ∈ f02 5) i hi) (by decide)
-  · obtain rfl := List.mem_singleton.1 hC
-    have e : univ.image x = univ.image (x ∘ sw) := by rw [← Finset.image_image, Finset.image_univ_equiv]
-    rw [e]
-    refine hasInwardMotion_of_rectPos (hx.comp sw.injective) (nB := F.N 1) (nC := F.N 3) (nD := F.N 2) (nF := F.N 5) ?_
-      (fz F 1 (a := sw 3) (b := sw 0) (by decide) (by decide)) (n0 1 2 0 (by decide) (by decide)) ?_
-      (n0 3 0 1 (by decide) (by decide)) ?_ (fn F 2 (a := sw 0) (b := sw 2) (by decide) (by decide))
-      (fn F 2 (a := sw 5) (b := sw 2) (by decide) (by decide)) ?_ (n0 5 0 3 (by decide) (by decide)) ((rectClause'_iff F).1 h)
-    · exact fun i hi => fz F 1 (b := sw 0) ((by decide : ∀ i ∈ ({1, 4} : Finset (Fin 7)), sw i ∈ f02 1) i hi) (by decide)
-    · exact fun i hi => fz F 3 (b := sw 2) ((by decide : ∀ i ∈ ({0, 3, 5} : Finset (Fin 7)), sw i ∈ f02 3) i hi) (by decide)
-    · exact fun i hi => fz F 2 (b := sw 2) ((by decide : ∀ i ∈ ({1, 4, 6} : Finset (Fin 7)), sw i ∈ f02 2) i hi) (by decide)
-    · exact fun i hi => fz F 5 (b := sw 3) ((by decide : ∀ i ∈ ({4, 5, 6} : Finset (Fin 7)), sw i ∈ f02 5) i hi) (by decide)
+/-- **Type 02: every realizing solid has an inward motion**, with no hypothesis on its position. -/
+theorem hasInwardMotion_type02 {x : Fin 7 → ℝ³} (hR : RealizesFaces x (sevenTypeFaces 1)) : HasInwardMotion (univ.image x) :=
+  hasInwardMotion_of_exceptions hasInwardMotion_of_exception hR
 
 end Minimality.H02.SAT

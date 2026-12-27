@@ -23,7 +23,13 @@ The checker is `proof/Minimality/SignCore/Check.lean`.
 * `sign-cores_test.exe` compares the relations and the rules for the names of the
   numbers with random solids of every type.
 
-`views/NN.txt` lists the directions that are good to look along for type NN. In
-these files and in the cores, 0 to 20 are the edges `ab` with `a < b` in
+`make core09` finds the core of type 09 and writes
+`proof/Minimality/SignCore/Core09.lean`, and likewise for the other types.
+
+`hints/NN.txt` says where the search for type NN starts: `view` and `split` lines
+are directions that are good to look along, for plain and split leaves; `r` lines
+are relations that are likely to be useful; `c` lines are the exceptions, sets of
+signs for which the core claims nothing. The checker doesn't depend on these
+files. In them and in the cores, 0 to 20 are the edges `ab` with `a < b` in
 lexicographic order, `32 + t` is the normal of face `t`, a pair is a cross
 product, and `-1` stands for no second factor.
