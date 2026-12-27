@@ -69,14 +69,14 @@ private theorem exceptions_motion {N : ℕ → ℝ³} (hS : Solid faces (extend 
   have n (t : Fin 9) : vec (extend x) N (64 + t) = N t := by
     have h : ¬ 64 + (t : ℕ) < 64 := by omega
     rw [vec, ite_eq_right h, Nat.add_sub_cancel_left]
-  have e01 := v 0 1; have e12 := v 1 2; have e16 := v 1 6; have e04 := v 0 4; have e35 := v 3 5; have e05 := v 0 5; have e34 := v 3 4
+  have e01 := v 0 1; have e12 := v 1 2; have e16 := v 1 6; have e04 := v 0 4; have e35 := v 3 5;
   have e26 := v 2 6; have e03 := v 0 3; have e25 := v 2 5; have e46 := v 4 6; have e23 := v 2 3; have e36 := v 3 6
   have e02 := v 0 2; have e06 := v 0 6; have e24 := v 2 4
   have n0 := n 0; have n1 := n 1; have n2 := n 2; have n3 := n 3; have n4 := n 4; have n5 := n 5; have n6 := n 6; have n7 := n 7; have n8 := n 8
-  norm_num at e01 e12 e16 e04 e35 e05 e34 e26 e03 e25 e46 e23 e36 e02 e06 e24 n0 n1 n2 n3 n4 n5 n6 n7 n8
+  norm_num at e01 e12 e16 e04 e35 e26 e03 e25 e46 e23 e36 e02 e06 e24 n0 n1 n2 n3 n4 n5 n6 n7 n8
   have s (i j : Fin 7) : x i - x j = -(x j - x i) := (neg_sub _ _).symm
   simp only [exceptions, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, Condition.Holds,
-    isZero_iff, isNeg_iff, isPos_iff, isNonneg_iff, isNonpos_iff, Key.val, e01, e12, e16, e04, e35, e05, e34, e26, e03, e25, e46, e23, e36, e02, e06, e24,
+    isZero_iff, isNeg_iff, isPos_iff, isNonneg_iff, isNonpos_iff, Key.val, e01, e12, e16, e04, e35, e26, e03, e25, e46, e23, e36, e02, e06, e24,
     n0, n1, n2, n3, n4, n5, n6, n7, n8]
   have e {i j k l : Fin 7} (h : ⟪x i - x j, x k - x l⟫ = 0) : ⟪x j - x i, x l - x k⟫ = 0 := by rw [s j i, s l k, inner_neg_neg, h]
   have c {i j : Fin 7} {t : ℕ} : ⟪x i - x j, N t⟫ = ⟪N t, x i - x j⟫ := real_inner_comm _ _
