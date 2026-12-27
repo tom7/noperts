@@ -14,13 +14,12 @@ the facets selected by `zeroMask` (one or two of them) and signed on the rest of
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H29.SAT
 namespace Minimality.SignSAT
-variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
+variable [Shape]
 variable {x : Fin 7 → ℝ³}
 
 /-- The `Tp` signature in the clause (first positive `tpv e mask _` literal). -/
@@ -76,10 +75,12 @@ private theorem third_facet (m : Nat) (h : 3 ≤ popc m) (t0 t1 : Fin Shape.nF) 
   simp only [mem_insert, mem_singleton, not_or] at hn
   exact ⟨s, by simpa using hs, hn.1, hn.2⟩
 
+variable [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
+
 /-- **The core of the witness soundness**: all literals of the witness clause false is impossible. -/
 theorem wit_core {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hG : GeoOK (geoF F))
-    (e d mask sig sigp zeroMask eps : Nat) (_he : e < nV) (hd : d < nV) (hmask : mask < 2 ^ Shape.nF)
-    (hzero : zeroMask < 2 ^ Shape.nF) (heps : eps = 1 ∨ eps = 999) (hsig : sigOK sig mask sigp = true)
+    (e d mask sig sigp zeroMask eps : Nat) (hd : d < nV)
+    (heps : eps = 1 ∨ eps = 999) (hsig : sigOK sig mask sigp = true)
     (hz2 : popc zeroMask ≤ 2) (hz3 : popc zeroMask ≤ 1 ∨ 3 ≤ popc mask)
     (hzm : ∀ s < Shape.nF, zeroMask.testBit s = true → mask.testBit s = true)
     (hdiff : ∀ s < Shape.nF, ∀ t < Shape.nF, zeroMask.testBit s = true → zeroMask.testBit t = true → s ≠ t →
@@ -225,8 +226,8 @@ theorem witOK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hG : GeoOK
   unfold witOK at h
   simp only [Bool.and_eq_true, decide_eq_true_eq, Bool.or_eq_true, List.all_eq_true, List.mem_range,
     Bool.not_eq_true'] at h
-  obtain ⟨⟨⟨⟨⟨⟨⟨he, hd, hmask, hsg, hzero, heps⟩, hsig⟩, hz2⟩, hz3⟩, hzm⟩, hdiff⟩, hcov⟩ := h
-  refine wit_core F hG _ _ _ _ _ _ _ he hd hmask hzero heps hsig hz2 ?_ ?_ ?_ ?_
+  obtain ⟨⟨⟨⟨⟨⟨⟨-, hd, -, -, -, heps⟩, hsig⟩, hz2⟩, hz3⟩, hzm⟩, hdiff⟩, hcov⟩ := h
+  refine wit_core F hG (prm p 0) _ _ _ _ _ _ hd heps hsig hz2 ?_ ?_ ?_ ?_
   · rcases hz3 with h | h
     · exact Or.inl h
     · exact Or.inr (by simpa using h)

@@ -10,14 +10,11 @@ data with `GeoOK` (facets, orientations, and the meaning of the views).
 
 @[expose] public section
 set_option autoImplicit false
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Classical
 namespace Minimality.SignSAT
 open Minimality.H29.SAT Minimality.SATTree
-variable [Shape] [ShapeOK] [OriTabOK]
-variable [TabOK]
 /-! ### Fast equality -/
 
 /-- Equality of lists of naturals. -/
@@ -109,6 +106,8 @@ theorem anyCov_holds {ρ : V → Bool} (hP : Proper ρ) {cl : List Lit} {S : Lis
 /-- Parameter `i` of a row (0 if absent). -/
 def prm (p : List Nat) (i : Nat) : Nat := p.getD i 0
 
+variable [Shape]
+
 /-- The facts about the real data that the rows use. -/
 structure GeoOK (g : Geo) : Prop where
   hF : FacOK g
@@ -131,7 +130,7 @@ abbrev EOK (g : Geo) : Prop :=
     (fun _t p q => p < 7 ∧ q < 7)
 
 /-- The tables tell the truth for a shape with `GeoOK`. -/
-theorem GeoOK.eok {g : Geo} (h : GeoOK g) : EOK g := entOK_tab3 h.hF h.hO
+theorem GeoOK.eok [ShapeOK] [OriTabOK] [TabOK] {g : Geo} (h : GeoOK g) : EOK g := entOK_tab3 h.hF h.hO
 
 /-! ### The schemas, with their side conditions -/
 
@@ -241,10 +240,12 @@ def rowOK3 (fam : Nat) (p : List Nat) (cl : List Lit) : Bool :=
   | 20 => gateOK cl
   | 21 => signOK cl
   | _ => false
+omit [Shape] in
 /-- Swapping the factors of the cross product negates it. -/
 private theorem cross_swap' (a b : ℝ³) : cross b a = -cross a b := by
   ext i; fin_cases i <;> simp [cross_apply_zero, cross_apply_one, cross_apply_two] <;> ring
 
+omit [Shape] in
 /-- Sign bookkeeping: `c d > 0` and the sign of `s c` give the sign of `s d`. -/
 private theorem kap_core (s c : Int) (d : ℝ) (hc : c ≠ 0) (S : 0 < (c : ℝ) * d)
     (hsc : s * c ≠ 0) : (0 < s * c → 0 < (s : ℝ) * d) ∧ (¬ 0 < s * c → (s : ℝ) * d < 0) := by
@@ -265,7 +266,7 @@ private theorem kap_core (s c : Int) (d : ℝ) (hc : c ≠ 0) (S : 0 < (c : ℝ)
     exact not_le.mp fun h => absurd this (not_lt.mpr (mul_nonneg (sq_nonneg _) h))
 
 /-- The kappa sign of a line row is the sign of `s * det(d1, d2, N a)`, from the constant `Aconst`. -/
-private theorem kap_sign {g : Geo} (hO : OriOK g) (a x y : Nat) (s : Int)
+private theorem kap_sign [OriTabOK] {g : Geo} (hO : OriOK g) (a x y : Nat) (s : Int)
     (hne : s * Aconst a x y ≠ 0) (kp : Bool) (hk : decide (0 < s * Aconst a x y) = kp) :
     (if kp then 0 < (s : ℝ) * det3 (g.dv x) (g.dv y) (g.N a)
       else (s : ℝ) * det3 (g.dv x) (g.dv y) (g.N a) < 0) := by
@@ -278,7 +279,7 @@ private theorem kap_sign {g : Geo} (hO : OriOK g) (a x y : Nat) (s : Int)
     simpa using K.1 hk
 
 /-- The `cramer` rows are true. -/
-private theorem cramerOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
+private theorem cramerOK_sound [ShapeOK] [OriTabOK] [TabOK] {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : cramerOK p cl = true) : Holds (rho g) cl := by
   unfold cramerOK at h
   simp only [] at h
@@ -297,7 +298,7 @@ private theorem row3OK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List 
     (row3_sound _ _ _ _ (fun h' => hG.hv _ h') (fun a b hab hb => vv_EI g hab hb) ha hb hc h1 h2 h3)
 
 /-- The `row4` rows are true. -/
-private theorem row4OK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
+private theorem row4OK_sound [ShapeOK] [OriTabOK] [TabOK] {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : row4OK p cl = true) : Holds (rho g) cl := by
   unfold row4OK at h
   simp only [] at h
@@ -309,11 +310,11 @@ private theorem row4OK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List 
 /-- The Shape.lines of the encoder are pairs of distinct facets below 8. -/
 class LinesOK : Prop where
   ok : ∀ p ∈ Shape.lines, p.1 < Shape.nF ∧ p.2 < Shape.nF
-variable [LinesOK]
-theorem lines_ok : ∀ p ∈ Shape.lines, p.1 < Shape.nF ∧ p.2 < Shape.nF := LinesOK.ok
+theorem lines_ok [LinesOK] : ∀ p ∈ Shape.lines, p.1 < Shape.nF ∧ p.2 < Shape.nF := LinesOK.ok
 
 /-- The `line` rows are true. -/
-private theorem lineOK_sound {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
+private theorem lineOK_sound [ShapeOK] [OriTabOK] [TabOK] [LinesOK]
+    {g : Geo} (hG : GeoOK g) {p : List Nat} {cl : List Lit}
     (h : lineOK p cl = true) : Holds (rho g) cl := by
   unfold lineOK at h
   simp only [Bool.and_eq_true] at h
@@ -418,7 +419,8 @@ private theorem gateOK_sound (g : Geo) {cl : List Lit} (h : gateOK cl = true) : 
   · exact G.2.2
 
 /-- **Every row of these families that passes the check is true of the real data.** -/
-theorem rowOK3_sound {g : Geo} (hG : GeoOK g) {fam : Nat} {p : List Nat} {cl : List Lit}
+theorem rowOK3_sound [ShapeOK] [OriTabOK] [TabOK] [LinesOK]
+    {g : Geo} (hG : GeoOK g) {fam : Nat} {p : List Nat} {cl : List Lit}
     (h : rowOK3 fam p cl = true) : Holds (rho g) cl := by
   unfold rowOK3 at h
   match fam, h with

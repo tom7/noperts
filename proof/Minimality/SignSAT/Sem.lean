@@ -36,8 +36,7 @@ alternations, and the lexicographic families).
 
 @[expose] public section
 set_option autoImplicit false
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Classical
 namespace Minimality.SignSAT
@@ -209,10 +208,12 @@ theorem Sg3_Tt (g : Geo) (e f : Nat) (hv : e = f → e < 21 → g.vv e ≠ 0) : 
 /-- Zero as a three valued sign. -/
 theorem Sg3_zeroG (g : Geo) : Sg3 (rho g) zeroS 0 := Sg3_zero (rho_proper g)
 
+omit [Shape] in
 /-- Inner product in coordinates. -/
 theorem inn3 (a b : ℝ³) : ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b 2 := by
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]; ring
 
+omit [Shape] in
 /-- Four vectors of 3-space: the Cramer relation against any `w` (circuit orthogonality of a row, and
 Cramer on four normals). -/
 theorem four_dep (a b c d w : ℝ³) :
@@ -243,6 +244,7 @@ theorem row4_sound {T : Tab} {g : Geo} {ut un uf : Nat → Nat → Nat → Prop}
 /-- Three valued sign of depth at `a` minus depth at `b`, at view `e` (`ordS` of the encoder). -/
 def ordS (e a b : Nat) : S3 := if a < b then Tt e (EI a b) else negS (Tt e (EI b a))
 
+omit [Shape] in
 theorem EI_lt21 : ∀ a < 7, ∀ b < 7, a < b → EI a b < 21 := by decide
 
 /-- `ordS` tells the truth.  The view is only required to be nonzero when it is an edge (`e < 21`). -/
@@ -289,6 +291,7 @@ theorem cramer_sound {T : Tab} {g : Geo} {ut un uf : Nat → Nat → Nat → Pro
   simp only [real_inner_comm] at this ⊢
   linarith
 
+omit [Shape] in
 /-- The line relation, real form: for `d1, d2` in the plane of the normal `A`, with
 `D = det(d1, d2, A)`, the view `A × B` is a combination of `d1`, `d2`. -/
 private theorem line_id (A B d1 d2 w : ℝ³) (h1 : ⟪A, d1⟫ = 0) (h2 : ⟪A, d2⟫ = 0) :

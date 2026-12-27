@@ -22,13 +22,12 @@ The tie view of `(t, f)` is `u'(eps) = w + eps sigma d` with `w = N_t x D_f` and
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H29.SAT
 namespace Minimality.SignSAT
-variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
+variable [Shape]
 variable {x : Fin 7 → ℝ³}
 
 /-! ### The vectors of the tie view -/
@@ -42,38 +41,47 @@ noncomputable def Lf (n a D : ℝ³) : ℝ := det3 n a D
 /-- The second level of a facing at the tie view: `K(s) = |N_t|^2 <D_f, N_s> - <N_t, D_f> <N_t, N_s>`. -/
 noncomputable def Kf (n a D : ℝ³) : ℝ := ⟪n, n⟫ * ⟪D, a⟫ - ⟪n, D⟫ * ⟪n, a⟫
 
+omit [Shape] in
 /-- First level: `<a, n x D> = - L`. -/
 private theorem inner_cross_eq_Lf (n a D : ℝ³) : ⟪a, cross n D⟫ = - Lf n a D := by
   simp only [Lf, det3_expand, inn3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
+omit [Shape] in
 /-- Second level: `<a, d_+> = K`. -/
 private theorem inner_dpl_eq_Kf (n a D : ℝ³) : ⟪a, dpl n D⟫ = Kf n a D := by
   simp only [dpl, Kf, inner_sub_right, inner_smul_right, real_inner_comm a D, real_inner_comm a n]
 
+omit [Shape] in
 private theorem inner_n_cross (n D : ℝ³) : ⟪n, cross n D⟫ = 0 := by
   rw [real_inner_comm]; exact inner_cross_left n D
 
+omit [Shape] in
 private theorem inner_n_dpl (n D : ℝ³) : ⟪n, dpl n D⟫ = 0 := by
   simp only [dpl, inner_sub_right, inner_smul_right]; ring
 
+omit [Shape] in
 private theorem inner_cross_dpl (n D : ℝ³) : ⟪cross n D, dpl n D⟫ = 0 := by
   simp only [dpl, inner_sub_right, inner_smul_right, inner_cross_left, inner_cross_right, mul_zero, sub_zero]
 
+omit [Shape] in
 /-- Lagrange: `<d_+, D> = |n x D|^2`. -/
 private theorem inner_dpl_D (n D : ℝ³) : ⟪dpl n D, D⟫ = ⟪cross n D, cross n D⟫ := by
   simp only [dpl, inner_sub_left, inner_smul_left, conj_trivial, inn3, cross_apply_zero, cross_apply_one,
     cross_apply_two]; ring
 
+omit [Shape] in
 private theorem dpl_ne {n D : ℝ³} (hZ : cross n D ≠ 0) : dpl n D ≠ 0 := by
   intro h
   have := inner_dpl_D n D
   rw [h, inner_zero_left] at this
   exact hZ (inner_self_eq_zero.mp this.symm)
 
+omit [Shape] in
 private theorem ne_of_cross_ne {n D : ℝ³} (hZ : cross n D ≠ 0) : n ≠ 0 := by
   intro h; apply hZ; subst h
-  ext i; fin_cases i <;> simp [cross_apply_zero, cross_apply_one, cross_apply_two]
+  ext i; fin_cases i <;> simp
 
+omit [Shape] in
 /-- **Parallel of two zero levels** (general form): `a` and the nonzero `n` both orthogonal to the orthogonal
 nonzero vectors `w`, `d`: `a` is a multiple of `n`. -/
 private theorem par_of_perp2 {n w d a : ℝ³} (hn : n ≠ 0) (hw : w ≠ 0) (hd : d ≠ 0) (hnw : ⟪n, w⟫ = 0)
@@ -81,6 +89,7 @@ private theorem par_of_perp2 {n w d a : ℝ³} (hn : n ≠ 0) (hw : w ≠ 0) (hd
   parallel_of_perp w d n a d hw hn hnw hnd haw had (by rw [real_inner_comm]; exact hwd)
     (fun h => hd (inner_self_eq_zero.mp h))
 
+omit [Shape] in
 /-- **parallel_of_two_level_zero**: off Z0 (`n x D != 0`), a vector with both levels of the tie view zero is a
 multiple of `n`. -/
 private theorem tie_par {n D a : ℝ³} (hZ : cross n D ≠ 0) (h1 : Lf n a D = 0) (h2 : Kf n a D = 0) :
@@ -89,6 +98,8 @@ private theorem tie_par {n D a : ℝ³} (hZ : cross n D ≠ 0) (h1 : Lf n a D = 
     (by rw [inner_cross_eq_Lf, h1, neg_zero]) (by rw [inner_dpl_eq_Kf, h2])
 
 /-! ### Parallel facets -/
+
+variable [ShapeOK] [RuleData] [RuleOK]
 
 /-- The normal of a facet is not zero. -/
 theorem normal_ne (F : S0xFac Shape.nF fS x) (t : Fin Shape.nF) : F.N t ≠ 0 := by
@@ -116,6 +127,7 @@ theorem antipar_neg (F : S0xFac Shape.nF fS x) {t s : Fin Shape.nF} {r : ℝ} (h
   by_contra hc
   nlinarith [mul_nonneg (not_lt.mp hc) hp.le]
 
+omit [ShapeOK] in
 /-- **antipar_disjoint**: two distinct facets with proportional normals share no vertex. -/
 theorem antipar_disjoint (F : S0xFac Shape.nF fS x) {t s : Fin Shape.nF} {r : ℝ} (hne : t ≠ s)
     (hN : F.N s = r • F.N t) (v : Fin 7) (hvt : v ∈ fS t) (hvs : v ∈ fS s) : False := by
@@ -177,6 +189,7 @@ theorem t36b_geom (F : S0xFac Shape.nF fS x) {t s s2 : Fin Shape.nF} {D : ℝ³}
 def Lex2Sg (bp bq : Bool) (a b : ℝ) : Prop :=
   (bp = true ↔ h21b_LP a b) ∧ (bq = true ↔ h21b_LP (-a) (-b))
 
+omit [Shape] [ShapeOK] [RuleData] [RuleOK] in
 /-- A lex sign of a pair that is not `(0, 0)` has one of its two literals true. -/
 private theorem lex2_nz {bp bq : Bool} {a b : ℝ} (h : Lex2Sg bp bq a b) (hnz : ¬ (a = 0 ∧ b = 0)) :
     bp = true ∨ bq = true := by
@@ -191,6 +204,7 @@ private theorem lex2_nz {bp bq : Bool} {a b : ℝ} (h : Lex2Sg bp bq a b) (hnz :
 /-- The KA real of `(t, f, s)`: `1` under Z0 (`n x D = 0`), `K` off Z0. -/
 def KAsem (n a D : ℝ³) (k : ℝ) : Prop := (cross n D = 0 → k = 1) ∧ (cross n D ≠ 0 → k = Kf n a D)
 
+omit [Shape] [ShapeOK] [RuleData] [RuleOK] in
 /-- The pair of levels of `Fp(s)` is `(0, 0)` only off Z0 with both levels of the facing zero. -/
 private theorem fp_zero {n a D : ℝ³} {σ k : ℝ} (hσ : σ = 1 ∨ σ = -1) (hk : KAsem n a D k)
     (h : -Lf n a D = 0 ∧ σ * k = 0) : cross n D ≠ 0 ∧ Lf n a D = 0 ∧ Kf n a D = 0 := by
@@ -243,6 +257,7 @@ def p36OK (t kind s s2 : Nat) : Bool :=
 def cl36 (kind s s2 : Nat) (fp : Nat → Bool × Bool) : Bool :=
   (fp s).1 || (fp s).2 || (kind == 1 && ((fp s2).1 || (fp s2).2))
 
+omit [ShapeOK] in
 theorem shareV_sound {t s : Nat} (ht : t < Shape.nF) (hs : s < Shape.nF) (h : shareV t s = true) :
     ∃ v : Fin 7, v ∈ fS ⟨t, ht⟩ ∧ v ∈ fS ⟨s, hs⟩ := by
   simp only [shareV, List.any_eq_true, List.mem_range, Bool.and_eq_true] at h

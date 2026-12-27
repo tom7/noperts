@@ -16,13 +16,11 @@ import Mathlib.Algebra.Order.Star.Int
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace Topology
 open Classical Filter
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
 namespace Minimality.SignSAT
-variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK]
 variable {x : Fin 7 → ℝ³}
 
 /-! ### The lex sign -/
@@ -128,6 +126,9 @@ private theorem Rtie_eq (g : Geo) (t f q : Nat) : Rtie g t f q = ⟪Gv g t f, g.
   unfold Rtie Gv
   by_cases hz : Z0 g t f <;> simp [hz, Rr]
 
+section
+variable [Shape]
+
 theorem dv_EI (g : Geo) {a b : Nat} (ha : a < 7) (hb : b < 7) (hab : a < b) :
     g.dv (EI a b) = g.x a - g.x b := by
   have h := vv_EI g hab hb
@@ -138,6 +139,7 @@ theorem dv_ne {g : Geo} (hG : GeoOK g) {f : Nat} (hf : f < 21) : g.dv f ≠ 0 :=
   have := hG.hv f hf
   simpa [Geo.vv, hf] using this
 
+omit [Shape] in
 theorem Rff_pos {g : Geo} {t f : Nat} (hv : g.dv f ≠ 0) : 0 < Rtie g t f f := by
   unfold Rtie
   by_cases hz : Z0 g t f
@@ -198,6 +200,7 @@ private theorem fam34_core {g : Geo} (hG : GeoOK g) {t f : Nat} (hf : f < 21) (s
 /-- `cl` covers one of the clauses of `S`. -/
 def anyCovW (cl : List LitW) (S : List (List LitW)) : Bool := S.any (coversW cl)
 
+omit [Shape] in
 theorem anyCovW_holds {ρ : W → Bool} (hP : ProperW ρ) {cl : List LitW} {S : List (List LitW)}
     (h : anyCovW cl S = true) (hS : ∀ s ∈ S, HoldsW ρ s) : HoldsW ρ cl := by
   obtain ⟨s, hs, hc⟩ := List.any_eq_true.mp h
@@ -219,6 +222,7 @@ theorem fam34_sound {g : Geo} (hG : GeoOK g) {t f sd a b c : Nat} {cl : List Lit
 
 /-! ### Family 35: second order axioms -/
 
+omit [Shape] in
 private theorem HoldsW_append {ρ : W → Bool} {a b : List LitW} : HoldsW ρ (a ++ b) ↔ HoldsW ρ a ∨ HoldsW ρ b := by
   unfold HoldsW
   constructor
@@ -229,6 +233,8 @@ private theorem HoldsW_append {ρ : W → Bool} {a b : List LitW} : HoldsW ρ (a
   · rintro (⟨l, h, e⟩ | ⟨l, h, e⟩)
     · exact ⟨l, List.mem_append.mpr (Or.inl h), e⟩
     · exact ⟨l, List.mem_append.mpr (Or.inr h), e⟩
+
+end
 
 private theorem not_holds_append {ρ : W → Bool} {a b : List LitW} (h : ¬ HoldsW ρ (a ++ b)) :
     ¬ HoldsW ρ a ∧ ¬ HoldsW ρ b := by
@@ -336,6 +342,9 @@ private theorem sign_core {W A R B : ℝ} (hW : 0 < W) (e : B * W = A * R) {s1 s
     by_contra hR; have h' : 0 ≤ R := not_lt.mp hR
     nlinarith [mul_pos hB hW, mul_nonneg (neg_nonneg.mpr hA.le) h']
 
+section
+variable [Shape]
+
 /-- Family 35 kind 0: `Z0 -> P(f,b) = 0`, as the clauses `{-z, -P.p}`, `{-z, -P.q}`. -/
 private theorem z0_rows (g : Geo) (t f b : Nat) :
     ∀ c ∈ [[(Z0L t f).neg, (liftS (PS t f b)).1.neg], [(Z0L t f).neg, (liftS (PS t f b)).2.neg]],
@@ -387,7 +396,8 @@ private theorem rh_rows {g : Geo} (t f x b : Nat) {s1 s2 : Int} (hs1 : s1 = 1 �
   simpa [Rtie, hz] using key
 
 /-- Family 35 kind 2 (KA rows). -/
-private theorem ka_rows {g : Geo} (hG : GeoOK g) {t f s b : Nat} (hf : f < 21) (hb : b < 21) {view : Nat} {k : Int}
+private theorem ka_rows [ShapeOK] [OriTabOK]
+    {g : Geo} (hG : GeoOK g) {t f s b : Nat} (hf : f < 21) (hb : b < 21) {view : Nat} {k : Int}
     (hl : lsOK t s view k = true) {s1 s2 : Int} (hs1 : s1 = 1 ∨ s1 = -1)
     (hs2 : s2 = -1 ∨ s2 = 0 ∨ s2 = 1) :
     ∀ c ∈ forceL ([(liftS (lsS view k f)).1, (liftS (lsS view k f)).2] ++ neSg (liftS (PS t f b)) s1 ++
@@ -437,7 +447,8 @@ def chk35 (kind t f x b : Nat) (s1 s2 : Int) (view : Nat) (k : Int) (cl : List L
   ok35 kind t f x b s1 s2 view k && anyCovW cl (cands35 kind t f x b s1 s2 view k)
 
 /-- **Family 35 soundness** (all kinds, both `Z0` branches). -/
-theorem fam35_sound {g : Geo} (hG : GeoOK g) {kind t f x b : Nat} {s1 s2 : Int} {view : Nat} {k : Int}
+theorem fam35_sound [ShapeOK] [OriTabOK]
+    {g : Geo} (hG : GeoOK g) {kind t f x b : Nat} {s1 s2 : Int} {view : Nat} {k : Int}
     {cl : List LitW} (h : chk35 kind t f x b s1 s2 view k cl = true) : HoldsW (rhoW g) cl := by
   unfold chk35 at h
   rw [Bool.and_eq_true] at h
@@ -478,9 +489,11 @@ def FpW (t f sd view : Nat) (k : Int) (s : Nat) : S3W :=
   lexSW (negSW (liftS (lsS view k f))) (kSW sd (KS t f s))
 
 /-- `Fp(s)` is the lex sign of `(-L(s,f), sigma K(s))`, with the `Z0` convention `K = 1` (`Ktie`). -/
-theorem FpW_lex {g : Geo} (hG : GeoOK g) {t s view : Nat} {k : Int} (hl : lsOK t s view k = true)
+theorem FpW_lex [ShapeOK] [OriTabOK] {g : Geo} (hG : GeoOK g) {t s view : Nat} {k : Int} (hl : lsOK t s view k = true)
     {f : Nat} (hf : f < 21) (sd : Nat) :
     LexSg (rhoW g) (FpW t f sd view k s) (-Ls g t s f) (sdR sd * Ktie g t f s) :=
   lexS_sound (rhoW_proper g) (rhoW_gateOK g) (ls_sound hG.hF hG.hO hl hf).neg (kSW_sg sd (SgW_KA g t f s))
+
+end
 
 end Minimality.SignSAT

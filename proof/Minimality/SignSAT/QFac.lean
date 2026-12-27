@@ -15,14 +15,15 @@ opposite sides of a quadrilateral.  At a line view `⟪N_A, u⟫` is the facing 
 
 set_option autoImplicit false
 open scoped RealInnerProductSpace
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
 namespace Minimality.SignSAT
-variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK] [TieData] [TieOK]
+variable [Shape]
 
 /-- The sign of `det3 (d e1) (d e2) (N A)` for two edges of facet `A`. -/
 def kapS (A e1 e2 : Nat) : S3 := if oppSides A e1 e2 then atomS (V.kv A e1 e2) else cS (Aconst A e1 e2)
+
+variable [TieData]
 
 /-- The sign of `⟪N A, u⟫` at the view of a `Q` variable. -/
 def facU (kind key A : Nat) : S3 :=
@@ -40,8 +41,10 @@ def chk45 (kind key e1 e2 A : Nat) (cl : List LitW) : Bool :=
   (decide (kind = 0 ∧ key < nV) || decide (kind = 1 ∧ key / 32 < Shape.nF ∧ key % 32 < 21)) &&
   anyCovW cl (rows45 kind key e1 e2 A)
 
+omit [TieData] in
 /-- `kapS` tells the truth. -/
-private theorem kapS_sound {g : Geo} (hO : OriOK g) {A e1 e2 : Nat} (h : oppSides A e1 e2 = true ∨ Aconst A e1 e2 ≠ 0) :
+private theorem kapS_sound [OriTabOK]
+    {g : Geo} (hO : OriOK g) {A e1 e2 : Nat} (h : oppSides A e1 e2 = true ∨ Aconst A e1 e2 ≠ 0) :
     Sg3 (rho g) (kapS A e1 e2) (det3 (g.dv e1) (g.dv e2) (g.N A)) := by
   unfold kapS
   by_cases ho : oppSides A e1 e2 = true
@@ -50,6 +53,8 @@ private theorem kapS_sound {g : Geo} (hO : OriOK g) {A e1 e2 : Nat} (h : oppSide
   · have ho' : oppSides A e1 e2 = false := by simpa using ho
     simp only [ho', Bool.false_eq_true, ite_false]
     exact Sg3_of_mulpos (rho_proper g) (Aconst_sound hO A e1 e2 (h.resolve_left ho))
+
+variable [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK] [TieOK]
 
 /-- `facU` tells the truth. -/
 private theorem facU_sound {g : Geo} (hG : GeoOK g) {kind key A : Nat} (hA : A < Shape.nF)

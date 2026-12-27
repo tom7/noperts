@@ -19,13 +19,11 @@ DESIGN sections 2 to 4 and 3 in particular.  For a facet `t` and a difference `f
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Classical
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
 namespace Minimality.SignSAT
-variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK]
 variable {x : Fin 7 → ℝ³}
 
 /-! ### The vectors and numbers -/
@@ -146,6 +144,8 @@ noncomputable def lexLtT (g : Geo) (t f sd p q : Nat) : Prop :=
 /-- The four pairs of an alternation are not lex less-than at the tie view. -/
 noncomputable def yT (g : Geo) (t f sd p1 p2 q1 q2 : Nat) : Bool :=
   decide (¬ lexLtT g t f sd p1 q1 ∧ ¬ lexLtT g t f sd p1 q2 ∧ ¬ lexLtT g t f sd p2 q1 ∧ ¬ lexLtT g t f sd p2 q2)
+
+variable [Shape]
 
 /-- The vector `v` of a `qv` variable: kind 0 (line view, `key` = the VIEW number `e` in `21 .. 35`, as the encoder's
 `Qget(0, e, ..)` with `LA[e], LB[e]`): the view `vv e = N_A x N_B` for `lines[e - 21] = (A, B)` (J5 fix: J3a had the line
@@ -330,6 +330,7 @@ def lsLineChk (t s view : Nat) (k : Int) : Bool :=
     ((decide ((Shape.lines.getD (view - 21) (0, 0)) = (t, s)) && decide (k = 1)) ||
      (decide ((Shape.lines.getD (view - 21) (0, 0)) = (s, t)) && decide (k = -1)))
 
+omit [Shape] in
 private theorem Ls_eq_inner (g : Geo) (t s x : Nat) : Ls g t s x = ⟪cross (g.N t) (g.N s), g.dv x⟫ := rfl
 
 /-- **`LS` for a non-adjacent pair** (line view): `lineS(t,s,x) = k T(view,x)`, for a difference `x < 21`. -/
@@ -356,6 +357,7 @@ private theorem ls_line_sound (g : Geo) {t s view : Nat} {k : Int} (h : lsLineCh
     rw [e] at T'
     exact T'
 
+omit [Shape] in
 private theorem EA_EB_lt7 : ∀ e < 21, EA e < 7 ∧ EB e < 7 := by decide
 
 /-- Check of an `LS` line for an adjacent pair sharing the edge `view < 21`: with `p = EA view`, `q = EB view`, there are
@@ -371,7 +373,7 @@ def lsAdjChk (t s view : Nat) (k : Int) : Bool :=
     (List.range Shape.nF).any fun f => inF f (EA view) && !inF f (EB view)
 
 /-- **`LS` for an adjacent pair** (shared edge `view`): `lineS(t,s,x) = k T(view,x)`, `k = CE` of the encoder, for `x < 21`. -/
-private theorem ls_adj_sound {g : Geo} (hF : FacOK g) (hO : OriOK g) {t s view : Nat} {k : Int}
+private theorem ls_adj_sound [ShapeOK] [OriTabOK] {g : Geo} (hF : FacOK g) (hO : OriOK g) {t s view : Nat} {k : Int}
     (h : lsAdjChk t s view k = true) {x : Nat} (hx : x < 21) :
     Sg3 (rho g) (lsS view k x) (Ls g t s x) := by
   simp only [lsAdjChk, Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_true, decide_eq_true_eq,
@@ -435,7 +437,7 @@ def lsOK (t s view : Nat) (k : Int) : Bool := lsLineChk t s view k || lsAdjChk t
 
 /-- **`LS` soundness** for any `LS t s view k` line that passes `lsOK`: `lineS(t,s,x) = k T(view,x)` as three valued signs
 (for differences `x < 21`). -/
-theorem ls_sound {g : Geo} (hF : FacOK g) (hO : OriOK g) {t s view : Nat} {k : Int}
+theorem ls_sound [ShapeOK] [OriTabOK] {g : Geo} (hF : FacOK g) (hO : OriOK g) {t s view : Nat} {k : Int}
     (h : lsOK t s view k = true) {x : Nat} (hx : x < 21) :
     SgW (rhoW g) (liftS (lsS view k x)) (Ls g t s x) := by
   unfold lsOK at h
