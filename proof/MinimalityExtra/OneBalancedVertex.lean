@@ -6,7 +6,7 @@ public import MinimalityExtra.CentersOfABipyramid
 /-!
 # Bipyramids over a pentagon with one balanced vertex
 
-Proofs of `BipyramidHasAQuadrilateralOutlineNextToAWideAngle`, `BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert` and `BipyramidWithOneBalancedVertexIsLocallyRupert`.
+Proof of `BipyramidHasAQuadrilateralOutlineNextToAWideAngle`, and parts of the proofs of `BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert` and `BipyramidWithOneBalancedVertexIsLocallyRupert`. The other parts are in `TwoWideAngles`.
 
 - `br`: The side of the plane through an edge parallel to `P - Q`. It is the determinant of two vectors in the projection along `P - Q`.
 - `Ring`: A bipyramid over the pentagon `A B C D E` with the apexes `P`, `Q`. `a` is the normal of the face `ABP`, `a'` is the normal of `ABQ`, and so on. They are normalized such that the product with `P - Q` is `1` or `-1`. `Ring.rot`, `Ring.mirror`: The symmetries.
@@ -601,11 +601,6 @@ theorem _root_.MinimalityExtra.bipyramidHasAQuadrilateralOutlineNextToAWideAngle
     convert this using 1
     module
 
-theorem _root_.MinimalityExtra.bipyramidWithoutAQuadrilateralOutlineIsLocallyRupert : BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert := by
-  intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o h1 h4 nC h
-  exact Faces.isLocallyRupert ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4⟩ h1 h4 (fun ⟨u, C⟩ => nC ⟨u, outline_of C⟩)
-    (h.imp (fun ⟨u, C⟩ => ⟨u, cen_of C⟩) fun h ⟨u, C⟩ => h ⟨u, outline_of C⟩)
-
 /-- The vertex `0` is balanced. -/
 theorem Faces.bal (F : Faces x U V) (h1 : O x 1 2 * O x 1 3 ≤ 0) (h4 : O x 4 3 * O x 4 2 ≤ 0) : Bal x U V := by
   have key : ∀ {x U V}, Good x U V → O x 1 2 * O x 1 3 ≤ 0 → O x 4 3 * O x 4 2 ≤ 0 → 0 < O x 0 1 * O x 0 2 ∧ 0 < O x 0 4 * O x 0 3 := fun {x U V} G h1 h4 => by
@@ -644,9 +639,19 @@ theorem Faces.finish (F : Faces x U V) (h1 : O x 1 2 * O x 1 3 ≤ 0) (h4 : O x 
     exact W.elim nC h
   · exact .inr h
 
-theorem _root_.MinimalityExtra.bipyramidWithOneBalancedVertexIsLocallyRupert : BipyramidWithOneBalancedVertexIsLocallyRupert := by
-  intro x U V a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 o h1 h4 hw hn h L
-  have F : Faces x U V := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4⟩
+/-- At most one of the outlines around `1` and `4` occurs, and one of the outlines around `0`, `2`, `3` is as in the last condition. -/
+theorem Faces.oneBalanced (F : Faces x U V) (h1 : O x 1 2 * O x 1 3 ≤ 0) (h4 : O x 4 3 * O x 4 2 ≤ 0)
+    (hw : ⟪V 0, x 2 - x 3⟫ < 0 ∨ ⟪U 0, x 2 - x 3⟫ < 0 ∨ 0 < ⟪V 4, x 2 - x 3⟫ ∨ 0 < ⟪U 4, x 2 - x 3⟫)
+    (hn : ∀ r : ℝ, 0 < r →
+      let v := r • (x 6 - x 0) - (x 1 - x 0)
+      let v' := r • (x 5 - x 0) - (x 1 - x 0)
+      let w := r • (x 6 - x 0) - (x 4 - x 0)
+      let w' := r • (x 5 - x 0) - (x 4 - x 0)
+      ¬ (⟪U 2, v⟫ = 0 ∧ ⟪V 2, v⟫ < 0 ∧ 0 < ⟪V 3, v⟫ ∧ 0 < ⟪U 4, v⟫) ∧
+      ¬ (⟪V 2, v'⟫ = 0 ∧ ⟪U 2, v'⟫ < 0 ∧ 0 < ⟪U 3, v'⟫ ∧ 0 < ⟪V 4, v'⟫) ∧
+      ¬ (⟪U 2, w⟫ = 0 ∧ ⟪V 2, w⟫ < 0 ∧ 0 < ⟪V 1, w⟫ ∧ 0 < ⟪U 0, w⟫) ∧
+      ¬ (⟪V 2, w'⟫ = 0 ∧ ⟪U 2, w'⟫ < 0 ∧ 0 < ⟪U 1, w'⟫ ∧ 0 < ⟪V 0, w'⟫))
+    (h : (∃ u, HasOutline x u ![4, 5, 1, 6]) ∨ (¬ ∃ u, HasOutline x u ![1, 5, 3, 6]) ∨ ¬ ∃ u, HasOutline x u ![2, 5, 4, 6]) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
   have W := F.bal h1 h4
   have h' : (∃ u, Cen x 4 1 5 6 u) ∨ (¬ ∃ u, Cen x 1 3 5 6 u) ∨ ¬ ∃ u, Cen x 2 4 5 6 u :=
     h.imp (fun ⟨u, C⟩ => ⟨u, cen_of C⟩) (Or.imp (fun h ⟨u, C⟩ => h ⟨u, outline_of C⟩) fun h ⟨u, C⟩ => h ⟨u, outline_of C⟩)
@@ -706,20 +711,10 @@ theorem ex_noView (r : ℝ) (r0 : 0 < r) :
   simp [ex, exU, exV, PiLp.inner_apply, Fin.sum_univ_three]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> intros <;> linarith
 
-/-- The hypotheses of `BipyramidWithOneBalancedVertexIsLocallyRupert` hold for `ex`. -/
-theorem ex_isLocallyRupert (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (ex i)) := by
-  have F := ex_faces
-  exact bipyramidWithOneBalancedVertexIsLocallyRupert ex exU exV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ex_side1 ex_side4 ex_wrong ex_noView (.inl ⟨_, outline_of ex_cen0⟩) L
-
 /-- The outline around `4` does not occur in `ex`. -/
 theorem ex_no4 : ¬ ∃ u, HasOutline ex u ![3, 5, 0, 6] := fun ⟨_, C⟩ =>
   (ex_faces.bal ex_side1 ex_side4).pair (cen_of C) ex_cen1 ex_wrong (fun ⟨r, r0, h⟩ => (ex_noView r r0).1 h) (fun ⟨r, r0, h⟩ => (ex_noView r r0).2.1 h)
     (fun ⟨r, r0, h⟩ => (ex_noView r r0).2.2.1 h) (fun ⟨r, r0, h⟩ => (ex_noView r r0).2.2.2 h)
-
-/-- The hypotheses of `BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert` hold for `ex`. -/
-theorem ex_isLocallyRupert' (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (ex i)) := by
-  have F := ex_faces
-  exact bipyramidWithoutAQuadrilateralOutlineIsLocallyRupert ex exU exV F.a0 F.a1 F.a2 F.a3 F.a4 F.b0 F.b1 F.b2 F.b3 F.b4 ex_side1 ex_side4 ex_no4 (.inl ⟨_, outline_of ex_cen0⟩) L
 
 /-- The hypotheses of `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert` hold for `ex`, with the outlines `1 5 3 6` and `4 5 2 6`. -/
 theorem ex_isLocallyRupert'' (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (ex i)) := by

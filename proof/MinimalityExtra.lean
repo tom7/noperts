@@ -11702,6 +11702,123 @@ def TricappedWithLinearMotionAndSlopesIsLocallyRupert : Prop :=
 
 end LinearMotion
 
+section LinearMotionInACell
+
+/-! ## The linear motion in a larger set of views
+
+The solid, the numbers of the caps and the vectors `l`, `m`, `w` from the hub to `1`, `2`, `3` are those of `TricappedWithLinearMotionIsLocallyRupert`. There the view is `z w - l`. Here it is `y m + z w - l`, for all `y` and `z` that show the same five faces. -/
+
+open scoped RealInnerProductSpace
+
+/-- **A linear motion in all views with the same visible faces.** Look along `y m + z w - l`. The first six inequalities for `y` and `z` say that the faces `123`, `136`, `235`, `035`, `036` are visible or seen from the side, and that the other five faces are hidden or seen from the side. Choose numbers `c₁`, `c₂`, `c₃` and `p`, `q`. If ten numbers are positive, then the solid is locally Rupert. The motion is that of `TricappedWithLinearMotionIsLocallyRupert`, which is the case `y = 0`.
+
+If `y ≥ 0`, then the first and the fifth inequality follow from the others.
+
+On the screen, `l` is the same as `y m + z w`, so we use the coordinates for the basis `m`, `w`. There the corners `0, 6, 1, 2, 5` of the outline are `(0, 0)`, `(b₂₁ y - d₂, b₂₁ z + b₂₃) / D₂`, `(y, z)`, `(1, 0)`, `(b₁₂ - d₁ y, b₁₃ - d₁ z) / D₁`.
+The ten numbers `T X Y D r s t` have the same meaning as for `y = 0`: `(X, Y)` is the direction of a side, and `r`, `s`, `t` are the products of `D` times a corner with `l`, `m`, `w`.
+
+For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(5,0,3)`, `(5,1,5)`, `(0,0,4)`, with the caps `4`, `5`, `6` at `(19/4,3/20,59/20)`, `(-5/3,2/3,3)`, `(5/2,-1/4,2)`. Then `d₁, b₁₂, b₁₃ = 3/2, 1, 1`, and `d₂, b₂₁, b₂₃ = 1, 3, 1`, and `d₃, b₃₁, b₃₂ = 1/2, 8, 3/2`. The products `l·l, l·m, l·w, m·m, m·w, w·w` are `34, 40, 12, 51, 20, 16`.
+Take `y, z = 1/6, 1`, and `c₁, c₂, c₃ = 2, 5, 0`, and `p, q = 13, -8`. The smallest of the ten numbers is `1/2`. Here the face `136` is seen from the side, because `d₂ = 1` and `z = 1`.
+
+Why: If all six inequalities are strict, then the outline is the pentagon `0, 6, 1, 2, 5`, and the proof is the same as for `y = 0`. If some are equalities, make `z` a little larger. Then the first five become strict, and the sixth and the ten numbers do not change much. -/
+def TricappedWithLinearMotionInACellIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    ∀ y z : ℝ, 1 ≤ y + z → y ≤ d₂ * (y + z - 1) → b₁₃ ≤ d₁ * z → b₂₁ * y < d₂ → 0 ≤ b₂₃ * y + d₂ * z → d₃ * (y + z - 1) < z →
+    ∀ c₁ c₂ c₃ p q : ℝ,
+    let D₁ := 1 - d₁ + b₁₂ + b₁₃
+    let D₂ := 1 - d₂ + b₂₁ + b₂₃
+    let ll := ⟪x 1 - x 0, x 1 - x 0⟫
+    let lm := ⟪x 1 - x 0, x 2 - x 0⟫
+    let lw := ⟪x 1 - x 0, x 3 - x 0⟫
+    let mm := ⟪x 2 - x 0, x 2 - x 0⟫
+    let mw := ⟪x 2 - x 0, x 3 - x 0⟫
+    let ww := ⟪x 3 - x 0, x 3 - x 0⟫
+    let T := fun X Y D r s t : ℝ => Y * (D * p - c₁ * t + c₃ * r + y * (c₂ * t - c₃ * s)) - X * (D * q + (c₁ - z * c₃) * s - c₂ * r + z * c₂ * t)
+    let hub := fun X Y => T X Y 1 0 0 0
+    let one := fun X Y => T X Y 1 ll lm lw
+    let two := fun X Y => T X Y 1 lm mm mw
+    let five := fun X Y => T X Y D₁ (-(d₁ * ll) + b₁₂ * lm + b₁₃ * lw) (-(d₁ * lm) + b₁₂ * mm + b₁₃ * mw) (-(d₁ * lw) + b₁₂ * mw + b₁₃ * ww)
+    let six := fun X Y => T X Y D₂ (b₂₁ * ll - d₂ * lm + b₂₃ * lw) (b₂₁ * lm - d₂ * mm + b₂₃ * mw) (b₂₁ * lw - d₂ * mw + b₂₃ * ww)
+    0 < hub (b₂₁ * y - d₂) (b₂₁ * z + b₂₃) ∧ 0 < six (b₂₁ * y - d₂) (b₂₁ * z + b₂₃) →
+    0 < six (D₂ * y - (b₂₁ * y - d₂)) (D₂ * z - (b₂₁ * z + b₂₃)) ∧ 0 < one (D₂ * y - (b₂₁ * y - d₂)) (D₂ * z - (b₂₁ * z + b₂₃)) →
+    0 < one (1 - y) (-z) ∧ 0 < two (1 - y) (-z) →
+    0 < two (b₁₂ - d₁ * y - D₁) (b₁₃ - d₁ * z) ∧ 0 < five (b₁₂ - d₁ * y - D₁) (b₁₃ - d₁ * z) →
+    0 < five (d₁ * y - b₁₂) (d₁ * z - b₁₃) ∧ 0 < hub (d₁ * y - b₁₂) (d₁ * z - b₁₃) →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **The same motion, if a cap slides along a side.** Look along `v = y m + z w - l` with `0 ≤ y < 1`, as in `TricappedWithLinearMotionInACellIsLocallyRupert`. Choose the rotation, that is the numbers `c₁`, `c₂`, `c₃`. Let `(X j, Y j)` be the velocity of the vertex `j` on the screen, in the coordinates for the basis `m`, `w`, if the hub is at rest. We can add any shift. Choose the shift such that the cap `6` slides along the side `61` with the speed `ξ`. If nine inequalities are true, then the solid is locally Rupert.
+
+The slopes of the sides `06`, `61`, `12`, `25`, `50` are `-G`, `B`, `-C`, `D`, `-E`. The slope `G` does not occur in the inequalities.
+
+For example, take the solid of the example for `TricappedWithLinearMotionInACellIsLocallyRupert`, with `y, z = 1/6, 1`, and `c₁, c₂, c₃ = 1, 6, -1`, and `ξ = 1`. Then `B, C, D, E` are `0`, `6/5`, `2/3`, `2/3`. The velocities `(X j, Y j)` of `1`, `2`, `5`, `6` are `(-82/3, -52)`, `(-63/2, -18)`, `(5/9, 248/3)`, `(-355/24, -37/2)`.
+
+Why: There are ten inequalities, for both ends of the five sides. With this shift, the one for the cap `6` on `61` is an equality, but a small additional shift makes it strict and keeps the others. Three more follow from the signs of the horizontal velocities:
+* The cap `6` moves to the right, and `-G < B`. So it moves to the inner side of `06`. The hub moves to the right, and `-G < -E`. So it is enough that the hub moves to the inner side of `50`.
+* The cap `5` moves to the right, and `-E ≤ D`. So it is enough that it moves to the inner side of `25`.
+* The corner `1` moves to the left, and `-C < B`. So it is enough that it moves to the inner side of `61`. -/
+def TricappedWithASlidingCapIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    ∀ y z : ℝ, 0 ≤ y → y < 1 → y ≤ d₂ * (y + z - 1) → b₁₃ ≤ d₁ * z → b₂₁ * y < d₂ → d₃ * (y + z - 1) < z → d₁ < 1 + b₁₃ + d₁ * y →
+    ∀ c₁ c₂ c₃ ξ : ℝ,
+    let g := fun i j => ⟪x i - x 0, x j - x 0⟫
+    let X := fun j => c₃ * g 1 j - c₁ * g 3 j + y * (c₂ * g 3 j - c₃ * g 2 j)
+    let Y := fun j => c₁ * g 2 j - c₂ * g 1 j + z * (c₂ * g 3 j - c₃ * g 2 j)
+    let B := (b₂₃ * (z - 1) - (d₂ - 1) * z) / (d₂ + (1 + b₂₃ - d₂) * y)
+    let C := z / (1 - y)
+    let D := (d₁ * z - b₁₃) / (1 + b₁₃ - d₁ + d₁ * y)
+    let E := (d₁ * z - b₁₃) / (b₁₂ - d₁ * y)
+    0 < ξ → X 6 < ξ → X 6 - X 5 < ξ → ξ < X 6 - X 1 →
+    -E * (ξ - X 6) < B * ξ - Y 6 →
+    D * (ξ - X 6 + X 5) < B * ξ - Y 6 + Y 5 →
+    D * (ξ - X 6 + X 2) < B * ξ - Y 6 + Y 2 →
+    B * ξ - Y 6 + Y 2 < -C * (ξ - X 6 + X 2) →
+    Y 1 - Y 6 < B * (X 1 - X 6) →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **Seventeen inequalities, linear in the lengths and angles.** Suppose that the caps are in the order `b₁₂ ≤ d₁`, `b₂₃ ≤ d₂`, `1 ≤ d₂`, `d₃ ≤ 1`, and not both `b₁₂ = d₁` and `d₃ = 1`, and not both `b₁₃ = d₁` and `d₂ = 1`. Look along `v = y m + w - l` with `y = d₂ / (2 b₂₁)`, and take the rotation of `TricappedWithASlidingCapIsLocallyRupert` with `c₂ = 2 b₂₁ / d₂ + η`, `c₁ = 1 + y c₂ - θ`, `c₃ = -θ`, where `θ` and `η` are formulas in the numbers of the caps and one constant `K`.
+The speed `ξ` of the cap `6` has four lower bounds and four upper bounds. If every lower bound is smaller than every upper bound, and one more inequality is true, then the solid is locally Rupert. For fixed caps and fixed `K`, all 17 inequalities are linear in the six products of `l`, `m`, `w`.
+
+Every number `K` is allowed. In the examples that we tried, `K = 5` was a good choice.
+
+The lower bounds are `0`, `X 6`, `X 6 - X 5` and `(Y 6 + E X 6) / (B + E)`. The last one is written without the denominator. So the statement is also true if `B + E ≤ 0`. The upper bounds are `Cm`, `Dm` (for the corner `2` on `12` and on `25`), `DL` (for the cap `5` on `25`), and `Xl` (the corner `1` moves to the left).
+
+For example, take the solid of the example for `TricappedWithLinearMotionInACellIsLocallyRupert`, and `K = 5`. Then `y, θ, η = 1/6, 15/32, 3/16`. The largest lower bound is `0`, and the smallest upper bound is `Xl = 2049/256`.
+
+Why: With this rotation, the velocity of a point `P` is `(θ v·P - w·P, m·P + c₂ v·P)`. The inequalities of `TricappedWithASlidingCapIsLocallyRupert` are bounds for `ξ`, because `-C < B < D`. Take `ξ` a little smaller than the smallest upper bound.
+If the solid is not locally Rupert, then the order of the caps gives the conditions for the view: `b₁₃ ≤ d₁` (`OuterFacesOfTricappedNoperts`: the caps are never in a cyclic order), and `d₁ < 1 + b₁₃` (`TricappedWithHillAtTheLevelOfACornerIsLocallyRupert`), and `y < 1/2` because the solid is convex at the edge `03`. -/
+def TricappedWithSeventeenInequalitiesIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → 1 ≤ d₂ → d₃ ≤ 1 → d₃ < 1 ∨ b₁₂ < d₁ → b₁₃ < d₁ ∨ 1 < d₂ →
+    ∀ K : ℝ,
+    let y := d₂ / (2 * b₂₁)
+    let B := -(d₂ - 1) / (d₂ + (1 + b₂₃ - d₂) * y)
+    let C := 1 / (1 - y)
+    let D := (d₁ - b₁₃) / (1 + b₁₃ - d₁ + d₁ * y)
+    let E := (d₁ - b₁₃) / (b₁₂ - d₁ * y)
+    let θ := K * (d₃ / b₃₁) / D
+    let η := K * (d₃ / b₃₁) / (1 + D)
+    let v := y • (x 2 - x 0) + (x 3 - x 0) - (x 1 - x 0)
+    let X := fun j => θ * ⟪v, x j - x 0⟫ - ⟪x 3 - x 0, x j - x 0⟫
+    let Y := fun j => ⟪x 2 - x 0, x j - x 0⟫ + (2 * b₂₁ / d₂ + η) * ⟪v, x j - x 0⟫
+    let Cm := -(Y 2 - Y 6 + C * (X 2 - X 6)) / (B + C)
+    let Dm := (Y 2 - Y 6 - D * (X 2 - X 6)) / (D - B)
+    let DL := (Y 5 - Y 6 - D * (X 5 - X 6)) / (D - B)
+    let Xl := X 6 - X 1
+    (∀ U ∈ ({Cm, Dm, DL, Xl} : Set ℝ), 0 < U ∧ X 6 < U ∧ X 6 - X 5 < U ∧ Y 6 + E * X 6 < (B + E) * U) →
+    Y 1 - Y 6 < B * (X 1 - X 6) →
+    IsLocallyRupert (Finset.univ.image x)
+
+end LinearMotionInACell
+
 section SectionOfABipyramid
 
 open scoped RealInnerProductSpace
@@ -11934,18 +12051,43 @@ def BipyramidHasAQuadrilateralOutlineNextToAWideAngle : Prop :=
     o 1 0 * o 1 4 ≤ 0 →
     (∃ u, HasOutline x u ![0, 5, 2, 6]) ∨ ∃ s : ℝ, 0 < s ∧ s < 1 ∧ HasOutline x (x 4 - (s • x 5 + (1 - s) • x 6)) ![3, 5, 0, 6]
 
-/-- **Two neighboring wide angles, and a missing outline.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The pentagon does not have to be flat. We say that a vertex of the pentagon has an outline if there is a view in which its four neighbors are the outline. Suppose that:
+/-- **Two neighboring wide angles, and the bends of the pentagon.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The pentagon does not have to be flat. We say that a vertex of the pentagon has an outline if there is a view in which its four neighbors are the outline. Suppose that:
+* The plane of `1`, `5`, `6` does not have `2` and `3` strictly on the same side, and the plane of `4`, `5`, `6` does not have `3` and `2` strictly on the same side. So in the projection along `56`, the angles from `1` over `2` to `3` and from `2` over `3` to `4` are at least 180 degrees.
+* The paths `0 1 2 3` and `2 3 4 0` in the pentagon are not both right-handed screws, and they are not both left-handed screws. (A path `i j k l` is a screw of one or the other kind if the determinant of its three steps is positive or negative. If it is zero, the four points are in a plane. This is allowed.)
+
+Then `1` or `4` has an outline. These are the other neighbors of `2` and `3`. No length and no angle in space occurs in this statement.
+
+An example is given by the points `(2, 1, 0)`, `(2, 0, -1)`, `(0, -1, 0)`, `(-3, 1, 2)`, `(0, 2, 0)`, `(0, 0, 2)`, `(0, 0, -3)`. Here `4` has an outline and `1` does not. The second condition is necessary: For the points `(1, 3, 1)`, `(-1, 2, 1)`, `(-2, -2, -1)`, `(1, -2, 0)`, `(2, 3, 1)`, `(0, 0, 2)`, `(0, 0, -1)` the first one is true, and neither `1` nor `4` has an outline.
+
+Why: Suppose that `1` and `4` do not have an outline. By the proof of `BipyramidHasAQuadrilateralOutlineNextToAWideAngle`, this fixes the order of the vertices `4`, `0`, `1` in the projection. Go from the view along the edge `01` to the view along the edge `40`, such that the direction in the projection is between those of the two edges. In all these views one can choose the height of the direction such that the faces at `01` and `12` are on one side of the outline, or seen from the side, and those at `34` and `40` are on the other side. Only the two faces at the edge `23` are missing. If both are like the faces at `01`, this is the outline around `4`, and if both are like the faces at `40`, this is the outline around `1`. The two screws say in which order `235` and `236` change on the way. If they are not of the same kind, then there is a view in which `235` is between the faces `405` and `015`, or one of the two ends of the way is good enough. In this view the height can be chosen such that `235` and `236` are both visible or both hidden. -/
+def BipyramidHasAnOutlineNextToTwoWideAngles : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    let o := fun k i => det3 (x 5 - x k) (x 6 - x k) (x i - x k)
+    o 1 2 * o 1 3 ≤ 0 → o 4 3 * o 4 2 ≤ 0 →
+    det3 (x 1 - x 0) (x 2 - x 1) (x 3 - x 2) * det3 (x 3 - x 2) (x 4 - x 3) (x 0 - x 4) ≤ 0 →
+    (∃ u, HasOutline x u ![0, 5, 2, 6]) ∨ ∃ u, HasOutline x u ![3, 5, 0, 6]
+
+/-- **Two neighboring wide angles, and a missing outline.** The solid and the words are those of `BipyramidHasAnOutlineNextToTwoWideAngles`. Suppose that:
 * The plane of `1`, `5`, `6` does not have `2` and `3` strictly on the same side, and the plane of `4`, `5`, `6` does not have `3` and `2` strictly on the same side. So both planes meet the edge `23`. In the projection along `56`, the angles from `1` over `2` to `3` and from `2` over `3` to `4` are at least 180 degrees.
 * The vertex `4` does not have an outline.
-* The vertex `0` has an outline, or the vertex `3` does not have one.
+* The vertex `0` has an outline, or the vertex `3` does not have one, or the vertex `1` does not have one.
 
 Then the solid is locally Rupert, and so is every image of it under a linear bijection. No length and no angle in space occurs in this statement.
 
-An example is given by the points `(1, 0, 0)`, `(0, -3, -1)`, `(-1, -2, 2)`, `(0, 1, 1)`, `(1, 2, 0)`, `(0, 0, 3)`, `(0, 0, -3)`. Here all vertices of the pentagon except `4` have an outline.
+So if the first condition is true and the solid is not locally Rupert, then one of these is true: `1` and `4` both have an outline, or exactly `1`, `2`, `3` have one, or exactly `2`, `3`, `4` have one.
+
+An example is given by the points `(1, 3, 1)`, `(-1, 2, 1)`, `(-2, -2, -1)`, `(1, -2, 0)`, `(2, 3, 1)`, `(0, 0, 2)`, `(0, 0, -1)`. Here `2` and `3` have an outline, and no other vertex of the pentagon has one. For the points `(1, 0, 0)`, `(0, -3, -1)`, `(-1, -2, 2)`, `(0, 1, 1)`, `(1, 2, 0)`, `(0, 0, 3)`, `(0, 0, -3)`, all vertices except `4` have one.
 
 Why: By `BipyramidHasAQuadrilateralOutlineNextToAWideAngle` for the angle at `3`, the vertex `2` has an outline, in a view in the plane of `2`, `5`, `6`.
 * If `3` does not have an outline, then the same statement for the angle at `2` gives an outline for `1`, in a view in the plane of `1`, `5`, `6`. The outlines `1 5 3 6` and `0 5 2 6` of these two views satisfy the conditions of `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert`.
-* If `0` and `3` have outlines, take a view `y` with all faces at `3` hidden and all others visible, and a view `z` with all faces at `0` visible and all others hidden. On the way from `y` to `z` only the two faces at the edge `12` change from visible to hidden. As long as the line `56` on the screen has `1` and `2` not on different sides, this is a view of the wanted kind for `3`. Otherwise go to the view where `1` is on this line. There the faces at `12` are visible like those at `01`, so the outline is still `2 5 4 6`. The outlines `1 5 3 6` and `4 5 2 6` satisfy the conditions of the same statement. -/
+* If `0` and `3` have outlines, take a view `y` with all faces at `3` hidden and all others visible, and a view `z` with all faces at `0` visible and all others hidden. On the way from `y` to `z` only the two faces at the edge `12` change from visible to hidden. As long as the line `56` on the screen has `1` and `2` not on different sides, this is a view of the wanted kind for `3`. Otherwise go to the view where `1` is on this line. There the faces at `12` are visible like those at `01`, so the outline is still `2 5 4 6`. The outlines `1 5 3 6` and `4 5 2 6` satisfy the conditions of the same statement.
+* If `1` and `4` do not have an outline, use the pentagon `0 1 2 3 4` as the first outline in `TwoOutlinesWithOppositeTurnsAreLocallyRupert`, and an outline around `2` or `3` as the second one.
+  - The view with the outline `0 1 2 3 4` is the line from an apex to the point where the plane of `2`, `5`, `6` meets the segment `13`, or the same for `3` and the segment `24`. If this point is too far from the line `56`, then this is not a view of the pentagon. But this does not happen for both vertices, if the apex for `2` is `5` and the apex for `3` is `6`, or the other way round.
+  - By `BipyramidHasAnOutlineNextToTwoWideAngles`, the paths `0 1 2 3` and `2 3 4 0` are screws of the same kind. So in the view along the edge `12`, the pentagon turns to one side at the corners `3` and `4`. It also does so at the corner `0`, or else the same is true for the view along the edge `34`. These two views are limits of views with the outline around `2` and around `3`.
+  - If the good segment and the good edge belong to different vertices, there is another limit view with the turns to one side: In the case of `2` and the segment `13` it is in the plane of a face at the edge `12`, along a line from `2` to a point of an edge from `1` to an apex. It is on the line in which this plane meets the plane of a face at `01`, or it is the edge from `2` to the apex. If the turns in the last view are not to one side, then `1` has an outline next to the view along `01`.
+  - For the views along `12` and `34` we also need this: Take the plane that contains the line `56` and is parallel to `12`. The vertex `4` is in it, or on the side of `1` and `2`. The same holds for `1` and the edge `34`. If this is not true, then the outlines `1 5 3 6` and `2 5 4 6` satisfy the conditions of `TwoQuadrilateralsWithACommonDiagonalAreLocallyRupert`. -/
 def BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
     IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
@@ -11953,20 +12095,22 @@ def BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert : Prop :=
     let o := fun k i => det3 (x 5 - x k) (x 6 - x k) (x i - x k)
     o 1 2 * o 1 3 ≤ 0 → o 4 3 * o 4 2 ≤ 0 →
     (¬ ∃ u, HasOutline x u ![3, 5, 0, 6]) →
-    ((∃ u, HasOutline x u ![4, 5, 1, 6]) ∨ ¬ ∃ u, HasOutline x u ![2, 5, 4, 6]) →
+    ((∃ u, HasOutline x u ![4, 5, 1, 6]) ∨ (¬ ∃ u, HasOutline x u ![2, 5, 4, 6]) ∨ ¬ ∃ u, HasOutline x u ![0, 5, 2, 6]) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
 /-- **Bipyramids over a pentagon with one balanced vertex.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. `U i` and `V i` are the outer normals of the faces at the side from `i` to `i + 1` of the pentagon, with the apex `5` and with the apex `6`. A vertex `k` of the pentagon is balanced if the plane of `k`, `5`, `6` separates its two next vertices in one direction from the two in the other direction. Suppose that:
 * The planes of `1`, `5`, `6` and of `4`, `5`, `6` both meet the edge `23`. Then `0` is balanced, and no other vertex is.
 * One of the four faces at the two sides of the pentagon at `0` has the wrong order of distances: Of the vertices `2` and `3`, the one that is next to the side has the larger distance.
 * None of the four views at `0` in `OutlinesOnBothSidesOfAVertexGiveAView` exists. (There are two views in that statement, and two more if the apexes are exchanged.)
-* There is a view with the outline `4 5 1 6`, around `0`. Or there is no view with the outline `1 5 3 6`, around `2`. Or there is no view with the outline `2 5 4 6`, around `3`.
+* There is a view with the outline `4 5 1 6`, around `0`. Or there is no view with the outline `1 5 3 6`, around `2`. Or there is no view with the outline `2 5 4 6`, around `3`. Or there are no views with the outlines `0 5 2 6` and `3 5 0 6`, around `1` and `4`.
 
 Then the solid is locally Rupert, and so is every image of it under a linear bijection.
 
-An example is given by the points `(1, 0, 0)`, `(0, -3, -1)`, `(-1, -2, 2)`, `(0, 1, 1)`, `(1, 2, 0)`, `(0, 0, 3)`, `(0, 0, -3)`. Here the first of the three outlines in the last condition exists.
+So if the first three conditions are true and the solid is not locally Rupert, then there are such outlines around exactly three vertices of the pentagon, and these are `1`, `2`, `3` or `2`, `3`, `4`.
 
-Why: By `OutlinesOnBothSidesOfAVertexGiveAView`, the vertices `1` and `4` do not both have such an outline. The hypotheses do not change if the pentagon is reversed. So suppose that `4` does not have one. Then `2` has one, by `BipyramidHasAQuadrilateralOutlineNextToAWideAngle` for the wide angle at `3`. So `0` has one or `3` does not, and `BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert` can be used. -/
+An example is given by the points `(1, 0, 0)`, `(0, -3, -1)`, `(-1, -2, 2)`, `(0, 1, 1)`, `(1, 2, 0)`, `(0, 0, 3)`, `(0, 0, -3)`. Here the first of the outlines in the last condition exists.
+
+Why: By `OutlinesOnBothSidesOfAVertexGiveAView`, the vertices `1` and `4` do not both have such an outline. The hypotheses do not change if the pentagon is reversed. So suppose that `4` does not have one. Then `2` has one, by `BipyramidHasAQuadrilateralOutlineNextToAWideAngle` for the wide angle at `3`. So `0` has one, or `3` or `1` does not, and `BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert` can be used. -/
 def BipyramidWithOneBalancedVertexIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
     IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
@@ -11983,7 +12127,7 @@ def BipyramidWithOneBalancedVertexIsLocallyRupert : Prop :=
       ¬ (⟪V 2, v'⟫ = 0 ∧ ⟪U 2, v'⟫ < 0 ∧ 0 < ⟪U 3, v'⟫ ∧ 0 < ⟪V 4, v'⟫) ∧
       ¬ (⟪U 2, w⟫ = 0 ∧ ⟪V 2, w⟫ < 0 ∧ 0 < ⟪V 1, w⟫ ∧ 0 < ⟪U 0, w⟫) ∧
       ¬ (⟪V 2, w'⟫ = 0 ∧ ⟪U 2, w'⟫ < 0 ∧ 0 < ⟪U 1, w'⟫ ∧ 0 < ⟪V 0, w'⟫)) →
-    ((∃ u, HasOutline x u ![4, 5, 1, 6]) ∨ (¬ ∃ u, HasOutline x u ![1, 5, 3, 6]) ∨ ¬ ∃ u, HasOutline x u ![2, 5, 4, 6]) →
+    ((∃ u, HasOutline x u ![4, 5, 1, 6]) ∨ (¬ ∃ u, HasOutline x u ![1, 5, 3, 6]) ∨ (¬ ∃ u, HasOutline x u ![2, 5, 4, 6]) ∨ (¬ ∃ u, HasOutline x u ![0, 5, 2, 6]) ∧ ¬ ∃ u, HasOutline x u ![3, 5, 0, 6]) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
 end OneBalancedVertex

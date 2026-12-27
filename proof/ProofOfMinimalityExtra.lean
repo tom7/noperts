@@ -207,6 +207,7 @@ public import MinimalityExtra.FourViews
 public import MinimalityExtra.OneCloseOuterFace
 public import MinimalityExtra.LinearMotion
 public import MinimalityExtra.LinearMotionSlopes
+public import MinimalityExtra.LinearMotionInACell
 public import MinimalityExtra.WallsInTheOtherOrder
 public import MinimalityExtra.ThreeWalls
 public import MinimalityExtra.FourWalls
@@ -217,6 +218,7 @@ public import MinimalityExtra.ViewAlongAnApexEdge
 public import MinimalityExtra.CentersOfABipyramid
 public import MinimalityExtra.CommonDiagonal
 public import MinimalityExtra.OneBalancedVertex
+public import MinimalityExtra.TwoWideAngles
 public import MinimalityExtra.FiveWrongOrdersAlgebra
 public import MinimalityExtra.FiveWrongOrdersChart
 public import MinimalityExtra.FiveWrongOrders
@@ -4060,10 +4062,6 @@ example : MinimalityExtra.BipyramidWithoutAQuadrilateralOutlineIsLocallyRupert :
 example : MinimalityExtra.BipyramidWithOneBalancedVertexIsLocallyRupert := MinimalityExtra.bipyramidWithOneBalancedVertexIsLocallyRupert
 /-- info: 'MinimalityExtra.bipyramidWithOneBalancedVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithOneBalancedVertexIsLocallyRupert
-/-- info: 'MinimalityExtra.OneBalancedVertex.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneBalancedVertex.ex_isLocallyRupert
-/-- info: 'MinimalityExtra.OneBalancedVertex.ex_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneBalancedVertex.ex_isLocallyRupert'
 /-- info: 'MinimalityExtra.OneBalancedVertex.ex_isLocallyRupert''' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneBalancedVertex.ex_isLocallyRupert''
 /-- info: 'MinimalityExtra.OneBalancedVertex.ex'_outline' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -4105,3 +4103,39 @@ example : MinimalityExtra.BipyramidWithAnOutlineAndTwoMissingOnesIsLocallyRupert
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.FiveWrongOrders.exB_isLocallyRupert
 /-- info: 'MinimalityExtra.FiveWrongOrders.exC_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.FiveWrongOrders.exC_isLocallyRupert
+
+example : MinimalityExtra.BipyramidHasAnOutlineNextToTwoWideAngles := MinimalityExtra.bipyramidHasAnOutlineNextToTwoWideAngles
+/-- info: 'MinimalityExtra.bipyramidHasAnOutlineNextToTwoWideAngles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidHasAnOutlineNextToTwoWideAngles
+/-- info: 'MinimalityExtra.TwoWideAngles.exT_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoWideAngles.exT_isLocallyRupert
+/-- info: 'MinimalityExtra.TwoWideAngles.exT_no0' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoWideAngles.exT_no0
+/-- info: 'MinimalityExtra.TwoWideAngles.exB_outline' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoWideAngles.exB_outline
+/-- info: 'MinimalityExtra.TwoWideAngles.exB_no1' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoWideAngles.exB_no1
+/-- info: 'MinimalityExtra.TwoWideAngles.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoWideAngles.ex_isLocallyRupert
+
+example : MinimalityExtra.TricappedWithLinearMotionInACellIsLocallyRupert := MinimalityExtra.tricappedWithLinearMotionInACellIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithLinearMotionInACellIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithLinearMotionInACellIsLocallyRupert
+example : MinimalityExtra.TricappedWithASlidingCapIsLocallyRupert := MinimalityExtra.tricappedWithASlidingCapIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithASlidingCapIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithASlidingCapIsLocallyRupert
+example : MinimalityExtra.TricappedWithSeventeenInequalitiesIsLocallyRupert := MinimalityExtra.tricappedWithSeventeenInequalitiesIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithSeventeenInequalitiesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSeventeenInequalitiesIsLocallyRupert
+/-- info: 'Minimality.LinearMotionInACell.tricappedWithLinearMotion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotionInACell.tricappedWithLinearMotion
+/-- info: 'Minimality.LinearMotionInACell.isLocallyRupert_of_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotionInACell.isLocallyRupert_of_seventeen
+/-- info: 'Minimality.LinearMotionInACell.slopeB_add_slopeE_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotionInACell.slopeB_add_slopeE_neg
+/-- info: 'Minimality.LinearMotionInACell.exS_tests' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotionInACell.exS_tests
+/-- info: 'Minimality.LinearMotionInACell.exS_speed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotionInACell.exS_speed
+/-- info: 'Minimality.LinearMotionInACell.exS_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotionInACell.exS_seventeen
