@@ -138,9 +138,9 @@ theorem exists_free {l r c γ σ N K F V J I P Q : ℝ} (hγ : 0 < γ) (hc : c =
   refine ⟨L, C, ?_, ?_, by linarith only [hC1], ?_, ?_⟩
   · have : (L * r + C) * (γ * Q) = N * (V * γ * Q - ((1 + σ) * J * Q + r * (J ^ 2 + V * γ ^ 2))) := by
       linear_combination r * hL1 + Q * hC1 + J * Q * hr
-    have := mul_pos hN (sub_pos.2 h10)
+    have h' := mul_pos hN (sub_pos.2 h10)
     by_contra! h
-    nlinarith [mul_nonneg h hγQ.le]
+    linarith only [this, h', mul_nonneg h hγQ.le]
   · have : (L * l + C) * (γ * Q) = N * (((r - σ) * J + V * γ) * Q - l * (J ^ 2 + V * γ ^ 2)) := by
       linear_combination l * hL1 + Q * hC1 + J * Q * hl
     exact pos_of_mul_pos_left (by rw [this]; exact mul_pos hN (sub_pos.2 h9)) hγQ.le
@@ -263,11 +263,11 @@ theorem isRupert_of_slide (hdet : det3 a b c ≠ 0) {y l W ρ e σ κ F J Q V : 
   -- the weak inequalities at the corners, in the coordinates of the screen
   have A1 : γ * (lam * P - N * V * h₂ + C + σ * (F * K)) + X * (F * K) < 0 := by rw [hI] at g5; linarith only [g5]
   have A2 : 0 < -(h₂ * (lam * P - N * V * h₂ + C + σ * (F * K))) - (1 - X) * (F * K) := by
-    have : 0 ≤ (F * K) * (X - γ) := mul_nonneg hFK (by linarith)
+    have h : 0 ≤ (F * K) * (X - γ) := mul_nonneg hFK (by linarith only [hX])
     refine pos_of_mul_pos_right (a := γ) ?_ hγ0.le
     have := mul_lt_mul_of_pos_left A1 hc0
     rw [hc] at this ⊢
-    nlinarith
+    linarith only [h, this]
   have B1 : γ * (C - N * V - σ * K) + X * -K < 0 := by
     have := mul_pos hIJ hK0
     rw [hI] at this; linarith only [g3, this]
