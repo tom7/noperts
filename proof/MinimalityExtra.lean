@@ -9723,18 +9723,18 @@ def TwoComparisonsNextToAHubEdge : Prop :=
     b₁₂ < d₁ → 0 ≤ t → t * (1 - s) < d₁ - b₁₂ → t * (1 - s) < 1 - d₃ → t * (b₂₁ + b₂₃ - d₂) < b₂₁ →
     ⟪u, x 5⟫ < ⟪u, x 6⟫ → ⟪u, x 2⟫ < ⟪u, x 6⟫ → IsLocallyRupert (Finset.univ.image x)
 
-/-- **Two caps of similar size.** Suppose that the plane of the face `035` is closer to `1` than to `2` (`b₁₂ < d₁`), that the plane of the outer face `124` is closer to the hub than to `3` (`d₃ < 1`), and that `b₁₃ - b₂₃ ≤ (1 - d₂ / b₂₁) (d₁ + b₂₁)`. Then the solid is locally Rupert, for all lengths and angles.
+/-- **Two caps of similar size.** Suppose that the plane of the face `035` is not farther from `1` than from `2` (`b₁₂ ≤ d₁`), that the plane of the outer face `124` is closer to the hub than to `3` (`d₃ < 1`), and that `b₁₃ - b₂₃ ≤ (1 - d₂ / b₂₁) (d₁ + b₂₁)`. Then the solid is locally Rupert, for all lengths and angles.
 
 For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, with the caps `4`, `5`, `6` at `(2,4,-1)/7`, `(-3,2,2)/2`, `(4,-2,1)/5`. The numbers are `d₁, b₁₂, b₁₃ = 3, 2, 2`, and `d₂, b₂₁, b₂₃ = 1, 2, 1/2`, and `d₃, b₃₁, b₃₂ = 1/2, 1, 2`. The last condition is
 `3/2 ≤ 5/2`. So this solid and all its linear images are locally Rupert.
 
-Why: Take any view of `TwoComparisonsNextToAHubEdge` with `t > 0`. By the condition, the two comparisons follow from three inequalities: `2` is not higher than `5` in the view along `03` (see `HeightsInTheViewAlongAHubEdge`), and the direction in which we turn has nonnegative products with `x 3 - x 0` and `x 3 - x 2`. -/
+Why: If `b₁₂ = d₁`, use `TricappedWithFaceParallelToABaseEdgeIsLocallyRupert`. Otherwise take any view of `TwoComparisonsNextToAHubEdge` with `t > 0`. By the condition, the two comparisons follow from three inequalities: `2` is not higher than `5` in the view along `03` (see `HeightsInTheViewAlongAHubEdge`), and the direction in which we turn has nonnegative products with `x 3 - x 0` and `x 3 - x 2`. -/
 def TricappedWithTwoSimilarCapsIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
     (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
       ∃ m, IsOuterNormal x t m) →
     IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    b₁₂ < d₁ → d₃ < 1 → b₁₃ - b₂₃ ≤ (1 - d₂ / b₂₁) * (d₁ + b₂₁) → IsLocallyRupert (Finset.univ.image x)
+    b₁₂ ≤ d₁ → d₃ < 1 → b₁₃ - b₂₃ ≤ (1 - d₂ / b₂₁) * (d₁ + b₂₁) → IsLocallyRupert (Finset.univ.image x)
 
 /-- **A region of sizes of the three caps.** The numbers of the caps are as in `TricappedWithTwoSimilarCapsIsLocallyRupert`, but the last condition there may be wrong. Suppose that `b₁₂ < d₁` and `b₂₃ ≤ d₂`, and that some `t > 0` satisfies seven inequalities between `t` and the nine numbers: the three upper bounds of
 `TwoComparisonsNextToAHubEdge`, and four inequalities that say that the two comparisons there are true. Then the solid is locally Rupert, for all lengths and angles.
@@ -9898,5 +9898,151 @@ def BipyramidWithTwoWallsAndALowCornerIsLocallyRupert : Prop :=
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
 end AnglesAtAVertexOfABipyramid
+
+section FaceParallelToABaseEdge
+
+/-! ## A face at the hub that is parallel to an edge of the base
+
+The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, as in `OuterFacesOfTricappedNoperts`. The vertex `0` is the *hub*, and `123` is the *base*. The numbers of the caps are those of `IsCapWithNumbers`. -/
+
+open scoped RealInnerProductSpace
+
+/-- **A face at the hub is parallel to an edge of the base.** The plane of the face `035` has the distances `b₁₂ : d₁` from `1` and `2`. Suppose that these are equal: The face is parallel to the edge `12`. Then the solid is locally Rupert, for all lengths and angles, with one possible exception:
+The outer face `124` is parallel to the edge `03` (`d₃ = 1`), and `b₃₂ < d₁`. In this case we do not know the answer. By symmetry the same is true for all six numberings. The numbers of the cap `6` are not needed.
+
+For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, with the caps `4`, `5`, `6` at `(2,4,-1)/7`, `(-1,1,2)/3`, `(4,-2,1)/5`. Then `d₁ = b₁₂ = 1`, and `d₃ = 1/2`, `b₃₂ = 2`. So this solid and all its linear images are locally Rupert. If the cap `4` is at
+`(2,5,-2)/6`, then `d₃ = 2`, and the solid is also locally Rupert.
+
+Why: Suppose that it is not. Look along the edge `12`, with `2` in front. The last part of `OuterFacesOfTricappedNoperts` says on which side of the hub the cap `4` is. At the tie it is true for both directions of the view, so the cap `4` has the height of the hub, and then `1` and `3` are lower. Tilt the view a little.
+* Let `d₃ < 1`. Hide the corner `2`. The outline is the pentagon `1, 3, 5, 0, 4`. The caps `4` and `5` are not lower than the hub. If `1` is higher than `3`, then take the level of `1`, which leaves the shadow through the side `35`. The cap `4` is farther than `1` from this side, so `LevelLineOfRimIsLocallyRupert` applies.
+  If `3` is higher than `1`, then take the level of `3` and the side `14`. Both comparisons of the distances are the same inequality, and in the limit it is `d₃ < 1`. If `d₃ = 1`, then it is `d₁ ≤ b₃₂`.
+* Let `1 < d₃`. Tilt the view such that the outer face `124` is visible, and the caps `5` and `6` are hidden. The outline is the quadrilateral `3, 1, 4, 0`. Here `3` is lower than the hub, and `1` is lower than the cap `4`. So there is one hill. -/
+def TricappedWithFaceParallelToABaseEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    b₁₂ = d₁ → d₃ ≠ 1 ∨ d₁ ≤ b₃₂ → IsLocallyRupert (Finset.univ.image x)
+
+/-- **A face is visible along a line.** Look along the line in which the planes of the faces `t` and `s` meet, from the side from which the face `t'` is visible. Then the face `o` is visible. This is `IsHiddenAlong` with the other sign. If the face `o` is parallel to the line, then it is neither hidden nor visible. -/
+def IsVisibleAlong (x : Fin 7 → ℝ³) (t s t' o : Finset (Fin 7)) : Prop :=
+  ∀ m n m' k : ℝ³, IsOuterNormal x t m → IsOuterNormal x s n → IsOuterNormal x t' m' → IsOuterNormal x o k →
+    ∀ u : ℝ³, ⟪m, u⟫ = 0 → ⟪n, u⟫ = 0 → 0 < ⟪m', u⟫ → 0 < ⟪k, u⟫
+
+/-- **The ranking of the caps is strict.** Let the solid be a tetrahedron with three caps that is not locally Rupert. The notation is that of `OuterFacesOfTricappedNoperts`: `a` is a corner of the base, `p` is the cap on `0ab`, `q` is the cap on `0ac`, and `bco` is the outer face across the base. There are two views at `a`. If
+`p` has a larger value than `q`, then the outer face is hidden in the view along the plane of `0ap`, and not hidden in the view along the plane of `0aq`. Here we add: It is visible in the second view, if it is not parallel to the edge `0a`. So it is not seen from the side.
+
+For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, with the caps `4`, `5`, `6` at `(2,4,-1)/7`, `(-1,1,2)/3`, `(4,-2,1)/5`. At the corner `3`, the outer face `124` is hidden in the view along the plane of `036`, and seen from the side in the view along the plane of `035`.
+It is not parallel to the edge `03`. So the solid and all its linear images are locally Rupert.
+
+Why: The outer face `bco` contains the edge `bc`. It is seen from the side only if we look along this edge. Then the face `0aq` is parallel to `bc`, and `TricappedWithFaceParallelToABaseEdgeIsLocallyRupert` applies. -/
+def OuterFacesOfTricappedNopertsAreVisibleInOneView : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ s ∈ ({(1, 2, 3, 4, 5, 6), (1, 3, 2, 6, 5, 4), (2, 3, 1, 5, 6, 4), (2, 1, 3, 4, 6, 5), (3, 1, 2, 6, 4, 5), (3, 2, 1, 5, 4, 6)} :
+        Finset (Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7 × Fin 7)),
+      let (a, b, c, p, o, q) := s
+      (∀ k, IsOuterNormal x {b, c, o} k → ⟪k, x a - x 0⟫ ≠ 0) → ⟪x a - x 0, x c - x 0⟫ < ⟪x a - x 0, x b - x 0⟫ →
+        IsVisibleAlong x {0, a, q} {1, 2, 3} {0, a, p} {b, c, o}
+
+end FaceParallelToABaseEdge
+
+section LargeCoordinates
+
+/-! ## A tip and two triangles with coefficients larger than one
+
+The solid is `tipAndTwoTriangles p q`, the type of the Septopert: the tip `0`, the vertices `p 0`, `p 1`, `p 2` next to it, and `A i = ∑ m, q i m • p m`. The coefficients are positive. In the Septopert they are smaller than `1`. Here some of the coefficients outside the diagonal are `1` or
+larger. Often no length and no angle is needed.
+
+The numbers `a l m = q l m / (∑ n, q l n - 1)` are used in some statements. For `m ≠ i` they are the coordinates of the direction from `p i` to `A l`, divided by a positive number such that the sum of the three coordinates is `1`. The numbers `a l l` are the piercing numbers of
+`ThreeStripsAtTheTipIsLocallyRupert`. -/
+
+open scoped RealInnerProductSpace
+
+/-- **A view between two edge views.** Take the direction from `p i` to `A j` and the direction from `p i` to `A k`, and a view `u` between them, or with a larger coordinate `j` or `k`. More precisely, let `u = ∑ l, r l • p l`, where `r` satisfies the inequalities below for some `z` between `0` and `1`.
+(If `r i` is smaller than `a i i`, then `u` must be the mean of the two directions with the weights `1 - z` and `z`.) If `p j` is lower than `A k` in the direction `u`, and `A j` is higher than `p k` or higher than `A k`, then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+For example, let `q l l = 1 / 2` and `q l m = 5 / 4` for `l ≠ m`. Then `a l l = 1 / 4` and `a l m = 5 / 8`, and `z = 1 / 2`, `r i = 1 / 8`, `r j = r k = 7 / 16` is possible.
+
+Why: Next to `u` there is a view with the outline `p j`, `p k`, `A j`, `A k`. If `r i = 0`, then the outline also has the corner `0` between `p j` and `p k`. Some faces can be edge-on at `u`, but one small tilt makes all of them visible or hidden in the right way. By the conditions on the heights, two
+corners that are not neighbors are never both peaks. If the tip is a corner, then it is lower than `p j` or `p k`, because `u` is a positive combination of the two. So there is one hill (`OneHillNextToAViewIsLocallyRupert`). -/
+def ViewBetweenTwoEdgeViewsIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j k : Fin 3) (z : ℝ) (r : Fin 3 → ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    i ≠ j → j ≠ k → i ≠ k → 0 ≤ z → z ≤ 1 →
+    let a := fun l m => q l m / (∑ n, q l n - 1)
+    let A := fun l => ∑ m, q l m • p m
+    let u := ∑ l, r l • p l
+    r i + r j + r k = 1 → 0 ≤ r i → r i ≤ a i i →
+    (1 - z) * a j j + z * a k j ≤ r j → r j ≤ a i j → (1 - z) * a j k + z * a k k ≤ r k → r k ≤ a i k →
+    (r i = a i i ∨ r j = (1 - z) * a j j + z * a k j ∧ r k = (1 - z) * a j k + z * a k k) →
+    ⟪p j, u⟫ < ⟪A k, u⟫ → (⟪p k, u⟫ < ⟪A j, u⟫ ∨ ⟪A k, u⟫ < ⟪A j, u⟫) → IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **Right angles at the tip, and a reciprocal pair of large coefficients.** Suppose that `p 0`, `p 1`, `p 2` are perpendicular to each other. Their lengths are arbitrary. If `q j k` and `q k j` are at least `1`, and if some `z` between `0` and `1` satisfies the last three inequalities, then the solid is
+locally Rupert.
+
+For example, let `q l l = 1 / 2` and `q l m = 5 / 4` for `l ≠ m`, and `z = 1 / 2`. The last three inequalities are `7 / 16 ≤ 5 / 8`, `7 / 16 ≤ 5 / 8` and `7 / 8 ≤ 1`.
+
+Why: By the three inequalities there is a view `u` as in `ViewBetweenTwoEdgeViewsIsLocallyRupert`. For right angles, the height of `∑ m, v m • p m` in the direction `u` is the sum of `v m * r m * ‖p m‖ ^ 2`. All three terms are at least as large for `A k` as for `p j`, because `q k j` is at least `1`, and one
+is larger. The same is true for `A j` and `p k`. -/
+def RightAngledTipWithReciprocalLargePairIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j k : Fin 3) (z : ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → i ≠ j → j ≠ k → i ≠ k → 1 ≤ q j k → 1 ≤ q k j → 0 ≤ z → z ≤ 1 →
+    let a := fun l m => q l m / (∑ n, q l n - 1)
+    (1 - z) * a j j + z * a k j ≤ a i j → (1 - z) * a j k + z * a k k ≤ a i k → (1 - z) * (a j j + a j k) + z * (a k j + a k k) ≤ 1 →
+    IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **Right angles at the tip, and three large coefficients.** Suppose that `p 0`, `p 1`, `p 2` are perpendicular to each other. If `q j i`, `q j k` and `q k j` are at least `1`, and also `q k i` is at least `1` or the last inequality is true, then the solid is locally Rupert.
+
+An example with only three large coefficients is `q = ![![1/4, 3/4, 7/8], ![1, 1/4, 1], ![3/4, 1, 1/4]]` with `i`, `j`, `k = 0, 1, 2`. The last inequality is `4 / 5 ≤ 1`.
+
+Why: If the last inequality is true, take `z = 0` in `RightAngledTipWithReciprocalLargePairIsLocallyRupert`. Otherwise take the `z` with equality in the second of the three inequalities there. The first one follows, because `A i` is below the plane of `p i`, `A j`, `A k`. The third one says that `q j i` and `q k i`
+are at least `1`, up to positive factors. -/
+def RightAngledTipWithThreeLargeCoefficientsIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j k : Fin 3), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → i ≠ j → j ≠ k → i ≠ k → 1 ≤ q j i → 1 ≤ q j k → 1 ≤ q k j →
+    (1 ≤ q k i ∨ q j k / (∑ n, q j n - 1) ≤ q i k / (∑ n, q i n - 1)) → IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **Right angles at the tip, and at least five large coefficients.** Suppose that `p 0`, `p 1`, `p 2` are perpendicular to each other. If at most one of the six coefficients outside the diagonal is smaller than `1`, then the solid is locally Rupert. The lengths of the three edges are arbitrary.
+
+An example is `q l l = 1 / 2` and `q l m = 5 / 4` for `l ≠ m`.
+
+Why: Two of the three rows have only large coefficients outside the diagonal, and `RightAngledTipWithThreeLargeCoefficientsIsLocallyRupert` applies to these two. (So it is enough that two rows are like this.) -/
+def RightAngledTipWithFiveLargeCoefficientsIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j : Fin 3), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → (∀ l m, l ≠ m → (l, m) ≠ (i, j) → 1 ≤ q l m) → IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **A cyclic second triangle that is turned a lot, for all lengths and angles.** The solid has the tip `0`, any independent `p 0`, `p 1`, `p 2`, and the three points `d • p i + a • p (i + 1) + b • p (i + 2)` (the indices are modulo `3`), as in `TipAndCyclicTriangleIsLocallyRupert`. If `2 * a < b + d`, then the
+solid is locally Rupert. The first inequalities say that it has the type of the Septopert.
+
+An example is `d = 1 / 4`, `a = 1 / 2`, `b = 7 / 8`. So no coefficient has to be large. If the solid has a third of a turn, then the second triangle is turned by more than 30 degrees from the position opposite to the first one.
+
+Why: Look along `p 2 - p 1`, with a small tilt. The outline is the pentagon `0`, `p 0`, `A 1`, `A 0`, `p 2`. By `ConsecutiveCornersOfAnOutline`, a solid that is not locally Rupert satisfies `0 ≤ ⟪p 2 - p 1, y⟫` for all `y` in a cone. Take the same `y` for the three cyclic orders of the indices. The sum of the
+three products is `(y 2 - y 1) / 2` times the sum of the squared sides of the triangle `p 0`, `p 1`, `p 2`. All other products cancel. For `y = A 1 - A 0` or for `y = (s, -d, -a)` with a large `s`, the vector is in the cone, and `y 2 - y 1` is negative (here `y 0`, `y 1`, `y 2` are the coordinates of `y`). -/
+def TipAndTurnedCyclicTriangleIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (d a b : ℝ), LinearIndependent ℝ p → 0 < d → d < a → 1 < d + a + b → 2 * a < b + d →
+    IsLocallyRupert (tipAndTwoTriangles p ![![d, a, b], ![b, d, a], ![a, b, d]])
+
+/-- **A cyclic second triangle with a large coefficient, for all lengths and angles.** The solid is as in `TipAndTurnedCyclicTriangleIsLocallyRupert`. If `a` or `b` is larger than `1`, then the solid is locally Rupert. The conditions `d < a` and `d < b` only say that it has the type of the Septopert.
+
+An example is `d = 1 / 2`, `a = b = 5 / 4`. For `a = b` the planes and the sides of the two triangles are parallel. The Septopert has `d = 2 / 7` and `a = b = 11 / 14`.
+
+Why: Let `a ≤ b`. If `2 * a < b + d`, use `TipAndTurnedCyclicTriangleIsLocallyRupert`. If `a + b < 1 + 2 * d`, use `ThreeStripsAtTheTipIsLocallyRupert`. If both are equalities, use `TipAndCyclicTriangleIsLocallyRupert`. Otherwise take a view as in `ViewBetweenTwoEdgeViewsIsLocallyRupert`. The outline is the
+quadrilateral `p 1`, `p 2`, `A 1`, `A 2`. By `ConsecutiveCornersOfAnOutline`, a solid that is not locally Rupert has `A 2` not lower than `A 1`. The sum of the three inequalities of this kind is again a multiple of the sum of the squared sides of the triangle, and the factor is negative. -/
+def TipAndCyclicTriangleWithLargeCoefficientIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (d a b : ℝ), LinearIndependent ℝ p → 0 < d → d < a → d < b → (1 < a ∨ 1 < b) →
+    IsLocallyRupert (tipAndTwoTriangles p ![![d, a, b], ![b, d, a], ![a, b, d]])
+
+/-- **A cyclic second triangle with a coefficient of at least one, and right angles at the tip.** This is `TipAndCyclicTriangleWithLargeCoefficientIsLocallyRupert` with the case that the larger one of `a` and `b` is exactly `1`, but only for right angles. The lengths of the three edges are arbitrary.
+
+An example is `d = 1 / 2`, `a = b = 1`.
+
+Why: The proof is the same. For `b = 1` the tip can be a corner of the outline. But `A 2` is higher than `p 1`, because the angles are right and `b` is at least `1`. So if `A 2` were lower than `A 1`, there would be one hill. -/
+def RightAngledTipAndCyclicTriangleIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (d a b : ℝ), LinearIndependent ℝ p → (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → 0 < d → d < a → d < b → (1 ≤ a ∨ 1 ≤ b) →
+    IsLocallyRupert (tipAndTwoTriangles p ![![d, a, b], ![b, d, a], ![a, b, d]])
+
+end LargeCoordinates
 
 end MinimalityExtra

@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.TwoLargeCaps
+public import MinimalityExtra.FaceParallelToABaseEdge
 
 /-!
 # Views next to an edge at the hub of a tetrahedron with three caps
@@ -481,7 +482,9 @@ theorem exists_t {a1 a2 a3 : ℝ} (r n : ℝ) (h1 : 0 < a1) (h2 : 0 < a2) (h3 : 
     ((ev0 (f := fun t => a2 - t * r) (by fun_prop) (by simpa using h2)).and (ev0 (f := fun t => a3 - t * n) (by fun_prop) (by simpa using h3))))).exists
   exact ⟨t, t0, sub_pos.1 t1, sub_pos.1 t2, sub_pos.1 t3⟩
 
-theorem isLocallyRupert_of_similar (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h3 : d 3 < 1) (hE : b 1 3 - b 2 3 ≤ (1 - d 2 / b 2 1) * (d 1 + b 2 1)) : IsLocallyRupert (univ.image x) := by
+theorem isLocallyRupert_of_similar (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h3 : d 3 < 1) (hE : b 1 3 - b 2 3 ≤ (1 - d 2 / b 2 1) * (d 1 + b 2 1)) : IsLocallyRupert (univ.image x) := by
+  rcases h12.eq_or_lt with e | h12
+  · exact FaceParallelToABaseEdge.isLocallyRupert_of_parallel F.T hS.injective e (Or.inl h3.ne)
   by_contra hN
   have h2 := lt_of_fold F h12.le
   have S := exists_turn F h2
@@ -594,7 +597,7 @@ theorem isLocallyRupert_of_region (hS : Solid x) (F : Frame x d b e f g) (h12 : 
   -- otherwise the caps are of similar size
   have E0 : d 1 * κ < D1 - D2 := by
     by_contra h
-    refine hN (isLocallyRupert_of_similar hS F h12 h3 ?_)
+    refine hN (isLocallyRupert_of_similar hS F h12.le h3 ?_)
     rw [hκ', hD1, hD2] at h
     simp only [D] at h
     rw [← hs]
