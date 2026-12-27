@@ -17,7 +17,7 @@ public import Minimality.Type29.KSAT.OneFinal
 public import Minimality.SignCore.Type08
 public import Minimality.Type16UW
 public import Minimality.Type16GenA
-public import Minimality.Type16SAT.Main16
+public import Minimality.SignCore.Type16
 public import Minimality.SignCore.Core09
 public import Minimality.SignCore.Core20
 public import Minimality.Type24SAT.K24.Wire24
@@ -328,8 +328,8 @@ Where the hard types are closed (each proof is complete):
   `Minimality.edgePar_or_farP_idx`): residual special positions refuted from the facets.
 * Type 08: a sign core (`Minimality.H08.SAT.hasInwardMotion_type08`), and the right prisms over a
   quadrilateral by `Minimality.Type08Sp.C2.k20_prism3`.
-* Type 16: one sign-matrix SAT core (`Minimality.H16.SAT.core16One`), and by hand the solids it leaves out
-  (the Slide Lemma and split leaves, `Minimality.H16.SAT.hasInwardMotion_PL_le`).
+* Type 16: a sign core (`Minimality.H16.SAT.hasInwardMotion_type16`), and by the Slide Lemma the positions that
+  it leaves out.
 * Types 02, 09, 18 and 20: a sign core (`SignCore/`), with no position left out.
 * Type 21: the sign-matrix SAT route, with no position left out.
 * Type 24: `not_type24_closed`; closed off the obtuse corner `OB1` by one sign-matrix SAT core
@@ -645,9 +645,8 @@ theorem type29_of_not_hasInwardMotion (V : Finset ℝ³) (hcard : V.card ≤ 7)
     have hgen := noThreeCollinear_seven x hN hx
     exact quadPairPar14 hx hN rfl hR (Minimality.not_quadTripleRect_type14 hx hgen hR)
   · exact big {0, 1, 4, 5, 6} (by decide) (by decide) (by decide)  -- type 15: Theorem A
-  · -- type 16: the sign-matrix SAT route (Type16SAT/Main16): at every metric the solid is closed by the one
-    -- kernel-checked LRAT core `core16One`, or it is on `OnPL16`, closed by the Slide Lemma and split leaves;
-    -- no tie, lex cell or arc cell is needed, only the eight facets of the type (`h16w_mkType16`)
+  · -- type 16: a sign core (SignCore/Type16), and the Slide Lemma for the positions that it leaves out;
+    -- only the eight facets of the type are needed (`h16w_mkType16`)
     obtain ⟨fA, hfA⟩ := hR {0, 2, 3, 5} (by decide)
     obtain ⟨fB, hfB⟩ := hR {1, 3, 5, 6} (by decide)
     obtain ⟨fC, hfC⟩ := hR {0, 2, 4} (by decide)
