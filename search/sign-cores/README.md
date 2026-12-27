@@ -36,9 +36,12 @@ valid.
 `hints/NN.txt` says where the search for type NN starts: `view` and `split`
 lines are directions that are good to look along, for plain and split leaves;
 `r` lines are relations from an earlier core; `c` lines are the exceptions, sets
-of signs for which the core claims nothing. The checker doesn't depend on these
-files. Without the `r` lines (tried for type 09) the search takes longer, and
-the core is about 3 times as large. `make hints09` replaces them by the
-relations of the core that is there. In these files and in the cores, 0 to 20
-are the edges `ab` with `a < b` in lexicographic order, `32 + t` is the normal
-of face `t`, a pair is a cross product, and `-1` stands for no second factor.
+of signs for which the core claims nothing, in the orientation of the type in
+`solid-type.cc` (determinants have the opposite sign in the mirror image).
+`line.h` describes the lines; the programs stop at one that they don't
+understand. The checker doesn't depend on these files. Without the `r` lines
+(tried for type 09) the search takes longer, and the core is about 3 times as
+large. `make hints09` replaces them by the relations of the core that is there.
+In these files and in the cores, 0 to 20 are the edges `ab` with `a < b` in
+lexicographic order, `32 + t` is the normal of face `t`, a pair is a cross
+product, and `-1` stands for no second factor.

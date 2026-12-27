@@ -34,11 +34,11 @@ int Algebra::AtomIndex(const AtomKey &key) {
   const auto it = index.find(key);
   if (it != index.end()) return it->second;
   const auto &[a, b, c, d] = key.v;
-  switch (key.kind) {
-  case AtomKey::DOT: return Dot(a, b).atom;
-  case AtomKey::DET: return Det(a, b, c).atom;
-  default: return Wedge(a, b, c, d).atom;
-  }
+  const Quantity q = key.kind == AtomKey::DOT ? Dot(a, b) :
+    key.kind == AtomKey::DET ? Det(a, b, c) : Wedge(a, b, c, d);
+  CHECK(q.atom >= 0 && atoms[q.atom] == key) << "Not an atom: " <<
+    (int)key.kind << " " << a << " " << b << " " << c << " " << d;
+  return q.atom;
 }
 
 Algebra::Direction Algebra::Cross(int u, int v) const {

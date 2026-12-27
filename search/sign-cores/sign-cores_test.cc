@@ -1,14 +1,20 @@
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <string>
+#include <utility>
 #include <vector>
 
 #include "algebra.h"
 #include "arcfour.h"
 #include "base/logging.h"
 #include "base/print.h"
+#include "line.h"
 #include "menu.h"
 #include "random-solid.h"
+#include "signs.h"
 #include "solid-type.h"
+#include "solver.h"
 
 static double SignOf(double x) { return x < 0.0 ? -1.0 : x > 0.0 ? 1.0 : 0.0; }
 
@@ -85,12 +91,52 @@ static void TestRelations(int number, ArcFour *rc) {
         algebra.atoms.size());
 }
 
+// Whether a sum of three atoms can be zero, if exceptions with one literal say
+// that some of its terms are positive.
+static void TestExceptions() {
+  const SolidType type = GetSolidType(20, false);
+  // A sum around a triangle, where the type forces no sign.
+  auto Free = [&](const Relation &r) {
+      Algebra algebra(type);
+      const std::vector<Term> terms = algebra.Terms(r);
+      for (const Term &t : terms)
+        if (t.atoms[0] < 0 || t.atoms[1] >= 0 ||
+            algebra.impossible[t.atoms[0]] != 0) return false;
+      return r.schema == Relation::TRIANGLE && terms.size() == 3;
+    };
+  const std::vector<Relation> menu = AllRelations(type, AllViews(type));
+  const auto it = std::ranges::find_if(menu, Free);
+  CHECK(it != menu.end());
+
+  for (int num_positive : {0, 1, 2, 3}) {
+    Solver solver(type, {}, 1);
+    solver.AddRelations({*it});
+    solver.UseRelation(0);
+    const std::vector<Term> terms = solver.algebra.Terms(*it);
+    for (int i = 0; i < num_positive; i++) {
+      const KeyClause clause = {{solver.algebra.atoms[terms[i].atoms[0]],
+                                 terms[i].sign > 0 ? POS : NEG}};
+      const Line line = ParseLine("c " + ClauseText(clause));
+      CHECK(line.kind == Line::EXCEPTION && line.clause == clause);
+      std::vector<Literal> literals;
+      for (const auto &[key, signs] : line.clause)
+        literals.push_back({solver.algebra.AtomIndex(key), signs});
+      solver.AddClause(literals);
+    }
+    const Solver::Result expected =
+      num_positive == 3 ? Solver::Result::UNSAT : Solver::Result::SAT;
+    CHECK(solver.Solve(1000) == expected) << num_positive;
+  }
+  Print("Exceptions OK\n");
+}
+
 int main(int argc, char **argv) {
   ArcFour rc("sign-cores");
   for (int number : {2, 8, 9, 16, 18, 20, 21, 24, 29}) {
     TestQuantities(number, &rc);
     TestRelations(number, &rc);
   }
+  TestExceptions();
   Print("OK\n");
   return 0;
 }

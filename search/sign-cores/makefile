@@ -9,14 +9,14 @@ TESTS := sign-cores_test
 
 tests : sign-cores_test.exe
 
-OBJECTS=solid-type.o algebra.o menu.o random-solid.o solver.o
+OBJECTS=solid-type.o algebra.o menu.o random-solid.o solver.o line.o
 
 CC_LIB_OBJECTS=$(CC_LIB)/util.o $(CC_LIB)/arcfour.o $(CC_LIB)/base/logging.o $(CC_LIB)/base/stringprintf.o $(CC_LIB)/ansi.o
 
 %_test.exe : %_test.o $(OBJECTS) $(CC_LIB_OBJECTS)
 	$(CXX) $(CXXFLAGS) $^ -o $@ $(LFLAGS)
 
-write.exe : write.o solid-type.o algebra.o menu.o $(CC_LIB)/bignum/big.o $(CC_LIB_OBJECTS)
+write.exe : write.o $(OBJECTS) $(CC_LIB)/bignum/big.o $(CC_LIB_OBJECTS)
 	$(CXX) $(CXXFLAGS) $^ -o $@ $(LFLAGS)
 
 refine.exe : refine.o $(OBJECTS) $(CC_LIB_OBJECTS)

@@ -30,16 +30,12 @@
 #include "arcfour.h"
 #include "base/logging.h"
 #include "base/print.h"
+#include "line.h"
 #include "randutil.h"
 #include "signs.h"
 #include "solid-type.h"
 #include "timer.h"
 #include "util.h"
-
-struct Literal {
-  int atom = 0;
-  int signs = 0;
-};
 
 // A relation or leaf, as a line of the core file, and its clauses.
 struct Source {
@@ -67,41 +63,32 @@ struct Refiner {
                                                   algebra(type) {
     std::ifstream file(filename);
     std::getline(file, header);
-    std::string line;
-    while (std::getline(file, line)) {
-      if (line.empty() || line[0] == 'x') continue;
-      std::istringstream in(line);
-      std::string word;
-      in >> word;
-      Source source{.line = line};
-      // A clause with one literal: that a square isn't negative.
-      if (word == "c" && line.starts_with("c 1 ")) continue;
-      if (word == "r") {
-        Relation r;
-        int schema, kind;
-        in >> schema >> kind >> r.f.v[0] >> r.f.v[1] >> r.v[0] >> r.v[1] >>
-          r.v[2] >> r.v[3];
-        r.schema = (Relation::Schema)schema;
-        r.f.kind = (Functional::Kind)kind;
-        source.clauses = RelationClauses(algebra.Terms(r));
-      } else {
-        if (word == "l") {
-          int unused;
-          for (int i = 0; i < 7; i++) in >> unused;
-        }
-        int size;
-        in >> size;
+    for (const std::string &text : ReadLines(filename)) {
+      const Line line = ParseLine(text);
+      Source source{.line = text};
+      switch (line.kind) {
+      case Line::LEMMA:
+        // It finds its own.
+        continue;
+      case Line::RELATION:
+        source.clauses = RelationClauses(algebra.Terms(line.relation));
+        break;
+      case Line::EXCEPTION:
+        CheckException(line.clause, &algebra);
+        [[fallthrough]];
+      case Line::LEAF: {
         std::vector<int> clause;
-        while (size--) {
-          AtomKey key;
-          int kind, signs;
-          in >> kind >> key.v[0] >> key.v[1] >> key.v[2] >> key.v[3] >> signs;
-          key.kind = (AtomKey::Kind)kind;
+        for (const auto &[key, signs] : line.clause) {
           const int a = algebra.AtomIndex(key);
           for (int s = 0; s < 3; s++)
             if ((signs >> s) & 1) clause.push_back(Variable(a, s));
         }
         source.clauses = {clause};
+        break;
+      }
+      case Line::VIEW:
+      case Line::SPLIT:
+        LOG(FATAL) << "Not a line of a pool: " << text;
       }
       sources.push_back(source);
     }
@@ -325,12 +312,10 @@ struct Refiner {
       index.emplace((int)sources.size() + i, (int)index.size());
       std::map<int, int> clause;
       for (int v : lemma.literals) clause[(v - 1) / 3] |= 1 << ((v - 1) % 3);
-      out += std::format("x {}", clause.size());
-      for (const auto &[a, signs] : clause) {
-        const AtomKey &k = algebra.atoms[a];
-        out += std::format("  {} {} {} {} {} {}", (int)k.kind, k.v[0], k.v[1],
-                           k.v[2], k.v[3], signs);
-      }
+      KeyClause keys;
+      for (const auto &[a, signs] : clause)
+        keys.emplace_back(algebra.atoms[a], signs);
+      out += "x " + ClauseText(keys);
       out += std::format("  {}", lemma.antecedents.size());
       for (int a : lemma.antecedents) out += std::format(" {}", index.at(a));
       out += "\n";
@@ -410,5 +395,11 @@ int main(int argc, char **argv) {
   }
   CHECK(best.has_value());
   Status(rounds);
+  // The theorem gets stronger without an exception, but its proof by hand
+  // changes, too.
+  for (int i : pool)
+    if (refiner.sources[i].line[0] == 'c' &&
+        !std::ranges::count(best->sources, i))
+      Print("Not needed: {}\n", refiner.sources[i].line);
   return 0;
 }

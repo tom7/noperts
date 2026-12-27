@@ -4,8 +4,8 @@
 // Usage: search.exe type seed menu-level leaf-rounds starts pool [hints]
 //
 // A negative type is the type with the opposite orientation. Every start makes
-// a new refutation. The pool has what any of them put to use. The same arguments
-// give the same result.
+// a new refutation. The pool has what any of them put to use. The same
+// arguments give the same result.
 
 #include <algorithm>
 #include <array>
@@ -13,7 +13,6 @@
 #include <cstdio>
 #include <cstdlib>
 #include <format>
-#include <fstream>
 #include <map>
 #include <set>
 #include <string>
@@ -24,13 +23,12 @@
 #include "arcfour.h"
 #include "base/logging.h"
 #include "base/print.h"
+#include "line.h"
 #include "menu.h"
 #include "random-solid.h"
 #include "solid-type.h"
 #include "solver.h"
 #include "util.h"
-
-using KeyClause = std::vector<std::pair<AtomKey, int>>;
 
 struct Search {
   Search(int number, uint64_t seed) :
@@ -66,14 +64,6 @@ struct Search {
     }
   }
 
-  static std::string ClauseText(const KeyClause &clause) {
-    std::string out = std::format("{}", clause.size());
-    for (const auto &[k, signs] : clause)
-      out += std::format("  {} {} {} {} {} {}", (int)k.kind, k.v[0], k.v[1],
-                         k.v[2], k.v[3], signs);
-    return out;
-  }
-
   void Find(int menu_level, bool verbose, std::set<std::string> *pool) {
     Solver solver(type, examples, rc.Word64());
     solver.split_views = split_views;
@@ -98,58 +88,44 @@ struct Search {
 
   static std::vector<Literal> MakeClause(
       Solver *solver, const KeyClause &clause) {
+    CheckException(clause, &solver->algebra);
     std::vector<Literal> out;
     for (const auto &[key, signs] : clause)
       out.push_back({.atom = solver->algebra.AtomIndex(key), .signs = signs});
     return out;
   }
 
-  static KeyClause ReadClause(std::ifstream *file) {
-    int size;
-    *file >> size;
-    KeyClause clause;
-    while (size--) {
-      AtomKey key;
-      int kind, signs;
-      *file >> kind >> key.v[0] >> key.v[1] >> key.v[2] >> key.v[3] >> signs;
-      key.kind = (AtomKey::Kind)kind;
-      clause.emplace_back(key, signs);
-    }
-    return clause;
-  }
-
-  // Reads relations and views to prefer.
+  // Reads relations and views to prefer, and the exceptions.
   void ReadHints(const std::string &filename) {
-    std::ifstream file(filename);
-    CHECK(file.good()) << filename;
-    std::string word;
-    while (file >> word) {
-      if (word == "r") {
-        Relation r;
-        int schema, kind;
-        file >> schema >> kind >> r.f.v[0] >> r.f.v[1] >> r.v[0] >> r.v[1] >>
-          r.v[2] >> r.v[3];
-        r.schema = (Relation::Schema)schema;
-        r.f.kind = (Functional::Kind)kind;
-        good_relations.push_back(r);
-      } else if (word == "c") {
-        // Those with one literal say that squares are not negative.
-        const KeyClause clause = ReadClause(&file);
-        if (clause.size() > 1) given.push_back(clause);
-      } else if (word == "view" || word == "split") {
-        int a, b;
-        file >> a >> b;
+    for (const std::string &text : ReadLines(filename)) {
+      const Line line = ParseLine(text);
+      switch (line.kind) {
+      case Line::RELATION:
+        good_relations.push_back(line.relation);
+        break;
+      case Line::EXCEPTION:
+        given.push_back(line.clause);
+        break;
+      case Line::VIEW:
+      case Line::SPLIT: {
+        const auto &[a, b] = std::pair(line.a, line.b);
+        bool found = false;
         for (const View &v : views) {
           if ((v.a != a || v.b != b) && (v.a != b || v.b != a)) continue;
+          found = true;
           good_views.insert(v);
-          if (word == "split" && v.a == a) split_views.insert(v);
+          if (line.kind == Line::SPLIT && v.a == a) split_views.insert(v);
         }
-      } else {
-        std::getline(file, word);
+        CHECK(found) << "The type has no such view: " << text;
+        break;
+      }
+      case Line::LEAF:
+      case Line::LEMMA:
+        LOG(FATAL) << "Not a hint: " << text;
       }
     }
-    Print("{} relations, {} views\n", good_relations.size(),
-          good_views.size());
+    Print("{} relations, {} views, {} exceptions\n", good_relations.size(),
+          good_views.size(), given.size());
   }
 
   int max_leaf_rounds = 1000;
@@ -183,7 +159,7 @@ int main(int argc, char **argv) {
   std::string text = std::format("type {} {}\n", search.type.number,
                                  search.flip ? 1 : 0);
   for (const KeyClause &clause : search.given)
-    text += "c " + Search::ClauseText(clause) + "\n";
+    text += "c " + ClauseText(clause) + "\n";
   for (const std::string &line : pool) text += line + "\n";
   Util::WriteFile(argv[6], text);
   return 0;

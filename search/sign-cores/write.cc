@@ -26,6 +26,7 @@
 #include "base/logging.h"
 #include "base/print.h"
 #include "bignum/big.h"
+#include "line.h"
 #include "menu.h"
 #include "signs.h"
 #include "solid-type.h"
@@ -60,11 +61,6 @@ struct Packer {
     unit = BigInt::Times(unit, BigInt(base));
   }
   std::string Hex() const { return "0x" + value.ToString(16); }
-};
-
-struct Literal {
-  int atom = 0;
-  int signs = 0;
 };
 
 struct Step {
@@ -105,22 +101,13 @@ using State = std::vector<uint8_t>;
 struct Writer {
   explicit Writer(const std::string &filename) : type(Read(filename)),
                                                  algebra(type) {
-    std::ifstream file(filename);
-    std::string word;
-    int number, flip;
-    file >> word >> number >> flip;
-    while (file >> word) lines.push_back(ReadLine(word, &file));
+    for (const std::string &text : ReadLines(filename)) {
+      lines.push_back(ParseLine(text));
+      CHECK(lines.back().kind != Line::VIEW &&
+            lines.back().kind != Line::SPLIT) <<
+        "Not a line of a core: " << text;
+    }
   }
-
-  // What a line of the core file says.
-  struct Line {
-    char kind = 0;
-    Relation relation;
-    View view;
-    int turn = 0, tilt = 0, split_edge = -1, split_corner = -1;
-    std::vector<std::pair<AtomKey, int>> clause;
-    std::vector<int> antecedents;
-  };
 
   static SolidType Read(const std::string &filename) {
     std::ifstream file(filename);
@@ -130,47 +117,12 @@ struct Writer {
     return GetSolidType(number, flip);
   }
 
-  static Line ReadLine(const std::string &word, std::ifstream *file) {
-    Line line{.kind = word[0]};
-    if (line.kind == 'r') {
-      Relation &r = line.relation;
-      int schema, kind;
-      *file >> schema >> kind >> r.f.v[0] >> r.f.v[1] >> r.v[0] >> r.v[1] >>
-        r.v[2] >> r.v[3];
-      r.schema = (Relation::Schema)schema;
-      r.f.kind = (Functional::Kind)kind;
-      return line;
-    }
-    if (line.kind == 'l') {
-      *file >> line.view.a >> line.view.b >> line.view.face >> line.turn >>
-        line.tilt >> line.split_edge >> line.split_corner;
-    }
-    int size;
-    *file >> size;
-    while (size--) {
-      AtomKey key;
-      int kind, signs;
-      *file >> kind >> key.v[0] >> key.v[1] >> key.v[2] >> key.v[3] >> signs;
-      key.kind = (AtomKey::Kind)kind;
-      line.clause.emplace_back(key, signs);
-    }
-    if (line.kind == 'x') {
-      *file >> size;
-      while (size--) {
-        int a;
-        *file >> a;
-        line.antecedents.push_back(a);
-      }
-    }
-    return line;
-  }
-
   void Convert() {
     // The atoms that occur.
     std::set<int> used;
     std::vector<std::vector<Algebra::Product>> products(lines.size());
     for (int i = 0; i < (int)lines.size(); i++) {
-      if (lines[i].kind == 'r') {
+      if (lines[i].kind == Line::RELATION) {
         products[i] = algebra.Products(lines[i].relation);
         for (const auto &[sign, x, y] : products[i])
           if (x.sign != 0 && y.sign != 0)
@@ -203,10 +155,8 @@ struct Writer {
     }
 
     std::vector<int> number(lines.size(), -1);
-    // Clauses with one literal say that a square isn't negative, which the
-    // checker knows.
     for (int i = 0; i < (int)lines.size(); i++) {
-      if (lines[i].kind != 'c' || lines[i].clause.size() == 1) continue;
+      if (lines[i].kind != Line::EXCEPTION) continue;
       Entry e{.kind = Entry::EXCEPTION};
       for (const auto &[key, signs] : lines[i].clause)
         e.clause.push_back({Atom(algebra.AtomIndex(key)), signs});
@@ -216,12 +166,12 @@ struct Writer {
 
     for (int i = 0; i < (int)lines.size(); i++) {
       const Line &line = lines[i];
-      if (line.kind == 'c') continue;
+      if (line.kind == Line::EXCEPTION) continue;
       Entry e;
       for (const auto &[key, signs] : line.clause)
         e.clause.push_back({Atom(algebra.AtomIndex(key)), signs});
       switch (line.kind) {
-      case 'r':
+      case Line::RELATION:
         e.kind = Entry::RELATION;
         e.relation = line.relation;
         for (const auto &[sign, x, y] : products[i]) {
@@ -231,19 +181,21 @@ struct Writer {
           e.terms.push_back(t);
         }
         break;
-      case 'l':
+      case Line::LEAF:
         e.kind = Entry::LEAF;
-        e.view = line.view;
-        e.turn = line.turn;
-        e.tilt = line.tilt;
-        e.split_edge = line.split_edge;
-        e.split_corner = line.split_corner;
+        e.view = line.leaf.view;
+        e.turn = line.leaf.turn;
+        e.tilt = line.leaf.tilt;
+        e.split_edge = line.leaf.split_edge;
+        e.split_corner = line.leaf.split_corner;
         break;
-      case 'x': {
+      case Line::LEMMA: {
         e.kind = Entry::LEMMA;
         std::vector<int> antecedents;
-        for (int a : line.antecedents)
-          if (number[a] >= 0) antecedents.push_back(number[a]);
+        for (int a : line.antecedents) {
+          CHECK(a >= 0 && a < i && number[a] >= 0) << a;
+          antecedents.push_back(number[a]);
+        }
         e.steps = FindSteps(e.clause, antecedents);
         break;
       }
