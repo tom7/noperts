@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.NextToAHubEdge
+public import MinimalityExtra.ViewAlongAHubEdge
 
 /-!
 # The level of a corner of the base of a tetrahedron with three caps
@@ -8,9 +8,9 @@ public import MinimalityExtra.NextToAHubEdge
 Proofs of `TricappedWithHillAtTheLevelOfACornerIsLocallyRupert` and `TricappedWithAnAcuteAngleIsLocallyRupert`. The notation is that of `MinimalityExtra.NextToAHubEdge`. We write `w = x 3 - x 0`, `y = x 3 - x 2`, and `r = turn x β` with `β = b 1 2 / d 1`. This is
 the direction of the line in which the plane of `035` meets the plane of the base.
 
-* `outline_cap`, `outline_corner`, `outline_hill`: The outlines `0 6 3 5`, `0 3 1 2` and `4 0 3 1 2`, from the signs of the faces.
+* `outline_cap`, `outline_hill`: The outlines `0 6 3 5` and `4 0 3 1 2`, from the signs of the faces.
 * `diagonal`: If the outline is a quadrilateral, then the ends of the diagonal in front are not lower than the hub.
-* `cap_angle_of`: The angle at the cap `5` between the hub and the corner `2` is not acute.
+* `cap_angle_of`, `cap_angle_row`: The angle at the cap `5` between the hub and the corner `2` is not acute. If `d 1 + d 2 = 1 + b 1 3`, then this follows from the view along the edge `05` (`MinimalityExtra.ViewAlongAHubEdge`).
 * `Prods`: The inequalities between the products of `w`, `r`, `y`, and what follows from them.
 * `level_row`: The view in which `3` is at the level of the hub comes before the face `024` is hidden.
 * `isLocallyRupert_of_hill`, `isLocallyRupert_of_angle`: The two theorems.
@@ -24,7 +24,7 @@ open Finset Filter MinimalityExtra Minimality.TricappedViews
 
 namespace Minimality.LevelOfACorner
 
-open Minimality.TricappedInterval Minimality.HubInFront Minimality.NextToAHubEdge
+open Minimality.TricappedInterval Minimality.HubInFront Minimality.NextToAHubEdge Minimality.ViewAlongAHubEdge
 
 variable {x : Fin 7 → ℝ³} {d : Fin 7 → ℝ} {b : Fin 7 → Fin 7 → ℝ} {e f g u : ℝ³} {β t : ℝ}
 
@@ -56,36 +56,6 @@ theorem outline_cap (hS : Solid x) (F : Frame x d b e f g) (h1 : d 2 * ⟪g, u�
   refine ⟨by rintro rfl; simp at p3, fun l => ?_⟩
   fin_cases l
   exacts [side n5 n4 p5 p4 0 6, side n9 n4 p9 p4 6 3, side n8 n2 p8 p2 3 5, side n3 n2 p3 p2 5 0]
-
-/-- The outline `0 3 1 2`. The faces `035`, `123`, `025` are visible, and `036`, `136`, `124`, `024` are hidden. -/
-theorem outline_corner (hS : Solid x) (F : Frame x d b e f g) (h0 : 0 < ⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫) (h1 : d 1 * ⟪f, u⟫ + b 1 2 * ⟪e, u⟫ < 0) (h2 : 0 < d 2 * ⟪e, u⟫ + b 2 1 * ⟪f, u⟫)
-    (h3 : d 2 * (⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫) < ⟪f, u⟫) (h4 : d 3 * (⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫) < ⟪g, u⟫) (h5 : d 1 * ⟪g, u⟫ + b 1 3 * ⟪e, u⟫ < 0) (h6 : 0 < d 3 * ⟪e, u⟫ + b 3 1 * ⟪g, u⟫) :
-    HasOutline x u ![0, 3, 1, 2] := by
-  obtain ⟨s1, s2, s3, s4, -, s6, -, -, s9, s10⟩ := F.signs
-  obtain ⟨m1, n1⟩ := hS {1, 2, 3} (by decide)
-  obtain ⟨m2, n2⟩ := hS {0, 3, 5} (by decide)
-  obtain ⟨m3, n3⟩ := hS {0, 2, 5} (by decide)
-  obtain ⟨m4, n4⟩ := hS {0, 3, 6} (by decide)
-  obtain ⟨m6, n6⟩ := hS {0, 2, 4} (by decide)
-  obtain ⟨m9, n9⟩ := hS {1, 3, 6} (by decide)
-  obtain ⟨m10, n10⟩ := hS {1, 2, 4} (by decide)
-  obtain ⟨K1, K10, k1⟩ := s1 _ n1
-  obtain ⟨K2, K20, k2⟩ := s2 _ n2
-  obtain ⟨K3, K30, k3⟩ := s3 _ n3
-  obtain ⟨K4, K40, k4⟩ := s4 _ n4
-  obtain ⟨K6, K60, k6⟩ := s6 _ n6
-  obtain ⟨K9, K90, k9⟩ := s9 _ n9
-  obtain ⟨K10', K100, k10⟩ := s10 _ n10
-  have p1 : 0 < ⟪m1, u⟫ := by rw [k1]; linarith [mul_pos K10 h0]
-  have p2 : 0 < ⟪m2, u⟫ := by rw [k2]; linarith [mul_pos K20 (neg_pos.2 h1)]
-  have p3 : 0 < ⟪m3, u⟫ := by rw [k3]; linarith [mul_pos K30 (neg_pos.2 h5)]
-  have p4 : ⟪m4, u⟫ < 0 := by rw [k4]; linarith [mul_pos K40 h2]
-  have p6 : ⟪m6, u⟫ < 0 := by rw [k6]; linarith [mul_pos K60 h6]
-  have p9 : ⟪m9, u⟫ < 0 := by rw [k9]; linarith [mul_pos K90 (sub_pos.2 h3)]
-  have p10 : ⟪m10, u⟫ < 0 := by rw [k10]; linarith [mul_pos K100 (sub_pos.2 h4)]
-  refine ⟨by rintro rfl; simp at p1, fun l => ?_⟩
-  fin_cases l
-  exacts [side n2 n4 p2 p4 0 3, side n1 n9 p1 p9 3 1, side n1 n10 p1 p10 1 2, side n3 n6 p3 p6 2 0]
 
 /-- The outline `4 0 3 1 2`. The faces `024`, `035`, `123` are visible, and `014`, `036`, `136`, `124` are hidden. -/
 theorem outline_hill (hS : Solid x) (F : Frame x d b e f g) (h0 : 0 < ⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫) (h1 : d 1 * ⟪f, u⟫ + b 1 2 * ⟪e, u⟫ < 0) (h2 : 0 < d 2 * ⟪e, u⟫ + b 2 1 * ⟪f, u⟫)
@@ -205,15 +175,28 @@ theorem cap_angle_of (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRu
     (by simp only [D]; linarith) (by rw [uu]; linear_combination p * k6 + q * k5 + ⟪u, x 1 - x 0⟫ * c1 + ⟪u, x 2 - x 0⟫ * c2)).2
   linarith
 
-/-- The conditions of `cap_angle_of` follow if the caps are not similar. -/
-theorem cap_angle_row (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (hj : 1 + b 1 3 - d 1 < d 2) :
-    0 ≤ ⟪x 5 - x 0, x 2 - x 5⟫ := by
+/-- The angle at the cap `5` between the hub and the corner `2` is not acute, if the caps are not similar.
+
+Why: If `d 1 + d 2` is larger than `1 + b 1 3`, use `cap_angle_of`. If they are equal, then the face `136` is parallel to the edge `25`, and that outline does not exist. Then `1 - d 2 = d 1 - b 1 3`. If this number is positive, look along the edge `05` (`along`). If it is zero, then `cap_angle_parallel` applies. -/
+theorem cap_angle_row (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h13 : b 1 3 ≤ d 1) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1)
+    (hj : 1 + b 1 3 - d 1 ≤ d 2) : 0 ≤ ⟪x 5 - x 0, x 2 - x 5⟫ := by
+  rcases hj.eq_or_lt with hj | hj
+  · rcases h13.eq_or_lt with h13 | h13
+    · exact cap_angle_parallel hS F hN h12 h13 (by linarith) h3 h3'
+    · have n0 : 1 < D d b 1 2 3 := by rw [D_symm]; exact one_lt_D F.T.rot hS.injective hN
+      simp only [D] at n0
+      have k2 := mul_pos (sub_pos.2 h13) (add_pos F.T.ci.b0 F.T.cj.d0)
+      have k3 : d 3 * (b 1 2 + b 1 3 - d 1) < b 1 3 := by
+        rcases h3' with h | h
+        · linarith [mul_pos (sub_pos.2 h) (sub_pos.2 n0)]
+        · linarith [mul_nonneg (sub_nonneg.2 h3) (sub_pos.2 n0).le]
+      exact (along hS F hN (by rw [← hj] at k2 ⊢; linarith) k3).2.1
   have b21 := F.T.cj.b0
   have b23 := F.T.cj.b1
   have d1 := F.T.ci.d0
   have d2 := F.T.cj.d0
   have h2 := lt_of_fold F h12
-  have hE := not_le.1 fun h => hN (isLocallyRupert_of_similar hS F h12 h3 h)
+  have hE := not_similar hS F hN h12 h3 h3'
   have s1 : 0 < 1 - d 2 / b 2 1 := sub_pos.2 ((div_lt_one b21).2 h2)
   have hs : b 2 1 * (d 2 / b 2 1) = d 2 := mul_div_cancel₀ _ b21.ne'
   have k1 := mul_pos s1 b21
@@ -345,7 +328,7 @@ theorem turn_ne (F : Frame x d b e f g) (c : ℝ) : turn x β - c • (x 3 - x 0
   rw [inner_turn, F.e1, F.e2, F.e3] at h'
   linarith
 
-theorem prods (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (hβ : d 1 * β = b 1 2) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 < d 2) (h3 : d 3 < 1)
+theorem prods (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (hβ : d 1 * β = b 1 2) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 < d 2) (h3 : d 3 ≤ 1)
     (hL : 0 ≤ ⟪x 5 - x 0, x 2 - x 5⟫) :
     Prods (d 1) (D d b 1 2 3 - 1) β (b 2 3 / d 2) ⟪x 3 - x 0, x 3 - x 0⟫ ⟪x 3 - x 0, turn x β⟫ ⟪x 3 - x 0, x 3 - x 2⟫ ⟪turn x β, turn x β⟫ ⟪turn x β, x 3 - x 2⟫ := by
   have d1 := F.T.ci.d0
@@ -424,8 +407,14 @@ theorem path_coords (F : Frame x d b e f g) (t ε : ℝ) : ⟪e, -turn x β + t 
   · rw [inner_path, inner_turn, F.f1, F.f2, F.f3]; ring
   · rw [inner_path, inner_turn, F.g1, F.g2, F.g3]; ring
 
+/-- The outer face `124` is hidden in the views between `-r` and the view in which `3` is at the level of the hub. -/
+theorem hidden_tilt {β d₃ t : ℝ} (β1 : β ≤ 1) (h3 : d₃ ≤ 1) (h3' : d₃ < 1 ∨ β < 1) (t0 : 0 < t) : d₃ * t < 1 - β + t := by
+  rcases h3' with h | h
+  · linarith [mul_pos (sub_pos.2 h) t0]
+  · linarith [mul_nonneg (sub_nonneg.2 h3) t0.le]
+
 /-- `3` is at the level of the hub before the face `024` is hidden. -/
-theorem level_row (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (hβ : d 1 * β = b 1 2) (β1 : β ≤ 1) (h2 : d 2 < b 2 1 * β) (h3 : d 3 < 1)
+theorem level_row (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (hβ : d 1 * β = b 1 2) (β1 : β ≤ 1) (h2 : d 2 < b 2 1 * β) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ β < 1)
     (h : d 2 * ⟪x 3 - x 0, turn x β⟫ < β * ⟪x 3 - x 0, x 3 - x 0⟫) : ⟪x 3 - x 0, turn x β⟫ ≤ (d 3 / b 3 1 - (1 - β)) * ⟪x 3 - x 0, x 3 - x 0⟫ := by
   by_contra hlt
   replace hlt := not_le.1 hlt
@@ -458,7 +447,7 @@ theorem level_row (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRuper
     ((ev0 (f := fun ε => t - ε) (by fun_prop) (by linarith)).and
     ((ev0 (f := fun ε => b 2 1 * (β - ε) - d 2) (by fun_prop) (by simp only [sub_zero]; linarith)).and
     ((ev0 (f := fun ε => β - ε - d 2 * (t - ε)) (by fun_prop) (by simp only [sub_zero]; linarith)).and
-      (ev0 (f := fun ε => 1 - β + t - d 3 * (t - ε)) (by fun_prop) (by simp only [sub_zero]; linarith [mul_pos (sub_pos.2 h3) t2]))))))).exists
+      (ev0 (f := fun ε => 1 - β + t - d 3 * (t - ε)) (by fun_prop) (by simp only [sub_zero]; linarith [hidden_tilt β1 h3 h3' t2]))))))).exists
   obtain ⟨e0, f0, g0⟩ := path_coords (β := β) F t ε
   have val := fun m => inner_path (x := x) (β := β) m t ε
   set u := -turn x β + t • (x 3 - x 0) - ε • (x 2 - x 0) with hu
@@ -472,8 +461,8 @@ theorem level_row (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRuper
   linarith
 
 /-- **The hill.** With the strict inequalities. -/
-theorem isLocallyRupert_of_hill (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 < d 2) (h13 : b 1 3 ≤ d 1) (h3 : d 3 < 1) (hj : 1 + b 1 3 - d 1 < d 2)
-    (h : (1 + b 1 3 - d 1) * b 3 1 < d 1 * b 3 2) : IsLocallyRupert (univ.image x) := by
+theorem isLocallyRupert_of_hill (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 < d 2) (h13 : b 1 3 ≤ d 1) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1)
+    (hj : 1 + b 1 3 - d 1 ≤ d 2) (h : (1 + b 1 3 - d 1) * b 3 1 < d 1 * b 3 2) : IsLocallyRupert (univ.image x) := by
   by_contra hN
   have d1 := F.T.ci.d0
   have d2 := F.T.cj.d0
@@ -490,7 +479,8 @@ theorem isLocallyRupert_of_hill (hS : Solid x) (F : Frame x d b e f g) (h12 : b 
   have h2 : d 2 < b 2 1 * β := lt_of_mul_lt_mul_left (a := d 1) (by
     have e : d 1 * (b 2 1 * β) = b 1 2 * b 2 1 := by rw [← hβ]; ring
     rw [e]; exact F.T.ij) d1.le
-  have hL := cap_angle_row hS F hN h12 h23.le h3 hj
+  have h3β : d 3 < 1 ∨ β < 1 := h3'.imp_right fun h => lt_of_mul_lt_mul_left (a := d 1) (by linarith) d1.le
+  have hL := cap_angle_row hS F hN h12 h13 h3 h3' hj
   have P := prods hS F hN hβ h12 h23 h3 hL
   have n0 : 0 < D d b 1 2 3 - 1 := sub_pos.2 (by rw [D_symm]; exact one_lt_D F.T.rot hS.injective hN)
   have hD : D d b 1 2 3 = 1 - d 1 + b 1 2 + b 1 3 := rfl
@@ -501,14 +491,14 @@ theorem isLocallyRupert_of_hill (hS : Solid x) (F : Frame x d b e f g) (h12 : b 
   have h2' := lt_of_fold F h12
   have hM : (b 2 1 + b 2 3 - d 2) * ⟪x 3 - x 0, x 3 - x 0⟫ + b 2 1 * ⟪x 3 - x 0, turn x β⟫ - (b 2 1 * β - d 2) * ⟪x 3 - x 0, x 3 - x 2⟫ ≤
       (1 - d 2 + b 2 1 + b 2 3) * (⟪x 3 - x 0, x 3 - x 0⟫ + ⟪x 3 - x 0, turn x β⟫ - β * ⟪x 3 - x 0, x 3 - x 2⟫) := by
-    have h := (cap_not_above hS F hN h3 h2').1
+    have h := (cap_not_above_of_le hS F hN h3 h3' h2').1
     have h' : ⟪x 3 - x 0, x 6 - x 0⟫ ≤ ⟪x 3 - x 0, x 1 - x 0⟫ := by rw [inner_sub_right _ (x 6), inner_sub_right _ (x 1)]; linarith
     have := mul_le_mul_of_nonneg_left h' F.T.cj.D0.le
     rw [(coords_r F hβ _).2.2.2.1, (coords_r F hβ _).1] at this
     simp only [D] at this
     linarith
   have bd := P.bound d1 n0 β0 β1 d2 b23 (by rw [hβ, hD]; linarith) w hM
-  have lr := level_row hS F hN hβ β1 h2 h3 bd
+  have lr := level_row hS F hN hβ β1 h2 h3 h3β bd
   have lt := P.lt d1 n0 τ1 B
   have co := P.corner d1 n0 τ1 B
   have ω0 : 0 < b 3 1 * β + b 3 2 := by positivity
@@ -559,7 +549,7 @@ theorem isLocallyRupert_of_hill (hS : Solid x) (F : Frame x d b e f g) (h12 : b 
     ((ev0 (f := fun ε => t - ε) (by fun_prop) (by linarith)).and
     ((ev0 (f := fun ε => b 2 1 * (β - ε) - d 2) (by fun_prop) (by simp only [sub_zero]; linarith)).and
     ((ev0 (f := fun ε => β - ε - d 2 * (t - ε)) (by fun_prop) (by simp only [sub_zero]; linarith)).and
-    ((ev0 (f := fun ε => 1 - β + t - d 3 * (t - ε)) (by fun_prop) (by simp only [sub_zero]; linarith [mul_pos (sub_pos.2 h3) t0])).and
+    ((ev0 (f := fun ε => 1 - β + t - d 3 * (t - ε)) (by fun_prop) (by simp only [sub_zero]; linarith [hidden_tilt β1 h3 h3β t0])).and
     ((ev0 (f := fun ε => β - ε) (by fun_prop) (by linarith)).and
     ((ev0 (f := fun ε => -⟪x 4 - x 0, turn x β⟫ + t * ⟪x 4 - x 0, x 3 - x 0⟫ - ε * ⟪x 4 - x 0, x 2 - x 0⟫) (by fun_prop) (by simp only [zero_mul]; linarith)).and
       (ev0 (f := fun ε => -⟪x 2 - x 0, turn x β⟫ + t * ⟪x 2 - x 0, x 3 - x 0⟫ - ε * ⟪x 2 - x 0, x 2 - x 0⟫ -
@@ -584,21 +574,17 @@ theorem ranking (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert 
   exact ⟨h13, not_lt.1 fun h => hN (isLocallyRupert_of_caps F.T.rot.rot.swap hS.injective h13 h23 (Or.inl (Or.inl h)))⟩
 
 /-- `isLocallyRupert_of_hill` with the ties, and without the ranking of `1` and `3`. -/
-theorem isLocallyRupert_of_hill' (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (hj : d 1 + d 2 ≠ 1 + b 1 3)
+theorem isLocallyRupert_of_hill' (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1)
     (h : (1 + b 1 3 - d 1) * b 3 1 < d 1 * b 3 2) : IsLocallyRupert (univ.image x) := by
   by_contra hN
   have ⟨h13, hj'⟩ := ranking hS F hN h12 h23
-  have hj'' : 1 + b 1 3 - d 1 < d 2 := by
-    rcases hj'.lt_or_eq with h | h
-    · linarith
-    · exact absurd h.symm hj
   rcases h23.eq_or_lt with e | h23
   · -- the face `016` is parallel to `23`
-    have hE := not_le.1 fun h => hN (isLocallyRupert_of_similar hS F h12 h3 h)
+    have hE := not_similar hS F hN h12 h3 h3'
     have h2 := lt_of_fold F h12
     have := mul_pos (sub_pos.2 ((div_lt_one F.T.cj.b0).2 h2)) (add_pos F.T.ci.d0 F.T.cj.b0)
     exact hN (FaceParallelToABaseEdge.isLocallyRupert_of_parallel F.T.rot.rot hS.injective e (Or.inr (by linarith)))
-  · exact hN (isLocallyRupert_of_hill hS F h12 h23 h13 h3 hj'' h)
+  · exact hN (isLocallyRupert_of_hill hS F h12 h23 h13 h3 h3' (by linarith) h)
 
 /-! ### The level of `1` or `3` in the view along `12` -/
 
@@ -699,7 +685,7 @@ theorem similar_231 (hS : Solid x) (F : Frame x d b e f g) (h12 : b 2 3 ≤ d 2)
 
 /-- The distance condition of `isLocallyRupert_of_angle` follows if the other criteria fail. -/
 theorem distance {d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ s : ℝ} (d30 : 0 < d₃) (b310 : 0 < b₃₁) (h31 : d₃ < b₃₁) (h32 : d₃ < b₃₂) (f23 : d₂ * d₃ < b₂₃ * b₃₂)
-    (h13 : b₁₃ ≤ d₁) (hj : 1 + b₁₃ - d₁ < d₂) (hs : b₂₁ * s = d₂) (s1 : d₁ * s < b₁₂) (hE : (1 - s) * (d₁ + b₂₁) < b₁₃ - b₂₃) (h : d₁ * b₃₂ ≤ (1 + b₁₃ - d₁) * b₃₁)
+    (h13 : b₁₃ ≤ d₁) (hj : 1 + b₁₃ - d₁ ≤ d₂) (hs : b₂₁ * s = d₂) (s1 : d₁ * s < b₁₂) (hE : (1 - s) * (d₁ + b₂₁) < b₁₃ - b₂₃) (h : d₁ * b₃₂ ≤ (1 + b₁₃ - d₁) * b₃₁)
     (h' : d₁ < 1 ∧ (1 - d₃ / b₃₂) * (d₂ + b₃₂) < b₂₁ - b₃₁ ∨ d₂ < 1 ∧ (1 - d₃ / b₃₁) * (d₁ + b₃₁) < b₁₂ - b₃₂) : d₁ + d₃ < 1 + b₁₂ := by
   have b320 := d30.trans h32
   rcases h' with ⟨h1, g⟩ | ⟨h2, g⟩
@@ -710,7 +696,7 @@ theorem distance {d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂
     have g1 : d₁ * (d₃ / b₃₁) < 1 := by
       rw [← mul_div_assoc, div_lt_one b310]
       have k1 := mul_le_mul_of_nonneg_right h d30.le
-      have k2 := mul_lt_mul_of_pos_right hj (mul_pos b310 d30)
+      have k2 := mul_le_mul_of_nonneg_right hj (mul_pos b310 d30).le
       have k3 := mul_lt_mul_of_pos_right h2 (mul_pos b310 d30)
       have k4 := mul_lt_mul_of_pos_left h32 b310
       exact lt_of_mul_lt_mul_right (a := b₃₂) (by linarith) b320.le
@@ -718,14 +704,25 @@ theorem distance {d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂
 
 /-! ### The theorems -/
 
-theorem _root_.MinimalityExtra.tricappedWithHillAtTheLevelOfACornerIsLocallyRupert : TricappedWithHillAtTheLevelOfACornerIsLocallyRupert := by
-  intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h3 hj h
+theorem _root_.MinimalityExtra.heightsInTheViewAlongTheEdgeToACap : HeightsInTheViewAlongTheEdgeToACap := by
+  intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h2 h3 hN
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T c1
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot.swap c2
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
-  exact isLocallyRupert_of_hill' hS F h12 h23 h3 hj h
+  obtain ⟨⟨a1, a2⟩, a3, a4⟩ := along hS F hN h2 h3
+  simp only [inner_sub_right] at a1 a2 a3 a4 ⊢
+  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
+
+theorem _root_.MinimalityExtra.tricappedWithHillAtTheLevelOfACornerIsLocallyRupert : TricappedWithHillAtTheLevelOfACornerIsLocallyRupert := by
+  intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h3 h
+  replace hS : Solid x := hS
+  obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
+  obtain ⟨rfl, rfl, rfl⟩ := numbers F.T c1
+  obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot.swap c2
+  obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
+  exact isLocallyRupert_of_hill' hS F h12 h23 (h3.elim (fun h => h.le) fun h => h.1.le) (h3.imp_right fun h => h.2) h
 
 theorem _root_.MinimalityExtra.tricappedWithAnAcuteAngleIsLocallyRupert : TricappedWithAnAcuteAngleIsLocallyRupert := by
   intro x d₁ b₁₂ b₁₃ d₃ b₃₁ b₃₂ hS c1 c3 h12 hd hl
@@ -767,7 +764,7 @@ theorem ex1_solid : Solid ex1 := by
     fin_cases i <;> first | (exact absurd hi (by decide)) | (fin_cases j <;> simp [ex1, inner3] <;> norm_num)
 
 theorem ex1_isLocallyRupert : IsLocallyRupert (univ.image ex1) := by
-  refine tricappedWithHillAtTheLevelOfACornerIsLocallyRupert ex1 3 (5 / 2) 2 1 (5 / 4) (1 / 2) (1 / 4) 1 2 ex1_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  refine tricappedWithHillAtTheLevelOfACornerIsLocallyRupert ex1 3 (5 / 2) 2 1 (5 / 4) (1 / 2) (1 / 4) 1 2 ex1_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inl (by norm_num)) (by norm_num)
   all_goals ext l; fin_cases l <;> norm_num [ex1]
 
 /-- The same solid, with the other theorem. -/
@@ -775,5 +772,33 @@ theorem ex1_isLocallyRupert' : IsLocallyRupert (univ.image ex1) := by
   refine tricappedWithAnAcuteAngleIsLocallyRupert ex1 3 (5 / 2) 2 (1 / 4) 1 2 ex1_solid ?_ ?_ (by norm_num) (by norm_num) (Or.inr ?_)
   on_goal 3 => simp [ex1, inner3]
   all_goals ext l; fin_cases l <;> norm_num [ex1]
+
+/-- An example with `d 3 = 1`. The numbers are `d₁, b₁₂, b₁₃ = 3, 5/2, 2`, and `d₂, b₂₁, b₂₃ = 1, 5/4, 1/2`, and `d₃, b₃₁, b₃₂ = 1, 2, 3`. -/
+noncomputable def ex2 : Fin 7 → ℝ³ :=
+  ![0, !₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[2 / 5, 3 / 5, -1 / 5], !₂[-6 / 5, 1, 4 / 5], !₂[5 / 7, -4 / 7, 2 / 7]]
+
+theorem ex2_solid : Solid ex2 := by
+  have key : ∀ (t : Finset (Fin 7)) (a c e : ℝ), (∀ i ∈ t, ∀ j, (j ∈ t → ⟪!₂[a, c, e], ex2 j⟫ = ⟪!₂[a, c, e], ex2 i⟫) ∧ (j ∉ t → ⟪!₂[a, c, e], ex2 j⟫ < ⟪!₂[a, c, e], ex2 i⟫)) →
+      ∃ m, IsOuterNormal ex2 t m := fun t a c e h => ⟨_, h⟩
+  intro t ht
+  simp only [faces, mem_insert, mem_singleton] at ht
+  rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  on_goal 1 => refine key _ 0 (-1) (-3) ?_
+  on_goal 2 => refine key _ 0 (-1) (-2) ?_
+  on_goal 3 => refine key _ (-1) 0 (-2) ?_
+  on_goal 4 => refine key _ (-2) 0 (-3) ?_
+  on_goal 5 => refine key _ (-5) (-6) 0 ?_
+  on_goal 6 => refine key _ (-4) (-5) 0 ?_
+  on_goal 7 => refine key _ 1 1 1 ?_
+  on_goal 8 => refine key _ 1 1 0 ?_
+  on_goal 9 => refine key _ 1 0 1 ?_
+  on_goal 10 => refine key _ 2 3 3 ?_
+  all_goals
+    intro i hi j
+    fin_cases i <;> first | (exact absurd hi (by decide)) | (fin_cases j <;> simp [ex2, inner3] <;> norm_num)
+
+theorem ex2_isLocallyRupert : IsLocallyRupert (univ.image ex2) := by
+  refine tricappedWithHillAtTheLevelOfACornerIsLocallyRupert ex2 3 (5 / 2) 2 1 (5 / 4) (1 / 2) 1 2 3 ex2_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inr (by norm_num)) (by norm_num)
+  all_goals ext l; fin_cases l <;> norm_num [ex2]
 
 end Minimality.LevelOfACorner

@@ -188,6 +188,7 @@ public import MinimalityExtra.AltitudeSigns
 public import MinimalityExtra.SameFacesBelowOne
 public import MinimalityExtra.LowerTipTests
 public import MinimalityExtra.LevelOfACorner
+public import MinimalityExtra.KiteShadow
 public import MinimalityExtra.TwoCloseOuterFaces
 public import MinimalityExtra.WallsInTheOtherOrder
 public import MinimalityExtra.ThreeWalls
@@ -3565,6 +3566,9 @@ example (d a : ℝ) (h : d = 2 / 7 ∧ a = 11 / 14 ∨ d = 22 / 81 ∧ a = 64 / 
   rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> fin_cases i <;> fin_cases j <;> simp <;> linarith
 
 -- A tetrahedron with three caps: the level of a corner of the base.
+example : MinimalityExtra.HeightsInTheViewAlongTheEdgeToACap := MinimalityExtra.heightsInTheViewAlongTheEdgeToACap
+/-- info: 'MinimalityExtra.heightsInTheViewAlongTheEdgeToACap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsInTheViewAlongTheEdgeToACap
 example : MinimalityExtra.TricappedWithHillAtTheLevelOfACornerIsLocallyRupert := MinimalityExtra.tricappedWithHillAtTheLevelOfACornerIsLocallyRupert
 /-- info: 'MinimalityExtra.tricappedWithHillAtTheLevelOfACornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithHillAtTheLevelOfACornerIsLocallyRupert
@@ -3578,6 +3582,8 @@ example : MinimalityExtra.TricappedWithTwoCloseOuterFacesIsLocallyRupert := Mini
 #guard_msgs (whitespace := lax) in #print axioms Minimality.LevelOfACorner.ex1_isLocallyRupert
 /-- info: 'Minimality.LevelOfACorner.ex1_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.LevelOfACorner.ex1_isLocallyRupert'
+/-- info: 'Minimality.LevelOfACorner.ex2_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LevelOfACorner.ex2_isLocallyRupert
 
 -- A tetrahedron with three caps, seen in a direction in the plane of the base.
 example : MinimalityExtra.TricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert := MinimalityExtra.tricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert
@@ -3668,6 +3674,9 @@ example : MinimalityExtra.BipyramidWithThreeWallsIsLocallyRupert := MinimalityEx
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreeWalls.ex_isLocallyRupert
 
 -- A tetrahedron with three caps, two of the outer faces are close to the hub.
+example : MinimalityExtra.TricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert := MinimalityExtra.tricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert
 example : MinimalityExtra.TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert := MinimalityExtra.tricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert
 /-- info: 'MinimalityExtra.tricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert
@@ -3675,3 +3684,20 @@ example : MinimalityExtra.TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupe
 #guard_msgs (whitespace := lax) in #print axioms Minimality.TwoCloseOuterFaces.ex_isLocallyRupert
 /-- info: 'Minimality.TwoCloseOuterFaces.ex_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.TwoCloseOuterFaces.ex_isLocallyRupert'
+/-- info: 'Minimality.TwoCloseOuterFaces.ex_isLocallyRupert''' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TwoCloseOuterFaces.ex_isLocallyRupert''
+
+-- Shadows with a symmetry: a mirror line, a kite, a parallelogram.
+example : MinimalityExtra.ShadowWithAMirrorLineIsRupert := MinimalityExtra.shadowWithAMirrorLineIsRupert
+/-- info: 'MinimalityExtra.shadowWithAMirrorLineIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shadowWithAMirrorLineIsRupert
+example : MinimalityExtra.KiteShadowIsRupert := MinimalityExtra.kiteShadowIsRupert
+/-- info: 'MinimalityExtra.kiteShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.kiteShadowIsRupert
+example : MinimalityExtra.ParallelogramShadowWithTwoSignsIsRupert := MinimalityExtra.parallelogramShadowWithTwoSignsIsRupert
+/-- info: 'MinimalityExtra.parallelogramShadowWithTwoSignsIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.parallelogramShadowWithTwoSignsIsRupert
+/-- info: 'MinimalityExtra.KiteShadow.ex_isRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.KiteShadow.ex_isRupert
+/-- info: 'MinimalityExtra.KiteShadow.ex2_isRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.KiteShadow.ex2_isRupert

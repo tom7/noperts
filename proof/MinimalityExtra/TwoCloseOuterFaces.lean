@@ -1,11 +1,12 @@
 module
 
 public import MinimalityExtra.LevelOfACorner
+public import MinimalityExtra.TricappedNoperts
 
 /-!
 # Two outer faces that are closer to the hub, on a tetrahedron with three caps
 
-Proofs of `TricappedWithTwoCloseOuterFacesIsLocallyRupert` and `TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert`. The notation is that of `MinimalityExtra.LevelOfACorner`: `d i`, `b i j` are the numbers of the caps, and `e`, `f`, `g` is the dual basis of the edges from the hub to `1`, `2`, `3`.
+Proofs of `TricappedWithTwoCloseOuterFacesIsLocallyRupert`, `TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert` and `TricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert`. The notation is that of `MinimalityExtra.LevelOfACorner`: `d i`, `b i j` are the numbers of the caps, and `e`, `f`, `g` is the dual basis of the edges from the hub to `1`, `2`, `3`.
 
 We write the numbers of the caps as `b 1 2 = d 1 * be`, `b 1 3 = d 1 * al`, `b 2 1 = d 2 * g`, `b 2 3 = d 2 * ta`, `b 3 1 = d 3 * s`, `b 3 2 = d 3 * f`. Further letters are `h = 1 - be`, `th = 1 / s`, `v = g - 1`, `c = 1 - ta`, `G = g - 1 + ta`, `om = al - 1 + 1 / g`, `S = s * ta`, `k = S + c`, `t = s * h`, `ep = d 3 / ta`.
 The products of the edges are `A = ⟪a, a⟫`, `P = ⟪a, y⟫`, `Y = ⟪y, y⟫`, `p = -⟪a, m⟫`, `N = -⟪y, m⟫` with `a = x 1 - x 2`, `y = x 3 - x 2`, `m = x 2 - x 0`.
@@ -13,10 +14,10 @@ The products of the edges are `A = ⟪a, a⟫`, `P = ⟪a, y⟫`, `Y = ⟪y, y�
 * `ends`, `four`, `three`, `first_case`: The case `d 1 < 1`. The inequalities between the products contradict each other. No geometry is used here.
 * `vertices`, `second_case`: The same for `1 ≤ d 1`.
 * `num_one`, `num_two`, `num_three`, `num_low`: The numbers of the caps, if the older criteria fail.
-* `front`: In an outline with four corners, the ends of the diagonal in front are not lower than the other two corners.
 * `row_13`, `row_23`: Two views in which the diagonal `13` or `23` is in front.
 * `products`: All inequalities between the products of a solid that is not locally Rupert.
 * `isLocallyRupert_of_two`: The theorem for one numbering. The theorem for all numberings follows, because one of the six numberings has the right order.
+* `infDist_outer`, `closer_iff`: The number `d i` is the quotient of the distances of the hub and the corner `i` from the outer face across from `i`.
 -/
 
 @[expose] public section
@@ -26,7 +27,7 @@ open Finset Filter MinimalityExtra Minimality.TricappedViews
 
 namespace Minimality.TwoCloseOuterFaces
 
-open Minimality.TricappedInterval Minimality.HubInFront Minimality.NextToAHubEdge Minimality.LevelOfACorner
+open Minimality.TricappedInterval Minimality.HubInFront Minimality.NextToAHubEdge Minimality.ViewAlongAHubEdge Minimality.LevelOfACorner
 
 /-! ### Inequalities between real numbers -/
 
@@ -175,7 +176,7 @@ variable {g ta G al om s h t dl dm dw : ℝ}
 
 Why: After multiplying by `s`, the first two inequalities say that some number is smaller than `S * al`. We know that `S * al` is larger than `1` and larger than `t * ta + G`, and an average of these two is enough. For the third one, `h ≤ t * dm` is enough. -/
 theorem vertices (g1 : 1 < g) (a0 : 0 < ta) (a1 : ta < 1) (hG : G = g - 1 + ta) (b0 : 0 < al) (b1 : al ≤ 1) (s0 : 0 < s) (h0 : 0 ≤ h) (h1 : g * h < g - 1) (ht : t = s * h)
-    (hom : g * om + (g - 1) = g * al) (l1 : 1 ≤ dl) (m0 : 0 < dm) (m1 : dm < 1) (w0 : 0 < dw) (H1 : G * dm < om * dl) (H2 : dl < s * ta * (1 - (1 - al) * dl)) (hj : 1 - (1 - al) * dl < dm)
+    (hom : g * om + (g - 1) = g * al) (l1 : 1 ≤ dl) (m0 : 0 < dm) (m1 : dm < 1) (w0 : 0 < dw) (H1 : G * dm < om * dl) (H2 : dl < s * ta * (1 - (1 - al) * dl)) (hj : 1 - (1 - al) * dl ≤ dm)
     (H5 : s * (s * ta + (1 - ta)) * dw < ta * (1 - t) * dl) : Vertices t h dw al ta G dm := by
   have g0 : 0 < g := by linarith
   have G0 : 0 < G := by linarith
@@ -187,7 +188,7 @@ theorem vertices (g1 : 1 < g) (a0 : 0 < ta) (a1 : ta < 1) (hG : G = g - 1 + ta) 
     have := lt_trans (show 0 < s * (s * ta + (1 - ta)) * dw by positivity) H5
     exact pos_of_mul_pos_right (a := ta) (pos_of_mul_pos_left this l0.le) a0.le
   have o0 : 0 < om := pos_of_mul_pos_left ((mul_pos G0 m0).trans H1) l0.le
-  have l2 : dl < s * ta * dm := H2.trans (mul_lt_mul_of_pos_left hj S0)
+  have l2 : dl < s * ta * dm := H2.trans_le (mul_le_mul_of_nonneg_left hj S0.le)
   have Sm : s * ta * dm < s * ta := by linarith [mul_pos S0 (sub_pos.2 m1)]
   have GS : G < s * ta * om := lt_of_mul_lt_mul_right (a := dm) (by linarith [mul_lt_mul_of_pos_left l2 o0]) m0.le
   -- `e = s dw`
@@ -384,28 +385,6 @@ end
 
 variable {x : Fin 7 → ℝ³} {d : Fin 7 → ℝ} {b : Fin 7 → Fin 7 → ℝ} {e f g u : ℝ³}
 
-/-- **The diagonal in front.** The outline is the quadrilateral `i j k l`, and a point of the segment `ik` is in front of a point of the segment `jl`. Then `i` and `k` are not lower than `j`. (The numbers `A`, `B`, `C`, `E` are the weights of these two points.) -/
-theorem front {i j k l : Fin 7} (hx : Function.Injective x) (hN : ¬ IsLocallyRupert (univ.image x)) (hi : Function.Injective ![i, j, k, l]) (ho : HasOutline x u ![i, j, k, l]) {A B C E : ℝ}
-    (A0 : 0 < A) (B0 : 0 < B) (C0 : 0 < C) (E0 : 0 < E) (hs : A + B = C + E)
-    (h : C * ⟪u, x j - x 0⟫ + E * ⟪u, x l - x 0⟫ < A * ⟪u, x i - x 0⟫ + B * ⟪u, x k - x 0⟫) : 0 ≤ ⟪u, x k - x j⟫ ∧ 0 ≤ ⟪u, x i - x j⟫ := by
-  have c : ∀ a b : Fin 7, ⟪u, x a - x b⟫ = ⟪x a, u⟫ - ⟪x b, u⟫ := fun a b => by rw [real_inner_comm, inner_sub_left]
-  have q := quadrilateralOutlineAlternates x u _ hx hi ho hN
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, max_le_iff, le_min_iff] at q
-  rw [c, c, c, c] at h
-  rw [c, c]
-  rcases q with ⟨⟨a1, a2⟩, a3, a4⟩ | ⟨⟨a1, a2⟩, a3, a4⟩
-  · constructor <;> linarith
-  · exfalso
-    obtain ⟨M, m1, m2, m3, m4⟩ : ∃ M, ⟪x i, u⟫ ≤ M ∧ ⟪x k, u⟫ ≤ M ∧ M ≤ ⟪x j, u⟫ ∧ M ≤ ⟪x l, u⟫ :=
-      ⟨max ⟪x i, u⟫ ⟪x k, u⟫, le_max_left _ _, le_max_right _ _, max_le (by linarith) (by linarith), max_le (by linarith) (by linarith)⟩
-    have k1 := mul_nonneg A0.le (sub_nonneg.2 m1)
-    have k2 := mul_nonneg B0.le (sub_nonneg.2 m2)
-    have k3 := mul_nonneg C0.le (sub_nonneg.2 m3)
-    have k4 := mul_nonneg E0.le (sub_nonneg.2 m4)
-    have k5 : (A + B - (C + E)) * M = 0 := by rw [hs]; ring
-    have k6 : (A + B - (C + E)) * ⟪x 0, u⟫ = 0 := by rw [hs]; ring
-    linarith
-
 /-- The view with the coordinates `1 - p - q`, `q`, `p`. -/
 noncomputable def viewAt (x : Fin 7 → ℝ³) (p q : ℝ) : ℝ³ := (1 - p - q) • (x 1 - x 0) + q • (x 2 - x 0) + p • (x 3 - x 0)
 
@@ -448,32 +427,6 @@ theorem outline_1236 (hS : Solid x) (F : Frame x d b e f g) (h0 : 0 < ⟪e, u⟫
   fin_cases l
   exacts [side n1 n10 p1 p10 1 2, side n1 n8 p1 p8 2 3, side n9 n4 p9 p4 3 6, side n9 n5 p9 p5 6 1]
 
-/-- The outline `3 1 2 5`. The faces `123`, `235` are visible, and `136`, `124`, `025`, `035` are hidden. -/
-theorem outline_3125 (hS : Solid x) (F : Frame x d b e f g) (h0 : 0 < ⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫) (h1 : ⟪e, u⟫ < d 1 * (⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫)) (h2 : d 3 * (⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫) < ⟪g, u⟫)
-    (h3 : d 2 * (⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫) < ⟪f, u⟫) (h4 : 0 < d 1 * ⟪f, u⟫ + b 1 2 * ⟪e, u⟫) (h5 : 0 < d 1 * ⟪g, u⟫ + b 1 3 * ⟪e, u⟫) : HasOutline x u ![3, 1, 2, 5] := by
-  obtain ⟨s1, s2, s3, -, -, -, -, s8, s9, s10⟩ := F.signs
-  obtain ⟨m1, n1⟩ := hS {1, 2, 3} (by decide)
-  obtain ⟨m2, n2⟩ := hS {0, 3, 5} (by decide)
-  obtain ⟨m3, n3⟩ := hS {0, 2, 5} (by decide)
-  obtain ⟨m8, n8⟩ := hS {2, 3, 5} (by decide)
-  obtain ⟨m9, n9⟩ := hS {1, 3, 6} (by decide)
-  obtain ⟨m10, n10⟩ := hS {1, 2, 4} (by decide)
-  obtain ⟨K1, K10, k1⟩ := s1 _ n1
-  obtain ⟨K2, K20, k2⟩ := s2 _ n2
-  obtain ⟨K3, K30, k3⟩ := s3 _ n3
-  obtain ⟨K8, K80, k8⟩ := s8 _ n8
-  obtain ⟨K9, K90, k9⟩ := s9 _ n9
-  obtain ⟨K10', K100, k10⟩ := s10 _ n10
-  have p1 : 0 < ⟪m1, u⟫ := by rw [k1]; linarith [mul_pos K10 h0]
-  have p2 : ⟪m2, u⟫ < 0 := by rw [k2]; linarith [mul_pos K20 h4]
-  have p3 : ⟪m3, u⟫ < 0 := by rw [k3]; linarith [mul_pos K30 h5]
-  have p8 : 0 < ⟪m8, u⟫ := by rw [k8]; linarith [mul_pos K80 (sub_pos.2 h1)]
-  have p9 : ⟪m9, u⟫ < 0 := by rw [k9]; linarith [mul_pos K90 (sub_pos.2 h3)]
-  have p10 : ⟪m10, u⟫ < 0 := by rw [k10]; linarith [mul_pos K100 (sub_pos.2 h2)]
-  refine ⟨by rintro rfl; simp at p1, fun l => ?_⟩
-  fin_cases l
-  exacts [side n1 n9 p1 p9 3 1, side n1 n10 p1 p10 1 2, side n8 n3 p8 p3 2 5, side n8 n2 p8 p2 5 3]
-
 /-- **The first view.** The outline is `1 2 3 6`, and the segment `13` is in front, so `3` is not lower than `2`. The faces `016` and `124` may be parallel to the view.
 
 For example, for `p = d 3` and `q = -(d 2 * d 3) / b 2 3` both are parallel to it.
@@ -496,7 +449,7 @@ theorem row_13 (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (
     have cap := F.T.cj.inner (viewAt x (p + ε) q)
     rw [real_inner_comm]
     refine (front hS.injective hN (by decide) O (A := b 2 1 + (1 - (p + ε) - q)) (B := b 2 3 + (p + ε)) (C := d 2 - q) (E := D d b 2 1 3) (by linarith [F.T.cj.b0, F.T.ci.d0]) (by linarith [F.T.cj.b1, F.T.ck.d0])
-      (by linarith) F.T.cj.D0 (by simp only [D]; ring) (by linarith)).1)
+      (by linarith) F.T.cj.D0 (by simp only [D]; ring) (by linarith)).1.1)
   simpa using this
 
 /-- **The second view.** The outline is `3 1 2 5`, and the segment `23` is in front, so `3` is not lower than `1`. The faces `136` and `124` may be parallel to the view.
@@ -513,14 +466,8 @@ theorem row_23 (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (
       ev0 (f := fun ε => d 1 * (p + ε) + b 1 3 * (1 - (p + ε) - (q + ε))) (by fun_prop) (by simpa using h5)] with ε e0 a4 a5
     obtain ⟨k1, k2, k3⟩ := viewAt_coords F (p + ε) (q + ε)
     have hs : 1 - (p + ε) - (q + ε) + (q + ε) + (p + ε) = 1 := by ring
-    have O : HasOutline x (viewAt x (p + ε) (q + ε)) ![3, 1, 2, 5] := by
-      apply outline_3125 hS F <;> simp only [k1, k2, k3, hs] <;> linarith
-    have uu := inner_viewAt (x := x) (viewAt x (p + ε) (q + ε)) (p + ε) (q + ε)
-    have pu := real_inner_self_pos.2 O.1
-    have cap := F.T.ci.inner (viewAt x (p + ε) (q + ε))
     rw [real_inner_comm]
-    refine (front hS.injective hN (by decide) O (A := b 1 3 + (p + ε)) (B := b 1 2 + (q + ε)) (C := d 1 - (1 - (p + ε) - (q + ε))) (E := D d b 1 2 3) (by linarith [F.T.ci.b1, F.T.ck.d0])
-      (by linarith [F.T.ci.b0, F.T.cj.d0]) (by linarith) F.T.ci.D0 (by simp only [D]; ring) (by linarith)).2)
+    refine (heights_3125 hS F hN ?_ ?_ ?_ ?_ ?_ ?_).1.2 <;> simp only [k1, k2, k3, hs] <;> linarith)
   simpa using this
 
 /-! ### The products -/
@@ -548,7 +495,7 @@ theorem Products.four {al be g ta s f ll lm lw mm mw ww : ℝ} (R : Products al 
   have k3 := mul_pos (sub_pos.2 f1) (sub_pos.2 R.lt)
   linarith
 
-theorem products (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 < d 2) (h13 : b 1 3 ≤ d 1) (h3 : d 3 < 1) (hj : 1 + b 1 3 - d 1 < d 2)
+theorem products (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 < d 2) (h13 : b 1 3 ≤ d 1) (h3 : d 3 < 1) (hj : 1 + b 1 3 - d 1 ≤ d 2)
     (hd : d 1 + d 3 < 1 + b 1 2) {be al g' ta s f' : ℝ} (hbe : d 1 * be = b 1 2) (hal : d 1 * al = b 1 3) (hg : d 2 * g' = b 2 1) (hta : d 2 * ta = b 2 3) (hs : d 3 * s = b 3 1) (hf : d 3 * f' = b 3 2) :
     Products al be g' ta s f' ⟪x 1 - x 0, x 1 - x 0⟫ ⟪x 1 - x 0, x 2 - x 0⟫ ⟪x 1 - x 0, x 3 - x 0⟫ ⟪x 2 - x 0, x 2 - x 0⟫ ⟪x 2 - x 0, x 3 - x 0⟫ ⟪x 3 - x 0, x 3 - x 0⟫ := by
   have d1 := F.T.ci.d0
@@ -559,7 +506,7 @@ theorem products (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert
   have be1 : be ≤ 1 := le_of_mul_le_mul_left (a := d 1) (by linarith) d1
   have al1 : al ≤ 1 := le_of_mul_le_mul_left (a := d 1) (by linarith) d1
   have h31 : d 3 < b 3 1 := one_lt_of_fold F.T.ik h13 F.T.ci.b1 F.T.ck.b0
-  have P := prods hS F hN hbe h12 h23 h3 (cap_angle_row hS F hN h12 h23.le h3 hj)
+  have P := prods hS F hN hbe h12 h23 h3.le (cap_angle_row hS F hN h12 h13 h3.le (Or.inl h3) hj)
   have n0 : 0 < D d b 1 2 3 - 1 := sub_pos.2 (by rw [D_symm]; exact one_lt_D F.T.rot hS.injective hN)
   have τ1 : b 2 3 / d 2 < 1 := (div_lt_one d2).2 h23
   have τ0 : 0 < b 2 3 / d 2 := div_pos F.T.cj.b1 d2
@@ -613,17 +560,14 @@ theorem products (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert
 /-! ### The theorem -/
 
 /-- The theorem for one numbering. The rows of `products` hold in both cases, and `row_13` (if `d 1 < 1`) or `row_23` (if `1 ≤ d 1`) gives one more. -/
-theorem isLocallyRupert_of_two (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h' : d 1 < 1 ∧ d 2 < 1 ∨ d 1 < 1 ∧ d 3 < 1 ∨ d 2 < 1 ∧ d 3 < 1)
-    (hj : d 1 + d 2 ≠ 1 + b 1 3) : IsLocallyRupert (univ.image x) := by
+theorem isLocallyRupert_of_two (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h' : d 1 < 1 ∧ d 2 < 1 ∨ d 1 < 1 ∧ d 3 < 1 ∨ d 2 < 1 ∧ d 3 < 1) :
+    IsLocallyRupert (univ.image x) := by
   by_contra hN
   have d1 := F.T.ci.d0
   have d2 := F.T.cj.d0
   have d3 := F.T.ck.d0
   have ⟨h13, hj'⟩ := ranking hS F hN h12 h23
-  have hj'' : 1 + b 1 3 - d 1 < d 2 := by
-    rcases hj'.lt_or_eq with h | h
-    · linarith
-    · exact absurd h.symm hj
+  have hj'' : 1 + b 1 3 - d 1 ≤ d 2 := by linarith
   have h21 := lt_of_fold F h12
   have h31 : d 3 < b 3 1 := one_lt_of_fold F.T.ik h13 F.T.ci.b1 F.T.ck.b0
   have h32 : d 3 < b 3 2 := one_lt_of_fold F.T.jk h23 F.T.cj.b1 F.T.ck.b1
@@ -671,7 +615,7 @@ theorem isLocallyRupert_of_two (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1
       exact absurd (FaceParallelToABaseEdge.isLocallyRupert_of_parallel F.T.rot.rot hS.injective e (Or.inr (by linarith))) hN
     · exact h
   have ta1 : ta < 1 := lt_of_mul_lt_mul_left (a := d 2) (by linarith) d2.le
-  have hF := not_lt.1 fun h => hN (isLocallyRupert_of_hill' hS F h12 h23 h3 hj h)
+  have hF := not_lt.1 fun h => hN (isLocallyRupert_of_hill' hS F h12 h23 h3.le (Or.inl h3) h)
   have R2 : d 1 < 1 → (1 - d 3 / b 3 2) * (d 2 + b 3 2) < b 2 1 - b 3 1 := fun h => not_le.1 fun g => hN (similar_231 hS F h23 h g)
   have S := exists_turn F h21
   have one : d 1 < 1 ∨ d 2 < 1 := by
@@ -703,9 +647,9 @@ theorem isLocallyRupert_of_two (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1
       refine le_of_mul_le_mul_left (a := d 3) ?_ d3
       rw [← hf, ← hs, ← hal] at hF; linarith
     linarith [mul_le_mul_of_nonneg_left k1 ta0.le, mul_pos d1 (sub_pos.2 tf)]
-  have hj3 : 1 - (1 - al) * d 1 < d 2 := by rw [← hal] at hj''; linarith
+  have hj3 : 1 - (1 - al) * d 1 ≤ d 2 := by rw [← hal] at hj''; linarith
   have H3 : G < s * ta * om := by
-    have := H2.trans (mul_lt_mul_of_pos_left hj3 S0)
+    have := H2.trans_le (mul_le_mul_of_nonneg_left hj3 S0.le)
     exact lt_of_mul_lt_mul_right (a := d 2) (by linarith [mul_lt_mul_of_pos_left this o0]) d2.le
   have r4 := R.four s0 f1
   have wr := R.a0
@@ -766,13 +710,13 @@ theorem isLocallyRupert_of_two (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1
 /-! ### All numberings -/
 
 theorem _root_.MinimalityExtra.tricappedWithTwoCloseOuterFacesIsLocallyRupert : TricappedWithTwoCloseOuterFacesIsLocallyRupert := by
-  intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h' hj
+  intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h'
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T c1
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot.swap c2
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
-  exact isLocallyRupert_of_two hS F h12 h23 h' hj
+  exact isLocallyRupert_of_two hS F h12 h23 h'
 
 /-- Two of three statements are true, in another order. -/
 theorem swap12 {P Q R : Prop} (h : P ∧ Q ∨ P ∧ R ∨ Q ∧ R) : Q ∧ P ∨ Q ∧ R ∨ P ∧ R := by
@@ -784,7 +728,7 @@ theorem swap23 {P Q R : Prop} (h : P ∧ Q ∨ P ∧ R ∨ Q ∧ R) : P ∧ R �
   exacts [.inr (.inl h), .inl h, .inr (.inr ⟨k, h⟩)]
 
 theorem _root_.MinimalityExtra.tricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert : TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert := by
-  intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h' t1 t2 t3 t4 t5 t6
+  intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h'
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T c1
@@ -797,30 +741,27 @@ theorem _root_.MinimalityExtra.tricappedWithTwoCloseOuterFacesInAnyOrderIsLocall
     by_contra h
     push Not at h
     exact hN (no_tie T hS.injective h.1 h.2)
-  have o123 : ¬ (b 1 2 ≤ d 1 ∧ b 2 3 ≤ d 2) := fun h => hN (isLocallyRupert_of_two hS F h.1 h.2 h' t1)
+  have o123 : ¬ (b 1 2 ≤ d 1 ∧ b 2 3 ≤ d 2) := fun h => hN (isLocallyRupert_of_two hS F h.1 h.2 h')
   have o213 : ¬ (b 2 1 ≤ d 2 ∧ b 1 3 ≤ d 1) := fun h => hN (by
     have T := F.T.rot.swap
     rw [← image_comp s12]
-    exact two (x ∘ s12) (d 2) (b 2 1) (b 2 3) (d 1) (b 1 2) (b 1 3) (d 3) (b 3 2) (b 3 1) hS.s12 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h.1 h.2 (swap12 h')
-      (by rw [add_comm]; exact t2))
+    exact two (x ∘ s12) (d 2) (b 2 1) (b 2 3) (d 1) (b 1 2) (b 1 3) (d 3) (b 3 2) (b 3 1) hS.s12 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h.1 h.2 (swap12 h'))
   have o132 : ¬ (b 1 3 ≤ d 1 ∧ b 3 2 ≤ d 3) := fun h => hN (by
     have T := F.T.rot.rot.swap
     rw [← image_comp s23]
-    exact two (x ∘ s23) (d 1) (b 1 3) (b 1 2) (d 3) (b 3 1) (b 3 2) (d 2) (b 2 1) (b 2 3) hS.s23 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h.1 h.2 (swap23 h') t3)
+    exact two (x ∘ s23) (d 1) (b 1 3) (b 1 2) (d 3) (b 3 1) (b 3 2) (d 2) (b 2 1) (b 2 3) hS.s23 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h.1 h.2 (swap23 h'))
   have o312 : ¬ (b 3 1 ≤ d 3 ∧ b 1 2 ≤ d 1) := fun h => hN (by
     have T := F.T.rot
     rw [← image_comp s23, ← image_comp s12]
-    exact two ((x ∘ s23) ∘ s12) (d 3) (b 3 1) (b 3 2) (d 1) (b 1 3) (b 1 2) (d 2) (b 2 3) (b 2 1) hS.s23.s12 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h.1 h.2 (swap12 (swap23 h'))
-      (by rw [add_comm]; exact t4))
+    exact two ((x ∘ s23) ∘ s12) (d 3) (b 3 1) (b 3 2) (d 1) (b 1 3) (b 1 2) (d 2) (b 2 3) (b 2 1) hS.s23.s12 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h.1 h.2 (swap12 (swap23 h')))
   have o231 : ¬ (b 2 3 ≤ d 2 ∧ b 3 1 ≤ d 3) := fun h => hN (by
     have T := F.T.rot.rot
     rw [← image_comp s12, ← image_comp s23]
-    exact two ((x ∘ s12) ∘ s23) (d 2) (b 2 3) (b 2 1) (d 3) (b 3 2) (b 3 1) (d 1) (b 1 2) (b 1 3) hS.s12.s23 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h.1 h.2 (swap23 (swap12 h')) t5)
+    exact two ((x ∘ s12) ∘ s23) (d 2) (b 2 3) (b 2 1) (d 3) (b 3 2) (b 3 1) (d 1) (b 1 2) (b 1 3) hS.s12.s23 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h.1 h.2 (swap23 (swap12 h')))
   have o321 : ¬ (b 3 2 ≤ d 3 ∧ b 2 1 ≤ d 2) := fun h => hN (by
     have T := F.T.swap
     rw [← image_comp s13]
-    exact two (x ∘ s13) (d 3) (b 3 2) (b 3 1) (d 2) (b 2 3) (b 2 1) (d 1) (b 1 3) (b 1 2) hS.s13 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h.1 h.2 (swap23 (swap12 (swap23 h')))
-      (by rw [add_comm]; exact t6))
+    exact two (x ∘ s13) (d 3) (b 3 2) (b 3 1) (d 2) (b 2 3) (b 2 1) (d 1) (b 1 3) (b 1 2) hS.s13 (cap_numbers T.ci :) (cap_numbers T.cj :) (cap_numbers T.ck :) h.1 h.2 (swap23 (swap12 (swap23 h'))))
   have p23 := pair F.T
   have p12 := pair F.T.rot
   have p13 := pair F.T.rot.rot
@@ -829,6 +770,82 @@ theorem _root_.MinimalityExtra.tricappedWithTwoCloseOuterFacesInAnyOrderIsLocall
   · exact p23.elim (fun h => o321 ⟨h, h21⟩) fun h => o231 ⟨h, h31⟩
   · exact p23.elim (fun h => o132 ⟨h13, h⟩) fun h => o123 ⟨h12, h⟩
   · exact o312 ⟨h31, h12⟩
+
+/-! ### Distances -/
+
+section
+variable {i j k p q r : Fin 7}
+
+/-- If `y - p` is `s (z - p)`, up to a direction of `A`, then the distance of `y` from `A` is at most `s` times that of `z`. (This is `TricappedNoperts.infDist_le` with the factor.) -/
+theorem infDist_le_mul {A : AffineSubspace ℝ ℝ³} {p y z : ℝ³} {s : ℝ} (hp : p ∈ A) (h : y - p - s • (z - p) ∈ A.direction) (s0 : 0 ≤ s) :
+    Metric.infDist y A ≤ s * Metric.infDist z A := by
+  obtain ⟨z₀, hz₀, e⟩ := (AffineSubspace.isClosed_of_finiteDimensional A).exists_infDist_eq_dist ⟨p, hp⟩ z
+  have hy₀ : (y - p - s • (z - p) + s • (z₀ - p)) + p ∈ A :=
+    AffineSubspace.vadd_mem_of_mem_direction (A.direction.add_mem h (A.direction.smul_mem s (AffineSubspace.vsub_mem_direction hz₀ hp))) hp
+  refine (Metric.infDist_le_dist_of_mem hy₀).trans_eq ?_
+  have : y - ((y - p - s • (z - p) + s • (z₀ - p)) + p) = s • (z - z₀) := by module
+  rw [e, dist_eq_norm, this, norm_smul, Real.norm_of_nonneg s0, dist_eq_norm]
+
+/-- The corner `i` is not in the plane of the outer face across from it. -/
+theorem corner_notMem (H : Tent x d b i j k p q r) : x i ∉ affineSpan ℝ {x j, x k, x p} := by
+  obtain ⟨e, f, g, ⟨e1, e2, e3⟩, ⟨f1, f2, f3⟩, g1, g2, g3⟩ := H.dual
+  have hp := H.ci.inner (d i • (e + f + g) - e)
+  have v : ∀ m : ℝ³, ⟪d i • (e + f + g) - e, m⟫ = d i * (⟪e, m⟫ + ⟪f, m⟫ + ⟪g, m⟫) - ⟪e, m⟫ := fun m => by
+    rw [inner_sub_left, real_inner_smul_left, inner_add_left, inner_add_left]
+  have vj : ⟪d i • (e + f + g) - e, x j - x 0⟫ = d i := by rw [v, e2, f2, g2]; ring
+  have vk : ⟪d i • (e + f + g) - e, x k - x 0⟫ = d i := by rw [v, e3, f3, g3]; ring
+  have vi : ⟪d i • (e + f + g) - e, x i - x 0⟫ = d i - 1 := by rw [v, e1, f1, g1]; ring
+  have vp : ⟪d i • (e + f + g) - e, x p - x 0⟫ = d i := mul_left_cancel₀ H.ci.D0.ne' (by rw [hp, vi, vj, vk]; simp only [D]; ring)
+  generalize d i • (e + f + g) - e = m at *
+  intro hi
+  have hle : affineSpan ℝ {x j, x k, x p} ≤ (affineSpan ℝ {⟪m, x 0⟫ + d i}).comap (innerₛₗ ℝ m).toAffineMap := by
+    refine affineSpan_le.2 ?_
+    rintro y (rfl | rfl | rfl) <;> refine (AffineSubspace.mem_affineSpan_singleton ℝ ℝ).2 ?_ <;> show ⟪m, _⟫ = _
+    · rw [inner_sub_right] at vj; linarith
+    · rw [inner_sub_right] at vk; linarith
+    · rw [inner_sub_right] at vp; linarith
+  have h : ⟪m, x i⟫ = ⟪m, x 0⟫ + d i := (AffineSubspace.mem_affineSpan_singleton ℝ ℝ).1 (hle hi)
+  rw [inner_sub_right] at vi
+  linarith
+
+/-- The plane of the outer face across from `i` has the distances `d i : 1` from the hub and from `i`. -/
+theorem infDist_outer (H : Tent x d b i j k p q r) :
+    Metric.infDist (x 0) (affineSpan ℝ {x j, x k, x p}) = d i * Metric.infDist (x i) (affineSpan ℝ {x j, x k, x p}) := by
+  have d0 := H.ci.d0
+  have mj : x j ∈ affineSpan ℝ {x j, x k, x p} := mem_affineSpan ℝ (by simp)
+  have mk : x k ∈ affineSpan ℝ {x j, x k, x p} := mem_affineSpan ℝ (by simp)
+  have mp : x p ∈ affineSpan ℝ {x j, x k, x p} := mem_affineSpan ℝ (by simp)
+  have h : x 0 - x j - d i • (x i - x j) ∈ (affineSpan ℝ {x j, x k, x p}).direction := by
+    have e : x 0 - x j - d i • (x i - x j) = D d b i j k • (x p - x j) + (-b i k) • (x k - x j) := by
+      have h1 : D d b i j k • (x p - x j) = D d b i j k • (x p - x 0) - D d b i j k • (x j - x 0) := by module
+      rw [h1, H.ci.eq]
+      simp only [D]; module
+    rw [e]
+    exact Submodule.add_mem _ (Submodule.smul_mem _ _ (AffineSubspace.vsub_mem_direction mp mj)) (Submodule.smul_mem _ _ (AffineSubspace.vsub_mem_direction mk mj))
+  refine le_antisymm (infDist_le_mul mj h d0.le) ?_
+  have h' := infDist_le_mul (y := x i) (z := x 0) (s := (d i)⁻¹) mj (by
+    have e : x i - x j - (d i)⁻¹ • (x 0 - x j) = (-(d i)⁻¹) • (x 0 - x j - d i • (x i - x j)) := by
+      have := inv_mul_cancel₀ d0.ne'
+      rw [smul_sub (-(d i)⁻¹) (x 0 - x j), smul_smul, neg_mul, this]; module
+    rw [e]; exact Submodule.smul_mem _ _ h) (inv_pos.2 d0).le
+  rwa [inv_mul_eq_div, le_div_iff₀ d0, mul_comm] at h'
+
+/-- The outer face across from `i` is closer to the hub than to `i` if and only if `d i < 1`. -/
+theorem closer_iff (H : Tent x d b i j k p q r) :
+    Metric.infDist (x 0) (affineSpan ℝ {x j, x k, x p}) < Metric.infDist (x i) (affineSpan ℝ {x j, x k, x p}) ↔ d i < 1 := by
+  have mj : x j ∈ affineSpan ℝ {x j, x k, x p} := mem_affineSpan ℝ (by simp)
+  have h0 := ((AffineSubspace.isClosed_of_finiteDimensional (affineSpan ℝ {x j, x k, x p})).notMem_iff_infDist_pos ⟨_, mj⟩).1 (corner_notMem H)
+  rw [infDist_outer H]
+  exact mul_lt_iff_lt_one_left h0
+
+end
+
+theorem _root_.MinimalityExtra.tricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert : TricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert := by
+  intro x hS δ h
+  replace hS : Solid x := hS
+  obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
+  simp only [δ, closer_iff F.T, closer_iff F.T.rot.swap, closer_iff F.T.rot] at h
+  exact tricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS (cap_numbers F.T.ci) (cap_numbers F.T.cj) (cap_numbers F.T.ck) h
 
 /-! ### Example -/
 
@@ -858,13 +875,20 @@ theorem ex_solid : Solid ex := by
 
 theorem ex_isLocallyRupert : IsLocallyRupert (univ.image ex) := by
   refine tricappedWithTwoCloseOuterFacesIsLocallyRupert ex 1 (91 / 100) (4 / 5) (9 / 10) 1 (1 / 2) (1 / 20) (3 / 20) (1 / 10) ex_solid ?_ ?_ ?_ (by norm_num) (by norm_num)
-    (Or.inr (Or.inr (by norm_num))) (by norm_num)
+    (Or.inr (Or.inr (by norm_num)))
   all_goals ext l; fin_cases l <;> norm_num [ex]
 
 /-- The same solid, with the other theorem. -/
 theorem ex_isLocallyRupert' : IsLocallyRupert (univ.image ex) := by
   refine tricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert ex 1 (91 / 100) (4 / 5) (9 / 10) 1 (1 / 2) (1 / 20) (3 / 20) (1 / 10) ex_solid ?_ ?_ ?_
-    (Or.inr (Or.inr (by norm_num))) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (Or.inr (Or.inr (by norm_num)))
   all_goals ext l; fin_cases l <;> norm_num [ex]
+
+/-- The same solid, with the distances. -/
+theorem ex_isLocallyRupert'' : IsLocallyRupert (univ.image ex) := by
+  obtain ⟨d, b, e, f, g, F⟩ := exists_frame ex_solid
+  have n2 : d 2 = 9 / 10 := (numbers F.T.rot.swap (d' := 9 / 10) (b' := 1) (c' := 1 / 2) (by ext l; fin_cases l <;> norm_num [ex])).1.symm
+  have n3 : d 3 = 1 / 20 := (numbers F.T.rot (d' := 1 / 20) (b' := 3 / 20) (c' := 1 / 10) (by ext l; fin_cases l <;> norm_num [ex])).1.symm
+  exact tricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert ex ex_solid (Or.inr (Or.inr ⟨(closer_iff F.T.rot.swap).2 (by rw [n2]; norm_num), (closer_iff F.T.rot).2 (by rw [n3]; norm_num)⟩))
 
 end Minimality.TwoCloseOuterFaces

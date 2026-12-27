@@ -13,6 +13,7 @@ numbers of the caps, and `e`, `f`, `g` is the dual basis of the edges from the h
 * `isLocallyRupert_of_heights`: The two comparisons of heights, for a view that may be in the plane of `036`.
 * `turn`: The direction in which we turn the view. `coords`: All heights, in the basis `x 3 - x 0`, `turn`, `x 3 - x 2`.
 * `cap_not_below`: In the view along the edge, `5` is not lower than `2`. This uses the outline `1 2 5 0 6`.
+* `exists_tilt_edge`, `cap_not_above_of_le`, `not_similar`: The same if the outer face `124` is parallel to the edge `03`.
 * `rows`, `rows'`: The products that are not negative. `lower_bound`: The combination in which the product of `x 3 - x 2` with itself cancels.
 -/
 
@@ -283,7 +284,7 @@ theorem not_both {d1 d2 b12 b21 b13 b23 A X Z L M D1 D2 : ℝ} (d10 : 0 < d1) (b
 theorem inj2 : Function.Injective (![1, 2, 5, 0, 6] : Fin (4 + 1) → Fin 7) := by decide
 
 /-- In the view along the edge `03`, the cap `5` is not lower than the corner `2`. -/
-theorem cap_not_below (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h3 : d 3 < 1) (h2 : d 2 < b 2 1) : ⟪x 3 - x 0, x 2 - x 0⟫ ≤ ⟪x 3 - x 0, x 5 - x 0⟫ := by
+theorem cap_not_below (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h3 : d 3 ≤ 1) (h2 : d 2 < b 2 1) : ⟪x 3 - x 0, x 2 - x 0⟫ ≤ ⟪x 3 - x 0, x 5 - x 0⟫ := by
   by_contra hlt
   replace hlt := not_le.1 hlt
   have T := F.T.rot.rot.swap
@@ -291,9 +292,11 @@ theorem cap_not_below (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyR
   have c : Continuous fun ε : ℝ => view x 1 3 2 ε ε := by unfold view; fun_prop
   have v0 : view x 1 3 2 0 0 = x 3 - x 0 := by simp [view]
   have O : ∀ᶠ ε in 𝓝[>] (0 : ℝ), HasOutline x (view x 1 3 2 ε ε) ![1, 2, 5, 0, 6] := by
-    filter_upwards [self_mem_nhdsWithin, ev0 (f := fun ε => 1 - ε - ε) (by fun_prop) (by norm_num), ev0 (f := fun ε => 1 - d 3 * (1 - ε - ε)) (by fun_prop) (by simpa using h3),
+    filter_upwards [self_mem_nhdsWithin, ev0 (f := fun ε => 1 - ε - ε) (by fun_prop) (by norm_num),
       ev0 (f := fun ε => d 1 - b 1 3 * ε) (by fun_prop) (by simpa using F.T.ci.d0), ev0 (f := fun ε => d 2 - b 2 3 * ε) (by fun_prop) (by simpa using F.T.cj.d0),
-      ev0 (f := fun ε => b 3 1 - d 3 * ε) (by fun_prop) (by simpa using F.T.ck.b0), ev0 (f := fun ε => b 3 2 - d 3 * ε) (by fun_prop) (by simpa using F.T.ck.b1)] with ε e0 e1 e2 e3 e4 e5 e6
+      ev0 (f := fun ε => b 3 1 - d 3 * ε) (by fun_prop) (by simpa using F.T.ck.b0), ev0 (f := fun ε => b 3 2 - d 3 * ε) (by fun_prop) (by simpa using F.T.ck.b1)] with ε e0 e1 e3 e4 e5 e6
+    have e0' : 0 < ε := e0
+    have e2 := mul_nonneg (sub_nonneg.2 h3) e1.le
     exact outline_pent T ⟨e0, e0, by linarith, by linarith⟩ (by linarith) (by linarith) (by linarith) (by linarith)
   have up := O.mono fun ε h => caps_above_hub T hS.injective hN h
   have u5 : 0 ≤ ⟪x 5 - x 0, x 3 - x 0⟫ := by
@@ -331,7 +334,7 @@ structure Rows (D1 d1 c Z p V U q : ℝ) : Prop where
   q0 : 0 ≤ q
   r1 : Z + d1 * p ≤ (D1 - c) * V
 
-theorem rows (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h3 : d 3 < 1) (h2 : d 2 < b 2 1) {c : ℝ} (S : Turn d b s c) :
+theorem rows (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h3 : d 3 ≤ 1) (h2 : d 2 < b 2 1) {c : ℝ} (S : Turn d b s c) :
     Rows (D d b 1 2 3) (d 1) c ⟪x 3 - x 0, x 3 - x 0⟫ ⟪x 3 - x 0, turn x s⟫ ⟪x 3 - x 0, x 3 - x 2⟫ ⟪turn x s, turn x s⟫ ⟪turn x s, x 3 - x 2⟫ := by
   obtain ⟨o1, -, o3, -⟩ := interval F.T.rot hS.injective hN h2 (s := s) S.hs.ge S.s1.le (by linarith [S.c0, S.hc])
   have Z0 : 0 < ⟪x 3 - x 0, x 3 - x 0⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (hS.injective.ne (by decide)))
@@ -365,7 +368,7 @@ theorem Rows.order {D1 d1 c Z p V U q t s : ℝ} (R : Rows D1 d1 c Z p V U q) (d
 theorem abs_height (m : ℝ³) (a c : Fin 7) (h : ⟪m, x a - x 0⟫ < ⟪m, x c - x 0⟫) : ⟪m, x a⟫ < ⟪m, x c⟫ := by
   rw [inner_sub_right, inner_sub_right] at h; linarith
 
-theorem order_at (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h3 : d 3 < 1) (h2 : d 2 < b 2 1) {c : ℝ} (S : Turn d b s c) (t0 : 0 ≤ t) :
+theorem order_at (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h3 : d 3 ≤ 1) (h2 : d 2 < b 2 1) {c : ℝ} (S : Turn d b s c) (t0 : 0 ≤ t) :
     ⟪x 3 - x 0 + t • turn x s, x 2⟫ < ⟪x 3 - x 0 + t • turn x s, x 1⟫ ∧ ⟪x 3 - x 0 + t • turn x s, x 2⟫ < ⟪x 3 - x 0 + t • turn x s, x 3⟫ ∧
       ⟪x 3 - x 0 + t • turn x s, x 5⟫ < ⟪x 3 - x 0 + t • turn x s, x 3⟫ := by
   obtain ⟨g1, g2, g3⟩ := (rows hS F hN h3 h2 S).order F.T.ci.d0 S.c0 S.s1 t0
@@ -387,7 +390,7 @@ theorem cap_not_above (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyR
   by_contra h
   have h' : ⟪x 3 - x 0, x 1⟫ < ⟪x 3 - x 0, x 6⟫ ∨ ⟪x 3 - x 0, x 3⟫ < ⟪x 3 - x 0, x 6⟫ := by
     by_contra h''; push Not at h''; exact h h''
-  obtain ⟨a1, -, a3⟩ := order_at hS F hN h3 h2 S le_rfl
+  obtain ⟨a1, -, a3⟩ := order_at hS F hN h3.le h2 S le_rfl
   simp only [zero_smul, add_zero] at a1 a3
   have o : IsOpen {u : ℝ³ | ⟪u, x 1⟫ < ⟪u, x 6⟫ ∨ ⟪u, x 3⟫ < ⟪u, x 6⟫} := (isOpen_heights 1 6).union (isOpen_heights 3 6)
   have O := o.inter ((isOpen_heights (x := x) 2 1).inter (isOpen_heights (x := x) 5 3))
@@ -398,6 +401,51 @@ theorem cap_not_above (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyR
         (ev0 (f := fun t => b 2 1 - t * (b 2 1 + b 2 3 - d 2)) (by fun_prop) (by simpa using F.T.cj.b0)))))).exists
   obtain ⟨hc, hr, -, -⟩ := cell_at F S t0 (sub_pos.1 t2) (sub_pos.1 t3) (sub_pos.1 t4)
   obtain ⟨u, ⟨c1, c2, c3⟩, hu, k, -⟩ := exists_tilt F hc hr.ge O t1 (y := x 5 - x 2) (sub_ne_zero.2 (hS.injective.ne (by decide)))
+  exact hN (hill (outline hS F hu k) c2 c3 c1)
+
+/-- Next to the view along the edge `03`, the outer face `124` and the hub can be hidden also if this face is parallel to the edge (`d 3 = 1`).
+
+Why: Tilt the view a little away from `1`, and less toward `2`. The quotient `r` of the two tilts is between `b 1 2 / d 1` and `1`. -/
+theorem exists_tilt_edge (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h3 : d 3 ≤ 1) {O : Set ℝ³} (hO : IsOpen O) (hvO : x 3 - x 0 ∈ O) : ∃ u ∈ O, CellAt d b e f g u ∧ 0 < R21 d b e f u := by
+  have d1 := F.T.ci.d0
+  have d2 := F.T.cj.d0
+  have b21 := F.T.cj.b0
+  obtain ⟨r, r0, r1⟩ := exists_between ((div_lt_one d1).2 h12)
+  have r2 : 0 < r := (div_pos F.T.ci.b0 d1).trans r0
+  rw [div_lt_iff₀ d1] at r0
+  have r3 : d 2 < b 2 1 * r := lt_of_mul_lt_mul_left (a := d 1) (by linarith [F.T.ij, mul_pos b21 (sub_pos.2 r0)]) d1.le
+  have pos : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ε := self_mem_nhdsWithin
+  obtain ⟨ε, e0, q, a1, a2, a3⟩ := (pos.and ((path (r • (x 2 - x 0) - (x 1 - x 0)) hO hvO).and
+    ((ev0 (f := fun ε => 1 - ε * (1 - r)) (by fun_prop) (by simp)).and
+    ((ev0 (f := fun ε => d 2 * (1 - ε * (1 - r)) - ε * r) (by fun_prop) (by simpa using d2)).and
+      (ev0 (f := fun ε => d 1 - b 1 3 * ε) (by fun_prop) (by simpa using d1)))))).exists
+  refine ⟨_, q, ?_⟩
+  have val : ∀ m : ℝ³, ⟪m, x 3 - x 0 + ε • (r • (x 2 - x 0) - (x 1 - x 0))⟫ = ⟪m, x 3 - x 0⟫ + ε * (r * ⟪m, x 2 - x 0⟫ - ⟪m, x 1 - x 0⟫) := fun m => by
+    rw [inner_add_right, real_inner_smul_right, inner_sub_right m (r • _), real_inner_smul_right]
+  have e1 : ⟪e, x 3 - x 0 + ε • (r • (x 2 - x 0) - (x 1 - x 0))⟫ = -ε := by rw [val, F.e1, F.e2, F.e3]; ring
+  have f1 : ⟪f, x 3 - x 0 + ε • (r • (x 2 - x 0) - (x 1 - x 0))⟫ = ε * r := by rw [val, F.f1, F.f2, F.f3]; ring
+  have g1 : ⟪g, x 3 - x 0 + ε • (r • (x 2 - x 0) - (x 1 - x 0))⟫ = 1 := by rw [val, F.g1, F.g2, F.g3]; ring
+  have k1 := mul_pos e0 (sub_pos.2 r1)
+  simp only [CellAt, R21, e1, f1, g1]
+  refine ⟨⟨by linarith, ?_, by linarith, ?_, ?_, by linarith, ?_⟩, ?_⟩
+  · linarith [mul_pos d1 a1]
+  · linarith [mul_nonneg (sub_nonneg.2 h3) a1.le]
+  · linarith [mul_pos e0 (sub_pos.2 r0)]
+  · linarith [mul_pos F.T.cj.b1 (mul_pos e0 r2)]
+  · linarith [mul_pos e0 (sub_pos.2 r3)]
+
+/-- `cap_not_above`, also if the outer face `124` is parallel to the edge. -/
+theorem cap_not_above_of_le (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1) (h2 : d 2 < b 2 1) :
+    ⟪x 3 - x 0, x 6⟫ ≤ ⟪x 3 - x 0, x 1⟫ ∧ ⟪x 3 - x 0, x 6⟫ ≤ ⟪x 3 - x 0, x 3⟫ := by
+  rcases h3' with h | h12
+  · exact cap_not_above hS F hN h h2
+  by_contra h
+  have h' : ⟪x 3 - x 0, x 1⟫ < ⟪x 3 - x 0, x 6⟫ ∨ ⟪x 3 - x 0, x 3⟫ < ⟪x 3 - x 0, x 6⟫ := by
+    by_contra h''; push Not at h''; exact h h''
+  obtain ⟨a1, -, a3⟩ := order_at hS F hN h3 h2 (exists_turn F h2) le_rfl
+  simp only [zero_smul, add_zero] at a1 a3
+  have o : IsOpen {u : ℝ³ | ⟪u, x 1⟫ < ⟪u, x 6⟫ ∨ ⟪u, x 3⟫ < ⟪u, x 6⟫} := (isOpen_heights 1 6).union (isOpen_heights 3 6)
+  obtain ⟨u, ⟨c1, c2, c3⟩, hu, k⟩ := exists_tilt_edge F h12 h3 (o.inter ((isOpen_heights (x := x) 2 1).inter (isOpen_heights (x := x) 5 3))) ⟨h', a1, a3⟩
   exact hN (hill (outline hS F hu k) c2 c3 c1)
 
 /-! ### The two comparisons -/
@@ -488,11 +536,55 @@ theorem isLocallyRupert_of_similar (hS : Solid x) (F : Frame x d b e f g) (h12 :
   by_contra hN
   have h2 := lt_of_fold F h12.le
   have S := exists_turn F h2
-  have R := rows hS F hN h3 h2 S
+  have R := rows hS F hN h3.le h2 S
   obtain ⟨t, t0, t1, t2, t3⟩ := exists_t (1 - d 2 / b 2 1) (b 2 1 + b 2 3 - d 2) (sub_pos.2 h12) (sub_pos.2 h3) F.T.cj.b0
   have t1' : t < d 1 := lt_of_mul_lt_mul_right (a := 1 - d 2 / b 2 1) (by linarith [S.c0]) (sub_pos.2 S.s1).le
   obtain ⟨H1, H2⟩ := similar R F.T.ci.D0 F.T.cj.D0 F.T.ci.d0 F.T.cj.b0 S.c0 t0 t1' (by simp only [D]; linarith [S.hs])
   exact hN (of_products hS F h12 S t0.le t1 t2 t3 rfl rfl rfl rfl rfl rfl rfl H1 H2)
+
+/-- With `E < c`, both numbers are positive in the view along the edge. -/
+theorem similar_edge {D1 D2 d1 b21 c Z p V U q : ℝ} (R : Rows D1 d1 c Z p V U q) (D10 : 0 < D1) (D20 : 0 < D2) (d10 : 0 < d1) (b0 : 0 < b21) (c0 : 0 < c) (hE : D1 - D2 < c) :
+    0 < -(D1 - D2) * Z + (D1 * b21 + D2 * d1) * p + D2 * c * V ∧ 0 < b21 * p - Z + D2 * V := by
+  obtain ⟨Z0, p0, V0, U0, q0, r1⟩ := R
+  have h5 := mul_pos (sub_pos.2 hE) V0
+  have h6 := mul_nonneg b0.le p0
+  constructor
+  · have h3 := mul_nonneg (add_pos (mul_pos D10 b0) (mul_pos D20 d10)).le p0
+    rcases le_total (D1 - D2) 0 with g | g
+    · linarith [mul_nonneg (neg_nonneg.2 g) Z0.le, mul_pos (mul_pos D20 c0) V0]
+    · linarith [mul_nonneg g (sub_nonneg.2 r1), mul_pos D10 h5, mul_nonneg g (mul_nonneg d10.le p0)]
+  · linarith [mul_nonneg d10.le p0]
+
+/-- The condition of `isLocallyRupert_of_similar` with `<`, also if the outer face `124` is parallel to the edge `03`.
+
+Why: The two comparisons are true in the view along the edge, so they are true for every small tilt. -/
+theorem not_similar (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1) :
+    (1 - d 2 / b 2 1) * (d 1 + b 2 1) ≤ b 1 3 - b 2 3 := by
+  rcases h3' with h | h12'
+  · exact (not_le.1 fun g => hN (isLocallyRupert_of_similar hS F h12 h g)).le
+  by_contra hE
+  replace hE := not_le.1 hE
+  have h2 := lt_of_fold F h12
+  have S := exists_turn F h2
+  have D1 := F.T.ci.D0
+  have D2 := F.T.cj.D0
+  obtain ⟨H1, H2⟩ := similar_edge (rows hS F hN h3 h2 S) D1 D2 F.T.ci.d0 F.T.cj.b0 S.c0 (by simp only [D]; linarith [S.hs])
+  obtain ⟨-, k2, k5, k6, -⟩ := coords F S (x 3 - x 0)
+  obtain ⟨a1, a2, a3⟩ := order_at hS F hN h3 h2 S le_rfl
+  simp only [zero_smul, add_zero] at a1 a2 a3
+  have h56 : ⟪x 3 - x 0, x 5⟫ < ⟪x 3 - x 0, x 6⟫ := by
+    refine abs_height _ _ _ (lt_of_mul_lt_mul_left (a := D d b 1 2 3 * D d b 2 1 3) ?_ (mul_pos D1 D2).le)
+    have g1 := congrArg (fun z => D d b 2 1 3 * z) k5
+    have g2 := congrArg (fun z => D d b 1 2 3 * z) k6
+    linarith
+  have h26 : ⟪x 3 - x 0, x 2⟫ < ⟪x 3 - x 0, x 6⟫ := by
+    refine abs_height _ _ _ (lt_of_mul_lt_mul_left (a := D d b 2 1 3) ?_ D2.le)
+    rw [k6, k2]; linarith
+  have o : IsOpen {u : ℝ³ | ⟪e, u⟫ + ⟪f, u⟫ < (d 1 - b 1 2) * (⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫)} := isOpen_lt (by fun_prop) (by fun_prop)
+  have far : ⟪e, x 3 - x 0⟫ + ⟪f, x 3 - x 0⟫ < (d 1 - b 1 2) * (⟪e, x 3 - x 0⟫ + ⟪f, x 3 - x 0⟫ + ⟪g, x 3 - x 0⟫) := by rw [F.e3, F.f3, F.g3]; linarith
+  obtain ⟨u, ⟨c1, c2, c3, c4, c5, c6⟩, hu, k⟩ := exists_tilt_edge F h12' h3
+    (o.inter ((isOpen_heights 2 1).inter ((isOpen_heights 2 3).inter ((isOpen_heights 5 3).inter ((isOpen_heights 5 6).inter (isOpen_heights 2 6)))))) ⟨far, a1, a2, a3, h56, h26⟩
+  exact hN (isLocallyRupert_of_heights hS F hu k.le c1 c2 c3 c4 c5 c6)
 
 /-! ### The region -/
 
@@ -602,7 +694,7 @@ theorem isLocallyRupert_of_region (hS : Solid x) (F : Frame x d b e f g) (h12 : 
     simp only [D] at h
     rw [← hs]
     linarith [S.hs]
-  have R := rows hS F hN h3 h2 S
+  have R := rows hS F hN h3.le h2 S
   obtain ⟨r2, r3⟩ := rows' hS F hN h12.le h23 S hτ' hκ'
   rw [← hD1] at R
   rw [← hD1, ← hσ] at r2
@@ -628,9 +720,9 @@ theorem _root_.MinimalityExtra.heightsInTheViewAlongAHubEdge : HeightsInTheViewA
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot.swap c2
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
-  obtain ⟨a1, a2, a3⟩ := order_at hS F hN h3 h2 (exists_turn F h2) le_rfl
+  obtain ⟨a1, a2, a3⟩ := order_at hS F hN h3.le h2 (exists_turn F h2) le_rfl
   simp only [zero_smul, add_zero] at a1 a2 a3
-  have a4 := cap_not_below hS F hN h3 h2
+  have a4 := cap_not_below hS F hN h3.le h2
   rw [inner_sub_right _ (x 2), inner_sub_right _ (x 5)] at a4
   exact ⟨⟨a1, a2, by simp only [h]; linarith⟩, a3, cap_not_above hS F hN h3 h2⟩
 

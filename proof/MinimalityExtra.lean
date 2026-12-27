@@ -10298,8 +10298,24 @@ The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `
 
 open scoped RealInnerProductSpace
 
-/-- **One hill, next to the view in which `3` is at the level of the hub.** Five inequalities between the numbers of the caps imply that the solid is locally Rupert, for all lengths and angles. The first three say: The plane of the face `035` is not farther from `1` than from `2`
-(`b₁₂ ≤ d₁`), the plane of the face `016` is not farther from `2` than from `3` (`b₂₃ ≤ d₂`), and the outer face `124` is closer to the hub than to `3` (`d₃ < 1`). If `d₁ + d₂ = 1 + b₁₃`, then we do not know the answer.
+/-- **The heights in the view along the edge from the hub to a cap.** Look along the edge `05`, so that the cap `5` is in front of the hub. The two conditions say that the outer faces `136` and `124` are hidden. If the solid is not locally Rupert, then the corners `2` and `3` next to the cap are not lower than
+the cap `5`, and not lower than the corner `1`. (The cap and the hub are at the same place on the screen, so this is a comparison of `2` and `3` with the cap: The angles at `5` between the hub and `2`, and between the hub and `3`, are not acute.)
+
+For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, with the caps `4`, `5`, `6` at `(3,2,-1)/24`, `(-100,91,80)/171`, `(10,-9,5)/16`. The numbers are `d₁, b₁₂, b₁₃ = 1, 91/100, 4/5`, and `d₂ = 9/10`, `d₃ = 1/20`. So `b₁₂ + b₁₃ - d₁ = 71/100`, and both conditions are true for all linear images of this solid.
+
+Why: In this view the base and the outer face `235` are visible. The faces `035` and `025` are parallel to the view, and all other faces are hidden. Tilt the view a little toward `2` and `3`. Then the hub is hidden behind the cap `5`, and the outline is the quadrilateral `3, 1, 2, 5`. The segment `23` is in front of the segment `15`. By
+`QuadrilateralShadowAlternates`, the segment in front is the higher one, or else the solid is locally Rupert. -/
+def HeightsInTheViewAlongTheEdgeToACap : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    d₂ * (b₁₂ + b₁₃ - d₁) < b₁₂ → d₃ * (b₁₂ + b₁₃ - d₁) < b₁₃ → ¬ IsLocallyRupert (Finset.univ.image x) →
+    let h := fun i => ⟪x 5 - x 0, x i⟫
+    (h 1 ≤ h 2 ∧ h 1 ≤ h 3) ∧ h 5 ≤ h 2 ∧ h 5 ≤ h 3
+
+/-- **One hill, next to the view in which `3` is at the level of the hub.** Four inequalities between the numbers of the caps imply that the solid is locally Rupert, for all lengths and angles. The first three say: The plane of the face `035` is not farther from `1` than from `2`
+(`b₁₂ ≤ d₁`), the plane of the face `016` is not farther from `2` than from `3` (`b₂₃ ≤ d₂`), and the outer face `124` is closer to the hub than to `3` (`d₃ < 1`). This face can also have the same distance from both (`d₃ = 1`), if `b₁₂ < d₁`.
 
 For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, with the caps `4`, `5`, `6` at `(4,8,-1)/15`, `(-6,5,4)/5`, `(5,-4,2)/7`. The numbers are `d₁, b₁₂, b₁₃ = 3, 5/2, 2`, and `d₂, b₂₁, b₂₃ = 1, 5/4, 1/2`, and `d₃, b₃₁, b₃₂ = 1/4, 1, 2`.
 Then `1 + b₁₃ = 3`, `d₁ + d₂ = 4`, and the last condition is `0 < 6`. Here the last condition of `TricappedWithTwoSimilarCapsIsLocallyRupert` is wrong: `b₁₃ - b₂₃ = 3/2` is larger than `(1 - d₂ / b₂₁) (d₁ + b₂₁) = 17/20`.
@@ -10308,13 +10324,14 @@ Why: Suppose that it is not. Let `r` be the direction of the line in which the p
 in the plane of the face `035`, until `3` has the height of the hub. There `2` is still above the hub, and by the last condition the cap `4` is also above the hub. So a little after the cap `4` has passed the level of the hub, the order is `2`, `4`, hub, `3`, from high to low. Tilt the view such
 that the outline is the pentagon `4, 0, 3, 1, 2`. For any height of the corner `1` there is one hill.
 
-For the heights at the last view one needs that the angle at the cap `5` between the hub and the corner `2` is not acute. This follows from the view along the line through `5` and `2`, where the outline is the quadrilateral `0, 6, 3, 5`. -/
+For the heights at the last view one needs that the angle at the cap `5` between the hub and the corner `2` is not acute. This follows from the view along the line through `5` and `2`, where the outline is the quadrilateral `0, 6, 3, 5`. If `d₁ + d₂ = 1 + b₁₃`, then the outer face `136` is parallel to this line, and this outline does not exist. Then the angle follows from
+`HeightsInTheViewAlongTheEdgeToACap`. If also `b₁₃ = d₁` and `d₂ = 1`, then the faces `025` and `136` are parallel to each other, and one needs four outlines next to these two views. -/
 def TricappedWithHillAtTheLevelOfACornerIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
     (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
       ∃ m, IsOuterNormal x t m) →
     IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → d₃ < 1 → d₁ + d₂ ≠ 1 + b₁₃ → (1 + b₁₃ - d₁) * b₃₁ < d₁ * b₃₂ → IsLocallyRupert (Finset.univ.image x)
+    b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → (d₃ < 1 ∨ d₃ = 1 ∧ b₁₂ < d₁) → (1 + b₁₃ - d₁) * b₃₁ < d₁ * b₃₂ → IsLocallyRupert (Finset.univ.image x)
 
 /-- **An acute angle at a corner of the base.** Suppose that the plane of the face `035` is not farther from `1` than from `2` (`b₁₂ ≤ d₁`), and that the two outer faces `235` and `124` are close enough to the hub: `d₁ + d₃ < 1 + b₁₂`, or `d₁ + d₃ = 1 + b₁₂` and `b₁₂ ≤ b₃₂`. If the angle at `1` between
 the hub and `2` is acute, then the solid is locally Rupert. If `b₁₂ = d₁`, then the angle is not needed. The numbers of the cap `6` are not needed.
@@ -10332,7 +10349,7 @@ def TricappedWithAnAcuteAngleIsLocallyRupert : Prop :=
     b₁₂ = d₁ ∨ ⟪x 1 - x 0, x 2 - x 0⟫ < ⟪x 1 - x 0, x 1 - x 0⟫ → IsLocallyRupert (Finset.univ.image x)
 
 /-- **Two outer faces that are closer to the hub.** Suppose that two of the three numbers `d₁`, `d₂`, `d₃` are smaller than `1`: Two of the three outer faces at the base are closer to the hub than to the opposite corner. With the first two conditions of `TricappedWithHillAtTheLevelOfACornerIsLocallyRupert`, the solid is locally Rupert, for all lengths
-and angles. (If a solid is not locally Rupert, then some numbering satisfies these two conditions. See `TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert`.) If `d₁ + d₂ = 1 + b₁₃`, then we do not know the answer.
+and angles. (If a solid is not locally Rupert, then some numbering satisfies these two conditions. See `TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert`.)
 
 For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, with the caps `4`, `5`, `6` at `(3,2,-1)/24`, `(-100,91,80)/171`, `(10,-9,5)/16`. The numbers are `d₁, b₁₂, b₁₃ = 1, 91/100, 4/5`, and `d₂, b₂₁, b₂₃ = 9/10, 1, 1/2`, and `d₃, b₃₁, b₃₂ = 1/20, 3/20, 1/10`.
 Here the last conditions of `TricappedWithHillAtTheLevelOfACornerIsLocallyRupert` and `TricappedWithTwoSimilarCapsIsLocallyRupert` are wrong.
@@ -10349,19 +10366,33 @@ def TricappedWithTwoCloseOuterFacesIsLocallyRupert : Prop :=
     (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
       ∃ m, IsOuterNormal x t m) →
     IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → d₁ < 1 ∧ d₂ < 1 ∨ d₁ < 1 ∧ d₃ < 1 ∨ d₂ < 1 ∧ d₃ < 1 → d₁ + d₂ ≠ 1 + b₁₃ → IsLocallyRupert (Finset.univ.image x)
+    b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → d₁ < 1 ∧ d₂ < 1 ∨ d₁ < 1 ∧ d₃ < 1 ∨ d₂ < 1 ∧ d₃ < 1 → IsLocallyRupert (Finset.univ.image x)
 
-/-- **Two outer faces that are closer to the hub, for any numbering.** This is `TricappedWithTwoCloseOuterFacesIsLocallyRupert` without a condition for the order of the caps: If two of the three outer faces at the base are closer to the hub than to the opposite corner, then the solid is locally Rupert, for all lengths and angles. The only exceptions
-can be in the six equations. The example is the same.
+/-- **Two outer faces that are closer to the hub, for any numbering.** This is `TricappedWithTwoCloseOuterFacesIsLocallyRupert` without a condition for the order of the caps: If two of the three outer faces at the base are closer to the hub than to the opposite corner, then the solid is locally Rupert, for all lengths and angles. No other condition is needed. The example
+is the same. See `TricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert` for a statement without the nine numbers.
 
-Why: For each edge of the base, one of the two caps next to it is not too large, for example `b₁₂ ≤ d₁` or `b₂₁ ≤ d₂`. Otherwise the solid is locally Rupert. So the three corners of the base can be put in an order `i`, `j`, `k` with `b i j ≤ d i` and `b j k ≤ d j`. Then the other theorem applies, and it needs only that `d i + d j` is not `1 + b i k`. -/
+Why: For each edge of the base, one of the two caps next to it is not too large, for example `b₁₂ ≤ d₁` or `b₂₁ ≤ d₂`. Otherwise the solid is locally Rupert. So the three corners of the base can be put in an order `i`, `j`, `k` with `b i j ≤ d i` and `b j k ≤ d j`. Then the other theorem applies. -/
 def TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
     (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
       ∃ m, IsOuterNormal x t m) →
     IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    d₁ < 1 ∧ d₂ < 1 ∨ d₁ < 1 ∧ d₃ < 1 ∨ d₂ < 1 ∧ d₃ < 1 →
-    d₁ + d₂ ≠ 1 + b₁₃ → d₁ + d₂ ≠ 1 + b₂₃ → d₁ + d₃ ≠ 1 + b₁₂ → d₁ + d₃ ≠ 1 + b₃₂ → d₂ + d₃ ≠ 1 + b₂₁ → d₂ + d₃ ≠ 1 + b₃₁ → IsLocallyRupert (Finset.univ.image x)
+    d₁ < 1 ∧ d₂ < 1 ∨ d₁ < 1 ∧ d₃ < 1 ∨ d₂ < 1 ∧ d₃ < 1 → IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two outer faces that are closer to the hub than to the opposite corner.** Take a tetrahedron and put a cap on three of its faces. The common vertex of these three faces is the hub `0`, and the fourth face is the base `123`. At each side of the base there is one *outer face*, between the base and a cap: `235`, `136`, `124`.
+Its plane separates the solid from the outside, so it has a distance from the hub and a distance from the corner of the base that is across from it: `1`, `2`, `3`. If for two of the three outer faces the hub is closer than this corner, then the solid is locally Rupert.
+
+There is no other condition: The lengths and angles, the third cap, and the sizes of the caps are arbitrary. So in a solid of this type that is not locally Rupert, at most one outer face is closer to the hub than to the opposite corner.
+
+For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, with the caps `4`, `5`, `6` at `(3,2,-1)/24`, `(-100,91,80)/171`, `(10,-9,5)/16`. The distances from the hub and from the opposite corner are equal for the face `235`. Their quotient is `9/10` for the face `136`, and `1/20` for the face `124`.
+
+Why: The quotient of the two distances is the number `d₁`, `d₂`, or `d₃` of the cap. So this is `TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert`. -/
+def TricappedWithTwoOuterFacesCloserToTheHubIsLocallyRupert : Prop :=
+  ∀ x : Fin 7 → ℝ³,
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    let D := fun i j k p => Metric.infDist (x i) (affineSpan ℝ {x j, x k, x p})
+    D 0 2 3 5 < D 1 2 3 5 ∧ D 0 1 3 6 < D 2 1 3 6 ∨ D 0 2 3 5 < D 1 2 3 5 ∧ D 0 1 2 4 < D 3 1 2 4 ∨ D 0 1 3 6 < D 2 1 3 6 ∧ D 0 1 2 4 < D 3 1 2 4 → IsLocallyRupert (Finset.univ.image x)
 
 end LevelOfACorner
 
@@ -10641,5 +10672,72 @@ def BipyramidWithThreeWallsIsLocallyRupert : Prop :=
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
 end ThreeWalls
+
+section KiteShadow
+
+open scoped RealInnerProductSpace
+
+/-- **A shadow with a mirror line, and pairs of corners at different depths.** Look at the solid `V` along `u`. The vectors `e` and `n` are the other two directions of a right-angled frame. Their lengths can be anything. On the screen, `K` and `N` are on a line
+parallel to `e`, and this line is the mirror line of the shadow. (Only the shadow has a mirror line. The solid does not have to be symmetric.) Suppose that every other point `p` of `V` is of one of the following two kinds:
+* `p` is strictly inside the shadow.
+* `p` has a partner `q`, which is its mirror image on the screen. The height of the two is strictly between `K` and `N`. In each pair the point on the side of `n` has the larger product with `u`.
+
+Then the solid is Rupert. There can be any number of pairs. If all pairs have the opposite order of depths, use `-n` for `n`.
+
+Why: The mirror image of the shadow is also a shadow of the solid, seen from the back. So start with two copies that have the same shadow, where the inner picture is the mirror image of the outer one. Turn both copies about the axis `e`, by the same small angle.
+On the screen the points move sideways, and the speed is the depth. The inner picture of `p` was at the outer picture of its partner `q`. Now it is next to `q` on the horizontal line through `q`, and because the depths are different, it has moved
+toward the inside if the direction of the turn is right. This works for all pairs at the same time.
+Only `K` and `N` are still at the same places in both pictures. Tilt the inner copy such that `N` goes down on the screen and `K` stays where it is. In one of the two directions this is possible, also if `KN` is parallel to the screen, because then `N` goes down in both directions. At last, move the inner copy up
+by a much smaller distance, so that `K` is inside too.
+
+This passage is not close to the trivial one, so the theorem does not say that the solid is locally Rupert. A view in a mirror plane of a symmetric solid does not satisfy the conditions, because there the two points of a pair have the same depth. -/
+def ShadowWithAMirrorLineIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (K N u e n : ℝ³), K ∈ V → N ∈ V → n ≠ 0 → ⟪e, u⟫ = 0 → ⟪n, u⟫ = 0 → ⟪n, e⟫ = 0 → ⟪n, N - K⟫ = 0 →
+    (∃ p ∈ V, p ≠ K ∧ p ≠ N) →
+    (∀ p ∈ V, p ≠ K → p ≠ N → (∃ t : ℝ, p + t • u ∈ interior (convexHull ℝ (V : Set ℝ³))) ∨
+      ∃ q ∈ V, ⟪n, (p - K) + (q - K)⟫ = 0 ∧ ⟪e, p - q⟫ = 0 ∧ ⟪e, K⟫ < ⟪e, p⟫ ∧ ⟪e, p⟫ < ⟪e, N⟫ ∧ 0 < ⟪n, p - q⟫ * ⟪u, p - q⟫) →
+    IsRupert V
+
+/-- **A solid with a kite as its shadow.** The shadow of the solid along `u` is a quadrilateral with the corners `K`, `L`, `N`, `M`, and all other points are strictly inside. It is a kite with the axis `KN`:
+* On the screen, `LM` is perpendicular to `KN`.
+* On the screen, the midpoint of `LM` is on the line `KN`.
+
+If `L` and `M` have different depths, then the solid is Rupert. The number of points is arbitrary, and there is no condition on the depths of `K`, `N` and the points inside.
+
+Why: This is `ShadowWithAMirrorLineIsRupert` with one pair. The midpoint of `LM` is strictly between `K` and `N` on the screen, because the quadrilateral is convex.
+
+An example is given by `K = (0, 0, -3)`, `L = (-6, 7, 2)`, `N = (0, 11, -3)`, `M = (6, 7, 3)`, and the points `(5, 7, -3)`, `(-5, 7, -3)`, `(0, 1, 3)`, with `u = (0, 0, 1)`.
+
+If the solid has a mirror plane that contains `u`, and `L` and `M` are mirror images of each other, then their depths are equal, and the theorem says nothing. -/
+def KiteShadowIsRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (u : ℝ³) (K L N M : Fin n), Function.Injective ![K, L, N, M] → HasOutline x u ![K, L, N, M] →
+    ⟪x L - x M, x N - x K⟫ * ⟪u, u⟫ = ⟪x L - x M, u⟫ * ⟪x N - x K, u⟫ →
+    det3 ((x L - x K) + (x M - x K)) (x N - x K) u = 0 →
+    ⟪u, x L⟫ ≠ ⟪u, x M⟫ → IsRupert (Finset.univ.image x)
+
+/-- **A shadow that is a parallelogram, with a condition in numbers.** The shadow of the solid along `u` is a parallelogram with the diagonals `xy` and `zw`, and all other points are strictly inside. (The first hypothesis says that the diagonals have the same midpoint on the screen. The
+determinant says that the parallelogram is not flat.) Let `P = x - y` and `Q = z - w` be the diagonals, let `d` and `e` be the differences of depth of their ends, and let `H = e • P - d • Q`. This vector is parallel to the screen. If one of the four numbers in the list is positive and
+one is negative, then the solid is Rupert.
+
+This is close to `ParallelogramShadowIsRupert`, which has the same passage and describes the exception with a double normal. Here the condition is a list of numbers, and the four corners can be in one plane. Then `u` is any direction that is not in this plane.
+
+If `d = 0` and `e` is not zero, the condition says that `|⟪P, Q⟫|` is larger than `⟪P, P⟫`. If `d` and `e` are both zero, all four numbers are zero, and the theorem says nothing.
+
+Why: Turn a copy by a half-turn about the line in the direction `u` through the middle of the shadow. The two shadows are equal, and the ends of each diagonal are exchanged. Now turn the copy a little more about this line, and tilt the view. The tilt moves each corner by an amount proportional to the
+difference of depth `d` or `e`, and its direction can be chosen. If the four numbers have both signs, then this can be done such that all four corners move inside.
+
+An example is given by `x, y = (±4, 0, 0)`, `z, w = ±(6, 4, 1)`, and the points `(2, 1, 5)`, `(1, 1, -5)`, `(3, 2, -6)`, with `u = (0, 0, 1)`. -/
+def ParallelogramShadowWithTwoSignsIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (x y z w u : ℝ³) (c : ℝ), x ∈ V → y ∈ V → z ∈ V → w ∈ V → x + y - (z + w) = c • u → det3 (x - y) (z - w) u ≠ 0 →
+    (∀ v ∈ V, v ≠ x → v ≠ y → v ≠ z → v ≠ w → ∃ t : ℝ, v + t • u ∈ interior (convexHull ℝ (V : Set ℝ³))) →
+    let P := x - y
+    let Q := z - w
+    let d := ⟪u, P⟫
+    let e := ⟪u, Q⟫
+    let H := e • P - d • Q
+    let f : Fin 4 → ℝ := ![e * ⟪H, Q - P⟫, -(e * ⟪H, P + Q⟫), d * ⟪H, Q - P⟫, d * ⟪H, P + Q⟫]
+    (∃ i, 0 < f i) → (∃ i, f i < 0) → IsRupert V
+
+end KiteShadow
 
 end MinimalityExtra
