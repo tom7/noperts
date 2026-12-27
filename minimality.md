@@ -85,17 +85,22 @@ included:
   cap (type 10), which has a passage at another view.
 - Types 07 and 14 (two quadrilaterals sharing a vertex) are similar, with
   one remaining rectangle position ruled out using the faces.
-- Types 02, 08, 09, 16, 18, 20, 21, 24 and 29 use SAT: The signs of
-  certain determinants at a view are boolean variables, and an
-  unsatisfiable core shows that some view gives a passage. The
-  unsatisfiability proofs (LRAT) are checked in the kernel.
-  - For types 09, 20 and 21, this covers every solid.
-  - For types 02, 08, 16 and 18, it leaves out some special solids (for
-    type 08, the right prisms over a quadrilateral). These have separate
-    proofs by hand.
-  - For types 24 and 29, it leaves out solids with an "obtuse corner": a
-    certain vertex where none of the face angles is acute. These have long
-    proofs by hand, and were the last ones that we finished.
+- Types 02, 08, 09, 16, 18, 20, 21, 24 and 29 use certificates that a
+  computer search found, and that Lean's kernel checks. These work with
+  the signs of certain inner products and determinants of the solid: A
+  certificate shows that each combination of signs either is impossible,
+  or makes one of a list of views give a passage.
+  - For types 02, 09, 18, 20 and 21, this covers every solid.
+  - For types 08 and 16, it leaves out some special solids (for type 08,
+    the right prisms over a quadrilateral). These have separate proofs by
+    hand.
+  - For types 24 and 29, the hard solids are those with an "obtuse
+    corner": a certain vertex with three faces, where none of the face
+    angles is acute. For type 29, these have a proof by hand. For type 24,
+    a second certificate covers some of them, except for two kinds of
+    special positions. Those and all the others have proofs by hand, which
+    are the longest part of the whole proof. These two types were the last
+    ones that we finished.
 
 We actually prove this via a sharper result: All of these shapes have
 *local* passages (a pose where the two shapes have arbitrarily close
