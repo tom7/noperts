@@ -188,6 +188,7 @@ public import MinimalityExtra.AltitudeSigns
 public import MinimalityExtra.SameFacesBelowOne
 public import MinimalityExtra.LowerTipTests
 public import MinimalityExtra.LevelOfACorner
+public import MinimalityExtra.TwoCloseOuterFaces
 public import MinimalityExtra.WallsInTheOtherOrder
 public import MinimalityExtra.ThreeWalls
 public import MinimalityExtra.PerpendicularSide
@@ -3577,8 +3578,6 @@ example : MinimalityExtra.TricappedWithTwoCloseOuterFacesIsLocallyRupert := Mini
 #guard_msgs (whitespace := lax) in #print axioms Minimality.LevelOfACorner.ex1_isLocallyRupert
 /-- info: 'Minimality.LevelOfACorner.ex1_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.LevelOfACorner.ex1_isLocallyRupert'
-/-- info: 'Minimality.LevelOfACorner.ex2_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms Minimality.LevelOfACorner.ex2_isLocallyRupert
 
 -- A tetrahedron with three caps, seen in a direction in the plane of the base.
 example : MinimalityExtra.TricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert := MinimalityExtra.tricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert
@@ -3667,3 +3666,12 @@ example : MinimalityExtra.BipyramidWithThreeWallsIsLocallyRupert := MinimalityEx
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithThreeWallsIsLocallyRupert
 /-- info: 'MinimalityExtra.ThreeWalls.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreeWalls.ex_isLocallyRupert
+
+-- A tetrahedron with three caps, two of the outer faces are close to the hub.
+example : MinimalityExtra.TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert := MinimalityExtra.tricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert
+/-- info: 'Minimality.TwoCloseOuterFaces.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TwoCloseOuterFaces.ex_isLocallyRupert
+/-- info: 'Minimality.TwoCloseOuterFaces.ex_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TwoCloseOuterFaces.ex_isLocallyRupert'

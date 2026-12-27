@@ -10331,24 +10331,37 @@ def TricappedWithAnAcuteAngleIsLocallyRupert : Prop :=
     b₁₂ ≤ d₁ → d₁ + d₃ < 1 + b₁₂ ∨ d₁ + d₃ = 1 + b₁₂ ∧ b₁₂ ≤ b₃₂ →
     b₁₂ = d₁ ∨ ⟪x 1 - x 0, x 2 - x 0⟫ < ⟪x 1 - x 0, x 1 - x 0⟫ → IsLocallyRupert (Finset.univ.image x)
 
-/-- **Two outer faces that are closer to the hub.** Suppose that `d₃ < 1`, and that `d₁ < 1` or `d₂ < 1`: Two of the three outer faces at the base are closer to the hub than to the opposite corner. With the first two conditions of `TricappedWithHillAtTheLevelOfACornerIsLocallyRupert`, and with one more inequality between
-the nine numbers, the solid is locally Rupert, for all lengths and angles. (The last inequality is true if `b₁₂` is close enough to `d₁`.)
+/-- **Two outer faces that are closer to the hub.** Suppose that two of the three numbers `d₁`, `d₂`, `d₃` are smaller than `1`: Two of the three outer faces at the base are closer to the hub than to the opposite corner. With the first two conditions of `TricappedWithHillAtTheLevelOfACornerIsLocallyRupert`, the solid is locally Rupert, for all lengths
+and angles. (If a solid is not locally Rupert, then some numbering satisfies these two conditions. See `TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert`.) If `d₁ + d₂ = 1 + b₁₃`, then we do not know the answer.
 
-For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, with the caps `4`, `5`, `6` at `(3,2,-1)/24`, `(-50,49,40)/89`, `(10,-9,5)/16`. The numbers are `d₁, b₁₂, b₁₃ = 1, 49/50, 4/5`, and `d₂, b₂₁, b₂₃ = 9/10, 1, 1/2`, and `d₃, b₃₁, b₃₂ = 1/20, 3/20, 1/10`.
-The last condition is true, because its left side is not positive. The last condition of `TricappedWithHillAtTheLevelOfACornerIsLocallyRupert` is wrong here.
+For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, with the caps `4`, `5`, `6` at `(3,2,-1)/24`, `(-100,91,80)/171`, `(10,-9,5)/16`. The numbers are `d₁, b₁₂, b₁₃ = 1, 91/100, 4/5`, and `d₂, b₂₁, b₂₃ = 9/10, 1, 1/2`, and `d₃, b₃₁, b₃₂ = 1/20, 3/20, 1/10`.
+Here the last conditions of `TricappedWithHillAtTheLevelOfACornerIsLocallyRupert` and `TricappedWithTwoSimilarCapsIsLocallyRupert` are wrong.
 
-Why: Suppose that it is not locally Rupert. Then the last condition of `TricappedWithHillAtTheLevelOfACornerIsLocallyRupert` is wrong, and so is the last condition of `TricappedWithTwoSimilarCapsIsLocallyRupert`, for this numbering and for another one (it depends on which of `d₁`, `d₂` is smaller than 1). From these inequalities it follows that `d₁ + d₃ < 1 + b₁₂`. The last condition implies
-that the angle at `1` between the hub and `2` is acute. So `TricappedWithAnAcuteAngleIsLocallyRupert` applies. -/
+Why: Suppose that it is not locally Rupert. Then the last conditions of these two theorems are wrong, also for other numberings. This gives inequalities between the nine numbers, and `d₃ < 1`. Every view with a known outline gives an inequality that is linear in the inner products of the edges at the hub. Some of them are known: For example, the angle at `1`
+between the hub and `2` is not acute (`TricappedWithAnAcuteAngleIsLocallyRupert`), and there are inequalities from views in the plane of the base. One more view is new. There the outline has four corners, and `3` is an end of the diagonal in front:
+- If `d₁ < 1`, look along the line in which the planes of the faces `016` and `124` meet. After a small tilt the outline is `1, 2, 3, 6`, and the segment `13` is in front. So `3` is not lower than `2`.
+- If `d₁ ≥ 1`, look along the line in which the planes of the faces `136` and `124` meet. After a small tilt the outline is `3, 1, 2, 5`, and the segment `23` is in front. So `3` is not lower than `1`.
+
+In both cases a combination of these inequalities is a contradiction. The weights depend only on the nine numbers. In the first case one has to show that a function of five numbers is positive. It is linear in one of them, monotone in another one, and concave in a third one, so it is enough to look at the ends. There it is a polynomial without negative
+coefficients. -/
 def TricappedWithTwoCloseOuterFacesIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
     (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
       ∃ m, IsOuterNormal x t m) →
     IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    let s := d₂ / b₂₁
-    let h := 1 - b₁₂ / d₁
-    let κ := b₁₂ / d₁ - s
-    b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → d₃ < 1 → d₁ < 1 ∨ d₂ < 1 → d₁ + d₂ ≠ 1 + b₁₃ →
-    (b₃₁ * h * s - d₃ * κ) * (b₁₂ + b₁₃ - d₁) ≤ b₃₁ * h * κ * d₁ → IsLocallyRupert (Finset.univ.image x)
+    b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → d₁ < 1 ∧ d₂ < 1 ∨ d₁ < 1 ∧ d₃ < 1 ∨ d₂ < 1 ∧ d₃ < 1 → d₁ + d₂ ≠ 1 + b₁₃ → IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two outer faces that are closer to the hub, for any numbering.** This is `TricappedWithTwoCloseOuterFacesIsLocallyRupert` without a condition for the order of the caps: If two of the three outer faces at the base are closer to the hub than to the opposite corner, then the solid is locally Rupert, for all lengths and angles. The only exceptions
+can be in the six equations. The example is the same.
+
+Why: For each edge of the base, one of the two caps next to it is not too large, for example `b₁₂ ≤ d₁` or `b₂₁ ≤ d₂`. Otherwise the solid is locally Rupert. So the three corners of the base can be put in an order `i`, `j`, `k` with `b i j ≤ d i` and `b j k ≤ d j`. Then the other theorem applies, and it needs only that `d i + d j` is not `1 + b i k`. -/
+def TricappedWithTwoCloseOuterFacesInAnyOrderIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    d₁ < 1 ∧ d₂ < 1 ∨ d₁ < 1 ∧ d₃ < 1 ∨ d₂ < 1 ∧ d₃ < 1 →
+    d₁ + d₂ ≠ 1 + b₁₃ → d₁ + d₂ ≠ 1 + b₂₃ → d₁ + d₃ ≠ 1 + b₁₂ → d₁ + d₃ ≠ 1 + b₃₂ → d₂ + d₃ ≠ 1 + b₂₁ → d₂ + d₃ ≠ 1 + b₃₁ → IsLocallyRupert (Finset.univ.image x)
 
 end LevelOfACorner
 
