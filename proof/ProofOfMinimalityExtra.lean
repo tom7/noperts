@@ -73,6 +73,7 @@ public import MinimalityExtra.CloseView
 public import MinimalityExtra.ViewFromVertex
 public import MinimalityExtra.AltitudeOrder
 public import MinimalityExtra.AllAltitudes
+public import MinimalityExtra.PiercingSumLarge
 public import MinimalityExtra.TipBelow
 public import MinimalityExtra.EdgeViewFarCorner
 public import MinimalityExtra.ThreeRightAngledCaps
@@ -191,6 +192,7 @@ public import MinimalityExtra.LevelOfACorner
 public import MinimalityExtra.AltitudeFeet
 public import MinimalityExtra.AltitudeFeetKite
 public import MinimalityExtra.LargeEntry
+public import MinimalityExtra.OneLargeCoefficient
 public import MinimalityExtra.TwoEdgeViews
 public import MinimalityExtra.KiteShadow
 public import MinimalityExtra.TrapezoidShadow
@@ -198,6 +200,7 @@ public import MinimalityExtra.PentagonNextToACopy
 public import MinimalityExtra.TwoCloseOuterFaces
 public import MinimalityExtra.ViewsAlongAHubFace
 public import MinimalityExtra.FourViews
+public import MinimalityExtra.OneCloseOuterFace
 public import MinimalityExtra.WallsInTheOtherOrder
 public import MinimalityExtra.ThreeWalls
 public import MinimalityExtra.FourWalls
@@ -3897,3 +3900,58 @@ example : MinimalityExtra.TricappedWithLevelOfACapIsLocallyRupert := MinimalityE
 #guard_msgs (whitespace := lax) in #print axioms Minimality.FourViews.ex3_isLocallyRupert
 /-- info: 'Minimality.FourViews.ex4_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.FourViews.ex4_isLocallyRupert
+
+-- The sum of the piercing numbers at a right-angled tip.
+example : MinimalityExtra.LowerBoundForTheSumOfPiercingNumbers := MinimalityExtra.lowerBoundForTheSumOfPiercingNumbers
+/-- info: 'MinimalityExtra.lowerBoundForTheSumOfPiercingNumbers' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.lowerBoundForTheSumOfPiercingNumbers
+/-- info: 'MinimalityExtra.PiercingSum.Rows.exists_slide_large' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PiercingSum.Rows.exists_slide_large
+/-- info: 'MinimalityExtra.PiercingSum.Rows.guard_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PiercingSum.Rows.guard_pos
+/-- info: 'MinimalityExtra.PiercingSum.exists_slide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PiercingSum.exists_slide
+/-- info: 'MinimalityExtra.BoxCertificate.Cover.sound' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.BoxCertificate.Cover.sound
+
+-- Exactly one coefficient that is not smaller than one.
+example : MinimalityExtra.ViewWithFiveCornersAtALargeCoefficientIsLocallyRupert := MinimalityExtra.viewWithFiveCornersAtALargeCoefficientIsLocallyRupert
+/-- info: 'MinimalityExtra.viewWithFiveCornersAtALargeCoefficientIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewWithFiveCornersAtALargeCoefficientIsLocallyRupert
+example : MinimalityExtra.HeightsInTheViewWithFiveCorners := MinimalityExtra.heightsInTheViewWithFiveCorners
+/-- info: 'MinimalityExtra.heightsInTheViewWithFiveCorners' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsInTheViewWithFiveCorners
+example : MinimalityExtra.HeightsForOneLargeCoefficientAtARightAngledTip := MinimalityExtra.heightsForOneLargeCoefficientAtARightAngledTip
+/-- info: 'MinimalityExtra.heightsForOneLargeCoefficientAtARightAngledTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsForOneLargeCoefficientAtARightAngledTip
+example : MinimalityExtra.BoundsForACoefficientOneAtARightAngledTip := MinimalityExtra.boundsForACoefficientOneAtARightAngledTip
+/-- info: 'MinimalityExtra.boundsForACoefficientOneAtARightAngledTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.boundsForACoefficientOneAtARightAngledTip
+/-- info: 'MinimalityExtra.OneLargeCoefficient.larger_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneLargeCoefficient.larger_isLocallyRupert
+/-- info: 'MinimalityExtra.OneLargeCoefficient.larger_heights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneLargeCoefficient.larger_heights
+/-- info: 'MinimalityExtra.OneLargeCoefficient.equal_faces' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneLargeCoefficient.equal_faces
+/-- info: 'MinimalityExtra.OneLargeCoefficient.equal_conditions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneLargeCoefficient.equal_conditions
+
+-- A tetrahedron with three caps and one outer face close to the hub.
+example : MinimalityExtra.HeightsInFiveViewsOfTricappedNoperts := MinimalityExtra.heightsInFiveViewsOfTricappedNoperts
+/-- info: 'MinimalityExtra.heightsInFiveViewsOfTricappedNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsInFiveViewsOfTricappedNoperts
+example : MinimalityExtra.TricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert := MinimalityExtra.tricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert
+example : MinimalityExtra.TricappedWithImpossibleProductsIsLocallyRupert := MinimalityExtra.tricappedWithImpossibleProductsIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithImpossibleProductsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithImpossibleProductsIsLocallyRupert
+example : MinimalityExtra.TricappedWithHiddenHubIsLocallyRupert := MinimalityExtra.tricappedWithHiddenHubIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithHiddenHubIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithHiddenHubIsLocallyRupert
+/-- info: 'Minimality.OneCloseOuterFace.exA_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.OneCloseOuterFace.exA_isLocallyRupert
+/-- info: 'Minimality.OneCloseOuterFace.exB_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.OneCloseOuterFace.exB_isLocallyRupert
+/-- info: 'Minimality.OneCloseOuterFace.exH_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.OneCloseOuterFace.exH_isLocallyRupert
