@@ -84,7 +84,7 @@ theorem inside (N : NF29 x) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {
   have hD := stageG_D2pos N
   by_contra hcon
   push Not at hcon
-  nlinarith [mul_nonneg hD.le (neg_nonneg.2 hcon)]
+  linarith only [h1, h3, mul_nonneg hD.le (neg_nonneg.2 hcon)]
 
 theorem cvx_of (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) :
     Cvx (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := by
@@ -103,15 +103,15 @@ theorem cvx_of (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) :
     hs := N.hs
     ht := N.ht
     hst := N.hst
-    x2F3 := by nlinarith [N.hE35]
+    x2F3 := by linarith only [N.hE35]
     x0F4 := by nlinarith [N.hF5]
-    x4F2 := by nlinarith [N.hDG4]
-    x5F2 := by nlinarith [N.hDG5]
+    x4F2 := by linarith only [N.hDG4]
+    x5F2 := by linarith only [N.hDG5]
     x0F8 := by nlinarith [i3]
     x0F7 := by nlinarith [i1]
     x2F8 := by nlinarith [i2]
     x2F7 := by nlinarith [N.d234]
-    x24 := by nlinarith [N.hE24] }
+    x24 := by linarith only [N.hE24] }
 
 /-- **The rows of the rims 0143, 1235, 1435 at a view with tilts.**  If `v`, tilted by `d` and then by `d'`, is in the open cone and a row is `≤ 0` at `v`, it is `0 ≤` at `d`. -/
 theorem row_lex (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}
@@ -133,7 +133,7 @@ theorem row_lex (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a
   have e : Y N (-(K * (K * v 0 + d 0) + d' 0)) (-(K * (K * v 1 + d 1) + d' 1)) (-(K * (K * v 2 + d 2) + d' 2)) =
       -(K • (K • Y N (v 0) (v 1) (v 2) + Y N (d 0) (d 1) (d 2)) + Y N (d' 0) (d' 1) (d' 2)) := by unfold Y; module
   rw [← sub_nonpos, ← inner_sub_left, e, inner_neg_right, inner_add_right, real_inner_smul_right, inner_add_right, real_inner_smul_right] at r
-  nlinarith [mul_nonneg h1 (mul_nonneg h1 (neg_nonneg.2 h0))]
+  linarith only [h2, r, mul_nonneg h1 (mul_nonneg h1 (neg_nonneg.2 h0))]
 
 /-- **Any row of the rims 0143, 1235, 1435** at any view `v` of the closed cone, with a direction `d` that enters the open cone from `v`. -/
 theorem row_gen (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) {a b h c e k s t : ℝ}

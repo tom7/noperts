@@ -263,7 +263,7 @@ private theorem lexPos_dn {N : NF29 x} {p q : ℝ} {w : ℝ³} {t : Fin 9}
   rcases h with h | ⟨h, h'⟩
   · exact Or.inl (by linarith only [mul_pos hD (neg_pos.2 h), hD, h])
   · rcases lt_or_eq_of_le h with h | h
-    · exact Or.inl (by nlinarith [mul_pos hD (neg_pos.2 h)])
+    · exact Or.inl (by linarith only [mul_pos hD (neg_pos.2 h)])
     · exact Or.inr ⟨by rw [h]; ring, Or.inl (neg_pos.2 h')⟩
 
 private theorem lexPos_up {N : NF29 x} {p q : ℝ} {w : ℝ³} {t : Fin 9}
@@ -343,7 +343,7 @@ private theorem tiltA (N : NF29 x) (hg : N.b0 + N.h0 < 1) {μ : ℝ} (hμ : 0 < 
       mul_pos hD (add_pos (mul_pos ht (by linarith)) (mul_pos hμ (by linarith)))
     linarith only [h1]
   · have h1 : 0 < N.D ^ 2 * (N.t * (μ - (1 - N.s))) := mul_pos hD (mul_pos ht (by linarith))
-    nlinarith
+    linarith only [h1]
 
 /-- With `x4 - x6` perpendicular to `x5 - x6` some such tilt puts `x5` below `x1`. -/
 private theorem exists_mu (N : NF29 x) (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) :
@@ -379,7 +379,7 @@ private theorem exists_mu (N : NF29 x) (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) :
   refine ⟨m + δ / (|g| + 1), by linarith [le_max_left 0 (1 - N.s)], by linarith [le_max_right 0 (1 - N.s)], ?_⟩
   rw [inner_add_right, inner_neg_right, real_inner_smul_right, real_inner_smul_right, ← hgdef]
   have h1 : δ / (|g| + 1) * (|g| + 1) = δ := div_mul_cancel₀ _ hgp.ne'
-  nlinarith [mul_nonneg hε.le (sub_nonneg.2 (le_abs_self g))]
+  linarith only [hε, h1, mul_nonneg hε.le (sub_nonneg.2 (le_abs_self g))]
 
 /-- **Rim 1435.**  Views in the plane of 346 with facets 015, 035 weakly down. -/
 theorem viewA_closed (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : 1 ≤ N.t)
@@ -404,7 +404,7 @@ theorem viewA_closed (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD :
       have h0 := (hB (by simp only [inner_sub_left]; linarith [hle.1])
         (by simp only [inner_sub_left]; linarith [hle.2])).2 ht1
       rw [inner_sub_left] at h0 hc0
-      linarith
+      linarith only [hc0, hle, h0]
     · exact Or.inl hle
   · obtain ⟨w1, w3, w7⟩ := tiltA N hg (μ := |1 - N.s| + 1) (by positivity) (by linarith [le_abs_self (1 - N.s)])
     refine lexA N _ hp hq f0 f1 f2 f3 f4 w1 w3 w7 (fun h => hA ⟨by linarith [h.2.2.1], by linarith [h.2.2.2]⟩)
@@ -641,7 +641,7 @@ private theorem closed_015 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x))
     have h3 : 0 < N.h0 * -N.b2 - N.h2 * (1 - N.b0) := by
       by_contra h; push Not at h; linarith only [mul_nonneg hσ (neg_nonneg.2 h), hn, h1, hσ, h]
     linarith only [mul_pos hh hd2,
-      mul_pos ht0 (by linarith : 0 < N.h2 * -N.a0 - N.h0 * (1 - N.a2)), hV, h3, hn, hh, hd2,
+      mul_pos ht0 (by linarith only [hV, h3] : 0 < N.h2 * -N.a0 - N.h0 * (1 - N.a2)), hV, h3, hn, hh, hd2,
       ht0]
   have hX : 0 < Q N * (E3 N + (N.s - 1)) := mul_pos hQ (by linarith)
   obtain ⟨ε, hε, h1, h2, h3⟩ := exists_small (M N) (2 * q3 N) (-N.b2) (Q N * (E3 N + (N.s - 1)))
@@ -708,7 +708,7 @@ theorem t_lt_one (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Sta
       · exact hs.ne (Minimality.EdgeStrata.s_eq_one N hN hD hn h)
       · unfold g5 at hn
         linarith only [mul_nonneg (neg_pos.2 hD.ha2).le (sub_nonneg.2 hh1),
-          mul_nonneg ha.le (by linarith [hD.ha2] : 0 ≤ N.h2 - 1), h, hn, hh1, ha]
+          mul_nonneg ha.le (by linarith only [h, hD.ha2] : 0 ≤ N.h2 - 1), h, hn, hh1, ha]
     have hr : 0 < r N := by rw [hr_eq]; linarith only [mul_pos (sub_pos.2 hs) hg4, mul_nonneg N.ht.le (neg_nonneg.2 h5), hs, hg4, h5]
     refine key hr ?_
     have h1s : 0 < N.h0 * (1 - N.s) := mul_pos hh (sub_pos.2 hs)

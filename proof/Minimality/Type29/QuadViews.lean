@@ -101,8 +101,7 @@ private theorem cross1435 {v1 v2 v3 z3 z4 z5 : ℝ} (h1 : v1 ≤ 0) (h2 : v2 ≤
   rintro ⟨a1, a2, a3, a4⟩
   rcases le_total z4 z5 with h | h
   · linarith only [mul_nonneg (neg_nonneg.2 h2) (sub_nonneg.2 h), mul_nonneg h3.le (sub_nonneg.2 a2), mul_nonneg (neg_nonneg.2 hs) a1, hQ, h2, h, h3, a2, hs, a1]
-  · nlinarith [mul_nonneg (neg_nonneg.2 h1) (sub_nonneg.2 h), mul_nonneg h3.le (sub_nonneg.2 a4),
-      mul_nonneg (neg_nonneg.2 hs) a3]
+  · linarith only [hQ, mul_nonneg (neg_nonneg.2 h1) (sub_nonneg.2 h), mul_nonneg h3.le (sub_nonneg.2 a4), mul_nonneg (neg_nonneg.2 hs) a3]
 
 /-- `A, B ≥ 0 ≥ C`, `A + B + C ≥ 0`: the pair with weights `A, B` cannot be the low one. -/
 private theorem crossQuad {A B C z2 z3 z5 : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : C ≤ 0) (hs : 0 ≤ A + B + C)
@@ -110,8 +109,7 @@ private theorem crossQuad {A B C z2 z3 z5 : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (
   rintro ⟨a1, a2, a3, a4⟩
   rcases le_total z2 z5 with h | h
   · linarith only [mul_nonneg hA (sub_nonneg.2 h), mul_nonneg (neg_nonneg.2 hC) (sub_nonneg.2 a4), mul_nonneg hs (neg_nonneg.2 a3), hQ, hA, h, hC, a4, hs, a3]
-  · nlinarith [mul_nonneg hB (sub_nonneg.2 h), mul_nonneg (neg_nonneg.2 hC) (sub_nonneg.2 a2),
-      mul_nonneg hs (neg_nonneg.2 a1)]
+  · linarith only [hQ, mul_nonneg hB (sub_nonneg.2 h), mul_nonneg (neg_nonneg.2 hC) (sub_nonneg.2 a2), mul_nonneg hs (neg_nonneg.2 a1)]
 
 /-- The weights of `x2, x5, x3` for the rim 1235 have the signs of `crossQuad`. -/
 private theorem weights1235 {A B C e k K M J c g5 : ℝ} (hk : 0 < k) (he : 0 < e) (hK : 0 < K) (hc : 0 < c)
@@ -121,12 +119,11 @@ private theorem weights1235 {A B C e k K M J c g5 : ℝ} (hk : 0 < k) (he : 0 < 
   have hC : C ≤ 0 := by
     by_contra hn
     push Not at hn
-    nlinarith only [mul_nonneg hK.le f4, mul_nonneg hk.le (neg_nonneg.2 f0),
-      mul_pos hn (mul_pos hc hJ), hK, f4, hk, f0, hn, hc, hJ, hid]
+    nlinarith only [hid, hn, mul_nonneg hK.le f4, mul_nonneg hk.le (neg_nonneg.2 f0), mul_pos hn (mul_pos hc hJ)]
   have hB : 0 ≤ B := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_pos hk (neg_pos.2 hn), mul_nonneg he.le (neg_nonneg.2 hC)]
+    linarith only [f4, mul_pos hk (neg_pos.2 hn), mul_nonneg he.le (neg_nonneg.2 hC)]
   refine ⟨hB, hC, ?_⟩
   by_contra hn
   push Not at hn
@@ -142,11 +139,11 @@ private theorem weights0143 {V E F J M a n : ℝ} (hJ : 0 < J) (hM : 0 < M) (han
   have hE : E ≤ 0 := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_pos hJ hn, mul_nonneg hM.le hF]
+    linarith only [f0, mul_pos hJ hn, mul_nonneg hM.le hF]
   refine ⟨hE, ?_⟩
   by_contra hn
   push Not at hn
-  nlinarith [mul_pos ha hn, mul_nonneg han.le (neg_nonneg.2 hE)]
+  linarith only [f3, mul_pos ha hn, mul_nonneg han.le (neg_nonneg.2 hE)]
 
 /-! ### The rows of a Nopert -/
 

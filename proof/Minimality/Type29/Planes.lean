@@ -196,17 +196,20 @@ theorem plane356_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hO
     rw [y1, inner_add_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm (x 3 - x 6)]
   -- both rows are zero at the first view `T`
   have w14 := frame14 N L T
-  have b0 : ⟪x 4 - x 6, T⟫ ≤ 0 := by linarith [mul_nonneg hP.le (neg_nonneg.2 hUB), mul_nonneg hY2.le (neg_nonneg.2 hBC)]
+  have b0 : ⟪x 4 - x 6, T⟫ ≤ 0 := by linarith only [bT, mul_nonneg hP.le (neg_nonneg.2 hUB), mul_nonneg hY2.le (neg_nonneg.2 hBC)]
   have c0 : ⟪x 5 - x 6, T⟫ ≤ 0 := by
     by_contra hc
-    linarith [frame15 N L T, mul_nonneg hsg.le r15, mul_nonneg hs.le (neg_nonneg.2 b0), mul_pos (sub_pos.2 hs1) (not_le.1 hc)]
+    linarith only [frame15 N L T, mul_nonneg hsg.le r15, mul_nonneg hs.le (neg_nonneg.2 b0), mul_pos (sub_pos.2 hs1) (not_le.1 hc)]
   have p := mul_nonneg hsg.le r14
   have q1 := mul_nonneg ht0.le (neg_nonneg.2 b0)
-  have c1 : ⟪x 5 - x 6, T⟫ = 0 := (mul_eq_zero.1 (by linarith [mul_nonneg ht.le (neg_nonneg.2 c0)] : t * ⟪x 5 - x 6, T⟫ = 0)).resolve_left ht.ne'
+  have c1 : ⟪x 5 - x 6, T⟫ = 0 := (mul_eq_zero.1 (by linarith only [w14, p, q1, mul_nonneg ht.le (neg_nonneg.2 c0)] : t * ⟪x 5 - x 6,
+    T⟫ = 0)).resolve_left ht.ne'
   -- so the row 1, 4 is `0 ≤` at the edge 36, and `⟪U, C⟫ = 0`
-  have z := mul_nonneg hsg.le (r14' (nonpos_of_mul_nonpos_right (by linarith [mul_nonneg ht.le (neg_nonneg.2 c0)] : (s + t - 1) * ⟪x 1 - x 4, T⟫ ≤ 0) hsg))
+  have z := mul_nonneg hsg.le (r14' (nonpos_of_mul_nonpos_right
+    (by linarith only [w14, q1, mul_nonneg ht.le (neg_nonneg.2 c0)] : (s + t - 1) * ⟪x 1 - x 4, T⟫ ≤ 0) hsg))
   rw [frame14 N L, real_inner_comm (x 3 - x 6), real_inner_comm (x 3 - x 6)] at z
-  have u : ⟪x 3 - x 6, x 5 - x 6⟫ = 0 := (mul_eq_zero.1 (by linarith [mul_nonneg ht0.le (neg_nonneg.2 hUB), mul_nonneg ht.le (neg_nonneg.2 hUC)] :
+  have u : ⟪x 3 - x 6, x 5 - x 6⟫ = 0 := (mul_eq_zero.1
+    (by linarith only [z, mul_nonneg ht0.le (neg_nonneg.2 hUB), mul_nonneg ht.le (neg_nonneg.2 hUC)] :
     t * ⟪x 3 - x 6, x 5 - x 6⟫ = 0)).resolve_left ht.ne'
   rw [c1, u, mul_zero, zero_add] at cT
   exact (mul_pos hY2 hCC).ne cT

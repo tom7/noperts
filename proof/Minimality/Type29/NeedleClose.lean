@@ -25,20 +25,23 @@ theorem q_le_of_row {N M l r q k w x y : ℝ} (hN : 0 < N) (hMN : M ≤ N) (hl :
     (hr1 : r ≤ 1) (hk1 : 1 ≤ k) (hk : k ≤ 10255 / 10000) (hq : 0 ≤ q) (hd : k - l - q < r) (hw : 0 < w) (hw1 : w ≤ 1 / 28)
     (hx : 0 < x) (hrx : r * x ≤ w) (hy : y ≤ w) (hMg : (1 - y) * w ≤ (l + r) * M)
     (hF : (l + q) * (N + x ^ 2) ≤ k * (M + x * w)) : q * N ≤ k * M + 79 / 1000 * r * N := by
-  have hm0 : 0 < l + q := by linarith
+  have hm0 : 0 < l + q := by linarith only [hl, hq]
   -- `0.0728 w ≤ 0.079 r N`
   have h1 : 728 / 10000 * w ≤ 79 / 1000 * r * N := by
-    linarith [mul_le_mul_of_nonneg_right (show 27 / 28 ≤ 1 - y by linarith) hw.le, mul_le_mul_of_nonneg_left hMN (show 0 ≤ l + r by linarith),
+    linarith [mul_le_mul_of_nonneg_right (show 27 / 28 ≤ 1 - y by linarith only [hw1, hy]) hw.le,
+      mul_le_mul_of_nonneg_left hMN (show 0 ≤ l + r by linarith only [hl, hl1]),
       mul_le_mul_of_nonneg_right hl1 hN.le]
   have h2 : x * (k * w - (l + q) * x) ≤ 728 / 10000 * w := by
     rcases le_total (13 / 100) (l + q) with hm | hm
     · refine le_of_mul_le_mul_left ?_ hm0
       have g1 : k ^ 2 * w ^ 2 ≤ 1052 / 1000 * (w / 28) :=
-        mul_le_mul (by nlinarith) (by linarith [mul_le_mul_of_nonneg_right hw1 hw.le]) (sq_nonneg w) (by norm_num)
-      linarith [mul_le_mul_of_nonneg_right hm hw.le, sq_nonneg (k * w - 2 * ((l + q) * x))]
-    · have g1 : x ≤ 115 / 100 * w := by linarith [mul_le_mul_of_nonneg_right (show 87 / 100 ≤ r by linarith) hx.le]
-      have g2 := mul_le_mul g1 (mul_le_mul_of_nonneg_right hk hw.le) (by linarith [mul_pos (show 0 < k by linarith) hw]) (by linarith)
-      linarith [mul_le_mul_of_nonneg_right hw1 hw.le, mul_nonneg hm0.le (sq_nonneg x)]
+        mul_le_mul (by nlinarith only [hl, hl1, hr1, hk1, hk, hw, hw1]) (by linarith [mul_le_mul_of_nonneg_right hw1 hw.le]) (sq_nonneg w)
+          (by norm_num)
+      linarith only [hw, g1, mul_le_mul_of_nonneg_right hm hw.le, sq_nonneg (k * w - 2 * ((l + q) * x))]
+    · have g1 : x ≤ 115 / 100 * w := by linarith [mul_le_mul_of_nonneg_right (show 87 / 100 ≤ r by linarith only [hk1, hd, hm]) hx.le]
+      have g2 := mul_le_mul g1 (mul_le_mul_of_nonneg_right hk hw.le)
+        (by linarith [mul_pos (show 0 < k by linarith only [hk1, hw, hw1]) hw]) (by linarith only [hw])
+      linarith only [hw, g2, mul_le_mul_of_nonneg_right hw1 hw.le, mul_nonneg hm0.le (sq_nonneg x)]
   linarith [mul_pos hl hN]
 
 variable {P : Par}
@@ -72,7 +75,7 @@ theorem r_ge_of_one_le (H : Hyp1 P) (hl : P.l ≤ 45 / 1000 * P.r) (hw : P.w ≤
   have hl0 := H.hl0
   have h3 := mul_le_mul_of_nonneg_right (far_of_one_le H) (show 0 ≤ 1 - P.r by linarith)
   have h4 := mul_le_mul_of_nonneg_right (E01_le H.toRows H.hν.le hw) (show 0 ≤ 1 + P.l by linarith)
-  nlinarith [H.hr0]
+  nlinarith only [hl, hr', hl0, h3, h4]
 
 /-! ### The systems of `NeedleRanges` for the parameters `P` -/
 
@@ -169,13 +172,13 @@ theorem needle_of_one_le (H : Hyp1 P) : Needle P := by
   have hν := H.hν.le
   have hk1 := H.hk1
   have hr0 : 3067 / 10000 ≤ P.r := r_ge_of_one_le H hl.le hw1.le
-  have hd : P.k - P.l - P.q < P.r := by have := H.hSZ; par_simp at *; linarith
+  have hd : P.k - P.l - P.q < P.r := by have := H.hSZ; par_simp at *; linarith only [this]
   have hNN := (R.M_pos (by linarith) hν).trans_le R.M_le_N
   have hrx : P.r * P.x ≤ P.w := by linarith [R.y_gt, R.row_UY]
   have hF : (P.l + P.q) * (P.Np + P.x ^ 2) ≤ P.k * (P.Mp + P.x * P.w) := by have := H.hF; par_simp at *; linarith
   have hq : P.q * P.Np ≤ P.k * P.Mp + 79 / 1000 * P.r * P.Np :=
     q_le_of_row hNN R.M_le_N R.hl0 hl.le R.hr1.le hk1 hk.le R.q_pos.le hd R.w_pos hw1.le R.x_pos hrx (by linarith [R.row_UY]) R.row_CP hF
-  exact R.needleBounds hν (by linarith) hk.le (Or.inr ⟨hk1, hd, far_of_one_le H⟩) hr0 (by linarith) (by linarith) hw1.le hq
+  exact R.needleBounds hν (by linarith only [hk1]) hk.le (Or.inr ⟨hk1, hd, far_of_one_le H⟩) hr0 (by linarith) (by linarith) hw1.le hq
 
 /-- **The case `k < 1`.** -/
 theorem needle_of_lt_one (H : Hyp P) : Needle P := by
@@ -192,18 +195,18 @@ theorem needle_of_lt_one (H : Hyp P) : Needle P := by
     have := H.hnupos h.le
     par_simp at this
     simp only [Par.m] at hA
-    linarith [mul_lt_mul_of_pos_left hA hl0]
-  have hq : P.q * P.Np ≤ P.k * P.Mp := by rw [hmq]; simp only [Np, Mp]; linarith
+    linarith only [this, mul_lt_mul_of_pos_left hA hl0]
+  have hq : P.q * P.Np ≤ P.k * P.Mp := by rw [hmq]; simp only [Np, Mp]; linarith only [hA]
   -- `f ≤ D w`
   have hf1 : P.f ≤ 79 / 1000 := le_of_mul_le_mul_left (by linarith [R.rf_lt]) hr
   have hw1 : P.w < 1 := by linarith [R.hδ0]
   have hzA : 0 ≤ P.zA :=
-    nonneg_of_mul_nonneg_right ((mul_nonneg (add_pos hl0 hr).le (sub_nonneg.2 hq)).trans R.row_AC) (by linarith [R.row_UY])
+    nonneg_of_mul_nonneg_right ((mul_nonneg (add_pos hl0 hr).le (sub_nonneg.2 hq)).trans R.row_AC) (by linarith only [hν, hw1, R.row_UY])
   have hw28 : P.w ≤ 1 / 28 := by
     have h1 : P.f ≤ 56 / 100 * P.w := by
       have h2 := mul_le_mul_of_nonneg_left R.hwx R.q_pos.le
       have h3 := mul_le_mul_of_nonneg_right (show P.k - P.q ≤ 56 / 100 by linarith) hw0.le
-      simp only [zA] at hzA; linarith
+      simp only [zA] at hzA; linarith only [hzA, h2, h3]
     linarith [R.hδ0]
   have hh : P.m - P.l * (52 / 100) ≤ P.h := by
     refine le_of_mul_le_mul_left ?_ S.k_pos
@@ -214,11 +217,12 @@ theorem needle_of_lt_one (H : Hyp P) : Needle P := by
       refine le_of_mul_le_mul_right ?_ (mul_pos S.m_pos S.hM)
       have h2 := mul_le_mul_of_nonneg_right S.OA' (sub_pos.2 S.lm).le
       have h3 := mul_le_mul_of_nonneg_left (show 94 / 100 * P.m ≤ P.m - P.l by linarith) (mul_pos S.D_pos S.hM).le
-      linarith [S.w_sq_le]
+      linarith only [h2, h3, S.w_sq_le]
     have h2 := E01_le R hν hw28
-    have h3 : 6 / 10 * (6933 / 10000) ≤ P.h * (1 - P.r) := mul_le_mul (by linarith) (by linarith) (by norm_num) R.hh0.le
-    linarith
-  exact R.needleBounds hν (by linarith) (by linarith) (Or.inl (by linarith)) hr0 (by linarith) hlr.le hw28
-    (by linarith [mul_nonneg (mul_nonneg (show (0 : ℝ) ≤ 79 / 1000 by norm_num) hr.le) (R.M_pos hw1 hν |>.le.trans R.M_le_N)])
+    have h3 : 6 / 10 * (6933 / 10000) ≤ P.h * (1 - P.r) := mul_le_mul (by linarith) (by linarith only [hc]) (by norm_num) R.hh0.le
+    linarith only [hlr, hl0, hc, h2, h3]
+  exact R.needleBounds hν (by linarith only [hk]) (by linarith only [hk1, hw0, hw28]) (Or.inl (by linarith)) hr0
+    (by linarith only [hl1]) hlr.le hw28
+    (by linarith only [hq, mul_nonneg (mul_nonneg (show (0 : ℝ) ≤ 79 / 1000 by norm_num) hr.le) (R.M_pos hw1 hν |>.le.trans R.M_le_N)])
 
 end Minimality.H29.NeedleMotion

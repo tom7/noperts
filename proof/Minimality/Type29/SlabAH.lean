@@ -35,7 +35,7 @@ variable {a b h c e k s t p q r R u d n m z : ℝ}
 private theorem key_V (hh : 0 < h) (hkh : h < k) (h50 : q ≤ -a * p + b * q + h * r)
     (h20 : -c * p - e * q + k * r ≤ -a * p + b * q + h * r) :
     p * (a * k - c * h) ≤ q * (h * (1 + e) - k * (1 - b)) := by
-  nlinarith [mul_nonneg (sub_pos.2 hkh).le (sub_nonneg.2 h50), mul_nonneg hh.le (sub_nonneg.2 h20)]
+  linarith only [mul_nonneg (sub_pos.2 hkh).le (sub_nonneg.2 h50), mul_nonneg hh.le (sub_nonneg.2 h20)]
 
 /-- `{0, 4} ≤ {1, 2}` contradicts facet 012. -/
 private theorem no_04_12 (hh : 0 < h) (hkh : h < k) (hQ : 0 < a * k - c * h) (hP : 0 < k * b + h * e) (hq : 0 < q)
@@ -44,7 +44,7 @@ private theorem no_04_12 (hh : 0 < h) (hkh : h < k) (hQ : 0 < a * k - c * h) (hP
   have k1 : q * (k * b + h * e) ≤ p * (a * k - c * h) := by
     linarith only [mul_nonneg (sub_pos.2 hkh).le (neg_nonneg.2 h01),
       mul_nonneg hh.le (sub_nonneg.2 h02), hkh, h01, hh, h02]
-  nlinarith [mul_pos hq hP, mul_nonneg (neg_nonneg.2 h41) hQ.le]
+  linarith only [k1, mul_pos hq hP, mul_nonneg (neg_nonneg.2 h41) hQ.le]
 
 /-- `{2, 5} ≤ {0, 4}` contradicts `V < 0`. -/
 private theorem no_25_04 (hh : 0 < h) (hkh : h < k) (hQ : 0 < a * k - c * h) (hV : h * (1 + c + e) < k * (1 + a - b))
@@ -108,9 +108,9 @@ private theorem no_6_45 (hs : 0 < s) (ht : 0 < t) (hst : 1 < s + t) (hp : 0 ≤ 
     (h64 : s * p + t * q ≤ p) (h65 : s * p + t * q ≤ q) : False := by
   rcases le_total p q with hpq | hpq
   · rcases hp.lt_or_eq with hp | hp
-    · nlinarith [mul_nonneg ht.le (sub_nonneg.2 hpq), mul_pos (sub_pos.2 hst) hp]
+    · linarith only [h64, mul_nonneg ht.le (sub_nonneg.2 hpq), mul_pos (sub_pos.2 hst) hp]
     · nlinarith [mul_pos ht hq]
-  · nlinarith [mul_nonneg hs.le (sub_nonneg.2 hpq), mul_pos (sub_pos.2 hst) hq]
+  · linarith only [h65, mul_nonneg hs.le (sub_nonneg.2 hpq), mul_pos (sub_pos.2 hst) hq]
 
 variable {x : Fin 7 → ℝ³} {N : NF29 x}
 

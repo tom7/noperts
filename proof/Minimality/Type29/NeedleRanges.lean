@@ -452,15 +452,15 @@ theorem NM_lt : (1 - (k - m)) * (k - m + l) * (m * N + (1 - k) * M) < (1 + l) * 
       gcongr
     have a3 : m * N + (1 - k) * M ≤ N := H.U_le.2.trans H.MN
     have a4 := mul_le_mul_of_nonneg_left a3 (show 0 ≤ (k - m + 2 * l) ^ 2 * (k - m + l) by positivity)
-    linarith [H.red.weak_row H.AX_le]
+    linarith only [a1, a2, a4, H.red.weak_row H.AX_le]
   have h4 : 4 * (k - m + l) * (1 - (k - m)) ≤ (k - m + 2 * l) ^ 2 :=
     le_of_mul_le_mul_right (by linarith) (mul_pos hD hN)
-  nlinarith
+  nlinarith only [hl6, hd5, hl, hd, hED, h4]
 
 theorem B0w_le : (1 - δ + f) * w ≤ (9 / 4 * l + r) * M := by
   obtain ⟨hl6, hd5⟩ := H.coarse
   have h1 : w ^ 2 ≤ 5 / 4 * l * M := by
-    have a1 : 4 / 5 * (k - m + l) ≤ (k + l) * (1 - (k - m)) := by nlinarith [H.k1, H.hl]
+    have a1 : 4 / 5 * (k - m + l) ≤ (k + l) * (1 - (k - m)) := by nlinarith only [hl6, hd5, H.k1, H.hl]
     refine le_of_mul_le_mul_left ?_ H.D_pos
     linarith [mul_le_mul_of_nonneg_right a1 (sq_nonneg w), H.w_sq_le_M]
   linarith [H.CP, mul_pos H.hδ H.hw, mul_pos H.hw (mul_pos H.hr (H.hw.trans_le H.wx))]
@@ -476,36 +476,37 @@ theorem ranges : l < 9 / 400 ∧ l < 45 / 1000 * r ∧ k < 10255 / 10000 ∧ w <
   have hD := H.D_pos
   have hw := H.red.w_le H.δ_lt H.NM_lt
   have hs := H.red.strong_row H.AX_le hw H.B0w_le
-  have hp : 0 ≤ (1 + l) * ((k + l) * (1 - (k - m))) := (mul_pos (by linarith) (mul_pos H.red.c_pos hE)).le
+  have hp : 0 ≤ (1 + l) * ((k + l) * (1 - (k - m))) := (mul_pos (by linarith only [hl6, hl]) (mul_pos H.red.c_pos hE)).le
   have hA : 0 ≤ (k - m + 2 * l) ^ 2 * (k - m + l) * (9 / 4 * l + r) := by positivity
-  obtain ⟨h1, h2⟩ := strong_l (d := k - m) (v := k - 1) (l := l) (r := r) ⟨hd.le, by linarith⟩ ⟨hv, H.v_lt.le⟩ ⟨hl.le, by linarith⟩ ⟨hr, H.r1.le⟩ (by
+  obtain ⟨h1, h2⟩ := strong_l (d := k - m) (v := k - 1) (l := l) (r := r) ⟨hd.le, by linarith only [hl6, hd5, hl]⟩ ⟨hv, H.v_lt.le⟩ ⟨hl.le,
+    by linarith only [hl6, hl]⟩ ⟨hr, H.r1.le⟩ (by
     simp only [strong, A, Ranges.m, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-    · linarith [H.at_F hp hA hs]
-    · linarith [H.at_y hp hA H.rN hs]
-    · linarith [H.v_le]
-    · linarith [H.dr]
-    · linarith
-    · linarith)
+    · linarith only [H.at_F hp hA hs]
+    · linarith only [H.at_y hp hA H.rN hs]
+    · linarith only [H.v_le]
+    · linarith only [H.dr]
+    · linarith only [hl6]
+    · linarith only [hd5])
   have hv2 : k < 10255 / 10000 := by
-    have a1 := mul_le_mul_of_nonneg_left (show (47 / 100 : ℝ) ≤ (1 - (k - m)) * (1 + 2 * l) - 94 / 100 * l by nlinarith) hv
-    have a2 : l * (k - m + l) ≤ l * (5525 / 10000) := mul_le_mul_of_nonneg_left (by linarith) hl.le
+    have a1 := mul_le_mul_of_nonneg_left (show (47 / 100 : ℝ) ≤ (1 - (k - m)) * (1 + 2 * l) - 94 / 100 * l by nlinarith only [hd5, hl]) hv
+    have a2 : l * (k - m + l) ≤ l * (5525 / 10000) := mul_le_mul_of_nonneg_left (by linarith only [hd5, h1]) hl.le
     have a3 := mul_nonneg hv hl.le
-    nlinarith [H.v_le]
+    nlinarith only [hl6, hl, h1, a1, a2, a3, H.v_le]
   refine ⟨h1, h2, hv2, ?_⟩
-  have hf : f < 45 / 1000 := lt_of_mul_lt_mul_left (by linarith [H.rf]) hr.le
-  have hB : 1 - δ + f ≤ 1045 / 1000 := by linarith [H.hδ]
+  have hf : f < 45 / 1000 := lt_of_mul_lt_mul_left (by linarith only [h2, H.rf]) hr.le
+  have hB : 1 - δ + f ≤ 1045 / 1000 := by linarith only [hf, H.hδ]
   have hM := H.hM
   have b1 : (47 / 100) * w ≤ l * (k - m + l) * (1045 / 1000) := by
     refine le_of_mul_le_mul_right ?_ hM
     have c1 : 47 / 100 * (M * w) ≤ (1 + l) * ((k + l) * (1 - (k - m))) * (M * w) := by
       refine mul_le_mul_of_nonneg_right ?_ (mul_pos hM H.hw).le
-      have : 1 * (1 * (47 / 100)) ≤ (1 + l) * ((k + l) * (1 - (k - m))) := by gcongr <;> linarith
-      linarith
+      have : 1 * (1 * (47 / 100)) ≤ (1 + l) * ((k + l) * (1 - (k - m))) := by gcongr <;> linarith only [hl, hv, h1, hd5]
+      linarith only [this]
     have c2 := mul_le_mul (mul_le_mul_of_nonneg_left H.U_le.2 (mul_pos hl hD).le) hB H.B0_pos.le (mul_pos (mul_pos hl hD) hM).le
-    linarith
-  have b2 : l * (k - m + l) ≤ 9 / 400 * (5525 / 10000) := mul_le_mul h1.le (by linarith) hD.le (by norm_num)
-  linarith
+    linarith only [hw, c1, c2]
+  have b2 : l * (k - m + l) ≤ 9 / 400 * (5525 / 10000) := mul_le_mul h1.le (by linarith only [hd5, h1]) hD.le (by norm_num)
+  linarith only [hl, h1, b1, b2]
 
 end SysGe
 

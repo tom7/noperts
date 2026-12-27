@@ -46,7 +46,7 @@ theorem wallE01_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
   · rw [Minimality.EdgeTie.facing_eq, slk_234, slk_234]
     refine mul_neg_of_pos_of_neg (stageG_D2pos N) ?_
     simp
-    nlinarith [mul_pos H.he (sub_pos.2 hha), mul_pos H.hb (show (0:ℝ) < 1 + -N.a2 - N.h2 by linarith)]
+    linarith only [mul_pos H.he (sub_pos.2 hha), mul_pos H.hb (show (0:ℝ) < 1 + -N.a2 - N.h2 by linarith)]
   · rw [Minimality.EdgeTie.facing_eq, slk_356, slk_356]
     refine mul_neg_of_pos_of_neg (stageG_D2pos N) ?_
     simp

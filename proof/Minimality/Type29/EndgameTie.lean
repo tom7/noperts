@@ -142,9 +142,9 @@ theorem endgame (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB6
     set z4 := ⟪x 4, WW x l0⟫
     set z5 := ⟪x 5, WW x l0⟫
     set z6 := ⟪x 6, WW x l0⟫
-    have q3 : z3 - z1 = 0 := by linarith
-    have q6 : z6 - z1 = 0 := by linarith
-    have q2 : z2 - z1 = 0 := by linarith
+    have q3 : z3 - z1 = 0 := by linarith only [v1, v2, hD0]
+    have q6 : z6 - z1 = 0 := by linarith only [v1, v2, hD0, u1, u2]
+    have q2 : z2 - z1 = 0 := by linarith only [v1, v2]
     have j : (t * c - s * e) * (z5 - z1) = 0 := by linear_combination (-c) * g6 - s * g2 + c * q6 + s * q2 - s * k * q3
     have q5 := (mul_eq_zero.1 j).resolve_left (sub_ne_zero.2 htie)
     linarith

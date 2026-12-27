@@ -88,7 +88,7 @@ private theorem params (hu : 0 ≤ u) (hv : 1 ≤ v) (hwj : j ≤ w) (hj : 0 < j
           (Or.inl hM))).and self_mem_nhdsWithin).exists
       have h0 : 0 < y := h0
       by_cases h : (L - y) * (v - 1) = j
-      · refine ⟨y / 2, by positivity, by linarith, by nlinarith [mul_nonneg h0.le (sq_nonneg (v + u))], fun h' => ?_⟩
+      · refine ⟨y / 2, by positivity, by linarith, by linarith only [hM, h2], fun h' => ?_⟩
         exact half (y := y / 2) (by positivity) h' (by rw [← h]; ring)
       · exact ⟨y, h0, by linarith, by linarith, h⟩
     have hB := sub_pos.2 h1
@@ -98,7 +98,7 @@ private theorem params (hu : 0 ≤ u) (hv : 1 ≤ v) (hwj : j ≤ w) (hj : 0 < j
       (u + 1 / 2) * ((L - δ) * δ * w * z / (4 * p)) / w - (2 * L - δ) * z / (2 * p) * w, hB, hδ.le,
       div_pos (mul_pos (by linarith) hz) (by positivity), ?_, by linarith, h3, ?_,
       Or.inr ⟨hlt, hδ, by rw [← hL]; ring, by field_simp; ring, by rw [sub_add_cancel]; exact h2⟩⟩
-    · rw [show p * ((2 * L - δ) * z / (2 * p)) = (2 * L - δ) * z / 2 by field_simp]; linarith
+    · rw [show p * ((2 * L - δ) * z / (2 * p)) = (2 * L - δ) * z / 2 by field_simp]; linarith only [hy]
     · rintro (rfl | h)
       · rw [show p * ((L - δ) * ((2 * L - δ) * z / (2 * p)) * w + (L - δ) * δ * w * z / (4 * p)) =
           (L - δ) * z * (L * w) - (L - δ) * z * (δ * w) / 4 by field_simp; ring, hL]
@@ -108,7 +108,7 @@ private theorem params (hu : 0 ≤ u) (hv : 1 ≤ v) (hwj : j ≤ w) (hj : 0 < j
       have h0 : 0 < p / (16 * j) := by positivity
       have h1 : p / (16 * j) * j = p / 16 := by field_simp
       by_cases h : p / (16 * j) * (v - 1) = j
-      · refine ⟨p / (16 * j) - p / (16 * j) / 2, by linarith, by nlinarith, half (by positivity) h⟩
+      · refine ⟨p / (16 * j) - p / (16 * j) / 2, by linarith, by linarith only [hp0, h1], half (by positivity) h⟩
       · exact ⟨_, h0, h1.le, h⟩
     have hLz := mul_pos hL0 hz
     have h1 : L * (2 * L * z / p) * j ≤ L * z / 8 := by
@@ -116,7 +116,7 @@ private theorem params (hu : 0 ≤ u) (hv : 1 ≤ v) (hwj : j ≤ w) (hj : 0 < j
       refine (mul_le_mul_of_nonneg_left hL (by positivity)).trans_eq ?_
       field_simp; ring
     refine ⟨L, 0, 2 * L * z / p, L * z / 4, 0, hL0, le_rfl, by positivity, ?_, by linarith, hne,
-      fun _ => by nlinarith, Or.inl ⟨rfl, rfl, by linarith, by linarith⟩⟩
+      fun _ => by nlinarith only [hp1, hLz], Or.inl ⟨rfl, rfl, by linarith, by linarith⟩⟩
     rw [mul_div_cancel₀ _ hp0.ne']; linarith
 
 local macro "poly" : tactic => `(tactic| (intro ε; simp only [dt, wd]; ring))
@@ -171,7 +171,7 @@ private theorem exists_view (hu : 0 ≤ u) (hv : 1 ≤ v) (hwj : j ≤ w) (hj : 
       linear_combination (w - j) * h3
   have eJV : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < wd ε B L D E f u (v - 1) (j - 0) (0 - 0) v j 0 :=
     evp 0 ((v - 1) * ((L - B) * (v + u)) + j * (v + L * j - 1 / 2)) ((v - 1) * (B * D * j - E) - j * (f + D * j)) 0
-      (by poly) (Or.inr ⟨rfl, Or.inl (by rw [hd]; linarith [mul_nonneg hv1 (hδu v (by linarith))])⟩)
+      (by poly) (Or.inr ⟨rfl, Or.inl (by rw [hd]; linarith [mul_nonneg hv1 (hδu v (by linarith only [hv]))])⟩)
   have eVT : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < wd ε B L D E f u (-u - v) (w - j) (0 - 0) v j 0 := by
     refine evp 0 ((w - j) * (v + L * j - 1 / 2) - (L - B) * (v + u) ^ 2) ((u + v) * (E - B * D * j) - (w - j) * (f + D * j)) 0
       (by poly) (Or.inr ⟨rfl, ?_⟩)
@@ -231,7 +231,7 @@ private theorem exists_view (hu : 0 ≤ u) (hv : 1 ≤ v) (hwj : j ≤ w) (hj : 
         evp 0 ((v - 1) * ((L - B) * (v + u)) + j * (v + L * j - 1 / 2))
           ((v - 1) * (B * D * j - E) + z * ((L - B) * (v + u)) - j * (f + D * j) + B * z * (v - 1 / 2 + L * j))
           (z * (B * D * j - E) - B * z * (f + D * j)) (by poly)
-          (Or.inr ⟨rfl, Or.inl (by rw [hd]; linarith [mul_nonneg hv1 (hδu v (by linarith))])⟩)⟩
+          (Or.inr ⟨rfl, Or.inl (by rw [hd]; linarith [mul_nonneg hv1 (hδu v (by linarith only [hv]))])⟩)⟩
   have cG : ∀ᶠ ε in 𝓝[>] (0 : ℝ), Tri ε B q 0 (-z') 0 0 0 1 0 0 (-u) w 0 := by
     simp only [Tri, eventually_and]
     refine ⟨evp w 0 0 0 (by poly) (Or.inl hw), evp 0 (B * z') 0 0 (by poly) (Or.inr ⟨rfl, Or.inl (mul_pos hB hz')⟩),

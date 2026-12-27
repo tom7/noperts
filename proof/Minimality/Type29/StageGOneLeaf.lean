@@ -34,19 +34,19 @@ theorem h1_robUni (g e s t d1 d3 d4 d5 : ℝ) (hg : 0 < g) (he : 0 < e) (hst : 1
   have hS : 0 < s + t - 1 := by linarith
   constructor
   · rintro ⟨h1, h2, h3, h4⟩
-    nlinarith [mul_nonneg hM.le (sub_nonneg.2 h2), mul_nonneg hD.le (sub_nonneg.2 h4)]
+    nlinarith only [hg, he, hd3, hp, mul_nonneg hM.le (sub_nonneg.2 h2), mul_nonneg hD.le (sub_nonneg.2 h4)]
   · rintro ⟨h1, h2, h3, h4⟩
     rcases le_total d5 d4 with h | h
     · have hq : s * d4 + (1 - s) * d5 ≤ 0 := by
         have : (s + t - 1) * d1 ≤ (s + t - 1) * d5 := mul_le_mul_of_nonneg_left h4 hS.le
-        nlinarith
+        linarith only [hd1, this]
       have hgS : 0 ≤ g * (s + t - 1) := (mul_pos hg hS).le
-      nlinarith [mul_nonneg (add_pos hM hD).le (neg_nonneg.2 hq), mul_nonneg hgS (sub_nonneg.2 h)]
+      linarith only [hp, mul_nonneg (add_pos hM hD).le (neg_nonneg.2 hq), mul_nonneg hgS (sub_nonneg.2 h)]
     · have hq : (1 - t) * d4 + t * d5 ≤ 0 := by
         have : (s + t - 1) * d1 ≤ (s + t - 1) * d4 := mul_le_mul_of_nonneg_left h3 hS.le
-        nlinarith
+        linarith only [hd1, this]
       have heS : 0 ≤ e * (s + t - 1) := (mul_pos he hS).le
-      nlinarith [mul_nonneg (add_pos hM hD).le (neg_nonneg.2 hq), mul_nonneg heS (sub_nonneg.2 h)]
+      linarith only [hp, mul_nonneg (add_pos hM hD).le (neg_nonneg.2 hq), mul_nonneg heS (sub_nonneg.2 h)]
 
 /-! ### Shape quantities -/
 
@@ -153,9 +153,9 @@ private theorem VH_facings (N : NF29 x) (hC : CellIII N) : ∀ t : Fin 9, t ≠ 
   · exact absurd rfl h5
   · exact absurd rfl h6
   · rw [inner_VH, show faceH N ⟨7, by decide⟩ = _ from faceH_7 N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hS hD2]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith only [hD, mul_pos hS hD2]⟩
   · rw [inner_VH, show faceH N ⟨8, by decide⟩ = _ from faceH_8 N]
-    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith [mul_pos hS hM2]⟩
+    exact ⟨fun h => absurd h (by decide), fun _ => by nlinarith only [hD, mul_pos hS hM2]⟩
 
 private theorem VH_ne (N : NF29 x) (hC : CellIII N) : VH N ≠ 0 := by
   obtain ⟨hM2, hg, hh2, hK⟩ := hC
@@ -247,7 +247,7 @@ theorem cellIII_leaf (N : NF29 x) (hOB : OB6 x) (hC : CellIII N) :
     rw [← hL]; exact real_inner_self_pos.2 hV0
   have hd3 : ⟪x 3 - x 6, VH N⟫ ≤ 0 := by
     rw [hR]
-    nlinarith [mul_nonneg hM2.le (neg_nonneg.2 hOB.1), mul_nonneg hD2.le (neg_nonneg.2 hOB.2.1)]
+    linarith only [mul_nonneg hM2.le (neg_nonneg.2 hOB.1), mul_nonneg hD2.le (neg_nonneg.2 hOB.2.1)]
   have hd1 : (S N) * ⟪x 1 - x 6, VH N⟫ = N.s * ⟪x 4 - x 6, VH N⟫ + N.t * ⟪x 5 - x 6, VH N⟫ := by
     have hv : S N • (x 1 - x 6) = N.s • (x 4 - x 6) + N.t • (x 5 - x 6) := by
       unfold S; nf29_vec N

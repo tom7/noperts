@@ -309,19 +309,19 @@ private theorem l1_row1 (N : NF29 x) (hres : H29GenResid N.facets) (hb0 : 0 < N.
   have e0 : 0 < N.D * det3 (x 1 - x 0) (x 4 - x 0) (x 5 - x 1) := by
     nf29_simp N; refine dpos N ?_; simp only [det3c]; linarith only [N.hh0]
   have e1 : 0 < N.D * det3 (x 4 - x 1) (x 3 - x 1) (x 5 - x 1) := by
-    nf29_simp N; refine dpos N ?_; simp only [det3c]; nlinarith
+    nf29_simp N; refine dpos N ?_; simp only [det3c]; linarith only []
   have e2 : 0 < N.D * det3 (x 3 - x 4) (x 0 - x 4) (x 5 - x 1) := by
     nf29_simp N; refine dpos N ?_; simp only [det3c]; nlinarith [N.t345_0]
   have e3 : 0 < N.D * det3 (x 0 - x 3) (x 1 - x 3) (x 5 - x 1) := by
     nf29_simp N; refine dpos N ?_; simp only [det3c]; linarith only [N.ha0]
   have f0 : 0 ≤ N.D * det3 (x 1 - x 0) (x 4 - x 0) (x 4 - x 3) := by
-    nf29_simp N; refine dnn N ?_; simp only [det3c]; nlinarith
+    nf29_simp N; refine dnn N ?_; simp only [det3c]; linarith only [hb0]
   have f1 : 0 ≤ N.D * det3 (x 4 - x 1) (x 3 - x 1) (x 4 - x 3) := by
-    nf29_simp N; refine dnn N ?_; simp only [det3c]; nlinarith
+    nf29_simp N; refine dnn N ?_; simp only [det3c]; linarith only []
   have f2 : 0 ≤ N.D * det3 (x 3 - x 4) (x 0 - x 4) (x 4 - x 3) := by
-    nf29_simp N; refine dnn N ?_; simp only [det3c]; nlinarith
+    nf29_simp N; refine dnn N ?_; simp only [det3c]; linarith only []
   have f3 : 0 ≤ N.D * det3 (x 0 - x 3) (x 1 - x 3) (x 4 - x 3) := by
-    nf29_simp N; refine dnn N ?_; simp only [det3c]; nlinarith
+    nf29_simp N; refine dnn N ?_; simp only [det3c]; linarith only [hb0]
   have hp := convR3_four (fun a : ZMod 4 => x ((![0, 1, 4, 3] : ZMod 4 → Fin 7) a)) N.D (x 5 - x 1)
     (zmod4_forall e0 e1 e2 e3)
   exact h29g_seg_row_self N.facets hres good15 (fac15 N hg5 hah hs1) (by norm_num) k15 _ c15 N.D
@@ -341,7 +341,7 @@ private theorem l1_row2 (N : NF29 x) (hres : H29GenResid N.facets) (hS : 0 < S N
     nf29_simp N; refine dneg N ?_; simp only [det3c]
     linarith only [mul_pos N.ht N.hF5, mul_pos N.hs N.hF4, N.d023]
   have q04 : 0 < -N.D * det3 (x 2 - x 0) (x 5 - x 0) (x 3 - x 1) := by
-    nf29_simp N; refine dneg N ?_; simp only [det3c]; nlinarith [N.hE35, N.hF5]
+    nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [N.hE35, N.hF5]
   have q13 : 0 < -N.D * det3 (x 4 - x 2) (x 6 - x 2) (x 3 - x 1) := by
     nf29_simp N; refine dneg N ?_; simp only [det3c]; linarith only [mul_pos N.hh2 N.ht, N.d234]
   have q14 : 0 < -N.D * det3 (x 4 - x 2) (x 5 - x 2) (x 3 - x 1) := by

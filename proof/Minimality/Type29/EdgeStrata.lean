@@ -184,7 +184,7 @@ theorem normal_view (F : S0xFac m' S x) {u v p q m : Fin n} (t1 t2 : Fin m')
     simp only [inner_add_left, real_inner_smul_left, wu, wv] at e'
     by_contra hh
     push Not at hh
-    nlinarith [mul_pos hA hp, mul_nonneg hB.le hh]
+    linarith only [e', mul_pos hA hp, mul_nonneg hB.le hh]
   rw [inner_sub_left] at wu wv hp hq
   refine ⟨w, by linarith, by linarith, by linarith, by linarith, up, fun t h1 h2 => ?_⟩
   have k := up' t h1 h2
@@ -192,7 +192,7 @@ theorem normal_view (F : S0xFac m' S x) {u v p q m : Fin n} (t1 t2 : Fin m')
   simp only [inner_add_right, real_inner_smul_right, inner_zero_right] at e'
   by_contra hh
   push Not at hh
-  nlinarith [mul_pos hB k, mul_nonneg hA.le hh]
+  linarith only [e', mul_pos hB k, mul_nonneg hA.le hh]
 
 /-! ### Unimodal rims -/
 
@@ -262,7 +262,7 @@ private theorem exists_mono (F : S0xFac m' S x) {u v m : Fin n} (t : Fin m') (ht
   refine ⟨-F.N t - δ • (x u - x v), ?_, ?_⟩
   · have : ⟪x u - x v, -F.N t - δ • (x u - x v)⟫ < 0 := by
       rw [inner_sub_right, inner_neg_right, real_inner_smul_right, real_inner_comm, h0]
-      nlinarith [mul_pos hδ hf]
+      linarith only [mul_pos hδ hf]
     rw [inner_sub_left] at this; linarith
   · have : 0 < ⟪x m - x v, -F.N t - δ • (x u - x v)⟫ := by
       rw [inner_sub_right, inner_neg_right, real_inner_smul_right, real_inner_comm, hs']
@@ -391,7 +391,7 @@ private theorem e24_closed (N : NF29 x) (hb0 : 0 < N.b0) (h : Stratum x 2 4 1 3 
     (N.inj.ne (by decide)) (by decide) (by decide) wv wu (fun hh => by
       have := depth_six N w
       rw [hh.1, hh.2, wv] at this
-      nlinarith [mul_pos (sub_pos.2 wp) (sub_pos.2 N.hst)])
+      linarith only [this, mul_pos (sub_pos.2 wp) (sub_pos.2 N.hst)])
   exact close5 (s0x_fac29 N.facets) hn (he 0) (by decide) (U := {0, 1, 4, 5}) (Dn := {2, 3, 6, 7, 8})
     (by unfold S0xCycUD; decide) (by nface hp hq) (by nface hp hq)
 
@@ -404,7 +404,7 @@ private theorem e02a_closed (N : NF29 x) (hb0 : 0 < N.b0) (h : Stratum x 0 2 1 3
     (N.inj.ne (by decide)) (by decide) (by decide) wu wv (fun hh => by
       have := depth_six N w
       rw [hh.1, hh.2] at this
-      nlinarith [mul_pos (sub_pos.2 wp) (sub_pos.2 N.hst)])
+      linarith only [this, mul_pos (sub_pos.2 wp) (sub_pos.2 N.hst)])
   exact close5 (s0x_fac29 N.facets) hn (he 0) (by decide) (U := {0, 1, 4, 5}) (Dn := {2, 3, 6, 7, 8})
     (by unfold S0xCycUD; decide) (by nface hp hq) (by nface hp hq)
 
@@ -417,7 +417,7 @@ private theorem e01_closed (N : NF29 x) (ha2 : N.a2 < 0) (h : Stratum x 0 1 2 5 
     (N.inj.ne (by decide)) (by decide) (by decide) wv wu (fun hh => by
       have := depth_six N w
       rw [hh.1, hh.2, wv] at this
-      nlinarith [mul_pos (sub_pos.2 wq) N.ht])
+      linarith only [this, mul_pos (sub_pos.2 wq) N.ht])
   have he := he (x 0 - x 3)
   rcases lexPos3_or_not (N := (s0x_fac29 N.facets).N 7) (w := w) (e := e) (edge_neg _ 7 (by decide) (by decide) :
     ⟪(s0x_fac29 N.facets).N 7, x 0 - x 3⟫ < 0).ne with l7 | l7
@@ -435,7 +435,7 @@ private theorem e03a_closed (N : NF29 x) (ha2 : N.a2 < 0) (h : Stratum x 0 3 2 5
     (N.inj.ne (by decide)) (by decide) (by decide) wv wu (fun hh => by
       have := depth_six N w
       rw [hh.1, hh.2] at this
-      nlinarith [mul_pos (sub_pos.2 wq) N.ht])
+      linarith only [this, mul_pos (sub_pos.2 wq) N.ht])
   have he := he (x 0 - x 3)
   rcases lexPos3_or_not (N := (s0x_fac29 N.facets).N 7) (w := w) (e := e) (edge_neg _ 7 (by decide) (by decide) :
     ⟪(s0x_fac29 N.facets).N 7, x 0 - x 3⟫ < 0).ne with l7 | l7
@@ -453,7 +453,7 @@ private theorem e15a_closed (N : NF29 x) (hV : N.V < 0) (h : Stratum x 5 1 0 4 2
     (N.inj.ne (by decide)) (by decide) (by decide) wu wv (fun hh => by
       have := depth_six N w
       rw [hh.2, wu, wv] at this
-      nlinarith [mul_pos (sub_pos.2 wq) N.hs])
+      linarith only [this, mul_pos (sub_pos.2 wq) N.hs])
   have he := he (x 0 - x 3)
   rcases lexPos3_or_not (N := (s0x_fac29 N.facets).N 8) (w := w) (e := e) (edge_neg _ 8 (by decide) (by decide) :
     ⟪(s0x_fac29 N.facets).N 8, x 0 - x 3⟫ < 0).ne with l8 | l8
@@ -670,7 +670,7 @@ private theorem e15a2_tie (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (hs1 : 1 
     refine close4 (s0x_fac29 N.facets) hn (c0 := 1) (c1 := 5) (c2 := 3) (c3 := 4) (b := w) (e := M) (d := x 5 - x 1)
       ⟨fun k => not_key (by linarith) k.2.1, fun k => ?_⟩ (by decide) (U := {0, 1, 2, 3, 4, 6}) (Dn := {5, 7, 8})
       (by unfold S0xCycUD; decide) (by nface hp hq) (by nface hp hq)
-    exact absurd (key_third k.1 (by linarith) h15.symm) (not_le.2 hf)
+    exact absurd (key_third k.1 (by linarith only [wu, wv]) h15.symm) (not_le.2 hf)
   · -- the view `M`: rim `5 0 2 4 6`
     obtain ⟨g4', g0⟩ := hpos hz
     have e42 : ⟪x 2, x 4 - x 2⟫ < ⟪x 4, x 4 - x 2⟫ := forced_edge (N.inj.ne (by decide))
@@ -708,10 +708,10 @@ private theorem e15a2_closed (N : NF29 x) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0) (hV 
     rw [wu, wv] at this
     by_contra hh
     push Not at hh
-    nlinarith [mul_nonneg N.hs.le (sub_nonneg.2 hh)]
+    linarith only [wq, this, mul_nonneg N.hs.le (sub_nonneg.2 hh)]
   have y2 : ⟪x 3, w⟫ < ⟪x 2, w⟫ := by
     have := depth_two N wv wu
-    nlinarith [mul_pos (neg_pos.2 ha2) (sub_pos.2 y4)]
+    linarith only [this, mul_pos (neg_pos.2 ha2) (sub_pos.2 y4)]
   have d4 : ⟪(s0x_fac29 N.facets).N 4, x 3 - x 1⟫ ≠ 0 := (edge_neg _ 4 (by decide) (by decide)).ne
   have d6 : ⟪(s0x_fac29 N.facets).N 6, x 3 - x 1⟫ ≠ 0 := (edge_pos _ 6 (by decide) (by decide)).ne'
   have anti' : ∀ {a b c : ℝ}, a < 0 → ¬ LexPos3 a b c := fun h hl =>
@@ -774,7 +774,7 @@ private theorem e24a2_closed (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (h : S
   have y6 : ⟪x 6, w⟫ < ⟪x 5, w⟫ := by
     have := depth_six N w
     rw [wv] at this
-    nlinarith [mul_pos (sub_pos.2 wp) (sub_pos.2 N.hst)]
+    linarith only [this, mul_pos (sub_pos.2 wp) (sub_pos.2 N.hst)]
   have z := edge_zero (s0x_fac29 N.facets) 0 (i := 2) (j := 0) (by decide) (by decide)
   have p4 := edge_pos (s0x_fac29 N.facets) 0 (i := 0) (j := 4) (by decide) (by decide)
   have p5 := edge_pos (s0x_fac29 N.facets) 0 (i := 0) (j := 5) (by decide) (by decide)
@@ -984,11 +984,11 @@ theorem slab_h2 (N : NF29 x) (hN : IsFirstOrderNopert (Finset.univ.image x)) (hD
     (0 < g5 N ∧ N.s = 1) ∨ (N.h0 = 1 ∧ N.h2 = 1) := by
   have h0 := h0_le_one N hN hD
   have ha2 := hD.ha2
-  have hac : N.a0 < N.a2 := by nlinarith [mul_nonneg (neg_pos.2 ha2).le (sub_nonneg.2 h), N.hh0, N.hF5, N.hh2]
+  have hac : N.a0 < N.a2 := by nlinarith only [mul_nonneg (neg_pos.2 ha2).le (sub_nonneg.2 h), N.hF5, N.hh2]
   rcases lt_or_eq_of_le (h.trans h0) with hk | hk
   · have hg : 0 < g5 N := by
       unfold g5
-      nlinarith [mul_pos (sub_pos.2 hac) (sub_pos.2 hk), mul_nonneg (neg_pos.2 ha2).le (sub_nonneg.2 h)]
+      linarith only [mul_pos (sub_pos.2 hac) (sub_pos.2 hk), mul_nonneg (neg_pos.2 ha2).le (sub_nonneg.2 h)]
     exact Or.inl ⟨hg, s_eq_one N hN hD hg (by linarith)⟩
   · exact Or.inr ⟨le_antisymm h0 (hk ▸ h), hk⟩
 

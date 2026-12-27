@@ -98,7 +98,7 @@ theorem wallMH_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   have H := cvx_of N hD.ha2 hD.hb0
   have han : 0 < -N.a0 + (1 - N.b0 - N.h0) := by linarith [N.t345_0]
   have hck := c_lt_k H hM
-  have hE : N.s * -N.b2 ≤ N.t * -N.a2 := hP (by linarith) hhk (by nlinarith [mul_nonneg (sub_nonneg.2 hs) H.hk.le])
+  have hE : N.s * -N.b2 ≤ N.t * -N.a2 := hP (by linarith) hhk (by linarith only [hck, mul_nonneg (sub_nonneg.2 hs) H.hk.le])
   rcases lt_or_ge 0 (N.t * -N.a0 - (N.s - 1) * (1 - N.b0 - N.h0)) with hb | hb
   · exact regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht1 h1 hg (w9_of H ht1 han hs hM hq hE hb)
   · obtain ⟨k1, hK⟩ := cell3_of H han hs hb

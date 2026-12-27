@@ -107,7 +107,8 @@ theorem M_pos (hw : P.w < 1) (hν : P.nu ≤ 0) : 0 < P.Mp :=
   pos_of_mul_pos_right ((mul_pos (by linarith [R.row_UY]) R.w_pos).trans_le R.row_CP) (add_pos R.hl0 R.hr0).le
 
 theorem rN_le (hν : P.nu ≤ 0) (hw : P.w < 1) : P.r * (P.l + P.r) * P.Np ≤ (1 - P.zQ) * P.w := by
-  linarith [R.row_BC, mul_le_mul_of_nonneg_right (show P.zQ - P.nu ≤ P.w by linarith [R.row_UY]) (show 0 ≤ 1 - P.zQ by linarith [R.row_UY])]
+  linarith only [R.row_BC,
+    mul_le_mul_of_nonneg_right (show P.zQ - P.nu ≤ P.w by linarith [R.row_UY]) (show 0 ≤ 1 - P.zQ by linarith [R.row_UY])]
 
 /-- **The rows and numerical ranges give `NeedleBounds`.** -/
 theorem needleBounds (hν : P.nu ≤ 0) (hk0 : 96 / 100 ≤ P.k) (hk1 : P.k ≤ 10255 / 10000)
@@ -117,22 +118,22 @@ theorem needleBounds (hν : P.nu ≤ 0) (hk0 : 96 / 100 ≤ P.k) (hk1 : P.k ≤ 
     NeedleBounds P.Np P.Mp P.Lp P.l P.r P.q P.h P.k P.w P.x P.nu P.zA P.zO P.zQ := by
   have hl0 := R.hl0
   have hw0 := R.w_pos
-  have hw1 : P.w < 1 := by linarith
-  have hy1 : 0 < 1 - P.zQ := by linarith [R.row_UY]
+  have hw1 : P.w < 1 := by linarith only [hw, hw0]
+  have hy1 : 0 < 1 - P.zQ := by linarith only [hν, hw, hw0, R.row_UY]
   have ha : 0 < P.l + P.r := by linarith
   have hη : -(79 / 1000 * P.w) ≤ P.zA := by
     have h3 := mul_le_mul_of_nonneg_left hq ha.le
     refine le_of_mul_le_mul_left ?_ hy1
-    linarith [R.rN_le hν hw1, R.row_AC]
+    linarith only [h3, R.rN_le hν hw1, R.row_AC]
   have hwl : P.w * (P.h * (1 + P.l)) ≤ 106 / 100 * P.l := by
     have h1 := R.row_ZY
-    have h2 := mul_le_mul_of_nonneg_left R.hwx (show 0 ≤ P.l + P.q by linarith [R.q_pos])
-    have h3 := mul_le_mul_of_nonneg_right (show P.k - (P.l + P.q) ≤ 1038 / 1000 by linarith [R.q_pos]) hw0.le
-    have h4 : -(P.w + P.nu) ≤ 6 / 100 := by linarith [P.zA_eq]
+    have h2 := mul_le_mul_of_nonneg_left R.hwx (show 0 ≤ P.l + P.q by linarith only [hl0, R.q_pos])
+    have h3 := mul_le_mul_of_nonneg_right (show P.k - (P.l + P.q) ≤ 1038 / 1000 by linarith only [hk1, hw, hl0, hw0, R.q_pos]) hw0.le
+    have h4 : -(P.w + P.nu) ≤ 6 / 100 := by linarith only [hw, hw0, hη, h2, h3, P.zA_eq]
     have h5 : P.h * -(P.w + P.nu) ≤ 6 / 100 := by
-      have := mul_le_mul_of_nonneg_left h4 R.hh0.le; linarith [R.hh1]
-    have h6 := mul_le_mul_of_nonneg_left (show P.zO - P.h * (P.w + P.nu) ≤ 106 / 100 by linarith [R.z_lt]) hl0.le
-    linarith
+      have := mul_le_mul_of_nonneg_left h4 R.hh0.le; linarith only [this, R.hh1]
+    have h6 := mul_le_mul_of_nonneg_left (show P.zO - P.h * (P.w + P.nu) ≤ 106 / 100 by linarith only [h5, R.z_lt]) hl0.le
+    linarith only [h1, h6]
   exact
     { l_pos := hl0, l_le := hl, l_le_r := hlr, r_ge := hr0, r_le := R.hr1.le, h_pos := R.hh0, h_or := hh, h_le := R.hhk.le,
       h_le_one := R.hh1, k_ge := hk0, k_le := hk1, q_nonneg := R.q_pos.le, lq_le := R.lq_lt.le, w_pos := hw0

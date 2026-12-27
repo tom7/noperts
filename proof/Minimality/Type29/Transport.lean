@@ -48,7 +48,7 @@ theorem aff_near {A B C D : ℝ} (hA : A < 0) (hC : C < 0) : ∃ τ, 0 < τ ∧ 
     intro A B hA τ h0 h
     have hB : 0 < |B| + 1 := by positivity
     rw [le_div_iff₀ (by positivity)] at h
-    nlinarith [mul_le_mul_of_nonneg_left (le_abs_self B) h0.le]
+    linarith only [hA, h0, h, mul_le_mul_of_nonneg_left (le_abs_self B) h0.le]
   have p1 : 0 < -A / (2 * (|B| + 1)) := div_pos (neg_pos.2 hA) (by positivity)
   have p2 : 0 < -C / (2 * (|D| + 1)) := div_pos (neg_pos.2 hC) (by positivity)
   refine ⟨min (1 / 2) (min (-A / (2 * (|B| + 1))) (-C / (2 * (|D| + 1)))), by positivity, lt_of_le_of_lt (min_le_left _ _) (by norm_num), ?_, ?_⟩
@@ -278,7 +278,7 @@ private theorem rim12365 (N : NF29 x) {q : ℝ³} (f0 : 0 < ⟪(s0x_fac29 N.face
       have m3 : ⟪x _, q⟫ ≤ ⟪x _, q⟫ := key_base m3
       have m4 : ⟪x _, q⟫ ≤ ⟪x _, q⟫ := key_base m4
       simp at m1 m2 m3 m4
-      rcases hz with ⟨z, z'⟩ | ⟨z, z'⟩ <;> linarith
+      rcases hz with ⟨z, z'⟩ | ⟨z, z'⟩ <;> linarith only [m4, z', m2, z, m3, m1, z65]
 
 /-- The rim 12364 at a view in the plane of the facet 1456: `x4 < x6`, and `x1 < x2 < x3` or `x6 < x3 < x2`. -/
 private theorem rim12364 (N : NF29 x) {q : ℝ³} (f0 : 0 < ⟪(s0x_fac29 N.facets).N 0, q⟫) (f1 : 0 < ⟪(s0x_fac29 N.facets).N 1, q⟫)
@@ -323,7 +323,7 @@ private theorem rim12364 (N : NF29 x) {q : ℝ³} (f0 : 0 < ⟪(s0x_fac29 N.face
       have m3 : ⟪x _, q⟫ ≤ ⟪x _, q⟫ := key_base m3
       have m4 : ⟪x _, q⟫ ≤ ⟪x _, q⟫ := key_base m4
       simp at m1 m2 m3 m4
-      rcases hz with ⟨z, z'⟩ | ⟨z, z'⟩ <;> linarith
+      rcases hz with ⟨z, z'⟩ | ⟨z, z'⟩ <;> linarith only [m1, z, m2, m3, z', m4, z46]
 
 /-- `Transport.rim02365` with the facing of facet 2 allowed to vanish at `q` if it is
     positive at `x 3 - x 1`. -/
@@ -462,7 +462,7 @@ theorem moving (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hOB : OB6 x
   · by_contra hu
     exact hn (rim12365 N f0 f1 f2 f3 f4 f5 f6 f7 f8 (by linarith) (Or.inl ⟨by linarith, by linarith⟩))
   · by_contra hu
-    exact hn (rim12364 N f0 f1 f2 f3 f4 f5 f6 f7 f8 (by linarith) (Or.inl ⟨by linarith, by linarith⟩))
+    exact hn (rim12364 N f0 f1 f2 f3 f4 f5 f6 f7 f8 (by linarith) (Or.inl ⟨by linarith only [hu], by linarith only [hd]⟩))
 
 /-- `0 ≤ U Y`, by the rim 02365 at the view `x5 - x1`. -/
 theorem row_UY (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (L : Lt N a b h c e k s t)

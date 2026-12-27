@@ -213,7 +213,7 @@ theorem ranges (h : ∀ a ∈ rows k s t z y r, a ≤ 0) : 1 - t < 52 / 100 ∧ 
   refine ⟨h1, h2, h3, ?_, ?_⟩ <;> by_contra! hc
   · refine rows_cert hk hs ht hz hy hr (T := treeR) (g := [100 * (1 - .var 1) - 52, 25 * (1 - (1 - .var 2 * .var 0)) - 1,
       25 * ((1 - .var 2 * .var 0) * .var 1 * .var 2) - 1, 79 * .var 4 - 1000 * ((1 - .var 2 * .var 0) * .var 1 * .var 2)]) (by decide +kernel) h ?_
-    simp [Expr.val, V5.at, ← hk]; refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith
+    simp [Expr.val, V5.at, ← hk]; refine ⟨?_, ?_, ?_, ?_⟩ <;> linarith only [h1, h2, h3, hc]
   · refine rows_cert hk hs ht hz hy hr (T := treeW) (g := [100 * (1 - .var 1) - 52, 25 * (1 - (1 - .var 2 * .var 0)) - 1,
       25 * ((1 - .var 2 * .var 0) * .var 1 * .var 2) - 1,
       10 * (1 - .var 2 * .var 0) * (S (1 - .var 2 * .var 0) (.var 1) (.var 2) * S (1 - .var 2 * .var 0) (.var 1) (.var 2)) *
@@ -335,7 +335,7 @@ theorem d_lt : (k - m) * N < M := by
   have hη := sub_nonneg.2 H.wx
   -- the rows of `Q` and `O`, at the largest `r`
   have h1 : N * (δ * w + (k - h) * (L - M)) ≤ w * (w * N - x * M) := by
-    linarith [mul_le_mul_of_nonneg_left (H.OA.trans (by linarith [H.CP] : _ ≤ (l + r) * M + w * (w - r * x) - δ * w)) hN.le,
+    linarith only [mul_le_mul_of_nonneg_left (H.OA.trans (by linarith [H.CP] : _ ≤ (l + r) * M + w * (w - r * x) - δ * w)) hN.le,
       mul_le_mul_of_nonneg_right H.rN (sub_pos.2 H.xw).le, mul_le_mul_of_nonneg_right hc hM.le]
   have h2 : N * k * δ ≤ h * (w * N - x * M) := by
     refine le_of_mul_le_mul_left ?_ hw
@@ -382,7 +382,7 @@ theorem row18 : k * ((1 - k) * (k - m + l) * (1 - δ + f - (1 + l) * w)) ≤
   have h2 : m * (k - m + l) * ((1 - k) * (1 - δ + f - (1 + l) * w)) ≤
       (m * (1 - h) - (1 - k) * (h + l)) * (k * (1 + l) * w - m * (k - m + l) * x) + m * (k - m + l) * ((1 - k) * ((h + l) * (x - w))) := by
     refine le_of_mul_le_mul_left ?_ hB
-    linarith [mul_le_mul_of_nonneg_left H.W18 hmD.le, mul_le_mul_of_nonneg_left h1 H.G]
+    linarith only [mul_le_mul_of_nonneg_left H.W18 hmD.le, mul_le_mul_of_nonneg_left h1 H.G]
   have hQ : (k - m + l) * (1 - m) ≤ k * (1 + l) - m * (k - m + l) := by linarith [H.lm, mul_pos hl hk]
   have hm1 : m < 1 := H.m_lt.trans H.k1
   have hQ0 : 0 < k * (1 + l) - m * (k - m + l) := (mul_pos hD (sub_pos.2 hm1)).trans_le hQ
@@ -447,7 +447,7 @@ theorem NM_lt (h2 : 2 * l ≤ m) (hc : 0 < 4 * k * (m * (1 + l) ^ 2 - (1 - (k - 
   have a3 := mul_le_mul_of_nonneg_left hU (mul_pos hE hD).le
   have a4 := mul_le_mul_of_nonneg_left (a1.trans a2) (mul_pos H.m_pos hS).le
   have a5 := mul_pos (mul_pos (mul_pos hE hD) H.N_pos) hc
-  linarith [mul_le_mul_of_nonneg_left (h.trans a3) (mul_pos (mul_pos (show (0 : ℝ) < 4 by norm_num) H.k_pos) hE).le]
+  linarith only [a4, a5, mul_le_mul_of_nonneg_left (h.trans a3) (mul_pos (mul_pos (show (0 : ℝ) < 4 by norm_num) H.k_pos) hE).le]
 
 /-- A row that is linear in `M`, `N` at a lower bound `y` of `M / N`. -/
 theorem at_y {p A y : ℝ} (hp : 0 ≤ p) (hy0 : 0 ≤ y) (hy : y * N ≤ M) (h : 4 * (k * M - (m - l) * N) * p ≤ A * (m * N + (1 - k) * M)) :
@@ -464,7 +464,7 @@ theorem row18' (hw : (1 + l) * (k * (1 + l) * (1 - (k - m))) * M * w ≤ l * (k 
     k * ((1 - k) * (k - m + l) * (k * (1 + l) ^ 2 * (1 - (k - m)) * M - (1 + l) * (l * (k - m + l) * (m * N + (1 - k) * M)))) ≤
       ((k - m) * (1 + l) - (1 - k) * (k - m + l)) * (k * (1 + l) - m * (k - m + l)) * (l * (k - m + l) * (m * N + (1 - k) * M)) := by
   refine le_of_mul_le_mul_right ?_ H.hw
-  linarith [mul_le_mul_of_nonneg_right H.row18 (mul_pos (mul_pos H.hl H.D_pos) H.red.U_pos).le,
+  linarith only [mul_le_mul_of_nonneg_right H.row18 (mul_pos (mul_pos H.hl H.D_pos) H.red.U_pos).le,
     mul_le_mul_of_nonneg_left hw (mul_pos (mul_pos H.k_pos (sub_pos.2 H.k1)) H.D_pos).le]
 
 /-- The numbers in the unit interval. -/
@@ -556,7 +556,7 @@ theorem ranges : l < 1 / 25 ∧ l < 79 / 1000 * r ∧ 24 / 25 < k ∧ 48 / 100 *
     unfold Low.strong Low.A Low.S Low.P Low.U; linarith
   have r18 : Low.row18 k s t z y ≤ 0 := by
     have h := H.row18' hwl
-    have hP : 0 < Low.P t z := by unfold Low.P; linarith [mul_pos bt.1 bz.1, bt.2]
+    have hP : 0 < Low.P t z := by unfold Low.P; linarith only [mul_pos bt.1 bz.1, bt.2]
     refine nonpos_of_mul_nonpos_right (a := k ^ 3 * z * Low.P t z * N) ?_ (mul_pos (mul_pos (mul_pos (pow_pos hk 3) bz.1) hP) hN)
     have e := congrArg (k * ((k - k * t + k * t * z) * (k * (1 + k * t * z) ^ 2 * (1 - (k - k * t)) * (y * N) -
       (1 + k * t * z) * (k * t * z * (k - k * t + k * t * z) * (k * t * N + (1 - k) * (y * N))))) * ·) hn
@@ -566,40 +566,43 @@ theorem ranges : l < 1 / 25 ∧ l < 79 / 1000 * r ∧ 24 / 25 < k ∧ 48 / 100 *
     refine ⟨hst y by'.1 le_rfl, hst r H.hr.le H.rN, r18, far, dy, ?_, by linarith⟩
     refine nonpos_of_mul_nonpos_right (a := y * N) ?_ H.hM
     unfold Low.P; linarith [mul_le_mul_of_nonneg_right H.OA' h1z.le])
-  have g6 : 48 / 100 * k < k * t := by linarith [mul_lt_mul_of_pos_left g1 hk]
-  refine ⟨g3, g4, by linarith, g6, ?_, ?_⟩
+  have g6 : 48 / 100 * k < k * t := by linarith only [mul_lt_mul_of_pos_left g1 hk]
+  refine ⟨g3, g4, by linarith only [g2], g6, ?_, ?_⟩
   · have hp : 0 < (1 + k * t * z) * (k * (1 + k * t * z) * (1 - (k - k * t))) * (y * N) := mul_pos (mul_pos hS (mul_pos H.red.c_pos H.E_pos)) H.hM
     refine lt_of_mul_lt_mul_left ?_ hp.le
     have a1 := mul_lt_mul_of_pos_right g5 (mul_pos hN H.B0_pos)
     unfold Low.P Low.U Low.S at a1
-    linarith
+    linarith only [hwl, a1]
   · have hz10 : z ≤ 1 / 10 := by
       by_contra! hc
       have := mul_lt_mul_of_pos_left hc H.m_pos
-      linarith
+      linarith only [hl, g2, g3, g6, this]
     have a1 := mul_lt_mul_of_pos_right (Low.A_pos hs bs bt bz by' by' r18 hz10 g1.le) (mul_pos bz.1 hN)
     have hp : 0 < k * (1 + k * t * z) ^ 2 * (1 - (k - k * t)) := mul_pos (mul_pos hk (pow_pos hS 2)) H.E_pos
     -- the side of `x`
     have b1 : x * (k * w - (k * t - k * t * z) * x) * (1 - (k - k * t)) ≤ (k - k * t + k * t * z) * w * (k * t * x + (1 - k) * w) := by
       have c1 : (k - k * t + k * t * z) * (1 - k) ≤ (1 - (k - k * t)) * (k * t - k * t * z) := by
-        have d1 : (k - k * t + k * t * z) * (1 - k) ≤ 1 * (1 / 25) := mul_le_mul (by linarith [H.k1]) g2.le (sub_pos.2 H.k1).le zero_le_one
-        have d2 : 4 / 10 * (4 / 10) ≤ (1 - (k - k * t)) * (k * t - k * t * z) := mul_le_mul (by linarith [H.k1]) (by linarith) (by norm_num) H.E_pos.le
-        linarith
+        have d1 : (k - k * t + k * t * z) * (1 - k) ≤ 1 * (1 / 25) := mul_le_mul
+          (by linarith only [hl, g3, g6, H.k1]) g2.le (sub_pos.2 H.k1).le zero_le_one
+        have d2 : 4 / 10 * (4 / 10) ≤ (1 - (k - k * t)) * (k * t - k * t * z) := mul_le_mul (by linarith only [hl, g3, g6, H.k1])
+          (by linarith only [hl, g2, g3, g6]) (by norm_num) H.E_pos.le
+        linarith only [hl, g3, d1, d2]
       have hη := sub_nonneg.2 H.wx
-      linarith [mul_le_mul_of_nonneg_right c1 (mul_nonneg hη hw.le), mul_nonneg (mul_pos H.E_pos (sub_pos.2 H.lm)).le (mul_self_nonneg (x - w))]
+      linarith only [mul_le_mul_of_nonneg_right c1 (mul_nonneg hη hw.le),
+        mul_nonneg (mul_pos H.E_pos (sub_pos.2 H.lm)).le (mul_self_nonneg (x - w))]
     have b2 : x * (k * w - (k * t - k * t * z) * x) * (k * (1 + k * t * z) ^ 2 * (1 - (k - k * t))) ≤
         k * t * z * (k - k * t + k * t * z) ^ 2 * (k * t * N + (1 - k) * (y * N)) := by
       have c1 := mul_le_mul_of_nonneg_right H.Sw_le (mul_pos (mul_pos H.D_pos H.red.c_pos) H.X_pos).le
-      linarith [mul_le_mul_of_nonneg_left b1 (mul_pos H.red.c_pos hS).le, mul_le_mul_of_nonneg_left H.sq_le H.D_pos.le]
+      linarith only [c1, mul_le_mul_of_nonneg_left b1 (mul_pos H.red.c_pos hS).le, mul_le_mul_of_nonneg_left H.sq_le H.D_pos.le]
     refine lt_of_mul_lt_mul_right (b2.trans_lt ?_) hp.le
     -- the row `far`
     have c1 : k * t * z * (k * t) * N - (1 - k) * ((k - k * t) * (y * N) + k * (k * t * z) * (N - y * N)) ≤ k * t * (k * (y * N) - (k * t - k * t * z) * N) := by
-      linarith [H.far]
+      linarith only [H.far]
     have c2 := mul_le_mul_of_nonneg_right c1 (mul_pos (pow_pos hS 2) H.E_pos).le
     have e := congrArg (((k - k * t) * (y * N) + k * (k * t * z) * (N - y * N)) * ((1 + k * t * z) ^ 2 * (1 - (k - k * t))) * ·) hn
     unfold Low.P Low.U Low.S at a1
     refine lt_of_mul_lt_mul_left (a := t) ?_ bt.1.le
-    linarith
+    linarith only [a1, c2, e]
 
 end SysLt
 

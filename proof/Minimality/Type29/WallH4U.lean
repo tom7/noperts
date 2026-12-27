@@ -74,7 +74,7 @@ private theorem u_of_h4 (hah : h < a) (hst : 1 < s + t) (h4 : h * (1 + c) ≤ k 
   have hlt : a * (e * s + (1 + c - k) * (1 - t)) < h * s * ((1 + c - k) + e) := by linarith
   have id : h * s * ((1 + c - k) + e) - a * (e * s + (1 + c - k) * (1 - t)) + (a - h) * (e * s + (1 + c - k) * (1 - t) - k * (s + t - 1)) =
       (s + t - 1) * (h * (1 + c) - k * a) := by ring
-  nlinarith [mul_nonneg (sub_pos.2 hah).le (sub_nonneg.2 (hP hlt)), mul_nonneg (sub_pos.2 hst).le (sub_nonneg.2 h4)]
+  linarith only [hu, mul_nonneg (sub_pos.2 hah).le (sub_nonneg.2 (hP hlt)), mul_nonneg (sub_pos.2 hst).le (sub_nonneg.2 h4)]
 
 end scalar
 
@@ -115,7 +115,7 @@ theorem wallH4U_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : S
     · linarith
     · exact Tie356.h4_le N hN hD ht hs (hA.ha (by linarith) hhk) h
   · push Not at hb
-    nlinarith [H.hh, H.he, H.hk]
+    nlinarith only [hhk, hV, hb, H.hh, H.he]
 
 theorem wallUU_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (hP : P356N N)
     (hA : ChamberHA.WallHAN N) (hH : WallH4UN N) : WallUUN N := by
