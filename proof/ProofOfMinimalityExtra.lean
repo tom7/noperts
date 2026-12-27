@@ -201,6 +201,7 @@ public import MinimalityExtra.LargeDiagonalNumbers
 public import MinimalityExtra.LargeDiagonal
 public import MinimalityExtra.LargeCycle
 public import MinimalityExtra.LargeCycleWeights
+public import MinimalityExtra.LargeCycleMotion
 public import MinimalityExtra.TwoEdgeViews
 public import MinimalityExtra.KiteShadow
 public import MinimalityExtra.TrapezoidShadow
@@ -225,6 +226,7 @@ public import MinimalityExtra.CommonDiagonal
 public import MinimalityExtra.OneBalancedVertex
 public import MinimalityExtra.TwoWideAngles
 public import MinimalityExtra.OutlineOverASide
+public import MinimalityExtra.OutlineWithOneApex
 public import MinimalityExtra.FiveWrongOrdersAlgebra
 public import MinimalityExtra.FiveWrongOrdersChart
 public import MinimalityExtra.FiveWrongOrders
@@ -4206,18 +4208,46 @@ example : MinimalityExtra.BipyramidWithTwoWideAnglesIsLocallyRupert := Minimalit
 /-- info: 'MinimalityExtra.OutlineOverASide.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineOverASide.ex_isLocallyRupert
 
+example : MinimalityExtra.BipyramidWithAnOutlineWithOneApexIsLocallyRupert := MinimalityExtra.bipyramidWithAnOutlineWithOneApexIsLocallyRupert
+example : MinimalityExtra.BipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert := MinimalityExtra.bipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert
+example : MinimalityExtra.TwoOutlinesWithACommonViewAreLocallyRupert := MinimalityExtra.twoOutlinesWithACommonViewAreLocallyRupert
+example : MinimalityExtra.BipyramidWithAnEdgeThatIsNotPerpendicularIsLocallyRupert := MinimalityExtra.bipyramidWithAnEdgeThatIsNotPerpendicularIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAnOutlineWithOneApexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAnOutlineWithOneApexIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert
+/-- info: 'MinimalityExtra.twoOutlinesWithACommonViewAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoOutlinesWithACommonViewAreLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAnEdgeThatIsNotPerpendicularIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAnEdgeThatIsNotPerpendicularIsLocallyRupert
+/-- info: 'MinimalityExtra.OutlineWithOneApex.exA_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineWithOneApex.exA_isLocallyRupert
+/-- info: 'MinimalityExtra.OutlineWithOneApex.exB_hidden' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineWithOneApex.exB_hidden
+/-- info: 'MinimalityExtra.OutlineWithOneApex.exB_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineWithOneApex.exB_isLocallyRupert
+/-- info: 'MinimalityExtra.OutlineWithOneApex.exC_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineWithOneApex.exC_isLocallyRupert
+
 example : MinimalityExtra.ThreeLargeCoefficientsInACycleIsLocallyRupert := MinimalityExtra.threeLargeCoefficientsInACycleIsLocallyRupert
-example : MinimalityExtra.TwoLargeCoefficientsWithAViewOverAnEdgeIsLocallyRupert := MinimalityExtra.twoLargeCoefficientsWithAViewOverAnEdgeIsLocallyRupert
+example : MinimalityExtra.LargeCoefficientAndALowCornerIsLocallyRupert := MinimalityExtra.largeCoefficientAndALowCornerIsLocallyRupert
 example : MinimalityExtra.ThreeLargeCoefficientsInACycleWithCasesIsLocallyRupert := MinimalityExtra.threeLargeCoefficientsInACycleWithCasesIsLocallyRupert
+example : MinimalityExtra.TipAsACornerWithAMotionIsLocallyRupert := MinimalityExtra.tipAsACornerWithAMotionIsLocallyRupert
 /-- info: 'MinimalityExtra.threeLargeCoefficientsInACycleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeLargeCoefficientsInACycleIsLocallyRupert
-/-- info: 'MinimalityExtra.twoLargeCoefficientsWithAViewOverAnEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoLargeCoefficientsWithAViewOverAnEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.largeCoefficientAndALowCornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.largeCoefficientAndALowCornerIsLocallyRupert
 /-- info: 'MinimalityExtra.threeLargeCoefficientsInACycleWithCasesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeLargeCoefficientsInACycleWithCasesIsLocallyRupert
+/-- info: 'MinimalityExtra.tipAsACornerWithAMotionIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAsACornerWithAMotionIsLocallyRupert
 /-- info: 'MinimalityExtra.LargeCycle.threeRows_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCycle.threeRows_all
 /-- info: 'MinimalityExtra.LargeCycle.closeRows_long' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCycle.closeRows_long
 /-- info: 'MinimalityExtra.LargeCycle.closeRows_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCycle.closeRows_all
+/-- info: 'MinimalityExtra.LargeCycle.closeRows_motion' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCycle.closeRows_motion
+/-- info: 'MinimalityExtra.LargeCycle.motion_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCycle.motion_ratio

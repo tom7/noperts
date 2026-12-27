@@ -10,7 +10,8 @@ The setting is that of `MinimalityExtra.LargeCycle`. Let `w = ∑ m, c m • p m
 - `split`: `A i` is a multiple of `V j`, plus a point of the line through `p j` and `p k`. `weights`: if the inequality of the edge from `A l` to `A (l + 1)` has the weight `⟪V (l + 1), V (l + 2)⟫`, then the multiples cancel. `weighted`: this sum for a solid.
 - `view_angle`: the remaining terms are positive if no angle at the tip is obtuse. `cycle_all`: the main result, also for lower tips (`Every`).
 - `right_bracket`, `right_weighted`: the same sum for right angles, when a coefficient can be close to one.
-- `edge_point`: the view over a point of the edge from `A k` to `A i`. `close_rows`: the view through two piercing points, which exists if a coefficient is close to one.
+- `close_rows`: the view through two piercing points, which exists if a coefficient is close to one.
+- `corner_view`, `corner_low`: the view at another corner of the same cell of views, for right angles. So `A k` is higher than the tip in the direction `p j - p k`, if `q i j` is close to one.
 -/
 
 @[expose] public section
@@ -199,85 +200,7 @@ theorem cycle_all (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, 
 
 end Order
 
-/-! ## A view next to the point where an edge meets the plane of `p j` -/
-
-/-- **The view over a point of the edge from `A k` to `A i`.** At this point the coordinate of `p j` is `1`. The direction from `p j` to it has the coordinates `a` and `b` for `p i` and `p k`. Next to it the outline is `p i`, `p k`, `A i`, `A k`. So `p i` is not higher than `p k`. -/
-theorem edge_point (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (ha : ∀ l m, 0 ≤ ⟪p l, p m⟫) (hN : ¬ Every p q) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (l1 : 1 < q k i) (l2 : 1 < q i j) (s1 : q j i ≤ 1) (s2 : q k j ≤ 1)
-    {a b : ℝ} (ea : a = (1 - q k j) * q i i + (q i j - 1) * q k i) (eb : b = (1 - q k j) * q i k + (q i j - 1) * q k k) (N : 0 < b + a * n k i) (hv : v = a • p i + b • p k) :
-    ⟪p i, v⟫ ≤ ⟪p k, v⟫ ∧ ⟪∑ m, q i m • p m, v⟫ ≤ ⟪p k, v⟫ ∧ ⟪∑ m, q i m • p m, v⟫ ≤ ⟪∑ m, q k m • p m, v⟫ := by
-  have ni : 0 < n i k := (face_signs S hij hjk hik s1 l1).2
-  have nj : 0 < n j i := (face_signs S hjk hik.symm hij.symm s2 l2).2
-  have nj1 := (S.face j i hij.symm).1
-  have b0 : 0 < b := by rw [eb]; exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) (S.pos i k).le) (mul_pos (by linarith) (S.pos k k))
-  have a0 : 0 < a := by rw [ea]; exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) (S.pos i i).le) (mul_pos (by linarith) (S.pos k i))
-  have F : ∀ F : Fin 3 → ℝ, F i * a + F k * b = (1 - q k j) * ∑ m, F m * q i m + (q i j - 1) * ∑ m, F m * q k m - F j * (q i j - q k j) := fun F => by
-    rw [sum_three hij hjk hik fun m => F m * q i m, sum_three hij hjk hik fun m => F m * q k m, ea, eb]; ring
-  have ab : a + b = (1 - q k j) * ∑ m, q i m + (q i j - 1) * ∑ m, q k m - (q i j - q k j) := by have := F fun _ => 1; simpa only [one_mul] using this
-  have fj : n j i * a + n j k * b = 0 := by rw [F, (S.face j i hij.symm).2, (S.face j k hjk).2, S.one]; ring
-  have top : 0 < h i * a + h k * b := by
-    rw [F, (hh i).2, (hh k).2]
-    have := mul_pos (sub_pos.2 (hh j).1) (sub_pos.2 (s2.trans_lt l2)); linarith
-  have mi : 0 < a - c i * (a + b) := by
-    have d := S.diag i
-    have o := mul_pos (sub_pos.2 l2) (sub_pos.2 (S.off i k hik))
-    have : a - c i * (a + b) = (q i j - 1) * (q k i - c i * (∑ m, q k m - 1)) := by rw [ab, ea]; linear_combination -(1 - q k j) * d
-    rw [this]; exact o
-  have mk : 0 ≤ b - c k * (a + b) := by
-    have d := S.diag k
-    have o := mul_nonneg (sub_nonneg.2 s2) (sub_pos.2 (S.off k i hik.symm)).le
-    have : b - c k * (a + b) = (1 - q k j) * (q i k - c k * (∑ m, q i m - 1)) := by rw [ab, eb]; linear_combination -(q i j - 1) * d
-    rw [this]; exact o
-  have ge : 0 < n i i * a + n i k * b := by rw [S.one]; positivity
-  have gk : 0 < n k i * a + n k k * b := by rw [S.one]; linarith
-  obtain ⟨z, hz⟩ : ∃ z, z = 1 / n j i := ⟨_, rfl⟩
-  have z1 : 1 < z := by rw [hz, lt_div_iff₀ nj]; linarith
-  have zn : n j i * z = 1 := by rw [hz]; exact mul_one_div_cancel nj.ne'
-  have all : ∀ᶠ s : ℝ in 𝓝[>] 0, 0 < s ∧ ⟪p i, v + s • (p j - z • p i)⟫ ≤ ⟪p k, v + s • (p j - z • p i)⟫ ∧ ⟪∑ m, q i m • p m, v + s • (p j - z • p i)⟫ ≤ ⟪p k, v + s • (p j - z • p i)⟫ ∧
-      ⟪∑ m, q i m • p m, v + s • (p j - z • p i)⟫ ≤ ⟪∑ m, q k m • p m, v + s • (p j - z • p i)⟫ := by
-    filter_upwards [self_mem_nhdsWithin, near_pos (-z) a0, near_pos (-z - c i * (1 - z)) mi, near_pos (-1 - c j * (z - 1)) (mul_pos (S.c_pos j) (add_pos a0 b0)),
-      near_pos (n i j - n i i * z) ge, near_pos (n k j - n k i * z) gk, near_pos (h j - h i * z) top] with s s0 e1 e2 e3 e4 e5 e6
-    have s0 : 0 < s := s0
-    obtain ⟨r, r1, r2, r3⟩ := exists_three hij hjk hik (a - s * z) s b
-    have E : ∀ F : Fin 3 → ℝ, ∑ l, F l * r l = F i * (a - s * z) + F j * s + F k * b := fun F => by rw [sum_three hij hjk hik fun l => F l * r l, r1, r2, r3]
-    have E1 : ∑ l, r l = (a - s * z) + s + b := by rw [sum_three hij hjk hik r, r1, r2, r3]
-    have hz' := mul_pos s0 (sub_pos.2 z1)
-    have V : View n c h j i k r := by
-      refine ⟨by rw [r2]; exact s0.le, by rw [r2, E1]; linarith, by rw [r1, E1]; linarith, ?_, ?_, ?_, ?_, ?_⟩
-      · rw [r3, E1]; have := mul_pos (S.c_pos k) hz'; linarith
-      · rw [E, S.one]; have : n j i * (a - s * z) + 1 * s + n j k * b = 0 := by linear_combination fj - s * zn
-        exact this.le
-      · rw [E]; linarith
-      · rw [E]; linarith
-      · rw [E]; linarith
-    have hu : v + s • (p j - z • p i) = ∑ l, r l • p l := by rw [sum_vec hij hjk hik fun l => r l • p l, r1, r2, r3, hv]; module
-    have up : ⟪p i, v + s • (p j - z • p i)⟫ < ⟪∑ m, q k m • p m, v + s • (p j - z • p i)⟫ := by
-      have e : ∑ m, q k m • p m - p i = (q k i - 1) • p i + q k j • p j + q k k • p k := by rw [sum_vec hij hjk hik fun m => q k m • p m]; module
-      have e' : v + s • (p j - z • p i) = (a - s * z) • p i + s • p j + b • p k := by rw [hv]; module
-      rw [← sub_pos, ← inner_sub_left, e, e']
-      exact inner_pos ha (real_inner_self_pos.2 (hp.ne_zero k)) (by linarith) (S.pos k j).le (S.pos k k) (by linarith) s0.le b0
-    obtain ⟨k1, k2⟩ := view_row hp S hh hij.symm hik hjk hN V (by rw [r2]; exact s0) hu
-    rcases le_total (q k j * (q i k + q i i - 1)) (q i j * (q k k + q k i - 1)) with D | D
-    · obtain ⟨⟨a, b⟩, -, d⟩ := k1 D
-      exact ⟨s0, a, b, d⟩
-    · exact absurd up (k2 D).1.2.not_gt
-  exact ⟨limit (all.mono fun _ x => x.2.1), limit (all.mono fun _ x => x.2.2.1), limit (all.mono fun _ x => x.2.2.2)⟩
-
-/-- **Two large coefficients, right angles.** If `A i` is not lower than the tip in the direction `p i - p k`, then `p i` is too high at the view of `edge_point`. -/
-theorem edge_point_right (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (l1 : 1 < q k i) (l2 : 1 < q i j) (s1 : q j i ≤ 1) (s2 : q k j ≤ 1)
-    (N : 0 < (1 - q k j) * q i k + (q i j - 1) * q k k + ((1 - q k j) * q i i + (q i j - 1) * q k i) * n k i) (W : q i k * ⟪p k, p k⟫ ≤ q i i * ⟪p i, p i⟫) : Every p q := by
-  by_contra hN
-  have Wk : 0 < ⟪p k, p k⟫ := real_inner_self_pos.2 (hp.ne_zero k)
-  have Wi : 0 < ⟪p i, p i⟫ := real_inner_self_pos.2 (hp.ne_zero i)
-  have k1 := (edge_point hp S hh (nonobtuse hr) hN hij hjk hik l1 l2 s1 s2 rfl rfl N rfl).1
-  simp only [inner_add_right, real_inner_smul_right, hr i k hik, hr k i hik.symm] at k1
-  have m := mul_lt_mul_of_pos_right (minor S hik) Wi
-  have k2 : q k k * ⟪p k, p k⟫ < q k i * ⟪p i, p i⟫ := by
-    refine lt_of_mul_lt_mul_left (a := q i k) ?_ (S.pos i k).le
-    have := mul_le_mul_of_nonneg_left W (S.pos k k).le
-    linarith
-  have k3 := mul_pos (sub_pos.2 l2) (sub_pos.2 k2)
-  have k4 := mul_nonneg (sub_nonneg.2 s2) (sub_nonneg.2 W)
-  linarith
+/-! ## Coefficients close to one -/
 
 /-- **The heights at a coefficient close to one.** This is the view through the piercing points of the edges `i` and `j`, and it exists exactly because `q i j` is close to one. All lengths and angles. -/
 theorem close_rows (hp : LinearIndependent ℝ p) (S : Shape q n c) (hN : ¬ Every p q) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (small : q j i - 1 < c i * (∑ m, q j m - 1)) (close : q i j - 1 < c j * (∑ m, q i m - 1))
@@ -289,6 +212,133 @@ theorem close_rows (hp : LinearIndependent ℝ p) (S : Shape q n c) (hN : ¬ Eve
   have Ri := Shape.R_pos S i
   refine pierce_row hp S hij hjk hik hN ?_ ?_ hv <;> linarith
 
+/-! ## The view at another corner of the cell -/
+
+/-- The value of a plane through `A i` at the view `g • p i + q k j • p j + q k k • p k`, where the face of `p j`, `p k`, `A i` is edge-on. -/
+theorem corner_value (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) {F : Fin 3 → ℝ} {g : ℝ} (hF : ∑ m, F m * q i m = 1) (hg : g * (q i j + q i k - 1) = q i i * (q k j + q k k)) :
+    (F i * g + F j * q k j + F k * q k k) * (q i j + q i k - 1) = (1 - F j) * (q i j * q k k + q k j * (1 - q i k)) + (1 - F k) * (q k j * q i k - q k k * (q i j - 1)) := by
+  rw [sum_three hij hjk hik fun m => F m * q i m] at hF
+  linear_combination F i * hg + (q k j + q k k) * hF
+
+/-- **The corner of the cell.** If `q i j` is close to one and `q k i` is not, then there are views with the outline `p j`, `p k`, `A j`, `A k` as close as we like to `g • p i + q k j • p j + q k k • p k`. The coordinate of `p j` in these views is smaller than `q k j`. -/
+theorem corner_view (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (hs : c i + c j + c k ≤ 1) (small : q i k - 1 < c k * (∑ m, q i m - 1)) (close : q k k * (q i j - 1) < q i k * q k j)
+    (far : c i * (∑ m, q k m - 1) ≤ q k i - 1) (hJ : c j * (∑ m, q k m - 1) < q k j) : ∃ r : Fin 3 → ℝ, View n c h i j k r ∧ 0 < r i ∧ 0 < r j ∧ r j < q k j ∧ r k = q k k := by
+  have ci := S.c_pos i
+  have cj := S.c_pos j
+  have ck := S.c_pos k
+  have Ri := Shape.R_pos S i
+  have di := S.diag i
+  have dk := S.diag k
+  have ei : ∑ m, q i m = q i i + q i j + q i k := sum_three hij hjk hik _
+  have ek : ∑ m, q k m = q k i + q k j + q k k := sum_three hij hjk hik _
+  have s0 := S.pos k j
+  have h0 := S.pos k k
+  have G : 0 < 1 - c i := by linarith
+  have E : 0 < q i j + q i k - 1 := by
+    have : q i j + q i k - 1 = (1 - c i) * (∑ m, q i m - 1) := by linear_combination di - ei
+    rw [this]; exact mul_pos G Ri
+  obtain ⟨g, hg⟩ : ∃ g, g = c i * (q k j + q k k) / (1 - c i) := ⟨_, rfl⟩
+  have hg1 : g * (1 - c i) = c i * (q k j + q k k) := by rw [hg]; exact div_mul_cancel₀ _ G.ne'
+  have g0 : 0 < g := by rw [hg]; exact div_pos (mul_pos ci (add_pos s0 h0)) G
+  have hg2 : g * (q i j + q i k - 1) = q i i * (q k j + q k k) := by linear_combination (∑ m, q i m - 1) * hg1 + (q k j + q k k + g) * di - g * ei
+  have gR : g ≤ q k i - 1 := by
+    refine le_of_mul_le_mul_right (a := 1 - c i) ?_ G
+    rw [hg1]; rw [ek] at far; linarith
+  have sum0 : g + q k j + q k k ≤ ∑ m, q k m - 1 := by rw [ek]; linarith
+  have J : 0 < q k j - c j * (g + q k j + q k k) := by linarith [mul_le_mul_of_nonneg_left sum0 cj.le]
+  have Q : c k * (g + q k j + q k k) ≤ q k k := by linarith [mul_le_mul_of_nonneg_left sum0 ck.le]
+  have b1 : 0 < q k j * q i k - q k k * (q i j - 1) := by linarith
+  -- the point is also on the positive side of the plane `m j`
+  have b2 : 0 < q i j * q k k + q k j * (1 - q i k) := by
+    have a1 : (1 - c i - c k) * (∑ m, q i m - 1) < q i j := by linarith
+    have a2 : q k j ≤ (1 - c i - c k) * (∑ m, q k m - 1) := by linarith
+    have Rk := Shape.R_pos S k
+    have a3 : q k j * (∑ m, q i m - 1) < q i j * (∑ m, q k m - 1) := by
+      have := mul_le_mul_of_nonneg_right a2 Ri.le
+      have := mul_lt_mul_of_pos_right a1 Rk
+      linarith
+    have a4 := mul_lt_mul_of_pos_left a3 ck
+    have a5 := mul_lt_mul_of_pos_left small s0
+    have : c k * (q i j * (∑ m, q k m - 1)) = q i j * q k k := by linear_combination q i j * dk
+    linarith
+  have pos : ∀ F : Fin 3 → ℝ, ∑ m, F m * q i m = 1 → F j ≤ 1 → F k ≤ 1 → (F j < 1 ∨ F k < 1) → 0 < F i * g + F j * q k j + F k * q k k := fun F hF h1 h2 h3 => by
+    refine pos_of_mul_pos_left (b := q i j + q i k - 1) ?_ E.le
+    rw [corner_value hij hjk hik hF hg2]
+    rcases h3 with h3 | h3
+    · exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.2 h3) b2) (mul_nonneg (sub_nonneg.2 h2) b1.le)
+    · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.2 h1) b2.le) (mul_pos (sub_pos.2 h3) b1)
+  have p1 := pos (n j) (S.face j i hij.symm).2 (S.one j).le (S.face j k hjk).1.le (.inr (S.face j k hjk).1)
+  have p2 := pos (n k) (S.face k i hik.symm).2 (S.face k j hjk.symm).1.le (S.one k).le (.inl (S.face k j hjk.symm).1)
+  have p3 := pos h (hh i).2 (hh j).1.le (hh k).1.le (.inl (hh j).1)
+  have fk := (S.face i k hik).2
+  rw [sum_three hij hjk hik fun m => n i m * q k m, S.one] at fk
+  obtain ⟨C, hC⟩ : ∃ C, C = c i / (1 - c i) + |n i j| := ⟨_, rfl⟩
+  have C0 : 0 ≤ C := by rw [hC]; exact add_nonneg (div_pos ci G).le (abs_nonneg _)
+  have C1 : c i ≤ C * (1 - c i) := by
+    have : C * (1 - c i) = c i + |n i j| * (1 - c i) := by rw [hC, add_mul, div_mul_cancel₀ _ G.ne']
+    rw [this]; exact le_add_of_nonneg_right (mul_nonneg (abs_nonneg _) G.le)
+  have C2 : 0 ≤ C + n i j := by rw [hC]; linarith [neg_abs_le (n i j), (div_pos ci G).le]
+  have all : ∀ᶠ e : ℝ in 𝓝[>] 0, ∃ r : Fin 3 → ℝ, View n c h i j k r ∧ 0 < r i ∧ 0 < r j ∧ r j < q k j ∧ r k = q k k := by
+    filter_upwards [self_mem_nhdsWithin, near_pos (-C) g0, near_pos (-1) s0, near_pos (c j * (C + 1) - 1) J, near_pos (-(n j i * C) - n j j) p1, near_pos (-(n k i * C) - n k j) p2, near_pos (-(h i * C) - h j) p3] with e e0 k1 k2 k3 k4 k5 k6
+    have e0 : 0 < e := e0
+    obtain ⟨r, r1, r2, r3⟩ := exists_three hij hjk hik (g - C * e) (q k j - e) (q k k)
+    have V : ∀ F : Fin 3 → ℝ, ∑ l, F l * r l = F i * (g - C * e) + F j * (q k j - e) + F k * q k k := fun F => by rw [sum_three hij hjk hik fun l => F l * r l, r1, r2, r3]
+    have V1 : ∑ l, r l = (g - C * e) + (q k j - e) + q k k := by rw [sum_three hij hjk hik r, r1, r2, r3]
+    refine ⟨r, ⟨by rw [r1]; linarith, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩, by rw [r1]; linarith, by rw [r2]; linarith, by rw [r2]; linarith, r3⟩
+    · rw [r1, V1]; linarith [mul_le_mul_of_nonneg_left C1 e0.le]
+    · rw [r2, V1]; linarith
+    · rw [r3, V1]; linarith [mul_nonneg (mul_nonneg ck.le (add_nonneg C0 zero_le_one)) e0.le]
+    · rw [V, S.one]; linarith [mul_nonneg C2 e0.le]
+    · rw [V]; linarith
+    · rw [V]; linarith
+    · rw [V]; linarith
+  exact all.exists.choose_spec
+
+/-- **The corner `A k` is higher than the tip in the direction `p j - p k`**, if the angles at the tip are right angles and the solid is not locally Rupert. `q j k` is large. `q k i` can be close to one or not: These are the two cases of the proof. -/
+theorem corner_low (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (hN : ¬ Every p q) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (large : 1 ≤ q j k)
+    (small : q i k - 1 < c k * (∑ m, q i m - 1)) (close : q k k * (q i j - 1) < q i k * q k j) : q k k * ⟪p k, p k⟫ < q k j * ⟪p j, p j⟫ := by
+  have Wi : 0 < ⟪p i, p i⟫ := real_inner_self_pos.2 (hp.ne_zero i)
+  have Wj : 0 < ⟪p j, p j⟫ := real_inner_self_pos.2 (hp.ne_zero j)
+  have Wk : 0 < ⟪p k, p k⟫ := real_inner_self_pos.2 (hp.ne_zero k)
+  have hs := sum_le hp S hij hjk hik hN
+  have Rk := Shape.R_pos S k
+  have dk := S.diag k
+  have ek : ∑ m, q k m = q k i + q k j + q k k := sum_three hij hjk hik _
+  rcases lt_or_ge (q k i - 1) (c i * (∑ m, q k m - 1)) with near | far
+  · have k1 := (close_rows hp S hN hik.symm hij hjk.symm small near rfl).1.1
+    simp only [inner_add_right, real_inner_smul_right, hr k i hik.symm, hr k j hjk.symm, hr j k hjk, hr j i hij.symm] at k1
+    have k2 := mul_le_mul_of_nonneg_left k1 Rk.le
+    have k3 : (∑ m, q k m - 1) * (c k * ⟪p k, p k⟫) = q k k * ⟪p k, p k⟫ := by linear_combination ⟪p k, p k⟫ * dk
+    have k4 : (∑ m, q k m - 1) * (1 - c k - c i) < q k j := by linarith
+    have k5 := mul_lt_mul_of_pos_right k4 Wj
+    linarith
+  · obtain ⟨r, V, ri, rj, rs, rk⟩ := corner_view S hh hij hjk hik hs small close far (S.off j k hjk)
+    obtain ⟨u, hu⟩ : ∃ u, u = ∑ l, r l • p l := ⟨_, rfl⟩
+    obtain ⟨e1, e2, e3⟩ := right_three hr hij hjk hik (r i) (r j) (r k)
+    rw [← sum_vec hij hjk hik fun l => r l • p l, ← hu] at e1 e2 e3
+    have up : ⟪p k, u⟫ < ⟪∑ m, q j m • p m, u⟫ := by
+      rw [sum_vec hij hjk hik fun m => q j m • p m, comb', e1, e2, e3]
+      have t1 := mul_pos (S.pos j i) (mul_pos ri Wi)
+      have t2 := mul_pos (S.pos j j) (mul_pos rj Wj)
+      have t3 := mul_nonneg (sub_nonneg.2 large) (mul_pos (rk ▸ S.pos k k) Wk).le
+      linarith
+    obtain ⟨k1, k2⟩ := view_row hp S hh hij hjk hik hN V ri hu
+    rcases le_total (q k i * (q j k + q j j - 1)) (q j i * (q k k + q k j - 1)) with D | D
+    · exact absurd up (k1 D).1.2.not_gt
+    · have := (k2 D).1.1
+      rw [e2, e3, rk] at this
+      exact this.trans_lt (mul_lt_mul_of_pos_right rs Wj)
+
+/-- If `q i j` is close to one, then the condition `close` of `corner_low` is true. -/
+theorem close_minor (S : Shape q n c) (hik : i ≠ k) (hjk : j ≠ k) (near : q i j - 1 ≤ c j * (∑ m, q i m - 1)) : q k k * (q i j - 1) < q i k * q k j := by
+  have dk := S.diag k
+  have Ri := Shape.R_pos S i
+  have k1 := mul_le_mul_of_nonneg_left near (S.pos k k).le
+  have k2 := mul_lt_mul_of_pos_left (S.off j k hjk) (mul_pos (S.c_pos k) Ri)
+  have k3 := mul_lt_mul_of_pos_right (S.off k i hik.symm) (S.pos k j)
+  have k4 : c k * (∑ m, q i m - 1) * (c j * (∑ m, q k m - 1)) = q k k * (c j * (∑ m, q i m - 1)) := by linear_combination c j * (∑ m, q i m - 1) * dk
+  linarith
+
 /-! ## The statements -/
 
 section Statement
@@ -297,9 +347,10 @@ theorem _root_.MinimalityExtra.threeLargeCoefficientsInACycleIsLocallyRupert : T
   intro p q b c H π hp S hH ha large small
   exact (cycle_all hp (shape_of S) hH ha large small).self
 
-theorem _root_.MinimalityExtra.twoLargeCoefficientsWithAViewOverAnEdgeIsLocallyRupert : TwoLargeCoefficientsWithAViewOverAnEdgeIsLocallyRupert := by
-  intro p q b c H i j k hp S hH hr hij hjk hik l1 l2 s1 s2 N W
-  exact (edge_point_right hp (shape_of S) hH hr hij hjk hik l1 l2 s1 s2 N W).self
+theorem _root_.MinimalityExtra.largeCoefficientAndALowCornerIsLocallyRupert : LargeCoefficientAndALowCornerIsLocallyRupert := by
+  intro p q b c H i j k hp S hH hr hij hjk hik large small close low
+  by_contra hN
+  exact (corner_low hp (shape_of S) hH hr (fun h => hN h.self) hij hjk hik large small close).not_ge low
 
 /-- The second case, as an inner product. -/
 theorem right_difference {π : Equiv.Perm (Fin 3)} (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (l : Fin 3) : ⟪∑ m, q (π (l + 1)) m • p m - ∑ m, q (π l) m • p m, p (π l) - p (π (l + 2))⟫ =
@@ -337,17 +388,15 @@ theorem _root_.MinimalityExtra.threeLargeCoefficientsInACycleWithCasesIsLocallyR
   have D : ∀ l, (c (π (l + 2)) - coord q c (π (l + 1)) (π (l + 2))) = 0 ∨ 0 ≤ ⟪∑ m, q (π (l + 1)) m • p m - ∑ m, q (π l) m • p m, p (π l) - p (π (l + 2))⟫ := fun l => by
     obtain ⟨n1, n2, n3⟩ := N l
     rw [right_difference hr]
-    rcases cases l with a | a | ⟨a1, a2⟩
+    rcases cases l with a | a | high
     · exact .inl (by rw [coord, min_eq_left ((le_div_iff₀ (R _)).2 a), sub_self])
     · exact .inr (by linarith)
-    · refine .inr ?_
+    · by_cases a : c (π (l + 2)) * (∑ m, q (π (l + 1)) m - 1) ≤ q (π (l + 1)) (π (l + 2)) - 1
+      · exact .inl (by rw [coord, min_eq_left ((le_div_iff₀ (R _)).2 a), sub_self])
+      refine .inr ?_
       by_contra! C
-      have a2 : q (π l) (π l) * ⟪p (π l), p (π l)⟫ < q (π l) (π (l + 2)) * ⟪p (π (l + 2)), p (π (l + 2))⟫ := by
-        rcases a2 with a2 | a2
-        · exact a2
-        · by_contra! W
-          exact hN (edge_point_right hp S' hH hr n3.symm n1 n2.symm (big2 l) (large l) (small l) (small' l) a2 W).self
-      exact hN (cycle_edge hp S' hH hr n1 n2 n3 (large l) (big l) (small' l) (small2 l) a1 (by linarith) (by linarith))
+      have low := corner_low hp S' hH hr (fun h => hN h.self) n1 n2 n3 (big2 l).le (by linarith [small l, mul_pos (S'.c_pos (π l)) (R (π (l + 1)))]) (close_minor S' n3 n2 (not_le.1 a).le)
+      exact hN (cycle_edge hp S' hH hr n1 n2 n3 (large l) (big l) (small' l) (small2 l) high low (by linarith))
   have t0 : ∀ l ∈ Finset.univ, 0 ≤ G l * ((c (π (l + 2)) - coord q c (π (l + 1)) (π (l + 2))) * ⟪∑ m, q (π (l + 1)) m • p m - ∑ m, q (π l) m • p m, p (π l) - p (π (l + 2))⟫) := fun l _ => by
     rcases D l with e | e
     · rw [e, zero_mul, mul_zero]
@@ -367,11 +416,11 @@ theorem threeRows_all (hp : LinearIndependent ℝ p) (ha : ∀ l m, 0 ≤ ⟪p l
 theorem closeRows_top (l : Fin 3) : (![0, 2 / 3, 2 / 3] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![0, 2 / 3, 2 / 3] : Fin 3 → ℝ) m * closeRows l m = 1 := by
   fin_cases l <;> norm_num [closeRows, Fin.sum_univ_three]
 
-/-- An example for `twoLargeCoefficientsWithAViewOverAnEdgeIsLocallyRupert`. -/
+/-- An example for `largeCoefficientAndALowCornerIsLocallyRupert`, with `k = 1`. -/
 theorem closeRows_long (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (long : 2 * ⟪p 0, p 0⟫ ≤ ⟪p 1, p 1⟫) : IsLocallyRupert (tipAndTwoTriangles p closeRows) := by
-  refine twoLargeCoefficientsWithAViewOverAnEdgeIsLocallyRupert p closeRows _ _ _ 1 2 0 hp closeRows_faces closeRows_top hr (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_
-  on_goal 6 => simp only [closeRows, Matrix.cons_val_zero, Matrix.cons_val_one]; linarith
-  all_goals norm_num [closeRows]
+  refine largeCoefficientAndALowCornerIsLocallyRupert p closeRows _ _ _ 2 0 1 hp closeRows_faces closeRows_top hr (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_
+  on_goal 4 => simp only [closeRows, Matrix.cons_val_zero, Matrix.cons_val_one]; linarith
+  all_goals norm_num [closeRows, Fin.sum_univ_three]
 
 /-- An example for `threeLargeCoefficientsInACycleWithCasesIsLocallyRupert`: three perpendicular edges of any lengths. The third case is needed for `l = 1`. -/
 theorem closeRows_all (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p closeRows) := by
@@ -381,7 +430,7 @@ theorem closeRows_all (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → 
   · norm_num [Fin.sum_univ_three] at h
   · fin_cases l
     · exact .inl (by norm_num [closeRows, Fin.sum_univ_three])
-    · exact .inr (.inr ⟨by norm_num, .inr (by norm_num [closeRows])⟩)
+    · exact .inr (.inr (by norm_num))
     · exact .inl (by norm_num [closeRows, Fin.sum_univ_three])
 
 end Statement
