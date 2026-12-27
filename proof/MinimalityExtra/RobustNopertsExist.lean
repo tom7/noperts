@@ -14,6 +14,7 @@ public import MinimalityExtra.RobustMargin
 public import MinimalityExtra.Revolution
 public import Mathlib.Analysis.Analytic.Uniqueness
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
+import Mathlib.Analysis.CStarAlgebra.Matrix
 
 /-!
 # Robust Noperts exist

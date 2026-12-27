@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.ClosingMoves
 public import MinimalityExtra.SingularStretch
+import Mathlib.Analysis.Calculus.Deriv.Slope
 
 /-!
 # Moves of the vertices that close the free motions of a nopert

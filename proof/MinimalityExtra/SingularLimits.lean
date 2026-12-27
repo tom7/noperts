@@ -5,6 +5,7 @@ public import MinimalityExtra.RobustCriterion
 public import MinimalityExtra.SingularCurve
 public import MinimalityExtra.VertexSplitting
 public import MinimalityExtra.PassageSymmetry
+public import Mathlib.Analysis.Matrix.Normed
 
 /-! # Limits of passages (see `SingularFlexStatements.lean`) -/
 
