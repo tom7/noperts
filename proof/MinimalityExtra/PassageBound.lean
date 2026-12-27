@@ -46,7 +46,7 @@ theorem norm_cross_le (u v : ℝ³) : ‖cross u v‖ ≤ ‖u‖ * ‖v‖ := b
   rw [mul_pow, EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq, EuclideanSpace.norm_sq_eq]
   simp only [Fin.sum_univ_three, Real.norm_eq_abs, sq_abs, cross]
   simp
-  nlinarith [sq_nonneg (u 0 * v 0 + u 1 * v 1 + u 2 * v 2)]
+  linarith only [sq_nonneg (u 0 * v 0 + u 1 * v 1 + u 2 * v 2)]
 
 theorem det3_eq_left (u v w : ℝ³) : det3 u v w = -⟪u, cross w v⟫ := by
   simp [det3, cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
@@ -230,7 +230,7 @@ theorem isRupert_of_bounds {K E O : Fin 7 → ℝ³} {S : Matrix (Fin 3) (Fin 3)
     have h1 : ‖E c‖ ≤ 140001000 := by
       have := norm_add_le (E c - K c) (K c)
       rw [sub_add_cancel] at this
-      linarith [hE c, hK c]
+      linarith only [he, this, hE c, hK c]
     have h2 : ‖ev x (E c) - E c‖ ≤ 1 / 67108864 * 140001000 := by
       rw [norm_ev_sub]; exact mul_le_mul nx2 h1 (norm_nonneg _) (by norm_num)
     have h3 : ‖(2 : ℝ) • cross x (O c)‖ ≤ 2 * (1 / 8192 * 1000) := by
@@ -240,7 +240,7 @@ theorem isRupert_of_bounds {K E O : Fin 7 → ℝ³} {S : Matrix (Fin 3) (Fin 3)
     rw [e1, hz]
     refine (norm_sub_le _ _).trans ((add_le_add (norm_add_le _ _) h3).trans ?_)
     norm_num at h2 ⊢
-    linarith [hE c]
+    linarith only [h2, hE c]
   have hρ : ∀ c, ‖U c - velo K O W T c‖ ≤ z * ‖W‖ := fun c => by
     have e1 : U c - velo K O W T c = cross W (E c - K c) - (2 : ℝ) • (ev x (O c) - O c) := by
       simp only [U, velo, cross_sub_right, smul_sub]; abel
@@ -252,14 +252,14 @@ theorem isRupert_of_bounds {K E O : Fin 7 → ℝ³} {S : Matrix (Fin 3) (Fin 3)
       have h4 := mul_le_mul_of_nonneg_left h3 (norm_nonneg W)
       have h5 : 2 * ((‖W‖ / 4) ^ 2 * ‖O c‖) = ‖W‖ * (‖W‖ * ‖O c‖) / 8 := by ring
       rw [h5]
-      linarith [norm_nonneg W]
+      linarith only [h4, norm_nonneg W]
     rw [e1, hz]
     exact (norm_sub_le _ _).trans ((add_le_add h1 h2).trans (by linarith [norm_nonneg W]))
   have hU : ∀ c, ‖cross w (U c)‖ ≤ 2 * (s - 2 * z) * ‖w‖ := fun c => by
     have e1 : U c = velo K O W T c + (U c - velo K O W T c) := by abel
     rw [e1, cross_add_right]
     have h1 : z * ‖W‖ ≤ 1 := by
-      have := mul_le_mul (show z ≤ 1003 by linarith) hW (norm_nonneg _) (by norm_num)
+      have := mul_le_mul (show z ≤ 1003 by linarith only [he, hz]) hW (norm_nonneg _) (by norm_num)
       linarith
     have h2 := (norm_cross_le w (U c - velo K O W T c)).trans (mul_le_mul_of_nonneg_left ((hρ c).trans h1) hw.le)
     refine (norm_add_le _ _).trans ((add_le_add (hV c) h2).trans ?_)
@@ -272,7 +272,7 @@ theorem isRupert_of_bounds {K E O : Fin 7 → ℝ³} {S : Matrix (Fin 3) (Fin 3)
     have h1 := (norm_cross_le w (M c - K c)).trans (mul_le_mul_of_nonneg_left (hM c) hw.le)
     refine (norm_add_le _ _).trans ?_
     rw [norm_smul, Real.norm_eq_abs, hk]
-    linarith [hU c, mul_nonneg hz0 hw.le]
+    linarith only [h1, hU c, mul_nonneg hz0 hw.le]
   have nA := fun c => near c (-(1 / 2)) (by norm_num)
   have nB := fun c => near c (1 / 2) (by norm_num)
   have tri : ∀ c, ∃ a b d, InTri w (M a + (-(1 / 2) : ℝ) • U a) (M b + (-(1 / 2) : ℝ) • U b) (M d + (-(1 / 2) : ℝ) • U d)

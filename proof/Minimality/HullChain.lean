@@ -134,7 +134,7 @@ theorem exists_chainFrom (S : Finset (ℝ × ℝ)) (hinj : Set.InjOn Prod.fst (S
     have hle : (n.1 - c.1) * (q.2 - c.2) - (n.2 - c.2) * (q.1 - c.1) ≤ 0 := by
       rw [hn2]
       have := mul_le_mul_of_nonneg_left (show q.2 - c.2 ≤ σ' * (q.1 - c.1) by linarith) hdn.le
-      nlinarith
+      linarith only [this]
     exact lt_of_le_of_ne hle (hcol c hc n hnS q hq (Ne.symm hnc) (Ne.symm hqc) (Ne.symm hqn))
   -- a strict supporting line at `n`
   obtain ⟨σ'', hσ'', hright⟩ := exists_lt_slope (S.filter (fun q => n.1 < q.1))
@@ -147,7 +147,7 @@ theorem exists_chainFrom (S : Finset (ℝ × ℝ)) (hinj : Set.InjOn Prod.fst (S
       have := side0 q hq.1 hqc hqn
       rw [hn2] at this ⊢
       have hd : 0 < q.1 - n.1 := by linarith [hq.2]
-      nlinarith)
+      nlinarith only [hcn, this])
   have hσn : ∀ q ∈ S, q ≠ n → q.2 < n.2 + σ'' * (q.1 - n.1) := by
     intro q hq hqn
     rcases lt_or_gt_of_ne (fun h => hqn (hinj hq hnS h)) with hlt | hgt

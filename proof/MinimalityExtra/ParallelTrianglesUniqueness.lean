@@ -33,7 +33,7 @@ theorem isRupert_of_chordTest (hdet : det3 a b c ≠ 0) (hab : ⟪a, b⟫ = -t) 
     (hT : ChordTest h₀ h₁ h₂ m t (‖a‖ ^ 2 + t) (‖b‖ ^ 2 + t) (‖c‖ ^ 2 + t)) : IsRupert (solid a b c h₀ h₁ h₂ m) := by
   obtain ⟨U, d, L, hU, hd, hL, hL1, hL2⟩ := hT
   refine isRupert_of_long_chord (U := U) (d := d) (L := L) hdet hab hbc hac H.hm H.l2 H.u0 h.le (by rw [hU]; ring) (by rw [hd]; ring) (fun h0 => ?_) ?_ hL1 hL2
-  · have := H.r012.o' (by linarith)
+  · have := H.r012.o' (by linarith only [hd, h0])
     linarith
   · linear_combination hL
 

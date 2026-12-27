@@ -92,7 +92,7 @@ theorem view_ne_zero (h : Dual p f g) {P Q G : ℝ} (hne : 0 < P ^ 2 + Q ^ 2 + G
   intro h0
   have := congrArg (fun v => ⟪m, v⟫) h0
   simp only [inner_add_right, inner_smul_right, h1, h2, h3, inner_zero_right] at this
-  nlinarith
+  linarith only [hne, this]
 
 theorem outline_of (h : Dual p f g) {P Q G : ℝ} (hne : 0 < P ^ 2 + Q ^ 2 + G ^ 2) {k : ℕ} (c : Fin (k + 1) → Fin 7) (α β γ : Fin (k + 1) → ℝ)
     (h0 : ∀ i, P * α i + Q * β i + G * γ i = 0)
@@ -302,8 +302,8 @@ theorem outline_ring (h : Dual p f g) (H : Shape s r R b d) (e0 : 0 < ε) (e1 : 
   have w18 := mul_pos R0 e0
   refine outline_of h (by positivity) _ ![θ * (1 + s) + ε, 1 - θ * s, 0, -(1 + θ * s), -(θ * (1 - s) + ε)] ![θ, -(θ * (1 - r)), -θ, -(θ * (1 - R)), θ]
     ![-1, 1 - r, 1, 1 - R, -1] ?_ ?_ ?_
-  · intro i; fin_cases i <;> simp <;> linarith
-  · intro i; fin_cases i <;> simp [val] <;> linarith
+  · intro i; fin_cases i <;> simp <;> linarith only [t2, g1, g2]
+  · intro i; fin_cases i <;> simp [val] <;> linarith only [t2]
   · intro i j; fin_cases i <;> fin_cases j <;> simp [val] <;> linarith
 
 theorem edge_eq : X p f g s r R b d 5 - X p f g s r R b d 1 = (0 : ℝ) • p + (2 - d * b) • f + (d - 0) • g := by

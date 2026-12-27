@@ -46,7 +46,7 @@ theorem tilt_side_ik (h1 : α + β < 1) (h2 : d j * (1 - α - β) < 1) : Side x 
   · exact absurd rfl n2
   · exact lt_of H.ci.D0 mp (by linarith)
   · exact lt_of H.cj.D0 mq (by linarith)
-  · exact lt_of H.ck.D0 mr (by linarith)
+  · exact lt_of H.ck.D0 mr (by linarith only [s3])
 
 /-- The side `0i`, if no cap is beyond it. -/
 theorem tilt_side_0i (b0 : 0 < β) (Yj : d j * β < b j k) (Yk : d k < b k j * β) : Side x (view x i j k α β) 0 i := by
@@ -58,9 +58,9 @@ theorem tilt_side_0i (b0 : 0 < β) (Yj : d j * β < b j k) (Yk : d k < b k j * �
   · exact absurd rfl n2
   · rw [mj]; linarith
   · rw [mk]; norm_num
-  · exact lt_of H.ci.D0 mp (by linarith)
+  · exact lt_of H.ci.D0 mp (by linarith only [t2, t3])
   · exact lt_of H.cj.D0 mq (by linarith)
-  · exact lt_of H.ck.D0 mr (by linarith)
+  · exact lt_of H.ck.D0 mr (by linarith only [Yk])
 
 /-- The side `kp`. The corner `j` is inside of it if `0 < α + d i * (1 - α - β)`. -/
 theorem tilt_side_kp (h1 : α + β < 1) (h2 : d j * (1 - α - β) < 1) (h3 : 0 < α + d i * (1 - α - β)) (Xi : b i j * α < d i) (Xj : d j * α < b j i)
@@ -71,7 +71,7 @@ theorem tilt_side_kp (h1 : α + β < 1) (h2 : d j * (1 - α - β) < 1) (h3 : 0 <
   -- the value at `i` is `1 - δ`
   set δ := (1 + b i j * (1 - α - β)) / (d i - b i j * α) with hδ
   have e : (d i - b i j * α) * δ = 1 + b i j * (1 - α - β) := by have := A.ne'; rw [hδ]; field_simp
-  have δ0 : 0 < δ := div_pos (by linarith [mul_pos H.ci.b0 (sub_pos.2 h1)]) A
+  have δ0 : 0 < δ := div_pos (by linarith only [s1, DD]) A
   obtain ⟨m, m0, mi, mk, mj, mp, mq, mr⟩ := H.form α β (1 - δ) 1
   have t2 := mul_pos (sub_pos.2 Xj) δ0
   have t3 := mul_pos Xk δ0
@@ -79,14 +79,14 @@ theorem tilt_side_kp (h1 : α + β < 1) (h2 : d j * (1 - α - β) < 1) (h3 : 0 <
   · exact mul_left_cancel₀ H.ci.D0.ne' (by rw [mp, DD]; linear_combination e)
   all_goals intro n1 n2
   · simp
-  · rw [mi]; linarith
+  · rw [mi]; linarith only [δ0]
   · rw [mj]
     have g : (d i - b i j * α) * (1 - α - β + α * δ) = α + d i * (1 - α - β) := by linear_combination α * e
-    linarith [pos_of_mul_pos_right (g ▸ h3) A.le]
+    linarith only [pos_of_mul_pos_right (g ▸ h3) A.le]
   · exact absurd rfl n1
   · exact absurd rfl n2
-  · exact lt_of H.cj.D0 mq (by linarith)
-  · exact lt_of H.ck.D0 mr (by linarith)
+  · exact lt_of H.cj.D0 mq (by linarith only [s2, t2])
+  · exact lt_of H.ck.D0 mr (by linarith only [s3, t3])
 
 /-- The side `p0`. -/
 theorem tilt_side_p0 (B : 0 < b i j * β + b i k) (Xi : b i j * α < d i) (Xj : d j * α < b j i) (Yj : d j * β < b j k) (J : 0 < α * b i k + β * d i)
@@ -99,12 +99,12 @@ theorem tilt_side_p0 (B : 0 < b i j * β + b i k) (Xi : b i j * α < d i) (Xj : 
     exact (mul_eq_zero.1 this).resolve_left H.ci.D0.ne'
   all_goals intro n1 n2
   · exact absurd rfl n2
-  · rw [mi]; linarith
-  · rw [mj]; linarith
-  · rw [mk]; linarith
+  · rw [mi]; linarith only [B]
+  · rw [mj]; linarith only [J]
+  · rw [mk]; linarith only [Xi]
   · exact absurd rfl n1
-  · exact lt_of H.cj.D0 mq (by linarith)
-  · exact lt_of H.ck.D0 mr (by linarith)
+  · exact lt_of H.cj.D0 mq (by linarith only [t3, t4])
+  · exact lt_of H.ck.D0 mr (by linarith only [hc])
 
 /-! ### One hill -/
 
@@ -139,7 +139,7 @@ theorem tilt_pent (h1 : α + β < 1) (h2 : d j * (1 - α - β) < 1) (h3 : 0 < α
   have B := add_pos (mul_pos H.ci.b0 b0) H.ci.b1
   have c0 := mul_pos H.ck.d0 (sub_pos.2 h1)
   have s1 := tilt_side_kp H.swap (α := β) (β := α) (by linarith) (by linarith) (by linarith) Yk Yj (by linarith)
-  have s2 := tilt_side_p0 H.swap (α := β) (β := α) (by linarith) Yk Yj Xj J' (by linarith)
+  have s2 := tilt_side_p0 H.swap (α := β) (β := α) (by linarith) Yk Yj Xj J' (by linarith only [hc])
   rw [view_symm] at s1 s2
   have hO : HasOutline x (view x i j k α β) ![i, k, p, 0, r] := by
     refine ⟨H.view_ne α β, fun l => ?_⟩
@@ -180,8 +180,8 @@ theorem k_low {D di bj bk hi hj hk hp E : ℝ} (hD : D = 1 - di + bj + bk) (D1 :
   have t1 := mul_nonneg d0.le (sub_nonneg.2 hn.1)
   have e2 : D * hp = (D - 1) * hk + di * (hk - hi) + bj * E := by rw [e, ej, hD]; ring
   rcases le_or_gt 0 hk with g | g
-  · linarith [mul_nonneg (sub_pos.2 D1).le g, mul_nonneg (by linarith : 0 ≤ D) (neg_nonneg.2 h)]
-  · linarith [mul_nonneg (by linarith : 0 ≤ D) (sub_nonneg.2 hn.2)]
+  · linarith [mul_nonneg (sub_pos.2 D1).le g, mul_nonneg (by linarith only [D1] : 0 ≤ D) (neg_nonneg.2 h)]
+  · linarith [mul_nonneg (by linarith only [D1] : 0 ≤ D) (sub_nonneg.2 hn.2)]
 
 /-- If the cap `r` is beyond the side `0i`, then `i` and the hub are not both peaks. -/
 theorem i_low {D dk bi bj hi hj hk hr E : ℝ} (hD : D = 1 - dk + bi + bj) (D1 : 1 < D) (b0 : 0 < bj) (T : bj ≤ dk) (E0 : 0 < E) (ej : hj = hk + E)
@@ -192,8 +192,8 @@ theorem i_low {D dk bi bj hi hj hk hr E : ℝ} (hD : D = 1 - dk + bi + bj) (D1 :
   have t1 := mul_nonneg (sub_nonneg.2 T) (sub_nonneg.2 hn.1.1)
   have e2 : D * hr = (D - 1) * hi + (dk - bj) * (hi - hk) + bj * E := by rw [e, ej, hD]; ring
   rcases le_or_gt 0 hi with g | g
-  · linarith [mul_nonneg (sub_pos.2 D1).le g, mul_nonneg (by linarith : 0 ≤ D) (neg_nonneg.2 hn.2)]
-  · linarith [mul_nonneg (by linarith : 0 ≤ D) (sub_nonneg.2 hn.1.2)]
+  · linarith [mul_nonneg (sub_pos.2 D1).le g, mul_nonneg (by linarith only [D1] : 0 ≤ D) (neg_nonneg.2 hn.2)]
+  · linarith only [t0, t1, e2, g, mul_nonneg (by linarith only [D1] : 0 ≤ D) (sub_nonneg.2 hn.1.2)]
 
 /-! ### Tilted views -/
 
@@ -250,7 +250,8 @@ theorem tilt_false (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN 
   have quad : (∀ᶠ ε in 𝓝[>] (0 : ℝ), d k < b k j * (1 - ε * (1 + a))) → False := fun Y => by
     obtain ⟨ε, ⟨e0, g1, g2, g3, g4, g5, g6, g7, -, g9⟩, y, k1, k2⟩ := (G.and (Y.and (hk.and hp))).exists
     have s : 1 - ε * a - (1 - ε * (1 + a)) = ε := by ring
-    exact hN (tilt_quad H (by linarith) (by rw [s]; linarith) (by rw [s]; linarith [mul_pos e0 (by linarith : 0 < a + d i)]) g2 (by linarith) (by linarith) g5
+    exact hN (tilt_quad H (by linarith) (by rw [s]; linarith)
+      (by rw [s]; linarith only [mul_pos e0 (by linarith only [a1] : 0 < a + d i)]) g2 (by linarith) (by linarith) g5
       (by linarith) g7 (by linarith) y k1 k2)
   have pent : b k j ≤ d k → (∀ᶠ ε in 𝓝[>] (0 : ℝ), b k j * (1 - ε * (1 + a)) < d k) → False := fun T Y => by
     have hi : ∀ᶠ ε in 𝓝[>] (0 : ℝ), (⟪x i - x 0, view x i j k (ε * a) (1 - ε * (1 + a))⟫ < ⟪x k - x 0, view x i j k (ε * a) (1 - ε * (1 + a))⟫ ∨
@@ -262,7 +263,8 @@ theorem tilt_false (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN 
       · exact (ev0 (f := fun ε => ⟪x r - x 0, view x i j k (ε * a) (1 - ε * (1 + a))⟫) (by fun_prop) (by simpa only [v0] using h)).mono fun _ => Or.inr
     obtain ⟨ε, ⟨e0, g1, g2, g3, g4, g5, g6, g7, g8, g9⟩, y, k1, k2, k3⟩ := (G.and (Y.and (hk.and (hi.and hp)))).exists
     have s : 1 - ε * a - (1 - ε * (1 + a)) = ε := by ring
-    exact hN (tilt_pent H (by linarith) (by rw [s]; linarith) (by rw [s]; linarith [mul_pos e0 (by linarith : 0 < a + d i)]) g2 (by linarith) (by linarith) g5
+    exact hN (tilt_pent H (by linarith) (by rw [s]; linarith)
+      (by rw [s]; linarith [mul_pos e0 (by linarith only [a1] : 0 < a + d i)]) g2 (by linarith) (by linarith) g5
       (by linarith) g7 (by linarith) y g8 k1 k2 k3)
   rcases lt_trichotomy (d k) (b k j) with h | h | h
   · exact quad ((ev0 (f := fun ε => b k j * (1 - ε * (1 + a)) - d k) (by fun_prop) (by simpa using h)).mono fun _ h => sub_pos.1 h)
@@ -302,7 +304,7 @@ theorem cap_angle (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN :
   have ne : ∀ᶠ η in 𝓝[>] (0 : ℝ), 1 + (-d i + η) ≠ 0 := by
     rcases le_or_gt (d i) 1 with g | g
     · exact pos.mono fun η h => (by linarith : 0 < 1 + (-d i + η)).ne'
-    · exact (ev0 (f := fun η => -(1 + (-d i + η))) (by fun_prop) (by linarith)).mono fun _ h => (neg_pos.1 h).ne
+    · exact (ev0 (f := fun η => -(1 + (-d i + η))) (by fun_prop) (by linarith only [g])).mono fun _ h => (neg_pos.1 h).ne
   obtain ⟨η, η0, η1, η2⟩ := (pos.and (ne.and (ev0 (f := fun η => -((1 + (-d i + η)) * ⟪x p - x 0, x k - x 0⟫ - (-d i + η) * ⟪x p - x 0, x i - x 0⟫)) (by fun_prop) f0))).exists
   refine tilt_false H hx hN (a := -d i + η) (Or.inl hT) (by linarith) η1 (pos.mono fun ε e0 => ?_)
   rw [inner_view', e]

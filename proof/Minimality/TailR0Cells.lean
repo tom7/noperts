@@ -5,7 +5,8 @@ Released under Apache 2.0 license.
 module
 
 public import Minimality.RimCellClosed
-public import Minimality.TailLam2Split
+public import Minimality.TailK2Closed
+public import MathlibSubset
 public import Minimality.TailClassALits
 public import Minimality.TailK1cTies
 

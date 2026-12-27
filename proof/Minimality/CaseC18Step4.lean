@@ -67,7 +67,7 @@ private theorem pairTorque_rot_eq {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ S
     rw [hdepth, hw, inner_sub_left, inner_add_left, real_inner_smul_left]
     have : ⟪x c - x a, u⟫ = ⟪x c, u⟫ - ⟪x a, u⟫ := inner_sub_left _ _ _
     rw [← htd] at this
-    rw [show ⟪x c, u⟫ - (⟪x a, u⟫ + t * ⟪d, u⟫) = 0 by linarith]; simp
+    rw [show ⟪x c, u⟫ - (⟪x a, u⟫ + t * ⟪d, u⟫) = 0 by linarith only [this]]; simp
   rw [← inner_toEuclideanLin_SO3 hR]
   have := inner_proj_xy_of_horizontal hw2 (R.toEuclideanLin d)
   exact this
@@ -116,7 +116,7 @@ private theorem pairInterior_of_depthSepAt {R : Matrix (Fin 3) (Fin 3) ℝ} (hR 
     have : cross2 (proj_xy (R.toEuclideanLin (x (a + 1))) - proj_xy (R.toEuclideanLin (x a)))
         (proj_xy (R.toEuclideanLin (x j)) - proj_xy (R.toEuclideanLin (x c))) < 0 := by
       by_contra hh; push Not at hh
-      nlinarith [mul_nonneg hr.le hh]
+      linarith only [hneg, e, mul_nonneg hr.le hh]
     rw [proj_rot_sub, proj_rot_sub] at this
     linarith
   exact ⟨key _ hc1, key _ hc2⟩

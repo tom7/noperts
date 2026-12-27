@@ -251,7 +251,7 @@ theorem hasInwardMotion_type27 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       simp
     have hσ3 : α3 + β3 + γ3 = 1 := by
       have : (α3 + β3 + γ3 - 1) * fB (x 0) = 0 := by linear_combination cB3
-      have := (mul_eq_zero.mp this).resolve_right nb0; linarith
+      have := (mul_eq_zero.mp this).resolve_right nb0; linarith only [this]
     have hα3 : 0 < α3 := by
       have : fJ (x 3) = α3 * fJ (x 2) := by linear_combination cJ3 - fJ (x 0) * hσ3
       nlinarith only [this, j3, j2]
@@ -294,7 +294,7 @@ theorem hasInwardMotion_type27 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
           field_simp; linear_combination fD (x 6) * cG3 + fG (x 5) * cD3
         rw [k]
         have := mul_lt_mul_of_pos_left hqlt hα3
-        linarith
+        linarith only [hσ3, this]
     -- `fG x2 / fG x5 = 1`: the view `P` along the edge `25` has `x4` on its far side and
     -- `x1` strictly inside; Lemma T′ over the edge
     have hq2 : fG (x 2) = fG (x 5) := by rw [div_eq_one_iff_eq ng5] at hqeq; exact hqeq
@@ -321,7 +321,7 @@ theorem hasInwardMotion_type27 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
     have h45 : α4 + β4 = 0 := by
       have : (α4 + β4) * fG (x 5) = 0 := by linear_combination -cG4 - α4 * hq2
       exact (mul_eq_zero.mp this).resolve_right ng5
-    refine ⟨fun y hy hy1 hy2 hne => ?_, by rw [e1, e2, P4]; linarith⟩
+    refine ⟨fun y hy hy1 hy2 hne => ?_, by rw [e1, e2, P4]; linarith only [h45]⟩
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hy
     rw [memQ] at hy1 hy2
     have hi : i = 1 := by

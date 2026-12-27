@@ -20,7 +20,7 @@ open Finset Matrix Minimality Minimality.TailK1Facts Minimality.H21 Minimality.R
   Minimality.TailWire Minimality.T24.TailCerts Minimality.TailFlipFacet Minimality.TailRowsC
   Minimality.MidAssembly Minimality.TailK2Wire
   Minimality.SeamRoute2 Minimality.MidG0SeamS Minimality.EdgeTieBridge Minimality.EdgeViewLink
-  Minimality.SeamGeView32 Minimality.EdgeTieBridge.SeamInst Minimality.RowC01234N
+  Minimality.EdgeTieBridge.SeamInst Minimality.RowC01234N
   Minimality.TailK1cClose Minimality.SeamT1Pos
 
 /-! ### Part 1: generic first-order transfer at `u = x3 - x6`, `d = x1 - x6` -/

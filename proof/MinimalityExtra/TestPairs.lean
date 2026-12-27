@@ -57,12 +57,12 @@ theorem invisibilitySignPair : InvisibilitySignPair := by
   rw [this] at s1
   apply hsign
   rcases lt_trichotomy ((G *ᵥ u₂) ⬝ᵥ u₁) 0 with hc | hc | hc
-  · have a1 : φ₁ ⬝ᵥ u₂ < 0 := by nlinarith
-    have a2 : φ₂ ⬝ᵥ u₁ < 0 := by nlinarith
+  · have a1 : φ₁ ⬝ᵥ u₂ < 0 := by nlinarith only [s1, hc]
+    have a2 : φ₂ ⬝ᵥ u₁ < 0 := by nlinarith only [s1, s2, a1]
     rw [sign_neg a1, sign_neg a2]
   · rw [hc] at s1; simp at s1
-  · have a1 : 0 < φ₁ ⬝ᵥ u₂ := by nlinarith
-    have a2 : 0 < φ₂ ⬝ᵥ u₁ := by nlinarith
+  · have a1 : 0 < φ₁ ⬝ᵥ u₂ := by nlinarith only [s1, hc]
+    have a2 : 0 < φ₂ ⬝ᵥ u₁ := by nlinarith only [s1, s2, a1]
     rw [sign_pos a1, sign_pos a2]
 
 theorem invisibilityEdge : InvisibilityEdge := by
@@ -75,7 +75,7 @@ lemma convpos {t A B : ℝ} (ht0 : 0 ≤ t) (ht1 : t ≤ 1) (hA : 0 < A) (hB : 0
     0 < (1 - t) * A + t * B := by
   rcases ht0.eq_or_lt with h | h
   · subst h; simpa using hA
-  · nlinarith [mul_pos h hB, mul_nonneg (sub_nonneg.2 ht1) hA.le]
+  · linarith only [mul_pos h hB, mul_nonneg (sub_nonneg.2 ht1) hA.le]
 
 theorem invisibilityFlat : InvisibilityFlat := by
   intro W u v x y z t κ ht0 ht1 hx

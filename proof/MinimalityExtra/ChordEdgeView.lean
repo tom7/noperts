@@ -40,7 +40,7 @@ theorem orient_of_line {x0 x1 x2 : ℝ} {p0 p1 p2 : ℝ × ℝ} (h : Minimality.
   have k2 := k (pt 0 (1, 0))
   rw [det3_pt] at k0 k1 k2
   simp only [det2, Prod.fst_sub, Prod.snd_sub] at k0 k1 k2
-  refine ⟨by linarith, by linarith, by linarith⟩
+  refine ⟨by linarith only [k0], by linarith, by linarith⟩
 
 /-- The corners of the pentagon, in this order. -/
 def crn (T B R A S : ℝ × ℝ) : Fin 5 → ℝ × ℝ := ![T, B, R, A, S]
@@ -269,9 +269,9 @@ theorem angles_of_edgeView (h : Section L a b B A R) (HB : a * B.1 < b * A.1) (h
       · linarith
       · rw [← e1, ← e2] at q2; linarith
       · linarith
-      · nlinarith
+      · linarith only [yB, q4, e1]
       · linarith
-      · nlinarith
+      · nlinarith only [hab, yB, q4, p1, e1]
     · intro j j4 jm e
       have e1 := congrArg Prod.fst e
       have e2 := congrArg Prod.snd e
@@ -296,7 +296,7 @@ theorem angles_of_edgeView (h : Section L a b B A R) (HB : a * B.1 < b * A.1) (h
     exfalso
     have k1 := mul_pos (by linarith : 0 < L * g.2 - dot A g) q2
     have k2 := mul_pos (by linarith : 0 < dot R g - dot A g) q3
-    have k3 := mul_pos (by nlinarith [mul_pos p1 p1, mul_self_nonneg g.2] : 0 < g.1 ^ 2 + g.2 ^ 2) h234
+    have k3 := mul_pos (by linarith only [mul_pos p1 p1, mul_self_nonneg g.2] : 0 < g.1 ^ 2 + g.2 ^ 2) h234
     have id : (g.1 ^ 2 + g.2 ^ 2) * ((B.1 + (a - b) * g.1 - R.1) * (L - R.2) - (B.2 + (a - b) * g.2 - R.2) * (0 - R.1)) =
         -((L * g.2 - dot A g) * ((R.1 - B.1) * g.2 - (R.2 - B.2) * g.1) + (dot R g - dot A g) * (g.1 * (L - B.2) + g.2 * B.1)) := by
       simp only [dot, g1, g2]; ring

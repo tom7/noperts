@@ -53,7 +53,7 @@ theorem exists_small_pos {f0 f1 : ℝ} (h : 0 < f0) : ∃ ε : ℝ, 0 < ε ∧ 0
     have h0 : 0 ≤ f0 / (|f1| + 1) := by positivity
     nlinarith
   have h2 : f0 / (|f1| + 1) * |f1| < f0 := by
-    rw [div_mul_eq_mul_div, div_lt_iff₀ hd]; nlinarith [abs_nonneg f1]
+    rw [div_mul_eq_mul_div, div_lt_iff₀ hd]; linarith only [h]
   linarith
 
 set_option maxHeartbeats 4000000 in
@@ -109,7 +109,7 @@ theorem hasInwardMotion_triShadow_lex (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2)
     intro i j h
     have := eventually_pos_affine (A := s * Z j - s * Z i) (B := s * W j - s * W i) (by
       rcases h with h | ⟨h1, h2⟩
-      · left; linarith
+      · left; linarith only [h]
       · right; exact ⟨by rw [h1]; ring, by linarith⟩)
     filter_upwards [this] with δ hδ
     have e : s * (Z j + δ * W j) - s * (Z i + δ * W i) =
@@ -273,12 +273,12 @@ theorem normSq_pos_of_cross2 {r1 r2 : ℝ²} (h : 0 < cross2 r1 r2) :
     0 < r1 0 * r1 0 + r1 1 * r1 1 ∧ 0 < r2 0 * r2 0 + r2 1 * r2 1 := by
   constructor
   · by_contra hc; push Not at hc
-    have a0 : r1 0 = 0 := by nlinarith [mul_self_nonneg (r1 0), mul_self_nonneg (r1 1)]
-    have a1 : r1 1 = 0 := by nlinarith [mul_self_nonneg (r1 0), mul_self_nonneg (r1 1)]
+    have a0 : r1 0 = 0 := by nlinarith only [hc, mul_self_nonneg (r1 1)]
+    have a1 : r1 1 = 0 := by nlinarith only [hc, mul_self_nonneg (r1 0)]
     simp [cross2, a0, a1] at h
   · by_contra hc; push Not at hc
-    have a0 : r2 0 = 0 := by nlinarith [mul_self_nonneg (r2 0), mul_self_nonneg (r2 1)]
-    have a1 : r2 1 = 0 := by nlinarith [mul_self_nonneg (r2 0), mul_self_nonneg (r2 1)]
+    have a0 : r2 0 = 0 := by nlinarith only [hc, mul_self_nonneg (r2 1)]
+    have a1 : r2 1 = 0 := by nlinarith only [hc, mul_self_nonneg (r2 0)]
     simp [cross2, a0, a1] at h
 
 set_option maxHeartbeats 4000000 in
@@ -366,7 +366,7 @@ theorem hasInwardMotion_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 
       · intro ha; subst ha; rw [hap1 z hq]; exact side2 0 z0 q20
     · refine ⟨0, b, z, rfl, le_rfl, hpos2 b z hq, ?_, ?_, fun _ => side2 b z hq⟩
       · rcases far2 b z hq with h | ⟨e1, e2⟩
-        · left; exact far_tiltOK (by linarith)
+        · left; exact far_tiltOK (by linarith only [h])
         · right; right; rw [e1, e2]
       · intro hb; subst hb; rw [hap2 z hq]; exact side1 0 z0 q10
     · refine ⟨a, b, z, rfl, ha.le, hb.le, Or.inl (far_tiltOK ?_), fun h => absurd h hb.ne',
@@ -400,8 +400,8 @@ theorem hasInwardMotion_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 
         (Or.inr (Or.inl ⟨hm1, rfl, Or.inr (Or.inr ⟨by rw [e1.2, e2.2, hzA, hzB], ?_⟩)⟩)) e1.1 e2.1
       rw [e1.1, e2.1]
       rcases hσ with rfl | rfl
-      · nlinarith
-      · nlinarith
+      · linarith only [hpos]
+      · linarith only [hpos]
     · -- `C2` the other dip (`t = σ`), `A` above the apex
       push Not at hcase
       have hAg : 0 < ca0 m0 * (r1 0 * r2 0 + r1 1 * r2 1) := lt_of_lt_of_le (mul_pos hB0 hN2) hcase
@@ -414,8 +414,8 @@ theorem hasInwardMotion_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 
         (Or.inr (Or.inr ⟨hm1, rfl, Or.inl (Or.inr ⟨by rw [C1.start.2, e1.2, hzA], ?_⟩)⟩)) e1.1 e2.1
       rw [e1.1]
       rcases hσ with rfl | rfl
-      · nlinarith
-      · nlinarith
+      · linarith only [hpos]
+      · linarith only [hpos]
   · -- face 2 one-sided: hide it (`t = -σ`, `C2` a single edge)
     obtain ⟨n, cb, dz, C2⟩ := ch2 σ hσ
     have e2 := C2.far_eq U2
@@ -434,8 +434,8 @@ theorem hasInwardMotion_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 
         (Or.inl ⟨Or.inr hn1, Or.inl (Or.inr ⟨by rw [e1.2, e2.2, hzA, hzB], ?_⟩)⟩) e1.1 e2.1
       rw [e1.1, e2.1]
       rcases hσ with rfl | rfl
-      · nlinarith
-      · nlinarith
+      · linarith only [hpos]
+      · linarith only [hpos]
     · -- `s = -σ`: `B` below the apex
       push Not at hcase
       have hBg : 0 < cb0 n0 * (r1 0 * r2 0 + r1 1 * r2 1) := lt_of_lt_of_le (mul_pos hA0 hN1) hcase
@@ -448,8 +448,8 @@ theorem hasInwardMotion_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 
         (Or.inl ⟨Or.inl rfl, Or.inr ⟨hn1, Or.inr ⟨by rw [C1.start.2, e2.2, hzB], ?_⟩⟩⟩) e1.1 e2.1
       rw [e2.1]
       rcases hσ with rfl | rfl
-      · nlinarith
-      · nlinarith
+      · linarith only [hpos]
+      · linarith only [hpos]
   · -- obtuse at `a`: the mixed sector near the end ray `-r1`
     obtain ⟨β, hβ, hpos⟩ := exists_small_pos
       (f1 := ca0 m0 * (r1 0 * r2 0 + r1 1 * r2 1) - cb0 n0 * (r2 0 * r2 0 + r2 1 * r2 1)) hobA
@@ -458,7 +458,7 @@ theorem hasInwardMotion_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 
     refine core 1 (Or.inl rfl) 1 (Or.inl rfl) one_pos hβ _ _ rfl rfl U1 C2
       (Or.inl ⟨Or.inl rfl, Or.inl (Or.inr ⟨by rw [e2.2, hzA, hzB], ?_⟩)⟩) rfl e2.1
     rw [e2.1]
-    nlinarith
+    linarith only [hpos]
   · -- obtuse at `b`: the mixed sector near the end ray `r2`
     obtain ⟨α, hα, hpos⟩ := exists_small_pos
       (f1 := cb0 n0 * (r1 0 * r2 0 + r1 1 * r2 1) - ca0 m0 * (r1 0 * r1 0 + r1 1 * r1 1)) hobB
@@ -467,7 +467,7 @@ theorem hasInwardMotion_vertex_frame_triple (O r1 r2 : ℝ²) (hρ : 0 < cross2 
     refine core 1 (Or.inl rfl) 1 (Or.inl rfl) hα one_pos _ _ rfl rfl U1 C2
       (Or.inl ⟨Or.inl rfl, Or.inl (Or.inr ⟨by rw [e2.2, hzA, hzB], ?_⟩)⟩) rfl e2.1
     rw [e2.1]
-    nlinarith
+    linarith only [hpos]
 
 /-- **Lemma T at a vertex from chains, the triple tie allowed.** As
 `hasInwardMotion_vertex_frame_tieR`, with a fourth way out at the far ends: the settled
@@ -948,7 +948,7 @@ private theorem hasInwardMotion_facets_vertex_vertical_tieW {Rb : Prop} (V Q1 Q2
   have hy : ∀ p : ℝ³, p = oblPt O r1 r2 (a p) (b p) (p 2) := by
     intro p; obtain ⟨c0, c1⟩ := hxy p
     ext j; fin_cases j
-    · simp only [oblPt, hO]; simp; linarith
+    · simp only [oblPt, hO]; simp; linarith only [c0]
     · simp only [oblPt, hO]; simp; linarith
     · simp [oblPt]
   have r10 : r1 0 = p1 0 - v 0 := by simp [hr1]
@@ -968,15 +968,15 @@ private theorem hasInwardMotion_facets_vertex_vertical_tieW {Rb : Prop} (V Q1 Q2
     have := G2 p; rw [z2 p hp] at this
     exact (mul_eq_zero.mp this.symm).resolve_right m21.ne
   have hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p := fun p hp hq => by
-    have := n1 p hp hq; rw [G1] at this; nlinarith
+    have := n1 p hp hq; rw [G1] at this; nlinarith only [m12, this]
   have ha2' : ∀ p ∈ V, p ∉ Q2 → 0 < a p := fun p hp hq => by
-    have := n2 p hp hq; rw [G2] at this; nlinarith
+    have := n2 p hp hq; rw [G2] at this; nlinarith only [m21, this]
   have hmid : ∀ p ∈ V, ∀ q ∈ V, p ≠ q → a p = a q → b p = b q →
       MidPair Q1 Q2 (fun p => ∀ p' ∈ Q1, a p' ≤ a p) (fun q => ∀ q' ∈ Q2, b q' ≤ b q) p q := by
     intro p hp q hq hpq ea eb
     obtain ⟨c0, c1⟩ := hxy p; obtain ⟨d0, d1⟩ := hxy q
     rw [ea, eb] at c0 c1
-    refine (hpar p hp q hq hpq (by linarith) (by linarith)).mono (fun x _ hx p' hp' => ?_)
+    refine (hpar p hp q hq hpq (by linarith only [c0, d0]) (by linarith only [c1, d1])).mono (fun x _ hx p' hp' => ?_)
       (fun x _ hx q' hq' => ?_)
     · rw [G2 x, G2 p']; exact mul_le_mul_of_nonpos_right (hx p' hp') m21.le
     · rw [G1 x, G1 q']; exact mul_le_mul_of_nonpos_right (hx q' hq') m12.le
@@ -1042,7 +1042,7 @@ private theorem hasInwardMotion_facets_vertex_tieW {Rb : Prop} (V Q1 Q2 : Finset
   have hgz : ∀ p, g p 2 = ⟪p, e⟫ / r := fun p => by
     have := inner_toEuclideanLin_SO3 hR p e
     rw [hRe, real_inner_smul_right, inner_ez] at this
-    field_simp; linarith
+    field_simp; linarith only [this]
   have hIe : I.symm ez = r⁻¹ • e := by
     apply I.injective
     rw [LinearIsometryEquiv.apply_symm_apply, map_smul, ← hgI, hRe, smul_smul,
@@ -1166,7 +1166,7 @@ private theorem hasInwardMotion_of_facets_vertex_tieW {Rb : Prop} (V : Finset �
         ((p1 1 - v 1) * (p2 0 - v 0) - (p1 0 - v 0) * (p2 1 - v 1)) * c2 +
         ((p1 2 - v 2) * (p2 1 - v 1) - (p1 1 - v 1) * (p2 2 - v 2)) * c0 +
         ((p1 0 - v 0) * (p2 2 - v 2) - (p1 2 - v 2) * (p2 0 - v 0)) * c1
-    nlinarith
+    nlinarith only [hn1, hn2, key]
   obtain ⟨hpar, hfarZ⟩ := hT f1 f2 z1 n1 z2 n2 e hne e1 e2
   obtain ⟨xa, hxa, xb, hxb, hxav, hxbv, hin'⟩ := hin
   refine hasInwardMotion_facets_vertex_tieW V Q1 Q2 v h1V h2V hint f1 f2 z1 n1 z2 n2 e hne e1 e2

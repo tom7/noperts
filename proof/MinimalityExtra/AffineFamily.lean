@@ -105,7 +105,7 @@ theorem chords_aux (hD : 0 < Minimality.det3 a b c) {h₀ h₁ h₂ m : ℝ} (hm
   · intro i; fin_cases i <;> simp [r]
   · intro i j hj hj'
     fin_cases i <;> fin_cases j <;> (try exact absurd rfl hj) <;> (try exact absurd rfl hj') <;>
-    exact L0 ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, hm, hm2, hs])).trans_eq (det_view a b c _ _ _ _ _ _ _ _ _).symm)
+    exact L0 ((mul_pos hD (by linarith only [hm2, hm, q1, q2, q4, hs])).trans_eq (det_view a b c _ _ _ _ _ _ _ _ _).symm)
   · intro y hy hne i
     simp only [Finset.mem_insert, Finset.mem_singleton] at hy
     rcases hy with h | h | h | h | h | h | h
@@ -113,16 +113,16 @@ theorem chords_aux (hD : 0 < Minimality.det3 a b c) {h₀ h₁ h₂ m : ℝ} (hm
     · exact absurd h (hne 1)
     · rw [h]
       fin_cases i <;> first
-      | exact L0 ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, hm, hm2, hs])).trans_eq (det_view a b c _ _ _ _ _ _ _ _ _).symm)
+      | exact L0 ((mul_pos hD (by linarith only [q1, q2, q4, hm, hm2, hs])).trans_eq (det_view a b c _ _ _ _ _ _ _ _ _).symm)
       | exact L1 ((det_view a b c _ _ _ _ _ _ _ _ _).trans (by ring))
-          ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, hm, hm2, hs])).trans_eq (det_tilt a b c _ _ _ _ _ _ _ _ _).symm)
+          ((mul_pos hD (by linarith only [hm, hs])).trans_eq (det_tilt a b c _ _ _ _ _ _ _ _ _).symm)
     · exact absurd h (hne 4)
     · exact absurd h (hne 3)
     · rw [h]
       fin_cases i <;> first
-      | exact L0 ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, hm, hm2, hs])).trans_eq (det_view a b c _ _ _ _ _ _ _ _ _).symm)
+      | exact L0 ((mul_pos hD (by linarith only [hm, hm2, q1, q2, q4, hs])).trans_eq (det_view a b c _ _ _ _ _ _ _ _ _).symm)
       | exact L1 ((det_view a b c _ _ _ _ _ _ _ _ _).trans (by ring))
-          ((mul_pos hD (by nlinarith only [q1, q2, q3, q4, hm, hm2, hs])).trans_eq (det_tilt a b c _ _ _ _ _ _ _ _ _).symm)
+          ((mul_pos hD (by linarith only [q4, hm, q2])).trans_eq (det_tilt a b c _ _ _ _ _ _ _ _ _).symm)
     · exact absurd h (hne 2)
   · have e1 := mul_pos hm hA
     have e2 := mul_pos hm (neg_pos.2 hC)
@@ -168,7 +168,7 @@ theorem under_quad (hdet : det3 a b c ≠ 0) (h0 : (0 : ℝ³) ∈ V) (ha : a �
   obtain ⟨X, hXd⟩ : ∃ X, X = β + r * u := ⟨_, rfl⟩
   rw [← hAd] at hA hAB e1 e2
   rw [← hXd] at hX e1 e2
-  have hS : 0 < A + B - 1 := by linarith
+  have hS : 0 < A + B - 1 := by linarith only [hAB]
   obtain ⟨t, t1, t2⟩ : ∃ t, max 0 ((X + Y - 1) / (A + B - 1)) < t ∧ t < min (X / A) (Y / B) := by
     refine exists_between (max_lt (lt_min (by positivity) (by positivity)) (lt_min ?_ ?_))
     · rw [div_lt_div_iff₀ hS hA]; linarith
@@ -181,7 +181,7 @@ theorem under_quad (hdet : det3 a b c ≠ 0) (h0 : (0 : ℝ³) ∈ V) (ha : a �
     exacts [subset_convexHull ℝ _ h0, subset_convexHull ℝ _ hb, subset_convexHull ℝ _ hc, subset_convexHull ℝ _ hD]
   · intro i; fin_cases i
     · change 0 < 1 - X - Y + t * (A + B - 1)
-      linarith [t1.2]
+      linarith only [t1.2]
     · change 0 < X - t * A
       linarith [t2.1]
     · change 0 < Y - t * B
@@ -203,11 +203,11 @@ theorem under_bottom (hdet : det3 a b c ≠ 0) (h0 : (0 : ℝ³) ∈ V) (ha : a 
   obtain ⟨A, hAd⟩ : ∃ A, A = β₀ + r₀ * u := ⟨_, rfl⟩
   have k1 : ∀ᶠ h in 𝓝[>] (0 : ℝ), B * X + (1 - A) * h < B := by
     have : Tendsto (fun h : ℝ => B * X + (1 - A) * h) (𝓝 0) (𝓝 (B * X + (1 - A) * 0)) := (by fun_prop : Continuous fun h : ℝ => B * X + (1 - A) * h).tendsto 0
-    exact (this.eventually_lt_const (by nlinarith)).filter_mono nhdsWithin_le_nhds
+    exact (this.eventually_lt_const (by nlinarith only [hB, hX1, hXd])).filter_mono nhdsWithin_le_nhds
   have k2 : ∀ᶠ h in 𝓝[>] (0 : ℝ), (1 - B) * X + A * h < A := by
     have : Tendsto (fun h : ℝ => (1 - B) * X + A * h) (𝓝 0) (𝓝 ((1 - B) * X + A * 0)) := (by fun_prop : Continuous fun h : ℝ => (1 - B) * X + A * h).tendsto 0
     refine (this.eventually_lt_const ?_).filter_mono nhdsWithin_le_nhds
-    rcases le_or_gt B 1 with h | h <;> nlinarith
+    rcases le_or_gt B 1 with h | h <;> nlinarith only [hA, hB, hAB, hX, hX1, hXd, hAd]
   obtain ⟨h, ⟨h1, h2⟩, hh : 0 < h⟩ := ((k1.and k2).and self_mem_nhdsWithin).exists
   have hM : Under V (a - u • b) ((0 : ℝ) • a + X • b + h • c) := by
     refine under_quad hdet h0 ha hb hc hD hA hB hAB (by simpa [hXd] using hX) hh ?_ ?_
@@ -228,15 +228,15 @@ theorem under_bottom (hdet : det3 a b c ≠ 0) (h0 : (0 : ℝ³) ∈ V) (ha : a 
 /-- The direction `a - u b` of the view. -/
 theorem exists_direction {x z d : ℝ} (hx : 1 / 2 < x) (hz : 0 < z) (hd0 : 0 < d) (hd1 : d * (2 * x + z - 1) < 1 - x) :
     ∃ u : ℝ, 0 < u ∧ u < 1 ∧ 0 < u - d * (1 - u) ∧ u * (x + z) < 1 - x := by
-  have h1 : 0 < 1 + d := by linarith
-  have h2 : 0 < x + z := by linarith
-  obtain ⟨u, u1, u2⟩ : ∃ u, d / (1 + d) < u ∧ u < (1 - x) / (x + z) := exists_between (by rw [div_lt_div_iff₀ h1 h2]; linarith)
+  have h1 : 0 < 1 + d := by linarith only [hd0]
+  have h2 : 0 < x + z := by linarith only [hx, hz]
+  obtain ⟨u, u1, u2⟩ : ∃ u, d / (1 + d) < u ∧ u < (1 - x) / (x + z) := exists_between (by rw [div_lt_div_iff₀ h1 h2]; linarith only [hd1])
   have u0 : 0 < u := (div_pos hd0 h1).trans u1
   rw [div_lt_iff₀ h1] at u1
   rw [lt_div_iff₀ h2] at u2
   refine ⟨u, u0, ?_, by linarith, u2⟩
   by_contra h
-  linarith [mul_le_mul_of_nonneg_right (not_lt.1 h) h2.le]
+  linarith only [hx, hz, u2, mul_le_mul_of_nonneg_right (not_lt.1 h) h2.le]
 
 /-- The five points of the copy that are not contacts are strictly inside. -/
 theorem under_copy (hdet : det3 a b c ≠ 0) (m0 : (0 : ℝ³) ∈ V) (ma : a ∈ V) (mb : b ∈ V) (mc : c ∈ V) {x z d u : ℝ} (mD : z • a + x • b + x • c ∈ V)
@@ -245,9 +245,9 @@ theorem under_copy (hdet : det3 a b c ≠ 0) (m0 : (0 : ℝ³) ∈ V) (ma : a �
       Under V (a - u • b + v • -c) ((x + (x + z) * d) • a + (z - (x + z) * d) • b + x • c) ∧
       Under V (a - u • b + v • -c) ((z + (x + z) * d) • a + (x - (x + z) * d) • b + x • c) ∧
       Under V (a - u • b + v • -c) ((x + 2 * x * d) • a + (x - 2 * x * d) • b + z • c) := by
-  have w2 : 0 < d * (1 - u) := mul_pos hd0 (by linarith)
-  have hx0 : 0 < x := by linarith
-  have hx1 : x < 1 := by linarith [mul_pos u0 (show 0 < x + z by linarith)]
+  have w2 : 0 < d * (1 - u) := mul_pos hd0 (by linarith only [u3])
+  have hx0 : 0 < x := by linarith only [hz, hzx]
+  have hx1 : x < 1 := by linarith only [u2, mul_pos u0 (show 0 < x + z by linarith only [hz, hzx])]
   have zu := mul_pos hz u0
   have hA : 0 < x + z * u := by linarith
   have hAB : 1 < x + z * u + x := by linarith
@@ -262,7 +262,7 @@ theorem under_copy (hdet : det3 a b c ≠ 0) (m0 : (0 : ℝ³) ∈ V) (ma : a �
   have E1 := under_bottom hdet m0 ma mb mc mD hA hx0 hAB (r := d) (β := 1 - d) hd0 (by linarith) (by linarith)
   have E2 := under_bottom hdet m0 ma mb mc mD hA hx0 hAB (r := 1 + d) (β := -d) (by linarith) (by linarith) (by linarith)
   have E3 : Under V (a - u • b) ((x + (x + z) * d) • a + (z - (x + z) * d) • b + x • c) := by
-    have X1 : 0 < z - (x + z) * d + (x + (x + z) * d) * u := by linarith
+    have X1 : 0 < z - (x + z) * d + (x + (x + z) * d) * u := by linarith only [p1, p2, p6]
     have X2 : z - (x + z) * d + (x + (x + z) * d) * u < x + z * u := by linarith
     exact under_quad hdet m0 ma mb mc mD hA hx0 hAB X1 hx0 (by linarith [mul_pos hx0 (sub_pos.2 X2)]) (by linarith [mul_pos (sub_pos.2 hx1) (sub_pos.2 X2)])
   have E4 : Under V (a - u • b) ((z + (x + z) * d) • a + (x - (x + z) * d) • b + x • c) := by
@@ -277,7 +277,8 @@ theorem under_copy (hdet : det3 a b c ≠ 0) (m0 : (0 : ℝ³) ∈ V) (ma : a �
       have t2 := mul_pos (sub_pos.2 hzx) (sub_pos.2 u2)
       linarith only [t1, t2]
     · have t1 := mul_pos (sub_pos.2 hx1) (sub_pos.2 X2)
-      have t2 : 0 < x + u * (x + z - 1) := by linarith [mul_pos (sub_pos.2 u3) hx0, mul_pos u0 (show 0 < 2 * x + z - 1 by linarith)]
+      have t2 : 0 < x + u * (x + z - 1) := by
+        linarith [mul_pos (sub_pos.2 u3) hx0, mul_pos u0 (show 0 < 2 * x + z - 1 by linarith only [hx, hz])]
       have t3 := mul_pos (sub_pos.2 hzx) t2
       linarith only [t1, t3]
   filter_upwards [E1, E2, E3.eventually ht tendsto_const_nhds, E4.eventually ht tendsto_const_nhds, E5.eventually ht tendsto_const_nhds] with v e1 e2 e3 e4 e5
@@ -294,7 +295,7 @@ theorem isRupert_of_longer (hdet : det3 a b c ≠ 0) (hc : ⟪a, c⟫ = ⟪b, c�
   have hdn : d * ‖b - a‖ ^ 2 = ‖b‖ ^ 2 - ‖a‖ ^ 2 := by rw [hdd]; exact div_mul_cancel₀ _ hn.ne'
   have hd0 : 0 < d := by
     rw [hdd]; refine div_pos ?_ hn
-    nlinarith [norm_nonneg a]
+    nlinarith only [hab, norm_nonneg a]
   have hd1 : d * (2 * x + z - 1) < 1 - x := by
     refine lt_of_mul_lt_mul_right ?_ hn.le
     calc d * (2 * x + z - 1) * ‖b - a‖ ^ 2 = (2 * x + z - 1) * (d * ‖b - a‖ ^ 2) := by ring
@@ -370,9 +371,9 @@ theorem Close.symm (h : Close x z a b) : Close x z b a := by
 
 theorem Close.lt_one (h : Close x z a b) (h1 : 1 < x + z) (hzx : z < x) : x < 1 := by
   unfold Close at h
-  have := mul_nonneg (show 0 ≤ 2 * x + z - 1 by linarith) (abs_nonneg (‖a‖ ^ 2 - ‖b‖ ^ 2))
+  have := mul_nonneg (show 0 ≤ 2 * x + z - 1 by linarith only [h1, hzx]) (abs_nonneg (‖a‖ ^ 2 - ‖b‖ ^ 2))
   by_contra hx
-  nlinarith [mul_nonneg (sub_nonneg.2 (not_lt.1 hx)) (sq_nonneg ‖a - b‖)]
+  linarith only [h, this, mul_nonneg (sub_nonneg.2 (not_lt.1 hx)) (sq_nonneg ‖a - b‖)]
 
 /-- The angle at `a` in the triangle `0`, `a`, `b` is acute. -/
 theorem Close.inner_pos (h : Close x z a b) (h1 : 1 < x + z) (hzx : z < x) : 0 < ⟪a, a - b⟫ := by
@@ -392,7 +393,7 @@ theorem perp_aux (hdet : Minimality.det3 a b c ≠ 0) (hz : 0 < z) (hzx : z < x)
   have hB' : ⟪b, a - b⟫ = -⟪b, b - a⟫ := by rw [← inner_neg_right, neg_sub]
   have := isLocallyRupert_of_chords hdet (h₀ := x) (h₁ := x) (h₂ := x) (m := x - z) (by linarith) (by linarith) (by linarith) hA hC (by
     rw [hB']
-    nlinarith [mul_pos (sub_pos.2 (h.lt_one h1 hzx)) hA, mul_pos (show 0 < x by linarith) hB, mul_pos hz (neg_pos.2 hC)])
+    linarith only [mul_pos (sub_pos.2 (h.lt_one h1 hzx)) hA, mul_pos (show 0 < x by linarith) hB, mul_pos hz (neg_pos.2 hC)])
   rwa [sub_sub_cancel] at this
 
 theorem perp (hdet : Minimality.det3 a b c ≠ 0) (hz : 0 < z) (hzx : z < x) (h1 : 1 < x + z) (h : Close x z a b)
@@ -400,7 +401,7 @@ theorem perp (hdet : Minimality.det3 a b c ≠ 0) (hz : 0 < z) (hzx : z < x) (h1
   have e : ⟪c, a - b⟫ = ⟪a, c⟫ - ⟪b, c⟫ := by rw [inner_sub_right, real_inner_comm a c, real_inner_comm b c]
   rcases lt_trichotomy ⟪c, a - b⟫ 0 with hC | hC | hC
   · exact absurd (perp_aux hdet hz hzx h1 h hC) hN
-  · linarith
+  · linarith only [e, hC]
   · refine absurd ?_ hN
     rw [← solid_swap]
     refine perp_aux (fun h0 => hdet ?_) hz hzx h1 h.symm (by rw [← neg_sub, inner_neg_right]; linarith)
@@ -408,7 +409,7 @@ theorem perp (hdet : Minimality.det3 a b c ≠ 0) (hz : 0 < z) (hzx : z < x) (h1
 
 theorem equal_length (hdet : det3 a b c ≠ 0) (hz : 0 < z) (hzx : z < x) (hx : 1 / 2 < x) (h : Close x z a b) (hc : ⟪a, c⟫ = ⟪b, c⟫)
     (hN : ¬ IsRupert (solid a b c x z)) : ‖a‖ = ‖b‖ := by
-  have hx0 : 0 < 2 * x + z - 1 := by linarith
+  have hx0 : 0 < 2 * x + z - 1 := by linarith only [hz, hx]
   rcases lt_trichotomy ‖a‖ ‖b‖ with hC | hC | hC
   · refine absurd (isRupert_of_longer hdet hc hC hx hz hzx ?_) hN
     have h := h.symm
@@ -418,7 +419,7 @@ theorem equal_length (hdet : det3 a b c ≠ 0) (hz : 0 < z) (hzx : z < x) (hx : 
   · refine absurd ?_ hN
     rw [← solid_swap]
     refine isRupert_of_longer (fun h0 => hdet ?_) hc.symm hC hx hz hzx ?_
-    · simp only [det3] at h0 ⊢; linarith
+    · simp only [det3] at h0 ⊢; linarith only [h0]
     · unfold Close at h
       exact (mul_le_mul_of_nonneg_left (le_abs_self _) hx0.le).trans_lt h
 
@@ -427,10 +428,10 @@ theorem symmetric_of_not_isRupert (hli : LinearIndependent ℝ ![a, b, c]) (hz :
     (hab : Close x z a b) (hbc : Close x z b c) (hca : Close x z c a) (hN : ¬ IsRupert (solid a b c x z)) :
     (‖a‖ = ‖b‖ ∧ ‖b‖ = ‖c‖) ∧ ⟪a, b⟫ = ⟪b, c⟫ ∧ ⟪b, c⟫ = ⟪a, c⟫ := by
   have hx : 1 / 2 < x := by linarith
-  have rot : ∀ {a b c : ℝ³}, det3 a b c ≠ 0 → det3 b c a ≠ 0 := fun h h0 => h (by simp only [det3] at h0 ⊢; linarith)
+  have rot : ∀ {a b c : ℝ³}, det3 a b c ≠ 0 → det3 b c a ≠ 0 := fun h h0 => h (by simp only [det3] at h0 ⊢; linarith only [h0])
   have key : ∀ {a b c : ℝ³}, det3 a b c ≠ 0 → Close x z a b → ¬ IsRupert (solid a b c x z) → ⟪a, c⟫ = ⟪b, c⟫ ∧ ‖a‖ = ‖b‖ := by
     intro a b c hd h hN
-    have hd' : Minimality.det3 a b c ≠ 0 := fun h0 => hd (by simp only [Minimality.det3_expand] at h0; simp only [det3]; linarith)
+    have hd' : Minimality.det3 a b c ≠ 0 := fun h0 => hd (by simp only [Minimality.det3_expand] at h0; simp only [det3]; linarith only [h0])
     have hp := perp hd' hz hzx h1 h fun hL => hN hL.isRupert
     exact ⟨hp, equal_length hd hz hzx hx h hp hN⟩
   have hd := det3_ne_zero hli
@@ -440,7 +441,7 @@ theorem symmetric_of_not_isRupert (hli : LinearIndependent ℝ ![a, b, c]) (hz :
   have s1 := real_inner_comm a b
   have s2 := real_inner_comm a c
   have s3 := real_inner_comm b c
-  exact ⟨⟨k1.2, k2.2⟩, by linarith [k1.1, k2.1, k3.1], k1.1.symm⟩
+  exact ⟨⟨k1.2, k2.2⟩, by linarith only [s1, s2, k1.1, k2.1], k1.1.symm⟩
 
 end Together
 

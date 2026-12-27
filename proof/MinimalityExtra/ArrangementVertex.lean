@@ -18,7 +18,7 @@ private lemma dsp {v : Fin 3 → ℝ} (hv : v ≠ 0) : 0 < v ⬝ᵥ v := by
   apply hv
   refine dotProduct_self_eq_zero.mp (le_antisymm h ?_)
   simp only [dotProduct, Fin.sum_univ_three]
-  nlinarith [mul_self_nonneg (v 0), mul_self_nonneg (v 1), mul_self_nonneg (v 2)]
+  linarith only [mul_self_nonneg (v 0), mul_self_nonneg (v 1), mul_self_nonneg (v 2)]
 
 /-- Moving from a point of the closed cone along a direction that decreases some form:
 stop at the first new vanishing form. -/
@@ -44,10 +44,10 @@ private lemma step {n : ℕ} (l : Fin n → Fin 3 → ℝ) (u w : Fin 3 → ℝ)
       have h1 := hmin k hkS
       have hkp : 0 < -(l k ⬝ᵥ w) := by linarith
       rw [le_div_iff₀ hkp] at h1
-      nlinarith
+      linarith only [h1]
     · push Not at hk
       have := hu k
-      nlinarith
+      nlinarith only [ht0, hk, this]
   · have h := div_mul_cancel₀ (l k₀ ⬝ᵥ u) hnegpos.ne'
     rw [← ht] at h
     rw [dotProduct_add, dotProduct_smul, smul_eq_mul]

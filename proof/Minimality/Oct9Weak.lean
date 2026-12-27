@@ -217,7 +217,7 @@ theorem det3_pos_of_combo_σ {f₁ f₂ : ℝ³ → ℝ} {N₁ N₂ : ℝ³}
   have key' : (σ * det3 (Q - P) (w - P) u) * (α * f₁ r + β * f₂ r) =
       (σ * det3 (Q - P) (r - P) u) * (α * f₁ w + β * f₂ w) := by
     rw [mul_assoc, key]; ring
-  nlinarith
+  nlinarith only [hr, hgr, hgw, key']
 
 /-- A facet `G` through `P`, `Q`, `R` containing the view direction `u`. -/
 private theorem vert_face_pos_σ {V : Finset ℝ³} {P Q R : ℝ³} (G : FacetFn V P Q R) {u : ℝ³}
@@ -241,9 +241,9 @@ private theorem far_edge_pos_σ {V : Finset ℝ³} {x x' y P Q : ℝ³} (G : Fac
     have hα : 0 < H.f y - H.f x := by linarith
     have hβ : 0 < -(G.f y - G.f x) := by rw [G.hP]; linarith
     by_cases hzx : z = x
-    · subst hzx; rw [G.hP]; nlinarith [H.neg z hz hxx' hzQ hzP]
+    · subst hzx; rw [G.hP]; nlinarith only [hGy, H.neg z hz hxx' hzQ hzP]
     by_cases hzx' : z = x'
-    · subst hzx'; rw [H.hP]; nlinarith [G.neg z hz (Ne.symm hxx') hzQ hzP]
+    · subst hzx'; rw [H.hP]; nlinarith only [hq, G.neg z hz (Ne.symm hxx') hzQ hzP]
     nlinarith [G.neg z hz hzx hzQ hzP, H.neg z hz hzx' hzQ hzP]
   refine det3_pos_of_combo_σ G.hN H.hN G.hR G.hQ H.hR H.hQ ?_ href (key r hr hrP hrQ)
     (key w hw hwP hwQ)
@@ -360,7 +360,7 @@ private theorem weak_top_face {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' 
     simp only [Vv, inner_sub_left, inner_add_left, real_inner_smul_left, zero_mul,
       sub_zero] at this
     rw [this]
-  refine ⟨?_, ?_, ?_, by linarith⟩
+  refine ⟨?_, ?_, ?_, by linarith only [hsum]⟩
   · linear_combination F.ab'c'.f y * hU - (F.a'b'c.f y - F.a'b'c.f x) * hL
   · linear_combination F.ab'c'.f y * hH + F.a'bc'.f x * hL
   · linear_combination F.ab'c'.f y * hVu - ⟪u, u⟫ * hL
@@ -392,11 +392,11 @@ private theorem weak_top_signs {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y'
         (σ * det3 (p' - y') (w - y') (y - x)) * (-F.ab'c'.f x' * (F.a'b'c.f y - F.a'b'c.f x)) := by
       rw [mul_assoc, i1]; ring
     exact pos_of_mul_pos_pos (by rw [mul_comm, e]; exact mul_pos hw p2) p1 |> fun h => by
-      nlinarith
+      linarith only [h]
   · have e : (σ * det3 (p' - x') (w - x') (y - x)) * (F.a'bc'.f y' * F.ab'c'.f y) =
         (σ * det3 (p' - y') (w - y') (y - x)) * (F.ab'c'.f x' * F.a'bc'.f x) := by
       rw [mul_assoc, i2]; ring
-    nlinarith [mul_pos hw p4]
+    nlinarith only [p3, e, mul_pos hw p4]
 
 /-- Vectors parallel to the top face `x' y' p'` (which contains `u = y - x`). -/
 private theorem weak_top_perp {x x' y y' p p' : ℝ³} (F : OctFacets x x' y y' p p')
@@ -471,7 +471,7 @@ private theorem hasInwardMotion_weak_cycle4 {x x' y y' p p' : ℝ³} (F : OctFac
     have : (σ * det3 (p' - y') (x' - y') v) * F.ab'c'.f y =
         (σ * det3 (p' - y') (y - x) v) * F.ab'c'.f x' := by
       rw [mul_assoc, mul_comm (det3 _ _ _), e]; ring
-    nlinarith [mul_neg_of_pos_of_neg t3 hLx']
+    nlinarith only [hLy, this, mul_neg_of_pos_of_neg t3 hLx']
   have z3 : det3 (p' - y') (x' - y') (y - x) = 0 :=
     weak_top_perp F hT (weak_top_N F).1 (weak_top_N F).2
   obtain ⟨a0, a1, a2, a3⟩ := zmod4_add_one
@@ -634,7 +634,7 @@ private theorem hasInwardMotion_weak_cycle5b {x x' y y' p p' : ℝ³} (F : OctFa
     have : (σ * det3 (p' - y') (x' - y') v) * F.ab'c'.f y =
         (σ * det3 (p' - y') (y - x) v) * F.ab'c'.f x' := by
       rw [mul_assoc, mul_comm (det3 _ _ _), e]; ring
-    nlinarith [mul_neg_of_pos_of_neg t3 hLx']
+    nlinarith only [hLy, this, mul_neg_of_pos_of_neg t3 hLx']
   have z3 : det3 (p' - y') (x' - y') (y - x) = 0 :=
     weak_top_perp F hT (weak_top_N F).1 (weak_top_N F).2
   have z0 : ∀ w : ℝ³, det3 (y - x) (w - x) (y - x) = 0 := fun w => by
@@ -724,15 +724,15 @@ private theorem quad_edge_lower_σ {x x' y y' p p' : ℝ³} (F : OctFacets x x' 
     have h1 : 0 < (σ * S₄) * (-F.ab'c.f p') := mul_pos hS₄ (by linarith)
     have h2 : (σ * lam) * F.ab'c.f y = (σ * S₄) * (-F.ab'c.f p') := by
       rw [mul_assoc, ← e]; ring
-    nlinarith
+    nlinarith only [hGy, h1, h2]
   have huu : 0 < ⟪u, u⟫ := real_inner_self_pos.mpr hu
   have hLu : σ * ⟪L, u⟫ < 0 := by
     have : ⟪L, u⟫ = lam * ⟪u, u⟫ := by
       conv_lhs => rw [hpar]
       rw [real_inner_smul_left]
-    rw [this, ← mul_assoc]; nlinarith
+    rw [this, ← mul_assoc]; nlinarith only [hlam, huu]
   simp only [L, inner_sub_left, inner_add_left, real_inner_smul_left] at hLu
-  nlinarith
+  linarith only [hLu]
 
 /-- An open condition on the limit depths holds at all small tilts. -/
 private theorem eventually_of_isOpen {k : ℕ} {Q : (ZMod k → ℝ) → Prop} (hQo : IsOpen {z | Q z})
@@ -832,9 +832,9 @@ private theorem hasInwardMotion_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFa
     by_contra hc; push Not at hc
     obtain ⟨c1, c2⟩ := hc
     rcases le_total b e with hpp | hpp
-    · nlinarith [mul_le_mul_of_nonneg_left c2 e2p'.le, mul_le_mul_of_nonneg_left hY4 hS₃.le,
+    · linarith only [hlow, mul_le_mul_of_nonneg_left c2 e2p'.le, mul_le_mul_of_nonneg_left hY4 hS₃.le,
         mul_le_mul_of_nonneg_left hpp hS₂.le, mul_eq_zero_of_left hsum (σ * e)]
-    · nlinarith [mul_le_mul_of_nonneg_left c1 e2p'.le, mul_le_mul_of_nonneg_left hY3 hS₃.le,
+    · linarith only [hlow, mul_le_mul_of_nonneg_left c1 e2p'.le, mul_le_mul_of_nonneg_left hY3 hS₃.le,
         mul_le_mul_of_nonneg_left hpp hS₄.le, mul_eq_zero_of_left hsum (σ * b)]
   rcases lt_or_eq_of_le hY3 with hbc | hbc
   · -- the 5-cycle `(x, p, y', x', p')`, tilt `x - y'`
@@ -853,7 +853,7 @@ private theorem hasInwardMotion_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFa
             det3 (p' - y') (x - y') (y - x) * d + det3 (x' - y') (x - y') (y - x) * e)) =
             (σ * det3 (p' - y') (x - y') (y - x)) * (-F.ab'c'.f x') * ⟪y - x, y - x⟫ := by
           rw [← mul_assoc, mul_comm (F.ab'c'.f y) σ, mul_assoc, i3]; ring
-        nlinarith
+        nlinarith only [hLy, k1, this]
       have k3 : σ * det3 (p' - y') (x - y') (y - x) = σ * det3 (p' - x') (x - x') (y - x) +
           σ * det3 (x' - y') (x - y') (y - x) := by linear_combination -σ * i4
       have k4 : σ * det3 (p' - y') (x - y') (y - x) * d = σ * det3 (p' - x') (x - x') (y - x) * d +
@@ -877,7 +877,7 @@ private theorem hasInwardMotion_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFa
         linear_combination σ * e0
       have kp : 0 < (-F.ab'c'.f x') * (σ * det3 (p' - y') (x - y') (y - x)) :=
         mul_pos (by linarith) e3x
-      nlinarith
+      nlinarith only [hLy, k, kp]
     · refine eventually_of_isOpen isOpen_WQ5a (quint x p y' x' p') (y - x) (x - y') ?_
       simp only [WQ5a, quint_0, quint_1, quint_2, quint_3, quint_4]
       exact ⟨hbc, hed, hx_lt⟩
@@ -949,20 +949,20 @@ private theorem hasInwardMotion_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFa
     rw [← iq1] at c7
     rw [← iq2] at c8
     filter_upwards [eventually_depth_lt (a := x) (b := y) (v := (y - p) + η • (y' - y))
-        (u := y - x) (Or.inl (by linarith)),
+        (u := y - x) (Or.inl (by linarith only [hY1, hab])),
       eventually_depth_lt (a := p) (b := y) (v := (y - p) + η • (y' - y)) (u := y - x)
         (by rcases lt_or_eq_of_le hY1 with h | h
             · exact Or.inl h
-            · refine Or.inr ⟨h, ?_⟩; rw [inner_sub_left] at c7; linarith),
+            · refine Or.inr ⟨h, ?_⟩; rw [inner_sub_left] at c7; linarith only [c7]),
       eventually_depth_lt (a := y') (b := p) (v := (y - p) + η • (y' - y)) (u := y - x)
-        (Or.inr ⟨hbc.symm, by rw [inner_sub_left] at c8; linarith⟩),
+        (Or.inr ⟨hbc.symm, by rw [inner_sub_left] at c8; linarith only [c8]⟩),
       eventually_depth_lt (a := p') (b := y') (v := (y - p) + η • (y' - y)) (u := y - x)
-        (Or.inl (by linarith))] with ε h1 h2 h3 h4
+        (Or.inl (by linarith only [hY3, heb']))] with ε h1 h2 h3 h4
     simp only [WQ5b, quint_0, quint_1, quint_2, quint_3, quint_4]
     exact ⟨h1, h2, h3, h4⟩
   · -- the lateral edge `p y'` is parallel to the normal
     right; right
-    exact ⟨by rw [inner_sub_left]; linarith, hzero⟩
+    exact ⟨by rw [inner_sub_left]; linarith only [hY3, hbc], hzero⟩
   · -- the tie with `ω > t₂`: the 4-cycle `(y, p, y', p')`, tilt `(p - y) + η (y' - y)`
     left
     have i1 : ∀ η : ℝ, det3 (p - y) (x - y) ((p - y) + η • (y' - y)) =

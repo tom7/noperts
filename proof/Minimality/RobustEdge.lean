@@ -160,8 +160,8 @@ theorem edgePair_nws {v w a b c : ℝ³}
     simp only [det3_expand, PiLp.sub_apply]; ring
   have hsm : SegMeet v c a b (w - v) := by
     refine segMeet_of_sides ?_ ?_
-    · rw [i1, i2]; nlinarith
-    · rw [i3, i4]; nlinarith
+    · rw [i1, i2]; nlinarith only [q₁, q₃]
+    · rw [i3, i4]; nlinarith only [q₂, q₄]
   have hL : det3 (b - a) (c - a) (w - v) ≠ 0 := by rw [i4]; linarith
   obtain ⟨s, t, μ, hs0, hs1, ht0, ht1, h⟩ := segMeet_strict hsm (by rw [i1]; linarith)
     (by rw [i2]; linarith) (by rw [i3]; linarith) (by rw [i4]; linarith)
@@ -178,8 +178,8 @@ theorem edgePair_nws {v w a b c : ℝ³}
   refine edgePair_nws_core (E := ⟪a, u⟫ + t * (⟪b, u⟫ - ⟪a, u⟫))
     (Dv := ⟪v, u⟫ + s * (⟪c, u⟫ - ⟪v, u⟫)) (Dw := ⟪w, u⟫ + s * (⟪c, u⟫ - ⟪w, u⟫)) ?_ ?_
     (between_of_param ht0 ht1) (between_of_param hs0 hs1) (between_of_param hs0 hs1) h3
-  · nlinarith [mul_nonneg hμ0 huu.le]
-  · rw [hw]; nlinarith [mul_nonneg (show 0 ≤ 1 - s - μ by linarith) huu.le]
+  · linarith only [i5, mul_nonneg hμ0 huu.le]
+  · rw [hw]; linarith only [i5, mul_nonneg (show 0 ≤ 1 - s - μ by linarith) huu.le]
 
 /-! ### The Rupert form with ties -/
 
@@ -275,15 +275,15 @@ theorem isRupert_edgePair_robust {v w a b c : ℝ³} (V : Finset ℝ³)
   · -- `K_v`
     refine isRupert_edgePair_closing_nws V M (y := v) (o := w) (h := -1) (by norm_num)
       (by rw [neg_one_smul, sub_neg_eq_add]; abel) hu hwV hvV haV hbV hcV (nM v (by tauto))
-      (nM a (by tauto)) (nM b (by tauto)) (nM c (by tauto)) q₁ q₂ q₃ q₄ ?_ hN ?_ hnd₁
+      (nM a (by simp)) (nM b (by simp)) (nM c (by simp)) q₁ q₂ q₃ q₄ ?_ hN ?_ hnd₁
     · intro z hz hzM h1 h2 h3 h4 h5
       exact rest z hz hzM h2 h1 h3 h4 h5
     · intro m hm
       exact (mem_filter.mp hm).2.1.edgeMiddle_v
   · -- `K_w`
     refine isRupert_edgePair_closing_nws V M (y := w) (o := v) (h := 1) one_ne_zero
-      (by rw [one_smul]; abel) hu hvV hwV haV hbV hcV (nM w (by tauto)) (nM a (by tauto))
-      (nM b (by tauto)) (nM c (by tauto)) (by rw [det3_vw_both]; exact q₁) q₂
+      (by rw [one_smul]; abel) hu hvV hwV haV hbV hcV (nM w (by simp)) (nM a (by simp))
+      (nM b (by simp)) (nM c (by simp)) (by rw [det3_vw_both]; exact q₁) q₂
       (by rw [det3_vw_right]; exact q₃) (by rw [det3_vw_left]; exact q₄) ?_ hN ?_ hnd₂
     · intro z hz hzM h1 h2 h3 h4 h5
       exact (rest z hz hzM h1 h2 h3 h4 h5).shift

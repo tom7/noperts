@@ -353,6 +353,9 @@ int main(int argc, char **argv) {
   std::vector<int> pool;
   for (int i = 0; i < (int)refiner.sources.size(); i++) pool.push_back(i);
   Print("{} relations and leaves\n", pool.size());
+  Print("The version of cadical is ");
+  fflush(stdout);
+  CHECK(system(std::format("{} --version", argv[5]).c_str()) == 0) << argv[5];
   Timer timer;
   Timer print_timer;
   // The proof from which the next one starts, and the best.

@@ -1,7 +1,7 @@
 module
 
 public import Minimality.TailFacetTieWeak
-public import Minimality.Type24ViewCell
+public import Minimality.Type24ViewGen
 public import Minimality.Chamber24
 public import Minimality.K02General
 public import Minimality.TailLam2Neg
@@ -26,7 +26,7 @@ namespace Minimality.TailFacetTieE04
 open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
   Minimality.LexCell Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.A10 Minimality.T24 Minimality.T24.A20
   Minimality.FaceChord Minimality.T24.Stmt Minimality.T24.Q45 Minimality.T24.A19
-  Minimality.T24.Sym Minimality.T24.ViewGen Minimality.T24.ViewCell Minimality.Frame
+  Minimality.T24.Sym Minimality.T24.ViewGen Minimality.Frame
 
 /-! ### (1) Two-generator Farkas -/
 

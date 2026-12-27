@@ -134,7 +134,7 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
         l0 + l6 * (1 - fT (x 6) / fT (x 2)) := by
       field_simp; linear_combination (-fA (x 3)) * cT - fT (x 2) * cA
     have : 0 < l0 + l6 * (1 - fT (x 6) / fT (x 2)) := by
-      have := mul_nonneg hl6.le (sub_nonneg.mpr hcase); linarith
+      have := mul_nonneg hl6.le (sub_nonneg.mpr hcase); linarith only [hl0, this]
     rw [← hk] at this
     by_contra hle; push Not at hle
     have := mul_nonpos_of_nonpos_of_nonneg (sub_nonpos.mpr hle) hΛ.le
@@ -215,7 +215,7 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
         field_simp; linear_combination -cG5
       by_contra hle; push Not at hle
       have := mul_lt_mul_of_neg_right hle hσ5
-      linarith
+      linarith only [h5gt, k, this]
     have hivhT2 : QA ∩ QG = {x 2} := by
       rw [inter, show ({0, 2, 4, 6} ∩ {2, 3, 5} : Finset (Fin 7)) = {2} by decide]
       simp
@@ -250,7 +250,7 @@ theorem type26_core (x : Fin 7 → ℝ³) (hx : Function.Injective x)
       field_simp; linear_combination fA (x 3) * cG1 + fG (x 4) * cA1
     rw [k]
     have := mul_le_mul_of_nonneg_right hr hσ1.le
-    linarith
+    linarith only [hβ1, this]
 
 set_option maxHeartbeats 8000000 in
 /-- **Theorem L (type 26).** Seven labelled points, no three collinear, with facets

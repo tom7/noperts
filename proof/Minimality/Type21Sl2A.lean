@@ -93,7 +93,7 @@ theorem h21b_Q_scalar {fa fb a0 a1 b0 b1 : ℝ} (a : fa ≤ 0) (b : fb ≤ 0) (h
         · exact h'
         · exact absurd h' h.ne'
       rw [this]; linarith
-    · nlinarith [mul_nonpos_of_nonpos_of_nonneg b h1.le]
+    · linarith only [this, mul_nonpos_of_nonpos_of_nonneg b h1.le]
   · have ha : a0 = 0 := by
       rcases mul_eq_zero.1 e2 with h | h
       · exact absurd h hs.ne
@@ -102,7 +102,7 @@ theorem h21b_Q_scalar {fa fb a0 a1 b0 b1 : ℝ} (a : fa ≤ 0) (b : fb ≤ 0) (h
       rcases hu with h | ⟨_, h⟩
       · linarith
       · exact h
-    have t3 : 0 < -(fb * a1) := by nlinarith [mul_neg_of_neg_of_pos hs ha1]
+    have t3 : 0 < -(fb * a1) := by linarith only [mul_neg_of_neg_of_pos hs ha1]
     have t4 : 0 ≤ fa * b1 := by
       rcases hd with h | ⟨h0, h1⟩
       · have : fa = 0 := by

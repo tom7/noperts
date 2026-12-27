@@ -499,8 +499,8 @@ theorem hasInwardMotion_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
     have k2 := ab2 y2 hy2 hy21 hy2G
     have e1 := mid1 y1 hy1 hy12 hy1G
     have e2 := mid2 y2 hy2 hy21 hy2G
-    have hm1 : c < m1 2 := by rw [← e1]; nlinarith
-    have hm2 : c < m2 2 := by rw [← e2]; nlinarith
+    have hm1 : c < m1 2 := by rw [← e1]; nlinarith only [hvw, hvc, hy1s, k1]
+    have hm2 : c < m2 2 := by rw [← e2]; nlinarith only [hvw, hvc, hy2s, k2]
     rcases lt_or_gt_of_ne hgc with hg | hg
     · exact level v w (-1) (Or.inl ⟨rfl, rfl⟩) (Or.inr rfl) hvc (by linarith) (by linarith)
         (by linarith) (by linarith)
@@ -520,8 +520,8 @@ theorem hasInwardMotion_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
     have k2 := ab2 y2 hy2 hy21 hy2G
     have e1 := mid1 y1 hy1 hy12 hy1G
     have e2 := mid2 y2 hy2 hy21 hy2G
-    have hm1 : m1 2 < c := by rw [← e1]; nlinarith
-    have hm2 : m2 2 < c := by rw [← e2]; nlinarith
+    have hm1 : m1 2 < c := by rw [← e1]; nlinarith only [hvw, hwc, hy1s, k1]
+    have hm2 : m2 2 < c := by rw [← e2]; nlinarith only [hvw, hwc, hy2s, k2]
     rcases lt_or_gt_of_ne hgc with hg | hg
     · exact (noface w (-1) (Or.inr rfl) (Or.inr rfl) hwc y1 hy1 hy12 hy1G y2 hy2 hy21 hy2G
         (by linarith) (by linarith) (by linarith)).elim
@@ -545,7 +545,7 @@ theorem hasInwardMotion_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
       · have e := mid1 y1 hy1 hy12 hy1G
         subst e
         have := ab1 y1 hy1 hy12 hy1G
-        nlinarith
+        nlinarith only [hvlt, hy1s, this]
     · -- `v` below, `w` above the far ends
       by_cases hA : ∀ y ∈ Q2, y ∉ Q1 → y ∉ G → 0 < -1 * ((y 2 - c) - (1 - b y) * (w 2 - c))
       · exact R2 (-1) w (Or.inr ⟨rfl, rfl⟩) (by linarith) hA
@@ -556,7 +556,7 @@ theorem hasInwardMotion_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
       have e2 := mid2 y2 hy2 hy21 hy2G
       rw [e1, ← e2]
       have := ab2 y2 hy2 hy21 hy2G
-      nlinarith
+      nlinarith only [hvw, hy2s, this]
   · -- both ends of the edge above the far ends
     have hwgt : c < w 2 := by linarith
     by_cases hA : ∀ y ∈ Q2, y ∉ Q1 → y ∉ G → 0 < -1 * ((y 2 - c) - (1 - b y) * (w 2 - c))
@@ -574,7 +574,7 @@ theorem hasInwardMotion_special_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
     · have e := mid1 y1 hy1 hy12 hy1G
       subst e
       have := ab1 y1 hy1 hy12 hy1G
-      nlinarith
+      nlinarith only [hvw, hvgt, hy1s, this]
 
 set_option maxHeartbeats 8000000 in
 /-- **The special value, the edge vertical**, with `v` below `w`: the faces `Q1`, `Q2`
@@ -680,10 +680,10 @@ private theorem hasInwardMotion_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (
     rcases hpar p hp'.2 q hq'.2 hpq hne with h | h <;> apply h <;> linarith only [c0, d0, c1, d1]
   have hAx : a xa = 1 := by
     have k : (a xa - 1) * f2 xa = 0 := by linear_combination -(G2 xa)
-    linarith [(mul_eq_zero.mp k).resolve_right m21.ne]
+    linarith only [(mul_eq_zero.mp k).resolve_right m21.ne]
   have hBx : b xb = 1 := by
     have k : (b xb - 1) * f1 xb = 0 := by linear_combination -(G1 xb)
-    linarith [(mul_eq_zero.mp k).resolve_right m12.ne]
+    linarith only [hAx]
   -- the third face is vertical: `fG = fG v (1 - a - b)`
   have hw01 : w 0 = v 0 ∧ w 1 = v 1 := by
     obtain ⟨c0, c1⟩ := hxy w
@@ -693,8 +693,8 @@ private theorem hasInwardMotion_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (
   have hγG : γG = 0 := by
     rw [hG, hG] at hspec
     rw [hw01.1, hw01.2] at hspec
-    have : γG * (w 2 - v 2) = 0 := by linarith
-    exact (mul_eq_zero.mp this).resolve_right (by linarith)
+    have : γG * (w 2 - v 2) = 0 := by linarith only [hspec]
+    exact (mul_eq_zero.mp this).resolve_right (by linarith only [hvw])
   have GG : ∀ p, fG p = fG v * (1 - a p - b p) := by
     intro p
     have ka := zG xa hxaG; have kb := zG xb hxbG
@@ -714,7 +714,7 @@ private theorem hasInwardMotion_special_vertical_lt (V Q1 Q2 G : Finset ℝ³) (
     intro p hp
     have := GG p; rw [zG p hp] at this
     have := (mul_eq_zero.mp this.symm).resolve_left hfv.ne
-    linarith
+    linarith only [this]
   have hG1' : ∀ p ∈ V, p ∉ G → a p + b p < 1 := by
     intro p hp hpG
     have := nG p hp hpG; rw [GG p] at this
@@ -1331,8 +1331,8 @@ theorem hasInwardMotion_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r
           · exact absurd hxbG hG
           · rfl
         rcases lt_or_gt_of_ne hsD with h | h
-        · exact ⟨-1, Or.inr rfl, fun y hy h1 hG => by rw [only2 y hy h1 hG]; nlinarith⟩
-        · exact ⟨1, Or.inl rfl, fun y hy h1 hG => by rw [only2 y hy h1 hG]; nlinarith⟩
+        · exact ⟨-1, Or.inr rfl, fun y hy h1 hG => by rw [only2 y hy h1 hG]; linarith only [h]⟩
+        · exact ⟨1, Or.inl rfl, fun y hy h1 hG => by rw [only2 y hy h1 hG]; linarith only [h]⟩
       · refine ⟨1, Or.inl rfl, fun y hy h1 hG => ?_⟩
         exfalso
         rcases hQ2m y hy with rfl | rfl | rfl
@@ -1397,8 +1397,8 @@ theorem hasInwardMotion_special3_coords (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r
           · exact absurd hxaG hG
           · rfl
         rcases lt_or_gt_of_ne hsD with h | h
-        · exact ⟨-1, Or.inr rfl, fun y hy h2 hG => by rw [only1 y hy h2 hG]; nlinarith⟩
-        · exact ⟨1, Or.inl rfl, fun y hy h2 hG => by rw [only1 y hy h2 hG]; nlinarith⟩
+        · exact ⟨-1, Or.inr rfl, fun y hy h2 hG => by rw [only1 y hy h2 hG]; linarith only [h]⟩
+        · exact ⟨1, Or.inl rfl, fun y hy h2 hG => by rw [only1 y hy h2 hG]; linarith only [h]⟩
       · refine ⟨1, Or.inl rfl, fun y hy h2 hG => ?_⟩
         exfalso
         rcases hQ1m y hy with rfl | rfl | rfl
@@ -1685,8 +1685,8 @@ theorem hasInwardMotion_special3_vertical (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
   have hy : ∀ p : ℝ³, p = oblPt O r1 r2 (a p) (b p) (p 2) := by
     intro p; obtain ⟨c0, c1⟩ := hxy p
     ext j; fin_cases j
-    · simp only [oblPt, hO]; simp; linarith
-    · simp only [oblPt, hO]; simp; linarith
+    · simp only [oblPt, hO]; simp; linarith only [c0]
+    · simp only [oblPt, hO]; simp; linarith only [c1]
     · simp [oblPt]
   have r10 : r1 0 = xa 0 - v 0 := by simp [hr1]
   have r11 : r1 1 = xa 1 - v 1 := by simp [hr1]
@@ -1710,16 +1710,16 @@ theorem hasInwardMotion_special3_vertical (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
     have := n2 p hp hq; rw [G2] at this; nlinarith only [this, m21]
   have hAx : a xa = 1 := by
     have k : (a xa - 1) * f2 xa = 0 := by linear_combination -(G2 xa)
-    linarith [(mul_eq_zero.mp k).resolve_right m21.ne]
+    linarith only [(mul_eq_zero.mp k).resolve_right m21.ne]
   have hBx : b xb = 1 := by
     have k : (b xb - 1) * f1 xb = 0 := by linear_combination -(G1 xb)
-    linarith [(mul_eq_zero.mp k).resolve_right m12.ne]
+    linarith only [hAx]
   have hbxa := hb1 xa hxa
   have haxb := ha2 xb hxb
   -- the point `g` on the far side
   have hgab : a g + b g = 1 := by
     rw [G2 g, G1 g, mul_div_assoc, mul_div_assoc, div_self m21.ne, div_self m12.ne] at hgb
-    linarith
+    linarith only [hgb]
   -- the third face is vertical: `fG = fG v (1 - a - b)`
   obtain ⟨KG, αG, βG, γG, hG⟩ := affine_xyz fG
   have hgV := hGV hgG
@@ -1738,9 +1738,9 @@ theorem hasInwardMotion_special3_vertical (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
         (fun e => hg1 (e ▸ hxa)) (fun e => hg2 (e ▸ hxb)) (b g)
       have key := oblPt_sub_smul O r1 r2 (a1 := a xa) (b1 := b xa) (z1 := xa 2) (a2 := a xb)
         (b2 := b xb) (z2 := xb 2) (a3 := a g) (b3 := b g) (z3 := g 2) (t := b g)
-        (by rw [hAx, haxb]; linarith) (by rw [hbxa, hBx]; ring) (by
-          have : a g = 1 - b g := by linarith
-          rw [this] at h; linarith)
+        (by rw [hAx, haxb]; linarith only [hgab]) (by rw [hbxa, hBx]; ring) (by
+          have : a g = 1 - b g := by linarith only [hgab]
+          rw [this] at h; linarith only [h])
       rw [← hy g, ← hy xa, ← hy xb] at key
       exact key
   have GG : ∀ p, fG p = fG v * (1 - a p - b p) := by
@@ -1762,7 +1762,7 @@ theorem hasInwardMotion_special3_vertical (V Q1 Q2 G : Finset ℝ³) (v : ℝ³)
     intro p hp
     have := GG p; rw [zG p hp] at this
     have := (mul_eq_zero.mp this.symm).resolve_left hfv.ne
-    linarith
+    linarith only [this]
   have hG1' : ∀ p ∈ V, p ∉ G → a p + b p < 1 := by
     intro p hp hpG
     have := nG p hp hpG; rw [GG p] at this

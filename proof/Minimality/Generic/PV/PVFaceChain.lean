@@ -88,7 +88,7 @@ theorem faceChain {s : ℝ} (hs : s = 1 ∨ s = -1) {n d : ℝ³} (hn : n ≠ 0)
       by_contra hh
       push Not at hh
       rw [hx] at hL
-      nlinarith [mul_nonneg hBA.le (sub_nonneg.mpr hh)]
+      linarith only [hL, h1, mul_nonneg hBA.le (sub_nonneg.mpr hh)]
   have hpos' : ∀ (i : Fin m) (hi : i.val + 1 < m), ∀ y ∈ S, y ≠ c i → y ≠ c ⟨i.val + 1, hi⟩ →
       0 < cross2 (c ⟨i.val + 1, hi⟩ - c i) (y - c i) := by
     intro i hi y hy h1 h2
@@ -122,7 +122,7 @@ theorem faceChain {s : ℝ} (hs : s = 1 ∨ s = -1) {n d : ℝ³} (hn : n ≠ 0)
       cross2_chartS s n d _ _ hnd] at hpos
     by_contra hge
     push Not at hge
-    nlinarith [mul_nonneg hdd.le hge]
+    linarith only [hi, hpos, mul_nonneg hdd.le hge]
   · refine vshaped_of_consec _ (by omega) ?_ ?_
     · intro i j hij
       have : ⟪d, p i⟫ = ⟪d, p j⟫ := mul_left_cancel₀ hs0 hij
@@ -151,8 +151,7 @@ theorem faceChain {s : ℝ} (hs : s = 1 ∨ s = -1) {n d : ℝ³} (hn : n ≠ 0)
     have hy0B := hSmax _ hyS
     have hyL : cross2 (ch B - ch A) (ch y - ch A) ≤ 0 := by
       simp only [cross2, PiLp.sub_apply]
-      nlinarith [mul_nonneg (sub_nonneg.mpr hy0B) (sub_nonneg.mpr hyA),
-        mul_nonneg (sub_nonneg.mpr hy0A) (sub_nonneg.mpr hyB)]
+      linarith only [mul_nonneg (sub_nonneg.mpr hy0B) (sub_nonneg.mpr hyA), mul_nonneg (sub_nonneg.mpr hy0A) (sub_nonneg.mpr hyB)]
     by_cases hex : ∃ i, c i 0 = ch y 0
     · obtain ⟨i, hi⟩ := hex
       refine ⟨i, ?_⟩
@@ -170,7 +169,7 @@ theorem faceChain {s : ℝ} (hs : s = 1 ∨ s = -1) {n d : ℝ³} (hn : n ≠ 0)
         by_contra hge
         have hil : i = ⟨m - 1, by omega⟩ := Fin.ext (by have := i.isLt; simp; omega)
         rw [hil, hcn] at hiT
-        linarith
+        linarith only [hy0B, hiT]
       have hgt : ch y 0 < c ⟨i.val + 1, hi1⟩ 0 := by
         rcases lt_or_ge (ch y 0) (c ⟨i.val + 1, hi1⟩ 0) with hlt | hge
         · exact hlt
@@ -181,6 +180,6 @@ theorem faceChain {s : ℝ} (hs : s = 1 ∨ s = -1) {n d : ℝ³} (hn : n ≠ 0)
           rw [← hi, Fin.le_def] at hle
           simp at hle
       have := hcons i hi1 (ch y) hyS hiT hgt
-      linarith
+      linarith only [hyL, this]
 
 end Minimality

@@ -108,9 +108,9 @@ theorem hasInwardMotion_of_supportingPlane {V : Finset ℝ³} {φ ψ χ : ℝ³ 
     have key : φ x + α * ψ x = (r + s) * φ v := by rw [e1, e2, ← hα]; ring
     refine ⟨r, s, t, h, ?_, ?_, ?_, ⟨fun e => by rw [key, e, one_mul], fun e =>
       mul_right_cancel₀ φv.ne (by rw [← key, e, one_mul])⟩, fun e => by linear_combination e3 - χ p * e⟩
-    · by_contra hc; linarith [mul_pos_of_neg_of_neg (not_le.1 hc) φv]
+    · by_contra hc; linarith only [e1, h1, mul_pos_of_neg_of_neg (not_le.1 hc) φv]
     · by_contra hc; linarith [mul_pos_of_neg_of_neg (not_le.1 hc) ψw]
-    · by_contra hc; nlinarith [mul_pos_of_neg_of_neg (show 1 - (r + s) < 0 by linarith) φv]
+    · by_contra hc; linarith only [h3, key, mul_pos_of_neg_of_neg (show 1 - (r + s) < 0 by linarith only [hc]) φv]
   -- `d` is not parallel to the plane `χ = 0`
   have hτ : χ.linear d ≠ 0 := by
     intro h0
@@ -222,7 +222,7 @@ theorem exists_edge {V : Finset ℝ³} {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {v w₀ c
     have e1 := co x hxm
     have e2 := co w hwm
     rw [show T x = -(σ * ψ x) by linarith] at e1
-    rw [show T w = -(σ * ψ w) by linarith] at e2
+    rw [show T w = -(σ * ψ w) by linarith only [Tw']] at e2
     have e3 : ∀ y : ℝ, (y / ψ w₀) • (w₀ - v) + (-(σ * y)) • d = y • ((1 / ψ w₀) • (w₀ - v) - σ • d) := fun y => by module
     rw [e1, e2, e3, e3]
     ext i; fin_cases i <;> simp [cross] <;> ring

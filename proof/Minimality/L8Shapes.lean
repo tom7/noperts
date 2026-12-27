@@ -216,9 +216,9 @@ private theorem hasInwardMotion_T5_parallel {E S₁ S₂ S₃ : ℝ³}
       first
         | exact tiltSign_zero hD (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _)
             (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _) (by simp only [detc]; ring1)
-            (by simp only [detc]; clear * - hk ha₁ hβ₁ ht₁ hs hbc hpos hpos2 hpos3 hpos4; nlinarith)
+            (by simp only [detc]; linarith only [hk])
         | exact tiltSign_pos hD (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _)
-            (by simp only [detc]; clear * - hk ha₁ hβ₁ ht₁ hs hbc hpos hpos2 hpos3 hpos4; nlinarith)
+            (by simp only [detc]; linarith only [])
     · intro y hy hyx i
       have hx0 := hyx 0; have hx1 := hyx 1; have hx2 := hyx 2; have hx3 := hyx 3
       simp only [quad_0, quad_1, quad_2, quad_3] at hx0 hx1 hx2 hx3
@@ -233,7 +233,7 @@ private theorem hasInwardMotion_T5_parallel {E S₁ S₂ S₃ : ℝ³}
               (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _) (by simp only [detc]; ring1)
               (by simp only [detc]; clear * - hk ha₁ hβ₁ ht₁ hs hbc hpos hpos2 hpos3 hpos4; nlinarith)
           | exact tiltSign_pos hD (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _)
-              (by simp only [detc]; clear * - hk ha₁ hβ₁ ht₁ hs hbc hpos hpos2 hpos3 hpos4; nlinarith)
+              (by simp only [detc]; linarith only [hbc, ha₁, hs, ht₁])
   · -- otherwise `F3 = (E, S₁, S₄, S₃)` is not weakly separated
     have h3 : NWS4 (quad (0 : ℝ) ⟪f₁, d⟫ (⟪f₁, d⟫ + k * ⟪d, d⟫) (⟪f₂, d⟫ + ⟪d, d⟫)) := by
       simp only [NWS4, quad_0, quad_1, quad_2, quad_3] at h5 ⊢
@@ -257,9 +257,9 @@ private theorem hasInwardMotion_T5_parallel {E S₁ S₂ S₃ : ℝ³}
       first
         | exact tiltSign_zero hD (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _)
             (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _) (by simp only [detc]; ring1)
-            (by simp only [detc]; clear * - hk ha₁ hβ₁ ht₁ hs hbc hpos hpos2 hpos3 hpos4; nlinarith)
+            (by simp only [detc]; linarith only [hk])
         | exact tiltSign_pos hD (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _)
-            (by simp only [detc]; clear * - hk ha₁ hβ₁ ht₁ hs hbc hpos hpos2 hpos3 hpos4; nlinarith)
+            (by simp only [detc]; linarith only [])
     · intro y hy hyx i
       have hx0 := hyx 0; have hx1 := hyx 1; have hx2 := hyx 2; have hx3 := hyx 3
       simp only [quad_0, quad_1, quad_2, quad_3] at hx0 hx1 hx2 hx3
@@ -274,7 +274,7 @@ private theorem hasInwardMotion_T5_parallel {E S₁ S₂ S₃ : ℝ³}
               (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _) (by simp only [detc]; ring1)
               (by simp only [detc]; clear * - hk ha₁ hβ₁ ht₁ hs hbc hpos hpos2 hpos3 hpos4; nlinarith)
           | exact tiltSign_pos hD (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _)
-              (by simp only [detc]; clear * - hk ha₁ hβ₁ ht₁ hs hbc hpos hpos2 hpos3 hpos4; nlinarith)
+              (by simp only [detc]; linarith only [hbc, ha₁, hs, ht₁])
 
 /-- **Theorem 8.2.**  Every T5 (capped square pyramid) is Rupert, including the
 L6 exceptions `S₁S₄ ∥ S₂S₃`. -/
@@ -291,7 +291,7 @@ theorem hasInwardMotion_cappedSquarePyramid_all {E S₁ S₂ S₃ S₄ K : ℝ³
     apply not_coplanar_of_affineIndependent h.affineIndependent
     have hc := coplanar_of_det4_eq_zero (a := E) (b := S₁) (c := S₂) (d := S₃) h0
     convert hc using 1
-    ext x; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; tauto
+    ext x; simp only [Set.mem_insert_iff, Set.mem_singleton_iff]; clear * -; tauto
   -- compare the two expressions of `S₄`
   set f₁ := S₁ - E
   set f₂ := S₂ - E

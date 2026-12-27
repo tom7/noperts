@@ -312,20 +312,20 @@ theorem hasInwardMotion_rightPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ�
     have : ⟪X - M, v⟫ = -(1 / 2) * ⟪v, Y - X⟫ := by
       rw [hM, real_inner_comm]; simp only [inner_sub_right, inner_smul_right, inner_add_right]
       simp; ring
-    rw [this]; nlinarith
+    rw [this]; linarith only [hψT]
   have hνY : ∀ z, cross2 (proj_xy (cross ω (liftPt Y z) + τ)) v < 0 := by
     intro z; rw [hνv]
     have : ⟪Y - M, v⟫ = (1 / 2) * ⟪v, Y - X⟫ := by
       rw [hM, real_inner_comm]; simp only [inner_sub_right, inner_smul_right, inner_add_right]
       simp; ring
-    rw [this]; nlinarith
+    rw [this]; linarith only [hψT]
   -- edge constraints at the bottom (`B⁺`) and at the top (`B⁻`)
   have hbot : ∀ i j, s i < 0 →
       0 < cross2 (p (i + 1) - p i) (proj_xy (cross ω (liftPt (p j) 0) + τ)) := by
-    intro i j hi; rw [hνe]; have := hlam i j hi; nlinarith
+    intro i j hi; rw [hνe]; have := hlam i j hi; linarith only [this]
   have htop : ∀ i j, 0 < s i →
       0 < cross2 (p (i + 1) - p i) (proj_xy (cross ω (liftPt (p j) h) + τ)) := by
-    intro i j hi; rw [hνe]; have := hκ i j hi; nlinarith
+    intro i j hi; rw [hνe]; have := hκ i j hi; linarith only [this]
   have hmemb : ∀ j, liftPt (p j) 0 ∈ V := fun j =>
     hV ((mem_rightPrism p h _).mpr (Or.inl ⟨j, rfl⟩))
   have hmemt : ∀ j, liftPt (p j) h ∈ V := fun j =>
@@ -346,42 +346,42 @@ theorem hasInwardMotion_rightPrism_gen {k : ℕ} [NeZero k] (p : ZMod k → ℝ�
       intro z; rw [← hνe]; simp
     have hbm : cross2 (p j - p (j - 1)) v < 0 →
         0 < cross2 (p j - p (j - 1)) (proj_xy (cross ω (liftPt (p j) 0) + τ)) := by
-      intro hc; rw [bm]; have := hlam (j - 1) j (by rw [hsj]; exact hc); nlinarith
+      intro hc; rw [bm]; have := hlam (j - 1) j (by rw [hsj]; exact hc); linarith only [this]
     have htm : 0 < cross2 (p j - p (j - 1)) v →
         0 < cross2 (p j - p (j - 1)) (proj_xy (cross ω (liftPt (p j) h) + τ)) := by
-      intro hc; rw [bm]; have := hκ (j - 1) j (by rw [hsj]; exact hc); nlinarith
+      intro hc; rw [bm]; have := hκ (j - 1) j (by rw [hsj]; exact hc); linarith only [this]
     rcases lt_or_gt_of_ne (hsm j) with h1 | h1 <;>
       rcases lt_or_gt_of_ne (hv1 j) with h2 | h2
     · -- both edges in `B⁺`
       refine (cert_flat _ v ω τ (hmemb _) (hmemb _) hE (hbot j j h2) (hbm h1)).and ?_
       refine cert_hidden _ v ω τ (hmemb' _) (hmemb' _) (hmemb' _) hE ?_ ?_
-      · nlinarith
-      · nlinarith
+      · nlinarith only [hh, h1]
+      · nlinarith only [hh, h2]
     · -- `X`: the maximum of `⟪m, ·⟫`
       have hj := hX j h1 h2
       refine (cert_up _ v ω τ (hmemb _) (hmemt' _) ?_ ?_ (hbm h1)).and
         (cert_down _ v ω τ (hmemb' _) (hmemt _) ?_ (htop j j h2) ?_)
       · have : cross2 (p (j - 1) - p j) v = -cross2 (p j - p (j - 1)) v := by
           simp [cross2]; ring
-        rw [this]; nlinarith
-      · rw [hj]; nlinarith [hνX 0]
-      · nlinarith
-      · rw [hj]; nlinarith [hνX h]
+        rw [this]; nlinarith only [hh, h1]
+      · rw [hj]; nlinarith only [hh, hνX 0]
+      · nlinarith only [hh, h2]
+      · rw [hj]; nlinarith only [hh, hνX h]
     · -- `Y`: the minimum of `⟪m, ·⟫`
       have hj := hY j h1 h2
       refine (cert_down _ v ω τ (hmemt' _) (hmemb _) ?_ (hbot j j h2) ?_).and
         (cert_up _ v ω τ (hmemt _) (hmemb' _) ?_ ?_ (htm h1))
-      · nlinarith
-      · rw [hj]; nlinarith [hνY 0]
+      · nlinarith only [hh, h2]
+      · rw [hj]; nlinarith only [hh, hνY 0]
       · have : cross2 (p (j - 1) - p j) v = -cross2 (p j - p (j - 1)) v := by
           simp [cross2]; ring
-        rw [this]; nlinarith
-      · rw [hj]; nlinarith [hνY h]
+        rw [this]; nlinarith only [hh, h1]
+      · rw [hj]; nlinarith only [hh, hνY h]
     · -- both edges in `B⁻`
       refine (cert_hidden _ v ω τ (hmemt' _) (hmemt' _) (hmemt' _) hE ?_ ?_).and
         (cert_flat _ v ω τ (hmemt _) (hmemt _) hE (htop j j h2) (htm h1))
-      · nlinarith
-      · nlinarith
+      · nlinarith only [hh, h1]
+      · nlinarith only [hh, h2]
   obtain ⟨ε, hε, hεy⟩ := ((eventually_all.2 key).and (hex v ω τ)).exists
   refine hasInwardMotion_of_tiltCert _ (ez + ε • liftPt v 0) ?_ ω τ fun x hx => ?_
   · intro h0
@@ -453,7 +453,7 @@ private theorem hasInwardMotion_translationPrism_right (A B C w : ℝ³)
     have := hasInwardMotion_rightPrism (tri 0 c b) hp hlam
     rw [rightPrism_tri] at this
     convert this using 1
-    ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * -; tauto
   · have hp : IsCcwPolygon (tri 0 b c) := isCcwPolygon_tri (by simpa using hpos)
     have := hasInwardMotion_rightPrism (tri 0 b c) hp hlam
     rwa [rightPrism_tri] at this

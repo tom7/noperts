@@ -23,11 +23,11 @@ theorem h21b_dual {n1 n2 : ℝ³} (h : cross n1 n2 ≠ 0) :
   have hn : 0 < ⟪cross n1 n2, cross n1 n2⟫ := real_inner_self_pos.2 h
   refine ⟨-cross n2 (cross n1 n2), -cross (cross n1 n2) n1, ?_, ?_, ?_, ?_⟩
   · simp only [inner3, cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.neg_apply] at hn ⊢
-    nlinarith
+    linarith only [hn]
   · simp only [inner3, cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.neg_apply]; ring
   · simp only [inner3, cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.neg_apply]; ring
   · simp only [inner3, cross_apply_zero, cross_apply_one, cross_apply_two, PiLp.neg_apply] at hn ⊢
-    nlinarith
+    linarith only [hn]
 
 end H21
 end Minimality

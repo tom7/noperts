@@ -121,7 +121,7 @@ private theorem boxApplies_of_plate_triangle (V : Finset ℝ³)
   have hx' : x₃ = x₀ + θ * D := by rw [hθ]; field_simp; ring
   have hρ0 : 0 < ρ := by rw [hρ]; positivity
   have hr0 : 0 < r := by rw [hr]; positivity
-  have hθ0 : 0 ≤ θ := by rw [hθ]; exact div_nonneg (by linarith [hx₃.1]) hD.le
+  have hθ0 : 0 ≤ θ := by rw [hθ]; exact div_nonneg (by linarith only [hx₃.1]) hD.le
   have hθ1 : θ ≤ 1 := by rw [hθ, div_le_one hD]; linarith [hx₃.2]
   obtain ⟨σ, hσ⟩ : ∃ σ, σ = 1 - ρ - r := ⟨_, rfl⟩
   have hσ0 : 0 < σ := by rw [hσ, hρ, hr]; linarith
@@ -154,13 +154,10 @@ private theorem boxApplies_of_plate_triangle (V : Finset ℝ³)
       field_simp
       ring
   · simp only [l₁]; rw [e2, e3]
-    nlinarith only [mul_nonneg (mul_nonneg (sub_nonneg.2 ht'.2) hr0.le) hθ0,
-      mul_nonneg (sub_nonneg.2 ht'.2) hr0.le, mul_nonneg ht'.1 hr0.le,
-      mul_nonneg (sub_nonneg.2 hθ1) (mul_nonneg (sub_nonneg.2 ht'.2) hr0.le),
-      mul_nonneg (sub_nonneg.2 hs'.2) hρ0.le, hsmall, hρ, hr, hσ, hθ1, hr0, hρ0]
+    linarith only [hsmall, hρ, hr, hσ, mul_nonneg (sub_nonneg.2 hθ1) (mul_nonneg (sub_nonneg.2 ht'.2) hr0.le),
+      mul_nonneg (sub_nonneg.2 hs'.2) hρ0.le]
   · rw [e2]
-    nlinarith only [mul_nonneg (mul_nonneg (sub_nonneg.2 ht'.2) hr0.le) hθ0,
-      mul_nonneg hs'.1 hρ0.le, hsmall, hρ, hr, hσ, hr0, hθ0, hρ0]
+    linarith only [hsmall, hρ, hr, hσ, mul_nonneg (mul_nonneg (sub_nonneg.2 ht'.2) hr0.le) hθ0, mul_nonneg hs'.1 hρ0.le]
   · rw [e3]
     nlinarith only [mul_nonneg ht'.1 hr0.le, hsmall, hρ, hr, hσ, hr0]
 

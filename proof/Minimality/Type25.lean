@@ -198,13 +198,13 @@ theorem hasInwardMotion_type25 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
             field_simp; linear_combination -cA2
           by_contra hlt; push Not at hlt
           have := mul_lt_mul_of_pos_right hlt hσ2
-          linarith
+          linarith only [h, k, this]
         · rw [P4] at h
           have k : fA (x 1) / fA (x 3) * (1 - (α4 + β4 + γ4)) = -β4 := by
             field_simp; linear_combination -cA4
           by_contra hlt; push Not at hlt
           have := mul_lt_mul_of_pos_right hlt hσ4
-          linarith
+          linarith only [h, k, this]
       have hivhT1 : QD ∩ QA = {x 0} := by
         rw [inter, show ({0, 1, 3} ∩ {0, 2, 4, 6} : Finset (Fin 7)) = {0} by decide]
         simp
@@ -239,7 +239,7 @@ theorem hasInwardMotion_type25 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
         field_simp; linear_combination fD (x 6) * cA5 + fA (x 3) * cD5
       rw [k]
       have := mul_le_mul_of_nonpos_right hr hσ5.le
-      linarith
+      linarith only [hα5, this]
   · -- `P` fails at `5`: the view `Q2` along the planes of `013` and `056`
     have hq : fG (x 1) / fG (x 3) ≤ 1 := by
       rw [P5] at h5gt
@@ -247,7 +247,7 @@ theorem hasInwardMotion_type25 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
         field_simp; linear_combination -cG5
       by_contra hle; push Not at hle
       have := mul_lt_mul_of_neg_right hle hσ5
-      linarith
+      linarith only [h5gt, k, this]
     have hq0 : 0 < fG (x 1) / fG (x 3) := div_pos_of_neg_of_neg g1 g3
     have hivhT2 : QD ∩ QG = {x 0} := by
       rw [inter, show ({0, 1, 3} ∩ {0, 5, 6} : Finset (Fin 7)) = {0} by decide]
@@ -283,14 +283,14 @@ theorem hasInwardMotion_type25 (x : Fin 7 → ℝ³) (hx : Function.Injective x)
         field_simp; linear_combination fD (x 6) * cG2 + fG (x 3) * cD2
       rw [k]
       have := mul_le_mul_of_nonneg_right hq hσ2.le
-      linarith
+      linarith only [hα2, this]
     · rw [e2' 4, e1' 4]
       have k : fG (x 4) / fG (x 3) + fD (x 4) / fD (x 6) =
           fG (x 1) / fG (x 3) * (1 - (α4 + β4 + γ4)) + β4 + γ4 := by
         field_simp; linear_combination fD (x 6) * cG4 + fG (x 3) * cD4
       rw [k]
       have := mul_le_mul_of_nonneg_right hq hσ4.le
-      linarith
+      linarith only [hα4, this]
 
 end Minimality
 

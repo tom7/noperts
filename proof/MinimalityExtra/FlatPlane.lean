@@ -40,13 +40,13 @@ private theorem two_dirs_bound (α β α' β' p q : ℝ) (h1 : α ^ 2 + β ^ 2 =
     linear_combination
       ((p ^ 2 + q ^ 2) / 2 - (α' * p + β' * q) ^ 2 + (α' ^ 2 + β' ^ 2) * (p ^ 2 + q ^ 2) / 2) * h1
       + ((p ^ 2 + q ^ 2) / 2 - (α * p + β * q) ^ 2 + (α ^ 2 + β ^ 2) * (p ^ 2 + q ^ 2) / 2) * h2
-  have hQ1 : A * B - A' * B' ≤ p ^ 2 + q ^ 2 := by nlinarith [sq_nonneg (A - B), sq_nonneg (A' + B')]
+  have hQ1 : A * B - A' * B' ≤ p ^ 2 + q ^ 2 := by linarith only [hA, hB, sq_nonneg (A - B), sq_nonneg (A' + B')]
   have hQ2 : -(A * B - A' * B') ≤ p ^ 2 + q ^ 2 := by
-    nlinarith [sq_nonneg (A + B), sq_nonneg (A' - B')]
+    linarith only [hA, hB, sq_nonneg (A + B), sq_nonneg (A' - B')]
   rw [key]
   rcases le_total 0 (α * α' + β * β') with hν | hν
-  · rw [abs_of_nonneg hν]; nlinarith [mul_le_mul_of_nonneg_left hQ1 hν]
-  · rw [abs_of_nonpos hν]; nlinarith [mul_le_mul_of_nonneg_left hQ2 (neg_nonneg.2 hν)]
+  · rw [abs_of_nonneg hν]; linarith only [mul_le_mul_of_nonneg_left hQ1 hν]
+  · rw [abs_of_nonpos hν]; linarith only [mul_le_mul_of_nonneg_left hQ2 (neg_nonneg.2 hν)]
 
 /-- Mathlib's bound gives the rational constant `1 - 2 / K^2`. -/
 private theorem cos_pi_div_le (K : ℕ) (hK : 1 ≤ K) :
@@ -71,7 +71,7 @@ private theorem abs_cos_mul_pi_div_le {d M : ℕ} (hd1 : 1 ≤ d) (hdM : d ≤ M
     simp only [θ]; exact div_le_div_of_nonneg_right (le_mul_of_one_le_left hpi.le hd1') hKpos.le
   have hθ_hi : θ ≤ Real.pi := by
     simp only [θ]; rw [div_le_iff₀ hKpos]
-    nlinarith [show (d : ℝ) ≤ K by linarith]
+    nlinarith only [hpi, hdM']
   have hcos_bound : Real.cos (Real.pi / K) ≤ 1 - 2 / K ^ 2 := by
     simpa [K] using cos_pi_div_le (M + 1) (by omega)
   rcases le_total 0 (Real.cos θ) with hpos | hneg
@@ -80,7 +80,7 @@ private theorem abs_cos_mul_pi_div_le {d M : ℕ} (hd1 : 1 ≤ d) (hdM : d ≤ M
   · rw [abs_of_nonpos hneg, ← Real.cos_pi_sub]
     have hsub_lo : Real.pi / K ≤ Real.pi - θ := by
       simp only [θ]; rw [le_sub_iff_add_le]; field_simp
-      nlinarith [show (d : ℝ) + 1 ≤ K by linarith]
+      linarith only [hdM']
     have hsub_hi : Real.pi - θ ≤ Real.pi := sub_le_self _ (by positivity)
     exact (Real.cos_le_cos_of_nonneg_of_le_pi (by positivity) hsub_hi hsub_lo).trans hcos_bound
 
@@ -115,11 +115,9 @@ theorem exists_dir_small_dots {ι : Type*} (S : Finset ι) (p q : ι → ℝ) (R
   have hkj : lam * R < |α j * p k + β j * q k| := (hf j).2
   have hkl : lam * R < |α l * p k + β l * q k| := by simpa [k, ← hfeq] using (hf l).2
   have hsqj : (lam * R) ^ 2 < (α j * p k + β j * q k) ^ 2 := by
-    nlinarith [sq_abs (α j * p k + β j * q k), abs_nonneg (α j * p k + β j * q k),
-      mul_nonneg hlam0 hR0]
+    nlinarith only [hkj, sq_abs (α j * p k + β j * q k), mul_nonneg hlam0 hR0]
   have hsql : (lam * R) ^ 2 < (α l * p k + β l * q k) ^ 2 := by
-    nlinarith [sq_abs (α l * p k + β l * q k), abs_nonneg (α l * p k + β l * q k),
-      mul_nonneg hlam0 hR0]
+    nlinarith only [hkl, sq_abs (α l * p k + β l * q k), mul_nonneg hlam0 hR0]
   have h2dirs := two_dirs_bound (α j) (β j) (α l) (β l) (p k) (q k)
     (Real.cos_sq_add_sin_sq _) (Real.cos_sq_add_sin_sq _)
   have hdot : α j * α l + β j * β l = Real.cos (((l - j : ℕ) : ℝ) * Real.pi / K) := by
@@ -146,8 +144,8 @@ theorem exists_dir_small_dots {ι : Type*} (S : Finset ι) (p q : ι → ℝ) (R
       simp only [lam]
       have : 2 * (1 - 1 / (2 * K ^ 2)) ^ 2 - (2 - 2 / K ^ 2) = 1 / (2 * K ^ 4) := by
         field_simp; ring
-      nlinarith [show (0 : ℝ) < 1 / (2 * K ^ 4) by positivity]
-    nlinarith [sq_nonneg R]
+      linarith only [this, show (0 : ℝ) < 1 / (2 * K ^ 4) by positivity]
+    nlinarith only [hsqj, hsql, hupper, hlam_sq, sq_nonneg R]
   linarith
 
 end ArcLemma

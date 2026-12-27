@@ -149,7 +149,7 @@ theorem eventually_tiltCert_axle_hidden (hv : v ∈ V) (hA : A ∈ V) (hB : B �
     ∀ᶠ ε in 𝓝[>] (0 : ℝ), TiltCert V (u₀ + ε • d) ω τ (v - h • u₀) := by
   have e1 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < det3 (A - v) ((v - h • u₀) - v) (u₀ + ε • d) := by
     filter_upwards [self_mem_nhdsWithin] with ε hε
-    rw [det3_axle_A]; nlinarith [mul_pos hε (neg_pos.mpr h1)]
+    rw [det3_axle_A]; linarith only [mul_pos hε (neg_pos.mpr h1)]
   have e3 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < det3 (v - B) ((v - h • u₀) - B) (u₀ + ε • d) := by
     filter_upwards [self_mem_nhdsWithin] with ε hε
     rw [det3_axle_B]; nlinarith [mul_pos hε (neg_pos.mpr h2)]
@@ -224,14 +224,14 @@ theorem edge_middle_sign {e G P h k δ : ℝ} (hδ : δ ≠ 0) (he : e ≠ 0) (h
       by_contra hneg
       push Not at hneg
       have : (δ * G) * (e * e) < 0 := mul_neg_of_neg_of_pos hneg he2
-      nlinarith
+      linarith only [h0, this]
     · have hG : 0 ≤ δ * G := by
         have h0 : 0 ≤ (δ * e) * (e * G) := mul_nonneg_of_nonpos_of_nonpos hn.le heG
         have he2 : 0 < e * e := mul_self_pos.mpr he
         by_contra hneg
         push Not at hneg
         have : (δ * G) * (e * e) < 0 := mul_neg_of_neg_of_pos hneg he2
-        nlinarith
+        linarith only [h0, this]
       rcases hk with rfl | ⟨rfl, hkh⟩
       · simpa using hP
       · have : (δ * k) * (δ * G) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg hkh.le hG
@@ -270,7 +270,7 @@ private theorem eventually_tiltCert_middleA (hc : v - k • u₀ ∈ V) (hA : A 
   rcases edge_middle_sign hδ he heG hvA hk with h1 | ⟨h1, h2, h3⟩
   · exact Or.inl h1
   · refine Or.inr ⟨h1, ?_⟩
-    nlinarith [mul_pos (show 0 < 1 - s by linarith) h3, mul_pos hs0 hAA]
+    linarith only [h2, mul_pos (show 0 < 1 - s by linarith) h3, mul_pos hs0 hAA]
 
 /-- A middle on the face over `[b, p]`, over the chord from `B` to `c = v − k u₀`. -/
 private theorem eventually_tiltCert_middleB (hc : v - k • u₀ ∈ V) (hA : A ∈ V) (hB : B ∈ V)
@@ -286,7 +286,7 @@ private theorem eventually_tiltCert_middleB (hc : v - k • u₀ ∈ V) (hA : A 
   rcases edge_middle_sign hδ he heG hvB hk with h1 | ⟨h1, h2, h3⟩
   · exact Or.inl h1
   · refine Or.inr ⟨h1, ?_⟩
-    nlinarith [mul_pos (show 0 < 1 - s by linarith) hBB, mul_pos hs0 h3]
+    linarith only [h2, mul_pos (show 0 < 1 - s by linarith) hBB, mul_pos hs0 h3]
 
 /-- Every middle gets a certificate at a tilt with the exposure signs chosen
 against the depth derivatives `G_j` (Lemma F (i)). -/
@@ -334,12 +334,12 @@ theorem exists_tilt_axle (V : Finset ℝ³) (u₀ ω τ v A B : ℝ³) (h : ℝ)
   · -- sector `S+` of `v`: `w` hidden
     refine ⟨h • ((A - v) + (B - v)), ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩
     · rw [det3_sym_A]; exact neg_ne_zero.mpr (mul_ne_zero hh hC.ne')
-    · rw [det3_sym_A]; nlinarith
+    · rw [det3_sym_A]; nlinarith only [hC, s1]
     · rw [det3_sym_B]; exact neg_ne_zero.mpr (mul_ne_zero hh hC.ne')
-    · rw [det3_sym_B]; nlinarith
+    · rw [det3_sym_B]; nlinarith only [hC, s2]
     · refine eventually_tiltCert_axle_hidden hv hA hB hC ?_ ?_
-      · rw [det3_sym_A]; nlinarith
-      · rw [det3_sym_B]; nlinarith
+      · rw [det3_sym_A]; linarith only [hhC]
+      · rw [det3_sym_B]; linarith only [hhC]
   · -- a mixed sector: face 2 switched, `d` near the ray `h (B − v)`
     push Not at s2
     have hw2 : 0 < det3 (v - B) (cross ω (v - h • u₀) + τ) u₀ := by rw [hψ2]; linarith
@@ -349,12 +349,12 @@ theorem exists_tilt_axle (V : Finset ℝ³) (u₀ ω τ v A B : ℝ³) (h : ℝ)
     have hη' : (0 : ℝ) < η := hη
     refine ⟨h • ((B - v) - η • (A - v)), ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩
     · rw [det3_mixB_A]; exact neg_ne_zero.mpr (mul_ne_zero hh hC.ne')
-    · rw [det3_mixB_A]; nlinarith
+    · rw [det3_mixB_A]; nlinarith only [hC, s1]
     · rw [det3_mixB_B]; exact mul_ne_zero hη'.ne' (mul_ne_zero hh hC.ne')
-    · rw [det3_mixB_B]; nlinarith [mul_pos hη' hC]
+    · rw [det3_mixB_B]; nlinarith only [s2, mul_pos hη' hC]
     · refine eventually_tiltCert_axle_before hv hB ?_ hw2 ?_
-      · rw [det3_mixB_B]; nlinarith [mul_pos hη' hhC]
-      · rw [det3_mixB_vel]; nlinarith [mul_self_pos.mpr hh]
+      · rw [det3_mixB_B]; linarith only [mul_pos hη' hhC]
+      · rw [det3_mixB_vel]; nlinarith only [hC, hhC, hηQ]
   · -- a mixed sector: face 1 switched, `d` near the ray `h (A − v)`
     push Not at s1
     have hw1 : 0 < det3 (A - v) (cross ω (v - h • u₀) + τ) u₀ := by rw [hψ1]; linarith
@@ -364,19 +364,19 @@ theorem exists_tilt_axle (V : Finset ℝ³) (u₀ ω τ v A B : ℝ³) (h : ℝ)
     have hη' : (0 : ℝ) < η := hη
     refine ⟨h • ((A - v) - η • (B - v)), ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩
     · rw [det3_mixA_A]; exact mul_ne_zero hη'.ne' (mul_ne_zero hh hC.ne')
-    · rw [det3_mixA_A]; nlinarith [mul_pos hη' hC]
+    · rw [det3_mixA_A]; nlinarith only [s1, mul_pos hη' hC]
     · rw [det3_mixA_B]; exact neg_ne_zero.mpr (mul_ne_zero hh hC.ne')
-    · rw [det3_mixA_B]; nlinarith
+    · rw [det3_mixA_B]; nlinarith only [hC, s2]
     · refine eventually_tiltCert_axle_after hv hA ?_ hw1 ?_
-      · rw [det3_mixA_A]; nlinarith [mul_pos hη' hhC]
-      · rw [det3_mixA_vel]; nlinarith [mul_self_pos.mpr hh]
+      · rw [det3_mixA_A]; linarith only [mul_pos hη' hhC]
+      · rw [det3_mixA_vel]; nlinarith only [hC, hhC, hηQ]
   · -- sector `S−` of `v`: both faces switched, `w` the corner between `B` and `A`
     push Not at s1 s2
     refine ⟨(-h) • ((A - v) + (B - v)), ⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_⟩
     · rw [det3_sym_A]; exact neg_ne_zero.mpr (mul_ne_zero (neg_ne_zero.mpr hh) hC.ne')
-    · rw [det3_sym_A]; nlinarith
+    · rw [det3_sym_A]; nlinarith only [hC, s1]
     · rw [det3_sym_B]; exact neg_ne_zero.mpr (mul_ne_zero (neg_ne_zero.mpr hh) hC.ne')
-    · rw [det3_sym_B]; nlinarith
+    · rw [det3_sym_B]; nlinarith only [hC, s2]
     · exact eventually_tiltCert_axle_corner hA hB hC (by rw [hψ1]; linarith) (by rw [hψ2]; linarith)
 
 /-! ### Theorem 8.9 -/

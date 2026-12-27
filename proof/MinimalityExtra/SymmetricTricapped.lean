@@ -128,10 +128,10 @@ theorem cap_signs {a b c d f0 g1 g2 h1 h2 k0 k1 : ℝ} (e1 : a * f0 < 0) (hf : f
     (e2 : c * g1 + d * g2 = 0) (hg1 : g1 < 0) (hg2 : g2 < 0)
     (e3 : b * h1 + d * h2 = 0) (hh1 : h1 < 0) (hh2 : h2 < 0)
     (e4 : a * k0 + d * k1 = 0) (hk0 : k0 < 0) (hk1 : k1 < 0) : 0 < a ∧ 0 < b ∧ 0 < c ∧ d < 0 := by
-  have ha : 0 < a := by by_contra h; nlinarith
-  have hd : d < 0 := by by_contra h; nlinarith [mul_pos_of_neg_of_neg (neg_lt_zero.2 ha) hk0]
-  have hc : 0 < c := by by_contra h; nlinarith [mul_pos_of_neg_of_neg hd hg2]
-  have hb : 0 < b := by by_contra h; nlinarith [mul_pos_of_neg_of_neg hd hh2]
+  have ha : 0 < a := by by_contra h; nlinarith only [e1, hf, h]
+  have hd : d < 0 := by by_contra h; nlinarith only [e4, hk1, h, mul_pos_of_neg_of_neg (neg_lt_zero.2 ha) hk0]
+  have hc : 0 < c := by by_contra h; nlinarith only [e2, hg1, h, mul_pos_of_neg_of_neg hd hg2]
+  have hb : 0 < b := by by_contra h; nlinarith only [e3, hh1, h, mul_pos_of_neg_of_neg hd hh2]
   exact ⟨ha, hb, hc, hd⟩
 
 /-- Two caps, with coordinates `a, p, q, r` and `a', p', q', r'`, on no common supporting plane. -/
@@ -145,10 +145,10 @@ theorem two_caps {a p q r a' p' q' r' u v f0 f1 f2 f3 : ℝ} (ha : 0 < a) (hp : 
       have := mul_neg_of_pos_of_neg hq e'
       linear_combination this - q' * e
     by_contra h
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos (not_lt.1 h) hu.le]
+    linarith only [this, mul_nonneg_of_nonpos_of_nonpos (not_lt.1 h) hu.le]
   have hpq : 0 < p * q' := mul_pos_of_neg_of_neg hp hq'
   have hs : 0 < p' * q + p * q' := by linarith
-  have ht : 0 < -(2 * p * q) := by nlinarith [mul_pos_of_neg_of_neg hp (neg_lt_zero.2 hq)]
+  have ht : 0 < -(2 * p * q) := by linarith only [mul_pos_of_neg_of_neg hp (neg_lt_zero.2 hq)]
   have c0 : 0 < (p' * q + p * q') * a + -(2 * p * q) * a' := by positivity
   have c3 : 0 < (p' * q + p * q') * r + -(2 * p * q) * r' := by positivity
   have c1 : 0 < -p * (q * p' - p * q') := mul_pos (neg_pos.2 hp) d
@@ -566,7 +566,7 @@ theorem isLocallyRupert_of_swap (hx : ConvexIndependent ℝ x) (g : ℝ³ →ᵃ
     rw [ht] at h
     simp only [inner_smul_left, inner_smul_right, RCLike.conj_to_real] at h
     apply mul_left_cancel₀ t0
-    linarith
+    linarith only [h]
   refine MirrorThree.mirrorWithThreeVerticesIsLocallyRupert x (r • a) (r * ⟪a, x 0⟫) hx ?_ ?_ ?_ ?_ ?_ ?_ hm
   · rw [norm_smul, hr, norm_inv, norm_norm, inv_mul_cancel₀ (norm_ne_zero_iff.2 a0)]
   · rw [real_inner_smul_left]

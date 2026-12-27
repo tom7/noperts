@@ -12,9 +12,9 @@ namespace Minimality.MidG0SeamT1B
 
 open scoped RealInnerProductSpace Topology
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0
-  Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.MidG0SeamT1
+    Minimality.T24.SAT Minimality.LexCell
+  Minimality.MidAssembly
+    Minimality.MidG0SeamT1
 
 section
 variable {x : Fin 7 → ℝ³}
@@ -206,99 +206,6 @@ private theorem robUniLex_125346 (z : ZMod 6 → ℝ × ℝ × ℝ)
 section
 variable {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
 
-/-- Case III leaf: `q46 > 0`, `s > 1`; view `(x0 - x6, x6 - x4, x2 - x0)`, rim `1 2 3 4 0 6`. -/
-private theorem leafIII (hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0) (hG2 : ⟪F.N 6, x 6 - x 4⟫ = 0)
-    (h61 : ⟪x 6, x 0 - x 6⟫ < ⟪x 1, x 0 - x 6⟫) (h12 : ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫)
-    (h23 : ⟪x 2, x 0 - x 6⟫ < ⟪x 3, x 0 - x 6⟫) (h34 : ⟪x 3, x 0 - x 6⟫ < ⟪x 4, x 0 - x 6⟫)
-    (h40 : ⟪x 4, x 0 - x 6⟫ < ⟪x 0, x 0 - x 6⟫) (h60 : ⟪x 6, x 0 - x 6⟫ < ⟪x 0, x 0 - x 6⟫) :
-    HasInwardMotion (univ.image x) := by
-  let U0 : Finset (Fin 9) := {0, 1, 2, 3, 6}
-  let Dn0 : Finset (Fin 9) := {4, 5, 7, 8}
-  have hcyc : S0xCycUD s0x_S24 c123406 U0 Dn0 := by decide
-  refine LexCell.hasInwardMotion_of_lexCell (by norm_num : 4 ≤ 6) F
-    (EdgeViewLink.inj_of_fac24 F) inj_c123406 hcyc (x 0 - x 6) (x 6 - x 4) (x 2 - x 0) ?_ ?_ ?_
-  · intro t ht
-    simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 0 0 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 0 6 (by decide))
-    · refine Or.inr ⟨?_, Or.inl ?_⟩
-      · rw [F.inner_sub, F.zero 1 0 (by decide), F.zero 1 6 (by decide), sub_zero]
-      · rw [F.inner_sub, F.zero 1 6 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 1 4 (by decide))
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 2 0 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 2 6 (by decide))
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 3 0 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 3 6 (by decide))
-    · refine Or.inr ⟨hG1, Or.inr ⟨hG2, ?_⟩⟩
-      rw [F.inner_sub, F.zero 6 2 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 6 0 (by decide))
-  · intro t ht
-    simp only [Dn0, Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl
-    · refine Or.inr ⟨?_, Or.inr ⟨?_, ?_⟩⟩
-      · rw [F.inner_sub, F.zero 4 0 (by decide), F.zero 4 6 (by decide), sub_zero, neg_zero]
-      · rw [F.inner_sub, F.zero 4 6 (by decide), F.zero 4 4 (by decide), sub_zero, neg_zero]
-      · rw [F.inner_sub, F.zero 4 0 (by decide), sub_zero, neg_pos]; exact F.neg 4 2 (by decide)
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 5 6 (by decide), sub_zero, neg_pos]; exact F.neg 5 0 (by decide)
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 7 6 (by decide), sub_zero, neg_pos]; exact F.neg 7 0 (by decide)
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 8 6 (by decide), sub_zero, neg_pos]; exact F.neg 8 0 (by decide)
-  · refine robUniLex_123406 _ (lexLt_s181 ?_) (lexLt_s181 ?_) (lexLt_s181 ?_) (lexLt_s181 ?_)
-      (lexLt_s181 ?_) (lexLt_s181 ?_)
-    · simpa [c123406] using h61
-    · simpa [c123406] using h12
-    · simpa [c123406] using h23
-    · simpa [c123406] using h34
-    · simpa [c123406] using h40
-    · simpa [c123406] using h60
-
-/-- Case II leaf: `q46 > 0`, `s < 1`; view `(x0 - x6, x0 - x5, 0)`, rim `1 2 5 3 4 6`. -/
-private theorem leafII (hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0)
-    (h61 : ⟪x 6, x 0 - x 6⟫ < ⟪x 1, x 0 - x 6⟫) (h12 : ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫)
-    (h25 : ⟪x 2, x 0 - x 6⟫ < ⟪x 5, x 0 - x 6⟫) (h35 : ⟪x 3, x 0 - x 6⟫ < ⟪x 5, x 0 - x 6⟫)
-    (h43 : ⟪x 4, x 0 - x 6⟫ < ⟪x 3, x 0 - x 6⟫) (h64 : ⟪x 6, x 0 - x 6⟫ < ⟪x 4, x 0 - x 6⟫) :
-    HasInwardMotion (univ.image x) := by
-  let U0 : Finset (Fin 9) := {0, 1, 2, 3, 4}
-  let Dn0 : Finset (Fin 9) := {5, 6, 7, 8}
-  have hcyc : S0xCycUD s0x_S24 c125346 U0 Dn0 := by decide
-  refine LexCell.hasInwardMotion_of_lexCell (by norm_num : 4 ≤ 6) F
-    (EdgeViewLink.inj_of_fac24 F) inj_c125346 hcyc (x 0 - x 6) (x 0 - x 5) 0 ?_ ?_ ?_
-  · intro t ht
-    simp only [U0, Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl | rfl
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 0 0 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 0 6 (by decide))
-    · refine Or.inr ⟨?_, Or.inl ?_⟩
-      · rw [F.inner_sub, F.zero 1 0 (by decide), F.zero 1 6 (by decide), sub_zero]
-      · rw [F.inner_sub, F.zero 1 0 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 1 5 (by decide))
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 2 0 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 2 6 (by decide))
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 3 0 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 3 6 (by decide))
-    · refine Or.inr ⟨?_, Or.inl ?_⟩
-      · rw [F.inner_sub, F.zero 4 0 (by decide), F.zero 4 6 (by decide), sub_zero]
-      · rw [F.inner_sub, F.zero 4 0 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 4 5 (by decide))
-  · intro t ht
-    simp only [Dn0, Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl | rfl | rfl
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 5 6 (by decide), sub_zero, neg_pos]; exact F.neg 5 0 (by decide)
-    · refine Or.inr ⟨?_, Or.inl ?_⟩
-      · rw [hG1, neg_zero]
-      · rw [F.inner_sub, F.zero 6 5 (by decide), sub_zero, neg_pos]; exact F.neg 6 0 (by decide)
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 7 6 (by decide), sub_zero, neg_pos]; exact F.neg 7 0 (by decide)
-    · refine Or.inl ?_
-      rw [F.inner_sub, F.zero 8 6 (by decide), sub_zero, neg_pos]; exact F.neg 8 0 (by decide)
-  · refine robUniLex_125346 _ (lexLt_s181 ?_) (lexLt_s181 ?_) (lexLt_s181 ?_) (lexLt_s181 ?_)
-      (lexLt_s181 ?_) (lexLt_s181 ?_)
-    · simpa [c125346] using h61
-    · simpa [c125346] using h12
-    · simpa [c125346] using h25
-    · simpa [c125346] using h35
-    · simpa [c125346] using h43
-    · simpa [c125346] using h64
 end
 
 end
@@ -526,156 +433,7 @@ section
 variable {x : Fin 7 → ℝ³}
 
 set_option maxHeartbeats 2000000 in
-/-- **Case I** (`q46 ≤ 0`).  Residue hypothesis `hRes`: for `s > 1`, facet `H` is up at the view. -/
-private theorem caseI (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0))
-    (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0) (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
-    (ha5 : ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0) (ha0 : ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0)
-    (hq : ⟪x 4 - x 0, x 6 - x 0⟫ ≤ 0)
-    (hRes : 1 < s → 0 ≤ ⟪F.N 7, x 5 - x 0⟫) : HasInwardMotion (univ.image x) := by
-  obtain ⟨al, be, hal, hbe, hsum, hsal, hu, ha, hb, hG4, hG6⟩ := t1_core F hs rfl hx3 hE0 h5 ha5 ha0
-  have hx := EdgeViewLink.inj_of_fac24 F
-  have ne : ∀ i j : Fin 7, i ≠ j → x i - x j ≠ 0 :=
-    fun i j h => sub_ne_zero.mpr (fun h' => h (hx h'))
-  have n5pos : 0 < ⟪x 5 - x 0, x 5 - x 0⟫ := real_inner_self_pos.mpr (ne 5 0 (by decide))
-  have n4pos : 0 < ⟪x 4 - x 0, x 4 - x 0⟫ := real_inner_self_pos.mpr (ne 4 0 (by decide))
-  have ha' : ⟪x 4 - x 0, x 5 - x 0⟫ = 0 := (real_inner_comm (x 4 - x 0) (x 5 - x 0)).symm.trans ha
-  have hb' : ⟪x 6 - x 0, x 5 - x 0⟫ = 0 := (real_inner_comm (x 6 - x 0) (x 5 - x 0)).symm.trans hb
-  have hq' : ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 6 - x 0⟫ := real_inner_comm (x 4 - x 0) (x 6 - x 0)
-  have hx2 : x 2 - x 0 = (s - al) • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0) + (-be) • (x 6 - x 0) := by
-    ext i
-    have h1 := congrArg (fun v : ℝ³ => v i) hx3
-    have h2 := congrArg (fun v : ℝ³ => v i) hu
-    simp only [PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at h1 h2 ⊢
-    linarith
-  have P5_3 : ⟪x 3 - x 0, x 5 - x 0⟫ = ⟪x 5 - x 0, x 5 - x 0⟫ := by
-    rw [hx3, inn_comb2, ha']; ring
-  have P5_2 : ⟪x 2 - x 0, x 5 - x 0⟫ = ⟪x 5 - x 0, x 5 - x 0⟫ := by
-    rw [hx2, inn_comb, ha', hb']; ring
-  have P4_2 : ⟪x 2 - x 0, x 4 - x 0⟫ =
-      (s - al) * ⟪x 4 - x 0, x 4 - x 0⟫ + (-be) * ⟪x 4 - x 0, x 6 - x 0⟫ := by
-    rw [hx2, inn_comb, ha, hq']; ring
-  have P4_3 : ⟪x 3 - x 0, x 4 - x 0⟫ = s * ⟪x 4 - x 0, x 4 - x 0⟫ := by
-    rw [hx3, inn_comb2, ha]; ring
-  have trd : ∀ (i j : Fin 7) (E : ℝ³), ⟪x i, E⟫ - ⟪x j, E⟫ = ⟪x i - x 0, E⟫ - ⟪x j - x 0, E⟫ := by
-    intro i j E; simp only [inner_sub_left]; ring
-  have fin' : ∀ (t : Fin 9) (a b : Fin 7), ⟪x a - x b, F.N t⟫ = F.f t (x a) - F.f t (x b) :=
-    fun t a b => by rw [real_inner_comm]; exact F.inner_sub t a b
-  have cne := cne_of F
-  -- K1, K2
-  have hN4a : ⟪F.N 4, x 4 - x 0⟫ = 0 := perp24 F 4 4 0 (by decide) (by decide)
-  have hN4b : ⟪F.N 4, x 6 - x 0⟫ = 0 := perp24 F 4 6 0 (by decide) (by decide)
-  have pid1 := CSLCorner.par_id cne ha hb hN4a hN4b (x 1 - x 0)
-  have e5N4 : ⟪x 5 - x 0, F.N 4⟫ = F.f 4 (x 5) := by
-    rw [fin', F.zero 4 0 (by decide), sub_zero]
-  have e1N4 : ⟪x 1 - x 0, F.N 4⟫ = F.f 4 (x 1) := by
-    rw [fin', F.zero 4 0 (by decide), sub_zero]
-  rw [e5N4, e1N4] at pid1
-  have f45 := F.neg 4 5 (by decide)
-  have f41 := F.neg 4 1 (by decide)
-  have hZ1 : 0 < ⟪x 1 - x 0, x 5 - x 0⟫ := by
-    by_contra hneg; push Not at hneg
-    linarith [mul_nonneg_of_nonpos_of_nonpos hneg f45.le, mul_pos n5pos (neg_pos.mpr f41)]
-  have hN6a : ⟪F.N 6, x 6 - x 0⟫ = 0 := hG6
-  have pid2 := CSLCorner.par_id cne ha hb hG4 hG6 (x 2 - x 1)
-  have e5N6 : ⟪x 5 - x 0, F.N 6⟫ = -F.f 6 (x 0) := by
-    rw [fin', F.zero 6 5 (by decide)]; ring
-  have e21N6 : ⟪x 2 - x 1, F.N 6⟫ = -F.f 6 (x 1) := by
-    rw [fin', F.zero 6 2 (by decide)]; ring
-  rw [e5N6, e21N6] at pid2
-  have f60 := F.neg 6 0 (by decide)
-  have f61 := F.neg 6 1 (by decide)
-  have hZ2 : 0 < ⟪x 2 - x 1, x 5 - x 0⟫ := by
-    by_contra hneg; push Not at hneg
-    linarith [mul_nonneg (neg_nonneg.mpr hneg) (neg_nonneg.mpr f60.le), mul_pos n5pos (neg_pos.mpr f61)]
-  have d12' : ⟪x 2 - x 1, x 5 - x 0⟫ = ⟪x 2 - x 0, x 5 - x 0⟫ - ⟪x 1 - x 0, x 5 - x 0⟫ := by
-    simp only [inner_sub_left]; ring
-  have l61 : LexLt3 (Tr199 x 6) (Tr199 x 1) :=
-    lexLt_s181 (by show ⟪x 6, x 5 - x 0⟫ < ⟪x 1, x 5 - x 0⟫; linarith [trd 1 6 (x 5 - x 0)])
-  have l12 : LexLt3 (Tr199 x 1) (Tr199 x 2) :=
-    lexLt_s181 (by show ⟪x 1, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫; linarith [trd 2 1 (x 5 - x 0)])
-  have l25 : LexLt3 (Tr199 x 2) (Tr199 x 5) :=
-    lexEqLt_s181 (by show ⟪x 2, x 5 - x 0⟫ = ⟪x 5, x 5 - x 0⟫; linarith [trd 2 5 (x 5 - x 0)])
-      (by show ⟪x 2, x 4 - x 0⟫ < ⟪x 5, x 4 - x 0⟫
-          linarith [trd 5 2 (x 4 - x 0), mul_pos (sub_pos.mpr hsal) n4pos,
-            mul_nonneg_of_nonpos_of_nonpos hbe.le hq])
-  have l53 : LexLt3 (Tr199 x 5) (Tr199 x 3) :=
-    lexEqLt_s181 (by show ⟪x 5, x 5 - x 0⟫ = ⟪x 3, x 5 - x 0⟫; linarith [trd 5 3 (x 5 - x 0)])
-      (by show ⟪x 5, x 4 - x 0⟫ < ⟪x 3, x 4 - x 0⟫
-          linarith [trd 3 5 (x 4 - x 0), mul_pos hs n4pos])
-  have l43 : LexLt3 (Tr199 x 4) (Tr199 x 3) :=
-    lexLt_s181 (by show ⟪x 4, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫; linarith [trd 3 4 (x 5 - x 0)])
-  have l64 : LexLt3 (Tr199 x 6) (Tr199 x 4) :=
-    lexEqLt_s181 (by show ⟪x 6, x 5 - x 0⟫ = ⟪x 4, x 5 - x 0⟫; linarith [trd 6 4 (x 5 - x 0)])
-      (by show ⟪x 6, x 4 - x 0⟫ < ⟪x 4, x 4 - x 0⟫
-          linarith [trd 4 6 (x 4 - x 0)])
-  have l63 : LexLt3 (Tr199 x 6) (Tr199 x 3) :=
-    lexLt_s181 (by show ⟪x 6, x 5 - x 0⟫ < ⟪x 3, x 5 - x 0⟫; linarith [trd 3 6 (x 5 - x 0)])
-  have l62 : LexLt3 (Tr199 x 6) (Tr199 x 2) :=
-    lexLt_s181 (by show ⟪x 6, x 5 - x 0⟫ < ⟪x 2, x 5 - x 0⟫; linarith [trd 2 6 (x 5 - x 0)])
-  -- facets F, H, I
-  have hF3 : 0 < ⟪F.N 5, x 2 - x 3⟫ := by
-    rw [F.inner_sub, F.zero 5 2 (by decide), zero_sub]; exact neg_pos.mpr (F.neg 5 3 (by decide))
-  have hm7 : 0 < -F.f 7 (x 0) := neg_pos.mpr (F.neg 7 0 (by decide))
-  have hm8 : 0 < -F.f 8 (x 0) := neg_pos.mpr (F.neg 8 0 (by decide))
-  have h7_6 : ⟪F.N 7, x 6 - x 0⟫ = -F.f 7 (x 0) := by
-    rw [F.inner_sub, F.zero 7 6 (by decide)]; ring
-  have h7_3 : ⟪F.N 7, x 3 - x 0⟫ = -F.f 7 (x 0) := by
-    rw [F.inner_sub, F.zero 7 3 (by decide)]; ring
-  have h7u : ⟪F.N 7, x 3 - x 2⟫ = 0 := perp24 F 7 3 2 (by decide) (by decide)
-  have c1 : ⟪F.N 7, x 3 - x 2⟫ = al * ⟪F.N 7, x 4 - x 0⟫ + be * ⟪F.N 7, x 6 - x 0⟫ := by
-    rw [hu, inner_add_right, real_inner_smul_right, real_inner_smul_right]
-  have c2 : ⟪F.N 7, x 3 - x 0⟫ = s * ⟪F.N 7, x 4 - x 0⟫ + 1 * ⟪F.N 7, x 5 - x 0⟫ := by
-    rw [hx3, inner_add_right, real_inner_smul_right, real_inner_smul_right]
-  have E1 : al * ⟪F.N 7, x 4 - x 0⟫ + be * (-F.f 7 (x 0)) = 0 := by
-    have := c1; rw [h7u, h7_6] at this; linarith
-  have E2 : -F.f 7 (x 0) = s * ⟪F.N 7, x 4 - x 0⟫ + 1 * ⟪F.N 7, x 5 - x 0⟫ := by
-    have := c2; rw [h7_3] at this; exact this
-  have hn4' : 0 < ⟪F.N 7, x 4 - x 0⟫ := by
-    have h1 : 0 < al * ⟪F.N 7, x 4 - x 0⟫ := by
-      have := mul_pos (neg_pos.mpr hbe) hm7; linarith
-    exact (pos_iff_pos_of_mul_pos h1).mp hal
-  have hn5H : 0 ≤ ⟪F.N 7, x 5 - x 0⟫ := by
-    by_cases hs1 : s ≤ 1
-    · have e : al * ⟪F.N 7, x 5 - x 0⟫ = (-F.f 7 (x 0)) * (al + s * be) := by
-        linear_combination (-al) * E2 - s * E1
-      have h2 : 0 < (-F.f 7 (x 0)) * (al + s * be) := by
-        have : 0 < al + s * be := by linarith [mul_nonneg (sub_nonneg.2 hs1) (neg_nonneg.2 hbe.le)]
-        exact mul_pos hm7 this
-      have h3 : 0 < al * ⟪F.N 7, x 5 - x 0⟫ := by rw [e]; exact h2
-      exact ((pos_iff_pos_of_mul_pos h3).mp hal).le
-    · exact hRes (not_le.mp hs1)
-  have hH : LexPos3 ⟪F.N 7, x 5 - x 0⟫ ⟪F.N 7, x 4 - x 0⟫ ⟪F.N 7, x 2 - x 3⟫ := by
-    rcases hn5H.lt_or_eq with h | h
-    · exact Or.inl h
-    · exact Or.inr ⟨h.symm, Or.inl hn4'⟩
-  have h8_4 : ⟪F.N 8, x 4 - x 0⟫ = -F.f 8 (x 0) := by
-    rw [F.inner_sub, F.zero 8 4 (by decide)]; ring
-  have h8_3 : ⟪F.N 8, x 3 - x 0⟫ = -F.f 8 (x 0) := by
-    rw [F.inner_sub, F.zero 8 3 (by decide)]; ring
-  have h8_5 : ⟪F.N 8, x 3 - x 0⟫ = s * ⟪F.N 8, x 4 - x 0⟫ + 1 * ⟪F.N 8, x 5 - x 0⟫ := by
-    rw [hx3, inner_add_right, real_inner_smul_right, real_inner_smul_right]
-  have hn8 : ⟪F.N 8, x 5 - x 0⟫ = (1 - s) * (-F.f 8 (x 0)) := by
-    have := h8_5; rw [h8_3, h8_4] at this; linarith
-  rcases lexPos3_or _ _ _ hF3 with hFu | hFd
-  · by_cases hs1 : s ≤ 1
-    · have hI : LexPos3 ⟪F.N 8, x 5 - x 0⟫ ⟪F.N 8, x 4 - x 0⟫ ⟪F.N 8, x 2 - x 3⟫ := by
-        rcases hs1.lt_or_eq with h | h
-        · exact Or.inl (by rw [hn8]; exact mul_pos (by linarith) hm8)
-        · exact Or.inr ⟨by rw [hn8, h]; ring, Or.inl (by rw [h8_4]; exact hm8)⟩
-      exact leafIa F hFu hH hI l61 l12 l25 l53 l43 l64
-    · have hI : LexPos3 (-⟪F.N 8, x 5 - x 0⟫) (-⟪F.N 8, x 4 - x 0⟫) (-⟪F.N 8, x 2 - x 3⟫) :=
-        Or.inl (by rw [hn8]; linarith only [mul_pos (sub_pos.mpr (not_le.mp hs1)) hm8])
-      exact leafIc F hFu hH hI l61 l12 l25 l53 l63
-  · by_cases hs1 : s ≤ 1
-    · have hI : LexPos3 ⟪F.N 8, x 5 - x 0⟫ ⟪F.N 8, x 4 - x 0⟫ ⟪F.N 8, x 2 - x 3⟫ := by
-        rcases hs1.lt_or_eq with h | h
-        · exact Or.inl (by rw [hn8]; exact mul_pos (by linarith) hm8)
-        · exact Or.inr ⟨by rw [hn8, h]; ring, Or.inl (by rw [h8_4]; exact hm8)⟩
-      exact leafIb F hFd hH hI l62 l25 l53 l43 l64
-    · have hI : LexPos3 (-⟪F.N 8, x 5 - x 0⟫) (-⟪F.N 8, x 4 - x 0⟫) (-⟪F.N 8, x 2 - x 3⟫) :=
-        Or.inl (by rw [hn8]; linarith only [mul_pos (sub_pos.mpr (not_le.mp hs1)) hm8])
-      exact leafId F hFd hH hI l62 l25 l53 l63
+
 end
 
 
@@ -723,43 +481,6 @@ private theorem depth_facts (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s)
     rw [this, inner_sub_left]
   · rw [hd_id]
 
-private theorem caseII199 (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s) (hs1 : s < 1)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0))
-    (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0) (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
-    (ha5 : ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0) (ha0 : ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0)
-    (hq : 0 < ⟪x 4 - x 0, x 6 - x 0⟫)
-    (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
-    (h61 : ⟪x 6, x 0 - x 6⟫ < ⟪x 1, x 0 - x 6⟫) (h12 : ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫) :
-    HasInwardMotion (univ.image x) := by
-  obtain ⟨h66, d35, d34, d40, d64, d60, hG6, hG4⟩ := depth_facts F hs hx3 hE0 h5 ha5 ha0 hq h60
-  have h23 := h23_of_z h60
-  have hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0 := by
-    have e : x 0 - x 6 = -(x 6 - x 0) := by abel
-    rw [e, inner_neg_right, hG6, neg_zero]
-  exact leafII F hG1 h61 h12 (by linarith [mul_pos hs hq]) (by linarith [mul_pos hs hq])
-    (by linarith [mul_pos (sub_pos.mpr hs1) hq]) (by linarith)
-
-private theorem caseIII199 (F : S0xFac 9 s0x_S24 x) {s : ℝ} (hs : 0 < s) (hs1 : 1 < s)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + (1:ℝ) • (x 5 - x 0))
-    (hE0 : ⟪F.N 4, x 3 - x 2⟫ = 0) (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
-    (ha5 : ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0) (ha0 : ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0)
-    (hq : 0 < ⟪x 4 - x 0, x 6 - x 0⟫)
-    (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
-    (h61 : ⟪x 6, x 0 - x 6⟫ < ⟪x 1, x 0 - x 6⟫) (h12 : ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫) :
-    HasInwardMotion (univ.image x) := by
-  obtain ⟨h66, d35, d34, d40, d64, d60, hG6, hG4⟩ := depth_facts F hs hx3 hE0 h5 ha5 ha0 hq h60
-  have h23 := h23_of_z h60
-  have hn6 : 0 < ⟪x 6 - x 0, x 6 - x 0⟫ :=
-    real_inner_self_pos.mpr (sub_ne_zero.mpr (fun h => absurd (EdgeViewLink.inj_of_fac24 F h) (by decide)))
-  have hG1 : ⟪F.N 6, x 0 - x 6⟫ = 0 := by
-    have e : x 0 - x 6 = -(x 6 - x 0) := by abel
-    rw [e, inner_neg_right, hG6, neg_zero]
-  have hG2 : ⟪F.N 6, x 6 - x 4⟫ = 0 := by
-    have e : x 6 - x 4 = (x 6 - x 0) - (x 4 - x 0) := by abel
-    rw [e, inner_sub_right, hG6, hG4, sub_zero]
-  exact leafIII F hG1 hG2 h61 h12 h23 (by linarith [mul_pos (sub_pos.mpr hs1) hq])
-    (by linarith) (by linarith)
-
 /-- Residue: facet `H` is up (or tied) at the view `(e5, e4, x2 - x3)` when `s > 1`, `q46 ≤ 0`. -/
 def MidG0SeamRT1H : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ),
   MidShape x F s t → gdet x = 0 → ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫ →
@@ -770,36 +491,6 @@ def MidG0SeamRT1H : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (
   ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫ →
   ⟪x 4 - x 0, x 6 - x 0⟫ ≤ 0 → 1 < s → 0 ≤ ⟪F.N 7, x 5 - x 0⟫
 
-private theorem midG0SeamRT1_of_H (oH : MidG0SeamRT1H) : MidG0SeamRT1 := by
-  intro x F s t hM hg h5 h60 ht ha5 ha0 h30 h40 h12
-  have hM' := hM
-  obtain ⟨⟨⟨hO02, hO06, _⟩, _, _, _, hs, ht0, hx3, _⟩, _⟩ := hM'
-  have hE0 := mid_hE0 F hg
-  have hx := EdgeViewLink.inj_of_fac24 F
-  subst ht
-  by_cases hs1 : s = 1
-  · subst hs1
-    have hP : x 3 = x 4 + x 5 - x 0 := by
-      ext i
-      have h1 := congrArg (fun v : ℝ³ => v i) hx3
-      simp only [PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul] at h1 ⊢
-      linarith
-    have hE : ⟪F.N 4, x 2 - x 3⟫ = 0 := by
-      have e : x 2 - x 3 = -(x 3 - x 2) := by abel
-      rw [e, inner_neg_right, hE0, neg_zero]
-    by_cases hR : (⟪x 5 - x 0, x 2 - x 3⟫ = 0 ∧ ⟪x 5 - x 0, x 6 - x 0⟫ = 0 ∧
-        0 ≤ ⟪x 6 - x 0, x 2 - x 3⟫ ∧ ⟪x 2 - x 0, x 4 - x 0⟫ = 0 ∧
-        ⟪x 6 - x 0, x 4 - x 0⟫ = ⟪x 4 - x 0, x 4 - x 0⟫)
-    · exact T24.Par.hasInwardMotion_box_of_facets F hP hE hR.1 hR.2.1 hR.2.2.2.1 hR.2.2.2.2
-    · exact T24.Par.hasInwardMotion_eg_par4 F hP hE hR
-  have h61 := h61_of_ob1 hx hO06
-  by_cases hq : ⟪x 4 - x 0, x 6 - x 0⟫ ≤ 0
-  · exact caseI F hs hx3 hE0 h5 ha5 ha0 hq
-      (fun h => oH x F s 1 hM hg h5 h60 rfl ha5 ha0 h30 h40 h12 hq h)
-  · push Not at hq
-    rcases lt_or_gt_of_ne hs1 with h | h
-    · exact caseII199 F hs h hx3 hE0 h5 ha5 ha0 hq h60 h61 h12
-    · exact caseIII199 F hs h hx3 hE0 h5 ha5 ha0 hq h60 h61 h12
 end
 
 end Minimality.MidG0SeamT1B
@@ -807,13 +498,5 @@ end Minimality.MidG0SeamT1B
 namespace Minimality.MidG0SeamT1B
 
 open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.MidAssembly
-
-/-- **The middle piece**, open only at the edge-06 residue `MidG0SeamR6` and the facet-H sign
-`MidG0SeamRT1H` on the trapezoid stratum. -/
-theorem middle_rupert_7 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hM : MidShape x F s t) (hg : 0 ≤ gdet x)
-    (oR6 : MidG0SeamR.MidG0SeamR6) (oH : MidG0SeamRT1H) :
-    HasInwardMotion (univ.image x) :=
-  MidG0SeamT1.middle_rupert_6 hM hg oR6 (midG0SeamRT1_of_H oH)
 
 end Minimality.MidG0SeamT1B

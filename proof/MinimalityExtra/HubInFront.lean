@@ -352,19 +352,19 @@ theorem not_low46 (s : 0 < -⟪e, u⟫ + -⟪f, u⟫ + -⟪g, u⟫) (h2 : 0 < E2
   have k := lift (y1 := -⟪f, u⟫) (y2 := -⟪e, u⟫) (y3 := -⟪g, u⟫) (D := D d b 2 1 3) (d := d 2) (b := b 2 1) (c := b 2 3) rfl (C.inner u) (U := ⟪u, u⟫) (by rw [F.sq u]; ring) (t - ⟪u, x 0⟫)
   have k' := lift (y1 := -⟪g, u⟫) (y2 := -⟪e, u⟫) (y3 := -⟪f, u⟫) (D := D d b 3 1 2) (d := d 3) (b := b 3 1) (c := b 3 2) rfl (C'.inner u) (U := ⟪u, u⟫) (by rw [F.sq u]; ring) (t - ⟪u, x 0⟫)
   have f0 := fold_coeff C.d0 C'.d0 C.b1 C'.b1 F.T.jk h2 h3 (L23 := b 2 3 * (-⟪e, u⟫ + -⟪f, u⟫ + -⟪g, u⟫) + -⟪g, u⟫) (L32 := b 3 2 * (-⟪e, u⟫ + -⟪f, u⟫ + -⟪g, u⟫) + -⟪f, u⟫)
-    (by simp only [E2]; linarith) (by linarith)
-  have X : 0 ≤ ⟪u, x 1 - x 0⟫ - (t - ⟪u, x 0⟫) := by simp only [inner_sub_right]; linarith
-  have Y : 0 ≤ ⟪u, x 2 - x 0⟫ - (t - ⟪u, x 0⟫) := by simp only [inner_sub_right]; linarith
-  have R : ⟪u, x 4 - x 0⟫ - (t - ⟪u, x 0⟫) ≤ 0 := by simp only [inner_sub_right]; linarith
+    (by simp only [E2]; linarith only [r23]) (by linarith only [r32])
+  have X : 0 ≤ ⟪u, x 1 - x 0⟫ - (t - ⟪u, x 0⟫) := by simp only [inner_sub_right]; linarith only [a1]
+  have Y : 0 ≤ ⟪u, x 2 - x 0⟫ - (t - ⟪u, x 0⟫) := by simp only [inner_sub_right]; linarith only [a2]
+  have R : ⟪u, x 4 - x 0⟫ - (t - ⟪u, x 0⟫) ≤ 0 := by simp only [inner_sub_right]; linarith only [a4]
   have R' := mul_nonneg (mul_nonneg s.le C'.D0.le) (neg_nonneg.2 R)
-  have Q : ⟪u, x 6 - x 0⟫ - (t - ⟪u, x 0⟫) ≤ 0 := by simp only [inner_sub_right]; linarith
+  have Q : ⟪u, x 6 - x 0⟫ - (t - ⟪u, x 0⟫) ≤ 0 := by simp only [inner_sub_right]; linarith only [a6]
   have Q' := mul_nonneg (mul_nonneg s.le C.D0.le) (neg_nonneg.2 Q)
   refine two_low h3 L23 f0 Y (Z := ⟪u, x 3 - x 0⟫ - (t - ⟪u, x 0⟫)) (P := (b 2 1 * (-⟪e, u⟫ + -⟪f, u⟫ + -⟪g, u⟫) + -⟪e, u⟫) * (⟪u, x 1 - x 0⟫ - (t - ⟪u, x 0⟫)) + ⟪u, u⟫)
     (Q := (b 3 1 * (-⟪e, u⟫ + -⟪f, u⟫ + -⟪g, u⟫) + -⟪e, u⟫) * (⟪u, x 1 - x 0⟫ - (t - ⟪u, x 0⟫)) + ⟪u, u⟫) ?_ ?_ ?_ ?_
   · simp only [E2]; linarith
   · linarith
-  · linarith [mul_nonneg L21.le X]
-  · linarith [mul_nonneg L31.le X]
+  · linarith only [U0, mul_nonneg L21.le X]
+  · linarith only [U0, mul_nonneg L31.le X]
 
 /-- The corner `1` is lower than the cap `6`. -/
 theorem between (s : 0 < -⟪e, u⟫ + -⟪f, u⟫ + -⟪g, u⟫) (h2 : 0 < E2 d e f g u) (h3 : 0 < d 3 * (-⟪e, u⟫ + -⟪f, u⟫ + -⟪g, u⟫) - -⟪g, u⟫)
@@ -388,8 +388,8 @@ theorem lt_of_coeff (h : HubAt d b e f g u) (a4 : ⟪u, x 4⟫ < ⟪u, x 3⟫) (
   have i3 := C'.inner u
   have D1 := C.D0
   have D3 := C'.D0
-  have X : 0 ≤ ⟪u, x 1 - x 0⟫ - ⟪u, x 3 - x 0⟫ := by simp only [inner_sub_right]; linarith
-  have P : 0 < ⟪u, x 5 - x 0⟫ - ⟪u, x 3 - x 0⟫ := by simp only [inner_sub_right]; linarith
+  have X : 0 ≤ ⟪u, x 1 - x 0⟫ - ⟪u, x 3 - x 0⟫ := by simp only [inner_sub_right]; linarith only [hn]
+  have P : 0 < ⟪u, x 5 - x 0⟫ - ⟪u, x 3 - x 0⟫ := by simp only [inner_sub_right]; linarith only [a5]
   have R : 0 < ⟪u, x 3 - x 0⟫ - ⟪u, x 4 - x 0⟫ := by simp only [inner_sub_right]; linarith
   have t1 := mul_pos (mul_pos h.s D3) R
   have t2 := mul_nonneg L31.le X
@@ -401,7 +401,7 @@ theorem lt_of_coeff (h : HubAt d b e f g u) (a4 : ⟪u, x 4⟫ < ⟪u, x 3⟫) (
   have t5 := mul_nonneg (add_pos C.d0 C'.b0).le X
   have t6 := mul_nonneg (sub_nonneg.2 hb) (neg_pos.2 Y).le
   simp only [D] at i1 i3 t3 t4
-  linarith
+  linarith only [i1, i3, t3, t4, t5, t6]
 
 end
 
@@ -581,7 +581,7 @@ theorem Rising.keep (h : Rising x d b e f g u) (h' : Rising x d b e f g v) (a : 
   have mid : ⟪z, x 3⟫ - ⟪z, x 1⟫ = (⟪z, x 3⟫ - ⟪z, x 4⟫) / 2 := by
     rw [hz]; simp only [inner_add_left, real_inner_smul_left]; ring
   have lz := w.lo
-  linarith [(pentagon_peak hS F hN w.hub w.E2 w.hi (by linarith)).1]
+  linarith [(pentagon_peak hS F hN w.hub w.E2 w.hi (by linarith only [mid, lz])).1]
 
 theorem Rising.low (h : Rising x d b e f g u) (a : ⟪u, x 1⟫ < ⟪u, x 3⟫) : ⟪u, x 1⟫ < ⟪u, x 4⟫ ∧ ⟪u, x 2⟫ < ⟪u, x 4⟫ := by
   have k : ∀ᶠ w in 𝓝 u, ⟪w, x 1⟫ ≤ ⟪w, x 4⟫ ∧ ⟪w, x 2⟫ ≤ ⟪w, x 4⟫ := by

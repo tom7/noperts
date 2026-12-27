@@ -40,7 +40,7 @@ theorem FitsOnlyWithin.mono {R R' : ℕ} (h : FitsOnlyWithin v R') (hR : R ≤ R
   refine le_trans ?_ (h Ri hRi Ro hRo o hf)
   have : (R : ℝ) ^ 2 ≤ (R' : ℝ) ^ 2 := by gcongr
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
-  nlinarith
+  linarith only [this]
 
 /-- The size of the solid does not matter. -/
 theorem FitsOnlyWithin.of_smul {R : ℕ} {c : ℝ} (h : FitsOnlyWithin (fun i => c • v i) R) : FitsOnlyWithin v R := by
@@ -67,7 +67,7 @@ theorem FitsOnlyWithin.of_cayley {R : ℕ}
   have hd := cayleyDenom_pos x y z
   rw [div_le_div_iff₀ (by positivity) hd]
   unfold cayleyDenom
-  nlinarith
+  linarith only [hx]
 
 /-- A rotation that moves unit vectors by at most `√κ` has a trace of at least `3 - κ`. -/
 theorem trace_ge_of_sqNormLe {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A ∈ specialOrthogonalGroup (Fin 3) ℝ) {κ : ℝ} (h : SqNormLe κ (A - 1)) :
@@ -93,7 +93,7 @@ theorem trace_ge_of_sqNormLe {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A ∈ specia
     rcases (by positivity : 0 ≤ e 0 ^ 2 + e 1 ^ 2 + e 2 ^ 2).eq_or_lt with h0 | h0
     · refine absurd ?_ he
       ext i
-      fin_cases i <;> simp <;> nlinarith [sq_nonneg (e 0), sq_nonneg (e 1), sq_nonneg (e 2)]
+      fin_cases i <;> simp <;> nlinarith only [h0]
     · exact h0
   refine le_of_mul_le_mul_left ?_ hpos
   rw [Matrix.trace_fin_three]
@@ -115,7 +115,7 @@ theorem FitsOnlyWithin.of_nearTrivial {R : ℕ} {κ : ℝ} (hκ : κ * ((R : ℝ
   rw [Matrix.mul_one, Matrix.mul_sub, show Roᵀ * Ro = 1 from hO] at hn'
   refine le_trans ?_ (trace_ge_of_sqNormLe (mul_mem hT hRi) hn')
   rw [div_le_iff₀ (by positivity)]
-  nlinarith
+  linarith only [hκ]
 
 /-- If three independent points of `V` have lengths that no other point of `V` has, then `1` is the only linear symmetry of `V`. -/
 theorem linearSymmetry_eq_one {V : Set ℝ³} {p : Fin 3 → ℝ³} (hp : ∀ k, p k ∈ V)

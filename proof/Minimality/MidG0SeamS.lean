@@ -1,7 +1,8 @@
 module
 
 public import MathlibSubset
-public import Minimality.MidG0SeamR
+public import Minimality.MidAssembly
+public import Minimality.Type24ViewGen
 
 @[expose] public section
 
@@ -11,9 +12,9 @@ namespace Minimality.MidG0SeamS
 
 open scoped RealInnerProductSpace Topology
 open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0
-  Minimality.MidG0Seam Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
+    Minimality.T24.SAT Minimality.LexCell
+  Minimality.MidAssembly
+    Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
 
 /-- S1 (pure algebra on Gram entries). -/
 private theorem s1_false (G00 G01 G02 G12 G22 d e f : ℝ) (h0 : 0 < G00) (h2 : 0 < G22) (o : G02 ≤ 0)
@@ -152,20 +153,5 @@ private theorem setup {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hO : Minim
     have c02 : ⟪x 6 - x 1, x 0 - x 1⟫ = G02 := real_inner_comm _ _
     have c12 : ⟪x 6 - x 1, x 2 - x 1⟫ = G12 := real_inner_comm _ _
     nlinarith [h']
-
-
-theorem midG0SeamR6_of_S (o : MidG0SeamR6') : MidG0SeamR.MidG0SeamR6 := by
-  intro x F s t hM hg h5 h60 hN6 hN4 ha5 ha56 h30 h40 h21 h43 h40'
-  obtain ⟨⟨hO, _⟩, _⟩ := id hM
-  obtain ⟨g00, g22, g02, he, hf, k21, k56, k43⟩ := setup F hO
-  by_cases h1 : 1 < frameY x 1 0 2 6 5 0
-  swap
-  · exact (s1_false _ _ _ _ _ _ _ _ g00 g22 g02 he hf (not_lt.1 h1) (k56 ha56) (k21 h21)).elim
-  by_cases hS : (frameY x 1 0 2 6 3 0 ≤ frameY x 1 0 2 6 4 0 ∧ frameY x 1 0 2 6 4 1 ≤ frameY x 1 0 2 6 3 1 ∧
-     frameY x 1 0 2 6 4 2 ≤ frameY x 1 0 2 6 3 2 ∧
-     (frameY x 1 0 2 6 3 0 < frameY x 1 0 2 6 4 0 ∨ frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2))
-  · obtain ⟨hp, hq, hr, hs⟩ := hS
-    exact (s2_false _ _ _ _ _ _ _ _ _ _ _ g00 g22 g02 hp hq hr hs (k43 h43) (k21 h21)).elim
-  · exact o x F s t hM hg h5 h60 hN6 hN4 ha5 ha56 h30 h40 h21 h43 h40' h1 hS
 
 end Minimality.MidG0SeamS

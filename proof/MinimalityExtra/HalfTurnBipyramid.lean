@@ -48,10 +48,10 @@ theorem diag_signs {r s t r' s' t' A P Q p1 q1 a3 q3 a4 p4 : ℝ} (hA : A ≤ 0)
     (f1' : t' * q1 < 0) (ha3 : a3 < 0) (hq3 : q3 < 0) (f3 : r' * a3 + t' * q3 = 0) (g3 : r * a3 + t * q3 < 0)
     (hp4 : p4 < 0) (f4 : r' * a4 + s' * p4 = 0) (g4 : r * a4 + s * p4 < 0) :
     A = 0 ∧ P = 0 ∧ Q = 0 := by
-  have ht : 0 < t := by by_contra h; nlinarith
-  have hs : 0 < s := by by_contra h; nlinarith
-  have ht' : 0 < t' := by by_contra h; nlinarith
-  have hr' : r' < 0 := by by_contra h; nlinarith [mul_pos ht' (neg_pos.2 hq3)]
+  have ht : 0 < t := by by_contra h; nlinarith only [hq1, f1, h]
+  have hs : 0 < s := by by_contra h; nlinarith only [hp1, f2, h]
+  have ht' : 0 < t' := by by_contra h; nlinarith only [hq1, f1', h]
+  have hr' : r' < 0 := by by_contra h; nlinarith only [ha3, f3, h, mul_pos ht' (neg_pos.2 hq3)]
   rcases le_or_gt 0 r with hr | hr
   · have e1 := mul_nonneg hr (neg_nonneg.2 hA)
     have e2 := mul_nonneg hs.le (neg_nonneg.2 hP)
@@ -59,15 +59,15 @@ theorem diag_signs {r s t r' s' t' A P Q p1 q1 a3 q3 a4 p4 : ℝ} (hA : A ≤ 0)
     have zP : P = 0 := (mul_eq_zero.1 (by linarith : s * P = 0)).resolve_left hs.ne'
     have zQ : Q = 0 := (mul_eq_zero.1 (by linarith : t * Q = 0)).resolve_left ht.ne'
     rw [zP, zQ] at hB
-    exact ⟨by by_contra h; nlinarith [lt_of_le_of_ne hA h], zP, zQ⟩
+    exact ⟨by by_contra h; nlinarith only [hB, hr', lt_of_le_of_ne hA h], zP, zQ⟩
   · have u1 : 0 < (r' * s - r * s') * p4 := by
       have : (r' * s - r * s') * p4 = r' * (r * a4 + s * p4) := by linear_combination -r * f4
       rw [this]; exact mul_pos_of_neg_of_neg hr' g4
     have u2 : 0 < (r' * t - r * t') * q3 := by
       have : (r' * t - r * t') * q3 = r' * (r * a3 + t * q3) := by linear_combination -r * f3
       rw [this]; exact mul_pos_of_neg_of_neg hr' g3
-    have v1 : r' * s - r * s' < 0 := by by_contra h; nlinarith
-    have v2 : r' * t - r * t' < 0 := by by_contra h; nlinarith
+    have v1 : r' * s - r * s' < 0 := by by_contra h; nlinarith only [hp4, u1, h]
+    have v2 : r' * t - r * t' < 0 := by by_contra h; nlinarith only [hq3, u2, h]
     have w0 : (r' * s - r * s') * P + (r' * t - r * t') * Q = -r * (r' * A + s' * P + t' * Q) := by
       linear_combination r' * hK
     have w1 := mul_nonneg_of_nonpos_of_nonpos v1.le hP
@@ -166,7 +166,7 @@ theorem not_edge_of_diag (H : ∀ f ∈ bfs, Face x f) {i k : Fin 7} (h : Diag i
   rw [val ψ zi b r' s' t' hb] at hb'
   rw [val ψ zi k r s t hk] at zk
   obtain ⟨y1, y2, y3⟩ := diag_signs (a4 := φ₄ (x a)) (hψ a) (hψ 5) (hψ 6) hb' zk a3 (by linarith) b3 (by linarith) (by linarith) c3 c4
-    (by linarith) (by linarith) d3 (by linarith) (by linarith)
+    (by linarith only [c1]) (by linarith) d3 (by linarith only [d1]) (by linarith)
   obtain ⟨r'', s'', t'', hl'⟩ := exists_coord hdet (x l - x i)
   rw [val ψ zi l r'' s'' t'' hl', y1, y2, y3] at hl
   simp at hl
@@ -323,7 +323,7 @@ theorem isLocallyRupert_of_halfTurn (V : Finset ℝ³) (c n : ℝ³) (hB : IsPen
     have s1 := side i j k hij hik hi hj hk
     have s2 := side j i k hij.symm hjk hj hi hk
     have s3 := side k i j hik.symm hjk.symm hk hi hj
-    nlinarith [mul_pos s1 s3, sq_nonneg (⟪n, x k - c⟫ - ⟪n, x i - c⟫)]
+    nlinarith only [s2, mul_pos s1 s3, sq_nonneg (⟪n, x k - c⟫ - ⟪n, x i - c⟫)]
   -- the five cases
   have main : ∀ v a a' p p' d d' : Fin 7, s v = v → s a = a' → s p = p' → s d = d' → d ≠ d' →
       (univ : Finset (Fin 7)) = {v, a, a', p, p', d, d'} →

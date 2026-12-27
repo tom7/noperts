@@ -152,7 +152,7 @@ theorem gram_sufficient (u1 u2 w1 w2 : Fin 3 → ℝ) (hli : LinearIndependent �
   · rw [Matrix.conjTranspose_eq_transpose_of_trivial]
     refine gen (Pi.single 0 1) u1 w1 ?_ ?_
     · ext i; fin_cases i <;> simp [hC, hB]
-    · ext i; fin_cases i <;> simp [hMdef, hB, Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;> linarith
+    · ext i; fin_cases i <;> simp [hMdef, hB, Matrix.mulVec, dotProduct, Fin.sum_univ_three] <;> linarith only []
   · rw [Matrix.conjTranspose_eq_transpose_of_trivial]
     refine gen (Pi.single 1 1) u2 w2 ?_ ?_
     · ext i; fin_cases i <;> simp [hC, hB]
@@ -199,9 +199,9 @@ theorem one_view_sufficient (u w : Fin 3 → ℝ) (hu : u ≠ 0) (hs0 : 0 < w �
           rw [h0] at y0 y1 y2
           ext i; fin_cases i <;> simp <;> linarith
         have hwx : w 0 * x 0 + w 1 * x 1 + w 2 * x 2 = t * s := by
-          have a0 : x 0 = t * u 0 := by linarith
-          have a1 : x 1 = t * u 1 := by linarith
-          have a2 : x 2 = t * u 2 := by linarith
+          have a0 : x 0 = t * u 0 := by linarith only [y0]
+          have a1 : x 1 = t * u 1 := by linarith only [y1]
+          have a2 : x 2 = t * u 2 := by linarith only [y2]
           rw [a0, a1, a2, hsd]; ring
         rw [y0, y1, y2, hwx]
         have : 0 < (t * s) ^ 2 / s := by positivity

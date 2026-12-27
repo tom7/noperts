@@ -60,13 +60,13 @@ theorem diagonals_cross {T S A R B : ℝ × ℝ} (hP : Pentagon T S A R B) :
   obtain ⟨h012, h013, h014, h023, h024, h034, h123, h124, h134, h234⟩ := hP
   have hD : 0 < dot (A - B) (A - B) := by
     have h0 : 0 ≤ dot (A - B) (A - B) := by
-      simp only [dot]; nlinarith [mul_self_nonneg (A - B).1, mul_self_nonneg (A - B).2]
+      simp only [dot]; linarith only [mul_self_nonneg (A - B).1, mul_self_nonneg (A - B).2]
     refine h0.lt_of_ne fun h => h024.ne' ?_
     simp only [dot, Prod.fst_sub, Prod.snd_sub] at h
     have e1 : A.1 - B.1 = 0 := by
-      nlinarith [mul_self_nonneg (A.1 - B.1), mul_self_nonneg (A.2 - B.2)]
+      nlinarith only [h, mul_self_nonneg (A.2 - B.2)]
     have e2 : A.2 - B.2 = 0 := by
-      nlinarith [mul_self_nonneg (A.1 - B.1), mul_self_nonneg (A.2 - B.2)]
+      nlinarith only [h, mul_self_nonneg (A.1 - B.1)]
     simp only [orient, det2, Prod.fst_sub, Prod.snd_sub]
     linear_combination (B.2 - T.2) * e1 - (B.1 - T.1) * e2
   constructor

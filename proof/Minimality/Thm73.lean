@@ -300,14 +300,14 @@ theorem IsCcwPolygon.corner_signs {k : ℕ} {p : ZMod k → ℝ²} (hp : IsCcwPo
     have e1 := hle (n - 1) (by omega)
     rw [show n - 1 + 1 = n by omega] at e1
     have e2 := hle n h2
-    nlinarith [mul_nonneg ha (neg_nonneg.mpr e1), mul_nonneg hb (neg_nonneg.mpr e2)]
+    linarith only [mul_nonneg ha (neg_nonneg.mpr e1), mul_nonneg hb (neg_nonneg.mpr e2)]
   · intro n h1 h2
     obtain ⟨a, b, ha, hb, h⟩ := hp.corner_value (M + n) (hf _) D
     rw [h, zmod_add_natCast_pred M (by omega), zmod_add_natCast_succ M n]
     have e1 := hge (n - 1) (by omega) (by omega)
     rw [show n - 1 + 1 = n by omega] at e1
     have e2 := hge n (by omega) h2
-    nlinarith [mul_nonneg ha e1, mul_nonneg hb e2]
+    linarith only [mul_nonneg ha e1, mul_nonneg hb e2]
 
 /-- **Sign switch (Step 1)** of the corner forces against any `D`, read from
 any base corner `B`. -/
@@ -575,7 +575,7 @@ theorem IsCcwPolygon.hdn_of_parallel {k : ℕ} [NeZero k] {p : ZMod k → ℝ²}
     rw [show proj_xy Yn - proj_xy Yp = -v by rw [hv]; abel, hvl, inner_neg_left,
       real_inner_smul_left, inner_sub_right, hen]
     have := convexHull_ge_of_corners hge q hq
-    nlinarith
+    nlinarith only [hlam0, this]
 
 theorem IsCcwPolygon.injective {k : ℕ} {p : ZMod k → ℝ²} (hp : IsCcwPolygon p) :
     Function.Injective p := by

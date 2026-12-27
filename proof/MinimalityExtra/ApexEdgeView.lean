@@ -61,15 +61,15 @@ theorem len_bounds {ε g t b : ℝ} (hε : ε ≤ 1 / 100) (hg : |g| ≤ ε) (ht
   have a4 := abs_le.1 (mb hb hg)
   have a5 := abs_le.1 (mb (mb ht hb) hg)
   unfold len
-  constructor <;> nlinarith only [a1.1, a1.2, a2.1, a2.2, a3.1, a3.2, a4.1, a4.2, a5.1, a5.2, e, e3]
+  constructor <;> linarith only [e, e3, a1.1, a1.2, a2.1, a2.2, a3.1, a3.2, a4.1, a4.2, a5.1, a5.2]
 
 theorem inv_len_bounds {ε g t b : ℝ} (hε : ε ≤ 1 / 100) (hg : |g| ≤ ε) (ht : |t| ≤ ε) (hb : |b| ≤ ε) :
     9 / 10 ≤ (len g t b)⁻¹ ∧ (len g t b)⁻¹ ≤ 11 / 10 := by
   obtain ⟨h1, h2⟩ := len_bounds hε hg ht hb
-  have h : 0 < len g t b := by linarith
+  have h : 0 < len g t b := by linarith only [h1]
   constructor
-  · rw [le_inv_comm₀ (by norm_num) h]; linarith
-  · rw [inv_le_comm₀ h (by norm_num)]; linarith
+  · rw [le_inv_comm₀ (by norm_num) h]; linarith only [h2]
+  · rw [inv_le_comm₀ h (by norm_num)]; linarith only [h1, h]
 
 theorem inv_len_sub {ε μ g t b t' b' : ℝ} (hε : ε ≤ 1 / 100) (hg : |g| ≤ ε) (ht : |t| ≤ ε) (hb : |b| ≤ ε) (ht' : |t'| ≤ ε)
     (hb' : |b'| ≤ ε) (hD : |t' - t| ≤ μ) (hS : |b' - b| ≤ μ) : |(len g t b)⁻¹ - (len g t' b')⁻¹| ≤ 10 * (ε * μ) := by
@@ -81,8 +81,8 @@ theorem inv_len_sub {ε μ g t b t' b' : ℝ} (hε : ε ≤ 1 / 100) (hg : |g| �
   obtain ⟨a1, a2⟩ := inv_len_bounds hε hg ht hb
   obtain ⟨b1, b2⟩ := inv_len_bounds hε hg ht' hb'
   have k : (len g t b)⁻¹ - (len g t' b')⁻¹ = (len g t b)⁻¹ * (len g t' b')⁻¹ * (len g t' b' - len g t b) := by
-    have x1 : len g t b ≠ 0 := by linarith
-    have x2 : len g t' b' ≠ 0 := by linarith
+    have x1 : len g t b ≠ 0 := by linarith only [h1]
+    have x2 : len g t' b' ≠ 0 := by linarith only [h2]
     field_simp
   have d : |len g t' b' - len g t b| ≤ 81 / 10 * (ε * μ) := by
     have c1 := abs_le.1 (mb ht hD)
@@ -99,10 +99,10 @@ theorem inv_len_sub {ε μ g t b t' b' : ℝ} (hε : ε ≤ 1 / 100) (hg : |g| �
     rw [this, abs_le]
     constructor <;> linarith [c1.1, c1.2, c2.1, c2.2, c3.1, c3.2, c4.1, c4.2, c5.1, c5.2, c6.1, c6.2, c7.1, c7.2, c8.1, c8.2]
   rw [k]
-  have a : |(len g t b)⁻¹| ≤ 11 / 10 := by rw [abs_le]; constructor <;> linarith
-  have b : |(len g t' b')⁻¹| ≤ 11 / 10 := by rw [abs_le]; constructor <;> linarith
+  have a : |(len g t b)⁻¹| ≤ 11 / 10 := by rw [abs_le]; constructor <;> linarith only [a1, a2]
+  have b : |(len g t' b')⁻¹| ≤ 11 / 10 := by rw [abs_le]; constructor <;> linarith only [b1, b2]
   have := mb (mb a b) d
-  linarith
+  linarith only [p0, this]
 
 /-- The change of a product of two heights. -/
 theorem prod_diff {ε μ r s r' s' v v' : ℝ} (hε : ε ≤ 1 / 100) (h0 : 0 ≤ ε) (m0 : 0 ≤ μ) (hs : |s| ≤ 3 * ε)
@@ -122,7 +122,7 @@ theorem prod_small {ε r s v : ℝ} (hε : ε ≤ 1 / 100) (h0 : 0 ≤ ε) (hr :
     |r * s * v| ≤ ε := by
   have c := mb (mb hr hs) hv
   have e : ε * ε ≤ 1 / 100 * ε := mul_le_mul_of_nonneg_right hε h0
-  linarith
+  linarith only [h0, c, e]
 
 /-! ## The products of the two shadows -/
 
@@ -132,17 +132,17 @@ theorem gram_diag {ε μ g a b x00 x01 x11 y00 : ℝ} (hε : ε ≤ 1 / 100) (ha
   have h0 : 0 ≤ ε := (abs_nonneg _).trans hg
   have m0 : 0 ≤ μ := (abs_nonneg _).trans ha'
   have p0 := mul_nonneg h0 m0
-  have hgx : |g - x01| ≤ 2 * ε := by rw [abs_le] at *; constructor <;> linarith
+  have hgx : |g - x01| ≤ 2 * ε := by rw [abs_le] at *; constructor <;> linarith only [hg, h01]
   have f1 : |1 + a| ≤ 101 / 100 := by rw [abs_le] at *; constructor <;> linarith
-  have f2 : |2 + a| ≤ 201 / 100 := by rw [abs_le] at *; constructor <;> linarith
-  have f3 : |1 - x11| ≤ 101 / 100 := by rw [abs_le] at *; constructor <;> linarith
+  have f2 : |2 + a| ≤ 201 / 100 := by rw [abs_le] at *; constructor <;> linarith only [hε, ha]
+  have f3 : |1 - x11| ≤ 101 / 100 := by rw [abs_le] at *; constructor <;> linarith only [hε, h11]
   have c1 := abs_le.1 (mb ha ha')
   have c2 := abs_le.1 (mb (mb h00 ha') f2)
   have c3 := abs_le.1 (mb f1 (mb hgx hb'))
   have c4 := abs_le.1 (mb (mb hb hb') f3)
   have c5 := abs_le.1 hd
   rw [abs_le]
-  constructor <;> nlinarith only [c1.1, c1.2, c2.1, c2.2, c3.1, c3.2, c4.1, c4.2, c5.1, c5.2, h, p0]
+  constructor <;> linarith only [h, c1.1, c1.2, c2.1, c2.2, c3.1, c3.2, c4.1, c4.2, c5.1, c5.2]
 
 theorem gram_cross {ε μ g a b c d x00 x01 x11 y01 : ℝ} (hε : ε ≤ 1 / 100) (ha : |a| ≤ ε) (ha' : |a| ≤ μ) (hb : |b| ≤ ε)
     (hb' : |b| ≤ μ) (hc' : |c| ≤ μ) (hd0 : |d| ≤ ε) (hd' : |d| ≤ μ)
@@ -153,9 +153,9 @@ theorem gram_cross {ε μ g a b c d x00 x01 x11 y01 : ℝ} (hε : ε ≤ 1 / 100
   have m0 : 0 ≤ μ := (abs_nonneg _).trans ha'
   have p0 := mul_nonneg h0 m0
   have e : ε * (ε * μ) ≤ 1 / 100 * (ε * μ) := mul_le_mul_of_nonneg_right hε p0
-  have hgx : |g - x01| ≤ 2 * ε := by rw [abs_le] at *; constructor <;> linarith
-  have f1 : |1 + a| ≤ 101 / 100 := by rw [abs_le] at *; constructor <;> linarith
-  have f2 : |1 + d| ≤ 101 / 100 := by rw [abs_le] at *; constructor <;> linarith
+  have hgx : |g - x01| ≤ 2 * ε := by rw [abs_le] at *; constructor <;> linarith only [hg, h01]
+  have f1 : |1 + a| ≤ 101 / 100 := by rw [abs_le] at *; constructor <;> linarith only [hε, ha]
+  have f2 : |1 + d| ≤ 101 / 100 := by rw [abs_le] at *; constructor <;> linarith only [hε, hd0]
   have c1 := abs_le.1 (mb ha hc')
   have c2 := abs_le.1 (mb (mb h00 hc') f1)
   have c3 := abs_le.1 (mb hgx ha')
@@ -183,7 +183,7 @@ theorem Rows.swap {X Y H : ι → ℝ} {t b O0 O1 A0 A1 B0 B1 T B : ℝ} (h : Ro
     Rows Y X H b t O1 O0 B1 B0 A1 A0 B T := by
   intro m0 m1 i
   obtain ⟨j, hj⟩ := h m1 m0 i
-  exact ⟨j, by linarith⟩
+  exact ⟨j, by linarith only [hj]⟩
 
 /-- The end of the first edge moves inward, and hardly to the side. -/
 theorem Rows.end0 {X Y H : ι → ℝ} {t b O0 O1 A0 A1 B0 B1 T B ν ε : ℝ} (h : Rows X Y H t b O0 O1 A0 A1 B0 B1 T B)
@@ -205,12 +205,12 @@ theorem Rows.end0 {X Y H : ι → ℝ} {t b O0 O1 A0 A1 B0 B1 T B ν ε : ℝ} (
     have k1 := mul_le_mul_of_nonneg_left (hc j) l0
     have k2 : l * t ≤ |b| := by
       have := mul_le_mul_of_nonneg_left (t'.2.trans hε) l0
-      linarith
+      linarith only [lν, this]
     have k3 : l * t * H j ≤ |b| * H j := mul_le_mul_of_nonneg_right k2 z0
     have k4 : -b * H j ≤ |b| * H j := mul_le_mul_of_nonneg_right (neg_le_abs b) z0
     have k5 : l * ν * H j = 2 * |b| * H j := by rw [lν]
     have k6 : 0 ≤ l * ν * Y j := by positivity
-    nlinarith only [hj, k1, k3, k4, k5, k6, y0]
+    linarith only [y0, hj, k1, k3, k4, k5, k6]
   refine ⟨?_, _, l0, by gcongr, r2⟩
   by_contra hcon
   push Not at hcon
@@ -220,9 +220,9 @@ theorem Rows.end0 {X Y H : ι → ℝ} {t b O0 O1 A0 A1 B0 B1 T B ν ε : ℝ} (
   rw [e0, e1, e2] at hj
   have k0 := hc j
   have k1 : ν * b ≤ ν / 2 := by nlinarith only [b'.2, hε, hν, hν1]
-  have k2 : (t + ν * b) * H j ≤ ν * H j := mul_le_mul_of_nonneg_right (by linarith) z0
+  have k2 : (t + ν * b) * H j ≤ ν * H j := mul_le_mul_of_nonneg_right (by linarith only [hε, t', k1]) z0
   have k3 := mul_nonneg hν.le y1
-  nlinarith only [hj, k0, k2, k3, hcon]
+  linarith only [hcon, hj, k0, k2, k3]
 
 /-- The rows of the two ends, together with `A1 + B0 = 0` to first order. -/
 theorem ends_small {μ ε ρ O0 O1 A0 A1 B0 B1 l l' : ℝ} (hε : 0 ≤ ε) (hερ : ε ≤ ρ) (hρ : ρ ≤ 1 / 5000) (hμ : 0 ≤ μ)
@@ -236,13 +236,14 @@ theorem ends_small {μ ε ρ O0 O1 A0 A1 B0 B1 l l' : ℝ} (hε : 0 ≤ ε) (hε
   rw [abs_le] at a0 b1 ab b0
   have k1 : 1 / 4 * (O0 + A0) ≤ l * (O0 + A0) := by nlinarith only [r1, l1, hρ]
   have k2 : 1 / 4 * (O1 + B1) ≤ l' * (O1 + B1) := by nlinarith only [r2, l1', hρ]
-  have x1 : -(8 * μ) ≤ O0 + A0 := by linarith
+  have x1 : -(8 * μ) ≤ O0 + A0 := by linarith only [hμ, a0, b1, ab, b0, s1, s2, p0, p1, k1, k2]
   have x2 : -(8 * μ) ≤ O1 + B1 := by linarith
   have ρ0 : 0 ≤ ρ := hε.trans hερ
-  have m1 : l * -(O0 + A0) ≤ 2 * ρ * (8 * μ) := mul_le_mul l1 (by linarith) (by linarith) (by linarith)
-  have m2 : l' * -(O1 + B1) ≤ 2 * ρ * (8 * μ) := mul_le_mul l1' (by linarith) (by linarith) (by linarith)
-  refine ⟨abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩⟩ <;> nlinarith only [m1, m2, s1, s2, r1, r2, a0.1, a0.2,
-    b1.1, b1.2, ab.1, ab.2, p0, p2]
+  have m1 : l * -(O0 + A0) ≤ 2 * ρ * (8 * μ) := mul_le_mul l1 (by linarith) (by linarith only [r1]) (by linarith only [hε, hερ])
+  have m2 : l' * -(O1 + B1) ≤ 2 * ρ * (8 * μ) := mul_le_mul l1' (by linarith only [hμ, a0, b1, ab, b0, s1, s2, p0, p1, k1, k2])
+    (by linarith only [r2]) (by linarith only [hε, hερ])
+  refine ⟨abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩, abs_le.2 ⟨?_, ?_⟩,
+    abs_le.2 ⟨?_, ?_⟩⟩ <;> linarith only [r1, r2, s1, s2, p0, m1, m2, a0.1, b1.1, ab.2]
 
 /-- The row of a highest point in the direction `(1, 1)`. -/
 theorem Rows.top {X Y H : ι → ℝ} {t b t' b' O0 O1 A0 A1 B0 B1 κ ρ μ : ℝ}
@@ -256,21 +257,21 @@ theorem Rows.top {X Y H : ι → ℝ} {t b t' b' O0 O1 A0 A1 B0 B1 κ ρ μ : �
   have p0 : 0 ≤ ρ * μ := mul_nonneg ρ0 hμ.le
   obtain ⟨j, hj⟩ := h 1 1 i
   have hj' := hj.trans (le_of_eq_of_le (by ring) (hi j))
-  have s1 : |A0 + A1| ≤ 160 * (ρ * μ) := by rw [abs_le] at *; constructor <;> linarith
-  have s2 : |B0 + B1| ≤ 160 * (ρ * μ) := by rw [abs_le] at *; constructor <;> linarith
-  have c1 := abs_le.1 (mb (abs_le.2 ⟨by linarith, hX.2⟩ : |X i| ≤ 1) s1)
-  have c2 := abs_le.1 (mb (abs_le.2 ⟨by linarith, hY.2⟩ : |Y i| ≤ 1) s2)
-  have hH1 : |H i| ≤ 1 := abs_le.2 ⟨by linarith, hH.2⟩
+  have s1 : |A0 + A1| ≤ 160 * (ρ * μ) := by rw [abs_le] at *; constructor <;> linarith only [a0, a1]
+  have s2 : |B0 + B1| ≤ 160 * (ρ * μ) := by rw [abs_le] at *; constructor <;> linarith only [b1, b0]
+  have c1 := abs_le.1 (mb (abs_le.2 ⟨by linarith only [hX], hX.2⟩ : |X i| ≤ 1) s1)
+  have c2 := abs_le.1 (mb (abs_le.2 ⟨by linarith only [hY], hY.2⟩ : |Y i| ≤ 1) s2)
+  have hH1 : |H i| ≤ 1 := abs_le.2 ⟨by linarith only [hH, hκ], hH.2⟩
   have c3 := abs_le.1 (mb hH1 (mb (ht'.trans hρ1) s1))
   have c4 := abs_le.1 (mb hH1 (mb (hb'.trans hρ1) s2))
   have o0' := abs_le.1 o0
   have o1' := abs_le.1 o1
-  have key : H i * ((t' - t) + (b' - b)) ≤ 600 * (ρ * μ) := by nlinarith only [hj', c1.1, c2.1, c3.1, c4.1, o0'.1, o1'.1, p0]
+  have key : H i * ((t' - t) + (b' - b)) ≤ 600 * (ρ * μ) := by linarith only [p0, hj', c1.1, c2.1, c3.1, c4.1, o0'.1, o1'.1]
   have p1 : ρ * μ ≤ κ / 5000 * μ := mul_le_mul_of_nonneg_right hρ hμ.le
   by_contra hcon
   push Not at hcon
-  have : κ * (μ / 4) ≤ H i * ((t' - t) + (b' - b)) := mul_le_mul hH.1 hcon.le (by positivity) (by linarith)
-  nlinarith only [this, key, p1, mul_pos hκ hμ]
+  have : κ * (μ / 4) ≤ H i * ((t' - t) + (b' - b)) := mul_le_mul hH.1 hcon.le (by positivity) (by linarith only [hH, hκ])
+  linarith only [key, p1, this, mul_pos hκ hμ]
 
 /-- **The second-order step.** The third edge cannot turn toward the outside of the first one: its end would leave the picture, or the
 shadow of the first edge would have to become longer. -/
@@ -301,12 +302,12 @@ theorem Rows.no_drop {X Y H : ι → ℝ} {t b t' b' O0 O1 A0 A1 B0 B1 ε ρ μ 
       rcases le_total t 0 with k | k
       · rw [min_eq_left k]; nlinarith only [k, hH j]
       · rw [min_eq_right k]; exact mul_nonneg k z0
-    linarith
+    linarith only [hj, x0, this]
   have ht0 : 0 < t := by
     by_contra hcon
     push Not at hcon
     rw [min_eq_left hcon] at hT
-    linarith
+    linarith only [hμ, hD, p1, c1, c2, o0', hT]
   rw [min_eq_right ht0.le] at hT
   have hO : 0 ≤ O0 := by
     obtain ⟨i, e0, e1, e2⟩ := ha
@@ -314,9 +315,9 @@ theorem Rows.no_drop {X Y H : ι → ℝ} {t b t' b' O0 O1 A0 A1 B0 B1 ε ρ μ 
     rw [e0, e1, e2] at hj
     obtain ⟨x0, -, z0⟩ := h0 j
     have := mul_nonneg ht0.le z0
-    linarith
-  have hA : A0 ≤ 0 := by linarith
-  have t1 : -(μ / 8) ≤ t' := by linarith
+    linarith only [hj, x0, this]
+  have hA : A0 ≤ 0 := by linarith only [r1, hO]
+  have t1 : -(μ / 8) ≤ t' := by linarith only [hμ, p1, c1, c2, o0', hT]
   obtain ⟨r, hr⟩ : ∃ r, r = t - g + g * b := ⟨_, rfl⟩
   obtain ⟨r', hr'⟩ : ∃ r, r = t' - g + g * b' := ⟨_, rfl⟩
   obtain ⟨s, hs⟩ : ∃ r, r = b - g + g * t := ⟨_, rfl⟩
@@ -328,10 +329,10 @@ theorem Rows.no_drop {X Y H : ι → ℝ} {t b t' b' O0 O1 A0 A1 B0 B1 ε ρ μ 
   have r0 : t + -g / 2 ≤ r := by rw [hr]; nlinarith only [hg0, b2.2, hε1]
   have r0' : -(μ / 8) ≤ r' := by rw [hr']; nlinarith only [hg0, b2'.2, hε1, t1]
   have eμ : ε * μ ≤ 1 / 5000 * μ := mul_le_mul_of_nonneg_right hε1 hμ.le
-  have rr : 2 / 5 * μ ≤ r - r' := by rw [hr, hr']; nlinarith only [gb.2, gb.1, hD, eμ, hμ]
-  have rpos : 11 / 40 * μ ≤ r := by linarith
-  have r00 : 0 < r := by linarith
-  have rsum : 1 / 2 * r ≤ r + r' := by linarith
+  have rr : 2 / 5 * μ ≤ r - r' := by rw [hr, hr']; linarith only [hD, eμ, gb.2, gb.1]
+  have rpos : 11 / 40 * μ ≤ r := by linarith only [hg0, hD, p1, c1, c2, o0', hT, ht0, r0]
+  have r00 : 0 < r := by linarith only [hg0, ht0, r0]
+  have rsum : 1 / 2 * r ≤ r + r' := by linarith only [hg0, hD, p1, c1, c2, o0', hT, ht0, r0, r0']
   have rle : r ≤ 3 * ε := by
     have := abs_le.1 (mb hg hb)
     have := abs_le.1 ht
@@ -346,44 +347,44 @@ theorem Rows.no_drop {X Y H : ι → ℝ} {t b t' b' O0 O1 A0 A1 B0 B1 ε ρ μ 
   have mr : 0 < μ * r := mul_pos hμ r00
   -- the heights drop
   have d1 : 1 / 5 * (μ * r) ≤ r ^ 2 - r' ^ 2 := by
-    have := mul_le_mul rr rsum (by positivity) (by linarith)
+    have := mul_le_mul rr rsum (by positivity) (by linarith only [hμ, hD, hr, hr', gb, eμ])
     nlinarith only [this]
-  have d2 : r' ^ 2 ≤ r ^ 2 := by linarith
+  have d2 : r' ^ 2 ≤ r ^ 2 := by linarith only [mr, d1]
   have d3 : |r' ^ 2 * (v - v')| ≤ 1 / 1000 * (μ * r) := by
     have k1 : |r' ^ 2| ≤ r * (3 * ε) := by
       rw [abs_of_nonneg (sq_nonneg _)]; nlinarith only [d2, rle, r00]
     have k2 := mb k1 hvv
     have k3 : ε * ε ≤ 1 / 5000 * (1 / 5000) := mul_le_mul hε1 hε1 ε0 (by norm_num)
     have k4 := mul_le_mul_of_nonneg_right k3 mr.le
-    nlinarith only [k2, k4, mr]
+    linarith only [mr, k2, k4]
   have d4 : 17 / 100 * (μ * r) ≤ r ^ 2 * v - r' ^ 2 * v' := by
     have k1 := mul_le_mul_of_nonneg_left hv.1 (sub_nonneg.2 d2)
     have := (abs_le.1 d3).1
-    nlinarith only [k1, d1, this, mr]
+    linarith only [mr, d1, k1, this]
   -- the first edge does not get longer
   have rs : |r * s * v| ≤ r := by
-    have k := mb (mb (le_of_eq (abs_of_pos r00)) sle) (abs_le.2 ⟨by linarith, hv.2⟩ : |v| ≤ 11 / 10)
+    have k := mb (mb (le_of_eq (abs_of_pos r00)) sle) (abs_le.2 ⟨by linarith only [hερ, hρ, hg0, hv, ht0, r0, rle], hv.2⟩ : |v| ≤ 11 / 10)
     nlinarith only [k, hε1, r00]
   have gx : |g - r * s * v| ≤ 3 * r := by
     have := abs_le.1 rs
-    rw [abs_le]; constructor <;> linarith
+    rw [abs_le]; constructor <;> linarith only [ht0, r0, this, hg0]
   have f1 : |1 + A0| ≤ 1 := by
     have := abs_le.1 hA0
-    rw [abs_le]; constructor <;> linarith
+    rw [abs_le]; constructor <;> linarith only [hερ, hρ, hg0, ht0, r0, rle, this, r1, hO]
   have k5 := (abs_le.1 (mb (mb f1 a1) gx)).2
   have p2 : ρ * μ * r ≤ 1 / 5000 * (μ * r) := by nlinarith only [mul_le_mul_of_nonneg_right hρ mr.le]
-  have v0 : 0 ≤ v := by linarith
+  have v0 : 0 ≤ v := by linarith only [hερ, hρ, hg0, hv, ht0, r0, rle]
   have k6 : A1 ^ 2 * (1 - s ^ 2 * v) ≤ 1 / 100 * (μ * r) := by
     have q1 : A1 ^ 2 * (1 - s ^ 2 * v) ≤ A1 ^ 2 := by nlinarith only [mul_nonneg (sq_nonneg A1) (mul_nonneg (sq_nonneg s) v0)]
     have q2 : A1 ^ 2 ≤ (80 * (ρ * μ)) * (80 * (ρ * μ)) := by
       have := (abs_le.1 (mb a1 a1)).2
-      linarith
+      linarith only [this]
     have q3 : ρ * μ * (ρ * μ) ≤ 1 / 5000 * μ * (1 / 5000 * μ) := mul_le_mul p1 p1 p0 (by positivity)
     have q4 : μ * μ ≤ 4 * (μ * r) := by nlinarith only [rpos, hμ]
-    nlinarith only [q1, q2, q3, q4, mr]
+    linarith only [mr, q1, q2, q3, q4]
   have k7 : (1 + A0) ^ 2 * (1 - r ^ 2 * v) ≤ 1 - r ^ 2 * v := by
     have q0 : r ^ 2 * v ≤ 1 := by
-      have := mul_le_mul rle rle r00.le (by linarith)
+      have := mul_le_mul rle rle r00.le (by linarith only [hg0, ht0, r0, rle])
       have : ε * ε ≤ 1 / 5000 * (1 / 5000) := mul_le_mul hε1 hε1 ε0 (by norm_num)
       nlinarith only [this, ‹r * r ≤ _›, hv.2, sq_nonneg r]
     have q1 : (1 + A0) ^ 2 ≤ 1 := by
@@ -418,14 +419,14 @@ theorem core {X Y H : ι → ℝ} {t b t' b' O0 O1 A0 A1 B0 B1 ε κ ν g : ℝ}
     obtain ⟨i, e0, e1, e2⟩ := he1
     have := hc0 i
     rw [e0, e1, e2] at this
-    linarith
+    linarith only [this]
   obtain ⟨i, hi, hit⟩ := ht
   have κ1 : κ ≤ 1 := hi.trans (hH i)
   obtain ⟨ρ, hρ⟩ : ∃ ρ, ρ = ε / ν := ⟨_, rfl⟩
-  have ρκ : ρ ≤ κ / 5000 := by rw [hρ, div_le_iff₀ hν]; linarith
-  have ρ1 : ρ ≤ 1 / 5000 := by linarith
+  have ρκ : ρ ≤ κ / 5000 := by rw [hρ, div_le_iff₀ hν]; linarith only [hε]
+  have ρ1 : ρ ≤ 1 / 5000 := by linarith only [κ1, ρκ]
   have ερ : ε ≤ ρ := by rw [hρ, le_div_iff₀ hν]; exact mul_le_of_le_one_right ε0 ν1
-  have ε1 : ε ≤ 1 / 100 := by linarith
+  have ε1 : ε ≤ 1 / 100 := by linarith only [κ1, ρκ, ερ]
   have εν : ε ≤ ν / 2 := by nlinarith only [hε, κ1, hν]
   obtain ⟨μ, hμ⟩ : ∃ μ, μ = max (max (max |A0| |A1|) (max |B0| |B1|)) (max |t' - t| |b' - b|) := ⟨_, rfl⟩
   have m1 : |A0| ≤ μ := by rw [hμ]; simp
@@ -437,19 +438,19 @@ theorem core {X Y H : ι → ℝ} {t b t' b' O0 O1 A0 A1 B0 B1 ε κ ν g : ℝ}
   have μ0 : 0 ≤ μ := (abs_nonneg _).trans m1
   have hv := inv_len_bounds ε1 hg t0 b0
   have hvv := inv_len_sub ε1 hg t0 b0 t1 b1 m5 m6
-  have hva : |(len g t b)⁻¹| ≤ 11 / 10 := abs_le.2 ⟨by linarith, hv.2⟩
+  have hva : |(len g t b)⁻¹| ≤ 11 / 10 := abs_le.2 ⟨by linarith only [hv], hv.2⟩
   have e2 : ε * ε ≤ 1 / 100 * ε := mul_le_mul_of_nonneg_right ε1 ε0
   have hb3 : ∀ {x y : ℝ}, |x| ≤ ε → |y| ≤ ε → |x - g + g * y| ≤ 3 * ε := by
     intro x y hx hy
     have k1 := abs_le.1 (mb hg hy)
     have k2 := abs_le.1 hg
     have k3 := abs_le.1 hx
-    rw [abs_le]; constructor <;> linarith
+    rw [abs_le]; constructor <;> linarith only [hg0, ε0, e2, k1, k3, k2]
   have hd3 : ∀ {x y x' y' : ℝ}, |x' - x| ≤ μ → |y' - y| ≤ μ → |(x - g + g * y) - (x' - g + g * y')| ≤ 2 * μ := by
     intro x y x' y' hx hy
     have k1 := abs_le.1 (mb (hg.trans ε1) hy)
     have k3 := abs_le.1 hx
-    rw [abs_le]; constructor <;> linarith
+    rw [abs_le]; constructor <;> linarith only [μ0, k1, k3]
   have r0 := hb3 t0 b0
   have s0 := hb3 b0 t0
   have r1 := hb3 t1 b1
@@ -475,8 +476,8 @@ theorem core {X Y H : ι → ℝ} {t b t' b' O0 O1 A0 A1 B0 B1 ε κ ν g : ℝ}
   have eμ : ε * μ ≤ ρ * μ := mul_le_mul_of_nonneg_right ερ μ0
   have ρμ : ρ * μ ≤ 1 / 5000 * μ := mul_le_mul_of_nonneg_right ρ1 μ0
   have ρμ0 : 0 ≤ ρ * μ := mul_nonneg ρ0 μ0
-  have a0' : |A0| ≤ 80 * (ρ * μ) := by linarith
-  have b1'' : |B1| ≤ 80 * (ρ * μ) := by linarith
+  have a0' : |A0| ≤ 80 * (ρ * μ) := by linarith only [a0, eμ, ρμ0]
+  have b1'' : |B1| ≤ 80 * (ρ * μ) := by linarith only [b1', eμ, ρμ0]
   rcases μ0.eq_or_lt with μz | μp
   · rw [← μz] at m1 m2 m3 m4 m5 m6 z3 z4
     rw [mul_zero, mul_zero] at z3 z4
@@ -501,11 +502,11 @@ theorem core {X Y H : ι → ℝ} {t b t' b' O0 O1 A0 A1 B0 B1 ε κ ν g : ℝ}
   have hs := h.top ⟨(h0 i).1, hX⟩ ⟨(h0 i).2.1, hY⟩ ⟨hi, hH i⟩ hκ hit ρκ ρ1 μp (t1.trans ερ) (b1.trans ερ) a0' b1'' z1 z2 z3 z4
   have hor : t' - t ≤ -(μ / 2) ∨ b' - b ≤ -(μ / 2) := by
     by_contra! hcon
-    have k1 : |t' - t| < μ := abs_lt.2 ⟨by linarith [hcon.1], by linarith [hcon.2]⟩
-    have k2 : |b' - b| < μ := abs_lt.2 ⟨by linarith [hcon.2], by linarith [hcon.1]⟩
+    have k1 : |t' - t| < μ := abs_lt.2 ⟨by linarith only [μp, hcon.1], by linarith only [μp, hs, hcon.2]⟩
+    have k2 : |b' - b| < μ := abs_lt.2 ⟨by linarith only [μp, hcon.2], by linarith only [μp, hs, hcon.1]⟩
     have : μ < μ := by
       conv_lhs => rw [hμ]
-      refine max_lt (max_lt (max_lt ?_ ?_) (max_lt ?_ ?_)) (max_lt k1 k2) <;> linarith
+      refine max_lt (max_lt (max_lt ?_ ?_) (max_lt ?_ ?_)) (max_lt k1 k2) <;> linarith only [a0, eμ, ρμ, μp, z1, z2, b1']
     exact lt_irrefl _ this
   rcases hor with hD | hD
   · exact h.no_drop h0 hH ha he2 p1 ερ ρ1 μp hg0 hg t0 b0 t1 b1 m6 hD a00 a0' z1 z2 z3 hv hvv hG0
@@ -528,12 +529,12 @@ theorem solve2 {e0 e1 f0 f1 z0 z1 a : ℝ} (he : 99 / 100 ≤ e0 ^ 2 + e1 ^ 2 �
   have hd2 : 9 / 10 ≤ d ^ 2 := by
     have k1 : d ^ 2 = (e0 ^ 2 + e1 ^ 2) * (f0 ^ 2 + f1 ^ 2) - (e0 * f0 + e1 * f1) ^ 2 := by rw [hd]; ring
     have k2 := (abs_le.1 (mb hef hef)).2
-    have k3 := mul_le_mul he.1 hf.1 (by norm_num) (by linarith [he.1])
-    nlinarith only [k1, k2, k3]
+    have k3 := mul_le_mul he.1 hf.1 (by norm_num) (by linarith only [he.1])
+    linarith only [k1, k2, k3]
   have hd0 : d ≠ 0 := by rintro rfl; norm_num at hd2
-  have e' : |e0 ^ 2 + e1 ^ 2| ≤ 1 := abs_le.2 ⟨by linarith, he.2⟩
-  have f' : |f0 ^ 2 + f1 ^ 2| ≤ 1 := abs_le.2 ⟨by linarith, hf.2⟩
-  have dp : 0 < d ^ 2 := by linarith
+  have e' : |e0 ^ 2 + e1 ^ 2| ≤ 1 := abs_le.2 ⟨by linarith only [he], he.2⟩
+  have f' : |f0 ^ 2 + f1 ^ 2| ≤ 1 := abs_le.2 ⟨by linarith only [hf], hf.2⟩
+  have dp : 0 < d ^ 2 := by linarith only [hd2]
   refine ⟨(z0 * f1 - z1 * f0) / d, (z1 * e0 - z0 * e1) / d, ?_, ?_, ?_, ?_⟩
   · field_simp; rw [hd]; ring
   · field_simp; rw [hd]; ring
@@ -542,15 +543,15 @@ theorem solve2 {e0 e1 f0 f1 z0 z1 a : ℝ} (he : 99 / 100 ≤ e0 ^ 2 + e1 ^ 2 �
     rw [k, abs_div, abs_of_pos dp, div_le_iff₀ dp]
     have k1 := abs_le.1 (mb h0 f')
     have k2 := abs_le.1 (mb h1 hef)
-    have : 2 * a * (9 / 10) ≤ 2 * a * d ^ 2 := mul_le_mul_of_nonneg_left hd2 (by linarith)
-    rw [abs_le]; constructor <;> linarith
+    have : 2 * a * (9 / 10) ≤ 2 * a * d ^ 2 := mul_le_mul_of_nonneg_left hd2 (by linarith only [a0])
+    rw [abs_le]; constructor <;> linarith only [a0, k1, k2, this]
   · have k : (z1 * e0 - z0 * e1) / d = ((z0 * f0 + z1 * f1) * (e0 ^ 2 + e1 ^ 2) - (z0 * e0 + z1 * e1) * (e0 * f0 + e1 * f1)) / d ^ 2 := by
       field_simp; rw [hd]; ring
     rw [k, abs_div, abs_of_pos dp, div_le_iff₀ dp]
     have k1 := abs_le.1 (mb h1 e')
     have k2 := abs_le.1 (mb h0 hef)
-    have : 2 * a * (9 / 10) ≤ 2 * a * d ^ 2 := mul_le_mul_of_nonneg_left hd2 (by linarith)
-    rw [abs_le]; constructor <;> linarith
+    have : 2 * a * (9 / 10) ≤ 2 * a * d ^ 2 := mul_le_mul_of_nonneg_left hd2 (by linarith only [a0])
+    rw [abs_le]; constructor <;> linarith only [a0, k1, k2, this]
 
 /-- Three unit vectors with the products `g`; the first two are almost parallel to the screen. Then the shadow of the third one is small in the
 basis of the other two shadows, and the heights of the first two are determined by its coordinates `t`, `b`. -/
@@ -562,7 +563,7 @@ theorem pose {e0 e1 h0 f0 f1 h1 k0 k1 h2 g η : ℝ} (hη : η ≤ 1 / 100) (hg 
       h0 * h0 = (t - g + g * b) ^ 2 * (len g t b)⁻¹ ∧ h0 * h1 = (t - g + g * b) * (b - g + g * t) * (len g t b)⁻¹ ∧
       h1 * h1 = (b - g + g * t) ^ 2 * (len g t b)⁻¹ := by
   have η0 : 0 ≤ η := (abs_nonneg _).trans hg
-  have hh2 : |h2| ≤ 1 := by rw [abs_le_one_iff_mul_self_le_one]; nlinarith only [kk, mul_self_nonneg k0, mul_self_nonneg k1]
+  have hh2 : |h2| ≤ 1 := by rw [abs_le_one_iff_mul_self_le_one]; linarith only [kk, mul_self_nonneg k0, mul_self_nonneg k1]
   have c1 := (abs_le.1 (mb hh0 hh0)).2
   have c2 := (abs_le.1 (mb hh1 hh1)).2
   have c3 := abs_le.1 (mb hh0 hh1)
@@ -571,13 +572,13 @@ theorem pose {e0 e1 h0 f0 f1 h1 k0 k1 h2 g η : ℝ} (hη : η ≤ 1 / 100) (hg 
   have g' := abs_le.1 hg
   have η2 : η * η ≤ 1 / 100 * (1 / 100) := mul_le_mul hη hη η0 (by norm_num)
   have E : 99 / 100 ≤ e0 ^ 2 + e1 ^ 2 ∧ e0 ^ 2 + e1 ^ 2 ≤ 1 := by
-    constructor <;> nlinarith only [ee, c1, η2, mul_self_nonneg h0]
+    constructor <;> linarith only [ee, c1, η2, mul_self_nonneg h0]
   have F : 99 / 100 ≤ f0 ^ 2 + f1 ^ 2 ∧ f0 ^ 2 + f1 ^ 2 ≤ 1 := by
-    constructor <;> nlinarith only [ff, c2, η2, mul_self_nonneg h1]
-  have EF : |e0 * f0 + e1 * f1| ≤ 1 / 20 := by rw [abs_le]; constructor <;> linarith
+    constructor <;> linarith only [ff, c2, η2, mul_self_nonneg h1]
+  have EF : |e0 * f0 + e1 * f1| ≤ 1 / 20 := by rw [abs_le]; constructor <;> linarith only [hη, ef, c3, g', η2]
   obtain ⟨t, b, q0, q1, ht, hb⟩ := solve2 (z0 := k0) (z1 := k1) (a := 2 * η) E F EF
-    (by rw [abs_le]; constructor <;> linarith) (by rw [abs_le]; constructor <;> linarith)
-  refine ⟨E, F, EF, t, b, q0, q1, by linarith, by linarith, ?_⟩
+    (by rw [abs_le]; constructor <;> linarith only [ek, c4, g']) (by rw [abs_le]; constructor <;> linarith only [fk, c5, g'])
+  refine ⟨E, F, EF, t, b, q0, q1, by linarith only [ht], by linarith only [hb], ?_⟩
   obtain ⟨c, hc⟩ : ∃ c, c = h2 - t * h0 - b * h1 := ⟨_, rfl⟩
   have u0 : c * h0 = -(t - g + g * b) := by
     rw [hc]; rw [q0, q1] at ek; linear_combination ek - t * ee - b * ef
@@ -594,14 +595,14 @@ theorem pose {e0 e1 h0 f0 f1 h1 k0 k1 h2 g η : ℝ} (hη : η ≤ 1 / 100) (hg 
       rw [this]; nth_rewrite 2 [hc]; ring
     rw [this, u0, u1, u2, len]; ring
   have hl : 0 < len g t b := by
-    have ht1 : |t| ≤ 1 / 20 := by linarith
-    have hb1 : |b| ≤ 1 / 20 := by linarith
-    have hg1 : |g| ≤ 1 / 20 := by linarith
+    have ht1 : |t| ≤ 1 / 20 := by linarith only [hη, ht]
+    have hb1 : |b| ≤ 1 / 20 := by linarith only [hη, hb]
+    have hg1 : |g| ≤ 1 / 20 := by linarith only [hη, hg]
     have k1 := abs_le.1 (mb ht1 hg1)
     have k2 := abs_le.1 (mb hb1 hg1)
     have k3 := abs_le.1 (mb (mb ht1 hb1) hg1)
     unfold len
-    nlinarith only [k1.2, k2.2, k3.1, sq_nonneg t, sq_nonneg b]
+    linarith only [k1.2, k2.2, k3.1, sq_nonneg t, sq_nonneg b]
   refine ⟨?_, ?_, ?_⟩ <;> rw [eq_mul_inv_iff_mul_eq₀ hl.ne', ← u]
   · linear_combination (c * h0 - (t - g + g * b)) * u0
   · linear_combination c * h1 * u0 - (t - g + g * b) * u1
@@ -624,7 +625,7 @@ theorem eq_zero_of_orth {a0 a1 a2 b0 b1 b2 c0 c1 c2 g x0 x1 x2 : ℝ} (hg : |g| 
     rintro rfl
     have k1 := abs_le.1 (mb hg hg)
     have k2 := abs_le.1 (mb hg (mb hg hg))
-    nlinarith only [h, k1.2, k2.1]
+    linarith only [h, k1.2, k2.1]
   refine ⟨?_, ?_, ?_⟩ <;> refine (mul_eq_zero.1 ?_).resolve_right hd0 <;> rw [hd]
   · linear_combination (b1 * c2 - b2 * c1) * ha + (c1 * a2 - c2 * a1) * hb + (a1 * b2 - a2 * b1) * hc
   · linear_combination (b2 * c0 - b0 * c2) * ha + (c2 * a0 - c0 * a2) * hb + (a2 * b0 - a0 * b2) * hc
@@ -644,14 +645,14 @@ theorem inner_pose {R : M₃} (hR : R ∈ SO3) (x y : ℝ³) :
 theorem abs_le_of_unit {x : ℝ³} (h : ⟪x, x⟫ = 1) (i : Fin 3) : |x i| ≤ 1 := by
   rw [inner3] at h
   rw [abs_le_one_iff_mul_self_le_one]
-  fin_cases i <;> simp <;> nlinarith only [h, mul_self_nonneg (x 0), mul_self_nonneg (x 1), mul_self_nonneg (x 2)]
+  fin_cases i <;> simp <;> linarith only [h, mul_self_nonneg (x 0), mul_self_nonneg (x 1), mul_self_nonneg (x 2)]
 
 theorem abs_row_le {a b c x y z δ : ℝ} (ha : |a| ≤ δ) (hb : |b| ≤ δ) (hc : |c| ≤ δ) (hx : |x| ≤ 1) (hy : |y| ≤ 1) (hz : |z| ≤ 1) :
     |a * x + b * y + c * z| ≤ 3 * δ := by
   have k1 := abs_le.1 (mb ha hx)
   have k2 := abs_le.1 (mb hb hy)
   have k3 := abs_le.1 (mb hc hz)
-  rw [abs_le]; constructor <;> linarith
+  rw [abs_le]; constructor <;> linarith only [k1, k2, k3]
 
 theorem sh_diff {Ri Ro : M₃} {δ : ℝ} (hd : ∀ i j, |(Ri - Ro) i j| ≤ δ) {x : ℝ³} (hx : ⟪x, x⟫ = 1) :
     |(sh Ri x) 0 - (sh Ro x) 0| ≤ 3 * δ ∧ |(sh Ri x) 1 - (sh Ro x) 1| ≤ 3 * δ ∧ |⟪view Ri, x⟫ - ⟪view Ro, x⟫| ≤ 3 * δ := by
@@ -688,10 +689,10 @@ theorem rows_of_fits {X Y H : ι → ℝ} {N e0 e1 f0 f1 k0 k1 e0' e1' f0' f1' k
   obtain ⟨w, hw, hw'⟩ := s H j
   simp only [← hx, ← hy, ← hz, ← hu, ← hv, ← hw]
   rw [hx', hy', hz', hu', hv', hw'] at hj
-  have e0e' : e0' = e0 + A0 * e0 + A1 * f0 := by linarith
-  have e1e' : e1' = e1 + A0 * e1 + A1 * f1 := by linarith
-  have f0e' : f0' = f0 + B0 * e0 + B1 * f0 := by linarith
-  have f1e' : f1' = f1 + B0 * e1 + B1 * f1 := by linarith
+  have e0e' : e0' = e0 + A0 * e0 + A1 * f0 := by linarith only [e0e]
+  have e1e' : e1' = e1 + A0 * e1 + A1 * f1 := by linarith only [e1e]
+  have f0e' : f0' = f0 + B0 * e0 + B1 * f0 := by linarith only [f0e]
+  have f1e' : f1' = f1 + B0 * e1 + B1 * f1 := by linarith only [f1e]
   rw [k0e, k1e, e0e', e1e', f0e', f1e', k0e', k1e', o0e, o1e] at hj
   rw [← h0, ← h1]
   linarith only [hj]
@@ -768,9 +769,9 @@ theorem fit_trivial [Finite ι] {g ν N κ δ : ℝ} {p : Fin 3 → ℝ³} {X Y 
     ((inner_pose hRo _ _).trans g01) ((inner_pose hRo _ _).trans g02) ((inner_pose hRo _ _).trans g12)
   obtain ⟨d00, d01, d02⟩ := sh_diff hd (hw.unit 0)
   obtain ⟨d10, d11, d12⟩ := sh_diff hd (hw.unit 1)
-  have h0' : |⟪view Ri, p 0⟫| ≤ 4 * δ := by rw [abs_le] at *; constructor <;> linarith
-  have h1' : |⟪view Ri, p 1⟫| ≤ 4 * δ := by rw [abs_le] at *; constructor <;> linarith
-  obtain ⟨-, -, -, t1, b1, k0', k1', ht1, hb1, y00, y01, y11⟩ := pose (η := 4 * δ) η1 (by linarith) h0' h1'
+  have h0' : |⟪view Ri, p 0⟫| ≤ 4 * δ := by rw [abs_le] at *; constructor <;> linarith only [h0, d02]
+  have h1' : |⟪view Ri, p 1⟫| ≤ 4 * δ := by rw [abs_le] at *; constructor <;> linarith only [h1, d12]
+  obtain ⟨-, -, -, t1, b1, k0', k1', ht1, hb1, y00, y01, y11⟩ := pose (η := 4 * δ) η1 (by linarith only [hg, hg', hgδ]) h0' h1'
     ((inner_pose hRi _ _).trans (hw.unit 0)) ((inner_pose hRi _ _).trans (hw.unit 1)) ((inner_pose hRi _ _).trans (hw.unit 2))
     ((inner_pose hRi _ _).trans g01) ((inner_pose hRi _ _).trans g02) ((inner_pose hRi _ _).trans g12)
   have oe := inner_pose hRo (p 0) (p 0)
@@ -798,10 +799,10 @@ theorem fit_trivial [Finite ι] {g ν N κ δ : ℝ} {p : Fin 3 → ℝ³} {X Y 
       intro r j
       have := hz j r
       fin_cases r
-      · simp only [Fin.zero_eta, sh0] at this; simp only [Matrix.sub_apply]; simp; linarith
-      · simp only [Fin.mk_one, sh1] at this; simp only [Matrix.sub_apply]; simp; linarith
+      · simp only [Fin.zero_eta, sh0] at this; simp only [Matrix.sub_apply]; simp; linarith only [this]
+      · simp only [Fin.mk_one, sh1] at this; simp only [Matrix.sub_apply]; simp; linarith only [this]
     have hr : ∀ r : Fin 2, (Ri - Ro) r.castSucc 0 = 0 ∧ (Ri - Ro) r.castSucc 1 = 0 ∧ (Ri - Ro) r.castSucc 2 = 0 := fun r =>
-      eq_zero_of_orth (g := g) (by linarith) ((inner3 _ _).symm.trans (hw.unit 0)) ((inner3 _ _).symm.trans (hw.unit 1))
+      eq_zero_of_orth (g := g) (by linarith only [hgδ, δ1]) ((inner3 _ _).symm.trans (hw.unit 0)) ((inner3 _ _).symm.trans (hw.unit 1))
         ((inner3 _ _).symm.trans (hw.unit 2)) ((inner3 _ _).symm.trans g01) ((inner3 _ _).symm.trans g02) ((inner3 _ _).symm.trans g12)
         (hs r 0) (hs r 1) (hs r 2)
     refine MirrorCap.eq_of_forall_sh hRi hRo fun x => ?_
@@ -828,7 +829,7 @@ theorem fit_trivial [Finite ι] {g ν N κ δ : ℝ} {p : Fin 3 → ℝ³} {X Y 
   rw [← he1, ← he1'] at d01
   rw [← hf0, ← hf0'] at d10
   rw [← hf1, ← hf1'] at d11
-  have e01 : |e0| ≤ 1 := by rw [abs_le_one_iff_mul_self_le_one]; nlinarith only [E.2, sq_nonneg e1]
+  have e01 : |e0| ≤ 1 := by rw [abs_le_one_iff_mul_self_le_one]; linarith only [E.2, sq_nonneg e1]
   have e11 : |e1| ≤ 1 := by rw [abs_le_one_iff_mul_self_le_one]; nlinarith only [E.2, sq_nonneg e0]
   have f01 : |f0| ≤ 1 := by rw [abs_le_one_iff_mul_self_le_one]; nlinarith only [F.2, sq_nonneg f1]
   have f11 : |f1| ≤ 1 := by rw [abs_le_one_iff_mul_self_le_one]; nlinarith only [F.2, sq_nonneg f0]
@@ -836,7 +837,7 @@ theorem fit_trivial [Finite ι] {g ν N κ δ : ℝ} {p : Fin 3 → ℝ³} {X Y 
     intro x y u v hx hy hu hv
     have k1 := abs_le.1 (mb hx hu)
     have k2 := abs_le.1 (mb hy hv)
-    rw [abs_le]; constructor <;> linarith
+    rw [abs_le]; constructor <;> linarith only [k1, k2]
   obtain ⟨A0, A1, a0e, a1e, a0, a1⟩ := solve2 E F EF (two d00 d01 e01 e11) (two d00 d01 f01 f11)
   obtain ⟨B0, B1, b0e, b1e, b0', b1'⟩ := solve2 E F EF (two d10 d11 e01 e11) (two d10 d11 f01 f11)
   obtain ⟨O0, O1, o0e, o1e, -, -⟩ := solve2 (z0 := o 0 / N) (z1 := o 1 / N) E F EF (le_max_left _ _) (le_max_right _ _)
@@ -844,17 +845,17 @@ theorem fit_trivial [Finite ι] {g ν N κ δ : ℝ} {p : Fin 3 → ℝ³} {X Y 
     intro h
     have k1 : (e0 * f1 - e1 * f0) ^ 2 = (e0 ^ 2 + e1 ^ 2) * (f0 ^ 2 + f1 ^ 2) - (e0 * f0 + e1 * f1) ^ 2 := by ring
     have k2 := (abs_le.1 (mb EF EF)).2
-    have k3 := mul_le_mul E.1 F.1 (by norm_num) (by linarith [E.1])
+    have k3 := mul_le_mul E.1 F.1 (by norm_num) (by linarith only [E.1])
     rw [h] at k1
-    nlinarith only [k1, k2, k3]
-  have e0q : e0' = (1 + A0) * e0 + A1 * f0 := by linarith
-  have e1q : e1' = (1 + A0) * e1 + A1 * f1 := by linarith
-  have f0q : f0' = B0 * e0 + (1 + B1) * f0 := by linarith
-  have f1q : f1' = B0 * e1 + (1 + B1) * f1 := by linarith
+    linarith only [k1, k2, k3]
+  have e0q : e0' = (1 + A0) * e0 + A1 * f0 := by linarith only [a0e]
+  have e1q : e1' = (1 + A0) * e1 + A1 * f1 := by linarith only [a1e]
+  have f0q : f0' = B0 * e0 + (1 + B1) * f0 := by linarith only [b0e]
+  have f1q : f1' = B0 * e1 + (1 + B1) * f1 := by linarith only [b1e]
   have o0q : o 0 = N * O0 * e0 + N * O1 * f0 := by
-    rw [div_eq_iff hN.ne'] at o0e; linarith
+    rw [div_eq_iff hN.ne'] at o0e; linarith only [o0e]
   have o1q : o 1 = N * O0 * e1 + N * O1 * f1 := by
-    rw [div_eq_iff hN.ne'] at o1e; linarith
+    rw [div_eq_iff hN.ne'] at o1e; linarith only [o1e]
   simp only [← he0, ← he1, ← hf0, ← hf1, ← he0', ← he1', ← hf0', ← hf1'] at fit
   have R := rows_of_fits (T := t1 * (1 + A0) + b1 * B0) (B := t1 * A1 + b1 * (1 + B1)) hN hdet fit k0 k1 a0e a1e b0e b1e
     (by rw [k0', e0q, f0q]; ring) (by rw [k1', e1q, f1q]; ring) o0q o1q
@@ -872,7 +873,7 @@ theorem fit_trivial [Finite ι] {g ν N κ δ : ℝ} {p : Fin 3 → ℝ³} {X Y 
     (fun i => (div_le_one₀ hN).2 (hw.height i))
     (hw.apex.imp fun i hi => by simp [hi.1, hi.2.1, hi.2.2]) (hw.end0.imp fun i hi => by simp [hi.1, hi.2.1, hi.2.2, hN.ne'])
     (hw.end1.imp fun i hi => by simp [hi.1, hi.2.1, hi.2.2, hN.ne']) (hw.end2.imp fun i hi => by simp [hi.1, hi.2.1, hi.2.2, hN.ne'])
-    hν hκ (by linarith) (top (t0 + b0) (by rw [abs_le] at *; constructor <;> linarith))
+    hν hκ (by linarith only [hδ]) (top (t0 + b0) (by rw [abs_le] at *; constructor <;> linarith))
     hg (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith) (by linarith)
     (by rw [e0q, e1q] at ie; linear_combination ie - (1 + A0) ^ 2 * oe - 2 * (1 + A0) * A1 * oef - A1 ^ 2 * of')
     (by rw [f0q, f1q] at if'; linear_combination if' - (1 + B1) ^ 2 * of' - 2 * (1 + B1) * B0 * oef - B0 ^ 2 * oe)

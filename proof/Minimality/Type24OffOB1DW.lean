@@ -1,7 +1,15 @@
 module
-public import Minimality.Type24Cell
-public import Minimality.Type24OffOB1Res
-public import Minimality.Type24OffOB1Bs
+public import Minimality.Type24HoleStatement
+public import Minimality.Type24BeltCell
+public import Minimality.SplitEdgePlane
+public import Minimality.Type24HoleAtlas
+public import MathlibSubset
+public import Minimality.Q45
+public import Minimality.FaceChordEdge
+public import Minimality.ClosedCellLex
+public import Minimality.Tilt
+public import Minimality.Type24ROff
+public import Minimality.RimOrder
 public import Minimality.DepthSeparated
 public import Minimality.MonoCorner
 

@@ -149,8 +149,8 @@ theorem fan_tip (hn : 3 < n) {g d : ℝ × ℝ} {κ : ℝ} (hκ : 0 < κ)
     obtain ⟨b, hb⟩ : ∃ b, b = y 2 - y 0 * g.2 := ⟨_, rfl⟩
     rw [← ha, ← hb] at k0 km k1 k2
     simp only [det2, Prod.fst_sub, Prod.snd_sub, Prod.smul_fst, Prod.smul_snd, smul_eq_mul, Prod.fst_zero, Prod.snd_zero] at k0 km k1 k2 h1 h2
-    have z0 : a * (Y m).2 - b * (Y m).1 = 0 := by linarith
-    have k1' : 0 ≤ a * (Y j1).2 - b * (Y j1).1 := by linarith
+    have z0 : a * (Y m).2 - b * (Y m).1 = 0 := by linarith only [km, k0]
+    have k1' : 0 ≤ a * (Y j1).2 - b * (Y j1).1 := by linarith only [k1, km]
     have k2' : 0 ≤ a * (Y j2).2 - b * (Y j2).1 := by linarith
     have id : (a * (Y j1).2 - b * (Y j1).1) * ((Y m).1 * (Y j2).2 - (Y m).2 * (Y j2).1) =
         (a * (Y j2).2 - b * (Y j2).1) * ((Y m).1 * (Y j1).2 - (Y m).2 * (Y j1).1) := by
@@ -158,13 +158,14 @@ theorem fan_tip (hn : 3 < n) {g d : ℝ × ℝ} {κ : ℝ} (hκ : 0 < κ)
     have l1 := mul_nonneg k1' (neg_nonneg.2 h2.le)
     have l2 := mul_nonneg k2' h1.le
     have z1 : a * (Y j1).2 - b * (Y j1).1 = 0 :=
-      (mul_eq_zero.1 (by linarith : (a * (Y j1).2 - b * (Y j1).1) * -((Y m).1 * (Y j2).2 - (Y m).2 * (Y j2).1) = 0)).resolve_right (neg_pos.2 h2).ne'
+      (mul_eq_zero.1 (by linarith only [id, l1,
+        l2] : (a * (Y j1).2 - b * (Y j1).1) * -((Y m).1 * (Y j2).2 - (Y m).2 * (Y j2).1) = 0)).resolve_right (neg_pos.2 h2).ne'
     have a0 : a = 0 := (mul_eq_zero.1 (by linear_combination (-(Y j1).1) * z0 + (Y m).1 * z1 :
       a * ((Y m).1 * (Y j1).2 - (Y m).2 * (Y j1).1) = 0)).resolve_right h1.ne'
     have b0 : b = 0 := (mul_eq_zero.1 (by linear_combination (-(Y j1).2) * z0 + (Y m).2 * z1 :
       b * ((Y m).1 * (Y j1).2 - (Y m).2 * (Y j1).1) = 0)).resolve_right h1.ne'
-    have y1 : y 1 = y 0 * g.1 := by linarith
-    have y2 : y 2 = y 0 * g.2 := by linarith
+    have y1 : y 1 = y 0 * g.1 := by linarith only [ha, a0]
+    have y2 : y 2 = y 0 * g.2 := by linarith only [hb, b0]
     ext l
     fin_cases l
     · simp [cross, pt]; linear_combination g.2 * y1 - g.1 * y2

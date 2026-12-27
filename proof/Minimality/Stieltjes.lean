@@ -50,7 +50,7 @@ private theorem stieltjes_nonneg_of_mulVec_nonneg {n : ℕ} (G : Matrix (Fin n) 
     intro h0
     have hxm0 : xm i = 0 := congr_fun h0 i
     have : 0 < xm i := lt_of_lt_of_le (neg_pos.mpr hi) (le_max_left _ _)
-    linarith
+    linarith only [hxm0, this]
   have hpos : 0 < xm ⬝ᵥ (G *ᵥ xm) := by
     simpa [star_trivial] using hG.dotProduct_mulVec_pos hxm_ne
   have hmul_nonneg : 0 ≤ xm ⬝ᵥ (G *ᵥ x) := by
@@ -71,7 +71,7 @@ private theorem stieltjes_nonneg_of_mulVec_nonneg {n : ℕ} (G : Matrix (Fin n) 
         (mul_nonneg (hxm_nonneg i) (hxp_nonneg j)) (hoff i j hij)
   have hrel : xm ⬝ᵥ (G *ᵥ x) = xm ⬝ᵥ (G *ᵥ xp) - xm ⬝ᵥ (G *ᵥ xm) := by
     rw [hx_split, mulVec_sub, dotProduct_sub]
-  linarith
+  linarith only [hpos, hmul_nonneg, hcross_nonpos, hrel]
 
 /-- **(a1) Inverse nonnegativity of a Stieltjes matrix (`n × n`).**
 If `G : Matrix (Fin n) (Fin n) ℝ` is symmetric positive definite (`G.PosDef`) with all

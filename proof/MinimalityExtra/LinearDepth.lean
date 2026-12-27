@@ -171,7 +171,7 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u : ℝ³}
     have a1 := hxy.2.2.2 t ht t1 t2
     have a2 := hyz.2.2.2 t ht t2 t1
     rw [Minimality.EdgeShadow.det3_reverse] at a1
-    linarith
+    linarith only [a1, a2]
   have L1 : L (x - y) < 0 := hdown x hx y hy hxy.isEdge (hxy.isOverOneSide (hcr x hx y hy hxy.2.2.1)) hyx
   have L2 : L (z - y) < 0 := by
     obtain ⟨m, m0, m1, m2, m3⟩ := hyz.isOverOneSide (hcr y hy z hz hyz.2.2.1)
@@ -181,8 +181,8 @@ theorem hasInwardMotion {V : Finset ℝ³} {n u : ℝ³}
   have hxt : x ≠ top := by rintro rfl; linarith
   have e' := e
   rw [e, hLadd] at L3
-  have hr0 : r = 0 := by nlinarith [mul_nonneg hr (neg_nonneg.2 L1.le), mul_nonneg hs (neg_nonneg.2 L2.le)]
-  have hs0 : s = 0 := by nlinarith [mul_nonneg hr (neg_nonneg.2 L1.le), mul_nonneg hs (neg_nonneg.2 L2.le)]
+  have hr0 : r = 0 := by nlinarith only [L1, hr, L3, mul_nonneg hs (neg_nonneg.2 L2.le)]
+  have hs0 : s = 0 := by nlinarith only [L2, hs, L3, mul_nonneg hr (neg_nonneg.2 L1.le)]
   rw [hr0, hs0, zero_smul, zero_smul, zero_add, zero_add] at e'
   refine hgen3 y hy x hx top htop hxy.2.2.1.symm hyt hxt ?_
   rw [e']; simp only [Minimality.det3_expand, PiLp.smul_apply, smul_eq_mul]; ring

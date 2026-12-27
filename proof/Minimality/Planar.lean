@@ -138,7 +138,7 @@ private theorem exists_short_shadow (W : Finset ℝ²) (hW : ¬ Collinear ℝ (W
         have h3 : (1 + r ^ 2) * (x ^ 2 + y ^ 2) ≤ (1 + r ^ 2) * D ^ 2 :=
           mul_le_mul_of_nonneg_left hnorm (by positivity)
         have h4 : (D * n) ^ 2 = D ^ 2 * (1 + r ^ 2) := by rw [mul_pow, hn2]
-        nlinarith
+        linarith only [hpos, h1, h3, h4]
     have : c * x + s * y = (x + r * y) / n := by rw [hc, hs]; field_simp
     rw [this, div_lt_iff₀ hnpos]
     exact key
@@ -182,19 +182,19 @@ private theorem exists_short_shadow (W : Finset ℝ²) (hW : ¬ Collinear ℝ (W
   rw [← ht] at htb
   set α := (t - m) / D with hα
   have hα0 : 0 ≤ α := div_nonneg (by linarith) hDpos.le
-  have hαl : α ≤ lam := by rw [hα, hlam]; gcongr; linarith
+  have hαl : α ≤ lam := by rw [hα, hlam]; gcongr; linarith only [htb]
   set μ := α / lam with hμ
   have hμ0 : 0 ≤ μ := div_nonneg hα0 hlam0
   have hμ1 : μ ≤ 1 := div_le_one_of_le₀ hαl hlam0
   have hlamμ : lam * μ = α := by
     rcases hlam0.lt_or_eq with hpos | hzero
     · rw [hμ]; field_simp
-    · rw [← hzero, zero_mul]; linarith
+    · rw [← hzero, zero_mul]; linarith only [hα0, hαl, hzero]
   have hy : a + μ • (b - a) ∈ convexHull ℝ (W : Set ℝ²) :=
     (convex_convexHull ℝ _).add_smul_sub_mem (subset_convexHull ℝ _ ha)
       (subset_convexHull ℝ _ hb) ⟨hμ0, hμ1⟩
   have hmem := (convex_convexHull ℝ (W : Set ℝ²)).combo_interior_self_mem_interior hx0 hy
-    (by linarith : (0 : ℝ) < 1 - lam) hlam0 (by ring)
+    (by linarith only [hlam1] : (0 : ℝ) < 1 - lam) hlam0 (by ring)
   convert hmem using 1
   rw [smul_add, show lam • μ • (b - a) = α • (b - a) by rw [smul_smul, hlamμ], hα, hu]
   ext i

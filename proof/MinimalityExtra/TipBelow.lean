@@ -155,7 +155,7 @@ structure Numbers (q b : Fin 3 → Fin 3 → ℝ) (H φ : Fin 3 → ℝ) : Prop 
 theorem products_lt {A B a b c d : ℝ} (hA : 0 < A) (hB : 0 < B) (ha : 0 < a) (hd : 0 < d) (h1 : A * a < b * B) (h2 : B * d < c * A) : a * d < b * c := by
   have := mul_lt_mul'' h1 h2 (mul_pos hA ha).le (mul_pos hB hd).le
   have h : 0 < A * B * (b * c - a * d) := by linarith
-  linarith [pos_of_mul_pos_right h (mul_pos hA hB).le]
+  linarith only [pos_of_mul_pos_right h (mul_pos hA hB).le]
 
 variable {q b : Fin 3 → Fin 3 → ℝ} {H φ : Fin 3 → ℝ}
 
@@ -182,7 +182,7 @@ theorem Numbers.side2 (N : Numbers q b H φ) (hb : 0 < b 2 0) : (1 - q 0 2) * q 
   have c := mul_le_mul_of_nonneg_left N.g22.le (neg_pos.2 f).le
   have e : (b 2 0 - φ 0) * q 0 2 + (b 2 0 - φ 0 * b 2 1) * q 0 1 = b 2 0 - φ 0 := by linear_combination b 2 0 * N.f0 - φ 0 * N.g20
   have g : -φ 0 * (q 1 0 * b 2 0 + q 1 1 * b 2 1 + q 1 2) = -φ 0 := by rw [N.g21, mul_one]
-  exact ⟨below_line (by linarith) (N.p 0 1) e (by linarith), below_line (by linarith) (N.p 0 1) e (by linarith)⟩
+  exact ⟨below_line (by linarith) (N.p 0 1) e (by linarith only [a, c]), below_line (by linarith) (N.p 0 1) e (by linarith)⟩
 
 theorem Numbers.order5 (N : Numbers q b H φ) (hb : b 1 0 ≤ 0) (hb' : 0 < b 2 0) : q 2 2 ≤ q 0 2 :=
   second_higher (N.l 0 2 (by decide)) N.s0 (N.side1 hb).1 (N.side2 hb').1 (N.p 0 2)
@@ -195,8 +195,9 @@ theorem Numbers.order6 (N : Numbers q b H φ) (hb : b 1 0 ≤ 0) (hb' : 0 < b 2 
     have k2 := mul_le_mul_of_nonneg_left (N.bl 0 2 (by decide)).le n
     have e2 : (H 1 - H 0 * b 0 1) * q 2 1 + (H 2 - H 0 * b 0 2) * q 2 2 = 1 - H 0 := by linear_combination N.h2 - H 0 * N.g02
     have e1 : (H 1 - H 0 * b 0 1) * q 1 1 + (H 2 - H 0 * b 0 2) * q 1 2 = 1 - H 0 := by linear_combination N.h1 - H 0 * N.g01
-    have hp := coefficient_pos (by linarith) (by linarith [N.hl 2]) (N.p 1 2) (N.l 1 2 (by decide)) (N.p 1 1) e1
-    have hr := coefficient_pos (by linarith) (by linarith [N.hl 1]) (N.p 2 1) (N.l 2 1 (by decide)) (N.p 2 2) (by linarith : (H 2 - H 0 * b 0 2) * q 2 2 + (H 1 - H 0 * b 0 1) * q 2 1 = 1 - H 0)
+    have hp := coefficient_pos (by linarith) (by linarith only [k2, N.hl 2]) (N.p 1 2) (N.l 1 2 (by decide)) (N.p 1 1) e1
+    have hr := coefficient_pos (by linarith only [hH]) (by linarith [N.hl 1]) (N.p 2 1) (N.l 2 1 (by decide)) (N.p 2 2)
+      (by linarith only [e2] : (H 2 - H 0 * b 0 2) * q 2 2 + (H 1 - H 0 * b 0 1) * q 2 1 = 1 - H 0)
     exact order_on_line hp hr (by linarith [N.hl 1]) e2 e1 (N.side1 hb).2
   · have k1 := mul_le_mul_of_nonneg_left (N.bl 2 1 (by decide)).le n
     have k2 := mul_lt_mul_of_pos_left (N.hl 1) hb'
@@ -204,7 +205,8 @@ theorem Numbers.order6 (N : Numbers q b H φ) (hb : b 1 0 ≤ 0) (hb' : 0 < b 2 
     have e0 : (b 2 0 * H 1 - H 0 * b 2 1) * q 0 1 + (b 2 0 * H 2 - H 0) * q 0 2 = b 2 0 - H 0 := by linear_combination b 2 0 * N.h0 - H 0 * N.g20
     have e1 : (b 2 0 * H 1 - H 0 * b 2 1) * q 1 1 + (b 2 0 * H 2 - H 0) * q 1 2 = b 2 0 - H 0 := by linear_combination b 2 0 * N.h1 - H 0 * N.g21
     have hp := coefficient_pos (by linarith) (by linarith) (N.p 0 2) (N.l 0 2 (by decide)) (N.p 0 1) e0
-    have hr := coefficient_pos (by linarith) (by linarith) (N.p 0 1) (N.l 0 1 (by decide)) (N.p 0 2) (by linarith : (b 2 0 * H 2 - H 0) * q 0 2 + (b 2 0 * H 1 - H 0 * b 2 1) * q 0 1 = b 2 0 - H 0)
+    have hr := coefficient_pos (by linarith) (by linarith) (N.p 0 1) (N.l 0 1 (by decide)) (N.p 0 2)
+      (by linarith only [e0] : (b 2 0 * H 2 - H 0) * q 0 2 + (b 2 0 * H 1 - H 0 * b 2 1) * q 0 1 = b 2 0 - H 0)
     exact order_on_line hr hp (by linarith) (by linarith : (b 2 0 * H 2 - H 0) * q 0 2 + (b 2 0 * H 1 - H 0 * b 2 1) * q 0 1 = b 2 0 - H 0) (by linarith) (N.side2 hb').2
 
 theorem Numbers.H1_pos (N : Numbers q b H φ) (hH : H 0 ≤ 0) : 0 < H 1 := by
@@ -266,7 +268,8 @@ theorem Numbers.other (N : Numbers q b H φ) (hb : b 1 0 ≤ 0) (hb' : 0 < b 2 0
   obtain ⟨⟨o1, o2⟩, -, -⟩ := N.order6 hb hb' hH
   have hM : 0 < W - J * b 1 0 := by linarith [mul_nonneg hJ.le (neg_nonneg.2 hb)]
   have e2 : q 2 0 * W + q 2 1 * J + q 2 2 * K = J + (q 2 0 * (W - J * b 1 0) + q 2 2 * (K - J * b 1 2)) := by linear_combination J * N.g12
-  have e1 : q 1 0 * W + q 1 1 * J + q 1 2 * K < J + (q 1 0 * (W - J * b 1 0) + q 1 2 * (K - J * b 1 2)) := by linarith [mul_lt_mul_of_pos_left N.g11 hJ]
+  have e1 : q 1 0 * W + q 1 1 * J + q 1 2 * K < J + (q 1 0 * (W - J * b 1 0) + q 1 2 * (K - J * b 1 2)) := by
+    linarith only [mul_lt_mul_of_pos_left N.g11 hJ]
   rw [e2] at h1 h2
   have h3 := h2.trans_lt e1
   generalize W - J * b 1 0 = M at *
@@ -275,15 +278,15 @@ theorem Numbers.other (N : Numbers q b H φ) (hb : b 1 0 ≤ 0) (hb' : 0 < b 2 0
   have k : q 2 0 * q 1 2 < q 1 0 * q 2 2 := by
     have a := mul_nonneg (sub_nonneg.2 o1) (neg_nonneg.2 h')
     have c := mul_pos (N.p 2 2) (sub_pos.2 h3)
-    have : 0 < M * (q 1 0 * q 2 2 - q 2 0 * q 1 2) := by linarith
-    linarith [pos_of_mul_pos_right this hM.le]
+    have : 0 < M * (q 1 0 * q 2 2 - q 2 0 * q 1 2) := by linarith only [a, c]
+    linarith only [pos_of_mul_pos_right this hM.le]
   have k1 : q 2 0 < q 1 0 := by
     have : 0 < q 2 2 * (q 1 0 - q 2 0) := by linarith [mul_nonneg (N.p 2 0).le (sub_nonneg.2 o1)]
-    linarith [pos_of_mul_pos_right this (N.p 2 2).le]
+    linarith only [pos_of_mul_pos_right this (N.p 2 2).le]
   refine ⟨k1, ?_⟩
   have e : b 0 1 * (q 2 1 * q 1 2 - q 1 1 * q 2 2) = (q 1 2 - q 2 2) * (1 - q 2 0) + q 2 2 * (q 1 0 - q 2 0) := by linear_combination q 1 2 * N.g02 - q 2 2 * N.g01
   have : 0 < b 0 1 * (q 2 1 * q 1 2 - q 1 1 * q 2 2) := by
-    rw [e]; linarith [mul_nonneg (sub_nonneg.2 o1) (sub_pos.2 (N.l 2 0 (by decide))).le, mul_pos (N.p 2 2) (sub_pos.2 k1)]
+    rw [e]; linarith only [o1, k]
   exact pos_of_mul_pos_left this (by linarith [mul_nonneg (sub_nonneg.2 o1) (N.p 2 1).le, mul_nonneg (sub_nonneg.2 o2) (N.p 2 2).le])
 
 /-- The heights in the view along the edge to `x 1`. -/
@@ -308,7 +311,7 @@ theorem Numbers.other_heights (N : Numbers q b H φ) (hb : b 1 0 ≤ 0) (hb' : 0
     have d : q 0 2 - q 1 2 < q 1 0 - q 0 0 := by linarith [N.g20, N.g21]
     linarith [mul_nonneg (sub_nonneg.2 hK) (sub_nonneg.2 o4), mul_pos hJ (sub_pos.2 d), mul_nonneg hW.le (sub_nonneg.2 o3)]
   · have d : 1 - q 0 2 < q 0 0 := by linarith [N.g20, mul_pos (sub_pos.2 b20) p00, mul_nonneg (neg_nonneg.2 h21) (N.p 0 1).le]
-    linarith [mul_nonneg (sub_nonneg.2 hK) (sub_pos.2 (N.l 0 2 (by decide))).le, mul_pos hJ (sub_pos.2 d), mul_pos hW (N.p 0 1)]
+    linarith only [mul_nonneg (sub_nonneg.2 hK) (sub_pos.2 (N.l 0 2 (by decide))).le, mul_pos hJ (sub_pos.2 d), mul_pos hW (N.p 0 1)]
 
 /-! ## The views -/
 
@@ -373,7 +376,7 @@ theorem Solid.top_sides (S : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - 
   · refine orient (p := x 1 - x 6) (q := x 2 - x 6) (inner_eq S.f2 (by decide) (by decide)) (inner_eq S.g1 (by decide) (by decide)) ?_
     rw [s15, (det_comb _ _ _ _ _ _).1, e2, S.ng1, one_mul, mul_one]
     refine mul_pos ?_ (mul_pos p20 hD)
-    have : 0 < (⟪g 1, x 2 - x 6⟫ - ⟪f 2, x 2 - x 6⟫) * q 2 2 := by linarith [mul_pos p20 (sub_pos.2 b10)]
+    have : 0 < (⟪g 1, x 2 - x 6⟫ - ⟪f 2, x 2 - x 6⟫) * q 2 2 := by linarith only [d2, g12, mul_pos p20 (sub_pos.2 b10)]
     exact pos_of_mul_pos_left this p22.le
   · refine orient (p := x 1 - x 5) (q := x 6 - x 5) (inner_eq hh (by decide) (by decide)) (inner_eq S.g1 (by decide) (by decide)) (mul_pos ?_ ?_)
     · rw [inner_eq S.g1 (i := 5) (j := 1) (by decide) (by decide), mul_zero, sub_zero]
@@ -383,7 +386,7 @@ theorem Solid.top_sides (S : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - 
         rw [S.a0, S.a2]; generalize x 0 - x 6 = a; generalize x 1 - x 6 = b; generalize x 2 - x 6 = c
         simp only [det3, PiLp.add_apply, PiLp.smul_apply, PiLp.neg_apply, smul_eq_mul]; ring
       rw [e, e']
-      exact mul_pos (by linarith) hD
+      exact mul_pos (by linarith only [m02]) hD
   · refine orient (p := x 6 - x 5) (q := x 0 - x 5) (inner_eq S.g0 (by decide) (by decide)) (inner_eq hh (by decide) (by decide)) (mul_pos ?_ ?_)
     · rw [inner_eq S.g0 (i := 5) (j := 0) (by decide) (by decide), zero_mul, sub_zero]
       exact mul_pos_of_neg_of_neg (inner_lt S.g0 (by decide) (by decide)) (inner_lt hh (by decide) (by decide))
@@ -411,7 +414,7 @@ theorem Solid.tilt_signs (S : Solid x q t f g) (hs : 1 < q 0 1 + q 0 2) {τ : �
   refine ⟨fun h => ?_, ?_, ⟨e5, ?_⟩, ⟨e3, ?_⟩, by rw [S.nt0]; norm_num⟩
   · have := S.nt0; rw [h, inner_zero_right] at this; norm_num at this
   · by_contra! k
-    linarith [mul_nonneg S.pos.1.1.le k]
+    linarith only [hs, d0, mul_nonneg S.pos.1.1.le k]
   · rw [hv, inner_sub_right, inner_neg_right, real_inner_smul_right, e6, S.nt2]; linarith
   · rw [hv, inner_sub_right, inner_neg_right, real_inner_smul_right, e4, S.nt1]; linarith
 
@@ -434,7 +437,7 @@ theorem Solid.five (S : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x 6) 
   · rw [sub_self, inner_zero_left]; intro c1 c2 _ _; rcases k0 with k0 | k0 <;> linarith
   · intro _ c2 c3 c4
     rcases k with ⟨-, k⟩ | ⟨k, -⟩
-    · linarith [k c2]
+    · linarith only [c3, k c2]
     · linarith
   · intro _ c2 c3 c4
     rcases k with ⟨k, -⟩ | ⟨k, -⟩ <;> linarith
@@ -477,7 +480,7 @@ theorem Solid.no_acute_aux (S : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1
   have N := S.numbers hh n hq hN
   have s0 := N.s0
   by_cases b10 : 0 < ⟪g 1, x 0 - x 6⟫
-  · linarith [(S.tip_view s0 b10 hb hN).1]
+  · linarith only [hJ, (S.tip_view s0 b10 hb hN).1]
   rw [not_lt] at b10
   obtain ⟨y3, y4, y5⟩ := S.heights_eq (x 0 - x 6)
   have W : 0 < ⟪x 0 - x 6, x 0 - x 6⟫ := real_inner_self_pos.2 (S.tilt_signs s0 one_pos rfl).1
@@ -495,7 +498,7 @@ theorem Solid.no_acute_aux (S : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1
     · exact .inl k
     · refine .inr ⟨k, ?_⟩
       rw [inner_sub_right, inner_neg_right, real_inner_smul_right, S.ng1]
-      linarith [mul_pos hτ b12]
+      linarith only [mul_pos hτ b12]
   have hJ' : 0 < ⟪x 1 - x 6, x 0 - x 6⟫ := by rwa [c1]
   have five := fun (τ : ℝ) (hτ : 0 < τ) k => hN (S.five hD hh s0 hτ rfl (gv τ hτ) hb k (.inl hJ') (.inl ⟨above, falls⟩))
   by_cases H0 : 0 < ⟪h, x 0 - x 6⟫
@@ -518,7 +521,7 @@ theorem Solid.no_acute_aux (S : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1
     by_cases b21 : 0 < ⟪g 2, x 1 - x 6⟫
     · have := (S.cycle.tip_view (S.cycle.one (not_cycle hN)) b21 b01 (not_cycle hN)).2
       change ⟪x 1 - x 6, x 0 - x 6⟫ ≤ 0 at this
-      linarith
+      linarith only [hJ, c1, this]
     rw [not_lt] at b21
     obtain ⟨-, z3, z4⟩ := S.cycle.heights_eq (x 1 - x 6)
     have W1 : 0 < ⟪x 1 - x 6, x 1 - x 6⟫ := real_inner_self_pos.2 (S.cycle.tilt_signs (S.cycle.one (not_cycle hN)) one_pos rfl).1
@@ -533,7 +536,7 @@ theorem Solid.no_acute_aux (S : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1
       rcases b21.lt_or_eq with k | k
       · exact .inl k
       · refine .inr ⟨k, ?_⟩
-        rw [inner_sub_right, inner_neg_right, real_inner_smul_right, S.ng2]; linarith
+        rw [inner_sub_right, inner_neg_right, real_inner_smul_right, S.ng2]; linarith only [hb]
   · rw [y4, y5, c1, c2] at k1
     rw [y4, y3, c1, c2] at k2
     exact N.no_valley b10 hb H0 W hJ k1 k2

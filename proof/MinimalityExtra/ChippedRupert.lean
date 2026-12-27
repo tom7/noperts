@@ -41,19 +41,19 @@ theorem pentagon {ν N a b : ℝ} (h0 : 0 < ν) (h1 : ν < 1) (ha : 0 < a) (hb :
   · rcases le_or_gt k 0 with hk | hk
     · left
       rcases hne with h | h
-      · nlinarith [mul_pos (neg_pos.2 (lt_of_le_of_ne hl h)) ha, mul_nonneg (neg_nonneg.2 hk) hb.le]
-      · nlinarith [mul_pos (neg_pos.2 (lt_of_le_of_ne hk h)) hb, mul_nonneg (neg_nonneg.2 hl) ha.le]
+      · linarith only [mul_pos (neg_pos.2 (lt_of_le_of_ne hl h)) ha, mul_nonneg (neg_nonneg.2 hk) hb.le]
+      · linarith only [mul_pos (neg_pos.2 (lt_of_le_of_ne hk h)) hb, mul_nonneg (neg_nonneg.2 hl) ha.le]
     · right; right; left
-      nlinarith [mul_nonneg (neg_nonneg.2 hl) ha.le, mul_pos hk (by linarith : 0 < 1 - y + ν * y - b)]
+      linarith only [mul_nonneg (neg_nonneg.2 hl) ha.le, mul_pos hk (by linarith : 0 < 1 - y + ν * y - b)]
   · rcases le_or_gt k 0 with hk | hk
     · right; left
-      nlinarith [mul_nonneg (neg_nonneg.2 hk) hb.le, mul_pos hl (by linarith : 0 < 1 - y + ν * y - a)]
+      linarith only [mul_nonneg (neg_nonneg.2 hk) hb.le, mul_pos hl (by linarith : 0 < 1 - y + ν * y - a)]
     · rcases le_or_gt k (ν * l) with h | h
       · right; left
-        nlinarith [mul_nonneg (sub_nonneg.2 h) hb.le, mul_pos hl (sub_pos.2 c0)]
+        linarith only [mul_nonneg (sub_nonneg.2 h) hb.le, mul_pos hl (sub_pos.2 c0)]
       · rcases le_or_gt l (ν * k) with h' | h'
         · right; right; left
-          nlinarith [mul_nonneg (sub_nonneg.2 h') ha.le, mul_pos hk (sub_pos.2 c1)]
+          linarith only [mul_nonneg (sub_nonneg.2 h') ha.le, mul_pos hk (sub_pos.2 c1)]
         · have h2 : 0 < 1 - ν := by linarith
           rcases le_total k l with h3 | h3
           · right; right; right; left
@@ -72,14 +72,14 @@ theorem inward {N a b a' b' : ℝ} (ha : 0 < a) (hb : 0 < b) (hN : a < N) (hN' :
     l * a + k * b < 0 ∨ l * a + k * b < l * N ∨ l * a + k * b < k * N ∨ l * a + k * b < l * a' + k * b' := by
   rcases lt_trichotomy l 0 with hl | rfl | hl
   · rcases le_or_gt k 0 with hk | hk
-    · left; nlinarith [mul_pos (neg_pos.2 hl) ha, mul_nonneg (neg_nonneg.2 hk) hb.le]
-    · right; right; left; nlinarith [mul_pos (neg_pos.2 hl) ha, mul_pos hk (sub_pos.2 hN')]
+    · left; linarith only [mul_pos (neg_pos.2 hl) ha, mul_nonneg (neg_nonneg.2 hk) hb.le]
+    · right; right; left; linarith only [mul_pos (neg_pos.2 hl) ha, mul_pos hk (sub_pos.2 hN')]
   · rcases lt_or_gt_of_ne (hne.resolve_left (by simp)) with hk | hk
-    · left; nlinarith [mul_pos (neg_pos.2 hk) hb]
-    · right; right; left; nlinarith [mul_pos hk (sub_pos.2 hN')]
+    · left; linarith only [mul_pos (neg_pos.2 hk) hb]
+    · right; right; left; linarith only [mul_pos hk (sub_pos.2 hN')]
   · rcases le_or_gt k 0 with hk | hk
-    · right; left; nlinarith [mul_pos hl (sub_pos.2 hN), mul_nonneg (neg_nonneg.2 hk) hb.le]
-    · right; right; right; nlinarith [mul_pos hl (sub_pos.2 h1), mul_pos hk (sub_pos.2 h2)]
+    · right; left; linarith only [mul_pos hl (sub_pos.2 hN), mul_nonneg (neg_nonneg.2 hk) hb.le]
+    · right; right; right; linarith only [mul_pos hl (sub_pos.2 h1), mul_pos hk (sub_pos.2 h2)]
 
 /-! ### The motion -/
 
@@ -173,7 +173,7 @@ theorem u1_near {κ η r r' b s P M : ℝ} (S : Small κ η r r' b s) (hP : |P| 
   have a4 := abs_nonneg P
   rw [abs_le] at a1 a2 a3 ⊢
   unfold u1
-  constructor <;> nlinarith
+  constructor <;> linarith only [a1, a2, a3]
 
 theorem u2_near {κ η r r' b s P M : ℝ} (S : Small κ η r r' b s) (hM : |M| ≤ 1) :
     |u2 η r' s P M - (1472 / 1000 - M / 4 - 3 / 2 * P)| ≤ 1 / 400 * |P| + 1 / 1000 := by
@@ -183,7 +183,7 @@ theorem u2_near {κ η r r' b s P M : ℝ} (S : Small κ η r r' b s) (hM : |M| 
   have a4 := abs_nonneg P
   rw [abs_le] at a1 a2 a3 ⊢
   unfold u2
-  constructor <;> nlinarith
+  constructor <;> linarith only [a1, a2, a3]
 
 theorem d_near {κ η r r' b s : ℝ} (S : Small κ η r r' b s) : |d1 κ η r s + 3| ≤ 1 / 100 ∧ |d2 η r s + 1| ≤ 1 / 100 := by
   have a1 : |r * η| ≤ 1 * (20021 / 10000) := abs_mul_le (abs_le.2 ⟨by linarith [S.r0], S.r1⟩) (abs_le.2 ⟨by linarith [S.e0], S.e1⟩)
@@ -196,17 +196,17 @@ theorem d_near {κ η r r' b s : ℝ} (S : Small κ η r r' b s) : |d1 κ η r s
 theorem motion_bounds {s e B H D z : ℝ} (s0 : 0 < s) (s1 : s ≤ 1 / 20000) (he : 0 < e) (he1 : e ≤ 1) (hH : 1 / 50 ≤ H) (hB : 99 / 100 * H ≤ B) (hB1 : B ≤ H)
     (h1 : -(41 / 10) ≤ D) (h2 : D ≤ -(19 / 10)) (h3 : |z| ≤ 10) :
     e * (s * ((B * D + s * z) / 2)) < 0 ∧ -(3 * s * H) ≤ e * (s * ((B * D + s * z) / 2)) := by
-  have k1 : |s * z| ≤ 1 / 20000 * 10 := abs_mul_le (abs_le.2 ⟨by linarith, s1⟩) h3
+  have k1 : |s * z| ≤ 1 / 20000 * 10 := abs_mul_le (abs_le.2 ⟨by linarith only [s0, s1], s1⟩) h3
   rw [abs_le] at k1
-  have B0 : 0 ≤ B := by linarith
+  have B0 : 0 ≤ B := by linarith only [s0, s1, hH, hB]
   have k2 : B * D ≤ B * -(19 / 10) := mul_le_mul_of_nonneg_left h2 B0
   have k3 : B * -(41 / 10) ≤ B * D := mul_le_mul_of_nonneg_left h1 B0
-  have k4 : (B * D + s * z) / 2 < 0 := by linarith
-  have k5 : -(3 * H) ≤ (B * D + s * z) / 2 := by linarith
+  have k4 : (B * D + s * z) / 2 < 0 := by linarith only [s0, s1, hH, hB, k1, k2]
+  have k5 : -(3 * H) ≤ (B * D + s * z) / 2 := by linarith only [s0, s1, hH, hB1, k1, k3]
   have k6 := mul_neg_of_pos_of_neg s0 k4
   have k7 : s * -(3 * H) ≤ s * ((B * D + s * z) / 2) := mul_le_mul_of_nonneg_left k5 s0.le
-  have k8 : 0 ≤ (1 - e) * -(s * ((B * D + s * z) / 2)) := mul_nonneg (by linarith) (by linarith)
-  exact ⟨mul_neg_of_pos_of_neg he k6, by linarith⟩
+  have k8 : 0 ≤ (1 - e) * -(s * ((B * D + s * z) / 2)) := mul_nonneg (by linarith only [he1]) (by linarith only [k6])
+  exact ⟨mul_neg_of_pos_of_neg he k6, by linarith only [k7, k8]⟩
 
 /-- The vertices outside the face `p₀ p₁` move inward. `e` is the reciprocal of `sc`. -/
 theorem high {κ η r r' b s t e X Y H N : ℝ} (S : Small κ η r r' b s) (he : 0 < e) (he1 : e ≤ 1) (ht : 19 * s ≤ t) (ht1 : t ≤ 1 / 1000)
@@ -243,7 +243,7 @@ theorem high {κ η r r' b s t e X Y H N : ℝ} (S : Small κ η r r' b s) (he :
   obtain ⟨x1, x2⟩ := motion_bounds (D := d + f) (z := p + q) s0 s1 he he1 hH Hb0 Hb1 (by linarith only [w3, w5]) (by linarith only [w4, w6])
     (abs_le.2 ⟨by linarith only [v1, v2, hP1, M1], by linarith only [v3, v4, hP0, M0]⟩)
   obtain ⟨y1, y2⟩ := motion_bounds (D := d - f) (z := p - q) s0 s1 he he1 hH Hb0 Hb1 (by linarith only [w3, w6]) (by linarith only [w4, w5])
-    (abs_le.2 ⟨by linarith only [v1, v4, hP1, hP0, M0], by linarith only [v3, v2, hP1, hP0, M1]⟩)
+    (abs_le.2 ⟨by linarith only [hP1, M0, v1, v4], by linarith only [v3, v2, hP1, hP0, M1]⟩)
   generalize e * (s * ((B * (d + f) + s * (p + q)) / 2)) = u at *
   generalize e * (s * ((B * (d - f) + s * (p - q)) / 2)) = v at *
   rw [ha, ha']
@@ -266,9 +266,9 @@ theorem face_corner {ν N X Y A B w : ℝ} (hν : |ν - 1 / 7| < 1 / 10000) (hN 
   obtain ⟨N0, N1⟩ := abs_lt.1 hN
   obtain ⟨A0, A1⟩ := abs_le.1 hA
   obtain ⟨B0, B1⟩ := abs_le.1 hB
-  have hy : chipY ν N * (1 - ν) = 1 - N := div_mul_cancel₀ _ (by linarith)
-  have y0 : 214 / 10000 < chipY ν N := by rw [chipY, lt_div_iff₀ (by linarith)]; linarith
-  have y1 : chipY ν N < 218 / 10000 := by rw [chipY, div_lt_iff₀ (by linarith)]; linarith
+  have hy : chipY ν N * (1 - ν) = 1 - N := div_mul_cancel₀ _ (by linarith only [w0, w1, ν1])
+  have y0 : 214 / 10000 < chipY ν N := by rw [chipY, lt_div_iff₀ (by linarith only [w0, w1, ν1])]; linarith only [w0, w1, ν0, N1]
+  have y1 : chipY ν N < 218 / 10000 := by rw [chipY, div_lt_iff₀ (by linarith only [w0, w1, ν1])]; linarith only [w0, w1, ν1, N0]
   generalize chipY ν N = y at *
   clear hν hN hA hB
   have X0 : 0 ≤ X ∧ X ≤ 1 ∧ 0 ≤ Y ∧ Y ≤ 1 := by
@@ -305,20 +305,20 @@ theorem face_pt {κ η r r' b s e ν N X Y : ℝ} (S : Small κ η r r' b s) (he
     (ha' : a' = Y + e * (s * (s * (u1 κ r s (X + Y) (X - Y) - u2 η r' s (X + Y) (X - Y)) / 2))) :
     l * a + k * a' < 0 ∨ l * a + k * a' < l * N ∨ l * a + k * a' < k * N ∨ l * a + k * a' < l * (1 - chipY ν N) + k * chipY ν N ∨
       l * a + k * a' < l * chipY ν N + k * (1 - chipY ν N) := by
-  have hM : |X - Y| ≤ 1 := abs_le.2 ⟨by linarith, by linarith⟩
-  have v1 := abs_le.1 (u1_near S (abs_le.2 ⟨by linarith, by linarith⟩ : |X + Y| ≤ 21 / 10) hM)
+  have hM : |X - Y| ≤ 1 := abs_le.2 ⟨by linarith only [hX, hXY], by linarith only [hY, hXY]⟩
+  have v1 := abs_le.1 (u1_near S (abs_le.2 ⟨by linarith only [hX, hY], by linarith only [hXY]⟩ : |X + Y| ≤ 21 / 10) hM)
   have v2 := abs_le.1 (u2_near S (P := X + Y) hM)
   rw [abs_of_nonneg (add_nonneg hX hY)] at v1 v2
   generalize u1 κ r s (X + Y) (X - Y) = p at *
   generalize u2 η r' s (X + Y) (X - Y) = q at *
   have s0 := S.s0
   have w0 : 0 < e * s ^ 2 := by positivity
-  have w1 : e * s ^ 2 ≤ 1 / 10 ^ 8 := by nlinarith [sq_nonneg s, (le_abs_self _).trans S.sq]
+  have w1 : e * s ^ 2 ≤ 1 / 10 ^ 8 := by nlinarith only [he1, sq_nonneg s, (le_abs_self _).trans S.sq]
   obtain ⟨c1, c2, c3, c4, c5⟩ := face_corner (A := (p + q) / 2) (B := (p - q) / 2) hν hN w0 w1 (abs_le.2 ⟨by linarith, by linarith⟩)
     (abs_le.2 ⟨by linarith, by linarith⟩) h
   rw [show a = X + e * s ^ 2 * ((p + q) / 2) by rw [ha]; ring, show a' = Y + e * s ^ 2 * ((p - q) / 2) by rw [ha']; ring]
   rw [abs_lt] at hν
-  exact pentagon (by linarith) (by linarith) c1 c2 c3 c4 c5 hne
+  exact pentagon (by linarith only [hν, w0, w1]) (by linarith only [hν, w0, w1]) c1 c2 c3 c4 c5 hne
 
 /-! ### The solids -/
 
@@ -425,47 +425,53 @@ theorem coord_cases {x z τ ν N : ℝ} (hx : |x - 64 / 81| < 1 / 10000) (hz : |
 theorem small_of {g c h t b s r r' : ℝ} (hg : 0 < g) (hg1 : g ≤ 1 / 1000) (hc2 : c ^ 2 = (1 + g) / 2) (hh2 : h ^ 2 = (1 - g) / 2) (hr : 0 < r) (hr' : 0 < r')
     (r2 : r ^ 2 * (1 + g) = 1 - g) (q2 : r' ^ 2 * (1 - g) = 1 + g) (t0 : 99 / 100 * g ≤ t) (t1 : t ≤ 1 / 1000) (hb : 0 ≤ b) (hb2 : b ^ 2 = 1 - 2 * g * t)
     (hs : s = g / 20) : Small (1 / c ^ 2) (1 / h ^ 2) r r' b s := by
-  have gt : 2 * g * t ≤ 2 / 1000 * (1 / 1000) := mul_le_mul (by linarith) t1 (by linarith) (by norm_num)
-  have gt0 : 0 ≤ 2 * g * t := mul_nonneg (by linarith) (by linarith)
-  have a1 : r ^ 2 ≤ 1 := by rw [← mul_le_mul_iff_left₀ (by linarith : 0 < 1 + g), r2]; linarith
-  have a0 : 998 / 1000 ≤ r ^ 2 := by rw [← mul_le_mul_iff_left₀ (by linarith : 0 < 1 + g), r2]; linarith
-  have b0 : 1 ≤ r' ^ 2 := by rw [← mul_le_mul_iff_left₀ (by linarith : 0 < 1 - g), q2]; linarith
-  have b1 : r' ^ 2 ≤ (10021 / 10000) ^ 2 := by rw [← mul_le_mul_iff_left₀ (by linarith : 0 < 1 - g), q2]; linarith
+  have gt : 2 * g * t ≤ 2 / 1000 * (1 / 1000) := mul_le_mul (by linarith only [hg1]) t1 (by linarith only [hg, t0]) (by norm_num)
+  have gt0 : 0 ≤ 2 * g * t := mul_nonneg (by linarith only [hg]) (by linarith only [hg, t0])
+  have a1 : r ^ 2 ≤ 1 := by rw [← mul_le_mul_iff_left₀ (by linarith only [hg, hg1] : 0 < 1 + g), r2]; linarith only [hg]
+  have a0 : 998 / 1000 ≤ r ^ 2 := by rw [← mul_le_mul_iff_left₀ (by linarith only [hg, hg1] : 0 < 1 + g), r2]; linarith only [hg, hg1]
+  have b0 : 1 ≤ r' ^ 2 := by rw [← mul_le_mul_iff_left₀ (by linarith only [hg, hg1] : 0 < 1 - g), q2]; linarith only [hg]
+  have b1 : r' ^ 2 ≤ (10021 / 10000) ^ 2 := by
+    rw [← mul_le_mul_iff_left₀ (by linarith only [hg, hg1] : 0 < 1 - g), q2]; linarith only [hg, hg1]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [hc2, le_div_iff₀ (by linarith)]; linarith
-  · rw [hc2, div_le_iff₀ (by linarith)]; linarith
-  · rw [hh2, le_div_iff₀ (by linarith)]; linarith
-  · rw [hh2, div_le_iff₀ (by linarith)]; linarith
+  · rw [hc2, le_div_iff₀ (by linarith only [hg, hg1])]; linarith only [hg, hg1]
+  · rw [hc2, div_le_iff₀ (by linarith only [hg, hg1])]; linarith only [hg]
+  · rw [hh2, le_div_iff₀ (by linarith only [hg, hg1])]; linarith only [hg]
+  · rw [hh2, div_le_iff₀ (by linarith only [hg, hg1])]; linarith only [hg, hg1]
   · exact le_of_sq_le_sq (le_trans (by norm_num) a0) hr.le
   · exact le_of_sq_le_sq (a1.trans (by norm_num)) zero_le_one
   · exact le_of_sq_le_sq (le_trans (by norm_num) b0) hr'.le
   · exact le_of_sq_le_sq b1 (by norm_num)
-  · exact le_of_sq_le_sq (by rw [hb2]; linarith) hb
-  · exact le_of_sq_le_sq (by rw [hb2]; linarith) zero_le_one
-  · linarith
-  · linarith
+  · exact le_of_sq_le_sq (by rw [hb2]; linarith only [hg, hg1, gt]) hb
+  · exact le_of_sq_le_sq (by rw [hb2]; linarith only [gt0]) zero_le_one
+  · linarith only [hg, hs]
+  · linarith only [hg1, hs]
 
 /-- **The solids of the family with acute angles at the apex are Rupert**, close to the Chipped M18. -/
 theorem isRupert_chippedFamily {g x z τ ν N : ℝ} (hg : 0 < g) (hg1 : g ≤ 1 / 1000) (hx : |x - 64 / 81| < 1 / 10000) (hz : |z - 22 / 81| < 1 / 10000)
     (hτ : |τ| < 1 / 10000) (hν : |ν - 1 / 7| < 1 / 10000) (hN : |N - 53 / 54| < 1 / 10000) :
     IsRupert (Finset.univ.image (chippedFamily g x z τ ν N)) := by
-  obtain ⟨c, hc, hc2⟩ : ∃ c : ℝ, 0 < c ∧ c ^ 2 = (1 + g) / 2 := ⟨√((1 + g) / 2), Real.sqrt_pos.2 (by linarith), Real.sq_sqrt (by linarith)⟩
-  obtain ⟨h, hh, hh2⟩ : ∃ h : ℝ, 0 < h ∧ h ^ 2 = (1 - g) / 2 := ⟨√((1 - g) / 2), Real.sqrt_pos.2 (by linarith), Real.sq_sqrt (by linarith)⟩
-  obtain ⟨t, ht⟩ : ∃ t, (1 + g) * t = g := ⟨g / (1 + g), mul_div_cancel₀ _ (by linarith)⟩
-  have t0 : 99 / 100 * g ≤ t := by nlinarith
-  have t1 : t ≤ 1 / 1000 := by nlinarith
-  obtain ⟨b, hb, hb2⟩ : ∃ b : ℝ, 0 ≤ b ∧ b ^ 2 = 1 - 2 * g * t := ⟨√(1 - 2 * g * t), Real.sqrt_nonneg _, Real.sq_sqrt (by nlinarith)⟩
+  obtain ⟨c, hc, hc2⟩ : ∃ c : ℝ, 0 < c ∧ c ^ 2 = (1 + g) / 2 := ⟨√((1 + g) / 2), Real.sqrt_pos.2 (by linarith only [hg, hg1]),
+    Real.sq_sqrt (by linarith only [hg, hg1])⟩
+  obtain ⟨h, hh, hh2⟩ : ∃ h : ℝ, 0 < h ∧ h ^ 2 = (1 - g) / 2 := ⟨√((1 - g) / 2), Real.sqrt_pos.2 (by linarith only [hg, hg1]),
+    Real.sq_sqrt (by linarith only [hg, hg1])⟩
+  obtain ⟨t, ht⟩ : ∃ t, (1 + g) * t = g := ⟨g / (1 + g), mul_div_cancel₀ _ (by linarith only [hg, hg1])⟩
+  have t0 : 99 / 100 * g ≤ t := by nlinarith only [hg, hg1, ht]
+  have t1 : t ≤ 1 / 1000 := by nlinarith only [hg, hg1, ht, t0]
+  obtain ⟨b, hb, hb2⟩ : ∃ b : ℝ, 0 ≤ b ∧ b ^ 2 = 1 - 2 * g * t := ⟨√(1 - 2 * g * t), Real.sqrt_nonneg _,
+    Real.sq_sqrt (by linarith only [hg, hg1, ht, t0])⟩
   obtain ⟨s, hs⟩ : ∃ s, s = g / 20 := ⟨_, rfl⟩
   have r2 : (h / c) ^ 2 * (1 + g) = 1 - g := by rw [div_pow, hh2, hc2]; field_simp
   have q2 : (c / h) ^ 2 * (1 - g) = 1 + g := by
-    have : (1 - g) ≠ 0 := by linarith
+    have : (1 - g) ≠ 0 := by linarith only [hg, hg1]
     rw [div_pow, hh2, hc2]; field_simp
   have S : Small (1 / c ^ 2) (1 / h ^ 2) (h / c) (c / h) b s :=
     small_of hg hg1 hc2 hh2 (by positivity) (by positivity) r2 q2 t0 t1 hb hb2 hs
-  have e0 : 1 ≤ sc c h s := by unfold sc; nlinarith [sq_nonneg (s / (4 * h)), sq_nonneg (-(3 * s / (4 * c))), sq_nonneg (-(3 * s ^ 2 / 8))]
+  have e0 : 1 ≤ sc c h s := by
+    unfold sc; linarith only [sq_nonneg (s / (4 * h)), sq_nonneg (-(3 * s / (4 * c))), sq_nonneg (-(3 * s ^ 2 / 8))]
   have he : 0 < (sc c h s)⁻¹ := by positivity
   have he1 : (sc c h s)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ e0
-  obtain ⟨G, hG, hGp⟩ := exists_orth (abs_le.2 ⟨by linarith, by linarith⟩) (sym_frame hc2 hh2 ht hb2) (sym_chippedEdge (g := g) (by linarith) (by linarith))
+  obtain ⟨G, hG, hGp⟩ := exists_orth (abs_le.2 ⟨by linarith only [hg, hg1], by linarith only [hg, hg1]⟩) (sym_frame hc2 hh2 ht hb2)
+    (sym_chippedEdge (g := g) (by linarith only [hg, hg1]) (by linarith only [hg, hg1]))
   have hw : ∀ i, chippedFamily g x z τ ν N i = G.toEuclideanLin (atEdges (frame c h t b) (chippedCoord x z τ ν N i)) := fun i => by
     simp only [chippedFamily, atEdges, map_add, map_smul, hGp]
   have key : ∀ (T : Matrix (Fin 3) (Fin 3) ℝ) (y : ℝ³), sh (Matrix.diagonal ![1, 1, G.det] * T * Gᵀ) (G.toEuclideanLin y) = sh T y := by
@@ -479,8 +485,8 @@ theorem isRupert_chippedFamily {g x z τ ν N : ℝ} (hg : 0 < g) (hg1 : g ≤ 1
     by_contra hcon
     push Not at hcon
     obtain ⟨h1, h2⟩ := hcon
-    have a0 : m 0 * c = 0 := by linarith
-    have a1 : m 1 * h = 0 := by linarith
+    have a0 : m 0 * c = 0 := by linarith only [h1, h2]
+    have a1 : m 1 * h = 0 := by linarith only [h1, h2]
     refine hm ?_
     ext j; fin_cases j
     · simpa [hc.ne'] using a0
@@ -505,7 +511,7 @@ theorem isRupert_chippedFamily {g x z τ ν N : ℝ} (hg : 0 < g) (hg1 : g ≤ 1
     · exact ⟨10, by rw [v4]; refine lt_of_eq_of_lt ?_ H; simp⟩
   · have hv := outer_shadow (c := c) (h := h) (t := t) (b := b) m X Y H
     rw [hi, inner_moved hc.ne' hh.ne']
-    rcases high S he he1 (by linarith) t1 hX hY hX1 hY1 hH hH1 hXN hYN hne rfl rfl with H | H | H | H
+    rcases high S he he1 (by linarith only [hg, t0, hs]) t1 hX hY hX1 hY1 hH hH1 hXN hYN hne rfl rfl with H | H | H | H
     · exact ⟨5, by rw [v0]; exact H⟩
     · exact ⟨0, by rw [v1]; exact H⟩
     · exact ⟨12, by rw [v2]; exact H⟩

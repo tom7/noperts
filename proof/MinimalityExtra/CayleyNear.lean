@@ -49,16 +49,16 @@ theorem exists_cayleyMatrix_of_trace_ge
     dsimp only [si, co]
     exact Real.sin_sq_add_cos_sq a.angle
   have hhalfDenom : (1 + co) ^ 2 + si ^ 2 = 2 * (1 + co) := by
-    nlinarith
+    linarith only [hcircle]
   have hcSqMul : c ^ 2 * (1 + co) = 1 - co := by
     dsimp only [c]
     field_simp [ne_of_gt hdenomPos]
-    nlinarith
+    linarith only [hcircle]
   have hcSq : c ^ 2 ≤ s := by
     by_contra hlt
     push Not at hlt
     have : s * (1 + co) < c ^ 2 * (1 + co) := mul_lt_mul_of_pos_right hlt hdenomPos
-    nlinarith
+    linarith only [hco', hcSqMul, this]
   have hcFirst : 2 * c / (1 + c ^ 2) = si := by
     dsimp only [c]
     field_simp [ne_of_gt hdenomPos]
@@ -67,7 +67,7 @@ theorem exists_cayleyMatrix_of_trace_ge
   have hcRemainder : 2 * c ^ 2 / (1 + c ^ 2) = 1 - co := by
     dsimp only [c]
     field_simp [ne_of_gt hdenomPos]
-    nlinarith
+    nlinarith only [hcircle]
   let x := c * a.axis 0
   let y := c * a.axis 1
   let z := c * a.axis 2
@@ -76,7 +76,7 @@ theorem exists_cayleyMatrix_of_trace_ge
     simpa [PiLp.norm_sq_eq_of_L2, Fin.sum_univ_three] using h
   have hxyz : x ^ 2 + y ^ 2 + z ^ 2 = c ^ 2 := by
     dsimp only [x, y, z]
-    nlinarith
+    nlinarith only [haxisSq]
   refine ⟨x, y, z, hxyz.le.trans hcSq, ?_⟩
   apply Matrix.toEuclideanLin.injective
   apply LinearMap.ext
@@ -100,7 +100,7 @@ theorem col_sq_sum_eq_one {A : Matrix (Fin 3) (Fin 3) ℝ}
   have h := (Matrix.mem_orthogonalGroup_iff' (Fin 3) ℝ).mp hA.1
   have hjj := congrFun (congrFun h j) j
   simp only [Matrix.mul_apply, Matrix.transpose_apply, Fin.sum_univ_three, Matrix.one_apply_eq] at hjj
-  nlinarith [hjj]
+  linarith only [hjj]
 
 /-- A rotation within r of the identity (operator norm) has trace at least 3 − 3r²/2. -/
 theorem trace_ge_of_opNorm_sub_one_le (A : Matrix (Fin 3) (Fin 3) ℝ)
@@ -121,7 +121,7 @@ theorem trace_ge_of_opNorm_sub_one_le (A : Matrix (Fin 3) (Fin 3) ℝ)
       have hcol := col_sq_sum_eq_one hA j
       fin_cases j <;>
         simp [e, Matrix.toLpLin_apply, Fin.sum_univ_three, PiLp.single_apply] at hcol ⊢ <;>
-        nlinarith [hcol]
+        linarith only [hcol]
     have := pow_le_pow_left₀ (norm_nonneg _) hn 2
     linarith
   have h0 := key 0
@@ -140,10 +140,10 @@ theorem exists_cayleyMatrix_of_opNorm_le (A : Matrix (Fin 3) (Fin 3) ℝ)
   have htr := trace_ge_of_opNorm_sub_one_le A hA r h
   apply exists_cayleyMatrix_of_trace_ge A hA (ρ ^ 2) (sq_nonneg ρ)
   have hrr : r ^ 2 ≤ ρ ^ 2 := pow_le_pow_left₀ hr0 hr 2
-  have hρ2 : ρ ^ 2 ≤ 1 := by nlinarith
+  have hρ2 : ρ ^ 2 ≤ 1 := by nlinarith only [hr, hρ1, hr0]
   have hpos : 0 < 1 + ρ ^ 2 := by positivity
   rw [div_le_iff₀ hpos]
-  nlinarith [sq_nonneg ρ]
+  nlinarith only [htr, hrr, hρ2, sq_nonneg ρ]
 
 end Noperts
 

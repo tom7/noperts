@@ -272,7 +272,7 @@ theorem defeatCellCriterion : DefeatCellCriterion := by
         rcases hs.eq_or_lt with rfl | hs'
         · have : t = 1 := by linarith
           subst this; simpa using a2
-        · nlinarith
+        · nlinarith only [ht, a1, a2, hs']
       have hQopen : IsOpen Q := by
         rw [isOpen_iff_mem_nhds]
         intro l hl
@@ -293,7 +293,7 @@ theorem defeatCellCriterion : DefeatCellCriterion := by
         · rcases hs.eq_or_lt with rfl | hs'
           · have : t = 1 := by linarith
             subst this; simpa using hb i
-          · have := ha i; have := hb i; nlinarith [mul_pos hs' (ha i), mul_nonneg ht (hb i).le]
+          · have := ha i; have := hb i; linarith only [mul_pos hs' (ha i), mul_nonneg ht (hb i).le]
         · simp only [Finset.smul_sum, ← Finset.sum_add_distrib]
           refine Finset.sum_congr rfl (fun i _ => ?_)
           rw [add_smul, mul_smul, mul_smul]
@@ -326,7 +326,7 @@ theorem defeatCellCriterion : DefeatCellCriterion := by
         by_contra hpos; push Not at hpos
         have := hfQ _ (hQscale l hl ((|c| + 1) / f l) (by positivity))
         rw [map_smul, smul_eq_mul, div_mul_cancel₀ _ hpos.ne'] at this
-        linarith [le_abs_self c]
+        linarith only [this, le_abs_self c]
       have hfC0 : ∀ l ∈ C, 0 ≤ f l := by
         intro l hl
         by_contra hneg; push Not at hneg
@@ -335,7 +335,7 @@ theorem defeatCellCriterion : DefeatCellCriterion := by
         have e : (|c| + 1) / (-f l) * f l = -(|c| + 1) := by
           rw [div_mul_eq_mul_div, div_eq_iff (neg_ne_zero.2 hneg.ne)]; ring
         rw [e] at this
-        linarith [neg_abs_le c]
+        linarith only [this, neg_abs_le c]
       have hl0Q : l0 ∈ Q := fun i j h => h
       have hone : (∑ i, (1 : ℝ) • g i) ∈ C := ⟨fun _ => 1, fun _ => one_pos, rfl⟩
       have hwne : w ≠ 0 := by
@@ -362,7 +362,7 @@ theorem defeatCellCriterion : DefeatCellCriterion := by
         have hmem : (g i + δ • S) ∈ C := by
           refine ⟨fun j => (if j = i then 1 else 0) + δ, fun j => ?_, ?_⟩
           · show 0 < (if j = i then (1:ℝ) else 0) + δ
-            split_ifs <;> linarith
+            split_ifs <;> linarith only [hδpos]
           · symm
             simp only [add_smul, Finset.sum_add_distrib, ite_smul, one_smul, zero_smul,
               Finset.sum_ite_eq', Finset.mem_univ, ite_true, ← Finset.smul_sum, hS]
@@ -372,7 +372,7 @@ theorem defeatCellCriterion : DefeatCellCriterion := by
         have h4 : 2 * (δ * |f S|) + 2 * δ = -f (g i) := by
           have : (|f S| + 1) ≠ 0 := by positivity
           rw [hδ]; field_simp; ring
-        linarith
+        linarith only [hfg, hδpos, this, h3, h4]
     · -- separating functionals  ->  no view
       intro hall ⟨a, ha, hun⟩
       set l : Fin 3 → ℝ := ∑ i, a i • g i with hl
@@ -404,6 +404,6 @@ theorem defeatCellCriterion : DefeatCellCriterion := by
         · exact absurd (dotProduct_self_eq_zero.mp (by simpa using h.symm)) hw0
         · simpa using h
       have : 0 < δ * (w ⬝ᵥ w) := mul_pos hδpos this
-      linarith
+      linarith only [hlw, h1, this]
 
 end MinimalityExtra

@@ -74,7 +74,7 @@ theorem exists_edge_up {V : Finset ℝ³} (hci : ConvexIndependent ℝ ((↑) : 
   have hLz : ∀ z, L z = k z + c * f z := fun z => rfl
   have hχ : ∀ z, (L.toAffineMap - AffineMap.const ℝ ℝ³ (L x)) z = k z + c * f z - (k x + c * f x) := fun z => by
     rw [← hLz, ← hLz]; rfl
-  refine ⟨L.toAffineMap - AffineMap.const ℝ ℝ³ (L x), by rw [hχ, sub_self], by rw [hχ]; linarith, fun z hz h3 h4 => ?_⟩
+  refine ⟨L.toAffineMap - AffineMap.const ℝ ℝ³ (L x), by rw [hχ, sub_self], by rw [hχ]; linarith only [hcw], fun z hz h3 h4 => ?_⟩
   have sz := hs z hz h3
   have h5 := hk _ ⟨⟨z, ⟨hz, h3⟩, rfl⟩, fun h => ?_⟩
   · simp only [map_smul, map_sub, smul_eq_mul] at h5
@@ -130,7 +130,7 @@ theorem exists_combination {V : Finset ℝ³} {G H : ℝ³ →ᵃ[ℝ] ℝ} {z :
     have g0 := (smul_eq_zero.1 hg).resolve_right (sub_ne_zero.2 hne.symm)
     intro i; fin_cases i <;> assumption
   have hD := det3_ne_zero_of_linearIndependent li
-  refine ⟨(z p - z x) / G p, (z q - z x) / H q, div_nonneg_of_nonpos (by linarith [hmax p hp]) Gp.le,
+  refine ⟨(z p - z x) / G p, (z q - z x) / H q, div_nonneg_of_nonpos (by linarith only [hmax p hp]) Gp.le,
     div_nonneg_of_nonpos (by linarith [hmax q hq]) Hq.le, LinearMap.ext fun v => ?_⟩
   obtain ⟨r, s, t, h⟩ := exists_coords hD v
   have z1 : z (x' - x) = 0 := by rw [map_sub, hz, sub_self]
@@ -181,7 +181,7 @@ theorem exists_crossing {V : Finset ℝ³} (hci : ConvexIndependent ℝ ((↑) :
     intro y hy h h0
     have h1 := h u hu
     simp only [Z, F'u, h0] at h1
-    nlinarith [mul_nonneg t0 (neg_nonneg.2 (hF' y hy)), mul_pos (sub_pos.2 t1) (neg_pos.2 Fu)]
+    linarith only [h1, mul_nonneg t0 (neg_nonneg.2 (hF' y hy)), mul_pos (sub_pos.2 t1) (neg_pos.2 Fu)]
   -- the highest vertex in `S` that is the last one in the sense of the turn
   obtain ⟨x, hx, xmax⟩ := exists_max_image (S'.filter fun x => ∀ y ∈ V, Z t y ≤ Z t x) (fun x => F x + F' x)
     (by obtain ⟨x, h1, h2⟩ := ht; exact ⟨x, mem_filter.2 ⟨h1, h2⟩⟩)
@@ -240,7 +240,7 @@ theorem exists_crossing {V : Finset ℝ³} (hci : ConvexIndependent ℝ ((↑) :
   have Fd : F x' - F x ≠ 0 := fun h => by rw [h, mul_zero] at e1; linarith
   have e2 : t * p' = 1 - t := by
     have : (t * p' - (1 - t)) * (F x' - F x) = 0 := by linear_combination hZ - t * e1
-    linarith [(mul_eq_zero.1 this).resolve_right Fd]
+    linarith only [(mul_eq_zero.1 this).resolve_right Fd]
   have e3 := congrArg (fun l => l (q - x)) hab
   have e4 := congrArg (fun l => l (q - x)) hpq
   simp only [z, LinearMap.sub_apply, LinearMap.add_apply, LinearMap.smul_apply, linear_sub_eq, Gx, Gq, Hx, sub_zero, smul_eq_mul, mul_zero, add_zero,
@@ -494,10 +494,10 @@ theorem exists_side_max (hci : ConvexIndependent ℝ ((↑) : V → ℝ³)) (hc 
   simp only [map_add, map_smul, linear_sub_eq, fu.2, fv.2, fA.2, fB.2, fu', fv', sub_zero, smul_eq_mul, mul_zero, zero_add, add_zero] at g1 g2
   have ht : 0 ≤ t := by
     by_contra h0
-    linarith [mul_pos_of_neg_of_neg (not_le.1 h0) (lt_of_le_of_ne (hc.nonpos i B fB.1) hB), hc.nonpos i y hy]
+    linarith only [g1, mul_pos_of_neg_of_neg (not_le.1 h0) (lt_of_le_of_ne (hc.nonpos i B fB.1) hB), hc.nonpos i y hy]
   have hs : 0 ≤ s := by
     by_contra h0
-    linarith [mul_pos_of_neg_of_neg (not_le.1 h0) (lt_of_le_of_ne (hc.nonpos j A fA.1) jA), hc.nonpos j y hy]
+    linarith only [g2, mul_pos_of_neg_of_neg (not_le.1 h0) (lt_of_le_of_ne (hc.nonpos j A fA.1) jA), hc.nonpos j y hy]
   rw [e]
   simp only [map_add, map_smul, smul_eq_mul]
   linarith [mul_le_mul_of_nonneg_left kA hs, mul_le_mul_of_nonneg_left kB ht]
@@ -532,7 +532,7 @@ theorem exists_eq_cycle (hci : ConvexIndependent ℝ ((↑) : V → ℝ³)) (hc 
   simp only [LinearMap.neg_apply] at h1
   rw [map_sub] at h3
   rw [map_sub g, map_sub g] at h1
-  nlinarith [mul_pos h3 h5, mul_nonneg (sub_nonneg.2 h2) h4.le]
+  linarith only [h1, mul_pos h3 h5, mul_nonneg (sub_nonneg.2 h2) h4.le]
 
 /-- **Each edge of the solid is a side of a face in the list.** -/
 theorem exists_side_of_isEdge (hci : ConvexIndependent ℝ ((↑) : V → ℝ³)) (hc : FaceCycles V φ c) (i₀ : Fin m) {v w : ℝ³} (he : IsEdge V v w) :

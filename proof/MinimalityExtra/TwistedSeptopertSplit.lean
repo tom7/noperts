@@ -73,14 +73,14 @@ theorem of_turn_about (S : Shadow V c e f d l h k p q m E D₁ D₂ D₃) {s μ 
     · left
       refine ⟨_, subset_convexHull ℝ _ S.hA₃, 2 * E, by unfold pt; module, ?_⟩
       rw [iv]
-      exact mul_neg_of_pos_of_neg (by linarith [S.E0]) (mul_neg_of_pos_of_neg hg H)
-    · right; left; rw [vel]; linarith
+      exact mul_neg_of_pos_of_neg (by linarith only [S.E0]) (mul_neg_of_pos_of_neg hg H)
+    · right; left; rw [vel]; linarith only [H]
   · rcases hA₃ _ _ hne k1 k2 with H | H
     · left
       refine ⟨_, subset_convexHull ℝ _ S.hA₂, -(2 * E), by unfold pt; module, ?_⟩
       rw [iv]
-      exact mul_neg_of_neg_of_pos (by linarith [S.E0]) (mul_pos hg H)
-    · right; left; rw [vel]; linarith
+      exact mul_neg_of_neg_of_pos (by linarith only [S.E0]) (mul_pos hg H)
+    · right; left; rw [vel]; linarith only [H]
   · right; left; rw [vel]; linarith [hB₁ _ _ hne k1 k2]
   · right; left; rw [vel]; linarith [hB₂ _ _ hne k1 k2]
   · left
@@ -122,15 +122,15 @@ theorem split (S : Shadow V c e f d l h k p q m E D₁ D₂ D₃) (hT : 2 * h * 
   replace t0 : 0 < t := t0
   obtain ⟨μ, hμ⟩ : ∃ μ, μ = κ + t := ⟨_, rfl⟩
   rw [← hμ] at b2
-  have μ1 : κ < μ := by linarith
-  have μw : μ * w < κ * w + 1 := by rw [hμ]; linarith
+  have μ1 : κ < μ := by linarith only [t0, hμ]
+  have μw : μ * w < κ * w + 1 := by rw [hμ]; linarith only [b1]
   have m1 : k < μ * (1 - q) := by rw [hκ]; exact mul_lt_mul_of_pos_right μ1 q1
-  have m0 : 0 < μ := by linarith
+  have m0 : 0 < μ := by linarith only [h0, κ1, t0, hμ]
   clear b1 t0 hμ t
   obtain ⟨a, ha⟩ : ∃ a, a = κ * w + 1 / 2 := ⟨_, rfl⟩
   -- the speed of the turn
   have a1 := eventually_pos (F := fun t => (1 / 2 - p) * (E * μ - t * (1 / 2 + a)) + k * (E + t * -w)) (by fun_prop)
-    (by have := mul_pos E0 b2; simp only [zero_mul, add_zero, sub_zero]; linarith)
+    (by have := mul_pos E0 b2; simp only [zero_mul, add_zero, sub_zero]; linarith only [this])
   have a2 := eventually_pos (F := fun t => D₁ * μ - t * (p + a)) (by fun_prop) (by simp; positivity)
   have a3 := eventually_pos (F := fun t => (D₁ + t * (k + -w)) * k - (D₁ * μ - t * (p + a)) * (p - 1 / 2))
     (by fun_prop) (by have := mul_pos D₁0 b2; simp only [add_zero, sub_zero, zero_mul]; linarith)
@@ -140,33 +140,35 @@ theorem split (S : Shadow V c e f d l h k p q m E D₁ D₂ D₃) (hT : 2 * h * 
   obtain ⟨t, ⟨a1, a2, a3, a4, a5⟩, t0⟩ := ((a1.and (a2.and (a3.and (a4.and a5)))).and
     (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
   replace t0 : 0 < t := t0
-  have r1 : 0 < t * (1 / 2 + a - μ * w) := mul_pos t0 (by linarith)
-  have r2 : 0 < t * (a / 2 - h * (h + w)) := mul_pos t0 (by linarith)
-  have r3 : 0 < t * (a - 1 + h * w) := mul_pos t0 (by linarith)
+  have r1 : 0 < t * (1 / 2 + a - μ * w) := mul_pos t0 (by linarith only [μw, ha])
+  have r2 : 0 < t * (a / 2 - h * (h + w)) := mul_pos t0 (by linarith only [hw, ha])
+  have r3 : 0 < t * (a - 1 + h * w) := mul_pos t0 (by linarith only [hw, hw0, hh0, ha])
   have r4 : 0 < t * (w * k - (a - 1) * (1 - q)) := mul_pos t0 (by
     have : w * k - (a - 1) * (1 - q) = (1 - q) / 2 := by rw [ha, hκ]; ring
-    linarith)
-  have r5 : 0 < t * a := mul_pos t0 (by linarith)
+    linarith only [q1, this])
+  have r5 : 0 < t * a := mul_pos t0 (by linarith only [hw, hw0, hh0, ha])
   have r6 := mul_pos t0 hw0
   have r7 := mul_pos t0 hh0
   have r8 := mul_pos E0 (sub_pos.2 (κ1.trans μ1))
   refine S.of_turn_about (s := μ) (μ := μ) (ρ := t) (a := a) (b := -w) m0 ?_ ?_ ?_ ?_ ?_ ?_
   · intro x z hne h1 h2
-    exact neg_of_cone hne h1 h2 (by linarith) (by linarith) (by linarith)
+    exact neg_of_cone hne h1 h2 (by linarith only [r2]) (by linarith only [r2, r6, r7]) (by linarith only [h0])
   · intro x z hne h1 h2
-    exact neg_of_cone hne h1 h2 (by linarith) (by linarith) (by linarith [mul_pos h0 q1])
+    exact neg_of_cone hne h1 h2 (by linarith only [r3]) (by linarith only [r4]) (by linarith only [k0, mul_pos h0 q1])
   · intro x z hne h1 h2
     rcases lt_or_ge (x + μ * z) 0 with H | H
     · exact Or.inl H
-    · exact Or.inr (neg_of_cone (a₁ := -1) (a₂ := -μ) hne (by linarith) h2 (by linarith) (by linarith) (by linarith))
+    · exact Or.inr (neg_of_cone (a₁ := -1) (a₂ := -μ) hne (by linarith only [H]) h2 (by linarith only [r1])
+        (by linarith only [t0, r2, r7, r8]) (by linarith only [κ1, μ1]))
   · intro x z hne h1 h2
     rcases lt_or_ge 0 (x + μ * z) with H | H
     · exact Or.inl H
-    · exact Or.inr (neg_of_cone (b₁ := 1) (b₂ := μ) hne h1 (by linarith) (by linarith) (by linarith) (by linarith))
+    · exact Or.inr (neg_of_cone (b₁ := 1) (b₂ := μ) hne h1 (by linarith only [H]) (by linarith only [a1]) (by linarith only [r1])
+        (by linarith only [b2]))
   · intro x z hne h1 h2
-    exact neg_of_cone hne h1 h2 (by linarith [mul_pos pq a2]) (by linarith) (by linarith [mul_pos pq k0])
+    exact neg_of_cone hne h1 h2 (by linarith only [mul_pos pq a2]) (by linarith only [a3]) (by linarith only [mul_pos pq k0])
   · intro x z hne h1 h2
-    exact neg_of_cone hne h1 h2 (by linarith) (by linarith [mul_pos pq a5]) (by linarith [mul_pos pq k0])
+    exact neg_of_cone hne h1 h2 (by linarith only [a4]) (by linarith only [mul_pos pq a5]) (by linarith only [mul_pos pq k0])
 
 /-- The sides `B₂ A₁` and `A O` are parallel, and the angle at `O` is acute. The turn is about the point `(1 / 2 - h ^ 2, h)`, which is at the height
 of `O` on the left of it. The condition `hD` says for the solids with a third turn that `p + q < 3 / 2`. -/
@@ -190,42 +192,42 @@ theorem near (S : Shadow V c e f d l h k p q m E D₁ D₂ D₃) (hh : 1 < 2 * h
     have i2 := mul_pos E0 (mul_pos q1 (sub_pos.2 hh))
     have i3 := mul_pos E0 (sub_pos.2 hh)
     rw [hN]
-    linarith
+    linarith only [i1, i2, i3]
   rw [div_lt_iff₀ E0] at β1
   rw [lt_div_iff₀ D₂0] at β2
   obtain ⟨a, ha⟩ : ∃ a, a = 1 / 2 - h ^ 2 := ⟨_, rfl⟩
   have a1 := eventually_pos (F := fun t => (1 / 2 - p) * (E * (2 * h - β * t) - -t * (1 / 2 + a)) + k * (E + -t * h))
-    (by fun_prop) (by have := mul_pos E0 w; simp only [mul_zero, neg_zero, zero_mul, add_zero, sub_zero]; linarith)
+    (by fun_prop) (by have := mul_pos E0 w; simp only [mul_zero, neg_zero, zero_mul, add_zero, sub_zero]; linarith only [this])
   have a2 := eventually_pos (F := fun t => D₁ * (2 * h - β * t) - -t * (p + a)) (by fun_prop) (by simp; positivity)
   have a3 := eventually_pos (F := fun t => (D₁ + -t * (k + h)) * k - (D₁ * (2 * h - β * t) - -t * (p + a)) * (p - 1 / 2))
     (by fun_prop)
-    (by have := mul_pos D₁0 w; simp only [mul_zero, neg_zero, add_zero, sub_zero, zero_mul]; linarith)
+    (by have := mul_pos D₁0 w; simp only [mul_zero, neg_zero, add_zero, sub_zero, zero_mul]; linarith only [this])
   have a5 := eventually_pos (F := fun t => D₂ * (2 * h - β * t) + -t * (q - a)) (by fun_prop) (by simp; positivity)
   obtain ⟨t, ⟨a1, a2, a3, a5⟩, t0⟩ := ((a1.and (a2.and (a3.and a5))).and
     (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
   replace t0 : 0 < t := t0
-  have r1 : 0 < t * -a := mul_pos t0 (by linarith)
-  have r2 : 0 < t * (1 - a + h * h) := mul_pos t0 (by linarith)
+  have r1 : 0 < t * -a := mul_pos t0 (by linarith only [hh, ha])
+  have r2 : 0 < t * (1 - a + h * h) := mul_pos t0 (by linarith only [hh, ha])
   have r3 : 0 < t * (h * k - (1 - a) * (1 - q)) := mul_pos t0 (by
     have : h * k - (1 - a) * (1 - q) = (1 - q) * (h ^ 2 - 1 / 2) := by rw [ha, hN]; ring
     rw [this]
-    exact mul_pos q1 (by linarith))
-  have r4 : 0 < t * (β * E - (1 + h ^ 2)) := mul_pos t0 (by linarith)
-  have r5 : 0 < (1 - q) * (t * (1 / 2 + h ^ 2 - q + 2 * h * k - β * D₂)) := mul_pos q1 (mul_pos t0 (by linarith))
+    exact mul_pos q1 (by linarith only [hh]))
+  have r4 : 0 < t * (β * E - (1 + h ^ 2)) := mul_pos t0 (by linarith only [β1])
+  have r5 : 0 < (1 - q) * (t * (1 / 2 + h ^ 2 - q + 2 * h * k - β * D₂)) := mul_pos q1 (mul_pos t0 (by linarith only [β2]))
   refine S.of_turn_about (s := h) (μ := 2 * h - β * t) (ρ := -t) (a := a) (b := h) h0 ?_ ?_ ?_ ?_ ?_ ?_
   · intro x z hne h1 h2
-    exact neg_of_cone hne h1 h2 (by linarith) (by linarith) (by linarith)
+    exact neg_of_cone hne h1 h2 (by linarith only [r1]) (by linarith only [r1]) (by linarith only [h0])
   · intro x z hne h1 h2
-    exact neg_of_cone hne h1 h2 (by linarith) (by linarith) (by linarith [mul_pos h0 q1])
+    exact neg_of_cone hne h1 h2 (by linarith only [r2]) (by linarith only [r3]) (by linarith only [hN, k0])
   · intro x z hne h1 h2
-    have := neg_of_cone (u₁ := 1) (u₂ := h) hne h1 h2 (by linarith) (by linarith) cA
-    left; linarith
+    have := neg_of_cone (u₁ := 1) (u₂ := h) hne h1 h2 (by linarith only [k0, cA]) (by linarith only [h0]) cA
+    left; linarith only [this]
   · intro x z hne h1 h2
-    exact Or.inr (neg_of_cone hne h1 h2 (by linarith) (by rw [ha]; linarith) cA)
+    exact Or.inr (neg_of_cone hne h1 h2 (by linarith only [a1]) (by rw [ha]; linarith only [r4]) cA)
   · intro x z hne h1 h2
-    exact neg_of_cone hne h1 h2 (by linarith [mul_pos pq a2]) (by linarith) (by linarith [mul_pos pq k0])
+    exact neg_of_cone hne h1 h2 (by linarith only [mul_pos pq a2]) (by linarith only [a3]) (by linarith only [mul_pos pq k0])
   · intro x z hne h1 h2
-    refine neg_of_cone hne h1 h2 ?_ (by linarith [mul_pos pq a5]) (by linarith [mul_pos pq k0])
+    refine neg_of_cone hne h1 h2 ?_ (by linarith only [mul_pos pq a5]) (by linarith only [mul_pos pq k0])
     have : (1 - q) * (D₂ * (2 * h - β * t) + -t * (q - a)) - k * (D₂ + -t * (k + h)) =
         (1 - q) * (t * (1 / 2 + h ^ 2 - q + 2 * h * k - β * D₂)) := by
       rw [ha, hN]; ring
@@ -287,12 +289,12 @@ theorem twistedLevel_aux {V : Finset ℝ³} {r h k C s δ : ℝ} (hr : 0 < r) (h
     rintro x y z _ _ _ rfl rfl rfl
     ext i; fin_cases i <;> simp [pt, hd]
     linear_combination (-y) * δ2
-  have hC : √3 * s < 3 * C := by nlinarith [mul_pos r0 hS']
+  have hC : √3 * s < 3 * C := by nlinarith only [hS, hS', r3, r0]
   have hrs := mul_pos hr hS
   have hrC := mul_pos hr (sub_pos.2 hC)
   have hrS := mul_pos hr hS'
   have hrs' := mul_pos r0 hrs
-  have hrC' := mul_pos r0 (show 0 < r * C by nlinarith)
+  have hrC' := mul_pos r0 (show 0 < r * C by linarith only [hrC, hrs'])
   -- the points in the frame
   have pO : (!₂[0, 0, h] : ℝ³) = pt 0 !₂[1, 0, 0] !₂[0, 0, 1] d 0 0 h := key rfl (by ring) rfl
   have pA₁ : (!₂[1, 0, 0] : ℝ³) = pt 0 !₂[1, 0, 0] !₂[0, 0, 1] d 1 0 0 := key rfl (by ring) rfl
@@ -336,9 +338,9 @@ theorem twistedLevel_aux {V : Finset ℝ³} {r h k C s δ : ℝ} (hr : 0 < r) (h
       E0 := by positivity
       D₁0 := hrs
       D₂0 := hrS
-      D₃0 := by linarith
-      pm := by linarith
-      mq := by linarith
+      D₃0 := by linarith only [hrs, hrS]
+      pm := by linarith only [hrC]
+      mq := by linarith only [hrs']
       face := hface })
 
 /-- The solids of `TwistedSeptopertIsLocallyRupert`, in the coordinates of the view. -/
@@ -365,8 +367,8 @@ theorem exists_twistedLevel {r h k ψ : ℝ} (hr : 0 < r) (h0 : 0 < h) (k0 : 0 <
     rw [show 2 * Real.pi * 2 / 3 = Real.pi / 3 + Real.pi by ring, Real.sin_add_pi, Real.sin_pi_div_three]
   have cδ : Real.cos (δ * φ) = Real.cos φ := by rcases hδ with rfl | rfl <;> simp
   have sδ : Real.sin (δ * φ) = δ * Real.sin φ := by rcases hδ with rfl | rfl <;> simp
-  have hS : 0 < Real.sin φ := Real.sin_pos_of_pos_of_lt_pi hφ0 (by linarith)
-  have hS' : 0 < Real.sin (Real.pi / 3 - φ) := Real.sin_pos_of_pos_of_lt_pi (by linarith) (by linarith)
+  have hS : 0 < Real.sin φ := Real.sin_pos_of_pos_of_lt_pi hφ0 (by linarith only [hψ, hψ', hφ])
+  have hS' : 0 < Real.sin (Real.pi / 3 - φ) := Real.sin_pos_of_pos_of_lt_pi (by linarith only [hψ', hφ]) (by linarith only [hψ, hψ', hφ])
   rw [cδ] at hface
   rw [Real.sin_sub, Real.sin_pi_div_three, Real.cos_pi_div_three] at hS'
   have hV : ∀ x : ℝ³, x ∈ (insert !₂[0, 0, h]
@@ -408,7 +410,7 @@ theorem exists_twistedLevel {r h k ψ : ℝ} (hr : 0 < r) (h0 : 0 < h) (k0 : 0 <
           Real.sin_pi, cδ, sδ, c2, s2] <;> ring
     rw [show (univ : Finset (Fin 3)) = {0, 1, 2} from rfl]
     simp only [image_insert, image_singleton, t0, t1, t2, t3, t4, t5, mem_union, mem_insert, mem_singleton]
-    tauto
+    clear * - hδ; tauto
   exact ⟨_, δ, twistedLevel_aux hr h0 k0 hδ hS hS' hface hV⟩
 
 /-- The depth of `B₂`, if the sides `B₁ A` and `B₂ A₁` meet when they are continued upwards. -/
@@ -458,12 +460,12 @@ theorem TwistedLevel.hasInwardMotion {V : Finset ℝ³} {d : ℝ³} {δ r h k C 
   · have e1 : r * C + r * (C / 2 + √3 / 2 * s) = √3 * (r * (√3 / 2 * C + 1 / 2 * s)) := by
       linear_combination (-(r * C / 2)) * r3
     have hP' : r * C + r * (C / 2 + √3 / 2 * s) < 3 / 2 := by
-      rw [e1]; linarith [mul_lt_mul_of_pos_left hP r0]
+      rw [e1]; linarith only [r3, mul_lt_mul_of_pos_left hP r0]
     have hq : r * (C / 2 + √3 / 2 * s) < 1 := by
       have e2 : r * C + r * (C / 2 + √3 / 2 * s) - 3 / 2 * (r * (C / 2 + √3 / 2 * s)) =
           √3 / 2 * (r * (√3 / 2 * C - 1 / 2 * s)) := by linear_combination (-(r * C / 4)) * r3
       have := mul_pos (half_pos r0) (mul_pos hr hS')
-      linarith
+      linarith only [e1, hP', this]
     have S' := S.toShadow hq
     rcases lt_trichotomy k (2 * h * (1 - r * (C / 2 + √3 / 2 * s))) with hT | hN | hT
     · exact S'.hasInwardMotion (Or.inl hT)
@@ -489,7 +491,7 @@ theorem twistedSeptopert_narrow {r h k ψ : ℝ} (hr : 0 < r) (h0 : 0 < h) (k0 :
   rw [Real.cos_sub, Real.cos_sub, Real.sin_pi_div_three, Real.cos_pi_div_three, Real.sin_pi_div_six,
     Real.cos_pi_div_six, show ∀ a b : ℝ, 1 / 2 * a + b = a / 2 + b by intros; ring] at hc
   exact HasInwardMotion.isLocallyRupert (S.hasInwardMotion hr hS' (hc.imp_right fun h1 => ⟨h1.1, h1.2.imp_left
-    fun h2 h3 => h2 (by linarith)⟩))
+    fun h2 h3 => h2 (by linarith only [h3])⟩))
 
 /-- **All twisted solids**, from the two remaining cases. -/
 theorem twistedSeptopert_of (hR : RightCase) (hW : WideCase) {r h k ψ : ℝ} (hr : 0 < r) (h0 : 0 < h) (k0 : 0 < k)
@@ -516,7 +518,7 @@ theorem twistedSeptopert_of (hR : RightCase) (hW : WideCase) {r h k ψ : ℝ} (h
       linear_combination √3 * not_lt.1 hP + (r * Real.cos |ψ| / 2 - 1 / 2) * r3
     have e2 : r * (Real.cos |ψ| / 2 + √3 / 2 * Real.sin |ψ|) < 2 * (r * Real.cos |ψ|) := by
       linear_combination mul_pos r0 (mul_pos hr hS') + (r * Real.cos |ψ| / 2) * r3
-    exact hW _ d δ r h k _ _ hr hS hS' (Real.cos_sq_add_sin_sq _) (not_lt.1 hT) e1 (by linarith)
-      (by linarith [S.corner hr hS']) S
+    exact hW _ d δ r h k _ _ hr hS hS' (Real.cos_sq_add_sin_sq _) (not_lt.1 hT) e1 (by linarith only [e1, e2])
+      (by linarith only [S.corner hr hS']) S
 
 end MinimalityExtra.TwistedSeptopert

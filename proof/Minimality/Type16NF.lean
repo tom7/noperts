@@ -241,47 +241,54 @@ theorem Type16.nf_core {x : Fin 7 → ℝ³} (T : Type16 x) {a b γ₂ α₁ g d
   have g6 : b * r * T.t024.f (x 6) = T.t024.f (x 3) * (b * (p + r - 1) - q * (a - 1)) := by
     linear_combination -b * G4 + q * G2
   have hab : 0 < a + b - 1 := pos_of (F := T.t024.f (x 3))
-      (by linarith [g5, mul_neg_of_pos_of_neg hb G5]) G3
+      (by linarith only [G2, mul_neg_of_pos_of_neg hb G5]) G3
   have t0246 : 0 < b * (p + r - 1) - q * (a - 1) :=
-    pos_of (F := T.t024.f (x 3)) (by linarith [g6, mul_neg_of_pos_of_neg (mul_pos hb hr) G6]) G3
+    pos_of (F := T.t024.f (x 3))
+        (by linarith only [g6, mul_neg_of_pos_of_neg (mul_pos hb hr) G6]) G3
   have t024_1 : 0 < b * r + (a - 1) * r * g - d * ((a - 1) * q - b * (p - 1)) := by
     have e : b * r * T.t024.f (x 1) =
         T.t024.f (x 3) * (b * r + (a - 1) * r * g - d * ((a - 1) * q - b * (p - 1))) := by
       linear_combination b * r * G1 + g * r * g5 + d * g6
-    exact pos_of (F := T.t024.f (x 3)) (by linarith [e, mul_neg_of_pos_of_neg (mul_pos hb hr) G1'])
+    exact pos_of (F := T.t024.f (x 3))
+        (by linarith only [e, mul_neg_of_pos_of_neg (mul_pos hb hr) G1'])
         G3
   have h5 : g * T.t146.f (x 5) = T.t146.f (x 3) * (g + d - 1) := by linear_combination -H1
   have h0 : p * g * T.t146.f (x 0) = T.t146.f (x 3) * (g * (p + r - 1) - q * (d - 1)) := by
     linear_combination -g * H4 + q * H1
   have hgd : 0 < g + d - 1 := pos_of (F := T.t146.f (x 3))
-      (by linarith [h5, mul_neg_of_pos_of_neg hg H5]) H3
+      (by linarith only [H1, mul_neg_of_pos_of_neg hg H5]) H3
   have t0146 : 0 < g * (p + r - 1) - q * (d - 1) :=
-    pos_of (F := T.t146.f (x 3)) (by linarith [h0, mul_neg_of_pos_of_neg (mul_pos hp hg) H0]) H3
+    pos_of (F := T.t146.f (x 3))
+        (by linarith only [h0, mul_neg_of_pos_of_neg (mul_pos hp hg) H0]) H3
   have t146_2 : 0 < g * p + (d - 1) * p * b - a * ((d - 1) * q - g * (r - 1)) := by
     have e : p * g * T.t146.f (x 2) =
         T.t146.f (x 3) * (g * p + (d - 1) * p * b - a * ((d - 1) * q - g * (r - 1))) := by
       linear_combination p * g * H2 + a * h0 + b * p * h5
-    exact pos_of (F := T.t146.f (x 3)) (by linarith [e, mul_neg_of_pos_of_neg (mul_pos hp hg) H2'])
+    exact pos_of (F := T.t146.f (x 3))
+        (by linarith only [e, mul_neg_of_pos_of_neg (mul_pos hp hg) H2'])
         H3
   have t046_5 : 0 < p + q + r - 1 := by
     have e : q * T.t046.f (x 5) = T.t046.f (x 3) * (p + q + r - 1) := by linear_combination -I4
-    exact pos_of (F := T.t046.f (x 3)) (by linarith [e, mul_neg_of_pos_of_neg hq I5]) I3
+    exact pos_of (F := T.t046.f (x 3)) (by linarith only [I4, mul_neg_of_pos_of_neg hq I5]) I3
   have j0 : a * T.t245.f (x 0) = T.t245.f (x 3) * (a + b - 1) := by linear_combination -J2
   have j6 : a * r * T.t245.f (x 6) = T.t245.f (x 3) * (a * (q + r - 1) - (b - 1) * p) := by
     linear_combination -a * J4 + p * J2
   have t245_6 : 0 < a * (q + r - 1) - (b - 1) * p :=
-    pos_of (F := T.t245.f (x 3)) (by linarith [j6, mul_neg_of_pos_of_neg (mul_pos ha hr) J6]) J3
+    pos_of (F := T.t245.f (x 3))
+        (by linarith only [j6, mul_neg_of_pos_of_neg (mul_pos ha hr) J6]) J3
   have tB125 : 0 < a * d * (q - 1) - d * p * (b - 1) - a * r * (g - 1) := by
     have e : a * r * T.t245.f (x 1) =
         T.t245.f (x 3) * (a * d * (q - 1) - d * p * (b - 1) - a * r * (g - 1)) := by
       linear_combination a * r * J1 + d * j6
-    exact pos_of (F := T.t245.f (x 3)) (by linarith [e, mul_neg_of_pos_of_neg (mul_pos ha hr) J1'])
+    exact pos_of (F := T.t245.f (x 3))
+        (by linarith only [e, mul_neg_of_pos_of_neg (mul_pos ha hr) J1'])
         J3
   have k6 : d * T.t145.f (x 6) = T.t145.f (x 3) * (g + d - 1) := by linear_combination -K1
   have t145_0 : 0 < d * (p + q - 1) - (g - 1) * r := by
     have e : d * p * T.t145.f (x 0) = T.t145.f (x 3) * (d * (p + q - 1) - (g - 1) * r) := by
       linear_combination -d * K4 - r * k6
-    exact pos_of (F := T.t145.f (x 3)) (by linarith [e, mul_neg_of_pos_of_neg (mul_pos hd hp) K0])
+    exact pos_of (F := T.t145.f (x 3))
+        (by linarith only [e, mul_neg_of_pos_of_neg (mul_pos hd hp) K0])
         K3
   exact ⟨rfl, rfl, ha, hb, hg, hd, hp, hq, hr, hab, hgd, t046_5, t0246, t0146, t024_1, t146_2,
     t245_6, t145_0, tB125⟩

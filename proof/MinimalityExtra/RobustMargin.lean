@@ -136,7 +136,7 @@ theorem margin_of_nearby {K P : Set ℝ³} {c δ : ℝ} (hK : HasMargin K c) (h�
   have h5 := hW x hx
   by_cases hab : back Ri m = back Ro m
   · rw [hab, sub_self, norm_zero, mul_zero, sub_zero]
-    nlinarith [mul_nonneg hδ0 (norm_nonneg (Ri.toEuclideanLin x - Ro.toEuclideanLin x))]
+    linarith only [h5, mul_nonneg hδ0 (norm_nonneg (Ri.toEuclideanLin x - Ro.toEuclideanLin x))]
   obtain ⟨z, hz, hzl⟩ := exists_unit Ri Ro hm hab
   have h6 := hW z hz
   have hc : 0 ≤ c := hδ0.trans hδ
@@ -158,7 +158,7 @@ theorem eq_of_top (hs : StrictConvex ℝ K) {u x y : ℝ³} (hu : u ≠ 0) (hx :
     (hs hx hy hne (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num : (0 : ℝ) < 1 / 2) (by norm_num)) hu
   have := hmax z hz
   rw [inner_add_right, inner_smul_right, inner_smul_right] at hlt
-  linarith
+  linarith only [hle, hlt, this]
 
 /-- The points of `K` that reach almost as far along `u` as `x` are close to `x`. -/
 theorem exists_modulus (hK : IsCompact K) (hs : StrictConvex ℝ K) {δ : ℝ} (hδ : 0 < δ) :
@@ -267,7 +267,7 @@ theorem not_subsingleton {c : ℝ} (hc : 0 < c) (h : HasMargin K c) : ¬ K.Subsi
     intro h0
     have := congrFun (congrArg (fun x : ℝ³ => x.ofLp) h0) 0
     norm_num [Robust.halfTurn, Robust.tel_apply] at this
-  nlinarith [mul_pos hc (norm_pos_iff.mpr h2)]
+  linarith only [h1, mul_pos hc (norm_pos_iff.mpr h2)]
 
 /-- Distinct boundary points of a strictly convex body are the vertices of their convex hull. -/
 theorem vertex_of_frontier (hK : IsCompact K) (hs : StrictConvex ℝ K) {n : ℕ} {v : Fin n → ℝ³}
@@ -343,7 +343,7 @@ theorem eq_of_fit (hc : 0 < c) (h : HasMargin (Set.range v) c) {Ri Ro : M₃} (h
     rw [inner_sub_right] at h1
     have h2 : ‖Ri.toEuclideanLin x - Ro.toEuclideanLin x‖ ≤ 0 := by
       by_contra hcon
-      nlinarith [mul_pos hc (not_le.mp hcon)]
+      linarith only [hj, h1, mul_pos hc (not_le.mp hcon)]
     exact sub_eq_zero.mp (norm_le_zero_iff.mp h2)
   ext i k
   have h1 := congrFun (congrArg (fun x : ℝ³ => x.ofLp) (hx (EuclideanSpace.single k 1) (by simp))) i
@@ -375,7 +375,7 @@ theorem rigid_of_margin (hc : 0 < c) (h : HasMargin (Set.range v) c) : RigidToFi
   have hs0 : 0 < s := by rw [hs]; positivity
   have hsM : s * M < c * ‖cross ω x‖ := by
     rw [hs, div_mul_eq_mul_div, div_lt_iff₀ (by positivity)]
-    nlinarith [mul_pos hc hL]
+    linarith only [mul_pos hc hL]
   -- the outer copy is turned by a small angle about `-ω`
   obtain ⟨C, hC, hCz⟩ := NearSept.exists_turn_SO3 ω (-s)
   have hcr : ∀ a b : ℝ³, Minimality.cross a b = cross a b := fun _ _ => rfl
@@ -404,7 +404,7 @@ theorem rigid_of_margin (hc : 0 < c) (h : HasMargin (Set.range v) c) : RigidToFi
       k * (⟪back R m, cross ω (v i)⟫ - s * ⟪back R m, cross ω (cross ω (v i))⟫) := by
     have := congrArg (fun y => ⟪back R m, y⟫) (hsub (v i))
     simp only [inner_sub_right, inner_smul_right] at this
-    linarith
+    linarith only [this]
   rw [h3] at h1
   have h4 : ‖cross ω x‖ ≤ ‖cross ω x - s • cross ω (cross ω x)‖ := by
     have a1 := real_inner_le_norm (cross ω x - s • cross ω (cross ω x)) (cross ω x)

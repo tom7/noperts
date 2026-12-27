@@ -235,13 +235,14 @@ theorem crowded (H : Solid x q t f g) (hN : ¬ IsLocallyRupert (Finset.univ.imag
   have p3 := div_pos (N.pos i j) R0
   have big : ∀ {a b c : ℝ}, 0 < c → c - a < b → 1 - a / c < b / c := fun {a b c} hc h => by
     rw [lt_div_iff₀ hc, sub_mul, div_mul_cancel₀ _ hc.ne', one_mul]; exact h
-  refine crowded_aux (c₀ := q i i / r) (c₁ := q j j / s) (p₁ := q i j / r) (p₂ := q i k / r) (r₀ := q j i / s) (r₂ := q j k / s) wi wk p1 p2 ?_ p3 (big R0 (by linarith [B i j hij])) ?_ (big R1 (by linarith [B j k hjk]))
-    (big R1 (by linarith [B j i hij.symm])) (W₁ := W j) ?_ P ?_ ?_ ?_
-  · rw [div_add_div _ _ R0.ne' R1.ne', div_lt_one rs]; linarith
+  refine crowded_aux (c₀ := q i i / r) (c₁ := q j j / s) (p₁ := q i j / r) (p₂ := q i k / r) (r₀ := q j i / s) (r₂ :=
+    q j k / s) wi wk p1 p2 ?_ p3 (big R0 (by linarith only [hr, B i j hij])) ?_ (big R1 (by linarith only [hs, B j k hjk]))
+    (big R1 (by linarith only [hs, B j i hij.symm])) (W₁ := W j) ?_ P ?_ ?_ ?_
+  · rw [div_add_div _ _ R0.ne' R1.ne', div_lt_one rs]; linarith only [two]
   · rw [div_lt_div_iff₀ R0 R1]; exact E
   · rw [← mul_div_assoc, ← mul_div_assoc]; exact div_le_div_of_nonneg_right X R0.le
   · refine lt_of_mul_lt_mul_right (a := s) ?_ R1.le
-    linarith [congrArg (W j * ·) v1, congrArg (W i * ·) v1]
+    linarith only [P', congrArg (W j * ·) v1, congrArg (W i * ·) v1]
   · generalize q i i / r = c₀ at *
     generalize q i j / r = p₁ at *
     generalize q i k / r = p₂ at *

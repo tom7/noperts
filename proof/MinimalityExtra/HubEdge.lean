@@ -69,7 +69,7 @@ theorem wedge {T M1 M2 M1' M2' f4 h4 f6 h6 : ℝ} (hT : 0 < T) (h1 : M1 < 0) (h1
     (hm : T * (M1 * M1') + M2 * M2' ≤ 0) (e4 : M1 * f4 + M2 * h4 = 0) (l4 : M1' * f4 + M2' * h4 < 0)
     (e6 : M1' * f6 + M2' * h6 = 0) (l6 : M1 * f6 + M2 * h6 < 0) :
     h4 * h6 < 0 ∧ 0 < f4 ∧ 0 < f6 ∧ ∀ f h, M1 * f + M2 * h < 0 → M1' * f + M2' * h < 0 → 0 < f := by
-  have h2 : M2 * M2' < 0 := by nlinarith [mul_pos hT (mul_pos_of_neg_of_neg h1 h1')]
+  have h2 : M2 * M2' < 0 := by linarith only [hm, mul_pos hT (mul_pos_of_neg_of_neg h1 h1')]
   have key : ∀ f h, M1 * f + M2 * h ≤ 0 → M1' * f + M2' * h ≤ 0 →
       (M1 * f + M2 * h < 0 ∨ M1' * f + M2' * h < 0) → 0 < f := by
     intro f h a b c
@@ -97,7 +97,7 @@ theorem wedge {T M1 M2 M1' M2' f4 h4 f6 h6 : ℝ} (hT : 0 < T) (h1 : M1 < 0) (h1
   have := mul_pos a1 a2
   by_contra h0
   push Not at h0
-  nlinarith [mul_nonpos_of_nonpos_of_nonneg h2.le h0]
+  linarith only [this, mul_nonpos_of_nonpos_of_nonneg h2.le h0]
 
 /-- The vertices `2` and `4` are on the same side of the plane through `0`, `1`, `5`. -/
 theorem same_side {n1 n2 n3 k1 k2 k3 t2 f2 h2 t4 f4 h4 t5 f5 : ℝ} (f2p : 0 < f2) (f4p : 0 < f4)
@@ -111,7 +111,7 @@ theorem same_side {n1 n2 n3 k1 k2 k3 t2 f2 h2 t4 f4 h4 t5 f5 : ℝ} (f2p : 0 < f
   obtain ⟨fq, hfq⟩ : ∃ fq, fq = h4 ^ 2 * f2 - h4 * h2 * f4 := ⟨_, rfl⟩
   have hfp : 0 < fq := by
     have : 0 < h4 ^ 2 := by positivity
-    rw [hfq]; nlinarith [mul_pos this f2p, mul_nonneg (neg_nonneg.2 h0) f4p.le]
+    rw [hfq]; linarith only [mul_pos this f2p, mul_nonneg (neg_nonneg.2 h0) f4p.le]
   have q1 : n1 * tq + n2 * fq = 0 := by
     rw [htq, hfq]; linear_combination h4 ^ 2 * a2 - h4 * h2 * a4
   have q2 : k1 * tq + k2 * fq ≤ 0 := by
@@ -123,7 +123,7 @@ theorem same_side {n1 n2 n3 k1 k2 k3 t2 f2 h2 t4 f4 h4 t5 f5 : ℝ} (f2p : 0 < f
     rw [this]; exact mul_neg_of_pos_of_neg hfp a5
   have r2 : k1 * (t5 * fq - tq * f5) ≥ 0 := by
     have : k1 * (t5 * fq - tq * f5) = -(f5 * (k1 * tq + k2 * fq)) := by linear_combination fq * b5
-    rw [this]; nlinarith
+    rw [this]; nlinarith only [f5p, q2]
   have z : 0 < t5 * fq - tq * f5 := by
     by_contra h
     push Not at h
@@ -182,9 +182,9 @@ theorem adj {u m N N' : ℝ³} {j k : Fin 7} (hj0 : j ≠ 0) (hj1 : j ≠ 1) (hk
         · exact (hN'.lt (by simp) (by simp [h, h1, h2])).le
       by_cases h : v = 0
       · have a3 : ⟪N', x v - x j⟫ < 0 := hN'.lt (by simp) (by simp [h, hj0.symm, hk0.symm])
-        nlinarith [mul_nonpos_of_nonneg_of_nonpos p1.le a1, mul_neg_of_pos_of_neg (neg_pos.2 hopp) a3]
+        linarith only [mul_nonpos_of_nonneg_of_nonpos p1.le a1, mul_neg_of_pos_of_neg (neg_pos.2 hopp) a3]
       · have a3 : ⟪N, x v - x j⟫ < 0 := hN.lt (by simp) (by simp [h, h1, h2])
-        nlinarith [mul_neg_of_pos_of_neg p1 a3, mul_nonpos_of_nonneg_of_nonpos (neg_pos.2 hopp).le a2]
+        linarith only [mul_neg_of_pos_of_neg p1 a3, mul_nonpos_of_nonneg_of_nonpos (neg_pos.2 hopp).le a2]
     have same : ∀ v, v ≠ j → v ≠ k → 0 < Minimality.det3 (x k - x j) (x v - x j) u *
         Minimality.det3 (x k - x j) (x 0 - x j) u := by
       intro v h1 h2

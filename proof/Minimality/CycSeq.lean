@@ -90,8 +90,8 @@ theorem SSlin.neg {x : ℕ → ℝ} {m : ℕ} (h : SSlin x m) : SSlin (fun n => 
   obtain ⟨i, j, hij, hjm, h⟩ := h
   refine ⟨i, j, hij, hjm, ?_⟩
   rcases h with ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · exact Or.inr ⟨fun n a b => by linarith [h1 n a b], fun n a b => by linarith [h2 n a b]⟩
-  · exact Or.inl ⟨fun n a b => by linarith [h1 n a b], fun n a b => by linarith [h2 n a b]⟩
+  · exact Or.inr ⟨fun n a b => by linarith only [h1 n a b], fun n a b => by linarith [h2 n a b]⟩
+  · exact Or.inl ⟨fun n a b => by linarith only [h1 n a b], fun n a b => by linarith only [h2 n a b]⟩
 
 /-- Partial sums grow along a nonnegative stretch. -/
 private theorem psum_mono {x : ℕ → ℝ} {a b : ℕ} (hab : a ≤ b) (h : ∀ r, a ≤ r → r < b → 0 ≤ x r) :
@@ -99,7 +99,7 @@ private theorem psum_mono {x : ℕ → ℝ} {a b : ℕ} (hab : a ≤ b) (h : ∀
   rw [← sum_range_add_sum_Ico _ hab]
   have : 0 ≤ ∑ r ∈ Ico a b, x r := sum_nonneg fun r hr => by
     rw [mem_Ico] at hr; exact h r hr.1 hr.2
-  linarith
+  linarith only [this]
 
 private theorem psum_anti {x : ℕ → ℝ} {a b : ℕ} (hab : a ≤ b) (h : ∀ r, a ≤ r → r < b → x r ≤ 0) :
     ∑ r ∈ range b, x r ≤ ∑ r ∈ range a, x r := by
@@ -124,11 +124,11 @@ private theorem sign_lemma (x : ℕ → ℝ) (m T : ℕ) (hT0 : 0 < T) (hTm : T 
         (∀ n, T < n → n ≤ m → ∑ r ∈ range n, x r - x 0 / 2 < 0) by
     rcases lt_or_gt_of_ne ha with hneg | hpos
     · have h := key (fun n => -x n) hSS.neg (by simp [sum_neg_distrib, hsum])
-        (by simp only [sum_neg_distrib]; linarith) (by linarith) (by simpa using hb)
+        (by simp only [sum_neg_distrib]; linarith only [hmid]) (by linarith only [hneg]) (by simpa using hb)
       simp only [sum_neg_distrib] at h
       refine ⟨fun n h1 h2 => ?_, fun n h1 h2 => ?_⟩
-      · have := h.1 n h1 h2; nlinarith
-      · have := h.2 n h1 h2; nlinarith
+      · have := h.1 n h1 h2; nlinarith only [hneg, this]
+      · have := h.2 n h1 h2; nlinarith only [hneg, this]
     · have h := key x hSS hsum hmid hpos hb
       exact ⟨fun n h1 h2 => mul_pos hpos (h.1 n h1 h2), fun n h1 h2 =>
         mul_neg_of_pos_of_neg hpos (h.2 n h1 h2)⟩
@@ -136,32 +136,32 @@ private theorem sign_lemma (x : ℕ → ℝ) (m T : ℕ) (hT0 : 0 < T) (hTm : T 
   set Y : ℕ → ℝ := fun n => ∑ r ∈ range n, x r - x 0 / 2 with hY
   have hY1 : Y 1 = x 0 / 2 := by simp [hY]; ring
   have hYm : Y m = -(x 0 / 2) := by simp [hY, hsum]
-  have hYT : Y T = -(x T / 2) := by simp only [hY]; linarith
+  have hYT : Y T = -(x T / 2) := by simp only [hY]; linarith only [hmid]
   have hYT1 : Y (T + 1) = x T / 2 := by
-    simp only [hY, sum_range_succ]; simp only [hY] at hYT; linarith
+    simp only [hY, sum_range_succ]; simp only [hY] at hYT; linarith only [hmid]
   have mono : ∀ a b, a ≤ b → (∀ r, a ≤ r → r < b → 0 ≤ x r) → Y a ≤ Y b := fun a b hab h => by
-    simp only [hY]; linarith [psum_mono hab h]
+    simp only [hY]; linarith only [psum_mono hab h]
   have anti : ∀ a b, a ≤ b → (∀ r, a ≤ r → r < b → x r ≤ 0) → Y b ≤ Y a := fun a b hab h => by
-    simp only [hY]; linarith [psum_anti hab h]
+    simp only [hY]; linarith only [psum_anti hab h]
   obtain ⟨i, j, hij, hjm, hcase⟩ := hSS
   rcases hcase with ⟨h1, h2⟩ | ⟨h1, h2⟩
   · -- nonnegative on `[i, j)`, nonpositive outside
     have hi : i = 0 := by
       by_contra hi0
-      have := h2 0 (by omega) (Or.inl (by omega)); linarith
+      have := h2 0 (by omega) (Or.inl (by omega)); linarith only [ha, this]
     subst hi
     have hTj : j ≤ T := by
       by_contra hTj; push Not at hTj
       have hxT : 0 < x T := lt_of_le_of_ne (h1 T (by omega) hTj) (Ne.symm hb)
       have := mono 1 T hT0 (fun r hr1 hr2 => h1 r (by omega) (by omega))
-      linarith
+      linarith only [hsum, hmid, ha, hY1, hYm, hxT, this]
     have hxT : x T < 0 := lt_of_le_of_ne (h2 T hTm (Or.inr hTj)) hb
     refine ⟨fun n hn1 hnT => ?_, fun n hn1 hnm => ?_⟩
     · rcases le_total n j with hnj | hnj
-      · have := mono 1 n hn1 (fun r hr1 hr2 => h1 r (by omega) (by omega)); linarith
-      · have := anti n T hnT (fun r hr1 hr2 => h2 r (by omega) (Or.inr (by omega))); linarith
+      · have := mono 1 n hn1 (fun r hr1 hr2 => h1 r (by omega) (by omega)); linarith only [hsum, ha, hY1, hYm, this]
+      · have := anti n T hnT (fun r hr1 hr2 => h2 r (by omega) (Or.inr (by omega))); linarith only [hmid, hxT, this]
     · have := anti (T + 1) n hn1 (fun r hr1 hr2 => h2 r (by omega) (Or.inr (by omega)))
-      linarith
+      linarith only [hsum, hYm, hYT1, hxT, this]
   · -- nonpositive on `[i, j)`, nonnegative outside
     rcases Nat.eq_zero_or_pos j with hj0 | hj0
     · -- everything nonnegative: impossible
@@ -170,21 +170,21 @@ private theorem sign_lemma (x : ℕ → ℝ) (m T : ℕ) (hT0 : 0 < T) (hTm : T 
         have hpos : 0 < ∑ r ∈ range 1, x r := by simpa using ha
         have : 0 ≤ ∑ r ∈ Ico 1 m, x r := sum_nonneg fun r hr => by
           rw [mem_Ico] at hr; exact h2 r hr.2 (Or.inr (by omega))
-        linarith
-      linarith
+        linarith only [hsum, ha, hY1, hYm, this]
+      linarith only [hsum, this]
     have hi : 1 ≤ i := by
       by_contra hi0
-      have := h1 0 (by omega) hj0; linarith
+      have := h1 0 (by omega) hj0; linarith only [ha, this]
     by_cases hTin : i ≤ T ∧ T < j
     · have hxT : x T < 0 := lt_of_le_of_ne (h1 T hTin.1 hTin.2) hb
       refine ⟨fun n hn1 hnT => ?_, fun n hn1 hnm => ?_⟩
       · rcases le_total n i with hni | hni
         · have := mono 1 n hn1 (fun r hr1 hr2 => h2 r (by omega) (Or.inl (by omega)))
-          linarith
-        · have := anti n T hnT (fun r hr1 hr2 => h1 r (by omega) (by omega)); linarith
+          linarith only [hsum, ha, hY1, hYm, this]
+        · have := anti n T hnT (fun r hr1 hr2 => h1 r (by omega) (by omega)); linarith only [hmid, hxT, this]
       · rcases le_total n j with hnj | hnj
-        · have := anti (T + 1) n hn1 (fun r hr1 hr2 => h1 r (by omega) (by omega)); linarith
-        · have := mono n m hnm (fun r hr1 hr2 => h2 r hr2 (Or.inr (by omega))); linarith
+        · have := anti (T + 1) n hn1 (fun r hr1 hr2 => h1 r (by omega) (by omega)); linarith only [hsum, hYm, hYT1, hxT, this]
+        · have := mono n m hnm (fun r hr1 hr2 => h2 r hr2 (Or.inr (by omega))); linarith only [hsum, ha, this]
     · exfalso
       have hxT : 0 < x T := by
         have : 0 ≤ x T := h2 T hTm (by omega)
@@ -193,13 +193,13 @@ private theorem sign_lemma (x : ℕ → ℝ) (m T : ℕ) (hT0 : 0 < T) (hTm : T 
       have hneg : ∃ r, T < r ∧ r < m ∧ x r < 0 := by
         by_contra hcon; push Not at hcon
         have := mono (T + 1) m (by omega) (fun r hr1 hr2 => hcon r (by omega) hr2)
-        linarith
+        linarith only [ha, hYm, hYT1, hxT, this]
       obtain ⟨r, hr1, hr2, hr3⟩ := hneg
       have hrin : i ≤ r ∧ r < j := by
-        by_contra h; have := h2 r hr2 (by omega); linarith
+        by_contra h; have := h2 r hr2 (by omega); linarith only [hr3, this]
       have hTi : T < i := by omega
       have := mono 1 T hT0 (fun r hr1 hr2 => h2 r (by omega) (Or.inl (by omega)))
-      linarith
+      linarith only [hsum, hmid, ha, hY1, hYm, hxT, this]
 
 /-- **Summation by parts (Step 2).**  With partial sums `V n = Σ_{s<n} g s`,
 `Σ g = 0`, `Σ ζ g = 0`, and the cyclic depth increments
@@ -290,7 +290,7 @@ theorem deg_lemma_weak (g : ℕ → ℝ²) (m T : ℕ) (hT0 : 0 < T) (hTm : T < 
   have hmid' : Ψ T + y T / 2 = 0 := by
     rw [cross2_sub_right, cross2_add_right, cross2_sum_right, cross2_smul_right,
       cross2_smul_right, cross2_self] at hmid
-    simp only [hΨ, hy]; linarith
+    simp only [hΨ, hy]; linarith only [hmid]
   have hΨT1 : Ψ (T + 1) = Ψ T + y T := by simp [hΨ, sum_range_succ]
   have hstep : ∀ n, Ψ (n + 1) = Ψ n + y n := fun n => by simp [hΨ, sum_range_succ]
   obtain ⟨j, hjm, hjpos, hjneg⟩ := hOr
@@ -298,25 +298,25 @@ theorem deg_lemma_weak (g : ℕ → ℝ²) (m T : ℕ) (hT0 : 0 < T) (hTm : T < 
     intro n hn1 hnm
     rcases le_total n j with hnj | hnj
     · have := psum_mono hn1 (fun r hr1 hr2 => hjpos r (by omega) (by omega))
-      simp only [hΨ] at hΨ1 ⊢; linarith
+      simp only [hΨ] at hΨ1 ⊢; linarith only [this, hΨ1]
     · have := psum_anti hnm (fun r hr1 hr2 => hjneg r (by omega) hr2)
-      simp only [hΨ] at hΨm ⊢; linarith
+      simp only [hΨ] at hΨm ⊢; linarith only [this, hΨm]
   have hT0' := hnonneg T hT0 hTm.le
   have hT1' := hnonneg (T + 1) (by omega) (by omega)
-  have hΨT : Ψ T = 0 := by linarith
-  have hΨT1' : Ψ (T + 1) = 0 := by linarith
+  have hΨT : Ψ T = 0 := by linarith only [hmid', hΨT1, hT0', hT1']
+  have hΨT1' : Ψ (T + 1) = 0 := by linarith only [hmid', hΨT1, hT0', hT1']
   have hzero_part : (∀ n, 1 ≤ n → n ≤ T → Ψ n = 0) ∨ (∀ n, T < n → n ≤ m → Ψ n = 0) := by
     rcases le_total T j with hTj | hTj
     · left
       intro n hn1 hnT
       have := psum_mono hnT (fun r hr1 hr2 => hjpos r (by omega) (by omega))
       simp only [hΨ] at hΨT ⊢
-      linarith [hnonneg n hn1 (by omega)]
+      linarith only [hmid', hΨT1, hT1', this, hnonneg n hn1 (by omega)]
     · right
       intro n hn1 hnm
       have := psum_anti hn1 (fun r hr1 hr2 => hjneg r (by omega) (by omega))
       simp only [hΨ] at hΨT1' ⊢
-      linarith [hnonneg n (by omega) hnm]
+      linarith only [hmid', hΨT1, hT0', this, hnonneg n (by omega) hnm]
   have hsplit : ∑ n ∈ Ico 1 (m + 1), w n * Ψ n =
       ∑ n ∈ Ico 1 (T + 1), w n * Ψ n + ∑ n ∈ Ico (T + 1) (m + 1), w n * Ψ n :=
     (sum_Ico_consecutive _ (by omega) (by omega)).symm
@@ -367,7 +367,7 @@ theorem deg_lemma_weak (g : ℕ → ℝ²) (m T : ℕ) (hT0 : 0 < T) (hTm : T < 
     · exact hy0
     have := hstep s
     rw [hΨ0 s hs0 hs.le, hΨ0 (s + 1) (by omega) (by omega)] at this
-    linarith
+    linarith only [this]
   right
   push Not at hall
   obtain ⟨n0, hLn0, hn0R, hΨn0⟩ := hall
@@ -395,11 +395,11 @@ theorem deg_lemma_weak (g : ℕ → ℝ²) (m T : ℕ) (hT0 : 0 < T) (hTm : T < 
   · intro hg
     have := hstep α
     rw [hPα.2, show y α = 0 by simp [hy, hg, cross2]] at this
-    exact hpos (α + 1) (by omega) (by omega) (by linarith)
+    exact hpos (α + 1) (by omega) (by omega) (by linarith only [this])
   · intro hg
     have := hstep (β - 1)
     rw [show β - 1 + 1 = β by omega, hβspec.2, show y (β - 1) = 0 by simp [hy, hg, cross2]] at this
-    exact hpos (β - 1) (by omega) (by omega) (by linarith)
+    exact hpos (β - 1) (by omega) (by omega) (by linarith only [this])
   · intro n h1 h2
     have := hterm n (by have := hPα.1; omega) (by omega)
     exact (mul_eq_zero.mp this).resolve_right (hpos n h1 h2)
@@ -465,7 +465,7 @@ theorem forces_parallel_weak (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) 
     · rw [hw_supp n h1 (by omega) hg]
       have := hrise (Nat.findGreatest P (n - 1)) n (by have := hfg_le (n - 1); omega) h2
         (hfg_spec _) hg
-      linarith
+      linarith only [this]
   have hwm : w m ≤ 0 := by
     have : w m = ζ 0 - ζ (Nat.findGreatest P (m - 1)) := by
       show (if m = m then ζf 0 else ζf m) - ζf (m - 1) = _
@@ -474,7 +474,7 @@ theorem forces_parallel_weak (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) 
     have hge := hfg_ge (m - 1) T (by omega) hgT
     have := hbot (Nat.findGreatest P (m - 1)) (by omega) (by have := hfg_le (m - 1); omega)
       (hfg_spec _)
-    linarith
+    linarith only [this]
   have hw2 : ∀ n, T < n → n ≤ m → w n ≤ 0 := by
     intro n h1 h2
     rcases eq_or_lt_of_le h2 with h2 | h2
@@ -485,7 +485,7 @@ theorem forces_parallel_weak (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) 
         have hge := hfg_ge (n - 1) T (by omega) hgT
         have := hfall (Nat.findGreatest P (n - 1)) n hge (by have := hfg_le (n - 1); omega) h2
           (hfg_spec _) hg
-        linarith
+        linarith only [this]
   -- some weight on the rising run is positive (the run rises from `ζ 0` to `ζ T`)
   have hwpos : ∃ n, 1 ≤ n ∧ n ≤ T ∧ 0 < w n := by
     by_contra hcon
@@ -497,10 +497,10 @@ theorem forces_parallel_weak (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) 
       | succ n ih =>
         have h0 : w (n + 1) = 0 := le_antisymm (hcon (n + 1) (by omega) hn) (hw1 _ (by omega) hn)
         rw [hwval (n + 1) (by omega) (by omega), Nat.add_sub_cancel] at h0
-        rw [← ih (by omega)]; linarith
+        rw [← ih (by omega)]; linarith only [h0]
     have := hc T le_rfl
     simp only [hζf, hfg_self T hgT, e0] at this
-    linarith
+    linarith only [h0T, this]
   -- a weightless stretch with forced ends is impossible
   have hstretch : ∀ α β, 1 ≤ α → α + 1 < β → β ≤ m → (β ≤ T ∨ T < α) → g α ≠ 0 →
       g (β - 1) ≠ 0 → (∀ n, α < n → n < β → w n = 0) → False := by
@@ -514,7 +514,7 @@ theorem forces_parallel_weak (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) 
         · rw [h]
         · have h0 := hw0 (n + 1) (by omega) (by omega)
           rw [hwval (n + 1) (by omega) (by omega), Nat.add_sub_cancel] at h0
-          rw [← ih (by omega) (by omega)]; linarith
+          rw [← ih (by omega) (by omega)]; linarith only [h0]
     have hζαβ : ζ α = ζ (β - 1) := by
       have := hconst (β - 1) (by omega) le_rfl
       simp only [hζf] at this
@@ -562,24 +562,25 @@ theorem forces_parallel_weak (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) 
       have hqm' : q % m = q := Nat.mod_eq_of_lt (by omega)
       rw [hqm'] at hwq hgq
       rcases eq_or_lt_of_le (hw1 α hα1 (by omega)) with h | h
-      · exact hR2 p α (β - 1) hpα (by omega) (by omega) hgp hgα hgβ (by linarith) hζαβ
+      · exact hR2 p α (β - 1) hpα (by omega) (by omega) hgp hgα hgβ (by linarith only [hwα, h]) hζαβ
       rcases eq_or_lt_of_le (hw1 q (by omega) hqT) with h' | h'
-      · exact hR2 α (β - 1) q (by omega) (by omega) (by omega) hgα hgβ hgq hζαβ (by linarith)
+      · exact hR2 α (β - 1) q (by omega) (by omega) (by omega) hgα hgβ hgq hζαβ (by linarith only [hwq, h'])
       exact (hR3 p α (β - 1) q hpα (by omega) (by omega) hqm hgp hgα hgβ
-        (by rwa [hqm']) hζαβ).1 ⟨by linarith, by rw [hqm']; linarith⟩
+        (by rwa [hqm']) hζαβ).1 ⟨by linarith only [hwα, h], by rw [hqm']; linarith only [hwq, h']⟩
     · -- on the falling run
       rcases eq_or_lt_of_le (hw2 α harc (by omega)) with h | h
-      · exact hR2 p α (β - 1) hpα (by omega) (by omega) hgp hgα hgβ (by linarith) hζαβ
+      · exact hR2 p α (β - 1) hpα (by omega) (by omega) hgp hgα hgβ (by linarith only [hwα, h]) hζαβ
       rcases eq_or_lt_of_le (hw2 q (by omega) hqm) with h' | h'
       · rcases hq with hq | ⟨hqm', -⟩
         · subst hq
           rw [Nat.mod_self] at hwq
-          exact hR2 0 α (β - 1) (by omega) (by omega) (by omega) hg0 hgα hgβ (by linarith)
+          exact hR2 0 α (β - 1) (by omega) (by omega) (by omega) hg0 hgα hgβ (by linarith only [hζαβ, hwm, hwq, h'])
             hζαβ
         · rw [Nat.mod_eq_of_lt hqm'] at hwq hgq
-          exact hR2 α (β - 1) q (by omega) (by omega) hqm' hgα hgβ hgq hζαβ (by linarith)
+          exact hR2 α (β - 1) q (by omega) (by omega) hqm' hgα hgβ hgq hζαβ (by linarith only [hwq,
+              h'])
       exact (hR3 p α (β - 1) q hpα (by omega) (by omega) hqm hgp hgα hgβ hgq hζαβ).2
-        ⟨by linarith, by linarith⟩
+        ⟨by linarith only [hwα, h], by linarith only [hwq, h']⟩
   set V : ℕ → ℝ² := fun n => ∑ s ∈ range n, g s with hV
   set D := V T + (1 / 2 : ℝ) • g T - (1 / 2 : ℝ) • g 0 with hD
   by_cases ha : cross2 D (g 0) = 0
@@ -742,19 +743,19 @@ theorem forces_parallel_weak (g : ℕ → ℝ²) (ζ : ℕ → ℝ) (m T : ℕ) 
           w n * (x 0 * (∑ r ∈ range n, x r - x 0 / 2)) := sum_nonneg fun n hn => by
         have hn' := mem_Ico.mp (mem_of_mem_erase hn)
         exact mul_nonneg (hw1 n hn'.1 (by omega)) (hpos n hn'.1 (by omega)).le
-      linarith
+      linarith only [hTterm, hrest]
     have hB : 0 ≤ ∑ n ∈ Ico (T + 1) (m + 1), w n * (x 0 * (∑ r ∈ range n, x r - x 0 / 2)) :=
       sum_nonneg fun n hn => by
         rw [mem_Ico] at hn
         exact mul_nonneg_of_nonpos_of_nonpos (hw2 n (by omega) (by omega))
           (hneg n (by omega) (by omega)).le
-    linarith
+    linarith only [hA, hB]
   have hzero : ∑ n ∈ Ico 1 (m + 1), w n * (x 0 * (∑ r ∈ range n, x r - x 0 / 2)) = 0 := by
     have : ∑ n ∈ Ico 1 (m + 1), w n * (x 0 * (∑ r ∈ range n, x r - x 0 / 2)) =
         x 0 * ∑ n ∈ Ico 1 (m + 1), w n * (∑ r ∈ range n, x r - x 0 / 2) := by
       rw [mul_sum]; exact sum_congr rfl fun n _ => by ring
     rw [this, habel, mul_zero]
-  linarith
+  linarith only [this, hzero]
 
 /-- **Theorem 7.3, Steps 2–4.**  Forces `g 0, …, g (m-1)` (the corner forces in
 cyclic order, starting at the deepest corner `0` carrying a force; forces may

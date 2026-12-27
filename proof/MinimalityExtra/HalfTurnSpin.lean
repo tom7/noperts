@@ -99,7 +99,7 @@ theorem mem_interior_triangle {S : Set ℝ²} (hS : Convex ℝ S) {h c : ℝ} (h
     rw [this]
     have h4 := (abs_le.1 (ht.le)).1
     refine div_nonneg (div_nonneg ?_ hch.le) two_pos.le
-    nlinarith
+    nlinarith only [hh, hz', h4]
   rw [e]
   have k2 := k (-z 0) (abs_neg _)
   rw [neg_div, ← sub_eq_add_neg] at k2
@@ -163,7 +163,7 @@ theorem isLocallyRupert_of_spin (V : Finset ℝ³) {h c₀ c₂ : ℝ} (hh : 0 <
       · rw [show w 0 / w 2 = w 0 * w 2 / w 2 ^ 2 by field_simp]; positivity
       · simpa [hoz, f0, ha, proj_xy, cross] using w1
       · simp [hoz, f0, ha, proj_xy, cross, w2]
-        nlinarith)
+        nlinarith only [h0, w1h])
   -- the lowest edge
   have hlow : ∀ᶠ s in 𝓝[>] (0 : ℝ), ∀ σ : ℝ, σ = 1 ∨ σ = -1 → |o s 0 + σ * f b s 0| < c₀ * (1 - k s) := by
     have key : ∀ σ : ℝ, σ = 1 ∨ σ = -1 → ∀ᶠ s in 𝓝[>] (0 : ℝ), |o s 0 + σ * f b s 0| < c₀ * (1 - k s) := by
@@ -228,22 +228,22 @@ theorem isLocallyRupert_of_spin (V : Finset ℝ³) {h c₀ c₂ : ℝ} (hh : 0 <
     · refine tri _ ?_ ?_
       · have : f !₂[0, h, 0] s 1 = h * (1 - 2 * k s) := top_height _ _ _ _ _
         simp only [PiLp.add_apply, o1, this]
-        nlinarith
+        nlinarith only [hh, hk1]
       · have : f !₂[0, h, 0] s 1 = h * (1 - 2 * k s) := top_height _ _ _ _ _
         simp only [PiLp.add_apply, o1, o0, this, neg_add_cancel, abs_zero]
-        nlinarith [mul_pos (mul_pos h0 hh) hk0]
+        linarith only [mul_pos (mul_pos h0 hh) hk0]
     · have := hlow 1 (Or.inl rfl)
       refine tri _ ?_ ?_
-      · simp only [PiLp.add_apply, o1, fb]; nlinarith
+      · simp only [PiLp.add_apply, o1, fb]; nlinarith only [hh, hk0]
       · simp only [PiLp.add_apply, o1, fb]
         rw [one_mul] at this
-        nlinarith [mul_lt_mul_of_pos_right this hh]
+        linarith only [mul_lt_mul_of_pos_right this hh]
     · have := hlow (-1) (Or.inr rfl)
       refine tri _ ?_ ?_
-      · simp only [PiLp.add_apply, o1, fb', PiLp.neg_apply, fb]; nlinarith
+      · simp only [PiLp.add_apply, o1, fb', PiLp.neg_apply, fb]; nlinarith only [hh, hk0]
       · simp only [PiLp.add_apply, o1, fb', PiLp.neg_apply, fb]
         rw [neg_one_mul] at this
-        nlinarith [mul_lt_mul_of_pos_right this hh]
+        linarith only [mul_lt_mul_of_pos_right this hh]
     · exact hoff v (Finset.mem_filter.2 ⟨hv, hv'⟩)
   refine ⟨spin a b s, Submonoid.mul_mem _ (rotCurve_mem _ _) (rotCurve_mem _ _), o s, 1,
     Submonoid.one_mem _, hclose, hoffset, ?_⟩
@@ -285,7 +285,7 @@ theorem exists_SO3 {a b c : ℝ³} (ha : ⟪a, a⟫ = 1) (hb : ⟪b, b⟫ = 1) (
       rw [Minimality.det3_expand] at hd
       simp [Matrix.det_fin_three]
       linarith
-    nlinarith
+    nlinarith only [h1, h2]
   · ext i
     fin_cases i <;> simp [Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three, e]
 
@@ -309,13 +309,12 @@ theorem exists_first {n c p q : ℝ³} (hc : ⟪n, c⟫ = 0) (hcp : 0 < ⟪c, p�
     · refine ⟨q, Or.inr (Or.inr rfl), h2.le, ?_, (sf q).ge⟩
       by_contra h3
       rw [sw] at h3
-      nlinarith [mul_nonneg h1 hcq.le, mul_pos h2 hcp, mul_pos (by linarith : 0 < Minimality.det3 n p q) hcc]
+      linarith only [key, mul_nonneg h1 hcq.le, mul_pos h2 hcp, mul_pos (by linarith : 0 < Minimality.det3 n p q) hcc]
   · rcases le_or_gt 0 (Minimality.det3 n p q) with h2 | h2
     · exact ⟨p, Or.inr (Or.inl rfl), by rw [sw]; linarith, (sf p).ge, h2⟩
     · refine ⟨q, Or.inr (Or.inr rfl), ?_, by rw [sw]; linarith, (sf q).ge⟩
       by_contra h3
-      nlinarith [mul_pos (neg_pos.2 h1) hcq, mul_pos (by linarith : 0 < -Minimality.det3 n q c) hcp,
-        mul_pos (neg_pos.2 h2) hcc]
+      linarith only [key, mul_pos (neg_pos.2 h1) hcq, mul_pos (by linarith : 0 < -Minimality.det3 n q c) hcp, mul_pos (neg_pos.2 h2) hcc]
 
 /-- If the horizontal parts `c`, `p`, `q` form acute angles, then some orthogonal frame `s, u` of the horizontal plane has all of them
 in its first quadrant. -/

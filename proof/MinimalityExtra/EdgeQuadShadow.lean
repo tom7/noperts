@@ -35,10 +35,10 @@ theorem heights {P Q A B C s₁ s₂ w₁ w₂ w₃ : ℝ} (hPQ : P < Q) (hs₁ 
   obtain ⟨X, hX⟩ : ∃ X, X = s₁ * A + s₂ * B := ⟨_, rfl⟩
   have le : ∀ M, A ≤ M → B ≤ M → X ≤ M := fun M h1 h2 => by
     have : M = s₁ * M + s₂ * M := by rw [← add_mul, hs, one_mul]
-    nlinarith [mul_le_mul_of_nonneg_left h1 hs₁.le, mul_le_mul_of_nonneg_left h2 hs₂.le]
+    linarith only [hX, this, mul_le_mul_of_nonneg_left h1 hs₁.le, mul_le_mul_of_nonneg_left h2 hs₂.le]
   have ge : ∀ M, M ≤ A → M ≤ B → M ≤ X := fun M h1 h2 => by
     have : M = s₁ * M + s₂ * M := by rw [← add_mul, hs, one_mul]
-    nlinarith [mul_le_mul_of_nonneg_left h1 hs₁.le, mul_le_mul_of_nonneg_left h2 hs₂.le]
+    linarith only [hX, this, mul_le_mul_of_nonneg_left h1 hs₁.le, mul_le_mul_of_nonneg_left h2 hs₂.le]
   have e' : w₁ * (P - X) + w₂ * (Q - X) + w₃ * (C - X) = 0 := by
     linear_combination -e - hX - X * hw
   by_contra hcon
@@ -69,7 +69,7 @@ theorem hasInwardMotion_of_corner {V : Finset ℝ³} {p a b c u : ℝ³} (hp : p
       (⟪a, u⟫ < ⟪p, u⟫ ∨ ⟪b, u⟫ < ⟪p, u⟫ ∨ ⟪a, u⟫ < ⟪c, u⟫ ∨ ⟪b, u⟫ < ⟪c, u⟫)) : HasInwardMotion V := by
   rcases lt_or_gt_of_ne hD with hD | hD
   · refine AcuteCorner.hasInwardMotion_of_quad (a := m) (b := l) (g := g) hp hb hc ha ?_ ?_ hm hl (by linarith)
-      (fun v hv v1 v2 v3 v4 => (hV v hv v1 v4 v3 v2).swap) (by tauto) (by tauto)
+      (fun v hv v1 v2 v3 v4 => (hV v hv v1 v4 v3 v2).swap) (by tauto) (by clear * - h; tauto)
     · linarith [AcuteCorner.det3_swap (b - p) (a - p) u]
     · rw [e]; abel
   · exact AcuteCorner.hasInwardMotion_of_quad hp ha hc hb hD e hl hm hlm hV (by tauto) h.2
@@ -198,7 +198,7 @@ theorem isLocallyRupert_of_tricapped_edgeView (x : Fin 7 → ℝ³)
     rw [w2, zero_mul, add_zero] at c2
     have w3 : w 3 = 0 := (mul_eq_zero.1 c1).resolve_right f2.ne
     have w0 : w 0 = 0 := (mul_eq_zero.1 c2).resolve_right g1.ne
-    have w1 : w 1 = 0 := by linarith
+    have w1 : w 1 = 0 := by linarith only [hw, w2, w3, w0]
     intro i; fin_cases i <;> assumption
   have hD := Minimality.AcuteCorner.det3_ne_zero_of_affineIndependent hi
   obtain ⟨α, β, γ, e⟩ := Minimality.EdgeShadow.exists_coords hD (x 0 - x 1)
@@ -212,12 +212,12 @@ theorem isLocallyRupert_of_tricapped_edgeView (x : Fin 7 → ℝ³)
   have v3 := val ψ
   have v4 := val ρ
   simp only [f0, f1, f4, g0, g2, g4, k1, k2, k3, r1, r2, r4, mul_zero, add_zero, zero_add] at v1 v2 v3 v4
-  have hα : 0 < α := by by_contra h; nlinarith [mul_nonneg_of_nonpos_of_nonpos (not_lt.1 h) k4.le]
-  have hβ : 0 < β := by by_contra h; nlinarith [mul_nonneg_of_nonpos_of_nonpos (not_lt.1 h) r3.le]
+  have hα : 0 < α := by by_contra h; linarith only [k0, v3, mul_nonneg_of_nonpos_of_nonpos (not_lt.1 h) k4.le]
+  have hβ : 0 < β := by by_contra h; linarith only [r0, v4, mul_nonneg_of_nonpos_of_nonpos (not_lt.1 h) r3.le]
   have hβf := mul_neg_of_pos_of_neg hβ f3
   have hβg := mul_neg_of_pos_of_neg hβ g3
-  have hγ : γ < 0 := by by_contra h; nlinarith [mul_nonpos_of_nonneg_of_nonpos (not_lt.1 h) f2.le]
-  have hδ0 : δ < 0 := by by_contra h; nlinarith [mul_nonpos_of_nonneg_of_nonpos (not_lt.1 h) g1.le]
+  have hγ : γ < 0 := by by_contra h; linarith only [v1, hβf, mul_nonpos_of_nonneg_of_nonpos (not_lt.1 h) f2.le]
+  have hδ0 : δ < 0 := by by_contra h; linarith only [v2, hβg, mul_nonpos_of_nonneg_of_nonpos (not_lt.1 h) g1.le]
   have hs : 0 < α + β := by linarith
   have mem : ∀ i, x i ∈ univ.image x := fun i => mem_image_of_mem x (mem_univ i)
   refine (Minimality.EdgeQuad.hasInwardMotion_of_weights (mem 1) (mem 2) (mem 4) (mem 3) (mem 0) hD

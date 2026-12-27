@@ -450,12 +450,12 @@ theorem row_cd_at_d {E N p k s gx gy dx dy : ℝ} (hE : 0 < E) (hN : 0 < N) (hp 
     (hgy : gy < 0) (hdy : 0 < dy)
     (h1 : 0 < (gx ^ 2 + N * gy ^ 2) * s + k * (gx * dx + N * gy * dy))
     (h2 : (gx ^ 2 + N * gy ^ 2) * (p + s) + k * (gx * (E + dx) + N * gy * dy) < 0) : p * dx < E * s := by
-  have hG : 0 < gx ^ 2 + N * gy ^ 2 := by have := mul_pos hN (pow_pos (neg_pos.2 hgy) 2); nlinarith [sq_nonneg gx]
+  have hG : 0 < gx ^ 2 + N * gy ^ 2 := by have := mul_pos hN (pow_pos (neg_pos.2 hgy) 2); linarith only [this, sq_nonneg gx]
   have h3 : (gx ^ 2 + N * gy ^ 2) * p < k * E * -gx := by linarith
   have hgx : 0 < -gx := by
     by_contra h
     have := mul_nonneg (mul_pos hk hE).le (by linarith : (0:ℝ) ≤ gx)
-    nlinarith [mul_pos hG hp]
+    linarith only [h1, h2, this, mul_pos hG hp]
   by_contra h
   rw [not_lt] at h
   have h4 : 0 < k * N * -gy * dy := by have := neg_pos.2 hgy; positivity
@@ -474,7 +474,7 @@ theorem row_bc_at_c {E N p k s h gx gy dx dy qx qy P R : ℝ} (hE : 0 < E) (hN :
     (hqf : 0 < qx * (dy - qy) - qy * (dx - qx)) (hfg : 0 < (dx - qx) * gy - (dy - qy) * gx)
     (hT : 0 < -((dx - qx) * gy - (dy - qy) * gx) * k * P + (dy - qy) * p * R) :
     0 < -(qx * gy - qy * gx) * k * P + qy * p * R := by
-  have hG : 0 < gx ^ 2 + N * gy ^ 2 := by have := mul_pos hN (pow_pos (neg_pos.2 hgy) 2); nlinarith [sq_nonneg gx]
+  have hG : 0 < gx ^ 2 + N * gy ^ 2 := by have := mul_pos hN (pow_pos (neg_pos.2 hgy) 2); linarith only [this, sq_nonneg gx]
   have hgy' := neg_pos.2 hgy
   have hgx' := neg_pos.2 hgx
   -- If `P < 0` then `c` is to the left of `b`, and both terms are positive as soon as `R` is.
@@ -645,7 +645,7 @@ theorem sidesCanSlide_of_five {a b c d e u : ℝ³} {σ : ℝ} (h : HasSlidingSi
     refine rows _ _ ?_
     have t : 0 < det3 m (d - c) u * (σ * ⟪u, a - b⟫) * (σ * heightAboveSide d e u c) -
         det3 (d - c) (e - d) u * (σ * ⟪u, e - d⟫) * (σ * heightAboveSide a b u c) := by
-      linarith [mul_pos hσ2 (sub_pos.2 hT1)]
+      linarith only [mul_pos hσ2 (sub_pos.2 hT1)]
     have q1 := planar u m (c - b) (d - c)
     have q2 := planar u m (d - c) (e - d)
     have q3 := planar u m (c - b) (e - d)
@@ -656,12 +656,12 @@ theorem sidesCanSlide_of_five {a b c d e u : ℝ³} {σ : ℝ} (h : HasSlidingSi
     have eP := hAB c
     have eR := hDE c
     have hEN := mul_pos hE hN
-    have r := row_bc_at_c hE hN hp hk hs hh hg hyc hgx c1' eP eR (by linarith [mul_pos hE hcd])
+    have r := row_bc_at_c hE hN hp hk hs hh hg hyc hgx c1' eP eR (by linarith only [q1, mul_pos hE hcd])
       (by rw [← q2, s4]; exact mul_pos hE hde)
-      (by rw [← q2]; linarith [mul_pos hEN t])
+      (by rw [← q2]; linarith only [mul_pos hEN t])
     rw [← q3] at r
     refine pos_of_mul_pos_right (a := scr u m m * ⟪u, u⟫) ?_ hEN.le
-    linarith
+    linarith only [r]
   have hb' : 0 < -1 * slidingVelocity a b d e u (c - b) b := by
     refine rows _ _ ?_
     rw [hb0, mul_zero, mul_zero, sub_zero]

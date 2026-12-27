@@ -51,8 +51,10 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   is checked as two cores, A and B (`H21.SAT.type21_hasInwardMotion`).
 * Type 24 (`not_type24_closed`): off the obtuse corner `OB1`, one sign-matrix
   SAT core, used for a shape and its mirror image (`T24.hasInwardMotion_offOB1`).  On
-  `OB1`, `T24.type24_rupert_or_hole` leaves the set `T24.Hole24`, which region
-  lemmas close (`T24.ChamberAssembly`, `type24_coreRest`).
+  `OB1`, a second core closes a region where vertex `3` is further than `6` from
+  the facet `012`, and its mirror image (`H24.Obt.hasInwardMotion_of_region`); of the rest,
+  `T24.type24_rupert_or_hole` leaves the set `T24.Hole24`, which region lemmas
+  close (`T24.ChamberAssembly`, `type24_coreRest`).
 * Type 29: the octahedron `K − 6` with its cap (`type29_cap`), in the normal
   form `NF29`.  One sign-matrix SAT core (`H29K.SAT.core29One`) and one use of
   the Slide Lemma leave only class K1 on the obtuse corner `OB6`
@@ -348,7 +350,7 @@ checks an LRAT proof that the clauses have no satisfying assignment.
 | `LexCellBase` | the lexicographic cell certificate: a cycle that passes the tilt tests with one peak of the lexicographic depths makes the solid Rupert (`LexCell`, `hasInwardMotion_of_lexCell`) |
 | `Type16SAT/*` | type 16: data, one core (`ChkONEH*`, `LratONEH`, `LinkONEH`: `core16One`), the solids it leaves out (`PLSlide16`, `ResW16`, `ResA16`), and `Main16` (`hasInwardMotion_type16`) |
 | `Type21SAT/*` | type 21: data and certificates; `Main` (`type21_hasInwardMotion`) |
-| `Type24SAT/*` | type 24 off the obtuse corner: data; `Type24SAT/K24`: one core (`ChkALL*`, `LinkALL`), the strata its class clauses exclude (`Par*`, `StrS2`, `Cube5`), and `OffOB1` (`T24.hasInwardMotion_offOB1`) |
+| `Type24SAT/*` | type 24: data; `Type24SAT/K24`: one core for everything off the obtuse corner (`ChkALL*`, `LinkALL`), the strata its class clauses exclude (`Par*`, `StrS2`, `Cube5`), and `OffOB1` (`T24.hasInwardMotion_offOB1`); `Type24SAT/Obt`: the core for a region of the obtuse corner, with its clauses in `K24/CasesObt` and the theorem in `K24/OnOB1` |
 | `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 16, 21, 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`); each type gives its data in `Shape` and `RuleData` |
 | `Type29SAT/*`, `Type29/SAT`, `Type29/KSAT` | type 29: data, and the single core (`Type29/KSAT/*ONEN*`, assembled in `KSAT/OneFinal`) |
 

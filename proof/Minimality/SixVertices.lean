@@ -71,7 +71,7 @@ theorem hasInwardMotion_frustum (A B C O : ℝ³) (hind : AffineIndependent ℝ 
     rw [inner_sub_right, hNG]
     intro h0; apply hdet
     simp only [det4, ← hNdef, inner_sub_right]; linarith
-  refine hasInwardMotion_of_crossing _ {A, B, C} (by intro x hx; simp at hx ⊢; tauto) N c hWN
+  refine hasInwardMotion_of_crossing _ {A, B, C} (by intro x hx; simp at hx ⊢; clear * - hx; tauto) N c hWN
     (by simp) (by simp) (by simp) hind3 (G - O) hu₀ ?_
   intro v hv hvW
   simp only [Finset.mem_insert, Finset.mem_singleton] at hv hvW
@@ -179,9 +179,9 @@ private theorem hasInwardMotion_prism_core (A B C w : ℝ³) (hdet : ⟪cross (B
   have hu₀ : ⟪N, X - C⟫ ≠ 0 := by
     rw [inner_sub_right, hNX]
     intro h0; apply hdet
-    rw [inner_sub_right]; linarith
+    rw [inner_sub_right]; linarith only [h0]
   refine hasInwardMotion_of_crossing _ {A, B, A + sA • w, B + sB • w}
-    (by intro x hx; simp at hx ⊢; tauto) N c hWN (by simp) (by simp) (by simp) hind3
+    (by intro x hx; simp at hx ⊢; clear * - hx; tauto) N c hWN (by simp) (by simp) (by simp) hind3
     (X - C) hu₀ ?_
   intro v hv hvW
   simp only [Finset.mem_insert, Finset.mem_singleton] at hv hvW
@@ -227,19 +227,19 @@ theorem hasInwardMotion_parallelPrism (A B C w : ℝ³) (hind : AffineIndependen
   by_cases h2 : sC < sA
   · refine hset ?_ (hasInwardMotion_prism_core B A C w
       (hperm B A C (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩))) sB sA sC hB hA hC h2)
-    ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * - hne; tauto
   push Not at h1 h2
   by_cases h3 : sA < sC
   · refine hset ?_ (hasInwardMotion_prism_core B C A w
       (hperm B C A (Or.inr (Or.inr (Or.inl ⟨rfl, rfl, rfl⟩)))) sB sC sA hB hC hA h3)
-    ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * - hne; tauto
   · have h4 : sB < sC := by
       rcases lt_or_eq_of_le h1 with h | h
       · exact h
       · exact absurd ⟨by linarith, h⟩ hne
     refine hset ?_ (hasInwardMotion_prism_core A C B w
       (hperm A C B (Or.inr (Or.inr (Or.inr ⟨rfl, rfl, rfl⟩)))) sA sC sB hA hC hB h4)
-    ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * - hne; tauto
 
 theorem cross_self (a : ℝ³) : cross a a = 0 := by
   ext i; fin_cases i <;> simp [cross] <;> ring
@@ -258,7 +258,7 @@ private theorem hasInwardMotion_cappedSquarePyramid_lateral (A B C T : ℝ³)
   set K := a₁ • A - β₁ • B + c₁ • C + t₁ • T with hK
   have hnc := not_coplanar_of_affineIndependent hind
   have hdet0 : det4 A B T C ≠ 0 := fun h0 => hnc ((coplanar_of_det4_eq_zero h0).subset
-    (by intro x hx; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx ⊢; tauto))
+    (by intro x hx; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hx ⊢; clear * - hx; tauto))
   set N := cross (B - A) (S - A) with hNdef
   set c := ⟪N, A⟫ with hc
   have hNC : ⟪N, C - A⟫ = t₂ * det4 A B T C := by
@@ -301,7 +301,7 @@ private theorem hasInwardMotion_cappedSquarePyramid_lateral (A B C T : ℝ³)
     linarith
   have hD1γ : D1 < γ₂ := by simp only [D1]; linarith
   have hD2φ : D2 < φK := by
-    simp only [D2, φK]; nlinarith [mul_pos ht₂ hβ₁, mul_pos ht₁ hb₂]
+    simp only [D2, φK]; linarith only [mul_pos ht₂ hβ₁, mul_pos ht₁ hb₂]
   set ε := D1 * D2 / (2 * γ₂ * φK)
   have hε : 0 < ε := by positivity
   have hεγ : γ₂ * ε < D1 := by
@@ -325,8 +325,8 @@ private theorem hasInwardMotion_cappedSquarePyramid_lateral (A B C T : ℝ³)
   have hu₀ : ⟪N, X - C⟫ ≠ 0 := by
     rw [inner_sub_right, hNX]
     intro h0; apply hNC0
-    rw [inner_sub_right]; linarith
-  refine hasInwardMotion_of_crossing _ {A, B, S} (by intro x hx; simp at hx ⊢; tauto) N c hWN
+    rw [inner_sub_right]; linarith only [h0]
+  refine hasInwardMotion_of_crossing _ {A, B, S} (by intro x hx; simp at hx ⊢; clear * - hx; tauto) N c hWN
     (by simp) (by simp) (by simp) hindW (X - C) hu₀ ?_
   intro v hv hvW
   simp only [Finset.mem_insert, Finset.mem_singleton] at hv hvW
@@ -342,7 +342,7 @@ private theorem hasInwardMotion_cappedSquarePyramid_lateral (A B C T : ℝ³)
       (β := (γ₂ * ξB - b₂) / t₂) (γ := (1 + γ₂ * ξS) / t₂) (by positivity) ?_ (by positivity)
       ?_ ?_
     · apply div_pos _ ht₂
-      simp only [ξB]; nlinarith
+      simp only [ξB]; linarith only [hεγ]
     · rw [← add_div, ← add_div, div_eq_one_iff_eq ht₂0]
       linear_combination γ₂ * hξ - hsum₂
     · simp only [X, hS]
@@ -500,10 +500,10 @@ theorem IsCappedSquarePyramid.exists_normalForm {E S₁ S₂ S₃ S₄ K : ℝ³
     have hneg : q S₃ * (l1C * l2B - l1B * l2C) < 0 := by
       rw [hid]; exact mul_neg_of_pos_of_neg h1C (by linarith)
     by_contra hc; push Not at hc
-    linarith [mul_nonneg_of_nonpos_of_nonpos q3.le (show l1C * l2B - l1B * l2C ≤ 0 by linarith)]
+    linarith [mul_nonneg_of_nonpos_of_nonpos q3.le (show l1C * l2B - l1B * l2C ≤ 0 by linarith only [hc])]
   refine ⟨l1A, -l1B, l1C, l1T, l2B, -l2C, l2T, h1A, by linarith, h1C, h1T, h2B,
-    by linarith, h2T, by linarith, by linarith,
-    by linarith [show (-l1B) * (-l2C) = l1B * l2C by ring], ?_, ?_⟩
+    by linarith only [h2C], h2T, by linarith only [hs1], by linarith only [hs2, h2A],
+    by linarith only [hconv], ?_, ?_⟩
   · rw [hK]; module
   · rw [hS, h2A]; module
 
@@ -523,7 +523,7 @@ theorem hasInwardMotion_cappedSquarePyramid {E S₁ S₂ S₃ S₄ K : ℝ³}
     b₂ γ₂ t₂ ha₁ hβ₁ hc₁ ht₁ hb₂ hγ₂ ht₂ hs₁ hs₂ hconv hne
   rw [← hK, ← hS] at this
   convert this using 1
-  ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+  ext x; simp only [Finset.mem_insert, Finset.mem_singleton, or_comm, or_left_comm]
 
 /-- `hasInwardMotion_cappedSquarePyramid`, as a passage. -/
 theorem isRupert_cappedSquarePyramid {E S₁ S₂ S₃ S₄ K : ℝ³}

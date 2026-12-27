@@ -135,7 +135,7 @@ theorem exists_tieBreak (hp : c ≤ d p)
       rw [him]
       exact forward hp hB l (by omega) h
     · simp only [← hm, hl, ite_eq_left hJ, ite_eq_left (show l ≤ (q - p).val by omega)]
-      push_cast; linarith
+      push_cast; linarith only []
   · right
     obtain ⟨t, ht⟩ : ∃ t, l + 1 + (t + 1) = k := ⟨k - l - 2, by omega⟩
     have hk0 : ((l + 1 + (t + 1) : ℕ) : ZMod k) = 0 := by rw [ht]; exact ZMod.natCast_self k
@@ -152,12 +152,12 @@ theorem exists_tieBreak (hp : c ≤ d p)
       · have : i + 1 - p = 0 := by rw [e]; simp
         simp only [this, ZMod.val_zero]
         simp
-        push_cast at htk; linarith
+        push_cast at htk; linarith only [htk]
       · have hl : (i + 1 - p).val = l + 2 := by
           have : i + 1 - p = ((l + 2 : ℕ) : ZMod k) := by rw [him]; push_cast; ring
           rw [this, ZMod.val_cast_of_lt (by omega)]
         simp only [hl, ite_eq_right (show ¬ l + 2 ≤ (q - p).val by omega)]
-        push_cast; linarith
+        push_cast; linarith only []
 
 end Cycle
 
@@ -347,7 +347,7 @@ theorem IsSide.tail_unique {a a' b : ι} (h : IsSide X u a b) (h' : IsSide X u a
   have h1 := h.2 a' (Ne.symm hb) h'.1
   have h2 := h'.2 a hb h.1
   rw [det3_rotate, Minimality.det3_expand] at h1 h2
-  linarith
+  linarith only [h1, h2]
 
 theorem four_term (a b c d u : ℝ³) :
     Minimality.det3 a b u * Minimality.det3 c d u =

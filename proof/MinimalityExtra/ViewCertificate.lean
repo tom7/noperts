@@ -79,7 +79,7 @@ theorem comb_pos {t0 t1 t2 A B C D E F : ℝ} (h0 : 0 ≤ t0) (h1 : 0 ≤ t1) (h
   have a2 := mul_nonneg (mul_self_nonneg t2) hC.le
   rcases h0.lt_or_eq with h | h
   · have := mul_pos (mul_pos h h) hA
-    linarith
+    linarith only [h01, h02, h12, a1, a2, this]
   rcases h1.lt_or_eq with h' | h'
   · have := mul_pos (mul_pos h' h') hB
     linarith
@@ -154,19 +154,19 @@ theorem eq_zero_of_six {a0 b0 w0 d0 a1 b1 w1 d1 a2 b2 w2 d2 a3 b3 w3 d3 a4 b4 w4
     linear_combination X0 * rda + X1 * rdb + X2 * ra + X3 * rb + X4 * rw'
   have z1 : d1 * a1 * X0 + d1 * b1 * X1 + a1 * X2 + b1 * X3 + w1 * X4 = 0 := by
     refine (mul_eq_zero.mp (?_ : (-L1) * _ = 0)).resolve_left p1.ne'
-    linarith
+    linarith only [q0, q1, q2, q3, q4, q5, hs]
   have z2 : d2 * a2 * X0 + d2 * b2 * X1 + a2 * X2 + b2 * X3 + w2 * X4 = 0 := by
     refine (mul_eq_zero.mp (?_ : (L2) * _ = 0)).resolve_left p2.ne'
-    linarith
+    linarith only [q0, q1, q2, q3, q4, q5, hs]
   have z3 : d3 * a3 * X0 + d3 * b3 * X1 + a3 * X2 + b3 * X3 + w3 * X4 = 0 := by
     refine (mul_eq_zero.mp (?_ : (-L3) * _ = 0)).resolve_left p3.ne'
-    linarith
+    linarith only [q0, q1, q2, q3, q4, q5, hs]
   have z4 : d4 * a4 * X0 + d4 * b4 * X1 + a4 * X2 + b4 * X3 + w4 * X4 = 0 := by
     refine (mul_eq_zero.mp (?_ : (L4) * _ = 0)).resolve_left p4.ne'
-    linarith
+    linarith only [q0, q1, q2, q3, q4, q5, hs]
   have z5 : d5 * a5 * X0 + d5 * b5 * X1 + a5 * X2 + b5 * X3 + w5 * X4 = 0 := by
     refine (mul_eq_zero.mp (?_ : (-L5) * _ = 0)).resolve_left p5.ne'
-    linarith
+    linarith only [q0, q1, q2, q3, q4, q5, hs]
   exact eq_zero_of_rows (by rw [hL0]; exact p0.ne') z1 z2 z3 z4 z5
 
 /-- The six minors are positive, up to the alternating sign, at all six polar pairs of corners. -/
@@ -195,7 +195,7 @@ theorem six_sound {a0 b0 w0 d0 e0 f0 a1 b1 w1 d1 e1 f1 a2 b2 w2 d2 e2 f2 a3 b3 w
     rw [FR_comb t0 t1 t2 (a0:ℝ) b0 w0 d0 e0 f0 (a2:ℝ) b2 w2 d2 e2 f2 (a3:ℝ) b3 w3 d3 e3 f3 (a4:ℝ) b4 w4 d4 e4 f4 (a5:ℝ) b5 w5 d5 e5 f5]
     rify [cast_FR] at c1 c2 c3 c4 c5 c6
     have := comb_pos h0 h1 h2 ht (neg_pos.mpr c1) (neg_pos.mpr c2) (neg_pos.mpr c3) (neg_pos.mpr c4) (neg_pos.mpr c5) (neg_pos.mpr c6)
-    linarith
+    linarith only [this]
   have p2 : 0 < (FR (R := ℝ) a0 b0 w0 (t0 * (d0:ℝ) + t1 * e0 + t2 * f0) (t0 * (d0:ℝ) + t1 * e0 + t2 * f0) a1 b1 w1 (t0 * (d1:ℝ) + t1 * e1 + t2 * f1) (t0 * (d1:ℝ) + t1 * e1 + t2 * f1) a3 b3 w3 (t0 * (d3:ℝ) + t1 * e3 + t2 * f3) (t0 * (d3:ℝ) + t1 * e3 + t2 * f3) a4 b4 w4 (t0 * (d4:ℝ) + t1 * e4 + t2 * f4) (t0 * (d4:ℝ) + t1 * e4 + t2 * f4) a5 b5 w5 (t0 * (d5:ℝ) + t1 * e5 + t2 * f5) (t0 * (d5:ℝ) + t1 * e5 + t2 * f5)) := by
     obtain ⟨c1, c2, c3, c4, c5, c6⟩ := g2
     rw [FR_comb t0 t1 t2 (a0:ℝ) b0 w0 d0 e0 f0 (a1:ℝ) b1 w1 d1 e1 f1 (a3:ℝ) b3 w3 d3 e3 f3 (a4:ℝ) b4 w4 d4 e4 f4 (a5:ℝ) b5 w5 d5 e5 f5]
@@ -206,7 +206,7 @@ theorem six_sound {a0 b0 w0 d0 e0 f0 a1 b1 w1 d1 e1 f1 a2 b2 w2 d2 e2 f2 a3 b3 w
     rw [FR_comb t0 t1 t2 (a0:ℝ) b0 w0 d0 e0 f0 (a1:ℝ) b1 w1 d1 e1 f1 (a2:ℝ) b2 w2 d2 e2 f2 (a4:ℝ) b4 w4 d4 e4 f4 (a5:ℝ) b5 w5 d5 e5 f5]
     rify [cast_FR] at c1 c2 c3 c4 c5 c6
     have := comb_pos h0 h1 h2 ht (neg_pos.mpr c1) (neg_pos.mpr c2) (neg_pos.mpr c3) (neg_pos.mpr c4) (neg_pos.mpr c5) (neg_pos.mpr c6)
-    linarith
+    linarith only [this]
   have p4 : 0 < (FR (R := ℝ) a0 b0 w0 (t0 * (d0:ℝ) + t1 * e0 + t2 * f0) (t0 * (d0:ℝ) + t1 * e0 + t2 * f0) a1 b1 w1 (t0 * (d1:ℝ) + t1 * e1 + t2 * f1) (t0 * (d1:ℝ) + t1 * e1 + t2 * f1) a2 b2 w2 (t0 * (d2:ℝ) + t1 * e2 + t2 * f2) (t0 * (d2:ℝ) + t1 * e2 + t2 * f2) a3 b3 w3 (t0 * (d3:ℝ) + t1 * e3 + t2 * f3) (t0 * (d3:ℝ) + t1 * e3 + t2 * f3) a5 b5 w5 (t0 * (d5:ℝ) + t1 * e5 + t2 * f5) (t0 * (d5:ℝ) + t1 * e5 + t2 * f5)) := by
     obtain ⟨c1, c2, c3, c4, c5, c6⟩ := g4
     rw [FR_comb t0 t1 t2 (a0:ℝ) b0 w0 d0 e0 f0 (a1:ℝ) b1 w1 d1 e1 f1 (a2:ℝ) b2 w2 d2 e2 f2 (a3:ℝ) b3 w3 d3 e3 f3 (a5:ℝ) b5 w5 d5 e5 f5]
@@ -217,7 +217,7 @@ theorem six_sound {a0 b0 w0 d0 e0 f0 a1 b1 w1 d1 e1 f1 a2 b2 w2 d2 e2 f2 a3 b3 w
     rw [FR_comb t0 t1 t2 (a0:ℝ) b0 w0 d0 e0 f0 (a1:ℝ) b1 w1 d1 e1 f1 (a2:ℝ) b2 w2 d2 e2 f2 (a3:ℝ) b3 w3 d3 e3 f3 (a4:ℝ) b4 w4 d4 e4 f4]
     rify [cast_FR] at c1 c2 c3 c4 c5 c6
     have := comb_pos h0 h1 h2 ht (neg_pos.mpr c1) (neg_pos.mpr c2) (neg_pos.mpr c3) (neg_pos.mpr c4) (neg_pos.mpr c5) (neg_pos.mpr c6)
-    linarith
+    linarith only [this]
   exact eq_zero_of_six p0 p1 p2 p3 p4 p5 k0 k1 k2 k3 k4 k5
 
 /-! ### Points, directions, triangles -/
@@ -302,9 +302,9 @@ theorem lt_of_below {a b : ℤ} {p q r v w : V3} (h : below a b p q r v w)
       s1 * (hgtR a b q.1 q.2.1 q.2.2 w - hgtR a b q.1 q.2.1 q.2.2 v) +
       s2 * (hgtR a b r.1 r.2.1 r.2.2 w - hgtR a b r.1 r.2.1 r.2.2 v) := by
     subst ex ey ez; simp only [hgtR]; ring
-  have g0 : 0 < hgtR a b p.1 p.2.1 p.2.2 w - hgtR a b p.1 p.2.1 p.2.2 v := by simp only [hgtR]; linarith
-  have g1 : 0 < hgtR a b q.1 q.2.1 q.2.2 w - hgtR a b q.1 q.2.1 q.2.2 v := by simp only [hgtR]; linarith
-  have g2 : 0 < hgtR a b r.1 r.2.1 r.2.2 w - hgtR a b r.1 r.2.1 r.2.2 v := by simp only [hgtR]; linarith
+  have g0 : 0 < hgtR a b p.1 p.2.1 p.2.2 w - hgtR a b p.1 p.2.1 p.2.2 v := by simp only [hgtR]; linarith only [c0]
+  have g1 : 0 < hgtR a b q.1 q.2.1 q.2.2 w - hgtR a b q.1 q.2.1 q.2.2 v := by simp only [hgtR]; linarith only [c1]
+  have g2 : 0 < hgtR a b r.1 r.2.1 r.2.2 w - hgtR a b r.1 r.2.1 r.2.2 v := by simp only [hgtR]; linarith only [c2]
   have k0 := mul_nonneg h0 g0.le
   have k1 := mul_nonneg h1 g1.le
   have k2 := mul_nonneg h2 g2.le
@@ -314,13 +314,13 @@ theorem lt_of_below {a b : ℤ} {p q r v w : V3} (h : below a b p q r v w)
     linarith
   rcases h1.lt_or_eq with h' | h'
   · have := mul_pos h' g1
-    linarith
+    linarith only [k0, k2, this]
   rcases h2.lt_or_eq with h'' | h''
   · have := mul_pos h'' g2
     linarith
   · subst h h' h''
     simp at ez
-    linarith
+    linarith only [hz, ez]
 
 /-- One of the two possible extreme vertices does not move outward. -/
 theorem row_of_extr {P : List V3} {p q r : V3} {a b : ℤ} {i j : ℕ}
@@ -369,7 +369,7 @@ theorem good_leaf {P : List V3} {fs : List ℕ} {p q r : V3} {r0 r1 r2 r3 r4 r5 
     ring
   have ht : 0 < s0 + s1 + s2 := by
     by_contra hc
-    have e0 : s0 = 0 := by linarith
+    have e0 : s0 = 0 := by linarith only [h0, h1, h2, hc]
     have e1 : s1 = 0 := by linarith
     have e2 : s2 = 0 := by linarith
     rw [ez, e0, e1, e2] at hz

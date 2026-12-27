@@ -201,7 +201,7 @@ theorem hasInwardMotion_type05_facets (x : Fin 7 → ℝ³) (hx : Function.Injec
           (z1 _ ((memQ _ 2).mpr dec_rfl)) ((hA 0).1 dec_rfl) ((hA 1).1 dec_rfl)
           ((hA 2).1 dec_rfl) _ _ (n1 _ (hxV 4) (mt (memQ _ _).mp dec_rfl)).ne
           ((hA 4).2 dec_rfl).ne
-      refine ⟨fun y hy hy1 hy2 hne => ?_, by rw [e1, e2]; linarith [hc, heq]⟩
+      refine ⟨fun y hy hy1 hy2 hne => ?_, by rw [e1, e2]; linarith only [hcl]⟩
       obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hy
       rw [memQ] at hy1 hy2
       have hi : i = 6 := by clear * - hy1 hy2; fin_cases i <;> simp_all
@@ -237,7 +237,7 @@ theorem hasInwardMotion_type05_facets (x : Fin 7 → ℝ³) (hx : Function.Injec
         ((hB 2).2 dec_rfl).ne
     rw [e1', e2', hQ]
     have := mul_neg_of_neg_of_pos hγ3 hcg
-    linarith
+    linarith only [this]
 
 end Minimality
 

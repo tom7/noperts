@@ -220,8 +220,8 @@ theorem hasInwardMotion_triShadow2_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
       apply key
       apply vert_tiltOK_tilt hα hβ (by linarith) ha hb
       by_contra hpos
-      have ha0 : a = 0 := by linarith
-      have hb0 : b = 0 := by linarith
+      have ha0 : a = 0 := by linarith only [ha, hb, hpos]
+      have hb0 : b = 0 := by linarith only [ha, hb, hpos]
       rcases hap0 ha0 hb0 with e | e
       · rw [hca0] at e; exact hyi1 (by rw [← e, ha0, hb0])
       · rw [hcb0] at e; exact hyi (by rw [← e, ha0, hb0])
@@ -291,7 +291,7 @@ theorem hasInwardMotion_triShadow2_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
     by_contra hcon
     push Not at hcon
     rw [le_min_iff] at hcon
-    nlinarith [mul_nonneg (sub_nonneg.mpr d1.le) (sub_nonneg.mpr (hcon.2)),
+    linarith only [hc, mul_nonneg (sub_nonneg.mpr d1.le) (sub_nonneg.mpr (hcon.2)),
       mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hcon.1) (sub_nonpos.mpr d2.le)]
   have hconvZ : ∀ l : ℕ, m + 2 ≤ l → l ≤ m + (n + 2) → s * Z (l : ZMod (m + n + 3)) <
       max (s * Z ((l - 1 : ℕ) : ZMod (m + n + 3))) (s * Z ((l + 1 : ℕ) : ZMod (m + n + 3))) := by
@@ -315,7 +315,7 @@ theorem hasInwardMotion_triShadow2_mid (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
       by_contra hcon
       push Not at hcon
       rw [max_le_iff] at hcon
-      nlinarith [mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr e1.le) (sub_nonpos.mpr hcon.2),
+      linarith only [hc, mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr e1.le) (sub_nonpos.mpr hcon.2),
         mul_nonneg (sub_nonneg.mpr hcon.1) (sub_nonneg.mpr e2.le)]
     · have hl'' : l = m + n + 2 := by omega
       subst hl''

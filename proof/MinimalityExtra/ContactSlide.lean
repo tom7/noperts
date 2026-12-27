@@ -247,7 +247,7 @@ theorem isRupert_of_slide {ι : Type*} [Fintype ι] {v : ι → ℝ³} {f g : Fi
     · refine eventually_pos cont ?_
       simp only [O0, I0]
       exact inside i h1.1 h1.2.1 h1.2.2 k
-    have h1 : i = a' ∨ i = b' ∨ i = c' := by tauto
+    have h1 : i = a' ∨ i = b' ∨ i = c' := by clear * - hq h1; tauto
     induction k using Fin.cases with
     | zero =>
       have side : ∀ ε, area (O ε (o (0 : Fin (M + 1)).castSucc)) (O ε (o (0 : Fin (M + 1)).succ)) (I ε i) = L * I ε i 1 := fun ε => by

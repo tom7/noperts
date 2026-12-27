@@ -28,14 +28,17 @@ The checker is `proof/Minimality/SignCore/Check.lean`.
 
 `make core09` runs the three programs for type 09 and writes
 `proof/Minimality/SignCore/Core09.lean`, and likewise for the other types. The
-same hints and the same version of cadical give the same file.
+same hints and the same version of cadical give the same file. The cores in the
+repository were made with cadical 2.1.2 from Lean 4.36.0, the version in
+`proof/lean-toolchain`. Another version finds a different core, which is just as
+valid.
 
-`hints/NN.txt` says where the search for type NN starts: `view` and `split` lines
-are directions that are good to look along, for plain and split leaves; `r` lines
-are relations from an earlier core; `c` lines are the exceptions, sets of signs
-for which the core claims nothing. The checker doesn't depend on these files. The
-search also works without the `r` lines, but it takes longer and the core is
-larger. `make hints09` replaces them by the relations of the core that is there.
-In these files and in the cores, 0 to 20 are the edges `ab` with `a < b` in
-lexicographic order, `32 + t` is the normal of face `t`, a pair is a cross
-product, and `-1` stands for no second factor.
+`hints/NN.txt` says where the search for type NN starts: `view` and `split`
+lines are directions that are good to look along, for plain and split leaves;
+`r` lines are relations from an earlier core; `c` lines are the exceptions, sets
+of signs for which the core claims nothing. The checker doesn't depend on these
+files. Without the `r` lines (tried for type 09) the search takes longer, and
+the core is about 3 times as large. `make hints09` replaces them by the
+relations of the core that is there. In these files and in the cores, 0 to 20
+are the edges `ab` with `a < b` in lexicographic order, `32 + t` is the normal
+of face `t`, a pair is a cross product, and `-1` stands for no second factor.

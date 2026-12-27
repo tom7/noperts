@@ -233,7 +233,7 @@ private theorem level_core_param {n : ℕ} (x : Fin n → ℝ³) (c J M P W : Fi
     · filter_upwards [row_A L H (x i) hL hH h0 (hQ i).1 (hQ i).2 hA] with s hs
       exact Or.inr ⟨x c, mem c, x J, mem J, x M, mem M, by rw [hc, hJ, hM]; exact hs⟩
     rcases (hQ i).1.lt_or_eq with hx | hx
-    · have hy : 0 < x i 2 := by nlinarith only [mul_pos hH (sub_pos.2 hiL), hB, hH, hiL, hL]
+    · have hy : 0 < x i 2 := by nlinarith only [hL, hB, mul_pos hH (sub_pos.2 hiL)]
       filter_upwards [row_D L e A t1 Tm (x i) hL h0 hx hiL hy] with s hs
       exact Or.inl ⟨x J, mem J, x c, mem c, by rw [hc, hJ]; exact hs⟩
     · have hy : x i 2 = H := by
@@ -263,7 +263,7 @@ private theorem exists_window (h0 y0 h1 y1 H : ℝ) (hh0 : 0 < h0) (hy0 : 0 < y0
           (y0 * (y1 - H)) * (y1 * h0 - y0 * h1) = |h0 * h1 * (h1 * y0 - h0 * (y1 - H))| + 1 := by
         rw [mul_assoc, div_mul_cancel₀ _ (mul_pos hZ hY).ne']
       rw [this]; linarith [neg_abs_le (h0 * h1 * (h1 * y0 - h0 * (y1 - H)))]
-    · have hX : 0 < h1 * y0 - h0 * (y1 - H) := by nlinarith [mul_pos hh0 hH]
+    · have hX : 0 < h1 * y0 - h0 * (y1 - H) := by linarith only [hY, mul_pos hh0 hH]
       have h1Y : 0 < 1 - (y1 * h0 - y0 * h1) := by linarith
       refine ⟨h0 * h1 * (h1 * y0 - h0 * (y1 - H)) / (y0 * (y1 - H) * (1 - (y1 * h0 - y0 * h1))),
         by positivity, ?_⟩

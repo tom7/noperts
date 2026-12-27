@@ -37,7 +37,7 @@ private theorem vshaped_nat {n : ℕ} (g : ℕ → ℝ) (hn : 0 < n)
         have h2 := hc (k + t) (by omega)
         have h3 : g (k + t + 1) < g (k + t + 2) := by
           rcases lt_max_iff.mp h2 with h | h
-          · linarith
+          · linarith only [h1, h]
           · exact h
         have e1 : k + (t + 1) = k + t + 1 := by omega
         rw [e1]; exact h3
@@ -45,7 +45,7 @@ private theorem vshaped_nat {n : ℕ} (g : ℕ → ℝ) (hn : 0 < n)
     have e2 : k + (m - k - 1) + 1 = m := by omega
     rw [e2] at h4
     have := hmin (k + (m - k - 1)) (by simp; omega)
-    linarith
+    linarith only [h4, this]
   have hupr : ∀ k, m ≤ k → k + 1 < n → g k < g (k + 1) := by
     intro k hk hk1
     by_contra hcon
@@ -69,7 +69,7 @@ private theorem vshaped_nat {n : ℕ} (g : ℕ → ℝ) (hn : 0 < n)
         have h3 : g (k - t) < g (k - t - 1) := by
           rcases lt_max_iff.mp h2 with h | h
           · exact h
-          · linarith
+          · linarith only [h1, h]
         have e3 : k - (t + 1) = k - t - 1 := by omega
         rw [e3]
         have e4 : k - t - 1 + 1 = k - t := by omega
@@ -79,7 +79,7 @@ private theorem vshaped_nat {n : ℕ} (g : ℕ → ℝ) (hn : 0 < n)
     rw [e5] at h4
     have h5 := hmin (m + 1) (by simp; omega)
     have h6 := hlt (m + 1) (by omega) (by omega)
-    linarith
+    linarith only [h4, h5]
   refine ⟨m, hm', ?_, ?_⟩
   · intro i j hij hjm
     induction j, hij using Nat.le_induction with

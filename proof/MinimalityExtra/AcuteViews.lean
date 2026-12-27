@@ -47,7 +47,7 @@ theorem Acute.areas {a : ℝ} (h : Acute L a b p q y z u w) : Areas L p q y z u 
   have zL : z < L := by
     by_contra hc
     push Not at hc
-    nlinarith [mul_pos (p0.trans py) (sub_pos.2 py), mul_nonneg (sub_nonneg.2 hc) (by linarith : 0 ≤ z - q)]
+    linarith only [se, mul_pos (p0.trans py) (sub_pos.2 py), mul_nonneg (sub_nonneg.2 hc) (by linarith only [qw, wz] : 0 ≤ z - q)]
   refine ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith, ?_, ?_, zL, by linarith⟩
   · have := mul_pos (sub_pos.2 (py.trans yu)) (sub_pos.2 zL)
     have := mul_pos (sub_pos.2 qw) (p0.trans py)
@@ -89,11 +89,11 @@ theorem viewTB (h : Acute L (l * b) b p q y z u w) (hN : Shut L (l * b) b (p, q)
   have HB' : l * p < y := lt_of_mul_lt_mul_left (by linarith : b * (l * p) < b * y) b0.le
   have lp := mul_pos l0 p0
   have lq := mul_pos l0 q0
-  have lq' : l * q < q := by nlinarith
+  have lq' : l * q < q := by nlinarith only [l1, q0]
   have lD := mul_pos l0 D
   have lρ := mul_pos l0 ρ
   have b2 : 0 < b ^ 2 := by positivity
-  have lb : l * b ^ 2 < b ^ 2 := by nlinarith
+  have lb : l * b ^ 2 < b ^ 2 := by nlinarith only [b0, hab]
   have pL := mul_pos p0 hL
   have yL := mul_pos (p0.trans py) hL
   have uL := mul_pos (p0.trans (py.trans yu)) hL
@@ -142,40 +142,45 @@ theorem viewTB (h : Acute L (l * b) b p q y z u w) (hN : Shut L (l * b) b (p, q)
     have e1 := congrArg Prod.fst e
     have e2 := congrArg Prod.snd e
     fin_cases j <;> simp only [imTB, Matrix.cons_val, Fin.mk_one, Fin.zero_eta, Fin.reduceFinMk] at e1 e2 j5 j3
-    · linarith
+    · linarith only [HB', e1]
     · linarith
     · rw [← e1, ← e2] at G; linarith
     · exact j3 rfl
     · have : p * z - q * y = 0 := by linear_combination p * e2 - q * e1
-      linarith
+      linarith only [ρ, G, this]
     · exact j5 rfl
-    · linarith
-  have o42 : 0 < orient (imTB L l p q y z u w 0) (imTB L l p q y z u w 4) (imTB L l p q y z u w 2) := by simp only [imTB]; ev; linarith
-  have o46 : 0 < orient (imTB L l p q y z u w 0) (imTB L l p q y z u w 4) (imTB L l p q y z u w 6) := by simp only [imTB]; ev; linarith
+    · linarith only [lp, e1]
+  have o42 : 0 < orient (imTB L l p q y z u w 0) (imTB L l p q y z u w 4) (imTB L l p q y z u w 2) := by
+    simp only [imTB]; ev; linarith only [ρ]
+  have o46 : 0 < orient (imTB L l p q y z u w 0) (imTB L l p q y z u w 4) (imTB L l p q y z u w 6) := by
+    simp only [imTB]; ev; linarith only [ρ, G]
   have o41 : 0 < orient (imTB L l p q y z u w 0) (imTB L l p q y z u w 4) (imTB L l p q y z u w 1) := by simp only [imTB]; ev; linarith
   have o21 : 0 < orient (imTB L l p q y z u w 0) (imTB L l p q y z u w 2) (imTB L l p q y z u w 1) := by simp only [imTB]; ev; linarith
-  have o61 : 0 < orient (imTB L l p q y z u w 0) (imTB L l p q y z u w 6) (imTB L l p q y z u w 1) := by simp only [imTB]; ev; linarith
-  have r10 : ¬ R 1 0 := by simp only [R, htTB, Matrix.cons_val]; linarith
-  have r64 : ¬ R 6 4 := by simp only [R, htTB, Matrix.cons_val]; linarith
-  have r24 : ¬ R 2 4 := by simp only [R, htTB, Matrix.cons_val]; linarith
+  have o61 : 0 < orient (imTB L l p q y z u w 0) (imTB L l p q y z u w 6) (imTB L l p q y z u w 1) := by
+    simp only [imTB]; ev; linarith only [Q, F, lpL, Bs]
+  have r10 : ¬ R 1 0 := by simp only [R, htTB, Matrix.cons_val]; linarith only [Lq]
+  have r64 : ¬ R 6 4 := by simp only [R, htTB, Matrix.cons_val]; linarith only [lb, pp, qq]
+  have r24 : ¬ R 2 4 := by simp only [R, htTB, Matrix.cons_val]; linarith only [b2, pu, qw']
   have hV : (y - (2 - l) * p) * (w - 2 * q) - (z - (2 - l) * q) * (u - 2 * p) ≤ 0 := by
     by_contra hV
     push Not at hV
     have h2 : ¬ W 2 := by
       rintro ⟨j, j5, j3, hj⟩
       have e := not_weak_of_quad (a := imTB L l p q y z u w 0) (b := imTB L l p q y z u w 4) (c := imTB L l p q y z u w 6) (e := imTB L l p q y z u w 1)
-        (by simp only [imTB]; ev; linarith) (by simp only [imTB]; ev; linarith) (by simp only [imTB]; ev; linarith)
-        (by simp only [imTB]; ev; linarith) (by simp only [imTB]; ev; linarith) (by simp only [imTB]; ev; linarith) (hj 0) (hj 4) (hj 6) (hj 1)
+        (by simp only [imTB]; ev; linarith only [ρ, G]) (by simp only [imTB]; ev; linarith only [Q, F, lpL, Bs])
+          (by simp only [imTB]; ev; linarith only [ρ])
+        (by simp only [imTB]; ev; linarith only [hV]) (by simp only [imTB]; ev; linarith only [Q, BR]) (by simp only [imTB]; ev; linarith)
+          (hj 0) (hj 4) (hj 6) (hj 1)
       have e1 := congrArg Prod.fst e
       have e2 := congrArg Prod.snd e
       fin_cases j <;> simp only [imTB, Matrix.cons_val, Fin.mk_one, Fin.zero_eta, Fin.reduceFinMk] at e1 e2 j5 j3
-      · linarith
-      · linarith
+      · linarith only [p0, py, yu, e1]
+      · linarith only [p0, py, yu, e1]
       · exact j5 rfl
       · exact j3 rfl
-      · rw [e1, e2] at ρ; linarith
-      · rw [e1, e2] at G; linarith
-      · rw [e1, e2] at G; linarith
+      · rw [e1, e2] at ρ; linarith only [ρ]
+      · rw [e1, e2] at G; linarith only [G]
+      · rw [e1, e2] at G; linarith only [G]
     rcases chain3 (S := W) (Q := Al) (m' := 3) 4 6 1 (fun i i0 i3 hi => by
       fin_cases i
       · exact absurd rfl i0
@@ -187,7 +192,8 @@ theorem viewTB (h : Acute L (l * b) b p q y z u w) (hN : Shut L (l * b) b (p, q)
       · exact Or.inr (Or.inl rfl)) o46 o41 o61 fan with ⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩
     · exact r10 g4
     · exact r64 g1
-  have o26 : 0 < orient (imTB L l p q y z u w 0) (imTB L l p q y z u w 2) (imTB L l p q y z u w 6) := by simp only [imTB]; ev; linarith
+  have o26 : 0 < orient (imTB L l p q y z u w 0) (imTB L l p q y z u w 2) (imTB L l p q y z u w 6) := by
+    simp only [imTB]; ev; linarith only [G, hV]
   have four := chain4 (S := W) (Q := Al) (m' := 3) 4 2 6 1 (fun i i0 i3 hi => by
       fin_cases i
       · exact absurd rfl i0
@@ -199,12 +205,12 @@ theorem viewTB (h : Acute L (l * b) b p q y z u w) (hN : Shut L (l * b) b (p, q)
       · exact Or.inr (Or.inr (Or.inl rfl))) o42 o46 o41 (fun _ => o26) o21 o61 fan
   refine ⟨hV, ?_, ?_⟩
   · by_contra hc
-    have r62 : ¬ R 6 2 := by simp only [R, htTB, Matrix.cons_val]; linarith
+    have r62 : ¬ R 6 2 := by simp only [R, htTB, Matrix.cons_val]; linarith only [hc]
     rcases four with (⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩) | (⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩) | (⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩) |
       (⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩) <;> first | exact r62 g3 | exact r24 g1 | exact r10 g4 | exact r64 g1 | exact r62 g1
   · by_contra hc
-    have r60 : ¬ R 6 0 := by simp only [R, htTB, Matrix.cons_val]; linarith
-    have r61 : ¬ R 6 1 := by simp only [R, htTB, Matrix.cons_val]; linarith
+    have r60 : ¬ R 6 0 := by simp only [R, htTB, Matrix.cons_val]; linarith only [Lq, hc]
+    have r61 : ¬ R 6 1 := by simp only [R, htTB, Matrix.cons_val]; linarith only [hc]
     rcases four with (⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩) | (⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩) | (⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩) |
       (⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩) <;> first | exact r60 g4 | exact r24 g1 | exact r10 g4 | exact r64 g1 | exact r61 g3
 
@@ -213,7 +219,7 @@ theorem wide (h : Acute L (l * b) b p q y z u w) (hV : (y - (2 - l) * p) * (w - 
     (2 - l) * p ≤ y ∧ 2 * p ≤ u ∧ ((2 - l) * p < y → 2 * p < u) := by
   obtain ⟨b0, l0, l1⟩ := h.l0
   obtain ⟨D, ρ, σ, N, Q, K, P, F, G, zL, qz⟩ := h.areas
-  have HA : u - y ≤ l * (u - p) := le_of_mul_le_mul_left (by linarith [h.HA] : b * (u - y) ≤ b * (l * (u - p))) b0
+  have HA : u - y ≤ l * (u - p) := le_of_mul_le_mul_left (by linarith only [h.HA] : b * (u - y) ≤ b * (l * (u - p))) b0
   have p0 := h.p0
   obtain ⟨Δ, hΔ⟩ : ∃ Δ, Δ = p * z - q * y := ⟨_, rfl⟩
   obtain ⟨r, hr⟩ : ∃ r, r = p * w - q * u := ⟨_, rfl⟩
@@ -235,7 +241,7 @@ theorem wide (h : Acute L (l * b) b p q y z u w) (hV : (y - (2 - l) * p) * (w - 
     linarith
   refine ⟨by linarith, ?_, fun ht' => ?_⟩
   · exact le_of_mul_le_mul_left (by linarith [mul_nonneg ρ.le t0]) D
-  · exact lt_of_mul_lt_mul_left (by linarith [mul_pos ρ (by linarith : 0 < t)]) D.le
+  · exact lt_of_mul_lt_mul_left (by linarith [mul_pos ρ (by linarith only [ht, ht'] : 0 < t)]) D.le
 
 /-! ## The tip is inside -/
 
@@ -324,12 +330,12 @@ theorem viewBA (h : Acute L (l * b) b p q y z u w) (hW : (2 - l) * p ≤ y) (hN 
     · exact j0 rfl
     · linarith
     · linarith
-    · linarith
+    · linarith only [p0, B1, f1]
     · have : p * z - q * y = 0 := by linear_combination (z - q) * f1 - (y - p) * f2
-      linarith
-    · linarith
+      linarith only [ρ, G, this]
+    · linarith only [p0, B1, f1]
     · have : p * z - q * y = 0 := by linear_combination (z - q) * f1 - (y - p) * f2
-      linarith
+      linarith only [ρ, G, this]
   let De : Fin 7 → ℝ := fun i => b * (1 - l) * hts (l * b) b i - ((y - p) * (pts L (p, q) (y, z) (u, w) i).1 + (z - q) * (pts L (p, q) (y, z) (u, w) i).2)
   have main : ∀ m m' : Fin 7, (m = 3 ∧ m' = 5 ∨ m = 5 ∧ m' = 3 ∧ (2 - l) * p < y) →
       Alternate (hts (l * b) b) (pts L (p, q) (y, z) (u, w)) (imBA' L k p q y z u w) De m m' 2 m 1 4 := by
@@ -343,23 +349,23 @@ theorem viewBA (h : Acute L (l * b) b p q y z u w) (hW : (2 - l) * p ≤ y) (hN 
     · -- the tip and `(-a, A)` are inside
       have s0 : ¬ Seen (hts (l * b) b) (pts L (p, q) (y, z) (u, w)) (imBA' L k p q y z u w) m m' 0 := by
         refine tip_hidden hL rfl rfl rfl rfl rfl rfl (by rw [Ym]; exact M1) B1 ?_ (fun j j0 _ => T0 j j0) ?_
-        · rw [Ym]; simp only [imBA']; ev; linarith
+        · rw [Ym]; simp only [imBA']; ev; linarith only [kD]
         · intro g
           have g' : p - k * (y - p) = 0 := g
           rcases hm with ⟨rfl, rfl⟩ | ⟨rfl, rfl, hW'⟩
-          · refine ⟨fun j j0 j1 j4 j5 => ?_, by ev; nlinarith⟩
+          · refine ⟨fun j j0 j1 j4 j5 => ?_, by ev; linarith only [bl]⟩
             fin_cases j <;> simp only [imBA', Matrix.cons_val, Fin.mk_one, Fin.zero_eta, Fin.reduceFinMk] at j0 j1 j4 j5 ⊢
             · exact absurd rfl j0
             · exact absurd rfl j1
-            · linarith
+            · linarith only [p0, py, yu]
             · exact M1
             · exact absurd rfl j4
             · exact absurd rfl j5
-            · linarith
+            · linarith only [py, g']
           · exfalso
             have := mul_pos k0 (sub_pos.2 hW')
             have e : k * (y - (2 - l) * p) = k * (y - p) - (1 - l) * k * p := by ring
-            rw [e, hk] at this; linarith
+            rw [e, hk] at this; linarith only [g', this]
       have s6 : ¬ Seen (hts (l * b) b) (pts L (p, q) (y, z) (u, w)) (imBA' L k p q y z u w) m m' 6 := by
         intro hs
         obtain ⟨j, j6, jm, hj⟩ := hs.weak
@@ -371,11 +377,11 @@ theorem viewBA (h : Acute L (l * b) b p q y z u w) (hW : (2 - l) * p ≤ y) (hN 
         have f1 := congrArg Prod.fst e
         have f2 := congrArg Prod.snd e
         have big : p + (2 - k) * (y - p) = p + k * (y - p) → False := fun f => by
-          have := mul_pos k1 e1; linarith
+          have := mul_pos k1 e1; linarith only [f, this]
         fin_cases j <;> simp only [imBA', Matrix.cons_val, Fin.mk_one, Fin.zero_eta, Fin.reduceFinMk] at f1 f2 j6
         · exact T0 6 (by decide) e
         · have : (y - p) * (L - q) + (z - q) * p = 0 := by linear_combination (z - q) * f1 - (y - p) * f2
-          linarith
+          linarith only [Q, F, this]
         · have : (u - p) * (z - q) - (w - q) * (y - p) = 0 := by linear_combination -(z - q) * f1 + (y - p) * f2
           linarith
         · exact big f1
@@ -396,8 +402,8 @@ theorem viewBA (h : Acute L (l * b) b p q y z u w) (hW : (2 - l) * p ≤ y) (hN 
         · exact Or.inl rfl
       · exact absurd hi s6
     · rw [Ym]; simp only [imBA']; ev; linarith
-    · rw [Ym]; simp only [imBA']; ev; linarith
-    · simp only [imBA']; ev; linarith
+    · rw [Ym]; simp only [imBA']; ev; linarith only [N, kN']
+    · simp only [imBA']; ev; linarith only [N, Q, F, kP', kN']
     · intro i
       fin_cases i <;> ext <;> simp only [imBA', Fin.mk_one, Fin.zero_eta, Fin.reduceFinMk] <;> ev
       · linear_combination (-(y - p)) * hc
@@ -412,12 +418,12 @@ theorem viewBA (h : Acute L (l * b) b p q y z u w) (hW : (2 - l) * p ≤ y) (hN 
       simp only [De]
       linear_combination ((y - p) * (pts L (p, q) (y, z) (u, w) i).1 + (z - q) * (pts L (p, q) (y, z) (u, w) i).2) * ((1 - l) * hc + hk)
     · rw [Ym]; simp only [imBA']; ev; linarith
-    · rw [Ym]; simp only [imBA']; ev; linarith
+    · rw [Ym]; simp only [imBA']; ev; linarith only [kD]
     · intro i i2
       left
       fin_cases i <;> simp only [imBA', Fin.mk_one, Fin.zero_eta, Fin.reduceFinMk] at i2 ⊢ <;> ev
-      · linarith
-      · linarith
+      · linarith only [ρ, N, G]
+      · linarith only [N, Q, F]
       · exact absurd rfl i2
       · linarith
       · linarith
@@ -430,11 +436,11 @@ theorem viewBA (h : Acute L (l * b) b p q y z u w) (hW : (2 - l) * p ≤ y) (hN 
   have d5 : De 5 = b * (1 - l) * (l * b) - ((y - p) * y + (z - q) * z) := by simp only [De]; ev
   constructor
   · rcases main 3 5 (Or.inl ⟨rfl, rfl⟩) with ⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩
-    · have := g2.le; rw [d2, d3] at this; linarith
-    · have := g4.le; rw [d2, d4] at this; linarith
+    · have := g2.le; rw [d2, d3] at this; linarith only [bl, re, this]
+    · have := g4.le; rw [d2, d4] at this; linarith only [this]
   · intro hW'
     rcases main 5 3 (Or.inr ⟨rfl, rfl, hW'⟩) with ⟨g1, g2, g3, g4⟩ | ⟨g1, g2, g3, g4⟩
-    · have := g1.le; rw [d1, d5] at this; linarith
-    · have := g2.le; rw [d2, d5] at this; linarith
+    · have := g1.le; rw [d1, d5] at this; linarith only [se, lbl, this]
+    · have := g2.le; rw [d2, d5] at this; linarith only [this]
 
 end MinimalityExtra.MirrorSection

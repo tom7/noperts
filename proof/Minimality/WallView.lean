@@ -123,7 +123,7 @@ private theorem isCyclicUnimodal_of_wallShape {k : ℕ} [NeZero k] {l f z : ZMod
       rw [e1] at h
       rw [e2] at hl1
       simp only [Nat.cast_zero] at hl1
-      linarith
+      linarith only [h, hl1]
     · have ht1 : 1 ≤ t := by omega
       have hp1 : ((t - 1 : ℕ) : ZMod k) = (t : ZMod k) - 1 := natCast_sub_one_zmod ht1
       have e1' : ((t - 1 : ℕ) : ZMod k) + 1 = (t : ZMod k) := by rw [hp1]; ring
@@ -368,7 +368,7 @@ theorem isRupert_of_wallView (V : Finset ℝ³) (n : ℝ³) (hn : n ≠ 0) {k : 
         · exact absurd h hlt
         · rw [hexp, hexp, he]
           have : (0 : ℝ) < ε := hε
-          nlinarith
+          nlinarith only [hf, this]
     filter_upwards [Filter.eventually_all.2 fun i => Filter.eventually_all.2 (h1 i)] with ε h
     exact fun i j => h i j
   · intro z hz hQ

@@ -100,8 +100,8 @@ theorem coeff_eq_digit {c : ℕ} (hc : 0 < c) (k : ℕ) : ∀ (q : Polynomial �
     have h5 : t = s := by
       have h6 : 2 * (c : ℤ) * (t - s) = r - q.coeff 0 := by linear_combination e - h2
       have hc' : (0 : ℤ) < c := by exact_mod_cast hc
-      have l1 : t - s < 1 := by by_contra hh; nlinarith
-      have l2 : -1 < t - s := by by_contra hh; nlinarith
+      have l1 : t - s < 1 := by by_contra hh; nlinarith only [h0, h4, e, h2, hh]
+      have l2 : -1 < t - s := by by_contra hh; nlinarith only [hc, h0, h3, e, h2, hh]
       omega
     exact ⟨by subst h5; linarith, h5⟩
   induction k with

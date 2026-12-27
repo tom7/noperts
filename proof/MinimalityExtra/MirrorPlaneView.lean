@@ -121,7 +121,7 @@ theorem far_of_side (hl : ∀ v ∈ V, 0 ≤ tw X Y p q v) : Far V X Y (Y q - Y 
   intro v hv
   have := hl v hv
   simp only [tw] at this
-  constructor <;> nlinarith
+  constructor <;> linarith only [this]
 
 theorem Scene.edge (h : Scene V X Y D X' Y' D' c) (hp : p ∈ V) (hq : q ∈ V) (hne : ¬ (X p = X q ∧ Y p = Y q))
     (hl : ∀ v ∈ V, 0 ≤ tw X Y p q v) :
@@ -133,7 +133,7 @@ theorem Scene.edge (h : Scene V X Y D X' Y' D' c) (hp : p ∈ V) (hq : q ∈ V) 
     push Not at hcon
     exact hne ⟨by linarith [hcon.2], by linarith [hcon.1]⟩
   have hd : 0 ≤ (Y q - Y p) * (Y q - Y p) - c * -(X q - X p) * (X q - X p) := by
-    nlinarith [mul_self_nonneg (Y q - Y p), mul_nonneg h.hc.le (mul_self_nonneg (X q - X p))]
+    linarith only [mul_self_nonneg (Y q - Y p), mul_nonneg h.hc.le (mul_self_nonneg (X q - X p))]
   refine ⟨fun k => h.up _ _ h0 p hp q hq hpq (far_of_side hl) hd ?_,
     fun k => h.down _ _ h0 p hp q hq hpq (far_of_side hl) hd ?_⟩
   · exact k.imp sub_pos.2 fun k => ⟨by linarith [k.1], k.2⟩
@@ -205,7 +205,7 @@ theorem Scene.top (h : Scene V X Y D X' Y' D' c) (h1 : Side V X' Y' x y) (h2 : S
     by_contra hcon
     push Not at hcon
     have := mul_neg_of_neg_of_pos k3 (sub_pos.2 hcon)
-    nlinarith [mul_nonneg hb0 (k1 v hv), mul_nonneg ha0 (k2 v hv)]
+    linarith only [this, mul_nonneg hb0 (k1 v hv), mul_nonneg ha0 (k2 v hv)]
   have flat : (∀ v ∈ V, Y v - Y y = 0) → False := fun g => by
     have := (wide 0 1 fun v hv => by rw [g v hv]; ring).2
     exact one_ne_zero this
@@ -220,7 +220,7 @@ theorem Scene.top (h : Scene V X Y D X' Y' D' c) (h1 : Side V X' Y' x y) (h2 : S
       · intro v hv
         by_contra hcon
         push Not at hcon
-        nlinarith [k2 v hv, mul_neg_of_neg_of_pos g (sub_pos.2 hcon)]
+        linarith only [k2 v hv, mul_neg_of_neg_of_pos g (sub_pos.2 hcon)]
       · exfalso
         have pos : ∀ v ∈ V, 0 ≤ Y v - Y y := fun v hv => by
           have := k2 v hv; rw [zero_mul, add_zero] at this; exact nonneg_of_mul_nonneg_right this g
@@ -233,7 +233,7 @@ theorem Scene.top (h : Scene V X Y D X' Y' D' c) (h1 : Side V X' Y' x y) (h2 : S
           have := k1 v hv
           by_contra hcon
           push Not at hcon
-          nlinarith [mul_neg_of_neg_of_pos g' hcon]
+          linarith only [this, mul_neg_of_neg_of_pos g' hcon]
         · exact absurd (e1.2 (Or.inr ⟨by linarith, by linarith, xy.le⟩)) (not_lt.2 dx)
     · exfalso
       rw [← a1, zero_mul, zero_add] at k3
@@ -272,7 +272,7 @@ theorem Scene.next_top (h : Scene V X Y D X' Y' D' c) (h1 : Side V X' Y' x y) (h
   rw [e, sub_self, mul_zero, zero_sub] at a
   have b : Y z = Y y := by
     refine le_antisymm (ty z h2.2.1) (not_lt.1 fun g => ?_)
-    nlinarith [mul_pos_of_neg_of_neg (sub_neg.2 g) (sub_neg.2 htx)]
+    linarith only [a, mul_pos_of_neg_of_neg (sub_neg.2 g) (sub_neg.2 htx)]
   refine ⟨b, ?_⟩
   by_contra hcon
   push Not at hcon
@@ -700,7 +700,7 @@ theorem climbs_of_mirror (hn : ‖n‖ = 1) (h : ⟪n, w⟫ = 0) (hm : ∀ p ∈
       by_contra hcon
       push Not at hcon
       rw [real_inner_comm] at hcon
-      nlinarith [mul_neg_of_neg_of_pos hcon k]
+      linarith only [this, mul_neg_of_neg_of_pos hcon k]
     rcases hs with k | ⟨k, k1, k2⟩
     · exact H f f0 fw k.le p hp q hq hpq (pos k p hp fun v hv => (hf v hv).1)
         (pos k q hq fun v hv => (hf v hv).2) hf hd
@@ -736,7 +736,7 @@ theorem outline_of_max {V : Finset ℝ³} {f w p : ℝ³} (f0 : f ≠ 0) (fw : �
   obtain ⟨ε, hε, H⟩ := Metric.eventually_nhds_iff.1 this
   have a := hull _ (H (show dist (ε / 2) 0 < ε by simp [abs_of_pos hε]; linarith))
   rw [inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right, fw] at a
-  nlinarith [mul_pos (half_pos hε) (real_inner_self_pos.2 f0)]
+  linarith only [a, mul_pos (half_pos hε) (real_inner_self_pos.2 f0)]
 
 /-- On the side of `n`, going counterclockwise means going up. -/
 theorem up_of_ccw {n w f d : ℝ³} (hn : n ≠ 0) (hw : w ≠ 0) (h : ⟪n, w⟫ = 0) (f0 : f ≠ 0) (fw : ⟪f, w⟫ = 0)
@@ -760,7 +760,7 @@ theorem up_of_ccw {n w f d : ℝ³} (hn : n ≠ 0) (hw : w ≠ 0) (h : ⟪n, w�
   have k1 : (⟪f, n⟫ * y - b * x) * y ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by linarith) hcon.le
   have e3 : ⟪w, w⟫ * ⟪f, n⟫ * x + b * y = 0 := by linarith
   have k2 : ⟪f, n⟫ * (y ^ 2 + ⟪w, w⟫ * x ^ 2) ≤ 0 := le_of_eq_of_le (by linear_combination x * e3) k1
-  have k3 : 0 < y ^ 2 + ⟪w, w⟫ * x ^ 2 := add_pos_of_pos_of_nonneg (by nlinarith) (mul_nonneg ww.le (sq_nonneg x))
+  have k3 : 0 < y ^ 2 + ⟪w, w⟫ * x ^ 2 := add_pos_of_pos_of_nonneg (by nlinarith only [hcon]) (mul_nonneg ww.le (sq_nonneg x))
   have k4 : ⟪f, n⟫ = 0 := le_antisymm (not_lt.1 fun g => absurd (mul_pos g k3) (not_lt.2 k2)) fn
   have k5 : b = 0 := by
     rw [k4] at e2

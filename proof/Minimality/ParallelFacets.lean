@@ -204,12 +204,12 @@ theorem RectOK.map {Q1 Q2 : Finset ℝ³} {far1 far2 far1' far2' : ℝ³ → Pro
     rcases lt_or_gt_of_ne hc with hneg | hpos
     · have h1 := mul_pos (neg_pos.mpr hneg) (sub_pos.mpr hyl)
       have h2 := mul_pos (neg_pos.mpr hneg) (sub_pos.mpr hxl)
-      exact ⟨⟨g y, hyu, by rw [key y hy, hw']; nlinarith⟩,
-        ⟨g x, hxu, by rw [key x hx, hw']; nlinarith⟩⟩
+      exact ⟨⟨g y, hyu, by rw [key y hy, hw']; linarith only [h1]⟩,
+        ⟨g x, hxu, by rw [key x hx, hw']; linarith only [h2]⟩⟩
     · have h1 := mul_pos hpos (sub_pos.mpr hxl)
       have h2 := mul_pos hpos (sub_pos.mpr hyl)
-      exact ⟨⟨g x, hxu, by rw [key x hx, hw']; nlinarith⟩,
-        ⟨g y, hyu, by rw [key y hy, hw']; nlinarith⟩⟩
+      exact ⟨⟨g x, hxu, by rw [key x hx, hw']; linarith only [h1]⟩,
+        ⟨g y, hyu, by rw [key y hy, hw']; linarith only [h2]⟩⟩
 
 /-- `FarDepthOKT` is symmetric in the two faces. -/
 theorem FarDepthOKT.symm {Q1 Q2 : Finset ℝ³} {far1 far2 : ℝ³ → Prop} {d : ℝ³ → ℝ}
@@ -775,8 +775,8 @@ private theorem hasInwardMotion_facets_vertex_vertical_par' (V Q1 Q2 : Finset �
   have hy : ∀ p : ℝ³, p = oblPt O r1 r2 (a p) (b p) (p 2) := by
     intro p; obtain ⟨c0, c1⟩ := hxy p
     ext j; fin_cases j
-    · simp only [oblPt, hO]; simp; linarith
-    · simp only [oblPt, hO]; simp; linarith
+    · simp only [oblPt, hO]; simp; linarith only [c0]
+    · simp only [oblPt, hO]; simp; linarith only [c1]
     · simp [oblPt]
   have r10 : r1 0 = p1 0 - v 0 := by simp [hr1]
   have r11 : r1 1 = p1 1 - v 1 := by simp [hr1]
@@ -795,15 +795,15 @@ private theorem hasInwardMotion_facets_vertex_vertical_par' (V Q1 Q2 : Finset �
     have := G2 p; rw [z2 p hp] at this
     exact (mul_eq_zero.mp this.symm).resolve_right m21.ne
   have hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p := fun p hp hq => by
-    have := n1 p hp hq; rw [G1] at this; nlinarith
+    have := n1 p hp hq; rw [G1] at this; nlinarith only [m12, this]
   have ha2' : ∀ p ∈ V, p ∉ Q2 → 0 < a p := fun p hp hq => by
-    have := n2 p hp hq; rw [G2] at this; nlinarith
+    have := n2 p hp hq; rw [G2] at this; nlinarith only [m21, this]
   have hfar' : FarDepthOKT Q1 Q2 (fun p => ∀ p' ∈ Q1, a p' ≤ a p)
       (fun q => ∀ q' ∈ Q2, b q' ≤ b q) (fun p => p 2) :=
     hfarZ.congr (fun p _ => forall₂_congr fun p' _ => by
-        rw [G2 p, G2 p']; constructor <;> intro h <;> nlinarith)
+        rw [G2 p, G2 p']; constructor <;> intro h <;> nlinarith only [m21, h])
       (fun q _ => forall₂_congr fun q' _ => by
-        rw [G1 q, G1 q']; constructor <;> intro h <;> nlinarith)
+        rw [G1 q, G1 q']; constructor <;> intro h <;> nlinarith only [m12, h])
   have hin' : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ≠ v ∧ xb ≠ v ∧
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → a y / a xa + b y / b xb < 1 := by
     obtain ⟨xa, hxa, xb, hxb, hxav, hxbv, h⟩ := hin
@@ -985,7 +985,7 @@ theorem hasInwardMotion_of_facets_vertex_par (V : Finset ℝ³) (hgen : NoThreeC
         ((p1 1 - v 1) * (p2 0 - v 0) - (p1 0 - v 0) * (p2 1 - v 1)) * c2 +
         ((p1 2 - v 2) * (p2 1 - v 1) - (p1 1 - v 1) * (p2 2 - v 2)) * c0 +
         ((p1 0 - v 0) * (p2 2 - v 2) - (p1 2 - v 2) * (p2 0 - v 0)) * c1
-    nlinarith
+    nlinarith only [hn1, hn2, key]
   have hfarZ := hT f1 f2 z1 n1 z2 n2 e hne e1 e2
   obtain ⟨xa, hxa, xb, hxb, hxav, hxbv, hin'⟩ := hin
   refine hasInwardMotion_facets_vertex_par' V Q1 Q2 v h1V h2V hint f1 f2 z1 n1 z2 n2 e hne e1 e2
@@ -1335,7 +1335,7 @@ private theorem hasInwardMotion_facets_edge_vertical_lt_par' (V Q1 Q2 : Finset �
   have hy : ∀ p : ℝ³, p = oblPt O r1 r2 (a p) (b p) (p 2) := by
     intro p; obtain ⟨c0, c1⟩ := hxy p
     ext j; fin_cases j
-    · simp only [oblPt, hO]; simp; linarith
+    · simp only [oblPt, hO]; simp; linarith only [c0]
     · simp only [oblPt, hO]; simp; linarith
     · simp [oblPt]
   have r10 : r1 0 = p1 0 - v 0 := by simp [hr1]
@@ -1355,15 +1355,15 @@ private theorem hasInwardMotion_facets_edge_vertical_lt_par' (V Q1 Q2 : Finset �
     have := G2 p; rw [z2 p hp] at this
     exact (mul_eq_zero.mp this.symm).resolve_right m21.ne
   have hb1' : ∀ p ∈ V, p ∉ Q1 → 0 < b p := fun p hp hq => by
-    have := n1 p hp hq; rw [G1] at this; nlinarith
+    have := n1 p hp hq; rw [G1] at this; nlinarith only [m12, this]
   have ha2' : ∀ p ∈ V, p ∉ Q2 → 0 < a p := fun p hp hq => by
-    have := n2 p hp hq; rw [G2] at this; nlinarith
+    have := n2 p hp hq; rw [G2] at this; nlinarith only [m21, this]
   have hfar' : FarDepthOK Q1 Q2 (fun p => ∀ p' ∈ Q1, a p' ≤ a p)
       (fun q => ∀ q' ∈ Q2, b q' ≤ b q) (fun p => p 2) :=
     hfarZ.congr (fun p _ => forall₂_congr fun p' _ => by
-        rw [G2 p, G2 p']; constructor <;> intro h <;> nlinarith)
+        rw [G2 p, G2 p']; constructor <;> intro h <;> nlinarith only [m21, h])
       (fun q _ => forall₂_congr fun q' _ => by
-        rw [G1 q, G1 q']; constructor <;> intro h <;> nlinarith)
+        rw [G1 q, G1 q']; constructor <;> intro h <;> nlinarith only [m12, h])
   have hin' : ∃ xa ∈ Q1, ∃ xb ∈ Q2, xa ∉ Q2 ∧ xb ∉ Q1 ∧
       ∀ y ∈ V, y ∉ Q1 → y ∉ Q2 → a y / a xa + b y / b xb < 1 := by
     obtain ⟨xa, hxa, xb, hxb, hxa2, hxb1, h⟩ := hin

@@ -51,7 +51,7 @@ private theorem norm_proj_xy_le (y : ℝ³) : ‖proj_xy y‖ ≤ ‖y‖ := by
   apply Real.sqrt_le_sqrt
   simp only [Fin.sum_univ_two, Fin.sum_univ_three, proj_xy, Real.norm_eq_abs, sq_abs]
   simp
-  nlinarith [sq_nonneg (y 2)]
+  linarith only [sq_nonneg (y 2)]
 
 /-- Orthogonal projection along a view direction is 1-Lipschitz. -/
 private theorem norm_viewPt_le {R : Matrix (Fin 3) (Fin 3) ℝ} (hR : R ∈ SO3) (v : ℝ³) :
@@ -69,7 +69,7 @@ private theorem abs_cross2_le (a b : ℝ²) : |cross2 a b| ≤ ‖a‖ * ‖b‖
   rw [ha, hb, ← Real.sqrt_mul (by positivity)]
   apply Real.abs_le_sqrt
   simp only [cross2]
-  nlinarith [sq_nonneg (a 0 * b 0 + a 1 * b 1)]
+  linarith only [sq_nonneg (a 0 * b 0 + a 1 * b 1)]
 
 /-! ### The radius -/
 
@@ -98,7 +98,7 @@ private theorem planar_left (a b g q : ℝ²) (hc : 0 < cross2 (b - a) (g - a))
   rw [e, cross2_add_right]
   have h1 := abs_cross2_le (b - a) (q - g)
   have h2 := neg_abs_le (cross2 (b - a) (q - g))
-  nlinarith
+  linarith only [hq, h1, h2]
 
 private theorem edgeDist_pos (a b g : ℝ²) (hc : 0 < cross2 (b - a) (g - a)) : 0 < edgeDist a b g := by
   have hne : b - a ≠ 0 := by
@@ -131,7 +131,7 @@ private theorem isCcwPolygon_three (p : ZMod 3 → ℝ²) (h : 0 < cross2 (p 1 -
     first
     | exact absurd rfl hji
     | exact absurd rfl hji1
-    | (simp only [cross2, PiLp.sub_apply] at h ⊢; nlinarith [h])
+    | (simp only [cross2, PiLp.sub_apply] at h ⊢; linarith only [h])
 
 /-- A silhouette triangle is cyclically unimodal for any three distinct depths. -/
 theorem isCyclicUnimodal_three (z : ZMod 3 → ℝ) (hz : Function.Injective z) :
@@ -205,7 +205,7 @@ private theorem centroid_cross_pos (R : Matrix (Fin 3) (Fin 3) ℝ) (x₀ x₁ x
     0 < cross2 (viewPt R x₀ - viewPt R x₂) (viewPt R (centroid3 x₀ x₁ x₂) - viewPt R x₂) := by
   rw [viewPt_smul_add]
   simp only [cross2, PiLp.sub_apply, PiLp.smul_apply, PiLp.add_apply, smul_eq_mul] at hD ⊢
-  refine ⟨by nlinarith [hD], by nlinarith [hD], by nlinarith [hD]⟩
+  refine ⟨by linarith only [hD], by linarith only [hD], by linarith only [hD]⟩
 
 private theorem clusterRadius_pos {R : Matrix (Fin 3) (Fin 3) ℝ} {x₀ x₁ x₂ : ℝ³}
     (hD : 0 < cross2 (viewPt R x₁ - viewPt R x₀) (viewPt R x₂ - viewPt R x₀)) :
@@ -341,7 +341,7 @@ private theorem exists_ccw_view (x₀ x₁ x₂ p : ℝ³)
       ext i; fin_cases i <;> simp [rotX, ez, Matrix.toLpLin_apply]
     · simp only [viewPt_flip, cross2, PiLp.sub_apply] at hneg ⊢
       simp at hneg ⊢
-      nlinarith [hneg]
+      linarith only [hneg]
   · exact ⟨R, hR, ⟨r, hRu⟩, hpos⟩
 
 /-- **Lemma CL (the cluster limit).**  Let `x₀ x₁ x₂ p` be non-degenerate (`p` off the plane of

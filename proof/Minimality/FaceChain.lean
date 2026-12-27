@@ -74,12 +74,12 @@ theorem mem_convexHull_of_between {a b a' b' s : ℝ²} (hab : a 0 < b 0)
     simp only [cross2, PiLp.sub_apply] at habove
     simp only [P1, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, hα]
     rw [div_mul_eq_mul_div, add_div' _ _ _ hd.ne', div_le_iff₀ hd]
-    nlinarith
+    linarith only [habove]
   have hy2 : s 1 ≤ P2 1 := by
     simp only [cross2, PiLp.sub_apply] at hbelow
     simp only [P2, PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, smul_eq_mul, hβ]
     rw [div_mul_eq_mul_div, add_div' _ _ _ hd'.ne', le_div_iff₀ hd']
-    nlinarith
+    linarith only [hbelow]
   rcases eq_or_lt_of_le (hy1.trans hy2) with heq | hlt
   · have : s = P1 := by
       ext i; fin_cases i

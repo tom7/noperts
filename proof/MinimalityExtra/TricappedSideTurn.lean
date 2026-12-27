@@ -46,7 +46,7 @@ theorem basis {d u w : ℝ³} (d0 : d ≠ 0) (u0 : u ≠ 0) (w0 : w ≠ 0) (du :
   have k : ⟪w, w⟫ * (⟪c, m⟫ * ⟪c, y⟫) = ⟪d, d⟫ * ⟪u, u⟫ * (⟪w, m⟫ * ⟪w, y⟫) := by
     have h0 : (⟪d, d⟫ * ⟪u, u⟫) * (⟪w, w⟫ * (⟪c, m⟫ * ⟪c, y⟫) - ⟪d, d⟫ * ⟪u, u⟫ * (⟪w, m⟫ * ⟪w, y⟫)) = 0 := by
       linear_combination (⟪c, m⟫ * ⟪c, y⟫) * ew - (⟪d, d⟫ * ⟪u, u⟫ * ⟪w, y⟫) * em - (⟪c, w⟫ * ⟪c, m⟫) * ey
-    linarith [(mul_eq_zero.1 h0).resolve_left (mul_pos dd uu).ne']
+    linarith only [(mul_eq_zero.1 h0).resolve_left (mul_pos dd uu).ne']
   rw [real_inner_comm m w] at k
   field_simp
   linear_combination ⟪w, w⟫ * e1 + k
@@ -130,8 +130,8 @@ theorem higher {x : Fin 7 → ℝ³} (h : Solid x) {u : ℝ³} (h12 : ⟪x 1, u�
     -- `f 2 ≤ f 1` from the first row, `f 1 < f 2` from the second row, for `f = n035`
     have q1 : ⟪n035, x 2 - x 3⟫ ≤ ⟪n035, x 1 - x 3⟫ := by
       by_contra hq; push Not at hq
-      nlinarith [mul_pos (neg_pos.2 hD1) (sub_pos.2 hq), mul_nonneg (neg_nonneg.2 n1) (neg_pos.2 p2).le]
-    nlinarith [mul_nonneg (neg_pos.2 hD2).le (sub_nonneg.2 q1), mul_nonneg (neg_nonneg.2 n2) (neg_pos.2 p1).le]
+      linarith only [k3, mul_pos (neg_pos.2 hD1) (sub_pos.2 hq), mul_nonneg (neg_nonneg.2 n1) (neg_pos.2 p2).le]
+    linarith only [l4, p6, mul_nonneg (neg_pos.2 hD2).le (sub_nonneg.2 q1), mul_nonneg (neg_nonneg.2 n2) (neg_pos.2 p1).le]
   have c5' := c5 u
   have c6' := c6 u
   have iu : ∀ i, ⟪u, x i - x 3⟫ = ⟪x i, u⟫ - ⟪x 3, u⟫ := fun i => by rw [real_inner_comm, inner_sub_left]
@@ -139,8 +139,8 @@ theorem higher {x : Fin 7 → ℝ³} (h : Solid x) {u : ℝ³} (h12 : ⟪x 1, u�
   have t1 : 0 < ⟪x 1, u⟫ - ⟪x 3, u⟫ := sub_pos.2 h31
   rw [← h12] at c5' c6'
   rcases key with h0 | h0
-  · left; nlinarith [mul_pos h0 t1, mul_nonneg hA.le (sub_nonneg.2 h30)]
-  · right; nlinarith [mul_pos h0 t1, mul_nonneg hA'.le (sub_nonneg.2 h30)]
+  · left; linarith only [c5', mul_pos h0 t1, mul_nonneg hA.le (sub_nonneg.2 h30)]
+  · right; linarith only [c6', mul_pos h0 t1, mul_nonneg hA'.le (sub_nonneg.2 h30)]
 
 /-! ### Outlines with one hill -/
 

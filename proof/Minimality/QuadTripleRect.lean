@@ -47,9 +47,9 @@ private theorem bad1_real {x c t A1 D1 A2 D2 σ : ℝ} (hσ : σ = 1 ∨ σ = -1
       have e : (c * D1) * ((t - x * c) * c) = (D1 * (t - x * c)) * c ^ 2 := by ring
       rw [e]; exact mul_neg_of_neg_of_pos h1m (by positivity)
     have hh : (t - x * c) * c < 0 := by
-      by_contra hn; push Not at hn; nlinarith [mul_nonneg hgD.le hn]
-    nlinarith
-  have htD : 0 < t * D2 := by nlinarith
+      by_contra hn; push Not at hn; linarith only [this, mul_nonneg hgD.le hn]
+    linarith only [hh]
+  have htD : 0 < t * D2 := by nlinarith only [hx, h2m, hA2]
   have ht0 : t ≠ 0 := by rintro rfl; simp at htD
   have hs0 : 0 < t * c := lt_of_le_of_ne hs (fun h => by
     rcases mul_eq_zero.mp h.symm with h | h <;> contradiction)
@@ -60,8 +60,8 @@ private theorem bad1_real {x c t A1 D1 A2 D2 σ : ℝ} (hσ : σ = 1 ∨ σ = -1
       _ = _ := by rw [this]; ring
   rw [e2] at k2
   have : 0 < t * c - c ^ 2 * x := by
-    by_contra hn; push Not at hn; nlinarith [mul_nonneg_of_nonpos_of_nonpos hA2.le hn]
-  nlinarith
+    by_contra hn; push Not at hn; linarith only [k2, mul_nonneg_of_nonpos_of_nonpos hA2.le hn]
+  linarith only [k1, this]
 
 private theorem bad2_real {x c t A D φ0 σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hc : 0 < σ * c)
     (ht : 0 ≤ σ * t) (hx : x ≤ 1) (hφ0 : φ0 < 0) (ha : φ0 + A = 0)
@@ -76,9 +76,9 @@ private theorem bad2_real {x c t A D φ0 σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (h
   have htD : t * D = (1 - x) * A := by linarith
   have h1 : 0 ≤ t * D := by rw [htD]; exact mul_nonneg (by linarith) hA.le
   have h2 : (t * D) * (c * D) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos h1 hcD.le
-  have h3 : (t * c) * D ^ 2 ≤ 0 := by nlinarith
+  have h3 : (t * c) * D ^ 2 ≤ 0 := by linarith only [h2]
   have hD2 : 0 < D ^ 2 := by positivity
-  have h4 : t * c = 0 := by nlinarith
+  have h4 : t * c = 0 := by nlinarith only [hs, h2, hD2]
   have ht0 : t = 0 := by
     rcases mul_eq_zero.mp h4 with h | h
     · exact h
@@ -96,7 +96,7 @@ private theorem vb_real {x c t A D σ : ℝ} (hσ : σ = 1 ∨ σ = -1) (hc : 0 
   have hs : 0 ≤ t * c := by
     have : t * c = (σ * t) * (σ * c) := by rcases hσ with rfl | rfl <;> ring
     rw [this]; exact mul_nonneg ht hc.le
-  have h1 : 0 < t * D := by nlinarith
+  have h1 : 0 < t * D := by nlinarith only [hx, hA, hm]
   have h2 : (t * D) * (c * D) < 0 := mul_neg_of_pos_of_neg h1 hb
   nlinarith [sq_nonneg D, mul_nonneg hs (sq_nonneg D)]
 
@@ -166,7 +166,7 @@ private theorem vb_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : 
   rw [hmφ, hv] at M
   rw [hfb', div_self F.hq1.ne, hv, hb] at B
   exact vb_real (D := φ (v + e)) hσ (sig_pos hee sb) (sig_nonneg hee sm)
-    (div_pos_of_neg_of_neg hmn F.hp2) ha (by linarith) (by linarith)
+    (div_pos_of_neg_of_neg hmn F.hp2) ha (by linarith only [M]) (by linarith)
 
 /-- Frame: parallelogram `a, a', b, b'` (both far edges vertical, tied crosswise) lies in no
 facet through three of its corners. -/
@@ -201,7 +201,7 @@ private theorem bad1_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F 
   rw [h2v, h2m] at M2
   rw [hfa', div_self F.hp2.ne, h2v] at A2
   exact bad1_real (D1 := φ1 (v + e)) (D2 := φ2 (v + e)) hσ (sig_pos hee sa) (sig_nonneg hee sm)
-    (div_pos_of_neg_of_neg hmn F.hp2) (by linarith) h1a (by linarith) (by linarith) h2a
+    (div_pos_of_neg_of_neg hmn F.hp2) (by linarith only [A1]) h1a (by linarith only [h1m, M1]) (by linarith only [M2]) h2a
     (by linarith)
 
 private theorem bad2_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F : TieFrame f1 f2 v a b e)
@@ -215,7 +215,7 @@ private theorem bad2_frame {f1 f2 : ℝ³ →ᵃ[ℝ] ℝ} {v a b e : ℝ³} (F 
   rw [hfa', div_self F.hp2.ne] at A
   obtain ⟨h1, h2⟩ := bad2_real (x := f2 m / f2 a) (t := (⟪m, e⟫ - ⟪v, e⟫) / ⟪e, e⟫)
     (A := φ a - φ v) (D := φ (v + e) - φ v) (φ0 := φ v) hσ (sig_pos hee sa) (sig_nonneg hee sm)
-    ((div_le_one_of_neg F.hp2).mpr hmx) hv (by linarith) (by linarith) (by linarith)
+    ((div_le_one_of_neg F.hp2).mpr hmx) hv (by linarith only [ha]) (by linarith) (by linarith only [hm, M])
   have hd := F.decomp m
   rw [h1, hm1, zero_div, h2, zero_smul, zero_smul] at hd
   simp at hd

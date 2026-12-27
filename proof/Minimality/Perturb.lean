@@ -126,7 +126,7 @@ theorem mem_convexHull_of_left [NeZero k] (hp : IsCcwPolygon p) {q : ℝ²}
     rw [show q - p m = (q - p (m - 1)) - (p m - p (m - 1)) by abel, cross2_sub_right, cross2_self,
       sub_zero]
   rw [h2'] at hpos
-  nlinarith [mul_nonneg ha h2, mul_nonneg hb h1]
+  linarith only [hpos, mul_nonneg ha h2, mul_nonneg hb h1]
 
 /-- Points strictly left of every edge are interior. -/
 theorem mem_interior_of_left [NeZero k] (hp : IsCcwPolygon p) {q : ℝ²}
