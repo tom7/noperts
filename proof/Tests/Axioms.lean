@@ -42,3 +42,4 @@ elab "#assert_standard_axioms " id:ident : command => do
 #assert_standard_axioms seven_le_card_of_isNopert
 #assert_standard_axioms anySevenVertexNopertIsSimplicial
 #assert_standard_axioms minimalNopert
+#assert_standard_axioms nypertsIn3DPlus

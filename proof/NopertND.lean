@@ -10,6 +10,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Mul
 public import Mathlib.LinearAlgebra.UnitaryGroup
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import Mathlib.Topology.Instances.Matrix
+public import MainTheorem
 
 /-!
 # The Rupert property in any dimension: first order suffices
@@ -31,29 +32,6 @@ variable {n : ℕ}
 
 local notation "E" k => EuclideanSpace ℝ (Fin k)
 
-/-- Drop the last coordinate, projecting ℝⁿ to ℝⁿ⁻¹. -/
-def proj : (E n) →ₗ[ℝ] (E (n - 1)) where
-  toFun v := WithLp.toLp 2 fun i => v (i.castLE (Nat.sub_le n 1))
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
-/-- The Rupert property for the convex hull of `V ⊆ ℝⁿ`, whose shadows are in
-ℝⁿ⁻¹. For `n = 3` this is the shape of `IsRupert` in `MainTheorem.lean`.
-(For `n ≤ 1` the shadows are in ℝ⁰, so the property holds trivially.) -/
-def IsRupertND (V : Finset (E n)) : Prop :=
-  ∃ inner ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
-  ∃ offset : E (n - 1),
-  ∃ outer ∈ Matrix.specialOrthogonalGroup (Fin n) ℝ,
-    {x | ∃ p ∈ convexHull ℝ (V : Set (E n)),
-        offset + proj (inner.toEuclideanLin p) = x} ⊆
-      interior {x | ∃ p ∈ convexHull ℝ (V : Set (E n)),
-        proj (outer.toEuclideanLin p) = x}
-
-/-- An N-dimensional nopert (sometimes "nypert" for "not-hyper-rupert"
-    when 4+ dimensional) is a convex polytope which is a proper
-    N-dimensional solid, and is not N-dimensional Rupert. --/
-def IsNopertND (V : Finset (E n)) : Prop :=
-   affineSpan ℝ (V : Set (E n)) = ⊤ ∧ ¬IsRupertND V
 
 /-- Points of a convex set moving with a velocity that points strictly inward
 at time `0` are in the interior for all small positive times. -/
