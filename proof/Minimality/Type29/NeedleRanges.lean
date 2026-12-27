@@ -1,6 +1,6 @@
 module
 
-public import Minimality.BoxCert
+public import Minimality.Type29.NeedleTrees
 public import Minimality.Type29.G10Core
 
 /-!
@@ -8,7 +8,7 @@ public import Minimality.Type29.G10Core
 
 With `m = g l` and `d = k - m` the rows give two bounds for `w = F·P` against `N = F·F` and `M = F·P`, and with the row of `A` they give inequalities between
 `d`, `k - 1`, `l`, `r` alone: `weak_row`, and after the rows at `E` and on the line of the facets 035 and 234 also `strong_row`. Certificates
-(`BoxCert.Tree.sound`, made by `search/box-certificate/type29-needle.cc`) show that `l` is small (`ranges`).
+(`BoxCert.Tree.sound`, `NeedleTrees.lean`) show that `l` is small (`ranges`).
 -/
 
 @[expose] public section
@@ -96,37 +96,6 @@ def strong (d v l r : R) : List R :=
     50 * l - 3,
     100 * d - 53 ]
 end rows
-
-/-- The certificate for `weak_l`. -/
-def treeL : Tree :=
-  .split 0 (.split 2 (.split 2 (.split 2 (.leaf [216, 0, 54, 0, 5]) (.leaf [10, 0, 0, 0, 0])) (.leaf [4, 0, 0, 0, 0])) (.split 2 (.leaf [2, 0, 0, 7,
-    0]) (.leaf [4, 0, 5, 37, 0]))) (.split 0 (.split 2 (.split 0 (.split 2 (.split 2 (.split 1 (.split 0 (.split 2 (.leaf [252, 48, 106, 0, 16]) (.leaf
-    [90, 17, 38, 0, 0])) (.leaf [0, 10, 22, 0, 0])) (.leaf [0, 0, 8, 0, 0])) (.leaf [14, 5, 9, 0, 0])) (.split 2 (.leaf [40, 40, 88, 36, 0]) (.leaf
-    [104, 23, 389, 736, 0]))) (.split 1 (.leaf [0, 117, 4, 0, 0]) (.split 2 (.leaf [0, 3, 8, 0, 0]) (.leaf [0, 62, 494, 539, 0])))) (.leaf [2, 0, 44,
-    97, 0])) (.split 2 (.leaf [0, 188, 0, 174, 1]) (.leaf [0, 0, 0, 6, 0])))
-
-/-- The certificate for `weak_d`. -/
-def treeD : Tree :=
-  .split 0 (.leaf [0, 0, 0, 0, 1]) (.split 0 (.split 2 (.split 0 (.split 2 (.split 2 (.split 1 (.split 0 (.split 0 (.leaf [110, 215, 618, 0, 14])
-    (.leaf [30, 59, 170, 0, 0])) (.leaf [0, 5, 11, 0, 0])) (.leaf [0, 0, 3, 0, 0])) (.leaf [6, 2, 4, 0, 0])) (.split 2 (.leaf [13, 13, 28, 11, 0])
-    (.leaf [49, 11, 181, 343, 0]))) (.split 1 (.leaf [0, 50, 2, 0, 0]) (.split 2 (.leaf [0, 1, 3, 0, 0]) (.leaf [0, 29, 231, 252, 0])))) (.leaf [1, 0,
-    26, 54, 0])) (.split 2 (.leaf [0, 800, 0, 168, 0]) (.leaf [0, 0, 0, 2, 0])))
-
-/-- The certificate for the first bound of `strong_l`. -/
-def treeS : Tree :=
-  .split 1 (.split 2 (.split 2 (.split 2 (.split 2 (.split 1 (.split 1 (.split 0 (.split 0 (.leaf [26, 0, 0, 0, 0, 0, 1]) (.split 0 (.leaf [76, 1, 25,
-    0, 0, 0, 2]) (.split 3 (.leaf [126, 0, 55, 0, 0, 0, 2]) (.leaf [322, 16, 288, 0, 0, 0, 5])))) (.split 0 (.split 0 (.split 2 (.split 2 (.leaf [0, 0,
-    0, 0, 0, 0, 1]) (.split 3 (.leaf [116, 0, 10, 159, 0, 0, 2]) (.leaf [550, 86, 820, 276, 0, 0, 9]))) (.leaf [188, 17, 247, 75, 0, 3, 0])) (.leaf [0,
-    0, 0, 0, 0, 1, 0])) (.leaf [1, 1, 1, 1, 1, 1, 1]))) (.leaf [0, 0, 454, 0, 0, 1, 0])) (.leaf [0, 0, 237, 0, 0, 1, 0])) (.leaf [0, 0, 0, 0, 8, 0,
-    0])) (.leaf [0, 0, 0, 0, 1, 0, 0])) (.leaf [0, 0, 0, 0, 1, 0, 0])) (.leaf [0, 0, 0, 0, 1, 0, 0])) (.leaf [0, 0, 157, 0, 6, 1, 0])
-
-/-- The certificate for the second bound of `strong_l`. -/
-def treeR : Tree :=
-  .split 2 (.split 1 (.split 2 (.split 2 (.split 2 (.split 0 (.split 3 (.leaf [225, 0, 200, 62, 0, 0, 7]) (.leaf [279, 4, 193, 0, 0, 0, 8])) (.split 0
-    (.split 0 (.split 2 (.split 1 (.split 0 (.split 3 (.leaf [62, 0, 30, 73, 0, 0, 2]) (.leaf [785, 79, 1172, 459, 0, 0, 25])) (.leaf [0, 0, 0, 0, 0,
-    1, 0])) (.leaf [0, 0, 14, 0, 0, 0, 0])) (.leaf [298, 25, 437, 103, 0, 5, 0])) (.leaf [0, 0, 0, 0, 0, 1, 0])) (.leaf [1, 1, 1, 1, 1, 1, 1]))) (.leaf
-    [0, 0, 0, 0, 8, 0, 0])) (.leaf [0, 0, 0, 0, 1, 0, 0])) (.leaf [0, 0, 0, 0, 1, 0, 0])) (.leaf [0, 0, 138, 0, 4, 1, 0])) (.leaf [0, 0, 0, 0, 1, 0,
-    0])
 
 variable {d v l r : ℝ}
 

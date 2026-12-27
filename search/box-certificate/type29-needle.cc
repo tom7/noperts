@@ -1,28 +1,31 @@
-// The certificates in proof/Minimality/Type29/NeedleRanges.lean and
-// NeedleRangesLow.lean.
+// Writes proof/Minimality/Type29/NeedleTrees.lean, the certificates for
+// NeedleRanges.lean and NeedleRangesLow.lean.
 
+#include <format>
 #include <optional>
 #include <string>
 #include <vector>
 
 #include "ansi.h"
 #include "base/logging.h"
-#include "base/print.h"
 #include "box-certificate.h"
+#include "util.h"
 
 static constexpr int MAX_DEPTH = 24;
 
-static void PrintTree(const std::string &name, std::vector<Poly> g,
-                      const Poly &goal, const Poly &p) {
+// The definition of the certificate for goal > 0, with a doc comment.
+static std::string TreeDef(const std::string &name, const std::string &doc,
+                           std::vector<Poly> g, const Poly &goal,
+                           const Poly &p) {
   g.push_back(goal);
   const std::optional<Tree> tree = FindCertificate(g, p, MAX_DEPTH);
-  CHECK(tree.has_value()) << "No certificate.";
-  Print("-- {}, {} leaves\n{}\n", name, NumLeaves(tree.value()),
-        LeanTree(tree.value()));
+  CHECK(tree.has_value()) << "No certificate for " << name;
+  return std::format("/-- {} -/\ndef {} : Tree :=\n{}\n",
+                     doc, name, LeanTree(tree.value()));
 }
 
 // NeedleRanges.lean: k >= 1. The variables are d, v, l, r.
-static void HighK() {
+static std::string HighK() {
   const Poly d = Poly::Var(0);
   const Poly v = Poly::Var(1);
   const Poly l = Poly::Var(2);
@@ -50,14 +53,19 @@ static void HighK() {
     100 * d - 53,
   };
 
-  PrintTree("treeL", weak, 3 - 50 * l, 1);
-  PrintTree("treeD", weak, 53 - 100 * d, 1 - d);
-  PrintTree("treeS", strong, 9 - 400 * l, 1);
-  PrintTree("treeR", strong, 9 * r - 200 * l, r);
+  return
+    TreeDef("treeL", "The certificate for `weak_l`.",
+            weak, 3 - 50 * l, 1) + "\n" +
+    TreeDef("treeD", "The certificate for `weak_d`.",
+            weak, 53 - 100 * d, 1 - d) + "\n" +
+    TreeDef("treeS", "The certificate for the first bound of `strong_l`.",
+            strong, 9 - 400 * l, 1) + "\n" +
+    TreeDef("treeR", "The certificate for the second bound of `strong_l`.",
+            strong, 9 * r - 200 * l, r);
 }
 
 // NeedleRangesLow.lean: k < 1. The variables are s, t, z, y and either r or u.
-static void LowK() {
+static std::string LowK() {
   const Poly s = Poly::Var(0);
   const Poly t = Poly::Var(1);
   const Poly z = Poly::Var(2);
@@ -95,32 +103,62 @@ static void LowK() {
   const Poly z_row = 25 * z - 12;
   const Poly t_row = 100 * (1 - t) - 52;
 
-  PrintTree("treeZ", {motion, quad, far, d - y, t - u}, 12 - 25 * z, p * t);
-  PrintTree("treeNM", {weak, quad, d - y, z_row},
+  std::string out =
+    TreeDef("treeZ", "The certificate for `z_lt`.",
+            {motion, quad, far, d - y, t - u}, 12 - 25 * z, p * t) + "\n" +
+    TreeDef("treeNM", "The certificate for `NM`.",
+            {weak, quad, d - y, z_row},
             4 * k * (m * sl * sl - e * e) -
-              (d + 2 * l) * (d + 2 * l) * m * sl, p * t);
+              (d + 2 * l) * (d + 2 * l) * m * sl, p * t) + "\n";
 
+  // Each bound is a row for the certificates after it.
   std::vector<Poly> strong = {
     Strong(y), Strong(r), r18, far, d - y, k * p * (1 - z) - l - r, z_row,
   };
-  PrintTree("treeT", strong, 52 - 100 * (1 - t), p * t);
+  out += TreeDef("treeT", "`1 - t < 52/100`",
+                 strong, 52 - 100 * (1 - t), p * t) + "\n";
   strong.push_back(t_row);
-  PrintTree("treeN", strong, 1 - 25 * n, p * t);
+  out += TreeDef("treeN", "`1 - k < 1/25`",
+                 strong, 1 - 25 * n, p * t) + "\n";
   strong.push_back(25 * n - 1);
-  PrintTree("treeL", strong, 1 - 25 * l, p * t);
+  out += TreeDef("treeL", "`l < 1/25`",
+                 strong, 1 - 25 * l, p * t) + "\n";
   strong.push_back(25 * l - 1);
-  PrintTree("treeR", strong, 79 * r - 1000 * l, p * t);
-  PrintTree("treeW", strong,
-            10 * k * sl * sl * e * y - 286 * l * k * p * um, p * t);
+  out += TreeDef("treeR", "`l < 79/1000 r`",
+                 strong, 79 * r - 1000 * l, p * t) + "\n";
+  out += TreeDef("treeW", "The bound for `w`.", strong,
+                 10 * k * sl * sl * e * y - 286 * l * k * p * um, p * t) + "\n";
 
-  PrintTree("treeA", {r18, 10 * z - 1, t_row},
-            (m * m - s * (d * y + k * l * (1 - y))) * sl * sl * e -
-              m * k * k * t * p * p * um, p * t);
+  out += TreeDef("treeA", "The certificate for `A_pos`.",
+                 {r18, 10 * z - 1, t_row},
+                 (m * m - s * (d * y + k * l * (1 - y))) * sl * sl * e -
+                   m * k * k * t * p * p * um, p * t);
+  return out;
 }
 
 int main(int argc, char **argv) {
   ANSI::Init();
-  HighK();
-  LowK();
+  CHECK(argc == 2) << "./type29-needle.exe file.lean";
+
+  const std::string lean = std::format(
+      "module\n\n"
+      "public import Minimality.BoxCert\n\n"
+      "/-!\n"
+      "# Type 29: the certificates for the ranges on the main side\n\n"
+      "`make needle` in `search/box-certificate` writes this file. "
+      "`NeedleRanges.lean` and `NeedleRangesLow.lean` have the inequalities.\n"
+      "-/\n\n"
+      "@[expose] public section\n\n"
+      "set_option autoImplicit false\n\n"
+      "namespace Minimality.H29.Ranges\n\n"
+      "open BoxCert\n\n"
+      "{}\n"
+      "namespace Low\n\n"
+      "{}\n"
+      "end Low\n\n"
+      "end Minimality.H29.Ranges\n",
+      HighK(), LowK());
+
+  CHECK(Util::WriteFile(argv[1], lean)) << argv[1];
   return 0;
 }

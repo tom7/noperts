@@ -33,8 +33,12 @@ $(CC_LIB)/%.o : $(CC_LIB)/%.cc
 	@$(CXX) $^ -o $@ $(LFLAGS)
 	@echo -n "!"
 
+# Writes the certificates of the Lean proof.
+needle : type29-needle.exe
+	./type29-needle.exe ../../proof/Minimality/Type29/NeedleTrees.lean
+
 clean :
 	rm -f *.o *.exe
 
-.PHONY : default all clean
+.PHONY : default all needle clean
 .SECONDARY :

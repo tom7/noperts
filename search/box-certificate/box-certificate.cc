@@ -12,6 +12,7 @@
 #include <vector>
 
 #include "base/logging.h"
+#include "util.h"
 
 // A leaf needs sum lambda_i g_i >= MARGIN * p with multipliers of sum 1, for
 // g_i scaled so that the largest Bernstein coefficient is 1.
@@ -25,6 +26,9 @@ static constexpr double ROUNDING = 1e-12;
 // and more if it is far from being one.
 static constexpr double FAR_WEIGHT = 20.0;
 static constexpr double FAR_MAX = 0.3;
+
+// Of the Lean file.
+static constexpr int LINE_LENGTH = 150;
 
 Poly::Poly(int64_t constant) {
   if (constant != 0) terms[Exponents{}] = constant;
@@ -373,12 +377,7 @@ std::optional<Tree> FindCertificate(const std::vector<Poly> &g, const Poly &p,
   return FindTree(search, box, max_depth);
 }
 
-int NumLeaves(const Tree &tree) {
-  if (tree.left.get() == nullptr) return 1;
-  return NumLeaves(*tree.left) + NumLeaves(*tree.right);
-}
-
-std::string LeanTree(const Tree &tree) {
+static std::string OneLine(const Tree &tree) {
   if (tree.left.get() == nullptr) {
     std::string out = ".leaf [";
     for (int i = 0; i < (int)tree.multipliers.size(); i++) {
@@ -388,5 +387,19 @@ std::string LeanTree(const Tree &tree) {
     return out + "]";
   }
   return std::format(".split {} ({}) ({})", tree.split_var,
-                     LeanTree(*tree.left), LeanTree(*tree.right));
+                     OneLine(*tree.left), OneLine(*tree.right));
+}
+
+std::string LeanTree(const Tree &tree) {
+  // Lines are broken at spaces.
+  std::string out;
+  std::string line = " ";
+  for (const std::string &word : Util::Split(OneLine(tree), ' ')) {
+    if (line.size() + 1 + word.size() > LINE_LENGTH) {
+      out += line + "\n";
+      line = "   ";
+    }
+    line += " " + word;
+  }
+  return out + line;
 }

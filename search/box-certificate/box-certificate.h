@@ -41,9 +41,7 @@ struct Tree {
 std::optional<Tree> FindCertificate(const std::vector<Poly> &g, const Poly &p,
                                     int max_depth);
 
-int NumLeaves(const Tree &tree);
-
-// In the syntax of BoxCert.Tree.
+// In the syntax of BoxCert.Tree, indented as the body of a definition.
 std::string LeanTree(const Tree &tree);
 
 #endif
