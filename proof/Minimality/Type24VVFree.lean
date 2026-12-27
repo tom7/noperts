@@ -20,7 +20,7 @@ the rim edges, and lex-robust-unimodal rim depths.  `Gen.LexAny F` is negated in
 * `lexAny_of_lexView`: (any `S0xFac`) lex facet signs on `U` / `Dn` + `RobUni` depths at `b` ⟹ `Gen.LexAny F`.
 * `lexAny_of_lexView_rForm`: the same with the strict linear sign system `rForm` (one rising arc) for the depths.
 * `lexAny_of_cellAt_robUni'`: the concrete-tilt form (a strict cell at one view `w`), any `S0xFac`.
-* `capFac`, `inner_N_capView`: in the type-24 frame `capView x A B C` the facet values are metric-free.
+* `capFac`: in the type-24 frame `capView x A B C` the facet values are metric-free.
 * `lexAny_of_capLexView`, `hole24_false_of_capLexView`: the frame form the LP checks, and the contradiction.
 * `ex_capLexView`: the hypotheses hold at the K836 solid `x0` (vertex view of facets `012`, `236`).
 -/
@@ -60,12 +60,7 @@ variable {x : Fin 7 → ℝ³}
 noncomputable def capFac (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (A B C : ℝ) : ℝ :=
   A * (F.f t (x 0) - F.f t (x 1)) + B * (F.f t (x 2) - F.f t (x 1)) + C * (F.f t (x 6) - F.f t (x 1))
 
-theorem inner_N_capView (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (A B C : ℝ) :
-    ⟪F.N t, capView x A B C⟫ = capFac F t A B C := by
-  simp only [capView, capFac, inner_add_right, inner_smul_right, S0xFac.inner_sub]
-
-/-- Depth rows at a frame view: Gram-linear (each `⟪x a - x b, x j - x 1⟫` is `pairG` of `frameGram x 1 0 2 6`
-with an outer product of frame differences, `inner_frameGram`). -/
+/-- Depth rows at a frame view: linear in the Gram entries. -/
 theorem inner_capView_split (y : ℝ³) (A B C : ℝ) :
     ⟪y, capView x A B C⟫ = A * ⟪y, x 0 - x 1⟫ + B * ⟪y, x 2 - x 1⟫ + C * ⟪y, x 6 - x 1⟫ := by
   simp only [capView, inner_add_right, inner_smul_right]

@@ -496,7 +496,7 @@ theorem b2_depth (F : S0xFac 9 s0x_S24 x) (hp0 : 0 < oblX0 x 3) (hND : ¬ A61.De
     unfold omega3; field_simp; ring
   linarith only [key, hND]
 
-/-- **`B2Pos`**, with the foot row from `LeafBFoot` (`Rows.foot_h`, `Rows.foot_nf`). -/
+/-- **`P4c.B2Pos`**, with the foot row from `LeafBFoot` (`Rows.foot_h`, `Rows.foot_nf`). -/
 theorem b2pos_proof : P4c.B2Pos := by
   intro x F s t h
   have hCR := h.cr

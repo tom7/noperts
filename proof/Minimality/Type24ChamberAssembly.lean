@@ -40,22 +40,6 @@ def CoreRest : Prop :=
     ∀ s t : ℝ, 0 < s → 0 < t → x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0) →
     ¬ HasInwardMotion (univ.image x) → HasInwardMotion (univ.image x)
 
-/-- Extract `frameGram x 1 0 2 6 a b ≤ 0` for `a ≠ b` from `H24K.SAT.OB1 x`. -/
-theorem frameGram_offdiag_nonpos_of_OB1 {x : Fin 7 → ℝ³} (hO : OB1 x) :
-    ∀ a b : Fin 3, a ≠ b → frameGram x 1 0 2 6 a b ≤ 0 := by
-  obtain ⟨h02, h06, h26⟩ := hO
-  intro a b hab
-  fin_cases a <;> fin_cases b
-  · exact absurd rfl hab
-  · simpa [frameGram] using h02
-  · simpa [frameGram] using h06
-  · simpa [frameGram, real_inner_comm] using h02
-  · exact absurd rfl hab
-  · simpa [frameGram] using h26
-  · simpa [frameGram, real_inner_comm] using h06
-  · simpa [frameGram, real_inner_comm] using h26
-  · exact absurd rfl hab
-
 /-- **Chamber assembly:** `Open24Rupert` follows from the single open core predicate `CoreRest`. -/
 theorem open24Rupert_of_coreRest (h : CoreRest) : Open24Rupert := by
   intro x fs hh hH

@@ -44,11 +44,17 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
 * Type 21: the sign-matrix SAT route, with no position left out; its clause set
   is checked as two cores, A and B (`H21.SAT.type21_hasInwardMotion`).
 * Type 24 (`not_type24_closed`): off the obtuse corner `OB1`, one sign-matrix
-  SAT core, used for a shape and its mirror image (`T24.hasInwardMotion_offOB1`).  On
-  `OB1`, a second core closes a region where vertex `3` is further than `6` from
-  the facet `012`, and its mirror image (`H24.Obt.hasInwardMotion_of_region`); of the rest,
+  SAT core, used for a shape and its mirror image (`T24.hasInwardMotion_offOB1`).
+  On `OB1`, let vertex `3` be `(p, q, r)` in the frame with origin `1` and axes to
+  `0`, `2`, `6`. For `r > 1` there is a sign core (`H24.Obt.hasInwardMotion_of_ob1`), and
+  for `q > 1` its mirror image. It leaves out two cases, which are by hand. In one,
+  many edges are orthogonal (`S2.s2_level`). In the other, edge `16` is parallel to
+  the face `235`: there is a view just past the plane of that face, along which the
+  outline splits (`T24.Wall.hasInwardMotion_of_wall`, `Type24Wall.lean`). In the rest
+  of that second case, either a view of the core applies, or the signs contradict each
+  other, so that there is no such solid. For `q, r ≤ 1`,
   `T24.type24_rupert_or_hole` leaves the set `T24.Hole24`, which region lemmas
-  close (`T24.ChamberAssembly`, `type24_coreRest`).
+  close (`Wire60`, `type24_coreRest`).
 * Type 29: the octahedron `K − 6` with its cap (`type29_cap`), in the normal
   form `NF29`.  One sign-matrix SAT core (`H29K.SAT.core29One`) and one use of
   the Slide Lemma leave only class K1 on the obtuse corner `OB6`
@@ -217,8 +223,7 @@ hypothesis structure (`IsBicappedTetrahedron`, `IsCappedSquarePyramid`,
 ## Modules
 
 The general theory and the hand-proof chains, in import order.  The families
-of region lemmas (`Type24*`, `Tail*`, `Off*`, `Seam*`, `Leaf*`, `A*`, `Type29/`
-and others) are not listed row by row.
+of region lemmas (`Type24*`, `Leaf*`, `A*`, `Type29/` and others) are not listed row by row.
 
 | module | part | key statements |
 |---|---|---|
@@ -333,6 +338,9 @@ and others) are not listed row by row.
 | `Type24Cap` | Type 24: oblique coordinates of affine combinations of vertices | — |
 | `Type24Corner` | Type 24: values of the oblique coordinates at corners | `oblX0_two`, `oblX6_six`, `oblX2_zero'` |
 | `Type24DS` | Depth-separated pairs on depth values | — |
+| `Type24Wall` | Type 24 with edge `16` parallel to the face `235`: the view just past the plane of that face, with the outline `12346` split along `16` | `hasInwardMotion_of_wall` |
+| `MuReciprocal` | The altitudes of the three faces at a corner where no two edges have an acute angle | `mu_reciprocal_sum` |
+| `PerpVectors` | Vectors orthogonal to others: expansions and determinants | `span_of_perp`, `det3_mul_det3_of_perp`, `gram_det3` |
 | `TriBridge` | L13, convex position of four points, the vertical and general bridges from facets | `TriGenFar` |
 | `TripleTie` | The triple tie at a vertex view (the far ends tied with the shared vertex), decided by sector tilts with the ties broken lexicographically (`LexS`, `hasInwardMotion_triShadow_lex`: `hasInwardMotion_triShadow_gen` with lexicographic runs); a one-sided face is hidden (cases (a), (b), any angle), an obtuse far angle makes the mixed sector unimodal (case (c)); lifted through the coords, vertical, rotated and facet layers (`TieHW`: the robust way out only under a flag, so the triangle-face route needs no solid); a triangle face is always one-sided at the triple tie (`oneSided_tri`), so `TriGenPar` (no parallel segment) suffices | `hasInwardMotion_vertex_frame_triple`, `TripleF`, `OneSidedF`, `hasInwardMotion_vertex_frame_tieW`, `TieHT`, `TieHW`, `OneSided`, `TriGenTieT`, `hasInwardMotion_of_facets_vertex_tieT`, `TriGenPar`, `TriGenPar.tieS`, `hasInwardMotion_of_facets_vertex_tieS_or` |
 | `SpecialFrame` | The frames of the readings of Lemma T′ at the special value: Lemma T′ over an edge in coordinates with the far ends tied, the far end of the first face its strict top or bottom; Lemma T′ at a vertex with a vertical edge over a far corner (an extension of Lemma T′, in its mixed sectors with one end hidden), any number of points on the far side on the side the tilt hides | `hasInwardMotion_edge_coords_mode_chord`, `vertex_core_parc`, `hasInwardMotion_vertex_coords_parc` |
@@ -358,11 +366,11 @@ checks an LRAT proof that the clauses have no satisfying assignment.
 | `LexCellBase` | the lexicographic cell certificate: a cycle that passes the tilt tests with one peak of the lexicographic depths makes the solid Rupert (`LexCell`, `hasInwardMotion_of_lexCell`) |
 | `Type16SAT/TCore` | the sign-matrix SAT route: the variables and gates for the tie rules |
 | `Type21SAT/*` | type 21: data and certificates; `Main` (`type21_hasInwardMotion`) |
-| `Type24SAT/*` | type 24: data; `Type24SAT/K24`: one core for everything off the obtuse corner (`ChkALL*`, `LinkALL`), the strata its class clauses exclude (`Par*`, `StrS2`, `Cube5`), and `OffOB1` (`T24.hasInwardMotion_offOB1`); `Type24SAT/Obt`: the core for a region of the obtuse corner, with its clauses in `K24/CasesObt` and the theorem in `K24/OnOB1` |
+| `Type24SAT/*` | type 24: data; `Type24SAT/K24`: one core for everything off the obtuse corner (`ChkALL*`, `LinkALL`), the strata its class clauses exclude (`Par*`, `StrS2`, `Cube5`), and `OffOB1` (`T24.hasInwardMotion_offOB1`); `K24/OnOB1`: the obtuse corner with vertex `3` further from the face `012` than `6`, from the sign core and `Type24Wall` |
 | `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 16, 21, 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`); each type gives its data in `Shape` and `RuleData` |
 | `Type29SAT/*`, `Type29/SAT`, `Type29/KSAT` | type 29: data, and the single core (`Type29/KSAT/*ONEN*`, assembled in `KSAT/OneFinal`) |
 
-Types 02, 08, 09, 16, 18 and 20 have a *sign core* (`SignCore/`), which needs neither Boolean variables nor
+Types 02, 08, 09, 16, 18 and 20, and a part of type 24, have a *sign core* (`SignCore/`), which needs neither Boolean variables nor
 clauses for the geometry.  The atoms are real numbers of the solid: inner
 products, determinants, and inner products of cross products of its edges and
 normals.  A constraint is a relation between them (a sum around a triangle,

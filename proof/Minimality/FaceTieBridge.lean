@@ -109,10 +109,5 @@ theorem hasInwardMotion_edgeOn_closedTie (F : S0xFac m S x) (hx : Function.Injec
     · exact Or.inr ⟨hZd t h, hdO.2 t h⟩
     · exact Or.inl h
 
-/-! ### Satisfiability on the explicit type-24 shape `xe` of `SeamInst` (facet `D = 3 = {0,3,4,5}`,
-view `u = x 3 - x 0`, the diagonal `03`): `D` is edge-on, the other eight facets are strictly signed. -/
-
-open Minimality.T24.SAT
-
 end Minimality.FaceTieBridge
 

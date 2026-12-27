@@ -33,7 +33,6 @@ functional is `f(x 1) (1 − (X_x + X_c − ω X_y))`).  `Δ = ω3 ω4 ω5 − �
 * The window triangle is covered by one generic frame lemma,
   `Minimality.hasInwardMotion_outsideCbar_frame` with the type-24 corollary
   `hasInwardMotion_type24_outside_Cbar''` (Type24OutsideCbar.lean).
-  `sideView` and the views `view0 / view2 / view6` are still used by Type24Corner.
 
 Not formalized here: the ties, and the crossing certificates near the corner (
 region `C̄`; the `C̄` region itself is the hole of `Minimality.T24.Hole24`).
@@ -82,19 +81,7 @@ theorem vol3_mul_inner (N1 N2 N3 e1 e2 e3 : ℝ³) :
   simp only [vol3, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   ring
 
-/-! ### The side crossings in a frame -/
-
 /-! ### Type 24 -/
-
-/-- A face of `x` from a set of labels (`Face16`): two labels on different sides of it give
-different points. -/
-private theorem Face16.mem_iff {x : Fin 7 → ℝ³} {S : Finset (Fin 7)} (F : Face16 x S) {i j : Fin 7}
-    (h : x i = x j) : i ∈ S ↔ j ∈ S := by
-  constructor
-  · intro hi; by_contra hj
-    have := F.neg j hj; rw [← h, F.zero i hi] at this; exact lt_irrefl _ this
-  · intro hj; by_contra hi
-    have := F.neg i hi; rw [h, F.zero j hj] at this; exact lt_irrefl _ this
 
 /-- **Type 24**, the faces used here: the cap faces `012`, `016`, `126` at the vertex `1`
 and the side faces `236`, `046`, `025` (the quadrilateral `0345` and the faces `235`, `346`
@@ -124,20 +111,6 @@ noncomputable def Type24.ofAffine (x : Fin 7 → ℝ³) (fA fB fC fD fE fF : ℝ
       (i ∉ ({0, 2, 5} : Finset (Fin 7)) → fF (x i) < 0)) : Type24 x :=
   ⟨Face16.ofAffine fA hA, Face16.ofAffine fB hB, Face16.ofAffine fC hC, Face16.ofAffine fD hD,
     Face16.ofAffine fE hE, Face16.ofAffine fF hF⟩
-
-/-- The six faces separate the seven points. -/
-theorem Type24.inj {x : Fin 7 → ℝ³} (T : Type24 x) : Function.Injective x := by
-  intro i j h
-  have key : ∀ i j : Fin 7,
-      (i ∈ ({0, 1, 2} : Finset (Fin 7)) ↔ j ∈ ({0, 1, 2} : Finset (Fin 7))) →
-      (i ∈ ({0, 1, 6} : Finset (Fin 7)) ↔ j ∈ ({0, 1, 6} : Finset (Fin 7))) →
-      (i ∈ ({1, 2, 6} : Finset (Fin 7)) ↔ j ∈ ({1, 2, 6} : Finset (Fin 7))) →
-      (i ∈ ({2, 3, 6} : Finset (Fin 7)) ↔ j ∈ ({2, 3, 6} : Finset (Fin 7))) →
-      (i ∈ ({0, 4, 6} : Finset (Fin 7)) ↔ j ∈ ({0, 4, 6} : Finset (Fin 7))) →
-      (i ∈ ({0, 2, 5} : Finset (Fin 7)) ↔ j ∈ ({0, 2, 5} : Finset (Fin 7))) → i = j := by
-    decide
-  exact key i j (T.t012.mem_iff h) (T.t016.mem_iff h) (T.t126.mem_iff h) (T.t236.mem_iff h)
-    (T.t046.mem_iff h) (T.t025.mem_iff h)
 
 /-- The frame determinant at `1`: `[x 0 − x 1, x 2 − x 1, x 6 − x 1]`. -/
 noncomputable def det24 (x : Fin 7 → ℝ³) : ℝ := vol3 (x 0 - x 1) (x 2 - x 1) (x 6 - x 1)

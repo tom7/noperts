@@ -1,15 +1,12 @@
 module
 
 public import Minimality.Sym24Transport
-public import Minimality.M4bType24
+public import Minimality.M4Type24
 
 /-!
-# Type 24 — `(2 6)(4 5)` Frame Transport & Twin Check
+# Type 24: the coordinates of the mirror image under `(2 6)(4 5)`
 
-Transport lemmas for Type 24 frame coordinates (`det24`, `oblX0`, `oblX2`, `oblX6`,
-`omega3`, `omega4`, `omega5`, `Delta24`, `CbarIn`), facet-value / quantity transport
-(`sym24_f_apply`, `D45`, `nB`, `nC`, `kappa5`/`kappa4`, `v31`/`v30`), and the derived
-edge-`06` twin of `isRupert_of_m4half`.
+`oblX0`, `oblX2`, `oblX6`, `omega3`, `omega4`, `omega5` of `x ∘ pi24`.
 -/
 
 @[expose] public section
@@ -22,8 +19,7 @@ open Finset
 
 namespace Minimality.T24.Sym
 
-open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
-  Minimality.T24.M4 Minimality.T24.A7
+open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell Minimality.T24.M4
 
 /-! ### Frame Coordinate Transport under `x ∘ pi24` -/
 
@@ -35,15 +31,7 @@ open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.
 @[simp] theorem pi24_5 : pi24 5 = 4 := by decide
 @[simp] theorem pi24_6 : pi24 6 = 2 := by decide
 
-@[simp] theorem sig24_0 : sig24 0 = 1 := by decide
-@[simp] theorem sig24_1 : sig24 1 = 0 := by decide
-@[simp] theorem sig24_2 : sig24 2 = 4 := by decide
-@[simp] theorem sig24_3 : sig24 3 = 3 := by decide
-@[simp] theorem sig24_4 : sig24 4 = 2 := by decide
-@[simp] theorem sig24_5 : sig24 5 = 5 := by decide
 @[simp] theorem sig24_6 : sig24 6 = 8 := by decide
-@[simp] theorem sig24_7 : sig24 7 = 7 := by decide
-@[simp] theorem sig24_8 : sig24 8 = 6 := by decide
 
 private theorem det24_comp_pi24 (x : Fin 7 → ℝ³) :
     det24 (x ∘ pi24) = -det24 x := by
@@ -96,12 +84,5 @@ theorem cbarIn_comp_pi24 (x : Fin 7 → ℝ³) :
     CbarIn (x ∘ pi24) ↔ CbarIn x := by
   simp only [CbarIn, omega3_comp_pi24, omega4_comp_pi24, omega5_comp_pi24, Delta24_comp_pi24]
   tauto
-
-/-! ### Facet-Value and Quantity Transport -/
-
-@[simp] theorem sym24_f_apply {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v : Fin 7) :
-    (sym24 F).f t ((x ∘ pi24) v) = F.f (sig24 t) (x (pi24 v)) := rfl
-
-/-! ### Twin Check: Edge-`06` Mirror of `m4half` and `isRupert_of_m4half` -/
 
 end Minimality.T24.Sym

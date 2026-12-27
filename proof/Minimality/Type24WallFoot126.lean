@@ -3,9 +3,9 @@ module
 public import Minimality.Type24HoleStatement
 public import Minimality.Type24BeltCell
 public import Minimality.SplitEdgePlane
-public import Minimality.Type24HoleAtlas
 public import Minimality.MonoCorner
 public import MathlibSubset
+public import Minimality.Q4Lex
 
 /-!
 # Type 24: the wall line of facet `126` (generic wall lemmas and the pentagon `cellP`)
@@ -50,13 +50,5 @@ theorem f4_rel (F : S0xFac 9 s0x_S24 x) : F.f 4 (x 2) - F.f 4 (x 1) = omega4 x *
   have h : oblX2 x 4 * ((F.f 4 (x 2) - F.f 4 (x 1)) - omega4 x * F.f 4 (x 1)) = 0 := by
     linear_combination -ev + F.f 4 (x 1) * e4
   exact sub_eq_zero.mp ((mul_eq_zero.mp h).resolve_left hb4.ne')
-
-/-! ## The wall line of facet `126` -/
-
-/-! ## The foot `r26` -/
-
-/-! ## L2 = CW2: Lemma F4 on wall `126` (cells `0.5.2.6` above the window, `0.2.6.4` below it) -/
-
-/-! ## L3 = WF2: the window foot on wall `126` (pentagon `0.4.6.2.5`) -/
 
 end Minimality.T24.WallFoot126

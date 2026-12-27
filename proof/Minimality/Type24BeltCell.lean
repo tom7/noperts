@@ -1,6 +1,5 @@
 module
 
-public import Minimality.M4bType24
 public import Minimality.Type24HiddenCone
 public import Minimality.RimCellClosed
 public import Minimality.RDispatch24
@@ -25,7 +24,7 @@ open scoped Topology
 
 namespace Minimality.T24.Belt
 
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.HC
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.M4 Minimality.T24.HC
 
 variable {x : Fin 7 → ℝ³}
 
@@ -34,20 +33,6 @@ theorem inner_cap (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (a b c : ℝ) :
       c * (F.f t (x 6) - F.f t (x 1)) := by
   simp only [capView, inner_add_right, real_inner_smul_right]
   rw [← F.hN, ← F.hN, ← F.hN]
-
-theorem ev_neg (A B : ℝ) (h : A < 0) : ∀ᶠ ε : ℝ in 𝓝[>] 0, A + B * ε < 0 := by
-  have : Tendsto (fun ε : ℝ => A + B * ε) (𝓝 0) (𝓝 (A + B * 0)) :=
-    (continuous_const.add (continuous_const.mul continuous_id)).tendsto 0
-  rw [mul_zero, add_zero] at this
-  exact (this.eventually (gt_mem_nhds h)).filter_mono nhdsWithin_le_nhds
-
-theorem ev_pos (A B : ℝ) (h : 0 < A) : ∀ᶠ ε : ℝ in 𝓝[>] 0, 0 < A + B * ε := by
-  have : Tendsto (fun ε : ℝ => A + B * ε) (𝓝 0) (𝓝 (A + B * 0)) :=
-    (continuous_const.add (continuous_const.mul continuous_id)).tendsto 0
-  rw [mul_zero, add_zero] at this
-  exact (this.eventually (lt_mem_nhds h)).filter_mono nhdsWithin_le_nhds
-
-theorem ev_gt0 : ∀ᶠ ε : ℝ in 𝓝[>] 0, 0 < ε := eventually_mem_nhdsWithin
 
 /-- `f7 x0 - f7 x1 = ω3 f7 x1` (facet `236` through `x3`). -/
 theorem f7_rel (F : S0xFac 9 s0x_S24 x) :

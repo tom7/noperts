@@ -3,14 +3,9 @@ module
 public import Minimality.Cases
 public import Minimality.A8
 public import Minimality.Wire60
-public import Minimality.B17Asm
-public import Minimality.Axis24
-public import Minimality.ResS36
-public import Minimality.LeafE
 public import Minimality.Tie236
 public import Minimality.B17Bridge
 public import Minimality.ExcW
-public import Minimality.ResS37
 public import Minimality.WallEdges
 public import Minimality.Type21SAT.Main
 public import Minimality.Type29.KSAT.OneFinal
@@ -24,7 +19,6 @@ public import Minimality.Type24SAT.K24.Wire24
 public import Minimality.Type24SAT.K24.Wire24Res
 public import Minimality.Type24Z0
 public import Minimality.Type24HoleReduce
-public import Minimality.TailSplit
 public import Minimality.NeedleBox
 public import Minimality.SilS0XD
 public import Minimality.SevenTypes
@@ -38,6 +32,8 @@ public import Minimality.PlateRule
 public import Minimality.TripleTieObtuse
 public import Minimality.TripleTieAdjacent
 public import Minimality.ParDichotomy
+public import Minimality.PerpVectors
+public import Minimality.MuReciprocal
 public import Minimality.QuadTripleRect
 public import Minimality.Type10Prism
 public import Minimality.Type10RightPrism
@@ -51,25 +47,9 @@ public import Minimality.DepthSepTorque
 public import Minimality.SignCore.Core02
 public import Minimality.Type02Frame
 public import Minimality.Type02X
-public import Minimality.A33Rows
-public import Minimality.B2Pos
-public import Minimality.A34
 public import Minimality.A35
-public import Minimality.Crown38
-public import Minimality.A36
-public import Minimality.A38
-public import Minimality.A36b
-public import Minimality.A38b
-public import Minimality.H38b
-public import Minimality.A41j
-public import Minimality.Split38
-public import Minimality.PgAsm
-public import Minimality.SwOpen
 public import Minimality.A48b
-public import Minimality.A52
-public import Minimality.A53
 public import Minimality.A58
-public import Minimality.A48c
 public import Minimality.A59
 public import Minimality.A61
 public import Minimality.A65
@@ -98,13 +78,8 @@ public import Minimality.Type21SilD
 public import Minimality.SilS0XB
 public import Minimality.Type24CornerOpen
 public import Minimality.Type24HoleStatement
-public import Minimality.MidG0SeamS
 public import Minimality.HeadMirrorMid
 public import Minimality.EdgeTiltBD
-public import Minimality.TailClassALits
-public import Minimality.TailK1cTies
-public import Minimality.TailFacetTieWeak
-public import Minimality.TailFacetTieE04
 public import Minimality.DepthSeparated
 public import Minimality.MonoCorner
 public import Minimality.EdgePlane
@@ -114,31 +89,18 @@ public import Minimality.Type24WallFoot126
 public import Minimality.TieMerge
 public import Minimality.RobustUnimodal
 public import MathlibSubset
-public import Minimality.Type24OffOB1DW
 public import Minimality.Chamber24
 public import Minimality.TailR0Cells
-public import Minimality.TailLamPos
-public import Minimality.TailFacetTieIds
-public import Minimality.OffBandShape
-public import Minimality.TailTauPos
 public import Minimality.Type24SAT.K24.CornerOB1
-public import Minimality.TailK2Wire
 public import Minimality.Type24Chamber
 public import Minimality.RimCellClosed
-public import Minimality.TailK2Facts
-public import Minimality.RowC01234N
-public import Minimality.TailRowsC
 public import Minimality.TailK1aClose
 public import Minimality.SeamT1Pos
 public import Minimality.RDispatch24
-public import Minimality.TailK2Closed
-public import Minimality.TailLam2Neg
 public import Minimality.Type24ViewGen
-public import Minimality.FootView012f
 public import Minimality.ChainAssembly
 public import Minimality.Type24ChamberAssembly
 public import Minimality.ChainTails3
-public import Minimality.ChainTails4
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Order.Interval.Set.Basic
@@ -331,7 +293,8 @@ Where the hard types are closed (each proof is complete):
 * Types 02, 09, 18 and 20: a sign core (`SignCore/`), with no position left out.
 * Type 21: the sign-matrix SAT route, with no position left out.
 * Type 24: `not_type24_closed`; closed off the obtuse corner `OB1` by one sign-matrix SAT core
-  (`Minimality.T24.hasInwardMotion_offOB1`), and on `OB1` by the chain of `type24_coreRest`, ending in
+  (`Minimality.T24.hasInwardMotion_offOB1`), and on `OB1` by a sign core for `r > 1` or `q > 1`
+  (`Minimality.Cell3.coreRest_qr_le`) and otherwise by the chain of `type24_coreRest`, ending in
   `Minimality.LeafB.Final.leafBRestP1T_proof'`.
 * Type 29: one SAT core and the Slide Lemma (`Minimality/Type29/KSAT/OneFinal.lean`), except
   class K1 on the obtuse corner `OB6`: the flat assembly `Minimality.H29.type29_K1_OB6_false`
@@ -420,8 +383,9 @@ theorem quadPairPar14 {x : Fin 7 → ℝ³} (hx : Function.Injective x)
       (by decide) (by decide) (by decide) (Or.inr h)
   · exact hQ h
 
-/-- `CoreRest` (every `OB1` hole point outside `LCTriAny` and `Gen.FreeAny` has an inward motion) from the leaves
-(`Wire60.coreRest_of_wire`, `B17Asm`, `Axis24`). -/
+/-- `CoreRest`: every solid of type 24 with an obtuse corner at `1` that no general view closes (`T24.Hole24`, `LCTriAny`, `Gen.FreeAny`) has an inward
+motion.  Let vertex `3` be `(p, q, r)` in the frame at `1` with axes to `0`, `2`, `6`.  For `q > 1` or `r > 1` there is a sign core
+(`Cell3.coreRest_qr_le`), and `Wire60.coreRest_of_wire` closes `q, r ≤ 1`. -/
 private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
   have hP1 := Minimality.A76.leafBRestP1_of Minimality.LeafB.Final.leafBRestP1T_proof'
   have hAD1 := Minimality.A66.simTieAD1Res
@@ -429,72 +393,8 @@ private theorem type24_coreRest : Minimality.T24.ChamberAssembly.CoreRest := by
   have hLBR' := Minimality.A65.leafBRest'_of hAD1 hLBR''
   have hLBR := Minimality.A61.leafBRest_of hLBR'
   have hRP := Minimality.A78.leafB_of' (Minimality.A88.guard1bR_of (Minimality.A95.guard1bR2_of (Minimality.A97.guard1bR3_of (Minimality.A99b.guard1bR4_of Minimality.A99.d_gt_p_leaf (Minimality.A103c.guard1bR5_of (Minimality.A103e.guardRes6_of Minimality.A130G.guardRes7_closed)))))) hLBR
-  have hN8 := Minimality.A48c.n8ZeroSplit
-  have hOW := Minimality.A48c.orthSplitParW
-  have hR := Minimality.A58.res236W_of_P (fun _ _ => True) hRP
-  have hLt := Minimality.A49.pltLeft_of Minimality.A49s1.sec1Claim Minimality.A50.resDoubleTie
-    Minimality.A50d.resDiag Minimality.A53.resPos
-  have hPR := Minimality.A52.parRes
-  have hGe' := Minimality.A48b.c1_root hN8 hOW hPR
-  have hFE' := Minimality.A48b.f_root hN8 hOW hPR
-  have hFE := Minimality.SwOpen.fEndEmpty_of_strata' hFE'
-  have hGe : ∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ),
-      Minimality.A41j.H38Res4 x F s t → Minimality.TailK2Close.Yf x 5 0 ≤ Minimality.TailK2Close.Yf x 3 0 → False :=
-    fun x F s t h hpd => hGe' x F s t h hpd (Minimality.PgAsm.h38Res4_pge_final F h hpd)
-  have hH4 := Minimality.Split38.h38Res4_false hGe hLt
-  have hH : ∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ),
-      Minimality.H38b.H38Res x F s t → False := fun x F s t => Minimality.A41j.resH38_of_res4 F (hH4 x F s t)
-  have h38' : ∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ),
-      Minimality.A36b.Open38Res3 x F s t → False := fun x F s t h => hH x F s t (Minimality.H38b.h38Res_of_res3 F h)
-  have hRem' : ∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ),
-      Minimality.T24.Corner.CoreRestDomain x F s t → 1 < Minimality.TailK2Close.Yf x 3 2 → Minimality.G13Corner3Proof.RN7 x F →
-      Minimality.TailK2Close.Yf x 4 0 ≤ 1 → Minimality.NSCrown.NS38 x → False :=
-    fun x F s t hCR hr hRN ha hN => hH x F s t (Minimality.H38b.h38Res_of F (Minimality.H38.h38_of_crown hCR hRN hr ha)
-      (Minimality.NSCrown.ns38_iff_open38.1 hN))
-  have hML' : ∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ),
-      Minimality.T24.Corner.CoreRestDomain x F s t → Minimality.Wire60.MixB x F → 1 < Minimality.TailK2Close.Yf x 3 2 →
-      Minimality.G13Corner3Proof.RN7 x F → Minimality.NSCrown.NS38 x → False :=
-    fun x F s t hCR hb hr hRN hN => hH x F s t (Minimality.H38b.h38Res_of F
-      (Minimality.H38.h38_of_crown hCR hRN hr (Minimality.B2Pos.a_le_one_of_L1b hCR hb.1))
-      (Minimality.NSCrown.ns38_iff_open38.1 hN))
-  have hTT' : ∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ),
-      Minimality.T24.Corner.CoreRestDomain x F s t → Minimality.Wire60.TTB x F → 1 < Minimality.TailK2Close.Yf x 3 2 →
-      Minimality.G13Corner3Proof.RN7 x F → Minimality.NSCrown.NS38 x → False :=
-    fun x F s t hCR hb hr hRN hN => hH x F s t (Minimality.H38b.h38Res_of F
-      (Minimality.H38.h38_of_crown hCR hRN hr (Minimality.B2Pos.a_le_one_of_L1b hCR hb.1))
-      (Minimality.NSCrown.ns38_iff_open38.1 hN))
-  have hTie := Minimality.A38.c2ResTie_of Minimality.A38b.tLt1Closed hFE
-  have h38 : ∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ),
-      Minimality.B17Bridge.ResOpen38 x F s t := fun x F s t => Minimality.A36b.resOpen38_of_res3 F (h38' x F s t)
-  have hD1' := Minimality.A35.leafD1 h38
-  have hS37' := Minimality.A35.leafP9 h38
-  have hRem := Minimality.NSCrown2.p10Rem2Small_of_reduced Minimality.B2Pos.hb2d_p10
-    (fun x F s t hCR hr hRN ha _ => hRem' x F s t hCR hr hRN ha
-      (Minimality.Crown38.crown_reduce_ns38 hCR hRN hr (Minimality.B2Pos.b2_pos hCR hRN hr ha)))
-  have hML := Minimality.NSCrown2.rgt1_mixB_of_reduced Minimality.B2Pos.hb2d_mixB
-    (fun x F s t hCR hb hr hRN _ => hML' x F s t hCR hb hr hRN
-      (Minimality.Crown38.crown_reduce_ns38 hCR hRN hr
-        (Minimality.B2Pos.b2_pos hCR hRN hr (Minimality.B2Pos.a_le_one_of_L1b hCR hb.1))))
-  have hTT := Minimality.NSCrown2.rgt1_ttb_of_reduced Minimality.B2Pos.hb2d_ttb
-    (fun x F s t hCR hb hr hRN _ => hTT' x F s t hCR hb hr hRN
-      (Minimality.Crown38.crown_reduce_ns38 hCR hRN hr
-        (Minimality.B2Pos.b2_pos hCR hRN hr (Minimality.B2Pos.a_le_one_of_L1b hCR hb.1))))
-  have hD1 : ∀ (x : Fin 7 → ℝ³) (F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x) (s t : ℝ),
-      Minimality.B17Asm.B17Facts x F s t → Minimality.TailK2Close.Yf x 5 0 ≤ 1 → Minimality.B17Bridge.D1Exc x F s → False :=
-    fun x F s t hF hd hE => (Minimality.A33Rows.d1exc_le hF hd hE).elim (h38 x F s t hF)
-      (fun h => hD1' x F s t hF hd hE h.1 h.2)
-  have hS1 := fun x F s t => @Minimality.A33Rows.leaf_s1_full x F s t
-  have hS37 := fun x F s t => @Minimality.A33Rows.leaf_lt_P9 x F s t (hS37' x F s t)
-  have h1 := fun x F s t => Minimality.B17Bridge.resD1_of (h38 x F s t) (hD1 x F s t)
-  have h2 := fun x F s t => Minimality.ResS37.resS1_of_P9 (h38 x F s t) (hS1 x F s t)
-  have h6 := fun x F s t => Minimality.ResS37.resS37_of (hS37 x F s t)
-  have h3 := fun x F s t => Minimality.B17Bridge.resGt_of_open38 (h38 x F s t)
-  have h4 := fun x F s t => Minimality.B17Bridge.resLt_of_open38 (h38 x F s t)
   exact Minimality.Wire60.coreRest_of_wire (Minimality.Tie236.offRes236W_of Minimality.ExcWProof.excW_closed
-      Minimality.WallEdges.wallN2Rest_closed Minimality.WallEdges.wallN4Rest_closed) hR
-    (Minimality.B17Asm.strict_of_b17 h1 h2 h3 h4 Minimality.ResS36.resS36_closed h6)
-    Minimality.LeafE.c2ResK0R_closed hTie hRem
-    Minimality.Axis24.rgt1Empty_mixRB hML hTT
+    Minimality.WallEdges.wallN2Rest_closed Minimality.WallEdges.wallN4Rest_closed) (Minimality.A58.res236W_of_P (fun _ _ => True) hRP)
 
 /-- **Type 24 is closed**: no 7-point first-order nopert realizes the faces of type 24 (general and special
 positions).  Off the obtuse corner `OB1`: one SAT core (`T24.hasInwardMotion_offOB1`).  On `OB1`: region lemmas leave

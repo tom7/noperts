@@ -3,15 +3,8 @@ module
 public import MathlibSubset
 public import Minimality.Cell2Up025
 public import Minimality.G10Core3
-public import Minimality.G13Corner6
 public import Minimality.LCCell
-public import Minimality.OffBandShape
-public import Minimality.LamZeroRows
-public import Minimality.TailLamPos
-public import Minimality.PStarPivot36
 public import Minimality.TailK2Close
-public import Minimality.TailK2Wire
-public import Minimality.TailLam2Neg
 public import Minimality.HeadMirrorMid
 public import Minimality.Type24CoverOB1
 
@@ -119,103 +112,5 @@ theorem e23_lexAny (F : S0xFac 9 s0x_S24 x) (hq : oblX2 x 3 ≤ 1)
     · exact nEdge_lex F 7 (by decide) (by decide) (by decide)
   · -- c = 1, 0, 5, 3, 6: z(c1) = z0 < z(c2) = z5 < z(c3) = z3, z(c0) = z1 < z(c4) = z6
     exact C2Up025.robUni5_path h05 h53 h16
-
-/-! ## The depth rows `z1 < z6`, `z5 < z3` at `b` (pure cores)
-
-Signed frame Gram entries `G00 G11 G22 G01 G02 G12` (`e0, e2, e6 = x0 - x1, x2 - x1, x6 - x1`), `D = a q - b p`,
-`W = p (1 - c) - a (1 - r)`.  Rows used: R16's `346` sign at `V126` in the form `D (G11 - G12) < W (G22 - G12)`
-(`n8row`), `h7 : Vv < Uu ω3` (`G00 - G02 < ω3 (G22 - G02)`), the fourth hole row (`hole4`), OB1 and the tie. -/
-
-/-- R16's `346` sign at `V126` as a linear row in the Gram entries. -/
-theorem n8row_core {G11 G22 G12 n1 k D W : ℝ} (hk : 0 < k) (hD : 0 < D) (hnk : D * n1 = -W * k)
-    (hr16 : (G22 - G12) * n1 + (G11 - G12) * k < 0) : D * (G11 - G12) < W * (G22 - G12) := by
-  have e : D * ((G22 - G12) * n1 + (G11 - G12) * k) = k * (D * (G11 - G12) - W * (G22 - G12)) := by
-    linear_combination (G22 - G12) * hnk
-  have h1 : D * ((G22 - G12) * n1 + (G11 - G12) * k) < 0 := mul_neg_of_pos_of_neg hD hr16
-  rw [e] at h1
-  have := neg_of_mul_neg_right h1 hk.le
-  linarith
-
-/-- An instance of `n8row_core` (`k = D = 1`, `W = 2`, `n1 = -2`, `G11 = G22 = 1`, `G12 = 0`). -/
-example : (1 : ℝ) * (1 - 0) < 2 * (1 - 0) :=
-  n8row_core (G11 := 1) (G22 := 1) (G12 := 0) (n1 := -2) (k := 1) (D := 1) (W := 2) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num)
-
-/-- **`z1 < z6` at `b`**: `⟪x6 - x1, x3 - x2⟫ = p G02 + (q - 1) G12 + r G22 > 0` from `n8row` and the shape sign
-`W (p + q + r - 1) ≤ r D` (certificate `W T = r n8row + r D G11 + (r D - W (p + q + r - 1)) (-G02)`). -/
-theorem z61_core {G11 G22 G02 G12 p q r D W : ℝ} (hr : 0 < r) (hD : 0 < D) (hG11 : 0 ≤ G11) (hG22 : 0 ≤ G22)
-    (h02 : G02 ≤ 0) (htie : G02 = G12) (hn8 : D * (G11 - G12) < W * (G22 - G12))
-    (hs : W * (p + q + r - 1) ≤ r * D) : 0 < p * G02 + (q - 1) * G12 + r * G22 := by
-  subst htie
-  have hW : 0 < W := by
-    by_contra hW
-    have h1 : 0 ≤ D * (G11 - G02) := mul_nonneg hD.le (by linarith)
-    have h2 : W * (G22 - G02) ≤ 0 := mul_nonpos_of_nonpos_of_nonneg (not_lt.1 hW) (by linarith)
-    linarith
-  have key : W * (p * G02 + (q - 1) * G02 + r * G22) =
-      r * (W * (G22 - G02) - D * (G11 - G02)) + r * D * G11 + (r * D - W * (p + q + r - 1)) * (-G02) := by ring
-  have t1 : 0 < r * (W * (G22 - G02) - D * (G11 - G02)) := mul_pos hr (by linarith)
-  have t2 : 0 ≤ r * D * G11 := mul_nonneg (mul_nonneg hr.le hD.le) hG11
-  have t3 : 0 ≤ (r * D - W * (p + q + r - 1)) * (-G02) := mul_nonneg (by linarith) (by linarith)
-  have : 0 < W * (p * G02 + (q - 1) * G02 + r * G22) := by rw [key]; linarith
-  exact pos_of_mul_pos_right this hW.le
-
-/-- An instance of `z61_core` (`G11 = G22 = 1`, `G02 = G12 = 0`, `p = 3/10`, `q = 1/5`, `r = 1`, `D = 1`, `W = 2`). -/
-example : (0 : ℝ) < 3/10 * 0 + (1/5 - 1) * 0 + 1 * 1 :=
-  z61_core (G11 := 1) (G22 := 1) (G02 := 0) (G12 := 0) (p := 3/10) (q := 1/5) (r := 1) (D := 1) (W := 2)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-
-/-- **`z5 < z3` at `b`** (pure): `⟪x3 - x5, x3 - x2⟫ > 0` from `h7`, `n8row`, `hole4` with multipliers
-`l1, l2, l4 ≥ 0`, when the residual coefficients `c00 > 0`, `c11, c22, c01, c02 ≥ 0` (LP certificate; the residual
-is `c00 G00 + c11 G11 + c22 G22 + c01 (-G01) + c02 (-G02)`). -/
-theorem z53_core {G00 G11 G22 G01 G02 G12 p q r d e f o3 D W l1 l2 l4 : ℝ}
-    (hG00 : 0 < G00) (hG11 : 0 ≤ G11) (hG22 : 0 ≤ G22) (h01 : G01 ≤ 0) (h02 : G02 ≤ 0) (htie : G02 = G12)
-    (h7 : G00 - G02 < o3 * (G22 - G02)) (hn8 : D * (G11 - G12) < W * (G22 - G12))
-    (hole4 : 0 ≤ (d - 1) * G00 + f * o3 * G22 - e * -G01 - ((d - 1) * o3 + f) * -G02 - e * o3 * -G12)
-    (hl1 : 0 ≤ l1) (hl2 : 0 ≤ l2) (hl4 : 0 ≤ l4)
-    (c00 : 0 < p * (p - d) + l1 + l4 * (1 - d))
-    (c11 : 0 ≤ (q - e) * (q - 1) + l2 * D)
-    (c22 : 0 ≤ r * (r - f) - l1 * o3 - l2 * W - l4 * f * o3)
-    (c01 : 0 ≤ l4 * e - ((p - d) * (q - 1) + (q - e) * p))
-    (c02 : 0 ≤ -((p - d) * r + (r - f) * p + (q - e) * r + (r - f) * (q - 1)) + l1 * (1 - o3) + l2 * (D - W) +
-      l4 * ((d - 1) * o3 + f + e * o3)) :
-    0 < (p - d) * p * G00 + ((p - d) * (q - 1) + (q - e) * p) * G01 + (q - e) * (q - 1) * G11 +
-      ((p - d) * r + (r - f) * p) * G02 + ((q - e) * r + (r - f) * (q - 1)) * G12 + (r - f) * r * G22 := by
-  subst htie
-  have key : (p - d) * p * G00 + ((p - d) * (q - 1) + (q - e) * p) * G01 + (q - e) * (q - 1) * G11 +
-      ((p - d) * r + (r - f) * p) * G02 + ((q - e) * r + (r - f) * (q - 1)) * G02 + (r - f) * r * G22 =
-      l1 * (o3 * (G22 - G02) - (G00 - G02)) + l2 * (W * (G22 - G02) - D * (G11 - G02)) +
-      l4 * ((d - 1) * G00 + f * o3 * G22 - e * -G01 - ((d - 1) * o3 + f) * -G02 - e * o3 * -G02) +
-      (p * (p - d) + l1 + l4 * (1 - d)) * G00 + ((q - e) * (q - 1) + l2 * D) * G11 +
-      (r * (r - f) - l1 * o3 - l2 * W - l4 * f * o3) * G22 +
-      (l4 * e - ((p - d) * (q - 1) + (q - e) * p)) * (-G01) +
-      (-((p - d) * r + (r - f) * p + (q - e) * r + (r - f) * (q - 1)) + l1 * (1 - o3) + l2 * (D - W) +
-        l4 * ((d - 1) * o3 + f + e * o3)) * (-G02) := by ring
-  rw [key]
-  have t1 : 0 ≤ l1 * (o3 * (G22 - G02) - (G00 - G02)) := mul_nonneg hl1 (by linarith)
-  have t2 : 0 ≤ l2 * (W * (G22 - G02) - D * (G11 - G02)) := mul_nonneg hl2 (by linarith)
-  have t3 := mul_nonneg hl4 hole4
-  have t4 := mul_pos c00 hG00
-  have t5 := mul_nonneg c11 hG11
-  have t6 := mul_nonneg c22 hG22
-  have t7 := mul_nonneg c01 (neg_nonneg.2 h01)
-  have t8 := mul_nonneg c02 (neg_nonneg.2 h02)
-  linarith
-
-/-- An instance of `z53_core` (`G` = identity, `p = r = 1`, `q = d = f = 1/2`, `e = 2`, `ω3 = 2`, `D = 1`, `W = 2`,
-`l = 0`). -/
-example : (0 : ℝ) < (1 - 1/2) * 1 * 1 + ((1 - 1/2) * (1/2 - 1) + (1/2 - 2) * 1) * 0 + (1/2 - 2) * (1/2 - 1) * 1 +
-    ((1 - 1/2) * 1 + (1 - 1/2) * 1) * 0 + ((1/2 - 2) * 1 + (1 - 1/2) * (1/2 - 1)) * 0 + (1 - 1/2) * 1 * 1 :=
-  z53_core (G00 := 1) (G11 := 1) (G22 := 1) (G01 := 0) (G02 := 0) (G12 := 0) (p := 1) (q := 1/2) (r := 1)
-    (d := 1/2) (e := 2) (f := 1/2) (o3 := 2) (D := 1) (W := 2) (l1 := 0) (l2 := 0) (l4 := 0)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num)
-
-/-! ## The named shape signs -/
-
-/-! ## Bridges -/
-
-/-! ## The slice closer -/
 
 end Minimality.U36

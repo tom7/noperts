@@ -2,7 +2,8 @@ module
 
 public import MathlibSubset
 public import Minimality.A635
-public import Minimality.Edge02
+public import Minimality.B17Bridge
+public import Minimality.WallU36
 
 @[expose] public section
 
@@ -10,6 +11,8 @@ set_option autoImplicit false
 
 /-!
 # A46: `Res236W` (Cell 1), the Gram exceptions and the tie-safe closer
+
+`V126 = capView x 0 (Y+k) (X+k)`, the view along the altitude of the face `126` (see `A635`).
 
 1. the Gram exceptions `j > X+i+k`, `i > Y+j+k` are impossible (A8.pkg2 caps + HoleRows), so
    `N2.V126 < 0 ∧ N4.V126 < 0` (`n2n4_neg`);
@@ -93,9 +96,5 @@ theorem cap_second {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x 
   have := cap_first hCR' (by rw [y31]; exact hr) (by rw [y32]; exact hq) (w := w)
     (by rw [y30, y31, y32]; linarith)
   rwa [gm_pi24_02', gm_pi24_00'] at this
-
-/-! ### 2. the K3-failed sign: `h5 >= 1`, `h3 > 1`, no alternation -/
-
-/-! ### 3. the tie-safe closer when `N3.V126 < 0` -/
 
 end Minimality.A46

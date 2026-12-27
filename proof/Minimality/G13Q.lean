@@ -9,24 +9,16 @@ public import Minimality.EdgeOrient24
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13Q: A366 Section 1, `q > 1` on `BoxR3 /\ LC012Fail(mirror)` (and `r > 1`, C2, C3)
-
-Pure real lemmas first (`hX_pos`, `id_q`, `r_gt_one_pure`, `h3_lt_one_pure`), then frame forms.
-Everything is proved at the point `y` (the mirror side of A366); `q_gt_one_of_boxR3_fail` is `y = x ∘ pi24`.
+# Type 24: the frame coordinates of the mirror image
 -/
 
 namespace Minimality.G13Q
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT
-  Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
-  Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
-  Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-  Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal
-  Minimality.ChainAssembly Minimality.ChainTails13
-  Minimality.ViewA
-
-/-! ### Pure real lemmas -/
+open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.T24.Sym
+  Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012 Minimality.FootView012b
+  Minimality.CoverOB1 Minimality.T24.Corner Minimality.T24.Z0 Minimality.T24.ChamberAssembly Minimality.FootView126
+  Minimality.FootView025 Minimality.ChainAssembly Minimality.ChainTails13 Minimality.ViewA
 
 /-! ### Frame forms -/
 

@@ -6,21 +6,13 @@ public import Minimality.PivotSpinOB1
 public import Minimality.Type24HoleStatement
 public import Minimality.Type24BeltCell
 public import Minimality.SplitEdgePlane
-public import Minimality.Type24HoleAtlas
 public import Minimality.MonoCorner
+public import Minimality.Q4Lex
 
 /-!
-# OB1 cover certificates: a per-shape closure statement
+# The Gram matrix of a corner frame
 
-`ob1_cover`: an OB1 metric `G` (positive definite, nonpositive off-diagonal entries), a finite family of
-"pivot" rows `C t` (one-row leaves: `0 < ⟨G, C t⟩ → P`), a finite family of instance leaves `j`
-(conjunctions of rows: `(∀ r, 0 < ⟨G, M j r⟩) → P`), optional cut rows `Lc i` with `0 ≤ ⟨G, Lc i⟩`
-(a piece of a cover), and for every choice `e` of one row per instance (the row that fails) a Farkas
-certificate: nonnegative weights with `∑ α C + ∑ μ M (e ·) - ∑ λ Lc` in the OB1 dual cone.  Then `P`.
-
-`ob1_frame_cover`: the same at the Gram matrix of a corner frame of `x` (`frameGram`); `inner_frameGram`
-turns every Euclidean depth row `⟪x i - x j, x k - x l⟫` into `⟨frameGram, outerM ..⟩`, and
-`pivLeaf_frame` is the one-row PIV leaf for a pivot triple in frame coordinates.
+`frameGram x v p q r` has the inner products of the edges from `v` to `p`, `q`, `r`; it is positive definite if they are independent.
 -/
 
 set_option autoImplicit false
@@ -33,82 +25,11 @@ open Finset Matrix
 open scoped RealInnerProductSpace
 open Minimality.RimCell Minimality.Frame Minimality.CornerEQ
 
-/-- the trace pairing `⟨G, M⟩ = ∑ G_ab M_ab` -/
-def pairG (G M : Fin 3 → Fin 3 → ℝ) : ℝ := ∑ a, ∑ b, G a b * M a b
-
-/-- the OB1 dual-cone condition (sufficient for `0 < ⟨G, S⟩` on every OB1 metric `G`) -/
-def DualOK (S : Fin 3 → Fin 3 → ℝ) : Prop :=
-  (∀ a, 0 ≤ S a a) ∧ (∃ a, 0 < S a a) ∧ ∀ a b, a ≠ b → S a b ≤ Real.sqrt (S a a * S b b)
-
-/-- rational-friendly form of `DualOK` (no square root): each off-diagonal entry is `≤ 0` or its
-square is at most the product of the two diagonal entries -/
-private theorem dualOK_of_sq (S : Fin 3 → Fin 3 → ℝ) (h1 : ∀ a, 0 ≤ S a a) (h2 : ∃ a, 0 < S a a)
-    (h3 : ∀ a b, a ≠ b → S a b ≤ 0 ∨ S a b ^ 2 ≤ S a a * S b b) : DualOK S := by
-  refine ⟨h1, h2, fun a b hab => ?_⟩
-  rcases h3 a b hab with h | h
-  · exact h.trans (Real.sqrt_nonneg _)
-  · exact Real.le_sqrt_of_sq_le h
-
-private theorem pairG_add_sub (G P Q R : Fin 3 → Fin 3 → ℝ) :
-    pairG G (fun a b => P a b + Q a b - R a b) = pairG G P + pairG G Q - pairG G R := by
-  simp only [pairG, Fin.sum_univ_three]; ring
-
-private theorem pairG_sum {T : Type*} (G : Fin 3 → Fin 3 → ℝ) (s : Finset T) (c : T → ℝ)
-    (F : T → Fin 3 → Fin 3 → ℝ) :
-    pairG G (fun a b => ∑ t ∈ s, c t * F t a b) = ∑ t ∈ s, c t * pairG G (F t) := by
-  simp only [pairG, Fin.sum_univ_three, Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun t _ => ?_
-  ring
-
-/-- **OB1 cover theorem (abstract form).**  Conclusion: any proposition `P` that every leaf proves. -/
-private theorem ob1_cover {ι κ ν : Type*} [Fintype ι] [Fintype κ] [Fintype ν] (P : Prop)
-    (G : Fin 3 → Fin 3 → ℝ)
-    (hquad : ∀ r : Fin 3 → ℝ, r ≠ 0 → 0 < ∑ a, ∑ b, r a * G a b * r b)
-    (hGo : ∀ a b, a ≠ b → G a b ≤ 0)
-    (Lc : ν → Fin 3 → Fin 3 → ℝ) (hcut : ∀ i, 0 ≤ pairG G (Lc i))
-    (C : ι → Fin 3 → Fin 3 → ℝ) (hpiv : ∀ t, 0 < pairG G (C t) → P)
-    (Rw : κ → Type*) [∀ j, Fintype (Rw j)] (M : ∀ j, Rw j → Fin 3 → Fin 3 → ℝ)
-    (hleaf : ∀ j, (∀ r, 0 < pairG G (M j r)) → P)
-    (hcert : ∀ e : ∀ j, Rw j, ∃ (α : ι → ℝ) (μ : κ → ℝ) (lam : ν → ℝ),
-      (∀ t, 0 ≤ α t) ∧ (∀ j, 0 ≤ μ j) ∧ (∀ i, 0 ≤ lam i) ∧
-        DualOK (fun a b => ∑ t, α t * C t a b + ∑ j, μ j * M j (e j) a b - ∑ i, lam i * Lc i a b)) :
-    P := by
-  classical
-  by_contra hP
-  have hC : ∀ t, pairG G (C t) ≤ 0 := fun t => not_lt.1 fun h => hP (hpiv t h)
-  have hM : ∀ j, ∃ r, pairG G (M j r) ≤ 0 := fun j => by
-    by_contra h
-    push Not at h
-    exact hP (hleaf j h)
-  choose e he using hM
-  obtain ⟨α, μ, lam, hα, hμ, hlam, hd, hex, hp⟩ := hcert e
-  have hpos := trace_pos_sqrt G _ hquad hGo hd hex hp
-  have e1 : ∑ a, ∑ b, G a b *
-      (∑ t, α t * C t a b + ∑ j, μ j * M j (e j) a b - ∑ i, lam i * Lc i a b) =
-      ∑ t, α t * pairG G (C t) + ∑ j, μ j * pairG G (M j (e j)) - ∑ i, lam i * pairG G (Lc i) := by
-    have := pairG_add_sub G (fun a b => ∑ t, α t * C t a b) (fun a b => ∑ j, μ j * M j (e j) a b)
-      (fun a b => ∑ i, lam i * Lc i a b)
-    rw [pairG_sum, pairG_sum, pairG_sum] at this
-    exact this
-  rw [e1] at hpos
-  have h1 : ∑ t, α t * pairG G (C t) ≤ 0 :=
-    Finset.sum_nonpos fun t _ => mul_nonpos_of_nonneg_of_nonpos (hα t) (hC t)
-  have h2 : ∑ j, μ j * pairG G (M j (e j)) ≤ 0 :=
-    Finset.sum_nonpos fun j _ => mul_nonpos_of_nonneg_of_nonpos (hμ j) (he j)
-  have h3 : 0 ≤ ∑ i, lam i * pairG G (Lc i) :=
-    Finset.sum_nonneg fun i _ => mul_nonneg (hlam i) (hcut i)
-  linarith
-
-/-! ### The frame Gram matrix of a corner -/
-
 variable {n : ℕ}
 
 /-- the Gram matrix of the corner frame `(x p - x v, x q - x v, x r - x v)` -/
 noncomputable def frameGram (x : Fin n → ℝ³) (v p q r : Fin n) (a b : Fin 3) : ℝ :=
   ⟪x (![p, q, r] a) - x v, x (![p, q, r] b) - x v⟫
-
-/-- the row matrix of a depth row `⟪U, W⟫` in frame coordinates -/
-def outerM (u w : Fin 3 → ℝ) (a b : Fin 3) : ℝ := u a * w b
 
 theorem frameGram_eq (x : Fin n → ℝ³) (v p q r : Fin n) (a b : Fin 3) :
     frameGram x v p q r a b = ((frameE x v p q r)ᵀ * frameE x v p q r) a b :=
@@ -132,62 +53,6 @@ theorem frameGram_quad (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (frameE x v
     have := gram_pos _ hd hw
     simpa using this
   · exact gram_pos _ hpos hw
-
-/-- **Depth rows in frame coordinates.**  Every Euclidean inner product of vertex differences is the
-trace pairing of the frame Gram matrix with an outer product of frame-coordinate differences. -/
-theorem inner_frameGram (x : Fin n → ℝ³) (v p q r : Fin n) (hE : (frameE x v p q r).det ≠ 0)
-    (i j k l : Fin n) :
-    ⟪x i - x j, x k - x l⟫ = pairG (frameGram x v p q r)
-      (outerM (frameY x v p q r i - frameY x v p q r j) (frameY x v p q r k - frameY x v p q r l)) := by
-  have hsub : ∀ s t : Fin n, x s - x t = emb (frameE x v p q r)
-      (frameY x v p q r s - frameY x v p q r t) := fun s t => by
-    rw [frame_eq x v p q r hE s, frame_eq x v p q r hE t]
-    simp only [emb, mulVec_sub, WithLp.toLp_sub]
-    abel
-  rw [hsub i j, hsub k l, inner_emb]
-  simp only [pairG, outerM, frameGram_eq, mulVec, dotProduct, Fin.sum_univ_three]
-  ring
-
-/-! ### An edge-view instance as a cover leaf -/
-
-section EdgeLeaf
-
-open Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
-
-end EdgeLeaf
-
-/-! ### Satisfiability: an explicit instance of `ob1_cover` -/
-
-/-- Toy instance at the identity metric: one pivot row `C = [[1,1,0],[1,0,0],[0,0,0]]`, one instance
-with two rows; every choice of a failing row has a certificate (the first choice needs the square-root
-form of the dual cone: `S_01 = 1 > 0`). -/
-example : True := by
-  let G : Fin 3 → Fin 3 → ℝ := fun a b => if a = b then 1 else 0
-  let C : Unit → Fin 3 → Fin 3 → ℝ := fun _ => !![1, 1, 0; 1, 0, 0; 0, 0, 0]
-  let M : Unit → Fin 2 → Fin 3 → Fin 3 → ℝ := fun _ r => if r = 0 then !![0, 0, 0; 0, 1, 0; 0, 0, 0]
-    else !![0, 0, 0; 0, 0, 0; 0, 0, 1]
-  have := ob1_cover True G (fun w hw => by
-      have : w 0 ^ 2 + w 1 ^ 2 + w 2 ^ 2 > 0 := by
-        by_contra h
-        apply hw
-        funext i; fin_cases i <;> simp <;> nlinarith [sq_nonneg (w 0), sq_nonneg (w 1), sq_nonneg (w 2)]
-      simp [G, Fin.sum_univ_three]; nlinarith)
-    (by intro a b hab; simp [G, hab]) (ν := Empty) (fun i => i.elim) (fun i => i.elim)
-    C (fun _ _ => trivial) (fun _ => Fin 2) M (fun _ _ => trivial) (fun e => by
-      rcases Fin.exists_fin_two.mp ⟨e (), rfl⟩ with h | h
-      · refine ⟨fun _ => 1, fun _ => 1, fun i => i.elim, fun _ => zero_le_one, fun _ => zero_le_one,
-          fun i => i.elim, dualOK_of_sq _ ?_ ⟨0, ?_⟩ ?_⟩
-        · intro a; fin_cases a <;> simp [C, M, h]
-        · simp [C, M, h]
-        · intro a b hab
-          fin_cases a <;> fin_cases b <;> simp at hab <;> simp [C, M, h]
-      · refine ⟨fun _ => 0, fun _ => 1, fun i => i.elim, fun _ => le_rfl, fun _ => zero_le_one,
-          fun i => i.elim, dualOK_of_sq _ ?_ ⟨2, ?_⟩ ?_⟩
-        · intro a; fin_cases a <;> simp [C, M, h]
-        · simp [C, M, h]
-        · intro a b hab
-          fin_cases a <;> fin_cases b <;> simp at hab <;> simp [C, M, h])
-  trivial
 
 end
 

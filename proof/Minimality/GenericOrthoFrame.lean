@@ -47,26 +47,4 @@ theorem det3_mul_det3_ortho (u v w a b c : ℝ³) :
   simp only [det3_expand, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   ring
 
-section frame
-variable {f : Fin 3 → ℝ³} (hf : ∀ i j, i ≠ j → ⟪f i, f j⟫ = 0)
-
-end frame
-
-/-! ### Frames from tied edges at a corner -/
-
-/-! ### Facet normals against a frame axis -/
-
-section facets
-variable {m n : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
-
-theorem facet_inner_zero (F : S0xFac m S x) (t : Fin m) {i j : Fin n}
-    (hi : i ∈ S t) (hj : j ∈ S t) : ⟪F.N t, x i - x j⟫ = 0 := by
-  rw [F.inner_sub, F.zero t i hi, F.zero t j hj]; simp
-
-theorem facet_inner_neg (F : S0xFac m S x) (t : Fin m) {i j : Fin n}
-    (hi : i ∉ S t) (hj : j ∈ S t) : ⟪F.N t, x i - x j⟫ < 0 := by
-  rw [F.inner_sub, F.zero t j hj]; simpa using F.neg t i hi
-
-end facets
-
 end Minimality.Gen

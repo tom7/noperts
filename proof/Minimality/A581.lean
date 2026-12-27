@@ -25,8 +25,6 @@ open Minimality.LexCell Minimality.LC126Red Minimality.R16Lex Minimality.TailK2C
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ### Step A: facet `0345` up at `x2 - x6` on `R13` -/
-
 /-! ### Facet signs at `u = x2 - x6` and the tilts `±(x0 - x1)` -/
 
 /-- Facet `236` at `x0 - x1`: down iff `q + r > 1` (`ω3 > 0`). -/
@@ -42,15 +40,5 @@ theorem n7_tilt (F : S0xFac 9 s0x_S24 x) (h3 : 0 < omega3 x) : ⟪F.N 7, x 0 - x
   by_contra hn
   push Not at hn
   nlinarith [mul_nonneg hp.le hn, mul_pos hqr hk]
-
-/-- Facet `126` at `x0 - x1`: down. -/
-theorem n5_tilt (F : S0xFac 9 s0x_S24 x) : ⟪F.N 5, x 0 - x 1⟫ < 0 := by
-  have := up_of_mem F (t := 5) (i := 1) (j := 0) (by decide) (by decide)
-  have e : x 0 - x 1 = -(x 1 - x 0) := by abel
-  rw [e, inner_neg_right]; linarith
-
-/-! ### Consumer form on `R13` (conditional on the `z4` comparison) -/
-
-/-! ### The R16 tie residue: view `x0 - x6`, tilt `x2 - x1`, `σ6 > 0` -/
 
 end Minimality.A581

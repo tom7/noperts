@@ -10,8 +10,7 @@ set_option linter.unusedSimpArgs false
 /-!
 # RimBridge24: shared rim-bridge helpers for type-24 views
 
-One public copy of the helpers that `G13ViewA2`, `W7Mid`, `W6Circle`, `W6Views` used to carry as private copies
-(originally from `CircleViews2`): facing signs along a rim edge to lex-positive edge determinants, and the
+Facing signs along a rim edge to lex-positive edge determinants, and the
 resulting `HasInwardMotion` bridges `hasInwardMotion_of_rimFacings` / `rimAny`.  (Named `RimBridge24` since `RimBridge` is the
 generic S0xFac version.)
 -/

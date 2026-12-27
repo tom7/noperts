@@ -150,10 +150,6 @@ theorem a349_noTwoMax5 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 <
     | exact (n4 hi).elim | exact (n4 hj).elim
     | exact (n13 ⟨hi.2, hj.1⟩).elim | exact (n13 ⟨hj.2, hi.1⟩).elim
 
-/-! ### 3. m3 (disjunct 7 of `LC012Fail`) -/
-
-/-! ### 4. Generic `BoxL1b` -/
-
 /-- Pure-real core of `N8.V < 0` on `BoxL1`: `(A, B)` in the cone spanned by the endpoint vectors
 `(p, O3)` and `(O4, b)`, where `N8` evaluates to `(r - 1) f8(x2) < 0` and `(c - 1) f8(x0) < 0`. -/
 private theorem n8_pure {u0 u2 k p q r a b c A B : ℝ} (h80 : u0 - k < 0) (h82 : u2 - k < 0)

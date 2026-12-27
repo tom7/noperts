@@ -1,8 +1,8 @@
 module
 
-public import Minimality.Type24FacetCapView
 public import Minimality.Type24ViewGen
 public import Minimality.Type24CoverK836Cell
+public import Minimality.GenericOrthoFrame
 
 /-!
 # Type24TailCerts
@@ -19,10 +19,9 @@ set_option relaxedAutoImplicit false
 set_option maxHeartbeats 1000000
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1
-  Minimality.CoverOB1.K836Cell Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
-  Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell
-  Minimality.T24.TieFighter Minimality.LexCell
+open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverOB1.K836Cell
+  Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24 Minimality.T24.M4
+  Minimality.LexCell
 
 namespace Minimality.T24.TailCerts
 
@@ -94,9 +93,5 @@ theorem frameY_eq_obl {x : Fin 7 → ℝ³} (hE : (frameE x 1 0 2 6).det ≠ 0) 
           rw [hmul]
     _ = ![oblX0 x v, oblX2 x v, oblX6 x v] :=
           inv_mulVec_cancel' hE _
-
-/-! ### 2. Signs of `dr240, ds240, dr418, ds418` and `halign` on `T` -/
-
-/-! ### 3. Open `PivValid` literals + `tailCert_240_of_T` and `tailCert_418_of_T` -/
 
 end Minimality.T24.TailCerts

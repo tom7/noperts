@@ -2,33 +2,27 @@ module
 
 public import MathlibSubset
 public import Minimality.G13Assembly2
-public import Minimality.G13Kill
 
 @[expose] public section
 
 set_option linter.unusedSimpArgs false
 
 /-!
-# G13Tie: `g13_generic` with `1 < c` as the only use of `LC012Fail`, and the tie residuals re-posed
+# Type 24: `⟪N 4, V012⟫ ≤ 0` on `CoreRestDomain`
 -/
 
 namespace Minimality.G13Tie
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT
-  Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
-  Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
-  Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-  Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal
-  Minimality.ChainAssembly Minimality.ChainTails2
-  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails13
-  Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
-  Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2
+open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.T24.Sym
+  Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012 Minimality.FootView012b
+  Minimality.CoverOB1 Minimality.T24.Corner Minimality.T24.Z0 Minimality.T24.ChamberAssembly Minimality.FootView126
+  Minimality.FootView025 Minimality.ChainAssembly Minimality.ChainTails3 Minimality.ChainTails13 Minimality.ViewA
+  Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.G13Generic Minimality.G13Assembly2
 
 variable {x : Fin 7 → ℝ³}
 
-/-- `g13_generic` with `LC012Fail`, `N7.V < 0`, `G13N8b1` replaced by `1 < c`: the ONLY place the
-Fail pattern is used is to get `c > 1`; view A itself needs `N4.V > 0`, `c > 1`, weak NoAlt, NoTwoMax5. -/
+/-- View A closes `N4.V > 0` and `c > 1`. -/
 private theorem g13_generic_c (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
     (hCR : CoreRestDomain x F s t) (hf4 : 0 < ⟪F.N 4, V012 x⟫) (hc : 1 < Yf x 4 2)
     (hW : G13WeakNoAlt x) (hM : G13NoTwoMax5Hyp x F) : HasInwardMotion (univ.image x) := by

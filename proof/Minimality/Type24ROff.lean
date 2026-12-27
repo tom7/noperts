@@ -14,8 +14,8 @@ set_option maxHeartbeats 800000
 
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
-  Minimality.Split Minimality.T24.M4 Minimality.T24.A7 Minimality.T24.Sym
+open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell Minimality.Split
+  Minimality.T24.M4 Minimality.T24.Sym
 
 /-!
 # Type 24: S7 `offOB1_closed` on `R_off`

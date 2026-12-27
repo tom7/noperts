@@ -950,7 +950,7 @@ private theorem frameVals_of_fac (F : S0xFac 9 s0x_S24 x) : FrameVals x := by
 noncomputable def cfgOf (x : Fin 7 → ℝ³) (s t : ℝ) : Cfg :=
   ⟨oblX0 x 4, oblX2 x 4, oblX6 x 4, oblX0 x 5, oblX2 x 5, oblX6 x 5, s, t⟩
 
-/-- coordinates of `x3` (these follow from `hx3` by `Minimality.T24.TailHinge.frameY_hx3` / `coords3`). -/
+/-- coordinates of `x3` (these follow from `hx3` by `Minimality.T24.TailHinge.frameY_hx3`). -/
 structure Rel3 (x : Fin 7 → ℝ³) (s t : ℝ) : Prop where
   r0 : oblX0 x 3 = 1 + s * (oblX0 x 4 - 1) + t * (oblX0 x 5 - 1)
   r1 : oblX2 x 3 = s * oblX2 x 4 + t * oblX2 x 5
@@ -1125,21 +1125,6 @@ private theorem pos_of_facts {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Fact
   · simp only [gF4, cfgY]; nlinarith [c4]
   · simp only [gH6, cfgY]; nlinarith [f6]
   · simp only [gD4, cfgY]; nlinarith [d4]
-
-/-- **(2)+(3) in `frameY` coordinates**: `Y = frameY x 1 0 2 6`, `p q r = Y 3`, `(a..f) = Y 4, Y 5`. -/
-theorem noCellIneqs_frameY {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s)
-    (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) (h : ¬ FacetCellF F) :
-    NoCellIneqs (cfgY (frameY x 1 0 2 6) s t) := by
-  have H := facts_of_fac F hs ht hx3
-  have hE := frameE_det_ne_of_fac F
-  have hc : cfgOf x s t = cfgY (frameY x 1 0 2 6) s t := by
-    simp [cfgOf, cfgY, frameY_eq_obl hE]
-  have c := coords_of_facts H
-  simp only [frameY_eq_obl hE] at c
-  simp at c
-  have hr : Rel3 x s t := ⟨c.1, c.2.1, c.2.2⟩
-  rw [← hc]
-  exact noCellIneqs_of_not_facetCell F (frameVals_of_fac F) hr (by rw [hc]; exact pos_of_facts H) h
 
 /-- satisfiability: a shape with `Pos` (and the inequalities `A..F, H, I`). -/
 example : Pos (⟨9/4, 1, 9/4, 7/4, 2, 3/2, 7/4, 3/2⟩ : Cfg) := by

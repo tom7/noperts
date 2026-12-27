@@ -16,10 +16,6 @@ open Minimality.RimCell Minimality.CoverOB1 Minimality.TailR0Cells Minimality.Fr
 open Minimality.FootView012 Minimality.FootView012b
 open Minimality.T24.TailCerts
 
-/-! ### 1. Named sub-step obligations (where `FootView012` defs are opaque across modules) -/
-
-/-! ### 2. Sub-step (3): Full proof of `LC012Fail x F → HeadCE1Exc2 x F` from head facts -/
-
 /-- `b3 (x ∘ pi24) = Yf x 3 2` when `frameE` is invertible. -/
 public theorem b3_pi24_eq_yf32 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     b3 (x ∘ pi24) = Yf x 3 2 := by
@@ -52,7 +48,5 @@ public theorem b3_pi24_eq_yf32 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
   have hinj := emb_injective hE hemb
   have h1 := congrFun hinj 2
   simpa [b3, Yf, Matrix.cons_val] using h1
-
-/-! ### 3. Sub-steps (4) & (5): `v012_bridge_head`, `HeadCE1Rup5`, and `headSelf2_of_5` -/
 
 end Minimality.FootView012c

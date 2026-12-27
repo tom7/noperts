@@ -16,17 +16,14 @@ set_option linter.unusedSimpArgs false
 namespace Minimality.G13FinalProof
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT
-  Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
-  Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
-  Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-  Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal
-  Minimality.ChainAssembly Minimality.ChainTails2
-  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails13
-  Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
-  Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2 Minimality.G13Tie Minimality.G13Q
-  Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge Minimality.ViewP
-  Minimality.EdgeOrient24 Minimality.G13TieProof Minimality.G13TieCProof Minimality.G13NoAlt Minimality.HeadAltitude Minimality.T24.ResidueRows
+open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.T24.Sym
+  Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012 Minimality.FootView012b
+  Minimality.CoverOB1 Minimality.T24.Corner Minimality.T24.Z0 Minimality.T24.ChamberAssembly Minimality.FootView126
+  Minimality.FootView025 Minimality.ChainAssembly Minimality.ChainTails3 Minimality.ChainTails13 Minimality.ViewA
+  Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.G13Generic Minimality.G13Assembly2
+  Minimality.G13Tie Minimality.G13Q Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24
+  Minimality.RimBridge Minimality.ViewP Minimality.EdgeOrient24 Minimality.G13TieProof Minimality.G13TieCProof
+  Minimality.G13NoAlt Minimality.HeadAltitude Minimality.T24.ResidueRows
 
 variable {x : Fin 7 → ℝ³}
 
@@ -142,8 +139,6 @@ private theorem r_gt_c_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRes
       rw [hh3, hh4]; ring
     rw [this]; exact hid
   exact r_gt_c_pure hc hr h31 h34 hD
-
-/-! ### 3. The slivers are empty -/
 
 /-! ### 4. NoTwoMax5 -/
 
@@ -331,7 +326,5 @@ private theorem g13WeakNoAlt_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : C
 theorem g13Props_of_b1 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ HasInwardMotion (univ.image x)) (hb : G13b1 x F) : G13Props x F :=
   ⟨g13WeakNoAlt_of_b1 F hCR hR hb, g13NoTwoMax5_of_b1 F hCR hR hb⟩
-
-/-! ### 6. Assembly -/
 
 end Minimality.G13FinalProof

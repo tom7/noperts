@@ -3,17 +3,12 @@ module
 public import Minimality.FaceTieBridge
 public import Minimality.ResidueRows
 public import Minimality.FaceCircleClosed
-public import Minimality.SeamInstances
-public import Minimality.SeamRouteFrame
-public import Minimality.MidG0SeamS
-public import Minimality.K02General
-public import Minimality.SeamRouteLits
-public import Minimality.SeamRowC05264
 public import MathlibSubset
-public import Minimality.SeamCovers
-public import Minimality.Type24A1Tie
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+public import Minimality.MidAssembly
+public import Minimality.NoCell24
+public import Minimality.ViewSOS
 
 @[expose] public section
 
@@ -178,29 +173,5 @@ theorem hasInwardMotion_edgeOn_closedTie' (F : S0xFac m S x) (hx : Function.Inje
     rcases hD I hIT t ht with h | h
     · exact Or.inr ⟨hZd t h, hdO.1.2 t h⟩
     · exact Or.inl h
-
-end Minimality.SeamT1Pos
-
-namespace Minimality.SeamT1Pos
-open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
-  Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
-
-  Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
-  Minimality.MidG0SeamS Minimality.EdgeTieBridge
-  Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
-  Minimality.TailFlipFacet Minimality.SeamRoute3
-  Minimality.T24.A1
-
-
-
-set_option maxHeartbeats 1000000
-
-/-! ### Seam view 32 at `t = 1`, `kappa > 0` -/
-
-section lits
-variable {x : Fin 7 → ℝ³} {B A s t : ℝ}
-
-end lits
 
 end Minimality.SeamT1Pos

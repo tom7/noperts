@@ -1,10 +1,7 @@
 module
 
 public import Minimality.LexCell
-public import Minimality.TailK2Closed
 public import MathlibSubset
-public import Minimality.TailClassALits
-public import Minimality.TailK1cTies
 public import Minimality.RimCellClosed
 public import Minimality.TailR0Cells
 
@@ -14,12 +11,9 @@ set_option autoImplicit false
 set_option maxHeartbeats 4000000
 
 /-!
-# Head altitude closer `AltA12t` (wall 126, rim `0 4 6 2 5`)
+# Type 24: the facet functions along vectors in the frame at vertex `1`
 
-View `B = β (x2 - x1) + γ (x6 - x1)` with `β = G22 - G12`, `γ = G11 - G12` (`G = Gm x`): it lies on
-the facet-126 wall and `⟪x2 - x1, B⟫ = ⟪x6 - x1, B⟫ = D12`.  Depths (relative to `x1`):
-`-g0 Y_j0 + D12 (Y_j1 + Y_j2)`.  The tie `x2 = x6` is broken along `±(x2 - x6)` (the wall
-direction orthogonal to `B`), facet 5 is decided at the third level by `x0 - x1`.
+`facPhi`: the value along a combination of the axes (`inner_N_frame`).
 -/
 
 namespace Minimality.HeadAltitude
@@ -30,60 +24,6 @@ open Finset Matrix Minimality Minimality.H21 Minimality.RimCell Minimality.LexCe
   Minimality.TailK2Close Minimality.T24.TailCerts Minimality.TailR0Cells
 
 variable {x : Fin 7 → ℝ³}
-
-/-! ### 0. Lexicographic order on triples and 5-cycles -/
-
-/-- Lex lexKey3 of a triple. -/
-def lexKey3 (p : ℝ × ℝ × ℝ) : ℝ ×ₗ (ℝ ×ₗ ℝ) := toLex (p.1, toLex (p.2.1, p.2.2))
-
-theorem lexLt3_iff_key (p q : ℝ × ℝ × ℝ) : LexLt3 p q ↔ lexKey3 p < lexKey3 q := by
-  unfold LexLt3 LexPos3 lexKey3
-  rw [Prod.Lex.toLex_lt_toLex, Prod.Lex.toLex_lt_toLex]
-  simp only [sub_pos, sub_eq_zero]
-  constructor
-  · rintro (h | ⟨h1, h | ⟨h2, h⟩⟩)
-    · exact Or.inl h
-    · exact Or.inr ⟨h1.symm, Or.inl h⟩
-    · exact Or.inr ⟨h1.symm, Or.inr ⟨h2.symm, h⟩⟩
-  · rintro (h | ⟨h1, h | ⟨h2, h⟩⟩)
-    · exact Or.inl h
-    · exact Or.inr ⟨h1.symm, Or.inl h⟩
-    · exact Or.inr ⟨h1.symm, Or.inr ⟨h2.symm, h⟩⟩
-
-private theorem z5_cases : ∀ B : ZMod 5, B = 0 ∨ B = 1 ∨ B = 2 ∨ B = 3 ∨ B = 4 := by decide
-
-private theorem z5_table :
-    (1 : ZMod 5) + 1 = 2 ∧ (1 : ZMod 5) + 2 = 3 ∧ (1 : ZMod 5) + 3 = 4 ∧ (1 : ZMod 5) + 4 = 0 ∧
-    (2 : ZMod 5) + 1 = 3 ∧ (2 : ZMod 5) + 2 = 4 ∧ (2 : ZMod 5) + 3 = 0 ∧ (2 : ZMod 5) + 4 = 1 ∧
-    (3 : ZMod 5) + 1 = 4 ∧ (3 : ZMod 5) + 2 = 0 ∧ (3 : ZMod 5) + 3 = 1 ∧ (3 : ZMod 5) + 4 = 2 ∧
-    (4 : ZMod 5) + 1 = 0 ∧ (4 : ZMod 5) + 2 = 1 ∧ (4 : ZMod 5) + 3 = 2 ∧ (4 : ZMod 5) + 4 = 3 := by
-  decide
-
-/-- No alternating quadruple on a 5-cycle with `k1 < k2 < k3`, `k0 < k2`, `k0 < k1 ∨ k0 < k4`. -/
-private theorem noAlt5 {α : Type*} [LinearOrder α] (k : ZMod 5 → α)
-    (h12 : k 1 < k 2) (h23 : k 2 < k 3) (h02 : k 0 < k 2) (h0 : k 0 < k 1 ∨ k 0 < k 4)
-    (B : ZMod 5) (b c d : ℕ) (hb : 0 < b) (hbc : b < c) (hcd : c < d) (hd : d < 5) :
-    k B < k (B + b) ∨ k (B + c) < k (B + b) ∨ k B < k (B + d) ∨ k (B + c) < k (B + d) := by
-  obtain ⟨t11, t12, t13, t14, t21, t22, t23, t24, t31, t32, t33, t34, t41, t42, t43, t44⟩ :=
-    z5_table
-  have hbcd : (b = 1 ∧ c = 2 ∧ d = 3) ∨ (b = 1 ∧ c = 2 ∧ d = 4) ∨ (b = 1 ∧ c = 3 ∧ d = 4) ∨
-      (b = 2 ∧ c = 3 ∧ d = 4) := by omega
-  by_contra hcon
-  simp only [not_or, not_lt] at hcon
-  obtain ⟨g1w, g2w, g3, g4⟩ := hcon
-  rcases z5_cases B with rfl | rfl | rfl | rfl | rfl <;>
-  rcases hbcd with ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ | ⟨rfl, rfl, rfl⟩ <;>
-  simp only [Nat.cast_one, Nat.cast_ofNat, zero_add, t11, t12, t13, t14, t21, t22, t23, t24,
-    t31, t32, t33, t34, t41, t42, t43, t44] at g1w g2w g3 g4 <;>
-  rcases h0 with h0 | h0 <;> order
-
-/-- 5-cycle lex robust unimodality: `z1 < z2 < z3`, `z0 < z2`, `z0 < z1 ∨ z0 < z4`. -/
-theorem robUniLex5 (z : ZMod 5 → ℝ × ℝ × ℝ)
-    (h12 : LexLt3 (z 1) (z 2)) (h23 : LexLt3 (z 2) (z 3)) (h02 : LexLt3 (z 0) (z 2))
-    (h0 : LexLt3 (z 0) (z 1) ∨ LexLt3 (z 0) (z 4)) : RobUniLex z := by
-  intro B b c d hb hbc hcd hd
-  simp only [lexLt3_iff_key] at h12 h23 h02 h0 ⊢
-  exact noAlt5 (fun i => lexKey3 (z i)) h12 h23 h02 h0 B b c d hb hbc hcd hd
 
 /-! ### 1. Facet functionals in frame coordinates (`v = (v0, v1, v2)` along `x0-x1, x2-x1, x6-x1`) -/
 
@@ -120,15 +60,5 @@ theorem scales_pos {s t : ℝ} (H : Facts (Yf x) s t) :
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY1, H.hY2, H.hY6] at a1 f1 e1
   refine ⟨H.p52, H.p41, H.p30, by linarith, by linarith, by linarith⟩
-
-/-! ### 2. The wall-126 view and its depths -/
-
-/-! ### 3. The closer -/
-
-/-! ### 4. Generic frame view, rotation, and the walls 012 / 016 -/
-
-/-! #### Wall 012: `AltA01t` (rim `0 2 3 6 4`) -/
-
-/-! #### Wall 016: `AltA02t` (rim `0 5 2 3 6`) -/
 
 end Minimality.HeadAltitude

@@ -8,16 +8,9 @@ public import Minimality.ChainAssembly
 set_option linter.unusedSimpArgs false
 
 /-!
-# ChainTails13 — `c > 1`, `e > 1`, `[ID-H34]` and `[BOX-PD]`, `[ID-Z06]`, `[ID-Z02]`
+# Type 24: an identity for `x 3 - x 0 = s (x 4 - x 0) + t (x 5 - x 0)`
 
-1. First group:
-   - `a341_id_h34`: `c * (p + q - 1) - r * (a + b - 1) = -t * (f * (a + b - 1) - c * (d + e - 1)) > 0`.
-   - `a341_g1_c_gt_one` (and `pi24` mirror `a341_g1_e_gt_one`): 5-line proof that `c > 1` (`e > 1`).
-2. Second group:
-   - `a342_box_pd_L` / `a342_box_pd_R`: `0 < g00 + ω₃ * g01` on `BoxL2 ∧ OB1 ∧ CbarIn`,
-     `0 < g00 + ω₃ * g02` on `BoxR2 ∧ OB1 ∧ CbarIn`.
-   - `a342_id_z06` & `a342_z6_lt_z0`: `⟪x 6 - x 1, uViewP x⟫ < ⟪x 0 - x 1, uViewP x⟫` on `BoxL2 ∧ BoxR2 ∧ OB1 ∧ CbarIn`.
-   - `a342_id_z02` & `a342_z2_lt_z0`: `⟪x 2 - x 1, uViewP x⟫ < ⟪x 0 - x 1, uViewP x⟫` on `BoxL2 ∧ BoxR2 ∧ OB1 ∧ CbarIn`.
+`a341_id_h34`: `c (p + q - 1) - r (a + b - 1) = -t (f (a + b - 1) - c (d + e - 1))` for the vertices `3 = (p, q, r)`, `4 = (a, b, c)`, `5 = (d, e, f)`.
 -/
 
 namespace Minimality.ChainTails13
@@ -27,8 +20,6 @@ open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimal
   Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
   Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
   Minimality.RimCell Minimality.ChainAssembly
-
-/-! ### 0. Self-contained `uViewP` & `BoxL2`/`BoxR2` `omega3` equivalences -/
 
 private theorem f_expand' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7) :
     F.f t (x i) - F.f t (x 1) =
@@ -48,8 +39,6 @@ private theorem f_expand' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fi
   rw [← F.inner_sub t i 1, hx, inner_add_right, inner_add_right,
     real_inner_smul_right, real_inner_smul_right, real_inner_smul_right,
     F.inner_sub t 0 1, F.inner_sub t 2 1, F.inner_sub t 6 1]
-
-/-! ### 1. `[ID-H34]` and `c > 1`, `e > 1` -/
 
 /-! ### 1. `[ID-H34]` and `c > 1`, `e > 1` -/
 
@@ -124,7 +113,5 @@ theorem a341_id_h34 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (
       rw [hmul]; exact mul_neg_of_pos_of_neg hf5 h24
     exact (mul_neg_iff.mp hprod).resolve_right (fun ⟨h, _⟩ => by linarith) |>.2
   exact mul_pos_of_neg_of_neg (neg_lt_zero.mpr ht) hneg
-
-/-! ### 2. `[BOX-PD]`, `[ID-Z06]`, `[ID-Z02]` -/
 
 end Minimality.ChainTails13

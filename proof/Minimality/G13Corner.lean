@@ -14,17 +14,13 @@ namespace Minimality.G13CornerProof
 
 open scoped RealInnerProductSpace
 open Filter Topology
-open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT
-  Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
-  Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
-  Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-  Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal
-  Minimality.ChainAssembly Minimality.ChainTails2
-  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails13
-  Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
-  Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2 Minimality.G13Tie
-  Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge Minimality.ViewP
-  Minimality.EdgeOrient24 Minimality.G13TieProof Minimality.G13TieCProof
+open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.T24.Sym
+  Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012 Minimality.FootView012b
+  Minimality.CoverOB1 Minimality.T24.Corner Minimality.T24.Z0 Minimality.T24.ChamberAssembly Minimality.FootView126
+  Minimality.FootView025 Minimality.ChainAssembly Minimality.ChainTails3 Minimality.ChainTails13 Minimality.ViewA
+  Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.G13Generic Minimality.G13Assembly2
+  Minimality.G13Tie Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge
+  Minimality.ViewP Minimality.EdgeOrient24 Minimality.G13TieProof Minimality.G13TieCProof
 
 variable {x : Fin 7 → ℝ³}
 
@@ -41,20 +37,6 @@ theorem lneg_of_LPv {F : S0xFac 9 s0x_S24 x} {u v1 v2 : ℝ³} {k : Fin 9} (h : 
   have h' := h
   unfold LPv at h'
   simpa only [inner_neg_left] using h'
-
-theorem ev_small_neg {a b : ℝ} (ha : a < 0) : ∀ᶠ τ : ℝ in nhdsWithin 0 (Set.Ioi 0), a + τ * b < 0 := by
-  have hg : Tendsto (fun τ : ℝ => a + τ * b) (nhds 0) (nhds (a + 0 * b)) :=
-    (Continuous.tendsto (by fun_prop) 0)
-  have h0 : a + 0 * b < 0 := by simpa using ha
-  have := Filter.Tendsto.eventually_lt_const h0 hg
-  exact Filter.Eventually.filter_mono nhdsWithin_le_nhds this
-
-theorem ev_small_pos {a b : ℝ} (ha : 0 < a) : ∀ᶠ τ : ℝ in nhdsWithin 0 (Set.Ioi 0), 0 < a + τ * b := by
-  have hg : Tendsto (fun τ : ℝ => a + τ * b) (nhds 0) (nhds (a + 0 * b)) :=
-    (Continuous.tendsto (by fun_prop) 0)
-  have h0 : 0 < a + 0 * b := by simpa using ha
-  have := Filter.Tendsto.eventually_const_lt h0 hg
-  exact Filter.Eventually.filter_mono nhdsWithin_le_nhds this
 
 /-! ### 1. Lexicographic facet-cell lemma -/
 
@@ -97,13 +79,6 @@ theorem facetCell_of_lex3 {F : S0xFac 9 s0x_S24 x} (hFC : ¬ FacetCellF F) (t : 
   refine hFC ⟨t, u + ε • v1 + ε ^ 2 • v2, ?_, fun s hs => ?_⟩
   · simpa [inner_add_right, real_inner_smul_right] using h1
   · simpa [inner_add_right, real_inner_smul_right] using h2 s hs
-
-/-- The same with the view negated (facet `t` lex-away, all neighbours lex-facing). -/
-theorem facetCell_of_lex3_neg {F : S0xFac 9 s0x_S24 x} (hFC : ¬ FacetCellF F) (t : Fin 9) (u v1 v2 : ℝ³)
-    (ht : LexPos3 (-⟪F.N t, u⟫) (-⟪F.N t, v1⟫) (-⟪F.N t, v2⟫))
-    (hnb : ∀ s ∈ Minimality.T24.Z0.nb t, LexPos3 ⟪F.N s, u⟫ ⟪F.N s, v1⟫ ⟪F.N s, v2⟫) : False :=
-  facetCell_of_lex3 hFC t (-u) (-v1) (-v2) (by simpa [inner_neg_right] using ht)
-    (fun s hs => by simpa [inner_neg_right] using hnb s hs)
 
 theorem noFC {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t) : ¬ FacetCellF F :=
   hCR.2.1.1.2.1
@@ -172,10 +147,6 @@ theorem np3 (F : S0xFac 9 s0x_S24 x) : ⟪F.N 3, x 2 - x 0⟫ < 0 := by
 theorem np6 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 6, x 2 - x 0⟫ := by
   rw [F.inner_sub, F.zero 6 2 (by decide)]
   have := F.neg 6 0 (by decide); linarith
-
-theorem np7 (F : S0xFac 9 s0x_S24 x) : 0 < ⟪F.N 7, x 2 - x 0⟫ := by
-  rw [F.inner_sub, F.zero 7 2 (by decide)]
-  have := F.neg 7 0 (by decide); linarith
 
 private theorem det_VPN (F : S0xFac 9 s0x_S24 x) (B : TCBase F) :
     Minimality.det3 (V012 x) (x 2 - x 0) (-F.N 0) ≠ 0 := by
@@ -253,11 +224,6 @@ private theorem uniP34 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h10 : 
     (h31 : f 3 < f 1) : UniC f :=
   uniC4_of f 0 (by cl) (by cl) (by cl) (by cl)
 
-/-- Rim `0-2-6-4`: `z0 < z2`, `z6 < z2`, `z4 < z0`. -/
-private theorem uni0264 {α : Type*} [LinearOrder α] (f : ZMod 4 → α) (h01 : f 0 < f 1) (h21 : f 2 < f 1)
-    (h30 : f 3 < f 0) : UniC f :=
-  uniC4_of f 1 (by cl) (by cl) (by cl) (by cl)
-
 /-! ### 5. New rim bridges -/
 
 private theorem v012_rim2350 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
@@ -292,41 +258,6 @@ private theorem v012_rim2350 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u 
     · exact hN6
     · exact hN6
     · exact hN2
-
-theorem v012_rim0264 (F : S0xFac 9 s0x_S24 x) (u v1 v2 : ℝ³) (hu : u ≠ 0)
-    (hN0 : LexPos3 (-⟪F.N 0, u⟫) (-⟪F.N 0, v1⟫) (-⟪F.N 0, v2⟫))
-    (hN5 : LexPos3 (-⟪F.N 5, u⟫) (-⟪F.N 5, v1⟫) (-⟪F.N 5, v2⟫))
-    (hN4 : LexPos3 (-⟪F.N 4, u⟫) (-⟪F.N 4, v1⟫) (-⟪F.N 4, v2⟫))
-    (hN2 : LexPos3 ⟪F.N 2, u⟫ ⟪F.N 2, v1⟫ ⟪F.N 2, v2⟫)
-    (hN7 : LexPos3 ⟪F.N 7, u⟫ ⟪F.N 7, v1⟫ ⟪F.N 7, v2⟫)
-    (hN8 : LexPos3 ⟪F.N 8, u⟫ ⟪F.N 8, v1⟫ ⟪F.N 8, v2⟫)
-    (hN3 : LexPos3 ⟪F.N 3, u⟫ ⟪F.N 3, v1⟫ ⟪F.N 3, v2⟫)
-    (huni : UniC (fun i : ZMod 4 => zl u v1 v2 (x ((![0, 2, 6, 4] : ZMod 4 → Fin 7) i)))) :
-    HasInwardMotion (univ.image x) := by
-  refine rimAny F u v1 v2 hu (by decide : 3 ≤ 4) ![0, 2, 6, 4]
-    (by decide : Function.Injective (![0, 2, 6, 4] : ZMod 4 → Fin 7)) ![0, 5, 4, 4]
-    ![2, 7, 8, 3] ?_ ?_ (orientSign x) (orientSign_ne_zero x) ?_ ?_ ?_ (uniC_lpv u v1 v2 _ huni)
-  · intro i; fin_cases i <;> decide
-  · intro i; fin_cases i <;> decide
-  · intro i
-    fin_cases i
-    · exact edge02_02 F
-    · exact edge26_57 F
-    · show orientSign x * Minimality.det3 (x 4 - x 6) (F.N 4) (F.N 8) < 0
-      rw [show x 4 - x 6 = -(x 6 - x 4) by abel, det3_neg_left]; linarith [edge46_48 F]
-    · show orientSign x * Minimality.det3 (x 0 - x 4) (F.N 4) (F.N 3) < 0
-      rw [show x 0 - x 4 = -(x 4 - x 0) by abel, det3_neg_left, det3_perm23]
-      linarith [edge04_34 F]
-  · intro i; fin_cases i
-    · exact hN0
-    · exact hN5
-    · exact hN4
-    · exact hN4
-  · intro i; fin_cases i
-    · exact hN2
-    · exact hN7
-    · exact hN8
-    · exact hN3
 
 /-! ### 6. Closing lemmas at the flipped view -/
 
@@ -610,50 +541,5 @@ theorem corner_k7_closed (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDom
   · exact n3zero_closed F hCR' hN4 hh4 hK h3
   · obtain ⟨τ, h7, hτ⟩ := (ev7t.and gt0).exists
     exact stepA_lex F hCR' hτ (fN4 _ _) h7 (Or.inl h3) hh4
-
-/-! ### 9. The `N7.V = 0` corner, `⟨N7, -N0⟩ ≥ 0` -/
-
-theorem small_pos : ∀ᶠ τ : ℝ in nhdsWithin 0 (Set.Ioi 0), 0 < τ := self_mem_nhdsWithin
-
-theorem n5_neg (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) : ⟪F.N 5, V012 x⟫ < 0 := by
-  obtain ⟨hA, hB, _⟩ := v012_pos_of_ob1 F hO
-  exact (v012_facings' F hA hB).2.2.2
-
-/-- `N7` is lex-negative at `v1p τ` for small `τ` when `N7.V = 0` (level 1: `-⟨N7,P⟩ = f7(x0) < 0`). -/
-theorem ev7p_small (F : S0xFac 9 s0x_S24 x) (h7 : ⟪F.N 7, V012 x⟫ = 0) :
-    ∀ᶠ τ : ℝ in nhdsWithin 0 (Set.Ioi 0),
-      LexPos3 (-⟪F.N 7, V012 x⟫) (-⟪F.N 7, v1p F τ⟫) (-⟪F.N 7, v2p F τ⟫) := by
-  have := ev_small_neg (a := -⟪F.N 7, x 2 - x 0⟫) (b := ⟪F.N 7, -F.N 0⟫) (by linarith [np7 F])
-  filter_upwards [this] with τ h
-  exact Or.inr ⟨by rw [h7]; simp, Or.inl (by rw [inner_v1p]; linarith)⟩
-
-/-- **(b)** `N7.V = 0`, `N3.V < 0`: flipped view, small `τ`. -/
-theorem b_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (h7 : ⟪F.N 7, V012 x⟫ = 0) (h3 : ⟪F.N 3, V012 x⟫ < 0) : HasInwardMotion (univ.image x) := by
-  obtain ⟨τ, h7', hτ⟩ := ((ev7p_small F h7).and small_pos).exists
-  exact flip_close F hCR hτ h7' (Or.inl (neg_pos.2 h3))
-
-/-- **(c)** `N7.V = 0`, `⟨N7,-N0⟩ ≥ 0`, `N3.V > 0`, `N8.V > 0`: `N7` lex-positive at `v1t 1`, rim `0-2-6-4`. -/
-theorem c_close (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hN4 : ⟪F.N 4, V012 x⟫ < 0) (hh4 : h012 x 4 < 1)
-    (h7 : ⟪F.N 7, V012 x⟫ = 0) (hb7 : 0 ≤ ⟪F.N 7, -F.N 0⟫)
-    (h3 : 0 < ⟪F.N 3, V012 x⟫) (h8 : 0 < ⟪F.N 8, V012 x⟫) : HasInwardMotion (univ.image x) := by
-  obtain ⟨hO, _⟩ := hCR
-  have B := base_of_ob1 F hO
-  have hinj := Minimality.H24.SAT.inj_of_fac F
-  have hd := kit_det F B one_pos
-  set zz : Fin 7 → Lex (ℝ × Lex (ℝ × ℝ)) := fun i => zl (V012 x) (v1t F 1) (v2t F 1) (x i) with hzz
-  have o02 : zz 0 < zz 2 := kit_o20 F B 1
-  have o60 : zz 6 < zz 0 := kit_o60 F B _ _
-  have o40 : zz 4 < zz 0 := zl_lt_of_h B.hMpos _ _ (by rw [B.hh0]; exact hh4)
-  have hN7 : LexPos3 ⟪F.N 7, V012 x⟫ ⟪F.N 7, v1t F 1⟫ ⟪F.N 7, v2t F 1⟫ :=
-    Or.inr ⟨h7, Or.inl (by rw [inner_v1t_gen]; linarith [np7 F])⟩
-  have hN5 : LexPos3 (-⟪F.N 5, V012 x⟫) (-⟪F.N 5, v1t F 1⟫) (-⟪F.N 5, v2t F 1⟫) :=
-    Or.inl (neg_pos.2 (n5_neg F hO))
-  refine v012_rim0264 F _ _ _ B.hVne (kit_N0 F B one_pos) hN5 (Or.inl (neg_pos.2 hN4))
-    (Or.inl B.hf2) hN7 (Or.inl h8) (Or.inl h3) ?_
-  exact uni0264 (fun i : ZMod 4 => zz ((![0, 2, 6, 4] : ZMod 4 → Fin 7) i)) o02 (lt_trans o60 o02) o40
-
-/-! ### 10. The narrowed corner -/
 
 end Minimality.G13CornerProof

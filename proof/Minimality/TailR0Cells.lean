@@ -5,10 +5,11 @@ Released under Apache 2.0 license.
 module
 
 public import Minimality.RimCellClosed
-public import Minimality.TailK2Closed
 public import MathlibSubset
-public import Minimality.TailClassALits
-public import Minimality.TailK1cTies
+public import Minimality.EdgeOnFace
+public import Minimality.WedgeClosure
+public import Minimality.TailK1aClose
+public import Minimality.SeamT1Pos
 
 @[expose] public section
 
@@ -18,10 +19,8 @@ set_option maxHeartbeats 2000000
 namespace Minimality.TailR0Cells
 
 open scoped RealInnerProductSpace Matrix
-open Finset Matrix Minimality Minimality.H21 Minimality.RimCell
-  Minimality.T24.SAT Minimality.T24 Minimality.Frame Minimality.T24.ResidueRows
-  Minimality.TailK2Close Minimality.TailSplit Minimality.TailWire Minimality.T24.TailCerts
-  Minimality.TailK2Wire Minimality.T24.Corner
+open Finset Matrix Minimality Minimality.H21 Minimality.RimCell Minimality.T24.SAT Minimality.T24 Minimality.Frame
+  Minimality.T24.ResidueRows Minimality.TailK2Close Minimality.TailWire Minimality.T24.TailCerts Minimality.T24.Corner
 
 /-! ### 1. Shared frame & injectivity helpers -/
 
@@ -57,11 +56,5 @@ theorem fac_eval_Yf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (
   rw [emb_frameE_eq, inner_add_right, inner_add_right, inner_smul_right, inner_smul_right,
     inner_smul_right, F.inner_sub, F.inner_sub, F.inner_sub, F.inner_sub] at h
   exact h
-
-/-! ### 3. Instance I1 (`c0536`, `U = {1, 2, 6, 7}`, `Dn = {3, 4, 8}`) -/
-
-/-! ### 4. Instance I3 (`c02164`, `U = {2, 3, 5, 8}`, `Dn = {0, 1, 4}`) -/
-
-/-! ### 5. Instance I4 (`c01234`, `U = {0, 3, 6}`, `Dn = {1, 4, 5, 7, 8}`) -/
 
 end Minimality.TailR0Cells

@@ -116,8 +116,6 @@ private theorem hasInwardMotion_of_LCRows {x : Fin 7 → ℝ³} (F : S0xFac 9 s0
     obtain ⟨q, -, rfl⟩ := Finset.mem_image.1 hy
     exact hR i hi q h1 h2
 
-def LC012_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop := LCRows F 0 0 2 1
-
 /-- The generic letter: SOME facet `f` of `s0x_S24` with an ordered chord `a-b` and a third vertex `c`
 of `f` (apex; for a triangle facet the third vertex) satisfies the level-chord rows at the foot view. -/
 def LCTriAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) : Prop :=
@@ -127,8 +125,5 @@ theorem hasInwardMotion_of_LCTriAny {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 
     HasInwardMotion (univ.image x) := by
   obtain ⟨f, a, b, c, ha, hb, hc, h⟩ := h
   exact hasInwardMotion_of_LCRows F ha hb hc h
-
-theorem lcTriAny_of_012_02 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (h : LC012_02 F) : LCTriAny F :=
-  ⟨0, 0, 2, 1, by decide, by decide, by decide, h⟩
 
 end Minimality.T24.Kenobi

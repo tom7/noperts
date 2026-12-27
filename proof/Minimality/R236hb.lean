@@ -1,8 +1,9 @@
 module
 
 public import MathlibSubset
-public import Minimality.Edge02
 public import Minimality.Res236K
+public import Minimality.B17Bridge
+public import Minimality.WallU36
 
 @[expose] public section
 
@@ -13,7 +14,6 @@ set_option autoImplicit false
 * `hB`: `N7.(x_v - x0) = kappa * (b + c + w (1 - a))` exactly; the convex-combination identity
   `s N7.(x4-x0) + t N7.(x5-x0) = N7.(x3-x0) > 0` (so at least one of the two is positive);
   the remaining gap is not proved here.
-* `hK3`: the K3-holds branch composed from `K3Common.k3_cell1` with the residual sign guards named.
 -/
 
 namespace Minimality.R236hb

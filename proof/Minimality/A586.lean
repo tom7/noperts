@@ -4,12 +4,7 @@ public import Minimality.A583
 public import Minimality.Cell2Tie
 
 /-!
-# A586: four of the five `OpenA583` conjuncts
-
-* `a586_n3_neg`: `⟪N3, V025⟫ < 0` from `d ≤ 1`, `⟪N5, V025⟫ > 0`, OB1.
-* `a586_n7_pos`: `0 < ⟪N7, V025⟫` from `⟪N4, V025⟫ < 0`, `⟪N1, V025⟫ > 0`, `CbarIn`.
-* `a586_not_double`: `¬ (h3 = 1 ∧ h6 = 1)`.
-* `a586_tie46`: `h4 = h6` tie-break, from `PD`, `F1 > 0`, `α < 0`, `c > 1`, `B + δ > 0`.
+# Type 24: `o5_of` as a quotient of coordinates of vertex `5`
 -/
 
 @[expose] public section
@@ -25,14 +20,10 @@ open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimali
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ### Pure algebra -/
-
 /-! ### Geometry -/
 
 theorem o5f (F : S0xFac 9 s0x_S24 x) : Yf x 5 2 * o5_of x = Yf x 5 0 + Yf x 5 1 - 1 := by
   have hf := (yf52_pos F).ne'
   rw [o5_of]; field_simp
-
-/-! ### Assembly -/
 
 end Minimality.A586

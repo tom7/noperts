@@ -7,7 +7,7 @@ public import Minimality.MonoCorner
 /-!
 # R16Lex: the `LC126Red` residues `R16` / `R15` on Cell 1 are closed by the lex view `a295a` (mirror)
 
-`R16` (facet `346` down at `V126`) + `r ≤ 1` forces `f8(x2) < f8(x1) < f8(x0)` (Step A: metric-free once
+`R16` (facet `346` down at `V126`, see `A635`) + `r ≤ 1` forces `f8(x2) < f8(x1) < f8(x0)` (Step A: metric-free once
 `⟪N8, V126⟫ < 0` is given; `sigma8 = (1 - c)(p + q) - (a + b)(1 - r) > 0` is its shape form).  At the view
 `b = x0 - x2` with tilt `x6 - x1` the facet word is `D U D U U D D D U` (facets `0 .. 8`; `012`, `025` edge-on,
 decided by the tilt; `025` needs `ω5 > 0`), the rim is `0-1-6-3-5`, and its depths are `RobUni` from the two
@@ -26,8 +26,6 @@ open Minimality.LexCell Minimality.LC126Red
 
 variable {x : Fin 7 → ℝ³}
 
-/-! ### Step A (pure core) -/
-
 /-! ### Step A (geometric) -/
 
 /-- Linearity of a facet functional along the oblique frame at `1`. -/
@@ -40,16 +38,5 @@ theorem fac_rep (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (v : Fin 7) :
     rw [T.rep v]; abel
   rw [hrep, inner_add_right, inner_add_right, real_inner_smul_right, real_inner_smul_right,
     real_inner_smul_right]
-
-/-! ### Step B: metric-free facet signs -/
-
-/-- Facet `t` contains `i`, not `j`: `⟪N t, x i - x j⟫ > 0`. -/
-theorem up_of_mem (F : S0xFac 9 s0x_S24 x) {t : Fin 9} {i j : Fin 7} (hi : i ∈ s0x_S24 t)
-    (hj : j ∉ s0x_S24 t) : 0 < ⟪F.N t, x i - x j⟫ := by
-  rw [F.inner_sub, F.zero t i hi]; linarith [F.neg t j hj]
-
-/-! ### Step C: the lex view -/
-
-/-! ### Consumer forms on the `LC126Red` residues -/
 
 end Minimality.R16Lex

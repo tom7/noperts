@@ -237,7 +237,7 @@ theorem notDepth13 (h : PW x F s t) : ¬ A61.Depth13 x := by
 /-- the remaining input of Part 4 (`E > LB`) -/
 def B2Pos : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), PW x F s t → 0 < B2 x
 
-/-- Part 4 from `B2Pos`: `f < r`, `p < d` proved here, `H5, H6 <= 0` by `P4b.part4b`. -/
+/-- Part 4 from `P4c.B2Pos`: `f < r`, `p < d` proved here, `H5, H6 <= 0` by `P4b.part4b`. -/
 theorem part4_of_B2 (hB : B2Pos) : Part4_EndRows := by
   intro x F s t h
   have hB2 := hB x F s t h

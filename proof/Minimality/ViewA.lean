@@ -1,8 +1,9 @@
 module
 
 public import MathlibSubset
-public import Minimality.TailClassALits
-public import Minimality.TailK2Closed
+public import Minimality.WedgeClosure
+public import Minimality.TailK1aClose
+public import Minimality.EdgeOnFace
 
 @[expose] public section
 
@@ -153,7 +154,5 @@ theorem N7_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
 theorem N8_u0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     frameY x 1 0 2 6 4 1 * ⟪F.N 8, uViewA x⟫ = (frameY x 1 0 2 6 4 2 - 1) * F.f 8 (x 0) := by
   rw [facing_identity, z F 8 4 (by decide), z F 8 6 (by decide)]; ring
-
-/-! ### Target 3: heights at `V012` (A = g11 - g01, B = g00 - g01, Delta = M22_012 = g00 g11 - g01^2) -/
 
 end Minimality.ViewA

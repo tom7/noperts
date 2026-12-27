@@ -12,15 +12,7 @@ open Minimality.GenQuad
 open Minimality.RimCell Minimality.CoverOB1 Minimality.TailR0Cells Minimality.Frame
 open Minimality.FootView012
 
-/-! ### 1. `LC012Tie` and `h012` / `OB1` / `PD` positivity helpers -/
-
-/-- `LC012Tie x F`: some facing of `N 3, 4, 6, 7, 8` against `V012 x` is `0`,
-or two distinct vertices among `{2, 3, 4, 5, 6}` have equal `h012` height. -/
-public def LC012Tie (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  ⟪F.N 3, V012 x⟫ = 0 ∨ ⟪F.N 4, V012 x⟫ = 0 ∨ ⟪F.N 6, V012 x⟫ = 0 ∨
-  ⟪F.N 7, V012 x⟫ = 0 ∨ ⟪F.N 8, V012 x⟫ = 0 ∨
-  ∃ i ∈ ({2, 3, 4, 5, 6} : Finset (Fin 7)), ∃ j ∈ ({2, 3, 4, 5, 6} : Finset (Fin 7)),
-    i ≠ j ∧ h012 x i = h012 x j
+/-! ### `h012` and positivity -/
 
 /-- `0 < Gm 1 1 - Gm 0 1`, `0 < Gm 0 0 - Gm 0 1`, `0 < Gm 0 0 * Gm 1 1 - Gm 0 1 ^ 2`,
 and `0 ≤ (A*(-Gm 0 2) + B*(-Gm 1 2)) / M22` from `OB1 x` and `S0xFac`. -/
@@ -89,62 +81,5 @@ public theorem h012_026 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hM : M22
   · rw [h012_eq F hM 0, hY0]; simp
   · rw [h012_eq F hM 2, hY2]; simp
   · rw [h012_eq F hM 6, hY6]; simp
-
-/-- Linear identity `(L)` for `h012`: `h3 - h2 = s*(h4 - h2) + t*(h5 - h2)`. -/
-public theorem h012_L {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hM : M22_012 x ≠ 0) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0)) :
-    h012 x 3 - h012 x 2 = s * (h012 x 4 - h012 x 2) + t * (h012 x 5 - h012 x 2) := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hY0 : Yf x 0 = ![1, 0, 0] := Minimality.T24.TailCerts.frameY_0 hE
-  have hY2 : Yf x 2 = ![0, 1, 0] := Minimality.T24.TailCerts.frameY_2 hE
-  have hy3 : Yf x 3 = s • (Yf x 4 - Yf x 0) + t • (Yf x 5 - Yf x 0) + Yf x 0 := by
-    have hsub : x 3 - x 1 = s • ((x 4 - x 1) - (x 0 - x 1)) + t • ((x 5 - x 1) - (x 0 - x 1)) + (x 0 - x 1) := by
-      rw [sub_sub_sub_cancel_right, sub_sub_sub_cancel_right]
-      have := congrArg (· + (x 0 - x 1)) hx3
-      simpa [sub_add_sub_cancel'] using this
-    ext k
-    have h0 := frame_eq x 1 0 2 6 hE 0
-    have h3 := frame_eq x 1 0 2 6 hE 3
-    have h4 := frame_eq x 1 0 2 6 hE 4
-    have h5 := frame_eq x 1 0 2 6 hE 5
-    have hinj := emb_injective hE
-    have heq : emb (frameE x 1 0 2 6) (Yf x 3) =
-        emb (frameE x 1 0 2 6) (s • (Yf x 4 - Yf x 0) + t • (Yf x 5 - Yf x 0) + Yf x 0) := by
-      rw [← sub_eq_iff_eq_add'.mpr h3]
-      ext j
-      have e0 : (x 0 - x 1).ofLp j = (emb (frameE x 1 0 2 6) (Yf x 0)).ofLp j :=
-        congrFun (congrArg (fun z : ℝ³ => z.ofLp) (sub_eq_iff_eq_add'.mpr h0)) j
-      have e4 : (x 4 - x 1).ofLp j = (emb (frameE x 1 0 2 6) (Yf x 4)).ofLp j :=
-        congrFun (congrArg (fun z : ℝ³ => z.ofLp) (sub_eq_iff_eq_add'.mpr h4)) j
-      have e5 : (x 5 - x 1).ofLp j = (emb (frameE x 1 0 2 6) (Yf x 5)).ofLp j :=
-        congrFun (congrArg (fun z : ℝ³ => z.ofLp) (sub_eq_iff_eq_add'.mpr h5)) j
-      have ex := congrFun (congrArg (fun z : ℝ³ => z.ofLp) hsub) j
-      simp only [emb_apply, Matrix.mulVec_add, Matrix.mulVec_smul, Matrix.mulVec_sub,
-        PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, Pi.add_apply, Pi.smul_apply,
-        Pi.sub_apply, smul_eq_mul] at e0 e4 e5 ex ⊢
-      rw [← e0, ← e4, ← e5]
-      exact ex
-    exact congrFun (hinj heq) k
-  rw [h012_eq F hM 3, h012_eq F hM 2, h012_eq F hM 4, h012_eq F hM 5, hY2]
-  have hy30 := congrFun hy3 0
-  have hy31 := congrFun hy3 1
-  have hy32 := congrFun hy3 2
-  simp only [Pi.add_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, hY0] at hy30 hy31 hy32
-  rw [hy30, hy31, hy32]
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
-  ring
-
-/-! ### 2. Generic `LexAny` closer from `S0xCycUD` and `h012` unimodality on `k ≥ 4` -/
-
-/-! ### 3. Head hypothesis bundle and narrowing `HeadCE1LCTri` to `HeadCE1Open4` -/
-
-/-- Unfolding `LC012Tie`. -/
-public theorem lc012Tie_iff (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) :
-    LC012Tie x F ↔
-      (⟪F.N 3, V012 x⟫ = 0 ∨ ⟪F.N 4, V012 x⟫ = 0 ∨ ⟪F.N 6, V012 x⟫ = 0 ∨
-       ⟪F.N 7, V012 x⟫ = 0 ∨ ⟪F.N 8, V012 x⟫ = 0 ∨
-       ∃ i ∈ ({2, 3, 4, 5, 6} : Finset (Fin 7)), ∃ j ∈ ({2, 3, 4, 5, 6} : Finset (Fin 7)),
-         i ≠ j ∧ h012 x i = h012 x j) := by
-  unfold LC012Tie; exact Iff.rfl
 
 end Minimality.FootView012b

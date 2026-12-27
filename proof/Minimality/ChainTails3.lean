@@ -1,14 +1,10 @@
 module
 
-public import Minimality.ChainTails2
 public import Minimality.M4Type24
+public import Minimality.ChainAssembly
 
 /-!
-# ChainTails3 — `CbarIn` consequences and narrowed remainders
-
-Proves the consequences of `CbarIn` on `Hole24` (`r3_empty`, `omega_prod_gt_one`)
-and strictly narrows `ChainTailG10DU`, `ChainTailG11b`, and `ChainTailG13` into
-`ChainTailG10DU_rem`, `ChainTailG11b_rem`, and `ChainTailG13_rem`.
+# Type 24: `CbarIn` on `CoreRestDomain`, and `ω₃ ω₄ > 1`
 -/
 
 open scoped RealInnerProductSpace
@@ -18,69 +14,9 @@ open Minimality.T24.ChamberAssembly
 open Minimality.Frame Minimality.CoverOB1 Minimality.TailK2Close
 open Minimality.FootView012 Minimality.FootView012b
 open Minimality.FootView126 Minimality.FootView025
-open Minimality.ChainAssembly Minimality.ChainTails2
+open Minimality.ChainAssembly
 
 namespace Minimality.ChainTails3
-
-private theorem yf_p30 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : Minimality.T24.CbarIn x) : 0 < Yf x 3 0 := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hob := Minimality.T24.TailCerts.frameY_eq_obl hE 3
-  have h0 : Yf x 3 0 = oblX0 x 3 := by simp [Yf, hob]
-  have h1 : Yf x 3 1 = oblX2 x 3 := by simp [Yf, hob]
-  have h2 : Yf x 3 2 = oblX6 x 3 := by simp [Yf, hob]
-  have ho3 : 0 < (Yf x 3 1 + Yf x 3 2 - 1) / Yf x 3 0 := by
-    rw [h0, h1, h2]; exact hC.1
-  rcases div_pos_iff.mp ho3 with ⟨_, h⟩ | ⟨_, h⟩
-  · exact h
-  · exfalso
-    have hpos := (Minimality.T24.M4.type24OfFac F).X0_pos (v := 3) (by decide)
-    linarith only [h0, h, hpos]
-
-private theorem yf_p41 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : Minimality.T24.CbarIn x) : 0 < Yf x 4 1 := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hob := Minimality.T24.TailCerts.frameY_eq_obl hE 4
-  have h0 : Yf x 4 0 = oblX0 x 4 := by simp [Yf, hob]
-  have h1 : Yf x 4 1 = oblX2 x 4 := by simp [Yf, hob]
-  have h2 : Yf x 4 2 = oblX6 x 4 := by simp [Yf, hob]
-  have ho4 : 0 < (Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1 := by
-    rw [h0, h1, h2]; exact hC.2.1
-  rcases div_pos_iff.mp ho4 with ⟨_, h⟩ | ⟨_, h⟩
-  · exact h
-  · exfalso
-    have hpos := (Minimality.T24.M4.type24OfFac F).X2_pos (v := 4) (by decide)
-    linarith only [h1, h, hpos]
-
-private theorem yf_p52 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : Minimality.T24.CbarIn x) : 0 < Yf x 5 2 := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hob := Minimality.T24.TailCerts.frameY_eq_obl hE 5
-  have h0 : Yf x 5 0 = oblX0 x 5 := by simp [Yf, hob]
-  have h1 : Yf x 5 1 = oblX2 x 5 := by simp [Yf, hob]
-  have h2 : Yf x 5 2 = oblX6 x 5 := by simp [Yf, hob]
-  have ho5 : 0 < (Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2 := by
-    rw [h0, h1, h2]; exact hC.2.2.1
-  rcases div_pos_iff.mp ho5 with ⟨_, h⟩ | ⟨_, h⟩
-  · exact h
-  · exfalso
-    have hpos := (Minimality.T24.M4.type24OfFac F).X6_pos (v := 5) (by decide)
-    linarith only [h2, h, hpos]
-
-private theorem omega_eq_yf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
-    omega3 x = (Yf x 3 1 + Yf x 3 2 - 1) / Yf x 3 0 ∧
-    omega4 x = (Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1 ∧
-    omega5 x = (Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2 := by
-  have hE := Minimality.T24.TailCerts.frameE_det_ne_of_fac F
-  have hob3 := Minimality.T24.TailCerts.frameY_eq_obl hE 3
-  have hob4 := Minimality.T24.TailCerts.frameY_eq_obl hE 4
-  have hob5 := Minimality.T24.TailCerts.frameY_eq_obl hE 5
-  refine ⟨?_, ?_, ?_⟩
-  · simp [omega3, Yf, hob3]
-  · simp [omega4, Yf, hob4]
-  · simp [omega5, Yf, hob5]
-
-/-! ### 1. `CbarIn` on `Hole24`, `r3_empty`, and `omega_prod_gt_one` consequences -/
 
 /-- `CoreRestDomain` provides `CbarIn x`. -/
 public theorem cbarIn_of_coreRestDomain {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
@@ -90,160 +26,5 @@ public theorem cbarIn_of_coreRestDomain {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_
 public theorem omega34_gt_one {x : Fin 7 → ℝ³} (hC : Minimality.T24.CbarIn x) :
     1 < omega3 x * omega4 x :=
   Minimality.omega_prod_gt_one hC.1 hC.2.1 hC.2.2.1 hC.2.2.2
-
-/-- `1 < omega3 x * omega5 x` on `CbarIn x`. -/
-public theorem omega35_gt_one {x : Fin 7 → ℝ³} (hC : Minimality.T24.CbarIn x) :
-    1 < omega3 x * omega5 x := by
-  have hD : 0 ≤ Delta24 x := hC.2.2.2
-  dsimp only [Delta24] at hD
-  exact Minimality.omega_prod_gt_one hC.1 hC.2.2.1 hC.2.1 (by linarith)
-
-/-- `1 < omega4 x * omega5 x` on `CbarIn x`. -/
-theorem omega45_gt_one {x : Fin 7 → ℝ³} (hC : Minimality.T24.CbarIn x) :
-    1 < omega4 x * omega5 x := by
-  have hD : 0 ≤ Delta24 x := hC.2.2.2
-  dsimp only [Delta24] at hD
-  exact Minimality.omega_prod_gt_one hC.2.1 hC.2.2.1 hC.1 (by linarith)
-
-/-- Unconditional `O4 * O5 > b * f` on `CbarIn x` (from `omega45_gt_one`). -/
-public theorem O4O5_gt_bf {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hC : Minimality.T24.CbarIn x) :
-    Yf x 4 1 * Yf x 5 2 < (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 5 0 + Yf x 5 1 - 1) := by
-  have hb := yf_p41 F hC
-  have hf := yf_p52 F hC
-  have h45 := omega45_gt_one hC
-  obtain ⟨_, ho4, ho5⟩ := omega_eq_yf F
-  rw [ho4, ho5] at h45
-  have hmul := mul_lt_mul_of_pos_left h45 (mul_pos hb hf)
-  have hbf : Yf x 4 1 * Yf x 5 2 *
-      (((Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1) * ((Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2)) =
-      (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 5 0 + Yf x 5 1 - 1) := by
-    field_simp [hb.ne', hf.ne']
-  rw [mul_one, hbf] at hmul
-  exact hmul
-
-/-- Cleared-denominator `S5`, `S4'`, `S3''` signs and `H3_num`, `H4_num` for `ChainTailG13`. -/
-@[expose] public noncomputable def S5_num (x : Fin 7 → ℝ³) : ℝ :=
-  (Gm x 0 0 * Gm x 1 1 - (-Gm x 0 1) ^ 2) * (Yf x 5 0 + Yf x 5 1 - 1) -
-    Yf x 5 2 * ((Gm x 1 1 + (-Gm x 0 1)) * (-Gm x 0 2) + (Gm x 0 0 + (-Gm x 0 1)) * (-Gm x 1 2))
-
-@[expose] public noncomputable def S4'_num (x : Fin 7 → ℝ³) : ℝ :=
-  (Gm x 0 0 * Gm x 2 2 - (-Gm x 0 2) ^ 2) * (Yf x 4 0 + Yf x 4 2 - 1) -
-    Yf x 4 1 * ((Gm x 2 2 + (-Gm x 0 2)) * (-Gm x 0 1) + (Gm x 0 0 + (-Gm x 0 2)) * (-Gm x 1 2))
-
-@[expose] public noncomputable def S3''_num (x : Fin 7 → ℝ³) : ℝ :=
-  (Gm x 1 1 * Gm x 2 2 - (-Gm x 1 2) ^ 2) * (Yf x 3 1 + Yf x 3 2 - 1) -
-    Yf x 3 0 * ((Gm x 2 2 + (-Gm x 1 2)) * (-Gm x 0 1) + (Gm x 1 1 + (-Gm x 1 2)) * (-Gm x 0 2))
-
-@[expose] public noncomputable def H3_num (x : Fin 7 → ℝ³) : ℝ :=
-  M22_012 x * (Yf x 3 0 + Yf x 3 1 - 1) -
-    Yf x 3 2 * ((Gm x 1 1 - Gm x 0 1) * (-Gm x 0 2) + (Gm x 0 0 - Gm x 0 1) * (-Gm x 1 2))
-
-@[expose] public noncomputable def H4_num (x : Fin 7 → ℝ³) : ℝ :=
-  M22_012 x * (Yf x 4 0 + Yf x 4 1 - 1) -
-    Yf x 4 2 * ((Gm x 1 1 - Gm x 0 1) * (-Gm x 0 2) + (Gm x 0 0 - Gm x 0 1) * (-Gm x 1 2))
-
-/-- **`[R3_EMPTY]`:** On `OB1 x` and `CbarIn x` (with `F : S0xFac 9 s0x_S24 x`),
-`S5_num x < 0 ∧ S4'_num x < 0 ∧ S3''_num x < 0` (`mu > o5 ∧ mu' > o4 ∧ mu'' > o3`) is impossible. -/
-public theorem r3_empty {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hO : OB1 x) (hC : Minimality.T24.CbarIn x) :
-    0 ≤ S5_num x ∨ 0 ≤ S4'_num x ∨ 0 ≤ S3''_num x := by
-  by_contra h
-  push Not at h
-  obtain ⟨hS5, hS4, hS3⟩ := h
-  have hp := yf_p30 F hC
-  have hb := yf_p41 F hC
-  have hf := yf_p52 F hC
-  have hlt := g13_4_r3 F hO hC hp hb hf
-    (by dsimp only [S5_num] at hS5; linarith)
-    (by dsimp only [S4'_num] at hS4; linarith)
-    (by dsimp only [S3''_num] at hS3; linarith)
-  obtain ⟨ho3, ho4, ho5⟩ := omega_eq_yf F
-  have hD : 0 ≤ Delta24 x := hC.2.2.2
-  have hpbf : 0 < Yf x 3 0 * Yf x 4 1 * Yf x 5 2 := mul_pos (mul_pos hp hb) hf
-  have hmul : 0 ≤ Yf x 3 0 * Yf x 4 1 * Yf x 5 2 * Delta24 x := mul_nonneg hpbf.le hD
-  have hid : Yf x 3 0 * Yf x 4 1 * Yf x 5 2 * Delta24 x =
-      (Yf x 3 1 + Yf x 3 2 - 1) * (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 5 0 + Yf x 5 1 - 1) -
-      ((Yf x 3 1 + Yf x 3 2 - 1) * Yf x 4 1 * Yf x 5 2 +
-       (Yf x 4 0 + Yf x 4 2 - 1) * Yf x 3 0 * Yf x 5 2 +
-       (Yf x 5 0 + Yf x 5 1 - 1) * Yf x 3 0 * Yf x 4 1 +
-       2 * Yf x 3 0 * Yf x 4 1 * Yf x 5 2) := by
-    dsimp only [Delta24]
-    rw [ho3, ho4, ho5]
-    field_simp [hp.ne', hb.ne', hf.ne']
-    ring
-  linarith
-
-/-! ### 2. `LC126` Quad `(U, U)` is empty on `CbarIn` -/
-
-/-- **`LC126` Quad `(U, U)` empty:**
-On `OB1 x ∧ CbarIn x` (with `F : S0xFac 9 s0x_S24 x`), `0 < ⟪F.N 2, V126 x⟫ ∧ 0 < ⟪F.N 4, V126 x⟫`
-is impossible (even without `LC126Fail`). -/
-public theorem lc126_uu_empty {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x)
-    (hO : OB1 x) (hC : Minimality.T24.CbarIn x) :
-    ¬ (0 < ⟪F.N 2, V126 x⟫ ∧ 0 < ⟪F.N 4, V126 x⟫) := by
-  intro ⟨h2gt, h4gt⟩
-  obtain ⟨hApp, hBpp, _, _⟩ := v126_pos_of_ob1 F hO
-  have hb := yf_p41 F hC
-  have hf := yf_p52 F hC
-  have hk2 : 0 < -F.f 2 (x 1) := neg_pos.mpr (F.neg 2 1 (by decide))
-  have hk4 : 0 < -F.f 4 (x 1) := neg_pos.mpr (F.neg 4 1 (by decide))
-  have ev25 : F.f 2 (x 5) - F.f 2 (x 1) =
-      Yf x 5 0 * (F.f 2 (x 0) - F.f 2 (x 1)) + Yf x 5 1 * (F.f 2 (x 2) - F.f 2 (x 1)) +
-        Yf x 5 2 * (F.f 2 (x 6) - F.f 2 (x 1)) := by
-    have h5 := Minimality.Frame.frame_eq x 1 0 2 6 (Minimality.T24.TailCerts.frameE_det_ne_of_fac F) 5
-    have hsub : x 5 - x 1 =
-        Yf x 5 0 • (x 0 - x 1) + Yf x 5 1 • (x 2 - x 1) + Yf x 5 2 • (x 6 - x 1) := by
-      rw [sub_eq_iff_eq_add']; simpa [Yf, Minimality.TailR0Cells.emb_frameE_eq] using h5
-    have hdot := congrArg (fun v => ⟪F.N 2, v⟫) hsub
-    simpa [F.inner_sub, inner_add_right, real_inner_smul_right] using hdot
-  rw [F.zero 2 5 (by decide), F.zero 2 0 (by decide), F.zero 2 2 (by decide)] at ev25
-  have h26 : Yf x 5 2 * ⟪F.N 2, x 6 - x 1⟫ =
-      -(Yf x 5 0 + Yf x 5 1 - 1) * (-F.f 2 (x 1)) := by
-    rw [F.inner_sub]; linear_combination -ev25
-  have hV2 : Yf x 5 2 * ⟪F.N 2, V126 x⟫ =
-      (-F.f 2 (x 1)) * (Yf x 5 2 * A126 x - (Yf x 5 0 + Yf x 5 1 - 1) * B126 x) := by
-    have h21 : ⟪F.N 2, x 2 - x 1⟫ = -F.f 2 (x 1) := by
-      rw [F.inner_sub, F.zero 2 2 (by decide), zero_sub]
-    have hdot : ⟪F.N 2, V126 x⟫ = A126 x * ⟪F.N 2, x 2 - x 1⟫ + B126 x * ⟪F.N 2, x 6 - x 1⟫ := by
-      simp [V126, inner_add_right, real_inner_smul_right]
-    rw [hdot, h21]; linear_combination B126 x * h26
-  have ev44 : F.f 4 (x 4) - F.f 4 (x 1) =
-      Yf x 4 0 * (F.f 4 (x 0) - F.f 4 (x 1)) + Yf x 4 1 * (F.f 4 (x 2) - F.f 4 (x 1)) +
-        Yf x 4 2 * (F.f 4 (x 6) - F.f 4 (x 1)) := by
-    have h4 := Minimality.Frame.frame_eq x 1 0 2 6 (Minimality.T24.TailCerts.frameE_det_ne_of_fac F) 4
-    have hsub : x 4 - x 1 =
-        Yf x 4 0 • (x 0 - x 1) + Yf x 4 1 • (x 2 - x 1) + Yf x 4 2 • (x 6 - x 1) := by
-      rw [sub_eq_iff_eq_add']; simpa [Yf, Minimality.TailR0Cells.emb_frameE_eq] using h4
-    have hdot := congrArg (fun v => ⟪F.N 4, v⟫) hsub
-    simpa [F.inner_sub, inner_add_right, real_inner_smul_right] using hdot
-  rw [F.zero 4 4 (by decide), F.zero 4 0 (by decide), F.zero 4 6 (by decide)] at ev44
-  have h42 : Yf x 4 1 * ⟪F.N 4, x 2 - x 1⟫ =
-      -(Yf x 4 0 + Yf x 4 2 - 1) * (-F.f 4 (x 1)) := by
-    rw [F.inner_sub]; linear_combination -ev44
-  have hV4 : Yf x 4 1 * ⟪F.N 4, V126 x⟫ =
-      (-F.f 4 (x 1)) * (Yf x 4 1 * B126 x - (Yf x 4 0 + Yf x 4 2 - 1) * A126 x) := by
-    have h61 : ⟪F.N 4, x 6 - x 1⟫ = -F.f 4 (x 1) := by
-      rw [F.inner_sub, F.zero 4 6 (by decide), zero_sub]
-    have hdot : ⟪F.N 4, V126 x⟫ = A126 x * ⟪F.N 4, x 2 - x 1⟫ + B126 x * ⟪F.N 4, x 6 - x 1⟫ := by
-      simp [V126, inner_add_right, real_inner_smul_right]
-    rw [hdot, h61]; linear_combination A126 x * h42
-  have hF2 : 0 < Yf x 5 2 * A126 x - (Yf x 5 0 + Yf x 5 1 - 1) * B126 x := by
-    nlinarith only [mul_pos hf h2gt, hV2, hf, h2gt, hk2]
-  have hF4 : 0 < Yf x 4 1 * B126 x - (Yf x 4 0 + Yf x 4 2 - 1) * A126 x := by
-    nlinarith only [mul_pos hb h4gt, hV4, hb, h4gt, hk4]
-  have hO4O5 := O4O5_gt_bf F hC
-  have hO4 : 0 < Yf x 4 0 + Yf x 4 2 - 1 := by
-    have ho4 := (omega_eq_yf F).2.1
-    have h4pos : 0 < (Yf x 4 0 + Yf x 4 2 - 1) / Yf x 4 1 := by rw [← ho4]; exact hC.2.1
-    exact (div_pos_iff.mp h4pos).resolve_right (fun ⟨_, h⟩ => by linarith) |>.1
-  have hO5 : 0 < Yf x 5 0 + Yf x 5 1 - 1 := by
-    have ho5 := (omega_eq_yf F).2.2
-    have h5pos : 0 < (Yf x 5 0 + Yf x 5 1 - 1) / Yf x 5 2 := by rw [← ho5]; exact hC.2.2.1
-    exact (div_pos_iff.mp h5pos).resolve_right (fun ⟨_, h⟩ => by linarith) |>.1
-  nlinarith only [mul_pos hApp hBpp, mul_pos hO4 hApp, mul_pos hO5 hBpp, hBpp, hO4O5, hf, hF4, hF2,
-    hO4]
-
-/-! ### 3. Narrowed tail remainders (`ChainTailG10DU_rem`, `ChainTailG11b_rem`, `ChainTailG13_rem`) -/
 
 end Minimality.ChainTails3

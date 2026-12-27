@@ -624,7 +624,6 @@ private theorem ineq10_scalar (F z w u c0 : ℝ) (hF : F * e = f) (hz : z * f = 
 
 end
 
-
 section Geo
 open scoped RealInnerProductSpace Matrix
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC

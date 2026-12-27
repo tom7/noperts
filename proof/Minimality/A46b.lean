@@ -7,7 +7,7 @@ public import Minimality.A46
 set_option autoImplicit false
 
 /-!
-# A46b: the tangent view to `0345` on `Res236W` (case `N3.V126 >= 0`)
+# A46b: the tangent view to `0345` on `Res236W` (case `N3.V126 >= 0`, with `V126` as in `A635`)
 -/
 
 namespace Minimality.A46b
@@ -19,8 +19,6 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimali
   Minimality.Frame Minimality.FootView012 Minimality.A635 Minimality.T24.Sym
 
 variable {x : Fin 7 → ℝ³}
-
-/-! ### 1. the four rims `2-1-6-[4]-3-[5]` (facet 5 up) -/
 
 /-! ### 2. the transverse signs `nu, rho > 0` -/
 
@@ -207,7 +205,5 @@ theorem rho_pos (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s
   rw [hid]
   simp only [inner_add_left, real_inner_smul_left, inner_neg_left, hVD]
   linarith only [mul_pos hB4p (neg_pos.2 hψ), mul_nonneg (neg_nonneg.2 hK4n) hDD.le, hB4p, hψ, hK4n, hDD]
-
-/-! ### 3. the tangent view `T = nu M + rho N` and the ordered closer -/
 
 end Minimality.A46b

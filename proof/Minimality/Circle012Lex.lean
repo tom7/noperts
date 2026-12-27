@@ -1,9 +1,10 @@
 module
 
 public import MathlibSubset
-public import Minimality.TailClassALits
-public import Minimality.TailK2Closed
 import Mathlib.Topology.GDelta.MetrizableSpace
+public import Minimality.WedgeClosure
+public import Minimality.TailK1aClose
+public import Minimality.EdgeOnFace
 
 @[expose] public section
 
@@ -18,7 +19,7 @@ set_option linter.unusedSimpArgs false
    - Exact flip formulas for `236` (at `lam = 1 / omega3 x`) and `046` (at `lam = omega4 x`),
      with `1 / omega3 x < omega4 x` from `ChainTails3.omega34_gt_one`.
    - Exact mirror flip formulas on `016` (`236` at `1 / omega3 x`, `025` at `omega5 x`,
-     `1 / omega3 x < omega5 x` from `ChainTails3.omega35_gt_one`).
+     `1 / omega3 x < omega5 x` from `CbarIn`).
 2. **Exact 3-level lex-view bridge (`hasInwardMotion_of_lex3_unimodal`)** via `Tilt.hasInwardMotion_of_tilted_unimodal'`,
    plus instantiation `isRupert_of_c012_flip_f2_mm` for `c012:flip_f2-e-`
    (`u₀ = x 2 - x 0`, `v₁ = (x 0 - x 1) + (x 2 - x 1)`, `v₂ = x 1 - x 6`).
@@ -29,10 +30,6 @@ namespace Minimality.Circle012Lex
 open scoped RealInnerProductSpace Topology Matrix
 open Finset Filter Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.Frame
   Minimality.T24.TailCerts Minimality.RimCell
-
-/-! ### 1. Facet inner products in `frameE x 1 0 2 6` -/
-
-/-! ### 1b. Mirror `016` circle `w016 lam eps = ![lam, eps, 1]` -/
 
 /-! ### 2. Exact 3-level lex-view bridge (`hasInwardMotion_of_lex3_unimodal`) & `c012:flip_f2-e-` -/
 

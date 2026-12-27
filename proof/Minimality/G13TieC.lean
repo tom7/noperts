@@ -15,17 +15,13 @@ set_option linter.unusedSimpArgs false
 namespace Minimality.G13TieCProof
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT
-  Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
-  Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
-  Minimality.T24.Z0 Minimality.T24.ChamberAssembly
-  Minimality.FootView126 Minimality.FootView025 Minimality.MuReciprocal
-  Minimality.ChainAssembly Minimality.ChainTails2
-  Minimality.ChainTails3 Minimality.ChainTails4 Minimality.ChainTails13
-  Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.W7Circle
-  Minimality.G13Generic Minimality.G13Kill Minimality.G13Assembly2 Minimality.G13Tie
-  Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge Minimality.ViewP
-  Minimality.EdgeOrient24 Minimality.G13TieProof
+open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.T24.Sym
+  Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012 Minimality.FootView012b
+  Minimality.CoverOB1 Minimality.T24.Corner Minimality.T24.Z0 Minimality.T24.ChamberAssembly Minimality.FootView126
+  Minimality.FootView025 Minimality.ChainAssembly Minimality.ChainTails3 Minimality.ChainTails13 Minimality.ViewA
+  Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.G13Generic Minimality.G13Assembly2
+  Minimality.G13Tie Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge
+  Minimality.ViewP Minimality.EdgeOrient24 Minimality.G13TieProof
 
 variable {x : Fin 7 → ℝ³}
 
@@ -729,8 +725,7 @@ theorem n8_v1t (F : S0xFac 9 s0x_S24 x) (τ : ℝ) :
     ⟪F.N 8, v1t F τ⟫ = ⟪F.N 8, x 2 - x 0⟫ + τ * ⟪F.N 8, -F.N 0⟫ := by
   rw [v1t, inner_add_right, real_inner_smul_right]
 
-/-- **`G13TieC`, core form.**  Needs only `CoreRestDomain`, `¬ HasInwardMotion` and `b1`
-(no `LC012Tie`, no `LC012Fail`). -/
+/-- **`G13TieC`, core form.**  Needs only `CoreRestDomain`, `¬ HasInwardMotion` and `b1`. -/
 theorem g13TieC_core (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hR : ¬ HasInwardMotion (univ.image x)) (hb : G13b1 x F) : 1 < Yf x 4 2 := by
   have hch := chamber24_of_hole hCR
@@ -991,8 +986,6 @@ theorem uniR17 {α : Type*} [LinearOrder α] (f : ZMod 6 → α) (h50 : f 5 < f 
     | (refine uniC6_of f 2 ?_ ?_ ?_ ?_ ?_ ?_ <;> cl)
     | (refine uniC6_of f 3 ?_ ?_ ?_ ?_ ?_ ?_ <;> cl)
 
-/-! ### 10. Auxiliary facts for `BoxL1b` -/
-
 private theorem exists_small_neg {a b : ℝ} (ha : a < 0) : ∃ τ : ℝ, 0 < τ ∧ a + τ * b < 0 := by
   have hd : 0 < 2 * (|b| + 1) := by positivity
   refine ⟨-a / (2 * (|b| + 1)), div_pos (neg_pos.2 ha) hd, ?_⟩
@@ -1025,25 +1018,6 @@ theorem six_not_max (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x
   have hc := weak_hc F B (add_pos hch.cham.pa4 hch.cham.pb4) hh.2
   have := a348_n8_neg F hO hC hL1 hr hc
   linarith
-
-/-- On `BoxL1b`, `h4 ≤ 1`. -/
-theorem h4_le_one (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hnot : ¬ (1 < Yf x 4 0 + Yf x 4 1 ∧ 1 < Yf x 3 0 + Yf x 3 1)) : h012 x 4 ≤ 1 := by
-  have hch := chamber24_of_hole hCR
-  obtain ⟨hO, _, _, _, hs, ht, hx3, _⟩ := hCR
-  have B := base_of_ob1 F hO
-  have hc := x6_pos' F 4 (by simp)
-  have hr := x6_pos' F 3 (by simp)
-  have hid := h34_pos F B ht hx3
-  by_cases hab : Yf x 4 0 + Yf x 4 1 ≤ 1
-  · rw [h012_eq F B.hMpos.ne' 4]; linarith only [mul_nonneg B.hmu hc.le, hab, hc]
-  · have hpq : Yf x 3 0 + Yf x 3 1 ≤ 1 := by
-      by_contra hh; exact hnot ⟨by linarith, by linarith⟩
-    have h3 : h012 x 3 ≤ 1 := by
-      rw [h012_eq F B.hMpos.ne' 3]; linarith only [mul_nonneg B.hmu hr.le, hpq, hr]
-    by_contra hge; push Not at hge
-    linarith only [mul_nonneg hr.le (sub_nonneg.2 hge.le), mul_nonneg hc.le (sub_nonneg.2 h3), hid,
-      hr, hge, hc, h3]
 
 theorem n7_v012 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hch : Chamber24 x s t) :
     ⟪F.N 7, V012 x⟫ =
@@ -1166,7 +1140,5 @@ theorem case2C (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s 
   obtain ⟨τ, hτ, hlt⟩ := exists_small_neg (a := ⟪F.N 4, x 2 - x 0⟫) (b := ⟪F.N 4, -F.N 0⟫) ha
   refine stepA_rupert F hCR' hτ (Or.inr ⟨by rw [hN4]; simp, Or.inl ?_⟩) hN7' hN3 hh4
   rw [v1t, inner_add_right, real_inner_smul_right]; linarith
-
-/-! ### 12. The corner Props and the assembly -/
 
 end Minimality.G13TieCProof

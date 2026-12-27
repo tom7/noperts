@@ -2,31 +2,15 @@ module
 
 public import MathlibSubset
 public import Minimality.BoxV012
-public import Minimality.OffBandShape
-public import Minimality.LamZeroRows
-public import Minimality.TailLamPos
-public import Minimality.PStarPivot36
 public import Minimality.TailK2Close
-public import Minimality.TailK2Wire
-public import Minimality.TailLam2Neg
 public import Minimality.HeadMirrorMid
 public import Minimality.Type24CoverOB1
-public import Minimality.W6Views
 
 /-!
-# LC126Red: `LC126Fail` on Cell 1 with `a, d ≤ 1` reduces to the pinch (+ named residues)
+# Type 24: the hole rows
 
-* `no7`: facet signs `(D, D, D)` on `025, 0345, 046` at `V126` are impossible when `a, d ≤ 1`
-  (identities (Id I), (Id II), division-free).
-* `mu_le_o3`: `mu126 ≤ ω3` from OB1 + PD + hole rows `0, 1, 4, 5` + `a, d ≤ 1` (wires `Mu126O3`).
-* `lcf_core`: pure branch elimination of the 10 `LC126Fail` rims.
-* `lc126_red`: `LC126Fail x F → pinch ∨ R13 ∨ R14 ∨ R15 ∨ R16` (`#7`, `#9`-`#12` killed).
-* `tie_red`: `LC126Tie x F →` a facet zero or a tie among `h3, h4, h5, h6` (no tie with `h0`).
-
-The residues are not killable from these hypotheses alone: exact rational frame witnesses
-(type-24 facet signs, OB1, PD, `CbarIn`, `a, d < 1`, `q, r < 1`, all 8 rows of `Rows9pa`/`Rows9a`,
-`L3a`) land in `#13`, `#14`, `#15`, `#16` with the pinch failing.
-Satisfiability of `lc126_red` itself: the same witnesses (and sampled `#8` points).
+`HoleRows`: four linear inequalities between the Gram entries of the frame at `1`.  They hold on `CoreRestDomain` with `q, r ≤ 1`
+(`Wire60.holeRows_of_qr`).
 -/
 
 @[expose] public section
@@ -38,11 +22,7 @@ open Finset Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24 Minimal
 open Minimality.T24.Corner Minimality.T24.Kenobi Minimality.T24.Sym Minimality.T24.Z0
 open Minimality.T24.TailCerts Minimality.T24.ResidueRows Minimality.Frame Minimality.RimCell
 open Minimality.TailK2Close Minimality.TailR0Cells Minimality.FootView012
-open Minimality.CoverOB1 Minimality.FootView012b Minimality.FootView012f Minimality.FootView126
-
-/-! ### 1. Pure branch elimination -/
-
-/-! ### 2. `#7` facet triple is impossible for `a, d ≤ 1` -/
+open Minimality.CoverOB1 Minimality.FootView012b Minimality.FootView126
 
 /-! ### 3. `mu126 ≤ ω3` and `h126 x 3 ≥ 1` -/
 
@@ -73,9 +53,5 @@ theorem gm_quad {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (w0 w1 w2 : ℝ)
     frameGram_symm x 1 0 2 6 2 1] at this
   simp only [Gm, Matrix.of_apply]
   linarith
-
-/-! ### 4. Main reduction -/
-
-/-! ### 5. `LC126Tie`: ties with `h0` are impossible for `a, d ≤ 1` -/
 
 end Minimality.LC126Red

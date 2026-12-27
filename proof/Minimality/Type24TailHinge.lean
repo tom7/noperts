@@ -27,13 +27,9 @@ set_option maxHeartbeats 1000000
 namespace Minimality.T24.TailHinge
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1
-  Minimality.CoverOB1.K836Cell Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
-  Minimality.T24 Minimality.T24.M4 Minimality.T24.Cell
-  Minimality.T24.TieFighter Minimality.LexCell
-  Minimality.T24.TailCerts
-
-/-! ### 1. Hinge functionals `PhiA` and `PhiB` -/
+open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverOB1.K836Cell
+  Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24 Minimality.T24.M4
+  Minimality.LexCell Minimality.T24.TailCerts
 
 /-! ### 2. Frame coordinate and `S0xFac` depth helpers -/
 
@@ -338,13 +334,5 @@ theorem s_add_t_gt_one {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ
   dsimp only at hd4 hd2
   rw [hid] at hd4
   nlinarith only [hd2, hd4]
-
-/-! ### 3. Discharging the 9 `SAMP` `ρ`-literals and `CUT E` of `S240Open` -/
-
-/-! ### 4. Discharging the 9 `SAMP` `ρ`-literals and `CUT F` of `S418Open` -/
-
-/-! ### 5. Explicit strict witness formulas `q0_TH` and `s0_TH` on `T ∧ H` -/
-
-/-! ### 6. Full `T ∧ H` corollaries `tailCert_240_of_TH` and `tailCert_418_of_TH` -/
 
 end Minimality.T24.TailHinge

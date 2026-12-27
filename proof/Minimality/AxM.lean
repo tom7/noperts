@@ -2,23 +2,13 @@ module
 
 public import MathlibSubset
 public import Minimality.G10Core3
-public import Minimality.G13Corner6
 public import Minimality.LCCell
-public import Minimality.OffBandShape
-public import Minimality.LamZeroRows
-public import Minimality.TailLamPos
-public import Minimality.PStarPivot36
 public import Minimality.TailK2Close
-public import Minimality.TailK2Wire
-public import Minimality.TailLam2Neg
 public import Minimality.HeadMirrorMid
 public import Minimality.Type24CoverOB1
 
 /-!
-# AxM: the `Ax.m` SplitAny closer at `u4 = x4 - x0` (module port of `Cell1E2V.e2v_fail'`)
-
-View `w ε = (x4 - x0) + ε (x1 - x0)`, rim `2-1-6-4-3-5`, base `1 -> 6`, apex `5`, facets `126, 235, 236, 346` up,
-`012, 016, 025, 0345, 046` down.  Oblique coordinates `x3 = (p, q, r)`, `x4 = (a, b, c)`, `x5 = (d, e, f)`.
+# Type 24: the signs that `x 3 - x 0 = s (x 4 - x 0) + t (x 5 - x 0)` gives (`lemM`)
 -/
 
 @[expose] public section
@@ -32,12 +22,6 @@ open Finset Filter Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.H
 open Minimality.T24.Kenobi Minimality.Cell2LC Minimality.H24K.SAT
 
 variable {x : Fin 7 → ℝ³}
-
-/-! ### Heights above the base `1 -> 6` -/
-
-/-! ### Facet signs at `x4 - x0` -/
-
-/-! ### `Ax.m` -/
 
 /-! ### `235` up at `x4 - x0` from `σ6 ≤ 0` -/
 
@@ -64,7 +48,5 @@ theorem lemM (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 0 < s) (ht : 0 < t)
 `o1 = Q* + (a + b - 1)`); `Q* = -det24⁻¹ det (x4 - x0, x5 - x0, x6 - x1)`. -/
 noncomputable def Qs (x : Fin 7 → ℝ³) : ℝ :=
   (1 - oblX0 x 4) * oblX2 x 5 - oblX2 x 4 * (1 - oblX0 x 5)
-
-/-! ### Consumer form on the R16 tie slice with `σ6 < 0` -/
 
 end Minimality.AxM

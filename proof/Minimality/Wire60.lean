@@ -2,27 +2,17 @@ module
 
 public import Minimality.A11
 public import Minimality.A20OrbitMirror
-public import Minimality.T246B
-public import Minimality.B17E5
 
 @[expose] public section
 
 set_option autoImplicit false
 
 /-!
-# Wire60: the type-24 root `A8.Open58Small` wired down to named leaf Props
+# Type 24 on `OB1`: what is left with vertex `3` in the box `q, r ≤ 1`
 
-Split (every leaf below is a `def ... : Prop`; `open58Small_of_wire` is proved from them):
-
-* `A11.open58Small_of`: `CrownARgt1Empty`, `P10SmallQR`, `P13MixLQR`, `P13TieTieQR`.
-* Cell 1 (`q, r ≤ 1`, box `B` = `L1a ∧ R1a` / `L1b ∧ R1a` / `L1b ∧ R1b`; on `q, r ≤ 1` these are
-  `a + b > 1 ∧ d + f > 1` / `FlatL ∧ d + f > 1` / `FlatL ∧ FlatR`, `boxes_qr`): `HoleRows` holds on all of
-  `C ∧ q, r ≤ 1` (`holeRows_of_qr`: rows 0, 1 are `A8.z0_le_of_r_le`, rows 4, 5 its mirror), then
-  `Residue236` -> A20 endpoint (3) / mirror (4) -> leaf `Res236W`;  `¬ Residue236` -> leaf `OffRes236W`.
-  No boundary leaf `q = 1` / `r = 1` remains.
-* Crown (`C ∧ q ≤ 1 < r`): strict `z2 < z0` (= `BoxL2`) -> leaf `A11.CrownARgt1Strict`;
-  non-strict (`z0 = z2`, = `BoxL1`) -> `BoxR1` (from `q ≤ 1`) -> four box corners (`CrownNS`); on `L1a ∧ R1a ∧ a > 1`
-  the Cell-2 assembly `C2A9.cell2_rupert_mod3` with the existing leaves `C2K0.C2ResK0R`, `A11.C2ResTie`.
+In the frame with origin `1` and axes to `0`, `2`, `6`, vertex `3` is `(p, q, r)`.  `Cell3.coreRest_qr_le` shows `q ≤ 1` and `r ≤ 1` for a solid without
+an inward motion.  Then `HoleRows` holds (`holeRows_of_qr`), and the solid is either in `Residue236`, where the views `A20` and their mirror images leave
+`Res236W`, or not (`OffRes236W`).
 -/
 
 namespace Minimality.Wire60
@@ -39,11 +29,6 @@ variable {x : Fin 7 → ℝ³}
 
 /-- A box predicate (a property of the point `(x, F)`). -/
 abbrev BoxP : Type := ∀ x : Fin 7 → ℝ³, S0xFac 9 s0x_S24 x → Prop
-
-/-- `L1b ∧ R1a` (`P13MixL`). -/
-def MixB : BoxP := fun x F => BoxL1b x F ∧ BoxR1a x F
-/-- `L1b ∧ R1b` (`P13TieTie`). -/
-def TTB : BoxP := fun x F => BoxL1b x F ∧ BoxR1b x F
 
 /-! ## Cell 1 (`q, r ≤ 1`) -/
 
@@ -160,128 +145,12 @@ private theorem cell1_of (B : BoxP) (hT : OffRes236W B) (hRes : Res236W B) {F : 
     exact hRes x F s t hCR hB hq hr hR e3 e4
   · exact hT x F s t hCR hB hq hr hR
 
-/-! ## Crown leaves (`C ∧ q ≤ 1 < r`) -/
-
-/-- B17 survivor (48) of the E5 split (`B17.b17_e5`, holds on all of `C ∧ BoxL2`). -/
-def Surv48 (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) : Prop :=
-  0 ≤ ⟪F.N 8, x 2 - x 0⟫ ∨ (⟪x 1, x 2 - x 0⟫ ≤ ⟪x 6, x 2 - x 0⟫ ∧ ⟪x 3, x 2 - x 0⟫ ≤ ⟪x 5, x 2 - x 0⟫)
-
-/-- B17 survivor (35) of the V36 edge view (`B17.b17_v36`, holds on all of `C ∧ BoxL2`). -/
-def Surv35 (x : Fin 7 → ℝ³) : Prop :=
-  0 ≤ ⟪x 4 - x 0, x 3 - x 6⟫ ∨ ⟪x 4 - x 0, x 3 - x 6⟫ ≤ ⟪x 6 - x 0, x 3 - x 6⟫
-
-/-- **Leaf family**: the non-strict crown (`¬ z2 < z0`) inside a box corner `B`. -/
-def CrownNS (B : BoxP) : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t →
-    Yf x 3 1 ≤ 1 → 1 < Yf x 3 2 → 0 ≤ ⟪F.N 3, C2E9.bE9 x⟫ → 0 < ⟪F.N 2, x 6 - x 3⟫ →
-    ¬ ⟪x 2, C2E9.bE9 x⟫ < ⟪x 0, C2E9.bE9 x⟫ → C2Asm.CrownA x → B x F → False
-
-/-- The non-strict half of `CrownARgt1Empty` (stated exactly). -/
-def CrownARgt1NonStrict : Prop := CrownNS (fun _ _ => True)
-
-/-- `L1a ∧ R1a ∧ a ≤ 1` (the `P10Rem2` corner). -/
-def Rem2B : BoxP := fun x F => BoxL1a x F ∧ BoxR1a x F ∧ Yf x 4 0 ≤ 1
-/-- `L1a ∧ R1b`. -/
-def MixRB : BoxP := fun x F => BoxL1a x F ∧ BoxR1b x F
-
-/-! ## Crown wiring -/
-
-private theorem empty_of_strict_nonstrict (hS : A11.CrownARgt1Strict) (hN : CrownARgt1NonStrict) :
-    A11.CrownARgt1Empty := by
-  intro x F s t hCR hq hr hk h2 hA
-  by_cases h20 : ⟪x 2, C2E9.bE9 x⟫ < ⟪x 0, C2E9.bE9 x⟫
-  · exact hS x F s t hCR hq hr hk h2 h20 hA
-  · exact hN x F s t hCR hq hr hk h2 h20 hA trivial
-
-/-- The non-strict crown lies in `BoxL1` (tie `z0 = z2`) and, from `q ≤ 1`, in `BoxR1`. -/
-private theorem boxes_of_ns {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hq : Yf x 3 1 ≤ 1) (h20 : ¬ ⟪x 2, C2E9.bE9 x⟫ < ⟪x 0, C2E9.bE9 x⟫) : BoxL1 x F ∧ BoxR1 x F := by
-  have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
-  obtain ⟨-, -, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
-  refine ⟨⟨A8.n4V_nonpos hCR, (C2CrownA.n7_V012_nonpos_iff F).2 (not_lt.1 h20)⟩, ?_⟩
-  exact ⟨A8.n4V_nonpos hCR', A8.n7V_nonpos hCR' (by rw [y32]; exact hq)⟩
-
-/-- **Non-strict crown** from the four box corners; `L1a ∧ R1a ∧ a > 1` by the Cell-2 assembly. -/
-private theorem nonstrict_of (hK0 : C2K0.C2ResK0R) (hTie : A11.C2ResTie) (hRem : CrownNS Rem2B)
-    (hMR : CrownNS MixRB) (hML : CrownNS MixB) (hTT : CrownNS TTB) : CrownARgt1NonStrict := by
-  intro x F s t hCR hq hr hk h2 h20 hA _
-  obtain ⟨hL1, hR1⟩ := boxes_of_ns hCR hq h20
-  have hRes := (A11.c2ResTie_iff.1 hTie)
-  by_cases hLa : 1 < Yf x 4 0 + Yf x 4 1 ∧ 1 < Yf x 3 0 + Yf x 3 1
-  · have hL : BoxL1a x F := ⟨hL1, hLa⟩
-    by_cases hRa : 1 < Yf (x ∘ pi24) 4 0 + Yf (x ∘ pi24) 4 1 ∧ 1 < Yf (x ∘ pi24) 3 0 + Yf (x ∘ pi24) 3 1
-    · have hR : BoxR1a x F := ⟨hR1, hRa⟩
-      by_cases ha : 1 < Yf x 4 0
-      · obtain ⟨hFC, h126, hAnte⟩ := A8.pkg3 hCR
-        exact G10DUWire.notRupert_of_coreRest hCR
-          (C2A9.cell2_rupert_mod3 ⟨C2K0.c2ResK0_of_R hK0, hRes.1, hRes.2⟩ x F s t hCR hFC hL hR h126 hAnte
-            (Or.inl hq) (Or.inr ha) hq hr)
-      · exact hRem x F s t hCR hq hr hk h2 h20 hA ⟨hL, hR, not_lt.1 ha⟩
-    · exact hMR x F s t hCR hq hr hk h2 h20 hA ⟨hL, hR1, hRa⟩
-  · have hL : BoxL1b x F := ⟨hL1, hLa⟩
-    by_cases hRa : 1 < Yf (x ∘ pi24) 4 0 + Yf (x ∘ pi24) 4 1 ∧ 1 < Yf (x ∘ pi24) 3 0 + Yf (x ∘ pi24) 3 1
-    · exact hML x F s t hCR hq hr hk h2 h20 hA ⟨hL, hR1, hRa⟩
-    · exact hTT x F s t hCR hq hr hk h2 h20 hA ⟨hL, hR1, hRa⟩
-
-/-! ## The reduction theorem -/
-
-/-! ## Equivalent forms of the leaves -/
-
-/-- On `C ∧ r ≤ 1`: `BoxL1b ↔ FlatL` (`a + b = 1`, `G02 = G12 = 0`), a special position. -/
-private theorem boxL1b_iff_flatL {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hr : Yf x 3 2 ≤ 1) : BoxL1b x F ↔ A8.FlatL x := by
-  constructor
-  · intro hL
-    rcases A8.flat5 hCR hL with ⟨h1, -⟩ | ⟨-, hf⟩
-    · exact absurd hr (not_le.2 h1)
-    · exact hf
-  · intro hf
-    refine ⟨A8.boxL1_of_r_le hCR hr, fun h => ?_⟩
-    linarith [hf.1, h.1]
-
-/-- On `C ∧ q ≤ 1`: `BoxR1b ↔ FlatR` (`d + f = 1`, `G01 = G12 = 0`). -/
-theorem boxR1b_iff_flatR {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hCR : CoreRestDomain x F s t)
-    (hq : Yf x 3 1 ≤ 1) : BoxR1b x F ↔ A8.FlatR x := by
-  have hCR' := G13Assembly2.coreRest_mirror hCR (G10DUWire.notRupert_of_coreRest hCR)
-  obtain ⟨-, -, y32⟩ := G13Q.yf_pi24_swapQ F 3 3 rfl
-  exact (boxL1b_iff_flatL hCR' (by rw [y32]; exact hq)).trans (A8.flatR_iff_mirror F)
-
-/-- `C ∧ B ∧ r > 1` is empty (the plain form of a non-strict crown corner). -/
-def RGt1Empty (B : BoxP) : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s t : ℝ), CoreRestDomain x F s t → B x F → 1 < Yf x 3 2 → False
-
-/-- For a corner inside `BoxL1`, the crown hypotheses are automatic: `CrownNS B ↔ RGt1Empty B`. -/
-theorem crownNS_iff (B : BoxP) (hB : ∀ x F, B x F → BoxL1 x F) : CrownNS B ↔ RGt1Empty B := by
-  constructor
-  · intro h x F s t hCR hb hr
-    obtain ⟨hq, hk, h2, hA, -⟩ := A11.crown_data_of_rgt1 hCR hr
-    exact h x F s t hCR hq hr hk h2
-      (fun h20 => absurd ((C2CrownA.n7_V012_nonpos_iff F).1 (hB x F hb).2) (not_le.2 h20)) hA hb
-  · intro h x F s t hCR _ hr _ _ _ _ hb
-    exact h x F s t hCR hb hr
-
-theorem crownNS_rem2_iff : CrownNS Rem2B ↔ A8.P10Rem2Small := by
-  rw [crownNS_iff Rem2B (fun _ _ hb => hb.1.1)]
-  exact ⟨fun h x F s t hCR hL hR hr ha => h x F s t hCR ⟨hL, hR, ha⟩ hr,
-    fun h x F s t hCR hb hr => h x F s t hCR hb.1 hb.2.1 hr hb.2.2⟩
-
-private theorem crownNS_mixR_iff : CrownNS MixRB ↔ RGt1Empty MixRB := crownNS_iff MixRB (fun _ _ hb => hb.1.1)
-private theorem crownNS_mixL_iff : CrownNS MixB ↔ RGt1Empty MixB := crownNS_iff MixB (fun _ _ hb => hb.1.1)
-private theorem crownNS_tt_iff : CrownNS TTB ↔ RGt1Empty TTB := crownNS_iff TTB (fun _ _ hb => hb.1.1)
-
-/-! ### Monotonicity in the box and the box-free corollary -/
-
-/-- **The type-24 root without the box split of `q, r ≤ 1`**: `CoreRest` from the two Cell-1 leaves and the crown
-leaves.  The crown leaves give `r ≤ 1`, hence (at the mirror) `q ≤ 1` (`A11.coreRest_qr_le`), and `cell1_of` closes. -/
-theorem coreRest_of_wire (hT : OffRes236W (fun _ _ => True)) (hR : Res236W (fun _ _ => True))
-    (hS : A11.CrownARgt1Strict) (hK0 : C2K0.C2ResK0R) (hTie : A11.C2ResTie) (hRem : A8.P10Rem2Small) (hMR : RGt1Empty MixRB)
-    (hML : RGt1Empty MixB) (hTT : RGt1Empty TTB) : T24.ChamberAssembly.CoreRest := by
+/-- **The root of type 24 on `OB1`**: `CoreRest` from the two leaves with `q, r ≤ 1`.  If `q > 1` or `r > 1`, there is an inward motion
+(`Cell3.coreRest_qr_le`). -/
+theorem coreRest_of_wire (hT : OffRes236W (fun _ _ => True)) (hR : Res236W (fun _ _ => True)) : T24.ChamberAssembly.CoreRest := by
   intro x F hO hH hL hF s t hs ht hx3 hnR
   have hCR : CoreRestDomain x F s t := ⟨hO, hH, hL, hF, hs, ht, hx3, hnR⟩
-  have hE := empty_of_strict_nonstrict hS
-    (nonstrict_of hK0 hTie (crownNS_rem2_iff.2 hRem) (crownNS_mixR_iff.2 hMR) (crownNS_mixL_iff.2 hML)
-      (crownNS_tt_iff.2 hTT))
-  obtain ⟨hq, hr⟩ := A11.coreRest_qr_le hE hCR
+  obtain ⟨hq, hr⟩ := Cell3.coreRest_qr_le hCR
   exact (cell1_of _ hT hR hCR trivial hq hr).elim
 
 end Minimality.Wire60

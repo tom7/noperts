@@ -6,7 +6,6 @@ public import Minimality.RDispatch24
 public import Minimality.LexCell
 public import Minimality.SplitLeaf
 public import Minimality.RimFromSigns
-public import Minimality.Cell0234
 public import Minimality.OctaTools
 
 @[expose] public section
@@ -96,25 +95,4 @@ theorem det3_frame (x : Fin 7 → ℝ³) (a0 a1 a2 b0 b1 b2 c0 c1 c2 : ℝ) :
         det24 x := by
   simpa [det24] using det3_comb (x 0 - x 1) (x 2 - x 1) (x 6 - x 1) a0 a1 a2 b0 b1 b2 c0 c1 c2
 
-/-! ### L1: Cross product positivity `0 < c3 * b5 - c5 * b3` -/
-
-/-! ### L2: Nine facet signs at `w02 = x 2 - x 0` -/
-
-/-! ### L3: Convexity / pencil inequalities at `w02` (gap G3 fix) -/
-
-/-! ### L4: Eight `det3` row formulas on `![1, 2, 5, 3, 6]` at `w02 = x 2 - x 0` -/
-
-/-! ### L5: Generic lex-triple `SplitAny24` packing lemma -/
-
-/-! ### L6: Leaf packers at `w02` -/
-
-/-! ### L7: ZMod 5 `RobUniLex` lemmas (including gap G1 fix) -/
-
-/-! ### L8: `w02` dichotomy -/
-
-/-! ### L9: U-Q4 bound at `u07 = (x 0 - x 1) + omega3 x • (x 2 - x 1)` -/
-
-/-! ### L10: `m4half` (Steps 1–3) and `isRupert_of_m4half` -/
-
 end Minimality.T24.M4
-

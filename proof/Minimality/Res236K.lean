@@ -44,12 +44,6 @@ theorem x3x6_cap (F : S0xFac 9 s0x_S24 x) :
 
 /-! ### facet values on the frame (copies of the private lemmas of `Type24Piece2`) -/
 
-theorem inner_cap0 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
-    ⟪F.N 0, capView x ca cb cc⟫ = cc * F.f 0 (x 6) := by
-  simp only [capView, inner_add_right, real_inner_smul_right, F.inner_sub,
-    F.zero 0 0 (by decide), F.zero 0 1 (by decide), F.zero 0 2 (by decide), sub_self,
-    mul_zero, zero_add, sub_zero]
-
 theorem inner_cap5 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
     ⟪F.N 5, capView x ca cb cc⟫ = ca * F.f 5 (x 0) := by
   simp only [capView, inner_add_right, real_inner_smul_right, F.inner_sub,
@@ -87,8 +81,6 @@ private theorem inner_cap2 (F : S0xFac 9 s0x_S24 x) (ca cb cc : ℝ) :
   simp only [capView, inner_add_right, real_inner_smul_right, F.inner_sub,
     F.zero 2 0 (by decide), F.zero 2 2 (by decide), hd6]
   ring
-
-/-! ## K3 -/
 
 /-! ## K1 -/
 
@@ -384,15 +376,6 @@ private theorem apex_c (F : S0xFac 9 s0x_S24 x) {y : Fin 7} (hy : y ∉ s0x_S24 
   push Not at hc
   linarith only [mul_nonneg hκ.le (show 0 ≤ oblX2 x y + oblX6 x y - 1 - omega3 x * oblX0 x y by linarith),
     hc, h, hn, hκ]
-
-theorem n7_ABC (F : S0xFac 9 s0x_S24 x) :
-    ⟪F.N 7, x 0 - x 1⟫ = (-F.f 7 (x 1)) * (-omega3 x) ∧ ⟪F.N 7, x 2 - x 1⟫ = -F.f 7 (x 1) ∧
-      ⟪F.N 7, x 6 - x 1⟫ = -F.f 7 (x 1) := by
-  have a : x 0 - x 1 = capView x 1 0 0 := by simp [capView]
-  have b : x 2 - x 1 = capView x 0 1 0 := by simp [capView]
-  have c : x 6 - x 1 = capView x 0 0 1 := by simp [capView]
-  rw [a, b, c, inner_cap7, inner_cap7, inner_cap7]
-  refine ⟨by ring, by ring, by ring⟩
 
 private theorem inner_cap_V (V : ℝ³) (ca cb cc : ℝ) :
     ⟪V, capView x ca cb cc⟫ = ca * ⟪V, x 0 - x 1⟫ + cb * ⟪V, x 2 - x 1⟫ + cc * ⟪V, x 6 - x 1⟫ :=

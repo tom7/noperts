@@ -1,33 +1,28 @@
 module
 
-public import Minimality.TailRowsE
 public import Minimality.RimCellStar
+public import Minimality.ResidueRows
 
 @[expose] public section
 
 /-!
-# View-Certificate SOS and Two-View Flip (`ViewSOS.lean`)
-
-Multi-view certificates:
-1. `isRupert_of_views_sos`: general multi-view SOS certificate over `PPRow` rows.
-2. `hasInwardMotion_of_flip`: rank-1 two-view flip (`w = -α • ρ₁ + β • ρ₂` with `α, β > 0`,
+# Two views that flip a vector
+* `hasInwardMotion_of_flip`: rank-1 two-view flip (`w = -α • ρ₁ + β • ρ₂` with `α, β > 0`,
    `w ≠ 0`, `w` in the cone of `PPRow`s at `ρ₁`, `-w` in the cone of `PPRow`s at `ρ₂`).
-3. `tail_lam_neg_flip`: the tail `Lam < 0` two-view flip instance on `w = Y 3 - Y 0`
-   with `(Y 6 - Y 0) + (Y 3 - Y 6) = w` at `ρ₁` and `(Y 0 - Y 6) + (Y 6 - Y 3) = -w` at `ρ₂`.
 -/
 
 namespace Minimality.ViewSOS
 
 open Finset Matrix
 open scoped RealInnerProductSpace
-open Minimality Minimality.RimCell Minimality.T24.ResidueRows Minimality.TailRowsE
+open Minimality Minimality.RimCell Minimality.T24.ResidueRows
 
 /-- **Rank-1 two-view flip**:
 if `w = -(α • ρ₁) + β • ρ₂` with `0 < α`, `0 < β`, `w ≠ 0`,
 `w` is a nonnegative combination of `PPRow` vectors at `ρ₁`, and
 `-w` is a nonnegative combination of `PPRow` vectors at `ρ₂`,
 then `Y.image (emb E)` has an inward motion for every `E` with `0 < E.det`. -/
-private theorem hasInwardMotion_of_flip {ι₁ ι₂ : Type*}
+theorem hasInwardMotion_of_flip {ι₁ ι₂ : Type*}
     (s₁ : Finset ι₁) (a : ι₁ → Fin 3 → ℝ) (lam : ι₁ → ℝ)
     (s₂ : Finset ι₂) (b : ι₂ → Fin 3 → ℝ) (mu : ι₂ → ℝ)
     (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det) (Y : Finset (Fin 3 → ℝ))
@@ -63,30 +58,5 @@ private theorem hasInwardMotion_of_flip {ι₁ ι₂ : Type*}
     nlinarith
   have hww_pos := pairing_pos E hE hw
   linarith
-
-/-- **Tail `Lam < 0` two-view flip instance**:
-with `w = Y 3 - Y 0 = -(α • ρ₁) + β • ρ₂` (`α, β > 0`), `PPRow`s at `ρ₁` for
-`Y 6 - Y 0` and `Y 3 - Y 6`, and `PPRow`s at `ρ₂` for `Y 0 - Y 6` and `Y 6 - Y 3`,
-concludes `HasInwardMotion ((Finset.univ.image Y).image (emb E))`. -/
-theorem tail_lam_neg_flip {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
-    (E : Matrix (Fin 3) (Fin 3) ℝ) (hE : 0 < E.det)
-    {ρ₁ ρ₂ : Fin 3 → ℝ} {α β : ℝ} (hα : 0 < α) (hβ : 0 < β)
-    (hw_comb : Y 3 - Y 0 = -(α • ρ₁) + β • ρ₂)
-    (h1a : PPRow (Finset.univ.image Y) ρ₁ (Y 6 - Y 0))
-    (h1b : PPRow (Finset.univ.image Y) ρ₁ (Y 3 - Y 6))
-    (h2a : PPRow (Finset.univ.image Y) ρ₂ (Y 0 - Y 6))
-    (h2b : PPRow (Finset.univ.image Y) ρ₂ (Y 6 - Y 3)) :
-    HasInwardMotion ((Finset.univ.image Y).image (emb E)) := by
-  have hw_ne : Y 3 - Y 0 ≠ 0 := sub_ne_zero.mpr (ne_all H 3 0 (by decide))
-  refine hasInwardMotion_of_flip (Finset.univ : Finset (Fin 2)) ![Y 6 - Y 0, Y 3 - Y 6] ![1, 1]
-    (Finset.univ : Finset (Fin 2)) ![Y 0 - Y 6, Y 6 - Y 3] ![1, 1]
-    E hE (Finset.univ.image Y) hα hβ hw_ne hw_comb
-    ?_ ?_ ?_ ?_ ?_ ?_
-  · intro i _; fin_cases i <;> assumption
-  · intro i _; fin_cases i <;> exact zero_le_one
-  · simp [Fin.sum_univ_two]
-  · intro j _; fin_cases j <;> assumption
-  · intro j _; fin_cases j <;> exact zero_le_one
-  · simp [Fin.sum_univ_two]
 
 end Minimality.ViewSOS
