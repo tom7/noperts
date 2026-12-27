@@ -9,7 +9,9 @@ solid. It has
   triangle, Cramer's rule, and the double cross product. One more says that
   linear functions are zero at the cross product of parallel vectors;
 * leaves: a view from which the solid passes through itself, and the signs that
-  show this;
+  show this. The view is along a vector u, turned a little toward another one,
+  and then a little toward the normal of a face or away from it. A number that is
+  zero for the first has the sign of the next;
 * lemmas, each of them a set of signs that is impossible, with the constraints
   from which this follows. The last lemma is the empty set.
 

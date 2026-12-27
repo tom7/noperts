@@ -1,11 +1,11 @@
 module
 
-public import Minimality.Type29.RimE
+public import Minimality.Type29.Edge34
 
 /-!
-# Type 29: the rim 01465 along the edge 12, the joint failure
+# Type 29: the rim 01465 along the edge 12
 
-`w6_false` refuted three statements separately, with a long elimination for `z1 < z4`.  Here only `z4 < z6` (one row) and `z6 < z5` (one row) are proved.
+At the view `x2 - x1`, `z4 < z6` (`e < t k` and one row of the rim 0143 or 1435) and `z6 < z5` (one row of the rim 1235).
 Let `p i = ⟪x i - x 1, x 2 - x 1⟫`.  Given these two, the rim can only fail with `p4 ≤ 0`, `p0 ≤ 0` and `p0 ≤ p5` together (`modesE2`), and then `x2 - x1` has no positive square (`joint`):
 `h |x2 - x1|² = Z p4 - H p5 + k p0`, `Z = k a - h c`, `H = k b + h e`.
 No condition on `a e + b c` against `H`, and none on `h c` against `a (k - 1)`.
@@ -16,12 +16,17 @@ No condition on `a e + b c` against `H`, and none on `h c` against `a (k - 1)`.
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
+open Minimality.H21 Minimality.H29K1
+open Minimality.H29 Minimality.H29.QuadView Minimality.H29.StageG
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.RimH
-open Minimality.H29.Edge34 Minimality.H29.RimE
+open Minimality.H29.Edge34 Minimality.LexCell Minimality.GenQuad
+
+/-- The rim 01465, and the facets on its two sides. -/
+def cycE : ZMod 5 → Fin 7 := ![0, 1, 4, 6, 5]
+def upE : Finset (Fin 9) := {1, 5}
+def dnE : Finset (Fin 9) := {0, 2, 3, 4, 6, 7, 8}
 
 /-- The joint failure contradicts `0 < |x2 - x1|²`. -/
 private theorem joint {a b c e h k s t p0 p3 p4 p5 : ℝ} (hh : 0 < h) (hk0 : 0 < k) (hZ : 0 < k * a - h * c) (hH : 0 < k * b + h * e) (ht : 0 < t)
@@ -44,6 +49,9 @@ private theorem joint {a b c e h k s t p0 p3 p4 p5 : ℝ} (hh : 0 < h) (hk0 : 0 
 section geom
 variable {x : Fin 7 → ℝ³}
 
+/-- The common direction of the facets 035 and 346. -/
+def v37 (a b h s t : ℝ) : Fin 3 → ℝ := ![a * (t + (s - 1)), t * (a + 1 - b - h), (1 - b - h) * (s - 1) - a * t]
+
 /-- **The failure modes of 01465 as a joint statement**: if `y6 < y4` and `y5 < y6`, then the failure needs `y1 ≤ y4`, `y1 ≤ y0` and `y5 ≤ y0` together. -/
 theorem modesE2 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e k s t : ℝ} (L : Lt N a b h c e k s t) {v d : Fin 3 → ℝ}
     (hv : ∀ i, 0 < (if i ∈ upE then (1 : ℝ) else -1) * ffp a b h c e k s t (v 0) (v 1) (v 2) i ∨
@@ -52,53 +60,13 @@ theorem modesE2 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {a b h c e
     let y := fun i => ⟪x i, Y N (v 0) (v 1) (v 2)⟫
     y 4 ≤ y 6 ∨ y 6 ≤ y 5 ∨ (y 1 ≤ y 4 ∧ y 1 ≤ y 0 ∧ y 5 ≤ y 0) := by
   intro y
-  obtain ⟨K, hK, hKi⟩ := exists_K _ _ hv
-  have hlin : ∀ i, ffp a b h c e k s t (K * v 0 + d 0) (K * v 1 + d 1) (K * v 2 + d 2) i =
-      K * ffp a b h c e k s t (v 0) (v 1) (v 2) i + ffp a b h c e k s t (d 0) (d 1) (d 2) i := by
-    intro i; fin_cases i <;> simp [ffp] <;> ring
-  obtain ⟨B, b', c', d', h1, h2, h3, h4, hm⟩ := CertTree.rim_mode N hN L (m := 5) (by norm_num) (cyc := cycE) (by decide) (U := upE) (D := dnE)
-    (by decide) (v := v) (I := ![K * v 0 + d 0, K * v 1 + d 1, K * v 2 + d 2])
-    (fun i hi => by
-      have h5 := hv i
-      have h6 := hKi i
-      simp only [hi, ite_true, one_mul] at h5 h6
-      refine ⟨h5.elim le_of_lt And.left, ?_⟩
-      show 0 < ffp a b h c e k s t (K * v 0 + d 0) (K * v 1 + d 1) (K * v 2 + d 2) i
-      rw [hlin]; exact h6)
-    (fun i hi => by
-      have hi' : i ∉ upE := by revert i; decide
-      have h5 := hv i
-      have h6 := hKi i
-      simp only [hi', ite_false] at h5 h6
-      refine ⟨by rcases h5 with h5 | h5 <;> linarith [h5], ?_⟩
-      show ffp a b h c e k s t (K * v 0 + d 0) (K * v 1 + d 1) (K * v 2 + d 2) i < 0
-      rw [hlin]; linarith)
-  have r1 := hm _ (List.mem_cons_self ..)
-  have r2 := hm _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))
-  have r3 := hm _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..)))
-  have r4 := hm _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ (List.mem_cons_self ..))))
-  clear hm
-  have r1 : y (cycE (B + b')) ≤ y (cycE B) := r1
-  have r2 : y (cycE (B + b')) ≤ y (cycE (B + c')) := r2
-  have r3 : y (cycE (B + d')) ≤ y (cycE B) := r3
-  have r4 : y (cycE (B + d')) ≤ y (cycE (B + c')) := r4
-  have key : ∀ B : ZMod 5, ∀ b' c' d' : Fin 5, 0 < b' → b' < c' → c' < d' →
-      (cycE (B + (b' : ℕ)), cycE B, cycE (B + (c' : ℕ)), cycE (B + (d' : ℕ))) ∈
-        ([(1, 0, 4, 6), (1, 0, 4, 5), (1, 0, 6, 5), (4, 0, 6, 5), (4, 1, 6, 5), (4, 1, 6, 0), (4, 1, 5, 0), (6, 1, 5, 0), (6, 4, 5, 0), (6, 4, 5, 1), (6, 4, 0, 1), (5, 4, 0, 1), (5, 6, 0, 1), (5, 6, 0, 4), (5, 6, 1, 4), (0, 6, 1, 4), (0, 5, 1, 4), (0, 5, 1, 6), (0, 5, 4, 6), (1, 5, 4, 6)] : List (Fin 7 × Fin 7 × Fin 7 × Fin 7)) := by decide
-  have hq := key B ⟨b', by omega⟩ ⟨c', by omega⟩ ⟨d', h4⟩ h1 h2 h3
-  simp only at hq
-  generalize cycE (B + (b' : ℕ)) = p at *
-  generalize cycE B = q at *
-  generalize cycE (B + (c' : ℕ)) = r at *
-  generalize cycE (B + (d' : ℕ)) = u at *
-  clear key hv hKi hlin
-  by_contra hcon
-  push Not at hcon
-  obtain ⟨n1, n2, n3⟩ := hcon
+  have hm := Exchange.rim5 N hN L (r := cycE) (by decide) (U := upE) (D := dnE) (by decide) (by decide) hv
+  replace hm : ¬ Exchange.Cls (fun i => y (cycE i)) := hm
+  have b : cycE 0 = 0 ∧ cycE 1 = 1 ∧ cycE 2 = 4 ∧ cycE 3 = 6 ∧ cycE 4 = 5 := by decide
+  simp only [Exchange.Cls, Exchange.Cl, b] at hm
   clear_value y
-  simp only [List.mem_cons, Prod.mk.injEq, List.not_mem_nil, or_false] at hq
-  rcases hq with hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq | hq <;> obtain ⟨rfl, rfl, rfl, rfl⟩ := hq <;>
-    first | linarith | (have := n3 (by linarith) (by linarith); linarith)
+  clear b hv
+  grind
 
 /-- **Region W9**: the cone of 01465 at the edge 12 (`hbe`, `hga`, `hF3`), the line of 035 and 346 in the cone of 0143 or 1435 (`hbt`, `g0`, `g2`), `e < t k`, and two conditions that only matter for `b + h ≤ 1` and for `s < 1`. -/
 structure RegionW9 (a b h c e k s t : ℝ) : Prop where
@@ -141,42 +109,14 @@ theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
     have q8 := mul_pos hsg hal
     rcases lt_or_ge (h * (s + t - 1)) (t * a - (s - 1) * (1 - b - h)) with g1 | g1
     · have q1 := mul_pos ha (sub_pos.2 g1)
-      refine row_gen N hN ha2 hb0 L 0 (v := v37 a b h s t) (d := ![0, 0, 1]) (fun i => ?_) 1
-      fin_cases i
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · right; constructor
-        · refine le_of_eq ?_; simp [rimSgn, ffp, v37]; ring
-        · simp [rimSgn, ffp]; exact ha
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · right; constructor
-        · refine le_of_eq ?_; simp [rimSgn, ffp, v37]; ring
-        · simp [rimSgn, ffp]; exact ht
-      · left; simp [rimSgn, ffp, v37]; linarith
+      refine row_gen N hN ha2 hb0 L 0 (v := v37 a b h s t) (d := ![0, 0, 1]) ?_ 1
+      facing_lex only [rimSgn, v37] [q1, q4, q4', q6, q8, ha, hh, hbt, hsg, g0, g2, mul_pos ha hbt, hal, hM, ht]
     · have q1 := mul_nonneg ha.le (sub_nonneg.2 g1)
       have q1' := mul_pos hh ha
       have q3 := mul_pos ha hbt
       have q7 := mul_pos hs hbt
-      refine row_gen N hN ha2 hb0 L 2 (v := v37 a b h s t) (d := ![a, (1 - b - h) - (t * a - (s - 1) * (1 - b - h)), 0]) (fun i => ?_) 0
-      fin_cases i
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · right; constructor
-        · simp [rimSgn, ffp, v37]; linarith
-        · simp [rimSgn, ffp]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · right; constructor
-        · refine le_of_eq ?_; simp [rimSgn, ffp, v37]; ring
-        · simp [rimSgn, ffp]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
-      · right; constructor
-        · refine le_of_eq ?_; simp [rimSgn, ffp, v37]; ring
-        · simp [rimSgn, ffp]; linarith
-      · left; simp [rimSgn, ffp, v37]; linarith
+      refine row_gen N hN ha2 hb0 L 2 (v := v37 a b h s t) (d := ![a, (1 - b - h) - (t * a - (s - 1) * (1 - b - h)), 0]) ?_ 0
+      facing_lex only [rimSgn, v37] [q1, q1', q3, q4, q4', q6, q7, q8, hbt, hsg, g0, g2, ha, hh, hal, hM]
   -- the frame
   have h6 : x 6 - x 1 = s • (x 4 - x 1) + t • (x 5 - x 1) := by rw [L.hs, L.ht]; nf29_vec N
   have h2 : x 2 - x 1 = (-c) • (x 4 - x 1) + (-e) • (x 5 - x 1) + k • (x 3 - x 1) := by simpa [rimCpt] using coord N L 2
@@ -244,21 +184,8 @@ theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
         have q4 := mul_pos hk0 hn'
         have q6 := mul_nonneg hn'.le (by linarith : 0 ≤ 1 + c - k)
         have q6' := mul_pos ha he
-        refine row_gen N hN ha2 hb0 L 1 (v := ![a, 1 - b - h, 0]) (d := ![0, 0, -1]) (fun i => ?_) 0
-        fin_cases i
-        · left; simp [rimSgn, ffp]; linarith
-        · left; simp [rimSgn, ffp]; linarith
-        · right; constructor
-          · simp [rimSgn, ffp]; linarith
-          · simp [rimSgn, ffp]; linarith
-        · right; constructor
-          · refine le_of_eq ?_; simp [rimSgn, ffp]; ring
-          · simp [rimSgn, ffp]; exact ha
-        · left; simp [rimSgn, ffp]; linarith
-        · right; constructor <;> simp [rimSgn, ffp]
-        · left; simp [rimSgn, ffp]; linarith
-        · left; simp [rimSgn, ffp]; linarith
-        · left; simp [rimSgn, ffp]; linarith
+        refine row_gen N hN ha2 hb0 L 1 (v := ![a, 1 - b - h, 0]) (d := ![0, 0, -1]) ?_ 0
+        facing_lex only [rimSgn] [q0, q0', q1, q2, q4, q6, q6', hn', hal, hbt, ha, hM, hh]
       have hYA : (s + t - 1) • Y N a (1 - b - h) 0 = ((1 - t) * a - s * b - s * h + s) • (x 4 - x 6) + (t * a - (s - 1) * (1 - b - h)) • (x 5 - x 6) := by
         have hY := frame_Y N L a (1 - b - h) 0
         have f8 : ffp a b h c e k s t a (1 - b - h) 0 8 = -((1 - t) * a - s * b - s * h + s) := by simp [ffp]; ring
@@ -275,21 +202,8 @@ theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
       linarith [mul_nonneg hbt.le (neg_nonneg.2 hcon), mul_pos hal (neg_pos.2 s46)]
     · have hp0 := hp (by linarith)
       have r21 : 0 ≤ ⟪x 2 - x 1, Y N 1 0 0⟫ := by
-        refine row_gen N hN ha2 hb0 L 1 (v := ![1, 0, 0]) (d := ![0, 0, -1]) (fun i => ?_) 0
-        fin_cases i
-        · left; simp [rimSgn, ffp]; linarith
-        · left; simp [rimSgn, ffp]; exact hh
-        · right; constructor
-          · simp [rimSgn, ffp]; linarith
-          · simp [rimSgn, ffp]; linarith
-        · right; constructor
-          · simp [rimSgn, ffp]; linarith
-          · simp [rimSgn, ffp]; exact ha
-        · right; constructor <;> simp [rimSgn, ffp]; exact he
-        · right; constructor <;> simp [rimSgn, ffp]
-        · left; simp [rimSgn, ffp]; exact he
-        · left; simp [rimSgn, ffp]; exact ht
-        · left; simp [rimSgn, ffp]; exact ht1
+        refine row_gen N hN ha2 hb0 L 1 (v := ![1, 0, 0]) (d := ![0, 0, -1]) ?_ 0
+        facing_lex only [rimSgn] [hH, hh, hp0, hn, he, ht, ht0, hM, ha]
       have p := mul_nonneg hsg.le r21
       rw [← real_inner_smul_right, show Y N 1 0 0 = x 1 - x 4 by unfold Y; module, v14, inner_add_right, real_inner_smul_right, real_inner_smul_right,
         real_inner_comm (x 4 - x 6) (x 2 - x 1), real_inner_comm (x 5 - x 6) (x 2 - x 1)] at p
@@ -297,21 +211,8 @@ theorem w9_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hOB : OB
       push Not at hcon
       linarith [mul_nonneg ht.le (neg_nonneg.2 hcon), mul_pos ht0 (neg_pos.2 s46)]
   -- the rim 01465
-  have hm := modesE2 N hN L (v := ![-c, -e, k]) (d := ![0, 0, -1]) (fun i => by
-    fin_cases i
-    · right; constructor
-      · refine le_of_eq ?_; simp [upE, ffp]; ring
-      · simp [upE, ffp]; linarith
-    · left; simp [upE, ffp]; linarith
-    · left; simp [upE, ffp]; linarith
-    · left; simp [upE, ffp]; linarith
-    · right; constructor
-      · refine le_of_eq ?_; simp [upE, ffp]; ring
-      · simp [upE, ffp]; exact he
-    · left; simp [upE, ffp]; exact hk0
-    · left; simp [upE, ffp]; linarith
-    · left; simp [upE, ffp]; linarith
-    · left; simp [upE, ffp]; linarith)
+  have hm := modesE2 N hN L (v := ![-c, -e, k]) (d := ![0, 0, -1]) (by
+    facing_lex only [upE] [hZ, hM, H.x24, H.x4F2, H.x5F2, H.x2F3, hF3, hbe, hga, ha, he, hk0, hs, ht])
   have hYv : Y N (-c) (-e) k = -(x 2 - x 1) := by rw [h2]; unfold Y; module
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, hYv, inner_neg_right] at hm
   have i0 := congrArg (fun z => ⟪z, x 2 - x 1⟫) (show x 0 - x 1 = (-a) • (x 4 - x 1) + b • (x 5 - x 1) + h • (x 3 - x 1) by simpa [rimCpt] using coord N L 0)

@@ -33,7 +33,8 @@ std::vector<View> AllViews(const SolidType &type);
 // Larger levels have more exotic relations.
 inline constexpr int MAX_MENU_LEVEL = 5;
 
-// The definitions of <e x f, u> for edges e and f in the view.
+// The definitions of <e x f, u> for edges e and f. If the view is along an edge,
+// those of <e x f, d>.
 std::vector<Relation> SplitRelations(const View &view);
 
 // What it means for f(a x b) that the vectors a and b are parallel, for all f.

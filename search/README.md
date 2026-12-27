@@ -15,6 +15,8 @@ of this code needs to be trusted: Lean checks whatever it writes.
 - [`seven-faces/`](seven-faces/): views and motions for the solids with seven
   faces and a symmetry of order three, which are locally Rupert
   (`seven-faces/rebuild.sh`).
+- [`box-certificate/`](box-certificate/): certificates that systems of polynomial
+  inequalities have no solution in a box, for type 29 of the minimality proof.
 - [`numerical-checks/`](numerical-checks/): checks of facts about the solids
   that the proofs don't need (`make test`). They need no files from the
   searches.

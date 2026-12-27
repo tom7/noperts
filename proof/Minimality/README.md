@@ -35,18 +35,12 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   `SpecialTypes.lean`, `Cases.lean`).
 * Types 07, 14: two quadrilaterals sharing a vertex; the residual rectangle
   position is refuted from the facets.
-* Type 02: a sign core (`H02.SAT.hasInwardMotion_type02`), and by hand the
-  rectangle positions it leaves out (`H02.SAT.hasInwardMotion_of_rectPos`, the corner
-  wedge).
-* Type 18: a sign core (`H18.SAT.hasInwardMotion_type18`), and by hand the
-  tower positions it leaves out (`H18.SAT.hasInwardMotion_of_towerPos`, Theorem E*).
-* Types 09 and 20: a sign core (`SignCore/`), with no position left out
-  (`H09.SAT.hasInwardMotion_type09`, `H20.SAT.hasInwardMotion_type20`).
+* Types 02, 09, 18 and 20: a sign core (`SignCore/`), with no position left out
+  (`H02.SAT.hasInwardMotion_type02`, `H09.SAT.hasInwardMotion_type09`, `H18.SAT.hasInwardMotion_type18`, `H20.SAT.hasInwardMotion_type20`).
 * Type 08: a sign core (`H08.SAT.hasInwardMotion_type08`), and by hand the right prisms over a
   quadrilateral by `Type08Sp.C2.k20_prism3` (`H08.SAT.prism_rupert`).
-* Type 16: one sign-matrix SAT core (`H16.SAT.core16One`), and by hand the
-  solids it leaves out (`H16.SAT.hasInwardMotion_PL_le`: the Slide Lemma and split
-  leaves).  Entry: `H16.SAT.hasInwardMotion_type16`, at every metric.
+* Type 16: a sign core (`H16.SAT.hasInwardMotion_type16`), and the Slide Lemma for the
+  positions it leaves out.
 * Type 21: the sign-matrix SAT route, with no position left out; its clause set
   is checked as two cores, A and B (`H21.SAT.type21_hasInwardMotion`).
 * Type 24 (`not_type24_closed`): off the obtuse corner `OB1`, one sign-matrix
@@ -58,9 +52,23 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
 * Type 29: the octahedron `K − 6` with its cap (`type29_cap`), in the normal
   form `NF29`.  One sign-matrix SAT core (`H29K.SAT.core29One`) and one use of
   the Slide Lemma leave only class K1 on the obtuse corner `OB6`
-  (`H29K.SAT.rupert_or_K1OB`), which is closed by the flat assembly
+  (`H29K.SAT.rupert_or_K1OB`), which is closed by hand:
   `H29.type29_K1_OB6_false` (`Type29/Main.lean`).  Entry:
   `H29K.SAT.hasInwardMotion_type29`.
+
+  The proof by hand supposes that there is no inward motion.  Then no view has a
+  rim that the lexicographic criterion accepts, so each view gives an inequality
+  between the eight coordinates of `NF29`.  Views in the plane of a facet or
+  along an edge, slightly tilted, give the first bounds (`h0 ≤ 1`, `t < 1`,
+  `a2 + h2 ≤ 1`: `EdgeStrata`, `SlabTlt`, `SlabAH`) and then, one after another,
+  the *walls*, the hypotheses of `Final.stageG_false`.  For the wall `J < 0` the
+  views can end at one where four corners have equal depth; there an explicit
+  motion helps (`EndgameTie`, `TieMotion`).  On the *main side*, where all walls
+  hold, the rows of the views are polynomial inequalities between inner products
+  (`MainSide`, `MainPar`).  Certificates that the kernel checks (`BoxCert`,
+  `NeedleTrees`) and short estimates show that the solid is close to a needle
+  (`NeedleBounds`, `NeedleClose`), and an explicit motion moves every needle
+  inward (`NeedleMotion`, `NeedleCones`).
 
 The SAT cores of types 16, 21, 24 and 29 are tied to the geometry by
 the shared bridge `SignSAT/`.  Some modules named after types 08, 16, 21 and 29
@@ -296,6 +304,7 @@ and others) are not listed row by row.
 | `Type08Rd` | Type 08: orthonormal frames, and Rupert transported along the isometry of a frame | `IsFrame`, `orthoFrameMat`, `hasInwardMotion_of_frame_image` |
 | `Type29` | Type 29: the cap `IsCap29` over `O = K − 6` and the symmetry `σ = (0 2)(4 5)` | `IsCap29` |
 | `Type29NF` | Type 29: the normal form `NF29` and `σ` | `NF29`, `sigma29`, `image_sigma29`, `NF29.sigma` |
+| `BoxCert` | Systems of polynomial inequalities on a box in at most five variables, contradictory by a certificate: a tree of boxes with multipliers, whose Bernstein coefficients the kernel computes with `Compact/PolyEval` | `BoxCert.Tree.sound` |
 | `Type29K4` | Type 29: shared definition for the class K4 and its `σ`-image | — |
 | `Type29Facets` | Type 29 from its facets: the normal form of an `IsCap29` point set | `facet_ratio`, `IsCap29.nf29_core`, `IsCap29.det_ne`, `IsCap29.toNF29` |
 | `Type16` | Type 16: the facet data `Type16`, the symmetry `σ = (0 6)(1 2)`, face functionals and frames | `affine_frame3`, `Face16`, `Type16`, `sigma16`, `Type16.sigma` |
@@ -313,7 +322,6 @@ and others) are not listed row by row.
 | `CaseC18Alg`, `CaseC18Frame`, `CaseC18Tests` | Type 18: the shape parameters, the normal-form frame, two squared lengths of the frame and the case split on `Fin 7` | `Shape18`, `Frame18`, `fin7_cases` |
 | `CaseC18Step4` | Torque of a depth-separated pair at a view, and the passage when it is nonzero | `torque3`, `hasInwardMotion_of_chordView_torque` |
 | `CaseC18Fo` | The local first-order certificate, with spin, in frame coordinates | `FoCert`, `rupert_of_foCert`, `rupert_of_foCert_eventually` |
-| `CaseC18E` | Theorem E*: a normalised family of `Frame7` shapes (`EFam`) is Rupert by an explicit first-order motion with spin | `EFam`, `lemmaD`, `eStar_cert`, `rupert_of_EFam` |
 | `Type02Frame` | Type 02: the normal-form shape and frame, and relabelling of the image | `Shape02`, `Frame02`, `isRupert_image_comp_perm` |
 | `Type02X` | Type 02: the corner wedge, a first-order passage in frame coordinates | `wedge_rupert` |
 | `RobustAxis` | The vertex-crossing test of `OctAxis` with depth ties: triangle and 4-corner rims (`QuadTie`) | `QuadTie`, `isRobustUnimodal_quad` |
@@ -348,13 +356,13 @@ checks an LRAT proof that the clauses have no satisfying assignment.
 | `SATRow`, `SATTree` | certificate rows packed into naturals; search trees for the route tables |
 | `SATBlocks` | the tactic `decide_blocks`: row checks 25 at a time, to bound kernel memory |
 | `LexCellBase` | the lexicographic cell certificate: a cycle that passes the tilt tests with one peak of the lexicographic depths makes the solid Rupert (`LexCell`, `hasInwardMotion_of_lexCell`) |
-| `Type16SAT/*` | type 16: data, one core (`ChkONEH*`, `LratONEH`, `LinkONEH`: `core16One`), the solids it leaves out (`PLSlide16`, `ResW16`, `ResA16`), and `Main16` (`hasInwardMotion_type16`) |
+| `Type16SAT/TCore` | the sign-matrix SAT route: the variables and gates for the tie rules |
 | `Type21SAT/*` | type 21: data and certificates; `Main` (`type21_hasInwardMotion`) |
 | `Type24SAT/*` | type 24: data; `Type24SAT/K24`: one core for everything off the obtuse corner (`ChkALL*`, `LinkALL`), the strata its class clauses exclude (`Par*`, `StrS2`, `Cube5`), and `OffOB1` (`T24.hasInwardMotion_offOB1`); `Type24SAT/Obt`: the core for a region of the obtuse corner, with its clauses in `K24/CasesObt` and the theorem in `K24/OnOB1` |
 | `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 16, 21, 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`); each type gives its data in `Shape` and `RuleData` |
 | `Type29SAT/*`, `Type29/SAT`, `Type29/KSAT` | type 29: data, and the single core (`Type29/KSAT/*ONEN*`, assembled in `KSAT/OneFinal`) |
 
-Types 02, 08, 09, 18 and 20 have a *sign core* (`SignCore/`), which needs neither Boolean variables nor
+Types 02, 08, 09, 16, 18 and 20 have a *sign core* (`SignCore/`), which needs neither Boolean variables nor
 clauses for the geometry.  The atoms are real numbers of the solid: inner
 products, determinants, and inner products of cross products of its edges and
 normals.  A constraint is a relation between them (a sum around a triangle,
@@ -373,8 +381,8 @@ hand.
 | `SignCore/Leaf` | the leaves, plain and split (`Leaf.applies_sound`) |
 | `SignCore/Check` | the checker and its soundness (`check`, `check_sound`) |
 | `SignCore/Main` | the orientation of the faces, and the theorem for a type (`hasInwardMotion_of_core`, `hasInwardMotion_of_core_except`) |
-| `SignCore/Core*` | the cores, written by `search/sign-cores`, with `hasInwardMotion_type09` and `hasInwardMotion_type20` |
-| `SignCore/Type02`, `SignCore/Type08`, `SignCore/Type18` | the exceptions of these cores by hand, and `hasInwardMotion_type02`, `hasInwardMotion_type08`, `hasInwardMotion_type18` |
+| `SignCore/Core*` | the cores, written by `search/sign-cores`, with `hasInwardMotion_type02`, `hasInwardMotion_type09`, `hasInwardMotion_type18` and `hasInwardMotion_type20` |
+| `SignCore/Type08`, `SignCore/Type16` | the exceptions of these cores by hand, and `hasInwardMotion_type08`, `hasInwardMotion_type16` |
 
 The imports of the proof go through `MathlibSubset.lean` (at the root of
 `proof/`), a list of the Mathlib modules it needs, in place of `import Mathlib`.

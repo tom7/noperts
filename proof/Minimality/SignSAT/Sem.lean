@@ -18,7 +18,7 @@ a core hold for every polytope of the type.  What distinguishes a type is only D
 class `Shape`: the facets, the line views, the orientations of vertex triples in a facet, the diagonals
 of the quadrilaterals, and two route tables that say how each sign is found.
 
-How a type uses the bridge (see `Type21SAT.Shape` and `Type16SAT.Shape`):
+How a type uses the bridge (see `Type21SAT.Shape`):
 
 * its file `Shape.lean` defines `shape : Shape`, and proves the four check classes `ShapeOK`,
   `OriTabOK`, `TabOK`, `LinesOK`, each field by one `decide +kernel`;

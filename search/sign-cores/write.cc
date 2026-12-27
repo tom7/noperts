@@ -471,10 +471,15 @@ struct Writer {
     const auto &[r, rs] = Edge(i + 1, i);
     const auto &[a, as] = Edge(split.side + 1, split.side);
     const int height = hs * FirstSign(
-        {Excluded(1, g.Apply(along, h)), Excluded(e.turn, g.Apply(turned, h))});
-    const Quantity rise = along.kind == Functional::DOT ?
-      g.Det(r, a, along.v[0]) : g.Wedge(r, a, along.v[0], along.v[1]);
-    const int slope = rs * as * FirstSign({Excluded(1, rise)});
+        {Excluded(1, g.Apply(along, h)), Excluded(e.turn, g.Apply(turned, h)),
+         Excluded(e.tilt, g.Dot(NORMAL + e.view.face, h))});
+    // The turn counts only for a view along an edge.
+    const int slope = rs * as * FirstSign(
+        along.kind == Functional::DOT ?
+        std::vector<int>{Excluded(1, g.Det(r, a, along.v[0])),
+          Excluded(e.turn, g.Wedge(r, a, turned.v[0], turned.v[1])),
+          Excluded(e.tilt, g.Det(r, a, NORMAL + e.view.face))} :
+        std::vector<int>{Excluded(1, g.Wedge(r, a, along.v[0], along.v[1]))});
     split.sign = height * slope;
     CHECK(split.sign != 0);
     return {outline, split};
@@ -667,12 +672,14 @@ struct Writer {
           "the\nnormal of face `t` is `0o10t`. -/\n"
           "def exceptions : List Condition :=\n  [{5}]\n\n"
           "/-- **Type {0}, up to the exceptions**: if they have an inward "
-          "motion, then every realizing solid does. -/\n"
-          "theorem hasInwardMotion_of_exceptions (h : ∀ {{y : Fin 7 → ℝ³}} "
-          "{{N : ℕ → ℝ³}}, Solid faces (extend y) N →\n"
+          "motion, then every realizing solid does. It is enough to know "
+          "this for the solid itself\nor its mirror image. -/\n"
+          "theorem hasInwardMotion_of_exceptions {{x : Fin 7 → ℝ³}}\n"
+          "    (h : ∀ {{y : Fin 7 → ℝ³}} {{N : ℕ → ℝ³}}, "
+          "(y = x ∨ y = fun i => H29.SAT.mir (x i)) → "
+          "Solid faces (extend y) N →\n"
           "      ∀ c ∈ exceptions, c.Holds (vec (extend y) N) → {2}y))\n"
-          "    {{x : Fin 7 → ℝ³}} (hR : RealizesFaces x (sevenTypeFaces {1})) "
-          ": {2}x) :=\n"
+          "    (hR : RealizesFaces x (sevenTypeFaces {1})) : {2}x) :=\n"
           "  hasInwardMotion_of_core_except (F := faces) (es := steps) "
           "(K := atoms) (core := core) (n := {3})\n    {4} h hR\n\n",
           number, type.number - 1, conclusion, codes.size(), checks,

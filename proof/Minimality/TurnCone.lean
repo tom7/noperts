@@ -24,7 +24,7 @@ the open turn cone `P_R` (`omega u (e_i) (e_i + e_{i+1}) = τ_{i+1}(u)`).  A dep
 * **Lemma C** `turnCone_nonneg`: base view `p`, `v` weakly in `P_R`, `0 < η ⬝ᵥ v`, `RobUni` fails on the depths of
   `η`; then `0 ≤ η ⬝ᵥ w` for every `w` weakly in `P_R`.  `turnCone_pos`: a strict alternating quartet gives
   `0 < η ⬝ᵥ w` for `w ≠ 0`.  `_four` variants need no base view; `_R3` variants are stated in `ℝ³` with `det3`
-  and `⟪·,·⟫`.
+  and `⟪·,·⟫`.  `turnCone_row`: the same for a rim of either orientation.
 -/
 
 set_option autoImplicit false
@@ -33,7 +33,7 @@ namespace Minimality.TurnCone
 
 open Finset Matrix Filter Topology
 open scoped RealInnerProductSpace
-open Minimality.RimCell
+open Minimality.RimCell Minimality.H21
 
 /-- The rim `y` is a strictly convex polygon along `u`: every cyclically ordered triple turns left. -/
 def ConvAlong {k : ℕ} (y : ZMod k → Fin 3 → ℝ) (u : Fin 3 → ℝ) : Prop :=
@@ -287,6 +287,91 @@ theorem turnCone_nonneg_R3 {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → �
   simp only [det3_eq_omega, WithLp.ofLp_sub] at hp hv hw
   simp only [inner_eq_dot] at hηv hfail ⊢
   exact turnCone_nonneg hk (fun i => WithLp.ofLp (P i)) hp hv hηv hfail hw
+
+/-! ## `RobUni` under scaling, and the lemma for both orientations -/
+
+/-- `RobUni` is invariant under negating the depths. -/
+theorem robUni_neg {k : ℕ} {z : ZMod k → ℝ} (h : RobUni z) : RobUni (fun i => - z i) := by
+  intro B b c d hb hbc hcd hd hh
+  apply h (B + b) (c - b) (d - b) (k - b) (by omega) (by omega) (by omega) (by omega)
+  have e1 : (B + (b : ZMod k)) + ((c - b : ℕ) : ZMod k) = B + c := by
+    rw [Nat.cast_sub hbc.le]; ring
+  have e2 : (B + (b : ZMod k)) + ((d - b : ℕ) : ZMod k) = B + d := by
+    rw [Nat.cast_sub (by omega : b ≤ d)]; ring
+  have e3 : (B + (b : ZMod k)) + ((k - b : ℕ) : ZMod k) = B := by
+    rw [Nat.cast_sub (by omega : b ≤ k), ZMod.natCast_self]; ring
+  rw [e1, e2, e3]
+  simp only at hh
+  obtain ⟨h1, h2, h3, h4⟩ := hh
+  exact ⟨by linarith only [h2, h4, h1, h3], by linarith only [h2, h4, h1, h3], by linarith only [h2, h4, h1, h3], by linarith only [h2, h4, h1, h3]⟩
+
+/-- `RobUni` is invariant under a positive factor. -/
+theorem robUni_smul {k : ℕ} {z : ZMod k → ℝ} (hz : RobUni z) {κ : ℝ} (hκ : 0 < κ) : RobUni (fun i => κ * z i) := by
+  intro B b c d h1 h2 h3 h4 ⟨e1, e2, e3, e4⟩
+  exact hz B b c d h1 h2 h3 h4 ⟨le_of_mul_le_mul_left e1 hκ, le_of_mul_le_mul_left e2 hκ, le_of_mul_le_mul_left e3 hκ, le_of_mul_le_mul_left e4 hκ⟩
+
+/-- A factor that isn't zero can be removed. -/
+theorem robUni_of_smul {k : ℕ} {z : ZMod k → ℝ} {σ : ℝ} (hσ : σ ≠ 0)
+    (h : RobUni (fun i => σ * z i)) : RobUni z := by
+  rcases lt_or_gt_of_ne hσ with hn | hp
+  · have h1 := robUni_neg h
+    have h2 := robUni_smul h1 (κ := -σ⁻¹) (neg_pos.2 (inv_lt_zero.2 hn))
+    have e : (fun i => -σ⁻¹ * -(σ * z i)) = z := by funext i; field_simp
+    rwa [e] at h2
+  · have h2 := robUni_smul h (κ := σ⁻¹) (inv_pos.2 hp)
+    have e : (fun i => σ⁻¹ * (σ * z i)) = z := by funext i; field_simp
+    rwa [e] at h2
+
+/-- On a 4-cycle, `RobUni` excludes that two opposite corners are both at or below the two others. -/
+theorem robUni_four_iff (z : ZMod 4 → ℝ) :
+    RobUni z ↔ ¬ (z 1 ≤ z 0 ∧ z 1 ≤ z 2 ∧ z 3 ≤ z 0 ∧ z 3 ≤ z 2) ∧ ¬ (z 2 ≤ z 1 ∧ z 2 ≤ z 3 ∧ z 0 ≤ z 1 ∧ z 0 ≤ z 3) := by
+  constructor
+  · intro h
+    exact ⟨h 0 1 2 3 (by omega) (by omega) (by omega) (by omega), h 1 1 2 3 (by omega) (by omega) (by omega) (by omega)⟩
+  · rintro ⟨h1, h2⟩ B b c d hb hbc hcd hd ⟨e1, e2, e3, e4⟩
+    obtain rfl : b = 1 := by omega
+    obtain rfl : c = 2 := by omega
+    obtain rfl : d = 3 := by omega
+    fin_cases B
+    · exact h1 ⟨e1, e2, e3, e4⟩
+    · exact h2 ⟨e1, e2, e3, e4⟩
+    · exact h1 ⟨e4, e3, e2, e1⟩
+    · exact h2 ⟨e4, e3, e2, e1⟩
+
+private theorem det3_smul_right (a b p : ℝ³) (σ : ℝ) : det3 a b (σ • p) = σ * det3 a b p := by
+  simp only [det3_expand, PiLp.smul_apply, smul_eq_mul]; ring
+
+/-- **Signed Lemma C.**  Rim `P`, orientation `σ` (either sign), base view `p` (every cyclic triple turns
+strictly with sign `σ`), the view `v ≠ 0` and `w` weakly in the turn cone, `RobUni` failing on the depths
+`⟪P i, v⟫`: then `0 ≤ ⟪w, v⟫`. -/
+theorem turnCone_row {k : ℕ} [NeZero k] (hk : 3 ≤ k) (P : ZMod k → ℝ³) (σ : ℝ) {p v w : ℝ³}
+    (hp : ∀ i j l : ZMod k, CycBetween i j l → 0 < σ * det3 (P j - P i) (P l - P i) p)
+    (hv : ∀ i, 0 ≤ σ * det3 (P (i + 1) - P i) (P (i + 2) - P i) v) (hv0 : v ≠ 0)
+    (hfail : ¬ RobUni (fun i => ⟪P i, v⟫))
+    (hw : ∀ i, 0 ≤ σ * det3 (P (i + 1) - P i) (P (i + 2) - P i) w) : 0 ≤ ⟪w, v⟫ := by
+  have hσ : σ ≠ 0 := by
+    rintro rfl
+    have hc := cycBetween_of_lt (0 : ZMod k) (show 0 < 1 by norm_num) (show 1 < 2 by norm_num)
+      (show 2 < k by omega)
+    have := hp _ _ _ hc
+    rw [zero_mul] at this
+    exact lt_irrefl 0 this
+  have hσσ := mul_self_pos.2 hσ
+  have hvv : 0 < ⟪v, v⟫ := real_inner_self_pos.2 hv0
+  have key := turnCone_nonneg_R3 hk P (p := σ • p) (v := σ • v) (w := σ • w) (η := σ • v)
+    (fun i j l h => by rw [det3_smul_right]; exact hp i j l h)
+    (fun i => by rw [det3_smul_right]; exact hv i)
+    (by rw [real_inner_smul_left, real_inner_smul_right]; nlinarith only [hσσ, hvv])
+    (fun h => hfail (robUni_of_smul hσ (by
+      have e : (fun i => ⟪σ • v, P i⟫) = fun i => σ * ⟪P i, v⟫ := by
+        funext i; rw [real_inner_smul_left, real_inner_comm (P i) v]
+      rwa [e] at h)))
+    (fun i => by rw [det3_smul_right]; exact hw i)
+  rw [real_inner_smul_left, real_inner_smul_right, real_inner_comm w v] at key
+  by_contra hneg
+  push Not at hneg
+  nlinarith
+
 
 /-! ## Satisfiability instance (skew quadrilateral; `p = v = η = e_z`) -/
 

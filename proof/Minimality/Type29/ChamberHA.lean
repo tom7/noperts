@@ -11,7 +11,7 @@ The edge cell `E02a` gives `Y2 ≤ f07` if `h < k`.  Suppose `s < 1`, `q ≤ 0`,
 * `s e < t c`: by the wall `P1456N` if `c ≤ k s`, and by `(1 - s)(t c - s e) = s ga + t (c - k s)` if not;
 * `s (a k + c n - a e) = a (s k - (1 - t) c - s e) + c ((1 - t) a + s n) > 0`;
 * the determinant `g0` of the facets 012, 035, 346 is `a (f07 - Y2) + F3 (t - f07) = a ga + (a k + c n - a e)(f07 - t)`, with `F3 > 0` the facet 035 at `x2`.
-If `M = H` and `f07 = Y2`, then the facets 012 and 346 are parallel: `TiePar.par_lex` and `TiePar.par_closed`.
+If `M = H` and `f07 = Y2`, then the facets 012 and 346 are parallel: `TiePar.par_false`.
 Then `h < a` follows for every `s`: `a ≤ h` and `h c < k a` give `c < k`, so `M < H`.
 -/
 
@@ -20,8 +20,8 @@ Then `h < a` follows for every `s`: `a ≤ h` and `h c < k a` give `c < k`, so `
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
+open Minimality.H21 Minimality.H29K1
+open Minimality.H29 Minimality.H29.QuadView Minimality.H29.StageG
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.ChamberHA
@@ -97,8 +97,9 @@ theorem y2_le (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageG
 
 theorem wallHA_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht1 : N.t < 1)
     (hg : N.a2 + N.h2 ≤ 1) (hP : P1456N N) (hMH : ChamberMH.WallMHN N) : WallHAN N := by
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
+  have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
   have H := cvx_of N hD.ha2 hD.hb0
+  have L : Lt N (-N.a0) N.b0 N.h0 (-N.a2) (-N.b2) N.h2 N.s N.t := ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
   have hV : N.h0 * (1 + -N.a2 + -N.b2) < N.h2 * (1 + -N.a0 - N.b0) := by
     have := hD.hV
     unfold NF29.V at this
@@ -132,28 +133,11 @@ theorem wallHA_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : St
   rcases key hs hq hkh with h | ⟨hM, hY⟩
   · exact h
   exfalso
-  have hL := hLa hq hkh
   have hbe1 := add_pos H.hb H.he
   have hX : N.t * (-N.a0 - N.h0) = (1 - N.s) * N.b0 := by
     have j : (N.b0 + -N.b2) * (N.t * (-N.a0 - N.h0) - (1 - N.s) * N.b0) = 0 := by linear_combination (-N.t) * hM - N.b0 * hY
     linarith [(mul_eq_zero.1 j).resolve_left hbe1.ne']
-  have hV' : N.b0 * (N.h2 - -N.a2) = -N.b2 * (-N.a0 - N.h0) := by linear_combination hM
-  have hgz : N.t * (N.h2 - -N.a2) = (1 - N.s) * -N.b2 := by linear_combination -hX - hY
-  have hs1 := sub_pos.2 hs
-  have hbt : 0 < N.t * -N.a0 - (N.s - 1) * (1 - N.b0 - N.h0) := by
-    have e : N.t * -N.a0 - (N.s - 1) * (1 - N.b0 - N.h0) = (1 - N.s) * (1 - N.h0) + N.t * N.h0 := by linear_combination hX
-    rw [e]; exact add_pos_of_nonneg_of_pos (mul_nonneg hs1.le (sub_nonneg.2 h1)) (mul_pos H.ht H.hh)
-  have hbe : 0 ≤ N.s * N.h2 - (1 - N.t) * -N.a2 - N.s * -N.b2 := by
-    rcases le_total (-N.a2) (N.h2 * N.s) with h' | h'
-    · linarith [hP (by linarith) hkh h']
-    · have j : 0 ≤ (1 - N.s) * (N.s * N.h2 - (1 - N.t) * -N.a2 - N.s * -N.b2) := by
-        have := mul_nonneg (show (0 : ℝ) ≤ N.s + N.t - 1 by linarith [H.hst]) (sub_nonneg.2 h')
-        linear_combination this - N.s * hgz
-      exact nonneg_of_mul_nonneg_right j hs1
-  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion (s0x_fac29 N.facets) N.inj ?_)
-  rcases hD.hOB.1.lt_or_eq with hUB | hUB
-  · exact TiePar.par_lex N hD.hb0 H.hst hs hkh hX hV' hgz hbt hbe hUB
-  · exact TiePar.par_closed N hD.hb0 H.hst hs ht1 hkh hX hV' hgz hbe hUB hD.hOB
+  exact TiePar.par_false hN hD.hOB L H ht1 hs hkh (hP (by linarith) hkh) hX (by linear_combination -hX - hY)
 
 end geom
 

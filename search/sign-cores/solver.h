@@ -120,10 +120,10 @@ struct Solver {
   struct ViewData {
     View view;
     std::vector<std::array<Quantity, 3>> facing;
-    std::array<std::array<Quantity, 2>, NUM_EDGES> depth;
+    std::array<std::array<Quantity, 3>, NUM_EDGES> depth;
     std::vector<std::pair<int, int>> turns;
     // For views where leaves may split, <e x f, u> for edges e and f.
-    std::vector<std::array<Quantity, NUM_EDGES>> rise;
+    std::vector<std::array<std::vector<Quantity>, NUM_EDGES>> rise;
   };
 
   // The facts that an explanation needs.

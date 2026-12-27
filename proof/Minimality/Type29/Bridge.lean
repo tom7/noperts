@@ -61,7 +61,7 @@ private theorem facet_same_sign {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] �
   have e : (κ * D x a b c z) * (κ * D x a b c w) = κ ^ 2 * (D x a b c z * D x a b c w) := by ring
   by_contra hle
   push Not at hle
-  nlinarith [mul_nonpos_of_nonneg_of_nonpos (sq_nonneg κ) hle]
+  linarith only [hpos, mul_nonpos_of_nonneg_of_nonpos (sq_nonneg κ) hle]
 
 /-- A point on a facet (beneath which some point lies) is coplanar with its triple. -/
 private theorem facet_det_zero {x : Fin 7 → ℝ³} (φ : ℝ³ →ᵃ[ℝ] ℝ) {a b c : Fin 7} (ha : φ (x a) = 0)
@@ -161,7 +161,7 @@ private theorem psi_edge {u v w1 w2 p q : ℝ} (huv : 0 < u * v) (hw : 0 < w1 * 
   rw [h2] at h1
   by_contra hle
   push Not at hle
-  nlinarith [mul_self_nonneg w1]
+  nlinarith only [h1, hle, mul_self_nonneg w1]
 
 /-- Two points on the other side than a third are on one side. -/
 private theorem same_side {a b c : ℝ} (h1 : a * c < 0) (h2 : b * c < 0) : -b * a < 0 := by
@@ -312,7 +312,7 @@ theorem type29_cap {x : Fin 7 → ℝ³} (hx : Function.Injective x)
       have hc := det4_cramer x 6 1 4 5 3 k
       rw [z1456, zero_mul, add_zero] at hc
       field_simp
-      linarith
+      linarith only [hc]
     have hmem : ∑ i : Fin 3, (![D x 6 4 5 3 / D0, D x 1 6 5 3 / D0, D x 1 4 6 3 / D0] i) •
         (![x 1, x 4, x 5] i) ∈ convexHull ℝ (((univ.image x).erase (x 6) : Finset ℝ³) : Set ℝ³) := ?_
     · rwa [← hpt] at hmem
@@ -324,7 +324,7 @@ theorem type29_cap {x : Fin 7 → ℝ³} (hx : Function.Injective x)
     · simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
         Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons]
       field_simp
-      linarith
+      linarith only [hsum]
     · apply subset_convexHull
       fin_cases i <;> simp [hx.eq_iff]
   have d1 : D x 3 4 5 1 ≠ 0 := by

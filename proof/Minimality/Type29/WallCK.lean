@@ -1,27 +1,26 @@
 module
 
-public import MathlibSubset
-public import Minimality.Type29.WallOrd
+public import Minimality.Type29.TieHK
+public import Minimality.Type29.ChamberHA
 
 /-!
-# Type 29: the order wall `(1 - t) K ≤ s κ`
+# Type 29: the wall `k ≤ c` for `1 < s`, `q ≤ 0`
 
-`K = k a - h c`, `κ = h (1 + e) - k (1 - b)`.  On the main side (`1 ≤ s`, `q < 0`, `J < 0`, `h < a`, `H < M`) the inequality
-`s κ < (1 - t) K` is impossible off `m = 1`: the region W5 is exactly the part with `0 ≤ (s - 1) κ + t K`, and the rest is in the cell III.
-It gives `0 < κ` and `0 < L = s H - (1 - t) K`.
+Suppose `c < k`.  The wall `P1456N` gives `s e ≤ t c`.  For `0 < t a - (s - 1)(1 - b - h)` the shape is in the region W9 (`w9_of_ck`), else it is in the cell III.
 -/
+
 
 @[expose] public section
 
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
+open Minimality.H21 Minimality.H29K1
+open Minimality.H29 Minimality.H29.QuadView Minimality.H29.StageG
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.WallCK
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.H29.TieKC Minimality.H29.WallOrd
+open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH
 
 section scalar
 
@@ -103,31 +102,28 @@ variable {x : Fin 7 → ℝ³}
 
 /-- **Wall CK**: `k ≤ c` on the main side (`1 < s`, `q < 0`).  The other side: `P1456N` gives `s e ≤ t c`; then W9, or cell III. -/
 def WallCKN (N : NF29 x) : Prop :=
-  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) < 0 → N.h2 ≤ -N.a2
+  1 < N.s → -N.a0 * (1 - N.h2) - -N.a2 * (1 - N.h0) ≤ 0 → N.h2 ≤ -N.a2
 
-theorem wallCK_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1) (hC : ¬ StageGCells N)
+theorem wallCK_of (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
     (hP : P1456N N) (hW9 : ¬ RegionW9N N) : WallCKN N := by
   intro hs hq
   by_contra hck
   push Not at hck
   have H := cvx_of N hD.ha2 hD.hb0
-  have h1 := Minimality.SlabH0.h0_le_one N hN hD
-  have hhk : N.h0 < N.h2 := _root_.Minimality.H29.Edge34.hk_of H h1 hq
-  have hE := hP hq.le hhk (by nlinarith [H.hk])
+  have h1 := Minimality.EdgeStrata.h0_le_one N hN hD
+  have hhk : N.h0 < N.h2 := TieHK.hk_lt N hN hD hq
+  have hE := hP hq hhk (by nlinarith [H.hk])
   rcases lt_or_ge 0 (N.t * -N.a0 - (N.s - 1) * (1 - N.b0 - N.h0)) with hbt | hbt
   · exact hW9 (w9_of_ck H ht hs.le (by linarith) hck hE hbt)
   · have han : 0 < -N.a0 + (1 - N.b0 - N.h0) := by linarith [N.t345_0]
     obtain ⟨hk, hc⟩ := ChamberMH.cell3_of H han hs.le hbt
-    have hg : 0 < gH N := by unfold gH; linarith [H.hc]
-    refine hC (Or.inr (Or.inr (Or.inl ⟨?_, hg, hk, ?_⟩)))
-    · unfold M2A; exact add_pos (mul_pos (sub_pos.2 ht) hg) (mul_pos H.hs H.he)
-    · unfold gH; linarith
+    exact CellIII.cell_false N hN hD.hOB hD.ha2 hD.hb0 ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩ H ht (by linarith [H.hc]) hk (by linarith)
 
-/-- `WallCKN` from the domain, `t < 1`, `a2 + h2 ≤ 1`, no cell, and `P1456N` (W9 is excluded by `regionW9_false`). -/
+/-- `WallCKN` from the domain, `t < 1`, `a2 + h2 ≤ 1`, and `P1456N` (W9 is excluded by `regionW9_false`). -/
 theorem wallCKN_of {N : NF29 x} (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) (ht : N.t < 1)
-    (ha : N.a2 + N.h2 ≤ 1) (hC : ¬ StageGCells N) (hP : P1456N N) : WallCKN N :=
-  wallCK_of N hN hD ht hC hP
-    (fun R => regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht (Minimality.SlabH0.h0_le_one N hN hD) ha R)
+    (ha : N.a2 + N.h2 ≤ 1) (hP : P1456N N) : WallCKN N :=
+  wallCK_of N hN hD ht hP
+    (fun R => regionW9_false N hN hD.ha2 hD.hb0 hD.hOB ht (Minimality.EdgeStrata.h0_le_one N hN hD) ha R)
 
 end wall
 

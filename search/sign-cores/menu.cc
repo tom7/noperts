@@ -41,12 +41,14 @@ std::vector<View> AllViews(const SolidType &type) {
 
 std::vector<Relation> SplitRelations(const View &view) {
   std::vector<Relation> relations;
-  if (view.b < 0) return relations;
+  // Along an edge this is for the turn, which is toward N x a.
+  const int a = view.b < 0 ? NORMAL + view.face : view.a;
+  const int b = view.b < 0 ? view.a : view.b;
   for (int e = 0; e < NUM_EDGES; e++)
     for (int f = e + 1; f < NUM_EDGES; f++)
       relations.push_back({.schema = Relation::DOUBLE,
-          .f = {.kind = Functional::DOT, .v = {view.b, 0}},
-          .v = {e, f, view.a, 0}});
+          .f = {.kind = Functional::DOT, .v = {b, 0}},
+          .v = {e, f, a, 0}});
   return relations;
 }
 

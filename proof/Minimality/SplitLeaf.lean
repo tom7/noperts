@@ -5,9 +5,9 @@ public import Minimality.SplitRows
 public import Minimality.Type21SAT.Lex2
 
 /-!
-# The split leaf (Theorem 8.10 rows) for the SAT bridges of types 16 and 29
+# The split leaf (Theorem 8.10 rows)
 
-Reached from the type 16 SAT bridge (`Minimality.Type16SAT`). Namespace `Minimality.Split`, next to the row machinery of
+The split leaves of the sign cores (`Minimality.SignCore.Leaf`) use it. Namespace `Minimality.Split`, next to the row machinery of
 `Minimality.SplitRows`.
 
 * `split_core`: a view `w₀` with a strict rim `lab` and strict split rows gives a free view nearby:

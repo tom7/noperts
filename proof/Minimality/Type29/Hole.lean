@@ -1,8 +1,8 @@
 module
 
 public import Minimality.GenericLeaves
+public import Minimality.SilS0XD
 public import Minimality.Type29Faces
-public import Minimality.Type29.GA
 public import Minimality.Type29.KSAT.K1CornerOB
 
 @[expose] public section
@@ -12,16 +12,15 @@ set_option relaxedAutoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.Gen Minimality.H21 Minimality.H29K1 Minimality.H29S
+open Minimality Minimality.Gen Minimality.H21 Minimality.H29K1
 
 namespace Minimality.H29
 
 /-!
-# Type 29: Single Named Open Hole (`Hole29`)
+# Type 29: the class K1 and the corner stratum Z
 
-Isolates the open Type-29 case (class `K1` on `OB6` off `Z`, under `H29GenResid N.facets`) as a
-named predicate `Hole29 x N` in `Minimality.lean`, also negating the generic `S0xFac` Rupert
-leaves (`AnyFaceChord29`, `LexAny29`, `SplitAny29`).
+`K1_29` is the class K1 of the normal form, `Z29` says that the three edges 63, 64, 65 are at right angles, and `LexAny29` is the lexicographic criterion for the facets of type 29.
+`StageGDomain` is the domain of the final argument.
 -/
 
 /-- Generic lexicographic closed-cell leaf on Type 29. -/
@@ -35,5 +34,13 @@ def K1_29 {x : Fin 7 → ℝ³} (N : NF29 x) : Prop :=
 /-- Type-29 corner stratum `Z` (vertex 6 trirectangular). -/
 def Z29 (x : Fin 7 → ℝ³) : Prop :=
   ⟪x 3 - x 6, x 4 - x 6⟫ = 0 ∧ ⟪x 3 - x 6, x 5 - x 6⟫ = 0 ∧ ⟪x 4 - x 6, x 5 - x 6⟫ = 0
+
+/-- Class K1a, the obtuse corner `OB6`, off the stratum `Z`. -/
+structure StageGDomain {x : Fin 7 → ℝ³} (N : NF29 x) : Prop where
+  ha2 : N.a2 < 0
+  hb0 : 0 < N.b0
+  hV : N.V < 0
+  hOB : OB6 x
+  hZ : ¬ Z29 x
 
 end Minimality.H29

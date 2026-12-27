@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type29.SlabTlt
+public import Minimality.Type29.EdgeTies
+public import Minimality.GenQuad
 
 /-!
 # Type 29: quadrilateral shadows
@@ -20,15 +21,39 @@ set_option linter.unusedTactic false
 set_option linter.unreachableTactic false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM Minimality.LexCell Minimality.GenQuad
+open Minimality.H21 Minimality.H29K1 Minimality.LexCell Minimality.GenQuad
 
 namespace Minimality.H29
 
 variable {x : Fin 7 → ℝ³}
 
-open StageG StageGL5
+open StageG
 
 namespace QuadView
+
+/-! ### The rims 1435 and 0143 -/
+
+def cycSlab : ZMod 4 → Fin 7 := ![1, 4, 3, 5]
+
+theorem cycSlab_inj : Function.Injective cycSlab := by
+  intro a b h
+  fin_cases a <;> fin_cases b <;> first | rfl | (exfalso; revert h; decide)
+
+theorem cycSlab_ud : S0xCycUD s0x_S29 cycSlab ({5, 7, 8} : Finset (Fin 9)) ({0, 1, 2, 3, 4, 6} : Finset (Fin 9)) := by
+  unfold S0xCycUD
+  intro i
+  fin_cases i <;> decide
+
+def cyc0143 : ZMod 4 → Fin 7 := ![0, 1, 4, 3]
+
+theorem cyc0143_inj : Function.Injective cyc0143 := by
+  intro a b h
+  fin_cases a <;> fin_cases b <;> first | rfl | (exfalso; revert h; decide)
+
+theorem cyc0143_ud : S0xCycUD s0x_S29 cyc0143 ({1, 3, 5, 7, 8} : Finset (Fin 9)) ({0, 2, 4, 6} : Finset (Fin 9)) := by
+  unfold S0xCycUD
+  intro i
+  fin_cases i <;> decide
 
 /-- Minus the view `v1 (x4 - x1) + v2 (x5 - x1) + v3 (x3 - x1)`. -/
 noncomputable def Y (_N : NF29 x) (v1 v2 v3 : ℝ) : ℝ³ :=
@@ -101,8 +126,7 @@ private theorem cross1435 {v1 v2 v3 z3 z4 z5 : ℝ} (h1 : v1 ≤ 0) (h2 : v2 ≤
   rintro ⟨a1, a2, a3, a4⟩
   rcases le_total z4 z5 with h | h
   · linarith only [mul_nonneg (neg_nonneg.2 h2) (sub_nonneg.2 h), mul_nonneg h3.le (sub_nonneg.2 a2), mul_nonneg (neg_nonneg.2 hs) a1, hQ, h2, h, h3, a2, hs, a1]
-  · nlinarith [mul_nonneg (neg_nonneg.2 h1) (sub_nonneg.2 h), mul_nonneg h3.le (sub_nonneg.2 a4),
-      mul_nonneg (neg_nonneg.2 hs) a3]
+  · linarith only [hQ, mul_nonneg (neg_nonneg.2 h1) (sub_nonneg.2 h), mul_nonneg h3.le (sub_nonneg.2 a4), mul_nonneg (neg_nonneg.2 hs) a3]
 
 /-- `A, B ≥ 0 ≥ C`, `A + B + C ≥ 0`: the pair with weights `A, B` cannot be the low one. -/
 private theorem crossQuad {A B C z2 z3 z5 : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (hC : C ≤ 0) (hs : 0 ≤ A + B + C)
@@ -110,8 +134,7 @@ private theorem crossQuad {A B C z2 z3 z5 : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) (
   rintro ⟨a1, a2, a3, a4⟩
   rcases le_total z2 z5 with h | h
   · linarith only [mul_nonneg hA (sub_nonneg.2 h), mul_nonneg (neg_nonneg.2 hC) (sub_nonneg.2 a4), mul_nonneg hs (neg_nonneg.2 a3), hQ, hA, h, hC, a4, hs, a3]
-  · nlinarith [mul_nonneg hB (sub_nonneg.2 h), mul_nonneg (neg_nonneg.2 hC) (sub_nonneg.2 a2),
-      mul_nonneg hs (neg_nonneg.2 a1)]
+  · linarith only [hQ, mul_nonneg hB (sub_nonneg.2 h), mul_nonneg (neg_nonneg.2 hC) (sub_nonneg.2 a2), mul_nonneg hs (neg_nonneg.2 a1)]
 
 /-- The weights of `x2, x5, x3` for the rim 1235 have the signs of `crossQuad`. -/
 private theorem weights1235 {A B C e k K M J c g5 : ℝ} (hk : 0 < k) (he : 0 < e) (hK : 0 < K) (hc : 0 < c)
@@ -121,12 +144,11 @@ private theorem weights1235 {A B C e k K M J c g5 : ℝ} (hk : 0 < k) (he : 0 < 
   have hC : C ≤ 0 := by
     by_contra hn
     push Not at hn
-    nlinarith only [mul_nonneg hK.le f4, mul_nonneg hk.le (neg_nonneg.2 f0),
-      mul_pos hn (mul_pos hc hJ), hK, f4, hk, f0, hn, hc, hJ, hid]
+    nlinarith only [hid, hn, mul_nonneg hK.le f4, mul_nonneg hk.le (neg_nonneg.2 f0), mul_pos hn (mul_pos hc hJ)]
   have hB : 0 ≤ B := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_pos hk (neg_pos.2 hn), mul_nonneg he.le (neg_nonneg.2 hC)]
+    linarith only [f4, mul_pos hk (neg_pos.2 hn), mul_nonneg he.le (neg_nonneg.2 hC)]
   refine ⟨hB, hC, ?_⟩
   by_contra hn
   push Not at hn
@@ -142,11 +164,11 @@ private theorem weights0143 {V E F J M a n : ℝ} (hJ : 0 < J) (hM : 0 < M) (han
   have hE : E ≤ 0 := by
     by_contra hn
     push Not at hn
-    nlinarith [mul_pos hJ hn, mul_nonneg hM.le hF]
+    linarith only [f0, mul_pos hJ hn, mul_nonneg hM.le hF]
   refine ⟨hE, ?_⟩
   by_contra hn
   push Not at hn
-  nlinarith [mul_pos ha hn, mul_nonneg han.le (neg_nonneg.2 hE)]
+  linarith only [f3, mul_pos ha hn, mul_nonneg han.le (neg_nonneg.2 hE)]
 
 /-! ### The rows of a Nopert -/
 
@@ -328,7 +350,7 @@ theorem rows0143 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hb0 : 0 
         linear_combination (-v2) * hz
       rw [e]; exact h)
   by_contra hcon
-  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (lexAny_quad N SlabT.cyc0143_inj SlabT.cyc0143_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
+  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (lexAny_quad N cyc0143_inj cyc0143_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
   · intro i hi
     simp only [mem_insert, mem_singleton] at hi
     rcases hi with rfl | rfl | rfl | rfl | rfl
@@ -351,16 +373,9 @@ theorem rows0143 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hb0 : 0 
 
 /-! ### Inner products in the corner frame `U = x3 - x6`, `B = x4 - x6`, `C = x5 - x6` -/
 
-theorem facet_lt {N : NF29 x} {t : Fin 9} {i j : Fin 7} (hi : i ∉ s0x_S29 t) (hj : j ∈ s0x_S29 t) :
-    ⟪(s0x_fac29 N.facets).N t, x i - x j⟫ < 0 := by
-  rw [(s0x_fac29 N.facets).inner_sub, (s0x_fac29 N.facets).zero t j hj]
-  linarith [(s0x_fac29 N.facets).neg t i hi]
-
 /-! ### Region theorem 1: the views 015/356 and 035/234
 
 Letters `a = -a0, b = b0, h = h0, c = -a2, e = -b2, k = h2`; `n = 1 - b - h`, `w = 1 + c - k`. -/
-
-/-! ### Region theorem 2: three views with the rim 0143 -/
 
 /-! ### Satisfiability
 
