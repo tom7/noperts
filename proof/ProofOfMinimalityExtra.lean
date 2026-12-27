@@ -216,6 +216,7 @@ public import MinimalityExtra.OneCloseOuterFace
 public import MinimalityExtra.LinearMotion
 public import MinimalityExtra.LinearMotionSlopes
 public import MinimalityExtra.LinearMotionInACell
+public import MinimalityExtra.NineInequalities
 public import MinimalityExtra.WallsInTheOtherOrder
 public import MinimalityExtra.ThreeWalls
 public import MinimalityExtra.FourWalls
@@ -4284,3 +4285,19 @@ example : MinimalityExtra.SixVerticesWithAnAnsweredLargeRowAreLocallyRupert := M
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreeLargeEntries.four_large
 /-- info: 'MinimalityExtra.ThreeLargeEntries.three_ones' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreeLargeEntries.three_ones
+
+-- A tetrahedron with three caps and one close outer face: a rule for the numbers, and nine inequalities for the linear motion.
+example : MinimalityExtra.TricappedWithCapBehindAParallelPlaneIsLocallyRupert := MinimalityExtra.tricappedWithCapBehindAParallelPlaneIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithCapBehindAParallelPlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithCapBehindAParallelPlaneIsLocallyRupert
+example : MinimalityExtra.TricappedWithNineInequalitiesIsLocallyRupert := MinimalityExtra.tricappedWithNineInequalitiesIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithNineInequalitiesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithNineInequalitiesIsLocallyRupert
+/-- info: 'Minimality.NineInequalities.exP_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.NineInequalities.exP_isLocallyRupert
+/-- info: 'Minimality.NineInequalities.exS_nine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.NineInequalities.exS_nine
+/-- info: 'Minimality.NineInequalities.isLocallyRupert_of_nine'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.NineInequalities.isLocallyRupert_of_nine'
+/-- info: 'Minimality.NineInequalities.isLocallyRupert_of_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.NineInequalities.isLocallyRupert_of_thirteen

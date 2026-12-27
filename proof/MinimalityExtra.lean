@@ -11876,6 +11876,72 @@ def TricappedWithSeventeenInequalitiesIsLocallyRupert : Prop :=
 
 end LinearMotionInACell
 
+section NineInequalities
+
+/-! ## The linear motion with nine inequalities
+
+The solid, the numbers of the caps and the vectors `l`, `m`, `w` from the hub to `1`, `2`, `3` are those of the section `OneCloseOuterFace`, and one outer face is close to the hub (`d₃ < 1`). -/
+
+open scoped RealInnerProductSpace
+
+/-- **A plane through an edge at the hub, parallel to an edge at a cap.** Let `b₁₂ ≤ d₁`, `b₂₃ ≤ d₂`, `d₃ < 1`, and `b₁₃ < d₁` or `1 < d₂`. Take the plane that contains the edge `02` and is parallel to the edge `35`. If the corner `3` and the cap `6` are on the same side of this plane, then the solid is locally Rupert, for all lengths and angles.
+In the coordinates for the basis `l`, `m`, `w`, the plane is `(1 - d₁ + b₁₂) X = d₁ Z`. So the condition is `(1 - d₁ + b₁₂) b₂₁ < d₁ b₂₃`.
+
+For example, let the hub be the origin, and let the corners `1`, `2`, `3` be the unit vectors, with the caps `4`, `5`, `6` at `(6,2,-1)/9`, `(-10,9,9)/14`, `(9,-8,6)/13`. Then `d₁, b₁₂, b₁₃ = 5/3, 3/2, 3/2`, and `d₂, b₂₁, b₂₃ = 4/3, 3/2, 1`, and `d₃, b₃₁, b₃₂ = 1/2, 3, 1`. The two sides are `5/4` and `5/3`.
+For these numbers the conditions of `TricappedWithTwoSimilarCapsIsLocallyRupert` and `TricappedWithHillAtTheLevelOfACornerIsLocallyRupert` are wrong.
+
+Why: Suppose that the solid is not locally Rupert. Then four inequalities are true for the scalar products:
+* Along the line in which the planes of `136` and `235` meet, the cap `5` is not lower than the hub (`HeightsInFiveViewsOfTricappedNoperts`).
+* In the direction from `2` to `3`, the cap `5` is not lower than the hub.
+* In the direction from the hub to `3`, the cap `5` is not lower than `2` (`HeightsInTheViewAlongAHubEdge`).
+* The angle between the half-planes from the line `02` through the caps `5` and `6` is not acute (`TricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert`).
+
+Let `y` be the number for which `l - (b₁₃ / d₁) w - y m` is perpendicular to `m`. By older inequalities, `0 < y < d₂ / b₂₁ < b₁₂ / d₁`. The number `(1 - d₁ + b₁₂) / d₁ - b₂₃ / b₂₁`, times a positive factor, is a sum of the four slacks with factors that contain `y`. If this number were negative, then all four factors would be nonnegative, and the sum would not be negative. -/
+def TricappedWithCapBehindAParallelPlaneIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → d₃ < 1 → b₁₃ < d₁ ∨ 1 < d₂ → (1 - d₁ + b₁₂) * b₂₁ < d₁ * b₂₃ → IsLocallyRupert (Finset.univ.image x)
+
+/-- **Nine inequalities.** This is `TricappedWithSeventeenInequalitiesIsLocallyRupert` for `d₃ < 1`, with a region of rotations for which eight of the 17 inequalities are always true. The view is `v = y m + w - l` with `y = d₂ / (2 b₂₁)`, and the velocity of a point `P` is `(θ v·P - w·P, m·P + (2 b₂₁ / d₂ + η) v·P)`.
+The numbers `θ` and `η` are arbitrary, with `0 < θ`, `0 ≤ η`, `η ≤ D θ ≤ η + 2 q` and `η ≤ 3 q` with `q = (b₂₃ / d₂) (1 + b₁₃ - d₁) / d₁`, and not both `η = 0` and `d₂ = 1`. For the lower bound `(Y 6 + E X 6) / (B + E)` of the speed there are four inequalities, for `X 6 - X 5` there are three, and for `0` there are two.
+
+For example, take the solid of the example for `TricappedWithLinearMotionInACellIsLocallyRupert`, with `θ = 15/32` and `η = 3/16`. Then `D θ = 5/16` and `q = 1/3`.
+
+If the solid is not locally Rupert, then `θ = 5 (d₃ / b₃₁) / D` and `η = 3 d₃ / b₃₁` satisfy these conditions, because `d₃ / b₃₁ ≤ q`.
+
+Why: Suppose that the solid is not locally Rupert. The inequalities that are always true are:
+* `0 < Xl`, and the inequality for the corner `1` on `61`. In the view `v` the cap `6` is higher than the corner `1`, and in the direction `w` it is not higher (`HeightsInTheViewAlongAHubEdge`). The first fact is a sum of slacks of the inequalities for the views in `HeightsInFiveViewsOfTricappedNoperts`.
+* `0 < DL`. Use the four inequalities and the result of `TricappedWithCapBehindAParallelPlaneIsLocallyRupert`. Together they say that the product of `m` with the cap `5` is large and that of `m` with the cap `6` is small. An inequality in the numbers of the caps is left, and it follows from `TricappedWithTwoSimilarCapsIsLocallyRupert`.
+* `X 6 - X 5 < DL`. The same facts are used. If the slope `B` is close to `0`, then the inequality that is left is true because `η` and `D θ` are at most `3 q` and `5 q`. Otherwise `(d₁ - b₁₃) / d₁` is small.
+* The four inequalities with the lower bound `X 6`. The number `Y 6 - B X 6` is not negative. If `B + E ≤ 0`, then also `Y 6 + E X 6` is not negative, and the last inequality for `Xl` would be wrong. So `B + E > 0`, and then `(B + E) (U - X 6)` is larger than `Y 6 - B X 6`, for each upper bound `U`. -/
+def TricappedWithNineInequalitiesIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → d₃ < 1 → b₁₃ < d₁ ∨ 1 < d₂ →
+    ∀ θ η : ℝ,
+    let y := d₂ / (2 * b₂₁)
+    let B := -(d₂ - 1) / (d₂ + (1 + b₂₃ - d₂) * y)
+    let C := 1 / (1 - y)
+    let D := (d₁ - b₁₃) / (1 + b₁₃ - d₁ + d₁ * y)
+    let E := (d₁ - b₁₃) / (b₁₂ - d₁ * y)
+    let v := y • (x 2 - x 0) + (x 3 - x 0) - (x 1 - x 0)
+    let X := fun j => θ * ⟪v, x j - x 0⟫ - ⟪x 3 - x 0, x j - x 0⟫
+    let Y := fun j => ⟪x 2 - x 0, x j - x 0⟫ + (2 * b₂₁ / d₂ + η) * ⟪v, x j - x 0⟫
+    let Cm := -(Y 2 - Y 6 + C * (X 2 - X 6)) / (B + C)
+    let Dm := (Y 2 - Y 6 - D * (X 2 - X 6)) / (D - B)
+    let DL := (Y 5 - Y 6 - D * (X 5 - X 6)) / (D - B)
+    let Xl := X 6 - X 1
+    0 < θ → 0 ≤ η → 0 < η ∨ 1 < d₂ → η ≤ D * θ → D * θ ≤ η + 2 * (b₂₃ / d₂) * ((1 + b₁₃ - d₁) / d₁) → η ≤ 3 * (b₂₃ / d₂) * ((1 + b₁₃ - d₁) / d₁) →
+    0 < Cm → 0 < Dm →
+    (∀ U ∈ ({Cm, Dm, Xl} : Set ℝ), X 6 - X 5 < U ∧ Y 6 + E * X 6 < (B + E) * U) → Y 6 + E * X 6 < (B + E) * DL →
+    IsLocallyRupert (Finset.univ.image x)
+
+end NineInequalities
+
 section SectionOfABipyramid
 
 open scoped RealInnerProductSpace
