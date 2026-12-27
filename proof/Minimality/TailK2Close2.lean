@@ -81,24 +81,10 @@ private theorem tailK2_f1' (p q r a b c g00 g11 g22 g01 g02 g12 : ℝ)
 theorem tailK2_pa_id (a p r c : ℝ) :
     a - p = (a * (1 - r) - p * (1 - c)) + (r * a - p * c) := by ring
 
-/-- (I1) `p < a` from class C (`D > 0`) and cell K2 (`A > 0`); `D = a(1-r) - p(1-c)`, `A = r a - p c`. -/
-private theorem tailK2_pa (a p r c : ℝ) (hD : 0 < a * (1 - r) - p * (1 - c)) (hA : 0 < r * a - p * c) :
-    p < a := by
-  have := tailK2_pa_id a p r c; linarith
-
 /-- (I2) `a (a + c - p - r) = (a + c) D + (a + c - 1) A`. -/
 theorem tailK2_sum_id (a p r c : ℝ) :
     a * (a + c - p - r) =
       (a + c) * (a * (1 - r) - p * (1 - c)) + (a + c - 1) * (r * a - p * c) := by ring
-
-private theorem tailK2_sum (a p r c : ℝ) (hD : 0 < a * (1 - r) - p * (1 - c)) (hA : 0 < r * a - p * c)
-    (ha : 0 < a) (hc : 0 < c) (hk : 0 < a + c - 1) : p + r < a + c := by
-  have h := tailK2_sum_id a p r c
-  have h1 : 0 < (a + c) * (a * (1 - r) - p * (1 - c)) := mul_pos (by linarith) hD
-  have h2 : 0 < (a + c - 1) * (r * a - p * c) := mul_pos hk hA
-  have h3 : 0 < a * (a + c - p - r) := by linarith
-  have := (pos_iff_pos_of_mul_pos h3).1 ha
-  linarith
 
 /-- `k S3 = b A + p b3 + (-g)(A + D)`, `S3 = a(q-1) + p(1-b)`, `b3 = q k - b (p + r - 1)`,
 `g = b (p + r) - k (q - 1)`, `k = a + c - 1`. -/
@@ -107,11 +93,6 @@ theorem tailK2_S3_id (p q r a b c : ℝ) :
       b * (r * a - p * c) + p * (q * (a + c - 1) - b * (p + r - 1)) +
         (-(b * (p + r) - (a + c - 1) * (q - 1))) *
           ((r * a - p * c) + (a * (1 - r) - p * (1 - c))) := by ring
-
-/-! ### Satisfiability (frame level): `p = 3/20, q = 3, r = 11/20, a = 1, b = 3/5, c = 3/10`,
-`G = (4, 4, 1; g01 = -1/10, g02 = -1/5, g12 = -3/10)`: every hypothesis of `tailK2_f1'`, `tailK2_pa`,
-`tailK2_sum`, `tailK2_S3`, `tailK2_hd5` holds (D = 69/200, A = 101/200, g = -9/50, rows 81/1000,
-39/100, 97/500) and the conclusions are non-vacuous. -/
 
 /-! ### x level -/
 
@@ -136,68 +117,5 @@ theorem tailK2_f1'_x {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t)
   simp at *
   unfold bil at *
   nlinarith [this]
-
-/-! ### The closer, version 2 -/
-
-/-- **K2 closer at view 60, version 2.**  As `isRupert_tailK2`, but `hR1` (row `R1`, invalid on 42 % of
-class C) is dropped (`z2 < z3` from `R4Q`, `R5A01` by `tailK2_f1'_x`), and `hpa`, `hsum` are derived
-from the class-C sign `hD : D > 0` and the cell-K2 sign `hA : A > 0` (frame determinants). -/
-theorem isRupert_tailK2' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hs : 0 < s) (ht : 0 < t) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hf6 : 0 < ⟪F.N 6, x 0 - x 6⟫)
-    (hOB : ∀ a b : Fin 3, a ≠ b → frameGram x 1 0 2 6 a b ≤ 0)
-    (hq1 : 1 < Yf x 3 1) (hr1 : Yf x 3 2 < 1)
-    (hbq : Yf x 4 1 < Yf x 3 1)
-    (hA4 : 0 < Yf x 4 0 + Yf x 4 2 - 1)
-    (hgdet : (Matrix.of ![Yf x 4 - Yf x 0, Yf x 6 - Yf x 0, Yf x 3 - Yf x 2]).det < 0)
-    (hD : 0 < Yf x 4 0 * (1 - Yf x 3 2) - Yf x 3 0 * (1 - Yf x 4 2))
-    (hA : 0 < Yf x 3 2 * Yf x 4 0 - Yf x 3 0 * Yf x 4 2)
-    (hR5 : 0 ≤ ((Gm x) *ᵥ (Yf x 0 - Yf x 1)) ⬝ᵥ (Yf x 3 - Yf x 6))
-    (hR4 : 0 ≤ ((Gm x) *ᵥ (Yf x 0 - Yf x 6)) ⬝ᵥ
-      ![Yf x 3 0 * (Yf x 4 0 + Yf x 4 1 + Yf x 4 2 - 1),
-        Yf x 4 1 * (Yf x 3 0 + (Yf x 3 1 + Yf x 3 2 - 1)),
-        (Yf x 3 1 + Yf x 3 2 - 1) * (Yf x 4 0 + Yf x 4 2 - 1) - Yf x 3 0 * Yf x 4 1])
-    (hT : 0 ≤ ((Gm x) *ᵥ ![0, Yf x 4 0 - Yf x 3 0 - (Yf x 4 0 * Yf x 3 1 - Yf x 4 1 * Yf x 3 0),
-        Yf x 4 2 * Yf x 3 0 - Yf x 4 0 * Yf x 3 2]) ⬝ᵥ (Yf x 0 - Yf x 6)) :
-    IsRupert (Finset.univ.image x) := by
-  have hE := frameE_det_ne F
-  have H : Facts (Yf x) s t := facts_of_fac F hs ht hx3
-  have hx := EdgeViewLink.inj_of_fac24 F
-  have hW : 0 < Yf x 3 1 + Yf x 3 2 - 1 := by linarith [H.p32]
-  have hg' : Yf x 4 1 * (Yf x 3 0 + Yf x 3 2) - (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 3 1 - 1) < 0 := by
-    have e : (Matrix.of ![Yf x 4 - Yf x 0, Yf x 6 - Yf x 0, Yf x 3 - Yf x 2]).det =
-        Yf x 4 1 * (Yf x 3 0 + Yf x 3 2) - (Yf x 4 0 + Yf x 4 2 - 1) * (Yf x 3 1 - 1) := by
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY2, H.hY6]
-      simp; ring
-    linarith
-  have hb3' : Yf x 4 1 * (Yf x 3 0 + Yf x 3 2 - 1) - Yf x 3 1 * (Yf x 4 0 + Yf x 4 2 - 1) < 0 := by
-    have e : (Matrix.of ![Yf x 4 - Yf x 0, Yf x 6 - Yf x 0, Yf x 3 - Yf x 0]).det =
-        Yf x 4 1 * (Yf x 3 0 + Yf x 3 2 - 1) - Yf x 3 1 * (Yf x 4 0 + Yf x 4 2 - 1) := by
-      simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero,
-        Matrix.cons_val_one, Matrix.cons_val, Pi.sub_apply, H.hY0, H.hY6]
-      simp; ring
-    have := H.b3
-    linarith
-  have hOB02 : (Gm x) 0 2 ≤ 0 := by simpa [Gm] using hOB 0 2 (by decide)
-  have hOB12 : (Gm x) 1 2 ≤ 0 := by simpa [Gm] using hOB 1 2 (by decide)
-  have hpd : 0 < ((Gm x) *ᵥ ![Yf x 3 0, 0, Yf x 3 1 + Yf x 3 2 - 1]) ⬝ᵥ
-      ![Yf x 3 0, 0, Yf x 3 1 + Yf x 3 2 - 1] := by
-    refine Gm_pd hE _ fun h => ?_
-    have := congrFun h 2
-    simp at this; linarith
-  have hu : 0 < ((Gm x) *ᵥ (Yf x 0 - Yf x 6)) ⬝ᵥ (Yf x 0 - Yf x 6) := by
-    refine Gm_pd hE _ fun h => ?_
-    have := congrFun h 0
-    simp [H.hY0, H.hY6] at this
-  have hpa : Yf x 3 0 < Yf x 4 0 := tailK2_pa _ _ _ _ hD hA
-  have hsum : Yf x 3 0 + Yf x 3 2 < Yf x 4 0 + Yf x 4 2 :=
-    tailK2_sum _ _ _ _ hD hA H.p40 H.p42 hA4
-  have f1 := tailK2_f1'_x H (Gm x) (Gm_symm x) hW hq1 hr1 hA4 hg' hOB02 hOB12 hR4 hR5 hpd
-  have f2 := tailK2_f2_x H (Gm x) (Gm_symm x) hW hgdet hA4 hpa hR4 hT hu
-  have f0 := tailK2_f0 (x := x) (fun h => absurd (hx h) (by decide))
-    (by simpa [Gm] using hOB02)
-  exact HasInwardMotion.isRupert <| hasInwardMotion_tailK2_facts F hs ht hx3 hf6
-    ⟨hq1, hbq, hsum, hA4, hg', hb3'⟩ ((z_lt_iff H hE 2 3).2 f1) ((z_lt_iff H hE 3 4).2 f2) f0
 
 end Minimality.TailK2Close2
