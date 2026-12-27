@@ -560,7 +560,7 @@ theorem oriOK_of_chir {g : Geo} (hF : FacOK g) (hchir : 0 < Bq g 0 1 2 3) : OriO
   have B_2_4_5_6 : 0 < (-1:ℝ) * Bq g 2 4 5 6 :=
     ori_B_2_4_5_6 hF O_5_4_5_6
   intro e he
-  simp only [Shape.oriTab, shape, List.mem_cons, List.not_mem_nil, or_false] at he
+  simp only [Shape.oriTab, List.mem_cons, List.not_mem_nil, or_false] at he
   rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     refine perms6_sound g _ _ _ _ _ ?_ <;> push_cast <;> assumption
 

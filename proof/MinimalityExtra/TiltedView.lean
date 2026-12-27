@@ -168,9 +168,9 @@ theorem fan_tip (hn : 3 < n) {g d : ℝ × ℝ} {κ : ℝ} (hκ : 0 < κ)
     have y2 : y 2 = y 0 * g.2 := by linarith only [hb, b0]
     ext l
     fin_cases l
-    · simp [cross, pt]; linear_combination g.2 * y1 - g.1 * y2
-    · simp [cross, pt]; linear_combination y2
-    · simp [cross, pt]; linear_combination -y1
+    · simp [pt]; linear_combination g.2 * y1 - g.1 * y2
+    · simp [pt]; linear_combination y2
+    · simp [pt]; linear_combination -y1
   have hcm : Minimality.cross (q m - c) (pt 1 g) ≠ 0 := by
     intro e
     have k : Minimality.det3 (q m - c) (q j1 - c) (pt 1 g) = 0 := cross_symm' e _
@@ -292,6 +292,5 @@ theorem chain4 {Y : Fin 7 → ℝ × ℝ} {m' t : Fin 7} {S : Fin 7 → Prop} {Q
     | (exfalso; linarith)
     | (exfalso; have := bc sx; linarith)
     | (exfalso; have := bc sy; linarith)
-    | (exfalso; have := bc sz; linarith)
 
 end MinimalityExtra.TiltedView

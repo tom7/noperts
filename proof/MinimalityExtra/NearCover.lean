@@ -274,7 +274,7 @@ theorem split_cases {B G : ℕ} (hB : 0 < B) (hG : 0 < G) {a b c : V3} {Q : ℝ 
   have hB' : (0 : ℝ) < B := by exact_mod_cast hB
   have hG' : (0 : ℝ) < G := by exact_mod_cast hG
   rcases le_total (B * r) (G * q) with h | h
-  · rw [pt_left hG]
+  · rw [pt_left (B := B) hG]
     have e : 0 ≤ q - B * r / G := by rw [sub_nonneg, div_le_iff₀ hG']; linarith
     have e' : 0 ≤ r / G := by positivity
     refine hl _ _ _ h1 e e' ?_
@@ -282,7 +282,7 @@ theorem split_cases {B G : ℕ} (hB : 0 < B) (hG : 0 < G) {a b c : V3} {Q : ℝ 
     · simpa using h4
     · have : 0 < r / G := by positivity
       linarith
-  · rw [pt_right hB]
+  · rw [pt_right (G := G) hB]
     have e : 0 ≤ r - G * q / B := by rw [sub_nonneg, div_le_iff₀ hB']; linarith
     have e' : 0 ≤ q / B := by positivity
     refine hr _ _ _ h1 e' e ?_

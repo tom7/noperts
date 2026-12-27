@@ -80,7 +80,8 @@ theorem vec_sub (a1 a2 a3 b1 b2 b3 : ℝ) :
 theorem vel (ε a t x y z : ℝ) :
     cross !₂[1, ε * a, -ε] !₂[x, y, z] + !₂[-(ε * t), 0, 0] =
       !₂[ε * a * z + ε * y - ε * t, -ε * x - z, y - ε * a * x] := by
-  ext i; fin_cases i <;> simp [cross] <;> ring
+  ext i; fin_cases i <;> simp [cross]
+  ring
 
 /-- The certificates of the five corners and of the hidden vertex 3. The vertex 1 is not used. -/
 theorem certs {V : Finset ℝ³} (P : PosS2 h0 h3 p q w m r g k)
@@ -273,7 +274,8 @@ theorem pt_zero (P : PosS2 h0 h3 p q w m r g 0) (hg : g ≤ w) :
   have hB := K (S 6 (by decide)) (S 2 (by decide)) (div_pos pm hmr).le (div_pos pr hmr).le (by field_simp)
   have hC := K hA hB (show 0 ≤ 1 - g / w by rw [sub_nonneg, div_le_one pw]; exact hg) (div_pos pg pw).le (by ring)
   convert hC using 1
-  ext j; fin_cases j <;> simp [hf, pt] <;> field_simp <;> ring
+  ext j; fin_cases j <;> simp [hf, pt] <;> field_simp
+  ring
 
 /-- The half-turn about the first axis. -/
 theorem turn_mem : (!![1, 0, 0; 0, -1, 0; 0, 0, -1] : Matrix (Fin 3) (Fin 3) ℝ) ∈ SO3 := by
@@ -298,7 +300,7 @@ theorem pt_hasInwardMotion (P : PosS2 h0 h3 p q w m r g k) (hg : g ≤ w) :
       congr 1
       funext i
       fin_cases i <;> ext j <;> fin_cases j <;>
-        simp [pt, Matrix.toLpLin_apply, dotProduct, Fin.sum_univ_three, Equiv.swap_apply_def]
+        simp [pt, Matrix.toLpLin_apply, Equiv.swap_apply_def]
     rw [e]
     exact pt_pos P' hg (by linarith)
   · exact pt_zero P hg

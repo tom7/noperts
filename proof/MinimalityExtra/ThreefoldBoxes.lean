@@ -293,6 +293,7 @@ theorem range_eq [Nonempty ι] {V : Finset ℝ³} (hV : ConvexIndependent ℝ ((
   have h1 : Set.range P ⊆ (V : Set ℝ³) \ {x} := fun y hy => ⟨hsub hy, fun e => hx' (by rw [← Set.mem_singleton_iff.1 e]; exact hy)⟩
   exact convexHull_mono h1 (hh ▸ subset_convexHull ℝ _ hx)
 
+omit [Fintype ι] in
 /-- **The rows are enough.** A view `u` sees each face from the front or from the back. If at each vertex, for each front face `f` and each back face `g`,
 the motion satisfies the row of `f` and `g`, then it moves the shadow strictly inside itself. -/
 theorem hasInwardMotion [Nonempty ι] {V : Finset ℝ³} (hV : (V : Set ℝ³) = Set.range P) {u ω τ : ℝ³} (hu : ∀ f, ⟪n f, u⟫ ≠ 0)
@@ -309,7 +310,7 @@ theorem hasInwardMotion [Nonempty ι] {V : Finset ℝ³} (hV : (V : Set ℝ³) =
     have h1 : ∀ i, Minimality.cross (P (nb v i) - P v) u = 0 := fun i => S.eq_zero v fun j => by
       have := hc i j
       simp only [Minimality.det3, Minimality.cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, RCLike.conj_to_real] at this ⊢
-      simp only [PiLp.toLp_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at this ⊢
+      simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at this ⊢
       linarith
     have h2 : ∀ i, ⟪u, u⟫ • (P (nb v i) - P v) = ⟪P (nb v i) - P v, u⟫ • u := fun i => by
       have e0 := congrArg (fun x : ℝ³ => x 0) (h1 i)
@@ -421,14 +422,14 @@ theorem sqrt3 : √3 * √3 = (3 : ℝ) := Real.mul_self_sqrt (by norm_num)
 
 theorem inner_nrm {r h : ℝ} (hr : r ≠ 0) (hh : h ≠ 0) (N : ℝ × ℝ × ℝ) (x₀ x₁ z : ℝ) :
     ⟪nrm r h N, pl r h x₀ x₁ z⟫ = (N.1 * x₀ + N.2.1 * x₁ + N.2.2 * z) / 2 := by
-  simp only [nrm, pl, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, RCLike.conj_to_real, PiLp.toLp_apply,
+  simp only [nrm, pl, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, RCLike.conj_to_real,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   field_simp
   linear_combination (x₁ * (N.1 + 2 * N.2.1)) * sqrt3
 
 theorem inner_nrm' (r h : ℝ) (N : ℝ × ℝ × ℝ) (x : ℝ³) :
     ⟪nrm r h N, x⟫ = 1 / r * (N.1 / 2 * x 0 + √3 / 2 * ((N.1 + 2 * N.2.1) / 3) * x 1) + 1 / h * (N.2.2 / 2 * x 2) := by
-  simp only [nrm, pl, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, RCLike.conj_to_real, PiLp.toLp_apply,
+  simp only [nrm, pl, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, RCLike.conj_to_real,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
@@ -515,7 +516,8 @@ theorem slack_pos (H : Range a b r s h) (f : Fin 7) (v : Fin 10) (hf : ¬ OnFace
   have hr : 0 < (mkPar a b r s).ρ := H.r
   replace h1 : 0 < (mkPar a b r s).m + (mkPar a b r s).g * (1 - 2 * (mkPar a b r s).s) := h1
   generalize mkPar a b r s = P at *
-  fin_cases f <;> fin_cases v <;> first | (exact absurd (by decide) hf) | (simp [slack] <;> first | assumption | positivity | linarith)
+  fin_cases f <;> fin_cases v <;> first | exact absurd (by decide) hf | simp [slack]
+  all_goals first | assumption | positivity | linarith
 
 def faceTable : Fin 10 → Fin 3 → Fin 7 :=
   ![![0, 1, 2], ![3, 4, 6], ![4, 5, 6], ![5, 3, 6], ![3, 4, 1], ![4, 5, 2], ![5, 3, 0], ![0, 1, 3], ![1, 2, 4], ![2, 0, 5]]
@@ -569,7 +571,7 @@ theorem hasInwardMotion_of_free (H : Range a b r s h) {l : ℝ} (hl : r * r * l 
       by_contra hc
       have h1 := hF.1 (faceTable v i) (Fin.is_lt _)
       simp only [hc] at h1
-      simp only [Bool.false_eq_true, ite_false] at h1; linarith
+      simp only [ite_false] at h1; linarith
     have tj : fr (faceTable v j) = false := by
       by_contra hc
       have h1 := hF.1 (faceTable v j) (Fin.is_lt _)
@@ -607,7 +609,7 @@ theorem sevenFaces_eq (H : Range a b r s h) :
     simp [cov, mkPar, twice, third, PiLp.inner_apply, Fin.sum_univ_three]; field_simp; ring
   have q2 : ⟪normal a b r s h 2, x⟫ = ⟪third 2, x⟫ + x 2 / h := by
     rw [normal, inner_nrm']
-    simp [cov, mkPar, twice, third, PiLp.inner_apply, Fin.sum_univ_three]; field_simp; ring
+    simp [cov, mkPar, third, PiLp.inner_apply, Fin.sum_univ_three]; field_simp; ring
   have p0 : r * ⟪normal a b r s h 3, x⟫ = ⟪s • third 1 - (1 - s) • third 2, x⟫ - r * b * (x 2 / h) := by
     rw [normal, inner_nrm']
     simp [cov, mkPar, twice, third, PiLp.inner_apply, Fin.sum_univ_three]; field_simp; ring

@@ -93,7 +93,8 @@ theorem mem_interior_triangle {S : Set ℝ²} (hS : Convex ℝ S) {h c : ℝ} (h
   have e : z = (z 1 / h) • !₂[0, h] + ((1 - z 1 / h + z 0 / c) / 2) • !₂[c, 0] +
       ((1 - z 1 / h - z 0 / c) / 2) • !₂[-c, 0] := by
     ext i
-    fin_cases i <;> (simp; field_simp) <;> ring
+    fin_cases i <;> (simp; field_simp)
+    ring
   have k : ∀ t : ℝ, |t| = |z 0| → 0 ≤ (1 - z 1 / h + t / c) / 2 := fun t ht => by
     have : 1 - z 1 / h + t / c = (c * h - z 1 * c + t * h) / (c * h) := by field_simp
     rw [this]

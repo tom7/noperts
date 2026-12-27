@@ -142,12 +142,7 @@ theorem isLocallyRupert_of_climb_axis {V : Finset ℝ³} {a b : ℝ} {A B C D Q 
         | exact absurd rfl hpq
         | (rw [inner_sub_right, cu, cu] at u0
            rw [dw, dw]
-           rcases hσ with rfl | rfl
-           · first
-             | linarith
-             | exact absurd mq (noQ (lt_of_le_of_ne (by linarith) ne.symm))
-             | exact absurd mp (noQ (lt_of_le_of_ne (by linarith) ne.symm))
-           · first
+           rcases hσ with rfl | rfl <;> first
              | linarith
              | exact absurd mq (noQ (lt_of_le_of_ne (by linarith) ne.symm))
              | exact absurd mp (noQ (lt_of_le_of_ne (by linarith) ne.symm)))

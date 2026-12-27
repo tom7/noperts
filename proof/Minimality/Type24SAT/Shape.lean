@@ -911,7 +911,7 @@ theorem oriOK_of_chir {g : Geo} (hF : FacOK g) (hchir : Bq g 0 1 2 6 < 0) : OriO
   have B_1_3_4_5 : 0 < (1:ℝ) * Bq g 1 3 4 5 :=
     ori_B_1_3_4_5 hF O_3_3_4_5
   intro e he
-  simp only [Shape.oriTab, shape, List.mem_cons, List.not_mem_nil, or_false] at he
+  simp only [Shape.oriTab, List.mem_cons, List.not_mem_nil, or_false] at he
   rcases he with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
     refine perms6_sound g _ _ _ _ _ ?_ <;> push_cast <;> assumption
 

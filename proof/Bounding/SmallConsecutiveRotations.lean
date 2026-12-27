@@ -30,7 +30,8 @@ lemma tr_rot3_rot3 {d d' : Fin 3} {α β : ℝ} : d ≠ d' → tr (rot3 d α ∘
   _ = cos α + cos β + cos α * cos β := by
     fin_cases d <;> fin_cases d'
     all_goals try contradiction
-    all_goals (simp [rot3_mat]; try ring_nf)
+    all_goals simp [rot3_mat]
+    all_goals ring_nf
 
 lemma tr_RzL {α : ℝ} : tr (RzL α) = 1 + 2 * Real.cos α :=
   calc tr (RzL α)
