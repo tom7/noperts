@@ -12507,27 +12507,20 @@ section ThreeLargeCoefficientsInACycle
 
 open scoped RealInnerProductSpace
 
-/-- **Three large coefficients in a cycle: no condition on the lengths.** The solid is `tipAndTwoTriangles p q`. No angle at the tip is obtuse: the products `⟪p l, p m⟫` are not negative. For example, the three edges at the tip are perpendicular and have any lengths. The solid has ten faces: the nine of
-`HasFacesAroundTheTip`, and the triangle `A 0`, `A 1`, `A 2` with `A l = ∑ m, q l m • p m`, in the plane `∑ m, H m * v m = 1`. `π` is any order of the indices. Suppose for simplicity that it is the identity. The indices are modulo `3`, and `R l = ∑ m, q l m - 1`. The conditions are:
+/-- **Three large coefficients in a cycle: every length and every angle.** The solid is `tipAndTwoTriangles p q` with independent `p 0`, `p 1`, `p 2`. There is no other condition on them. The solid has ten faces: the nine of `HasFacesAroundTheTip`, and the triangle `A 0`, `A 1`, `A 2` with `A l = ∑ m, q l m • p m`, in the plane
+`∑ m, H m * v m = 1`. `π` is any order of the indices. Suppose for simplicity that it is the identity. The indices are modulo `3`, and `R l = ∑ m, q l m - 1`. The conditions are:
 - `c (l + 1) * R l ≤ q l (l + 1) - 1` for all `l`. In particular the three coefficients `q 0 1`, `q 1 2`, `q 2 0` are larger than `1`.
 - `q (l + 1) l - 1 ≤ c l * R (l + 1)` for all `l`. For example, the coefficients `q 1 0`, `q 2 1`, `q 0 2` are at most `1`.
 
 Then the solid is locally Rupert. The other order of the cycle is given by an odd `π`.
 
 An example is `q = ![![1/4, 5/4, 1/2], ![3/4, 1/4, 7/4], ![2, 1/2, 3/4]]` with `c = ![1/4, 1/7, 1/3]` and `H = ![1/5, 3/5, 2/5]`. The numbers `c (l + 1) * R l` are `1/7`, `7/12`, `9/16`, and the numbers `q l (l + 1) - 1` are `1/4`, `3/4`, `1`. The coefficients `3/4`, `1/2`, `1/2` are at
-most `1`. So the solid is locally Rupert for perpendicular edges of the lengths `1`, `1`, `10`, and also for three edges of length `1` with angles of 60 degrees.
+most `1`. So the solid is locally Rupert for any three independent edges, for example of the lengths `1`, `2`, `9` with angles of 100, 110 and 120 degrees.
 
-Why: Suppose that the solid is not locally Rupert. Let `w = ∑ l, c l • p l` and `s = 1 - ∑ l, c l`. The first condition implies `0 < s`. Let `V l = w + s • p l`. There is one view for each edge of the triangle `A 0`, `A 1`, `A 2`, and the three comparisons are added with weights.
-- The signs of the faces show that next to the direction `V l` the outline is the quadrilateral `p (l + 1)`, `p l`, `A (l + 1)`, `A l`. The lengths and the angles do not matter for this. `q l (l + 1) > 1`, so `A l` is higher than `p (l + 1)`. There is not one hill, so the diagonal from `p l` to `A l` is the
-higher one: `⟪A (l + 1) - A l, V l⟫ ≤ 0` and `⟪A (l + 1), V l⟫ ≤ ⟪p l, V l⟫`.
-- Let `g l = q l (l + 2) - c (l + 2) * R l`. This is positive, by `HasFacesAroundTheTip`, and at most `1`. Then `A l = R l • V (l + 1) + p (l + 1) + g l • (p (l + 2) - p (l + 1))`.
-- The weight of the first inequality for `l` is `E l = ⟪V (l + 1), V (l + 2)⟫`. This is positive. In the sum with these weights each `R l` appears twice with opposite signs: `- E l * R l * ⟪V (l + 1), V l⟫` in the inequality for `l`, and `E (l + 2) * R l * ⟪V (l + 1), V (l + 2)⟫` in the inequality for `l + 2`,
-because `A l` is an end of both edges. The products are `E (l + 2)` and `E l`. So the `R l` cancel, for all lengths. The terms without `R` and `g` also cancel.
-- What remains is `∑ l, g l * f l ≤ 0`, where `s * f l = ⟪V l, V (l + 1)⟫ * ⟪V (l + 2), V (l + 2)⟫ - ⟪V (l + 1), V (l + 2)⟫ * ⟪V (l + 2), V l⟫`. This is positive if the planes from the tip through `V (l + 2)` and the other two views have an acute angle. This is so: Suppose it is not. `A l - p (l + 2)`
-is a combination of `V (l + 1)` and `V (l + 2)`, and the coefficient of `V (l + 1)` is positive. `A l` is not higher than `p (l + 2)` in the direction `V (l + 2)`. Then it is not higher in the direction `V l`. But `A (l + 1)` is higher than `p (l + 2)` in the direction `V l`, because
-`q (l + 1) (l + 2) > 1`, and it is not higher than `A l`. -/
+Why: The first condition implies `∑ l, c l < 1`. So the planes of the faces `p 1`, `p 2`, `A 0` and so on have one common point `C`. Let `P l = p l - C`. Then `A l - C = b l • P (l + 1) + g l • P (l + 2)` with `b l = q l (l + 1) - c (l + 1) * R l` and `g l = q l (l + 2) - c (l + 2) * R l`. The two conditions are
+`1 ≤ b l` and `g l ≤ 1`, and this is `SixVerticesWithThreeLargeCoefficientsAreLocallyRupert`. -/
 def ThreeLargeCoefficientsInACycleIsLocallyRupert : Prop :=
-  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) → (∀ l m, 0 ≤ ⟪p l, p m⟫) →
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
     (∀ l, c (π (l + 1)) * (∑ m, q (π l) m - 1) ≤ q (π l) (π (l + 1)) - 1) → (∀ l, q (π (l + 1)) (π l) - 1 ≤ c (π l) * (∑ m, q (π (l + 1)) m - 1)) → IsLocallyRupert (tipAndTwoTriangles p q)
 
 /-- **A coefficient larger than one, and a corner that is not higher than the tip.** The solid is `tipAndTwoTriangles p q`. The angles at the tip are right angles, and the lengths are arbitrary. `A l = ∑ m, q l m • p m`. The conditions are:
@@ -12561,8 +12554,8 @@ If `∑ l, c l = 1`, suppose also that for some `l` the heights of `A (l + 1)` a
 An example is `q = ![![1/4, 5/4, 1/4], ![1/2, 1/4, 5/4], ![3/2, 1, 1/2]]` with `c = ![1/3, 1/4, 1/4]` and `H = ![0, 2/3, 2/3]`. The first case is true for `l = 0` and `l = 2`. For `l = 1` it is false: `c 0 * R 2 = 2/3` and `q 2 0 - 1 = 1/2`. But the third case is true for `l = 1`, because `H 0 ≤ H 1`.
 So the solid is locally Rupert for three perpendicular edges of any lengths.
 
-Why: Suppose that the solid is not locally Rupert. Let `y l` be the smaller one of `c (l + 2)` and `(q (l + 1) (l + 2) - 1) / R (l + 1)`, and add the three inequalities of `ThreeLargeCoefficientsInACycleIsLocallyRupert` with the same weights `E l`, but at the views `V l + (c (l + 2) - y l) • (p l - p (l + 2))`. These
-views exist also if `q (l + 1) (l + 2)` is close to `1`. Each `R l` appears twice with opposite signs again. What remains is a sum of terms that are not negative, and `∑ l, E l * (c (l + 2) - y l) * ⟪A (l + 1) - A l, p l - p (l + 2)⟫ ≤ 0`. It is negative if `∑ l, c l < 1`. If `∑ l, c l = 1`, then all three
+Why: Suppose that the solid is not locally Rupert. Let `y l` be the smaller one of `c (l + 2)` and `(q (l + 1) (l + 2) - 1) / R (l + 1)`, and `V l = ∑ m, c m • p m + (1 - ∑ m, c m) • p l`. Next to the direction `V l + (c (l + 2) - y l) • (p l - p (l + 2))` the outline is the quadrilateral `p (l + 1)`, `p l`, `A (l + 1)`, `A l`. There are two hills, so `A (l + 1)` is not higher than `A l`. These
+views exist also if `q (l + 1) (l + 2)` is close to `1`. Multiply the inequality for `l` by `E l = ⟪V (l + 1), V (l + 2)⟫`, which is positive, and add the three. Each `R l` appears twice with opposite signs. What remains is a sum of terms that are not negative, and `∑ l, E l * (c (l + 2) - y l) * ⟪A (l + 1) - A l, p l - p (l + 2)⟫ ≤ 0`. It is negative if `∑ l, c l < 1`. If `∑ l, c l = 1`, then all three
 `y l` are smaller than `c (l + 2)`. So the second case is false for some `l`, or there is equality for all `l`. The first case is false too. Then `A l` is higher than the tip in the direction `p (l + 2) - p l`, by `LargeCoefficientAndALowCornerIsLocallyRupert`. If the third case is true for this `l`, look nearly along the edge
 from `p l` to `p (l + 2)`. After a small tilt the outline has the corners `0`, `p (l + 1)`, `A l`, `A (l + 1)`, `p (l + 2)`. The heights go up from the tip over `p (l + 1)` and `A l` to `A (l + 1)`, and `p (l + 2)` is higher than the tip. So there is one hill, and the solid is locally Rupert. -/
 def ThreeLargeCoefficientsInACycleWithCasesIsLocallyRupert : Prop :=
@@ -12599,6 +12592,65 @@ def TipAsACornerWithAMotionIsLocallyRupert : Prop :=
     q k k * ⟪p k, p k⟫ < s * q k j * ⟪p j, p j⟫ → t * (s * q k j * ⟪p j, p j⟫ - q k k * ⟪p k, p k⟫) < s * q i j * ⟪p j, p j⟫ - q i k * ⟪p k, p k⟫ → IsLocallyRupert (tipAndTwoTriangles p q)
 
 end ThreeLargeCoefficientsInACycle
+
+section SixVerticesFirst
+
+/-! ## Six vertices, and the common point of three planes
+
+A solid of the type of the Septopert has six vertices `P l`, `A l` and a tip. The three planes of the faces `P 1`, `P 2`, `A 0` and so on usually have one common point. Take it as the origin. Then `A l` is a combination of only two of the `P m`, and the coefficients do not depend on the tip. The indices are modulo `3`. -/
+
+open scoped RealInnerProductSpace
+
+/-- **Six vertices that are locally Rupert with every tip.** `P 0`, `P 1`, `P 2` are independent, and `A l = b l • P (l + 1) + g l • P (l + 2)` with `1 ≤ b l` and `0 < g l ≤ 1`. Then the convex hull of these six points is locally Rupert. It stays locally Rupert if more points are added, as many as we like: each of them
+is a point of this hull, or a point `∑ l, c l • P l` with `0 < c l` and `∑ l, c l < 1`. By `TipsOfSixVertices` the points of the second kind are all possible tips. The lengths and the angles are arbitrary.
+
+An example is `b l = 1` and `g l = 1/2`, so `A 0 = P 1 + P 2 / 2` and so on, for any independent `P l`. A tip is `(P 0 + P 1 + P 2) / 4`. Another one is `P 0 / 2 + P 1 / 4 + P 2 / 5`.
+
+If the three coefficients `g l` are the large ones, exchange two of the indices.
+
+Why: Suppose that it is not locally Rupert. The signs of the faces show that in the direction `P l`, with a small tilt, the outline is the quadrilateral `P (l + 1)`, `P l`, `A (l + 1)`, `A l`. Only the coefficients matter for this. They also show that the diagonal from `P l` to `A l` is not below the other one where the two cross
+in the shadow. There are two hills, so both `P l` and `A l` are at least as high as `P (l + 1)` and `A (l + 1)`. Let `D l = ⟪P l, P l⟫` and `E l = ⟪P (l + 1), P (l + 2)⟫`. All heights in the direction `P l` are combinations of `D l`, `E (l + 1)`, `E (l + 2)`, and three of the four comparisons are:
+- `0 ≤ (b l - 1) * E (l + 2) + g l * E (l + 1)`,
+- `(b (l + 1) - g l) * E (l + 1) + g (l + 1) * D l ≤ b l * E (l + 2)`,
+- `b (l + 1) * E (l + 1) ≤ (1 - g (l + 1)) * D l`.
+
+These nine inequalities contradict each other. No more geometry is needed:
+- If `E (l + 2) ≤ 0`, then `0 ≤ E (l + 1)` by the first one, and then the second one is false. So all `E l` are positive.
+- Let `F l = D (l + 2) * E (l + 2) - E l * E (l + 1)`. The second one, and the third one for `l + 2`, imply `0 < b l * F l`.
+- Multiply the second one by `E l` and add the three. The terms with `b` cancel in pairs. What remains is `∑ l, g l * F l ≤ 0`. -/
+def SixVerticesWithThreeLargeCoefficientsAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (b g : Fin 3 → ℝ) (V : Finset ℝ³), LinearIndependent ℝ P → (∀ l, 1 ≤ b l) → (∀ l, 0 < g l ∧ g l ≤ 1) →
+    let A := fun l => b l • P (l + 1) + g l • P (l + 2)
+    (∀ l, P l ∈ V) → (∀ l, A l ∈ V) → (∀ v ∈ V, v ∈ convexHull ℝ (Set.range P ∪ Set.range A) ∨ ∃ c : Fin 3 → ℝ, (∀ l, 0 < c l) ∧ ∑ l, c l < 1 ∧ v = ∑ l, c l • P l) → IsLocallyRupert V
+
+/-- **All tips for six given vertices.** `P 0`, `P 1`, `P 2` are independent, and `A l = b l • P (l + 1) + g l • P (l + 2)` with positive `b l`, `g l` and `1 < b l + g l`. The last condition on `b` and `g` says that `A l` is strictly inside of the plane of `P l`, `A (l + 1)`, `A (l + 2)`. Then the solid with the tip
+`T = ∑ l, c l • P l` has the nine faces of `HasFacesAroundTheTip` if and only if all `c l` are positive and their sum is less than `1`. That is, `T` is strictly inside of the tetrahedron with the vertices `0`, `P 0`, `P 1`, `P 2`.
+
+An example is `b l = g l = 3/4`: the last condition is `9/32 < 9/16`. With `c l = 1/4` the coefficients from the tip are `q l l = 1/2` and `q l m = 5/4`.
+
+Why: Let `s = 1 - ∑ l, c l`. From the tip, `A l` has the coefficients `q l l = c l * (b l + g l - 1) / s`, `q l (l + 1) = b l + c (l + 1) * (b l + g l - 1) / s`, `q l (l + 2) = g l + c (l + 2) * (b l + g l - 1) / s`, and their sum is `1 + (b l + g l - 1) / s`. If `T` is a tip, then this sum is larger than `1`, so `0 < s`, and
+then `0 < q l l` implies `0 < c l`. For the other direction, the planes of `P (l + 1)`, `P (l + 2)`, `A l` go through `0`, and `T` is on the correct side because `0 < c l`. For any other face the plane is `F = 1` with a linear form `F` that is at most `1` at the `P l`. So `F` is less than `1` at `T`. -/
+def TipsOfSixVertices : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l ∧ 1 < b l + g l) →
+    (∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) < b (l + 1) * g (l + 2)) →
+    let T := ∑ l, c l • P l
+    (∃ (q n : Fin 3 → Fin 3 → ℝ) (d : Fin 3 → ℝ), LinearIndependent ℝ (fun l => P l - T) ∧ (∀ l, ∑ m, q l m • (P m - T) = b l • P (l + 1) + g l • P (l + 2) - T) ∧ HasFacesAroundTheTip q n d) ↔ (∀ l, 0 < c l) ∧ ∑ l, c l < 1
+
+/-- **Six vertices with small coefficients: the angles at the common point of the three planes are acute.** The six vertices `P l`, `A l` are as in `TipsOfSixVertices`, and all `b l` and `g l` are less than `1`. `V` contains them, and every other point of `V` is in their convex hull or is a possible tip. Suppose that `V` is not
+locally Rupert. Then the angles between the `P l` are acute, and `⟪P l, P m⟫ ≤ ⟪P l, P l⟫`. So the triangles `0`, `P l`, `P m` have no obtuse angle. The angles at the tip can be obtuse.
+
+An example is `b l = g l = 3/4` with three perpendicular `P l` of any lengths. The angles are not acute, so this is locally Rupert, with every tip.
+
+Why: In the direction `P l`, with a small tilt, the outline is `P (l + 1)`, `P l`, `P (l + 2)`, `A l`, because the coefficients are less than `1`. The higher diagonal is the one from `P l` to `A l`. So `x = ⟪P (l + 1), P l⟫` and `y = ⟪P (l + 2), P l⟫` are at most `⟪P l, P l⟫` and at most `b l * x + g l * y`, the height of `A l`. The sum of the
+coefficients is larger than `1` and both are less than `1`. So `x` and `y` are both positive or both zero. If one product of two of the `P l` is zero, then all are zero. Then look in the direction `P l - t • P (l + 1)` for a small `t > 0`. The outline is the same, but `A l` is lower than `P (l + 2)`. So there is one hill. -/
+def AnglesAtTheCommonPointOfThreePlanesAreAcute : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (b g : Fin 3 → ℝ) (V : Finset ℝ³), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l ∧ 1 < b l + g l) →
+    (∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) < b (l + 1) * g (l + 2)) → (∀ l, b l < 1 ∧ g l < 1) →
+    let A := fun l => b l • P (l + 1) + g l • P (l + 2)
+    (∀ l, P l ∈ V) → (∀ l, A l ∈ V) → (∀ v ∈ V, v ∈ convexHull ℝ (Set.range P ∪ Set.range A) ∨ ∃ c : Fin 3 → ℝ, (∀ l, 0 < c l) ∧ ∑ l, c l < 1 ∧ v = ∑ l, c l • P l) → ¬ IsLocallyRupert V →
+    ∀ l m, l ≠ m → 0 < ⟪P l, P m⟫ ∧ ⟪P l, P m⟫ ≤ ⟪P l, P l⟫
+
+end SixVerticesFirst
 
 section TwoNeighboringOutlines
 

@@ -8,7 +8,6 @@ public import MinimalityExtra.LargeCycle
 The setting is that of `MinimalityExtra.LargeCycle`. Let `w = ∑ m, c m • p m`, `s = 1 - ∑ m, c m`, and `V l = w + s • p l`.
 
 - `split`: `A i` is a multiple of `V j`, plus a point of the line through `p j` and `p k`. `weights`: if the inequality of the edge from `A l` to `A (l + 1)` has the weight `⟪V (l + 1), V (l + 2)⟫`, then the multiples cancel. `weighted`: this sum for a solid.
-- `view_angle`: the remaining terms are positive if no angle at the tip is obtuse. `cycle_all`: the main result, also for lower tips (`Every`).
 - `right_bracket`, `right_weighted`: the same sum for right angles, when a coefficient can be close to one.
 - `close_rows`: the view through two piercing points, which exists if a coefficient is close to one.
 - `corner_view`, `corner_low`: the view at another corner of the same cell of views, for right angles. So `A k` is higher than the tip in the direction `p j - p k`, if `q i j` is close to one.
@@ -71,44 +70,6 @@ theorem views_pos (hp : LinearIndependent ℝ p) (hc : ∀ l, 0 < c l) (hs : ∑
   rw [e1, e2]
   exact inner_pos ha (real_inner_self_pos.2 (hp.ne_zero k)) (add_nonneg (hc i).le s0) (hc j).le (hc k) (hc i).le (add_nonneg (hc j).le s0) (hc k)
 
-/-- **The planes through `V j` and the other two views have an acute angle.** The two conditions say that `A i` is not higher than `A k` at the view `V k`, and `A k` is not higher than `p j` at the view `V j`. -/
-theorem view_angle (hp : LinearIndependent ℝ p) (S : Shape q n c) (ha : ∀ l m, 0 ≤ ⟪p l, p m⟫) (hs : ∑ l, c l < 1) (hV : ∀ l, V l = ∑ m, c m • p m + (1 - ∑ m, c m) • p l) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (large : 1 ≤ q i j)
-    (small : q k j - 1 ≤ c j * (∑ m, q k m - 1)) (h1 : ⟪∑ m, q i m • p m, V k⟫ ≤ ⟪∑ m, q k m • p m, V k⟫) (h2 : ⟪∑ m, q k m • p m, V j⟫ ≤ ⟪p j, V j⟫) : 0 < ⟪p j - p i, ⟪V k, V i⟫ • V j - ⟪V i, V j⟫ • V k⟫ := by
-  have s0 := sub_pos.2 hs
-  have Wj : 0 < ⟪V j, V j⟫ := by
-    refine real_inner_self_pos.2 fun z => ?_
-    have := views_pos hp S.c_pos hs.le ha hV hij hjk hik
-    rw [z, inner_zero_right] at this; exact lt_irrefl _ this
-  have Gi := views_pos hp S.c_pos hs.le ha hV hjk hik.symm hij.symm
-  have low : ⟪p j, V k⟫ < ⟪∑ m, q i m • p m, V k⟫ := by
-    have e1 : ∑ m, q i m • p m - p j = q i i • p i + (q i j - 1) • p j + q i k • p k := by rw [sum_vec hij hjk hik fun m => q i m • p m]; module
-    have e2 : V k = c i • p i + c j • p j + (c k + (1 - ∑ m, c m)) • p k := by rw [hV, sum_vec hij hjk hik fun m => c m • p m]; module
-    rw [← sub_pos, ← inner_sub_left, e1, e2]
-    exact inner_pos ha (real_inner_self_pos.2 (hp.ne_zero k)) (S.pos i i).le (sub_nonneg.2 large) (S.pos i k) (S.c_pos i).le (S.c_pos j).le (add_pos (S.c_pos k) s0)
-  have r0 : 0 < (1 - ∑ m, c m) * (∑ m, q k m - 1) + (1 - (q k j - c j * (∑ m, q k m - 1))) := add_pos_of_pos_of_nonneg (mul_pos s0 (Shape.R_pos S k)) (by linarith)
-  have E : (1 - ∑ m, c m) • (∑ m, q k m • p m - p j) = ((1 - ∑ m, c m) * (∑ m, q k m - 1) + (1 - (q k j - c j * (∑ m, q k m - 1)))) • V i - (1 - (q k j - c j * (∑ m, q k m - 1))) • V j := by
-    rw [split S hV hik.symm hij hjk.symm]
-    generalize ∑ m, q k m - 1 = R
-    generalize q k j - c j * R = g
-    rw [hV i, hV j]; module
-  generalize (1 - ∑ m, c m) * (∑ m, q k m - 1) + (1 - (q k j - c j * (∑ m, q k m - 1))) = r at r0 E
-  generalize 1 - (q k j - c j * (∑ m, q k m - 1)) = g at E
-  have E1 := congrArg (fun x => ⟪x, V k⟫) E
-  have E2 := congrArg (fun x => ⟪x, V j⟫) E
-  simp only [inner_sub_left, real_inner_smul_left] at E1 E2
-  have f : 0 < ⟪V i, V k⟫ * ⟪V j, V j⟫ - ⟪V i, V j⟫ * ⟪V j, V k⟫ := by
-    refine pos_of_mul_pos_right (a := r) ?_ r0.le
-    have a1 := mul_pos s0 (mul_pos Wj (sub_pos.2 (low.trans_le h1)))
-    have a2 := mul_nonneg s0.le (mul_nonneg Gi.le (sub_nonneg.2 h2))
-    have : r * (⟪V i, V k⟫ * ⟪V j, V j⟫ - ⟪V i, V j⟫ * ⟪V j, V k⟫) = (1 - ∑ m, c m) * (⟪V j, V j⟫ * (⟪∑ m, q k m • p m, V k⟫ - ⟪p j, V k⟫)) + (1 - ∑ m, c m) * (⟪V j, V k⟫ * (⟪p j, V j⟫ - ⟪∑ m, q k m • p m, V j⟫)) := by
-      linear_combination -⟪V j, V j⟫ * E1 + ⟪V j, V k⟫ * E2
-    rw [this]; linarith
-  refine pos_of_mul_pos_right (a := 1 - ∑ m, c m) ?_ s0.le
-  have e : (1 - ∑ m, c m) • (p j - p i) = V j - V i := by rw [hV, hV]; module
-  rw [← real_inner_smul_left, e]
-  simp only [inner_sub_left, inner_sub_right, real_inner_smul_right]
-  rw [real_inner_comm (V i) (V k)]; linarith
-
 section Order
 
 variable {π : Equiv.Perm (Fin 3)}
@@ -167,36 +128,6 @@ theorem right_weighted (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : �
     linarith
   · have := Finset.sum_pos (fun (l : Fin 3) (_ : l ∈ Finset.univ) => mul_pos (g l) (mul_pos (sub_pos.2 s) (B l))) Finset.univ_nonempty
     linarith
-
-/-- If all three coefficients are large, then `∑ l, c l < 1`. -/
-theorem sum_lt (S : Shape q n c) (large : c (π 1) * (∑ m, q (π 0) m - 1) ≤ q (π 0) (π 1) - 1) : ∑ l, c l < 1 := by
-  have N := ne_succ π 2
-  have d := S.diag (π 0)
-  have o := S.off (π 2) (π 0) N.2.2.symm
-  have R := Shape.R_pos S (π 0)
-  have e : ∑ m, q (π 0) m = q (π 0) (π 0) + q (π 0) (π 1) + q (π 0) (π 2) := sum_perm π _
-  rw [sum_perm π c]
-  refine lt_of_mul_lt_mul_right (a := ∑ m, q (π 0) m - 1) ?_ R.le
-  linarith
-
-/-- **Large coefficients in a cycle, no obtuse angle at the tip**, also for lower tips. There is no condition on the lengths. -/
-theorem cycle_all (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (ha : ∀ l m, 0 ≤ ⟪p l, p m⟫) (large : ∀ l, c (π (l + 1)) * (∑ m, q (π l) m - 1) ≤ q (π l) (π (l + 1)) - 1)
-    (small : ∀ l, q (π (l + 1)) (π l) - 1 ≤ c (π l) * (∑ m, q (π (l + 1)) m - 1)) : Every p q := by
-  by_contra hN
-  have N := ne_succ π
-  obtain ⟨V, hV⟩ : ∃ V : Fin 3 → ℝ³, ∀ l, V l = ∑ m, c m • p m + (1 - ∑ m, c m) • p l := ⟨_, fun _ => rfl⟩
-  have hs := sum_lt S (large 0)
-  have one : ∀ l, 1 ≤ q (π l) (π (l + 1)) := fun l => by linarith [large l, mul_pos (S.c_pos (π (l + 1))) (Shape.R_pos S (π l))]
-  have small' : ∀ l, q (π (l + 2)) (π (l + 1)) - 1 ≤ c (π (l + 1)) * (∑ m, q (π (l + 2)) m - 1) := fun l => by have := small (l + 1); rwa [succ_succ] at this
-  have H := fun l : Fin 3 => (cycle_heights hp S hh ha hN (N l).1 (N l).2.1 (N l).2.2 (one l) (small' l) (S.c_pos _) le_rfl (by have := large (l + 1); rwa [succ_succ] at this) (.inl rfl) rfl).2.2
-  have T := weighted (y := fun l => c (π (l + 2))) hp S ha hs.le hV fun l => (H l).2
-  simp only [sub_self, zero_mul, mul_zero, Finset.sum_const_zero, add_zero] at T
-  simp only [fun l => view_eq (p := p) hV (N l).1 (N l).2.1 (N l).2.2 (c (π (l + 2))), sub_self, zero_smul, add_zero] at H
-  have A : ∀ l, 0 < ⟪p (π (l + 2)) - p (π (l + 1)), ⟪V (π l), V (π (l + 1))⟫ • V (π (l + 2)) - ⟪V (π (l + 1)), V (π (l + 2))⟫ • V (π l)⟫ := fun l => by
-    refine view_angle hp S ha hs hV (N l).1 (N l).2.1 (N l).2.2 (by have := one (l + 1); rwa [succ_succ] at this) (by have := small (l + 2); rwa [succ_two] at this) (H l).2 ?_
-    have := (H (l + 2)).1
-    rwa [succ_two] at this
-  exact absurd (Finset.sum_pos (fun (l : Fin 3) _ => mul_pos (sub_pos.2 (S.off _ _ (N l).2.1)) (A l)) Finset.univ_nonempty) T.not_gt
 
 end Order
 
@@ -343,10 +274,6 @@ theorem close_minor (S : Shape q n c) (hik : i ≠ k) (hjk : j ≠ k) (near : q 
 
 section Statement
 
-theorem _root_.MinimalityExtra.threeLargeCoefficientsInACycleIsLocallyRupert : ThreeLargeCoefficientsInACycleIsLocallyRupert := by
-  intro p q b c H π hp S hH ha large small
-  exact (cycle_all hp (shape_of S) hH ha large small).self
-
 theorem _root_.MinimalityExtra.largeCoefficientAndALowCornerIsLocallyRupert : LargeCoefficientAndALowCornerIsLocallyRupert := by
   intro p q b c H i j k hp S hH hr hij hjk hik large small close low
   by_contra hN
@@ -408,10 +335,6 @@ theorem _root_.MinimalityExtra.threeLargeCoefficientsInACycleWithCasesIsLocallyR
     have z' := (mul_eq_zero.1 z).resolve_left (sub_pos.2 (coord_lt S' (N l).1 (N l).2.1 (N l).2.2 s)).ne'
     rw [right_difference hr] at z'
     exact hl (by linarith)
-
-/-- An example for `threeLargeCoefficientsInACycleIsLocallyRupert`: no angle at the tip is obtuse, and the lengths are arbitrary. -/
-theorem threeRows_all (hp : LinearIndependent ℝ p) (ha : ∀ l m, 0 ≤ ⟪p l, p m⟫) : IsLocallyRupert (tipAndTwoTriangles p threeRows) := by
-  refine threeLargeCoefficientsInACycleIsLocallyRupert p threeRows _ _ _ 1 hp threeRows_faces threeRows_top ha (fun l => ?_) (fun l => ?_) <;> fin_cases l <;> norm_num [threeRows, Fin.sum_univ_three]
 
 theorem closeRows_top (l : Fin 3) : (![0, 2 / 3, 2 / 3] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![0, 2 / 3, 2 / 3] : Fin 3 → ℝ) m * closeRows l m = 1 := by
   fin_cases l <;> norm_num [closeRows, Fin.sum_univ_three]

@@ -202,6 +202,7 @@ public import MinimalityExtra.LargeDiagonal
 public import MinimalityExtra.LargeCycle
 public import MinimalityExtra.LargeCycleWeights
 public import MinimalityExtra.LargeCycleMotion
+public import MinimalityExtra.SixVertices
 public import MinimalityExtra.TwoEdgeViews
 public import MinimalityExtra.KiteShadow
 public import MinimalityExtra.TrapezoidShadow
@@ -4233,6 +4234,9 @@ example : MinimalityExtra.ThreeLargeCoefficientsInACycleIsLocallyRupert := Minim
 example : MinimalityExtra.LargeCoefficientAndALowCornerIsLocallyRupert := MinimalityExtra.largeCoefficientAndALowCornerIsLocallyRupert
 example : MinimalityExtra.ThreeLargeCoefficientsInACycleWithCasesIsLocallyRupert := MinimalityExtra.threeLargeCoefficientsInACycleWithCasesIsLocallyRupert
 example : MinimalityExtra.TipAsACornerWithAMotionIsLocallyRupert := MinimalityExtra.tipAsACornerWithAMotionIsLocallyRupert
+example : MinimalityExtra.SixVerticesWithThreeLargeCoefficientsAreLocallyRupert := MinimalityExtra.sixVerticesWithThreeLargeCoefficientsAreLocallyRupert
+example : MinimalityExtra.TipsOfSixVertices := MinimalityExtra.tipsOfSixVertices
+example : MinimalityExtra.AnglesAtTheCommonPointOfThreePlanesAreAcute := MinimalityExtra.anglesAtTheCommonPointOfThreePlanesAreAcute
 /-- info: 'MinimalityExtra.threeLargeCoefficientsInACycleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeLargeCoefficientsInACycleIsLocallyRupert
 /-- info: 'MinimalityExtra.largeCoefficientAndALowCornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -4241,8 +4245,8 @@ example : MinimalityExtra.TipAsACornerWithAMotionIsLocallyRupert := MinimalityEx
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeLargeCoefficientsInACycleWithCasesIsLocallyRupert
 /-- info: 'MinimalityExtra.tipAsACornerWithAMotionIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAsACornerWithAMotionIsLocallyRupert
-/-- info: 'MinimalityExtra.LargeCycle.threeRows_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCycle.threeRows_all
+/-- info: 'MinimalityExtra.SixVertices.threeRows_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SixVertices.threeRows_all
 /-- info: 'MinimalityExtra.LargeCycle.closeRows_long' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCycle.closeRows_long
 /-- info: 'MinimalityExtra.LargeCycle.closeRows_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -4251,3 +4255,15 @@ example : MinimalityExtra.TipAsACornerWithAMotionIsLocallyRupert := MinimalityEx
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCycle.closeRows_motion
 /-- info: 'MinimalityExtra.LargeCycle.motion_ratio' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCycle.motion_ratio
+/-- info: 'MinimalityExtra.sixVerticesWithThreeLargeCoefficientsAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesWithThreeLargeCoefficientsAreLocallyRupert
+/-- info: 'MinimalityExtra.tipsOfSixVertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipsOfSixVertices
+/-- info: 'MinimalityExtra.anglesAtTheCommonPointOfThreePlanesAreAcute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.anglesAtTheCommonPointOfThreePlanesAreAcute
+/-- info: 'MinimalityExtra.SixVertices.halfRows_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SixVertices.halfRows_all
+/-- info: 'MinimalityExtra.SixVertices.rightRows_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SixVertices.rightRows_all
+/-- info: 'MinimalityExtra.SixVertices.closed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SixVertices.closed
