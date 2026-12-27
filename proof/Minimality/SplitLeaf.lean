@@ -20,7 +20,7 @@ Reached from the type 16 SAT bridge (`Minimality.Type16SAT`). Namespace `Minimal
   and strict rows give `IsRupert`.
 * `split_tope_rupert` (menu and line views): lex facings at `(u, v)`, rows strict at `u`.
 * `split_lex2_rupert` (tie views): three-level lex facings at `(u, d, w)` as `s0x_lex2_rupert`,
-  rows with lex depth sign at `(u, d)` and `Δ` strict at `u`.
+  rows with the lex signs of the depth and of `Δ` at `(u, d)`.
 * `NoBetween` (no point strictly between two others) is the one extra hypothesis; it follows from
   facet data by a decidable condition on the vertex sets (`noBetween_of_fac`).
 -/
@@ -426,11 +426,12 @@ theorem split_tope_rupert' {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Functio
   exact split_tope_rupert F hx hseg v hc hk hcyc hv a cc σ hca hca1 hrows
 
 /-- Tie-view rows at `(u, d)`: for every row a sign `s` with the depth lex `s`-positive at `(u, d)`
-(`h21b_LP`, as `ordD` of the tie rules) and the rise `Δ` strictly `σ s`-positive at `u`. -/
+(`h21b_LP`, as `ordD` of the tie rules) and the rise `Δ` lex `σ s`-positive there. The view `u` can be
+parallel to the side of the split: then all `Δ` are zero at `u`. -/
 def LexRows {k : ℕ} (X : ZMod k → ℝ³) (u d : ℝ³) (a cc : ZMod k) (σ : ℝ) : Prop :=
   ∀ i j : ZMod k, i ≠ a → (j = i ∨ j = i + 1) → j ≠ cc → ∃ s : ℝ,
     h21b_LP (s * ⟪X j - X cc, u⟫) (s * ⟪X j - X cc, d⟫) ∧
-      0 < σ * s * det3 (X (i + 1) - X i) (X (a + 1) - X a) u
+      h21b_LP (σ * s * det3 (X (i + 1) - X i) (X (a + 1) - X a) u) (σ * s * det3 (X (i + 1) - X i) (X (a + 1) - X a) d)
 
 private theorem lexRows_ev {k : ℕ} [NeZero k] {X : ZMod k → ℝ³} {u d : ℝ³} {a cc : ZMod k} {σ : ℝ}
     (h : LexRows X u d a cc σ) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), SplitRows X (u + ε • d) a cc σ := by
@@ -441,8 +442,7 @@ private theorem lexRows_ev {k : ℕ} [NeZero k] {X : ZMod k → ℝ³} {u d : �
     rintro rfl
     rcases hL with h | ⟨_, h⟩ <;> simp at h
   filter_upwards [Minimality.eventually_pos_affine hL,
-    Minimality.eventually_pos_affine (B := σ * s * det3 (X (i + 1) - X i) (X (a + 1) - X a) d)
-      (Or.inl hΔ)] with ε h1 h2
+    Minimality.eventually_pos_affine hΔ] with ε h1 h2
   rw [inner_add_right, real_inner_smul_right, det3_add_smul]
   set A := ⟪X j - X cc, u⟫
   set B := ⟪X j - X cc, d⟫
@@ -454,7 +454,7 @@ private theorem lexRows_ev {k : ℕ} [NeZero k] {X : ZMod k → ℝ³} {u d : �
   exact pos_of_mul_pos_right hpos (sq_nonneg s)
 
 /-- **Split leaf at a tie view** (facings three-level lex at `(u, d, w)` as `s0x_lex2_rupert`;
-depths lex at `(u, d)`, rises strict at `u`).  The actual view is `u + ε d`, then the menu leaf
+depths and rises lex at `(u, d)`).  The actual view is `u + ε d`, then the menu leaf
 with tilt `w`. -/
 theorem split_lex2_rupert {k : ℕ} [NeZero k] (F : S0xFac m S x) (hx : Function.Injective x)
     (hseg : NoBetween x) {c : ZMod k → Fin n} {pat : Fin m → Bool} {u d w : ℝ³}
