@@ -1,19 +1,27 @@
 module
 
-public import MinimalityExtra
+public import MathlibSubset
 public import Mathlib.Analysis.InnerProductSpace.GramMatrix
 public import Mathlib.Algebra.Order.Star.Real
 
 /-!
 # Expressions that are negative at every corner without an acute angle
 
-Proof of `ExpressionsThatAreNegativeAtObtuseCorners` of `MinimalityExtra.lean`. The expression is a linear combination of the inner products
-`G i j` of some vectors, for example of the edges at a corner of a solid. The matrix `G` is positive definite, and no angle is acute, so
-`G i j ≤ 0` for `i ≠ j`. The theorem says for which coefficients the expression is negative for all such `G`.
+Take linearly independent vectors, for example the edges at a corner of a solid, such that no angle between two of them is acute. Their inner
+products `G i j` are a positive definite matrix, and `G i j ≤ 0` for `i ≠ j`. Which linear combinations `∑ i, ∑ j, M i j * G i j` of the inner
+products are negative for all such `G`? The answer is a test for the coefficients (`forall_sum_neg_iff`):
+- no entry of `M` on the diagonal is positive, and at least one is negative, and
+- for each pair `i ≠ j`, the entry `M i j` is not negative, or its square is at most `M i i * M j j`.
 
-* `sum_neg` is the direction that one needs in applications: The coefficients pass the test, so the expression is negative.
-* `sum_nonpos_of_signs` is for the other direction: It is what one gets from the matrices `1 + K • x xᵀ` with a large number `K`.
-* `neg_at_obtuse_corner` is the test for the three edges at a corner in space, with six coefficients.
+So we can see from the coefficients alone that an expression is negative, whatever the lengths and the angles are.
+
+**When to use it.** A view that gives no passage gives an inequality `0 ≤ ∑ i, ∑ j, M i j * G i j`, where `M` depends on the shape and `G` on the
+lengths and angles. If a sum of such inequalities, with factors that are not negative, passes the test, they contradict each other. The test is
+exact, so if it fails, there is a corner without an acute angle for which this sum is no contradiction, and one needs other factors or views.
+
+* `sum_neg`: if the coefficients pass the test, the expression is negative. This is the direction for applications.
+* `neg_at_obtuse_corner`: the same for the three edges at a corner in space, with six coefficients.
+* `forall_sum_neg_iff`: the test is exact, for any number of vectors.
 -/
 
 @[expose] public section
@@ -21,9 +29,7 @@ Proof of `ExpressionsThatAreNegativeAtObtuseCorners` of `MinimalityExtra.lean`. 
 open scoped RealInnerProductSpace
 open Finset Matrix
 
-namespace MinimalityExtra
-
-namespace ObtuseCornerTest
+namespace MinimalityLibrary.ObtuseCorner
 
 variable {n : ℕ} {M : Matrix (Fin n) (Fin n) ℝ}
 
@@ -114,13 +120,15 @@ theorem neg_at_obtuse_corner {a b c : EuclideanSpace ℝ (Fin 3)} (hli : LinearI
   simp only [Fin.sum_univ_three, gram_apply, of_apply, cons_val_zero, cons_val_one, Matrix.cons_val, real_inner_comm a, real_inner_comm b c] at h
   linarith only [h]
 
-end ObtuseCornerTest
+/-- **The test is exact.** The expression with the symmetric coefficients `M` is negative for all positive definite `G` without a positive entry
+off the diagonal if and only if `M` passes the test.
 
-open ObtuseCornerTest
-
-/-- Proof of `ExpressionsThatAreNegativeAtObtuseCorners`. -/
-theorem expressionsThatAreNegativeAtObtuseCorners : ExpressionsThatAreNegativeAtObtuseCorners := by
-  intro n M hM
+Why: Let `u i` be the square root of `- M i i`. The second condition says that `M i j` is at least `- u i * u j`. Since `G i j` is not positive,
+the sum is at most `- ∑ i, ∑ j, u i * u j * G i j`, and this is minus the squared length of a vector that is not zero. In the other direction, take
+the unit matrix and add a large multiple of `x i * x j`, where `x` has one entry that is not zero, or two with different signs. -/
+theorem forall_sum_neg_iff (hM : M.IsSymm) :
+    (∀ G : Matrix (Fin n) (Fin n) ℝ, G.PosDef → (∀ i j, i ≠ j → G i j ≤ 0) → ∑ i, ∑ j, M i j * G i j < 0) ↔
+      (∀ i, M i i ≤ 0) ∧ (∃ i, M i i < 0) ∧ ∀ i j, i ≠ j → 0 ≤ M i j ∨ M i j ^ 2 ≤ M i i * M j j := by
   refine ⟨fun h => ?_, fun ⟨hd, hneg, hp⟩ G hG hoff => sum_neg hG hoff hd hneg hp⟩
   have pair : ∀ i j, i ≠ j → ∀ s t : ℝ, 0 ≤ s → 0 ≤ t → s ^ 2 * M i i + t ^ 2 * M j j - 2 * (s * t) * M i j ≤ 0 := by
     intro i j hij s t hs ht
@@ -154,4 +162,4 @@ theorem expressionsThatAreNegativeAtObtuseCorners : ExpressionsThatAreNegativeAt
       rw [hi, mul_zero, mul_assoc 2, e] at this
       linarith only [this, hd j]
 
-end MinimalityExtra
+end MinimalityLibrary.ObtuseCorner

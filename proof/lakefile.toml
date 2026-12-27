@@ -1,6 +1,6 @@
 name = "noperts"
 defaultTargets = [
-  "Noperts", "Minimality", "ProofOfMainTheorem", "MinimalityExtra", "ProofOfMinimalityExtra", "NopertND", "SeptopertFamily", "Tests",
+  "Noperts", "Minimality", "ProofOfMainTheorem", "MinimalityLibrary", "MinimalityExtra", "ProofOfMinimalityExtra", "NopertND", "SeptopertFamily", "Tests",
   # Septopert
   "CompactSeptopert",
   # SeptopertM12
@@ -69,6 +69,11 @@ globs = ["SeptopertM18.+"]
 [[lean_lib]]
 name = "Minimality"
 globs = ["Minimality", "Minimality.+"]
+
+# General tools for new proofs. The index is in MinimalityLibrary.lean.
+[[lean_lib]]
+name = "MinimalityLibrary"
+globs = ["MinimalityLibrary", "MinimalityLibrary.+"]
 
 [[lean_lib]]
 name = "SeptopertM12"

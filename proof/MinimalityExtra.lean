@@ -62,12 +62,11 @@ A *type* is one of the combinatorial types of 7-vertex polytopes, in the numberi
   shortcuts fail. What a rim looks like does not decide freedom, the chirotope does not decide the
   silhouette, and limits of views can mislead.
 - *Metrics:* What holds at every metric, what fails at some metric, how two views can cover all
-  metrics between them, how a metric splits into depth data and screen data, and which expressions
-  in the inner products are negative at every corner without an acute angle.
+  metrics between them, and how a metric splits into depth data and screen data.
 - *Passages in general:* Stability, monotonicity, symmetry and obstructions, with no first-order
   assumption.
-- *Tools:* Facts about cyclic sequences, arrangements of great circles, combinatorial silhouettes,
-  and segments from a vertex of degree 3.
+- *Tools:* Facts about cyclic sequences, arrangements of great circles and combinatorial
+  silhouettes.
 
 Results appear in short sections by topic, not in order of importance, and each definition comes
 just before its first use. Tags in parentheses, such as (Theorem U), are mere labels for
@@ -6284,26 +6283,6 @@ def StieltjesDecomposition : Prop :=
                                    (ξ i • Pi.single i 1 - ξ j • Pi.single j 1)
     M.PosDef ∧ ∀ i j : Fin n, i ≠ j → M i j ≤ 0)
 
-/-- **Expressions that are negative at every corner without an acute angle.** Take linearly independent vectors `a i`, for example the edges
-at a corner of a solid, such that no angle between two of them is acute. Their inner products `G i j = ⟪a i, a j⟫` are a positive definite
-matrix, and the entries off the diagonal are not positive. Let `M` be a symmetric matrix. Then the expression `∑ i, ∑ j, M i j * G i j` is
-negative for all such `G` if and only if
-- no entry of `M` on the diagonal is positive, and at least one is negative, and
-- for each pair `i ≠ j`, the entry `M i j` is not negative, or its square is at most `M i i * M j j`.
-
-So we can see from the coefficients alone that an expression is negative, whatever the lengths and the angles are. For a corner with three
-edges there are six coefficients. In the sum, each entry off the diagonal occurs twice.
-
-Why: Let `u i` be the square root of `- M i i`. The second condition says that `M i j` is at least `- u i * u j`. Since `G i j` is not
-positive, the sum is at most `- ∑ i, ∑ j, u i * u j * G i j`, and this is minus the squared length of the vector `∑ i, u i • a i`. In the
-other direction, take the unit matrix and add a large multiple of `x i * x j`, where `x` has one entry that is not zero, or two with
-different signs. If the sum is negative for all these `G`, then `∑ i, ∑ j, M i j * x i * x j` is not positive. This gives the condition for
-one entry on the diagonal, and for one pair. -/
-def ExpressionsThatAreNegativeAtObtuseCorners : Prop :=
-  ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) ℝ), M.IsSymm →
-    ((∀ G : Matrix (Fin n) (Fin n) ℝ, G.PosDef → (∀ i j, i ≠ j → G i j ≤ 0) → ∑ i, ∑ j, M i j * G i j < 0) ↔
-      (∀ i, M i i ≤ 0) ∧ (∃ i, M i i < 0) ∧ ∀ i j, i ≠ j → 0 ≤ M i j ∨ M i j ^ 2 ≤ M i i * M j j)
-
 end Stieltjes
 
 section FlatSolids
@@ -9695,56 +9674,6 @@ def PassageWithMidpointsIsRupert : Prop :=
     IsRupert (Finset.univ.image Y)
 
 end MidpointPolygon
-
-section TriangleOfNeighbors
-
-/-! ## The triangle of the neighbors of a vertex of degree 3 -/
-
-open scoped RealInnerProductSpace
-
-/-- **A segment from a vertex of degree 3 passes through the triangle of its neighbors.** Let `v` be a vertex of a solid with only three
-neighbors `y 0`, `y 1`, `y 2`. Let `w` be another vertex that is on none of the three faces at `v`. Then the segment from `v` to `w` passes
-through the interior of the triangle `y 0`, `y 1`, `y 2`.
-
-Use: The point where they meet is a mean of `v` and `w`, and also a mean of the three neighbors. So in each direction, `v` and `w` are not
-both higher than all three neighbors, and not both lower.
-
-Why: The three faces at `v` bound a cone, and its edges go through the three neighbors. The vertex `w` is strictly inside the cone. So the
-ray from `v` to `w` passes through the triangle. It gets there before it comes to `w`: Otherwise `w` would be in the tetrahedron with the
-corners `v`, `y 0`, `y 1`, `y 2`, and not a vertex of the solid. -/
-def SegmentFromVertexOfDegreeThreeMeetsTriangle : Prop :=
-  ∀ (V : Finset ℝ³) (v w : ℝ³) (χ : ZMod 3 → ℝ³ →ᵃ[ℝ] ℝ) (y : ZMod 3 → ℝ³), ConvexIndependent ℝ ((↑) : V → ℝ³) →
-    IsVertexOfDegreeThree V v χ y → w ∈ V → (∀ i, χ i w < 0) →
-    ∃ a : ZMod 3 → ℝ, (∀ i, 0 < a i) ∧ ∑ i, a i = 1 ∧ ∑ i, a i • y i ∈ openSegment ℝ v w
-
-/-- **Two views along an edge of type 24.** A solid of type 24 has the faces 012, 016, 025, 0345, 046, 126, 235, 236, 346, with the outer
-normals `N 0`, …, `N 8`. Look along the edge 23. Suppose that
-- the vertex 3 is farther from the plane of the face 016 than the vertex 2, and
-- the vertex 3 is nearer to the plane of the face 046 than the vertex 2.
-
-Then the solid is locally Rupert, except if both segments 05 and 06 are perpendicular to the edge 23, and neither of the angles 205 and 206
-is obtuse.
-
-The type has a symmetry that swaps 2 with 6, and 4 with 5. So the same is true for the edge 63, with the faces 012 and 025.
-
-Why: The vertex 5 has only the neighbors 0, 2, 3. So the segment 56 passes through the triangle 023
-(`SegmentFromVertexOfDegreeThreeMeetsTriangle`). This is true in every solid of this type. Along the edge 23, the faces 235 and 236 are seen
-as lines, and the two conditions say on which side the faces 016 and 046 are seen. The direction of the other five faces is clear, since
-each of them contains one end of the edge. (Without the first condition, the vertex 1 is on the outline too, and without the second one, the
-vertex 4 is.) Tilt the view a little toward the vertex 0, or away from it. The outline is then 0536 or 0526. Up is the direction from 2 to
-3. The first outline has one peak if 5 and 6 are not both higher than 0 and 3, and not both lower. The segment 56 excludes the case that
-both are higher than 0 and 3, since then they would be higher than 2, too. So the first outline is good if 5 or 6 is higher than 0. In the
-same way, the second one is good if 5 or 6 is lower than 0. If 0, 5 and 6 have the same height, the tilt decides, and an obtuse angle makes
-5 or 6 higher than 0 in the first view. -/
-def TwoViewsAlongAnEdgeOfType24 : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (N : Fin 9 → ℝ³),
-    let S : Fin 9 → Finset (Fin 7) := ![{0, 1, 2}, {0, 1, 6}, {0, 2, 5}, {0, 3, 4, 5}, {0, 4, 6}, {1, 2, 6}, {2, 3, 5}, {2, 3, 6}, {3, 4, 6}]
-    (∀ t, IsOuterNormal x (S t) (N t)) →
-    ⟪N 1, x 3⟫ < ⟪N 1, x 2⟫ → ⟪N 4, x 2⟫ < ⟪N 4, x 3⟫ →
-    (⟪x 5 - x 0, x 3 - x 2⟫ ≠ 0 ∨ ⟪x 6 - x 0, x 3 - x 2⟫ ≠ 0 ∨ ⟪x 2 - x 0, x 5 - x 0⟫ < 0 ∨ ⟪x 2 - x 0, x 6 - x 0⟫ < 0) →
-    IsLocallyRupert (Finset.univ.image x)
-
-end TriangleOfNeighbors
 
 section PlaneThroughTwoEdges
 

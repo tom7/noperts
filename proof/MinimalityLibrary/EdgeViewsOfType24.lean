@@ -1,22 +1,32 @@
 module
 
-public import MinimalityExtra
 public import Minimality.LexCell
 public import Minimality.Type24SAT.Facets24
+public import MinimalityLibrary.VertexOfDegreeThree
 
 /-!
-# The triangle of the neighbors of a vertex of degree 3, and two views of type 24
+# Two views along an edge of type 24
 
-Proof of `SegmentFromVertexOfDegreeThreeMeetsTriangle` and `TwoViewsAlongAnEdgeOfType24` of `MinimalityExtra.lean`.
+A solid of type 24 has the faces 012, 016, 025, 0345, 046, 126, 235, 236, 346. The vertex 5 has only the neighbors 0, 2, 3, so the segments 56 and
+51 pass through the triangle 023 (`VertexOfDegreeThree.lean`). This needs nothing but the faces.
 
-* A vertex `v` with only three neighbors is the tip of a cone with three faces. Another vertex `w` that is on none of these faces is
-  strictly inside the cone, and it is beyond the triangle of the three neighbors. So the segment `vw` passes through this triangle
-  (`exists_crossing`). `exists_crossing_of_faces` reads the hypotheses off the list of the faces of a type.
-* In type 24 the vertices 1, 4 and 5 have degree 3. The segments 56 and 51 pass through the triangle 023 (`segment_56_meets_023`,
-  `segment_51_meets_023`). This needs nothing but the faces.
-* So at each view, 5 and 6 are not both higher and not both lower than the triangle 023. At the view along 23 this excludes one of the two
-  ways in which the outlines 0536 and 0526 can have two peaks. `hasInwardMotion_of_outline_0536` and `hasInwardMotion_of_outline_0526` say
-  when each of the two views is good, with the weakest conditions on the faces 016 and 046 that give the outline.
+Look along the edge 23. The faces 235 and 236 are seen as lines. Suppose that the vertex 3 is farther than 2 from the plane of the face 016, and
+nearer than 2 to the plane of the face 046. The direction of the other five faces is clear, since each of them contains one end of the edge.
+(Without the first condition, the vertex 1 is on the outline too, and without the second one, the vertex 4 is.) Tilt the view a little toward the
+vertex 0, or away from it. The outline is then 0536 or 0526. Up is the direction from 2 to 3. The first outline has one peak if 5 and 6 are not both
+higher than 0 and 3, and not both lower. The segment 56 excludes the case that both are higher than 0 and 3, since then they would be higher than 2,
+too. So the first outline is good if 5 or 6 is higher than 0. In the same way, the second one is good if 5 or 6 is lower than 0. If 0, 5 and 6 have
+the same height, the tilt decides, and an obtuse angle makes 5 or 6 higher than 0 in the first view.
+
+The type has a symmetry that swaps 2 with 6, and 4 with 5. So the same is true for the edge 63, with the faces 012 and 025.
+
+**When to use it.** For a new proof about type 24. The present one is a certificate for some of the solids with an obtuse corner, and a long case
+analysis for the others. The conditions on the two faces exclude just the solids of the long part, so this file is only a start there: the segments
+56 and 51 pass through the triangle 023 in these solids, too.
+
+* `heights`: what the segment 56 says about the heights of 0, 2, 3, 5, 6 at any view.
+* `hasInwardMotion_of_outline_0536`, `hasInwardMotion_of_outline_0526`: when each of the two views is good.
+* `hasInwardMotion_of_edge_23`: one of the two views is good.
 -/
 
 @[expose] public section
@@ -24,86 +34,9 @@ Proof of `SegmentFromVertexOfDegreeThreeMeetsTriangle` and `TwoViewsAlongAnEdgeO
 open scoped RealInnerProductSpace
 open Finset
 
-namespace MinimalityExtra
+namespace MinimalityLibrary.EdgeViewsOfType24
 
-namespace PiercedTriangle
-
-/-! ### The cone at a vertex of degree 3 -/
-
-/-- **Coordinates from three planes.** The plane `ℓ i = 0` contains the vectors `e j` with `j ≠ i`, but not `e i`. Then the coordinate of a
-vector `p` along `e i` is `ℓ i p / ℓ i (e i)`. -/
-theorem eq_sum_of_planes {ℓ : Fin 3 → ℝ³ →ₗ[ℝ] ℝ} {e : Fin 3 → ℝ³} (hd : ∀ i, ℓ i (e i) ≠ 0) (h0 : ∀ i j, j ≠ i → ℓ i (e j) = 0) (p : ℝ³) :
-    p = ∑ i, (ℓ i p / ℓ i (e i)) • e i := by
-  have coord : ∀ (g : Fin 3 → ℝ) i, ℓ i (∑ j, g j • e j) = g i * ℓ i (e i) := by
-    intro g i
-    rw [map_sum, sum_eq_single i (fun j _ hj => by rw [map_smul, h0 i j hj, smul_zero]) (fun h => absurd (mem_univ i) h), map_smul, smul_eq_mul]
-  have li : LinearIndependent ℝ e := Fintype.linearIndependent_iff.2 fun g hg i =>
-    (mul_eq_zero.1 ((coord g i).symm.trans (by rw [hg, map_zero]))).resolve_right (hd i)
-  have hp : p ∈ Submodule.span ℝ (Set.range e) := by
-    rw [li.span_eq_top_of_card_eq_finrank (by simp)]
-    trivial
-  obtain ⟨g, rfl⟩ := (Submodule.mem_span_range_iff_exists_fun ℝ).1 hp
-  exact sum_congr rfl fun i _ => by rw [coord g i, mul_div_cancel_right₀ _ (hd i)]
-
-/-- **A segment through the triangle at a tip.** The three planes `ℓ i = ℓ i v` go through `v`. The points `y i` are on the three edges of
-the cone at `v`, and `w` is strictly inside the cone, but not in the tetrahedron `v`, `y 0`, `y 1`, `y 2`. Then the segment `vw` passes
-through the interior of the triangle of the `y i`. -/
-theorem exists_crossing {ℓ : Fin 3 → ℝ³ →ₗ[ℝ] ℝ} {v w : ℝ³} {y : Fin 3 → ℝ³} (hd : ∀ i, ℓ i (y i - v) < 0) (h0 : ∀ i j, j ≠ i → ℓ i (y j - v) = 0)
-    (hin : ∀ i, ℓ i (w - v) < 0) (hw : w ∉ convexHull ℝ (insert v (Set.range y))) :
-    ∃ a : Fin 3 → ℝ, (∀ i, 0 < a i) ∧ ∑ i, a i = 1 ∧ ∑ i, a i • y i ∈ openSegment ℝ v w := by
-  -- the coordinates of `w` along the three edges
-  obtain ⟨c, hc, hwc⟩ : ∃ c : Fin 3 → ℝ, (∀ i, 0 < c i) ∧ w - v = ∑ i, c i • (y i - v) :=
-    ⟨_, fun i => div_pos_of_neg_of_neg (hin i) (hd i), eq_sum_of_planes (fun i => (hd i).ne) h0 (w - v)⟩
-  have hS : ∑ i, c i • y i = w - v + (∑ i, c i) • v := by
-    rw [hwc, sum_smul, ← sum_add_distrib]
-    exact sum_congr rfl fun i _ => by rw [smul_sub, sub_add_cancel]
-  -- the point `w` is beyond the triangle, or else it would be in the tetrahedron
-  have h1 : 1 < ∑ i, c i := by
-    by_contra! hle
-    refine hw ?_
-    have hy : ∀ i, y i ∈ convexHull ℝ (insert v (Set.range y)) := fun i => subset_convexHull ℝ _ (Or.inr ⟨i, rfl⟩)
-    have hv : v ∈ convexHull ℝ (insert v (Set.range y)) := subset_convexHull ℝ _ (Or.inl rfl)
-    have hmem := (convex_convexHull ℝ (insert v (Set.range y))).sum_mem (t := univ) (w := fun o : Option (Fin 3) => o.elim (1 - ∑ i, c i) c)
-      (z := fun o => o.elim v y) (by rintro (_ | i) -; exacts [sub_nonneg.2 hle, (hc i).le]) (by simp [Fintype.sum_option])
-      (by rintro (_ | i) -; exacts [hv, hy i])
-    rw [Fintype.sum_option] at hmem
-    simp only [Option.elim_none, Option.elim_some] at hmem
-    rw [hS] at hmem
-    convert hmem using 1
-    module
-  have hs : 0 < ∑ i, c i := by linarith only [h1]
-  refine ⟨fun i => (∑ i, c i)⁻¹ * c i, fun i => mul_pos (inv_pos.2 hs) (hc i), by rw [← mul_sum, inv_mul_cancel₀ hs.ne'],
-    1 - (∑ i, c i)⁻¹, (∑ i, c i)⁻¹, sub_pos.2 (inv_lt_one_of_one_lt₀ h1), inv_pos.2 hs, sub_add_cancel _ _, ?_⟩
-  simp only [mul_smul]
-  rw [← smul_sum, hS, smul_add, smul_smul, inv_mul_cancel₀ hs.ne']
-  module
-
-/-- **The same from a list of faces.** The faces `t 0`, `t 1`, `t 2` contain the vertex `v`, but not `w`, and each `y i` is on the two faces
-`t j` with `j ≠ i`. The vertex `w` is the only one that is on all faces in the set `R`. For a given type, all of this can be decided. -/
-theorem exists_crossing_of_faces {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
-    (F : Minimality.H21.S0xFac m S x) {v w : Fin n} {y : Fin 3 → Fin n}
-    {t : Fin 3 → Fin m} (R : Finset (Fin m)) (h : ∀ i, v ∈ S (t i) ∧ w ∉ S (t i) ∧ y i ∉ S (t i) ∧ ∀ j, j ≠ i → y j ∈ S (t i))
-    (hw : ∀ r ∈ R, w ∈ S r) (hR : ∀ j, j ≠ w → ∃ r ∈ R, j ∉ S r) :
-    ∃ a : Fin 3 → ℝ, (∀ i, 0 < a i) ∧ ∑ i, a i = 1 ∧ ∑ i, a i • x (y i) ∈ openSegment ℝ (x v) (x w) := by
-  have value : ∀ i k, innerₗ ℝ³ (F.N (t i)) (x k - x v) = F.f (t i) (x k) := fun i k => by
-    rw [innerₗ_apply_apply, F.inner_sub, F.zero _ v (h i).1, sub_zero]
-  refine exists_crossing (ℓ := fun i => innerₗ ℝ³ (F.N (t i))) (fun i => (value i _).trans_lt (F.neg _ _ (h i).2.2.1))
-    (fun i j hj => (value i _).trans (F.zero _ _ ((h i).2.2.2 j hj))) (fun i => (value i _).trans_lt (F.neg _ _ (h i).2.1)) fun hmem => ?_
-  -- the sum of the normals of the faces in `R` is an outer normal at `w` alone
-  have low : ∀ j, j ≠ w → ⟪∑ r ∈ R, F.N r, x j⟫ < ⟪∑ r ∈ R, F.N r, x w⟫ := by
-    intro j hj
-    rw [← sub_neg, ← inner_sub_right, sum_inner, sum_congr rfl fun r hr => (F.inner_sub r j w).trans (by rw [F.zero r w (hw r hr), sub_zero])]
-    obtain ⟨r, hr, hjr⟩ := hR j hj
-    exact sum_neg' (fun r _ => F.le r j) ⟨r, hr, F.neg r j hjr⟩
-  have hsub : insert (x v) (Set.range fun i => x (y i)) ⊆ {p | ⟪∑ r ∈ R, F.N r, p⟫ < ⟪∑ r ∈ R, F.N r, x w⟫} := by
-    rintro _ (rfl | ⟨i, rfl⟩)
-    · exact low v fun e => (h 0).2.1 (e ▸ (h 0).1)
-    · exact low (y i) fun e => (h (i + 1)).2.1 (e ▸ (h (i + 1)).2.2.2 i ((by decide : ∀ i : Fin 3, i ≠ i + 1) i))
-  have hlt : ⟪∑ r ∈ R, F.N r, x w⟫ < ⟪∑ r ∈ R, F.N r, x w⟫ := convexHull_min hsub (convex_halfSpace_lt (innerₗ ℝ³ (∑ r ∈ R, F.N r)).isLinear _) hmem
-  exact lt_irrefl _ hlt
-
-/-! ### Type 24: the segments 56 and 51 pass through the triangle 023 -/
-
+open VertexOfDegreeThree
 open Minimality Minimality.H21 Minimality.T24.SAT Minimality.LexCell
 
 variable {x : Fin 7 → ℝ³}
@@ -229,46 +162,4 @@ theorem hasInwardMotion_of_edge_23 (F : S0xFac 9 s0x_S24 x) (h016 : ⟪F.N 1, x 
   · exact hasInwardMotion_of_outline_0536 F h016 h046.le hj (Or.inr ⟨h', h.resolve_left fun hne => hne h'.symm⟩)
   · exact hasInwardMotion_of_outline_0526 F h016.le h046 hj h'
 
-end PiercedTriangle
-
-open PiercedTriangle
-
-/-- Proof of `SegmentFromVertexOfDegreeThreeMeetsTriangle`. -/
-theorem segmentFromVertexOfDegreeThreeMeetsTriangle : SegmentFromVertexOfDegreeThreeMeetsTriangle := by
-  intro V v w χ y hci hv hw hin
-  have value : ∀ i p, (χ i).linear (p - v) = χ i p := fun i p => by
-    rw [← vsub_eq_sub, AffineMap.linear_apply_vsub, (hv.2 i).2.1, vsub_eq_sub, sub_zero]
-  have on : ∀ i j, j ≠ i → χ i (y j) = 0 := by
-    intro i j hj
-    have hj' : i = j + 1 ∨ i = j + 2 := by revert i j; decide
-    rcases hj' with rfl | rfl
-    exacts [(hv.2 j).2.2.2.2.1, (hv.2 j).2.2.2.2.2]
-  refine exists_crossing (ℓ := fun i => (χ i).linear) (fun i => (value i _).trans_lt (hv.2 i).2.2.2.1) (fun i j hj => (value i _).trans (on i j hj))
-    (fun i => (value i w).trans_lt (hin i)) fun hmem => ?_
-  -- the vertex `w` is not in the convex hull of the other vertices
-  refine (convexIndependent_set_iff_notMem_convexHull_sdiff.1 hci w hw) (convexHull_mono ?_ hmem)
-  rintro _ (rfl | ⟨(i : ZMod 3), rfl⟩)
-  · exact ⟨hv.1, fun e => (hin 0).ne (by rw [← Set.mem_singleton_iff.1 e, (hv.2 0).2.1])⟩
-  · exact ⟨(hv.2 i).2.2.1, fun e => (hin (i + 1)).ne (by rw [← Set.mem_singleton_iff.1 e, (hv.2 i).2.2.2.2.1])⟩
-
-/-- Proof of `TwoViewsAlongAnEdgeOfType24`. -/
-theorem twoViewsAlongAnEdgeOfType24 : TwoViewsAlongAnEdgeOfType24 := by
-  intro x N S hN h016 h046 h
-  -- the number `⟪N t, ·⟫` on the face `t`
-  have hne : ∀ t : Fin 9, ∃ i, i ∈ Minimality.T24.SAT.s0x_S24 t := by decide
-  choose q hq using hne
-  let F : Minimality.H21.S0xFac 9 Minimality.T24.SAT.s0x_S24 x :=
-    { f := fun t p => ⟪N t, p⟫ - ⟪N t, x (q t)⟫
-      N := N
-      hN := fun t y z => by rw [inner_sub_right, sub_sub_sub_cancel_right]
-      zero := fun t i hi => sub_eq_zero.2 ((hN t (q t) (hq t) i).1 hi)
-      neg := fun t i hi => sub_neg.2 ((hN t (q t) (hq t) i).2 hi) }
-  have h1 : ⟪F.N 1, x 3 - x 2⟫ < 0 := by rw [inner_sub_right]; exact sub_neg.2 h016
-  have h4 : 0 < ⟪F.N 4, x 3 - x 2⟫ := by rw [inner_sub_right]; exact sub_pos.2 h046
-  rcases h with h | h | h | h
-  exacts [(hasInwardMotion_of_edge_23 F h1 h4 (Or.inl rfl) (Or.inl h)).isLocallyRupert,
-    (hasInwardMotion_of_edge_23 F h1 h4 (Or.inr rfl) (Or.inl h)).isLocallyRupert,
-    (hasInwardMotion_of_edge_23 F h1 h4 (Or.inl rfl) (Or.inr h)).isLocallyRupert,
-    (hasInwardMotion_of_edge_23 F h1 h4 (Or.inr rfl) (Or.inr h)).isLocallyRupert]
-
-end MinimalityExtra
+end MinimalityLibrary.EdgeViewsOfType24
