@@ -3,7 +3,7 @@ module
 public import MathlibSubset
 
 /-!
-# The `g < 10` needle: the pure-real setting (YY = 1 normalisation)
+# Type 29: the parameters of the normal form
 
 The frame: Y.Y = 1, F = (X + fY)/l, P = Z - X.  The free reals are
 `h k l g f r J δ` (letters) and the Gram entries `N M L x w` of (F, P, Y):
@@ -129,7 +129,6 @@ structure Rows (P : Par) : Prop where
 /-- The rows and walls of the main side for `k < 1` (`MainPar.hyp`). -/
 structure Hyp (P : Par) : Prop extends Rows P where
   hk1 : P.k < 1
-  hca : P.c < P.a
   hba : P.b < P.a
   hden : 0 ≤ P.c * (1 - P.h) - P.a * P.n
   hAXAZ : P.gram (P.Av - P.Xv) (P.Av - P.Zv) ≤ 0
@@ -138,8 +137,6 @@ structure Hyp (P : Par) : Prop extends Rows P where
   hW18 : P.gram (P.Ov - P.Zv) ((P.c * (1 - P.h) - P.a * P.n) • P.Xv + (P.b * P.n + P.e * (1 - P.h)) • P.Yv) ≤ 0
 
 theorem Rows.hN0 {P : Par} (R : Rows P) : 0 < P.N := (sq_nonneg P.x).trans_lt R.hxN
-
-theorem Hyp.hDG {P : Par} (H : Hyp P) : P.S * P.tau * P.M ≤ (P.L - P.M) * (1 + P.f - P.tau) := H.hDG' H.hτ
 
 /-- The rows and walls of the main side for `1 ≤ k` (`MainPar.hyp1`). -/
 structure Hyp1 (P : Par) : Prop extends Rows P where

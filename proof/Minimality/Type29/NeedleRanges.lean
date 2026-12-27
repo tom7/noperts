@@ -19,45 +19,57 @@ namespace Minimality.H29.Ranges
 
 open BoxCert Compact.Local
 
-/-- The rows for `1 ≤ k`, with `m = g l`; `q = m - l` and `d = k - m` are written out. -/
-structure Sys (h k l m r f J δ N M L x w : ℝ) : Prop where
+/-- The rows, with `m = g l`; `q = m - l`, `d = k - m` and `n = 1 - k` are written out. -/
+structure Sys (h k l m r f δ N M L x w : ℝ) : Prop where
   hh : 0 < h
   h1 : h ≤ 1
-  k1 : 1 ≤ k
+  hhk : h < k
   hl : 0 < l
   lm : l < m
   m_lt : m < k
-  dr : k - m < r
+  hr : 0 < r
   r1 : r < 1
   hf : 0 < f
   hδ : 0 < δ
   hw : 0 < w
   wx : w ≤ x
-  /-- `F` isn't parallel to `Y`. -/
-  xN : x ^ 2 < N
   hM : 0 < M
   ML : M ≤ L
   MN : M ≤ N
-  F : m * N ≤ k * M
   rN : r * N ≤ M
+  H0 : h * (1 + l) * (w + l * x) ≤ l * (1 - δ + h * f)
+  b : h * f < l * (1 - δ)
+  CP : (1 + f) * w ≤ (l + r) * M + w * (w - r * x)
+  OA : (k - m + l) * M + (k - h) * (L - M) ≤ (1 - δ + f) * w
+  OY : δ * w ≤ h * (L - M)
+  ZV : L - M ≤ l * (N - M) - (x - w) * (w + l * x)
+  AZ : (k * (1 - δ) + h * f) * (m * x + (1 - k) * w) ≤ h * (k - m + l) * (m * N + (1 - k) * M)
+  XV : h * (h * (1 + l) * (N - M)) ≤ (1 - δ + h * f) * (h * (x - w) + δ)
+  DG : δ < h * (1 + f) → (1 + l) * δ * M ≤ (L - M) * (h * (1 + f) - δ)
+
+/-- With `0 < 1 - d` and a factor `c`, for which the row of `Z` has `H₀ = 1 - δ + h f` in place of `K₀ = k (1 - δ) + h f`. -/
+structure Red (c h k l m r f δ N M L x w : ℝ) : Prop extends Sys h k l m r f δ N M L x w where
+  E_pos : 0 < 1 - (k - m)
+  c_pos : 0 < c
+  AZc : c * (1 - δ + h * f) * (m * x + (1 - k) * w) ≤ (1 + l) * (h * (k - m + l) * (m * N + (1 - k) * M))
+
+/-- The rows for `1 ≤ k`. -/
+structure SysGe (h k l m r f J δ N M L x w : ℝ) : Prop extends Sys h k l m r f δ N M L x w where
+  k1 : 1 ≤ k
+  dr : k - m < r
+  /-- `F` isn't parallel to `Y`. -/
+  xN : x ^ 2 < N
+  F : m * N ≤ k * M
   ν : l * x < f
   qJ : r * f < (m - l) * J
   QZ : r * x + J ≤ w
   rf : r * f < l
   far : k * (1 - (k - m) * (1 - δ)) ≤ h * (1 + (k - m) * f)
   AK : (k - 1) * (h * (1 + l)) < l * (k * (1 - h))
-  H0 : h * (1 + l) * (w + l * x) ≤ l * (1 - δ + h * f)
-  b : h * f < l * (1 - δ)
-  CP : (1 + f - J) * w ≤ (l + r) * M
-  OA : (k - m + l) * M ≤ (1 - δ + f) * w
-  OY : δ * w ≤ h * (L - M)
-  ZV : L - M ≤ l * (N - M) - (x - w) * (w + l * x)
-  AZ : (k * (1 - δ) + h * f) * (m * x - (k - 1) * w) ≤ h * (k - m + l) * (m * N - (k - 1) * M)
   AX : l * (k * M - (m - l) * N) ≤ f * (k * w - (m - l - l) * x - f)
-  XV : h * (h * (1 + l) * (N - M)) ≤ (1 - δ + h * f) * (h * (x - w) + δ)
-  DG : δ < h * (1 + f) → (1 + l) * δ * M ≤ (L - M) * (h * (1 + f) - δ)
 
 /-! ### The certificates -/
+
 
 section rows
 variable {R : Type} [Add R] [Sub R] [Mul R] [OfNat R 1] [OfNat R 2] [OfNat R 3] [OfNat R 4] [OfNat R 9] [OfNat R 16] [OfNat R 20] [OfNat R 50] [OfNat R 53]
@@ -87,32 +99,32 @@ end rows
 
 /-- The certificate for `weak_l`. -/
 def treeL : Tree :=
-  .split 0 (.split 2 (.split 2 (.split 2 (.leaf [216, 0, 54, 0, 5]) (.leaf [10, 0, 0, 0, 0])) (.leaf [4, 0, 0, 0, 0])) (.split 2 (.leaf [3, 0, 0, 8,
+  .split 0 (.split 2 (.split 2 (.split 2 (.leaf [216, 0, 54, 0, 5]) (.leaf [10, 0, 0, 0, 0])) (.leaf [4, 0, 0, 0, 0])) (.split 2 (.leaf [2, 0, 0, 7,
     0]) (.leaf [4, 0, 5, 37, 0]))) (.split 0 (.split 2 (.split 0 (.split 2 (.split 2 (.split 1 (.split 0 (.split 2 (.leaf [252, 48, 106, 0, 16]) (.leaf
     [90, 17, 38, 0, 0])) (.leaf [0, 10, 22, 0, 0])) (.leaf [0, 0, 8, 0, 0])) (.leaf [14, 5, 9, 0, 0])) (.split 2 (.leaf [40, 40, 88, 36, 0]) (.leaf
-    [104, 23, 389, 736, 0]))) (.split 1 (.leaf [0, 117, 4, 0, 0]) (.split 2 (.leaf [0, 3, 8, 0, 0]) (.leaf [0, 62, 494, 539, 0])))) (.leaf [3, 0, 64,
-    142, 0])) (.split 2 (.leaf [0, 188, 0, 174, 1]) (.leaf [0, 0, 0, 6, 0])))
+    [104, 23, 389, 736, 0]))) (.split 1 (.leaf [0, 117, 4, 0, 0]) (.split 2 (.leaf [0, 3, 8, 0, 0]) (.leaf [0, 62, 494, 539, 0])))) (.leaf [2, 0, 44,
+    97, 0])) (.split 2 (.leaf [0, 188, 0, 174, 1]) (.leaf [0, 0, 0, 6, 0])))
 
 /-- The certificate for `weak_d`. -/
 def treeD : Tree :=
   .split 0 (.leaf [0, 0, 0, 0, 1]) (.split 0 (.split 2 (.split 0 (.split 2 (.split 2 (.split 1 (.split 0 (.split 0 (.leaf [110, 215, 618, 0, 14])
     (.leaf [30, 59, 170, 0, 0])) (.leaf [0, 5, 11, 0, 0])) (.leaf [0, 0, 3, 0, 0])) (.leaf [6, 2, 4, 0, 0])) (.split 2 (.leaf [13, 13, 28, 11, 0])
-    (.leaf [49, 11, 181, 343, 0]))) (.split 1 (.leaf [0, 50, 2, 0, 0]) (.split 2 (.leaf [0, 1, 3, 0, 0]) (.leaf [0, 29, 231, 252, 0])))) (.leaf [2, 0,
-    60, 128, 0])) (.split 2 (.leaf [0, 800, 0, 168, 0]) (.leaf [0, 0, 0, 2, 0])))
+    (.leaf [49, 11, 181, 343, 0]))) (.split 1 (.leaf [0, 50, 2, 0, 0]) (.split 2 (.leaf [0, 1, 3, 0, 0]) (.leaf [0, 29, 231, 252, 0])))) (.leaf [1, 0,
+    26, 54, 0])) (.split 2 (.leaf [0, 800, 0, 168, 0]) (.leaf [0, 0, 0, 2, 0])))
 
 /-- The certificate for the first bound of `strong_l`. -/
 def treeS : Tree :=
   .split 1 (.split 2 (.split 2 (.split 2 (.split 2 (.split 1 (.split 1 (.split 0 (.split 0 (.leaf [26, 0, 0, 0, 0, 0, 1]) (.split 0 (.leaf [76, 1, 25,
     0, 0, 0, 2]) (.split 3 (.leaf [126, 0, 55, 0, 0, 0, 2]) (.leaf [322, 16, 288, 0, 0, 0, 5])))) (.split 0 (.split 0 (.split 2 (.split 2 (.leaf [0, 0,
     0, 0, 0, 0, 1]) (.split 3 (.leaf [116, 0, 10, 159, 0, 0, 2]) (.leaf [550, 86, 820, 276, 0, 0, 9]))) (.leaf [188, 17, 247, 75, 0, 3, 0])) (.leaf [0,
-    0, 0, 0, 0, 1, 0])) (.leaf [0, 0, 0, 0, 0, 1, 0]))) (.leaf [0, 0, 454, 0, 0, 1, 0])) (.leaf [0, 0, 237, 0, 0, 1, 0])) (.leaf [0, 0, 0, 0, 8, 0,
+    0, 0, 0, 0, 1, 0])) (.leaf [1, 1, 1, 1, 1, 1, 1]))) (.leaf [0, 0, 454, 0, 0, 1, 0])) (.leaf [0, 0, 237, 0, 0, 1, 0])) (.leaf [0, 0, 0, 0, 8, 0,
     0])) (.leaf [0, 0, 0, 0, 1, 0, 0])) (.leaf [0, 0, 0, 0, 1, 0, 0])) (.leaf [0, 0, 0, 0, 1, 0, 0])) (.leaf [0, 0, 157, 0, 6, 1, 0])
 
 /-- The certificate for the second bound of `strong_l`. -/
 def treeR : Tree :=
   .split 2 (.split 1 (.split 2 (.split 2 (.split 2 (.split 0 (.split 3 (.leaf [225, 0, 200, 62, 0, 0, 7]) (.leaf [279, 4, 193, 0, 0, 0, 8])) (.split 0
     (.split 0 (.split 2 (.split 1 (.split 0 (.split 3 (.leaf [62, 0, 30, 73, 0, 0, 2]) (.leaf [785, 79, 1172, 459, 0, 0, 25])) (.leaf [0, 0, 0, 0, 0,
-    1, 0])) (.leaf [0, 0, 14, 0, 0, 0, 0])) (.leaf [298, 25, 437, 103, 0, 5, 0])) (.leaf [0, 0, 0, 0, 0, 1, 0])) (.leaf [0, 0, 0, 0, 0, 1, 0]))) (.leaf
+    1, 0])) (.leaf [0, 0, 14, 0, 0, 0, 0])) (.leaf [298, 25, 437, 103, 0, 5, 0])) (.leaf [0, 0, 0, 0, 0, 1, 0])) (.leaf [1, 1, 1, 1, 1, 1, 1]))) (.leaf
     [0, 0, 0, 0, 8, 0, 0])) (.leaf [0, 0, 0, 0, 1, 0, 0])) (.leaf [0, 0, 0, 0, 1, 0, 0])) (.leaf [0, 0, 138, 0, 4, 1, 0])) (.leaf [0, 0, 0, 0, 1, 0,
     0])
 
@@ -151,17 +163,104 @@ theorem strong_l (hd : 0 ≤ d ∧ d ≤ 1) (hv : 0 ≤ v ∧ v ≤ 1) (hl : 0 �
     have h1 : 9 * r - 200 * l ≤ 0 := by linarith
     simpa [strong, A, m, Expr.val, V5.at, or_imp, forall_and, h1] using h
 
-/-! ### From the rows to the certificates -/
+/-! ### Consequences of the rows -/
 
-namespace Sys
-variable {h k l m r f J δ N M L x w : ℝ} (H : Sys h k l m r f J δ N M L x w)
+variable {c h k m f J δ N M L x w : ℝ}
+
+theorem Sys.H0_pos (H : Sys h k l m r f δ N M L x w) : 0 < 1 - δ + h * f :=
+  pos_of_mul_pos_right (lt_of_lt_of_le (mul_pos (mul_pos H.hh (by linarith [H.hl])) (by linarith [H.hw, mul_pos H.hl (H.hw.trans_le H.wx)])) H.H0) H.hl.le
+
+theorem Sys.D_pos (H : Sys h k l m r f δ N M L x w) : 0 < k - m + l := by linarith [H.m_lt, H.hl]
+
+theorem Sys.OA' (H : Sys h k l m r f δ N M L x w) : (k - m + l) * M ≤ (1 - δ + f) * w := by
+  linarith [H.OA, mul_nonneg (sub_nonneg.2 H.hhk.le) (sub_nonneg.2 H.ML)]
+
+theorem Sys.B0_pos (H : Sys h k l m r f δ N M L x w) : 0 < 1 - δ + f :=
+  pos_of_mul_pos_left ((mul_pos H.D_pos H.hM).trans_le H.OA') H.hw.le
+
+namespace Red
+variable (H : Red c h k l m r f δ N M L x w)
+include H
+
+theorem U_pos : 0 < m * N + (1 - k) * M := by
+  have h1 := mul_pos H.E_pos H.hM
+  linarith [mul_le_mul_of_nonneg_left H.MN (H.hl.trans H.lm).le]
+
+/-- `c (1 - d) w² ≤ l (d + l) (m N + n M)`. -/
+theorem w_sq_le : w ^ 2 * (c * (1 - (k - m))) ≤ l * (k - m + l) * (m * N + (1 - k) * M) := by
+  have hl := H.hl
+  have hw := H.hw
+  have hS : 0 < 1 + l := by linarith
+  have h1 : (1 - (k - m)) * w ≤ m * x + (1 - k) * w := by linarith [mul_le_mul_of_nonneg_left H.wx (hl.trans H.lm).le]
+  have h2 := (mul_le_mul_of_nonneg_left h1 (mul_pos H.c_pos H.H0_pos).le).trans H.AZc
+  have h3 : h * (1 + l) * w ≤ l * (1 - δ + h * f) :=
+    (mul_le_mul_of_nonneg_left (by linarith [mul_pos hl (hw.trans_le H.wx)]) (mul_pos H.hh hS).le).trans H.H0
+  refine le_of_mul_le_mul_left ?_ (mul_pos H.hh hS)
+  linarith [mul_le_mul_of_nonneg_left h2 hl.le, mul_le_mul_of_nonneg_right h3 (mul_pos (mul_pos H.c_pos H.E_pos) hw).le]
+
+/-- **The first row between the letters.** -/
+theorem weak_row (hA : 4 * (l * (k * M - (m - l) * N)) ≤ ((k - m + 2 * l) * w) ^ 2) :
+    4 * (k * M - (m - l) * N) * (c * (1 - (k - m))) ≤ (k - m + 2 * l) ^ 2 * (k - m + l) * (m * N + (1 - k) * M) := by
+  refine le_of_mul_le_mul_left ?_ H.hl
+  linarith [mul_le_mul_of_nonneg_right hA (mul_pos H.c_pos H.E_pos).le, mul_le_mul_of_nonneg_left H.w_sq_le (sq_nonneg (k - m + 2 * l))]
+
+/-- The rows at `E` and on the line of the facets 035 and 234 give a linear bound for `w`. -/
+theorem w_le (hδ : δ < h * (1 + f)) (hNM : (1 - (k - m)) * (k - m + l) * (m * N + (1 - k) * M) < (1 + l) * c * m * (N - M)) :
+    (1 + l) * (c * (1 - (k - m))) * M * w ≤ l * (k - m + l) * (m * N + (1 - k) * M) * (1 - δ + f) := by
+  have hl := H.hl
+  have hw := H.hw
+  have hh := H.hh
+  have hM := H.hM
+  have hS : 0 < 1 + l := by linarith
+  have hD := H.D_pos
+  have hH := H.H0_pos
+  have hη := sub_nonneg.2 H.wx
+  have hU := H.U_pos
+  have hB := H.B0_pos
+  have hΔ : 0 < N - M :=
+    pos_of_mul_pos_right ((mul_pos (mul_pos H.E_pos hD) hU).trans hNM) (mul_pos (mul_pos hS H.c_pos) (hl.trans H.lm)).le
+  -- `(1 + l) δ M ≤ h B₀ (l (N - M) - (x - w) w)`
+  have h1 : (1 + l) * δ * M ≤ h * (1 - δ + f) * (l * (N - M) - (x - w) * w) := by
+    have a1 : h * (1 + f) - δ ≤ h * (1 - δ + f) := by linarith [mul_nonneg H.hδ.le (sub_nonneg.2 H.h1)]
+    have a2 : L - M ≤ l * (N - M) - (x - w) * w := by linarith [H.ZV, mul_nonneg hη (mul_pos hl (hw.trans_le H.wx)).le]
+    linarith [H.DG hδ, mul_le_mul_of_nonneg_left a1 (sub_nonneg.2 H.ML), mul_le_mul_of_nonneg_left a2 (mul_pos hh hB).le]
+  have h2 : (N - M) * (h * (1 + l) ^ 2 * M - (1 - δ + h * f) * (1 - δ + f) * l) ≤ (1 - δ + h * f) * ((x - w) * ((1 + l) * M - (1 - δ + f) * w)) := by
+    refine le_of_mul_le_mul_left ?_ hh
+    linarith [mul_le_mul_of_nonneg_right H.XV (mul_pos hS hM).le, mul_le_mul_of_nonneg_left h1 hH.le]
+  have h3 : (x - w) * ((1 + l) * M - (1 - δ + f) * w) ≤ (x - w) * ((1 - (k - m)) * M) :=
+    mul_le_mul_of_nonneg_left (by linarith [H.OA']) hη
+  have h4 := mul_le_mul_of_nonneg_left H.AZc (mul_pos (mul_pos hS hM) hΔ).le
+  have h5 := mul_le_mul_of_nonneg_right (h2.trans (mul_le_mul_of_nonneg_left h3 hH.le)) (mul_pos hD hU).le
+  have h6 := mul_le_mul_of_nonneg_left hNM.le (mul_nonneg hη hM.le)
+  have h7 : (N - M) * ((1 + l) * (c * (1 - (k - m))) * M * w) ≤ (N - M) * (l * (k - m + l) * (m * N + (1 - k) * M) * (1 - δ + f)) := by
+    refine le_of_mul_le_mul_left ?_ hH
+    linarith [mul_le_mul_of_nonneg_left h6 hH.le]
+  exact le_of_mul_le_mul_left h7 hΔ
+
+/-- **The second row between the letters**, from the bound `w_le` and a bound `B₀ w ≤ q M`. -/
+theorem strong_row {q : ℝ} (hA : 4 * (l * (k * M - (m - l) * N)) ≤ ((k - m + 2 * l) * w) ^ 2)
+    (hw : (1 + l) * (c * (1 - (k - m))) * M * w ≤ l * (k - m + l) * (m * N + (1 - k) * M) * (1 - δ + f)) (hq : (1 - δ + f) * w ≤ q * M) :
+    4 * (k * M - (m - l) * N) * ((1 + l) * (c * (1 - (k - m)))) ≤ (k - m + 2 * l) ^ 2 * (k - m + l) * q * (m * N + (1 - k) * M) := by
+  have hl := H.hl
+  have h3 := mul_le_mul_of_nonneg_left hw (mul_nonneg (sq_nonneg (k - m + 2 * l)) H.hw.le)
+  have h4 := mul_le_mul_of_nonneg_left hq (mul_nonneg (mul_nonneg (sq_nonneg (k - m + 2 * l)) (mul_pos hl H.D_pos).le) H.U_pos.le)
+  have h5 := mul_le_mul_of_nonneg_right hA (mul_pos (mul_pos (show 0 < 1 + l by linarith) (mul_pos H.c_pos H.E_pos)) H.hM).le
+  refine le_of_mul_le_mul_left ?_ (mul_pos hl H.hM)
+  linarith
+
+end Red
+
+/-! ### The case `1 ≤ k` -/
+
+namespace SysGe
+variable (H : SysGe h k l m r f J δ N M L x w)
 include H
 
 /-- `l < m (1 - r)`. -/
 theorem l_lt : l < m * (1 - r) := by
   have hq := sub_pos.2 H.lm
   have h1r := sub_pos.2 H.r1
-  have hr : 0 < r := by linarith [H.dr, H.m_lt]
+  have hr := H.hr
   have hJ : J ≤ (1 - r) * x := by linarith [H.QZ, H.wx]
   have h1 : r * f * l < (m - l) * (1 - r) * f := by
     calc r * f * l < (m - l) * J * l := mul_lt_mul_of_pos_right H.qJ H.hl
@@ -202,14 +301,13 @@ theorem vl_lt : (k - 1) * l < 1 - (k - m) := by
 
 theorem v_lt : k - 1 < 1 := by
   have hE := H.d_lt
-  have hD : 0 < k - m + l := by linarith [H.m_lt, H.hl]
-  have h1 := mul_lt_mul_of_pos_right H.l_lt' hD
+  have h1 := mul_lt_mul_of_pos_right H.l_lt' H.D_pos
   have h2 : (k - 1) * (1 + 2 * l) < m * (k - m + l) := lt_of_mul_lt_mul_left (by linarith [H.v_le]) hE.le
   by_contra! hc
   have h3 := mul_le_mul_of_nonneg_right hc (show 0 ≤ 1 - (k - m) + l by linarith [H.hl])
   linarith [mul_pos hE hE, mul_pos (sub_pos.2 H.m_lt) H.hl]
 
-theorem U_le : k * (m * N - (k - 1) * M) ≤ m * N ∧ m * N - (k - 1) * M ≤ M := by
+theorem U_le : k * (m * N + (1 - k) * M) ≤ m * N ∧ m * N + (1 - k) * M ≤ M := by
   constructor
   · linarith [mul_le_mul_of_nonneg_left H.F (sub_nonneg.2 H.k1)]
   · linarith [H.F]
@@ -221,7 +319,6 @@ theorem δ_lt : δ < h * (1 + f) := by
   have hw := H.hw
   have hM := H.hM
   have hm := hl.trans H.lm
-  have hD : 0 < k - m + l := by linarith [H.m_lt]
   have hz : 0 ≤ (x - w) * (w + l * x) := mul_nonneg (sub_nonneg.2 H.wx) (by linarith [mul_pos hl (hw.trans_le H.wx)])
   have h1 : (1 + f) * w ≤ l * (N - M) := by
     have := mul_le_mul_of_nonneg_right hc hw.le
@@ -229,48 +326,32 @@ theorem δ_lt : δ < h * (1 + f) := by
   have hh1 := sub_nonneg.2 H.h1
   have h2 : (k - m + l) * M ≤ (1 - h) * (l * (N - M)) := by
     have a1 := mul_le_mul_of_nonneg_right (show 1 - δ + f ≤ (1 - h) * (1 + f) by linarith) hw.le
-    linarith [H.OA, mul_le_mul_of_nonneg_left h1 hh1]
+    linarith [H.OA', mul_le_mul_of_nonneg_left h1 hh1]
   have h3 : (k - m + l) * m ≤ (1 - h) * (l * k) := by
     refine le_of_mul_le_mul_right ?_ hM
     linarith [mul_le_mul_of_nonneg_right h2 hm.le, mul_le_mul_of_nonneg_left H.F (mul_nonneg hh1 hl.le), mul_nonneg (mul_nonneg hh1 hl.le) (mul_pos hM hm).le]
   have hk : 0 < k := by linarith [H.k1]
   have hS : 0 < 1 + l := by linarith
   have h4 : m * (1 + l) ≤ l * k := by
-    refine le_of_mul_le_mul_left ?_ hD
+    refine le_of_mul_le_mul_left ?_ H.D_pos
     linarith [mul_le_mul_of_nonneg_right h3 hS.le, mul_le_mul_of_nonneg_left H.h_ge (mul_pos hl hk).le, mul_nonneg (mul_pos hl hk).le (mul_nonneg (sub_nonneg.2 H.k1) H.d_lt.le)]
   have h5 := mul_lt_mul_of_pos_right H.l_lt' hk
   have h6 : 1 + l < k * (1 - (k - m)) := lt_of_mul_lt_mul_left (by linarith) hm.le
   linarith [H.h_ge, mul_le_mul_of_nonneg_right H.h1 hS.le]
 
-/-- `S K₀ ≥ (k + l) H₀`, where `H₀ = 1 - δ + h f`, `K₀ = k (1 - δ) + h f`. -/
-theorem row_AZ : (k + l) * (1 - δ + h * f) * (m * x - (k - 1) * w) ≤ (1 + l) * (h * (k - m + l) * (m * N - (k - 1) * M)) := by
+/-- `S K₀ ≥ (k + l) H₀`. -/
+theorem red : Red (k + l) h k l m r f δ N M L x w := by
   have hv := sub_nonneg.2 H.k1
-  have h1 : 0 ≤ m * x - (k - 1) * w := by
+  refine { H.toSys with E_pos := H.d_lt, c_pos := by linarith [H.k1, H.hl], AZc := ?_ }
+  have h1 : 0 ≤ m * x + (1 - k) * w := by
     linarith [mul_le_mul_of_nonneg_left H.wx (H.hl.trans H.lm).le, mul_pos H.d_lt H.hw]
   have h2 : (k + l) * (1 - δ + h * f) ≤ (1 + l) * (k * (1 - δ) + h * f) := by linarith [mul_nonneg hv (sub_pos.2 H.b).le]
-  calc _ ≤ (1 + l) * (k * (1 - δ) + h * f) * (m * x - (k - 1) * w) := mul_le_mul_of_nonneg_right h2 h1
-    _ = (1 + l) * ((k * (1 - δ) + h * f) * (m * x - (k - 1) * w)) := by ring
+  calc _ ≤ (1 + l) * (k * (1 - δ) + h * f) * (m * x + (1 - k) * w) := mul_le_mul_of_nonneg_right h2 h1
+    _ = (1 + l) * ((k * (1 - δ) + h * f) * (m * x + (1 - k) * w)) := by ring
     _ ≤ _ := mul_le_mul_of_nonneg_left H.AZ (by linarith [H.hl])
 
-theorem H0_pos : 0 < 1 - δ + h * f :=
-  pos_of_mul_pos_right (lt_of_lt_of_le (mul_pos (mul_pos H.hh (by linarith [H.hl])) (by linarith [H.hw, mul_pos H.hl (H.hw.trans_le H.wx)])) H.H0) H.hl.le
-
-/-- `w² (k + l) (1 - d) ≤ l (d + l) (m N - (k - 1) M)`. -/
-theorem w_sq_le : w ^ 2 * ((k + l) * (1 - (k - m))) ≤ l * (k - m + l) * (m * N - (k - 1) * M) := by
-  have hl := H.hl
-  have hw := H.hw
-  have hS : 0 < 1 + l := by linarith
-  have hkl : 0 < k + l := by linarith [H.k1]
-  have hE := H.d_lt
-  have h1 : (1 - (k - m)) * w ≤ m * x - (k - 1) * w := by linarith [mul_le_mul_of_nonneg_left H.wx (hl.trans H.lm).le]
-  have h2 := (mul_le_mul_of_nonneg_left h1 (mul_pos hkl H.H0_pos).le).trans H.row_AZ
-  have h3 : h * (1 + l) * w ≤ l * (1 - δ + h * f) :=
-    (mul_le_mul_of_nonneg_left (by linarith [mul_pos hl (hw.trans_le H.wx)]) (mul_pos H.hh hS).le).trans H.H0
-  refine le_of_mul_le_mul_left ?_ (mul_pos H.hh hS)
-  linarith [mul_le_mul_of_nonneg_left h2 hl.le, mul_le_mul_of_nonneg_right h3 (mul_pos (mul_pos hkl hE) hw).le]
-
 theorem w_sq_le_M : w ^ 2 * ((k + l) * (1 - (k - m))) ≤ l * (k - m + l) * M :=
-  H.w_sq_le.trans (mul_le_mul_of_nonneg_left H.U_le.2 (mul_pos H.hl (by linarith [H.m_lt, H.hl])).le)
+  H.red.w_sq_le.trans (mul_le_mul_of_nonneg_left H.U_le.2 (mul_pos H.hl H.D_pos).le)
 
 /-- `2 l ≤ m`. -/
 theorem two_l_le : 2 * l ≤ m := by
@@ -295,16 +376,14 @@ theorem two_l_le : 2 * l ≤ m := by
   have h4 : m ^ 2 * N ≤ (k * w) ^ 2 := by
     refine le_of_mul_le_mul_left ?_ (show 0 < (2 * l) ^ 2 by positivity)
     linarith [mul_le_mul_of_nonneg_left h1 (sq_nonneg m), pow_le_pow_left₀ (mul_pos hm hξ0).le h3 2]
-  have hkl : 0 < k + l := by linarith
   have hE := H.d_lt
-  have hD : 0 < k - m + l := by linarith [H.m_lt]
   have h5 : m * ((k + l) * (1 - (k - m))) ≤ k * (l * (k - m + l)) := by
     refine le_of_mul_le_mul_right ?_ (mul_pos hm hN)
-    linarith [mul_le_mul_of_nonneg_right h4 (mul_pos hkl hE).le, mul_le_mul_of_nonneg_left H.w_sq_le (sq_nonneg k),
-      mul_le_mul_of_nonneg_left H.U_le.1 (mul_pos (mul_pos hk hl) hD).le]
+    linarith [mul_le_mul_of_nonneg_right h4 (mul_pos H.red.c_pos hE).le, mul_le_mul_of_nonneg_left H.red.w_sq_le (sq_nonneg k),
+      mul_le_mul_of_nonneg_left H.U_le.1 (mul_pos (mul_pos hk hl) H.D_pos).le]
   have h6 : k + l < k * (k - m + l) := by
     refine lt_of_mul_lt_mul_left ?_ (mul_pos hm hE).le
-    linarith [mul_lt_mul_of_pos_right H.l_lt' (mul_pos hk hD)]
+    linarith [mul_lt_mul_of_pos_right H.l_lt' (mul_pos hk H.D_pos)]
   linarith [H.vl_lt, mul_nonneg (sub_nonneg.2 H.k1) hE.le]
 
 /-- The row of `A`: `f (ξ - f) ≤ ξ² / 4`. -/
@@ -313,22 +392,15 @@ theorem AX_le : 4 * (l * (k * M - (m - l) * N)) ≤ ((k - m + 2 * l) * w) ^ 2 :=
   have h2 := mul_le_mul_of_nonneg_left (show k * w - (m - l - l) * x ≤ (k - m + 2 * l) * w by linarith) H.hf.le
   linarith [H.AX, sq_nonneg ((k - m + 2 * l) * w - 2 * f)]
 
-/-- **The first row between the letters.** -/
-theorem weak_row : 4 * (k * M - (m - l) * N) * ((k + l) * (1 - (k - m))) ≤
-    (k - m + 2 * l) ^ 2 * (k - m + l) * (m * N - (k - 1) * M) := by
-  refine le_of_mul_le_mul_left ?_ H.hl
-  linarith [mul_le_mul_of_nonneg_right H.AX_le (mul_pos (show 0 < k + l by linarith [H.k1, H.hl]) H.d_lt).le,
-    mul_le_mul_of_nonneg_left H.w_sq_le (sq_nonneg (k - m + 2 * l))]
-
 /-- A row that is linear in `M`, `N` at `M / N = m / k`. -/
-theorem at_F {p A : ℝ} (hp : 0 ≤ p) (hA : 0 ≤ A) (h : 4 * (k * M - (m - l) * N) * p ≤ A * (m * N - (k - 1) * M)) : 4 * l * k * p ≤ A * m := by
+theorem at_F {p A : ℝ} (hp : 0 ≤ p) (hA : 0 ≤ A) (h : 4 * (k * M - (m - l) * N) * p ≤ A * (m * N + (1 - k) * M)) : 4 * l * k * p ≤ A * m := by
   refine le_of_mul_le_mul_right ?_ H.hM
   have hq := (sub_pos.2 H.lm).le
   have hm := (H.hl.trans H.lm).le
   linarith [mul_le_mul_of_nonneg_left h hm, mul_le_mul_of_nonneg_left H.F (mul_nonneg hq hp), mul_le_mul_of_nonneg_left H.F (mul_nonneg hA hm)]
 
 /-- A row that is linear in `M`, `N` at a lower bound `y` of `M / N`. -/
-theorem at_y {p A y : ℝ} (hp : 0 ≤ p) (hA : 0 ≤ A) (hy : y * N ≤ M) (h : 4 * (k * M - (m - l) * N) * p ≤ A * (m * N - (k - 1) * M)) :
+theorem at_y {p A y : ℝ} (hp : 0 ≤ p) (hA : 0 ≤ A) (hy : y * N ≤ M) (h : 4 * (k * M - (m - l) * N) * p ≤ A * (m * N + (1 - k) * M)) :
     4 * (k * y - (m - l)) * p ≤ A * (m - (k - 1) * y) := by
   refine le_of_mul_le_mul_right ?_ (H.hM.trans_le H.MN)
   linarith [mul_le_mul_of_nonneg_left hy (mul_nonneg (zero_le_one.trans H.k1) hp), mul_le_mul_of_nonneg_left hy (mul_nonneg hA (sub_nonneg.2 H.k1))]
@@ -338,21 +410,22 @@ theorem coarse : l < 3 / 50 ∧ k - m < 53 / 100 := by
   have hE := H.d_lt
   have hd := sub_pos.2 H.m_lt
   have hv := sub_nonneg.2 H.k1
-  have hp : 0 ≤ (k + l) * (1 - (k - m)) := (mul_pos (show 0 < k + l by linarith [H.k1]) hE).le
+  have hp : 0 ≤ (k + l) * (1 - (k - m)) := (mul_pos H.red.c_pos hE).le
   have hA : 0 ≤ (k - m + 2 * l) ^ 2 * (k - m + l) := by positivity
   have hy : (k - m) * N ≤ M := (mul_le_mul_of_nonneg_right H.dr.le (H.hM.trans_le H.MN).le).trans H.rN
+  have hr := H.red.weak_row H.AX_le
   have hw : ∀ a ∈ weak (k - m) (k - 1) l, a ≤ 0 := by
     simp only [weak, A, Ranges.m, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     refine ⟨?_, ?_, ?_, ?_⟩
-    · linarith [H.at_F hp hA H.weak_row]
-    · linarith [H.at_y hp hA hy H.weak_row]
+    · linarith [H.at_F hp hA hr]
+    · linarith [H.at_y hp hA hy hr]
     · linarith [H.v_le]
     · linarith [H.l_lt']
   have hl1 : l ≤ 1 := by linarith [H.two_l_le, H.v_lt]
   exact ⟨weak_l ⟨hd.le, by linarith⟩ ⟨hv, H.v_lt.le⟩ ⟨hl.le, hl1⟩ hw, weak_d ⟨hd.le, by linarith⟩ ⟨hv, H.v_lt.le⟩ ⟨hl.le, hl1⟩ hw⟩
 
 /-- `N` isn't close to `M`. -/
-theorem NM_lt : (1 - (k - m)) * (k - m + l) * (m * N - (k - 1) * M) < (1 + l) * (k + l) * m * (N - M) := by
+theorem NM_lt : (1 - (k - m)) * (k - m + l) * (m * N + (1 - k) * M) < (1 + l) * (k + l) * m * (N - M) := by
   by_contra! hc
   obtain ⟨hl6, hd5⟩ := H.coarse
   have hl := H.hl
@@ -361,7 +434,7 @@ theorem NM_lt : (1 - (k - m)) * (k - m + l) * (m * N - (k - 1) * M) < (1 + l) * 
   have hk1 := H.k1
   have hm := hl.trans H.lm
   have hN : 0 < N := H.hM.trans_le H.MN
-  have hD : 0 < k - m + l := by linarith
+  have hD := H.D_pos
   have hED := mul_pos hE hD
   have hk : 0 < k := by linarith
   -- `k (N - M) (1 + l) ≤ (1 - d) D N`
@@ -369,7 +442,7 @@ theorem NM_lt : (1 - (k - m)) * (k - m + l) * (m * N - (k - 1) * M) < (1 + l) * 
     refine le_of_mul_le_mul_left ?_ hm
     have a1 : (1 + l) * m * (N - M) * 1 ≤ (1 + l) * m * (N - M) * (k + l) :=
       mul_le_mul_of_nonneg_left (by linarith) (mul_nonneg (mul_pos (by linarith) hm).le (sub_nonneg.2 H.MN))
-    have a2 : (1 + l) * m * (N - M) ≤ (1 - (k - m)) * (k - m + l) * (m * N - (k - 1) * M) := by linarith
+    have a2 : (1 + l) * m * (N - M) ≤ (1 - (k - m)) * (k - m + l) * (m * N + (1 - k) * M) := by linarith
     linarith [mul_le_mul_of_nonneg_left a2 hk.le, mul_le_mul_of_nonneg_left H.U_le.1 hED.le]
   have h2 : (k - m + l) ^ 2 * N ≤ (1 + l) * (k * M - (m - l) * N) := by linarith
   have h3 : 4 * ((k - m + l) ^ 2 * N) * (1 - (k - m)) ≤ (k - m + 2 * l) ^ 2 * (k - m + l) * N := by
@@ -377,73 +450,20 @@ theorem NM_lt : (1 - (k - m)) * (k - m + l) * (m * N - (k - 1) * M) < (1 + l) * 
     have a1 := mul_le_mul_of_nonneg_right h2 hE.le
     have a2 : (1 + l) * (k * M - (m - l) * N) * (1 - (k - m)) ≤ (k + l) * (k * M - (m - l) * N) * (1 - (k - m)) := by
       gcongr
-    have a3 : m * N - (k - 1) * M ≤ N := H.U_le.2.trans H.MN
+    have a3 : m * N + (1 - k) * M ≤ N := H.U_le.2.trans H.MN
     have a4 := mul_le_mul_of_nonneg_left a3 (show 0 ≤ (k - m + 2 * l) ^ 2 * (k - m + l) by positivity)
-    linarith [H.weak_row]
+    linarith [H.red.weak_row H.AX_le]
   have h4 : 4 * (k - m + l) * (1 - (k - m)) ≤ (k - m + 2 * l) ^ 2 :=
     le_of_mul_le_mul_right (by linarith) (mul_pos hD hN)
   nlinarith
 
-/-- The rows at `E` and on the line of the facets 035 and 234 give a linear bound for `w`. -/
-theorem w_le : (1 + l) * ((k + l) * (1 - (k - m))) * M * w ≤ l * (k - m + l) * (m * N - (k - 1) * M) * (1 - δ + f) := by
-  have hl := H.hl
-  have hw := H.hw
-  have hh := H.hh
-  have hM := H.hM
-  have hS : 0 < 1 + l := by linarith
-  have hD : 0 < k - m + l := by linarith [H.m_lt]
-  have hH := H.H0_pos
-  have hη := sub_nonneg.2 H.wx
-  have hNM := H.NM_lt
-  have hE := H.d_lt
-  have hm := hl.trans H.lm
-  have hU : 0 < m * N - (k - 1) * M := by
-    linarith [mul_le_mul_of_nonneg_left H.MN (sub_nonneg.2 H.k1), mul_pos hE (hM.trans_le H.MN)]
-  have hΔ : 0 < N - M := by
-    refine pos_of_mul_pos_right ((mul_pos (mul_pos hE hD) hU).trans hNM) (mul_pos (mul_pos hS ?_) hm).le
-    linarith [H.k1]
-  have hB : 0 < 1 - δ + f := pos_of_mul_pos_left ((mul_pos hD hM).trans_le H.OA) hw.le
-  -- `(1 + l) δ M ≤ h B₀ (l (N - M) - (x - w) w)`
-  have h1 : (1 + l) * δ * M ≤ h * (1 - δ + f) * (l * (N - M) - (x - w) * w) := by
-    have a1 : h * (1 + f) - δ ≤ h * (1 - δ + f) := by linarith [mul_nonneg H.hδ.le (sub_nonneg.2 H.h1)]
-    have a2 : L - M ≤ l * (N - M) - (x - w) * w := by linarith [H.ZV, mul_nonneg hη (mul_pos hl (hw.trans_le H.wx)).le]
-    linarith [H.DG H.δ_lt, mul_le_mul_of_nonneg_left a1 (sub_nonneg.2 H.ML), mul_le_mul_of_nonneg_left a2 (mul_pos hh hB).le]
-  have h2 : (N - M) * (h * (1 + l) ^ 2 * M - (1 - δ + h * f) * (1 - δ + f) * l) ≤ (1 - δ + h * f) * ((x - w) * ((1 + l) * M - (1 - δ + f) * w)) := by
-    refine le_of_mul_le_mul_left ?_ hh
-    linarith [mul_le_mul_of_nonneg_right H.XV (mul_pos hS hM).le, mul_le_mul_of_nonneg_left h1 hH.le]
-  have h3 : (x - w) * ((1 + l) * M - (1 - δ + f) * w) ≤ (x - w) * ((1 - (k - m)) * M) :=
-    mul_le_mul_of_nonneg_left (by linarith [H.OA]) hη
-  have h4 := mul_le_mul_of_nonneg_left H.row_AZ (mul_pos (mul_pos hS hM) hΔ).le
-  have h5 := mul_le_mul_of_nonneg_right (h2.trans (mul_le_mul_of_nonneg_left h3 hH.le)) (mul_pos hD hU).le
-  have h6 := mul_le_mul_of_nonneg_left hNM.le (mul_nonneg hη hM.le)
-  have h7 : (N - M) * ((1 + l) * ((k + l) * (1 - (k - m))) * M * w) ≤ (N - M) * (l * (k - m + l) * (m * N - (k - 1) * M) * (1 - δ + f)) := by
-    refine le_of_mul_le_mul_left ?_ hH
-    linarith [mul_le_mul_of_nonneg_left h6 hH.le]
-  exact le_of_mul_le_mul_left h7 hΔ
-
-/-- **The second row between the letters.** -/
-theorem strong_row : 4 * (k * M - (m - l) * N) * ((1 + l) * ((k + l) * (1 - (k - m)))) ≤
-    (k - m + 2 * l) ^ 2 * (k - m + l) * (9 / 4 * l + r) * (m * N - (k - 1) * M) := by
+theorem B0w_le : (1 - δ + f) * w ≤ (9 / 4 * l + r) * M := by
   obtain ⟨hl6, hd5⟩ := H.coarse
-  have hl := H.hl
-  have hw := H.hw
-  have hM := H.hM
-  have hE := H.d_lt
-  have hD : 0 < k - m + l := by linarith [H.m_lt]
-  have hU : 0 ≤ m * N - (k - 1) * M := by
-    linarith [mul_le_mul_of_nonneg_left H.MN (sub_nonneg.2 H.k1), mul_pos hE (hM.trans_le H.MN)]
   have h1 : w ^ 2 ≤ 5 / 4 * l * M := by
-    have a1 : 4 / 5 * (k - m + l) ≤ (k + l) * (1 - (k - m)) := by nlinarith [H.k1]
-    refine le_of_mul_le_mul_left ?_ hD
+    have a1 : 4 / 5 * (k - m + l) ≤ (k + l) * (1 - (k - m)) := by nlinarith [H.k1, H.hl]
+    refine le_of_mul_le_mul_left ?_ H.D_pos
     linarith [mul_le_mul_of_nonneg_right a1 (sq_nonneg w), H.w_sq_le_M]
-  have h2 : (1 - δ + f) * w ≤ (9 / 4 * l + r) * M := by
-    have : 0 < r * x := mul_pos (by linarith [H.dr, H.m_lt]) (hw.trans_le H.wx)
-    linarith [H.CP, mul_le_mul_of_nonneg_right (show J ≤ w by linarith [H.QZ]) hw.le, mul_pos H.hδ hw]
-  have h3 := mul_le_mul_of_nonneg_left H.w_le (mul_nonneg (sq_nonneg (k - m + 2 * l)) hw.le)
-  have h4 := mul_le_mul_of_nonneg_left h2 (mul_nonneg (mul_nonneg (sq_nonneg (k - m + 2 * l)) (mul_pos hl hD).le) hU)
-  have h5 := mul_le_mul_of_nonneg_right H.AX_le (mul_pos (mul_pos (show 0 < 1 + l by linarith) (mul_pos (show 0 < k + l by linarith [H.k1]) hE)) hM).le
-  refine le_of_mul_le_mul_left ?_ (mul_pos hl hM)
-  linarith
+  linarith [H.CP, mul_pos H.hδ H.hw, mul_pos H.hw (mul_pos H.hr (H.hw.trans_le H.wx))]
 
 /-- **The ranges for `1 ≤ k`.** -/
 theorem ranges : l < 9 / 400 ∧ l < 45 / 1000 * r ∧ k < 10255 / 10000 ∧ w < 1 / 28 := by
@@ -452,16 +472,17 @@ theorem ranges : l < 9 / 400 ∧ l < 45 / 1000 * r ∧ k < 10255 / 10000 ∧ w <
   have hE := H.d_lt
   have hd := sub_pos.2 H.m_lt
   have hv := sub_nonneg.2 H.k1
-  have hr : 0 < r := hd.trans H.dr
-  have hD : 0 < k - m + l := by linarith
-  have hkl : 0 < k + l := by linarith
-  have hp : 0 ≤ (1 + l) * ((k + l) * (1 - (k - m))) := (mul_pos (by linarith) (mul_pos hkl hE)).le
+  have hr := H.hr
+  have hD := H.D_pos
+  have hw := H.red.w_le H.δ_lt H.NM_lt
+  have hs := H.red.strong_row H.AX_le hw H.B0w_le
+  have hp : 0 ≤ (1 + l) * ((k + l) * (1 - (k - m))) := (mul_pos (by linarith) (mul_pos H.red.c_pos hE)).le
   have hA : 0 ≤ (k - m + 2 * l) ^ 2 * (k - m + l) * (9 / 4 * l + r) := by positivity
   obtain ⟨h1, h2⟩ := strong_l (d := k - m) (v := k - 1) (l := l) (r := r) ⟨hd.le, by linarith⟩ ⟨hv, H.v_lt.le⟩ ⟨hl.le, by linarith⟩ ⟨hr, H.r1.le⟩ (by
     simp only [strong, A, Ranges.m, List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
     refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-    · linarith [H.at_F hp hA H.strong_row]
-    · linarith [H.at_y hp hA H.rN H.strong_row]
+    · linarith [H.at_F hp hA hs]
+    · linarith [H.at_y hp hA H.rN hs]
     · linarith [H.v_le]
     · linarith [H.dr]
     · linarith
@@ -481,12 +502,11 @@ theorem ranges : l < 9 / 400 ∧ l < 45 / 1000 * r ∧ k < 10255 / 10000 ∧ w <
       refine mul_le_mul_of_nonneg_right ?_ (mul_pos hM H.hw).le
       have : 1 * (1 * (47 / 100)) ≤ (1 + l) * ((k + l) * (1 - (k - m))) := by gcongr <;> linarith
       linarith
-    have hB0 : 0 ≤ 1 - δ + f := (pos_of_mul_pos_left ((mul_pos hD hM).trans_le H.OA) H.hw.le).le
-    have c2 := mul_le_mul (mul_le_mul_of_nonneg_left H.U_le.2 (mul_pos hl hD).le) hB hB0 (mul_pos (mul_pos hl hD) hM).le
-    linarith [H.w_le]
+    have c2 := mul_le_mul (mul_le_mul_of_nonneg_left H.U_le.2 (mul_pos hl hD).le) hB H.B0_pos.le (mul_pos (mul_pos hl hD) hM).le
+    linarith
   have b2 : l * (k - m + l) ≤ 9 / 400 * (5525 / 10000) := mul_le_mul h1.le (by linarith) hD.le (by norm_num)
   linarith
 
-end Sys
+end SysGe
 
 end Minimality.H29.Ranges

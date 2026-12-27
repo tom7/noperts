@@ -14,8 +14,16 @@ set_option autoImplicit false
 The rows in terms of the components `Np`, `Mp`, `Lp` of `F` and `P` perpendicular to `Y`.  With numerical ranges for the letters they give `NeedleBounds`.
 -/
 
-namespace G10.Par.Rows
-open G10.Par Minimality.H29.NeedleMotion
+namespace G10.Par
+
+theorem zA_eq (P : Par) : P.zA = P.k * P.w - (P.l + P.q) * P.x + P.nu := by par_simp; ring
+
+theorem one_sub_z (P : Par) : 1 - P.zO = P.δ + P.h * (P.x - P.w) := by par_simp; ring
+
+theorem zQ_eq (P : Par) : P.zQ = P.nu + P.r * P.x + P.J := rfl
+
+namespace Rows
+open Minimality.H29.NeedleMotion
 
 variable {P : Par} (R : Rows P)
 include R
@@ -28,19 +36,13 @@ theorem J_pos : 0 < P.J := pos_of_mul_pos_right ((mul_pos R.hr0 R.hf0).trans R.h
 
 theorem la_eq : P.l * P.a = P.h * (1 + P.l) := by have := R.hl0.ne'; simp only [Par.a, Par.S]; field_simp
 
-theorem zA_eq : P.zA = P.k * P.w - (P.l + P.q) * P.x + P.nu := by par_simp; ring
-
-theorem one_sub_z : 1 - P.zO = P.δ + P.h * (P.x - P.w) := by par_simp; ring
-
-theorem zQ_eq : P.zQ = P.nu + P.r * P.x + P.J := rfl
-
 /-- `s f ≤ t`, so `r f < l`. -/
 theorem rf_lt : P.r * P.f < P.l := by
   have h1 := R.ht1
   have h2 : P.l * P.t = P.l * P.J + P.r * P.f := by have := R.hl0.ne'; simp only [Par.t]; field_simp
   linarith [mul_pos R.hl0 (sub_pos.2 h1), mul_pos R.hl0 R.J_pos]
 
-theorem row_UY : P.zQ ≤ P.nu + P.w := by linarith [R.zQ_eq, R.hQZ]
+theorem row_UY : P.zQ ≤ P.nu + P.w := by linarith [P.zQ_eq, R.hQZ]
 
 theorem row_OY : P.w * (1 - P.zO) ≤ P.h * (P.Lp - P.Mp) := by have := R.hOYP; par_simp at *; linarith
 
@@ -87,9 +89,9 @@ theorem row_E01 : (1 - P.zQ) * (P.h * (1 + P.l)) ≤ (P.l + P.r) * (P.zO + P.h *
 
 /-! ### Consequences -/
 
-theorem z_lt : P.zO < 1 := by linarith [R.one_sub_z, R.hδ0, mul_nonneg R.hh0.le (sub_nonneg.2 R.hwx)]
+theorem z_lt : P.zO < 1 := by linarith [P.one_sub_z, R.hδ0, mul_nonneg R.hh0.le (sub_nonneg.2 R.hwx)]
 
-theorem y_gt : P.nu + P.r * P.x < P.zQ := by linarith [R.zQ_eq, R.J_pos]
+theorem y_gt : P.nu + P.r * P.x < P.zQ := by linarith [P.zQ_eq, R.J_pos]
 
 theorem x_pos : 0 < P.x := pos_of_mul_pos_right (a := 1 - P.r) (by linarith [R.hQZ, R.hwx, R.J_pos]) (sub_pos.2 R.hr1).le
 
@@ -141,7 +143,7 @@ theorem needleBounds (hν : P.nu ≤ 0) (hk0 : 884 / 1000 ≤ P.k) (hk1 : P.k �
     have h1 := R.row_ZY
     have h2 := mul_le_mul_of_nonneg_left R.hwx (show 0 ≤ P.l + P.q by linarith [R.q_pos])
     have h3 := mul_le_mul_of_nonneg_right (show P.k - (P.l + P.q) ≤ 1038 / 1000 by linarith [R.q_pos]) hw0.le
-    have h4 : -(P.w + P.nu) ≤ 6 / 100 := by linarith [R.zA_eq]
+    have h4 : -(P.w + P.nu) ≤ 6 / 100 := by linarith [P.zA_eq]
     have h5 : P.h * -(P.w + P.nu) ≤ 6 / 100 := by
       have := mul_le_mul_of_nonneg_left h4 R.hh0.le; linarith [R.hh1]
     have h6 := mul_le_mul_of_nonneg_left (show P.zO - P.h * (P.w + P.nu) ≤ 106 / 100 by linarith [R.z_lt]) hl0.le
@@ -150,9 +152,11 @@ theorem needleBounds (hν : P.nu ≤ 0) (hk0 : 884 / 1000 ≤ P.k) (hk1 : P.k �
     { l_pos := hl0, l_le := by linarith, r_ge := by linarith, r_le := R.hr1.le, h_ge := hh, h_le := R.hhk.le,
       h_le_one := R.hh1, k_ge := hk0, k_le := hk1, q_nonneg := R.q_pos.le, lq_le := R.lq_lt.le, w_pos := hw0
       w_le := by linarith, w_le_k := by linarith, w_le_l := hwl, w_le_x := R.hwx, M_pos := R.M_pos hw1 hν
-      M_le := R.M_le_N, M_le_L := R.M_le_L, L_le := R.row_ZV, ν_nonpos := hν, η_eq := R.zA_eq
+      M_le := R.M_le_N, M_le_L := R.M_le_L, L_le := R.row_ZV, ν_nonpos := hν, η_eq := P.zA_eq
       ν_lt_y := R.y_gt, y_le := R.row_UY, z_le := R.z_lt.le, z_ge := R.row_OY, N_le := R.row_BC, M_ge := R.row_CP
       AX := R.row_AXn hν, AQ := R.row_AC, q_le := hq, OA := R.row_OA
       range := Or.inl ⟨by linarith, hl, hr0⟩ }
 
-end G10.Par.Rows
+end Rows
+
+end G10.Par

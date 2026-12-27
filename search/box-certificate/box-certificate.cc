@@ -19,6 +19,7 @@ static constexpr double MARGIN = 1e-3;
 
 // Errors of the floating-point arithmetic. Lean makes the exact test.
 static constexpr double EPSILON = 1e-9;
+static constexpr double ROUNDING = 1e-12;
 
 // The estimate of the number of leaves of a box that isn't one: at least 2,
 // and more if it is far from being one.
@@ -75,6 +76,8 @@ struct LeafTest {
 };
 
 struct Search {
+  // The degree of each polynomial, and the largest one.
+  std::vector<Exponents> degrees;
   Exponents degree = {};
   // The distance of coefficients that differ by 1 in the exponent.
   Exponents stride = {};
@@ -82,11 +85,12 @@ struct Search {
 
   explicit Search(const std::vector<Poly> &polys) {
     for (const Poly &p : polys) {
+      Exponents d = {};
       for (const auto &[e, c] : p.terms) {
-        for (int i = 0; i < NUM_VARS; i++) {
-          degree[i] = std::max(degree[i], e[i]);
-        }
+        for (int i = 0; i < NUM_VARS; i++) d[i] = std::max(d[i], e[i]);
       }
+      for (int i = 0; i < NUM_VARS; i++) degree[i] = std::max(degree[i], d[i]);
+      degrees.push_back(d);
     }
     for (int i = 0; i < NUM_VARS; i++) {
       stride[i] = size;
@@ -144,6 +148,22 @@ struct Search {
       }
     });
     return std::make_pair(std::move(left), std::move(right));
+  }
+
+  // The Bernstein coefficients of the same polynomial in the lower degree d.
+  // The others stay in the tensor.
+  void LowerDegree(const Exponents &d, Tensor *t) const {
+    for (int var = 0; var < NUM_VARS; var++) {
+      ForLines(var, [&](int start, int step, int n) {
+        for (int k = n; k > d[var]; k--) {
+          for (int j = 1; j < k; j++) {
+            double &c = (*t)[start + j * step];
+            c = (k * c - j * (*t)[start + (j - 1) * step]) / (k - j);
+          }
+          (*t)[start + k * step] = 0.0;
+        }
+      });
+    }
   }
 };
 
@@ -250,27 +270,37 @@ LeafTest TestLeaf(const Box &box) {
   return test;
 }
 
-// The smallest integers in about the ratio lambda with
-// sum lambda_i g_i >= p.
+// The smallest integers in about the ratio lambda with sum lambda_i g_i >= p.
+// Lean tests this with the Bernstein coefficients for the degree of the
+// polynomials with lambda_i > 0, so it can help to use all of them.
 std::optional<std::vector<int64_t>> RoundMultipliers(
-    const Box &box, const std::vector<double> &lambda) {
+    const Search &search, const Box &box,
+    const std::vector<double> &lambda) {
   const int rows = (int)lambda.size();
   const Tensor &p = box.back();
   for (double factor = 1.0; factor < 1e7; factor *= 1.1) {
-    std::vector<int64_t> rounded;
-    for (double x : lambda) rounded.push_back(std::llround(x * factor));
-
-    bool ok = true;
-    for (int j = 0; ok && j < (int)p.size(); j++) {
-      double x = -p[j];
-      double size = std::abs(p[j]);
+    for (const int64_t at_least : {0, 1}) {
+      std::vector<int64_t> rounded;
+      Exponents degree = search.degrees.back();
+      Tensor sum(p.size(), 0.0);
+      for (int j = 0; j < (int)p.size(); j++) sum[j] = -p[j];
       for (int i = 0; i < rows; i++) {
-        x += rounded[i] * box[i][j];
-        size += std::abs(rounded[i] * box[i][j]);
+        const int64_t x =
+          std::max(at_least, (int64_t)std::llround(lambda[i] * factor));
+        rounded.push_back(x);
+        if (x == 0) continue;
+        for (int j = 0; j < (int)p.size(); j++) sum[j] += x * box[i][j];
+        for (int v = 0; v < NUM_VARS; v++) {
+          degree[v] = std::max(degree[v], search.degrees[i][v]);
+        }
       }
-      ok = x >= -EPSILON * EPSILON * size;
+      const double tolerance = ROUNDING * MaxAbs(sum);
+      search.LowerDegree(degree, &sum);
+
+      bool ok = true;
+      for (double x : sum) ok = ok && x >= -tolerance;
+      if (ok) return {std::move(rounded)};
     }
-    if (ok) return {std::move(rounded)};
   }
   return std::nullopt;
 }
@@ -297,7 +327,7 @@ std::optional<Tree> FindTree(const Search &search, const Box &box,
   const LeafTest test = TestLeaf(box);
   if (test.value >= -EPSILON) {
     std::optional<std::vector<int64_t>> multipliers =
-      RoundMultipliers(box, test.lambda);
+      RoundMultipliers(search, box, test.lambda);
     if (multipliers.has_value()) {
       Tree leaf;
       leaf.multipliers = std::move(multipliers.value());

@@ -118,8 +118,7 @@ theorem hyp (h : MainPar N P) (hk : P.k < 1) : Hyp P := by
   have ea : G10.Par.a ⟨l * D, k, l, g, f, σ * l, J, d, N', M', L', x', w⟩ = D * (1 + l) := by simp only [G10.Par.a, G10.Par.S]; field_simp
   have hv := M.dg_pos hk
   have hlD := H.hh
-  refine ⟨hR, hk, ?_, ?_, ?_, ?_, fun h => ?_, ?_, ?_⟩ <;> (try rw [ea]) <;> (try rw [eb]) <;> (try par_simp) <;> (try par_simp at h)
-  · simp only [G10.Par.c]; exact M.c_lt hk
+  refine ⟨hR, hk, ?_, ?_, ?_, fun h => ?_, ?_, ?_⟩ <;> (try rw [ea]) <;> (try rw [eb]) <;> (try par_simp) <;> (try par_simp at h)
   · refine sub_pos.1 (pos_of_mul_pos_right (a := k) ?_ H.hk.le); linarith [M.H_lt hk, mul_pos H.hh H.he, mul_pos H.hh H.hc]
   · simp only [G10.Par.c]; linarith [M.hq]
   · linarith [(M.far S).1 hk]
@@ -138,7 +137,7 @@ theorem hyp1 (h : MainPar N P) (hk : 1 ≤ P.k) : Hyp1 P := by
   have hl : 0 < l := pos_of_mul_pos_left H.hh hD.le
   have hg : 0 < g := by linarith [M.hg]
   have ea : G10.Par.a ⟨l * D, k, l, g, f, σ * l, J, d, N', M', L', x', w⟩ = D * (1 + l) := by simp only [G10.Par.a, G10.Par.S]; field_simp
-  refine ⟨hR, hk, ?_, ?_, ?_, ?_, ?_⟩ <;> (try rw [ea]) <;> (try par_simp)
+  refine ⟨hR, hk, ?_, ?_, ?_, ?_, ?_⟩ <;> (try rw [ea]) <;> par_simp
   · exact M.ν_neg S hk
   · refine sub_nonneg.1 (nonneg_of_mul_nonneg_right (a := g * l) ?_ (mul_pos hg hl)); linarith [(M.far S).2 hk]
   · refine sub_pos.1 (pos_of_mul_pos_right (a := D) ?_ hD.le); linarith [M.K_lt hk]

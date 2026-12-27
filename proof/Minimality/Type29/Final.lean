@@ -10,7 +10,6 @@ public import Minimality.Type29.WallCK
 public import Minimality.Type29.WallE01
 public import Minimality.Type29.WallH4U
 public import Minimality.Type29.NeedleClose
-public import Minimality.Type29.TailFalse
 
 /-!
 # Type 29: the last case split
@@ -34,8 +33,7 @@ theorem MainSide.false {N : NF29 x} {a b h c e k s t : ℝ} (M : MainSide N a b 
   obtain ⟨P, hP⟩ := M.exists_par
   refine M.hN.2 (hP.inwardMotion ?_)
   rcases lt_or_ge P.k 1 with hk | hk
-  · have H := hP.hyp hk
-    exact NeedleMotion.needle_of_ten_le H (le_of_one_div_le_one_div (by linarith [H.hg1]) (Tail.z_lt H).le)
+  · exact NeedleMotion.needle_of_lt_one (hP.hyp hk)
   · exact NeedleMotion.needle_of_one_le (hP.hyp1 hk)
 
 /-- **The contradiction**: the walls are inconsistent outside the cell III. -/
