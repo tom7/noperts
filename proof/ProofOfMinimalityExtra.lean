@@ -189,6 +189,7 @@ public import MinimalityExtra.SameFacesBelowOne
 public import MinimalityExtra.LowerTipTests
 public import MinimalityExtra.LevelOfACorner
 public import MinimalityExtra.WallsInTheOtherOrder
+public import MinimalityExtra.ThreeWalls
 public import MinimalityExtra.PerpendicularSide
 public import MinimalityExtra.RightAngledTip.NonpositiveProduct
 public import MinimalityExtra.MirrorPlaneView
@@ -3659,3 +3660,10 @@ example : MinimalityExtra.AltitudeWithObtuseBaseIsLocallyRupert := MinimalityExt
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LowerTips.cyclic_lower
 /-- info: 'MinimalityExtra.LowerTips.wide_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LowerTips.wide_isLocallyRupert
+
+-- A bipyramid with three walls.
+example : MinimalityExtra.BipyramidWithThreeWallsIsLocallyRupert := MinimalityExtra.bipyramidWithThreeWallsIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithThreeWallsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithThreeWallsIsLocallyRupert
+/-- info: 'MinimalityExtra.ThreeWalls.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreeWalls.ex_isLocallyRupert

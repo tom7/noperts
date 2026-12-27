@@ -9929,7 +9929,7 @@ def IsVisibleAlong (x : Fin 7 → ℝ³) (t s t' o : Finset (Fin 7)) : Prop :=
   ∀ m n m' k : ℝ³, IsOuterNormal x t m → IsOuterNormal x s n → IsOuterNormal x t' m' → IsOuterNormal x o k →
     ∀ u : ℝ³, ⟪m, u⟫ = 0 → ⟪n, u⟫ = 0 → 0 < ⟪m', u⟫ → 0 < ⟪k, u⟫
 
-/-- **The ranking of the caps is strict.** Let the solid be a tetrahedron with three caps that is not locally Rupert. The notation is that of `OuterFacesOfTricappedNoperts`: `a` is a corner of the base, `p` is the cap on `0ab`, `q` is the cap on `0ac`, and `bco` is the outer face across the base. There are two views at `a`. If
+/-- **Two caps with different values: The outer face is seen from outside in one of two views.** Let the solid be a tetrahedron with three caps that is not locally Rupert. The notation is that of `OuterFacesOfTricappedNoperts`: `a` is a corner of the base, `p` is the cap on `0ab`, `q` is the cap on `0ac`, and `bco` is the outer face across the base. There are two views at `a`. If
 `p` has a larger value than `q`, then the outer face is hidden in the view along the plane of `0ap`, and not hidden in the view along the plane of `0aq`. Here we add: It is visible in the second view, if it is not parallel to the edge `0a`. So it is not seen from the side.
 
 For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, with the caps `4`, `5`, `6` at `(2,4,-1)/7`, `(-1,1,2)/3`, `(4,-2,1)/5`. At the corner `3`, the outer face `124` is hidden in the view along the plane of `036`, and seen from the side in the view along the plane of `035`.
@@ -10590,5 +10590,43 @@ def AltitudeWithObtuseBaseIsLocallyRupert : Prop :=
     ⟪p k, (1 - a) • p i + a • p j⟫ < ⟪∑ m, q i m • p m, (1 - a) • p i + a • p j⟫ → IsLocallyRupert (tipAndTwoTriangles p q)
 
 end LowerTipTests
+
+section ThreeWalls
+
+open scoped RealInnerProductSpace
+
+/-- **A bipyramid with three walls.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. `U i` and `V i` are the outer normals of the faces at the side from `i` to `i + 1` of the pentagon, with the apex `5` and with the apex `6`.
+As in `BipyramidWithTwoWallsInTheOtherOrderHasALargeAngle`, look at the solid along the views `w r = r • (x 1 - x 5) - (x 2 - x 5)`, which are in the plane of the face `125`. A face is visible if its normal has a positive product with the view, and hidden if the product is negative.
+Suppose that `a < b < c < 1`, and:
+* The three walls: The face `345` is seen from the side at `w a`, the face `346` at `w b`, and the face `046` at `w c`. Also, `016` is visible at `w a`, and `045` is visible at `w c`.
+* In the view `x 0 - x 1` along the side `01`, the faces `235` and `236` are hidden, and `345` is not hidden.
+* The plane of `1`, `5`, `6` has `2` and `4` on different sides. The plane of `0`, `5`, `6` has `1` and `3` on the same side.
+* An inequality for three ratios. `p` compares the distances of `6` and `0` from the plane of the face `125`. `q` compares the distances of `6` and `2` from the plane of the face `015`. `l` is the number such that `x 0 - l • w c` is on the line `46`. The inequality says that the walls `b` and `c` are not too close to each other.
+
+All this does not change if a linear bijection `A` is applied to the solid. So the solid is locally Rupert for every choice of the lengths and angles.
+
+Why: Suppose that the image is not locally Rupert. By `BipyramidWithTwoWallsInTheOtherOrderHasALargeAngle`, the angle at the edge `15` between the face `125` and the plane `156` is at least 90 degrees, and the view `w t` perpendicular to `15` has `a ≤ t ≤ b`. Now look along this edge.
+First, `0` is higher than `6` in the view `x 1 - x 5`. Otherwise we have a contradiction as follows. Next to the view `x 0 - x 1` the outline is the quadrilateral `5 3 6 0` with the diagonal `56` in front. So `5` is at least as high as `0`, and this says that `0` is in the ball with the diameter `15`. Next to `w c` the outline is `1 5 4 6` with the diagonal `14` in front, so `4` is at least as high as `6`.
+Because of the angle, `0` is higher than `5` in the view `w t`, by some `W`. The second row says that `(1 - l * p / q) * W` is at least `l * (c - t) ^ 2` times the square of the edge `15`. But `0` is in the ball, so `W` is at most `p / (4 * q)` times this square. This contradicts the inequality.
+Second, tilt the view `x 1 - x 5` a little, such that the faces `015` and `125` are hidden. The outline is `1 0 6 3 2` or `1 0 6 2`. Here `1` is higher than `0`, `0` is higher than `6`, and `1` is higher than `2`. So the only possible second hill has the top `3`, and `3` is at least as high as `2` and `6`. But then the edge `26` is visible, so it passes in front of the diagonal `13`, and a point of `26` is higher than a point of `13`. This is a contradiction, because `1` and `3` are at least as high as `2` and `6`. So there is one hill.
+
+An example is given by the points `(0, 2, 0)`, `(-1, 0, 3)`, `(0, -2, 1)`, `(1, -1, -1)`, `(-1, 1, -2)`, `(-2, 1, -2)`, `(3, 0, 0)`, with `a = 1 / 3`, `b = 4 / 9`, `c = 25 / 27`. There `p = 51 / 29`, `q = 37 / 29`, `l = 9 / 13`. -/
+def BipyramidWithThreeWallsIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b c : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    let w := fun r : ℝ => r • (x 1 - x 5) - (x 2 - x 5)
+    a < b → b < c → c < 1 →
+    ⟪U 3, w a⟫ = 0 → 0 < ⟪V 0, w a⟫ → ⟪V 3, w b⟫ = 0 → ⟪V 4, w c⟫ = 0 → 0 < ⟪U 4, w c⟫ →
+    ⟪U 2, x 0 - x 1⟫ < 0 → ⟪V 2, x 0 - x 1⟫ < 0 → 0 ≤ ⟪U 3, x 0 - x 1⟫ →
+    det3 (x 4 - x 5) (x 1 - x 5) (x 6 - x 5) * det3 (x 2 - x 5) (x 1 - x 5) (x 6 - x 5) < 0 →
+    0 < det3 (x 1 - x 0) (x 5 - x 0) (x 6 - x 0) * det3 (x 3 - x 0) (x 5 - x 0) (x 6 - x 0) →
+    let p := ⟪U 1, x 6 - x 1⟫ / ⟪U 1, x 0 - x 1⟫
+    let q := ⟪U 0, x 6 - x 1⟫ / ⟪U 0, x 2 - x 1⟫
+    let l := ⟪V 3, x 0 - x 6⟫ / ⟪V 3, w c⟫
+    p * (q - l * p) < 4 * l * (q * (c - b)) ^ 2 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+end ThreeWalls
 
 end MinimalityExtra
