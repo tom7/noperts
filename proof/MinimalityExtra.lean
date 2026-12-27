@@ -10045,4 +10045,229 @@ def RightAngledTipAndCyclicTriangleIsLocallyRupert : Prop :=
 
 end LargeCoordinates
 
+section TipGoesDown
+
+/-! ## A vertex that moves into the solid
+
+A vertex `O` moves to a point `O + s • (y - O)` with `0 ≤ s < 1`, where `y` is any point of the solid. The other vertices `w` do not move, and their number is arbitrary. When does a view with one hill still have one hill? -/
+
+open scoped RealInnerProductSpace
+
+/-- **A hidden vertex moves into the solid.** The vertices are `O` and `w`. Take a view with the outline `c` and with one hill (only the neighbors `p` and `p + 1` can be peaks), such that `O` projects strictly inside. Then the solid is still locally Rupert if `O` moves to `O + s • (y - O)`.
+
+For example, let `O` be a tip in front of a quadrilateral with one hill. Then the tip can move down to any point that is closer to the quadrilateral.
+
+Why: The outline does not change. -/
+def HiddenVertexMovesInwardIsLocallyRupert : Prop :=
+  ∀ (n k : ℕ) (w : Fin n → ℝ³) (O y u : ℝ³) (s : ℝ) (c : Fin (k + 3) → Fin n) (p : Fin (k + 3)), Function.Injective c →
+    HasOutline (Fin.cons O w : Fin (n + 1) → ℝ³) u (fun i => (c i).succ) →
+    (∀ i, i ≠ p → i ≠ p + 1 → ⟪w (c i), u⟫ < ⟪w (c (i - 1)), u⟫ ∨ ⟪w (c i), u⟫ < ⟪w (c (i + 1)), u⟫) →
+    y ∈ convexHull ℝ (insert O (Set.range w)) → 0 ≤ s → s < 1 → IsLocallyRupert (Finset.univ.image (Fin.cons (O + s • (y - O)) w : Fin (n + 1) → ℝ³))
+
+/-- **A valley moves into the solid.** The vertices are `O` and `w`. Take a view in which the outline of the points `w` is `c`, and the outline of the solid is `O`, `c 0`, `c 1`, …: So `O` is a corner between the last corner and the first corner of `c`, and without `O` no other vertex
+becomes a corner. Suppose that there is one hill, and `O` is lower than its two neighbors. If the new point `T = O + s • (y - O)` is lower than one of the two neighbors, then the solid with `T` in place of `O` is locally Rupert. (This is true if `y` is not higher than the higher neighbor.)
+
+For example, let `O`, `w 0`, `w 1`, `w 2` be the outline, and let `w 1` be the only peak. Then `O` can move to any point `T` as above that is lower than `w 0` or lower than `w 2`.
+
+Why: While `T` projects outside the side between the two neighbors, it is a corner between them. It is not a peak. A neighbor that is a peak now was a peak before. When `T` becomes hidden, the outline is `c`. If a corner is removed that is not a peak, one hill remains one hill. If `T` projects to the line
+of the two neighbors, tilt the view a little.
+
+It is not enough that `O` is not a peak. If the neighbors `a` and `b` satisfy `b < O < a`, then `T` can be lower than `b`, and `b` becomes a second peak. A vertex that was hidden can also become a corner, at any height. -/
+def ValleyMovesInwardIsLocallyRupert : Prop :=
+  ∀ (n k : ℕ) (w : Fin n → ℝ³) (O y u : ℝ³) (s : ℝ) (c : Fin (k + 3) → Fin n) (p : Fin (k + 4)), Function.Injective c → HasOutline w u c →
+    let x : Fin (n + 1) → ℝ³ := Fin.cons O w
+    let r : Fin (k + 4) → Fin (n + 1) := Fin.cons 0 fun i => (c i).succ
+    let T := O + s • (y - O)
+    HasOutline x u r → (∀ i, i ≠ p → i ≠ p + 1 → ⟪x (r i), u⟫ < ⟪x (r (i - 1)), u⟫ ∨ ⟪x (r i), u⟫ < ⟪x (r (i + 1)), u⟫) →
+    ⟪O, u⟫ < ⟪w (c 0), u⟫ → ⟪O, u⟫ < ⟪w (c (Fin.last _)), u⟫ → y ∈ convexHull ℝ (insert O (Set.range w)) → 0 ≤ s → s < 1 →
+    (⟪T, u⟫ < ⟪w (c (Fin.last _)), u⟫ ∨ ⟪T, u⟫ < ⟪w (c 0), u⟫) → IsLocallyRupert (Finset.univ.image (Fin.cons T w : Fin (n + 1) → ℝ³))
+
+/-- **A peak moves into the solid, and one hidden vertex becomes a corner.** The vertices are `O` and `w`. In the view `u`, the outline of the points `w` is `c`. In the outline of the solid, `O` replaces the corner `c 0`. So the neighbors of `O` are `c 1` and the last corner of `c`. Suppose that every corner except `O` is lower than
+one of its neighbors. If the new point `T = O + s • (y - O)` and the hidden vertex `c 0` are higher than both neighbors of `O`, then the solid with `T` in place of `O` is locally Rupert. (`T` must not be on the lines through `c 0` and one of the two neighbors.)
+
+For example, see `RightAngledPeakMovesInwardIsLocallyRupert`.
+
+Why: There are four possible outlines next to `u`: Between the two old neighbors there is `T`, or `c 0`, or both of them in one of the two orders. So only `T` and `c 0` can be peaks, and they are neighbors. -/
+def PeakMovesInwardIsLocallyRupert : Prop :=
+  ∀ (n k : ℕ) (w : Fin n → ℝ³) (O y u : ℝ³) (s : ℝ) (c : Fin (k + 3) → Fin n), Function.Injective c → HasOutline w u c →
+    let x : Fin (n + 1) → ℝ³ := Fin.cons O w
+    let r : Fin (k + 3) → Fin (n + 1) := fun i => if i = 0 then 0 else (c i).succ
+    let T := O + s • (y - O)
+    HasOutline x u r → (∀ i, i ≠ 0 → ⟪x (r i), u⟫ < ⟪x (r (i - 1)), u⟫ ∨ ⟪x (r i), u⟫ < ⟪x (r (i + 1)), u⟫) →
+    y ∈ convexHull ℝ (insert O (Set.range w)) → 0 ≤ s → s < 1 →
+    (∀ i ∈ ({1, Fin.last _} : Finset (Fin (k + 3))), ⟪w (c i), u⟫ < ⟪T, u⟫ ∧ ⟪w (c i), u⟫ < ⟪w (c 0), u⟫ ∧ ¬ Collinear ℝ {w (c 0), w (c i), T}) →
+    IsLocallyRupert (Finset.univ.image (Fin.cons T w : Fin (n + 1) → ℝ³))
+
+/-- **A right-angled peak moves down.** The solid has the vertex `0`, three perpendicular vectors `p i`, `p j`, `p l` of any lengths, and any other vertices. Look along `u = p i - a • p j - b • p l` with positive `a`, `b`. Suppose that the outline is `0`, `p j`, …, `p l`, that without `0` the outline is `p i`, `p j`, …, `p l`, and that every
+corner except `0` is lower than one of its neighbors. Move `0` to `T = ∑ m, t m • p m`, with `0 ≤ t m` and with a sum smaller than `1`. If `a * (t j * ‖p j‖ ^ 2) ≤ t i * ‖p i‖ ^ 2` and `b * (t l * ‖p l‖ ^ 2) ≤ t i * ‖p i‖ ^ 2`, then the new solid is locally Rupert.
+
+If `a` and `b` are at most `1`, it is enough that `t i * ‖p i‖ ^ 2` is the largest of the three numbers `t m * ‖p m‖ ^ 2`. An example is `a = b = 1 / 4` and `t = (1 / 4, 1 / 4, 1 / 4)`, with one more vertex `p j + p l`.
+
+Why: The height of `T` is `t i * ‖p i‖ ^ 2 - a * (t j * ‖p j‖ ^ 2) - b * (t l * ‖p l‖ ^ 2)`, and the heights of `p j` and `p l` are `-a * ‖p j‖ ^ 2` and `-b * ‖p l‖ ^ 2`. So `T` is higher than both, and `PeakMovesInwardIsLocallyRupert` applies. -/
+def RightAngledPeakMovesInwardIsLocallyRupert : Prop :=
+  ∀ (n k : ℕ) (w : Fin n → ℝ³) (p : Fin 3 → ℝ³) (t : Fin 3 → ℝ) (a b : ℝ) (i j l : Fin 3) (c : Fin (k + 3) → Fin n), (∀ m, p m ≠ 0) → (∀ m m', m ≠ m' → ⟪p m, p m'⟫ = 0) → i ≠ j → j ≠ l → i ≠ l →
+    Function.Injective c → w (c 0) = p i → w (c 1) = p j → w (c (Fin.last _)) = p l → 0 < a → 0 < b →
+    let u := p i - a • p j - b • p l
+    let x : Fin (n + 1) → ℝ³ := Fin.cons 0 w
+    let r : Fin (k + 3) → Fin (n + 1) := fun i => if i = 0 then 0 else (c i).succ
+    HasOutline w u c → HasOutline x u r → (∀ m, m ≠ 0 → ⟪x (r m), u⟫ < ⟪x (r (m - 1)), u⟫ ∨ ⟪x (r m), u⟫ < ⟪x (r (m + 1)), u⟫) →
+    (∀ m, 0 ≤ t m) → ∑ m, t m < 1 → a * (t j * ‖p j‖ ^ 2) ≤ t i * ‖p i‖ ^ 2 → b * (t l * ‖p l‖ ^ 2) ≤ t i * ‖p i‖ ^ 2 →
+    IsLocallyRupert (Finset.univ.image (Fin.cons (∑ m, t m • p m) w : Fin (n + 1) → ℝ³))
+
+/-- **A view between two edge views, for all lower tips.** The conditions are those of `ViewBetweenTwoEdgeViewsIsLocallyRupert`, for the solid `tipAndTwoTriangles p q` with the tip `0`. Then every solid with the tip `∑ l, t l • p l` in place of `0` is locally Rupert, if `0 ≤ t l` and the sum of the `t l` is smaller than `1`.
+The other six vertices are the same. The lengths and the angles are arbitrary.
+
+For example, let `p` be orthonormal, `q l l = 1 / 2` and `q l m = 5 / 4` for `l ≠ m`, `z = 1 / 2`, `r = (1 / 8, 7 / 16, 7 / 16)`, and `t l = 1 / 4`.
+
+Why: Use the new tip as the origin. If the coordinates of a direction have the sum `1`, then each new coordinate is `(1 - ∑ m, t m) * v l + t l`, where `v l` is the old one. This affine map preserves all conditions for `r`, and `0 ≤ r i` remains true. The view is the same, and the differences of heights
+do not depend on the tip. So `ViewBetweenTwoEdgeViewsIsLocallyRupert` applies to the new solid. -/
+def ViewBetweenTwoEdgeViewsForLowerTipsIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H t : Fin 3 → ℝ) (i j k : Fin 3) (z : ℝ) (r : Fin 3 → ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l, 0 ≤ t l) → ∑ l, t l < 1 → i ≠ j → j ≠ k → i ≠ k → 0 ≤ z → z ≤ 1 →
+    let a := fun l m => q l m / (∑ n, q l n - 1)
+    let A := fun l => ∑ m, q l m • p m
+    let u := ∑ l, r l • p l
+    r i + r j + r k = 1 → 0 ≤ r i → r i ≤ a i i →
+    (1 - z) * a j j + z * a k j ≤ r j → r j ≤ a i j → (1 - z) * a j k + z * a k k ≤ r k → r k ≤ a i k →
+    (r i = a i i ∨ r j = (1 - z) * a j j + z * a k j ∧ r k = (1 - z) * a j k + z * a k k) →
+    ⟪p j, u⟫ < ⟪A k, u⟫ → (⟪p k, u⟫ < ⟪A j, u⟫ ∨ ⟪A k, u⟫ < ⟪A j, u⟫) → IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image A)
+
+/-- **A reciprocal pair of large coefficients, for all tips below right angles.** Suppose that `p 0`, `p 1`, `p 2` are perpendicular to each other. The other conditions are those of `RightAngledTipWithReciprocalLargePairIsLocallyRupert`. The tip is not `0`, but any point `∑ l, t l • p l` with `0 ≤ t l` and a sum smaller than `1`.
+The coefficients `q` belong to the comparison solid with the tip `0`. At the new tip the angles need not be right.
+
+For example, let `q l l = 1 / 2` and `q l m = 5 / 4` for `l ≠ m`, `z = 1 / 2`, and `t l = 1 / 4`.
+
+Why: As in the proof for the tip `0` there is a view for `ViewBetweenTwoEdgeViewsForLowerTipsIsLocallyRupert`. -/
+def ReciprocalLargePairBelowRightAnglesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H t : Fin 3 → ℝ) (i j k : Fin 3) (z : ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → (∀ l, 0 ≤ t l) → ∑ l, t l < 1 → i ≠ j → j ≠ k → i ≠ k → 1 ≤ q j k → 1 ≤ q k j → 0 ≤ z → z ≤ 1 →
+    let a := fun l m => q l m / (∑ n, q l n - 1)
+    (1 - z) * a j j + z * a k j ≤ a i j → (1 - z) * a j k + z * a k k ≤ a i k → (1 - z) * (a j j + a j k) + z * (a k j + a k k) ≤ 1 →
+    IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **Three large coefficients, for all tips below right angles.** The conditions are those of `RightAngledTipWithThreeLargeCoefficientsIsLocallyRupert`. The tip is any point `∑ l, t l • p l` with `0 ≤ t l` and a sum smaller than `1`. In particular it is enough that two rows of `q` have only coefficients of at least `1` outside
+the diagonal.
+
+An example is `q = ![![1/4, 3/4, 7/8], ![1, 1/4, 1], ![3/4, 1, 1/4]]` with `i`, `j`, `k = 0, 1, 2`, and `t l = 1 / 4`.
+
+Why: There is a number `z` for `ReciprocalLargePairBelowRightAnglesIsLocallyRupert`. -/
+def ThreeLargeCoefficientsBelowRightAnglesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H t : Fin 3 → ℝ) (i j k : Fin 3), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → (∀ l, 0 ≤ t l) → ∑ l, t l < 1 → i ≠ j → j ≠ k → i ≠ k → 1 ≤ q j i → 1 ≤ q j k → 1 ≤ q k j →
+    (1 ≤ q k i ∨ q j k / (∑ n, q j n - 1) ≤ q i k / (∑ n, q i n - 1)) → IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **At least five large coefficients, for all tips below right angles.** If at most one of the six coefficients outside the diagonal is smaller than `1`, then the solid is locally Rupert for every tip `∑ l, t l • p l` with `0 ≤ t l` and a sum smaller than `1`. The three vectors `p l` are perpendicular, and their lengths are arbitrary.
+
+An example is `q l l = 1 / 2`, `q l m = 5 / 4` for `l ≠ m`, and `t l = 1 / 4`.
+
+Why: Two rows have only large coefficients outside the diagonal, and `ThreeLargeCoefficientsBelowRightAnglesIsLocallyRupert` applies. -/
+def FiveLargeCoefficientsBelowRightAnglesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H t : Fin 3 → ℝ) (i j : Fin 3), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → (∀ l, 0 ≤ t l) → ∑ l, t l < 1 → (∀ l m, l ≠ m → (l, m) ≠ (i, j) → 1 ≤ q l m) →
+    IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+end TipGoesDown
+
+section WallsInTheOtherOrder
+
+open scoped RealInnerProductSpace
+
+/-- **A bipyramid with two walls in the other order.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. `U i` and `V i` are the outer normals of the faces at the side from `i` to `i + 1` of the pentagon, with the apex `5` and with the apex `6`.
+As in `BipyramidWithTwoWallsHasAnAcuteAngle`, look at the solid along the views `w r = r • (x 1 - x 5) - (x 2 - x 5)`, which are in the plane of the face `125`. A face is visible if its normal has a positive product with the view, and hidden if the product is negative.
+There, `346` was seen from the side at a smaller `r` than `345`. Here the order is the other one. Suppose that `a < b < 1`, and:
+* At `w a`, the face `345` is seen from the side. The faces `346` and `016` are visible.
+* At `w b`, the face `346` is seen from the side. The face `045` is visible.
+* The plane of `1`, `5`, `6` separates `4` from `2` and `3`.
+
+All this does not change if a linear bijection `A` is applied to the solid. The statement is about all these images, so about every choice of the lengths and angles: The image is locally Rupert, or the angle at the edge `15` between the face `125` and the plane `156` is at least 90 degrees.
+So the conclusion is the opposite of the one in `BipyramidWithTwoWallsHasAnAcuteAngle`.
+
+Why: Suppose that the image is not locally Rupert. Next to `w a` the outline is the quadrilateral `1 5 3 6`, and the diagonal `56` is in front, so `5` is at least as high as `1` there. Next to `w b` the outline is `1 5 4 6`, and the diagonal `14` is in front, so `1` is at least as high as `5`.
+Therefore the view `w t` that is perpendicular to the edge `15` has `a ≤ t ≤ b`. Suppose that the angle is less than 90 degrees. Then `6` is lower than `1` and `5` in this view.
+Now compare `3` and `4`. From `a < b` it follows that `4` is closer to the plane of the face `125` than `3`. So the direction from `4` to `3` is `p • (x 2 - x 5) + q • (x 6 - x 5)` plus a multiple of the edge `15`, with positive `p` and `q`. In the view `w t`, `2` is lower than `5`, and `6` is lower than `5`. So `3` is lower than `4`.
+Tilt the view a little to the hidden side of the face `125`, such that `5` is higher than `1`. The outline is `1 5 4 3 6`. If `t = a` it can also be `1 5 3 6`, and if `t = b` it can also be `1 5 4 6`. The heights satisfy `6 < 1 < 5` and `3 < 4`. So there is one hill, and its top is `5` or `4` or `3`.
+
+An example is given by the points `(1, 1, 0)`, `(-1, 2, 0)`, `(-2, 1, -2)`, `(0, 0, -2)`, `(1, 1, -1)`, `(1, 2, -2)`, `(0, -2, 1)`, with `a = 5 / 6` and `b = 6 / 7`. There the angle is less than 90 degrees, so this solid is locally Rupert. -/
+def BipyramidWithTwoWallsInTheOtherOrderHasALargeAngle : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    let w := fun r : ℝ => r • (x 1 - x 5) - (x 2 - x 5)
+    a < b → b < 1 →
+    ⟪U 3, w a⟫ = 0 → 0 < ⟪V 3, w a⟫ → 0 < ⟪V 0, w a⟫ →
+    ⟪V 3, w b⟫ = 0 → 0 < ⟪U 4, w b⟫ →
+    let o := det3 (x 2 - x 5) (x 1 - x 5) (x 6 - x 5)
+    det3 (x 4 - x 5) (x 1 - x 5) (x 6 - x 5) * o < 0 → 0 < det3 (x 3 - x 5) (x 1 - x 5) (x 6 - x 5) * o →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i)) ∨
+      ⟪cross (A (x 2 - x 5)) (A (x 1 - x 5)), cross (A (x 6 - x 5)) (A (x 1 - x 5))⟫ ≤ 0
+
+end WallsInTheOtherOrder
+
+section PerpendicularSide
+
+open scoped RealInnerProductSpace
+
+/-- **A side of the pentagon that is perpendicular to a plane.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. `U i` and `V i` are the outer normals of the faces at the side from `i` to `i + 1` of the pentagon, with the apex `5` and with the apex `6`. A face is visible in a view if its normal has a positive product with the view, and hidden if the product is negative. Suppose that:
+* In the view `x 2 - x 3` along the side `23`, the faces `015` and `016` are visible, and `045` and `046` are hidden.
+* The plane of `0`, `5`, `6` does not have `2` and `3` strictly on the same side.
+
+These conditions do not change if a linear bijection `A` is applied to the solid, and the statement is about all these images, so about every choice of the lengths and angles: The image is locally Rupert, or the side `23` is perpendicular to the plane of `0`, `5`, `6`.
+
+Why: Next to the view `x 2 - x 3` the outline is the quadrilateral `0 6 2 5`, and next to the opposite view `x 3 - x 2` it is `0 5 3 6`. The side `23` crosses the plane of `0`, `5`, `6`. So in the first view the diagonal `02` passes in front of `56`, because `2` is on the side of the viewer, and in the second view `03` passes in front of `56`.
+If the image is not locally Rupert, then the diagonal in front has the higher ends. So `0` is at least as high as `5` and `6` in both views. But the views are opposite, so `0`, `5` and `6` have the same height.
+
+An example is given by the points `(-2, 1, -1)`, `(-1, -1, 1)`, `(1, -1, 1)`, `(1, 1, -2)`, `(-1, 2, -2)`, `(-1, -2, -2)`, `(-1, 2, 0)`. There the side `23` is not perpendicular to the plane, so this solid is locally Rupert. -/
+def SideOfABipyramidIsPerpendicularToAPlane : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    0 < ⟪U 0, x 2 - x 3⟫ → 0 < ⟪V 0, x 2 - x 3⟫ → ⟪U 4, x 2 - x 3⟫ < 0 → ⟪V 4, x 2 - x 3⟫ < 0 →
+    det3 (x 5 - x 0) (x 6 - x 0) (x 2 - x 0) * det3 (x 5 - x 0) (x 6 - x 0) (x 3 - x 0) ≤ 0 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i)) ∨
+      ⟪A (x 2 - x 3), A (x 5 - x 0)⟫ = 0 ∧ ⟪A (x 2 - x 3), A (x 6 - x 0)⟫ = 0
+
+/-- **The pentagon as an outline, if a side is perpendicular to a plane.** The solid satisfies the hypotheses of `SideOfABipyramidIsPerpendicularToAPlane`. Let `u` be a view in the plane of `0`, `5`, `6`. Suppose that the faces with the apex `5` are visible and the faces with the apex `6` are hidden, but `235` and `236` can be seen from the side.
+Then for every linear bijection `A`, the image is locally Rupert, or in the view `A u` one of these is true:
+* `0` and `2` are both at least as high as `1` and `4`.
+* `1` and `4` are both at least as high as `0` and `2`.
+
+The height of a vertex is its product with the view. Here `2` and `3` have the same height, so `2` stands for both.
+
+Why: Suppose that the image is not locally Rupert. By `SideOfABipyramidIsPerpendicularToAPlane`, the side `23` is perpendicular to `A u`. Tilt the view a little, such that the outline is the pentagon and all heights are different. Take `2` higher than `3` if `1` is at least as high as `4`, and `3` higher than `2` otherwise.
+There are two tops, because there is not one hill. If they are `0` and `2` or `0` and `3`, we have the first case. If they are `1` and `4`, we have the second case. If they are `2` and `4`, then `3` is lower than `2`, so `4` is not higher than `1` before the tilt. Then `1`, `2`, `3`, `4` had the same height, and `0` was not higher. This is the second case, too. The tops `1` and `3` are similar.
+
+An example is given by the points `(0, -1, -2)`, `(-2, 0, 0)`, `(-1, 0, 1)`, `(0, -2, 1)`, `(1, -2, 0)`, `(2, 0, 1)`, `(-2, -2, 0)` and `u = 2 • (x 5 - x 0) - 3 • (x 6 - x 0) = (10, 5, 0)`. There the side `23` is perpendicular to the plane. The heights of `0`, `1`, `2`, `3`, `4` are `-5`, `-20`, `-10`, `-10`, `0`, so this solid is locally Rupert. -/
+def PentagonNextToAPerpendicularSideHasTwoHills : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (α β : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    0 < ⟪U 0, x 2 - x 3⟫ → 0 < ⟪V 0, x 2 - x 3⟫ → ⟪U 4, x 2 - x 3⟫ < 0 → ⟪V 4, x 2 - x 3⟫ < 0 →
+    det3 (x 5 - x 0) (x 6 - x 0) (x 2 - x 0) * det3 (x 5 - x 0) (x 6 - x 0) (x 3 - x 0) ≤ 0 →
+    let u := α • (x 5 - x 0) + β • (x 6 - x 0)
+    (∀ i, i ≠ 2 → 0 < ⟪U i, u⟫ ∧ ⟪V i, u⟫ < 0) → 0 ≤ ⟪U 2, u⟫ → ⟪V 2, u⟫ ≤ 0 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³,
+      let h := fun i => ⟪A (x i), A u⟫
+      IsLocallyRupert (Finset.univ.image fun i => A (x i)) ∨ (h 1 ≤ h 0 ∧ h 4 ≤ h 0 ∧ h 1 ≤ h 2 ∧ h 4 ≤ h 2) ∨ (h 0 ≤ h 1 ∧ h 0 ≤ h 4 ∧ h 2 ≤ h 1 ∧ h 2 ≤ h 4)
+
+end PerpendicularSide
+
+section RightAngledTip
+
+open scoped RealInnerProductSpace
+
+/-- **Right angles at the tip, and a normal that does not form an acute angle with an edge at the tip.** The solid is `tipAndTwoTriangles p q`, with the ten faces of the type of the Septopert: the tip `0`, the vertices `p 0`, `p 1`, `p 2` next to it, and `A i = ∑ m, q i m • p m`. Suppose that `p 0`, `p 1`, `p 2` are
+perpendicular to each other. Their lengths are arbitrary. Suppose that all coefficients outside the diagonal are smaller than `1`. The number `b i j` is the product of `p j` with the outer normal of the face `p i`, `A l`, `A m` (`l`, `m` are the other two indices), and the product of this normal with `p i` is `1`. If one of
+these numbers is zero or negative, then the solid is locally Rupert.
+
+For example, let `q = ![![1/4, 3/4, 1/2], ![1/2, 1/2, 3/4], ![1/2, 3/4, 1/2]]`. Then `b 1 0 = 0` and `b 2 0 = -1/4`. In the Septopert the coefficients are `2/7` and `11/14`, and all six numbers `b i j` are `1/5`. So the Septopert does not satisfy the conditions.
+
+Why: Suppose that the solid is not locally Rupert. Every view with one hill gives an inequality between the coefficients and the squares of the three lengths. The view from `p j` to `A i` works, if two products are positive. If the first one is not positive, then the views from `p i` to `A j` and `A k` and from `p j` to `A k` show that
+it is positive for another order of the indices, and one of the numbers `b` for this order is not positive, either. So the first product is positive, and the second one is not. This bounds the length of `p i` from below. With this bound, and with the views through two piercing points and close to an edge, both products for the view
+from `p k` to `A j` are positive. So this view works. The last step is about nine coefficients and two quotients of lengths. No geometry is left there. -/
+def RightAngledTipWithNonpositiveProductIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (i j : Fin 3), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → (∀ l m, l ≠ m → q l m < 1) → b i j ≤ 0 → IsLocallyRupert (tipAndTwoTriangles p q)
+
+end RightAngledTip
+
 end MinimalityExtra

@@ -181,6 +181,10 @@ public import MinimalityExtra.NextToAHubEdge
 public import MinimalityExtra.AnglesOfABipyramid
 public import MinimalityExtra.FaceParallelToABaseEdge
 public import MinimalityExtra.LargeCoordinates
+public import MinimalityExtra.TipGoesDown
+public import MinimalityExtra.WallsInTheOtherOrder
+public import MinimalityExtra.PerpendicularSide
+public import MinimalityExtra.RightAngledTip.NonpositiveProduct
 public import MinimalityExtra.MirrorPlaneView
 public import MinimalityExtra.ClosingMoves
 public import MinimalityExtra.ClosingRotations
@@ -3465,3 +3469,96 @@ example (p : Fin 3 → EuclideanSpace ℝ (Fin 3)) (hp : LinearIndependent ℝ p
 example (p : Fin 3 → EuclideanSpace ℝ (Fin 3)) (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → inner ℝ (p l) (p m) = 0) :
     IsLocallyRupert (MinimalityExtra.tipAndTwoTriangles p ![![1 / 2, 1, 1], ![1, 1 / 2, 1], ![1, 1, 1 / 2]]) :=
   MinimalityExtra.rightAngledTipAndCyclicTriangleIsLocallyRupert p (1 / 2) 1 1 hp hr (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+-- A vertex that moves into the solid.
+example : MinimalityExtra.HiddenVertexMovesInwardIsLocallyRupert := MinimalityExtra.hiddenVertexMovesInwardIsLocallyRupert
+/-- info: 'MinimalityExtra.hiddenVertexMovesInwardIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hiddenVertexMovesInwardIsLocallyRupert
+example : MinimalityExtra.ValleyMovesInwardIsLocallyRupert := MinimalityExtra.valleyMovesInwardIsLocallyRupert
+/-- info: 'MinimalityExtra.valleyMovesInwardIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.valleyMovesInwardIsLocallyRupert
+example : MinimalityExtra.PeakMovesInwardIsLocallyRupert := MinimalityExtra.peakMovesInwardIsLocallyRupert
+/-- info: 'MinimalityExtra.peakMovesInwardIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.peakMovesInwardIsLocallyRupert
+example : MinimalityExtra.RightAngledPeakMovesInwardIsLocallyRupert := MinimalityExtra.rightAngledPeakMovesInwardIsLocallyRupert
+/-- info: 'MinimalityExtra.rightAngledPeakMovesInwardIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledPeakMovesInwardIsLocallyRupert
+example : MinimalityExtra.ViewBetweenTwoEdgeViewsForLowerTipsIsLocallyRupert := MinimalityExtra.viewBetweenTwoEdgeViewsForLowerTipsIsLocallyRupert
+/-- info: 'MinimalityExtra.viewBetweenTwoEdgeViewsForLowerTipsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewBetweenTwoEdgeViewsForLowerTipsIsLocallyRupert
+example : MinimalityExtra.ReciprocalLargePairBelowRightAnglesIsLocallyRupert := MinimalityExtra.reciprocalLargePairBelowRightAnglesIsLocallyRupert
+/-- info: 'MinimalityExtra.reciprocalLargePairBelowRightAnglesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.reciprocalLargePairBelowRightAnglesIsLocallyRupert
+example : MinimalityExtra.ThreeLargeCoefficientsBelowRightAnglesIsLocallyRupert := MinimalityExtra.threeLargeCoefficientsBelowRightAnglesIsLocallyRupert
+/-- info: 'MinimalityExtra.threeLargeCoefficientsBelowRightAnglesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeLargeCoefficientsBelowRightAnglesIsLocallyRupert
+example : MinimalityExtra.FiveLargeCoefficientsBelowRightAnglesIsLocallyRupert := MinimalityExtra.fiveLargeCoefficientsBelowRightAnglesIsLocallyRupert
+/-- info: 'MinimalityExtra.fiveLargeCoefficientsBelowRightAnglesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.fiveLargeCoefficientsBelowRightAnglesIsLocallyRupert
+/-- info: 'MinimalityExtra.TipGoesDown.square4_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TipGoesDown.square4_isLocallyRupert
+/-- info: 'MinimalityExtra.TipGoesDown.square3_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TipGoesDown.square3_isLocallyRupert
+/-- info: 'MinimalityExtra.TipGoesDown.corner4_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TipGoesDown.corner4_isLocallyRupert
+/-- info: 'MinimalityExtra.TipGoesDown.threeLarge_low' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TipGoesDown.threeLarge_low
+/-- info: 'MinimalityExtra.TipGoesDown.sixLarge_low' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TipGoesDown.sixLarge_low
+/-- info: 'MinimalityExtra.TipGoesDown.sixLarge_low'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TipGoesDown.sixLarge_low'
+/-- info: 'MinimalityExtra.TipGoesDown.sixLarge_low_view' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TipGoesDown.sixLarge_low_view
+
+-- A bipyramid with two walls in the other order.
+example : MinimalityExtra.BipyramidWithTwoWallsInTheOtherOrderHasALargeAngle := MinimalityExtra.bipyramidWithTwoWallsInTheOtherOrderHasALargeAngle
+/-- info: 'MinimalityExtra.bipyramidWithTwoWallsInTheOtherOrderHasALargeAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoWallsInTheOtherOrderHasALargeAngle
+-- A side of a bipyramid that is perpendicular to a plane.
+example : MinimalityExtra.SideOfABipyramidIsPerpendicularToAPlane := MinimalityExtra.sideOfABipyramidIsPerpendicularToAPlane
+/-- info: 'MinimalityExtra.sideOfABipyramidIsPerpendicularToAPlane' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sideOfABipyramidIsPerpendicularToAPlane
+-- The pentagon as an outline, if a side is perpendicular to a plane.
+example : MinimalityExtra.PentagonNextToAPerpendicularSideHasTwoHills := MinimalityExtra.pentagonNextToAPerpendicularSideHasTwoHills
+/-- info: 'MinimalityExtra.pentagonNextToAPerpendicularSideHasTwoHills' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonNextToAPerpendicularSideHasTwoHills
+/-- info: 'MinimalityExtra.WallsInTheOtherOrder.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.WallsInTheOtherOrder.ex_isLocallyRupert
+/-- info: 'MinimalityExtra.PerpendicularSide.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PerpendicularSide.ex_isLocallyRupert
+/-- info: 'MinimalityExtra.PerpendicularSide.ex'_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PerpendicularSide.ex'_isLocallyRupert
+
+-- A right-angled tip with one nonpositive product.
+example : MinimalityExtra.RightAngledTipWithNonpositiveProductIsLocallyRupert := MinimalityExtra.rightAngledTipWithNonpositiveProductIsLocallyRupert
+/-- info: 'MinimalityExtra.rightAngledTipWithNonpositiveProductIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipWithNonpositiveProductIsLocallyRupert
+
+/-- The conditions of `RightAngledTipWithNonpositiveProductIsLocallyRupert` can be satisfied: `b 2 0` is negative. -/
+example (h : MinimalityExtra.RightAngledTipWithNonpositiveProductIsLocallyRupert) (p : Fin 3 → EuclideanSpace ℝ (Fin 3)) (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → inner ℝ (p l) (p m) = 0) :
+    IsLocallyRupert (MinimalityExtra.tipAndTwoTriangles p ![![1 / 4, 3 / 4, 1 / 2], ![1 / 2, 1 / 2, 3 / 4], ![1 / 2, 3 / 4, 1 / 2]]) := by
+  refine h p _ ![![1, 2 / 5, 2 / 5], ![0, 1, 1 / 2], ![-(1 / 4), 3 / 4, 1]] ![1 / 2, 2 / 3, 2 / 3] ![0, 4 / 5, 4 / 5] 2 0 hp ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ ?_ hr ?_ (by norm_num)
+  · intro i j; fin_cases i <;> fin_cases j <;> norm_num
+  · intro i; fin_cases i <;> norm_num
+  · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
+  · intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num [Fin.sum_univ_three]
+  · intro i; fin_cases i <;> rfl
+  · intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num [Fin.sum_univ_three]
+  · intro i; fin_cases i <;> norm_num [Fin.sum_univ_three]
+  · intro l; fin_cases l <;> norm_num [Fin.sum_univ_three]
+  · intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num
+
+/-- The solids `d`, `a`, `a` with a third of a turn do not satisfy the conditions of `RightAngledTipWithNonpositiveProductIsLocallyRupert`: Their numbers `b` are positive. The Septopert has `d = 2 / 7` and `a = 11 / 14`, and the SeptopertM18 has `d = 22 / 81` and `a = 64 / 81`. -/
+example (d a : ℝ) (h : d = 2 / 7 ∧ a = 11 / 14 ∨ d = 22 / 81 ∧ a = 64 / 81) (b : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) (hb : MinimalityExtra.HasFacesAroundTheTip ![![d, a, a], ![a, d, a], ![a, a, d]] b c) (i j : Fin 3) : 0 < b i j := by
+  obtain ⟨-, -, -, -, h1, h2, -⟩ := hb
+  have a0 := h1 0
+  have a1 := h1 1
+  have a2 := h1 2
+  have b01 := (h2 0 1 (by decide)).2
+  have b02 := (h2 0 2 (by decide)).2
+  have b10 := (h2 1 0 (by decide)).2
+  have b12 := (h2 1 2 (by decide)).2
+  have b20 := (h2 2 0 (by decide)).2
+  have b21 := (h2 2 1 (by decide)).2
+  simp [Fin.sum_univ_three] at b01 b02 b10 b12 b20 b21
+  rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> fin_cases i <;> fin_cases j <;> simp <;> linarith
