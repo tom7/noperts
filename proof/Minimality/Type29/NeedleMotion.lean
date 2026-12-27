@@ -55,7 +55,7 @@ variable {B H Y : ℝ³} {G N M L : ℝ}
 noncomputable def om (B H Y : ℝ³) (G tau mu : ℝ) : ℝ³ :=
   (1 / G) • (cross B ((2 : ℝ) • B + H) + tau • cross B Y + mu • cross ((2 : ℝ) • B + H) Y)
 
-private theorem cross_comb (a b c p : ℝ³) (g t m : ℝ) :
+theorem cross_comb (a b c p : ℝ³) (g t m : ℝ) :
     cross (g • (a + t • b + m • c)) p = g • (cross a p + t • cross b p + m • cross c p) := by
   ext i
   fin_cases i <;> simp [cross] <;> ring
