@@ -5,7 +5,7 @@ public import MinimalityExtra
 import Mathlib.Algebra.Module.Submodule.Union
 
 /-!
-# Pairs of tests: the angle lemma, invisibility signs, two interior far corners
+# Pairs of tests: invisibility signs, two interior far corners
 -/
 
 @[expose] public section
@@ -13,67 +13,6 @@ import Mathlib.Algebra.Module.Submodule.Union
 open Matrix
 
 namespace MinimalityExtra
-
-/-- Key step: if `v = Σ c q (x q.1 - x q.2)` over pairs with `z q.2 < z q.1`, where
-`z i = l ⬝ᵥ x i`, `c ≥ 0`, then `l ⬝ᵥ v ≥ 0`, and `> 0` when `v ≠ 0`. -/
-theorem cone_pos {k : ℕ} [NeZero k] (x : ZMod k → Fin 3 → ℝ) (l v : Fin 3 → ℝ) (hv : v ≠ 0)
-    (c : ZMod k × ZMod k → ℝ) (hc : ∀ q, 0 ≤ c q)
-    (hsum : v = ∑ q ∈ Finset.univ.filter (fun q : ZMod k × ZMod k => l ⬝ᵥ x q.2 < l ⬝ᵥ x q.1),
-            c q • (x q.1 - x q.2)) :
-    0 < l ⬝ᵥ v := by
-  have h : l ⬝ᵥ v = ∑ q ∈ Finset.univ.filter
-      (fun q : ZMod k × ZMod k => l ⬝ᵥ x q.2 < l ⬝ᵥ x q.1),
-        c q * (l ⬝ᵥ x q.1 - l ⬝ᵥ x q.2) := by
-    rw [hsum, dotProduct_sum]
-    refine Finset.sum_congr rfl fun q _ => ?_
-    rw [dotProduct_smul, dotProduct_sub, smul_eq_mul]
-  rw [h]
-  have hnn : 0 ≤ ∑ q ∈ Finset.univ.filter
-      (fun q : ZMod k × ZMod k => l ⬝ᵥ x q.2 < l ⬝ᵥ x q.1),
-        c q * (l ⬝ᵥ x q.1 - l ⬝ᵥ x q.2) :=
-    Finset.sum_nonneg fun q hq => mul_nonneg (hc q) (by
-      have := (Finset.mem_filter.1 hq).2; linarith)
-  rcases hnn.lt_or_eq with h1 | h1
-  · exact h1
-  · exfalso
-    apply hv
-    rw [hsum]
-    apply Finset.sum_eq_zero
-    intro q hq
-    have hq' := (Finset.mem_filter.1 hq).2
-    have hterm := (Finset.sum_eq_zero_iff_of_nonneg (fun q hq => mul_nonneg (hc q) (by
-      have := (Finset.mem_filter.1 hq).2; linarith))).1 h1.symm q hq
-    have : c q = 0 := by
-      rcases mul_eq_zero.1 hterm with h | h
-      · exact h
-      · linarith
-    simp [this]
-
-theorem angleLemma : AngleLemma := by
-  intro k₁ k₂ _ _ x₁ x₂ u₁ u₂ hu₁ hu₂ H G hG i1 i2
-  by_contra hcon
-  rw [not_or] at hcon
-  obtain ⟨h1, h2⟩ := hcon
-  have n1 : ¬ _ := h1
-  have n2 : ¬ _ := h2
-  obtain ⟨ε, hε, ⟨c1, hc1, hs1⟩, ⟨c2, hc2, hs2⟩⟩ :=
-    H _ _ i1 (fun h => h1 h) i2 (fun h => h2 h)
-  have e1 : ε • u₂ ≠ 0 := by
-    rcases hε with rfl | rfl <;> simpa using hu₂
-  have e2 : -ε • u₁ ≠ 0 := by
-    rcases hε with rfl | rfl <;> simpa using hu₁
-  have p1 := cone_pos x₁ (G *ᵥ u₁) _ e1 c1 hc1 hs1
-  have p2 := cone_pos x₂ (G *ᵥ u₂) _ e2 c2 hc2 hs2
-  have hs : G.transpose = G := hG.isHermitian.eq
-  have sym : (G *ᵥ u₁) ⬝ᵥ u₂ = (G *ᵥ u₂) ⬝ᵥ u₁ := by
-    have h10 : G 1 0 = G 0 1 := by simpa using congrFun (congrFun hs 0) 1
-    have h20 : G 2 0 = G 0 2 := by simpa using congrFun (congrFun hs 0) 2
-    have h21 : G 2 1 = G 1 2 := by simpa using congrFun (congrFun hs 1) 2
-    simp [Matrix.mulVec, dotProduct, Fin.sum_univ_three, h10, h20, h21]
-    ring
-  rw [dotProduct_smul, smul_eq_mul] at p1 p2
-  rw [sym] at p1
-  rcases hε with rfl | rfl <;> linarith
 
 theorem invisibilitySign : InvisibilitySign := by
   intro W u v hinv φ₁ h₁ φ₂ h₂
