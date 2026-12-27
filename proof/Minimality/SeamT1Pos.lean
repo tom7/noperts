@@ -1,7 +1,17 @@
 module
 
 public import Minimality.FaceTieBridge
-public import Minimality.SeamUniform
+public import Minimality.ResidueRows
+public import Minimality.FaceCircleClosed
+public import Minimality.SeamInstances
+public import Minimality.SeamRouteFrame
+public import Minimality.MidG0SeamS
+public import Minimality.K02General
+public import Minimality.SeamRouteLits
+public import Minimality.SeamRowC05264
+public import MathlibSubset
+public import Minimality.SeamCovers
+public import Minimality.Type24A1Tie
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
@@ -173,280 +183,24 @@ end Minimality.SeamT1Pos
 
 namespace Minimality.SeamT1Pos
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
-  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
-  Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0 Minimality.MidG0Seam
-  Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
+  Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
+
+  Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
   Minimality.MidG0SeamS Minimality.EdgeTieBridge
   Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
   Minimality.TailFlipFacet Minimality.SeamRoute3
-  Minimality.T24.A1 Minimality.SeamGeCert
-  Minimality.SeamGeBase Minimality.SeamView32 Minimality.SeamView32Frame Minimality.SeamView32One
-  Minimality.SeamGeView32
+  Minimality.T24.A1
+
+
 
 set_option maxHeartbeats 1000000
-open Minimality.SeamUniform
 
 /-! ### Seam view 32 at `t = 1`, `kappa > 0` -/
 
 section lits
 variable {x : Fin 7 → ℝ³} {B A s t : ℝ}
 
-private theorem lit1_g0 (C : Coord x B A s t) (hA : 0 < A) (hs : 0 < s) (ht1 : 1 ≤ t) (hD : 0 < Dv x) :
-    0 < det3 (x 5 - x 2) (x 6 - x 2) (x 2 - x 3) := by
-  rw [det_vb C 5 2 6 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  simp [cfx]
-  have : 0 < s * A := mul_pos hs hA
-  have h : 0 < t + s * A - 1 := by linarith
-  have := mul_pos hD h
-  nlinarith
-
-private theorem lit1_g1 (C : Coord x B A s t) (ht : t = 1) :
-    det3 (x 5 - x 2) (x 0 - x 6) (x 2 - x 3) = 0 := by
-  rw [det_vb C 5 2 0 6 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  subst ht; simp [cfx]
-
-private theorem lit1_g2 (C : Coord x B A s t) (ht : t = 1) :
-    det3 (x 5 - x 2) (x 4 - x 6) (x 2 - x 3) = 0 := by
-  rw [det_vb C 5 2 4 6 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  subst ht; simp [cfx]
-
-private theorem lit1_h1 (C : Coord x B A s t) (ht : t = 1) :
-    det3 (x 5 - x 2) (x 0 - x 6) (x 4 - x 2) = Dv x * (-(1 - s * B)) := by
-  rw [det_vb C 5 2 0 6 4 2 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  subst ht; simp [cfx]
-
-private theorem lit1_h2 (C : Coord x B A s t) (ht : t = 1) :
-    det3 (x 5 - x 2) (x 4 - x 6) (x 4 - x 2) = Dv x * (-(1 - A - s * B)) := by
-  rw [det_vb C 5 2 4 6 4 2 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  congr 1; subst ht; simp [cfx]; ring
-
-private theorem lit1_g0c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 0 < t) (hD : 0 < Dv x) :
-    0 < det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) := by
-  have e : det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) = Dv x * ((1 - A) * t) := by
-    rw [det_vb C 6 4 2 4 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-    congr 1; simp [cfx]; ring
-  rw [e]; exact mul_pos hD (mul_pos (sub_pos.2 hA1) ht1)
-
-private theorem lit1_g1c (C : Coord x B A s t) (hA1 : A < 1) (ht1 : 0 < t) (hD : 0 < Dv x) :
-    det3 (x 6 - x 4) (x 0 - x 2) (x 2 - x 3) < 0 := by
-  have e : det3 (x 6 - x 4) (x 0 - x 2) (x 2 - x 3) = -(Dv x * ((1 - A) * t)) := by
-    rw [det_vb C 6 4 0 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-    simp [cfx]; ring
-  rw [e]; exact neg_neg_of_pos (mul_pos hD (mul_pos (sub_pos.2 hA1) ht1))
-
-private theorem lit1_g2c (C : Coord x B A s t) (ht : t = 1) :
-    det3 (x 6 - x 4) (x 5 - x 2) (x 2 - x 3) = 0 := by
-  rw [det_vb C 6 4 5 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  subst ht; simp [cfx]
-
-private theorem lit1_h2c (C : Coord x B A s t) (ht : t = 1) :
-    det3 (x 6 - x 4) (x 5 - x 2) (x 4 - x 2) = Dv x * (-(1 - A - s * B)) := by
-  rw [det_vb C 6 4 5 2 4 2 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  congr 1; subst ht; simp [cfx]; ring
-
-private theorem lit1_g0d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 0 < t) (hD : 0 < Dv x) :
-    0 < det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) := by
-  have e : det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) = Dv x * (A * t) := by
-    rw [det_vb C 4 0 2 0 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-    congr 1; simp [cfx]
-  rw [e]; exact mul_pos hD (mul_pos hA0 ht1)
-
-private theorem lit1_g1d (C : Coord x B A s t) (hA0 : 0 < A) (ht1 : 0 < t) (hD : 0 < Dv x) :
-    det3 (x 4 - x 0) (x 6 - x 2) (x 2 - x 3) < 0 := by
-  have e : det3 (x 4 - x 0) (x 6 - x 2) (x 2 - x 3) = -(Dv x * (A * t)) := by
-    rw [det_vb C 4 0 6 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-    simp [cfx]
-  rw [e]; exact neg_neg_of_pos (mul_pos hD (mul_pos hA0 ht1))
-
-private theorem lit1_g2d (C : Coord x B A s t) (ht : t = 1) :
-    det3 (x 4 - x 0) (x 5 - x 2) (x 2 - x 3) = 0 := by
-  rw [det_vb C 4 0 5 2 2 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  subst ht; simp [cfx]
-
-private theorem lit1_h2d (C : Coord x B A s t) (ht : t = 1) :
-    det3 (x 4 - x 0) (x 5 - x 2) (x 4 - x 2) = Dv x * (-A) := by
-  rw [det_vb C 4 0 5 2 4 2 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide)]
-  subst ht; simp [cfx]; ring
-
 end lits
-
-/-- First-order ParPair literals for `I32a`. -/
-private theorem pp32a' {x : Fin 7 → ℝ³} {d : ℝ³}
-    (g0 : 0 < det3 (x 5 - x 2) (x 6 - x 2) (x 2 - x 3))
-    (g1 : det3 (x 5 - x 2) (x 0 - x 6) (x 2 - x 3) = 0)
-    (h1 : det3 (x 5 - x 2) (x 0 - x 6) d < 0)
-    (g2 : det3 (x 5 - x 2) (x 4 - x 6) (x 2 - x 3) = 0)
-    (h2 : det3 (x 5 - x 2) (x 4 - x 6) d < 0) :
-    ParPairFO (fun i => x (I32a.c i)) (x 2 - x 3) d I32a.a I32a.b := by
-  have n3 : det3 (x 5 - x 2) (x 2 - x 6) (x 2 - x 3) = - det3 (x 5 - x 2) (x 6 - x 2) (x 2 - x 3) := by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  have n4 : det3 (x 5 - x 2) (x 5 - x 6) (x 2 - x 3) = - det3 (x 5 - x 2) (x 6 - x 2) (x 2 - x 3) := by
-    simp only [det3_expand, PiLp.sub_apply]; ring
-  intro j hj
-  rcases (by decide : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4) j with
-    rfl | rfl | rfl | rfl | rfl
-  · right
-    exact ⟨g1, mul_neg_of_neg_of_pos h1 g0⟩
-  · right
-    exact ⟨g2, mul_neg_of_neg_of_pos h2 g0⟩
-  · exact absurd rfl hj
-  · left
-    change det3 (x 5 - x 2) (x 2 - x 6) (x 2 - x 3) * det3 (x 5 - x 2) (x 6 - x 2) (x 2 - x 3) < 0
-    rw [n3]; nlinarith
-  · left
-    change det3 (x 5 - x 2) (x 5 - x 6) (x 2 - x 3) * det3 (x 5 - x 2) (x 6 - x 2) (x 2 - x 3) < 0
-    rw [n4]; nlinarith
-
-/-- First-order ParPair literals for `I32c`. -/
-private theorem pp32c' {x : Fin 7 → ℝ³} {d : ℝ³}
-    (g0 : 0 < det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3))
-    (g1 : det3 (x 6 - x 4) (x 0 - x 2) (x 2 - x 3) < 0)
-    (g2 : det3 (x 6 - x 4) (x 5 - x 2) (x 2 - x 3) = 0)
-    (h2 : det3 (x 6 - x 4) (x 5 - x 2) d < 0) :
-    ParPairFO (fun i => x (I32c.c i)) (x 2 - x 3) d I32c.a I32c.b := by
-  have n1 : det3 (x 6 - x 4) (x 4 - x 2) (x 2 - x 3) = - det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) := by
-    simp only [det3_expand, PiLp.sub_apply]
-    ring
-  have n2 : det3 (x 6 - x 4) (x 6 - x 2) (x 2 - x 3) = - det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) := by
-    simp only [det3_expand, PiLp.sub_apply]
-    ring
-  intro j hj
-  rcases (by decide : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4) j with
-    rfl | rfl | rfl | rfl | rfl
-  · left
-    change det3 (x 6 - x 4) (x 0 - x 2) (x 2 - x 3) * det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) < 0
-    exact mul_neg_of_neg_of_pos g1 g0
-  · left
-    change det3 (x 6 - x 4) (x 4 - x 2) (x 2 - x 3) * det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) < 0
-    rw [n1]; nlinarith
-  · left
-    change det3 (x 6 - x 4) (x 6 - x 2) (x 2 - x 3) * det3 (x 6 - x 4) (x 2 - x 4) (x 2 - x 3) < 0
-    rw [n2]; nlinarith
-  · exact absurd rfl hj
-  · right
-    exact ⟨g2, mul_neg_of_neg_of_pos h2 g0⟩
-
-/-- First-order ParPair literals for `I32d`. -/
-private theorem pp32d' {x : Fin 7 → ℝ³} {d : ℝ³}
-    (g0 : 0 < det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3))
-    (g1 : det3 (x 4 - x 0) (x 6 - x 2) (x 2 - x 3) < 0)
-    (g2 : det3 (x 4 - x 0) (x 5 - x 2) (x 2 - x 3) = 0)
-    (h2 : det3 (x 4 - x 0) (x 5 - x 2) d < 0) :
-    ParPairFO (fun i => x (I32d.c i)) (x 2 - x 3) d I32d.a I32d.b := by
-  have n0 : det3 (x 4 - x 0) (x 0 - x 2) (x 2 - x 3) = - det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) := by
-    simp only [det3_expand, PiLp.sub_apply]
-    ring
-  have n1 : det3 (x 4 - x 0) (x 4 - x 2) (x 2 - x 3) = - det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) := by
-    simp only [det3_expand, PiLp.sub_apply]
-    ring
-  intro j hj
-  rcases (by decide : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4) j with
-    rfl | rfl | rfl | rfl | rfl
-  · left
-    change det3 (x 4 - x 0) (x 0 - x 2) (x 2 - x 3) * det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) < 0
-    rw [n0]; nlinarith
-  · left
-    change det3 (x 4 - x 0) (x 4 - x 2) (x 2 - x 3) * det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) < 0
-    rw [n1]; nlinarith
-  · left
-    change det3 (x 4 - x 0) (x 6 - x 2) (x 2 - x 3) * det3 (x 4 - x 0) (x 2 - x 0) (x 2 - x 3) < 0
-    exact mul_neg_of_neg_of_pos g1 g0
-  · exact absurd rfl hj
-  · right
-    exact ⟨g2, mul_neg_of_neg_of_pos h2 g0⟩
-
-/-- **Seam view-32 closer at `t = 1`** (the tie literals `g1, g2` of the seam cover are first order):
-`kappa = 1 - A - s B > 0`, where `A, B` are the frame coordinates of `x 4 - x 0`. -/
-theorem hasInwardMotion_seam_t1_kappa_pos {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ}
-    (hs : 0 < s) (ht : t = 1) (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hg : gdet x = 0) (hD : 0 < Delta x)
-    (h60 : ⟪x 6, x 3 - x 2⟫ < ⟪x 0, x 3 - x 2⟫)
-    (h5 : ⟪x 5, x 3 - x 2⟫ = ⟪x 0, x 3 - x 2⟫)
-    (hκ : ∀ B A : ℝ, Coord x B A s t → 0 < 1 - A - s * B) :
-    HasInwardMotion (Finset.univ.image x) := by
-  have ht0 : 0 < t := by rw [ht]; norm_num
-  obtain ⟨B, A, C, hB, hA0, hA1⟩ := seam_base0 F hs ht0 hx3 hg
-  have hk := hκ B A C
-  have hDv := Dv_pos_free F hs ht0 hx3 hD
-  have hom := one_sub_sB_pos F C hD hDv
-  have f20 := f20_of F C hs hA0 hom h5 h60
-  have f25 := f25_of h5 f20
-  have f06 := lit_f06 h60
-  have f46 := lit_f46 C hB hA1 h60
-  have f56 := f56_of_h5_h60 h5 h60
-  have fB := lit_fB F C hB
-  have fE := lit_fE F C hB
-  have neg : ∀ {v : ℝ}, 0 < Dv x * v → v < 0 → False := fun h h' => by
-    nlinarith [mul_pos hDv (neg_pos.2 h')]
-  have g0 := lit1_g0 C hA0 hs (le_of_eq ht.symm) hDv
-  have g0c := lit1_g0c C hA1 ht0 hDv
-  have g0d := lit1_g0d C hA0 ht0 hDv
-  have hneg : ∀ v : ℝ, 0 < v → Dv x * (-v) < 0 := fun v hv => by
-    nlinarith [mul_pos hDv hv]
-  have h1 := lit1_h1 C ht
-  have h2 := lit1_h2 C ht
-  have h2c := lit1_h2c C ht
-  have h2d := lit1_h2d C ht
-  obtain ⟨z6, z7, -⟩ := tie32_data F
-  refine hasInwardMotion_edgeOn_closedTie' F (EdgeViewLink.inj_of_fac24 F)
-    (u := x 2 - x 3) {4} {6, 7} ?_ ?_ (x 4 - x 2) ?_ {I32a, I32c, I32d}
-    (((Set.finite_singleton _).insert _).insert _) ?_ ?_ ?_ ?_ ?_
-  · intro t ht; rw [Finset.mem_singleton] at ht; subst ht; exact fE
-  · intro t ht
-    simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-    rcases ht with rfl | rfl
-    · exact z6
-    · exact z7
-  · constructor
-    · intro t ht
-      rw [Finset.mem_singleton] at ht; subst ht
-      exact face_up_of_mem F (by decide) (by decide)
-    · intro t ht
-      simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl <;> exact face_down_of_mem F (by decide) (by decide)
-  · intro I hI
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hI
-    rcases hI with rfl | rfl | rfl
-    · exact cyc32a
-    · exact cyc32c
-    · exact cyc32d
-  · intro I hI t ht
-    have hU : ∀ t ∈ ({0, 1, 2, 4, 5} : Finset (Fin 9)),
-        t ∈ ({4} : Finset (Fin 9)) ∨ 0 < ⟪F.N t, x 2 - x 3⟫ := by
-      intro t ht
-      simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl | rfl | rfl | rfl
-      · exact Or.inr (face_up_of_mem F (by decide) (by decide))
-      · exact Or.inr fB
-      · exact Or.inr (face_up_of_mem F (by decide) (by decide))
-      · exact Or.inl (by simp)
-      · exact Or.inr (face_up_of_mem F (by decide) (by decide))
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hI
-    rcases hI with rfl | rfl | rfl <;> exact hU t ht
-  · intro I hI t ht
-    have hD' : ∀ t ∈ ({3, 6, 7, 8} : Finset (Fin 9)),
-        t ∈ ({6, 7} : Finset (Fin 9)) ∨ ⟪F.N t, x 2 - x 3⟫ < 0 := by
-      intro t ht
-      simp only [Finset.mem_insert, Finset.mem_singleton] at ht
-      rcases ht with rfl | rfl | rfl | rfl
-      · exact Or.inr (face_down_of_mem F (by decide) (by decide))
-      · exact Or.inl (by simp)
-      · exact Or.inl (by simp)
-      · exact Or.inr (face_down_of_mem F (by decide) (by decide))
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hI
-    rcases hI with rfl | rfl | rfl <;> exact hD' t ht
-  · intro I hI
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hI
-    rcases hI with rfl | rfl | rfl
-    · refine pp32a' g0 (lit1_g1 C ht) ?_ (lit1_g2 C ht) ?_
-      · rw [h1]; exact hneg _ hom
-      · rw [h2]; exact hneg _ hk
-    · refine pp32c' g0c (lit1_g1c C hA1 ht0 hDv) (lit1_g2c C ht) ?_
-      rw [h2c]; exact hneg _ hk
-    · refine pp32d' g0d (lit1_g1d C hA0 ht0 hDv) (lit1_g2d C ht) ?_
-      rw [h2d]; exact hneg _ hA0
-  · exact cover32_two (x := x) (x 2 - x 3) I32a I32c I32d shape32a shape32c shape32d
-      f06 f46 f56 f20 f25
 
 end Minimality.SeamT1Pos

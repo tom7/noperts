@@ -1,20 +1,20 @@
 module
 
-public import Minimality.MidQuad2
-public import Minimality.MidTiltFix
-public import Minimality.T056Acute
-public import Minimality.MidT056ObtusePlug
+public import Minimality.EdgeTiltBD
+public import Minimality.EdgeViewLink
+public import MathlibSubset
+import Mathlib.Topology.GDelta.MetrizableSpace
+public import Minimality.ResidueRows
+public import Minimality.LexCell
 public import Minimality.TailWire
 public import Minimality.Type24CornerOpen
 
 @[expose] public section
 
 /-!
-# The middle region: definitions and named Props
+# The middle region: definitions and facet signs
 
 Middle = `b3 > 1` (facet B down at `u = x3 - x2`) and `g >= 0` (facet E up / edge-on at `u`).
-Two strata are named Props here: `g = 0` (`MidG0Open`) and the obtuse triple tie (`MidT056ObtuseOpen`, proved
-below).  `MidTwoView.middle_rupert_2` closes everything else.
 -/
 
 set_option autoImplicit false
@@ -23,8 +23,8 @@ namespace Minimality.MidAssembly
 
 open scoped RealInnerProductSpace Topology
 open Finset Filter Topology Minimality Minimality.H21 Minimality.EdgeTilt Minimality.Frame
-  Minimality.MidQuad Minimality.MidQuad2 Minimality.TailWire Minimality.T24 Minimality.T24.SAT
-  Minimality.T24.Corner Minimality.MidTiltFix Minimality.T056Acute
+    Minimality.TailWire Minimality.T24 Minimality.T24.SAT
+  Minimality.T24.Corner
 
 /-- `b3 = Y 3 1` in the frame `Y = frameY x 1 0 2 6`. -/
 noncomputable def b3 (x : Fin 7 → ℝ³) : ℝ := frameY x 1 0 2 6 3 1
@@ -82,16 +82,6 @@ theorem mid_hE0 {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (hg : gdet x = 0)
   have h := (facE_eq_zero_iff F).mpr hg
   have : x 3 - x 2 = -(x 2 - x 3) := by abel
   rw [this, inner_neg_right, h, neg_zero]
-
-/-- The obtuse triple tie at `g > 0`. -/
-theorem midT056ObtuseOpen : MidT056ObtuseOpen := by
-  intro x F s t ⟨hdom, hb⟩ hg hT ha
-  obtain ⟨_, _, _, _, hs, ht, hx3, _⟩ := hdom
-  have hna : 0 ≤ ⟪x 2 - x 5, x 5 - x 0⟫ ∧ 0 ≤ ⟪x 2 - x 6, x 6 - x 0⟫ := by
-    dsimp [MidAcute] at ha
-    push Not at ha
-    exact ha
-  exact MidT056ObtusePlug.midT056Obtuse_of_facts F hs ht hx3 hb hg.le hT.1 hT.2 hna.2
 
 /-! ### The assembly -/
 

@@ -1,6 +1,11 @@
 module
 
-public import Minimality.Type24Cell
+public import Minimality.Type24HoleStatement
+public import Minimality.Type24BeltCell
+public import Minimality.SplitEdgePlane
+public import Minimality.Type24HoleAtlas
+public import Minimality.MonoCorner
+public import MathlibSubset
 
 /-!
 # Type 24: the wall line of facet `126` (generic wall lemmas and the pentagon `cellP`)

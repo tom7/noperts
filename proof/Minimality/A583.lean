@@ -2,7 +2,23 @@ module
 
 public import MathlibSubset
 public import Minimality.G11bN3Close
-public import Minimality.OffBandT2T1
+public import Minimality.OffBandShape
+public import Minimality.LamZeroRows
+public import Minimality.TailLamPos
+public import Minimality.PStarPivot36
+public import Minimality.TailK2Close
+public import Minimality.TailK2Wire
+public import Minimality.TailLam2Neg
+public import Minimality.HeadMirrorMid
+public import Minimality.Type24CoverOB1
+public import Minimality.FaceCircle
+public import Minimality.LeafB24b
+public import Minimality.TailRowsE
+public import Minimality.TailR0Cells
+public import Minimality.PStarPivot
+public import Minimality.CornerEQCert
+public import Minimality.Chamber24
+public import Minimality.Type24TailHinge
 
 /-!
 # A583: `R13` / `R14` on `CoreRestDomain` via a lex view at `V025`

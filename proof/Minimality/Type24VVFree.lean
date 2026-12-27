@@ -30,7 +30,7 @@ open Finset
 
 namespace Minimality.VVFree
 
-open Minimality Minimality.H21 Minimality.LexCell Minimality.T24 Minimality.T24.SAT Minimality.T24.Cell Minimality.T24.HC
+open Minimality Minimality.H21 Minimality.LexCell Minimality.T24 Minimality.T24.SAT Minimality.T24.HC
 
 /-- `RobUni` of the first components gives `RobUniLex` of the triples. -/
 private theorem robUniLex_of_robUni_first {k : ℕ} {z w u : ZMod k → ℝ} (hz : RobUni z) :

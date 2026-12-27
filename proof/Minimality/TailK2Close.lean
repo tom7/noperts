@@ -2,7 +2,10 @@ module
 
 public import MathlibSubset
 public import Minimality.SeamCovers
-public import Minimality.SeamGeCert
+public import Minimality.FaceTieBridge
+public import Minimality.ResidueRows
+public import Minimality.FaceCircleClosed
+public import Minimality.SeamInstances
 public import Minimality.SeamRouteLits
 public import Minimality.SeamRowC05264
 public import Minimality.TailRowsC

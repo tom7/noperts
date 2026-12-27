@@ -5,7 +5,15 @@ public import Minimality.Cell2Up025
 public import Minimality.G10Core3
 public import Minimality.G13Corner6
 public import Minimality.LCCell
-public import Minimality.OffBandDepths
+public import Minimality.OffBandShape
+public import Minimality.LamZeroRows
+public import Minimality.TailLamPos
+public import Minimality.PStarPivot36
+public import Minimality.TailK2Close
+public import Minimality.TailK2Wire
+public import Minimality.TailLam2Neg
+public import Minimality.HeadMirrorMid
+public import Minimality.Type24CoverOB1
 
 @[expose] public section
 

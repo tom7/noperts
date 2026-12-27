@@ -2,7 +2,7 @@ module
 
 public import Minimality.TailRowsEG
 public import Minimality.RowDirs
-public import Minimality.HeadRowsC0234
+public import Minimality.TailRowsE
 
 @[expose] public section
 

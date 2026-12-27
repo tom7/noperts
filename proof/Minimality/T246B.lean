@@ -1,7 +1,7 @@
 module
 
 public import Minimality.G10Core3
-public import Minimality.Type24ViewCell
+public import Minimality.Type24ViewGen
 public import Minimality.ChainAssembly
 public import Minimality.FootView126
 

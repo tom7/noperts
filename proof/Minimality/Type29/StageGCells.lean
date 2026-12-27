@@ -1,7 +1,11 @@
 module
 
 public import Minimality.Type29.TwoMaskII
-public import Minimality.Q45J0Tilt
+public import Minimality.Q45
+public import Minimality.FaceChordEdge
+public import Minimality.MonoCorner
+public import Minimality.ClosedCellLex
+public import Minimality.Tilt
 public import Minimality.Type29.CapSegmentScreen
 public import Minimality.Oct9Par
 public import Minimality.CornerHomothety

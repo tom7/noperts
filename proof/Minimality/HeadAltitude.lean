@@ -1,7 +1,8 @@
 module
 
 public import Minimality.LexCell
-public import Minimality.TailLam2Split
+public import Minimality.TailK2Closed
+public import MathlibSubset
 public import Minimality.TailClassALits
 public import Minimality.TailK1cTies
 public import Minimality.RimCellClosed
