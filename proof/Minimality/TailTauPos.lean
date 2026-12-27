@@ -4,8 +4,31 @@ public import Minimality.TailFacetTieIds
 public import Minimality.Chamber24
 public import Minimality.OffBandShape
 public import Minimality.HeadMirrorMid
-public import Minimality.SeamT1Closed
-public import Minimality.TailLam2Split
+public import Minimality.TailClassALits
+public import Minimality.TailK2Closed
+public import MathlibSubset
+public import Minimality.SeamT1Neg
+public import Minimality.SeamT1Pos
+public import Minimality.MidG0SeamT1
+public import Minimality.FaceTieBridge
+public import Minimality.ResidueRows
+public import Minimality.FaceCircleClosed
+public import Minimality.SeamInstances
+public import Minimality.SeamRouteFrame
+public import Minimality.MidG0SeamS
+public import Minimality.K02General
+public import Minimality.SeamRouteLits
+public import Minimality.SeamRowC05264
+public import Minimality.SeamCovers
+public import Minimality.Type24A1Tie
+public import Minimality.MidG0SeamT1B
+public import Minimality.Type24CornerOpen
+public import Minimality.Type24HoleStatement
+public import Minimality.EdgeTiltBD
+public import Minimality.EdgeViewLink
+import Mathlib.Topology.GDelta.MetrizableSpace
+public import Minimality.TailSplit
+public import Minimality.RimCellClosed
 public import Minimality.TailK2Wire
 public import Minimality.Type24Chamber
 

@@ -1,7 +1,8 @@
 module
 
 public import Minimality.SeamRouteLits
-public import Minimality.HeadLeafR
+public import Minimality.TailFlipFacet
+public import MathlibSubset
 public import Minimality.K02General
 public import Minimality.TailLam2Neg
 
@@ -12,10 +13,10 @@ set_option autoImplicit false
 namespace Minimality.SeamRoute3
 
 open scoped RealInnerProductSpace Topology
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
-  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
-  Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0 Minimality.MidG0Seam
-  Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
+  Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
+
+  Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
   Minimality.MidG0SeamS Minimality.EdgeTieBridge
   Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
   Minimality.TailFlipFacet
@@ -72,31 +73,6 @@ theorem facts_poly {Y : Fin 7 → Fin 3 → ℝ} {s t : ℝ} (H : Facts Y s t) :
       Matrix.cons_val, Pi.sub_apply, H.hY1, H.hY2] at h
     simp at h
     nlinarith [h]
-
-theorem fF34_of {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hs : 1 < s) (ht : 0 < t)
-    (hx3 : x 3 - x 0 = s • (x 4 - x 0) + t • (x 5 - x 0))
-    (hS : ¬ (frameY x 1 0 2 6 3 0 ≤ frameY x 1 0 2 6 4 0 ∧ frameY x 1 0 2 6 4 1 ≤ frameY x 1 0 2 6 3 1 ∧
-     frameY x 1 0 2 6 4 2 ≤ frameY x 1 0 2 6 3 2 ∧
-     (frameY x 1 0 2 6 3 0 < frameY x 1 0 2 6 4 0 ∨ frameY x 1 0 2 6 4 2 < frameY x 1 0 2 6 3 2))) :
-    0 < ⟪F.N 5, x 4 - x 3⟫ := by
-  have hE := frameE_det_ne F
-  have D := fd_of F hx3
-  obtain ⟨c1, c2, c3⟩ := coords3 F (by linarith) ht hx3
-  have hp : frameY x 1 0 2 6 4 0 < frameY x 1 0 2 6 3 0 := by
-    by_contra h
-    push Not at h
-    refine hS ⟨h, ?_, ?_, Or.inr ?_⟩
-    · nlinarith [mul_pos (sub_pos.2 hs) D.hb, mul_pos ht D.he]
-    · nlinarith [mul_pos (sub_pos.2 hs) D.hc, mul_pos ht D.hf]
-    · nlinarith [mul_pos (sub_pos.2 hs) D.hc, mul_pos ht D.hf]
-  have h0 : F.f 5 (x 0) < 0 := F.neg 5 0 (by decide)
-  have e : ∀ v, F.f 5 (x v) = oblX0 x v * F.f 5 (x 0) := by
-    intro v
-    rw [Minimality.T24.M4.fac_eval F 5 v, F.zero 5 1 (by decide), F.zero 5 2 (by decide),
-      F.zero 5 6 (by decide)]
-    ring
-  rw [F.inner_sub, e 4, e 3, ← (Minimality.HeadLeafR.eo hE 4).1, ← (Minimality.HeadLeafR.eo hE 3).1]
-  nlinarith [mul_pos (sub_pos.2 hp) (neg_pos.2 h0)]
 
 /-! ### Satisfiability: the derived inequalities at `xe` (`s = 26/25`, `t = 56/25`) -/
 

@@ -1,7 +1,29 @@
 module
-public import Minimality.SeamT1Closed
+public import Minimality.TailClassALits
+public import Minimality.TailK2Closed
+public import MathlibSubset
+public import Minimality.SeamT1Neg
+public import Minimality.SeamT1Pos
+public import Minimality.MidG0SeamT1
+public import Minimality.FaceTieBridge
+public import Minimality.ResidueRows
+public import Minimality.FaceCircleClosed
+public import Minimality.SeamInstances
+public import Minimality.SeamRouteFrame
+public import Minimality.MidG0SeamS
+public import Minimality.K02General
+public import Minimality.SeamRouteLits
+public import Minimality.SeamRowC05264
+public import Minimality.SeamCovers
+public import Minimality.Type24A1Tie
+public import Minimality.MidG0SeamT1B
+public import Minimality.Type24CornerOpen
+public import Minimality.Type24HoleStatement
+public import Minimality.EdgeTiltBD
+public import Minimality.EdgeViewLink
+import Mathlib.Topology.GDelta.MetrizableSpace
+public import Minimality.RimCellClosed
 public import Minimality.TailMirror
-public import Minimality.MidQuad2
 public import Minimality.TailSplit
 
 @[expose] public section
@@ -12,21 +34,21 @@ set_option maxHeartbeats 4000000
 namespace Minimality.HeadMirrorMid
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
-  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
-  Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0 Minimality.MidG0Seam
-  Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
+  Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
+
+  Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
   Minimality.MidG0SeamS Minimality.EdgeTieBridge
   Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
   Minimality.TailFlipFacet Minimality.SeamRoute3
-  Minimality.T24.A1 Minimality.SeamGeCert
-  Minimality.SeamGeBase Minimality.SeamView32 Minimality.SeamView32Frame Minimality.SeamView32One
-  Minimality.SeamGeView32 Minimality.SeamUniform Minimality.SeamT1Neg Minimality.SeamT1Pos Minimality.T24.SeamCarve Minimality.T24.Corner Minimality.T24.Stmt
-  Minimality.MidG0SeamT1 Minimality.MidG0SeamT1B Minimality.SeamT1Wire Minimality.TailWire
+  Minimality.T24.A1
+
+    Minimality.SeamT1Neg Minimality.SeamT1Pos Minimality.T24.Corner Minimality.T24.Stmt
+  Minimality.MidG0SeamT1 Minimality.MidG0SeamT1B Minimality.TailWire
   Minimality.T24.ResidueRows Minimality.T24.Z0 Minimality.CoverOB1 Minimality.TailSplit
   Minimality.TailK2Wire Minimality.TailClassA Minimality.TailK2Close Minimality.T24.Corner
-  Minimality.T24.Sym Minimality.TailMirror Minimality.TailLam2Split
-  Minimality.OpenSeven Minimality.HeadOpen Minimality.TailClassALits
+  Minimality.T24.Sym Minimality.TailMirror
+    Minimality.TailClassALits
   Minimality.TailLam2Neg Minimality.T24.ChamberAssembly Minimality.T24.Sym
 
 theorem image_comp_pi24 (x : Fin 7 → ℝ³) : univ.image (x ∘ pi24) = univ.image x := by
@@ -55,25 +77,5 @@ private theorem mirror_or_hole {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :
     (facAff532 (sym24 F) 8) (hh 0) (hh 1) (hh 5) (hh 7) (hh 4) (hh 2) (hh 3) (hh 6) (hh 8) with hR | ⟨_, hH⟩
   · exact Or.inl hR
   · exact Or.inr ⟨_, hH⟩
-
-theorem head_mirror_middle {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ} (hdom : CoreRestDomain x F s t)
-    (hb : 1 < b3 (x ∘ pi24)) (hg : 0 ≤ gdet (x ∘ pi24)) : HasInwardMotion (univ.image x) := by
-  obtain ⟨hO, hH, _, _, hs, ht, hx3, _⟩ := hdom
-  rcases mirror_or_hole F with hR | ⟨G, hG⟩
-  · exact hasInwardMotion_of_comp_pi24 hR
-  refine hasInwardMotion_of_comp_pi24 ?_
-  have hO' : H24K.SAT.OB1 (x ∘ pi24) := (Minimality.T24.A19.ob1_comp_pi24 x).2 hO
-  have hx3' : (x ∘ pi24) 3 - (x ∘ pi24) 0 = t • ((x ∘ pi24) 4 - (x ∘ pi24) 0)
-      + s • ((x ∘ pi24) 5 - (x ∘ pi24) 0) := by
-    simpa [pi24, add_comm] using hx3
-  by_cases hL : Minimality.T24.Kenobi.LCTriAny G
-  · exact Minimality.T24.Kenobi.hasInwardMotion_of_LCTriAny G hL
-  by_cases hF : Gen.FreeAny (x ∘ pi24)
-  · exact Gen.freeAny_hasInwardMotion hF
-  by_cases hRup : HasInwardMotion (univ.image (x ∘ pi24))
-  · exact hRup
-  · have hdom' : CoreRestDomain (x ∘ pi24) G t s := ⟨hO', hG, hL, hF, ht, hs, hx3', hRup⟩
-    exact Minimality.MidG0SeamT1B.middle_rupert_8 (x := x ∘ pi24) (F := G) (s := t) (t := s)
-      ⟨hdom', hb⟩ hg (Minimality.HeadOpen.midR6_of_T1' SeamT1Closed.seamT1R6'_closed)
 
 end Minimality.HeadMirrorMid

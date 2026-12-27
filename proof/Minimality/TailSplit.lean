@@ -15,16 +15,16 @@ set_option linter.unusedSectionVars false
 namespace Minimality.TailSplit
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.MidQuad
-  Minimality.MidQuad2 Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
-  Minimality.MidTiltFix Minimality.MidTwoView Minimality.MidG0 Minimality.MidG0Seam
-  Minimality.MidG0SeamR Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt
+  Minimality.T24.SAT Minimality.LexCell Minimality.MidAssembly
+
+  Minimality.T24 Minimality.T24.TailHinge Minimality.Frame Minimality.T24.M4
   Minimality.MidG0SeamS Minimality.EdgeTieBridge
   Minimality.EdgeTieBridge.SeamInst Minimality.SeamRoute2 Minimality.T24.ResidueRows
   Minimality.TailFlipFacet Minimality.SeamRoute3
-  Minimality.T24.A1 Minimality.SeamGeCert
-  Minimality.SeamGeBase Minimality.SeamView32 Minimality.SeamView32Frame Minimality.SeamView32One
-  Minimality.SeamGeView32 Minimality.SeamUniform Minimality.SeamT1Neg Minimality.T24.Corner Minimality.T24.Stmt Minimality.TailWire
+  Minimality.T24.A1
+
+    Minimality.SeamT1Neg Minimality.T24.Corner Minimality.T24.Stmt Minimality.TailWire
   Minimality.T24.ResidueRows Minimality.T24.Z0 Minimality.CoverOB1
 
 /-- The tail: `gdet x < 0` (`g < 0`, i.e. facet E faces up at `x 2 - x 3` by `TailWire.facE_iff`). -/

@@ -2,7 +2,15 @@ module
 
 public import MathlibSubset
 public import Minimality.BoxV012
-public import Minimality.OffBandDepths
+public import Minimality.OffBandShape
+public import Minimality.LamZeroRows
+public import Minimality.TailLamPos
+public import Minimality.PStarPivot36
+public import Minimality.TailK2Close
+public import Minimality.TailK2Wire
+public import Minimality.TailLam2Neg
+public import Minimality.HeadMirrorMid
+public import Minimality.Type24CoverOB1
 public import Minimality.W6Views
 
 /-!

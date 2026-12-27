@@ -1,6 +1,7 @@
 module
 
-public import Minimality.MidG0SeamR
+public import Minimality.MidAssembly
+public import Minimality.Type24ViewGen
 public import Minimality.Type24SAT.K24.Wire24
 
 @[expose] public section
@@ -11,7 +12,7 @@ namespace Minimality.MidG0SeamT1
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.MidAssembly
-  Minimality.MidG0SeamR
+
 
 section
 variable {x : Fin 7 → ℝ³}
@@ -145,17 +146,5 @@ def MidG0SeamRT1 : Prop := ∀ (x : Fin 7 → ℝ³) (F : S0xFac 9 s0x_S24 x) (s
   ⟪x 5 - x 0, x 5 - x 2⟫ ≤ 0 → ⟪x 5 - x 0, x 6 - x 0⟫ ≤ 0 →
   ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 3, x 3 - x 2⟫ → ⟪x 0, x 3 - x 2⟫ ≤ ⟪x 4, x 3 - x 2⟫ →
   ⟪x 1, x 0 - x 6⟫ < ⟪x 2, x 0 - x 6⟫ → HasInwardMotion (univ.image x)
-
-private theorem midG0SeamRG0_of (o : MidG0SeamRT1) : MidG0SeamRG0 := by
-  intro x F s t hM hg h5 h60 hγ _ ha5 ha0 h30 h40 h12
-  exact o x F s t hM hg h5 h60 (t_eq_one_of_gamma hM hg hγ) ha5 ha0 h30 h40 h12
-
-/-- **The middle piece**, open only at the edge-06 residue `MidG0SeamR6` and the trapezoid stratum
-`MidG0SeamRT1` (`t = 1`, edge 35 parallel to 04). -/
-theorem middle_rupert_6 {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
-    (hM : MidShape x F s t) (hg : 0 ≤ gdet x)
-    (oR6 : MidG0SeamR.MidG0SeamR6) (oT1 : MidG0SeamRT1) :
-    HasInwardMotion (univ.image x) :=
-  MidG0SeamR.middle_rupert_5 hM hg oR6 (midG0SeamRG0_of oT1) MidG0Seam.midG0SeamT056
 
 end Minimality.MidG0SeamT1
