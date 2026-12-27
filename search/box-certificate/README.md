@@ -3,9 +3,10 @@
 Certificates that a system of polynomial inequalities in at most five variables
 has no solution in a box, for `proof/Minimality/BoxCert.lean`.
 
-    ../../get-cc-lib.sh && make && ./type29-tail.exe
+    ../../get-cc-lib.sh && make && ./type29-tail.exe && ./type29-needle.exe
 
-prints the two certificates in `proof/Minimality/Type29/TailFalse.lean`.
+prints the two certificates in `proof/Minimality/Type29/TailFalse.lean` and the
+four in `proof/Minimality/Type29/NeedleRanges.lean`.
 
 **The certificate** for `g_1 <= 0`, ..., `g_n <= 0` and `p > 0` in [0, 1]^5 is a
 tree of boxes, each split in the middle of one variable. A leaf has integers

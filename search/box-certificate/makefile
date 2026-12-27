@@ -1,6 +1,6 @@
 # Certificates for proof/Minimality/BoxCert.lean. See README.md.
 
-default : type29-tail.exe
+default : type29-tail.exe type29-needle.exe
 
 all : default
 

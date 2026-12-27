@@ -1,37 +1,10 @@
 module
 
-public import Minimality.Type29.StageGOpen
+public import Minimality.Type29.Final
 public import Minimality.Type29.StageGTies
 public import Minimality.Type29.SlabAH
 public import Minimality.Type29.SlabTlt
-public import Minimality.Type29.PRows
-public import Minimality.Type29.Edge36
-public import Minimality.Type29.Planes
-public import Minimality.Type29.Chamber
-public import Minimality.Type29.ChamberMH
-public import Minimality.Type29.ChamberHA
-public import Minimality.Type29.TieS1
-public import Minimality.Type29.ChamberGA
-public import Minimality.Type29.Transport
-public import Minimality.Type29.ChamberJ
-public import Minimality.Type29.FarRegion
-public import Minimality.Type29.PlanarRegion
 public import Minimality.Type29.WallOrd
-public import Minimality.Type29.WallM
-public import Minimality.Type29.WallCK
-public import Minimality.Type29.WallE01
-public import Minimality.Type29.OrdStrict
-public import Minimality.Type29.Tie356
-public import Minimality.Type29.Consolidate
-public import Minimality.Type29.WallH4U
-public import Minimality.Type29.WallA185
-public import Minimality.Type29.Row18
-public import Minimality.Type29.PerpV
-public import Minimality.Type29.BranchK1
-public import Minimality.Type29.CoreRows
-public import Minimality.Type29.WallAK
-public import Minimality.Type29.WallTau
-public import Minimality.Type29.Final
 
 /-!
 # Type 29: the flat assembly
@@ -75,8 +48,7 @@ private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsF
   have hWOS := OrdStrict.wallOrdS_of N hN hD hOr hWM hWA
   have hH4U := WallH4U.wallH4U_of N hN hD ht hP2 hWA
   have hUU := WallH4U.wallUU_of N hN hD hP2 hWA hH4U
-  have hGN := WallA185.wallGN_of N hN hD ht hWM hWA hWG hWOS hWC hH4U hUU
-  exact Final.stageG_false hN hD hC hT.h0 ht hP2 hWs hWM hWA hWG hWJ hQ1 hWC hWE01 hWOS hH4U hUU hGN
+  exact Final.stageG_false hN hD hT.h0 ht hWs hWM hWA hWG hWJ hQ1 hWC hWE01 hWOS hH4U hUU
 
 private theorem sigma_V {x : Fin 7 → ℝ³} (N : NF29 x) : N.sigma.V = -N.V := by
   unfold NF29.V

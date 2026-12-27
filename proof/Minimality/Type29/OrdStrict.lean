@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type29.TieHK
-public import Minimality.Type29.WallE01
+public import Minimality.Type29.WallOrd
 
 /-!
 # Type 29: strict order wall `(1 - t) K < s κ`
@@ -392,14 +392,7 @@ private theorem ordTie_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x
 end geom
 
 section wall
-open Finset
-open scoped RealInnerProductSpace
-open Finset
-open Minimality.H21 Minimality.H29S Minimality.H29K1 Minimality.H29TM
-open Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG Minimality.H29.StageGL5
-open Minimality.H29.RimCerts
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.WallOrd Minimality.H29.WallM Minimality.H29.WallCK Minimality.H29.TieHK Minimality.H29.Coverage2 Minimality.H29.PlanarS
-open Minimality.H29.WallE01
+open Minimality.H29.WallOrd
 variable {x : Fin 7 → ℝ³}
 
 /-- **Strict order wall**: `(1 - t) K < s κ` on the main side, with no exception at
