@@ -2,6 +2,7 @@ module
 
 public import Minimality.A97
 public import Minimality.A91
+public import Minimality.A79
 
 @[expose] public section
 

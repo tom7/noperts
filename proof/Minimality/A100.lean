@@ -1,11 +1,7 @@
 module
 
-public import Minimality.A97
 public import Minimality.O38Pencil
-public import Minimality.A90
-public import Minimality.A76
-public import Minimality.G13Assembly2
-public import Minimality.G10DUWire
+public import Minimality.A65
 
 @[expose] public section
 
@@ -25,8 +21,7 @@ open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimali
   Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts Minimality.T24.Corner
   Minimality.Frame Minimality.FootView012 Minimality.A635 Minimality.T24.Sym
 open Minimality.B17 Minimality.Res236K
-open Minimality.A59 Minimality.A46 Minimality.A88 Minimality.A65 Minimality.A95 Minimality.T24.ViewGen
-open Minimality.A97
+open Minimality.A59 Minimality.A46 Minimality.A65 Minimality.T24.ViewGen
 
 variable {x : Fin 7 → ℝ³}
 
@@ -54,8 +49,8 @@ namespace Minimality.A100
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.B17
   Minimality.T24.ViewGen Minimality.O38Pencil
-open Minimality.T24.HC Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts
-  Minimality.A65 Minimality.A66 Minimality.A70
+open Minimality.T24.HC Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126
+  Minimality.T24.TailCerts Minimality.A65
 
 variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
 

@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.SingularLimits
+import Mathlib.Analysis.CStarAlgebra.Matrix
 
 /-! # Critical pairs (see `SingularFlexStatements.lean`) -/
 

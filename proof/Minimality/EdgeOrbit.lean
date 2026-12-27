@@ -1,7 +1,10 @@
 module
 
-public import MathlibSubset
 public import Minimality.A584
+public import Minimality.GenericLeaves
+public import Minimality.Type24Cap
+public import Minimality.Type24Corner
+public import Minimality.Type24ViewGen
 
 @[expose] public section
 
@@ -17,7 +20,7 @@ set_option autoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.HC Minimality.Split
-open Minimality.T24.Kenobi Minimality.H24K.SAT Minimality.LexCell Minimality.A584
+open Minimality.LexCell Minimality.A584
 
 namespace Minimality.EdgeOrbit
 

@@ -1,10 +1,8 @@
 module
 
 public import Minimality.ViewA
-public import Minimality.EdgeOrient24
-public import Minimality.ChainTails13
-public import Minimality.RDispatch24
-public import Minimality.RimBridge24
+public import Minimality.Circle012Lex
+public import Minimality.FootView012
 
 @[expose] public section
 
@@ -17,11 +15,9 @@ set_option linter.unusedSimpArgs false
 namespace Minimality.G13ViewA
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT
-  Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
-  Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
-  Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
-  Minimality.RimBridge Minimality.RimBridge24 Minimality.ChainTails16 Minimality.EdgeOrient24 Minimality.ViewA
+open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.Frame
+  Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012 Minimality.CoverOB1
+  Minimality.RimCell Minimality.Circle012Lex Minimality.ViewA
 
 /-! ### 2. Lexicographic algebra -/
 

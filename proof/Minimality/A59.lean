@@ -1,9 +1,12 @@
 module
 
-public import MathlibSubset
 public import Minimality.A54
 public import Minimality.A601
 public import Minimality.R236comp
+public import Minimality.A11
+public import Minimality.EdgeOrbitMirror
+public import Minimality.GenericCovector
+public import Minimality.GenericOrthoFrame
 
 @[expose] public section
 

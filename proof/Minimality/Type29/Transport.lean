@@ -1,7 +1,6 @@
 module
 
-public import Minimality.Type29.Planes
-public import Minimality.Type29.RimH
+public import Minimality.Type29.Edge34
 
 /-!
 # Type 29: transport of a depth comparison from the edge 34, and pentagons on a segment of views
@@ -25,7 +24,7 @@ open Minimality.H29 Minimality.H29.QuadView Minimality.H29.StageG
 open Minimality.H29.RimCerts
 
 namespace Minimality.H29.Transport
-open Minimality.H29.Edge34 Minimality.H29.Planes Minimality.H29.RimH Minimality.EdgeTie
+open Minimality.H29.Edge34 Minimality.EdgeTie
 open Minimality.SVC Minimality.SVCC Minimality.LexCell
 
 /-- The guards at `T`, the line of the facets 015 and 234 (common to both cases). -/

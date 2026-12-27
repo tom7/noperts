@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29.NeedleBounds
+public import Minimality.Type29.NeedleMotion
 
 @[expose] public section
 

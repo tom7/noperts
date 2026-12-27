@@ -1,12 +1,7 @@
 module
 
-public import MinimalityExtra
 public import MinimalityExtra.SymmetryDistance
 public import MinimalityExtra.RobustCriterion
-public import MinimalityExtra.SymmetryLimit
-import MinimalityExtra.CayleyNear
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.FieldSimp
 
 /-!
 # A robust Nopert from a far part and a near part

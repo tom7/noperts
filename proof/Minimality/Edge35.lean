@@ -1,7 +1,6 @@
 module
 
-public import Minimality.B17Bridge
-public import Minimality.WallU36
+public import Minimality.Cell2E36
 
 @[expose] public section
 
@@ -12,8 +11,7 @@ set_option autoImplicit false
 -/
 
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.H24K.SAT
-  Minimality.T24.Kenobi Minimality.Split
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24
 
 namespace Minimality.Edge35
 

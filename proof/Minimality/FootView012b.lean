@@ -1,14 +1,13 @@
 module
 
 public import Minimality.FootView012
+public import Minimality.Type24SAT.K24.CornerOB1
 
 namespace Minimality.FootView012b
 
 open scoped RealInnerProductSpace
-open Finset Matrix Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24.SAT Minimality.T24.Stmt
-open Minimality.T24.Corner Minimality.T24.Kenobi Minimality.T24.Sym
-open Minimality.TailK2Close Minimality.MidAssembly
-open Minimality.GenQuad
+open Finset Matrix Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24.SAT
+open Minimality.TailK2Close
 open Minimality.RimCell Minimality.CoverOB1 Minimality.TailR0Cells Minimality.Frame
 open Minimality.FootView012
 

@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Cell2Tie
+public import Minimality.Cell2LC
 
 @[expose] public section
 
@@ -11,8 +11,7 @@ public import Minimality.Cell2Tie
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC
-open Minimality.LexCell Minimality.H24K.SAT Minimality.C2E9 Minimality.C2CrownA
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24
 
 namespace Minimality.C2E36
 

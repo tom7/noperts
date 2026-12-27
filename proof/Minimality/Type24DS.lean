@@ -1,8 +1,10 @@
 module
-public import Minimality.Type24Corner
-public import Minimality.Prism
 public import Minimality.SlideDS
 public import Minimality.RobustCert
+public import Minimality.EdgePair
+public import Minimality.OctAxis
+public import Minimality.Type10
+public import Minimality.Type16
 
 @[expose] public section
 

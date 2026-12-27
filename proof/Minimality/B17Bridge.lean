@@ -1,19 +1,17 @@
 module
 
-public import Minimality.Wire60
+public import Minimality.ChainTails3
 
 @[expose] public section
 
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.T24.ViewGen
-open Minimality.FootView025 Minimality.FootView012 Minimality.FootView012b Minimality.TailK2Close
-  Minimality.TailK1aClose
+open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell
 open Minimality.H24K.SAT (OB1)
-open Minimality.T24.Corner Minimality.B17
-open Minimality.ChainAssembly Minimality.T24.HC Minimality.T24.Sym
-open Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36 Minimality.CoverOB1
+open Minimality.T24.Corner
+open Minimality.T24.Sym
+open Minimality.CoverOB1
 
 namespace Minimality.B17Bridge
 

@@ -1,7 +1,7 @@
 module
 
+public import MathlibSubset
 public import Minimality.Type29.NeedleTrees
-public import Minimality.Type29.G10Core
 
 /-!
 # Type 29: on the main side with `1 ≤ k` the solid is a needle

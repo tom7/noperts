@@ -13,8 +13,8 @@ set_option autoImplicit false
 namespace Minimality.A584
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.HC Minimality.Split
-open Minimality.T24.Kenobi Minimality.Cell2LC Minimality.H24K.SAT Minimality.AxM
+open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.Split
+open Minimality.AxM
 
 /-! ### Theorem 1, pure core -/
 

@@ -1,7 +1,7 @@
 module
 
-public import Minimality.ViewA
-public import Minimality.ChainAssembly
+public import Minimality.TailK2Close
+public import Minimality.Type24TailCerts
 
 @[expose] public section
 
@@ -16,10 +16,8 @@ set_option linter.unusedSimpArgs false
 namespace Minimality.ChainTails13
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT
-  Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
-  Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
-  Minimality.RimCell Minimality.ChainAssembly
+open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.Frame
+  Minimality.T24.TailCerts Minimality.TailK2Close Minimality.CoverOB1 Minimality.RimCell
 
 private theorem f_expand' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) (i : Fin 7) :
     F.f t (x i) - F.f t (x 1) =

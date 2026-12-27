@@ -1,10 +1,6 @@
 module
 
-public import Minimality.Cell2Up025
-public import Minimality.Type24VVFree
-public import Minimality.Type24TailCerts
-public import Minimality.TailR0Cells
-public import Minimality.TailK2Close
+public import Minimality.Cell2LC
 
 @[expose] public section
 
@@ -17,9 +13,7 @@ set_option autoImplicit false
 -/
 
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC
-open Minimality.LexCell Minimality.H24K.SAT Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36
-open Minimality.ChainAssembly Minimality.TailK2Close Minimality.CoverOB1
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24
 
 namespace Minimality.B17
 

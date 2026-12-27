@@ -1,8 +1,6 @@
 module
-public import Minimality.SignSAT.WitRow
-public import Minimality.SignSAT.TSem
-public import Minimality.Type21SAT.Geom
-public import Minimality.Type21SAT.Par
+public import Minimality.SignSAT.Rule
+public import Minimality.SplitRows
 
 @[expose] public section
 
@@ -28,7 +26,7 @@ set_option linter.concreteInstances false
 set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
+open Minimality Minimality.H21 Minimality.H29.SAT
 namespace Minimality.SignSAT
 variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
 variable {x : Fin 7 → ℝ³}

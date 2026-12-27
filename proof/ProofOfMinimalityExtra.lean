@@ -13,6 +13,7 @@ public import MinimalityExtra.DepthSeparated
 public import MinimalityExtra.MetricIdentities
 public import MinimalityExtra.Merge
 public import MinimalityExtra.RupertStable
+public import MinimalityExtra.RupertNearFewPoints
 public import MinimalityExtra.TestPairs
 public import MinimalityExtra.LemmaAQ
 public import MinimalityExtra.MetricSpin

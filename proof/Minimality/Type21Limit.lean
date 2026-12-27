@@ -1,8 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.Type21Lemmas
-public import Minimality.Type16Limit
+public import Minimality.Type16
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
@@ -10,10 +9,6 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import Mathlib.RingTheory.RegularLocalRing.Defs
-public import Minimality.Sector
-public import Minimality.CaseC09Cross
-public import Minimality.CaseC18Frame
-public import Minimality.Type29K4
 import Mathlib.Topology.GDelta.MetrizableSpace
 
 @[expose] public section

@@ -3,6 +3,7 @@ module
 public import Minimality.SVCCells
 public import Minimality.SVCLex
 public import Minimality.Type29.StageGCells
+public import Minimality.Type29.Hole
 
 @[expose] public section
 

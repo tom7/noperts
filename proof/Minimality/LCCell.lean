@@ -1,8 +1,6 @@
 module
 
 public import Minimality.Cell2LC
-public import Minimality.RimCellClosed
-public import Minimality.EdgeViewLink
 
 @[expose] public section
 
@@ -27,7 +25,7 @@ hypothesis: the four-vector identity `det3_normal` (`N ⊥ e`, `N ⊥ m`) links 
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Kenobi Minimality.T24.HC
+open Finset Minimality Minimality.H21 Minimality.T24.SAT
 
 namespace Minimality.LCCell
 

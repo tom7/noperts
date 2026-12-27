@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.SingularFlex
 public import MinimalityExtra.Hinge
+import Mathlib.Analysis.Calculus.Deriv.Slope
 
 /-!
 # Moves of the vertices that close the contacts of a nopert

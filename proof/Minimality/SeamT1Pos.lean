@@ -1,14 +1,7 @@
 module
 
-public import Minimality.FaceTieBridge
-public import Minimality.ResidueRows
-public import Minimality.FaceCircleClosed
-public import MathlibSubset
+public import Minimality.EdgeTieBridge
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
-public import Minimality.MidAssembly
-public import Minimality.NoCell24
-public import Minimality.ViewSOS
 
 @[expose] public section
 
@@ -17,7 +10,6 @@ open Finset Filter MeasureTheory
 
 namespace Minimality.SeamT1Pos
 open Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.EdgeTieBridge
-  Minimality.FaceTieBridge
 
 variable {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³}
 

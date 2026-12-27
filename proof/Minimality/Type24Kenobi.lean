@@ -1,9 +1,7 @@
 module
 
-public import MathlibSubset
 public import Minimality.LevelChord
-public import Minimality.Type24WallFoot126
-public import Minimality.Type24ViewGen
+public import Minimality.Type24SAT.Facets24
 
 /-!
 # Type24Kenobi
@@ -20,7 +18,7 @@ set_option autoImplicit false
 set_option relaxedAutoImplicit false
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Stmt
+open Finset Minimality Minimality.H21 Minimality.T24.SAT
 
 namespace Minimality.T24.Kenobi
 

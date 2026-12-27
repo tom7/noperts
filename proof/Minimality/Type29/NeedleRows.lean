@@ -1,6 +1,5 @@
 module
 
-public import Minimality.Type29.NeedleMotion
 public import Minimality.Type29.G10Core
 public import Minimality.Type29.NeedleBounds
 

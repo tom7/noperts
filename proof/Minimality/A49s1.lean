@@ -1,24 +1,14 @@
 module
 
+public import MathlibSubset
 public import Minimality.Oct9Par
-public import Minimality.Edge35
-public import Minimality.O38SubC
-public import Minimality.A35
 
 @[expose] public section
 
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.T24.ViewGen
-open Minimality.FootView025 Minimality.FootView012 Minimality.FootView012b Minimality.TailK2Close
-  Minimality.TailK1aClose
-open Minimality.H24K.SAT (OB1)
-open Minimality.T24.Corner Minimality.B17
-open Minimality.ChainAssembly Minimality.T24.HC Minimality.T24.Sym
-open Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36 Minimality.CoverOB1 Minimality.B17Bridge
-open Minimality.O38Pencil Minimality.O38SubC
-open Minimality.A35
+open Finset Minimality
 
 /-!
 # Vectors orthogonal to two others

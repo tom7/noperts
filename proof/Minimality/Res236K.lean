@@ -1,8 +1,7 @@
 module
 
-public import MathlibSubset
 public import Minimality.A20OrbitMirror
-public import Minimality.B17S5
+public import Minimality.Type24VVFree
 
 @[expose] public section
 

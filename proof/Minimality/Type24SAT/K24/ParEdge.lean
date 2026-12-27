@@ -1,8 +1,6 @@
 module
 
-public import Minimality.RimCellClosed
 public import Minimality.Type24SAT.K24.ParLeaves
-public import Minimality.Type24SAT.K24.WallCI
 
 @[expose] public section
 

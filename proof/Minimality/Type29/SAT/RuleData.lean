@@ -2,6 +2,7 @@ module
 
 public import Minimality.SignSAT.TRule
 public import Minimality.Type29.SAT.Shape
+public import Minimality.SilS0XD
 
 @[expose] public section
 

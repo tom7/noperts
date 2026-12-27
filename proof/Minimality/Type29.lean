@@ -1,6 +1,5 @@
 module
-public import Minimality.EdgeView
-public import Minimality.Type08Lemmas
+public import Minimality.Oct9Data
 
 @[expose] public section
 

@@ -4,9 +4,7 @@ public import MinimalityExtra.ThreefoldLoads
 public import MinimalityExtra.ThreefoldNear
 public import MinimalityExtra.ThreefoldViewCover
 import MinimalityExtra.TriakisTetrahedronRigid
-import MinimalityExtra.RigidCover
 import Mathlib.Data.Fin.Tuple.Sort
-import Mathlib.Tactic
 
 /-!
 # From forces to rigid views, for solids with a three-fold axis

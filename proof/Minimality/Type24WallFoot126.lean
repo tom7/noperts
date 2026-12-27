@@ -1,11 +1,6 @@
 module
 
-public import Minimality.Type24HoleStatement
-public import Minimality.Type24BeltCell
-public import Minimality.SplitEdgePlane
-public import Minimality.MonoCorner
-public import MathlibSubset
-public import Minimality.Q4Lex
+public import Minimality.M4Type24
 
 /-!
 # Type 24: the wall line of facet `126` (generic wall lemmas and the pentagon `cellP`)
@@ -33,7 +28,7 @@ set_option relaxedAutoImplicit false
 
 open scoped RealInnerProductSpace Topology
 open Finset Filter
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.RimCell Minimality.T24.HC
+open Minimality Minimality.H21 Minimality.T24.SAT
 
 namespace Minimality.T24.WallFoot126
 

@@ -1,15 +1,11 @@
 module
 
-public import Minimality.Type21Limit
-public import Minimality.Type29K4
 public import Minimality.Type21Lemmas
-public import Minimality.EdgePair
-public import Minimality.RobustAxis
-public import Minimality.OctAxis
-public import Minimality.Type16NF
 public import Minimality.Type16Limit
 public import Minimality.Type29.Bridge
 public import Minimality.Sector
+public import Minimality.CaseC09Cross
+public import Minimality.CaseC18Frame
 
 @[expose] public section
 

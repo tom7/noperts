@@ -1,6 +1,5 @@
 module
 
-public import Minimality.Type29
 public import Minimality.Type16NF
 
 @[expose] public section

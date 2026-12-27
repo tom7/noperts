@@ -1,8 +1,7 @@
 module
 
-public import MathlibSubset
-public import Minimality.CornerEQCert
-public import Minimality.Type24CoverOB1
+public import Minimality.GenericLeaves
+public import Minimality.Type24HiddenCone
 
 @[expose] public section
 

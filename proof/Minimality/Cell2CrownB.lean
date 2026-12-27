@@ -1,7 +1,6 @@
 module
 
-public import Minimality.Cell2E9
-public import Minimality.Type24VVFree
+public import Minimality.M4Type24
 
 @[expose] public section
 
@@ -12,7 +11,7 @@ public import Minimality.Type24VVFree
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24
 
 namespace Minimality.C2E9
 

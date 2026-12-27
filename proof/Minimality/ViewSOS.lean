@@ -1,7 +1,6 @@
 module
 
 public import Minimality.RimCellStar
-public import Minimality.ResidueRows
 
 @[expose] public section
 
@@ -15,7 +14,7 @@ namespace Minimality.ViewSOS
 
 open Finset Matrix
 open scoped RealInnerProductSpace
-open Minimality Minimality.RimCell Minimality.T24.ResidueRows
+open Minimality Minimality.RimCell
 
 /-- **Rank-1 two-view flip**:
 if `w = -(α • ρ₁) + β • ρ₂` with `0 < α`, `0 < β`, `w ≠ 0`,

@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Cell2CrownB
-public import Minimality.ChainAssembly
+public import Minimality.Cell2E9
+public import Minimality.FootView012
+public import Minimality.Type24BeltCell
 
 @[expose] public section
 
@@ -17,8 +18,7 @@ set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC
 open Minimality.Frame Minimality.CoverOB1 Minimality.TailK2Close
-open Minimality.FootView012 Minimality.C2E9 Minimality.ChainAssembly Minimality.LexCell
-open Minimality.H24K.SAT Minimality.T24.Kenobi Minimality.T24.Z0
+open Minimality.FootView012 Minimality.C2E9
 
 namespace Minimality.C2CrownA
 

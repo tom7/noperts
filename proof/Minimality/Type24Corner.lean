@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type24Cap
+public import Minimality.Type24
 
 @[expose] public section
 

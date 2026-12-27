@@ -24,7 +24,6 @@ horizontal plane remain (`mem_lens`).
 @[expose] public section
 
 open scoped RealInnerProductSpace Matrix
-open Minimality hiding cross
 open ConstantWidth MinimalityExtra RobustExist
 
 namespace FlatNopert

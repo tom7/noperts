@@ -1,8 +1,7 @@
 module
 
-public import Minimality.Type24ViewGen
-public import Minimality.Type24CoverK836Cell
-public import Minimality.GenericOrthoFrame
+public import Minimality.CornerFrame
+public import Minimality.M4Type24
 
 /-!
 # Type24TailCerts
@@ -19,9 +18,8 @@ set_option relaxedAutoImplicit false
 set_option maxHeartbeats 1000000
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.CoverOB1.K836Cell
-  Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24 Minimality.T24.M4
-  Minimality.LexCell
+open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.Split Minimality.H21 Minimality.H24.SAT
+  Minimality.T24.SAT Minimality.T24 Minimality.T24.M4
 
 namespace Minimality.T24.TailCerts
 

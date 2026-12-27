@@ -1,8 +1,6 @@
 module
 
-public import MathlibSubset
-public import Minimality.RimCellClosed
-public import Minimality.Type24SAT.K24.WallEG
+public import Minimality.Type24SAT.Facets24
 
 @[expose] public section
 
@@ -25,7 +23,7 @@ open scoped RealInnerProductSpace
 open Finset
 
 namespace Minimality.T24.Par
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.RimCell
+open Minimality Minimality.H21 Minimality.T24.SAT
 
 
 /-- `D` is the quadrilateral `0 4 3 5`: `x 3 - x 0 = al (x 5 - x 0) + be (x 4 - x 0)` with

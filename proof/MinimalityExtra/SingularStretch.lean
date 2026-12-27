@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.SingularLimits
+import Mathlib.Analysis.InnerProductSpace.Adjoint
 
 /-! # Stretched noperts (see `SingularFlexStatements.lean`) -/
 

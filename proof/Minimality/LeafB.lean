@@ -1,7 +1,7 @@
 module
 
 public import Minimality.A100
-public import Minimality.A20OrbitMirror
+public import Minimality.A95
 
 @[expose] public section
 

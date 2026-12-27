@@ -1,9 +1,7 @@
 module
 
 public import Minimality.SilS0XC
-public import Minimality.Type16UW
-public import Minimality.Type21SilD
-public import Minimality.SilS0XB
+public import Minimality.Type16V2Tri
 
 @[expose] public section
 
@@ -24,7 +22,7 @@ open Finset Filter
 
 namespace Minimality
 namespace H16A
-open Minimality.H21 Minimality.H16U Minimality.V2
+open Minimality.H21 Minimality.V2
 
 variable {x : Fin 7 → ℝ³}
 

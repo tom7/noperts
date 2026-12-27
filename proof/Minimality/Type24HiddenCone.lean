@@ -1,7 +1,6 @@
 module
 
 public import Minimality.M4Type24
-public import Minimality.Type24SAT.K24.CornerOB1
 
 /-!
 # Type 24: the hidden-cap cone at vertex `1`

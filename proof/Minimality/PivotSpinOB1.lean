@@ -1,8 +1,6 @@
 module
 
 public import MathlibSubset
-public import Minimality.EdgeView
-public import Minimality.RimCell
 
 /-!
 # Lemma PIV-DC + Spin-DC: pivot triples plus linear-motion tilt items, uniform over the OB1 cone
@@ -23,7 +21,6 @@ namespace Minimality.CornerEQ
 @[expose] public section
 
 open Finset Matrix
-open Minimality.RimCell
 
 theorem trace_pos_sqrt {n : ℕ} (G S : Fin n → Fin n → ℝ)
     (hquad : ∀ r : Fin n → ℝ, r ≠ 0 → 0 < ∑ a, ∑ b, r a * G a b * r b)

@@ -1,7 +1,7 @@
 module
 
-public import MathlibSubset
 public import Minimality.Type24TailHinge
+public import Minimality.Type24TailCerts
 
 @[expose] public section
 

@@ -1,10 +1,8 @@
 module
 
 public import MathlibSubset
+public import Minimality.Tilt
 import Mathlib.Topology.GDelta.MetrizableSpace
-public import Minimality.WedgeClosure
-public import Minimality.TailK1aClose
-public import Minimality.EdgeOnFace
 
 @[expose] public section
 
@@ -28,8 +26,7 @@ set_option linter.unusedSimpArgs false
 namespace Minimality.Circle012Lex
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Filter Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.Frame
-  Minimality.T24.TailCerts Minimality.RimCell
+open Finset Filter Minimality
 
 /-! ### 2. Exact 3-level lex-view bridge (`hasInwardMotion_of_lex3_unimodal`) & `c012:flip_f2-e-` -/
 

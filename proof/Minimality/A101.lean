@@ -1,7 +1,6 @@
 module
 
-public import MathlibSubset
-public import Minimality.A101S6a
+public import Minimality.Type24SAT.Facets24
 
 @[expose] public section
 
@@ -15,7 +14,7 @@ Base `16`, corner `4`, up facets `{3,5,6,7,8}`.
 
 namespace Minimality.A101
 
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24
 
 def rim125046 : ZMod 6 → Fin 7 := ![1, 2, 5, 0, 4, 6]
 theorem rim125046_inj : Function.Injective rim125046 := by decide

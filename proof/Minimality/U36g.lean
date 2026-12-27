@@ -20,8 +20,8 @@ public import Minimality.U36f
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.H24K.SAT
-  Minimality.T24.Kenobi Minimality.Split Minimality.LCCell Minimality.Cell2LC
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.H24K.SAT Minimality.T24.Kenobi
+  Minimality.Split Minimality.LCCell Minimality.Cell2LC
 
 namespace Minimality.U36g
 

@@ -1,11 +1,7 @@
 module
 
-public import MathlibSubset
-public import Minimality.G10Core3
-public import Minimality.LCCell
-public import Minimality.TailK2Close
-public import Minimality.HeadMirrorMid
-public import Minimality.Type24CoverOB1
+public import Minimality.ResidueRows
+public import Minimality.TailK1aClose
 
 /-!
 # Type 24: the signs that `x 3 - x 0 = s (x 4 - x 0) + t (x 5 - x 0)` gives (`lemM`)
@@ -18,8 +14,7 @@ set_option autoImplicit false
 namespace Minimality.AxM
 
 open scoped RealInnerProductSpace Topology
-open Finset Filter Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.HC Minimality.Split
-open Minimality.T24.Kenobi Minimality.Cell2LC Minimality.H24K.SAT
+open Finset Filter Minimality Minimality.H21 Minimality.T24.SAT Minimality.Split
 
 variable {x : Fin 7 → ℝ³}
 

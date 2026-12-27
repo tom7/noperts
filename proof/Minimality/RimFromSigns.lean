@@ -1,15 +1,8 @@
 module
 
 public import Minimality.FaceChordLeaf
-public import Minimality.Type21Ridge
 public import Minimality.Type24SAT.K24.Par2546
-public import Minimality.FaceCircleClosed
-public import Minimality.SlideE
-public import Minimality.EdgeSlide
-public import Minimality.Octahedron
-public import Minimality.OctaTools
-public import Minimality.BadViews
-public import Minimality.Type24SAT.Facets24
+public import Minimality.WallSil
 
 @[expose] public section
 

@@ -16,7 +16,6 @@ largest value `F s₀`, where the outer one is not larger.
 @[expose] public section
 
 open scoped RealInnerProductSpace Matrix
-open Minimality hiding cross
 open ConstantWidth MinimalityExtra
 
 namespace Revolution

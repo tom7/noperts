@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type29NF
+public import MathlibSubset
+public import EuclideanSpaceNotation
 
 @[expose] public section
 

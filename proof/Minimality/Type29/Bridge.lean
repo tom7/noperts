@@ -1,8 +1,9 @@
 module
 
 public import Minimality.Classify
-public import Minimality.Type21Lemmas
 public import Minimality.Type29K4
+public import Minimality.Type29
+public import Minimality.Type29NF
 
 @[expose] public section
 

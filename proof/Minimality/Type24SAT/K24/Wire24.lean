@@ -1,8 +1,6 @@
 module
 
-public import Minimality.Octahedron
-public import Minimality.Type24SAT.K24.ParOffOB1
-public import Minimality.Type29SAT.Mir
+public import Minimality.Type24SAT.Facets24
 
 @[expose] public section
 
@@ -22,7 +20,6 @@ open Finset
 
 namespace Minimality.T24
 open Minimality Minimality.H21 Minimality.T24.SAT
-open Minimality.H29.SAT (mir mir_sub mir_det3 mirFac)
 
 /-- The chirality bracket `[0126]` (negative in the reference orientation of the classes). -/
 noncomputable def chi24 (x : Fin 7 → ℝ³) : ℝ := det3 (x 1 - x 0) (x 2 - x 0) (x 6 - x 0)

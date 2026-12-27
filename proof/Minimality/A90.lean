@@ -1,10 +1,6 @@
 module
 
-public import Minimality.A54
-public import Minimality.A80
-public import Minimality.A79
-public import Minimality.A85
-public import Minimality.A88
+public import Minimality.WallEdges
 
 @[expose] public section
 
@@ -21,10 +17,9 @@ namespace Minimality.A90
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC
-  Minimality.T24.Kenobi Minimality.LexCell Minimality.H24K.SAT Minimality.B17 Minimality.Res236K
-open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts
-  Minimality.T24.Corner Minimality.Frame Minimality.FootView012 Minimality.A635 Minimality.T24.ViewGen
-open Minimality.A65 Minimality.A66 Minimality.A70
+  Minimality.T24.Kenobi Minimality.LexCell Minimality.H24K.SAT Minimality.B17
+open Minimality.TailK2Close Minimality.CoverOB1 Minimality.T24.TailCerts Minimality.T24.Corner
+  Minimality.Frame Minimality.FootView012 Minimality.T24.ViewGen
 
 variable {x : Fin 7 → ℝ³}
 

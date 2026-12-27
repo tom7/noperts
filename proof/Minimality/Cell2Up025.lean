@@ -1,5 +1,5 @@
 module
-public import Minimality.Cell2E36
+public import Minimality.SilS0XA
 
 @[expose] public section
 
@@ -10,9 +10,7 @@ public import Minimality.Cell2E36
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC
-open Minimality.LexCell Minimality.H24K.SAT Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36
-open Minimality.ChainAssembly
+open Minimality Minimality.H21
 
 namespace Minimality.C2Up025
 

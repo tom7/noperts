@@ -1,9 +1,6 @@
 module
 
-public import Minimality.GenQuad
-public import Minimality.Sym24Transport
-public import Minimality.Type24SAT.Facets24
-public import Minimality.EdgeViewLink
+public import Minimality.SilS0XA
 
 @[expose] public section
 
@@ -13,7 +10,7 @@ set_option relaxedAutoImplicit false
 namespace Minimality.E1Endpoint
 
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.LexCell Minimality.T24.Sym
+open Minimality Minimality.H21
 
 /-- A 4-cycle is `RobUni` iff neither opposite pair weakly dominates the other. -/
 theorem robUni_four_of_pairs {z : ZMod 4 → ℝ}

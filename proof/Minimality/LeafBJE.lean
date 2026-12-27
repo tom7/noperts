@@ -1,10 +1,7 @@
 module
 
 public import Minimality.LeafBP0
-public import Minimality.LeafBP4b
 public import Minimality.LeafBP7
-public import Minimality.A46b
-public import Minimality.HB
 
 @[expose] public section
 
@@ -14,10 +11,9 @@ namespace Minimality.LeafB.JE
 
 open scoped RealInnerProductSpace
 open Filter Topology
-open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC
-  Minimality.LexCell Minimality.O38Pencil Minimality.T24.ViewGen Minimality.A100 Minimality.TailK2Close
-  Minimality.T24.Corner Minimality.CoverOB1 Minimality.LeafB.P4b
-  Minimality.Frame Minimality.A66 Minimality.A635 Minimality.C2E36 Minimality.FootView012
+open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC Minimality.LexCell
+  Minimality.O38Pencil Minimality.T24.ViewGen Minimality.A100 Minimality.TailK2Close Minimality.T24.Corner
+  Minimality.CoverOB1 Minimality.Frame Minimality.A66 Minimality.A635 Minimality.C2E36 Minimality.FootView012
 open Minimality.H24K.SAT (OB1)
 
 variable {x : Fin 7 → ℝ³}

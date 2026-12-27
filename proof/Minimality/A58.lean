@@ -214,8 +214,8 @@ theorem k2x_lexAny (F : S0xFac 9 s0x_S24 x) (hO : OB1 x) (hω3 : 0 < omega3 x) (
 
 /-! ## The bare Res236W context -/
 
-open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts
-  Minimality.T24.Corner Minimality.Frame Minimality.FootView012 Minimality.A635
+open Minimality.TailK2Close Minimality.CoverOB1 Minimality.T24.TailCerts Minimality.T24.Corner
+  Minimality.Frame Minimality.FootView012 Minimality.A635
 
 theorem hD4 (F : S0xFac 9 s0x_S24 x) {s t : ℝ} (hCR : CoreRestDomain x F s t)
     (hq : Yf x 3 1 ≤ 1) (hr : Yf x 3 2 ≤ 1) :

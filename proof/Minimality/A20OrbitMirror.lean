@@ -1,6 +1,8 @@
 module
 
 public import Minimality.A20Orbit
+public import Minimality.M4Sym24
+public import Minimality.TailK1aClose
 
 @[expose] public section
 
@@ -19,8 +21,8 @@ Proves:
 
 open scoped RealInnerProductSpace
 open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC Minimality.T24.Kenobi
-open Minimality.LexCell Minimality.H24K.SAT Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36
-open Minimality.ChainAssembly Minimality.TailK2Close Minimality.CoverOB1
+open Minimality.LexCell Minimality.H24K.SAT Minimality.C2E9 Minimality.C2E36
+open Minimality.TailK2Close Minimality.CoverOB1
 open Minimality.TailK1aClose Minimality.T24.Sym Minimality.U36g Minimality.A20
 
 namespace Minimality.A20Mirror

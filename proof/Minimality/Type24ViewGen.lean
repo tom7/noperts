@@ -1,14 +1,7 @@
 module
 
-public import MathlibSubset
-public import Minimality.Type24HoleStatement
 public import Minimality.Type24BeltCell
-public import Minimality.SplitEdgePlane
-public import Minimality.FaceChordEdge
-public import Minimality.Type24ROff
-public import Minimality.RimOrder
-public import Minimality.MonoCorner
-public import Minimality.Q4Lex
+public import Minimality.LexCell
 
 /-!
 # Robust unimodality from comparisons of depths

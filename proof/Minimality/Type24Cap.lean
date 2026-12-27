@@ -1,7 +1,5 @@
 module
 
-public import Minimality.EdgePair
-public import Minimality.OctAxis
 public import Minimality.Type24
 
 @[expose] public section

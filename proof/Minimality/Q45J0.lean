@@ -1,10 +1,10 @@
 module
 
-public import MathlibSubset
 public import Minimality.CornerU
 public import Minimality.FaceChordFac
 public import Minimality.Q45Orient
 public import Minimality.Q45Signs
+public import Minimality.DiagCross
 
 @[expose] public section
 

@@ -16,7 +16,6 @@ outer one, and if both are convex, they are equal.
 @[expose] public section
 
 open scoped RealInnerProductSpace Matrix
-open Minimality hiding cross
 
 namespace ConstantWidth
 

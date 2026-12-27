@@ -1,13 +1,7 @@
 module
 
-public import MathlibSubset
 public import Minimality.CornerFrame
-public import Minimality.PivotSpinOB1
-public import Minimality.Type24HoleStatement
-public import Minimality.Type24BeltCell
-public import Minimality.SplitEdgePlane
-public import Minimality.MonoCorner
-public import Minimality.Q4Lex
+public import Minimality.RimCellConv
 
 /-!
 # The Gram matrix of a corner frame
@@ -23,7 +17,7 @@ namespace Minimality.CoverOB1
 
 open Finset Matrix
 open scoped RealInnerProductSpace
-open Minimality.RimCell Minimality.Frame Minimality.CornerEQ
+open Minimality.RimCell Minimality.Frame
 
 variable {n : ℕ}
 

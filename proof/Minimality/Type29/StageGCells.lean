@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.Hole
+public import Minimality.SilS0XD
 
 /-!
 # Type 29: quantities of the normal form, and the slacks of the facets
@@ -16,7 +16,7 @@ set_option linter.unusedSimpArgs false
 set_option linter.unusedTactic false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29K1
+open Minimality.H21
 
 namespace Minimality.H29
 

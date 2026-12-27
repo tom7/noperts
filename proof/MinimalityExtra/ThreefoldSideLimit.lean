@@ -1,8 +1,6 @@
 module
 
 public import MinimalityExtra.SideRow
-import MinimalityExtra.PassageSymmetry
-import Mathlib.Tactic
 
 /-!
 # The vertices at the sides, for any angle at the apex
