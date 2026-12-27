@@ -417,6 +417,55 @@ theorem ConvPos.image_linear {S : Finset ℝ²} (hS : ConvPos S) (f : ℝ² →�
 coordinate along `u × ez`, scaled by `|u|`). -/
 def tval (u y : ℝ³) : ℝ := u 1 * y 0 - u 0 * y 1
 
+/-- A rotation around the vertical axis that maps the horizontal vector `u` to `r • ey`, where `r` is the length of `u`.
+The map `g` is its planar part. -/
+private theorem exists_rot_to_ey {u : ℝ³} (hu2 : u 2 = 0) (hu : u ≠ 0) :
+    ∃ R ∈ SO3, ∃ (r : ℝ) (g : ℝ² →ₗ[ℝ] ℝ²), 0 < r ∧ r * r = ⟪u, u⟫ ∧
+      (∀ y, R.toEuclideanLin y 0 = tval u y / r) ∧ (∀ y, R.toEuclideanLin y 1 = ⟪y, u⟫ / r) ∧
+      (∀ y, R.toEuclideanLin y 2 = y 2) ∧ (∀ y, proj_xy (R.toEuclideanLin y) = g (proj_xy y)) ∧
+      Function.Injective R.toEuclideanLin ∧ Function.Injective g := by
+  have hr2 : 0 < u 0 ^ 2 + u 1 ^ 2 := by
+    by_contra hc; push Not at hc
+    apply hu; ext i; fin_cases i
+    · show u 0 = 0; nlinarith only [sq_nonneg (u 0), sq_nonneg (u 1), hc]
+    · show u 1 = 0; nlinarith only [sq_nonneg (u 0), sq_nonneg (u 1), hc]
+    · exact hu2
+  obtain ⟨r, hr0, hrr⟩ : ∃ r : ℝ, 0 < r ∧ r * r = u 0 ^ 2 + u 1 ^ 2 :=
+    ⟨_, Real.sqrt_pos.mpr hr2, Real.mul_self_sqrt hr2.le⟩
+  have hcs : (u 1 / r) ^ 2 + (u 0 / r) ^ 2 = 1 := by
+    rw [div_pow, div_pow, ← add_div, add_comm, ← hrr, sq]; exact div_self (mul_pos hr0 hr0).ne'
+  obtain ⟨g, hg⟩ : ∃ g : ℝ² →ₗ[ℝ] ℝ², ∀ s,
+      g s = !₂[u 1 / r * s 0 - u 0 / r * s 1, u 0 / r * s 0 + u 1 / r * s 1] :=
+    ⟨{ toFun := fun s => !₂[u 1 / r * s 0 - u 0 / r * s 1, u 0 / r * s 0 + u 1 / r * s 1]
+       map_add' := fun a b => by ext i; fin_cases i <;> simp <;> ring
+       map_smul' := fun a b => by ext i; fin_cases i <;> simp <;> ring }, fun _ => rfl⟩
+  have hf2 : ∀ y, (rotZ (u 1 / r) (u 0 / r)).toEuclideanLin y 2 = y 2 := fun y => by simp [rotZ_apply]
+  have hgf : ∀ y, proj_xy ((rotZ (u 1 / r) (u 0 / r)).toEuclideanLin y) = g (proj_xy y) := fun y => by
+    ext i; fin_cases i <;> simp [hg, rotZ_apply, proj_xy]
+  have hginj : Function.Injective g := fun a b hab => by
+    rw [hg, hg] at hab
+    have h0 : u 1 / r * a 0 - u 0 / r * a 1 = u 1 / r * b 0 - u 0 / r * b 1 :=
+      congrArg (fun v : ℝ² => v 0) hab
+    have h1 : u 0 / r * a 0 + u 1 / r * a 1 = u 0 / r * b 0 + u 1 / r * b 1 :=
+      congrArg (fun v : ℝ² => v 1) hab
+    ext i; fin_cases i
+    · show a 0 = b 0
+      linear_combination u 1 / r * h0 + u 0 / r * h1 - (a 0 - b 0) * hcs
+    · show a 1 = b 1
+      linear_combination -(u 0 / r) * h0 + u 1 / r * h1 - (a 1 - b 1) * hcs
+  have huu : ⟪u, u⟫ = u 0 ^ 2 + u 1 ^ 2 := by
+    rw [PiLp.inner_apply]; simp [Fin.sum_univ_three, hu2]
+  refine ⟨_, rotZ_mem_SO3 hcs, r, g, hr0, hrr.trans huu.symm, fun y => ?_, fun y => ?_, hf2, hgf,
+    fun a b hab => ?_, hginj⟩
+  · simp only [rotZ_apply, tval]; simp; ring
+  · simp only [rotZ_apply]; simp [PiLp.inner_apply, Fin.sum_univ_three, hu2]; ring
+  · have h := hginj (((hgf a).symm.trans (congrArg proj_xy hab)).trans (hgf b))
+    have h2 : a 2 = b 2 := by rw [← hf2 a, ← hf2 b, hab]
+    ext i; fin_cases i
+    · exact congrArg (fun v : ℝ² => v 0) h
+    · exact congrArg (fun v : ℝ² => v 1) h
+    · exact h2
+
 /-- **The edge-on lemma at any horizontal view `u`** (`hasInwardMotion_edgeOn` after a
 rotation about the vertical axis taking `u` to `ey`). -/
 theorem hasInwardMotion_edgeOn_dir (V : Finset ℝ³) (h : ℝ) (u A B p : ℝ³) (hu2 : u 2 = 0)
@@ -432,49 +481,11 @@ theorem hasInwardMotion_edgeOn_dir (V : Finset ℝ³) (h : ℝ) (u A B p : ℝ³
       0 < det3 (p - B) (y - B) u ∧ 0 < det3 (A - p) (y - p) u)
     (hpAB : ⟪A, u⟫ < ⟪p, u⟫ ∨ ⟪B, u⟫ < ⟪p, u⟫) : HasInwardMotion V := by
   classical
-  have hr2 : 0 < u 0 ^ 2 + u 1 ^ 2 := by
-    by_contra hc; push Not at hc
-    apply hu; ext i; fin_cases i
-    · show u 0 = 0; nlinarith only [sq_nonneg (u 0), sq_nonneg (u 1), hc]
-    · show u 1 = 0; nlinarith only [sq_nonneg (u 0), sq_nonneg (u 1), hc]
-    · exact hu2
-  set r := Real.sqrt (u 0 ^ 2 + u 1 ^ 2) with hr
-  have hr0 : 0 < r := Real.sqrt_pos.mpr hr2
-  have hrr : r * r = u 0 ^ 2 + u 1 ^ 2 := Real.mul_self_sqrt hr2.le
-  set cc := u 1 / r
-  set ss := u 0 / r
-  have hr2' : r ^ 2 = u 0 ^ 2 + u 1 ^ 2 := by rw [sq]; exact hrr
-  have hcs : cc ^ 2 + ss ^ 2 = 1 := by
-    simp only [cc, ss, div_pow]; rw [← add_div, hr2', add_comm]; exact div_self hr2.ne'
-  set R := rotZ cc ss with hR
-  have hRSO : R ∈ SO3 := rotZ_mem_SO3 hcs
-  set f := R.toEuclideanLin with hf
-  have hf0 : ∀ y, f y 0 = tval u y / r := fun y => by
-    simp only [hf, hR, rotZ_apply, tval, cc, ss]; simp; ring
-  have hf1 : ∀ y, f y 1 = ⟪y, u⟫ / r := fun y => by
-    simp only [hf, hR, rotZ_apply, cc, ss]
-    simp [PiLp.inner_apply, Fin.sum_univ_three, hu2]; ring
-  have hf2 : ∀ y, f y 2 = y 2 := fun y => by simp [hf, hR, rotZ_apply]
-  have hfinj : Function.Injective f := fun a b hab => by
-    have h0 := congrArg (fun v : ℝ³ => v 0) hab
-    have h1 := congrArg (fun v : ℝ³ => v 1) hab
-    have h2 := congrArg (fun v : ℝ³ => v 2) hab
-    simp only [hf, hR, rotZ_apply] at h0 h1 h2
-    simp at h0 h1 h2
-    ext i; fin_cases i
-    · show a 0 = b 0
-      have e : (cc ^ 2 + ss ^ 2) * a 0 = (cc ^ 2 + ss ^ 2) * b 0 := by
-        linear_combination cc * h0 + ss * h1
-      rwa [hcs, one_mul, one_mul] at e
-    · show a 1 = b 1
-      have e : (cc ^ 2 + ss ^ 2) * a 1 = (cc ^ 2 + ss ^ 2) * b 1 := by
-        linear_combination -ss * h0 + cc * h1
-      rwa [hcs, one_mul, one_mul] at e
-    · exact h2
+  obtain ⟨R, hRSO, r, g, hr0, -, hf0, hf1, hf2, hgf, -, hginj⟩ := exists_rot_to_ey hu2 hu
+  set f := R.toEuclideanLin
   have hdet : ∀ a b : ℝ³, det3 (f a) (f b) ey = det3 a b u / r := fun a b => by
-    rw [det3_ey]
-    simp only [hf, hR, rotZ_apply, det3, cross, cc, ss]
-    simp [PiLp.inner_apply, Fin.sum_univ_three, hu2]; field_simp; ring
+    rw [det3_ey, hf2, hf2, hf0, hf0]
+    simp [det3, cross, tval, PiLp.inner_apply, Fin.sum_univ_three, hu2]; ring
   have hfsub : ∀ a b : ℝ³, f a - f b = f (a - b) := fun a b => (map_sub f a b).symm
   apply hasInwardMotion_of_hasInwardMotion_image_rotation R hRSO V
   set V' := V.image f with hV'
@@ -483,26 +494,6 @@ theorem hasInwardMotion_edgeOn_dir (V : Finset ℝ³) (h : ℝ) (u A B p : ℝ³
     constructor
     · rintro ⟨⟨z, hz, rfl⟩, hzh⟩; exact ⟨z, ⟨hz, by rwa [hf2] at hzh⟩, rfl⟩
     · rintro ⟨z, ⟨hz, hzh⟩, rfl⟩; exact ⟨⟨z, hz, rfl⟩, by rw [hf2]; exact hzh⟩
-  -- the planar part of `f`
-  set g : ℝ² →ₗ[ℝ] ℝ² :=
-    { toFun := fun s => !₂[cc * s 0 - ss * s 1, ss * s 0 + cc * s 1]
-      map_add' := fun a b => by ext i; fin_cases i <;> simp <;> ring
-      map_smul' := fun a b => by ext i; fin_cases i <;> simp <;> ring } with hg
-  have hgf : ∀ y, proj_xy (f y) = g (proj_xy y) := fun y => by
-    ext i; fin_cases i <;> simp [hg, hf, hR, rotZ_apply, proj_xy]
-  have hginj : Function.Injective g := fun a b hab => by
-    have h0 := congrArg (fun v : ℝ² => v 0) hab
-    have h1 := congrArg (fun v : ℝ² => v 1) hab
-    simp [hg] at h0 h1
-    ext i; fin_cases i
-    · show a 0 = b 0
-      have e : (cc ^ 2 + ss ^ 2) * a 0 = (cc ^ 2 + ss ^ 2) * b 0 := by
-        linear_combination cc * h0 + ss * h1
-      rwa [hcs, one_mul, one_mul] at e
-    · show a 1 = b 1
-      have e : (cc ^ 2 + ss ^ 2) * a 1 = (cc ^ 2 + ss ^ 2) * b 1 := by
-        linear_combination -ss * h0 + cc * h1
-      rwa [hcs, one_mul, one_mul] at e
   have hmemV' : ∀ y ∈ V', ∃ z ∈ V, f z = y := fun y hy => by
     obtain ⟨z, hz, rfl⟩ := mem_image.mp hy; exact ⟨z, hz, rfl⟩
   have hdivlt : ∀ a b : ℝ, a < b → a / r < b / r := fun a b hab => div_lt_div_of_pos_right hab hr0
@@ -2125,68 +2116,20 @@ theorem hasInwardMotion_caseII (V : Finset ℝ³) (h : ℝ) (p q : ℝ³) (hV : 
   classical
   set u := p - q with hu
   have hu2 : u 2 = 0 := by simp [hu, hz]
-  have hr2 : 0 < u 0 ^ 2 + u 1 ^ 2 := by
-    by_contra hc; push Not at hc
-    apply hpq; rw [← sub_eq_zero]; ext i; fin_cases i
-    · show u 0 = 0; nlinarith only [sq_nonneg (u 0), sq_nonneg (u 1), hc]
-    · show u 1 = 0; nlinarith only [sq_nonneg (u 0), sq_nonneg (u 1), hc]
-    · exact hu2
-  set r := Real.sqrt (u 0 ^ 2 + u 1 ^ 2) with hr
-  have hr0 : 0 < r := Real.sqrt_pos.mpr hr2
-  have hrr : r * r = u 0 ^ 2 + u 1 ^ 2 := Real.mul_self_sqrt hr2.le
-  set cc := u 1 / r
-  set ss := u 0 / r
-  have hr2' : r ^ 2 = u 0 ^ 2 + u 1 ^ 2 := by rw [sq]; exact hrr
-  have hcs : cc ^ 2 + ss ^ 2 = 1 := by
-    simp only [cc, ss, div_pow]; rw [← add_div, hr2', add_comm]; exact div_self hr2.ne'
-  set R := rotZ cc ss with hR
-  have hRSO : R ∈ SO3 := rotZ_mem_SO3 hcs
-  set f := R.toEuclideanLin with hf
-  have hf2 : ∀ y, f y 2 = y 2 := fun y => by simp [hf, hR, rotZ_apply]
-  have hfinj : Function.Injective f := fun a b hab => by
-    have h0 := congrArg (fun v : ℝ³ => v 0) hab
-    have h1 := congrArg (fun v : ℝ³ => v 1) hab
-    have h2 := congrArg (fun v : ℝ³ => v 2) hab
-    simp only [hf, hR, rotZ_apply] at h0 h1 h2
-    simp at h0 h1 h2
-    ext i; fin_cases i
-    · show a 0 = b 0
-      have e : (cc ^ 2 + ss ^ 2) * a 0 = (cc ^ 2 + ss ^ 2) * b 0 := by
-        linear_combination cc * h0 + ss * h1
-      rwa [hcs, one_mul, one_mul] at e
-    · show a 1 = b 1
-      have e : (cc ^ 2 + ss ^ 2) * a 1 = (cc ^ 2 + ss ^ 2) * b 1 := by
-        linear_combination -ss * h0 + cc * h1
-      rwa [hcs, one_mul, one_mul] at e
-    · exact h2
+  have hu0 : u ≠ 0 := sub_ne_zero.2 hpq
+  obtain ⟨R, hRSO, r, g, hr0, hrr, hf0, hf1, hf2, hgf, hfinj, hginj⟩ := exists_rot_to_ey hu2 hu0
+  set f := R.toEuclideanLin
   have hfu : f q = f p - r • ey := by
     have hpq' : q = p - u := by rw [hu]; abel
     rw [hpq', map_sub]
     congr 1
-    simp only [hf, hR, rotZ_apply, cc, ss]
     ext i; fin_cases i
-    · simp [ey]; field_simp; ring
-    · simp [ey]; field_simp; linarith only [hrr]
-    · simp [ey, hu2]
-  set g : ℝ² →ₗ[ℝ] ℝ² :=
-    { toFun := fun s => !₂[cc * s 0 - ss * s 1, ss * s 0 + cc * s 1]
-      map_add' := fun a b => by ext i; fin_cases i <;> simp <;> ring
-      map_smul' := fun a b => by ext i; fin_cases i <;> simp <;> ring } with hg
-  have hgf : ∀ y, proj_xy (f y) = g (proj_xy y) := fun y => by
-    ext i; fin_cases i <;> simp [hg, hf, hR, rotZ_apply, proj_xy]
-  have hginj : Function.Injective g := fun a b hab => by
-    have h0 := congrArg (fun v : ℝ² => v 0) hab
-    have h1 := congrArg (fun v : ℝ² => v 1) hab
-    simp [hg] at h0 h1
-    ext i; fin_cases i
-    · show a 0 = b 0
-      have e : (cc ^ 2 + ss ^ 2) * a 0 = (cc ^ 2 + ss ^ 2) * b 0 := by
-        linear_combination cc * h0 + ss * h1
-      rwa [hcs, one_mul, one_mul] at e
-    · show a 1 = b 1
-      have e : (cc ^ 2 + ss ^ 2) * a 1 = (cc ^ 2 + ss ^ 2) * b 1 := by
-        linear_combination -ss * h0 + cc * h1
-      rwa [hcs, one_mul, one_mul] at e
+    · show f u 0 = (r • ey) 0
+      rw [hf0]; simp [ey, tval, mul_comm]
+    · show f u 1 = (r • ey) 1
+      rw [hf1, ← hrr, mul_div_cancel_right₀ _ hr0.ne']; simp [ey]
+    · show f u 2 = (r • ey) 2
+      rw [hf2]; simp [ey, hu2]
   apply hasInwardMotion_of_hasInwardMotion_image_rotation R hRSO V
   set V' := V.image f with hV'
   have hmemV' : ∀ y ∈ V', ∃ z ∈ V, f z = y := fun y hy => by
@@ -2423,7 +2366,9 @@ example : HasInwardMotion ({!₂[2, 0, 0], !₂[1, 2, 0], !₂[-1, 2, 0], !₂[-
     · simp only [Finset.mem_insert, Finset.mem_singleton] at hx
       rcases hx with rfl | rfl | rfl | rfl | rfl <;> simp [ez]
     · simp only [Finset.mem_insert, Finset.mem_singleton] at hx hxF
-      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp_all [ez]
+      rcases hx with rfl | rfl | rfl | rfl | rfl | rfl | rfl
+      iterate 5 exact absurd (by simp) hxF
+      all_goals simp [ez]
 
 end Minimality
 
