@@ -7,13 +7,13 @@ public import MinimalityExtra.OutlineWithOneApex
 /-!
 # Edge shadows in the coefficients of a solid
 
-Proofs of `ShapeRulesForATipAndTwoTriangles`, `SixVerticesWithFourLargeCoefficientsAreLocallyRupert` and `BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert`.
+Proofs of `ShapeRulesForATipAndTwoTriangles` and `BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert`.
 
 - `Sd`: a side of the shadow along an edge, with one end of the edge left out. `sd1`: from a face that is seen from the side. `sd2`: from a visible and a hidden face.
 - `edge_rule`: `EdgeThroughThePlaneOfItsShadowIsLocallyRupert` for seven points, with four such sides. `plane_test`: the condition on the plane, from any normal of it.
 - `top_exists`: The nine faces of `HasFacesAroundTheTip` imply the tenth face `A 0`, `A 1`, `A 2`. So this face is never an extra hypothesis.
 - `rule_far`, `rule_near`, `rule_top`: the three rules, for the indices `0`, `1`, `2`. `rules`: for all indices.
-- `gate`: The face `p j`, `A i`, `A k` is hidden along the edge from `p i` to `A j`, if the coefficients at `P j` are at least `1`. `six_rule`: the first rule in the coefficients at the common point of the three planes.
+- `gate`: when the face `p j`, `A i`, `A k` is hidden along the edge from `p i` to `A j`, in the coefficients at the common point of the three planes. `six_rule`: the first rule in these coefficients. `row_column`: a large row and a large column.
 -/
 
 @[expose] public section
@@ -325,8 +325,8 @@ theorem _root_.MinimalityExtra.shapeRulesForATipAndTwoTriangles : ShapeRulesForA
 
 /-! ## Six vertices -/
 
-/-- The face `p j`, `A i`, `A k` is hidden along the edge from `p i` to `A j`. -/
-theorem gate (S : Shape q n c) (hs : ∑ m, c m < 1) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (h1 : 1 < coef q c j i) (h2 : 1 ≤ coef q c i j) (h3 : 1 ≤ coef q c k j) (h4 : 1 < coef q c i j ∨ 1 < coef q c k j) :
+/-- The condition that the face `p j`, `A i`, `A k` is hidden along the edge from `p i` to `A j`, in the coefficients. -/
+theorem gate (S : Shape q n c) (hs : ∑ m, c m < 1) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (G : 0 < (coef q c k j - 1) * (coef q c j i - 1) * coef q c i k + (coef q c i j - 1) * coef q c j k * coef q c k i) :
     ∑ m, n j m * q j m < n j i := by
   have z : ∀ l, coef q c l l = 0 := fun l => sub_eq_zero.2 (S.diag l).symm
   have s0 := sub_pos.2 hs
@@ -338,11 +338,9 @@ theorem gate (S : Shape q n c) (hs : ∑ m, c m < 1) (hij : i ≠ j) (hjk : j �
   rw [T, S.one, z, (S.face j i hij.symm).2] at vi
   rw [T, S.one, z] at vj
   rw [T, S.one, z, (S.face j k hjk).2] at vk
-  have zi := sub_pos.2 (S.face j i hij.symm).1
   have zk := sub_pos.2 (S.face j k hjk).1
   have Ek := coef_pos S hik
   have Ei := coef_pos S hik.symm
-  have Ejk := coef_pos S hjk
   have si := coef_sum S hij hjk hik
   have sj := coef_sum S hij.symm hik hjk
   have sk := coef_sum S hik.symm hij hjk.symm
@@ -352,47 +350,39 @@ theorem gate (S : Shape q n c) (hs : ∑ m, c m < 1) (hij : i ≠ j) (hjk : j �
   obtain ⟨d, hd⟩ : ∃ d, d = (1 - ∑ m, c m) * (1 - n j i) - Z := ⟨_, rfl⟩
   have ea : coef q c i k * a = (coef q c i j - 1) * Z := by rw [ha]; linear_combination -(1 - ∑ m, c m) * vi + Z * si
   have ed : coef q c k i * d = (coef q c k j - 1) * Z := by rw [hd]; linear_combination -(1 - ∑ m, c m) * vk + Z * sk
-  have a0 : 0 ≤ a := nonneg_of_mul_nonneg_right (by rw [ea]; exact mul_nonneg (by linarith) Z0.le) Ek
-  have d0 : 0 ≤ d := nonneg_of_mul_nonneg_right (by rw [ed]; exact mul_nonneg (by linarith) Z0.le) Ei
   have pos : 0 < d * (coef q c j i - 1) + a * coef q c j k := by
-    rcases h4 with h | h
-    · have : 0 < a := pos_of_mul_pos_right (by rw [ea]; exact mul_pos (by linarith) Z0) Ek.le
-      linarith [mul_nonneg d0 (sub_pos.2 h1).le, mul_pos this Ejk]
-    · have : 0 < d := pos_of_mul_pos_right (by rw [ed]; exact mul_pos (by linarith) Z0) Ei.le
-      linarith [mul_pos this (sub_pos.2 h1), mul_nonneg a0 Ejk.le]
-  refine sub_pos.1 (pos_of_mul_pos_right (a := 1 - ∑ m, c m) ?_ s0.le)
-  refine pos.trans_eq ?_
+    refine pos_of_mul_pos_right (a := coef q c i k * coef q c k i) ((mul_pos G Z0).trans_eq ?_) (mul_pos Ek Ei).le
+    linear_combination -(coef q c i k * (coef q c j i - 1)) * ed - (coef q c k i * coef q c j k) * ea
+  refine sub_pos.1 (pos_of_mul_pos_right (a := 1 - ∑ m, c m) (pos.trans_eq ?_) s0.le)
   rw [ha, hd]
   linear_combination -(1 - ∑ m, c m) * vj + Z * sj
 
 /-- **The first rule at the common point of the three planes.** It does not depend on the tip. -/
-theorem six_rule (hp : LinearIndependent ℝ p) (S : Shape q n c) (hN : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (h1 : 1 < coef q c j i) (h2 : 1 ≤ coef q c i j) (h3 : 1 ≤ coef q c k j)
-    (h4 : 1 < coef q c i j ∨ 1 < coef q c k j) : coef q c i j * (coef q c k i - 1) < coef q c k j * (coef q c i k - 1) := by
+theorem six_rule (hp : LinearIndependent ℝ p) (S : Shape q n c) (hN : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (h1 : 1 < coef q c j i)
+    (G : 0 < (coef q c k j - 1) * (coef q c j i - 1) * coef q c i k + (coef q c i j - 1) * coef q c j k * coef q c k i) : coef q c i j * (coef q c k i - 1) < coef q c k j * (coef q c i k - 1) := by
+  have hs := sum_lt S hij.symm hik hjk h1.le
   have si := coef_sum S hij hjk hik
   have sk := coef_sum S hik.symm hij hjk.symm
-  have s0 : 0 < 1 - ∑ m, c m := pos_of_mul_pos_left (by rw [si]; linarith [coef_pos S hik]) (Shape.R_pos S i).le
-  have key := (rules hp S hN hij hjk hik).1 (by rw [SixVertices.coef] at h1; linarith) (gate S (sub_pos.1 s0) hij hjk hik h1 h2 h3 h4)
+  have key := (rules hp S hN hij hjk hik).1 (by rw [SixVertices.coef] at h1; linarith) (gate S hs hij hjk hik G)
   have ei : q i j = coef q c i j + c j * (∑ m, q i m - 1) := by rw [SixVertices.coef]; ring
   have ek : q k j = coef q c k j + c j * (∑ m, q k m - 1) := by rw [SixVertices.coef]; ring
   rw [ei, ek] at key
-  have := mul_pos s0 (sub_pos.2 key)
+  have := mul_pos (sub_pos.2 hs) (sub_pos.2 key)
   linarith [congrArg (coef q c i j * ·) sk, congrArg (coef q c k j * ·) si]
 
 /-- A large row and a large column. -/
 theorem row_column (hp : LinearIndependent ℝ p) (S : Shape q n c) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (h1 : 1 < coef q c j i) (h1' : 1 < coef q c j k) (h2 : 1 ≤ coef q c i j) (h3 : 1 ≤ coef q c k j)
     (h4 : 1 < coef q c i j ∨ 1 < coef q c k j) : IsLocallyRupert (tipAndTwoTriangles p q) := by
   by_contra hN
-  linarith [six_rule hp S hN hij hjk hik h1 h2 h3 h4, six_rule hp S hN hjk.symm hij.symm hik.symm h1' h3 h2 h4.symm]
-
-/-- A large row and a large pair. -/
-theorem row_pair (hp : LinearIndependent ℝ p) (S : Shape q n c) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (h1 : 1 ≤ coef q c j i) (h1' : 1 ≤ coef q c j k) (h2 : 1 < coef q c i k) (h3 : 1 < coef q c k i) :
-    IsLocallyRupert (tipAndTwoTriangles p q) := by
-  by_contra hN
-  have a := six_rule hp S hN hik hjk.symm hij h3 h2.le h1' (.inl h2)
-  have b1 : 1 < coef q c i j := by
-    have := pos_of_mul_pos_right ((mul_nonneg (zero_le_one.trans h2.le) (sub_nonneg.2 h1)).trans_lt a) (zero_le_one.trans h1')
-    linarith
-  exact hN (row_column hp S hij.symm hik hjk b1 h2 h1 h3.le (.inr h3))
+  have G : ∀ {A B a b u v : ℝ}, 1 < A → 0 < B → 1 ≤ a → 1 ≤ b → 0 < u → 0 < v → 1 < a ∨ 1 < b → 0 < (b - 1) * (A - 1) * u + (a - 1) * B * v := fun hA hB ha hb hu hv h => by
+    have w1 := mul_pos (sub_pos.2 hA) hu
+    have w2 := mul_pos hB hv
+    rcases h with h | h
+    · linarith [mul_nonneg (sub_nonneg.2 hb) w1.le, mul_pos (sub_pos.2 h) w2]
+    · linarith [mul_pos (sub_pos.2 h) w1, mul_nonneg (sub_nonneg.2 ha) w2.le]
+  have pi := coef_pos S hik
+  have pk := coef_pos S hik.symm
+  linarith [six_rule hp S hN hij hjk hik h1 (G h1 (by linarith) h2 h3 pi pk h4), six_rule hp S hN hjk.symm hij.symm hik.symm h1' (G h1' (by linarith) h3 h2 pk pi h4.symm)]
 
 /-- From the tip as the origin back to the six vertices. -/
 theorem of_tip (hs : ∑ m, c m ≠ 1) (h : IsLocallyRupert (tipAndTwoTriangles (fun l => P l - ∑ m, c m • P m) (tipRows b g c))) :
@@ -409,30 +399,6 @@ theorem of_tip (hs : ∑ m, c m ≠ 1) (h : IsLocallyRupert (tipAndTwoTriangles 
     · left; left; exact sub_self _
   · rintro ((rfl | rfl | rfl | rfl) | ⟨l, rfl⟩)
     exacts [⟨_, .inr rfl, sub_self _⟩, ⟨_, .inl (.inl ⟨0, rfl⟩), rfl⟩, ⟨_, .inl (.inl ⟨1, rfl⟩), rfl⟩, ⟨_, .inl (.inl ⟨2, rfl⟩), rfl⟩, ⟨_, .inl (.inr ⟨l, rfl⟩), rfl⟩]
-
-/-- The coefficients for the indices `j`, `j + 1`, `j + 2`. -/
-theorem rows_all (j : Fin 3) : (rows b g j (j + 1) = b j ∧ rows b g j (j + 2) = g j) ∧ (rows b g (j + 1) (j + 2) = b (j + 1) ∧ rows b g (j + 1) j = g (j + 1)) ∧ (rows b g (j + 2) j = b (j + 2) ∧ rows b g (j + 2) (j + 1) = g (j + 2)) := by
-  fin_cases j <;> simp [rows]
-
-theorem _root_.MinimalityExtra.sixVerticesWithFourLargeCoefficientsAreLocallyRupert : SixVerticesWithFourLargeCoefficientsAreLocallyRupert := by
-  intro P b g c j hP h0 hcl hc hs hb hg H
-  have ha : ∀ l, 1 < b l + g l := fun l => by
-    have cases3 : l = j ∨ l = j + 1 ∨ l = j + 2 := by clear * -; revert l j; decide
-    have := (h0 l).1
-    have := (h0 l).2
-    rcases cases3 with rfl | rfl | rfl <;> rcases H with ⟨k1, k2⟩ | ⟨-, -, k1, k2, -⟩ <;> linarith
-  have S := shape_of (faces (fun l => (h0 l).1) (fun l => (h0 l).2) ha hcl hc hs)
-  have hp := independent hP hs.ne
-  have n1 : j + 1 ≠ j := by clear * -; revert j; decide
-  have n2 : j ≠ j + 2 := by clear * -; revert j; decide
-  have n3 : j + 1 ≠ j + 2 := by clear * -; revert j; decide
-  obtain ⟨⟨r1, r2⟩, ⟨r3, r4⟩, r5, r6⟩ := rows_all (b := b) (g := g) j
-  refine of_tip hs.ne ?_
-  rcases H with ⟨k1, k2⟩ | ⟨k1, k2, k3, k4, k5⟩
-  · refine row_pair hp S n1 n2 n3 ?_ ?_ ?_ ?_ <;> rw [coef_tipRows hs.ne]
-    exacts [hb.trans_eq r1.symm, hg.trans_eq r2.symm, k1.trans_eq r3.symm, k2.trans_eq r6.symm]
-  · refine row_column hp S n1 n2 n3 ?_ ?_ ?_ ?_ ?_ <;> simp only [coef_tipRows hs.ne]
-    exacts [k1.trans_eq r1.symm, k2.trans_eq r2.symm, k3.trans_eq r4.symm, k4.trans_eq r5.symm, k5.imp (·.trans_eq r4.symm) (·.trans_eq r5.symm)]
 
 /-! ## A bipyramid -/
 
@@ -478,21 +444,6 @@ theorem ruleRows_all (hp : LinearIndependent ℝ p) : IsLocallyRupert (tipAndTwo
   by_contra hN
   have k := (shapeRulesForATipAndTwoTriangles p _ _ _ hp ruleRows_faces hN 0 1 2 (by decide) (by decide) (by decide)).1 (by norm_num [ruleRows, Fin.sum_univ_three]) (by norm_num [ruleRows, Fin.sum_univ_three])
   norm_num [ruleRows, Fin.sum_univ_three] at k
-
-/-- An example for the first case of `sixVerticesWithFourLargeCoefficientsAreLocallyRupert`. -/
-theorem pair_all (hP : LinearIndependent ℝ P) : IsLocallyRupert (univ.image P ∪ univ.image (fun l => (![1, 2, 1 / 2] : Fin 3 → ℝ) l • P (l + 1) + (![1, 1 / 2, 2] : Fin 3 → ℝ) l • P (l + 2)) ∪ {∑ l, (1 / 4 : ℝ) • P l}) := by
-  refine sixVerticesWithFourLargeCoefficientsAreLocallyRupert P _ _ (fun _ => 1 / 4) 0 hP (fun l => ?_) (fun l => ?_) (fun _ => by norm_num) (by norm_num [Fin.sum_univ_three]) le_rfl le_rfl (.inl ⟨?_, ?_⟩)
-  · fin_cases l <;> norm_num
-  · fin_cases l <;> norm_num [Matrix.vecHead, Matrix.vecTail]
-  · norm_num
-  · norm_num
-
-/-- An example for the second case of `sixVerticesWithFourLargeCoefficientsAreLocallyRupert`. -/
-theorem column_all (hP : LinearIndependent ℝ P) : IsLocallyRupert (univ.image P ∪ univ.image (fun l => (![2, 1 / 2, 3 / 2] : Fin 3 → ℝ) l • P (l + 1) + (![2, 1, 1 / 2] : Fin 3 → ℝ) l • P (l + 2)) ∪ {∑ l, (1 / 4 : ℝ) • P l}) := by
-  refine sixVerticesWithFourLargeCoefficientsAreLocallyRupert P _ _ (fun _ => 1 / 4) 0 hP (fun l => ?_) (fun l => ?_) (fun _ => by norm_num) (by norm_num [Fin.sum_univ_three]) ?_ ?_ (.inr ⟨?_, ?_, ?_, ?_, .inr ?_⟩)
-  · fin_cases l <;> norm_num
-  · fin_cases l <;> norm_num [Matrix.vecHead, Matrix.vecTail]
-  all_goals norm_num
 
 open OutlineWithOneApex in
 /-- An example for `bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert`. -/

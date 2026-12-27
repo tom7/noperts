@@ -10,7 +10,7 @@ The common point of three planes is the origin, as in `SixVertices.lean`. `e i j
 
 - `level`, `level_row`: the values of a plane in the directions `P l`. `dir`: a direction in the coordinates of the tip.
 - `edge_rows`: the heights at a view between `P j` and `P k` where the face `P i`, `A j`, `A k` is hidden. The outline is `P j`, `P k`, `A j`, `A k`.
-- `opens_of_triangle`: an outline with three corners. `corner`, `corner_rows`: the views next to `P k` inside of the cone of the `P l`. The outline is `P k`, `A i`, `A k`, `A j`, or the triangle `P k`, `A i`, `A j`.
+- `opens_of_triangle`: an outline with three corners. `corner`, `pair_corner`, `corner_rows`: the views next to `P k` inside of the cone of the `P l`. The outline is `P k`, `A i`, `A k`, `A j`, or the triangle `P k`, `A i`, `A j`.
 - `end_row`, `end_row_large`: the view `P i`, only for the ties `e i j = 1` and `e j i = 1`.
 - `numbers_first`, `numbers_second`: the contradictions, without geometry.
 - `first`, `every`: the theorem for all orders of the indices.
@@ -320,6 +320,26 @@ theorem corner_limit (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ 
       have := (k.2 (by linarith) hN).2
       rwa [← inner_two, e] at this
 
+/-- **The heights in the direction `P k`**, if `e i j` and `e j i` are larger than `1`. The last condition says which diagonal is higher. -/
+theorem pair_corner (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hN : ¬ Every p q) (hs : ∑ m, c m < 1) (hC : C = (1 - ∑ m, c m)⁻¹ • ∑ m, c m • p m) (hP : ∀ l, P l = p l + C)
+    (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (e1 : 1 < coef q c i j) (e2 : 1 < coef q c j i)
+    (D : 0 ≤ coef q c i j * coef q c j i + coef q c j i * coef q c k j * (coef q c i k - 1) + coef q c i j * coef q c k i * (coef q c j k - 1)) :
+    ⟪P k, P k⟫ ≤ coef q c i j * ⟪P j, P k⟫ + coef q c i k * ⟪P k, P k⟫ ∧ ⟪P k, P k⟫ ≤ coef q c j i * ⟪P i, P k⟫ + coef q c j k * ⟪P k, P k⟫ := by
+  obtain ⟨zi, -, -, i3⟩ := side_levels S hs hij hjk hik
+  obtain ⟨zj, -, -, j3⟩ := side_levels S hs hij.symm hik hjk
+  have h0 : level c (n i) k < 0 := neg_of_mul_neg_right (a := coef q c j k) (by rw [i3]; exact mul_neg_of_neg_of_pos (by linarith) zi) (coef_pos S hjk).le
+  have h1 : level c (n j) k < 0 := neg_of_mul_neg_right (a := coef q c i k) (by rw [j3]; exact mul_neg_of_neg_of_pos (by linarith) zj) (coef_pos S hik).le
+  rcases lt_trichotomy (level c h k) 0 with a | a | a
+  · exact absurd a (corner_limit hp S hh hN hs hC hP hij hjk hik one_pos one_pos h0 (.inl h1) D).1
+  · have T := level_row S hij hjk hik (hh i).2
+    rw [a, mul_zero, add_zero] at T
+    have Tj0 : 0 < level c h j := pos_of_mul_pos_right (T.symm ▸ total_pos S hs hij hjk hik (hh i).2 (hh j).1 (hh k).1.le) (zero_le_one.trans e1.le)
+    have q0 : 0 ≤ |level c h i| / level c h j := by positivity
+    refine (corner_limit hp S hh hN hs hC hP hij hjk hik (α := 1) (β := 1 + |level c h i| / level c h j) one_pos (by linarith) h0 (.inl h1) D).2 (.inr ⟨a, ?_⟩)
+    have : (1 + |level c h i| / level c h j) * level c h j = level c h j + |level c h i| := by rw [add_mul, div_mul_cancel₀ _ Tj0.ne', one_mul]
+    rw [this]; linarith [neg_abs_le (level c h i)]
+  · exact (corner_limit hp S hh hN hs hC hP hij hjk hik one_pos one_pos h0 (.inl h1) D).2 (.inl a)
+
 /-- **The heights in the direction `P k`**, if `e j i` is larger than `1`, and `e i j` or `e k j` is larger than `1` too. -/
 theorem corner_rows (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hN : ¬ Every p q) (hs : ∑ m, c m < 1) (hC : C = (1 - ∑ m, c m)⁻¹ • ∑ m, c m • p m) (hP : ∀ l, P l = p l + C)
     (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (e1 : 1 ≤ coef q c i j) (e2 : 1 < coef q c j i) (e3 : 1 ≤ coef q c i k) (e4 : coef q c k i ≤ 1) (e5 : 1 < coef q c i j ∨ 1 < coef q c k j) :
@@ -342,18 +362,7 @@ theorem corner_rows (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i
     refine neg_of_mul_neg_right (a := coef q c j k) ?_ p1.le
     rw [i3]; exact mul_neg_of_neg_of_pos (by linarith) zi
   rcases e1.lt_or_eq with e1' | e1'
-  · have h1 : level c (n j) k < 0 := by
-      refine neg_of_mul_neg_right (a := coef q c i k) ?_ p2.le
-      rw [j3]; exact mul_neg_of_neg_of_pos (by linarith) zj
-    rcases lt_trichotomy (level c h k) 0 with a | a | a
-    · exact absurd a (corner_limit hp S hh hN hs hC hP hij hjk hik one_pos one_pos h0 (.inl h1) D).1
-    · rw [a, mul_zero, add_zero] at T
-      have Tj0 : 0 < level c h j := pos_of_mul_pos_right (T.symm ▸ Z) (zero_le_one.trans e1)
-      have q0 : 0 ≤ |level c h i| / level c h j := by positivity
-      refine (corner_limit hp S hh hN hs hC hP hij hjk hik (α := 1) (β := 1 + |level c h i| / level c h j) one_pos (by linarith) h0 (.inl h1) D).2 (.inr ⟨a, ?_⟩)
-      have : (1 + |level c h i| / level c h j) * level c h j = level c h j + |level c h i| := by rw [add_mul, div_mul_cancel₀ _ Tj0.ne', one_mul]
-      rw [this]; linarith [neg_abs_le (level c h i)]
-    · exact (corner_limit hp S hh hN hs hC hP hij hjk hik one_pos one_pos h0 (.inl h1) D).2 (.inl a)
+  · exact pair_corner hp S hh hN hs hC hP hij hjk hik e1' e2 D
   · have e5 := e5.resolve_left e1'.symm.le.not_gt
     have a : 0 < level c h k := by
       rw [← e1', one_mul] at T
@@ -482,9 +491,7 @@ theorem first (hp : LinearIndependent ℝ p) (S : Shape q n c) (hij : i ≠ j) (
   have p2 := coef_pos S hik.symm
   have p3 := coef_pos S hjk.symm
   have s1 := coef_sum S hik.symm hij hjk.symm
-  have hs : ∑ m, c m < 1 := by
-    have := coef_sum S hij hjk hik
-    exact sub_pos.1 (pos_of_mul_pos_left (by rw [this]; linarith) (Shape.R_pos S i).le)
+  have hs := sum_lt S hij hjk hik e1
   have s1' := mul_pos (sub_pos.2 hs) (Shape.R_pos S k)
   rw [s1] at s1'
   obtain ⟨C, hC⟩ : ∃ C, C = (1 - ∑ m, c m)⁻¹ • ∑ m, c m • p m := ⟨_, rfl⟩
@@ -540,9 +547,7 @@ theorem every (hp : LinearIndependent ℝ p) (S : Shape q n c) (hij : i ≠ j) (
   obtain ⟨h, hh⟩ := EdgeShadowRules.top_exists S
   have p2 := coef_pos S hik.symm
   have p3 := coef_pos S hjk.symm
-  have hs : ∑ m, c m < 1 := by
-    have := coef_sum S hij hjk hik
-    exact sub_pos.1 (pos_of_mul_pos_left (by rw [this]; linarith) (Shape.R_pos S i).le)
+  have hs := sum_lt S hij hjk hik e1
   obtain ⟨C, hC⟩ : ∃ C, C = (1 - ∑ m, c m)⁻¹ • ∑ m, c m • p m := ⟨_, rfl⟩
   obtain ⟨P, hP⟩ : ∃ P : Fin 3 → ℝ³, ∀ l, P l = p l + C := ⟨_, fun _ => rfl⟩
   have Dp : ∀ l, 0 < ⟪P l, P l⟫ := fun l => real_inner_self_pos.2 (ne_zero hp S.c_pos hs hC hP l)
@@ -582,17 +587,10 @@ theorem rows_six : (rows b g 0 1 = b 0 ∧ rows b g 0 2 = g 0) ∧ (rows b g 1 2
   refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩, ?_, ?_⟩ <;> simp [rows]
 
 theorem _root_.MinimalityExtra.sixVerticesWithAnAnsweredLargeRowAreLocallyRupert : SixVerticesWithAnAnsweredLargeRowAreLocallyRupert := by
-  intro P b g V hP h0 h2 hcl0 hcl1 b0 g0 g1 t b2 hd A h1 h2' h3
+  intro P b g V hP h0 hcl0 hcl1 b0 g0 g1 t b2 hd A h1 h2' h3
   obtain ⟨c, c0, cs, h⟩ := one_tip (fun l => Set.mem_union_left _ (Set.mem_range_self l)) h3
   have B := fun l => (h0 l).1
   have G := fun l => (h0 l).2
-  have ha : ∀ l, 1 < b l + g l := fun l => by
-    fin_cases l
-    · change 1 < b 0 + g 0
-      linarith [G 0]
-    · change 1 < b 1 + g 1
-      linarith [B 1]
-    · exact h2
   have hcl : ∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) < b (l + 1) * g (l + 2) := fun l => by
     fin_cases l
     · exact hcl0
@@ -601,7 +599,7 @@ theorem _root_.MinimalityExtra.sixVerticesWithAnAnsweredLargeRowAreLocallyRupert
       linarith [mul_nonneg (B 0).le (sub_nonneg.2 b2), mul_pos (mul_pos (B 2) (B 0)) (B 1), mul_nonneg (mul_pos (G 2) (G 1)).le (sub_nonneg.2 g0), mul_nonneg (B 0).le (sub_nonneg.2 g1)]
   obtain ⟨⟨r01, r02⟩, ⟨r12, r10⟩, r20, r21⟩ := rows_six (b := b) (g := g)
   have e := fun l m => coef_tipRows (b := b) (g := g) (c := c) cs.ne l m
-  refine of_every cs.ne (every (i := 0) (j := 1) (k := 2) (independent hP cs.ne) (shape_of (faces B G ha hcl c0 cs)) (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_) h1 h2' h
+  refine of_every cs.ne (every (i := 0) (j := 1) (k := 2) (independent hP cs.ne) (shape_of (faces B G hcl c0 cs)) (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ ?_ ?_) h1 h2' h
   · rw [e, r01]; exact b0
   · rw [e, r10]; exact g1
   · rw [e, r02]; exact g0
@@ -614,7 +612,7 @@ theorem _root_.MinimalityExtra.sixVerticesWithAnAnsweredLargeRowAreLocallyRupert
 /-- An example for `sixVerticesWithAnAnsweredLargeRowAreLocallyRupert`: `g 2 ≤ 1`, and two tips. -/
 theorem answered_all (hP : LinearIndependent ℝ P) :
     IsLocallyRupert ({P 0, P 1, P 2, (2 : ℝ) • P 1 + (2 : ℝ) • P 2, (1 / 2 : ℝ) • P 2 + (2 : ℝ) • P 0, (3 / 4 : ℝ) • P 0 + (3 / 4 : ℝ) • P 1} ∪ {∑ l, (1 / 4 : ℝ) • P l, ∑ l, (![1 / 2, 1 / 4, 1 / 5] : Fin 3 → ℝ) l • P l} : Finset ℝ³) := by
-  refine sixVerticesWithAnAnsweredLargeRowAreLocallyRupert P ![2, 1 / 2, 3 / 4] ![2, 2, 3 / 4] _ hP (fun l => by fin_cases l <;> norm_num) (by norm_num [Matrix.cons_val]) (by norm_num [Matrix.cons_val]) (by norm_num [Matrix.cons_val]) (by norm_num) (by norm_num) (by norm_num) (.inr (.inl (by norm_num)))
+  refine sixVerticesWithAnAnsweredLargeRowAreLocallyRupert P ![2, 1 / 2, 3 / 4] ![2, 2, 3 / 4] _ hP (fun l => by fin_cases l <;> norm_num) (by norm_num [Matrix.cons_val]) (by norm_num [Matrix.cons_val]) (by norm_num) (by norm_num) (by norm_num) (.inr (.inl (by norm_num)))
     (by norm_num [Matrix.cons_val]) (.inl (by norm_num [Matrix.cons_val])) (fun l => ?_) (fun l => ?_) fun v hv => ?_
   · fin_cases l <;> simp
   · fin_cases l <;> simp
@@ -630,10 +628,10 @@ theorem answered_all (hP : LinearIndependent ℝ P) :
     · exact .inr ⟨_, fun l => by fin_cases l <;> norm_num, by norm_num [Fin.sum_univ_three], rfl⟩
 
 /-- The six points alone. -/
-theorem six_points (hP : LinearIndependent ℝ P) (h0 : ∀ l, 0 < b l ∧ 0 < g l) (h2 : 1 < b 2 + g 2) (hcl0 : b 0 * b 1 * (1 - b 2) + g 0 * g 2 * (1 - g 1) < b 1 * g 2) (hcl1 : b 1 * b 2 * (1 - b 0) + g 1 * g 0 * (1 - g 2) < b 2 * g 0)
+theorem six_points (hP : LinearIndependent ℝ P) (h0 : ∀ l, 0 < b l ∧ 0 < g l) (hcl0 : b 0 * b 1 * (1 - b 2) + g 0 * g 2 * (1 - g 1) < b 1 * g 2) (hcl1 : b 1 * b 2 * (1 - b 0) + g 1 * g 0 * (1 - g 2) < b 2 * g 0)
     (b0 : 1 ≤ b 0) (g0 : 1 ≤ g 0) (g1 : 1 ≤ g 1) (t : b 0 = 1 ∨ 1 < g 0 ∨ 1 < g 1) (b2 : b 2 ≤ 1) (hd : g 2 ≤ 1 ∨ b 1 * (b 0 - 1) ≤ g 0 * (g 1 - 1)) :
     IsLocallyRupert (univ.image P ∪ univ.image fun l => b l • P (l + 1) + g l • P (l + 2)) := by
-  refine sixVerticesWithAnAnsweredLargeRowAreLocallyRupert P b g _ hP h0 h2 hcl0 hcl1 b0 g0 g1 t b2 hd (fun l => mem_union_left _ (mem_image_of_mem _ (mem_univ l))) (fun l => mem_union_right _ (mem_image_of_mem (fun l => b l • P (l + 1) + g l • P (l + 2)) (mem_univ l))) fun v hv => .inl ?_
+  refine sixVerticesWithAnAnsweredLargeRowAreLocallyRupert P b g _ hP h0 hcl0 hcl1 b0 g0 g1 t b2 hd (fun l => mem_union_left _ (mem_image_of_mem _ (mem_univ l))) (fun l => mem_union_right _ (mem_image_of_mem (fun l => b l • P (l + 1) + g l • P (l + 2)) (mem_univ l))) fun v hv => .inl ?_
   simp only [mem_union, mem_image, mem_univ, true_and] at hv
   rcases hv with ⟨l, rfl⟩ | ⟨l, rfl⟩
   · exact subset_convexHull ℝ _ (.inl ⟨l, rfl⟩)
@@ -641,10 +639,10 @@ theorem six_points (hP : LinearIndependent ℝ P) (h0 : ∀ l, 0 < b l ∧ 0 < g
 
 /-- An example with `g 2 = 3 / 2`, larger than `1`. -/
 theorem four_large (hP : LinearIndependent ℝ P) : IsLocallyRupert (univ.image P ∪ univ.image fun l => (![2, 1 / 2, 1 / 2] : Fin 3 → ℝ) l • P (l + 1) + (![2, 2, 3 / 2] : Fin 3 → ℝ) l • P (l + 2)) := by
-  refine six_points hP (fun l => by fin_cases l <;> norm_num) ?_ ?_ ?_ ?_ ?_ ?_ (.inr (.inl ?_)) ?_ (.inr ?_) <;> norm_num [Matrix.cons_val]
+  refine six_points hP (fun l => by fin_cases l <;> norm_num) ?_ ?_ ?_ ?_ ?_ (.inr (.inl ?_)) ?_ (.inr ?_) <;> norm_num [Matrix.cons_val]
 
 /-- An example where no coefficient is larger than `1`. -/
 theorem three_ones (hP : LinearIndependent ℝ P) : IsLocallyRupert (univ.image P ∪ univ.image fun l => (![1, 3 / 4, 3 / 4] : Fin 3 → ℝ) l • P (l + 1) + (![1, 1, 3 / 4] : Fin 3 → ℝ) l • P (l + 2)) := by
-  refine six_points hP (fun l => by fin_cases l <;> norm_num) ?_ ?_ ?_ ?_ ?_ ?_ (.inl ?_) ?_ (.inl ?_) <;> norm_num [Matrix.cons_val]
+  refine six_points hP (fun l => by fin_cases l <;> norm_num) ?_ ?_ ?_ ?_ ?_ (.inl ?_) ?_ (.inl ?_) <;> norm_num [Matrix.cons_val]
 
 end MinimalityExtra.ThreeLargeEntries

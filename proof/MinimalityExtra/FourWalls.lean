@@ -11,7 +11,7 @@ Proof of `BipyramidWithFourWallsIsLocallyRupert`. The views are `TwoWalls.view x
 - `no_room`, `no_room_vectors`: The inequality at the end of the proof, for numbers and for vectors.
 - `Walls4`: The hypotheses. `Walls4.map`: They do not change under a linear bijection.
 - `Walls4.one_lt_p`, `Walls4.l_le_q`: From the walls it follows that `1 < p` and `l ≤ q`.
-- `Walls4.row_c`, `Walls4.row_v`: Comparisons of heights in two quadrilaterals.
+- `Walls4.row_c`, `Early.row_side`: Comparisons of heights in two quadrilaterals.
 - `not_both_0`, `hill`: In the view along the edge `15` there is one hill if `0` is higher than `6`, or at least as high as `1`.
 - `Walls4.finish`: The theorem for one solid. `room_of_le`: A simple inequality that is enough. `three_walls`: `BipyramidWithThreeWallsIsLocallyRupert` follows.
 -/
@@ -570,11 +570,11 @@ theorem outline_52 (H : Bip x s 5 6 U V) (h : 0 < s * det3 (x 2 - x 5) (x 0 - x 
   simp only [det3, PiLp.sub_apply]; ring
 
 /-- The face `346` is visible in the view `side x r`, if `345` is not hidden. -/
-theorem Walls4.v3_side (W : Walls4 x U V a b c p q m l k r) (H : Bip x s 5 6 U V) (h : 0 ≤ ⟪U 3, side x r⟫) : 0 < ⟪V 3, side x r⟫ := by
+theorem Early.v3_side (W : Early x U V a b) (H : Bip x s 5 6 U V) (h : 0 ≤ ⟪U 3, side x r⟫) : 0 < ⟪V 3, side x r⟫ := by
   have o1 := orient H
   have o0 : det3 (x 2 - x 5) (x 1 - x 5) (x 6 - x 5) ≠ 0 := by
     intro e; rw [e, mul_zero] at o1; exact lt_irrefl _ o1
-  obtain ⟨p', q', c', p0, c0, e⟩ := W.early.direction_34 H
+  obtain ⟨p', q', c', p0, c0, e⟩ := W.direction_34 H
   have hα : det3 (side x r) (x 1 - x 5) (x 6 - x 5) / det3 (x 2 - x 5) (x 1 - x 5) (x 6 - x 5) < 0 := by
     have e1 : det3 (side x r) (x 1 - x 5) (x 6 - x 5) = -det3 (x 1 - x 5) (x 0 - x 5) (x 6 - x 5) := by simp only [side, det3, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
     rw [e1, ← mul_div_mul_left _ _ H.s0]
@@ -600,10 +600,10 @@ theorem Walls4.v3_side (W : Walls4 x U V a b c p q m l k r) (H : Bip x s 5 6 U V
   rw [k2]
   linarith [mul_pos_of_neg_of_neg A0 W.v3n, mul_pos B0 (off' W.b3 6 5)]
 
-/-- In the view `side x r`, `5` is at least as high as `0`. -/
-theorem Walls4.row_v (W : Walls4 x U V a b c p q m l k r) (H : Bip x s 5 6 U V) (hL : ¬ IsLocallyRupert (univ.image x)) : 0 ≤ ⟪side x r, x 5 - x 0⟫ := by
+/-- In the view `side x r`, `5` and `6` are at least as high as `0`. -/
+theorem Early.row_side (W : Early x U V a b) (H : Bip x s 5 6 U V) (v4n : ⟪V 4, x 1 - x 5⟫ < 0) (r0 : 0 ≤ r) (C : Cell x U V (side x r)) (hL : ¬ IsLocallyRupert (univ.image x)) :
+    0 ≤ ⟪side x r, x 5 - x 0⟫ ∧ 0 ≤ ⟪side x r, x 6 - x 0⟫ := by
   have is : ∀ n : ℝ³, ⟪n, side x r⟫ = ⟪n, x 0 - x 1⟫ + r * ⟪n, x 5 - x 1⟫ := fun n => by rw [side, inner_add_right, real_inner_smul_right]
-  have r0 := W.r0
   have u0 : ⟪U 0, side x r⟫ = 0 := by rw [is, on W.a0 0 1, on W.a0 5 1]; ring
   have v0 : ∀ {z}, ⟪V 0, z⟫ < 0 → ⟪V 0, side x r⟫ < 0 ∨ ⟪V 0, side x r⟫ = 0 ∧ ⟪V 0, z⟫ < 0 := fun {z} hz => by
     rw [is, on W.b0 0 1, zero_add]
@@ -613,10 +613,10 @@ theorem Walls4.row_v (W : Walls4 x U V a b c p q m l k r) (H : Bip x s 5 6 U V) 
   have u4 : 0 < ⟪U 4, side x r⟫ := by
     rw [is]; linarith [off' W.a4 0 1, mul_nonneg r0 (off' W.a4 5 1).le]
   have v4 : 0 < ⟪V 4, side x r⟫ := by
-    have := W.v4n H
+    have := v4n
     rw [← neg_sub, inner_neg_right] at this
     rw [is]; linarith [off' W.b4 0 1, mul_nonneg r0 (neg_neg_iff_pos.1 this).le]
-  rcases W.cell with ⟨c2, d2, c3, o⟩ | ⟨c2, d2, o⟩
+  rcases C with ⟨c2, d2, c3, o⟩ | ⟨c2, d2, o⟩
   · have k : side x r ∈ closure {w | HasOutline x w ![5, 3, 6, 0] ∧ 0 ≤ det3 (x 3 - x 5) (x 6 - x 5) w * det3 (x 6 - x 5) (x 3 - x 5) (x 0 - x 5)} := by
       refine near ![-U 0, -U 2, U 3, U 4, -V 0, -V 2, V 3, V 4] _ (x 3 - x 0) ?_ fun w hw =>
         outline_53 H (turn_0 H o) (neg_side' (hw 0)) (neg_side' (hw 1)) (hw 2) (hw 3) (neg_side' (hw 4)) (neg_side' (hw 5)) (hw 6) (hw 7)
@@ -624,7 +624,8 @@ theorem Walls4.row_v (W : Walls4 x U V a b c p q m l k r) (H : Bip x s 5 6 U V) 
       fin_cases i
       exacts [neg_side (.inr ⟨u0, off W.a0 3 0⟩), neg_side (.inl c2), c3.lt_or_eq.imp id fun e => ⟨e.symm, off' W.a3 3 0⟩, .inl u4,
         neg_side (v0 (off W.b0 3 0)), neg_side (.inl d2), .inl (W.v3_side H c3), .inl v4]
-    exact rows (r := ![5, 3, 6, 0]) hL (by decide) k 0 (by decide) 3 (by decide) 5 0 rfl rfl
+    have R := rows (r := ![5, 3, 6, 0]) hL (by decide) k
+    exact ⟨R 0 (by decide) 3 (by decide) 5 0 rfl rfl, R 2 (by decide) 3 (by decide) 6 0 rfl rfl⟩
   · have u1 : ⟪U 1, side x r⟫ < 0 := by rw [is, on W.a1 5 1]; linarith [off W.a1 0 1]
     have v1 : ⟪V 1, side x r⟫ < 0 := by rw [is]; linarith [off W.b1 0 1, mul_nonneg r0 (neg_pos.2 (off W.b1 5 1)).le]
     have k : side x r ∈ closure {w | HasOutline x w ![5, 2, 6, 0] ∧ 0 ≤ det3 (x 2 - x 5) (x 6 - x 5) w * det3 (x 6 - x 5) (x 2 - x 5) (x 0 - x 5)} := by
@@ -634,7 +635,8 @@ theorem Walls4.row_v (W : Walls4 x U V a b c p q m l k r) (H : Bip x s 5 6 U V) 
       fin_cases i
       exacts [neg_side (.inr ⟨u0, off W.a0 2 0⟩), neg_side (.inl u1), c2.lt_or_eq.imp id fun e => ⟨e.symm, off' W.a2 2 0⟩, .inl u4,
         neg_side (v0 (off W.b0 2 0)), neg_side (.inl v1), d2.lt_or_eq.imp id fun e => ⟨e.symm, off' W.b2 2 0⟩, .inl v4]
-    exact rows (r := ![5, 2, 6, 0]) hL (by decide) k 0 (by decide) 3 (by decide) 5 0 rfl rfl
+    have R := rows (r := ![5, 2, 6, 0]) hL (by decide) k
+    exact ⟨R 0 (by decide) 3 (by decide) 5 0 rfl rfl, R 2 (by decide) 3 (by decide) 6 0 rfl rfl⟩
 
 /-! ### The view along the edge `15` -/
 
@@ -775,7 +777,7 @@ theorem Walls4.finish (W : Walls4 x U V a b c p q m l k r) (R : Room a b c p q m
   have eC : x 5 - x 0 = -(x 1 - x 5) - (x 0 - x 1) := by abel
   have es : side x r = (x 0 - x 1) - r • (x 1 - x 5) := by rw [side]; module
   refine no_room_vectors (T := x 1 - x 5) (C := x 0 - x 1) (P := x 6 - x 1) (d := view x t) (τ := c - t) (n := m - q * (1 - t)) (r := r) T0 d0 ht ind hP W.p_pos W.q_pos W.l0 (W.l_le_q H) (by linarith [W.hbc]) W.r0 z0
-    ?_ (by rw [e6, real_inner_comm]; exact low) ?_ ?_ (by rw [← eC, ← es]; exact W.row_v H hL) fun z z0 z1 h1 h2 => R t z at' tb z0 z1 h1 h2
+    ?_ (by rw [e6, real_inner_comm]; exact low) ?_ ?_ (by rw [← eC, ← es]; exact (W.early.row_side H (W.v4n H) W.r0 W.cell hL).1) fun z z0 z1 h1 h2 => R t z at' tb z0 z1 h1 h2
   · have e : x 6 - x 1 = (x 6 - x 5) - (x 1 - x 5) := by abel
     rw [e, inner_sub_right, ht, sub_zero]; exact angle
   · rw [← vc, ← neg_sub, inner_neg_right]; linarith
