@@ -182,6 +182,8 @@ public import MinimalityExtra.AnglesOfABipyramid
 public import MinimalityExtra.FaceParallelToABaseEdge
 public import MinimalityExtra.LargeCoordinates
 public import MinimalityExtra.TipGoesDown
+public import MinimalityExtra.PathInTheBasePlane
+public import MinimalityExtra.LevelOfACorner
 public import MinimalityExtra.WallsInTheOtherOrder
 public import MinimalityExtra.PerpendicularSide
 public import MinimalityExtra.RightAngledTip.NonpositiveProduct
@@ -3427,18 +3429,15 @@ example : MinimalityExtra.OuterFacesOfTricappedNopertsAreVisibleInOneView := Min
 #guard_msgs (whitespace := lax) in #print axioms Minimality.FaceParallelToABaseEdge.ex2_isLocallyRupert
 
 -- A tip and two triangles with coefficients larger than one.
-example : MinimalityExtra.ViewBetweenTwoEdgeViewsIsLocallyRupert := MinimalityExtra.viewBetweenTwoEdgeViewsIsLocallyRupert
-/-- info: 'MinimalityExtra.viewBetweenTwoEdgeViewsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewBetweenTwoEdgeViewsIsLocallyRupert
+example : MinimalityExtra.QuadrilateralViewWithOneHillIsLocallyRupert := MinimalityExtra.quadrilateralViewWithOneHillIsLocallyRupert
+/-- info: 'MinimalityExtra.quadrilateralViewWithOneHillIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.quadrilateralViewWithOneHillIsLocallyRupert
 example : MinimalityExtra.RightAngledTipWithReciprocalLargePairIsLocallyRupert := MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRupert
 /-- info: 'MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRupert
-example : MinimalityExtra.RightAngledTipWithThreeLargeCoefficientsIsLocallyRupert := MinimalityExtra.rightAngledTipWithThreeLargeCoefficientsIsLocallyRupert
-/-- info: 'MinimalityExtra.rightAngledTipWithThreeLargeCoefficientsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipWithThreeLargeCoefficientsIsLocallyRupert
-example : MinimalityExtra.RightAngledTipWithFiveLargeCoefficientsIsLocallyRupert := MinimalityExtra.rightAngledTipWithFiveLargeCoefficientsIsLocallyRupert
-/-- info: 'MinimalityExtra.rightAngledTipWithFiveLargeCoefficientsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipWithFiveLargeCoefficientsIsLocallyRupert
+example : MinimalityExtra.RightAngledTipWithFullLargeRowIsLocallyRupert := MinimalityExtra.rightAngledTipWithFullLargeRowIsLocallyRupert
+/-- info: 'MinimalityExtra.rightAngledTipWithFullLargeRowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipWithFullLargeRowIsLocallyRupert
 example : MinimalityExtra.TipAndTurnedCyclicTriangleIsLocallyRupert := MinimalityExtra.tipAndTurnedCyclicTriangleIsLocallyRupert
 /-- info: 'MinimalityExtra.tipAndTurnedCyclicTriangleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipAndTurnedCyclicTriangleIsLocallyRupert
@@ -3452,8 +3451,10 @@ example : MinimalityExtra.RightAngledTipAndCyclicTriangleIsLocallyRupert := Mini
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCoordinates.threeLarge_isLocallyRupert
 /-- info: 'MinimalityExtra.LargeCoordinates.sixLarge_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCoordinates.sixLarge_isLocallyRupert
-/-- info: 'MinimalityExtra.LargeCoordinates.sixLarge_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCoordinates.sixLarge_isLocallyRupert'
+/-- info: 'MinimalityExtra.LargeCoordinates.tipView_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCoordinates.tipView_isLocallyRupert
+/-- info: 'MinimalityExtra.LargeCoordinates.edgeView_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCoordinates.edgeView_isLocallyRupert
 /-- info: 'MinimalityExtra.LargeCoordinates.sixLarge_view' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCoordinates.sixLarge_view
 
@@ -3562,3 +3563,37 @@ example (d a : ℝ) (h : d = 2 / 7 ∧ a = 11 / 14 ∨ d = 22 / 81 ∧ a = 64 / 
   have b21 := (h2 2 1 (by decide)).2
   simp [Fin.sum_univ_three] at b01 b02 b10 b12 b20 b21
   rcases h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> fin_cases i <;> fin_cases j <;> simp <;> linarith
+
+-- A tetrahedron with three caps: the level of a corner of the base.
+example : MinimalityExtra.TricappedWithHillAtTheLevelOfACornerIsLocallyRupert := MinimalityExtra.tricappedWithHillAtTheLevelOfACornerIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithHillAtTheLevelOfACornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithHillAtTheLevelOfACornerIsLocallyRupert
+example : MinimalityExtra.TricappedWithAnAcuteAngleIsLocallyRupert := MinimalityExtra.tricappedWithAnAcuteAngleIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithAnAcuteAngleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithAnAcuteAngleIsLocallyRupert
+example : MinimalityExtra.TricappedWithTwoCloseOuterFacesIsLocallyRupert := MinimalityExtra.tricappedWithTwoCloseOuterFacesIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithTwoCloseOuterFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoCloseOuterFacesIsLocallyRupert
+/-- info: 'Minimality.LevelOfACorner.ex1_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LevelOfACorner.ex1_isLocallyRupert
+/-- info: 'Minimality.LevelOfACorner.ex1_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LevelOfACorner.ex1_isLocallyRupert'
+/-- info: 'Minimality.LevelOfACorner.ex2_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.LevelOfACorner.ex2_isLocallyRupert
+
+-- A tetrahedron with three caps, seen in a direction in the plane of the base.
+example : MinimalityExtra.TricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert := MinimalityExtra.tricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithCornerAtTheLevelOfTheHubIsLocallyRupert
+example : MinimalityExtra.TricappedWithTwoCornersAtOneLevelIsLocallyRupert := MinimalityExtra.tricappedWithTwoCornersAtOneLevelIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithTwoCornersAtOneLevelIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoCornersAtOneLevelIsLocallyRupert
+example : MinimalityExtra.LevelsInTheBasePlaneOfTricappedNoperts := MinimalityExtra.levelsInTheBasePlaneOfTricappedNoperts
+/-- info: 'MinimalityExtra.levelsInTheBasePlaneOfTricappedNoperts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelsInTheBasePlaneOfTricappedNoperts
+/-- info: 'Minimality.PathInTheBasePlane.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.PathInTheBasePlane.ex_isLocallyRupert
+/-- info: 'Minimality.PathInTheBasePlane.ex_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.PathInTheBasePlane.ex_isLocallyRupert'
+/-- info: 'Minimality.PathInTheBasePlane.level_hub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.PathInTheBasePlane.level_hub

@@ -11,7 +11,7 @@ A vertex `O` moves to a point `T` of the solid, and the other vertices `w` stay.
 - `Areas`, `valley`: `O` is a valley of an outline with one hill, and without `O` there is no new corner. Then `T` is a corner between the same neighbors, or it is hidden.
 - `hidden`: `O` is hidden.
 - `Turns`, `peak`: `O` is a peak, and without `O` there is one new corner. There are four possible outlines.
-- `low`, `low_shape`, `low_P`, `hill_low`: `tipAndTwoTriangles p q` with a lower tip. The coordinates of the directions change by an affine map, so the view of `ViewBetweenTwoEdgeViewsIsLocallyRupert` remains possible.
+- `low`, `low_shape`, `low_P`, `hill_low`: `tipAndTwoTriangles p q` with a lower tip. The coordinates of the directions change by an affine map, so the view of `QuadrilateralViewWithOneHillIsLocallyRupert` remains possible.
 - `pair_low`, `three_low`: right angles at the old tip.
 -/
 
@@ -935,7 +935,7 @@ theorem hill_low {u : ℝ³} (hp : LinearIndependent ℝ p) (S : Shape q n c) (h
   have lt : ∀ a b : ℝ³, ⟪a, u⟫ < ⟪b, u⟫ → ⟪a - ∑ l, t l • p l, (1 - ∑ m, t m) • u⟫ < ⟪b - ∑ l, t l • p l, (1 - ∑ m, t m) • u⟫ := fun a b h => by
     rw [real_inner_smul_right, real_inner_smul_right, inner_sub_left, inner_sub_left]
     exact mul_lt_mul_of_pos_left (sub_lt_sub_right h _) F
-  refine image_low ht (hill_general (low_independent hp ht) (low_shape S h0 ht) (low_top hh h0 ht) hij hjk hik (low_between S hij hjk hik h0 ht B) eu ?_ ?_)
+  refine image_low ht (hill_general (low_independent hp ht) (low_shape S h0 ht) (low_top hh h0 ht) hij hjk hik ((low_between S hij hjk hik h0 ht B).view (low_shape S h0 ht) (low_top hh h0 ht) hij hjk hik) eu ?_ ?_)
   · rw [from_tip_low ht]; exact lt _ _ h1
   · rw [from_tip_low ht, from_tip_low ht]; exact h2.imp (lt _ _) (lt _ _)
 

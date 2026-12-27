@@ -10,8 +10,11 @@ The solid is `tipAndTwoTriangles p q`, as in `CyclicTriangle.lean`. Some of the 
 
 - `side_rev`, `side_near`, `outline_of_sides`: sides that are given by a visible and a hidden face. After a small tilt they form an outline (`HasOutline`).
 - `row`: `ConsecutiveCornersOfAnOutline` for a view next to a given view. The outline is given by the signs of the faces, so no area has to be computed at the view.
-- `Between`, `Between.signs`, `exists_tilt`, `Between.outlines`: the view between two edge views, and the two outlines next to it. `Between.hill`, `hill_general`: one hill.
-- `right_angles`, `three_large`: right angles at the tip.
+- `Model`: the solid with the outer normals of its ten faces.
+- `View`, `View.signs`, `not_both`, `exists_tilt`, `View.outlines`: any view with the outline `p j`, `p k`, `A j`, `A k`, and the two outlines next to it. `View.hill`, `hill_general`: one hill.
+- `Between`, `Between.view`, `edge_view`: examples of such views, between two edge views or along one edge.
+- `crossing`, `high_diagonal`: one inequality for the coefficients decides which diagonal of the outline is higher. Then one comparison of heights is enough.
+- `right_angles`, `three_large`, `row_and_column`, `full_row`: right angles at the tip.
 - `cyc_shape`: a cyclic matrix with `0 < d < a, b` and `1 < d + a + b` always gives the nine faces.
 - `sum_rows`, `of_rows`: one inequality for the three cyclic orders of the indices. The sum has a sign for all lengths and angles.
 - `pentagon_row`, `cyclic_turned`: the outline with five corners. `quad_row`, `exists_view`, `cyclic_aux`: the outline with four corners.
@@ -203,124 +206,240 @@ structure Between (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) (z : ℝ) (r : F
   m2 : r k ≤ P q i k
   tie : r i = P q i i ∨ r j = (1 - z) * P q j j + z * P q k j ∧ r k = (1 - z) * P q j k + z * P q k k
 
-theorem div_one' {R α β y y' : ℝ} (hR : 0 < R) (h : α * y + β * y' = R) : α * (y / R) + β * (y' / R) = 1 := by
-  rw [← mul_div_assoc, ← mul_div_assoc, ← add_div, h, div_self hR.ne']
-
 theorem mean_lt {c s t z y : ℝ} (z0 : 0 ≤ z) (z1 : z ≤ 1) (hs : c ≤ s) (ht : c < t) (h : (1 - z) * s + z * t ≤ y) : c ≤ y := by
   linarith [mul_nonneg (sub_nonneg.2 z1) (sub_nonneg.2 hs), mul_nonneg z0 (sub_nonneg.2 ht.le)]
 
-/-- The facts about the piercing points that are used below. The numbers `α`, `β` belong to the plane of `x 0`, `x 4`, `x 5`, and so on. -/
-theorem piercing (H : Solid x q t f g) (hm : IsOuterNormal x {3, 4, 5} m) (nm : ⟪m, x 3 - x 6⟫ = 1) :
-    ((0 < P q 0 0 ∧ 0 < P q 1 1 ∧ 0 < P q 2 2) ∧ (0 < P q 1 2 ∧ 0 < P q 2 1) ∧ P q 1 1 < P q 2 1 ∧ P q 2 2 < P q 1 2) ∧
-    (∃ e0 e1 e2 : ℝ, 0 < e0 ∧ 0 < e1 ∧ 0 < e2 ∧ P q 0 0 + P q 0 1 + P q 0 2 = 1 + e0 ∧ P q 1 0 + P q 1 1 + P q 1 2 = 1 + e1 ∧ P q 2 0 + P q 2 1 + P q 2 2 = 1 + e2 ∧
-      ⟪m, x 0 - x 6⟫ * P q 0 0 + ⟪m, x 1 - x 6⟫ * P q 0 1 + ⟪m, x 2 - x 6⟫ * P q 0 2 = e0 ∧
-      ⟪m, x 0 - x 6⟫ * P q 1 0 + ⟪m, x 1 - x 6⟫ * P q 1 1 + ⟪m, x 2 - x 6⟫ * P q 1 2 = e1 ∧
-      ⟪m, x 0 - x 6⟫ * P q 2 0 + ⟪m, x 1 - x 6⟫ * P q 2 1 + ⟪m, x 2 - x 6⟫ * P q 2 2 = e2) ∧
-    ((1 - ⟪f 0, x 0 - x 6⟫) * P q 0 0 = 1 ∧ (1 - ⟪f 1, x 1 - x 6⟫) * P q 1 1 = 1 ∧ (1 - ⟪f 2, x 2 - x 6⟫) * P q 2 2 = 1) ∧
-    ((1 - ⟪g 0, x 1 - x 6⟫) * P q 1 1 + (1 - ⟪g 0, x 2 - x 6⟫) * P q 1 2 = 1 ∧ (1 - ⟪g 0, x 1 - x 6⟫) * P q 2 1 + (1 - ⟪g 0, x 2 - x 6⟫) * P q 2 2 = 1) ∧
-    ((1 - ⟪g 1, x 0 - x 6⟫) * P q 0 0 + (1 - ⟪g 1, x 2 - x 6⟫) * P q 0 2 = 1) ∧ (1 - ⟪g 2, x 0 - x 6⟫) * P q 0 0 + (1 - ⟪g 2, x 1 - x 6⟫) * P q 0 1 = 1 := by
-  obtain ⟨⟨R0, R1, R2⟩, -, ⟨-, c12⟩, -, c21⟩ := H.excess
-  obtain ⟨⟨p00, p01, p02⟩, ⟨p10, p11, p12⟩, p20, p21, p22⟩ := H.pos
-  obtain ⟨-, ⟨d0, d1, d2⟩, -⟩ := H.next
-  have g01 : ⟪g 0, x 4 - x 6⟫ = 1 := (same H.g0 (i := 0) (by decide) (by decide)).trans H.ng0
-  have g02 : ⟪g 0, x 5 - x 6⟫ = 1 := (same H.g0 (i := 0) (by decide) (by decide)).trans H.ng0
-  have g10 : ⟪g 1, x 3 - x 6⟫ = 1 := (same H.g1 (i := 1) (by decide) (by decide)).trans H.ng1
-  have g20 : ⟪g 2, x 3 - x 6⟫ = 1 := (same H.g2 (i := 2) (by decide) (by decide)).trans H.ng2
-  have m4 : ⟪m, x 4 - x 6⟫ = 1 := (same hm (i := 3) (by decide) (by decide)).trans nm
-  have m5 : ⟪m, x 5 - x 6⟫ = 1 := (same hm (i := 3) (by decide) (by decide)).trans nm
-  rw [H.a0, comb] at g10 g20 nm
-  rw [H.a1, comb] at g01 m4
-  rw [H.a2, comb] at g02 m5
-  rw [H.ng0] at g01 g02
-  rw [H.ng1] at g10
-  rw [H.ng2] at g20
-  have S : ∀ l, ∑ n, q l n - 1 = q l 0 + q l 1 + q l 2 - 1 := fun l => by rw [Fin.sum_univ_three]
-  simp only [P, S]
-  have key : ∀ {R y0 y1 y2 : ℝ}, 0 < R → R = y0 + y1 + y2 - 1 → y0 / R + y1 / R + y2 / R = 1 + 1 / R := fun {R y0 y1 y2} h e => by
-    have k : y0 + y1 + y2 = R + 1 := by linarith
-    rw [← add_div, ← add_div, k, add_div, div_self h.ne']
-  have key2 : ∀ {R y0 y1 y2 h0 h1 h2 : ℝ}, y0 * h0 + y1 * h1 + y2 * h2 = 1 → h0 * (y0 / R) + h1 * (y1 / R) + h2 * (y2 / R) = 1 / R := fun e => by
-    rw [← mul_div_assoc, ← mul_div_assoc, ← mul_div_assoc, ← add_div, ← add_div]; congr 1; linarith
-  have key3 : ∀ {R φ y : ℝ}, 0 < R → φ * y = R → φ * (y / R) = 1 := fun h e => by rw [← mul_div_assoc, e, div_self h.ne']
-  refine ⟨⟨⟨div_pos p00 R0, div_pos p11 R1, div_pos p22 R2⟩, ⟨div_pos p12 R1, div_pos p21 R2⟩, ?_, ?_⟩,
-    ⟨_, _, _, one_div_pos.2 R0, one_div_pos.2 R1, one_div_pos.2 R2, key R0 rfl, key R1 rfl, key R2 rfl, key2 nm, key2 m4, key2 m5⟩,
-    ⟨key3 R0 (by linarith), key3 R1 (by linarith), key3 R2 (by linarith)⟩, ⟨div_one' R1 (by linarith), div_one' R2 (by linarith)⟩, div_one' R0 (by linarith), div_one' R0 (by linarith)⟩
-  · rw [div_lt_div_iff₀ R1 R2]; linarith
-  · rw [div_lt_div_iff₀ R2 R1]; linarith
+/-! ## The solid with its ten faces -/
 
-/-- The signs of the faces at the view. -/
-theorem Between.signs (B : Between q 0 1 2 z r) (H : Solid x q t f g) (hm : IsOuterNormal x {3, 4, 5} m) (nm : ⟪m, x 3 - x 6⟫ = 1)
-    (hu : u = r 0 • (x 0 - x 6) + r 1 • (x 1 - x 6) + r 2 • (x 2 - x 6)) :
-    (0 < r 1 ∧ 0 < r 2) ∧ (⟪t 0, u⟫ = -r 0 ∧ ⟪t 1, u⟫ < 0 ∧ ⟪t 2, u⟫ < 0) ∧ (0 ≤ ⟪f 0, u⟫ ∧ ⟪f 1, u⟫ ≤ 0 ∧ ⟪f 2, u⟫ ≤ 0) ∧ (⟪g 0, u⟫ ≤ 0 ∧ 0 ≤ ⟪g 1, u⟫ ∧ 0 ≤ ⟪g 2, u⟫) ∧ 0 < ⟪m, u⟫ ∧
-      ¬ (⟪g 1, u⟫ = 0 ∧ ⟪g 2, u⟫ = 0) := by
-  obtain ⟨⟨⟨p00, p11, p22⟩, ⟨p12, p21⟩, o1, o2⟩, ⟨e0, e1, e2, E0, E1, E2, s0, s1, s2, m0', m1', m2'⟩, ⟨f0, f1, f2⟩, ⟨g01, g02⟩, g1, g2⟩ := piercing H hm nm
-  obtain ⟨⟨a1, a2, a3⟩, -, ⟨c0, c1, c2⟩, -⟩ := H.next
-  obtain ⟨⟨t1, t2⟩, ⟨t3, t4⟩, t5, t6⟩ := H.tip
-  have n01 := (less H.g0 (i := 0) (j := 1) (by decide) (by decide)).trans_eq H.ng0
-  have n02 := (less H.g0 (i := 0) (j := 2) (by decide) (by decide)).trans_eq H.ng0
-  have n10 := (less H.g1 (i := 1) (j := 0) (by decide) (by decide)).trans_eq H.ng1
-  have n12 := (less H.g1 (i := 1) (j := 2) (by decide) (by decide)).trans_eq H.ng1
-  have n20 := (less H.g2 (i := 2) (j := 0) (by decide) (by decide)).trans_eq H.ng2
-  have n21 := (less H.g2 (i := 2) (j := 1) (by decide) (by decide)).trans_eq H.ng2
-  have h0 := (less hm (i := 3) (j := 0) (by decide) (by decide)).trans_eq nm
-  have h1 := (less hm (i := 3) (j := 1) (by decide) (by decide)).trans_eq nm
-  have h2 := (less hm (i := 3) (j := 2) (by decide) (by decide)).trans_eq nm
+/-- The solid with the outer normals of its ten faces, and the values of the normals at the three edges of the tip. -/
+structure Model (x : Fin 7 → ℝ³) (q n : Fin 3 → Fin 3 → ℝ) (c h : Fin 3 → ℝ) (t f g : Fin 3 → ℝ³) (m : ℝ³) : Prop where
+  solid : Solid x q t f g
+  shape : Shape q n c
+  det : 0 < det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6)
+  top : IsOuterNormal x {3, 4, 5} m
+  ntop : ⟪m, x 3 - x 6⟫ = 1
+  gn : ∀ i, ⟪g i, x 0 - x 6⟫ = n i 0 ∧ ⟪g i, x 1 - x 6⟫ = n i 1 ∧ ⟪g i, x 2 - x 6⟫ = n i 2
+  fn : ⟪f 0, x 0 - x 6⟫ = 1 - 1 / c 0 ∧ ⟪f 1, x 1 - x 6⟫ = 1 - 1 / c 1 ∧ ⟪f 2, x 2 - x 6⟫ = 1 - 1 / c 2
+  mn : ⟪m, x 0 - x 6⟫ = h 0 ∧ ⟪m, x 1 - x 6⟫ = h 1 ∧ ⟪m, x 2 - x 6⟫ = h 2
+
+theorem exists_model {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hD : 0 < det3 (p 0) (p 1) (p 2)) :
+    ∃ t f g m, Model (pts p q) q n c h t f g m := by
+  obtain ⟨t, f, g, H, gn, fn⟩ := S.solid hD.ne'
+  obtain ⟨m, h1, h2, h3⟩ := exists_top (h := h) (q := q) hD.ne' hh
+  have x0 : pts p q 0 - pts p q 6 = p 0 := sub_zero _
+  have x1 : pts p q 1 - pts p q 6 = p 1 := sub_zero _
+  have x2 : pts p q 2 - pts p q 6 = p 2 := sub_zero _
+  exact ⟨t, f, g, m, H, S, by rw [x0, x1, x2]; exact hD, h1, h2, fun i => by rw [x0, x1, x2]; exact ⟨gn i 0, gn i 1, gn i 2⟩, by rw [x0, x1, x2]; exact ⟨fn 0, fn 1, fn 2⟩,
+    by rw [x0, x1, x2]; exact ⟨h3 0, h3 1, h3 2⟩⟩
+
+theorem sum_three {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (F : Fin 3 → ℝ) : ∑ l, F l = F i + F j + F k := by
+  revert hij hjk hik; fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [Fin.sum_univ_three] <;> ring
+
+theorem Shape.R_pos {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (S : Shape q n c) (l : Fin 3) : 0 < ∑ n, q l n - 1 :=
+  pos_of_mul_pos_right (by rw [S.diag]; exact S.pos l l) (S.c_pos l).le
+
+theorem Shape.P_diag {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (S : Shape q n c) (l : Fin 3) : P q l l = c l := by
+  rw [P, div_eq_iff (Shape.R_pos S l).ne', S.diag]
+
+theorem Shape.P_lt {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (S : Shape q n c) {l m : Fin 3} (h : m ≠ l) : P q m m < P q l m := by
+  rw [Shape.P_diag S, P, lt_div_iff₀ (Shape.R_pos S l)]; exact S.off m l h
+
+theorem P_pos {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (S : Shape q n c) (l m : Fin 3) : 0 < P q l m := div_pos (S.pos l m) (Shape.R_pos S l)
+
+theorem P_mul {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (S : Shape q n c) (l m : Fin 3) : P q l m * (∑ n, q l n - 1) = q l m := div_mul_cancel₀ _ (Shape.R_pos S l).ne'
+
+/-- The value of a plane `F` at the point where the line from the tip to `A l` meets the plane of the `p m`. -/
+theorem plane {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (S : Shape q n c) {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (F : Fin 3 → ℝ) (l : Fin 3) :
+    (1 - F i) * P q l i + (1 - F j) * P q l j + (1 - F k) * P q l k = 1 + (1 - ∑ m, F m * q l m) / (∑ m, q l m - 1) := by
+  have R := (Shape.R_pos S l).ne'
+  have e : ∑ m, q l m = q l i + q l j + q l k := sum_three hij hjk hik _
+  rw [P, P, P, sum_three hij hjk hik fun m => F m * q l m]
+  field_simp
+  rw [e]; ring
+
+/-! ## Views with the outline `p j`, `p k`, `A j`, `A k` -/
+
+/-- The signs of the faces in the direction `∑ l, r l • p l`. The next to last three say this for the faces `p i`, `A j`, `A k` and so on, and the last one for the face `A 0`, `A 1`, `A 2`. -/
+structure View (n : Fin 3 → Fin 3 → ℝ) (c h : Fin 3 → ℝ) (i j k : Fin 3) (r : Fin 3 → ℝ) : Prop where
+  n0 : 0 ≤ r i
+  m0 : r i ≤ c i * ∑ l, r l
+  m1 : c j * ∑ l, r l ≤ r j
+  m2 : c k * ∑ l, r l ≤ r k
+  g0 : ∑ l, n i l * r l ≤ 0
+  g1 : 0 ≤ ∑ l, n j l * r l
+  g2 : 0 ≤ ∑ l, n k l * r l
+  top : 0 < ∑ l, h l * r l
+
+theorem View.sum_pos {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fin 3} (V : View n c h i j k r) (hc : ∀ l, 0 < c l) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) : 0 < ∑ l, r l := by
+  obtain ⟨n0, m0, m1, m2, -, -, -, top⟩ := V
+  have s0 : 0 ≤ ∑ l, r l := nonneg_of_mul_nonneg_right (n0.trans m0) (hc i)
+  refine s0.lt_of_ne fun e => ?_
+  rw [← e, mul_zero] at m0 m1 m2
+  rw [sum_three hij hjk hik r] at e
+  rw [sum_three hij hjk hik fun l => h l * r l, show r i = 0 by linarith, show r j = 0 by linarith, show r k = 0 by linarith] at top
+  simp at top
+
+theorem View.pos {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fin 3} (V : View n c h i j k r) (hc : ∀ l, 0 < c l) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) : 0 < r j ∧ 0 < r k :=
+  have s := V.sum_pos hc hij hjk hik
+  ⟨(mul_pos (hc j) s).trans_le V.m1, (mul_pos (hc k) s).trans_le V.m2⟩
+
+theorem View.perm {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {π : Equiv.Perm (Fin 3)} (V : View n c h (π 0) (π 1) (π 2) r) : View (fun i j => n (π i) (π j)) (c ∘ π) (h ∘ π) 0 1 2 (r ∘ π) := by
+  have e : ∑ l, (r ∘ π) l = ∑ l, r l := Equiv.sum_comp π r
+  have e' : ∀ F : Fin 3 → ℝ, ∑ l, F (π l) * (r ∘ π) l = ∑ l, F l * r l := fun F => Equiv.sum_comp π fun l => F l * r l
+  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩ := V
+  exact ⟨h1, by rw [e]; exact h2, by rw [e]; exact h3, by rw [e]; exact h4, by rw [e' (n (π 0))]; exact h5, by rw [e' (n (π 1))]; exact h6, by rw [e' (n (π 2))]; exact h7, (h8.trans_eq (e' h).symm)⟩
+
+/-- A view between the directions from `p i` to `A j` and from `p i` to `A k`. -/
+theorem Between.view {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fin 3} (B : Between q i j k z r) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1)
+    (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) : View n c h i j k r := by
   obtain ⟨z0, z1, sum, b0, b0', l1, b1, l2, b2, tie⟩ := B
-  have r1 : P q 1 1 ≤ r 1 := mean_lt z0 z1 le_rfl o1 l1
-  have r2 : P q 2 2 ≤ r 2 := by
-    refine mean_lt (z := 1 - z) (s := P q 2 2) (t := P q 1 2) (by linarith) (by linarith) le_rfl o2 (by linarith)
-  have r1' := p11.trans_le r1
-  have r2' := p22.trans_le r2
-  have G1 : ⟪g 1, u⟫ = (1 - ⟪g 1, x 0 - x 6⟫) * (P q 0 0 - r 0) + (1 - ⟪g 1, x 2 - x 6⟫) * (P q 0 2 - r 2) := by
-    rw [hu, comb, H.ng1]; linear_combination sum - g1
-  have G2 : ⟪g 2, u⟫ = (1 - ⟪g 2, x 0 - x 6⟫) * (P q 0 0 - r 0) + (1 - ⟪g 2, x 1 - x 6⟫) * (P q 0 1 - r 1) := by
-    rw [hu, comb, H.ng2]; linear_combination sum - g2
-  have k1 := mul_nonneg (sub_pos.2 n10).le (sub_nonneg.2 b0')
-  have k2 := mul_nonneg (sub_pos.2 n12).le (sub_nonneg.2 b2)
-  have k3 := mul_nonneg (sub_pos.2 n20).le (sub_nonneg.2 b0')
-  have k4 := mul_nonneg (sub_pos.2 n21).le (sub_nonneg.2 b1)
-  refine ⟨⟨r1', r2'⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_, ?_⟩
+  have s : ∑ l, r l = 1 := (sum_three hij hjk hik r).trans sum
+  have F0 : ∀ F : Fin 3 → ℝ, ∑ l, F l * r l = 1 - ((1 - F i) * r i + (1 - F j) * r j + (1 - F k) * r k) := fun F => by
+    rw [sum_three hij hjk hik fun l => F l * r l]; linear_combination sum
+  -- a point `A l` in the plane `F`
+  have on : ∀ (F : Fin 3 → ℝ) l, ∑ m, F m * q l m = 1 → (1 - F i) * P q l i + (1 - F j) * P q l j + (1 - F k) * P q l k = 1 := fun F l e => by
+    rw [plane S hij hjk hik, e, sub_self, zero_div, add_zero]
+  have tot : ∀ l, P q l i + P q l j + P q l k = 1 + 1 / (∑ m, q l m - 1) := fun l => by simpa using plane S hij hjk hik (fun _ => 0) l
+  have E := fun l => one_div_pos.2 (Shape.R_pos S l)
+  have r1 : P q j j ≤ r j := mean_lt z0 z1 le_rfl (Shape.P_lt S hjk) l1
+  have r2 : P q k k ≤ r k := mean_lt (z := 1 - z) (t := P q j k) (by linarith) (by linarith) le_rfl (Shape.P_lt S hjk.symm) (by linarith)
+  have a1 := on (n i) j (S.face i j hij).2
+  have a2 := on (n i) k (S.face i k hik).2
+  have a3 := on (n j) i (S.face j i hij.symm).2
+  have a4 := on (n k) i (S.face k i hik.symm).2
+  have h0 := on h i (hh i).2
+  have h1 := on h j (hh j).2
+  have h2 := on h k (hh k).2
+  rw [S.one] at a1 a2 a3 a4
+  refine ⟨b0, by rw [s, ← Shape.P_diag S]; linarith, by rw [s, ← Shape.P_diag S]; linarith, by rw [s, ← Shape.P_diag S]; linarith, ?_, ?_, ?_, ?_⟩
+  · rw [F0, S.one]
+    linarith [mul_nonneg (sub_pos.2 (S.face i j hij).1).le (sub_nonneg.2 l1), mul_nonneg (sub_pos.2 (S.face i k hik).1).le (sub_nonneg.2 l2), congrArg ((1 - z) * ·) a1, congrArg (z * ·) a2]
+  · rw [F0, S.one]
+    linarith [mul_nonneg (sub_pos.2 (S.face j i hij.symm).1).le (sub_nonneg.2 b0'), mul_nonneg (sub_pos.2 (S.face j k hjk).1).le (sub_nonneg.2 b2)]
+  · rw [F0, S.one]
+    linarith [mul_nonneg (sub_pos.2 (S.face k i hik.symm).1).le (sub_nonneg.2 b0'), mul_nonneg (sub_pos.2 (S.face k j hjk.symm).1).le (sub_nonneg.2 b1)]
+  · rw [F0]
+    have hi := sub_pos.2 (hh i).1
+    have hj := sub_pos.2 (hh j).1
+    have hk := sub_pos.2 (hh k).1
+    rcases tie with tie | ⟨tie1, tie2⟩
+    · rw [tie]
+      have := tot i
+      have := E i
+      rcases b1.lt_or_eq with b1 | b1
+      · linarith [mul_pos hj (sub_pos.2 b1), mul_nonneg hk.le (sub_nonneg.2 b2)]
+      · linarith [mul_pos hk (by linarith : 0 < P q i k - r k), congrArg ((1 - h j) * ·) b1]
+    · have ri : r i = (1 - z) * P q j i + z * P q k i - ((1 - z) * (1 / (∑ m, q j m - 1)) + z * (1 / (∑ m, q k m - 1))) := by
+        linear_combination sum - tie1 - tie2 - (1 - z) * tot j - z * tot k
+      have m : 0 < (1 - z) * (1 / (∑ m, q j m - 1)) + z * (1 / (∑ m, q k m - 1)) := by
+        rcases z1.lt_or_eq with z1 | z1
+        · exact add_pos_of_pos_of_nonneg (mul_pos (by linarith) (E j)) (mul_nonneg z0 (E k).le)
+        · rw [z1]; linarith [E k]
+      have e : 1 - ((1 - h i) * r i + (1 - h j) * r j + (1 - h k) * r k) = (1 - h i) * ((1 - z) * (1 / (∑ m, q j m - 1)) + z * (1 / (∑ m, q k m - 1))) := by
+        rw [ri, tie1, tie2]; linear_combination -(1 - z) * h1 - z * h2
+      rw [e]; exact mul_pos hi m
+
+/-- The direction from `p i` to `A j`. The two conditions say that it is on the right side of the faces `p j`, `p k`, `A i` and `p j`, `A i`, `A k`. -/
+theorem edge_view {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fin 3} (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1)
+    (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (h1 : 1 ≤ q j i) (h2 : q j i - 1 ≤ c i * (∑ m, q j m - 1)) (h3 : n j i ≤ ∑ m, n j m * q j m) :
+    View n c h i j k fun m => q j m - if m = i then 1 else 0 := by
+  have s : ∑ m, (q j m - if m = i then 1 else 0) = ∑ m, q j m - 1 := by simp
+  have e : ∀ F : Fin 3 → ℝ, ∑ m, F m * (q j m - if m = i then 1 else 0) = ∑ m, F m * q j m - F i := fun F => by simp [mul_sub]
+  constructor
+  · simp [h1]
+  · rw [s]; simpa using h2
+  · rw [s, S.diag]; simp [hij.symm]
+  · rw [s]; simpa [hik.symm] using (S.off k j hjk.symm).le
+  · rw [e, (S.face i j hij).2, S.one, sub_self]
+  · rw [e]; linarith
+  · rw [e, (S.face k j hjk.symm).2]; linarith [(S.face k i hik.symm).1]
+  · rw [e, (hh j).2]; linarith [(hh i).1]
+
+section
+variable {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ}
+
+/-- The signs of the faces, with normals. -/
+theorem View.signs (V : View n c h 0 1 2 r) (M : Model x q n c h t f g m) (hu : u = r 0 • (x 0 - x 6) + r 1 • (x 1 - x 6) + r 2 • (x 2 - x 6)) :
+    (0 < r 1 ∧ 0 < r 2) ∧ (⟪t 0, u⟫ = -r 0 ∧ ⟪t 1, u⟫ < 0 ∧ ⟪t 2, u⟫ < 0) ∧ (0 ≤ ⟪f 0, u⟫ ∧ ⟪f 1, u⟫ ≤ 0 ∧ ⟪f 2, u⟫ ≤ 0) ∧ (⟪g 0, u⟫ ≤ 0 ∧ 0 ≤ ⟪g 1, u⟫ ∧ 0 ≤ ⟪g 2, u⟫) ∧ 0 < ⟪m, u⟫ := by
+  obtain ⟨r1, r2⟩ := V.pos M.shape.c_pos (by decide) (by decide) (by decide)
+  obtain ⟨H, S, -, -, -, gn, ⟨f0, f1, f2⟩, m0, m1, m2⟩ := M
+  obtain ⟨⟨a1, a2, a3⟩, -⟩ := H.next
+  obtain ⟨⟨t1, t2⟩, ⟨t3, t4⟩, t5, t6⟩ := H.tip
+  obtain ⟨-, v1, v2, v3, v4, v5, v6, v7⟩ := V
+  rw [Fin.sum_univ_three] at v1 v2 v3 v4 v5 v6 v7
+  have dv : ∀ l, r l / c l * c l = r l := fun l => div_mul_cancel₀ _ (S.c_pos l).ne'
+  have ev : ∀ i, ⟪g i, u⟫ = n i 0 * r 0 + n i 1 * r 1 + n i 2 * r 2 := fun i => by rw [hu, comb, (gn i).1, (gn i).2.1, (gn i).2.2]; ring
+  refine ⟨⟨r1, r2⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ⟨?_, ?_, ?_⟩, ?_⟩
   · rw [hu, comb, H.nt0, t1, t2]; ring
   · rw [hu, comb, H.nt1, t3, t4]; linarith
   · rw [hu, comb, H.nt2, t5, t6]; linarith
-  · rw [hu, comb, H.nf0, a1]
-    linarith [mul_nonneg (sub_pos.2 c0).le (sub_nonneg.2 b0')]
-  · rw [hu, comb, H.nf1, a2]
-    linarith [mul_nonneg (sub_pos.2 c1).le (sub_nonneg.2 r1)]
-  · rw [hu, comb, H.nf2, a3]
-    linarith [mul_nonneg (sub_pos.2 c2).le (sub_nonneg.2 r2)]
-  · rw [hu, comb, H.ng0]
-    have j1 := mul_nonneg (sub_pos.2 n01).le (sub_nonneg.2 l1)
-    have j2 := mul_nonneg (sub_pos.2 n02).le (sub_nonneg.2 l2)
-    have j3 : r 0 * 1 + r 1 * ⟪g 0, x 1 - x 6⟫ + r 2 * ⟪g 0, x 2 - x 6⟫ =
-        -((1 - ⟪g 0, x 1 - x 6⟫) * (r 1 - ((1 - z) * P q 1 1 + z * P q 2 1)) + (1 - ⟪g 0, x 2 - x 6⟫) * (r 2 - ((1 - z) * P q 1 2 + z * P q 2 2))) := by
-      linear_combination sum - (1 - z) * g01 - z * g02
-    linarith
-  · rw [G1]; exact add_nonneg k1 k2
-  · rw [G2]; exact add_nonneg k3 k4
-  · rw [hu, comb]
-    rcases tie with tie | ⟨tie1, tie2⟩
-    · have : r 0 * ⟪m, x 0 - x 6⟫ + r 1 * ⟪m, x 1 - x 6⟫ + r 2 * ⟪m, x 2 - x 6⟫ = (1 - ⟪m, x 1 - x 6⟫) * (P q 0 1 - r 1) + (1 - ⟪m, x 2 - x 6⟫) * (P q 0 2 - r 2) := by
-        linear_combination sum + (⟪m, x 0 - x 6⟫ - 1) * tie + m0' - s0
-      rw [this]
-      rcases b1.lt_or_eq with b1 | b1
-      · exact add_pos_of_pos_of_nonneg (mul_pos (by linarith) (by linarith)) (mul_nonneg (by linarith) (by linarith))
-      · exact add_pos_of_nonneg_of_pos (mul_nonneg (by linarith) (by linarith)) (mul_pos (by linarith) (by linarith))
-    · have : r 0 * ⟪m, x 0 - x 6⟫ + r 1 * ⟪m, x 1 - x 6⟫ + r 2 * ⟪m, x 2 - x 6⟫ = (1 - ⟪m, x 0 - x 6⟫) * ((1 - z) * e1 + z * e2) := by
-        linear_combination ⟪m, x 0 - x 6⟫ * sum + (⟪m, x 1 - x 6⟫ - ⟪m, x 0 - x 6⟫) * tie1 + (⟪m, x 2 - x 6⟫ - ⟪m, x 0 - x 6⟫) * tie2 + (1 - z) * m1' + z * m2' -
-          ⟪m, x 0 - x 6⟫ * ((1 - z) * s1 + z * s2)
-      rw [this]
-      refine mul_pos (by linarith) ?_
-      rcases z1.lt_or_eq with z1 | z1
-      · exact add_pos_of_pos_of_nonneg (mul_pos (by linarith) E1) (mul_nonneg z0 E2.le)
-      · rw [z1]; linarith
-  · rintro ⟨w1, w2⟩
-    rw [G1] at w1
-    rw [G2] at w2
-    have v1 : P q 0 2 - r 2 = 0 := (mul_eq_zero.1 (by linarith : (1 - ⟪g 1, x 2 - x 6⟫) * (P q 0 2 - r 2) = 0)).resolve_left (by linarith)
-    have v2 : P q 0 1 - r 1 = 0 := (mul_eq_zero.1 (by linarith : (1 - ⟪g 2, x 1 - x 6⟫) * (P q 0 1 - r 1) = 0)).resolve_left (by linarith)
-    have v3 : P q 0 0 - r 0 = 0 := (mul_eq_zero.1 (by linarith : (1 - ⟪g 1, x 0 - x 6⟫) * (P q 0 0 - r 0) = 0)).resolve_left (by linarith)
-    linarith
+  · rw [hu, comb, H.nf0, a1, f0]
+    have := (div_le_iff₀' (S.c_pos 0)).2 v1
+    linarith [show r 0 * (1 / c 0) = r 0 / c 0 by ring]
+  · rw [hu, comb, H.nf1, a2, f1]
+    have := (le_div_iff₀' (S.c_pos 1)).2 v2
+    linarith [show r 1 * (1 / c 1) = r 1 / c 1 by ring]
+  · rw [hu, comb, H.nf2, a3, f2]
+    have := (le_div_iff₀' (S.c_pos 2)).2 v3
+    linarith [show r 2 * (1 / c 2) = r 2 / c 2 by ring]
+  · rw [ev]; exact v4
+  · rw [ev]; exact v5
+  · rw [ev]; exact v6
+  · rw [hu, comb, m0, m1, m2]; linarith
+
+theorem cramer (a b c u : ℝ³) : det3 a b c • u = det3 u b c • a + det3 a u c • b + det3 a b u • c := by
+  ext l
+  fin_cases l <;> simp [det3] <;> ring
+
+/-- The faces `x 1`, `x 3`, `x 5` and `x 2`, `x 3`, `x 4` are opposite faces at the corner `x 3`. So they are not both edge-on if the other two faces at `x 3` have these signs. -/
+theorem not_both (M : Model x q n c h t f g m) (h0 : 0 ≤ ⟪f 0, u⟫) (h1 : 0 < ⟪m, u⟫) : ¬ (⟪g 1, u⟫ = 0 ∧ ⟪g 2, u⟫ = 0) := by
+  rintro ⟨e1, e2⟩
+  obtain ⟨H, S, hD, hm, nm, -⟩ := M
+  have D : det3 (x 1 - x 3) (x 5 - x 3) (x 3 - x 6) ≠ 0 := by
+    have k : q 0 0 * q 2 2 < q 0 2 * q 2 0 := by
+      have k1 := S.off 0 2 (by decide)
+      have k2 := S.off 2 0 (by decide)
+      have R0 := Shape.R_pos S 0
+      have R2 := Shape.R_pos S 2
+      have := mul_lt_mul'' k1 k2 (mul_pos (S.c_pos 0) R2).le (mul_pos (S.c_pos 2) R0).le
+      rw [← S.diag 0, ← S.diag 2]; linarith
+    have e1 : x 1 - x 3 = (-q 0 0) • (x 0 - x 6) + (1 - q 0 1) • (x 1 - x 6) + (-q 0 2) • (x 2 - x 6) := by rw [show x 1 - x 3 = (x 1 - x 6) - (x 3 - x 6) by abel, H.a0]; module
+    have e2 : x 5 - x 3 = (q 2 0 - q 0 0) • (x 0 - x 6) + (q 2 1 - q 0 1) • (x 1 - x 6) + (q 2 2 - q 0 2) • (x 2 - x 6) := by rw [show x 5 - x 3 = (x 5 - x 6) - (x 3 - x 6) by abel, H.a0, H.a2]; module
+    have e : det3 (x 1 - x 3) (x 5 - x 3) (x 3 - x 6) = (q 0 0 * q 2 2 - q 0 2 * q 2 0) * det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6) := by
+      rw [e1, e2, H.a0, det_lin]; ring
+    rw [e]; exact mul_ne_zero (by linarith) hD.ne'
+  have C := cramer (x 1 - x 3) (x 5 - x 3) (x 3 - x 6) u
+  have g13 : ⟪g 1, x 3 - x 6⟫ = 1 := (same H.g1 (i := 1) (by decide) (by decide)).trans H.ng1
+  have c1 := congrArg (⟪g 1, ·⟫) C
+  simp only [inner_add_right, real_inner_smul_right, e1, g13, inner_eq H.g1 (i := 3) (j := 1) (by decide) (by decide), inner_eq H.g1 (i := 3) (j := 5) (by decide) (by decide)] at c1
+  have c0 : det3 (x 1 - x 3) (x 5 - x 3) u = 0 := by linarith
+  rw [c0, zero_smul, add_zero] at C
+  have c2 := congrArg (⟪g 2, ·⟫) C
+  have c3 := congrArg (⟪f 0, ·⟫) C
+  have c4 := congrArg (⟪m, ·⟫) C
+  simp only [inner_add_right, real_inner_smul_right, e2, inner_eq H.f0 (i := 3) (j := 1) (by decide) (by decide), inner_eq hm (i := 3) (j := 5) (by decide) (by decide)] at c2 c3 c4
+  have i1 := inner_lt H.g2 (i := 3) (j := 1) (by decide) (by decide)
+  have i2 := inner_lt H.g2 (i := 3) (j := 5) (by decide) (by decide)
+  have i3 := inner_lt H.f0 (i := 3) (j := 5) (by decide) (by decide)
+  have i4 := inner_lt hm (i := 3) (j := 1) (by decide) (by decide)
+  generalize det3 (x 1 - x 3) (x 5 - x 3) (x 3 - x 6) = D at *
+  generalize det3 u (x 5 - x 3) (x 3 - x 6) = α at *
+  generalize det3 (x 1 - x 3) u (x 3 - x 6) = β at *
+  rcases lt_or_gt_of_ne D with d | d
+  · have hα : 0 < α := by
+      by_contra! k
+      linarith [mul_neg_of_neg_of_pos d h1, mul_nonneg (neg_nonneg.2 k) (neg_pos.2 i4).le]
+    have hβ : 0 ≤ β := by
+      by_contra! k
+      linarith [mul_nonneg (neg_pos.2 d).le h0, mul_pos (neg_pos.2 k) (neg_pos.2 i3)]
+    linarith [mul_pos hα (neg_pos.2 i1), mul_nonneg hβ (neg_pos.2 i2).le]
+  · have hα : α < 0 := by
+      by_contra! k
+      linarith [mul_pos d h1, mul_nonneg k (neg_pos.2 i4).le]
+    have hβ : β ≤ 0 := by
+      by_contra! k
+      linarith [mul_nonneg d.le h0, mul_pos k (neg_pos.2 i3)]
+    linarith [mul_pos (neg_pos.2 hα) (neg_pos.2 i1), mul_nonneg (neg_nonneg.2 hβ) (neg_pos.2 i2).le]
 
 /-- The tilt: All faces that are edge-on get the right sign. -/
 theorem exists_tilt (H : Solid x q t f g) (h : ¬ (⟪g 1, u⟫ = 0 ∧ ⟪g 2, u⟫ = 0)) :
@@ -363,10 +482,11 @@ theorem lex_neg {A B : ℝ} (h : A ≤ 0) (h' : B < 0) : A < 0 ∨ A = 0 ∧ B <
   · exact .inr ⟨h, h'⟩
 
 /-- **The two outlines.** If the edge from the tip to `x 0` is not edge-on, the outline is `x 1`, `x 2`, `x 4`, `x 5`. Otherwise it also has the corner `x 6`, for the same tilt. -/
-theorem Between.outlines (B : Between q 0 1 2 z r) (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6)) (hm : IsOuterNormal x {3, 4, 5} m) (nm : ⟪m, x 3 - x 6⟫ = 1)
-    (hu : u = r 0 • (x 0 - x 6) + r 1 • (x 1 - x 6) + r 2 • (x 2 - x 6)) :
+theorem View.outlines (V : View n c h 0 1 2 r) (M : Model x q n c h t f g m) (hu : u = r 0 • (x 0 - x 6) + r 1 • (x 1 - x 6) + r 2 • (x 2 - x 6)) :
     ∃ w, Side x u w 2 4 ∧ Side x u w 4 5 ∧ Side x u w 5 1 ∧ (0 < r 0 → Side x u w 1 2) ∧ (r 0 = 0 → Side x u w 1 6 ∧ Side x u w 6 2) := by
-  obtain ⟨-, ⟨t0, t1, t2⟩, ⟨f0, f1, f2⟩, ⟨g0, g1, g2⟩, m0, no⟩ := B.signs H hm nm hu
+  obtain ⟨-, ⟨t0, t1, t2⟩, ⟨f0, f1, f2⟩, ⟨g0, g1, g2⟩, m0⟩ := V.signs M hu
+  have no := not_both M f0 m0
+  obtain ⟨H, -, hD, hm, nm, -⟩ := M
   obtain ⟨w, w0, w1, w2, w3, w4, w5, w6⟩ := exists_tilt H no
   obtain ⟨-, -, -, -, m24, -⟩ := H.sides hD u w
   obtain ⟨-, -, -, -, -, -, m61, m26⟩ := H.sides hD (-u) (-w)
@@ -376,15 +496,15 @@ theorem Between.outlines (B : Between q 0 1 2 z r) (H : Solid x q t f g) (hD : 0
   · refine side_rev (m61 (.inl ?_) (.inr ⟨?_, ?_⟩)) <;> rw [inner_neg_right] <;> linarith
   · refine side_rev (m26 (.inl ?_) (.inr ⟨?_, ?_⟩)) <;> rw [inner_neg_right] <;> linarith
 
-/-- **One hill at a view between two edge views.** -/
-theorem Between.hill (B : Between q 0 1 2 z r) (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6)) (hm : IsOuterNormal x {3, 4, 5} m) (nm : ⟪m, x 3 - x 6⟫ = 1)
-    (hu : u = r 0 • (x 0 - x 6) + r 1 • (x 1 - x 6) + r 2 • (x 2 - x 6)) (h1 : ⟪x 1 - x 6, u⟫ < ⟪x 5 - x 6, u⟫)
+/-- **One hill at a view with this outline.** -/
+theorem View.hill (V : View n c h 0 1 2 r) (M : Model x q n c h t f g m) (hu : u = r 0 • (x 0 - x 6) + r 1 • (x 1 - x 6) + r 2 • (x 2 - x 6)) (h1 : ⟪x 1 - x 6, u⟫ < ⟪x 5 - x 6, u⟫)
     (h2 : ⟪x 2 - x 6, u⟫ < ⟪x 4 - x 6, u⟫ ∨ ⟪x 5 - x 6, u⟫ < ⟪x 4 - x 6, u⟫) : IsLocallyRupert (Finset.univ.image x) := by
-  obtain ⟨⟨r1, r2⟩, -, -, -, m0, -⟩ := B.signs H hm nm hu
-  obtain ⟨w, s1, s2, s3, s4, s5⟩ := B.outlines H hD hm nm hu
+  obtain ⟨⟨r1, r2⟩, -, -, -, m0⟩ := V.signs M hu
+  obtain ⟨w, s1, s2, s3, s4, s5⟩ := V.outlines M hu
+  have H := M.solid
   have hu0 : u ≠ 0 := fun h => by rw [h, inner_zero_right] at m0; exact lt_irrefl _ m0
   have p2 : ⟪x 4 - x 6, u⟫ ≤ ⟪x 2 - x 6, u⟫ → ⟪x 4 - x 6, u⟫ ≤ ⟪x 5 - x 6, u⟫ → False := fun a b => h2.elim (fun h => not_lt.2 a h) fun h => not_lt.2 b h
-  rcases B.n0.lt_or_eq with h | h
+  rcases V.n0.lt_or_eq with h | h
   · exact rim4 H.injective hu0 1 2 4 5 (by decide) (s4 h) s1 s2 s3 (fun _ a _ _ => not_lt.2 a h1) fun _ a _ b => p2 a b
   · obtain ⟨s6, s7⟩ := s5 h.symm
     refine hill5 H.injective hu0 1 6 2 4 5 (by decide) s6 s7 s1 s2 s3 h1 (fun a b => ?_) p2
@@ -393,6 +513,84 @@ theorem Between.hill (B : Between q 0 1 2 z r) (H : Solid x q t f g) (hD : 0 < d
     nth_rewrite 1 [hu] at U
     rw [comb', ← h] at U
     linarith [mul_nonneg r1.le (neg_nonneg.2 a), mul_nonneg r2.le (neg_nonneg.2 b)]
+
+end
+
+/-! ### The higher diagonal of the outline -/
+
+/-- With this order of the two faces, the outline turns left, and not by zero. -/
+theorem turn_pos {i j k : Fin 7} (h : Side x w 0 i j) (hi : k ≠ i) (hj : k ≠ j) : 0 < det3 (x j - x i) (x k - x j) w := by
+  obtain ⟨F, G, S, S', hF, hG, hS, hd, h1, h2⟩ := side_strict h
+  have mi : i ∈ S ∩ S' := by rw [hS]; simp
+  have mj : j ∈ S ∩ S' := by rw [hS]; simp
+  have mk : k ∉ S ∩ S' := by rw [hS]; simp [hi, hj]
+  rw [Finset.mem_inter] at mi mj
+  rw [Finset.mem_inter, not_and_or] at mk
+  have e := gram F G (x j - x i) (x j - x i) (x k - x j) w
+  rw [inner_eq hF mi.1 mj.1, inner_eq hG mi.2 mj.2] at e
+  have a1 := inner_le hF mj.1 k
+  have a2 := inner_le hG mj.2 k
+  have b1 := mul_nonneg (neg_nonneg.2 a1) (neg_pos.2 h2).le
+  have b2 := mul_nonneg (neg_nonneg.2 a2) h1.le
+  have b3 : 0 < -⟪F, x k - x j⟫ * -⟪G, w⟫ + -⟪G, x k - x j⟫ * ⟪F, w⟫ := by
+    rcases mk with mk | mk
+    · exact add_pos_of_pos_of_nonneg (mul_pos (neg_pos.2 (inner_lt hF mj.1 mk)) (neg_pos.2 h2)) b2
+    · exact add_pos_of_nonneg_of_pos b1 (mul_pos (neg_pos.2 (inner_lt hG mj.2 mk)) h1)
+  have hne : x j - x i ≠ 0 := fun h0 => by rw [h0] at hd; simp [det3] at hd
+  have b4 := mul_pos (real_inner_self_pos.2 hne) b3
+  refine pos_of_mul_pos_right ?_ hd.le
+  rw [e]; linarith
+
+/-- The heights of four points. The left side compares the two diagonals at the point where they cross in the shadow. -/
+theorem crossing (a b c d u : ℝ³) : det3 (d - c) (b - d) u * ⟪a, u⟫ + det3 (b - a) (d - b) u * ⟪c, u⟫ - det3 (d - c) (a - d) u * ⟪b, u⟫ - det3 (b - a) (c - b) u * ⟪d, u⟫ =
+    -(det3 (b - a) (c - a) (d - a) * ⟪u, u⟫) := by
+  simp only [det3, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, PiLp.sub_apply]
+  ring
+
+/-- **The higher diagonal.** The outline next to `u` is `a`, `b`, `c`, `d`. If `b` is lower than `c`, and if the diagonal from `b` to `d` is not below the other one, then there is one hill. The last condition does not depend on `u`. -/
+theorem high_diagonal (hx : Function.Injective x) {a b c d : Fin 7} (hn : Function.Injective ![a, b, c, d]) (h1 : Side x u v a b) (h2 : Side x u v b c) (h3 : Side x u v c d) (h4 : Side x u v d a)
+    (hb : ⟪x b - x 6, u⟫ < ⟪x c - x 6, u⟫) (hd : 0 ≤ det3 (x b - x a) (x c - x a) (x d - x a)) : IsLocallyRupert (Finset.univ.image x) := by
+  have near : ∀ᶠ s : ℝ in 𝓝[>] 0, ⟪x b - x 6, u + s • v⟫ < ⟪x c - x 6, u + s • v⟫ := by
+    have := pos_near (N := x c - x b) (u := u) (v := v) (.inl (by rw [show x c - x b = (x c - x 6) - (x b - x 6) by abel, inner_sub_left]; linarith))
+    filter_upwards [this] with s hs
+    rw [show x c - x b = (x c - x 6) - (x b - x 6) by abel, inner_sub_left] at hs
+    linarith
+  obtain ⟨s, k1, k2, k3, k4, k5⟩ := (((side_near h1).and ((side_near h2).and ((side_near h3).and ((side_near h4).and near))))).exists
+  have ne : ∀ i j : Fin 4, i ≠ j → ![a, b, c, d] i ≠ ![a, b, c, d] j := fun i j h => hn.ne h
+  have T1 := turn_pos k3 (ne 1 2 (by decide)) (ne 1 3 (by decide))
+  have T2 := turn_pos k1 (ne 3 0 (by decide)) (ne 3 1 (by decide))
+  have T3 := turn_pos k3 (ne 0 2 (by decide)) (ne 0 3 (by decide))
+  have T4 := turn_pos k1 (ne 2 0 (by decide)) (ne 2 1 (by decide))
+  have hw : u + s • v ≠ 0 := fun h => by rw [h] at T1; simp [det3] at T1
+  change 0 < det3 (x d - x c) (x b - x d) _ at T1
+  change 0 < det3 (x b - x a) (x d - x b) _ at T2
+  change 0 < det3 (x d - x c) (x a - x d) _ at T3
+  change 0 < det3 (x b - x a) (x c - x b) _ at T4
+  refine rim4 hx hw a b c d hn k1 k2 k3 k4 (fun i1 i2 i3 i4 => ?_) fun _ i2 _ _ => not_lt.2 i2 k5
+  have C := crossing (x a - x 6) (x b - x 6) (x c - x 6) (x d - x 6) (u + s • v)
+  have C' := crossing (x a - x 6) (x b - x 6) (x c - x 6) (x d - x 6) (u + s • v)
+  simp only [sub_sub_sub_cancel_right] at C
+  have S : det3 (x d - x c) (x b - x d) (u + s • v) + det3 (x b - x a) (x d - x b) (u + s • v) = det3 (x d - x c) (x a - x d) (u + s • v) + det3 (x b - x a) (x c - x b) (u + s • v) := by
+    simp only [det3, PiLp.sub_apply]; ring
+  have G := mul_nonneg hd (real_inner_self_nonneg (x := u + s • v))
+  generalize det3 (x d - x c) (x b - x d) (u + s • v) = α at *
+  generalize det3 (x b - x a) (x d - x b) (u + s • v) = β at *
+  generalize det3 (x d - x c) (x a - x d) (u + s • v) = γ at *
+  generalize det3 (x b - x a) (x c - x b) (u + s • v) = δ at *
+  generalize ⟪x a - x 6, u + s • v⟫ = Ha at *
+  generalize ⟪x b - x 6, u + s • v⟫ = Hb at *
+  generalize ⟪x c - x 6, u + s • v⟫ = Hc at *
+  generalize ⟪x d - x 6, u + s • v⟫ = Hd at *
+  -- `(α + β) * (γ + δ)` times the difference of the heights at the crossing
+  have e : (α + β) * (α * Ha + β * Hc - γ * Hb - δ * Hd) = γ * α * (Ha - Hb) + γ * β * (Hc - Hb) + δ * α * (Ha - Hd) + δ * β * (Hc - Hd) := by
+    have : α = γ + δ - β := by linarith
+    rw [this]; ring
+  have p1 := mul_pos (mul_pos T3 T2) (sub_pos.2 k5)
+  have p2 := mul_nonneg (mul_pos T3 T1).le (sub_nonneg.2 i1)
+  have p3 := mul_nonneg (mul_pos T4 T1).le (sub_nonneg.2 i2)
+  have p4 := mul_nonneg (mul_pos T4 T2).le (sub_nonneg.2 i4)
+  have p5 : (α + β) * (α * Ha + β * Hc - γ * Hb - δ * Hd) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (add_pos T1 T2).le (by rw [C]; linarith)
+  linarith
 
 /-! ## All orders of the indices, and both orientations -/
 
@@ -421,36 +619,39 @@ theorem of_det_pos {q : Fin 3 → Fin 3 → ℝ} (C : (Fin 3 → ℝ³) → Prop
 theorem P_perm (q : Fin 3 → Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)) (l m : Fin 3) : P (fun i j => q (π i) (π j)) l m = P q (π l) (π m) := by
   rw [P, P, Equiv.sum_comp π fun j => q (π l) j]
 
-theorem Between.perm {π : Equiv.Perm (Fin 3)} (B : Between q (π 0) (π 1) (π 2) z r) : Between (fun i j => q (π i) (π j)) 0 1 2 z (r ∘ π) := by
-  obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩ := B
-  constructor <;> (try simp only [P_perm, Function.comp]) <;> assumption
-
-/-- The view between two edge views, for all orders of the indices. -/
-theorem hill_general {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fin 3} (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1)
-    (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (B : Between q i j k z r) (hu : u = ∑ l, r l • p l) (h1 : ⟪p j, u⟫ < ⟪∑ m, q k m • p m, u⟫)
-    (h2 : ⟪p k, u⟫ < ⟪∑ m, q j m • p m, u⟫ ∨ ⟪∑ m, q k m • p m, u⟫ < ⟪∑ m, q j m • p m, u⟫) : IsLocallyRupert (tipAndTwoTriangles p q) := by
-  obtain ⟨π, rfl, rfl, rfl⟩ := exists_perm hij hjk hik
+/-- We can assume that the indices are `0`, `1`, `2` and that the three edges at the tip have a positive determinant. -/
+theorem of_order {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fin 3} (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1)
+    (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (C : Equiv.Perm (Fin 3) → (Fin 3 → ℝ³) → Prop) (hC : ∀ π p, C π p → C π fun i => -p i) (h0 : ∀ π : Equiv.Perm (Fin 3), π 0 = i → π 1 = j → π 2 = k → C π (p ∘ π))
+    (main : ∀ (π : Equiv.Perm (Fin 3)) (p' : Fin 3 → ℝ³), π 0 = i → π 1 = j → π 2 = k → C π p' → ∀ t f g m, Model (pts p' fun i j => q (π i) (π j)) (fun i j => q (π i) (π j)) (fun i j => n (π i) (π j)) (c ∘ π) (h ∘ π) t f g m →
+      IsLocallyRupert (Finset.univ.image (pts p' fun i j => q (π i) (π j)))) : IsLocallyRupert (tipAndTwoTriangles p q) := by
+  obtain ⟨π, e0, e1, e2⟩ := exists_perm hij hjk hik
   rw [← points_perm p q π]
-  refine of_det_pos (fun p' => ∀ u, u = ∑ l, (r ∘ π) l • p' l → ⟪p' 1, u⟫ < ⟪∑ m, q (π 2) (π m) • p' m, u⟫ ∧
-    (⟪p' 2, u⟫ < ⟪∑ m, q (π 1) (π m) • p' m, u⟫ ∨ ⟪∑ m, q (π 2) (π m) • p' m, u⟫ < ⟪∑ m, q (π 1) (π m) • p' m, u⟫)) ?_ ?_ (hp.comp _ π.injective) ?_
-  · intro p' h u hu
+  refine of_det_pos (C π) (hC π) (fun p' c' hD => ?_) (hp.comp _ π.injective) (h0 π e0 e1 e2)
+  obtain ⟨t, f, g, m, M⟩ := exists_model (h := h ∘ π) (S.perm π) (fun i => ⟨(hh _).1, by rw [← (hh (π i)).2]; exact Equiv.sum_comp π fun j => h j * q (π i) j⟩) hD
+  rw [← image_pts]
+  exact main π p' e0 e1 e2 c' t f g m M
+
+/-- One hill at a view with this outline, for all orders of the indices. -/
+theorem hill_general {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fin 3} (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1)
+    (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (V : View n c h i j k r) (hu : u = ∑ l, r l • p l) (h1 : ⟪p j, u⟫ < ⟪∑ m, q k m • p m, u⟫)
+    (h2 : ⟪p k, u⟫ < ⟪∑ m, q j m • p m, u⟫ ∨ ⟪∑ m, q k m • p m, u⟫ < ⟪∑ m, q j m • p m, u⟫) : IsLocallyRupert (tipAndTwoTriangles p q) := by
+  refine of_order hp S hh hij hjk hik (fun π p' => ∀ u, u = ∑ l, (r ∘ π) l • p' l → ⟪p' 1, u⟫ < ⟪∑ m, q (π 2) (π m) • p' m, u⟫ ∧
+    (⟪p' 2, u⟫ < ⟪∑ m, q (π 1) (π m) • p' m, u⟫ ∨ ⟪∑ m, q (π 2) (π m) • p' m, u⟫ < ⟪∑ m, q (π 1) (π m) • p' m, u⟫)) ?_ ?_ ?_
+  · intro π p' h u hu
     have := h (-u) (by rw [hu]; simp)
     simpa only [smul_neg, Finset.sum_neg_distrib, inner_neg_left, inner_neg_right] using this
-  · intro p' hyp hD
-    obtain ⟨t, f, g, H, -, -⟩ := (S.perm π).solid (p := p') hD.ne'
-    obtain ⟨m, hm, nm, -⟩ := exists_top (h := h ∘ π) hD.ne' (q := fun i j => q (π i) (π j)) fun i => ⟨(hh _).1, by rw [← (hh (π i)).2]; exact Equiv.sum_comp π fun j => h j * q (π i) j⟩
-    rw [← image_pts]
+  · rintro π rfl rfl rfl u' hu'
+    have e : u' = u := by rw [hu', hu]; exact Equiv.sum_comp π fun l => r l • p l
+    have e' : ∀ i, ∑ m, q i (π m) • (p ∘ π) m = ∑ m, q i m • p m := fun i => Equiv.sum_comp π fun m => q i m • p m
+    rw [e, e', e']
+    exact ⟨h1, h2⟩
+  · rintro π p' rfl rfl rfl hyp t f g m M
     have e : ∀ i, pts p' (fun i j => q (π i) (π j)) i - pts p' (fun i j => q (π i) (π j)) 6 = pts p' (fun i j => q (π i) (π j)) i := fun i => sub_zero _
     obtain ⟨h1, h2⟩ := hyp _ rfl
-    refine B.perm.hill H (by rw [e, e, e]; exact hD) hm nm (u := ∑ l, (r ∘ π) l • p' l) ?_ ?_ ?_
+    refine V.perm.hill M (u := ∑ l, (r ∘ π) l • p' l) ?_ ?_ ?_
     · rw [e, e, e, Fin.sum_univ_three]; rfl
     · rw [e, e]; exact h1
     · rw [e, e, e]; exact h2
-  · rintro u' hu'
-    have e : u' = u := by rw [hu', hu]; exact Equiv.sum_comp π fun l => r l • p l
-    have e' : ∀ l, ∑ m, q l (π m) • (p ∘ π) m = ∑ m, q l m • p m := fun l => Equiv.sum_comp π fun m => q l m • p m
-    rw [e, e', e']
-    exact ⟨h1, h2⟩
 
 /-! ## Right angles at the tip -/
 
@@ -477,9 +678,6 @@ theorem exists_between {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i 
     · exact mk (P q i i) (P q i j) (1 - P q i i - P q i j) (by ring) h0.le le_rfl h1 le_rfl (by linarith) (by linarith) (.inl rfl)
     · exact mk (P q i i) (1 - P q i i - E') E' (by ring) h0.le le_rfl (by linarith) k le_rfl h2 (.inl rfl)
 
-theorem sum_three {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (F : Fin 3 → ℝ) : ∑ l, F l = F i + F j + F k := by
-  revert hij hjk hik; fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [Fin.sum_univ_three] <;> ring
-
 /-- With right angles at the tip, `A k` is higher than `p j` if `q k j` is at least `1`. -/
 theorem higher {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (h0 : 0 ≤ r i) (h1 : 0 < r j) (h2 : 0 < r k) (hq : ∀ l m, 0 < q l m)
     (h : 1 ≤ q k j) (hu : u = ∑ l, r l • p l) : ⟪p j, u⟫ < ⟪∑ m, q k m • p m, u⟫ := by
@@ -490,26 +688,15 @@ theorem higher {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (
   simp only [real_inner_smul_left, e]
   linarith [mul_nonneg (hq k i).le (mul_nonneg h0 (W i).le), mul_nonneg (sub_nonneg.2 h) (mul_pos h1 (W j)).le, mul_pos (hq k k) (mul_pos h2 (W k))]
 
-theorem Shape.R_pos {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (S : Shape q n c) (l : Fin 3) : 0 < ∑ n, q l n - 1 :=
-  pos_of_mul_pos_right (by rw [S.diag]; exact S.pos l l) (S.c_pos l).le
-
-theorem Shape.P_diag {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (S : Shape q n c) (l : Fin 3) : P q l l = c l := by
-  rw [P, div_eq_iff (Shape.R_pos S l).ne', S.diag]
-
-theorem Shape.P_lt {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (S : Shape q n c) {l m : Fin 3} (h : m ≠ l) : P q m m < P q l m := by
-  rw [Shape.P_diag S, P, lt_div_iff₀ (Shape.R_pos S l)]; exact S.off m l h
-
-theorem P_pos {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (S : Shape q n c) (l m : Fin 3) : 0 < P q l m := div_pos (S.pos l m) (Shape.R_pos S l)
-
 /-- **Right angles at the tip, and a reciprocal pair of large coordinates.** -/
 theorem right_angles {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fin 3} (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1)
     (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (q1 : 1 ≤ q j k) (q2 : 1 ≤ q k j) (z0 : 0 ≤ z) (z1 : z ≤ 1)
     (h1 : (1 - z) * P q j j + z * P q k j ≤ P q i j) (h2 : (1 - z) * P q j k + z * P q k k ≤ P q i k)
     (h3 : (1 - z) * P q j j + z * P q k j + ((1 - z) * P q j k + z * P q k k) ≤ 1) : IsLocallyRupert (tipAndTwoTriangles p q) := by
   obtain ⟨r, B⟩ := exists_between hij hjk hik (Shape.R_pos S) z0 z1 h1 h2 h3 (P_pos S i i)
-  have r1 : 0 < r j := (P_pos S j j).trans_le (mean_lt z0 z1 le_rfl (Shape.P_lt S hjk) B.l1)
-  have r2 : 0 < r k := (P_pos S k k).trans_le (mean_lt (z := 1 - z) (s := P q k k) (t := P q j k) (by linarith) (by linarith) le_rfl (Shape.P_lt S hjk.symm) (by linarith [B.l2]))
-  exact hill_general hp S hh hij hjk hik B rfl (higher hij hjk hik hp hr B.n0 r1 r2 S.pos q2 rfl) (.inl (higher hik hjk.symm hij hp hr B.n0 r2 r1 S.pos q1 rfl))
+  have V := B.view S hh hij hjk hik
+  obtain ⟨r1, r2⟩ := V.pos S.c_pos hij hjk hik
+  exact hill_general hp S hh hij hjk hik V rfl (higher hij hjk hik hp hr B.n0 r1 r2 S.pos q2 rfl) (.inl (higher hik hjk.symm hij hp hr B.n0 r2 r1 S.pos q1 rfl))
 
 /-- If `q j i` is at least `1`, the other two coordinates of the piercing point have a sum of at most `1`. -/
 theorem two_le {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (S : Shape q n c) {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (l : Fin 3) (h : 1 ≤ q l i) : P q l j + P q l k ≤ 1 := by
@@ -550,6 +737,182 @@ theorem three_large {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k :
       linarith
     · linarith [mul_nonneg z0 (sub_nonneg.2 s2), mul_nonneg (sub_nonneg.2 z1) (sub_nonneg.2 s1)]
 
+/-- **A full large row and a large entry in the other column**, seen along the edge from `p i` to `A j`. The last two conditions say that this direction is on the right side of the face `p j`, `A i`, `A k`. -/
+theorem row_and_column {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fin 3} (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1)
+    (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (q1 : 1 ≤ q j i) (q2 : 1 ≤ q j k) (q3 : 1 ≤ q k j)
+    (h1 : P q k i - P q i i ≤ P q i k - P q k k) (h2 : 1 ≤ P q i i + P q j j + P q i k) : IsLocallyRupert (tipAndTwoTriangles p q) := by
+  rcases le_or_gt (P q j k) (P q i k) with hlt | hlt
+  · exact three_large hp S hh hr hij hjk hik q1 q2 q3 (.inr hlt)
+  have R := Shape.R_pos S j
+  have E := one_div_pos.2 R
+  have tot : P q j i + P q j j + P q j k = 1 + 1 / (∑ m, q j m - 1) := by simpa using plane S hij hjk hik (fun _ => 0) j
+  have e1 := plane S hij hjk hik (n j) i
+  have e2 := plane S hij hjk hik (n j) k
+  have e3 := plane S hij hjk hik (n j) j
+  rw [(S.face j i hij.symm).2, S.one, sub_self, zero_div] at e1
+  rw [(S.face j k hjk).2, S.one, sub_self, zero_div] at e2
+  rw [S.one] at e3
+  have al := sub_pos.2 (S.face j i hij.symm).1
+  have be := sub_pos.2 (S.face j k hjk).1
+  have X := sub_pos.2 (Shape.P_lt S (l := k) (m := i) hik)
+  have ab : 1 - n j k ≤ 1 - n j i := by
+    refine le_of_mul_le_mul_right ?_ X
+    linarith [mul_nonneg be.le (sub_nonneg.2 h1)]
+  obtain ⟨r, e⟩ : ∃ r : Fin 3 → ℝ, r = fun m => q j m - if m = i then 1 else 0 := ⟨_, rfl⟩
+  have V : View n c h i j k r := by
+    rw [e]
+    refine edge_view S hh hij hjk hik q1 ?_ ?_
+    · rw [← Shape.P_diag S]
+      have a1 := P_mul S j j
+      have a2 := P_mul S j k
+      have a3 : ∑ m, q j m = q j i + q j j + q j k := sum_three hij hjk hik _
+      linarith [mul_pos (by linarith : 0 < P q i i + P q j j + P q j k - 1) R]
+    · have d' : (1 - ∑ m, n j m * q j m) / (∑ m, q j m - 1) ≤ (1 - n j i) / (∑ m, q j m - 1) := by
+        have d : (1 - n j i) / (∑ m, q j m - 1) = (1 - n j i) * (1 / (∑ m, q j m - 1)) := by ring
+        have k0 : 0 ≤ P q i i - (P q j i - 1 / (∑ m, q j m - 1)) := by linarith
+        rw [d]
+        linarith [mul_nonneg (sub_nonneg.2 ab) k0, mul_nonneg be.le (by linarith : 0 ≤ P q i i - (P q j i - 1 / (∑ m, q j m - 1)) - (P q j k - P q i k))]
+      have := (div_le_div_iff_of_pos_right R).1 d'
+      linarith
+  obtain ⟨r1, r2⟩ := V.pos S.c_pos hij hjk hik
+  exact hill_general hp S hh hij hjk hik V rfl (higher hij hjk hik hp hr V.n0 r1 r2 S.pos q3 rfl) (.inl (higher hik hjk.symm hij hp hr V.n0 r2 r1 S.pos q2 rfl))
+
+/-- If `q i j` is smaller than `1`, the conditions of `row_and_column` are true. -/
+theorem small_entry {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} {i j k : Fin 3} (S : Shape q n c) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (q3 : 1 ≤ q k j) (q4 : q i j < 1) :
+    P q k i - P q i i ≤ P q i k - P q k k ∧ 1 ≤ P q i i + P q j j + P q i k := by
+  have a := two_le S hij.symm hik hjk k q3
+  have b : 1 < P q i i + P q i k := by
+    have := Shape.R_pos S i
+    rw [P, P, ← add_div, lt_div_iff₀ this, sum_three hij hjk hik fun m => q i m]; linarith
+  constructor <;> linarith [P_pos S j j]
+
+/-! ### Two large coordinates in one row -/
+
+/-- `full_row` for the indices `0`, `1`, `2`. -/
+theorem full_row_aux {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (M : Model (pts p q) q n c h t f g m)
+    (q1 : 1 ≤ q 1 0) (q2 : 1 ≤ q 1 2) (h1 : P q 1 2 ≤ P q 0 2) (h2 : P q 2 0 ≤ P q 1 0) : IsLocallyRupert (Finset.univ.image (pts p q)) := by
+  have S := M.shape
+  have H := M.solid
+  have hD := M.det
+  have R1 := Shape.R_pos S 1
+  have R2 := Shape.R_pos S 2
+  have e3 : ∀ l, ∑ m, q l m = q l 0 + q l 1 + q l 2 := fun l => Fin.sum_univ_three _
+  have h2' : q 2 0 * (∑ m, q 1 m - 1) ≤ q 1 0 * (∑ m, q 2 m - 1) := by rwa [P, P, div_le_div_iff₀ R2 R1] at h2
+  have x0 : pts p q 0 - pts p q 6 = p 0 := sub_zero _
+  have x1 : pts p q 1 - pts p q 6 = p 1 := sub_zero _
+  have x2 : pts p q 2 - pts p q 6 = p 2 := sub_zero _
+  have x4 : pts p q 4 - pts p q 6 = ∑ m, q 1 m • p m := sub_zero _
+  have x5 : pts p q 5 - pts p q 6 = ∑ m, q 2 m • p m := sub_zero _
+  rcases q1.lt_or_eq with q1' | q1'
+  · -- the tip is not on the outline
+    have s1 := two_le S (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide) 1 q1
+    obtain ⟨r, B⟩ := exists_between (z := 0) (q := q) (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide) (Shape.R_pos S) le_rfl zero_le_one (by linarith [Shape.P_lt S (l := 0) (m := 1) (by decide)]) (by linarith) (by linarith) (P_pos S 0 0)
+    have V := B.view S hh (by decide) (by decide) (by decide)
+    have r0 : 0 < r 0 := by
+      rcases B.tie with e | ⟨e1, e2⟩
+      · rw [e]; exact P_pos S 0 0
+      · have : P q 1 1 + P q 1 2 < 1 := by
+          rw [P, P, ← add_div, div_lt_one R1, e3]; linarith
+        linarith [B.sum]
+    obtain ⟨r1, r2⟩ := V.pos S.c_pos (by decide) (by decide) (by decide)
+    obtain ⟨u, hu⟩ : ∃ u, u = ∑ l, r l • p l := ⟨_, rfl⟩
+    obtain ⟨w, s2, s3, s4, s1, -⟩ := V.outlines M (u := u) (by rw [x0, x1, x2, hu, Fin.sum_univ_three])
+    refine high_diagonal H.injective (a := 1) (b := 2) (c := 4) (d := 5) (by decide) (s1 r0) s2 s3 s4 ?_ ?_
+    · rw [x2, x4]
+      exact higher (i := 0) (j := 2) (k := 1) (by decide) (by decide) (by decide) hp hr r0.le r2 r1 S.pos q2 hu
+    · have e1 : pts p q 2 - pts p q 1 = (0 : ℝ) • (pts p q 0 - pts p q 6) + (-1 : ℝ) • (pts p q 1 - pts p q 6) + (1 : ℝ) • (pts p q 2 - pts p q 6) := by module
+      have e2 : pts p q 4 - pts p q 1 = q 1 0 • (pts p q 0 - pts p q 6) + (q 1 1 - 1) • (pts p q 1 - pts p q 6) + q 1 2 • (pts p q 2 - pts p q 6) := by
+        rw [show pts p q 4 - pts p q 1 = (pts p q 4 - pts p q 6) - (pts p q 1 - pts p q 6) by abel, H.a1]; module
+      have e4 : pts p q 5 - pts p q 1 = q 2 0 • (pts p q 0 - pts p q 6) + (q 2 1 - 1) • (pts p q 1 - pts p q 6) + q 2 2 • (pts p q 2 - pts p q 6) := by
+        rw [show pts p q 5 - pts p q 1 = (pts p q 5 - pts p q 6) - (pts p q 1 - pts p q 6) by abel, H.a2]; module
+      rw [e1, e2, e4, det_lin]
+      rw [e3, e3] at h2'
+      exact mul_nonneg (by linarith) hD.le
+  · -- the direction from `x 0` to `x 4`
+    obtain ⟨r, hr'⟩ : ∃ r : Fin 3 → ℝ, r = fun m => q 1 m - if m = 0 then 1 else 0 := ⟨_, rfl⟩
+    have r0 : r 0 = 0 := by rw [hr']; simp [← q1']
+    have r1 : r 1 = q 1 1 := by rw [hr']; simp
+    have r2 : r 2 = q 1 2 := by rw [hr']; simp
+    have p11 := S.pos 1 1
+    have p12 := S.pos 1 2
+    have pl0 := plane S (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide) (n 1) 0
+    have pl1 := plane S (i := 0) (j := 1) (k := 2) (by decide) (by decide) (by decide) (n 1) 1
+    rw [(S.face 1 0 (by decide)).2, S.one, sub_self, zero_div] at pl0
+    rw [S.one] at pl1
+    have a0 := mul_pos (sub_pos.2 (S.face 1 0 (by decide)).1) (P_pos S 0 0)
+    have a2 := mul_nonneg (sub_pos.2 (S.face 1 2 (by decide)).1).le (sub_nonneg.2 h1)
+    have key : n 1 0 < ∑ m, n 1 m * q 1 m := by
+      have k : (1 - ∑ m, n 1 m * q 1 m) / (∑ m, q 1 m - 1) < (1 - n 1 0) / (∑ m, q 1 m - 1) := by
+        have : (1 - n 1 0) * P q 1 0 = (1 - n 1 0) / (∑ m, q 1 m - 1) := by rw [P, ← q1']; ring
+        linarith
+      have := (div_lt_div_iff_of_pos_right R1).1 k
+      linarith
+    have V : View n c h 0 1 2 r := by
+      rw [hr']
+      exact edge_view S hh (by decide) (by decide) (by decide) q1 (by rw [← q1', sub_self]; exact (mul_pos (S.c_pos 0) R1).le) key.le
+    obtain ⟨u, hu⟩ : ∃ u, u = ∑ l, r l • p l := ⟨_, rfl⟩
+    have hu' : u = r 0 • (pts p q 0 - pts p q 6) + r 1 • (pts p q 1 - pts p q 6) + r 2 • (pts p q 2 - pts p q 6) := by rw [x0, x1, x2, hu, Fin.sum_univ_three]
+    have hu4 : u = pts p q 4 - pts p q 0 := by
+      rw [hu', r0, r1, r2, show pts p q 4 - pts p q 0 = (pts p q 4 - pts p q 6) - (pts p q 0 - pts p q 6) by abel, H.a1, ← q1']; module
+    -- the heights
+    have e : ∀ l, ⟪p l, u⟫ = r l * ⟪p l, p l⟫ := fun l => by
+      rw [hu, inner_sum, Finset.sum_eq_single l (fun m _ hm => by rw [real_inner_smul_right, hr l m hm.symm, mul_zero]) (by simp), real_inner_smul_right]
+    have W : ∀ l, 0 < ⟪p l, p l⟫ := fun l => real_inner_self_pos.2 (hp.ne_zero l)
+    have H0 : ⟪p 0, u⟫ = 0 := by rw [e, r0, zero_mul]
+    have H1 : 0 < ⟪p 1, u⟫ := by rw [e, r1]; exact mul_pos p11 (W 1)
+    have H2 : 0 < ⟪p 2, u⟫ := by rw [e, r2]; exact mul_pos p12 (W 2)
+    have H5 : ⟪∑ m, q 2 m • p m, u⟫ = q 2 1 * ⟪p 1, u⟫ + q 2 2 * ⟪p 2, u⟫ := by
+      rw [Fin.sum_univ_three, comb', H0, mul_zero, zero_add]
+    rcases le_or_gt ⟪p 1, u⟫ ⟪p 2, u⟫ with k | k
+    · refine V.hill M hu' ?_ (.inl ?_)
+      · rw [x1, x5, H5]
+        have big : 1 < q 2 1 + q 2 2 := by
+          rw [e3, e3, ← q1'] at h2'
+          linarith [mul_nonneg (S.pos 2 0).le (sub_nonneg.2 q2), mul_pos (S.pos 2 0) p11]
+        linarith [mul_nonneg (S.pos 2 2).le (sub_nonneg.2 k), mul_pos (sub_pos.2 big) H1]
+      · rw [x2, x4]
+        exact higher (i := 0) (j := 2) (k := 1) (by decide) (by decide) (by decide) hp hr V.n0 (by rw [r2]; exact p12) (by rw [r1]; exact p11) S.pos q2 hu
+    · obtain ⟨-, ⟨t0, t1, -⟩, -⟩ := V.signs M hu'
+      obtain ⟨⟨n1, -⟩, -⟩ := H.next
+      obtain ⟨⟨t1', -⟩, -⟩ := H.tip
+      obtain ⟨-, -, -, m20, -⟩ := H.sides hD u (pts p q 0 - pts p q 1)
+      obtain ⟨m12, m51, m05, -⟩ := H.sides' hD u (pts p q 0 - pts p q 1)
+      have hu0 : u ≠ 0 := fun h => by rw [h, inner_zero_right] at H1; exact lt_irrefl _ H1
+      have flip : ∀ N : ℝ³, ⟪N, pts p q 0 - pts p q 1⟫ = -⟪N, pts p q 1 - pts p q 0⟫ := fun N => by rw [← inner_neg_right, neg_sub]
+      have f0 : 0 < ⟪f 0, u⟫ := by rw [hu', comb, H.nf0, n1, r0, r1, r2]; linarith
+      have f2 : ⟪f 2, u⟫ < 0 := by rw [hu4]; exact inner_lt H.f2 (by decide) (by decide)
+      have g1 : 0 < ⟪g 1, u⟫ := by
+        rw [hu', comb, (M.gn 1).1, (M.gn 1).2.1, (M.gn 1).2.2, r0, r1, r2]
+        rw [Fin.sum_univ_three, ← q1'] at key
+        linarith
+      refine rim4 H.injective hu0 1 2 0 5 (by decide) (m12 (.inl f0) (.inr ⟨by rw [t0, r0, neg_zero], ?_⟩)) (m20 (.inr ⟨?_, ?_⟩) (.inl t1)) (m05 (.inr ⟨?_, ?_⟩) (.inl f2)) (m51 (.inl g1) (.inl f2)) ?_ ?_
+      · rw [show pts p q 0 - pts p q 1 = (pts p q 0 - pts p q 6) - (pts p q 1 - pts p q 6) by abel, inner_sub_right, H.nt0, t1']; norm_num
+      · rw [hu4]; exact inner_eq H.f1 (by decide) (by decide)
+      · rw [flip]; exact neg_pos.2 (inner_lt H.f1 (by decide) (by decide))
+      · rw [hu4]; exact inner_eq H.g0 (by decide) (by decide)
+      · rw [flip]; exact neg_pos.2 (inner_lt H.g0 (by decide) (by decide))
+      · intro _ _ i3 _
+        rw [x2, x0] at i3
+        linarith
+      · intro i1 _ _ _
+        rw [x1, x2] at i1
+        linarith
+
+/-- **Two large coordinates in one row.** The numbers `q j i` and `q j k` are at least `1`. The view is between two edge views, and `A j` is higher than `p k`. By `high_diagonal` this is enough if the tip is not on the outline. For `q j i = 1` the tip can be there. Then `A j` is hidden
+behind `p i`, or almost, and there is another view next to this one with the outline `p j`, `p k`, `p i`, `A k`. -/
+theorem full_row {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fin 3} (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1)
+    (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (q1 : 1 ≤ q j i) (q2 : 1 ≤ q j k) (h1 : P q j k ≤ P q i k) (h2 : P q k i ≤ P q j i) :
+    IsLocallyRupert (tipAndTwoTriangles p q) := by
+  refine of_order hp S hh hij hjk hik (fun _ p' => LinearIndependent ℝ p' ∧ ∀ l m, l ≠ m → ⟪p' l, p' m⟫ = 0) ?_ (fun π _ _ _ => ⟨hp.comp _ π.injective, fun l m h => hr _ _ (π.injective.ne h)⟩) ?_
+  · rintro - p' ⟨a, b⟩
+    refine ⟨?_, fun l m h => by rw [inner_neg_neg]; exact b l m h⟩
+    convert a.units_smul fun _ => (-1 : ℝˣ) using 1
+    ext1 i
+    simp
+  · rintro π p' rfl rfl rfl ⟨hp', hr'⟩ t f g m M
+    rw [← P_perm, ← P_perm] at h1 h2
+    have hh' := fun i => (⟨(hh _).1, by rw [← (hh (π i)).2]; exact Equiv.sum_comp π fun j => h j * q (π i) j⟩ : (h ∘ π) i < 1 ∧ ∑ m, (h ∘ π) m * q (π i) (π m) = 1)
+    exact full_row_aux hp' hr' hh' M q1 q2 h1 h2
 
 /-! ## A cyclic second triangle -/
 
@@ -737,24 +1100,26 @@ theorem P_cyc (d a b : ℝ) (l m : Fin 3) : P (TipPiercing.cyc d a b) l m = TipP
 theorem quad_row (hd : 0 < d) (ha : d < a) (hab : a ≤ b) (hR : 1 < d + a + b) (hD : 0 < det3 (p 0) (p 1) (p 2)) (hN : ¬ IsLocallyRupert (tipAndTwoTriangles p (TipPiercing.cyc d a b)))
     (B : Between (TipPiercing.cyc d a b) 0 1 2 0 r) (h : 0 < r 0 ∨ ⟪p 1, r 0 • p 0 + r 1 • p 1 + r 2 • p 2⟫ < ⟪∑ m, TipPiercing.cyc d a b 2 m • p m, r 0 • p 0 + r 1 • p 1 + r 2 • p 2⟫) :
     0 ≤ ⟪r 0 • p 0 + r 1 • p 1 + r 2 • p 2, (a - b) • p 0 + (b - d) • p 1 + (d - a) • p 2⟫ := by
-  obtain ⟨t, f, g, m, H, hm, nm, vm⟩ := cyc_solid hd ha (by linarith : d < b) hR hD
+  obtain ⟨n, n', S⟩ := cyc_shape hd ha (by linarith : d < b) hR
+  obtain ⟨t, f, g, m, M⟩ := exists_model (h := fun _ => 1 / (d + a + b)) S (cyc_top hd ha (by linarith : d < b) hR) hD
+  have V := B.view S (cyc_top hd ha (by linarith : d < b) hR) (by decide) (by decide) (by decide)
   rw [← image_pts] at hN
   have sm := fun l => Fin.sum_univ_three fun m => TipPiercing.cyc d a b l m • p m
   obtain ⟨x, hx⟩ : ∃ x, x = pts p (TipPiercing.cyc d a b) := ⟨_, rfl⟩
   have x0 : x 0 - x 6 = p 0 := by rw [hx]; exact sub_zero _
   have x1 : x 1 - x 6 = p 1 := by rw [hx]; exact sub_zero _
   have x2 : x 2 - x 6 = p 2 := by rw [hx]; exact sub_zero _
-  rw [← hx] at H hm nm hN
+  rw [← hx] at M hN
+  have H := M.solid
   have a1 : x 4 - x 6 = b • p 0 + d • p 1 + a • p 2 := by rw [← x0, ← x1, ← x2]; exact H.a1
   have a2 : x 5 - x 6 = a • p 0 + b • p 1 + d • p 2 := by rw [← x0, ← x1, ← x2]; exact H.a2
-  have hD' : 0 < det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6) := by rw [x0, x1, x2]; exact hD
   have e3 : x 5 - x 4 = (a - b) • p 0 + (b - d) • p 1 + (d - a) • p 2 := by rw [show x 5 - x 4 = (x 5 - x 6) - (x 4 - x 6) by abel, a1, a2]; module
   obtain ⟨u, hu⟩ : ∃ u, u = r 0 • (x 0 - x 6) + r 1 • (x 1 - x 6) + r 2 • (x 2 - x 6) := ⟨_, rfl⟩
   have hu' := hu
   rw [x0, x1, x2] at hu'
   rw [← hu', ← e3]
   rcases h with h | h
-  · obtain ⟨w, s2, s3, s4, s1, -⟩ := B.outlines H hD' hm nm hu
+  · obtain ⟨w, s2, s3, s4, s1, -⟩ := V.outlines M hu
     have e1 : x 2 - x 1 = (0 : ℝ) • p 0 + (-1 : ℝ) • p 1 + (1 : ℝ) • p 2 := by rw [show x 2 - x 1 = (x 2 - x 6) - (x 1 - x 6) by abel, x1, x2]; module
     have e2 : x 4 - x 2 = b • p 0 + d • p 1 + (a - 1) • p 2 := by rw [show x 4 - x 2 = (x 4 - x 6) - (x 2 - x 6) by abel, a1, x2]; module
     have e4 : x 1 - x 5 = (-a) • p 0 + (1 - b) • p 1 + (-d) • p 2 := by rw [show x 1 - x 5 = (x 1 - x 6) - (x 5 - x 6) by abel, a2, x1]; module
@@ -764,7 +1129,7 @@ theorem quad_row (hd : 0 < d) (ha : d < a) (hab : a ≤ b) (hR : 1 < d + a + b) 
   · by_contra! k
     have e5 : ∑ m, TipPiercing.cyc d a b 2 m • p m = x 5 - x 6 := by rw [sm, a2]; rfl
     rw [← hu', e5, ← x1] at h
-    refine hN (B.hill H hD' hm nm hu h (.inr ?_))
+    refine hN (V.hill M hu h (.inr ?_))
     rw [show x 5 - x 4 = (x 5 - x 6) - (x 4 - x 6) by abel, real_inner_comm, inner_sub_left] at k
     linarith
 
@@ -880,9 +1245,9 @@ theorem shape_of {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (h : HasFaces
   obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := h
   exact ⟨h1, h2, h3, h4, h5, h6, h7⟩
 
-theorem _root_.MinimalityExtra.viewBetweenTwoEdgeViewsIsLocallyRupert : ViewBetweenTwoEdgeViewsIsLocallyRupert := by
-  intro p q b c H i j k z r hp S hH hij hjk hik z0 z1 a A u e1 e2 e3 e4 e5 e6 e7 e8 h1 h2
-  exact hill_general hp (shape_of S) hH hij hjk hik ⟨z0, z1, e1, e2, e3, e4, e5, e6, e7, e8⟩ rfl h1 h2
+theorem _root_.MinimalityExtra.quadrilateralViewWithOneHillIsLocallyRupert : QuadrilateralViewWithOneHillIsLocallyRupert := by
+  intro p q b c H i j k r hp S hH hij hjk hik A u e1 e2 e3 e4 e5 e6 e7 e8 h1 h2
+  exact hill_general hp (shape_of S) hH hij hjk hik ⟨e1, e2, e3, e4, e5, e6, e7, e8⟩ rfl h1 h2
 
 theorem _root_.MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRupert : RightAngledTipWithReciprocalLargePairIsLocallyRupert := by
   intro p q b c H i j k z hp S hH hr hij hjk hik q1 q2 z0 z1 a h1 h2 h3
@@ -890,15 +1255,16 @@ theorem _root_.MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRup
   have e : (1 - z) * (P q j j + P q j k) + z * (P q k j + P q k k) ≤ 1 := h3
   linarith
 
-theorem _root_.MinimalityExtra.rightAngledTipWithThreeLargeCoefficientsIsLocallyRupert : RightAngledTipWithThreeLargeCoefficientsIsLocallyRupert :=
-  fun _ _ _ _ _ _ _ _ hp S hH hr hij hjk hik q1 q2 q3 h => three_large hp (shape_of S) hH hr hij hjk hik q1 q2 q3 h
-
-theorem _root_.MinimalityExtra.rightAngledTipWithFiveLargeCoefficientsIsLocallyRupert : RightAngledTipWithFiveLargeCoefficientsIsLocallyRupert := by
-  intro p q b c H i j hp S hH hr h
-  -- the rows `j'`, `k'` do not contain the exception
-  obtain ⟨j', k', h1, h2, h3⟩ : ∃ j' k' : Fin 3, i ≠ j' ∧ j' ≠ k' ∧ i ≠ k' := (by decide : ∀ i : Fin 3, ∃ j' k' : Fin 3, i ≠ j' ∧ j' ≠ k' ∧ i ≠ k') i
-  have L : ∀ l m, l ≠ m → i ≠ l → 1 ≤ q l m := fun l m hlm hl => h l m hlm fun e => hl (congrArg Prod.fst e).symm
-  exact three_large hp (shape_of S) hH hr h1 h2 h3 (L _ _ h1.symm h1) (L _ _ h2 h1) (L _ _ h2.symm h3) (.inl (L _ _ h3.symm h3))
+theorem _root_.MinimalityExtra.rightAngledTipWithFullLargeRowIsLocallyRupert : RightAngledTipWithFullLargeRowIsLocallyRupert := by
+  intro p q b c H i j k hp S hH hr hij hjk hik q1 q2 a h
+  have S := shape_of S
+  rcases h with ⟨h1, h2⟩ | ⟨q3, h | h | h | ⟨h1, h2⟩⟩
+  · exact full_row hp S hH hr hij hjk hik q1 q2 h1 h2
+  · exact three_large hp S hH hr hij hjk hik q1 q2 q3 (.inl h)
+  · obtain ⟨h1, h2⟩ := small_entry S hij hjk hik q3 h
+    exact row_and_column hp S hH hr hij hjk hik q1 q2 q3 h1 h2
+  · exact three_large hp S hH hr hij hjk hik q1 q2 q3 (.inr h)
+  · exact row_and_column hp S hH hr hij hjk hik q1 q2 q3 h1 h2
 
 theorem _root_.MinimalityExtra.tipAndTurnedCyclicTriangleIsLocallyRupert : TipAndTurnedCyclicTriangleIsLocallyRupert :=
   fun _ _ _ _ hp hd ha hR h => cyclic_turned hp hd ha hR h
@@ -927,10 +1293,52 @@ theorem threeLarge_faces : HasFacesAroundTheTip threeLarge ![![1, 4 / 15, -(1 / 
 theorem threeLarge_top (l : Fin 3) : (![36 / 109, 68 / 109, 56 / 109] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![36 / 109, 68 / 109, 56 / 109] : Fin 3 → ℝ) m * threeLarge l m = 1 := by
   fin_cases l <;> norm_num [threeLarge, Fin.sum_univ_three]
 
-/-- The conditions of `RightAngledTipWithThreeLargeCoefficientsIsLocallyRupert` can be satisfied. -/
+/-- The conditions of `RightAngledTipWithFullLargeRowIsLocallyRupert` can be satisfied, with `1 ≤ q k j` and `a j k ≤ a i k`. -/
 theorem threeLarge_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p threeLarge) :=
-  MinimalityExtra.rightAngledTipWithThreeLargeCoefficientsIsLocallyRupert p _ _ _ _ 0 1 2 hp threeLarge_faces threeLarge_top hr (by decide) (by decide) (by decide) (by norm_num [threeLarge]) (by norm_num [threeLarge])
-    (by norm_num [threeLarge]) (.inr (by norm_num [threeLarge, Fin.sum_univ_three]))
+  MinimalityExtra.rightAngledTipWithFullLargeRowIsLocallyRupert p _ _ _ _ 0 1 2 hp threeLarge_faces threeLarge_top hr (by decide) (by decide) (by decide) (by norm_num [threeLarge]) (by norm_num [threeLarge])
+    (.inr ⟨by norm_num [threeLarge], .inr (.inr (.inl (by norm_num [threeLarge, Fin.sum_univ_three])))⟩)
+
+/-- The tip is on the outline of the view, and only the first condition of `RightAngledTipWithFullLargeRowIsLocallyRupert` is true. -/
+noncomputable def tipView : Fin 3 → Fin 3 → ℝ := ![![1 / 2, 3 / 4, 1], ![1, 1 / 4, 1], ![1, 7 / 8, 1 / 2]]
+
+theorem tipView_faces : HasFacesAroundTheTip tipView ![![1, 0, 0], ![0, 1, 1 / 4], ![0, 0, 1]] ![2 / 5, 1 / 5, 4 / 11] := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i j; fin_cases i <;> fin_cases j <;> norm_num [tipView]
+  · intro i; fin_cases i <;> norm_num
+  · intro i; fin_cases i <;> norm_num [tipView, Fin.sum_univ_three]
+  · intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num [tipView, Fin.sum_univ_three]
+  · intro i; fin_cases i <;> rfl
+  · intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num [tipView, Fin.sum_univ_three]
+  · intro i; fin_cases i <;> norm_num [tipView, Fin.sum_univ_three]
+
+theorem tipView_top (l : Fin 3) : (![2 / 5, 2 / 5, 1 / 2] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![2 / 5, 2 / 5, 1 / 2] : Fin 3 → ℝ) m * tipView l m = 1 := by
+  fin_cases l <;> norm_num [tipView, Fin.sum_univ_three]
+
+/-- The conditions of `RightAngledTipWithFullLargeRowIsLocallyRupert` can be satisfied, with the first condition. -/
+theorem tipView_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p tipView) :=
+  MinimalityExtra.rightAngledTipWithFullLargeRowIsLocallyRupert p _ _ _ _ 0 1 2 hp tipView_faces tipView_top hr (by decide) (by decide) (by decide) (by norm_num [tipView]) (by norm_num [tipView])
+    (.inl ⟨by norm_num [tipView, Fin.sum_univ_three], by norm_num [tipView, Fin.sum_univ_three]⟩)
+
+/-- Here the view is the direction from `p 0` to `A 1`. The coefficients `q 0 1` and `q 2 0` are smaller than `1`, and `a 1 2` is larger than `a 0 2`. -/
+noncomputable def edgeView : Fin 3 → Fin 3 → ℝ := ![![1 / 2, 7 / 8, 5 / 4], ![1, 1 / 4, 3 / 2], ![1 / 2, 5 / 4, 1 / 2]]
+
+theorem edgeView_faces : HasFacesAroundTheTip edgeView ![![1, 3 / 7, -(1 / 14)], ![-1, 1, 1 / 2], ![-(1 / 2), 0, 1]] ![4 / 13, 1 / 7, 2 / 5] := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro i j; fin_cases i <;> fin_cases j <;> norm_num [edgeView]
+  · intro i; fin_cases i <;> norm_num
+  · intro i; fin_cases i <;> norm_num [edgeView, Fin.sum_univ_three]
+  · intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num [edgeView, Fin.sum_univ_three]
+  · intro i; fin_cases i <;> rfl
+  · intro i l h; fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num [edgeView, Fin.sum_univ_three]
+  · intro i; fin_cases i <;> norm_num [edgeView, Fin.sum_univ_three]
+
+theorem edgeView_top (l : Fin 3) : (![1 / 2, 1 / 2, 1 / 4] : Fin 3 → ℝ) l < 1 ∧ ∑ m, (![1 / 2, 1 / 2, 1 / 4] : Fin 3 → ℝ) m * edgeView l m = 1 := by
+  fin_cases l <;> norm_num [edgeView, Fin.sum_univ_three]
+
+/-- The conditions of `RightAngledTipWithFullLargeRowIsLocallyRupert` can be satisfied, with `q i j < 1`. -/
+theorem edgeView_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p edgeView) :=
+  MinimalityExtra.rightAngledTipWithFullLargeRowIsLocallyRupert p _ _ _ _ 0 1 2 hp edgeView_faces edgeView_top hr (by decide) (by decide) (by decide) (by norm_num [edgeView]) (by norm_num [edgeView])
+    (.inr ⟨by norm_num [edgeView], .inr (.inl (by norm_num [edgeView]))⟩)
 
 /-- All six coefficients outside the diagonal are large. -/
 noncomputable def sixLarge : Fin 3 → Fin 3 → ℝ := ![![1 / 2, 5 / 4, 5 / 4], ![5 / 4, 1 / 2, 5 / 4], ![5 / 4, 5 / 4, 1 / 2]]
@@ -953,19 +1361,14 @@ theorem sixLarge_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l
   refine MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRupert p _ _ _ _ 0 1 2 (1 / 2) hp sixLarge_faces sixLarge_top hr (by decide) (by decide) (by decide) ?_ ?_ (by norm_num) (by norm_num) ?_ ?_ ?_ <;>
     norm_num [sixLarge, Fin.sum_univ_three]
 
-/-- The conditions of `RightAngledTipWithFiveLargeCoefficientsIsLocallyRupert` can be satisfied. -/
-theorem sixLarge_isLocallyRupert' (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) : IsLocallyRupert (tipAndTwoTriangles p sixLarge) := by
-  refine MinimalityExtra.rightAngledTipWithFiveLargeCoefficientsIsLocallyRupert p _ _ _ _ 0 1 hp sixLarge_faces sixLarge_top hr fun l m h _ => ?_
-  fin_cases l <;> fin_cases m <;> first | exact absurd rfl h | norm_num [sixLarge]
-
-/-- The conditions of `ViewBetweenTwoEdgeViewsIsLocallyRupert` can be satisfied: here for three perpendicular edges of length `1`. -/
+/-- The conditions of `QuadrilateralViewWithOneHillIsLocallyRupert` can be satisfied: here for three perpendicular edges of length `1`. -/
 theorem sixLarge_view (hp : LinearIndependent ℝ p) (hr : ∀ l m, ⟪p l, p m⟫ = if l = m then 1 else 0) : IsLocallyRupert (tipAndTwoTriangles p sixLarge) := by
   have N : ∀ l, ‖p l‖ = 1 := fun l => by
     have := hr l l
     simp only [real_inner_self_eq_norm_sq, ite_true] at this
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 this
-  refine MinimalityExtra.viewBetweenTwoEdgeViewsIsLocallyRupert p _ _ _ _ 0 1 2 (1 / 2) ![1 / 8, 7 / 16, 7 / 16] hp sixLarge_faces sixLarge_top (by decide) (by decide) (by decide) (by norm_num) (by norm_num)
-    ?_ ?_ ?_ ?_ ?_ ?_ ?_ (.inr ?_) ?_ (.inl ?_) <;>
+  refine MinimalityExtra.quadrilateralViewWithOneHillIsLocallyRupert p _ _ _ _ 0 1 2 ![2, 7, 7] hp sixLarge_faces sixLarge_top (by decide) (by decide) (by decide)
+    ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (.inl ?_) <;>
     norm_num [sixLarge, Fin.sum_univ_three, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hr, N]
 
 end MinimalityExtra.LargeCoordinates
