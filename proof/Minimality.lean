@@ -425,7 +425,7 @@ theorem not_type24_closed {x : Fin 7 → ℝ³}
       (Minimality.T24.ChamberAssembly.open24Rupert_of_coreRest type24_coreRest) hN hHole
 
 /-- **Type 08 is closed**: no 7-point first-order nopert realizes the faces of type 08 (general and special positions). -/
-theorem not_type08_closed {x : Fin 7 → ℝ³} (_hx : Function.Injective x)
+theorem not_type08_closed {x : Fin 7 → ℝ³}
     (hN : Minimality.IsFirstOrderNopert (Finset.univ.image x))
     (hR : Minimality.RealizesFaces x (Minimality.sevenTypeFaces 7)) : False :=
   hN.2 (Minimality.H08.SAT.hasInwardMotion_type08 hR)
@@ -496,7 +496,7 @@ theorem type29_of_not_hasInwardMotion (V : Finset ℝ³) (hcard : V.card ≤ 7)
   · /-
      type 08: closed (`not_type08_closed`): a sign core for the solids that are not right prisms over a
      quadrilateral (`SignCore/Core08.lean`), the prism lemma for the others (`SignCore/Type08.lean`) -/
-     exact not_type08_closed hx hN hR
+     exact not_type08_closed hN hR
 
   · -- type 09: closed by a sign core (`Minimality.H09.SAT.hasInwardMotion_type09`, SignCore/Core09):
     -- one core for every solid with these faces, with no general-position hypothesis.
