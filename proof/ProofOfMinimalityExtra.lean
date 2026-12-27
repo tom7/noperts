@@ -211,6 +211,7 @@ public import MinimalityExtra.LinearMotionInACell
 public import MinimalityExtra.WallsInTheOtherOrder
 public import MinimalityExtra.ThreeWalls
 public import MinimalityExtra.FourWalls
+public import MinimalityExtra.HeightsInAFacePlane
 public import MinimalityExtra.PerpendicularSide
 public import MinimalityExtra.SectionOfABipyramid
 public import MinimalityExtra.TwoViewsAtAVertex
@@ -4139,3 +4140,20 @@ example : MinimalityExtra.TricappedWithSeventeenInequalitiesIsLocallyRupert := M
 #guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotionInACell.exS_speed
 /-- info: 'Minimality.LinearMotionInACell.exS_seventeen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.LinearMotionInACell.exS_seventeen
+
+example : MinimalityExtra.HeightsInTheViewAlongAnApexEdge := MinimalityExtra.heightsInTheViewAlongAnApexEdge
+/-- info: 'MinimalityExtra.heightsInTheViewAlongAnApexEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsInTheViewAlongAnApexEdge
+example : MinimalityExtra.HeightsInTheViewsInAFacePlane := MinimalityExtra.heightsInTheViewsInAFacePlane
+/-- info: 'MinimalityExtra.heightsInTheViewsInAFacePlane' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsInTheViewsInAFacePlane
+/-- info: 'MinimalityExtra.HeightsInAFacePlane.row_wall' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.HeightsInAFacePlane.row_wall
+/-- info: 'MinimalityExtra.HeightsInAFacePlane.visible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.HeightsInAFacePlane.visible
+/-- info: 'MinimalityExtra.HeightsInAFacePlane.hidden_of_order' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.HeightsInAFacePlane.hidden_of_order
+/-- info: 'MinimalityExtra.HeightsInAFacePlane.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.HeightsInAFacePlane.ex_isLocallyRupert
+/-- info: 'MinimalityExtra.HeightsInAFacePlane.ex'_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.HeightsInAFacePlane.ex'_isLocallyRupert

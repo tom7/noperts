@@ -12303,4 +12303,64 @@ def BipyramidWithAnOutlineAndTwoMissingOnesIsLocallyRupert : Prop :=
 
 end TwoNeighboringOutlines
 
+section HeightsInAFacePlane
+
+/-! ## Heights in the views in the plane of a face
+
+The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. `U i` and `V i` are the outer normals of the faces at the side from `i` to `i + 1` of the pentagon, with the apex `5` and with the apex `6`. A face is visible in a view if its normal has a positive product with the view, and hidden if the product is negative. The height of a vertex is its product with the view.
+All conditions on the views are about signs of such products. So they do not change if a linear bijection `A` is applied to the solid, and the statements are about all these images: about every choice of the lengths and angles. -/
+
+open scoped RealInnerProductSpace
+
+/-- **The heights in the view along the edge from a vertex of the pentagon to an apex.** Suppose that the faces `346` and `046` are hidden in the view `x 1 - x 5` along the edge `15`. If an image of the solid is not locally Rupert, and its angle at `1` between the edges `12` and `15` is less than 90 degrees, then its angle at `1` between `10` and `15` is less than 90 degrees, too, and `6` is at least as high as `0` in the view along the edge.
+
+Why: The angle at `1` says that `2` is lower than `1` in this view. Tilt the view a little, so that the faces `015` and `125` are hidden and all heights are different. The faces `016` and `126` are visible, and `346` and `046` are hidden. So the outline is `1 0 6 3 2` or `1 0 6 2`.
+In the first case the edge `26` is visible, and it passes in front of the diagonals `13` and `03`. So the ends of such a diagonal are not both higher than `2` and `6`.
+If `0` is higher than `6`, or higher than `1`, then it follows that the outline has one hill. If `0` and `1` have the same height before the tilt, then the tilt can be chosen such that `0` is higher. So in all these cases the solid is locally Rupert.
+
+An example is given by the points `(1, 1, 0)`, `(-1, 2, 0)`, `(-2, 1, -2)`, `(0, 0, -2)`, `(1, 1, -1)`, `(1, 2, -2)`, `(0, -2, 1)`. The products of `x 5 - x 1` with `x 2 - x 1`, `x 0 - x 1` and `x 6 - x 1` are `2`, `4` and `0`. So the conclusion is true for this solid. If all third coordinates are multiplied by `2`, then the products are `14`, `4` and `-6`, and it is still true. If `(x, y, z)` is replaced by `(x - 3 * y, y, z)`, then the products are `8`, `10` and `24`. Then `0` is higher than `6`, so this image is locally Rupert. -/
+def HeightsInTheViewAlongAnApexEdge : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    ⟪V 3, x 1 - x 5⟫ < 0 → ⟪V 4, x 1 - x 5⟫ < 0 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, ¬ IsLocallyRupert (Finset.univ.image fun i => A (x i)) →
+      0 < ⟪A (x 2 - x 1), A (x 5 - x 1)⟫ →
+      0 < ⟪A (x 0 - x 1), A (x 5 - x 1)⟫ ∧ 0 ≤ ⟪A (x 0 - x 6), A (x 5 - x 1)⟫
+
+/-- **Products at a vertex of the pentagon with a view in a face plane.** Look at the solid along the views `w s = s • (x 5 - x 1) - (x 2 - x 1)`, which are in the plane of the face `125`. Suppose that:
+* The plane of `1`, `5`, `6` separates `4` from `2` and `3`. (It always separates `0` from `2`.)
+* There is a number `r > 0` such that the face `346` is seen from the side in the view `w r`, `345` is hidden, and `045` and `016` are visible.
+* The face `346` is hidden in the view `x 1 - x 5` along the edge `15`. (If the other conditions are true, this is so if `3` has a larger distance than `4` from the plane of the face `125`.)
+
+Suppose that an image of the solid under a linear bijection is not locally Rupert. In the following, the numbers are the names of the vertices of this image, and `w s` is its view.
+* In the view `w r`, `1` is at least as high as `5`.
+* If the face `345` is not hidden in a view `w s`, and `016` is visible, then `5` is at least as high as `1` in this view.
+* Suppose that the face `046` is hidden in the view along the edge `15`, too. Then the angle at `1` between `10` and `15` is less than 90 degrees, and the angle between `16` and `15` is at most 90 degrees. The product of `x 5 - x 1` with `x 0 - x 1` is at least as large as the product with `x 6 - x 1`.
+  If the face `345` is not hidden in a view `w s`, or if `016` is not visible, then `5` and `6` are both at least as high as `1` in this view.
+
+Why: For large `s` the point `5` is higher than `1` in the view `w s`, and for small `s` it is lower. Let `w t` be the view in which they have the same height, so it is perpendicular to the edge `15`. The angle at the edge `15` between the face `125` and the plane `156` is at least 90 degrees if and only if `6` is at least as high as `1` in this view.
+First, next to `w r` the outline is the quadrilateral `1 5 4 6`, and the diagonal `14` is in front, so `1` is at least as high as `5`. So `r ≤ t`, and `t` is positive. Second, if `016` is visible at the view in which `345` is seen from the side, then next to it the outline is `1 5 3 6`, and `56` is in front, so `5` is at least as high as `1`.
+Third, suppose that `046` is hidden in the view along `15`. Because `t` is positive, `HeightsInTheViewAlongAnApexEdge` can be used. `6` is farther than `0` from the plane of the face `125`, because `016` is visible in the view `w r`. With the two inequalities for the heights along the edge it follows that `016` is visible in the view `w t`, too.
+So the argument of `BipyramidWithTwoWallsInTheOtherOrderHasALargeAngle` works: `345` is hidden in the view `w t` or seen from the side, and `6` is at least as high as `1` there. For slightly smaller numbers than `r` the outline is also `1 5 4 6`, so `1` is at least as high as `6`. From `w t` to this view the height of `6` above `1` changes by a negative multiple of the product of `x 5 - x 1` and `x 6 - x 1`. So this product is not negative.
+In a view `w s` as in the last item, `s` is at least `t`. So `5` and `6` are at least as high as `1`, as in the view `w t`.
+
+An example is given by the points `(1, 1, 0)`, `(-1, 2, 0)`, `(-2, 1, -2)`, `(0, 0, -2)`, `(1, 1, -1)`, `(1, 2, -2)`, `(0, -2, 1)`. Here `r = 1 / 7`, and `345` is seen from the side in the view `w (1 / 6)`. All conditions are true, also that `046` is hidden. But `5` is lower than `1` in the view `w (1 / 6)`, so this solid is locally Rupert. -/
+def HeightsInTheViewsInAFacePlane : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (r : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    let o := fun i => det3 (x i - x 1) (x 5 - x 1) (x 6 - x 1)
+    0 < o 2 * o 3 → o 2 * o 4 < 0 →
+    let w := fun s : ℝ => s • (x 5 - x 1) - (x 2 - x 1)
+    0 < r → ⟪V 3, w r⟫ = 0 → ⟪U 3, w r⟫ < 0 → 0 < ⟪U 4, w r⟫ → 0 < ⟪V 0, w r⟫ → ⟪V 3, x 1 - x 5⟫ < 0 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, ¬ IsLocallyRupert (Finset.univ.image fun i => A (x i)) →
+      ⟪A (w r), A (x 5 - x 1)⟫ ≤ 0 ∧
+      (∀ s, 0 ≤ ⟪U 3, w s⟫ → 0 < ⟪V 0, w s⟫ → 0 ≤ ⟪A (w s), A (x 5 - x 1)⟫) ∧
+      (⟪V 4, x 1 - x 5⟫ < 0 →
+        0 < ⟪A (x 0 - x 1), A (x 5 - x 1)⟫ ∧ 0 ≤ ⟪A (x 0 - x 6), A (x 5 - x 1)⟫ ∧ 0 ≤ ⟪A (x 6 - x 1), A (x 5 - x 1)⟫ ∧
+        ∀ s, 0 ≤ ⟪U 3, w s⟫ ∨ ⟪V 0, w s⟫ ≤ 0 → 0 ≤ ⟪A (w s), A (x 5 - x 1)⟫ ∧ 0 ≤ ⟪A (w s), A (x 6 - x 1)⟫)
+
+end HeightsInAFacePlane
+
 end MinimalityExtra
