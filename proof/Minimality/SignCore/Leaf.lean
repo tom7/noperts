@@ -10,13 +10,14 @@ public import Minimality.SplitLeaf
 # Sign cores (5): leaves
 
 A leaf is a way to look at the solid from which it passes through itself. It is along `u`, turned a little toward `d`, and then a little toward a normal `n` or `-n`. A state
-can show that the leaf applies: it tells which faces point to the viewer (`facing`) and enough about the heights (`above`). There are two kinds of leaves. In a plain leaf the
+can show that the leaf applies: it tells which faces point to the viewer (`facing`) and enough about the heights (`above`). All these are signs of `⟪z, v⟫` for the view `v`, so the
+first of `⟪z, u⟫`, `⟪z, d⟫` and `⟪z, ±n⟫` that isn't zero determines them (`exists_view`). There are two kinds of leaves. In a plain leaf the
 outline of the solid doesn't go up and down twice (`unimodal`), and then the solid has an inward motion by `s0x_lex2_rupert`. In a split leaf, the heights over a corner of the
 outline agree with the slopes against one side of it (`rises`), and `split_lex2_rupert` gives the motion.
 -/
 
 set_option autoImplicit false
-open scoped RealInnerProductSpace
+open scoped RealInnerProductSpace Topology
 open Finset
 
 namespace Minimality.SignCore
@@ -133,13 +134,6 @@ theorem lexSign_sound {v : ℕ → ℝ³} {K C : ℕ} (hC : Valid (atomSign v K)
           cases s <;> cases t <;> simp_all [bit]
     · simp at h'
 
-theorem firstSign_pos3 {p q r : ℝ} (h : firstSign [p, q, r] = 1) : H21.LP3 p q r := by
-  simp only [firstSign] at h
-  split_ifs at h with h1 h2 h3
-  · exact .inr ⟨h1, .inr ⟨h2, sign_eq_one_iff.1 h⟩⟩
-  · exact .inr ⟨h1, .inl (sign_eq_one_iff.1 h)⟩
-  · exact .inl (sign_eq_one_iff.1 h)
-
 theorem firstSign_neg {p : ℝ} {rs : List ℝ} (h : firstSign (p :: rs) = -1) : firstSign ((p :: rs).map fun r => -r) = 1 := by
   have key : ∀ rs : List ℝ, firstSign (rs.map fun r => -r) = -firstSign rs := by
     intro rs
@@ -181,8 +175,9 @@ def facing (t : ℕ) : Option SignType :=
 
 /-- Whether `p` is higher (1) or lower (-1) than `q`, if the state says so. -/
 def above (p q : ℕ) : Option SignType :=
-  bif Nat.blt p q then lexSign K C 5 [(1, l.along.names F (edge p q)), (l.turn, l.turned.names F (edge p q))]
-  else lexSign K C 5 [(-1, l.along.names F (edge q p)), (-l.turn, l.turned.names F (edge q p))]
+  let signs (s : SignType) (e : ℕ) : Option SignType :=
+    lexSign K C 5 [(s, l.along.names F e), (s * l.turn, l.turned.names F e), (s * l.tilt, dotNames F (Nat.add 64 l.normal) e)]
+  bif Nat.blt p q then signs 1 (edge p q) else signs (-1) (edge q p)
 
 /-- The set of the faces among the first `n` that point to the viewer, if this is known for all of them. -/
 def front : ℕ → Option ℕ
@@ -220,14 +215,16 @@ def unimodal (A k : ℕ) : Bool :=
   all (fun i => all (fun d => all (fun c => all (fun b => Nat.beq b 0 || higher (Nat.add i b) i || higher (Nat.add i b) (Nat.add i c) ||
     higher (Nat.add i d) i || higher (Nat.add i d) (Nat.add i c)) c) d) k) k
 
-/-- The sign of `det (x p - x q, x r - x s, u)`, if it is known and not zero. -/
+/-- The sign of `det (x p - x q, x r - x s, v)` for the view `v`, if it is known and not zero. -/
 def slope (p q r s : ℕ) : Option SignType :=
   let e := bif Nat.blt p q then edge p q else edge q p
   let f := bif Nat.blt r s then edge r s else edge s r
-  lexSign K C 5 [(bif xor (Nat.blt p q) (Nat.blt r s) then -1 else 1, match l.along with
+  let o : SignType := bif xor (Nat.blt p q) (Nat.blt r s) then -1 else 1
+  let names : Functional → List Name
     | .dot v => detNames F e f v
     | .det v w => wedgeNames F e f v w
-    | .wedge _ _ => [])]
+    | .wedge _ _ => []
+  lexSign K C 5 [(o, names l.along), (o * l.turn, names l.turned), (o * l.tilt, detNames F e f (Nat.add 64 l.normal))]
 
 /-- For all sides but the one of the split, and their ends other than the corner of the split, the height over this corner and the slope against the side have the product `splitSign`. -/
 def rises (k : ℕ) : Bool :=
@@ -282,16 +279,86 @@ theorem Leaf.facing_sound {t : ℕ} {s : SignType} (h : l.facing F K C t = some 
   · rw [vec_normal, vec_normal, real_inner_comm, Leaf.w, real_inner_smul_left]
 
 theorem Leaf.above_sound {p q : ℕ} (hp : p < 8) (hq : q < 8) {s : SignType} (h : l.above F K C p q = some s) :
-    firstSign [⟪x p, l.u x N⟫ - ⟪x q, l.u x N⟫, ⟪x p, l.d x N⟫ - ⟪x q, l.d x N⟫] = s := by
+    firstSign [⟪x p - x q, l.u x N⟫, ⟪x p - x q, l.d x N⟫, ⟪x p - x q, l.w N⟫] = s := by
+  have signs {o : SignType} {e : ℕ} (ho : (o : ℝ) • vec x N e = x p - x q)
+      (h : lexSign K C 5 [(o, l.along.names F e), (o * l.turn, l.turned.names F e), (o * l.tilt, dotNames F (Nat.add 64 l.normal) e)] = some s) :
+      firstSign [⟪x p - x q, l.u x N⟫, ⟪x p - x q, l.d x N⟫, ⟪x p - x q, l.w N⟫] = s := by
+    refine lexSign_sound hC (.cons ⟨_, l.along.names_sound hS _, ?_⟩ (.cons ⟨_, l.turned.names_sound hS _, ?_⟩ (.cons ⟨_, dotNames_sound hS _ _, ?_⟩ .nil))) h <;>
+      rw [← ho, real_inner_smul_left, real_inner_comm]
+    · rfl
+    · rw [Leaf.d, real_inner_smul_left, SignType.coe_mul, mul_assoc]
+    · rw [vec_normal, Leaf.w, real_inner_smul_left, SignType.coe_mul, mul_assoc]
   unfold Leaf.above at h
   cases hpq : Nat.blt p q <;> simp only [hpq, Bool.cond_true, Bool.cond_false] at h
-  · refine lexSign_sound hC (.cons ⟨_, l.along.names_sound hS _, ?_⟩ (.cons ⟨_, l.turned.names_sound hS _, ?_⟩ .nil)) h
-    · rw [vec_edge hq hp, ← inner_sub_left, real_inner_comm, ← neg_sub (x q), inner_neg_right]; simp [Leaf.u]
-    · rw [vec_edge hq hp, ← inner_sub_left, real_inner_comm, ← neg_sub (x q), inner_neg_right, Leaf.d, real_inner_smul_left]
-      cases l.turn <;> simp
-  · refine lexSign_sound hC (.cons ⟨_, l.along.names_sound hS _, ?_⟩ (.cons ⟨_, l.turned.names_sound hS _, ?_⟩ .nil)) h
-    · rw [vec_edge hp hq, ← inner_sub_left, real_inner_comm]; simp [Leaf.u]
-    · rw [vec_edge hp hq, ← inner_sub_left, real_inner_comm, Leaf.d, real_inner_smul_left]
+  · exact signs (by rw [vec_edge hq hp]; simp) h
+  · exact signs (by rw [vec_edge hp hq]; simp) h
+
+theorem Leaf.slope_sound {p q r t : ℕ} (hp : p < 8) (hq : q < 8) (hr : r < 8) (ht : t < 8) {s : SignType} (h : l.slope F K C p q r t = some s) :
+    firstSign [det3 (x p - x q) (x r - x t) (l.u x N), det3 (x p - x q) (x r - x t) (l.d x N), det3 (x p - x q) (x r - x t) (l.w N)] = s := by
+  have names (e f : ℕ) (g : Functional) : AllNamed (vec x N) (det3 (vec x N e) (vec x N f) (g.grad (vec x N))) (match g with
+      | .dot v => detNames F e f v
+      | .det v w => wedgeNames F e f v w
+      | .wedge _ _ => []) := by
+    cases g with
+    | dot v => exact detNames_sound hS e f v
+    | det v w => exact wedgeNames_sound hS e f v w
+    | wedge v w => simp [AllNamed]
+  unfold Leaf.slope at h
+  dsimp only at h
+  refine lexSign_sound hC (.cons ⟨_, names _ _ l.along, ?_⟩ (.cons ⟨_, names _ _ l.turned, ?_⟩ (.cons ⟨_, detNames_sound hS _ _ _, ?_⟩ .nil))) h <;>
+    simp only [Leaf.u, Leaf.d, Leaf.w, vec_normal] <;> cases hpq : Nat.blt p q <;> cases hrt : Nat.blt r t <;>
+    simp only [Bool.cond_true, Bool.cond_false, vec_edge hp hq, vec_edge hq hp, vec_edge hr ht, vec_edge ht hr] <;>
+    cases l.turn <;> cases l.tilt <;> simp [det3_expand] <;> ring
+
+omit hS hC in
+/-- The signs for a view next to `u` in the direction `d`, with a tilt to `w`: the first that isn't zero for `u`, `d` and `w`. -/
+theorem exists_turned (u d w : ℝ³) (zs : Finset ℝ³) :
+    ∃ v : ℝ³, (u ≠ 0 → v ≠ 0) ∧ ∀ z ∈ zs, firstSign [⟪z, v⟫, ⟪z, w⟫] = firstSign [⟪z, u⟫, ⟪z, d⟫, ⟪z, w⟫] := by
+  have one (z : ℝ³) : ∀ᶠ ε in 𝓝[>] (0 : ℝ), firstSign [⟪z, u + ε • d⟫, ⟪z, w⟫] = firstSign [⟪z, u⟫, ⟪z, d⟫, ⟪z, w⟫] := by
+    simp only [inner_add_right, real_inner_smul_right]
+    generalize ⟪z, u⟫ = a
+    generalize ⟪z, d⟫ = b
+    by_cases hp : 0 < a ∨ a = 0 ∧ 0 < b
+    · filter_upwards [eventually_pos_affine hp] with ε hε
+      rcases hp with h | ⟨rfl, h⟩ <;> simp_all [firstSign, ne_of_gt]
+    by_cases hn : 0 < -a ∨ -a = 0 ∧ 0 < -b
+    · filter_upwards [eventually_pos_affine hn] with ε hε
+      have hε : a + ε * b < 0 := by linarith
+      rw [show firstSign [a + ε * b, ⟪z, w⟫] = -1 by simp [firstSign, hε, hε.ne]]
+      rcases hn with h | ⟨h, h'⟩
+      · have h : a < 0 := by linarith
+        simp [firstSign, h, h.ne]
+      · have h' : b < 0 := by linarith
+        simp [firstSign, neg_eq_zero.1 h, h', h'.ne]
+    · have ha : a = 0 := by
+        rcases lt_trichotomy a 0 with h | h | h
+        exacts [absurd (.inl (by linarith)) hn, h, absurd (.inl h) hp]
+      have hb : b = 0 := by
+        rcases lt_trichotomy b 0 with h | h | h
+        exacts [absurd (.inr ⟨by linarith, by linarith⟩) hn, h, absurd (.inr ⟨ha, h⟩) hp]
+      exact .of_forall fun ε => by simp [firstSign, ha, hb]
+  have ne : ∀ᶠ ε in 𝓝[>] (0 : ℝ), u ≠ 0 → u + ε • d ≠ 0 := by
+    by_cases hu : u = 0
+    · exact .of_forall fun ε h => absurd hu h
+    filter_upwards [eventually_pos_affine (A := ⟪u, u⟫) (B := ⟪u, d⟫) (.inl (real_inner_self_pos.2 hu))] with ε hε _ h0
+    rw [← real_inner_smul_right, ← inner_add_right, h0, inner_zero_right] at hε
+    exact lt_irrefl _ hε
+  obtain ⟨ε, h1, h2⟩ := (ne.and ((Filter.eventually_all_finset zs).2 fun z _ => one z)).exists
+  exact ⟨_, h1, h2⟩
+
+/-- A view with a tilt that has the signs of the leaf. -/
+theorem Leaf.exists_view : ∃ v : ℝ³, (l.u x N ≠ 0 → v ≠ 0) ∧
+    (∀ t < F.length, ∀ s, l.facing F K C t = some s → firstSign [⟪N t, v⟫, ⟪N t, l.w N⟫] = s) ∧
+    (∀ p < 8, ∀ q < 8, ∀ s, l.above F K C p q = some s → firstSign [⟪x p - x q, v⟫, ⟪x p - x q, l.w N⟫] = s) ∧
+    (∀ p < 8, ∀ q < 8, ∀ r < 8, ∀ t < 8, ∀ s, l.slope F K C p q r t = some s →
+      firstSign [det3 (x p - x q) (x r - x t) v, det3 (x p - x q) (x r - x t) (l.w N)] = s) := by
+  obtain ⟨v, h0, hv⟩ := exists_turned (l.u x N) (l.d x N) (l.w N) ((range F.length).image N ∪ (range 8 ×ˢ range 8).image (fun p => x p.1 - x p.2) ∪
+    ((range 8 ×ˢ range 8) ×ˢ range 8 ×ˢ range 8).image fun p => cross (x p.1.1 - x p.1.2) (x p.2.1 - x p.2.2))
+  simp only [mem_union, mem_image, mem_product, mem_range] at hv
+  refine ⟨v, h0, fun t ht s h => ?_, fun p hp q hq s h => ?_, fun p hp q hq r hr t ht s h => ?_⟩
+  · exact (hv _ (.inl (.inl ⟨t, ht, rfl⟩))).trans (l.facing_sound hS hC h)
+  · exact (hv _ (.inl (.inr ⟨(p, q), ⟨hp, hq⟩, rfl⟩))).trans (l.above_sound hS hC hp hq h)
+  · exact (hv _ (.inr ⟨((p, q), r, t), ⟨⟨hp, hq⟩, hr, ht⟩, rfl⟩)).trans (l.slope_sound hS hC hp hq hr ht h)
 
 omit hS hC in
 theorem testBit_or_shift (A n m : ℕ) : (Nat.lor A (Nat.shiftLeft 1 n)).testBit m = (A.testBit m || decide (m = n)) := by
@@ -322,16 +389,18 @@ theorem Leaf.front_sound : ∀ {n U : ℕ}, l.front F K C n = some U →
       · exact ⟨fun h => by omega, fun _ => h2 ht.le⟩
     · simp at h
 
-/-- `p` is higher than `q`. -/
-def Leaf.Higher (x N : ℕ → ℝ³) (p q : ℕ) : Prop :=
-  ⟪x q, l.u x N⟫ < ⟪x p, l.u x N⟫ ∨ ⟪x q, l.u x N⟫ = ⟪x p, l.u x N⟫ ∧ ⟪x q, l.d x N⟫ < ⟪x p, l.d x N⟫
+/-- `p` is higher than `q` for the view `v` with a tilt to `w`. -/
+def Higher (x : ℕ → ℝ³) (v w : ℝ³) (p q : ℕ) : Prop :=
+  ⟪x q, v⟫ < ⟪x p, v⟫ ∨ ⟪x q, v⟫ = ⟪x p, v⟫ ∧ ⟪x q, w⟫ < ⟪x p, w⟫
 
-theorem Leaf.order_sound : ∀ {ps : List ℕ}, (∀ p ∈ ps, p < 8) → ∀ p < 8, ∀ q < 8, (l.order F K C ps).testBit (edge p q) = true → l.Higher x N p q
+omit hS hC in
+theorem Leaf.order_sound {v w : ℝ³} (ha : ∀ p < 8, ∀ q < 8, ∀ s, l.above F K C p q = some s → firstSign [⟪x p - x q, v⟫, ⟪x p - x q, w⟫] = s) :
+    ∀ {ps : List ℕ}, (∀ p ∈ ps, p < 8) → ∀ p < 8, ∀ q < 8, (l.order F K C ps).testBit (edge p q) = true → Higher x v w p q
   | [], _ => by simp [Leaf.order]
   | r :: ps, h => by
     have hr := h r List.mem_cons_self
     have hps := fun p hp => h p (List.mem_cons_of_mem _ hp)
-    have start := Leaf.order_sound hps
+    have start := Leaf.order_sound ha hps
     have edge_inj {p q p' q' : ℕ} (hq : q < 8) (hq' : q' < 8) (h : edge p q = edge p' q') : p = p' ∧ q = q' := by
       have h : 8 * p + q = 8 * p' + q' := h
       omega
@@ -350,48 +419,18 @@ theorem Leaf.order_sound : ∀ {ps : List ℕ}, (∀ p ∈ ps, p < 8) → ∀ p 
         rcases hb with hb | hb
         · exact start p hp q hq hb
         · obtain ⟨rfl, rfl⟩ := edge_inj hq hs hb
-          rcases firstSign_pos2 (l.above_sound hS hC hp hq h) with h | ⟨h, h'⟩
+          rcases firstSign_pos2 (ha _ hp _ hq _ h) with h | ⟨h, h'⟩ <;> rw [inner_sub_left] at h
           · exact .inl (by linarith)
-          · exact .inr ⟨by linarith, by linarith⟩
+          · rw [inner_sub_left] at h'; exact .inr ⟨by linarith, by linarith⟩
       · rename_i h
         rw [testBit_or_shift, Bool.or_eq_true, decide_eq_true_iff] at hb
         rcases hb with hb | hb
         · exact start p hp q hq hb
         · obtain ⟨rfl, rfl⟩ := edge_inj hq hr hb
-          rcases firstSign_pos2 (firstSign_neg (l.above_sound hS hC hq hp h)) with h | ⟨h, h'⟩
+          rcases firstSign_pos2 (firstSign_neg (ha _ hq _ hp _ h)) with h | ⟨h, h'⟩ <;> rw [inner_sub_left] at h
           · exact .inl (by linarith)
-          · exact .inr ⟨by linarith, by linarith⟩
+          · rw [inner_sub_left] at h'; exact .inr ⟨by linarith, by linarith⟩
       · exact start p hp q hq hb
-
-theorem Leaf.slope_sound {p q r t : ℕ} (hp : p < 8) (hq : q < 8) (hr : r < 8) (ht : t < 8) {s : SignType} (h : l.slope F K C p q r t = some s) :
-    SignType.sign (det3 (x p - x q) (x r - x t) (l.u x N)) = s ∧ s ≠ 0 := by
-  have one {r : ℝ} (h : firstSign [r] = s) : SignType.sign r = s := by
-    rw [firstSign] at h
-    split_ifs at h with h0
-    · rw [h0, sign_zero]; exact h
-    · exact h
-  have nz (a : SignType) {ns : List Name} (h : lexSign K C 5 [(a, ns)] = some s) : s ≠ 0 := by
-    simp only [lexSign_cons, lexSign_nil, force_eq] at h
-    cases h1 : Nat.beq (Nat.land 5 (excluded K C a ns)) 0 <;> rw [h1] at h
-    · cases h2 : Nat.beq (Nat.land (excluded K C a ns) 2) 0 <;> rw [h2] at h
-      · rw [Bool.cond_false, Bool.cond_false] at h
-        cases h3 : Nat.beq (Nat.land (Nat.land 5 (excluded K C a ns)) 1) 0 <;> rw [h3] at h <;> obtain rfl := Option.some.inj h <;> decide
-      · simp at h
-    · simp at h
-  have names (e f : ℕ) : AllNamed (vec x N) (det3 (vec x N e) (vec x N f) (l.u x N)) (match l.along with
-      | .dot v => detNames F e f v
-      | .det v w => wedgeNames F e f v w
-      | .wedge _ _ => []) := by
-    unfold Leaf.u
-    cases l.along with
-    | dot v => exact detNames_sound hS e f v
-    | det v w => exact wedgeNames_sound hS e f v w
-    | wedge v w => simp [AllNamed]
-  unfold Leaf.slope at h
-  dsimp only at h
-  refine ⟨one (lexSign_sound hC (.cons ⟨_, names _ _, ?_⟩ .nil) h), nz _ h⟩
-  cases hpq : Nat.blt p q <;> cases hrt : Nat.blt r t <;> simp only [Bool.cond_true, Bool.cond_false, vec_edge hp hq, vec_edge hq hp, vec_edge hr ht, vec_edge ht hr] <;>
-    simp [det3_expand] <;> ring
 
 omit hS hC in
 theorem side_sound {U p q : ℕ} (h : Leaf.side F U p q = true) : ∃ a b, a < F.length ∧ b < F.length ∧ U.testBit a = true ∧ U.testBit b = false ∧
@@ -444,7 +483,7 @@ theorem Leaf.applies_sound {y : Fin 7 → ℝ³} (G : H21.S0xFac F.length (verti
     rw [ZMod.val_add, ZMod.val_natCast, Nat.add_mod_mod, wrap]
   let c : ZMod k → Fin 7 := fun i => ⟨l.vertex i.val, h7 _⟩
   have mem (t : Fin F.length) (i : Fin 7) : i ∈ vertices F t ↔ (face F t).has i = true := by simp [vertices]
-  have facing := fun t : Fin F.length => l.facing_sound hS hC ((l.front_sound hU t).1 t.isLt)
+  obtain ⟨v, hv, facing, above, slope⟩ := l.exists_view hS hC
   -- The vertices are different.
   have inj : Function.Injective c := by
     intro i j hij
@@ -467,19 +506,20 @@ theorem Leaf.applies_sound {y : Fin 7 → ℝ³} (G : H21.S0xFac F.length (verti
     refine ⟨⟨a, ha⟩, ⟨b, hb⟩, h1, h2, (mem _ _).2 h3, (mem _ _).2 h4, (mem _ _).2 (by rw [hn]; exact h5), (mem _ _).2 (by rw [hn]; exact h6), fun q hq hq' => ?_⟩
     rw [mem, mem, Bool.not_eq_true, Bool.not_eq_true]
     exact h7 q (fun h => hq (Fin.ext h)) fun h => hq' (Fin.ext (h.trans hn.symm))
-  have fac : ∀ t : Fin F.length, (U.testBit t = true → H21.LP3 ⟪G.N t, l.u x N⟫ ⟪G.N t, l.d x N⟫ ⟪G.N t, l.w N⟫) ∧
-      (U.testBit t = false → H21.LP3 (-⟪G.N t, l.u x N⟫) (-⟪G.N t, l.d x N⟫) (-⟪G.N t, l.w N⟫)) := by
+  have fac : ∀ t : Fin F.length, (U.testBit t = true → H21.LP3 ⟪G.N t, v⟫ ⟪G.N t, l.w N⟫ ⟪G.N t, l.w N⟫) ∧
+      (U.testBit t = false → H21.LP3 (-⟪G.N t, v⟫) (-⟪G.N t, l.w N⟫) (-⟪G.N t, l.w N⟫)) := by
     intro t
-    have h := facing t
+    have h := facing t t.isLt _ ((l.front_sound hU t).1 t.isLt)
     rw [← hN t]
+    have two {a b : ℝ} (h : firstSign [a, b] = 1) : H21.LP3 a b b := (firstSign_pos2 h).imp_right fun h => ⟨h.1, .inl h.2⟩
     refine ⟨fun ht => ?_, fun ht => ?_⟩
-    · rw [show U.testBit t = true from ht] at h; exact firstSign_pos3 h
-    · rw [show U.testBit t = false from ht] at h; exact firstSign_pos3 (firstSign_neg h)
+    · rw [show U.testBit t = true from ht] at h; exact two h
+    · rw [show U.testBit t = false from ht] at h; exact two (firstSign_neg h)
   have at' (i : ZMod k) : y (c i) = x (l.vertex i.val) := (hx (c i)).symm
   split at hm
   · rw [Bool.and_eq_true] at hm
     obtain ⟨hu, hm⟩ := hm
-    refine H21.s0x_lex2_rupert (k := k) (c := c) (pat := fun t => U.testBit t) (u := l.u x N) (d := l.d x N) (w := l.w N) G hy inj hk cyc ?_ fac ?_
+    refine H21.s0x_lex2_rupert (k := k) (c := c) (pat := fun t => U.testBit t) (u := v) (d := l.w N) (w := l.w N) G hy inj hk cyc (hv ?_) fac ?_
     · -- The view is a direction.
       intro h0
       obtain ⟨t, ht⟩ := Option.isSome_iff_exists.1 hu
@@ -495,7 +535,7 @@ theorem Leaf.applies_sound {y : Fin 7 → ℝ³} (G : H21.S0xFac F.length (verti
       intro B b c' d hb hbc hcd hdk ⟨e1, e2, e3, e4⟩
       have hA := Leaf.all_iff.1 (Leaf.all_iff.1 (Leaf.all_iff.1 (Leaf.all_iff.1 hm B.val B.val_lt) d hdk) c' hcd) b hbc
       have not {i j : ZMod k} {p q : ℕ} (hi : l.vertex i.val = l.vertex p) (hj : l.vertex j.val = l.vertex q)
-          (h : H21.LexLE (fun i => ⟪y (c i), l.u x N⟫) (fun i => ⟪y (c i), l.d x N⟫) i j) :
+          (h : H21.LexLE (fun i => ⟪y (c i), v⟫) (fun i => ⟪y (c i), l.w N⟫) i j) :
           (l.order F K C l.outline).testBit (edge (l.vertex p) (l.vertex q)) = false := by
         by_contra hn
         have mem8 : ∀ p ∈ l.outline, p < 8 := by
@@ -506,7 +546,7 @@ theorem Leaf.applies_sound {y : Fin 7 → ℝ³} (G : H21.S0xFac F.length (verti
             show l.outline.getD (n % l.outline.length) 0 = _
             rw [Nat.mod_eq_of_lt hn, List.getD_eq_getElem?_getD, List.getElem?_eq_getElem hn]; rfl
           omega
-        have hh := l.order_sound hS hC mem8 _ ((h7 p).trans (by norm_num)) _ ((h7 q).trans (by norm_num)) (Bool.not_eq_false _ |>.mp hn)
+        have hh := l.order_sound above mem8 _ ((h7 p).trans (by norm_num)) _ ((h7 q).trans (by norm_num)) (Bool.not_eq_false _ |>.mp hn)
         have hi' : y (c i) = x (l.vertex p) := by rw [← hi]; exact (hx (c i)).symm
         have hj' : y (c j) = x (l.vertex q) := by rw [← hj]; exact (hx (c j)).symm
         unfold H21.LexLE at h
@@ -534,7 +574,7 @@ theorem Leaf.applies_sound {y : Fin 7 → ℝ³} (G : H21.S0xFac F.length (verti
     have ve : (e : ZMod k).val = e := ZMod.val_cast_of_lt hc
     have succ (i : ZMod k) : (i + 1).val = Nat.mod (Nat.succ i.val) k := by
       rw [ZMod.val_add, ZMod.val_one_eq_one_mod, Nat.add_mod_mod]; rfl
-    refine Split.split_lex2_rupert (k := k) (c := c) (pat := fun t => U.testBit t) (u := l.u x N) (d := l.d x N) (w := l.w N) G hy hb inj hk cyc fac
+    refine Split.split_lex2_rupert (k := k) (c := c) (pat := fun t => U.testBit t) (u := v) (d := l.w N) (w := l.w N) G hy hb inj hk cyc fac
       (a : ZMod k) (e : ZMod k) (l.splitSign : ℝ) ?_ ?_ ?_
     · intro h; rw [← va, ← h, ve] at hca; simp at hca
     · intro h
@@ -551,7 +591,8 @@ theorem Leaf.applies_sound {y : Fin 7 → ℝ³} (G : H21.S0xFac F.length (verti
       swap
       · simp at hr
       rename_i r hsl
-      obtain ⟨sl, -⟩ := l.slope_sound hS hC ((h7 _).trans (by norm_num)) ((h7 _).trans (by norm_num)) ((h7 _).trans (by norm_num)) ((h7 _).trans (by norm_num)) hsl
+      have h8 (n : ℕ) : l.vertex n < 8 := (h7 n).trans (by norm_num)
+      have sl := slope _ (h8 _) _ (h8 _) _ (h8 _) _ (h8 _) _ hsl
       rw [Bool.and_eq_true] at hr
       have row {n : ℕ} (hn : Nat.mod n k = j.val) (h : (Nat.beq (Nat.mod n k) e || match l.above F K C (l.vertex n) (l.vertex e) with
           | some s => match s * r * l.splitSign with
@@ -573,20 +614,25 @@ theorem Leaf.applies_sound {y : Fin 7 → ℝ³} (G : H21.S0xFac F.length (verti
         rcases hj with rfl | rfl
         · exact row (Nat.mod_eq_of_lt j.val_lt) hr.1
         · exact row (succ i).symm hr.2
-      have ab := l.above_sound hS hC ((h7 _).trans (by norm_num)) ((h7 _).trans (by norm_num)) hab
+      have ab := above _ (h8 _) _ (h8 _) _ hab
       refine ⟨(s : ℝ), ?_, ?_⟩ <;> dsimp only
-      · rw [inner_sub_left, inner_sub_left, at' j, at' e, ve]
+      · rw [at' j, at' e, ve]
         cases s with
         | zero => rw [show SignType.zero = 0 from rfl, zero_mul, zero_mul] at hsr; exact absurd hsr (by decide)
         | pos => simpa [H21.h21b_LP] using firstSign_pos2 ab
         | neg => simpa [H21.h21b_LP] using firstSign_pos2 (firstSign_neg ab)
       · have e1 : y (c (i + 1)) = x (l.vertex (Nat.succ i.val)) := by rw [at', succ]; exact congrArg x (wrap _)
         have e2 : y (c ((a : ZMod k) + 1)) = x (l.vertex (Nat.succ a)) := by rw [at', succ, va]; exact congrArg x (wrap _)
-        rw [e1, e2, at' i, at' a, va, show ∀ a b c, Split.det3 a b c = det3 a b c from fun a b c => by rw [Split.det3_eq_inner_cross]; rfl]
-        refine sign_eq_one_iff.1 ?_
-        have sg (s : SignType) : SignType.sign (s : ℝ) = s := by cases s <;> simp
-        rw [sign_mul, sl, sign_mul, sg, sg, ← hsr]
-        simp only [mul_comm, mul_left_comm]
+        have e3 (a b c : ℝ³) : Split.det3 a b c = det3 a b c := by rw [Split.det3_eq_inner_cross]; rfl
+        rw [e1, e2, at' i, at' a, va, e3, e3]
+        have pos {a b : ℝ} (h : firstSign [a, b] = r) : H21.h21b_LP ((l.splitSign : ℝ) * s * a) ((l.splitSign : ℝ) * s * b) := by
+          generalize l.splitSign = o at hsr
+          rcases (by revert hsr; cases s <;> cases r <;> cases o <;> decide : r = 1 ∧ o * s = 1 ∨ r = -1 ∧ o * s = -1) with ⟨rfl, hs⟩ | ⟨rfl, hs⟩
+          · have hs : (o : ℝ) * s = 1 := by rw [← SignType.coe_mul, hs, SignType.coe_one]
+            simpa [hs, H21.h21b_LP] using firstSign_pos2 h
+          · have hs : (o : ℝ) * s = -1 := by rw [← SignType.coe_mul, hs, SignType.coe_neg, SignType.coe_one]
+            simpa [hs, H21.h21b_LP] using firstSign_pos2 (firstSign_neg h)
+        exact pos sl
 
 end
 
