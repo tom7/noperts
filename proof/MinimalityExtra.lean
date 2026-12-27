@@ -10740,4 +10740,120 @@ def ParallelogramShadowWithTwoSignsIsRupert : Prop :=
 
 end KiteShadow
 
+section TrapezoidShadow
+
+open scoped RealInnerProductSpace
+
+/-- **A solid with an isosceles trapezoid as its shadow.** The shadow of the solid along `u` is a quadrilateral with the corners `A`, `B`, `C`, `D`, and all other points are strictly inside. It is an isosceles trapezoid with the bases `AB` and `CD`:
+* On the screen, `AB` and `CD` are parallel.
+* On the screen, the line through the midpoints of the bases is perpendicular to `AB`.
+
+Suppose that `AB` is longer than `CD` on the screen, that `A` and `B` have different depths, and that the midpoints of `AB` and `CD` have different depths. Then the solid is Rupert. The number of points is arbitrary. It does not matter which of `C` and `D` is deeper.
+
+Why: The mirror image of the shadow is also a shadow of the solid, seen from the back. So start with two copies that have the same shadow, where the inner picture is the mirror image of the outer one, and turn them a little. There are two kinds of turns.
+* Tilt the copies in opposite directions about an axis parallel to the bases. On the screen, each corner of the inner copy moves up or down relative to the outer one. The speed is the sum of the depths of the two ends of its base, so it is the same for both ends. The sums are different for the two bases. So together with a shift,
+the long base can move up and the short base can move down (if the short base is on top).
+* Turn both copies about the mirror line. Now the two ends of a base move horizontally, in opposite directions. With the right direction of the turn, both ends of the long base move toward the inside.
+
+At the short base the angles are obtuse, so a corner that moves down moves to the inside, also if it moves a little to the side at the same time. At the long base the angles are acute. There the corners must move to the inside, and up by a much smaller amount. This can be done with a slow turn of the second kind. For a rectangle the
+argument fails, because a corner that moves down along the side does not move to the inside.
+
+This passage is not close to the trivial one, so the theorem does not say that the solid is locally Rupert. An example is given by `A = (-6, 0, -1)`, `B = (6, 0, 1)`, `C = (3, 6, 0)`, `D = (-3, 6, 2)`, and the points `(0, 1, 5)`, `(1, 3, -5)`, `(-1, 4, 5)`, with `u = (0, 0, 1)`. -/
+def TrapezoidShadowIsRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (u : ℝ³) (A B C D : Fin n), Function.Injective ![A, B, C, D] → HasOutline x u ![A, B, C, D] →
+    let P := x B - x A
+    let Q := x C - x D
+    let W := x A + x B - (x C + x D)
+    det3 P Q u = 0 → ⟪P, W⟫ * ⟪u, u⟫ = ⟪P, u⟫ * ⟪W, u⟫ →
+    ⟪Q, Q⟫ * ⟪u, u⟫ - ⟪Q, u⟫ ^ 2 < ⟪P, P⟫ * ⟪u, u⟫ - ⟪P, u⟫ ^ 2 →
+    ⟪u, x A⟫ ≠ ⟪u, x B⟫ → ⟪u, W⟫ ≠ 0 → IsRupert (Finset.univ.image x)
+
+/-- **Four vertices with a trapezoid as their shadow.** This is `TrapezoidShadowIsRupert` with a formula for the view. Let `A`, `B`, `C`, `D` be four vertices such that `AB` and `CD` are not parallel. Let `N` be perpendicular to `AB` and `CD`. There is only one direction in which the shadow of the four points can be an isosceles trapezoid with the bases
+`AB` and `CD`: The vector `W` from the midpoint of `CD` to the midpoint of `AB` (times 2), projected to the plane perpendicular to `N`. The vector `u` is this projection, times `⟪N, N⟫`.
+
+Suppose that in this view the outline is `ABCD`, that `AB` is longer than `CD`, and that `A` and `B` have different depths. Then the solid is Rupert.
+
+Why: In this view `AB` and `CD` are parallel, because `u` is in the plane of their directions. The rest of `W` is parallel to `N`, so the line through the midpoints is perpendicular to the bases. The difference of depth of the midpoints is the length of the projection, and it is not zero.
+
+If `AB` and `CD` are parallel, then `N = 0` and `u = 0`, and the theorem says nothing. In this case there can be many views with an isosceles trapezoid.
+
+The example of `TrapezoidShadowIsRupert` is also an example here, and the formula gives `u = (0, 0, -2592)`. -/
+def FourVerticesWithATrapezoidShadowIsRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (A B C D : Fin n), Function.Injective ![A, B, C, D] →
+    let P := x B - x A
+    let Q := x C - x D
+    let W := x A + x B - (x C + x D)
+    let N := cross P Q
+    let u := ⟪N, N⟫ • W - ⟪N, W⟫ • N
+    HasOutline x u ![A, B, C, D] →
+    ⟪Q, Q⟫ * ⟪u, u⟫ - ⟪Q, u⟫ ^ 2 < ⟪P, P⟫ * ⟪u, u⟫ - ⟪P, u⟫ ^ 2 →
+    ⟪u, x A⟫ ≠ ⟪u, x B⟫ → IsRupert (Finset.univ.image x)
+
+/-- **A shadow with a mirror line that has a corner or a side at each end.** This contains `ShadowWithAMirrorLineIsRupert`. Look at the solid `V` along `u`. The vectors `e` and `n` are the other two directions of a right-angled frame, and the shadow has a mirror line parallel to `e`. At the lower end of the shadow there is a side `KK'` perpendicular to the mirror line,
+or only one corner `K = K'`. At the upper end there is a side `NN'`, or only one corner `N = N'`. Every other point `p` of `V` is strictly inside the shadow, or it has a partner `q`, which is its mirror image on the screen, and the height of the two is strictly between `K` and `N`.
+
+Suppose that in each pair the point on the side of `n` has the larger product with `u`. This includes the pairs `K`, `K'` and `N`, `N'`, if they are not single points. Also suppose that the midpoints of `KK'` and `NN'` have different depths. (This is not needed if both ends are single points.) Then the solid is Rupert.
+There can be any number of pairs. If all pairs have the opposite order of depths, use `-n` for `n`.
+
+Why: If both ends are single points, this is `ShadowWithAMirrorLineIsRupert`. If not, use the two turns in `TrapezoidShadowIsRupert`. Here the turn about the mirror line is the fast one, and it moves all pairs horizontally to the inside. The tilt is much slower. It moves the lower end up and the upper end down.
+
+`TrapezoidShadowIsRupert` is not a special case, because there the order of depths at the short base is arbitrary. (With more pairs this would not work: The tilt must be the fast turn then, and it can move the other pairs in a wrong direction.)
+
+An example is given by `K, K' = (3, 0, 1), (-3, 0, 0)`, the pair `(5, 4, 1)`, `(-5, 4, 0)`, `N = N' = (0, 9, 0)`, and the points `(0, 3, 6)`, `(0, 4, -6)`, with `u = (0, 0, 1)`. The shadow is a pentagon. -/
+def ShadowWithAMirrorLineAndEndsIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (K K' N N' u e n : ℝ³), K ∈ V → K' ∈ V → N ∈ V → N' ∈ V → n ≠ 0 → ⟪e, u⟫ = 0 → ⟪n, u⟫ = 0 → ⟪n, e⟫ = 0 →
+    ⟪n, (N + N') - (K + K')⟫ = 0 → ⟪e, K - K'⟫ = 0 → ⟪e, N - N'⟫ = 0 → ⟪e, K⟫ < ⟪e, N⟫ →
+    (∃ p ∈ V, p ≠ K ∧ p ≠ N) →
+    (K = K' ∨ 0 < ⟪n, K - K'⟫ * ⟪u, K - K'⟫) → (N = N' ∨ 0 < ⟪n, N - N'⟫ * ⟪u, N - N'⟫) →
+    (⟪u, K + K'⟫ ≠ ⟪u, N + N'⟫ ∨ (K = K' ∧ N = N')) →
+    (∀ p ∈ V, p ≠ K → p ≠ K' → p ≠ N → p ≠ N' → (∃ t : ℝ, p + t • u ∈ interior (convexHull ℝ (V : Set ℝ³))) ∨
+      ∃ q ∈ V, ⟪n, (p + q) - (K + K')⟫ = 0 ∧ ⟪e, p - q⟫ = 0 ∧ ⟪e, K⟫ < ⟪e, p⟫ ∧ ⟪e, p⟫ < ⟪e, N⟫ ∧ 0 < ⟪n, p - q⟫ * ⟪u, p - q⟫) →
+    IsRupert V
+
+end TrapezoidShadow
+
+section TwoEdgeViews
+
+open scoped RealInnerProductSpace
+
+/-- **A bipyramid, seen along two edges.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. `U i` and `V i` are the outer normals of the faces at the side from `i` to `i + 1` of the pentagon, with the apex `5` and with the apex `6`.
+A face is visible if its normal has a positive product with the view, and hidden if the product is negative. Suppose that:
+* The hypotheses of `BipyramidWithTwoWallsInTheOtherOrderHasALargeAngle` hold, with the walls `a < b < 1` and the views `w r = r • (x 1 - x 5) - (x 2 - x 5)`. Here `2` and `3` on the same side of the plane of `1`, `5`, `6` is not needed. Instead, `1` and `3` are on the same side of the plane of `0`, `5`, `6`.
+* In the view `x 0 - x 1` along the side `01`, the faces `235` and `236` are hidden, and `345` is not hidden.
+* In the view `x 4 - x 6` along the edge `46`, the face `235` is visible.
+* The view `v = s • (x 6 - x 1) - (x 2 - x 1)` is in the planes of the faces `126` and `346`, and `015` is visible there.
+* Four inequalities for the coordinates of `6`, `4` and `3`. The origin is `1`. The letters `m`, `f` and `n` are only used to write the coordinates.
+
+All this does not change if a linear bijection `A` is applied to the solid. So the solid is locally Rupert for every choice of the lengths and angles. In `BipyramidWithThreeWallsIsLocallyRupert` the walls `b` and `c` must not be too close to each other. This is not needed here.
+
+Why: Suppose that the image is not locally Rupert. By `BipyramidWithTwoWallsInTheOtherOrderHasALargeAngle`, the angle at the edge `15` between the face `125` and the plane `156` is at least 90 degrees, and the view `w t` perpendicular to `15` has `a ≤ t ≤ b`.
+There are three quadrilateral outlines. In the view `x 0 - x 1`, `5` and `6` are at least as high as `0`. In the views `w b` and `v`, `4` is at least as high as `6`. In the view along `15`, `0` is not higher than `6`, because otherwise there is one hill, as in `BipyramidWithThreeWallsIsLocallyRupert`.
+Now look along `x 4 - x 6`, with a small tilt such that `346` and `046` are hidden. The outline is the pentagon `0 1 2 3 4`.
+First, `4` is higher than `3`. The points `3`, `4`, `6` and the view `w b` are in one plane, so this follows from the row at `w b`.
+Second, `4` is higher than `0`. This follows from the row at `x 0 - x 1`, the angle, and the inequality with `(p + 2)`.
+Third, `2` is not both at least as high as `1` and at least as high as `3`. Otherwise the row at `v` and the inequality for `α` show that `5` is not higher than `1`. But `5` is higher than `1`: `0` is in the ball with the diameter `15`, and it is not higher than `6` in the view along `15`.
+Fourth, `1` is not both at least as high as `0` and at least as high as `2`. Otherwise the angle and the ball contradict the last inequality.
+So `4` is the only top, and there is one hill.
+
+An example is given by the points `(0, 2, 0)`, `(-1, 0, 3)`, `(0, -2, 2)`, `(1, -1, -1)`, `(-1, 1, -2)`, `(-2, 1, -2)`, `(3, 0, 0)`, with `a = 5 / 9`, `b = 2 / 3`, `s = 3 / 10`. There `p = 47 / 26`, `q = 37 / 26`, `j = 36 / 47`, `e = 78 / 1739`, `α = 20 / 47`, `γ = 33 / 47`. -/
+def BipyramidWithTwoEdgeViewsIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b s p q m j e f α γ n : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    let w := fun r : ℝ => r • (x 1 - x 5) - (x 2 - x 5)
+    let v := s • (x 6 - x 1) - (x 2 - x 1)
+    a < b → b < 1 →
+    ⟪U 3, w a⟫ = 0 → 0 < ⟪V 3, w a⟫ → 0 < ⟪V 0, w a⟫ → ⟪V 3, w b⟫ = 0 → 0 < ⟪U 4, w b⟫ →
+    det3 (x 4 - x 5) (x 1 - x 5) (x 6 - x 5) * det3 (x 2 - x 5) (x 1 - x 5) (x 6 - x 5) < 0 →
+    0 < det3 (x 1 - x 0) (x 5 - x 0) (x 6 - x 0) * det3 (x 3 - x 0) (x 5 - x 0) (x 6 - x 0) →
+    ⟪U 2, x 0 - x 1⟫ < 0 → ⟪V 2, x 0 - x 1⟫ < 0 → 0 ≤ ⟪U 3, x 0 - x 1⟫ → 0 < ⟪U 2, x 4 - x 6⟫ →
+    ⟪V 3, v⟫ = 0 → 0 < ⟪U 0, v⟫ →
+    x 6 - x 1 = p • (x 0 - x 1) + q • (x 2 - x 1) - m • (x 5 - x 1) →
+    x 4 - x 6 = f • (x 5 - x 1) - j • (x 6 - x 1) - (e * q) • (x 2 - x 1) →
+    x 3 - x 1 = α • (x 6 - x 1) + γ • (x 2 - x 1) + n • (x 5 - x 1) →
+    0 < j - (p - 1) * e → (1 - (j + e)) * (p + 2) * (j + e) ^ 2 ≤ (j - (p - 1) * e) ^ 2 → (1 - γ) * s ≤ α → p * (p - 1) * e ≤ q * (1 - b) * (j - (p - 1) * e) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+end TwoEdgeViews
+
 end MinimalityExtra

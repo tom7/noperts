@@ -188,7 +188,9 @@ public import MinimalityExtra.AltitudeSigns
 public import MinimalityExtra.SameFacesBelowOne
 public import MinimalityExtra.LowerTipTests
 public import MinimalityExtra.LevelOfACorner
+public import MinimalityExtra.TwoEdgeViews
 public import MinimalityExtra.KiteShadow
+public import MinimalityExtra.TrapezoidShadow
 public import MinimalityExtra.TwoCloseOuterFaces
 public import MinimalityExtra.WallsInTheOtherOrder
 public import MinimalityExtra.ThreeWalls
@@ -3701,3 +3703,27 @@ example : MinimalityExtra.ParallelogramShadowWithTwoSignsIsRupert := MinimalityE
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.KiteShadow.ex_isRupert
 /-- info: 'MinimalityExtra.KiteShadow.ex2_isRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.KiteShadow.ex2_isRupert
+
+-- A pentagonal bipyramid, seen along two edges.
+example : MinimalityExtra.BipyramidWithTwoEdgeViewsIsLocallyRupert := MinimalityExtra.bipyramidWithTwoEdgeViewsIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoEdgeViewsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoEdgeViewsIsLocallyRupert
+/-- info: 'MinimalityExtra.TwoEdgeViews.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoEdgeViews.ex_isLocallyRupert
+
+-- Shadows with a mirror line: a trapezoid, and a corner or a side at each end.
+example : MinimalityExtra.TrapezoidShadowIsRupert := MinimalityExtra.trapezoidShadowIsRupert
+/-- info: 'MinimalityExtra.trapezoidShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.trapezoidShadowIsRupert
+example : MinimalityExtra.FourVerticesWithATrapezoidShadowIsRupert := MinimalityExtra.fourVerticesWithATrapezoidShadowIsRupert
+/-- info: 'MinimalityExtra.fourVerticesWithATrapezoidShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.fourVerticesWithATrapezoidShadowIsRupert
+example : MinimalityExtra.ShadowWithAMirrorLineAndEndsIsRupert := MinimalityExtra.shadowWithAMirrorLineAndEndsIsRupert
+/-- info: 'MinimalityExtra.shadowWithAMirrorLineAndEndsIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shadowWithAMirrorLineAndEndsIsRupert
+/-- info: 'MinimalityExtra.TrapezoidShadow.ex_isRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TrapezoidShadow.ex_isRupert
+/-- info: 'MinimalityExtra.TrapezoidShadow.ex_isRupert_of_formula' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TrapezoidShadow.ex_isRupert_of_formula
+/-- info: 'MinimalityExtra.TrapezoidShadow.ex2_isRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TrapezoidShadow.ex2_isRupert
