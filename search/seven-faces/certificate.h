@@ -48,7 +48,7 @@ struct Bits {
   int64_t size = 0;
 };
 
-// The format of `readTree` in proof/CompactSevenFaces/Check.lean.
+// The format of `readTree` in proof/SevenFaces/Check.lean.
 Bits PackTree(const Tree &tree);
 
 #endif

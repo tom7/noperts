@@ -35,7 +35,7 @@ void PackChartTree(const Chart &chart, const ChartTree &tree, Bits *out);
 // The file for Lean: a theorem for each structure of tests (`lean` in
 // chart-spec.h), with a field for each family, region and view face, which has
 // all of its rotation faces. The module has the solid; it is something like
-// CompactSeptopert.Septopert, and its first part is the namespace.
+// Septopert.Solid, and its first part is the namespace.
 std::string ChartsForLean(const std::string &module_name,
                           const std::string &solid_name, const Solid &solid,
                           const std::vector<ChartFamily> &families,

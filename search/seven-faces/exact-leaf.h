@@ -1,5 +1,5 @@
 // The exact test of a leaf, with integers only. It is the same as in
-// proof/CompactSevenFaces/Check.lean; everything before it is a heuristic.
+// proof/SevenFaces/Check.lean; everything before it is a heuristic.
 //
 // On a box, write each parameter as (c + (c + 1) y) / (2^k (1 + y)) with
 // y >= 0. An inequality times the powers of 2^k (1 + y) is a polynomial in y,

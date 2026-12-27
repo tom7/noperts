@@ -6,7 +6,7 @@ public import MinimalityExtra.ThreefoldNormalForm
 # Solids with seven faces and a symmetry of order three are locally Rupert
 
 The solid is an intersection of seven half-spaces, and none of them is redundant. An isometry that maps the solid to itself permutes the half-spaces.
-With the normal form of `ThreefoldNormalForm` the statement follows from witnesses in the three charts (`HasWitnesses`). `CompactSevenFaces` has these.
+With the normal form of `ThreefoldNormalForm` the statement follows from witnesses in the three charts (`HasWitnesses`). `SevenFaces` has these.
 -/
 
 @[expose] public section

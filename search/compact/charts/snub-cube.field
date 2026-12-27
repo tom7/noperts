@@ -1,6 +1,6 @@
 # The snub cube, near the poses where two different shadows touch and none of
 # them has room. The format is explained in ../field-spec.h; the coordinates and
-# the cases are in proof/CompactSnubCube.
+# the cases are in proof/SnubCube.
 
 # The tribonacci constant.
 field 3: theta^2 + theta + 1

@@ -18,7 +18,7 @@ the vertices times their common denominator `den`. Each vertex lies on exactly t
   (up to 0.149 degrees), then the two copies have the same orientation.
 
 So the solid is a robust Nopert, and so are all solids with nearly the same eight planes, if a shadow fits into a shadow only for such small relative rotations.
-`CompactEightFaces` proves this hypothesis.
+`EightFaces` proves this hypothesis.
 -/
 
 @[expose] public section

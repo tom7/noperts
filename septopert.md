@@ -2,7 +2,7 @@
 Tom 7, 7 Nov 2026
 
 > **Note:** Parts of this page describe the first proof, which has been replaced
-> by a kernel-checked one in [`proof/CompactSeptopert/Final.lean`](proof/CompactSeptopert/Final.lean).
+> by a kernel-checked one in [`proof/Septopert/Final.lean`](proof/Septopert/Final.lean).
 > See [BUILDING.md](BUILDING.md) for how to check it.
 
 The Septopert is a convex polyhedron with 7 vertices that is not

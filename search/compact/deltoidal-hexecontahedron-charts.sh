@@ -1,11 +1,11 @@
 #!/bin/bash
 # Finds the certificates of the charts of the deltoidal hexecontahedron again,
-# checks them, and writes them to proof/CompactDeltoidalHexecontahedron.
+# checks them, and writes them to proof/DeltoidalHexecontahedron.
 # Usage: ./deltoidal-hexecontahedron-charts.sh [THREADS]
 set -e
 cd "$(dirname "$0")"
 threads=${1:-8}
-module=CompactDeltoidalHexecontahedron
+module=DeltoidalHexecontahedron
 
 for part in Tube Cap M; do
   charts=charts/deltoidal-hexecontahedron-${part,,}

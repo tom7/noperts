@@ -1,13 +1,13 @@
-import CompactSeptopert.Bridge
-import CompactSeptopertM12.Bridge
-import CompactSeptopertM18.Bridge
-import CompactSeptopertClassic.Bridge
-import CompactChippedM18.Bridge
-import CompactSnubDodecahedron.NotIsolated
-import CompactPentagonalHexecontahedron.NotIsolated
-import CompactNopert231.NotIsolated
-import CompactDeltoidalHexecontahedron.Final
-import CompactSnubCube.Curve
+import Septopert.Final
+import SeptopertM12.Final
+import SeptopertM18.Final
+import SeptopertClassic.Final
+import ChippedM18.Final
+import SnubDodecahedron.NotIsolated
+import PentagonalHexecontahedron.NotIsolated
+import Nopert231.NotIsolated
+import DeltoidalHexecontahedron.Final
+import SnubCube.Curve
 import Minimality
 import ProofOfMainTheorem
 
@@ -27,18 +27,18 @@ elab "#assert_standard_axioms " id:ident : command => do
   unless axioms.qsort Name.lt == expected.qsort Name.lt do
     throwError "{name} depends on {axioms}"
 
-#assert_standard_axioms CompactSeptopert.isNopert_septopert_compact
-#assert_standard_axioms CompactSeptopertM12.isNopert_septopertM12_compact
-#assert_standard_axioms CompactSeptopertM18.isNopert_septopertM18_compact
-#assert_standard_axioms CompactSeptopertClassic.isNopert_septopertClassic_compact
-#assert_standard_axioms CompactChippedM18.isNopert_chippedM18_compact
-#assert_standard_axioms CompactDeltoidalHexecontahedron.isNopert
-#assert_standard_axioms CompactPentagonalHexecontahedron.isNopert
-#assert_standard_axioms CompactSnubDodecahedron.isNopert
-#assert_standard_axioms CompactSnubCube.isNopert
-#assert_standard_axioms CompactSnubCube.curve_of_noperts
-#assert_standard_axioms CompactNopert231.isNopert
-#assert_standard_axioms CompactNopert231.isNopert_nopert231
+#assert_standard_axioms Septopert.isNopert_septopert
+#assert_standard_axioms SeptopertM12.isNopert_septopertM12
+#assert_standard_axioms SeptopertM18.isNopert_septopertM18
+#assert_standard_axioms SeptopertClassic.isNopert_septopertClassic
+#assert_standard_axioms ChippedM18.isNopert_chippedM18
+#assert_standard_axioms DeltoidalHexecontahedron.isNopert
+#assert_standard_axioms PentagonalHexecontahedron.isNopert
+#assert_standard_axioms SnubDodecahedron.isNopert
+#assert_standard_axioms SnubCube.isNopert
+#assert_standard_axioms SnubCube.curve_of_noperts
+#assert_standard_axioms Nopert231.isNopert
+#assert_standard_axioms Nopert231.isNopert_nopert231
 #assert_standard_axioms seven_le_card_of_isNopert
 #assert_standard_axioms anySevenVertexNopertIsSimplicial
 #assert_standard_axioms minimalNopert

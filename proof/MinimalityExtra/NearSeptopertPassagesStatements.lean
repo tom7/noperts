@@ -7,7 +7,7 @@ public import MinimalityExtra.NearbyPassages
 /-!
 # Statements on the passages of the solids near the Septopert
 
-They are proved in `CompactSeptopert/Family.lean` and `CompactSeptopertM18/Family.lean`.
+They are proved in `Septopert/Family.lean` and `SeptopertM18/Family.lean`.
 -/
 
 @[expose] public section

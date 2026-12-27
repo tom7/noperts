@@ -10,7 +10,7 @@ import Mathlib.Tactic.LinearCombination
 # Two small robust Noperts, given their far parts
 
 `small14` has 14 vertices with integer coordinates below 100. The second solid has nine faces. For both, the part near the trivial poses and
-the rigidity are proved. The far part (`FitsOnlyWithin`) is a hypothesis of the theorems here. For `small14`, `CompactSmall14/Final.lean`
+the rigidity are proved. The far part (`FitsOnlyWithin`) is a hypothesis of the theorems here. For `small14`, `Small14/Final.lean`
 proves it.
 -/
 

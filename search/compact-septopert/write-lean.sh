@@ -6,7 +6,7 @@ proof=../../proof
 
 solid() {
   ../compact/verify.exe "../compact/solids/$1.txt" "$1/cover.cert"
-  ./mkcert.exe "$2" "$1/cover.cert" > "$proof/Compact$2/Cert.lean"
+  ./mkcert.exe "$2" "$1/cover.cert" > "$proof/$2/Cert.lean"
 }
 
 solid septopert Septopert

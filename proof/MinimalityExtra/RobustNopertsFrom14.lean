@@ -9,7 +9,7 @@ public import MinimalityExtra.VertexSplitting
 `small14` has 14 vertices with integer coordinates. It is rigid to first order (`rigid_small14`), and every `small14 i` is a vertex of its
 convex hull (`small14_notMem_convexHull`). If a shadow fits into a shadow only for small relative rotations, then only for equal orientations
 (`small14_shadowFits_eq`). Splitting vertices (`rigidNopertGivesAllLargerNumbers`) then gives `RobustNopertsFrom14`
-(`robustNopertsFrom14_of_far`). `CompactSmall14/Final.lean` proves the hypothesis.
+(`robustNopertsFrom14_of_far`). `Small14/Final.lean` proves the hypothesis.
 -/
 
 @[expose] public section

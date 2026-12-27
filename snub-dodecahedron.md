@@ -1,7 +1,7 @@
 # The snub dodecahedron
 
 > **Note:** Parts of this page describe the first proof, which has been replaced
-> by a kernel-checked one in [`proof/CompactSnubDodecahedron/Final.lean`](proof/CompactSnubDodecahedron/Final.lean).
+> by a kernel-checked one in [`proof/SnubDodecahedron/Final.lean`](proof/SnubDodecahedron/Final.lean).
 > See [BUILDING.md](BUILDING.md) for how to check it.
 
 The snub dodecahedron is the Archimedean solid with 92 faces (12 pentagons

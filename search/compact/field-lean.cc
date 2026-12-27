@@ -9,7 +9,7 @@
 int main(int argc, char **argv) {
   CHECK(argc == 4) <<
     "Usage: ./field-lean.exe MODULE FUNCTION CERTIFICATE\n"
-    "For example, MODULE is CompactSnubCube.Tie and FUNCTION is chart.";
+    "For example, MODULE is SnubCube.Tie and FUNCTION is chart.";
   Print("{}", FieldChartsForLean(argv[1], argv[2],
                                  ReadFieldCertificate(argv[3])));
   return 0;

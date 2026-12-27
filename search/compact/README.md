@@ -89,7 +89,7 @@ and they allow other fits with contact.
   near the snub cube they are between seven rational solids that have the same ties. Each leaf has to be correct for all seven (`numbers` and `values` in
   `field-spec.h`), and then it is correct for every solid between them, so the coefficients are rational here. A search from the start takes too long, because the
   coordinates of these solids are large for the solver; so it begins with the trees of the snub cube (`-start`), and all of their 138 leaves are correct. Only these
-  charts are in the proof (`proof/CompactSnubCube`), where the snub cube is one of the solids. `charts/snub-cube.cert`, over the number field, is only the start of
+  charts are in the proof (`proof/SnubCube`), where the snub cube is one of the solids. `charts/snub-cube.cert`, over the number field, is only the start of
   this search.
 * `deltoidal-hexecontahedron-charts.sh` does this for the charts of the deltoidal hexecontahedron, in 1.5 minutes with 8 threads. They use a mirror and its condition for
   the cell, and `exact-program.h` finds the equations that hold because the golden ratio is irrational: if `a + b θ = 0` for rational `a` and `b`, then both are 0.
@@ -97,10 +97,10 @@ and they allow other fits with contact.
 ## Lean files
 
 ```sh
-./write-lean.exe -name CompactSmall8 solids/small8.txt work/small8.cert
+./write-lean.exe -name Small8 solids/small8.txt work/small8.cert
 ```
 
-This writes `Solid.lean`, `Cert1.lean`, `Cert2.lean`, … and `Cert.lean` to `proof/CompactSmall8`; `./write-lean.exe` lists the options. The theorem `covered` in `Cert.lean` is what
+This writes `Solid.lean`, `Cert1.lean`, `Cert2.lean`, … and `Cert.lean` to `proof/Small8`; `./write-lean.exe` lists the options. The theorem `covered` in `Cert.lean` is what
 `isNopert_of_covered` or `isNopert_of_covered_td` (`Compact/Main.lean`, with symmetries) or `fitsOnlyWithin_of_covered` (`Compact/Robust.lean`, without) needs. The end of the proof, `Final.lean`, is written by hand.
 The inequalities for the symmetries must be those of a `Symmetry` in `Compact/Symmetry.lean`; for any others the program stops, and writes nothing.
 With `-import MODULE -solid NAME` the solid and its `regions` come from a module that is written by hand, instead of `Solid.lean`. If a new certificate needs fewer files than the old
@@ -113,20 +113,20 @@ search with the same compiler and kind of processor `git diff` shows nothing. Th
 
 ### The solids with the symmetries of the tetrahedron
 
-`./tetrahedral.sh` finds the main covers of the triakis tetrahedron and of tetoct, the solid with ten vertices, again, checks them, and writes them to `proof/CompactTriakis` and
-`proof/CompactTetOct`. The solid and its regions are in `Solid.lean` there, which is written by hand. They have 774 and 690 leaves, and the search takes 1.5 minutes with 3 threads.
+`./tetrahedral.sh` finds the main covers of the triakis tetrahedron and of tetoct, the solid with ten vertices, again, checks them, and writes them to `proof/Triakis` and
+`proof/TetOct`. The solid and its regions are in `Solid.lean` there, which is written by hand. They have 774 and 690 leaves, and the search takes 1.5 minutes with 3 threads.
 `./charts.sh` does the same for the local charts.
 
 ### The three solids without symmetry
 
-`./small-solids.sh` (after `make -j 8`) finds the certificates of small8, small9 and small14 again, checks them with `verify.exe`, and writes `proof/CompactSmall8`, `CompactSmall9` and
-`CompactSmall14`. The proofs are built in `proof/` with
+`./small-solids.sh` (after `make -j 8`) finds the certificates of small8, small9 and small14 again, checks them with `verify.exe`, and writes `proof/Small8`, `Small9` and
+`Small14`. The proofs are built in `proof/` with
 
 ```sh
-lake build CompactSmall8 CompactSmall9 CompactSmall14
+lake build Small8 Small9 Small14
 ```
 
-`ProofOfMinimalityExtra` imports them. The files `CompactSmall*/Final.lean` have the theorems.
+`ProofOfMinimalityExtra` imports them. The files `Small*/Final.lean` have the theorems.
 
 | | leaves | binary digits | search (10 threads) | Lean files | check (8 jobs) |
 |---|---|---|---|---|---|
@@ -142,11 +142,11 @@ The data is in the Lean files as hexadecimal numbers. More than 80 % of the time
 
 ### The solids with eight and nine faces
 
-`./faces.sh` does the same for the two solids whose vertices are rational with a large common denominator, and writes their files in `solids/`, `proof/CompactEightFaces` and `proof/CompactNineFaces`. The search takes a
+`./faces.sh` does the same for the two solids whose vertices are rational with a large common denominator, and writes their files in `solids/`, `proof/EightFaces` and `proof/NineFaces`. The search takes a
 few minutes for each. Limit the number of jobs for the check, since a file needs about 4 GB:
 
 ```sh
-LEAN_NUM_THREADS=3 lake build CompactEightFaces CompactNineFaces
+LEAN_NUM_THREADS=3 lake build EightFaces NineFaces
 ```
 
 | | leaves | binary digits | Lean files | check (3 jobs) |
@@ -159,11 +159,11 @@ cuboids, which `regions` lists for each view chart, in its coordinates.
 
 ### The snub dodecahedron and the pentagonal hexecontahedron
 
-`./icosahedral.sh` does the same for these two solids, and writes `proof/CompactSnubDodecahedron` and `proof/CompactPentagonalHexecontahedron`. Their vertices are irrational. A solid
+`./icosahedral.sh` does the same for these two solids, and writes `proof/SnubDodecahedron` and `proof/PentagonalHexecontahedron`. Their vertices are irrational. A solid
 file has six lists of integer vertices, close to a multiple of the true ones (`vertex-lists.cc` finds them), such that the true solid is a combination of the lists with positive weights. A leaf must pass
 the test for all six; then it holds for the true solid. The rotations of the icosahedron give the lines `cell` and `domain`.
 
-`./deltoidal-hexecontahedron.sh` does this for the deltoidal hexecontahedron, with its charts, and writes `proof/CompactDeltoidalHexecontahedron`.
+`./deltoidal-hexecontahedron.sh` does this for the deltoidal hexecontahedron, with its charts, and writes `proof/DeltoidalHexecontahedron`.
 
 `Exact.lean` and the `Final.lean` of each solid are written by hand. They have the weights, and prove that the combination is the solid of the usual definition.
 
@@ -177,7 +177,7 @@ memory in the kernel. So the certificates are cut into 22 and 46 small files; a 
 
 ### #231
 
-`./nopert231.sh` does the same for #231, and writes `proof/CompactNopert231`. This solid has only the rotations around one axis by multiples of 72 degrees, so there are three view charts (`symmetry data-all-charts`).
+`./nopert231.sh` does the same for #231, and writes `proof/Nopert231`. This solid has only the rotations around one axis by multiples of 72 degrees, so there are three view charts (`symmetry data-all-charts`).
 The 36 lists in its file are around all solids with this symmetry whose seeds are within 10⁻¹³ of the table `seedVertex` in `proof/Nopert231/Definition.lean`; that is what `Between.lean` proves, which is written by hand like `Models.lean`, `Planar.lean`, `NotIsolated.lean` and `Final.lean`.
 
 The certificate has 21,708 leaves and 1.98 million binary digits. The search takes 4.5 minutes with 10 threads. There are 288 files; each needs up to 4.8 GB, and all together

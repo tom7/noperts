@@ -2,7 +2,7 @@
 Tom 7, 8 Nov 2026
 
 > **Note:** Parts of this page describe the first proof, which has been replaced
-> by a kernel-checked one in [`proof/CompactChippedM18/Final.lean`](proof/CompactChippedM18/Final.lean).
+> by a kernel-checked one in [`proof/ChippedM18/Final.lean`](proof/ChippedM18/Final.lean).
 > See [BUILDING.md](BUILDING.md) for how to check it.
 
 The Chipped M18 is a convex polyhedron that is not Rupert (a "nopert")

@@ -1,7 +1,7 @@
 module
 
 public import Minimality
-public import CompactSeptopert.Bridge
+public import Septopert.Final
 public import Nopert3D
 public import Nopert4D
 public import Nopert5D
@@ -45,8 +45,8 @@ theorem card_septopert_le_seven : septopert.card ≤ 7 := by
 theorem existsNonRupertPolyhedronSizeSeven :
   ExistsNonRupertPolyhedronSizeSeven :=
   ⟨septopert, card_septopert_le_seven,
-    CompactSeptopert.isNopert_septopert_compact.interior_nonempty,
-    CompactSeptopert.isNopert_septopert_compact.2⟩
+    Septopert.isNopert_septopert.interior_nonempty,
+    Septopert.isNopert_septopert.2⟩
 
 /-- **Seven vertices is the smallest a nopert can be.** -/
 theorem minimalNopert : MinimalNopert :=
@@ -59,7 +59,7 @@ theorem nypertsIn3DPlus : NypertsIn3DPlus := by
   intro n hn
   obtain rfl | rfl | h5 : n = 3 ∨ n = 4 ∨ 5 ≤ n := by omega
   · use septopert
-    exact isNopert_iff_isNopertND.mp CompactSeptopert.isNopert_septopert_compact
+    exact isNopert_iff_isNopertND.mp Septopert.isNopert_septopert
   · obtain ⟨V, _, hne, hnr⟩ := Nopert4D.ExistsNypertSizeSix
     have proper : affineSpan ℝ (V : Set (E 4)) = ⊤ :=
       interior_convexHull_nonempty_iff_affineSpan_eq_top.mp hne

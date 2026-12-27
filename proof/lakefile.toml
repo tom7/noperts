@@ -1,32 +1,9 @@
 name = "noperts"
 defaultTargets = [
-  "Noperts", "Minimality", "ProofOfMainTheorem", "MinimalityLibrary", "MinimalityExtra", "ProofOfMinimalityExtra", "NopertND", "SeptopertFamily", "Tests",
-  # Septopert
-  "CompactSeptopert",
-  # SeptopertM12
-  "CompactSeptopertM12",
-  # SeptopertM18
-  "CompactSeptopertM18",
-  # Septopert Classic
-  "CompactSeptopertClassic",
-  # Chipped M18
-  "CompactChippedM18",
-  # Eight and nine faces
-  "CompactEightFaces", "CompactNineFaces",
-  # Ten vertices
-  "CompactTetOct",
-  # Seven faces
-  "CompactSevenFaces",
-  # Snub dodecahedron
-  "CompactSnubDodecahedron",
-  # Pentagonal hexecontahedron
-  "CompactPentagonalHexecontahedron",
-  # #231
-  "CompactNopert231",
-  # Deltoidal hexecontahedron
-  "CompactDeltoidalHexecontahedron", "DeltoidalHexecontahedron",
-  # Snub cube
-  "CompactSnubCube", "SnubCube",
+  "Noperts", "Minimality", "ProofOfMainTheorem", "MinimalityLibrary", "MinimalityExtra", "ProofOfMinimalityExtra", "NopertND", "Tests",
+  "Septopert", "SeptopertM12", "SeptopertM18", "SeptopertClassic", "ChippedM18", "SeptopertFamily",
+  "SnubCube", "SnubDodecahedron", "PentagonalHexecontahedron", "DeltoidalHexecontahedron", "Nopert231",
+  "SevenFaces", "EightFaces", "NineFaces", "TetOct",
 ]
 
 [leanOptions]
@@ -59,12 +36,8 @@ globs = [
 ]
 
 [[lean_lib]]
-name = "SeptopertClassic"
-globs = ["SeptopertClassic.+"]
-
-[[lean_lib]]
-name = "SeptopertM18"
-globs = ["SeptopertM18.+"]
+name = "ProofOfMainTheorem"
+globs = ["ProofOfMainTheorem"]
 
 [[lean_lib]]
 name = "Minimality"
@@ -74,112 +47,6 @@ globs = ["Minimality", "Minimality.+"]
 [[lean_lib]]
 name = "MinimalityLibrary"
 globs = ["MinimalityLibrary", "MinimalityLibrary.+"]
-
-[[lean_lib]]
-name = "SeptopertM12"
-globs = ["SeptopertM12.+"]
-
-# The kernel-checked proof about the solids near a symmetric nopert with the faces of the Septopert. Its certificates are made by search/septopert-family/rebuild.sh.
-[[lean_lib]]
-name = "SeptopertFamilyWithin"
-globs = ["SeptopertFamilyWithin.+"]
-
-[[lean_lib]]
-name = "Septopert"
-globs = ["Septopert.+"]
-
-# The library for compact kernel-checked proofs about solids. The proofs below build what they need of it.
-[[lean_lib]]
-name = "Compact"
-globs = ["Compact.+"]
-
-# The compact kernel-checked proofs that the Septopert and its siblings are noperts, for ProofOfMainTheorem. The certificates are made by
-# search/compact-septopert.
-[[lean_lib]]
-name = "CompactSeptopert"
-globs = ["CompactSeptopert.+"]
-
-# The compact kernel-checked proof that a solid with ten vertices and the symmetries of the tetrahedron is a nopert.
-[[lean_lib]]
-name = "CompactTetOct"
-globs = ["CompactTetOct.+"]
-
-# The compact kernel-checked proof that the triakis tetrahedron and those close to it are noperts, for ProofOfMinimalityExtra.
-[[lean_lib]]
-name = "CompactTriakis"
-globs = ["CompactTriakis.+"]
-
-# Compact kernel-checked proofs that three solids without symmetry are robust noperts, for ProofOfMinimalityExtra. The certificates are made by
-# search/compact.
-[[lean_lib]]
-name = "CompactSmall8"
-globs = ["CompactSmall8.+"]
-
-[[lean_lib]]
-name = "CompactSmall9"
-globs = ["CompactSmall9.+"]
-
-[[lean_lib]]
-name = "CompactSmall14"
-globs = ["CompactSmall14.+"]
-
-# Compact kernel-checked proofs that two solids with eight and nine faces are robust noperts. The certificates are made by search/compact.
-[[lean_lib]]
-name = "CompactEightFaces"
-globs = ["CompactEightFaces.+"]
-
-[[lean_lib]]
-name = "CompactNineFaces"
-globs = ["CompactNineFaces.+"]
-
-# The solids with seven faces and a symmetry of order three are locally Rupert. The certificates are made by search/seven-faces.
-[[lean_lib]]
-name = "CompactSevenFaces"
-globs = ["CompactSevenFaces.+"]
-
-# Compact kernel-checked proofs that the snub dodecahedron and its dual are noperts. The certificates are made by search/compact.
-[[lean_lib]]
-name = "CompactSnubDodecahedron"
-globs = ["CompactSnubDodecahedron.+"]
-
-[[lean_lib]]
-name = "CompactPentagonalHexecontahedron"
-globs = ["CompactPentagonalHexecontahedron.+"]
-
-# A compact kernel-checked proof that the snub cube is a nopert. The certificates are made by search/compact.
-[[lean_lib]]
-name = "CompactSnubCube"
-globs = ["CompactSnubCube.+"]
-
-# A compact kernel-checked proof that the deltoidal hexecontahedron is a nopert. The certificates are made by search/compact.
-[[lean_lib]]
-name = "CompactDeltoidalHexecontahedron"
-globs = ["CompactDeltoidalHexecontahedron.+"]
-
-# A compact kernel-checked proof that #231 is a nopert. The certificate is made by search/compact.
-[[lean_lib]]
-name = "CompactNopert231"
-globs = ["CompactNopert231.+"]
-
-[[lean_lib]]
-name = "CompactSeptopertM12"
-globs = ["CompactSeptopertM12.+"]
-
-[[lean_lib]]
-name = "CompactSeptopertM18"
-globs = ["CompactSeptopertM18.+"]
-
-[[lean_lib]]
-name = "CompactChippedM18"
-globs = ["CompactChippedM18.+"]
-
-[[lean_lib]]
-name = "CompactSeptopertClassic"
-globs = ["CompactSeptopertClassic.+"]
-
-[[lean_lib]]
-name = "ProofOfMainTheorem"
-globs = ["ProofOfMainTheorem"]
 
 [[lean_lib]]
 name = "MinimalityExtra"
@@ -197,14 +64,43 @@ globs = ["NopertND", "Nopert2D", "Nopert3D", "Nopert4D", "Nopert5D", "Nopert6D",
 name = "Tests"
 globs = ["Tests.+"]
 
+# What the proofs below have in common: the test of a certificate, and why it is enough.
 [[lean_lib]]
-name = "DeltoidalHexecontahedron"
-globs = ["DeltoidalHexecontahedron.+"]
+name = "Compact"
+globs = ["Compact.+"]
+
+# The Septopert and its siblings are noperts. The certificates are made by search/compact-septopert.
+[[lean_lib]]
+name = "Septopert"
+globs = ["Septopert.+"]
 
 [[lean_lib]]
-name = "PentagonalHexecontahedron"
-globs = ["PentagonalHexecontahedron.+"]
+name = "SeptopertM12"
+globs = ["SeptopertM12.+"]
 
+[[lean_lib]]
+name = "SeptopertM18"
+globs = ["SeptopertM18.+"]
+
+[[lean_lib]]
+name = "SeptopertClassic"
+globs = ["SeptopertClassic.+"]
+
+[[lean_lib]]
+name = "ChippedM18"
+globs = ["ChippedM18.+"]
+
+# The family of the Septopert. SeptopertFamilyWithin is about the solids near a symmetric nopert with the faces of the Septopert. Its certificates are
+# made by search/septopert-family/rebuild.sh.
+[[lean_lib]]
+name = "SeptopertFamily"
+globs = ["SeptopertFamily", "SeptopertFamily.+"]
+
+[[lean_lib]]
+name = "SeptopertFamilyWithin"
+globs = ["SeptopertFamilyWithin.+"]
+
+# More solids that are noperts. The certificates are made by search/compact.
 [[lean_lib]]
 name = "SnubCube"
 globs = ["SnubCube.+"]
@@ -214,13 +110,50 @@ name = "SnubDodecahedron"
 globs = ["SnubDodecahedron.+"]
 
 [[lean_lib]]
+name = "PentagonalHexecontahedron"
+globs = ["PentagonalHexecontahedron.+"]
+
+[[lean_lib]]
+name = "DeltoidalHexecontahedron"
+globs = ["DeltoidalHexecontahedron.+"]
+
+[[lean_lib]]
 name = "Nopert231"
 globs = ["Nopert231.+"]
 
+# Ten vertices, with the symmetries of the tetrahedron
 [[lean_lib]]
-name = "SeptopertFamily"
-globs = ["SeptopertFamily", "SeptopertFamily.+"]
+name = "TetOct"
+globs = ["TetOct.+"]
+
+# The triakis tetrahedron, and the solids close to it
+[[lean_lib]]
+name = "Triakis"
+globs = ["Triakis.+"]
+
+# Three robust noperts without symmetry
+[[lean_lib]]
+name = "Small8"
+globs = ["Small8.+"]
 
 [[lean_lib]]
-name = "ChippedM18"
-globs = ["ChippedM18.+"]
+name = "Small9"
+globs = ["Small9.+"]
+
+[[lean_lib]]
+name = "Small14"
+globs = ["Small14.+"]
+
+# Two robust noperts with eight and nine faces
+[[lean_lib]]
+name = "EightFaces"
+globs = ["EightFaces.+"]
+
+[[lean_lib]]
+name = "NineFaces"
+globs = ["NineFaces.+"]
+
+# The solids with seven faces and a symmetry of order three are locally Rupert. The certificates are made by search/seven-faces.
+[[lean_lib]]
+name = "SevenFaces"
+globs = ["SevenFaces.+"]

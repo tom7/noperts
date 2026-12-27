@@ -1,7 +1,7 @@
 #!/bin/bash
 # Finds the certificates of the main covers of the triakis tetrahedron and of
 # the solid with ten vertices (a tetrahedron and an octahedron) again, checks
-# them, and writes them to proof/CompactTriakis and proof/CompactTetOct.
+# them, and writes them to proof/Triakis and proof/TetOct.
 # (./charts.sh does this for the local charts.)
 # Usage: ./tetrahedral.sh [THREADS]
 set -e
@@ -19,5 +19,5 @@ main_cover() {
 }
 
 threads=${1:-8}
-main_cover tetoct 2 CompactTetOct tetOct
-main_cover triakis 0 CompactTriakis triakis
+main_cover tetoct 2 TetOct tetOct
+main_cover triakis 0 Triakis triakis

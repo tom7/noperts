@@ -95,7 +95,7 @@ theorem exists_isOddMove : ∃ d, IsOddMove vert d := by
 /-- **The deltoidal hexecontahedron is not an isolated nopert**, by the general theorem on odd moves. -/
 theorem hasNopertsNearby : HasNopertsNearby vert := by
   obtain ⟨d, hd⟩ := exists_isOddMove
-  exact nopertWithOddMoveIsNotIsolated _ _ _ convexIndependent_vert (image_vert ▸ CompactDeltoidalHexecontahedron.isNopert_mcCooey) hd
+  exact nopertWithOddMoveIsNotIsolated _ _ _ convexIndependent_vert (image_vert ▸ DeltoidalHexecontahedron.isNopert_mcCooey) hd
 
 end DeltoidalHexecontahedron.Deformation
 

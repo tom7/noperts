@@ -283,7 +283,7 @@ constexpr int64_t COSINE = 309016994374947424, SINE = 951056516295153572;
 // In the theorem, each coordinate of a seed may be 10^-13 away from the table.
 // Then a coordinate of a turned seed changes by at most sqrt(2) times as much.
 // This also has room for the errors of the numbers above. (See coords_close in
-// proof/CompactNopert231/Models.lean.)
+// proof/Nopert231/Models.lean.)
 const BigRat &Tolerance() {
   static const BigRat tolerance(142, 1'000'000'000'000'000);
   return tolerance;

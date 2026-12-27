@@ -25,7 +25,7 @@ makes the quadrilaterals exactly planar when the seeds are turned exactly.
 The program that did this, `codebdd.cc`, is in the git history of this
 directory, with the certificate search of the first proof.
 
-The certificate of the present proof (`../../proof/CompactNopert231`) is made by
+The certificate of the present proof (`../../proof/Nopert231`) is made by
 [`../compact/nopert231.sh`](../compact/nopert231.sh). It reads the seeds
 from `Definition.lean`. For the solid and the statement, see
 [`../../nopert231.md`](../../nopert231.md).

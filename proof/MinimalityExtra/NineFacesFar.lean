@@ -9,7 +9,7 @@ public import MinimalityExtra.NearPlanes
 
 The solid with nine faces is a robust Nopert, if a shadow of it fits into a shadow of it only for small relative rotations (`nineFacesIsRobustNopert_of_far`). Every vertex lies on
 exactly three planes, so the planes can be moved, too: all solids with nearly the same nine planes have nine faces and are not Rupert (`nopertsWithNineFaces_of_far`).
-`CompactNineFaces` proves the hypothesis.
+`NineFaces` proves the hypothesis.
 -/
 
 @[expose] public section

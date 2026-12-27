@@ -1,0 +1,26 @@
+module
+
+public import PentagonalHexecontahedron.Solid
+
+@[expose] public section
+
+/-!
+# The certificate, file 43 of 46
+
+Written by `search/compact/write-lean.cc`.
+-/
+
+namespace PentagonalHexecontahedron
+
+open Compact
+
+set_option maxRecDepth 100000
+
+theorem part_0_90 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered V .icosa regions 0 ⟨16384, 24576, 20480, 24576, 18432, 20480, 16384, 20480, 16384, 20480⟩ :=
+  check_sound_between hV (fuel := 76) (D :=
+    0xe1874936a3a42656704b39d5a4e8d99543fafef2b642f050a661ba42e9ecd75506e618cc314af5d613560a351d433665d81761c442e4a411d3f4265d18e4977983b084c827672f5f2b64330dca55fba42ee17d77d39b2a9ca06330dfa1746d47b3785ef3a5342b4defc4ba2afdd217629d7386f6e5cd432e8d8a770286bf9b4344fdf7966ac04e52c661ba36280da1d0b8a6b4146ccaab0a6d1e84330dd2b62b6ddfd014a40e6b1aedac2e661ba362a553b6f730545cf0a9b86e8cbb3433973615496f5bb1986e853b733278d2ca6618a561bc5b05fd2272dc30a866ccba87698c3fbce1ffccde8ad1de68b7ac9c99ad1619b96a61bfa4c5b71e5336dd2b75c5019dd856108256af64c2a24603d9e435842ab4f80aac67eb38885766c7e865f8c807a86827b13dfb4425416ab077cab0626029f9566538d3e71b96a6c3f421c14b3b85a905593f5a82b13dfbaa49c56560d9956cc6761f432fdd2afb7091334ae9c9955eec35a2f3c7abadbef5c2c0062cb98be3c37d99b10dd1b96061e48899d57e84cab894e0bd1d63198ae959574988d713db887cb733161ba74c7bcc367b8448ecbb5bba86fccbb1cd215acdac337093ce661bf74ea813b3946854d2bc042c7bd8566413ac7bbf064ccb5896ad5ecea93c61058ad872ab3b369930daa5ec4f5721e62dfa2a0e35f5fde7d896fdd508d5873e47e84aabec374c73dfb4562820)
+    (by decide +kernel)
+
+end PentagonalHexecontahedron
+
+end

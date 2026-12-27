@@ -13,7 +13,7 @@ public import MinimalityExtra.RobustNopertsFrom
 (`rigid_small9`). `small9_near`: if one shadow fits into another, even with contact, and the relative rotation has an angle
 `θ` with `tan (θ / 2) ≤ 1 / 176` (that is, up to 0.65 degrees), then the two copies have the same orientation.
 
-`CompactSmall9/Final.lean` shows that a shadow fits into a shadow only for such small relative rotations. So `small9` is a robust Nopert.
+`Small9/Final.lean` shows that a shadow fits into a shadow only for such small relative rotations. So `small9` is a robust Nopert.
 -/
 
 @[expose] public section

@@ -1,6 +1,6 @@
 # Septopert Classic, times 2^20. The regions are M of
 # proof/Compact/SpecialCharts.lean and those of
-# proof/CompactSeptopertClassic/SeptopertClassic.lean. The numbers of a view
+# proof/SeptopertClassic/Solid.lean. The numbers of a view
 # are divided by a common factor.
 symmetry S3
 multiplier_unit 131072

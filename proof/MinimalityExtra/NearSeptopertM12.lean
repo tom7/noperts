@@ -14,7 +14,7 @@ same two boundaries as the Septopert, and the theorem about the solids near it h
 * `base_m12`: its shape is `cap (7 / 9) (5 / 18)`, with integer coordinates;
 * `septopertM12IsLocallyUnique`: near it only solids with its symmetry can be Noperts;
 * `hrig`: it is rigid to first order (`SeptopertM12Rigid.lean`);
-* `hfit`: it fits into itself only in the trivial ways (`CompactSeptopertM12.fits_trivial`).
+* `hfit`: it fits into itself only in the trivial ways (`SeptopertM12.fits_trivial`).
 -/
 
 @[expose] public section

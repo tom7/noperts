@@ -11,7 +11,7 @@ Take three planes `⟪eᵢ, x⟫ + z / h = 1` that a third of a turn permutes, t
 Such a solid is locally Rupert if it has a view and a strictly inward motion (a witness). `Free` says this with inequalities between polynomials in the
 parameters and the numbers of the witness. There are two charts for the parameters, the second one for solids that are small compared with the triangle.
 `isLocallyRupert_of_witnesses`: if there are witnesses for all parameters of both charts (`HasWitnesses`), then all these solids are locally Rupert.
-`CompactSevenFaces` proves that there are.
+`SevenFaces` proves that there are.
 -/
 
 @[expose] public section

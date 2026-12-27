@@ -44,7 +44,7 @@ exactly if the angles at the apex are at least 90 degrees, that is, if `a ≤ -1
 depth `N` of the chips are similar, whatever the order of their vertices. (A solid of the family close to the Chipped M18 is not flat, so "not Rupert"
 means that it is a Nopert.)
 
-`CompactChippedM18/Family.lean` proves this with the kernel only. -/
+`ChippedM18/Family.lean` proves this with the kernel only. -/
 def ChippedM18FamilyOfNoperts : Prop :=
   ∃ ε : ℝ, 0 < ε ∧
     (∀ a x z τ ν N : ℝ, |a + 1| < ε → |x - 64 / 81| < ε → |z - 22 / 81| < ε → |τ| < ε → |ν - 1 / 7| < ε → |N - 53 / 54| < ε →

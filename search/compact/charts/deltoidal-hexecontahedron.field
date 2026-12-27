@@ -1,6 +1,6 @@
 # The deltoidal hexecontahedron, for the other files with this name. The format
 # is explained in ../field-spec.h, and the coordinates are those of
-# proof/CompactDeltoidalHexecontahedron/Frame.lean.
+# proof/DeltoidalHexecontahedron/Frame.lean.
 
 # The golden ratio. Some vertices have large conjugates, so the corners have to
 # be close to each other.

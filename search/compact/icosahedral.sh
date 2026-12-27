@@ -1,7 +1,7 @@
 #!/bin/bash
 # Finds the certificates of the snub dodecahedron and its dual again, checks
-# them, and writes proof/CompactSnubDodecahedron and
-# proof/CompactPentagonalHexecontahedron.
+# them, and writes proof/SnubDodecahedron and
+# proof/PentagonalHexecontahedron.
 # Usage: ./icosahedral.sh [THREADS]
 set -e
 cd "$(dirname "$0")"
@@ -16,6 +16,6 @@ for name in SnubDodecahedron PentagonalHexecontahedron; do
   cert=work/$file.cert
   ./search.exe -level 0 -depth 75 -threads "${1:-8}" -o $cert $solid
   ./verify.exe $solid $cert "${1:-8}"
-  ./write-lean.exe -remove -name Compact$name -part $digits -file $digits \
+  ./write-lean.exe -remove -name $name -part $digits -file $digits \
     $solid $cert
 done

@@ -1,7 +1,7 @@
 # The snub cube
 
 > **Note:** Parts of this page describe the first proof, which has been replaced
-> by a kernel-checked one in [`proof/CompactSnubCube/Final.lean`](proof/CompactSnubCube/Final.lean).
+> by a kernel-checked one in [`proof/SnubCube/Final.lean`](proof/SnubCube/Final.lean).
 > See [BUILDING.md](BUILDING.md) for how to check it.
 
 The snub cube is the Archimedean solid with 38 faces (6 squares and 32

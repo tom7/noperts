@@ -1,6 +1,6 @@
 # search/seven-faces/
 
-Finds the certificates for the theorem in `proof/CompactSevenFaces`: every
+Finds the certificates for the theorem in `proof/SevenFaces`: every
 solid with seven faces and an isometry of order three is locally Rupert.
 
     ./rebuild.sh THREADS

@@ -1,0 +1,46 @@
+module
+
+public import SnubDodecahedron.Solid
+
+@[expose] public section
+
+/-!
+# The certificate, file 6 of 22
+
+Written by `search/compact/write-lean.cc`.
+-/
+
+namespace SnubDodecahedron
+
+open Compact
+
+set_option maxRecDepth 100000
+
+theorem part_0_15 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered V .icosa regions 0 ⟨16384, 24576, 24576, 32768, 0, 16384, 0, 16384, 16384, 32768⟩ :=
+  check_sound_between hV (fuel := 76) (D :=
+    0x1d871c32ceeef0e22e536484b926864304572214995b62c9d717cc66e72be5060e676d4aae0b262729e7087ed61ceadf37ab3a680d58c24d34cef46a64650944e25d2994f66d4bc24a9d2c650297992f5702526fb6d61e7092ce4e34ac9b5822b21166a44c52aced62f0f92854244c45c835dcd96981852d45a2d5842e5c3a8aa42602eedb1d96570cf0952dd20fb8031912af6d0f1a1cb20ecfa6f5a6ab1068bd06e559396932e05afbcea6e597a04c2eee56b7ec20bbb95522e5ef35ea50829bddc73af85403eeab7523ab9862647885cda23cb1563d48a8eba935d0ec2bac74f672ae72bbf899bdd0aafa4363c2c7645c72ed70bbc5075c93c9bb9b555b5cb518fb6c39d6d491c6e467195777cf39d9256f6e7452f2b708bf474ee02adfe00c4e4c8c502dee0ddc268d881519af579b8309d71e3ed96350bbb9552281d8bc20f5620632ef46c1d7160edb04773c416554a6c0d5f842e7708a346f6efab6e584cc3b17841e594a33676ee1abd80739eccd840fba1f7667828a13073e7ea8b499ca732e983df0bad7edb68c3f9d1fb9e56320b939c087d9bf9099441d8b0116b4f50fccc53760158047b05a48674942db156451d071818e0ad9d062905de59e246031c027548440bcd92079ea15db91e181b626bb3025d4a576f19866ed880ec103d3211e1cc2dc3571d79b25a8d7155d161c661f9c2ef1400967f423641bbc987ba0aa9140ec5840b2643b158981e60181d877c570f2)
+    (by decide +kernel)
+
+theorem part_0_16 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered V .icosa regions 0 ⟨24576, 32768, 16384, 32768, 0, 16384, 0, 16384, 16384, 32768⟩ :=
+  check_sound_between hV (fuel := 76) (D :=
+    0x7)
+    (by decide +kernel)
+
+theorem part_0_17 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered V .icosa regions 0 ⟨16384, 24576, 16384, 24576, 0, 8192, 16384, 32768, 0, 16384⟩ :=
+  check_sound_between hV (fuel := 76) (D :=
+    0x7631f1616)
+    (by decide +kernel)
+
+theorem part_0_18 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered V .icosa regions 0 ⟨16384, 24576, 16384, 24576, 8192, 16384, 16384, 32768, 0, 8192⟩ :=
+  check_sound_between hV (fuel := 76) (D :=
+    0x3b198a19e)
+    (by decide +kernel)
+
+theorem part_0_19 {V : Fin solid.pts.length → Fin 3 → ℝ} (hV : solid.Between V) : Covered V .icosa regions 0 ⟨16384, 24576, 16384, 24576, 8192, 16384, 16384, 32768, 8192, 12288⟩ :=
+  check_sound_between hV (fuel := 76) (D :=
+    0x3b19811e0ec660479e9675c98f9855b59d65a318cb0ae5db829ea8af3ec46279577599c5e6b697a96675bc36b8b7e7c6769516660028d9a8a55925c32b9b8af2b09b1ad6d105ce755ee824c160e4691959a4bfa869715527db013eae1ea6b4be324b8b493a487f6e4e936551733166284fb1d70e53433115574947904ca5a70d914c8b1500273af8064cda9ccf9e36202ddcc051806883853c15d436e529785854b798613ec385b95ecaca6c9ce85717955c679522ef6e09b0283b19811e8f26c2c3743335015b0d6798d4ec4f2bcbcbf0e6c426e54e38e28f4eb2a1a8d54ede90ac5ac2089b74d496871a5ac54a75d67a71130466270b958985365a299d576ac102fd4969c4b55d3c3ae1d13aaae08427a4d9d13aa2ba1fbd77cc69867d75375f8c7ae3de29a2754b95a765d9c76b2224672c5d32aeed2cf5e1e94e25aaa5c57affa3f9b516a6ad39a9cde5d2959632c1acf00dbb6d72874a995775f35f7f08957a5e55d92f5e7d242cd75a63a55d67498198673a1f315b464273a255557894c1a0ba6df42e32aa93b5b1d9d4290a827358bc6555d86794d668e023e7ec9d95b5689d59635cb96ee677a39c081859573857494183b9c2c1bdc25d79c36b8196c44ab9da79ae13e495c4de1215925db213e20e1d5e0e171856af8c9a537065449d7156b0f8336083b198819e91b0ec6010b2)
+    (by decide +kernel)
+
+end SnubDodecahedron
+
+end

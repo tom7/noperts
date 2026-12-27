@@ -1,7 +1,7 @@
 # The deltoidal hexecontahedron
 
 > **Note:** Parts of this page describe the first proof, which has been replaced
-> by a kernel-checked one in [`proof/CompactDeltoidalHexecontahedron/Final.lean`](proof/CompactDeltoidalHexecontahedron/Final.lean).
+> by a kernel-checked one in [`proof/DeltoidalHexecontahedron/Final.lean`](proof/DeltoidalHexecontahedron/Final.lean).
 > See [BUILDING.md](BUILDING.md) for how to check it.
 
 The deltoidal hexecontahedron (DH) is the Catalan solid with 60 kite-shaped

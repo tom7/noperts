@@ -2,7 +2,7 @@
 Tom 7, 7 Nov 2026
 
 > **Note:** Parts of this page describe the first proof, which has been replaced
-> by a kernel-checked one in [`proof/CompactSeptopertM18/Final.lean`](proof/CompactSeptopertM18/Final.lean).
+> by a kernel-checked one in [`proof/SeptopertM18/Final.lean`](proof/SeptopertM18/Final.lean).
 > See [BUILDING.md](BUILDING.md) for how to check it.
 
 > [!NOTE]

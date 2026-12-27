@@ -1,7 +1,7 @@
 # The pentagonal hexecontahedron
 
 > **Note:** Parts of this page describe the first proof, which has been replaced
-> by a kernel-checked one in [`proof/CompactPentagonalHexecontahedron/Final.lean`](proof/CompactPentagonalHexecontahedron/Final.lean).
+> by a kernel-checked one in [`proof/PentagonalHexecontahedron/Final.lean`](proof/PentagonalHexecontahedron/Final.lean).
 > See [BUILDING.md](BUILDING.md) for how to check it.
 
 The pentagonal hexecontahedron (PH) is the Catalan solid with 60

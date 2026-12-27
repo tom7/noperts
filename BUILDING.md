@@ -24,7 +24,7 @@ lake build
 
 This checks everything, and takes a while: the minimality proof alone has about
 a thousand files. To check only one solid, name its library, for example
-`lake build CompactSeptopert`.
+`lake build Septopert`.
 
 Some files need a lot of memory. Most are below 5 GB, but one of the deltoidal
 hexecontahedron's needs more than 12 GB. If you run out, build fewer files at
@@ -36,10 +36,10 @@ LEAN_NUM_THREADS=3 lake build
 
 | library | the final theorems are in |
 |---|---|
-| `CompactSeptopert`, `CompactSeptopertM12`, `CompactSeptopertM18`, `CompactSeptopertClassic`, `CompactChippedM18` | `Final.lean`; `Bridge.lean` for the usual coordinates; `Family.lean` for the solids nearby |
-| `CompactSnubCube`, `CompactSnubDodecahedron`, `CompactPentagonalHexecontahedron`, `CompactDeltoidalHexecontahedron` | `Final.lean` |
-| `CompactNopert231` | `Final.lean` |
-| `CompactSmall8`, `CompactSmall9`, `CompactSmall14`, `CompactEightFaces`, `CompactNineFaces`, `CompactTetOct`, `CompactTriakis`, `CompactSevenFaces` | `Final.lean` |
+| `Septopert`, `SeptopertM12`, `SeptopertM18`, `SeptopertClassic`, `ChippedM18` | `Final.lean`; `Family.lean` for the solids nearby |
+| `SnubCube`, `SnubDodecahedron`, `PentagonalHexecontahedron`, `DeltoidalHexecontahedron` | `Final.lean` |
+| `Nopert231` | `Final.lean` |
+| `Small8`, `Small9`, `Small14`, `EightFaces`, `NineFaces`, `TetOct`, `Triakis`, `SevenFaces` | `Final.lean` |
 | `Minimality` | `proof/Minimality.lean` |
 | `ProofOfMainTheorem` | `minimalNopert`: the smallest number of vertices is 7 |
 | `ProofOfMinimalityExtra` | the side results |
@@ -52,16 +52,16 @@ why it is enough), `Rupert` and `MainTheorem.lean` (the statements).
 To see what a theorem depends on, print its axioms:
 
 ```lean
-import CompactSeptopert.Final
-#print axioms CompactSeptopert.isNopert_septopert
+import Septopert.Final
+#print axioms Septopert.isNopert_septopert
 ```
 
 Every theorem should list only `propext`, `Classical.choice` and `Quot.sound`.
 You can also export a proof, and check it again from nothing:
 
 ```sh
-lake env leanexport CompactSeptopert.Final -- \
-  CompactSeptopert.isNopert_septopert > septopert.export
+lake env leanexport Septopert.Final -- \
+  Septopert.isNopert_septopert > septopert.export
 lake env leanchecker --from-export septopert.export
 ```
 
@@ -102,14 +102,14 @@ threads.
 | in `search/` | command | writes |
 |---|---|---|
 | `compact-septopert` | `THREADS=N make septopert` (or `septopert-m12`, `septopert-m18`, `septopert-classic`, `chipped-m18`), then `make lean` | the Septoperts and the Chipped M18 |
-| `compact` | `./snub-cube.sh N` | `CompactSnubCube` |
-| `compact` | `./icosahedral.sh N` | `CompactSnubDodecahedron`, `CompactPentagonalHexecontahedron` |
-| `compact` | `./deltoidal-hexecontahedron.sh N` | `CompactDeltoidalHexecontahedron` |
-| `compact` | `./nopert231.sh N` | `CompactNopert231` |
-| `compact` | `./small-solids.sh N` | `CompactSmall8`, `CompactSmall9`, `CompactSmall14` |
-| `compact` | `./faces.sh N` | `CompactEightFaces`, `CompactNineFaces` |
-| `compact` | `./tetrahedral.sh N`, then `./charts.sh search NAME` and `./charts.sh lean NAME` for `tetoct` and `triakis` | `CompactTetOct`, `CompactTriakis` |
-| `seven-faces` | `./rebuild.sh N` | `CompactSevenFaces` |
+| `compact` | `./snub-cube.sh N` | `SnubCube` |
+| `compact` | `./icosahedral.sh N` | `SnubDodecahedron`, `PentagonalHexecontahedron` |
+| `compact` | `./deltoidal-hexecontahedron.sh N` | `DeltoidalHexecontahedron` |
+| `compact` | `./nopert231.sh N` | `Nopert231` |
+| `compact` | `./small-solids.sh N` | `Small8`, `Small9`, `Small14` |
+| `compact` | `./faces.sh N` | `EightFaces`, `NineFaces` |
+| `compact` | `./tetrahedral.sh N`, then `./charts.sh search NAME` and `./charts.sh lean NAME` for `tetoct` and `triakis` | `TetOct`, `Triakis` |
+| `seven-faces` | `./rebuild.sh N` | `SevenFaces` |
 | `septopert-family` | `./rebuild.sh WORK N` | writes to the directory `WORK`, and compares with `SeptopertFamilyWithin` |
 | `septopert-family` | `make`, then `./make-rules.exe ../../proof/SeptopertFamily/Rules.lean` | `SeptopertFamily` |
 
@@ -185,7 +185,7 @@ with other special views needs its own file; `chart-spec.h` explains the format.
 ### 4. Write the Lean files
 
 Two short files are written by hand. The first is
-`proof/CompactExample/Solid.lean`. The number `m` is the largest coordinate.
+`proof/Example/Solid.lean`. The number `m` is the largest coordinate.
 
 ```lean
 module
@@ -195,7 +195,7 @@ public import Compact.Shadow
 
 @[expose] public section
 
-namespace CompactExample
+namespace Example
 
 open Compact Compact.Local
 
@@ -210,22 +210,22 @@ def example1 : Solid where
 /-- The regions of `solids/example.txt`, in the same order. -/
 abbrev regions : List Region := [regionM, regionA, regionU, curveP.region]
 
-end CompactExample
+end Example
 ```
 
-The second one, `proof/CompactExample/Final.lean`, has the theorem:
+The second one, `proof/Example/Final.lean`, has the theorem:
 
 ```lean
 module
 
-public import CompactExample.Cert
-public import CompactExample.LocalCert
+public import Example.Cert
+public import Example.LocalCert
 public import Compact.Main
 public import Compact.SpecialViews
 
 @[expose] public section
 
-namespace CompactExample
+namespace Example
 
 open Compact
 
@@ -236,19 +236,19 @@ theorem regionOK : ∀ R ∈ regions, RegionOK example1.vert R :=
 theorem isNopert : IsNopert example1.verts :=
   isNopert_of_covered _ (by decide) regionOK covered
 
-end CompactExample
+end Example
 
-#print axioms CompactExample.isNopert
+#print axioms Example.isNopert
 ```
 
 The programs write the rest (`Cert.lean`, `Cert1.lean` and `LocalCert.lean`):
 
 ```sh
-./write-lean.exe -name CompactExample -import CompactExample.Solid \
+./write-lean.exe -name Example -import Example.Solid \
   -solid example1 solids/example.txt work/example.cert
-./chart-lean.exe CompactExample.Solid example1 solids/example.txt \
+./chart-lean.exe Example.Solid example1 solids/example.txt \
   charts/septopert.txt charts/example.cert \
-  > ../../proof/CompactExample/LocalCert.lean
+  > ../../proof/Example/LocalCert.lean
 ```
 
 ### 5. Check it
@@ -257,11 +257,11 @@ Add the library to `proof/lakefile.toml`:
 
 ```toml
 [[lean_lib]]
-name = "CompactExample"
-globs = ["CompactExample.+"]
+name = "Example"
+globs = ["Example.+"]
 ```
 
-In `proof/`, `lake build CompactExample` then checks the proof in a few seconds,
+In `proof/`, `lake build Example` then checks the proof in a few seconds,
 once `Compact` is built, and prints the three axioms. You have a new nopert!
 
 ### Other kinds of solids
@@ -271,12 +271,12 @@ best to start from a solid that is like yours.
 
 | your solid | start from |
 |---|---|
-| symmetries of the tetrahedron | `CompactTetOct`: `symmetry tetrahedral`, `isNopert_of_covered_td` |
-| no symmetry | `CompactSmall8`: `symmetry none`. The certificate leaves out a small cube of rotations around the identity, which needs its own proof in Lean (`MinimalityExtra/Small8Robust.lean`). |
-| rational, with large denominators | `CompactEightFaces`, `plane-solid.cc` |
-| irrational vertices | `CompactSnubDodecahedron`: several lists of integer vertices, and a proof that the true solid is between them (`Exact.lean`) |
-| rotations around one axis | `CompactNopert231` |
-| two different shadows that are equal | `CompactSnubCube`, with charts over a number field |
+| symmetries of the tetrahedron | `TetOct`: `symmetry tetrahedral`, `isNopert_of_covered_td` |
+| no symmetry | `Small8`: `symmetry none`. The certificate leaves out a small cube of rotations around the identity, which needs its own proof in Lean (`MinimalityExtra/Small8Robust.lean`). |
+| rational, with large denominators | `EightFaces`, `plane-solid.cc` |
+| irrational vertices | `SnubDodecahedron`: several lists of integer vertices, and a proof that the true solid is between them (`Exact.lean`) |
+| rotations around one axis | `Nopert231` |
+| two different shadows that are equal | `SnubCube`, with charts over a number field |
 
 ## Licenses and origins
 

@@ -14,9 +14,9 @@ public import MinimalityExtra.Small8RigidViews
   `tan (θ / 2) ≤ 1 / 448` (up to 0.25 degrees), then the two copies have the same orientation.
 * `small8_notMem_convexHull`: every point is a vertex.
 
-`CompactSmall8/Final.lean` shows that a shadow fits into a shadow only for such small relative rotations. So `small8` is a robust Nopert
-(`CompactSmall8.small8IsRobustNopert`), and there are robust Noperts with every number of vertices from 8 on
-(`CompactSmall8.robustNopertsFrom_eight`).
+`Small8/Final.lean` shows that a shadow fits into a shadow only for such small relative rotations. So `small8` is a robust Nopert
+(`Small8.small8IsRobustNopert`), and there are robust Noperts with every number of vertices from 8 on
+(`Small8.robustNopertsFrom_eight`).
 -/
 
 @[expose] public section

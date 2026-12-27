@@ -9,7 +9,7 @@ public import Compact.Gap
 # Charts over a number field that are given by a few coordinates
 
 The view and the quaternion of a chart are fixed vectors times coordinates such as the distance from a curve, and in each chart these coordinates are polynomials in its variables. Here are
-their values and the lemmas to use such a chart. `CompactSnubCube/Tie.lean` is an example.
+their values and the lemmas to use such a chart. `SnubCube/Tie.lean` is an example.
 -/
 
 namespace Compact.Field

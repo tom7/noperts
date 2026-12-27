@@ -1,6 +1,6 @@
 module
 
-public import CompactDeltoidalHexecontahedron.Final
+public import DeltoidalHexecontahedron.Final
 public import DeltoidalHexecontahedron.SqrtFive
 public import MinimalityExtra.DifferenceBody
 
@@ -13,7 +13,7 @@ small real number, with `W 0 = C` and
   `W s - W s = 2 C`  for all small `s`.
 
 So the difference body of `W s` is a deltoidal hexecontahedron.  That is a nopert
-(`CompactDeltoidalHexecontahedron.isNopert`), so `W s` is one too
+(`DeltoidalHexecontahedron.isNopert`), so `W s` is one too
 (`MinimalityExtra.isNopert_of_differences`).  For `s ≠ 0` the solid `W s` has no center of symmetry, so it is
 not similar to `C`.  It has 62 vertices, and they tend to those of `C` as `s` tends to `0`.
 
@@ -144,7 +144,7 @@ theorem mem_allF (f : F) : f ∈ allF := by simp [allF]
 
 /-- `a × b` is `m (n_f - n_g)`. -/
 def edgeOK (f g : F) (m : Z5) (a b : ZV) : Bool :=
-  veq (crossZ a b) fun i => mul m (sub (nZ f i) (nZ g i))
+  veq (crossZ a b) fun i => m.mul ((nZ f i).sub (nZ g i))
 
 def rowOK (f : F) : Bool :=
   let a := vZ (corner f 0); let b := vZ (corner f 1); let c := vZ (corner f 2); let d := vZ (corner f 3)
@@ -521,7 +521,7 @@ theorem exists_nopert_near (ε : ℝ) (hε : 0 < ε) :
     obtain ⟨t, -, rfl⟩ := Finset.mem_image.mp hv
     exact ⟨_, mem_W.mpr ⟨t, rfl⟩, hn t⟩
   · exact MinimalityExtra.isNopert_of_differences (hull_differences hside)
-      (CompactDeltoidalHexecontahedron.isNopert twice isDeltoidalHexecontahedron_twice)
+      (DeltoidalHexecontahedron.isNopert twice isDeltoidalHexecontahedron_twice)
 
 end DeltoidalHexecontahedron.Deformation
 

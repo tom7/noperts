@@ -2,7 +2,7 @@
 Tom 7, 10 Oct 2026
 
 > **Note:** Parts of this page describe the first proof, which has been replaced
-> by a kernel-checked one in [`proof/CompactSeptopertClassic/Final.lean`](proof/CompactSeptopertClassic/Final.lean).
+> by a kernel-checked one in [`proof/SeptopertClassic/Final.lean`](proof/SeptopertClassic/Final.lean).
 > See [BUILDING.md](BUILDING.md) for how to check it.
 
 > [!NOTE]
