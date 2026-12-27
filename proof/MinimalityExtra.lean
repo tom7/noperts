@@ -12318,6 +12318,72 @@ def BipyramidWithOneBalancedVertexIsLocallyRupert : Prop :=
       ¬ (⟪V 2, w'⟫ = 0 ∧ ⟪U 2, w'⟫ < 0 ∧ 0 < ⟪U 1, w'⟫ ∧ 0 < ⟪V 0, w'⟫)) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
+/-- **Bipyramids over a pentagon with three balanced vertices.** The solid is a bipyramid over a pentagon `y 0`, `y 1`, `y 2`, `y 3`, `y 4` with the apexes `x 5` and `x 6`. The pentagon does not have to be flat. The indices are numbers modulo 5. `U i` and `V i` are the outer normals of the faces at the side from `y i` to `y (i + 1)`, with the apex `x 5` and with the apex `x 6`. A vertex `y k` is balanced if the plane of `y k`, `x 5`, `x 6` separates `y (k + 1)` and `y (k + 2)` from `y (k + 3)` and `y (k + 4)`. Suppose that:
+* The plane of `y 1`, `x 5`, `x 6` does not have `y 0` and `y 4` strictly on the same side. This means: In the projection along the line `56`, the angle from `y 1` over `y 0` to `y 4` is at least 180 degrees.
+* `y 0` is balanced. It follows that `y 2` and `y 3` are balanced, too. The other two vertices are not balanced.
+* At each of the three balanced vertices `y k`, one of the four faces at the two sides of the pentagon at `y k` has the wrong order of distances: Of the two vertices `y (k + 2)` and `y (k + 3)`, the one that is next to the side has the larger distance.
+* None of the four views at a balanced vertex `y k` in `OutlinesOnBothSidesOfAVertexGiveAView` exists. (There are two views in that statement, and two more if the apexes are exchanged.)
+
+Then the solid is locally Rupert, and so is every image of it under a linear bijection. No length and no angle in space occurs in this statement. Faces without a common vertex may be parallel. In `BipyramidWithFiveWrongOrdersIsLocallyRupert`, where all five vertices are balanced, there are two more conditions for such faces.
+
+An example is given by the pentagon `(0, -1, -3)`, `(1, 0, -2)`, `(1, 1, -1)`, `(-1, 3, 2)`, `(-2, 0, 3)` and the apexes `(0, 0, 3)`, `(0, 0, -3)`.
+
+Why: Write `A`, `B`, `C`, `D`, `E` for the pentagon, and `P`, `Q` for the apexes. By `BipyramidHasAQuadrilateralOutlineNextToAWideAngle`, there is a view in which exactly the faces at `B` are hidden, or one for `E`. By `OutlinesOnBothSidesOfAVertexGiveAView` for the vertex `A`, there are not both. The other direction of the pentagon is a symmetry, so suppose that there is one for `B`. Then there is none for `D`, by the same theorem for `C`. The exchange of the apexes is a symmetry, too. So we can assume that the bend of the solid at the edge `BP`, divided by the bend at `BQ`, is not larger than the same quotient for `C`.
+* If two faces are visible in the view from `B` to `Q` or from `C` to `P`, then `BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert` applies. Suppose that this is not so.
+* Let `w` be the view in the planes of the faces `CDP` and `BCQ`. If `EAQ` is hidden in it, take the views in the plane of `EAQ`. One of them gives a view in which exactly the faces at `D` are hidden, or it is one of the four views at `C`. Both are excluded.
+* If `EAQ` and `EAP` are not hidden in the view `w`, then `w` is a limit of views in which the faces at `B` are hidden. The second view is from a point of `AC` near `C` to `P`. It has the outline `B C D E Q` or `B C D Q`. In all the cases here and below, two such views satisfy the conditions of `TwoOutlinesWithOppositeTurnsAreLocallyRupert`.
+* If `EAP` is hidden in the view `w`, use the view in the planes of `CDP` and `EAP`, and the pentagon as the second outline, in a view from a point of `AC` to `P`. This is possible if `DEQ` is not visible in the view from `A` to `P`.
+* If it is visible, use the view in the planes of `CDP` and `ABQ`, and the outline `B P E Q` in the view from `A` to a point between `P` and `Q`. If there is no such point, then there is again a view in which exactly the faces at `D` are hidden. -/
+def BipyramidWithThreeBalancedVerticesIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
+    (∀ i : Fin 5, IsOuterNormal x {Fin.castAdd 2 i, Fin.castAdd 2 (i + 1), 5} (U i)) →
+    (∀ i : Fin 5, IsOuterNormal x {Fin.castAdd 2 i, Fin.castAdd 2 (i + 1), 6} (V i)) →
+    let y := fun i : Fin 5 => x (Fin.castAdd 2 i)
+    let o := fun k i => det3 (x 5 - y k) (x 6 - y k) (y i - y k)
+    o 1 0 * o 1 4 ≤ 0 → 0 < o 0 1 * o 0 2 → 0 < o 0 4 * o 0 3 →
+    (∀ k, k ≠ 1 → k ≠ 4 → ⟪V k, y (k + 2) - y (k + 3)⟫ < 0 ∨ ⟪U k, y (k + 2) - y (k + 3)⟫ < 0 ∨ 0 < ⟪V (k + 4), y (k + 2) - y (k + 3)⟫ ∨ 0 < ⟪U (k + 4), y (k + 2) - y (k + 3)⟫) →
+    (∀ k, k ≠ 1 → k ≠ 4 → ∀ r : ℝ, 0 < r →
+      let v := r • (x 6 - y k) - (y (k + 1) - y k)
+      let v' := r • (x 5 - y k) - (y (k + 1) - y k)
+      let w := r • (x 6 - y k) - (y (k + 4) - y k)
+      let w' := r • (x 5 - y k) - (y (k + 4) - y k)
+      ¬ (⟪U (k + 2), v⟫ = 0 ∧ ⟪V (k + 2), v⟫ < 0 ∧ 0 < ⟪V (k + 3), v⟫ ∧ 0 < ⟪U (k + 4), v⟫) ∧
+      ¬ (⟪V (k + 2), v'⟫ = 0 ∧ ⟪U (k + 2), v'⟫ < 0 ∧ 0 < ⟪U (k + 3), v'⟫ ∧ 0 < ⟪V (k + 4), v'⟫) ∧
+      ¬ (⟪U (k + 2), w⟫ = 0 ∧ ⟪V (k + 2), w⟫ < 0 ∧ 0 < ⟪V (k + 1), w⟫ ∧ 0 < ⟪U k, w⟫) ∧
+      ¬ (⟪V (k + 2), w'⟫ = 0 ∧ ⟪U (k + 2), w'⟫ < 0 ∧ 0 < ⟪U (k + 1), w'⟫ ∧ 0 < ⟪V k, w'⟫)) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+/-- **Bipyramids over a pentagon with one or three balanced vertices.** The solid and the words are those of `BipyramidWithThreeBalancedVerticesIsLocallyRupert`. Suppose that:
+* At least one vertex of the pentagon is not balanced.
+* At every balanced vertex there is a wrong order of distances, and none of the four views exists.
+
+Then the solid is locally Rupert, and so is every image of it under a linear bijection.
+
+This statement contains `BipyramidWithOneBalancedVertexIsLocallyRupert` and `BipyramidWithThreeBalancedVerticesIsLocallyRupert`. The conditions at a balanced vertex are those of `BipyramidWithFiveWrongOrdersIsLocallyRupert`. In that statement all five vertices are balanced, and there are two more conditions if two faces without a common vertex are parallel.
+
+An example is given by the pentagon `(0, -1, -3)`, `(1, 0, -2)`, `(1, 1, -1)`, `(-1, 3, 2)`, `(-2, 0, 3)` and the apexes `(0, 0, 3)`, `(0, 0, -3)`. Here `y 1` and `y 4` are not balanced. In the example `(1, 0, 0)`, `(0, -3, -1)`, `(-1, -2, 2)`, `(0, 1, 1)`, `(1, 2, 0)`, `(0, 0, 3)`, `(0, 0, -3)`, only `y 0` is balanced.
+
+Why: If `y k` is not balanced, then the angle at `y (k + 1)` or at `y (k + 4)` is at least 180 degrees in the projection along the line `56`. Rotate the pentagon such that this is the angle at `y 0`. If `y 0` is balanced, this is `BipyramidWithThreeBalancedVerticesIsLocallyRupert`. If it is not, then the angle at one of its neighbors is at least 180 degrees, too, and this is `BipyramidWithOneBalancedVertexIsLocallyRupert`. -/
+def BipyramidWithAnUnbalancedVertexIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
+    (∀ i : Fin 5, IsOuterNormal x {Fin.castAdd 2 i, Fin.castAdd 2 (i + 1), 5} (U i)) →
+    (∀ i : Fin 5, IsOuterNormal x {Fin.castAdd 2 i, Fin.castAdd 2 (i + 1), 6} (V i)) →
+    let y := fun i : Fin 5 => x (Fin.castAdd 2 i)
+    let o := fun k i => det3 (x 5 - y k) (x 6 - y k) (y i - y k)
+    let balanced := fun k => 0 < o k (k + 1) * o k (k + 2) ∧ 0 < o k (k + 4) * o k (k + 3)
+    (∃ k, ¬ balanced k) →
+    (∀ k, balanced k → ⟪V k, y (k + 2) - y (k + 3)⟫ < 0 ∨ ⟪U k, y (k + 2) - y (k + 3)⟫ < 0 ∨ 0 < ⟪V (k + 4), y (k + 2) - y (k + 3)⟫ ∨ 0 < ⟪U (k + 4), y (k + 2) - y (k + 3)⟫) →
+    (∀ k, balanced k → ∀ r : ℝ, 0 < r →
+      let v := r • (x 6 - y k) - (y (k + 1) - y k)
+      let v' := r • (x 5 - y k) - (y (k + 1) - y k)
+      let w := r • (x 6 - y k) - (y (k + 4) - y k)
+      let w' := r • (x 5 - y k) - (y (k + 4) - y k)
+      ¬ (⟪U (k + 2), v⟫ = 0 ∧ ⟪V (k + 2), v⟫ < 0 ∧ 0 < ⟪V (k + 3), v⟫ ∧ 0 < ⟪U (k + 4), v⟫) ∧
+      ¬ (⟪V (k + 2), v'⟫ = 0 ∧ ⟪U (k + 2), v'⟫ < 0 ∧ 0 < ⟪U (k + 3), v'⟫ ∧ 0 < ⟪V (k + 4), v'⟫) ∧
+      ¬ (⟪U (k + 2), w⟫ = 0 ∧ ⟪V (k + 2), w⟫ < 0 ∧ 0 < ⟪V (k + 1), w⟫ ∧ 0 < ⟪U k, w⟫) ∧
+      ¬ (⟪V (k + 2), w'⟫ = 0 ∧ ⟪U (k + 2), w'⟫ < 0 ∧ 0 < ⟪U (k + 1), w'⟫ ∧ 0 < ⟪V k, w'⟫)) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
 end OneBalancedVertex
 
 section OutlineOverASide
@@ -12994,6 +13060,54 @@ def BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert : Prop :=
 
 end EdgeShadowRules
 
+section ChainOfLargeCoefficients
+
+open scoped RealInnerProductSpace
+
+/-- **A chain of large coefficients.** `P 0`, `P 1`, `P 2` are independent, and `A l = b l • P (l + 1) + g l • P (l + 2)` with positive `b l` and `g l`. So the coefficients of `A 0`, `A 1`, `A 2` at `P 0`, `P 1`, `P 2` are the rows `(0, b 0, g 0)`, `(g 1, 0, b 1)`, `(b 2, g 2, 0)`. The tip is `∑ l, c l • P l`. Suppose that:
+- `1 ≤ b 0` and `1 ≤ b 1`: `A 0` has a large coefficient at `P 1`, and `A 1` has one at `P 2`.
+- `g 1`, `b 2`, `g 2` are less than `1`. The remaining coefficient `g 0`, of `A 0` at `P 2`, can be small or large.
+- Let `F = 1` be the plane through `P 0`, `P 2`, `A 2`. Then `1 ≤ F (A 0) ≤ F (A 1)`. In words: `A 0` is in this plane or on its outer side, and `A 1` is at least as far on that side. This is `g 2 ≤ b 0 * (1 - b 2) + g 2 * g 0 ≤ g 2 * (g 1 + b 1)`. The first inequality is always true if `1 ≤ g 0`, and the second one if `g 0 ≤ b 1`.
+- One inequality for `b` and `g`. It says that `A 0` is on the inner side of the plane of `P 0`, `A 1`, `A 2`. All other faces follow, and by `TipsOfSixVertices` the conditions on `c` give all possible tips.
+
+Then the solid is locally Rupert. The lengths and the angles are arbitrary. The names of the `P l` can be permuted. If `g 0 < 1`, or `g 0 = 1 < b 1`, then `SixVerticesWithAShortChainOfLargeCoefficientsAreLocallyRupert` says more: there can be any number of tips.
+
+An example is `A 0 = P 1 + (9/4) • P 2`, `A 1 = (3/4) • P 0 + 2 • P 2`, `A 2 = (3/4) • P 0 + (3/4) • P 1` with the tip `(P 0 + P 1 + P 2) / 4`, for any independent `P l`. Here `F` is `1`, `1/3`, `1` at `P 0`, `P 1`, `P 2`, so `F (A 0) = 31/12` and `F (A 1) = 11/4`. The coefficient `9/4` is larger than `2`, so this is not one of the simple cases.
+
+Why: Suppose that it is not locally Rupert. Write `D l = ⟪P l, P l⟫`, and `E 0 = ⟪P 1, P 2⟫`, `E 1 = ⟪P 0, P 2⟫`, `E 2 = ⟪P 0, P 1⟫`. If an outline is a quadrilateral, then both ends of its higher diagonal are at least as high as the other two corners. Four views are used.
+- In the direction `P 2`, with a small tilt, the outline is `P 0`, `P 2`, `A 0`, `A 2`. The diagonal from `P 0` to `A 0` is the higher one because `1 ≤ F (A 0)`. So `D 2 ≤ E 1` and `g 2 * E 0 ≤ (1 - b 2) * E 1`.
+- In the direction `P 0` the outline is `P 0`, `P 1`, `A 0`, `A 1`, and `P 0`, `A 0` are the higher corners. So `b 1 * E 1 ≤ (1 - g 1) * D 0` and `g 1 * D 0 + b 1 * E 1 ≤ b 0 * E 2 + g 0 * E 1`.
+- In the direction `P 0 - P 2` the outline is `P 1`, `A 0`, `A 1`, `P 2` and the tip. `A 0` is not lower than `P 1`, and `A 1` is higher than `P 2`. If the tip is lower than `P 1` or `P 2`, then only `A 0` and `A 1` can be peaks. They are neighbors, so there is one hill. So the tip is at least as high as `P 1` and `P 2`. This is a lower bound for `c 0`.
+- The last direction is `X = A 0 - A 1` if `b 1 ≤ g 0`, and `X = A 0 - A 1 + (b 1 - g 0) • P 2 = b 0 • P 1 - g 1 • P 0` otherwise. The lower bound for `c 0` says that the tip is hidden here. So the outline is a quadrilateral again: `P 1`, `P 2`, `A 1`, `A 2` with the higher diagonal from `P 1` to `A 1`, or `P 0`, `P 1`, `P 2`, `A 1` with the same higher diagonal. In both cases it follows that `A 1` is not lower than `P 0` in the direction `X`.
+But the inequalities for `P 2` and `P 0` say that `A 1` is lower than `P 0` in the direction `X` if `g 0 < b 1`. If `b 1 ≤ g 0`, the same is true with "not higher", because of `F (A 0) ≤ F (A 1)`. Then all these inequalities are equalities, so the products of `X` with all `P l` are zero, and `X = 0`. This is false. -/
+def SixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) → b 0 * b 1 * (1 - b 2) + g 0 * g 2 * (1 - g 1) < b 1 * g 2 → (∀ l, 0 < c l) → ∑ l, c l < 1 →
+    1 ≤ b 0 → 1 ≤ b 1 → g 1 < 1 → b 2 < 1 → g 2 < 1 → g 2 ≤ b 0 * (1 - b 2) + g 2 * g 0 → b 0 * (1 - b 2) + g 2 * g 0 ≤ g 2 * (g 1 + b 1) →
+    IsLocallyRupert (Finset.univ.image P ∪ Finset.univ.image (fun l => b l • P (l + 1) + g l • P (l + 2)) ∪ {∑ l, c l • P l})
+
+/-- **A short chain of large coefficients: any number of tips.** `P 0`, `P 1`, `P 2` are independent, and `A l = b l • P (l + 1) + g l • P (l + 2)` with positive `b l` and `g l`. Suppose that:
+- `1 ≤ b 0` and `1 ≤ b 1`: `A 0` has a large coefficient at `P 1`, and `A 1` has one at `P 2`.
+- `g 1`, `b 2`, `g 2` are less than `1`, and `g 0 ≤ 1`. The case `g 0 = b 1 = 1` is excluded.
+- `A 0` is in the plane through `P 0`, `P 2`, `A 2` or on its outer side. This is `g 2 ≤ b 0 * (1 - b 2) + g 2 * g 0`.
+- One inequality for `b` and `g`. It says that `A 0` is on the inner side of the plane of `P 0`, `A 1`, `A 2`. All other faces follow.
+
+Then the convex hull of the six points is locally Rupert. It stays locally Rupert if more points are added, as many as we like: each of them is a point of this hull, or a point `∑ l, c l • P l` with `0 < c l` and `∑ l, c l < 1`. By `TipsOfSixVertices` the points of the second kind are all possible tips. The lengths and the angles are arbitrary.
+For one tip, `SixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert` contains this, and also a part of the case `1 ≤ g 0`.
+
+An example is `A 0 = P 1 + (3/4) • P 2`, `A 1 = P 2 + P 0 / 2`, `A 2 = (3/4) • P 0 + (3/4) • P 1`, for any independent `P l`. Two tips are `(P 0 + P 1 + P 2) / 4` and `P 0 / 2 + P 1 / 4 + P 2 / 5`.
+
+Why: Suppose that it is not locally Rupert. Only the directions of the `P l` are used, with small tilts, and the tips are hidden there. With the names of `SixVerticesWithAChainOfLargeCoefficientsAreLocallyRupert`:
+- The directions `P 2` and `P 0` give `0 < D 2 ≤ E 1`, `g 2 * E 0 ≤ (1 - b 2) * E 1`, `b 1 * E 1 ≤ (1 - g 1) * D 0` and `g 1 * D 0 + b 1 * E 1 ≤ b 0 * E 2 + g 0 * E 1`.
+- In the direction `P 1` the outline is `P 0`, `P 1`, `P 2`, `A 1`. The diagonal from `P 1` to `A 1` is the higher one. So `A 1` is not lower than `P 0`, that is `(1 - g 1) * E 2 ≤ b 1 * E 0`.
+These imply `(g 2 * b 1 - g 2 * g 0 * (1 - g 1) - b 0 * b 1 * (1 - b 2)) * E 1 ≤ 0`. But the first factor is positive, because `A 0` is on the inner side of the plane of `P 0`, `A 1`, `A 2`. -/
+def SixVerticesWithAShortChainOfLargeCoefficientsAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (b g : Fin 3 → ℝ) (V : Finset ℝ³), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) → b 0 * b 1 * (1 - b 2) + g 0 * g 2 * (1 - g 1) < b 1 * g 2 →
+    1 ≤ b 0 → 1 ≤ b 1 → g 1 < 1 → b 2 < 1 → g 2 < 1 → g 0 ≤ 1 → (g 0 < 1 ∨ 1 < b 1) → g 2 ≤ b 0 * (1 - b 2) + g 2 * g 0 →
+    let A := fun l => b l • P (l + 1) + g l • P (l + 2)
+    (∀ l, P l ∈ V) → (∀ l, A l ∈ V) → (∀ v ∈ V, v ∈ convexHull ℝ (Set.range P ∪ Set.range A) ∨ ∃ c : Fin 3 → ℝ, (∀ l, 0 < c l) ∧ ∑ l, c l < 1 ∧ v = ∑ l, c l • P l) → IsLocallyRupert V
+
+end ChainOfLargeCoefficients
+
 section EarlyWall
 
 /-! ## A view in the plane of a face, and a view behind a vertex
@@ -13070,5 +13184,85 @@ def BipyramidWithAnEarlyWallIsLocallyRupert : Prop :=
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
 end EarlyWall
+
+section InFrontOfAVertex
+
+/-! ## A view in front of a vertex, and the view along a side
+
+The words are those of the section `HeightsInAFacePlane`. As in the section `EarlyWall`, the hypotheses are signs of faces in views and inequalities for coordinates. -/
+
+open scoped RealInnerProductSpace
+
+/-- **A bipyramid that is locally Rupert because of a view in front of a vertex.** All coordinates are for the origin `1` and the three edges from `1` to `6`, `2` and `5`. Suppose that:
+* The numbers `a`, `b`, `m` are coordinates of `6`, `i`, `d`, `f` are coordinates of `4`, and `J`, `c`, `k` are coordinates of `3`, as in the three equations below. The numbers `c` and `d` are positive. This means that the plane of `1`, `5`, `6` separates `4` from `2` and `3`.
+* The view `w r = r • (x 5 - x 1) - (x 2 - x 1)` with `r > 0` is in the plane of the face `125`. The face `346` is seen from the side in it, `345` is hidden, and `045` and `016` are visible. In the view `x 1 - x 5` along the edge `15`, the face `046` is hidden.
+* The view `u = b • (x 2 - x 1) - h • (x 6 - x 1) - m • (x 5 - x 1)` with `h ≤ 1` is a limit of views in which the four faces at `2` are visible and all other faces are hidden. (Only four of the signs are in the list below, because the others follow. This view is in the plane of the face `016`.)
+* The view `v = x 2 - x 3` along the side `23` is a limit of views in which the outline is the pentagon `0 4 5 2 6`. (Again, some signs are not in the list because they follow.) The plane of `2`, `5`, `6` does not have `1` and `4` strictly on the same side: This is `1 ≤ i - d + f`.
+  The inequality `(a - 1) * (f - d - 1) ≤ i * (b - m)` says that in the affine relation `p • x 5 + q • x 6 = a' • x 0 + b' • x 4 + x 2` between the five corners, `a' ≤ q`.
+* `c * (a - 1) ≤ (1 - c) * h` and `c * J * (a - 1) < h * (k - (1 - J) * (1 - c))`. So it is best to choose `h` as large as possible.
+* There is a number `s` such that `345` is not hidden in the view `w s`, or `016` is not visible, and `c * J * (a - 1 - m + s * b) < (1 - c) * h * (J + k - 1 + c * s)`. It is best to choose `s` as small as possible.
+
+Then the image of the solid under every linear bijection is locally Rupert. So this is true for every choice of the lengths and angles.
+
+Why: Suppose that an image is not locally Rupert. In the following, the numbers are the names of the vertices of this image. There are six comparisons of heights:
+By `HeightsInTheViewsInAFacePlane`, `6` is at least as high as `1` in the direction from `1` to `5`, `0` is higher than `1` and at least as high as `6`, and `6` is at least as high as `1` in the view `w s`.
+In the view `-u` the outline is the quadrilateral `5 3 6 1`, and the diagonal `56` is in front, because `2` is behind it. So `5` and `6` are at least as high as `3`.
+In the view `v` the outline is a pentagon, and the diagonal `02` is in front of `46`. So `0` is at least as high as `6` by `PentagonalOutlineInequalities`.
+Now multiply five of these differences of heights by weights and add them. The weights are polynomials in the coordinates. They can be chosen such that all products of edges cancel, except the product of `x 6 - x 1` and `x 5 - x 1`. This one has a negative factor, by the last inequality. The other inequalities say that the weights are not negative.
+So this product is zero, that is, `1` and `6` have the same height in the direction from `1` to `5`. But then `0` is higher than `6`, and this difference has a positive weight, a contradiction. No square is estimated, so nothing about the size of the shadows is used.
+
+An example is given by the points `(3, -2, 2)`, `(0, 0, 0)`, `(0, 2, 0)`, `(3, 1, 2)`, `(2, -1, 5)`, `(0, 0, 5)`, `(4, 0, 0)`, with `r = 2 / 15`, `a = b = 4 / 3`, `m = 8 / 15`, `i = d = 1 / 2`, `f = 1`, `J = 3 / 4`, `c = 1 / 2`, `k = 2 / 5`, `h = 1`, `s = 1 / 2`. The last inequality is `7 / 40 < 1 / 5`. -/
+def BipyramidWithAViewInFrontOfAVertexIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (r a b m i d f J c k h s : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    -- the coordinates of `6`, `4` and `3`
+    x 6 - x 1 = a • (x 0 - x 1) + b • (x 2 - x 1) - m • (x 5 - x 1) →
+    x 4 - x 1 = i • (x 6 - x 1) - d • (x 2 - x 1) + f • (x 5 - x 1) →
+    x 3 - x 1 = J • (x 6 - x 1) + c • (x 2 - x 1) + k • (x 5 - x 1) →
+    0 < c → 0 < d →
+    -- the wall of `346`
+    let w := fun s : ℝ => s • (x 5 - x 1) - (x 2 - x 1)
+    0 < r → ⟪V 3, w r⟫ = 0 → ⟪U 3, w r⟫ < 0 → 0 < ⟪U 4, w r⟫ → 0 < ⟪V 0, w r⟫ → ⟪V 4, x 1 - x 5⟫ < 0 →
+    -- the view in front of `2`
+    let u := b • (x 2 - x 1) - h • (x 6 - x 1) - m • (x 5 - x 1)
+    h ≤ 1 → 0 ≤ ⟪V 2, u⟫ → 0 ≤ ⟪U 2, u⟫ → ⟪U 3, u⟫ < 0 →
+    -- the view along the side `23`
+    let v := x 2 - x 3
+    0 ≤ ⟪V 0, v⟫ → 0 < ⟪U 4, v⟫ → 1 ≤ i - d + f → (a - 1) * (f - d - 1) ≤ i * (b - m) →
+    -- the inequalities for the coordinates
+    c * (a - 1) ≤ (1 - c) * h → c * J * (a - 1) < h * (k - (1 - J) * (1 - c)) →
+    0 ≤ ⟪U 3, w s⟫ ∨ ⟪V 0, w s⟫ ≤ 0 → c * J * (a - 1 - m + s * b) < (1 - c) * h * (J + k - 1 + c * s) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+/-- **The same with a hidden face instead of the last inequality.** The number `s` and the two conditions for it are not needed if the face `345` is not visible in the direction from `1` to `6`. All other hypotheses are those of `BipyramidWithAViewInFrontOfAVertexIsLocallyRupert`.
+
+Why: Let `s` be the number such that `345` is seen from the side in the view `w s`. The coordinates of `3` say that `J + k - 1 + c * s = J * (1 - H)`, where `H ≤ 0` is the quotient of the products of `U 3` with `x 6 - x 1` and with `x 5 - x 1`. The face `345` is hidden in the view `u`, so `s * b - m < H * h`. With `c * (a - 1) ≤ (1 - c) * h` this gives the last inequality.
+
+An example is given by the points `(3, -4, 2)`, `(0, 0, 0)`, `(0, 2, 0)`, `(4, 1, 1)`, `(3, -3, 2)`, `(0, 0, 1)`, `(6, 0, 0)`, with `r = 2 / 9`, `a = 2`, `b = m = 4`, `i = 1 / 2`, `d = 3 / 2`, `f = 2`, `J = 2 / 3`, `c = 1 / 2`, `k = h = 1`. There `H = -2 / 5`. -/
+def BipyramidWithAViewInFrontOfAVertexAndAHiddenFaceIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (r a b m i d f J c k h : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    -- the coordinates of `6`, `4` and `3`
+    x 6 - x 1 = a • (x 0 - x 1) + b • (x 2 - x 1) - m • (x 5 - x 1) →
+    x 4 - x 1 = i • (x 6 - x 1) - d • (x 2 - x 1) + f • (x 5 - x 1) →
+    x 3 - x 1 = J • (x 6 - x 1) + c • (x 2 - x 1) + k • (x 5 - x 1) →
+    0 < c → 0 < d →
+    -- the wall of `346`
+    let w := fun s : ℝ => s • (x 5 - x 1) - (x 2 - x 1)
+    0 < r → ⟪V 3, w r⟫ = 0 → ⟪U 3, w r⟫ < 0 → 0 < ⟪U 4, w r⟫ → 0 < ⟪V 0, w r⟫ → ⟪V 4, x 1 - x 5⟫ < 0 →
+    -- the view in front of `2`
+    let u := b • (x 2 - x 1) - h • (x 6 - x 1) - m • (x 5 - x 1)
+    h ≤ 1 → 0 ≤ ⟪V 2, u⟫ → 0 ≤ ⟪U 2, u⟫ → ⟪U 3, u⟫ < 0 →
+    -- the view along the side `23`
+    let v := x 2 - x 3
+    0 ≤ ⟪V 0, v⟫ → 0 < ⟪U 4, v⟫ → 1 ≤ i - d + f → (a - 1) * (f - d - 1) ≤ i * (b - m) →
+    -- the inequalities for the coordinates
+    c * (a - 1) ≤ (1 - c) * h → c * J * (a - 1) < h * (k - (1 - J) * (1 - c)) →
+    ⟪U 3, x 6 - x 1⟫ ≤ 0 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+end InFrontOfAVertex
 
 end MinimalityExtra
