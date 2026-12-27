@@ -13,7 +13,7 @@ lists of the vertices (`Reading.leaf`). Three more places hold the columns of th
 This file has the facts about reading the contacts (`contacts_spec`), the cross products (`dirs_spec`, `wmat_spec`), and the outer supports (`supp_spec`).
 -/
 
-set_option linter.concreteInstances false
+set_option linter.concreteInstances false -- `[Lane]` is a parameter without a type
 
 namespace Compact.Kernel
 

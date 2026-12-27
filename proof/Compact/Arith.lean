@@ -12,7 +12,7 @@ Values that belong to the corner views (4), to the corners of the box for the ro
 `nn_spec`: the test `nn` says that all 32 values are at least 0.
 -/
 
-set_option linter.concreteInstances false
+set_option linter.concreteInstances false -- `[Lane]` is a parameter without a type
 
 namespace Compact.Kernel
 

@@ -14,7 +14,7 @@ at each corner of the box for each corner view, and the square coefficients of t
 the chart aren't positive.
 -/
 
-set_option linter.concreteInstances false
+set_option linter.concreteInstances false -- `[Lane]` is a parameter without a type
 
 namespace Compact.Kernel
 

@@ -33,7 +33,7 @@ Negative numbers are represented modulo a power of 2: `N1` stands for `-1` modul
 Definitions with many arguments are used in place of `let`: the kernel computes an argument once, and finds it in a table afterwards.
 -/
 
-set_option linter.concreteInstances false
+set_option linter.concreteInstances false -- `[Lane]` is a parameter without a type
 
 namespace Compact
 

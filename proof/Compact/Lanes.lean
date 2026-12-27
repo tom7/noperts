@@ -12,7 +12,7 @@ public import Compact.Check
 The digitwise maximum (`mx_pk`), the test of all leading binary digits (`top_digits`), and digits with a sign, for numbers modulo `M1` (`mod_digits`).
 -/
 
-set_option linter.concreteInstances false
+set_option linter.concreteInstances false -- `[Lane]` is a parameter without a type
 
 namespace Compact.Kernel
 
