@@ -13,9 +13,9 @@ Proofs of `TricappedWithCapBehindAParallelPlaneIsLocallyRupert` and `TricappedWi
 * `Rows.rise`, `Rows.rise'`: The cap `6` against the corner `1` in the view of the motion. `Rows.cap5`: The caps `5` and `6` against the side `25`.
 * `Rows.corner1`, `Rows.hub`, `Rows.side25`: The same for the velocities.
 * `Scaled`, `Scaled.first`, `Scaled.second`: Inequalities in the numbers of the caps. `Rows.speed5`: The speed of the cap `5` to the right, against its distance from the side `25`.
-* `shape_of`, `rows_of`: The inequalities are true for a solid that is not locally Rupert.
+* `shape_of`, `rows_of`: The inequalities are true for a solid that is not locally Rupert. `inv_le`: `1 ≤ d₁`. This is used for the inequalities with the cap `5` only.
 * `Ten`, `Ten.seventeen`, `isLocallyRupert_of_thirteen`, `isLocallyRupert_of_ten`, `Nine`, `isLocallyRupert_of_nine`: Fewer inequalities. `isLocallyRupert_of_nine'`: One rotation for all shapes.
-* `exP`, `exS_nine`: Examples.
+* `exP`, `exS_nine`, `exW_plane`, `exW_nine`: Examples.
 -/
 
 @[expose] public section
@@ -31,7 +31,6 @@ namespace Minimality.NineInequalities
 structure Shape (al be e b v κ z : ℝ) : Prop where
   al0 : 0 < al
   al1 : al < 1
-  e1 : e ≤ 1
   s0 : 0 < e - 1 + al
   b1 : 1 ≤ b
   v0 : 0 < v
@@ -39,7 +38,7 @@ structure Shape (al be e b v κ z : ℝ) : Prop where
   κu : κ ≤ b * v
   ube : b * v < be
   be1 : be ≤ 1
-  similar : b * e * (1 - b * v + κ) < b * v * (b * v - (1 - al))
+  similar : b * e * (1 - b * v + κ) ≤ b * v * (b * v - (1 - al))
   z0 : 0 < z
   zal : z < al
   zs : z * (b * v) ≤ κ * (e - 1 + al)
@@ -203,12 +202,12 @@ theorem Rows.rise' (R : Rows al be e b v κ z y n h ll lm lw mm mw ww Ll Lm Lw M
   linarith
 
 /-- The inequality in the numbers of the caps for the cap `5` on the side `25`. -/
-theorem Shape.speed (S : Shape al be e b v κ z) (en : n = 1 - b * v + κ + v) (eh : h = be + (e - 1 + al)) {c ω : ℝ} (y0 : 0 < y) (yu : y < b * v) (ω0 : 0 ≤ ω) (hω : ω * (b * v) ≤ κ * (e - 1 + al)) (hc : c * (b * v) = 2 * (1 - ω * (b * v))) :
+theorem Shape.speed (S : Shape al be e b v κ z) (e1 : e ≤ 1) (en : n = 1 - b * v + κ + v) (eh : h = be + (e - 1 + al)) {c ω : ℝ} (y0 : 0 < y) (yu : y < b * v) (ω0 : 0 ≤ ω) (hω : ω * (b * v) ≤ κ * (e - 1 + al)) (hc : c * (b * v) = 2 * (1 - ω * (b * v))) :
     0 < c ∧ 0 < c * (n * (be - y)) * (e - 1 + al + y) + (ω * (b * v) + c * (b * v - y)) * (n * (be - y) - h * (be - b * v)) := by
   have u0 := S.u0
   have s0 := S.s0
   have κ1 : κ < 1 := by linarith [S.κu, S.ube, S.be1]
-  have s1 : e - 1 + al < 1 := by linarith [S.e1, S.al1]
+  have s1 : e - 1 + al < 1 := by linarith [S.al1]
   have q1 := mul_pos (sub_pos.2 κ1) s0
   have w1 : 0 < 1 - ω * (b * v) := by linarith
   have c0 : 0 < c := pos_of_mul_pos_left (hc ▸ mul_pos two_pos w1) u0.le
@@ -250,10 +249,10 @@ theorem Shape.speed (S : Shape al be e b v κ z) (en : n = 1 - b * v + κ + v) (
   linarith
 
 /-- **The cap `5` on the side `25`.** -/
-theorem Rows.cap5 (R : Rows al be e b v κ z y n h ll lm lw mm mw ww Ll Lm Lw Ml Mm Mw) (S : Shape al be e b v κ z) {c ω D : ℝ} (ω0 : 0 ≤ ω) (hω : ω * (b * v) ≤ κ * (e - 1 + al))
+theorem Rows.cap5 (R : Rows al be e b v κ z y n h ll lm lw mm mw ww Ll Lm Lw Ml Mm Mw) (S : Shape al be e b v κ z) (e1 : e ≤ 1) {c ω D : ℝ} (ω0 : 0 ≤ ω) (hω : ω * (b * v) ≤ κ * (e - 1 + al))
     (hc : c * (b * v) = 2 * (1 - ω * (b * v))) (D0 : 0 ≤ D) :
     h * (Mm + c * (b * v / 2 * Mm + Mw - Ml) + D * Mw) < n * (Lm + c * (b * v / 2 * Lm + Lw - Ll) + D * Lw) := by
-  obtain ⟨c0, E⟩ := S.speed R.en R.eh (R.y0 S) (R.yu S) ω0 hω hc
+  obtain ⟨c0, E⟩ := S.speed e1 R.en R.eh (R.y0 S) (R.yu S) ω0 hω hc
   have n0 : 0 < n := by linarith [S.rk R.en, S.κ0, S.ube]
   have h0 : 0 < h := by linarith [R.eh, S.s0, S.u0, S.ube]
   have yb := sub_pos.2 ((R.yu S).trans S.ube)
@@ -333,13 +332,13 @@ theorem Rows.hub (R : Rows al be e b v κ z y n h ll lm lw mm mw ww Ll Lm Lw Ml 
   linarith
 
 /-- The cap `5` moves to the inner side of the side `25`, seen from the cap `6`. -/
-theorem Rows.side25 (R : Rows al be e b v κ z y n h ll lm lw mm mw ww Ll Lm Lw Ml Mm Mw) (S : Shape al be e b v κ z) {θ η c2 D X5 Y5 X6 Y6 : ℝ}
+theorem Rows.side25 (R : Rows al be e b v κ z y n h ll lm lw mm mw ww Ll Lm Lw Ml Mm Mw) (S : Shape al be e b v κ z) (e1 : e ≤ 1) {θ η c2 D X5 Y5 X6 Y6 : ℝ}
     (hc : c2 * (b * v) = 2 + η * (b * v)) (D0 : 0 ≤ D) (h1 : η ≤ D * θ) (h2 : (D * θ - η) * (b * v) ≤ 2 * (κ * (e - 1 + al)))
     (x5 : h * X5 = θ * (b * v / 2 * Lm + Lw - Ll) - Lw) (y5 : h * Y5 = Lm + c2 * (b * v / 2 * Lm + Lw - Ll))
     (x6 : n * X6 = θ * (b * v / 2 * Mm + Mw - Ml) - Mw) (y6 : n * Y6 = Mm + c2 * (b * v / 2 * Mm + Mw - Ml)) : 0 < Y5 - Y6 - D * (X5 - X6) := by
   have n0 : 0 < n := by linarith [S.rk R.en, S.κ0, S.ube]
   have h0 : 0 < h := by linarith [R.eh, S.s0, S.u0, S.ube]
-  have k := R.cap5 S (c := c2 - D * θ) (ω := (D * θ - η) / 2) (D := D) (by linarith) (by linarith) (by linear_combination hc) D0
+  have k := R.cap5 S e1 (c := c2 - D * θ) (ω := (D * θ - η) / 2) (D := D) (by linarith) (by linarith) (by linear_combination hc) D0
   refine pos_of_mul_pos_right (a := n * h) ((sub_pos.2 k).trans_eq ?_) (mul_pos n0 h0).le
   linear_combination (-n) * y5 + n * D * x5 + h * y6 - h * D * x6
 
@@ -360,7 +359,7 @@ structure Scaled (r w j τ p p' : ℝ) : Prop where
   hp' : 4 * p' ≤ 1 - w
   p0' : 0 ≤ p'
 
-theorem Shape.scaled (S : Shape al be e b v κ z) (en : n = 1 - b * v + κ + v) (eh : h = be + (e - 1 + al)) {p p' : ℝ} (hp : p * h = be - b * v) (hp' : p' * n = be - b * v) :
+theorem Shape.scaled (S : Shape al be e b v κ z) (e1 : e ≤ 1) (en : n = 1 - b * v + κ + v) (eh : h = be + (e - 1 + al)) {p p' : ℝ} (hp : p * h = be - b * v) (hp' : p' * n = be - b * v) :
     ∃ r w j τ, e - 1 + al = r * (b * v) ∧ 1 - al = w * (b * v) ∧ 1 - b * v = j * (b * v) ∧ κ = τ * (b * v) ∧ Scaled r w j τ p p' ∧ (j + τ) * (1 + r) * (b * v) ≤ (1 - w) * n := by
   have u0 := S.u0
   have k0 := sub_pos.2 S.ube
@@ -382,7 +381,6 @@ theorem Shape.scaled (S : Shape al be e b v κ z) (en : n = 1 - b * v + κ + v) 
   have κu := S.κu
   have t0 := sub_pos.2 S.al1
   have be1 := S.be1
-  have e1 := S.e1
   rw [← hu] at u0 k0 hp hp' en sim fold zs κu ⊢
   have r0 : 0 < r := pos_of_mul_pos_left (hr ▸ s0) u0.le
   have w0 : 0 < w := pos_of_mul_pos_left (hw ▸ t0) u0.le
@@ -395,16 +393,16 @@ theorem Shape.scaled (S : Shape al be e b v κ z) (en : n = 1 - b * v + κ + v) 
     linarith [mul_le_mul_of_nonneg_right fold u0.le, congrArg (· * u) hj]
   have rw' : r + w ≤ 1 + j := le_of_mul_le_mul_right (a := u) (by linarith) u0
   -- the rule for two similar caps
-  have g : (r + w) * u * (j + τ) < v * (1 - w) := by
+  have g : (r + w) * u * (j + τ) ≤ v * (1 - w) := by
     have e' : e = (r + w) * u := by linarith
-    refine lt_of_mul_lt_mul_left (a := b * u) ?_ (mul_pos b0 u0).le
+    refine le_of_mul_le_mul_left (a := b * u) ?_ (mul_pos b0 u0)
     rw [e', hw] at sim
     have k1 : b * ((r + w) * u) * (1 - u + κ) = b * u * ((r + w) * u * (j + τ)) := by rw [hj, hτ]; ring
     have k2 : u * (u - w * u) = b * u * (v * (1 - w)) := by rw [show b * u * (v * (1 - w)) = (b * v) * u * (1 - w) by ring, ← hu]; ring
     rwa [k1, k2] at sim
   have q0 := add_pos j0 τ0
   have w1 : w < 1 := by
-    have := pos_of_mul_pos_right ((mul_pos (mul_pos (add_pos r0 w0) u0) q0).trans g) v0.le
+    have := pos_of_mul_pos_right ((mul_pos (mul_pos (add_pos r0 w0) u0) q0).trans_le g) v0.le
     linarith
   have big : (j + τ) * (1 + r) * u ≤ (1 - w) * n := by
     have : n = (j + τ) * u + v := by rw [en, hj, hτ]; ring
@@ -420,13 +418,13 @@ theorem Shape.scaled (S : Shape al be e b v κ z) (en : n = 1 - b * v + κ + v) 
   have j1 : j ≤ 1 := by
     refine le_of_mul_le_mul_right (a := v * r) ?_ (mul_pos v0 r0)
     have u' : v ≤ u := by rw [hu]; linarith [mul_nonneg (sub_nonneg.2 S.b1) v0.le]
-    have a0 : (r + w) * (j + τ) < 1 - w := by
-      refine lt_of_mul_lt_mul_left (a := v) ?_ v0.le
+    have a0 : (r + w) * (j + τ) ≤ 1 - w := by
+      refine le_of_mul_le_mul_left (a := v) ?_ v0
       linarith [mul_le_mul_of_nonneg_right u' (mul_pos (add_pos r0 w0) q0).le]
     have a1 : j * (1 + r) ≤ (j + τ) * r := by linarith
     have a2 : j * r < r := by
       have b1 := mul_le_mul_of_nonneg_left a1 (add_pos r0 w0).le
-      have b2 := mul_lt_mul_of_pos_right a0 r0
+      have b2 := mul_le_mul_of_nonneg_right a0 r0.le
       linarith [mul_pos (mul_pos r0 j0) r0, mul_pos (mul_pos w0 j0) r0, mul_pos w0 j0, mul_pos w0 r0]
     linarith [mul_lt_mul_of_pos_left a2 v0]
   refine ⟨r, w, j, τ, hr, hw, hj, hτ, ⟨r0, w0, w1, j0, j1, τ0, τ1, jr, rw', ?_, ?_, ?_⟩, big⟩
@@ -514,7 +512,7 @@ theorem Scaled.second {r w j τ p p' g : ℝ} (S : Scaled r w j τ p p') (hw : 4
     nlinarith
 
 /-- **The cap `5` moves to the right more slowly than its distance from the side `25`.** The number `ν = -B b v / 2` is compared with `1 - al`. -/
-theorem Rows.speed5 (R : Rows al be e b v κ z y n h ll lm lw mm mw ww Ll Lm Lw Ml Mm Mw) (S : Shape al be e b v κ z) {θ η c2 B E X5 Y5 X6 Y6 : ℝ} (θ0 : 0 ≤ θ) (η0 : 0 ≤ η)
+theorem Rows.speed5 (R : Rows al be e b v κ z y n h ll lm lw mm mw ww Ll Lm Lw Ml Mm Mw) (S : Shape al be e b v κ z) (e1 : e ≤ 1) {θ η c2 B E X5 Y5 X6 Y6 : ℝ} (θ0 : 0 ≤ θ) (η0 : 0 ≤ η)
     (hc : c2 * (b * v) = 2 + η * (b * v)) (hB : B * (b * (1 + n)) = -2 * (b - 1)) (hE : E * (b * v) = κ * (e - 1 + al) * (4 * (b * v) + 5 * (e - 1 + al))) (hN : b * v / 2 * η + (1 - al) * θ ≤ E)
     (x5 : h * X5 = θ * (b * v / 2 * Lm + Lw - Ll) - Lw) (y5 : h * Y5 = Lm + c2 * (b * v / 2 * Lm + Lw - Ll))
     (x6 : n * X6 = θ * (b * v / 2 * Mm + Mw - Ml) - Mw) (y6 : n * Y6 = Mm + c2 * (b * v / 2 * Mm + Mw - Ml)) : 0 < Y5 - B * X5 - (Y6 - B * X6) := by
@@ -529,7 +527,7 @@ theorem Rows.speed5 (R : Rows al be e b v κ z y n h ll lm lw mm mw ww Ll Lm Lw 
   have b1n : 0 < b * (1 + n) := mul_pos S.b0 (by linarith)
   obtain ⟨p, hp⟩ : ∃ p, p * h = be - b * v := ⟨_, div_mul_cancel₀ _ h0.ne'⟩
   obtain ⟨p', hp'⟩ : ∃ p', p' * n = be - b * v := ⟨_, div_mul_cancel₀ _ n0.ne'⟩
-  obtain ⟨r, w, j, τ, hr, hw, hj, hτ, C, big⟩ := S.scaled R.en R.eh hp hp'
+  obtain ⟨r, w, j, τ, hr, hw, hj, hτ, C, big⟩ := S.scaled e1 R.en R.eh hp hp'
   have Kq : al + κ = (1 - w + (j + τ)) * (b * v) := by linarith
   have m0 : 0 ≤ Mm := nonneg_of_mul_nonneg_right ((mul_nonneg (sub_nonneg.2 S.b1) (mul_pos n0 (N0.trans R.mwlw)).le).trans (R.cap_ge S)) S.b0
   have W0 : 0 ≤ Mw := by
@@ -661,7 +659,7 @@ open Minimality.TricappedInterval Minimality.HubInFront Minimality.NextToAHubEdg
 variable {x : Fin 7 → ℝ³} {d : Fin 7 → ℝ} {b : Fin 7 → Fin 7 → ℝ} {e f g : ℝ³}
 
 /-- The numbers of the caps, if the solid is not locally Rupert. -/
-theorem shape_of (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) :
+theorem shape_of (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (ne : b 1 3 < d 1 ∨ 1 < d 2) :
     Shape (b 1 3 / d 1) (b 1 2 / d 1) (1 / d 1) (d 2) (1 / b 2 1) (b 2 3 / b 2 1) (d 3 / b 3 1) := by
   have R := ranked hS F hN h12 h23 h3 ne
   have d1 := F.T.ci.d0
@@ -669,14 +667,14 @@ theorem shape_of (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert
   have b21 := F.T.cj.b0
   have b23 := F.T.cj.b1
   have b31 := F.T.ck.b0
-  have hill := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_hill' hS F h12 h23 h3.le (Or.inl h3) h)
+  have hill := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_hill' hS F h12 h23 h3.le h3.lt_or h)
   have s0 : 0 < 1 + b 1 3 - d 1 := pos_of_mul_pos_left ((mul_pos d1 F.T.ck.b1).trans_le hill) b31.le
-  have sim := not_le.1 fun h => hN (isLocallyRupert_of_similar hS F h12 h3 h)
+  have sim := not_similar hS F hN h12 h3.le h3.lt_or
   have es : 1 / d 1 - 1 + b 1 3 / d 1 = (1 + b 1 3 - d 1) / d 1 := by field_simp; ring
-  refine ⟨div_pos F.T.ci.b1 d1, (div_lt_one d1).2 R.h13, (div_le_one d1).2 R.d1, es ▸ div_pos s0 d1, R.d2, by positivity, div_pos b23 b21, ?_, ?_, (div_le_one d1).2 h12, ?_, div_pos F.T.ck.d0 b31, ?_, ?_, by rw [mul_one_div]; linarith [R.fold]⟩
+  refine ⟨div_pos F.T.ci.b1 d1, (div_lt_one d1).2 R.h13, es ▸ div_pos s0 d1, R.d2, by positivity, div_pos b23 b21, ?_, ?_, (div_le_one d1).2 h12, ?_, div_pos F.T.ck.d0 b31, ?_, ?_, by rw [mul_one_div]; linarith [R.fold]⟩
   · rw [mul_one_div]; exact div_le_div_of_nonneg_right h23 b21.le
   · rw [mul_one_div, div_lt_div_iff₀ b21 d1]; linarith [F.T.ij]
-  · have k := mul_lt_mul_of_pos_left sim (show 0 < d 2 / (d 1 * b 2 1) by positivity)
+  · have k := mul_le_mul_of_nonneg_left sim (show 0 ≤ d 2 / (d 1 * b 2 1) by positivity)
     have e1 : d 2 / (d 1 * b 2 1) * ((1 - d 2 / b 2 1) * (d 1 + b 2 1)) = d 2 * (1 / b 2 1) * (1 - d 2 / b 2 1) + d 2 * (1 / d 1) * (1 - d 2 / b 2 1) := by field_simp
     have e2 : d 2 / (d 1 * b 2 1) * (b 1 3 - b 2 3) = d 2 * (1 / b 2 1) * (b 1 3 / d 1) - d 2 * (1 / d 1) * (b 2 3 / b 2 1) := by field_simp
     have e3 : d 2 * (1 / b 2 1) = d 2 / b 2 1 := by ring
@@ -691,8 +689,12 @@ theorem shape_of (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert
     have k4 := mul_le_mul_of_nonneg_left k3 b21.le
     linarith
 
+/-- The outer face `235` is not closer to the hub than to `1`. If `d 3 < 1`, this is a theorem. -/
+theorem inv_le (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (hd : d 3 < 1 ∨ 1 ≤ d 1) : 1 / d 1 ≤ 1 :=
+  (div_le_one F.T.ci.d0).2 (hd.elim (fun h3 => not_lt.1 fun h => hN (TwoCloseOuterFaces.isLocallyRupert_of_two hS F h12 h23 (Or.inr (Or.inl ⟨h, h3⟩)))) id)
+
 /-- **The inequalities for the products**, if the solid is not locally Rupert. The number `y` is that of `Rows.ey`. -/
-theorem rows_of (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) :
+theorem rows_of (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (ne : b 1 3 < d 1 ∨ 1 < d 2) :
     ∃ y, Rows (b 1 3 / d 1) (b 1 2 / d 1) (1 / d 1) (d 2) (1 / b 2 1) (b 2 3 / b 2 1) (d 3 / b 3 1) y (D d b 2 1 3 / b 2 1) (D d b 1 2 3 / d 1)
       ⟪x 1 - x 0, x 1 - x 0⟫ ⟪x 1 - x 0, x 2 - x 0⟫ ⟪x 1 - x 0, x 3 - x 0⟫ ⟪x 2 - x 0, x 2 - x 0⟫ ⟪x 2 - x 0, x 3 - x 0⟫ ⟪x 3 - x 0, x 3 - x 0⟫
       (D d b 1 2 3 / d 1 * ⟪x 1 - x 0, x 5 - x 0⟫) (D d b 1 2 3 / d 1 * ⟪x 2 - x 0, x 5 - x 0⟫) (D d b 1 2 3 / d 1 * ⟪x 3 - x 0, x 5 - x 0⟫)
@@ -707,7 +709,6 @@ theorem rows_of (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert 
   have n0 : 0 < D d b 2 1 3 / b 2 1 := div_pos F.T.cj.D0 b21
   have h0 : 0 < D d b 1 2 3 / d 1 := div_pos F.T.ci.D0 d1
   have mm := P.N0.trans P.E0
-  have h12' : b 1 2 < d 1 := lt_of_le_of_ne h12 fun h => hN (FaceParallelToABaseEdge.isLocallyRupert_of_parallel F.T hS.injective h (Or.inl h3.ne))
   -- the caps in coordinates
   have c5 : ∀ u : ℝ³, D d b 1 2 3 / d 1 * ⟪u, x 5 - x 0⟫ = -⟪u, x 1 - x 0⟫ + b 1 2 / d 1 * ⟪u, x 2 - x 0⟫ + b 1 3 / d 1 * ⟪u, x 3 - x 0⟫ := fun u => by
     have := F.T.ci.inner u
@@ -728,15 +729,11 @@ theorem rows_of (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert 
   have H3 := (third hS F hN R).1.1
   have H4 := not_lt.1 fun h => hN (isLocallyRupert_of_acute hS F h12 h23 h3 ne h)
   have H5 := cap_not_below hS F hN h3.le R.h21
-  have H6 := (cap_not_above hS F hN h3 R.h21).1
+  have H6 := (cap_not_above_of_le hS F hN h3.le h3.lt_or R.h21).1
   have H7 := P.side
   have H8 := Minimality.TricappedInterval.inner_cap_nonneg F.T.rot.rot.swap hS.injective hN
     (PathInTheBasePlane.order F.T hS.injective hN h12 R.h13.le h23).2.2.2.1.le
-  have H9 : ⟪x 3 - x 0, x 6 - x 0⟫ ≤ ⟪x 3 - x 0, x 5 - x 0⟫ := by
-    by_contra! k
-    refine hN (two_comparisons hS F h12' (exists_turn F R.h21) (t := 0) le_rfl (by linarith) (by linarith) (by linarith) ?_ ?_) <;> rw [zero_smul, add_zero]
-    · exact abs_height _ _ _ k
-    · exact abs_height _ _ _ (H5.trans_lt k)
+  have H9 := LinearMotion.caps_order hS F hN h12 h3.le h3.lt_or
   obtain ⟨y, hy⟩ : ∃ y, ⟪x 1 - x 0, x 2 - x 0⟫ = b 1 3 / d 1 * ⟪x 2 - x 0, x 3 - x 0⟫ + y * ⟪x 2 - x 0, x 2 - x 0⟫ :=
     ⟨(⟪x 1 - x 0, x 2 - x 0⟫ - b 1 3 / d 1 * ⟪x 2 - x 0, x 3 - x 0⟫) / ⟪x 2 - x 0, x 2 - x 0⟫, by rw [div_mul_cancel₀ _ mm.ne']; ring⟩
   have H1a := H1.1.1
@@ -791,7 +788,7 @@ theorem rows_of (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert 
     linarith [mul_pos (sub_pos.2 ty) mm]
 
 /-- **The rule for the numbers of the caps.** -/
-theorem isLocallyRupert_of_plane (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2)
+theorem isLocallyRupert_of_plane (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (ne : b 1 3 < d 1 ∨ 1 < d 2)
     (h : (1 - d 1 + b 1 2) * b 2 1 < d 1 * b 2 3) : IsLocallyRupert (univ.image x) := by
   by_contra hN
   have S := shape_of hS F hN h12 h23 h3 ne
@@ -839,7 +836,7 @@ theorem inner_ray' (y : ℝ) (m : ℝ³) : ⟪y • (x 2 - x 0) + (x 3 - x 0) - 
   simp only [inner_sub_left _ (x 1 - x 0), inner_add_left, real_inner_smul_left]
 
 /-- What is always true for the motion, if the solid is not locally Rupert: the slope of `61`, the hub, and the corner `1`. -/
-theorem always (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) {θ η y : ℝ}
+theorem always (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (ne : b 1 3 < d 1 ∨ 1 < d 2) {θ η y : ℝ}
     (hy : y = d 2 / (2 * b 2 1)) (θ0 : 0 < θ) (η0 : 0 ≤ η) :
     slopeB d b y 1 ≤ 0 ∧ (∀ s, 0 ≤ s → slopeB d b y 1 + s ≤ 0 → 0 ≤ mY x y (2 * b 2 1 / d 2 + η) 6 + s * mX x y θ 6) ∧
       (0 < η ∨ 1 < d 2 → 0 < mX x y θ 6 - mX x y θ 1 ∧ mY x y (2 * b 2 1 / d 2 + η) 1 - mY x y (2 * b 2 1 / d 2 + η) 6 < slopeB d b y 1 * (mX x y θ 1 - mX x y θ 6)) := by
@@ -847,7 +844,7 @@ theorem always (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (
   obtain ⟨p, R⟩ := rows_of hS F hN h12 h23 h3 ne
   have d2 := F.T.cj.d0
   have b21 := F.T.cj.b0
-  have V := flat_of_not hS F hN h12 h23 S.b1 h3.le (Or.inl h3)
+  have V := flat_of_not hS F hN h12 h23 S.b1 h3.le h3.lt_or
   rw [← hy] at V
   have k1 := V.right61 F
   have ey : y = d 2 * (1 / b 2 1) / 2 := by rw [hy]; field_simp
@@ -867,7 +864,7 @@ theorem always (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (
   · rw [mY, inner_ray', ey, real_inner_comm (x 1 - x 0) (x 2 - x 0), real_inner_comm (x 1 - x 0) (x 3 - x 0)]
 
 /-- The upper bound `DL` is positive. -/
-theorem upper5 (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) {θ η y : ℝ}
+theorem upper5 (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (hd : d 3 < 1 ∨ 1 ≤ d 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) {θ η y : ℝ}
     (hy : y = d 2 / (2 * b 2 1)) (h1 : η ≤ slopeD d b y 1 * θ) (h2 : slopeD d b y 1 * θ ≤ η + 2 * (b 2 3 / d 2) * ((1 + b 1 3 - d 1) / d 1)) :
     0 < upperD (slopeB d b y 1) (slopeD d b y 1) (mX x y θ) (mY x y (2 * b 2 1 / d 2 + η)) 5 := by
   have S := shape_of hS F hN h12 h23 h3 ne
@@ -875,11 +872,11 @@ theorem upper5 (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (
   have d1 := F.T.ci.d0
   have d2 := F.T.cj.d0
   have b21 := F.T.cj.b0
-  have V := flat_of_not hS F hN h12 h23 S.b1 h3.le (Or.inl h3)
+  have V := flat_of_not hS F hN h12 h23 S.b1 h3.le h3.lt_or
   rw [← hy] at V
   have ey : y = d 2 * (1 / b 2 1) / 2 := by rw [hy]; field_simp
   have hc : (2 * b 2 1 / d 2 + η) * (d 2 * (1 / b 2 1)) = 2 + η * (d 2 * (1 / b 2 1)) := by field_simp
-  refine div_pos (R.side25 S (θ := θ) hc (LinearMotionInACell.slopeD_nonneg V) h1 ?_ ?_ ?_ ?_ ?_) (sub_pos.2 (slopeB_lt_slopeD F V S.b1 ne))
+  refine div_pos (R.side25 S (inv_le hS F hN h12 h23 hd) (θ := θ) hc (LinearMotionInACell.slopeD_nonneg V) h1 ?_ ?_ ?_ ?_ ?_) (sub_pos.2 (slopeB_lt_slopeD F V S.b1 ne))
   · have k := mul_le_mul_of_nonneg_right (show slopeD d b y 1 * θ - η ≤ 2 * (b 2 3 / d 2) * ((1 + b 1 3 - d 1) / d 1) by linarith) S.u0.le
     refine k.trans_eq ?_
     field_simp
@@ -889,28 +886,28 @@ theorem upper5 (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (
     ring
 
 /-- **Thirteen inequalities.** For every rotation with `0 < θ` and `0 ≤ η`, the lower bound `X 6` is not needed. -/
-theorem isLocallyRupert_of_thirteen (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) {θ η y : ℝ}
+theorem isLocallyRupert_of_thirteen (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (ne : b 1 3 < d 1 ∨ 1 < d 2) {θ η y : ℝ}
     (hy : y = d 2 / (2 * b 2 1)) (θ0 : 0 < θ) (η0 : 0 ≤ η) (H : Ten (slopeB d b y 1) (slopeC y 1) (slopeD d b y 1) (slopeE d b y 1) (mX x y θ) (mY x y (2 * b 2 1 / d 2 + η)))
     (h5 : 0 < upperD (slopeB d b y 1) (slopeD d b y 1) (mX x y θ) (mY x y (2 * b 2 1 / d 2 + η)) 5) (h1 : 0 < mX x y θ 6 - mX x y θ 1)
     (hl : mY x y (2 * b 2 1 / d 2 + η) 1 - mY x y (2 * b 2 1 / d 2 + η) 6 < slopeB d b y 1 * (mX x y θ 1 - mX x y θ 6)) : IsLocallyRupert (univ.image x) := by
   by_contra hN
   have S := shape_of hS F hN h12 h23 h3 ne
-  have V := flat_of_not hS F hN h12 h23 S.b1 h3.le (Or.inl h3)
+  have V := flat_of_not hS F hN h12 h23 S.b1 h3.le h3.lt_or
   rw [← hy] at V
   obtain ⟨B0, hub, -⟩ := always hS F hN h12 h23 h3 ne hy θ0 η0
-  exact hN (isLocallyRupert_of_seventeen' hS F h12 h23 S.b1 h3.le (Or.inl h3) ne hy (H.seventeen B0 (slopeE_nonneg F V) hub h5 h1 hl))
+  exact hN (isLocallyRupert_of_seventeen' hS F h12 h23 S.b1 h3.le h3.lt_or ne hy (H.seventeen B0 (slopeE_nonneg F V) hub h5 h1 hl))
 
 /-- **Ten inequalities.** -/
-theorem isLocallyRupert_of_ten (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) {θ η y : ℝ}
+theorem isLocallyRupert_of_ten (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (hd : d 3 < 1 ∨ 1 ≤ d 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) {θ η y : ℝ}
     (hy : y = d 2 / (2 * b 2 1)) (θ0 : 0 < θ) (η0 : 0 ≤ η) (hη : 0 < η ∨ 1 < d 2) (h1 : η ≤ slopeD d b y 1 * θ) (h2 : slopeD d b y 1 * θ ≤ η + 2 * (b 2 3 / d 2) * ((1 + b 1 3 - d 1) / d 1))
     (H : Ten (slopeB d b y 1) (slopeC y 1) (slopeD d b y 1) (slopeE d b y 1) (mX x y θ) (mY x y (2 * b 2 1 / d 2 + η))) : IsLocallyRupert (univ.image x) := by
   by_contra hN
   obtain ⟨-, -, k⟩ := always hS F hN h12 h23 h3 ne hy θ0 η0
   obtain ⟨k1, k2⟩ := k hη
-  exact hN (isLocallyRupert_of_thirteen hS F h12 h23 h3 ne hy θ0 η0 H (upper5 hS F hN h12 h23 h3 ne hy h1 h2) k1 k2)
+  exact hN (isLocallyRupert_of_thirteen hS F h12 h23 h3 ne hy θ0 η0 H (upper5 hS F hN h12 h23 h3 hd ne hy h1 h2) k1 k2)
 
 /-- The inequality with the lower bound `X 6 - X 5` and the upper bound `DL`. -/
-theorem lower5 (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) {θ η y : ℝ}
+theorem lower5 (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (hd : d 3 < 1 ∨ 1 ≤ d 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) {θ η y : ℝ}
     (hy : y = d 2 / (2 * b 2 1)) (θ0 : 0 ≤ θ) (η0 : 0 ≤ η) (h1 : η ≤ 3 * (b 2 3 / d 2) * ((1 + b 1 3 - d 1) / d 1)) (h2 : slopeD d b y 1 * θ ≤ 5 * (b 2 3 / d 2) * ((1 + b 1 3 - d 1) / d 1)) :
     mX x y θ 6 - mX x y θ 5 < upperD (slopeB d b y 1) (slopeD d b y 1) (mX x y θ) (mY x y (2 * b 2 1 / d 2 + η)) 5 := by
   have S := shape_of hS F hN h12 h23 h3 ne
@@ -918,7 +915,7 @@ theorem lower5 (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (
   have d1 := F.T.ci.d0
   have d2 := F.T.cj.d0
   have b21 := F.T.cj.b0
-  have V := flat_of_not hS F hN h12 h23 S.b1 h3.le (Or.inl h3)
+  have V := flat_of_not hS F hN h12 h23 S.b1 h3.le h3.lt_or
   rw [← hy] at V
   have k1 := V.right61 F
   have ey : y = d 2 * (1 / b 2 1) / 2 := by rw [hy]; field_simp
@@ -936,7 +933,7 @@ theorem lower5 (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (
     have σ : 0 < 1 + b 1 3 - d 1 + d 1 * y := by linarith [V.h13]
     rw [this, slopeD]
     field_simp
-  have k := R.speed5 S (θ := θ) (η := η) (E := b 2 3 / d 2 * (1 / d 1 - 1 + b 1 3 / d 1) * (4 * (d 2 * (1 / b 2 1)) + 5 * (1 / d 1 - 1 + b 1 3 / d 1))) (X5 := mX x y θ 5) (Y5 := mY x y (2 * b 2 1 / d 2 + η) 5)
+  have k := R.speed5 S (inv_le hS F hN h12 h23 hd) (θ := θ) (η := η) (E := b 2 3 / d 2 * (1 / d 1 - 1 + b 1 3 / d 1) * (4 * (d 2 * (1 / b 2 1)) + 5 * (1 / d 1 - 1 + b 1 3 / d 1))) (X5 := mX x y θ 5) (Y5 := mY x y (2 * b 2 1 / d 2 + η) 5)
     (X6 := mX x y θ 6) (Y6 := mY x y (2 * b 2 1 / d 2 + η) 6) θ0 η0 hc hB ?_ ?_ ?_ ?_ ?_ ?_
   · refine (lt_div_iff₀ (sub_pos.2 (slopeB_lt_slopeD F V S.b1 ne))).2 ?_
     linarith
@@ -966,20 +963,20 @@ structure Nine (B C D E : ℝ) (X Y : Fin 7 → ℝ) : Prop where
   EH_Xl : Y 6 + E * X 6 < (B + E) * (X 6 - X 1)
 
 /-- **Nine inequalities.** -/
-theorem isLocallyRupert_of_nine (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) {θ η y : ℝ}
+theorem isLocallyRupert_of_nine (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (hd : d 3 < 1 ∨ 1 ≤ d 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) {θ η y : ℝ}
     (hy : y = d 2 / (2 * b 2 1)) (θ0 : 0 < θ) (η0 : 0 ≤ η) (hη : 0 < η ∨ 1 < d 2) (h1 : η ≤ slopeD d b y 1 * θ) (h2 : slopeD d b y 1 * θ ≤ η + 2 * (b 2 3 / d 2) * ((1 + b 1 3 - d 1) / d 1))
     (h4 : η ≤ 3 * (b 2 3 / d 2) * ((1 + b 1 3 - d 1) / d 1))
     (H : Nine (slopeB d b y 1) (slopeC y 1) (slopeD d b y 1) (slopeE d b y 1) (mX x y θ) (mY x y (2 * b 2 1 / d 2 + η))) : IsLocallyRupert (univ.image x) := by
   by_contra hN
-  exact hN (isLocallyRupert_of_ten hS F h12 h23 h3 ne hy θ0 η0 hη h1 h2
-    ⟨H.AM_Cm, H.AM_Dm, H.XL_Cm, H.XL_Dm, lower5 hS F hN h12 h23 h3 ne hy θ0.le η0 h4 (by linarith), H.XL_Xl, H.EH_Cm, H.EH_Dm, H.EH_DL, H.EH_Xl⟩)
+  exact hN (isLocallyRupert_of_ten hS F h12 h23 h3 hd ne hy θ0 η0 hη h1 h2
+    ⟨H.AM_Cm, H.AM_Dm, H.XL_Cm, H.XL_Dm, lower5 hS F hN h12 h23 h3 hd ne hy θ0.le η0 h4 (by linarith), H.XL_Xl, H.EH_Cm, H.EH_Dm, H.EH_DL, H.EH_Xl⟩)
 
 /-- **One rotation for all shapes:** `θ = 5 (d₃ / b₃₁) / D` and `η = 3 d₃ / b₃₁`. -/
-theorem isLocallyRupert_of_nine' (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) {y : ℝ} (hy : y = d 2 / (2 * b 2 1))
+theorem isLocallyRupert_of_nine' (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (hd : d 3 < 1 ∨ 1 ≤ d 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) {y : ℝ} (hy : y = d 2 / (2 * b 2 1))
     (H : Nine (slopeB d b y 1) (slopeC y 1) (slopeD d b y 1) (slopeE d b y 1) (mX x y (5 * (d 3 / b 3 1) / slopeD d b y 1)) (mY x y (2 * b 2 1 / d 2 + 3 * (d 3 / b 3 1)))) : IsLocallyRupert (univ.image x) := by
   by_contra hN
   have S := shape_of hS F hN h12 h23 h3 ne
-  have V := flat_of_not hS F hN h12 h23 S.b1 h3.le (Or.inl h3)
+  have V := flat_of_not hS F hN h12 h23 S.b1 h3.le h3.lt_or
   rw [← hy] at V
   have d1 := F.T.ci.d0
   have d2 := F.T.cj.d0
@@ -991,7 +988,7 @@ theorem isLocallyRupert_of_nine' (hS : Solid x) (F : Frame x d b e f g) (h12 : b
     refine le_of_mul_le_mul_right (S.zs.trans_eq ?_) S.u0
     field_simp
     ring
-  exact hN (isLocallyRupert_of_nine hS F h12 h23 h3 ne hy (by positivity) (by positivity) (Or.inl (by positivity)) (by rw [e5]; linarith) (by rw [e5]; linarith) (by linarith) H)
+  exact hN (isLocallyRupert_of_nine hS F h12 h23 h3 hd ne hy (by positivity) (by positivity) (Or.inl (by positivity)) (by rw [e5]; linarith) (by rw [e5]; linarith) (by linarith) H)
 
 /-! ### The theorems -/
 
@@ -1017,7 +1014,7 @@ theorem _root_.MinimalityExtra.tricappedWithNineInequalitiesIsLocallyRupert : Tr
   obtain ⟨p1, q1⟩ := H Cm (by simp)
   obtain ⟨p2, q2⟩ := H Dm (by simp)
   obtain ⟨p4, q4⟩ := H Xl (by simp)
-  refine isLocallyRupert_of_nine hS F h12 h23 h3 ne (y := y) (θ := θ) (η := η) rfl θ0 η0 hη (by rw [eD]; exact k1) (by rw [eD]; exact k2) k3 ?_
+  refine isLocallyRupert_of_nine hS F h12 h23 (h3.imp_right fun h => ⟨h.1, h.2.1, h.2.2.2⟩) (h3.imp_right fun h => h.2.2.1) ne (y := y) (θ := θ) (η := η) rfl θ0 η0 hη (by rw [eD]; exact k1) (by rw [eD]; exact k2) k3 ?_
   rw [eB, eD, eE]
   exact ⟨a1, a2, p1, p2, p4, q1, q2, q3, q4⟩
 
@@ -1052,14 +1049,30 @@ theorem exP_numbers : IsCapWithNumbers exP 1 2 3 5 (5 / 3) (3 / 2) (3 / 2) ∧ I
 
 theorem exP_isLocallyRupert : IsLocallyRupert (univ.image exP) := by
   obtain ⟨n1, n2, n3⟩ := exP_numbers
-  exact tricappedWithCapBehindAParallelPlaneIsLocallyRupert exP _ _ _ _ _ _ _ _ _ exP_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num)) (by norm_num)
+  exact tricappedWithCapBehindAParallelPlaneIsLocallyRupert exP _ _ _ _ _ _ _ _ _ exP_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) (by norm_num)
 
 open Minimality.LinearMotionInACell (exS exS_solid exS_numbers exS_vectors) in
 /-- The example satisfies the nine inequalities with `θ = 15 / 32` and `η = 3 / 16`. -/
 theorem exS_nine : IsLocallyRupert (univ.image exS) := by
   obtain ⟨n1, n2, n3⟩ := exS_numbers
   obtain ⟨l, m, w, L, M⟩ := exS_vectors
-  refine tricappedWithNineInequalitiesIsLocallyRupert exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num)) (15 / 32) (3 / 16) (by norm_num) (by norm_num) (Or.inl (by norm_num))
+  refine tricappedWithNineInequalitiesIsLocallyRupert exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) (15 / 32) (3 / 16) (by norm_num) (by norm_num) (Or.inl (by norm_num))
+    (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_ ?_
+  all_goals
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq, l, m, w, L, M, real_inner_smul_left, inner_sub_left, inner_add_left, inner3]
+    norm_num
+
+/-- An example for `TricappedWithCapBehindAParallelPlaneIsLocallyRupert` with `d 3 = 1`. -/
+theorem exW_plane : IsLocallyRupert (univ.image exW) := by
+  obtain ⟨n1, n2, n3⟩ := exW_numbers
+  exact tricappedWithCapBehindAParallelPlaneIsLocallyRupert exW _ _ _ _ _ _ _ _ _ exW_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inr (by norm_num)) (Or.inl (by norm_num)) (by norm_num)
+
+/-- This example satisfies also the nine inequalities, with `θ = 4` and `η = 1 / 2`. -/
+theorem exW_nine : IsLocallyRupert (univ.image exW) := by
+  obtain ⟨n1, n2, n3⟩ := exW_numbers
+  obtain ⟨l, m, w, L, M⟩ : exW 1 - exW 0 = !₂[1, 0, -1] ∧ exW 2 - exW 0 = !₂[2, 3, -2] ∧ exW 3 - exW 0 = !₂[0, 0, 3] ∧ exW 5 - exW 0 = !₂[4 / 9, 2, 17 / 9] ∧ exW 6 - exW 0 = !₂[-1 / 4, -3 / 2, 1] := by
+    simp [exW]
+  refine tricappedWithNineInequalitiesIsLocallyRupert exW _ _ _ _ _ _ _ _ _ exW_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inr (by norm_num)) (Or.inl (by norm_num)) 4 (1 / 2) (by norm_num) (by norm_num) (Or.inl (by norm_num))
     (by norm_num) (by norm_num) (by norm_num) ?_ ?_ ?_ ?_
   all_goals
     simp only [Set.mem_insert_iff, Set.mem_singleton_iff, forall_eq_or_imp, forall_eq, l, m, w, L, M, real_inner_smul_left, inner_sub_left, inner_add_left, inner3]

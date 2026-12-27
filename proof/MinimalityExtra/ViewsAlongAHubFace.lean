@@ -12,7 +12,7 @@ We look along `ray x y z = y m - l + z w`, where `l`, `m`, `w` are the vectors f
 * `Cell`, `outline_six`, `outline_five`: The outlines `3 1 4 2 0 5` and `3 1 4 2 5`, for `z` on the two sides of this value.
 * `level`, `hill`, `hill'`: The level line, and the views with one hill. `near_line`: One of them is possible next to a view on the line.
 * `tie`, `last_two`: The last tie on a segment of views. `isLocallyRupert_of_line`: The theorem for a segment of the line.
-* `products`: The products with `w`. `lower_end`: The comparison at the lower end of the line.
+* `Close`: The condition for the outer face `124`. `guard`: Inequalities between the numbers of the caps. `products`: The products with `w`. `lower_end`: The comparison at the lower end of the line.
 * `isLocallyRupert_of_end`: The second theorem for the numbers `d` and `b`.
 -/
 
@@ -367,23 +367,47 @@ theorem order_of_products {d₁ b₁₃ d₂ b₂₃ N a V : ℝ} (a0 : 0 < a) (
     linarith
   exact ⟨h, by linarith [mul_pos b0 (sub_pos.2 h), mul_nonneg (sub_nonneg.2 h2) a0.le]⟩
 
+/-- The outer face `124` is closer to the hub than to `3`, or it has the same distance from both. In the second case there are two more conditions. -/
+def Close (d : Fin 7 → ℝ) (b : Fin 7 → Fin 7 → ℝ) : Prop := d 3 < 1 ∨ d 3 = 1 ∧ b 1 2 < d 1 ∧ 1 ≤ d 2
+
+theorem Close.le (h : Close d b) : d 3 ≤ 1 := h.elim le_of_lt fun h => h.1.le
+theorem Close.lt_or (h : Close d b) : d 3 < 1 ∨ b 1 2 < d 1 := h.imp_right fun h => h.2.1
+
+/-- Only one outer face is close to the hub. -/
+theorem Close.d2 (h : Close d b) (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) : 1 ≤ d 2 :=
+  h.elim (fun h3 => not_lt.1 fun h => hN (TwoCloseOuterFaces.isLocallyRupert_of_two hS F h12 h23 (Or.inr (Or.inr ⟨h, h3⟩)))) fun h => h.2.2
+
+/-- The inequalities `b 2 3 < b 1 3` and `d 2 * d 3 < b 3 1`, also if `d 3 = 1`. -/
+theorem guard (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1) :
+    b 2 3 < b 1 3 ∧ d 2 * d 3 < b 3 1 := by
+  have d1 := F.T.ci.d0
+  have h2 := lt_of_fold F h12
+  have h13 := (LevelOfACorner.ranking hS F hN h12 h23).1
+  have lt : b 2 3 < b 1 3 := by
+    have := mul_pos (sub_pos.2 ((div_lt_one F.T.cj.b0).2 h2)) (add_pos d1 F.T.cj.b0)
+    linarith [not_similar hS F hN h12 h3 h3']
+  refine ⟨lt, ?_⟩
+  have k := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_hill' hS F h12 h23 h3 h3' h)
+  refine lt_of_mul_lt_mul_left (a := d 1) ?_ d1.le
+  have k1 := mul_lt_mul_of_pos_left F.T.jk d1
+  have k2 := mul_le_mul_of_nonneg_left k F.T.cj.b1.le
+  have k3 := mul_nonneg (mul_pos F.T.cj.b1 F.T.ck.b0).le (sub_nonneg.2 h13)
+  have k4 := mul_pos (sub_pos.2 lt) F.T.ck.b0
+  have k5 := mul_nonneg (sub_nonneg.2 h13) F.T.ck.b0.le
+  linarith
+
 /-- The products of the edges at the hub with `w = x 3 - x 0`. The last inequality says that `3` is above the hub in the view `ray x (1 - z) z`, for `z = b 1 3 / d 1`. -/
-theorem products (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (c2 : IsCapWithNumbers x 2 1 3 6 (d 2) (b 2 1) (b 2 3)) (c3 : IsCapWithNumbers x 3 1 2 4 (d 3) (b 3 1) (b 3 2))
-    (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) :
+theorem products (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x))
+    (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (ne : b 1 3 < d 1 ∨ 1 < d 2) :
     0 < ⟪x 2 - x 0, x 3 - x 0⟫ ∧ ⟪x 2 - x 0, x 3 - x 0⟫ < ⟪x 1 - x 0, x 3 - x 0⟫ ∧ ⟪x 1 - x 0, x 3 - x 0⟫ < ⟪x 3 - x 0, x 3 - x 0⟫ ∧
       d 1 * (⟪x 1 - x 0, x 3 - x 0⟫ - ⟪x 2 - x 0, x 3 - x 0⟫) < b 1 3 * (⟪x 3 - x 0, x 3 - x 0⟫ - ⟪x 2 - x 0, x 3 - x 0⟫) := by
-  have h2 : 1 ≤ d 2 := not_lt.1 fun h => hN (tricappedWithTwoCloseOuterFacesIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS (cap F) c2 c3 h12 h23 (Or.inr (Or.inr ⟨h, h3⟩)))
+  have h2 := h3.d2 hS F hN h12 h23
   obtain ⟨h13, -⟩ := LevelOfACorner.ranking hS F hN h12 h23
   obtain ⟨-, ⟨-, a0⟩, -, -, l2⟩ := PathInTheBasePlane.order F.T hS.injective hN h12 h13 h23
-  have hb : b 2 3 < b 1 3 := by
-    by_contra hn
-    refine hN (tricappedWithTwoSimilarCapsIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS (cap F) c2 c3 h12 h3 ?_)
-    have := mul_pos (sub_pos.2 ((div_lt_one F.T.cj.b0).2 l2)) (add_pos F.T.ci.d0 F.T.cj.b0)
-    linarith
-  obtain ⟨⟨-, -, r5⟩, -, r6, -⟩ := heightsInTheViewAlongAHubEdge x _ _ _ _ _ _ hS c2 c3 h3 l2 hN
-  have H : ∀ a c : Fin 7, ⟪x 3 - x 0, x a⟫ ≤ ⟪x 3 - x 0, x c⟫ → ⟪x 3 - x 0, x a - x 0⟫ ≤ ⟪x 3 - x 0, x c - x 0⟫ := fun a c h => by rw [inner_sub_right, inner_sub_right]; linarith
-  have k5 := mul_le_mul_of_nonneg_left (H 2 5 r5) F.T.ci.D0.le
-  have k6 := mul_le_mul_of_nonneg_left (H 6 1 r6) F.T.cj.D0.le
+  have r6 := (cap_not_above_of_le hS F hN h3.le h3.lt_or l2).1
+  have k5 := mul_le_mul_of_nonneg_left (cap_not_below hS F hN h3.le l2) F.T.ci.D0.le
+  have k6 := mul_le_mul_of_nonneg_left (sub_le_sub_right r6 ⟪x 3 - x 0, x 0⟫) F.T.cj.D0.le
+  rw [← inner_sub_right, ← inner_sub_right] at k6
   rw [F.T.ci.inner, real_inner_comm (x 1 - x 0), real_inner_comm (x 2 - x 0)] at k5
   rw [F.T.cj.inner, real_inner_comm (x 1 - x 0), real_inner_comm (x 2 - x 0)] at k6
   have e5 : D d b 1 2 3 = 1 - d 1 + b 1 2 + b 1 3 := rfl
@@ -391,7 +415,7 @@ theorem products (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert
   rw [e5] at k5
   rw [e6] at k6
   have u1 : ⟪x 2 - x 0, x 3 - x 0⟫ ≤ b 1 3 * (⟪x 3 - x 0, x 3 - x 0⟫ - ⟪x 2 - x 0, x 3 - x 0⟫) - d 1 * (⟪x 1 - x 0, x 3 - x 0⟫ - ⟪x 2 - x 0, x 3 - x 0⟫) := by linarith
-  obtain ⟨q1, q2⟩ := order_of_products (sub_pos.2 a0) h13 hb F.T.cj.b1 h2 ne u1 (by linarith)
+  obtain ⟨q1, q2⟩ := order_of_products (sub_pos.2 a0) h13 (guard hS F hN h12 h23 h3.le h3.lt_or).1 F.T.cj.b1 h2 ne u1 (by linarith)
   exact ⟨q2, a0, by linarith, by linarith⟩
 
 /-! ### The lower end of the line -/
@@ -458,7 +482,7 @@ theorem isLocallyRupert_of_end (hS : Solid x) (F : Frame x d b e f g) (c2 : IsCa
     have k1 := mul_pos d1 F.T.ck.b1
     have k2 := mul_nonneg (by linarith : 0 ≤ d 1 - 1 - b 1 3) F.T.ck.b0.le
     exact hN (tricappedWithHillAtTheLevelOfACornerIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS (cap F) c2 c3 h12 h23 (Or.inl h3) (by linarith))
-  obtain ⟨N0, a0, U0, G0⟩ := products hS F hN c2 c3 h12 h23 h3 (Or.inl h13)
+  obtain ⟨N0, a0, U0, G0⟩ := products hS F hN h12 h23 (Or.inl h3) (Or.inl h13)
   have Z : ∀ t, 1 < t → 0 < ⟪x 3 - x 0, ray x t z⟫ := fun t t1 => by
     refine pos_of_mul_pos_right (a := d 1) ?_ d1.le
     rw [inner_ray, real_inner_comm (x 2 - x 0), real_inner_comm (x 1 - x 0)]
@@ -498,7 +522,7 @@ theorem _root_.MinimalityExtra.tricappedNopertsHaveOrderedProductsWithACorner : 
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T c1
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot.swap c2
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
-  exact products hS F hN c2 c3 h12 h23 h3 ne
+  exact products hS F hN h12 h23 h3 ne
 
 theorem _root_.MinimalityExtra.tricappedWithViewsAlongAHubFaceIsLocallyRupert : TricappedWithViewsAlongAHubFaceIsLocallyRupert := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 hb h3 hq u h h1 h4

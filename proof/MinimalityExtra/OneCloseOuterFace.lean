@@ -16,7 +16,7 @@ The numbers of the caps are `d` and `b`, and `e`, `f`, `g` are the coordinates o
 * `isLocallyRupert_of_acute`: The theorem for the angle between two caps.
 * `pair`, `sum_pair`: The table of the products of `l`, `m`, `w`.
 * `hidden_outline`, `hidden_strict`, `hidden_weak`: The view in which the hub is hidden.
-* `exA`, `exB`, `exH`: Examples.
+* `exA`, `exW`, `exB`, `exH`: Examples.
 -/
 
 @[expose] public section
@@ -34,9 +34,8 @@ variable {x : Fin 7 → ℝ³} {d : Fin 7 → ℝ} {b : Fin 7 → Fin 7 → ℝ}
 
 /-- Inequalities between the numbers of the caps. -/
 structure Ranked (d : Fin 7 → ℝ) (b : Fin 7 → Fin 7 → ℝ) : Prop where
-  d1 : 1 ≤ d 1
   d2 : 1 ≤ d 2
-  d3 : d 3 < 1
+  d3 : Close d b
   h12 : b 1 2 ≤ d 1
   h13 : b 1 3 < d 1
   h23 : b 2 3 ≤ d 2
@@ -46,27 +45,13 @@ structure Ranked (d : Fin 7 → ℝ) (b : Fin 7 → Fin 7 → ℝ) : Prop where
   fold : 1 ≤ d 2 / b 2 1 + d 3 / b 3 1
   guard : d 2 * d 3 < b 3 1
 
-theorem ranked (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) : Ranked d b := by
-  have d1 := F.T.ci.d0
+theorem ranked (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (ne : b 1 3 < d 1 ∨ 1 < d 2) : Ranked d b := by
   have h21 := lt_of_fold F h12
   have h13 : b 1 3 < d 1 := by
     refine lt_of_le_of_ne (LevelOfACorner.ranking hS F hN h12 h23).1 fun h => hN ?_
     exact FaceParallelToABaseEdge.isLocallyRupert_of_parallel F.T.rot.rot.swap hS.injective h (Or.inl (by rcases ne with k | k <;> [exact absurd h k.ne; exact k.ne']))
-  have lt : b 2 3 < b 1 3 := by
-    by_contra hn
-    refine hN (isLocallyRupert_of_similar hS F h12 h3 ?_)
-    have := mul_pos (sub_pos.2 ((div_lt_one F.T.cj.b0).2 h21)) (add_pos d1 F.T.cj.b0)
-    linarith
-  refine ⟨not_lt.1 fun h => hN (TwoCloseOuterFaces.isLocallyRupert_of_two hS F h12 h23 (Or.inr (Or.inl ⟨h, h3⟩))),
-    not_lt.1 fun h => hN (TwoCloseOuterFaces.isLocallyRupert_of_two hS F h12 h23 (Or.inr (Or.inr ⟨h, h3⟩))), h3, h12, h13, h23, lt, h21,
-    one_lt_of_fold F.T.ik h13.le F.T.ci.b1 F.T.ck.b0, folds F.T.rot.swap hS.injective hN, ?_⟩
-  have k := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_hill' hS F h12 h23 h3.le (Or.inl h3) h)
-  refine lt_of_mul_lt_mul_left (a := d 1) ?_ d1.le
-  have k1 := mul_lt_mul_of_pos_left F.T.jk d1
-  have k2 := mul_le_mul_of_nonneg_left k F.T.cj.b1.le
-  have k3 := mul_pos (mul_pos F.T.cj.b1 F.T.ck.b0) (sub_pos.2 h13)
-  have k4 := mul_pos (sub_pos.2 (lt.trans h13)) F.T.ck.b0
-  linarith
+  obtain ⟨lt, G⟩ := guard hS F hN h12 h23 h3.le h3.lt_or
+  exact ⟨h3.d2 hS F hN h12 h23, h3, h12, h13, h23, lt, h21, one_lt_of_fold F.T.ik h13.le F.T.ci.b1 F.T.ck.b0, folds F.T.rot.swap hS.injective hN, G⟩
 
 /-! ### Views -/
 
@@ -163,9 +148,9 @@ theorem above_56 (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert
 theorem pos_right : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ε := self_mem_nhdsWithin
 
 /-- The product of `d 3` with the third coordinate. -/
-theorem small {d₃ y z : ℝ} (h0 : 0 < d₃) (h3 : d₃ < 1) (y1 : y < 1) (z0 : 0 < z) : d₃ * (y + z - 1) < z := by
+theorem small {d₃ y z : ℝ} (h0 : 0 < d₃) (h3 : d₃ ≤ 1) (y1 : y < 1) (z0 : 0 < z) : d₃ * (y + z - 1) < z := by
   have := mul_pos h0 (sub_pos.2 y1)
-  have := mul_pos (sub_pos.2 h3) z0
+  have := mul_nonneg (sub_nonneg.2 h3) z0.le
   linarith
 
 /-- **The first view**, in the planes of `036` and `024`. -/
@@ -195,7 +180,7 @@ theorem first (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (u
   filter_upwards [pos_right, ev0 (f := fun ε => b 1 2 - d 1 * (y + ε)) (by fun_prop) (by simpa using a1), ev0 (f := fun ε => b 1 3 - d 1 * (z + ε)) (by fun_prop) (by simpa using a2),
     ev0 (f := fun ε => y + ε - d 2 * (y + ε + (z + ε) - 1)) (by fun_prop) (by simpa using a4), ev0 (f := fun ε => 1 - (y + ε)) (by fun_prop) (by simpa using y1)] with ε e0 e1 e2 e3 e4
   rw [mul_zero, add_zero, mul_one]
-  exact above_23 hS F hN (by linarith) (by linarith) (by linarith) (by linarith [mul_pos b21 e0]) (by linarith [mul_pos b31 e0]) (by linarith) (small F.T.ck.d0 R.d3 (by linarith) (by linarith))
+  exact above_23 hS F hN (by linarith) (by linarith) (by linarith) (by linarith [mul_pos b21 e0]) (by linarith [mul_pos b31 e0]) (by linarith) (small F.T.ck.d0 R.d3.le (by linarith) (by linarith))
 
 /-- **The second view**, in the planes of `025` and `016`. -/
 theorem second (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (R : Ranked d b) (hz : d 1 * z = b 1 3) (hq : b 2 3 * q = d 2 * z) : Above x (dir x 1 q (-z)) 0 3 5 6 := by
@@ -242,7 +227,7 @@ theorem third (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (u
   filter_upwards [pos_right, ev0 (f := fun ε => d 1 + ε * -1) (by fun_prop) (by simpa using d1), ev0 (f := fun ε => d 2 + ε * -1) (by fun_prop) (by simpa using d2),
     ev0 (f := fun ε => -(d 2 * (1 - d 1 - d 2 + ε * 2) + b 2 3 * (d 2 + ε * -1))) (by fun_prop) (by simpa using a1),
     ev0 (f := fun ε => -(d 1 * (1 - d 1 - d 2 + ε * 2) + b 1 3 * (d 1 + ε * -1))) (by fun_prop) (by simpa using a2),
-    ev0 (f := fun ε => -(1 - d 1 - d 2 + ε * 2)) (by fun_prop) (by simp only [zero_mul, add_zero]; linarith [R.d1, R.d2])] with ε e0 e1 e2 e3 e4 e5
+    ev0 (f := fun ε => -(1 - d 1 - d 2 + ε * 2)) (by fun_prop) (by simp only [zero_mul, add_zero]; linarith [R.d2])] with ε e0 e1 e2 e3 e4 e5
   have s : d 1 + ε * -1 + (d 2 + ε * -1) + (1 - d 1 - d 2 + ε * 2) = 1 := by ring
   exact above_56 hS F hN (by rw [s]; exact one_pos) (by linarith) (by linarith) (by rw [s]; linarith) (by rw [s]; linarith) (by linarith)
     (by linarith [mul_pos d2 e1, mul_pos F.T.cj.b0 e2]) (by linarith [mul_pos d1 e2, mul_pos F.T.ci.b0 e1])
@@ -269,7 +254,7 @@ theorem fourth (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (
     ev0 (f := fun ε => b 3 1 * (z + ε * -1) - d 3) (by fun_prop) (by simpa using a1), ev0 (f := fun ε => 1 - (y + ε * t)) (by fun_prop) (by simpa using y1),
     ev0 (f := fun ε => z + ε * -1) (by fun_prop) (by simpa using z0)] with ε e0 e1 e2 e3 e4 e5
   rw [mul_zero, add_zero]
-  exact above_26 hS F hN e1 (by linarith [mul_pos d1 e0]) (by linarith) (by linarith) (by linear_combination e0 - hy - ε * ht) (small F.T.ck.d0 R.d3 (by linarith) e5)
+  exact above_26 hS F hN e1 (by linarith [mul_pos d1 e0]) (by linarith) (by linarith) (by linear_combination e0 - hy - ε * ht) (small F.T.ck.d0 R.d3.le (by linarith) e5)
     (by linarith [mul_pos e0 t0])
 
 /-- **The fifth view**, in the plane of `025`. -/
@@ -295,13 +280,14 @@ theorem fifth (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (u
   have a4 := mul_nonneg e1.le (sub_nonneg.2 h2)
   have a5 := mul_nonneg e1.le (sub_nonneg.2 h3)
   have a6 := mul_pos d2 w0
-  have a7 := mul_pos (sub_pos.2 R.d3) w0
+  have a7 := mul_nonneg (sub_nonneg.2 R.d3.le) w0.le
   have a8 := mul_pos e0 d3
-  have a9 := mul_pos (sub_pos.2 R.d3) (mul_pos e0 z0)
+  have a9 := mul_nonneg (sub_nonneg.2 R.d3.le) (mul_pos e0 z0).le
+  have a10 := mul_pos a8 (pos_of_mul_pos_right (F.T.ci.b0.trans h1) d1.le)
   obtain ⟨ce, cf, cg⟩ := dir_coords F (-1) (y + ε * -y) (z + ε * ((1 - z) / 2))
   have s' : -1 + (y + ε * -y) + (z + ε * ((1 - z) / 2)) = y + ε * -y + (z + ε * ((1 - z) / 2)) - 1 := by ring
   have k := ViewAlongAHubEdge.heights_3125 (u := dir x (-1) (y + ε * -y) (z + ε * ((1 - z) / 2))) hS F hN (by rw [ce, cf, cg]; linarith)
-    (by rw [ce, cf, cg, s']; linarith [mul_pos d1 (sub_pos.2 s)]) (by rw [ce, cf, cg]; linarith [mul_pos e0 (sub_pos.2 R.d3)]) (by rw [ce, cf, cg]; linarith [mul_pos e0 d2])
+    (by rw [ce, cf, cg, s']; linarith [mul_pos d1 (sub_pos.2 s)]) (by rw [ce, cf, cg]; linarith [mul_nonneg e0.le (sub_nonneg.2 R.d3.le)]) (by rw [ce, cf, cg]; linarith [mul_pos e0 d2])
     (by rw [ce, cf]; linarith) (by rw [ce, cg]; linarith)
   simp only [Above, real_inner_comm (dir x _ _ _)]
   exact ⟨⟨k.1.1, k.2.1⟩, k.1.2, k.2.2⟩
@@ -320,20 +306,10 @@ structure Prods (x : Fin 7 → ℝ³) (d : Fin 7 → ℝ) (b : Fin 7 → Fin 7 �
   cap : 0 ≤ ⟪x 4 - x 0, dir x 1 (-(b 1 2 / d 1)) (-(1 - b 1 2 / d 1))⟫
   side : 0 ≤ ⟪x 6 - x 0, dir x (-1) 0 1⟫
 
-/-- The numbers of the caps `6` and `4`. -/
-theorem numbers_of (F : Frame x d b e f g) : IsCapWithNumbers x 2 1 3 6 (d 2) (b 2 1) (b 2 3) ∧ IsCapWithNumbers x 3 1 2 4 (d 3) (b 3 1) (b 3 2) := by
-  have h := F.T.cj.eq
-  have h' := F.T.ck.eq
-  rw [show D d b 2 1 3 = 1 - d 2 + b 2 1 + b 2 3 from rfl] at h
-  rw [show D d b 3 1 2 = 1 - d 3 + b 3 1 + b 3 2 from rfl] at h'
-  unfold IsCapWithNumbers
-  exact ⟨by linear_combination (norm := module) (-1 : ℝ) • h, by linear_combination (norm := module) (-1 : ℝ) • h'⟩
-
 theorem prods (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (R : Ranked d b) : Prods x d b := by
   have d1 := F.T.ci.d0
   have b31 := F.T.ck.b0
-  obtain ⟨c2, c3⟩ := numbers_of F
-  obtain ⟨N0, a0, V0, -⟩ := products hS F hN c2 c3 R.h12 R.h23 R.d3 (Or.inl R.h13)
+  obtain ⟨N0, a0, V0, -⟩ := products hS F hN R.h12 R.h23 R.d3 (Or.inl R.h13)
   obtain ⟨⟨L0, E0⟩, ⟨A0, -⟩, -⟩ := PathInTheBasePlane.order F.T hS.injective hN R.h12 R.h13.le R.h23
   have e1 : b 3 1 * (d 3 / b 3 1) = d 3 := mul_div_cancel₀ _ b31.ne'
   have e2 : d 1 * (b 1 2 / d 1) = b 1 2 := mul_div_cancel₀ _ d1.ne'
@@ -350,7 +326,7 @@ theorem prods (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (u
 /-! ### The angle between two caps -/
 
 /-- The test for one view: `ray x y z` is perpendicular to `x 2 - x 0` and parallel to `025`. If the cap `6` is higher than the hub, then the solid is locally Rupert. -/
-theorem isLocallyRupert_of_height (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2) (hz : d 1 * z = b 1 3)
+theorem isLocallyRupert_of_height (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (ne : b 1 3 < d 1 ∨ 1 < d 2) (hz : d 1 * z = b 1 3)
     (hy : ⟪x 2 - x 0, ray x y z⟫ = 0) (h6 : 0 < ⟪x 6 - x 0, ray x y z⟫) : IsLocallyRupert (univ.image x) := by
   by_contra hN
   have R := ranked hS F hN h12 h23 h3 ne
@@ -414,12 +390,12 @@ theorem isLocallyRupert_of_height (hS : Solid x) (F : Frame x d b e f g) (h12 : 
   have g1 := mul_nonneg (sub_nonneg.2 R.d2) e0.le
   have g2 := mul_pos b21 (sub_pos.2 yu)
   have g3 := mul_pos b21 e0
-  refine hN (hub_closed hS F R.h31 (y := y - ε) (z := z) (by linarith) (by linarith) a1.le hz.le (by linarith) (small d3 h3 (by linarith) z0).le ?_ k1 k2)
+  refine hN (hub_closed hS F R.h31 (y := y - ε) (z := z) (by linarith) (by linarith) a1.le hz.le (by linarith) (small d3 h3.le (by linarith) z0).le ?_ k1 k2)
   have : ⟪x 0 - x 2, ray x (y - ε) z⟫ = ε * ⟪x 2 - x 0, x 2 - x 0⟫ := by
     rw [show x 0 - x 2 = -(x 2 - x 0) by abel, inner_neg_left, inner_ray]; linear_combination -hy
   rw [this]; exact mul_pos e0 mm
 
-theorem isLocallyRupert_of_acute (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 < 1) (ne : b 1 3 < d 1 ∨ 1 < d 2)
+theorem isLocallyRupert_of_acute (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : Close d b) (ne : b 1 3 < d 1 ∨ 1 < d 2)
     (h : ⟪x 2 - x 0, x 5 - x 0⟫ * ⟪x 2 - x 0, x 6 - x 0⟫ < ⟪x 2 - x 0, x 2 - x 0⟫ * ⟪x 5 - x 0, x 6 - x 0⟫) : IsLocallyRupert (univ.image x) := by
   have d1 := F.T.ci.d0
   have mm : 0 < ⟪x 2 - x 0, x 2 - x 0⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (hS.injective.ne (by decide)))
@@ -567,14 +543,15 @@ theorem _root_.MinimalityExtra.tricappedWithImpossibleProductsIsLocallyRupert : 
   have z0 : ∀ u : ℝ³, (0 : ℝ) = ⟪x 0 - x 0, u⟫ := fun u => by simp
   have q5 : ∀ u : ℝ³, D₁ * ⟪x 5 - x 0, u⟫ / D₁ = ⟪x 5 - x 0, u⟫ := fun u => mul_div_cancel_left₀ _ D10.ne'
   have q6 : ∀ u : ℝ³, D₂ * ⟪x 6 - x 0, u⟫ / D₂ = ⟪x 6 - x 0, u⟫ := fun u => mul_div_cancel_left₀ _ D20.ne'
-  obtain ⟨c2', c3'⟩ := numbers_of F
-  obtain ⟨⟨-, -, r5⟩, -, r6, -⟩ := heightsInTheViewAlongAHubEdge x _ _ _ _ _ _ hS c2' c3' h3 R.h21 hN
-  have E : ∀ a c : Fin 7, ⟪x 3 - x 0, x a⟫ ≤ ⟪x 3 - x 0, x c⟫ → ⟪x a - x 0, x 3 - x 0⟫ ≤ ⟪x c - x 0, x 3 - x 0⟫ := fun a c h => by
-    rw [real_inner_comm (x 3 - x 0), real_inner_comm (x 3 - x 0), inner_sub_right, inner_sub_right]; linarith
+  have r5 : ⟪x 2 - x 0, x 3 - x 0⟫ ≤ ⟪x 5 - x 0, x 3 - x 0⟫ := by
+    rw [real_inner_comm (x 3 - x 0), real_inner_comm (x 3 - x 0)]; exact cap_not_below hS F hN R.d3.le R.h21
+  have r6 : ⟪x 6 - x 0, x 3 - x 0⟫ ≤ ⟪x 1 - x 0, x 3 - x 0⟫ := by
+    rw [real_inner_comm (x 3 - x 0), real_inner_comm (x 3 - x 0), inner_sub_right, inner_sub_right]
+    linarith [(cap_not_above_of_le hS F hN R.d3.le R.d3.lt_or R.h21).1]
   refine H (table x) (fun i j => real_inner_comm _ _) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> simp only [sum_table, pl, pm, pw, pL, pM, pW, pv, pwl, real_inner_smul_left, q5, q6]
   · rw [real_inner_comm (x 1 - x 0) (x 2 - x 0), real_inner_comm (x 1 - x 0) (x 3 - x 0), real_inner_comm (x 2 - x 0) (x 3 - x 0)]
     exact ⟨P.N0, P.a0, P.V0, P.A0, P.L0, P.E0⟩
-  · exact ⟨mul_le_mul_of_nonneg_left (E 2 5 r5) D10.le, mul_le_mul_of_nonneg_left (E 6 1 r6) D20.le⟩
+  · exact ⟨mul_le_mul_of_nonneg_left r5 D10.le, mul_le_mul_of_nonneg_left r6 D20.le⟩
   · exact mul_nonneg D20.le P.side
   · exact ⟨mul_nonneg F.T.ck.D0.le P.cap, P.low⟩
   · exact (first hS F hN R (mul_div_cancel₀ _ F.T.cj.b0.ne') (mul_div_cancel₀ _ F.T.ck.b0.ne')).table (z0 _) rfl rfl rfl
@@ -625,8 +602,40 @@ theorem exA_numbers : IsCapWithNumbers exA 1 2 3 5 (9 / 8) 1 1 ∧ IsCapWithNumb
 
 theorem exA_isLocallyRupert : IsLocallyRupert (univ.image exA) := by
   obtain ⟨n1, n2, n3⟩ := exA_numbers
-  refine tricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert exA _ _ _ _ _ _ _ _ _ exA_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num)) ?_
+  refine tricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert exA _ _ _ _ _ _ _ _ _ exA_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) ?_
   simp only [inner3]; norm_num [exA]
+
+/-- An example with `d 3 = 1`, for `TricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert` and for the theorems in `MinimalityExtra.NineInequalities`. -/
+noncomputable def exW : Fin 7 → ℝ³ :=
+  ![0, !₂[1, 0, -1], !₂[2, 3, -2], !₂[0, 0, 3], !₂[5 / 4, 3 / 4, -31 / 20], !₂[4 / 9, 2, 17 / 9], !₂[-1 / 4, -3 / 2, 1]]
+
+theorem exW_solid : Solid exW := by
+  have key : ∀ (t : Finset (Fin 7)) (a c e : ℝ), (∀ i ∈ t, ∀ j, (j ∈ t → ⟪!₂[a, c, e], exW j⟫ = ⟪!₂[a, c, e], exW i⟫) ∧ (j ∉ t → ⟪!₂[a, c, e], exW j⟫ < ⟪!₂[a, c, e], exW i⟫)) →
+      ∃ m, IsOuterNormal exW t m := fun t a c e h => ⟨_, h⟩
+  intro t ht
+  simp only [faces, mem_insert, mem_singleton] at ht
+  rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
+  on_goal 1 => refine key _ (-5) (-2) (-5) ?_
+  on_goal 2 => refine key _ (-2) (-1) (-2) ?_
+  on_goal 3 => refine key _ (-21) 4 (-15) ?_
+  on_goal 4 => refine key _ (-29) 14 (-8) ?_
+  on_goal 5 => refine key _ (-9) 2 0 ?_
+  on_goal 6 => refine key _ (-6) 1 0 ?_
+  on_goal 7 => refine key _ 4 (-1) 1 ?_
+  on_goal 8 => refine key _ 3 (-1) 0 ?_
+  on_goal 9 => refine key _ 4 (-2) 1 ?_
+  on_goal 10 => refine key _ 5 0 2 ?_
+  all_goals
+    intro i hi j
+    fin_cases i <;> first | (exact absurd hi (by decide)) | (fin_cases j <;> simp [exW, inner3] <;> norm_num)
+
+theorem exW_numbers : IsCapWithNumbers exW 1 2 3 5 2 (3 / 2) (7 / 4) ∧ IsCapWithNumbers exW 2 1 3 6 1 (3 / 2) (1 / 2) ∧ IsCapWithNumbers exW 3 1 2 4 1 (15 / 2) (5 / 2) := by
+  refine ⟨?_, ?_, ?_⟩ <;> · unfold IsCapWithNumbers; ext l; fin_cases l <;> norm_num [exW]
+
+theorem exW_isLocallyRupert : IsLocallyRupert (univ.image exW) := by
+  obtain ⟨n1, n2, n3⟩ := exW_numbers
+  refine tricappedWithAcuteAngleBetweenTwoCapsIsLocallyRupert exW _ _ _ _ _ _ _ _ _ exW_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inr (by norm_num)) (Or.inl (by norm_num)) ?_
+  simp only [inner3]; norm_num [exW]
 
 /-- An example for `TricappedWithImpossibleProductsIsLocallyRupert`. -/
 noncomputable def exB : Fin 7 → ℝ³ :=
@@ -658,7 +667,7 @@ theorem exB_numbers : IsCapWithNumbers exB 1 2 3 5 (4 / 3) (5 / 4) (5 / 4) ∧ I
 /-- No table of products satisfies the inequalities for these numbers. This is the sum with the weights in `TricappedWithImpossibleProductsIsLocallyRupert`. -/
 theorem exB_isLocallyRupert : IsLocallyRupert (univ.image exB) := by
   obtain ⟨n1, n2, n3⟩ := exB_numbers
-  refine tricappedWithImpossibleProductsIsLocallyRupert exB _ _ _ _ _ _ _ _ _ exB_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (Or.inl (by norm_num)) ?_
+  refine tricappedWithImpossibleProductsIsLocallyRupert exB _ _ _ _ _ _ _ _ _ exB_solid n1 n2 n3 (by norm_num) (by norm_num) (Or.inl (by norm_num)) (Or.inl (by norm_num)) ?_
   rintro g sym B ⟨-, h1, -⟩ ⟨-, h2⟩ h3 - h4 h5 - - -
   replace h4 := le_min_iff.1 ((le_max_left _ _).trans h4)
   replace h5 := (le_min_iff.1 ((le_max_right _ _).trans h5)).2
