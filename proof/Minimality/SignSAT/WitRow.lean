@@ -42,7 +42,7 @@ def witOK (p : List Nat) (cl : List Lit) : Bool :=
   let e := prm p 0; let mask := prm p 1; let sig := prm p 2; let d := prm p 3; let eps := prm p 4
   let zeroMask := prm p 5
   let sigp := tpvPos cl e mask
-  decide (e < nV ∧ d < nV ∧ mask < 2 ^ Shape.nF ∧ sig < 2 ^ Shape.nF ∧ zeroMask < 2 ^ Shape.nF ∧ (eps = 1 ∨ eps = 999)) &&
+  decide (d < nV ∧ (eps = 1 ∨ eps = 999)) &&
   sigOK sig mask sigp && decide (popc zeroMask ≤ 2) && (popc zeroMask ≤ 1 || decide (3 ≤ popc mask)) &&
   (List.range Shape.nF).all (fun s => !zeroMask.testBit s || mask.testBit s) &&
   (List.range Shape.nF).all (fun s => (List.range Shape.nF).all fun t =>
@@ -226,7 +226,7 @@ theorem witOK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hG : GeoOK
   unfold witOK at h
   simp only [Bool.and_eq_true, decide_eq_true_eq, Bool.or_eq_true, List.all_eq_true, List.mem_range,
     Bool.not_eq_true'] at h
-  obtain ⟨⟨⟨⟨⟨⟨⟨-, hd, -, -, -, heps⟩, hsig⟩, hz2⟩, hz3⟩, hzm⟩, hdiff⟩, hcov⟩ := h
+  obtain ⟨⟨⟨⟨⟨⟨⟨hd, heps⟩, hsig⟩, hz2⟩, hz3⟩, hzm⟩, hdiff⟩, hcov⟩ := h
   refine wit_core F hG (prm p 0) _ _ _ _ _ _ hd heps hsig hz2 ?_ ?_ ?_ ?_
   · rcases hz3 with h | h
     · exact Or.inl h
