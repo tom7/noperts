@@ -12702,10 +12702,11 @@ def SixVerticesWithThreeLargeCoefficientsAreLocallyRupert : Prop :=
 - `1 ≤ b 0` and `1 ≤ g 0`: both coefficients of `A 0` are large.
 - `1 ≤ g 1`: the coefficient of `A 1` at `P 0` is large. This is the answer to `b 0`, the coefficient of `A 0` at `P 1`. The case `g 0 = g 1 = 1 < b 0` is excluded.
 - `b 2 ≤ 1`, and `g 2 ≤ 1` or `b 1 * (b 0 - 1) ≤ g 0 * (g 1 - 1)`. The other two coefficients of `A 1` and `A 2` are arbitrary otherwise.
-- `1 < b 2 + g 2`, and two inequalities for `b` and `g`. They say that `A 2` is on the outer side of the plane of the three `P l`, and that `A 0` and `A 1` are on the inner side of the planes of `P 0`, `A 1`, `A 2` and of `P 1`, `A 2`, `A 0`. All other faces follow.
+- Two inequalities for `b` and `g`. They say that `A 0` and `A 1` are on the inner side of the planes of `P 0`, `A 1`, `A 2` and of `P 1`, `A 2`, `A 0`. All other faces follow.
 
 Then the convex hull of the six points is locally Rupert. It stays locally Rupert if more points are added, as many as we like: each of them is a point of this hull, or a point `∑ l, c l • P l` with `0 < c l` and `∑ l, c l < 1`. By `TipsOfSixVertices` the points of the second kind are all possible tips. The lengths and the angles are arbitrary.
-The names of the `P l` can be permuted. So this is about any vertex `A i` with two large coefficients that is answered by one other `A j`.
+The names of the `P l` can be permuted. So this is about any vertex `A i` with two large coefficients that is answered by one other `A j`. If there is exactly one tip and both `b 0` and `g 1` are larger than `1`, then `SixVerticesWithAReciprocalLargePairAreLocallyRupert` says more. The new cases here are
+several tips, no tip, and `b 0 = 1` or `g 1 = 1`.
 
 An example is `A 0 = 2 • P 1 + 2 • P 2`, `A 1 = 2 • P 0 + P 2 / 2`, `A 2 = (3/4) • P 0 + (3/4) • P 1`, for any independent `P l`. A tip is `(P 0 + P 1 + P 2) / 4`.
 
@@ -12719,21 +12720,21 @@ But `P 0` is not lower than `P 1` in the direction `P 1`, so `⟪P 0, P 1⟫` is
 
 If `b 0 = 1` or `g 1 = 1`, the first view need not exist. Then the direction `P 0` shows that `⟪P 0, P 2⟫` is not negative, or the direction `P 2` with another tilt shows that `P 2` is not higher than `P 0` and `A 0`, and this is enough. -/
 def SixVerticesWithAnAnsweredLargeRowAreLocallyRupert : Prop :=
-  ∀ (P : Fin 3 → ℝ³) (b g : Fin 3 → ℝ) (V : Finset ℝ³), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) → 1 < b 2 + g 2 →
+  ∀ (P : Fin 3 → ℝ³) (b g : Fin 3 → ℝ) (V : Finset ℝ³), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) →
     b 0 * b 1 * (1 - b 2) + g 0 * g 2 * (1 - g 1) < b 1 * g 2 → b 1 * b 2 * (1 - b 0) + g 1 * g 0 * (1 - g 2) < b 2 * g 0 →
     1 ≤ b 0 → 1 ≤ g 0 → 1 ≤ g 1 → (b 0 = 1 ∨ 1 < g 0 ∨ 1 < g 1) → b 2 ≤ 1 → (g 2 ≤ 1 ∨ b 1 * (b 0 - 1) ≤ g 0 * (g 1 - 1)) →
     let A := fun l => b l • P (l + 1) + g l • P (l + 2)
     (∀ l, P l ∈ V) → (∀ l, A l ∈ V) → (∀ v ∈ V, v ∈ convexHull ℝ (Set.range P ∪ Set.range A) ∨ ∃ c : Fin 3 → ℝ, (∀ l, 0 < c l) ∧ ∑ l, c l < 1 ∧ v = ∑ l, c l • P l) → IsLocallyRupert V
 
-/-- **All tips for six given vertices.** `P 0`, `P 1`, `P 2` are independent, and `A l = b l • P (l + 1) + g l • P (l + 2)` with positive `b l`, `g l` and `1 < b l + g l`. The last condition on `b` and `g` says that `A l` is strictly inside of the plane of `P l`, `A (l + 1)`, `A (l + 2)`. Then the solid with the tip
+/-- **All tips for six given vertices.** `P 0`, `P 1`, `P 2` are independent, and `A l = b l • P (l + 1) + g l • P (l + 2)` with positive `b l` and `g l`. The last condition on `b` and `g` says that `A l` is strictly inside of the plane of `P l`, `A (l + 1)`, `A (l + 2)`. Then the solid with the tip
 `T = ∑ l, c l • P l` has the nine faces of `HasFacesAroundTheTip` if and only if all `c l` are positive and their sum is less than `1`. That is, `T` is strictly inside of the tetrahedron with the vertices `0`, `P 0`, `P 1`, `P 2`.
 
 An example is `b l = g l = 3/4`: the last condition is `9/32 < 9/16`. With `c l = 1/4` the coefficients from the tip are `q l l = 1/2` and `q l m = 5/4`.
 
-Why: Let `s = 1 - ∑ l, c l`. From the tip, `A l` has the coefficients `q l l = c l * (b l + g l - 1) / s`, `q l (l + 1) = b l + c (l + 1) * (b l + g l - 1) / s`, `q l (l + 2) = g l + c (l + 2) * (b l + g l - 1) / s`, and their sum is `1 + (b l + g l - 1) / s`. If `T` is a tip, then this sum is larger than `1`, so `0 < s`, and
+Why: First, `1 < b l + g l` for all `l`. Suppose that `b l + g l ≤ 1`, and let `x = (b (l + 1) - 1) * b (l + 2) - (g (l + 2) - 1) * g (l + 1)`. The last condition for `l + 1` implies `x < 0`, and for `l + 2` it implies `0 < x`. Now let `s = 1 - ∑ l, c l`. From the tip, `A l` has the coefficients `q l l = c l * (b l + g l - 1) / s`, `q l (l + 1) = b l + c (l + 1) * (b l + g l - 1) / s`, `q l (l + 2) = g l + c (l + 2) * (b l + g l - 1) / s`, and their sum is `1 + (b l + g l - 1) / s`. If `T` is a tip, then this sum is larger than `1`, so `0 < s`, and
 then `0 < q l l` implies `0 < c l`. For the other direction, the planes of `P (l + 1)`, `P (l + 2)`, `A l` go through `0`, and `T` is on the correct side because `0 < c l`. For any other face the plane is `F = 1` with a linear form `F` that is at most `1` at the `P l`. So `F` is less than `1` at `T`. -/
 def TipsOfSixVertices : Prop :=
-  ∀ (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l ∧ 1 < b l + g l) →
+  ∀ (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) →
     (∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) < b (l + 1) * g (l + 2)) →
     let T := ∑ l, c l • P l
     (∃ (q n : Fin 3 → Fin 3 → ℝ) (d : Fin 3 → ℝ), LinearIndependent ℝ (fun l => P l - T) ∧ (∀ l, ∑ m, q l m • (P m - T) = b l • P (l + 1) + g l • P (l + 2) - T) ∧ HasFacesAroundTheTip q n d) ↔ (∀ l, 0 < c l) ∧ ∑ l, c l < 1
@@ -12746,7 +12747,7 @@ An example is `b l = g l = 3/4` with three perpendicular `P l` of any lengths. T
 Why: In the direction `P l`, with a small tilt, the outline is `P (l + 1)`, `P l`, `P (l + 2)`, `A l`, because the coefficients are less than `1`. The higher diagonal is the one from `P l` to `A l`. So `x = ⟪P (l + 1), P l⟫` and `y = ⟪P (l + 2), P l⟫` are at most `⟪P l, P l⟫` and at most `b l * x + g l * y`, the height of `A l`. The sum of the
 coefficients is larger than `1` and both are less than `1`. So `x` and `y` are both positive or both zero. If one product of two of the `P l` is zero, then all are zero. Then look in the direction `P l - t • P (l + 1)` for a small `t > 0`. The outline is the same, but `A l` is lower than `P (l + 2)`. So there is one hill. -/
 def AnglesAtTheCommonPointOfThreePlanesAreAcute : Prop :=
-  ∀ (P : Fin 3 → ℝ³) (b g : Fin 3 → ℝ) (V : Finset ℝ³), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l ∧ 1 < b l + g l) →
+  ∀ (P : Fin 3 → ℝ³) (b g : Fin 3 → ℝ) (V : Finset ℝ³), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) →
     (∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) < b (l + 1) * g (l + 2)) → (∀ l, b l < 1 ∧ g l < 1) →
     let A := fun l => b l • P (l + 1) + g l • P (l + 2)
     (∀ l, P l ∈ V) → (∀ l, A l ∈ V) → (∀ v ∈ V, v ∈ convexHull ℝ (Set.range P ∪ Set.range A) ∨ ∃ c : Fin 3 → ℝ, (∀ l, 0 < c l) ∧ ∑ l, c l < 1 ∧ v = ∑ l, c l • P l) → ¬ IsLocallyRupert V →
@@ -12950,22 +12951,26 @@ def ShapeRulesForATipAndTwoTriangles : Prop :=
       (1 < q j i → q j i < 1 + c i * R j → b j i < ∑ m, b j m * q j m → q k i * R j < q j i * R k) ∧
       (q i j < q j j → c k * (R j - R i) < q j k - q i k → q i j * R k < q k j * R i)
 
-/-- **Six vertices with four large coefficients, for every tip.** The six vertices `P l` and `A l = b l • P (l + 1) + g l • P (l + 2)` and the tip `∑ l, c l • P l` are as in `TipsOfSixVertices`. The indices are modulo `3`. Suppose that both coefficients of one vertex `A j` are at least `1`. Suppose also that one of the following is true:
-* The coefficient of `A (j + 1)` at `P (j + 2)` and the coefficient of `A (j + 2)` at `P (j + 1)` are larger than `1`.
-* Both coefficients of `A j` are larger than `1`, the coefficients of the two other `A l` at `P j` are at least `1`, and one of these two is larger than `1`.
+/-- **Six vertices with a reciprocal pair of large coefficients, for every tip.** The six vertices `P l` and `A l = b l • P (l + 1) + g l • P (l + 2)` and the tip `∑ l, c l • P l` are as in `TipsOfSixVertices`. The indices are modulo `3`. Suppose that the coefficient of `A j` at `P (j + 1)` and the coefficient of
+`A (j + 1)` at `P j` are both larger than `1`. Then the solid is locally Rupert. The other four coefficients are arbitrary, the tip is any possible tip, and the lengths and angles are arbitrary.
 
-Then the solid is locally Rupert. The tip is any possible tip, and the lengths and angles are arbitrary.
+An example is `A 0 = 2 • P 1 + (1/2) • P 2`, `A 1 = (1/2) • P 2 + 2 • P 0`, `A 2 = (3/4) • P 0 + (3/4) • P 1`, with `j = 0`, for any independent `P l`. A tip is `(P 0 + P 1 + P 2) / 4`.
 
-An example for the first case is `A 0 = P 1 + P 2`, `A 1 = 2 • P 2 + (1/2) • P 0`, `A 2 = (1/2) • P 0 + 2 • P 1`. An example for the second case is `A 0 = 2 • P 1 + 2 • P 2`, `A 1 = (1/2) • P 2 + P 0`, `A 2 = (3/2) • P 0 + (1/2) • P 1`. In both cases `j = 0`, and `c l = 1/4` gives a tip.
+So if a solid of this kind is not locally Rupert and no coefficient is equal to `1`, then at most three coefficients are larger than `1`, at most one for each pair of indices. If there are three, they do not form a cycle, by `SixVerticesWithThreeLargeCoefficientsAreLocallyRupert`.
 
-Why: Write `E l m` for the coefficient of `A l` at `P m`, and let `i`, `j`, `k` be the three indices. The first rule in `ShapeRulesForATipAndTwoTriangles` does not depend on the tip: If `1 < E j i`, and `E i j` and `E k j` are at least `1` and not both `1`, and the solid is not locally Rupert, then `E i j * (E k i - 1) < E k j * (E i k - 1)`. Suppose that it is not locally Rupert.
-* In the second case, use this for the edge from `P i` to `A j` and for the edge from `P k` to `A j`. The two inequalities contradict each other.
-* In the first case, use it for the edge from `P i` to `A k`. This gives `E i k * (E j i - 1) < E j k * (E i j - 1)`, so `1 < E i j`. Now `i` has the properties of `j` in the second case. -/
-def SixVerticesWithFourLargeCoefficientsAreLocallyRupert : Prop :=
+Why: Let `i`, `j`, `k` be the three indices, and write `e l m` for the coefficient of `A l` at `P m`. So `1 < e i j` and `1 < e j i`. Suppose that the solid is not locally Rupert.
+* Look along the edge from `P i` to `A j` and along the edge from `P j` to `A i`. For at least one of them the shadow is a quadrilateral with the corners `P i`, `P k`, `A i`, `A k`, or `P j`, `P k`, `A j`, `A k`, because `1 < e k i + e k j`. Exchange `i` and `j` such that it is the first one. By the first rule in `ShapeRulesForATipAndTwoTriangles`, `e i j * (e k i - 1) < e k j * (e i k - 1)`.
+* If `1 ≤ e k i`, then `1 < e i k`. So both coefficients of `A i` and both coefficients at `P i` are large. Then use the same rule for the two edges from `P j` and from `P k` to `A i`. The two inequalities contradict each other. So `e k i < 1`.
+* Look in the direction `P k`, with a small tilt. The outline is `P k`, `A i`, `A k`, `A j`, or a triangle without `A k`. The inequality above says that the diagonal from `A i` to `A j` is the higher one. So `A i` and `A j` are at least as high as `P k`.
+* Suppose that `e i k < 1`. If `1 < e j k`, or if `e j k = 1` and `e k j ≤ 1`, the two cases at the beginning of the next point apply, with `i` and `j` exchanged where needed. Otherwise look along the edge from `P k` to `A i`, such that `A i` hides `P k`. The outline is `P i`, `P j`, `A i`, `A j`, and the tip can be a corner between `P i` and `P j`. The views in the directions `P i`, `P j`, `P k` show that `P i` and `P k` are not lower than the origin and that `P j` is higher than `P k`. It follows that `A i` is higher than
+`P j`, that `A j` is not lower than `P i`, and that the tip is lower than `P i` or `P j`. So the only possible peaks are `A i` and `A j`, which are neighbors. There is one hill, a contradiction.
+* Suppose that `1 ≤ e i k`. If `e k j ≤ 1`, this is `SixVerticesWithAnAnsweredLargeRowAreLocallyRupert`. If `1 < e k j` and `1 < e j k`, then both coefficients of `A j` and both coefficients at `P j` are large, and this is a contradiction as before. So let `1 < e k j` and `e j k ≤ 1`. Then the shadow along the edge from `P j` to `A i` cannot be a quadrilateral, and this
+implies `e i k * (e j i - 1) < e j k * (e i j - 1)`. Now look at the views between `P j` and `P i` where the face `P k`, `A i`, `A j` is hidden and the face `P j`, `A i`, `A k` is visible. If there is one, then `P i` is not lower than `A j` there, and this contradicts the inequalities for the directions `P k` and `P j`. If there is none, then the shadow along the edge from `P j` to `A k` is a quadrilateral,
+and the rule for this edge says `e j k * (e i j - 1) < e i k * (e j i - 1)`, a contradiction. -/
+def SixVerticesWithAReciprocalLargePairAreLocallyRupert : Prop :=
   ∀ (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ) (j : Fin 3), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) →
     (∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) < b (l + 1) * g (l + 2)) → (∀ l, 0 < c l) → ∑ l, c l < 1 →
-    1 ≤ b j → 1 ≤ g j →
-    (1 < b (j + 1) ∧ 1 < g (j + 2) ∨ 1 < b j ∧ 1 < g j ∧ 1 ≤ g (j + 1) ∧ 1 ≤ b (j + 2) ∧ (1 < g (j + 1) ∨ 1 < b (j + 2))) →
+    1 < b j → 1 < g (j + 1) →
     IsLocallyRupert (Finset.univ.image P ∪ Finset.univ.image (fun l => b l • P (l + 1) + g l • P (l + 2)) ∪ {∑ l, c l • P l})
 
 /-- **A view along an edge from a narrow vertex to an apex.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. The pentagon does not have to be flat. Suppose that:
@@ -12988,5 +12993,82 @@ def BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert : Prop :=
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
 end EdgeShadowRules
+
+section EarlyWall
+
+/-! ## A view in the plane of a face, and a view behind a vertex
+
+The words are those of the section `HeightsInAFacePlane`. The hypotheses are signs of faces in views and one inequality for coordinates. -/
+
+open scoped RealInnerProductSpace
+
+/-- **A bipyramid that is locally Rupert because of a view behind a vertex.** Suppose that:
+* The plane of `1`, `5`, `6` separates `4` from `2` and `3`. (It always separates `0` from `2`.)
+* The view `w = r • (x 5 - x 1) - (x 2 - x 1)` is in the plane of the face `125`. The face `346` is seen from the side in it, `345` is hidden, and `016` is visible. In the view `x 1 - x 5` along the edge `15`, the face `346` is hidden.
+* The numbers `a`, `b`, `m` are coordinates of `6`, and `i`, `d`, `f` are coordinates of `4`: `x 6 - x 1 = a • (x 0 - x 1) + b • (x 2 - x 1) - m • (x 5 - x 1)` and `x 4 - x 1 = i • (x 6 - x 1) - d • (x 2 - x 1) + f • (x 5 - x 1)`.
+* The view `v = (x 0 - x 1) + ρ • (x 5 - x 1)` with `ρ ≥ 0` is a limit of views in which the outline is a quadrilateral with the corners `0`, `5`, `6`, and the diagonal `56` is in front. This is the condition with the two cases below: The fourth corner is `3` or `2`. For `ρ = 0` this is the view along the side `01`.
+* The view `u = (x 2 - x 1) - h • (x 6 - x 1) - k • (x 5 - x 1)` with `h, k ≥ 0` is a limit of views in which the four faces at `0` are hidden and all other faces are visible. (Only four of the signs are in the list below, because the others follow.)
+* `(a - 1) * d ≤ (1 - i) * h * b ^ 2`. So it is best to choose `h` as large as possible.
+
+Then the image of the solid under every linear bijection is locally Rupert. So this is true for every choice of the lengths and angles.
+
+Why: Suppose that an image is not locally Rupert. In the following, the numbers are the names of the vertices of this image. By `HeightsInTheViewsInAFacePlane`, the foot of `2` on the line `15` is not before the wall `r`, the angle at the edge `15` between the face `125` and the plane `156` is at least 90 degrees, and in the direction from `1` to `5`, `6` is at least as high as `1`, and `0` is at least as high as `6`.
+Let `P` and `N` be the shadows of `6 - 1` and of `a • (0 - 1)` along the edge `15`. The shadow of `b • (2 - 1)` is `P - N`, so the angle says that `⟪P, P⟫ ≤ ⟪P, N⟫`. There are two quadrilateral outlines.
+In the view `v`, `5` and `6` are at least as high as `0`. The first of these says that the foot of `0` on the line `15` is before `5`. The second one gives `⟪N, N⟫ ≤ a * ⟪P, N⟫`, and even a little more.
+In the view `u`, `6` is at least as high as `4`. In the direction from `1` to `5`, the view `u` is positive, and `4` is higher than `6`. So the shadows of `u` and of `6 - 4` have a positive product. With the inequality for the angle this gives `(d + b * (1 - i) * (h * b)) * ⟪P, N⟫ < d * ⟪N, N⟫`.
+Together, `d + b * (1 - i) * (h * b) < a * d`. This is the opposite of the last hypothesis.
+
+An example is given by the points `(1, -3, 5)`, `(0, 0, 0)`, `(0, 4, 0)`, `(2, 1, 2)`, `(1, -2, 5)`, `(0, 0, 4)`, `(4, 0, 0)`, with `r = 4 / 7`, `a = 4`, `b = 3`, `m = 5`, `i = 1 / 4`, `d = 1 / 2`, `f = 5 / 4`, `ρ = 0`, `h = k = 1 / 4`. The last inequality is `3 / 2 ≤ 27 / 16`.
+There `BipyramidWithAnEarlyWallIsLocallyRupert` can't be used with these names of the vertices, because `045` is visible in the view with `k = 0` in which `346` is seen from the side. -/
+def BipyramidWithAViewBehindAVertexIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (r a b m i d f h k ρ : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    let o := fun i => det3 (x i - x 1) (x 5 - x 1) (x 6 - x 1)
+    0 < o 2 * o 3 → o 2 * o 4 < 0 →
+    -- the wall of `346`
+    let w := r • (x 5 - x 1) - (x 2 - x 1)
+    ⟪V 3, w⟫ = 0 → ⟪U 3, w⟫ < 0 → 0 < ⟪V 0, w⟫ → ⟪V 3, x 1 - x 5⟫ < 0 →
+    -- the coordinates of `6` and `4`
+    x 6 - x 1 = a • (x 0 - x 1) + b • (x 2 - x 1) - m • (x 5 - x 1) →
+    x 4 - x 1 = i • (x 6 - x 1) - d • (x 2 - x 1) + f • (x 5 - x 1) →
+    -- the view along the side `01`, or a view near it
+    let v := (x 0 - x 1) + ρ • (x 5 - x 1)
+    let e := det3 (x 1 - x 0) (x 5 - x 0) (x 6 - x 0)
+    0 ≤ ρ →
+    (⟪U 2, v⟫ < 0 ∧ ⟪V 2, v⟫ < 0 ∧ 0 ≤ ⟪U 3, v⟫ ∧ 0 < e * det3 (x 3 - x 0) (x 5 - x 0) (x 6 - x 0)) ∨
+      (0 ≤ ⟪U 2, v⟫ ∧ 0 ≤ ⟪V 2, v⟫ ∧ 0 < e * det3 (x 2 - x 0) (x 5 - x 0) (x 6 - x 0)) →
+    -- the view in which the faces at `0` are hidden
+    let u := (x 2 - x 1) - h • (x 6 - x 1) - k • (x 5 - x 1)
+    0 ≤ h → 0 ≤ k → ⟪U 0, u⟫ < 0 → ⟪U 4, u⟫ ≤ 0 → ⟪V 4, u⟫ ≤ 0 → 0 ≤ ⟪V 3, u⟫ →
+    (a - 1) * d ≤ (1 - i) * h * b ^ 2 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+/-- **A bipyramid with an early wall.** This is the simplest case of `BipyramidWithAViewBehindAVertexIsLocallyRupert`: `k = 0`, and the face `346` is seen from the side in the view `u = (x 2 - x 1) - h • (x 6 - x 1)`. This view is in the plane of the face `126`. The face `015` is hidden in it, and `045` is not visible. The other hypotheses are the same.
+
+Why: `346` is more visible than `046` in the views with `k ≤ r`, so `046` is hidden in `u`. From the coordinates of `4` it follows that `h` is positive.
+
+An example is given by the points `(1, -3, 1)`, `(0, 0, 0)`, `(0, 3, 0)`, `(2, 2, 1)`, `(1, -1, 3)`, `(0, 0, 3)`, `(3, 0, 0)`, with `r = 1 / 5`, `a = b = 3`, `m = 1`, `i = d = 1 / 3`, `f = 1`, `ρ = 0`, `h = 1 / 7`. The last inequality is `2 / 3 ≤ 6 / 7`. -/
+def BipyramidWithAnEarlyWallIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (r a b m i d f h ρ : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    let o := fun i => det3 (x i - x 1) (x 5 - x 1) (x 6 - x 1)
+    0 < o 2 * o 3 → o 2 * o 4 < 0 →
+    let w := r • (x 5 - x 1) - (x 2 - x 1)
+    ⟪V 3, w⟫ = 0 → ⟪U 3, w⟫ < 0 → 0 < ⟪V 0, w⟫ → ⟪V 3, x 1 - x 5⟫ < 0 →
+    x 6 - x 1 = a • (x 0 - x 1) + b • (x 2 - x 1) - m • (x 5 - x 1) →
+    x 4 - x 1 = i • (x 6 - x 1) - d • (x 2 - x 1) + f • (x 5 - x 1) →
+    let v := (x 0 - x 1) + ρ • (x 5 - x 1)
+    let e := det3 (x 1 - x 0) (x 5 - x 0) (x 6 - x 0)
+    0 ≤ ρ →
+    (⟪U 2, v⟫ < 0 ∧ ⟪V 2, v⟫ < 0 ∧ 0 ≤ ⟪U 3, v⟫ ∧ 0 < e * det3 (x 3 - x 0) (x 5 - x 0) (x 6 - x 0)) ∨
+      (0 ≤ ⟪U 2, v⟫ ∧ 0 ≤ ⟪V 2, v⟫ ∧ 0 < e * det3 (x 2 - x 0) (x 5 - x 0) (x 6 - x 0)) →
+    let u := (x 2 - x 1) - h • (x 6 - x 1)
+    ⟪V 3, u⟫ = 0 → ⟪U 0, u⟫ < 0 → ⟪U 4, u⟫ ≤ 0 →
+    (a - 1) * d ≤ (1 - i) * h * b ^ 2 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+end EarlyWall
 
 end MinimalityExtra

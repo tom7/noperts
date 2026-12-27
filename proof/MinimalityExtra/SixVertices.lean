@@ -10,6 +10,7 @@ The solid is `tipAndTwoTriangles p q`. Let `s = 1 - ∑ m, c m`, and suppose tha
 - `coef q c i j` is `q i j - c j * R i`. `chart`: `A i + C = coef q c i j • P j + coef q c i k • P k`.
 - `cycle_row`: the heights in the direction `P k`, if a coefficient is large. `numbers`: these inequalities contradict each other. `cycle_every`: three large coefficients in a cycle, for all lengths and angles, also for lower tips (`Every`).
 - `small_row`: the heights in the direction `P k` for small coefficients. `tilt`: the same after a tilt. `acute`: the products of the `P l` are positive.
+- `sum_of_closed`: `1 < b l + g l` for all `l` follows from the condition on the six vertices.
 - `faces`: the nine faces, from the coefficients at the common point. `tips`: all possible tips. `closed`: the condition on the six vertices, from the nine faces.
 - `one_tip`: finitely many tips are in the solid with one tip near the common point.
 -/
@@ -38,6 +39,10 @@ theorem coef_sum (S : Shape q n c) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ 
   have e : ∑ m, q i m = q i i + q i j + q i k := sum_three hij hjk hik _
   rw [coef, coef, sum_three hij hjk hik c]
   linear_combination e - d
+
+/-- If one coefficient is at least `1`, the three planes meet in one point on the correct side of the tip. -/
+theorem sum_lt (S : Shape q n c) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (h1 : 1 ≤ coef q c i j) : ∑ m, c m < 1 :=
+  sub_pos.1 (pos_of_mul_pos_left (by rw [coef_sum S hij hjk hik]; linarith [coef_pos S hik]) (Shape.R_pos S i).le)
 
 theorem chart (S : Shape q n c) (hs : ∑ m, c m < 1) (hC : C = (1 - ∑ m, c m)⁻¹ • ∑ m, c m • p m) (hP : ∀ l, P l = p l + C) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) :
     ∑ m, q i m • p m + C = coef q c i j • P j + coef q c i k • P k := by
@@ -389,9 +394,27 @@ theorem rows_pos (hb : ∀ l, 0 < b l) (hg : ∀ l, 0 < g l) {l m : Fin 3} (h : 
   rw [rows, ite_eq_right h]; split_ifs
   exacts [hb l, hg l]
 
+/-- The two inequalities that contain `(p, q)`, a row of coefficients, say that its sum is larger than `1`. -/
+theorem one_lt_of_closed {a b u v p q : ℝ} (ha : 0 < a) (hb : 0 < b) (hu : 0 < u) (hv : 0 < v) (hp : 0 < p) (hq : 0 < q) (h1 : a * v * (1 - p) + u * q * (1 - b) < v * q) (h2 : v * p * (1 - a) + b * u * (1 - q) < p * u) : 1 < p + q := by
+  by_contra! H
+  have k1 : (a - 1) * v < (b - 1) * u := lt_of_mul_lt_mul_left (by linarith [mul_nonneg (mul_pos ha hv).le (sub_nonneg.2 H)]) hq.le
+  have k2 : (b - 1) * u < (a - 1) * v := lt_of_mul_lt_mul_left (by linarith [mul_nonneg (mul_pos hb hu).le (sub_nonneg.2 H)]) hp.le
+  exact lt_asymm k1 k2
+
+/-- **The points `A l` are on the outer side of the plane of the `P l`.** This follows from the other condition on the six vertices. -/
+theorem sum_of_closed (hb : ∀ l, 0 < b l) (hg : ∀ l, 0 < g l) (hcl : ∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) < b (l + 1) * g (l + 2)) (l : Fin 3) : 1 < b l + g l := by
+  have e : ∀ l : Fin 3, l + 1 + 1 = l + 2 ∧ l + 1 + 2 = l ∧ l + 2 + 1 = l ∧ l + 2 + 2 = l + 1 := by decide
+  obtain ⟨e1, e2, e3, e4⟩ := e l
+  have h1 := hcl (l + 1)
+  have h2 := hcl (l + 2)
+  rw [e1, e2] at h1
+  rw [e3, e4] at h2
+  exact one_lt_of_closed (hb _) (hg _) (hg _) (hb _) (hb _) (hg _) h1 h2
+
 /-- **The nine faces, from the six vertices and the tip.** -/
-theorem faces (hb : ∀ l, 0 < b l) (hg : ∀ l, 0 < g l) (ha : ∀ l, 1 < b l + g l) (hcl : ∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) < b (l + 1) * g (l + 2)) (hc : ∀ l, 0 < c l) (hs : ∑ m, c m < 1) :
+theorem faces (hb : ∀ l, 0 < b l) (hg : ∀ l, 0 < g l) (hcl : ∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) < b (l + 1) * g (l + 2)) (hc : ∀ l, 0 < c l) (hs : ∑ m, c m < 1) :
     HasFacesAroundTheTip (tipRows b g c) (fun i => move c (sides b g i)) c := by
+  have ha := sum_of_closed hb hg hcl
   have a0 : ∀ l, 0 < (b l + g l - 1) / (1 - ∑ m, c m) := fun l => div_pos (by linarith [ha l]) (sub_pos.2 hs)
   have le : ∀ i l, sides b g i l ≤ 1 := fun i l => by
     by_cases h : i = l
@@ -558,7 +581,7 @@ theorem _root_.MinimalityExtra.sixVerticesWithThreeLargeCoefficientsAreLocallyRu
   obtain ⟨c, c0, cs, h⟩ := one_tip (fun l => Set.mem_union_left _ (Set.mem_range_self l)) h3
   have b0 : ∀ l, 0 < b l := fun l => one_pos.trans_le (hb l)
   have g0 := fun l => (hg l).1
-  have F := faces (b := b) (g := g) (c := c) b0 g0 (fun l => by linarith [hb l, g0 l]) (fun l => by
+  have F := faces (b := b) (g := g) (c := c) b0 g0 (fun l => by
     have a := mul_nonneg (mul_pos (b0 l) (b0 (l + 1))).le (sub_nonneg.2 (hb (l + 2)))
     have a' := mul_pos (g0 (l + 2)) (sub_pos.2 (small_product hb hg l))
     linarith) c0 cs
@@ -570,13 +593,14 @@ theorem _root_.MinimalityExtra.sixVerticesWithThreeLargeCoefficientsAreLocallyRu
 
 theorem _root_.MinimalityExtra.tipsOfSixVertices : TipsOfSixVertices := by
   intro P b g c hP h hcl T
-  refine ⟨fun ⟨q, n, d, hI, hA, F⟩ => (tips (fun l => (h l).2.2) hI hA (shape_of F)).1, fun ⟨c0, cs⟩ => ?_⟩
-  exact ⟨_, _, c, independent hP cs.ne, tipRows_vec cs.ne, faces (fun l => (h l).1) (fun l => (h l).2.1) (fun l => (h l).2.2) hcl c0 cs⟩
+  have hb := fun l => (h l).1
+  have hg := fun l => (h l).2
+  exact ⟨fun ⟨q, n, d, hI, hA, F⟩ => (tips (sum_of_closed hb hg hcl) hI hA (shape_of F)).1, fun ⟨c0, cs⟩ => ⟨_, _, c, independent hP cs.ne, tipRows_vec cs.ne, faces hb hg hcl c0 cs⟩⟩
 
 theorem _root_.MinimalityExtra.anglesAtTheCommonPointOfThreePlanesAreAcute : AnglesAtTheCommonPointOfThreePlanesAreAcute := by
   intro P b g V hP h hcl small A h1 h2 h3 hN l m hlm
   obtain ⟨c, c0, cs, hc⟩ := one_tip (fun l => Set.mem_union_left _ (Set.mem_range_self l)) h3
-  have F := faces (fun l => (h l).1) (fun l => (h l).2.1) (fun l => (h l).2.2) hcl c0 cs
+  have F := faces (fun l => (h l).1) (fun l => (h l).2) hcl c0 cs
   refine acute (C := ∑ m, c m • P m) (independent hP cs.ne) (shape_of F) (fun hE => hN (of_every cs.ne hE h1 h2 hc)) cs ?_ (fun l => (sub_add_cancel _ _).symm) (fun l m _ => ?_) hlm
   · have : ∑ l, c l • (P l - ∑ m, c m • P m) = (1 - ∑ l, c l) • ∑ m, c m • P m := by
       simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, sub_smul, one_smul]

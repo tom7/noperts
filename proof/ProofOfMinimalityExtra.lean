@@ -206,6 +206,7 @@ public import MinimalityExtra.LargeCycleMotion
 public import MinimalityExtra.SixVertices
 public import MinimalityExtra.EdgeShadowRules
 public import MinimalityExtra.ThreeLargeEntries
+public import MinimalityExtra.ReciprocalPair
 public import MinimalityExtra.TwoEdgeViews
 public import MinimalityExtra.KiteShadow
 public import MinimalityExtra.TrapezoidShadow
@@ -218,6 +219,7 @@ public import MinimalityExtra.LinearMotion
 public import MinimalityExtra.LinearMotionSlopes
 public import MinimalityExtra.LinearMotionInACell
 public import MinimalityExtra.NineInequalities
+public import MinimalityExtra.EarlyWall
 public import MinimalityExtra.WallsInTheOtherOrder
 public import MinimalityExtra.ThreeWalls
 public import MinimalityExtra.FourWalls
@@ -4274,22 +4276,15 @@ example : MinimalityExtra.AnglesAtTheCommonPointOfThreePlanesAreAcute := Minimal
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SixVertices.closed
 
 example : MinimalityExtra.ShapeRulesForATipAndTwoTriangles := MinimalityExtra.shapeRulesForATipAndTwoTriangles
-example : MinimalityExtra.SixVerticesWithFourLargeCoefficientsAreLocallyRupert := MinimalityExtra.sixVerticesWithFourLargeCoefficientsAreLocallyRupert
 example : MinimalityExtra.BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert := MinimalityExtra.bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert
 /-- info: 'MinimalityExtra.shapeRulesForATipAndTwoTriangles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shapeRulesForATipAndTwoTriangles
-/-- info: 'MinimalityExtra.sixVerticesWithFourLargeCoefficientsAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesWithFourLargeCoefficientsAreLocallyRupert
 /-- info: 'MinimalityExtra.bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert
 /-- info: 'MinimalityExtra.EdgeShadowRules.top_exists' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EdgeShadowRules.top_exists
 /-- info: 'MinimalityExtra.EdgeShadowRules.ruleRows_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EdgeShadowRules.ruleRows_all
-/-- info: 'MinimalityExtra.EdgeShadowRules.pair_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EdgeShadowRules.pair_all
-/-- info: 'MinimalityExtra.EdgeShadowRules.column_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EdgeShadowRules.column_all
 /-- info: 'MinimalityExtra.EdgeShadowRules.exC_all' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EdgeShadowRules.exC_all
 
@@ -4318,3 +4313,31 @@ example : MinimalityExtra.TricappedWithNineInequalitiesIsLocallyRupert := Minima
 #guard_msgs (whitespace := lax) in #print axioms Minimality.NineInequalities.isLocallyRupert_of_nine'
 /-- info: 'Minimality.NineInequalities.isLocallyRupert_of_thirteen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.NineInequalities.isLocallyRupert_of_thirteen
+
+example : MinimalityExtra.SixVerticesWithAReciprocalLargePairAreLocallyRupert := MinimalityExtra.sixVerticesWithAReciprocalLargePairAreLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesWithAReciprocalLargePairAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesWithAReciprocalLargePairAreLocallyRupert
+/-- info: 'MinimalityExtra.ReciprocalPair.two_large' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ReciprocalPair.two_large
+/-- info: 'MinimalityExtra.ReciprocalPair.pair_and_ones' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ReciprocalPair.pair_and_ones
+
+-- A bipyramid with a view in a face plane and a view behind a vertex.
+example : MinimalityExtra.BipyramidWithAViewBehindAVertexIsLocallyRupert := MinimalityExtra.bipyramidWithAViewBehindAVertexIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAViewBehindAVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAViewBehindAVertexIsLocallyRupert
+example : MinimalityExtra.BipyramidWithAnEarlyWallIsLocallyRupert := MinimalityExtra.bipyramidWithAnEarlyWallIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAnEarlyWallIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAnEarlyWallIsLocallyRupert
+/-- info: 'MinimalityExtra.EarlyWall.no_room_vectors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EarlyWall.no_room_vectors
+/-- info: 'MinimalityExtra.EarlyWall.compare' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EarlyWall.compare
+/-- info: 'MinimalityExtra.EarlyWall.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EarlyWall.ex_isLocallyRupert
+/-- info: 'MinimalityExtra.EarlyWall.ex'_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EarlyWall.ex'_isLocallyRupert
+/-- info: 'MinimalityExtra.EarlyWall.ex'_visible' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EarlyWall.ex'_visible
+/-- info: 'MinimalityExtra.FourWalls.Early.row_side' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.FourWalls.Early.row_side
