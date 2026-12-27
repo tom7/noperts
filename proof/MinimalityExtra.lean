@@ -9150,6 +9150,78 @@ def TwoSignsForCoordinatesBelowOne : Prop :=
       (W j * q i j < W k * q i k ∨ W k * (1 - q i k) * q j k + W i * q i i * (1 - q j i) < W j * q i j * q j j) →
       IsLocallyRupert (Finset.univ.image x)
 
+/-- **Two signs and one product at a right-angled tip.** This is `TwoSignsForCoordinatesBelowOne` with `≤` in place of `<` in the first of the two inequalities. The solid has the type of the Septopert, with all ten faces and right angles at the tip, and
+`q i l < 1` for `i ≠ l`. The number `W l` is the squared length of the edge from the tip to `x l`. Take one of the six orders `i`, `j`, `k` of the edges at the tip. Suppose:
+- The direction from `x k` to `x j` has positive products with the outer normals `m` and `n` of two faces, the one that contains only `x i` of the triangle `x 0`, `x 1`, `x 2`, and the face `x 3`, `x 4`, `x 5`.
+- `W j * q i j ≤ W k * q i k`, or `W k * (1 - q i k) * q j k + W i * q i i * (1 - q j i) < W j * q i j * q j j`.
+
+Then the solid is locally Rupert. The first inequality says that in the direction from `x k` to `x j`, the vertex `x (3 + i)` is not higher than the tip. In the case of equality, the edge from the tip to `x (3 + i)` is perpendicular to the edge from `x j` to `x k`.
+The two signs must be strict: If a mirror exchanges the edges `j` and `k`, then both products are zero, and equality holds.
+
+Why: Only the case of equality is new. Let `B l = x l` and `A l = x (3 + l)`. In the direction `B j - B k`, the tip, `B i` and `A i` have the same height. Take the view `(B j - T) - e (B i - T) - (1 + r e) (B k - T)` from the tip `T`, with a small `e > 0`. The outline is the pentagon tip, `B i`, `A j`, `A i`, `B k`.
+The vertex `B i` is lower than the tip, and it is the farthest corner from the line through the tip and `B k`, because `q j i < 1`. So `LevelLineOfRimIsLocallyRupert` applies, if `A i` is lower than `B i`. This is true if `W i * (1 - q i i) < r * W k * q i k`. The outline is this pentagon
+if `r * q i i < q i j + q i k - 1`. There is such a number `r` if `W i * q i i * (1 - q i i) < W k * q i k * (q i j + q i k - 1)`. This inequality is not a hypothesis, because it follows from `PiercingNumbersAndLengthsForCoordinatesBelowOne` and `AltitudesForCoordinatesBelowOne` if
+the solid is not locally Rupert. -/
+def TwoSignsAndOneProductForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (W : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ m n, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) m → IsOuterNormal x {3, 4, 5} n →
+      0 < ⟪m, ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] k⟫ → 0 < ⟪n, ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] k⟫ →
+      (W j * q i j ≤ W k * q i k ∨ W k * (1 - q i k) * q j k + W i * q i i * (1 - q j i) < W j * q i j * q j j) →
+      IsLocallyRupert (Finset.univ.image x)
+
+/-- **A vertex over the foot of an altitude, or beyond it.** The solid is as in `TwoSignsAndOneProductForCoordinatesBelowOne`. The numbers `c l` are the piercing numbers of `ThreeStripsAtTheTip`, and their sum is `1`. If the solid is not locally Rupert, then the tip is straight over the orthocenter
+of the triangle `x 0`, `x 1`, `x 2`, and the planes through the sides of this triangle and `x 3`, `x 4`, `x 5` are the walls of a right prism. For the order `i`, `j`, `k`, the inequality `q i j * c k ≤ q i k * c j` says that `x (3 + i)` is over the foot of the altitude from `x i`, or over a point of the line
+through `x j` and `x k` on the side of `x k` of this foot. If also the direction from `x k` to `x j` has positive products with the two normals, then the solid is locally Rupert. The lengths of the edges at the tip do not occur.
+
+Why: Since the sum is `1`, the inequalities `W i * c i ≤ W k * (1 - c i - c j)` of `PiercingNumbersAndLengthsForCoordinatesBelowOne` for all orders say that the products `W l * c l` are equal. So `W j * q i j ≤ W k * q i k`, and `TwoSignsAndOneProductForCoordinatesBelowOne` applies. -/
+def VertexOverTheFootOfAnAltitudeForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R c : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → (∀ i, c i = q i i / R i) → (∀ i l, i ≠ l → q i l < 1) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → ∑ l, c l = 1 →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ m n, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) m → IsOuterNormal x {3, 4, 5} n →
+      0 < ⟪m, ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] k⟫ → 0 < ⟪n, ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] k⟫ → q i j * c k ≤ q i k * c j →
+      IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two opposite right-angled corners.** The solid is as in `TwoSignsAndOneProductForCoordinatesBelowOne`: It has the type of the Septopert, with right angles at the tip `T = x 6`, and `q i l < 1` for `i ≠ l`. Suppose that the products `q i l * W l` for `i ≠ l` have one value `D`. This is the inner product of the edges from `T`
+to `x (3 + i)` and to `x l`. In other words, there is a point `Q` on the line through `T` that is perpendicular to the plane of `x 0`, `x 1`, `x 2`, and `x (3 + i) = Q - t i (x i - T)`. So the triangle `x 3`, `x 4`, `x 5` is seen from `Q` at right angles, and the three edges at `Q` are parallel to those
+at `T`. The number `t i` is `q j i - q i i`, for any `j ≠ i`.
+- If the numbers `t i` are not all equal, then the solid is locally Rupert.
+- If the solid is not Rupert, then it is in the family of the Septopert: The three edges at the tip have the same length, and the numbers `q i i` are equal.
+
+Why: Each vertex `x (3 + i)` is in the direction `x j - x k` at the same height as the tip, so equality holds in the first inequality of `TwoSignsAndOneProductForCoordinatesBelowOne`. Since `x (3 + j)` and `x (3 + k)` are in the face at `x i`, the products of its normal with the edges to `x j` and `x k` have the ratio `t k : t j`.
+The same is true for the normal of `x 3`, `x 4`, `x 5`. So for `t j < t k` both signs are right. If the `t i` are equal, then the two triangles are parallel, and `TwoParallelTrianglesAreRupertOrSymmetric` applies. -/
+def OppositeRightAngledCornersAreRupertOrSymmetric : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (W : Fin 3 → ℝ) (D : ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → (∀ l, W l = ‖![x 0, x 1, x 2] l - x 6‖ ^ 2) → (∀ i l, i ≠ l → q i l * W l = D) →
+    ((∃ i j, i ≠ j ∧ q j i - q i i ≠ q i j - q j j) → IsLocallyRupert (Finset.univ.image x)) ∧
+      (¬ IsRupert (Finset.univ.image x) → (W 0 = W 1 ∧ W 1 = W 2) ∧ q 0 0 = q 1 1 ∧ q 1 1 = q 2 2)
+
+/-- **Three vertices over the feet of the altitudes.** The solid is as in `VertexOverTheFootOfAnAltitudeForCoordinatesBelowOne`, with `c 0 + c 1 + c 2 = 1`, and each of `x 3`, `x 4`, `x 5` is over the foot of an altitude of the triangle `x 0`, `x 1`, `x 2`: `q i j * c k = q i k * c j`. Let `s i = R i * (1 - c i)`. This is also
+`q i j + q i k - 1`. The six numbers `c i`, `s i` with one equation determine the solid up to the lengths at the tip. Suppose that the solid is not locally Rupert.
+- For each order `i`, `j`, `k`: If `s k * c k < s j * c j`, then `c j * (s i + s j - s k) ≤ c k * (s i + s k - s j)`.
+- If `c k ≤ c j` and `s k ≤ s j`, then both are equalities. So the vertex with the larger `c` has the smaller `s`. In particular, if the three `c i` are equal, then the three `R i` are equal, too. This is the family of the Septopert, because then the three edges at the tip have the same length.
+- If `q i l = D * c l` for all `i ≠ l` with one number `D`, then the three `c i` are equal and the three `R i` are equal. This is the case of `OppositeRightAngledCornersAreRupertOrSymmetric`.
+
+The first inequality can be true for all six orders if the `c i` are not equal, for instance for `c = (17, 16, 15) / 48` and `s = (253, 264, 275) / 480`. The statement does not decide these solids.
+
+Why: The normals of the faces can be computed. Up to positive factors, the products of the edge from `x k` to `x j` with the normals at `x i` and of `x 3`, `x 4`, `x 5` are `s j * c j - s k * c k` and `c j * (s i + s j - s k) - c k * (s i + s k - s j)`.
+If both are positive, then `VertexOverTheFootOfAnAltitudeForCoordinatesBelowOne` applies. -/
+def VerticesOverTheFeetOfTheAltitudesOfNopert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R c s : Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i, R i = ∑ j, q i j - 1) → (∀ i, c i = q i i / R i) → (∀ i l, i ≠ l → q i l < 1) →
+    (∀ i j, i ≠ j → ⟪![x 0, x 1, x 2] i - x 6, ![x 0, x 1, x 2] j - x 6⟫ = 0) → ∑ l, c l = 1 → (∀ i j k, i ≠ j → j ≠ k → i ≠ k → q i j * c k = q i k * c j) → (∀ i, s i = R i * (1 - c i)) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    (∀ i j k, i ≠ j → j ≠ k → i ≠ k → s k * c k < s j * c j → c j * (s i + s j - s k) ≤ c k * (s i + s k - s j)) ∧
+      (∀ j k, c k ≤ c j → s k ≤ s j → c k = c j ∧ s k = s j) ∧
+      ((∃ D : ℝ, ∀ i l, i ≠ l → q i l = D * c l) → (c 0 = c 1 ∧ c 1 = c 2) ∧ R 0 = R 1 ∧ R 1 = R 2)
+
 /-- **A view close to the direction of an edge of the triangle.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. The numbers `q i l` are the coordinates of `x 3`, `x 4`, `x 5` from the tip, in the basis of the three
 edges at the tip. The lengths and the angles are arbitrary. Let `B l = x l` and `A l = x (3 + l)`, and take one of the six orders `i`, `j`, `k`. The view is along `v = (B j - x 6) - t (B k - x 6)` with `0 < t ≤ 1`. For `t = 1` this is the direction of the edge from `B k` to
 `B j`, and for smaller `t` it turns toward the edge from the tip to `B j`. Suppose:
@@ -10468,6 +10540,62 @@ def LevelsInTheBasePlaneOfTricappedNoperts : Prop :=
     (0 ≤ 1 - d₂ + b₂₁ * (1 - d₃ / b₃₁) → 0 < 1 - d₃ + b₃₁ * (1 - d₂ / b₂₁) → ⟪y, y⟫ * ⟪z, w⟫ ≤ ⟪y, w⟫ * ⟪y, z⟫)
 
 end PathInTheBasePlane
+
+section ViewsAlongAHubFace
+
+/-! ## Views in the plane of the face `025`
+
+The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, as in `OuterFacesOfTricappedNoperts`. The vertex `0` is the *hub*, and `123` is the *base*. The numbers of the caps are those of `IsCapWithNumbers`. By symmetry each statement is true for six numberings. -/
+
+open scoped RealInnerProductSpace
+
+/-- **The products with a corner of the base.** Let `l`, `m`, `w` be the vectors from the hub to `1`, `2`, `3`. Suppose that the outer face `124` is closer to the hub than to `3` (`d₃ < 1`), and that `b₁₂ ≤ d₁` and `b₂₃ ≤ d₂`. (If a solid is not
+locally Rupert, then some numbering satisfies these two conditions.) If the solid is not locally Rupert, then `0 < m·w < l·w < w·w`. So the angle at the hub between `2` and `3` is acute, and the angle at `3` between the hub and `1` is acute. The fourth inequality is stronger than the third one, because `b₁₃ ≤ d₁`.
+
+If `b₁₃ = d₁` and `d₂ = 1`, then the proof does not work. In this case the faces `025` and `136` are parallel.
+
+For example, all conditions on the caps are true for the solid of `TricappedWithViewsAlongAHubFaceIsLocallyRupert`. So a linear image of it that is not locally Rupert satisfies the four inequalities. (We do not say that there is one.)
+
+Why: `m·w < l·w` follows from the views in the plane of the base, see `OuterFacesOfTricappedNoperts`. In the view along the edge from the hub to `3`, the cap `5` is not lower than `2`, and the cap `6` is not higher than `1` (`HeightsInTheViewAlongAHubEdge`). These are two bounds for `m·w`, one from above and one from below.
+We can assume that `1 ≤ d₂`, because of `TricappedWithTwoCloseOuterFacesIsLocallyRupert`. Then the two bounds contradict each other if `w·w ≤ l·w`, and the lower bound is positive if `l·w < w·w`. -/
+def TricappedNopertsHaveOrderedProductsWithACorner : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → d₃ < 1 → b₁₃ < d₁ ∨ 1 < d₂ → ¬ IsLocallyRupert (Finset.univ.image x) →
+    let g := fun i j => ⟪x i - x 0, x j - x 0⟫
+    0 < g 2 3 ∧ g 2 3 < g 1 3 ∧ g 1 3 < g 3 3 ∧ d₁ * (g 1 3 - g 2 3) < b₁₃ * (g 3 3 - g 2 3)
+
+/-- **Two comparisons in one view.** Let `l`, `m`, `w` be the vectors from the hub to `1`, `2`, `3`. Look along `u = (d₁ - b₁₃) d₂ m + (d₂ - 1) (b₁₃ w - d₁ l)`. If `1 < d₂`, this is the direction of the line in which the planes of the faces `025` and `136` meet. If `d₂ = 1`, it is the direction of the edge from the hub to `2`.
+If the corner `1` and the cap `4` are both higher than the corner `3` in this view, then the solid is locally Rupert. (The height of a vertex is its product with `u`.) Each of the two comparisons is one inequality, linear in the scalar products of `l`, `m`, `w`.
+
+The conditions for the numbers of the caps are:
+* `b₁₂ ≤ d₁` and `b₂₃ ≤ d₂`. If a solid is not locally Rupert, then some numbering satisfies them.
+* `d₃ < 1`: The outer face `124` is closer to the hub than to `3`. (If also `d₂ < 1`, then the comparisons are not needed, see `TricappedWithTwoCloseOuterFacesIsLocallyRupert`.)
+* `b₁₂ < b₃₂`.
+* `b₁₃ (d₂ + d₃ - 1) < d₁ d₃`. This says that there are views in the plane of the face `025` in which the face `124` is visible and the face `136` is hidden.
+
+For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(2,1,0)`, `(0,0,2)`, with the caps `4`, `5`, `6` at `(41,4,-2)/38`, `(6,7,10)/8`, `(-4,-5,4)/7`. The numbers are `d₁, b₁₂, b₁₃ = 2, 7/4, 5/4`, and `d₂, b₂₁, b₂₃ = 5/4, 3/2, 1/2`, and `d₃, b₃₁, b₃₂ = 1/2, 33/2, 2`.
+Then `u = (22,15,10)/16`, and the heights of `1`, `4`, `3` are `11/8`, `471/304`, `5/4`. For this solid with this numbering, the last conditions of `TricappedWithHillAtTheLevelOfACornerIsLocallyRupert`, `TricappedWithAnAcuteAngleIsLocallyRupert` and `TricappedWithTwoSimilarCapsIsLocallyRupert` are wrong.
+
+Why: Suppose that it is not locally Rupert. Then `1 ≤ d₂`. Look along `y m - l + (b₁₃ / d₁) w`, for a number `y`. These views are in the plane of the face `025`, and `3` is higher than the hub in all views that we need, because of `TricappedNopertsHaveOrderedProductsWithACorner`. The number `y` begins where the view is also in the plane of `124`. There `1` is not higher than `3`:
+After a small tilt the outline is `3, 1, 2, 5`, and the segment `23` is in front. At the end the view is `u`, and `1` and `4` are higher than `3`. Take the last view in which `1` or `4` has the height of `3`. There `5` is lower than `3`, or `4` is higher than `1`. Now go a little further, so that `1` and `4` are higher than `3`.
+There are three cases:
+* `5` is lower than `3`, and `2` is higher. Tilt the view so that the face `025` is visible. The outline is the hexagon `3, 1, 4, 2, 0, 5`. The level of `3` separates `1`, `4`, `2` from `0`, `5` and leaves the shadow through the side `20`. The corner `3` is farther from this side than its neighbors, so `LevelLineOfRimIsLocallyRupert` applies.
+* `5` is lower than `3`, and `2` is not higher. Tilt the view so that the face `025` is hidden. The outline is the pentagon `3, 1, 4, 2, 5`, and only `1` and `4` can be peaks. So there is one hill.
+* `5` is not lower than `3`, and `4` is higher than `1`. Then `2` is higher than `5`. With the same pentagon, only `4` and `2` can be peaks. -/
+def TricappedWithViewsAlongAHubFaceIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → b₁₂ < b₃₂ → d₃ < 1 → b₁₃ * (d₂ + d₃ - 1) < d₁ * d₃ →
+    let u := ((d₁ - b₁₃) * d₂) • (x 2 - x 0) + (d₂ - 1) • (b₁₃ • (x 3 - x 0) - d₁ • (x 1 - x 0))
+    let h := fun i => ⟪u, x i⟫
+    h 3 < h 1 → h 3 < h 4 → IsLocallyRupert (Finset.univ.image x)
+
+end ViewsAlongAHubFace
 
 section AltitudeSigns
 

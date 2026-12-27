@@ -188,10 +188,12 @@ public import MinimalityExtra.AltitudeSigns
 public import MinimalityExtra.SameFacesBelowOne
 public import MinimalityExtra.LowerTipTests
 public import MinimalityExtra.LevelOfACorner
+public import MinimalityExtra.AltitudeFeet
 public import MinimalityExtra.TwoEdgeViews
 public import MinimalityExtra.KiteShadow
 public import MinimalityExtra.TrapezoidShadow
 public import MinimalityExtra.TwoCloseOuterFaces
+public import MinimalityExtra.ViewsAlongAHubFace
 public import MinimalityExtra.WallsInTheOtherOrder
 public import MinimalityExtra.ThreeWalls
 public import MinimalityExtra.PerpendicularSide
@@ -3604,6 +3606,18 @@ example : MinimalityExtra.LevelsInTheBasePlaneOfTricappedNoperts := MinimalityEx
 /-- info: 'Minimality.PathInTheBasePlane.level_hub' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.PathInTheBasePlane.level_hub
 
+-- A tetrahedron with three caps, seen in a direction in the plane of a face at the hub.
+example : MinimalityExtra.TricappedNopertsHaveOrderedProductsWithACorner := MinimalityExtra.tricappedNopertsHaveOrderedProductsWithACorner
+/-- info: 'MinimalityExtra.tricappedNopertsHaveOrderedProductsWithACorner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedNopertsHaveOrderedProductsWithACorner
+example : MinimalityExtra.TricappedWithViewsAlongAHubFaceIsLocallyRupert := MinimalityExtra.tricappedWithViewsAlongAHubFaceIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithViewsAlongAHubFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithViewsAlongAHubFaceIsLocallyRupert
+/-- info: 'Minimality.ViewsAlongAHubFace.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.ViewsAlongAHubFace.ex_isLocallyRupert
+/-- info: 'Minimality.ViewsAlongAHubFace.near_line' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.ViewsAlongAHubFace.near_line
+
 -- A row with two large coefficients.
 example : MinimalityExtra.FullLargeRowBelowRightAnglesIsLocallyRupert := MinimalityExtra.fullLargeRowBelowRightAnglesIsLocallyRupert
 /-- info: 'MinimalityExtra.fullLargeRowBelowRightAnglesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -3727,3 +3741,36 @@ example : MinimalityExtra.ShadowWithAMirrorLineAndEndsIsRupert := MinimalityExtr
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TrapezoidShadow.ex_isRupert_of_formula
 /-- info: 'MinimalityExtra.TrapezoidShadow.ex2_isRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TrapezoidShadow.ex2_isRupert
+
+-- Vertices over the feet of the altitudes, for a solid of the type of the Septopert.
+example : MinimalityExtra.TwoSignsAndOneProductForCoordinatesBelowOne := MinimalityExtra.twoSignsAndOneProductForCoordinatesBelowOne
+
+example : MinimalityExtra.VertexOverTheFootOfAnAltitudeForCoordinatesBelowOne := MinimalityExtra.vertexOverTheFootOfAnAltitudeForCoordinatesBelowOne
+
+example : MinimalityExtra.OppositeRightAngledCornersAreRupertOrSymmetric := MinimalityExtra.oppositeRightAngledCornersAreRupertOrSymmetric
+
+example : MinimalityExtra.VerticesOverTheFeetOfTheAltitudesOfNopert := MinimalityExtra.verticesOverTheFeetOfTheAltitudesOfNopert
+
+/-- info: 'MinimalityExtra.twoSignsAndOneProductForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoSignsAndOneProductForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.vertexOverTheFootOfAnAltitudeForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.vertexOverTheFootOfAnAltitudeForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.oppositeRightAngledCornersAreRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oppositeRightAngledCornersAreRupertOrSymmetric
+
+/-- info: 'MinimalityExtra.verticesOverTheFeetOfTheAltitudesOfNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.verticesOverTheFeetOfTheAltitudesOfNopert
+
+/-- info: 'MinimalityExtra.AltitudeFeet.exampleCorners_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AltitudeFeet.exampleCorners_isLocallyRupert
+
+/-- info: 'MinimalityExtra.AltitudeFeet.exampleCorners_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AltitudeFeet.exampleCorners_isLocallyRupert'
+
+/-- info: 'MinimalityExtra.AltitudeFeet.exampleFeet_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AltitudeFeet.exampleFeet_isLocallyRupert
+
+/-- info: 'MinimalityExtra.AltitudeFeet.exampleFeet_isLocallyRupert'' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AltitudeFeet.exampleFeet_isLocallyRupert'
