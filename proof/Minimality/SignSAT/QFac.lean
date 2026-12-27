@@ -1,6 +1,6 @@
 module
 
-public import Minimality.SignSAT.SSplit
+public import Minimality.SignSAT.TRule
 
 @[expose] public section
 

@@ -1,12 +1,9 @@
 module
 
-public import Minimality.A76
 public import Minimality.A80
-public import Minimality.A46b
-public import Minimality.A59
-public import Minimality.A61
-public import MathlibSubset
-public import Minimality.Type24TailHinge
+public import Minimality.A581
+public import Minimality.A70
+public import Minimality.B17Bridge
 
 @[expose] public section
 

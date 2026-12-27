@@ -1,6 +1,7 @@
 module
 public import Minimality.SignSAT.TDec
 public import Minimality.SignSAT.QFac
+public import Minimality.SignSAT.SSplit
 
 @[expose] public section
 

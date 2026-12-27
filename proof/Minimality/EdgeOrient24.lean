@@ -18,10 +18,8 @@ the frame tetrahedron `(1; 0, 2, 6)` by `tet_step` (same side of a facet plane, 
 namespace Minimality.EdgeOrient24
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT
-  Minimality.T24.Sym Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close
-  Minimality.FootView012 Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner
-  Minimality.RimCell Minimality.ChainAssembly Minimality.Circle012Lex Minimality.ViewP
+open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.Frame
+  Minimality.T24.TailCerts Minimality.TailK2Close Minimality.CoverOB1 Minimality.RimCell Minimality.ViewP
   Minimality.RimBridge Minimality.ChainTails16
 
 /-- Vertex tetrahedron determinant. -/

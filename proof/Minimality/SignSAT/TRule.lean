@@ -1,6 +1,7 @@
 module
 public import Minimality.SignSAT.TSec
 public import Minimality.SignSAT.TPar
+public import Minimality.SignSAT.Rule2
 
 @[expose] public section
 

@@ -1,7 +1,6 @@
 module
 
 public import Minimality.SignCore.Core21
-public import Minimality.Type29SAT.Nf
 
 @[expose] public section
 

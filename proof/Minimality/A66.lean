@@ -1,6 +1,7 @@
 module
 
 public import Minimality.A65
+public import Minimality.A583
 
 @[expose] public section
 

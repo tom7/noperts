@@ -1,7 +1,6 @@
 module
 
-public import MathlibSubset
-public import Minimality.Type16V2Tri
+public import Minimality.Type29Faces
 
 @[expose] public section
 
@@ -16,7 +15,6 @@ open Finset Filter
 
 namespace Minimality
 namespace H16U
-open V2
 
 variable {x : Fin 7 → ℝ³}
 

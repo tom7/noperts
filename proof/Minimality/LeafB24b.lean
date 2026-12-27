@@ -1,8 +1,4 @@
 module
-public import MathlibSubset
-public import Minimality.Type24Corner
-public import Minimality.Prism
-public import Minimality.SlideDS
 public import Minimality.Type24DS
 public import Minimality.RimCellConv
 

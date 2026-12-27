@@ -1,7 +1,6 @@
 module
 
-public import MathlibSubset
-public import Minimality.A70
+public import Minimality.A66
 
 /-!
 # A76: leaf b p < 1 -- the A65 `tau > 0` closer needs no `p >= 1`
@@ -17,7 +16,7 @@ namespace Minimality.A76
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC
 open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts
-open Minimality.A65 Minimality.A66 Minimality.A70
+open Minimality.A65 Minimality.A66
 
 /-- The p < 1 remainder of leaf b with `tau <= 0` (the `tau > 0` side is closed by `A65.tau_pos_closed`). -/
 def LeafBRestP1T : Prop :=

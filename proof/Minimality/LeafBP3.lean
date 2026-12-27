@@ -1,10 +1,7 @@
 module
 
-public import Minimality.LeafB
-public import Minimality.A46b
-public import Minimality.A590
-public import Minimality.A11
-public import Minimality.Wire60
+public import Minimality.A100
+public import Minimality.A88
 
 @[expose] public section
 

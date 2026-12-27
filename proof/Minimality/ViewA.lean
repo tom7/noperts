@@ -1,9 +1,6 @@
 module
 
-public import MathlibSubset
-public import Minimality.WedgeClosure
-public import Minimality.TailK1aClose
-public import Minimality.EdgeOnFace
+public import Minimality.Type24TailCerts
 
 @[expose] public section
 
@@ -16,9 +13,8 @@ set_option linter.unusedSimpArgs false
 namespace Minimality.ViewA
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.Frame
-  Minimality.T24.TailCerts Minimality.TailK2Close
-  Minimality.CoverOB1 Minimality.T24.Corner Minimality.RimCell
+open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.Frame
+  Minimality.T24.TailCerts Minimality.RimCell
 
 /-- base direction of view A. -/
 noncomputable def uViewA (x : Fin 7 → ℝ³) : ℝ³ := omega4 x • (x 0 - x 1) + (x 2 - x 1)

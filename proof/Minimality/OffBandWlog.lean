@@ -1,16 +1,8 @@
 module
 
-public import MathlibSubset
-public import Minimality.SeamT1Pos
-public import Minimality.FaceTieBridge
-public import Minimality.ResidueRows
-public import Minimality.FaceCircleClosed
 public import Minimality.Type24CornerOpen
-public import Minimality.Type24HoleStatement
-public import Minimality.EdgeTiltBD
-public import Minimality.EdgeViewLink
-import Mathlib.Topology.GDelta.MetrizableSpace
 public import Minimality.HeadMirrorMid
+public import Minimality.Type24ROff
 
 @[expose] public section
 
@@ -24,10 +16,9 @@ set_option maxHeartbeats 4000000
 namespace Minimality.OffBandWlog
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT Minimality.LexCell
-  Minimality.MidAssembly Minimality.T24 Minimality.Frame Minimality.T24.TailCerts Minimality.T24.ResidueRows
-  Minimality.T24.Corner Minimality.T24.Stmt Minimality.TailWire Minimality.TailK2Close Minimality.T24.Sym
-  Minimality.HeadMirrorMid Minimality.T24.ChamberAssembly Minimality.T24.M4
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT
+  Minimality.LexCell Minimality.T24 Minimality.Frame Minimality.T24.Corner Minimality.T24.Sym
+  Minimality.HeadMirrorMid
 
 /-- The mirror image has an inward motion or is in `Hole24`, with the facet functions of `sym24 F`. -/
 private theorem mirror_or_hole' {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) :

@@ -1,10 +1,6 @@
 module
 
-public import Minimality.FootView126
-public import Minimality.FootView025
-public import Minimality.FootView012b
-public import Minimality.Type24ChamberAssembly
-public import Minimality.Type24CornerOpen
+public import Minimality.FootView012
 
 /-!
 # Type 24: the box `L1` of the view `V012`
@@ -15,12 +11,9 @@ set_option relaxedAutoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24.SAT Minimality.T24.Corner
-open Minimality.T24.Sym Minimality.T24.Kenobi Minimality.T24.Z0
-open Minimality.T24.ChamberAssembly
+open Minimality Minimality.H21 Minimality.T24.SAT
 open Minimality.Frame Minimality.CoverOB1 Minimality.TailK2Close
-open Minimality.FootView012 Minimality.FootView012b
-open Minimality.FootView126 Minimality.FootView025
+open Minimality.FootView012
 
 namespace Minimality.ChainAssembly
 

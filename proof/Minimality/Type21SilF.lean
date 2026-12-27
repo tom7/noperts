@@ -1,5 +1,5 @@
 module
-public import Minimality.Type21SilD
+public import Minimality.Type21Limit
 
 @[expose] public section
 

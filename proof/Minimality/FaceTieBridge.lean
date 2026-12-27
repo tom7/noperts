@@ -1,13 +1,7 @@
 module
 
-public import MathlibSubset
 public import Minimality.EdgeTieBridge
-public import Minimality.Generic.PV.PVReal
-public import Minimality.ResidueRows
-public import Minimality.Type24WallFoot126
-public import Minimality.TieMerge
 import Mathlib.Analysis.Normed.Lp.MeasurableSpace
-import Mathlib.MeasureTheory.Measure.Haar.OfBasis
 
 @[expose] public section
 

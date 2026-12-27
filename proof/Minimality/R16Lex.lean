@@ -1,8 +1,6 @@
 module
 
-public import Minimality.LC126Red
-public import Minimality.Type24VVFree
-public import Minimality.MonoCorner
+public import Minimality.M4Type24
 
 /-!
 # R16Lex: the `LC126Red` residues `R16` / `R15` on Cell 1 are closed by the lex view `a295a` (mirror)
@@ -21,8 +19,7 @@ Mirror (`R15`): view `x0 - x6`, tilt `x2 - x1`, rim `0-1-2-3-4`, `h12 < h01`, se
 namespace Minimality.R16Lex
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24.SAT Minimality.FootView126
-open Minimality.LexCell Minimality.LC126Red
+open Finset Minimality Minimality.H21 Minimality.T24.SAT
 
 variable {x : Fin 7 → ℝ³}
 

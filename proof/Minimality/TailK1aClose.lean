@@ -1,7 +1,7 @@
 module
 
 public import Minimality.TailK2Close
-public import Minimality.Type24ChamberAssembly
+public import Minimality.Type24TailCerts
 
 @[expose] public section
 
@@ -14,9 +14,8 @@ set_option maxRecDepth 100000
 namespace Minimality.TailK1aClose
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT Minimality.T24
-  Minimality.Frame Minimality.CoverOB1 Minimality.T24.ResidueRows Minimality.EdgeTieBridge Minimality.EdgeViewLink
-  Minimality.T24.TailCerts Minimality.T24.M4
+open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.T24.SAT Minimality.T24 Minimality.Frame
+  Minimality.CoverOB1 Minimality.T24.TailCerts Minimality.T24.M4
 open Minimality.TailK2Close (Yf Gm Gm_symm)
 
 theorem yf_obl {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (v : Fin 7) :

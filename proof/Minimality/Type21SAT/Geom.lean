@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type21SAT.Lex2
+public import Minimality.SilS0XC
 
 @[expose] public section
 

@@ -1,10 +1,7 @@
 module
 
-public import MathlibSubset
 public import Minimality.M4Sym24
-public import Minimality.GenQuad
-public import Minimality.Type29.Hole
-public import Minimality.Type24OutsideCbar
+public import Minimality.Type24SAT.K24.CornerOB1
 
 @[expose] public section
 
@@ -15,7 +12,7 @@ set_option maxHeartbeats 800000
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell Minimality.Split
-  Minimality.T24.M4 Minimality.T24.Sym
+  Minimality.T24.Sym
 
 /-!
 # Type 24: S7 `offOB1_closed` on `R_off`

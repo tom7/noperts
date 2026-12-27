@@ -1,6 +1,7 @@
 module
 
 public import Minimality.LeafB
+public import Minimality.A85
 
 @[expose] public section
 

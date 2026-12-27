@@ -3,7 +3,6 @@ module
 public import Minimality.TailWire
 public import Minimality.FootView012c
 public import Minimality.Type24CornerOpen
-public import Minimality.G10DUWire
 public import Minimality.G10Core3
 public import Minimality.Type24ROff
 public import Minimality.Type24SAT.K24.OnOB1

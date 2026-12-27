@@ -1,8 +1,6 @@
 module
 
 public import Minimality.Type24HiddenCone
-public import Minimality.RimCellClosed
-public import Minimality.RDispatch24
 
 /-!
 # Belt cells `A` and `A_i` at the hidden-cap corner

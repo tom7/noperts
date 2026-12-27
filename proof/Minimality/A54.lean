@@ -1,9 +1,6 @@
 module
 
 public import Minimality.WallEdges
-public import Minimality.GenericCovector
-public import Minimality.GenericOrthoFrame
-public import Minimality.O38SubC
 
 @[expose] public section
 

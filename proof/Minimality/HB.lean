@@ -1,7 +1,7 @@
 module
 
-public import MathlibSubset
 public import Minimality.R236hb
+public import Minimality.Chamber24
 
 @[expose] public section
 
@@ -11,9 +11,8 @@ namespace Minimality.HB
 
 open scoped RealInnerProductSpace Matrix
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC
-  Minimality.T24.Kenobi Minimality.LexCell Minimality.H24K.SAT Minimality.TailK2Close
-  Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts Minimality.T24.Corner
-  Minimality.Frame Minimality.FootView012 Minimality.T24.Sym
+  Minimality.T24.Kenobi Minimality.LexCell Minimality.H24K.SAT Minimality.TailK2Close Minimality.CoverOB1
+  Minimality.T24.TailCerts Minimality.T24.Corner Minimality.Frame Minimality.T24.Sym
 
 theorem lp_core_hB5chamR (a3 b3 c3 a4 b4 c4 a5 b5 c5 s t o3 o4 o5 : ℝ) (pa3 : 0 < a3) (pb4 : 0 < b4)
     (pc5 : 0 < c5) (pb5 : 0 < b5) (ps : 0 < s) (pt : 0 < t) (po5 : 0 < o5)

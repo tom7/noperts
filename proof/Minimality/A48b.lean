@@ -1,10 +1,6 @@
 module
 
-public import Minimality.GenericCovector
-public import Minimality.GenericOrthoFrame
-public import Minimality.O38SubC
-public import Minimality.Edge35
-public import Minimality.A35
+public import Minimality.Type24CornerOpen
 
 @[expose] public section
 
@@ -17,16 +13,11 @@ set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.FaceChord Minimality.LexCell Minimality.Split
 open Minimality.T24.SAT
-open Minimality.T24 Minimality.LexCell Minimality.T24.ViewGen
-open Minimality.FootView025 Minimality.FootView012 Minimality.FootView012b Minimality.TailK2Close
-  Minimality.TailK1aClose
+open Minimality.T24 Minimality.LexCell
 open Minimality.H24K.SAT (OB1)
-open Minimality.O38SubC
-open Minimality.T24.Corner Minimality.B17
-open Minimality.ChainAssembly Minimality.T24.HC Minimality.T24.Sym
-open Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36 Minimality.CoverOB1 Minimality.B17Bridge
-open Minimality.O38Pencil
-open Minimality.A35
+open Minimality.T24.Corner
+open Minimality.T24.Sym
+open Minimality.CoverOB1
 
 namespace Minimality.A48b
 

@@ -1,5 +1,4 @@
 module
-public import Minimality.SilS0XD
 public import Minimality.Type21SAT.Wit
 public import Minimality.SignSAT.Rows
 

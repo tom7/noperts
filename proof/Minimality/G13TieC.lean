@@ -1,8 +1,8 @@
 module
 
-public import MathlibSubset
 public import Minimality.G13Tie
 public import Minimality.G13TieProof
+public import Minimality.ChainTails13
 
 @[expose] public section
 
@@ -16,12 +16,12 @@ namespace Minimality.G13TieCProof
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.T24.Sym
-  Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012 Minimality.FootView012b
-  Minimality.CoverOB1 Minimality.T24.Corner Minimality.T24.Z0 Minimality.T24.ChamberAssembly Minimality.FootView126
-  Minimality.FootView025 Minimality.ChainAssembly Minimality.ChainTails3 Minimality.ChainTails13 Minimality.ViewA
-  Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon Minimality.G13Generic Minimality.G13Assembly2
-  Minimality.G13Tie Minimality.RimCell Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge
-  Minimality.ViewP Minimality.EdgeOrient24 Minimality.G13TieProof
+  Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012
+  Minimality.FootView012b Minimality.CoverOB1 Minimality.T24.Corner Minimality.T24.Z0 Minimality.ChainAssembly
+  Minimality.ChainTails3 Minimality.ChainTails13 Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2
+  Minimality.G13Carbon Minimality.G13Generic Minimality.G13Assembly2 Minimality.G13Tie Minimality.RimCell
+  Minimality.Circle012Lex Minimality.RimBridge24 Minimality.RimBridge Minimality.ViewP Minimality.EdgeOrient24
+  Minimality.G13TieProof
 
 variable {x : Fin 7 → ℝ³}
 

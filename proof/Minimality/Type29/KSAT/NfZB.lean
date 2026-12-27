@@ -1,7 +1,6 @@
 module
 
-public import Minimality.SignSAT.ClassDec
-public import Minimality.Type29.SAT.Top
+public import Minimality.Type29.SAT.RuleData
 
 @[expose] public section
 

@@ -1,6 +1,5 @@
 module
 
-public import Minimality.Type24SAT.Facets24
 public import Minimality.Type29SAT.Mir
 
 @[expose] public section

@@ -16,9 +16,8 @@ namespace Minimality.G13Assembly2
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.T24.Sym
-  Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012 Minimality.FootView012b
-  Minimality.CoverOB1 Minimality.T24.Corner Minimality.T24.Z0 Minimality.T24.ChamberAssembly Minimality.FootView126
-  Minimality.FootView025 Minimality.ChainAssembly Minimality.ChainTails3 Minimality.ChainTails13 Minimality.G13Generic
+  Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012 Minimality.CoverOB1
+  Minimality.T24.Corner Minimality.T24.Z0 Minimality.G13Generic
 
 variable {x : Fin 7 → ℝ³}
 

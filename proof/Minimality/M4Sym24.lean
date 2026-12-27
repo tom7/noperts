@@ -1,7 +1,6 @@
 module
 
-public import Minimality.Sym24Transport
-public import Minimality.M4Type24
+public import Minimality.RDispatch24
 
 /-!
 # Type 24: the coordinates of the mirror image under `(2 6)(4 5)`
@@ -19,7 +18,7 @@ open Finset
 
 namespace Minimality.T24.Sym
 
-open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell Minimality.T24.M4
+open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
 
 /-! ### Frame Coordinate Transport under `x ∘ pi24` -/
 

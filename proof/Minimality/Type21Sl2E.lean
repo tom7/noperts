@@ -1,7 +1,6 @@
 module
-public import MathlibSubset
 public import Minimality.Type21SilA
-public import Minimality.Type21SilF
+public import Minimality.Type21SilD
 
 @[expose] public section
 

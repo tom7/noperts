@@ -1,19 +1,16 @@
 module
 
-public import Minimality.FootView012b
-public import Minimality.HeadMirrorMid
 public import Minimality.TailR0Cells
-public import Minimality.GenQuad
+public import Minimality.MidAssembly
+public import Minimality.Sym24Transport
 
 namespace Minimality.FootView012c
 
 open scoped RealInnerProductSpace
-open Finset Matrix Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24 Minimality.T24.SAT Minimality.T24.Stmt
-open Minimality.T24.Corner Minimality.T24.Kenobi Minimality.T24.Sym
+open Finset Matrix Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT
+open Minimality.T24.Sym
 open Minimality.TailK2Close Minimality.MidAssembly
-open Minimality.GenQuad
 open Minimality.RimCell Minimality.CoverOB1 Minimality.TailR0Cells Minimality.Frame
-open Minimality.FootView012 Minimality.FootView012b
 open Minimality.T24.TailCerts
 
 /-- `b3 (x ∘ pi24) = Yf x 3 2` when `frameE` is invertible. -/

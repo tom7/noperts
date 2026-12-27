@@ -1,6 +1,6 @@
 module
 
-public import Minimality.Type29.NeedleMotion
+public import MathlibSubset
 
 @[expose] public section
 

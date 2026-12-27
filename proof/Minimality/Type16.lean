@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Type29
 public import Minimality.Type08Cases
+public import Minimality.EdgeView
 
 @[expose] public section
 

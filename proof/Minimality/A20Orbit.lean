@@ -4,6 +4,7 @@ public import Minimality.B17S5
 public import Minimality.B17F5
 public import Minimality.U36g
 public import Minimality.Sym24Transport
+public import Minimality.Cell2E36
 
 @[expose] public section
 
@@ -18,8 +19,8 @@ the edge `26` whose... ) is the point `pU`: `N2 . V = 0`, `N7 . V = 0`.
 
 open scoped RealInnerProductSpace
 open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC Minimality.T24.Kenobi
-open Minimality.LexCell Minimality.H24K.SAT Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36
-open Minimality.ChainAssembly Minimality.TailK2Close Minimality.CoverOB1
+open Minimality.LexCell Minimality.H24K.SAT Minimality.C2E9 Minimality.C2E36
+open Minimality.TailK2Close Minimality.CoverOB1
 
 namespace Minimality.A20
 

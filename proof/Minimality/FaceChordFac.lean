@@ -1,13 +1,6 @@
 module
 
 public import Minimality.FaceChordLeaf
-public import Minimality.FaceCircleClosed
-public import Minimality.SlideE
-public import Minimality.EdgeSlide
-public import Minimality.Octahedron
-public import Minimality.OctaTools
-public import Minimality.BadViews
-public import Minimality.Type24SAT.Facets24
 
 @[expose] public section
 
@@ -113,6 +106,6 @@ theorem hasInwardMotion_of_faceChordView {N nf : ℕ} {S : Fin nf → Finset (Fi
 end Minimality.FaceChord
 
 namespace Minimality.T24.FaceChord
-open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT
+open Minimality Minimality.H21 Minimality.FaceChord
 
 end Minimality.T24.FaceChord

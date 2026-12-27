@@ -1,6 +1,5 @@
 module
 
-public import Minimality.Type24SAT.K24.Wire24Res
 public import Minimality.Q45
 
 @[expose] public section

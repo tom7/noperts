@@ -1,11 +1,6 @@
 module
 
 public import Minimality.FaceCircleClosed
-public import Minimality.SlideE
-public import Minimality.EdgeSlide
-public import Minimality.OctaTools
-public import Minimality.BadViews
-public import Minimality.Type24SAT.Facets24
 
 @[expose] public section
 
@@ -187,7 +182,7 @@ end Minimality.FaceChord
 /-! ## Type-24 instances (`ONCIRC24.md` families `235 {2-5, 3-5}` and `126 {1-2, 1-6}`) -/
 
 namespace Minimality.T24.FaceChord
-open Minimality Minimality.H21 Minimality.FaceChord Minimality.T24.SAT
+open Minimality Minimality.H21 Minimality.FaceChord
 
 end Minimality.T24.FaceChord
 

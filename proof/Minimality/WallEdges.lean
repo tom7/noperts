@@ -2,7 +2,7 @@ module
 
 public import Minimality.Tie236
 public import Minimality.WallU36
-public import Minimality.A20OrbitMirror
+public import Minimality.U36
 
 @[expose] public section
 

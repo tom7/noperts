@@ -1,8 +1,7 @@
 module
 
-public import MathlibSubset
-public import Minimality.Cell2CrownA
-public import Minimality.Cell2LC
+public import Minimality.TailK2Close
+public import Minimality.Type24TailCerts
 
 @[expose] public section
 
@@ -13,11 +12,8 @@ public import Minimality.Cell2LC
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24
 open Minimality.Frame Minimality.CoverOB1 Minimality.TailK2Close
-open Minimality.FootView012 Minimality.C2E9 Minimality.ChainAssembly Minimality.LexCell
-open Minimality.H24K.SAT Minimality.T24.Kenobi Minimality.T24.Z0 Minimality.C2CrownA
-open Minimality.FootView025 Minimality.TailR0Cells Minimality.T24.Corner Minimality.FootView012b
 
 namespace Minimality.C2Tie
 

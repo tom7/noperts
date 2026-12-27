@@ -1,10 +1,8 @@
 module
 
-public import MathlibSubset
 public import Minimality.Type24OutsideCbar
 public import Minimality.Type24Z0
 public import Minimality.M4Sym24
-public import Minimality.GenericCovector
 
 @[expose] public section
 

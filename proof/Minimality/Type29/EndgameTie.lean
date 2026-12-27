@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type29.Transport
 public import Minimality.Type29.TieMotion
+public import Minimality.Type29.EdgeStrata
 
 /-!
 # Type 29: the endgame

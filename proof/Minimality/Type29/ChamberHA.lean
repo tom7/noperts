@@ -1,6 +1,7 @@
 module
 
 public import Minimality.Type29.TiePar
+public import Minimality.Type29.ChamberMH
 
 /-!
 # Type 29: the walls `H ≤ M` for `s < 1`, and `h < a`

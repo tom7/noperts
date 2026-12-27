@@ -1,5 +1,6 @@
 module
 public import Minimality.SignSAT.Rule
+public import Minimality.Type21SAT.Lex2
 
 @[expose] public section
 

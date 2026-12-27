@@ -1,9 +1,6 @@
 module
 
-public import Minimality.A54
-public import Minimality.A80
-public import Minimality.A79
-public import Minimality.A85
+public import Minimality.LexCell
 
 @[expose] public section
 
@@ -21,13 +18,9 @@ rim that suffice for unimodality, stable under perturbation.
 namespace Minimality.A91
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.HC
-  Minimality.T24.Kenobi Minimality.LexCell Minimality.H24K.SAT Minimality.B17 Minimality.Res236K
-open Minimality.TailK2Close Minimality.CoverOB1 Minimality.FootView126 Minimality.T24.TailCerts
-  Minimality.T24.Corner Minimality.Frame Minimality.FootView012 Minimality.A635 Minimality.T24.ViewGen
-open Minimality.A65 Minimality.A66 Minimality.A70
+open Finset Minimality Minimality.H21 Minimality.LexCell
 
-variable {x : Fin 7 → ℝ³} {F : S0xFac 9 s0x_S24 x} {s t : ℝ}
+variable {x : Fin 7 → ℝ³} {s t : ℝ}
 
 private theorem key_mid (A B C D : ℝ) (hA : 0 < A) (hB : 0 < B) (hC : 0 < C) (hD : 0 < D) (hne : A * D ≠ B * C) :
     ∃ t : ℝ, 0 < t ∧ t < 1 ∧ (A - t * (A + B)) * (C - t * (C + D)) < 0 := by

@@ -4,11 +4,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 module
 
-public import MathlibSubset
 public import Minimality.GenericFree
-public import Minimality.Type24CoverOB1
 public import Minimality.Type24Kenobi
-public import Minimality.Type24SAT.K24.OffOB1
+public import Minimality.Type24HoleStatement
 
 @[expose] public section
 
@@ -29,8 +27,8 @@ set_option maxHeartbeats 1000000
 namespace Minimality.T24.ChamberAssembly
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.Frame Minimality.CoverOB1 Minimality.H21 Minimality.H24K.SAT
-  Minimality.T24.SAT Minimality.T24.Stmt Minimality.T24.Kenobi
+open Finset Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24.SAT Minimality.T24.Stmt
+  Minimality.T24.Kenobi
 
 /-- Every `OB1` hole point outside `LCTriAny` and `Gen.FreeAny` has an inward motion (stated with `¬ HasInwardMotion` among the
 hypotheses, so that the pieces, which conclude `False`, may use it). -/

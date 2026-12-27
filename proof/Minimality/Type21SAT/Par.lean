@@ -1,7 +1,7 @@
 module
 
 public import MathlibSubset
-public import Minimality.SilS0XC
+public import EuclideanSpaceNotation
 
 @[expose] public section
 

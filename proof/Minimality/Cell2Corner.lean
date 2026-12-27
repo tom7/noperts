@@ -1,7 +1,6 @@
 module
 
-public import Minimality.Cell2CrownB
-public import Minimality.Oct9Gale
+public import Minimality.Type24HiddenCone
 
 @[expose] public section
 

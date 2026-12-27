@@ -1,10 +1,6 @@
 module
 
-public import Minimality.Type24BeltCell
-public import Minimality.E1Endpoint
-public import Minimality.Q4Lex
-public import Minimality.M4Sym24
-public import Minimality.GenericCovector
+public import Minimality.Type24HiddenCone
 
 @[expose] public section
 

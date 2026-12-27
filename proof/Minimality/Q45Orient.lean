@@ -1,8 +1,5 @@
 module
 
-public import MathlibSubset
-public import Minimality.DiagCross
-public import Minimality.RimFromSigns
 public import Minimality.TheoremP24
 public import Minimality.Type24
 
@@ -10,7 +7,7 @@ public import Minimality.Type24
 
 open scoped RealInnerProductSpace Topology
 open Filter Finset
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.TheoremP Minimality.RimFromSigns Minimality.T24.Q45
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.TheoremP
 
 namespace Minimality.T24.Q45
 

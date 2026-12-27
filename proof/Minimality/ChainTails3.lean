@@ -1,7 +1,6 @@
 module
 
-public import Minimality.M4Type24
-public import Minimality.ChainAssembly
+public import Minimality.Type24CornerOpen
 
 /-!
 # Type 24: `CbarIn` on `CoreRestDomain`, and `ω₃ ω₄ > 1`
@@ -10,11 +9,7 @@ public import Minimality.ChainAssembly
 open scoped RealInnerProductSpace
 open Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24 Minimality.T24.SAT
 open Minimality.T24.Corner Minimality.T24.Sym Minimality.T24.Kenobi Minimality.T24.Z0
-open Minimality.T24.ChamberAssembly
-open Minimality.Frame Minimality.CoverOB1 Minimality.TailK2Close
-open Minimality.FootView012 Minimality.FootView012b
-open Minimality.FootView126 Minimality.FootView025
-open Minimality.ChainAssembly
+open Minimality.Frame Minimality.CoverOB1
 
 namespace Minimality.ChainTails3
 

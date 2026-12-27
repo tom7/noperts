@@ -1,7 +1,8 @@
 module
 
-public import MathlibSubset
 public import Minimality.RimBridge
+public import Minimality.Circle012Lex
+public import Minimality.Type24SAT.Facets24
 
 @[expose] public section
 
@@ -18,8 +19,8 @@ generic S0xFac version.)
 namespace Minimality.RimBridge24
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT
-  Minimality.Circle012Lex Minimality.RimBridge
+open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.Circle012Lex
+  Minimality.RimBridge
 
 /-- Two distinct facets of the type-24 family that share two vertices `p, q` cannot both contain a third vertex `r`. -/
 private theorem s24_edge_off : ∀ a b : Fin 9, a ≠ b →

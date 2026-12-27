@@ -1,30 +1,15 @@
 module
 
-public import Minimality.Cell3
 public import Minimality.Cell2CrownA
 public import Minimality.Type24VVFree
 public import Minimality.E9Lex
-public import Minimality.E1Endpoint
-public import Minimality.ChainTails3
-public import Minimality.G13Q
 public import Minimality.Type24WallFoot126
-public import Minimality.Type24BeltCell
-public import Minimality.Chamber24
 public import Minimality.G13Corner3
-public import Minimality.G13TieC
 public import Minimality.G13Final
-public import Minimality.G13Tie
 public import Minimality.BoxV012
 public import Minimality.G10Corner
-public import Minimality.FootView012b
-public import Minimality.G10Core3
-public import Minimality.FootView126
-public import Minimality.FootView025
-public import Minimality.TailWire
-public import Minimality.Type24Chamber
-public import Minimality.Type24ViewGen
-public import Minimality.RCell24
-public import Minimality.ViewP
+public import Minimality.Cell2CrownB
+public import Minimality.G10DUWire
 
 @[expose] public section
 

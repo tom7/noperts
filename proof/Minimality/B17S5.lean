@@ -1,8 +1,7 @@
 module
 
-public import Minimality.B17F5
-public import Minimality.A11
-public import Minimality.LCCell
+public import Minimality.GenericLeaves
+public import Minimality.Type24ViewGen
 
 @[expose] public section
 
@@ -10,9 +9,6 @@ set_option autoImplicit false
 
 open scoped RealInnerProductSpace
 open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.T24.ViewGen
-open Minimality.FootView025 Minimality.FootView012 Minimality.FootView012b Minimality.TailK2Close
-  Minimality.TailK1aClose
-open Minimality.H24K.SAT (OB1)
 
 namespace Minimality.B17
 

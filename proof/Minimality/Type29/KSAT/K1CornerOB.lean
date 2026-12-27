@@ -1,10 +1,6 @@
 module
 
-public import MathlibSubset
-public import Minimality.LevelCorner
-public import Minimality.RimCellClosed
-public import Minimality.Type24SAT.Facets24
-public import Minimality.Type29SAT.Nf
+public import Minimality.Type29SAT.Mir
 
 @[expose] public section
 

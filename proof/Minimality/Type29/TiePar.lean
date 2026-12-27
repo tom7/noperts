@@ -1,7 +1,7 @@
 module
 
-public import Minimality.Type29.ChamberMH
 public import Minimality.Type29.Rim
+public import Minimality.Type29.Edge34
 
 /-!
 # Type 29: the tie with parallel facets 012 and 346

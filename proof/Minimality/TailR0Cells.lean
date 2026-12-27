@@ -4,12 +4,8 @@ Released under Apache 2.0 license.
 -/
 module
 
-public import Minimality.RimCellClosed
-public import MathlibSubset
-public import Minimality.EdgeOnFace
-public import Minimality.WedgeClosure
-public import Minimality.TailK1aClose
-public import Minimality.SeamT1Pos
+public import Minimality.TailK2Close
+public import Minimality.Type24TailCerts
 
 @[expose] public section
 
@@ -19,8 +15,8 @@ set_option maxHeartbeats 2000000
 namespace Minimality.TailR0Cells
 
 open scoped RealInnerProductSpace Matrix
-open Finset Matrix Minimality Minimality.H21 Minimality.RimCell Minimality.T24.SAT Minimality.T24 Minimality.Frame
-  Minimality.T24.ResidueRows Minimality.TailK2Close Minimality.TailWire Minimality.T24.TailCerts Minimality.T24.Corner
+open Finset Matrix Minimality Minimality.H21 Minimality.RimCell Minimality.T24.SAT Minimality.T24
+  Minimality.Frame Minimality.TailK2Close Minimality.T24.TailCerts
 
 /-! ### 1. Shared frame & injectivity helpers -/
 

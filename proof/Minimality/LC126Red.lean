@@ -1,10 +1,7 @@
 module
 
-public import MathlibSubset
-public import Minimality.BoxV012
 public import Minimality.TailK2Close
-public import Minimality.HeadMirrorMid
-public import Minimality.Type24CoverOB1
+public import Minimality.Type24TailCerts
 
 /-!
 # Type 24: the hole rows
@@ -18,11 +15,10 @@ public import Minimality.Type24CoverOB1
 namespace Minimality.LC126Red
 
 open scoped RealInnerProductSpace Matrix
-open Finset Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24 Minimality.T24.SAT
-open Minimality.T24.Corner Minimality.T24.Kenobi Minimality.T24.Sym Minimality.T24.Z0
-open Minimality.T24.TailCerts Minimality.T24.ResidueRows Minimality.Frame Minimality.RimCell
-open Minimality.TailK2Close Minimality.TailR0Cells Minimality.FootView012
-open Minimality.CoverOB1 Minimality.FootView012b Minimality.FootView126
+open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT
+open Minimality.T24.TailCerts Minimality.Frame Minimality.RimCell
+open Minimality.TailK2Close
+open Minimality.CoverOB1
 
 /-! ### 3. `mu126 ≤ ω3` and `h126 x 3 ≥ 1` -/
 

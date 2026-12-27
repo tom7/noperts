@@ -1,7 +1,6 @@
 module
 
-public import Minimality.B17Bridge
-public import Minimality.WallU36
+public import Minimality.B17S5
 
 @[expose] public section
 
@@ -9,12 +8,8 @@ set_option autoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.T24.ViewGen
-open Minimality.FootView025 Minimality.FootView012 Minimality.FootView012b
-open Minimality.T24.Corner Minimality.B17
-open Minimality.ChainAssembly Minimality.T24.HC Minimality.T24.Sym
-open Minimality.TailK2Close Minimality.TailK1aClose
-open Minimality.H24K.SAT (OB1)
-open Minimality.B17Bridge Minimality.C2E9 Minimality.C2CrownA Minimality.C2E36 Minimality.CoverOB1
+open Minimality.B17
+open Minimality.T24.HC
 
 namespace Minimality.A35
 

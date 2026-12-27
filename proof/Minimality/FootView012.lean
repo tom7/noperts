@@ -1,19 +1,12 @@
 module
 
-public import Minimality.GenQuad
 public import Minimality.TailR0Cells
-public import Minimality.HeadMirrorMid
-public import Minimality.Type24Kenobi
-public import Minimality.TailK2Close
-public import Minimality.L8T3
 
 namespace Minimality.FootView012
 
 open scoped RealInnerProductSpace
-open Finset Matrix Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Stmt
-open Minimality.T24.Corner Minimality.T24.Kenobi Minimality.T24.Sym
-open Minimality.TailK2Close Minimality.MidAssembly
-open Minimality.GenQuad
+open Finset Matrix Minimality Minimality.H21 Minimality.T24.SAT
+open Minimality.TailK2Close
 open Minimality.RimCell Minimality.CoverOB1 Minimality.TailR0Cells Minimality.Frame
 
 /-! ### 1. A307 normalized `V012`, `λ_012`, `μ_012`, and heights `h012` -/

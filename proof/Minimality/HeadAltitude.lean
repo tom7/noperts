@@ -1,9 +1,7 @@
 module
 
-public import Minimality.LexCell
-public import MathlibSubset
-public import Minimality.RimCellClosed
 public import Minimality.TailR0Cells
+public import Minimality.ResidueRows
 
 @[expose] public section
 
@@ -19,9 +17,9 @@ set_option maxHeartbeats 4000000
 namespace Minimality.HeadAltitude
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Matrix Minimality Minimality.H21 Minimality.RimCell Minimality.LexCell
-  Minimality.T24.SAT Minimality.T24 Minimality.Frame Minimality.T24.ResidueRows
-  Minimality.TailK2Close Minimality.T24.TailCerts Minimality.TailR0Cells
+open Finset Matrix Minimality Minimality.H21 Minimality.RimCell Minimality.T24.SAT Minimality.T24
+  Minimality.Frame Minimality.T24.ResidueRows Minimality.TailK2Close Minimality.T24.TailCerts
+  Minimality.TailR0Cells
 
 variable {x : Fin 7 → ℝ³}
 

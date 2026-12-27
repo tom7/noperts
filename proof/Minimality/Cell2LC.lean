@@ -1,15 +1,13 @@
 module
 
-public import Minimality.Type24Kenobi
 public import Minimality.M4Type24
-public import Minimality.Type24HiddenCone
 
 @[expose] public section
 
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.Kenobi Minimality.T24.HC
+open Finset Minimality Minimality.H21 Minimality.T24.SAT
 
 namespace Minimality.Cell2LC
 

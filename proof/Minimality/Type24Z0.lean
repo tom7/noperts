@@ -2,6 +2,7 @@ module
 
 public import Minimality.Type24SAT.K24.Wire24Res
 public import Minimality.Type24SAT.K24.Par2546
+public import Minimality.Type24SAT.K24.WallEG
 
 @[expose] public section
 

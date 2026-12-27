@@ -1,8 +1,6 @@
 module
 
-public import Minimality.Tilt
 public import Minimality.Oct9Par
-public import Minimality.Type24
 
 @[expose] public section
 

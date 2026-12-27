@@ -20,8 +20,8 @@ Proved here:
 namespace Minimality.A581
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24 Minimality.T24.SAT Minimality.FootView126
-open Minimality.LexCell Minimality.LC126Red Minimality.R16Lex Minimality.TailK2Close Minimality.CoverOB1
+open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT
+open Minimality.R16Lex
 
 variable {x : Fin 7 → ℝ³}
 

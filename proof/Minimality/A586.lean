@@ -1,7 +1,7 @@
 module
 
-public import Minimality.A583
 public import Minimality.Cell2Tie
+public import Minimality.FootView025
 
 /-!
 # Type 24: `o5_of` as a quotient of coordinates of vertex `5`
@@ -12,11 +12,8 @@ public import Minimality.Cell2Tie
 namespace Minimality.A586
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.FootView126
-  Minimality.FootView025 Minimality.TailK2Close Minimality.T24.ResidueRows
-  Minimality.T24.TailCerts Minimality.TailR0Cells Minimality.H24K.SAT Minimality.Frame Minimality.CoverOB1
-  Minimality.T24.Corner Minimality.T24.Sym Minimality.C2Tie Minimality.A583
-  Minimality.FootView012b
+open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.FootView025
+  Minimality.TailK2Close Minimality.T24.TailCerts Minimality.Frame Minimality.CoverOB1 Minimality.C2Tie
 
 variable {x : Fin 7 → ℝ³}
 

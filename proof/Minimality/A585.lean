@@ -1,8 +1,8 @@
 module
 
-public import MathlibSubset
-public import Minimality.A584
 public import Minimality.R16Lex
+public import Minimality.Type24SAT.K24.CornerOB1
+public import Minimality.Type24WallFoot126
 
 /-!
 # Type 24: two facts from the face `346`
@@ -18,8 +18,8 @@ set_option autoImplicit false
 namespace Minimality.A585
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.HC Minimality.Split
-open Minimality.T24.Kenobi Minimality.Cell2LC Minimality.H24K.SAT Minimality.AxM Minimality.A584
+open Finset Minimality Minimality.H21 Minimality.T24.SAT
+open Minimality.H24K.SAT
 
 variable {x : Fin 7 → ℝ³}
 

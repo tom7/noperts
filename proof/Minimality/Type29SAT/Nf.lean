@@ -1,7 +1,5 @@
 module
 
-public import MathlibSubset
-public import Minimality.SilS0XD
 public import Minimality.Type29SAT.Mir
 
 @[expose] public section

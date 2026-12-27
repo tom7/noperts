@@ -1,8 +1,7 @@
 module
-public import MathlibSubset
-public import Minimality.G10Core3
 public import Minimality.LC126Red
 public import Minimality.LCCell
+public import Minimality.Type24Kenobi
 
 @[expose] public section
 
@@ -20,8 +19,8 @@ View `V236 = footVec (x 2) (x 6) (x 3) = (x2 - x3) - λ (x2 - x6)` (chord `2 - 6
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.H24K.SAT
-  Minimality.T24.Kenobi Minimality.Split Minimality.LCCell Minimality.Cell2LC
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.T24.Kenobi Minimality.Split
+  Minimality.LCCell Minimality.Cell2LC
 
 namespace Minimality.U36f
 

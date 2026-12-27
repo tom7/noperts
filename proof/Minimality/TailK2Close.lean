@@ -1,16 +1,6 @@
 module
 
-public import MathlibSubset
-public import Minimality.FaceTieBridge
-public import Minimality.ResidueRows
-public import Minimality.FaceCircleClosed
-public import Minimality.MidAssembly
-public import Mathlib.Data.ZMod.Defs
-public import Mathlib.Tactic.FinCases
-public import Mathlib.Tactic.Linarith
-public import Mathlib.Tactic.Ring
-public import Minimality.NoCell24
-public import Minimality.ViewSOS
+public import Minimality.Type24CoverOB1
 
 @[expose] public section
 
@@ -23,8 +13,7 @@ set_option linter.unusedSectionVars false
 namespace Minimality.TailK2Close
 
 open scoped RealInnerProductSpace Topology Matrix
-open Finset Minimality Minimality.H21 Minimality.RimCell Minimality.EdgeTilt Minimality.T24.SAT Minimality.T24
-  Minimality.Frame Minimality.CoverOB1 Minimality.T24.ResidueRows Minimality.EdgeTieBridge Minimality.EdgeViewLink
+open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1
 
 /-! ### Bridge frame / x level -/
 

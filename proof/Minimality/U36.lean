@@ -1,12 +1,8 @@
 module
 
-public import MathlibSubset
 public import Minimality.Cell2Up025
-public import Minimality.G10Core3
-public import Minimality.LCCell
-public import Minimality.TailK2Close
-public import Minimality.HeadMirrorMid
-public import Minimality.Type24CoverOB1
+public import Minimality.Cell2E36
+public import Minimality.Type24VVFree
 
 @[expose] public section
 
@@ -23,8 +19,7 @@ At the `pi24` mirror this is the bank view `m.view.u36` (`u = Y3 - Y6`, tilt `Y0
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.H24K.SAT
-  Minimality.T24.Kenobi Minimality.Split
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.Split
 
 namespace Minimality.U36
 

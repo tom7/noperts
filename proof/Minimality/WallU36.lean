@@ -1,15 +1,16 @@
 module
 
-public import Minimality.Tie236
-public import Minimality.U36
+public import Minimality.Cell2LC
+public import Minimality.LC126Red
+public import Minimality.Type24SAT.K24.CornerOB1
 
 @[expose] public section
 
 set_option autoImplicit false
 
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.LexCell Minimality.H24K.SAT
-  Minimality.T24.Kenobi Minimality.Split Minimality.B17 Minimality.TailK2Close Minimality.T24.Corner
+open Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24 Minimality.H24K.SAT Minimality.Split
+  Minimality.TailK2Close
 
 namespace Minimality.WallU36
 

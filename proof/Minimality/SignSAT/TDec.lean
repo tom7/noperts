@@ -1,7 +1,9 @@
 module
-public import Minimality.SignSAT.SSplit
 public import Minimality.SignSAT.KRel
 public import Minimality.SATRow
+public import Minimality.SignSAT.TLink
+public import Minimality.SignSAT.TRule
+public import Minimality.SignSAT.WitRow
 
 @[expose] public section
 

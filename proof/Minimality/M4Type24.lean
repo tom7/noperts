@@ -1,12 +1,7 @@
 module
 
-public import Minimality.RCell24
 public import Minimality.Type24
-public import Minimality.RDispatch24
-public import Minimality.LexCell
-public import Minimality.SplitLeaf
-public import Minimality.RimFromSigns
-public import Minimality.OctaTools
+public import Minimality.Type24SAT.Facets24
 
 @[expose] public section
 
@@ -19,8 +14,7 @@ open scoped Topology
 
 namespace Minimality.T24.M4
 
-open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT Minimality.T24.RCell
-  Minimality.LexCell Minimality.Split
+open Minimality Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
 
 /-! ### L0: Frame bridge from `S0xFac 9 s0x_S24 x` to `Type24 x` -/
 

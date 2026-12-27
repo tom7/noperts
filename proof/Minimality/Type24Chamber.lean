@@ -1,7 +1,7 @@
 module
 
-public import MathlibSubset
 public import Minimality.M4Type24
+public import Minimality.RDispatch24
 
 /-!
 # Type24Chamber

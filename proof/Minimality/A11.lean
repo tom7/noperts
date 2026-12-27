@@ -1,8 +1,7 @@
 module
 
 public import Minimality.A8
-public import Minimality.Cell2Corner
-public import Minimality.Cell2Up025
+public import Minimality.TailK1aClose
 
 @[expose] public section
 
@@ -18,8 +17,8 @@ namespace Minimality.A11
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.HC Minimality.T24 Minimality.LexCell
-  Minimality.T24.Sym Minimality.T24.Corner Minimality.ChainAssembly Minimality.FootView012
-  Minimality.Frame Minimality.TailK2Close Minimality.MidAssembly
+  Minimality.T24.Sym Minimality.T24.Corner Minimality.ChainAssembly Minimality.FootView012 Minimality.Frame
+  Minimality.TailK2Close
 
 open Minimality.H24K.SAT (OB1)
 

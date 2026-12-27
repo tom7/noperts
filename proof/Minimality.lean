@@ -120,6 +120,12 @@ public import Minimality.G13Assembly2
 public import Minimality.G10DUWire
 public import Minimality.Type29NF
 public import Minimality.Type29Facets
+public import Minimality.EdgeOnFace
+public import Minimality.FaceChordEdge
+public import Minimality.FaceTieBridge
+public import Minimality.RimOrder
+public import Minimality.ViewSOS
+public import Minimality.WedgeClosure
 
 /-!
 # Every nopert has at least 7 points

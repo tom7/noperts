@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type29.Rim
-public import Minimality.Type29.Transport
+public import Minimality.Type29.Edge34
 
 /-!
 # Type 29: the row of the moving view between `x5 - x6` and `x1 - x4`

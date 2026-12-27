@@ -1,7 +1,7 @@
 module
 
-public import Minimality.CornerEQCert
 public import Minimality.Type24CoverOB1
+public import Minimality.Type24SAT.Facets24
 
 /-!
 # Type24CoverK836Cell
@@ -25,7 +25,8 @@ set_option maxHeartbeats 1000000
 set_option linter.dupNamespace false
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CornerEQ Minimality.CoverOB1 Minimality.Split Minimality.H21 Minimality.H24.SAT Minimality.T24.SAT
+open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.Split Minimality.H21
+  Minimality.H24.SAT Minimality.T24.SAT
 
 namespace Minimality.CoverOB1.K836Cell
 

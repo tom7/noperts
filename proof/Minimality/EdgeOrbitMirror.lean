@@ -1,7 +1,8 @@
 module
 
-public import MathlibSubset
 public import Minimality.EdgeOrbit
+public import Minimality.M4Sym24
+public import Minimality.Type24SAT.K24.CornerOB1
 
 @[expose] public section
 
@@ -9,7 +10,7 @@ set_option autoImplicit false
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.H21 Minimality.T24.SAT Minimality.T24.HC Minimality.Split
-open Minimality.T24.Kenobi Minimality.H24K.SAT Minimality.LexCell Minimality.A584
+open Minimality.H24K.SAT Minimality.LexCell Minimality.A584
 open Minimality.T24.Sym Minimality.EdgeOrbit Minimality.T24
 
 namespace Minimality.EdgeOrbitMirror

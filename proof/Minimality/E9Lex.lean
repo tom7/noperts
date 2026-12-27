@@ -1,10 +1,7 @@
 module
 
-public import Minimality.GenQuad
 public import Minimality.Sym24Transport
 public import Minimality.E1Endpoint
-public import Minimality.Type24SAT.Facets24
-public import Minimality.EdgeViewLink
 
 @[expose] public section
 

@@ -1,6 +1,5 @@
 module
 
-public import Minimality.GenericCorner
 public import Minimality.LevelCorner2
 public import Minimality.Type24SAT.K24.StrS2
 

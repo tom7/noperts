@@ -1,11 +1,6 @@
 module
 
 public import Minimality.G13ViewA2
-public import Minimality.G13Carbon
-public import Minimality.ChainTails13
-public import Minimality.ChainTails3
-public import Minimality.ChainAssembly
-public import Minimality.Chamber24
 
 @[expose] public section
 
@@ -18,10 +13,9 @@ set_option linter.unusedSimpArgs false
 namespace Minimality.G13Generic
 
 open scoped RealInnerProductSpace
-open Finset Minimality Minimality.H24K.SAT Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.T24.Sym
-  Minimality.Frame Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012 Minimality.FootView012b
-  Minimality.CoverOB1 Minimality.T24.Corner Minimality.ChainAssembly Minimality.ChainTails3 Minimality.ChainTails13
-  Minimality.ViewA Minimality.G13ViewA Minimality.G13ViewA2 Minimality.G13Carbon
+open Finset Minimality Minimality.H21 Minimality.T24 Minimality.T24.SAT Minimality.T24.Sym Minimality.Frame
+  Minimality.T24.TailCerts Minimality.TailK2Close Minimality.FootView012 Minimality.CoverOB1 Minimality.ViewA
+  Minimality.G13ViewA Minimality.G13ViewA2
 
 /-- **Named Prop (weak NoAlt):** at view A level 0 the 4-cycle `0,2,3,4` is not weakly alternating. -/
 def G13WeakNoAlt (x : Fin 7 → ℝ³) : Prop :=

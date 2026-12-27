@@ -1,7 +1,9 @@
 module
 
-public import Minimality.A11
 public import Minimality.A20OrbitMirror
+public import Minimality.A8
+public import Minimality.Cell3
+public import Minimality.Type24ChamberAssembly
 
 @[expose] public section
 

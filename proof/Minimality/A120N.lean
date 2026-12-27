@@ -1,8 +1,6 @@
 module
 
-public import Minimality.A103e
 public import Minimality.A116
-public import Minimality.A120L
 
 @[expose] public section
 

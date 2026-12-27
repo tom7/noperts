@@ -1,11 +1,8 @@
 module
 
 public import Minimality.PlateRule
-public import Minimality.UnimodalCert
-public import Minimality.Cases
-public import Minimality.Planar
-public import Minimality.GenericCorner
 public import Minimality.Type24SAT.K24.ParLeaves
+public import Minimality.CSLCorner
 
 @[expose] public section
 

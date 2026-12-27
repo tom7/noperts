@@ -1,13 +1,6 @@
 module
 
-public import Minimality.EdgeTiltBD
-public import Minimality.EdgeViewLink
-public import MathlibSubset
-public import Minimality.RDispatch24
-public import Minimality.ResidueRows
-public import Mathlib.Basic.Real.Basic
-public import Mathlib.Data.Matrix.Basic
-public import Mathlib.LinearAlgebra.Matrix.Adjugate
+public import Minimality.Type24TailCerts
 
 @[expose] public section
 
@@ -22,9 +15,8 @@ set_option autoImplicit false
 namespace Minimality.TailWire
 
 open scoped RealInnerProductSpace
-open Finset Filter Topology Minimality Minimality.H21 Minimality.EdgeTilt Minimality.Frame
-  Minimality.T24 Minimality.T24.SAT Minimality.T24.M4
-  Minimality.T24.TailCerts Minimality.T24.ResidueRows
+open Finset Filter Topology Minimality Minimality.H21 Minimality.Frame Minimality.T24 Minimality.T24.SAT
+  Minimality.T24.M4 Minimality.T24.TailCerts
 
 /-! ### W3: Four facet-sign lemmas (`facB`, `facE`, `facC`, `facA`) -/
 

@@ -1,6 +1,5 @@
 module
 
-public import Minimality.Circle012Lex
 public import Minimality.SilS0XC
 
 @[expose] public section
@@ -8,7 +7,7 @@ public import Minimality.SilS0XC
 namespace Minimality.RimBridge
 
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.Circle012Lex
+open Minimality Minimality.H21
 
 /-- Binet-Cauchy: `det3 (n x m) y w = <n,y><m,w> - <n,w><m,y>`. -/
 private theorem det3_cross_left (n m y w : ℝ³) :

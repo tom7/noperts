@@ -1,13 +1,12 @@
 module
 
-public import MathlibSubset
 public import Minimality.SAT.Lit
 public import Minimality.SATBlocks
 public import Minimality.Sym24Transport
-public import Minimality.TheoremP24
 public import Minimality.TorqueLeaves
-public import Minimality.Type24SAT.K24.Wire24
-public import Minimality.Type24SAT.Facets24
+public import Minimality.HiddenEnd
+public import Minimality.RightSlide
+public import Minimality.WallSil
 
 @[expose] public section
 
@@ -337,7 +336,7 @@ theorem hasInwardMotion_edgeView_link_torque (F : S0xFac m S x) (hx : Function.I
 /-! ### Lemma BD: the back diagonal -/
 
 section Type24
-open Minimality.T24.SAT Minimality.T24.TheoremP
+open Minimality.T24.SAT
 
 end Type24
 

@@ -1,6 +1,8 @@
 module
 
-public import Minimality.FootView012c
+public import Minimality.TailK2Close
+public import Minimality.Type24SAT.K24.CornerOB1
+public import Minimality.Type24TailCerts
 
 /-!
 # Type 24: Gram data of the view `V126` along the altitude of the face `126`
@@ -12,10 +14,9 @@ namespace Minimality.FootView126
 
 open scoped RealInnerProductSpace Matrix
 open Finset Minimality Minimality.H21 Minimality.H24K.SAT Minimality.T24 Minimality.T24.SAT
-open Minimality.T24.Corner Minimality.T24.Kenobi Minimality.T24.Sym Minimality.T24.Z0
-open Minimality.T24.TailCerts Minimality.T24.ResidueRows Minimality.Frame Minimality.RimCell
-open Minimality.TailK2Close Minimality.TailR0Cells Minimality.FootView012
-open Minimality.CoverOB1 Minimality.FootView012b
+open Minimality.T24.TailCerts Minimality.Frame Minimality.RimCell
+open Minimality.TailK2Close
+open Minimality.CoverOB1
 
 /-! ### 1. `M00_126`, `mu126`, `h126` -/
 

@@ -2,8 +2,6 @@ module
 
 public import MinimalityExtra.ThirdTurn
 public import MinimalityExtra.MirrorSolid
-import Mathlib.Analysis.Convex.Combination
-import MinimalityExtra.SymmetryLimit
 
 /-!
 # A symmetric tetrahedron with three capped faces
