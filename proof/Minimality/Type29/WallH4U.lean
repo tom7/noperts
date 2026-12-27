@@ -15,7 +15,7 @@ give it off the tie of the facet 356 with the edge 24 (`h4_or_tie`), and there i
 
 set_option autoImplicit false
 open Finset
-open Minimality.H21 Minimality.H29 Minimality.H29.SlabT Minimality.H29.StageG Minimality.H29.Edge34 Minimality.H29.Planes Minimality.EdgeTie
+open Minimality.H21 Minimality.H29 Minimality.H29.StageG Minimality.H29.Edge34 Minimality.H29.Planes Minimality.EdgeTie
 
 namespace Minimality.H29.WallH4U
 

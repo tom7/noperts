@@ -2,7 +2,7 @@ module
 
 public import Minimality.Type29.Edge34
 public import Minimality.Type29.Rim
-public import Minimality.Type29.EdgeStrata
+public import Minimality.Type29.SlabTlt
 
 /-!
 # Type 29: the tie `h = k = 1`, and `h < k`
@@ -22,7 +22,7 @@ So `h < k` where the facets 1456 and 023 meet on the main side (`hk_lt`).
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality.H21 Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView Minimality.H29.StageG
+open Minimality.H21 Minimality.H29 Minimality.H29.QuadView Minimality.H29.StageG
 open Minimality.H29.Edge34 Minimality.EdgeTie Minimality.LexCell
 
 namespace Minimality.H29.TieHK
@@ -224,7 +224,7 @@ theorem hk_lt (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageG
     rw [N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP, h1]; module
   rw [eV, inner_sub_left, inner_sub_right (_ • _), inner_sub_right (_ • _)] at hV
   simp only [real_inner_smul_left, real_inner_smul_right, real_inner_comm (x 4 - x 1) (x 5 - x 1)] at hV
-  refine tie_false (fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)) L' H G (t_lt_one N hN hD) hd hdet (by linarith)
+  refine tie_false (fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)) L' H G (SlabT.t_lt_one N hN hD) hd hdet (by linarith)
     (e1 ▸ hD.hOB.1) (e2 ▸ hD.hOB.2.1) (e4 ▸ hpos 4 6 (by decide)) (e3 ▸ hD.hOB.2.2) fun hX hY => ⟨?_, fun h => hZ ⟨?_, ?_, e3.trans h⟩⟩
   · have := hpos 3 6 (by decide); rw [e5, hX, hY] at this; linarith
   · rw [e1, hX, hY]; ring

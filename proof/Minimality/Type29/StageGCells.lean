@@ -26,36 +26,8 @@ variable {x : Fin 7 → ℝ³}
 
 namespace StageG
 
-/-- `d = 1+a-b-h`. -/
-def d (N : NF29 x) : ℝ := 1 - N.a0 - N.b0 - N.h0
-/-- `f = 1+c+e-k`. -/
-def f (N : NF29 x) : ℝ := 1 - N.a2 - N.b2 - N.h2
-/-- `S = s+t-1`. -/
-def S (N : NF29 x) : ℝ := N.s + N.t - 1
-/-- `M = ae+bc`. -/
-def M (N : NF29 x) : ℝ := N.a0 * N.b2 - N.a2 * N.b0
-/-- `P = bk+eh`. -/
-def P (N : NF29 x) : ℝ := N.h2 * N.b0 - N.h0 * N.b2
-/-- `Q = ak-ch`. -/
-def Q (N : NF29 x) : ℝ := N.h0 * N.a2 - N.h2 * N.a0
-/-- `g₄ = b(1-k)+e(1-h)`. -/
-def g4 (N : NF29 x) : ℝ := N.b0 * (1 - N.h2) - N.b2 * (1 - N.h0)
 /-- `g₅ = a(1-k)-c(1-h)`. -/
 def g5 (N : NF29 x) : ℝ := N.a2 * (1 - N.h0) - N.a0 * (1 - N.h2)
-/-- `J₄ = M+g₄`. -/
-def J4 (N : NF29 x) : ℝ := M N + g4 N
-/-- `J₅ = M+g₅`. -/
-def J5 (N : NF29 x) : ℝ := M N + g5 N
-/-- `R = M+s g₄+t g₅` (the `d023` slack of the cap). -/
-def R (N : NF29 x) : ℝ := M N + N.s * g4 N + N.t * g5 N
-/-- `P₀ = td+bS`. -/
-def P0 (N : NF29 x) : ℝ := N.t * d N + N.b0 * S N
-/-- `D₂ = tf-eS`. -/
-def D2 (N : NF29 x) : ℝ := N.t * f N + N.b2 * S N
-/-- `r = J₄-R`. -/
-def r (N : NF29 x) : ℝ := J4 N - R N
-/-- `B* = aD₂+(Q-a)P₀`. -/
-def Bst (N : NF29 x) : ℝ := -N.a0 * D2 N + (Q N + N.a0) * P0 N
 
 end StageG
 
@@ -175,40 +147,6 @@ theorem slk_356 (N : NF29 x) (i : Fin 7) :
   rw [ofPoly_f_x]
   have hD : N.D ≠ 0 := N.hD
   field_simp
-
--- The needed slack differences, as computed from `Type29Faces` (checked numerically, factor 1).
-
-/-- `-(r (slk3 - slk6) + R (slk4 - slk6))`, the linCH facing up to `D²`. -/
-noncomputable def linFace (N : NF29 x) (t : Fin 9) : ℝ :=
-  -(r N * (slk N t 3 - slk N t 6) + R N * (slk N t 4 - slk N t 6))
-
-theorem linFace_A (N : NF29 x) : linFace N 0 = M N * (P0 N - D2 N) := by
-  unfold linFace
-  rw [slk_012, slk_012, slk_012]
-  try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-  try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
-  ring
-
-theorem linFace_E (N : NF29 x) : linFace N 4 = -N.b2 * P0 N + (P N + N.b2) * D2 N := by
-  unfold linFace
-  rw [slk_124, slk_124, slk_124]
-  try simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk]
-  try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4, StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst]
-  ring
-
-/-! ### NF29 positivity facts -/
-
-theorem stageG_pos (N : NF29 x) (hb0 : 0 < N.b0) :
-    0 < S N ∧ 0 < d N ∧ 0 < f N ∧ 0 < M N ∧ 0 < P N ∧ 0 < Q N ∧ 0 < J4 N ∧ 0 < J5 N ∧
-      0 < R N ∧ 0 < D2 N ∧ 0 < P0 N := by
-  have hS : 0 < S N := by unfold S; linarith [N.hst]
-  have hd : 0 < d N := by unfold d; linarith [N.t345_0]
-  refine ⟨hS, hd, by unfold f; linarith [N.t345_2], N.hDD, N.hF4, N.hF5,
-    by unfold J4 M g4; linarith [N.hDG4], by unfold J5 M g5; linarith [N.hDG5],
-    by unfold R M g4 g5; linarith [N.d023], by unfold D2 f S; linarith [N.d234], ?_⟩
-  unfold P0
-  have := N.ht
-  positivity
 
 /-! ### Facings of the edge 15 -/
 

@@ -22,7 +22,7 @@ public import Minimality.Type29.NeedleClose
 @[expose] public section
 
 open Finset
-open Minimality.H29.SlabT Minimality.H29.StageG Minimality.H29.Edge34
+open Minimality.H29.StageG Minimality.H29.Edge34
 
 namespace Minimality.H29
 

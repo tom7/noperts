@@ -1,7 +1,7 @@
 module
 
 public import Minimality.Type29.Edge34
-public import Minimality.Type29.EdgeStrata
+public import Minimality.Type29.SlabTlt
 public import Minimality.Type29.Rim
 
 /-!
@@ -22,7 +22,7 @@ Suppose `1 + c ≤ k`, and write `X`, `Y`, `Z` for `x 4 - x 1`, `x 5 - x 1`, `x 
 set_option autoImplicit false
 open Finset
 open scoped RealInnerProductSpace
-open Minimality Minimality.H21 Minimality.LexCell Minimality.H29 Minimality.H29.SlabT Minimality.H29.QuadView
+open Minimality Minimality.H21 Minimality.LexCell Minimality.H29 Minimality.H29.QuadView
 open Minimality.H29.StageG Minimality.EdgeTie Minimality.H29K1 Minimality.H29.Edge34
 
 namespace Minimality.SlabAH
@@ -278,7 +278,7 @@ theorem slab (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGD
     obtain ⟨h04, h24⟩ := rims_fail hn L H G hd hV h1 hk hs hw h02 h24
     rcases hk.lt_or_eq with hk | hk
     · have hc := H.hc
-      refine tie_lt hn L H G hd hdet h1 hk (by linarith [N.t345_2]) (t_lt_one N hN hD) ?_ ((G.corner L).2.1 ▸ hD.hOB.2.1) h04 h24
+      refine tie_lt hn L H G hd hdet h1 hk (by linarith [N.t345_2]) (SlabT.t_lt_one N hN hD) ?_ ((G.corner L).2.1 ▸ hD.hOB.2.1) h04 h24
       by_contra! hE
       refine e15 ⟨?_, ?_, ?_, ?_⟩
       · rw [facing_eq, slk_023, slk_023]

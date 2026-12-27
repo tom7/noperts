@@ -1,6 +1,7 @@
 module
 
-public import Minimality.Type29.SlabTlt
+public import Minimality.Type29.EdgeTies
+public import Minimality.GenQuad
 
 /-!
 # Type 29: quadrilateral shadows
@@ -29,6 +30,30 @@ variable {x : Fin 7 → ℝ³}
 open StageG
 
 namespace QuadView
+
+/-! ### The rims 1435 and 0143 -/
+
+def cycSlab : ZMod 4 → Fin 7 := ![1, 4, 3, 5]
+
+theorem cycSlab_inj : Function.Injective cycSlab := by
+  intro a b h
+  fin_cases a <;> fin_cases b <;> first | rfl | (exfalso; revert h; decide)
+
+theorem cycSlab_ud : S0xCycUD s0x_S29 cycSlab ({5, 7, 8} : Finset (Fin 9)) ({0, 1, 2, 3, 4, 6} : Finset (Fin 9)) := by
+  unfold S0xCycUD
+  intro i
+  fin_cases i <;> decide
+
+def cyc0143 : ZMod 4 → Fin 7 := ![0, 1, 4, 3]
+
+theorem cyc0143_inj : Function.Injective cyc0143 := by
+  intro a b h
+  fin_cases a <;> fin_cases b <;> first | rfl | (exfalso; revert h; decide)
+
+theorem cyc0143_ud : S0xCycUD s0x_S29 cyc0143 ({1, 3, 5, 7, 8} : Finset (Fin 9)) ({0, 2, 4, 6} : Finset (Fin 9)) := by
+  unfold S0xCycUD
+  intro i
+  fin_cases i <;> decide
 
 /-- Minus the view `v1 (x4 - x1) + v2 (x5 - x1) + v3 (x3 - x1)`. -/
 noncomputable def Y (_N : NF29 x) (v1 v2 v3 : ℝ) : ℝ³ :=
@@ -220,7 +245,7 @@ theorem rows1435 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {v1 v2 v3
     linarith only [mul_pos h3 (by linarith : 0 < N.s + N.t - 1), hS, g7, g8, hn, h3]
   have hc := cross1435 hv1 hv2 h3 hs hQ
   by_contra hcon
-  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (lexAny_quad N SlabT.cycSlab_inj SlabT.cycSlab_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
+  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (lexAny_quad N cycSlab_inj cycSlab_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
   · intro i hi
     simp only [mem_insert, mem_singleton] at hi
     rcases hi with rfl | rfl | rfl
@@ -325,7 +350,7 @@ theorem rows0143 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hb0 : 0 
         linear_combination (-v2) * hz
       rw [e]; exact h)
   by_contra hcon
-  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (lexAny_quad N SlabT.cyc0143_inj SlabT.cyc0143_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
+  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (lexAny_quad N cyc0143_inj cyc0143_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
   · intro i hi
     simp only [mem_insert, mem_singleton] at hi
     rcases hi with rfl | rfl | rfl | rfl | rfl
