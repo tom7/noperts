@@ -11,7 +11,7 @@ public import Compact.Corners
 `leafA_spec`, `leafB_spec`: if the test of a leaf succeeds, there are contacts and multipliers such that finitely many integer inequalities hold (`LeafOK`). Here nothing is packed any more.
 -/
 
-set_option linter.concreteInstances false
+set_option linter.concreteInstances false -- `[Lane]` is a parameter without a type
 
 namespace Compact.Kernel
 

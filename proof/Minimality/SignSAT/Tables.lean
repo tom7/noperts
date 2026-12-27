@@ -13,13 +13,13 @@ over coefficients in `{-1, 0, 1}` (`detOK`).
 
 @[expose] public section
 set_option autoImplicit false
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Classical
 namespace Minimality.SignSAT
 open Minimality.H29.SAT Minimality.SATTree
 variable [Shape] [ShapeOK] [OriTabOK]
+omit [Shape] [ShapeOK] [OriTabOK] in
 /-- The Gram identity for two normals orthogonal to `d`, against two vectors `u, v`. -/
 theorem binet (a b d u v : ℝ³) (ha : ⟪a, d⟫ = 0) (hb : ⟪b, d⟫ = 0) :
     det3 a b d * det3 u v d = ⟪d, d⟫ * (⟪a, u⟫ * ⟪b, v⟫ - ⟪a, v⟫ * ⟪b, u⟫) := by
@@ -67,6 +67,7 @@ theorem kap_sound {g : Geo} (hF : FacOK g) (hO : OriOK g) (a b p q r' s' : Nat)
     rw [this]; exact mul_pos hε hDW
   exact (pos_iff_pos_of_mul_pos hXY).mpr hb4
 
+omit [ShapeOK] [OriTabOK] in
 /-- Two distinct points separated by a facet differ. -/
 theorem dne {g : Geo} (hF : FacOK g) (p q f : Nat) (hq : q < 7) (hp : inF f p = true) (hqf : inF f q = false) :
     g.x p - g.x q ≠ 0 := by
@@ -135,6 +136,7 @@ theorem nl_key2 {g : Geo} (hF : FacOK g) (hO : OriOK g) (r s t p q r' s' : Nat) 
     (h : nlChk r s t p q r' s' ent = true) : Sg3 (rho g) ent (det3 (g.N r) (g.N s) (g.N t)) :=
   nl_chk3 hF hO r s t p q r' s' ent h
 
+omit [ShapeOK] [OriTabOK] in
 /-- A normal-table key that is an atom (no two of the three facets share an edge). -/
 theorem nl_atom3 {g : Geo} (r s t : Nat) :
     Sg3 (rho g) (atomS (V.nv r s t)) (det3 (g.N r) (g.N s) (g.N t)) :=
@@ -149,11 +151,13 @@ def dl (a b i : Nat) : Int := (if a = i then 1 else 0) - (if b = i then 1 else 0
 def coOK (a b a1 b1 a2 b2 a3 b3 : Nat) (α β γ : Int) : Bool :=
   (List.range 7).all fun i => dl a b i == α * dl a1 b1 i + β * dl a2 b2 i + γ * dl a3 b3 i
 
+omit [Shape] [ShapeOK] [OriTabOK] in
 theorem dl_sum (x : Nat → ℝ³) (a b : Nat) (ha : a < 7) (hb : b < 7) (j : Fin 3) :
     (x a - x b) j = ∑ i ∈ Finset.range 7, (dl a b i : ℝ) * x i j := by
   simp only [dl, Int.cast_sub, sub_mul, Finset.sum_sub_distrib, PiLp.sub_apply]
   simp [Finset.sum_ite_eq, ha, hb]
 
+omit [Shape] [ShapeOK] [OriTabOK] in
 theorem coOK_sound (x : Nat → ℝ³) {a b a1 b1 a2 b2 a3 b3 : Nat} {α β γ : Int}
     (h : coOK a b a1 b1 a2 b2 a3 b3 α β γ = true) (ha : a < 7) (hb : b < 7) (h1 : a1 < 7) (h1' : b1 < 7)
     (h2 : a2 < 7) (h2' : b2 < 7) (h3 : a3 < 7) (h3' : b3 < 7) (j : Fin 3) :
@@ -173,6 +177,7 @@ def co27 : List (Int × Int × Int) :=
 def coOf (e a1 b1 a2 b2 a3 b3 : Nat) : Option (Int × Int × Int) :=
   co27.find? fun t => coOK (EA e) (EB e) a1 b1 a2 b2 a3 b3 t.1 t.2.1 t.2.2
 
+omit [Shape] [ShapeOK] [OriTabOK] in
 theorem coOf_spec {e a1 b1 a2 b2 a3 b3 : Nat} {u : Int × Int × Int} (h : coOf e a1 b1 a2 b2 a3 b3 = some u) :
     coOK (EA e) (EB e) a1 b1 a2 b2 a3 b3 u.1 u.2.1 u.2.2 = true := List.find?_some (p := fun t : Int × Int × Int =>
       coOK (EA e) (EB e) a1 b1 a2 b2 a3 b3 t.1 t.2.1 t.2.2) h
@@ -186,8 +191,10 @@ def detOK (e1 e2 e3 a1 b1 a2 b2 a3 b3 : Nat) (c : Int) : Bool :=
     u.1 * (v.2.1 * w.2.2 - v.2.2 * w.2.1) - u.2.1 * (v.1 * w.2.2 - v.2.2 * w.1) + u.2.2 * (v.1 * w.2.1 - v.2.1 * w.1) == c
   | _, _, _ => false
 
+omit [Shape] [ShapeOK] [OriTabOK] in
 theorem EAB_lt : ∀ e < 21, EA e < 7 ∧ EB e < 7 := by decide +kernel
 
+omit [Shape] [ShapeOK] [OriTabOK] in
 theorem detOK_sound (g : Geo) {e1 e2 e3 a1 b1 a2 b2 a3 b3 : Nat} {c : Int}
     (h : detOK e1 e2 e3 a1 b1 a2 b2 a3 b3 c = true) :
     det3 (g.dv e1) (g.dv e2) (g.dv e3) = (c : ℝ) * det3 (g.x a1 - g.x b1) (g.x a2 - g.x b2) (g.x a3 - g.x b3) := by
@@ -283,6 +290,7 @@ def nrOK (a b c : Nat) : Nr → Bool
   | .rot i p q r' s' => (i == 0 && nlChk0 b c p q r' s') || (i == 1 && nlChk0 c a p q r' s') ||
       (i == 2 && nlChk0 a b p q r' s')
 
+omit [ShapeOK] [OriTabOK] in
 theorem nlChk0_chk {a b c p q r' s' : Nat} (h : nlChk0 a b p q r' s' = true) :
     nlChk a b c p q r' s' (nlS a p q s' c) = true := by
   simpa [nlChk0, nlChk] using h

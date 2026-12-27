@@ -19,8 +19,7 @@ translated to `ZMod k`.  Soundness is in `SignSAT.Rule2`.
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Classical Finset
 open Minimality Minimality.H21 Minimality.H29.SAT
@@ -46,11 +45,11 @@ class RuleOK [Shape] [RuleData] : Prop where
   /-- every ordered pair of points is separated by a facet -/
   sep : ∀ i j : Fin 7, j ≠ i → ∃ t : Fin Shape.nF, i ∈ fS t ∧ j ∉ fS t
 
-variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
+variable [Shape] [RuleData]
 variable {x : Fin 7 → ℝ³}
 
 /-- The facet vertex sets are those of the encoder. -/
-theorem mem_fS (a : Fin Shape.nF) (q : Fin 7) : q ∈ fS a ↔ inF a.val q.val = true := RuleOK.mem a q
+theorem mem_fS [RuleOK] (a : Fin Shape.nF) (q : Fin 7) : q ∈ fS a ↔ inF a.val q.val = true := RuleOK.mem a q
 
 /-! ### The real data of a shape -/
 
@@ -89,7 +88,8 @@ def nEnt3 (a b c : Nat) : S3 :=
     (if a < c then negS (nlOf b a c) else if b < c then nlOf b c a else negS (nlOf c b a))
 
 /-- `nEnt3` tells the truth about `det3` of three normals. -/
-theorem nEnt3_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (ha : a < Shape.nF) (hb : b < Shape.nF) (hc : c < Shape.nF) :
+theorem nEnt3_sound [ShapeOK] [OriTabOK] [TabOK] [RuleOK]
+    {g : Geo} (hG : GeoOK g) {a b c : Nat} (ha : a < Shape.nF) (hb : b < Shape.nF) (hc : c < Shape.nF) :
     Sg3 (rho g) (nEnt3 a b c) (det3 (g.N a) (g.N b) (g.N c)) := by
   have sw23 : ∀ u v w : ℝ³, det3 u v w = -det3 u w v := fun u v w => by simp only [det3_expand]; ring
   have sw12 : ∀ u v w : ℝ³, det3 u v w = -det3 v u w := fun u v w => by simp only [det3_expand]; ring
@@ -125,6 +125,7 @@ theorem nEnt3_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (ha : a < Shape.nF) (
             simp only [det3_expand]; ring]
           exact (E.nl c b a (RuleOK.nl c hc b hb a ha (by omega) p1')).neg
 
+omit [Shape] [RuleData] in
 /-- The inner product with a cross product is a determinant. -/
 theorem inner_cross_det3' (a b c : ℝ³) : ⟪c, cross a b⟫ = det3 a b c := by
   simp only [det3_expand, inn3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
@@ -134,7 +135,8 @@ def Fe (e t : Nat) : S3 :=
   if e < 21 then fup3 t (EA e) (EB e) else nEnt3 (lineOf e).1 (lineOf e).2 t
 
 /-- **The facing has the sign of `⟪N t, vv e⟫`.** -/
-theorem Fe_sound {g : Geo} (hG : GeoOK g) {e t : Nat} (he : e < nV) (ht : t < Shape.nF) :
+theorem Fe_sound [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleOK]
+    {g : Geo} (hG : GeoOK g) {e t : Nat} (he : e < nV) (ht : t < Shape.nF) :
     Sg3 (rho g) (Fe e t) ⟪g.N t, g.vv e⟫ := by
   unfold Fe
   by_cases h21 : e < 21
@@ -170,6 +172,7 @@ def Mt (t : Nat × Nat × Nat × Nat) (p1 p2 q1 q2 : Nat) : Prop :=
   ((t.1 = p1 ∧ t.2.1 = p2) ∨ (t.1 = p2 ∧ t.2.1 = p1)) ∧
   ((t.2.2.1 = q1 ∧ t.2.2.2 = q2) ∨ (t.2.2.1 = q2 ∧ t.2.2.2 = q1))
 
+omit [Shape] [RuleData] in
 theorem mtB_iff (t : Nat × Nat × Nat × Nat) (p1 p2 q1 q2 : Nat) : mtB t p1 p2 q1 q2 = true ↔ Mt t p1 p2 q1 q2 := by
   simp [mtB, Mt]
 
@@ -186,6 +189,7 @@ def altChk (L cyc : List Nat) : Bool :=
     (List.range' (e + 1) (k - (e + 1))).all fun d =>
       A.any (fun t => mtB t (cv L B) (cv L ((B + e) % k)) (cv L ((B + b) % k)) (cv L ((B + d) % k)))
 
+omit [Shape] [RuleData] in
 /-- `altChk` as the loop over all quadruples. -/
 theorem altChk_eq (L cyc : List Nat) : altChk L cyc =
     (List.range L.length).all fun B => (List.range L.length).all fun b => (List.range L.length).all fun e =>
@@ -206,10 +210,12 @@ def cycChk (pp : Nat) (L : List Nat) : Bool :=
       inF a (cv L ((i + 1) % k)) && inF b (cv L ((i + 1) % k)) &&
       (List.range 7).all fun q => q == cv L i || q == cv L ((i + 1) % k) || !inF a q || !inF b q
 
+omit [Shape] [RuleData] in
 /-- The value of the cycle map at `i + n`. -/
 theorem val_add_nat {k : ℕ} [NeZero k] (B : ZMod k) (n : ℕ) : (B + (n : ZMod k)).val = (B.val + n) % k := by
   rw [ZMod.val_add, ZMod.val_natCast, Nat.add_mod_mod]
 
+omit [Shape] [RuleData] in
 /-- Values of the cycle map when all entries are below 7. -/
 theorem cOf_val {k : ℕ} [NeZero k] {L : List Nat} (h7 : ∀ v ∈ L, v < 7) (i : ZMod k) :
     (cOf L i).val = cv L i.val := by
@@ -221,7 +227,7 @@ theorem cOf_val {k : ℕ} [NeZero k] {L : List Nat} (h7 : ∀ v ∈ L, v < 7) (i
   simp [cOf, Fin.ofNat, Nat.mod_eq_of_lt this]
 
 /-- **Cycle facts from the Boolean check**: injective, and an up/down silhouette. -/
-theorem cycFacts {k : ℕ} [NeZero k] {pp : Nat} {L : List Nat} (hk : L.length = k) (h : cycChk pp L = true) :
+theorem cycFacts [RuleOK] {k : ℕ} [NeZero k] {pp : Nat} {L : List Nat} (hk : L.length = k) (h : cycChk pp L = true) :
     3 ≤ k ∧ Function.Injective (cOf (k := k) L) ∧ S0xCycOK fS (cOf (k := k) L) (bits pp) := by
   unfold cycChk at h
   simp only [Bool.and_eq_true, decide_eq_true_eq, List.all_eq_true] at h

@@ -13,7 +13,7 @@ public import Compact.Shift
 `Covered.split` joins the halves of a box. So the certificate for a root box can be cut into parts: there is a theorem for each part, and they can be in different files.
 -/
 
-set_option linter.concreteInstances false
+set_option linter.concreteInstances false -- `[Lane]` is a parameter without a type
 
 namespace Compact
 

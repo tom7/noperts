@@ -12,15 +12,15 @@ public import Minimality.Type21SAT.Lex2
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Classical Finset
 open Minimality Minimality.H21 Minimality.H29.SAT
 namespace Minimality.SignSAT
-variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
+variable [Shape]
 variable {x : Fin 7 → ℝ³}
 
+omit [Shape] in
 /-- **The list check gives `AltCover2` of the cycle map.** -/
 theorem altFacts {k : ℕ} [NeZero k] {L cyc : List Nat} (hk : L.length = k) (h7 : ∀ v ∈ L, v < 7)
     (h : altChk L cyc = true) : AltCover2 (cOf (k := k) L) cyc := by
@@ -93,7 +93,7 @@ def ctxLits (e pp mask sigp : Nat) : List Lit :=
   (if 2 ≤ popc mask then [(false, V.tpv e mask sigp)] else [])
 
 /-- The clause of the rule `(e, pp, mask)`: the context and `fail` for a cycle of more than three. -/
-def ruleLits (e pp mask sigp : Nat) (cyc : List Nat) : List Lit :=
+def ruleLits [RuleData] (e pp mask sigp : Nat) (cyc : List Nat) : List Lit :=
   ctxLits e pp mask sigp ++
   (if 3 < (patCyc.getD pp []).length then [(true, V.fail e cyc)] else [])
 
@@ -103,7 +103,7 @@ def sigOK (pp mask sigp : Nat) : Bool :=
   ((List.range Shape.nF).all fun t => !mask.testBit t || (pp.testBit t != sigp.testBit t))
 
 /-- The check of a rule row `(e, pp, mask)`. -/
-def ruleOK (p : List Nat) (cl : List Lit) : Bool :=
+def ruleOK [RuleData] (p : List Nat) (cl : List Lit) : Bool :=
   let e := prm p 0; let pp := prm p 1; let mask := prm p 2
   let L := patCyc.getD pp []
   let sigp := tpvOf cl e mask; let cyc := failOf cl e
@@ -126,7 +126,7 @@ private theorem popc_le1 (m : Nat) (h : popc m < 2) :
     (∃ t0 : Fin Shape.nF, ∀ t : Fin Shape.nF, bits m t = true → t = t0) ∨ (∀ t : Fin Shape.nF, bits m t = false) := by
   by_cases hz : ∀ t : Fin Shape.nF, bits m t = false
   · exact Or.inr hz
-  · push_neg at hz
+  · push Not at hz
     obtain ⟨t0, h0⟩ := hz
     rw [popc_eq] at h
     exact Or.inl ⟨t0, fun t ht => card_le_one.mp (Nat.lt_succ_iff.mp h) t (by simpa using ht) t0 (by simpa using h0)⟩
@@ -134,7 +134,7 @@ private theorem popc_le1 (m : Nat) (h : popc m < 2) :
 /-- A mask other than all facets misses a facet. -/
 theorem mask_miss (m : Nat) (h : m < 2 ^ Shape.nF - 1) : ∃ t : Fin Shape.nF, bits m t = false := by
   by_contra hc
-  push_neg at hc
+  push Not at hc
   refine absurd (Nat.eq_of_testBit_eq fun i => ?_) (Nat.ne_of_lt h)
   rw [Nat.testBit_two_pow_sub_one]
   by_cases hi : i < Shape.nF
@@ -166,6 +166,7 @@ theorem cycChk_len {pp : Nat} {L : List Nat} (h : cycChk pp L = true) : 3 ≤ L.
   simp only [Bool.and_eq_true, decide_eq_true_eq] at h
   exact h.1.1.1
 
+omit [Shape] in
 /-- A tope at `u` from the rule data: the facings off the mask, the signs on it, and `TopeEx`. -/
 private theorem s0xTope_of_data {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : Fin n → ℝ³} (F : S0xFac m S x)
     {pp M sg : Fin m → Bool} {u : ℝ³}
@@ -185,6 +186,8 @@ private theorem s0xTope_of_data {n m : ℕ} {S : Fin m → Finset (Fin n)} {x : 
   · have hM' : M t = false := by simpa using hM
     obtain ⟨h1, h2⟩ := hoff t hM'
     exact ⟨fun hp => Or.inl (h1 hp), fun hp => Or.inl (by linarith [h2 hp])⟩
+
+variable [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
 
 /-- **The context of the rule soundness** (shared by the tope rule and the split rules): all context literals of the
 rule `(e, pp, mask)` false gives the cycle facts for `k = (patCyc pp).length` and a tope of the pattern at the view `e`. -/

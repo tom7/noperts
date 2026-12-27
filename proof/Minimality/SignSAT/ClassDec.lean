@@ -16,14 +16,16 @@ which `U` and `Cs` hold is Rupert.  `holdsW_atom_ne` gives a class clause from a
 set_option autoImplicit false
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
 namespace Minimality.SignSAT
-variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK] [TieData] [TieOK]
+variable [Shape]
 variable {x : Fin 7 → ℝ³}
+
+section
+variable [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK] [TieData] [TieOK]
 
 /-- The check of a decoded row: the dispatcher `rowSc`, or a family 26 row containing a class clause of the list `Cs`. -/
 def rowSKc (U : List LitW) (Cs : List (List LitW)) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
@@ -57,6 +59,8 @@ theorem caseSK_of_unsat (chunks : List (List W)) (rows : List (List Nat)) (U : L
   intro ch hch n hn
   exact code_of_holdsW chunks _ n
     (rowSKc_holds U Cs F (inj_of_fac F) hNR hG hU hC (hall ch hch n hn))
+
+end
 
 /-- A lifted variable keeps its value. -/
 theorem rhoW_base (g : Geo) (v : V) : rhoW g (W.base v) = rho g v := rfl
@@ -108,7 +112,8 @@ theorem holds_nneg_iff (g : Geo) (e f : Nat) (C : List LitW) :
   rw [← h1]; simp [HoldsW]
 
 /-- An edge view of the real data. -/
-theorem vv_geoF (F : S0xFac Shape.nF fS x) (e : Nat) (h : e < 21) {a b : Fin 7} (ha : EA e = a.val) (hb : EB e = b.val) :
+theorem vv_geoF [RuleData]
+    (F : S0xFac Shape.nF fS x) (e : Nat) (h : e < 21) {a b : Fin 7} (ha : EA e = a.val) (hb : EB e = b.val) :
     (geoF F).vv e = x a - x b := by
   rw [vv_lt _ h, Geo.dv, ha, hb, geoF_x, geoF_x]
 

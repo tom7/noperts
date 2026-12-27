@@ -13,13 +13,12 @@ check of the tag's parameters; `F_sound` says that every row of a checked tag ho
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Classical
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
 namespace Minimality.SignSAT
-variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK]
+variable [Shape]
 variable {x : Fin 7 → ℝ³}
 
 /-- A list of rows covers: the clause covers one of them. -/
@@ -60,7 +59,7 @@ def linkChk (t e1 e2 f h : Nat) (kap : Int) : Bool :=
   decide (t < Shape.nF) && decide (e1 < e2) && decide (e2 < 21) && decide (f < h) && decide (h < 21) &&
   inFe t e1 && inFe t e2 && !oppSides t e1 e2 && decide (kap ≠ 0) && decide (Aconst t e1 e2 = kap)
 
-private theorem link_sound {g : Geo} (hG : GeoOK g) {t e1 e2 f h : Nat} {kap : Int}
+private theorem link_sound [ShapeOK] [OriTabOK] {g : Geo} (hG : GeoOK g) {t e1 e2 f h : Nat} {kap : Int}
     (hc : linkChk t e1 e2 f h kap = true) : ∀ cl ∈ linkRows t e1 e2 f h kap, HoldsW (rhoW g) cl := by
   simp only [linkChk, Bool.and_eq_true, Bool.not_eq_true', decide_eq_true_eq] at hc
   obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨ht, h12⟩, h2⟩, hfh⟩, hh⟩, i1⟩, i2⟩, -⟩, hk0⟩, hk⟩ := hc
@@ -106,13 +105,14 @@ private theorem link_sound {g : Geo} (hG : GeoOK g) {t e1 e2 f h : Nat} {kap : I
   rw [hP]
   linear_combination B
 
-theorem link_cover {g : Geo} (hG : GeoOK g) {t e1 e2 f h : Nat} {kap : Int}
+theorem link_cover [ShapeOK] [OriTabOK] {g : Geo} (hG : GeoOK g) {t e1 e2 f h : Nat} {kap : Int}
     (hc : linkChk t e1 e2 f h kap = true) {cl : List LitW}
     (hcov : (linkRows t e1 e2 f h kap).any (fun s => coversW cl s) = true) : HoldsW (rhoW g) cl :=
   holdsW_of_cover (link_sound hG hc) hcov
 
 /-! ### Family 31: Pluecker -/
 
+omit [Shape] in
 private theorem plucker_id (n a b c d : ℝ³) :
     det3 n a b * det3 n c d - det3 n a c * det3 n b d + det3 n a d * det3 n b c = 0 := by
   simp only [det3_expand]; ring
@@ -137,12 +137,14 @@ theorem plk_cover {g : Geo} {t a b c d : Nat} {cl : List LitW}
 
 /-! ### Family 32: Cramer -/
 
+omit [Shape] in
 private theorem cramer_id (N u v w l : ℝ³) (h : ⟪l, N⟫ = 0) :
     ⟪l, u⟫ * det3 v w N - ⟪l, v⟫ * det3 u w N + ⟪l, w⟫ * det3 u v N = 0 := by
   have fd := four_dep N u v w l
   rw [Minimality.SignSAT.det3_cyc N v w, Minimality.SignSAT.det3_cyc N u w, Minimality.SignSAT.det3_cyc N u v] at fd
   linear_combination (-1 : ℝ) * fd + det3 u v w * h
 
+omit [Shape] in
 private theorem cross_inner_self_left (a b : ℝ³) : ⟪cross a b, a⟫ = 0 := by
   simp only [inn3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
 
@@ -160,7 +162,7 @@ def cramChk (t kind x view : Nat) (k : Int) (a b c : Nat) : Bool :=
   (if kind = 0 then decide (x < 21) && inFe t x
    else decide (kind = 1) && decide (x < Shape.nF) && lsOK t x view k)
 
-private theorem lfun_sound {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : Int}
+private theorem lfun_sound [ShapeOK] [OriTabOK] {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : Int}
     (hc : (if kind = 0 then decide (x < 21) && inFe t x
            else decide (kind = 1) && decide (x < Shape.nF) && lsOK t x view k) = true) :
     ∃ l : ℝ³, ⟪l, g.N t⟫ = 0 ∧ ∀ w, w < 21 → SgW (rhoW g) (lfunS kind view k x w) ⟪l, g.dv w⟫ := by
@@ -177,7 +179,7 @@ private theorem lfun_sound {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : I
     obtain ⟨⟨-, -⟩, hl⟩ := hc
     exact ⟨cross (g.N t) (g.N x), cross_inner_self_left _ _, fun w hw => ls_sound hG.hF hG.hO hl hw⟩
 
-private theorem cram_sound {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : Int} {a b c : Nat}
+private theorem cram_sound [ShapeOK] [OriTabOK] {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : Int} {a b c : Nat}
     (hc : cramChk t kind x view k a b c = true) :
     ∀ cl ∈ cramRows t kind x view k a b c, HoldsW (rhoW g) cl := by
   simp only [cramChk, Bool.and_eq_true, decide_eq_true_eq] at hc
@@ -190,7 +192,7 @@ private theorem cram_sound {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : I
   simp only [Pp]
   linear_combination this
 
-theorem cram_cover {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : Int} {a b c : Nat}
+theorem cram_cover [ShapeOK] [OriTabOK] {g : Geo} (hG : GeoOK g) {t kind x view : Nat} {k : Int} {a b c : Nat}
     (hc : cramChk t kind x view k a b c = true) {cl : List LitW}
     (hcov : (cramRows t kind x view k a b c).any (fun s => coversW cl s) = true) : HoldsW (rhoW g) cl :=
   holdsW_of_cover (cram_sound hG hc) hcov

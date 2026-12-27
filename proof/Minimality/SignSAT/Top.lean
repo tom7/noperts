@@ -13,13 +13,12 @@ public import Minimality.SignSAT.Rule
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H29.SAT
 namespace Minimality.SignSAT
-variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
+variable [Shape] [ShapeOK] [RuleData] [RuleOK]
 variable {x : Fin 7 → ℝ³}
 
 /-- Points of a facet list are points of the shape, and the facet is one of the `nF`. -/
@@ -53,6 +52,7 @@ theorem facOK_geoF (F : S0xFac Shape.nF fS x) : FacOK (geoF F) := by
     have := F.neg ⟨t, ht⟩ ⟨j, hj⟩ hn
     linarith
 
+omit [ShapeOK] in
 /-- The points of a shape are distinct (each pair is separated by a facet). -/
 theorem inj_of_fac (F : S0xFac Shape.nF fS x) : Function.Injective x := by
   intro i j hij

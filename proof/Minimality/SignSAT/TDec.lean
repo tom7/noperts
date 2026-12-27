@@ -28,13 +28,12 @@ eight parameters, the clause over `W`):
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
 namespace Minimality.SignSAT
-variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK] [TieData] [TieOK]
+variable [Shape]
 variable {x : Fin 7 → ℝ³}
 
 /-- The literal of variable number `i` (`i = 0` is the constant true) from name chunks of 200. -/
@@ -57,6 +56,7 @@ def unliftL : LitW → Lit
   | (s, .base v) => (s, v)
   | (s, _) => (s, V.tru)
 
+omit [Shape] in
 private theorem liftCl_unlift : ∀ {cl : List LitW}, cl.all isBaseW = true → liftCl (cl.map unliftL) = cl
   | [], _ => rfl
   | (s, w) :: cl, h => by
@@ -116,7 +116,7 @@ def tfailVarOf (cl : List LitW) (t f sd : Nat) : List Nat :=
     | _ => none).getD []
 
 /-- **The check of a decoded row** (family, the eight parameters, the clause over `W`); `U` is the class unit list. -/
-def rowWc (U : List LitW) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
+def rowWc [RuleData] [TieData] (U : List LitW) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
   (rowOK3 fam p (cl.map unliftL) && cl.all isBaseW) ||
   ((fam == 17 && (ruleOK p (cl.map unliftL) && cl.all isBaseW)) ||
   ((fam == 19 && (witOK p (cl.map unliftL) && cl.all isBaseW)) ||
@@ -144,7 +144,8 @@ def rowWc (U : List LitW) (fam : Nat) (p : List Nat) (cl : List LitW) : Bool :=
   )))))))))))))))
 
 /-- **A checked row holds** under `rhoW` of every shape of the type that has no inward motion, given the class literals `U`. -/
-theorem rowWc_holds (U : List LitW) (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
+theorem rowWc_holds [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK] [TieData] [TieOK]
+    (U : List LitW) (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
     (hNR : ¬ HasInwardMotion (univ.image x)) (hG : GeoOK (geoF F)) (hU : ∀ l ∈ U, evalW (rhoW (geoF F)) l = true)
     {fam : Nat} {p : List Nat} {cl : List LitW} (h : rowWc U fam p cl = true) : HoldsW (rhoW (geoF F)) cl := by
   unfold rowWc at h

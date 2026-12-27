@@ -34,22 +34,22 @@ view `vv view` for kind 0, `LexRows` at the tie view `(wf t f, sdR sd * dplus t 
 
 set_option autoImplicit false
 set_option maxRecDepth 100000
-set_option linter.concreteInstances false
-set_option linter.unusedSectionVars false
+set_option linter.concreteInstances false -- `[Shape]` and `[TieData]` are parameters without a type
 open scoped RealInnerProductSpace
 open Finset
 open Minimality Minimality.H21 Minimality.H29.SAT Minimality.H16T.SAT
 namespace Minimality.SignSAT
-variable [Shape] [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK] [TieData] [TieOK]
+variable [Shape]
 variable {x : Fin 7 → ℝ³}
 
 /-! ### Generic facts -/
 
+omit [Shape] in
 /-- The coordinate `det3` of `SplitRows` is `det3`. -/
 theorem split_det3 (a b c : ℝ³) : Minimality.Split.det3 a b c = det3 a b c := by
   rw [Minimality.Split.det3_eq_inner_cross]; rfl
 
-theorem noBetween_fS {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) : Minimality.Split.NoBetween x :=
+theorem noBetween_fS [RuleData] [RuleOK] {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) : Minimality.Split.NoBetween x :=
   Minimality.Split.noBetween_of_fac F RuleOK.sep
 
 /-- Entries of a checked cycle are points. -/
@@ -59,7 +59,7 @@ private theorem cycChk_lt7 {pp : Nat} {L : List Nat} (h : cycChk pp L = true) : 
   exact fun v hv => h.1.1.2 v hv
 
 /-- The vertex cycle of a flag is the cycle map of `cOf`. -/
-theorem cycX_geoF {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) {cyc : List Nat} [NeZero cyc.length]
+theorem cycX_geoF [RuleData] {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) {cyc : List Nat} [NeZero cyc.length]
     (h7 : ∀ v ∈ cyc, v < 7) : cycX (geoF F) cyc = fun i => x (cOf (k := cyc.length) cyc i) := by
   funext i
   rw [← geoF_x F (cOf cyc i), cOf_val h7 i]
@@ -91,7 +91,7 @@ def splitLits0 (e pp mask sigp : Nat) (cyc : List Nat) : List LitW :=
   liftCl (ctxLits e pp mask sigp) ++ [(true, W.sf 0 e 0 0 cyc)]
 
 /-- **The check of a menu split rule row** (tag `40 0 e 0 pp sfv`; `mask` from the sibling rule `17 e pp mask ..`). -/
-def split0OK (e pp mask : Nat) (cl : List LitW) : Bool :=
+def split0OK [RuleData] (e pp mask : Nat) (cl : List LitW) : Bool :=
   let sigp := tpvOfW cl e mask
   let cyc := sfOf cl 0 e 0 0
   decide (e < nV ∧ pp < 2 ^ Shape.nF ∧ mask < 2 ^ Shape.nF - 1) && sigOK pp mask sigp && cycChk pp (patCyc.getD pp []) &&
@@ -99,7 +99,8 @@ def split0OK (e pp mask : Nat) (cl : List LitW) : Bool :=
 
 /-- **Soundness of family 40, kind 0**: a menu split rule row that passes the check is true of the real data, if the shape has
 no inward motion. -/
-theorem split0OK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
+theorem split0OK_sound [ShapeOK] [OriTabOK] [TabOK] [LinesOK] [RuleData] [RuleOK]
+    {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
     (hNR : ¬ HasInwardMotion (univ.image x)) (hG : GeoOK (geoF F)) {e pp mask : Nat} {cl : List LitW}
     (h : split0OK e pp mask cl = true) : HoldsW (rhoW (geoF F)) cl := by
   by_contra hn
@@ -125,19 +126,20 @@ theorem split0OK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Fu
 /-! ### Family 40, kind 1: the tie split rule -/
 
 /-- The literals of the tie split rule `(t, f, sd, pp, zs1)`: the tie rule's context and the flag. -/
-def splitLits1 (t f sd pp zs1 : Nat) (cyc : List Nat) : List LitW :=
+def splitLits1 [TieData] (t f sd pp zs1 : Nat) (cyc : List Nat) : List LitW :=
   tieCtxLits t f sd pp zs1 ++ [(true, W.sf 1 t f sd cyc)]
 
 /-- **The check of a tie split rule row** (tag `40 1 (32 t + f) sd pp sfv`; `zs1 = zs + 1` from the sibling tie rule
 `23 t f sd pp mask zs ..`). -/
-def split1OK (t f sd pp zs1 : Nat) (cl : List LitW) : Bool :=
+def split1OK [RuleData] [TieData] (t f sd pp zs1 : Nat) (cl : List LitW) : Bool :=
   let cyc := sfOf cl 1 t f sd
   decide (tieParOK t f sd pp zs1) && cycChk pp (patCyc.getD pp []) && cycChk pp cyc &&
     coversW cl (splitLits1 t f sd pp zs1 cyc)
 
 /-- **Soundness of family 40, kind 1**: a tie split rule row that passes the check is true of the real data, if the shape has
 no inward motion. -/
-theorem split1OK_sound {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
+theorem split1OK_sound [ShapeOK] [OriTabOK] [RuleData] [RuleOK] [TieData] [TieOK]
+    {x : Fin 7 → ℝ³} (F : S0xFac Shape.nF fS x) (hx : Function.Injective x)
     (hNR : ¬ HasInwardMotion (univ.image x)) (hG : GeoOK (geoF F)) {t f sd pp zs1 : Nat} {cl : List LitW}
     (h : split1OK t f sd pp zs1 cl = true) : HoldsW (rhoW (geoF F)) cl := by
   by_contra hn
@@ -196,7 +198,8 @@ def entK (a b c : Nat) : Bool :=
   else true
 
 /-- **`entS` tells the truth** on a key. -/
-private theorem entS_sound {g : Geo} (hG : GeoOK g) {a b c : Nat} (hk : entK a b c = true) :
+private theorem entS_sound [ShapeOK] [OriTabOK] [TabOK]
+    {g : Geo} (hG : GeoOK g) {a b c : Nat} (hk : entK a b c = true) :
     Sg3 (rho g) (entS a b c) (det3 (g.dv a) (g.dv b) (g.dv c)) := by
   have E := entOK_tab3 hG.hF hG.hO
   have T : ∀ x y z, hasTri x y z = true →
@@ -236,7 +239,8 @@ def dltW (kind view f e1 e2 : Nat) : S3W :=
 /-- The table key that `dltW` needs. -/
 def dltK (kind view e1 e2 : Nat) : Bool := !(decide (kind = 0 ∧ view < 21)) || entK e1 e2 view
 
-private theorem dltW_sound {g : Geo} (hG : GeoOK g) {kind view f e1 e2 : Nat} (hkind : kind = 0 ∨ (kind = 1 ∧ f < 21))
+private theorem dltW_sound [ShapeOK] [OriTabOK] [TabOK]
+    {g : Geo} (hG : GeoOK g) {kind view f e1 e2 : Nat} (hkind : kind = 0 ∨ (kind = 1 ∧ f < 21))
     (hk : dltK kind view e1 e2 = true) :
     SgW (rhoW g) (dltW kind view f e1 e2) (det3 (g.dv e1) (g.dv e2) (leafU g kind view f)) := by
   unfold dltW leafU
@@ -270,10 +274,12 @@ def dKey (kind view x y p q : Nat) : Bool :=
   edE x y == edE p q ||
     (if edE x y < edE p q then dltK kind view (edE x y) (edE p q) else dltK kind view (edE p q) (edE x y))
 
+omit [Shape] in
 private theorem det3_smul12 (s t : ℝ) (a b c : ℝ³) : det3 (s • a) (t • b) c = s * t * det3 a b c := by
   simp only [det3_expand, PiLp.smul_apply, smul_eq_mul]; ring
 
-private theorem dDW_sound {g : Geo} (hG : GeoOK g) {kind view f x y p q : Nat} (hkind : kind = 0 ∨ (kind = 1 ∧ f < 21))
+private theorem dDW_sound [ShapeOK] [OriTabOK] [TabOK]
+    {g : Geo} (hG : GeoOK g) {kind view f x y p q : Nat} (hkind : kind = 0 ∨ (kind = 1 ∧ f < 21))
     (hx : x < 7) (hy : y < 7) (hp : p < 7) (hq : q < 7) (hxy : x ≠ y) (hpq : p ≠ q)
     (hk : dKey kind view x y p q = true) :
     SgW (rhoW g) (dDW kind view f x y p q) (det3 (g.x y - g.x x) (g.x q - g.x p) (leafU g kind view f)) := by
@@ -334,6 +340,7 @@ def certOK (kind view f sd a cc sg : Nat) (cyc : List Nat) (cl : List LitW) : Bo
     cyc.all (fun v => decide (v < 7)) && decide cyc.Nodup && certKeys kind view a cyc &&
     coversW cl ((false, W.sf kind view f sd cyc) :: (certRows kind view f sd a cc sg cyc).map LitW.neg)
 
+omit [Shape] in
 private theorem cv_lt7 {L : List Nat} (h : L.all (fun v => decide (v < 7)) = true) {i : Nat} (hi : i < L.length) :
     cv L i < 7 := by
   have := List.all_eq_true.mp h (L[i]) (List.getElem_mem hi)
@@ -341,6 +348,7 @@ private theorem cv_lt7 {L : List Nat} (h : L.all (fun v => decide (v < 7)) = tru
   rw [cv, List.getD_eq_getElem _ _ hi]
   exact this
 
+omit [Shape] in
 private theorem cv_ne {L : List Nat} (h : L.Nodup) {i j : Nat} (hi : i < L.length) (hj : j < L.length) (hij : i ≠ j) :
     cv L i ≠ cv L j := by
   rw [cv, cv, List.getD_eq_getElem _ _ hi, List.getD_eq_getElem _ _ hj]
@@ -356,6 +364,7 @@ private theorem mem_certRows {kind view f sd a cc sg : Nat} {cyc : List Nat} {i 
   refine List.mem_map.mpr ⟨j, List.mem_filter.mpr ⟨?_, by simpa using hjc⟩, rfl⟩
   rcases hj with rfl | rfl <;> simp
 
+omit [Shape] in
 /-- The product of a lex sign and a strict sign, as a lex statement. -/
 private theorem mul3W_lex {ρ : W → Bool} (hP : ProperW ρ) (hG : GateOKW ρ) {a b : S3W} {A B r : ℝ}
     (ha : LexSg ρ a A B) (hb : SgW ρ b r) :
@@ -366,6 +375,7 @@ private theorem mul3W_lex {ρ : W → Bool} (hP : ProperW ρ) (hG : GateOKW ρ) 
   simp only [mul3W, evalW_orW hP hG, evalW_andW hP hG, Bool.or_eq_true, Bool.and_eq_true, a1, a2, b1, b2]
   constructor <;> intro h <;> tauto
 
+omit [Shape] in
 theorem lp_scale {a b c : ℝ} (hc : 0 < c) (h : h21b_LP a (c * b)) : h21b_LP a b := by
   rcases h with h | ⟨h1, h2⟩
   · exact Or.inl h
@@ -373,7 +383,8 @@ theorem lp_scale {a b c : ℝ} (hc : 0 < c) (h : h21b_LP a (c * b)) : h21b_LP a 
 
 /-- **Soundness of family 41**: a certificate row that passes the check is true of the real data (any shape with
 `GeoOK`): all its rows true give `SplitRows` / `LexRows` for `(a, cc, sigma)`, so the flag is false. -/
-theorem certOK_sound {g : Geo} (hG : GeoOK g) {kind view f sd a cc sg : Nat} {cyc : List Nat} {cl : List LitW}
+theorem certOK_sound [ShapeOK] [OriTabOK] [TabOK]
+    {g : Geo} (hG : GeoOK g) {kind view f sd a cc sg : Nat} {cyc : List Nat} {cl : List LitW}
     (h : certOK kind view f sd a cc sg cyc cl = true) : HoldsW (rhoW g) cl := by
   by_contra hn
   unfold certOK at h
@@ -520,6 +531,7 @@ def FdW (t e : Nat) : S3W := liftS (fup3 t (EA e) (EB e))
 private theorem FdW_sound {g : Geo} (hG : GeoOK g) {t e : Nat} (he : e < 21) : SgW (rhoW g) (FdW t e) ⟪g.N t, g.dv e⟫ :=
   sgW_rho_lift (fup3_sound hG.hF t (EA e) (EB e) (EAB_lt e he).1 (EAB_lt e he).2)
 
+omit [Shape] in
 /-- **Binet-Cauchy** in the form of the `Q` zero sums. -/
 private theorem binet_Q (d1 d2 a b : ℝ³) : det3 d1 d2 (cross a b) = ⟪a, d1⟫ * ⟪d2, b⟫ - ⟪d1, b⟫ * ⟪a, d2⟫ := by
   simp only [det3_expand, inn3, cross_apply_zero, cross_apply_one, cross_apply_two]; ring
