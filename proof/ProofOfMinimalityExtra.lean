@@ -106,6 +106,7 @@ public import MinimalityExtra.LocallyRupertSeven
 public import MinimalityExtra.NearNonSimplicial
 public import MinimalityExtra.AcuteBase
 public import MinimalityExtra.AltitudeExcess
+public import MinimalityExtra.PentagonAlongAnApexEdge
 public import MinimalityExtra.AcuteCorner
 public import MinimalityExtra.EdgeShadow
 public import MinimalityExtra.EdgeShadowLevel
@@ -4365,3 +4366,22 @@ example : MinimalityExtra.BipyramidWithAViewInFrontOfAVertexAndAHiddenFaceIsLoca
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.InFrontOfAVertex.ex_isLocallyRupert
 /-- info: 'MinimalityExtra.InFrontOfAVertex.ex'_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.InFrontOfAVertex.ex'_isLocallyRupert
+
+example : MinimalityExtra.BipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert
+
+example : MinimalityExtra.BipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert := MinimalityExtra.bipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert
+
+/-- info: 'MinimalityExtra.PentagonAlongAnApexEdge.no_two_hills' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PentagonAlongAnApexEdge.no_two_hills
+
+/-- info: 'MinimalityExtra.PentagonAlongAnApexEdge.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PentagonAlongAnApexEdge.ex_isLocallyRupert
+
+/-- info: 'MinimalityExtra.PentagonAlongAnApexEdge.ex2_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PentagonAlongAnApexEdge.ex2_isLocallyRupert

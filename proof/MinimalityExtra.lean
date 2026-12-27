@@ -13098,4 +13098,68 @@ def BipyramidWithAViewInFrontOfAVertexAndAHiddenFaceIsLocallyRupert : Prop :=
 
 end InFrontOfAVertex
 
+section PentagonAlongAnApexEdge
+
+/-! ## A pentagon shadow along an edge to an apex -/
+
+open scoped RealInnerProductSpace
+
+/-- **A bipyramid with a pentagon shadow along an apex edge, and one more view.** All coordinates are for the origin `3` and the three edges from `3` to `5`, `4` and `6`. Suppose that:
+* The numbers `a`, `b`, `m` are coordinates of `5`, `J`, `c`, `k` are coordinates of `0`, and `i`, `d`, `f` are coordinates of `1`, as in the three equations below.
+* `c` and `d` are positive, `i ≤ J < 1` and `k ≤ J * m`.
+* `045` is hidden in the view from `3` to `2`, and `046` is visible in the view from `5` to `1`.
+* `015` is not visible in the view `b • (x 4 - x 3) - (x 5 - x 3)`, or not visible in the view `b • (x 4 - x 3) - m • (x 6 - x 3)`.
+* The view `w = b • (x 4 - x 3) - h • (x 5 - x 3)` with `0 < h ≤ 1` is in the plane of the face `345`. It is a limit of views in which the faces `015`, `345`, `016` are visible and `125`, `126`, `236` are hidden. (So the outline next to `w` is the quadrilateral `1 5 3 6`.)
+
+Then the image of the solid under every linear bijection is locally Rupert. So this is true for every choice of the lengths and angles.
+
+Why: Look along the edge from `5` to `1`, where `1` hides `5`. The shadow is the pentagon `5 2 3 4 0`. If the solid is not locally Rupert, then the heights in this view have two hills (`TwoHillsAtAnEdge`). The pentagon `5 2 3 4 0` with `54` in front of `20` gives three more inequalities (`PentagonalOutlineInequalities`): `5` is not above `2` or `0`, and `3` is not above `2`. In the view next to `-w` the direction from `5` to `1` rises, and the height is symmetric, so this gives one more. With the three equations, this excludes each of the four cases.
+
+An example is given by the points `(4, 4, 2)`, `(2, -2, 6)`, `(3, -4, 3)`, `(0, 0, 0)`, `(0, 6, 0)`, `(6, 0, 0)`, `(0, 0, 6)`, with `a = 2`, `b = 4 / 3`, `m = 1`, `i = d = 1 / 3`, `f = 1`, `J = c = 2 / 3`, `k = 1 / 3`, `h = 1 / 6`. There `BipyramidWithAViewBehindAVertexIsLocallyRupert` can't be used, with any names of the vertices. -/
+def BipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k h : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    -- the coordinates of `5`, `0` and `1`
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < c → 0 < d → i ≤ J → J < 1 → k ≤ J * m →
+    -- `045` is hidden from `3` to `2`, and `046` is visible along the edge `15`
+    ⟪U 4, x 2 - x 3⟫ < 0 → 0 < ⟪V 4, x 1 - x 5⟫ →
+    -- `015` is not visible in one of two views
+    ⟪U 0, b • (x 4 - x 3) - (x 5 - x 3)⟫ ≤ 0 ∨ ⟪U 0, b • (x 4 - x 3) - m • (x 6 - x 3)⟫ ≤ 0 →
+    -- the view in the plane of `345`
+    0 < h → h ≤ 1 →
+    b • (x 4 - x 3) - h • (x 5 - x 3) ∈ closure {u | 0 < ⟪U 0, u⟫ ∧ ⟪U 1, u⟫ < 0 ∧ 0 < ⟪U 3, u⟫ ∧ 0 < ⟪V 0, u⟫ ∧ ⟪V 1, u⟫ < 0 ∧ ⟪V 2, u⟫ < 0} →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+/-- **A bipyramid with a pentagon shadow along an apex edge, by signs.** The coordinates and the first four conditions are as in `BipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert`. No view in the plane of `345` is needed. Instead:
+* `015` is visible in the view from `3` to `4`.
+* `015` is not hidden in the view `b • (x 4 - x 3) - (1 + m - a) • (x 5 - x 3)`.
+
+Then the image of the solid under every linear bijection is locally Rupert.
+
+Why: If `a < m`, then the angle of the pentagon at `2` is less than 180 degrees, and `236` and `015` are visible in the view from `2` to `6` (`BipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert`). Otherwise the view of `BipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert` exists: Let `t` be the ratio of the values of the normal of `015` at `x 4 - x 3` and `x 5 - x 3`, and take `h = min 1 (b * t)`. The signs of the faces in this view follow from the hypotheses.
+
+An example is given by the points `(1, 1, 2)`, `(1, -2, 3)`, `(1, -3, 2)`, `(0, 0, 0)`, `(0, 3, 0)`, `(3, 0, 0)`, `(0, 0, 3)`, with `a = b = 3`, `m = 2`, `i = J = c = 1 / 3`, `d = k = 2 / 3`, `f = 1`. Here `J + c < 1`, and `BipyramidWithAViewBehindAVertexIsLocallyRupert` can't be used, with any names of the vertices. -/
+def BipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    -- the coordinates of `5`, `0` and `1`
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < c → 0 < d → i ≤ J → J < 1 → k ≤ J * m →
+    -- `045` is hidden from `3` to `2`, `046` is visible along the edge `15`, and `015` is visible from `3` to `4`
+    ⟪U 4, x 2 - x 3⟫ < 0 → 0 < ⟪V 4, x 1 - x 5⟫ → 0 < ⟪U 0, x 4 - x 3⟫ →
+    -- `015` is not visible in one of two views
+    ⟪U 0, b • (x 4 - x 3) - (x 5 - x 3)⟫ ≤ 0 ∨ ⟪U 0, b • (x 4 - x 3) - m • (x 6 - x 3)⟫ ≤ 0 →
+    -- `015` is not hidden in this view
+    0 ≤ ⟪U 0, b • (x 4 - x 3) - (1 + m - a) • (x 5 - x 3)⟫ →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+end PentagonAlongAnApexEdge
+
 end MinimalityExtra
