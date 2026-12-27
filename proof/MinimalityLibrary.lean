@@ -1,6 +1,8 @@
 module
 
 public import MinimalityLibrary.ObtuseCorner
+public import MinimalityLibrary.OneMoreCorner
+public import MinimalityLibrary.TwoOutlines
 public import MinimalityLibrary.VertexOfDegreeThree
 public import MinimalityLibrary.EdgeViewsOfType24
 
@@ -24,6 +26,10 @@ is true and when to use it. The files import only the parts of `Minimality` that
   neighbors. So the heights of the two vertices are related to those of the neighbors at every view.
 * `EdgeViewsOfType24`: An example for this, and a start for a better proof about type 24. One of two views along an edge has an outline with one
   peak.
+* `TwoOutlines`: A view in the plane of a quadrilateral face that sees the face as a segment between opposite corners. There are two ways to tilt
+  it, and each one brings another corner to the outline. The file says exactly when one of the two outlines has one peak. If the outline before the
+  tilt is a triangle, this is always so.
+* `OneMoreCorner`: The part of this that is only about heights: when an outline with one more corner still has one peak.
 
 ## General tools in `Minimality`
 
