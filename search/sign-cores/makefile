@@ -30,17 +30,20 @@ search.exe : search.o $(OBJECTS) $(CC_LIB_OBJECTS)
 PROOF=../../proof/Minimality/SignCore
 SEARCH_ARGS=2 40 1
 ROUNDS=3000
+core21 : ROUNDS=500
+# How much cadical may learn: see refine.cc.
+LIMIT=150
 
 # cadical comes with Lean.
 CADICAL=$(dir $(shell cd ../../proof && elan which lean))cadical
 
 core% : search.exe refine.exe write.exe
 	./search.exe $* 1 $(SEARCH_ARGS) $*.pool hints/$*.txt
-	./refine.exe $*.pool $*.core 1 $(ROUNDS) $(CADICAL)
+	./refine.exe $*.pool $*.core 1 $(ROUNDS) $(CADICAL) $(LIMIT)
 	./write.exe $*.core $(PROOF)/Core$*.lean
 
-# Puts the relations of the core in the place of those in the hints.
+# Puts the relations and leaves of the core in the place of those in the hints.
 hints% :
-	grep -v '^r' hints/$*.txt > $*.hints
-	grep '^r' $*.core >> $*.hints
+	grep -v '^[rl]' hints/$*.txt > $*.hints
+	grep '^[rl]' $*.core >> $*.hints
 	mv $*.hints hints/$*.txt

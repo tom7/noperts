@@ -97,13 +97,19 @@ struct Search {
     return out;
   }
 
-  // Reads relations and views to prefer, and the exceptions.
+  // Reads relations and views to prefer, the leaves of an earlier core, and the
+  // exceptions.
   void ReadHints(const std::string &filename) {
+    std::vector<std::string> relation_lines;
     for (const std::string &text : ReadLines(filename)) {
       const Line line = ParseLine(text);
       switch (line.kind) {
       case Line::RELATION:
         good_relations.push_back(line.relation);
+        relation_lines.push_back(text);
+        break;
+      case Line::LEAF:
+        earlier_core.insert(text);
         break;
       case Line::EXCEPTION:
         given.push_back(line.clause);
@@ -127,17 +133,21 @@ struct Search {
       case Line::DETERMINANTS:
         determinants = true;
         break;
-      case Line::LEAF:
       case Line::LEMMA:
         LOG(FATAL) << "Not a hint: " << text;
       }
     }
+    if (!earlier_core.empty())
+      earlier_core.insert(relation_lines.begin(), relation_lines.end());
     Print("{} relations, {} views, {} exceptions\n", good_relations.size(),
           good_views.size(), given.size());
   }
 
   int max_leaf_rounds = 1000;
   std::vector<Relation> good_relations;
+  // If the hints have leaves, then these and the relations go to the pool in any
+  // case.
+  std::set<std::string> earlier_core;
   // What else is known about the solids.
   std::vector<KeyClause> given;
   std::vector<std::pair<int, int>> parallel;
@@ -160,7 +170,7 @@ int main(int argc, char **argv) {
   Search search(atoi(argv[1]), atoll(argv[2]));
   search.max_leaf_rounds = atoi(argv[4]);
   if (argc > 7) search.ReadHints(argv[7]);
-  std::set<std::string> pool;
+  std::set<std::string> pool = search.earlier_core;
   const int num_starts = atoi(argv[5]);
   for (int i = 0; i < num_starts; i++) {
     search.Find(atoi(argv[3]), i == 0, &pool);

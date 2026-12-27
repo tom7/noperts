@@ -54,6 +54,8 @@ struct Proof {
   std::vector<Lemma> lemmas;
   int64_t cost = 0;
   int64_t num_literals = 0, num_hints = 0;
+  // What cadical learned, also what the proof doesn't need.
+  int num_learned = 0;
 };
 
 static int Variable(int atom, int s) { return 3 * atom + s + 1; }
@@ -171,9 +173,11 @@ struct Refiner {
     return false;
   }
 
+  // Gives up after some conflicts, if there is a limit.
   std::optional<Proof> Solve(const std::vector<int> &use, ArcFour *rc,
                              const std::string &cadical,
-                             const std::string &name) const {
+                             const std::string &name,
+                             std::optional<int> max_conflicts) const {
     struct Clause {
       std::vector<int> literals;
       // -1 if it only says that an atom has one sign.
@@ -216,8 +220,10 @@ struct Refiner {
     }
     Util::WriteFile(name + ".cnf", cnf);
     const std::string command = std::format(
-        "{} -q -n --lrat --no-binary {} --seed={} {}.cnf {}.lrat > /dev/null",
-        cadical, (rc->Byte() & 1) ? "--unsat" : "", rc->Byte(), name, name);
+        "{} -q -n --lrat --no-binary {} {} --seed={} {}.cnf {}.lrat "
+        "> /dev/null", cadical, (rc->Byte() & 1) ? "--unsat" : "",
+        max_conflicts.has_value() ? std::format("-c {}", *max_conflicts) : "",
+        rc->Byte(), name, name);
     const int status = system(command.c_str());
     if (!WIFEXITED(status) || WEXITSTATUS(status) != 20) return std::nullopt;
 
@@ -291,6 +297,7 @@ struct Refiner {
       lemmas.push_back(lemma);
     }
     proof.lemmas = lemmas;
+    proof.num_learned = steps.size();
     std::set<int> used;
     for (const Lemma &l : proof.lemmas) {
       std::set<int> atoms;
@@ -339,7 +346,13 @@ struct Refiner {
 };
 
 int main(int argc, char **argv) {
-  CHECK(argc == 6) << "./refine.exe pool core seed rounds cadical";
+  CHECK(argc == 6 || argc == 7) <<
+    "./refine.exe pool core seed rounds cadical [limit]";
+  // If cadical has to learn many more clauses than for the best proof, then its
+  // proof usually isn't shorter. This is the most that it may learn, in percent
+  // of those for the best proof. Large cores need it.
+  std::optional<int> limit;
+  if (argc == 7) limit = atoi(argv[6]);
   const std::string filename = argv[2];
   const std::string name = filename.substr(0, filename.rfind('.'));
   Refiner refiner(argv[1]);
@@ -386,7 +399,11 @@ int main(int argc, char **argv) {
       std::sort(some.begin(), some.end());
       some.erase(std::unique(some.begin(), some.end()), some.end());
     }
-    std::optional<Proof> proof = refiner.Solve(some, &rc, argv[5], name);
+    std::optional<int> max_conflicts;
+    if (best.has_value() && limit.has_value())
+      max_conflicts = best->num_learned * *limit / 100;
+    std::optional<Proof> proof =
+      refiner.Solve(some, &rc, argv[5], name, max_conflicts);
     CHECK(proof.has_value() || current.has_value()) << "There is no proof";
     if (!proof.has_value()) continue;
     if (!best.has_value() || proof->cost < best->cost) {
