@@ -72,10 +72,10 @@ lemma det_eq_dot (u w d : Fin 3 → ℝ) :
   simp only [Matrix.det_fin_three, Matrix.of_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
     Matrix.cons_val, cr3, dotp]; ring
 
-/-- Wedge direction: `n = α a + β b` (α, β ≥ 0, α + β > 0), `0 < det[a,b,ρ]` gives
+/-- Wedge direction: `n = α a + β b` (α + β > 0), `0 < det[a,b,ρ]` gives
 `0 < n . (b x ρ + ρ x a)`. -/
 private theorem wedge_dir_pos {a b ρ n : Fin 3 → ℝ} (hab : 0 < (Matrix.of ![a, b, ρ]).det)
-    {α β : ℝ} (hα : 0 ≤ α) (hβ : 0 ≤ β) (hαβ : 0 < α + β) (hn : n = α • a + β • b) :
+    {α β : ℝ} (hαβ : 0 < α + β) (hn : n = α • a + β • b) :
     0 < dotp n (cr3 b ρ + cr3 ρ a) := by
   have key : dotp n (cr3 b ρ + cr3 ρ a) = (α + β) * (Matrix.of ![a, b, ρ]).det := by
     subst hn
@@ -95,11 +95,11 @@ theorem mem_closure_cellSet_wedge {k : ℕ} [NeZero k] {Y : Finset (Fin 3 → �
     (∃ q₀, q₀ ∈ cellSet Y y) ∧ ρ ∈ closure (cellSet Y y) := by
   refine mem_closure_cellSet_dir (d := cr3 b ρ + cr3 ρ a) ?_
   intro i v hv h1 h2
-  rcases h i v hv h1 h2 with hp | ⟨hz, α, β, hα, hβ, hαβ, hn⟩
+  rcases h i v hv h1 h2 with hp | ⟨hz, α, β, -, -, hαβ, hn⟩
   · exact Or.inl hp
   · refine Or.inr ⟨hz, ?_⟩
     rw [det_eq_dot]
-    exact wedge_dir_pos hab hα hβ hαβ hn
+    exact wedge_dir_pos hab hαβ hn
 
 /-- One row of a cell cone at the direction `M u - w` for large `M`, with `d` as the tilt where both `u` and `w` vanish. -/
 def RowOK (a b v u w d : Fin 3 → ℝ) : Prop :=
