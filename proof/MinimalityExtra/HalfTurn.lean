@@ -285,7 +285,7 @@ theorem isLocallyRupert_of_nonneg (hV : ConvexIndependent ℝ ((↑) : (solid e�
       (.inr (.inl ⟨hmt, by rwa [eA', eB']⟩)) rfl).isLocallyRupert
   have hS1 : solid e₁ e₂ n x y mu ta h = {h • n, x • e₁ + y • e₂, -(x • e₁ + y • e₂), e₁ + ta • n, -e₁ + ta • n,
       e₂ + mu • n, -e₂ + mu • n} := by
-    ext z; simp only [solid, mem_insert, mem_singleton]; tauto
+    ext z; simp only [solid, mem_insert, mem_singleton]; clear * -; tauto
   -- `H2`
   rcases lt_or_ge ((y * L - x * g) * ta)
     ((x * (x * K - y * g) + y * (y * L - x * g)) * (ta - mu) + (x * K - y * g) * mu) with H2 | H2
@@ -308,13 +308,13 @@ theorem isLocallyRupert_of_nonneg (hV : ConvexIndependent ℝ ((↑) : (solid e�
   · refine (hasInwardMotion_horizontal (n := n) (c := x • e₁ + y • e₂) (p := e₁) (q := -e₂) H.hn hdn H.h1n n2 (.inr rfl)
       (by rwa [eA]) (by rw [h11]; exact hKp.le) (by rw [inner_neg_left, h21]; linarith) hta H.ta_lt hmu H.mu_lt H.ne_fst
       (.inl ⟨hmt, by rw [inner_neg_left, h21, neg_neg, eA, h11]; exact H3⟩) ?_).isLocallyRupert
-    ext z; simp only [solid, mem_insert, mem_singleton, neg_neg]; tauto
+    ext z; simp only [solid, mem_insert, mem_singleton, neg_neg]; clear * -; tauto
   -- `H4`
   rcases lt_or_ge (g * (h - mu)) (L * (h - ta)) with H4 | H4
   · refine (hasInwardMotion_horizontal (n := n) (c := x • e₁ + y • e₂) (p := e₂) (q := -e₁) H.hn hdn H.h2n n1 (.inr rfl)
       (by rwa [eB]) (by rw [h22]; exact hLp.le) (by rw [inner_neg_left, h12]; linarith) hmu H.mu_lt hta H.ta_lt H.ne_snd
       (.inr (.inl ⟨hmt, by rw [inner_neg_left, h12, neg_neg, h22]; exact H4⟩)) ?_).isLocallyRupert
-    ext z; simp only [solid, mem_insert, mem_singleton, neg_neg]; tauto
+    ext z; simp only [solid, mem_insert, mem_singleton, neg_neg]; clear * -; tauto
   exact H.isLocallyRupert_of_all hV hmt h11 h22 h12 ha hb H2 H3 H4
 
 /-! ### The names of the pairs -/
@@ -534,7 +534,7 @@ theorem isLocallyRupert_of_faces {c v a a' p p' d d' : ℝ³} (hn : ⟪n, n⟫ =
         o + -D} : Finset ℝ³).image (fun z => -o + z) = solid e₁ e₂ n x y mu ta h := by
       ext z
       simp only [solid, image_insert, image_singleton, neg_add_cancel_left, ← e, mem_insert, mem_singleton]
-      tauto
+      clear * -; tauto
     rw [eq] at hV' ⊢
     exact H.isLocallyRupert hV'.convexIndependent
   rcases lt_trichotomy h 0 with hh | hh | hh

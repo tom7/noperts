@@ -54,9 +54,9 @@ theorem same (hb : 0 < b) {u v : ℝ³} (hX : X b u = X b v) (hY : Y u = Y v) : 
     linear_combination -hX + b * hY
   unfold X Y at *
   ext i; fin_cases i
+  · simp [view]; linarith only [e]
   · simp [view]; linarith
-  · simp [view]; linarith
-  · simp [view]; linarith
+  · simp [view]; linarith only [hY, e']
 
 theorem X_sum {ι : Type*} (s : Finset ι) (c : ι → ℝ) (k : ι → ℝ³) : X b (∑ i ∈ s, c i • k i) = ∑ i ∈ s, c i * X b (k i) := by
   simp only [X, WithLp.ofLp_sum, Finset.sum_apply, WithLp.ofLp_smul, Pi.smul_apply, smul_eq_mul, mul_add, sum_add_distrib, mul_sum]
@@ -346,7 +346,7 @@ theorem isRupert_of_lt {d x : ℝ} {T : ℝ³} (hb : 0 < b) (hb1 : b < 1 / 2) (h
   obtain ⟨e, ⟨ω, τ, h⟩, h'⟩ := ((six hb hb1 hdx hxd hm hq hV (by simp [sol]) (by simp [sol]) (by simp [sol]) (by simp [sol]) (by simp [sol])).and
     (hT.eventually (tendsto_view b) tendsto_const_nhds)).exists
   have mem : ∀ y ∈ ({!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d]} : Finset ℝ³), y ∈ sol d x T := fun y hy => by
-    simp only [sol, mem_insert, mem_singleton] at hy ⊢; tauto
+    simp only [sol, mem_insert, mem_singleton] at hy ⊢; clear * - hy; tauto
   refine isRupert_of_motion isometry_swap (view_ne_zero hb e) (ω := ω) (τ := τ) fun y hy => ?_
   have k : ∀ y ∈ ({!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d]} : Finset ℝ³),
       Under (sol d x T) (view b e) y ∨ (y ∈ convexHull ℝ (sol d x T : Set ℝ³) ∧ Under (sol d x T) (view b e) (y + (cross ω y + τ))) := fun y hy =>
@@ -380,7 +380,7 @@ theorem isLocallyRupert_of_hidden {d x : ℝ} {T : ℝ³} (hb : 0 < b) (hb1 : b 
     by_cases hyT : y = T
     · rw [hyT]; exact .inl h'
     · refine h y ?_
-      simp only [sol, mem_insert, mem_singleton] at hy ⊢; tauto
+      simp only [sol, mem_insert, mem_singleton] at hy ⊢; clear * - hyT hy; tauto
   refine SidePlanes.isLocallyRupert_of_freeAt hu (TwoShears.freeAt_of_movesInward hu (ω := ω) (τ := τ) fun y hy => ?_)
   rcases key y hy with k | k
   · have hc : Tendsto (fun ε : ℝ => y + ε • (cross ω y + τ)) (𝓝[>] 0) (𝓝 y) := by

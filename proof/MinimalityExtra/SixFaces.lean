@@ -625,7 +625,7 @@ theorem SixGood.weights (h : SixGood N c) (V : Finset ℝ³) (hV : ∀ v, v ∈ 
           have := cyc x w u wx.symm ux.symm uw.symm (Or.inl (by rw [anti]; linarith))
             (Or.inl (by rw [anti]; linarith)) (Or.inl (by rw [anti]; linarith))
           rwa [show ({x, w, u} : Finset (Fin 6)) = {u, w, x} by
-            ext; simp only [mem_insert, mem_singleton]; tauto] at this
+            ext; simp only [mem_insert, mem_singleton, or_comm, or_left_comm]] at this
         · have l2 : 0 < ω x u := pos_of_mul_pos_left (k1 ▸ mul_pos l sw) su.le
           have l3 : 0 < ω u w := pos_of_mul_pos_left (k2 ▸ mul_pos l2 sx) sw.le
           exact cyc u w x uw ux wx (Or.inl l3) (Or.inl l) (Or.inl l2)

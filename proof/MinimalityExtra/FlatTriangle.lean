@@ -69,7 +69,7 @@ theorem triangle_corner_pos (μ w D h x₃ s t : ℝ) (hμ : 0 < μ) (hw : 0 < w
   have hηw : η ≤ σ + w := by simp only [η]; nlinarith only [hw, ht.2]
   refine ⟨hη0, ?_, ?_⟩
   · have : ξ * h = X * h + s * μ * h := by simp only [ξ]; ring
-    nlinarith [mul_nonneg (mul_nonneg hs.1 hμ.le) hh.le, mul_le_mul_of_nonneg_right hηw hA,
+    linarith only [hsmall, hXh, mul_nonneg (mul_nonneg hs.1 hμ.le) hh.le, mul_le_mul_of_nonneg_right hηw hA,
       mul_le_mul_of_nonneg_left hx1 hη0.le]
   · have : ξ * h = X * h + s * μ * h := by simp only [ξ]; ring
     linarith only [hsmall, hσAB, hXh, mul_nonneg (mul_nonneg (sub_nonneg.2 hs.2) hμ.le) hh.le, mul_le_mul_of_nonneg_right hηw hB,

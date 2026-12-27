@@ -376,7 +376,7 @@ theorem hasInwardMotion_quad_edge {x x' y y' p p' : ℝ³} (F : OctFacets x x' y
       (by rw [det3_swap12]; linarith) (by rwa [min_comm]) (by
         rintro ⟨h1, h2, h3⟩; exact htouch ⟨h1.symm, by linarith, h3⟩)
     convert this using 1
-    ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * - htouch; tauto
   · exact hasInwardMotion_quad_edge_core F hq₁ hq₂ hpos hgood htouch
 
 end Minimality

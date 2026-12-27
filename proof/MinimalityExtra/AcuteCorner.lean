@@ -122,7 +122,7 @@ def Hidden (c p q r u v : ℝ³) : Prop :=
 
 theorem Hidden.swap {c p q r u v : ℝ³} (h : Hidden c p q r u v) : Hidden c r q p u v := by
   obtain ⟨m₀, m₁, m₂, m₃, t, h0, h1, h2, h3, hm, e, a1, a2, a3, a4⟩ := h
-  exact ⟨m₀, m₃, m₂, m₁, t, h0, h3, h2, h1, by linarith, by rw [e]; abel, by tauto, by tauto, by tauto,
+  exact ⟨m₀, m₃, m₂, m₁, t, h0, h3, h2, h1, by linarith, by rw [e]; abel, by clear * - a1 a2 a3 a4; tauto, by tauto, by tauto,
     by tauto⟩
 
 /-- The three positions allowed in `AcuteCornerIsLocallyRupert`. -/
@@ -365,8 +365,8 @@ theorem hasInwardMotion_of_quadCorner {V : Finset ℝ³} {c p q r u : ℝ³} (hc
     (mul_nonneg ht (real_inner_self_nonneg (x := u))) (height_of_crossing e u) h1
   rcases lt_or_gt_of_ne hD with hD | hD
   · refine hasInwardMotion_of_quad (a := m / l) (b := m' / l) (g := t / l) hc hr hq hp ?_ ?_
-      (by positivity) (by positivity) (by linarith)
-      (fun v hv v1 v2 v3 v4 => (hV v hv v1 v4 v3 v2).swap) (by tauto) (by tauto)
+      (by positivity) (by positivity) (by linarith only [hab])
+      (fun v hv v1 v2 v3 v4 => (hV v hv v1 v4 v3 v2).swap) (by clear * - h1 h2; tauto) (by clear * - h1 h2; tauto)
     · linarith [det3_swap (r - c) (p - c) u]
     · rw [eq']; abel
   · exact hasInwardMotion_of_quad hc hp hq hr hD eq' (by positivity) (by positivity) hab hV h1 h2

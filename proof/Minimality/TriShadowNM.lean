@@ -111,7 +111,7 @@ private theorem chain_notmin {s x0 x1 x2 y0 y1 y2 : ℝ} (h01 : x0 < x1) (h12 : 
   by_contra hcon
   push Not at hcon
   obtain ⟨c1, c2⟩ := hcon
-  nlinarith [mul_nonneg (sub_nonneg.mpr h01.le) (sub_nonneg.mpr c2),
+  linarith only [hside, mul_nonneg (sub_nonneg.mpr h01.le) (sub_nonneg.mpr c2),
     mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr c1) (sub_nonpos.mpr h12.le)]
 
 /-- The open, scale-invariant condition on the depths along the non-mixed cycle. -/

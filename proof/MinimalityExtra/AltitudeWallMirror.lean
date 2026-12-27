@@ -301,7 +301,7 @@ theorem altitudeWalls_of_mirror {x : Fin 7 → ℝ³} {n o mB mA : ℝ³} {a b :
     simp only [Finset.mem_image, Finset.mem_univ, true_and, Fin.exists_fin_succ, IsEmpty.exists_iff,
       or_false, eq_comm (b := y)]
     change y = x 0 ∨ y = x 1 ∨ y = x 2 ∨ y = x 3 ∨ y = x 4 ∨ y = x 5 ∨ y = x 6 ↔ _
-    tauto
+    clear * -; tauto
   obtain ⟨⟨⟨g1, g2⟩, ⟨g3, g4⟩, ⟨g5, g6⟩, ⟨g7, g8⟩⟩, ⟨n1, n2, n3⟩, ⟨n4, n5, n6⟩⟩ := pentagon_signs hP
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [(eq_solid img fun _ => perm1).1] at hN

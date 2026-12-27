@@ -234,8 +234,8 @@ theorem Frame.hasInwardMotion_of_beyond (F : Frame x) {ε : ℝ} (hε : ε = 1 �
       rcases hp with h | h
       exacts [⟨5, by simp, h.1⟩, ⟨6, by simp, h.2⟩]
     have n1 : iq ≠ ip := by rcases hiq with h | h <;> rcases hip with h' | h' <;> subst h h' <;> decide
-    have n2 : j ≠ iq := by rcases hiq with h | h <;> subst h <;> tauto
-    have n3 : j ≠ ip := by rcases hip with h | h <;> subst h <;> tauto
+    have n2 : j ≠ iq := by rcases hiq with h | h <;> subst h <;> (clear * - hε hj' hq hp hip; tauto)
+    have n3 : j ≠ ip := by rcases hip with h | h <;> subst h <;> (clear * - hε hj' hq hp hiq; tauto)
     rcases le_total Y X with c | c
     · refine F.ext ip j iq iq iq n3 n1 n1 n1 (1 - Y / X) (Y / X) 0 0
         (by rw [sub_nonneg]; exact div_le_one_of_le₀ c hX.le) (by positivity) le_rfl le_rfl

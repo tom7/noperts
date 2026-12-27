@@ -238,12 +238,12 @@ theorem isLocallyRupert_of_edge {u : ℝ³} (hu : u = (e₂ + mu • n) - (x •
   refine HasInwardMotion.isLocallyRupert ?_
   have key : (⟪e₁ + ta • n, u⟫ < ⟪-e₂ + mu • n, u⟫ ∨ ⟪-(x • e₁ + y • e₂), u⟫ < ⟪-e₂ + mu • n, u⟫) ∨
       (⟪e₁ + ta • n, u⟫ < ⟪e₂ + mu • n, u⟫ ∨ ⟪-(x • e₁ + y • e₂), u⟫ < ⟪e₂ + mu • n, u⟫) ∧
-      (⟪-e₂ + mu • n, u⟫ < ⟪e₁ + ta • n, u⟫ ∨ ⟪-e₂ + mu • n, u⟫ < ⟪-(x • e₁ + y • e₂), u⟫) := by tauto
+      (⟪-e₂ + mu • n, u⟫ < ⟪e₁ + ta • n, u⟫ ∨ ⟪-e₂ + mu • n, u⟫ < ⟪-(x • e₁ + y • e₂), u⟫) := by clear * - hc; tauto
   rcases key with hc | hc
   · -- `d` is the corner
     refine EdgeQuad.hasInwardMotion_of_corner (p := x • e₁ + y • e₂) (a := -(x • e₁ + y • e₂)) (b := e₁ + ta • n)
       (c := -e₂ + mu • n) (u := u) (by simp [solid]) (by simp [solid]) (by simp [solid]) (by simp [solid]) ?_
-      (g := (y * mu - x * ta) / (x * ta + y * mu)) ?_ hl hm hlm (fun w hw w1 w2 w3 w4 => ?_) ⟨.inl hd, by tauto⟩
+      (g := (y * mu - x * ta) / (x * ta + y * mu)) ?_ hl hm hlm (fun w hw w1 w2 w3 w4 => ?_) ⟨.inl hd, by clear * - hc hc; tauto⟩
     · have : Minimality.det3 (-(x • e₁ + y • e₂) - (x • e₁ + y • e₂)) (e₁ + ta • n - (x • e₁ + y • e₂)) u
           = 2 * (x * ta + y * mu) * Minimality.det3 e₁ e₂ n := by
         rw [hu]

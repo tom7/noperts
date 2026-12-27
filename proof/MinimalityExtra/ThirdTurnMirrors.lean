@@ -335,7 +335,7 @@ theorem isLocallyRupert_of_turned {h k X Y : ℝ} (h0 : 0 < h) (k0 : 0 < k) (hX 
   ext y
   simp only [mem_insert, mem_singleton]
   ring_nf
-  tauto
+  clear * -; tauto
 
 /-! ### Mirrors -/
 

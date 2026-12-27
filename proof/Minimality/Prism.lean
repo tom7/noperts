@@ -221,7 +221,7 @@ private theorem hasInwardMotion_prism_view {X Y Z w : ℝ³} {R₁ : Matrix (Fin
       have e0 := hvx 0; have e1 := hvx 1; have e2 := hvx 2; have e3 := hvx 3; have e4 := hvx 4
       change v ≠ X at e0; change v ≠ X + w at e1; change v ≠ Y + w at e2; change v ≠ Y at e3
       change v ≠ Z at e4
-      tauto
+      clear * - h4ε hpent hv e0 e1 e2 e3 e4; tauto
     rw [hvZ, hPadd]; exact hpent.2 i
   · have hdw : (R₀.toEuclideanLin w) 2 = Real.cos ε * lam := by rw [hD, hw1, hw2]; ring
     have hpos : 0 < Real.cos ε * lam := mul_pos hc hlam
@@ -467,7 +467,7 @@ private theorem hasInwardMotion_prism_vertex {X Y Z w : ℝ³} (hD : ⟪cross (Y
     intro h0; apply hD; rw [← hcr, h0, mul_zero]
   rcases lt_or_gt_of_ne hne with hneg | hpos
   · have hset : ({X, Y, Z, X + w, Y + w, Z + w} : Finset ℝ³) = {Y, X, Z, Y + w, X + w, Z + w} := by
-      ext v; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+      ext v; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * - hcase; tauto
     rw [hset]
     refine main Y X ?_ ?_
     · rcases hcase with hc | ⟨h1, h2, h3⟩
@@ -500,7 +500,7 @@ theorem hasInwardMotion_translationPrism (A B C w : ℝ³)
       simp [cross, PiLp.inner_apply, Fin.sum_univ_three]; ring
     rw [e]; exact neg_ne_zero.mpr hD
   have sBCA : ({B, C, A, B + w, C + w, A + w} : Finset ℝ³) = {A, B, C, A + w, B + w, C + w} := by
-    ext v; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    ext v; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * - h; tauto
   have sACB : ({A, C, B, A + w, C + w, B + w} : Finset ℝ³) = {A, B, C, A + w, B + w, C + w} := by
     ext v; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
   rw [inner_sub_right, inner_sub_right] at h

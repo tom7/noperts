@@ -427,7 +427,7 @@ theorem cap_lt {x : Fin 7 → ℝ³} {p n016 n123 n136 : ℝ³} (h016 : IsOuterN
   have A3 := off h016 3 1
   by_contra h
   push Not at h
-  nlinarith [mul_pos pp (mul_pos_of_neg_of_neg C6 A3), mul_nonneg (neg_nonneg.2 h31) (mul_pos_of_neg_of_neg C6 p016).le,
+  linarith only [g, mul_pos pp (mul_pos_of_neg_of_neg C6 A3), mul_nonneg (neg_nonneg.2 h31) (mul_pos_of_neg_of_neg C6 p016).le,
     mul_nonneg h (mul_pos p123 (neg_pos.2 A3)).le]
 
 /-- The orientation of an edge between two faces. -/

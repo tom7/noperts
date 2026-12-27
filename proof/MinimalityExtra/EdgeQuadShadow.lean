@@ -69,7 +69,7 @@ theorem hasInwardMotion_of_corner {V : Finset ℝ³} {p a b c u : ℝ³} (hp : p
       (⟪a, u⟫ < ⟪p, u⟫ ∨ ⟪b, u⟫ < ⟪p, u⟫ ∨ ⟪a, u⟫ < ⟪c, u⟫ ∨ ⟪b, u⟫ < ⟪c, u⟫)) : HasInwardMotion V := by
   rcases lt_or_gt_of_ne hD with hD | hD
   · refine AcuteCorner.hasInwardMotion_of_quad (a := m) (b := l) (g := g) hp hb hc ha ?_ ?_ hm hl (by linarith)
-      (fun v hv v1 v2 v3 v4 => (hV v hv v1 v4 v3 v2).swap) (by tauto) (by tauto)
+      (fun v hv v1 v2 v3 v4 => (hV v hv v1 v4 v3 v2).swap) (by tauto) (by clear * - h; tauto)
     · linarith [AcuteCorner.det3_swap (b - p) (a - p) u]
     · rw [e]; abel
   · exact AcuteCorner.hasInwardMotion_of_quad hp ha hc hb hD e hl hm hlm hV (by tauto) h.2

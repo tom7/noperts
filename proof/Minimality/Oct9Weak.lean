@@ -832,9 +832,9 @@ private theorem hasInwardMotion_weak_edge_σ {x x' y y' p p' : ℝ³} (F : OctFa
     by_contra hc; push Not at hc
     obtain ⟨c1, c2⟩ := hc
     rcases le_total b e with hpp | hpp
-    · nlinarith [mul_le_mul_of_nonneg_left c2 e2p'.le, mul_le_mul_of_nonneg_left hY4 hS₃.le,
+    · linarith only [hlow, mul_le_mul_of_nonneg_left c2 e2p'.le, mul_le_mul_of_nonneg_left hY4 hS₃.le,
         mul_le_mul_of_nonneg_left hpp hS₂.le, mul_eq_zero_of_left hsum (σ * e)]
-    · nlinarith [mul_le_mul_of_nonneg_left c1 e2p'.le, mul_le_mul_of_nonneg_left hY3 hS₃.le,
+    · linarith only [hlow, mul_le_mul_of_nonneg_left c1 e2p'.le, mul_le_mul_of_nonneg_left hY3 hS₃.le,
         mul_le_mul_of_nonneg_left hpp hS₄.le, mul_eq_zero_of_left hsum (σ * b)]
   rcases lt_or_eq_of_le hY3 with hbc | hbc
   · -- the 5-cycle `(x, p, y', x', p')`, tilt `x - y'`

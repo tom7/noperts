@@ -175,7 +175,7 @@ theorem isRupert_of_tetragon [DecidableEq ℝ³] {p k q r : ℝ³} (hr : r ≠ 0
   · convert this using 1
     ext x
     simp only [Finset.mem_union, Finset.mem_image, Finset.mem_insert, Finset.mem_singleton, exists_eq_or_imp, exists_eq_left, zero_add]
-    tauto
+    clear * -; tauto
   · intro x hx
     simp only [Finset.mem_union, Finset.mem_insert, Finset.mem_singleton] at hx
     rcases hx with (rfl | rfl | rfl | rfl) | (rfl | rfl | rfl) <;> simp [inner_sub_right, hrp, hrk, hrq]

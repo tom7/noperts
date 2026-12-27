@@ -482,7 +482,7 @@ theorem hasInwardMotion_T4 {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K₁ K�
     have := hasInwardMotion_T4_core hΔ' hb₂ ht₂ hβ₁ ht₁ hy (by linarith only [ha₂, hs₂, hγy]) (by linarith only [ha₁, hs₁, hcy])
     rw [← e1, ← e2] at this
     convert this using 1
-    ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    ext z; simp only [Finset.mem_insert, Finset.mem_singleton, or_comm, or_left_comm]
 
 /-- `hasInwardMotion_T4`, as a passage. -/
 theorem isRupert_T4 {A B C T K₁ K₂ : ℝ³} (h : IsT4 A B C T K₁ K₂) :

@@ -42,31 +42,31 @@ private theorem hasInwardMotion_octahedron_nonplanar {a a' b b' c c' : ℝ³} (h
       HasInwardMotion {a, a', b, b', c, c'} := fun s hs hr => hs ▸ hr
   rcases lt_or_gt_of_ne hκa with ha | ha <;> rcases lt_or_gt_of_ne hκb with hb | hb <;>
     rcases lt_or_gt_of_ne hκc with hc | hc
-  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto)
+  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton, or_comm, or_left_comm])
       (hasInwardMotion_octahedron_normalized h.swap₁.swap₂.swap₃ G.swap₁.swap₂.swap₃
         (by simp only [GaleData.swap₁, GaleData.swap₂, GaleData.swap₃]; rw [anti]; linarith)
         (by simp only [GaleData.swap₁, GaleData.swap₂, GaleData.swap₃]; rw [anti]; linarith)
         (by simp only [GaleData.swap₁, GaleData.swap₂, GaleData.swap₃]; rw [anti]; linarith))
-  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto)
+  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton, or_left_comm])
       (hasInwardMotion_octahedron_normalized h.swap₁.swap₂ G.swap₁.swap₂
         (by simp only [GaleData.swap₁, GaleData.swap₂]; rw [anti]; linarith)
         (by simp only [GaleData.swap₁, GaleData.swap₂]; rw [anti]; linarith)
         (by simp only [GaleData.swap₁, GaleData.swap₂]; linarith))
-  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto)
+  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton, or_comm, or_left_comm])
       (hasInwardMotion_octahedron_normalized h.swap₁.swap₃ G.swap₁.swap₃
         (by simp only [GaleData.swap₁, GaleData.swap₃]; rw [anti]; linarith)
         (by simp only [GaleData.swap₁, GaleData.swap₃]; linarith)
         (by simp only [GaleData.swap₁, GaleData.swap₃]; rw [anti]; linarith))
-  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto)
+  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton, or_left_comm])
       (hasInwardMotion_octahedron_normalized h.swap₁ G.swap₁
         (by simp only [GaleData.swap₁]; rw [anti]; linarith)
         (by simp only [GaleData.swap₁]; linarith) (by simp only [GaleData.swap₁]; linarith))
-  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto)
+  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton, or_comm, or_left_comm])
       (hasInwardMotion_octahedron_normalized h.swap₂.swap₃ G.swap₂.swap₃
         (by simp only [GaleData.swap₂, GaleData.swap₃]; linarith)
         (by simp only [GaleData.swap₂, GaleData.swap₃]; rw [anti]; linarith)
         (by simp only [GaleData.swap₂, GaleData.swap₃]; rw [anti]; linarith))
-  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto)
+  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton, or_left_comm])
       (hasInwardMotion_octahedron_normalized h.swap₂ G.swap₂
         (by simp only [GaleData.swap₂]; linarith)
         (by simp only [GaleData.swap₂]; rw [anti]; linarith) (by simp only [GaleData.swap₂]; linarith))
@@ -85,10 +85,10 @@ theorem hasInwardMotion_octahedron {a a' b b' c c' : ℝ³} (h : IsOctahedron a 
   by_cases hκa : galeD G.l G.m a a' = 0
   · exact hasInwardMotion_of_kappa_zero h G hκa
   by_cases hκb : galeD G.l G.m b b' = 0
-  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto)
+  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton, or_left_comm])
       (hasInwardMotion_of_kappa_zero h.perm₁₂ G.perm₁₂ hκb)
   by_cases hκc : galeD G.l G.m c c' = 0
-  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto)
+  · exact e _ (by ext z; simp only [Finset.mem_insert, Finset.mem_singleton, or_comm, or_left_comm])
       (hasInwardMotion_of_kappa_zero h.perm₂₃.perm₁₂ G.perm₂₃.perm₁₂ hκc)
   exact hasInwardMotion_octahedron_nonplanar h G hκa hκb hκc
 

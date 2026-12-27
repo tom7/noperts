@@ -453,7 +453,7 @@ private theorem hasInwardMotion_translationPrism_right (A B C w : ℝ³)
     have := hasInwardMotion_rightPrism (tri 0 c b) hp hlam
     rw [rightPrism_tri] at this
     convert this using 1
-    ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * -; tauto
   · have hp : IsCcwPolygon (tri 0 b c) := isCcwPolygon_tri (by simpa using hpos)
     have := hasInwardMotion_rightPrism (tri 0 b c) hp hlam
     rwa [rightPrism_tri] at this

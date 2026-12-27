@@ -275,15 +275,15 @@ theorem isRupert_edgePair_robust {v w a b c : ℝ³} (V : Finset ℝ³)
   · -- `K_v`
     refine isRupert_edgePair_closing_nws V M (y := v) (o := w) (h := -1) (by norm_num)
       (by rw [neg_one_smul, sub_neg_eq_add]; abel) hu hwV hvV haV hbV hcV (nM v (by tauto))
-      (nM a (by tauto)) (nM b (by tauto)) (nM c (by tauto)) q₁ q₂ q₃ q₄ ?_ hN ?_ hnd₁
+      (nM a (by simp)) (nM b (by simp)) (nM c (by simp)) q₁ q₂ q₃ q₄ ?_ hN ?_ hnd₁
     · intro z hz hzM h1 h2 h3 h4 h5
       exact rest z hz hzM h2 h1 h3 h4 h5
     · intro m hm
       exact (mem_filter.mp hm).2.1.edgeMiddle_v
   · -- `K_w`
     refine isRupert_edgePair_closing_nws V M (y := w) (o := v) (h := 1) one_ne_zero
-      (by rw [one_smul]; abel) hu hvV hwV haV hbV hcV (nM w (by tauto)) (nM a (by tauto))
-      (nM b (by tauto)) (nM c (by tauto)) (by rw [det3_vw_both]; exact q₁) q₂
+      (by rw [one_smul]; abel) hu hvV hwV haV hbV hcV (nM w (by simp)) (nM a (by simp))
+      (nM b (by simp)) (nM c (by simp)) (by rw [det3_vw_both]; exact q₁) q₂
       (by rw [det3_vw_right]; exact q₃) (by rw [det3_vw_left]; exact q₄) ?_ hN ?_ hnd₂
     · intro z hz hzM h1 h2 h3 h4 h5
       exact (rest z hz hzM h1 h2 h3 h4 h5).shift

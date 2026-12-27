@@ -410,7 +410,7 @@ theorem exists_twistedLevel {r h k ψ : ℝ} (hr : 0 < r) (h0 : 0 < h) (k0 : 0 <
           Real.sin_pi, cδ, sδ, c2, s2] <;> ring
     rw [show (univ : Finset (Fin 3)) = {0, 1, 2} from rfl]
     simp only [image_insert, image_singleton, t0, t1, t2, t3, t4, t5, mem_union, mem_insert, mem_singleton]
-    tauto
+    clear * - hδ; tauto
   exact ⟨_, δ, twistedLevel_aux hr h0 k0 hδ hS hS' hface hV⟩
 
 /-- The depth of `B₂`, if the sides `B₁ A` and `B₂ A₁` meet when they are continued upwards. -/

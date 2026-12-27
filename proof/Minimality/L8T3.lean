@@ -444,7 +444,7 @@ private theorem hasInwardMotion_T3_ii {A B C C' : ℝ³} (hΔ : det3 (A - C) (B 
     simp only [a0, a1, a2, tri_0, tri_1, tri_2, hP, add_cmb_sub, hu₀] <;>
     first
       | exact tiltSign_pos hD (det3_cmb _ _ _ _ _ _ _ _ _ _ _ _ _)
-          (by simp only [detc]; clear * - hα hβ Q1 Q2 Q3 hbb Q4; linarith)
+          (by simp only [detc]; linarith only [hβ, Q1])
   · intro z hz hzx i
     have hx0 := hzx 0; have hx1 := hzx 1; have hx2 := hzx 2
     simp only [tri_0, tri_1, tri_2] at hx0 hx1 hx2

@@ -506,7 +506,7 @@ theorem of_motion (S : Level V c e f d l h k p q m E D₁ D₂ D₃) (hq : h * (
       x = pt c e f d (-1 / 2) (-a) 0 ∨ x = pt c e f d (-p) D₁ (-k) ∨ x = pt c e f d q D₂ (-k) ∨
       x = pt c e f d m (-D₃) (-k) := by
     rcases ha with ⟨rfl, -⟩ | ⟨rfl, -⟩
-    · have := S.cover x hx; tauto
+    · have := S.cover x hx; clear * - hne this; tauto
     · rw [neg_neg]; exact S.cover x hx
   rcases hx' with rfl | rfl | rfl | rfl | rfl | rfl | rfl
   · exact Or.inr (F.corner hne hnd haV S.hA₁ hmax (by linarith only [h0]) hO)

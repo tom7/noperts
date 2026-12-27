@@ -281,9 +281,9 @@ theorem LeftState.step (hno : ¬ HasTriangularShadow ((range n).image x))
   obtain ⟨lp, lq, lr⟩ := S.lt'
   have hd : k + 4 < n := (f1 (k + 4) (by simp)).1
   have e1 : ({k + 4, b, a} : Finset ℕ) = {a, b, k + 4} := by
-    ext; simp only [mem_insert, mem_singleton]; tauto
+    ext; simp only [mem_insert, mem_singleton]; clear * -; tauto
   have e2 : ({c, k + 4, a} : Finset ℕ) = {c, a, k + 4} := by
-    ext; simp only [mem_insert, mem_singleton]; tauto
+    ext; simp only [mem_insert, mem_singleton]; clear * -; tauto
   have g1 : IsFaceNormal n x {k + 4, b, a} (N {k + 4, b, a}) := by rw [e1]; exact f1
   have g2 : IsFaceNormal n x {c, k + 4, a} (N {c, k + 4, a}) := by rw [e2]; exact f2
   refine ⟨?_, ⟨by omega, hbc, by omega⟩, ⟨by omega, by omega, by omega⟩, ⟨by omega, by omega, by omega⟩,
@@ -343,7 +343,7 @@ theorem LeftState.finish (S : LeftState n x N T k a b c p q r)
     refine isPositive_of_one (ν := N {a, b, k + 4}) (l := p) ?_ (S.fp p (by simp)).1 S.hp.2 S.hp.1
       (by omega) ?_
     · rwa [show ({b, a, k + 4} : Finset ℕ) = {a, b, k + 4} by
-        ext; simp only [mem_insert, mem_singleton]; tauto]
+        ext; simp only [mem_insert, mem_singleton]; clear * -; tauto]
     · rw [det4_swap12, det4_swap34]; simpa using o
   have o2 := o' c (f3 c (by simp)).1 hbc.symm hca (by omega)
   have o3 : det4 (x (k + 4)) (x a) (x b) (x c) < 0 := by
@@ -481,7 +481,7 @@ theorem _root_.MinimalityExtra.tetrahedronChainHasTriangularShadow : MinimalityE
     refine ⟨hN (h.exists_normal h.1 (card3 hab hz.2.1 hz.1.symm) ?_ (Or.inl rfl) (hl' (by simp))),
       hN (h.exists_normal h.1 (card3 hbc hz.2.2 hz.2.1.symm) ?_ (Or.inl rfl) (hl' (by simp))),
       hN (h.exists_normal h.1 (card3 hca hz.1 hz.2.2.symm) ?_ (Or.inl rfl) (hl' (by simp)))⟩ <;>
-    · rw [e]; intro i; simp only [mem_insert, mem_singleton]; tauto
+    · rw [e]; intro i; simp only [mem_insert, mem_singleton]; clear * - hz hl; tauto
   obtain hn4 | hn5 := h.1.eq_or_lt
   · obtain ⟨f1, f2, f3⟩ := start h.2.1 (by omega) (by omega) (by omega) (by omega) (Or.inl (by omega))
     have v := vertex_sign (by omega) (by omega) (by omega) (by omega) f1 f2 f3
@@ -528,7 +528,7 @@ theorem _root_.MinimalityExtra.tetrahedronChainHasTriangularShadow : MinimalityE
             (Or.inr (by simp)) (Or.inr ⟨e, by simp, hg⟩)))
           (hN (h.exists_normal (j := k + 1) (by omega) (card3 hne.2.2 (by omega) (by omega)) ?_
             (Or.inr (by simp)) (Or.inr ⟨e, by simp, hg⟩)))⟩ <;>
-        · rw [S.tet]; intro i; simp only [mem_insert, mem_singleton]; tauto
+        · rw [S.tet]; intro i; simp only [mem_insert, mem_singleton]; clear * - ih l hne; tauto
       rw [S.tet] at he
       simp only [mem_insert, mem_singleton] at he
       rcases he with he | he | he | he
@@ -548,7 +548,7 @@ theorem _root_.MinimalityExtra.tetrahedronChainHasTriangularShadow : MinimalityE
       (Or.inr (by simp)) (Or.inl (by omega))))
     (hN (h.exists_normal (j := k + 1) (by omega) (card3 hne.2.2 (by omega) (by omega)) ?_
       (Or.inr (by simp)) (Or.inl (by omega)))) <;>
-  · rw [S.tet]; intro i; simp only [mem_insert, mem_singleton]; tauto
+  · rw [S.tet]; intro i; simp only [mem_insert, mem_singleton]; clear * - l hne; tauto
 
 theorem _root_.MinimalityExtra.tetrahedronChainIsLocallyRupert : MinimalityExtra.TetrahedronChainIsLocallyRupert := fun n x T h =>
   MinimalityExtra.triangularShadowIsLocallyRupert _ (MinimalityExtra.tetrahedronChainHasTriangularShadow n x T h)

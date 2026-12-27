@@ -462,7 +462,7 @@ theorem hasInwardMotion_throughEdge_neg {V : Finset ℝ³} {e₁ e₂ n : ℝ³}
       Q 0 e₁ e₂ n 0 (-1) mu] : ZMod 4 → ℝ³) i, e₁ + (-w) • n + ε • (-n)⟫) (by fun_prop) ?_
     simp only [zero_smul, add_zero]
     rw [QuadrilateralShadow.nonAlt_iff] at hN ⊢
-    tauto
+    clear * - hN; tauto
 
 theorem hasInwardMotion_throughEdge_pos {V : Finset ℝ³} {e₁ e₂ n : ℝ³} (hD : 0 < Minimality.det3 e₁ e₂ n)
     {x y mu ta w X₀ Z₀ X₁ Z₁ : ℝ} (hx : 0 < x) (hy : 0 < y) (hy1 : y < 1) (hmu : 0 < mu) (hw : w * x = mu * y)
@@ -519,10 +519,10 @@ theorem hasInwardMotion_throughEdge_pos {V : Finset ℝ³} {e₁ e₂ n : ℝ³}
     · exact absurd rfl n1
     · refine ⟨T _ _ _ _ _ _ _ _ _ ?_, T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inl ?_),
         T _ _ _ _ _ _ _ _ _ ?_⟩
-      · exact h10.imp (fun h => by linarith) fun h => ⟨by linarith [h.1], by linarith [h.2]⟩
+      · exact h10.imp (fun h => by linarith only [h]) fun h => ⟨by linarith only [h.1], by linarith only [h.2]⟩
+      · linarith only [hw, q2, q4]
       · linarith
-      · linarith
-      · exact h10.imp (fun h => by linarith) fun h => ⟨by linarith [h.1], by linarith [h.2]⟩
+      · exact h10.imp (fun h => by linarith only [h]) fun h => ⟨by linarith only [h.1], by linarith only [h.2]⟩
     · refine ⟨T _ _ _ _ _ _ _ _ _ (.inl ?_), T _ _ _ _ _ _ _ _ _ (.inl ?_),
         T _ _ _ _ _ _ _ _ _ (.inr ⟨?_, ?_⟩), T _ _ _ _ _ _ _ _ _ (.inl ?_)⟩ <;> linarith only [hw, q3, q8, q2, hx]
     · exact absurd rfl n3

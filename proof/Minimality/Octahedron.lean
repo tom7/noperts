@@ -48,7 +48,7 @@ private theorem overlap4_of_minmax {z₀ z₁ z₂ z₃ : ℝ}
   have n02 : z₀ ≠ z₂ := fun e => by rw [e, min_self, max_self] at h1; exact lt_irrefl _ h1
   have n13 : z₁ ≠ z₃ := fun e => by rw [e, min_self, max_self] at h4; exact lt_irrefl _ h4
   simp only [min_lt_iff, lt_max_iff] at h2 h3
-  exact ⟨by tauto, by tauto, n02, n13⟩
+  exact ⟨by clear * - h2 h3; tauto, by tauto, n02, n13⟩
 
 theorem Overlap4.symm {z₀ z₁ z₂ z₃ : ℝ} (h : Overlap4 z₀ z₁ z₂ z₃) : Overlap4 z₀ z₃ z₂ z₁ := by
   obtain ⟨h1, h2, h3, h4⟩ := h
@@ -350,33 +350,33 @@ theorem isRupert_octahedron_conditionA {a a' b b' c c' : ℝ³} (h : IsOctahedro
   obtain ⟨G₃, G₃a, G₃b, G₃c, G₃n⟩ := h.facet_a'b'c
   obtain ⟨G₄, G₄a, G₄b, G₄c, G₄n⟩ := h.facet_a'b'c'
   have E₀ := edge_normal_of_facets (u := b) (v := c) (w₁ := b') (w₂ := c') hR hr hRd F₁a F₁b F₁c
-    (F₁n a' (mem (by tauto)) (Ne.symm haa') ha'b ha'c)
-    (F₁n b' (mem (by tauto)) (Ne.symm hab') (Ne.symm hbb') hb'c)
-    (F₁n c' (mem (by tauto)) (Ne.symm hac') (Ne.symm hbc') (Ne.symm hcc'))
-    G₁a G₁b G₁c (G₁n a (mem (by tauto)) haa' hab hac)
-    (G₁n b' (mem (by tauto)) (Ne.symm ha'b') (Ne.symm hbb') hb'c)
-    (G₁n c' (mem (by tauto)) (Ne.symm ha'c') (Ne.symm hbc') (Ne.symm hcc'))
+    (F₁n a' (mem (by simp)) (Ne.symm haa') ha'b ha'c)
+    (F₁n b' (mem (by simp)) (Ne.symm hab') (Ne.symm hbb') hb'c)
+    (F₁n c' (mem (by simp)) (Ne.symm hac') (Ne.symm hbc') (Ne.symm hcc'))
+    G₁a G₁b G₁c (G₁n a (mem (by simp)) haa' hab hac)
+    (G₁n b' (mem (by simp)) (Ne.symm ha'b') (Ne.symm hbb') hb'c)
+    (G₁n c' (mem (by simp)) (Ne.symm ha'c') (Ne.symm hbc') (Ne.symm hcc'))
   have E₁ := edge_normal_of_facets (u := c) (v := b') (w₁ := c') (w₂ := b) hR hr hRd F₃a F₃c F₃b
-    (F₃n a' (mem (by tauto)) (Ne.symm haa') ha'b' ha'c)
-    (F₃n c' (mem (by tauto)) (Ne.symm hac') (Ne.symm hb'c') (Ne.symm hcc'))
-    (F₃n b (mem (by tauto)) (Ne.symm hab) hbb' hbc)
-    G₃a G₃c G₃b (G₃n a (mem (by tauto)) haa' hab' hac)
-    (G₃n c' (mem (by tauto)) (Ne.symm ha'c') (Ne.symm hb'c') (Ne.symm hcc'))
-    (G₃n b (mem (by tauto)) (Ne.symm ha'b) hbb' hbc)
+    (F₃n a' (mem (by simp)) (Ne.symm haa') ha'b' ha'c)
+    (F₃n c' (mem (by simp)) (Ne.symm hac') (Ne.symm hb'c') (Ne.symm hcc'))
+    (F₃n b (mem (by simp)) (Ne.symm hab) hbb' hbc)
+    G₃a G₃c G₃b (G₃n a (mem (by simp)) haa' hab' hac)
+    (G₃n c' (mem (by simp)) (Ne.symm ha'c') (Ne.symm hb'c') (Ne.symm hcc'))
+    (G₃n b (mem (by simp)) (Ne.symm ha'b) hbb' hbc)
   have E₂ := edge_normal_of_facets (u := b') (v := c') (w₁ := b) (w₂ := c) hR hr hRd F₄a F₄b F₄c
-    (F₄n a' (mem (by tauto)) (Ne.symm haa') ha'b' ha'c')
-    (F₄n b (mem (by tauto)) (Ne.symm hab) hbb' hbc')
-    (F₄n c (mem (by tauto)) (Ne.symm hac) (Ne.symm hb'c) hcc')
-    G₄a G₄b G₄c (G₄n a (mem (by tauto)) haa' hab' hac')
-    (G₄n b (mem (by tauto)) (Ne.symm ha'b) hbb' hbc')
-    (G₄n c (mem (by tauto)) (Ne.symm ha'c) (Ne.symm hb'c) hcc')
+    (F₄n a' (mem (by simp)) (Ne.symm haa') ha'b' ha'c')
+    (F₄n b (mem (by simp)) (Ne.symm hab) hbb' hbc')
+    (F₄n c (mem (by simp)) (Ne.symm hac) (Ne.symm hb'c) hcc')
+    G₄a G₄b G₄c (G₄n a (mem (by simp)) haa' hab' hac')
+    (G₄n b (mem (by simp)) (Ne.symm ha'b) hbb' hbc')
+    (G₄n c (mem (by simp)) (Ne.symm ha'c) (Ne.symm hb'c) hcc')
   have E₃ := edge_normal_of_facets (u := c') (v := b) (w₁ := c) (w₂ := b') hR hr hRd F₂a F₂c F₂b
-    (F₂n a' (mem (by tauto)) (Ne.symm haa') ha'b ha'c')
-    (F₂n c (mem (by tauto)) (Ne.symm hac) (Ne.symm hbc) hcc')
-    (F₂n b' (mem (by tauto)) (Ne.symm hab') (Ne.symm hbb') hb'c')
-    G₂a G₂c G₂b (G₂n a (mem (by tauto)) haa' hab hac')
-    (G₂n c (mem (by tauto)) (Ne.symm ha'c) (Ne.symm hbc) hcc')
-    (G₂n b' (mem (by tauto)) (Ne.symm ha'b') (Ne.symm hbb') hb'c')
+    (F₂n a' (mem (by simp)) (Ne.symm haa') ha'b ha'c')
+    (F₂n c (mem (by simp)) (Ne.symm hac) (Ne.symm hbc) hcc')
+    (F₂n b' (mem (by simp)) (Ne.symm hab') (Ne.symm hbb') hb'c')
+    G₂a G₂c G₂b (G₂n a (mem (by simp)) haa' hab hac')
+    (G₂n c (mem (by simp)) (Ne.symm ha'c) (Ne.symm hbc) hcc')
+    (G₂n b' (mem (by simp)) (Ne.symm ha'b') (Ne.symm hbb') hb'c')
   have hPa' : proj_xy (R.toEuclideanLin a') = proj_xy (R.toEuclideanLin a) := by
     have : proj_xy (R.toEuclideanLin a) - proj_xy (R.toEuclideanLin a') = 0 := by
       rw [← proj_xy_sub', ← map_sub, hRd, proj_xy_smul']
@@ -396,7 +396,7 @@ theorem isRupert_octahedron_conditionA {a a' b b' c c' : ℝ³} (h : IsOctahedro
     intro u₁ u₃ hu hO hL
     have hx : ∀ i, quad b u₁ b' u₃ i ∈ V := by
       intro i
-      rcases hu with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> fin_cases i <;> exact mem (by tauto)
+      rcases hu with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> fin_cases i <;> exact mem (by clear * - E₀ E₁ E₂ E₃; tauto)
     have hinj : Function.Injective (quad b u₁ b' u₃) := by
       rcases hu with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
       · exact quad_injective hbc hbb' hbc' (Ne.symm hb'c) hcc' hb'c'
@@ -419,7 +419,7 @@ theorem isRupert_octahedron_conditionA {a a' b b' c c' : ℝ³} (h : IsOctahedro
         simp only [hV, mem_insert, mem_singleton] at hv
         have h0 := hvx 0; have h1 := hvx 1; have h2 := hvx 2; have h3 := hvx 3
         change v ≠ b at h0; change v ≠ u₁ at h1; change v ≠ b' at h2; change v ≠ u₃ at h3
-        rcases hu with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> tauto
+        rcases hu with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ <;> (clear * - h0 h1 h2 h3 E₀ E₁ E₂ E₃ hv; tauto)
       rcases hva with rfl | rfl
       · exact hL.left i
       · rw [hPa']; exact hL.left i

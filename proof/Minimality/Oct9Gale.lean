@@ -587,7 +587,7 @@ private theorem hasInwardMotion_gale_W {a a' b b' c c' : ℝ³} (h : IsOctahedro
         (hasInwardMotion_gale_core h.perm₁₂ G.perm₁₂ hκb hκa hκc ?_ ?_ hb) ?_
     · simpa [GaleData.perm₁₂, galeF_perm₁₂] using hfc
     · simpa [GaleData.perm₁₂, galeF_perm₁₂] using hfc'
-    · ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    · ext z; simp only [Finset.mem_insert, Finset.mem_singleton, or_left_comm]
   · exact hasInwardMotion_gale_core h G hκa hκb hκc hfc hfc' hU
 
 /-- **Octahedra, generic case**: normalized labels (`κ > 0` on all
@@ -606,7 +606,7 @@ theorem hasInwardMotion_octahedron_generic {a a' b b' c c' : ℝ³} (h : IsOctah
         (by simp only [galeF] at h1 ⊢; linarith : 0 < galeF G.l G.m b c a a)
     · simpa [GaleData.perm₁₂, GaleData.perm₂₃, galeF_perm₁₂, galeF_perm₂₃, galeF] using
         (by simp only [galeF] at h2 ⊢; linarith : 0 < galeF G.l G.m b c a a')
-    · ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    · ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * - hf; tauto
   · -- `W = B`: relabel `(a, c, b)`
     refine hasInwardMotion_congr_set (hasInwardMotion_gale_W h.perm₂₃ G.perm₂₃ hκa hκc hκb ?_ ?_) ?_
     · simpa [GaleData.perm₂₃, galeF_perm₂₃] using h1

@@ -65,7 +65,7 @@ theorem Tent.swap (H : Tent x d b i j k p q r) : Tent x d b k j i r q p := by
     grind
   · have := H.cover l
     simp only [List.mem_cons, List.not_mem_nil, or_false] at this ⊢
-    tauto
+    clear * - this; tauto
   · obtain ⟨s, t, r, h⟩ := H.span y
     exact ⟨r, t, s, by rw [h]; abel⟩
   · linarith [H.jk]
@@ -80,7 +80,7 @@ theorem Tent.rot (H : Tent x d b i j k p q r) : Tent x d b k i j r p q := by
     grind
   · have := H.cover l
     simp only [List.mem_cons, List.not_mem_nil, or_false] at this ⊢
-    tauto
+    clear * - this; tauto
   · obtain ⟨s, t, r, h⟩ := H.span y
     exact ⟨r, s, t, by rw [h]; abel⟩
   · linarith [H.ik]

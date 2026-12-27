@@ -280,7 +280,7 @@ theorem isLocallyRupert_of_angles (h : Section L a b B A R) (hz : B.2 ≤ A.2) (
     have tE := mul_pos t0 E
     refine isLocallyRupert_of_climb (B := B) (A := A) (C := R) (D := (0, 0)) (D' := (0, L)) (w := (f - t * e, -e - t * f)) (σ := -1) (fun x => ?_) hi ha hb (Or.inr rfl)
       ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
-    · simp only [mirrorSolid, Finset.mem_insert, Finset.mem_singleton]; tauto
+    · simp only [mirrorSolid, Finset.mem_insert, Finset.mem_singleton]; clear * - e0; tauto
     · simp only [up, hA1, hA2]; linarith
     · simp only [up]; linarith
     · simp only [up]; linarith

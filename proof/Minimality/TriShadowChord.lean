@@ -242,7 +242,7 @@ theorem hasInwardMotion_triShadow_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
     by_contra hcon
     push Not at hcon
     rw [le_min_iff] at hcon
-    nlinarith [mul_nonneg (sub_nonneg.mpr d1.le) (sub_nonneg.mpr (hcon.2)),
+    linarith only [hc, mul_nonneg (sub_nonneg.mpr d1.le) (sub_nonneg.mpr (hcon.2)),
       mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr hcon.1) (sub_nonpos.mpr d2.le)]
   have hconvZ : ∀ l : ℕ, m + 2 ≤ l → l ≤ m + (n) → s * Z (l : ZMod (m + n + 1)) <
       max (s * Z ((l - 1 : ℕ) : ZMod (m + n + 1))) (s * Z ((l + 1 : ℕ) : ZMod (m + n + 1))) := by
@@ -264,7 +264,7 @@ theorem hasInwardMotion_triShadow_tilt (O r1 r2 : ℝ²) (hρ : 0 < cross2 r1 r2
     by_contra hcon
     push Not at hcon
     rw [max_le_iff] at hcon
-    nlinarith [mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr e1.le) (sub_nonpos.mpr hcon.2),
+    linarith only [hc, mul_nonneg_of_nonpos_of_nonpos (sub_nonpos.mpr e1.le) (sub_nonpos.mpr hcon.2),
       mul_nonneg (sub_nonneg.mpr hcon.1) (sub_nonneg.mpr e2.le)]
   have hABZ : s * Z ((m + 1 : ℕ) : ZMod (m + n + 1)) < s * Z (m : ZMod (m + n + 1)) := by
     rw [hZ2 (m + 1) (by omega) (by omega), hZ1 m le_rfl, show m + n + 1 - (m + 1) = n by omega]

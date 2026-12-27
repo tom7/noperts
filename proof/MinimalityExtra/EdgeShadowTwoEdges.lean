@@ -178,7 +178,7 @@ theorem closer_or_closer {φ ψ : ℝ³ →ᵃ[ℝ] ℝ} {p q r s : ℝ³} (φp 
       mul_nonneg hk (sub_pos.2 c1).le]
   have d2 : l' ≤ k' := by
     by_contra h
-    nlinarith [mul_pos_of_neg_of_neg (show k' - l' < 0 by linarith) (show φ r < 0 by linarith),
+    linarith only [a1, a2, mul_pos_of_neg_of_neg (show k' - l' < 0 by linarith only [h]) (show φ r < 0 by linarith only [φs, c2]),
       mul_nonneg hk' (sub_pos.2 c2).le]
   have e1 : k = l := by linarith
   have e2 : k' = l' := by linarith
@@ -212,7 +212,7 @@ theorem hasInwardMotion_of_twoEdges {V : Finset ℝ³} {χ φ ψ α β : ℝ³ �
       · exact ⟨q, fun h1 => hψ (h0.trans h1.symm)⟩
       · exact ⟨p, h0⟩
     obtain ⟨a, ha, b, hb, hS⟩ := triangularAt_of_closer hci hs hn
-      (fun v hv => ⟨(hV v hv).1, (hV v hv).2.2.1, (hV v hv).2.1, by have := (hV v hv).2.2.2; tauto⟩)
+      (fun v hv => ⟨(hV v hv).1, (hV v hv).2.2.1, (hV v hv).2.1, by have := (hV v hv).2.2.2; clear * - this; tauto⟩)
       χr χs ψr ψs ht ψn φn χn βn βs βr hβ (hV r hr).2.1 h
     exact hS.hasInwardMotion hci hp hq hpq χp χq φp φq hb ha
 

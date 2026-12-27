@@ -373,7 +373,7 @@ theorem motion_far (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Minima
   have s6 : sh (m / 8) (m / 8 * 0) (0, 0, b) = (q, 0) := by simp [sh, hq]
   obtain ⟨a0, a1, a2, a3⟩ := zmod4_add_one
   have hS : ∀ i, Six a b l n (C i) := fun i => by
-    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, Six] <;> tauto
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, Six] <;> simp
   refine hasInwardMotion_of_room (by norm_num) rfl u0 hJ0 C 2 (fun i => D.mem _ (hS i)) (fun i j h1 h2 => ?_)
     (fun i hi => ?_) (fun i => D.len _ _ (hS _) (hS _)) hκ (fun i => ?_) fun x hx hne => ?_
   · rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
@@ -431,7 +431,7 @@ theorem motion_hidden (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Min
   have s6 : sh (m / 8) (m / 8 * 1) (0, 0, b) = (q, q) := by simp [sh, hq]
   obtain ⟨a0, a1, a2, a3⟩ := zmod4_add_one
   have hS : ∀ i, Six a b l n (C i) := fun i => by
-    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, Six] <;> tauto
+    rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, Six] <;> simp
   refine hasInwardMotion_of_room (by norm_num) rfl u0 hJ0 C 2 (fun i => D.mem _ (hS i)) (fun i j h1 h2 => ?_)
     (fun i hi => ?_) (fun i => D.len _ _ (hS _) (hS _)) hκ (fun i => ?_) fun x hx hne => ?_
   · rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rcases zmod4_cases j with rfl | rfl | rfl | rfl <;>
@@ -496,7 +496,7 @@ theorem motion_corner (D : Data K B v R e a b l n m c w) (hJ : w ^ 2 / 2 ≤ Min
     rw [← hq]; ext <;> simp only [sh] <;> ring
   obtain ⟨a0, a1, a2, a3, a4⟩ := zmod5_add_one
   have hS : ∀ i, Six a b (1 + s) n (C i) := fun i => by
-    rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, c4, Six] <;> tauto
+    rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;> simp only [c0, c1, c2, c3, c4, Six] <;> simp
   refine hasInwardMotion_of_room (by norm_num) rfl u0 hJ0 C 3 (fun i => D.mem _ (hS i)) (fun i j h1 h2 => ?_)
     (fun i hi => ?_) (fun i => D.len _ _ (hS _) (hS _)) hκ (fun i => ?_) fun x hx hne => ?_
   · rcases zmod5_cases i with rfl | rfl | rfl | rfl | rfl <;> rcases zmod5_cases j with rfl | rfl | rfl | rfl | rfl <;>

@@ -75,8 +75,8 @@ theorem exists_top {α : Type*} {E : α → α → Prop} {f : α → ℝ} {v d d
       have key : ∀ w, (w = v ∨ w = d ∨ w = d' ∨ w = m ∨ w = m' ∨ w = t ∨ w = t') → ¬ f y < f w → w = d' ∨ w = m' := by
         intro w hw hn
         rcases hw with hw | hw | hw | hw | hw | hw | hw
-        exacts [absurd (hq w (by tauto)) hn, absurd (hq w (by tauto)) hn, .inl hw, absurd (hq w (by tauto)) hn, .inr hw,
-          absurd (hq w (by tauto)) hn, absurd (hq w (by tauto)) hn]
+        exacts [absurd (hq w (by clear * - hq' hc hw; tauto)) hn, absurd (hq w (by tauto)) hn, .inl hw, absurd (hq w (by clear * - hq' hc hw; tauto)) hn, .inr hw,
+          absurd (hq w (by clear * - hq' hc hw; tauto)) hn, absurd (hq w (by clear * - hq' hc hw; tauto)) hn]
       have kx := key x (mem _ _ hx).1 hc.1
       have kz := key z (mem _ _ hz).2 hc.2
       have xy : x ≠ y := by rintro rfl; exact irr hx

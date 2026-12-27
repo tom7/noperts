@@ -198,7 +198,7 @@ private theorem Six.no_three_zeros {V : Finset ℝ³} (hS : Six V) {μ : ℝ³ �
     by_cases h3 : t = c; · exact Or.inr (Or.inr (Or.inl h3))
     have := (hmemx t).mpr ⟨h3, h2, h1, ht⟩
     simp only [Finset.mem_insert, Finset.mem_singleton] at this
-    tauto
+    clear * - hne hx hy hz this; tauto
   -- the sum over the remaining three points
   have hsum : μ x + μ y + μ z = 0 := by
     have e1 := Finset.add_sum_erase V μ ha
@@ -269,7 +269,7 @@ private theorem exists_six_of_card {V : Finset ℝ³} (h : V.card = 6) :
   simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at ha hb hc
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
     List.nodup_nil, and_true]
-  tauto
+  clear * - hde hdf hef ha hb hc; tauto
 
 /-- An affine functional constant on three of four frame points, with zero
 weight on the fourth. -/
@@ -406,13 +406,13 @@ theorem Six.exists_galeFrame {V : Finset ℝ³} (hS : Six V) : ∃ l m, GaleFram
   · exact galeFrame_of_det4 hS hV hnd h4
   by_cases h5 : det4 a b c e ≠ 0
   · refine galeFrame_of_det4 hS (A := a) (B := b) (C := c) (T := e) (D₀ := d) (E₀ := f)
-      (by rw [hV]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto) ?_ h5
+      (by rw [hV]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton, or_left_comm]) ?_ h5
     simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
       List.nodup_nil, and_true]
-    tauto
+    clear * - hab hac had hae haf hbc hbd hbe hbf hcd hce hcf hde hdf hef; tauto
   by_cases h6 : det4 a b c f ≠ 0
   · refine galeFrame_of_det4 hS (A := a) (B := b) (C := c) (T := f) (D₀ := d) (E₀ := e)
-      (by rw [hV]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto) ?_ h6
+      (by rw [hV]; ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; clear * -; tauto) ?_ h6
     simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
       List.nodup_nil, and_true]
     tauto
@@ -521,7 +521,7 @@ theorem isFacetTriangle_of_gale {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ →
     intro x hx h1 h2 h3
     rw [hV] at hx
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-    tauto
+    clear * - h1 h2 h3 hx; tauto
   rcases lt_trichotomy fZ 0 with hZ | hZ | hZ
   · have hY : fY < 0 := by nlinarith only [h₁, h₃, e1, hZ]
     have hX : fX < 0 := by nlinarith only [h₁, h₂, e2, hZ]
@@ -580,7 +580,7 @@ theorem isFacet_quad_of_gale {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ → �
     intro x hx hxF
     rw [hV] at hx
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx hxF
-    tauto
+    clear * - hx hxF; tauto
   have hF : ∀ x ∈ ({P, Q, R, Z} : Finset ℝ³), ⟪N, x⟫ - k = 0 := by
     intro x hx
     simp only [Finset.mem_insert, Finset.mem_singleton] at hx
@@ -879,7 +879,7 @@ private theorem exists_three_pairs {V : Finset ℝ³} (hS : Six V) {l m : ℝ³ 
       by_cases h4 : x = B'; · exact Or.inr (Or.inr (Or.inr (Or.inl h4)))
       have := (hmem₂ x).mpr ⟨h4, h3, h2, h1, hx⟩
       simp only [Finset.mem_insert, Finset.mem_singleton] at this
-      tauto
+      clear * - this; tauto
     · rintro (rfl | rfl | rfl | rfl | rfl | rfl) <;> assumption
   · simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, not_or,
       List.nodup_nil, and_true, not_false_eq_true]
@@ -948,7 +948,7 @@ private theorem hasInwardMotion_parallel_of_shifts {V : Finset ℝ³} (hS : Six 
     rcases hFB with h | h <;> rcases hFC with h' | h' <;> rw [h, h'] <;> assumption
   have memV : ∀ x, (x = A ∨ x = A' ∨ x = B ∨ x = B' ∨ x = C ∨ x = C') → x ∈ V := by
     intro x hx; rw [hV]; simpa using hx
-  have hN := hS.cross_ne_zero (memV A (by simp)) (memV FB (by tauto)) (memV FC (by tauto))
+  have hN := hS.cross_ne_zero (memV A (by simp)) (memV FB (by clear * - hFB hFC; tauto)) (memV FC (by clear * - hFB hFC; tauto))
     hAFB hAFC hFBFC
   have hind : AffineIndependent ℝ ![A, FB, FC, A + w] := by
     apply affineIndependent_of_det3
@@ -1000,7 +1000,7 @@ private theorem hasInwardMotion_frustum_of_ratios {V : Finset ℝ³} (hS : Six V
     rcases hFB with h | h <;> rcases hFC with h' | h' <;> rw [h, h'] <;> assumption
   have memV : ∀ x, (x = A ∨ x = A' ∨ x = B ∨ x = B' ∨ x = C ∨ x = C') → x ∈ V := by
     intro x hx; rw [hV]; simpa using hx
-  have hN := hS.cross_ne_zero (memV FA (by tauto)) (memV FB (by tauto)) (memV FC (by tauto))
+  have hN := hS.cross_ne_zero (memV FA (by clear * - hFA hFB hFC; tauto)) (memV FB (by clear * - hFA hFB hFC; tauto)) (memV FC (by tauto))
     hAB hAC hBC
   have hind : AffineIndependent ℝ ![FA, FB, FC, O] := by
     apply affineIndependent_of_det3

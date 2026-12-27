@@ -168,7 +168,7 @@ private theorem hasInwardMotion_axis {t t' x x' y y' : ℝ³} (h : IsOctahedron 
       rcases zmod4_cases i with rfl | rfl | rfl | rfl <;> rfl
     have := hasInwardMotion_axis_tilted h.swap₃ v hor' hQ'
     convert this using 1
-    ext z; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
+    ext z; simp only [Finset.mem_insert, Finset.mem_singleton, or_comm]
   · exact hasInwardMotion_axis_tilted h v hpos hQ
 
 /-- **Corollary 7.8, via the axis view.**  If the depth intervals of

@@ -212,7 +212,7 @@ theorem isRupert_of_moved_tip [DecidableEq ℝ³] (hli : LinearIndependent ℝ !
     rw [add_comm (z • p₁), add_comm (X • p₁), add_comm (y • p₁)]
     ext v
     simp only [Finset.mem_insert, Finset.mem_singleton]
-    tauto
+    clear * - hys h; tauto
 
 /-- The case of the vertices `(Z, X, X)`, `(x, z, x)`, `(x, x, z)`. -/
 theorem isRupert_of_moved_vertex [DecidableEq ℝ³] {p : Fin 3 → ℝ³} (hli : LinearIndependent ℝ p) (hn : ‖p 0‖ = ‖p 1‖) (hi : ⟪p 0, p 2⟫ = ⟪p 1, p 2⟫)

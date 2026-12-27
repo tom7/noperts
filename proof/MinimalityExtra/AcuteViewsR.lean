@@ -158,9 +158,9 @@ theorem viewRB (h : Acute L (l * b) b p q y z u w) (hW : (2 - l) * p ≤ y) (hu 
     · exact absurd rfl j5
     · linarith only [py, yu, g]
     · exact absurd rfl j4
+    · rw [e]; linarith only [hW, py, yu, g]
     · rw [e]; linarith
-    · rw [e]; linarith
-  have r51 : ¬ htRB L l b p q y z u w 5 ≤ htRB L l b p q y z u w 1 := by rw [v1, v5]; linarith
+  have r51 : ¬ htRB L l b p q y z u w 5 ≤ htRB L l b p q y z u w 1 := by rw [v1, v5]; linarith only [hs]
   have r34 : ¬ htRB L l b p q y z u w 3 ≤ htRB L l b p q y z u w 4 := by rw [v3, v4]; linarith
   have r36 : ¬ htRB L l b p q y z u w 3 ≤ htRB L l b p q y z u w 6 := by rw [v3, v6]; linarith only [I1, b2]
   have r56 : ¬ htRB L l b p q y z u w 5 ≤ htRB L l b p q y z u w 6 := by rw [v5, v6]; have := mul_pos l0 b2; linarith only [this]

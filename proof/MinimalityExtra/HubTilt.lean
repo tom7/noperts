@@ -503,7 +503,7 @@ theorem corner1 (D : Data t f h C T) (hV : Views Q t f h C T) (h2 : 0 < h 2) (h4
         · exact lt_of_le_of_ne (n' 3) (Ne.symm h7)
         · refine lt_of_le_of_ne (n' 6) fun h8 => ?_
           exact absurd (self 5) (D.deg6 (by simp) h8.symm n' (Or.inl p0')).ne'
-  · exact absurd e0 (D.deg4 (by tauto) (self 4) n (Or.inl p0)).ne'
+  · exact absurd e0 (D.deg4 (by clear * - hz' slope; tauto) (self 4) n (Or.inl p0)).ne'
   · rcases hz' with rfl | rfl | rfl
     · obtain ⟨a, b⟩ := slope D.h5.ge h3.le (by rw [D.h5]; linarith)
       by_cases h7 : J t f 1 5 2 = 0
@@ -934,7 +934,7 @@ theorem along (D : Data t f h C T) (hV : Views Q t f h C T) {p q κ : ℝ} (hκ 
   have mid : ∀ v, v = 1 ∨ v = 5 → v ∉ R := by
     intro v hv
     have yv : y v = 0 := by rcases hv with rfl | rfl <;> assumption
-    obtain ⟨av, bv⟩ := hσ v (by tauto)
+    obtain ⟨av, bv⟩ := hσ v (by clear * - hκ hs hks w hv; tauto)
     refine not_mem H fun r => V.inside 0 3 2 v r (V.pos _ _ _ (Or.inl ?_))
       (((V.side _ _).1 s32).2 v (by rcases hv with rfl | rfl <;> decide)
         (by rcases hv with rfl | rfl <;> decide)) (V.pos _ _ _ (Or.inl ?_))

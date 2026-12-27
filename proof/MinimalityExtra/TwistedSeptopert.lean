@@ -664,7 +664,7 @@ theorem septopert_aux {V : Finset ℝ³} {a w b δ : ℝ} (h1 : a < w) (h2 : w <
       cover := by
         intro x hx
         rw [hV, pO, pA₁, q1, q2, q3] at hx
-        rcases pA with ⟨u1, u2⟩ | ⟨u1, u2⟩ <;> rw [u1, u2] at hx <;> tauto
+        rcases pA with ⟨u1, u2⟩ | ⟨u1, u2⟩ <;> rw [u1, u2] at hx <;> (clear * - hx; tauto)
       h0 := by positivity
       k0 := by positivity
       E0 := by norm_num
@@ -686,17 +686,17 @@ theorem turnedSeptopert {x y z : ℝ} (hs : x + y + z = -5) (hq : x ^ 2 + y ^ 2 
   rcases hxy.lt_or_gt with h1 | h1 <;> rcases hyz.lt_or_gt with h2 | h2 <;> rcases hzx.lt_or_gt with h3 | h3
   · linarith
   · exact septopert_aux (δ := -1) h1 h2 (by linarith) (by linarith) (Or.inr rfl) (Or.inr ⟨rfl, rfl, rfl, rfl⟩)
-      fun v => by simp only [mem_insert, mem_singleton]; tauto
+      fun v => by simp only [mem_insert, mem_singleton]; clear * -; tauto
   · exact septopert_aux (δ := -1) h3 h1 (by linarith) (by linarith) (Or.inr rfl) (Or.inr ⟨rfl, rfl, rfl, rfl⟩)
-      fun v => by simp only [mem_insert, mem_singleton]; tauto
+      fun v => by simp only [mem_insert, mem_singleton]; clear * -; tauto
   · exact septopert_aux (δ := 1) h3 h2 (by linarith) (by linarith) (Or.inl rfl) (Or.inl ⟨rfl, rfl, rfl, rfl⟩)
-      fun v => by simp only [mem_insert, mem_singleton]; tauto
+      fun v => by simp only [mem_insert, mem_singleton]; clear * -; tauto
   · exact septopert_aux (δ := -1) h2 h3 (by linarith) (by linarith) (Or.inr rfl) (Or.inr ⟨rfl, rfl, rfl, rfl⟩)
       fun v => by simp only [mem_insert, mem_singleton]
   · exact septopert_aux (δ := 1) h1 h3 (by linarith) (by linarith) (Or.inl rfl) (Or.inl ⟨rfl, rfl, rfl, rfl⟩)
-      fun v => by simp only [mem_insert, mem_singleton]; tauto
+      fun v => by simp only [mem_insert, mem_singleton]; clear * -; tauto
   · exact septopert_aux (δ := 1) h2 h1 (by linarith) (by linarith) (Or.inl rfl) (Or.inl ⟨rfl, rfl, rfl, rfl⟩)
-      fun v => by simp only [mem_insert, mem_singleton]; tauto
+      fun v => by simp only [mem_insert, mem_singleton]; clear * -; tauto
   · linarith
 
 /-- The same with an angle: The base triangle of the Septopert, turned by `θ`, where `θ` is not a multiple of 60 degrees. For
@@ -912,7 +912,7 @@ theorem twistedSeptopert {r h k ψ : ℝ} (hr : 0 < r) (h0 : 0 < h) (k0 : 0 < k)
           Real.sin_pi, cδ, sδ, c2, s2] <;> ring
     rw [show (univ : Finset (Fin 3)) = {0, 1, 2} from rfl]
     simp only [image_insert, image_singleton, t0, t1, t2, t3, t4, t5, mem_union, mem_insert, mem_singleton]
-    tauto
+    clear * -; tauto
   exact twisted_aux hr h0 k0 hδ hS hS' hface hq1 hc hV
 
 theorem _root_.MinimalityExtra.turnedSeptopertIsLocallyRupert : MinimalityExtra.TurnedSeptopertIsLocallyRupert :=

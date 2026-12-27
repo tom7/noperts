@@ -337,7 +337,8 @@ theorem tie_aux (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h₀) (h
     rw [h1, h1, h1]
     unfold LexPos3
     simp only [neg_pos, neg_eq_zero]
-    rcases lt_trichotomy ⟪X - Y, w⟫ 0 with k | k | k <;> rcases lt_trichotomy ⟪X - Y, c⟫ 0 with k' | k' | k' <;> rcases lt_or_gt_of_ne k2 with k'' | k'' <;> tauto
+    rcases lt_trichotomy ⟪X - Y, w⟫ 0 with k | k | k <;> rcases lt_trichotomy ⟪X - Y, c⟫ 0 with k' | k' | k' <;> rcases lt_or_gt_of_ne k2 with k'' | k'' <;>
+      (clear * - k k' k''; tauto)
   rcases s2 with k | k
   · refine tie_outline hD hm h0 h1 h2 h2' hα hβ g0 g1 v₂ 4 _ rfl fun i hi => ?_
     fin_cases i

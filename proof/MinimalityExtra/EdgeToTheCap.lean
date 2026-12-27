@@ -322,15 +322,15 @@ theorem edgeToTheCapIsLocallyRupert : EdgeToTheCapIsLocallyRupert := by
     simp only [inner_neg_left] at m1 m2 m3
     refine ⟨2, ![6, 1, 5, 4, 2], by decide, near _ (q 0 - e 0) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_, 3, fun i i1 i2 => ?_⟩
     any_goals simp only [inner_sub_right, c0q, c1q, c2q, hc0.1, hc1.1, hc2.1]
+    · exact ⟨by linarith, .inl (by linarith only [v0])⟩
+    · exact ⟨by linarith only [a11], .inl (by linarith only [a11])⟩
+    · exact ⟨by linarith only [a12], .inl (by linarith only [a12])⟩
+    · exact ⟨by linarith, .inr (by linarith only [f10])⟩
+    · exact ⟨by linarith, .inl (by linarith only [f20, f21])⟩
+    · exact ⟨by linarith only [g01, g0e], .inr (by linarith only [g0e, g0q])⟩
+    · exact ⟨by linarith only [v1], .inr (by linarith only [g10])⟩
     · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inr (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inr (by linarith)⟩
-    · exact ⟨by linarith, .inr (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
-    · exact ⟨by linarith, .inl (by linarith)⟩
+    · exact ⟨by linarith only [h0, h1], .inl (by linarith only [h0, h1])⟩
     · have m0 : ⟪m, solid e q 6⟫ = 0 := inner_zero_right m
       fin_cases i
       · exact .inl (m0.trans_lt (by linarith only [m2] : 0 < ⟪m, e 2⟫))
