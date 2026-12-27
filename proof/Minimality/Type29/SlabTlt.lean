@@ -1,7 +1,8 @@
 module
 
-public import Minimality.Type29.ResidueT1
+public import Minimality.Type29.StageGOneLeaf
 public import Minimality.Type29.EdgeStrata
+public import Minimality.GenQuad
 
 /-!
 # Type 29: a Nopert on the Stage G domain has `t < 1`
@@ -11,8 +12,8 @@ The views in the plane of facet 346, `W N p q = -(p (x3 - x6) + q (x4 - x6))` wi
 * `viewA_closed`: facets 015, 035 down: rim 1435.
 * `viewB_closed`: facets 015, 035 up: rim 0143.
 
-Both rims are robustly unimodal for every `OB6` metric, except exact ties, and these fall to one tilt; the right-angle stratum at
-`t = 1` falls to the views of `Type29/ResidueT1.lean` (section `T1Right`).  Three choices of `(p, q)` suffice:
+Both rims are robustly unimodal for every `OB6` metric, except exact ties, and these fall to one tilt; the right angles at
+`t = 1` are excluded by `EdgeStrata.rightAngles_false`.  Three choices of `(p, q)` suffice:
 the view also edge-on to 035 (`E3 ≤ 0`), to 023 (`Bst > 0`), or close to the one edge-on to 015.
 -/
 
@@ -38,300 +39,6 @@ local macro "ev_simp3" : tactic =>
     try simp only [StageG.d, StageG.f, StageG.S, StageG.M, StageG.P, StageG.Q, StageG.g4,
       StageG.g5, StageG.J4, StageG.J5, StageG.R, StageG.P0, StageG.D2, StageG.r, StageG.Bst,
       gH, M2A, D2A]))
-
-/-! ### The right angles at `t = 1`, for every `s` -/
-
-namespace T1Right
-
-structure ShapeR (a0 b0 h0 a2 b2 h2 : ℝ) : Prop where
-  hh0 : 0 < h0
-  ha0 : a0 < 0
-  hb2 : b2 < 0
-  ha2 : a2 < 0
-  hb0 : 0 < b0
-  hF5 : 0 < h0 * a2 - h2 * a0
-  hDD : 0 < a0 * b2 - a2 * b0
-  hDG4 : 0 < a0 * b2 - a2 * b0 + (b0 * (1 - h2) - b2 * (1 - h0))
-  hE35 : (b0 - 1 + h0) * a2 - a0 * b2 + a0 * (1 - h2) < 0
-  hp : b0 + h0 < 1
-
-private theorem alg_p (a0 b0 h0 a2 b2 h2 : ℝ) (H : ShapeR a0 b0 h0 a2 b2 h2) : b0 + h0 < 1 := H.hp
-
-private theorem alg_q (a0 b0 h0 a2 b2 h2 : ℝ) (H : ShapeR a0 b0 h0 a2 b2 h2) : b2 + h2 < 1 := by
-  have hp := alg_p _ _ _ _ _ _ H
-  have h1 := H.hE35; have h2' := H.ha0; have h3 := H.ha2
-  by_contra hq
-  push Not at hq
-  linarith only [mul_nonneg (neg_nonneg.2 h2'.le) (sub_nonneg.2 hq),
-    mul_pos (neg_pos.2 h3) (sub_pos.2 hp), h1, h2', hq, h3, hp]
-
-private theorem alg_K (a0 b0 h0 a2 b2 h2 : ℝ) (H : ShapeR a0 b0 h0 a2 b2 h2) :
-    0 < a0 * (b2 + h2 - 1) - a2 * (b0 + h0 - 1) := by
-  have h1 := H.hE35; linarith only [h1]
-
-private theorem alg_F (a0 b0 h0 a2 b2 h2 : ℝ) (H : ShapeR a0 b0 h0 a2 b2 h2) :
-    0 < b0 * (1 - h2) - b2 * (1 - h0) := by
-  have hp := alg_p _ _ _ _ _ _ H; have hq := alg_q _ _ _ _ _ _ H
-  have hb := H.hb0; have he := H.hb2
-  linarith only [mul_pos hb (by linarith : 0 < 1 - h2 - b2),
-    mul_pos (neg_pos.2 he) (by linarith : 0 < 1 - b0 - h0), hq, hp, hb, he]
-
-private theorem alg_E1 (a0 b0 h0 a2 b2 h2 : ℝ) (H : ShapeR a0 b0 h0 a2 b2 h2)
-    (hpq : b2 + h2 ≤ b0 + h0) :
-    a0 * (b0 + h0) * (1 - h2) - a0 * b2 + h0 * a2 * (b0 + h0 - 1) < 0 := by
-  have hp := alg_p _ _ _ _ _ _ H
-  have h5 := H.hF5; have ha := H.ha0
-  linarith only [mul_pos h5 (sub_pos.2 hp), mul_nonneg (neg_pos.2 ha).le (sub_nonneg.2 hpq), h5,
-    hp, ha, hpq]
-
-private theorem alg_C0 (a0 b0 h0 a2 b2 h2 : ℝ) (H : ShapeR a0 b0 h0 a2 b2 h2)
-    (hpq : b0 + h0 < b2 + h2) : a0 * (b2 + h2) - a2 * (b0 + h0) < 0 := by
-  have hq := alg_q _ _ _ _ _ _ H; have hK := alg_K _ _ _ _ _ _ H
-  have hc := H.ha2
-  have hp0 : 0 < b0 + h0 := add_pos H.hb0 H.hh0
-  have hac : a0 < a2 := by
-    by_contra h
-    push Not at h
-    linarith only [mul_nonneg (sub_nonneg.2 h) (sub_pos.2 hq).le,
-      mul_pos (neg_pos.2 hc) (sub_pos.2 hpq), hK, h, hq, hc, hpq]
-  linarith only [mul_pos (sub_pos.2 hac) (hp0.trans hpq), mul_pos (neg_pos.2 hc) (sub_pos.2 hpq),
-    hac, hp0, hpq, hc]
-
-private theorem VL_order (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
-    (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0) (hS : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2) :
-    ⟪x 1 - x 6, VLResT1 N⟫ < ⟪x 4 - x 6, VLResT1 N⟫ ∧ ⟪x 4 - x 6, VLResT1 N⟫ < 0 ∧ 0 < ⟪x 3 - x 6, VLResT1 N⟫ := by
-  obtain ⟨e3, e4, e1⟩ := VL_depths N ht hUC hBC
-  have hF : 0 < pF N := alg_F _ _ _ _ _ _ hS
-  have hK : 0 < kK N := alg_K _ _ _ _ _ _ hS
-  have hs : 0 < N.s := N.hs
-  have g3 : 0 < ⟪x 3 - x 6, x 3 - x 6⟫ :=
-    real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have g5 : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ :=
-    real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
-  have hsF : 0 < N.s * pF N := mul_pos hs hF
-  have z4 : ⟪x 4 - x 6, VLResT1 N⟫ < 0 := by rw [e4]; exact mul_neg_of_pos_of_neg hsF hw
-  refine ⟨?_, z4, by rw [e3]; exact mul_pos hsF g3⟩
-  by_contra hc
-  push Not at hc
-  nlinarith only [mul_nonneg hs.le (sub_nonneg.2 hc), mul_pos (add_pos hK hsF) g5, e1, hs, hc, hK,
-    hsF, g5, e4]
-
-/-! ### The line view `N023 x N356` : facings -/
-
-private theorem VL_signs (N : NF29 x) (ht : N.t = 1) (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2)
-    (hpq : N.b2 + N.h2 ≤ N.b0 + N.h0) :
-    ⟪(s0x_fac29 N.facets).N 0, VLResT1 N⟫ ≤ 0 ∧ ⟪(s0x_fac29 N.facets).N 1, VLResT1 N⟫ < 0 ∧
-    ⟪(s0x_fac29 N.facets).N 3, VLResT1 N⟫ < 0 ∧ ⟪(s0x_fac29 N.facets).N 5, VLResT1 N⟫ < 0 ∧
-    0 < ⟪(s0x_fac29 N.facets).N 6, VLResT1 N⟫ ∧ 0 < ⟪(s0x_fac29 N.facets).N 7, VLResT1 N⟫ := by
-  have hD := stageG_D2pos N
-  have hs : 0 < N.s := N.hs
-  have hF : 0 < pF N := alg_F _ _ _ _ _ _ S
-  have hK : 0 < kK N := alg_K _ _ _ _ _ _ S
-  have hq := alg_q _ _ _ _ _ _ S
-  have hp := alg_p _ _ _ _ _ _ S
-  have hE1 := alg_E1 _ _ _ _ _ _ S hpq
-  have h6 : 0 < N.a0 * N.b2 - N.a2 * N.b0 + pF N := by unfold pF; linarith [S.hDG4]
-  refine ⟨?_, ?_, ?_, ?_, ?_, ?_⟩
-  · rw [VL_f0 N ht]
-    have e : N.s * (-(N.a0 * N.b2 - N.a2 * N.b0)) * ((N.b0 + N.h0) - (N.b2 + N.h2)) ≤ 0 := by
-      linarith only [mul_nonneg (mul_pos hs S.hDD).le (sub_nonneg.2 hpq), hs, hpq]
-    linarith only [mul_nonneg hD.le (neg_nonneg.2 e), hD, e]
-  · rw [VL_f1 N]; exact mul_neg_of_pos_of_neg hD (mul_neg_of_pos_of_neg hs hE1)
-  · rw [VL_f3 N ht]
-    exact mul_neg_of_pos_of_neg hD (mul_neg_of_neg_of_pos
-      (mul_neg_of_pos_of_neg hs (by linarith)) hK)
-  · rw [VL_f5 N]; exact mul_neg_of_pos_of_neg hD (neg_neg_of_pos (mul_pos hs hF))
-  · rw [VL_f6 N ht]; exact mul_pos hD (mul_pos (mul_pos hs (sub_pos.2 hq)) h6)
-  · rw [VL_f7 N ht]; exact mul_pos hD (mul_pos hs (add_pos hK (mul_pos hs hF)))
-
-private theorem VL_f4_pos (N : NF29 x) (ht : N.t = 1) (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2)
-    (hq : 0 < N.b2 + N.h2) : 0 < ⟪(s0x_fac29 N.facets).N 4, VLResT1 N⟫ := by
-  rw [VL_f4 N ht]
-  exact mul_pos (stageG_D2pos N) (mul_pos (mul_pos N.hs hq) (alg_F _ _ _ _ _ _ S))
-
-private theorem VL_f4_neg (N : NF29 x) (ht : N.t = 1) (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2)
-    (hq : N.b2 + N.h2 < 0) : ⟪(s0x_fac29 N.facets).N 4, VLResT1 N⟫ < 0 := by
-  rw [VL_f4 N ht]
-  exact mul_neg_of_pos_of_neg (stageG_D2pos N) (mul_neg_of_neg_of_pos
-    (mul_neg_of_pos_of_neg N.hs hq) (alg_F _ _ _ _ _ _ S))
-
-private theorem VL_robA (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
-    (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0)
-    (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2) :
-    RobUni (fun i : ZMod 5 => ⟪x ((![1, 2, 3, 6, 4] : ZMod 5 → Fin 7) i), VLResT1 N⟫) := by
-  obtain ⟨o1, o2, o3⟩ := VL_order N ht hUC hBC hw S
-  have hR : RobUni (fun i : ZMod 5 => ⟪x ((![1, 2, 3, 6, 4] : ZMod 5 → Fin 7) i) - x 6, VLResT1 N⟫) := by
-    refine robUni5_chain _ 2 (Or.inr ⟨?_, ?_, ?_⟩)
-    · show ⟪x 1 - x 6, VLResT1 N⟫ < ⟪x 4 - x 6, VLResT1 N⟫
-      exact o1
-    · show ⟪x 4 - x 6, VLResT1 N⟫ < ⟪x 6 - x 6, VLResT1 N⟫
-      rw [sub_self, inner_zero_left]; exact o2
-    · show ⟪x 6 - x 6, VLResT1 N⟫ < ⟪x 3 - x 6, VLResT1 N⟫
-      rw [sub_self, inner_zero_left]; exact o3
-  exact CornerSnap.robUni_of_sub_eq (fun i j => by simp only [inner_sub_left]; ring) hR
-
-private theorem VL_robB (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
-    (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0)
-    (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2) :
-    RobUni (fun i : ZMod 4 => ⟪x ((![2, 3, 6, 4] : ZMod 4 → Fin 7) i), VLResT1 N⟫) := by
-  obtain ⟨o1, o2, o3⟩ := VL_order N ht hUC hBC hw S
-  have hR : RobUni (fun i : ZMod 4 => ⟪x ((![2, 3, 6, 4] : ZMod 4 → Fin 7) i) - x 6, VLResT1 N⟫) := by
-    refine robUni4_chain _ 1 (Or.inr ⟨?_, ?_⟩)
-    · show ⟪x 4 - x 6, VLResT1 N⟫ < ⟪x 6 - x 6, VLResT1 N⟫
-      rw [sub_self, inner_zero_left]; exact o2
-    · show ⟪x 6 - x 6, VLResT1 N⟫ < ⟪x 3 - x 6, VLResT1 N⟫
-      rw [sub_self, inner_zero_left]; exact o3
-  exact CornerSnap.robUni_of_sub_eq (fun i j => by simp only [inner_sub_left]; ring) hR
-
-/-! ### Lexicographic tilt leaves A, B (line view, rims 12364 and 2364) -/
-/-- Facing data of the facets `0, 1, 3, 5, 6, 7` at the tilted view. -/
-private theorem VL_tiltFacets (N : NF29 x) (ht : N.t = 1) (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2)
-    (hpq : N.b2 + N.h2 ≤ N.b0 + N.h0) (w : ℝ³) (hF0 : DnAt N w 0) :
-    DnAt N w 0 ∧ DnAt N w 1 ∧ DnAt N w 3 ∧ DnAt N w 5 ∧ UpAt N w 6 ∧ UpAt N w 7 := by
-  obtain ⟨-, s1, s3, s5, s6, s7⟩ := VL_signs N ht S hpq
-  exact ⟨hF0, Or.inl s1, Or.inl s3, Or.inl s5, Or.inl s6, Or.inl s7⟩
-
-private theorem lexLeafA (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
-    (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0)
-    (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2) (hpq : N.b2 + N.h2 ≤ N.b0 + N.h0) (w : ℝ³)
-    (hF0 : DnAt N w 0) (h4 : UpAt N w 4) (d2 : DnAt N w 2) (d8 : DnAt N w 8) :
-    LexAny29 (s0x_fac29 N.facets) := by
-  obtain ⟨d0, d1, d3, d5, u6, u7⟩ := VL_tiltFacets N ht S hpq w hF0
-  refine lexAny_rimRes N (k := 5) (by norm_num) _ cycAResT1_inj {4, 6, 7} {0, 1, 2, 3, 5, 8}
-    cycA_ud w ?_ ?_ (VL_robA N ht hUC hBC hw S)
-  · intro t h; simp only [mem_insert, mem_singleton] at h
-    rcases h with rfl | rfl | rfl <;> assumption
-  · intro t h; simp only [mem_insert, mem_singleton] at h
-    rcases h with rfl | rfl | rfl | rfl | rfl | rfl <;> assumption
-
-private theorem lexLeafB (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
-    (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0)
-    (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2) (hpq : N.b2 + N.h2 ≤ N.b0 + N.h0) (w : ℝ³)
-    (hF0 : DnAt N w 0) (h4 : DnAt N w 4) (d2 : DnAt N w 2) (d8 : DnAt N w 8) :
-    LexAny29 (s0x_fac29 N.facets) := by
-  obtain ⟨d0, d1, d3, d5, u6, u7⟩ := VL_tiltFacets N ht S hpq w hF0
-  refine lexAny_rimRes N (k := 4) (by norm_num) _ cycBResT1_inj {6, 7} {0, 1, 2, 3, 4, 5, 8}
-    cycB_ud w ?_ ?_ (VL_robB N ht hUC hBC hw S)
-  · intro t h; simp only [mem_insert, mem_singleton] at h
-    rcases h with rfl | rfl <;> assumption
-  · intro t h; simp only [mem_insert, mem_singleton] at h
-    rcases h with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> assumption
-
-private theorem segC_facings (N : NF29 x) (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2)
-    (hpq : N.b0 + N.h0 < N.b2 + N.h2) :
-    ∀ t, (3 : Fin 7) ∉ s0x_S29 t → (5 : Fin 7) ∉ s0x_S29 t →
-      (patCResT1 t = true → 0 < (s0x_fac29 N.facets).f t (x 5) - (s0x_fac29 N.facets).f t (x 3)) ∧
-      (patCResT1 t = false → (s0x_fac29 N.facets).f t (x 5) - (s0x_fac29 N.facets).f t (x 3) < 0) := by
-  have hD := stageG_D2pos N
-  have hq : 0 < N.b2 + N.h2 := lt_trans (add_pos S.hb0 S.hh0) hpq
-  intro t h3 h5
-  have H : ∀ t : Fin 9, (3 : Fin 7) ∉ s0x_S29 t → (5 : Fin 7) ∉ s0x_S29 t → t = 0 ∨ t = 4 := by
-    decide
-  rcases H t h3 h5 with rfl | rfl
-  · exact ⟨fun h => absurd h (by decide), fun _ => by
-      rw [seg_f0]; exact mul_neg_of_pos_of_neg hD (alg_C0 _ _ _ _ _ _ S hpq)⟩
-  · exact ⟨fun h => absurd h (by decide), fun _ => by
-      rw [seg_f4]; exact neg_neg_of_pos (mul_pos hD hq)⟩
-private theorem leafCResT1 (N : NF29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
-    (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) (hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0)
-    (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2) (hpq : N.b0 + N.h0 < N.b2 + N.h2) :
-    H29GSegLeaf N.facets 3 5 patCResT1 := by
-  refine ⟨goodC, segC_facings N S hpq, ?_⟩
-  exact h29g_robUni_tr patCResT1 (k := 5) (by decide) ![0, 1, 4, 6, 3]
-    (by intro i; fin_cases i <;> decide) (x 5 - x 3) (segC_rob N ht hUC hBC hw)
-
-private theorem N0_coef (N : NF29 x) (ht : N.t = 1) (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2)
-    (a b : ℝ) (h : (s0x_fac29 N.facets).N 0 = a • (s0x_fac29 N.facets).N 2 +
-      b • (s0x_fac29 N.facets).N 8) : 0 < a := by
-  have h1 := congrArg (fun v => ⟪v, x 5 - x 6⟫) h
-  simp only [inner_add_left, real_inner_smul_left, e0_56 N ht, e2_56 N ht, e8_56 N, mul_zero,
-    add_zero] at h1
-  have hD := stageG_D2pos N
-  have hF := alg_F _ _ _ _ _ _ S
-  have hF4 := N.hF4
-  have hs := N.hs
-  have hF' : 0 < pF N := hF
-  by_contra hneg
-  push Not at hneg
-  linarith only [mul_pos hD (mul_pos hs hF4),
-    mul_nonneg (mul_pos hD (mul_pos hs hF')).le (neg_nonneg.2 hneg), h1, hD, hs, hF4, hF', hneg]
-
-private theorem N4_coef (N : NF29 x) (ht : N.t = 1) (S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2)
-    (hq : N.b2 + N.h2 = 0) (a b : ℝ) (h : (s0x_fac29 N.facets).N 4 = a • (s0x_fac29 N.facets).N 2 +
-      b • (s0x_fac29 N.facets).N 8) : a ≤ 0 ∧ b < 0 := by
-  have hD := stageG_D2pos N
-  have hF : 0 < pF N := alg_F _ _ _ _ _ _ S
-  have hs := N.hs
-  have hp := alg_p _ _ _ _ _ _ S
-  have h1 := congrArg (fun v => ⟪v, x 5 - x 6⟫) h
-  simp only [inner_add_left, real_inner_smul_left, e4_56 N ht, e2_56 N ht, e8_56 N, mul_zero,
-    add_zero] at h1
-  have ha : a = 0 := by
-    have : a * (N.D ^ 2 * (N.s * pF N)) = 0 := h1.symm
-    rcases mul_eq_zero.1 this with h | h
-    · exact h
-    · exact absurd h (mul_pos hD (mul_pos hs hF)).ne'
-  have h2 := congrArg (fun v => ⟪v, x 3 - x 0⟫) h
-  simp only [inner_add_left, real_inner_smul_left, e4_30 N, e2_30 N, e8_30 N ht, mul_zero,
-    zero_add, ha] at h2
-  have hh2 : N.h2 = -N.b2 := by linarith
-  rw [hh2] at h2
-  have key : (b * N.s - N.b2) * (N.D ^ 2 * (1 - (N.b0 + N.h0))) = 0 := by
-    linear_combination (-1 : ℝ) * h2
-  have hp1 : 0 < N.D ^ 2 * (1 - (N.b0 + N.h0)) := mul_pos hD (by linarith)
-  have hbs : b * N.s = N.b2 := by
-    rcases mul_eq_zero.1 key with h | h
-    · linarith
-    · exact absurd h hp1.ne'
-  refine ⟨ha.le, ?_⟩
-  by_contra hneg
-  push Not at hneg
-  linarith only [mul_nonneg hneg hs.le, S.hb2, hbs, hneg, hs]
-
-/-- **No Nopert on the stratum `t = 1`, `x3 - x6` and `x4 - x6` both perpendicular to `x5 - x6`** (for every `s`). -/
-theorem rightAngles_false (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (ha2 : N.a2 < 0) (hb0 : 0 < N.b0)
-    (hp1 : N.b0 + N.h0 < 1) (hOB : OB6 x) (hZ : ¬ Z29 x) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0)
-    (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) : False := by
-  have S : ShapeR N.a0 N.b0 N.h0 N.a2 N.b2 N.h2 :=
-    ⟨N.hh0, N.ha0, N.hb2, ha2, hb0, N.hF5, N.hDD, N.hDG4, N.hE35, hp1⟩
-  have hw : ⟪x 3 - x 6, x 4 - x 6⟫ < 0 := by
-    rcases lt_or_eq_of_le hOB.1 with h | h
-    · exact h
-    · exact absurd ⟨h, hUC, hBC⟩ hZ
-  rcases lt_or_ge (N.b0 + N.h0) (N.b2 + N.h2) with hp | hpq
-  · exact hN.2 (h29g_seg_hasInwardMotion N.facets (leafCResT1 N ht hUC hBC hw S hp))
-  · obtain ⟨w, hw2, hw8, hw0, hw4⟩ := exists_tiltResT1 ((s0x_fac29 N.facets).N 2)
-      ((s0x_fac29 N.facets).N 8) (VLResT1 N) ((s0x_fac29 N.facets).N 0)
-      ((s0x_fac29 N.facets).N 4) (VL_cross_ne N) (VL_f2 N ht) (VL_f8 N)
-      (VL_ne N (VL_order N ht hUC hBC hw S).2.2)
-      (fun _ a b h => N0_coef N ht S a b h)
-      (fun h4 a b h => by
-        have hq : N.b2 + N.h2 = 0 := by
-          rw [VL_f4 N ht] at h4
-          have hD := stageG_D2pos N
-          have hF : 0 < pF N := alg_F _ _ _ _ _ _ S
-          rcases mul_eq_zero.1 h4 with h' | h'
-          · exact absurd h' hD.ne'
-          · rcases mul_eq_zero.1 h' with h'' | h''
-            · exact (mul_eq_zero.1 h'').resolve_left N.hs.ne'
-            · exact absurd h'' hF.ne'
-        exact N4_coef N ht S hq a b h)
-    have hF0 : DnAt N w 0 := by
-      obtain ⟨s0, -⟩ := VL_signs N ht S hpq
-      rcases lt_or_eq_of_le s0 with h | h
-      · exact Or.inl h
-      · exact Or.inr ⟨h, hw0 h⟩
-    have d2 : DnAt N w 2 := Or.inr ⟨VL_f2 N ht, hw2⟩
-    have d8 : DnAt N w 8 := Or.inr ⟨VL_f8 N, hw8⟩
-    have hL : LexAny29 (s0x_fac29 N.facets) := by
-      rcases lt_trichotomy (N.b2 + N.h2) 0 with hq | hq | hq
-      · exact lexLeafB N ht hUC hBC hw S hpq w hF0 (Or.inl (VL_f4_neg N ht S hq)) d2 d8
-      · have h0 := VL_f4_zero N ht hq
-        exact lexLeafA N ht hUC hBC hw S hpq w hF0 (Or.inr ⟨h0, hw4 h0⟩) d2 d8
-      · exact lexLeafA N ht hUC hBC hw S hpq w hF0 (Or.inl (VL_f4_pos N ht S hq)) d2 d8
-    exact hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj hL)
-
-end T1Right
 
 namespace SlabT
 
@@ -536,6 +243,17 @@ private theorem W_depths (N : NF29 x) (hOB : OB6 x) {p q : ℝ} (hp : 0 < p) (hq
 
 /-! ### Rim 1435: facets 015, 035 down -/
 
+def cycSlab : ZMod 4 → Fin 7 := ![1, 4, 3, 5]
+
+theorem cycSlab_inj : Function.Injective cycSlab := by
+  intro a b h
+  fin_cases a <;> fin_cases b <;> first | rfl | (exfalso; revert h; decide)
+
+theorem cycSlab_ud : S0xCycUD s0x_S29 cycSlab ({5, 7, 8} : Finset (Fin 9)) ({0, 1, 2, 3, 4, 6} : Finset (Fin 9)) := by
+  unfold S0xCycUD
+  intro i
+  fin_cases i <;> decide
+
 private theorem lexPos_dn {N : NF29 x} {p q : ℝ} {w : ℝ³} {t : Fin 9}
     (h : wf N p q t < 0 ∨ (wf N p q t ≤ 0 ∧ ⟪(s0x_fac29 N.facets).N t, w⟫ < 0)) :
     LexPos3 (-⟪(s0x_fac29 N.facets).N t, W N p q⟫) (-⟪(s0x_fac29 N.facets).N t, w⟫)
@@ -677,7 +395,7 @@ theorem viewA_closed (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD :
   by_cases hc0 : ⟪x 5 - x 6, W N p q⟫ = 0
   · obtain ⟨hUC, hBC⟩ := htie hc0
     rcases eq_or_lt_of_le ht with ht1 | ht1
-    · exact (T1Right.rightAngles_false N hN hD.ha2 hD.hb0 hg hD.hOB hD.hZ ht1.symm hUC hBC).elim
+    · exact (Minimality.EdgeStrata.rightAngles_false N hN hD hg ht1.symm hUC hBC).elim
     obtain ⟨μ, hμ, hμ', hlt⟩ := exists_mu N hBC
     obtain ⟨w1, w3, w7⟩ := tiltA N hg hμ hμ'
     refine lexA N _ hp hq f0 f1 f2 f3 f4 w1 w3 w7 (fun h => hA ⟨by linarith [h.2.2.1], by linarith [h.2.2.2]⟩) ?_
@@ -719,7 +437,7 @@ theorem viewB_closed (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD :
     rcases eq_or_lt_of_le ht with ht1 | ht1
     · refine Or.inr (lt_of_le_of_ne hc fun h => ?_)
       obtain ⟨hUC, hBC⟩ := htie h.symm
-      exact T1Right.rightAngles_false N hN hD.ha2 hD.hb0 hg hD.hOB hD.hZ ht1.symm hUC hBC
+      exact Minimality.EdgeStrata.rightAngles_false N hN hD hg ht1.symm hUC hBC
     · exact Or.inl ht1
   have hP0 : 0 < N.t * (1 + -N.a0 - N.b0 - N.h0) + N.b0 * (N.s + N.t - 1) :=
     add_pos (mul_pos N.ht (by linarith)) (mul_pos hD.hb0 hS)
@@ -1013,11 +731,6 @@ theorem t_lt_one (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : Sta
       by_contra hn; push Not at hn
       linarith only [mul_nonneg (neg_nonneg.2 hn) hq'.le, mul_nonneg hR.le hσ, hB', hB, hn, hq',
         hR, hσ]
-
-/-! ### Satisfiability
-
-Shapes `(a0, b0, h0, a2, b2, h2, s, t)` of the domain with `1 ≤ t`, one per view (edge-on to 035, 023, close to 015), and
-numbers for the hypotheses of the depth lemmas. -/
 
 end SlabT
 

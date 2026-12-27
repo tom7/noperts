@@ -223,7 +223,7 @@ theorem rows1435 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) {v1 v2 v3
     linarith only [mul_pos h3 (by linarith : 0 < N.s + N.t - 1), hS, g7, g8, hn, h3]
   have hc := cross1435 hv1 hv2 h3 hs hQ
   by_contra hcon
-  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (lexAny_quad N cycSlab_inj cycSlab_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
+  refine hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj (lexAny_quad N SlabT.cycSlab_inj SlabT.cycSlab_ud (Y N v1 v2 v3) w ?_ ?_ ?_ ?_))
   · intro i hi
     simp only [mem_insert, mem_singleton] at hi
     rcases hi with rfl | rfl | rfl

@@ -801,6 +801,129 @@ private theorem e24a2_closed (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (h : S
   exact close5 (s0x_fac29 N.facets) hn hu (by decide) (U := {0, 1, 4, 5}) (Dn := {2, 3, 6, 7, 8})
     (by unfold S0xCycUD; decide) (by nface hp hq) (by nface hp hq)
 
+/-! ### The right angles at `t = 1`
+
+`U = x3 - x6` and `x4 - x6` are orthogonal to `C = x5 - x6`, which is parallel to the edge `14` at `t = 1`.  The view is `-C`,
+tilted to `U`, then to `x0 - x3`.  The keys of `1, 4, 6, 3` increase, so that the rim is unimodal wherever `2` is. -/
+
+/-- **No Nopert on the stratum `t = 1`, `x3 - x6` and `x4 - x6` both perpendicular to `x5 - x6`** (for every `s`). -/
+theorem rightAngles_false (N : NF29 x) (hN : IsFirstOrderNopert (Finset.univ.image x)) (hD : StageGDomain N)
+    (hp1 : N.b0 + N.h0 < 1) (ht : N.t = 1) (hUC : ⟪x 3 - x 6, x 5 - x 6⟫ = 0) (hBC : ⟪x 4 - x 6, x 5 - x 6⟫ = 0) : False := by
+  have hD2 := stageG_D2pos N
+  have hs := N.hs
+  have ha := N.ha0
+  have hUB : ⟪x 3 - x 6, x 4 - x 6⟫ < 0 := lt_of_le_of_ne hD.hOB.1 fun h => hD.hZ ⟨h, hUC, hBC⟩
+  have gU : 0 < ⟪x 3 - x 6, x 3 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
+  have gC : 0 < ⟪x 5 - x 6, x 5 - x 6⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (N.inj.ne (by decide)))
+  have rC : x 5 - x 6 = N.s • (x 1 - x 4) := by
+    rw [N.x1, N.x4, N.x5, N.x6, ht]; simp only [nfP]; module
+  have e1 : ⟪x 5 - x 6, x 5 - x 6⟫ = N.s * ⟪x 1 - x 6, x 5 - x 6⟫ := by
+    have h := congrArg (fun y => ⟪y, x 5 - x 6⟫) rC
+    simp only [real_inner_smul_left] at h
+    rw [h, show x 1 - x 4 = (x 1 - x 6) - (x 4 - x 6) by abel, inner_sub_left, hBC, sub_zero]
+  have g1 : 0 < ⟪x 1 - x 6, x 5 - x 6⟫ := pos_of_mul_pos_right (by rw [← e1]; exact gC) hs.le
+  -- facings along `C`
+  have fC : ∀ t, ⟪(s0x_fac29 N.facets).N t, -(x 5 - x 6)⟫ = N.s * ⟪(s0x_fac29 N.facets).N t, x 4 - x 1⟫ := fun t => by
+    rw [rC, ← smul_neg, neg_sub, real_inner_smul_right]
+  have up : ∀ t, (4 : Fin 7) ∈ s0x_S29 t → (1 : Fin 7) ∉ s0x_S29 t → 0 < ⟪(s0x_fac29 N.facets).N t, -(x 5 - x 6)⟫ :=
+    fun t h4 h1 => by rw [fC]; exact mul_pos hs (edge_pos _ t h4 h1)
+  have dn : ∀ t, (1 : Fin 7) ∈ s0x_S29 t → (4 : Fin 7) ∉ s0x_S29 t → 0 < -⟪(s0x_fac29 N.facets).N t, -(x 5 - x 6)⟫ :=
+    fun t h1 h4 => by rw [fC, neg_pos]; exact mul_neg_of_pos_of_neg hs (edge_neg _ t h4 h1)
+  have hq : N.b2 + N.h2 < 1 := by
+    by_contra h
+    push Not at h
+    linarith only [mul_nonneg (neg_pos.2 ha).le (sub_nonneg.2 h), mul_pos (neg_pos.2 hD.ha2) (sub_pos.2 hp1), N.hE35]
+  have f2 : 0 < -⟪(s0x_fac29 N.facets).N 2, -(x 5 - x 6)⟫ := by
+    have h : 0 < N.D ^ 2 * (N.b0 * (1 - N.h2 - N.b2) + -N.b2 * (1 - N.b0 - N.h0)) :=
+      mul_pos hD2 (add_pos (mul_pos hD.hb0 (by linarith)) (mul_pos (neg_pos.2 N.hb2) (by linarith)))
+    rw [fC, facing_eq, slk_023, slk_023]
+    simp only [Matrix.cons_val_one, Matrix.cons_val, Matrix.cons_val_zero, Fin.isValue]
+    linarith only [mul_pos hs h]
+  have f3 : 0 < -⟪(s0x_fac29 N.facets).N 3, -(x 5 - x 6)⟫ := by
+    have h : 0 < N.D ^ 2 * (1 - N.b0 - N.h0) := mul_pos hD2 (by linarith)
+    rw [fC, facing_eq, slk_035, slk_035]
+    simp only [Matrix.cons_val_one, Matrix.cons_val, Matrix.cons_val_zero, Fin.isValue]
+    linarith only [mul_pos hs h]
+  have z4 : ⟪(s0x_fac29 N.facets).N 4, -(x 5 - x 6)⟫ = 0 := by
+    rw [fC, edge_zero _ 4 (by decide) (by decide), mul_zero]
+  have z5 : ⟪(s0x_fac29 N.facets).N 5, -(x 5 - x 6)⟫ = 0 := by
+    rw [fC, edge_zero _ 5 (by decide) (by decide), mul_zero]
+  have z8 : ⟪(s0x_fac29 N.facets).N 8, -(x 5 - x 6)⟫ = 0 := by
+    rw [inner_neg_right, edge_zero _ 8 (by decide) (by decide), neg_zero]
+  have l8 : LexPos3 (-⟪(s0x_fac29 N.facets).N 8, -(x 5 - x 6)⟫) (-⟪(s0x_fac29 N.facets).N 8, x 3 - x 6⟫)
+      (-⟪(s0x_fac29 N.facets).N 8, x 0 - x 3⟫) :=
+    Or.inr ⟨by rw [z8, neg_zero], Or.inr ⟨by rw [edge_zero _ 8 (by decide) (by decide), neg_zero],
+      neg_pos.2 (edge_neg _ 8 (by decide) (by decide))⟩⟩
+  have l5 : LexPos3 (-⟪(s0x_fac29 N.facets).N 5, -(x 5 - x 6)⟫) (-⟪(s0x_fac29 N.facets).N 5, x 3 - x 6⟫)
+      (-⟪(s0x_fac29 N.facets).N 5, x 0 - x 3⟫) :=
+    Or.inr ⟨by rw [z5, neg_zero], Or.inl (neg_pos.2 (edge_neg _ 5 (by decide) (by decide)))⟩
+  -- the rim
+  have key : ∀ i j : Fin 7, (⟪x j - x 6, x 5 - x 6⟫ > ⟪x i - x 6, x 5 - x 6⟫ ∨
+      ⟪x j - x 6, x 5 - x 6⟫ = ⟪x i - x 6, x 5 - x 6⟫ ∧ ⟪x j - x 6, x 3 - x 6⟫ < ⟪x i - x 6, x 3 - x 6⟫) →
+      (lexKey (x i) (-(x 5 - x 6)) (x 3 - x 6) (x 0 - x 3) ≤ lexKey (x j) (-(x 5 - x 6)) (x 3 - x 6) (x 0 - x 3)) = False := by
+    intro i j h
+    simp only [inner_sub_left] at h
+    rcases h with h | ⟨h, h'⟩
+    · exact eq_false (not_key (by rw [inner_neg_right, inner_neg_right]; linarith))
+    · exact eq_false (not_key' (by rw [inner_neg_right, inner_neg_right]; linarith) (by linarith))
+  have z66 : ∀ y : ℝ³, ⟪x 6 - x 6, y⟫ = 0 := fun y => by rw [sub_self, inner_zero_left]
+  have hBU : ⟪x 4 - x 6, x 3 - x 6⟫ < 0 := by rw [real_inner_comm]; exact hUB
+  have k14 := key 4 1 (Or.inl (by rw [hBC]; exact g1))
+  have k16 := key 6 1 (Or.inl (by rw [z66]; exact g1))
+  have k13 := key 3 1 (Or.inl (by rw [hUC]; exact g1))
+  have k46 := key 6 4 (Or.inr ⟨by rw [hBC, z66], by rw [z66]; exact hBU⟩)
+  have k43 := key 3 4 (Or.inr ⟨by rw [hBC, hUC], hBU.trans gU⟩)
+  have k63 := key 3 6 (Or.inr ⟨by rw [z66, hUC], by rw [z66]; exact gU⟩)
+  have hn : ¬ LexAny29 (s0x_fac29 N.facets) := fun h => hN.2 (Minimality.Gen.lexAny_hasInwardMotion _ N.inj h)
+  have f4 : ⟪(s0x_fac29 N.facets).N 4, x 3 - x 6⟫ = N.D ^ 2 * (N.b2 + N.h2) := by
+    rw [facing_eq, slk_124, slk_124, ht]
+    simp only [Matrix.cons_val_one, Matrix.cons_val, Matrix.cons_val_zero, Fin.isValue]; ring
+  rcases lt_or_ge (N.b2 + N.h2) 0 with h4 | h4
+  · have l4 : LexPos3 (-⟪(s0x_fac29 N.facets).N 4, -(x 5 - x 6)⟫) (-⟪(s0x_fac29 N.facets).N 4, x 3 - x 6⟫)
+        (-⟪(s0x_fac29 N.facets).N 4, x 0 - x 3⟫) :=
+      Or.inr ⟨by rw [z4, neg_zero], Or.inl (neg_pos.2 (by rw [f4]; exact mul_neg_of_pos_of_neg hD2 h4))⟩
+    exact close4 (s0x_fac29 N.facets) hn (c0 := 2) (c1 := 3) (c2 := 6) (c3 := 4) (b := -(x 5 - x 6)) (e := x 3 - x 6)
+      (d := x 0 - x 3) (by simp only [Uni4, k46, k43, k63, and_false, false_and, not_false_eq_true, and_self]) (by decide)
+      (U := {6, 7}) (Dn := {0, 1, 2, 3, 4, 5, 8}) (by unfold S0xCycUD; decide)
+      (by
+        intro t ht
+        fin_cases t <;> first
+          | exact absurd ht (by decide)
+          | exact Or.inl (up _ (by decide) (by decide)))
+      (by
+        intro t ht
+        fin_cases t <;> first
+          | exact absurd ht (by decide)
+          | exact Or.inl (dn _ (by decide) (by decide))
+          | exact Or.inl f2
+          | exact Or.inl f3
+          | assumption)
+  · have l4 : LexPos3 ⟪(s0x_fac29 N.facets).N 4, -(x 5 - x 6)⟫ ⟪(s0x_fac29 N.facets).N 4, x 3 - x 6⟫
+        ⟪(s0x_fac29 N.facets).N 4, x 0 - x 3⟫ := by
+      refine Or.inr ⟨z4, h4.lt_or_eq.imp (fun h => by rw [f4]; exact mul_pos hD2 h) fun h => ⟨by rw [f4, ← h, mul_zero], ?_⟩⟩
+      have h1 : 0 < N.D ^ 2 * (-N.b2 * (1 - N.b0 - N.h0)) := mul_pos hD2 (mul_pos (neg_pos.2 N.hb2) (by linarith))
+      rw [facing_eq, slk_124, slk_124, show N.h2 = -N.b2 by linarith]
+      simp only [Matrix.cons_val_one, Matrix.cons_val, Matrix.cons_val_zero, Fin.isValue]
+      linarith only [h1]
+    exact close5 (s0x_fac29 N.facets) hn (c0 := 2) (c1 := 3) (c2 := 6) (c3 := 4) (c4 := 1) (b := -(x 5 - x 6)) (e := x 3 - x 6)
+      (d := x 0 - x 3)
+      (by simp only [Uni5, Uni4, k14, k16, k13, k46, k43, k63, and_false, false_and, not_false_eq_true, and_self]) (by decide)
+      (U := {4, 6, 7}) (Dn := {0, 1, 2, 3, 5, 8}) (by unfold S0xCycUD; decide)
+      (by
+        intro t ht
+        fin_cases t <;> first
+          | exact absurd ht (by decide)
+          | exact Or.inl (up _ (by decide) (by decide))
+          | assumption)
+      (by
+        intro t ht
+        fin_cases t <;> first
+          | exact absurd ht (by decide)
+          | exact Or.inl (dn _ (by decide) (by decide))
+          | exact Or.inl f2
+          | exact Or.inl f3
+          | assumption)
+
 /-! ### No edge cell is live -/
 
 theorem not_liveE01 (N : NF29 x) (ha2 : N.a2 < 0) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) : ¬ LiveE01 N :=
