@@ -87,7 +87,7 @@ while working on the minimality problem and beyond.
   [5D and up](proof/NopertHighD.lean). As an exercise to remind me that I do
   not like writing Lean proofs by hand, we also have a formalization of
   the elementary result that all convex polygons are
-  [2D-Rupert](proof/Rupert2D.lean).
+  [2D-Rupert](proof/Nopert2D.lean).
 * A nopert with acute dihedral angles, the [Chipped
   M18](chipped-m18.md). This is the [Septopert M18](septopert-m18.md)
   with three of its vertices chipped off symmetrically. This is the
