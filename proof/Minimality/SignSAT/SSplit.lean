@@ -506,11 +506,11 @@ theorem certOK_sound {g : Geo} (hG : GeoOK g) {kind view f sd a cc sg : Nat} {cy
         unfold rowL at hl
         split_ifs at hl ⊢ with hs
         · rcases hM.1 hl with ⟨hp, hr0⟩ | ⟨hp, hr0⟩
-          · exact ⟨1, key 1 (Or.inl rfl) (by simpa using hp), by linarith⟩
-          · exact ⟨-1, key (-1) (Or.inr rfl) (by simpa [neg_mul, one_mul] using hp), by linarith⟩
+          · exact ⟨1, key 1 (Or.inl rfl) (by simpa using hp), .inl (by linarith)⟩
+          · exact ⟨-1, key (-1) (Or.inr rfl) (by simpa [neg_mul, one_mul] using hp), .inl (by linarith)⟩
         · rcases hM.2 hl with ⟨hp, hr0⟩ | ⟨hp, hr0⟩
-          · exact ⟨1, key 1 (Or.inl rfl) (by simpa using hp), by linarith⟩
-          · exact ⟨-1, key (-1) (Or.inr rfl) (by simpa [neg_mul, one_mul] using hp), by linarith⟩
+          · exact ⟨1, key 1 (Or.inl rfl) (by simpa using hp), .inl (by linarith)⟩
+          · exact ⟨-1, key (-1) (Or.inr rfl) (by simpa [neg_mul, one_mul] using hp), .inl (by linarith)⟩
 
 /-! ### Families 42 to 44: the `Q` zero sums (Binet-Cauchy) and the `Q` exclusion -/
 
