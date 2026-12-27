@@ -29,11 +29,6 @@ concrete way to check that a set of points is not coplanar (and
 
 open scoped RealInnerProductSpace
 
-/-- A *nopert*: a finite set of points that do not all lie in one plane (so
-their convex hull is a genuine solid) and whose convex hull is not Rupert. -/
-def IsNopert (V : Finset ℝ³) : Prop :=
-  ¬ Coplanar ℝ (V : Set ℝ³) ∧ ¬ IsRupert V
-
 /-- A set of points in {lit}`ℝ³` is not contained in a plane iff its
 convex hull has nonempty interior. (So {lit}`IsNopert V` says the same
 as the conditions on {lit}`vs` in
