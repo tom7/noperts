@@ -245,13 +245,6 @@ private theorem tie_eq (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (L : Lt N a b h c
 
 /-! ### The wall -/
 
-private theorem planeSide_eq : PL29.PlaneSide x 2 5 6 0 1 = -(N.D ^ 2) * (N.s * N.h2) *
-    (N.h0 * (N.s * (1 + -N.b2) + (1 - N.t) * -N.a2) - N.h2 * (N.s * (1 - N.b0) + (1 - N.t) * -N.a0)) := by
-  unfold PL29.PlaneSide NF29.D
-  rw [N.x0, N.x1, N.x2, N.x5, N.x6]
-  simp only [nfP_sub, det3_nfV, det3c]
-  ring
-
 /-- `1 + c ≤ k` gives `s < 1`. -/
 private theorem s_lt_one (H : Cvx a b h c e k s t) (hk : 1 + c ≤ k) : s < 1 := by
   by_contra! hs
@@ -292,7 +285,7 @@ theorem slab (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGD
         exact mul_neg_of_pos_of_neg hD2 (by simp; linarith [mul_pos H.ha (by linarith : 0 < N.h2 - 1), mul_nonneg hc.le (sub_nonneg.2 h1)])
       · rw [facing_eq, slk_234, slk_234]; exact mul_neg_of_pos_of_neg hD2 (by simp; linarith)
       · rw [facing_eq, slk_346, slk_346]; exact mul_neg_of_pos_of_neg hD2 (by simp; linarith)
-      · rw [planeSide_eq]; linarith [mul_pos (mul_pos hD2 (mul_pos N.hs N.hh2)) (sub_pos.2 hE)]
+      · linarith
     · exact tie_eq hn L H G hd hdet hV h1 hk hs h04 h24
   exact ⟨not_lt.1 fun h => key (by linarith) (Or.inl (by linarith)), fun h => not_le.1 fun h' => key (by linarith) (Or.inr h)⟩
 

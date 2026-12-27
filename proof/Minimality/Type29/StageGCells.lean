@@ -2,7 +2,7 @@ module
 
 public import Minimality.Type29.TwoMask
 public import Minimality.Q45J0Tilt
-public import Minimality.Type29.ChamberResidual
+public import Minimality.Type29.Hole
 public import Minimality.Oct9Par
 public import Minimality.CornerHomothety
 

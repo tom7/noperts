@@ -1,5 +1,6 @@
 module
 
+public import Minimality.SVCCells
 public import Minimality.SVCLex
 public import Minimality.Type29.StageGOpen
 
@@ -415,53 +416,58 @@ private theorem tie45 (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) {u v p q m w : 
 
 open Minimality.SVCC Minimality.H29 Minimality.H29K1 Minimality.H29S Minimality.H29.StageG
 
-/-! ### Circuits -/
+/-! ### Circuits
 
-/-- Read off a `Circ5` from a signed affine dependency (`decide`-checked signs, `c` the overall sign). -/
-theorem circ5_of_dep {n k : ℕ} {x : Fin n → ℝ³} {P : Fin k → Fin n} {s : Fin k → SignType}
-    (h : ∃ mu : Fin k → ℝ, ∑ i, mu i = 0 ∧ ∑ i, mu i • x (P i) = 0 ∧ ∀ i, SignType.sign (mu i) = s i)
-    (c : SignType) (hc : c ≠ 0) (p q u m v : Fin k)
-    (hs : s p = c ∧ s q = c ∧ s u = -c ∧ s m = -c ∧ s v = -c)
-    (hd : p ≠ q ∧ p ≠ u ∧ p ≠ m ∧ p ≠ v ∧ q ≠ u ∧ q ≠ m ∧ q ≠ v ∧ u ≠ m ∧ u ≠ v ∧ m ≠ v)
-    (hz : ∀ i, i = p ∨ i = q ∨ i = u ∨ i = m ∨ i = v ∨ s i = 0) :
-    Circ5 x (P p) (P q) (P u) (P m) (P v) := by
-  obtain ⟨mu, hsum, hdep, hsg⟩ := h
-  obtain ⟨sp, sq, su, sm, sv⟩ := hs
-  obtain ⟨d1, d2, d3, d4, d5, d6, d7, d8, d9, d10⟩ := hd
-  have hz' : ∀ i, i ∉ ({p, q, u, m, v} : Finset (Fin k)) → mu i = 0 := by
-    intro i hi
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hi
-    rcases hz i with h | h | h | h | h | h
-    exacts [absurd h hi.1, absurd h hi.2.1, absurd h hi.2.2.1, absurd h hi.2.2.2.1,
-      absurd h hi.2.2.2.2, sign_eq_zero_iff.1 ((hsg i).trans h)]
-  have e1 : mu p + (mu q + (mu u + (mu m + mu v))) = 0 := by
-    rw [← hsum, ← Finset.sum_subset (Finset.subset_univ {p, q, u, m, v}) fun i _ hi => hz' i hi]
-    rw [Finset.sum_insert (by simp [d1, d2, d3, d4]), Finset.sum_insert (by simp [d5, d6, d7]),
-      Finset.sum_insert (by simp [d8, d9]), Finset.sum_insert (by simp [d10]), Finset.sum_singleton]
-  have e2 : mu p • x (P p) + (mu q • x (P q) + (mu u • x (P u) + (mu m • x (P m) + mu v • x (P v)))) = 0 := by
-    rw [← hdep, ← Finset.sum_subset (Finset.subset_univ {p, q, u, m, v})
-      fun i _ hi => by rw [hz' i hi, zero_smul]]
-    rw [Finset.sum_insert (by simp [d1, d2, d3, d4]), Finset.sum_insert (by simp [d5, d6, d7]),
-      Finset.sum_insert (by simp [d8, d9]), Finset.sum_insert (by simp [d10]), Finset.sum_singleton]
-  have hp := (hsg p).trans sp
-  have hq := (hsg q).trans sq
-  have hu := (hsg u).trans su
-  have hm := (hsg m).trans sm
-  have hv := (hsg v).trans sv
-  cases c with
-  | zero => exact absurd rfl hc
-  | pos =>
-    refine ⟨mu p, mu q, -mu u, -mu m, -mu v, sign_eq_one_iff.1 hp, sign_eq_one_iff.1 hq,
-      neg_pos.2 (sign_eq_neg_one_iff.1 hu), neg_pos.2 (sign_eq_neg_one_iff.1 hm),
-      neg_pos.2 (sign_eq_neg_one_iff.1 hv), by linarith, ?_⟩
-    rw [← sub_eq_zero, ← e2]; module
-  | neg =>
-    refine ⟨-mu p, -mu q, mu u, mu m, mu v, neg_pos.2 (sign_eq_neg_one_iff.1 hp),
-      neg_pos.2 (sign_eq_neg_one_iff.1 hq), sign_eq_one_iff.1 hu, sign_eq_one_iff.1 hm,
-      sign_eq_one_iff.1 hv, by linarith, ?_⟩
-    rw [← sub_eq_zero, ← neg_eq_zero, ← e2]; module
+The affine relation of five vertices, from the coordinates of the normal form. -/
 
 variable {x : Fin 7 → ℝ³}
+
+private theorem Circ5.swap {n : ℕ} {x : Fin n → ℝ³} {p q u m v : Fin n} (h : Circ5 x p q u m v) : Circ5 x p q v m u := by
+  obtain ⟨A, B, C, D, E, hA, hB, hC, hD, hE, hs, hr⟩ := h
+  exact ⟨A, B, E, D, C, hA, hB, hE, hD, hC, by linarith, by rw [hr]; module⟩
+
+theorem circ_13_204 (N : NF29 x) (hb0 : 0 < N.b0) : Circ5 x 1 3 2 0 4 := by
+  refine ⟨N.a0 * N.b2 - N.a2 * N.b0 + (N.b0 * (1 - N.h2) - N.b2 * (1 - N.h0)), N.h2 * N.b0 - N.h0 * N.b2, N.b0, -N.b2,
+    N.a0 * N.b2 - N.a2 * N.b0, N.hDG4, N.hF4, hb0, neg_pos.2 N.hb2, N.hDD, by ring, ?_⟩
+  rw [N.x0, N.x1, N.x2, N.x3, N.x4]; simp only [nfP]; module
+
+theorem circ_13_042 (N : NF29 x) (hb0 : 0 < N.b0) : Circ5 x 1 3 0 4 2 := by
+  obtain ⟨A, B, C, D, E, hA, hB, hC, hD, hE, hs, hr⟩ := circ_13_204 N hb0
+  exact ⟨A, B, D, E, C, hA, hB, hD, hE, hC, by linarith, by rw [hr]; module⟩
+
+theorem circ_25_031 (N : NF29 x) (ha2 : N.a2 < 0) : Circ5 x 2 5 0 3 1 := by
+  refine ⟨-N.a0, N.a0 * N.b2 - N.a2 * N.b0, -N.a2, N.h0 * N.a2 - N.h2 * N.a0,
+    N.a2 * (1 - N.b0 - N.h0) - N.a0 * (1 - N.b2 - N.h2), neg_pos.2 N.ha0, N.hDD, neg_pos.2 ha2, N.hF5,
+    by linarith [N.hE35], by ring, ?_⟩
+  rw [N.x0, N.x1, N.x2, N.x3, N.x5]; simp only [nfP]; module
+
+theorem circ_25_013 (N : NF29 x) (ha2 : N.a2 < 0) : Circ5 x 2 5 0 1 3 := by
+  obtain ⟨A, B, C, D, E, hA, hB, hC, hD, hE, hs, hr⟩ := circ_25_031 N ha2
+  exact ⟨A, B, C, E, D, hA, hB, hC, hE, hD, by linarith, by rw [hr]; module⟩
+
+theorem circ_13_254 (N : NF29 x) (ha2 : N.a2 < 0) : Circ5 x 1 3 2 5 4 := by
+  refine ⟨1 - N.a2 - N.b2 - N.h2, N.h2, 1, -N.b2, -N.a2, by linarith [N.t345_2], N.hh2, one_pos, neg_pos.2 N.hb2,
+    neg_pos.2 ha2, by ring, ?_⟩
+  rw [N.x1, N.x2, N.x3, N.x4, N.x5]; simp only [nfP]; module
+
+theorem circ_04_135 (N : NF29 x) (hb0 : 0 < N.b0) : Circ5 x 0 4 1 3 5 := by
+  refine ⟨1, -N.a0, 1 - N.a0 - N.b0 - N.h0, N.h0, N.b0, one_pos, neg_pos.2 N.ha0, by linarith [N.t345_0], N.hh0, hb0,
+    by ring, ?_⟩
+  rw [N.x0, N.x1, N.x3, N.x4, N.x5]; simp only [nfP]; module
+
+theorem circ_04_521 (N : NF29 x) (hV : N.V < 0) : Circ5 x 0 4 5 2 1 := by
+  refine ⟨N.h2, N.h0 * N.a2 - N.h2 * N.a0, N.h2 * N.b0 - N.h0 * N.b2, N.h0, -N.V, N.hh2, N.hF5, N.hF4, N.hh0, neg_pos.2 hV,
+    by unfold NF29.V; ring, ?_⟩
+  rw [N.x0, N.x1, N.x2, N.x4, N.x5]; simp only [nfP, NF29.V]; module
+
+/-- The condition says that `x 0` and `x 1` are on the same side of the plane through `x 2`, `x 5`, `x 6`. -/
+private theorem circ_06_521 (N : NF29 x)
+    (hS : N.h0 * (N.s * (1 - N.b2) - (1 - N.t) * N.a2) < N.h2 * (N.s * (1 - N.b0) - (1 - N.t) * N.a0)) : Circ5 x 0 6 5 2 1 := by
+  refine ⟨N.s * N.h2, N.h0 * N.a2 - N.h2 * N.a0,
+    N.s * (N.h2 * N.b0 - N.h0 * N.b2) + (N.h0 * N.a2 - N.h2 * N.a0) * N.t, N.s * N.h0,
+    N.h2 * (N.s * (1 - N.b0) - (1 - N.t) * N.a0) - N.h0 * (N.s * (1 - N.b2) - (1 - N.t) * N.a2), mul_pos N.hs N.hh2, N.hF5,
+    add_pos (mul_pos N.hs N.hF4) (mul_pos N.hF5 N.ht), mul_pos N.hs N.hh0, sub_pos.2 hS, by ring, ?_⟩
+  rw [N.x0, N.x1, N.x2, N.x5, N.x6]; simp only [nfP]; module
 
 /-- `{0, 6}` against `{1, 3, 5}` (every type-29 shape with `0 < b0`). -/
 theorem circ_06_135 (N : NF29 x) (hb0 : 0 < N.b0) : Circ5 x 0 6 1 3 5 := by
@@ -476,11 +482,6 @@ theorem circ_06_135 (N : NF29 x) (hb0 : 0 < N.b0) : Circ5 x 0 6 1 3 5 := by
 private theorem circ_16_45 (N : NF29 x) : Circ4 x 1 6 4 5 := by
   refine ⟨N.s + N.t - 1, 1, N.s, N.t, by linarith [N.hst], one_pos, N.hs, N.ht, by ring, ?_⟩
   rw [N.x1, N.x6, N.x4, N.x5]; simp only [nfP]; module
-
-theorem Circ5.swap {n : ℕ} {x : Fin n → ℝ³} {p q u m v : Fin n} (h : Circ5 x p q u m v) :
-    Circ5 x p q v m u := by
-  obtain ⟨A, B, C, D, E, hA, hB, hC, hD, hE, hs, hr⟩ := h
-  exact ⟨A, B, E, D, C, hA, hB, hE, hD, hC, by linarith, by rw [hr]; module⟩
 
 private theorem circ_54_61 (N : NF29 x) : Circ4 x 5 4 6 1 := by
   obtain ⟨a, b, c, d, ha, hb, hc, hd, hs, hr⟩ := circ_16_45 N
@@ -507,8 +508,7 @@ theorem e03a_stratum (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (ha2 :
     (h4 : ⟪(s0x_fac29 N.facets).N 4, x 0 - x 3⟫ < 0) (h5 : ⟪(s0x_fac29 N.facets).N 5, x 0 - x 3⟫ < 0) :
     Stratum x 0 3 2 5 1 := by
   refine tie44 (s0x_fac29 N.facets) hn 2 3 (by decide) (N.inj.ne (by decide))
-    (circ5_of_dep (PL29.e03a_dep0 (s0x_fac29 N.facets) (PL29.ps23501_neg N ha2)) (-1) (by decide) 2 4 0 1 3
-      (by decide) (by decide) (by decide))
+    (circ_25_013 N ha2)
     {0, 1} {2, 3, 4, 5} {0, 1, 2, 3} {4, 5, 6, 8}
     ⟨by decide, by unfold S0xCycUD; decide⟩ ⟨by decide, by unfold S0xCycUD; decide⟩ ?_ ?_ ?_ ?_
   all_goals face (s0x_fac29 N.facets)
@@ -518,8 +518,7 @@ theorem e01_stratum (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (ha2 : 
     (h6 : ⟪(s0x_fac29 N.facets).N 6, x 0 - x 1⟫ < 0) (h8 : ⟪(s0x_fac29 N.facets).N 8, x 0 - x 1⟫ < 0) :
     Stratum x 0 1 2 5 3 := by
   refine tie44 (s0x_fac29 N.facets) hn 0 1 (by decide) (N.inj.ne (by decide))
-    (circ5_of_dep (PL29.depA (s0x_fac29 N.facets) (PL29.sep123_05_of_nf N ha2)) (-1) (by decide) 2 4 0 3 1
-      (by decide) (by decide) (by decide))
+    (circ_25_031 N ha2)
     {2, 3} {0, 1, 6, 8} {0, 1, 2, 3} {4, 5, 6, 8}
     ⟨by decide, by unfold S0xCycUD; decide⟩ ⟨by decide, by unfold S0xCycUD; decide⟩ ?_ ?_ ?_ ?_
   all_goals face (s0x_fac29 N.facets)
@@ -529,8 +528,7 @@ theorem e24_stratum (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hb0 : 
     (h1 : ⟪(s0x_fac29 N.facets).N 1, x 2 - x 4⟫ < 0) (h3 : ⟪(s0x_fac29 N.facets).N 3, x 2 - x 4⟫ < 0) :
     Stratum x 2 4 1 3 0 := by
   refine tie44 (s0x_fac29 N.facets) hn 4 6 (by decide) (N.inj.ne (by decide))
-    (circ5_of_dep (PL29.depB (s0x_fac29 N.facets) (PL29.sep013_24_of_nf N hb0)) (-1) (by decide) 1 3 2 0 4
-      (by decide) (by decide) (by decide))
+    (circ_13_204 N hb0)
     {0, 2} {1, 3, 4, 6} {0, 2, 4, 6} {1, 3, 5, 7}
     ⟨by decide, by unfold S0xCycUD; decide⟩ ⟨by decide, by unfold S0xCycUD; decide⟩ ?_ ?_ ?_ ?_
   all_goals face (s0x_fac29 N.facets)
@@ -540,8 +538,7 @@ theorem e02a_stratum (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hb0 :
     (h5 : 0 < ⟪(s0x_fac29 N.facets).N 5, x 0 - x 2⟫) (h7 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 0 - x 2⟫) :
     Stratum x 0 2 1 3 4 := by
   refine tie44 (s0x_fac29 N.facets) hn 0 2 (by decide) (N.inj.ne (by decide))
-    (circ5_of_dep (PL29.e02a_dep0 (s0x_fac29 N.facets) (PL29.ps13402_neg N hb0)) (-1) (by decide) 1 3 0 4 2
-      (by decide) (by decide) (by decide))
+    (circ_13_042 N hb0)
     {1, 3, 5, 7} {0, 2, 4, 6} {0, 2, 5, 7} {4, 6}
     ⟨by decide, by unfold S0xCycUD; decide⟩ ⟨by decide, by unfold S0xCycUD; decide⟩ ?_ ?_ ?_ ?_
   all_goals face (s0x_fac29 N.facets)
@@ -552,8 +549,7 @@ theorem e24a2_stratum (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (ha2 
     (h8 : ⟪(s0x_fac29 N.facets).N 8, x 2 - x 4⟫ < 0) :
     Stratum x 2 4 1 3 5 := by
   refine tie44 (s0x_fac29 N.facets) hn 4 6 (by decide) (N.inj.ne (by decide))
-    (circ5_of_dep (PL29.e24a2_dep0 (s0x_fac29 N.facets) (PL29.ps23514_pos N ha2)) 1 (by decide) 0 2 1 4 3
-      (by decide) (by decide) (by decide))
+    (circ_13_254 N ha2)
     {0, 1, 2, 3} {4, 5, 6, 8} {1, 3, 4, 6} {5, 7, 8}
     ⟨by decide, by unfold S0xCycUD; decide⟩ ⟨by decide, by unfold S0xCycUD; decide⟩ ?_ ?_ ?_ ?_
   all_goals face (s0x_fac29 N.facets)
@@ -563,8 +559,7 @@ theorem e15a2_stratum (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hb0 
     (h2 : 0 < ⟪(s0x_fac29 N.facets).N 2, x 1 - x 5⟫) (h7 : 0 < ⟪(s0x_fac29 N.facets).N 7, x 1 - x 5⟫) :
     Stratum x 1 5 0 6 3 := by
   refine tie45 (w := 4) (s0x_fac29 N.facets) hn 1 5 (by decide) (N.inj.ne (by decide)) (circ_06_135 N hb0)
-    (circ5_of_dep (PL29.e15a2_dep0 (s0x_fac29 N.facets) (PL29.ps13405_pos N hb0)) 1 (by decide) 0 3 1 2 4
-      (by decide) (by decide) (by decide)) (circ_16_45 N)
+    (circ_04_135 N hb0) (circ_16_45 N)
     {0, 2, 4, 7} {1, 3, 5, 8} {1, 2, 5, 7} {3, 8}
     ⟨by decide, by unfold S0xCycUD; decide⟩ ⟨by decide, by unfold S0xCycUD; decide⟩ ?_ ?_ ?_ ?_
   all_goals face (s0x_fac29 N.facets)
@@ -580,8 +575,7 @@ private theorem e15a3_stratum (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets
   have h6' : ⟪(s0x_fac29 N.facets).N 6, x 5 - x 1⟫ < 0 := by rw [facing_rev]; linarith
   have h7' : 0 < ⟪(s0x_fac29 N.facets).N 7, x 5 - x 1⟫ := by rw [facing_rev]; linarith
   refine tie45 (w := 6) (s0x_fac29 N.facets) hn 1 5 (by decide) (N.inj.ne (by decide))
-    (circ5_of_dep (PL29.e15a2_dep0 (s0x_fac29 N.facets) (PL29.ps13405_pos N hb0)) 1 (by decide) 0 3 4 2 1
-      (by decide) (by decide) (by decide)) (circ_06_135 N hb0).swap (circ_54_61 N)
+    ((circ_04_135 N hb0).swap) (circ_06_135 N hb0).swap (circ_54_61 N)
     {3, 7, 8} {1, 2, 5, 6} {1, 3, 5, 7} {0, 2, 4, 6}
     ⟨by decide, by unfold S0xCycUD; decide⟩ ⟨by decide, by unfold S0xCycUD; decide⟩ ?_ ?_ ?_ ?_
   all_goals face (s0x_fac29 N.facets)
@@ -589,16 +583,14 @@ private theorem e15a3_stratum (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets
 /-- **E15a with ties.** -/
 theorem e15a_stratum (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (hV : N.V < 0)
     (h2 : ⟪(s0x_fac29 N.facets).N 2, x 1 - x 5⟫ < 0) (h6 : ⟪(s0x_fac29 N.facets).N 6, x 1 - x 5⟫ < 0)
-    (h7 : ⟪(s0x_fac29 N.facets).N 7, x 1 - x 5⟫ < 0) (hS : 0 < PL29.PlaneSide x 2 5 6 0 1) :
+    (h7 : ⟪(s0x_fac29 N.facets).N 7, x 1 - x 5⟫ < 0) (hS : N.h0 * (N.s * (1 - N.b2) - (1 - N.t) * N.a2) < N.h2 * (N.s * (1 - N.b0) - (1 - N.t) * N.a0)) :
     Stratum x 5 1 0 4 2 := by
   have h2' : 0 < ⟪(s0x_fac29 N.facets).N 2, x 5 - x 1⟫ := by rw [facing_rev]; linarith
   have h6' : 0 < ⟪(s0x_fac29 N.facets).N 6, x 5 - x 1⟫ := by rw [facing_rev]; linarith
   have h7' : 0 < ⟪(s0x_fac29 N.facets).N 7, x 5 - x 1⟫ := by rw [facing_rev]; linarith
   refine tie45 (w := 6) (s0x_fac29 N.facets) hn 1 5 (by decide) (N.inj.ne (by decide))
-    (circ5_of_dep (PL29.e15a_dep0 (s0x_fac29 N.facets) (PL29.ps24501_pos N hV)) 1 (by decide) 0 3 4 2 1
-      (by decide) (by decide) (by decide))
-    (circ5_of_dep (PL29.e15a_dep1 (s0x_fac29 N.facets) hS) 1 (by decide) 0 5 4 2 1
-      (by decide) (by decide) (by decide)) (circ_54_61 N)
+    (circ_04_521 N hV)
+    (circ_06_521 N hS) (circ_54_61 N)
     {2, 3, 6, 7, 8} {0, 1, 4, 5} {1, 2, 5, 6} {0, 4}
     ⟨by decide, by unfold S0xCycUD; decide⟩ ⟨by decide, by unfold S0xCycUD; decide⟩ ?_ ?_ ?_ ?_
   all_goals face (s0x_fac29 N.facets)
@@ -732,8 +724,7 @@ private theorem e03a_s_one (N : NF29 x) (hb0 : 0 < N.b0) (hs : N.s = 1) (hg : 0 
   obtain ⟨k0, k3⟩ := key
   have k4 : ⟪x 3, x 1 - x 5⟫ < ⟪x 4, x 1 - x 5⟫ := by
     obtain ⟨A, B, C, D, E, hA, hB, hC, hD', hE, hsum, hr⟩ :=
-      circ5_of_dep (PL29.e15a2_dep0 F (PL29.ps13405_pos N hb0)) 1 (by decide) 0 3 1 2 4
-        (by decide) (by decide) (by decide)
+      circ_04_135 N hb0
     by_contra hh
     push Not at hh
     exact five_lo hA hB hC hD' hE hsum (rel5 hr (x 1 - x 5)) k0.le hh k3 le_rfl hlt
@@ -819,7 +810,7 @@ def LiveE24a2 (N : NF29 x) : Prop :=
 /-- See `LiveE01`. -/
 def LiveE15a (N : NF29 x) : Prop :=
   ⟪(s0x_fac29 N.facets).N 2, x 1 - x 5⟫ < 0 ∧ ⟪(s0x_fac29 N.facets).N 6, x 1 - x 5⟫ < 0 ∧
-    ⟪(s0x_fac29 N.facets).N 7, x 1 - x 5⟫ < 0 ∧ 0 < PL29.PlaneSide x 2 5 6 0 1
+    ⟪(s0x_fac29 N.facets).N 7, x 1 - x 5⟫ < 0 ∧ N.h0 * (N.s * (1 - N.b2) - (1 - N.t) * N.a2) < N.h2 * (N.s * (1 - N.b0) - (1 - N.t) * N.a0)
 
 /-- The facings of `E03a` hold exactly for `1 < h0`. -/
 theorem liveE03a_iff (N : NF29 x) (hb0 : 0 < N.b0) : LiveE03a N ↔ 1 < N.h0 := by

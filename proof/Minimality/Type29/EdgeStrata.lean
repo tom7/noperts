@@ -377,8 +377,7 @@ local macro "nface" hp:ident hq:ident : tactic =>
 private theorem e24_closed (N : NF29 x) (hb0 : 0 < N.b0) (h : Stratum x 2 4 1 3 0) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, wp, -, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 4 6 (by decide) (by decide)
-    (show Circ5 x 1 3 2 0 4 from circ5_of_dep (PL29.depB (s0x_fac29 N.facets) (PL29.sep013_24_of_nf N hb0)) (-1) (by decide) 1 3 2 0 4
-      (by decide) (by decide) (by decide)) h (N.inj.ne (by decide)) (N.inj.ne (by decide))
+    (circ_13_204 N hb0) h (N.inj.ne (by decide)) (N.inj.ne (by decide))
   obtain ⟨e, he⟩ := exists_uni_tilt (s0x_fac29 N.facets) (u := 4) (v := 2) (m := 0) (a := 5) (b := 6) (w := w) 4 0
     (N.inj.ne (by decide)) (by decide) (by decide) wv wu (fun hh => by
       have := depth_six N w
@@ -391,8 +390,7 @@ private theorem e24_closed (N : NF29 x) (hb0 : 0 < N.b0) (h : Stratum x 2 4 1 3 
 private theorem e02a_closed (N : NF29 x) (hb0 : 0 < N.b0) (h : Stratum x 0 2 1 3 4) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, wp, -, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 0 2 (by decide) (by decide)
-    (show Circ5 x 1 3 0 4 2 from circ5_of_dep (PL29.e02a_dep0 (s0x_fac29 N.facets) (PL29.ps13402_neg N hb0)) (-1) (by decide) 1 3 0 4 2
-      (by decide) (by decide) (by decide)) h (N.inj.ne (by decide)) (N.inj.ne (by decide))
+    (circ_13_042 N hb0) h (N.inj.ne (by decide)) (N.inj.ne (by decide))
   obtain ⟨e, he⟩ := exists_uni_tilt (s0x_fac29 N.facets) (u := 0) (v := 2) (m := 4) (a := 6) (b := 5) (w := w) 0 4
     (N.inj.ne (by decide)) (by decide) (by decide) wu wv (fun hh => by
       have := depth_six N w
@@ -405,8 +403,7 @@ private theorem e02a_closed (N : NF29 x) (hb0 : 0 < N.b0) (h : Stratum x 0 2 1 3
 private theorem e01_closed (N : NF29 x) (ha2 : N.a2 < 0) (h : Stratum x 0 1 2 5 3) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, -, wq, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 0 1 (by decide) (by decide)
-    (show Circ5 x 2 5 0 3 1 from circ5_of_dep (PL29.depA (s0x_fac29 N.facets) (PL29.sep123_05_of_nf N ha2)) (-1) (by decide) 2 4 0 3 1
-      (by decide) (by decide) (by decide)) h (N.inj.ne (by decide)) (N.inj.ne (by decide))
+    (circ_25_031 N ha2) h (N.inj.ne (by decide)) (N.inj.ne (by decide))
   obtain ⟨e, he⟩ := exists_uni_tilt (s0x_fac29 N.facets) (u := 1) (v := 0) (m := 3) (a := 6) (b := 4) (w := w) 0 2
     (N.inj.ne (by decide)) (by decide) (by decide) wv wu (fun hh => by
       have := depth_six N w
@@ -424,8 +421,7 @@ private theorem e01_closed (N : NF29 x) (ha2 : N.a2 < 0) (h : Stratum x 0 1 2 5 
 private theorem e03a_closed (N : NF29 x) (ha2 : N.a2 < 0) (h : Stratum x 0 3 2 5 1) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, -, wq, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 2 3 (by decide) (by decide)
-    (show Circ5 x 2 5 0 1 3 from circ5_of_dep (PL29.e03a_dep0 (s0x_fac29 N.facets) (PL29.ps23501_neg N ha2)) (-1) (by decide) 2 4 0 1 3
-      (by decide) (by decide) (by decide)) h (N.inj.ne (by decide)) (N.inj.ne (by decide))
+    (circ_25_013 N ha2) h (N.inj.ne (by decide)) (N.inj.ne (by decide))
   obtain ⟨e, he⟩ := exists_uni_tilt (s0x_fac29 N.facets) (u := 3) (v := 0) (m := 1) (a := 4) (b := 6) (w := w) 2 0
     (N.inj.ne (by decide)) (by decide) (by decide) wv wu (fun hh => by
       have := depth_six N w
@@ -443,8 +439,7 @@ private theorem e03a_closed (N : NF29 x) (ha2 : N.a2 < 0) (h : Stratum x 0 3 2 5
 private theorem e15a_closed (N : NF29 x) (hV : N.V < 0) (h : Stratum x 5 1 0 4 2) : LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, -, wq, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 1 5 (by decide) (by decide)
-    (show Circ5 x 0 4 5 2 1 from circ5_of_dep (PL29.e15a_dep0 (s0x_fac29 N.facets) (PL29.ps24501_pos N hV)) 1 (by decide) 0 3 4 2 1
-      (by decide) (by decide) (by decide)) h (N.inj.ne (by decide)) (N.inj.ne (by decide))
+    (circ_04_521 N hV) h (N.inj.ne (by decide)) (N.inj.ne (by decide))
   obtain ⟨e, he⟩ := exists_uni_tilt (s0x_fac29 N.facets) (u := 5) (v := 1) (m := 2) (a := 3) (b := 6) (w := w) 1 0
     (N.inj.ne (by decide)) (by decide) (by decide) wu wv (fun hh => by
       have := depth_six N w
@@ -765,8 +760,7 @@ private theorem e24a2_closed (N : NF29 x) (ha2 : N.a2 < 0) (hV : N.V < 0) (h : S
     LexAny29 (s0x_fac29 N.facets) := by
   by_contra hn
   obtain ⟨w, wu, wv, wp, -, hp, hq⟩ := normal_view (s0x_fac29 N.facets) 4 6 (by decide) (by decide)
-    (show Circ5 x 1 3 2 5 4 from circ5_of_dep (PL29.e24a2_dep0 (s0x_fac29 N.facets) (PL29.ps23514_pos N ha2)) 1
-      (by decide) 0 2 1 4 3 (by decide) (by decide) (by decide)) h (N.inj.ne (by decide)) (N.inj.ne (by decide))
+    (circ_13_254 N ha2) h (N.inj.ne (by decide)) (N.inj.ne (by decide))
   have y0 := depth_zero N hV wu wv wp
   have y6 : ⟪x 6, w⟫ < ⟪x 5, w⟫ := by
     have := depth_six N w
