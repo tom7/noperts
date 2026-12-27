@@ -38,17 +38,22 @@ valid.
 
 `hints/NN.txt` says where the search for type NN starts: `view` and `split`
 lines are directions that are good to look along, for plain and split leaves;
-`r` lines are relations from an earlier core; `c` lines are the exceptions, sets
-of signs for which the core claims nothing, in the orientation of the type in
-`solid-type.cc` (determinants have the opposite sign in the mirror image). A
-line `parallel a b` says that the vectors `a` and `b` are parallel in some
-solids; only then the search uses the relations for this. The line `determinants`
-adds the relations between the determinants of three edges to the menu: sums
-around a triangle and Cramer's rule for the function det(a, b, .) of two edges.
-`line.h` describes the lines; the programs stop at one that they don't understand. The checker doesn't
-depend on these files. Without the `r` lines (tried for type 09) the search
-takes longer, and the core is about 3 times as large. `make hints09` replaces
-them by the relations of the core that is there. In these files and in the
-cores, 0 to 20 are the edges `ab` with `a < b` in lexicographic order, `32 + t`
-is the normal of face `t`, a pair is a cross product, and `-1` stands for no
-second factor.
+`r` and `l` lines are the relations and leaves of an earlier core; `c` lines are
+the exceptions, sets of signs for which the core claims nothing, in the
+orientation of the type in `solid-type.cc` (determinants have the opposite sign
+in the mirror image). A line `parallel a b` says that the vectors `a` and `b`
+are parallel in some solids; only then the search uses the relations for this.
+The line `determinants` adds the relations between the determinants of three
+edges to the menu: sums around a triangle and Cramer's rule for the function
+det(a, b, .) of two edges. `line.h` describes the lines; the programs stop at
+one that they don't understand. The checker doesn't depend on these files.
+Without the `r` lines (tried for type 09) the search takes longer, and the core
+is about 3 times as large. `make hints09` replaces the `r` and `l` lines by
+those of the core that is there. If there are `l` lines, then all these
+relations and leaves go to the pool in any case. Then the search may also end
+with signs left over, since refine.exe finds the earlier proof in the pool. For
+the large cores it is worth repeating `make hints21 core21` a few times and
+keeping the hints with the smallest core. In these files and in the cores, 0 to
+20 are the edges `ab` with `a < b` in lexicographic order, `32 + t` is the
+normal of face `t`, a pair is a cross product, and `-1` stands for no second
+factor.

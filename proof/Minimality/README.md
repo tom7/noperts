@@ -41,8 +41,11 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   quadrilateral by `Type08Sp.C2.k20_prism3` (`H08.SAT.prism_rupert`).
 * Type 16: a sign core (`H16.SAT.hasInwardMotion_type16`), and the Slide Lemma for the
   positions it leaves out.
-* Type 21: the sign-matrix SAT route, with no position left out; its clause set
-  is checked as two cores, A and B (`H21.SAT.type21_hasInwardMotion`).
+* Type 21: a sign core (`H21.SAT.type21_hasInwardMotion`), up to the reflection of the type.
+  A picture, from samples and not proved: look along `26`, the common edge of the two
+  quadrilaterals. For most of these solids this view already gives the inward motion. In every
+  sampled solid where it fails, the shadow is a quadrilateral, mostly with vertex `1` on one side
+  of the edge and the two corners next to it on the other.
 * Type 24 (`not_type24_closed`): off the obtuse corner `OB1`, one sign-matrix
   SAT core, used for a shape and its mirror image (`T24.hasInwardMotion_offOB1`).
   On `OB1`, let vertex `3` be `(p, q, r)` in the frame with origin `1` and axes to
@@ -365,12 +368,12 @@ checks an LRAT proof that the clauses have no satisfying assignment.
 | `SATBlocks` | the tactic `decide_blocks`: row checks 25 at a time, to bound kernel memory |
 | `LexCellBase` | the lexicographic cell certificate: a cycle that passes the tilt tests with one peak of the lexicographic depths makes the solid Rupert (`LexCell`, `hasInwardMotion_of_lexCell`) |
 | `Type16SAT/TCore` | the sign-matrix SAT route: the variables and gates for the tie rules |
-| `Type21SAT/*` | type 21: data and certificates; `Main` (`type21_hasInwardMotion`) |
+| `Type21SAT/*` | lemmas about views and parallel edges for the sign cores and the sign-matrix SAT route |
 | `Type24SAT/*` | type 24: data; `Type24SAT/K24`: one core for everything off the obtuse corner (`ChkALL*`, `LinkALL`), the strata its class clauses exclude (`Par*`, `StrS2`, `Cube5`), and `OffOB1` (`T24.hasInwardMotion_offOB1`); `K24/OnOB1`: the obtuse corner with vertex `3` further from the face `012` than `6`, from the sign core and `Type24Wall` |
 | `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 16, 21, 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`); each type gives its data in `Shape` and `RuleData` |
 | `Type29SAT/*`, `Type29/SAT`, `Type29/KSAT` | type 29: data, and the single core (`Type29/KSAT/*ONEN*`, assembled in `KSAT/OneFinal`) |
 
-Types 02, 08, 09, 16, 18 and 20, and a part of type 24, have a *sign core* (`SignCore/`), which needs neither Boolean variables nor
+Types 02, 08, 09, 16, 18, 20 and 21, and a part of type 24, have a *sign core* (`SignCore/`), which needs neither Boolean variables nor
 clauses for the geometry.  The atoms are real numbers of the solid: inner
 products, determinants, and inner products of cross products of its edges and
 normals.  A constraint is a relation between them (a sum around a triangle,
@@ -390,7 +393,7 @@ hand.
 | `SignCore/Check` | the checker and its soundness (`check`, `check_sound`) |
 | `SignCore/Main` | the orientation of the faces, and the theorem for a type (`hasInwardMotion_of_core`, `hasInwardMotion_of_core_except`) |
 | `SignCore/Core*` | the cores, written by `search/sign-cores`, with `hasInwardMotion_type02`, `hasInwardMotion_type09`, `hasInwardMotion_type18` and `hasInwardMotion_type20` |
-| `SignCore/Type08`, `SignCore/Type16` | the exceptions of these cores by hand, and `hasInwardMotion_type08`, `hasInwardMotion_type16` |
+| `SignCore/Type08`, `SignCore/Type16`, `SignCore/Type21` | the exceptions of these cores by hand, and `hasInwardMotion_type08`, `hasInwardMotion_type16`, `type21_hasInwardMotion` |
 
 The imports of the proof go through `MathlibSubset.lean` (at the root of
 `proof/`), a list of the Mathlib modules it needs, in place of `import Mathlib`.
