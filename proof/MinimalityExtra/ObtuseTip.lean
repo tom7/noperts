@@ -159,7 +159,7 @@ structure Signs (L l : ℝ) (B A R : ℝ × ℝ) : Prop where
 theorem signs (hL : 0 < L) (ha : 0 < l * b) (hb : 0 < b) (HB : l * b * B.1 < b * A.1) (h : Pentagon (0, 0) B R A (0, L))
     (hm : det2 B (A - (0, L)) < 0) : Signs L l B A R := by
   obtain ⟨h012, h013, h014, h023, h024, h034, h123, h124, h134, h234⟩ := h
-  simp only [orient, det2, Prod.fst_sub, Prod.snd_sub, sub_zero, zero_mul, mul_zero] at *
+  simp only [orient, det2, Prod.fst_sub, Prod.snd_sub, sub_zero, mul_zero] at *
   refine ⟨hL, pos_of_mul_pos_left ha hb.le, pos_of_mul_pos_left h014 hL.le, pos_of_mul_pos_left h034 hL.le, pos_of_mul_pos_left h024 hL.le,
     lt_of_mul_lt_mul_left (by linarith : b * (l * B.1) < b * A.1) hb.le, by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩
 

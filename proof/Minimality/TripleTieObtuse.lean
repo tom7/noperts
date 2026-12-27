@@ -697,7 +697,7 @@ private theorem V_cases {y : ℝ³} (hy : y ∈ c.V) : y = c.v ∨ y = c.pP ∨ 
   classical
   simp only [V, Finset.mem_insert, Finset.mem_singleton] at hy
   unfold IsRim
-  simp only [or_assoc, or_comm, or_left_comm] at hy ⊢; exact hy
+  simp only [or_comm, or_left_comm] at hy ⊢; exact hy
 
 private theorem dz_N2_M2 (t : ℝ)
     (h : 0 < (c.t2 - c.s2 * c.b) * ⟪c.A, c.A⟫ + t * ((c.k2 - c.h2) * ⟪c.E, c.E⟫)) :
@@ -1316,7 +1316,7 @@ theorem hasInwardMotion_of_obtuse_apex (V Q1 Q2 : Finset ℝ³) (hgen : NoThreeC
     ext x
     simp only [CObt.V, Finset.mem_insert, Finset.mem_singleton, Finset.mem_union]
     rw [hM1, hM2, hN1, hN2, hP, hB, hcv]
-    simp only [or_assoc, or_comm, or_left_comm, or_self, or_self_left]
+    simp only [or_comm, or_left_comm, or_self_left]
   rw [← hV]
   exact c.hasInwardMotion_model
 

@@ -22,7 +22,6 @@ a conjunction of:
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
 set_option maxHeartbeats 1000000
-set_option linter.dupNamespace false
 
 open scoped RealInnerProductSpace
 open Finset Minimality Minimality.RimCell Minimality.Frame Minimality.CoverOB1 Minimality.Split Minimality.H21

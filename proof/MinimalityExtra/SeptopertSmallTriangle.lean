@@ -85,7 +85,7 @@ theorem symmetric_locallyRupert_near_septopert (ε : ℝ) (hε : 0 < ε) : ∃ w
         | (refine ⟨3, fun k => ?_⟩; rw [h k]; fin_cases k <;> (simp [solid]; done))
         | (refine ⟨4, fun k => ?_⟩; rw [h k]; fin_cases k <;> (simp [solid]; done))
         | (refine ⟨5, fun k => ?_⟩; rw [h k]; fin_cases k <;> (simp [solid]; done))
-        | (refine ⟨6, fun k => ?_⟩; rw [h k]; fin_cases k <;> (simp [solid]; done))
+        | (refine ⟨6, fun k => ?_⟩; rw [h k]; fin_cases k <;> simp [solid])
 
 theorem _root_.MinimalityExtra.symmetricLocallyRupertSolidsNearSeptopert : SymmetricLocallyRupertSolidsNearSeptopert :=
   symmetric_locallyRupert_near_septopert

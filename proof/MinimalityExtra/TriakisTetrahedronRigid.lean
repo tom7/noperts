@@ -909,8 +909,8 @@ theorem not_isLocallyRupert_of_mem {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 �
     rw [g1, mul_zero, sub_zero] at g2
     exact hM ⟨by linarith [(div_eq_zero_iff.1 g1).resolve_right (by linarith)], g2⟩
 
-/-- For `1/2 < a < 1/√3` the views `(x, y, z)` with `0 ≤ z ≤ y ≤ x` and `(1 - a) (x - y) ≤ 2 a z` are rigid to first order, except the normal `(1, 1, 0)`. -/
-theorem rigidAt_views {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (x y z : ℝ) (_hz : 0 ≤ z) (hy : z ≤ y) (hx : y ≤ x)
+/-- For `1/2 < a < 1/√3` the views `(x, y, z)` with `z ≤ y ≤ x` and `(1 - a) (x - y) ≤ 2 a z` are rigid to first order, except the normal `(1, 1, 0)`. -/
+theorem rigidAt_views {a : ℝ} (h0 : 1 / 2 < a) (h1 : 3 * a ^ 2 < 1) (x y z : ℝ) (hy : z ≤ y) (hx : y ≤ x)
     (h : (1 - a) * (x - y) ≤ 2 * a * z) (hM : ¬ (x = y ∧ z = 0)) : Robust.RigidAt (solid a) !₂[x, y, z] := by
   have ha : 0 < a := by linarith
   have e : !₂[x, y, z] = at3 a (y - z) ((x - y) / (2 * a)) (z - (1 - a) * ((x - y) / (2 * a))) := by

@@ -314,9 +314,8 @@ theorem parallel (hP : Pentagon T B R A S) (ha : 0 < a) (hb : 0 < b) (h : det2 (
       intro p q r; simp only [orient, det2, Prod.fst_sub, Prod.snd_sub]; ring
     obtain ⟨h012, h013, h014, h023, h024, h034, h123, h124, h134, h234⟩ := hP
     constructor <;> first
-      | (rw [f]; assumption)
-      | (rw [f, c]; assumption)
-      | (rw [f, c, c]; assumption)
+      | rwa [f]
+      | rwa [f, c, c]
   rw [abs_of_pos ha, abs_of_pos hb] at hne
   obtain ⟨h012, h013, h014, h023, h024, h034, h123, h124, h134, h234⟩ := hP
   set k := orient T A S / orient T B S with hk

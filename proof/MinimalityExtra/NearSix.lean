@@ -51,7 +51,6 @@ theorem continuous_seven : Continuous fun p : (Fin 6 → ℝ³) × ℝ³ => seve
   · simp only [seven, Fin.cons_succ]
     exact (continuous_apply j).comp continuous_fst
 
-set_option linter.deprecated false in -- `stdSimplex`, as a set of weights
 /-- **A uniform radius.** For a compact family of six points spanning solids there is `r > 0` such
 that every seventh point within `r` of their convex hull gives a solid with an inward motion. -/
 theorem exists_radius_hasInwardMotion (K : Set (Fin 6 → ℝ³)) (hK : IsCompact K)
@@ -60,35 +59,36 @@ theorem exists_radius_hasInwardMotion (K : Set (Fin 6 → ℝ³)) (hK : IsCompac
       HasInwardMotion (insert T (univ.image v)) := by
   -- the pairs (six points, point of their hull), as an image of `K` times the simplex
   set S : Set ((Fin 6 → ℝ³) × ℝ³) :=
-    (fun q : (Fin 6 → ℝ³) × (Fin 6 → ℝ) => (q.1, ∑ i, q.2 i • q.1 i)) '' (K ×ˢ stdSimplex ℝ (Fin 6))
+    (fun q : (Fin 6 → ℝ³) × Convexity.StdSimplex ℝ (Fin 6) => (q.1, ∑ i, q.2.weights i • q.1 i)) '' (K ×ˢ Set.univ)
     with hS
   have hScomp : IsCompact S := by
-    refine (hK.prod (isCompact_stdSimplex ℝ (Fin 6))).image (continuous_fst.prodMk ?_)
+    refine (hK.prod isCompact_univ).image (continuous_fst.prodMk ?_)
     exact continuous_finsetSum _ fun i _ =>
-      ((continuous_apply i).comp continuous_snd).smul ((continuous_apply i).comp continuous_fst)
+      ((Convexity.StdSimplex.continuous_weights_apply ℝ i).comp continuous_snd).smul ((continuous_apply i).comp continuous_fst)
   set U : Set ((Fin 6 → ℝ³) × ℝ³) :=
     interior {p | HasInwardMotion (univ.image (seven p.1 p.2))} with hU
   have hSU : S ⊆ U := by
-    rintro p ⟨⟨v, w⟩, ⟨hv, hw⟩, rfl⟩
-    have hP : (∑ i, w i • v i) ∈ convexHull ℝ (Set.range v) :=
-      (convex_convexHull ℝ _).sum_mem (fun i _ => hw.1 i) hw.2
+    rintro p ⟨⟨v, w⟩, ⟨hv, -⟩, rfl⟩
+    have hw1 : ∑ i, w.weights i = 1 := by simp
+    have hP : (∑ i, w.weights i • v i) ∈ convexHull ℝ (Set.range v) :=
+      (convex_convexHull ℝ _).sum_mem (fun i _ => w.nonneg i) hw1
         (fun i _ => subset_convexHull ℝ _ (Set.mem_range_self i))
     have h := HasInwardMotion.eventually (hasInwardMotion_insert_mem v (hsolid v hv) hP)
     exact mem_interior_iff_mem_nhds.mpr
-      ((continuous_seven.tendsto (v, ∑ i, w i • v i)).eventually h)
+      ((continuous_seven.tendsto (v, ∑ i, w.weights i • v i)).eventually h)
   obtain ⟨r, hr, hsub⟩ := hScomp.exists_thickening_subset_open isOpen_interior hSU
   refine ⟨r, hr, fun v hv T P hP hd => ?_⟩
   have hmem : (v, P) ∈ S := by
     rw [convexHull_range_eq_exists_affineCombination] at hP
     obtain ⟨s, w, hw0, hw1, rfl⟩ := hP
     classical
-    refine ⟨(v, fun i => if i ∈ s then w i else 0), ⟨hv, ?_, ?_⟩, ?_⟩
+    refine ⟨(v, ⟨Finsupp.equivFunOnFinite.symm fun i => if i ∈ s then w i else 0, ?_, ?_⟩), ⟨hv, trivial⟩, ?_⟩
     · intro i
-      dsimp only
+      simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_equivFunOnFinite_symm]
       split
       · exact hw0 i ‹_›
       · exact le_rfl
-    · simpa [sum_ite_mem] using hw1
+    · simpa [Finsupp.sum_fintype, sum_ite_mem] using hw1
     · rw [s.affineCombination_eq_linear_combination v w hw1]
       simp [ite_smul, sum_ite_mem]
   have : (v, T) ∈ thickening r S := by

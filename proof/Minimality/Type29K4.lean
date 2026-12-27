@@ -30,9 +30,6 @@ positive from the class, region and type inequalities by explicit products (`lin
 product hints); middles are explicit combinations (`mid_comb`).
 -/
 
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-
 namespace Minimality
 
 open scoped RealInnerProductSpace

@@ -746,7 +746,7 @@ theorem pairOK_of {j k : Nat} (hj : j < 60) (hk : k < 60) : pairOK j k = true :=
   rw [show (60 * j + k) / 60 = j by omega, show (60 * j + k) % 60 = k by omega] at this
   exact this
 
-theorem faceVertexOK_spec {o h a m : Nat} (ho : o < 3) (hh : h < 60) (_ha : a < 60)
+theorem faceVertexOK_spec {o h a m : Nat} (ho : o < 3) (hh : h < 60)
     (hok : faceVertexOK o h a m = true) :
     ⟪snubV a, (wiki h).toEuclideanLin (basePole o)⟫ = 1 := by
   simp only [faceVertexOK, Bool.and_eq_true, List.contains_iff_mem, decide_eq_true_eq] at hok
@@ -790,8 +790,8 @@ theorem facetPole_at_p_lt {y : ℝ³} (hy : y ∈ pentagonalHexecontahedron) {j 
       rcases hdet with hpos | hneg
       · exact (pos_of_scaled hpos hdm.1).ne'
       · exact (neg_of_scaled hneg hdm.2).ne
-    exact eq_of_level hd h0 hjy hky (faceVertexOK_spec ho hh (by norm_num) hf0)
-      (faceVertexOK_spec ho hh hj hfj) (faceVertexOK_spec ho hh hk hfk)
+    exact eq_of_level hd h0 hjy hky (faceVertexOK_spec ho hh hf0)
+      (faceVertexOK_spec ho hh hfj) (faceVertexOK_spec ho hh hfk)
   · simp at hok
 
 /-- `facetPole_at_p_lt` for any two other vertices. -/

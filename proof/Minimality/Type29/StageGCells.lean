@@ -11,9 +11,6 @@ In the names of this file `a, b, c, e, h, k` are `-a0, b0, -a2, -b2, h0, h2`. `s
 @[expose] public section
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
 open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21

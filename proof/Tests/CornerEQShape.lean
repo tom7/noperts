@@ -51,13 +51,12 @@ def rimIdx : ZMod 5 → Fin 7 := ![2, 6, 4, 3, 5]
 
 noncomputable def yr : ZMod 5 → Fin 3 → ℝ := fun i => Vf (rimIdx i)
 
-set_option linter.unusedTactic false in
 theorem Vf_injective : Function.Injective Vf := by
   intro a b h
   have h0 := congrFun h 0
   have h1 := congrFun h 1
   have h2 := congrFun h 2
-  fin_cases a <;> fin_cases b <;> first | rfl | (exfalso; simp [Vf] at h0 h1 h2 <;> norm_num at h0)
+  fin_cases a <;> fin_cases b <;> first | rfl | (exfalso; revert h0 h1 h2; norm_num [Vf])
 
 theorem yr_injective : Function.Injective yr := by
   have : Function.Injective rimIdx := by decide

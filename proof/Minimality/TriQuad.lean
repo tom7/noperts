@@ -35,8 +35,6 @@ structure ChainOK (Q : ℝ → ℝ → Prop) (z0 s : ℝ) (m : ℕ) (ca cz : ℕ
   side : ∀ a z, Q a z → ∀ l, l < m → ¬ (a = ca l ∧ z = cz l) → ¬ (a = ca (l + 1) ∧ z = cz (l + 1)) →
     s * ((ca (l + 1) - ca l) * (z - cz l) - (cz (l + 1) - cz l) * (a - ca l)) < 0
 
-set_option linter.unnecessarySeqFocus false
-
 /-- All chains of one point set end at the same far point. -/
 theorem ChainOK.far_eq {Q : ℝ → ℝ → Prop} {z0 z0' s s' : ℝ} {m m' : ℕ} {ca cz ca' cz' : ℕ → ℝ}
     (h : ChainOK Q z0 s m ca cz) (h' : ChainOK Q z0' s' m' ca' cz') :

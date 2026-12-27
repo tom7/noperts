@@ -9,7 +9,6 @@ The clause database is a binary trie keyed by clause id (depth `D`).  The partia
 unit propagation is a Nat bitmask over literal codes (bit `l` set = literal `l` is true).
 -/
 set_option autoImplicit false
-set_option linter.unusedVariables false
 
 namespace Minimality.SAT.Checker
 

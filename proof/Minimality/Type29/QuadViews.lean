@@ -14,9 +14,6 @@ allowed, with a tilt).
 @[expose] public section
 
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
 open scoped RealInnerProductSpace
 open Finset
 open Minimality.H21 Minimality.H29K1 Minimality.LexCell Minimality.GenQuad
