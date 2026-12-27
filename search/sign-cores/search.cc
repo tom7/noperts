@@ -74,7 +74,7 @@ struct Search {
     if (!good_relations.empty()) {
       solver.AddRelations(good_relations);
     }
-    solver.AddRelations(AllRelations(type, views, menu_level),
+    solver.AddRelations(AllRelations(type, views, menu_level, determinants),
                         Solver::HIGH_COST);
     for (const View &v : split_views)
       solver.AddRelations(SplitRelations(v), Solver::HIGH_COST);
@@ -124,6 +124,9 @@ struct Search {
       case Line::PARALLEL:
         parallel.emplace_back(line.a, line.b);
         break;
+      case Line::DETERMINANTS:
+        determinants = true;
+        break;
       case Line::LEAF:
       case Line::LEMMA:
         LOG(FATAL) << "Not a hint: " << text;
@@ -138,6 +141,8 @@ struct Search {
   // What else is known about the solids.
   std::vector<KeyClause> given;
   std::vector<std::pair<int, int>> parallel;
+  // Whether to use the relations between the determinants of three edges.
+  bool determinants = false;
   std::set<View> good_views;
   std::set<View> split_views;
 

@@ -42,8 +42,10 @@ lines are directions that are good to look along, for plain and split leaves;
 of signs for which the core claims nothing, in the orientation of the type in
 `solid-type.cc` (determinants have the opposite sign in the mirror image). A
 line `parallel a b` says that the vectors `a` and `b` are parallel in some
-solids; only then the search uses the relations for this. `line.h` describes the
-lines; the programs stop at one that they don't understand. The checker doesn't
+solids; only then the search uses the relations for this. The line `determinants`
+adds the relations between the determinants of three edges to the menu: sums
+around a triangle and Cramer's rule for the function det(a, b, .) of two edges.
+`line.h` describes the lines; the programs stop at one that they don't understand. The checker doesn't
 depend on these files. Without the `r` lines (tried for type 09) the search
 takes longer, and the core is about 3 times as large. `make hints09` replaces
 them by the relations of the core that is there. In these files and in the

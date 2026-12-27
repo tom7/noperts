@@ -70,7 +70,7 @@ std::vector<Relation> ParallelRelations(const SolidType &type, int a, int b) {
 
 std::vector<Relation> AllRelations(const SolidType &type,
                                    const std::vector<View> &views,
-                                   int level) {
+                                   int level, bool determinants) {
   std::vector<int> normals;
   for (int t = 0; t < type.NumFaces(); t++) normals.push_back(NORMAL + t);
   std::vector<int> basis = normals;
@@ -83,6 +83,10 @@ std::vector<Relation> AllRelations(const SolidType &type,
   }
   for (int v : basis)
     functionals.insert({.kind = Functional::DOT, .v = {v, 0}});
+  if (determinants)
+    for (int a = 0; a < NUM_EDGES; a++)
+      for (int b = a + 1; b < NUM_EDGES; b++)
+        functionals.insert({.kind = Functional::DET, .v = {a, b}});
 
   std::vector<Relation> relations;
   for (const Functional &f : functionals) {
