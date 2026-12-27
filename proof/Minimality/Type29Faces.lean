@@ -20,8 +20,6 @@ of `NF29` (`nlinarith`).  `Facets29`: the nine facets, with convex position (`Fa
 as `Facets21` for type 21.
 -/
 
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 1000000
 
 namespace Minimality

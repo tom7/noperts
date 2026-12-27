@@ -21,7 +21,6 @@ The strata themselves are NOT empty for the other seven cells.
 -/
 
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
 
 open scoped RealInnerProductSpace
 open Minimality Minimality.H21 Minimality.SVC Minimality.LexCell

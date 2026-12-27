@@ -79,8 +79,6 @@ macro "stw" hs:(ppSpace ident)* : tactic => do
 def wU : C3 := ⟨0, 0, 1⟩
 def wD (γ δ : ℝ) : C3 := ⟨γ, -δ, 0⟩
 
-set_option linter.unusedTactic false in
-set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
 private theorem wrow2 (ρ γ δ : ℝ) 
     (hγ : 0 < γ) (hδ : 0 < δ) 
@@ -93,8 +91,6 @@ private theorem wrow2 (ρ γ δ : ℝ)
     norm_num
     stw     hγ hδ     
 
-set_option linter.unusedTactic false in
-set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
 private theorem wrow0 (ρ a γ δ : ℝ) (ha : 0 < a) (hρ : 0 < ρ) 
     (hγ : 0 < γ) (hδ : 0 < δ) 
@@ -107,8 +103,6 @@ private theorem wrow0 (ρ a γ δ : ℝ) (ha : 0 < a) (hρ : 0 < ρ)
     norm_num
     stw ha  hρ  hγ hδ     
 
-set_option linter.unusedTactic false in
-set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
 private theorem wrow1 (ρ a b γ δ s : ℝ) (hρ : 0 < ρ) (hρ1 : 0 < 1 - ρ)
     (hγ : 0 < γ) (hs : 0 < s) (hsb : 0 < b * ρ - s)
@@ -121,8 +115,6 @@ private theorem wrow1 (ρ a b γ δ s : ℝ) (hρ : 0 < ρ) (hρ1 : 0 < 1 - ρ)
     norm_num
     stw   hρ hρ1 hγ  hs  hsb  
 
-set_option linter.unusedTactic false in
-set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
 private theorem wrow4 (ρ γ δ s r : ℝ) (hρ1 : 0 < 1 - ρ)
     (hs : 0 < s) (hr : 0 < r)
@@ -135,8 +127,6 @@ private theorem wrow4 (ρ γ δ s r : ℝ) (hρ1 : 0 < 1 - ρ)
     norm_num
     stw    hρ1   hs hr   
 
-set_option linter.unusedTactic false in
-set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
 private theorem wrow6 (ρ a b γ δ s r : ℝ) (ha : 0 < a) (hρ : 0 < ρ) (hρ1 : 0 < 1 - ρ)
     (hs : 0 < s) (hr : 0 < r) (hsb : 0 < b * ρ - s)
@@ -149,8 +139,6 @@ private theorem wrow6 (ρ a b γ δ s r : ℝ) (ha : 0 < a) (hρ : 0 < ρ) (hρ1
     norm_num
     stw ha  hρ hρ1   hs hr hsb  
 
-set_option linter.unusedTactic false in
-set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
 private theorem wrow5 (ρ a b γ δ s r : ℝ) (hρ1 : 0 < 1 - ρ)
     (hγ : 0 < γ) (hP : 0 < b - s)
@@ -163,8 +151,6 @@ private theorem wrow5 (ρ a b γ δ s r : ℝ) (hρ1 : 0 < 1 - ρ)
     norm_num
     stw    hρ1 hγ     hP hf5
 
-set_option linter.unusedTactic false in
-set_option linter.unusedSimpArgs false in
 set_option maxHeartbeats 1000000 in
 private theorem wtri (ρ γ δ : ℝ)
     (hγ : 0 < γ) (hδ : 0 < δ) :
@@ -173,8 +159,8 @@ private theorem wtri (ρ γ δ : ℝ)
     CaseC09.ST 1 wU (wD γ δ) ((wpts ρ 4).sub (wpts ρ 0)) ((wpts ρ 3).sub (wpts ρ 0)) ∧
     CaseC09.ST 1 wU (wD γ δ) ((wpts ρ 2).sub (wpts ρ 4)) ((wpts ρ 3).sub (wpts ρ 4)) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;>
-  · simp only [CaseC09.ST, wU, wD, Dc, C3.sub, wpts]
-    norm_num <;> stw     hγ hδ     
+    simp only [CaseC09.ST, wU, wD, Dc, C3.sub, wpts] <;>
+    norm_num <;> stw hγ hδ
 
 private theorem Dc_tilt' (a b W d : C3) (ε : ℝ) :
     Dc a b (C3.tilt W d ε) = Dc a b W + ε * Dc a b d := by
