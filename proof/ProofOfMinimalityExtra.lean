@@ -199,6 +199,7 @@ public import MinimalityExtra.SmallDiagonalNumbers
 public import MinimalityExtra.SmallDiagonal
 public import MinimalityExtra.LargeDiagonalNumbers
 public import MinimalityExtra.LargeDiagonal
+public import MinimalityExtra.LargeCycle
 public import MinimalityExtra.TwoEdgeViews
 public import MinimalityExtra.KiteShadow
 public import MinimalityExtra.TrapezoidShadow
@@ -4203,3 +4204,22 @@ example : MinimalityExtra.BipyramidWithTwoWideAnglesIsLocallyRupert := Minimalit
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineOverASide.exW_isLocallyRupert''
 /-- info: 'MinimalityExtra.OutlineOverASide.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OutlineOverASide.ex_isLocallyRupert
+
+example : MinimalityExtra.LargeCoefficientsInACycleAtARightAngledTipIsLocallyRupert := MinimalityExtra.largeCoefficientsInACycleAtARightAngledTipIsLocallyRupert
+example : MinimalityExtra.LargeCoefficientsInACycleIsLocallyRupert := MinimalityExtra.largeCoefficientsInACycleIsLocallyRupert
+example : MinimalityExtra.SumOfHeightsForLargeCoefficientsInACycle := MinimalityExtra.sumOfHeightsForLargeCoefficientsInACycle
+example : MinimalityExtra.LargeCoefficientsInACycleWithThreeCasesIsLocallyRupert := MinimalityExtra.largeCoefficientsInACycleWithThreeCasesIsLocallyRupert
+/-- info: 'MinimalityExtra.largeCoefficientsInACycleAtARightAngledTipIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.largeCoefficientsInACycleAtARightAngledTipIsLocallyRupert
+/-- info: 'MinimalityExtra.largeCoefficientsInACycleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.largeCoefficientsInACycleIsLocallyRupert
+/-- info: 'MinimalityExtra.sumOfHeightsForLargeCoefficientsInACycle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sumOfHeightsForLargeCoefficientsInACycle
+/-- info: 'MinimalityExtra.largeCoefficientsInACycleWithThreeCasesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.largeCoefficientsInACycleWithThreeCasesIsLocallyRupert
+/-- info: 'MinimalityExtra.LargeCycle.threeRows_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCycle.threeRows_isLocallyRupert
+/-- info: 'MinimalityExtra.LargeCycle.closeRows_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCycle.closeRows_isLocallyRupert
+/-- info: 'MinimalityExtra.LargeCycle.view_outline' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeCycle.view_outline

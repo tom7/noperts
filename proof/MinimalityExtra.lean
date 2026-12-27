@@ -12393,6 +12393,80 @@ def LargeCoefficientOnAShortEdgeIsLocallyRupert : Prop :=
 
 end LargeCoefficientOnAShortEdge
 
+section LargeCoefficientsInACycle
+
+open scoped RealInnerProductSpace
+
+/-- **Three large coefficients in a cycle, with right angles at the tip.** The solid is `tipAndTwoTriangles p q`, where `p 0`, `p 1`, `p 2` are perpendicular to each other and have any lengths. It has ten faces: the nine of `HasFacesAroundTheTip`, and the triangle `A 0`, `A 1`,
+`A 2` with `A l = ∑ m, q l m • p m`, in the plane `∑ m, H m * v m = 1`. `π` is any order of the indices. Suppose for simplicity that it is the identity. The indices are modulo `3`, and `R l = ∑ m, q l m - 1`. The conditions are:
+- `c (l + 1) * R l ≤ q l (l + 1) - 1` for all `l`. In particular the three coefficients `q 0 1`, `q 1 2`, `q 2 0` are larger than `1`.
+- The coefficients `q 1 0`, `q 2 1`, `q 0 2` are at most `1`.
+- The sum of the three numbers `⟪p l, p l⟫ * (q (l + 1) l - q l l)` is positive.
+
+Then the solid is locally Rupert. The other order of the cycle is given by an odd `π`.
+
+An example is `q = ![![1/4, 5/4, 1/2], ![3/4, 1/4, 7/4], ![2, 1/2, 3/4]]` with `c = ![1/4, 1/7, 1/3]` and `H = ![1/5, 3/5, 2/5]`. The numbers `c (l + 1) * R l` are `1/7`, `7/12`, `9/16`, and the numbers `q l (l + 1) - 1` are `1/4`, `3/4`, `1`. The last condition is
+`⟪p 2, p 2⟫ < 2 * ⟪p 0, p 0⟫ + ⟪p 1, p 1⟫`. So the solid is locally Rupert for three edges of length `1`.
+
+Why: This is `LargeCoefficientsInACycleIsLocallyRupert` for right angles. The product of `A (l + 1) - A l` with `p l` is `⟪p l, p l⟫ * (q (l + 1) l - q l l)`. -/
+def LargeCoefficientsInACycleAtARightAngledTipIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) → (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) →
+    (∀ l, c (π (l + 1)) * (∑ m, q (π l) m - 1) ≤ q (π l) (π (l + 1)) - 1) → (∀ l, q (π (l + 1)) (π l) ≤ 1) →
+    0 < ∑ l, ⟪p (π l), p (π l)⟫ * (q (π (l + 1)) (π l) - q (π l) (π l)) → IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **Three large coefficients in a cycle, if no angle at the tip is obtuse.** This is more general than `LargeCoefficientsInACycleAtARightAngledTipIsLocallyRupert`: The products `⟪p l, p m⟫` need not be zero, they are only not negative. The coefficient `q (l + 1) l` can be a
+little larger than `1`: The condition is `q (l + 1) l - 1 ≤ c l * R (l + 1)`. The last condition says that the sum of the products of `A (l + 1) - A l` with `p l` is positive. Here `π` is the identity again.
+
+An example is the matrix `q` of `LargeCoefficientsInACycleAtARightAngledTipIsLocallyRupert` with perpendicular edges of length `1`, or with edges that have nearly the length `1` and angles slightly smaller than 90 degrees.
+
+Why: Suppose that the solid is not locally Rupert. Then `∑ l, c l ≤ 1`, by `ThreeStripsAtTheTipIsLocallyRupert`. Let `w = ∑ l, c l • p l` and `s = 1 - ∑ l, c l`. The three edges of the triangle `A 0`, `A 1`, `A 2` close up. So we take one view for each edge, and add the three
+comparisons.
+- For the edge from `A l` to `A (l + 1)`, let `v l = w + s • p l`. The signs of the faces show that the outline is the quadrilateral `p (l + 1)`, `p l`, `A (l + 1)`, `A l` (for a view next to `v l`). For this the lengths and angles do not matter.
+- `q l (l + 1) > 1`, so `A l - p (l + 1)` is a positive combination of the `p m`, and so is `v l`. So `A l` is higher than `p (l + 1)`. There is not one hill, so one diagonal is higher than the other one. This must be the diagonal from `p l` to `A l`. So `A (l + 1)` is not higher
+than `A l`: `⟪A (l + 1) - A l, v l⟫ ≤ 0`.
+- Add the three inequalities. The sum of the three differences `A (l + 1) - A l` is zero, so `w` cancels. What remains is `s * ∑ l, ⟪A (l + 1) - A l, p l⟫ ≤ 0`. This contradicts the last condition if `s` is positive.
+- If `s = 0`, then all three views are `w`. The heights of `p 0`, `p 1`, `p 2` are equal by the same comparisons, and no `A l` is higher than they are. But `A l` is higher than `p (l + 1)`. -/
+def LargeCoefficientsInACycleIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) → (∀ l m, 0 ≤ ⟪p l, p m⟫) →
+    (∀ l, c (π (l + 1)) * (∑ m, q (π l) m - 1) ≤ q (π l) (π (l + 1)) - 1) → (∀ l, q (π (l + 1)) (π l) - 1 ≤ c (π l) * (∑ m, q (π (l + 1)) m - 1)) →
+    0 < ∑ l, ⟪∑ m, q (π (l + 1)) m • p m - ∑ m, q (π l) m • p m, p (π l)⟫ → IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **The sum over the three edges of the second triangle.** As in `LargeCoefficientsInACycleIsLocallyRupert`, but the large coefficients can be any numbers larger than `1`, and the other three outside the diagonal are at most `1`. Let `y l` be the smaller one of `c (l + 2)` and
+`(q (l + 1) (l + 2) - 1) / R (l + 1)`. If the solid is not locally Rupert, then `(1 - ∑ l, c l) * ∑ l, ⟪A (l + 1) - A l, p l⟫ + ∑ l, (c (l + 2) - y l) * ⟪A (l + 1) - A l, p l - p (l + 2)⟫ ≤ 0`. Here `π` is the identity.
+
+An example is the matrix `q` of `LargeCoefficientsInACycleAtARightAngledTipIsLocallyRupert` with perpendicular edges. There `y l = c (l + 2)`, and the inequality says `2 * ⟪p 0, p 0⟫ + ⟪p 1, p 1⟫ ≤ ⟪p 2, p 2⟫`.
+
+Why: Take the same outlines as in `LargeCoefficientsInACycleIsLocallyRupert`, but at the views `v l = c (l + 1) • p (l + 1) + y l • p (l + 2) + (1 - c (l + 1) - y l) • p l`. With `y l` in the place of `c (l + 2)`, the outline exists also if `q (l + 1) (l + 2)` is close to `1`. Add the
+three inequalities `⟪A (l + 1) - A l, v l⟫ ≤ 0`. -/
+def SumOfHeightsForLargeCoefficientsInACycle : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) → (∀ l m, 0 ≤ ⟪p l, p m⟫) →
+    (∀ l, 1 < q (π l) (π (l + 1))) → (∀ l, q (π (l + 1)) (π l) ≤ 1) → ¬ IsLocallyRupert (tipAndTwoTriangles p q) →
+    (1 - ∑ l, c l) * ∑ l, ⟪∑ m, q (π (l + 1)) m • p m - ∑ m, q (π l) m • p m, p (π l)⟫ +
+      ∑ l, (c (π (l + 2)) - min (c (π (l + 2))) ((q (π (l + 1)) (π (l + 2)) - 1) / (∑ m, q (π (l + 1)) m - 1))) * ⟪∑ m, q (π (l + 1)) m • p m - ∑ m, q (π l) m • p m, p (π l) - p (π (l + 2))⟫ ≤ 0
+
+/-- **Three large coefficients in a cycle, with three cases for each edge.** The angles at the tip are right angles. The coefficients `q l (l + 1)` are larger than `1`, the coefficients `q (l + 1) l` are at most `1`, and the sum of the numbers `⟪p l, p l⟫ * (q (l + 1) l - q l l)` is
+positive (`π` is the identity). Also `∑ l, c l ≠ 1`. Suppose that for each `l` one of these is true:
+- `q (l + 1) (l + 2)` is not close to `1`: `c (l + 2) * R (l + 1) ≤ q (l + 1) (l + 2) - 1`.
+- `A (l + 1)` is not lower than `A l` in the direction `p l - p (l + 2)`.
+- `H (l + 2) ≤ H l`, and `A l` is higher than the tip in the direction `p (l + 2) - p l`.
+
+Then the solid is locally Rupert. If the first case is true for all `l`, this is `LargeCoefficientsInACycleAtARightAngledTipIsLocallyRupert`.
+
+An example is `q = ![![1/4, 5/4, 1/4], ![1/2, 1/4, 5/4], ![3/2, 1, 1/2]]` with `c = ![1/3, 1/4, 1/4]`, `H = ![0, 2/3, 2/3]` and three edges of length `1`. The first case is true for `l = 0` and `l = 2`. For `l = 1` it is false: `c 0 * R 2 = 2/3` and `q 2 0 - 1 = 1/2`. The second
+case is also false for `l = 1`, but the third one is true.
+
+Why: If the third case is true for some `l` and the second one is not, look nearly along the edge from `p l` to `p (l + 2)`, in the direction `s • p (l + 2) - p l` for `s = 1` or `s` slightly smaller than `1`. After a small tilt the outline has the corners `0`, `p (l + 1)`, `A l`,
+`A (l + 1)`, `p (l + 2)`. The heights go up from the tip over `p (l + 1)` and `A l` to `A (l + 1)`, where the first two are nearly equal, and `p (l + 2)` is higher than the tip. So there is one hill, and the solid is locally Rupert. Otherwise no term of the second sum in
+`SumOfHeightsForLargeCoefficientsInACycle` is negative, and the first term is positive, a contradiction. -/
+def LargeCoefficientsInACycleWithThreeCasesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) → (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) →
+    (∀ l, 1 < q (π l) (π (l + 1))) → (∀ l, q (π (l + 1)) (π l) ≤ 1) → ∑ l, c l ≠ 1 → 0 < ∑ l, ⟪p (π l), p (π l)⟫ * (q (π (l + 1)) (π l) - q (π l) (π l)) →
+    (∀ l, c (π (l + 2)) * (∑ m, q (π (l + 1)) m - 1) ≤ q (π (l + 1)) (π (l + 2)) - 1 ∨
+      ⟪p (π (l + 2)), p (π (l + 2))⟫ * (q (π (l + 1)) (π (l + 2)) - q (π l) (π (l + 2))) ≤ ⟪p (π l), p (π l)⟫ * (q (π (l + 1)) (π l) - q (π l) (π l)) ∨
+      H (π (l + 2)) ≤ H (π l) ∧ q (π l) (π l) * ⟪p (π l), p (π l)⟫ < q (π l) (π (l + 2)) * ⟪p (π (l + 2)), p (π (l + 2))⟫) → IsLocallyRupert (tipAndTwoTriangles p q)
+
+end LargeCoefficientsInACycle
+
 section TwoNeighboringOutlines
 
 open scoped RealInnerProductSpace
