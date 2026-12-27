@@ -1,31 +1,27 @@
 module
-
+public import Minimality.SignCore.Core08
 public import Minimality.Type08S.C2K20D
-public import Minimality.Type08SAT.Top
 
 @[expose] public section
 
 /-!
-# Type 08: the right prisms over a quadrilateral
+# Type 08: the exceptions of the core
 
-`prism_rupert` is `k20_prism3` with the hypotheses read off the facets: a base quadrilateral `d p e q` in the plane with normal `N`,
-three legs `a - d`, `b - p`, `c - q`, each orthogonal to the two sides `p - d`, `q - d`.  `NotPrism` says that a type 08 solid is
-not a right prism over `0123`, `0245` or `2356`: this is the hypothesis of the SAT core.
+They are the right prisms over the quadrilaterals `0123`, `0245` and `2356`.  `prism_rupert` is `k20_prism3` with the hypotheses read off
+the facets: a base quadrilateral `d p e q` in the plane with normal `N`, and three legs `a - d`, `b - p`, `c - q`, each orthogonal to the
+two sides `p - d`, `q - d`.
 -/
 
 set_option autoImplicit false
 open scoped RealInnerProductSpace
 open Finset
-open Minimality Minimality.H21
-
-open Minimality.SignSAT
-attribute [local instance] Minimality.H08.SAT.shape Minimality.H08.SAT.ruleData Minimality.H08.SAT.tieData
+open Minimality.SignCore
 namespace Minimality.H08.SAT
 
 /-- Cramer for `v` in the basis `a, b, n`, dotted with `w`. -/
 private theorem cramer_dot (a b n v w : ℝ³) :
     det3 a b n * ⟪v, w⟫ = det3 v b n * ⟪a, w⟫ + det3 a v n * ⟪b, w⟫ + det3 a b v * ⟪n, w⟫ := by
-  simp only [det3_expand, inn3]; ring
+  simp only [det3_expand, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]; ring
 
 /-- A vector orthogonal to `a` and `b` is a multiple of `n`, if `n` is too and `a, b, n` are independent. -/
 private theorem leg_smul {a b n v : ℝ³} (hD : det3 a b n ≠ 0) (ha : ⟪n, a⟫ = 0) (hb : ⟪n, b⟫ = 0) (h1 : ⟪a, v⟫ = 0)
@@ -46,7 +42,7 @@ private theorem leg_smul {a b n v : ℝ³} (hD : det3 a b n ≠ 0) (ha : ⟪n, a
 
 /-- **A right prism over the quadrilateral `d p e q`** with legs at `d`, `p`, `q` has an inward motion.  `N`, `NC`, `NB` are normals of the
 facets that hold the base, the side `d p`, and the side `p e`. -/
-theorem prism_rupert {d p q e a b c N NC NB : ℝ³} (h0 : det3 (p - d) (q - d) (a - d) ≠ 0)
+theorem prism_rupert {d p q e a b c N NC NB : ℝ³} (hD : det3 (p - d) (q - d) N ≠ 0)
     (n1 : ⟪N, p - d⟫ = 0) (n2 : ⟪N, q - d⟫ = 0) (n3 : ⟪N, e - d⟫ = 0)
     (l1 : ⟪N, a - d⟫ < 0) (l2 : ⟪N, b - p⟫ < 0) (l3 : ⟪N, c - q⟫ < 0)
     (c1 : ⟪NC, p - d⟫ = 0) (c2 : ⟪NC, q - d⟫ < 0) (c3 : ⟪NC, e - d⟫ < 0)
@@ -55,18 +51,14 @@ theorem prism_rupert {d p q e a b c N NC NB : ℝ³} (h0 : det3 (p - d) (q - d) 
     (q1 : ⟪p - d, c - q⟫ = 0) (q2 : ⟪q - d, c - q⟫ = 0) : HasInwardMotion ({d, p, q, e, a, b, c} : Finset ℝ³) := by
   have hN : ⟪N, N⟫ ≠ 0 := fun h => by rw [inner_self_eq_zero.mp h] at l1; simp at l1
   have hNp : 0 < ⟪N, N⟫ := lt_of_le_of_ne real_inner_self_nonneg (Ne.symm hN)
-  have hD : det3 (p - d) (q - d) N ≠ 0 := fun h => h0 (by
-    have := det_perp (p - d) (q - d) (a - d) N n1 n2
-    rw [h, zero_mul] at this
-    exact (mul_eq_zero.mp this).resolve_right hN)
   set D := det3 (p - d) (q - d) N with hDd
   -- the base point `e` in the basis of the two sides
   set β := det3 (e - d) (q - d) N / D with hβ
   set γ := det3 (p - d) (e - d) N / D with hγ
   have e0 : det3 (p - d) (q - d) (e - d) = 0 := by
-    have := det_perp (p - d) (q - d) (e - d) N n1 n2
-    rw [n3, mul_zero] at this
-    exact (mul_eq_zero.mp this).resolve_right hN
+    have := cramer_dot (p - d) (q - d) (e - d) N N
+    rw [real_inner_comm N (p - d), n1, real_inner_comm N (q - d), n2, real_inner_comm N (e - d), n3] at this
+    exact (mul_eq_zero.mp (this.trans (by ring))).resolve_right hN
   have ew : ∀ w : ℝ³, ⟪e - d, w⟫ = β * ⟪p - d, w⟫ + γ * ⟪q - d, w⟫ := fun w => by
     have := cramer_dot (p - d) (q - d) N (e - d) w
     rw [e0, zero_mul, add_zero, ← hDd] at this
@@ -108,48 +100,52 @@ theorem prism_rupert {d p q e a b c N NC NB : ℝ³} (h0 : det3 (p - d) (q - d) 
 
 variable {x : Fin 7 → ℝ³}
 
-/-- The six products of a right prism with base sides `x p - x 2`, `x q - x 2` and legs `x a - x 2`, `x b - x p`, `x c - x q`. -/
-def PrismAt (x : Fin 7 → ℝ³) (p q a b c : Fin 7) : Prop :=
-  ⟪x p - x 2, x a - x 2⟫ = 0 ∧ ⟪x q - x 2, x a - x 2⟫ = 0 ∧ ⟪x p - x 2, x b - x p⟫ = 0 ∧ ⟪x q - x 2, x b - x p⟫ = 0 ∧
-  ⟪x p - x 2, x c - x q⟫ = 0 ∧ ⟪x q - x 2, x c - x q⟫ = 0
-
-/-- Not a right prism over `0123`, `0245` or `2356`. -/
-def NotPrism (x : Fin 7 → ℝ³) : Prop :=
-  ¬ PrismAt x 0 3 5 4 6 ∧ ¬ PrismAt x 0 5 3 1 6 ∧ ¬ PrismAt x 3 5 0 1 4
-
-/-- `prism_rupert` for the labels of a facet structure. -/
-private theorem prismAt_rupert (F : S0xFac 7 f08 x) {p q e a b c : Fin 7} (A C B : Fin 7)
-    (h0 : det3 (x p - x 2) (x q - x 2) (x a - x 2) ≠ 0) (h : PrismAt x p q a b c)
-    (hA : 2 ∈ f08 A ∧ p ∈ f08 A ∧ q ∈ f08 A ∧ e ∈ f08 A ∧ a ∉ f08 A ∧ b ∉ f08 A ∧ c ∉ f08 A)
-    (hC : 2 ∈ f08 C ∧ p ∈ f08 C ∧ q ∉ f08 C ∧ e ∉ f08 C) (hB : p ∈ f08 B ∧ e ∈ f08 B ∧ 2 ∉ f08 B ∧ q ∉ f08 B)
-    (hu : (univ : Finset (Fin 7)) = {2, p, q, e, a, b, c}) : HasInwardMotion (univ.image x) := by
-  have z : ∀ {t i j : Fin 7}, i ∈ f08 t → j ∈ f08 t → ⟪F.N t, x i - x j⟫ = 0 := fun {t i j} hi hj => by
-    rw [← F.hN, F.zero t i hi, F.zero t j hj, sub_self]
-  have n : ∀ {t i j : Fin 7}, i ∉ f08 t → j ∈ f08 t → ⟪F.N t, x i - x j⟫ < 0 := fun {t i j} hi hj => by
-    rw [← F.hN, F.zero t j hj, sub_zero]; exact F.neg t i hi
-  obtain ⟨a1, a2, p1, p2, q1, q2⟩ := h
-  obtain ⟨A2, Ap, Aq, Ae, Aa, Ab, Ac⟩ := hA
-  obtain ⟨C2, Cp, Cq, Ce⟩ := hC
-  obtain ⟨Bp, Be, B2, Bq⟩ := hB
-  have := prism_rupert h0 (z Ap A2) (z Aq A2) (z Ae A2) (n Aa A2) (n Ab Ap) (n Ac Aq) (z Cp C2) (n Cq C2) (n Ce C2)
-    (z Be Bp) (n B2 Bp) (n Bq Bp) a1 a2 p1 p2 q1 q2
+/-- `prism_rupert` for the vertices of a solid of type 08. The base is the face `t`. The faces `s` and `r` hold its sides `d p` and `p e`. -/
+private theorem prism_of_solid {N : ℕ → ℝ³} (hS : Solid faces (extend x) N) {d p q e a b c : Fin 7} (t s r : ℕ)
+    (ht : (face faces t).has d ∧ (face faces t).has p ∧ (face faces t).has q ∧ (face faces t).has e ∧ (face faces t).turn p d q ≠ 0 ∧
+      (face faces t).has a = false ∧ (face faces t).has b = false ∧ (face faces t).has c = false)
+    (hs : (face faces s).has d ∧ (face faces s).has p ∧ (face faces s).has q = false ∧ (face faces s).has e = false)
+    (hr : (face faces r).has p ∧ (face faces r).has e ∧ (face faces r).has d = false ∧ (face faces r).has q = false)
+    (hu : (univ : Finset (Fin 7)) = {d, p, q, e, a, b, c})
+    (a1 : ⟪x p - x d, x a - x d⟫ = 0) (a2 : ⟪x q - x d, x a - x d⟫ = 0) (b1 : ⟪x p - x d, x b - x p⟫ = 0) (b2 : ⟪x q - x d, x b - x p⟫ = 0)
+    (c1 : ⟪x p - x d, x c - x q⟫ = 0) (c2 : ⟪x q - x d, x c - x q⟫ = 0) : HasInwardMotion (univ.image x) := by
+  obtain ⟨td, tp, tq, te, turn, ta, tb, tc⟩ := ht
+  obtain ⟨sd, sp, sq, se⟩ := hs
+  obtain ⟨rp, re, rd, rq⟩ := hr
+  have z := hS.inner_eq_zero
+  have n := hS.inner_neg
+  have hD : det3 (x p - x d) (x q - x d) (N t) ≠ 0 := by
+    have h := hS.turn tp td tq
+    rw [extend_fin, extend_fin, extend_fin] at h
+    intro h0
+    refine turn (h.symm.trans ?_)
+    rw [show det3 (x p - x d) (x p - x q) (N t) = -det3 (x p - x d) (x q - x d) (N t) by simp only [det3_expand, PiLp.sub_apply]; ring, h0, neg_zero, sign_zero]
+  have := prism_rupert hD (z t p d tp td) (z t q d tq td) (z t e d te td) (n t a d ta td) (n t b p tb tp) (n t c q tc tq) (z s p d sp sd)
+    (n s q d sq sd) (n s e d se sd) (z r e p re rp) (n r d p rd rp) (n r q p rq rp) a1 a2 b1 b2 c1 c2
   rw [hu]
   simpa [Finset.image_insert] using this
 
-/-- **A type 08 solid that is a right prism over one of its quadrilaterals has an inward motion.** -/
-theorem hasInwardMotion_of_prism (F : S0xFac 7 f08 x) (hD : det3 (x 0 - x 2) (x 5 - x 2) (x 3 - x 2) ≠ 0)
-    (h : ¬ NotPrism x) : HasInwardMotion (univ.image x) := by
-  have s1 : ∀ u v w : ℝ³, det3 u v w = -det3 u w v := fun u v w => by simp only [det3_expand]; ring
-  have s2 : ∀ u v w : ℝ³, det3 u v w = -det3 w v u := fun u v w => by simp only [det3_expand]; ring
-  unfold NotPrism at h
-  by_cases h1 : PrismAt x 0 3 5 4 6
-  · exact prismAt_rupert F (e := 1) 0 2 1 (by rw [s1]; exact neg_ne_zero.mpr hD) h1 (by decide) (by decide) (by decide)
-      (by decide)
-  by_cases h2 : PrismAt x 0 5 3 1 6
-  · exact prismAt_rupert F (e := 4) 2 0 1 hD h2 (by decide) (by decide) (by decide) (by decide)
-  by_cases h3 : PrismAt x 3 5 0 1 4
-  · exact prismAt_rupert F (e := 6) 5 0 3 (by rw [s2]; exact neg_ne_zero.mpr hD) h3
-      (by decide) (by decide) (by decide) (by decide)
-  · exact absurd ⟨h1, h2, h3⟩ h
+/-- **The exceptions have an inward motion.** -/
+theorem hasInwardMotion_of_exception {N : ℕ → ℝ³} (hS : Solid faces (extend x) N) :
+    ∀ c ∈ exceptions, c.Holds (vec (extend x) N) → HasInwardMotion (univ.image x) := by
+  simp only [exceptions, List.forall_mem_cons, List.not_mem_nil, false_implies, implies_true, and_true, Condition.Holds,
+    isZero_iff, Key.val]
+  have left {a b c d : Fin 7} (h : ⟪x a - x b, x c - x d⟫ = 0) : ⟪x b - x a, x c - x d⟫ = 0 := by rw [← neg_sub (x a), inner_neg_left, h, neg_zero]
+  have right {a b c d : Fin 7} (h : ⟪x a - x b, x c - x d⟫ = 0) : ⟪x a - x b, x d - x c⟫ = 0 := by rw [← neg_sub (x c), inner_neg_right, h, neg_zero]
+  have swap {a b c d : Fin 7} (h : ⟪x a - x b, x c - x d⟫ = 0) : ⟪x c - x d, x a - x b⟫ = 0 := by rwa [real_inner_comm]
+  refine ⟨?_, ?_, ?_⟩
+  · rintro ⟨h1, h2, h3, h4, h5, h6⟩
+    exact prism_of_solid hS (d := 2) (p := 0) (q := 3) (e := 1) (a := 5) (b := 4) (c := 6) 0 2 1 (by decide) (by decide) (by decide) (by decide)
+      (right h2) (left (right h5)) (right h1) (left (right (swap h4))) (right h3) (left (right h6))
+  · rintro ⟨h1, h2, h3, h4, h5, h6⟩
+    exact prism_of_solid hS (d := 2) (p := 0) (q := 5) (e := 4) (a := 3) (b := 1) (c := 6) 2 0 1 (by decide) (by decide) (by decide) (by decide)
+      (right h3) (left (right (swap h5))) (right (swap h1)) (left (right (swap h2))) (right h4) (left (right h6))
+  · rintro ⟨h1, h2, h3, h4, h5, h6⟩
+    exact prism_of_solid hS (d := 2) (p := 3) (q := 5) (e := 6) (a := 0) (b := 1) (c := 4) 5 0 3 (by decide) (by decide) (by decide) (by decide)
+      (left (swap h1)) (left (swap h2)) (left (swap h3)) (left (swap h4)) (left h5) (left h6)
+
+/-- **Type 08: every realizing solid has an inward motion**, with no hypothesis on its position. -/
+theorem hasInwardMotion_type08 {x : Fin 7 → ℝ³} (hR : RealizesFaces x (sevenTypeFaces 7)) : HasInwardMotion (univ.image x) :=
+  hasInwardMotion_of_exceptions hasInwardMotion_of_exception hR
 
 end Minimality.H08.SAT

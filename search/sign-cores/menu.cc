@@ -124,7 +124,8 @@ std::vector<Relation> AllRelations(const SolidType &type,
     for (const auto &[c, d] : pairs) {
       const bool known = InFace(a, b);
       const bool lines = a >= NORMAL && b >= NORMAL;
-      const bool common = a >= NORMAL && c == a && std::pair(a, b) <= std::pair(c, d);
+      const bool common =
+        a >= NORMAL && c == a && std::pair(a, b) <= std::pair(c, d);
       if (level < 2 && !known && !common && !(lines && c == a)) continue;
       if (level < 1 && !known) continue;
       const bool split = level >= 4 && b < NORMAL && a < NORMAL &&
@@ -146,8 +147,8 @@ std::vector<Relation> AllRelations(const SolidType &type,
   }
 
   if (level < 3) return relations;
-  // Cramer's rule in the plane of a face: with f = <n, .> only the terms for the
-  // last two vectors are not zero.
+  // Cramer's rule in the plane of a face: with f = <n, .> only the terms for
+  // the last two vectors are not zero.
   for (int n : normals)
     for (int e = 0; e < NUM_EDGES; e++)
       for (int f = e + 1; f < NUM_EDGES; f++)

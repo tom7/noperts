@@ -1,1 +1,5 @@
 *.core
+*.pool
+*.cnf
+*.lrat
+*.hints

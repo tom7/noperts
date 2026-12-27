@@ -42,8 +42,8 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   tower positions it leaves out (`H18.SAT.hasInwardMotion_of_towerPos`, Theorem E*).
 * Types 09 and 20: a sign core (`SignCore/`), with no position left out
   (`H09.SAT.hasInwardMotion_type09`, `H20.SAT.hasInwardMotion_type20`).
-* Type 08: one sign-matrix SAT core (`Type08SAT/`), and the right prisms over a
-  quadrilateral by `Type08Sp.C2.k20_prism3` (`Prism08`).
+* Type 08: a sign core (`H08.SAT.hasInwardMotion_type08`), and by hand the right prisms over a
+  quadrilateral by `Type08Sp.C2.k20_prism3` (`H08.SAT.prism_rupert`).
 * Type 16: one sign-matrix SAT core (`H16.SAT.core16One`), and by hand the
   solids it leaves out (`H16.SAT.hasInwardMotion_PL_le`: the Slide Lemma and split
   leaves).  Entry: `H16.SAT.hasInwardMotion_type16`, at every metric.
@@ -60,7 +60,7 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   `H29.type29_K1_OB6_false` (`Type29/Main.lean`).  Entry:
   `H29K.SAT.hasInwardMotion_type29`.
 
-The SAT cores of types 08, 16, 21, 24 and 29 are tied to the geometry by
+The SAT cores of types 16, 21, 24 and 29 are tied to the geometry by
 the shared bridge `SignSAT/`.  Some modules named after types 08, 16, 21 and 29
 hold general lemmas and definitions; the module table lists them.
 
@@ -346,14 +346,13 @@ checks an LRAT proof that the clauses have no satisfying assignment.
 | `SATRow`, `SATTree` | certificate rows packed into naturals; search trees for the route tables |
 | `SATBlocks` | the tactic `decide_blocks`: row checks 25 at a time, to bound kernel memory |
 | `LexCellBase` | the lexicographic cell certificate: a cycle that passes the tilt tests with one peak of the lexicographic depths makes the solid Rupert (`LexCell`, `hasInwardMotion_of_lexCell`) |
-| `Type08SAT/*` | type 08: data, one core (`ChkEIGHT*`, `LratEIGHT`, `LinkEIGHT`), the right prisms (`Prism08`), and `Main08` (`hasInwardMotion_of_realizes08`) |
 | `Type16SAT/*` | type 16: data, one core (`ChkONEH*`, `LratONEH`, `LinkONEH`: `core16One`), the solids it leaves out (`PLSlide16`, `ResW16`, `ResA16`), and `Main16` (`hasInwardMotion_type16`) |
 | `Type21SAT/*` | type 21: data and certificates; `Main` (`type21_hasInwardMotion`) |
 | `Type24SAT/*` | type 24 off the obtuse corner: data; `Type24SAT/K24`: one core (`ChkALL*`, `LinkALL`), the strata its class clauses exclude (`Par*`, `StrS2`, `Cube5`), and `OffOB1` (`T24.hasInwardMotion_offOB1`) |
-| `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 08, 16, 21, 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`); each type gives its data in `Shape` and `RuleData` |
+| `SignSAT/*` | the bridge from sign-matrix SAT cores to geometry, shared by types 16, 21, 24 and 29: semantics, orientations, rules, tie views, class clauses (`ClassDec`); each type gives its data in `Shape` and `RuleData` |
 | `Type29SAT/*`, `Type29/SAT`, `Type29/KSAT` | type 29: data, and the single core (`Type29/KSAT/*ONEN*`, assembled in `KSAT/OneFinal`) |
 
-Types 02, 09, 18 and 20 have a *sign core* (`SignCore/`), which needs neither Boolean variables nor
+Types 02, 08, 09, 18 and 20 have a *sign core* (`SignCore/`), which needs neither Boolean variables nor
 clauses for the geometry.  The atoms are real numbers of the solid: inner
 products, determinants, and inner products of cross products of its edges and
 normals.  A constraint is a relation between them (a sum around a triangle,
@@ -373,7 +372,7 @@ hand.
 | `SignCore/Check` | the checker and its soundness (`check`, `check_sound`) |
 | `SignCore/Main` | the orientation of the faces, and the theorem for a type (`hasInwardMotion_of_core`, `hasInwardMotion_of_core_except`) |
 | `SignCore/Core*` | the cores, written by `search/sign-cores`, with `hasInwardMotion_type09` and `hasInwardMotion_type20` |
-| `SignCore/Type02`, `SignCore/Type18` | the exceptions of these cores by hand, and `hasInwardMotion_type02`, `hasInwardMotion_type18` |
+| `SignCore/Type02`, `SignCore/Type08`, `SignCore/Type18` | the exceptions of these cores by hand, and `hasInwardMotion_type02`, `hasInwardMotion_type08`, `hasInwardMotion_type18` |
 
 The imports of the proof go through `MathlibSubset.lean` (at the root of
 `proof/`), a list of the Mathlib modules it needs, in place of `import Mathlib`.

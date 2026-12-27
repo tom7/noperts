@@ -14,22 +14,28 @@ solid. It has
 
 The checker is `proof/Minimality/SignCore/Check.lean`.
 
-* `search.exe` finds a core. It is a SAT solver in which a variable has three
-  values and the relations propagate by themselves; relations and leaves enter
-  only when the current signs violate them. Then it leaves out constraints and
-  solves again, as long as the core gets smaller. The result depends only on the
-  arguments.
+* `search.exe` collects a pool of relations and leaves that together exclude all
+  signs. It is a SAT solver in which a variable has three values and the
+  relations propagate by themselves; relations and leaves enter only when the
+  current signs violate them.
+* `refine.exe` makes a core from the pool. It gives relations and leaves to the
+  SAT solver cadical, whose proof becomes the lemmas. Then it tries again without
+  some of them and with others from the pool, as long as the core gets smaller.
+  cadical is part of the Lean toolchain; the makefile finds it with `elan`.
 * `write.exe` works out the steps of each lemma and writes the Lean file.
 * `sign-cores_test.exe` compares the relations and the rules for the names of the
   numbers with random solids of every type.
 
-`make core09` finds the core of type 09 and writes
-`proof/Minimality/SignCore/Core09.lean`, and likewise for the other types.
+`make core09` runs the three programs for type 09 and writes
+`proof/Minimality/SignCore/Core09.lean`, and likewise for the other types. The
+same hints and the same version of cadical give the same file.
 
 `hints/NN.txt` says where the search for type NN starts: `view` and `split` lines
 are directions that are good to look along, for plain and split leaves; `r` lines
-are relations that are likely to be useful; `c` lines are the exceptions, sets of
-signs for which the core claims nothing. The checker doesn't depend on these
-files. In them and in the cores, 0 to 20 are the edges `ab` with `a < b` in
+are relations from an earlier core; `c` lines are the exceptions, sets of signs
+for which the core claims nothing. The checker doesn't depend on these files. The
+search also works without the `r` lines, but it takes longer and the core is
+larger. `make hints09` replaces them by the relations of the core that is there.
+In these files and in the cores, 0 to 20 are the edges `ab` with `a < b` in
 lexicographic order, `32 + t` is the normal of face `t`, a pair is a cross
 product, and `-1` stands for no second factor.

@@ -233,7 +233,8 @@ Quantity Algebra::DetEdges(std::array<int, 3> e) {
   }
 
   const Direction dir = Cross(standard[0], standard[1]);
-  if (dir.sign != 2) return Times(ratio * dir.sign, Dot(dir.basis, standard[2]));
+  if (dir.sign != 2)
+    return Times(ratio * dir.sign, Dot(dir.basis, standard[2]));
   return Atom({.kind = AtomKey::DET,
       .v = {standard[0], standard[1], standard[2]}}, ratio);
 }

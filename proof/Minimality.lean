@@ -14,7 +14,7 @@ public import Minimality.ResS37
 public import Minimality.WallEdges
 public import Minimality.Type21SAT.Main
 public import Minimality.Type29.KSAT.OneFinal
-public import Minimality.Type08SAT.Main08
+public import Minimality.SignCore.Type08
 public import Minimality.Type16UW
 public import Minimality.Type16GenA
 public import Minimality.Type16SAT.Main16
@@ -360,7 +360,7 @@ Where the hard types are closed (each proof is complete):
   that it leaves out (`Minimality.H02.SAT.hasInwardMotion_of_rectPos`, the corner wedge).
 * Type 18: a sign core (`Minimality.H18.SAT.hasInwardMotion_type18`), and by hand the tower positions that
   it leaves out (`Minimality.H18.SAT.hasInwardMotion_of_towerPos`, Theorem E*).
-* Type 08: one sign-matrix SAT core (`Minimality.H08.SAT.hasInwardMotion_type08`), and the right prisms over a
+* Type 08: a sign core (`Minimality.H08.SAT.hasInwardMotion_type08`), and the right prisms over a
   quadrilateral by `Minimality.Type08Sp.C2.k20_prism3`.
 * Type 16: one sign-matrix SAT core (`Minimality.H16.SAT.core16One`), and by hand the solids it leaves out
   (the Slide Lemma and split leaves, `Minimality.H16.SAT.hasInwardMotion_PL_le`).
@@ -558,7 +558,7 @@ theorem not_type24_closed {x : Fin 7 → ℝ³}
 theorem not_type08_closed {x : Fin 7 → ℝ³} (_hx : Function.Injective x)
     (hN : Minimality.IsFirstOrderNopert (Finset.univ.image x))
     (hR : Minimality.RealizesFaces x (Minimality.sevenTypeFaces 7)) : False :=
-  hN.2 (Minimality.H08.SAT.hasInwardMotion_of_realizes08 hR)
+  hN.2 (Minimality.H08.SAT.hasInwardMotion_type08 hR)
 
 /-- **A first-order nopert with at most 7 points and a non-triangular face has type 29.** The case split
 into the 29 non-simplicial types (section comment above), except for type 29. -/
@@ -624,8 +624,8 @@ theorem type29_of_not_hasInwardMotion (V : Finset ℝ³) (hcard : V.card ≤ 7)
     have hgen := noThreeCollinear_seven x hN hx
     exact quadPairPar07 hx hN rfl hR (Minimality.not_quadTripleRect_type07 hx hgen hR)
   · /-
-     type 08: closed (`not_type08_closed`): one SAT core for the solids that are not right prisms over a
-     quadrilateral (`Type08SAT/LinkEIGHT.lean`), the prism lemma for the others (`Type08SAT/Prism08.lean`) -/
+     type 08: closed (`not_type08_closed`): a sign core for the solids that are not right prisms over a
+     quadrilateral (`SignCore/Core08.lean`), the prism lemma for the others (`SignCore/Type08.lean`) -/
      exact not_type08_closed hx hN hR
 
   · -- type 09: closed by a sign core (`Minimality.H09.SAT.hasInwardMotion_type09`, SignCore/Core09):

@@ -7,7 +7,6 @@
 #include <cstdint>
 #include <cstdio>
 #include <format>
-#include <functional>
 #include <map>
 #include <optional>
 #include <string>
@@ -62,7 +61,6 @@ void Solver::GrowAtoms() {
       position.push_back(-1);
       level.push_back(-1);
       reason.push_back(-1);
-      unit.push_back(-1);
       seen.push_back(0);
     }
     clause_watches.emplace_back();
@@ -405,20 +403,6 @@ Solver::Explanation Solver::Explain(Fact f) const {
   LOG(FATAL) << "No explanation.";
 }
 
-// The constraint that says the fact, which doesn't depend on decisions.
-int Solver::UnitFor(Fact f) {
-  if (unit[f] >= 0) return unit[f];
-  const Explanation why = Explain(f);
-  std::vector<int> antecedents;
-  for (Fact g : why.facts) antecedents.push_back(UnitFor(g));
-  antecedents.push_back(reason[f]);
-  unit[f] = AddConstraint(
-      {.kind = Constraint::LEARNED,
-       .clause = {{.atom = f / 3, .signs = ALL_SIGNS & ~(1 << (f % 3))}},
-       .antecedents = antecedents});
-  return unit[f];
-}
-
 int Solver::LexSign(const Quantity *q, const int *scale, int n) const {
   // The signs that are possible so far, if all the previous ones are zero.
   for (int sign : {1, -1}) {
@@ -711,11 +695,8 @@ void Solver::Backtrack(int new_level) {
   relation_queue.clear();
 }
 
-bool Solver::Learn(const std::vector<Fact> &conflict, int constraint) {
+bool Solver::Learn(const std::vector<Fact> &conflict) {
   num_conflicts++;
-  // Constraints with the position of what they imply.
-  std::vector<std::pair<int, int>> used;
-  std::vector<int> units;
   std::vector<Fact> marked;
   int top = 0;
   for (Fact f : conflict) top = std::max(top, level[f]);
@@ -727,19 +708,13 @@ bool Solver::Learn(const std::vector<Fact> &conflict, int constraint) {
       seen[f] = 1;
       marked.push_back(f);
       Bump(f / 3);
-      if (level[f] == 0) {
-        units.push_back(UnitFor(f));
-      } else if (level[f] == top) {
-        open++;
-      }
+      if (level[f] > 0 && level[f] == top) open++;
     };
   for (Fact f : conflict) Mark(f);
-  used.emplace_back(INT_MAX, constraint);
 
   auto Resolve = [&](Fact f) {
       Constraint &c = constraints[reason[f]];
       c.activity += bump;
-      used.emplace_back(position[f], reason[f]);
       return Explain(f);
     };
 
@@ -771,22 +746,12 @@ bool Solver::Learn(const std::vector<Fact> &conflict, int constraint) {
         const Explanation why = Explain(f);
         for (Fact g : why.facts)
           if (seen[g] != 1 && level[g] != 0) redundant = false;
-        if (redundant) {
-          Resolve(f);
-          for (Fact g : why.facts)
-            if (level[g] == 0) Mark(g);
-        }
+        if (redundant) Resolve(f);
       }
       if (!redundant) facts.push_back(f);
     }
   }
   for (Fact f : marked) seen[f] = 0;
-
-  std::sort(used.begin(), used.end());
-  std::vector<int> antecedents = units;
-  for (const auto &[p, c] : used)
-    if (antecedents.empty() || antecedents.back() != c)
-      antecedents.push_back(c);
 
   int back = 0;
   std::vector<int> levels;
@@ -814,7 +779,7 @@ bool Solver::Learn(const std::vector<Fact> &conflict, int constraint) {
   }
   const int c = AddConstraint(
       {.kind = Constraint::LEARNED, .clause = clause,
-       .antecedents = antecedents, .activity = bump, .glue = glue});
+       .activity = bump, .glue = glue});
   if (clause.empty()) {
     refuted = true;
     return false;
@@ -887,7 +852,8 @@ bool Solver::Decide() {
       continue;
     }
     int others = allowed & ~phase[a];
-    if (others == allowed) others &= ~(NEG | POS) | ((rc.Byte() & 1) ? NEG : POS);
+    if (others == allowed)
+      others &= ~(NEG | POS) | ((rc.Byte() & 1) ? NEG : POS);
     // Exclude zero first.
     const int choice = (others & ZERO) ? ZERO : (others & -others);
     level_start.push_back(trail.size());
@@ -975,7 +941,7 @@ Solver::Result Solver::Solve(int64_t max_conflicts) {
       for (int s = 0; s < 3; s++)
         if (MakeFact(conflict_atom, s) != last)
           why.Add(MakeFact(conflict_atom, s));
-      if (!Learn(why.facts, reason[last])) return Result::UNSAT;
+      if (!Learn(why.facts)) return Result::UNSAT;
       continue;
     }
 
@@ -991,19 +957,4 @@ Solver::Result Solver::Solve(int64_t max_conflicts) {
     }
     if (!Decide()) return Result::SAT;
   }
-}
-
-std::vector<int> Solver::UsedConstraints() const {
-  std::vector<uint8_t> used(constraints.size(), 0);
-  std::vector<int> result;
-  // Constraints can come later than those that use them, so follow the
-  // antecedents.
-  const std::function<void(int)> Visit = [&](int c) {
-      if (used[c]) return;
-      used[c] = 1;
-      for (int a : constraints[c].antecedents) Visit(a);
-      result.push_back(c);
-    };
-  Visit((int)constraints.size() - 1);
-  return result;
 }

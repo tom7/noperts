@@ -2,7 +2,7 @@
 
 include ../common/common.mk
 
-default : search.exe write.exe tests
+default : search.exe refine.exe write.exe tests
 all : default
 
 TESTS := sign-cores_test
@@ -19,14 +19,28 @@ CC_LIB_OBJECTS=$(CC_LIB)/util.o $(CC_LIB)/arcfour.o $(CC_LIB)/base/logging.o $(C
 write.exe : write.o solid-type.o algebra.o menu.o $(CC_LIB)/bignum/big.o $(CC_LIB_OBJECTS)
 	$(CXX) $(CXXFLAGS) $^ -o $@ $(LFLAGS)
 
+refine.exe : refine.o $(OBJECTS) $(CC_LIB_OBJECTS)
+	$(CXX) $(CXXFLAGS) $^ -o $@ $(LFLAGS)
+
 search.exe : search.o $(OBJECTS) $(CC_LIB_OBJECTS)
 	$(CXX) $(CXXFLAGS) $^ -o $@ $(LFLAGS)
 
-# The core for a type: "make core09". The arguments are the menu level, the
-# rounds for each leaf, the number of starts and the rounds for each of them.
+# The core for a type: "make core09". The arguments of the search are the menu
+# level, the rounds for each leaf, and the number of starts.
 PROOF=../../proof/Minimality/SignCore
-SEARCH_ARGS=2 40 1 3000
+SEARCH_ARGS=2 40 1
+ROUNDS=3000
 
-core% : search.exe write.exe
-	./search.exe $* 1 $(SEARCH_ARGS) $*.core hints/$*.txt
+# cadical comes with Lean.
+CADICAL=$(dir $(shell cd ../../proof && elan which lean))cadical
+
+core% : search.exe refine.exe write.exe
+	./search.exe $* 1 $(SEARCH_ARGS) $*.pool hints/$*.txt
+	./refine.exe $*.pool $*.core 1 $(ROUNDS) $(CADICAL)
 	./write.exe $*.core $(PROOF)/Core$*.lean
+
+# Puts the relations of the core in the place of those in the hints.
+hints% :
+	grep -v '^r' hints/$*.txt > $*.hints
+	grep '^r' $*.core >> $*.hints
+	mv $*.hints hints/$*.txt
