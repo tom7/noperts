@@ -6,7 +6,7 @@ public import Minimality.Type29.SlabAH
 public import Minimality.Type29.SlabTlt
 
 /-!
-# Type 29: the flat assembly
+# Type 29: the class K1 on the obtuse corner
 
 `type29_domain_false` closes class K1a on the obtuse corner `OB6` off `Z`, and `type29_K1_OB6_false` all of class K1
 there (K1b by the mirror labelling).  The only inputs are the five facts of `StageGDomain`.  The first derives the hypotheses of

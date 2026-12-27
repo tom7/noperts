@@ -58,9 +58,23 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
 * Type 29: the octahedron `K − 6` with its cap (`type29_cap`), in the normal
   form `NF29`.  One sign-matrix SAT core (`H29K.SAT.core29One`) and one use of
   the Slide Lemma leave only class K1 on the obtuse corner `OB6`
-  (`H29K.SAT.rupert_or_K1OB`), which is closed by the flat assembly
+  (`H29K.SAT.rupert_or_K1OB`), which is closed by hand:
   `H29.type29_K1_OB6_false` (`Type29/Main.lean`).  Entry:
   `H29K.SAT.hasInwardMotion_type29`.
+
+  The proof by hand supposes that there is no inward motion.  Then no view has a
+  rim that the lexicographic criterion accepts, so each view gives an inequality
+  between the eight coordinates of `NF29`.  Views in the plane of a facet or
+  along an edge, slightly tilted, give the first bounds (`t < 1`, `h0 ≤ 1`,
+  `a2 + h2 ≤ 1`: `SlabTlt`, `EdgeStrata`, `SlabAH`) and then, one after another,
+  the *walls*, the hypotheses of `Final.stageG_false`.  For the wall `J < 0` the
+  views can end at one where four corners have equal depth; there an explicit
+  motion helps (`EndgameTie`, `TieMotion`).  On the *main side*, where all walls
+  hold, the rows of the views are polynomial inequalities between inner products
+  (`MainSide`, `MainPar`).  Certificates that the kernel checks (`BoxCert`,
+  `NeedleTrees`) and short estimates show that the solid is close to a needle
+  (`NeedleBounds`, `NeedleClose`), and an explicit motion moves every needle
+  inward (`NeedleMotion`, `NeedleCones`).
 
 The SAT cores of types 16, 21, 24 and 29 are tied to the geometry by
 the shared bridge `SignSAT/`.  Some modules named after types 08, 16, 21 and 29

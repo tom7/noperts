@@ -22,7 +22,7 @@ open G10 G10.Par
 
 /-- For `1 ≤ k` the row `F·F ≤ k F·P` shows that `q` is at most a little more than `k M / N`. -/
 theorem q_le_of_row {N M l r q k w x y : ℝ} (hN : 0 < N) (hMN : M ≤ N) (hl : 0 < l) (hl1 : l ≤ 45 / 1000 * r)
-    (hr1 : r ≤ 1) (hk1 : 1 ≤ k) (hk : k ≤ 10255 / 10000) (hq : 0 ≤ q) (hd : k - l - q < r) (hw : 0 < w) (hw1 : w ≤ 1 / 28)
+    (hk1 : 1 ≤ k) (hk : k ≤ 10255 / 10000) (hq : 0 ≤ q) (hd : k - l - q < r) (hw : 0 < w) (hw1 : w ≤ 1 / 28)
     (hx : 0 < x) (hrx : r * x ≤ w) (hy : y ≤ w) (hMg : (1 - y) * w ≤ (l + r) * M)
     (hF : (l + q) * (N + x ^ 2) ≤ k * (M + x * w)) : q * N ≤ k * M + 79 / 1000 * r * N := by
   have hm0 : 0 < l + q := by linarith only [hl, hq]
@@ -35,7 +35,7 @@ theorem q_le_of_row {N M l r q k w x y : ℝ} (hN : 0 < N) (hMN : M ≤ N) (hl :
     rcases le_total (13 / 100) (l + q) with hm | hm
     · refine le_of_mul_le_mul_left ?_ hm0
       have g1 : k ^ 2 * w ^ 2 ≤ 1052 / 1000 * (w / 28) :=
-        mul_le_mul (by nlinarith only [hl, hl1, hr1, hk1, hk, hw, hw1]) (by linarith [mul_le_mul_of_nonneg_right hw1 hw.le]) (sq_nonneg w)
+        mul_le_mul (by nlinarith only [hk1, hk]) (by linarith [mul_le_mul_of_nonneg_right hw1 hw.le]) (sq_nonneg w)
           (by norm_num)
       linarith only [hw, g1, mul_le_mul_of_nonneg_right hm hw.le, sq_nonneg (k * w - 2 * ((l + q) * x))]
     · have g1 : x ≤ 115 / 100 * w := by linarith [mul_le_mul_of_nonneg_right (show 87 / 100 ≤ r by linarith only [hk1, hd, hm]) hx.le]
@@ -177,7 +177,7 @@ theorem needle_of_one_le (H : Hyp1 P) : Needle P := by
   have hrx : P.r * P.x ≤ P.w := by linarith [R.y_gt, R.row_UY]
   have hF : (P.l + P.q) * (P.Np + P.x ^ 2) ≤ P.k * (P.Mp + P.x * P.w) := by have := H.hF; par_simp at *; linarith
   have hq : P.q * P.Np ≤ P.k * P.Mp + 79 / 1000 * P.r * P.Np :=
-    q_le_of_row hNN R.M_le_N R.hl0 hl.le R.hr1.le hk1 hk.le R.q_pos.le hd R.w_pos hw1.le R.x_pos hrx (by linarith [R.row_UY]) R.row_CP hF
+    q_le_of_row hNN R.M_le_N R.hl0 hl.le hk1 hk.le R.q_pos.le hd R.w_pos hw1.le R.x_pos hrx (by linarith [R.row_UY]) R.row_CP hF
   exact R.needleBounds hν (by linarith only [hk1]) hk.le (Or.inr ⟨hk1, hd, far_of_one_le H⟩) hr0 (by linarith) (by linarith) hw1.le hq
 
 /-- **The case `k < 1`.** -/
