@@ -260,6 +260,7 @@ public import MinimalityExtra.ReciprocalViews
 public import MinimalityExtra.LeverInAnyDirection
 public import MinimalityExtra.TwoFacesAtAPole
 public import MinimalityExtra.AnEdgeAndOneMoreView
+public import MinimalityExtra.EdgeMeetsPlane
 public import MinimalityExtra.NopertWidth
 public import MinimalityExtra.EdgeToTheCap
 public import MinimalityExtra.ParallelTrianglesSlideCloses
@@ -2845,6 +2846,12 @@ end PiercingPoints
 
 /-- info: 'MinimalityExtra.quadrilateralAtAnEdgeWithARowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.quadrilateralAtAnEdgeWithARowIsLocallyRupert
+example : MinimalityExtra.EdgeThroughThePlaneOfItsShadowIsLocallyRupert := MinimalityExtra.edgeThroughThePlaneOfItsShadowIsLocallyRupert
+example : MinimalityExtra.EdgeThroughThePlaneOfItsShadowByDeterminants := MinimalityExtra.edgeThroughThePlaneOfItsShadowByDeterminants
+/-- info: 'MinimalityExtra.edgeThroughThePlaneOfItsShadowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeThroughThePlaneOfItsShadowIsLocallyRupert
+/-- info: 'MinimalityExtra.edgeThroughThePlaneOfItsShadowByDeterminants' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeThroughThePlaneOfItsShadowByDeterminants
 
 /-- info: 'MinimalityExtra.pentagonAtAnEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonAtAnEdgeIsLocallyRupert

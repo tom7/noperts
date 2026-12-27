@@ -7957,6 +7957,37 @@ def QuadrilateralAtAnEdgeWithARowIsLocallyRupert : Prop :=
     det3 (x (c 1) - x (c 2)) (x (c 3) - x (c 2)) (a - x (c 0)) * det3 (x (c 1) - x (c 2)) (x (c 3) - x (c 2)) r < 0 →
     IsLocallyRupert (Finset.univ.image (Fin.cons a x : Fin (n + 1) → ℝ³))
 
+/-- **An edge that meets the plane of the other three corners of its shadow.** The solid has at most seven points. Look along the edge from `p = x (c 0)` to `a`, such that `a` hides `p`. Suppose:
+* The shadow is a convex quadrilateral `p, A, Q, C` (the corners `x (c i)`), and all other points are strictly inside.
+* The plane of `A`, `Q`, `C` meets the edge. So the edge pierces the plane, or one of its ends is in the plane.
+Then the solid is locally Rupert, and so is every linear image of it. There is no condition on lengths and angles: The two assumptions do not change under a linear map. So a nopert with seven vertices has no such edge.
+
+For example, take the edge from `(0, 0, -20)` to `(0, 0, 10)`, and the points `(5, 4, 0)`, `(10, 0, 0)`, `(5, -4, 0)`, `(5, 1, 20)`, `(5, -1, 20)`. The shadow along the edge is the quadrilateral
+`(0, 0), (5, 4), (10, 0), (5, -4)`. The last two points are inside, at `(5, 1)` and `(5, -1)`. The plane of `A`, `Q`, `C` is level and meets the edge in `(0, 0, 0)`. So all linear images of this solid are locally Rupert.
+
+Why: Suppose that it is not locally Rupert. Then the edge is perpendicular to the plane of `A`, `Q`, `C` (`QuadrilateralAtAnEdgeIsPerpendicular`). Call this plane level, and let `O` be the point where the line of the
+edge meets it. Next to the view along the edge, the outline has only one end of the edge. Since it does not have one hill, `O` is between the ends, and the angles `O A Q` and `O C Q` are at least 90 degrees. So there are many
+level views in which the edge is the left side of the shadow, `Q` is the point on the right, and `A` and `C` are hidden, since they are strictly between. In such a view the outline has at most five corners: the ends of
+the edge, `Q`, and the two other points `D` and `E`. The ends of the edge and `Q` have almost the same height or can be moved to the same side of `D` and `E`, and a small tilt puts them in any order. If one of `D`, `E` is
+above the plane and the other one is below, or if they are at different places in the shadow, then this gives an outline with one hill. The last case is that `D` and `E` are at the same place in the level view
+perpendicular to `O Q`. If they are high and on different sides of `O Q`, it is possible that no tilt of this view gives one hill. But then almost along `O Q` the outline is the pentagon of `A`, `D`, `E`, `C` and the lower
+end of the edge, and it has one hill after a tilt. -/
+def EdgeThroughThePlaneOfItsShadowIsLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (a : ℝ³) (c : Fin 4 → Fin n), n ≤ 6 → Function.Injective c → HasOutline x (a - x (c 0)) c →
+    (segment ℝ (x (c 0)) a ∩ affineSpan ℝ {x (c 1), x (c 2), x (c 3)}).Nonempty →
+    ∀ L : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => L ((Fin.cons a x : Fin (n + 1) → ℝ³) i))
+
+/-- **The same with determinants.** `EdgeThroughThePlaneOfItsShadowIsLocallyRupert`, with assumptions that are signs of determinants:
+* Seen along the edge from `p = x (c 0)` to `a`, all other points are on the same side of each side of the quadrilateral `p, A, Q, C`. (`σ` is `1` or `-1`, for the two orientations.)
+* `p` and `a` are not strictly on the same side of the plane of `A`, `Q`, `C`.
+
+Why: The first assumption says that the shadow is a convex quadrilateral. The second one says that the plane meets the edge. -/
+def EdgeThroughThePlaneOfItsShadowByDeterminants : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (a : ℝ³) (c : Fin 4 → Fin n) (σ : ℝ), n ≤ 6 → Function.Injective c →
+    (∀ i j, j ≠ c i → j ≠ c (i + 1) → 0 < σ * det3 (x (c (i + 1)) - x (c i)) (x j - x (c i)) (a - x (c 0))) →
+    det3 (x (c 1) - x (c 2)) (x (c 3) - x (c 2)) (x (c 0) - x (c 2)) * det3 (x (c 1) - x (c 2)) (x (c 3) - x (c 2)) (a - x (c 2)) ≤ 0 →
+    ∀ L : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => L ((Fin.cons a x : Fin (n + 1) → ℝ³) i))
+
 /-- The heights of two pentagons `p, b, c, d, e` and `q, b, c, d, e` that differ in one corner, `p < q`. In each of these four cases, and only then, neither pentagon has one hill (`EdgeRow.twoHills_iff` in
 `MinimalityExtra/AnEdgeAndOneMoreView.lean`):
 * `b` and `e` are not above `p`, and `c` or `d` is a highest one of `b, c, d, e`, with the chain falling to both sides,
