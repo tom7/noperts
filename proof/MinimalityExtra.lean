@@ -9502,6 +9502,21 @@ def PiercingNumberAndSideForCoordinatesBelowOne : Prop :=
     ¬ IsLocallyRupert (Finset.univ.image x) →
     ∀ i j, i ≠ j → c i * ‖![x 0, x 1, x 2] i - ![x 0, x 1, x 2] j‖ ^ 2 ≤ ⟪![x 0, x 1, x 2] j - x 6, ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] i⟫
 
+/-- **Locally Rupert, if two coordinates have a sum below one.** The solid is as in `AltitudeForCoordinatesBelowOneAtAnyMetric`: an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces, and `q i l < 1` for `i ≠ l`. Let `p l = x l - x 6`, and let `j`, `k` be different
+from `i` and from each other. Suppose that `q i i + q i j < 1`. Let `m` be the outer normal of the face that contains only `x j` of the three vertices `x 0`, `x 1`, `x 2`. Suppose that `m` does not have a negative product with `p i`, or that it has a positive product with `(q j i + q j k - 1) • p i + q j j • p j`. Then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+For example, let `x 6` be the origin, let `p 0`, `p 1`, `p 2` be the standard basis, and let the rows of `q` be `(1/8, 11/24, 7/8)`, `(1/2, 1/12, 7/8)`, `(3/4, 11/12, 1/4)`. Take `i = 0` and `j = 1`. The normal is
+`(-1/10, 1, 19/30)`, so its product with `p 0` is negative, and its product with `(3/8) • p 0 + (1/12) • p 1` is positive.
+
+Why: Suppose that the solid is not locally Rupert. The angles at the tip are not acute. Let `u` have the direction of the altitude from the tip in the face with the edges to `x i` and `x j`. By `PiercingNumberAndSideForCoordinatesBelowOne` for `x (3 + j)`, the vector `u` is on the side of `p j` far enough,
+so under either condition the normal has a positive product with `u`. So by `AltitudeForCoordinatesBelowOneAtAnyMetric` the vertex `x (3 + i)` is not lower than `x i` in the direction `u`. But `x i` and `x j` have the same positive height `h`, and `x k` is not above the tip. So the height of `x (3 + i)` is at most `(q i i + q i j) * h < h`. -/
+def LocallyRupertForTwoCoordinatesWithSumBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → q i i + q i j < 1 → ∀ m : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) m →
+      0 ≤ ⟪m, ![x 0, x 1, x 2] i - x 6⟫ ∨ 0 < ⟪m, (q j i + q j k - 1) • (![x 0, x 1, x 2] i - x 6) + q j j • (![x 0, x 1, x 2] j - x 6)⟫ → IsLocallyRupert (Finset.univ.image x)
+
 /-- **The base triangle is acute, if the coordinates are below one.** The solid is as in `AltitudeForCoordinatesBelowOneAtAnyMetric`. If it is not locally Rupert, then the triangle `x 0`, `x 1`, `x 2` has three acute angles. The first part is a stronger inequality. It needs one positive product:
 of the outer normal of the face that contains only `x i` of the three vertices with the edge to `x j`.
 

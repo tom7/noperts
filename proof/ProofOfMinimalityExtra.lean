@@ -105,6 +105,7 @@ public import MinimalityExtra.LocallyRupert
 public import MinimalityExtra.LocallyRupertSeven
 public import MinimalityExtra.NearNonSimplicial
 public import MinimalityExtra.AcuteBase
+public import MinimalityExtra.AltitudeExcess
 public import MinimalityExtra.AcuteCorner
 public import MinimalityExtra.EdgeShadow
 public import MinimalityExtra.EdgeShadowLevel
@@ -3362,6 +3363,11 @@ example : MinimalityExtra.RightAngledTipExistsForCoordinatesBelowOne := Minimali
 
 /-- info: 'MinimalityExtra.piercingNumberAndSideForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.piercingNumberAndSideForCoordinatesBelowOne
+
+example : MinimalityExtra.LocallyRupertForTwoCoordinatesWithSumBelowOne := MinimalityExtra.locallyRupertForTwoCoordinatesWithSumBelowOne
+
+/-- info: 'MinimalityExtra.locallyRupertForTwoCoordinatesWithSumBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForTwoCoordinatesWithSumBelowOne
 
 /-- info: 'MinimalityExtra.baseIsAcuteForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.baseIsAcuteForCoordinatesBelowOne
