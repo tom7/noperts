@@ -6,7 +6,6 @@ public import Minimality.OffBandWlog
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # Type 24: the mirror image of a solid in `CoreRestDomain` is in it (`coreRest_mirror`)

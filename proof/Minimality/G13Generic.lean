@@ -4,7 +4,6 @@ public import Minimality.G13ViewA2
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # Type 24: weak forms of the conditions on the depths in view A

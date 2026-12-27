@@ -6,7 +6,6 @@ public import Minimality.FootView012
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # G13ViewA: view A (`uViewA, v1A, v2A`) assembly for type-24 piece G13, modulo named Props
@@ -82,7 +81,7 @@ private theorem z02_eq (x : Fin 7 → ℝ³) :
   have g00 := Gm_inner' x 0 0
   have g01 := Gm_inner' x 0 1
   have g11 := Gm_inner' x 1 1
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val] at g00 g01 g11
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at g00 g01 g11
   have h10 : ⟪x 2 - x 1, x 0 - x 1⟫ = Gm x 0 1 := by rw [real_inner_comm, g01]
   rw [show x 0 - x 2 = (x 0 - x 1) - (x 2 - x 1) by abel]
   have aux : ∀ (A B : ℝ³) (w : ℝ), ⟪A - B, w • A + B⟫ = w * ⟪A, A⟫ + ⟪A, B⟫ - w * ⟪B, A⟫ - ⟪B, B⟫ := by

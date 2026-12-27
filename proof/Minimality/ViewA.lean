@@ -4,7 +4,6 @@ public import Minimality.Type24TailCerts
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # ViewA: base direction `u0 = omega4 E0 + E1` facings, and heights at `V012`
@@ -77,7 +76,7 @@ theorem uA_inner {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
 
 theorem v1A_inner {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, v1A x⟫ = -(F.f t (x 0) - F.f t (x 1)) + omega4 x * (F.f t (x 2) - F.f t (x 1)) := by
-  simp [v1A, inner_add_right, real_inner_smul_right, F.inner_sub, inner_neg_right]
+  simp [v1A, inner_add_right, real_inner_smul_right, F.inner_sub]
 
 private theorem v2A_inner {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) (t : Fin 9) :
     ⟪F.N t, v2A x⟫ = F.f t (x 6) - F.f t (x 1) := by

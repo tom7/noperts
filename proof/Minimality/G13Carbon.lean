@@ -7,7 +7,6 @@ public import Minimality.FootView012b
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # G13Carbon: the type-24 piece G13
@@ -126,11 +125,6 @@ theorem a349_noTwoMax5 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 <
     · exact hB h.1
     · exact hB h.2
   have t5 : ∀ i : ZMod 5, i = 0 ∨ i = 1 ∨ i = 2 ∨ i = 3 ∨ i = 4 := by decide
-  have c0 : (![0, 2, 5, 3, 4] : ZMod 5 → Fin 7) 0 = 0 := rfl
-  have c1 : (![0, 2, 5, 3, 4] : ZMod 5 → Fin 7) 1 = 2 := rfl
-  have c2 : (![0, 2, 5, 3, 4] : ZMod 5 → Fin 7) 2 = 5 := rfl
-  have c3 : (![0, 2, 5, 3, 4] : ZMod 5 → Fin 7) 3 = 3 := rfl
-  have c4 : (![0, 2, 5, 3, 4] : ZMod 5 → Fin 7) 4 = 4 := rfl
   have e0 : (0 : ZMod 5) - 1 = 4 := by decide
   have e1 : (1 : ZMod 5) - 1 = 0 := by decide
   have e2 : (2 : ZMod 5) - 1 = 1 := by decide
@@ -143,7 +137,7 @@ theorem a349_noTwoMax5 {x : Fin 7 → ℝ³} {s t : ℝ} (ht : 0 < t) (hst : 1 <
   have f4 : (4 : ZMod 5) + 1 = 0 := by decide
   intro i j hi hj
   rcases t5 i with rfl | rfl | rfl | rfl | rfl <;> rcases t5 j with rfl | rfl | rfl | rfl | rfl <;>
-    simp only [c0, c1, c2, c3, c4, e0, e1, e2, e3, e4, f0, f1, f2, f3, f4] at hi hj ⊢ <;>
+    simp only [e0, e1, e2, e3, e4, f0, f1, f2, f3, f4] at hi hj ⊢ <;>
     first
     | decide
     | exact (n0 hi).elim | exact (n0 hj).elim

@@ -7,7 +7,6 @@ public import Minimality.G13TieC
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # G13Final: `r > c` on `b1`, slivers empty, `G13NoTwoMax5Hyp`

@@ -16,8 +16,6 @@ certificates are re-proved with arbitrary heights of the neighbours.
 -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit true
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 
 open scoped RealInnerProductSpace Topology
 open Finset Filter

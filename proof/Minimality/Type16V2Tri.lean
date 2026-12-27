@@ -16,7 +16,6 @@ view direction are distinct.
 -/
 
 set_option autoImplicit true
-set_option linter.unusedVariables false
 open scoped RealInnerProductSpace
 open Finset Filter
 

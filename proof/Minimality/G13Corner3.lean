@@ -4,7 +4,6 @@ public import Minimality.G13TieC
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # Type 24: the signs of the faces `046` and `236` in the view `V012`

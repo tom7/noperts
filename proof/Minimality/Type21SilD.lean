@@ -7,8 +7,6 @@ public import Minimality.Type29Faces
 @[expose] public section
 
 set_option autoImplicit true
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace Topology
 open Finset Filter
 

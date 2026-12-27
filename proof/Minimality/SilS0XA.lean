@@ -18,8 +18,6 @@ hence the lex depths `(z, w)` are lex unimodal for any `w` making the pairs dist
 -/
 
 set_option autoImplicit true
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace Topology
 open Finset Filter
 

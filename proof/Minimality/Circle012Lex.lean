@@ -6,7 +6,6 @@ import Mathlib.Topology.GDelta.MetrizableSpace
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # Circle012Lex — Circle-012/016 family facings & 3-level event lex-view bridge
@@ -59,7 +58,7 @@ private theorem strictUnimodalQ_isOpen {k : ℕ} [NeZero k] : IsOpen {z : ZMod k
       · exact Or.inr h
   rw [heq]
   refine isOpen_iUnion fun p => isOpen_iInter_of_finite fun i => IsOpen.union (IsOpen.union ?_ ?_) ?_
-  · by_cases h : i = p <;> simp [h, isOpen_const]
+  · by_cases h : i = p <;> simp [h]
   · exact isOpen_lt (continuous_apply i) (continuous_apply (i - 1))
   · exact isOpen_lt (continuous_apply i) (continuous_apply (i + 1))
 

@@ -15,8 +15,6 @@ once `λ` is large.
 -/
 set_option autoImplicit true
 set_option relaxedAutoImplicit true
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 
 open scoped RealInnerProductSpace Topology
 open Finset Filter
@@ -99,8 +97,7 @@ theorem k20_triExt (o s t e : ℝ²) {h0 h1 h2 : ℝ} (hh0 : 0 < h0) (hh1 : 0 < 
     filter_upwards [k20_cert_flat V v (k20ω κ ψ v) (k20τ ψ lam M v) hs ht hE c1 c2] with ε hε y hy hb ht'
     have hb0 := hb 0; have hb1 := hb 1; have hb2 := hb 2
     have ht0 := ht' 0; have ht1 := ht' 1; have ht2 := ht' 2
-    simp only [tri, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.head_cons] at hb0 hb1 hb2 ht0 ht1 ht2
+    simp only [tri] at hb0 hb1 hb2 ht0 ht1 ht2
     simp only [V, Finset.mem_insert, Finset.mem_singleton] at hy
     rcases hy with rfl | rfl | rfl | rfl | rfl | rfl | rfl
     all_goals first | exact hε | exact absurd rfl ‹_›

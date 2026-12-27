@@ -5,7 +5,6 @@ public import Minimality.Type24TailCerts
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # Type 24: an identity for `x 3 - x 0 = s (x 4 - x 0) + t (x 5 - x 0)`
@@ -67,11 +66,11 @@ private theorem yf_st_eq {x : Fin 7 → ℝ³} (F : S0xFac 9 s0x_S24 x) {s t : �
     linarith
   · have := congrFun hy3 1
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.sub_apply, hY0, Matrix.cons_val_one,
-      Matrix.cons_val_zero, Matrix.head_cons] at this
+      Matrix.cons_val_zero] at this
     linarith
   · have := congrFun hy3 2
     simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, Pi.sub_apply, hY0, Matrix.cons_val_two,
-      Matrix.cons_val_one, Matrix.tail_cons, Matrix.head_cons] at this
+      Matrix.tail_cons, Matrix.head_cons] at this
     linarith
 
 /-- **`[ID-H34]`:** `c * (p + q - 1) - r * (a + b - 1) = -t * (f * (a + b - 1) - c * (d + e - 1)) > 0`. -/

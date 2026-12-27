@@ -6,7 +6,6 @@ public import Minimality.ChainTails13
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # G13TieC: view `V012`, `v1(t) = (x2 - x0) - t N0`, `v2 = V012 x v1`)

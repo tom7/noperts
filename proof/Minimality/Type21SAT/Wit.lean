@@ -15,8 +15,6 @@ says that every facet of `M` is edge-on and that some facet is strict, hence `u 
 -/
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace
 open Finset
 

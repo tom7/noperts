@@ -7,8 +7,6 @@ public import Minimality.Type24TailCerts
 
 set_option autoImplicit false
 set_option maxHeartbeats 4000000
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
 set_option maxRecDepth 100000
 
 namespace Minimality.TailK1aClose

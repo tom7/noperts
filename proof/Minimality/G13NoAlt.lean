@@ -5,7 +5,6 @@ public import Minimality.G13Assembly2
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # G13NoAlt: weak NoAlt at view A on `b1` (except the sliver `r < c ∧ 0 ≤ zA0 ∧ q ≤ 1`)

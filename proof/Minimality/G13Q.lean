@@ -6,7 +6,6 @@ public import Minimality.EdgeOrient24
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # Type 24: the frame coordinates of the mirror image

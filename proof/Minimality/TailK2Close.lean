@@ -6,9 +6,6 @@ public import Minimality.Type24CoverOB1
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unusedSectionVars false
 
 namespace Minimality.TailK2Close
 

@@ -4,7 +4,6 @@ public import Minimality.G13TieC
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # G13Corner: flipped view `v1'(t) = (x0 - x2) - t N0`, facet cells, narrowed corner)

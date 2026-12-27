@@ -9,7 +9,6 @@ public import Minimality.Type29Faces
 -/
 
 set_option autoImplicit true
-set_option linter.unusedVariables false
 open scoped RealInnerProductSpace
 open Finset Filter
 

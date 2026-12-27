@@ -6,7 +6,6 @@ public import Minimality.Type24TailCerts
 
 @[expose] public section
 
-set_option linter.unusedSimpArgs false
 
 /-!
 # ChainTails16 — G10DU `¬S₂` discharge of `ChainTails15` Props

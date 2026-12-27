@@ -15,8 +15,6 @@ For type 16 (8 facets `fIdx`, 13 edges).  `h16g_seg i j pat` (view `x j - x i`) 
 
 set_option autoImplicit true
 set_option relaxedAutoImplicit true
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped RealInnerProductSpace Topology
 open Finset Filter
 
