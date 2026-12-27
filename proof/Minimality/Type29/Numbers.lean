@@ -69,11 +69,6 @@ theorem Nums.inner (S : Nums x δ R ν p w q) (u v : ℝ × ℝ × ℝ) : ⟪frv
     S.XX, S.XY, S.YY, S.XP, S.YP, S.PP, gr]
   ring
 
-/-- The inner product of two edges. -/
-theorem Nums.edges (S : Nums x δ R ν p w q) (L : Lt N a b h c e k s t) (i j l m : Fin 7) : ⟪x i - x j, x l - x m⟫ =
-    δ * gr R ν p w q (crd a b h c e k s t i - crd a b h c e k s t j) (crd a b h c e k s t l - crd a b h c e k s t m) := by
-  rw [frv_edge L, frv_edge L, S.inner]
-
 theorem Nums.nonneg (S : Nums x δ R ν p w q) {u v : ℝ × ℝ × ℝ} : 0 ≤ ⟪frv x u, frv x v⟫ ↔ 0 ≤ gr R ν p w q u v := by
   rw [S.inner, mul_nonneg_iff_of_pos_left S.pos]
 

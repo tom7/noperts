@@ -1,6 +1,5 @@
 module
 
-public import MathlibSubset
 public import Minimality.Type29.Edge34
 public import Minimality.Type29.Rim
 public import Minimality.Type29.EdgeStrata

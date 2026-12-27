@@ -1,6 +1,5 @@
 module
 
-public import MathlibSubset
 public import Minimality.Type29.TieHK
 
 /-!

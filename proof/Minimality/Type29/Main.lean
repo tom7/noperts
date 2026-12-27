@@ -10,7 +10,7 @@ public import Minimality.Type29.SlabTlt
 
 `type29_domain_false` closes class K1a on the obtuse corner `OB6` off `Z`, and `type29_K1_OB6_false` all of class K1
 there (K1b by the mirror labelling).  The only inputs are the five facts of `StageGDomain`.  The first derives the hypotheses of
-`Final.stageG_false` one after another, each by a standalone wall lemma from earlier ones.
+`Final.stageG_false` one after another, each by its own lemma from those before it.
 -/
 
 @[expose] public section
@@ -23,7 +23,7 @@ open scoped RealInnerProductSpace
 
 namespace Minimality.H29
 
-/-- **Type 29, flat assembly of the stage-G walls**: class K1a on `OB6` off `Z` contains no nopert.  One `have` per hypothesis of `Final.stageG_false`. -/
+/-- **Type 29, assembly of the walls**: class K1a on `OB6` off `Z` contains no nopert.  One `have` per hypothesis of `Final.stageG_false`. -/
 private theorem type29_domain_false {x : Fin 7 → ℝ³} {N : NF29 x} (hN : IsFirstOrderNopert (univ.image x)) (hD : StageGDomain N) :
     False := by
   have hR : H29GenResid N.facets := by_contra fun h => hN.2 (h29g_rule_hasInwardMotion N.facets h)

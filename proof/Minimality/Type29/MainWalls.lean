@@ -70,32 +70,6 @@ theorem K_gt (M : MainSide N a b h c e k s t) : h < k * a - h * c := by
     linarith [mul_nonneg (add_pos (mul_pos M.hg M.hH) (mul_pos H.he hK)).le (sub_nonneg.2 (M.rowsT S).1), mul_nonneg (mul_pos ha M.hg).le (M.DQ S),
       mul_nonneg (mul_pos hK ha).le (sub_nonneg.2 ((M.far S).2 hk)), mul_pos (mul_pos ha M.hg) (sub_pos.2 (M.QP S))]
 
-/-- `h α < k (a - h) K`. -/
-theorem al_lt (M : MainSide N a b h c e k s t) (hk : k < 1) : h * (h * c + a * (1 - k)) < k * (a - h) * (k * a - h * c) := by
-  have H := M.H
-  have ha := sub_pos.2 M.hah
-  by_contra! hc
-  have h3 : 0 < a * (k * a - h * c - h) - (1 - k) * (k * a - h * c) * (a - h) := by
-    refine pos_of_mul_pos_right (a := k * (k * b + h * e)) ?_ (mul_pos H.hk M.hH).le
-    linarith [mul_nonneg H.hh.le (sub_nonneg.2 (M.far_lt hk)), mul_pos (mul_pos H.hk (mul_pos H.hb H.x0F4)) (sub_pos.2 M.K_gt),
-      mul_nonneg (mul_nonneg H.hh.le (mul_pos H.hk ha).le) (neg_nonneg.2 M.hq), mul_nonneg (mul_pos (sub_pos.2 hk) M.hH).le (sub_nonneg.2 hc)]
-  linarith
-
-/-- `e K < (g + e) h`. -/
-theorem eK_lt (M : MainSide N a b h c e k s t) : e * (k * a - h * c) < (1 + c - k + e) * h := by
-  have H := M.H
-  refine sub_pos.1 (pos_of_mul_pos_right (a := s) ?_ H.hs.le)
-  linarith [mul_pos M.hg (sub_pos.2 M.ord), mul_pos (mul_pos H.hs H.hk) M.m1, mul_pos (mul_pos (sub_pos.2 M.ht1) M.hg) H.x0F4]
-
-theorem c_lt (M : MainSide N a b h c e k s t) (hk : k < 1) : c < a := by
-  have H := M.H
-  by_contra! hc
-  have hK := sub_pos.2 M.K_gt
-  have h1 : (a * e + b * c) * (k * a - h * c - h) < c * (k * a - h * c - h) + h * (h * c + a * (1 - k)) := by
-    refine sub_pos.1 (pos_of_mul_pos_right (a := 1 + c - k) ?_ M.hg.le)
-    linarith [mul_pos (mul_pos H.hc hK) M.m1, mul_pos M.hal (sub_pos.2 M.eK_lt)]
-  linarith [M.far_lt hk, mul_pos H.hk (sub_pos.2 h1), mul_nonneg (mul_pos H.hk M.hal).le (sub_nonneg.2 hc), mul_pos (mul_pos (sub_pos.2 hk) M.hH) M.hal]
-
 theorem H_lt (M : MainSide N a b h c e k s t) (hk : k < 1) : k * b + h * e < k * a - h * c := by
   have H := M.H
   have hkh := mul_pos H.hk (sub_pos.2 M.hah)
@@ -320,6 +294,5 @@ theorem dg_pos (M : MainSide N a b h c e k s t) (hk : k < 1) : 0 < h * (1 + c - 
     (by num_lex [mul_pos hg M.hH, mul_pos H.he H.x0F4, mul_pos hg H.hh, mul_pos H.he H.hk, M.han, H.he, mul_pos (sub_pos.2 hk) (mul_pos hg H.hb),
       mul_pos (sub_pos.2 hk) (mul_pos H.he H.ha), mul_nonneg (sub_pos.2 hk).le (mul_nonneg H.he.le (sub_nonneg.2 M.h1))])
     (by num_lex [M.FP S]) (by num_lex [M.f_pos S])
-
 
 end Minimality.H29.MainSide

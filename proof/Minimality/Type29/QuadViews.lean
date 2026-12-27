@@ -351,11 +351,6 @@ theorem rows0143 (N : NF29 x) (hN : IsFirstOrderNopert (univ.image x)) (hb0 : 0 
 
 /-! ### Inner products in the corner frame `U = x3 - x6`, `B = x4 - x6`, `C = x5 - x6` -/
 
-theorem facet_lt {N : NF29 x} {t : Fin 9} {i j : Fin 7} (hi : i ∉ s0x_S29 t) (hj : j ∈ s0x_S29 t) :
-    ⟪(s0x_fac29 N.facets).N t, x i - x j⟫ < 0 := by
-  rw [(s0x_fac29 N.facets).inner_sub, (s0x_fac29 N.facets).zero t j hj]
-  linarith [(s0x_fac29 N.facets).neg t i hi]
-
 /-! ### Region theorem 1: the views 015/356 and 035/234
 
 Letters `a = -a0, b = b0, h = h0, c = -a2, e = -b2, k = h2`; `n = 1 - b - h`, `w = 1 + c - k`. -/

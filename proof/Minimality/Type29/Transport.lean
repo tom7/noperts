@@ -1,6 +1,5 @@
 module
 
-public import MathlibSubset
 public import Minimality.Type29.Planes
 public import Minimality.Type29.RimH
 
@@ -152,13 +151,6 @@ theorem frameT2 (N : NF29 x) (L : Lt N a b h c e k s t) : ((s + t - 1) * (h * (1
       (t * (1 + c - k) * (k * a - h * c) - (s - 1) * e * (k * a - h * (1 + c))) • (x 5 - x 6) := by
   unfold TT
   rw [L.ha, L.hh, L.hc, L.he, L.hk, L.hs, L.ht, N.x1, N.x2, N.x3, N.x4, N.x5, N.x6]; simp only [nfP]; module
-
-/-- `h g S T` in the corner frame. -/
-theorem frameT (N : NF29 x) (L : Lt N a b h c e k s t) : (s + t - 1) • TT x a h c e k =
-    ((s + t - 1) * (h * (1 + c - k))) • (x 3 - x 6) + ((1 - t) * (a * (1 + c - k)) + s * (e * (a - h) - h * (1 + c - k))) • (x 4 - x 6) +
-      ((a - h) * (t * (1 + c - k) - (s - 1) * e)) • (x 5 - x 6) := by
-  unfold TT
-  rw [L.ha, L.hh, L.hc, L.he, L.hk, L.hs, L.ht, N.x1, N.x3, N.x4, N.x5, N.x6]; simp only [nfP]; module
 
 /-- `h g T` on the line through `P = x3 - x4` and `x2 - x3`. -/
 theorem TT_eq (N : NF29 x) (L : Lt N a b h c e k s t) : TT x a h c e k = (h * c + a * (1 - k)) • (x 3 - x 4) + (a - h) • (x 2 - x 3) := by

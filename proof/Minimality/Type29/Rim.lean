@@ -24,12 +24,6 @@ variable {m' : ℕ}
 /-- The cycle of a list of vertices. -/
 def cyc (k : ℕ) (l : List (Fin 7)) : ZMod k → Fin 7 := fun i => l.getD i.val 0
 
-theorem key_lt {y z b e d : ℝ³} (h : ⟪y, b⟫ < ⟪z, b⟫) : lexKey y b e d < lexKey z b e d := by
-  unfold lexKey; exact Prod.Lex.toLex_lt_toLex.2 (Or.inl h)
-
-theorem key_lt' {y z b e d : ℝ³} (h : ⟪y, b⟫ = ⟪z, b⟫) (h' : ⟪y, e⟫ < ⟪z, e⟫) : lexKey y b e d < lexKey z b e d := by
-  unfold lexKey; exact Prod.Lex.toLex_lt_toLex.2 (Or.inr ⟨h, Prod.Lex.toLex_lt_toLex.2 (Or.inl h')⟩)
-
 /-- **A rim with one peak.** Go around the rim: if the depths increase along `up` and then decrease along `down`, a lexicographic leaf applies.
 Nothing is assumed for the step from `up` to `down`, and for the one from the last corner to the first. -/
 theorem rim_false {S : Fin m' → Finset (Fin 7)} {x : Fin 7 → ℝ³} (F : S0xFac m' S x) (hn : ¬ Gen.LexAny F) (up down : List (Fin 7))
@@ -68,28 +62,7 @@ theorem rim_false {S : Fin m' → Finset (Fin 7)} {x : Fin 7 → ℝ³} (F : S0x
 
 variable {x : Fin 7 → ℝ³} {a b h c e k s t : ℝ}
 
-/-- `rim_false` for type 29 at the view `v0`, tilted by `v1` and then `v2`. The facets of `U` are up, and those of `Dn` are down. -/
-theorem rim29' (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (k : ℕ) [NeZero k] (up down : List (Fin 7)) (U Dn : Finset (Fin 9)) {v0 v1 v2 : ℝ³}
-    (hU : ∀ t ∈ U, LexPos3 ⟪(s0x_fac29 N.facets).N t, v0⟫ ⟪(s0x_fac29 N.facets).N t, v1⟫ ⟪(s0x_fac29 N.facets).N t, v2⟫)
-    (hD : ∀ t ∈ Dn, LexPos3 (-⟪(s0x_fac29 N.facets).N t, v0⟫) (-⟪(s0x_fac29 N.facets).N t, v1⟫) (-⟪(s0x_fac29 N.facets).N t, v2⟫))
-    (h1 : up.IsChain fun p q => lexKey (x p) v0 v1 v2 < lexKey (x q) v0 v1 v2)
-    (h2 : down.IsChain fun p q => lexKey (x q) v0 v1 v2 < lexKey (x p) v0 v1 v2)
-    (hl : (up ++ down).length = k := by rfl) (hk : 4 ≤ k := by decide)
-    (hc : Function.Injective (cyc k (up ++ down)) := by decide) (hcyc : S0xCycUD s0x_S29 (cyc k (up ++ down)) U Dn := by decide) : False :=
-  rim_false _ hn up down U Dn k hl hk hc hcyc hU hD h1 h2
-
-/-- `rim29'` with one tilt. -/
-theorem rim29 (N : NF29 x) (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (k : ℕ) [NeZero k] (up down : List (Fin 7)) (U Dn : Finset (Fin 9)) {v0 v1 : ℝ³}
-    (hU : ∀ t ∈ U, 0 < ⟪(s0x_fac29 N.facets).N t, v0⟫ ∨ ⟪(s0x_fac29 N.facets).N t, v0⟫ = 0 ∧ 0 < ⟪(s0x_fac29 N.facets).N t, v1⟫)
-    (hD : ∀ t ∈ Dn, 0 < -⟪(s0x_fac29 N.facets).N t, v0⟫ ∨ -⟪(s0x_fac29 N.facets).N t, v0⟫ = 0 ∧ 0 < -⟪(s0x_fac29 N.facets).N t, v1⟫)
-    (h1 : up.IsChain fun p q => lexKey (x p) v0 v1 0 < lexKey (x q) v0 v1 0)
-    (h2 : down.IsChain fun p q => lexKey (x q) v0 v1 0 < lexKey (x p) v0 v1 0)
-    (hl : (up ++ down).length = k := by rfl) (hk : 4 ≤ k := by decide)
-    (hc : Function.Injective (cyc k (up ++ down)) := by decide) (hcyc : S0xCycUD s0x_S29 (cyc k (up ++ down)) U Dn := by decide) : False :=
-  rim_false _ hn up down U Dn k hl hk hc hcyc (fun t ht => (hU t ht).imp id fun h => ⟨h.1, Or.inl h.2⟩)
-    (fun t ht => (hD t ht).imp id fun h => ⟨h.1, Or.inl h.2⟩) h1 h2
-
-/-- `rim29'` for the views `Y N v0 v1 v2`, then `Y N w0 w1 w2` and `Y N u0 u1 u2`. -/
+/-- `rim_false` for type 29 at the views `Y N v0 v1 v2`, then `Y N w0 w1 w2` and `Y N u0 u1 u2`. -/
 theorem rimY {N : NF29 x} (hn : ¬ LexAny29 (s0x_fac29 N.facets)) (L : Lt N a b h c e k s t) (n : ℕ) [NeZero n] (up down : List (Fin 7))
     (U Dn : Finset (Fin 9)) {v0 v1 v2 w0 w1 w2 u0 u1 u2 : ℝ}
     (hU : ∀ i ∈ U, LexPos3 (ffp a b h c e k s t v0 v1 v2 i) (ffp a b h c e k s t w0 w1 w2 i) (ffp a b h c e k s t u0 u1 u2 i))

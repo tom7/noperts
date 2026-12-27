@@ -47,37 +47,18 @@ def n : ℝ := 1 - P.k
 def m : ℝ := P.g * P.l
 def q : ℝ := P.m - P.l
 def d : ℝ := P.k - P.m
-def D : ℝ := P.d + P.l
 def S : ℝ := 1 + P.l
-def z : ℝ := 1 / P.g
-def th : ℝ := P.m / P.k
 def a : ℝ := P.h * P.S / P.l
 def b : ℝ := 1 - P.δ - P.h * P.f / P.l
 def c : ℝ := P.g - 1 + P.k
 def e : ℝ := P.g * P.f
 def t : ℝ := P.J + P.r * P.f / P.l
-def B0 : ℝ := 1 - P.δ + P.f
-def H0 : ℝ := 1 - P.δ + P.h * P.f
-def K0 : ℝ := P.k * (1 - P.δ) + P.h * P.f
 def tau : ℝ := P.δ / P.h
 def nu : ℝ := P.l * P.x - P.f
-def y : ℝ := P.M / P.N
-def j : ℝ := P.N / P.M
-def B1 : ℝ := P.j - 1
-def zeta : ℝ := P.x / P.w
-def eta : ℝ := P.zeta - 1
-def alpha : ℝ := P.L / P.M - 1
-def v : ℝ := P.B0 * P.w / P.M
-def T : ℝ := P.w / P.B0
-def p : ℝ := P.w ^ 2 / P.M
-def H : ℝ := P.H0 / P.B0
-def R : ℝ := P.K0 / (P.k * P.B0)
-def G : ℝ := P.m * (1 - P.h) - P.n * (P.h + P.l)
 /-- Transverse Gram entries (B = F - xY, U = P - wY). -/
 def Np : ℝ := P.N - P.x ^ 2
 def Mp : ℝ := P.M - P.x * P.w
 def Lp : ℝ := P.L - P.w ^ 2
-def Yp : ℝ := P.Mp / P.Np
 
 /-- Vertex vectors (coordinates in F, P, Y). -/
 def Xv : Fin 3 → ℝ := ![P.l, 0, -P.f]
@@ -135,8 +116,6 @@ structure Hyp (P : Par) : Prop extends Rows P where
   hnupos : 0 ≤ P.nu → 0 ≤ P.gram P.Av (P.nu • P.Yv - P.Xv)
   hτ : P.tau < 1 + P.f
   hW18 : P.gram (P.Ov - P.Zv) ((P.c * (1 - P.h) - P.a * P.n) • P.Xv + (P.b * P.n + P.e * (1 - P.h)) • P.Yv) ≤ 0
-
-theorem Rows.hN0 {P : Par} (R : Rows P) : 0 < P.N := (sq_nonneg P.x).trans_lt R.hxN
 
 /-- The rows and walls of the main side for `1 ≤ k` (`MainPar.hyp1`). -/
 structure Hyp1 (P : Par) : Prop extends Rows P where

@@ -17,11 +17,9 @@ open Minimality Minimality.Gen Minimality.H21 Minimality.H29K1 Minimality.H29S
 namespace Minimality.H29
 
 /-!
-# Type 29: Single Named Open Hole (`Hole29`)
+# Type 29: the class K1 and the corner stratum Z
 
-Isolates the open Type-29 case (class `K1` on `OB6` off `Z`, under `H29GenResid N.facets`) as a
-named predicate `Hole29 x N` in `Minimality.lean`, also negating the generic `S0xFac` Rupert
-leaves (`AnyFaceChord29`, `LexAny29`, `SplitAny29`).
+`K1_29` is the class K1 of the normal form, `Z29` says that the three edges 63, 64, 65 are at right angles, and `LexAny29` is the lexicographic criterion for the facets of type 29.
 -/
 
 /-- Generic lexicographic closed-cell leaf on Type 29. -/

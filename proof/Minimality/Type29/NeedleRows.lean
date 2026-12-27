@@ -103,27 +103,11 @@ theorem M_le_L : P.Mp ≤ P.Lp :=
 theorem M_le_N : P.Mp ≤ P.Np :=
   sub_nonneg.1 (nonneg_of_mul_nonneg_right (show 0 ≤ P.l * (P.Np - P.Mp) by linarith [R.row_ZV, R.M_le_L]) R.hl0)
 
-/-- `a w ≤ 1`. -/
-theorem aw_le : P.a * P.w ≤ 1 := by
-  refine le_of_mul_le_mul_left ?_ R.hl0
-  have h1 : P.l * (P.a * P.w) = P.h * (1 + P.l) * P.w := by rw [← R.la_eq]; ring
-  rw [h1]
-  rcases le_total 0 (P.nu + P.w) with h2 | h2
-  · linarith [R.row_ZY, mul_pos R.hl0 (sub_pos.2 R.z_lt), mul_nonneg R.hl0.le (mul_nonneg R.hh0.le h2)]
-  · have h3 : P.l * P.b = P.l * (1 - P.δ) - P.h * P.f := by have := R.hl0.ne'; simp only [Par.b]; field_simp
-    have h4 := mul_pos R.hl0 (sub_pos.2 R.z_lt)
-    have h5 := mul_pos R.hl0 R.hb0
-    have h6 := mul_nonneg R.hh0.le (neg_nonneg.2 h2)
-    par_simp at *; linarith
-
 theorem M_pos (hw : P.w < 1) (hν : P.nu ≤ 0) : 0 < P.Mp :=
   pos_of_mul_pos_right ((mul_pos (by linarith [R.row_UY]) R.w_pos).trans_le R.row_CP) (add_pos R.hl0 R.hr0).le
 
 theorem rN_le (hν : P.nu ≤ 0) (hw : P.w < 1) : P.r * (P.l + P.r) * P.Np ≤ (1 - P.zQ) * P.w := by
   linarith [R.row_BC, mul_le_mul_of_nonneg_right (show P.zQ - P.nu ≤ P.w by linarith [R.row_UY]) (show 0 ≤ 1 - P.zQ by linarith [R.row_UY])]
-
-theorem rN_le_M (hν : P.nu ≤ 0) (hw : P.w < 1) : P.r * P.Np ≤ P.Mp :=
-  le_of_mul_le_mul_left (by linarith [R.rN_le hν hw, R.row_CP]) (add_pos R.hl0 R.hr0)
 
 /-- **The rows and numerical ranges give `NeedleBounds`.** -/
 theorem needleBounds (hν : P.nu ≤ 0) (hk0 : 96 / 100 ≤ P.k) (hk1 : P.k ≤ 10255 / 10000)

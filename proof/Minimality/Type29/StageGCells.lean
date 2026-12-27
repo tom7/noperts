@@ -1,10 +1,7 @@
 module
 
 public import Minimality.Type29.TwoMask
-public import Minimality.Q45J0Tilt
 public import Minimality.Type29.Hole
-public import Minimality.Oct9Par
-public import Minimality.CornerHomothety
 
 /-!
 # Type 29: quantities of the normal form, and the slacks of the facets

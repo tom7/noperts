@@ -1,5 +1,6 @@
 module
 
+public import Minimality.CornerHomothety
 public import Minimality.Type29.StageGCells
 
 /-!
@@ -73,7 +74,7 @@ open StageG StageGL5
 def CellIII (N : NF29 x) : Prop :=
   0 < M2A N ∧ 0 < gH N ∧ N.h2 < 1 ∧ 0 < gH N * (1 - N.b0 - N.h0) - N.a0 * N.b2
 
-/-- hypothetical rim-1435 facing pattern. -/
+/-- The facings on the cone of the rim 1435. -/
 def patIII : Fin 9 → Bool := ![true, true, true, true, true, false, true, false, false]
 
 private theorem goodIII56 : (h29g_lin 5 6 patIII).Good s0x_S29 := by decide
@@ -284,36 +285,6 @@ theorem not_cellIII_of_genResid (N : NF29 x) (hOB : OB6 x) (hres : H29GenResid N
   rcases cellIII_leaf N hOB hC with h | h
   · exact hl _ _ _ h
   · exact hl _ _ _ h
-
-/-! ### Generic helpers -/
-
-theorem fdiffB (N : NF29 x) (t : Fin 9) (i j : Fin 7) :
-    (s0x_fac29 N.facets).f t (x i) - (s0x_fac29 N.facets).f t (x j) =
-      -(N.D ^ 2) * (slk N t i - slk N t j) := by
-  rw [stageG_fval, stageG_fval]; ring
-
-theorem facetN_ne (N : NF29 x) (t : Fin 9) (a b : Fin 7) (ha : a ∈ s0x_S29 t)
-    (hb : b ∉ s0x_S29 t) : (s0x_fac29 N.facets).N t ≠ 0 := by
-  intro h0
-  have h := (s0x_fac29 N.facets).inner_sub t a b
-  rw [h0, inner_zero_left, (s0x_fac29 N.facets).zero t a ha] at h
-  have := (s0x_fac29 N.facets).neg t b hb
-  linarith
-
-theorem cross_ne_zero_of (A B w : ℝ³) (hA : A ≠ 0) (hAw : ⟪A, w⟫ = 0) (hBw : ⟪B, w⟫ ≠ 0) :
-    cross A B ≠ 0 := by
-  intro h0
-  have e := cross_cross_eq A B w
-  rw [h0, cross_zero_left29, hAw, zero_smul, zero_sub] at e
-  have : ⟪B, w⟫ • A = 0 := by rw [← neg_eq_zero]; exact e.symm
-  rcases smul_eq_zero.1 this with h | h
-  · exact hBw h
-  · exact hA h
-
-theorem inner_comb_add (u v w z : ℝ³) (a b c : ℝ) (h : a • v = b • w + c • z) :
-    a * ⟪u, v⟫ = b * ⟪u, w⟫ + c * ⟪u, z⟫ := by
-  have := congrArg (fun y => ⟪u, y⟫) h
-  simpa only [real_inner_smul_right, inner_add_right] using this
 
 /-! ### Facings of the edge 15 -/
 
