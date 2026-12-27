@@ -25,7 +25,7 @@ theorem rotR_preserves_norm (α : ℝ) :
   suffices h : ‖rotR α v‖^2 = ‖v‖^2 by simp_all
   simp only [rotR, rotR_mat, PiLp.norm_sq_eq_of_L2]
   simp only [AddChar.coe_mk, LinearMap.coe_toContinuousLinearMap', Matrix.ofLp_toLpLin,
-    Matrix.toLin'_apply, Matrix.mulVec, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one,
+    Matrix.mulVec, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_fin_one,
     Matrix.vec2_dotProduct, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one,
     Real.norm_eq_abs, sq_abs, Fin.sum_univ_two, neg_mul]
   grind [Real.sin_sq]
@@ -108,7 +108,7 @@ theorem opNorm_le_one_of_orthogonal_rows {a b c d e f : ℝ}
   rw [one_mul, ← sq_le_sq₀ (norm_nonneg _) (norm_nonneg _)]
   simp only [PiLp.norm_sq_eq_of_L2, Real.norm_eq_abs, sq_abs, Fin.sum_univ_two,
     Fin.sum_univ_three, LinearMap.coe_toContinuousLinearMap', Matrix.ofLp_toLpLin,
-    Matrix.toLin'_apply, Matrix.cons_mulVec, Matrix.cons_dotProduct,
+    Matrix.cons_mulVec, Matrix.cons_dotProduct,
     Matrix.dotProduct_of_isEmpty, Matrix.empty_mulVec, Fin.isValue, add_zero,
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one,

@@ -6,6 +6,7 @@ public import Mathlib.Analysis.Calculus.Deriv.Polynomial
 public import Mathlib.Analysis.Calculus.LocalExtr.Rolle
 public import Mathlib.Analysis.Polynomial.CauchyBound
 public import Mathlib.Topology.Algebra.Module.Cardinality
+public import Mathlib.Topology.Algebra.Polynomial
 public import Mathlib.Order.BooleanSubalgebra
 public import Mathlib.Order.Zorn
 public import Mathlib.Tactic
@@ -58,7 +59,7 @@ lemma pos_of_pos_of_no_root (P : ℝ[X]) {s t : ℝ} (h : ∀ u ∈ uIcc s t, P.
   have h0 : (0 : ℝ) ∈ uIcc (P.eval s) (P.eval t) := by
     rw [mem_uIcc]; right; exact ⟨not_lt.1 ht, hs.le⟩
   obtain ⟨u, hu, hu0⟩ := intermediate_value_uIcc (f := fun u => P.eval u)
-    P.continuous.continuousOn h0
+    P.continuousOn h0
   exact h u hu hu0
 
 /-- If `P'` has no zero in `(a, b)`, then `P` is strictly monotone on `[a, b]`. -/
@@ -68,10 +69,10 @@ lemma strictMono_or_anti (P : ℝ[X]) {a b : ℝ} (hab : a < b)
   have key : ∀ u ∈ Icc a b, ∀ v ∈ Icc a b, u < v → P.eval u ≠ P.eval v := by
     intro u hu v hv huv he
     obtain ⟨c, hc, hc0⟩ := exists_deriv_eq_zero (f := fun u => P.eval u) huv
-      P.continuous.continuousOn he
+      P.continuousOn he
     rw [Polynomial.deriv] at hc0
     exact h c (hu.1.trans_lt hc.1) (hc.2.trans_le hv.2) hc0
-  refine ContinuousOn.strictMonoOn_of_injOn_Icc' hab.le P.continuous.continuousOn ?_
+  refine ContinuousOn.strictMonoOn_of_injOn_Icc' hab.le P.continuousOn ?_
   intro u hu v hv he
   rcases lt_trichotomy u v with h1 | h1 | h1
   · exact absurd he (key u hu v hv h1)
@@ -359,7 +360,7 @@ lemma monic_step {n : ℕ}
       · right; exact ⟨h.2.le, h.1.le⟩
       · left; exact ⟨h.1.le, h.2.le⟩
     obtain ⟨t, ht, ht0⟩ := intermediate_value_uIcc (f := fun u => (ev x p).eval u)
-      (ev x p).continuous.continuousOn h0
+      (ev x p).continuousOn h0
     rw [uIcc_of_le hab.le] at ht
     have ht0 : (ev x p).eval t = 0 := ht0
     refine ⟨t, lt_of_le_of_ne ht.1 ?_, lt_of_le_of_ne ht.2 ?_, ht0⟩
@@ -591,13 +592,13 @@ theorem preimage {S : Set (τ → ℝ)} (hS : IsSemialgebraic S) (φ : τ → Mv
   induction hS with
   | pos p =>
     have e : ∀ x, MvPolynomial.eval (fun i => MvPolynomial.eval x (φ i)) p =
-        MvPolynomial.eval x (MvPolynomial.bind₁ φ p) := by
+        MvPolynomial.eval x (MvPolynomial.aeval φ p) := by
       intro x
       induction p using MvPolynomial.induction_on with
       | C a => simp
       | add p q hp hq => simp [hp, hq]
       | mul_X p i hp => simp [hp]
-    simpa only [mem_ofPred_eq, e] using pos (MvPolynomial.bind₁ φ p)
+    simpa only [mem_ofPred_eq, e] using pos (MvPolynomial.aeval φ p)
   | compl _ h => exact h.compl
   | inter _ _ h h' => exact h.inter h'
 

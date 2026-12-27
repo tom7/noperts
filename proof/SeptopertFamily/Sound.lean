@@ -250,7 +250,7 @@ theorem Rule.test_spec {r : Rule} {a b c d : ℕ} (h : r.test a b c d = true) (h
     push_cast; rw [Quad.value_cast, at_form _ rfl]
   rw [ZMod.intCast_eq_intCast_iff'] at h2
   show ((_ % size : ℕ) : ℤ) = _
-  rw [Int.natCast_mod, Nat.add_eq, h2]
+  rw [Int.natCast_emod, Nat.add_eq, h2]
   exact Int.emod_eq_of_lt hr.1 (hr.2.trans_le hs)
 
 /-! ### Passages -/

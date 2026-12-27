@@ -618,7 +618,7 @@ theorem _root_.MinimalityExtra.newVertexInFreeZoneIsLocallyRupert : NewVertexInF
   classical
   rintro P v ⟨u, ⟨ω, τ, hc⟩, s, hs⟩
   obtain ⟨y, hy⟩ : P.Nonempty := by
-    rw [nonempty_iff_ne_empty]; rintro rfl; simp at hs
+    rw [← ne_empty_iff_nonempty]; rintro rfl; simp at hs
   have hu : u ≠ 0 := ne_zero_of_tiltCert ((tiltCert_iff ..).1 (hc y hy))
   refine (hasInwardMotion_of_tiltCert_or_hidden _ u hu ω τ fun x hx => ?_).isLocallyRupert
   rcases mem_insert.1 hx with rfl | hx

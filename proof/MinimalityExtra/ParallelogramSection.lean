@@ -19,7 +19,7 @@ open scoped RealInnerProductSpace
 theorem parallelogramSectionIsRupert : ParallelogramSectionIsRupert := by
   intro V e f p W H k he hf hV h1 h2 h3 h4 hH hW
   have hne : V.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; rintro rfl; simp at hV
+    rw [← Finset.ne_empty_iff_nonempty]; rintro rfl; simp at hV
   obtain ⟨o, ho, hmin⟩ := V.exists_min_image (fun v => ⟪e 1, v⟫) hne
   have hH0 : 0 < H := by simpa using hH o ho o ho
   refine edgeLongerThanShadowIsRupert V e f o p W H (k * H) (W + k * H) he hf hV h1 h2 ?_ ?_

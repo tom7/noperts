@@ -212,7 +212,7 @@ lemma SO3_is_conj_Rz (A : Matrix (Fin 3) (Fin 3) ℝ) (hA : A ∈ Matrix.special
   let v := ‖w‖⁻¹ • w
   have A_fixes_v : A *ᵥ v = v := by
     have : (A.toEuclideanLin v).ofLp = v.ofLp := by simp_all [v]
-    simpa [Matrix.ofLp_toLpLin, Matrix.toLin'_apply]
+    simpa [Matrix.ofLp_toLpLin, Matrix.mulVecLin_apply]
   obtain ⟨U, U_SO3, U_z_eq_v⟩ := exists_SO3_mulVec_ez_eq v (by simp_all [v, norm_smul])
   let B := U⁻¹ * A * U
   have B_in_SO3 : B ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ := by

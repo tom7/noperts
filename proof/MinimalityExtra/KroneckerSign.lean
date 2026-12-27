@@ -193,12 +193,12 @@ theorem Rep.digits {b N : ℕ} (hb : 0 < b) (hs : Separates wt kk m) (h : Rep wt
   have hq : ∀ d ∈ p.support, q.coeff (f d) = p.coeff d := by
     intro d hd
     simp only [q, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply]
-    rw [Finset.sum_eq_single d (fun d' hd' hne => ite_eq_right fun he => hne (hs _ _ (hw _ hd') (hw _ hd) he)) (fun h => absurd hd h), ite_eq_left rfl]
+    rw [Finset.sum_eq_single d (fun d' hd' hne => ite_eq_right fun he => hne (hs _ _ (hw _ hd') (hw _ hd) he.symm)) (fun h => absurd hd h), ite_eq_left rfl]
   have hq0 : ∀ k, q.coeff k ≠ 0 → ∃ d ∈ p.support, f d = k := by
     intro k hk
     simp only [q, Polynomial.finsetSum_coeff, Polynomial.coeff_monomial, Finsupp.single_apply] at hk
     obtain ⟨d, hd, hd'⟩ := Finset.exists_ne_zero_of_sum_ne_zero hk
-    exact ⟨d, hd, by by_contra hh; exact hd' (ite_eq_right hh)⟩
+    exact ⟨d, hd, by by_contra hh; exact hd' (ite_eq_right (Ne.symm hh))⟩
   have hP : ∀ d, 0 ≤ P.coeff d := fun d => (abs_nonneg _).trans (h2 d)
   have hle : ∀ d, P.coeff d ≤ n := by
     intro d

@@ -35,9 +35,14 @@ Build: `../../get-cc-lib.sh`, then `make`.
 `make core09` runs the three programs for type 09 and writes
 `proof/Minimality/SignCore/Core09.lean`, and likewise for the other types. The
 same hints and the same version of cadical give the same file. The cores in the
-repository were made with cadical 2.1.2 from Lean 4.36.0, the version in
-`proof/lean-toolchain`. Another version finds a different core, which is just as
-valid.
+repository were made with cadical 2.1.2, which comes with Lean 4.36.0. The
+version in `proof/lean-toolchain` brings a newer cadical, which finds a
+different core that is just as valid. This gives the same file as in the
+repository:
+
+```sh
+ELAN_TOOLCHAIN=leanprover/lean4:v4.36.0 make core09
+```
 
 `hints/NN.txt` says where the search for type NN starts: `view` and `split`
 lines are directions that are good to look along, for plain and split leaves;

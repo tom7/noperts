@@ -52,18 +52,18 @@ theorem Rep.digits {b n : ℕ} (hb : 0 < b) (h3 : d.x3 = 0) (h4 : d.x4 = 0) (hY 
     fin_cases i
     · have hi : z 0 ≤ d.x0 := hi
       show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 0 ≤ d.x0
-      simpa [Finsupp.add_apply] using hi
+      simpa [add_apply] using hi
     · have hi : z 1 ≤ d.x1 := hi
       show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 1 ≤ d.x1
-      simpa [Finsupp.add_apply] using hi
+      simpa [add_apply] using hi
     · have hi : z 2 ≤ d.x2 := hi
       show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 2 ≤ d.x2
-      simpa [Finsupp.add_apply] using hi
+      simpa [add_apply] using hi
     · show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 3 ≤ n - 1
-      rw [Finsupp.add_apply, this]; simp; omega
+      rw [add_apply, this]; simp; omega
     · have hi : z 4 ≤ d.x4 := hi
       show (Finsupp.single 3 k + z : Fin 5 →₀ ℕ) 4 ≤ 0
-      rw [Finsupp.add_apply]; simp; omega
+      rw [add_apply]; simp; omega
   rw [← e1, hY] at hp
   have key := coeff_nonneg_of_pos hb e3 e2 hp
   have h7 : ∀ m, 0 ≤ (p k).coeff m := by

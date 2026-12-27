@@ -34,7 +34,7 @@ theorem mem_intrinsicInterior_of_pos_weights (W : Finset ℝ³) (μ : ℝ³ → 
     ∑ w ∈ W, μ w • w ∈ intrinsicInterior ℝ (convexHull ℝ (W : Set ℝ³)) := by
   classical
   have hW : W.Nonempty := by
-    rw [nonempty_iff_ne_empty]; rintro rfl; simp at h1
+    rw [← ne_empty_iff_nonempty]; rintro rfl; simp at h1
   have hconv := convex_convexHull ℝ (W : Set ℝ³)
   obtain ⟨y, hy⟩ := (intrinsicInterior_nonempty hconv).2 (hW.to_set.convexHull)
   obtain ⟨ρ, hρ, hρ1, hρy⟩ := mem_convexHull'.1 (intrinsicInterior_subset hy)

@@ -1,5 +1,6 @@
 module
 
+public import Mathlib.Data.Fin.Tuple.Sort
 public import MinimalityExtra
 public import MinimalityExtra.CubeBasic
 public import MinimalityExtra.OneHill

@@ -33,7 +33,7 @@ theorem _root_.MinimalityExtra.triangleHoldsBoxAroundShadowIsRupert : TriangleHo
   obtain ⟨N, hN⟩ : ∃ N, N = ‖Q - P‖ := ⟨_, rfl⟩
   obtain ⟨g, hg⟩ : ∃ g, g = ⟪T - P, Q - P⟫ := ⟨_, rfl⟩
   have hne : V.Nonempty := by
-    rw [Finset.nonempty_iff_ne_empty]; rintro rfl; simp at hi
+    rw [← Finset.ne_empty_iff_nonempty]; rintro rfl; simp at hi
   obtain ⟨o, ho, hmin⟩ := V.exists_min_image (fun v => ⟪e 1, v⟫) hne
   have c0 : 0 ≤ c := by simpa using (hV o ho o ho).1
   have a0 : 0 ≤ a := by simpa using (hV o ho o ho).2

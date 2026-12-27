@@ -35,8 +35,8 @@ lemma tr_rot3_rot3 {d d' : Fin 3} {α β : ℝ} : d ≠ d' → tr (rot3 d α ∘
 
 lemma tr_RzL {α : ℝ} : tr (RzL α) = 1 + 2 * Real.cos α :=
   calc tr (RzL α)
-  _ = tr' ((Rz_mat α).toLin') := by simp [RzL, Matrix.toLpLin_eq_toLin]
-  _ = Matrix.trace (Rz_mat α) := by rw [Matrix.trace_toLin'_eq]
+  _ = tr' (Rz_mat α).mulVecLin := by simp [RzL, Matrix.toLpLin_eq_toLin]
+  _ = Matrix.trace (Rz_mat α) := by rw [Matrix.trace_mulVecLin_eq]
   _ = 1 + 2 * cos α := by
     simp [Matrix.trace, Fin.sum_univ_three]
     ring_nf

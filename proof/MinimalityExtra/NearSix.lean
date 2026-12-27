@@ -84,7 +84,7 @@ theorem exists_radius_hasInwardMotion (K : Set (Fin 6 → ℝ³)) (hK : IsCompac
     classical
     refine ⟨(v, ⟨Finsupp.equivFunOnFinite.symm fun i => if i ∈ s then w i else 0, ?_, ?_⟩), ⟨hv, trivial⟩, ?_⟩
     · intro i
-      simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_equivFunOnFinite_symm]
+      simp only [FunLike.coe_zero, Pi.zero_apply, Finsupp.coe_equivFunOnFinite_symm]
       split
       · exact hw0 i ‹_›
       · exact le_rfl

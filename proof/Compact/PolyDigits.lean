@@ -40,7 +40,7 @@ theorem nrm_add_le (p q : P5) : nrm (p + q) ≤ nrm p + nrm q := by
   exact Finset.sum_le_sum fun m _ => by rw [show (p + q).coeff m = p.coeff m + q.coeff m from rfl]; exact Int.natAbs_add_le _ _
 
 theorem nrm_neg (p : P5) : nrm (-p) = nrm p := by
-  unfold nrm; rw [support_neg]; exact Finset.sum_congr rfl fun m _ => by rw [coeff_neg, Int.natAbs_neg]
+  unfold nrm; rw [support_neg]; exact Finset.sum_congr rfl fun m _ => by rw [AddMonoidAlgebra.coeff_neg, neg_apply, Int.natAbs_neg]
 
 theorem nrm_sum_le {ι : Type*} (S : Finset ι) (f : ι → P5) : nrm (∑ i ∈ S, f i) ≤ ∑ i ∈ S, nrm (f i) := by
   classical

@@ -243,7 +243,7 @@ lemma dense_ne (d : Fin 3 → ℝ) (hd : d ≠ 0) : Dense {l : Fin 3 → ℝ | l
     exact hd (dotProduct_self_eq_zero.1 h2)
   have hint : interior (P : Set (Fin 3 → ℝ)) = ∅ := by
     by_contra hne
-    exact hP (P.eq_top_of_nonempty_interior' (Set.nonempty_iff_ne_empty.2 hne))
+    exact hP (P.eq_top_of_nonempty_interior' (Set.ne_empty_iff_nonempty.1 hne))
   exact interior_eq_empty_iff_dense_compl.1 hint
 
 lemma dense_generic {k : ℕ} [NeZero k] (x : ZMod k → Fin 3 → ℝ) (hx : Function.Injective x) :
@@ -274,7 +274,7 @@ lemma dense_generic {k : ℕ} [NeZero k] (x : ZMod k → Fin 3 → ℝ) (hx : Fu
 lemma cont_depth {k : ℕ} [NeZero k] (x : ZMod k → Fin 3 → ℝ) (v : Fin 3 → ℝ) (m : ZMod k) :
     Continuous fun G : {G : Matrix (Fin 3) (Fin 3) ℝ // G.PosDef} => depth G.1 v (x m) := by
   have hc : ∀ i j, Continuous fun G : {G : Matrix (Fin 3) (Fin 3) ℝ // G.PosDef} => G.1 i j :=
-    fun i j => (continuous_apply j).comp ((continuous_apply i).comp continuous_subtype_val)
+    fun i j => (continuous_apply j).comp ((continuous_apply i).comp continuous_subtypeVal)
   simp only [depth, dotProduct, mulVec]
   exact continuous_finsetSum _ fun i _ => (continuous_finsetSum _ fun j _ =>
     (hc i j).mul continuous_const).mul continuous_const

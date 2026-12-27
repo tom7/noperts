@@ -325,7 +325,7 @@ theorem _root_.MinimalityExtra.sevenVertexNopertSymmetries : MinimalityExtra.Sev
         (f := hg.affineIsometryOfStrictConvexSpace.toAffineMap) (g := AffineMap.id ℝ ℝ³) fun v hv => hne g hg h v hv
       exact congrArg (fun a : ℝ³ →ᵃ[ℝ] ℝ³ => (a : ℝ³ → ℝ³)) this
     obtain ⟨v, hv⟩ : V.Nonempty := by
-      rw [nonempty_iff_ne_empty]; rintro rfl; simp at hsol
+      rw [← ne_empty_iff_nonempty]; rintro rfl; simp at hsol
     refine ⟨le_trans (Set.encard_le_one_iff.2 ?_) (by norm_num), v, hv, fun g hg h => ?_⟩
     · rintro f g ⟨f1, f2⟩ ⟨g1, g2⟩
       rw [hid f f1 f2, hid g g1 g2]

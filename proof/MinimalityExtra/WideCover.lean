@@ -561,7 +561,7 @@ theorem row_poly (P : List V3) (B a b px py qx qy rx ry : ℤ) (i : ℕ) (g : �
   ring
 
 theorem mod_nM {a b : ℕ} : ((a * b % nM : ℕ) : ℤ) ≡ (a : ℤ) * b [ZMOD zM] := by
-  rw [zM, Int.natCast_mod, Nat.cast_mul]
+  rw [zM, Int.natCast_emod, Nat.cast_mul]
   exact Int.mod_modEq _ _
 
 /-- If the highest bit of a digit is set, then the vertex `j` is lower at the corner `c`. -/

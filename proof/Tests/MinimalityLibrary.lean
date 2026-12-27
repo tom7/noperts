@@ -11,7 +11,7 @@ This file fails to build if a theorem of `MinimalityLibrary` uses more than the 
 open Lean Elab Command in
 run_cmd do
   let env ← getEnv
-  let theorems := env.constants.map₁.toList.filter fun (name, info) => (`MinimalityLibrary).isPrefixOf name && info.isTheorem
+  let theorems := env.constants.toList.filter fun (name, info) => (`MinimalityLibrary).isPrefixOf name && info.isTheorem
   if theorems.isEmpty then throwError "no theorems found"
   for (name, _) in theorems do
     for a in ← liftCoreM (collectAxioms name) do

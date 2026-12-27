@@ -110,7 +110,7 @@ theorem exists_facet_of_isExtreme (V : Finset ℝ³)
     rw [hdim] at this
     exact_mod_cast this.symm
   have hfne : face.Nonempty := by
-    rw [Set.nonempty_iff_ne_empty]
+    rw [← Set.ne_empty_iff_nonempty]
     intro h
     exact hPne ((affineSpan_eq_bot ℝ).2 h)
   obtain ⟨c, hc⟩ := hfne.intrinsicInterior hconv

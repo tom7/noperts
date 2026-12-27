@@ -56,7 +56,7 @@ theorem Bounded.add (h : Bounded n b P) (h' : Bounded n b' Q) : Bounded n (b + b
 
 theorem Bounded.neg (h : Bounded n b P) : Bounded n b (-P) := by
   refine ⟨fun e he => h.deg e (by rwa [support_neg] at he), ?_⟩
-  simpa only [support_neg, coeff_neg, abs_neg] using h.le
+  simpa only [support_neg, AddMonoidAlgebra.coeff_neg, neg_apply, abs_neg] using h.le
 
 theorem Bounded.sub (h : Bounded n b P) (h' : Bounded n b' Q) : Bounded n (b + b') (P - Q) := sub_eq_add_neg P Q ▸ h.add h'.neg
 
@@ -83,7 +83,7 @@ theorem Bounded.mul (h : Bounded n b P) (h' : Bounded n' b' Q) : Bounded (n + n'
   · rw [← abs_mul]
     refine .monomial fun i => ?_
     have := h.deg e he i; have := h'.deg e' he' i
-    simp only [Finsupp.add_apply]; omega
+    simp only [add_apply]; omega
   · rw [← Finset.sum_mul_sum]
     exact mul_le_mul h.le h'.le (Finset.sum_nonneg fun _ _ => abs_nonneg _) h.nonneg
 

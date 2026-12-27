@@ -45,7 +45,7 @@ variable {V : Finset ℝ³} {u w : ℝ³}
 theorem isometry_of_orthogonal {C : Matrix (Fin 3) (Fin 3) ℝ} (hC : C ∈ Matrix.orthogonalGroup (Fin 3) ℝ) : Isometry C.toEuclideanLin := by
   refine AddMonoidHomClass.isometry_of_norm _ fun x => ?_
   have h1 : C.toEuclideanLin x ⬝ᵥ C.toEuclideanLin x = x ⬝ᵥ x := by
-    simp only [Matrix.ofLp_toLpLin, Matrix.toLin'_apply]
+    simp only [Matrix.ofLp_toLpLin]
     rw [Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose, Matrix.mulVec_mulVec, orth_iff' hC, Matrix.one_mulVec]
   rw [← sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _), ← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq]
   simp only [PiLp.inner_apply, RCLike.inner_apply, conj_trivial]

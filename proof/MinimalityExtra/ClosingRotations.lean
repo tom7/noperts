@@ -156,13 +156,13 @@ theorem normal_eq_smul {u a b c : ℝ³} {μ q : ℝ} (h : c + q • u = (1 - μ
 theorem exists_dual {H : Type*} [Fintype H] [DecidableEq H] {N : H → ℝ³} (h : LinearIndependent ℝ N) :
     ∃ p : H → ℝ³, ∀ c c', ⟪p c, N c'⟫ = if c' = c then 1 else 0 := by
   obtain ⟨g, hg⟩ := h.repr.exists_extend
-  refine ⟨fun c => (InnerProductSpace.toDual ℝ ℝ³).symm (LinearMap.toContinuousLinearMap ((Finsupp.lapply c) ∘ₗ g)), fun c c' => ?_⟩
+  refine ⟨fun c => (InnerProductSpace.toDual ℝ ℝ³).symm (LinearMap.toContinuousLinearMap ((FunLike.evalLinearMap ℝ (H →₀ ℝ) c) ∘ₗ g)), fun c c' => ?_⟩
   rw [InnerProductSpace.toDual_symm_apply]
   have h1 : g (N c') = Finsupp.single c' 1 := by
     have := LinearMap.congr_fun hg ⟨N c', Submodule.subset_span ⟨c', rfl⟩⟩
     rw [LinearMap.comp_apply] at this
     exact this.trans (h.repr_eq_single c' _ rfl)
-  simp [h1, Finsupp.single_apply]
+  simp [h1, Finsupp.single_apply, eq_comm]
 
 /-! ## Passages and bad directions in the coordinates of the solid -/
 
@@ -992,7 +992,7 @@ theorem exists_all_one {W ι : Type*} [AddCommGroup W] [Module ℝ W] [FiniteDim
     {L : ι → Module.Dual ℝ W} (h : LinearIndependent ℝ L) : ∃ d, ∀ g, L g d = 1 := by
   classical
   obtain ⟨g, hg⟩ := h.repr.exists_extend
-  refine ⟨(Module.evalEquiv ℝ W).symm (∑ c, (Finsupp.lapply c) ∘ₗ g), fun c' => ?_⟩
+  refine ⟨(Module.evalEquiv ℝ W).symm (∑ c, (FunLike.evalLinearMap ℝ (ι →₀ ℝ) c) ∘ₗ g), fun c' => ?_⟩
   rw [Module.apply_evalEquiv_symm_apply]
   have h1 : g (L c') = Finsupp.single c' 1 := by
     have := LinearMap.congr_fun hg ⟨L c', Submodule.subset_span ⟨c', rfl⟩⟩
