@@ -72,13 +72,13 @@ theorem k20_prism3 (d n B1 B2 : ℝ³) {β γ z0 z1 z2 : ℝ} (h1 : ⟪n, B1⟫ 
   rcases lt_or_gt_of_ne hbc with hneg | hpos
   · have hE : 0 < cross2 (e - c) (b - e) := by
       have : cross2 (e - c) (b - e) = (β + γ - 1) * -cross2 b c := by simp [e, cross2]; ring
-      rw [this]; nlinarith
+      rw [this]; nlinarith only [hβγ, hneg]
     have := k20_triExt 0 c b e (mul_pos hz0 hlam) (mul_pos hz2 hlam) (mul_pos hz1 hlam)
       (by have : cross2 (c - 0) (b - 0) = -cross2 b c := by simp [cross2]; ring
           rw [this]; linarith) hE
     convert this using 1
     ext x; simp only [Finset.mem_insert, Finset.mem_singleton]; tauto
-  · have hE : 0 < cross2 (e - b) (c - e) := by rw [hEe]; nlinarith
+  · have hE : 0 < cross2 (e - b) (c - e) := by rw [hEe]; nlinarith only [hβγ, hpos]
     exact k20_triExt 0 b c e (mul_pos hz0 hlam) (mul_pos hz1 hlam) (mul_pos hz2 hlam)
       (by simpa using hpos) hE
 

@@ -83,7 +83,7 @@ theorem prism_rupert {d p q e a b c N NC NB : ℝ³} (hD : det3 (p - d) (q - d) 
     have s3 : ⟪NB, q - d⟫ = ⟪NB, q - p⟫ - ⟪NB, d - p⟫ := by rw [← inner_sub_right]; congr 1; abel
     rw [s1, s2, s3] at h
     by_contra hc
-    nlinarith [mul_pos hγp (neg_pos.mpr b3), mul_nonneg (sub_nonneg.mpr (not_lt.mp hc)) (neg_pos.mpr b2).le]
+    linarith only [h, mul_pos hγp (neg_pos.mpr b3), mul_nonneg (sub_nonneg.mpr (not_lt.mp hc)) (neg_pos.mpr b2).le]
   -- the legs
   have L := fun {v : ℝ³} (h1 : ⟪p - d, v⟫ = 0) (h2 : ⟪q - d, v⟫ = 0) => leg_smul hD n1 n2 h1 h2
   have hleg : ∀ v : ℝ³, v = (⟪N, v⟫ / ⟪N, N⟫) • N → v = (-⟪N, v⟫ / ⟪N, N⟫) • (-N) := fun v h => by

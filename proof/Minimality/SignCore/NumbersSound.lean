@@ -204,7 +204,7 @@ theorem dirNormals_sound {s t : ℕ} {r : SignType} {e : ℕ} (h : dirNormals F 
   rw [← hS.turn sa sb hsc, ← Left.sign_neg]
   refine sign_eq_of_mul_pos ?_
   have := mul_pos (mul_pos (hS.inner_self_pos hlt) (hS.above ta htc (hS.lt hsc))) hpos
-  nlinarith [key]
+  linarith only [key, this]
 
 theorem dir_sound {u v : ℕ} {r : SignType} {e : ℕ} (h : dir F u v = some (r, e)) : Along r (cross (vec x N u) (vec x N v)) (vec x N e) := by
   unfold dir at h
