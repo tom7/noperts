@@ -286,27 +286,29 @@ noncomputable def facets {F : List Face} {y : Fin 7 → ℝ³} {fs : List (Finse
   zero t i := ((hR _ (hfs t)).choose_spec i).1
   neg t i := ((hR _ (hfs t)).choose_spec i).2
 
-/-- **A checked core proves its type, up to its exceptions**: if the solids with these faces that satisfy one of the exceptions have an inward motion, then all of them do. -/
+/-- **A checked core proves its type, up to its exceptions**: if the solids with these faces that satisfy one of the exceptions have an inward motion, then all of them do.
+It is enough to know this for the solid itself or its mirror image, whichever has the orientation of the core. -/
 theorem hasInwardMotion_of_core_except {F : List Face} {fs : List (Finset (Fin 7))} {es : List Step} {K : ℕ} {core : List ℕ} {cs : List Condition} (hF : WellFormed F)
     (hfs : ∀ t, vertices F t ∈ fs) (ho : Oriented F es) {n : ℕ} (hc : checkExcept F K (start K n) core cs 0 .none = true)
-    (hcs : ∀ {y : Fin 7 → ℝ³} {N : ℕ → ℝ³}, Solid F (extend y) N → ∀ c ∈ cs, c.Holds (vec (extend y) N) → HasInwardMotion (univ.image y))
-    {y : Fin 7 → ℝ³} (hR : RealizesFaces y fs) : HasInwardMotion (univ.image y) := by
+    {y : Fin 7 → ℝ³} (hcs : ∀ {z : Fin 7 → ℝ³} {N : ℕ → ℝ³}, (z = y ∨ z = fun i => H29.SAT.mir (y i)) → Solid F (extend z) N →
+      ∀ c ∈ cs, c.Holds (vec (extend z) N) → HasInwardMotion (univ.image z))
+    (hR : RealizesFaces y fs) : HasInwardMotion (univ.image y) := by
   obtain ⟨e, es, rfl⟩ : ∃ e es', es = e :: es' := by cases es with | nil => exact ho.elim | cons e es => exact ⟨e, es, rfl⟩
   -- With the right orientation.
-  have right {y : Fin 7 → ℝ³} (G : H21.S0xFac F.length (vertices F) y)
-      (h0 : realTurn (extend y) (extend G.N) e.t e.a e.b e.c = (face F e.t).turn e.a e.b e.c) : HasInwardMotion (univ.image y) := by
+  have right {z : Fin 7 → ℝ³} (hz : z = y ∨ z = fun i => H29.SAT.mir (y i)) (G : H21.S0xFac F.length (vertices F) z)
+      (h0 : realTurn (extend z) (extend G.N) e.t e.a e.b e.c = (face F e.t).turn e.a e.b e.c) : HasInwardMotion (univ.image z) := by
     by_contra hno
     have hS := solid_of_fac hF G ho h0
-    have hb : Split.NoBetween y := by
+    have hb : Split.NoBetween z := by
       refine Split.noBetween_of_fac G fun i j hij => ?_
       obtain ⟨t, ht, h1, h2⟩ := hF.2 i i.isLt j j.isLt fun h => hij (Fin.ext h).symm
       exact ⟨⟨t, ht⟩, mem_vertices.2 h1, by rw [mem_vertices, Bool.not_eq_true]; exact h2⟩
-    exact checkExcept_sound hS (start_sound _ K n) G (extend_fin y) (extend_fin G.N) (injective_of_fac hF G) hb hno (db := .none) (fun c h h' => hno (hcs hS c h h')) trivial hc
+    exact checkExcept_sound hS (start_sound _ K n) G (extend_fin z) (extend_fin G.N) (injective_of_fac hF G) hb hno (db := .none) (fun c h h' => hno (hcs hz hS c h h')) trivial hc
   have G := facets hfs hR
   by_cases h0 : realTurn (extend y) (extend G.N) e.t e.a e.b e.c = (face F e.t).turn e.a e.b e.c
-  · exact right G h0
+  · exact right (.inl rfl) G h0
   -- The mirror image has the other orientation.
-  refine H29.SAT.hasInwardMotion_of_mir (right (H29.SAT.mirFac G) ?_)
+  refine H29.SAT.hasInwardMotion_of_mir (right (.inr rfl) (H29.SAT.mirFac G) ?_)
   have hmir {n : ℕ} (z : Fin n → ℝ³) (i : ℕ) : extend (fun i => H29.SAT.mir (z i)) i = H29.SAT.mir (extend z i) := by
     unfold extend
     split

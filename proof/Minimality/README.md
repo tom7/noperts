@@ -35,13 +35,8 @@ Everything is proved against `IsRupert` from `MainTheorem.lean`;
   `SpecialTypes.lean`, `Cases.lean`).
 * Types 07, 14: two quadrilaterals sharing a vertex; the residual rectangle
   position is refuted from the facets.
-* Type 02: a sign core (`H02.SAT.hasInwardMotion_type02`), and by hand the
-  rectangle positions it leaves out (`H02.SAT.hasInwardMotion_of_rectPos`, the corner
-  wedge).
-* Type 18: a sign core (`H18.SAT.hasInwardMotion_type18`), and by hand the
-  tower positions it leaves out (`H18.SAT.hasInwardMotion_of_towerPos`, Theorem E*).
-* Types 09 and 20: a sign core (`SignCore/`), with no position left out
-  (`H09.SAT.hasInwardMotion_type09`, `H20.SAT.hasInwardMotion_type20`).
+* Types 02, 09, 18 and 20: a sign core (`SignCore/`), with no position left out
+  (`H02.SAT.hasInwardMotion_type02`, `H09.SAT.hasInwardMotion_type09`, `H18.SAT.hasInwardMotion_type18`, `H20.SAT.hasInwardMotion_type20`).
 * Type 08: a sign core (`H08.SAT.hasInwardMotion_type08`), and by hand the right prisms over a
   quadrilateral by `Type08Sp.C2.k20_prism3` (`H08.SAT.prism_rupert`).
 * Type 16: one sign-matrix SAT core (`H16.SAT.core16One`), and by hand the
@@ -313,7 +308,6 @@ and others) are not listed row by row.
 | `CaseC18Alg`, `CaseC18Frame`, `CaseC18Tests` | Type 18: the shape parameters, the normal-form frame, two squared lengths of the frame and the case split on `Fin 7` | `Shape18`, `Frame18`, `fin7_cases` |
 | `CaseC18Step4` | Torque of a depth-separated pair at a view, and the passage when it is nonzero | `torque3`, `hasInwardMotion_of_chordView_torque` |
 | `CaseC18Fo` | The local first-order certificate, with spin, in frame coordinates | `FoCert`, `rupert_of_foCert`, `rupert_of_foCert_eventually` |
-| `CaseC18E` | Theorem E*: a normalised family of `Frame7` shapes (`EFam`) is Rupert by an explicit first-order motion with spin | `EFam`, `lemmaD`, `eStar_cert`, `rupert_of_EFam` |
 | `Type02Frame` | Type 02: the normal-form shape and frame, and relabelling of the image | `Shape02`, `Frame02`, `isRupert_image_comp_perm` |
 | `Type02X` | Type 02: the corner wedge, a first-order passage in frame coordinates | `wedge_rupert` |
 | `RobustAxis` | The vertex-crossing test of `OctAxis` with depth ties: triangle and 4-corner rims (`QuadTie`) | `QuadTie`, `isRobustUnimodal_quad` |
@@ -373,8 +367,8 @@ hand.
 | `SignCore/Leaf` | the leaves, plain and split (`Leaf.applies_sound`) |
 | `SignCore/Check` | the checker and its soundness (`check`, `check_sound`) |
 | `SignCore/Main` | the orientation of the faces, and the theorem for a type (`hasInwardMotion_of_core`, `hasInwardMotion_of_core_except`) |
-| `SignCore/Core*` | the cores, written by `search/sign-cores`, with `hasInwardMotion_type09` and `hasInwardMotion_type20` |
-| `SignCore/Type02`, `SignCore/Type08`, `SignCore/Type18` | the exceptions of these cores by hand, and `hasInwardMotion_type02`, `hasInwardMotion_type08`, `hasInwardMotion_type18` |
+| `SignCore/Core*` | the cores, written by `search/sign-cores`, with `hasInwardMotion_type02`, `hasInwardMotion_type09`, `hasInwardMotion_type18` and `hasInwardMotion_type20` |
+| `SignCore/Type08` | the exceptions of this core by hand, and `hasInwardMotion_type08` |
 
 The imports of the proof go through `MathlibSubset.lean` (at the root of
 `proof/`), a list of the Mathlib modules it needs, in place of `import Mathlib`.

@@ -63,8 +63,11 @@ static void TestQuantities(int number, ArcFour *rc) {
 static void TestRelations(int number, ArcFour *rc) {
   const SolidType type = GetSolidType(number, false);
   Algebra algebra(type);
-  const std::vector<Relation> relations =
-    AllRelations(type, AllViews(type));
+  std::vector<Relation> relations = AllRelations(type, AllViews(type));
+  for (const View &v : AllViews(type)) {
+    if (v.face != 0) continue;
+    for (const Relation &r : SplitRelations(v)) relations.push_back(r);
+  }
   std::vector<std::vector<Term>> terms;
   for (const Relation &r : relations) terms.push_back(algebra.Terms(r));
   for (int round = 0; round < 10; round++) {

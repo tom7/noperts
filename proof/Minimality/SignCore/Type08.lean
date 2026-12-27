@@ -146,6 +146,6 @@ theorem hasInwardMotion_of_exception {N : ℕ → ℝ³} (hS : Solid faces (exte
 
 /-- **Type 08: every realizing solid has an inward motion**, with no hypothesis on its position. -/
 theorem hasInwardMotion_type08 {x : Fin 7 → ℝ³} (hR : RealizesFaces x (sevenTypeFaces 7)) : HasInwardMotion (univ.image x) :=
-  hasInwardMotion_of_exceptions hasInwardMotion_of_exception hR
+  hasInwardMotion_of_exceptions (fun _ => hasInwardMotion_of_exception) hR
 
 end Minimality.H08.SAT

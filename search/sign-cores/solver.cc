@@ -146,13 +146,17 @@ void Solver::AddLeaves(const std::vector<Leaf> &ls) {
           algebra.Dot(NORMAL + view.face, NORMAL + t)});
     }
     for (int e = 0; e < NUM_EDGES; e++)
-      data.depth[e] = {algebra.Apply(along, e), algebra.Apply(turned, e)};
+      data.depth[e] = {algebra.Apply(along, e), algebra.Apply(turned, e),
+        algebra.Dot(NORMAL + view.face, e)};
     if (split_views.contains(view)) {
       data.rise.resize(NUM_EDGES);
       for (int e = 0; e < NUM_EDGES; e++)
         for (int f = 0; f < NUM_EDGES; f++)
-          data.rise[e][f] = view.b < 0 ? algebra.Det(e, f, view.a) :
-            algebra.Wedge(e, f, view.a, view.b);
+          data.rise[e][f] = view.b < 0 ?
+            std::vector<Quantity>{algebra.Det(e, f, view.a),
+              algebra.Wedge(e, f, NORMAL + view.face, view.a),
+              algebra.Det(e, f, NORMAL + view.face)} :
+            std::vector<Quantity>{algebra.Wedge(e, f, view.a, view.b)};
     }
     view_data.push_back(std::move(data));
   }
@@ -485,7 +489,7 @@ bool Solver::LeafApplies(const ViewData &data, int turn, int tilt,
   for (int i = 0; i < n; i++) {
     for (int j = i + 1; j < n; j++) {
       const auto &[e, s] = EdgeIndex(cycle[i], cycle[j]);
-      const int z = s * LexSign(data.depth[e].data(), scale, 2);
+      const int z = s * LexSign(data.depth[e].data(), scale, 3);
       if (z > 0) above[i][j] = true;
       if (z < 0) above[j][i] = true;
     }
@@ -520,7 +524,7 @@ bool Solver::LeafApplies(const ViewData &data, int turn, int tilt,
         if (!above[p][q]) continue;
         const auto &[e, s] = EdgeIndex(cycle[p], cycle[q]);
         Explanation more = *why;
-        ExplainLex(data.depth[e].data(), scale, 2, s, &more);
+        ExplainLex(data.depth[e].data(), scale, 3, s, &more);
         const std::pair<int, int> cost = {-Coverage(more),
           (int)more.facts.size()};
         if (cost < best_cost) {
@@ -539,8 +543,7 @@ bool Solver::LeafApplies(const ViewData &data, int turn, int tilt,
 // across the split edge, have the same product of their signs.
 bool Solver::SplitApplies(const ViewData &data, const std::vector<int> &cycle,
                           Leaf *leaf, Explanation *why) {
-  const int scale[2] = {1, leaf->turn};
-  static constexpr int one[1] = {1};
+  const int scale[3] = {1, leaf->turn, leaf->tilt};
   const int n = cycle.size();
   auto Next = [&](int i) { return (i + 1) % n; };
   bool found = false;
@@ -556,23 +559,24 @@ bool Solver::SplitApplies(const ViewData &data, const std::vector<int> &cycle,
       for (int i = 0; ok && i < n; i++) {
         if (i == a) continue;
         const auto &[ei, si] = EdgeIndex(cycle[Next(i)], cycle[i]);
-        const int rise = LexSign(&data.rise[ei][ea], one, 1);
+        const std::vector<Quantity> &rises = data.rise[ei][ea];
+        const int rise = LexSign(rises.data(), scale, rises.size());
         if (rise == 0) {
           ok = false;
           break;
         }
-        ExplainLex(&data.rise[ei][ea], one, 1, rise, &more);
+        ExplainLex(rises.data(), scale, rises.size(), rise, &more);
         for (int j : {i, Next(i)}) {
           if (j == c) continue;
           const auto &[ej, sj] = EdgeIndex(cycle[j], cycle[c]);
-          const int height = LexSign(data.depth[ej].data(), scale, 2);
+          const int height = LexSign(data.depth[ej].data(), scale, 3);
           const int product = height * sj * rise * si * sa;
           if (product == 0 || product == -sign) {
             ok = false;
             break;
           }
           sign = product;
-          ExplainLex(data.depth[ej].data(), scale, 2, height, &more);
+          ExplainLex(data.depth[ej].data(), scale, 3, height, &more);
         }
       }
       if (!ok) continue;
