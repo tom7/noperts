@@ -11648,6 +11648,58 @@ def TricappedWithHiddenHubIsLocallyRupert : Prop :=
 
 end OneCloseOuterFace
 
+/-! ## A cap that is not beyond the middle corner
+
+The solid is a tetrahedron with three caps with the labels of the section above: the hub `0`, the base `123`, the caps `4` on `012`, `5` on `023` and `6` on `013`, and the numbers of the caps of
+`IsCapWithNumbers`. -/
+
+/-- **A cap not beyond the middle corner.** Suppose that
+* `b₁₂ < d₁`, `b₁₃ < d₁` and `b₂₃ < d₂` (this fixes the numbering of the base),
+* `1 ≤ d₂` and `1 ≤ d₃`,
+* `b₂₁ ≤ d₁ (b₂₁ - d₂ + b₂₃)` (this holds in particular if `b₃₂ ≤ d₁ d₃`),
+* `1 ≤ b₁₂`, or `d₃ b₁₂ (1 + b₁₃ - d₁) (d₂ b₃₁ + (d₂ - b₂₃) b₃₂) ≤ d₂ b₃₁ b₃₂ (b₁₂ + b₁₃ - d₁)`,
+* the cap `4` is not higher than the corner `2`, in the direction from the hub to the cap `6`.
+
+Then the solid is locally Rupert, for all lengths and angles. It follows from these conditions that `1 < d₁`. If `b₃₂ < b₁₂`, then both the third and the fourth condition hold.
+
+For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(1,1,0)`, `(0,0,3)`, with the caps `4`, `5`, `6` at `(6,4,-3)/6`, `(-1,3,9)/3`, `(2,-2,3)/5`. Then
+`d₁, b₁₂, b₁₃ = 4, 3, 3`, and `d₂, b₂₁, b₂₃ = 1, 2, 1/2`, and `d₃, b₃₁, b₃₂ = 1, 2, 4`, so `b₁₂ < b₃₂`. The product of the cap `6` with the vector from `2` to the cap `4` is `-1/6`.
+
+Why: Suppose that it is not locally Rupert. Three views in which the outline is the quadrilateral with the corners `0`, `6`, `3`, `5` give three inequalities for the scalar products. Let `y`, `z` be
+the vectors from `2` and `1` to `3`, and `r = (b₁₂ / d₁) y - z`. With the inequalities of the views in the plane of the base, they imply that the cap `4` is higher than the hub in the view `a w - r`,
+where `w` is the vector to `3`, if `a` is a little smaller than the value at which `3` is level with the hub. This is a determinant. Its sign follows from upper and lower bounds for one scalar
+product. If the sides of the faces `136`, `124` or `024` change for a smaller `a`, then this value of `a` is used instead. A small turn then gives an outline `0 4 2 1 3` with one hill. -/
+def TricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → 1 ≤ d₂ → 1 ≤ d₃ → b₂₁ ≤ d₁ * (b₂₁ - d₂ + b₂₃) →
+    (1 ≤ b₁₂ ∨ d₃ * b₁₂ * (1 + b₁₃ - d₁) * (d₂ * b₃₁ + (d₂ - b₂₃) * b₃₂) ≤ d₂ * b₃₁ * b₃₂ * (b₁₂ + b₁₃ - d₁)) →
+    ⟪x 6 - x 0, x 4 - x 2⟫ ≤ 0 → IsLocallyRupert (Finset.univ.image x)
+
+/-- **A tetrahedron with three caps, one of them steep.** Suppose that
+* `b₁₂ < d₁`, `b₁₃ < d₁` and `b₂₃ < d₂` (this fixes the numbering of the base),
+* `1 < d₁`, `1 ≤ d₂` and `1 ≤ d₃`,
+* `1 < (d₁ - b₁₃) + d₁ b₃₂ / b₃₁`, written without the quotient (this holds in particular if `b₁₃ ≤ d₁ - 1`).
+
+Then the solid is locally Rupert, for all lengths and angles: these conditions are on the numbers of the caps alone. Compared with `TricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert`, the third
+condition replaces the two conditions on `b₂₁` and `b₁₂` and the condition on the cap `4`.
+
+For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(1,2,0)`, `(0,0,3)`, with the caps `4`, `5`, `6` at `(6,8,-3)/6`, `(-1,6,9)/3`, `(2,-4,3)/5`. Then
+`d₁, b₁₂, b₁₃ = 4, 3, 3`, and `d₂, b₂₁, b₂₃ = 1, 2, 1/2`, and `d₃, b₃₁, b₃₂ = 1, 2, 4`, so `(d₁ - b₁₃) b₃₁ + d₁ b₃₂ = 18 > 2 = b₃₁`. The product of the cap `6` with the vector from `2` to the cap `4`
+is `7/30`, so the cap `4` is higher than the corner `2` in the direction to the cap `6`.
+
+Why: Suppose that it is not locally Rupert. The inequalities of `TricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert` show that the cap `4` is higher than the hub in a view in which the corner `3`
+is a little lower than the hub. Here the third condition alone gives the sign of the determinant. A small turn then gives an outline `0 4 2 1 3` with one hill. -/
+def TricappedWithSteepCapIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → 1 < d₁ → 1 ≤ d₂ → 1 ≤ d₃ → b₃₁ < (d₁ - b₁₃) * b₃₁ + d₁ * b₃₂ →
+    IsLocallyRupert (Finset.univ.image x)
+
 section LinearMotion
 
 /-! ## One view for all shapes with one close outer face
@@ -13161,5 +13213,87 @@ def BipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert : Prop :=
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
 end PentagonAlongAnApexEdge
+
+section TwoOutlinesAtAnApexEdge
+
+/-! ## A bipyramid with an outline next to an apex edge -/
+
+open scoped RealInnerProductSpace
+
+/-- **A bipyramid with an outline next to the apex edge `35`, and a quadrilateral.** The pentagon is `0 1 2 3 4` and the apexes are `5` and `6`.
+All coordinates are for the origin `3` and the three edges from `3` to `5`, `4` and `6`: The numbers `a`, `b`, `m` are coordinates of `5`, then `J`, `c`, `k` of `0`, and `i`, `d`, `f` of `1`, as in the first
+three equations. The three edges are not in a plane. Suppose that:
+* `1 < a` and `m < b`. The numbers `J`, `c`, `d`, `k`, `m` are positive.
+* `c + k < 1`, `d < b * i` and `d * m < b * f`.
+* The last three inequalities. They say that in the view `w = m • (x 6 - x 3) - b • (x 4 - x 3)` the point `6` is not outside the side `05` of the quadrilateral `5 3 6 0`
+  (equality is allowed), and that `1` is strictly inside its sides `05` and `60`.
+
+Then the image of the solid under every linear bijection is locally Rupert. So this is true for every choice of the lengths and angles. No faces are assumed. An example with the ten faces of a bipyramid is
+`a = 27 / 10`, `b = 7 / 2`, `m = 7 / 5`, `i = 16 / 25`, `d = 13 / 10`, `f = 41 / 50`, `J = 22 / 25`, `c = 33 / 100`, `k = 1 / 25`.
+
+Why: Look next to the view along the edge from `3` to `5`. The outline there is the pentagon `1 2 3 4 6` or the quadrilateral `2 3 4 6`, according to the side from which the face `126` is seen. Next to `w`
+the outline is the quadrilateral `5 3 6 0`. The turns of the two outlines are opposite, so `TwoOutlinesWithOppositeTurnsAreLocallyRupert` applies. -/
+def BipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k : ℝ),
+    -- the coordinates of `5`, `0` and `1`
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    det3 (x 5 - x 3) (x 4 - x 3) (x 6 - x 3) ≠ 0 →
+    -- the shape
+    1 < a → 0 < J → 0 < c → 0 < d → 0 < k → 0 < m → m < b → c + k < 1 → d < b * i → d * m < b * f →
+    -- the view `w`
+    b * (1 - J - k) ≤ c * m → (1 - J) * (b * f - d * m) < (1 - i) * (b * k + c * m) →
+    i * (b - b * k - c * m) < J * (b - b * f + d * m) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+/-- **A bipyramid with a pentagon next to the apex edge `51`, and a quadrilateral.** The coordinates are as in `BipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert`. Suppose that:
+* `J < 1 < J + c`. The numbers `J`, `d`, `i`, `k`, `m` are positive.
+* `d < b * i`, `d * m < b * f` and `i + f < 1 + d`.
+* `(1 - i) * (1 - c - k) < J * (f - d)` and `c * (1 - f - i) < d * (J + k - 1)`.
+* The last two inequalities of the statement. They say that in the view `w = k • (x 6 - x 3) - (1 - J - c) • (x 4 - x 3)` the point `2` is not outside the sides `51` and `16` of the
+  quadrilateral `4 5 1 6`. Equalities are allowed.
+
+Then the image of the solid under every linear bijection is locally Rupert. So this is true for every choice of the lengths and angles. No faces are assumed. An example with the ten faces of a bipyramid is
+`a = 62037 / 10000`, `b = 18017 / 10000`, `m = 881 / 10000`, `i = 1941 / 10000`, `d = 1461 / 5000`, `f = 8073 / 10000`, `J = 87 / 400`, `c = 1011 / 1000`, `k = 3889 / 5000`.
+
+Why: Next to the view along the edge from `5` to `1` the outline is the pentagon `5 2 3 4 0`. Next to `w` it is the quadrilateral `4 5 1 6`. The turns of the two outlines are opposite, so
+`TwoOutlinesWithOppositeTurnsAreLocallyRupert` applies. -/
+def BipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k : ℝ),
+    -- the coordinates of `5`, `0` and `1`
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    det3 (x 5 - x 3) (x 4 - x 3) (x 6 - x 3) ≠ 0 →
+    -- the shape
+    0 < J → J < 1 → 1 < J + c → 0 < d → 0 < k → 0 < m → 0 < i → d < b * i → d * m < b * f → i + f < 1 + d →
+    (1 - i) * (1 - c - k) < J * (f - d) → c * (1 - f - i) < d * (J + k - 1) →
+    -- the view `w`
+    k * (b * (1 - i) - d * (a - 1)) ≤ (J + c - 1) * (f * (a - 1) - m * (1 - i)) →
+    k * (b * i - d) ≤ (J + c - 1) * (a * i + f - i * m - 1) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+end TwoOutlinesAtAnApexEdge
+
+section DeterminantCover
+
+open scoped Matrix
+
+/-- **The determinant criterion for covering all directions.** For each `j` let `L j` be a set of vectors in `ℝⁿ`, and take the cone of the directions `d` that have a positive scalar product with every vector of `L j`. These `n` cones and their negatives cover all directions `d ≠ 0` if and only if the determinants of all matrices whose `j`-th row is in `L j` are all positive, or are all negative.
+
+The sets need not be finite or nonempty. If all of them are finite, this is a test with finitely many determinants. -/
+def DeterminantCriterionForCoveringAllDirections : Prop :=
+  ∀ (n : ℕ) (L : Fin n → Set (Fin n → ℝ)),
+    (∀ d : Fin n → ℝ, d ≠ 0 → ∃ j, (∀ l ∈ L j, 0 < l ⬝ᵥ d) ∨ ∀ l ∈ L j, l ⬝ᵥ d < 0) ↔
+      (∀ M : Matrix (Fin n) (Fin n) ℝ, (∀ j, M j ∈ L j) → 0 < M.det) ∨
+        ∀ M : Matrix (Fin n) (Fin n) ℝ, (∀ j, M j ∈ L j) → M.det < 0
+
+/-- **Fewer than `n` such cones never cover.** With `m < n` nonempty sets of vectors in `ℝⁿ`, there is a direction `d ≠ 0` that is in none of the `m` cones and in none of their negatives. -/
+def FewerThanDimensionConesDoNotCover : Prop :=
+  ∀ (m n : ℕ) (L : Fin m → Set (Fin n → ℝ)), m < n → (∀ j, (L j).Nonempty) →
+    ∃ d : Fin n → ℝ, d ≠ 0 ∧ ∀ j, ¬ (∀ l ∈ L j, 0 < l ⬝ᵥ d) ∧ ¬ (∀ l ∈ L j, l ⬝ᵥ d < 0)
+
+end DeterminantCover
 
 end MinimalityExtra

@@ -218,6 +218,9 @@ public import MinimalityExtra.TwoCloseOuterFaces
 public import MinimalityExtra.ViewsAlongAHubFace
 public import MinimalityExtra.FourViews
 public import MinimalityExtra.OneCloseOuterFace
+public import MinimalityExtra.CapNotBeyondTheMiddleCorner
+public import MinimalityExtra.TwoOutlinesAtAnEdge
+public import MinimalityExtra.DeterminantCover
 public import MinimalityExtra.LinearMotion
 public import MinimalityExtra.LinearMotionSlopes
 public import MinimalityExtra.LinearMotionInACell
@@ -4385,3 +4388,53 @@ example : MinimalityExtra.BipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLo
 
 /-- info: 'MinimalityExtra.PentagonAlongAnApexEdge.ex2_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PentagonAlongAnApexEdge.ex2_isLocallyRupert
+
+example : MinimalityExtra.TricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert := MinimalityExtra.tricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert
+example : MinimalityExtra.TricappedWithSteepCapIsLocallyRupert := MinimalityExtra.tricappedWithSteepCapIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithSteepCapIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSteepCapIsLocallyRupert
+/-- info: 'Minimality.CapNotBeyondTheMiddleCorner.exT_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.CapNotBeyondTheMiddleCorner.exT_isLocallyRupert
+/-- info: 'Minimality.CapNotBeyondTheMiddleCorner.exS_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.CapNotBeyondTheMiddleCorner.exS_isLocallyRupert
+
+example : MinimalityExtra.BipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert := MinimalityExtra.bipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert
+
+example : MinimalityExtra.BipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert := MinimalityExtra.bipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAnOutlineNextToTheApexEdge35IsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert
+
+/-- info: 'MinimalityExtra.TwoOutlinesAtAnEdge.ex35_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoOutlinesAtAnEdge.ex35_isLocallyRupert
+
+/-- info: 'MinimalityExtra.TwoOutlinesAtAnEdge.ex51_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoOutlinesAtAnEdge.ex51_isLocallyRupert
+
+theorem MinimalityExtra.determinantCriterionForCoveringAllDirections :
+    MinimalityExtra.DeterminantCriterionForCoveringAllDirections :=
+  fun _ L => DeterminantCover.covers_iff L
+
+theorem MinimalityExtra.fewerThanDimensionConesDoNotCover :
+    MinimalityExtra.FewerThanDimensionConesDoNotCover := by
+  intro m n L hmn hL
+  have h := DeterminantCover.not_covers (K := ℝ) L hL (by simpa using hmn)
+  unfold DeterminantCover.Covers at h
+  push Not at h
+  obtain ⟨d, hd, hf⟩ := h
+  refine ⟨d, hd, fun j => ⟨fun hp => ?_, fun hn => ?_⟩⟩
+  · obtain ⟨l, hl, hle⟩ := (hf j).1
+    exact (hp l hl).not_ge hle
+  · obtain ⟨l, hl, hge⟩ := (hf j).2
+    exact (hn l hl).not_ge hge
+
+/-- info: 'MinimalityExtra.determinantCriterionForCoveringAllDirections' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.determinantCriterionForCoveringAllDirections
+
+/-- info: 'MinimalityExtra.fewerThanDimensionConesDoNotCover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.fewerThanDimensionConesDoNotCover
