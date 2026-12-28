@@ -13636,4 +13636,111 @@ def SevenVertexRupertIffOneFoldMovesInside : Prop :=
 
 end SevenHeights
 
+section TreeAtAnApexEdge
+
+open scoped RealInnerProductSpace
+
+/-! ## A bipyramid with a strict outline `A P D Q` -/
+
+/-- **The ten faces of a bipyramid, with signs of determinants.** The ring is `0 1 2 3 4` and the apexes are `5` and `6`. For each side of the ring, all other points are on the same side of the plane
+through this side and `5` (the number `σ` times the determinant is positive), and on the same side of the plane through this side and `6` (it is negative). -/
+def HasBipyramidFaces (x : Fin 7 → ℝ³) (σ : ℝ) : Prop :=
+  ∀ (i : Fin 5) (j : Fin 7), j ≠ (![0, 1, 2, 3, 4] : Fin 5 → Fin 7) i → j ≠ (![0, 1, 2, 3, 4] : Fin 5 → Fin 7) (i + 1) →
+    let y := x ((![0, 1, 2, 3, 4] : Fin 5 → Fin 7) i)
+    let z := x ((![0, 1, 2, 3, 4] : Fin 5 → Fin 7) (i + 1))
+    (j ≠ 5 → 0 < σ * det3 (z - y) (x 5 - y) (x j - y)) ∧ (j ≠ 6 → σ * det3 (z - y) (x 6 - y) (x j - y) < 0)
+
+/-- **A quadrilateral at the side `34` of the ring.** All coordinates are for the origin `3` and the three edges from `3` to `5`, `4` and `6`: The numbers `a`, `m` are coordinates of `5`, then `J`, `k` of `0`,
+and `i`, `d`, `f` of `1` (`b` is the second coordinate of `5`). The three edges are not in a plane. Suppose that `a`, `m`, `J`, `k`, `i`, `d` are positive, `i < 1`, `1 - i + d ≤ f`, and that the points
+`0` and `2` are strictly inside the quadrilateral `3 5 1 6` in the view along the edge `34` (four inequalities). Then the image of the solid under every linear bijection is locally Rupert.
+No faces are assumed.
+
+Why: The plane of `5`, `1` and `6` meets the edge `34`. So `EdgeThroughThePlaneOfItsShadowByDeterminants` applies. -/
+def BipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k : ℝ),
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    det3 (x 5 - x 3) (x 4 - x 3) (x 6 - x 3) ≠ 0 →
+    0 < a → 0 < m → 0 < J → 0 < k → 0 < i → i < 1 → 0 < d → 1 - i + d ≤ f →
+    (1 - i) * k < f * (1 - J) → (1 - f) * J < i * (1 - k) → (1 - i) * m < f * (a - 1) → 1 - f < i * (a - m) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+/-- **A bipyramid with the pentagon as an outline, and the quadrilateral `5 1 4 6`.** The coordinates are as in `BipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert`, with `c` the second coordinate of `0`.
+Suppose that the solid has the faces of a bipyramid and that:
+* `a`, `b`, `i`, `d`, `f`, `J`, `c`, `k` are positive, `i < 1` and `J < 1`.
+* `j k ≤ (1 - J) f`, where `j = 1 - i`, and `s₁ < s₀` for the numbers `s₁`, `s₀` of the next theorem.
+* `b j ≤ d (a - 1)`, `1 < a i + f - i m`, `j (1 - c - k) < J (f - d)` and `f < j + d`.
+* `(J + c - 1) (a i + f - i m - 1) ≤ k (b i - d)`.
+
+Then the image of the solid under every linear bijection is locally Rupert.
+
+Why: Next to the view `x 1 - x 5` the outline is the ring `0 1 2 3 4`. Next to the view `(b i - d) (x 4 - x 3) + (a i + f - i m - 1) (x 6 - x 3)` it is the quadrilateral `4 5 1 6`, with the opposite turns. -/
+def BipyramidWithTheRingAndAQuadrilateralIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (σ a b m i d f J c k : ℝ),
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    det3 (x 5 - x 3) (x 4 - x 3) (x 6 - x 3) ≠ 0 →
+    HasBipyramidFaces x σ →
+    0 < a → 0 < b → 0 < i → 0 < d → 0 < f → 0 < J → 0 < c → 0 < k → i < 1 → J < 1 →
+    (1 - i) * k ≤ (1 - J) * f →
+    ((1 - J) * f - (1 - i) * k) * (J * d + c * i) < (i * (1 - k) - J * (1 - f)) * (c * (1 - i) + d * (1 - J)) →
+    b * (1 - i) ≤ d * (a - 1) → 1 < a * i + f - i * m → (1 - i) * (1 - c - k) < J * (f - d) → f < 1 - i + d →
+    (J + c - 1) * (a * i + f - i * m - 1) ≤ k * (b * i - d) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+/-- **A bipyramid with the pentagon and the quadrilateral `0 5 3 6` as outlines.** The coordinates are as in `BipyramidWithTheRingAndAQuadrilateralIsLocallyRupert`. Put `s₁ = ((1 - J) f - j k) / (c j + d (1 - J))` and
+`s₀ = (i (1 - k) - J (1 - f)) / (J d + c i)`, `H = ((1 - k) d + c (1 - f)) / (J d + c i)`, where `j = 1 - i`. Suppose that the solid has the faces of a bipyramid, that the quadrilateral `0 5 3 6` is an outline in some
+view, and that:
+* `a`, `b`, `m`, `i`, `d`, `f`, `J`, `c`, `k` are positive, `i < J < 1`.
+* `0 < s₁ < s₀` and `b s₁ < m` (the three inequalities after multiplication with the denominators).
+* `1 - b + m F < 0` and `I - b + m < 0`, where `F = (1 - J - c) / k` and `I = (1 - c - k) / J`, `b s₀ ≤ H + m` and `m - b s₁ < a - 1`.
+* `b j ≤ d (a - 1)`, `J m ≤ k` and `f - d ≤ j I`.
+
+Then the image of the solid under every linear bijection is locally Rupert.
+
+Why: Next to a view the outline is the ring, and next to a second view it is the quadrilateral, with the opposite turns. -/
+def BipyramidWithTheRingAndAnOutlineAtTwoApexesIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (σ a b m i d f J c k : ℝ) (v : ℝ³),
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    det3 (x 5 - x 3) (x 4 - x 3) (x 6 - x 3) ≠ 0 →
+    HasBipyramidFaces x σ →
+    HasOutline x v ![0, 5, 3, 6] →
+    0 < a → 0 < b → 0 < m → 0 < i → 0 < d → 0 < f → 0 < J → 0 < c → 0 < k → i < J → J < 1 →
+    (1 - i) * k < (1 - J) * f →
+    ((1 - J) * f - (1 - i) * k) * (J * d + c * i) < (i * (1 - k) - J * (1 - f)) * (c * (1 - i) + d * (1 - J)) →
+    b * ((1 - J) * f - (1 - i) * k) < m * (c * (1 - i) + d * (1 - J)) →
+    (m - a + 1) * (c * (1 - i) + d * (1 - J)) < b * ((1 - J) * f - (1 - i) * k) →
+    (1 - b) * k + m * (1 - J - c) < 0 → 1 - c - k + J * (m - b) < 0 →
+    b * (i * (1 - k) - J * (1 - f)) ≤ (1 - k) * d + c * (1 - f) + m * (J * d + c * i) →
+    b * (1 - i) ≤ d * (a - 1) → J * m ≤ k → J * (f - d) ≤ (1 - i) * (1 - c - k) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+/-- **The tree.** With the label at `3`, alternative A, `K ≤ 0` and `k ≥ J m`: The hypotheses are those of `BipyramidWithTheRingAndAnOutlineAtTwoApexesIsLocallyRupert` without the last one (`f - d ≤ j I`).
+
+Why: If `f - d ≤ j I`, use that theorem. Otherwise, if `j + d ≤ f`, use `BipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert`. Otherwise use `BipyramidWithTheRingAndAQuadrilateralIsLocallyRupert` or
+`BipyramidWithAnOutlineNextToTheApexEdge51IsLocallyRupert`, according to the sign of `(J + c - 1) (a i + f - i m - 1) - k (b i - d)`. -/
+def BipyramidWithAShortFourthCoordinateIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (σ a b m i d f J c k : ℝ) (v : ℝ³),
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    det3 (x 5 - x 3) (x 4 - x 3) (x 6 - x 3) ≠ 0 →
+    HasBipyramidFaces x σ →
+    HasOutline x v ![0, 5, 3, 6] →
+    0 < a → 0 < b → 0 < m → 0 < i → 0 < d → 0 < f → 0 < J → 0 < c → 0 < k → i < J → J < 1 →
+    (1 - i) * k < (1 - J) * f →
+    ((1 - J) * f - (1 - i) * k) * (J * d + c * i) < (i * (1 - k) - J * (1 - f)) * (c * (1 - i) + d * (1 - J)) →
+    b * ((1 - J) * f - (1 - i) * k) < m * (c * (1 - i) + d * (1 - J)) →
+    (m - a + 1) * (c * (1 - i) + d * (1 - J)) < b * ((1 - J) * f - (1 - i) * k) →
+    (1 - b) * k + m * (1 - J - c) < 0 → 1 - c - k + J * (m - b) < 0 →
+    b * (i * (1 - k) - J * (1 - f)) ≤ (1 - k) * d + c * (1 - f) + m * (J * d + c * i) →
+    b * (1 - i) ≤ d * (a - 1) → J * m ≤ k →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+end TreeAtAnApexEdge
+
 end MinimalityExtra

@@ -383,6 +383,7 @@ public import MinimalityExtra.UnlevelTypes
 public import MinimalityExtra.OneWrongSign
 public import MinimalityExtra.TipQuadrilateralRows
 public import MinimalityExtra.FoldSeven
+public import MinimalityExtra.TreeAtAnApexEdge
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -4562,3 +4563,32 @@ example : IsLocallyRupert (Finset.univ.image MinimalityExtra.OneWrongSign.exampl
 
 /-- info: 'MinimalityExtra.sevenVertexRupertIffOneFoldMovesInside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenVertexRupertIffOneFoldMovesInside
+
+example : MinimalityExtra.BipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert
+
+example : MinimalityExtra.BipyramidWithTheRingAndAQuadrilateralIsLocallyRupert := MinimalityExtra.bipyramidWithTheRingAndAQuadrilateralIsLocallyRupert
+
+example : MinimalityExtra.BipyramidWithTheRingAndAnOutlineAtTwoApexesIsLocallyRupert := MinimalityExtra.bipyramidWithTheRingAndAnOutlineAtTwoApexesIsLocallyRupert
+
+example : MinimalityExtra.BipyramidWithAShortFourthCoordinateIsLocallyRupert := MinimalityExtra.bipyramidWithAShortFourthCoordinateIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAQuadrilateralAtARingEdgeIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithTheRingAndAQuadrilateralIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTheRingAndAQuadrilateralIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithTheRingAndAnOutlineAtTwoApexesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTheRingAndAnOutlineAtTwoApexesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithAShortFourthCoordinateIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAShortFourthCoordinateIsLocallyRupert
+
+/-- info: 'MinimalityExtra.TreeAtAnApexEdge.exampleAtRingEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TreeAtAnApexEdge.exampleAtRingEdge
+
+/-- info: 'MinimalityExtra.TreeAtAnApexEdge.exampleRingAndQuad' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TreeAtAnApexEdge.exampleRingAndQuad
+
+/-- info: 'MinimalityExtra.TreeAtAnApexEdge.exampleTree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TreeAtAnApexEdge.exampleTree
