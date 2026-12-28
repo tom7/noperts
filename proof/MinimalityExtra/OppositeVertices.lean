@@ -284,9 +284,9 @@ theorem _root_.MinimalityExtra.isolatedNopertWithOppositeVerticesIsCentral :
     have h1 := isNopert_move (v := fun i => v i - c) (e := fun i => s • d i)
       (fun i => (hs i).imp fun j hj => ⟨hj.1, by rw [hj.2]⟩) (fun i n hn j => top_smul h hs'.1 hs'.2 i n hn j)
       (spansNopert_iff_isNopert.1 (SingularNoperts.spansNopert_of_image hiso.1 (a := c) one_pos
-        (L := LinearIsometryEquiv.refl ℝ ℝ³) fun i => by simp only [one_smul, LinearIsometryEquiv.coe_refl, id]; abel))
+        (L := LinearIsometryEquiv.refl ℝ ℝ³) fun i => by simp only [one_smul, LinearIsometryEquiv.coe_refl, id]; module))
     exact SingularNoperts.spansNopert_of_image (spansNopert_iff_isNopert.2 h1) (a := -c) one_pos
-      (L := LinearIsometryEquiv.refl ℝ ℝ³) fun i => by simp only [one_smul, LinearIsometryEquiv.coe_refl, id]; abel
+      (L := LinearIsometryEquiv.refl ℝ ℝ³) fun i => by simp only [one_smul, LinearIsometryEquiv.coe_refl, id]; module
   obtain ⟨i₂, e1, e2⟩ := hs i₁
   obtain ⟨j₂, e3, e4⟩ := hs j₁
   beta_reduce at e1 e3
