@@ -14679,4 +14679,119 @@ def TwoExtremeMetricsForOneWrongSign : Prop :=
     ((a + b - 1) / c ≤ (r + d - 1) / e ∨ ∀ v, 0 < (r - a) * P v - (b - d) * Q v - (e - c) * H v) →
     IsLocallyRupert (Finset.univ.image x)
 
+open scoped RealInnerProductSpace in
+/-- **A side of the pentagon that is parallel to two faces.** The solid is a bipyramid over the
+pentagon `0 1 2 3 4` with the apexes `5` and `6`. `U i` and `V i` are the outer normals of the faces
+at the side from `i` to `i + 1` of the pentagon, with the apex `5` and with the apex `6`. Let
+`d = x 2 - x 3`. Suppose that:
+* The side `23` is parallel to the faces `015` and `046`: `⟪U 0, d⟫ = 0` and `⟪V 4, d⟫ = 0`.
+* In the view `d`, the face `016` is visible and the face `045` is hidden.
+* `M = x 3 + t • d` is a point of the side `23`, and
+  `x 0 - M = α • (x 5 - M) + β • (x 6 - M)` with `1 < α` and `1 < β`. So the plane of `0`, `5`, `6`
+  meets the side in `M`, and the segments `M 0` and `56` do not meet: `0` is beyond the line `56`.
+
+Then the solid is locally Rupert, and so is every image of it under a linear bijection `A`. So this
+is true for every choice of the lengths and angles.
+
+An example is given by the points `(6, 3, 0)`, `(6, -2, 0)`, `(-4, -6, 2)`, `(-5, 5, 2)`,
+`(1, 10, 3)`, `(-6, 6, 0)`, `(-2, -5, 6)` with `t = 31/129`, `α = 87` and `β = 43`. -/
+def BipyramidWithASideParallelToTwoFacesIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (t α β : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) →
+    IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) →
+    IsOuterNormal x {0, 4, 5} (U 4) → IsOuterNormal x {0, 1, 6} (V 0) →
+    IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) →
+    IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    ⟪U 0, x 2 - x 3⟫ = 0 → ⟪V 4, x 2 - x 3⟫ = 0 →
+    0 < ⟪V 0, x 2 - x 3⟫ → ⟪U 4, x 2 - x 3⟫ < 0 → 0 ≤ t → t ≤ 1 →
+    x 0 - (x 3 + t • (x 2 - x 3)) =
+      α • (x 5 - (x 3 + t • (x 2 - x 3))) + β • (x 6 - (x 3 + t • (x 2 - x 3))) →
+    1 < α → 1 < β →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+/-- **A reciprocal pair with a tie.** `P 0`, `P 1`, `P 2` are independent, and
+`A l = b l • P (l + 1) + g l • P (l + 2)` with positive `b l` and `g l`. So the coefficients of
+`A 0`, `A 1`, `A 2` at `P 0`, `P 1`, `P 2` are the rows `(0, b 0, g 0)`, `(g 1, 0, b 1)`,
+`(b 2, g 2, 0)`. The condition with `∀ l` says that `A l` is strictly inside of the plane of `P l`,
+`A (l + 1)`, `A (l + 2)`. The tip `∑ l, c l • P l` is any point strictly inside of the tetrahedron
+with the vertices `0`, `P 0`, `P 1`, `P 2`. Suppose that:
+* `b 0 = 1 ≤ g 1`: the coefficient of `A 0` at `P 1` is `1`, and the one of `A 1` at `P 0` is at
+  least `1`.
+* `g 0 < 1`, `b 1 ≤ 1` and `b 2 ≤ 1`: the other coefficient of `A 0`, the other one of `A 1` and the
+  coefficient of `A 2` at `P 0` are small.
+* `b 2 * (1 - b 1) ≤ g 1 * (1 - g 2)`.
+
+Then the convex hull of the six points and the tip is locally Rupert. The lengths and the angles are
+arbitrary.
+
+An example is `b = (1, 1, 3/4)` and `g = (1/2, 2, 3/4)`. -/
+def SixVerticesWithAReciprocalPairWithATieAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) →
+    (∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) <
+      b (l + 1) * g (l + 2)) →
+    (∀ l, 0 < c l) → ∑ l, c l < 1 →
+    b 0 = 1 → 1 ≤ g 1 → g 0 < 1 → b 1 ≤ 1 → b 2 ≤ 1 → b 2 * (1 - b 1) ≤ g 1 * (1 - g 2) →
+    IsLocallyRupert (Finset.univ.image P ∪
+      Finset.univ.image (fun l => b l • P (l + 1) + g l • P (l + 2)) ∪ {∑ l, c l • P l})
+
+open scoped RealInnerProductSpace in
+/-- **The overlap of two directed corners, for the type of the Septopert with one wrong sign.** The
+solid is an octahedron with a cap `x 6` on the face `x 0`,
+`x 1`, `x 2`, with all ten faces. Let `p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m`,
+with `q l m < 1` for `l ≠ m`. Let `i`, `j`, `k` be different,
+and let `F`, `N`, `K` be the normals of the faces with only `x i`, `x j`,
+`x k` next to the tip. The product of `K` with `p i` is not positive, the one of `F`
+with `p k` is not negative, and the coordinates `a b c`, `r d e`, `l s t` of `x (3 + i)`,
+`x (3 + j)`, `x (3 + k)` satisfy `1 ≤ a + b`, `t < c` and `t < e`.
+
+The number `Γ` is a bound from one of two altitudes and `Δ` a bound from a third one, and `ρ`,
+`κ` are the numbers of two views through piercing points.
+The four forms `Φ n` are combinations of the comparisons of heights for the views along `x (3 + k) -
+x i` and `x (3 + i) - x j`, written in the products
+`L`, `M`, `u`, `v`, `w` of the edges at the tip (the squared length of `p k` does not occur in
+them). If each form passes the test at two rays and at eight
+points, which depend only on the coordinates, then the solid is locally Rupert. The lengths and the
+angles are arbitrary.
+
+Why: One of the two views is at a directed corner which opens. Otherwise some form is not positive,
+but the altitudes and the view through two piercing points
+keep the products of the edges in a region where it is positive. -/
+def OverlapOfTwoDirectedCornersForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5},
+        {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l →
+        q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (F N K : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) F →
+        IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) N →
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) K →
+    ⟪K, ![x 0, x 1, x 2] i - x 6⟫ ≤ 0 → 0 ≤ ⟪F, ![x 0, x 1, x 2] k - x 6⟫ →
+    ∀ (a b c r d e l s t : ℝ), a = q i i → b = q i j → c = q i k → r = q j i → d = q j j →
+        e = q j k →
+    l = q k i → s = q k j → t = q k k → 1 ≤ a + b → t < c → t < e →
+    ∀ (Γ Δ ρ κ μ : ℝ),
+    (0 ≤ ⟪N, ![x 0, x 1, x 2] i - x 6⟫ ∧ a + b - 1 ≤ Γ * c) ∨ (0 ≤ ⟪F, ![x 0, x 1, x 2] j - x 6⟫ ∧
+        r + d - 1 ≤ Γ * e) →
+    t + l - 1 ≤ Δ * s → ρ = a / (a + b + c - 1) → κ = t / (l + s + t - 1) → μ = 1 - ρ - κ →
+    0 < μ - κ * Γ → 0 < ρ + min 0 (ρ - μ) * Δ - κ * Γ →
+    ∀ (prod : (Fin 3 → ℝ) → (Fin 3 → ℝ) → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ),
+    (prod = fun y z L M u v w => y 0 * z 0 * L + y 1 * z 1 * M - (y 0 * z 1 + y 1 * z 0) * u - (y 0
+        * z 2 + y 2 * z 0) * v
+      - (y 1 * z 2 + y 2 * z 1) * w) →
+    ∀ (X Y Z W J : Fin 3 → ℝ), X = ![a, b, c] → Y = ![r, d, e] → Z = ![l, s, t] → W = Z - ![1, 0,
+        0] → J = X - ![0, 1, 0] →
+    ∀ (D E B C : ℝ → ℝ → ℝ → ℝ → ℝ → ℝ), D = prod (Y - ![0, 0, 1]) W → E = prod (Z - Y) W →
+        B = prod (Z - ![1, 0, 0]) J → C = prod (X - Z) J →
+    ∀ (Φ : Fin 4 → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ),
+    (Φ = ![fun L M u v w => c * D L M u v w + (1 - e) * B L M u v w,
+      fun L M u v w => c * E L M u v w + (e - t) * B L M u v w,
+      fun L M u v w => c * (c - t) * D L M u v w + (1 - e) * t * C L M u v w,
+      fun L M u v w => c * (c - t) * E L M u v w + (e - t) * t * C L M u v w]) →
+    (∀ n, 0 ≤ Φ n 0 1 0 0 0 ∧ 0 ≤ Φ n 0 1 0 0 Γ ∧ ∀ U, U = 0 ∨ U = Δ → ∀ V, V = 0 ∨ V = Γ → ∀ A,
+        A = ρ + (ρ - μ) * U - κ * V →
+      0 < Φ n 1 (A / μ) U V 0 ∧ 0 < Φ n 1 (A / (μ - κ * Γ)) U V (Γ * A / (μ - κ * Γ))) →
+    IsLocallyRupert (Finset.univ.image x)
+
 end MinimalityExtra

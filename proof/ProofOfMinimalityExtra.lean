@@ -404,6 +404,9 @@ public import MinimalityExtra.TwoComparisonsAtABaseEdge
 public import MinimalityExtra.BipyramidWithAHiddenFace
 public import MinimalityExtra.BipyramidWithFourRows
 public import MinimalityExtra.TwoExtremeMetrics
+public import MinimalityExtra.OverlapOfTwoCorners
+public import MinimalityExtra.ReciprocalPairWithATie
+public import MinimalityExtra.SideParallelToTwoFaces
 public import MinimalityExtra.CapLevelAndOneDeterminant
 public import MinimalityExtra.PivotInTheQuadrilateral
 public import MinimalityExtra.BipyramidSweep
@@ -4841,3 +4844,20 @@ theorem MinimalityExtra.twoExtremeMetricsForOneWrongSign : MinimalityExtra.TwoEx
 
 /-- info: 'MinimalityExtra.twoExtremeMetricsForOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoExtremeMetricsForOneWrongSign
+
+example : MinimalityExtra.BipyramidWithASideParallelToTwoFacesIsLocallyRupert :=
+  MinimalityExtra.bipyramidWithASideParallelToTwoFacesIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithASideParallelToTwoFacesIsLocallyRupert'
+  depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.bipyramidWithASideParallelToTwoFacesIsLocallyRupert
+
+example : MinimalityExtra.SixVerticesWithAReciprocalPairWithATieAreLocallyRupert :=
+  MinimalityExtra.sixVerticesWithAReciprocalPairWithATieAreLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesWithAReciprocalPairWithATieAreLocallyRupert'
+  depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.sixVerticesWithAReciprocalPairWithATieAreLocallyRupert
+
+/-- info: 'MinimalityExtra.overlapOfTwoDirectedCornersForOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.overlapOfTwoDirectedCornersForOneWrongSign
