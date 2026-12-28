@@ -691,17 +691,62 @@ theorem last_view (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRuper
   have h12' : ⟪x 1 - x 0, v⟫ < ⟪x 2 - x 0, v⟫ := by rw [← hl, ← hm, real_inner_comm, real_inner_comm v]; exact lm
   exact hill hS F hN β0 eD dbg a0 ab za ac (by rw [ev]; exact hW) (by rw [ev]; exact hw3) (by rw [ev]; exact h12') h0
 
-/-! ### The theorem -/
+/-! ### The rows that both ends use -/
 
-/-- The theorem with two ways to get the sign of the determinant: from the conditions of `of_frame` (`.inl`), or as a hypothesis (`.inr`).
-The determinant is written without coordinates, with `w = x 3 - x 0`, `r = β (x 3 - x 2) - (x 3 - x 1)` and `n = b₃₂ (x 3 - x 2) + b₃₁ (x 3 - x 1)`. -/
-theorem of_either (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h13 : b 1 3 < d 1) (h23 : b 2 3 < d 2) (hb : 1 ≤ d 2) (hc : 1 ≤ d 3) (d11 : 1 < d 1)
-    (hK : (((d 1 - b 1 3) * b 3 1 + d 1 * b 3 2 ≤ b 3 1 → b 2 1 ≤ d 1 * (b 2 1 - d 2 + b 2 3) ∧
-        (1 ≤ b 1 2 ∨ d 3 * b 1 2 * (1 + b 1 3 - d 1) * (d 2 * b 3 1 + (d 2 - b 2 3) * b 3 2) ≤ d 2 * b 3 1 * b 3 2 * (b 1 2 + b 1 3 - d 1))) ∧
-        ((d 1 - b 1 3) * b 3 1 + d 1 * b 3 2 ≤ b 3 1 → ⟪x 6 - x 0, x 4 - x 2⟫ ≤ 0)) ∨
-      ⟪x 3 - x 0, (b 1 2 / d 1) • (x 3 - x 2) - (x 3 - x 1)⟫ * ⟪x 3 - x 0, b 3 2 • (x 3 - x 2) + b 3 1 • (x 3 - x 1)⟫ <
-        ⟪x 3 - x 0, x 3 - x 0⟫ * ⟪(b 1 2 / d 1) • (x 3 - x 2) - (x 3 - x 1), b 3 2 • (x 3 - x 2) + b 3 1 • (x 3 - x 1)⟫) : IsLocallyRupert (univ.image x) := by
-  by_contra hN
+/-- The shape of a solid with three caps that is not locally Rupert, in the edge vectors `l`, `m`, `w` from the hub. The scalar products are divided by `V = w · (w - m)`:
+`Z = w · w`, `B = w · (w - l)`, `Y`, `A`, `C` the products of `w - m` and `w - l`. -/
+structure CommonRows (x : Fin 7 → ℝ³) (d : Fin 7 → ℝ) (b : Fin 7 → Fin 7 → ℝ) (l m w r U : ℝ³) (β u τ lam V Z B Y A C : ℝ) : Prop where
+  hβ : β = b 1 2 / d 1
+  hr : r = β • (w - m) - (w - l)
+  hU : U = u • (w - m) - (w - l)
+  u0 : 0 < u
+  uβ : u < β
+  β1 : β < 1
+  τ0 : 0 < τ
+  τ1 : τ < 1
+  lam0 : 0 < lam
+  lamu : lam < u
+  lamI : lam < 1 - d 3 / b 3 1
+  Iu : 1 - d 3 / b 3 1 ≤ u
+  eD : b 1 2 = β * d 1
+  eb : d 2 = u * b 2 1
+  eτ : b 2 3 = τ * d 2
+  eα : b 1 3 = (1 - lam) * d 1
+  hJτ : d 3 < b 3 2 * τ
+  V0 : 0 < V
+  pZ : ⟪w, w⟫ = V * Z
+  pmw : ⟪m, w⟫ = V * (Z - 1)
+  plw : ⟪l, w⟫ = V * (Z - B)
+  pmm : ⟪m, m⟫ = V * (Y + Z - 2)
+  pll : ⟪l, l⟫ = V * (C + Z - 2 * B)
+  plm : ⟪l, m⟫ = V * (A + Z - B - 1)
+  Z0 : 0 < Z
+  A1 : 1 < A
+  B0 : 0 < B
+  wr : ⟪w, r⟫ = V * (β - B)
+  rr : ⟪r, r⟫ = V * (β * (β * Y - A) - (β * A - C))
+  yr : ⟪w - m, r⟫ = V * (β * Y - A)
+  zr : ⟪w - l, r⟫ = V * (β * A - C)
+  yw : ⟪w - m, w⟫ = V
+  zw : ⟪w - l, w⟫ = V * B
+  wU : ⟪w, U⟫ = V * (u - B)
+  yU : ⟪w - m, U⟫ = V * (u * Y - A)
+  zU : ⟪w - l, U⟫ = V * (u * A - C)
+  hBu : B ≤ u
+  hq : 0 ≤ u * Y - A
+  hLy : β * Y - A ≤ β - lam
+  hLyz : β - lam - (1 - τ) * ((β - lam) * B - (β * A - C)) ≤ β * Y - A
+  hMz : 0 ≤ (1 - u * (1 - τ)) * B + (u * A - C)
+  h7a : 0 ≤ (β - lam) * (Z - (1 - d 1 * lam) - d 1 * B) - (β - B - (1 - d 1 * lam) * (β * Y - A) - d 1 * (β * A - C))
+  h7b : Z - (1 - d 1 * lam) - d 1 * B + (β - B - (1 - d 1 * lam) * (β * Y - A) - d 1 * (β * A - C)) ≤ 0
+  h7c : d 2 * (1 - u * (1 - τ) + (u * Y - A)) + d 1 * ((1 - u * (1 - τ)) * B + (u * A - C)) ≤ (1 - u * (1 - τ)) * Z + (u - B)
+  hpd : (β - B) ^ 2 < Z * (β * (β * Y - A) - (β * A - C))
+  Wr : 0 ≤ ⟪x 4 - x 0, r⟫
+  Wzy : 0 ≤ ⟪x 4 - x 0, x 2 - x 1⟫
+
+theorem rows_of_not (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h12 : b 1 2 < d 1) (h13 : b 1 3 < d 1) (h23 : b 2 3 < d 2) (hb : 1 ≤ d 2)
+    (d11 : 1 < d 1) {l m w : ℝ³} (hl : l = x 1 - x 0) (hm : m = x 2 - x 0) (hw : w = x 3 - x 0) :
+    ∃ r U : ℝ³, ∃ β u τ lam V Z B Y A C : ℝ, CommonRows x d b l m w r U β u τ lam V Z B Y A C := by
   have hx := hS.injective
   obtain ⟨⟨L0, E0⟩, ⟨A0, -⟩, hcI, hcJ, hbg⟩ := PathInTheBasePlane.order F.T hx hN h12.le h13.le h23.le
   have V0 := PathInTheBasePlane.acute_base F.T hx hN hbg hcJ
@@ -742,10 +787,6 @@ theorem of_either (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h1
     have := mul_le_mul_of_nonneg_left h I0.le
     rw [e1] at this
     linear_combination this - d 1 * eI'
-  -- the vectors from the hub and their products
-  obtain ⟨l, hl⟩ : ∃ l, l = x 1 - x 0 := ⟨_, rfl⟩
-  obtain ⟨m, hm⟩ : ∃ m, m = x 2 - x 0 := ⟨_, rfl⟩
-  obtain ⟨w, hw⟩ : ∃ w, w = x 3 - x 0 := ⟨_, rfl⟩
   rw [← hl] at L0 A0
   rw [← hm] at E0 A0 V0
   rw [← hw] at L0 A0 E0 V0
@@ -778,9 +819,10 @@ theorem of_either (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h1
     have : w ≠ 0 := fun h => by
       have := F.g3; rw [← hw, h, inner_zero_right] at this; exact zero_ne_one this
     rw [hZ]; exact div_pos (real_inner_self_pos.2 this) V0'
-  have A0' : 0 < A := by
+  have A1 : 1 < A := by
     have e : V * A = V + (⟪l, m⟫ - ⟪l, w⟫) := by rw [hA, mul_div_cancel₀ _ V0'.ne', hV]; ring
-    exact pos_of_mul_pos_right (a := V) (by linarith only [e, A0, V0']) V0'.le
+    have k : V * 1 < V * A := by linarith only [e, A0]
+    exact lt_of_mul_lt_mul_left k V0'.le
   -- the vectors `r`, `U` and the caps
   obtain ⟨r, hr⟩ : ∃ r, r = β • (w - m) - (w - l) := ⟨_, rfl⟩
   obtain ⟨U, hU⟩ : ∃ U, U = u • (w - m) - (w - l) := ⟨_, rfl⟩
@@ -924,6 +966,123 @@ theorem of_either (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h1
     rw [pZ, rr, wr] at k'
     have : 0 < V ^ 2 * (Z * (β * (β * Y - A) - (β * A - C)) - (β - B) ^ 2) := by linear_combination k'
     linarith only [pos_of_mul_pos_right this (sq_nonneg V)]
+  -- the cap `4` at the two paths
+  have iW := (interval F.T.rot hx hN hbg (s := β) (by have := mul_le_mul_of_nonneg_left uβ.le bg0.le; rw [eb, mul_comm]; exact this) β1.le
+    (by rw [eD, mul_comm])).2.1
+  have eβv : view x 3 1 2 (1 - β) β = r := by rw [view, ← hl, ← hm, ← hw, hr]; module
+  rw [eβv] at iW
+  have iZ := inner_cap_nonneg F.T.swap hx hN (show d 2 ≤ b 2 1 by rw [eb]; exact (mul_le_of_le_one_left bg0.le (uβ.trans β1).le))
+  have B0 : 0 < B := by
+    have hLz : β * A - C ≤ (β - lam) * B := by
+      have : 0 ≤ (1 - τ) * ((β - lam) * B - (β * A - C)) := by linarith only [hLyz, hLy]
+      linarith only [nonneg_of_mul_nonneg_right this (sub_pos.2 τ1)]
+    by_contra h
+    have h1 := mul_pos (sub_pos.2 uβ) (zero_lt_one.trans A1)
+    have h3 : (β - lam + (1 - u * (1 - τ))) * B ≤ 0 := mul_nonpos_of_nonneg_of_nonpos
+      (by linarith only [lamu, uβ, β1, mul_pos u0 τ0]) (le_of_not_gt h)
+    linarith only [h1, h3, hLz, hMz]
+  have lamI : lam < 1 - d 3 / b 3 1 := by
+    have : d 3 / b 3 1 < b 1 3 / d 1 := by rw [div_lt_div_iff₀ I0 d10]; linarith only [F.T.ik]
+    linarith only [this, hlam]
+  have Iu : 1 - d 3 / b 3 1 ≤ u := by rw [hu]; linarith only [fold]
+  exact ⟨r, U, β, u, τ, lam, V, Z, B, Y, A, C, ⟨hβ, hr, hU, u0, uβ, β1, τ0, τ1, lam0, lamu, lamI, Iu, eD, eb, eτ, eα, hJτ, V0', pZ, pmw, plw, pmm, pll, plm, Z0, A1, B0,
+    wr, rr, yr, zr, yw, zw, wU, yU, zU, hBu, hq, hLy, hLyz, hMz, h7a, h7b, h7c, hpd, iW, iZ⟩⟩
+
+/-! ### The theorem -/
+
+/-- The theorem with two ways to get the sign of the determinant: from the conditions of `of_frame` (`.inl`), or as a hypothesis (`.inr`).
+The determinant is written without coordinates, with `w = x 3 - x 0`, `r = β (x 3 - x 2) - (x 3 - x 1)` and `n = b₃₂ (x 3 - x 2) + b₃₁ (x 3 - x 1)`. -/
+theorem of_either (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h13 : b 1 3 < d 1) (h23 : b 2 3 < d 2) (hb : 1 ≤ d 2) (hc : 1 ≤ d 3) (d11 : 1 < d 1)
+    (hK : (((d 1 - b 1 3) * b 3 1 + d 1 * b 3 2 ≤ b 3 1 → b 2 1 ≤ d 1 * (b 2 1 - d 2 + b 2 3) ∧
+        (1 ≤ b 1 2 ∨ d 3 * b 1 2 * (1 + b 1 3 - d 1) * (d 2 * b 3 1 + (d 2 - b 2 3) * b 3 2) ≤ d 2 * b 3 1 * b 3 2 * (b 1 2 + b 1 3 - d 1))) ∧
+        ((d 1 - b 1 3) * b 3 1 + d 1 * b 3 2 ≤ b 3 1 → ⟪x 6 - x 0, x 4 - x 2⟫ ≤ 0)) ∨
+      ⟪x 3 - x 0, (b 1 2 / d 1) • (x 3 - x 2) - (x 3 - x 1)⟫ * ⟪x 3 - x 0, b 3 2 • (x 3 - x 2) + b 3 1 • (x 3 - x 1)⟫ <
+        ⟪x 3 - x 0, x 3 - x 0⟫ * ⟪(b 1 2 / d 1) • (x 3 - x 2) - (x 3 - x 1), b 3 2 • (x 3 - x 2) + b 3 1 • (x 3 - x 1)⟫) : IsLocallyRupert (univ.image x) := by
+  by_contra hN
+  have d10 := F.T.ci.d0
+  have d20 := F.T.cj.d0
+  have d30 := F.T.ck.d0
+  have I0 := F.T.ck.b0
+  have J0 := F.T.ck.b1
+  have bg0 := F.T.cj.b0
+  obtain ⟨l, hl⟩ : ∃ l, l = x 1 - x 0 := ⟨_, rfl⟩
+  obtain ⟨m, hm⟩ : ∃ m, m = x 2 - x 0 := ⟨_, rfl⟩
+  obtain ⟨w, hw⟩ : ∃ w, w = x 3 - x 0 := ⟨_, rfl⟩
+  obtain ⟨r, U, β, u, τ, lam, V, Z, B, Y, A, C, R⟩ := rows_of_not hS F hN h12 h13 h23 hb d11 hl hm hw
+  have hβ := R.hβ
+  have hr := R.hr
+  have hU := R.hU
+  have u0 := R.u0
+  have uβ := R.uβ
+  have β1 := R.β1
+  have τ0 := R.τ0
+  have τ1 := R.τ1
+  have lam0 := R.lam0
+  have lamu := R.lamu
+  have eD := R.eD
+  have eb := R.eb
+  have eτ := R.eτ
+  have eα := R.eα
+  have hJτ := R.hJτ
+  have V0' := R.V0
+  have pZ := R.pZ
+  have pmw := R.pmw
+  have plw := R.plw
+  have pmm := R.pmm
+  have pll := R.pll
+  have plm := R.plm
+  have Z0 := R.Z0
+  have A0' : 0 < A := zero_lt_one.trans R.A1
+  have wr := R.wr
+  have rr := R.rr
+  have yr := R.yr
+  have zr := R.zr
+  have yw := R.yw
+  have zw := R.zw
+  have hBu := R.hBu
+  have hq := R.hq
+  have hLy := R.hLy
+  have hLyz := R.hLyz
+  have hMz := R.hMz
+  have h7a := R.h7a
+  have h7b := R.h7b
+  have h7c := R.h7c
+  have hpd := R.hpd
+  have fold : 1 - d 3 / b 3 1 ≤ d 2 / b 2 1 := by
+    have : u = d 2 / b 2 1 := by rw [eb, mul_div_cancel_right₀ _ bg0.ne']
+    exact this ▸ R.Iu
+  have hu : u = d 2 / b 2 1 := by rw [eb, mul_div_cancel_right₀ _ bg0.ne']
+  have hJc : d 3 < b 3 2 := by
+    have := mul_le_mul_of_nonneg_left τ1.le J0.le
+    linarith only [this, hJτ]
+  have eI' : b 3 1 * (b 3 2 / b 3 1) = b 3 2 := mul_div_cancel₀ _ I0.ne'
+  have steep : d 1 * lam + d 1 * (b 3 2 / b 3 1) ≤ 1 → (d 1 - b 1 3) * b 3 1 + d 1 * b 3 2 ≤ b 3 1 := fun h => by
+    have e1 : d 1 * lam = d 1 - b 1 3 := by rw [eα]; ring
+    have := mul_le_mul_of_nonneg_left h I0.le
+    rw [e1] at this
+    linear_combination this - d 1 * eI'
+  have hdir : ∀ p q r, dir x p q r = p • l + q • m + r • w := fun p q r => by rw [hl, hm, hw, dir]
+  have c1 : ⟪m, l⟫ = ⟪l, m⟫ := real_inner_comm _ _
+  have c2 : ⟪w, l⟫ = ⟪l, w⟫ := real_inner_comm _ _
+  have c3 : ⟪w, m⟫ = ⟪m, w⟫ := real_inner_comm _ _
+  have el : ⟪e, l⟫ = 1 := hl ▸ F.e1
+  have em : ⟪e, m⟫ = 0 := hm ▸ F.e2
+  have ew : ⟪e, w⟫ = 0 := hw ▸ F.e3
+  have D20 : 0 < D d b 2 1 3 := F.T.cj.D0
+  have D30 : 0 < D d b 3 1 2 := F.T.ck.D0
+  have eM : D d b 2 1 3 • (x 6 - x 0) = b 2 1 • ((1 - u * (1 - τ)) • w + U) := by
+    rw [F.T.cj.eq, ← hl, ← hm, ← hw, hU, eτ, eb]; module
+  have eW : D d b 3 1 2 • (x 4 - x 0) = -(d 3) • w + b 3 1 • l + b 3 2 • m := by
+    rw [F.T.ck.eq, ← hl, ← hm, ← hw]
+  have eD3 : D d b 3 1 2 = 1 - d 3 + b 3 1 + b 3 2 := rfl
+  have pM : ∀ v : ℝ³, D d b 2 1 3 * ⟪x 6 - x 0, v⟫ = b 2 1 * ((1 - u * (1 - τ)) * ⟪w, v⟫ + ⟪U, v⟫) := fun v => by
+    rw [← real_inner_smul_left, eM, real_inner_smul_left, inner_add_left, real_inner_smul_left]
+  have er : ⟪e, r⟫ = 1 := by
+    simp only [hr, inner_sub_right, real_inner_smul_right, el, em, ew]; ring
+  have ne_of : ∀ (a : ℝ³), ⟪e, a⟫ ≠ 0 → 0 < ⟪a, a⟫ := fun a h => real_inner_self_pos.2 fun h' => h (by rw [h', inner_zero_right])
+  have hcI : d 3 < b 3 1 := by
+    have : d 3 / b 3 1 < 1 := by linarith only [R.lamI, lam0]
+    rwa [div_lt_one I0] at this
   have K : 0 < Z * (b 3 2 * (β * Y - A) + b 3 1 * (β * A - C)) - (β - B) * (b 3 2 + b 3 1 * B) := by
     rcases hK with ⟨hcase, hM⟩ | hK
     · have hcase' : d 1 * lam + d 1 * (b 3 2 / b 3 1) ≤ 1 → 1 ≤ d 1 * (1 - u * (1 - τ)) ∧

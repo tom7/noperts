@@ -222,6 +222,8 @@ public import MinimalityExtra.ViewsAlongAHubFace
 public import MinimalityExtra.FourViews
 public import MinimalityExtra.OneCloseOuterFace
 public import MinimalityExtra.CapNotBeyondTheMiddleCorner
+public import MinimalityExtra.CapLevelAtTheOtherCap
+public import MinimalityExtra.CapBelowTheMiddleCorner
 public import MinimalityExtra.TwoOutlinesAtAnEdge
 public import MinimalityExtra.DeterminantCover
 public import MinimalityExtra.LinearMotion

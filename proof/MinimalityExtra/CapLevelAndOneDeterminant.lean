@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.CapNotBeyondTheMiddleCorner
+public import MinimalityExtra.CapBelowTheMiddleCorner
 public import MinimalityExtra.TricappedWithOneDeterminant
 
 /-!
@@ -11,7 +11,8 @@ The hub is `0`, the base is `123` with the edge vectors `l`, `m`, `w` from the h
 * `sizes`: the strict shape gives the conditions `OneDeterminant.Sizes`, unless the solid is locally Rupert.
 * `level_at_W`: If `W` is above `m` and below `M` in the direction `M`, and two guards hold, then the solid is locally Rupert. The view is next to `M`; the outline is
   `4 1 6 3 5 2`, and the line at the level of `4` is used.
-* `of_not_locallyRupert`: A solid with `b₂₁ ≤ d₁ (b₂₁ - d₂ + b₂₃)` that is not locally Rupert has a determinant which is not positive and is in one of three cases.
+* `of_not_locallyRupert`: A solid with `b₂₁ ≤ d₁ (b₂₁ - d₂ + b₂₃)` that is not locally Rupert has a determinant which is not positive,
+  `4` is above `2` in the direction `6`, and it is in one of two cases.
 -/
 
 @[expose] public section
@@ -288,22 +289,20 @@ theorem level_at_W (hS : Solid x) (F : Frame x d b e f g) (S : Sizes d b) (hσ :
   exact key.exists.elim fun _ h => h
 
 /-- **What is left.** A solid of this shape with `b₂₁ ≤ d₁ (b₂₁ - d₂ + b₂₃)` that is not locally Rupert has a determinant which is not positive (with `w = x 3 - x 0`,
-`r = β (x 3 - x 2) - (x 3 - x 1)`, `n = b₃₂ (x 3 - x 2) + b₃₁ (x 3 - x 1)`), and
-* `4` is above `2` and not below `6` in the direction `6`, and the determinant of `TricappedWithOneDeterminant` is not positive; or
-* `4` is above `2` and below `6` in this direction, and one of the two guards of `level_at_W` fails; or
-* `4` is not above `2` in this direction, and the conditions of `CapNotBeyondTheMiddleCorner.of_frame` fail. -/
+`r = β (x 3 - x 2) - (x 3 - x 1)`, `n = b₃₂ (x 3 - x 2) + b₃₁ (x 3 - x 1)`), `4` is above `2` in the direction `6`, and
+* `4` is not below `6` in the direction `6`, and the determinant of `TricappedWithOneDeterminant` is not positive; or
+* `4` is below `6` in this direction, and one of the two guards of `level_at_W` fails. -/
 theorem of_not_locallyRupert (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h13 : b 1 3 < d 1) (h23 : b 2 3 < d 2) (hb : 1 ≤ d 2) (hc : 1 ≤ d 3)
     (hσ : b 2 1 ≤ d 1 * (b 2 1 - d 2 + b 2 3)) (hN : ¬ IsLocallyRupert (univ.image x)) :
     ⟪x 3 - x 0, x 3 - x 0⟫ * ⟪(b 1 2 / d 1) • (x 3 - x 2) - (x 3 - x 1), b 3 2 • (x 3 - x 2) + b 3 1 • (x 3 - x 1)⟫ ≤
         ⟪x 3 - x 0, (b 1 2 / d 1) • (x 3 - x 2) - (x 3 - x 1)⟫ * ⟪x 3 - x 0, b 3 2 • (x 3 - x 2) + b 3 1 • (x 3 - x 1)⟫ ∧
-      ((0 < ⟪x 6 - x 0, x 4 - x 2⟫ ∧ ⟪x 6 - x 0, x 6 - x 4⟫ ≤ 0 ∧
+      0 < ⟪x 6 - x 0, x 4 - x 2⟫ ∧
+      ((⟪x 6 - x 0, x 6 - x 4⟫ ≤ 0 ∧
           ⟪x 2 - x 0, x 2 - x 0⟫ * ⟪zv x - (1 - b 1 3 / d 1) • yv x, x 6 - x 0⟫ ≤
             ⟪x 2 - x 0, zv x - (1 - b 1 3 / d 1) • yv x⟫ * ⟪x 2 - x 0, x 6 - x 0⟫) ∨
-        (0 < ⟪x 6 - x 0, x 4 - x 2⟫ ∧ 0 < ⟪x 6 - x 0, x 6 - x 4⟫ ∧
+        (0 < ⟪x 6 - x 0, x 6 - x 4⟫ ∧
           ((d 1 + d 3 - 1 - b 3 2) * (b 1 2 * (b 2 1 - d 2 + b 2 3) - d 2) + (b 3 2 - b 1 2) * (d 1 * (b 2 1 - d 2 + b 2 3) - b 2 1) ≤ 0 ∨
-            (d 1 + b 3 1) * (b 1 2 * (b 2 1 - d 2 + b 2 3) - d 2) - (1 + b 3 1 - d 3 + b 1 2) * (d 1 * (b 2 1 - d 2 + b 2 3) - b 2 1) ≤ 0)) ∨
-        (⟪x 6 - x 0, x 4 - x 2⟫ ≤ 0 ∧ (d 1 - b 1 3) * b 3 1 + d 1 * b 3 2 ≤ b 3 1 ∧ b 1 2 < 1 ∧
-          d 2 * b 3 1 * b 3 2 * (b 1 2 + b 1 3 - d 1) < d 3 * b 1 2 * (1 + b 1 3 - d 1) * (d 2 * b 3 1 + (d 2 - b 2 3) * b 3 2))) := by
+            (d 1 + b 3 1) * (b 1 2 * (b 2 1 - d 2 + b 2 3) - d 2) - (1 + b 3 1 - d 3 + b 1 2) * (d 1 * (b 2 1 - d 2 + b 2 3) - b 2 1) ≤ 0))) := by
   have u1 : d 2 < b 2 1 := by
     have k := mul_lt_mul_of_pos_left h12 F.T.cj.b0
     have := F.T.ij
@@ -316,22 +315,22 @@ theorem of_not_locallyRupert (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2
     linarith only [this, hσ, ‹b 2 1 - d 2 + b 2 3 < b 2 1›]
   have S := sizes hS F hN h12 h13 h23 hb d11
   refine ⟨not_lt.1 fun h => hN (CapNotBeyondTheMiddleCorner.of_determinant hS F h12 h13 h23 hb hc d11 h), ?_⟩
-  rcases lt_or_ge 0 ⟪x 6 - x 0, x 4 - x 2⟫ with hW | hW
-  · rcases le_or_gt ⟪x 6 - x 0, x 6 - x 4⟫ 0 with hM | hM
-    · exact .inl ⟨hW, hM, not_lt.1 fun det => OneDeterminant.frame hS F S hN det⟩
-    · refine .inr (.inl ⟨hW, hM, ?_⟩)
-      by_contra h
-      rw [not_or, not_le, not_le] at h
-      have hc' : b 2 3 < d 3 * (b 2 1 - d 2 + b 2 3) := by
-        have := mul_le_mul_of_nonneg_right hc S00.le
-        linarith only [this, u1]
-      exact hN (level_at_W hS F S hσ hc' hW hM h.1 h.2)
-  · refine .inr (.inr ⟨hW, ?_⟩)
+  have hW : 0 < ⟪x 6 - x 0, x 4 - x 2⟫ := by
     by_contra h
-    refine hN (CapNotBeyondTheMiddleCorner.of_frame hS F h12 h13 h23 hb hc d11 (fun h9 => ⟨hσ, ?_⟩) (fun _ => hW))
+    rw [not_lt] at h
     rcases le_or_gt 1 (b 1 2) with k | k
-    · exact .inl k
-    · exact .inr (not_lt.1 fun k' => h ⟨h9, k, k'⟩)
+    · exact hN (CapNotBeyondTheMiddleCorner.of_frame hS F h12 h13 h23 hb hc d11 (fun _ => ⟨hσ, .inl k⟩) (fun _ => h))
+    · exact hN (CapBelowTheMiddleCorner.of_not_beyond hS F h13 h23 hb hc d11 k hσ h)
+  refine ⟨hW, ?_⟩
+  rcases le_or_gt ⟪x 6 - x 0, x 6 - x 4⟫ 0 with hM | hM
+  · exact .inl ⟨hM, not_lt.1 fun det => OneDeterminant.frame hS F S hN det⟩
+  · refine .inr ⟨hM, ?_⟩
+    by_contra h
+    rw [not_or, not_le, not_le] at h
+    have hc' : b 2 3 < d 3 * (b 2 1 - d 2 + b 2 3) := by
+      have := mul_le_mul_of_nonneg_right hc S00.le
+      linarith only [this, u1]
+    exact hN (level_at_W hS F S hσ hc' hW hM h.1 h.2)
 
 /-- The hypotheses of `level_at_W` can be satisfied. -/
 example : IsLocallyRupert (univ.image CapNotBeyondTheMiddleCorner.exS) := by
