@@ -12108,6 +12108,22 @@ def TricappedWithSmallWeightInACapIsLocallyRupert : Prop :=
     b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → d₃ < 1 ∨ d₃ = 1 ∧ b₁₂ < d₁ ∧ 1 ≤ d₁ ∧ 1 ≤ d₂ →
     5 * b₁₃ ≤ d₁ → IsLocallyRupert (Finset.univ.image x)
 
+/-- **A cap below a slope.** A tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, numbered as in `IsCapWithNumbers`. Let `a`, `b`, `c`
+be the coordinates with respect to the edges `01`, `02`, `03`. The condition says:
+* `1 ≤ d₁, d₂, d₃`: In the equation of each cap, the number of the vertex of the tetrahedron opposite to the cap is at least `1`.
+* `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`: The planes of the faces `035` and `025` are `d₁ b + b₁₂ a = 0` and `d₁ c + b₁₃ a = 0`, and the plane of the face `016` is
+  `d₂ c + b₂₃ b = 0`. So these faces of the caps are closer to faces of the tetrahedron than to the planes `b + a = 0`, `c + a = 0` and `c + b = 0`.
+* `b₁₂ (b₂₁ + b₂₃ - d₂) < d₂`: The number `b₁₂` of the face `035` is small compared with the numbers of the cap `6`.
+
+Then the solid is locally Rupert. -/
+def TricappedWithACapBelowASlopeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    1 ≤ d₁ → 1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → b₁₂ * (b₂₁ + b₂₃ - d₂) < d₂ →
+    IsLocallyRupert (Finset.univ.image x)
+
 end NineInequalities
 
 section SectionOfABipyramid

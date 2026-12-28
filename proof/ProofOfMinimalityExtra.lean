@@ -229,6 +229,7 @@ public import MinimalityExtra.LinearMotionSlopes
 public import MinimalityExtra.LinearMotionInACell
 public import MinimalityExtra.NineInequalities
 public import MinimalityExtra.SmallWeightInACap
+public import MinimalityExtra.TricappedWithACapBelowASlope
 public import MinimalityExtra.EarlyWall
 public import MinimalityExtra.InFrontOfAVertex
 public import MinimalityExtra.WallsInTheOtherOrder
@@ -4721,3 +4722,6 @@ theorem MinimalityExtra.threeViewsAlongEdgesForOneWrongSign : MinimalityExtra.Th
 
 /-- info: 'MinimalityExtra.tricappedWithSmallWeightInACapIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSmallWeightInACapIsLocallyRupert
+
+/-- info: 'MinimalityExtra.tricappedWithACapBelowASlopeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithACapBelowASlopeIsLocallyRupert
