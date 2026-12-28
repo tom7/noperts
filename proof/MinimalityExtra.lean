@@ -9194,6 +9194,59 @@ def RightAngledSolidIsRupertByAnExchangeOfAxes : Prop :=
     ∀ t : Fin 3 → ℝ, (∀ l, 0 ≤ t l) → ∑ l, t l ≤ 1 →
       IsRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
 
+/-- **A right-angled solid is Rupert by an exchange of the axes in which the outer copy shows its tip.** The points `p 0`, `p 1`, `p 2` are on three perpendicular axes, at the distances `L 0`, `L 1`, `L 2` from the origin. The solid has these
+three vertices, the tip `0`, and three more vertices `A l` with the coordinates `q l 0`, `q l 1`, `q l 2`. So the tip is the right-angled point itself. Suppose that the seven points `p l`, `A l` and `0` have the type of the Septopert, with `0`
+as the tip (the face `A 0 A 1 A 2` is not needed), and that the outer normals of the three faces with one vertex `p i` have positive products with the three edges at `0`.
+
+Let `π` be a permutation of the axes and `i`, `j`, `k` the three axes in some order. Suppose that `a = L (π i) / L i` is at most 1 and `b = L (π k) / L k` is smaller than 1. Let `h = √(1 - b ^ 2)`, `x = q j i`,
+`y = q j k + (L j / L (π k)) * h * q j j`, and let `X = a * q (π j) (π i)`, `Z = q (π j) (π k)`. If the point `(X, Z)` is inside the quadrilateral `(0, 0)`, `(1, 0)`, `(x, y)`, `(0, 1)`, then the solid is Rupert. In formulas: `X + Z < 1`,
+or `1 < x + y` and `(X, Z)` is below the two upper sides.
+
+Compared with `RightAngledSolidIsRupertByAnExchangeOfAxes`, the factor `b` of the second coordinate of the point is gone, and the corner of the quadrilateral is higher by a term of the size of `√(1 - b)`. Neither of the two conditions
+follows from the other one. There the tip can be any point of the tetrahedron of the origin and the points `p l`. Here it has to be the origin.
+
+Why: Compare the solid with a copy of itself in which the axes are permuted by `π`, and look at the inner one along the axis `j`. Turn the view of the outer one about the axis `i` until its axis `k` is almost as short in the picture as the
+inner one. The outer copy shows its tip. This gains about the square root of the difference of the lengths at the corner of the vertex `A j`, and costs only the difference of the rows of `q`. -/
+def RightAngledSolidIsRupertByShowingTheTip : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (L : Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    (∀ l, 0 < L l) → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →
+    ∀ x : Fin 7 → ℝ³, x = ![p 0, p 1, p 2, ∑ m, q 0 m • p m, ∑ m, q 1 m • p m, ∑ m, q 2 m • p m, 0] →
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    L (π i) ≤ L i → L (π k) < L k →
+    ∀ h y X Z : ℝ, h = √(1 - (L (π k) / L k) ^ 2) → y = q j k + L j / L (π k) * h * q j j → X = L (π i) / L i * q (π j) (π i) → Z = q (π j) (π k) →
+    (X + Z < 1 ∨ 1 < q j i + y ∧ (1 - q j i) * Z < y * (1 - X) ∧ (1 - y) * X < q j i * (1 - Z)) →
+      IsRupert ({0, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **A right-angled solid with coordinates in a small box is Rupert if two lengths differ enough.** The solid is as in `RightAngledSolidIsRupertByShowingTheTip`: the tip `0` is the right-angled point. Suppose that the coordinates `q l m` of the three
+lower vertices are between `0.76` and `0.82` off the diagonal and between `0.25` and `0.31` on it. No condition on faces is needed. Let `L j < L k` be two of the lengths, `i` the third axis, and `h = √(1 - (L j / L k) ^ 2)`. If
+`q k i - q j i` and `q k j - q j k` are both smaller than `h / 32`, then the solid is Rupert. There is no condition on the third length.
+
+These differences vanish if the matrix `q` has one number everywhere off the diagonal. `h` is about the square root of twice the relative difference of the two lengths.
+
+Why: Exchange the axes `j` and `k`, and use the turn of `RightAngledSolidIsRupertByShowingTheTip`. The outer copy shows its tip: that gains about the square root of the length difference, and costs only the difference of the rows. -/
+def RightAngledSolidWithEntriesInABoxIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (L : Fin 3 → ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    (∀ l, 0 < L l) → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →
+    (∀ l m, l ≠ m → 19 / 25 ≤ q l m ∧ q l m ≤ 41 / 50) → (∀ l, 1 / 4 ≤ q l l ∧ q l l ≤ 31 / 100) →
+    L j < L k → 32 * (q k i - q j i) < √(1 - (L j / L k) ^ 2) → 32 * (q k j - q j k) < √(1 - (L j / L k) ^ 2) →
+    IsRupert ({0, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **A right-angled solid with three different lengths and coordinates in a small box is Rupert.** The points `p 0`, `p 1`, `p 2` are on three perpendicular axes, at the distances `L 0`, `L 1`, `L 2` from the origin. The solid has these
+three vertices, the tip `0` (the right-angled point itself), and three more vertices with the coordinates `q l 0`, `q l 1`, `q l 2`, which are between `0.76` and `0.82` off the diagonal and between `0.25` and `0.31` on it. No condition on faces
+is needed. Let `L j < L i < L k`, with `L j` at least `0.88 * L k`, and let `δ = min (1 - L j / L i) (1 - L i / L k)`. If `max (q k j) (q k i) - min (q j i) (q j k) < 0.22 * √δ`, then the solid is Rupert. The diagonal numbers can be
+different.
+
+Why: Exchange the axes cyclically: `π i = j`, `π j = k`, `π k = i`. Then both axes `i` and `k` of the inner copy are shorter. The outer copy shows its tip: that gains about the square root of the length difference at the corner of the vertex `j`
+in both coordinates, and costs only the difference of the rows. To keep the two views congruent, the inner picture is changed by a term which is linear in `δ`, too small to push the two vertices on the axes out. -/
+def RightAngledSolidWithThreeLengthsIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (L : Fin 3 → ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    (∀ l, 0 < L l) → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →
+    (∀ l m, l ≠ m → 19 / 25 ≤ q l m ∧ q l m ≤ 41 / 50) → (∀ l, 1 / 4 ≤ q l l ∧ q l l ≤ 31 / 100) →
+    L j < L i → L i < L k → 22 / 25 * L k ≤ L j →
+    max (q k j) (q k i) - min (q j i) (q j k) < 22 / 100 * √(min (1 - L j / L i) (1 - L i / L k)) →
+    IsRupert ({0, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
 /-- **A right-angled solid with cyclic coordinates and unequal axes is Rupert.** The solid is as in `RightAngledSolidIsRupertByAnExchangeOfAxes`. Suppose that the coordinates off the diagonal are cyclic: `q 0 1 = q 1 2 = q 2 0` and
 `q 1 0 = q 2 1 = q 0 2`. The two numbers can be different, and the diagonal is arbitrary. If the three lengths are not all equal, then the solid is Rupert.
 
@@ -12124,6 +12177,26 @@ def TricappedWithACapBelowASlopeIsLocallyRupert : Prop :=
     1 ≤ d₁ → 1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → b₁₂ * (b₂₁ + b₂₃ - d₂) < d₂ →
     IsLocallyRupert (Finset.univ.image x)
 
+/-- **One determinant for a tetrahedron with three caps.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, and the numbers of the
+caps are as in `IsCapWithNumbers`. Let `l`, `m`, `w` be the edges from the hub `0` to `1`, `2`, `3`, let `M` be the edge from the hub to the cap `6`, and let
+`s = (w - l) - (1 - b₁₃ / d₁) • (w - m)`. If `⟪m, s⟫ * ⟪m, M⟫ < ⟪m, m⟫ * ⟪s, M⟫`, then the solid is locally Rupert.
+
+The conditions on the nine numbers are `1 ≤ d₂`, `d₂ < b₂₁`, `b₁₃ < d₁`, `b₂₃ < d₂`, `d₁ < b₁₂ + b₁₃`, `1 < d₁ + d₂ - b₂₃` and `b₂₃ * (1 - d₁ + b₁₃) < d₂ * b₁₃`. The last two are true if
+`1 ≤ d₁`. There is no condition on `d₃`, the number of the cap `4`.
+
+Why: Move the view from `m` in the direction `s`, until the corner `2` is level with the hub. The determinant says that the cap `6` is then higher than the hub. A little
+further on, `2` is below the hub, and the outline has one hill. -/
+def TricappedWithOneDeterminantIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    1 ≤ d₂ → d₂ < b₂₁ → b₁₃ < d₁ → b₂₃ < d₂ → d₁ < b₁₂ + b₁₃ → 1 < d₁ + d₂ - b₂₃ → b₂₃ * (1 - d₁ + b₁₃) < d₂ * b₁₃ →
+    let m := x 2 - x 0
+    let M := x 6 - x 0
+    let s := ((x 3 - x 0) - (x 1 - x 0)) - (1 - b₁₃ / d₁) • ((x 3 - x 0) - (x 2 - x 0))
+    ⟪m, s⟫ * ⟪m, M⟫ < ⟪m, m⟫ * ⟪s, M⟫ → IsLocallyRupert (Finset.univ.image x)
+
 end NineInequalities
 
 section SectionOfABipyramid
@@ -14290,6 +14363,57 @@ def BipyramidWithAShortEdgeTestIsLocallyRupert : Prop :=
     m ≤ a ∨ b * s1 < R →
     (m - b * s1) * (1 - i + d) ≤ (a - 1) * f ∨
       (d * (m - b * s1) * (1 - i + d) < b ^ 2 * s1 * (1 - i) ^ 2 ∧ ∃ H s0 : ℝ, J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧ b * s0 < H + m) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **A sharper short edge test for a bipyramid over a pentagon.** The pentagon is `x 0 … x 4`, the apices are `x 5` and `x 6`, and `U`, `V` are outer
+normals of the ten faces. `p`, `e`, `g` are the vectors from `x 3` to `x 5`, `x 4`, `x 6`, and `C = (p - b e + m g) / a` is the vector from `x 3` to
+`x 2`. The numbers `J`, `c`, `k`, `i`, `d`, `f` are the coefficients of the vectors from `x 3` to `x 0` and `x 1`, and `s1`, `R` are two numbers of the
+face `x 0 x 1 x 5`. In the view along `C` the faces `x 0 x 4 x 6` and `x 0 x 4 x 5` are either both hidden (then `x 0 x 1 x 6` must not be hidden) or
+both not hidden. If `d (m - b s1) < b² s1 (1 - i)`, then every linear image of the solid is locally Rupert.
+
+Why: Suppose it is not. The view along the edge `36` orders the heights of `x 2`, `x 4`, `x 5` along this edge. In the view along `C` the signs give one
+row for `⟪C, C⟫`. Two more rows come from the outline `1 5 3 6` next to the view `e - (h / b) p` with `h = min 1 (b s1 / R)`. Together with
+`⟪p', p'⟫ ≥ 0`, where `p'` is the part of `p` perpendicular to `g`, these rows give `h R ≤ (d / (b (1 - i))) (m - b s1)`, and the test says the
+opposite. -/
+def BipyramidWithASharperShortEdgeTestIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) →
+    IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) →
+    IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < c → 0 < d → i < J → J < 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → 0 < s1 → b * s1 < m →
+    d * (a - 1) < b * (1 - i) → (1 - i) * R = f - d * s1 → b * (1 - J) * (R - 1) < c * (a - 1 - (m - b * s1)) →
+    (k * (1 - b) + m * (1 - J - c) < 0 ∧ 1 - c - k < J * (b - m) ∧
+        ∃ H s0 : ℝ, J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧ b * s0 ≤ H + m) ∨
+      (0 ≤ k * (1 - b) + m * (1 - J - c) ∧ J * (b - m) ≤ 1 - c - k) →
+    d * (m - b * s1) < b ^ 2 * s1 * (1 - i) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **One label and one inequality.** A bipyramid over a pentagon: the pentagon is `0 1 2 3 4` and the apices are `5` and `6`, with the ten faces and the outward normals `U`, `V`. Write `p`, `e`, `g` for the
+vectors from `3` to `5`, `4`, `6`. Nine numbers describe the solid: `p = a (x 2 - x 3) + b e - m g`, `x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. The face `015` contains the direction
+`s1 g - e`. Under the sign conditions below and one more inequality between the numbers, every linear image of the solid is locally Rupert. Neither `1 < b` nor `1 ≤ J + c` is assumed.
+
+Why: Otherwise, with `g` of length `1`, the shadows along the edges of `HeightsInTheViewsInAFacePlane` give `(a - 1) (p·g) ≤ m - b (e·g)`, `s1 ≤ e·g` and `e·p ≤ (e·g) (p·g)`. The quadrilateral `1 5 3 6`
+is a shadow in the views `e - r g` down to the value `r = t` where the face `125` is seen from the side, and the pentagon `1 2 5 4 6` is a shadow near the view `e`. They give two rows whose sum contradicts
+the heights if the inequality holds. -/
+def BipyramidWithOneLabelAndAShapeBoundIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < c → 0 < d → i < J → J < 1 →
+    s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → 0 < s1 → b * s1 < m →
+    d * (a - 1) < b * (1 - i) →
+    (a - 1) * f ≤ (1 - i) * m →
+    i * (m - a + 1) ≤ f - 1 + i → i * (m - a + 1) < f - 1 + i ∨ 1 < f →
+    d + 1 < i + f → m < a - 1 + b →
+    (a + b - 1) * (1 - f) ≤ m * (i - d) →
+    ((1 - i) * m - (a - 1) * f) * ((a - 1) * (f - d * s1) - (1 - i) * (m - b * s1)) < s1 * ((a - 1) - (m - b * s1)) * (b * (1 - i) - d * (a - 1)) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
 
 end StoppedWall

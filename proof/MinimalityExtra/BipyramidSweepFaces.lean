@@ -8,10 +8,10 @@ public import MinimalityExtra.QuadOutline
 
 The pentagon is `0 1 2 3 4`, the apices are `5` and `6`. `p`, `e`, `g` are the vectors from `3` to `5`, `4`, `6`.
 
-- `Shape`: the solid and the inequalities between its letters.
+- `Shape`: the solid and the inequalities between its letters. `Core`: the part of them that gives `Values`.
 - `view`: the view with given coefficients at `p`, `e`, `g`.
 - `Values`: the values of the ten face normals on a view.
-- `Shape.values`: these values follow from the faces.
+- `Core.values`, `Shape.values`: these values follow from the faces.
 -/
 
 @[expose] public section
@@ -27,6 +27,13 @@ open Minimality.TricappedViews (on off off')
 open StoppedWall (Ring)
 
 variable {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {a b m i d f J c k s1 R : ℝ}
+
+/-- The hypotheses of `Shape` that give `Values`. Here `b`, `J + c` and `k / m` are arbitrary. -/
+structure Core (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R : ℝ) : Prop extends Ring x U V a b m i d f J c k where
+  es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k
+  K : d * (a - 1) < b * (1 - i)
+  hR : (1 - i) * R = f - d * s1
+  last : b * (1 - J) * (R - 1) < c * (a - 1 - (m - b * s1))
 
 /-- The faces, the three equations and the inequalities between the letters, without the two that involve the sweep. -/
 structure Shape (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R : ℝ) : Prop extends Ring x U V a b m i d f J c k where
@@ -65,7 +72,7 @@ structure Values (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c 
   ss : s1 < s0
   HR : J * (R - H) = R - 1 + c * (s0 - s1)
 
-theorem Shape.values (W : Shape x U V a b m i d f J c k s1 R) :
+theorem Core.values (W : Core x U V a b m i d f J c k s1 R) :
     1 < R ∧ m - b * s1 < a - 1 ∧ ∃ H s0 G N : ℝ, Values x U V a b m i d f J c k s1 R H s0 G N := by
   have Wr := W.toRing
   obtain ⟨a0, b0, m0, k0, i0, di, L0, Δ⟩ := Wr.pos
@@ -278,6 +285,13 @@ theorem Shape.values (W : Shape x U V a b m i d f J c k s1 R) :
       v3 := ⟨p8, t8, fun _ _ _ => by rw [inner_view, V3e, V3g, show ⟪V 3, x 5 - x 3⟫ = -p8 by rw [hp8, neg_neg]]; ring⟩
       v4 := ⟨q, t9, fun _ _ _ => by rw [inner_view, V4p, eE, ← hq]; ring⟩
       G0 := G0, G1 := G1, N1 := N1, s01 := s01, ss := ss, HR := HR }
+
+theorem Shape.core (W : Shape x U V a b m i d f J c k s1 R) : Core x U V a b m i d f J c k s1 R :=
+  { toRing := W.toRing, es := W.es, K := W.K, hR := W.hR, last := W.last }
+
+theorem Shape.values (W : Shape x U V a b m i d f J c k s1 R) :
+    1 < R ∧ m - b * s1 < a - 1 ∧ ∃ H s0 G N : ℝ, Values x U V a b m i d f J c k s1 R H s0 G N :=
+  W.core.values
 
 end SweepThroughAFace
 

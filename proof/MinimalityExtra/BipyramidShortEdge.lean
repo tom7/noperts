@@ -29,7 +29,7 @@ namespace ShortEdge
 
 open Minimality.TricappedViews (on off off')
 open StoppedWall (Ring Label heights row_apices ringFaces outline_of)
-open SweepThroughAFace (Shape Values view inner_view view_pos view_neg ne_zero_of_pos injective small limit rise quad_front continuous_view)
+open SweepThroughAFace (Shape Core Values view inner_view view_pos view_neg ne_zero_of_pos injective small limit rise quad_front continuous_view)
 open PlaneThroughTwoEdges (Bip Tilt)
 open AnglesOfABipyramid (bip_of edge_51 edge_52 edge_16)
 open Minimality.SideWall (Edge cycle4 cycle5)
@@ -37,7 +37,7 @@ open Minimality.SideWall (Edge cycle4 cycle5)
 variable {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {a b m i d f J c k s1 R H s0 G N : ℝ}
 
 /-- Two rows of the outline `1 5 3 6`, at a view next to `b (e - s1 g) + ε (R g - p)`. -/
-theorem rows_side (W : Shape x U V a b m i d f J c k s1 R) (Vl : Values x U V a b m i d f J c k s1 R H s0 G N) (R1 : 1 < R) (hL : ¬ IsLocallyRupert
+theorem rows_side (W : Core x U V a b m i d f J c k s1 R) (n0 : b * s1 < m) (Vl : Values x U V a b m i d f J c k s1 R H s0 G N) (R1 : 1 < R) (hL : ¬ IsLocallyRupert
     (univ.image x))
     {ε δ : ℝ} (ε0 : 0 < ε) (δ0 : 0 < δ) (h1 : -ε + (m * G + 1 - a) / b * b + G * (ε * R + δ - b * s1) < 0) (h3 : ε * R + δ < b * s1)
     (h6 : N * (-ε) + (N + m - a) / b * b + (ε * R + δ - b * s1) < 0) (h7 : ε < 1) (hi : d / b * ε < i) :
@@ -54,7 +54,7 @@ theorem rows_side (W : Shape x U V a b m i d f J c k s1 R) (Vl : Values x U V a 
     rw [hw]; refine view_neg Vl.u2 ?_
     rw [neg_mul, div_mul_cancel₀ _ bb]
     have := add_pos (mul_pos ε0 (one_pos.trans R1)) δ0
-    linarith [W.n0]
+    linarith
   have p3 : 0 < ⟪U 3, w⟫ := hw ▸ view_pos Vl.u3 (by linarith)
   have p5 : 0 < ⟪V 0, w⟫ := by
     rw [hw]; refine view_pos Vl.v0 ?_
@@ -377,7 +377,7 @@ theorem shortEdge_isLocallyRupert (W : Shape x U V a b m i d f J c k s1 R) (b1 :
     have vg : (h - ξ) * R + (b * s1 - h * R + ξ * (R - 1)) - b * s1 = -ξ := by ring
     have E1 : (m * G + 1 - a) / b * b = m * G + 1 - a := div_mul_cancel₀ _ bb
     have E6 : (N + m - a) / b * b = N + m - a := div_mul_cancel₀ _ bb
-    have key := rows_side W Vl R1 hL (ε := h - ξ) (δ := b * s1 - h * R + ξ * (R - 1)) a1
+    have key := rows_side W.core W.n0 Vl R1 hL (ε := h - ξ) (δ := b * s1 - h * R + ξ * (R - 1)) a1
       (add_pos_of_nonneg_of_pos (sub_nonneg.2 hR') (mul_pos ξ0 (sub_pos.2 R1))) (by rw [vg, E1]; linarith) (by linarith)
       (by
         rw [vg, E6]

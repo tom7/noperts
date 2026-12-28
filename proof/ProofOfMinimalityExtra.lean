@@ -397,6 +397,11 @@ public import MinimalityExtra.ShearInThePentagon
 public import MinimalityExtra.PivotInTheQuadrilateral
 public import MinimalityExtra.BipyramidSweep
 public import MinimalityExtra.BipyramidShortEdge
+public import MinimalityExtra.BipyramidShortEdgeSharp
+public import MinimalityExtra.OneLabel
+public import MinimalityExtra.TricappedWithOneDeterminantExamples
+public import MinimalityExtra.ShownTip
+public import MinimalityExtra.ShownTipCyclic
 public import MinimalityExtra.StretchedShadow
 public import Minimality.Tilt
 public import Minimality.Thm73
@@ -4737,3 +4742,21 @@ theorem MinimalityExtra.threeViewsAlongEdgesForOneWrongSign : MinimalityExtra.Th
 
 /-- info: 'MinimalityExtra.bipyramidWithAShortEdgeTestIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAShortEdgeTestIsLocallyRupert
+
+/-- info: 'MinimalityExtra.tricappedWithOneDeterminantIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithOneDeterminantIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithASharperShortEdgeTestIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithASharperShortEdgeTestIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithOneLabelAndAShapeBoundIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithOneLabelAndAShapeBoundIsLocallyRupert
+
+/-- info: 'MinimalityExtra.rightAngledSolidIsRupertByShowingTheTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidIsRupertByShowingTheTip
+
+/-- info: 'MinimalityExtra.rightAngledSolidWithEntriesInABoxIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidWithEntriesInABoxIsRupert
+
+/-- info: 'MinimalityExtra.rightAngledSolidWithThreeLengthsIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidWithThreeLengthsIsRupert
