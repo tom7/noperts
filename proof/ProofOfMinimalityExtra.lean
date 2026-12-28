@@ -391,6 +391,7 @@ public import MinimalityExtra.PolarChain
 public import MinimalityExtra.OneWrongSignRows
 public import MinimalityExtra.OneWrongSignCorners
 public import MinimalityExtra.DirectedCorners
+public import MinimalityExtra.ShearInThePentagon
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -4703,3 +4704,12 @@ theorem MinimalityExtra.threeViewsAlongEdgesForOneWrongSign : MinimalityExtra.Th
 
 /-- info: 'MinimalityExtra.locallyRupertForAViewAtADirectedCorner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForAViewAtADirectedCorner
+
+/-- info: 'MinimalityExtra.shearInThePentagonForOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shearInThePentagonForOneWrongSign
+
+/-- info: 'MinimalityExtra.exchangeAcrossTheWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.exchangeAcrossTheWrongSign
+
+/-- info: 'MinimalityExtra.locallyRupertForOneWrongSignAndTwoLevelHeights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForOneWrongSignAndTwoLevelHeights

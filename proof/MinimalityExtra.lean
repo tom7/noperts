@@ -13843,6 +13843,67 @@ def LocallyRupertForAViewAtADirectedCorner : Prop :=
     ⟪![x 3, x 4, x 5] r - x 6, v⟫ < ⟪![x 3, x 4, x 5] m - x 6, v⟫ →
     IsLocallyRupert (Finset.univ.image x)
 
+/-- **The pentagon at a vertex of the cap, for the type of the Septopert with one wrong sign.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with the nine faces other than `x
+3`, `x 4`, `x 5`. Let `p l = x l - x 6` and
+`x (3 + l) - x 6 = ∑ m, q l m • p m`, let `i`, `j`, `k` be different, and let `V = x (3 + j) - x k`. Suppose that `q i k < 1`, `q j k < 1` and `1 ≤ q j j + q j k`, that the normal `H` of the face with only `x
+k` next to the tip has a negative product with `p i`, and that the normal `G`
+of the face with only `x j` has a positive product with `V`. If in the direction `V` the height of `x (3 + j)` over the tip is positive, and `x i` is higher than `x (3 + j)`, while `x j` and `x (3 + i)` are
+lower than `x (3 + j)`, then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+Why: At the views along `V - t • p k` with a small `t > 0`, the outline is the pentagon `x 6`, `x i`, `x (3 + j)`, `x (3 + i)`, `x j`, and `x k`, `x (3 + k)` are inside. A small rotation and translation moves
+all five corners strictly into the outline. The rotation is chosen so
+that the velocity on the screen is a shear along the heights. -/
+def ShearInThePentagonForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k → q i k < 1 → q j k < 1 → 1 ≤ q j j + q j k →
+    ∀ (G H : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) G → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) H →
+    ⟪H, ![x 0, x 1, x 2] i - x 6⟫ < 0 →
+    ∀ V : ℝ³, V = ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k → 0 < ⟪G, V⟫ →
+    ⟪![x 3, x 4, x 5] j - x 6, V⟫ < ⟪![x 0, x 1, x 2] i - x 6, V⟫ →
+    0 < ⟪![x 3, x 4, x 5] j - x 6, V⟫ →
+    ⟪![x 0, x 1, x 2] j - x 6, V⟫ < ⟪![x 3, x 4, x 5] j - x 6, V⟫ →
+    ⟪![x 3, x 4, x 5] i - x 6, V⟫ < ⟪![x 3, x 4, x 5] j - x 6, V⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **The exchange of two heights across the wrong sign.** The solid is as in `ShearInThePentagonForOneWrongSign`, with all ten faces and `q l m < 1` for `l ≠ m`, and it is not locally Rupert. Suppose that the
+normal `G` of the face with only `x i` next to the tip has no negative
+product with `p k`. If `x (3 + k)` is not higher than `x i` in the direction `V = x (3 + j) - x k`, then `x (3 + j)` is lower than `x i`.
+
+Why: `x (3 + j) - x i` is a combination, with positive factors, of `x (3 + k) - x i` and `p k - ⟪G, p k⟫ / ⟪G, p i⟫ • p i`. The second one has a negative height, because the height of `p i` is positive and the
+one of `p k` is negative. -/
+def ExchangeAcrossTheWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (G : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) G → 0 ≤ ⟪G, ![x 0, x 1, x 2] k - x 6⟫ →
+    ∀ V : ℝ³, V = ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k →
+    ⟪![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i, V⟫ ≤ 0 → ⟪![x 3, x 4, x 5] j - ![x 0, x 1, x 2] i, V⟫ < 0
+
+/-- **Locally Rupert, for one wrong sign and two heights which do not increase.** The solid is as in `ExchangeAcrossTheWrongSign`, the signs and `V` are as in `ShearInThePentagonForOneWrongSign`, and `⟪G, p k⟫
+≥ 0` for the normal `G` of the face with only `x i`. If `x (3 + j)` has a
+positive height over the tip and is higher than `x j`, while `x (3 + k)` is not higher than `x i` and `x (3 + i)` is not higher than `x j`, then the solid is locally Rupert.
+
+Why: By `ExchangeAcrossTheWrongSign` the vertex `x i` is higher than `x (3 + j)`. Then use `ShearInThePentagonForOneWrongSign`. -/
+def LocallyRupertForOneWrongSignAndTwoLevelHeights : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k → 1 ≤ q j j + q j k →
+    ∀ (F G H : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) F → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) G →
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) H →
+    0 ≤ ⟪F, ![x 0, x 1, x 2] k - x 6⟫ → ⟪H, ![x 0, x 1, x 2] i - x 6⟫ < 0 →
+    ∀ V : ℝ³, V = ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k → 0 < ⟪G, V⟫ →
+    ⟪![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i, V⟫ ≤ 0 →
+    ⟪![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j, V⟫ ≤ 0 →
+    0 < ⟪![x 3, x 4, x 5] j - x 6, V⟫ →
+    0 < ⟪![x 3, x 4, x 5] j - ![x 0, x 1, x 2] j, V⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
 end OneWrongSign
 
 section SevenHeights
