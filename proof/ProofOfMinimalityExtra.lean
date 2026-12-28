@@ -401,6 +401,9 @@ public import MinimalityExtra.ShearInThePentagon
 public import MinimalityExtra.SweepInThePentagon
 public import MinimalityExtra.ThreeSlidesAlongABaseEdge
 public import MinimalityExtra.TwoComparisonsAtABaseEdge
+public import MinimalityExtra.BipyramidWithAHiddenFace
+public import MinimalityExtra.BipyramidWithFourRows
+public import MinimalityExtra.TwoExtremeMetrics
 public import MinimalityExtra.CapLevelAndOneDeterminant
 public import MinimalityExtra.PivotInTheQuadrilateral
 public import MinimalityExtra.BipyramidSweep
@@ -4804,3 +4807,37 @@ theorem MinimalityExtra.twoComparisonsAtABaseEdge : MinimalityExtra.TwoCompariso
 
 /-- info: 'MinimalityExtra.twoComparisonsAtABaseEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoComparisonsAtABaseEdge
+
+theorem MinimalityExtra.bipyramidWithAFaceHiddenAlongAnApexEdgeIsLocallyRupert :
+    MinimalityExtra.BipyramidWithAFaceHiddenAlongAnApexEdgeIsLocallyRupert :=
+  MinimalityExtra.hiddenFace_isLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithAFaceHiddenAlongAnApexEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAFaceHiddenAlongAnApexEdgeIsLocallyRupert
+
+theorem MinimalityExtra.bipyramidWithFourConstantRowsIsLocallyRupert : MinimalityExtra.BipyramidWithFourConstantRowsIsLocallyRupert := by
+  intro x U V a b m i d f J c k s1 R H s0 n w I ν κ l pp τ c0 cx cD a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0' d0 iJ J1 es s10 n0 K hR last f1 f2 hI I0 hn
+      hw hν hκ w0 h3 hS hF hl hpp hτ pp0 τ0 ω0 E1 h0 hx hD E2 E3 E4 A
+  have W : MinimalityExtra.SweepThroughAFace.Core x U V a b m i d f J c k s1 R :=
+    { toRing := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0', d0, iJ, J1⟩, es := es, K := K, hR := hR, last := last }
+  exact MinimalityExtra.FourRows.linear_of_four_rows W s10 n0 hI I0 hn hw hν hκ w0 h3 f1 f2 hS hF hl hpp hτ pp0 τ0 ω0 E1 h0 hx hD E2 E3 E4 A
+
+/-- info: 'MinimalityExtra.bipyramidWithFourConstantRowsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithFourConstantRowsIsLocallyRupert
+
+theorem MinimalityExtra.bipyramidWithFiveConstantRowsIsLocallyRupert : MinimalityExtra.BipyramidWithFiveConstantRowsIsLocallyRupert := by
+  intro x U V a b m i d f J c k s1 R H s0 n w I ν κ l N v pp τ σ lam c0 cx cD a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0' d0 iJ J1 es s10 n0 K hR last f1
+      f2 hI I0 hn hw hν hκ w0 h3 hS hF f3 f4 l0 l1 l2 pp0 τ0 sig0 ω0 e1 e2 four h0 hx hD E1 E2 E3 E4 A
+  have W : MinimalityExtra.SweepThroughAFace.Core x U V a b m i d f J c k s1 R :=
+    { toRing := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0', d0, iJ, J1⟩, es := es, K := K, hR := hR, last := last }
+  subst hn hw
+  exact MinimalityExtra.FourRows.linear_of_rows W s10 n0 hI I0 hν hκ w0 h3 f1 f2 f3 f4 hS hF l0 l1 l2 pp0 τ0 sig0 ω0 e1 e2 four h0 hx hD E1 E2 E3 E4 A
+
+/-- info: 'MinimalityExtra.bipyramidWithFiveConstantRowsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithFiveConstantRowsIsLocallyRupert
+
+theorem MinimalityExtra.twoExtremeMetricsForOneWrongSign : MinimalityExtra.TwoExtremeMetricsForOneWrongSign :=
+  MinimalityExtra.TwoExtremeMetrics.twoExtremeMetrics
+
+/-- info: 'MinimalityExtra.twoExtremeMetricsForOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoExtremeMetricsForOneWrongSign
