@@ -13674,6 +13674,87 @@ def TenRowsNextToAnEdgeForOneWrongSign : Prop :=
         - ((q k i - q j i) * μ + (q j k - q k k) * τ) * V + (q j k - q k k - (q k j - q j j) * μ) * W) →
     IsLocallyRupert (Finset.univ.image x)
 
+/-- **A second pentagon view for the type of the Septopert.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. Let `p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m`, and let `i`, `j`, `k` be different. The view is along the edge direction
+`u = x (3 + j) - x k`. Suppose that `q j k < 1 ≤ q j j + q j k`, and that the normal `g` of the face next to the tip with only `x j` of `x 0`, `x 1`, `x 2`, normalized by `⟨g, p j⟩ = 1`, has `0 ≤ ⟨g, p i⟩`. If the height of `x i` over the tip is positive and the heights of `x j`, `x (3 + i)`, `x (3 + j)` increase, then the
+solid is locally Rupert. The lengths and the angles are arbitrary.
+
+Why: Tilt the view such that the faces `x 0`, `x 2`, `x 4`, numbered for `i = 0`, `j = 1`, `k = 2`, and `x 2`, `x 3`, `x 4` are hidden. The outline has the corners `x 6`, `x j`, `x (3 + i)`, `x (3 + j)`, `x i`, and the heights have one hill. -/
+def SecondViewAlongAnEdgeForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ (i j k : Fin 3),
+    i ≠ j →
+    j ≠ k →
+    i ≠ k →
+    q j k < 1 →
+    1 ≤ q j j + q j k →
+    ∀ (g : ℝ³),
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) g →
+    ⟪g, ![x 0, x 1, x 2] j - x 6⟫ = 1 →
+    0 ≤ ⟪g, ![x 0, x 1, x 2] i - x 6⟫ →
+    ∀ (u : ℝ³),
+    u = ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k →
+    0 < ⟪![x 0, x 1, x 2] i - x 6, u⟫ →
+    ⟪![x 0, x 1, x 2] j - x 6, u⟫ < ⟪![x 3, x 4, x 5] i - x 6, u⟫ →
+    ⟪![x 3, x 4, x 5] i - x 6, u⟫ < ⟪![x 3, x 4, x 5] j - x 6, u⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **A third pentagon view for the type of the Septopert.** The solid and the letters are as in `SecondViewAlongAnEdgeForOneWrongSign`, and the view is along the edge direction `u = x (3 + j) - x i`. Suppose that `q j i < 1 ≤ q j j + q j i`, and that `0 ≤ ⟨g, p k⟩`. If the height of `x k` over the tip is positive and the heights of
+`x j`, `x (3 + k)`, `x (3 + j)` increase, then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+Why: Tilt the view such that the faces `x 0`, `x 2`, `x 4` and `x 0`, `x 4`, `x 5`, numbered for `i = 0`, `j = 1`, `k = 2`, are hidden. The outline has the corners `x 6`, `x k`, `x (3 + j)`, `x (3 + k)`, `x j`, and the heights have one hill. -/
+def ThirdViewAlongAnEdgeForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ (i j k : Fin 3),
+    i ≠ j →
+    j ≠ k →
+    i ≠ k →
+    q j i < 1 →
+    1 ≤ q j j + q j i →
+    ∀ (g : ℝ³),
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) g →
+    ⟪g, ![x 0, x 1, x 2] j - x 6⟫ = 1 →
+    0 ≤ ⟪g, ![x 0, x 1, x 2] k - x 6⟫ →
+    ∀ (u : ℝ³),
+    u = ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] i →
+    0 < ⟪![x 0, x 1, x 2] k - x 6, u⟫ →
+    ⟪![x 0, x 1, x 2] j - x 6, u⟫ < ⟪![x 3, x 4, x 5] k - x 6, u⟫ →
+    ⟪![x 3, x 4, x 5] k - x 6, u⟫ < ⟪![x 3, x 4, x 5] j - x 6, u⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **Three edge directions for the type of the Septopert.** The solid and the letters are as in `SecondViewAlongAnEdgeForOneWrongSign`. Let `n l m` be the product of the normal `G l` with `p m`, normalized by `n l l = 1`, and let `W = x (3 + k) - x i`, `V = x (3 + j) - x k`, `U = x (3 + j) - x i`.
+The solid is locally Rupert if one of these three holds, each with its own conditions: In the direction `W` the height of `x j` over the tip is positive and the heights of `x k`, `x (3 + j)`, `x (3 + k)` increase. In the direction `V` the height of `x i` is positive and the heights of `x j`, `x (3 + i)`, `x (3 + j)` increase. In the direction `U` the height of `x k` is positive and the heights of `x j`, `x (3 + k)`, `x (3 + j)` increase.
+The main case is `n k i ≤ 0` with the other five products positive.
+
+Why: These are `ViewAlongAnEdgeForOneWrongSign`, `SecondViewAlongAnEdgeForOneWrongSign` and `ThirdViewAlongAnEdgeForOneWrongSign`. -/
+def ThreeViewsAlongEdgesForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ (i j k : Fin 3),
+    i ≠ j →
+    j ≠ k →
+    i ≠ k →
+    ∀ (G : Fin 3 → ℝ³),
+    (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    ∀ (n : Fin 3 → Fin 3 → ℝ),
+    (∀ l m, n l m = ⟪G l, ![x 0, x 1, x 2] m - x 6⟫) →
+    (∀ l, n l l = 1) →
+    ∀ (W V U : ℝ³),
+    W = ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i →
+    V = ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k →
+    U = ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] i →
+    (q k i < 1 ∧ q j k < 1 ∧ n k i ≤ 0 ∧ 0 < ⟪![x 0, x 1, x 2] j - x 6, W⟫ ∧ ⟪![x 0, x 1, x 2] k - x 6, W⟫ < ⟪![x 3, x 4, x 5] j - x 6, W⟫ ∧
+        ⟪![x 3, x 4, x 5] j - x 6, W⟫ < ⟪![x 3, x 4, x 5] k - x 6, W⟫) ∨
+      (q j k < 1 ∧ 1 ≤ q j j + q j k ∧ 0 ≤ n j i ∧ 0 < ⟪![x 0, x 1, x 2] i - x 6, V⟫ ∧ ⟪![x 0, x 1, x 2] j - x 6, V⟫ < ⟪![x 3, x 4, x 5] i - x 6, V⟫ ∧
+        ⟪![x 3, x 4, x 5] i - x 6, V⟫ < ⟪![x 3, x 4, x 5] j - x 6, V⟫) ∨
+      (q j i < 1 ∧ 1 ≤ q j j + q j i ∧ 0 ≤ n j k ∧ 0 < ⟪![x 0, x 1, x 2] k - x 6, U⟫ ∧ ⟪![x 0, x 1, x 2] j - x 6, U⟫ < ⟪![x 3, x 4, x 5] k - x 6, U⟫ ∧
+        ⟪![x 3, x 4, x 5] k - x 6, U⟫ < ⟪![x 3, x 4, x 5] j - x 6, U⟫) →
+    IsLocallyRupert (Finset.univ.image x)
+
 end OneWrongSign
 
 section SevenHeights

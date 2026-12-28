@@ -387,6 +387,7 @@ public import MinimalityExtra.TreeAtAnApexEdge
 public import MinimalityExtra.StoppedWall
 public import MinimalityExtra.PolarChain
 public import MinimalityExtra.OneWrongSignRows
+public import MinimalityExtra.OneWrongSignCorners
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -4651,3 +4652,27 @@ theorem MinimalityExtra.tenRowsNextToAnEdgeForOneWrongSign : MinimalityExtra.Ten
 
 /-- info: 'MinimalityExtra.OneWrongSign.tenRowsExample_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneWrongSign.tenRowsExample_isLocallyRupert
+
+theorem MinimalityExtra.secondViewAlongAnEdgeForOneWrongSign : MinimalityExtra.SecondViewAlongAnEdgeForOneWrongSign :=
+  MinimalityExtra.OneWrongSign.secondCorner
+
+/-- info: 'MinimalityExtra.secondViewAlongAnEdgeForOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.secondViewAlongAnEdgeForOneWrongSign
+
+theorem MinimalityExtra.thirdViewAlongAnEdgeForOneWrongSign : MinimalityExtra.ThirdViewAlongAnEdgeForOneWrongSign :=
+  MinimalityExtra.OneWrongSign.thirdCorner
+
+/-- info: 'MinimalityExtra.thirdViewAlongAnEdgeForOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.thirdViewAlongAnEdgeForOneWrongSign
+
+theorem MinimalityExtra.threeViewsAlongEdgesForOneWrongSign : MinimalityExtra.ThreeViewsAlongEdgesForOneWrongSign :=
+  MinimalityExtra.OneWrongSign.threeCorners
+
+/-- info: 'MinimalityExtra.threeViewsAlongEdgesForOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeViewsAlongEdgesForOneWrongSign
+
+/-- info: 'MinimalityExtra.OneWrongSign.cornerExample_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneWrongSign.cornerExample_second
+
+/-- info: 'MinimalityExtra.OneWrongSign.cornerExample_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneWrongSign.cornerExample_third
