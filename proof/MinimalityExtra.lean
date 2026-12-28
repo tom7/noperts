@@ -14224,6 +14224,73 @@ def BipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert : Prop :=
         a * (b * J + c) * ((1 - i) * ((a - 1) * R - m + b * s1))) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
 
+/-- **A bipyramid with a sweep through a face is locally Rupert.** The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V`
+are the outer normals of the faces at `5` and at `6`. The nine letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis
+`p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`, `x 0 - x 3 = J p + c e + k g`,
+`x 1 - x 3 = i p - d e + f g`. The numbers `s1` and `R` belong to the face `015`: its normal has the values `R`, `s1`, `1` on `p`, `e`, `g`
+(up to a factor).
+
+The main inequality is `(1 + ρ) (1 + ρ w) α Δ ≤ (s - ρ v) (1 - ρ α) w W`, together with `ρ α < 1`. All its terms are formed from the
+letters, so no length or angle is involved and the conclusion holds for all linear images at once. It says that two comparisons of
+heights, at the two ends of the plane in which the face `046` is seen from the side, do not fit together with the rows of the outline
+`1 5 3 6`. With the other hypotheses it forces `c > 1`.
+
+Why: Suppose that the solid is not locally Rupert. Consider the views `d2 - λ d1` with `d1 = R g - p`, `d2 = b (e - s1 g)`. At `λ = 0` the
+outline is `1 5 3 6`. This gives three rows, one of them strict because the outline persists for small `λ < 0`. The view goes on until
+the face `046` is seen from the side, at `λ = α`. On the way it may pass the face `235`: Then the outline changes from the quadrilateral
+`0 5 3 4` to the pentagon `5 0 4 3 2`, but both give the same comparison, `4` is at least as high as `0`. Together with the outline
+`0 5 2 6` at another view in the plane of `046`, and with the row of the view along `15`, this gives a positive combination that is
+zero. -/
+def BipyramidWithASweepThroughAFaceIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) →
+    IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) →
+    IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < d → i < J → J < 1 →
+    s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → 0 < s1 → b * s1 < m → 1 ≤ b → 1 ≤ J + c → J * m < k → d * (a - 1) < b * (1 - i) →
+    (1 - i) * R = f - d * s1 → b * (1 - J) * (R - 1) < c * (a - 1 - (m - b * s1)) →
+    let ρ := d / (b * (1 - i))
+    let v := J * b / c
+    let w := (1 - J) * b / c
+    let α := b * (1 - s1) / (R - (1 - c - k) / J)
+    let s := 1 - 1 / c
+    let W := b - m - (1 - c - k) / J
+    let Δ := w * R - v * (m - b * s1) - (v + w) * s1
+    ρ * α < 1 → (1 + ρ) * (1 + ρ * w) * α * Δ ≤ (s - ρ * v) * (1 - ρ * α) * w * W →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
 end StoppedWall
+
+section StretchedShadow
+
+open scoped RealInnerProductSpace
+
+/-- On the screen with the orthonormal axes `r` (horizontal) and `f` (vertical), a longest diagonal `a b` of the shadow of `S`
+is vertical, and the shadow of `K` in some direction, stretched sideways beyond its true width, fits into the shadow of `S`.
+The stretched shadow consists of the points `(⟪s, p⟫ + c, ⟪g, p⟫ + d)`, where `g` is a unit vector, `s` is perpendicular to
+`g` and longer than 1, and the height of `K` along `g` is less than the length of the diagonal. -/
+def StretchedShadowFits (S K : Finset ℝ³) : Prop :=
+  ∃ r f : ℝ³, Orthonormal ℝ ![r, f] ∧ ∃ a ∈ S, ∃ b ∈ S, ⟪r, a⟫ = ⟪r, b⟫ ∧
+    (∀ p ∈ S, ∀ q ∈ S, ⟪r, p - q⟫ ^ 2 + ⟪f, p - q⟫ ^ 2 ≤ ⟪f, b - a⟫ ^ 2) ∧
+    ∃ g s : ℝ³, ‖g‖ = 1 ∧ ⟪g, s⟫ = 0 ∧ 1 < ‖s‖ ∧ ∃ c d : ℝ,
+      (∀ p ∈ K, ∀ q ∈ K, ⟪g, p - q⟫ < ⟪f, b - a⟫) ∧
+      ∀ p ∈ K, !₂[⟪s, p⟫ + c, ⟪g, p⟫ + d] ∈ convexHull ℝ ((fun q => !₂[⟪r, q⟫, ⟪f, q⟫]) '' (S : Set ℝ³))
+
+/-- **A solid is Rupert exactly if a shadow of it, stretched beyond its true width, fits into a shadow whose longest diagonal
+is vertical.** Stretched means: scaled horizontally by a factor more than 1. Touching the boundary of the outer shadow is
+allowed.
+
+Why: Turn a passage so that a longest diagonal of the outer shadow is vertical. Then the inner shadow is less high than the
+diagonal, and since it fits strictly, it can be stretched a little. Conversely, squash the inner shadow sideways to a segment
+along the diagonal: It fits. Stretched beyond its true width it fits as well. Somewhere in between it has its true width, and
+there it fits strictly. -/
+def RupertIffAStretchedShadowFits : Prop :=
+  ∀ V : Finset ℝ³, ¬ Coplanar ℝ (V : Set ℝ³) → (IsRupert V ↔ StretchedShadowFits V V)
+
+end StretchedShadow
 
 end MinimalityExtra

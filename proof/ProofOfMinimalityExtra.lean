@@ -395,6 +395,8 @@ public import MinimalityExtra.OneWrongSignCorners
 public import MinimalityExtra.DirectedCorners
 public import MinimalityExtra.ShearInThePentagon
 public import MinimalityExtra.PivotInTheQuadrilateral
+public import MinimalityExtra.BipyramidSweep
+public import MinimalityExtra.StretchedShadow
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -4725,3 +4727,9 @@ theorem MinimalityExtra.threeViewsAlongEdgesForOneWrongSign : MinimalityExtra.Th
 
 /-- info: 'MinimalityExtra.tricappedWithACapBelowASlopeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithACapBelowASlopeIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithASweepThroughAFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithASweepThroughAFaceIsLocallyRupert
+
+/-- info: 'MinimalityExtra.rupertIffAStretchedShadowFits' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rupertIffAStretchedShadowFits
