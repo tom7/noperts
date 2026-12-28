@@ -384,6 +384,7 @@ public import MinimalityExtra.OneWrongSign
 public import MinimalityExtra.TipQuadrilateralRows
 public import MinimalityExtra.FoldSeven
 public import MinimalityExtra.TreeAtAnApexEdge
+public import MinimalityExtra.StoppedWall
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -4592,3 +4593,21 @@ example : MinimalityExtra.BipyramidWithAShortFourthCoordinateIsLocallyRupert := 
 
 /-- info: 'MinimalityExtra.TreeAtAnApexEdge.exampleTree' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TreeAtAnApexEdge.exampleTree
+
+example : MinimalityExtra.BipyramidRingRowsFromTheApices := MinimalityExtra.bipyramidRingRowsFromTheApices
+
+example : MinimalityExtra.BipyramidStoppedWallRow := MinimalityExtra.bipyramidStoppedWallRow
+
+example : MinimalityExtra.BipyramidWithAStoppedWallIsLocallyRupert := MinimalityExtra.bipyramidWithAStoppedWallIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidRingRowsFromTheApices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidRingRowsFromTheApices
+
+/-- info: 'MinimalityExtra.bipyramidStoppedWallRow' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidStoppedWallRow
+
+/-- info: 'MinimalityExtra.bipyramidWithAStoppedWallIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAStoppedWallIsLocallyRupert
+
+/-- info: 'MinimalityExtra.StoppedWall.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.StoppedWall.ex_isLocallyRupert

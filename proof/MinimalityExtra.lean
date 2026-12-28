@@ -13743,4 +13743,73 @@ def BipyramidWithAShortFourthCoordinateIsLocallyRupert : Prop :=
 
 end TreeAtAnApexEdge
 
+section StoppedWall
+
+open scoped RealInnerProductSpace
+
+/-! ## A bipyramid over a pentagon with a stopped wall -/
+
+/-- **Two rows of the ring from the views near the apices.** Vertices `x 0 … x 6`, faces `x i x (i+1) x 5` with outer normals `U i` and `x i x (i+1) x 6` with outer normals `V i` (indices of the ring `0 1 2 3 4` mod 5).
+`p`, `e`, `g` are the vectors from `x 3` to `x 5`, `x 4`, `x 6`, and `p = a (x 2 - x 3) + b e - m g`, `x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`.
+Suppose `k > J m`, the label `(1 - J) f > (1 - i) k`, `J + c ≥ 1`, `b ≥ 1` and `J (f - d) > (1 - i) (1 - c - k)`. If the image of the solid under a linear bijection `A` is not locally Rupert, then in every view `A w`
+where no face at `5` is visible and no face at `6` is hidden (weakly), `3` is at least as high as `2` and `1` is at least as high as `0`.
+
+Why: In the closed cone of these views the outline is the ring, and the rows of `PentagonalOutlineInequalities` apply. The view from `5` to `1` lies in the cone. -/
+def BipyramidRingRowsFromTheApices : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < c → 0 < d → i < J → J < 1 →
+    0 < (1 - J) * f - (1 - i) * k → J * m < k → 1 ≤ J + c → 1 ≤ b → (1 - i) * (1 - c - k) < J * (f - d) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, ¬ IsLocallyRupert (Finset.univ.image fun j => A (x j)) →
+    ∀ w : ℝ³, (∀ n, ⟪U n, w⟫ ≤ 0) → (∀ n, 0 ≤ ⟪V n, w⟫) → 0 ≤ ⟪A w, A (x 3 - x 2)⟫ ∧ 0 ≤ ⟪A w, A (x 1 - x 0)⟫
+
+/-- **The stopped wall.** Solid and letters as in `BipyramidRingRowsFromTheApices`. The numbers `H`, `s0` of the face `x 0 x 1 x 6` and `s1` of the face `x 0 x 1 x 5` are given by three equations. Suppose
+`(1 - J) f > (1 - i) k`, `b s1 < m`, `1 - f - i (a - m) < (i b - d) s1`, `b > 1`, `J + c ≥ 1`, `b (1 - i) > d (a - 1)` and `b s0 < H + m`. Let the image under `A` be not locally Rupert, let `x 2` be lower
+than `x 6` along the edge from `x 3` to `x 6`, and let `φ` be such that the view `w φ = b e - p + φ g` is perpendicular to this edge. Then, in the view `w r` with `r = min φ (H - b s0)`, the vertex `x 0` is at
+least as high as `x 6`.
+
+Why: On the way from the foot `φ` to the wall of the face `x 0 x 1 x 6`, one of five outlines has two hills or obeys a row of `PentagonalOutlineInequalities`. -/
+def BipyramidStoppedWallRow : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k →
+    0 < (1 - J) * f - (1 - i) * k → b * s1 < m → 1 - f - i * (a - m) < (i * b - d) * s1 → 1 < b → 1 ≤ J + c → 0 < b * (1 - i) - d * (a - 1) → b * s0 < H + m →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, ¬ IsLocallyRupert (Finset.univ.image fun j => A (x j)) →
+    ⟪A (x 2 - x 3), A (x 6 - x 3)⟫ < ⟪A (x 6 - x 3), A (x 6 - x 3)⟫ →
+    let w := fun r : ℝ => b • (x 4 - x 3) - (x 5 - x 3) + r • (x 6 - x 3)
+    ∀ φ : ℝ, ⟪A (w φ), A (x 6 - x 3)⟫ = 0 → 0 ≤ ⟪A (w (min φ (H - b * s0))), A (x 0 - x 6)⟫
+
+/-- **A bipyramid with a stopped wall is locally Rupert.** Hypotheses of `BipyramidStoppedWallRow`, and `k > J m`, `J (f - d) > (1 - i) (1 - c - k)`, `J (b - m) > 1 - c - k`,
+`b (J + c + k - 1) < c (a - 1 + b - m)`, and the inequality: for all `X`, `Z`, `S` with `b S = m + X - a Z`, `0 ≤ X ≤ Z < 1`, `0 < Z`, `s1 ≤ S ≤ s0`, `a Z - X < a - 1`,
+`(b J + c) a Z Y > max (c (1 - i) - d J) 0 a² Z (1 - Z) + (1 - i + d / b) b δ (1 - J X - c S - k)`, where `Y = f - (d / b) m + (d / b) (a Z - X) - (1 - i) X` and `δ = max 0 (a Z - m - (H - b s0))`.
+Then every image of the solid under a linear bijection is locally Rupert.
+
+Why: In the view along the side `x 0 x 1` two rows hold, which give `z < 1`, the height `D0` of `x 2` and `a z - x < a - 1`. The row at the view from `x 5` to `x 1` and the stopped wall together contradict the inequality. -/
+def BipyramidWithAStoppedWallIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k →
+    0 < (1 - J) * f - (1 - i) * k → b * s1 < m → 1 - f - i * (a - m) < (i * b - d) * s1 → 1 < b → 1 ≤ J + c → 0 < b * (1 - i) - d * (a - 1) → b * s0 < H + m →
+    J * m < k → (1 - i) * (1 - c - k) < J * (f - d) → 1 - c - k + J * m < J * b → b * (J + c + k - 1) < c * (a - 1 + b - m) →
+    (∀ X Z S : ℝ, b * S = m + X - a * Z → 0 ≤ X → X ≤ Z → Z < 1 → 0 < Z → s1 ≤ S → S ≤ s0 → a * Z - X < a - 1 →
+      max (c * (1 - i) - d * J) 0 * (a ^ 2 * Z * (1 - Z)) + (1 - i + d / b) * b * max 0 (a * Z - m - (H - b * s0)) * (1 - J * X - c * S - k) <
+        (b * J + c) * (a * Z * (f - d / b * m + d / b * (a * Z - X) - (1 - i) * X))) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+end StoppedWall
+
 end MinimalityExtra
