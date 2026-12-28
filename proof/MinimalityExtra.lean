@@ -14263,6 +14263,35 @@ def BipyramidWithASweepThroughAFaceIsLocallyRupert : Prop :=
     ρ * α < 1 → (1 + ρ) * (1 + ρ * w) * α * Δ ≤ (s - ρ * v) * (1 - ρ * α) * w * W →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
 
+/-- **A bipyramid with a short edge is locally Rupert.** The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of
+the faces at `5` and at `6`. The nine letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to
+`5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`, `x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. The numbers `s1` and `R` belong to the
+face `015`: its normal has the values `R`, `s1`, `1` on `p`, `e`, `g` (up to a factor). One of `m ≤ a`, `b s1 < R` is assumed.
+
+The solid is locally Rupert if it passes one of two tests, which only involve these numbers. The first one is
+`(m - b s1) (1 - i + d) ≤ (a - 1) f`. The second one is `d (m - b s1) (1 - i + d) < b² s1 (1 - i)²` together with `b s0 < H + m`, where the normal
+of the face `016` has the values `H`, `s0`, `1` on `p`, `e`, `g`. No length or angle is involved, so the conclusion holds for all linear images at once.
+
+Why: Suppose that the solid is not locally Rupert. Let `x g` be the projection of `p` on `g`. Heights along the edge `36` give `(a - 1) x ≤ m - b s1`.
+Views next to the edge `34` show that `e` is not longer than its projection on `p`: otherwise the view along `e` has one hill. With two rows of the
+outline `1 5 3 6` this gives `x (1 - i + d) > f`. That contradicts the first test. For the second test add the row of the view from `5` to `1` and the
+angle of the outline at `2`. -/
+def BipyramidWithAShortEdgeTestIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) →
+    IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) →
+    IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < d → i < J → J < 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → 0 < s1 → b * s1 < m → 1 < b → 1 ≤ J + c → J * m < k →
+    d * (a - 1) < b * (1 - i) → (1 - i) * R = f - d * s1 → b * (J + c + k - 1) < c * (a - 1 + b - m) → (1 - i) * (1 - c - k) < J * (f - d) →
+    m ≤ a ∨ b * s1 < R →
+    (m - b * s1) * (1 - i + d) ≤ (a - 1) * f ∨
+      (d * (m - b * s1) * (1 - i + d) < b ^ 2 * s1 * (1 - i) ^ 2 ∧ ∃ H s0 : ℝ, J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧ b * s0 < H + m) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
 end StoppedWall
 
 section StretchedShadow
