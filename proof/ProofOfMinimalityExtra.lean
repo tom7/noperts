@@ -392,6 +392,7 @@ public import MinimalityExtra.OneWrongSignRows
 public import MinimalityExtra.OneWrongSignCorners
 public import MinimalityExtra.DirectedCorners
 public import MinimalityExtra.ShearInThePentagon
+public import MinimalityExtra.PivotInTheQuadrilateral
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -4713,3 +4714,6 @@ theorem MinimalityExtra.threeViewsAlongEdgesForOneWrongSign : MinimalityExtra.Th
 
 /-- info: 'MinimalityExtra.locallyRupertForOneWrongSignAndTwoLevelHeights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForOneWrongSignAndTwoLevelHeights
+
+/-- info: 'MinimalityExtra.pivotInAQuadrilateral' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pivotInAQuadrilateral

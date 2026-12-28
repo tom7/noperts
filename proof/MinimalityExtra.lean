@@ -13904,6 +13904,33 @@ def LocallyRupertForOneWrongSignAndTwoLevelHeights : Prop :=
     0 < ⟪![x 3, x 4, x 5] j - ![x 0, x 1, x 2] j, V⟫ →
     IsLocallyRupert (Finset.univ.image x)
 
+/-- **A pivot motion in a quadrilateral.** The tip is `x 6`, and `x 0`, `x 1`, `x 2` are the other vertices of an octahedron with the cap on the face `x 0`, `x 1`, `x 2`; `p l = x l - x 6` and
+`x (3 + l) - x 6 = ∑ m, q l m • p m`. Let `p i`, `p j`, `p k` be independent (so `i`, `j`, `k` are different), and let `t > 0`. The view is next to `U = t • p i + p j`. There the vertices `x i`, `x k`, `x (3 + i)`,
+`x j` are meant to be the corners of the outline, and the other three points are inside it. No faces and no signs are assumed.
+
+The first conditions say that `0 < q i k < 1`, that the four corners form a convex quadrilateral (`q i i < t * (q i j + q i k - 1)`), and that `x (3 + j)` and `x (3 + k)` are strictly inside its four
+sides. The last ones are on the metric: with `A = p i - p j`, `B = p i - p k`, `C = x i - x (3 + i)`, the heights `⟪A, U⟫` and `⟪B, U⟫` are positive, and three inequalities for the velocities at the corners hold.
+
+Why: rotate and translate so that the velocity on the screen is affine in the height and the position, points from the side `x j`, `x i` into the quadrilateral and from the side `x i`, `x k` too; the three
+inequalities say that it also points inward on the two other sides. -/
+def PivotInAQuadrilateral : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ l, ![x 3, x 4, x 5] l - x 6 = ∑ m, q l m • (![x 0, x 1, x 2] m - x 6)) →
+    ∀ (i j k : Fin 3),
+    det3 (![x 0, x 1, x 2] i - x 6) (![x 0, x 1, x 2] j - x 6) (![x 0, x 1, x 2] k - x 6) ≠ 0 →
+    ∀ t : ℝ, 0 < t → 0 < q i k → q i k < 1 → q i i < t * (q i j + q i k - 1) →
+    (∀ l, l = j ∨ l = k → 0 < q l k ∧ (q l i - t * q l j) + q l k < 1 ∧
+      (t * q i j - q i i) * (q l k - 1) < (q l i - t * q l j) * (1 - q i k) ∧
+      (q i i + t * (1 - q i j)) * q l k < (q l i - t * q l j + t) * q i k) →
+    ∀ U A B C : ℝ³, U = t • (![x 0, x 1, x 2] i - x 6) + (![x 0, x 1, x 2] j - x 6) →
+    A = ![x 0, x 1, x 2] i - ![x 0, x 1, x 2] j → B = ![x 0, x 1, x 2] i - ![x 0, x 1, x 2] k →
+    C = ![x 0, x 1, x 2] i - ![x 3, x 4, x 5] i →
+    0 < ⟪A, U⟫ → 0 < ⟪B, U⟫ → ⟪B, B⟫ * ⟪A, U⟫ / ⟪B, U⟫ < ⟪A, B⟫ →
+    ∀ L M : ℝ, L = (⟪A, A⟫ * ⟪C, U⟫ / ⟪A, U⟫ - ⟪A, C⟫) / (1 + t) → M = ⟪B, C⟫ - ⟪B, B⟫ * ⟪C, U⟫ / ⟪B, U⟫ →
+    0 < M + (1 + (q i i + t * (1 - q i j)) / q i k) * L →
+    0 < M + (1 + (t * q i j - q i i) / (1 - q i k)) * L →
+    IsLocallyRupert (Finset.univ.image x)
+
 end OneWrongSign
 
 section SevenHeights
