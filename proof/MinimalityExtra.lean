@@ -13850,27 +13850,30 @@ def HeightAtADirectedCornerOfSolidThatIsNotLocallyRupert : Prop :=
     ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
     0 < ⟪![x 0, x 1, x 2] j - x 6, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i⟫
 
-/-- **The view at a directed corner.** The solid and the letters are as in `HeightAtADirectedCornerOfSolidThatIsNotLocallyRupert`. Let `n l m` be the product of the normal `G l` with `p m`, normalized
-by `n l l = 1`, let `m`, `o`, `r` be different, and let `v = x (3 + m) - x o`.
-Suppose that `n m o ≤ 0`, or that `0 ≤ n m r` and `1 ≤ q m m + q m o`. If in the direction `v` the heights of `x m`, `x (3 + r)`, `x (3 + m)` increase, then the solid is locally Rupert. The lengths
-and the angles are arbitrary.
+/-- **The view at a directed corner.** The solid and the letters are as in `HeightAtADirectedCornerOfSolidThatIsNotLocallyRupert`. Let `m`, `o`, `r` be
+different, let `g` be an outer normal of the face with only `x m` among `x 0`, `x 1`, `x 2`, and let `v = x (3 + m) - x o`. Suppose that `⟪g, v⟫ > 0`, that is,
+the face behind the corner is seen from the front. If in the direction `v` the heights of `x m`, `x (3 + r)`, `x (3 + m)` increase, then the solid is locally
+Rupert. The lengths and the angles are arbitrary.
 
-Why: These are two of the views in `ThreeViewsAlongEdgesForOneWrongSign`. There the height of `p r` also has to be positive, and by `HeightAtADirectedCornerOfSolidThatIsNotLocallyRupert` it is, if the
-solid is not locally Rupert. -/
+The condition on `g` follows from signs: Let `n l = ⟪g, x l - x 6⟫`. It holds if `n o ≤ 0`, and also if `0 ≤ n r` and `1 ≤ q m m + q m o`
+(`MinimalityExtra.DirectedCorners.guard_of_signs`, which uses `q m o < 1` and `q r m < 1`). Why: `x m` is on the face of `g`, so
+`⟪g, v⟫ = q m m * n m + q m r * n r - (1 - q m o) * n o`, where `n o < n m`, `0 < n m` and `q m o < 1`. In the first case all terms are nonnegative and the first is positive. In the second
+case `x (3 + r)` is on the face too, and `⟪g, v⟫ ≥ (1 - q m o) * (n m - n o)`.
+
+Why the solid is locally Rupert: These are two of the views in `ThreeViewsAlongEdgesForOneWrongSign`. There the height of `p r` also has to be positive, and by
+`HeightAtADirectedCornerOfSolidThatIsNotLocallyRupert` it is, if the solid is not locally Rupert. -/
 def LocallyRupertForAViewAtADirectedCorner : Prop :=
   ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
-    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
     (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
     (∀ i l, i ≠ l → q i l < 1) →
     ∀ (m o r : Fin 3), m ≠ o → m ≠ r → o ≠ r →
-    ∀ (G : Fin 3 → ℝ³),
-    (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
-    ∀ (n : Fin 3 → Fin 3 → ℝ),
-    (∀ l a, n l a = ⟪G l, ![x 0, x 1, x 2] a - x 6⟫) →
-    (∀ l, n l l = 1) →
-    n m o ≤ 0 ∨ (0 ≤ n m r ∧ 1 ≤ q m m + q m o) →
+    ∀ (g : ℝ³),
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] m) g →
     ∀ (v : ℝ³),
     v = ![x 3, x 4, x 5] m - ![x 0, x 1, x 2] o →
+    0 < ⟪g, v⟫ →
     ⟪![x 0, x 1, x 2] m - x 6, v⟫ < ⟪![x 3, x 4, x 5] r - x 6, v⟫ →
     ⟪![x 3, x 4, x 5] r - x 6, v⟫ < ⟪![x 3, x 4, x 5] m - x 6, v⟫ →
     IsLocallyRupert (Finset.univ.image x)

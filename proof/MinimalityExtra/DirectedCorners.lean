@@ -5,11 +5,14 @@ public import MinimalityExtra.OneWrongSignCorners
 /-!
 # Views at directed corners for the type of the Septopert
 
-The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. Let `p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m`, with `q i l < 1` for `i ≠ l`.
+The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. Let `p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m`,
+with `q i l < 1` for `i ≠ l`.
 
 - `height_aux`: the inequality of the height lemma, for numbers.
 - `heightAtADirectedCorner`: if the solid is not locally Rupert, then `p j` has a positive height in the direction `x (3 + k) - x i`.
-- `viewAtADirectedCorner`: the view along `x (3 + m) - x o` needs only two comparisons of heights.
+- `locallyRupertForAViewAtADirectedCorner`: if the face behind the corner sees the view along `x (3 + m) - x o` from the front, the view needs only two
+  comparisons of heights.
+- `guard_of_signs`: the face behind the corner sees the view from the front, under conditions on signs.
 - `exchange`: under some linear relations between the coordinates, the view at the corner `x (3 + i) - x j` follows from the heights in two other directions.
 -/
 
@@ -21,7 +24,8 @@ namespace MinimalityExtra.DirectedCorners
 
 open TipPiercing Below AcuteBase OneWrongSign
 
-/-- **The height lemma for numbers.** Here `M`, `K` are the squared lengths of `p j`, `p k`, the numbers `-u`, `-w` are the products of `p j` with `p i`, `p k`, and `l`, `s`, `t` are the coordinates of `x (3 + k)`. -/
+/-- **The height lemma for numbers.** Here `M`, `K` are the squared lengths of `p j`, `p k`, the numbers `-u`, `-w` are the products of `p j` with `p i`, `p k`,
+and `l`, `s`, `t` are the coordinates of `x (3 + k)`. -/
 theorem height_aux {M K u w l s t : ℝ} (M0 : 0 < M) (u0 : 0 ≤ u) (l1 : l < 1) (sig : 0 < l + s - 1) (t0 : 0 < t)
     (side : t * (K + M + 2 * w) ≤ (t + (l + s - 1)) * (M + w)) (cs : w ^ 2 ≤ M * K) : 0 < s * M + (1 - l) * u - t * w := by
   by_contra h
@@ -69,30 +73,79 @@ theorem _root_.MinimalityExtra.heightAtADirectedCornerOfSolidThatIsNotLocallyRup
 
 /-- The view at a directed corner. -/
 theorem _root_.MinimalityExtra.locallyRupertForAViewAtADirectedCorner : LocallyRupertForAViewAtADirectedCorner := by
-  intro x q faces hq B m o r hmo hmr hor G hG n hn one c v hv h1 h2
+  intro x q faces hq B m o r hmo hmr hor g hg v hv guard h1 h2
   by_contra hN
   have J := heightAtADirectedCornerOfSolidThatIsNotLocallyRupert x q faces hq B hN o r m hor hmr.symm hmo.symm
   rw [← hv] at J
-  apply hN
-  rcases c with s | ⟨s, s1⟩
-  · exact threeCorners x q faces hq o r m hor hmr.symm hmo.symm G hG n hn one v _ _ hv rfl rfl (Or.inl ⟨B m o hmo, B r m hmr.symm, s, J, h1, h2⟩)
-  · exact threeCorners x q faces hq r m o hmr.symm hmo hor.symm G hG n hn one _ v _ rfl hv rfl (Or.inr (Or.inl ⟨B m o hmo, s1, s, J, h1, h2⟩))
+  exact hN (second_corner x q faces hq r m o hmr.symm hmo hor.symm (B m o hmo) g hg v hv guard J h1 h2)
 
-/-- **The exchange.** Let `J = x (3 + i) - x j`, `W = x (3 + k) - x i`, `V = x (3 + j) - x k`. The first three relations say that `J = α V + β (x (3 + j) - x (3 + k)) - κ p i`,
+/-- **The face behind a directed corner is seen from the front** if the product of its normal `g` with `x o - x 6` is not positive, or if the product with `x r
+- x 6` is not negative and
+`1 ≤ q m m + q m o`. -/
+theorem guard_of_signs (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
+    (faces : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m)
+    (hq : ∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6))
+    (m o r : Fin 3) (hmo : m ≠ o) (hmr : m ≠ r) (hor : o ≠ r) (b : q m o < 1) (b' : q r m < 1)
+    (g : ℝ³) (hg : IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] m) g)
+    (signs : ⟪g, ![x 0, x 1, x 2] o - x 6⟫ ≤ 0 ∨ (0 ≤ ⟪g, ![x 0, x 1, x 2] r - x 6⟫ ∧ 1 ≤ q m m + q m o)) :
+    0 < ⟪g, ![x 3, x 4, x 5] m - ![x 0, x 1, x 2] o⟫ := by
+  obtain ⟨t, f, g', H⟩ := exists_solid (nine_of_ten faces) hq
+  have h0 : m = 0 → IsOuterNormal x {0, 4, 5} g := fun e => by subst e; exact hg
+  have h1 : m = 1 → IsOuterNormal x {1, 3, 5} g := fun e => by subst e; exact hg
+  have h2 : m = 2 → IsOuterNormal x {2, 3, 4} g := fun e => by subst e; exact hg
+  have pos : 0 < ⟪g, ![x 0, x 1, x 2] m - x 6⟫ := by
+    fin_cases m
+    · simpa using less (h0 rfl) (i := 0) (j := 6) (by decide) (by decide)
+    · simpa using less (h1 rfl) (i := 1) (j := 6) (by decide) (by decide)
+    · simpa using less (h2 rfl) (i := 2) (j := 6) (by decide) (by decide)
+  have no : ⟪g, ![x 0, x 1, x 2] o - x 6⟫ < ⟪g, ![x 0, x 1, x 2] m - x 6⟫ := by
+    fin_cases m <;> fin_cases o <;> first
+      | exact absurd rfl hmo
+      | exact less (h0 rfl) (by decide) (by decide)
+      | exact less (h1 rfl) (by decide) (by decide)
+      | exact less (h2 rfl) (by decide) (by decide)
+  have e : ⟪g, ![x 3, x 4, x 5] m - ![x 0, x 1, x 2] o⟫ = q m m * ⟪g, ![x 0, x 1, x 2] m - x 6⟫ + q m r * ⟪g, ![x 0, x 1, x 2] r - x 6⟫
+      - (1 - q m o) * ⟪g, ![x 0, x 1, x 2] o - x 6⟫ := by
+    rw [← sub_sub_sub_cancel_right (![x 3, x 4, x 5] m) (![x 0, x 1, x 2] o) (x 6), inner_sub_right, hq m, sum_three' _ hmo hor hmr]
+    simp only [inner_add_right, real_inner_smul_right]
+    ring
+  have on : ∀ (s : Finset (Fin 7)), IsOuterNormal x s g → ∀ a c : Fin 7, a ∈ s → c ∈ s → ⟪g, x a - x c⟫ = 0 := fun s h a c ha hc => by
+    rw [inner_sub_right, (h c hc a).1 ha, sub_self]
+  rw [e]
+  rcases signs with no0 | ⟨nr, s1⟩
+  · have inc : ⟪g, ![x 3, x 4, x 5] r - ![x 0, x 1, x 2] m⟫ = 0 := by
+      fin_cases m <;> fin_cases r <;> first
+        | exact absurd rfl hmr
+        | exact on _ (h0 rfl) _ _ (by decide) (by decide)
+        | exact on _ (h1 rfl) _ _ (by decide) (by decide)
+        | exact on _ (h2 rfl) _ _ (by decide) (by decide)
+    rw [← sub_sub_sub_cancel_right (![x 3, x 4, x 5] r) (![x 0, x 1, x 2] m) (x 6), inner_sub_right, hq r, sum_three' _ hmo hor hmr] at inc
+    simp only [inner_add_right, real_inner_smul_right] at inc
+    have nr : 0 ≤ ⟪g, ![x 0, x 1, x 2] r - x 6⟫ := by
+      refine (pos_of_mul_pos_right (a := q r r) ?_ (H.nums.pos r r).le).le
+      linarith only [inc, mul_pos (sub_pos.2 b') pos, mul_nonpos_of_nonneg_of_nonpos (H.nums.pos r o).le no0]
+    linarith only [mul_pos (H.nums.pos m m) pos, mul_nonneg (H.nums.pos m r).le nr, mul_nonpos_of_nonneg_of_nonpos (sub_pos.2 b).le no0]
+  · linarith only [mul_pos (sub_pos.2 b) (sub_pos.2 no), mul_nonneg (H.nums.pos m r).le nr, mul_le_mul_of_nonneg_right s1 pos.le]
+
+/-- **The exchange.** Let `J = x (3 + i) - x j`, `W = x (3 + k) - x i`, `V = x (3 + j) - x k`. The first three relations say that `J = α V + β (x (3 + j) - x (3
++ k)) - κ p i`,
 and the next three that `x (3 + i) - x (3 + k) = λ W - μ V + ν p k`.
 The heights `D`, `E`, `S` in the directions `W` and `V` then give the two comparisons for the view along `J`.
 
 Why: With `B = ⟨J, W⟩` the first identity gives `B > 0`, and the second one gives `⟨x (3 + i) - x (3 + k), J⟩ > 0` by the height lemma. -/
 theorem exchange (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
-    (faces : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m)
+    (faces : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m)
     (hq : ∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6))
     (B : ∀ i l, i ≠ l → q i l < 1) (i j k : Fin 3) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
-    (G : Fin 3 → ℝ³) (hG : ∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l))
-    (n : Fin 3 → Fin 3 → ℝ) (hn : ∀ l a, n l a = ⟪G l, ![x 0, x 1, x 2] a - x 6⟫) (one : ∀ l, n l l = 1)
-    (corner : n i j ≤ 0 ∨ (0 ≤ n i k ∧ 1 ≤ q i i + q i j))
+    (m : ℝ³) (hm : IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) m)
+    (corner : 0 < ⟪m, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j⟫)
     (α β κ lam μ ν : ℝ) (α0 : 0 < α) (β0 : 0 ≤ β) (κ0 : 0 ≤ κ) (lam0 : 0 ≤ lam) (μ0 : 0 ≤ μ) (ν0 : 0 ≤ ν) (lamnu : 0 < lam + ν)
-    (eα1 : q i i = α * q j i + β * (q j i - q k i) - κ) (eα2 : q i j - 1 = α * q j j + β * (q j j - q k j)) (eα3 : q i k = α * (q j k - 1) + β * (q j k - q k k))
-    (el1 : q i i - q k i = lam * (q k i - 1) - μ * q j i) (el2 : q i j - q k j = lam * q k j - μ * q j j) (el3 : q i k - q k k = lam * q k k - μ * (q j k - 1) + ν)
+    (eα1 : q i i = α * q j i + β * (q j i - q k i) - κ) (eα2 : q i j - 1 = α * q j j + β * (q j j - q k j))
+      (eα3 : q i k = α * (q j k - 1) + β * (q j k - q k k))
+    (el1 : q i i - q k i = lam * (q k i - 1) - μ * q j i) (el2 : q i j - q k j = lam * q k j - μ * q j j)
+      (el3 : q i k - q k k = lam * q k k - μ * (q j k - 1) + ν)
     (D : 0 < ⟪![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k⟫)
     (E : ⟪![x 3, x 4, x 5] k - ![x 3, x 4, x 5] j, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i⟫ ≤ 0)
     (S : ⟪![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k⟫ ≤ 0) : IsLocallyRupert (Finset.univ.image x) := by
@@ -138,7 +191,7 @@ theorem exchange (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ)
     rcases lt_or_eq_of_le lam0 with l | l
     · linarith only [mul_pos l BW, hmS, mul_nonneg ν0 hR.le]
     · rw [← l]; linarith only [hmS, mul_pos (show 0 < ν by linarith only [l, lamnu]) hR]
-  refine hN (locallyRupertForAViewAtADirectedCorner x q faces hq B i j k hij hik hjk G hG n hn one corner _ rfl ?_ ?_)
+  refine hN (locallyRupertForAViewAtADirectedCorner x q faces hq B i j k hij hik hjk m hm _ rfl corner ?_ ?_)
   · rw [← sub_pos, ← inner_sub_left, ← e, real_inner_comm]; exact BW
   · rw [← sub_pos, ← inner_sub_left, ← e']; exact CJ
 
