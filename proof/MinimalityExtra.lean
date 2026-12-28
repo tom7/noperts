@@ -14028,6 +14028,38 @@ def BipyramidWithAStoppedWallIsLocallyRupert : Prop :=
         (b * J + c) * (a * Z * (f - d / b * m + d / b * (a * Z - X) - (1 - i) * X))) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
 
+/-- **A bipyramid with a stopped wall and a good shape is locally Rupert.** Solid, letters and hypotheses as in
+`BipyramidWithAStoppedWallIsLocallyRupert`, but the inequality for all `X`, `Z`, `S` is replaced by inequalities for the shape.
+Let `R` be given by `(1 - i) R = f - d s1`, let `S = H + m - b s0` and `n = m - b s1`, and let `h0 = max 0 (m - b s0)`.
+If `c (1 - i) ≥ d J`, suppose that `K b max (a h) (S (a - 1)) < (b (1 - i) + d) S ((a - 1) (b (1 - k) - c m) + (c (a - 1) - b J) h)`
+for `h = h0` and `h = n`, where `K = (c (1 - i) - d J) (a - R - m + b s1) - (R - 1) (b (1 - i) + d)`.
+If `c (1 - i) < d J`, suppose that
+`J max 0 (a - S) (R - H + b (s0 - s1)) (a - 1) (b (1 - i) + d) < a (b J + c) (1 - i) ((a - 1) R - m + b s1)`.
+Then every image of the solid under a linear bijection is locally Rupert.
+
+Why: Put `x = X`, `t = a Z`, `h = t - x`. The difference of the two sides of the inequality for `X`, `Z`, `S` is smallest where `x` is as
+large as possible, `x = h / (a - 1)`. On this boundary it is concave in `h` or monotone, so the two ends `h0`, `n` are enough. For
+`c (1 - i) < d J` each side is estimated separately. -/
+def BipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 R : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k →
+    0 < (1 - J) * f - (1 - i) * k → b * s1 < m → 1 - f - i * (a - m) < (i * b - d) * s1 → 1 < b → 1 ≤ J + c → 0 < b * (1 - i) - d * (a - 1) → b * s0 < H + m →
+    J * m < k → (1 - i) * (1 - c - k) < J * (f - d) → 1 - c - k + J * m < J * b → b * (J + c + k - 1) < c * (a - 1 + b - m) →
+    (1 - i) * R = f - d * s1 →
+    (d * J ≤ c * (1 - i) → ∀ h : ℝ, h = max 0 (m - b * s0) ∨ h = m - b * s1 →
+      ((c * (1 - i) - d * J) * (a - R - m + b * s1) - (R - 1) * (b * (1 - i) + d)) * b * max (a * h) ((H + m - b * s0) * (a - 1)) <
+        (b * (1 - i) + d) * (H + m - b * s0) * ((a - 1) * (b * (1 - k) - c * m) + (c * (a - 1) - b * J) * h)) →
+    (c * (1 - i) < d * J →
+      J * max 0 (a - (H + m - b * s0)) * (R - H + b * (s0 - s1)) * ((a - 1) * (b * (1 - i) + d)) <
+        a * (b * J + c) * ((1 - i) * ((a - 1) * R - m + b * s1))) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
 end StoppedWall
 
 end MinimalityExtra

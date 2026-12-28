@@ -386,6 +386,7 @@ public import MinimalityExtra.TipQuadrilateralRows
 public import MinimalityExtra.FoldSeven
 public import MinimalityExtra.TreeAtAnApexEdge
 public import MinimalityExtra.StoppedWall
+public import MinimalityExtra.StoppedWallShape
 public import MinimalityExtra.PolarChain
 public import MinimalityExtra.OneWrongSignRows
 public import MinimalityExtra.OneWrongSignCorners
@@ -4689,3 +4690,9 @@ theorem MinimalityExtra.threeViewsAlongEdgesForOneWrongSign : MinimalityExtra.Th
 
 /-- info: 'ExchangedAxes.Example.isRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms ExchangedAxes.Example.isRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert
+
+/-- info: 'MinimalityExtra.StoppedWallShape.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.StoppedWallShape.ex_isLocallyRupert
