@@ -13392,4 +13392,198 @@ def AffineMapWithTwoSquaresIsRupert : Prop :=
 
 end FourDimensions
 
+section OneWrongSign
+
+open scoped RealInnerProductSpace
+
+/-- **The rows from the quadrilaterals next to the tip.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with the nine faces other than `x 3`, `x 4`, `x 5`. The numbers `q i j` are the coordinates of `x 3`, `x 4`, `x 5` from the tip, in the basis of the
+three edges `p j = x j - x 6` at the tip. The faces `x 0`, `x 4`, `x 5` and `x 1`, `x 3`, `x 5` and `x 2`, `x 3`, `x 4` each have one vertex next to the tip. Let `g l` be the normal of the one with `x l`, with `⟨g l, p l⟩ = 1`. The number `n l m` is `⟨g l, p m⟩`. The hypotheses
+`n l l = 1` and `∑ m, q j m * n l m = 1` for `j ≠ l` say exactly this, so `n` depends only on `q`. Suppose that the solid is not locally Rupert, that `j`, `k` and `i` are different, and that `n j i` and `n k i` are positive. Let `w = p i - s • p j - t • p k` with `s, t ≥ 0`, where
+`w` has no negative product with `g j` and with `g k`. Then `p j` is not above the tip in the direction `w`, and it is not higher than the vertex `x (3 + i)`.
+
+Why: Near such a `w` there are views whose shadow has the four corners `x 6`, `x j`, `x (3 + i)`, `x k`, and there the corners `x 6` and `x (3 + i)` are on one diagonal. A solid which is not locally Rupert has alternating heights at every shadow with four corners. Take the limit. -/
+def QuadrilateralRowsNextToTheTipOfSolidThatIsNotLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q n : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ l, n l l = 1) → (∀ l j, j ≠ l → ∑ m, q j m * n l m = 1) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → 0 < n j i → 0 < n k i → ∀ (s t : ℝ) (w : ℝ³), 0 ≤ s → 0 ≤ t → 0 ≤ n j i - s - t * n j k → 0 ≤ n k i - s * n k j - t →
+      w = (![x 0, x 1, x 2] i - x 6) - s • (![x 0, x 1, x 2] j - x 6) - t • (![x 0, x 1, x 2] k - x 6) →
+      ⟪![x 0, x 1, x 2] j - x 6, w⟫ ≤ 0 ∧ ⟪![x 0, x 1, x 2] j - x 6, w⟫ ≤ ⟪![x 3, x 4, x 5] i - x 6, w⟫
+
+/-- **Locally Rupert, by three rows from quadrilaterals next to the tip.** The solid is as in `QuadrilateralRowsNextToTheTipOfSolidThatIsNotLocallyRupert`, with all ten faces, and `q i l < 1` for `i ≠ l`. One of the six products `n` off the diagonal may be negative: take `i`, `j`, `k` such that
+`n i j` is that one. No condition on `n i j` or `n k j` is needed. Suppose that `n j i`, `n k i`, `n j k`, `n i k` are positive, that `n k i * n j k ≤ n j i` and `n j i * n k j ≤ n k i`, and the last inequality, with `z = min (n i k) (n j k / n j i)`, `A = q k k / (q i k * n k i)`,
+`Δ = q k i * z - q i i * A` and `l = (1 - q k j) * z - (1 - q i j) * A`. Then the solid is locally Rupert. The lengths and the angles are arbitrary. So this is a condition on the nine numbers `q` alone. The last inequality holds if `0 ≤ l` and `0 < Δ`.
+
+The sums `q i i + q i j` may all be at least `1`, so `LocallyRupertForTwoCoordinatesWithSumBelowOne` does not contain this. An example is given by the rows `(1/4, 17/20, 4/5)`, `(37/50, 2/5, 16/25)`, `(49/50, 4/5, 1/5)`, with `i = 0`, `j = 1`, `k = 2`; here `n 0 1 < 0`.
+For the SeptopertM18 all six products are `17/86`, the other hypotheses hold, and the last inequality fails, because `Δ < 0`.
+
+Why: Suppose that the solid is not locally Rupert. Then the angles at the tip are not acute. Take the rows of `QuadrilateralRowsNextToTheTipOfSolidThatIsNotLocallyRupert` at the three directions `p i - n k i • p k`, `p k - z • p i` and `p i - n j i • p j`. A combination with positive factors
+of the three rows has no terms with the squared lengths of `p j`, `p k`. The product of `p i`, `p k` cancels too. The altitudes in the face with the edges to `x i` and `x k` bound the product of `p i`, `p j` by the squared length of `p i` (`AltitudeForCoordinatesBelowOneAtAnyMetric`).
+With the last inequality the combination is negative. -/
+def LocallyRupertForThreeQuadrilateralRowsAtTheTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q n : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) → (∀ l, n l l = 1) → (∀ l j, j ≠ l → ∑ m, q j m * n l m = 1) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → 0 < n j i → 0 < n k i → 0 < n j k → 0 < n i k → n k i * n j k ≤ n j i → n j i * n k j ≤ n k i →
+      ∀ z A Δ l : ℝ, z = min (n i k) (n j k / n j i) → A = q k k / (q i k * n k i) → Δ = q k i * z - q i i * A → l = (1 - q k j) * z - (1 - q i j) * A →
+      max 0 (-l) * min ((q i i + q i k - 1) / q i j) ((q k i + q k k - 1) / q k j) < Δ → IsLocallyRupert (Finset.univ.image x)
+
+/-- The inequalities for the multiplier `B` and the triple `(α, β, γ)` in `OneSplitForOneWrongSign`. The letters are `r = q j i`, `d = q j j`, `e = q j k`, `l = q k i`, `s = q k j`, `t = q k k`. -/
+noncomputable def OneSplitTest (r d e l s t τ μ L b α β γ B : ℝ) : Prop :=
+  let A := (γ * μ + B * t) / (L * e)
+  let N := -α + β * τ + B * b * (1 - s) - A * (1 - r)
+  0 ≤ B ∧ 0 ≤ A ∧ α * τ ≤ b * l * B ∧ 0 ≤ -α * μ - γ * τ + B * (l - b * t) + A * (1 - r) * L ∧ 0 ≤ γ - β * μ - B * (1 - s) + A * (e - L * d) ∧
+    0 < β - A * d ∧ 0 < β - A * d + (t + s - 1) / l * N
+
+/-- **A pentagon view for the type of the Septopert.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. Let `p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m`, and let `i`, `j`, `k` be different. The view is along
+`u = p j - τ • p i + μ • p k`, where `(1 - q k i) / q k j ≤ τ ≤ 1` and `μ (q k i + q k j - 1) = q k k (1 - τ)`. Suppose that the outer normals of the faces `G j`, `G k` next to the tip and of the face away from the tip have a positive product with `u`, and that `G i` does not.
+If the height of `x j` over the tip is positive and the heights of `x k`, `x (3 + j)`, `x (3 + k)` increase, then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+Why: The outline has the corners `x j`, `x (3 + k)`, `x (3 + j)`, `x k`, `x 6`, and the heights have one hill. -/
+def ViewNextToAnEdgeForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ (i j k : Fin 3),
+    i ≠ j →
+    j ≠ k →
+    i ≠ k →
+    q k i < 1 →
+    ∀ (τ μ : ℝ),
+    1 - q k i ≤ τ * q k j →
+    τ ≤ 1 →
+    μ * (q k i + q k j - 1) = q k k * (1 - τ) →
+    ∀ (u : ℝ³),
+    u = (![x 0, x 1, x 2] j - x 6) - τ • (![x 0, x 1, x 2] i - x 6) + μ • (![x 0, x 1, x 2] k - x 6) →
+    ∀ (G : Fin 3 → ℝ³),
+    (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    ∀ (h : ℝ³),
+    IsOuterNormal x {3, 4, 5} h →
+    ⟪G i, u⟫ ≤ 0 →
+    0 < ⟪G j, u⟫ →
+    0 < ⟪G k, u⟫ →
+    0 < ⟪h, u⟫ →
+    0 < ⟪![x 0, x 1, x 2] j - x 6, u⟫ →
+    ⟪![x 0, x 1, x 2] k - x 6, u⟫ < ⟪![x 3, x 4, x 5] j - x 6, u⟫ →
+    ⟪![x 3, x 4, x 5] j - x 6, u⟫ < ⟪![x 3, x 4, x 5] k - x 6, u⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **The view along an edge from the base to the cap.** The solid is as in `ViewNextToAnEdgeForOneWrongSign`, and `u = x (3 + k) - x i`, which is the end `τ = (1 - q k i) / q k j` of the interval. Then the only condition on the normals is that the normal of the face with only `x k`
+does not have a positive product with `p i`, and the only conditions on the coordinates are `q k i < 1` and `q j k < 1`. -/
+def ViewAlongAnEdgeForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ (i j k : Fin 3),
+    i ≠ j →
+    j ≠ k →
+    i ≠ k →
+    q k i < 1 →
+    q j k < 1 →
+    ∀ (m : ℝ³),
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) m →
+    ⟪m, ![x 0, x 1, x 2] i - x 6⟫ ≤ 0 →
+    ∀ (u : ℝ³),
+    u = ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i →
+    0 < ⟪![x 0, x 1, x 2] j - x 6, u⟫ →
+    ⟪![x 0, x 1, x 2] k - x 6, u⟫ < ⟪![x 3, x 4, x 5] j - x 6, u⟫ →
+    ⟪![x 3, x 4, x 5] j - x 6, u⟫ < ⟪![x 3, x 4, x 5] k - x 6, u⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **The row of a quadrilateral view.** The solid is as in `ViewNextToAnEdgeForOneWrongSign` (the face away from the tip is not needed). It is not locally Rupert, `a`, `b`, `c` are different, and `u = p a - s • p c` with `0 < s`. If the normals of the faces with only `x b` and only `x c`
+have a positive product with `p a` and a nonnegative product with `u`, then in the direction `u` the vertex `x b` is not higher than `x (3 + a)` and not higher than the tip.
+
+Why: In the views `p a - e • p b - f • p c` next to `u`, the outline is the quadrilateral `x 6`, `x b`, `x (3 + a)`, `x c`, and the heights must alternate. -/
+def RowOfAQuadrilateralView : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ (a b c : Fin 3),
+    a ≠ b →
+    b ≠ c →
+    a ≠ c →
+    ∀ (s : ℝ),
+    0 < s →
+    ∀ (G : Fin 3 → ℝ³),
+    (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    0 < ⟪G b, ![x 0, x 1, x 2] a - x 6⟫ →
+    0 < ⟪G c, ![x 0, x 1, x 2] a - x 6⟫ →
+    ∀ (u : ℝ³),
+    u = (![x 0, x 1, x 2] a - x 6) - s • (![x 0, x 1, x 2] c - x 6) →
+    0 ≤ ⟪G b, u⟫ →
+    0 ≤ ⟪G c, u⟫ →
+    ⟪![x 0, x 1, x 2] b - x 6, u⟫ ≤ ⟪![x 3, x 4, x 5] a - x 6, u⟫ ∧ ⟪![x 0, x 1, x 2] b - x 6, u⟫ ≤ 0
+
+/-- **One split.** The solid is as in `ViewNextToAnEdgeForOneWrongSign`, with `q i l < 1` for `i ≠ l`. Let `n l m` be the product of the normal `G l` with `p m`, normalized by `n l l = 1`. Suppose `n k i ≤ 0 < n j k` and take `L`, `b` as stated. The view is
+`p j - τ • p i + μ • p k`. If there are multipliers `B₁`, `B₂` that pass `OneSplitTest` for the two triples, then the solid is locally Rupert. The lengths and the angles are arbitrary: the tests are linear inequalities in `B`.
+
+Why: The rows of two quadrilateral views and of one altitude give nonnegative functions of the Gram matrix of `p`. The tests say that these and the signs of its entries prove that the heights of `x k`, `x (3 + j)`, `x (3 + k)` increase in the view. The height of `x j` is positive. -/
+def OneSplitForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3),
+    i ≠ j →
+    j ≠ k →
+    i ≠ k →
+    ∀ (G : Fin 3 → ℝ³),
+    (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    ∀ (n : Fin 3 → Fin 3 → ℝ),
+    (∀ l m, n l m = ⟪G l, ![x 0, x 1, x 2] m - x 6⟫) →
+    (∀ l, n l l = 1) →
+    n k i ≤ 0 →
+    0 < n j k →
+    ∀ (L b : ℝ),
+    0 < L →
+    L ≤ n k j →
+    L * n i k ≤ n i j →
+    0 < b →
+    b ≤ n i k →
+    b * n j i ≤ n j k →
+    ∀ (τ μ : ℝ),
+    1 - q k i ≤ τ * q k j →
+    τ ≤ 1 →
+    μ * (q k i + q k j - 1) = q k k * (1 - τ) →
+    ∀ (h : ℝ³),
+    IsOuterNormal x {3, 4, 5} h →
+    0 < ⟪h, (![x 0, x 1, x 2] j - x 6) - τ • (![x 0, x 1, x 2] i - x 6) + μ • (![x 0, x 1, x 2] k - x 6)⟫ →
+    ∀ (B₁ B₂ : ℝ),
+    OneSplitTest (q j i) (q j j) (q j k) (q k i) (q k j) (q k k) τ μ L b (q j i) (q j j) (1 - q j k) B₁ →
+    OneSplitTest (q j i) (q j j) (q j k) (q k i) (q k j) (q k k) τ μ L b (q k i - q j i) (q k j - q j j) (q j k - q k k) B₂ →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **One split, for the view along the edge from `x i` to `x (3 + k)`.** This is `OneSplitForOneWrongSign` at `τ = (1 - q k i) / q k j`. No condition on the face away from the tip is needed. -/
+def OneSplitAlongAnEdgeForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3),
+    i ≠ j →
+    j ≠ k →
+    i ≠ k →
+    ∀ (G : Fin 3 → ℝ³),
+    (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    ∀ (n : Fin 3 → Fin 3 → ℝ),
+    (∀ l m, n l m = ⟪G l, ![x 0, x 1, x 2] m - x 6⟫) →
+    (∀ l, n l l = 1) →
+    n k i ≤ 0 →
+    0 < n j k →
+    ∀ (L b : ℝ),
+    0 < L →
+    L ≤ n k j →
+    L * n i k ≤ n i j →
+    0 < b →
+    b ≤ n i k →
+    b * n j i ≤ n j k →
+    ∀ (B₁ B₂ : ℝ),
+    OneSplitTest (q j i) (q j j) (q j k) (q k i) (q k j) (q k k) ((1 - q k i) / q k j) (q k k / q k j) L b (q j i) (q j j) (1 - q j k) B₁ →
+    OneSplitTest (q j i) (q j j) (q j k) (q k i) (q k j) (q k k) ((1 - q k i) / q k j) (q k k / q k j) L b (q k i - q j i) (q k j - q j j) (q j k - q k k) B₂ →
+    IsLocallyRupert (Finset.univ.image x)
+
+end OneWrongSign
+
 end MinimalityExtra
