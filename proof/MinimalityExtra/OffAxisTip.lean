@@ -3,6 +3,7 @@ module
 public import MinimalityExtra.ContactMirror
 public import MinimalityExtra.TwoShears
 public import MinimalityExtra.EdgeWall
+public import MinimalityExtra.RightAngledComparison
 
 /-!
 # A tip off the axis
@@ -15,6 +16,10 @@ The six vertices are the unit vectors `e₀`, `e₁`, `e₂` and the points `(d,
 - `under_exchanged`: if `T 0 < T 1`, then the mirror image of `T` in the plane between `e₀` and `e₁` is strictly inside the shadow.
 - `under_tip`: a tip closer to `e₀` is itself strictly inside.
 - `tipOffTheAxisIsRupert`, `tipAwayFromTheApexIsLocallyRupert`, `nopertOverSixSymmetricVerticesIsSymmetric`: the theorems.
+- `tipWithSmallNegativeCoordinatesIsRupert`: the exchange also works if coordinates of `T` are negative, within explicit
+  bounds.
+- `nopertOverSixSymmetricVerticesHasItsTipOnTheAxis`: for a solid with the ten faces and positive normals of the type of the
+  Septopert, these bounds hold if one coordinate of the tip is negative.
 -/
 
 @[expose] public section
@@ -269,7 +274,9 @@ theorem six {d x : ℝ} (hb : 0 < b) (hb1 : b < 1 / 2) (hdx : d < x) (hxd : x < 
 
 /-- **The exchanged tip is strictly inside.** -/
 theorem under_exchanged (hb : 0 < b) (h1 : b < 1 / 2) (hV : (interior (convexHull ℝ (V : Set ℝ³))).Nonempty) (v0 : !₂[1, 0, 0] ∈ V) (v1 : !₂[0, 1, 0] ∈ V) (v2 : !₂[0, 0, 1] ∈ V)
-    {T : ℝ³} (hT : T ∈ V) (h0 : ∀ i, 0 ≤ T i) (hs : T 0 + T 1 + T 2 < 1) (h01 : T 0 < T 1) : Under V (view b 0) !₂[T 1, T 0, T 2] := by
+    {T : ℝ³} (hT : T ∈ V) (hs : T 0 + T 1 + T 2 < 1) (hi : 0 < 2 * (1 - b) * T 0 + (1 - T 0 - T 1 - T 2))
+    (hk : 0 < 2 * (1 - b) * T 2 + (1 - T 0 - T 1 - T 2)) (hij : 0 < 2 * (1 - b) * (T 0 + T 1) + (1 - 2 * b) * (1 - T 0 - T 1 - T 2))
+    (h01 : T 0 < T 1) : Under V (view b 0) !₂[T 1, T 0, T 2] := by
   have b1 : 0 < 1 - b := by linarith
   obtain ⟨a0, a1, a2, e, eX, eY, e0, e1, e2⟩ := unit_coords h1 T
   obtain ⟨n, hn⟩ : ∃ n, n = (1 - T 0 - T 1 - T 2) * (1 / (2 * (1 - b))) := ⟨_, rfl⟩
@@ -277,18 +284,26 @@ theorem under_exchanged (hb : 0 < b) (h1 : b < 1 / 2) (hV : (interior (convexHul
   have ek : (1 - T 0 - T 1 - T 2) * (b / (1 - b)) = 2 * b * n := by rw [hn]; field_simp
   rw [ek] at e0
   rw [← hn] at e1 e2
-  have t0 := h0 0
-  have t2 := h0 2
-  have p1 : 0 < T 1 + n := by linarith only [h01, n0, t0]
+  have en : n * (2 * (1 - b)) = 1 - T 0 - T 1 - T 2 := by rw [hn]; field_simp
+  have t0 : 0 < T 0 + n := by
+    refine pos_of_mul_pos_left (b := 2 * (1 - b)) ?_ (by linarith)
+    linear_combination hi - en
+  have t2 : 0 < T 2 + n := by
+    refine pos_of_mul_pos_left (b := 2 * (1 - b)) ?_ (by linarith)
+    linear_combination hk - en
+  have t01 : 0 < T 1 + T 0 + n * (1 - 2 * b) := by
+    refine pos_of_mul_pos_left (b := 2 * (1 - b)) ?_ (by linarith)
+    linear_combination hij - (1 - 2 * b) * en
+  have p1 : 0 < T 1 + n := by linarith only [h01, t0]
   have hU : (T 0 + n) / (T 1 + n) * (T 1 + n) = T 0 + n := div_mul_cancel₀ _ p1.ne'
-  have U0 : 0 < (T 0 + n) / (T 1 + n) := div_pos (by linarith only [n0, t0]) p1
+  have U0 : 0 < (T 0 + n) / (T 1 + n) := div_pos t0 p1
   have U1 : (T 0 + n) / (T 1 + n) < 1 := (div_lt_one p1).2 (by linarith only [h01])
   have hR : 0 < T 1 - 2 * b * n - (T 0 + n) / (T 1 + n) * (T 0 - 2 * b * n) := by
     refine pos_of_mul_pos_left (b := T 1 + n) ?_ p1.le
     have : (T 1 - 2 * b * n - (T 0 + n) / (T 1 + n) * (T 0 - 2 * b * n)) * (T 1 + n) = (T 1 - T 0) * (T 1 + T 0 + n * (1 - 2 * b)) := by
       linear_combination (-(T 0 - 2 * b * n)) * hU
     rw [this]
-    exact mul_pos (by linarith only [h01]) (by linarith only [h01, t0, mul_pos n0 (show 0 < 1 - 2 * b by linarith only [h1])])
+    exact mul_pos (by linarith only [h01]) t01
   have ev : ∀ᶠ q in 𝓝 ((T 0 + n) / (T 1 + n)), 0 < T 1 - 2 * b * n - q * (T 0 - 2 * b * n) := by
     have : Continuous fun q : ℝ => T 1 - 2 * b * n - q * (T 0 - 2 * b * n) := by fun_prop
     exact this.continuousAt.eventually (lt_mem_nhds hR)
@@ -300,7 +315,7 @@ theorem under_exchanged (hb : 0 < b) (h1 : b < 1 / 2) (hV : (interior (convexHul
     · exact q2
     · simpa [e0] using q1
     · simpa [e1] using q4
-    · have : 0 < (1 - q) * (T 2 + n) := mul_pos (by linarith only [U1, q3]) (by linarith only [n0, t2])
+    · have : 0 < (1 - q) * (T 2 + n) := mul_pos (by linarith only [U1, q3]) t2
       simp [e2]; linarith only [this]
   · simp [Fin.sum_univ_four]; linear_combination (1 - q) * e - e0 - e1 - e2
   · simp [Fin.sum_univ_four, eX]; simp only [X] at *; simp; ring
@@ -338,11 +353,14 @@ theorem isometry_swap : Isometry fun y : ℝ³ => (!₂[y 1, y 0, y 2] : ℝ³) 
   simp only [EuclideanSpace.dist_eq, Fin.sum_univ_three]
   simp [add_comm]
 
-/-- Exchange the first two coordinates. -/
+/-- Exchange the first two coordinates. The coordinates of the tip can be negative: The three bounds say that the exchanged
+tip is inside the shadow. -/
 theorem isRupert_of_lt {d x : ℝ} {T : ℝ³} (hb : 0 < b) (hb1 : b < 1 / 2) (hdx : d < x) (hxd : x < 1 + d) (hm : 0 < 1 + 2 * b * x - d - x) (hq : 0 < d + 2 * b * x - b)
-    (h0 : ∀ i, 0 ≤ T i) (hs : T 0 + T 1 + T 2 < 1) (h01 : T 0 < T 1) : IsRupert (sol d x T) := by
+    (hs : T 0 + T 1 + T 2 < 1) (hi : 0 < 2 * (1 - b) * T 0 + (1 - T 0 - T 1 - T 2))
+    (hk : 0 < 2 * (1 - b) * T 2 + (1 - T 0 - T 1 - T 2)) (hij : 0 < 2 * (1 - b) * (T 0 + T 1) + (1 - 2 * b) * (1 - T 0 - T 1 - T 2))
+    (h01 : T 0 < T 1) : IsRupert (sol d x T) := by
   have hV := sol_interior d x hs
-  have hT := under_exchanged hb hb1 hV (by simp [sol]) (by simp [sol]) (by simp [sol]) (by simp [sol]) h0 hs h01
+  have hT := under_exchanged hb hb1 hV (by simp [sol]) (by simp [sol]) (by simp [sol]) (by simp [sol]) hs hi hk hij h01
   obtain ⟨e, ⟨ω, τ, h⟩, h'⟩ := ((six hb hb1 hdx hxd hm hq hV (by simp [sol]) (by simp [sol]) (by simp [sol]) (by simp [sol]) (by simp [sol])).and
     (hT.eventually (tendsto_view b) tendsto_const_nhds)).exists
   have mem : ∀ y ∈ ({!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d]} : Finset ℝ³), y ∈ sol d x T := fun y hy => by
@@ -360,6 +378,16 @@ theorem isRupert_of_lt {d x : ℝ} {T : ℝ³} (hb : 0 < b) (hb1 : b < 1 / 2) (h
   · exact k _ (by simp)
   · exact k _ (by simp)
   · exact .inl h'
+
+/-- `isRupert_of_lt` for a tip with coordinates that are not negative. -/
+theorem isRupert_of_lt_of_nonneg {d x : ℝ} {T : ℝ³} (hb : 0 < b) (hb1 : b < 1 / 2) (hdx : d < x) (hxd : x < 1 + d) (hm : 0 < 1 + 2 * b * x - d - x) (hq : 0 < d + 2 * b * x - b)
+    (h0 : ∀ i, 0 ≤ T i) (hs : T 0 + T 1 + T 2 < 1) (h01 : T 0 < T 1) : IsRupert (sol d x T) := by
+  have F : 0 < 1 - T 0 - T 1 - T 2 := by linarith only [hs]
+  have b1 : (0 : ℝ) < 2 * (1 - b) := by linarith only [hb1]
+  have b2 : (0 : ℝ) < 1 - 2 * b := by linarith only [hb1]
+  have t : 0 < T 0 + T 1 := by linarith only [h0 0, h01]
+  exact isRupert_of_lt hb hb1 hdx hxd hm hq hs (by linarith only [mul_nonneg b1.le (h0 0), F])
+    (by linarith only [mul_nonneg b1.le (h0 2), F]) (add_pos (mul_pos b1 t) (mul_pos b2 F)) h01
 
 /-- Points strictly inside the shadow, in the words of `TwoShears`. -/
 theorem tube {w y : ℝ³} (h : Under V w y) : y ∈ interior (TwoShears.Tube V w) := by
@@ -441,12 +469,12 @@ theorem isRupert {d x : ℝ} {T : ℝ³} (h0 : 0 < d) (h1 : d < x) (hT : ∀ i, 
   · exact (everyTipBeyondTheEdgeWallIsLocallyRupert d x T h0 h1 w hT hs).isRupert
   obtain ⟨b, b0, b1, hm, hq⟩ := exists_b h0 h1 a
   rcases lt_or_ge (T 0) (T 1) with k | k
-  · exact isRupert_of_lt b0 b1 h1 c hm hq hT hs k
+  · exact isRupert_of_lt_of_nonneg b0 b1 h1 c hm hq hT hs k
   rcases lt_or_ge (T 1) (T 2) with k' | k'
-  · exact isRupert_turn (isRupert_of_lt b0 b1 h1 c hm hq (fun i => by fin_cases i <;> simp [hT]) (by simp; linarith only [hs])
+  · exact isRupert_turn (isRupert_of_lt_of_nonneg b0 b1 h1 c hm hq (fun i => by fin_cases i <;> simp [hT]) (by simp; linarith only [hs])
       (by simpa using k'))
   · have k3 : T 2 < T 0 := lt_of_not_ge fun h => hne ⟨by linarith only [k, k', h], by linarith only [k, k', h]⟩
-    exact isRupert_turn (isRupert_turn (isRupert_of_lt b0 b1 h1 c hm hq (fun i => by fin_cases i <;> simp [hT]) (by simp; linarith) (by simpa using k3)))
+    exact isRupert_turn (isRupert_turn (isRupert_of_lt_of_nonneg b0 b1 h1 c hm hq (fun i => by fin_cases i <;> simp [hT]) (by simp; linarith) (by simpa using k3)))
 
 theorem hidden_zero {d x : ℝ} {T : ℝ³} (h0 : 0 < d) (h1 : d < x) (hd : d < 1) (hxd : x < 1 + d) (hT : ∀ i, 0 ≤ T i) (hs : T 0 + T 1 + T 2 < 1) (hp : 0 < T 0)
     (h : (d + x - 1) * (1 - T 0 - T 1 - T 2) < (1 + x - d) * T 0) : IsLocallyRupert (sol d x T) := by
@@ -500,5 +528,108 @@ theorem _root_.MinimalityExtra.nopertOverSixSymmetricVerticesIsSymmetric : Noper
     refine hR (isLocallyRupert h0 h1 hT hs 0 hp ?_).isRupert
     rw [← e.2, ← e.1]
     linarith
+
+/-! ## A negative coordinate -/
+
+/-- One negative coordinate, here the first one. -/
+theorem isRupert_of_neg {d x : ℝ} {T : ℝ³} (d0 : 0 < d) (hd : d ≤ x - 1 / 2) (x1 : x < 1) (hs : T 0 + T 1 + T 2 < 1) (n : T 0 < 0)
+    (h1 : -T 0 < T 1) (h2 : -T 0 < T 2) (u : T 2 * 3 < 1 - T 0 - T 1 - T 2) : IsRupert (sol d x T) := by
+  refine isRupert_of_lt (b := 2 / 5) (by norm_num) (by norm_num) (by linarith) (by linarith) (by linarith) (by linarith) hs ?_ ?_ ?_ (by linarith)
+  all_goals linarith
+
+/-- A solid with seven named vertices is `sol`. -/
+theorem image_seven (d x : ℝ) (T : ℝ³) :
+    univ.image ![!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T] = sol d x T := by
+  ext y
+  simp only [mem_image, mem_univ, true_and, sol, mem_insert, mem_singleton, Fin.exists_fin_succ, IsEmpty.exists_iff, or_false,
+    Matrix.cons_val_zero, Matrix.cons_val_succ, eq_comm]
+
+theorem _root_.MinimalityExtra.tipWithSmallNegativeCoordinatesIsRupert : TipWithSmallNegativeCoordinatesIsRupert :=
+  fun _ _ _ _ hb hb1 hdx hxd hm hq hs hi hk hij h01 => isRupert_of_lt hb hb1 hdx hxd hm hq hs hi hk hij h01
+
+theorem _root_.MinimalityExtra.nopertOverSixSymmetricVerticesHasItsTipOnTheAxis :
+    NopertOverSixSymmetricVerticesHasItsTipOnTheAxis := by
+  intro d x T y faces pos hs hR
+  have hR' : ¬ IsRupert (sol d x T) := hR
+  have e3 : ∀ i : Fin 3, ![y 0, y 1, y 2] i - 0 = EuclideanSpace.single i (1 : ℝ) := fun i => by
+    rw [sub_zero]; fin_cases i <;> ext j <;> fin_cases j <;> simp [y, EuclideanSpace.single]
+  have hNL : ¬ IsLocallyRupert (univ.image y) := fun h => hR' (by rw [← image_seven]; exact h.isRupert)
+  have B := boundsForAnArbitraryTipFromTheRightAngledTip y 0 (fun i => T i) (fun i l => if i = l then d else x) (fun _ => 2 * x + d - 1) (fun _ => 1)
+    faces pos hNL (fun i j h => by rw [e3, e3]; fin_cases i <;> fin_cases j <;> simp [EuclideanSpace.single, PiLp.inner_apply] at h ⊢)
+    (by
+      simp only [e3]
+      rw [sub_zero]; ext j; fin_cases j <;> simp [y, EuclideanSpace.single, Fin.sum_univ_three])
+    (by simpa [Fin.sum_univ_three] using hs)
+    (fun i => by
+      simp only [e3]
+      rw [sub_zero]; fin_cases i <;> ext j <;> fin_cases j <;> simp [y, EuclideanSpace.single, Fin.sum_univ_three])
+    (fun i => by fin_cases i <;> simp [Fin.sum_univ_three] <;> ring)
+    (fun l => by rw [e3]; fin_cases l <;> simp [EuclideanSpace.single])
+  obtain ⟨Bpos, ⟨Bsum, -⟩, Bang, Bk⟩ := B
+  have R0 : 0 < 2 * x + d - 1 := (Bpos 0).1
+  have d0 : 0 < d := by simpa using (Bpos 0).2 0
+  have hd : d ≤ x - 1 / 2 := by
+    have : 3 * (d / (2 * x + d - 1)) ≤ 1 := by simpa [Fin.sum_univ_three] using Bsum
+    rw [← mul_div_assoc, div_le_one R0] at this
+    linarith
+  have F0 : 0 < 1 - T 0 - T 1 - T 2 := by linarith only [hs]
+  have F : (1 - ∑ l : Fin 3, T l) = 1 - T 0 - T 1 - T 2 := by rw [Fin.sum_univ_three]; ring
+  -- The two bounds for the coordinate `T k`.
+  have two : ∀ k : Fin 3, x / (2 * x + d - 1) + (x / (2 * x + d - 1) * 3 - 1) * (T k / (1 - T 0 - T 1 - T 2)) ≤ 1 ∧
+      (2 * x + d - 1) * (T k / (1 - T 0 - T 1 - T 2)) < 1 - x := fun k => by
+    obtain ⟨i, j, hij, hjk, hik⟩ : ∃ i j : Fin 3, i ≠ j ∧ j ≠ k ∧ i ≠ k := by revert k; decide
+    have := Bk i j k hij hjk hik
+    simp only [F, ite_eq_right hik] at this
+    norm_num at this
+    exact this
+  have ang : ∀ i j : Fin 3, i ≠ j → T 0 ^ 2 + T 1 ^ 2 + T 2 ^ 2 ≤ T i + T j := fun i j h => by
+    simpa [Fin.sum_univ_three] using (Bang i j h).1
+  have x1 : x < 1 := by
+    obtain ⟨k, hk⟩ : ∃ k : Fin 3, 0 ≤ T k := by
+      by_contra h
+      simp only [not_exists, not_le] at h
+      have := ang 0 1 (by decide)
+      nlinarith only [this, h 0, h 1, sq_nonneg (T 0), sq_nonneg (T 1), sq_nonneg (T 2)]
+    have := (two k).2
+    have := mul_nonneg R0.le (div_nonneg hk F0.le)
+    linarith
+  -- A negative coordinate gives a passage.
+  have neg : ∀ i j k : Fin 3, i ≠ j → i ≠ k → T i < 0 → -T i < T j ∧ T k * 3 < 1 - T 0 - T 1 - T 2 := fun i j k hij hik n => by
+    have sq : 0 < T 0 ^ 2 + T 1 ^ 2 + T 2 ^ 2 := by
+      have h : 0 < T i ^ 2 := by nlinarith only [n]
+      fin_cases i <;> simp at h <;> positivity
+    have big : ∀ l, i ≠ l → -T i < T l := fun l h => by linarith only [ang i l h, sq]
+    refine ⟨big j hij, ?_⟩
+    have s0 : 0 < T k / (1 - T 0 - T 1 - T 2) := div_pos (by linarith only [big k hik, n]) F0
+    have u := (two k).1
+    have v : x + (x - d + 1) * (T k / (1 - T 0 - T 1 - T 2)) ≤ 2 * x + d - 1 := by
+      have e : x / (2 * x + d - 1) * (2 * x + d - 1) = x := div_mul_cancel₀ _ R0.ne'
+      linear_combination mul_le_mul_of_nonneg_right u R0.le - (1 + 3 * (T k / (1 - T 0 - T 1 - T 2))) * e
+    have : T k / (1 - T 0 - T 1 - T 2) < 1 / 3 := by
+      by_contra h
+      have := mul_le_mul_of_nonneg_left (not_lt.1 h) (show 0 ≤ x - d + 1 by linarith only [hd])
+      linarith only [this, v, x1, hd]
+    rw [div_lt_iff₀ F0] at this
+    linarith only [this]
+  have h0 : ∀ i, 0 ≤ T i := by
+    intro i
+    by_contra n
+    rw [not_le] at n
+    apply hR'
+    fin_cases i
+    · exact isRupert_of_neg d0 hd x1 hs n (neg 0 1 2 (by decide) (by decide) n).1 (neg 0 2 1 (by decide) (by decide) n).1
+        (neg 0 1 2 (by decide) (by decide) n).2
+    · refine isRupert_turn (isRupert_of_neg d0 hd x1 (by simp; linarith only [hs]) (by simpa using n) ?_ ?_ ?_)
+      · simpa using (neg 1 2 0 (by decide) (by decide) n).1
+      · simpa using (neg 1 0 2 (by decide) (by decide) n).1
+      · have := (neg 1 2 0 (by decide) (by decide) n).2
+        simp; linarith only [this]
+    · refine isRupert_turn (isRupert_turn (isRupert_of_neg d0 hd x1 (by simp; linarith only [hs]) (by simpa using n) ?_ ?_ ?_))
+      · simpa using (neg 2 0 1 (by decide) (by decide) n).1
+      · simpa using (neg 2 1 0 (by decide) (by decide) n).1
+      · have := (neg 2 0 1 (by decide) (by decide) n).2
+        simp; linarith only [this]
+  have N := nopertOverSixSymmetricVerticesIsSymmetric d x T d0 (by linarith only [hd]) h0 hs hR
+  exact ⟨N.1, N.2.1, h0 0, d0, hd, x1, N.2.2.1, N.2.2.2⟩
 
 end MinimalityExtra.OffAxisTip

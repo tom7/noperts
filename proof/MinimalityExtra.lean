@@ -8670,6 +8670,33 @@ def NopertOverSixSymmetricVerticesIsSymmetric : Prop :=
     ¬ IsRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T} →
       T 0 = T 1 ∧ T 1 = T 2 ∧ x ^ 2 + 2 * d * x ≤ x + d ∧ (0 < T 0 → T 0 * (4 * x + 2 * d - 2) ≤ d + x - 1)
 
+/-- **The coordinates of the tip can be negative.** The solid has the six vertices of `TipOffTheAxisIsRupert`: the three unit vectors and the points `(d, x, x)`, `(x, d, x)`, `(x, x, d)`. The seventh vertex is the tip `T`, with `F = 1 - T 0 - T 1 - T 2 > 0`, so `T` is on the
+near side of the plane of the three unit vectors. The number `b` gives the view `(2 b, -1, -1)`; the five inequalities for `b`, `d`, `x` say that a small motion moves the six vertices into the shadow. If `T 0 < T 1`, and `2 (1 - b) T 0 + F`, `2 (1 - b) T 2 + F` and
+`2 (1 - b) (T 0 + T 1) + (1 - 2 b) F` are positive, then the solid is Rupert. These three bounds hold if no coordinate is negative. For example `b = 2 / 5`, `d = 2 / 7`, `x = 11 / 14`, `T = (-1 / 100, 1 / 50, 1 / 50)` satisfies all assumptions.
+
+Why: The inner copy is the mirror image that exchanges the first two coordinates. The three bounds say that the exchanged tip is a combination with positive coefficients of the tip and the three unit vectors on the screen. -/
+def TipWithSmallNegativeCoordinatesIsRupert : Prop :=
+  ∀ (b d x : ℝ) (T : ℝ³), 0 < b → b < 1 / 2 → d < x → x < 1 + d → 0 < 1 + 2 * b * x - d - x → 0 < d + 2 * b * x - b →
+    T 0 + T 1 + T 2 < 1 → 0 < 2 * (1 - b) * T 0 + (1 - T 0 - T 1 - T 2) → 0 < 2 * (1 - b) * T 2 + (1 - T 0 - T 1 - T 2) →
+    0 < 2 * (1 - b) * (T 0 + T 1) + (1 - 2 * b) * (1 - T 0 - T 1 - T 2) → T 0 < T 1 →
+    IsRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T}
+
+
+/-- **Over six symmetric vertices, a nopert with positive normals has its tip on the axis.** The vertices `y 0`, ..., `y 6` are the three unit vectors, the points `(d, x, x)`, `(x, d, x)`, `(x, x, d)` and the tip `T = y 6`, with `T 0 + T 1 + T 2 < 1`. No sign is assumed for `d`, `x` or
+the coordinates of `T`. The first assumption lists nine triangles that are faces (the tenth is `y 3`, `y 4`, `y 5`), the type of the Septopert. The second says that the outer normal of each of the faces `y 0 y 4 y 5`, `y 1 y 3 y 5`, `y 2 y 3 y 4` has a positive product with the three
+edges from the tip to `y 0`, `y 1`, `y 2`. If such a solid is not Rupert, then `T = (t, t, t)` with `t ≥ 0`, so it has the third turn and the mirrors of the six vertices. Also `0 < d ≤ x - 1 / 2`, `x < 1`, and the bounds of `NopertOverSixSymmetricVerticesIsSymmetric` hold.
+
+Why: `BoundsForAnArbitraryTipFromTheRightAngledTip`, with the right angles at `0`, gives the bounds for `d` and `x`. If one coordinate of `T` is negative, it shows that the other two are larger than its absolute value and smaller than a third of `1 - T 0 - T 1 - T 2`. So
+`TipWithSmallNegativeCoordinatesIsRupert` applies with `b = 2 / 5`. Otherwise `NopertOverSixSymmetricVerticesIsSymmetric` applies. -/
+def NopertOverSixSymmetricVerticesHasItsTipOnTheAxis : Prop :=
+  ∀ (d x : ℝ) (T : ℝ³),
+    let y : Fin 7 → ℝ³ := ![!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T]
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal y t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal y t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, y i - y 6⟫) →
+    T 0 + T 1 + T 2 < 1 →
+    ¬ IsRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[d, x, x], !₂[x, d, x], !₂[x, x, d], T} →
+      T 0 = T 1 ∧ T 1 = T 2 ∧ 0 ≤ T 0 ∧ 0 < d ∧ d ≤ x - 1 / 2 ∧ x < 1 ∧ x ^ 2 + 2 * d * x ≤ x + d ∧ (0 < T 0 → T 0 * (4 * x + 2 * d - 2) ≤ d + x - 1)
+
 end OffAxisTip
 
 section EdgeViewWithALevelLine
@@ -13295,5 +13322,32 @@ def FewerThanDimensionConesDoNotCover : Prop :=
     ∃ d : Fin n → ℝ, d ≠ 0 ∧ ∀ j, ¬ (∀ l ∈ L j, 0 < l ⬝ᵥ d) ∧ ¬ (∀ l ∈ L j, l ⬝ᵥ d < 0)
 
 end DeterminantCover
+
+section EdgeTest
+
+/-- **Moving one vertex: It is enough to test the edges.** `E` is the space of the solid and `F` is the screen, of any finite dimension. `S` is a finite set of fixed vertices, and `P`, `Q` are linear maps to the screen (the inner and the outer projection). The points
+`T a` are positions of one more vertex, and `o a` is the translation of the inner copy that goes with `T a`. The assumption is about the segments: For all `a`, `b` and `r` in `[0, 1]`, put `T' = (1 - r) T a + r T b` and `o' = (1 - r) o a + r o b`. Then `P s + o'` is strictly inside
+the outer shadow `convexHull (Q (S + T'))` for every vertex `s` of `S + T'`. The conclusion is the same statement for every convex combination `T' = ∑ a, w a T a` with `o' = ∑ a, w a o a`.
+
+Why: Fix a vertex and a direction on the screen. The distance of the inner vertex from the supporting line of the outer shadow is the maximum of two affine functions of the weights (the fixed vertices and the moving one), and this is positive on the whole simplex if it is positive on
+its edges. -/
+def EdgeTestForOneMovingVertex : Prop :=
+  ∀ (E F : Type) [AddCommGroup E] [Module ℝ E] [DecidableEq E] [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
+    (ι : Type) [Fintype ι] (S : Finset E) (P Q : E →ₗ[ℝ] F) (T : ι → E) (o : ι → F),
+    (∀ a b : ι, ∀ r : ℝ, 0 ≤ r → r ≤ 1 → ∀ s ∈ insert ((1 - r) • T a + r • T b) S,
+      P s + ((1 - r) • o a + r • o b) ∈ interior (convexHull ℝ (Q '' (insert ((1 - r) • T a + r • T b) S : Finset E)))) →
+    ∀ w : ι → ℝ, (∀ a, 0 ≤ w a) → ∑ a, w a = 1 → ∀ s ∈ insert (∑ a, w a • T a) S,
+      P s + ∑ a, w a • o a ∈ interior (convexHull ℝ (Q '' (insert (∑ a, w a • T a) S : Finset E)))
+
+/-- **Moving one vertex: the passages.** As `EdgeTestForOneMovingVertex`, in space: `A` and `B` are the rotations of the inner and the outer copy, the screen is the `xy`-plane, and `proj_xy` drops the third coordinate. If the assumption of the edge test holds, then the solid with
+the vertices `S` and `T'` is Rupert for every `T'` in the convex hull of the points `T a`. -/
+def EdgeTestForOneMovingVertexRupert : Prop :=
+  ∀ (ι : Type) [Fintype ι] (S : Finset ℝ³) (A B : Matrix (Fin 3) (Fin 3) ℝ), A ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ → B ∈ Matrix.specialOrthogonalGroup (Fin 3) ℝ →
+    ∀ (T : ι → ℝ³) (o : ι → EuclideanSpace ℝ (Fin 2)),
+    (∀ a b : ι, ∀ r : ℝ, 0 ≤ r → r ≤ 1 → ∀ s ∈ insert ((1 - r) • T a + r • T b) S,
+      ((1 - r) • o a + r • o b) + proj_xy (A.toEuclideanLin s) ∈ interior (convexHull ℝ ((fun p => proj_xy (B.toEuclideanLin p)) '' (insert ((1 - r) • T a + r • T b) S : Finset ℝ³)))) →
+    ∀ T' ∈ convexHull ℝ (Set.range T), IsRupert (insert T' S)
+
+end EdgeTest
 
 end MinimalityExtra

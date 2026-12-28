@@ -61,6 +61,7 @@ public import MinimalityExtra.OneRightAngle
 public import MinimalityExtra.HiddenVertex
 public import MinimalityExtra.EdgeWall
 public import MinimalityExtra.OffAxisTip
+public import MinimalityExtra.EdgeTest
 public import MinimalityExtra.EdgeViewLevelLine
 public import MinimalityExtra.TipLengths
 public import MinimalityExtra.RightAngledComparison
@@ -4438,3 +4439,20 @@ theorem MinimalityExtra.fewerThanDimensionConesDoNotCover :
 
 /-- info: 'MinimalityExtra.fewerThanDimensionConesDoNotCover' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.fewerThanDimensionConesDoNotCover
+
+/-- info: 'MinimalityExtra.tipWithSmallNegativeCoordinatesIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipWithSmallNegativeCoordinatesIsRupert
+
+/-- info: 'MinimalityExtra.nopertOverSixSymmetricVerticesHasItsTipOnTheAxis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertOverSixSymmetricVerticesHasItsTipOnTheAxis
+
+/-- info: 'MinimalityExtra.edgeTestForOneMovingVertex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeTestForOneMovingVertex
+
+/-- info: 'MinimalityExtra.edgeTestForOneMovingVertexRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.edgeTestForOneMovingVertexRupert
+
+-- The assumptions of `TipWithSmallNegativeCoordinatesIsRupert` can hold with a negative coordinate.
+example : IsRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[2 / 7, 11 / 14, 11 / 14], !₂[11 / 14, 2 / 7, 11 / 14], !₂[11 / 14, 11 / 14, 2 / 7], !₂[-1 / 100, 1 / 50, 1 / 50]} :=
+  MinimalityExtra.tipWithSmallNegativeCoordinatesIsRupert (2 / 5) (2 / 7) (11 / 14) _ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by simp; norm_num) (by simp; norm_num) (by simp; norm_num) (by simp; norm_num) (by simp; norm_num)
