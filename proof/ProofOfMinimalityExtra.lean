@@ -400,6 +400,7 @@ public import MinimalityExtra.DirectedCorners
 public import MinimalityExtra.ShearInThePentagon
 public import MinimalityExtra.SweepInThePentagon
 public import MinimalityExtra.ThreeSlidesAlongABaseEdge
+public import MinimalityExtra.TwoComparisonsAtABaseEdge
 public import MinimalityExtra.CapLevelAndOneDeterminant
 public import MinimalityExtra.PivotInTheQuadrilateral
 public import MinimalityExtra.BipyramidSweep
@@ -4795,3 +4796,11 @@ theorem MinimalityExtra.threeSlidesAlongABaseEdge : MinimalityExtra.ThreeSlidesA
 
 /-- info: 'MinimalityExtra.threeSlidesAlongABaseEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeSlidesAlongABaseEdge
+
+theorem MinimalityExtra.twoComparisonsAtABaseEdge : MinimalityExtra.TwoComparisonsAtABaseEdge := by
+  intro x q i j k ij jk ik hq hd P Q R X Z a bc l st y z m lam F h H a0 st0 bc1 stbc al turn s0 s1 s2 s3 s4 t0 faces l1 p0 z0 xz zq HZ cT cP
+  have D : MinimalityExtra.ThreeSlides.Data x q i j k P Q R := ⟨ij, jk, ik, hq, hd, rfl, rfl, rfl, ⟨a0, st0, bc1, stbc, al, turn⟩, ⟨s0, s1, s2, s3, s4⟩⟩
+  exact MinimalityExtra.TwoComparisons.two_comparisons D rfl rfl rfl rfl rfl t0 faces l1 p0 z0 xz zq HZ cT cP
+
+/-- info: 'MinimalityExtra.twoComparisonsAtABaseEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoComparisonsAtABaseEdge

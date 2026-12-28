@@ -14513,4 +14513,42 @@ def ThreeSlidesAlongABaseEdge : Prop :=
       (m < A ∧ h P = 0 ∧ 0 < ⟪P, Q⟫ ∧ h R < 0 ∧ 0 < h X ∧ 0 < h Z) →
     IsLocallyRupert (Finset.univ.image x)
 
+open scoped RealInnerProductSpace in
+/-- **Two comparisons of slopes at an edge of the base.** The points, `P`, `Q`, `R`, the view `Q - R`, the heights and the pentagon are those of
+`ThreeSlidesAlongABaseEdge`, with `X = x (3 + i) - x 6`, `Z = x (3 + k) - x 6`. This is a case where its slides do not apply: `x i` is at most as
+high as the tip, and `0 < m = (l - 1) / st`.
+For a vector `V` let `H V` be `⟪Q, V⟫` minus the multiple of the height of `V` which makes `H Q = 0`. Let `F = Q + m • P` and
+`lam = 1 - m / (a / (bc - 1))`. Assume `0 ≤ q k k` and `a * q k k ≤ q i k * l` (both hold if the faces at the tip are those of a solid with these ten faces), the heights of `Z` above the tip,
+of `X` below `Z` and of `Z` below `Q`, and `0 < H Z`. Then two inequalities between slopes of `⟪F, ·⟫` along the heights, one from the tip and one
+from `P`, make the solid locally Rupert. The second one is not needed if `0 ≤ ⟪F, h Z • P - h P • Z⟫`, where `h` is the height.
+
+Why: at the views next to `Q - R`, with `x j` as the corner, there is a rigid motion whose velocities point into the pentagon at its five corners.
+It turns at unit speed, and the two inequalities say that there is room for the one remaining number of the motion. -/
+def TwoComparisonsAtABaseEdge : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    (∀ o, ![x 3, x 4, x 5] o - x 6 = ∑ l, q o l • (![x 0, x 1, x 2] l - x 6)) → det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6) ≠ 0 →
+    let P := ![x 0, x 1, x 2] i - x 6
+    let Q := ![x 0, x 1, x 2] j - x 6
+    let R := ![x 0, x 1, x 2] k - x 6
+    let X := ![x 3, x 4, x 5] i - x 6
+    let Z := ![x 3, x 4, x 5] k - x 6
+    let a := q i i
+    let bc := q i j + q i k
+    let l := q k i
+    let st := q k j + q k k
+    let y := q j j + q j k
+    let z := q j i
+    let m := (l - 1) / st
+    let lam := 1 - m / (a / (bc - 1))
+    let F := Q + m • P
+    let h := fun V : ℝ³ => ⟪Q - R, V⟫
+    let H := fun V : ℝ³ => ⟪Q, V⟫ - h V / h Q * ⟪Q, Q⟫
+    0 < a → 0 < st → 1 < bc → st < bc → a < l → 0 < (bc - st) * (l - 1) + st * (l - a) →
+    0 < z → 0 < (bc - 1) * z - a * (y - 1) → 0 < (st - bc) * (z - a) - (l - a) * (y - bc) → 0 < -(st * (z - l)) - (1 - l) * (y - st) → 0 < y →
+    0 ≤ q k k → a * q k k ≤ q i k * l → 1 < l →
+    h P ≤ 0 → 0 < h Z → h X < h Z → h Z < h Q → 0 < H Z →
+    h Z * (⟪F, X⟫ - lam * H X) < h X * ⟪F, Z⟫ →
+    (h Z - h P) * (⟪F, X - P⟫ - lam * H X) < (h X - h P) * ⟪F, Z - P⟫ ∨ 0 ≤ ⟪F, h Z • P - h P • Z⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
 end MinimalityExtra
