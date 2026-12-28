@@ -13350,4 +13350,46 @@ def EdgeTestForOneMovingVertexRupert : Prop :=
 
 end EdgeTest
 
+section FourDimensions
+
+/-! ## Rupert in four dimensions, and as a condition on distances -/
+
+/-- **A solid is Rupert if and only if, after giving its vertices heights in a fourth dimension, an isometry of the space of four
+dimensions moves all of them over the interior of the solid.** The vertex `x` gets the height `k x`, and `g` is an isometry of `ℝ⁴`.
+The first three coordinates of the point `g (x, k x)` (that is, `NopertND.proj` of it) have to be in the interior of the solid.
+Nothing is asked about the fourth coordinate.
+
+Why: For a passage, complete each of the two projections to a rotation. The heights are the depths of the inner points in the outer
+copy, and `g` exchanges the depth with the height. For the converse, there is a plane of directions on which both the projection
+forgetting the fourth coordinate, and the same after `g`, do nothing. These two projections give the screens. There is one exception:
+If `g` keeps the fourth direction, then the first three coordinates of `g (x, k x)` give an isometry of space that moves the solid into
+its interior, which the longest segment of the solid does not allow. -/
+def RupertIffSomeLiftMovesInside : Prop :=
+  ∀ V : Finset ℝ³, (interior (convexHull ℝ (V : Set ℝ³))).Nonempty →
+    (IsRupert V ↔ ∃ (k : ℝ³ → ℝ) (g : EuclideanSpace ℝ (Fin 4) → EuclideanSpace ℝ (Fin 4)), Isometry g ∧
+      ∀ x ∈ V, (NopertND.proj (g !₂[x 0, x 1, x 2, k x]) : ℝ³) ∈ interior (convexHull ℝ (V : Set ℝ³)))
+
+/-- **A solid is Rupert if and only if there are interior points, one for each vertex, whose distances differ from those of the vertices
+by a difference of two squares.** The point for the vertex `x` is `y x`, and `h` and `k` are two numbers for each vertex. The condition
+says that the points `(x, k x)` and `(y x, h x)` of `ℝ⁴` have the same distances. It names no rotation and no projection.
+
+Why: This is `RupertIffSomeLiftMovesInside`, because two finite families of points with the same distances differ by an isometry. -/
+def RupertIffInteriorPointsMatchDistances : Prop :=
+  ∀ V : Finset ℝ³, (interior (convexHull ℝ (V : Set ℝ³))).Nonempty →
+    (IsRupert V ↔ ∃ (y : ℝ³ → ℝ³) (h k : ℝ³ → ℝ), (∀ x ∈ V, y x ∈ interior (convexHull ℝ (V : Set ℝ³))) ∧
+      ∀ x ∈ V, ∀ x' ∈ V, dist x x' ^ 2 - dist (y x) (y x') ^ 2 = (h x - h x') ^ 2 - (k x - k x') ^ 2)
+
+/-- **A solid is Rupert if an affine map takes its vertices into the interior, and changes the lengths by two squares of linear
+forms.** The map is `T`, and `a` and `w` are vectors. The condition says that `v ↦ (T.linear v, ⟪w, v⟫)` and `v ↦ (v, ⟪a, v⟫)`
+give the same length to each `v`. With `a = 0` this says that `T.linear` with the further row `w` is an isometry into `ℝ⁴`.
+Compare `AffineSelfMapIsRupert`, which asks only that `T` takes the solid into itself and makes a plane of segments longer.
+
+Why: In `RupertIffInteriorPointsMatchDistances`, take `y = T`, `h x = ⟪w, x⟫` and `k x = ⟪a, x⟫`. -/
+def AffineMapWithTwoSquaresIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (T : ℝ³ →ᵃ[ℝ] ℝ³) (a w : ℝ³),
+    (∀ x ∈ V, T x ∈ interior (convexHull ℝ (V : Set ℝ³))) →
+    (∀ v : ℝ³, ‖T.linear v‖ ^ 2 + ⟪w, v⟫ ^ 2 = ‖v‖ ^ 2 + ⟪a, v⟫ ^ 2) → IsRupert V
+
+end FourDimensions
+
 end MinimalityExtra

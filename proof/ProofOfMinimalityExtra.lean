@@ -62,6 +62,7 @@ public import MinimalityExtra.HiddenVertex
 public import MinimalityExtra.EdgeWall
 public import MinimalityExtra.OffAxisTip
 public import MinimalityExtra.EdgeTest
+public import MinimalityExtra.FourDim
 public import MinimalityExtra.EdgeViewLevelLine
 public import MinimalityExtra.TipLengths
 public import MinimalityExtra.RightAngledComparison
@@ -4456,3 +4457,12 @@ theorem MinimalityExtra.fewerThanDimensionConesDoNotCover :
 example : IsRupert {!₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[2 / 7, 11 / 14, 11 / 14], !₂[11 / 14, 2 / 7, 11 / 14], !₂[11 / 14, 11 / 14, 2 / 7], !₂[-1 / 100, 1 / 50, 1 / 50]} :=
   MinimalityExtra.tipWithSmallNegativeCoordinatesIsRupert (2 / 5) (2 / 7) (11 / 14) _ (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by simp; norm_num) (by simp; norm_num) (by simp; norm_num) (by simp; norm_num) (by simp; norm_num)
+
+/-- info: 'MinimalityExtra.rupertIffSomeLiftMovesInside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rupertIffSomeLiftMovesInside
+
+/-- info: 'MinimalityExtra.rupertIffInteriorPointsMatchDistances' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rupertIffInteriorPointsMatchDistances
+
+/-- info: 'MinimalityExtra.affineMapWithTwoSquaresIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.affineMapWithTwoSquaresIsRupert
