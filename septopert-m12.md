@@ -12,6 +12,8 @@ Tom 7, 7 Nov 2026
 > census a few hours before the Septopert, and its proof was developed
 > first; the Septopert's proof reuses it with new constants.
 
+![The SeptopertM12, spinning around with confidence](web/septopert-m12.gif)
+
 SeptopertM12 is the convex hull of these points (its vertices):
 
 ```
@@ -44,6 +46,8 @@ Lean entry point: [`proof/SeptopertM12.lean`](proof/SeptopertM12.lean).
 - Dihedral angles 90° (apex), 144.735610° (base, the same as the
   Septopert's), 107.993014° (triforce exterior) and 141.844193° (triforce
   center); edge lengths 18, 18√2, √237 and 9√2.
+
+![Two views of the SeptopertM12, with tables of its edges and vertices](web/septopert-m12-data.svg)
 
 ## The statement
 

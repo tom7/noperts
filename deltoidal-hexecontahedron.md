@@ -36,6 +36,10 @@ where
 - Symmetry Ih (the full icosahedral group, of order 120), so the solid
   is centrally symmetric.
 
+![The deltoidal hexecontahedron, spinning around with confidence](web/deltoidal-hexecontahedron.gif)
+
+![Two views of the deltoidal hexecontahedron, with tables of its edges and vertices](web/deltoidal-hexecontahedron-data.svg)
+
 Here is an [STL file](web/deltoidalhexecontahedron.stl) if you want to
 3D print it. This one has irrational coordinates, so it cannot be
 exact in float.

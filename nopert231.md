@@ -15,6 +15,8 @@ Lean entry point: [`proof/Nopert231.lean`](proof/Nopert231.lean).
 
 ## The solid
 
+![Nopert #231, spinning around with confidence](web/nopert231.gif)
+
 The solid itself has irrational vertices, since it has five-fold
 cyclic symmerty.
 
@@ -55,6 +57,8 @@ axis. Vertex 4k + s is seed s rotated by k · 72°. The seeds (`seedVertex`), to
     fivefold symmetry and exactly planar quadrilaterals
     (`Ideal231.quad_planar`). Lean's kernel decides that it is within
     4.1·10⁻¹⁶ of the rational model.
+
+![Two views of Nopert #231, with tables of its edges and vertices](web/nopert231-data.svg)
 
 ## The statement
 

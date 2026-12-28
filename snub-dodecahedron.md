@@ -37,6 +37,10 @@ and M₂ (the cyclic shift of coordinates, the rotation by 2π/3 about
 - It is the same solid as cc-lib's `SnubDodecahedron()` (checked
   numerically; not part of the Lean result).
 
+![The snub dodecahedron, spinning around with confidence](web/snub-dodecahedron.gif)
+
+![Two views of the snub dodecahedron, with tables of its edges and vertices](web/snub-dodecahedron-data.svg)
+
 Here's an [STL file](web/snubdodecahedron.stl) that you can 3D print.
 This one has irrational coordinates, so it cannot be exact in float.
 

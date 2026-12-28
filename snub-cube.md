@@ -30,6 +30,10 @@ root of t³ = t² + t + 1), the vertices are
 - Symmetry O, the octahedral rotation group of order 24, without
   reflections: the solid is chiral and not centrally symmetric.
 
+![The snub cube, spinning around with confidence](web/snub-cube.gif)
+
+![Two views of the snub cube, with tables of its edges and vertices](web/snub-cube-data.svg)
+
 Here's an [STL file](web/snubcube.stl) that you can 3D print.
 This one has irrational coordinates, so it cannot be exact in float.
 

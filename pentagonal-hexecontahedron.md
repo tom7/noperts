@@ -45,6 +45,10 @@ Lean entry point:
   4·10⁻⁴⁰ by `search/ph/ph-crosscheck.py`, not by Lean. Since the statement
   includes reflections, McCooey's solid is covered.
 
+![The pentagonal hexecontahedron, spinning around with confidence](web/pentagonal-hexecontahedron.gif)
+
+![Two views of the pentagonal hexecontahedron, with tables of its edges and vertices](web/pentagonal-hexecontahedron-data.svg)
+
 Here's an [STL file](web/pentagonalhexecontahedron.stl) that you can 3D print.
 This one has irrational coordinates, so it cannot be exact in float.
 
