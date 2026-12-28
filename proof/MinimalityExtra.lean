@@ -13802,6 +13802,47 @@ def ThreeViewsAlongEdgesForOneWrongSign : Prop :=
         ⟪![x 3, x 4, x 5] k - x 6, U⟫ < ⟪![x 3, x 4, x 5] j - x 6, U⟫) →
     IsLocallyRupert (Finset.univ.image x)
 
+/-- **The height of a vertex next to the tip at a directed corner.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. Let `p l = x l - x 6` and `x (3 +
+l) - x 6 = ∑ m, q l m • p m`, with `q i l < 1` for `i ≠ l`, and let
+`i`, `j`, `k` be different. If the solid is not locally Rupert, then the height of `p j` over the tip is positive in the direction from `x i` to `x (3 + k)`. No condition on the products of the
+normals with the edges at the tip is needed, and the lengths and the angles are arbitrary.
+
+Why: The angles at the tip are not acute (`NoAcuteAngleAtTheTipOfSolidThatIsNotLocallyRupert`). The side of the base at the foot of an altitude (`PiercingNumberAndSideForCoordinatesBelowOne`) bounds
+the squared length of `p k`, and then the Cauchy-Schwarz inequality for `p j` and `p k` gives the claim. -/
+def HeightAtADirectedCornerOfSolidThatIsNotLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    0 < ⟪![x 0, x 1, x 2] j - x 6, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i⟫
+
+/-- **The view at a directed corner.** The solid and the letters are as in `HeightAtADirectedCornerOfSolidThatIsNotLocallyRupert`. Let `n l m` be the product of the normal `G l` with `p m`, normalized
+by `n l l = 1`, let `m`, `o`, `r` be different, and let `v = x (3 + m) - x o`.
+Suppose that `n m o ≤ 0`, or that `0 ≤ n m r` and `1 ≤ q m m + q m o`. If in the direction `v` the heights of `x m`, `x (3 + r)`, `x (3 + m)` increase, then the solid is locally Rupert. The lengths
+and the angles are arbitrary.
+
+Why: These are two of the views in `ThreeViewsAlongEdgesForOneWrongSign`. There the height of `p r` also has to be positive, and by `HeightAtADirectedCornerOfSolidThatIsNotLocallyRupert` it is, if the
+solid is not locally Rupert. -/
+def LocallyRupertForAViewAtADirectedCorner : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (m o r : Fin 3), m ≠ o → m ≠ r → o ≠ r →
+    ∀ (G : Fin 3 → ℝ³),
+    (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    ∀ (n : Fin 3 → Fin 3 → ℝ),
+    (∀ l a, n l a = ⟪G l, ![x 0, x 1, x 2] a - x 6⟫) →
+    (∀ l, n l l = 1) →
+    n m o ≤ 0 ∨ (0 ≤ n m r ∧ 1 ≤ q m m + q m o) →
+    ∀ (v : ℝ³),
+    v = ![x 3, x 4, x 5] m - ![x 0, x 1, x 2] o →
+    ⟪![x 0, x 1, x 2] m - x 6, v⟫ < ⟪![x 3, x 4, x 5] r - x 6, v⟫ →
+    ⟪![x 3, x 4, x 5] r - x 6, v⟫ < ⟪![x 3, x 4, x 5] m - x 6, v⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
 end OneWrongSign
 
 section SevenHeights

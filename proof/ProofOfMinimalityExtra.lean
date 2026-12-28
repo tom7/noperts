@@ -390,6 +390,7 @@ public import MinimalityExtra.StoppedWallShape
 public import MinimalityExtra.PolarChain
 public import MinimalityExtra.OneWrongSignRows
 public import MinimalityExtra.OneWrongSignCorners
+public import MinimalityExtra.DirectedCorners
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -4696,3 +4697,9 @@ theorem MinimalityExtra.threeViewsAlongEdgesForOneWrongSign : MinimalityExtra.Th
 
 /-- info: 'MinimalityExtra.StoppedWallShape.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.StoppedWallShape.ex_isLocallyRupert
+
+/-- info: 'MinimalityExtra.heightAtADirectedCornerOfSolidThatIsNotLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightAtADirectedCornerOfSolidThatIsNotLocallyRupert
+
+/-- info: 'MinimalityExtra.locallyRupertForAViewAtADirectedCorner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForAViewAtADirectedCorner
