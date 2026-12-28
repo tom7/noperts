@@ -2996,6 +2996,14 @@ def TetrahedronChainIsLocallyRupert : Prop :=
 def TetrahedronChainsExist : Prop :=
   ∀ n : ℕ, 4 ≤ n → ∃ x : ℕ → ℝ³, IsTetrahedronChain n x fun k => {0, 1, k + 2, k + 3}
 
+/-- **The polar of a chain of tetrahedra is locally Rupert**, for every center `c` inside the chain, and so
+Rupert (`LocallyRupertIsRupert`). `V` is the vertex set of the polar solid `{y | ⟪x i - c, y⟫ ≤ 1}`. No
+position of the chain or of the center is excluded. -/
+def PolarOfATetrahedronChainIsLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : ℕ → ℝ³) (T : ℕ → Finset ℕ), IsTetrahedronChain n x T →
+    ∀ c ∈ interior (convexHull ℝ (x '' Set.Iio n)), ∀ V : Finset ℝ³, ConvexIndependent ℝ ((↑) : V → ℝ³) →
+      convexHull ℝ (V : Set ℝ³) = {y | ∀ i < n, inner ℝ (x i - c) y ≤ 1} → IsLocallyRupert V
+
 end TetrahedronChain
 
 section AcuteCorner

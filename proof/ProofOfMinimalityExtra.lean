@@ -385,6 +385,7 @@ public import MinimalityExtra.TipQuadrilateralRows
 public import MinimalityExtra.FoldSeven
 public import MinimalityExtra.TreeAtAnApexEdge
 public import MinimalityExtra.StoppedWall
+public import MinimalityExtra.PolarChain
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -4611,3 +4612,14 @@ example : MinimalityExtra.BipyramidWithAStoppedWallIsLocallyRupert := Minimality
 
 /-- info: 'MinimalityExtra.StoppedWall.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.StoppedWall.ex_isLocallyRupert
+
+theorem MinimalityExtra.polarOfATetrahedronChainIsLocallyRupert :
+    MinimalityExtra.PolarOfATetrahedronChainIsLocallyRupert :=
+  fun n x T h c hc V hV hD =>
+    Minimality.PolarChain.polarOfATetrahedronChain_isLocallyRupert n x T h c hc V hV hD
+
+/--
+info: 'MinimalityExtra.polarOfATetrahedronChainIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+-/
+#guard_msgs in
+#print axioms MinimalityExtra.polarOfATetrahedronChainIsLocallyRupert
