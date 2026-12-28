@@ -70,6 +70,7 @@ public import MinimalityExtra.TipLengthsAnyTip
 public import MinimalityExtra.OppositeEdges
 public import MinimalityExtra.MirrorSlideSymmetry
 public import MinimalityExtra.LongerAxis
+public import MinimalityExtra.ExchangedAxes
 public import MinimalityExtra.BelowRightAngles
 public import MinimalityExtra.SegmentView
 public import MinimalityExtra.CloseView
@@ -4676,3 +4677,15 @@ theorem MinimalityExtra.threeViewsAlongEdgesForOneWrongSign : MinimalityExtra.Th
 
 /-- info: 'MinimalityExtra.OneWrongSign.cornerExample_third' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneWrongSign.cornerExample_third
+
+/-- info: 'MinimalityExtra.rightAngledSolidIsRupertByAnExchangeOfAxes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidIsRupertByAnExchangeOfAxes
+
+/-- info: 'MinimalityExtra.rightAngledSolidWithCyclicCoordinatesIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidWithCyclicCoordinatesIsRupert
+
+/-- info: 'MinimalityExtra.septopertFamilyWithAnyUnequalAxesIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.septopertFamilyWithAnyUnequalAxesIsRupert
+
+/-- info: 'ExchangedAxes.Example.isRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms ExchangedAxes.Example.isRupert

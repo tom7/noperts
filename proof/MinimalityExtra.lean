@@ -9170,6 +9170,53 @@ def SeptopertWithUnequalAxesIsRupert : Prop :=
     1 / 2 ≤ x - z → 2 * x + z ≤ 1868 / 1000 → 237 / 100 ≤ 2 * x + 3 * z →
     IsRupert ({0, p 0, p 1, p 2} ∪ Finset.univ.image fun a => ∑ b, (if a = b then z else x) • p b)
 
+/-- **A right-angled solid is Rupert by an exchange of the axes.** The points `p 0`, `p 1`, `p 2` are on three perpendicular axes, at the distances `L 0`, `L 1`, `L 2` from the origin. The solid has these three vertices, three more
+vertices `A l` with the coordinates `q l 0`, `q l 1`, `q l 2`, and a tip `∑ l, t l • p l`, where `t l ≥ 0` and `t 0 + t 1 + t 2 ≤ 1`. The tip can be the origin. Suppose that the seven points `p l`, `A l` and `0` have the type of the Septopert,
+with `0` as the tip (the face `A 0 A 1 A 2` is not needed), and that the outer normals of the three faces with one vertex `p i` have positive products with the three edges at `0`.
+
+Let `π` be a permutation of the axes and `i`, `j`, `k` the three axes in some order. Suppose that `a = L (π i) / L i` and `b = L (π k) / L k` are at most 1 and not both 1. Let `x = q j i`, `y = q j k`, and let `X = a * q (π j) (π i)`,
+`Y = b * q (π j) (π k)`. If the point `(X, Y)` is inside the quadrilateral `(0, 0)`, `(1, 0)`, `(x, y)`, `(0, 1)`, then the solid is Rupert. In formulas: `X + Y < 1`, or `1 < x + y` and `(X, Y)` is below the two upper sides.
+
+Why: Compare the solid with a copy of itself in which the axes are permuted by `π`, and look at both along the axis `j`. In the coordinates of the outer copy the shadow of the outer one contains the quadrilateral. The three lower vertices of the
+inner copy are inside: one of them is `(X, Y)`, and the two others are the scaled coordinates of lower vertices, which by the faces are inside the quadrilateral with the corner `(q (π j) (π i), q (π j) (π k))`. The vertices on the axes are on
+the sides. If `a` and `b` are smaller than 1, then a small translation moves them inside. If one of them is 1, turn the inner copy a little first. -/
+def RightAngledSolidIsRupertByAnExchangeOfAxes : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (L : Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    (∀ l, 0 < L l) → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →
+    ∀ x : Fin 7 → ℝ³, x = ![p 0, p 1, p 2, ∑ m, q 0 m • p m, ∑ m, q 1 m • p m, ∑ m, q 2 m • p m, 0] →
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    L (π i) ≤ L i → L (π k) ≤ L k → L (π i) ≠ L i ∨ L (π k) ≠ L k →
+    (L (π i) / L i * q (π j) (π i) + L (π k) / L k * q (π j) (π k) < 1 ∨
+      1 < q j i + q j k ∧
+        0 < q j k * (q j i - L (π i) / L i * q (π j) (π i)) + (1 - q j i) * (q j k - L (π k) / L k * q (π j) (π k)) ∧
+        0 < (1 - q j k) * (q j i - L (π i) / L i * q (π j) (π i)) + q j i * (q j k - L (π k) / L k * q (π j) (π k))) →
+    ∀ t : Fin 3 → ℝ, (∀ l, 0 ≤ t l) → ∑ l, t l ≤ 1 →
+      IsRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **A right-angled solid with cyclic coordinates and unequal axes is Rupert.** The solid is as in `RightAngledSolidIsRupertByAnExchangeOfAxes`. Suppose that the coordinates off the diagonal are cyclic: `q 0 1 = q 1 2 = q 2 0` and
+`q 1 0 = q 2 1 = q 0 2`. The two numbers can be different, and the diagonal is arbitrary. If the three lengths are not all equal, then the solid is Rupert.
+
+Why: Let `L j` be the smallest length, `L k` the largest one, and `π` the cyclic permutation with `π i = j`, `π j = k`, `π k = i`. It does not change the coordinates off the diagonal, so `(X, Y)` is the corner `(q j i, q j k)` of the
+quadrilateral with smaller coordinates. So it is inside. -/
+def RightAngledSolidWithCyclicCoordinatesIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (L : Fin 3 → ℝ), (∀ l, 0 < L l) → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →
+    ∀ x : Fin 7 → ℝ³, x = ![p 0, p 1, p 2, ∑ m, q 0 m • p m, ∑ m, q 1 m • p m, ∑ m, q 2 m • p m, 0] →
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    q 0 1 = q 1 2 → q 1 2 = q 2 0 → q 1 0 = q 2 1 → q 2 1 = q 0 2 → (∃ a b, L a ≠ L b) →
+    ∀ t : Fin 3 → ℝ, (∀ l, 0 ≤ t l) → ∑ l, t l ≤ 1 →
+      IsRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **A member of the Septopert family with unequal axes is Rupert, for any lengths.** As `SeptopertWithUnequalAxesIsRupert`, but the lengths are arbitrary, not all equal. The numbers need only satisfy `0 < z < x < 1` and
+`1 < 2 x + z`, and the tip can be anywhere in the tetrahedron of the origin and the three vertices on the axes.
+
+Why: The coordinates are cyclic, and the faces can be checked directly. -/
+def SeptopertFamilyWithAnyUnequalAxesIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (z x : ℝ) (L : Fin 3 → ℝ), (∀ l, 0 < L l) → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) → 0 < z → z < x → x < 1 → 1 < 2 * x + z → (∃ i j, L i ≠ L j) →
+    ∀ t : Fin 3 → ℝ, (∀ l, 0 ≤ t l) → ∑ l, t l ≤ 1 →
+      IsRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun a => ∑ b, (if a = b then z else x) • p b)
+
 end NearTheSeptopertFamily
 
 section CoordinatesBelowOne
