@@ -151,6 +151,8 @@ public import SeptopertClassic.Family
 public import MinimalityExtra.SeptopertClassicRigid
 public import MinimalityExtra.MinkowskiSum
 public import MinimalityExtra.OddMove
+public import MinimalityExtra.OppositeVertices
+public import MinimalityExtra.SameQuadrilateral
 public import MinimalityExtra.ChippedNopertsStatements
 public import MinimalityExtra.ChippedNopertsOfFits
 public import ChippedM18.Final
@@ -1601,6 +1603,15 @@ info: 'MinimalityExtra.levelSideWithHigherNeighborIsLocallyRupert' depends on ax
 -- Centrally symmetric noperts with an odd move are not isolated; the rhombicosidodecahedron; the Septopert.
 /-- info: 'MinimalityExtra.nopertWithOddMoveIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.nopertWithOddMoveIsNotIsolated
+
+/-- info: 'MinimalityExtra.isolatedNopertHasOnlyVertices' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isolatedNopertHasOnlyVertices
+
+/-- info: 'MinimalityExtra.isolatedNopertWithOppositeVerticesIsCentral' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.isolatedNopertWithOppositeVerticesIsCentral
+
+/-- info: 'MinimalityExtra.sameQuadrilateralInTwoViewsIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sameQuadrilateralInTwoViewsIsRupert
 /-- info: 'MinimalityExtra.oddMoveIffAsymmetricSummand' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oddMoveIffAsymmetricSummand
 /-- info: 'MinimalityExtra.rhombicosidodecahedronIsNotIsolated' depends on axioms: [propext, Classical.choice, Quot.sound] -/

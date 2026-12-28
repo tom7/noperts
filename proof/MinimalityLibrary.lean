@@ -5,6 +5,7 @@ public import MinimalityLibrary.OneMoreCorner
 public import MinimalityLibrary.TwoOutlines
 public import MinimalityLibrary.VertexOfDegreeThree
 public import MinimalityLibrary.EdgeViewsOfType24
+public import MinimalityLibrary.Farkas
 
 /-!
 # Tools for proofs about small solids
@@ -30,6 +31,8 @@ is true and when to use it. The files import only the parts of `Minimality` that
   it, and each one brings another corner to the outline. The file says exactly when one of the two outlines has one peak. If the outline before the
   tilt is a triangle, this is always so.
 * `OneMoreCorner`: The part of this that is only about heights: when an outline with one more corner still has one peak.
+* `Farkas`: Farkas' lemma and Gordan's lemma for finitely many linear functionals. There is a motion that satisfies all strict inequalities at the
+  contacts, unless there are forces in balance.
 
 ## General tools in `Minimality`
 
