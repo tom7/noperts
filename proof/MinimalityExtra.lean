@@ -14470,4 +14470,47 @@ def RupertIffAStretchedShadowFits : Prop :=
 
 end StretchedShadow
 
+open scoped RealInnerProductSpace in
+/-- **Three slides along an edge of the base.** Seven points: the tip `x 6`, `x 0`, `x 1`, `x 2`, and `x (3 + o) - x 6 = ∑ l, q o l • (x l - x 6)`,
+with `x 0 - x 6`, `x 1 - x 6`, `x 2 - x 6` independent. No faces are assumed. (This is the form of the solids with ten faces in
+`NoAcuteAngleAtTheTipOfSolidThatIsNotLocallyRupert`.)
+For distinct `i`, `j`, `k` let `P = x i - x 6`, `Q = x j - x 6`, `R = x k - x 6`, `X = x (3 + i) - x 6`, `Z = x (3 + k) - x 6`, and look along `Q -
+R`. Heights are the products with `Q - R`. On the screen with basis (`Q` or `R`, `P`) the shadow is the pentagon `(0,0)`, `(1,0)`, `(bc, a)`, `(st,
+l)`, `(0,1)`. It is assumed strictly convex, and `x (3 + j)` strictly inside. Then each of the following makes the solid locally Rupert:
+* `m < A`, `x i` is above the tip and below `X` and `Z`, and `R` is below `x i`.
+* `m < 0`, `x i` is below the tip, and `X`, `Z`, `Q` are above it.
+* `0 < m`, and `Z` is above the tip and `x i` and below `X` and `Q`.
+* `m < 0`, `x i` is at the height of the tip, `⟪P, Q⟫ < 0`, and `X`, `Z`, `Q` are above it.
+* `m < A`, `x i` is at the height of the tip, `0 < ⟪P, Q⟫`, `R` is below it, and `X`, `Z` are above it.
+In particular: if `Q` is above the tip and `R` below, `X` and `Z` are above the tip and `x i`, `m < A`, `x i` is above the tip or `m < 0`, and `⟪P, Q⟫
+≠ 0` in case `x i` is at the height of the tip, then the solid is locally Rupert.
+
+Why: the view is tilted such that only one of `x j`, `x k` is a corner, and there is a rigid motion whose velocities point into the pentagon at its
+five corners. -/
+def ThreeSlidesAlongABaseEdge : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    (∀ o, ![x 3, x 4, x 5] o - x 6 = ∑ l, q o l • (![x 0, x 1, x 2] l - x 6)) → det3 (x 0 - x 6) (x 1 - x 6) (x 2 - x 6) ≠ 0 →
+    let P := ![x 0, x 1, x 2] i - x 6
+    let Q := ![x 0, x 1, x 2] j - x 6
+    let R := ![x 0, x 1, x 2] k - x 6
+    let X := ![x 3, x 4, x 5] i - x 6
+    let Z := ![x 3, x 4, x 5] k - x 6
+    let a := q i i
+    let bc := q i j + q i k
+    let l := q k i
+    let st := q k j + q k k
+    let y := q j j + q j k
+    let z := q j i
+    let A := a / (bc - 1)
+    let m := (l - 1) / st
+    let h := fun V : ℝ³ => ⟪Q - R, V⟫
+    0 < a → 0 < st → 1 < bc → st < bc → a < l → 0 < (bc - st) * (l - 1) + st * (l - a) →
+    0 < z → 0 < (bc - 1) * z - a * (y - 1) → 0 < (st - bc) * (z - a) - (l - a) * (y - bc) → 0 < -(st * (z - l)) - (1 - l) * (y - st) → 0 < y →
+    (m < A ∧ 0 < h P ∧ h P < h X ∧ h P < h Z ∧ h R < h P) ∨
+      (m < 0 ∧ h P < 0 ∧ 0 < h X ∧ 0 < h Z ∧ 0 < h Q) ∨
+      (0 < m ∧ 0 < h Z ∧ h P < h Z ∧ h Z < h X ∧ h Z < h Q) ∨
+      (m < 0 ∧ h P = 0 ∧ ⟪P, Q⟫ < 0 ∧ 0 < h X ∧ 0 < h Z ∧ 0 < h Q) ∨
+      (m < A ∧ h P = 0 ∧ 0 < ⟪P, Q⟫ ∧ h R < 0 ∧ 0 < h X ∧ 0 < h Z) →
+    IsLocallyRupert (Finset.univ.image x)
+
 end MinimalityExtra
