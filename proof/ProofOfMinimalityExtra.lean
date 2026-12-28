@@ -382,6 +382,7 @@ public import MinimalityExtra.GramExtension
 public import MinimalityExtra.UnlevelTypes
 public import MinimalityExtra.OneWrongSign
 public import MinimalityExtra.TipQuadrilateralRows
+public import MinimalityExtra.FoldSeven
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -4552,3 +4553,12 @@ theorem MinimalityExtra.oneSplitAlongAnEdgeForOneWrongSign : MinimalityExtra.One
 
 -- A solid with one normal that has a negative product, to which `oneSplit_edge` applies.
 example : IsLocallyRupert (Finset.univ.image MinimalityExtra.OneWrongSign.example34) := MinimalityExtra.OneWrongSign.example34_isLocallyRupert
+
+/-- info: 'MinimalityExtra.sevenHeightsAreOneFold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenHeightsAreOneFold
+
+/-- info: 'MinimalityExtra.eightHeightsNeedNotBeOneFold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.eightHeightsNeedNotBeOneFold
+
+/-- info: 'MinimalityExtra.sevenVertexRupertIffOneFoldMovesInside' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenVertexRupertIffOneFoldMovesInside

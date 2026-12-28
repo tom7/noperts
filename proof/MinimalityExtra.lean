@@ -13586,4 +13586,54 @@ def OneSplitAlongAnEdgeForOneWrongSign : Prop :=
 
 end OneWrongSign
 
+section SevenHeights
+
+/-! ## Seven vertices: every list of heights is one fold -/
+
+/-- **On a simplicial solid with seven vertices, every list of heights is, up to sign, the maximum of two affine functions.**
+The vertices are `x i`, and `k i` are any seven numbers. The first hypothesis says that each `x i` is a vertex, the second that
+no plane with the solid on one side of it contains four vertices. The sign `s` is `1` or `-1`, and `l` and `m` are affine
+functions with `s * k i = max (l (x i)) (m (x i))`. Moreover `l` is attained on a set `I` of four vertices and `m` on a set `J`
+of four vertices, and the two sets have one vertex in common.
+
+Why: Lift each vertex to the point `(x i, k i)` of `ℝ⁴`. The claim is that two lower faces, or two upper faces, of the lifted
+polytope contain all seven points. For generic heights the seven points have a two dimensional space of affine dependencies,
+which says which four points are faces. Only the order of the slopes and seven signs matter, and the finitely many cases are
+checked by computation. The general case is a limit. With eight vertices this fails: `EightHeightsNeedNotBeOneFold`. -/
+def SevenHeightsAreOneFold : Prop :=
+  ∀ x : Fin 7 → ℝ³, (∀ i, x i ∉ convexHull ℝ (x '' {i}ᶜ)) →
+    (∀ (w : ℝ³) (c : ℝ), w ≠ 0 → (∀ i, ⟪w, x i⟫ ≤ c) → {i | ⟪w, x i⟫ = c}.ncard ≤ 3) →
+    ∀ k : Fin 7 → ℝ, ∃ (s : ℝ) (l m : ℝ³ →ᵃ[ℝ] ℝ) (I J : Finset (Fin 7)), (s = 1 ∨ s = -1) ∧
+      I.card = 4 ∧ J.card = 4 ∧ I ∪ J = Finset.univ ∧ (I ∩ J).card = 1 ∧
+      (∀ i, s * k i = max (l (x i)) (m (x i))) ∧ (∀ i ∈ I, s * k i = l (x i)) ∧ (∀ i ∈ J, s * k i = m (x i))
+
+/-- **With eight vertices there is a simplicial solid and a list of heights that is not the maximum of two affine functions, and
+neither is its negative.** The hypotheses on the vertices are those of `SevenHeightsAreOneFold`.
+
+Why: The eight points are `±(1,0,0)`, `±(0,1,0)`, `±(0,0,1)` and `±(1,1,1)/2`, with heights `0` on the first six and `±1` on the
+last two. The lifted polytope is a cross polytope of `ℝ⁴`, and its faces that together contain all eight points are opposite, so
+one is a lower face and the other an upper face. -/
+def EightHeightsNeedNotBeOneFold : Prop :=
+  ∃ (x : Fin 8 → ℝ³) (k : Fin 8 → ℝ), (∀ i, x i ∉ convexHull ℝ (x '' {i}ᶜ)) ∧
+    (∀ (w : ℝ³) (c : ℝ), w ≠ 0 → (∀ i, ⟪w, x i⟫ ≤ c) → {i | ⟪w, x i⟫ = c}.ncard ≤ 3) ∧
+    ∀ (s : ℝ) (l m : ℝ³ →ᵃ[ℝ] ℝ), s = 1 ∨ s = -1 → ¬ ∀ i, s * k i = max (l (x i)) (m (x i))
+
+/-- **A simplicial solid with seven vertices is Rupert if and only if a rigid motion, followed by moving each vertex along one
+direction by a folded affine function, takes all vertices into the interior.** `R` is orthogonal, `t` a vector, `v` a unit
+vector, and `a` and `b` are affine functions. The fold `b = 0` passes through one vertex, with `b ≤ 0` at three further vertices
+and `b ≥ 0` at the other three.
+
+Why: A solid is Rupert exactly if `R x + t + k x • v` is in the interior for some numbers `k x`, one for each vertex: `v` is the
+direction of the passage. By `SevenHeightsAreOneFold` the list `k` is one fold. -/
+def SevenVertexRupertIffOneFoldMovesInside : Prop :=
+  ∀ x : Fin 7 → ℝ³, (∀ i, x i ∉ convexHull ℝ (x '' {i}ᶜ)) →
+    (∀ (w : ℝ³) (c : ℝ), w ≠ 0 → (∀ i, ⟪w, x i⟫ ≤ c) → {i | ⟪w, x i⟫ = c}.ncard ≤ 3) →
+    (IsRupert (Finset.univ.image x) ↔
+      ∃ (R : ℝ³ ≃ₗᵢ[ℝ] ℝ³) (t v : ℝ³) (a b : ℝ³ →ᵃ[ℝ] ℝ) (I J : Finset (Fin 7)), ‖v‖ = 1 ∧
+        (∀ i, R (x i) + t + (a (x i) + max 0 (b (x i))) • v ∈ interior (convexHull ℝ (Set.range x))) ∧
+        I.card = 4 ∧ J.card = 4 ∧ I ∪ J = Finset.univ ∧ (I ∩ J).card = 1 ∧
+        (∀ i ∈ I, b (x i) ≤ 0) ∧ (∀ i ∈ J, 0 ≤ b (x i)))
+
+end SevenHeights
+
 end MinimalityExtra
