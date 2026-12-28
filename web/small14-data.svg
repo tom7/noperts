@@ -1,0 +1,415 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960.00" height="1240.00" viewBox="0 0 960.00 1240.00" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#202020">
+  <rect width="960.00" height="1240.00" fill="#ffffff"/>
+  <text x="24.00" y="34.00" text-anchor="start" font-size="22" font-weight="bold" fill="#202020">Small14</text>
+  <text x="24.00" y="58.00" text-anchor="start" fill="#606060">14 vertices, 36 edges, 24 faces (24 triangles)</text>
+  <polygon points="66.00,210.48 113.00,86.76 148.17,136.84" fill="#f7f7fb"/>
+  <polygon points="148.17,136.84 113.00,86.76 268.86,112.05" fill="#f3f3f7"/>
+  <polygon points="199.03,266.83 66.00,210.48 148.17,136.84" fill="#efeff3"/>
+  <polygon points="438.00,303.73 199.03,266.83 148.17,136.84" fill="#ececf0"/>
+  <polygon points="209.67,375.02 66.00,210.48 199.03,266.83" fill="#e5e5e9"/>
+  <polygon points="133.12,445.24 66.00,210.48 209.67,375.02" fill="#e1e1e5"/>
+  <polygon points="209.67,375.02 199.03,266.83 438.00,303.73" fill="#dddde1"/>
+  <polygon points="438.00,303.73 133.12,445.24 209.67,375.02" fill="#dbdbdf"/>
+  <polygon points="422.76,236.37 148.17,136.84 268.86,112.05" fill="#ededf1"/>
+  <polygon points="438.00,303.73 148.17,136.84 422.76,236.37" fill="#ededf1"/>
+  <line x1="116.83" y1="306.52" x2="231.49" y2="137.14" stroke="#6497d3" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="116.83" y1="306.52" x2="113.00" y2="86.76" stroke="#5f92ce" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="116.83" y1="306.52" x2="229.27" y2="286.31" stroke="#4f82bf" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="116.83" y1="306.52" x2="66.00" y2="210.48" stroke="#6195d1" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="116.83" y1="306.52" x2="133.12" y2="445.24" stroke="#225292" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="116.83" y1="306.52" x2="301.62" y2="168.52" stroke="#6da1dc" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="422.76" y1="236.37" x2="305.90" y2="329.02" stroke="#7eb3ed" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="422.76" y1="236.37" x2="301.62" y2="168.52" stroke="#3566a4" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="231.49" y1="137.14" x2="113.00" y2="86.76" stroke="#3f70ae" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="231.49" y1="137.14" x2="268.86" y2="112.05" stroke="#78ace7" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="231.49" y1="137.14" x2="301.62" y2="168.52" stroke="#3869a8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="229.27" y1="286.31" x2="305.90" y2="329.02" stroke="#6295d1" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="229.27" y1="286.31" x2="133.12" y2="445.24" stroke="#76aae5" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="229.27" y1="286.31" x2="301.62" y2="168.52" stroke="#5083c0" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="305.90" y1="329.02" x2="133.12" y2="445.24" stroke="#5789c6" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="305.90" y1="329.02" x2="438.00" y2="303.73" stroke="#4d80bd" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="305.90" y1="329.02" x2="301.62" y2="168.52" stroke="#689cd7" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="268.86" y1="112.05" x2="301.62" y2="168.52" stroke="#699dd8" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="422.76" y1="236.37" x2="148.17" y2="136.84" stroke="#84b9f3" stroke-width="4" stroke-linecap="round"/>
+  <line x1="422.76" y1="236.37" x2="268.86" y2="112.05" stroke="#4a7cb9" stroke-width="4" stroke-linecap="round"/>
+  <line x1="422.76" y1="236.37" x2="438.00" y2="303.73" stroke="#0e3d7e" stroke-width="4" stroke-linecap="round"/>
+  <line x1="148.17" y1="136.84" x2="113.00" y2="86.76" stroke="#3667a5" stroke-width="4" stroke-linecap="round"/>
+  <line x1="148.17" y1="136.84" x2="66.00" y2="210.48" stroke="#5285c2" stroke-width="4" stroke-linecap="round"/>
+  <line x1="148.17" y1="136.84" x2="199.03" y2="266.83" stroke="#3e6fad" stroke-width="4" stroke-linecap="round"/>
+  <line x1="148.17" y1="136.84" x2="268.86" y2="112.05" stroke="#6093d0" stroke-width="4" stroke-linecap="round"/>
+  <line x1="148.17" y1="136.84" x2="438.00" y2="303.73" stroke="#679bd6" stroke-width="4" stroke-linecap="round"/>
+  <line x1="209.67" y1="375.02" x2="66.00" y2="210.48" stroke="#77ace6" stroke-width="4" stroke-linecap="round"/>
+  <line x1="209.67" y1="375.02" x2="199.03" y2="266.83" stroke="#4779b6" stroke-width="4" stroke-linecap="round"/>
+  <line x1="209.67" y1="375.02" x2="133.12" y2="445.24" stroke="#3465a4" stroke-width="4" stroke-linecap="round"/>
+  <line x1="209.67" y1="375.02" x2="438.00" y2="303.73" stroke="#4f81be" stroke-width="4" stroke-linecap="round"/>
+  <line x1="113.00" y1="86.76" x2="66.00" y2="210.48" stroke="#4678b5" stroke-width="4" stroke-linecap="round"/>
+  <line x1="113.00" y1="86.76" x2="268.86" y2="112.05" stroke="#588bc7" stroke-width="4" stroke-linecap="round"/>
+  <line x1="66.00" y1="210.48" x2="199.03" y2="266.83" stroke="#6598d4" stroke-width="4" stroke-linecap="round"/>
+  <line x1="66.00" y1="210.48" x2="133.12" y2="445.24" stroke="#4779b7" stroke-width="4" stroke-linecap="round"/>
+  <line x1="199.03" y1="266.83" x2="438.00" y2="303.73" stroke="#4d7fbc" stroke-width="4" stroke-linecap="round"/>
+  <line x1="133.12" y1="445.24" x2="438.00" y2="303.73" stroke="#5e91cd" stroke-width="4" stroke-linecap="round"/>
+  <rect x="106.83" y="296.52" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#a8a8a8"/>
+  <text x="116.83" y="311.07" text-anchor="middle" font-size="13" fill="#606060">0</text>
+  <rect x="221.49" y="127.14" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#a8a8a8"/>
+  <text x="231.49" y="141.69" text-anchor="middle" font-size="13" fill="#606060">4</text>
+  <rect x="219.27" y="276.31" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#a8a8a8"/>
+  <text x="229.27" y="290.86" text-anchor="middle" font-size="13" fill="#606060">6</text>
+  <rect x="295.90" y="319.02" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#a8a8a8"/>
+  <text x="305.90" y="333.57" text-anchor="middle" font-size="13" fill="#606060">7</text>
+  <rect x="291.62" y="158.52" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#a8a8a8"/>
+  <text x="301.62" y="173.07" text-anchor="middle" font-size="13" fill="#606060">13</text>
+  <rect x="412.76" y="226.37" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="422.76" y="240.92" text-anchor="middle" font-size="13" fill="#202020">1</text>
+  <rect x="138.17" y="126.84" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="148.17" y="141.39" text-anchor="middle" font-size="13" fill="#202020">2</text>
+  <rect x="199.67" y="365.02" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="209.67" y="379.57" text-anchor="middle" font-size="13" fill="#202020">3</text>
+  <rect x="103.00" y="76.76" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="113.00" y="91.31" text-anchor="middle" font-size="13" fill="#202020">5</text>
+  <rect x="56.00" y="200.48" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="66.00" y="215.03" text-anchor="middle" font-size="13" fill="#202020">8</text>
+  <rect x="189.03" y="256.83" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="199.03" y="271.38" text-anchor="middle" font-size="13" fill="#202020">9</text>
+  <rect x="258.86" y="102.05" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="268.86" y="116.60" text-anchor="middle" font-size="13" fill="#202020">10</text>
+  <rect x="123.12" y="435.24" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="133.12" y="449.79" text-anchor="middle" font-size="13" fill="#202020">11</text>
+  <rect x="428.00" y="293.73" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="438.00" y="308.28" text-anchor="middle" font-size="13" fill="#202020">12</text>
+  <polygon points="843.17,306.52 728.51,137.14 847.00,86.76" fill="#eaeaee"/>
+  <polygon points="658.38,168.52 728.51,137.14 843.17,306.52" fill="#f0f0f4"/>
+  <polygon points="843.17,306.52 847.00,86.76 894.00,210.48" fill="#dbdbdf"/>
+  <polygon points="843.17,306.52 730.73,286.31 658.38,168.52" fill="#efeff3"/>
+  <polygon points="843.17,306.52 894.00,210.48 826.88,445.24" fill="#dbdbdf"/>
+  <polygon points="691.14,112.05 847.00,86.76 728.51,137.14" fill="#f5f5f9"/>
+  <polygon points="658.38,168.52 691.14,112.05 728.51,137.14" fill="#f7f7fb"/>
+  <polygon points="730.73,286.31 654.10,329.02 658.38,168.52" fill="#ececf0"/>
+  <polygon points="654.10,329.02 826.88,445.24 522.00,303.73" fill="#dbdbdf"/>
+  <polygon points="826.88,445.24 730.73,286.31 843.17,306.52" fill="#dfdfe3"/>
+  <polygon points="537.24,236.37 654.10,329.02 522.00,303.73" fill="#eaeaee"/>
+  <polygon points="658.38,168.52 654.10,329.02 537.24,236.37" fill="#ededf1"/>
+  <polygon points="537.24,236.37 691.14,112.05 658.38,168.52" fill="#f6f6fa"/>
+  <polygon points="826.88,445.24 654.10,329.02 730.73,286.31" fill="#dfdfe3"/>
+  <line x1="537.24" y1="236.37" x2="811.83" y2="136.84" stroke="#84b9f3" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="811.83" y1="136.84" x2="847.00" y2="86.76" stroke="#3667a5" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="811.83" y1="136.84" x2="894.00" y2="210.48" stroke="#5285c2" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="811.83" y1="136.84" x2="760.97" y2="266.83" stroke="#3e6fad" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="811.83" y1="136.84" x2="691.14" y2="112.05" stroke="#6093d0" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="811.83" y1="136.84" x2="522.00" y2="303.73" stroke="#679bd6" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="750.33" y1="375.02" x2="894.00" y2="210.48" stroke="#77ace6" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="750.33" y1="375.02" x2="760.97" y2="266.83" stroke="#4779b6" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="750.33" y1="375.02" x2="826.88" y2="445.24" stroke="#3465a4" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="750.33" y1="375.02" x2="522.00" y2="303.73" stroke="#4f81be" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="894.00" y1="210.48" x2="760.97" y2="266.83" stroke="#6598d4" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="760.97" y1="266.83" x2="522.00" y2="303.73" stroke="#4d7fbc" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="843.17" y1="306.52" x2="728.51" y2="137.14" stroke="#6497d3" stroke-width="4" stroke-linecap="round"/>
+  <line x1="843.17" y1="306.52" x2="847.00" y2="86.76" stroke="#5f92ce" stroke-width="4" stroke-linecap="round"/>
+  <line x1="843.17" y1="306.52" x2="730.73" y2="286.31" stroke="#4f82bf" stroke-width="4" stroke-linecap="round"/>
+  <line x1="843.17" y1="306.52" x2="894.00" y2="210.48" stroke="#6195d1" stroke-width="4" stroke-linecap="round"/>
+  <line x1="843.17" y1="306.52" x2="826.88" y2="445.24" stroke="#225292" stroke-width="4" stroke-linecap="round"/>
+  <line x1="843.17" y1="306.52" x2="658.38" y2="168.52" stroke="#6da1dc" stroke-width="4" stroke-linecap="round"/>
+  <line x1="537.24" y1="236.37" x2="654.10" y2="329.02" stroke="#7eb3ed" stroke-width="4" stroke-linecap="round"/>
+  <line x1="537.24" y1="236.37" x2="691.14" y2="112.05" stroke="#4a7cb9" stroke-width="4" stroke-linecap="round"/>
+  <line x1="537.24" y1="236.37" x2="522.00" y2="303.73" stroke="#0e3d7e" stroke-width="4" stroke-linecap="round"/>
+  <line x1="537.24" y1="236.37" x2="658.38" y2="168.52" stroke="#3566a4" stroke-width="4" stroke-linecap="round"/>
+  <line x1="728.51" y1="137.14" x2="847.00" y2="86.76" stroke="#3f70ae" stroke-width="4" stroke-linecap="round"/>
+  <line x1="728.51" y1="137.14" x2="691.14" y2="112.05" stroke="#78ace7" stroke-width="4" stroke-linecap="round"/>
+  <line x1="728.51" y1="137.14" x2="658.38" y2="168.52" stroke="#3869a8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="847.00" y1="86.76" x2="894.00" y2="210.48" stroke="#4678b5" stroke-width="4" stroke-linecap="round"/>
+  <line x1="847.00" y1="86.76" x2="691.14" y2="112.05" stroke="#588bc7" stroke-width="4" stroke-linecap="round"/>
+  <line x1="730.73" y1="286.31" x2="654.10" y2="329.02" stroke="#6295d1" stroke-width="4" stroke-linecap="round"/>
+  <line x1="730.73" y1="286.31" x2="826.88" y2="445.24" stroke="#76aae5" stroke-width="4" stroke-linecap="round"/>
+  <line x1="730.73" y1="286.31" x2="658.38" y2="168.52" stroke="#5083c0" stroke-width="4" stroke-linecap="round"/>
+  <line x1="654.10" y1="329.02" x2="826.88" y2="445.24" stroke="#5789c6" stroke-width="4" stroke-linecap="round"/>
+  <line x1="654.10" y1="329.02" x2="522.00" y2="303.73" stroke="#4d80bd" stroke-width="4" stroke-linecap="round"/>
+  <line x1="654.10" y1="329.02" x2="658.38" y2="168.52" stroke="#689cd7" stroke-width="4" stroke-linecap="round"/>
+  <line x1="894.00" y1="210.48" x2="826.88" y2="445.24" stroke="#4779b7" stroke-width="4" stroke-linecap="round"/>
+  <line x1="691.14" y1="112.05" x2="658.38" y2="168.52" stroke="#699dd8" stroke-width="4" stroke-linecap="round"/>
+  <line x1="826.88" y1="445.24" x2="522.00" y2="303.73" stroke="#5e91cd" stroke-width="4" stroke-linecap="round"/>
+  <rect x="801.83" y="126.84" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#a8a8a8"/>
+  <text x="811.83" y="141.39" text-anchor="middle" font-size="13" fill="#606060">2</text>
+  <rect x="740.33" y="365.02" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#a8a8a8"/>
+  <text x="750.33" y="379.57" text-anchor="middle" font-size="13" fill="#606060">3</text>
+  <rect x="750.97" y="256.83" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#a8a8a8"/>
+  <text x="760.97" y="271.38" text-anchor="middle" font-size="13" fill="#606060">9</text>
+  <rect x="833.17" y="296.52" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="843.17" y="311.07" text-anchor="middle" font-size="13" fill="#202020">0</text>
+  <rect x="527.24" y="226.37" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="537.24" y="240.92" text-anchor="middle" font-size="13" fill="#202020">1</text>
+  <rect x="718.51" y="127.14" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="728.51" y="141.69" text-anchor="middle" font-size="13" fill="#202020">4</text>
+  <rect x="837.00" y="76.76" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="847.00" y="91.31" text-anchor="middle" font-size="13" fill="#202020">5</text>
+  <rect x="720.73" y="276.31" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="730.73" y="290.86" text-anchor="middle" font-size="13" fill="#202020">6</text>
+  <rect x="644.10" y="319.02" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="654.10" y="333.57" text-anchor="middle" font-size="13" fill="#202020">7</text>
+  <rect x="884.00" y="200.48" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="894.00" y="215.03" text-anchor="middle" font-size="13" fill="#202020">8</text>
+  <rect x="681.14" y="102.05" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="691.14" y="116.60" text-anchor="middle" font-size="13" fill="#202020">10</text>
+  <rect x="816.88" y="435.24" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="826.88" y="449.79" text-anchor="middle" font-size="13" fill="#202020">11</text>
+  <rect x="512.00" y="293.73" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="522.00" y="308.28" text-anchor="middle" font-size="13" fill="#202020">12</text>
+  <rect x="648.38" y="158.52" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="658.38" y="173.07" text-anchor="middle" font-size="13" fill="#202020">13</text>
+  <text x="78.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">edges</text>
+  <text x="414.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">dihedral angle</text>
+  <text x="514.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">length</text>
+  <rect x="24.00" y="507.00" width="32" height="8" fill="#0e3d7e"/>
+  <text x="78.00" y="516.00" text-anchor="end">1</text>
+  <text x="90.00" y="516.00" text-anchor="start">1–12</text>
+  <text x="414.00" y="516.00" text-anchor="end">85.039133°</text>
+  <text x="514.00" y="516.00" text-anchor="end">38.794329</text>
+  <rect x="24.00" y="527.00" width="32" height="8" fill="#225292"/>
+  <text x="78.00" y="536.00" text-anchor="end">1</text>
+  <text x="90.00" y="536.00" text-anchor="start">0–11</text>
+  <text x="414.00" y="536.00" text-anchor="end">100.924599°</text>
+  <text x="514.00" y="536.00" text-anchor="end">77.233412</text>
+  <rect x="24.00" y="547.00" width="32" height="8" fill="#3465a4"/>
+  <text x="78.00" y="556.00" text-anchor="end">1</text>
+  <text x="90.00" y="556.00" text-anchor="start">3–11</text>
+  <text x="414.00" y="556.00" text-anchor="end">115.521385°</text>
+  <text x="514.00" y="556.00" text-anchor="end">87.521426</text>
+  <rect x="24.00" y="567.00" width="32" height="8" fill="#3566a4"/>
+  <text x="78.00" y="576.00" text-anchor="end">1</text>
+  <text x="90.00" y="576.00" text-anchor="start">1–13</text>
+  <text x="414.00" y="576.00" text-anchor="end">116.082118°</text>
+  <text x="514.00" y="576.00" text-anchor="end">101.833197</text>
+  <rect x="24.00" y="587.00" width="32" height="8" fill="#3667a5"/>
+  <text x="78.00" y="596.00" text-anchor="end">1</text>
+  <text x="90.00" y="596.00" text-anchor="start">2–5</text>
+  <text x="414.00" y="596.00" text-anchor="end">116.831381°</text>
+  <text x="514.00" y="596.00" text-anchor="end">51.468437</text>
+  <rect x="24.00" y="607.00" width="32" height="8" fill="#3869a8"/>
+  <text x="78.00" y="616.00" text-anchor="end">1</text>
+  <text x="90.00" y="616.00" text-anchor="start">4–13</text>
+  <text x="414.00" y="616.00" text-anchor="end">118.672384°</text>
+  <text x="514.00" y="616.00" text-anchor="end">39.560081</text>
+  <rect x="24.00" y="627.00" width="32" height="8" fill="#3e6fad"/>
+  <text x="78.00" y="636.00" text-anchor="end">1</text>
+  <text x="90.00" y="636.00" text-anchor="start">2–9</text>
+  <text x="414.00" y="636.00" text-anchor="end">123.250172°</text>
+  <text x="514.00" y="636.00" text-anchor="end">64.761099</text>
+  <rect x="24.00" y="647.00" width="32" height="8" fill="#3f70ae"/>
+  <text x="78.00" y="656.00" text-anchor="end">1</text>
+  <text x="90.00" y="656.00" text-anchor="start">4–5</text>
+  <text x="414.00" y="656.00" text-anchor="end">124.277963°</text>
+  <text x="514.00" y="656.00" text-anchor="end">98.863542</text>
+  <rect x="24.00" y="667.00" width="32" height="8" fill="#4678b5"/>
+  <text x="78.00" y="676.00" text-anchor="end">1</text>
+  <text x="90.00" y="676.00" text-anchor="start">5–8</text>
+  <text x="414.00" y="676.00" text-anchor="end">129.834853°</text>
+  <text x="514.00" y="676.00" text-anchor="end">63.890531</text>
+  <rect x="24.00" y="687.00" width="32" height="8" fill="#4779b6"/>
+  <text x="78.00" y="696.00" text-anchor="end">1</text>
+  <text x="90.00" y="696.00" text-anchor="start">3–9</text>
+  <text x="414.00" y="696.00" text-anchor="end">130.567077°</text>
+  <text x="514.00" y="696.00" text-anchor="end">58.540584</text>
+  <rect x="24.00" y="707.00" width="32" height="8" fill="#4779b7"/>
+  <text x="78.00" y="716.00" text-anchor="end">1</text>
+  <text x="90.00" y="716.00" text-anchor="start">8–11</text>
+  <text x="414.00" y="716.00" text-anchor="end">131.089382°</text>
+  <text x="514.00" y="716.00" text-anchor="end">133.693680</text>
+  <rect x="24.00" y="727.00" width="32" height="8" fill="#4a7cb9"/>
+  <text x="78.00" y="736.00" text-anchor="end">1</text>
+  <text x="90.00" y="736.00" text-anchor="start">1–10</text>
+  <text x="414.00" y="736.00" text-anchor="end">132.904629°</text>
+  <text x="514.00" y="736.00" text-anchor="end">91.372862</text>
+  <rect x="24.00" y="747.00" width="32" height="8" fill="#4d7fbc"/>
+  <text x="78.00" y="756.00" text-anchor="end">1</text>
+  <text x="90.00" y="756.00" text-anchor="start">9–12</text>
+  <text x="414.00" y="756.00" text-anchor="end">135.554277°</text>
+  <text x="514.00" y="756.00" text-anchor="end">120.453310</text>
+  <rect x="24.00" y="767.00" width="32" height="8" fill="#4d80bd"/>
+  <text x="78.00" y="776.00" text-anchor="end">1</text>
+  <text x="90.00" y="776.00" text-anchor="start">7–12</text>
+  <text x="414.00" y="776.00" text-anchor="end">136.037893°</text>
+  <text x="514.00" y="776.00" text-anchor="end">101.400197</text>
+  <rect x="24.00" y="787.00" width="32" height="8" fill="#4f81be"/>
+  <text x="78.00" y="796.00" text-anchor="end">1</text>
+  <text x="90.00" y="796.00" text-anchor="start">3–12</text>
+  <text x="414.00" y="796.00" text-anchor="end">137.139900°</text>
+  <text x="514.00" y="796.00" text-anchor="end">111.346307</text>
+  <rect x="24.00" y="807.00" width="32" height="8" fill="#4f82bf"/>
+  <text x="78.00" y="816.00" text-anchor="end">1</text>
+  <text x="90.00" y="816.00" text-anchor="start">0–6</text>
+  <text x="414.00" y="816.00" text-anchor="end">137.433289°</text>
+  <text x="514.00" y="816.00" text-anchor="end">52.886671</text>
+  <rect x="24.00" y="827.00" width="32" height="8" fill="#5083c0"/>
+  <text x="78.00" y="836.00" text-anchor="end">1</text>
+  <text x="90.00" y="836.00" text-anchor="start">6–13</text>
+  <text x="414.00" y="836.00" text-anchor="end">138.227769°</text>
+  <text x="514.00" y="836.00" text-anchor="end">63.851390</text>
+  <rect x="24.00" y="847.00" width="32" height="8" fill="#5285c2"/>
+  <text x="78.00" y="856.00" text-anchor="end">1</text>
+  <text x="90.00" y="856.00" text-anchor="start">2–8</text>
+  <text x="414.00" y="856.00" text-anchor="end">139.851568°</text>
+  <text x="514.00" y="856.00" text-anchor="end">56.293872</text>
+  <rect x="24.00" y="867.00" width="32" height="8" fill="#5789c6"/>
+  <text x="78.00" y="876.00" text-anchor="end">1</text>
+  <text x="90.00" y="876.00" text-anchor="start">7–11</text>
+  <text x="414.00" y="876.00" text-anchor="end">143.373524°</text>
+  <text x="514.00" y="876.00" text-anchor="end">98.569772</text>
+  <rect x="24.00" y="887.00" width="32" height="8" fill="#588bc7"/>
+  <text x="78.00" y="896.00" text-anchor="end">1</text>
+  <text x="90.00" y="896.00" text-anchor="start">5–10</text>
+  <text x="414.00" y="896.00" text-anchor="end">144.471760°</text>
+  <text x="514.00" y="896.00" text-anchor="end">73.783467</text>
+  <rect x="24.00" y="907.00" width="32" height="8" fill="#5e91cd"/>
+  <text x="78.00" y="916.00" text-anchor="end">1</text>
+  <text x="90.00" y="916.00" text-anchor="start">11–12</text>
+  <text x="414.00" y="916.00" text-anchor="end">149.035444°</text>
+  <text x="514.00" y="916.00" text-anchor="end">165.414631</text>
+  <rect x="24.00" y="927.00" width="32" height="8" fill="#5f92ce"/>
+  <text x="78.00" y="936.00" text-anchor="end">1</text>
+  <text x="90.00" y="936.00" text-anchor="start">0–5</text>
+  <text x="414.00" y="936.00" text-anchor="end">150.253707°</text>
+  <text x="514.00" y="936.00" text-anchor="end">139.466842</text>
+  <rect x="24.00" y="947.00" width="32" height="8" fill="#6093d0"/>
+  <text x="78.00" y="956.00" text-anchor="end">1</text>
+  <text x="90.00" y="956.00" text-anchor="start">2–10</text>
+  <text x="414.00" y="956.00" text-anchor="end">151.125768°</text>
+  <text x="514.00" y="956.00" text-anchor="end">79.126481</text>
+  <rect x="24.00" y="967.00" width="32" height="8" fill="#6195d1"/>
+  <text x="78.00" y="976.00" text-anchor="end">1</text>
+  <text x="90.00" y="976.00" text-anchor="start">0–8</text>
+  <text x="414.00" y="976.00" text-anchor="end">152.045515°</text>
+  <text x="514.00" y="976.00" text-anchor="end">125.223800</text>
+  <rect x="24.00" y="987.00" width="32" height="8" fill="#6295d1"/>
+  <text x="78.00" y="996.00" text-anchor="end">1</text>
+  <text x="90.00" y="996.00" text-anchor="start">6–7</text>
+  <text x="414.00" y="996.00" text-anchor="end">152.146936°</text>
+  <text x="514.00" y="996.00" text-anchor="end">47.602521</text>
+  <rect x="24.00" y="1007.00" width="32" height="8" fill="#6497d3"/>
+  <text x="78.00" y="1016.00" text-anchor="end">1</text>
+  <text x="90.00" y="1016.00" text-anchor="start">0–4</text>
+  <text x="414.00" y="1016.00" text-anchor="end">153.956596°</text>
+  <text x="514.00" y="1016.00" text-anchor="end">95.775780</text>
+  <rect x="24.00" y="1027.00" width="32" height="8" fill="#6598d4"/>
+  <text x="78.00" y="1036.00" text-anchor="end">1</text>
+  <text x="90.00" y="1036.00" text-anchor="start">8–9</text>
+  <text x="414.00" y="1036.00" text-anchor="end">154.797959°</text>
+  <text x="514.00" y="1036.00" text-anchor="end">73.627441</text>
+  <rect x="24.00" y="1047.00" width="32" height="8" fill="#679bd6"/>
+  <text x="78.00" y="1056.00" text-anchor="end">1</text>
+  <text x="90.00" y="1056.00" text-anchor="start">2–12</text>
+  <text x="414.00" y="1056.00" text-anchor="end">156.713100°</text>
+  <text x="514.00" y="1056.00" text-anchor="end">158.886752</text>
+  <rect x="24.00" y="1067.00" width="32" height="8" fill="#689cd7"/>
+  <text x="78.00" y="1076.00" text-anchor="end">1</text>
+  <text x="90.00" y="1076.00" text-anchor="start">7–13</text>
+  <text x="414.00" y="1076.00" text-anchor="end">157.277832°</text>
+  <text x="514.00" y="1076.00" text-anchor="end">76.974022</text>
+  <rect x="24.00" y="1087.00" width="32" height="8" fill="#699dd8"/>
+  <text x="78.00" y="1096.00" text-anchor="end">1</text>
+  <text x="90.00" y="1096.00" text-anchor="start">10–13</text>
+  <text x="414.00" y="1096.00" text-anchor="end">158.214746°</text>
+  <text x="514.00" y="1096.00" text-anchor="end">89.827613</text>
+  <rect x="24.00" y="1107.00" width="32" height="8" fill="#6da1dc"/>
+  <text x="78.00" y="1116.00" text-anchor="end">1</text>
+  <text x="90.00" y="1116.00" text-anchor="start">0–13</text>
+  <text x="414.00" y="1116.00" text-anchor="end">161.216338°</text>
+  <text x="514.00" y="1116.00" text-anchor="end">106.329676</text>
+  <rect x="24.00" y="1127.00" width="32" height="8" fill="#76aae5"/>
+  <text x="78.00" y="1136.00" text-anchor="end">1</text>
+  <text x="90.00" y="1136.00" text-anchor="start">6–11</text>
+  <text x="414.00" y="1136.00" text-anchor="end">168.486582°</text>
+  <text x="514.00" y="1136.00" text-anchor="end">97.908120</text>
+  <rect x="24.00" y="1147.00" width="32" height="8" fill="#77ace6"/>
+  <text x="78.00" y="1156.00" text-anchor="end">1</text>
+  <text x="90.00" y="1156.00" text-anchor="start">3–8</text>
+  <text x="414.00" y="1156.00" text-anchor="end">169.687120°</text>
+  <text x="514.00" y="1156.00" text-anchor="end">100.707497</text>
+  <rect x="24.00" y="1167.00" width="32" height="8" fill="#78ace7"/>
+  <text x="78.00" y="1176.00" text-anchor="end">1</text>
+  <text x="90.00" y="1176.00" text-anchor="start">4–10</text>
+  <text x="414.00" y="1176.00" text-anchor="end">170.089971°</text>
+  <text x="514.00" y="1176.00" text-anchor="end">70.156967</text>
+  <rect x="24.00" y="1187.00" width="32" height="8" fill="#7eb3ed"/>
+  <text x="78.00" y="1196.00" text-anchor="end">1</text>
+  <text x="90.00" y="1196.00" text-anchor="start">1–7</text>
+  <text x="414.00" y="1196.00" text-anchor="end">175.131727°</text>
+  <text x="514.00" y="1196.00" text-anchor="end">89.994444</text>
+  <rect x="24.00" y="1207.00" width="32" height="8" fill="#84b9f3"/>
+  <text x="78.00" y="1216.00" text-anchor="end">1</text>
+  <text x="90.00" y="1216.00" text-anchor="start">1–2</text>
+  <text x="414.00" y="1216.00" text-anchor="end">179.827071°</text>
+  <text x="514.00" y="1216.00" text-anchor="end">147.627911</text>
+  <text x="594.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">vertex</text>
+  <text x="684.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">x</text>
+  <text x="769.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">y</text>
+  <text x="854.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">z</text>
+  <text x="936.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">degree</text>
+  <text x="594.00" y="516.00" text-anchor="end">0</text>
+  <text x="684.00" y="516.00" text-anchor="end">−14</text>
+  <text x="769.00" y="516.00" text-anchor="end">49</text>
+  <text x="854.00" y="516.00" text-anchor="end">−83</text>
+  <text x="936.00" y="516.00" text-anchor="end">6</text>
+  <text x="594.00" y="536.00" text-anchor="end">1</text>
+  <text x="684.00" y="536.00" text-anchor="end">36</text>
+  <text x="769.00" y="536.00" text-anchor="end">−84</text>
+  <text x="854.00" y="536.00" text-anchor="end">0</text>
+  <text x="936.00" y="536.00" text-anchor="end">5</text>
+  <text x="594.00" y="556.00" text-anchor="end">2</text>
+  <text x="684.00" y="556.00" text-anchor="end">39</text>
+  <text x="769.00" y="556.00" text-anchor="end">47</text>
+  <text x="854.00" y="556.00" text-anchor="end">68</text>
+  <text x="936.00" y="556.00" text-anchor="end">6</text>
+  <text x="594.00" y="576.00" text-anchor="end">3</text>
+  <text x="684.00" y="576.00" text-anchor="end">−55</text>
+  <text x="769.00" y="576.00" text-anchor="end">−5</text>
+  <text x="854.00" y="576.00" text-anchor="end">25</text>
+  <text x="936.00" y="576.00" text-anchor="end">4</text>
+  <text x="594.00" y="596.00" text-anchor="end">4</text>
+  <text x="684.00" y="596.00" text-anchor="end">70</text>
+  <text x="769.00" y="596.00" text-anchor="end">15</text>
+  <text x="854.00" y="596.00" text-anchor="end">−52</text>
+  <text x="936.00" y="596.00" text-anchor="end">4</text>
+  <text x="594.00" y="616.00" text-anchor="end">5</text>
+  <text x="684.00" y="616.00" text-anchor="end">65</text>
+  <text x="769.00" y="616.00" text-anchor="end">70</text>
+  <text x="854.00" y="616.00" text-anchor="end">30</text>
+  <text x="936.00" y="616.00" text-anchor="end">5</text>
+  <text x="594.00" y="636.00" text-anchor="end">6</text>
+  <text x="684.00" y="636.00" text-anchor="end">8</text>
+  <text x="769.00" y="636.00" text-anchor="end">1</text>
+  <text x="854.00" y="636.00" text-anchor="end">−86</text>
+  <text x="936.00" y="636.00" text-anchor="end">4</text>
+  <text x="594.00" y="656.00" text-anchor="end">7</text>
+  <text x="684.00" y="656.00" text-anchor="end">−7</text>
+  <text x="769.00" y="656.00" text-anchor="end">−39</text>
+  <text x="854.00" y="656.00" text-anchor="end">−65</text>
+  <text x="936.00" y="656.00" text-anchor="end">5</text>
+  <text x="594.00" y="676.00" text-anchor="end">8</text>
+  <text x="684.00" y="676.00" text-anchor="end">2</text>
+  <text x="769.00" y="676.00" text-anchor="end">77</text>
+  <text x="854.00" y="676.00" text-anchor="end">38</text>
+  <text x="936.00" y="676.00" text-anchor="end">6</text>
+  <text x="594.00" y="696.00" text-anchor="end">9</text>
+  <text x="684.00" y="696.00" text-anchor="end">−14</text>
+  <text x="769.00" y="696.00" text-anchor="end">10</text>
+  <text x="854.00" y="696.00" text-anchor="end">64</text>
+  <text x="936.00" y="696.00" text-anchor="end">4</text>
+  <text x="594.00" y="716.00" text-anchor="end">10</text>
+  <text x="684.00" y="716.00" text-anchor="end">73</text>
+  <text x="769.00" y="716.00" text-anchor="end">−2</text>
+  <text x="854.00" y="716.00" text-anchor="end">16</text>
+  <text x="936.00" y="716.00" text-anchor="end">5</text>
+  <text x="594.00" y="736.00" text-anchor="end">11</text>
+  <text x="684.00" y="736.00" text-anchor="end">−81</text>
+  <text x="769.00" y="736.00" text-anchor="end">25</text>
+  <text x="854.00" y="736.00" text-anchor="end">−53</text>
+  <text x="936.00" y="736.00" text-anchor="end">6</text>
+  <text x="594.00" y="756.00" text-anchor="end">12</text>
+  <text x="684.00" y="756.00" text-anchor="end">4</text>
+  <text x="769.00" y="756.00" text-anchor="end">−99</text>
+  <text x="854.00" y="756.00" text-anchor="end">16</text>
+  <text x="936.00" y="756.00" text-anchor="end">6</text>
+  <text x="594.00" y="776.00" text-anchor="end">13</text>
+  <text x="684.00" y="776.00" text-anchor="end">67</text>
+  <text x="769.00" y="776.00" text-anchor="end">−19</text>
+  <text x="854.00" y="776.00" text-anchor="end">−72</text>
+  <text x="936.00" y="776.00" text-anchor="end">6</text>
+</svg>

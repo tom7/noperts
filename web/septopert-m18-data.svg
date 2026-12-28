@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960.00" height="684.00" viewBox="0 0 960.00 684.00" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#202020">
+  <rect width="960.00" height="684.00" fill="#ffffff"/>
+  <text x="24.00" y="34.00" text-anchor="start" font-size="22" font-weight="bold" fill="#202020">SeptopertM18</text>
+  <text x="24.00" y="58.00" text-anchor="start" fill="#606060">7 vertices, 15 edges, 10 faces (10 triangles)</text>
+  <polygon points="213.37,421.73 66.00,333.11 438.00,285.39" fill="#dbdbdf"/>
+  <polygon points="438.00,285.39 253.43,182.23 289.79,110.27" fill="#e9e9ed"/>
+  <polygon points="289.79,110.27 253.43,182.23 96.90,135.02" fill="#f6f6fa"/>
+  <polygon points="438.00,285.39 66.00,333.11 253.43,182.23" fill="#dfdfe3"/>
+  <polygon points="66.00,333.11 96.90,135.02 253.43,182.23" fill="#f9f9fd"/>
+  <line x1="438.00" y1="285.39" x2="136.12" y2="194.34" stroke="#d1c400" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="136.12" y1="194.34" x2="66.00" y2="333.11" stroke="#d1c400" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="136.12" y1="194.34" x2="96.90" y2="135.02" stroke="#009e73" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="136.12" y1="194.34" x2="289.79" y2="110.27" stroke="#009e73" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="136.12" y1="194.34" x2="213.37" y2="421.73" stroke="#0072b2" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="438.00" y1="285.39" x2="66.00" y2="333.11" stroke="#d1c400" stroke-width="4" stroke-linecap="round"/>
+  <line x1="438.00" y1="285.39" x2="253.43" y2="182.23" stroke="#009e73" stroke-width="4" stroke-linecap="round"/>
+  <line x1="438.00" y1="285.39" x2="289.79" y2="110.27" stroke="#009e73" stroke-width="4" stroke-linecap="round"/>
+  <line x1="438.00" y1="285.39" x2="213.37" y2="421.73" stroke="#0072b2" stroke-width="4" stroke-linecap="round"/>
+  <line x1="66.00" y1="333.11" x2="96.90" y2="135.02" stroke="#009e73" stroke-width="4" stroke-linecap="round"/>
+  <line x1="66.00" y1="333.11" x2="253.43" y2="182.23" stroke="#009e73" stroke-width="4" stroke-linecap="round"/>
+  <line x1="66.00" y1="333.11" x2="213.37" y2="421.73" stroke="#0072b2" stroke-width="4" stroke-linecap="round"/>
+  <line x1="96.90" y1="135.02" x2="253.43" y2="182.23" stroke="#d23927" stroke-width="4" stroke-linecap="round"/>
+  <line x1="96.90" y1="135.02" x2="289.79" y2="110.27" stroke="#d23927" stroke-width="4" stroke-linecap="round"/>
+  <line x1="253.43" y1="182.23" x2="289.79" y2="110.27" stroke="#d23927" stroke-width="4" stroke-linecap="round"/>
+  <rect x="126.12" y="184.34" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#a8a8a8"/>
+  <text x="136.12" y="198.89" text-anchor="middle" font-size="13" fill="#606060">1</text>
+  <rect x="428.00" y="275.39" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="438.00" y="289.94" text-anchor="middle" font-size="13" fill="#202020">0</text>
+  <rect x="56.00" y="323.11" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="66.00" y="337.66" text-anchor="middle" font-size="13" fill="#202020">2</text>
+  <rect x="86.90" y="125.02" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="96.90" y="139.57" text-anchor="middle" font-size="13" fill="#202020">3</text>
+  <rect x="243.43" y="172.23" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="253.43" y="186.78" text-anchor="middle" font-size="13" fill="#202020">4</text>
+  <rect x="279.79" y="100.27" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="289.79" y="114.82" text-anchor="middle" font-size="13" fill="#202020">5</text>
+  <rect x="203.37" y="411.73" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="213.37" y="426.28" text-anchor="middle" font-size="13" fill="#202020">6</text>
+  <polygon points="670.21,110.27 823.88,194.34 522.00,285.39" fill="#f6f6fa"/>
+  <polygon points="522.00,285.39 823.88,194.34 746.63,421.73" fill="#e9e9ed"/>
+  <polygon points="823.88,194.34 894.00,333.11 746.63,421.73" fill="#dbdbdf"/>
+  <polygon points="670.21,110.27 863.10,135.02 823.88,194.34" fill="#f2f2f6"/>
+  <polygon points="863.10,135.02 894.00,333.11 823.88,194.34" fill="#dbdbdf"/>
+  <line x1="522.00" y1="285.39" x2="894.00" y2="333.11" stroke="#d1c400" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="522.00" y1="285.39" x2="706.57" y2="182.23" stroke="#009e73" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="894.00" y1="333.11" x2="706.57" y2="182.23" stroke="#009e73" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="863.10" y1="135.02" x2="706.57" y2="182.23" stroke="#d23927" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="706.57" y1="182.23" x2="670.21" y2="110.27" stroke="#d23927" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 5"/>
+  <line x1="522.00" y1="285.39" x2="823.88" y2="194.34" stroke="#d1c400" stroke-width="4" stroke-linecap="round"/>
+  <line x1="522.00" y1="285.39" x2="670.21" y2="110.27" stroke="#009e73" stroke-width="4" stroke-linecap="round"/>
+  <line x1="522.00" y1="285.39" x2="746.63" y2="421.73" stroke="#0072b2" stroke-width="4" stroke-linecap="round"/>
+  <line x1="823.88" y1="194.34" x2="894.00" y2="333.11" stroke="#d1c400" stroke-width="4" stroke-linecap="round"/>
+  <line x1="823.88" y1="194.34" x2="863.10" y2="135.02" stroke="#009e73" stroke-width="4" stroke-linecap="round"/>
+  <line x1="823.88" y1="194.34" x2="670.21" y2="110.27" stroke="#009e73" stroke-width="4" stroke-linecap="round"/>
+  <line x1="823.88" y1="194.34" x2="746.63" y2="421.73" stroke="#0072b2" stroke-width="4" stroke-linecap="round"/>
+  <line x1="894.00" y1="333.11" x2="863.10" y2="135.02" stroke="#009e73" stroke-width="4" stroke-linecap="round"/>
+  <line x1="894.00" y1="333.11" x2="746.63" y2="421.73" stroke="#0072b2" stroke-width="4" stroke-linecap="round"/>
+  <line x1="863.10" y1="135.02" x2="670.21" y2="110.27" stroke="#d23927" stroke-width="4" stroke-linecap="round"/>
+  <rect x="696.57" y="172.23" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#a8a8a8"/>
+  <text x="706.57" y="186.78" text-anchor="middle" font-size="13" fill="#606060">4</text>
+  <rect x="512.00" y="275.39" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="522.00" y="289.94" text-anchor="middle" font-size="13" fill="#202020">0</text>
+  <rect x="813.88" y="184.34" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="823.88" y="198.89" text-anchor="middle" font-size="13" fill="#202020">1</text>
+  <rect x="884.00" y="323.11" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="894.00" y="337.66" text-anchor="middle" font-size="13" fill="#202020">2</text>
+  <rect x="853.10" y="125.02" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="863.10" y="139.57" text-anchor="middle" font-size="13" fill="#202020">3</text>
+  <rect x="660.21" y="100.27" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="670.21" y="114.82" text-anchor="middle" font-size="13" fill="#202020">5</text>
+  <rect x="736.63" y="411.73" width="20.00" height="20.00" rx="10" fill="#ffffff" stroke="#202020"/>
+  <text x="746.63" y="426.28" text-anchor="middle" font-size="13" fill="#202020">6</text>
+  <text x="78.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">edges</text>
+  <text x="414.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">dihedral angle</text>
+  <text x="514.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">length</text>
+  <rect x="24.00" y="507.00" width="32" height="8" fill="#0072b2"/>
+  <text x="78.00" y="516.00" text-anchor="end">3</text>
+  <text x="90.00" y="516.00" text-anchor="start">0–6, 1–6, 2–6</text>
+  <text x="414.00" y="516.00" text-anchor="end">90.000000°</text>
+  <text x="514.00" y="516.00" text-anchor="end">0.843750</text>
+  <rect x="24.00" y="527.00" width="32" height="8" fill="#009e73"/>
+  <text x="78.00" y="536.00" text-anchor="end">6</text>
+  <text x="90.00" y="536.00" text-anchor="start">0–4, 0–5, 1–3, 1–5, 2–3, 2–4</text>
+  <text x="414.00" y="536.00" text-anchor="end">106.945562°</text>
+  <text x="514.00" y="536.00" text-anchor="end">0.726856</text>
+  <rect x="24.00" y="547.00" width="32" height="8" fill="#d23927"/>
+  <text x="78.00" y="556.00" text-anchor="end">3</text>
+  <text x="90.00" y="556.00" text-anchor="start">3–4, 3–5, 4–5</text>
+  <text x="414.00" y="556.00" text-anchor="end">140.882929°</text>
+  <text x="514.00" y="556.00" text-anchor="end">0.618718</text>
+  <rect x="24.00" y="567.00" width="32" height="8" fill="#d1c400"/>
+  <text x="78.00" y="576.00" text-anchor="end">3</text>
+  <text x="90.00" y="576.00" text-anchor="start">0–1, 0–2, 1–2</text>
+  <text x="414.00" y="576.00" text-anchor="end">146.496544°</text>
+  <text x="514.00" y="576.00" text-anchor="end">1.193243</text>
+  <text x="594.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">vertex</text>
+  <text x="684.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">x</text>
+  <text x="769.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">y</text>
+  <text x="854.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">z</text>
+  <text x="936.00" y="496.00" text-anchor="end" font-weight="bold" fill="#202020">degree</text>
+  <text x="594.00" y="516.00" text-anchor="end">0</text>
+  <text x="684.00" y="516.00" text-anchor="end">−18</text>
+  <text x="769.00" y="516.00" text-anchor="end">9</text>
+  <text x="854.00" y="516.00" text-anchor="end">9</text>
+  <text x="936.00" y="516.00" text-anchor="end">5</text>
+  <text x="594.00" y="536.00" text-anchor="end">1</text>
+  <text x="684.00" y="536.00" text-anchor="end">9</text>
+  <text x="769.00" y="536.00" text-anchor="end">−18</text>
+  <text x="854.00" y="536.00" text-anchor="end">9</text>
+  <text x="936.00" y="536.00" text-anchor="end">5</text>
+  <text x="594.00" y="556.00" text-anchor="end">2</text>
+  <text x="684.00" y="556.00" text-anchor="end">9</text>
+  <text x="769.00" y="556.00" text-anchor="end">9</text>
+  <text x="854.00" y="556.00" text-anchor="end">−18</text>
+  <text x="936.00" y="556.00" text-anchor="end">5</text>
+  <text x="594.00" y="576.00" text-anchor="end">3</text>
+  <text x="684.00" y="576.00" text-anchor="end">17</text>
+  <text x="769.00" y="576.00" text-anchor="end">3</text>
+  <text x="854.00" y="576.00" text-anchor="end">3</text>
+  <text x="936.00" y="576.00" text-anchor="end">4</text>
+  <text x="594.00" y="596.00" text-anchor="end">4</text>
+  <text x="684.00" y="596.00" text-anchor="end">3</text>
+  <text x="769.00" y="596.00" text-anchor="end">17</text>
+  <text x="854.00" y="596.00" text-anchor="end">3</text>
+  <text x="936.00" y="596.00" text-anchor="end">4</text>
+  <text x="594.00" y="616.00" text-anchor="end">5</text>
+  <text x="684.00" y="616.00" text-anchor="end">3</text>
+  <text x="769.00" y="616.00" text-anchor="end">3</text>
+  <text x="854.00" y="616.00" text-anchor="end">17</text>
+  <text x="936.00" y="616.00" text-anchor="end">4</text>
+  <text x="594.00" y="636.00" text-anchor="end">6</text>
+  <text x="684.00" y="636.00" text-anchor="end">−9</text>
+  <text x="769.00" y="636.00" text-anchor="end">−9</text>
+  <text x="854.00" y="636.00" text-anchor="end">−9</text>
+  <text x="936.00" y="636.00" text-anchor="end">3</text>
+  <text x="936.00" y="660.00" text-anchor="end" fill="#606060">The coordinates are these integers divided by 32.</text>
+</svg>
