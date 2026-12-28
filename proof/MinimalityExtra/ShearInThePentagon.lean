@@ -14,6 +14,7 @@ the product of the normal of the face with only `x k` next to the tip with `p i`
 - `corner_velocities`: for the pentagon with the corners `(0, 0)`, `(1, 0)`, `Y`, `X`, `(0, 1)` there is a velocity field, a shear along the heights, which points into the pentagon at all corners.
 - `inside_pentagon`: a point inside the quadrilateral is inside one of five triangles of corners.
 - `screen_signs`: the signs on the screen.
+- `pentagon_motion`: velocities which point into the pentagon at its corners, at any view.
 - `shear_solid`: the theorem for `i = 0`, `j = 1`, `k = 2`.
 - `shear`, `exchange`, `levels`: the theorems of `MinimalityExtra`.
 -/
@@ -367,6 +368,44 @@ theorem not_parallel {P Q R Y : ℝ³} {r d e : ℝ} (hY : Y = r • P + d • Q
   rw [sub_eq_zero.1 z, b] at a
   exact mul_ne_zero (mul_ne_zero PP he) hD a.symm
 
+/-- **The shear at a view `u`.** A screen chart with the pentagon `x 6`, `x 0`, `x 4`, `x 3`, `x 1` at `(0, 0)`, `(1, 0)`, `S 4`, `S 3`, `(0, 1)`, a velocity which points into the
+pentagon at its corners, and `x 2`, `x 5` inside triangles of vertices. Why: `hasMotionForScreen`. -/
+theorem pentagon_motion {x : Fin 7 → ℝ³} (P Q u : ℝ³) (hD : Minimality.det3 P Q u ≠ 0) (S v : Fin 7 → ℝ × ℝ) (μ : Fin 7 → ℝ)
+    (chart : ∀ m, x m - x 6 = (S m).1 • P + (S m).2 • Q + μ m • u) (a1 b2 s M τ : ℝ) (h1 : ∀ m, (v m).1 = a1 - M * ⟪x m - x 6, u⟫ - s * ⟪Q, x m - x 6⟫)
+    (h1' : ∀ m, (v m).2 = τ + b2 * ⟪x m - x 6, u⟫ + s * ⟪P, x m - x 6⟫) (S0' : S 0 = (1, 0)) (S1' : S 1 = (0, 1)) (S6 : S 6 = (0, 0))
+    (y0 : 0 < (S 4).2) (x1 : 0 < (S 3).1) (convA : 0 < cr (S 4 - (1, 0)) (S 3 - (1, 0))) (atX : 0 < cr ((0, 1) - S 3) (S 4 - S 3))
+    (vel : (0 < (v 6).2 ∧ 0 < (v 6).1) ∧ (0 < cr (S 4 - (1, 0)) (v 0) ∧ 0 < (v 0).2) ∧ (0 < cr (S 3 - S 4) (v 4) ∧ 0 < cr (S 4 - (1, 0)) (v 4)) ∧
+      (0 < cr ((0, 1) - S 3) (v 3) ∧ 0 < cr (S 3 - S 4) (v 3)) ∧ (0 < (v 1).1 ∧ 0 < cr ((0, 1) - S 3) (v 1)))
+    (h2 : ∃ a b c, 0 < cr (S b - S a) (S 2 - S a) ∧ 0 < cr (S c - S b) (S 2 - S b) ∧ 0 < cr (S a - S c) (S 2 - S c))
+    (h5 : ∃ a b c, 0 < cr (S b - S a) (S 5 - S a) ∧ 0 < cr (S c - S b) (S 5 - S b) ∧ 0 < cr (S a - S c) (S 5 - S c)) :
+    IsLocallyRupert (Finset.univ.image x) := by
+  obtain ⟨⟨T2, T1⟩, ⟨P1, P2⟩, ⟨Y1, Y2⟩, ⟨X1, X2⟩, Q1, Q2⟩ := vel
+  refine hasMotionForScreen x 6 P Q u hD S v μ chart a1 b2 s M τ h1 h1' fun m => ?_
+  have c6 : ∃ m0 m1, 0 < cr (S m1 - S 6) (S m0 - S 6) ∧ 0 < cr (S m1 - S 6) (v 6) ∧ 0 < cr (S 6 - S m0) (v 6) := by
+    refine ⟨1, 0, ?_, ?_, ?_⟩
+    · rw [S0', S1', S6]; norm_num [cr]
+    · rw [S0', S6]; simpa [cr] using T2
+    · rw [S1', S6]; simpa [cr] using T1
+  have c0' : ∃ m0 m1, 0 < cr (S m1 - S 0) (S m0 - S 0) ∧ 0 < cr (S m1 - S 0) (v 0) ∧ 0 < cr (S 0 - S m0) (v 0) := by
+    refine ⟨6, 4, ?_, ?_, ?_⟩
+    · rw [S0', S6]; simpa [cr] using y0
+    · rw [S0']; exact P1
+    · rw [S0', S6]; simpa [cr] using P2
+  have c4 : ∃ m0 m1, 0 < cr (S m1 - S 4) (S m0 - S 4) ∧ 0 < cr (S m1 - S 4) (v 4) ∧ 0 < cr (S 4 - S m0) (v 4) := by
+    refine ⟨0, 3, ?_, Y1, by rw [S0']; exact Y2⟩
+    have e : cr (S 3 - S 4) (S 0 - S 4) = cr (S 4 - (1, 0)) (S 3 - (1, 0)) := by
+      rw [S0']; simp only [cr, Prod.fst_sub, Prod.snd_sub]; ring
+    rw [e]; exact convA
+  have c3 : ∃ m0 m1, 0 < cr (S m1 - S 3) (S m0 - S 3) ∧ 0 < cr (S m1 - S 3) (v 3) ∧ 0 < cr (S 3 - S m0) (v 3) := by
+    refine ⟨4, 1, ?_, by rw [S1']; exact X1, X2⟩
+    rw [S1']; exact atX
+  have c1' : ∃ m0 m1, 0 < cr (S m1 - S 1) (S m0 - S 1) ∧ 0 < cr (S m1 - S 1) (v 1) ∧ 0 < cr (S 1 - S m0) (v 1) := by
+    refine ⟨3, 6, ?_, ?_, by rw [S1']; exact Q2⟩
+    · rw [S1', S6]; simpa [cr] using x1
+    · rw [S1', S6]; simpa [cr] using Q1
+  fin_cases m
+  exacts [.inl c0', .inl c1', .inr h2, .inl c3, .inl c4, .inr h5, .inl c6]
+
 /-- **The theorem for `i = 0`, `j = 1`, `k = 2`.** -/
 theorem shear_solid {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t f g : Fin 3 → ℝ³} (H : Solid x q t f g) (c1 : q 0 2 < 1) (e1 : q 1 2 < 1) (de : 1 ≤ q 1 1 + q 1 2)
     (N0 : ⟪g 2, x 0 - x 6⟫ < 0) {V : ℝ³} (hV : V = x 4 - x 2) (J : 0 < ⟪g 1, V⟫) (yP : ⟪x 4 - x 6, V⟫ < ⟪x 0 - x 6, V⟫) (y0 : 0 < ⟪x 4 - x 6, V⟫)
@@ -475,34 +514,6 @@ theorem shear_solid {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t f g :
     (by rw [S3]; exact S0.x2) (by rw [S3, S4]; exact S0.xy2) (by rw [S3, S4]; exact S0.conv)
     hy0 hyP hyQ hyX Δ'
   obtain ⟨v, hv⟩ : ∃ v : Fin 7 → ℝ × ℝ, v = fun n => (a1 - M * ⟪x n - x 6, u⟫ - s * ⟪Q, x n - x 6⟫, 1 + b2 * ⟪x n - x 6, u⟫ + s * ⟪P, x n - x 6⟫) := ⟨_, rfl⟩
-  obtain ⟨⟨T2, T1⟩, ⟨P1, P2⟩, ⟨Y1, Y2⟩, ⟨X1, X2⟩, Q1, Q2⟩ := vel (v 6) (v 0) (v 1) (v 4) (v 3) (by simp [hv]) (by simp only [hv, ← hP]) (by simp only [hv, ← hQ])
-    (by simp only [hv, ← hY]) (by simp only [hv])
-  refine hN (hasMotionForScreen x 6 P Q u hDu S v (fun n => -(γ n * w)) chart a1 b2 s M 1 (fun m => by rw [hv]) (fun m => by rw [hv]) fun m => ?_)
-  have c6 : ∃ m0 m1, 0 < cr (S m1 - S 6) (S m0 - S 6) ∧ 0 < cr (S m1 - S 6) (v 6) ∧ 0 < cr (S 6 - S m0) (v 6) := by
-    refine ⟨1, 0, ?_, ?_, ?_⟩
-    · rw [S0', S1', S6]; norm_num [cr]
-    · rw [S0', S6]; simpa [cr] using T2
-    · rw [S1', S6]; simpa [cr] using T1
-  have c0' : ∃ m0 m1, 0 < cr (S m1 - S 0) (S m0 - S 0) ∧ 0 < cr (S m1 - S 0) (v 0) ∧ 0 < cr (S 0 - S m0) (v 0) := by
-    refine ⟨6, 4, ?_, ?_, ?_⟩
-    · have : 0 < (S 4).2 := by
-        rw [S4]; exact add_pos d0 (mul_pos e0 (mul_pos d0 w0))
-      rw [S0', S6]; simpa [cr] using this
-    · rw [S0']; exact P1
-    · rw [S0', S6]; simpa [cr] using P2
-  have c4 : ∃ m0 m1, 0 < cr (S m1 - S 4) (S m0 - S 4) ∧ 0 < cr (S m1 - S 4) (v 4) ∧ 0 < cr (S 4 - S m0) (v 4) := by
-    refine ⟨0, 3, ?_, Y1, by rw [S0']; exact Y2⟩
-    have e : cr (S 3 - S 4) (S 0 - S 4) = cr (S 4 - (1, 0)) (S 3 - (1, 0)) := by
-      rw [S0']; simp only [cr, Prod.fst_sub, Prod.snd_sub]; ring
-    rw [e]; exact convA
-  have c3 : ∃ m0 m1, 0 < cr (S m1 - S 3) (S m0 - S 3) ∧ 0 < cr (S m1 - S 3) (v 3) ∧ 0 < cr (S 3 - S m0) (v 3) := by
-    refine ⟨4, 1, ?_, by rw [S1']; exact X1, X2⟩
-    rw [S1', S3, S4]; exact S0.atX
-  have c1' : ∃ m0 m1, 0 < cr (S m1 - S 1) (S m0 - S 1) ∧ 0 < cr (S m1 - S 1) (v 1) ∧ 0 < cr (S 1 - S m0) (v 1) := by
-    refine ⟨3, 6, ?_, ?_, by rw [S1']; exact Q2⟩
-    · have : 0 < (S 3).1 := by rw [S3]; exact S0.x1
-      rw [S1', S6]; simpa [cr] using this
-    · rw [S1', S6]; simpa [cr] using Q1
   have h2 : ∃ a b c, 0 < cr (S b - S a) (S 2 - S a) ∧ 0 < cr (S c - S b) (S 2 - S b) ∧ 0 < cr (S a - S c) (S 2 - S c) := by
     have e4 : S 4 = ((1 + z) * (q 1 0 * w), (1 + z) * (q 1 1 * w)) := by
       rw [S4]; congr 1
@@ -526,8 +537,9 @@ theorem shear_solid {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t f g :
     have a := mul_nonneg t0.le (mul_nonneg r0.le w0.le)
     have b := mul_nonneg t0.le (mul_nonneg d0.le w0.le)
     rw [e, S5]; dsimp only; linarith
-  fin_cases m
-  exacts [.inl c0', .inl c1', .inr h2, .inl c3, .inl c4, .inr h5, .inl c6]
+  refine hN (pentagon_motion P Q u hDu S v (fun n => -(γ n * w)) chart a1 b2 s M 1 (fun m => by rw [hv]) (fun m => by rw [hv]) S0' S1' S6
+    (by rw [S4]; exact add_pos d0 (mul_pos e0 (mul_pos d0 w0))) (by rw [S3]; exact S0.x1) convA (by rw [S3, S4]; exact S0.atX)
+    (vel (v 6) (v 0) (v 1) (v 4) (v 3) (by simp [hv]) (by simp only [hv, ← hP]) (by simp only [hv, ← hQ]) (by simp only [hv, ← hY]) (by simp only [hv])) h2 h5)
 
 /-- A solid with the given normals of the three faces next to the tip, divided by their product with the edge at the tip. -/
 theorem solid_with {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} (faces : ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))),

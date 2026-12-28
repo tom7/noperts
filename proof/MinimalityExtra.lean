@@ -13975,6 +13975,30 @@ def ShearInThePentagonForOneWrongSign : Prop :=
     ⟪![x 3, x 4, x 5] i - x 6, V⟫ < ⟪![x 3, x 4, x 5] j - x 6, V⟫ →
     IsLocallyRupert (Finset.univ.image x)
 
+/-- **A sweep of views from an edge direction, for the type of the Septopert with one wrong sign.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces.
+Let `p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m`, with `q l m < 1` for `l ≠ m`. Let `i`, `j`, `k` be different, with `1 ≤ q j j + q j k`, let `F`, `G`, `K` be the normals of the faces with
+only `x i`, `x j`, `x k` next to the tip, and `h` the normal of the face `x 3`, `x 4`, `x 5`. The product of `K` with `p i` is negative (the wrong sign), the products of `F` with `p j`, `p k`, of `G` with
+`p i`, `p k`, of `K` with `p j`, and of `h` with `p i` have the signs stated. Let `V = x (3 + j) - x k`. If in the direction `V` the vertex `x (3 + j)` is higher than `x j`, and either `x (3 + i)` is not
+higher than `x j` or `(q i i + q i j - 1) / q i k ≤ (q j i + q j j - 1) / q j k`, then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+Why: Unlike `ShearInThePentagonForOneWrongSign`, `x i` need not be higher than `x (3 + j)` in the direction `V`. If it is not, move the view from `V` towards `V + z • (p i - p k)`. The outline stays the
+pentagon `x 6`, `x i`, `x (3 + j)`, `x (3 + i)`, `x j` until the side from `x (3 + j)` to `x (3 + i)` of the shadow is parallel to the side from `x 6` to `x i`. Either `x (3 + j)` becomes lower than
+`x i` on the way, and then the same shear along the heights works, or another velocity field works next to the end. If `x (3 + i)` is higher than `x j`, the order of the quotients gives the view at a
+directed corner (`LocallyRupertForAViewAtADirectedCorner`). -/
+def SweepFromAnEdgeForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k → 1 ≤ q j j + q j k →
+    ∀ (F G K h : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) F → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) G →
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) K → IsOuterNormal x {3, 4, 5} h →
+    0 < ⟪F, ![x 0, x 1, x 2] j - x 6⟫ → 0 ≤ ⟪F, ![x 0, x 1, x 2] k - x 6⟫ → 0 ≤ ⟪G, ![x 0, x 1, x 2] i - x 6⟫ → 0 ≤ ⟪G, ![x 0, x 1, x 2] k - x 6⟫ →
+    0 < ⟪K, ![x 0, x 1, x 2] j - x 6⟫ → ⟪K, ![x 0, x 1, x 2] i - x 6⟫ < 0 → 0 ≤ ⟪h, ![x 0, x 1, x 2] i - x 6⟫ →
+    ∀ V : ℝ³, V = ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k →
+    ⟪![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j, V⟫ ≤ 0 ∨ (q i i + q i j - 1) / q i k ≤ (q j i + q j j - 1) / q j k →
+    0 < ⟪![x 3, x 4, x 5] j - ![x 0, x 1, x 2] j, V⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
 /-- **The exchange of two heights across the wrong sign.** The solid is as in `ShearInThePentagonForOneWrongSign`, with all ten faces and `q l m < 1` for `l ≠ m`, and it is not locally Rupert. Suppose that the
 normal `G` of the face with only `x i` next to the tip has no negative
 product with `p k`. If `x (3 + k)` is not higher than `x i` in the direction `V = x (3 + j) - x k`, then `x (3 + j)` is lower than `x i`.

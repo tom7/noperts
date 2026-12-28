@@ -13,6 +13,7 @@ hub to `1`, `2`, `3`, the number of the cap on `023` is `d`, and `β = b₁₂ /
 * `rows_0635`: Three inequalities from three views with the outline `0 6 3 5`.
 * `w_level_I`, `w_level_C`: Two outlines with four corners, where `124` or `024` changes its side.
 * `hill`: The view with one hill.
+* `of_determinant`: A positive determinant is enough.
 -/
 
 @[expose] public section
@@ -692,11 +693,14 @@ theorem last_view (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRuper
 
 /-! ### The theorem -/
 
-/-- Both theorems, with the numbers `d`, `b` of a frame. The hypotheses `hcase` and `hM` are only needed if the determinant test can fail. -/
-theorem of_frame (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h13 : b 1 3 < d 1) (h23 : b 2 3 < d 2) (hb : 1 ≤ d 2) (hc : 1 ≤ d 3) (d11 : 1 < d 1)
-    (hcase : (d 1 - b 1 3) * b 3 1 + d 1 * b 3 2 ≤ b 3 1 → b 2 1 ≤ d 1 * (b 2 1 - d 2 + b 2 3) ∧
-      (1 ≤ b 1 2 ∨ d 3 * b 1 2 * (1 + b 1 3 - d 1) * (d 2 * b 3 1 + (d 2 - b 2 3) * b 3 2) ≤ d 2 * b 3 1 * b 3 2 * (b 1 2 + b 1 3 - d 1)))
-    (hM : (d 1 - b 1 3) * b 3 1 + d 1 * b 3 2 ≤ b 3 1 → ⟪x 6 - x 0, x 4 - x 2⟫ ≤ 0) : IsLocallyRupert (univ.image x) := by
+/-- The theorem with two ways to get the sign of the determinant: from the conditions of `of_frame` (`.inl`), or as a hypothesis (`.inr`).
+The determinant is written without coordinates, with `w = x 3 - x 0`, `r = β (x 3 - x 2) - (x 3 - x 1)` and `n = b₃₂ (x 3 - x 2) + b₃₁ (x 3 - x 1)`. -/
+theorem of_either (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h13 : b 1 3 < d 1) (h23 : b 2 3 < d 2) (hb : 1 ≤ d 2) (hc : 1 ≤ d 3) (d11 : 1 < d 1)
+    (hK : (((d 1 - b 1 3) * b 3 1 + d 1 * b 3 2 ≤ b 3 1 → b 2 1 ≤ d 1 * (b 2 1 - d 2 + b 2 3) ∧
+        (1 ≤ b 1 2 ∨ d 3 * b 1 2 * (1 + b 1 3 - d 1) * (d 2 * b 3 1 + (d 2 - b 2 3) * b 3 2) ≤ d 2 * b 3 1 * b 3 2 * (b 1 2 + b 1 3 - d 1))) ∧
+        ((d 1 - b 1 3) * b 3 1 + d 1 * b 3 2 ≤ b 3 1 → ⟪x 6 - x 0, x 4 - x 2⟫ ≤ 0)) ∨
+      ⟪x 3 - x 0, (b 1 2 / d 1) • (x 3 - x 2) - (x 3 - x 1)⟫ * ⟪x 3 - x 0, b 3 2 • (x 3 - x 2) + b 3 1 • (x 3 - x 1)⟫ <
+        ⟪x 3 - x 0, x 3 - x 0⟫ * ⟪(b 1 2 / d 1) • (x 3 - x 2) - (x 3 - x 1), b 3 2 • (x 3 - x 2) + b 3 1 • (x 3 - x 1)⟫) : IsLocallyRupert (univ.image x) := by
   by_contra hN
   have hx := hS.injective
   obtain ⟨⟨L0, E0⟩, ⟨A0, -⟩, hcI, hcJ, hbg⟩ := PathInTheBasePlane.order F.T hx hN h12.le h13.le h23.le
@@ -738,26 +742,6 @@ theorem of_frame (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h13
     have := mul_le_mul_of_nonneg_left h I0.le
     rw [e1] at this
     linear_combination this - d 1 * eI'
-  have hcase' : d 1 * lam + d 1 * (b 3 2 / b 3 1) ≤ 1 → 1 ≤ d 1 * (1 - u * (1 - τ)) ∧
-      (1 ≤ d 1 * β ∨ d 3 * (1 + (1 - τ) * (b 3 2 / b 3 1)) * (β * (1 - d 1 * lam)) ≤ b 3 2 * (β - lam)) := by
-    intro h
-    obtain ⟨k1, k2⟩ := hcase (steep h)
-    constructor
-    · have e2 : d 1 * (1 - u * (1 - τ)) * b 2 1 = d 1 * (b 2 1 - d 2 + b 2 3) := by rw [eτ, eb]; ring
-      exact le_of_mul_le_mul_right (by rw [one_mul, e2]; exact k1) bg0
-    · rcases k2 with k2 | k2
-      · left; rwa [mul_comm, ← eD]
-      · right
-        have e1 : d 1 * lam = d 1 - b 1 3 := by rw [eα]; ring
-        have hD : (0:ℝ) < d 1 * d 2 * b 3 1 := mul_pos (mul_pos d10 d20) I0
-        refine le_of_mul_le_mul_right ?_ hD
-        have eη : b 3 1 * (1 + (1 - τ) * (b 3 2 / b 3 1)) = b 3 1 + (1 - τ) * b 3 2 := by linear_combination (1 - τ) * eI'
-        have eL : d 3 * (1 + (1 - τ) * (b 3 2 / b 3 1)) * (β * (1 - d 1 * lam)) * (d 1 * d 2 * b 3 1) =
-            d 3 * b 1 2 * (1 + b 1 3 - d 1) * (d 2 * b 3 1 + (d 2 - b 2 3) * b 3 2) := by
-          rw [show 1 - d 1 * lam = 1 + b 1 3 - d 1 by rw [e1]; ring, eD, eτ]
-          linear_combination d 3 * β * (1 + b 1 3 - d 1) * d 1 * d 2 * eη
-        have eR : b 3 2 * (β - lam) * (d 1 * d 2 * b 3 1) = d 2 * b 3 1 * b 3 2 * (b 1 2 + b 1 3 - d 1) := by rw [eD, eα]; ring
-        rw [eL, eR]; exact k2
   -- the vectors from the hub and their products
   obtain ⟨l, hl⟩ : ∃ l, l = x 1 - x 0 := ⟨_, rfl⟩
   obtain ⟨m, hm⟩ : ∃ m, m = x 2 - x 0 := ⟨_, rfl⟩
@@ -871,20 +855,6 @@ theorem of_frame (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h13
     rw [pM, real_inner_comm (w - l) w, real_inner_comm (w - l) U, zw, zU] at k
     have : 0 ≤ (b 2 1 * V) * ((1 - u * (1 - τ)) * B + (u * A - C)) := by linear_combination k
     exact nonneg_of_mul_nonneg_right this (mul_pos bg0 V0')
-  -- the other end of the cap on `012`
-  have h2 : d 1 * lam + d 1 * (b 3 2 / b 3 1) ≤ 1 → b 3 1 * (1 - u * (1 - τ) + (u * Y - A) - ((1 - u * (1 - τ)) * B + (u * A - C))) ≤
-      (d 3 - 1) * (1 - u * (1 - τ) + (u * Y - A)) + ((1 - u * (1 - τ)) * Z + (u - B)) := fun hs => by
-    have e1 : D d b 3 1 2 • (x 4 - x 2) = b 3 1 • (w - m) - b 3 1 • (w - l) - (d 3 - 1) • (w - m) - w := by
-      have : x 4 - x 2 = (x 4 - x 0) - m := by rw [hm]; abel
-      rw [this, smul_sub, eW, eD3]; module
-    have k := mul_nonpos_of_nonneg_of_nonpos (mul_nonneg D20.le D30.le) (hM (steep hs))
-    have e2 : D d b 2 1 3 * D d b 3 1 2 * ⟪x 6 - x 0, x 4 - x 2⟫ = b 2 1 * ((1 - u * (1 - τ)) * ⟪w, D d b 3 1 2 • (x 4 - x 2)⟫ + ⟪U, D d b 3 1 2 • (x 4 - x 2)⟫) := by
-      rw [mul_right_comm, pM, real_inner_smul_right, real_inner_smul_right]; ring
-    rw [e2, e1] at k
-    simp only [hU, inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, c1, c2, c3, pZ, pmw, plw, pll, pmm, plm] at k
-    have : (b 2 1 * V) * (b 3 1 * (1 - u * (1 - τ) + (u * Y - A) - ((1 - u * (1 - τ)) * B + (u * A - C))) -
-        ((d 3 - 1) * (1 - u * (1 - τ) + (u * Y - A)) + ((1 - u * (1 - τ)) * Z + (u - B)))) ≤ 0 := by linear_combination k
-    linarith only [nonpos_of_mul_nonpos_right this (mul_pos bg0 V0')]
   -- the three quadrilaterals
   -- the rows of the quadrilaterals
   have lamu' : b 2 1 * (d 1 - b 1 3) < d 2 * d 1 := by
@@ -954,7 +924,53 @@ theorem of_frame (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h13
     rw [pZ, rr, wr] at k'
     have : 0 < V ^ 2 * (Z * (β * (β * Y - A) - (β * A - C)) - (β - B) ^ 2) := by linear_combination k'
     linarith only [pos_of_mul_pos_right this (sq_nonneg V)]
-  have K := determinant_pos (d := d 1) (b := d 2) (c := d 3) (I := b 3 1) (J := b 3 2) u0 uβ β1 lam0 lamu τ0 τ1 hb hc hJτ d11 hcase' I0 Z0 A0' hpd hBu hq hLy hLyz hMz h7a h7b h7c h2
+  have K : 0 < Z * (b 3 2 * (β * Y - A) + b 3 1 * (β * A - C)) - (β - B) * (b 3 2 + b 3 1 * B) := by
+    rcases hK with ⟨hcase, hM⟩ | hK
+    · have hcase' : d 1 * lam + d 1 * (b 3 2 / b 3 1) ≤ 1 → 1 ≤ d 1 * (1 - u * (1 - τ)) ∧
+          (1 ≤ d 1 * β ∨ d 3 * (1 + (1 - τ) * (b 3 2 / b 3 1)) * (β * (1 - d 1 * lam)) ≤ b 3 2 * (β - lam)) := by
+        intro h
+        obtain ⟨k1, k2⟩ := hcase (steep h)
+        constructor
+        · have e2 : d 1 * (1 - u * (1 - τ)) * b 2 1 = d 1 * (b 2 1 - d 2 + b 2 3) := by rw [eτ, eb]; ring
+          exact le_of_mul_le_mul_right (by rw [one_mul, e2]; exact k1) bg0
+        · rcases k2 with k2 | k2
+          · left; rwa [mul_comm, ← eD]
+          · right
+            have e1 : d 1 * lam = d 1 - b 1 3 := by rw [eα]; ring
+            have hD : (0:ℝ) < d 1 * d 2 * b 3 1 := mul_pos (mul_pos d10 d20) I0
+            refine le_of_mul_le_mul_right ?_ hD
+            have eη : b 3 1 * (1 + (1 - τ) * (b 3 2 / b 3 1)) = b 3 1 + (1 - τ) * b 3 2 := by linear_combination (1 - τ) * eI'
+            have eL : d 3 * (1 + (1 - τ) * (b 3 2 / b 3 1)) * (β * (1 - d 1 * lam)) * (d 1 * d 2 * b 3 1) =
+                d 3 * b 1 2 * (1 + b 1 3 - d 1) * (d 2 * b 3 1 + (d 2 - b 2 3) * b 3 2) := by
+              rw [show 1 - d 1 * lam = 1 + b 1 3 - d 1 by rw [e1]; ring, eD, eτ]
+              linear_combination d 3 * β * (1 + b 1 3 - d 1) * d 1 * d 2 * eη
+            have eR : b 3 2 * (β - lam) * (d 1 * d 2 * b 3 1) = d 2 * b 3 1 * b 3 2 * (b 1 2 + b 1 3 - d 1) := by rw [eD, eα]; ring
+            rw [eL, eR]; exact k2
+      -- the other end of the cap on `012`
+      have h2 : d 1 * lam + d 1 * (b 3 2 / b 3 1) ≤ 1 → b 3 1 * (1 - u * (1 - τ) + (u * Y - A) - ((1 - u * (1 - τ)) * B + (u * A - C))) ≤
+          (d 3 - 1) * (1 - u * (1 - τ) + (u * Y - A)) + ((1 - u * (1 - τ)) * Z + (u - B)) := fun hs => by
+        have e1 : D d b 3 1 2 • (x 4 - x 2) = b 3 1 • (w - m) - b 3 1 • (w - l) - (d 3 - 1) • (w - m) - w := by
+          have : x 4 - x 2 = (x 4 - x 0) - m := by rw [hm]; abel
+          rw [this, smul_sub, eW, eD3]; module
+        have k := mul_nonpos_of_nonneg_of_nonpos (mul_nonneg D20.le D30.le) (hM (steep hs))
+        have e2 : D d b 2 1 3 * D d b 3 1 2 * ⟪x 6 - x 0, x 4 - x 2⟫ = b 2 1 * ((1 - u * (1 - τ)) * ⟪w, D d b 3 1 2 • (x 4 - x 2)⟫ + ⟪U, D d b 3 1 2 • (x 4 - x 2)⟫) := by
+          rw [mul_right_comm, pM, real_inner_smul_right, real_inner_smul_right]; ring
+        rw [e2, e1] at k
+        simp only [hU, inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right, c1, c2, c3, pZ, pmw, plw, pll, pmm, plm] at k
+        have : (b 2 1 * V) * (b 3 1 * (1 - u * (1 - τ) + (u * Y - A) - ((1 - u * (1 - τ)) * B + (u * A - C))) -
+            ((d 3 - 1) * (1 - u * (1 - τ) + (u * Y - A)) + ((1 - u * (1 - τ)) * Z + (u - B)))) ≤ 0 := by linear_combination k
+        linarith only [nonpos_of_mul_nonpos_right this (mul_pos bg0 V0')]
+      exact determinant_pos (d := d 1) (b := d 2) (c := d 3) (I := b 3 1) (J := b 3 2) u0 uβ β1 lam0 lamu τ0 τ1 hb hc hJτ d11 hcase' I0 Z0 A0' hpd hBu hq hLy hLyz hMz h7a h7b h7c h2
+    · have ey : x 3 - x 2 = w - m := by rw [hw, hm]; abel
+      have ez : x 3 - x 1 = w - l := by rw [hw, hl]; abel
+      rw [← hw, ey, ez, ← hβ, ← hr] at hK
+      have wn : ⟪w, b 3 2 • (w - m) + b 3 1 • (w - l)⟫ = V * (b 3 2 + b 3 1 * B) := by
+        rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm (w - m) w, real_inner_comm (w - l) w, yw, zw]; ring
+      have rn : ⟪r, b 3 2 • (w - m) + b 3 1 • (w - l)⟫ = V * (b 3 2 * (β * Y - A) + b 3 1 * (β * A - C)) := by
+        rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm (w - m) r, real_inner_comm (w - l) r, yr, zr]; ring
+      rw [wr, wn, pZ, rn] at hK
+      have : 0 < V ^ 2 * (Z * (b 3 2 * (β * Y - A) + b 3 1 * (β * A - C)) - (β - B) * (b 3 2 + b 3 1 * B)) := by linear_combination hK
+      exact pos_of_mul_pos_right this (sq_nonneg V)
   -- the heights of the cap on `012` and of the corner `3` next to the view along `r`
   obtain ⟨t, ht⟩ : ∃ t, t = (β - B) / Z := ⟨_, rfl⟩
   have htZ : t * Z = β - B := by rw [ht, div_mul_cancel₀ _ Z0.ne']
@@ -1072,6 +1088,19 @@ theorem of_frame (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h13
   have vv : 0 < ⟪v, v⟫ := ne_of v (by
     rw [hv, inner_sub_right, real_inner_smul_right, ew, er]; norm_num)
   exact last_view hS F hN β0 β1 eD dbg a0 ab za ac hcI hl hm hw hr hv ev N0 vW vv
+
+/-- Both theorems, with the numbers `d`, `b` of a frame. The hypotheses `hcase` and `hM` are only needed if the determinant test can fail. -/
+theorem of_frame (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h13 : b 1 3 < d 1) (h23 : b 2 3 < d 2) (hb : 1 ≤ d 2) (hc : 1 ≤ d 3) (d11 : 1 < d 1)
+    (hcase : (d 1 - b 1 3) * b 3 1 + d 1 * b 3 2 ≤ b 3 1 → b 2 1 ≤ d 1 * (b 2 1 - d 2 + b 2 3) ∧
+      (1 ≤ b 1 2 ∨ d 3 * b 1 2 * (1 + b 1 3 - d 1) * (d 2 * b 3 1 + (d 2 - b 2 3) * b 3 2) ≤ d 2 * b 3 1 * b 3 2 * (b 1 2 + b 1 3 - d 1)))
+    (hM : (d 1 - b 1 3) * b 3 1 + d 1 * b 3 2 ≤ b 3 1 → ⟪x 6 - x 0, x 4 - x 2⟫ ≤ 0) : IsLocallyRupert (univ.image x) :=
+  of_either hS F h12 h13 h23 hb hc d11 (.inl ⟨hcase, hM⟩)
+
+/-- A positive determinant is enough. -/
+theorem of_determinant (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h13 : b 1 3 < d 1) (h23 : b 2 3 < d 2) (hb : 1 ≤ d 2) (hc : 1 ≤ d 3) (d11 : 1 < d 1)
+    (hK : ⟪x 3 - x 0, (b 1 2 / d 1) • (x 3 - x 2) - (x 3 - x 1)⟫ * ⟪x 3 - x 0, b 3 2 • (x 3 - x 2) + b 3 1 • (x 3 - x 1)⟫ <
+      ⟪x 3 - x 0, x 3 - x 0⟫ * ⟪(b 1 2 / d 1) • (x 3 - x 2) - (x 3 - x 1), b 3 2 • (x 3 - x 2) + b 3 1 • (x 3 - x 1)⟫) : IsLocallyRupert (univ.image x) :=
+  of_either hS F h12 h13 h23 hb hc d11 (.inr hK)
 
 theorem _root_.MinimalityExtra.tricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert : TricappedWithCapNotBeyondTheMiddleCornerIsLocallyRupert := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h13 h23 hb hc hσ h9 hM
@@ -1206,5 +1235,16 @@ theorem exS_isLocallyRupert : IsLocallyRupert (univ.image exS) := by
   obtain ⟨n1, n2, n3⟩ := exS_numbers
   exact tricappedWithSteepCapIsLocallyRupert exS _ _ _ _ _ _ _ _ _ exS_solid n1 n2 n3 (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num)
+
+/-- The hypotheses of `of_determinant` can be satisfied. -/
+example : IsLocallyRupert (univ.image exS) := by
+  obtain ⟨d, b, e, f, g, F⟩ := exists_frame exS_solid
+  obtain ⟨n1, n2, n3⟩ := exS_numbers
+  obtain ⟨e1, e2, e3⟩ := numbers F.T n1
+  obtain ⟨e4, e5, e6⟩ := numbers F.T.rot.swap n2
+  obtain ⟨e7, e8, e9⟩ := numbers F.T.rot n3
+  refine of_determinant exS_solid F ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> simp only [← e1, ← e2, ← e3, ← e4, ← e6, ← e7, ← e8, ← e9]
+  all_goals try simp only [inner3]
+  all_goals norm_num [exS, exT]
 
 end Minimality.CapNotBeyondTheMiddleCorner

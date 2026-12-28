@@ -394,6 +394,8 @@ public import MinimalityExtra.OneWrongSignRows
 public import MinimalityExtra.OneWrongSignCorners
 public import MinimalityExtra.DirectedCorners
 public import MinimalityExtra.ShearInThePentagon
+public import MinimalityExtra.SweepInThePentagon
+public import MinimalityExtra.CapLevelAndOneDeterminant
 public import MinimalityExtra.PivotInTheQuadrilateral
 public import MinimalityExtra.BipyramidSweep
 public import MinimalityExtra.BipyramidShortEdge
@@ -4760,3 +4762,9 @@ theorem MinimalityExtra.threeViewsAlongEdgesForOneWrongSign : MinimalityExtra.Th
 
 /-- info: 'MinimalityExtra.rightAngledSolidWithThreeLengthsIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidWithThreeLengthsIsRupert
+
+theorem MinimalityExtra.sweepFromAnEdgeForOneWrongSign : MinimalityExtra.SweepFromAnEdgeForOneWrongSign :=
+  MinimalityExtra.SweepInThePentagon.oneWrong
+
+/-- info: 'MinimalityExtra.sweepFromAnEdgeForOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sweepFromAnEdgeForOneWrongSign
