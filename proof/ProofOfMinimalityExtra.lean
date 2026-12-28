@@ -386,6 +386,7 @@ public import MinimalityExtra.FoldSeven
 public import MinimalityExtra.TreeAtAnApexEdge
 public import MinimalityExtra.StoppedWall
 public import MinimalityExtra.PolarChain
+public import MinimalityExtra.OneWrongSignRows
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -4623,3 +4624,30 @@ info: 'MinimalityExtra.polarOfATetrahedronChainIsLocallyRupert' depends on axiom
 -/
 #guard_msgs in
 #print axioms MinimalityExtra.polarOfATetrahedronChainIsLocallyRupert
+
+theorem MinimalityExtra.oneQuadrilateralForOneWrongSign : MinimalityExtra.OneQuadrilateralForOneWrongSign :=
+  MinimalityExtra.OneWrongSign.oneQuadrilateralForOneWrongSign
+
+/-- info: 'MinimalityExtra.oneQuadrilateralForOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneQuadrilateralForOneWrongSign
+
+theorem MinimalityExtra.oneQuadrilateralSecondTestForOneWrongSign : MinimalityExtra.OneQuadrilateralSecondTestForOneWrongSign :=
+  MinimalityExtra.OneWrongSign.oneQuadrilateralSecondTestForOneWrongSign
+
+/-- info: 'MinimalityExtra.oneQuadrilateralSecondTestForOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneQuadrilateralSecondTestForOneWrongSign
+
+theorem MinimalityExtra.tenRowsNextToAnEdgeForOneWrongSign : MinimalityExtra.TenRowsNextToAnEdgeForOneWrongSign :=
+  MinimalityExtra.OneWrongSign.tenRowsNextToAnEdgeForOneWrongSign
+
+/-- info: 'MinimalityExtra.tenRowsNextToAnEdgeForOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tenRowsNextToAnEdgeForOneWrongSign
+
+/-- info: 'MinimalityExtra.OneWrongSign.oneQuadrilateralExample_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneWrongSign.oneQuadrilateralExample_isLocallyRupert
+
+/-- info: 'MinimalityExtra.OneWrongSign.oneQuadrilateralExample_isLocallyRupert_second' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneWrongSign.oneQuadrilateralExample_isLocallyRupert_second
+
+/-- info: 'MinimalityExtra.OneWrongSign.tenRowsExample_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.OneWrongSign.tenRowsExample_isLocallyRupert

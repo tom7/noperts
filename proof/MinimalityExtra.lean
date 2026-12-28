@@ -13592,6 +13592,88 @@ def OneSplitAlongAnEdgeForOneWrongSign : Prop :=
     OneSplitTest (q j i) (q j j) (q j k) (q k i) (q k j) (q k k) ((1 - q k i) / q k j) (q k k / q k j) L b (q k i - q j i) (q k j - q j j) (q j k - q k k) B₂ →
     IsLocallyRupert (Finset.univ.image x)
 
+/-- **One quadrilateral, the first test for the type of the Septopert.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces, and `q i l < 1` for `i ≠ l`. Let `p l = x l - x 6` and
+`x (3 + l) - x 6 = ∑ m, q l m • p m`, and let `i`, `j`, `k` be different. Let `n l m` be the product of the normal `G l` of the face next to the tip that contains only `x l` of `x 0`, `x 1`, `x 2` with `p m`, normalized by `n l l = 1`.
+Suppose `0 < n j k`, take `0 < B ≤ n i k` with `B * n j i ≤ n j k`, and let `g` be one of two quotients of the coordinates, with the guard that belongs to it. If `L = c j - c k * g` is not negative and the last inequality holds, then
+the solid is locally Rupert. Here `c l` is the piercing number of `x (3 + l)`. The lengths and the angles are arbitrary, and no view has to be found.
+
+Why: If the solid is not locally Rupert, then one quadrilateral view, two views through two piercing points and two views next to altitudes give inequalities for the Gram matrix of `p`. Its entries off the diagonal are not positive. A combination of the inequalities with the signs of the entries is impossible. -/
+def OneQuadrilateralForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (G : Fin 3 → ℝ³), (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    ∀ (n : Fin 3 → Fin 3 → ℝ), (∀ l m, n l m = ⟪G l, ![x 0, x 1, x 2] m - x 6⟫) → (∀ l, n l l = 1) →
+    ∀ (R c : Fin 3 → ℝ), (∀ l, R l = ∑ m, q l m - 1) → (∀ l, c l = q l l / R l) →
+    ∀ (B : ℝ), 0 < B → B ≤ n i k → B * n j i ≤ n j k →
+    0 < n j k →
+    ∀ (a D A P N : ℝ), a = 1 - c j - c k → D = (q k k + q k i - 1) / q k j → A = B * q k i - R k * a →
+    P = B * (1 - q k j) + R k * c j → N = 1 - q k j + R k * c j →
+    ∀ (g : ℝ), (0 < n i j ∧ g = (q j j + q j i - 1) / q j k) ∨ (0 < n j i ∧ g = (q i i + q i j - 1) / q i k) →
+    ∀ (L : ℝ), L = c j - c k * g → 0 ≤ L →
+    0 < L * A - N * g * a + min 0 (L * P - N * g * (a - c j)) * D →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **One quadrilateral, the second test for the type of the Septopert.** The solid and the letters are as in `OneQuadrilateralForOneWrongSign`. Suppose that `0 < n j k` and `0 < n i j`, that `w = c k - D * c j` is not negative, and that the last inequality holds. Then the solid is locally Rupert.
+
+Why: The same quadrilateral view and the same view through two piercing points. The second altitude row bounds `V` by a multiple of `X`, and it is `W`, not `V`, that is bounded by the first one. -/
+def OneQuadrilateralSecondTestForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (G : Fin 3 → ℝ³), (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    ∀ (n : Fin 3 → Fin 3 → ℝ), (∀ l m, n l m = ⟪G l, ![x 0, x 1, x 2] m - x 6⟫) → (∀ l, n l l = 1) →
+    ∀ (R c : Fin 3 → ℝ), (∀ l, R l = ∑ m, q l m - 1) → (∀ l, c l = q l l / R l) →
+    ∀ (B : ℝ), 0 < B → B ≤ n i k → B * n j i ≤ n j k →
+    0 < n j k → 0 < n i j →
+    ∀ (a D A P N : ℝ), a = 1 - c j - c k → D = (q k k + q k i - 1) / q k j → A = B * q k i - R k * a →
+    P = B * (1 - q k j) + R k * c j → N = 1 - q k j + R k * c j →
+    ∀ (E Q w : ℝ), E = (q j j + q j i - 1) / q j k → Q = 1 - q k j + q k k * (1 - B) + R k * c j → w = c k - D * c j → 0 ≤ w →
+    0 < w * A - N * D * a + min 0 (w * Q - N * D * (a - c k)) * E →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **Ten rows next to an edge, for the type of the Septopert.** The solid and the letters are as in `OneQuadrilateralForOneWrongSign`, and the view is as in `ViewNextToAnEdgeForOneWrongSign`: along `u = p j - τ • p i + μ • p k`, with the signs of the four normals on `u` as there.
+The numbers `L`, `B`, `M` belong to three quadrilateral views. Let `X`, `Y`, `Z` be squares of lengths and `-U`, `-V`, `-W` products of the edges at the tip. Suppose that for all positive `X`, `Y`, `Z` and all nonnegative `U`, `V`, `W` that satisfy the ten rows, the two expressions are positive.
+They are the differences of the heights of `x (3 + j)` and `x k`, and of `x (3 + k)` and `x (3 + j)`. Then the solid is locally Rupert. The hypothesis is a statement about two linear functions on a cone, so multipliers of the rows prove it.
+
+Why: If the solid is not locally Rupert, then the Gram matrix of `p` satisfies the ten rows: three altitudes, three views through two piercing points and four inequalities from quadrilateral views. So the heights increase from `x k` over `x (3 + j)` to `x (3 + k)`. The height of `x j` over the tip is positive. -/
+def TenRowsNextToAnEdgeForOneWrongSign : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (G : Fin 3 → ℝ³), (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    ∀ (n : Fin 3 → Fin 3 → ℝ), (∀ l m, n l m = ⟪G l, ![x 0, x 1, x 2] m - x 6⟫) → (∀ l, n l l = 1) →
+    ∀ (R c : Fin 3 → ℝ), (∀ l, R l = ∑ m, q l m - 1) → (∀ l, c l = q l l / R l) →
+    ∀ (B : ℝ), 0 < B → B ≤ n i k → B * n j i ≤ n j k →
+    ∀ (L : ℝ), 0 < L → L ≤ n k j → L * n i k ≤ n i j →
+    ∀ (M : ℝ), 0 < M → M ≤ n j k → M * n i j ≤ n i k →
+    ∀ (τ μ : ℝ), 1 - q k i ≤ τ * q k j → τ ≤ 1 → μ * (q k i + q k j - 1) = q k k * (1 - τ) →
+    ∀ (u : ℝ³), u = (![x 0, x 1, x 2] j - x 6) - τ • (![x 0, x 1, x 2] i - x 6) + μ • (![x 0, x 1, x 2] k - x 6) →
+    ∀ (h : ℝ³), IsOuterNormal x {3, 4, 5} h →
+    ⟪G i, u⟫ ≤ 0 → 0 < ⟪G j, u⟫ → 0 < ⟪G k, u⟫ → 0 < ⟪h, u⟫ →
+    ∀ (E D C : ℝ), E = (q j j + q j i - 1) / q j k → D = (q k k + q k i - 1) / q k j → C = (q k k + q k j - 1) / q k i →
+    (∀ X Y Z U V W : ℝ, 0 < X → 0 < Y → 0 < Z → 0 ≤ U → 0 ≤ V → 0 ≤ W →
+      0 ≤ E * X - V →
+      0 ≤ D * X - U →
+      0 ≤ C * Y - U →
+      0 ≤ (1 - c i - c k) * Y - c i * X - (c i - (1 - c i - c k)) * U + c k * V - c k * W →
+      0 ≤ (1 - c j - c k) * X - c j * U + (1 - c j - c k - c k) * V + c j * W - c k * Z →
+      0 ≤ q j j * Y - L * q j k * Z + (1 - q j i) * U - (1 - q j i) * L * V - (q j k - L * q j j) * W →
+      0 ≤ q k k * Z - B * q k i * X - B * (1 - q k j) * U - (q k i - B * q k k) * V + (1 - q k j) * W →
+      0 ≤ V - M * U →
+      0 ≤ U - L * V →
+      0 ≤ W - B * U →
+      0 < q j j * Y - (1 - q j k) * μ * Z - q j i * τ * X + (q j j * τ - q j i) * U - (q j i * μ + (1 - q j k) * τ) * V + (1 - q j k - q j j * μ) * W ∧
+      0 < (q k j - q j j) * Y - (q j k - q k k) * μ * Z - (q k i - q j i) * τ * X + ((q k j - q j j) * τ - (q k i - q j i)) * U
+        - ((q k i - q j i) * μ + (q j k - q k k) * τ) * V + (q j k - q k k - (q k j - q j j) * μ) * W) →
+    IsLocallyRupert (Finset.univ.image x)
+
 end OneWrongSign
 
 section SevenHeights
