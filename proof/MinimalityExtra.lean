@@ -12092,6 +12092,22 @@ def TricappedWithNineInequalitiesIsLocallyRupert : Prop :=
     (∀ U ∈ ({Cm, Dm, Xl} : Set ℝ), X 6 - X 5 < U ∧ Y 6 + E * X 6 < (B + E) * U) → Y 6 + E * X 6 < (B + E) * DL →
     IsLocallyRupert (Finset.univ.image x)
 
+/-- **A small weight in a cap on the base.** A tetrahedron `0123` with caps `4`, `5`, `6` on the three faces at the hub `0`, numbered as in
+`TricappedWithNineInequalitiesIsLocallyRupert`. The cap `5` is over the face `013`, and its numbers are given by `0 + b₁₂·2 + b₁₃·3 = d₁·1 + (1 + b₁₂ + b₁₃ - d₁)·5`.
+Suppose that the plane of the face `035` is not farther from `1` than from `2` (`b₁₂ ≤ d₁`), that the plane of the face `016` is not farther from `2` than from `3` (`b₂₃ ≤ d₂`),
+and that the outer face `124` is closer to the hub than to `3` (`d₃ < 1`); it can also have the same distance from both (`d₃ = 1`), if `b₁₂ < d₁`, `1 ≤ d₁` and `1 ≤ d₂`.
+If the weight `b₁₃` of the corner `3` is at most a fifth of `d₁`, then the solid is locally Rupert.
+
+For example, let the hub be the origin, let the corners `1`, `2`, `3` be `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, and let the caps `4`, `5`, `6` be `(10,5,-1)/24`, `(-20,15,4)/19`, `(4,-2,1)/5`.
+Then `d₁, b₁₂, b₁₃ = 1, 3/4, 1/5`, and `d₂, b₂₁, b₂₃ = 1, 2, 1/2`, and `d₃, b₃₁, b₃₂ = 1/10, 1, 1/2`. -/
+def TricappedWithSmallWeightInACapIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    b₁₂ ≤ d₁ → b₂₃ ≤ d₂ → d₃ < 1 ∨ d₃ = 1 ∧ b₁₂ < d₁ ∧ 1 ≤ d₁ ∧ 1 ≤ d₂ →
+    5 * b₁₃ ≤ d₁ → IsLocallyRupert (Finset.univ.image x)
+
 end NineInequalities
 
 section SectionOfABipyramid
