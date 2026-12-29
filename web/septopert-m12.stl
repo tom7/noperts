@@ -1,0 +1,72 @@
+solid septopert-m12
+  facet normal -0.408248290 -0.408248290 0.816496581
+    outer loop
+      vertex 3 3 12
+      vertex -11 7 7
+      vertex 7 -11 7
+    endloop
+  endfacet
+  facet normal -0.666666667 -0.666666667 0.333333333
+    outer loop
+      vertex -11 7 7
+      vertex -5 -5 -5
+      vertex 7 -11 7
+    endloop
+  endfacet
+  facet normal -0.666666667 0.333333333 -0.666666667
+    outer loop
+      vertex -5 -5 -5
+      vertex -11 7 7
+      vertex 7 7 -11
+    endloop
+  endfacet
+  facet normal -0.050443327 0.706206581 0.706206581
+    outer loop
+      vertex -11 7 7
+      vertex 3 3 12
+      vertex 3 12 3
+    endloop
+  endfacet
+  facet normal 0.333333333 -0.666666667 -0.666666667
+    outer loop
+      vertex 7 -11 7
+      vertex -5 -5 -5
+      vertex 7 7 -11
+    endloop
+  endfacet
+  facet normal 0.706206581 -0.050443327 0.706206581
+    outer loop
+      vertex 3 3 12
+      vertex 7 -11 7
+      vertex 12 3 3
+    endloop
+  endfacet
+  facet normal 0.577350269 0.577350269 0.577350269
+    outer loop
+      vertex 3 3 12
+      vertex 12 3 3
+      vertex 3 12 3
+    endloop
+  endfacet
+  facet normal -0.408248290 0.816496581 -0.408248290
+    outer loop
+      vertex -11 7 7
+      vertex 3 12 3
+      vertex 7 7 -11
+    endloop
+  endfacet
+  facet normal 0.816496581 -0.408248290 -0.408248290
+    outer loop
+      vertex 12 3 3
+      vertex 7 -11 7
+      vertex 7 7 -11
+    endloop
+  endfacet
+  facet normal 0.706206581 0.706206581 -0.050443327
+    outer loop
+      vertex 7 7 -11
+      vertex 3 12 3
+      vertex 12 3 3
+    endloop
+  endfacet
+endsolid septopert-m12

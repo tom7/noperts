@@ -1,0 +1,114 @@
+solid tetoct
+  facet normal 0.696310624 0.696310624 -0.174077656
+    outer loop
+      vertex 0 7 0
+      vertex 4 4 4
+      vertex 7 0 0
+    endloop
+  endfacet
+  facet normal 0.696310624 -0.174077656 0.696310624
+    outer loop
+      vertex 4 4 4
+      vertex 0 0 7
+      vertex 7 0 0
+    endloop
+  endfacet
+  facet normal -0.174077656 0.696310624 0.696310624
+    outer loop
+      vertex 0 0 7
+      vertex 4 4 4
+      vertex 0 7 0
+    endloop
+  endfacet
+  facet normal 0.577350269 0.577350269 -0.577350269
+    outer loop
+      vertex 7 0 0
+      vertex 0 0 -7
+      vertex 0 7 0
+    endloop
+  endfacet
+  facet normal 0.577350269 -0.577350269 0.577350269
+    outer loop
+      vertex 7 0 0
+      vertex 0 0 7
+      vertex 0 -7 0
+    endloop
+  endfacet
+  facet normal -0.577350269 0.577350269 0.577350269
+    outer loop
+      vertex -7 0 0
+      vertex 0 0 7
+      vertex 0 7 0
+    endloop
+  endfacet
+  facet normal 0.696310624 -0.696310624 0.174077656
+    outer loop
+      vertex 0 -7 0
+      vertex 4 -4 -4
+      vertex 7 0 0
+    endloop
+  endfacet
+  facet normal 0.696310624 0.174077656 -0.696310624
+    outer loop
+      vertex 4 -4 -4
+      vertex 0 0 -7
+      vertex 7 0 0
+    endloop
+  endfacet
+  facet normal -0.174077656 -0.696310624 -0.696310624
+    outer loop
+      vertex 0 0 -7
+      vertex 4 -4 -4
+      vertex 0 -7 0
+    endloop
+  endfacet
+  facet normal -0.696310624 0.696310624 0.174077656
+    outer loop
+      vertex 0 7 0
+      vertex -4 4 -4
+      vertex -7 0 0
+    endloop
+  endfacet
+  facet normal -0.696310624 -0.174077656 -0.696310624
+    outer loop
+      vertex -4 4 -4
+      vertex 0 0 -7
+      vertex -7 0 0
+    endloop
+  endfacet
+  facet normal 0.174077656 0.696310624 -0.696310624
+    outer loop
+      vertex 0 0 -7
+      vertex -4 4 -4
+      vertex 0 7 0
+    endloop
+  endfacet
+  facet normal -0.696310624 0.174077656 0.696310624
+    outer loop
+      vertex -4 -4 4
+      vertex 0 0 7
+      vertex -7 0 0
+    endloop
+  endfacet
+  facet normal 0.174077656 -0.696310624 0.696310624
+    outer loop
+      vertex 0 0 7
+      vertex -4 -4 4
+      vertex 0 -7 0
+    endloop
+  endfacet
+  facet normal -0.577350269 -0.577350269 -0.577350269
+    outer loop
+      vertex -7 0 0
+      vertex 0 0 -7
+      vertex 0 -7 0
+    endloop
+  endfacet
+  facet normal -0.696310624 -0.696310624 -0.174077656
+    outer loop
+      vertex 0 -7 0
+      vertex -4 -4 4
+      vertex -7 0 0
+    endloop
+  endfacet
+endsolid tetoct
