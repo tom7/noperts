@@ -173,7 +173,7 @@ theorem margin_neg {P M Y Zf t δ Sa e a J : ℝ} (P0 : 0 < P) (M0 : 0 < M) (S0 
 
 /-- The inequality for `X`, `Z`, `S` from the inequalities for the shape. -/
 theorem margin (W : StoppedWall.Ring x U V a b m i d f J c k) (e1 : J * H + c * s0 + k = 1)
-    (es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k) (mb : b * s1 < m) (b1 : 1 < b)
+    (es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k) (mb : b * s1 < m)
     (v1 : 0 < b * (1 - i) - d * (a - 1)) (S38 : b * s0 < H + m) (fr : b * (J + c + k - 1) < c * (a - 1 + b - m))
     (hR : (1 - i) * R = f - d * s1)
     (pos : d * J ≤ c * (1 - i) → ∀ h : ℝ, h = max 0 (m - b * s0) ∨ h = m - b * s1 →
@@ -373,10 +373,10 @@ theorem margin (W : StoppedWall.Ring x U V a b m i d f J c k) (e1 : J * H + c * 
 end StoppedWallShape
 
 theorem bipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert : BipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert := by
-  intro x U V a b m i d f J c k H s0 s1 R a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 km fd Im fr hR pos neg A
+  intro x U V a b m i d f J c k H s0 s1 R a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 deg km fd Im fr hR pos neg A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
-  exact bipyramidWithAStoppedWallIsLocallyRupert x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 km fd Im fr
-    (StoppedWallShape.margin W e1 es mb b1' K S38 fr hR pos neg) A
+  exact bipyramidWithAStoppedWallIsLocallyRupert x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 deg km fd Im fr
+    (StoppedWallShape.margin W e1 es mb K S38 fr hR pos neg) A
 
 namespace StoppedWallShape
 
@@ -384,7 +384,7 @@ namespace StoppedWallShape
 theorem ex_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (StoppedWall.exX j)) := by
   refine bipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert StoppedWall.exX StoppedWall.exU StoppedWall.exV (7/4) (9/8) (3/4) (1/4) (1/8) (7/8) (3/8) (5/8) (1/2) (9/13) (5/13) (11/35) (39/35)
     ?u0 ?u1 ?u2 ?u3 ?u4 ?v0 ?v1 ?v2 ?v3 ?v4 ?hm ?hA ?hB (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?pos ?neg A
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?pos ?neg A
   case u0 =>
     refine StoppedWall.outer_of_values (v := 1) fun j => ?_
     fin_cases j <;> norm_num [StoppedWall.exX, StoppedWall.exU, PiLp.inner_apply, Fin.sum_univ_three]

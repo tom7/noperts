@@ -231,7 +231,7 @@ theorem shortEdge_isLocallyRupert (W : Shape x U V a b m i d f J c k s1 R) (b1 :
     have e : (i * b - d) * s1 - (1 - f - i * (a - m)) = (1 - i) * (R - 1) + i * (a - 1 - (m - b * s1)) := by linear_combination -W.hR
     have h := add_pos (mul_pos j0 (sub_pos.2 R1)) (mul_pos i0 (sub_pos.2 an))
     linarith
-  have Lb : Label a b m i d f J c k H s0 s1 := ⟨e1, e2, W.es, La, n0, v1, b1, W.Jc, sub_pos.2 W.K⟩
+  have Lb : Label a b m i d f J c k H s0 s1 := ⟨e1, e2, W.es, La, n0, v1, b1.le, W.Jc, sub_pos.2 W.K⟩
   have row := row_apices Wr La W.km W.Jc b1.le fd hL
   -- the letters
   obtain ⟨p, hp⟩ : ∃ z, z = x 5 - x 3 := ⟨_, rfl⟩
@@ -453,7 +453,7 @@ theorem shortEdge_isLocallyRupert (W : Shape x U V a b m i d f J c k s1 R) (b1 :
       have e : c * (a - 1 + b - m) - b * (J + c + k - 1) = c * (a - 1 - (m - b * s1)) - b * (1 - J) * (R - 1) := by
         linear_combination b * eR
       linarith [W.last]
-    have h5 := (part2 h2 h4 f3).1
+    have h5 := (part2 h2 h4 f3 (by linarith [W.Jc])).1
     rw [← hg, eC] at h5
     simp only [inner_sub_left, inner_sub_right, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
       real_inner_comm p e, real_inner_comm p g, real_inner_comm e g, pg, eg, PP, PE, EE] at h5

@@ -393,6 +393,9 @@ public import MinimalityExtra.FoldSeven
 public import MinimalityExtra.TreeAtAnApexEdge
 public import MinimalityExtra.StoppedWall
 public import MinimalityExtra.StoppedWallShape
+public import MinimalityExtra.ThreeViewsOfQuadrilaterals
+public import MinimalityExtra.ThreeViewsOfABipyramid
+public import MinimalityExtra.RowsAtABaseEdge
 public import MinimalityExtra.PolarChain
 public import MinimalityExtra.OneWrongSignRows
 public import MinimalityExtra.OneWrongSignCorners
@@ -5053,3 +5056,135 @@ example : ∃ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
     have σ : Function.Surjective (![1, 2, 3, 4, 5, 6, 0] : Fin 7 → Fin 7) := by decide
     rw [e, ← Finset.image_image, Finset.image_univ_of_surjective σ]
     exact S
+
+-- Three views that cancel, for any finite set of points.
+theorem MinimalityExtra.threeViewsThatCancelAreLocallyRupert :
+    MinimalityExtra.ThreeViewsThatCancelAreLocallyRupert :=
+  fun _ _ _ _ _ h0 h1 h2 ne => MinimalityExtra.ThreeViews.three h0 h1 h2 ne
+/-- info: 'MinimalityExtra.threeViewsThatCancelAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeViewsThatCancelAreLocallyRupert
+
+-- Rows at a base edge of a solid with coordinates below one.
+theorem MinimalityExtra.baseEdgePiercingForCoordinatesBelowOne :
+    MinimalityExtra.BaseEdgePiercingForCoordinatesBelowOne :=
+  MinimalityExtra.BaseEdgeRows.base_edge_piercing
+/-- info: 'MinimalityExtra.baseEdgePiercingForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.baseEdgePiercingForCoordinatesBelowOne
+
+theorem MinimalityExtra.twoAnglesAtABaseEdgeForCoordinatesBelowOne :
+    MinimalityExtra.TwoAnglesAtABaseEdgeForCoordinatesBelowOne :=
+  MinimalityExtra.BaseEdgeRows.two_angles
+/-- info: 'MinimalityExtra.twoAnglesAtABaseEdgeForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoAnglesAtABaseEdgeForCoordinatesBelowOne
+
+theorem MinimalityExtra.twoLinearRowsAtABaseEdgeForCoordinatesBelowOne :
+    MinimalityExtra.TwoLinearRowsAtABaseEdgeForCoordinatesBelowOne :=
+  MinimalityExtra.BaseEdgeRows.two_rows
+/-- info: 'MinimalityExtra.twoLinearRowsAtABaseEdgeForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoLinearRowsAtABaseEdgeForCoordinatesBelowOne
+
+-- Three views that cancel, for a bipyramid over a pentagon.
+theorem MinimalityExtra.bipyramidWithThreeViewsThatCancelIsLocallyRupert :
+    MinimalityExtra.BipyramidWithThreeViewsThatCancelIsLocallyRupert := by
+  intro x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es ha hb Jc s10 s01 s0' H1 mb v1 K u fim wide bal Zr h A
+  have R : MinimalityExtra.StoppedWall.Ring x U V a b m i d f J c k :=
+    { a0 := a0, a1 := a1, a2 := a2, a3 := a3, a4 := a4, b0 := b0, b1 := b1, b2 := b2, b3 := b3, b4 := b4, hm := hm, hA := hA, hB := hB, c0 := c0, d0 := d0, iJ := iJ, J1 := J1 }
+  exact MinimalityExtra.ThreeViews.isLocallyRupert_of_cancel (R.map A)
+    ⟨⟨e1, e2, es, s10, mb, v1, K⟩, ha, u, fim, wide, bal, Jc, s01, s0', H1⟩ hb Zr h
+/-- info: 'MinimalityExtra.bipyramidWithThreeViewsThatCancelIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithThreeViewsThatCancelIsLocallyRupert
+
+
+-- The hypotheses of `BipyramidWithThreeViewsThatCancelIsLocallyRupert` can hold together, with `δ < 0`.
+open MinimalityExtra in
+open scoped RealInnerProductSpace in
+example : ∃ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) ∧ IsOuterNormal x {1, 2, 5} (U 1) ∧ IsOuterNormal x {2, 3, 5} (U 2) ∧ IsOuterNormal x {3, 4, 5} (U 3) ∧ IsOuterNormal x {0, 4, 5} (U 4) ∧
+    IsOuterNormal x {0, 1, 6} (V 0) ∧ IsOuterNormal x {1, 2, 6} (V 1) ∧ IsOuterNormal x {2, 3, 6} (V 2) ∧ IsOuterNormal x {3, 4, 6} (V 3) ∧ IsOuterNormal x {0, 4, 6} (V 4) ∧
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) ∧ x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) ∧
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) ∧ 0 < c ∧ 0 < d ∧ i < J ∧ J < 1 ∧
+    J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧ s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k ∧
+    1 < a ∧ 1 < b ∧ 1 ≤ J + c ∧ 0 < s1 ∧ s1 < s0 ∧ s0 < 1 ∧ H < 1 ∧ b * s1 < m ∧ 1 - f - i * (a - m) < (i * b - d) * s1 ∧
+    0 < b * (1 - i) - d * (a - 1) ∧ f * (a - 1) < m * (1 - i) ∧ i * m ≤ f ∧ m - b * s1 < a - 1 ∧ d + 1 < i + f ∧ m ≤ b * s0 - H ∧
+    J + k + c * ((m - a + 1) / b) - 1 < 0 := by
+  let x : Fin 7 → ℝ³ := ![!₂[1/2, 1, 1/4], !₂[1/4, -1/4, 5/4], !₂[2/5, -21/10, 11/10], !₂[0, 0, 0], !₂[0, 1, 0], !₂[1, 0, 0], !₂[0, 0, 1]]
+  have face : ∀ (t : Finset (Fin 7)) (n : ℝ³) (v : ℝ), (∀ j, (j ∈ t → ⟪n, x j⟫ = v) ∧ (j ∉ t → ⟪n, x j⟫ < v)) → IsOuterNormal x t n :=
+    fun t n v h i hi j => by rw [(h i).1 hi]; exact h j
+  refine ⟨x, ![!₂[21/16, 7/16, 7/8], !₂[47/20, 3/40, 57/40], !₂[0, -11/10, -21/10], !₂[0, 0, -1], !₂[1/4, 1/4, -1/2]], ![!₂[-1/16, 5/16, 3/8], !₂[-1/2, -3/40, 17/40], !₂[-21/10, -2/5, 0], !₂[-1, 0, 0], !₂[-1/4, 1/2, 1/2]],
+    5/2, 21/4, 11/4, 1/4, 1/4, 5/4, 1/2, 1, 1/4, -1/6, 5/6, 1/2, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
+  · exact face _ !₂[21/16, 7/16, 7/8] (21/16) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[47/20, 3/40, 57/40] (47/20) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[0, -11/10, -21/10] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[0, 0, -1] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three]
+  · exact face _ !₂[1/4, 1/4, -1/2] (1/4) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[-1/16, 5/16, 3/8] (3/8) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[-1/2, -3/40, 17/40] (17/40) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[-21/10, -2/5, 0] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[-1, 0, 0] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three]
+  · exact face _ !₂[-1/4, 1/2, 1/2] (1/2) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  all_goals
+    ext l
+    fin_cases l <;> simp [x] <;> norm_num
+
+-- The hypotheses of `BipyramidWithThreeViewsThatCancelIsLocallyRupert` can hold together, with `δ = 0`.
+open MinimalityExtra in
+open scoped RealInnerProductSpace in
+example : ∃ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) ∧ IsOuterNormal x {1, 2, 5} (U 1) ∧ IsOuterNormal x {2, 3, 5} (U 2) ∧ IsOuterNormal x {3, 4, 5} (U 3) ∧ IsOuterNormal x {0, 4, 5} (U 4) ∧
+    IsOuterNormal x {0, 1, 6} (V 0) ∧ IsOuterNormal x {1, 2, 6} (V 1) ∧ IsOuterNormal x {2, 3, 6} (V 2) ∧ IsOuterNormal x {3, 4, 6} (V 3) ∧ IsOuterNormal x {0, 4, 6} (V 4) ∧
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) ∧ x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) ∧
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) ∧ 0 < c ∧ 0 < d ∧ i < J ∧ J < 1 ∧
+    J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧ s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k ∧
+    1 < a ∧ 1 < b ∧ 1 ≤ J + c ∧ 0 < s1 ∧ s1 < s0 ∧ s0 < 1 ∧ H < 1 ∧ b * s1 < m ∧ 1 - f - i * (a - m) < (i * b - d) * s1 ∧
+    0 < b * (1 - i) - d * (a - 1) ∧ f * (a - 1) < m * (1 - i) ∧ i * m ≤ f ∧ m - b * s1 < a - 1 ∧ d + 1 < i + f ∧ m ≤ b * s0 - H ∧
+    J + k + c * ((m - a + 1) / b) - 1 = 0 := by
+  let x : Fin 7 → ℝ³ := ![!₂[1/2, 3/2, 1/6], !₂[1/4, -1/4, 5/4], !₂[1/3, -9/4, 7/6], !₂[0, 0, 0], !₂[0, 1, 0], !₂[1, 0, 0], !₂[0, 0, 1]]
+  have face : ∀ (t : Finset (Fin 7)) (n : ℝ³) (v : ℝ), (∀ j, (j ∈ t → ⟪n, x j⟫ = v) ∧ (j ∉ t → ⟪n, x j⟫ < v)) → IsOuterNormal x t n :=
+    fun t n v h i hi j => by rw [(h i).1 hi]; exact h j
+  refine ⟨x, ![!₂[23/12, 1/2, 5/4], !₂[121/48, 1/24, 73/48], !₂[0, -7/6, -9/4], !₂[0, 0, -1], !₂[1/6, 1/6, -1]], ![!₂[-1/6, 1/3, 1/2], !₂[-25/48, -1/24, 23/48], !₂[-9/4, -1/3, 0], !₂[-1, 0, 0], !₂[-2/3, 1/2, 1/2]],
+    3, 27/4, 7/2, 1/4, 1/4, 5/4, 1/2, 3/2, 1/6, -1/3, 2/3, 2/5, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
+  · exact face _ !₂[23/12, 1/2, 5/4] (23/12) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[121/48, 1/24, 73/48] (121/48) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[0, -7/6, -9/4] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[0, 0, -1] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three]
+  · exact face _ !₂[1/6, 1/6, -1] (1/6) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[-1/6, 1/3, 1/2] (1/2) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[-25/48, -1/24, 23/48] (23/48) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[-9/4, -1/3, 0] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[-1, 0, 0] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three]
+  · exact face _ !₂[-2/3, 1/2, 1/2] (1/2) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  all_goals
+    ext l
+    fin_cases l <;> simp [x] <;> norm_num
+
+-- The hypotheses of `BipyramidWithThreeViewsThatCancelIsLocallyRupert` can hold together, with `δ > 0`.
+open MinimalityExtra in
+open scoped RealInnerProductSpace in
+example : ∃ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) ∧ IsOuterNormal x {1, 2, 5} (U 1) ∧ IsOuterNormal x {2, 3, 5} (U 2) ∧ IsOuterNormal x {3, 4, 5} (U 3) ∧ IsOuterNormal x {0, 4, 5} (U 4) ∧
+    IsOuterNormal x {0, 1, 6} (V 0) ∧ IsOuterNormal x {1, 2, 6} (V 1) ∧ IsOuterNormal x {2, 3, 6} (V 2) ∧ IsOuterNormal x {3, 4, 6} (V 3) ∧ IsOuterNormal x {0, 4, 6} (V 4) ∧
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) ∧ x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) ∧
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) ∧ 0 < c ∧ 0 < d ∧ i < J ∧ J < 1 ∧
+    J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧ s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k ∧
+    1 < a ∧ 1 < b ∧ 1 ≤ J + c ∧ 0 < s1 ∧ s1 < s0 ∧ s0 < 1 ∧ H < 1 ∧ b * s1 < m ∧ 1 - f - i * (a - m) < (i * b - d) * s1 ∧
+    0 < b * (1 - i) - d * (a - 1) ∧ f * (a - 1) < m * (1 - i) ∧ i * m ≤ f ∧ m - b * s1 < a - 1 ∧ d + 1 < i + f ∧ m ≤ b * s0 - H ∧
+    0 < J + k + c * ((m - a + 1) / b) - 1 ∧ a * f < m ∧
+    d * (1 - J) * (b * (s0 - s1) + 1 - H) * (b - a * d) < b * c * (1 - i) * (s1 * (b - a * d) - (1 - a * i + (m - a * f))) := by
+  let x : Fin 7 → ℝ³ := ![!₂[1/2, 1, 1/4], !₂[1/4, -1/4, 5/4], !₂[1/2, -3, 7/4], !₂[0, 0, 0], !₂[0, 1, 0], !₂[1, 0, 0], !₂[0, 0, 1]]
+  have face : ∀ (t : Finset (Fin 7)) (n : ℝ³) (v : ℝ), (∀ j, (j ∈ t → ⟪n, x j⟫ = v) ∧ (j ∉ t → ⟪n, x j⟫ < v)) → IsOuterNormal x t n :=
+    fun t n v h i hi j => by rw [(h i).1 hi]; exact h j
+  refine ⟨x, ![!₂[21/16, 7/16, 7/8], !₂[53/16, 11/16, 17/8], !₂[0, -7/4, -3], !₂[0, 0, -1], !₂[1/4, 1/4, -1/2]], ![!₂[-1/16, 5/16, 3/8], !₂[-9/16, 1/16, 5/8], !₂[-3, -1/2, 0], !₂[-1, 0, 0], !₂[-1/4, 1/2, 1/2]],
+    2, 6, 7/2, 1/4, 1/4, 5/4, 1/2, 1, 1/4, -1/6, 5/6, 1/2, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num⟩
+  · exact face _ !₂[21/16, 7/16, 7/8] (21/16) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[53/16, 11/16, 17/8] (53/16) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[0, -7/4, -3] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[0, 0, -1] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three]
+  · exact face _ !₂[1/4, 1/4, -1/2] (1/4) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[-1/16, 5/16, 3/8] (3/8) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[-9/16, 1/16, 5/8] (5/8) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[-3, -1/2, 0] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · exact face _ !₂[-1, 0, 0] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three]
+  · exact face _ !₂[-1/4, 1/2, 1/2] (1/2) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  all_goals
+    ext l
+    fin_cases l <;> simp [x] <;> norm_num

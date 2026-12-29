@@ -445,7 +445,7 @@ structure Label (a b m i d f J c k H s0 s1 : ℝ) : Prop where
   La : 0 < (1 - J) * f - (1 - i) * k
   mb : b * s1 < m
   v1 : 1 - f - i * (a - m) < (i * b - d) * s1
-  b1 : 1 < b
+  b1 : 1 ≤ b
   Jc : 1 ≤ J + c
   K : 0 < b * (1 - i) - d * (a - 1)
 
@@ -453,7 +453,7 @@ structure Label (a b m i d f J c k H s0 s1 : ℝ) : Prop where
 theorem heights (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H s0 s1) (hL : ¬ IsLocallyRupert (univ.image x)) {X Z S : ℝ}
     (hX : ⟪x 5 - x 3, x 6 - x 3⟫ = X * ⟪x 6 - x 3, x 6 - x 3⟫) (hZ : ⟪x 2 - x 3, x 6 - x 3⟫ = Z * ⟪x 6 - x 3, x 6 - x 3⟫) (hS : ⟪x 4 - x 3, x 6 - x 3⟫ = S * ⟪x 6 - x 3, x 6 - x 3⟫) :
     (0 ≤ X ∧ X ≤ Z ∧ 0 < Z ∧ s1 ≤ S ∧ S ≤ s0 ∧ ⟪x 4 - x 3, x 5 - x 3⟫ ≤ S * ⟪x 5 - x 3, x 6 - x 3⟫) ∧
-    (1 - c - k + J * m < J * b → b * (J + c + k - 1) < c * (a - 1 + b - m) → b * s0 < H + m →
+    (1 - c - k + J * m < J * b → b * (J + c + k - 1) < c * (a - 1 + b - m) → b * s0 < H + m → 2 < b + J + c →
       0 ≤ ⟪x 2 - x 3, (x 6 - x 3) - (x 2 - x 3)⟫ ∧ 0 ≤ ⟪x 2 - x 3, (x 5 - x 3) - (x 2 - x 3)⟫) := by
   obtain ⟨a0, b0, m0, k0, i0, di, L0, Δ⟩ := W.pos
   have c0 := W.c0
@@ -660,9 +660,9 @@ theorem heights (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k
     have e : x 2 - x 5 = (x 2 - x 3) - (x 5 - x 3) := by abel
     rw [e, inner_sub_left, hZ, hX] at zx
     exact le_of_mul_le_mul_right (by linarith) G0
-  have side : 1 - c - k + J * m < J * b → b * (J + c + k - 1) < c * (a - 1 + b - m) → b * s0 < H + m →
+  have side : 1 - c - k + J * m < J * b → b * (J + c + k - 1) < c * (a - 1 + b - m) → b * s0 < H + m → 2 < b + J + c →
       0 ≤ ⟪x 2 - x 3, (x 6 - x 3) - (x 2 - x 3)⟫ ∧ 0 ≤ ⟪x 2 - x 3, (x 5 - x 3) - (x 2 - x 3)⟫ := by
-    intro Im fr S38
+    intro Im fr S38 deg
     have HH : H' = H := by
       have h : J * (H' - H) = 0 := by rw [es0] at A2; linear_combination A2 - Lb.e1
       exact sub_eq_zero.1 ((mul_eq_zero.1 h).resolve_left J0.ne')
@@ -702,8 +702,13 @@ theorem heights (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k
       rw [eE, ← hq] at e1
       rw [eA', eE, ← hq] at e2
       have key : k * a * ⟪U 4, x 2 - x 3⟫ = -((b - 1) * k * q) - m * (J + c - 1) * q := by linear_combination -k * e1 - m * e2
-      have h1 := mul_pos (mul_pos (sub_pos.2 Lb.b1) k0) q0'
+      have h1 := mul_nonneg (mul_nonneg (sub_nonneg.2 Lb.b1) k0.le) q0'.le
       have h2 := mul_nonneg (mul_nonneg m0.le (sub_nonneg.2 Lb.Jc)) q0'.le
+      have h3 : 0 < ((b - 1) * k + m * (J + c - 1)) * q := by
+        refine mul_pos ?_ q0'
+        rcases lt_or_ge 1 b with h | h
+        · exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.2 h) k0) (mul_nonneg m0.le (sub_nonneg.2 Lb.Jc))
+        · exact add_pos_of_nonneg_of_pos (mul_nonneg (sub_nonneg.2 Lb.b1) k0.le) (mul_pos m0 (by linarith))
       exact neg_of_mul_neg_right (a := k * a) (by linarith) (mul_pos k0 a0).le
     have eC : x 2 - x 3 = a⁻¹ • ((x 5 - x 3) - b • (x 4 - x 3) + m • (x 6 - x 3)) := by
       rw [eq_inv_smul_iff₀ a0.ne']
@@ -1028,8 +1033,15 @@ theorem wall (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H 
         · exact .inl (pos (v1 ▸ mul_neg_of_pos_of_neg p10 uf1))
         · exact .inl (pos (v2 ▸ mul_neg_of_pos_of_neg mφ q20))
         · exact .inl (show 0 < ⟪U 3, wv x b φ⟫ from v3 ▸ mul_pos_of_neg_of_neg φ0 q30)
-        · refine .inl (show 0 < ⟪U 4, wv x b φ⟫ from v4 ▸ ?_)
-          exact add_pos_of_pos_of_nonneg (mul_pos (sub_pos.2 b1) p40) (mul_nonneg_of_nonpos_of_nonpos φ0.le g40)
+        · have h1 := mul_nonneg (sub_nonneg.2 b1) p40.le
+          have h2 := mul_nonneg_of_nonpos_of_nonpos φ0.le g40
+          have h : 0 ≤ ⟪U 4, wv x b φ⟫ := v4 ▸ add_nonneg h1 h2
+          rcases h.lt_or_eq with h | h
+          · exact .inl h
+          have g0' : g4 = 0 := (mul_eq_zero.1 (show φ * g4 = 0 by linarith)).resolve_left φ0.ne
+          refine .inr ⟨h.symm, show 0 < ⟪U 4, M + (1 : ℝ) • (x 6 - x 3)⟫ from ?_⟩
+          rw [nM, hM, inner_sub_right, real_inner_smul_right, U4g, g0']
+          linarith [off' W.a4 5 3]
         · exact .inl (pos (v5 ▸ mul_neg_of_pos_of_neg Q00 (by linarith)))
         · exact .inl (pos (v6 ▸ mul_neg_of_neg_of_pos vf1 Q10))
         · refine .inr ⟨show ⟪-V 2, wv x b φ⟫ = 0 by rw [inner_neg_left, v7, neg_zero], pos (MV2 1)⟩
@@ -1066,7 +1078,7 @@ theorem wall (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H 
     by_contra! hU4
     have φ0 : 0 < φ := by
       by_contra! h
-      linarith [mul_nonneg_of_nonpos_of_nonpos h g40, mul_pos (sub_pos.2 b1) p40]
+      linarith [mul_nonneg_of_nonpos_of_nonpos h g40, mul_nonneg (sub_nonneg.2 b1) p40.le]
     obtain ⟨v0, v1, v2, v3, v4, v5, v6, v7, v8, v9⟩ := val φ
     have v4pos : 0 < ⟪V 4, wv x b φ⟫ := by
       have h1 : 0 < (b + φ) * J - (1 - c - k) := by
@@ -1244,10 +1256,10 @@ theorem wall (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H 
       · have e : |⟪V 0, M⟫| / Q0 * Q0 = |⟪V 0, M⟫| := div_mul_cancel₀ _ Q00.ne'
         have h := mul_lt_mul_of_pos_right (show |⟪V 0, M⟫| / Q0 < τ by rw [hτ]; linarith) Q00
         rw [nM, V0g]; linarith [le_abs_self ⟪V 0, M⟫]
-      · have g4n : g4 < 0 := by
-          refine g40.lt_of_ne fun e => ?_
-          rw [v4, e, mul_zero, add_zero] at h
-          exact (mul_pos (sub_pos.2 b1) p40).ne' h
+      · rcases g40.lt_or_eq with g4n | g4z
+        swap
+        · rw [nM, hM, inner_sub_right, real_inner_smul_right, U4g, g4z]
+          linarith [off' W.a4 5 3]
         have e : |⟪U 4, M⟫| / (-g4) * (-g4) = |⟪U 4, M⟫| := div_mul_cancel₀ _ (neg_pos.2 g4n).ne'
         have h := mul_lt_mul_of_pos_right (show |⟪U 4, M⟫| / (-g4) < τ by rw [hτ]; linarith) (neg_pos.2 g4n)
         rw [nM, U4g]; linarith [neg_abs_le ⟪U 4, M⟫]
@@ -1285,8 +1297,11 @@ theorem wall (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H 
         have := mul_neg_of_pos_of_neg Q00 (show b * s0 - H + ρ < 0 by linarith)
         linarith
       · rw [v4] at h
-        have := add_pos_of_pos_of_nonneg (mul_pos (sub_pos.2 b1) p40) (mul_nonneg_of_nonpos_of_nonpos ρ0.le g40)
-        linarith
+        have h1 := mul_nonneg (sub_nonneg.2 b1) p40.le
+        have h2 := mul_nonneg_of_nonpos_of_nonpos ρ0.le g40
+        have g0' : g4 = 0 := (mul_eq_zero.1 (show ρ * g4 = 0 by linarith)).resolve_left ρ0.ne
+        rw [inner_sub_right, real_inner_smul_right, U4g, g0']
+        linarith [off' W.a4 5 3]
       · rw [v3] at h
         have := mul_pos_of_neg_of_neg ρ0 q30
         linarith
@@ -1536,7 +1551,7 @@ theorem solid_of_rows (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f
     have := lt_of_mul_lt_mul_left h4 (mul_nonneg (mul_nonneg (sq_nonneg a) Z0.le) G0.le)
     linarith
   -- the row at the view from `5` to `1`
-  have row := row_apices W Lb.La km Lb.Jc Lb.b1.le fd hL
+  have row := row_apices W Lb.La km Lb.Jc Lb.b1 fd hL
   have eB : x 1 - x 5 = -((1 - i + d / b) • M - (d / b) • N - (f - d / b * m + d / b * (a * Z - X) - (1 - i) * X) • (x 6 - x 3)) := by
     have eS : S = (m + X - a * Z) / b := by rw [← bS, mul_div_cancel_left₀ _ b0.ne']
     have e : x 1 - x 5 = (x 1 - x 3) - (x 5 - x 3) := by abel
@@ -1588,19 +1603,19 @@ theorem solid_of_rows (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f
 
 /-- The theorem for one solid. -/
 theorem solid (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H s0 s1) (S38 : b * s0 < H + m) (km : J * m < k) (fd : (1 - i) * (1 - c - k) < J * (f - d))
-    (Im : 1 - c - k + J * m < J * b) (fr : b * (J + c + k - 1) < c * (a - 1 + b - m)) (le : Margin a b m i d f J c k H s0 s1) : IsLocallyRupert (univ.image x) := by
+    (Im : 1 - c - k + J * m < J * b) (fr : b * (J + c + k - 1) < c * (a - 1 + b - m)) (deg : 2 < b + J + c) (le : Margin a b m i d f J c k H s0 s1) : IsLocallyRupert (univ.image x) := by
   by_contra hL
   have G0 : 0 < ⟪x 6 - x 3, x 6 - x 3⟫ := by
     refine real_inner_self_pos.2 fun h => W.pos.2.2.2.2.2.2.2 ?_
     rw [h]; simp [det3]
   obtain ⟨-, side⟩ := heights W Lb hL (X := _) (Z := _) (S := _) (div_mul_cancel₀ _ G0.ne').symm (div_mul_cancel₀ _ G0.ne').symm (div_mul_cancel₀ _ G0.ne').symm
-  obtain ⟨r1, r2⟩ := side Im fr S38
+  obtain ⟨r1, r2⟩ := side Im fr S38 deg
   exact solid_of_rows W Lb S38 km fd le hL r1 r2
 
 theorem _root_.MinimalityExtra.bipyramidWithAStoppedWallIsLocallyRupert : BipyramidWithAStoppedWallIsLocallyRupert := by
-  intro x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 km fd Im fr le A
+  intro x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 deg km fd Im fr le A
   have W : Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
-  exact solid (W.map A) ⟨e1, e2, es, La, mb, v1, b1', Jc, K⟩ S38 km fd Im fr le
+  exact solid (W.map A) ⟨e1, e2, es, La, mb, v1, b1', Jc, K⟩ S38 km fd Im fr deg le
 
 theorem _root_.MinimalityExtra.bipyramidRingRowsFromTheApices : BipyramidRingRowsFromTheApices := by
   intro x U V a b m i d f J c k a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 La km Jc b1' fd A hL w hU hV
@@ -1634,7 +1649,7 @@ theorem outer_of_values {t : Finset (Fin 7)} {n : ℝ³} {v : ℝ} (h : ∀ j, (
 theorem ex_isLocallyRupert (A : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun j => A (exX j)) := by
   refine MinimalityExtra.bipyramidWithAStoppedWallIsLocallyRupert exX exU exV (7/4) (9/8) (3/4) (1/4) (1/8) (7/8) (3/8) (5/8) (1/2) (9/13) (5/13) (11/35)
     ?u0 ?u1 ?u2 ?u3 ?u4 ?v0 ?v1 ?v2 ?v3 ?v4 ?hm ?hA ?hB (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
-    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?le A
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num) ?le A
   case u0 =>
     refine outer_of_values (v := 1) fun j => ?_
     fin_cases j <;> norm_num [exX, exU, exV, PiLp.inner_apply, Fin.sum_univ_three]

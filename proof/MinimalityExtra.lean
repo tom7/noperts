@@ -7871,6 +7871,18 @@ def MiddlePairIsLocallyRupert : Prop :=
     0 ≤ det3 (q 0 - e 0) (q 1 - e 1) (e 0 - e 1) * det3 (q 1 - e 1) (q 2 - e 2) (e 1 - e 2) →
     IsLocallyRupert (Finset.univ.image ![e 0, e 1, e 2, q 0, q 1, q 2, 0])
 
+/-- **Three views that cancel.** `v`, `v'`, `T` are three vectors, not all equal. In the view `-T` the direction `v' - v` rises, in the view `v'`
+the direction `T - v` rises, and in the view `v` the direction `v' - T` rises. Then the solid is locally Rupert, for all lengths and angles. The
+number of vertices is arbitrary.
+
+This is the case of three views of `ViewsWithoutMetricAreLocallyRupert` where the quadratic form vanishes identically. An example with numbers is a
+bipyramid in `BipyramidWithThreeViewsThatCancelIsLocallyRupert`.
+
+Why: `⟪v' - v, -T⟫ + ⟪T - v, v'⟫ + ⟪v' - T, v⟫ = 0` for every inner product. -/
+def ThreeViewsThatCancelAreLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (v v' T : ℝ³), RisesInView x (-T) (v' - v) → RisesInView x v' (T - v) → RisesInView x v (v' - T) →
+    v' - v ≠ 0 ∨ T - v ≠ 0 → IsLocallyRupert (Finset.univ.image x)
+
 end ReciprocalViews
 
 section LeverInAnyDirection
@@ -14298,7 +14310,7 @@ def BipyramidRingRowsFromTheApices : Prop :=
     ∀ w : ℝ³, (∀ n, ⟪U n, w⟫ ≤ 0) → (∀ n, 0 ≤ ⟪V n, w⟫) → 0 ≤ ⟪A w, A (x 3 - x 2)⟫ ∧ 0 ≤ ⟪A w, A (x 1 - x 0)⟫
 
 /-- **The stopped wall.** Solid and letters as in `BipyramidRingRowsFromTheApices`. The numbers `H`, `s0` of the face `x 0 x 1 x 6` and `s1` of the face `x 0 x 1 x 5` are given by three equations. Suppose
-`(1 - J) f > (1 - i) k`, `b s1 < m`, `1 - f - i (a - m) < (i b - d) s1`, `b > 1`, `J + c ≥ 1`, `b (1 - i) > d (a - 1)` and `b s0 < H + m`. Let the image under `A` be not locally Rupert, let `x 2` be lower
+`(1 - J) f > (1 - i) k`, `b s1 < m`, `1 - f - i (a - m) < (i b - d) s1`, `b ≥ 1`, `J + c ≥ 1`, `b (1 - i) > d (a - 1)` and `b s0 < H + m`. Let the image under `A` be not locally Rupert, let `x 2` be lower
 than `x 6` along the edge from `x 3` to `x 6`, and let `φ` be such that the view `w φ = b e - p + φ g` is perpendicular to this edge. Then, in the view `w r` with `r = min φ (H - b s0)`, the vertex `x 0` is at
 least as high as `x 6`.
 
@@ -14312,14 +14324,14 @@ def BipyramidStoppedWallRow : Prop :=
     x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
     0 < c → 0 < d → i < J → J < 1 →
     J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k →
-    0 < (1 - J) * f - (1 - i) * k → b * s1 < m → 1 - f - i * (a - m) < (i * b - d) * s1 → 1 < b → 1 ≤ J + c → 0 < b * (1 - i) - d * (a - 1) → b * s0 < H + m →
+    0 < (1 - J) * f - (1 - i) * k → b * s1 < m → 1 - f - i * (a - m) < (i * b - d) * s1 → 1 ≤ b → 1 ≤ J + c → 0 < b * (1 - i) - d * (a - 1) → b * s0 < H + m →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, ¬ IsLocallyRupert (Finset.univ.image fun j => A (x j)) →
     ⟪A (x 2 - x 3), A (x 6 - x 3)⟫ < ⟪A (x 6 - x 3), A (x 6 - x 3)⟫ →
     let w := fun r : ℝ => b • (x 4 - x 3) - (x 5 - x 3) + r • (x 6 - x 3)
     ∀ φ : ℝ, ⟪A (w φ), A (x 6 - x 3)⟫ = 0 → 0 ≤ ⟪A (w (min φ (H - b * s0))), A (x 0 - x 6)⟫
 
 /-- **A bipyramid with a stopped wall is locally Rupert.** Hypotheses of `BipyramidStoppedWallRow`, and `k > J m`, `J (f - d) > (1 - i) (1 - c - k)`, `J (b - m) > 1 - c - k`,
-`b (J + c + k - 1) < c (a - 1 + b - m)`, and the inequality: for all `X`, `Z`, `S` with `b S = m + X - a Z`, `0 ≤ X ≤ Z < 1`, `0 < Z`, `s1 ≤ S ≤ s0`, `a Z - X < a - 1`,
+`b (J + c + k - 1) < c (a - 1 + b - m)`, `b + J + c > 2` (not both `b = 1` and `J + c = 1`), and the inequality: for all `X`, `Z`, `S` with `b S = m + X - a Z`, `0 ≤ X ≤ Z < 1`, `0 < Z`, `s1 ≤ S ≤ s0`, `a Z - X < a - 1`,
 `(b J + c) a Z Y > max (c (1 - i) - d J) 0 a² Z (1 - Z) + (1 - i + d / b) b δ (1 - J X - c S - k)`, where `Y = f - (d / b) m + (d / b) (a Z - X) - (1 - i) X` and `δ = max 0 (a Z - m - (H - b s0))`.
 Then every image of the solid under a linear bijection is locally Rupert.
 
@@ -14333,7 +14345,7 @@ def BipyramidWithAStoppedWallIsLocallyRupert : Prop :=
     x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
     0 < c → 0 < d → i < J → J < 1 →
     J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k →
-    0 < (1 - J) * f - (1 - i) * k → b * s1 < m → 1 - f - i * (a - m) < (i * b - d) * s1 → 1 < b → 1 ≤ J + c → 0 < b * (1 - i) - d * (a - 1) → b * s0 < H + m →
+    0 < (1 - J) * f - (1 - i) * k → b * s1 < m → 1 - f - i * (a - m) < (i * b - d) * s1 → 1 ≤ b → 1 ≤ J + c → 0 < b * (1 - i) - d * (a - 1) → b * s0 < H + m → 2 < b + J + c →
     J * m < k → (1 - i) * (1 - c - k) < J * (f - d) → 1 - c - k + J * m < J * b → b * (J + c + k - 1) < c * (a - 1 + b - m) →
     (∀ X Z S : ℝ, b * S = m + X - a * Z → 0 ≤ X → X ≤ Z → Z < 1 → 0 < Z → s1 ≤ S → S ≤ s0 → a * Z - X < a - 1 →
       max (c * (1 - i) - d * J) 0 * (a ^ 2 * Z * (1 - Z)) + (1 - i + d / b) * b * max 0 (a * Z - m - (H - b * s0)) * (1 - J * X - c * S - k) <
@@ -14361,7 +14373,7 @@ def BipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert : Prop :=
     x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
     0 < c → 0 < d → i < J → J < 1 →
     J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k →
-    0 < (1 - J) * f - (1 - i) * k → b * s1 < m → 1 - f - i * (a - m) < (i * b - d) * s1 → 1 < b → 1 ≤ J + c → 0 < b * (1 - i) - d * (a - 1) → b * s0 < H + m →
+    0 < (1 - J) * f - (1 - i) * k → b * s1 < m → 1 - f - i * (a - m) < (i * b - d) * s1 → 1 ≤ b → 1 ≤ J + c → 0 < b * (1 - i) - d * (a - 1) → b * s0 < H + m → 2 < b + J + c →
     J * m < k → (1 - i) * (1 - c - k) < J * (f - d) → 1 - c - k + J * m < J * b → b * (J + c + k - 1) < c * (a - 1 + b - m) →
     (1 - i) * R = f - d * s1 →
     (d * J ≤ c * (1 - i) → ∀ h : ℝ, h = max 0 (m - b * s0) ∨ h = m - b * s1 →
@@ -15500,5 +15512,95 @@ def ThreeHeightsAlongABaseEdgeForCoordinatesBelowOne : Prop :=
     ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ E, E = ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] i →
       ∀ m h : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) m → IsOuterNormal x {3, 4, 5} h → ⟪m, E⟫ ≤ 0 → ⟪h, E⟫ ≤ 0 →
         ⟪![x 0, x 1, x 2] k - x 6, E⟫ ≤ 0 ∧ ⟪![x 3, x 4, x 5] k - x 6, E⟫ ≤ 0 ∧ ⟪![x 3, x 4, x 5] k - x 6, E⟫ ≤ ⟪![x 3, x 4, x 5] i - x 6, E⟫
+
+open scoped RealInnerProductSpace in
+/-- **Piercing along an edge of the base.** The solid is as in `ThreeHeightsAlongABaseEdgeForCoordinatesBelowOne`, `E = x j - x i` is an edge of the base, `k` the third corner, and `c l` is the piercing number
+of `x (3 + l)`. Suppose that `E` is in front of neither the face `x k`, `x (3 + i)`, `x (3 + j)` (outer normal `m`) nor the face `x 3`, `x 4`, `x 5` (outer normal `h`), and that
+`q k i * (1 - c i - c k) < q k j * c i`. Then the solid is locally Rupert. This is a condition on the shape only, not on the lengths or angles.
+
+For example, take the edges `P = x 0 - x 6`, `Q = x 1 - x 6`, `R = x 2 - x 6` with squared lengths `2`, `1`, `1` and `⟪P, Q⟫ = 0`, `⟪P, R⟫ = -1/4`, `⟪Q, R⟫ = -1/2`, and the rows
+`(1/4, 1/2, 7/8)`, `(3/4, 1/4, 5/8)`, `(3/4, 7/8, 1/8)` of `q`. Then `c = (2/5, 2/5, 1/6)`, and for `i = 0`, `j = 1` the two sides of the condition are `13/40` and `7/20`.
+
+Why: Suppose that the solid is not locally Rupert. By `ThreeHeightsAlongABaseEdgeForCoordinatesBelowOne` neither `x k` nor `x (3 + k)` is higher than the tip in the direction `E`. The view through two piercing points
+(`ViewThroughTwoPiercingPointsForCoordinatesBelowOne`) gives a linear inequality for the three heights of the base. With these two facts and `⟪x j - x 6, E⟫ > 0` the condition leads to a contradiction. -/
+def BaseEdgePiercingForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ E, E = ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] i →
+      ∀ c : Fin 3 → ℝ, (∀ l, c l = q l l / (∑ n, q l n - 1)) →
+      ∀ m h : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) m → IsOuterNormal x {3, 4, 5} h → ⟪m, E⟫ ≤ 0 → ⟪h, E⟫ ≤ 0 →
+        q k i * (1 - c i - c k) < q k j * c i → IsLocallyRupert (Finset.univ.image x)
+
+open scoped RealInnerProductSpace in
+/-- **Two angles at a base edge behind two faces.** The solid and `i`, `j`, `k`, `m`, `h` are as in `BaseEdgePiercingForCoordinatesBelowOne`, the solid is not locally Rupert, and `P`, `Q`, `R` are the edges from the
+tip to `x i`, `x j`, `x k`, and `X` the edge from the tip to `x (3 + i)`. Suppose that `Q - P` is in front of neither face and that `⟪m, P⟫ > 0`. Then
+(1) `⟪R, Q⟫ ≤ ⟪R, P⟫`, (2) for each outer normal `n` of the face `x j`, `x (3 + i)`, `x (3 + k)`: `⟪n, P⟫ * -⟪Q, R⟫ ≤ ⟪n, Q⟫ * -⟪P, R⟫`, and
+(3) `X` has a nonnegative product with `⟪Q, R⟫ P - ⟪P, R⟫ Q`, the vector in the plane of `P`, `Q` that is perpendicular to `R`. No sign of `⟪n, P⟫` is assumed.
+
+For example, the solid of `BaseEdgePiercingForCoordinatesBelowOne` satisfies the conditions for the faces, and (3) is false for it (with `i = 0`, `j = 1`), so it is locally Rupert. For the squared lengths `1`, `1`, `1`,
+`⟪P, Q⟫ = 0`, `⟪P, R⟫ = -1/4`, `⟪Q, R⟫ = -3/4` and the rows `(1/8, 7/8, 7/8)`, `(1/2, 1/8, 3/4)`, `(3/4, 1/2, 1/8)` of `q`, (2) is false, since `⟪n, P⟫ / ⟪n, Q⟫ = 27/41 > 1/3`.
+
+Why: (1) is a part of `ThreeHeightsAlongABaseEdgeForCoordinatesBelowOne`. For (2) and (3) look along `t Q - P` with `0 < t < 1` and tilt the view a little toward `R`. The outline is `x 6`, `x j`, `x (3 + i)`, `x k` if
+`t * ⟪n, Q⟫ < ⟪n, P⟫`, and `x 6`, `x j`, `x (3 + k)`, `x (3 + i)`, `x k` if `t * ⟪n, Q⟫ > ⟪n, P⟫`. If the conclusion is false for a suitable `t`, then this outline is unimodal. -/
+def TwoAnglesAtABaseEdgeForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ P Q R X : ℝ³, P = ![x 0, x 1, x 2] i - x 6 → Q = ![x 0, x 1, x 2] j - x 6 → R = ![x 0, x 1, x 2] k - x 6 → X = ![x 3, x 4, x 5] i - x 6 →
+      ∀ m h : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) m → IsOuterNormal x {3, 4, 5} h → 0 < ⟪m, P⟫ → ⟪m, Q - P⟫ ≤ 0 → ⟪h, Q - P⟫ ≤ 0 →
+        ⟪R, Q⟫ ≤ ⟪R, P⟫ ∧ (∀ n : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) n → ⟪n, P⟫ * -⟪Q, R⟫ ≤ ⟪n, Q⟫ * -⟪P, R⟫) ∧
+          0 ≤ ⟪X, ⟪Q, R⟫ • P - ⟪P, R⟫ • Q⟫
+
+open scoped RealInnerProductSpace in
+/-- **Two linear rows at a base edge.** Everything is as in `TwoAnglesAtABaseEdgeForCoordinatesBelowOne`. Let `G` be a number with one of the following: the face `x j`, `x (3 + i)`, `x (3 + k)` (outer normal `n`)
+has `⟪n, P⟫ ≥ 0` and `q i i + q i j - 1 ≤ G * q i k`, or the face `x i`, `x (3 + j)`, `x (3 + k)` (outer normal `n`) has `⟪n, Q⟫ ≥ 0` and `q j j + q j i - 1 ≤ G * q j k`. So `G` can be the smaller one of the two
+quotients for which the condition on the face holds. Then `(q i i + q i j) w ≤ G (q i j |Q|² - q i i s)` and `(q i i + q i j) (w - u) ≤ G (q i j ⟪Q, Q - P⟫ - q i i ⟪P, P - Q⟫)`,
+where `s = -⟪P, Q⟫`, `u = -⟪P, R⟫`, `w = -⟪Q, R⟫`. Both rows are linear in the Gram matrix.
+
+For example, for the squared lengths `1`, `1`, `1`, all three products `⟪P, Q⟫`, `⟪P, R⟫`, `⟪Q, R⟫` equal to `-1/4`, and the rows `(3/8, 7/8, 7/8)`, `(7/8, 1/8, 1/2)`, `(5/8, 5/8, 1/8)` of `q`, the conditions for the faces
+hold with `i = 0`, `j = 1`, and `G = 2/7` is allowed. The first row would say `5/16 ≤ 25/112`, so this solid is locally Rupert.
+
+Why: the altitude (`AltitudeForCoordinatesBelowOneAtAnyMetric`) in the plane of `P`, `Q` bounds the projection of `-R` onto this plane. Add to it a suitable multiple of the third conclusion of
+`TwoAnglesAtABaseEdgeForCoordinatesBelowOne`. The squares of the unknown numbers cancel. -/
+def TwoLinearRowsAtABaseEdgeForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ P Q R : ℝ³, P = ![x 0, x 1, x 2] i - x 6 → Q = ![x 0, x 1, x 2] j - x 6 → R = ![x 0, x 1, x 2] k - x 6 →
+      ∀ m h : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) m → IsOuterNormal x {3, 4, 5} h → 0 < ⟪m, P⟫ → ⟪m, Q - P⟫ ≤ 0 → ⟪h, Q - P⟫ ≤ 0 →
+      ∀ G : ℝ, (∃ n, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) n ∧ 0 ≤ ⟪n, P⟫ ∧ q i i + q i j - 1 ≤ G * q i k) ∨
+          (∃ n, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) n ∧ 0 ≤ ⟪n, Q⟫ ∧ q j j + q j i - 1 ≤ G * q j k) →
+        (q i i + q i j) * -⟪Q, R⟫ ≤ G * (q i j * ⟪Q, Q⟫ - q i i * -⟪P, Q⟫) ∧
+          (q i i + q i j) * (-⟪Q, R⟫ - -⟪P, R⟫) ≤ G * (q i j * ⟪Q, Q - P⟫ - q i i * ⟪P, P - Q⟫)
+
+open scoped RealInnerProductSpace in
+/-- **Three views that cancel, for a bipyramid over a pentagon.** The solid and the numbers `a, b, m, i, d, f, J, c, k, H, s0, s1` are as in
+`BipyramidWithALabelAndAnEdgeToTheOtherApexIsLocallyRupert`. Suppose that `a > 1`, `b > 1`, `1 ≤ J + c`, `0 < s1 < s0 < 1`, `H < 1`, `b s1 < m`,
+`1 - f - i (a - m) < (i b - d) s1`, `d (a - 1) < b (1 - i)`, `f (a - 1) < m (1 - i)`, `i m ≤ f`, `m - b s1 < a - 1`, `d + 1 < i + f` and `m ≤ b s0 - H`.
+The last inequality holds if no view has the outline `3 5 0 6` (and `m ≤ b s0`). Let `δ = J + k + c (m - a + 1) / b - 1`. Suppose that `δ < 0`, or
+`δ = 0`, or `m > a f` and
+`d (1 - J) (b (s0 - s1) + 1 - H) (b - a d) < b c (1 - i) (s1 (b - a d) - (1 - a i + m - a f))`.
+Then every linear image of the solid is locally Rupert.
+
+Examples `(a, b, m, i, d, f, J, c, k, H, s0, s1)`: for `δ < 0` `(5/2, 21/4, 11/4, 1/4, 1/4, 5/4, 1/2, 1, 1/4, -1/6, 5/6, 1/2)`, for `δ = 0`
+`(3, 27/4, 7/2, 1/4, 1/4, 5/4, 1/2, 3/2, 1/6, -1/3, 2/3, 2/5)`, for `δ > 0` `(2, 6, 7/2, 1/4, 1/4, 5/4, 1/2, 1, 1/4, -1/6, 5/6, 1/2)`.
+
+Why: two views have the outline `1 5 3 6` and one has the outline `0 5 2 6`, and their rows cancel (`ThreeViewsThatCancelAreLocallyRupert`). For
+`δ = 0` the two diagonals `02` and `56` of the last outline meet in space. -/
+def BipyramidWithThreeViewsThatCancelIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k →
+    1 < a → 1 < b → 1 ≤ J + c → 0 < s1 → s1 < s0 → s0 < 1 → H < 1 → b * s1 < m → 1 - f - i * (a - m) < (i * b - d) * s1 →
+    0 < b * (1 - i) - d * (a - 1) → f * (a - 1) < m * (1 - i) → i * m ≤ f → m - b * s1 < a - 1 → d + 1 < i + f → m ≤ b * s0 - H →
+    (J + k + c * ((m - a + 1) / b) - 1 ≤ 0 ∨ a * f < m ∧
+      d * (1 - J) * (b * (s0 - s1) + 1 - H) * (b - a * d) < b * c * (1 - i) * (s1 * (b - a * d) - (1 - a * i + (m - a * f)))) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
 end MinimalityExtra
