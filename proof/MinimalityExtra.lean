@@ -6792,6 +6792,46 @@ def SevenPointsNearObliqueBoxAreRupert : Prop :=
     IsRupert {p, p + l 0 • e 0, p + l 1 • e 1, p + l 2 • e 2, p + l 0 • e 0 + l 1 • e 1 + ∑ i, x i • e i,
       p + l 1 • e 1 + l 2 • e 2 + ∑ i, y i • e i, p + l 0 • e 0 + l 2 • e 2 + ∑ i, z i • e i}
 
+/-- **Rectangular boxes are locally Rupert along one view.** The box has the half-sides `a ≤ b ≤ c`. In its
+coordinates, the view is `(a, 6 b, 12 c)` for all proportions. There is one infinitesimal rigid motion (rotation
+velocity `ω`, translation `τ`) which, at this view, moves every corner of the shadow strictly inwards: a vertex which
+is farthest in a screen direction `m` moves against `m`. This holds for the eight corners, and also for the seven
+corners without the far one. So both solids are locally Rupert.
+
+For example, this applies to the cube (`a = b = c`) along the view `(1, 6, 12)`.
+
+What is new here is one view for all proportions, although the heights of the six corners of the outline go up and down
+three times (`BoxesHaveNoUnimodalView`), so that this is not a unimodal view.
+
+Why: Write the box as spanned by `A`, `B`, `C` from a corner. Use the screen coordinates `(6 y0 - y1, 2 y1 - y2)` of
+`y0 A + y1 B + y2 C`. The outline is the hexagon `C`, `A + C`, `A`, `A + B`, `B`, `B + C`, with the screen positions
+`(0, -1)`, `(6, -1)`, `(6, 0)`, `(5, 2)`, `(-1, 2)`, `(-1, 1)`. The velocity about the center of the box has the rows
+`(r, 6, 3)` and `(-2 r + (8/3) r s, 13 s, 26)`, where `r = a² / b²` and `s = b² / c²`. It is a rigid motion, and
+it is strictly inward at both ends of all six sides. -/
+def BoxesAreLocallyRupertAlongOneView : Prop :=
+  ∀ a b c : ℝ, 0 < a → a ≤ b → b ≤ c →
+    ∀ V : Finset ℝ³, V = Finset.univ.image (boxPts a b c) ∨ V = (Finset.univ.erase 7).image (boxPts a b c) →
+      (∃ ω τ : ℝ³, ∀ m : ℝ³, ⟪m, !₂[a, 6 * b, 12 * c]⟫ = 0 → m ≠ 0 →
+        ∀ v ∈ V, (∀ q ∈ V, ⟪m, q⟫ ≤ ⟪m, v⟫) → ⟪m, cross ω v + τ⟫ < 0) ∧
+      IsLocallyRupert V
+
+/-- **Seven points near any oblique box without a corner are locally Rupert, with an explicit distance.** The points are
+as in `SevenPointsNearObliqueBoxAreRupert`: a corner `p`, the other ends `p + l i e i` of the three edges at `p`
+(unit vectors `e i`, lengths `l i ≥ a`, any angles and proportions), and three points near the sums of two of the edges,
+with errors at most `a / 150` in the coordinates of the three directions.
+
+For example, this applies to a cube without one corner, and to all solids with seven vertices close to it.
+
+Why: If the cosine of one of the angles is more than `1 / 60` (up to sign), there is a unimodal view
+(`ObliqueBoxWithoutCornerIsUnimodal`). Otherwise make the three edges orthogonal, starting with the longest one. The
+points are then close to the seven corners of a rectangular box, and the view and the motion of
+`BoxesAreLocallyRupertAlongOneView` still work. -/
+def SevenPointsNearObliqueBoxAreLocallyRupert : Prop :=
+  ∀ (p : ℝ³) (e : Fin 3 → ℝ³) (l x y z : Fin 3 → ℝ) (a : ℝ), LinearIndependent ℝ e → (∀ i, ‖e i‖ = 1) → 0 < a →
+    (∀ i, a ≤ l i) → (∀ i, |x i| ≤ a / 150 ∧ |y i| ≤ a / 150 ∧ |z i| ≤ a / 150) →
+    IsLocallyRupert {p, p + l 0 • e 0, p + l 1 • e 1, p + l 2 • e 2, p + l 0 • e 0 + l 1 • e 1 + ∑ i, x i • e i,
+      p + l 1 • e 1 + l 2 • e 2 + ∑ i, y i • e i, p + l 0 • e 0 + l 2 • e 2 + ∑ i, z i • e i}
+
 end BoxWithoutCorner
 
 section UprightRectangle
@@ -15870,5 +15910,95 @@ def BipyramidWithAShortPentagonCancellationIsLocallyRupert : Prop :=
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
 
 end PentagonViews
+
+section CapSplitAndSqueeze
+
+open scoped RealInnerProductSpace
+
+/-! ## One wrong sign below the cap, and bipyramids squeezed by two labels -/
+
+/-- **One normal of the wrong sign, seen along a line in a plane.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces, and `q l m < 1` for `l ≠ m`. Let
+`p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m`, and let `i`, `j`, `k` be different. The vector `G l` is an outer normal of the face next to the tip that contains only `x l` of
+`x 0`, `x 1`, `x 2`, and `h` is an outer normal of the face `x 3`, `x 4`, `x 5`. The product of `G k` with `p j` is not positive, and the other five products of `G l` with `p m`, `l ≠ m`, are positive. The vertex `x j` is not higher than
+`x i` in the direction `h`. If `x (3 + i) - x k` and `x (3 + k) - x j` have a positive product, then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+So if the solid is not locally Rupert, this product is not positive.
+
+Why: Suppose that the solid is not locally Rupert. Look along a vector `(x (3 + k) - x j) - s • (x j - x i)` with `s > 0`. If the product is positive, then there is a number `s` such that the view shows the pentagon with the corners
+`x 6`, `x i`, `x (3 + k)`, `x (3 + i)`, `x k`, whose heights have one local maximum. That such a number exists follows from two altitudes, two heights along the edge from `x i` to `x j` and one view through two piercing points. The sums
+`q i i + q i j`, `q j j + q j i` and `q k k + q k j` are at least `1`, since otherwise the solid is locally Rupert (`LocallyRupertForTwoCoordinatesWithSumBelowOne`). -/
+def OneWrongSignBelowTheCap : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (G : Fin 3 → ℝ³), (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    ∀ (h : ℝ³), IsOuterNormal x {3, 4, 5} h →
+    ∀ (p : Fin 3 → ℝ³), (∀ l, p l = ![x 0, x 1, x 2] l - x 6) →
+    0 < ⟪G i, p j⟫ → 0 < ⟪G i, p k⟫ → 0 < ⟪G j, p i⟫ → 0 < ⟪G j, p k⟫ → 0 < ⟪G k, p i⟫ → ⟪G k, p j⟫ ≤ 0 →
+    ⟪h, p j - p i⟫ ≤ 0 →
+    0 < ⟪![x 3, x 4, x 5] i - x 6 - p k, ![x 3, x 4, x 5] k - x 6 - p j⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two labels and one view with the outline `BCDEQ`.** A bipyramid over a pentagon: the pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The nine letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
+`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. The letters `s`, `R`, `H`, `s₀`, `G`, `N`, `n` are given by linear equations. Put `u = (m G + 1 - a) / b`, `v = (N + m - a) / b`, `r = m / b`,
+`F = (1 - J - c) / k` and `I = (1 - c - k) / J`. Suppose that `s₀ b < m`, and that there is a tilt `y > 0` with:
+* `y R < s` and `y b < 1`;
+* `u < G s`, `u - y < G (s - R y)`, `v < s` and `v - N y < s - R y`;
+* with `D₀ = H - (s₀ - s) / y`: `0 < D₀` and `y + (s₀ - H y) < 1`.
+Finally let `n i = 1 + d - f`, let the view `p + t e - Z g` have the signs of the outline `1 2 3 4 6` (the seven strict inequalities before the main one; the sign of face `3 4 6` is automatic, those of `0 1 5` and `0 4 5` are not needed),
+and let `D₀ (R + (s₀ - s) / y + s₀ t - Z) < n (D₀ + s t - Z)`.
+Then every image of the solid under a linear bijection is locally Rupert.
+
+Why: Suppose that the solid is not locally Rupert. In the outline of a view, a direction which turns no corner the other way rises. The views `e - s₀ g` and `e - y p - (s₀ - H y) g` (outline `0 5 3 6`)
+and `e - s g` and `e - y p - (s - R y) g` (outline `1 5 3 6`) bound the metric. At the view `p + t e - Z g` the direction `p - n g` turns no corner the other way, and the metric bounds give that it does not rise. -/
+def BipyramidWithTwoLabelsAndTheViewBCDEQIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s R H s₀ G N n y t Z : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    s * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → (1 - i) * R = f - d * s → i * H - d * s₀ + f = 1 → J * H + c * s₀ + k = 1 →
+    G * (b * f - d * m) = b * (1 - i) - d * (a - 1) → N * (i * b - d) = b * (1 - f) + d * (m - a) → n * i = 1 + d - f →
+    s₀ * b < m → 0 < y → y * R < s → y * b < 1 →
+    (m * G + 1 - a) / b < G * s → (m * G + 1 - a) / b - y < G * (s - R * y) → (N + m - a) / b < s → (N + m - a) / b - N * y < s - R * y →
+    0 < H - (s₀ - s) / y → y + (s₀ - H * y) < 1 →
+    0 < 1 + (m * G + 1 - a) / b * t - G * Z → m / b * t < Z → 0 < Z →
+    0 < H + s₀ * t - Z → N + (N + m - a) / b * t - Z < 0 → -b < t → Z < (1 - c - k) / J + t →
+    (H - (s₀ - s) / y) * (R + (s₀ - s) / y + s₀ * t - Z) < n * (H - (s₀ - s) / y + s * t - Z) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **Two labels and one view with the outline `AQCDE`.** A bipyramid over a pentagon: the pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The nine letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
+`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. The letters `s`, `R`, `H`, `s₀`, `G`, `N`, `n` are given by linear equations. Put `u = (m G + 1 - a) / b`, `v = (N + m - a) / b`, `r = m / b`,
+`F = (1 - J - c) / k` and `I = (1 - c - k) / J`. Suppose that `s₀ b < m`, and that there is a tilt `y > 0` with:
+* `y R < s` and `y b < 1`;
+* `u < G s`, `u - y < G (s - R y)`, `v < s` and `v - N y < s - R y`;
+* with `D₀ = H - (s₀ - s) / y`: `0 < D₀` and `y + (s₀ - H y) < 1`.
+Finally let `n (b J + c) = b (1 - k) + c (a - m)`, let the view `p + t e - Z g` have the signs of the outline `2 3 4 0 6` (the seven strict inequalities before the main one; the sign of face `3 4 6` is automatic, those of `0 1 5` and `1 2 5` are not needed),
+and let `D₀ (R + (s₀ - s) / y + s₀ t - Z) < n (D₀ + s t - Z)`.
+Then every image of the solid under a linear bijection is locally Rupert.
+
+Why: Suppose that the solid is not locally Rupert. In the outline of a view, a direction which turns no corner the other way rises. The views `e - s₀ g` and `e - y p - (s₀ - H y) g` (outline `0 5 3 6`)
+and `e - s g` and `e - y p - (s - R y) g` (outline `1 5 3 6`) bound the metric. At the view `p + t e - Z g` the direction `p - n g` turns no corner the other way, and the metric bounds give that it does not rise. -/
+def BipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s R H s₀ G N n y t Z : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    s * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → (1 - i) * R = f - d * s → i * H - d * s₀ + f = 1 → J * H + c * s₀ + k = 1 →
+    G * (b * f - d * m) = b * (1 - i) - d * (a - 1) → N * (i * b - d) = b * (1 - f) + d * (m - a) → n * (b * J + c) = b * (1 - k) + c * (a - m) →
+    s₀ * b < m → 0 < y → y * R < s → y * b < 1 →
+    (m * G + 1 - a) / b < G * s → (m * G + 1 - a) / b - y < G * (s - R * y) → (N + m - a) / b < s → (N + m - a) / b - N * y < s - R * y →
+    0 < H - (s₀ - s) / y → y + (s₀ - H * y) < 1 →
+    m / b * t < Z → 0 < Z → 0 < 1 + t - (1 - J - c) / k * Z →
+    0 < H + s₀ * t - Z → 0 < N + (N + m - a) / b * t - Z → -b < t → (1 - c - k) / J + t < Z →
+    (H - (s₀ - s) / y) * (R + (s₀ - s) / y + s₀ * t - Z) < n * (H - (s₀ - s) / y + s * t - Z) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+end CapSplitAndSqueeze
 
 end MinimalityExtra

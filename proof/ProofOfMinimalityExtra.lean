@@ -431,6 +431,9 @@ public import MinimalityExtra.RowsOfABipyramidOutline
 public import MinimalityExtra.BipyramidWithAPentagonView
 public import MinimalityExtra.BipyramidWithASecondPentagonView
 public import MinimalityExtra.BipyramidWithAShortPentagonCancellation
+public import MinimalityExtra.BoxNearLocallyRupert
+public import MinimalityExtra.OneWrongSignCapSplit
+public import MinimalityExtra.BipyramidSqueezedByTwoLabels
 public import MinimalityExtra.ThreeBalancedParallelFaces
 public import MinimalityExtra.ViewPushedAlongTheApexDirection
 public import MinimalityExtra.SideParallelToTwoFacesSmall
@@ -5239,3 +5242,28 @@ example : MinimalityExtra.BipyramidWithASecondPentagonViewIsLocallyRupert := Min
 example : MinimalityExtra.BipyramidWithAShortPentagonCancellationIsLocallyRupert := MinimalityExtra.bipyramidWithAShortPentagonCancellationIsLocallyRupert
 /-- info: 'MinimalityExtra.bipyramidWithAShortPentagonCancellationIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAShortPentagonCancellationIsLocallyRupert
+
+-- A rectangular box is locally Rupert along one view, for all proportions.
+example : MinimalityExtra.BoxesAreLocallyRupertAlongOneView := MinimalityExtra.boxesAreLocallyRupertAlongOneView
+/-- info: 'MinimalityExtra.boxesAreLocallyRupertAlongOneView' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.boxesAreLocallyRupertAlongOneView
+
+-- Seven points near an oblique box without a corner are locally Rupert.
+example : MinimalityExtra.SevenPointsNearObliqueBoxAreLocallyRupert := MinimalityExtra.sevenPointsNearObliqueBoxAreLocallyRupert
+/-- info: 'MinimalityExtra.sevenPointsNearObliqueBoxAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenPointsNearObliqueBoxAreLocallyRupert
+
+-- One normal of the wrong sign, and the top not higher at the second end of the edge.
+example : MinimalityExtra.OneWrongSignBelowTheCap := MinimalityExtra.oneWrongSignBelowTheCap
+/-- info: 'MinimalityExtra.oneWrongSignBelowTheCap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneWrongSignBelowTheCap
+
+-- A bipyramid over a pentagon: two labels and one pentagonal view.
+example : MinimalityExtra.BipyramidWithTwoLabelsAndTheViewBCDEQIsLocallyRupert := MinimalityExtra.bipyramidWithTwoLabelsAndTheViewBCDEQIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoLabelsAndTheViewBCDEQIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoLabelsAndTheViewBCDEQIsLocallyRupert
+
+-- The same with the other pentagonal view.
+example : MinimalityExtra.BipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert := MinimalityExtra.bipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert
