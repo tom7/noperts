@@ -22,6 +22,11 @@ namespace Simplicial
 /-- **Open**: a solid of type 34 that is not Rupert is similar to a member of the Septopert
 family.
 
+The hypothesis is `¬ IsRupert`, and it can't be weakened to `¬ IsLocallyRupert`: with that hypothesis the
+statement is false. An explicit solid of this type without a symmetry is Rupert, but not locally Rupert, and so are
+all solids near it (`Strict7SeptHasOnlyGlobalPassages` in `MinimalityExtra`, on the branch `main`). So a proof has to
+use passages far from the trivial position, at least near that solid.
+
 `hN` and `hcap` follow from `hR` (see `inFamily_type34`). They say that no view has a level line, that the depths
 alternate in quadrilateral shadows, and that the faces around the cap open towards the solid or have a common
 direction. All hypotheses hold for every nopert of this type. The Septopert is one, given
@@ -46,9 +51,7 @@ theorem inFamily_type34_open {x : Fin 7 → ℝ³} (h : OrientedFaces 4 x)
     (`MinimalityExtra.twistedSeptopertIsLocallyRupert`). So a symmetry of a counterexample should be a single mirror. (This step
     needs coordinates for the solid. It is not in Lean.)
 
-  Also known: There are solids of this type near the family for which a floating-point search finds no
-  first-order passage at the identity but does find a passage elsewhere. So views near the identity are not
-  enough, and passages near the other symmetries of the family have to be used.
+  Known passages for the solids that are not locally Rupert are near the other symmetries of the family.
 
   Expected, with less confidence than for types 30 and 33: the statement holds. Searches found no candidate
   for a nopert outside the family, but they are not exhaustive. A nopert outside the family would refute it. -/
