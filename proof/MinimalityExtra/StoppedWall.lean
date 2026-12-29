@@ -227,7 +227,7 @@ theorem apices_v (W : Ring x U V a b m i d f J c k) (fd : (1 - i) * (1 - c - k) 
 /-- **Two rows in every view of the closed ring cone.** Suppose that `k > J m`. In every view in which no face at `5` is visible and no face at `6` is hidden, weakly, `3` is at least as high as `2`, and
 `1` is at least as high as `0`. No inequality between lengths or angles is used.
 Why: The corners `1 … 4`, `0` of the ring satisfy `x 1 + a γ x 2 + λ x 4 = α x 0 + (1 + a γ + λ - α) x 3` with `α = (f - i m) / (k - J m) > 1`, so `PentagonalOutlineInequalities` applies. The view from `5` to `1` is in the cone. -/
-theorem ring_rows (W : Ring x U V a b m i d f J c k) (La : 0 < (1 - J) * f - (1 - i) * k) (km : J * m < k) (Jc : 1 ≤ J + c) (b1 : 1 ≤ b) (fd : (1 - i) * (1 - c - k) < J * (f - d))
+theorem ring_rows (W : Ring x U V a b m i d f J c k) (La : 0 < (1 - J) * f - (1 - i) * k) (km : J * m < k) (Jc : 1 ≤ J + c) (bJ : 1 ≤ b * J + c) (fd : (1 - i) * (1 - c - k) < J * (f - d))
     (hL : ¬ IsLocallyRupert (univ.image x)) {w : ℝ³} (hU : ∀ n, ⟪U n, w⟫ ≤ 0) (hV : ∀ n, 0 ≤ ⟪V n, w⟫) : (0 ≤ ⟪w, x 3 - x 2⟫ ∧ 0 ≤ ⟪w, x 1 - x 0⟫) := by
   obtain ⟨a0, b0, m0, k0, i0, di, L0, Δ⟩ := W.pos
   have c0 := W.c0
@@ -257,7 +257,7 @@ theorem ring_rows (W : Ring x U V a b m i d f J c k) (La : 0 < (1 - J) * f - (1 
   obtain ⟨de, hde⟩ : ∃ z : ℝ, z = al' * c + d + b * ga := ⟨_, rfl⟩
   have de0 : 0 < de := hde ▸ add_pos (add_pos (mul_pos al0 c0) d0) (mul_pos b0 ga0)
   have κ : 0 < 1 + de - al' := by
-    have h1 : 0 ≤ b * J + c - 1 := by linarith [mul_le_mul_of_nonneg_right b1 J0.le]
+    have h1 : 0 ≤ b * J + c - 1 := by linarith
     have h2 : i ≤ al' * J := by linarith
     have h3 := mul_le_mul_of_nonneg_right h2 h1
     have h4 : J * (i * b) - i * (1 - c) ≤ J * (al' * (b * J + c - 1)) := by
@@ -431,7 +431,7 @@ theorem row_apices (W : Ring x U V a b m i d f J c k) (La : 0 < (1 - J) * f - (1
   have U2n : ⟪U 2, x 1 - x 5⟫ < 0 := off W.a2 1 5
   have U3n : ⟪U 3, x 1 - x 5⟫ < 0 := off W.a3 1 5
   have U4n : ⟪U 4, x 1 - x 5⟫ < 0 := off W.a4 1 5
-  refine (ring_rows W La km Jc b1 fd hL (fun n => ?_) fun n => (apices_v W fd n).le).1
+  refine (ring_rows W La km Jc (by linarith [mul_le_mul_of_nonneg_right b1 (W.pos.2.2.2.2.1.trans W.iJ).le]) fd hL (fun n => ?_) fun n => (apices_v W fd n).le).1
   fin_cases n
   exacts [U0z.le, U1z.le, U2n.le, U3n.le, U4n.le]
 
@@ -1606,7 +1606,7 @@ theorem _root_.MinimalityExtra.bipyramidRingRowsFromTheApices : BipyramidRingRow
   intro x U V a b m i d f J c k a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 La km Jc b1' fd A hL w hU hV
   have W : Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   have hu : ∀ n : ℝ³, ⟪LinearMap.adjoint (A.symm : ℝ³ →ₗ[ℝ] ℝ³) n, A w⟫ = ⟪n, w⟫ := fun n => adjoint_inner A n w
-  have h := ring_rows (W.map A) La km Jc b1' fd hL (w := A w) (fun n => (hu (U n)).le.trans (hU n)) (fun n => (hV n).trans_eq (hu (V n)).symm)
+  have h := ring_rows (W.map A) La km Jc (by linarith [mul_le_mul_of_nonneg_right b1' (W.pos.2.2.2.2.1.trans W.iJ).le]) fd hL (w := A w) (fun n => (hu (U n)).le.trans (hU n)) (fun n => (hV n).trans_eq (hu (V n)).symm)
   simpa only [← map_sub] using h
 
 theorem _root_.MinimalityExtra.bipyramidStoppedWallRow : BipyramidStoppedWallRow := by
