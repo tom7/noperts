@@ -94,7 +94,7 @@ while working on the minimality problem and beyond.
   first known nopert with acute dihedral angles (81.95°). For a while
   we conjectured that acute angles were impossible (that they yield
   Rupert passages).
-  
+
 ## Credits and brief history
 
 This work builds heavily on the [Noperthedron formalization](https://github.com/jcreedcmu/Noperthedron) by Jason Reed, David Renshaw, and others. That is in turn a formalization of Jakob Steininger and Sergey Yurkevich's paper [*A convex polyhedron without Rupert's property*](https://arxiv.org/abs/2508.18475) ("SY25") which introduces the Noperthedron and its original verification.

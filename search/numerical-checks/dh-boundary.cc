@@ -1,22 +1,23 @@
-// The deltoidal hexecontahedron is a limit of Rupert polyhedra: if its twelve
-// 5-fold vertices move outward by the factor 1 + eta, the solid is Rupert, at
-// least for the small eta > 0 that this tries. It keeps its icosahedral
-// symmetry, and its kites fold slightly. So there is no neighborhood of the
-// solid that contains only noperts.
+// The deltoidal hexecontahedron is a limit of Rupert polyhedra: if
+// its twelve 5-fold vertices move outward by the factor 1 + eta, the
+// solid is Rupert, at least for the small eta > 0 that this tries. It
+// keeps its icosahedral symmetry, and its kites fold slightly. So
+// there is no neighborhood of the solid that contains only noperts.
 //
-// The passages are next to a tie. Let x be normal to a plane through two
-// opposite 5-fold vertices and two opposite 2-fold vertices, and let u be a
-// view from a wedge around x. The product of the half-turns around x and u
-// takes the solid to one whose shadow along u is inside that of the solid, and
-// touches it, so its clearance is exactly 0. This computes the tie for one u.
+// The passages are next to a tie. Let x be normal to a plane through
+// two opposite 5-fold vertices and two opposite 2-fold vertices, and
+// let u be a view from a wedge around x. The product of the
+// half-turns around x and u takes the solid to one whose shadow along
+// u is inside that of the solid, and touches it, so its clearance is
+// exactly 0. This computes the tie for one u.
 //
-// For eta = 1/1000 a search found the pose PASSAGE below. For another eta we
-// take the pose between the tie and this one, in proportion to eta. Its
-// clearance is about 0.0695 eta.
+// For eta = 1/1000 a search found the pose PASSAGE below. For another
+// eta we take the pose between the tie and this one, in proportion to
+// eta. Its clearance is about 0.0695 eta.
 //
-// This is a numerical check, not a part of the proof. If the vertices move
-// inward, this tie has a negative clearance; we don't know whether these solids
-// are Rupert.
+// This is a numerical check, not a part of the proof. If the vertices
+// move inward, this tie has a negative clearance; we don't know
+// whether these solids are Rupert.
 
 #include <algorithm>
 #include <array>

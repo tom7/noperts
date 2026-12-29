@@ -18,7 +18,7 @@ Lean entry point: [`proof/Nopert231.lean`](proof/Nopert231.lean).
 ![Nopert #231, spinning around with confidence](web/nopert231.gif)
 
 The solid itself has irrational vertices, since it has five-fold
-cyclic symmerty.
+cyclic symmetry.
 
 The proof works with fixed rational vertices, `rationalVertices` in
 [`proof/Nopert231/Vertices.lean`](proof/Nopert231/Vertices.lean). They are four
