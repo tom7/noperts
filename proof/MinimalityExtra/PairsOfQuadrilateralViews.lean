@@ -32,7 +32,7 @@ open SweepThroughAFace (ValuesAnyG)
 variable {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {a b m i d f J c k H s0 s1 R G N t z : ℝ}
 
 /-- The values of the face normals on a view, with the numbers `G`, `N` given by their equations. -/
-private theorem values (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k)
+theorem values (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k)
     (hG : G * (b * f - d * m) = b * (1 - i) - d * (a - 1)) (hN : N * (i * b - d) = b * (1 - f) + d * (m - a)) :
     ∃ R H s0 : ℝ, 1 < R ∧ (1 - i) * R = f - d * s1 ∧ J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧
       ValuesAnyG x U V a b m i d f J c k s1 R H s0 G N := by
@@ -71,7 +71,7 @@ private theorem values (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i
   exact ⟨R, H, s0, R1, hR, A2, B2, Vs⟩
 
 /-- The outline `1 5 4 6`: in a view `α p + e + β g` with `α, β ≥ 0` which shows it, `5` and `6` are at least as high as `1` and `4`. -/
-private theorem front56 (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (univ.image x)) (fi : 1 < i + f) (f0 : 0 < f) (fd : f < 1 - i + d)
+theorem front56 (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (univ.image x)) (fi : 1 < i + f) (f0 : 0 < f) (fd : f < 1 - i + d)
     {α β : ℝ} (α0 : 0 ≤ α) (β0 : 0 ≤ β)
     (p0 : 0 < ⟪U 0, view x α 1 β⟫) (p1 : ⟪U 1, view x α 1 β⟫ < 0) (p3 : ⟪U 3, view x α 1 β⟫ < 0) (p4 : 0 < ⟪U 4, view x α 1 β⟫)
     (p5 : 0 < ⟪V 0, view x α 1 β⟫) (p6 : ⟪V 1, view x α 1 β⟫ < 0) (p8 : ⟪V 3, view x α 1 β⟫ < 0) (p9 : 0 < ⟪V 4, view x α 1 β⟫) :

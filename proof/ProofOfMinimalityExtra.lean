@@ -424,6 +424,9 @@ public import MinimalityExtra.LabelWithoutThreeQuadrilaterals
 public import MinimalityExtra.SelectedLabelWithoutAnOutline
 public import MinimalityExtra.HeightsAlongABaseEdge
 public import MinimalityExtra.PairsOfQuadrilateralViews
+public import MinimalityExtra.TiltedViews
+public import MinimalityExtra.TwoViewsOnALine
+public import MinimalityExtra.ThreeViewsBeyondABound
 public import MinimalityExtra.ThreeBalancedParallelFaces
 public import MinimalityExtra.ViewPushedAlongTheApexDirection
 public import MinimalityExtra.SideParallelToTwoFacesSmall
@@ -5194,3 +5197,26 @@ example : ∃ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H
   all_goals
     ext l
     fin_cases l <;> simp [x] <;> norm_num
+
+-- Views of a bipyramid over a pentagon next to a quadrilateral view, tilted.
+example : MinimalityExtra.BipyramidWithThreeTiltedViewsIsLocallyRupert := MinimalityExtra.bipyramidWithThreeTiltedViewsIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithThreeTiltedViewsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithThreeTiltedViewsIsLocallyRupert
+example : MinimalityExtra.BipyramidWithTwoTiltedViewsIsLocallyRupert := MinimalityExtra.bipyramidWithTwoTiltedViewsIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoTiltedViewsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoTiltedViewsIsLocallyRupert
+example : MinimalityExtra.BipyramidWithCrossingDiagonalsIsLocallyRupert := MinimalityExtra.bipyramidWithCrossingDiagonalsIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithCrossingDiagonalsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithCrossingDiagonalsIsLocallyRupert
+
+-- Two quadrilateral views of a bipyramid over a pentagon on one line of views.
+example : MinimalityExtra.BipyramidWithTwoViewsOnALineIsLocallyRupert := MinimalityExtra.bipyramidWithTwoViewsOnALineIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoViewsOnALineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoViewsOnALineIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoViewsOnALineIsLocallyRupert_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoViewsOnALineIsLocallyRupert_of_nonneg
+
+-- Three views that cancel, one of them far out.
+example : MinimalityExtra.BipyramidWithAViewBeyondTheBoundIsLocallyRupert := MinimalityExtra.bipyramidWithAViewBeyondTheBoundIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAViewBeyondTheBoundIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAViewBeyondTheBoundIsLocallyRupert
