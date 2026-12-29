@@ -417,6 +417,9 @@ public import MinimalityExtra.TwoParallelFacesNear
 public import MinimalityExtra.TwoParallelFaces
 public import MinimalityExtra.ParallelFacesReduction
 public import MinimalityExtra.SelectedLabelSmall
+public import MinimalityExtra.LabelWithoutThreeQuadrilaterals
+public import MinimalityExtra.SelectedLabelWithoutAnOutline
+public import MinimalityExtra.HeightsAlongABaseEdge
 public import MinimalityExtra.PairsOfQuadrilateralViews
 public import MinimalityExtra.ThreeBalancedParallelFaces
 public import MinimalityExtra.ViewPushedAlongTheApexDirection
@@ -4980,3 +4983,73 @@ example : MinimalityExtra.BipyramidWithAQuadrilateralViewInAFacePlaneIsLocallyRu
 example : MinimalityExtra.BipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert
 /-- info: 'MinimalityExtra.bipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert
+
+-- A view of a bipyramid over a pentagon along the edge from a base vertex to the other apex.
+theorem MinimalityExtra.bipyramidWithALabelAndAnEdgeToTheOtherApexIsLocallyRupert :
+    MinimalityExtra.BipyramidWithALabelAndAnEdgeToTheOtherApexIsLocallyRupert := by
+  intro x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 s01 s11 R1 mb v1 M1 F0 G0 bb mb' am u0Q K0 side
+  have R : MinimalityExtra.StoppedWall.Ring x U V a b m i d f J c k :=
+    { a0 := a0, a1 := a1, a2 := a2, a3 := a3, a4 := a4, b0 := b0, b1 := b1, b2 := b2, b3 := b3, b4 := b4, hm := hm, hA := hA, hB := hB, c0 := c0, d0 := d0, iJ := iJ, J1 := J1 }
+  obtain ⟨ha, hb, hm0, hk, hi, hdi, -, -⟩ := R.pos
+  exact MinimalityExtra.EdgeToTheOtherApex.isLocallyRupert_of_shape R
+    { a0 := ha, b0 := hb, m0 := hm0, i0 := hi, d0 := d0, c0 := c0, k0 := hk, iJ := iJ, J1 := J1, e1 := e1, e2 := e2, es := es, s10 := s10, s01 := s01,
+      s11 := s11, R1 := R1, mb := mb, v1 := v1, di := hdi, M1 := M1, F0 := F0, G0 := G0, b1 := bb, mb' := mb', am := am, u0Q := u0Q, K0 := K0, side := side }
+/-- info: 'MinimalityExtra.bipyramidWithALabelAndAnEdgeToTheOtherApexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithALabelAndAnEdgeToTheOtherApexIsLocallyRupert
+
+-- A bipyramid over a pentagon with a label and without three quadrilateral outlines.
+theorem MinimalityExtra.bipyramidWithALabelAndThreeMissingOutlinesIsLocallyRupert :
+    MinimalityExtra.BipyramidWithALabelAndThreeMissingOutlinesIsLocallyRupert :=
+  fun _ _ _ hU hV b0 b1 b2 n2 n3 n4 l0 l1 =>
+    MinimalityExtra.LabelWithoutThreeQuadrilaterals.isLocallyRupert_of_label hU hV b0.1 b0.2 b1.1 b1.2 b2 n2 n3 n4 ⟨l0, l1⟩
+/-- info: 'MinimalityExtra.bipyramidWithALabelAndThreeMissingOutlinesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithALabelAndThreeMissingOutlinesIsLocallyRupert
+
+theorem MinimalityExtra.heightsAlongABaseEdgeForCoordinatesBelowOne :
+    MinimalityExtra.HeightsAlongABaseEdgeForCoordinatesBelowOne :=
+  MinimalityExtra.BaseEdgeHeights.heights_along
+/-- info: 'MinimalityExtra.heightsAlongABaseEdgeForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsAlongABaseEdgeForCoordinatesBelowOne
+
+theorem MinimalityExtra.threeHeightsAlongABaseEdgeForCoordinatesBelowOne :
+    MinimalityExtra.ThreeHeightsAlongABaseEdgeForCoordinatesBelowOne :=
+  MinimalityExtra.BaseEdgeHeights.three_heights_along
+/-- info: 'MinimalityExtra.threeHeightsAlongABaseEdgeForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeHeightsAlongABaseEdgeForCoordinatesBelowOne
+
+-- The hypotheses of the two statements can hold together: the SeptopertM7 with right angles at the tip `x 6`.
+open MinimalityExtra in
+open scoped RealInnerProductSpace in
+example : ∃ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) ∧
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) ∧ (∀ i l, i ≠ l → q i l < 1) ∧ ¬ IsLocallyRupert (Finset.univ.image x) := by
+  let x : Fin 7 → ℝ³ := ![!₂[-1, 0, 0], !₂[0, -1, 0], !₂[0, 0, -1], !₂[-2/7, -11/14, -11/14], !₂[-11/14, -2/7, -11/14], !₂[-11/14, -11/14, -2/7], 0]
+  have face : ∀ (t : Finset (Fin 7)) (n : ℝ³) (v : ℝ), (∀ j, (j ∈ t → ⟪n, x j⟫ = v) ∧ (j ∉ t → ⟪n, x j⟫ < v)) → ∃ m, IsOuterNormal x t m :=
+    fun t n v h => ⟨n, fun i hi j => by rw [(h i).1 hi]; exact h j⟩
+  refine ⟨x, !![2/7, 11/14, 11/14; 11/14, 2/7, 11/14; 11/14, 11/14, 2/7], ?_, ?_, ?_, ?_⟩
+  · simp only [Finset.forall_mem_insert, Finset.mem_singleton, forall_eq]
+    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    · exact face _ !₂[1, 0, 0] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+    · exact face _ !₂[0, 1, 0] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+    · exact face _ !₂[0, 0, 1] (0) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+    · exact face _ !₂[1, -1/2, -1/2] (1/2) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+    · exact face _ !₂[-1/2, 1, -1/2] (1/2) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+    · exact face _ !₂[-1/2, -1/2, 1] (1/2) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+    · exact face _ !₂[-1, -1/5, -1/5] (1) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+    · exact face _ !₂[-1/5, -1, -1/5] (1) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+    · exact face _ !₂[-1/5, -1/5, -1] (1) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+    · exact face _ !₂[-1, -1, -1] (13/7) fun j => by fin_cases j <;> simp +decide [x, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
+  · intro i
+    ext l
+    fin_cases i <;> fin_cases l <;> simp [x, Fin.sum_univ_three] <;> norm_num
+  · intro i l h
+    fin_cases i <;> fin_cases l <;> first | exact absurd rfl h | norm_num
+  · have S := solidsWithFacesParallelToTheAxisAreNotLocallyRupert.1 (11 / 14) (2 / 7) 0 solidsWithFacesParallelToTheAxisAreNotLocallyRupert.2
+    have e : x = (![0, !₂[-1, 0, 0], !₂[0, -1, 0], !₂[0, 0, -1], !₂[2 * 0 * (11 / 14) - 2 / 7, 0 * (11 / 14) + 0 * (2 / 7) - 11 / 14, 0 * (11 / 14) + 0 * (2 / 7) - 11 / 14],
+        !₂[0 * (11 / 14) + 0 * (2 / 7) - 11 / 14, 2 * 0 * (11 / 14) - 2 / 7, 0 * (11 / 14) + 0 * (2 / 7) - 11 / 14],
+        !₂[0 * (11 / 14) + 0 * (2 / 7) - 11 / 14, 0 * (11 / 14) + 0 * (2 / 7) - 11 / 14, 2 * 0 * (11 / 14) - 2 / 7]] : Fin 7 → ℝ³) ∘ ![1, 2, 3, 4, 5, 6, 0] := by
+      funext i
+      fin_cases i <;> ext l <;> fin_cases l <;> norm_num [x]
+    have σ : Function.Surjective (![1, 2, 3, 4, 5, 6, 0] : Fin 7 → Fin 7) := by decide
+    rw [e, ← Finset.image_image, Finset.image_univ_of_surjective σ]
+    exact S

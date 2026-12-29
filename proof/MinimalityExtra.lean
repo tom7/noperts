@@ -15407,4 +15407,98 @@ def BipyramidWithASelectedLabelAndASmallSumIsLocallyRupert : Prop :=
     (¬ ∃ u, HasOutline x u ![3, 5, 0, 6]) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
+open scoped RealInnerProductSpace in
+/-- **A view along the edge from a base vertex to the other apex.** The pentagon is `0 1 2 3 4`, the apices are `5` and `6`. `p`, `e`, `g` are
+the vectors from `3` to `5`, `4`, `6`, and `p = a (2 - 3) + b e - m g`, `0 - 3 = J p + c e + k g`, `1 - 3 = i p - d e + f g`. The numbers `H`, `s0` of the face
+`x 0 x 1 x 6` and `s1` of the face `x 0 x 1 x 5` are given by three equations. Suppose `0 < s1 < s0`, `s1 < 1`, `1 - J < c s1 + k`, `b s1 < m`,
+`1 - f - i (a - m) < (i b - d) s1`, `b J + c ≤ 1 ≤ J + c`, `d (a - 1) < b (1 - i)`, `m < b ≤ 1`, `a - 1 < m`, `(1 - J) (a - m + b s1) < k + c s1`, `J m < k`,
+and either `1 - c - k ≤ J (b - m)`, or `J (b - m) < 1 - c - k`, `b J + c < 1` and `m (1 - c) < b k`. Then the solid is locally Rupert. Example:
+`a = 6/5`, `b = 4/5`, `m = 2/5`, `i = 2/5`, `d = 1/5`, `f = 1`, `J = 3/5`, `c = 2/5`, `k = 3/5`, `H = 2/7`, `s0 = 4/7`, `s1 = 1/8`.
+
+The inequalities are those of a solid with a label at `3` and without three quadrilateral outlines, see
+`BipyramidWithALabelAndThreeMissingOutlinesIsLocallyRupert`.
+
+Why: Look along the edge from `2` to `6`. The shadow is one of two pentagons, or at `b = 1 = J + c` a hexagon. If neither is unimodal, then in the first
+case the views next to `p - b e + (b - I) g`, where `I = (1 - c - k) / J`, and in the second case the views next to `2 - 3` and the heights in a face plane
+give a contradiction. -/
+def BipyramidWithALabelAndAnEdgeToTheOtherApexIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k →
+    0 < s1 → s1 < s0 → s1 < 1 → 1 - J < c * s1 + k → b * s1 < m → 1 - f - i * (a - m) < (i * b - d) * s1 →
+    b * J + c ≤ 1 → 1 - J - c ≤ 0 → 0 < b * (1 - i) - d * (a - 1) → b ≤ 1 → m < b → a - 1 < m →
+    (1 - J) * (a - m + b * s1) < k + c * s1 → J * m < k →
+    (1 - c - k ≤ J * (b - m) ∨ J * (b - m) < 1 - c - k ∧ b * J + c < 1 ∧ m * (1 - c) < b * k) →
+    IsLocallyRupert (Finset.univ.image x)
+
+open scoped RealInnerProductSpace in
+/-- **A label and three missing quadrilateral outlines.** The pentagon is `x 0 … x 4`, the apexes are `x 5` and `x 6`, and `U i`,
+`V i` are the outer normals of the faces at the side from `i` to `i + 1` with the apex `x 5` and with the apex `x 6`. A vertex `y k`
+of the pentagon is balanced if the plane of `y k`, `x 5`, `x 6` separates `y (k + 1)` and `y (k + 2)` from `y (k + 3)` and
+`y (k + 4)`. Suppose that:
+* The vertices `x 0` and `x 1` are balanced, and the plane of `x 2`, `x 5`, `x 6` has `x 3` and `x 4` on the same side.
+* No view has one of the outlines `1 5 3 6`, `2 5 4 6` and `3 5 0 6`.
+* There is a label at `x 1`: `⟪U 1, x 3 - x 4⟫ < 0`, and for some `r > 0` the direction `u = r (x 5 - x 1) - (x 2 - x 1)` has
+  `⟪V 3, u⟫ = 0`, `⟪U 3, u⟫ < 0`, `⟪U 4, u⟫ > 0` and `⟪V 0, u⟫ > 0`.
+
+Then the solid is locally Rupert, and so is every image of it under a linear bijection. So this is true for every choice of the
+lengths and angles. If all five vertices are balanced, the second condition says that among the outlines around one vertex of the
+pentagon only those around `x 0` and `x 1` may occur.
+
+An example is given by the points `(16, -24, 16)`, `(0, 0, 0)`, `(0, 20, 0)`, `(5, 8, 14)`, `(3, -1, 21)`, `(0, 0, 20)`,
+`(20, 0, 0)`. Here all five vertices are balanced and `r = 77 / 151` in the label.
+
+Why: The label gives the faces in nine numbers. A missing outline at each of three vertices gives an inequality between them, and
+then `BipyramidWithALabelAndAnEdgeToTheOtherApexIsLocallyRupert` applies. -/
+def BipyramidWithALabelAndThreeMissingOutlinesIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³),
+    (∀ i : Fin 5, IsOuterNormal x {Fin.castAdd 2 i, Fin.castAdd 2 (i + 1), 5} (U i)) →
+    (∀ i : Fin 5, IsOuterNormal x {Fin.castAdd 2 i, Fin.castAdd 2 (i + 1), 6} (V i)) →
+    let y := fun i : Fin 5 => x (Fin.castAdd 2 i)
+    let o := fun k i => det3 (x 5 - y k) (x 6 - y k) (y i - y k)
+    (0 < o 0 1 * o 0 2 ∧ 0 < o 0 4 * o 0 3) → (0 < o 1 2 * o 1 3 ∧ 0 < o 1 0 * o 1 4) → 0 < o 2 3 * o 2 4 →
+    (¬ ∃ u, HasOutline x u ![1, 5, 3, 6]) → (¬ ∃ u, HasOutline x u ![2, 5, 4, 6]) → (¬ ∃ u, HasOutline x u ![3, 5, 0, 6]) →
+    ⟪U 1, x 3 - x 4⟫ < 0 →
+    (∃ r : ℝ, 0 < r ∧ ⟪V 3, r • (x 5 - x 1) - (x 2 - x 1)⟫ = 0 ∧ ⟪U 3, r • (x 5 - x 1) - (x 2 - x 1)⟫ < 0 ∧
+      0 < ⟪U 4, r • (x 5 - x 1) - (x 2 - x 1)⟫ ∧ 0 < ⟪V 0, r • (x 5 - x 1) - (x 2 - x 1)⟫) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+open scoped RealInnerProductSpace in
+/-- **Heights along an edge of the base, if the coordinates are below one.** The solid is as in `BaseIsAcuteForCoordinatesBelowOne`, and it is not locally Rupert. Let `E = x j - x i` be an edge of the base and `x k` the third corner. Then, in the
+direction `E` and measured from the tip, `x (3 + j)` is lower than `x k`, and `x k` is lower than `x (3 + i)`. This holds for all six orders, and no sign of a normal is needed.
+
+For example, with right angles at the tip, equal lengths `1`, `q i i = 2 / 7` and `q i l = 11 / 14` otherwise, the three heights are `-1 / 2`, `0`, `1 / 2`. This is the Septopert, which is not locally Rupert.
+
+Why: the view through the two piercing points (`ViewThroughTwoPiercingPointsForCoordinatesBelowOne`) says that the height of `x (3 + i)` above `x k` is at least a positive multiple of the height of `x j` above `x k`. The latter is positive, because the
+base is acute (`BaseIsAcuteForCoordinatesBelowOne`). The other inequality follows by exchanging `i` and `j`. -/
+def HeightsAlongABaseEdgeForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ E, E = ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] i →
+      ⟪![x 3, x 4, x 5] j - x 6, E⟫ < ⟪![x 0, x 1, x 2] k - x 6, E⟫ ∧ ⟪![x 0, x 1, x 2] k - x 6, E⟫ < ⟪![x 3, x 4, x 5] i - x 6, E⟫
+
+open scoped RealInnerProductSpace in
+/-- **Three heights along an edge of the base behind two faces.** The solid, `E` and `k` are as in `HeightsAlongABaseEdgeForCoordinatesBelowOne`. Suppose that the direction `E` is not in front of two faces: the face with `x k`, `x (3 + i)`, `x (3 + j)`
+(with outer normal `m`) and the face `x 3`, `x 4`, `x 5` (with outer normal `h`). If the solid is not locally Rupert, then in the direction `E` neither `x k` nor `x (3 + k)` is higher than the tip, and `x (3 + k)` is not higher than `x (3 + i)`.
+Views along the two faces are allowed.
+
+For example, for the solid in the example of `HeightsAlongABaseEdgeForCoordinatesBelowOne` the normals `m` and `h` are positive multiples of `(1, 1, 5)` and `(1, 1, 1)` in the basis of the edges at the tip, if `k` is the third axis. So both products with
+`E` are zero, and the heights of `x k`, `x (3 + k)`, `x (3 + i)` are `0`, `0`, `1 / 2`.
+
+Why: tilt the view `E` a little such that the face at the tip without `x k` and the face `x i`, `x j`, `x (3 + k)` are both seen from the front, or both from the back. In both cases the corners of the shadow are known. If `x k` is above the tip, the
+first view has a unimodal outline. If `x (3 + k)` is above the tip or above `x (3 + i)`, the second view has a unimodal outline, or an outline with a level line. -/
+def ThreeHeightsAlongABaseEdgeForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ i j k, i ≠ j → j ≠ k → i ≠ k → ∀ E, E = ![x 0, x 1, x 2] j - ![x 0, x 1, x 2] i →
+      ∀ m h : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) m → IsOuterNormal x {3, 4, 5} h → ⟪m, E⟫ ≤ 0 → ⟪h, E⟫ ≤ 0 →
+        ⟪![x 0, x 1, x 2] k - x 6, E⟫ ≤ 0 ∧ ⟪![x 3, x 4, x 5] k - x 6, E⟫ ≤ 0 ∧ ⟪![x 3, x 4, x 5] k - x 6, E⟫ ≤ ⟪![x 3, x 4, x 5] i - x 6, E⟫
+
 end MinimalityExtra
