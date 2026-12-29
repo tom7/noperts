@@ -7,15 +7,21 @@ public import MinimalityExtra.ThreeBalancedVerticesAlgebra
 /-!
 # Bipyramids over a pentagon with three balanced vertices
 
-The case of `BipyramidWithWrongOrdersIsLocallyRupert` in which some vertex is not balanced (`unbalanced`). Then one or three vertices are balanced. The inequalities are in `ThreeBalancedVerticesAlgebra`.
+A bipyramid over a pentagon with a vertex that is not balanced. Then one or three vertices are balanced. The inequalities are in `ThreeBalancedVerticesAlgebra`.
+
+- `three_reduce`: If no balanced vertex is between two centers, and every balanced vertex has a weak wrong order, the solid is locally
+  Rupert, if the solids with two particular parallel faces (`Par`) or with one particular label (`Sel`) are.
+- `unbalanced`: With a strict wrong order and without the four label views at each balanced vertex, the solid is locally Rupert. This is
+  the case of `BipyramidWithWrongOrdersIsLocallyRupert` with a vertex that is not balanced.
 
 - `pt`, `Chart`, `chart`: The bipyramid in coordinates. The wide angle is at `A`, which is `x 4`. The vertices `B`, `C`, `D`, `E` are `x 0`, `x 1`, `x 2`, `x 3`. The numbers are those of `ThreeBalancedVerticesAlgebra`.
 - `Chart.cenD`, `Chart.lab`, `Chart.closure`: The views of `ThreeBalancedVerticesAlgebra` as views of the solid. `Chart.cone`: The outline around `B`, in a view from a point of `AC` to a point of `PQ`.
 - `case_w`, `case_ring`, `case_quad`: The three pairs of views. The second outline is `B C D E Q` or `B C D Q`, the pentagon, or `B P E Q`.
 - `edge_b`: The theorem about an apex edge, for the edge from `B` to `Q`. `all_cases`: Everything together, for one of the two orders of the apexes.
-- `Hyp`: The conditions with normalized normals. `Hyp.flip`: The exchange of the apexes. `Pre`: The conditions for all normals.
+- `Hyp`: The conditions with normalized normals. `Hyp.flip`: The exchange of the apexes. `Hyp.reduce`: Local Rupertness, or `Par`, or `Sel`.
+  `WPre`, `Pre`: The conditions for all normals, without and with the excluded label views.
 - `At`: The conditions at one vertex. `At.step`, `At.mirror`: The symmetries of the pentagon. `At.pair`: There are not outlines on both sides of the vertex.
-- `balanced`: Which vertices are balanced. `three`: Three balanced vertices. `two_wide`: Two wide angles. `wide_all`, `wide_of_not`: All rotations.
+- `balanced`: Which vertices are balanced. `Sym`, `three_of`: Three balanced vertices, for any condition at a vertex with the symmetries of the pentagon. `two_wide`: Two wide angles. `wide_all`, `wide_of_not`: All rotations.
 - `ex`: An example with integers.
 -/
 
@@ -299,6 +305,22 @@ theorem finish_left {n : ℕ} {r : Fin (n + 3) → Fin 7} (hr : Function.Injecti
     rw [turn_neg]
     exact mul_nonpos_of_nonneg_of_nonpos (c j) (neg_nonpos.2 (quad_pos inj (outline_of (F.cen0 K)) h4 j).le)
 
+/-- Local Rupertness for every metric. -/
+def Loc (x : Fin 7 → ℝ³) : Prop := ∀ L : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun i => L (x i))
+
+/-- One of the four signs of the wrong order at the wide vertex `4` is strict. -/
+def Strict (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) : Prop := ⟪V 4, x 1 - x 2⟫ < 0 ∨ ⟪U 4, x 1 - x 2⟫ < 0 ∨ 0 < ⟪V 3, x 1 - x 2⟫ ∨ 0 < ⟪U 3, x 1 - x 2⟫
+
+/-- The boundary case: the faces `125` and `046` are parallel (`U 1 = -V 4` for normals with value one on the axis), the face `125` contains
+the direction of `06`, and no sign at the wide vertex is strictly wrong. -/
+def Par (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) : Prop := U 1 = -(V 4) ∧ ⟪U 1, x 6 - x 0⟫ = 0 ∧ ¬ Strict x U V
+
+/-- The selected label. `⟪U 1, 6 - 0⟫ < 0` is `a > 1` in the frame of the label, `⟪V 4, 1 - 2⟫ ≤ 0` is `u ≥ 0`, the third inequality says
+that the faces at the apex edge from `5` to `1` do not give a test, and the last condition is the label itself: a view from the direction
+`r (5 - 1) - (2 - 1)`, `r > 0`, in the plane of `346`, with `345` hidden and `045`, `016` visible. -/
+def Sel (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) : Prop := ⟪U 1, x 6 - x 0⟫ < 0 ∧ ⟪V 4, x 1 - x 2⟫ ≤ 0 ∧ ⟪V 2, x 5 - x 1⟫ ≤ 0 ∧
+  CentersOfABipyramid.Lab (V 3) (U 3) (U 4) (V 0) (x 5 - x 1) (x 2 - x 1)
+
 section
 variable (F : Faces x U V) (G : Good x U V) (C : Chart x U V p q r s t l i j k a b c d e a' b' c' d' e')
   (Z : Cell (U 4) (U 0) (U 1) (U 2) (U 3) (V 4) (V 0) (V 1) (V 2) (V 3) z)
@@ -560,21 +582,44 @@ theorem edge_b (q0 : 0 < br (x 5) (x 6) (x 4) (x 1 - x 6)) (h1 : 0 < ⟪U 1, x 6
   have e : ∀ i : Fin 7, det3 (x 6 - x 4) (x 5 - x 4) (x i - x 4) = br (x 5) (x 6) (x 4) (x i - x 6) := fun i => by simp only [br, det3, PiLp.sub_apply]; ring
   rw [e, e]; exact mul_nonneg G.o5.le q0.le
 
-theorem all_cases (P : b * c' ≤ b' * c) (rp : r < p) (W : (p * s + q * r) * c' < b' * (p - r))
-    (nD : ¬ ∃ z, Cell (U 1) (U 2) (U 3) (U 4) (U 0) (V 1) (V 2) (V 3) (V 4) (V 0) z) (nL : ¬ CentersOfABipyramid.Lab (V 3) (U 3) (U 4) (V 0) (x 5 - x 1) (x 2 - x 1)) (L : ℝ³ ≃ₗ[ℝ] ℝ³) :
-    IsLocallyRupert (univ.image fun i => L (x i)) := by
+theorem all_cases (P : b * c' ≤ b' * c) (rp : r < p) (W : (p * s + q * r) * c' ≤ b' * (p - r))
+    (w4 : ⟪V 4, x 1 - x 2⟫ ≤ 0) (st : Strict x U V → (p * s + q * r) * c' < b' * (p - r))
+    (nD : ¬ ∃ z, Cell (U 1) (U 2) (U 3) (U 4) (U 0) (V 1) (V 2) (V 3) (V 4) (V 0) z) 
+    : Loc x ∨ Par x U V ∨ Sel x U V := by
   have N := C.N
   rcases lt_or_ge 2 (p * c) with T | T
   · have e1 : x 6 - x 0 = pt x (0 - 0) (0 - 1) (0 - 1) := diff h6 h0
-    refine edge_b F G ?_ ?_ ?_ L
+    refine .inl fun L => edge_b F G ?_ ?_ ?_ L
     · rw [C.h1, br_pt, br_self, mul_zero, zero_add]; exact mul_pos N.q0 C.δ0
     · rw [e1, C.U1]; linarith
     · rw [e1, C.U3]; linarith [N.cA, mul_pos N.r0 N.d0, mul_nonneg N.t0 N.e0.le]
-  have K : Known p q r s b c b' c' := ⟨P, rp, W, T⟩
+  have v6 : x 6 - x 0 = pt x (0 - 0) (0 - 1) (0 - 1) := diff h6 h0
+  have s1 : ⟪U 1, x 6 - x 0⟫ = (p * c - 2) / 2 := by rw [v6, C.U1]; ring
+  by_cases hb : p * c = 2 ∧ p * b' = 2
+  · obtain ⟨hc, hb'⟩ := hb
+    have hbq : b + q * c = 2 := by
+      have : p * (b + q * c - 2) = 0 := by linear_combination N.C1 + N.C2 - hb' + q * hc
+      linarith [(mul_eq_zero.1 this).resolve_left N.p0.ne']
+    refine .inr (.inl ⟨?_, by rw [s1, hc]; ring, fun h => ?_⟩)
+    · have key : ∀ y : ℝ³, ⟪U 1, y⟫ = ⟪-(V 4), y⟫ := fun y => by
+        have d0 := C.δ0
+        obtain ⟨γ, e⟩ := co (x := x) (α := -(br (x 5) (x 6) (x 0) y) / br (x 5) (x 6) (x 4) (x 0 - x 6))
+          (β := br (x 5) (x 6) (x 4) y / br (x 5) (x 6) (x 4) (x 0 - x 6)) rfl d0 y (by field_simp) (by field_simp)
+        generalize -(br (x 5) (x 6) (x 0) y) / br (x 5) (x 6) (x 4) (x 0 - x 6) = α at e
+        generalize br (x 5) (x 6) (x 4) y / br (x 5) (x 6) (x 4) (x 0 - x 6) = β at e
+        rw [e, inner_neg_left, C.U1, C.V4]
+        linear_combination (-(α / 2)) * hbq - (β / 2) * hc
+      exact ext_inner_right ℝ key
+    · have h1 := st h
+      have e1 : (p - r) * (p * b' - 2) = p * (b' * (p - r) - (p * s + q * r) * c') + (p * s + q * r) * (2 - p * c) := by linear_combination p * (N.D1 + N.D2) - r * (N.C1 + N.C2)
+      rw [hb', hc] at e1
+      have := mul_pos N.p0 (sub_pos.2 h1)
+      linarith
+  have K : Known p q r s b c b' c' := ⟨P, rp, W, T, hb⟩
   rcases lt_or_ge 2 ((p * s + q * r) * d') with hC | hC
   · have e1 : x 5 - x 1 = pt x (-(1 - 1) + 1 * p) (-(1 * q)) (1 - 1 * i) := by rw [diff h5 C.h1]; congr 1 <;> ring
     obtain ⟨-, y0, -, -, y3, -⟩ := values N 1 1
-    refine bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert x U V F.a0 F.a1 F.b0 F.b1 F.b2 F.b4 ?_ ?_ ?_ L
+    refine .inl fun L => bipyramidWithAnApexEdgeAtANarrowVertexIsLocallyRupert x U V F.a0 F.a1 F.b0 F.b1 F.b2 F.b4 ?_ ?_ ?_ L
     · change 0 ≤ det3 (x 5 - x 0) (x 6 - x 0) (x 1 - x 0) * det3 (x 5 - x 0) (x 6 - x 0) (x 2 - x 0)
       rw [o_eq, o_eq, neg_mul_neg]
       refine mul_nonneg G.o1.le ?_
@@ -583,13 +628,24 @@ theorem all_cases (P : b * c' ≤ b' * c) (rp : r < p) (W : (p * s + q * r) * c'
     · rw [e1, C.V2, y3]; linarith
     · rw [e1, C.V4, y0]; linarith [K.pb N]
   rcases lt_or_ge (a' * (b' + (b + q * c) - 2)) (b' * (2 - p * c)) with h1 | h1
-  · exact ((label N K h1).elim (fun h => nD (C.cenD h)) fun h => nL (C.lab h)).elim
+  · refine (label N K h1).elim (fun h => (nD (C.cenD h)).elim) fun h => .inr (.inr ⟨?_, w4, ?_, C.lab h⟩)
+    · have T' : p * c < 2 := by
+        refine T.lt_of_ne fun e => ?_
+        have hS := pS (r := r) (s := s) N
+        rw [e, sub_self, mul_zero, add_zero] at hS
+        have S0 := pos_of_mul_pos_right (show 0 < p * (b' + (b + q * c) - 2) by linarith) N.p0.le
+        rw [e, sub_self, mul_zero] at h1
+        linarith [mul_pos N.a0' S0]
+      rw [s1]; linarith
+    · have e1 : x 5 - x 1 = pt x (-(1 - 1) + 1 * p) (-(1 * q)) (1 - 1 * i) := by rw [diff h5 C.h1]; congr 1 <;> ring
+      obtain ⟨-, -, -, -, y3, -⟩ := values N 1 1
+      rw [e1, C.V2, y3]; linarith
   rcases le_or_gt ((b + q * c) * (2 - p * c)) ((a - p * c) * (b' + (b + q * c) - 2)) with h2 | h2
-  · exact case_w F G C Z K hC h1 h2 L
+  · exact .inl fun L => case_w F G C Z K hC h1 h2 L
   rcases le_or_gt (l * e') 2 with hA | hA
-  · exact case_ring F G C Z K hC hA h1 h2 L
+  · exact .inl fun L => case_ring F G C Z K hC hA h1 h2 L
   by_cases h : 2 < b' ∨ 2 < b + b' ∧ 2 < l * e + b'
-  · exact case_quad F G C Z K hA h L
+  · exact .inl fun L => case_quad F G C Z K hA h L
   · rw [not_or, not_lt, not_and_or, not_lt, not_lt] at h
     refine (nD (C.cenD (last N K h1 h2 hA h.1 (h.2.imp_left fun h => ?_)))).elim
     linarith [N.C1, N.C2, mul_nonneg N.p0.le (sub_nonneg.2 h)]
@@ -597,6 +653,13 @@ theorem all_cases (P : b * c' ≤ b' * c) (rp : r < p) (W : (p * s + q * r) * c'
 end
 
 /-! ### The exchange of the apexes -/
+
+theorem cen_neg {i j : Fin 7} (h : ∃ u, Cen (fun i => -x i) i j 5 6 u) : ∃ u, Cen x i j 5 6 u := by
+  obtain ⟨u, C⟩ := h
+  have := cen_of (outline_map (LinearEquiv.neg ℝ) (outline_of C))
+  simp only [LinearEquiv.neg_apply, neg_neg] at this
+  exact ⟨_, this⟩
+
 
 /-- The conditions with normalized normals, where `B` is the vertex `0`. -/
 structure Hyp (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) : Prop where
@@ -607,20 +670,16 @@ structure Hyp (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) : Prop where
   q : 0 < br (x 5) (x 6) (x 4) (x 1 - x 6)
   s : 0 < br (x 5) (x 6) (x 2) (x 4 - x 6)
   rp : ⟪U 1, x 0 - x 6⟫ + ⟪V 1, x 0 - x 6⟫ < 0
-  w : ⟪V 4, x 1 - x 2⟫ < 0 ∨ ⟪U 4, x 1 - x 2⟫ < 0 ∨ 0 < ⟪V 3, x 1 - x 2⟫ ∨ 0 < ⟪U 3, x 1 - x 2⟫
-  nD : ¬ ∃ z, Cell (U 1) (U 2) (U 3) (U 4) (U 0) (V 1) (V 2) (V 3) (V 4) (V 0) z
-  n1 : ¬ CentersOfABipyramid.Lab (V 3) (U 3) (U 4) (V 0) (x 5 - x 1) (x 2 - x 1)
-  n2 : ¬ CentersOfABipyramid.Lab (U 3) (V 3) (V 4) (U 0) (x 6 - x 1) (x 2 - x 1)
+  w : ⟪V 4, x 1 - x 2⟫ ≤ 0 ∨ ⟪U 4, x 1 - x 2⟫ ≤ 0 ∨ 0 ≤ ⟪V 3, x 1 - x 2⟫ ∨ 0 ≤ ⟪U 3, x 1 - x 2⟫
+  nD : ¬ ∃ u, Cen x 1 3 5 6 u
+  nE : ¬ ∃ u, Cen x 2 4 5 6 u
 
 theorem Hyp.flip (H : Hyp x U V) : Hyp (fun i => -x (τ i)) (fun i => -V i) (fun i => -U i) := by
   have o : ∀ X Y : ℝ³, br (-x 6) (-x 5) (-X) (-Y - -x 5) = br (x 5) (x 6) X (Y - x 6) := fun X Y => by simp only [br, det3, PiLp.sub_apply, PiLp.neg_apply]; ring
   have n : ∀ n z : ℝ³, ⟪-n, -z⟫ = ⟪n, z⟫ := fun n z => inner_neg_neg n z
   have m : ∀ n z : ℝ³, ⟪-n, z⟫ = ⟪n, -z⟫ := fun n z => by rw [inner_neg_left, inner_neg_right]
-  have lab : ∀ {n0 n1 n2 n3 X Y Z : ℝ³}, CentersOfABipyramid.Lab (-n0) (-n1) (-n2) (-n3) (-X - -Y) (-Z - -Y) → CentersOfABipyramid.Lab n0 n1 n2 n3 (X - Y) (Z - Y) := fun {n0 n1 n2 n3 X Y Z} ⟨r, r0, h⟩ => by
-    rw [show r • (-X - -Y) - (-Z - -Y) = -(r • (X - Y) - (Z - Y)) by module, n, n, n, n] at h
-    exact ⟨r, r0, h⟩
   obtain ⟨z, Z⟩ := H.Z
-  refine ⟨H.F.swap.neg, H.G.reflect, ⟨-z, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, fun h => H.n2 (lab h), fun h => H.n1 (lab h)⟩
+  refine ⟨H.F.swap.neg, H.G.reflect, ⟨-z, ?_⟩, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   · constructor <;> rw [n]
     exacts [Z.a', Z.b', Z.c', Z.d', Z.e', Z.a, Z.b, Z.c, Z.d, Z.e]
   · change 0 ≤ br (-x 6) (-x 5) (-x 0) (-x 3 - -x 5)
@@ -632,19 +691,23 @@ theorem Hyp.flip (H : Hyp x U V) : Hyp (fun i => -x (τ i)) (fun i => -V i) (fun
   · change ⟪-V 1, -x 0 - -x 5⟫ + ⟪-U 1, -x 0 - -x 5⟫ < 0
     have R := H.G
     rw [nn, nn, sp _ _ _ (x 6), sp (U 1) _ _ (x 6), R.s2.vg, R.s2.ug]; linarith [H.rp]
-  · change ⟪-U 4, -x 1 - -x 2⟫ < 0 ∨ ⟪-V 4, -x 1 - -x 2⟫ < 0 ∨ 0 < ⟪-U 3, -x 1 - -x 2⟫ ∨ 0 < ⟪-V 3, -x 1 - -x 2⟫
+  · change ⟪-U 4, -x 1 - -x 2⟫ ≤ 0 ∨ ⟪-V 4, -x 1 - -x 2⟫ ≤ 0 ∨ 0 ≤ ⟪-U 3, -x 1 - -x 2⟫ ∨ 0 ≤ ⟪-V 3, -x 1 - -x 2⟫
     rw [nn, nn, nn, nn]
     rcases H.w with h | h | h | h
     exacts [.inr (.inl h), .inl h, .inr (.inr (.inr h)), .inr (.inr (.inl h))]
-  · rintro ⟨z, K⟩
-    refine H.nD ⟨-z, ?_⟩
-    constructor <;> rw [← m]
-    exacts [K.a', K.b', K.c', K.d', K.e', K.a, K.b, K.c, K.d, K.e]
+  · rintro ⟨u, C⟩
+    exact H.nD (cen_neg (i := 1) (j := 3) ⟨u, (back (x := fun i => -x i) ττ ττ C).swap⟩)
+  · rintro ⟨u, C⟩
+    exact H.nE (cen_neg (i := 2) (j := 4) ⟨u, (back (x := fun i => -x i) ττ ττ C).swap⟩)
 
-theorem Hyp.loc_of (H : Hyp x U V) (P : (1 - ⟪U 0, x 4 - x 6⟫) * -⟪V 1, x 0 - x 6⟫ ≤ -⟪V 0, x 4 - x 6⟫ * (1 - ⟪U 1, x 0 - x 6⟫)) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
+/-- The order of the two apexes used in the case analysis: `b c' ≤ b' c`. -/
+def Order (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) : Prop := (1 - ⟪U 0, x 4 - x 6⟫) * -⟪V 1, x 0 - x 6⟫ ≤ -⟪V 0, x 4 - x 6⟫ * (1 - ⟪U 1, x 0 - x 6⟫)
+
+theorem Hyp.loc_of (H : Hyp x U V) (P : Order x U V) : Loc x ∨ Par x U V ∨ Sel x U V := by
   obtain ⟨p, q, r, s, t, l, i, j, k, a, b, c, d, e, a', b', c', d', e', C⟩ := chart H.G H.t H.q H.s
   have N := C.N
   obtain ⟨z, Z⟩ := H.Z
+  unfold Order at P
   rw [h4, h0, C.U0, C.V1, C.V0, C.U1] at P
   have P : b * c' ≤ b' * c := by
     refine le_of_mul_le_mul_left (a := p) ?_ N.p0
@@ -659,28 +722,129 @@ theorem Hyp.loc_of (H : Hyp x U V) (P : (1 - ⟪U 0, x 4 - x 6⟫) * -⟪V 1, x 
   have key : (p * s + q * r) * c < b * (p - r) → (p * s + q * r) * c' < b' * (p - r) := fun h => by
     refine lt_of_mul_lt_mul_left (a := b) ?_ N.b0.le
     linarith [mul_pos N.b0' (sub_pos.2 h), mul_nonneg N.D0.le (sub_nonneg.2 P)]
-  have W : (p * s + q * r) * c' < b' * (p - r) := by
-    have h := H.w
+  have key' : (p * s + q * r) * c ≤ b * (p - r) → (p * s + q * r) * c' ≤ b' * (p - r) := fun h => by
+    refine le_of_mul_le_mul_left (a := b) ?_ N.b0
+    linarith [mul_nonneg N.b0'.le (sub_nonneg.2 h), mul_nonneg N.D0.le (sub_nonneg.2 P)]
+  have st : Strict x U V → (p * s + q * r) * c' < b' * (p - r) := fun h => by
+    unfold Strict at h
     rw [diff C.h1 C.h2, C.V4, C.U4, C.V3, C.U3] at h
     rcases h with h | h | h | h
     · linarith [N.C2, N.D2]
     · exact key (by linarith [N.C1, N.D1])
     · linarith [N.C2, N.D4]
     · linarith [N.C1, N.D3]
-  exact all_cases H.F H.G C Z P rp W H.nD H.n1 L
+  have W : (p * s + q * r) * c' ≤ b' * (p - r) := by
+    have h := H.w
+    rw [diff C.h1 C.h2, C.V4, C.U4, C.V3, C.U3] at h
+    rcases h with h | h | h | h
+    · linarith [N.C2, N.D2]
+    · exact key' (by linarith [N.C1, N.D1])
+    · linarith [N.C2, N.D4]
+    · linarith [N.C1, N.D3]
+  have w4 : ⟪V 4, x 1 - x 2⟫ ≤ 0 := by
+    rw [diff C.h1 C.h2, C.V4]; linarith [N.C2, N.D2]
+  exact all_cases H.F H.G C Z P rp W w4 st fun ⟨z, K⟩ => H.nD ⟨z, H.F.cen2 K⟩
 
-theorem Hyp.loc (H : Hyp x U V) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
-  rcases le_total ((1 - ⟪U 0, x 4 - x 6⟫) * -⟪V 1, x 0 - x 6⟫) (-⟪V 0, x 4 - x 6⟫ * (1 - ⟪U 1, x 0 - x 6⟫)) with P | P
-  · exact H.loc_of P L
-  · refine of_swap L (of_neg L fun L => H.flip.loc_of ?_ L)
+/-- **The reduction.** For one of the two orders of the apexes, the solid is locally Rupert, or has the parallel faces or the selected
+label. -/
+theorem Hyp.reduce (H : Hyp x U V) : (Order x U V ∧ (Loc x ∨ Par x U V ∨ Sel x U V)) ∨
+    (Order (fun i => -x (τ i)) (fun i => -V i) (fun i => -U i) ∧
+      (Loc (fun i => -x (τ i)) ∨ Par (fun i => -x (τ i)) (fun i => -V i) (fun i => -U i) ∨ Sel (fun i => -x (τ i)) (fun i => -V i) (fun i => -U i))) := by
+  by_cases P : Order x U V
+  · exact .inl ⟨P, H.loc_of P⟩
+  have P' : Order (fun i => -x (τ i)) (fun i => -V i) (fun i => -U i) := by
+    unfold Order at P ⊢
     change (1 - ⟪-V 0, -x 4 - -x 5⟫) * -⟪-U 1, -x 0 - -x 5⟫ ≤ -⟪-U 0, -x 4 - -x 5⟫ * (1 - ⟪-V 1, -x 0 - -x 5⟫)
     have R := H.G
     rw [nn, nn, nn, nn, sp (V 0) _ _ (x 6), sp (U 1) _ _ (x 6), sp (U 0) _ _ (x 6), sp (V 1) _ _ (x 6), R.s1.vg, R.s2.ug, R.s1.ug, R.s2.vg]
-    linarith
+    linarith [not_le.1 P]
+  exact .inr ⟨P', H.flip.loc_of P'⟩
+
+/-- The theorem of `ThreeBalancedVertices` again: with a strict wrong order and without the two label views, neither boundary case remains. -/
+theorem Hyp.loc (H : Hyp x U V) (st : Strict x U V) (n1 : ¬ CentersOfABipyramid.Lab (V 3) (U 3) (U 4) (V 0) (x 5 - x 1) (x 2 - x 1))
+    (n2 : ¬ CentersOfABipyramid.Lab (U 3) (V 3) (V 4) (U 0) (x 6 - x 1) (x 2 - x 1)) : Loc x := by
+  have lab : ∀ {n0 n1 n2 n3 X Y Z : ℝ³}, CentersOfABipyramid.Lab (-n0) (-n1) (-n2) (-n3) (-X - -Y) (-Z - -Y) → CentersOfABipyramid.Lab n0 n1 n2 n3 (X - Y) (Z - Y) := fun {n0 n1 n2 n3 X Y Z} ⟨r, r0, h⟩ => by
+    rw [show r • (-X - -Y) - (-Z - -Y) = -(r • (X - Y) - (Z - Y)) by module, inner_neg_neg, inner_neg_neg, inner_neg_neg, inner_neg_neg] at h
+    exact ⟨r, r0, h⟩
+  have st' : Strict (fun i => -x (τ i)) (fun i => -V i) (fun i => -U i) := by
+    change ⟪-U 4, -x 1 - -x 2⟫ < 0 ∨ ⟪-V 4, -x 1 - -x 2⟫ < 0 ∨ 0 < ⟪-U 3, -x 1 - -x 2⟫ ∨ 0 < ⟪-V 3, -x 1 - -x 2⟫
+    rw [nn, nn, nn, nn]
+    rcases st with h | h | h | h
+    exacts [.inr (.inl h), .inl h, .inr (.inr (.inr h)), .inr (.inr (.inl h))]
+  rcases H.reduce with ⟨-, h | h | h⟩ | ⟨-, h | h | h⟩
+  · exact h
+  · exact (h.2.2 st).elim
+  · exact (n1 h.2.2.2).elim
+  · intro L
+    refine of_swap L (of_neg L fun L => h L)
+  · exact (h.2.2 st').elim
+  · exact (n2 (lab h.2.2.2)).elim
 
 /-! ### The conditions without normalized normals -/
 
 /-- The conditions, where `B` is the vertex `0`. `D` and `E` do not have an outline. -/
+structure WPre (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) : Prop where
+  t : O x 0 4 * O x 0 3 ≤ 0
+  q : 0 < O x 4 0 * O x 4 1
+  s : 0 < O x 4 3 * O x 4 2
+  w : ⟪V 4, x 1 - x 2⟫ ≤ 0 ∨ ⟪U 4, x 1 - x 2⟫ ≤ 0 ∨ 0 ≤ ⟪V 3, x 1 - x 2⟫ ∨ 0 ≤ ⟪U 3, x 1 - x 2⟫
+  nD : ¬ ∃ u, Cen x 1 3 5 6 u
+  nE : ¬ ∃ u, Cen x 2 4 5 6 u
+
+theorem WPre.neg (H : WPre x U V) : WPre (fun i => -x i) (fun i => -U i) fun i => -V i := by
+  refine ⟨?_, ?_, ?_, ?_, fun h => H.nD (cen_neg h), fun h => H.nE (cen_neg h)⟩
+  · rw [O_neg, O_neg, neg_mul_neg]; exact H.t
+  · rw [O_neg, O_neg, neg_mul_neg]; exact H.q
+  · rw [O_neg, O_neg, neg_mul_neg]; exact H.s
+  · rw [nn, nn, nn, nn]; exact H.w
+
+theorem WPre.hyp (H : WPre x U V) (F : Faces x U V) (G : Good x U V) : Hyp x U V := by
+  have R := G
+  have t : 0 ≤ br (x 5) (x 6) (x 0) (x 3 - x 6) := Good.bad R.o5 H.t
+  obtain ⟨z, K⟩ | ⟨m, -, -, K⟩ := R.rot.rot.rot.mirror.next (by rwa [br_flip'])
+  · exact (H.nE ⟨z, F.cen3 K.mirror⟩).elim
+  have q : 0 < br (x 5) (x 6) (x 4) (x 1 - x 6) := by
+    have h := H.q
+    rw [O, O, o_eq, o_eq, neg_mul_neg] at h
+    exact pos_of_mul_pos_right h R.o5.le
+  have s : 0 < br (x 5) (x 6) (x 2) (x 4 - x 6) := by
+    have h := H.s
+    rw [O, O, o_eq, o_eq, neg_mul_neg, br_anti (x 4), br_anti (x 4) (x 2), neg_mul_neg] at h
+    exact pos_of_mul_pos_right h R.o4.le
+  refine ⟨F, G, ⟨_, K.mirror⟩, t, q, s, ?_, H.w, H.nD, H.nE⟩
+  have k1 := K.e
+  have k2 := K.e'
+  rw [CentersOfABipyramid.view_inner, sp _ _ _ (x 6), sp _ (x 0) _ (x 6), sub_self, inner_zero_right] at k1 k2
+  rw [R.s2.vg] at k1
+  rw [R.s2.ug] at k2
+  linarith
+
+/-- The solids which remain: parallel faces or the selected label, in the chart of `Hyp` and with the order of the apexes. -/
+def Rest : Prop := ∀ (y : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³), Hyp y U V → ¬ Loc y → Order y U V → Par y U V ∨ Sel y U V → False
+
+theorem of_hyp (R : Rest) (H : Hyp x U V) : Loc x := by
+  by_contra n
+  have n' : ¬ Loc fun i => -x (τ i) := fun l => n fun L => of_swap L (of_neg L fun L => l L)
+  rcases H.reduce with ⟨P, h | h⟩ | ⟨P, h | h⟩
+  · exact n h
+  · exact R _ _ _ H n P h
+  · exact n' h
+  · exact R _ _ _ H.flip n' P h
+
+theorem nonpos_sm {n v : ℝ³} {m : ℝ} (h : 0 < m) (k : ⟪n, v⟫ ≤ 0) : ⟪m • n, v⟫ ≤ 0 := by
+  rw [real_inner_smul_left]
+  exact mul_nonpos_of_nonneg_of_nonpos h.le k
+
+theorem nonneg_sm {n v : ℝ³} {m : ℝ} (h : 0 < m) (k : 0 ≤ ⟪n, v⟫) : 0 ≤ ⟪m • n, v⟫ := by
+  rw [real_inner_smul_left]
+  exact mul_nonneg h.le k
+
+/-- The normals may have any length. -/
+theorem of_pre (R : Rest) (H : WPre x U V) (F : Faces x U V) : Loc x := fun L =>
+  normalize (H := WPre) (fun h h' H => ⟨H.t, H.q, H.s, H.w.imp (nonpos_sm (h' 4)) (Or.imp (nonpos_sm (h 4)) (Or.imp (nonneg_sm (h' 3)) (nonneg_sm (h 3)))), H.nD, H.nE⟩)
+    (fun H => H.neg) (fun F G H L => of_hyp R (H.hyp F G) L) F H L
+
+/-- The conditions of `WPre` with a strict wrong order, and without the two label views. -/
 structure Pre (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) : Prop where
   t : O x 0 4 * O x 0 3 ≤ 0
   q : 0 < O x 4 0 * O x 4 1
@@ -701,12 +865,6 @@ theorem Pre.scale {m m' : Fin 5 → ℝ} (h : ∀ i, 0 < m i) (h' : ∀ i, 0 < m
   ⟨H.t, H.q, H.s, H.w.imp (neg_sm (h' 4)) (Or.imp (neg_sm (h 4)) (Or.imp (pos_sm (h' 3)) (pos_sm (h 3)))), H.nD, H.nE, fun k => H.n1 (lab_smul (h' 3) (h 3) (h 4) (h' 0) k),
     fun k => H.n2 (lab_smul (h 3) (h' 3) (h' 4) (h 0) k)⟩
 
-theorem cen_neg {i j : Fin 7} (h : ∃ u, Cen (fun i => -x i) i j 5 6 u) : ∃ u, Cen x i j 5 6 u := by
-  obtain ⟨u, C⟩ := h
-  have := cen_of (outline_map (LinearEquiv.neg ℝ) (outline_of C))
-  simp only [LinearEquiv.neg_apply, neg_neg] at this
-  exact ⟨_, this⟩
-
 theorem Pre.neg (H : Pre x U V) : Pre (fun i => -x i) (fun i => -U i) fun i => -V i := by
   have lab : ∀ {n0 n1 n2 n3 X Y Z : ℝ³}, CentersOfABipyramid.Lab (-n0) (-n1) (-n2) (-n3) (-X - -Y) (-Z - -Y) → CentersOfABipyramid.Lab n0 n1 n2 n3 (X - Y) (Z - Y) := fun {n0 n1 n2 n3 X Y Z} ⟨r, r0, h⟩ => by
     rw [show r • (-X - -Y) - (-Z - -Y) = -(r • (X - Y) - (Z - Y)) by module, inner_neg_neg, inner_neg_neg, inner_neg_neg, inner_neg_neg] at h
@@ -717,29 +875,11 @@ theorem Pre.neg (H : Pre x U V) : Pre (fun i => -x i) (fun i => -U i) fun i => -
   · rw [O_neg, O_neg, neg_mul_neg]; exact H.s
   · rw [nn, nn, nn, nn]; exact H.w
 
-theorem Pre.hyp (H : Pre x U V) (F : Faces x U V) (G : Good x U V) : Hyp x U V := by
-  have R := G
-  have t : 0 ≤ br (x 5) (x 6) (x 0) (x 3 - x 6) := Good.bad R.o5 H.t
-  obtain ⟨z, K⟩ | ⟨m, -, -, K⟩ := R.rot.rot.rot.mirror.next (by rwa [br_flip'])
-  · exact (H.nE ⟨z, F.cen3 K.mirror⟩).elim
-  have q : 0 < br (x 5) (x 6) (x 4) (x 1 - x 6) := by
-    have h := H.q
-    rw [O, O, o_eq, o_eq, neg_mul_neg] at h
-    exact pos_of_mul_pos_right h R.o5.le
-  have s : 0 < br (x 5) (x 6) (x 2) (x 4 - x 6) := by
-    have h := H.s
-    rw [O, O, o_eq, o_eq, neg_mul_neg, br_anti (x 4), br_anti (x 4) (x 2), neg_mul_neg] at h
-    exact pos_of_mul_pos_right h R.o4.le
-  refine ⟨F, G, ⟨_, K.mirror⟩, t, q, s, ?_, H.w, fun ⟨z, K⟩ => H.nD ⟨z, F.cen2 K⟩, H.n1, H.n2⟩
-  have k1 := K.e
-  have k2 := K.e'
-  rw [CentersOfABipyramid.view_inner, sp _ _ _ (x 6), sp _ (x 0) _ (x 6), sub_self, inner_zero_right] at k1 k2
-  rw [R.s2.vg] at k1
-  rw [R.s2.ug] at k2
-  linarith
+theorem Pre.weak (H : Pre x U V) : WPre x U V :=
+  ⟨H.t, H.q, H.s, H.w.imp le_of_lt (Or.imp le_of_lt (Or.imp le_of_lt le_of_lt)), H.nD, H.nE⟩
 
 theorem Pre.loc (H : Pre x U V) (F : Faces x U V) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) :=
-  normalize (H := Pre) (fun h h' H => H.scale h h') (fun H => H.neg) (fun F G H L => (H.hyp F G).loc L) F H L
+  normalize (H := Pre) (fun h h' H => H.scale h h') (fun H => H.neg) (fun F G H L => (H.weak.hyp F G).loc H.w H.n1 H.n2 L) F H L
 
 /-! ### The symmetries of the pentagon -/
 
@@ -829,74 +969,106 @@ theorem balanced (F : Faces x U V) (h : O x 1 0 * O x 1 4 ≤ 0) (b1 : 0 < O x 0
   · have := key G (by rwa [O_swap 1 0, O_swap 1 4, neg_mul_neg]) (by rwa [O_swap 0 1, O_swap 0 2, neg_mul_neg]) (by rwa [O_swap 0 4, O_swap 0 3, neg_mul_neg])
     rwa [O_swap 2 3, O_swap 2 4, O_swap 2 1, O_swap 2 0, O_swap 3 4, O_swap 3 0, O_swap 3 2, O_swap 3 1, neg_mul_neg, neg_mul_neg, neg_mul_neg, neg_mul_neg] at this
 
-/-- The case in which there is no outline around `4`. -/
-theorem three_of (F : Faces x U V) (h : O x 1 0 * O x 1 4 ≤ 0) (b1 : 0 < O x 0 1 * O x 0 2) (b4 : 0 < O x 0 4 * O x 0 3) (A0 : At x U V 0) (A2 : At x U V 2)
-    (nE : ¬ ∃ u, Cen x 3 0 5 6 u) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
-  obtain ⟨⟨h1, h2⟩, -⟩ := balanced F h b1 b4
-  have cB : ∃ u, Cen x 0 2 5 6 u := (F.next h).resolve_right fun ⟨s, _, _, C⟩ => nE ⟨_, C⟩
-  have nD : ¬ ∃ u, Cen x 2 4 5 6 u := fun cD => by
-    have a : At (fun i => x (ς i)) (fun i => U (i + 1)) (fun i => V (i + 1)) 1 := At.step (k := 1) A2
-    have a' := At.step (k := 0) a
-    have c1 := step_cen (i := 4) (j := 1) cB
-    have c2 := step_cen (i := 1) (j := 3) cD
-    have c1' := step_cen (x := fun i => x (ς i)) (i := 3) (j := 0) c1
-    have c2' := step_cen (x := fun i => x (ς i)) (i := 0) (j := 2) c2
-    exact a'.pair (step_faces (step_faces F)) h1 h2 c1' c2'
-  have nD' : ¬ ∃ u, Cen (fun i => x (ς i)) 1 3 5 6 u := fun c => nD (cen_step c)
-  have nE' : ¬ ∃ u, Cen (fun i => x (ς i)) 2 4 5 6 u := fun c => nE (cen_step c)
-  have H : Pre (fun i => x (ς i)) (fun i => U (i + 1)) fun i => V (i + 1) := by
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · exact h
-    · exact b1
-    · exact b4
-    · exact A0.w
-    · exact nD'
-    · exact nE'
-    · exact A2.n2
-    · exact A2.n1
-  exact step_loc (H.loc (step_faces F)) L
-
-/-- The angle at `0` is wide, and `0` is balanced. -/
-theorem three (F : Faces x U V) (h : O x 1 0 * O x 1 4 ≤ 0) (b1 : 0 < O x 0 1 * O x 0 2) (b4 : 0 < O x 0 4 * O x 0 3) (A0 : At x U V 0) (A2 : At x U V 2) (A3 : At x U V 3)
-    (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
-  by_cases nE : ∃ u, Cen x 3 0 5 6 u
-  · refine of_mirror L (three_of F.mirror ((wide_flip F).1 h) b4 b1 (At.mirror (k := 0) A0) (At.mirror (k := 2) A3) (fun ⟨u, C⟩ => A0.pair F b1 b4 nE ⟨u, (back ρρ ρρ C).flip⟩) L)
-  · exact three_of F h b1 b4 A0 A2 nE L
+/-- There is a weak wrong order at the vertex `k`. -/
+def Weak (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (k : Fin 5) : Prop :=
+  ⟪V k, x (Fin.castAdd 2 (k + 2)) - x (Fin.castAdd 2 (k + 3))⟫ ≤ 0 ∨ ⟪U k, x (Fin.castAdd 2 (k + 2)) - x (Fin.castAdd 2 (k + 3))⟫ ≤ 0 ∨
+    0 ≤ ⟪V (k + 4), x (Fin.castAdd 2 (k + 2)) - x (Fin.castAdd 2 (k + 3))⟫ ∨ 0 ≤ ⟪U (k + 4), x (Fin.castAdd 2 (k + 2)) - x (Fin.castAdd 2 (k + 3))⟫
 
 /-- The vertex `k` is balanced. -/
 def Balanced (x : Fin 7 → ℝ³) (k : Fin 5) : Prop :=
   0 < O x (Fin.castAdd 2 k) (Fin.castAdd 2 (k + 1)) * O x (Fin.castAdd 2 k) (Fin.castAdd 2 (k + 2)) ∧ 0 < O x (Fin.castAdd 2 k) (Fin.castAdd 2 (k + 4)) * O x (Fin.castAdd 2 k) (Fin.castAdd 2 (k + 3))
 
-/-- The angles at `0` and `1` are wide. -/
-theorem two_wide (F : Faces x U V) (h : O x 1 0 * O x 1 4 ≤ 0) (h' : O x 0 1 * O x 0 2 ≤ 0) (A : Balanced x 3 → At x U V 3) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
+/-- The vertex `k` has an outline `k-1, 5, k+1, 6` in some view. -/
+def Center (x : Fin 7 → ℝ³) (k : Fin 5) : Prop := ∃ u, Cen x (Fin.castAdd 2 (k + 4)) (Fin.castAdd 2 (k + 1)) 5 6 u
+
+/-- No balanced vertex is between two centers. -/
+def Between (x : Fin 7 → ℝ³) : Prop := ∀ k, Balanced x k → ¬ (Center x (k + 4) ∧ Center x (k + 1))
+
+/-! ### Conditions at the vertices with the symmetries of the pentagon -/
+
+/-- What the case of a wide angle needs from a condition `P` at the balanced vertices: it is stable under the rotation and the reflection
+of the pentagon, and the case with three balanced vertices and no center at `3` and `2` is done. -/
+structure Sym (P : (Fin 7 → ℝ³) → (Fin 5 → ℝ³) → (Fin 5 → ℝ³) → Fin 5 → Prop) : Prop where
+  step : ∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {k : Fin 5}, P x U V (k + 1) → P (fun i => x (ς i)) (fun i => U (i + 1)) (fun i => V (i + 1)) k
+  mirror : ∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {k : Fin 5}, P x U V (-k) → P (fun i => x (ρ i)) ![U 4, U 3, U 2, U 1, U 0] ![V 4, V 3, V 2, V 1, V 0] k
+  close : ∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³}, Faces x U V → O x 1 0 * O x 1 4 ≤ 0 → 0 < O x 0 1 * O x 0 2 → 0 < O x 0 4 * O x 0 3 → P x U V 0 → P x U V 2 →
+    (¬ ∃ u, Cen (fun i => x (ς i)) 1 3 5 6 u) → (¬ ∃ u, Cen (fun i => x (ς i)) 2 4 5 6 u) → Loc x
+
+variable {P : (Fin 7 → ℝ³) → (Fin 5 → ℝ³) → (Fin 5 → ℝ³) → Fin 5 → Prop}
+
+/-- The angle at `0` is wide, `0` is balanced, and there is no outline around `4`. -/
+theorem three_of (S : Sym P) (F : Faces x U V) (h : O x 1 0 * O x 1 4 ≤ 0) (b1 : 0 < O x 0 1 * O x 0 2) (b4 : 0 < O x 0 4 * O x 0 3) (A0 : P x U V 0) (A2 : P x U V 2)
+    (B : Between x) (nE : ¬ ∃ u, Cen x 3 0 5 6 u) : Loc x := by
+  obtain ⟨⟨h1, h2⟩, -⟩ := balanced F h b1 b4
+  have cB : ∃ u, Cen x 0 2 5 6 u := (F.next h).resolve_right fun ⟨s, _, _, C⟩ => nE ⟨_, C⟩
+  have nD : ¬ ∃ u, Cen x 2 4 5 6 u := fun cD => B 2 ⟨h1, h2⟩ ⟨cB, cD⟩
+  exact S.close F h b1 b4 A0 A2 (fun c => nD (cen_step c)) (fun c => nE (cen_step c))
+
+/-! ### The other positions of the wide angle -/
+
+theorem Between.step (B : Between x) : Between fun i => x (ς i) := fun k b ⟨c1, c2⟩ => by
+  have cen : ∀ j, Center (fun i => x (ς i)) j → Center x (j + 1) := fun j h => by fin_cases j <;> exact cen_step h
+  have h1 := cen _ c1
+  have h2 := cen _ c2
+  rw [add_right_comm] at h1 h2
+  exact B (k + 1) (by fin_cases k <;> exact b) ⟨h1, h2⟩
+
+theorem At_step (S : Sym P) (W : ∀ k, Balanced x k → P x U V k) : ∀ k, Balanced (fun i => x (ς i)) k → P (fun i => x (ς i)) (fun i => U (i + 1)) (fun i => V (i + 1)) k := fun k b =>
+  S.step (W (k + 1) (by fin_cases k <;> exact b))
+
+theorem bal_mirror {k : Fin 5} (b : Balanced (fun i => x (ρ i)) k) : Balanced x (-k) := by fin_cases k <;> exact ⟨b.2, b.1⟩
+
+theorem cen_mirror {i j : Fin 7} (h : ∃ u, Cen (fun i => x (ρ i)) i j 5 6 u) : ∃ u, Cen x (ρ j) (ρ i) 5 6 u := by
+  obtain ⟨u, C⟩ := h
+  exact ⟨u, (back ρρ ρρ C).flip⟩
+
+/-- Two neighboring wide angles. -/
+theorem two_wide (F : Faces x U V) (h : O x 1 0 * O x 1 4 ≤ 0) (h' : O x 0 1 * O x 0 2 ≤ 0) (B : Between x) : Loc x := by
   have F1 := step_faces F
   have F3 := step_faces (step_faces F1)
   have k1 : O x 4 0 * O x 4 1 ≤ 0 := (wide_flip F).1 h
   have k2 : O x 2 1 * O x 2 0 ≤ 0 := (wide_flip F1).2 h'
-  have B := F3.bal k1 k2
-  have A' := At.step (k := 0) (At.step (k := 1) (At.step (k := 2) (A ⟨B.o1, B.o4⟩)))
-  refine step_loc (step_loc (step_loc fun L => ?_)) L
+  have C := F3.bal k1 k2
+  have B3 := B.step.step.step
+  refine step_loc (step_loc (step_loc fun L => ?_))
+  have pair := B3 0 ⟨C.o1, C.o4⟩
   by_cases n : ∃ u, Cen (fun i => x (ς (ς (ς i)))) 3 0 5 6 u
-  · refine of_mirror L (Faces.missing F3.mirror k2 k1 (fun ⟨u, C⟩ => A'.pair F3 B.o1 B.o4 n ⟨u, (back (x := fun i => x (ς (ς (ς i)))) ρρ ρρ C).flip⟩) L)
+  · refine of_mirror L (Faces.missing F3.mirror k2 k1 (fun c => pair ⟨n, cen_mirror (x := fun i => x (ς (ς (ς i)))) c⟩) L)
   · exact Faces.missing F3 k1 k2 n L
 
-theorem wide_zero (F : Faces x U V) (h : O x 1 0 * O x 1 4 ≤ 0) (A : ∀ k, Balanced x k → At x U V k) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
+/-- The angle at `0` is wide. -/
+theorem wide_zero (S : Sym P) (F : Faces x U V) (h : O x 1 0 * O x 1 4 ≤ 0) (A : ∀ k, Balanced x k → P x U V k) (B : Between x) : Loc x := by
   rcases le_or_gt (O x 0 1 * O x 0 2) 0 with b1 | b1
-  · exact two_wide F h b1 (A 3) L
+  · exact two_wide F h b1 B
+  have Bm : Between fun i => x (ρ i) := fun k b ⟨c1, c2⟩ => by
+    have cen : ∀ j, Center (fun i => x (ρ i)) j → Center x (-j) := fun j h => by fin_cases j <;> exact cen_mirror h
+    have h1 := cen _ c1
+    have h2 := cen _ c2
+    have e : ∀ k : Fin 5, -(k + 4) = -k + 1 ∧ -(k + 1) = -k + 4 := by decide
+    rw [(e k).1] at h1
+    rw [(e k).2] at h2
+    exact B (-k) (bal_mirror b) ⟨h2, h1⟩
+  have h'' : O x 4 0 * O x 4 1 ≤ 0 := (wide_flip F).1 h
+  have mirr : Loc (fun i => x (ρ i)) → Loc x := fun l L => of_mirror L (l L)
   rcases le_or_gt (O x 0 4 * O x 0 3) 0 with b4 | b4
-  · exact of_mirror L (two_wide F.mirror ((wide_flip F).1 h) b4 (fun B => At.mirror (k := 3) (A 2 ⟨B.2, B.1⟩)) L)
-  · obtain ⟨h2, h3⟩ := balanced F h b1 b4
-    exact three F h b1 b4 (A 0 ⟨b1, b4⟩) (A 2 h2) (A 3 h3) L
+  · exact mirr (two_wide F.mirror h'' b4 Bm)
+  obtain ⟨h2, h3⟩ := balanced F h b1 b4
+  have A0 := A 0 ⟨b1, b4⟩
+  have A2 := A 2 h2
+  by_cases nE : ∃ u, Cen x 3 0 5 6 u
+  · have n1 : ¬ ∃ u, Cen (fun i => x (ρ i)) 3 0 5 6 u := fun c => B 0 ⟨b1, b4⟩ ⟨nE, cen_mirror c⟩
+    exact mirr (three_of S F.mirror h'' b4 b1 (S.mirror (k := 0) A0) (S.mirror (k := 2) (A 3 h3)) Bm n1)
+  · exact three_of S F h b1 b4 A0 A2 B nE
 
 /-- The angle at `k` is wide. -/
 def Wide (x : Fin 7 → ℝ³) (k : Fin 5) : Prop :=
   O x (Fin.castAdd 2 (k + 1)) (Fin.castAdd 2 k) * O x (Fin.castAdd 2 (k + 1)) (Fin.castAdd 2 (k + 4)) ≤ 0
 
-theorem wide_all (k : Fin 5) : ∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³}, Faces x U V → Wide x k → (∀ k, Balanced x k → At x U V k) → ∀ L : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun i => L (x i)) := by
-  have key : ∀ k : Fin 5, (∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³}, Faces x U V → Wide x k → (∀ k, Balanced x k → At x U V k) → ∀ L : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun i => L (x i))) →
-      ∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³}, Faces x U V → Wide x (k + 1) → (∀ k, Balanced x k → At x U V k) → ∀ L : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun i => L (x i)) :=
-    fun k ih {x U V} F W A => step_loc (ih (step_faces F) (by fin_cases k <;> exact W) fun j B => At.step (A (j + 1) (by fin_cases j <;> exact B)))
-  have h0 : ∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³}, Faces x U V → Wide x 0 → (∀ k, Balanced x k → At x U V k) → ∀ L : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun i => L (x i)) := wide_zero
+theorem wide_all (S : Sym P) (k : Fin 5) : ∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³}, Faces x U V → Wide x k → (∀ k, Balanced x k → P x U V k) → Between x → Loc x := by
+  have key : ∀ k : Fin 5, (∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³}, Faces x U V → Wide x k → (∀ k, Balanced x k → P x U V k) → Between x → Loc x) →
+      ∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³}, Faces x U V → Wide x (k + 1) → (∀ k, Balanced x k → P x U V k) → Between x → Loc x :=
+    fun k ih {x U V} F w W B => step_loc (ih (step_faces F) (by fin_cases k <;> exact w) (At_step S W) B.step)
+  have h0 : ∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³}, Faces x U V → Wide x 0 → (∀ k, Balanced x k → P x U V k) → Between x → Loc x := wide_zero S
   have h1 := @key 0 @h0
   have h2 := @key 1 @h1
   have h3 := @key 2 @h2
@@ -934,14 +1106,61 @@ theorem wide_of_not (F : Faces x U V) (k : Fin 5) (h : ¬ Balanced x k) : ∃ j,
 
 /-! ### The theorem -/
 
+/-- A bipyramid over a pentagon with a vertex that is not balanced, with no balanced vertex between two centers, and with a condition with
+the symmetries of `Sym` at every balanced vertex, is locally Rupert. -/
+theorem sym_reduce (S : Sym P) (F : Faces x U V) {k : Fin 5} (hk : ¬ Balanced x k) (A : ∀ k, Balanced x k → P x U V k) (B : Between x) : Loc x := by
+  obtain ⟨j, w⟩ := wide_of_not F k hk
+  exact wide_all S j F w A B
+
+theorem Weak.sym (R : Rest) : Sym Weak where
+  step := fun {x U V k} w => by fin_cases k <;> exact w
+  mirror := fun {x U V k} w => by
+    have n : ∀ {n X Y : ℝ³}, ⟪n, X - Y⟫ ≤ 0 → 0 ≤ ⟪n, Y - X⟫ := fun h => by rw [← neg_sub, inner_neg_right]; exact neg_nonneg.2 h
+    have p : ∀ {n X Y : ℝ³}, 0 ≤ ⟪n, X - Y⟫ → ⟪n, Y - X⟫ ≤ 0 := fun h => by rw [← neg_sub, inner_neg_right]; exact neg_nonpos.2 h
+    fin_cases k <;> exact by
+      rcases w with h | h | h | h
+      exacts [.inr (.inr (.inl (n h))), .inr (.inr (.inr (n h))), .inl (p h), .inr (.inl (p h))]
+  close := fun {x U V} F h b1 b4 w _ nD nE => by
+    have H : WPre (fun i => x (ς i)) (fun i => U (i + 1)) fun i => V (i + 1) := ⟨h, b1, b4, w, nD, nE⟩
+    exact step_loc (of_pre R H (step_faces F))
+
+/-- A bipyramid over a pentagon with a vertex that is not balanced, with no balanced vertex between two centers, and with a weak wrong order
+at every balanced vertex, is locally Rupert, if the solids of `Rest` (parallel faces, or the selected label) are. -/
+theorem three_reduce (R : Rest) (F : Faces x U V) {k : Fin 5} (hk : ¬ Balanced x k) (W : ∀ k, Balanced x k → Weak x U V k) (B : Between x) : Loc x :=
+  sym_reduce (Weak.sym R) F hk W B
+
+theorem At.sym : Sym At where
+  step := At.step
+  mirror := At.mirror
+  close := fun {x U V} F h b1 b4 A0 A2 nD nE => by
+    have H : Pre (fun i => x (ς i)) (fun i => U (i + 1)) fun i => V (i + 1) := ⟨h, b1, b4, A0.w, nD, nE, A2.n2, A2.n1⟩
+    exact step_loc (H.loc (step_faces F))
+
+/-- The outlines around `4` and `1` do not both occur at a balanced vertex `0`, after any rotation. -/
+theorem At.between (F : Faces x U V) (A : ∀ k, Balanced x k → At x U V k) : Between x := by
+  have h0 : ∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³}, Faces x U V → (∀ k, Balanced x k → At x U V k) → Balanced x 0 → ¬ (Center x 4 ∧ Center x 1) :=
+    fun F A b ⟨c1, c2⟩ => (A 0 b).pair F b.1 b.2 c1 c2
+  have key : ∀ k : Fin 5, (∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³}, Faces x U V → (∀ k, Balanced x k → At x U V k) → Balanced x k → ¬ (Center x (k + 4) ∧ Center x (k + 1))) →
+      ∀ {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³}, Faces x U V → (∀ k, Balanced x k → At x U V k) → Balanced x (k + 1) → ¬ (Center x (k + 1 + 4) ∧ Center x (k + 1 + 1)) :=
+    fun k ih {x U V} F A b ⟨c1, c2⟩ => by
+      have cen : ∀ j, Center x (j + 1) → Center (fun i => x (ς i)) j := fun j h => by fin_cases j <;> exact step_cen h
+      rw [add_right_comm] at c1 c2
+      exact ih (step_faces F) (At_step At.sym A) (by fin_cases k <;> exact b) ⟨cen _ c1, cen _ c2⟩
+  have h1 := @key 0 @h0
+  have h2 := @key 1 @h1
+  have h3 := @key 2 @h2
+  have h4 := @key 3 @h3
+  intro k
+  fin_cases k
+  exacts [h0 F A, h1 F A, h2 F A, h3 F A, h4 F A]
+
 theorem faces_of (hU : ∀ i : Fin 5, IsOuterNormal x {Fin.castAdd 2 i, Fin.castAdd 2 (i + 1), 5} (U i)) (hV : ∀ i : Fin 5, IsOuterNormal x {Fin.castAdd 2 i, Fin.castAdd 2 (i + 1), 6} (V i)) : Faces x U V :=
   ⟨rename (hU 0) id (by decide), rename (hU 1) id (by decide), rename (hU 2) id (by decide), rename (hU 3) id (by decide), rename (hU 4) id (by decide),
     rename (hV 0) id (by decide), rename (hV 1) id (by decide), rename (hV 2) id (by decide), rename (hV 3) id (by decide), rename (hV 4) id (by decide)⟩
 
 /-- The vertex `k` is not balanced. -/
-theorem unbalanced (F : Faces x U V) {k : Fin 5} (hk : ¬ Balanced x k) (A : ∀ k, Balanced x k → At x U V k) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) := by
-  obtain ⟨j, W⟩ := wide_of_not F k hk
-  exact wide_all j F W A L
+theorem unbalanced (F : Faces x U V) {k : Fin 5} (hk : ¬ Balanced x k) (A : ∀ k, Balanced x k → At x U V k) (L : ℝ³ ≃ₗ[ℝ] ℝ³) : IsLocallyRupert (univ.image fun i => L (x i)) :=
+  sym_reduce At.sym F hk A (At.between F A) L
 
 /-! ### An example -/
 

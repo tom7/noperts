@@ -54,7 +54,7 @@ theorem inner_view (n : ℝ³) (vp ve vg : ℝ) : ⟪n, view x vp ve vg⟫ = vp 
   simp only [view, inner_add_right, real_inner_smul_right]
 
 /-- The values of the ten normals on a view. `H`, `s0` belong to the face `016`, `G` to the face `125`, `N` to the face `126`. -/
-structure Values (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R H s0 G N : ℝ) : Prop where
+structure ValuesAnyG (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R H s0 G N : ℝ) : Prop where
   u0 : ∃ t : ℝ, 0 < t ∧ ∀ vp ve vg, ⟪U 0, view x vp ve vg⟫ = t * (R * vp + s1 * ve + vg)
   u1 : ∃ t : ℝ, 0 < t ∧ ∀ vp ve vg, ⟪U 1, view x vp ve vg⟫ = t * (vp + (m * G + 1 - a) / b * ve + G * vg)
   u2 : ∃ t : ℝ, 0 < t ∧ ∀ vp ve vg, ⟪U 2, view x vp ve vg⟫ = t * (-(m / b) * ve - vg)
@@ -65,12 +65,16 @@ structure Values (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c 
   v2 : ∃ t : ℝ, 0 < t ∧ ∀ vp ve vg, ⟪V 2, view x vp ve vg⟫ = t * (-vp - ve / b)
   v3 : ∃ t : ℝ, 0 < t ∧ ∀ vp ve vg, ⟪V 3, view x vp ve vg⟫ = t * (-vp)
   v4 : ∃ t : ℝ, 0 < t ∧ ∀ vp ve vg, ⟪V 4, view x vp ve vg⟫ = t * ((1 - c - k) / J * vp + ve + vg)
-  G0 : 0 < G
   G1 : G < 1
   N1 : N < 1
   s01 : s0 < 1
   ss : s1 < s0
   HR : J * (R - H) = R - 1 + c * (s0 - s1)
+
+/-- `ValuesAnyG` with the face `125` seen from the outer side at `g`, i.e. `0 < G`. -/
+structure Values (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R H s0 G N : ℝ) : Prop
+    extends ValuesAnyG x U V a b m i d f J c k s1 R H s0 G N where
+  G0 : 0 < G
 
 theorem Core.values (W : Core x U V a b m i d f J c k s1 R) :
     1 < R ∧ m - b * s1 < a - 1 ∧ ∃ H s0 G N : ℝ, Values x U V a b m i d f J c k s1 R H s0 G N := by

@@ -112,7 +112,8 @@ theorem one (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i) + d * (1 
     have h1 : 0 < m * (b * (1 - i) - d * (a - 1)) := by
       linarith [mul_pos β0 L0, mul_nonneg b0.le (sub_nonneg.2 jm)]
     exact sub_pos.1 (pos_of_mul_pos_right h1 m0.le)
-  obtain ⟨-, -, H, s0, G, N, e1, e2, Vs⟩ := OneLabel.faces W es K hR
+  obtain ⟨-, -, H, s0, G, N, e1, e2, Vs0, G0⟩ := OneLabel.faces W es hR
+  have Vs : Values x U V a b m i d f J c k s1 R H s0 G N := ⟨Vs0, G0 K⟩
   obtain ⟨u, hu'⟩ : ∃ z, z = (m * G + 1 - a) / b := ⟨_, rfl⟩
   have bu : b * u = m * G + 1 - a := by rw [hu', mul_div_cancel₀ _ b0.ne']
   have B : x 1 - x 3 = view x i (-d) f := by rw [view, W.hB]; module

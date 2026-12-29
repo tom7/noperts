@@ -25,15 +25,15 @@ namespace OneLabel
 
 open Minimality.TricappedViews (on off off')
 open StoppedWall (Ring outline_of)
-open SweepThroughAFace (view inner_view Values)
+open SweepThroughAFace (view inner_view Values ValuesAnyG)
 open PlaneThroughTwoEdges (Bip)
 open AnglesOfABipyramid (bip_of)
 
 variable {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {a b m i d f J c k s1 R H s0 G N t : ℝ}
 
-theorem faces (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k) 
-    (K : d * (a - 1) < b * (1 - i)) (hR : (1 - i) * R = f - d * s1) :
-    1 < R ∧ m - b * s1 < (a - 1) * R ∧ ∃ H s0 G N : ℝ, J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧ Values x U V a b m i d f J c k s1 R H s0 G N := by
+theorem faces (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k)  (hR : (1 - i) * R = f - d * s1) :
+    1 < R ∧ m - b * s1 < (a - 1) * R ∧ ∃ H s0 G N : ℝ, J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧
+      ValuesAnyG x U V a b m i d f J c k s1 R H s0 G N ∧ (d * (a - 1) < b * (1 - i) → 0 < G) := by
   have Wr := W
   obtain ⟨a0, b0, m0, k0, i0, di, L0, Δ⟩ := Wr.pos
   have c0 := W.c0
@@ -97,7 +97,7 @@ theorem faces (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i) + d * (
   -- `125`
   obtain ⟨G, hG⟩ : ∃ G : ℝ, G = (b * (1 - i) - d * (a - 1)) / (b * f - d * m) := ⟨_, rfl⟩
   have eG : G * (b * f - d * m) = b * (1 - i) - d * (a - 1) := by rw [hG, div_mul_cancel₀ _ L0.ne']
-  have G0 : 0 < G := hG ▸ div_pos (sub_pos.2 K) L0
+  have G0 : d * (a - 1) < b * (1 - i) → 0 < G := fun K => hG ▸ div_pos (sub_pos.2 K) L0
   obtain ⟨p1, hp1⟩ : ∃ y, y = ⟪U 1, x 5 - x 3⟫ := ⟨_, rfl⟩
   have t1 : 0 < p1 := hp1 ▸ off' W.a1 5 3
   have l1 : ∀ j : Fin 7, j ∈ ({1, 2, 5} : Finset (Fin 7)) → ⟪U 1, x j - x 3⟫ = p1 := fun j hj => by
@@ -233,7 +233,7 @@ theorem faces (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i) + d * (
     rw [eA, eE, ← hq] at e
     rw [div_mul_eq_mul_div, eq_div_iff J0.ne']
     linear_combination -e
-  refine ⟨R1, nR, H, s0, G, N, A2, B2, ?_⟩
+  refine ⟨R1, nR, H, s0, G, N, A2, B2, ?_, G0⟩
   exact
     { u0 := ⟨g0, t0, fun _ _ _ => by rw [inner_view, p0, e0, ← hg0]; ring⟩
       u1 := ⟨p1, t1, fun _ _ _ => by rw [inner_view, U1.1, U1.2, ← hp1]; ring⟩
@@ -245,7 +245,7 @@ theorem faces (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i) + d * (
       v2 := ⟨r, t5, fun _ _ _ => by rw [inner_view, show ⟪V 2, x 5 - x 3⟫ = -r by rw [hr, neg_neg], V2e', V2g]; ring⟩
       v3 := ⟨p8, t8, fun _ _ _ => by rw [inner_view, V3e, V3g, show ⟪V 3, x 5 - x 3⟫ = -p8 by rw [hp8, neg_neg]]; ring⟩
       v4 := ⟨q, t9, fun _ _ _ => by rw [inner_view, V4p, eE, ← hq]; ring⟩
-      G0 := G0, G1 := G1, N1 := N1, s01 := s01, ss := ss, HR := HR }
+      G1 := G1, N1 := N1, s01 := s01, ss := ss, HR := HR }
 
 /-- `5` is above `1` in the view `e - t g`, where `t` is the value at which the face `125` is seen from the side. -/
 theorem lower_row (W : Ring x U V a b m i d f J c k) (Vs : Values x U V a b m i d f J c k s1 R H s0 G N) (hL : ¬ IsLocallyRupert (univ.image x))

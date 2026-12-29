@@ -410,6 +410,13 @@ public import MinimalityExtra.SideParallelToTwoFaces
 public import MinimalityExtra.BipyramidWithViewsInAFacePlane
 public import MinimalityExtra.SmallCoefficientAtAnApexEdge
 public import MinimalityExtra.TwoMirrorLabels
+public import MinimalityExtra.LevelTriangle
+public import MinimalityExtra.RingAgainstAQuadrilateral
+public import MinimalityExtra.TwoQuadrilateralsAtALabel
+public import MinimalityExtra.TwoParallelFacesNear
+public import MinimalityExtra.TwoParallelFaces
+public import MinimalityExtra.ThreeBalancedParallelFaces
+public import MinimalityExtra.ViewPushedAlongTheApexDirection
 public import MinimalityExtra.SideParallelToTwoFacesSmall
 public import MinimalityExtra.TiedSides
 public import MinimalityExtra.TwoCutsFromAnAltitude
@@ -4902,3 +4909,41 @@ theorem MinimalityExtra.bipyramidWithViewsInAFacePlaneIsLocallyRupert :
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoCutsFromAnAltitudeForCoordinatesBelowOne
 /-- info: 'MinimalityExtra.twoDirectedCornersWithLinearRowsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoDirectedCornersWithLinearRowsForCoordinatesBelowOne
+
+/-- info: 'MinimalityExtra.levelTriangleWithOneHillIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.levelTriangleWithOneHillIsLocallyRupert
+
+/-- info: 'MinimalityExtra.levelTriangleWithAtMostFiveCornersIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.levelTriangleWithAtMostFiveCornersIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithTheRingAgainstAQuadrilateralIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.bipyramidWithTheRingAgainstAQuadrilateralIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithARingRowAgainstAQuadrilateralIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.bipyramidWithARingRowAgainstAQuadrilateralIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithRoomForTwoQuadrilateralsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.bipyramidWithRoomForTwoQuadrilateralsIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithTwoFarParallelFacesIsLocallyRupert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.bipyramidWithTwoFarParallelFacesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithParallelFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.bipyramidWithParallelFacesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithAViewPushedAlongTheApexDirectionIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.bipyramidWithAViewPushedAlongTheApexDirectionIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithAStrictViewPushedAlongTheApexDirectionIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.bipyramidWithAStrictViewPushedAlongTheApexDirectionIsLocallyRupert

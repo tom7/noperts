@@ -15,6 +15,8 @@ The inequalities for `BipyramidWithWrongOrdersIsLocallyRupert`, if three vertice
 - `label`: The first case, in which the view `w` with `u₂ = v₁ = 0` has `v₄ < 0`. Then `CenD` or `Lab` is true.
 - `last`: The last case. Then `CenD` is true.
 - `View`: A limit of views in which the faces at `B` are hidden. `view_w`, `view_ring`, `view_quad`: Three such views. `values`, `point_ring`, `point_quad`: The second view, from a point of `AC` to a point of `PQ`.
+
+The wrong order at `B` may be weak (`D₀ c' ≤ b' (p - r)`), except when `p c = 2` and `p b' = 2`.
 -/
 
 @[expose] public section
@@ -165,18 +167,24 @@ theorem at_xs (P : b * c' ≤ b' * c) (g0 : 0 < 2 - l * e) (hx : (2 - l * e) * (
 structure Known (p q r s b c b' c' : ℝ) : Prop where
   P : b * c' ≤ b' * c
   rp : r < p
-  W : (p * s + q * r) * c' < b' * (p - r)
+  W : (p * s + q * r) * c' ≤ b' * (p - r)
   T0 : p * c ≤ 2
+  ne : ¬ (p * c = 2 ∧ p * b' = 2)
 
 variable (K : Known p q r s b c b' c')
 include K
 
 theorem Known.pb : 2 < p * b' := by
-  have h : 0 < (p - r) * (p * b' - 2) := by
-    have e1 : (p - r) * (p * b' - 2) = p * (b' * (p - r) - (p * s + q * r) * c') + (p * s + q * r) * (2 - p * c) := by linear_combination p * (N.D1 + N.D2) - r * (N.C1 + N.C2)
-    rw [e1]
-    linarith [mul_pos N.p0 (sub_pos.2 K.W), mul_nonneg N.D0.le (sub_nonneg.2 K.T0)]
-  linarith [pos_of_mul_pos_right h (sub_pos.2 K.rp).le]
+  have e1 : (p - r) * (p * b' - 2) = p * (b' * (p - r) - (p * s + q * r) * c') + (p * s + q * r) * (2 - p * c) := by linear_combination p * (N.D1 + N.D2) - r * (N.C1 + N.C2)
+  have m1 := mul_nonneg N.p0.le (sub_nonneg.2 K.W)
+  have m2 := mul_nonneg N.D0.le (sub_nonneg.2 K.T0)
+  have pr := sub_pos.2 K.rp
+  have h : 0 ≤ p * b' - 2 := nonneg_of_mul_nonneg_right (by rw [e1]; linarith) pr
+  refine sub_pos.1 (h.lt_of_ne' fun z => K.ne ⟨?_, by linarith⟩)
+  rw [z, mul_zero] at e1
+  have : (p * s + q * r) * (2 - p * c) = 0 := by linarith
+  have := (mul_eq_zero.1 this).resolve_left N.D0.ne'
+  linarith
 
 theorem Known.b2 : b + q * c < 2 := by
   refine lt_of_mul_lt_mul_left (a := p) ?_ N.p0.le
@@ -499,14 +507,14 @@ theorem view_quad (K : Known p q r s b c b' c') : ∃ α β γ, View p q t l a b
   have pb := sub_pos.2 (K.pb N)
   have y : p * -(2 - (b + q * c)) + q * (2 - p * c) = -(p * b' - 2) := by linear_combination N.C1 + N.C2
   have u2 : (2 - p * c) + -(2 - (b + q * c)) + ((2 - p * c) - (2 - (b + q * c))) - b * (2 - p * c) - c * (p * -(2 - (b + q * c)) + q * (2 - p * c)) = 0 := by ring
-  have v2 : 0 < c' * (p * b' - 2) - b' * (2 - p * c) := by
-    refine pos_of_mul_pos_right (a := p * s + q * r) ?_ N.D0.le
+  have v2 : 0 ≤ c' * (p * b' - 2) - b' * (2 - p * c) := by
+    refine nonneg_of_mul_nonneg_right (a := p * s + q * r) ?_ N.D0
     have e1 : (p * s + q * r) * (c' * (p * b' - 2) - b' * (2 - p * c)) = 2 * (b' * (p - r) - (p * s + q * r) * c') := by
       linear_combination b' * (p * (N.D1 + N.D2) - r * (N.C1 + N.C2))
     rw [e1]; linarith [K.W]
   have u0 : b * (2 - p * c) ≤ c * (p * b' - 2) := by
     refine le_of_mul_le_mul_left (a := b') ?_ N.b0'
-    linarith [mul_pos N.b0 v2, mul_nonneg pb.le (sub_nonneg.2 K.P)]
+    linarith [mul_nonneg N.b0.le v2, mul_nonneg pb.le (sub_nonneg.2 K.P)]
   have m1 := mul_nonneg N.b0'.le T
   have m2 := mul_nonneg N.l0.le T
   have m3 := mul_nonneg N.t0 B.le

@@ -44,7 +44,8 @@ theorem bound (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i) + d * (
   have J0 : 0 < J := i0.trans W.iJ
   have j0 : 0 < 1 - i := sub_pos.2 i1
   obtain ⟨R, hR⟩ : ∃ R, (1 - i) * R = f - d * s1 := ⟨(f - d * s1) / (1 - i), mul_div_cancel₀ _ j0.ne'⟩
-  obtain ⟨R1, nR, H, s0, G, N, e1, e2, Vs⟩ := faces W es K hR
+  obtain ⟨R1, nR, H, s0, G, N, e1, e2, Vs0, G0⟩ := faces W es hR
+  have Vs : Values x U V a b m i d f J c k s1 R H s0 G N := ⟨Vs0, G0 K⟩
   have R0 : 0 < R := one_pos.trans R1
   have s1s0 := Vs.ss
   have s11 : s1 < 1 := Vs.ss.trans Vs.s01
