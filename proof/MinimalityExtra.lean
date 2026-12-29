@@ -11922,6 +11922,34 @@ def TricappedWithCapsInTheOtherOrderIsLocallyRupert : Prop :=
     b₁₂ ≤ d₁ → d₃ ≤ 1 → d₃ < 1 ∨ b₁₂ < d₁ →
     ⟪x 3 - x 0, x 5⟫ < ⟪x 3 - x 0, x 6⟫ → IsLocallyRupert (Finset.univ.image x)
 
+/-- **The middle corner high or low in the view along an edge at the hub.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023`
+and `6` on `013`, as in `OuterFacesOfTricappedNoperts`. Look along the edge `03`, and let `h i` be the height of the vertex `i` above the hub `0`,
+that is, the product of `x 3 - x 0` with `x i - x 0`. Let `b₁₂ ≤ d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`, `d₃ ≤ 1`, not both `b₁₂ = d₁` and `d₃ = 1`, and
+`1 ≤ d₁`, `1 ≤ d₂`. The solid is locally Rupert if one of the following holds:
+* `(1 + b₁₃) (h 3 - h 2) ≤ h 3`, that is, the corner `2` is high compared with `3`,
+* `h 3 ≤ (1 + b₂₃) (h 3 - h 2)`, that is, the corner `2` is low compared with `3`, and also `(b₂₁ - d₂) b₃₁ ≤ d₃ b₂₁`.
+
+So in a solid that is not locally Rupert and has `(b₂₁ - d₂) b₃₁ ≤ d₃ b₂₁`, the ratio `h 2 / h 3` lies between `b₂₃ / (1 + b₂₃)` and
+`b₁₃ / (1 + b₁₃)`.
+
+For example, let the hub be the origin, and let the corners `1`, `2`, `3` be the unit vectors, with the caps `4`, `5`, `6` at `(10,15,-3)/25`,
+`(-10,9,6)/15`, `(5,-4,2)/7`. Then `d₁, b₁₂, b₁₃ = 1, 9/10, 3/5`, and `d₂, b₂₁, b₂₃ = 1, 5/4, 1/2`, and `d₃, b₃₁, b₃₂ = 1, 10/3, 5`. Here
+`h 2 = 0` and `h 3 = 1`: the corner `2` is low.
+
+Why: Suppose that the solid is not locally Rupert, and look along views in which the corners `1` and `2` have the same height. There are two such
+views to use. If `2` is high, then in the first view the hub is lower than the cap `6`, and `6` is lower than `1` and `2`. If `2` is low, then
+in the second view the cap `5` is higher than `1` and `2`. In both cases a small turn of the view gives an outline whose heights have only one
+maximum, so the solid is locally Rupert after all. -/
+def TricappedWithMiddleCornerHighOrLowIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    b₁₂ ≤ d₁ → b₁₃ < d₁ → b₂₃ < d₂ → d₃ ≤ 1 → b₁₂ < d₁ ∨ d₃ < 1 → 1 ≤ d₁ → 1 ≤ d₂ →
+    let h := fun i => ⟪x 3 - x 0, x i - x 0⟫
+    (1 + b₁₃) * (h 3 - h 2) ≤ h 3 ∨ (h 3 ≤ (1 + b₂₃) * (h 3 - h 2) ∧ (b₂₁ - d₂) * b₃₁ ≤ d₃ * b₂₁) →
+    IsLocallyRupert (Finset.univ.image x)
+
 /-- **Two corners at the same level, without a condition on the caps.** Let `b₁₂ ≤ d₁`, `b₂₃ ≤ d₂`, `d₃ ≤ 1`, and not both `b₁₂ = d₁` and `d₃ = 1`. If `(w·w - m·w) (l·m - m·w) < (m·m - m·w) (w·w - l·w)`, then the solid is locally Rupert.
 
 If the solid is not locally Rupert, then all four differences are positive. If we choose the unit of length such that `w·w - l·w = 1`, and write `a = l·w - m·w`, `A = l·m - m·w`, `E = m·m - m·w`, then the inequality is `(1 + a) A < E`.

@@ -436,6 +436,7 @@ public import MinimalityExtra.BipyramidShortEdge
 public import MinimalityExtra.BipyramidShortEdgeSharp
 public import MinimalityExtra.OneLabel
 public import MinimalityExtra.TricappedWithOneDeterminantExamples
+public import MinimalityExtra.TricappedCornerHighOrLow
 public import MinimalityExtra.ShownTip
 public import MinimalityExtra.ShownTipCyclic
 public import MinimalityExtra.StretchedShadow
@@ -4138,6 +4139,11 @@ example : MinimalityExtra.BipyramidHasTwoNeighboringQuadrilateralOutlines := Min
 example : MinimalityExtra.TricappedWithCapsInTheOtherOrderIsLocallyRupert := MinimalityExtra.tricappedWithCapsInTheOtherOrderIsLocallyRupert
 /-- info: 'MinimalityExtra.tricappedWithCapsInTheOtherOrderIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithCapsInTheOtherOrderIsLocallyRupert
+
+-- Tricapped tetrahedra: the middle corner high or low in the view along an edge at the hub.
+example : MinimalityExtra.TricappedWithMiddleCornerHighOrLowIsLocallyRupert := MinimalityExtra.tricappedWithMiddleCornerHighOrLowIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithMiddleCornerHighOrLowIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithMiddleCornerHighOrLowIsLocallyRupert
 example : MinimalityExtra.TricappedWithTwoCornersAtOneLevelAndACloseOuterFaceIsLocallyRupert := MinimalityExtra.tricappedWithTwoCornersAtOneLevelAndACloseOuterFaceIsLocallyRupert
 /-- info: 'MinimalityExtra.tricappedWithTwoCornersAtOneLevelAndACloseOuterFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoCornersAtOneLevelAndACloseOuterFaceIsLocallyRupert
