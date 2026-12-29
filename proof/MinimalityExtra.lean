@@ -16244,4 +16244,140 @@ def BipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert : Prop :=
 
 end ApexEdgeBipyramids
 
+section FurtherPentagonBipyramids
+
+/-! ## Bipyramids over a pentagon: translated, limit and far views -/
+
+/-- **A translated view.** A bipyramid over a pentagon: The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
+`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. `H`, `s₀` belong to the face `016` and `s₁`, `R` to the face `015`; `G` to the face `125` and `N` to the face `126`.
+Here `0 < c`, `0 < d`, `i < J < 1`, `(1 - i) k ≤ (1 - J) f`, `i + f ≤ 1 + d`, and
+`J H + c s₀ + k = 1`, `i H - d s₀ + f = 1`, `s₁ (c (1 - i) + d (1 - J)) = (1 - J) f - (1 - i) k`, `(1 - i) R = f - d s₁`, `G (b f - d m) = b (1 - i) - d (a - 1)`,
+`N (i b - d) = b (1 - f) + d (m - a)`. Let `u = (m G + 1 - a) / b`, `v = (N + m - a) / b`, `F = (1 - J - c) / k`, `I = (1 - c - k) / J`. Suppose that `v < 0` and that there are
+numbers `η > 0`, `h` and `t` with `0 < 1 - h + η`,
+`0 < 1 - u h + G η`, `1 - h + F η < 0`, `H - s₀ h + η < 0`, `N - v h + η < 0`, `(m / b) h < η` (the view `p - h e + η g`),
+`1 + u (t - h) + G η < 0`, `0 < 1 + t - h + F η`, `0 < H + s₀ (t - h) + η`, `0 < I + t - h + η` (the view `p + (t - h) e + η g`), and that either
+`s₁ (1 + d - i - f) t < (i + f - 1 - d s₁) (1 - h + η)`, or `1 ≤ f` and `s₁ (1 + d - i - f) t < (R - 1) (1 - h + η)`.
+Then every image of the solid under a linear bijection is locally Rupert.
+Examples: `J = 477/512`, `c = 39/16`, `k = 81/4096`, `i = 333/512`, `d = 427/64`, `f = 189/32`, `a = 12`, `b = 179/16`, `m = 35/4`, `h = 0`, `η = 3/200`, `t = 2`;
+`J = .7109`, `c = 2.3281`, `k = .1089`, `i = .6543`, `d = 2.8906`, `f = 2.1641`, `a = 21.25`, `b = 16.3125`, `m = 12.0312`, `h = .06`, `η = .053`, `t = 2.1`.
+
+Why: Suppose that the solid is not locally Rupert, and let `w = p - h e + η g` and `y = w + t e`. In the view `w` the diagonal from `1` to `5` is in front of the one from `0` to `2`; a combination of
+the
+two rows is `w·e ≤ s₁ w·g`. In the view `y` the diagonal from `5` to `6` is in front of the one from `1` to `4`; this gives `(i + f - 1) y·g ≤ d y·e`. The view `e` gives `e·e ≤ p·e` and
+`e·e ≤ e·g`, so `w·e ≥ (1 - h + η) e·e`. Since `y - w = t e`, this contradicts the first inequality on `t`. For the second one two rows are used by themselves: `5` is higher than `0` in the view `w`,
+and `6` is higher than `1` in the view `y`. No property of the lengths is used. -/
+def BipyramidWithATranslatedViewIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 R G N h η t : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → (1 - i) * R = f - d * s1 →
+    G * (b * f - d * m) = b * (1 - i) - d * (a - 1) → N * (i * b - d) = b * (1 - f) + d * (m - a) →
+    (1 - i) * k ≤ (1 - J) * f → i + f ≤ 1 + d → (N + m - a) / b < 0 →
+    0 < η → 0 < 1 - h + η → 0 < 1 - (m * G + 1 - a) / b * h + G * η → 1 - h + (1 - J - c) / k * η < 0 → H - s0 * h + η < 0 → N - (N + m - a) / b * h + η < 0 → m / b * h < η →
+    1 + (m * G + 1 - a) / b * (t - h) + G * η < 0 → 0 < 1 + t - h + (1 - J - c) / k * η → 0 < H + s0 * (t - h) + η → 0 < (1 - c - k) / J + t - h + η →
+    (s1 * (1 + d - i - f) * t < (i + f - 1 - d * s1) * (1 - h + η) ∨ 1 ≤ f ∧ s1 * (1 + d - i - f) * t < (R - 1) * (1 - h + η)) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **Two limit views and a square.** A bipyramid over a pentagon: The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (y 2 - y 3) + b e - m g`,
+`y 0 - y 3 = J p + c e + k g`, `y 1 - y 3 = i p - d e + f g`. `H`, `s₀` belong to the face `016` and `s₁` to the face `015`; `G` to the face `125` and `N` to the face `126`.
+Here `0 < c`, `0 < d`, `i < J < 1`, `(1 - i) k ≤ (1 - J) f`, and
+`J H + c s₀ + k = 1`, `i H - d s₀ + f = 1`, `s₁ (c (1 - i) + d (1 - J)) = (1 - J) f - (1 - i) k`, `(1 - i) R = f - d s₁`, `G (b f - d m) = b (1 - i) - d (a - 1)`,
+`N (i b - d) = b (1 - f) + d (m - a)`. Suppose that `1 ≤ J + c`, `1 < c + k`, `m ≤ b`, and let `δ = (J + c - 1) / k`, `I = (1 - c - k) / J`, `u = (m G + 1 - a) / b`, `v = (N + m - a) / b`.
+The views are given by numbers `x₀ ≥ 0`, `z₀`, `t > 0` and `l`:
+`b z₀ ≤ m`, `R x₀ + s₁ < z₀`, `1 + I x₀ ≤ z₀` (the view `e + x₀ p - z₀ g`), `1 + I l = m / b`, `R l + s₁ < m / b` (the view `e + l p - (m / b) g`),
+`0 < t + u`, `0 < N t + v`, `0 < 1 + I t` (the view `e + t p`), `0 < G + u δ`, `0 < 1 + v δ` (the view `g + δ e`).
+Let `x = x₀ / (1 + δ z₀)`, `z = z₀ / (1 + δ z₀)`, `K = 1 + δ m / b + l`, `σ = (1 + t) l / K`, `τ = (1 + t) (1 / (1 + δ) - (m / b) / K)`, `B = a - 1 + b + m δ`, and suppose that for some `μ ≥ 0`, with
+`W = (k / J) (1 + x) - μ τ`: `μ (1 + σ) ≤ 1 + x`, `0 ≤ x - t + μ (t - σ)`, `(k / J) z B < W m` and `(k / J + z - μ / (1 + δ)) B ≤ W (b + m δ)`.
+Then every image of the solid under a linear bijection is locally Rupert. The faces `023` and `045` may be parallel (`J + c = 1`, `δ = 0`).
+Example: `J = 23/64`, `c = 343/512`, `k = 311/512`, `i = 115/512`, `d = 13/128`, `f = 405/512`, `a = 61/32`, `b = 267/256`, `m = 231/256`, `x₀ = 13/25`, `z₀ = 301/500`, `t = 4/25`, `μ = 6/5`.
+
+Why: Suppose that the solid is not locally Rupert, and let `h = g + δ e`. In the view `e + l p - (m / b) g` the vertex `5` is higher than `3`, so `p·(that view) ≥ 0`.
+In the view `e + x₀ p - z₀ g` the diagonal from `4` to `5` is in front of the one from `0` to `3`: The vertex `4` is higher than `0`. The view `e + t p` gives that `6` is higher than `4` and
+`5` is higher than `4`. The view `h` gives that `5` is higher than `4` and than `2`. Together with `|p - e|² ≥ 0`, which absorbs the multiplier `μ`, these are linear in
+`p·h` and `(p - e)·h` and contradict the last two inequalities. -/
+def BipyramidWithTwoLimitViewsAndASquareIsLocallyRupert : Prop :=
+  ∀ (y : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 R G N δ x0 z0 t l x z σ τ μ : ℝ),
+    IsOuterNormal y {0, 1, 5} (U 0) → IsOuterNormal y {1, 2, 5} (U 1) → IsOuterNormal y {2, 3, 5} (U 2) → IsOuterNormal y {3, 4, 5} (U 3) → IsOuterNormal y {0, 4, 5} (U 4) →
+    IsOuterNormal y {0, 1, 6} (V 0) → IsOuterNormal y {1, 2, 6} (V 1) → IsOuterNormal y {2, 3, 6} (V 2) → IsOuterNormal y {3, 4, 6} (V 3) → IsOuterNormal y {0, 4, 6} (V 4) →
+    y 5 - y 3 = a • (y 2 - y 3) + b • (y 4 - y 3) - m • (y 6 - y 3) → y 0 - y 3 = J • (y 5 - y 3) + c • (y 4 - y 3) + k • (y 6 - y 3) →
+    y 1 - y 3 = i • (y 5 - y 3) - d • (y 4 - y 3) + f • (y 6 - y 3) → 0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → (1 - i) * R = f - d * s1 →
+    G * (b * f - d * m) = b * (1 - i) - d * (a - 1) → N * (i * b - d) = b * (1 - f) + d * (m - a) →
+    (1 - i) * k ≤ (1 - J) * f → 1 ≤ J + c → 1 < c + k → m ≤ b → δ * k = J + c - 1 →
+    0 ≤ x0 → b * z0 ≤ m → R * x0 + s1 < z0 → 1 + (1 - c - k) / J * x0 ≤ z0 →
+    1 + (1 - c - k) / J * l = m / b → R * l + s1 < m / b →
+    0 < t → 0 < t + (m * G + 1 - a) / b → 0 < N * t + (N + m - a) / b → 0 < 1 + (1 - c - k) / J * t →
+    0 < G + (m * G + 1 - a) / b * δ → 0 < 1 + (N + m - a) / b * δ →
+    x * (1 + δ * z0) = x0 → z * (1 + δ * z0) = z0 → σ * (1 + m / b * δ + l) = (1 + t) * l → τ = (1 + t) * (1 / (1 + δ) - m / b / (1 + m / b * δ + l)) →
+    0 ≤ μ → μ * (1 + σ) ≤ 1 + x → 0 ≤ x - t + μ * (t - σ) →
+    k / J * z * (a - 1 + b + m * δ) < (k / J * (1 + x) - μ * τ) * m →
+    (k / J + z - μ / (1 + δ)) * (a - 1 + b + m * δ) ≤ (k / J * (1 + x) - μ * τ) * (b + m * δ) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (y j))
+
+/-- **A far view along an apex edge.** A bipyramid over a pentagon: The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
+`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. `H`, `s₀` belong to the face `016` and `s₁` to the face `015`:
+`J H + c s₀ + k = 1`, `i H - d s₀ + f = 1`, `s₁ (c (1 - i) + d (1 - J)) = (1 - J) f - (1 - i) k`.
+Suppose that `0 < c`, `0 < d`, `i < J < 1`, `0 < s₁`, `b s₁ < m`, and that
+`b (J + k - 1) < c (a - 1 - m)`, `(1 - i) m < (a - 1) f`, `1 - f < i (a - m)`, `i + f ≤ 1 + d`.
+Suppose that the view `p - b e + m g` has its signs, that is, `1 - b + m (1 - J - c) / k < 0`, `b s₀ < H + m` and `(1 - c - k) / J + m < b`,
+and that `z > 0` is so large that the view `p - b e - z g` has its signs, that is,
+`R - b s₁ < z` with `R = (f - d s₁) / (1 - i)`, `a < (m + z) G` with `G = (b (1 - i) - d (a - 1)) / (b f - d m)`, `H - b s₀ < z` and `1 - b - z (1 - J - c) / k < 0`.
+(So `b > 1` and `G > 0`.) If `b s₀ + m (a - m) / (z + 2 m - a) < f / (1 - i + d)`, then every image of the solid under a linear bijection is locally Rupert.
+
+Example: `J = 315/1024`, `c = 359/512`, `k = 171/256`, `i = 253/2048`, `d = 327/1024`, `f = 473/512`, `a = 185/64`, `b = 335/128`, `m = 441/256`, `z = 10`.
+
+Why: Suppose that the solid is not locally Rupert, and let `X`, `S` be `p·g`, `e·g` divided by `g·g`. In the view `p - b e + m g` the diagonal from `5` to `6` is in front of the one from `0` to `2`,
+so `6` is at least as high as `2`. In the view `p - b e - z g` the diagonal from `3` to `5` is in front of the one from `2` to `4`, so `5` and `3` are at least as high as `4`.
+The three comparisons give `(z + 2 m - a) (X - b S) ≤ m (a - m)`. The view `e` gives `e·e ≤ p·e` and `f e·g ≤ (1 - i) p·e + d e·e`, and the heights at the edge `36` give `s₁ ≤ S ≤ s₀`
+and `p·e ≤ S p·g`. So `f ≤ (1 - i + d) X`, while `X ≤ b s₀ + m (a - m) / (z + 2 m - a)`. -/
+def BipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 z : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → 0 < s1 → b * s1 < m →
+    b * (J + k - 1) < c * (a - 1 - m) → (1 - i) * m < (a - 1) * f → 1 - f < i * (a - m) → i + f ≤ 1 + d →
+    1 - b + (1 - J - c) / k * m < 0 → b * s0 < H + m → (1 - c - k) / J + m < b →
+    0 < z → (f - d * s1) / (1 - i) - b * s1 < z → a < (m + z) * ((b * (1 - i) - d * (a - 1)) / (b * f - d * m)) → H - b * s0 < z →
+    1 - b - (1 - J - c) / k * z < 0 → b * s0 + m * (a - m) / (z + 2 * m - a) < f / (1 - i + d) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+end FurtherPentagonBipyramids
+
+section CappedOctahedraWithOnlyGlobalPassages
+
+/-! ## Octahedra with one cap: locally Rupert, or in the family of the Septopert? -/
+
+/-- `V` is similar to a solid with the threefold symmetry of the Septopert: the seven points `(a, b, b)`, `(b, a, b)`, `(b, b, a)`, `(c, d, d)`, `(d, c, d)`,
+`(d, d, c)` and `(e, e, e)`, for some real numbers `a`, `b`, `c`, `d`, `e`. These points are moved by an isometry. A scaling needs no extra number, since it
+scales the five numbers. No conditions on the five numbers are imposed, so the family also contains solids with other faces than the Septopert. -/
+def IsSimilarToAThreefoldSolid (V : Finset ℝ³) : Prop :=
+  ∃ (a b c d e : ℝ) (g : ℝ³ ≃ᵃⁱ[ℝ] ℝ³),
+    V = Finset.univ.image fun i => g ((![!₂[a, b, b], !₂[b, a, b], !₂[b, b, a], !₂[c, d, d], !₂[d, c, d], !₂[d, d, c], !₂[e, e, e]] : Fin 7 → ℝ³) i)
+
+/-- **Octahedra with one cap that are Rupert only by global passages, away from the threefold family.** Take the seven points of `Strict7SeptIsRupert`. Every solid
+whose vertices are close enough to these points is an octahedron with one cap, is not similar to a solid with the threefold symmetry
+(`IsSimilarToAThreefoldSolid`), is Rupert, and is not locally Rupert: It has passages, but none close to the position where both copies are turned the same
+way. This is `Strict7SeptHasOnlyGlobalPassages` with the type of the solid and its distance from the family added. -/
+def CappedOctahedraWithOnlyGlobalPassagesOutsideTheThreefoldFamily : Prop :=
+  ∃ ε : ℝ, 0 < ε ∧ ∀ w : Fin 7 → ℝ³,
+    (∀ i, ‖w i - (![!₂[-112/125, 157/500, 311/1000], !₂[157/500, -179/200, 39/125], !₂[63/200, 31/100, -897/1000], !₂[331/500, 47/1000, 11/200], !₂[1/25, 329/500, 29/500], !₂[11/250, 53/1000, 327/500], !₂[-477/1000, -487/1000, -123/250]] : Fin 7 → ℝ³) i‖ < ε) →
+    IsCappedOctahedron (Finset.univ.image w) ∧ ¬ IsSimilarToAThreefoldSolid (Finset.univ.image w) ∧
+      IsRupert (Finset.univ.image w) ∧ ¬ IsLocallyRupert (Finset.univ.image w)
+
+/-- **"Locally Rupert, or in the threefold family" is false for octahedra with one cap.** The Septopert has this type. One could hope that every other solid of
+the type has a passage close to the trivial position, unless it has the symmetry of the Septopert. This is not so
+(`CappedOctahedraWithOnlyGlobalPassagesOutsideTheThreefoldFamily`). So a proof that every Nopert of this type is in the family cannot use local passages
+only. It is open whether there is such a Nopert outside the family: The solids here are Rupert. -/
+def NotEveryCappedOctahedronIsLocallyRupertOrThreefold : Prop :=
+  ¬ ∀ V : Finset ℝ³, IsCappedOctahedron V → IsLocallyRupert V ∨ IsSimilarToAThreefoldSolid V
+
+end CappedOctahedraWithOnlyGlobalPassages
+
 end MinimalityExtra

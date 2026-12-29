@@ -439,6 +439,10 @@ public import MinimalityExtra.BipyramidWithTheApexEdgeHeightsAndTwoViews
 public import MinimalityExtra.BipyramidWithApexEdgeHeights
 public import MinimalityExtra.BipyramidWithABoundedApexEdge
 public import MinimalityExtra.BipyramidWithHeightsAtBothApexEdges
+public import MinimalityExtra.BipyramidWithATranslatedView
+public import MinimalityExtra.BipyramidWithTwoLimitViewsAndASquare
+public import MinimalityExtra.BipyramidWithAFarViewAlongAnApexEdge
+public import MinimalityExtra.CappedOctahedraWithOnlyGlobalPassages
 public import MinimalityExtra.ThreeBalancedParallelFaces
 public import MinimalityExtra.ViewPushedAlongTheApexDirection
 public import MinimalityExtra.SideParallelToTwoFacesSmall
@@ -5317,3 +5321,28 @@ example : MinimalityExtra.BipyramidWithHeightsAtBothApexEdgesOfAVertexIsLocallyR
 example : MinimalityExtra.BipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert := MinimalityExtra.bipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert
 /-- info: 'MinimalityExtra.bipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert
+
+-- A bipyramid over a pentagon: A translated view.
+example : MinimalityExtra.BipyramidWithATranslatedViewIsLocallyRupert := MinimalityExtra.bipyramidWithATranslatedViewIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithATranslatedViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithATranslatedViewIsLocallyRupert
+
+-- Two limit views and a square.
+example : MinimalityExtra.BipyramidWithTwoLimitViewsAndASquareIsLocallyRupert := MinimalityExtra.bipyramidWithTwoLimitViewsAndASquareIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoLimitViewsAndASquareIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoLimitViewsAndASquareIsLocallyRupert
+
+-- A far view along an apex edge.
+example : MinimalityExtra.BipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert
+
+-- Octahedra with one cap with only global passages, outside the threefold family.
+example : MinimalityExtra.CappedOctahedraWithOnlyGlobalPassagesOutsideTheThreefoldFamily := MinimalityExtra.cappedOctahedraWithOnlyGlobalPassagesOutsideTheThreefoldFamily
+/-- info: 'MinimalityExtra.cappedOctahedraWithOnlyGlobalPassagesOutsideTheThreefoldFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedraWithOnlyGlobalPassagesOutsideTheThreefoldFamily
+
+-- So "locally Rupert or in the family" is false for them.
+example : MinimalityExtra.NotEveryCappedOctahedronIsLocallyRupertOrThreefold := MinimalityExtra.notEveryCappedOctahedronIsLocallyRupertOrThreefold
+/-- info: 'MinimalityExtra.notEveryCappedOctahedronIsLocallyRupertOrThreefold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.notEveryCappedOctahedronIsLocallyRupertOrThreefold
