@@ -434,6 +434,11 @@ public import MinimalityExtra.BipyramidWithAShortPentagonCancellation
 public import MinimalityExtra.BoxNearLocallyRupert
 public import MinimalityExtra.OneWrongSignCapSplit
 public import MinimalityExtra.BipyramidSqueezedByTwoLabels
+public import MinimalityExtra.BipyramidWithAFacePlaneSlope
+public import MinimalityExtra.BipyramidWithTheApexEdgeHeightsAndTwoViews
+public import MinimalityExtra.BipyramidWithApexEdgeHeights
+public import MinimalityExtra.BipyramidWithABoundedApexEdge
+public import MinimalityExtra.BipyramidWithHeightsAtBothApexEdges
 public import MinimalityExtra.ThreeBalancedParallelFaces
 public import MinimalityExtra.ViewPushedAlongTheApexDirection
 public import MinimalityExtra.SideParallelToTwoFacesSmall
@@ -5267,3 +5272,48 @@ example : MinimalityExtra.BipyramidWithTwoLabelsAndTheViewBCDEQIsLocallyRupert :
 example : MinimalityExtra.BipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert := MinimalityExtra.bipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert
 /-- info: 'MinimalityExtra.bipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert
+
+-- A bipyramid over a pentagon: two slopes along a face plane.
+example : MinimalityExtra.BipyramidWithAFacePlaneSlopeIsLocallyRupert := MinimalityExtra.bipyramidWithAFacePlaneSlopeIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAFacePlaneSlopeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAFacePlaneSlopeIsLocallyRupert
+
+-- The same with two outlines.
+example : MinimalityExtra.BipyramidWithTwoSlopesAlongAFacePlaneIsLocallyRupert := MinimalityExtra.bipyramidWithTwoSlopesAlongAFacePlaneIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoSlopesAlongAFacePlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoSlopesAlongAFacePlaneIsLocallyRupert
+
+-- The heights along an apex edge and two views.
+example : MinimalityExtra.BipyramidWithTheApexEdgeHeightsAndTwoViewsIsLocallyRupert := MinimalityExtra.bipyramidWithTheApexEdgeHeightsAndTwoViewsIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTheApexEdgeHeightsAndTwoViewsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTheApexEdgeHeightsAndTwoViewsIsLocallyRupert
+
+-- A low ceiling at an apex edge.
+example : MinimalityExtra.BipyramidWithALowCeilingAtAnApexEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithALowCeilingAtAnApexEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithALowCeilingAtAnApexEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithALowCeilingAtAnApexEdgeIsLocallyRupert
+
+-- The heights of both apex edges.
+example : MinimalityExtra.BipyramidWithTheHeightsOfBothApexEdgesIsLocallyRupert := MinimalityExtra.bipyramidWithTheHeightsOfBothApexEdgesIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTheHeightsOfBothApexEdgesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTheHeightsOfBothApexEdgesIsLocallyRupert
+
+-- A height at an apex edge and a view tilted from a ring edge.
+example : MinimalityExtra.BipyramidWithAHeightAtAnApexEdgeAndAViewTiltedFromARingEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithAHeightAtAnApexEdgeAndAViewTiltedFromARingEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAHeightAtAnApexEdgeAndAViewTiltedFromARingEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAHeightAtAnApexEdgeAndAViewTiltedFromARingEdgeIsLocallyRupert
+
+-- A bounded apex edge.
+example : MinimalityExtra.BipyramidWithABoundedApexEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithABoundedApexEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithABoundedApexEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithABoundedApexEdgeIsLocallyRupert
+
+-- The heights at both apex edges of one vertex.
+example : MinimalityExtra.BipyramidWithHeightsAtBothApexEdgesOfAVertexIsLocallyRupert := MinimalityExtra.bipyramidWithHeightsAtBothApexEdgesOfAVertexIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithHeightsAtBothApexEdgesOfAVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithHeightsAtBothApexEdgesOfAVertexIsLocallyRupert
+
+-- The same with `c + k = 1` allowed.
+example : MinimalityExtra.BipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert := MinimalityExtra.bipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert

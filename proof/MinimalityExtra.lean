@@ -16001,4 +16001,247 @@ def BipyramidWithTwoLabelsAndTheViewAQCDEIsLocallyRupert : Prop :=
 
 end CapSplitAndSqueeze
 
+section ApexEdgeBipyramids
+
+open scoped RealInnerProductSpace
+
+/-! ## Bipyramids over a pentagon: apex edges and slopes along a face plane -/
+
+/-- **Two slopes along a face plane.** A bipyramid over a pentagon: The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The nine letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
+`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. Here `0 < c`, `0 < d`, `i < J < 1`, and the letters `N`, `H`, `s₀` are given by
+`N (i b - d) = b (1 - f) + d (m - a)`, `i H - d s₀ + f = 1`, `J H + c s₀ + k = 1`. Let `r = m / b`, and let `s`, `l`, `L` be numbers such that
+* `(1 - i) k ≤ (1 - J) f`, `i + f ≤ 1 + d`, `m (1 - i) < (a - 1) f` and `N + m < a`;
+* `s₀ < s < r`, `1 ≤ c + k`, `k + c r ≤ 1` and `b s (1 - J - c) < k (b - 1)`;
+* `0 ≤ l < L`, `a < N (b l + 1)`, `r < H l + s₀` and `r < 1 + ((1 - c - k) / J) L`;
+* `c ≤ b (J + (c + k - 1) + s (1 - k - c r) / r)`;
+* `(s (c - c s - (1 - k) (1 - s / r) - c / b) + (1 - k) / b + (1 - k) s l / r) (l / (r (L - l) (1 - s))) + (1 - k) s l / r² < J`. This holds if `L` is much larger than `l` and `J` is not small.
+Then every image of the solid under a linear bijection is locally Rupert. No view has to be checked: All outlines which are used exist under these inequalities.
+Example: `a = 57`, `b = 60`, `m = 56`, `i = 8 / 17`, `d = 17 / 30`, `f = 13 / 24`, `J = 11 / 12`, `c = 14 / 15`, `k = 2 / 29`, with `s = 1 / 20`, `l = 6 / 5`, `L = 11 / 5`.
+
+Why: Suppose that the solid is not locally Rupert. In a quadrilateral outline the diagonal in front is higher than the other one. (1) The views with the outline `0 5 3 6` near `e - s g` and `e - r g`
+bound `p·(e - s g)` and `p·(e - r g)` from one side. (2) The plane of the face `2 3 5` consists of the views `e + t p - r g`; there the outline `2 3 4 6` exists for `t = l` and `t = L`. The difference
+`e·v - g·v` of such a view `v` is linear in `t`; it is at most `l |p|² / m` at `t = l` and it is not negative at `t = L`. So the interval `L - l` bounds `p·g` by a small multiple of `|p|²`.
+(3) The view `e - p / b - s g` and the view `e` then give `J |p|² / b` at most a smaller multiple of `|p|²`. -/
+def BipyramidWithAFacePlaneSlopeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k N H s0 r s l L : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    N * (i * b - d) = b * (1 - f) + d * (m - a) → i * H - d * s0 + f = 1 → J * H + c * s0 + k = 1 → r * b = m →
+    (1 - i) * k ≤ (1 - J) * f → i + f ≤ 1 + d → m * (1 - i) < (a - 1) * f → N + m < a →
+    s0 < s → s < r → 1 ≤ c + k → k + c * r ≤ 1 → b * s * (1 - J - c) < k * (b - 1) →
+    0 ≤ l → a < N * (b * l + 1) → r < H * l + s0 → l < L → r < 1 + (1 - c - k) / J * L →
+    c ≤ b * (J + (c + k - 1) + s * (1 - k - c * r) / r) →
+    (s * (c - c * s - (1 - k) * (1 - s / r) - c / b) + (1 - k) / b + (1 - k) * s * l / r) * (l / (r * (L - l) * (1 - s))) + (1 - k) * s * l / r ^ 2 < J →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **Two slopes along a face plane, with two outlines.** The solid and the letters are those of `BipyramidWithAFacePlaneSlopeIsLocallyRupert`. The view `e` is not used, so `i + f ≤ 1 + d`, `m (1 - i) < (a - 1) f`
+and `N + m < a` are not needed; `s ≤ r` is enough, and `k + c r ≤ 1` is written `k + c r + t = 1` with `0 ≤ t ≤ J`. Instead there are two inequalities: `(1 - c / b) t² ≤ (t + c (r - s)) (J - c l)` and
+`t ((r - s) (J - t) + ((1 - t) t + c (r - s)) / b) (l / (r (L - l) (1 - s))) < (t + c (r - s)) (J - c l) - t² J`, in which `l / (r (L - l) (1 - s))` is the bound of `p·g` in units of `|p|² / b`. The second condition on `b` is asked at both views `s` and `r`.
+Example: the shape above, with `s = 1 / 20`, `l = 24 / 25`, `L = 12`.
+
+Why: The bound of `p·g` is the one of `BipyramidWithAFacePlaneSlopeIsLocallyRupert`. Then the views `e - p / b - r g`, `e - p / b - s g` and `e - s g` with the outline `0 5 3 6`, together with the row of the vertex `2`
+in the view `e + l p - r g`, leave a positive multiple of `|p|²` below a multiple of `p·g`. -/
+def BipyramidWithTwoSlopesAlongAFacePlaneIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k N H s0 r s l L t : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    N * (i * b - d) = b * (1 - f) + d * (m - a) → i * H - d * s0 + f = 1 → J * H + c * s0 + k = 1 → r * b = m →
+    (1 - i) * k ≤ (1 - J) * f → s0 < s → s ≤ r → 1 ≤ c + k → b * s * (1 - J - c) < k * (b - 1) → b * r * (1 - J - c) < k * (b - 1) →
+    0 ≤ l → a < N * (b * l + 1) → r < H * l + s0 → l < L → r < 1 + (1 - c - k) / J * L →
+    k + c * r + t = 1 → 0 ≤ t → t ≤ J → (1 - c / b) * t ^ 2 ≤ (t + c * (r - s)) * (J - c * l) →
+    t * ((r - s) * (J - t) + ((1 - t) * t + c * (r - s)) / b) * (l / (r * (L - l) * (1 - s))) < (t + c * (r - s)) * (J - c * l) - t ^ 2 * J →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **The heights along the apex edge and two views.** A bipyramid over a pentagon: The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The nine letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
+`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. Here `0 < c`, `0 < d`, `i < J < 1`, and the numbers `H`, `s₀`, `s₁` are given by
+`J H + c s₀ + k = 1`, `i H - d s₀ + f = 1`, `s₁ (c (1 - i) + d (1 - J)) = (1 - J) f - (1 - i) k`. Suppose that
+* `0 < s₁`, `b s₁ < m` and `0 < b (1 - i) - d (a - 1)`;
+* `b < 1`, `1 ≤ a`, `b s₀ < H`, `1 - c - k < b J` and `m < a - 1 + b`;
+* `(a - 1) f ≤ (1 - i) m`, `1 - f < i (a - m)` and `1 + d ≤ i + f`;
+* `i b - d < b (1 - f) < d`.
+Then every image of the solid under a linear bijection is locally Rupert.
+Example: `a = 7 / 6`, `b = 2 / 7`, `m = 3 / 11`, `i = 1 / 3`, `d = 1 / 11`, `f = 8 / 9`, `J = 2 / 3`, `c = 9 / 11`, `k = 1 / 5`.
+
+Why: Suppose that the solid is not locally Rupert. Let `X`, `S` be the coordinates of `5` and `4` along the edge from `3` to `6`. The theorem of the heights along an apex edge gives `(a - 1) X ≤ m - b S`,
+`0 < S` and `p·e ≤ S X |g|²`. The view `p - b e` has the outline `0 6 3 4`, or is a limit of such views, and there the diagonal from `0` to `3` is in front: so `X ≤ b S`, and then `a X ≤ m`.
+The view `e` is a limit of views with the outline `1 2 5 4 6`. With `ρ = max 0 (1 - f - m l)`, where `l = (i + f - d - 1) / (a - 1 + b - m)`, the direction `(x 1 - x 6) + ρ (x 6 - x 2)` turns no corner the other
+way, so its height in this view is not negative. With the Cauchy-Schwarz inequality `|e|² ≥ S² |g|²` this is `0 ≤ α X - d' S - γ` with `α = i - ρ / a`, `d' = d - b ρ / a` and `γ = 1 - f - ρ + m ρ / a`.
+But `α - d' / b = i - d / b` is less than `1 - f`, and `γ ≥ m (1 - f) / a`: the right side is negative. -/
+def BipyramidWithTheApexEdgeHeightsAndTwoViewsIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k →
+    0 < s1 → b * s1 < m → 0 < b * (1 - i) - d * (a - 1) →
+    b < 1 → 1 ≤ a → b * s0 < H → 1 - c - k < b * J → m < a - 1 + b →
+    (a - 1) * f ≤ (1 - i) * m → 1 - f < i * (a - m) → 1 + d ≤ i + f → i * b - d < b * (1 - f) → b * (1 - f) < d →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- There is a bound `u` for the height of `4` along the edge `36`: the number `s₀`, or a number from the point `(t, s₀ - H t)` of the wall of the face `016`. -/
+def CeilingAtAnApexEdge (a b m J c k H s0 U : ℝ) : Prop :=
+  s0 ≤ U ∨ ∃ t : ℝ, 0 < t ∧ t ≤ 1 ∧ b * t ≤ 1 ∧ H * t ≤ s0 ∧ b * (s0 - H * t) < m ∧ (1 - c - k) / J * t + (s0 - H * t) < 1 ∧ 1 ≤ J + c ∧ 1 ≤ a ∧
+    t * m + (a - 1) * (s0 - H * t) ≤ (a - 1 + b * t) * U
+
+/-- **A low ceiling at an apex edge.** A bipyramid over a pentagon: The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`, `x 0 - x 3 = J p + c e + k g`,
+`x 1 - x 3 = i p - d e + f g`. The numbers `H`, `s₀` belong to the face `016`, `s₁` to the face `015`:
+`J H + c s₀ + k = 1`, `i H - d s₀ + f = 1`, `s₁ (c (1 - i) + d (1 - J)) = (1 - J) f - (1 - i) k`. Suppose that `0 < c`, `0 < d`, `i < J < 1`, `0 < s₁`, `b s₁ < m`,
+`1 - f - i (a - m) < (i b - d) s₁`, and that `K = b (1 - i) - d (a - 1)` is positive. The number `u` is a bound of the height of `4` along the edge `36`
+(`CeilingAtAnApexEdge`: `s₀`, or a number from a point `t` of the wall of the face `016`), and `u < s₁`. Then the solid is locally Rupert, for all lengths and angles.
+Example: `J = 2/3`, `c = 1`, `k = 1/3`, `i = 1/2`, `d = 1/3`, `f = 4/5`, `a = 5`, `b = 3`, `m = 1`, `H = 38/65`, `s₀ = 18/65`, `s₁ = 9/55`, `t = 1/3`, `u = 43/325`.
+
+Why: In the view `e - t p - (s₀ - H t) g` with the outline `0 5 3 6` the edge `30` is in front of `56`: The height of `4` along `36` is at most `t X + s₀ - H t`, where `X` is the height of `5`.
+The heights at the edge `36` give `(a - 1) X ≤ m - b S` and `s₁ ≤ S` for this height `S` of `4`. -/
+def BipyramidWithALowCeilingAtAnApexEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 u : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → 0 < s1 → b * s1 < m →
+    1 - f - i * (a - m) < (i * b - d) * s1 → 0 < b * (1 - i) - d * (a - 1) → CeilingAtAnApexEdge a b m J c k H s0 u → u < s1 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **The heights of both apex edges.** The solid, the letters and the conditions up to `K > 0` are those of `BipyramidWithALowCeilingAtAnApexEdgeIsLocallyRupert`. Moreover `N` is the letter of the face `126`, `N (i b - d) = b (1 - f) + d (m - a)`,
+and it is positive; `R` belongs to the face `015`, `(1 - i) R = f - d s₁`; and `u` is a bound of the height of `4` along `36` as before. Suppose that `b s₁ < R` and `(R - b s₁) u < (a - m) s₁`, or that
+`R ≤ b s₁` and `R - b s₁ < a - m`. Then the solid is locally Rupert, for all lengths and angles.
+Example of the first case: `J = 2/3`, `c = 7/6`, `k = 1/3`, `i = 6/11`, `d = 1/4`, `f = 3/4`, `a = 7/3`, `b = 3`, `m = 1`, `H = 121/212`, `s₀ = 13/53`, `s₁ = 13/81`, `N = 55/183`,
+`R = 253/162`, `u = 194/1113` (from `t = 1/3`; here `u = s₀` is not enough). Example of the second case: `J = 2/3`, `c = 1/2`, `k = 1/4`, `i = 1/2`, `d = f = 1`, `a = 3`, `b = 8`, `m = 4`, `H = 9/11`,
+`s₀ = 9/22`, `s₁ = 5/14`, `N = 1/3`, `R = 9/7`, `u = s₀`.
+
+Why: In the view `e - t p - (s₁ - R t) g` of the face `015`, with the outline `1 5 3 6`, the point `5` is not below `3`: Here `t = s₁ / R` in the first case and `t = 1 / b` in the second one.
+In the view along the edge `35` the point `2` is not below `6`. With the bound of the height of `4` these two comparisons contradict each other. -/
+def BipyramidWithTheHeightsOfBothApexEdgesIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 N R u : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → 0 < s1 → b * s1 < m →
+    1 - f - i * (a - m) < (i * b - d) * s1 → 0 < b * (1 - i) - d * (a - 1) → N * (i * b - d) = b * (1 - f) + d * (m - a) → 0 < N → (1 - i) * R = f - d * s1 →
+    CeilingAtAnApexEdge a b m J c k H s0 u → (b * s1 < R ∧ (R - b * s1) * u < (a - m) * s1) ∨ (R ≤ b * s1 ∧ R - b * s1 < a - m) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **A height at an apex edge and a view tilted from a ring edge.** The solid, the letters and the conditions up to `K > 0` are those of `BipyramidWithALowCeilingAtAnApexEdgeIsLocallyRupert`, and `u` is a bound of the height of `4` along `36`.
+Moreover `i + f ≤ 1 + d`, `m (1 - i) < (a - 1) f` and `N + m < a`, where `N` is the letter of the face `126`. There is a number `y ≥ 0` with `(m G + 1 - a) / b + G y < 0`, `(N + m - a) / b + y < 0` and
+`0 < 1 + y (1 - J - c) / k`, where `G (b f - d m) = K`. Finally `((1 - i + d) s + (1 - i) y) (m - b s) + (a - 1) d y s < (a - 1) f (s + y)` for all `s` with `s₁ ≤ s ≤ u`. Then the solid is locally Rupert,
+for all lengths and angles. Example: `J = 1/2`, `c = 1`, `k = 1/2`, `i = 1/3`, `d = 2`, `f = 3/2`, `a = 3`, `b = 7`, `m = 2`,
+`H = 3/8`, `s₀ = u = 5/16`, `s₁ = 1/4`, `N = -33/2`, `G = 4/39`, `y = 1/2`.
+
+The case `y = 0`, `u = s₀` needs no tilted view: There the conditions on `y` hold by themselves, and the last one follows from `(1 - i + d) (m - b s₁) < (a - 1) f`.
+
+Why: The views `e` and `e + y g` have the outline `1 5 4 6`. Two of their rows bound the heights of `4` and `5` along the edge `36` from below. -/
+def BipyramidWithAHeightAtAnApexEdgeAndAViewTiltedFromARingEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 N G y u : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → 0 < s1 → b * s1 < m →
+    1 - f - i * (a - m) < (i * b - d) * s1 → 0 < b * (1 - i) - d * (a - 1) → N * (i * b - d) = b * (1 - f) + d * (m - a) → G * (b * f - d * m) = b * (1 - i) - d * (a - 1) →
+    i + f ≤ 1 + d → m * (1 - i) < (a - 1) * f → N + m < a → 0 ≤ y → (m * G + 1 - a) / b + G * y < 0 → (N + m - a) / b + y < 0 → 0 < 1 + (1 - J - c) / k * y →
+    CeilingAtAnApexEdge a b m J c k H s0 u →
+    (∀ s, s1 ≤ s → s ≤ u → ((1 - i + d) * s + (1 - i) * y) * (m - b * s) + (a - 1) * d * y * s < (a - 1) * f * (s + y)) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- The view `e - t p - z g` has the outline `0 5 3 6`. -/
+def OutlineToTheOtherApex (b m i d f J c k H s0 s1 t z : ℝ) : Prop :=
+  0 < t ∧ b * t < 1 ∧ 0 < z ∧ b * z < m ∧ s1 - (f - d * s1) / (1 - i) * t < z ∧ 0 < 1 - t - (1 - J - c) / k * z ∧ s0 - H * t < z ∧
+    0 < 1 - (1 - c - k) / J * t - z
+
+/-- The view `e - t p - z g` has the outline `0 5 2 6`. -/
+def OutlineThroughTheMiddleVertex (a b m i d f J c k H s0 s1 t z : ℝ) : Prop :=
+  1 < b * t ∧ m < b * z ∧ b * (J + k - 1) ≤ c * (a - 1 - m) ∧ s1 - (f - d * s1) / (1 - i) * t < z ∧ 0 < 1 - t - (1 - J - c) / k * z ∧ s0 - H * t < z ∧
+    0 < 1 - (1 - c - k) / J * t - z ∧ -t + (m * ((b * (1 - i) - d * (a - 1)) / (b * f - d * m)) + 1 - a) / b - (b * (1 - i) - d * (a - 1)) / (b * f - d * m) * z < 0 ∧
+    -((b * (1 - f) + d * (m - a)) / (i * b - d)) * t + ((b * (1 - f) + d * (m - a)) / (i * b - d) + m - a) / b - z < 0
+
+/-- There is a bound `B` of `p·p / p·g`, the length of the apex edge `35` against its component along `36`. In all cases the view `e` is a limit of views with the outline `1 5 4 6`. Then
+either `1 ≤ b` and `B` comes from the limit of the views at `t = 1/b`, `z = 0` (two versions), or `B` comes from a view `e - t p - z g` with the outline `0 5 3 6` or `0 5 2 6`. -/
+def BoundOfTheApexEdge (a b m i d f J c k H s0 s1 B : ℝ) : Prop :=
+  0 ≤ s1 ∧ (1 - i) * m < (a - 1) * f ∧ 1 - f < i * (a - m) ∧ i + f ≤ 1 + d ∧
+    ((1 ≤ b ∧ b * s0 < H ∧ b * s0 < m ∧ 1 - c - k < b * J ∧
+        (1 - k + (b * J + (b - 1) * c) * s0 ≤ J * B ∨ (1 ≤ c + k ∧ 1 - k + max 0 (b * J - c + b * (c + k - 1)) * s0 ≤ J * B))) ∨
+      (0 < s1 ∧ b * s1 < m ∧ 0 < b * (1 - i) - d * (a - 1) ∧ k ≤ 1 ∧ ∃ t z : ℝ, c * t ≤ J + c ∧
+        (OutlineToTheOtherApex b m i d f J c k H s0 s1 t z ∨ OutlineThroughTheMiddleVertex a b m i d f J c k H s0 s1 t z) ∧
+        ((J + c - c * t) * s0 + (1 - k) * t - J * z) * f + (1 - k) * z * (1 - i + d) ≤ J * t * B * f))
+
+/-- `h` bounds `p·e / p·g`. Either `h = s₀`, from the limit of views with the outline `0 5 3 6`, or `h` is a ceiling of the height of `4` along `36`. -/
+def HeightAlongTheApexDirection (a b m i d J c k H s0 s1 h : ℝ) : Prop :=
+  (h = s0 ∧ b * s0 < m ∧ -1 < H) ∨ (0 < s1 ∧ b * s1 < m ∧ 0 < b * (1 - i) - d * (a - 1) ∧ CeilingAtAnApexEdge a b m J c k H s0 h)
+
+/-- **A bounded apex edge.** A bipyramid over a pentagon: The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
+`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. `H`, `s₀` belong to the face `016` and `s₁` to the face `015`.
+Here `0 < c`, `0 < d`, `i < J < 1`, and the three numbers solve
+`J H + c s₀ + k = 1`, `i H - d s₀ + f = 1`, `s₁ (c (1 - i) + d (1 - J)) = (1 - J) f - (1 - i) k`.
+Suppose that the view `e + x p - z g` has the outline `0 5 3 4`, that is,
+`0 < x`, `b z < m`, `s₁ + (f - d s₁) x / (1 - i) < z`, `0 < 1 + x - z (1 - J - c) / k` and `1 + x (1 - c - k) / J < z`. Suppose further that `B` bounds the apex edge, that `h` bounds the height, and that `z > h + x B`.
+Then every image of the solid under a linear bijection is locally Rupert.
+`B` need not be positive. The condition `0 < b (1 - i) - d (a - 1)` (the sign `K > 0`) is used only for a bound `B` from a view `e - t p - z g` and for a ceiling `h` below `s₀`;
+with `h = s₀` and `B` from `t = 1/b` it is not needed.
+
+Example with `t = 1/b`: `J = .32`, `c = .78`, `k = .63`, `i = .16`, `d = .155`, `f = .86`, `a = 1.9`, `b = 1.15`, `m = .9`, `x = .32`, `z = .72`, `B = 1.3`, `h = s₀ = 9/109`.
+Example with a view through `2` (here the first kind of bound is too weak): `J = 1/4`, `c = 3/4`, `b = 8`, `r = 1/3 + 1/200`, `m = 8 r`, `a = 1 + m`, `s₁ = 1/1000`, `R = 1 + 15/10⁸`,
+`k = .75 (R - s₁)`, `d = 24 s₁ (1 - i)`, `i / (1 - i) = 3 s₁ + (24 s₁² + 15/10⁸) / 1.1`, `f = (1 - i) R + d s₁`, `x = .332`, `z = .338`, and the view `t = .99`, `z = .34`.
+
+Why: Suppose that the solid is not locally Rupert, and let `T`, `X`, `M` be `p·p`, `p·g`, `p·e` divided by `g·g`. In the view `e + x p - z g` the diagonal from `3` to `5` is in front of the one from `0` to `4`,
+so `z X ≤ M + x T`. The view `e` gives `e·e ≤ p·e`, `e·e ≤ e·g` and `f e·g ≤ (1 - i) p·e + d e·e`. In the views `e - t p - z g` the vertex `0` is higher than `6`; with the three inequalities this is
+`T ≤ B X` and `X > 0`. Also `M ≤ h X`. So `z X ≤ (h + x B) X`, which contradicts `z > h + x B`. -/
+def BipyramidWithABoundedApexEdgeIsLocallyRupert : Prop :=
+  ∀ (y : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 x z h B : ℝ),
+    IsOuterNormal y {0, 1, 5} (U 0) → IsOuterNormal y {1, 2, 5} (U 1) → IsOuterNormal y {2, 3, 5} (U 2) → IsOuterNormal y {3, 4, 5} (U 3) → IsOuterNormal y {0, 4, 5} (U 4) →
+    IsOuterNormal y {0, 1, 6} (V 0) → IsOuterNormal y {1, 2, 6} (V 1) → IsOuterNormal y {2, 3, 6} (V 2) → IsOuterNormal y {3, 4, 6} (V 3) → IsOuterNormal y {0, 4, 6} (V 4) →
+    y 5 - y 3 = a • (y 2 - y 3) + b • (y 4 - y 3) - m • (y 6 - y 3) → y 0 - y 3 = J • (y 5 - y 3) + c • (y 4 - y 3) + k • (y 6 - y 3) →
+    y 1 - y 3 = i • (y 5 - y 3) - d • (y 4 - y 3) + f • (y 6 - y 3) → 0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k →
+    0 < x → b * z < m → (f - d * s1) / (1 - i) * x + s1 < z → 0 < 1 + x - (1 - J - c) / k * z → 1 + (1 - c - k) / J * x < z →
+    BoundOfTheApexEdge a b m i d f J c k H s0 s1 B → HeightAlongTheApexDirection a b m i d J c k H s0 s1 h → h + x * B < z →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (y j))
+
+/-- **The heights at both apex edges of one vertex.** A bipyramid over a pentagon: The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`, `x 0 - x 3 = J p + c e + k g`,
+`x 1 - x 3 = i p - d e + f g`. The numbers `H`, `s₀` belong to the face `016`, `s₁` to the face `015`:
+`J H + c s₀ + k = 1`, `i H - d s₀ + f = 1`, `s₁ (c (1 - i) + d (1 - J)) = (1 - J) f - (1 - i) k`. Suppose that `0 < c`, `0 < d`, `i < J < 1`, `0 < s₁`, `b s₁ < m`,
+`1 - f - i (a - m) < (i b - d) s₁`, and that `K = b (1 - i) - d (a - 1)` is positive. If `s₀ < 1` and `c + k < 1`, then the solid is locally Rupert,
+for all lengths and angles.
+Example: `J = 3/4`, `c = k = 1/4`, `i = d = 1/2`, `f = 1`, `a = 11/4`, `b = 5`, `m = 4`, `H = s₀ = 3/4`, `s₁ = 1/2`.
+
+Why: The heights at the edge `36` show that the angle at `3` between `32` and `35` is acute, and that the product of `34` with `35` is at most `S` times that of `35` with `36`, for the height `S < 1`
+of `4` along `36`. So the heights in the view along `35` apply too, with the ring numbered in the other direction. They say that the product of `34` with `35` is at least that of `36` with `35`. -/
+def BipyramidWithHeightsAtBothApexEdgesOfAVertexIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → 0 < s1 → b * s1 < m →
+    1 - f - i * (a - m) < (i * b - d) * s1 → 0 < b * (1 - i) - d * (a - 1) → s0 < 1 → c + k < 1 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **The heights at both apex edges, with `c + k = 1` allowed.** The solid, the letters and the conditions up to `K > 0` are those of `BipyramidWithHeightsAtBothApexEdgesOfAVertexIsLocallyRupert`. If `s₀ < 1`, `c + k ≤ 1`, `m < b` and
+`m - b s₁ < a - 1`, then the solid is locally Rupert, for all lengths and angles.
+Example: `J = c = k = 1/2`, `i = 3/8`, `d = 1/2`, `f = 1`, `a = 3/2`, `b = 2`, `m = 1`, `H = 4/7`, `s₀ = 3/7`, `s₁ = 1/3`.
+
+Why: If `c + k = 1`, the face `046` contains the view along `35`. The row of a view in which `015` is seen almost from the side shows that the height of `5` along `36` is positive. So `4` is higher than `6`
+in the view along `35`, and the outline next to this view, on the side on which `046` is hidden, is unimodal. -/
+def BipyramidWithTheTwoApexEdgeHeightsAndAFaceInTheViewIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → 0 < s1 → b * s1 < m →
+    1 - f - i * (a - m) < (i * b - d) * s1 → 0 < b * (1 - i) - d * (a - 1) → s0 < 1 → c + k ≤ 1 → m < b → m - b * s1 < a - 1 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+end ApexEdgeBipyramids
+
 end MinimalityExtra
