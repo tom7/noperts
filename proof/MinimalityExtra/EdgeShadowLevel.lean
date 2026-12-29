@@ -22,7 +22,7 @@ plane, of size `ε`, which takes care of `a` and `b`.
   the side of `b`. Then the shadow of `ab` becomes shorter.
 * If the angle at `a` is a right angle, and no vertex is over `a`, then the motion of the plane is not small: It turns the shadow about `b`.
 
-There are often two peaks here, so the one-hill criterion does not apply.
+There are often two peaks here, so the unimodality criterion does not apply.
 -/
 
 open scoped RealInnerProductSpace Topology

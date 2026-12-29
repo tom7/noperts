@@ -13,7 +13,7 @@ Proof of `BipyramidWithThreeWallsIsLocallyRupert`. The views are `TwoWalls.view 
 - `Walls3.closer`, `Walls3.l_le_q`: From the walls it follows that `l ≤ q`.
 - `Walls3.row_c`, `Walls3.row_01`: One comparison of heights at the wall `c`, and one in the view along the side `01`.
 - `not_both`: The edge `26` passes in front of the diagonal `13`.
-- `Walls3.hill`: In the view along the edge `15` there is one hill if `0` is higher than `6`.
+- `Walls3.unimodal`: In the view along the edge `15` the view is unimodal if `0` is higher than `6`.
 - `Walls3.finish`: The theorem with the exact inequality `Room`. `room_of_lt`: The simple inequality is enough.
 -/
 
@@ -480,8 +480,8 @@ theorem not_both (H : Bip x s 5 6 U V) (v1 : 0 < ⟪V 1, w⟫) (v2 : 0 < ⟪V 2,
   · linarith [mul_pos d (sub_pos.2 h16), mul_pos d' (sub_pos.2 h12), mul_nonneg (neg_pos.2 g).le (sub_nonneg.2 h)]
   · linarith [mul_pos d (sub_pos.2 h36), mul_pos d' (sub_pos.2 h32), mul_nonneg (neg_pos.2 f).le (sub_nonneg.2 h)]
 
-/-- If `0` is higher than `6` in the view along the edge `15`, then there is one hill next to it. -/
-theorem Walls3.hill (W : Walls3 x U V a b c p q l) (H : Bip x s 5 6 U V) (h12 : 0 < ⟪x 1 - x 2, x 1 - x 5⟫) (h10 : 0 < ⟪x 1 - x 0, x 1 - x 5⟫) (h06 : 0 < ⟪x 0 - x 6, x 1 - x 5⟫) : IsLocallyRupert (univ.image x) := by
+/-- If `0` is higher than `6` in the view along the edge `15`, then the view is unimodal next to it. -/
+theorem Walls3.unimodal (W : Walls3 x U V a b c p q l) (H : Bip x s 5 6 U V) (h12 : 0 < ⟪x 1 - x 2, x 1 - x 5⟫) (h10 : 0 < ⟪x 1 - x 0, x 1 - x 5⟫) (h06 : 0 < ⟪x 0 - x 6, x 1 - x 5⟫) : IsLocallyRupert (univ.image x) := by
   obtain ⟨w, T⟩ := H.tilt (x 1 - x 5) (x 6 - x 5)
   have u0 := T.An 0 (.inr ⟨on W.a0 1 5, off W.a0 6 5⟩)
   have u1 := T.An 1 (.inr ⟨on W.a1 1 5, off W.a1 6 5⟩)
@@ -561,7 +561,7 @@ theorem Walls3.finish (W : Walls3 x U V a b c p q l) (hm : x 6 - x 1 = p • (x 
     have h := ball
     rw [eC, inner_sub_right, inner_neg_right] at h
     rw [← neg_sub (x 0), inner_neg_left]; linarith
-  refine hL (W.hill H h12 h10 ?_)
+  refine hL (W.unimodal H h12 h10 ?_)
   by_contra! low
   obtain ⟨β, β0, line⟩ := W.line H
   have vc : view x c = view x t + (c - t) • (x 1 - x 5) := by simp only [view]; module

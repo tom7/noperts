@@ -9,7 +9,7 @@ public import MinimalityExtra.FaceParallelToABaseEdge
 Proofs of `HeightsInTheViewAlongAHubEdge`, `TwoComparisonsNextToAHubEdge`, `TricappedWithTwoSimilarCapsIsLocallyRupert` and `TricappedWithViewNextToAHubEdgeIsLocallyRupert`. The notation is that of `MinimalityExtra.TricappedInterval` and `MinimalityExtra.HubInFront`: `d i`, `b i j` are the
 numbers of the caps, and `e`, `f`, `g` is the dual basis of the edges from the hub to `1`, `2`, `3`.
 
-* `Cell`: The views with the outline `3 6 1 2 5`, in coordinates (`outline`). `hill`: One hill. `level5`, `level2`: The level lines of `5` and `2`.
+* `Cell`: The views with the outline `3 6 1 2 5`, in coordinates (`outline`). `unimodal`: It is unimodal. `level5`, `level2`: The level lines of `5` and `2`.
 * `isLocallyRupert_of_heights`: The two comparisons of heights, for a view that may be in the plane of `036`.
 * `turn`: The direction in which we turn the view. `coords`: All heights, in the basis `x 3 - x 0`, `turn`, `x 3 - x 2`.
 * `cap_not_below`: In the view along the edge, `5` is not lower than `2`. This uses the outline `1 2 5 0 6`.
@@ -87,8 +87,8 @@ theorem outline (hS : Solid x) (F : Frame x d b e f g) (h : CellAt d b e f g u) 
 
 theorem inj1 : Function.Injective (![3, 6, 1, 2, 5] : Fin (4 + 1) → Fin 7) := by decide
 
-/-- One hill: `6` is higher than one of its neighbors. -/
-theorem hill (hO : HasOutline x u ![3, 6, 1, 2, 5]) (h21 : ⟪u, x 2⟫ < ⟪u, x 1⟫) (h53 : ⟪u, x 5⟫ < ⟪u, x 3⟫) (h : ⟪u, x 1⟫ < ⟪u, x 6⟫ ∨ ⟪u, x 3⟫ < ⟪u, x 6⟫) :
+/-- Unimodal: `6` is higher than one of its neighbors. -/
+theorem unimodal (hO : HasOutline x u ![3, 6, 1, 2, 5]) (h21 : ⟪u, x 2⟫ < ⟪u, x 1⟫) (h53 : ⟪u, x 5⟫ < ⟪u, x 3⟫) (h : ⟪u, x 1⟫ < ⟪u, x 6⟫ ∨ ⟪u, x 3⟫ < ⟪u, x 6⟫) :
     IsLocallyRupert (univ.image x) := by
   simp only [real_inner_comm _ u] at h21 h53 h
   rcases h with h | h
@@ -201,7 +201,7 @@ theorem isLocallyRupert_of_heights (hS : Solid x) (F : Frame x d b e f g) (hv : 
   replace a6 : ⟪u, x 2⟫ < ⟪u, x 6⟫ := a6
   have hO := outline hS F hu k
   by_cases h : ⟪u, x 1⟫ < ⟪u, x 6⟫ ∨ ⟪u, x 3⟫ < ⟪u, x 6⟫
-  · exact hill hO a2 a4 h
+  · exact unimodal hO a2 a4 h
   push Not at h
   rw [real_inner_comm, inner_sub_right] at ne
   rcases lt_or_gt_of_ne (sub_ne_zero.1 ne) with l | l
@@ -401,7 +401,7 @@ theorem cap_not_above (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyR
         (ev0 (f := fun t => b 2 1 - t * (b 2 1 + b 2 3 - d 2)) (by fun_prop) (by simpa using F.T.cj.b0)))))).exists
   obtain ⟨hc, hr, -, -⟩ := cell_at F S t0 (sub_pos.1 t2) (sub_pos.1 t3) (sub_pos.1 t4)
   obtain ⟨u, ⟨c1, c2, c3⟩, hu, k, -⟩ := exists_tilt F hc hr.ge O t1 (y := x 5 - x 2) (sub_ne_zero.2 (hS.injective.ne (by decide)))
-  exact hN (hill (outline hS F hu k) c2 c3 c1)
+  exact hN (unimodal (outline hS F hu k) c2 c3 c1)
 
 /-- Next to the view along the edge `03`, the outer face `124` and the hub can be hidden also if this face is parallel to the edge (`d 3 = 1`).
 
@@ -446,7 +446,7 @@ theorem cap_not_above_of_le (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLo
   simp only [zero_smul, add_zero] at a1 a3
   have o : IsOpen {u : ℝ³ | ⟪u, x 1⟫ < ⟪u, x 6⟫ ∨ ⟪u, x 3⟫ < ⟪u, x 6⟫} := (isOpen_heights 1 6).union (isOpen_heights 3 6)
   obtain ⟨u, ⟨c1, c2, c3⟩, hu, k⟩ := exists_tilt_edge F h12 h3 (o.inter ((isOpen_heights (x := x) 2 1).inter (isOpen_heights (x := x) 5 3))) ⟨h', a1, a3⟩
-  exact hN (hill (outline hS F hu k) c2 c3 c1)
+  exact hN (unimodal (outline hS F hu k) c2 c3 c1)
 
 /-! ### The two comparisons -/
 

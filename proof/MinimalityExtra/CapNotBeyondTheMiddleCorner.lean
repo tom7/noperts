@@ -12,7 +12,7 @@ hub to `1`, `2`, `3`, the number of the cap on `023` is `d`, and `β = b₁₂ /
 * `bound_b`, `bound_case`: The same at the view where the face `136` changes its side.
 * `rows_0635`: Three inequalities from three views with the outline `0 6 3 5`.
 * `w_level_I`, `w_level_C`: Two outlines with four corners, where `124` or `024` changes its side.
-* `hill`: The view with one hill.
+* `unimodal`: The unimodal view.
 * `of_determinant`: A positive determinant is enough.
 -/
 
@@ -601,8 +601,8 @@ theorem w_level_C (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRuper
   have l := lim0 (f := fun ε => ⟪x 3 - x 0, ray x (β - ε) (z + κ * ε)⟫) (by simp only [inner_ray]; fun_prop) key
   simpa using l
 
-/-- **One hill.** In the view `ray x β (1 - β + a)` the hub is below the cap on `012`, the corner `3` is below the hub, and `1` is below `2`. The outline next to it is `0 4 2 1 3`. -/
-theorem hill (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) {β a : ℝ} (β0 : 0 < β) (eD : b 1 2 = β * d 1) (dbg : d 2 < b 2 1 * β)
+/-- **Unimodal.** In the view `ray x β (1 - β + a)` the hub is below the cap on `012`, the corner `3` is below the hub, and `1` is below `2`. The outline next to it is `0 4 2 1 3`. -/
+theorem unimodal (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) {β a : ℝ} (β0 : 0 < β) (eD : b 1 2 = β * d 1) (dbg : d 2 < b 2 1 * β)
     (a0 : 0 < a) (ab : d 2 * a < β) (za : b 3 1 * (1 - β + a) < d 3) (ac : (d 3 - 1) * a < 1 - β)
     (hW : 0 < ⟪x 4 - x 0, ray x β (1 - β + a)⟫) (hw : ⟪x 3 - x 0, ray x β (1 - β + a)⟫ < 0)
     (hlm : ⟪x 1 - x 0, ray x β (1 - β + a)⟫ < ⟪x 2 - x 0, ray x β (1 - β + a)⟫) (h0 : 0 < 1 - β) : False := by
@@ -651,7 +651,7 @@ theorem hill (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (un
     exacts [Or.inr (inner_lt h04), absurd rfl i1, absurd rfl i2, Or.inl (inner_lt h12'), Or.inr (inner_lt h30)]
   exact key.exists.elim fun _ h => h
 
-/-- The end of the argument: In the view `v = a w - r` the corner `3` is below the hub and the cap on `012` is above it. Then `1` is below `2`, and the view has one hill. -/
+/-- The end of the argument: In the view `v = a w - r` the corner `3` is below the hub and the cap on `012` is above it. Then `1` is below `2`, and the view is unimodal. -/
 theorem last_view (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) {β a : ℝ} (β0 : 0 < β) (β1 : β < 1) (eD : b 1 2 = β * d 1) (dbg : d 2 < b 2 1 * β)
     (a0 : 0 < a) (ab : d 2 * a < β) (za : b 3 1 * (1 - β + a) < d 3) (ac : (d 3 - 1) * a < 1 - β) (hcI : d 3 < b 3 1) {l m w r v : ℝ³}
     (hl : l = x 1 - x 0) (hm : m = x 2 - x 0) (hw : w = x 3 - x 0) (hr : r = β • (w - m) - (w - l)) (hv : v = a • w - r) (ev : ray x β (1 - β + a) = v)
@@ -689,7 +689,7 @@ theorem last_view (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRuper
   have hw3 : ⟪x 3 - x 0, v⟫ < 0 := by rw [← hw, real_inner_comm]; exact N0
   have hW : 0 < ⟪x 4 - x 0, v⟫ := by rw [real_inner_comm]; exact vW
   have h12' : ⟪x 1 - x 0, v⟫ < ⟪x 2 - x 0, v⟫ := by rw [← hl, ← hm, real_inner_comm, real_inner_comm v]; exact lm
-  exact hill hS F hN β0 eD dbg a0 ab za ac (by rw [ev]; exact hW) (by rw [ev]; exact hw3) (by rw [ev]; exact h12') h0
+  exact unimodal hS F hN β0 eD dbg a0 ab za ac (by rw [ev]; exact hW) (by rw [ev]; exact hw3) (by rw [ev]; exact h12') h0
 
 /-! ### The rows that both ends use -/
 
@@ -1226,7 +1226,7 @@ theorem of_either (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 < d 1) (h1
       exact ⟨e0, e1, e2⟩
     obtain ⟨ε, e0, e1, e2⟩ := k.exists
     exact ⟨m0 - ε, e1, by linarith only [e0], e2⟩
-  -- the hill
+  -- unimodality
   have aZ := below a am
   have ab : d 2 * a < β := (mul_lt_mul_of_pos_left am d20).trans_le m0b
   have aI : a < tI := am.trans_le m0c.1

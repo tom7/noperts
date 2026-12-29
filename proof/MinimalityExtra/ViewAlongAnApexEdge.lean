@@ -8,11 +8,11 @@ public import MinimalityExtra.TwoWalls
 
 Proofs of `BipyramidWithAViewAlongAnApexEdgeIsLocallyRupert` and `BipyramidWithThreeViewsAtASideIsLocallyRupert`.
 
-- `hill4`: A quadrilateral outline has one hill, if a corner is lower than a neighbor, and the diagonal at the neighbor does not pass in front.
+- `unimodal4`: A quadrilateral outline is unimodal, if a corner is lower than a neighbor, and the diagonal at the neighbor does not pass in front.
 - `row1`, `row0`, `row_side`: The heights in the views with the outlines `0 5 2 6`, `4 5 1 6` and `0 1 2 6`.
 - `Spoke`: The hypotheses of the first theorem. `Spoke.map`: They do not change under a linear bijection.
 - `Spoke.coord0`, `Spoke.u4`, `Spoke.coord4`: Coordinates of `0` and `4` with the origin `2`. They show that `045` is visible in the view from `2` to `6`, and where `4` is.
-- `Spoke.isLocallyRupert`: The outline `2 3 4 5 1` next to this view has one hill.
+- `Spoke.isLocallyRupert`: The outline `2 3 4 5 1` next to this view is unimodal.
 - `Side3`: The hypotheses of the second theorem. `Side3.isLocallyRupert`: Three inequalities that contradict each other.
 -/
 
@@ -35,8 +35,8 @@ variable {x : Fin 7 → ℝ³} {s m a c : ℝ} {U V : Fin 5 → ℝ³} {u v w : 
 
 /-! ### Quadrilateral outlines -/
 
-/-- The outline `a b c d` has one hill, if `d` is lower than `a` or `c`, and `ac` does not pass in front of `bd`. -/
-theorem hill4 (H : Bip x s 5 6 U V) (T : Tilt x U V u v w) (w0 : w ≠ 0) {a b c d : Fin 7} (e1 : Edge x s w a b) (e2 : Edge x s w b c) (e3 : Edge x s w c d) (e4 : Edge x s w d a)
+/-- The outline `a b c d` is unimodal, if `d` is lower than `a` or `c`, and `ac` does not pass in front of `bd`. -/
+theorem unimodal4 (H : Bip x s 5 6 U V) (T : Tilt x U V u v w) (w0 : w ≠ 0) {a b c d : Fin 7} (e1 : Edge x s w a b) (e2 : Edge x s w b c) (e3 : Edge x s w c d) (e4 : Edge x s w d a)
     (h : 0 ≤ s * det3 (x b - x a) (x c - x a) (x d - x a)) (l : ⟪x d, w⟫ < ⟪x a, w⟫ ∨ ⟪x d, w⟫ < ⟪x c, w⟫)
     (hn : (a ≠ b ∧ a ≠ c ∧ a ≠ d ∧ b ≠ c ∧ b ≠ d ∧ c ≠ d) ∧ Function.Injective ![a, b, c, d] ∧ Function.Injective ![b, c, d, a] ∧ Function.Injective ![c, d, a, b] := by decide) :
     IsLocallyRupert (univ.image x) := by
@@ -109,7 +109,7 @@ theorem row1 (H : Bip x s 5 6 U V) (hL : ¬ IsLocallyRupert (univ.image x)) (o :
     refine pos_of_mul_pos_right (a := -(s * det3 (x 5 - x 0) (x 6 - x 0) (x 1 - x 0))) ?_ o1.le
     refine lt_of_lt_of_eq (mul_pos (mul_self_pos.2 H.s0) o) ?_
     simp only [det3]; ring
-  exact hL (hill4 H T w0 (edge_05 H t4 (T.An 0 (neg_or W.ui S.ui))) (edge_52 H (T.Ap 2 (pos_or W.uk S.uk)) (T.An 1 (neg_or W.uj S.uj)))
+  exact hL (unimodal4 H T w0 (edge_05 H t4 (T.An 0 (neg_or W.ui S.ui))) (edge_52 H (T.Ap 2 (pos_or W.uk S.uk)) (T.An 1 (neg_or W.uj S.uj)))
     (edge_26 H (T.Bp 2 (pos_or W.vk S.vk)) (T.Bn 1 (neg_or W.vj S.vj))) (edge_60 H (T.Bp 4 (pos_or W.vl S.vl)) (T.Bn 0 (neg_or W.vi S.vi))) o2.le
     (.inr (T.xp 2 6 (.inl (by rw [← neg_sub, inner_neg_left]; linarith)))))
 
@@ -127,7 +127,7 @@ theorem row0 (H : Bip x s 5 6 U V) (hL : ¬ IsLocallyRupert (univ.image x)) (o :
     refine pos_of_mul_pos_right (a := s * det3 (x 5 - x 1) (x 6 - x 1) (x 0 - x 1)) ?_ o1.le
     refine lt_of_lt_of_eq (mul_pos (mul_self_pos.2 H.s0) o) ?_
     simp only [det3]; ring
-  exact hL (hill4 H T w0 (edge_16 H (T.Bp 1 (pos_or W.vk S.vk)) (T.Bn 0 (neg_or W.vj S.vj))) (edge_64 H (T.Bp 3 (pos_or W.vl S.vl)) (T.Bn 4 (neg_or W.vi S.vi)))
+  exact hL (unimodal4 H T w0 (edge_16 H (T.Bp 1 (pos_or W.vk S.vk)) (T.Bn 0 (neg_or W.vj S.vj))) (edge_64 H (T.Bp 3 (pos_or W.vl S.vl)) (T.Bn 4 (neg_or W.vi S.vi)))
     (edge_45 H t3 (T.An 4 (neg_or W.ui S.ui))) (edge_51 H (T.Ap 1 (pos_or W.uk S.uk)) (T.An 0 (neg_or W.uj S.uj))) o2.le
     (.inl (T.xp 1 5 (.inl (by rw [← neg_sub, inner_neg_left]; linarith)))))
 
@@ -143,7 +143,7 @@ theorem row_side (H : Bip x s 5 6 U V) (hL : ¬ IsLocallyRupert (univ.image x)) 
   have o : 0 < s * det3 (x 2 - x 1) (x 6 - x 1) (x 0 - x 1) := by
     refine lt_of_lt_of_eq (H.s0q 2 (by decide)) ?_
     simp only [det3, det3_expand, PiLp.sub_apply]; ring
-  refine hL (hill4 H T w0 (edge_12 H (T.Ap 1 (pos_or u1 (off' H.a1 1 3))) t1) (edge_26 H t2 t1) (edge_60 H (T.Bp 4 (.inl v4)) t0) (edge_01 H (T.Ap 0 (pos_or u0 (off' H.a0 1 3))) t0) o.le ?_)
+  refine hL (unimodal4 H T w0 (edge_12 H (T.Ap 1 (pos_or u1 (off' H.a1 1 3))) t1) (edge_26 H t2 t1) (edge_60 H (T.Bp 4 (.inl v4)) t0) (edge_01 H (T.Ap 0 (pos_or u0 (off' H.a0 1 3))) t0) o.le ?_)
   have k : ∀ i j, ⟪x i - x j, u⟫ < 0 → 0 < ⟪x j - x i, u⟫ := fun i j h => by rw [← neg_sub, inner_neg_left]; linarith
   rcases lt_or_ge ⟪x 0 - x 1, u⟫ 0 with h1 | h1
   · exact .inl (T.xp 1 0 (.inl (k _ _ h1)))
@@ -342,8 +342,8 @@ theorem Spoke.high4 (W : Spoke x U V v m a) (h3 : 0 ≤ ⟪x 3 - x 2, x 6 - x 2�
     linarith [mul_le_mul_of_nonneg_left k3 β0, mul_le_mul_of_nonneg_left k5 γ0.le, mul_nonneg (sub_pos.2 βγ).le h']
   linarith [mul_nonneg β0 h3, mul_le_mul_of_nonneg_left k5 γ0.le, mul_pos (sub_pos.2 γ1) (neg_pos.2 n4)]
 
-/-- The outline `2 3 4 5 1` has one hill, if `2` is lower than `3`, `4` is higher than `3` or `5`, and `1` is lower than `2` or `5`. -/
-theorem one_hill (H : Bip x s 5 6 U V) (T : Tilt x U V u v w) (u0 : 0 < ⟪U 0, w⟫) (u1 : ⟪U 1, w⟫ < 0) (u2 : ⟪U 2, w⟫ < 0) (u3 : ⟪U 3, w⟫ < 0) (u4 : 0 < ⟪U 4, w⟫)
+/-- The outline `2 3 4 5 1` is unimodal, if `2` is lower than `3`, `4` is higher than `3` or `5`, and `1` is lower than `2` or `5`. -/
+theorem unimodal_outline (H : Bip x s 5 6 U V) (T : Tilt x U V u v w) (u0 : 0 < ⟪U 0, w⟫) (u1 : ⟪U 1, w⟫ < 0) (u2 : ⟪U 2, w⟫ < 0) (u3 : ⟪U 3, w⟫ < 0) (u4 : 0 < ⟪U 4, w⟫)
     (v1 : 0 < ⟪V 1, w⟫) (v2 : 0 < ⟪V 2, w⟫) (v3 : 0 < ⟪V 3, w⟫) (h2 : ⟪x 2, w⟫ < ⟪x 3, w⟫) (h4 : ⟪x 3, w⟫ < ⟪x 4, w⟫ ∨ ⟪x 5, w⟫ < ⟪x 4, w⟫)
     (h1 : ⟪x 1, w⟫ < ⟪x 2, w⟫ ∨ ⟪x 1, w⟫ < ⟪x 5, w⟫) : IsLocallyRupert (univ.image x) := by
   have w0 : w ≠ 0 := by rintro rfl; simp at u0
@@ -379,7 +379,7 @@ theorem Spoke.isLocallyRupert (W : Spoke x U V v m a) : IsLocallyRupert (univ.im
   obtain ⟨η, η0, hη⟩ := exists_pos_mul_lt c12 (-⟪x 1 - x 2, x 3 - x 2⟫)
   obtain ⟨w, T⟩ := H.tilt (x 6 - x 2) (-(x 1 - x 2) - η • (x 3 - x 2))
   have ev : ∀ n : ℝ³, ⟪n, -(x 1 - x 2) - η • (x 3 - x 2)⟫ = -⟪n, x 1 - x 2⟫ - η * ⟪n, x 3 - x 2⟫ := fun n => by rw [inner_sub_right, inner_neg_right, real_inner_smul_right]
-  refine hL (one_hill H T (T.Ap 0 (.inl W.z0)) (T.An 1 (.inl (off W.a1 6 2))) (T.An 2 (.inl (off W.a2 6 2))) (T.An 3 (.inl W.z3)) (T.Ap 4 (.inl W.u4))
+  refine hL (unimodal_outline H T (T.Ap 0 (.inl W.z0)) (T.An 1 (.inl (off W.a1 6 2))) (T.An 2 (.inl (off W.a2 6 2))) (T.An 3 (.inl W.z3)) (T.Ap 4 (.inl W.u4))
     (T.Bp 1 (.inr ⟨on W.b1 6 2, by rw [ev, on W.b1 1 2]; linarith [mul_neg_of_pos_of_neg η0 (off W.b1 3 2)]⟩))
     (T.Bp 2 (.inr ⟨on W.b2 6 2, by rw [ev, on W.b2 3 2]; linarith [off W.b2 1 2]⟩)) (T.Bp 3 (.inl (off' W.b3 6 2))) (T.xp 3 2 (.inl h3))
     ((W.high4 h3.le).imp (fun h => T.xp 4 3 (.inl (by rw [sb]; linarith))) fun h => T.xp 4 5 (.inl (by rw [sb]; linarith))) ?_)

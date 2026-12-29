@@ -11,7 +11,7 @@ five plane points are a strictly convex pentagon `T, S, A, R, B`. Let `v = A - B
 
 Look along `(1, -v/k)`. In this view the two chords are on one line, and the outer ends are the
 lower end `L` over `B` and the upper end `H` over `A`. For `k` in a suitable interval the outline is
-`T, S, H, R, L`, perhaps without `T` or without `S`, and it has one hill. Such a `k` exists if the
+`T, S, H, R, L`, perhaps without `T` or without `S`, and it is unimodal. Such a `k` exists if the
 lengths of the chords do not differ much (`isLocallyRupert_of_chordWalls`).
 -/
 
@@ -84,7 +84,7 @@ theorem Between.startL {u L H y q : ℝ³} (h : Between u L H y) (hq : 0 < turn 
   exact h.pos (turn_left _ _ _).ge e.le (by rw [turn_left, zero_add]; exact e)
 
 /-- Strictly convex quadrilateral outline `P, H, R, L`, with the other points strictly inside.
-Both `L` and `H` have a strictly comparable neighbor. Then there is one hill. -/
+Both `L` and `H` have a strictly comparable neighbor. Then it is unimodal. -/
 theorem hasInwardMotion_of_quadrilateral {V : Finset ℝ³} {u P H R L : ℝ³} (hu : u ≠ 0)
     (hV : P ∈ V ∧ H ∈ V ∧ R ∈ V ∧ L ∈ V)
     (h1 : 0 < turn u P H R) (h2 : 0 < turn u P H L) (h3 : 0 < turn u P R L) (h4 : 0 < turn u H R L)

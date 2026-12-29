@@ -6,7 +6,7 @@ public import MinimalityExtra.LinearMotion
 /-!
 # A motion at a view with the tip as a corner
 
-The setting is that of `MinimalityExtra.LargeCycle`: the solid is `tipAndTwoTriangles p q`, with right angles at the tip. The view is close to `l • p j - p k`, and the outline is the tip, `p i`, `A k`, `A i`, `p j`. The heights can have two hills. One motion shows that the solid is locally Rupert.
+The setting is that of `MinimalityExtra.LargeCycle`: the solid is `tipAndTwoTriangles p q`, with right angles at the tip. The view is close to `l • p j - p k`, and the outline is the tip, `p i`, `A k`, `A i`, `p j`. The heights can have two peaks. One motion shows that the solid is locally Rupert.
 
 - `between_sides`: the outline.
 - `exists_shift`, `exists_motion`: the numbers of the motion. `turn_one`, `turn_two`: two corners of the outline, as inequalities for the coefficients.

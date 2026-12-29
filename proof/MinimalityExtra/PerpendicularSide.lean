@@ -5,7 +5,7 @@ public import MinimalityExtra.AnglesOfABipyramid
 /-!
 # A side of a bipyramid that is perpendicular to a plane
 
-Proofs of `SideOfABipyramidIsPerpendicularToAPlane` and `PentagonNextToAPerpendicularSideHasTwoHills`.
+Proofs of `SideOfABipyramidIsPerpendicularToAPlane` and `PentagonNextToAPerpendicularSideHasTwoPeaks`.
 
 - `Along`: The hypotheses about the view along the side `23`. `Along.map`: They do not change under a linear bijection. `Along.mirror`: They do not change if the pentagon is read in the other direction. This exchanges `2` and `3`, so it gives the opposite view.
 - `Along.row`: In the view `x 2 - x 3`, `0` is at least as high as `5` and `6`.
@@ -204,7 +204,7 @@ theorem ring (H : Bip x s 5 6 U V) (hu : ∀ i, i ≠ 2 → 0 < ⟪U i, u⟫ ∧
   · exact hL (cycle5 H.hx H.s0 w0 e3 e4 e0 e1 e2 l1 l2 l3 l4)
   · exact hL (cycle5 H.hx H.s0 w0 e4 e0 e1 e2 e3 l1 l2 l3 l4)
 
-theorem _root_.MinimalityExtra.pentagonNextToAPerpendicularSideHasTwoHills : PentagonNextToAPerpendicularSideHasTwoHills := by
+theorem _root_.MinimalityExtra.pentagonNextToAPerpendicularSideHasTwoPeaks : PentagonNextToAPerpendicularSideHasTwoPeaks := by
   intro x U V α β a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 k0 l0 k4 l4 f u hu u2 v2 A h
   refine or_iff_not_imp_left.2 fun hL => ?_
   have W' := Along.map ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, k0, l0, k4, l4, f⟩ A

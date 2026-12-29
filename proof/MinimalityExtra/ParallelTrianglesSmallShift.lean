@@ -148,7 +148,7 @@ theorem isRupert_of_slide_normalized (hdet : det3 a b c ≠ 0) {y l w : ℝ} (hy
     linarith
 
 /-- **A small shift.** Let `W₀ = ‖a‖² + t`, `W₁ = ‖b‖² + t`, `W₂ = ‖c‖² + t`, where `-t ≤ 0` is the product of any two of the vectors, and let `h₁ ≤ h₀ ≤ h₂`. Suppose that there is no passage by a reflection (`hW`, `hO`, `hW'`, `hO'`: the
-longer vector has the smaller coefficient, and the coefficients are not too close), and the rows `hK` and `hE` hold: these exclude two views with one hill. If `h₁ - m ≤ 24 / 100`, then the solid is Rupert. -/
+longer vector has the smaller coefficient, and the coefficients are not too close), and the rows `hK` and `hE` hold: these exclude two unimodal views. If `h₁ - m ≤ 24 / 100`, then the solid is Rupert. -/
 theorem isRupert_of_small_shift (hdet : det3 a b c ≠ 0) (ht : 0 ≤ t) (hab : ⟪a, b⟫ = -t) (hbc : ⟪b, c⟫ = -t) (hac : ⟪a, c⟫ = -t) {W₀ W₁ W₂ : ℝ}
     (h0W : W₀ = ‖a‖ ^ 2 + t) (h1W : W₁ = ‖b‖ ^ 2 + t) (h2W : W₂ = ‖c‖ ^ 2 + t)
     (hm : 1 / 2 ≤ m) (h1 : m < h₁) (h10 : h₁ ≤ h₀) (h02 : h₀ ≤ h₂) (h2' : h₂ < 1) (hz1 : h₁ - m ≤ 24 / 100)

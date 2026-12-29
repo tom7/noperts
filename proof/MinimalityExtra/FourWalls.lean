@@ -12,7 +12,7 @@ Proof of `BipyramidWithFourWallsIsLocallyRupert`. The views are `TwoWalls.view x
 - `Walls4`: The hypotheses. `Walls4.map`: They do not change under a linear bijection.
 - `Walls4.one_lt_p`, `Walls4.l_le_q`: From the walls it follows that `1 < p` and `l ≤ q`.
 - `Walls4.row_c`, `Early.row_side`: Comparisons of heights in two quadrilaterals.
-- `not_both_0`, `hill`: In the view along the edge `15` there is one hill if `0` is higher than `6`, or at least as high as `1`.
+- `not_both_0`, `unimodal`: In the view along the edge `15` the view is unimodal if `0` is higher than `6`, or at least as high as `1`.
 - `Walls4.finish`: The theorem for one solid. `room_of_le`: A simple inequality that is enough. `three_walls`: `BipyramidWithThreeWallsIsLocallyRupert` follows.
 -/
 
@@ -213,7 +213,7 @@ theorem Early.foot (W : Early x U V a b) (H : Bip x s 5 6 U V) (hL : ¬ IsLocall
   obtain ⟨η, v1, -, v3⟩ := direction (m := U 1) (T := x 5 - x 1) (Q := x 6 - x 1) (sub_ne_zero.2 (H.hx.ne (by decide))) (on W.a1 5 1) (off W.a1 6 1)
   obtain ⟨w, T⟩ := H.tilt (view x t) (-U 1 + η • (x 5 - x 1))
   rw [real_inner_comm] at l1 l3
-  refine hL (WallsInTheOtherOrder.hill H (T.Ap 0 (.inl G.u0)) (T.An 1 (.inr ⟨G.u1, v3⟩)) (T.An 2 (.inl G.u2)) (T.Ap 4 (.inl G.u4)) (T.Bp 0 (.inl G.v0)) (T.Bn 1 (.inl G.v1)) (T.Bn 2 (.inl G.v2))
+  refine hL (WallsInTheOtherOrder.unimodal H (T.Ap 0 (.inl G.u0)) (T.An 1 (.inr ⟨G.u1, v3⟩)) (T.An 2 (.inl G.u2)) (T.Ap 4 (.inl G.u4)) (T.Bp 0 (.inl G.v0)) (T.Bn 1 (.inl G.v1)) (T.Bn 2 (.inl G.v2))
     (T.A0 3) (T.B0 3) (fun k => ?_) (T.x0 3 5 (by decide)) (T.x0 4 5 (by decide)) (T.xp 5 1 (.inr ⟨?_, v1⟩)) (T.xp 1 6 (.inl l1)) (T.xp 4 3 (.inl l3)))
   · rcases tb.lt_or_eq with e | rfl
     · exact absurd k (T.Bp 3 (.inl (by rw [W.v3]; exact mul_pos_of_neg_of_neg (sub_neg.2 e) W.v3n))).not_gt
@@ -683,8 +683,8 @@ theorem not_both_0 (H : Bip x s 5 6 U V) (e06 : Edge x s w 0 6) (v2 : 0 < ⟪V 2
   · linarith [mul_pos d (sub_pos.2 h06), mul_pos d' (sub_pos.2 h02), mul_nonneg (neg_pos.2 g).le (sub_nonneg.2 h)]
   · linarith [mul_pos d (sub_pos.2 h36), mul_pos d' (sub_pos.2 h32), mul_nonneg (neg_pos.2 f).le (sub_nonneg.2 h)]
 
-/-- The outline next to the view along the edge `15` has one hill, if `0` is higher than `6`, or at least as high as `1`. Here `1` is higher than `2`. -/
-theorem hill (H : Bip x s 5 6 U V) (v3n : ⟪V 3, x 1 - x 5⟫ < 0) (v4n : ⟪V 4, x 1 - x 5⟫ < 0) (h12 : 0 < ⟪x 1 - x 2, x 1 - x 5⟫) (h : 0 < ⟪x 0 - x 6, x 1 - x 5⟫ ∨ 0 ≤ ⟪x 0 - x 1, x 1 - x 5⟫) : IsLocallyRupert (univ.image x) := by
+/-- The outline next to the view along the edge `15` is unimodal, if `0` is higher than `6`, or at least as high as `1`. Here `1` is higher than `2`. -/
+theorem unimodal (H : Bip x s 5 6 U V) (v3n : ⟪V 3, x 1 - x 5⟫ < 0) (v4n : ⟪V 4, x 1 - x 5⟫ < 0) (h12 : 0 < ⟪x 1 - x 2, x 1 - x 5⟫) (h : 0 < ⟪x 0 - x 6, x 1 - x 5⟫ ∨ 0 ≤ ⟪x 0 - x 1, x 1 - x 5⟫) : IsLocallyRupert (univ.image x) := by
   have CC := real_inner_self_pos.2 (sub_ne_zero.2 (H.hx.ne (by decide : (0 : Fin 7) ≠ 1)))
   -- a small number, so that `0` is higher than `1` after the tilt if they have the same height before
   obtain ⟨δ, δ0, hδ⟩ : ∃ δ : ℝ, 0 < δ ∧ 0 < ⟪x 0 - x 1, x 0 - x 1⟫ + δ * ⟪x 0 - x 1, x 2 - x 1⟫ := by
@@ -748,7 +748,7 @@ theorem Walls4.finish (W : Walls4 x U V a b c p q m l k r) (R : Room a b c p q m
     have e : x 1 - x 2 = view x t + (1 - t) • (x 1 - x 5) := by rw [view]; module
     rw [e, inner_add_left, ht, zero_add, real_inner_smul_left]
     exact mul_pos (by linarith [W.hbc, W.hc]) TT
-  have h' := not_or.1 fun h => hL (hill H W.v3n (W.v4n H) h12 h)
+  have h' := not_or.1 fun h => hL (unimodal H W.v3n (W.v4n H) h12 h)
   have z0 := not_le.1 h'.2
   have low : 0 ≤ ⟪x 6 - x 0, x 1 - x 5⟫ := by rw [← neg_sub, inner_neg_left]; linarith [not_lt.1 h'.1]
   have hP : x 6 - x 1 = p • (x 0 - x 1) - q • view x t + (m - q * (1 - t)) • (x 1 - x 5) := by rw [W.hm, view]; module

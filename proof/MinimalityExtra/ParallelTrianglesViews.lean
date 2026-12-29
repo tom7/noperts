@@ -3,13 +3,13 @@ module
 public import MinimalityExtra.ParallelTriangles
 
 /-!
-# Views with one hill of a solid with two parallel triangles and a tip
+# Unimodal views of a solid with two parallel triangles and a tip
 
 The solid is `ParallelTriangles.solid a b c h₀ h₁ h₂ m`.
 
 - `isLocallyRupert_of_acute`: if the angle between `a` and `b` is acute, look nearly along `b`.
 - `isLocallyRupert_of_not_perp`: if `a - b` is not perpendicular to `c`, look nearly along the parallel chords. The heights of the vertices of the small triangle play no role.
-- `isLocallyRupert_of_tie`: look along the direction in the plane of `a` and `b` where both have the same depth. If the vertex opposite `a` is lower, then a small tilt gives one hill.
+- `isLocallyRupert_of_tie`: look along the direction in the plane of `a` and `b` where both have the same depth. If the vertex opposite `a` is lower, then a small tilt makes it unimodal.
 -/
 
 @[expose] public section
@@ -239,7 +239,7 @@ theorem not_perp_aux (hD : 0 < Minimality.det3 a b c) (hm : 0 < m) (h0 : m < h�
     · exact .inl (L0 (lt_of_lt_of_eq (by linarith) (inner_coord a b c _ _ _ _ _ _ _).symm))
     · exact .inr (L0 (lt_of_lt_of_eq (by linarith) (inner_coord a b c _ _ _ _ _ _ _).symm))
 
-/-- **Two parallel chords and one hill.** Look nearly along `a - b`. The outline is `0`, `a`, `H - m c`, `H - m a`, `c`, and one of the neighbors `a`, `H - m c` is the only peak. -/
+/-- **Two parallel chords and unimodality.** Look nearly along `a - b`. The outline is `0`, `a`, `H - m c`, `H - m a`, `c`, and one of the neighbors `a`, `H - m c` is the only peak. -/
 theorem isLocallyRupert_of_not_perp (hD : Minimality.det3 a b c ≠ 0) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (hs : 1 < h₀ + h₁)
     (hA : 0 < ⟪a, a - b⟫) (hC : ⟪c, a - b⟫ < 0) : IsLocallyRupert (solid a b c h₀ h₁ h₂ m) := by
   rcases lt_or_gt_of_ne hD with h | h
@@ -369,7 +369,7 @@ theorem sq_lt (hdet : det3 a b c ≠ 0) {t : ℝ} (hab : ⟪a, b⟫ = -t) : t ^ 
   linarith only [h1, h2]
 
 /-- **A tie of two depths.** The three products of `a`, `b`, `c` are `-t` with `t ≥ 0`. Write `W₀ = ‖a‖² + t` and `W₁ = ‖b‖² + t`. Look along `W₁ a + W₀ b`. Then `a` and `b` have the same depth. If the vertex
-opposite `a` is lower, then there is a view with one hill. The first two conditions determine the outline. -/
+opposite `a` is lower, then there is a unimodal view. The first two conditions determine the outline. -/
 theorem isLocallyRupert_of_tie (hD : Minimality.det3 a b c ≠ 0) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (h2' : h₂ < 1) {t W₀ W₁ : ℝ} (ht : 0 ≤ t)
     (hab : ⟪a, b⟫ = -t) (hbc : ⟪b, c⟫ = -t) (hac : ⟪a, c⟫ = -t) (hW₀ : W₀ = ‖a‖ ^ 2 + t) (hW₁ : W₁ = ‖b‖ ^ 2 + t)
     (g0 : (h₀ - m) * (W₁ + W₀) < (h₀ + h₁ + h₂ - m - 1) * W₁) (g1 : (h₁ - m) * (W₁ + W₀) < (h₀ + h₁ + h₂ - m - 1) * W₀)

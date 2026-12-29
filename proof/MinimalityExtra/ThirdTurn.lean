@@ -12,7 +12,7 @@ One vertex `v` is on the axis, and the others form two triangles `a₁ a₂ a₃
 Suppose a side of the triangle `b` runs through the interior. Look along the side `b₂ b₃`: This
 direction is perpendicular to the axis, `v` and `b₁` have the same depth, and `b₂`, `b₃` are hidden.
 The shadow has a side of the triangle `a` at the bottom, and (with a small tilt that hides the third
-point of that triangle) both of its ends are deeper than `v` and `b₁`. So the view has one hill.
+point of that triangle) both of its ends are deeper than `v` and `b₁`. So the view is unimodal.
 -/
 
 @[expose] public section

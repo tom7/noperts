@@ -1,13 +1,13 @@
 module
 
-public import MinimalityExtra.EdgeMeetsPlaneHill
+public import MinimalityExtra.EdgeMeetsPlaneUnimodal
 public import Rupert.Local
 
 /-!
 # The level views of an edge and a kite
 
 Coordinates for `EdgeThroughThePlaneOfItsShadowIsLocallyRupert`: The edge is on the vertical axis, from `(0, 0, -b)` to `(0, 0, p)`, and the three other corners `Q = (q, 0, 0)`, `A`, `C` are level. There are two
-more points `D`, `E`. In a level view the edge is the left side of the shadow and `Q` is on the right. We list the orders of the heights that give one hill. `Near u v` are the views next to `u`, tilted
+more points `D`, `E`. In a level view the edge is the left side of the shadow and `Q` is on the right. We list the orders of the heights that make it unimodal. `Near u v` are the views next to `u`, tilted
 in the direction `v`.
 -/
 
@@ -200,7 +200,7 @@ theorem level_view (K : Kite b p q a₁ a₂ c₁ c₂) (ID : In q a₁ a₂ c�
   · exact .inr (.inr (.inr (.inl h)))
   · exact .inr (.inr (.inr (.inr h)))
 
-/-- The heights for two points above `O Q`, in the order `B, Q, E, D, P`: six cases with one hill. -/
+/-- The heights for two points above `O Q`, in the order `B, Q, E, D, P`: six cases that are unimodal. -/
 def UpperHeights (V : Finset ℝ³) (w B P Q D E : ℝ³) : Prop :=
   (⟪w, P⟫ < ⟪w, B⟫ ∧ ⟪w, B⟫ < ⟪w, Q⟫ ∧ (⟪w, D⟫ < ⟪w, E⟫ ∨ ⟪w, Q⟫ < ⟪w, E⟫ ∨ ⟪w, D⟫ < ⟪w, P⟫ ∨ ¬ Outer V w D ∨ ¬ Outer V w E)) ∨
   (⟪w, Q⟫ < ⟪w, B⟫ ∧ ⟪w, B⟫ < ⟪w, P⟫ ∧ ⟪w, E⟫ < ⟪w, D⟫) ∨
@@ -258,7 +258,7 @@ theorem upper_view (K : Kite b p q a₁ a₂ c₁ c₂) (ID : In q a₁ a₂ c�
     (fun x hx ox => by rcases cov x hx ox with h | h | h | h | h
                        exacts [.inl h, .inr (.inr (.inr (.inr h))), .inr (.inl h), .inr (.inr (.inr (.inl h))), .inr (.inr (.inl h))]) f1 f2 f3 g1 g2 (fun _ _ => g3) ho F1 F2 F3 F4 F5
 
-/-- The heights for `D` above and `E` below `O Q`, in the order `B, E, Q, D, P`: four cases with one hill. -/
+/-- The heights for `D` above and `E` below `O Q`, in the order `B, E, Q, D, P`: four cases that are unimodal. -/
 def MiddleHeights (w B P Q D E : ℝ³) : Prop :=
   (⟪w, B⟫ < ⟪w, D⟫ ∧ ⟪w, P⟫ < ⟪w, D⟫ ∧ ⟪w, B⟫ < ⟪w, E⟫ ∧ ⟪w, P⟫ < ⟪w, E⟫ ∧ ⟪w, D⟫ < ⟪w, Q⟫ ∧ ⟪w, E⟫ < ⟪w, Q⟫) ∨
   (⟪w, D⟫ < ⟪w, B⟫ ∧ ⟪w, D⟫ < ⟪w, P⟫ ∧ ⟪w, E⟫ < ⟪w, B⟫ ∧ ⟪w, E⟫ < ⟪w, P⟫ ∧ ⟪w, Q⟫ < ⟪w, D⟫ ∧ ⟪w, Q⟫ < ⟪w, E⟫) ∨

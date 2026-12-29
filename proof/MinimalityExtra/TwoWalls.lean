@@ -12,7 +12,7 @@ Proof of `BipyramidWithTwoWallsHasAnAcuteAngle`.
 - `Walls`: The hypotheses. `Walls.map`: They do not change under a linear bijection.
 - `Walls.rows_a`, `Walls.rows_b`: The comparisons of heights from the two quadrilateral outlines.
 - `Walls.between`: The foot of the vertex `2` on the edge `15` is between the two walls.
-- `hill`: The three outlines next to the view perpendicular to the edge.
+- `unimodal`: The three outlines next to the view perpendicular to the edge.
 - `tie`: The tilt for the case that `1`, `3`, `5` have the same height.
 -/
 
@@ -161,8 +161,8 @@ theorem fan (H : Bip x s 5 6 U V) (h0 : 0 < ⟪V 0, u⟫) (h1 : ⟪V 1, u⟫ < 0
   have w3 := (hw 3).2.2 (h3.lt_or_eq.imp id fun e => ⟨e, off H.b3 2 4⟩)
   exact once H.hx (by decide) (by decide) (by decide) (H.edge_q.1 ((hw 0).2.1 (.inl h0)) ((hw 1).2.2 (.inl h1))) (H.edge_q.2.2.1 w2 w3)
 
-/-- The three outlines next to the view perpendicular to `15`. Each of them has one hill. -/
-theorem hill (H : Bip x s 5 6 U V) (u0 : 0 < ⟪U 0, w⟫) (u1 : ⟪U 1, w⟫ < 0) (u2 : ⟪U 2, w⟫ < 0) (u4 : 0 < ⟪U 4, w⟫) (v0 : 0 < ⟪V 0, w⟫) (v1 : ⟪V 1, w⟫ < 0) (v2 : ⟪V 2, w⟫ < 0) (v4 : 0 < ⟪V 4, w⟫)
+/-- The three outlines next to the view perpendicular to `15`. Each of them is unimodal. -/
+theorem unimodal (H : Bip x s 5 6 U V) (u0 : 0 < ⟪U 0, w⟫) (u1 : ⟪U 1, w⟫ < 0) (u2 : ⟪U 2, w⟫ < 0) (u4 : 0 < ⟪U 4, w⟫) (v0 : 0 < ⟪V 0, w⟫) (v1 : ⟪V 1, w⟫ < 0) (v2 : ⟪V 2, w⟫ < 0) (v4 : 0 < ⟪V 4, w⟫)
     (u3 : ⟪U 3, w⟫ ≠ 0) (v3 : ⟪V 3, w⟫ ≠ 0) (h : 0 < ⟪U 3, w⟫ ∨ ⟪V 3, w⟫ < 0) (h36 : ⟪x 3, w⟫ ≠ ⟪x 6, w⟫) (h46 : ⟪x 4, w⟫ ≠ ⟪x 6, w⟫)
     (h51 : ⟪x 5, w⟫ < ⟪x 1, w⟫) (h16 : ⟪x 1, w⟫ < ⟪x 6, w⟫) (h35 : ⟪V 3, w⟫ < 0 → ⟪x 3, w⟫ < ⟪x 5, w⟫) : IsLocallyRupert (univ.image x) := by
   have w0 : w ≠ 0 := by rintro rfl; simp at u0
@@ -531,7 +531,7 @@ theorem Walls.tilted (W : Walls x U V a b) (H : Bip x s 5 6 U V) {t : ℝ} (bt :
   have lt35 : ⟪x 3 - x 5, view x t⟫ < 0 ∨ ⟪x 3 - x 5, view x t⟫ = 0 ∧ ⟪x 3 - x 5, v⟫ < 0 → ⟪x 3, w⟫ < ⟪x 5, w⟫ := fun h => by
     refine T.xp 5 3 ?_
     simp only [← neg_sub (x 3) (x 5), inner_neg_left, neg_pos, neg_eq_zero]; exact h
-  refine hill H (T.Ap 0 (.inl G.u0)) (T.An 1 (.inr ⟨G.u1, v1⟩)) (T.An 2 (.inl G.u2)) (T.Ap 4 (.inl G.u4)) (T.Bp 0 (.inl G.v0)) (T.Bn 1 (.inl G.v1)) (T.Bn 2 (.inl G.v2)) (T.Bp 4 (.inl G.v4))
+  refine unimodal H (T.Ap 0 (.inl G.u0)) (T.An 1 (.inr ⟨G.u1, v1⟩)) (T.An 2 (.inl G.u2)) (T.Ap 4 (.inl G.u4)) (T.Bp 0 (.inl G.v0)) (T.Bn 1 (.inl G.v1)) (T.Bn 2 (.inl G.v2)) (T.Bp 4 (.inl G.v4))
     (T.A0 3) (T.B0 3) ?_ (T.x0 3 6 (by decide)) (T.x0 4 6 (by decide)) h51 h16 fun k => ?_
   · rcases ta.lt_or_eq with e | e
     · exact .inl (T.Ap 3 (.inl (by rw [W.u3.2]; exact mul_pos_of_neg_of_neg (sub_neg.2 e) W.u3.1)))

@@ -13,7 +13,7 @@ The solid has the vertices `p 0`, `p 1`, `p 2`, `A l = ∑ m, q l m • p m` and
 - `T`, `F`, `G`, `M`: the signs of the ten faces, from the coordinates of the direction at the tip `0`.
 - `Valid.edges`: the edges between two faces, with their orientation.
 - `of_det`, `image_perm`: the choice of the orientation and of the order of the three edges.
-- `hill`: an outline with one hill. `level_line`: a level line that ends on the opposite side. Both are for a direction in coordinates. -/
+- `unimodal`: a unimodal outline. `level_line`: a level line that ends on the opposite side. Both are for a direction in coordinates. -/
 
 @[expose] public section
 
@@ -326,13 +326,13 @@ theorem Valid.edges (V : Valid p q n c h t) (hD : 0 < det3 (p 0) (p 1) (p 2)) : 
   · exact edge_of (T_neg 1) (T_neg 2) fun v w h1 h2 => side_shift r0 ((b' v w).2.2.2 (vis_of ⟨_, one_pos, vT1 v, vT1 w⟩ h1) (hid_of ⟨_, one_pos, vT2 v, vT2 w⟩ h2))
   · exact edge_of (T_neg 1) (T_neg 0) fun v w h1 h2 => side_shift r0 ((b v w).2.2.2.2.2.2.2 (vis_of ⟨_, one_pos, vT1 v, vT1 w⟩ h1) (hid_of ⟨_, one_pos, vT0 v, vT0 w⟩ h2))
 
-/-! ## One hill, and the level line -/
+/-! ## Unimodality, and the level line -/
 
 /-- After a small tilt of `v` toward `w`, the vertex `a` is lower than `b`. -/
 abbrev Lower (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (t v w : Fin 3 → ℝ) (a b : Fin 7) : Prop :=
   0 < ⟪pt p q t b - pt p q t a, dir p v⟫ ∨ ⟪pt p q t b - pt p q t a, dir p v⟫ = 0 ∧ 0 < ⟪pt p q t b - pt p q t a, dir p w⟫
 
-theorem hill {k : ℕ} {l : Fin (k + 3) → Fin 7} (hl : Function.Injective l) (hs : ∀ i, Side (pt p q t) (dir p v) (dir p w) (l i) (l (i + 1))) (m : Fin (k + 3))
+theorem unimodal {k : ℕ} {l : Fin (k + 3) → Fin 7} (hl : Function.Injective l) (hs : ∀ i, Side (pt p q t) (dir p v) (dir p w) (l i) (l (i + 1))) (m : Fin (k + 3))
     (hp : ∀ i, i ≠ m → i ≠ m + 1 → Lower p q t v w (l i) (l (i - 1)) ∨ Lower p q t v w (l i) (l (i + 1))) : IsLocallyRupert (univ.image (pt p q t)) := by
   have a1 := eventually_all.2 fun i => side_near (hs i)
   have a2 : ∀ᶠ s : ℝ in 𝓝[>] 0, ∀ i, i ≠ m → i ≠ m + 1 → ⟪pt p q t (l i), dir p v + s • dir p w⟫ < ⟪pt p q t (l (i - 1)), dir p v + s • dir p w⟫ ∨

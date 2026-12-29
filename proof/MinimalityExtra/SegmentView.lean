@@ -9,7 +9,7 @@ The solid is an octahedron with a cap, as in `MinimalityExtra.Below`, with all t
 normals of the face that contains only `x i` of the triangle `x 0`, `x 1`, `x 2` and of the face `x 3`, `x 4`, `x 5`. Look along this direction, or along a direction between it and the one from `x k` to `x (3 + i)`. The outline is the pentagon tip, `x i`,
 `x (3 + j)`, `x (3 + i)`, `x j`.
 
-- `exists_between`, `segment_first`: a view on the segment for which the outline has one hill, for the order `0`, `1`, `2`. The outline is in `triangle_first`. This needs the inequality `1 ≤ q 0 0 + q 0 2` for an altitude.
+- `exists_between`, `segment_first`: a view on the segment for which the outline is unimodal, for the order `0`, `1`, `2`. The outline is in `triangle_first`. This needs the inequality `1 ≤ q 0 0 + q 0 2` for an altitude.
 - `segment`: this view or the one of `close_limit` works, for an arbitrary order and with the inequality for the altitude.
 - `top_sign`: if the inequality for an altitude fails, then two products with the normal of `x 3`, `x 4`, `x 5` have a strict order.
 - `crowded`: with this sign, the exceptional case for the altitude is not possible in `segment`. So the inequality for the altitude is not needed.
@@ -302,7 +302,7 @@ In this direction `x i` and `x j` have the same height. In the exceptional case
 - the plane of `x 3`, `x 4`, `x 5` is not closer to `x k` than to `x i`.
 
 Why: Look along `u`, and turn the view a little such that `x i` is higher than `x j`. If `q i i + q i j < 1`, then `x (3 + i)` is lower than both, and the outline goes down from `x i` over `x j` and `x (3 + i)` to `x k`. It goes back to `x i` over `x (3 + j)`, or
-over `x (3 + j)` and `x (3 + k)`. In the second case `x (3 + k)` is higher than `x i`, so there is one hill in both cases. The outline is as described if the product in the exceptional case is not negative. If the plane of `x 3`, `x 4`, `x 5` is closer to `x k` than to
+over `x (3 + j)` and `x (3 + k)`. In the second case `x (3 + k)` is higher than `x i`, so the view is unimodal in both cases. The outline is as described if the product in the exceptional case is not negative. If the plane of `x 3`, `x 4`, `x 5` is closer to `x k` than to
 `x i` in the exceptional case, then the solid is locally Rupert by `TwoSignsForCoordinatesBelowOne` for the order `j`, `k`, `i`. The inequality there follows from the one for the exchanged edges. -/
 def AltitudeOrException : Prop :=
   ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (R c W : Fin 3 → ℝ),

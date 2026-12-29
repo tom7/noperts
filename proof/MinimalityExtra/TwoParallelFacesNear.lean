@@ -845,7 +845,7 @@ Rupert for every metric.
 Why it works: Suppose that it is not. Views next to `e` with a quadrilateral and a pentagon as outline show that `e` is perpendicular to
 `x 1 - x 6`, and give two inequalities for the lengths and angles. At views next to `g` one outline turns at each corner in the sense of the
 direction `g - e`, so `⟪e, g⟫ ≤ ⟪g, g⟫`. At the view from `x 1` to `x 5`, which is parallel to the two faces, the outline is the ring,
-next to it, and every corner of the ring except two neighbors has a higher neighbor. So the shadow has only one hill. -/
+next to it, and every corner of the ring except two neighbors has a higher neighbor. So the shadow has only one peak. -/
 theorem TwoParallelFaces.near :
   ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (J c k d f b m : ℝ),
     IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) →

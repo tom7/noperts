@@ -10,17 +10,17 @@ public import MinimalityExtra.ThirdTurn
 
 The solid is that of `EdgeData`. The main result is `EdgeData.isLocallyRupert`. It uses two views.
 
-**The view along the edge `dm`.** Its shadow has the corners `d = m`, `d'`, `m'`, `t`. If it has two hills, then `d'` and `t` are at least as high
+**The view along the edge `dm`.** Its shadow has the corners `d = m`, `d'`, `m'`, `t`. If it has two peaks, then `d'` and `t` are at least as high
 as `m'`, and `t` is at least as high as `m`. If `d'` and `m'` have the same height, a tilt makes
 `d'` lower (`EdgeData.hasInwardMotion_of_tie_d`).
 
 **The view along the normal of the plane `d m t'`** (`EdgeData.hasInwardMotion_of_plane`). Here `v` and `t` are above the plane, and `d'`
 and `m'` are below. Tilt the view a little, so that `d` is lower than `m`, and `m` lower than `t'`. The rim contains the side `d m`. No vertex below the
-plane comes directly before `v`, `t` or `t'`. So the rim goes from `d` up to `m`, perhaps to `t'`, to the vertices above the plane, and then to those below: one
-hill (`exists_top`). Two of these claims need care. If `d'` comes directly before `t`, both have the same shadow before the tilt, and
+plane comes directly before `v`, `t` or `t'`. So the rim goes from `d` up to `m`, perhaps to `t'`, to the vertices above the plane, and then to those below: it
+is unimodal (`exists_top`). Two of these claims need care. If `d'` comes directly before `t`, both have the same shadow before the tilt, and
 the direction of the tilt is chosen such that this does not happen. If `m'` comes directly before `t`, both have the same shadow before
 the tilt, and the same height in the view along `dm` (`same_shadow_m`). Then another tilt of the view along `dm`
-has one hill (`EdgeData.hasInwardMotion_of_tie_t`).
+is unimodal (`EdgeData.hasInwardMotion_of_tie_t`).
 
 There is no list of the possible rims, and special positions are not a separate case: The tilted view is generic (`exists_view`), and all
 inequalities before the tilt are weak.
@@ -337,7 +337,7 @@ theorem v_ne_t : pt e₁ e₂ n 0 0 h ≠ pt e₁ e₂ n 1 0 ta := fun e => by
   unfold turn at this; norm_num at this
 
 /-- **The view `N`, `1 ≤ y`.** Look along the normal of the plane `d m t'`, tilted a little along `d' - d`, and a little less
-to the left. The view has one hill, unless `v` and `d` are both on the left of `m' t` before the tilt. -/
+to the left. The view is unimodal, unless `v` and `d` are both on the left of `m' t` before the tilt. -/
 theorem hasInwardMotion_of_plane (hV : ConvexIndependent ℝ ((↑) : (solid e₁ e₂ n x y mu ta h) → ℝ³))
     (h11 : ⟪e₁, e₁⟫ = K) (h22 : ⟪e₂, e₂⟫ = L) (h12 : ⟪e₁, e₂⟫ = -g)
     (h1n : ⟪e₁, n⟫ = 0) (h2n : ⟪e₂, n⟫ = 0) (hn : ⟪n, n⟫ = 1)
@@ -737,7 +737,7 @@ theorem edge_fails (h11 : ⟪e₁, e₁⟫ = K) (h22 : ⟪e₂, e₂⟫ = L) (h1
   exact ⟨by linarith, by linarith, by linarith⟩
 
 /-- **The half-turn, `1 ≤ y`.** Let `a = x K - y g > 0` and `b = y L - x g ≥ 0`, and suppose that the view along `d d'`, the
-horizontal line of the plane `d d' m`, does not have one hill (this is `H2`). Then the view along the edge `dm` has one hill, or
+horizontal line of the plane `d d' m`, is not unimodal (this is `H2`). Then the view along the edge `dm` is unimodal, or
 the view along the normal of the plane `d m t'`. In special positions this is the view after a suitable small tilt. -/
 theorem isLocallyRupert (hV : ConvexIndependent ℝ ((↑) : (solid e₁ e₂ n x y mu ta h) → ℝ³))
     (h11 : ⟪e₁, e₁⟫ = K) (h22 : ⟪e₂, e₂⟫ = L) (h12 : ⟪e₁, e₂⟫ = -g)

@@ -5,15 +5,15 @@ public import MinimalityExtra.ViewAlongAHubEdge
 /-!
 # The level of a corner of the base of a tetrahedron with three caps
 
-Proofs of `TricappedWithHillAtTheLevelOfACornerIsLocallyRupert` and `TricappedWithAnAcuteAngleIsLocallyRupert`. The notation is that of `MinimalityExtra.NextToAHubEdge`. We write `w = x 3 - x 0`, `y = x 3 - x 2`, and `r = turn x β` with `β = b 1 2 / d 1`. This is
+Proofs of `TricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert` and `TricappedWithAnAcuteAngleIsLocallyRupert`. The notation is that of `MinimalityExtra.NextToAHubEdge`. We write `w = x 3 - x 0`, `y = x 3 - x 2`, and `r = turn x β` with `β = b 1 2 / d 1`. This is
 the direction of the line in which the plane of `035` meets the plane of the base.
 
-* `outline_cap`, `outline_hill`: The outlines `0 6 3 5` and `4 0 3 1 2`, from the signs of the faces.
+* `outline_cap`, `outline_unimodal`: The outlines `0 6 3 5` and `4 0 3 1 2`, from the signs of the faces.
 * `diagonal`: If the outline is a quadrilateral, then the ends of the diagonal in front are not lower than the hub.
 * `cap_angle_of`, `cap_angle_row`: The angle at the cap `5` between the hub and the corner `2` is not acute. If `d 1 + d 2 = 1 + b 1 3`, then this follows from the view along the edge `05` (`MinimalityExtra.ViewAlongAHubEdge`).
 * `Prods`: The inequalities between the products of `w`, `r`, `y`, and what follows from them.
 * `level_row`: The view in which `3` is at the level of the hub comes before the face `024` is hidden.
-* `isLocallyRupert_of_hill`, `isLocallyRupert_of_angle`: The two theorems.
+* `isLocallyRupert_of_unimodal`, `isLocallyRupert_of_angle`: The two theorems.
 * `similar_132`, `similar_231`, `distance`: Other numberings, and a comparison of distances. They are used in `MinimalityExtra.TwoCloseOuterFaces`.
 -/
 
@@ -58,7 +58,7 @@ theorem outline_cap (hS : Solid x) (F : Frame x d b e f g) (h1 : d 2 * ⟪g, u�
   exacts [side n5 n4 p5 p4 0 6, side n9 n4 p9 p4 6 3, side n8 n2 p8 p2 3 5, side n3 n2 p3 p2 5 0]
 
 /-- The outline `4 0 3 1 2`. The faces `024`, `035`, `123` are visible, and `014`, `036`, `136`, `124` are hidden. -/
-theorem outline_hill (hS : Solid x) (F : Frame x d b e f g) (h0 : 0 < ⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫) (h1 : d 1 * ⟪f, u⟫ + b 1 2 * ⟪e, u⟫ < 0) (h2 : 0 < d 2 * ⟪e, u⟫ + b 2 1 * ⟪f, u⟫)
+theorem outline_unimodal (hS : Solid x) (F : Frame x d b e f g) (h0 : 0 < ⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫) (h1 : d 1 * ⟪f, u⟫ + b 1 2 * ⟪e, u⟫ < 0) (h2 : 0 < d 2 * ⟪e, u⟫ + b 2 1 * ⟪f, u⟫)
     (h3 : d 2 * (⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫) < ⟪f, u⟫) (h4 : d 3 * (⟪e, u⟫ + ⟪f, u⟫ + ⟪g, u⟫) < ⟪g, u⟫) (h5 : 0 < d 3 * ⟪f, u⟫ + b 3 2 * ⟪g, u⟫) (h6 : d 3 * ⟪e, u⟫ + b 3 1 * ⟪g, u⟫ < 0) :
     HasOutline x u ![4, 0, 3, 1, 2] := by
   obtain ⟨s1, s2, -, s4, -, s6, s7, -, s9, s10⟩ := F.signs
@@ -460,8 +460,8 @@ theorem level_row (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRuper
   rw [real_inner_comm, val] at this
   linarith
 
-/-- **The hill.** With the strict inequalities. -/
-theorem isLocallyRupert_of_hill (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 < d 2) (h13 : b 1 3 ≤ d 1) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1)
+/-- **Unimodality.** With the strict inequalities. -/
+theorem isLocallyRupert_of_unimodal (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 < d 2) (h13 : b 1 3 ≤ d 1) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1)
     (hj : 1 + b 1 3 - d 1 ≤ d 2) (h : (1 + b 1 3 - d 1) * b 3 1 < d 1 * b 3 2) : IsLocallyRupert (univ.image x) := by
   by_contra hN
   have d1 := F.T.ci.d0
@@ -558,7 +558,7 @@ theorem isLocallyRupert_of_hill (hS : Solid x) (F : Frame x d b e f g) (h12 : b 
   have val := fun m => inner_path (x := x) (β := β) m t ε
   set u := -turn x β + t • (x 3 - x 0) - ε • (x 2 - x 0) with hu
   have O : HasOutline x u ![4, 0, 3, 1, 2] := by
-    apply outline_hill hS F <;> simp only [e0, f0, g0] <;> linarith [mul_pos d1 ε0, mul_pos d3 a6, mul_pos b32 (by linarith : 0 < 1 - β + t)]
+    apply outline_unimodal hS F <;> simp only [e0, f0, g0] <;> linarith [mul_pos d1 ε0, mul_pos d3 a6, mul_pos b32 (by linarith : 0 < 1 - β + t)]
   have l0 : ⟪x 0 - x 0, u⟫ = 0 := by simp
   refine hN (LeverPentagon.locallyRupert_of_outline (k := 4) (by norm_num) (by decide) O 3 fun l l1 l2 => ?_)
   fin_cases l
@@ -573,8 +573,8 @@ theorem ranking (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert 
   have h13 : b 1 3 ≤ d 1 := not_lt.1 fun h => hN (no_cycle F.T hS.injective (one_lt_of_fold F.T.jk h23 F.T.cj.b1 F.T.ck.b1) (lt_of_fold F h12) h)
   exact ⟨h13, not_lt.1 fun h => hN (isLocallyRupert_of_caps F.T.rot.rot.swap hS.injective h13 h23 (Or.inl (Or.inl h)))⟩
 
-/-- `isLocallyRupert_of_hill` with the ties, and without the ranking of `1` and `3`. -/
-theorem isLocallyRupert_of_hill' (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1)
+/-- `isLocallyRupert_of_unimodal` with the ties, and without the ranking of `1` and `3`. -/
+theorem isLocallyRupert_of_unimodal' (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1)
     (h : (1 + b 1 3 - d 1) * b 3 1 < d 1 * b 3 2) : IsLocallyRupert (univ.image x) := by
   by_contra hN
   have ⟨h13, hj'⟩ := ranking hS F hN h12 h23
@@ -584,7 +584,7 @@ theorem isLocallyRupert_of_hill' (hS : Solid x) (F : Frame x d b e f g) (h12 : b
     have h2 := lt_of_fold F h12
     have := mul_pos (sub_pos.2 ((div_lt_one F.T.cj.b0).2 h2)) (add_pos F.T.ci.d0 F.T.cj.b0)
     exact hN (FaceParallelToABaseEdge.isLocallyRupert_of_parallel F.T.rot.rot hS.injective e (Or.inr (by linarith)))
-  · exact hN (isLocallyRupert_of_hill hS F h12 h23 h13 h3 h3' (by linarith) h)
+  · exact hN (isLocallyRupert_of_unimodal hS F h12 h23 h13 h3 h3' (by linarith) h)
 
 /-! ### The level of `1` or `3` in the view along `12` -/
 
@@ -715,14 +715,14 @@ theorem _root_.MinimalityExtra.heightsInTheViewAlongTheEdgeToACap : HeightsInThe
   simp only [inner_sub_right] at a1 a2 a3 a4 ⊢
   refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith
 
-theorem _root_.MinimalityExtra.tricappedWithHillAtTheLevelOfACornerIsLocallyRupert : TricappedWithHillAtTheLevelOfACornerIsLocallyRupert := by
+theorem _root_.MinimalityExtra.tricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert : TricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert := by
   intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS c1 c2 c3 h12 h23 h3 h
   replace hS : Solid x := hS
   obtain ⟨d, b, e, f, g, F⟩ := exists_frame hS
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T c1
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot.swap c2
   obtain ⟨rfl, rfl, rfl⟩ := numbers F.T.rot c3
-  exact isLocallyRupert_of_hill' hS F h12 h23 (h3.elim (fun h => h.le) fun h => h.1.le) (h3.imp_right fun h => h.2) h
+  exact isLocallyRupert_of_unimodal' hS F h12 h23 (h3.elim (fun h => h.le) fun h => h.1.le) (h3.imp_right fun h => h.2) h
 
 theorem _root_.MinimalityExtra.tricappedWithAnAcuteAngleIsLocallyRupert : TricappedWithAnAcuteAngleIsLocallyRupert := by
   intro x d₁ b₁₂ b₁₃ d₃ b₃₁ b₃₂ hS c1 c3 h12 hd hl
@@ -739,7 +739,7 @@ theorem _root_.MinimalityExtra.tricappedWithAnAcuteAngleIsLocallyRupert : Tricap
 
 /-! ### Examples -/
 
-/-- An example for `TricappedWithHillAtTheLevelOfACornerIsLocallyRupert` and `TricappedWithAnAcuteAngleIsLocallyRupert`. -/
+/-- An example for `TricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert` and `TricappedWithAnAcuteAngleIsLocallyRupert`. -/
 noncomputable def ex1 : Fin 7 → ℝ³ :=
   ![0, !₂[1, 0, 0], !₂[0, 1, 0], !₂[0, 0, 1], !₂[4 / 15, 8 / 15, -1 / 15], !₂[-6 / 5, 1, 4 / 5], !₂[5 / 7, -4 / 7, 2 / 7]]
 
@@ -764,7 +764,7 @@ theorem ex1_solid : Solid ex1 := by
     fin_cases i <;> first | (exact absurd hi (by decide)) | (fin_cases j <;> simp [ex1, inner3] <;> norm_num)
 
 theorem ex1_isLocallyRupert : IsLocallyRupert (univ.image ex1) := by
-  refine tricappedWithHillAtTheLevelOfACornerIsLocallyRupert ex1 3 (5 / 2) 2 1 (5 / 4) (1 / 2) (1 / 4) 1 2 ex1_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inl (by norm_num)) (by norm_num)
+  refine tricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert ex1 3 (5 / 2) 2 1 (5 / 4) (1 / 2) (1 / 4) 1 2 ex1_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inl (by norm_num)) (by norm_num)
   all_goals ext l; fin_cases l <;> norm_num [ex1]
 
 /-- The same solid, with the other theorem. -/
@@ -798,7 +798,7 @@ theorem ex2_solid : Solid ex2 := by
     fin_cases i <;> first | (exact absurd hi (by decide)) | (fin_cases j <;> simp [ex2, inner3] <;> norm_num)
 
 theorem ex2_isLocallyRupert : IsLocallyRupert (univ.image ex2) := by
-  refine tricappedWithHillAtTheLevelOfACornerIsLocallyRupert ex2 3 (5 / 2) 2 1 (5 / 4) (1 / 2) 1 2 3 ex2_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inr (by norm_num)) (by norm_num)
+  refine tricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert ex2 3 (5 / 2) 2 1 (5 / 4) (1 / 2) 1 2 3 ex2_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inr (by norm_num)) (by norm_num)
   all_goals ext l; fin_cases l <;> norm_num [ex2]
 
 end Minimality.LevelOfACorner

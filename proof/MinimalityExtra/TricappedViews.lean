@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.OneHill
+public import MinimalityExtra.UnimodalOutline
 public import MinimalityExtra.TriangularShadow
 
 @[expose] public section
@@ -449,7 +449,7 @@ theorem orient {x : Fin 7 → ℝ³} {t t' : Finset (Fin 7)} {F G : ℝ³} (h : 
 theorem zmod4 {P : ZMod 4 → Prop} (h0 : P 0) (h1 : P 1) (h2 : P 2) (h3 : P 3) : ∀ i, P i := by
   intro i; fin_cases i <;> assumption
 
-/-- The outline `1 6 3 2` has one hill if `2` is above `1` or `3` and `6` is below `1` or `3`. -/
+/-- The outline `1 6 3 2` is unimodal if `2` is above `1` or `3` and `6` is below `1` or `3`. -/
 theorem ear {x : Fin 7 → ℝ³} (h : Solid x) (hd : det3 (x 3 - x 1) (x 2 - x 1) (x 0 - x 1) < 0) {u n016 n036 n123 n124 n136 n235 : ℝ³}
     (h016 : IsOuterNormal x {0, 1, 6} n016) (h036 : IsOuterNormal x {0, 3, 6} n036) (h123 : IsOuterNormal x {1, 2, 3} n123)
     (h124 : IsOuterNormal x {1, 2, 4} n124) (h136 : IsOuterNormal x {1, 3, 6} n136) (h235 : IsOuterNormal x {2, 3, 5} n235)
@@ -472,7 +472,7 @@ theorem ear {x : Fin 7 → ℝ³} (h : Solid x) (hd : det3 (x 3 - x 1) (x 2 - x 
     have j2 : j ∈ t' := by by_contra hj; exact (off hG j a hj h2).ne e2
     exact (h3 j j1 j2).imp (congrArg x) (congrArg x)
   have mem : ∀ i, x i ∈ univ.image x := fun i => mem_image_of_mem x (mem_univ i)
-  refine oneHillNextToAViewIsLocallyRupert (univ.image x) u 0 4 (fun i => x ((![1, 6, 3, 2] : Fin 4 → Fin 7) i))
+  refine unimodalOutlineNextToAViewIsLocallyRupert (univ.image x) u 0 4 (fun i => x ((![1, 6, 3, 2] : Fin 4 → Fin 7) i))
     (![n136, n136, n123, n123] : Fin 4 → ℝ³) (![n016, n036, n235, n124] : Fin 4 → ℝ³) (by rintro rfl; simp at u123) le_rfl
     (hx.comp (show Function.Injective (![1, 6, 3, 2] : Fin 4 → Fin 7) by decide)) (zmod4 ?_ ?_ ?_ ?_) (zmod4 ?_ ?_ ?_ ?_) (zmod4 ?_ ?_ ?_ ?_) (zmod4 ?_ ?_ ?_ ?_) ?_
   · exact ⟨mem 1, on h136 6 1, on h016 6 1, orient h136 h016 1 6 3 0 d0 (ne _ _ (by decide))⟩

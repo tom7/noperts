@@ -10,7 +10,7 @@ A solid with a half-turn about the axis `n` and one vertex `v = h n` on the axis
 consider three pairs: the lowest one, `±c`, at the height `0`, and `±p + zp n`, `±q + zq n`.
 
 `hasInwardMotion_horizontal`: Look along a direction perpendicular to the axis such that `c` or `p` appears in full
-length. If the pair `q` is hidden, the view has one hill. The rim is `v, p, c, c', p'` or `v, c, c'`, and the depths are
+length. If the pair `q` is hidden, the view is unimodal. The rim is `v, p, c, c', p'` or `v, c, c'`, and the depths are
 odd under the half-turn, so the points on one side of the axis are at least as high as those on the other side.
 
 `hasInwardMotion_throughEdge`: The view along the common direction of the plane through the axis and `t` and the plane

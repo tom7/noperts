@@ -3,7 +3,7 @@ module
 public import MinimalityExtra.ThreeBalancedVertices
 public import MinimalityExtra.ApexEdgeHeights
 public import MinimalityExtra.TiedSides
-public import MinimalityExtra.OneHill
+public import MinimalityExtra.UnimodalOutline
 
 /-!
 # The selected label of a bipyramid over a pentagon in nine numbers
@@ -15,7 +15,7 @@ The case `Sel` of `ThreeBalancedVertices.Hyp.reduce`. With `p`, `e`, `g` the vec
 - `Label`: The inequalities between the numbers. `Frame`: The numbers of a solid.
 - `parallel_side`: If moreover the face `125` is parallel to the side `34` (a tie at the vertex `1`), the solid is locally Rupert. If `126`
   is parallel to it too, this is the theorem about two parallel sides of the ring. Otherwise the heights at the edge `36` and the rows of
-  the views along the side `34` show that the view from `4` to `3`, tilted, has the pentagon `1 6 4 5 2` as its outline with one hill.
+  the views along the side `34` show that the view from `4` to `3`, tilted, has the pentagon `1 6 4 5 2` as its outline that is unimodal.
 - `numbers`: The case `Sel` is locally Rupert, or satisfies `Label`.
 -/
 
@@ -90,7 +90,7 @@ private theorem det_edge {F G w b c : ℝ³} (Fw : ⟪F, w⟫ = 0) (Gw : ⟪G, w
   have := mul_pos (mul_pos_of_neg_of_neg Fc Gb) (real_inner_self_pos.2 w0)
   linarith
 
-/-- The two conditions on the faces at an edge, in `OneHillNextToAViewIsLocallyRupert`. -/
+/-- The two conditions on the faces at an edge, in `UnimodalOutlineNextToAViewIsLocallyRupert`. -/
 private theorem hull {s t : Finset (Fin 7)} {F G : ℝ³} (hF : IsOuterNormal y s F) (hG : IsOuterNormal y t G) (o q : Fin 7) (os : o ∈ s) (ot : o ∈ t)
     (h : ∀ j, j ∈ s → j ∈ t → j = o ∨ j = q) : ∀ w ∈ univ.image y, ⟪F, w - y o⟫ ≤ 0 ∧ ⟪G, w - y o⟫ ≤ 0 ∧
       (⟪F, w - y o⟫ = 0 → ⟪G, w - y o⟫ = 0 → w = y o ∨ w = y q) := by
@@ -356,7 +356,7 @@ private theorem parallel_one (W : Ring y U V a b m i d f J c k) (Lb : ApexEdgeHe
     rw [e1]; exact neg_pos.2 (neg_of_mul_pos_left h n.le)
   apply hL
   rcases D.lt_or_gt with n | n
-  · refine oneHillNextToAViewIsLocallyRupert _ (y 3 - y 4) (-(p + g)) 5 ![y 2, y 5, y 4, y 6, y 1] ![U 2, U 3, V 3, V 1, V 1] ![U 1, U 4, V 4, V 0, U 1]
+  · refine unimodalOutlineNextToAViewIsLocallyRupert _ (y 3 - y 4) (-(p + g)) 5 ![y 2, y 5, y 4, y 6, y 1] ![U 2, U 3, V 3, V 1, V 1] ![U 1, U 4, V 4, V 0, U 1]
       u0' (by norm_num) ?_ ?_ ?_ ?_ ?_ ?_
     · have h : Function.Injective (y ∘ ![2, 5, 4, 6, 1]) := inj.comp (by decide)
       have r : (![y 2, y 5, y 4, y 6, y 1] : ZMod 5 → ℝ³) = y ∘ ![2, 5, 4, 6, 1] := by funext j; fin_cases j <;> rfl
@@ -386,7 +386,7 @@ private theorem parallel_one (W : Ring y U V a b m i d f J c k) (Lb : ApexEdgeHe
           linarith
         · exact .inr rfl
       rcases peak j h4 h5 with rfl | rfl <;> rcases peak l h6 h7 with rfl | rfl <;> first | exact h1 rfl | exact h2 rfl | exact h3 rfl
-  · refine oneHillNextToAViewIsLocallyRupert _ (y 3 - y 4) (-(p + g)) 5 ![y 1, y 6, y 4, y 5, y 2] ![V 1, V 3, U 3, U 2, V 1] ![V 0, V 4, U 4, U 1, U 1]
+  · refine unimodalOutlineNextToAViewIsLocallyRupert _ (y 3 - y 4) (-(p + g)) 5 ![y 1, y 6, y 4, y 5, y 2] ![V 1, V 3, U 3, U 2, V 1] ![V 0, V 4, U 4, U 1, U 1]
       u0' (by norm_num) ?_ ?_ ?_ ?_ ?_ ?_
     · have h : Function.Injective (y ∘ ![1, 6, 4, 5, 2]) := inj.comp (by decide)
       have r : (![y 1, y 6, y 4, y 5, y 2] : ZMod 5 → ℝ³) = y ∘ ![1, 6, 4, 5, 2] := by funext j; fin_cases j <;> rfl

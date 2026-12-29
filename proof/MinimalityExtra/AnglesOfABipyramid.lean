@@ -28,7 +28,7 @@ namespace MinimalityExtra.AnglesOfABipyramid
 open Minimality.TricappedViews (on off off')
 open Minimality (det3_expand)
 open PlaneThroughTwoEdges (Bip exists_bip left outer_of)
-open EdgeViewOfABipyramid (Quad Turns turn turn_of_edge strictRow quad_closure same one_hill adjoint_inner rename)
+open EdgeViewOfABipyramid (Quad Turns turn turn_of_edge strictRow quad_closure same unimodal_outline adjoint_inner rename)
 open TwoWalls (Walls view inner_view)
 open Minimality.SideWall (Edge cycle4 cycle5)
 
@@ -327,11 +327,11 @@ theorem Side.pos04 (W : Side x U V) (H : Bip x s 5 6 U V) (hL : ¬ IsLocallyRupe
 
 /-! ### The pentagon -/
 
-/-- In the view along the edge `46`, `5` and `0` are in the order that excludes one hill. -/
+/-- In the view along the edge `46`, `5` and `0` are in the order that excludes unimodality. -/
 theorem Side.low (W : Side x U V) (H : Bip x s 5 6 U V) (hL : ¬ IsLocallyRupert (univ.image x)) : ⟪x 5 - x 0, x 6 - x 4⟫ ≤ 0 := by
   by_contra! h5
   obtain ⟨w, T⟩ := H.tilt (x 6 - x 4) (x 6 - x 5)
-  exact hL (one_hill H (T.Ap 0 (.inl W.w0)) (T.Ap 1 (.inl W.w1)) (T.An 2 (.inl W.w2)) (T.An 3 (.inl (off W.a3 6 4))) (T.An 4 (.inl (off W.a4 6 4))) (T.Bp 2 (.inl (off' W.b2 6 4)))
+  exact hL (unimodal_outline H (T.Ap 0 (.inl W.w0)) (T.Ap 1 (.inl W.w1)) (T.An 2 (.inl W.w2)) (T.An 3 (.inl (off W.a3 6 4))) (T.An 4 (.inl (off W.a4 6 4))) (T.Bp 2 (.inl (off' W.b2 6 4)))
     (T.Bp 3 (.inr ⟨on W.b3 6 4, off' W.b3 6 5⟩)) (T.Bp 4 (.inr ⟨on W.b4 6 4, off' W.b4 6 5⟩)) T.x0 (T.xp 2 3 (.inl (W.pos23 H hL))) (.inl (T.xp 0 4 (.inl (W.pos04 H hL)))) (.inl (T.xp 5 0 (.inl h5))))
 
 /-- `0` is not on the lines `45` and `46`. -/
@@ -606,8 +606,8 @@ theorem edge_52 (H : Bip x s 5 6 U V) (h : 0 < ⟪U 2, w⟫) (h' : ⟪U 1, w⟫ 
 theorem edge_51 (H : Bip x s 5 6 U V) (h : 0 < ⟪U 1, w⟫) (h' : ⟪U 0, w⟫ < 0) : Edge x s w 5 1 := H.s1p.rot.rot.edge H.hx 0 H.a1 H.a0 h h'
 theorem edge_16 (H : Bip x s 5 6 U V) (h : 0 < ⟪V 1, w⟫) (h' : ⟪V 0, w⟫ < 0) : Edge x s w 1 6 := H.s1q.rot.edge H.hx 0 H.b1 H.b0 h h'
 
-/-- The outline `3 5 2 1 6` or `3 5 1 6` has one hill, if `1` is higher than `6`, `6` is higher than `3`, and `5` is lower than `1` and `2`. -/
-theorem one_hill' (H : Bip x s 5 6 U V) (u0 : ⟪U 0, w⟫ < 0) (u1 : ⟪U 1, w⟫ ≠ 0) (u2 : 0 < ⟪U 2, w⟫) (u3 : ⟪U 3, w⟫ < 0) (v0 : ⟪V 0, w⟫ < 0) (v1 : 0 < ⟪V 1, w⟫) (v2 : 0 < ⟪V 2, w⟫) (v3 : ⟪V 3, w⟫ < 0)
+/-- The outline `3 5 2 1 6` or `3 5 1 6` is unimodal, if `1` is higher than `6`, `6` is higher than `3`, and `5` is lower than `1` and `2`. -/
+theorem unimodal_outline' (H : Bip x s 5 6 U V) (u0 : ⟪U 0, w⟫ < 0) (u1 : ⟪U 1, w⟫ ≠ 0) (u2 : 0 < ⟪U 2, w⟫) (u3 : ⟪U 3, w⟫ < 0) (v0 : ⟪V 0, w⟫ < 0) (v1 : 0 < ⟪V 1, w⟫) (v2 : 0 < ⟪V 2, w⟫) (v3 : ⟪V 3, w⟫ < 0)
     (h12 : ⟪x 1, w⟫ ≠ ⟪x 2, w⟫) (h61 : ⟪x 6, w⟫ < ⟪x 1, w⟫) (h36 : ⟪x 3, w⟫ < ⟪x 6, w⟫) (h51 : ⟪x 5, w⟫ < ⟪x 1, w⟫) (h52 : ⟪x 5, w⟫ < ⟪x 2, w⟫) : IsLocallyRupert (univ.image x) := by
   have w0 : w ≠ 0 := by rintro rfl; simp at u0
   have e35 := H.edge_p.2.2.1 u2 u3
@@ -642,7 +642,7 @@ theorem foot_view (H : Bip x s 5 6 U V) {α j ρ r m : ℝ} (S : Shadow (x 0 - x
   -- the tilt
   obtain ⟨η, v1', -, v0'⟩ := LevelSideInAFacePlane.direction (m := V 0) (T := x 1 - x 6) (Q := x 5 - x 1) (sub_ne_zero.2 (H.hx.ne (by decide))) (on H.b0 1 6) (off H.b0 5 1)
   obtain ⟨w, T⟩ := H.tilt (r • (x 6 - x 1) - (x 0 - x 1)) (-V 0 + η • (x 1 - x 6))
-  refine one_hill' H (T.An 0 (.inl ?_)) (T.A0 1) (T.Ap 2 (.inl u2)) (T.An 3 (.inl u3)) (T.Bn 0 (.inr ⟨?_, v0'⟩)) (T.Bp 1 (.inl ?_)) (T.Bp 2 (.inl v2)) (T.Bn 3 (.inl v3)) (T.x0 1 2 (by decide))
+  refine unimodal_outline' H (T.An 0 (.inl ?_)) (T.A0 1) (T.Ap 2 (.inl u2)) (T.An 3 (.inl u3)) (T.Bn 0 (.inr ⟨?_, v0'⟩)) (T.Bp 1 (.inl ?_)) (T.Bp 2 (.inl v2)) (T.Bn 3 (.inl v3)) (T.x0 1 2 (by decide))
     (T.xp 1 6 (.inr ⟨?_, v1'⟩)) (T.xp 6 3 (.inl ?_)) (T.xp 1 5 (.inl ?_)) (T.xp 2 5 (.inl ?_))
   · rw [ev, on H.a0 0 1, sub_zero]; exact mul_neg_of_pos_of_neg S.r0 (off H.a0 6 1)
   · rw [ev, on H.b0 0 1, on H.b0 6 1]; ring

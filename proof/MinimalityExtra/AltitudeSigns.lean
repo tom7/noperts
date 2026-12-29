@@ -6,11 +6,11 @@ public import MinimalityExtra.CloseView
 # The view along an altitude at the tip, from the signs of a few normals
 
 The solid is an octahedron with a cap, as in `MinimalityExtra.TipPiercing`: The tip is `x 6`, and `q i l` are the coordinates of `x 3`, `x 4`, `x 5` in the basis of the three edges at the tip. Look along the altitude `u` from the tip in the face with the edges `0` and `1`, where
-the edge `2` is perpendicular to this face. So `x 0` and `x 1` have the same depth, the tip and `x 2` have depth 0, and `x (3 + i)` has the depth `q i 0 + q i 1`, up to a factor. If `q 0 0 + q 0 1 < 1`, then a small tilt gives a view with one hill, if a few signs are right. No bound
+the edge `2` is perpendicular to this face. So `x 0` and `x 1` have the same depth, the tip and `x 2` have depth 0, and `x (3 + i)` has the depth `q i 0 + q i 1`, up to a factor. If `q 0 0 + q 0 1 < 1`, then a small tilt gives a unimodal view, if a few signs are right. No bound
 for a single coordinate is needed.
 
 - `rim_two`: an outline in which only two neighbors can be peaks.
-- `pentagon_of_depths`: the outline `x 1`, `x 0`, `x 4`, `x 2`, `x 3` has one hill if the depths of `x 2`, `x 3`, `x 1`, `x 0` increase. No angles are needed.
+- `pentagon_of_depths`: the outline `x 1`, `x 0`, `x 4`, `x 2`, `x 3` is unimodal if the depths of `x 2`, `x 3`, `x 1`, `x 0` increase. No angles are needed.
 - `no_valley`: a corner of the outline at the hidden face `x 3`, `x 4`, `x 5` is not the lowest vertex of this face.
 - `strict_aux`, `strict`: all outlines that can occur next to the altitude, for given strict signs.
 - `altitude_signs`: the tilt.
@@ -31,7 +31,7 @@ variable {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t f g : Fin 3 → 
 
 /-! ## Outlines -/
 
-/-- **An outline in which only two neighbors can be peaks.** Every corner except `l m` and `l (m + 1)` is lower than one of its two neighbors. So there is one hill. -/
+/-- **An outline in which only two neighbors can be peaks.** Every corner except `l m` and `l (m + 1)` is lower than one of its two neighbors. So the view is unimodal. -/
 theorem rim_two_of {V : Finset ℝ³} {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (k : ℕ) (hk : 4 ≤ k) (l : ZMod k → Fin 7) (hl : Function.Injective l) (hV : HasPath x l V) (hs : ∀ i, Side x u v (l i) (l (i + 1))) (m : ZMod k)
     (hp : ∀ i, i ≠ m → i ≠ m + 1 → ⟪x (l i) - x 6, u⟫ < ⟪x (l (i - 1)) - x 6, u⟫ ∨ ⟪x (l i) - x 6, u⟫ < ⟪x (l (i + 1)) - x 6, u⟫) : IsLocallyRupert V := by
   have low : ∀ i, i ≠ m → i ≠ m + 1 → ⟪x (l (i - 1)), u⟫ ≤ ⟪x (l i), u⟫ → ⟪x (l (i + 1)), u⟫ ≤ ⟪x (l i), u⟫ → False := fun i h1 h2 k1 k2 =>

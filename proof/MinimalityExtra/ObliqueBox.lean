@@ -3,20 +3,20 @@ module
 public import Mathlib.Data.Fin.Tuple.Sort
 public import MinimalityExtra
 public import MinimalityExtra.CubeBasic
-public import MinimalityExtra.OneHill
+public import MinimalityExtra.UnimodalOutline
 public import MinimalityExtra.SectionShadow
 
 /-!
 # Boxes without a corner
 
 Proofs of `BoxWithoutCornerHasLargeSection`, `SolidWithBoxWithoutCornerIsRupert`, `SolidNearObliqueBoxWithoutCornerIsRupert`,
-`ObliqueBoxWithoutCornerHasOneHill` and `SevenPointsNearObliqueBoxAreRupert`.
+`ObliqueBoxWithoutCornerIsUnimodal` and `SevenPointsNearObliqueBoxAreRupert`.
 
-One hill:
+Unimodality:
 - `outer_plane`, `far_plane`, `near_plane`, `base_plane`: supporting planes at the edges of the outline, nearly parallel to the faces of the exact box, with bounds.
   They need not contain faces of the solid, so the type of the solid does not matter.
 - `step`: An edge between a visible and a hidden supporting plane, in the coordinates of three oblique axes.
-- `Near.hill_of_hexagon`, `Near.hill_of_hub`: the outlines and the heights.
+- `Near.unimodal_of_hexagon`, `Near.unimodal_of_hub`: the outlines and the heights.
 - `Near.hasInwardMotion`: the choice of the view.
 
 Section:
@@ -799,7 +799,7 @@ theorem Near.edge20 (N : Near ε l1 l2 l3 x1 x2 x3 y1 y2 y3 w1 w2 w3) {r e1 e2 e
     (Or.inr (Or.inl (by simp only [cr, Q0, Q2, Prod.fst_sub, Prod.snd_sub]; exact mul_pos_of_neg_of_neg (by linarith only [(prod_lt pe k m).2]) (by linarith only [p2]))))⟩
 
 /-- The outline with six corners: All three axes are seen from the outside, and one of the caps `1`, `2` is lower than the hub. -/
-theorem Near.hill_of_hexagon (N : Near ε l1 l2 l3 x1 x2 x3 y1 y2 y3 w1 w2 w3) {r e1 e2 e3 : ℝ³} (hD : det3 e1 e2 e3 ≠ 0)
+theorem Near.unimodal_of_hexagon (N : Near ε l1 l2 l3 x1 x2 x3 y1 y2 y3 w1 w2 w3) {r e1 e2 e3 : ℝ³} (hD : det3 e1 e2 e3 ≠ 0)
     {s d1 d2 d3 q η : ℝ} (hs : 5 / 4 * ε ≤ s) (hs2 : s ≤ 11 / 200) (hq : 0 < q)
     (hd : ∀ w, ⟪lin e1 e2 e3 w, lin e1 e2 e3 (5 / 4 * ε, s, 1)⟫ = q * dt (d1, d2, d3) w)
     (hη : ε * (|d1| + |d2| + |d3|) ≤ η) (h1 : η < |d1|) (h2 : η < |d2|) (h3 : η < d3) (hneg : d1 < 0 ∨ d2 < 0) :
@@ -905,7 +905,7 @@ theorem Near.far (N : Near ε l1 l2 l3 x1 x2 x3 y1 y2 y3 w1 w2 w3) {s n1 n2 n3 :
   linarith only [h6, h7, h8, p3]
 
 /-- The outlines through the hub: The first axis is seen from behind, and all caps are higher than the hub. -/
-theorem Near.hill_of_hub (N : Near ε l1 l2 l3 x1 x2 x3 y1 y2 y3 w1 w2 w3) {r e1 e2 e3 : ℝ³} (hD : det3 e1 e2 e3 ≠ 0)
+theorem Near.unimodal_of_hub (N : Near ε l1 l2 l3 x1 x2 x3 y1 y2 y3 w1 w2 w3) {r e1 e2 e3 : ℝ³} (hD : det3 e1 e2 e3 ≠ 0)
     {s d1 d2 d3 q η : ℝ} (hs : 5 / 4 * ε ≤ s) (hs2 : s ≤ 11 / 200) (hq : 0 < q)
     (hd : ∀ w, ⟪lin e1 e2 e3 w, lin e1 e2 e3 (-(5 / 4 * ε), s, 1)⟫ = q * dt (d1, d2, d3) w)
     (hη : ε * (|d1| + |d2| + |d3|) ≤ η) (h1 : η < d1) (h2 : η < d2) (h3 : 9 / 10 ≤ d3) (hη2 : η ≤ 1 / 20) (h4 : d1 ≤ 11 / 10) :
@@ -1070,7 +1070,7 @@ theorem tilt_numbers {g12 g13 g23 s m τ d1 d2 d3 : ℝ} (p0 : 0 < ε) (pe : ε 
       linarith only [p0, s3, e2', b3, h]
     · rw [abs_of_pos h] at s3; linarith only [p0, s3, e2', b3]
 
-/-- **One hill near an oblique box.** The angle between the axes `1` and `3` differs most from a right angle, by enough compared with the errors. -/
+/-- **Unimodal near an oblique box.** The angle between the axes `1` and `3` differs most from a right angle, by enough compared with the errors. -/
 theorem Near.hasInwardMotion (N : Near ε l1 l2 l3 x1 x2 x3 y1 y2 y3 w1 w2 w3) {r e1 e2 e3 : ℝ³} (hD : det3 e1 e2 e3 ≠ 0)
     {q g12 g13 g23 : ℝ} (hq : 0 < q) (h11 : ⟪e1, e1⟫ = q) (h22 : ⟪e2, e2⟫ = q) (h33 : ⟪e3, e3⟫ = q)
     (h12 : ⟪e1, e2⟫ = q * g12) (h13 : ⟪e1, e3⟫ = q * g13) (h23 : ⟪e2, e3⟫ = q * g23)
@@ -1096,11 +1096,11 @@ theorem Near.hasInwardMotion (N : Near ε l1 l2 l3 x1 x2 x3 y1 y2 y3 w1 w2 w3) {
     have k2 := n7.2 hs.2
     rw [abs_of_pos k1] at n1
     rw [abs_of_pos k2] at n2
-    refine N.hill_of_hub hD s1 s2 hq (D _) le_rfl ?_ ?_ n3 n4 n5
+    refine N.unimodal_of_hub hD s1 s2 hq (D _) le_rfl ?_ ?_ n3 n4 n5
     · rwa [abs_of_pos k1]
     · rwa [abs_of_pos k2]
   · obtain ⟨n1, n2, n3, n4, n5, n6, n7⟩ := num _ τ1
-    refine N.hill_of_hexagon hD s1 s2 hq (D _) le_rfl n1 n2 (by linarith only [p0, pe, n3, n4]) ?_
+    refine N.unimodal_of_hexagon hD s1 s2 hq (D _) le_rfl n1 n2 (by linarith only [p0, pe, n3, n4]) ?_
     by_contra hc
     push Not at hc
     apply hs
@@ -1675,7 +1675,7 @@ theorem reorder (a b c d x y z : ℝ³) : ({a, b, c, d, x, y, z} : Finset ℝ³)
   constructor <;> ext w <;> simp only [mem_insert, mem_singleton] <;> tauto
 
 /-- `Near.hasInwardMotion` with the lengths and errors not divided by `a`. -/
-theorem one_hill_of_axes {p e1 e2 e3 : ℝ³} {a ε l1 l2 l3 x1 x2 x3 y1 y2 y3 w1 w2 w3 : ℝ} (ha : 0 < a) (hD : det3 e1 e2 e3 ≠ 0)
+theorem unimodal_of_axes {p e1 e2 e3 : ℝ³} {a ε l1 l2 l3 x1 x2 x3 y1 y2 y3 w1 w2 w3 : ℝ} (ha : 0 < a) (hD : det3 e1 e2 e3 ≠ 0)
     (n1 : ‖e1‖ = 1) (n2 : ‖e2‖ = 1) (n3 : ‖e3‖ = 1) (hl1 : a ≤ l1) (hl2 : a ≤ l2) (hl3 : a ≤ l3) (h0 : 0 < ε) (hε : ε ≤ 1 / 150)
     (hx : |x1| ≤ ε * a ∧ |x2| ≤ ε * a ∧ |x3| ≤ ε * a) (hy : |y1| ≤ ε * a ∧ |y2| ≤ ε * a ∧ |y3| ≤ ε * a)
     (hw : |w1| ≤ ε * a ∧ |w2| ≤ ε * a ∧ |w3| ≤ ε * a)
@@ -1712,7 +1712,7 @@ theorem one_hill_of_axes {p e1 e2 e3 : ℝ³} {a ε l1 l2 l3 x1 x2 x3 y1 y2 y3 w
   rw [b4, b5, b6]
   exact H
 
-theorem _root_.MinimalityExtra.obliqueBoxWithoutCornerHasOneHill : MinimalityExtra.ObliqueBoxWithoutCornerHasOneHill := by
+theorem _root_.MinimalityExtra.obliqueBoxWithoutCornerIsUnimodal : MinimalityExtra.ObliqueBoxWithoutCornerIsUnimodal := by
   intro p e l x y z a ε' hli he ha hl hε' herr' hbig'
   -- the exact box is also a box with small errors
   obtain ⟨ε, h0, hε, hle, hbig⟩ : ∃ ε : ℝ, 0 < ε ∧ ε ≤ 1 / 150 ∧ ε' ≤ ε ∧ ∃ i j, i ≠ j ∧ 5 / 2 * ε < |⟪e i, e j⟫| := by
@@ -1771,9 +1771,9 @@ theorem _root_.MinimalityExtra.obliqueBoxWithoutCornerHasOneHill : MinimalityExt
       | exact Or.inr (Or.inl ⟨by linarith only [h1], by linarith only [h3, h1, h2], by linarith⟩)
       | exact Or.inr (Or.inr ⟨by linarith only [h1, h2, h3], by linarith only [h2], by linarith⟩)
   rcases big with ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩
-  · exact one_hill_of_axes ha hD (he 0) (he 1) (he 2) (hl 0) (hl 1) (hl 2) h0 hε ⟨ex 0, ex 1, ex 2⟩ ⟨ey 0, ey 1, ey 2⟩
+  · exact unimodal_of_axes ha hD (he 0) (he 1) (he 2) (hl 0) (hl 1) (hl 2) h0 hε ⟨ex 0, ex 1, ex 2⟩ ⟨ey 0, ey 1, ey 2⟩
       ⟨ez 0, ez 1, ez 2⟩ h1 h2 h3
-  · have H := one_hill_of_axes (p := p) ha D1 (he 0) (he 2) (he 1) (hl 0) (hl 2) (hl 1) h0 hε ⟨ez 0, ez 2, ez 1⟩ ⟨ey 0, ey 2, ey 1⟩
+  · have H := unimodal_of_axes (p := p) ha D1 (he 0) (he 2) (he 1) (hl 0) (hl 2) (hl 1) h0 hε ⟨ez 0, ez 2, ez 1⟩ ⟨ey 0, ey 2, ey 1⟩
       ⟨ex 0, ex 2, ex 1⟩ h1 (by rw [c21]; exact h2) h3
     convert H using 1
     have a1 : p + l 0 • e 0 + l 1 • e 1 + (x 0 • e 0 + x 1 • e 1 + x 2 • e 2) =
@@ -1784,7 +1784,7 @@ theorem _root_.MinimalityExtra.obliqueBoxWithoutCornerHasOneHill : MinimalityExt
       p + l 0 • e 0 + l 2 • e 2 + (z 0 • e 0 + z 2 • e 2 + z 1 • e 1) := by module
     rw [a1, a2, a3]
     exact (reorder ..).1
-  · have H := one_hill_of_axes (p := p) ha D2 (he 1) (he 0) (he 2) (hl 1) (hl 0) (hl 2) h0 hε ⟨ex 1, ex 0, ex 2⟩ ⟨ez 1, ez 0, ez 2⟩
+  · have H := unimodal_of_axes (p := p) ha D2 (he 1) (he 0) (he 2) (hl 1) (hl 0) (hl 2) h0 hε ⟨ex 1, ex 0, ex 2⟩ ⟨ez 1, ez 0, ez 2⟩
       ⟨ey 1, ey 0, ey 2⟩ (by rw [c10]; exact h1) h2 h3
     convert H using 1
     have a1 : p + l 0 • e 0 + l 1 • e 1 + (x 0 • e 0 + x 1 • e 1 + x 2 • e 2) =
@@ -1799,7 +1799,7 @@ theorem _root_.MinimalityExtra.obliqueBoxWithoutCornerHasOneHill : MinimalityExt
 theorem _root_.MinimalityExtra.sevenPointsNearObliqueBoxAreRupert : MinimalityExtra.SevenPointsNearObliqueBoxAreRupert := by
   intro p e l x y z a hli he ha hl herr
   by_cases hbig : ∃ i j, i ≠ j ∧ 5 / 2 * (1 / 150 : ℝ) < |⟪e i, e j⟫|
-  · exact (MinimalityExtra.obliqueBoxWithoutCornerHasOneHill p e l x y z a (1 / 150) hli he ha hl le_rfl
+  · exact (MinimalityExtra.obliqueBoxWithoutCornerIsUnimodal p e l x y z a (1 / 150) hli he ha hl le_rfl
       (fun i => by have := herr i; rwa [show (1 / 150 : ℝ) * a = a / 150 by ring]) hbig).isRupert
   push Not at hbig
   have a0 : (0 : ℝ) ≤ a / 150 := by positivity

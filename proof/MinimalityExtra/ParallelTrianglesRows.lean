@@ -3,12 +3,12 @@ module
 public import MinimalityExtra.ParallelTrianglesPassages
 
 /-!
-# Two parallel triangles and a tip: all necessary conditions from views with one hill
+# Two parallel triangles and a tip: all necessary conditions from unimodal views
 
 The solid is `ParallelTriangles.solid a b c h₀ h₁ h₂ m`. The three products of `a`, `b`, `c` are `-t`, and `W₀ = ‖a‖² + t`, `W₁ = ‖b‖² + t`, `W₂ = ‖c‖² + t`.
 All coordinates of a direction `α a + β b + γ c` are scaled so that `α + β + γ = R`, with `R = h₀ + h₁ + h₂ - m - 1`.
 
-- `quad_row`: directions with an outline of four vertices `a`, `b`, `H - m a`, `c`. If there is no view with one hill, then `a` is the highest of `a`, `b`, `c`.
+- `quad_row`: directions with an outline of four vertices `a`, `b`, `H - m a`, `c`. If there is no unimodal view, then `a` is the highest of `a`, `b`, `c`.
 - `corner_row`: directions with the outline `0`, `a`, `H - m c`, `H - m a`, `c`, close to the direction where `b` and `H - m c` are at the same place.
 - `equal_products`, `order_of_not_isRupert`: the first necessary conditions.
 - `Rows`: all the conditions together. They hold for every solid that is not Rupert (`rows_of_not_isRupert`).
@@ -30,7 +30,7 @@ variable {a b c : ℝ³} {h₀ h₁ h₂ m t : ℝ}
 theorem solid_reverse (a b c : ℝ³) (h₀ h₁ h₂ m : ℝ) : solid c b a h₂ h₁ h₀ m = solid a b c h₀ h₁ h₂ m := by
   rw [solid_rotate a c b, ← solid_swap, solid_rotate, solid_rotate]
 
-/-- **No one hill: the products are equal and not positive, and `m ≥ 1 / 2`.** -/
+/-- **Not unimodal: the products are equal and not positive, and `m ≥ 1 / 2`.** -/
 theorem equal_products (hdet : det3 a b c ≠ 0) (hm : 0 < m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (h0' : h₀ < 1) (h1' : h₁ < 1) (h2' : h₂ < 1)
     (hN : ¬ IsRupert (solid a b c h₀ h₁ h₂ m)) :
     1 / 2 ≤ m ∧ ∃ t : ℝ, 0 ≤ t ∧ ⟪a, b⟫ = -t ∧ ⟪b, c⟫ = -t ∧ ⟪a, c⟫ = -t := by
@@ -215,7 +215,7 @@ theorem heights (hab : ⟪a, b⟫ = -t) (hbc : ⟪b, c⟫ = -t) (hac : ⟪a, c�
   simp only [inner_add_right, real_inner_smul_right, real_inner_self_eq_norm_sq, hab, hbc, hac, ba, ca, cb]
   refine ⟨by ring, by ring, by ring⟩
 
-/-- **The first row.** Look along `α a + β b + γ c` with `β` a little smaller than `h₁ - m` and `γ` a little smaller than `h₂ - m`. If `b` is higher than `a`, then there is only one hill, because the diagonal
+/-- **The first row.** Look along `α a + β b + γ c` with `β` a little smaller than `h₁ - m` and `γ` a little smaller than `h₂ - m`. If `b` is higher than `a`, then there is only one peak, because the diagonal
 from `a` is in front of the diagonal from `b` to `c`. The sign of `t` plays no role. -/
 theorem quad_row (hD : Minimality.det3 a b c ≠ 0) (hm : 1 / 2 ≤ m) (h0 : m < h₀) (h1 : m < h₁) (h2 : m < h₂) (h1' : h₁ < 1) (h2' : h₂ < 1)
     (hab : ⟪a, b⟫ = -t) (hbc : ⟪b, c⟫ = -t) (hac : ⟪a, c⟫ = -t) (hN : ¬ IsLocallyRupert (solid a b c h₀ h₁ h₂ m)) :

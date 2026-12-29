@@ -10,7 +10,7 @@ public import Minimality.CornerFrame
 The solid has the vertices `0`, `a`, `b`, `c` and `z a + x b + x c`, `x a + z b + x c`, `x a + x b + z c`, where `a`, `b`, `c` is any basis of the space.
 
 - `isRupert_of_any_segment`: a copy with contacts on a segment, for example between two adjacent corners of the outline.
-- `isLocallyRupert_of_chords`: a view along the parallel chords `a - b` and `A - B`, with one hill. The coefficients of the center of the small triangle are arbitrary.
+- `isLocallyRupert_of_chords`: a view along the parallel chords `a - b` and `A - B`, where it is unimodal. The coefficients of the center of the small triangle are arbitrary.
 - `isRupert_of_longer`: the reflection that fixes `0` and `c` and exchanges the directions of `a` and `b`, if `a - b` is perpendicular to `c` and `b` is longer than `a`.
 - `rupert_or_symmetric`: together. Either the solid is Rupert, or it has the symmetry of a triangular pyramid.
 -/
@@ -134,7 +134,7 @@ theorem chords_aux (hD : 0 < Minimality.det3 a b c) {h₀ h₁ h₂ m : ℝ} (hm
     · exact .inl (L0 (lt_of_lt_of_eq (by linarith) (inner_view a b c _ _ _ _ _ _ _).symm))
     · exact .inr (L0 (lt_of_lt_of_eq (by linarith) (inner_view a b c _ _ _ _ _ _ _).symm))
 
-/-- **Two parallel chords and one hill.** The vertices are `0`, `a`, `b`, `c` and `H - m a`, `H - m b`, `H - m c` with `H = h₀ a + h₁ b + h₂ c`. Look nearly along `a - b`.
+/-- **Two parallel chords and unimodality.** The vertices are `0`, `a`, `b`, `c` and `H - m a`, `H - m b`, `H - m c` with `H = h₀ a + h₁ b + h₂ c`. Look nearly along `a - b`.
 The outline is `0`, `c`, `H - m a`, `H - m c`, `a`, and the only peak is `a`. The last hypothesis says that `H - m c` is lower than `a`. -/
 theorem isLocallyRupert_of_chords (hD : Minimality.det3 a b c ≠ 0) {h₀ h₁ h₂ m : ℝ} (hm : 0 < m) (hm2 : m < h₂) (hs : 1 < h₀ + h₁ - m)
     (hA : 0 < ⟪a, a - b⟫) (hC : ⟪c, a - b⟫ < 0) (hK : h₀ * ⟪a, a - b⟫ + h₁ * ⟪b, a - b⟫ + (h₂ - m) * ⟪c, a - b⟫ < ⟪a, a - b⟫) :

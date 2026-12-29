@@ -185,7 +185,7 @@ theorem corner (hdet : det3 a b c ≠ 0) {r x₀ x₁ x₂ p₀ p₁ p₂ q₀ q
 
 set_option maxHeartbeats 2000000 in
 /-- **The sliding passage.** Let the products of `a`, `b`, `c` be `y` times the matrix `diag (l, 1, W) - t`, and look along `a + ρ l b`. The shadow is the pentagon `a`, `b`, `H - m a`, `c`, `H - m b`, with `H = h₀ a + h₁ b + h₂ c`.
-The number `F` is the excess in the condition that the view with equal heights of `a` and `b` has more than one hill. The tests are `h8` (for the upper right side), `h9` and `h10` (for the corners `a` and `b`). The numbers `J` and `Q` are
+The number `F` is the excess in the condition that the view with equal heights of `a` and `b` has more than one peak. The tests are `h8` (for the upper right side), `h9` and `h10` (for the corners `a` and `b`). The numbers `J` and `Q` are
 the horizontal distance from `c` to `H - m b` in orthogonal coordinates, and the depth of `H - m b`.
 
 Why: Turn about an axis in the screen, so that `a` and `b` move horizontally. Then the two upper corners move upwards with the same velocity, proportional to `F`. A spin and a horizontal turn are still free. Choose them such that `c` and

@@ -333,12 +333,12 @@ section Views
 variable (L : Low p q n c h t x T F G m)
 include L
 
-/-- One hill at a view with four corners. -/
-theorem hill_view (V : View n c h 0 1 2 r) (h1 : r 1 * ⟪p 1, p 1⟫ < q 2 0 * (r 0 * ⟪p 0, p 0⟫) + q 2 1 * (r 1 * ⟪p 1, p 1⟫) + q 2 2 * (r 2 * ⟪p 2, p 2⟫))
+/-- Unimodal at a view with four corners. -/
+theorem unimodal_view (V : View n c h 0 1 2 r) (h1 : r 1 * ⟪p 1, p 1⟫ < q 2 0 * (r 0 * ⟪p 0, p 0⟫) + q 2 1 * (r 1 * ⟪p 1, p 1⟫) + q 2 2 * (r 2 * ⟪p 2, p 2⟫))
     (h2 : r 2 * ⟪p 2, p 2⟫ < q 1 0 * (r 0 * ⟪p 0, p 0⟫) + q 1 1 * (r 1 * ⟪p 1, p 1⟫) + q 1 2 * (r 2 * ⟪p 2, p 2⟫)) : IsLocallyRupert (univ.image x) := by
   obtain ⟨k0, k1, k2, k3, k4, k5, k6⟩ := L.hts (∑ l, r l • p l)
   simp only [L.height] at k0 k1 k2 k3 k4 k5
-  exact (view_low V L.S L.hh L.h0 L.ht (by decide) (by decide) (by decide)).hill L.M (L.dir r) (by rw [k1, k5]; linarith) (.inl (by rw [k2, k4]; linarith))
+  exact (view_low V L.S L.hh L.h0 L.ht (by decide) (by decide) (by decide)).unimodal L.M (L.dir r) (by rw [k1, k5]; linarith) (.inl (by rw [k2, k4]; linarith))
 
 /-- The heights go up from `p 1` to `p 2` and to `A 1`. -/
 theorem climb (V : View n c h 0 1 2 r) (r0 : 0 < r 0) (h1 : r 1 * ⟪p 1, p 1⟫ < r 2 * ⟪p 2, p 2⟫)
@@ -351,7 +351,7 @@ theorem climb (V : View n c h 0 1 2 r) (r0 : 0 < r 0) (h1 : r 1 * ⟪p 1, p 1⟫
   · rw [k1, k2] at a; linarith
   · rw [k2, k4] at a; linarith
 
-/-- **The diagonal from `p 2` to `A 2` is not below the other one.** `A 1` is higher than `p 2`. If the tip is not on the outline, the outline `p 1`, `p 2`, `A 1`, `A 2` has one hill. If `q 1 0 = 1`, look along the edge from `p 0` to `A 1`. -/
+/-- **The diagonal from `p 2` to `A 2` is not below the other one.** `A 1` is higher than `p 2`. If the tip is not on the outline, the outline `p 1`, `p 2`, `A 1`, `A 2` is unimodal. If `q 1 0 = 1`, look along the edge from `p 0` to `A 1`. -/
 theorem diagonal (q1 : 1 ≤ q 1 0) (q2 : 1 ≤ q 1 2) (h2 : P q 2 0 ≤ P q 1 0) (hV : 1 < q 1 0 → ∃ r, View n c h 0 1 2 r ∧ 0 < r 0) (key : q 1 0 = 1 → n 1 0 < ∑ m, n 1 m * q 1 m) :
     IsLocallyRupert (univ.image x) := by
   have H := L.M.solid
@@ -398,7 +398,7 @@ theorem diagonal (q1 : 1 ≤ q 1 0) (q2 : 1 ≤ q 1 2) (h2 : P q 2 0 ≤ P q 1 0
         rw [P, P, div_le_div_iff₀ R2 R1, Fin.sum_univ_three, Fin.sum_univ_three, ← q1'] at h2
         linarith [mul_nonneg (S.pos 2 0).le (sub_nonneg.2 q2), mul_pos (S.pos 2 0) p11]
       have H1 : 0 < r 1 * ⟪p 1, p 1⟫ := by rw [r1]; exact mul_pos p11 W1
-      refine hill_view L V ?_ ?_
+      refine unimodal_view L V ?_ ?_
       · rw [r0, zero_mul, mul_zero]
         linarith [mul_nonneg (S.pos 2 2).le (sub_nonneg.2 k), mul_pos (sub_pos.2 big) H1]
       · rw [r0, zero_mul, mul_zero]
@@ -458,7 +458,7 @@ theorem edge_climb (q1 : 1 ≤ q 1 0) (q2 : 1 ≤ q 1 2) (h2 : q 1 0 - 1 ≤ c 0
   · exact climb L V (by rw [r0]; linarith) y2 y4
   have r0 : r 0 = 0 := by rw [r0, ← q1', sub_self]
   rcases lt_or_ge (r 1 * ⟪p 1, p 1⟫) (q 2 0 * (r 0 * ⟪p 0, p 0⟫) + q 2 1 * (r 1 * ⟪p 1, p 1⟫) + q 2 2 * (r 2 * ⟪p 2, p 2⟫)) with k | k
-  · exact hill_view L V k y4
+  · exact unimodal_view L V k y4
   -- the outline `p 1`, `p 2`, `A 1`, `p 0`, `A 2`
   obtain ⟨e, he⟩ : ∃ e, e = q 2 2 * ⟪p 2, p 2⟫ / (q 2 0 * ⟪p 0, p 0⟫) := ⟨_, rfl⟩
   have ee : e * (q 2 0 * ⟪p 0, p 0⟫) = q 2 2 * ⟪p 2, p 2⟫ := by rw [he, div_mul_cancel₀ _ (mul_pos p20 W0).ne']
@@ -492,7 +492,7 @@ theorem edge_climb (q1 : 1 ≤ q 1 0) (q2 : 1 ≤ q 1 2) (h2 : q 1 0 - 1 ≤ c 0
     (near_lt (v := ∑ l, w l • p l) (.inl (by rw [k1, k2]; linarith : ⟪x 1 - x 6, ∑ l, r l • p l⟫ < ⟪x 2 - x 6, ∑ l, r l • p l⟫))).and <|
     (near_lt (v := ∑ l, w l • p l) (.inl (by rw [k4, k2]; linarith : ⟪x 2 - x 6, ∑ l, r l • p l⟫ < ⟪x 4 - x 6, ∑ l, r l • p l⟫))).and <|
     near_lt (v := ∑ l, w l • p l) (.inl (by rw [k4, k0, r0]; rw [r0, r1] at y4; rw [r1] at y2 ⊢; linarith [mul_pos p11 W1] : ⟪x 0 - x 6, ∑ l, r l • p l⟫ < ⟪x 4 - x 6, ∑ l, r l • p l⟫))).exists
-  refine hill5 H.injective (fun h => ?_) 0 5 1 2 4 (by decide) c4 c5 c1 c2 c3 d4 (fun _ a => not_lt.2 a d1) fun a _ => not_lt.2 a d2
+  refine unimodal5 H.injective (fun h => ?_) 0 5 1 2 4 (by decide) c4 c5 c1 c2 c3 d4 (fun _ a => not_lt.2 a d1) fun a _ => not_lt.2 a d2
   rw [h, inner_zero_right, inner_zero_right] at d1; exact lt_irrefl _ d1
 
 /-- **The edge from `p 2` to `p 1`.** The tip is a corner and a valley, or lower than `p 1`. -/
@@ -565,7 +565,7 @@ theorem base_edge (q1 : 1 ≤ q 1 0) (q2 : 1 ≤ q 1 2) (h1 : P q 1 2 < P q 0 2)
     rw [k6, k1, kT, r1]; linarith [mul_pos (by linarith [L.h0 0, L.h0 2] : 0 < 1 - t 1) W1, mul_nonneg (L.h0 2) W2.le]
   obtain ⟨s, c1, c2, c3, c4, c5, d1, d2, d3⟩ := ((side_near s40).and <| (side_near s06).and <| (side_near s61).and <| (side_near s13).and <| (side_near s34).and <| (near_lt t04).and <|
     (near_lt (v := ∑ l, w l • p l) (.inl u43)).and <| near_lt (v := ∑ l, w l • p l) (.inl u61)).exists
-  refine hill5 H.injective (fun h => ?_) 4 0 6 1 3 (by decide) c1 c2 c3 c4 c5 d2 (fun a _ => not_lt.2 a d1) fun a _ => not_lt.2 a d3
+  refine unimodal5 H.injective (fun h => ?_) 4 0 6 1 3 (by decide) c1 c2 c3 c4 c5 d2 (fun a _ => not_lt.2 a d1) fun a _ => not_lt.2 a d3
   rw [h, inner_zero_right, inner_zero_right] at d1; exact lt_irrefl _ d1
 
 /-- **A view in the plane of the face `p 1`, `p 2`, `A 0`.** The coordinates `1` and `2` of the direction are `q 1 1` and `q 1 2`, as for `A 1`. So `p 1`, `p 2`, `A 1` have increasing heights, for the same reason as in `edge_climb`. -/
@@ -698,7 +698,7 @@ theorem inward (q1 : 1 ≤ q 1 0) (q2 : 1 ≤ q 1 2) (h1 : P q 0 2 < P q 1 2) (h
     have y0 := mul_nonneg V.n0 (L.W 0).le
     have y1 := mul_pos r1 (L.W 1)
     have y2 := mul_pos r2 (L.W 2)
-    refine hill_view L V ?_ ?_
+    refine unimodal_view L V ?_ ?_
     · linarith [mul_nonneg (S.pos 2 0).le y0, mul_nonneg (sub_nonneg.2 q5) y1.le, mul_pos (S.pos 2 2) y2]
     · linarith [mul_nonneg (S.pos 1 0).le y0, mul_nonneg (sub_nonneg.2 q2) y2.le, mul_pos (S.pos 1 1) y1]
   · refine diagonal L q1 q2 h2.le (fun q1' => ⟨_, V, by simpa using q1'⟩) fun _ => ?_

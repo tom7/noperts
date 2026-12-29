@@ -28,7 +28,7 @@ open PlaneThroughTwoEdges (Bip left outer_of)
 open TwoWalls (view inner_view near rows outline_a outline_b edge_54 orient coordinates neg_side neg_side')
 open EdgeViewOfABipyramid (adjoint_inner)
 open AnglesOfABipyramid (bip_of)
-open FourWalls (Early hill along exists_foot)
+open FourWalls (Early unimodal along exists_foot)
 
 variable {x : Fin 7 → ℝ³} {s : ℝ} {U V : Fin 5 → ℝ³} {a b p q m r t : ℝ}
 
@@ -148,7 +148,7 @@ theorem heights (H : Bip x s 5 6 U V) (hL : ¬ IsLocallyRupert (univ.image x)) (
     0 < ⟪x 0 - x 1, x 5 - x 1⟫ ∧ 0 ≤ ⟪x 0 - x 6, x 5 - x 1⟫ := by
   have e : ∀ y : ℝ³, ⟪y, x 5 - x 1⟫ = -⟪y, x 1 - x 5⟫ := fun y => by rw [← inner_neg_right, neg_sub]
   have h12' : 0 < ⟪x 1 - x 2, x 1 - x 5⟫ := by rw [← neg_sub (x 2), ← neg_sub (x 5), inner_neg_neg]; exact h12
-  have h' := not_or.1 fun h => hL (hill H v3n v4n h12' h)
+  have h' := not_or.1 fun h => hL (unimodal H v3n v4n h12' h)
   rw [e, e]
   exact ⟨by linarith [not_le.1 h'.2], by linarith [not_lt.1 h'.1]⟩
 

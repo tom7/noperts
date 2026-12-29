@@ -14,7 +14,7 @@ it, `(±b, pB)` and `(±a, pA)`. All conditions are signs on the plane picture `
   inside the mirror plane. If there is a direction `d` with `⟪B0 - T, d⟫ > 0` in two corner cones of
   the pentagon `T, B0, pA, A0, pB`, the solid is locally Rupert, whatever the chord lengths.
 * `isLocallyRupert_mirror_hidden`: look from near the mirror normal, so that `T` and one end of each
-  chord fall inside the shadow. The outline is then always a convex quadrilateral with one hill.
+  chord fall inside the shadow. The outline is then always a unimodal convex quadrilateral.
 -/
 
 @[expose] public section

@@ -15,7 +15,7 @@ are at most `1` and `e k i * (1 - e j k) ≤ e j i * (1 - e k j)`.
 - `cone_rows`: a view in the cone over `-P i`, `P j`, `P k` with the outline `P j`, `P k`, `A j`,
   `A k`.
 - `first_row`, `second_row`: two comparisons of products, from two such views next to a vertex.
-- `model_tie`: one hill in the view along the edge from `P k` to `A i`, also if the face `P i`,
+- `model_tie`: unimodality in the view along the edge from `P k` to `A i`, also if the face `P i`,
   `A j`, `A k` is seen edge-on.
 - `tie`: the theorem. `tie_every`: more points can be added if the tip is high toward `P k`.
 -/

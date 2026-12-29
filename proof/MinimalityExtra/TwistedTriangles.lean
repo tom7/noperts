@@ -10,8 +10,8 @@ The solid has the tip `0`, the triangle `a`, `b`, `c`, and three more points in 
 The differences `b₀ - a₁`, `b₁ - a₂`, `b₂ - a₀` are zero if the sides of the two triangles are parallel. The orders `a b c`, `b c a`, `c a b` are treated by the same lemmas.
 
 - `isLocallyRupert_of_large`: if the diagonal coefficients are large, then there is a view with the triangular shadow `a b c`.
-- `inner_nonpos`: an acute angle at the tip gives a view with one hill, along an edge at the tip.
-- `first_row`, `second_row`: two views with one hill, along `a - b` and along the side of the second triangle that belongs to `a` and `b`.
+- `inner_nonpos`: an acute angle at the tip gives a unimodal view, along an edge at the tip.
+- `first_row`, `second_row`: two unimodal views, along `a - b` and along the side of the second triangle that belongs to `a` and `b`.
 - `third_row`: a free view whose shadow is a pentagon, between these two directions, where `c` is as high as the tip.
 - `undistorted`: if the three differences have one sign, then they are zero, or the solid is locally Rupert.
 - `rows_of_matrix`, `undistorted_of_matrix`, `symmetric_of_matrix`: the same with a matrix of coefficients.
@@ -258,7 +258,7 @@ theorem inner_nonpos (hD : Minimality.det3 a b c ≠ 0) (H : Coefficients R d₀
   · exact hN (isLocallyRupert_of_neg (acute_aux (by rw [det_neg]; linarith) H hd (by rwa [inner_neg_neg])))
   · exact hN (acute_aux h H hd hP)
 
-/-! ## Views parallel to the planes of the triangles, with one hill -/
+/-! ## Views parallel to the planes of the triangles, where it is unimodal -/
 
 /-- The view is `m a - l b + (l - m) c`, with a small tilt toward `c`. The outline is `0`, `a`, the third and the first point of the small triangle, and `c`. -/
 theorem chord_outline (hD : 0 < Minimality.det3 a b c) (H : Coefficients R d₀ a₀ b₀ b₁ d₁ a₁ a₂ b₂ d₂) (hd : d₂ < R) (hm : 0 < m) (hl : m ≤ l)

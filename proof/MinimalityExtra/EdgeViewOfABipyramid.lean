@@ -12,7 +12,7 @@ Proofs of `HeightsInTheViewAlongAnEdgeOfABipyramid` and `ProductsAtAnEdgeOfABipy
 - `EdgeView.turns`: In the projection along the edge `36`, the quadrilateral `5 0 6 2` turns to the left at each corner.
 - `EdgeView.row`: So this direction has a positive product with all limits of views with the outline `5 0 6 2`.
 - `no_two_peaks`: Of two crossing diagonals, the one in front does not have both ends lower than the ends of the other one.
-- `one_hill`: The pentagon next to the view along the edge `36`.
+- `unimodal_outline`: The pentagon next to the view along the edge `36`.
 -/
 
 @[expose] public section
@@ -282,8 +282,8 @@ theorem no_two_peaks {a b c d w : ℝ³} (h1 : 0 < s * det3 (c - b) (d - b) w) (
   have k4 := mul_pos h4 (sub_pos.2 m4)
   linarith [congrArg (s * ·) e, congrArg (s * m * ·) e']
 
-/-- The outline `5 0 4 3 2` has one hill, if all heights are different, `3` is lower than `2`, and `5` is higher than `0` or `2`. -/
-theorem one_hill (H : Bip x s 5 6 U V) (u0 : 0 < ⟪U 0, w⟫) (u1 : 0 < ⟪U 1, w⟫) (u2 : ⟪U 2, w⟫ < 0) (u3 : ⟪U 3, w⟫ < 0) (u4 : ⟪U 4, w⟫ < 0) (v2 : 0 < ⟪V 2, w⟫) (v3 : 0 < ⟪V 3, w⟫) (v4 : 0 < ⟪V 4, w⟫)
+/-- The outline `5 0 4 3 2` is unimodal, if all heights are different, `3` is lower than `2`, and `5` is higher than `0` or `2`. -/
+theorem unimodal_outline (H : Bip x s 5 6 U V) (u0 : 0 < ⟪U 0, w⟫) (u1 : 0 < ⟪U 1, w⟫) (u2 : ⟪U 2, w⟫ < 0) (u3 : ⟪U 3, w⟫ < 0) (u4 : ⟪U 4, w⟫ < 0) (v2 : 0 < ⟪V 2, w⟫) (v3 : 0 < ⟪V 3, w⟫) (v4 : 0 < ⟪V 4, w⟫)
     (hd : ∀ i j : Fin 7, i ≠ j → ⟪x i, w⟫ ≠ ⟪x j, w⟫) (h32 : ⟪x 3, w⟫ < ⟪x 2, w⟫) (h4 : ⟪x 4, w⟫ < ⟪x 0, w⟫ ∨ 0 ≤ s * det3 (x 3 - x 4) (x 2 - x 4) (x 0 - x 4))
     (h5 : ⟪x 0, w⟫ < ⟪x 5, w⟫ ∨ ⟪x 2, w⟫ < ⟪x 5, w⟫) : IsLocallyRupert (univ.image x) := by
   have w0 : w ≠ 0 := by rintro rfl; simp at u0
@@ -335,7 +335,7 @@ theorem EdgeView.low5 (W : EdgeView x U V) (H : Bip x s 5 6 U V) (hL : ¬ IsLoca
   have h5 : 0 < ⟪x 5 - x 0, x 6 - x 3⟫ ∨ 0 < ⟪x 5 - x 2, x 6 - x 3⟫ := by
     by_contra! h'; exact hh h'
   obtain ⟨w, T⟩ := H.tilt (x 6 - x 3) (x 6 - x 5)
-  refine hL (one_hill H (T.Ap 0 (.inl W.w0)) (T.Ap 1 (.inl W.w1)) (T.An 2 (.inl (off W.a2 6 3))) (T.An 3 (.inl (off W.a3 6 3))) (T.An 4 (.inl W.w4)) (T.Bp 2 (.inr ⟨on W.b2 6 3, off' W.b2 6 5⟩))
+  refine hL (unimodal_outline H (T.Ap 0 (.inl W.w0)) (T.Ap 1 (.inl W.w1)) (T.An 2 (.inl (off W.a2 6 3))) (T.An 3 (.inl (off W.a3 6 3))) (T.An 4 (.inl W.w4)) (T.Bp 2 (.inr ⟨on W.b2 6 3, off' W.b2 6 5⟩))
     (T.Bp 3 (.inr ⟨on W.b3 6 3, off' W.b3 6 5⟩)) (T.Bp 4 (.inl (off' W.b4 6 3))) T.x0 (T.xp 2 3 (.inl (W.low3 H hL))) (h.imp (fun h => T.xp 0 4 (.inl (W.low4 H hL h))) fun h => ?_)
     (h5.imp (fun h => T.xp 5 0 (.inl h)) fun h => T.xp 5 2 (.inl h)))
   have h6 : 0 < s * det3 (x 2 - x 0) (x 3 - x 0) (x 6 - x 0) * -1 := by

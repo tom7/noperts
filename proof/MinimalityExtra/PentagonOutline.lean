@@ -187,7 +187,7 @@ theorem turns_of_outline {k : ℕ} (hk : 2 ≤ k) {r : Fin (k + 1) → Fin n} (h
   · exact ⟨1, .inl rfl, by rwa [one_smul]⟩
   · exact ⟨-1, .inr rfl, by rwa [neg_one_smul]⟩
 
-/-- Peaks of an outline that does not have one hill. -/
+/-- Peaks of an outline that is not unimodal. -/
 theorem peak {k : ℕ} (hk : 2 ≤ k) {r : Fin (k + 1) → Fin n} (hr : Function.Injective r) {s : ℝ} (h : Turns x s u r) (hL : ¬ IsLocallyRupert (univ.image x)) (p : Fin (k + 1)) :
     ∃ i, i ≠ p ∧ i ≠ p + 1 ∧ ⟪u, x (r (i - 1))⟫ ≤ ⟪u, x (r i)⟫ ∧ ⟪u, x (r (i + 1))⟫ ≤ ⟪u, x (r i)⟫ := by
   by_contra hno
@@ -743,7 +743,7 @@ theorem flat_peak {k : ℕ} (hk : 2 ≤ k) {r : Fin (k + 1) → Fin n} (hr : Fun
     rw [H'.1, H'.2, sub_self, mul_zero, mul_zero, add_zero] at e
     exact sub_eq_zero.1 ((mul_eq_zero.1 e.symm).resolve_left hT.ne')
 
-/-- A flat outline that is not level has one hill. -/
+/-- A flat outline that is not level is unimodal. -/
 theorem flat_not_level {k : ℕ} (hk : 2 ≤ k) {r : Fin (k + 1) → Fin n} (hr : Function.Injective r) {s : ℝ} (h : Turns x s u r)
     (hF : ∀ i j l m, vol (x (r i)) (x (r j)) (x (r l)) (x (r m)) = 0) {a b : Fin (k + 1)} (hab : ⟪u, x (r a)⟫ ≠ ⟪u, x (r b)⟫) : IsLocallyRupert (univ.image x) := by
   by_contra hL

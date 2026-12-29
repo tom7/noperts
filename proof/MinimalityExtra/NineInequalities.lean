@@ -667,8 +667,8 @@ theorem shape_of (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert
   have b21 := F.T.cj.b0
   have b23 := F.T.cj.b1
   have b31 := F.T.ck.b0
-  have hill := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_hill' hS F h12 h23 h3.le h3.lt_or h)
-  have s0 : 0 < 1 + b 1 3 - d 1 := pos_of_mul_pos_left ((mul_pos d1 F.T.ck.b1).trans_le hill) b31.le
+  have unimodal := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_unimodal' hS F h12 h23 h3.le h3.lt_or h)
+  have s0 : 0 < 1 + b 1 3 - d 1 := pos_of_mul_pos_left ((mul_pos d1 F.T.ck.b1).trans_le unimodal) b31.le
   have sim := not_similar hS F hN h12 h3.le h3.lt_or
   have es : 1 / d 1 - 1 + b 1 3 / d 1 = (1 + b 1 3 - d 1) / d 1 := by field_simp; ring
   refine ⟨div_pos F.T.ci.b1 d1, (div_lt_one d1).2 R.h13, es ▸ div_pos s0 d1, R.d2, by positivity, div_pos b23 b21, ?_, ?_, (div_le_one d1).2 h12, ?_, div_pos F.T.ck.d0 b31, ?_, ?_, by rw [mul_one_div]; linarith [R.fold]⟩
@@ -684,7 +684,7 @@ theorem shape_of (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert
   · rw [div_lt_div_iff₀ b31 d1]; linarith [F.T.ik]
   · rw [es, mul_one_div, div_mul_div_comm, div_mul_div_comm, div_le_div_iff₀ (mul_pos b31 b21) (mul_pos b21 d1)]
     have k1 := mul_lt_mul_of_pos_left F.T.jk d1
-    have k2 := mul_le_mul_of_nonneg_left hill b23.le
+    have k2 := mul_le_mul_of_nonneg_left unimodal b23.le
     have k3 : d 1 * (d 2 * d 3) ≤ b 2 3 * ((1 + b 1 3 - d 1) * b 3 1) := by linarith
     have k4 := mul_le_mul_of_nonneg_left k3 b21.le
     linarith

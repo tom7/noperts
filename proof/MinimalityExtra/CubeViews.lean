@@ -43,7 +43,7 @@ theorem Step.ge (h : Step V F G x y) (hd : det3 F G u ≤ 0) : ⟪y, u⟫ ≤ �
 
 /-- Around a hexagon with these heights no two corners that are not neighbors are both peaks (not lower than either
 neighbor). -/
-def OneHill (h₀ h₁ h₂ h₃ h₄ h₅ : ℝ) : Prop :=
+def UnimodalOutline (h₀ h₁ h₂ h₃ h₄ h₅ : ℝ) : Prop :=
   (h₅ ≤ h₀ → h₁ ≤ h₀ → h₁ ≤ h₂ → h₃ ≤ h₂ → False) ∧ (h₅ ≤ h₀ → h₁ ≤ h₀ → h₂ ≤ h₃ → h₄ ≤ h₃ → False) ∧
   (h₅ ≤ h₀ → h₁ ≤ h₀ → h₃ ≤ h₄ → h₅ ≤ h₄ → False) ∧ (h₀ ≤ h₁ → h₂ ≤ h₁ → h₂ ≤ h₃ → h₄ ≤ h₃ → False) ∧
   (h₀ ≤ h₁ → h₂ ≤ h₁ → h₃ ≤ h₄ → h₅ ≤ h₄ → False) ∧ (h₀ ≤ h₁ → h₂ ≤ h₁ → h₄ ≤ h₅ → h₀ ≤ h₅ → False) ∧
@@ -53,11 +53,11 @@ def OneHill (h₀ h₁ h₂ h₃ h₄ h₅ : ℝ) : Prop :=
 theorem Step.rim (h : Step V F G x y) (h1 : 0 < ⟪F, u⟫) (h2 : ⟪G, u⟫ < 0) : RimStep V u 0 F G x y :=
   ⟨h, Or.inl h1, Or.inl (by linarith)⟩
 
-theorem hasInwardMotion_of_oneHill {r₀ r₁ r₂ r₃ r₄ r₅ F₀ F₁ F₂ F₃ F₄ F₅ G₀ G₁ G₂ G₃ G₄ G₅ : ℝ³}
+theorem hasInwardMotion_of_unimodalOutline {r₀ r₁ r₂ r₃ r₄ r₅ F₀ F₁ F₂ F₃ F₄ F₅ G₀ G₁ G₂ G₃ G₄ G₅ : ℝ³}
     (hu : u ≠ 0) (hnd : [r₀, r₁, r₂, r₃, r₄, r₅].Nodup)
     (s₀ : RimStep V u 0 F₀ G₀ r₀ r₁) (s₁ : RimStep V u 0 F₁ G₁ r₁ r₂) (s₂ : RimStep V u 0 F₂ G₂ r₂ r₃)
     (s₃ : RimStep V u 0 F₃ G₃ r₃ r₄) (s₄ : RimStep V u 0 F₄ G₄ r₄ r₅) (s₅ : RimStep V u 0 F₅ G₅ r₅ r₀)
-    (h : OneHill ⟪r₀, u⟫ ⟪r₁, u⟫ ⟪r₂, u⟫ ⟪r₃, u⟫ ⟪r₄, u⟫ ⟪r₅, u⟫) : HasInwardMotion V := by
+    (h : UnimodalOutline ⟪r₀, u⟫ ⟪r₁, u⟫ ⟪r₂, u⟫ ⟪r₃, u⟫ ⟪r₄, u⟫ ⟪r₅, u⟫) : HasInwardMotion V := by
   obtain ⟨h02, h03, h04, h13, h14, h15, h24, h25, h35⟩ := h
   exact hasInwardMotion_of_hexagon hu hnd s₀ s₁ s₂ s₃ s₄ s₅ rfl rfl rfl rfl rfl rfl
     (fun a b c d => h02 (s₅.le a) (s₀.ge b) (s₁.le c) (s₂.ge d))
@@ -204,7 +204,7 @@ theorem two_pos (C : Cube V v a b c) (hi : i ≠ i') (hj : j ≠ j') (hk : k ≠
     have t2 := mul_nonneg h3.le (mul_nonneg p2.le (sub_nonneg.2 x1))
     have t3 := mul_pos (neg_pos.2 h5) (mul_pos p3 (sub_pos.2 hL))
     linarith
-  refine hasInwardMotion_of_oneHill (r₀ := v i j' k) (r₁ := v i j' k') (r₂ := v i j k') (r₃ := v i' j k')
+  refine hasInwardMotion_of_unimodalOutline (r₀ := v i j' k) (r₁ := v i j' k') (r₂ := v i j k') (r₃ := v i' j k')
     (r₄ := v i' j k) (r₅ := v i j k) hu (by simp [C.inj, hi, hk, hi.symm, hj.symm, hk.symm])
     ((C.stepC i j' hk (C.det_two_bc hj hk hd)).rim h1 h4)
     ((C.stepB k' i hj (det_r (C.det_two_bc hj hk hd))).symm.rim h1 h6)
@@ -241,14 +241,14 @@ theorem two (C : Cube V v a b c) (hi : i ≠ i') (hj : j ≠ j') (hk : k ≠ k')
 theorem three (C : Cube V v a b c) (hi : i ≠ i') (hj : j ≠ j') (hk : k ≠ k') {u : ℝ³}
     (h1 : 0 < ⟪a i, u⟫) (h2 : ⟪a i', u⟫ < 0) (h3 : 0 < ⟪b j, u⟫)
     (h4 : ⟪b j', u⟫ < 0) (h5 : 0 < ⟪c k, u⟫) (h6 : ⟪c k', u⟫ < 0)
-    (h : OneHill ⟪v i j' k, u⟫ ⟪v i j' k', u⟫ ⟪v i j k', u⟫ ⟪v i' j k', u⟫ ⟪v i' j k, u⟫ ⟪v i' j' k, u⟫) :
+    (h : UnimodalOutline ⟪v i j' k, u⟫ ⟪v i j' k', u⟫ ⟪v i j k', u⟫ ⟪v i' j k', u⟫ ⟪v i' j k, u⟫ ⟪v i' j' k, u⟫) :
     IsLocallyRupert V := by
   have pos : ∀ {V : Finset ℝ³} {v a b c} (_ : Cube V v a b c) {u : ℝ³}, 0 < det3 (a i) (b j) (c k) →
       0 < ⟪a i, u⟫ → ⟪a i', u⟫ < 0 → 0 < ⟪b j, u⟫ → ⟪b j', u⟫ < 0 → 0 < ⟪c k, u⟫ → ⟪c k', u⟫ < 0 →
-      OneHill ⟪v i j' k, u⟫ ⟪v i j' k', u⟫ ⟪v i j k', u⟫ ⟪v i' j k', u⟫ ⟪v i' j k, u⟫ ⟪v i' j' k, u⟫ →
+      UnimodalOutline ⟪v i j' k, u⟫ ⟪v i j' k', u⟫ ⟪v i j k', u⟫ ⟪v i' j k', u⟫ ⟪v i' j k, u⟫ ⟪v i' j' k, u⟫ →
       HasInwardMotion V := by
     intro V v a b c C u hd h1 h2 h3 h4 h5 h6 h
-    exact hasInwardMotion_of_oneHill (by rintro rfl; simp at h1)
+    exact hasInwardMotion_of_unimodalOutline (by rintro rfl; simp at h1)
       (by simp [C.inj, hi, hj, hk, hj.symm, hk.symm])
       ((C.stepC i j' hk (C.det_two_bc hj hk hd)).rim h1 h4)
       ((C.stepB k' i hj (det_r (C.det_two_bc hj hk hd))).symm.rim h1 h6)

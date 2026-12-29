@@ -7,7 +7,7 @@ public import MinimalityExtra.CloseView
 
 Proofs of `ViewFromAVertexIsLocallyRupert` and `ViewOnTwoSegmentsForCoordinatesBelowOne`. Let `T = x 6` be the tip, `B l = x l` and `A l = x (3 + l)`. For the order `0`, `1`, `2` the view is the direction from `B 2` to a point of the triangle `B 1`, `A 0`, `A 1`.
 
-- `rising_pentagon`: one hill for the outline `T`, `B 0`, `A 1`, `A 0`, `B 1`, from the signs of the products of the normals with the view.
+- `rising_pentagon`: unimodality for the outline `T`, `B 0`, `A 1`, `A 0`, `B 1`, from the signs of the products of the normals with the view.
 - `inside_first`: a view for which all conditions are strict. Most of the signs follow from the position of the point in the triangle.
 - `triangle_first`: some of the products may be zero. The view is moved a little.
 - `viewFromAVertexIsLocallyRupert`, `viewOnTwoSegmentsForCoordinatesBelowOne`: the statements, for the six orders.

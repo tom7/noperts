@@ -11,7 +11,7 @@ The solid is `tipAndTwoTriangles p q`, as in `CyclicTriangle.lean`. Some of the 
 - `side_rev`, `side_near`, `outline_of_sides`: sides that are given by a visible and a hidden face. After a small tilt they form an outline (`HasOutline`).
 - `row`: `ConsecutiveCornersOfAnOutline` for a view next to a given view. The outline is given by the signs of the faces, so no area has to be computed at the view.
 - `Model`: the solid with the outer normals of its ten faces.
-- `View`, `View.signs`, `not_both`, `exists_tilt`, `View.outlines`: any view with the outline `p j`, `p k`, `A j`, `A k`, and the two outlines next to it. `View.hill`, `hill_general`: one hill.
+- `View`, `View.signs`, `not_both`, `exists_tilt`, `View.outlines`: any view with the outline `p j`, `p k`, `A j`, `A k`, and the two outlines next to it. `View.unimodal`, `unimodal_general`: unimodality.
 - `Between`, `Between.view`, `edge_view`: examples of such views, between two edge views or along one edge.
 - `crossing`, `high_diagonal`: one inequality for the coefficients decides which diagonal of the outline is higher. Then one comparison of heights is enough.
 - `right_angles`: right angles at the tip, and a reciprocal pair. A row with two large coefficients is in `FullLargeRow.lean`.
@@ -138,8 +138,8 @@ theorem row5 {i j k l n : Fin 7} (hn : Function.Injective ![i, j, k, l, n]) (h1 
   · fin_cases n
     exacts [t1, t2, t3, t4, t5]
 
-/-- One hill on an outline with five corners `a`, …, `e`. The only possible peaks are neighbors. -/
-theorem hill5 (hx : Function.Injective x) (hu : u ≠ 0) (a b c d e : Fin 7) (hn : Function.Injective ![a, b, c, d, e])
+/-- Unimodal on an outline with five corners `a`, …, `e`. The only possible peaks are neighbors. -/
+theorem unimodal5 (hx : Function.Injective x) (hu : u ≠ 0) (a b c d e : Fin 7) (hn : Function.Injective ![a, b, c, d, e])
     (h1 : Side x u v a b) (h2 : Side x u v b c) (h3 : Side x u v c d) (h4 : Side x u v d e) (h5 : Side x u v e a)
     (p1 : ⟪x a - x 6, u⟫ < ⟪x e - x 6, u⟫) (p2 : ⟪x a - x 6, u⟫ ≤ ⟪x b - x 6, u⟫ → ⟪x c - x 6, u⟫ ≤ ⟪x b - x 6, u⟫ → False)
     (p3 : ⟪x d - x 6, u⟫ ≤ ⟪x c - x 6, u⟫ → ⟪x d - x 6, u⟫ ≤ ⟪x e - x 6, u⟫ → False) : IsLocallyRupert (Finset.univ.image x) := by
@@ -496,8 +496,8 @@ theorem View.outlines (V : View n c h 0 1 2 r) (M : Model x q n c h t f g m) (hu
   · refine side_rev (m61 (.inl ?_) (.inr ⟨?_, ?_⟩)) <;> rw [inner_neg_right] <;> linarith
   · refine side_rev (m26 (.inl ?_) (.inr ⟨?_, ?_⟩)) <;> rw [inner_neg_right] <;> linarith
 
-/-- **One hill at a view with this outline.** -/
-theorem View.hill (V : View n c h 0 1 2 r) (M : Model x q n c h t f g m) (hu : u = r 0 • (x 0 - x 6) + r 1 • (x 1 - x 6) + r 2 • (x 2 - x 6)) (h1 : ⟪x 1 - x 6, u⟫ < ⟪x 5 - x 6, u⟫)
+/-- **Unimodal at a view with this outline.** -/
+theorem View.unimodal (V : View n c h 0 1 2 r) (M : Model x q n c h t f g m) (hu : u = r 0 • (x 0 - x 6) + r 1 • (x 1 - x 6) + r 2 • (x 2 - x 6)) (h1 : ⟪x 1 - x 6, u⟫ < ⟪x 5 - x 6, u⟫)
     (h2 : ⟪x 2 - x 6, u⟫ < ⟪x 4 - x 6, u⟫ ∨ ⟪x 5 - x 6, u⟫ < ⟪x 4 - x 6, u⟫) : IsLocallyRupert (Finset.univ.image x) := by
   obtain ⟨⟨r1, r2⟩, -, -, -, m0⟩ := V.signs M hu
   obtain ⟨w, s1, s2, s3, s4, s5⟩ := V.outlines M hu
@@ -507,7 +507,7 @@ theorem View.hill (V : View n c h 0 1 2 r) (M : Model x q n c h t f g m) (hu : u
   rcases V.n0.lt_or_eq with h | h
   · exact rim4 H.injective hu0 1 2 4 5 (by decide) (s4 h) s1 s2 s3 (fun _ a _ _ => not_lt.2 a h1) fun _ a _ b => p2 a b
   · obtain ⟨s6, s7⟩ := s5 h.symm
-    refine hill5 H.injective hu0 1 6 2 4 5 (by decide) s6 s7 s1 s2 s3 h1 (fun a b => ?_) p2
+    refine unimodal5 H.injective hu0 1 6 2 4 5 (by decide) s6 s7 s1 s2 s3 h1 (fun a b => ?_) p2
     rw [sub_self, inner_zero_left] at a b
     have U : 0 < ⟪u, u⟫ := real_inner_self_pos.2 hu0
     nth_rewrite 1 [hu] at U
@@ -547,7 +547,7 @@ theorem crossing (a b c d u : ℝ³) : det3 (d - c) (b - d) u * ⟪a, u⟫ + det
   simp only [det3, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, PiLp.sub_apply]
   ring
 
-/-- **The higher diagonal.** The outline next to `u` is `a`, `b`, `c`, `d`. If `b` is lower than `c`, and if the diagonal from `b` to `d` is not below the other one, then there is one hill. The last condition does not depend on `u`. -/
+/-- **The higher diagonal.** The outline next to `u` is `a`, `b`, `c`, `d`. If `b` is lower than `c`, and if the diagonal from `b` to `d` is not below the other one, then the view is unimodal. The last condition does not depend on `u`. -/
 theorem high_diagonal (hx : Function.Injective x) {a b c d : Fin 7} (hn : Function.Injective ![a, b, c, d]) (h1 : Side x u v a b) (h2 : Side x u v b c) (h3 : Side x u v c d) (h4 : Side x u v d a)
     (hb : ⟪x b - x 6, u⟫ < ⟪x c - x 6, u⟫) (hd : 0 ≤ det3 (x b - x a) (x c - x a) (x d - x a)) : IsLocallyRupert (Finset.univ.image x) := by
   have near : ∀ᶠ s : ℝ in 𝓝[>] 0, ⟪x b - x 6, u + s • v⟫ < ⟪x c - x 6, u + s • v⟫ := by
@@ -631,8 +631,8 @@ theorem of_order {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fi
   rw [← image_pts]
   exact main π p' e0 e1 e2 c' t f g m M
 
-/-- One hill at a view with this outline, for all orders of the indices. -/
-theorem hill_general {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fin 3} (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1)
+/-- Unimodal at a view with this outline, for all orders of the indices. -/
+theorem unimodal_general {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k : Fin 3} (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1)
     (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (V : View n c h i j k r) (hu : u = ∑ l, r l • p l) (h1 : ⟪p j, u⟫ < ⟪∑ m, q k m • p m, u⟫)
     (h2 : ⟪p k, u⟫ < ⟪∑ m, q j m • p m, u⟫ ∨ ⟪∑ m, q k m • p m, u⟫ < ⟪∑ m, q j m • p m, u⟫) : IsLocallyRupert (tipAndTwoTriangles p q) := by
   refine of_order hp S hh hij hjk hik (fun π p' => ∀ u, u = ∑ l, (r ∘ π) l • p' l → ⟪p' 1, u⟫ < ⟪∑ m, q (π 2) (π m) • p' m, u⟫ ∧
@@ -648,7 +648,7 @@ theorem hill_general {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k 
   · rintro π p' rfl rfl rfl hyp t f g m M
     have e : ∀ i, pts p' (fun i j => q (π i) (π j)) i - pts p' (fun i j => q (π i) (π j)) 6 = pts p' (fun i j => q (π i) (π j)) i := fun i => sub_zero _
     obtain ⟨h1, h2⟩ := hyp _ rfl
-    refine V.perm.hill M (u := ∑ l, (r ∘ π) l • p' l) ?_ ?_ ?_
+    refine V.perm.unimodal M (u := ∑ l, (r ∘ π) l • p' l) ?_ ?_ ?_
     · rw [e, e, e, Fin.sum_univ_three]; rfl
     · rw [e, e]; exact h1
     · rw [e, e, e]; exact h2
@@ -696,7 +696,7 @@ theorem right_angles {n : Fin 3 → Fin 3 → ℝ} {c h : Fin 3 → ℝ} {i j k 
   obtain ⟨r, B⟩ := exists_between hij hjk hik (Shape.R_pos S) z0 z1 h1 h2 h3 (P_pos S i i)
   have V := B.view S hh hij hjk hik
   obtain ⟨r1, r2⟩ := V.pos S.c_pos hij hjk hik
-  exact hill_general hp S hh hij hjk hik V rfl (higher hij hjk hik hp hr B.n0 r1 r2 S.pos q2 rfl) (.inl (higher hik hjk.symm hij hp hr B.n0 r2 r1 S.pos q1 rfl))
+  exact unimodal_general hp S hh hij hjk hik V rfl (higher hij hjk hik hp hr B.n0 r1 r2 S.pos q2 rfl) (.inl (higher hik hjk.symm hij hp hr B.n0 r2 r1 S.pos q1 rfl))
 
 /-- If `q j i` is at least `1`, the other two coordinates of the piercing point have a sum of at most `1`. -/
 theorem two_le {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (S : Shape q n c) {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (l : Fin 3) (h : 1 ≤ q l i) : P q l j + P q l k ≤ 1 := by
@@ -919,7 +919,7 @@ theorem quad_row (hd : 0 < d) (ha : d < a) (hab : a ≤ b) (hR : 1 < d + a + b) 
   · by_contra! k
     have e5 : ∑ m, TipPiercing.cyc d a b 2 m • p m = x 5 - x 6 := by rw [sm, a2]; rfl
     rw [← hu', e5, ← x1] at h
-    refine hN (V.hill M hu h (.inr ?_))
+    refine hN (V.unimodal M hu h (.inr ?_))
     rw [show x 5 - x 4 = (x 5 - x 6) - (x 4 - x 6) by abel, real_inner_comm, inner_sub_left] at k
     linarith
 
@@ -1035,9 +1035,9 @@ theorem shape_of {n : Fin 3 → Fin 3 → ℝ} {c : Fin 3 → ℝ} (h : HasFaces
   obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := h
   exact ⟨h1, h2, h3, h4, h5, h6, h7⟩
 
-theorem _root_.MinimalityExtra.quadrilateralViewWithOneHillIsLocallyRupert : QuadrilateralViewWithOneHillIsLocallyRupert := by
+theorem _root_.MinimalityExtra.unimodalQuadrilateralViewIsLocallyRupert : UnimodalQuadrilateralViewIsLocallyRupert := by
   intro p q b c H i j k r hp S hH hij hjk hik A u e1 e2 e3 e4 e5 e6 e7 e8 h1 h2
-  exact hill_general hp (shape_of S) hH hij hjk hik ⟨e1, e2, e3, e4, e5, e6, e7, e8⟩ rfl h1 h2
+  exact unimodal_general hp (shape_of S) hH hij hjk hik ⟨e1, e2, e3, e4, e5, e6, e7, e8⟩ rfl h1 h2
 
 theorem _root_.MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRupert : RightAngledTipWithReciprocalLargePairIsLocallyRupert := by
   intro p q b c H i j k z hp S hH hr hij hjk hik q1 q2 z0 z1 a h1 h2 h3
@@ -1093,13 +1093,13 @@ theorem sixLarge_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l
   refine MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRupert p _ _ _ _ 0 1 2 (1 / 2) hp sixLarge_faces sixLarge_top hr (by decide) (by decide) (by decide) ?_ ?_ (by norm_num) (by norm_num) ?_ ?_ ?_ <;>
     norm_num [sixLarge, Fin.sum_univ_three]
 
-/-- The conditions of `QuadrilateralViewWithOneHillIsLocallyRupert` can be satisfied: here for three perpendicular edges of length `1`. -/
+/-- The conditions of `UnimodalQuadrilateralViewIsLocallyRupert` can be satisfied: here for three perpendicular edges of length `1`. -/
 theorem sixLarge_view (hp : LinearIndependent ℝ p) (hr : ∀ l m, ⟪p l, p m⟫ = if l = m then 1 else 0) : IsLocallyRupert (tipAndTwoTriangles p sixLarge) := by
   have N : ∀ l, ‖p l‖ = 1 := fun l => by
     have := hr l l
     simp only [real_inner_self_eq_norm_sq, ite_true] at this
     exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 this
-  refine MinimalityExtra.quadrilateralViewWithOneHillIsLocallyRupert p _ _ _ _ 0 1 2 ![2, 7, 7] hp sixLarge_faces sixLarge_top (by decide) (by decide) (by decide)
+  refine MinimalityExtra.unimodalQuadrilateralViewIsLocallyRupert p _ _ _ _ 0 1 2 ![2, 7, 7] hp sixLarge_faces sixLarge_top (by decide) (by decide) (by decide)
     ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (.inl ?_) <;>
     norm_num [sixLarge, Fin.sum_univ_three, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, hr, N]
 

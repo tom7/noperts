@@ -9,11 +9,11 @@ The planar part of the proof of `RightHubEdgeIsLocallyRupert`. The vertices have
 edge `01`), `f` (perpendicular to it in the plane `E` of `0`, `1`, `5`) and `h` (the depth, perpendicular to
 `E`). The view along `h` can have ties. `View` lists what is used of a generic view next to a given one.
 
-* `sides`: Tilt about `01`, both ways, and then a little toward `0` or `1`. One of the four views has one hill,
+* `sides`: Tilt about `01`, both ways, and then a little toward `0` or `1`. One of the four views is unimodal,
   except if `2` and `3` have shadows on one ray from `1` and the angle there is at least 90 degrees.
 * `ray`: In this case other tilts (`tilt`) work, except if `2` and `3` have the same shadow.
 * `along`: If they do, so that the edge `23` is perpendicular to `E`, there are solids for which no small tilt
-  works. Then a view along a direction in `E` has one hill. There `0` is the lowest corner of the rim and
+  works. Then a view along a direction in `E` is unimodal. There `0` is the lowest corner of the rim and
   `23` is a side of it.
 -/
 
@@ -84,7 +84,7 @@ structure View (Q : Prop) (C T : ℝ) (g₀ g₁ g₂ : Dir) (S : Fin 7 → Fin 
   side : ∀ a b, S a b ↔ a ≠ b ∧ ∀ v, v ≠ a → v ≠ b → 0 < e a b v
   flip : ∀ a b v, e b a v = -e a b v
   inside : ∀ a b c v s, 0 < e a b v → 0 < e b c v → 0 < e c a v → ¬ S v s
-  win : ∀ a b, S a b → ∃ R, Rim S R ∧ a ∈ R ∧ b ∈ R ∧ (Hill S R d → Q) ∧ (Hill S R (fun v => -d v) → Q)
+  win : ∀ a b, S a b → ∃ R, Rim S R ∧ a ∈ R ∧ b ∈ R ∧ (UnimodalHeights S R d → Q) ∧ (UnimodalHeights S R (fun v => -d v) → Q)
   adj24 : S 0 1 → Adj S 2 4
   adj36 : S 0 1 → Adj S 3 6
 
@@ -127,7 +127,7 @@ theorem not_mem {R : Finset (Fin 7)} (H : Rim S R) {v : Fin 7} (hv : ∀ s, ¬ S
   exact hv c hc
 
 theorem View.win_s (V : View t f h Q C T g₀ g₁ g₂ S e d) {a b : Fin 7} (hs : S a b) {s : ℝ}
-    (h1 : s = 1 ∨ s = -1) : ∃ R, Rim S R ∧ a ∈ R ∧ b ∈ R ∧ (Hill S R (fun v => s * d v) → Q) := by
+    (h1 : s = 1 ∨ s = -1) : ∃ R, Rim S R ∧ a ∈ R ∧ b ∈ R ∧ (UnimodalHeights S R (fun v => s * d v) → Q) := by
   obtain ⟨R, H, ha, hb, w, w'⟩ := V.win a b hs
   refine ⟨R, H, ha, hb, ?_⟩
   rcases h1 with rfl | rfl
@@ -320,10 +320,10 @@ theorem step_low (D : Data t f h C T) (h2 : 0 < h 2) (h4 : 0 < h 4) (h3 : h 3 < 
   · exact absurd s01 (H.no2 _ _ h1z)
   · exact absurd h1z (H.no2 _ _ h1z)
   · exact Or.inr ⟨5, by simp, h1z⟩
-  · exact Or.inl (w (H.hill_low (o := 0) (i := 1) (c := 5) (l₁ := 3) (l₂ := 6) (u₁ := 2) (u₂ := 4) (by decide) r0
+  · exact Or.inl (w (H.unimodal_low (o := 0) (i := 1) (c := 5) (l₁ := 3) (l₂ := 6) (u₁ := 2) (u₂ := 4) (by decide) r0
       s01 h1z ((V.adj36 s01).on H) ((V.adj24 s01).on H) (o3 _ h3) (o3 _ h6) o1 o2 (o4 _ h2) (o4 _ h4)
       (V.dinj _ _ (by decide))))
-  · exact Or.inl (w (H.hill_low (o := 0) (i := 1) (c := 5) (l₁ := 6) (l₂ := 3) (u₁ := 2) (u₂ := 4) (by decide) r0
+  · exact Or.inl (w (H.unimodal_low (o := 0) (i := 1) (c := 5) (l₁ := 6) (l₂ := 3) (u₁ := 2) (u₂ := 4) (by decide) r0
       s01 h1z (fun a b => ((V.adj36 s01).on H b a).symm) ((V.adj24 s01).on H) (o3 _ h6) (o3 _ h3) o1 o2
       (o4 _ h2) (o4 _ h4) (V.dinj _ _ (by decide))))
   · exact Or.inr ⟨z, by tauto, h1z⟩
@@ -345,9 +345,9 @@ theorem step_high (D : Data t f h C T) (h2 : 0 < h 2) (h4 : 0 < h 4) (h3 : h 3 <
   · exact absurd h1z (H.no2 _ _ h1z)
   · exact Or.inr ⟨5, by simp, h1z⟩
   · exact Or.inr ⟨z, by tauto, h1z⟩
-  · exact Or.inl (w (H.hill_low (o := 0) (i := 1) (c := 5) (l₁ := 2) (l₂ := 4) (u₁ := 3) (u₂ := 6) (by decide) r0
+  · exact Or.inl (w (H.unimodal_low (o := 0) (i := 1) (c := 5) (l₁ := 2) (l₂ := 4) (u₁ := 3) (u₂ := 6) (by decide) r0
       s01 h1z ((V.adj24 s01).on H) ((V.adj36 s01).on H) (o3 _ h2) (o3 _ h4) o1 o2 (o4 _ h3) (o4 _ h6) ne))
-  · exact Or.inl (w (H.hill_low (o := 0) (i := 1) (c := 5) (l₁ := 4) (l₂ := 2) (u₁ := 3) (u₂ := 6) (by decide) r0
+  · exact Or.inl (w (H.unimodal_low (o := 0) (i := 1) (c := 5) (l₁ := 4) (l₂ := 2) (u₁ := 3) (u₂ := 6) (by decide) r0
       s01 h1z (fun a b => ((V.adj24 s01).on H b a).symm) ((V.adj36 s01).on H) (o3 _ h4) (o3 _ h2) o1 o2
       (o4 _ h3) (o4 _ h6) ne))
 
@@ -365,10 +365,10 @@ theorem step_low' (D : Data t f h C T) (h2 : 0 < h 2) (h4 : 0 < h 4) (h3 : h 3 <
   · exact absurd h1z (H.no2 _ _ h1z)
   · exact absurd s01 (H.no2 _ _ h1z)
   · exact Or.inr ⟨5, by simp, h1z⟩
-  · exact Or.inl (w (H.op.hill_low (o := 1) (i := 0) (c := 5) (l₁ := 3) (l₂ := 6) (u₁ := 2) (u₂ := 4) (by decide)
+  · exact Or.inl (w (H.op.unimodal_low (o := 1) (i := 0) (c := 5) (l₁ := 3) (l₂ := 6) (u₁ := 2) (u₂ := 4) (by decide)
       r1 s01 h1z (fun a b => ((V.adj36 s01).on H a b).symm) (fun a b => ((V.adj24 s01).on H a b).symm)
       (o3 _ h3) (o3 _ h6) o1 o2 (o4 _ h2) (o4 _ h4) (V.dinj _ _ (by decide))).op)
-  · exact Or.inl (w (H.op.hill_low (o := 1) (i := 0) (c := 5) (l₁ := 6) (l₂ := 3) (u₁ := 2) (u₂ := 4) (by decide)
+  · exact Or.inl (w (H.op.unimodal_low (o := 1) (i := 0) (c := 5) (l₁ := 6) (l₂ := 3) (u₁ := 2) (u₂ := 4) (by decide)
       r1 s01 h1z (fun a b => (V.adj36 s01).on H b a) (fun a b => ((V.adj24 s01).on H a b).symm)
       (o3 _ h6) (o3 _ h3) o1 o2 (o4 _ h2) (o4 _ h4) (V.dinj _ _ (by decide))).op)
   · exact Or.inr ⟨z, by tauto, h1z⟩
@@ -390,10 +390,10 @@ theorem step_high' (D : Data t f h C T) (h2 : 0 < h 2) (h4 : 0 < h 4) (h3 : h 3 
   · exact absurd s01 (H.no2 _ _ h1z)
   · exact Or.inr ⟨5, by simp, h1z⟩
   · exact Or.inr ⟨z, by tauto, h1z⟩
-  · exact Or.inl (w (H.op.hill_low (o := 1) (i := 0) (c := 5) (l₁ := 2) (l₂ := 4) (u₁ := 3) (u₂ := 6) (by decide)
+  · exact Or.inl (w (H.op.unimodal_low (o := 1) (i := 0) (c := 5) (l₁ := 2) (l₂ := 4) (u₁ := 3) (u₂ := 6) (by decide)
       r1 s01 h1z (fun a b => ((V.adj24 s01).on H a b).symm) (fun a b => ((V.adj36 s01).on H a b).symm)
       (o3 _ h2) (o3 _ h4) o1 o2 (o4 _ h3) (o4 _ h6) ne).op)
-  · exact Or.inl (w (H.op.hill_low (o := 1) (i := 0) (c := 5) (l₁ := 4) (l₂ := 2) (u₁ := 3) (u₂ := 6) (by decide)
+  · exact Or.inl (w (H.op.unimodal_low (o := 1) (i := 0) (c := 5) (l₁ := 4) (l₂ := 2) (u₁ := 3) (u₂ := 6) (by decide)
       r1 s01 h1z (fun a b => (V.adj24 s01).on H b a) (fun a b => ((V.adj36 s01).on H a b).symm)
       (o3 _ h4) (o3 _ h2) o1 o2 (o4 _ h3) (o4 _ h6) ne).op)
 
@@ -407,7 +407,7 @@ theorem no_low (D : Data t f h C T) (hV : Views Q t f h C T) (h2 : 0 < h 2) (h4 
   obtain ⟨S, e, d, V⟩ := hV ⟨0, 0, 1⟩ ⟨0, 1, 0⟩ ⟨0, 0, 0⟩
   have s01 := V.side01 D
   obtain ⟨R, H, r0, r1, w, -⟩ := V.win _ _ s01
-  exact w (H.hill_no_low (o := 0) (i := 1) (c := 5) (l₁ := 3) (l₂ := 6) (u₁ := 2) (u₂ := 4) (by decide) r0 s01
+  exact w (H.unimodal_no_low (o := 0) (i := 1) (c := 5) (l₁ := 3) (l₂ := 6) (u₁ := 2) (u₂ := 4) (by decide) r0 s01
     (not_mem H (inside015 D V (by decide) (by decide) (a 3 (by simp)) (b 3 (by simp))))
     (not_mem H (inside015 D V (by decide) (by decide) (a 6 (by simp)) (b 6 (by simp))))
     ((V.adj24 s01).on H) (V.ordf (by rw [D.h1, D.h5]) (by rw [D.f1]; linarith [D.f5]))
@@ -419,7 +419,7 @@ theorem no_high (D : Data t f h C T) (hV : Views Q t f h C T) (h3 : h 3 < 0) (h6
   obtain ⟨S, e, d, V⟩ := hV ⟨0, 0, 1⟩ ⟨0, -1, 0⟩ ⟨0, 0, 0⟩
   have s01 := V.side01 D
   obtain ⟨R, H, r0, r1, -, w⟩ := V.win _ _ s01
-  exact w (H.hill_no_low (o := 0) (i := 1) (c := 5) (l₁ := 2) (l₂ := 4) (u₁ := 3) (u₂ := 6) (by decide) r0 s01
+  exact w (H.unimodal_no_low (o := 0) (i := 1) (c := 5) (l₁ := 2) (l₂ := 4) (u₁ := 3) (u₂ := 6) (by decide) r0 s01
     (not_mem H (inside015 D V (by decide) (by decide) (a 2 (by simp)) (b 2 (by simp))))
     (not_mem H (inside015 D V (by decide) (by decide) (a 4 (by simp)) (b 4 (by simp))))
     ((V.adj36 s01).on H) (neg_lt_neg (V.ordf (by rw [D.h1, D.h5]) (by rw [D.f1]; linarith [D.f5])))
@@ -860,7 +860,7 @@ theorem tilt (D : Data t f h C T) (hV : Views Q t f h C T) (Z : Ray t f T) (hf :
     have : h v = 0 := by rcases hv with rfl | rfl | rfl; exacts [D.h0, D.h1, D.h5]
     simp only [dep, this]
     linarith only [mul_pos hT (neg_pos.2 hl)]
-  refine w (H.hill_no_high (o := 0) (i := 1) (c := 5) (l₁ := 3) (l₂ := 6) (u₁ := 2) (u₂ := 4) (by decide) s01 s50
+  refine w (H.unimodal_no_high (o := 0) (i := 1) (c := 5) (l₁ := 3) (l₂ := 6) (u₁ := 2) (u₂ := 4) (by decide) s01 s50
     (not_mem H n2) (not_mem H n4) (V.dinj_s hs (by decide)) (fun v hv => ⟨low 3 h3 v hv, low 6 h6 v hv⟩)
     (V.dinj_s hs (by decide)) (V.dinj_s hs (by decide)) (c3.imp (fun hα => ?_) (fun hα => ?_)))
   · refine V.dpos_s hs (Or.inr ⟨by simp [dep, D.t0, D.f0, D.h0, D.f1, D.h1], Or.inl ?_⟩)
@@ -963,7 +963,7 @@ theorem along (D : Data t f h C T) (hV : Views Q t f h C T) {p q κ : ℝ} (hκ 
     have : κ * s * dep t f h C T ⟨κ * s * p, κ * s * q, 0⟩ v = κ * κ * (s * s) * (p * C * t v + q * f v) := by
       simp only [dep]; ring
     rw [this, hκκ, hss]; ring
-  refine w (H.hill_edge (o := 0) (j := 2) (k := 3) (a := 4) (b := 6) all s32 ?_ ?_ ?_ ?_ ?_
+  refine w (H.unimodal_edge (o := 0) (j := 2) (k := 3) (a := 4) (b := 6) all s32 ?_ ?_ ?_ ?_ ?_
     (V.dinj_s hks (by decide)))
   · intro v hv hs
     rcases all v hv with rfl | rfl | rfl | rfl | rfl

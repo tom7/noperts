@@ -10,7 +10,7 @@ public import MinimalityExtra.LevelLine
 Proofs of `ViewCloseToAnEdgeIsLocallyRupert` and `ViewCloseToAnEdgeForCoordinatesBelowOne`. Let `T = x 6` be the tip, `B l = x l` and `A l = x (3 + l)`.
 
 - `side_strict`: for a view that is not parallel to a face, a side of the outline has all other points on one side.
-- `open_view`: a view `a (B 0 - T) + b (B 1 - T) + c (B 2 - T)` with `a < 0 < b` and `c < 0`. All conditions are strict. The outline is a quadrilateral with one hill, or a pentagon with a level line.
+- `open_view`: a view `a (B 0 - T) + b (B 1 - T) + c (B 2 - T)` with `a < 0 < b` and `c < 0`. All conditions are strict. The outline is a unimodal quadrilateral, or a pentagon with a level line.
 - `close_first`: the view `(B 1 - T) - s (B 2 - T)`, with a small tilt away from `B 0`. `close_view`: the other orders.
 - `close_right`: right angles at the tip.
 - `close_limit`: the conditions for `s` close to `1`.
@@ -122,7 +122,7 @@ theorem open_view_aux (H : Solid x q t f g) (hD : 0 < det3 (x 0 - x 6) (x 1 - x 
     rw [show x 4 - x 0 = (q 1 0 - 1) • (x 0 - x 6) + q 1 1 • (x 1 - x 6) + q 1 2 • (x 2 - x 6) by rw [show x 4 - x 0 = (x 4 - x 6) - (x 0 - x 6) by abel, H.a1]; module, dz]
     exact mul_nonpos_of_nonpos_of_nonneg (by linarith) hD.le
 
-/-- **An open set of views.** Let `z` have a positive coordinate for the edge `1` at the tip, and negative ones for the edges `0` and `2`. If the product with `g 2` is positive, then the outline is the quadrilateral `x 6`, `x 0`, `x 4`, `x 2` with one hill. If it is negative, then the
+/-- **An open set of views.** Let `z` have a positive coordinate for the edge `1` at the tip, and negative ones for the edges `0` and `2`. If the product with `g 2` is positive, then the outline is the quadrilateral `x 6`, `x 0`, `x 4`, `x 2` and is unimodal. If it is negative, then the
 outline is the pentagon `x 6`, `x 0`, `x 4`, `x 3`, `x 2`, and the level line is at `x 0`. -/
 theorem open_view (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) {a b c : ℝ} {z : ℝ³} (hz : z = a • (x 0 - x 6) + b • (x 1 - x 6) + c • (x 2 - x 6))
     (ha : a < 0) (hb : 0 < b) (hc : c < 0) (f0 : 0 < ⟪f 0, z⟫) (f1 : ⟪f 1, z⟫ < 0) (g0 : 0 < ⟪g 0, z⟫) (p0 : ⟪x 0 - x 6, z⟫ < 0) (p1 : ⟪x 4 - x 6, z⟫ < ⟪x 0 - x 6, z⟫) (p2 : ⟪x 2 - x 6, z⟫ < ⟪x 0 - x 6, z⟫)

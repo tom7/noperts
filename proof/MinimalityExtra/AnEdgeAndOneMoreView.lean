@@ -10,7 +10,7 @@ Proofs of `QuadrilateralAtAnEdgeIsPerpendicular`, `QuadrilateralAtAnEdgeWithARow
 
 - `near_edge`: Next to a view along an edge, each of the two ends can be the corner of the outline. (Any number of corners and points.)
 - `meet`: If the plane of `B`, `Q`, `E` meets the edge at `s`, then the segments `s Q` and `B E` meet in space.
-- `twoHills_iff`: when both pentagons at the edge have two hills.
+- `twoPeaks_iff`: when both pentagons at the edge have two peaks.
 - `twoFaces_of_pentagon`: `TwoFacesAtAPoleWithAnIntervalIsLocallyRupert` is a case of the pentagon at an edge.
 - `pentagon_example`, `square_isLocallyRupert`: examples that satisfy the hypotheses.
 -/
@@ -27,7 +27,7 @@ namespace EdgeRow
 open LeverPentagon (S ccw_or S_neg index_ne locallyRupert_of_outline)
 open LeverAlongAnEdge (outline_of_cross)
 open FoldedRoof (Dual dual)
-open TwoFaces (OneHill Shape rises)
+open TwoFaces (UnimodalOutline Shape rises)
 
 variable {n k : ℕ} {x : Fin n → ℝ³} {a u r : ℝ³}
 
@@ -156,7 +156,7 @@ theorem near_edge (hk : 2 ≤ k) {c : Fin (k + 1) → Fin n} (hc : Function.Inje
   filter_upwards [all, lim.eventually_ne d0] with ε h1 h2
   exact outline_of_sign h2 h1
 
-/-- If the heights in the view `u` have one hill along an outline next to `u`, then the solid is locally Rupert. -/
+/-- If the heights in the view `u` are unimodal along an outline next to `u`, then the solid is locally Rupert. -/
 theorem locallyRupert_of_near (hk : 2 ≤ k) {c : Fin (k + 1) → Fin n} (hc : Function.Injective c) (h : u ∈ closure {w | HasOutline x w c})
     (hp : ∃ p, ∀ i, i ≠ p → i ≠ p + 1 → ⟪u, x (c i)⟫ < ⟪u, x (c (i - 1))⟫ ∨ ⟪u, x (c i)⟫ < ⟪u, x (c (i + 1))⟫) : IsLocallyRupert (univ.image x) := by
   obtain ⟨p, hp⟩ := hp
@@ -230,10 +230,10 @@ theorem level {s q b e β δ M : ℝ} (β0 : 0 < β) (β1 : β < 1) (δ0 : 0 < �
 theorem apart_of_near (hL : ¬ IsLocallyRupert (univ.image x)) {c : Fin 4 → Fin n} (hc : Function.Injective c) (h : u ∈ closure {w | HasOutline x w c}) :
     (max ⟪u, x (c 1)⟫ ⟪u, x (c 3)⟫ ≤ min ⟪u, x (c 0)⟫ ⟪u, x (c 2)⟫) ∨ (max ⟪u, x (c 0)⟫ ⟪u, x (c 2)⟫ ≤ min ⟪u, x (c 1)⟫ ⟪u, x (c 3)⟫) := by
   by_contra k
-  refine hL (locallyRupert_of_near (by decide) hc h (LeverInAnyDirection.hill_of_not_apart (y := fun i => x (c i)) fun A => k ?_))
+  refine hL (locallyRupert_of_near (by decide) hc h (LeverInAnyDirection.unimodal_of_not_apart (y := fun i => x (c i)) fun A => k ?_))
   simpa only [ReciprocalViews.Apart, real_inner_comm u] using A
 
-/-- If the two quadrilaterals `P, b, q, e` and `A, b, q, e` both have two hills, then `b`, `q`, `e` are level. -/
+/-- If the two quadrilaterals `P, b, q, e` and `A, b, q, e` both have two peaks, then `b`, `q`, `e` are level. -/
 theorem level_of_apart {A P t b q e β δ : ℝ} (β0 : 0 < β) (β1 : β < 1) (δ0 : 0 < δ) (δ1 : δ < 1) (h : (1 - β) * t + β * q = (1 - δ) * b + δ * e) (s1 : P ≤ t) (s2 : t ≤ A) (hP : max b e ≤ min P q ∨ max P q ≤ min b e) (hA : max b e ≤ min A q ∨ max A q ≤ min b e) : b = q ∧ e = q := by
   rcases hP with hP | hP
   · obtain ⟨c1, c2, -, c4⟩ := level δ0 δ1 β0 β1 h.symm (le_max_left b e) (le_max_right b e) ((hP.trans (min_le_left _ _)).trans s1) (hP.trans (min_le_right _ _))
@@ -286,9 +286,9 @@ theorem _root_.MinimalityExtra.quadrilateralAtAnEdgeWithARowIsLocallyRupert : Qu
 
 /-! ### The pentagon -/
 
-theorem not_oneHill {a b c d e : ℝ} : ¬ OneHill ![a, b, c, d, e] ↔
+theorem not_unimodalOutline {a b c d e : ℝ} : ¬ UnimodalOutline ![a, b, c, d, e] ↔
     (e ≤ a ∧ b ≤ a ∧ b ≤ c ∧ d ≤ c) ∨ (e ≤ a ∧ b ≤ a ∧ c ≤ d ∧ e ≤ d) ∨ (a ≤ b ∧ c ≤ b ∧ c ≤ d ∧ e ≤ d) ∨ (a ≤ b ∧ c ≤ b ∧ d ≤ e ∧ a ≤ e) ∨ (b ≤ c ∧ d ≤ c ∧ d ≤ e ∧ a ≤ e) := by
-  have H : OneHill ![a, b, c, d, e] ↔ ((c < b ∨ c < d) ∧ (d < c ∨ d < e) ∧ (e < d ∨ e < a)) ∨ ((a < e ∨ a < b) ∧ (d < c ∨ d < e) ∧ (e < d ∨ e < a)) ∨
+  have H : UnimodalOutline ![a, b, c, d, e] ↔ ((c < b ∨ c < d) ∧ (d < c ∨ d < e) ∧ (e < d ∨ e < a)) ∨ ((a < e ∨ a < b) ∧ (d < c ∨ d < e) ∧ (e < d ∨ e < a)) ∨
       ((a < e ∨ a < b) ∧ (b < a ∨ b < c) ∧ (e < d ∨ e < a)) ∨ ((a < e ∨ a < b) ∧ (b < a ∨ b < c) ∧ (c < b ∨ c < d)) ∨ ((b < a ∨ b < c) ∧ (c < b ∨ c < d) ∧ (d < c ∨ d < e)) := by
     constructor
     · rintro ⟨p, hp⟩
@@ -307,10 +307,10 @@ theorem not_oneHill {a b c d e : ℝ} : ¬ OneHill ![a, b, c, d, e] ↔
   rw [H]
   grind
 
-/-- The two pentagons, with the corner at `p` and at `q`, have two hills each exactly in the four cases. -/
-theorem twoHills_iff {p q b c d e : ℝ} (pq : p < q) : TwoHillsAtAnEdge p q b c d e ↔ ¬ OneHill ![p, b, c, d, e] ∧ ¬ OneHill ![q, b, c, d, e] := by
-  rw [not_oneHill, not_oneHill]
-  unfold TwoHillsAtAnEdge
+/-- The two pentagons, with the corner at `p` and at `q`, have two peaks each exactly in the four cases. -/
+theorem twoPeaks_iff {p q b c d e : ℝ} (pq : p < q) : TwoPeaksAtAnEdge p q b c d e ↔ ¬ UnimodalOutline ![p, b, c, d, e] ∧ ¬ UnimodalOutline ![q, b, c, d, e] := by
+  rw [not_unimodalOutline, not_unimodalOutline]
+  unfold TwoPeaksAtAnEdge
   constructor
   · rintro (h | h | h | h) <;> constructor <;> grind
   · rintro ⟨h1 | h1 | h1 | h1 | h1, h2 | h2 | h2 | h2 | h2⟩ <;> grind
@@ -323,7 +323,7 @@ theorem _root_.MinimalityExtra.pentagonAtAnEdgeIsLocallyRupert : PentagonAtAnEdg
       (![⟪m, (Fin.cons a x : Fin (n + 1) → ℝ³) b⟫, ⟪m, x (c 1)⟫, ⟪m, x (c 2)⟫, ⟪m, x (c 3)⟫, ⟪m, x (c 4)⟫] : Fin 5 → ℝ) i := by
     intro b i; fin_cases i <;> rfl
   by_contra k
-  refine H m m0 hm ((twoHills_iff pq).2 ⟨fun ⟨p, hp⟩ => k ?_, fun ⟨p, hp⟩ => k ?_⟩)
+  refine H m m0 hm ((twoPeaks_iff pq).2 ⟨fun ⟨p, hp⟩ => k ?_, fun ⟨p, hp⟩ => k ?_⟩)
   · exact ⟨2, _, corner_injective hc (.inr rfl), near_edge (by decide) hc h (.inr rfl), p, fun i i1 i2 => by simp only [e]; exact hp i i1 i2⟩
   · exact ⟨2, _, corner_injective hc (.inl rfl), near_edge (by decide) hc h (.inl rfl), p, fun i i1 i2 => by simp only [e]; exact hp i i1 i2⟩
 
@@ -419,8 +419,8 @@ theorem row_twoFaces (L : Dual A D W) (H : Shape m n r l t k u v h) : W ∈ clos
   rw [zero_sub]
   exact mem_closure_of_tendsto c (rises L H)
 
-theorem not_twoHills (H : Shape m n r l t k u v h) (F : ∀ X, 0 ≤ X → X ≤ m → l + t + k * X ≤ 1 → 0 < r * (l + k * X) + (1 - t) * ((1 - n) * X - m)) {a y z : ℝ}
-    (a0 : 0 < a) (z0 : 0 ≤ z) : ¬ TwoHillsAtAnEdge (-a) 0 (z - m * a) (r * y + n * z) y (-(l * a) + t * y - k * z) := by
+theorem not_twoPeaks (H : Shape m n r l t k u v h) (F : ∀ X, 0 ≤ X → X ≤ m → l + t + k * X ≤ 1 → 0 < r * (l + k * X) + (1 - t) * ((1 - n) * X - m)) {a y z : ℝ}
+    (a0 : 0 < a) (z0 : 0 ≤ z) : ¬ TwoPeaksAtAnEdge (-a) 0 (z - m * a) (r * y + n * z) y (-(l * a) + t * y - k * z) := by
   have n0 := H.n0
   have t1 := H.t1
   obtain ⟨m0, m1, r0, r1, nr, l0, t0, k0, -, -, -, -, -, -, -⟩ := H
@@ -465,7 +465,7 @@ theorem twoFaces_of_pentagon (H : PentagonAtAnEdgeIsLocallyRupert) : TwoFacesAtA
   refine H 6 ![A, m • A + W, r • D + n • W, D, l • A + t • D - k • W, u • A + v • D + h • W] 0 ![0, 1, 2, 3, 4] (by decide) (outline_twoFaces L H') fun w w0 hw => ?_
   have z0 := row_nonneg hw (row_twoFaces L H')
   have a0 : 0 < -⟪w, A⟫ := by have w0 : 0 < ⟪w, 0 - A⟫ := w0; simpa using w0
-  have := not_twoHills H' F (y := ⟪w, D⟫) a0 z0
+  have := not_twoPeaks H' F (y := ⟪w, D⟫) a0 z0
   convert this using 1; simp [inner_add_right, inner_sub_right, inner_smul_right]; ring_nf
 
 end TwoFaces

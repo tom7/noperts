@@ -13,10 +13,10 @@ public import MinimalityExtra.EdgeShadowRules
 Proof of `BipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert` and of
 `BipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert`.
 
-- `no_two_hills`: The heights do not fall into any case of `TwoHillsAtAnEdge`. This is a statement about numbers.
+- `never_two_peaks`: The heights do not fall into any case of `TwoPeaksAtAnEdge`. This is a statement about numbers.
 - `Faces`: The ten faces and the three equations. `Faces.numbers`: What follows from them.
 - `Solid`: The hypotheses with a view. `Solid.finish`: The theorem for one solid.
-- `support`, `outline_perm`, `det_comb`, `independent`, `two_hills`: Small facts about outlines and determinants.
+- `support`, `outline_perm`, `det_comb`, `independent`, `has_two_peaks`: Small facts about outlines and determinants.
 - `ex_solid`, `ex_isLocallyRupert`, `ex2_isLocallyRupert`: examples.
 -/
 
@@ -34,16 +34,16 @@ open PlaneThroughTwoEdges (Bip outer_of)
 open TwoWalls (outline_b coordinates)
 open EdgeViewOfABipyramid (adjoint_inner)
 open AnglesOfABipyramid (bip_of)
-open TwoFaces (OneHill)
+open TwoFaces (UnimodalOutline)
 
 /-- The heights. `P`, `B`, `C`, `E`, `A`, `Q` are the heights of the vertices `5`, `1`, `2`, `4`, `0`, `6` over the vertex `3`, and `t`, `G` come from the normal of `015`. -/
-theorem no_two_hills {P B C E A Q a b m i d f J c k h t G : ℝ} (a0 : 0 < a) (b0 : 0 < b) (m0 : 0 < m) (c0 : 0 < c) (d0 : 0 < d) (k0 : 0 < k)
+theorem never_two_peaks {P B C E A Q a b m i d f J c k h t G : ℝ} (a0 : 0 < a) (b0 : 0 < b) (m0 : 0 < m) (c0 : 0 < c) (d0 : 0 < d) (k0 : 0 < k)
     (iJ : i ≤ J) (J1 : J < 1) (km : k ≤ J * m) (six : 0 < J * m - k + c * m + k * b - m) (L0 : 0 < b * f - d * m) (t0 : 0 < t) (G0 : 0 < G)
     (h0 : 0 < h) (ht : h ≤ b * t) (hb : h ≤ b) (hn : b * t ≤ 1 ∨ b * t ≤ m * G)
     (A1 : J + c * t + k * G = 1) (B1 : i - d * t + f * G = 1)
     (hP : P = a * C + b * E - m * Q) (hA : A = J * P + c * E + k * Q) (hB : B = i * P - d * E + f * Q) (PB : P < B) (row : b * E ≤ h * P)
     (CP : P ≤ C) (C0 : 0 ≤ C) (AP : P ≤ A) :
-    ¬ TwoHillsAtAnEdge P B C 0 E A := by
+    ¬ TwoPeaksAtAnEdge P B C 0 E A := by
   have i1 : m * A = (J * m - k) * P + (c * m + k * b) * E + k * a * C := by subst hA; rw [hP]; ring
   have i2 : m * B = -(f - i * m) * P + (b * f - d * m) * E + f * a * C := by subst hB; rw [hP]; ring
   have iii : f * A - k * B = (J * f - i * k) * P + (c * f + k * d) * E := by subst hA hB; ring
@@ -413,14 +413,14 @@ theorem outline_perm {u : ℝ³} {r : Fin 5 → Fin 7} (σ : Equiv.Perm (Fin 7))
   refine ⟨n, n1, n2, fun j j1 j2 => ?_⟩
   simpa only [Equiv.apply_symm_apply] using n3 (σ.symm j) (fun e => j1 ((σ.symm_apply_eq).1 e)) (fun e => j2 ((σ.symm_apply_eq).1 e))
 
-/-- In a view along an edge of a solid that is not locally Rupert, with a pentagon as shadow, the heights have two hills. -/
-theorem two_hills {n : ℕ} {y : Fin n → ℝ³} {p : ℝ³} {r : Fin 5 → Fin n} (hr : Function.Injective r) (H : HasOutline y (p - y (r 0)) r)
+/-- In a view along an edge of a solid that is not locally Rupert, with a pentagon as shadow, the heights have two peaks. -/
+theorem has_two_peaks {n : ℕ} {y : Fin n → ℝ³} {p : ℝ³} {r : Fin 5 → Fin n} (hr : Function.Injective r) (H : HasOutline y (p - y (r 0)) r)
     (hL : ¬ IsLocallyRupert (univ.image (Fin.cons p y : Fin (n + 1) → ℝ³))) :
     let v := p - y (r 0)
-    TwoHillsAtAnEdge ⟪v, y (r 0)⟫ ⟪v, p⟫ ⟪v, y (r 1)⟫ ⟪v, y (r 2)⟫ ⟪v, y (r 3)⟫ ⟪v, y (r 4)⟫ := by
+    TwoPeaksAtAnEdge ⟪v, y (r 0)⟫ ⟪v, p⟫ ⟪v, y (r 1)⟫ ⟪v, y (r 2)⟫ ⟪v, y (r 3)⟫ ⟪v, y (r 4)⟫ := by
   intro v
   have pq : ⟪v, y (r 0)⟫ < ⟪v, p⟫ := by rw [← sub_pos, ← inner_sub_right]; exact real_inner_self_pos.2 H.1
-  have one : ∀ b, (b = 0 ∨ b = (r 0).succ) → ¬ OneHill ![⟪v, (Fin.cons p y : Fin (n + 1) → ℝ³) b⟫, ⟪v, y (r 1)⟫, ⟪v, y (r 2)⟫, ⟪v, y (r 3)⟫, ⟪v, y (r 4)⟫] := by
+  have one : ∀ b, (b = 0 ∨ b = (r 0).succ) → ¬ UnimodalOutline ![⟪v, (Fin.cons p y : Fin (n + 1) → ℝ³) b⟫, ⟪v, y (r 1)⟫, ⟪v, y (r 2)⟫, ⟪v, y (r 3)⟫, ⟪v, y (r 4)⟫] := by
     rintro b hb ⟨q, hq⟩
     have e : ∀ l, ⟪v, (Fin.cons p y : Fin (n + 1) → ℝ³) (EdgeRow.corner r b l)⟫ =
         (![⟪v, (Fin.cons p y : Fin (n + 1) → ℝ³) b⟫, ⟪v, y (r 1)⟫, ⟪v, y (r 2)⟫, ⟪v, y (r 3)⟫, ⟪v, y (r 4)⟫] : Fin 5 → ℝ) l := by
@@ -441,7 +441,7 @@ theorem two_hills {n : ℕ} {y : Fin n → ℝ³} {p : ℝ³} {r : Fin 5 → Fin
     have he := EdgeRow.near_edge (x := y) (a := p) (by decide) hr H hb
     obtain ⟨w, ho, hw⟩ := ((mem_closure_iff_frequently.1 he).and_eventually ev).exists
     exact hL (LeverPentagon.locallyRupert_of_outline (Nat.le_add_left 2 2) (EdgeRow.corner_injective hr hb) ho q hw)
-  exact (EdgeRow.twoHills_iff pq).2 ⟨one _ (.inr rfl), one _ (.inl rfl)⟩
+  exact (EdgeRow.twoPeaks_iff pq).2 ⟨one _ (.inr rfl), one _ (.inl rfl)⟩
 
 /-- The rows of the pentagon `5 2 3 4 0`, in which `54` passes in front of `20`, at the view from `1` to `5`. -/
 theorem Faces.rows (W : Faces x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (univ.image x))
@@ -519,9 +519,9 @@ theorem Faces.rows (W : Faces x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert 
     linarith
   exact ⟨(P _ (.inl rfl)).2 _ hu, (P _ (.inr (.inl ⟨κ1, rfl⟩))).2 _ hu, (P _ (.inr (.inr (.inl ⟨κ0, rfl⟩)))).2 _ hu⟩
 
-/-- The view along the edge from `5` to `1`: The heights have two hills, and near this view from the other side the five vertices `5 2 3 4 0` are the outline. -/
+/-- The view along the edge from `5` to `1`: The heights have two peaks, and near this view from the other side the five vertices `5 2 3 4 0` are the outline. -/
 theorem Faces.edge (W : Faces x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (univ.image x)) (hx : Function.Injective x) :
-    TwoHillsAtAnEdge ⟪x 1 - x 5, x 5⟫ ⟪x 1 - x 5, x 1⟫ ⟪x 1 - x 5, x 2⟫ ⟪x 1 - x 5, x 3⟫ ⟪x 1 - x 5, x 4⟫ ⟪x 1 - x 5, x 0⟫ ∧
+    TwoPeaksAtAnEdge ⟪x 1 - x 5, x 5⟫ ⟪x 1 - x 5, x 1⟫ ⟪x 1 - x 5, x 2⟫ ⟪x 1 - x 5, x 3⟫ ⟪x 1 - x 5, x 4⟫ ⟪x 1 - x 5, x 0⟫ ∧
       x 5 - x 1 ∈ closure {w | HasOutline x w ![5, 2, 3, 4, 0]} := by
   obtain ⟨-, b0, -⟩ := W.numbers
   have i1 : i < 1 := W.iJ.trans_lt W.J1
@@ -603,7 +603,7 @@ theorem Faces.edge (W : Faces x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert 
   have hn' : ∀ u, RisesInView (fun j => x (Equiv.swap (0 : Fin 7) 1 j)) u (x 1 - x 5) → 0 < ⟪x 1 - x 5, u⟫ := fun u hu =>
     hu.pos (img.symm ▸ hL) n15
   have q : ∀ l : Fin 5, (![0, 2, 3, 4, 5, 6] : Fin 6 → Fin 7) ((![4, 1, 2, 3, 0] : Fin 5 → Fin 6) l) = (![5, 2, 3, 4, 0] : Fin 5 → Fin 7) l := by decide
-  have two := two_hills (y := fun j => x ((![0, 2, 3, 4, 5, 6] : Fin 6 → Fin 7) j)) (p := x 1) (r := ![4, 1, 2, 3, 0]) (by decide) o hL'
+  have two := has_two_peaks (y := fun j => x ((![0, 2, 3, 4, 5, 6] : Fin 6 → Fin 7) j)) (p := x 1) (r := ![4, 1, 2, 3, 0]) (by decide) o hL'
   simp only [q] at two
   have near : x 5 - x 1 ∈ closure {w | HasOutline x w ![5, 2, 3, 4, 0]} := by
     have h1 := EdgeRow.near_edge (a := x 1) (by decide) (by decide : Function.Injective (![4, 1, 2, 3, 0] : Fin 5 → Fin 6)) o (.inr rfl)
@@ -774,11 +774,11 @@ theorem Solid.finish (W : Solid x U V a b m i d f J c k h) : IsLocallyRupert (un
   have flip : ∀ q : ℝ³, ⟪x 5 - x 1, q⟫ = -⟪x 1 - x 5, q⟫ := fun q => by rw [← neg_sub, inner_neg_left]
   rw [flip, shift _ _ _ (x 3)] at r1 r2 r3
   rw [sub_self, inner_zero_right] at r2
-  refine no_two_hills a0 b0 m0 c0 d0 k0 W.iJ J1 W.km six L0 t0 G0 W.h0 ht' (ht'.trans (mul_le_of_le_one_right b0.le t1.le)) hn A1 B1
+  refine never_two_peaks a0 b0 m0 c0 d0 k0 W.iJ J1 W.km six L0 t0 G0 W.h0 ht' (ht'.trans (mul_le_of_le_one_right b0.le t1.le)) hn A1 B1
     (ev _).1 (ev _).2.1 (ev _).2.2 PB (by linarith) (by linarith) (by linarith) (by linarith) ?_
   have e0 : (0 : ℝ) = ⟪x 1 - x 5, x 3⟫ - ⟪x 1 - x 5, x 3⟫ := (sub_self _).symm
   rw [e0]
-  unfold TwoHillsAtAnEdge at two ⊢
+  unfold TwoPeaksAtAnEdge at two ⊢
   simpa only [inner_sub_right, sub_le_sub_iff_right] using two
 
 /-- The theorem by signs, for one solid. -/

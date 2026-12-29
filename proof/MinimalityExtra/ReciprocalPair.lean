@@ -8,7 +8,7 @@ public import MinimalityExtra.ThreeLargeEntries
 Proof of `SixVerticesWithAReciprocalLargePairAreLocallyRupert`. The common point of three planes is the origin, as in `SixVertices.lean`. `e i j` is `coef q c i j`, the coefficient of `A i` at `P j`. Both `e i j` and `e j i` are larger than `1`.
 
 - `one_gate`: along one of the edges from `P i` to `A j` and from `P j` to `A i` the shadow is a quadrilateral.
-- `model_last`, `last`: the view along the edge from `P k` to `A i`. The outline is `P i`, `P j`, `A i`, `A j`, and the tip can be one more corner. There is one hill.
+- `model_last`, `last`: the view along the edge from `P k` to `A i`. The outline is `P i`, `P j`, `A i`, `A j`, and the tip can be one more corner. The view is unimodal.
 - `numbers_last`, `numbers_edge`: inequalities for the heights, without geometry.
 - `first`, `pair`: the theorem for all orders of the indices.
 -/
@@ -118,7 +118,7 @@ theorem model_last (M : Model x q n c h t f g' m) (hu : u = r 0 • (x 0 - x 6) 
       | exact fun k1 k2 k3 k4 => KT k1 k2
       | exact fun k1 k2 k3 k4 => KT k3 k4
 
-/-- **One hill along the edge from `P k` to `A i`.** The number `z` is negative. -/
+/-- **Unimodal along the edge from `P k` to `A i`.** The number `z` is negative. -/
 theorem last (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hs : ∑ m, c m < 1) (hC : C = (1 - ∑ m, c m)⁻¹ • ∑ m, c m • p m) (hP : ∀ l, P l = p l + C)
     (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (e1 : 1 < coef q c i j) (e2 : 1 < coef q c j i) (e3 : coef q c i k < 1) (e4 : coef q c k i < 1) (hv : v = coef q c i j • P j + (coef q c i k - 1) • P k)
     (h0 : 0 ≤ ⟪P i, v⟫) (h2 : 0 ≤ ⟪P k, v⟫) (h1 : ⟪P k, v⟫ < ⟪P j, v⟫) : IsLocallyRupert (tipAndTwoTriangles p q) := by

@@ -1,15 +1,15 @@
 module
 
 public import MinimalityExtra
-public import MinimalityExtra.OneHill
+public import MinimalityExtra.UnimodalOutline
 public import MinimalityExtra.SymmetricTricapped
 public import MinimalityExtra.EdgeShadowOneFace
 
 /-!
-# A one-hill view next to the plane of a face
+# A unimodal view next to the plane of a face
 
-Proof of `OneHillReachesAFacePlane`. The views with a given outline form an open convex cone that contains no line. For an outline with at most
-five corners, there are two strict linear inequalities that hold at a one-hill view (perhaps after a small change of the view), and that imply one hill
+Proof of `UnimodalOutlineReachesAFacePlane`. The views with a given outline form an open convex cone that contains no line. For an outline with at most
+five corners, there are two strict linear inequalities that hold at a unimodal view (perhaps after a small change of the view), and that imply unimodality
 at every view of the cone (`two4`, `two5`). A line of views on which both linear functions are constant leaves the cone at some point (`exit`).
 
 For the pentagon `y 0, …, y 4` let `vol y i` be the volume of the tetrahedron of the other four corners. If `y i` is between its two neighbors
@@ -74,7 +74,7 @@ theorem exit {ι : Type*} [Fintype ι] {n : ι → ℝ³} {u b c : ℝ³} (hn : 
 /-- A side of the outline is between a visible and a hidden face. So all other points are on one side of it. -/
 theorem area_pos {F G e z w : ℝ³} (hF : ⟪F, e⟫ = 0) (hG : ⟪G, e⟫ = 0) (hd : 0 < det3 F G e) (h1 : ⟪F, z⟫ ≤ 0) (h2 : ⟪G, z⟫ ≤ 0)
     (h3 : ¬ (⟪F, z⟫ = 0 ∧ ⟪G, z⟫ = 0)) (v : 0 < ⟪F, w⟫) (hh : ⟪G, w⟫ < 0) : 0 < det3 e z w := by
-  obtain ⟨l, l0, rfl⟩ := Minimality.OneHill.exists_smul_cross hF hG hd
+  obtain ⟨l, l0, rfl⟩ := Minimality.UnimodalOutline.exists_smul_cross hF hG hd
   have : det3 (l • Minimality.cross F G) z w = l * (⟪F, z⟫ * ⟪G, w⟫ - ⟪G, z⟫ * ⟪F, w⟫) := by
     simp only [det3, in3, PiLp.smul_apply, smul_eq_mul]; simp [Minimality.cross]; ring
   rw [this]
@@ -89,7 +89,7 @@ theorem area_pos {F G e z w : ℝ³} (hF : ⟪F, e⟫ = 0) (hG : ⟪G, e⟫ = 0)
 /-- The planes at two sides of the outline have no common direction. -/
 theorem no_line {F G F' G' e' z : ℝ³} (h : ¬ (⟪F, e'⟫ = 0 ∧ ⟪G, e'⟫ = 0)) (hF : ⟪F', e'⟫ = 0) (hG : ⟪G', e'⟫ = 0) (hd : 0 < det3 F' G' e')
     (z1 : ⟪F, z⟫ = 0) (z2 : ⟪G, z⟫ = 0) (z3 : ⟪F', z⟫ = 0) (z4 : ⟪G', z⟫ = 0) : z = 0 := by
-  obtain ⟨l, l0, rfl⟩ := Minimality.OneHill.exists_smul_cross hF hG hd
+  obtain ⟨l, l0, rfl⟩ := Minimality.UnimodalOutline.exists_smul_cross hF hG hd
   set c := Minimality.cross F' G'
   have k : ⟪c, c⟫ • z = ⟪z, c⟫ • c := smul_eq_of_perp (a := F') (b := G') (n := z) (by rwa [real_inner_comm]) (by rwa [real_inner_comm])
   have c0 : c ≠ 0 := by intro h0; apply h; rw [h0, smul_zero, inner_zero_right, inner_zero_right]; exact ⟨rfl, rfl⟩
@@ -107,16 +107,16 @@ theorem no_line {F G F' G' e' z : ℝ³} (h : ¬ (⟪F, e'⟫ = 0 ∧ ⟪G, e'�
 /-! ### Heights around the outline -/
 
 /-- No two corners that are not neighbors are both peaks. -/
-def OneHill {k : ℕ} (r : ZMod k → ℝ³) (w : ℝ³) : Prop := ∀ i j, j ≠ i → j ≠ i + 1 → i ≠ j + 1 →
+def UnimodalOutline {k : ℕ} (r : ZMod k → ℝ³) (w : ℝ³) : Prop := ∀ i j, j ≠ i → j ≠ i + 1 → i ≠ j + 1 →
   ⟪r (i - 1), w⟫ ≤ ⟪r i, w⟫ → ⟪r (i + 1), w⟫ ≤ ⟪r i, w⟫ → ⟪r (j - 1), w⟫ ≤ ⟪r j, w⟫ → ⟪r (j + 1), w⟫ ≤ ⟪r j, w⟫ → False
 
-theorem oneHill3 (r : ZMod 3 → ℝ³) (w : ℝ³) : OneHill r w := by
+theorem unimodalOutline3 (r : ZMod 3 → ℝ³) (w : ℝ³) : UnimodalOutline r w := by
   intro i j h1 h2 h3
   exact absurd h3 ((by decide : ∀ i j : ZMod 3, j ≠ i → j ≠ i + 1 → ¬ i ≠ j + 1) i j h1 h2)
 
 /-- Two inequalities for a quadrilateral. -/
-theorem two4 {r : ZMod 4 → ℝ³} {u : ℝ³} (h : OneHill r u) : ∃ b c : ℝ³, 0 < ⟪b, u⟫ ∧ 0 < ⟪c, u⟫ ∧
-    ∀ w, 0 < ⟪b, w⟫ → 0 < ⟪c, w⟫ → OneHill r w := by
+theorem two4 {r : ZMod 4 → ℝ³} {u : ℝ³} (h : UnimodalOutline r u) : ∃ b c : ℝ³, 0 < ⟪b, u⟫ ∧ 0 < ⟪c, u⟫ ∧
+    ∀ w, 0 < ⟪b, w⟫ → 0 < ⟪c, w⟫ → UnimodalOutline r w := by
   have h02 := h 0 2 (by decide) (by decide) (by decide)
   have h13 := h 1 3 (by decide) (by decide) (by decide)
   simp only [show (0 : ZMod 4) - 1 = 3 by decide, show (0 : ZMod 4) + 1 = 1 by decide, show (2 : ZMod 4) - 1 = 1 by decide,
@@ -189,7 +189,7 @@ theorem tri_sum (p q r s w : ℝ³) : det3 (r - p) (s - p) w + det3 (q - p) (r -
 def Good (y : ZMod 5 → ℝ³) (i : ZMod 5) (w : ℝ³) : Prop :=
   0 < ⟪y (i + 1) - y i, w⟫ ∧ 0 < ⟪y i - y (i + 4), w⟫ ∧ 0 ≤ vol y i ∨ ⟪y (i + 1) - y i, w⟫ < 0 ∧ ⟪y i - y (i + 4), w⟫ < 0 ∧ vol y i ≤ 0
 
-theorem suffices5₀ {y : ZMod 5 → ℝ³} {w : ℝ³} (hy : Convex5 y w) (h : Good y 0 w) : OneHill y w := by
+theorem suffices5₀ {y : ZMod 5 → ℝ³} {w : ℝ³} (hy : Convex5 y w) (h : Good y 0 w) : UnimodalOutline y w := by
   have key : ∀ i j : ZMod 5, j ≠ i → j ≠ i + 1 → i ≠ j + 1 → ∃ a ∈ ({0, 1, 2, 3, 4} : Finset (ZMod 5)),
       (i = a ∧ i - 1 = a + 4 ∧ i + 1 = a + 1 ∧ j = a + 2 ∧ j - 1 = a + 1 ∧ j + 1 = a + 3) ∨
       (j = a ∧ j - 1 = a + 4 ∧ j + 1 = a + 1 ∧ i = a + 2 ∧ i - 1 = a + 1 ∧ i + 1 = a + 3) := by decide
@@ -236,7 +236,7 @@ theorem suffices5₀ {y : ZMod 5 → ℝ³} {w : ℝ³} (hy : Convex5 y w) (h : 
       (by linarith) (by linarith) (by linarith) (by linarith)
     linarith [mul_nonneg w0.le (neg_nonneg.2 h3)]
 
-theorem suffices5 {y : ZMod 5 → ℝ³} {w : ℝ³} (hy : Convex5 y w) (i : ZMod 5) (h : Good y i w) : OneHill y w := by
+theorem suffices5 {y : ZMod 5 → ℝ³} {w : ℝ³} (hy : Convex5 y w) (i : ZMod 5) (h : Good y i w) : UnimodalOutline y w := by
   have e : ∀ a b : ZMod 5, a + b + i = a + i + b := fun a b => by ring
   have g := suffices5₀ (y := fun a => y (a + i)) (w := w) (fun a b h1 h2 => ?_) ?_
   · intro a b h1 h2 h3 p1 p2 p3 p4
@@ -317,7 +317,7 @@ theorem slopes : ∀ b : ZMod 5 → Bool, (∃ v, ∀ i, b i = v) ∨ (∃ c v, 
     (∃ c v, b c = v ∧ b (c + 1) = v ∧ b (c + 2) = v ∧ b (c + 3) = !v ∧ b (c + 4) = !v) ∨
     ∃ i j, (j ≠ i ∧ j ≠ i + 1 ∧ i ≠ j + 1) ∧ b (i - 1) = true ∧ b i = false ∧ b (j - 1) = true ∧ b j = false := by decide +kernel
 
-theorem exists_good {y : ZMod 5 → ℝ³} {w : ℝ³} (hy : Convex5 y w) (h : OneHill y w) (hd : ∀ i, ⟪y (i + 1) - y i, w⟫ ≠ 0) : ∃ i, Good y i w := by
+theorem exists_good {y : ZMod 5 → ℝ³} {w : ℝ³} (hy : Convex5 y w) (h : UnimodalOutline y w) (hd : ∀ i, ⟪y (i + 1) - y i, w⟫ ≠ 0) : ∃ i, Good y i w := by
   by_contra hc
   push Not at hc
   have q : ∀ i : ZMod 5, i + 1 + 4 = i := by decide
@@ -373,8 +373,8 @@ theorem exists_good {y : ZMod 5 → ℝ³} {w : ℝ³} (hy : Convex5 y w) (h : O
     exact h i j hij.1 hij.2.1 hij.2.2 (by linarith) (by linarith) (by linarith) (by linarith)
 
 /-- Two inequalities for a pentagon. -/
-theorem two5 {y : ZMod 5 → ℝ³} {u : ℝ³} (hy : Convex5 y u) (h : OneHill y u) (hd : ∀ i, ⟪y (i + 1) - y i, u⟫ ≠ 0) :
-    ∃ b c : ℝ³, 0 < ⟪b, u⟫ ∧ 0 < ⟪c, u⟫ ∧ ∀ w, Convex5 y w → 0 < ⟪b, w⟫ → 0 < ⟪c, w⟫ → OneHill y w := by
+theorem two5 {y : ZMod 5 → ℝ³} {u : ℝ³} (hy : Convex5 y u) (h : UnimodalOutline y u) (hd : ∀ i, ⟪y (i + 1) - y i, u⟫ ≠ 0) :
+    ∃ b c : ℝ³, 0 < ⟪b, u⟫ ∧ 0 < ⟪c, u⟫ ∧ ∀ w, Convex5 y w → 0 < ⟪b, w⟫ → 0 < ⟪c, w⟫ → UnimodalOutline y w := by
   obtain ⟨i, ⟨h1, h2, h3⟩ | ⟨h1, h2, h3⟩⟩ := exists_good hy h hd
   · exact ⟨_, _, h1, h2, fun w hw a b => suffices5 hw i (.inl ⟨a, b, h3⟩)⟩
   · refine ⟨-(y (i + 1) - y i), -(y i - y (i + 4)), by rw [inner_neg_left]; linarith, by rw [inner_neg_left]; linarith, fun w hw a b => ?_⟩
@@ -383,9 +383,9 @@ theorem two5 {y : ZMod 5 → ℝ³} {u : ℝ³} (hy : Convex5 y u) (h : OneHill 
 
 /-! ### The theorem -/
 
-theorem _root_.MinimalityExtra.oneHillReachesAFacePlane : OneHillReachesAFacePlane := by
+theorem _root_.MinimalityExtra.unimodalOutlineReachesAFacePlane : UnimodalOutlineReachesAFacePlane := by
   classical
-  intro V u k r F G hk3 hk5 hr he hV outline oneHill hu h1
+  intro V u k r F G hk3 hk5 hr he hV outline unimodalOutline hu h1
   have : NeZero k := ⟨by omega⟩
   have cast : ∀ m : ℕ, 0 < m → m < k → (m : ZMod k) ≠ 0 := fun m h0 h1 h => by
     rw [ZMod.natCast_eq_zero_iff] at h
@@ -409,18 +409,18 @@ theorem _root_.MinimalityExtra.oneHillReachesAFacePlane : OneHillReachesAFacePla
     by_contra hc
     have := m1 _ (mr i j) (.inl (by rw [inner_sub_left]; linarith))
     rw [inner_sub_left] at this; linarith
-  have hill₁ : OneHill r u₁ := fun i j a b c p1 p2 p3 p4 => h1 i j a b c (back _ _ p1) (back _ _ p2) (back _ _ p3) (back _ _ p4)
+  have unimodal₁ : UnimodalOutline r u₁ := fun i j a b c p1 p2 p3 p4 => h1 i j a b c (back _ _ p1) (back _ _ p2) (back _ _ p3) (back _ _ p4)
   have ne₁ : ∀ i, ⟪r (i + 1) - r i, u₁⟫ ≠ 0 := fun i => m2 _ (mr _ _) (sub_ne_zero.2 (hr.ne (by simpa using c1)))
   have area : ∀ w, outline w → ∀ i j, j ≠ i → j ≠ i + 1 → 0 < det3 (r (i + 1) - r i) (r j - r i) w := fun w hw i j a b =>
     area_pos (he i).2.1 (he i).2.2.1 (he i).2.2.2 (hV i _ (he j).1).1 (hV i _ (he j).1).2.1 (off i j a b) (hw i).1 (hw i).2
-  obtain ⟨b, c, hb, hc, suff⟩ : ∃ b c : ℝ³, 0 < ⟪b, u₁⟫ ∧ 0 < ⟪c, u₁⟫ ∧ ∀ w, outline w → 0 < ⟪b, w⟫ → 0 < ⟪c, w⟫ → OneHill r w := by
+  obtain ⟨b, c, hb, hc, suff⟩ : ∃ b c : ℝ³, 0 < ⟪b, u₁⟫ ∧ 0 < ⟪c, u₁⟫ ∧ ∀ w, outline w → 0 < ⟪b, w⟫ → 0 < ⟪c, w⟫ → UnimodalOutline r w := by
     obtain rfl | rfl | rfl : k = 3 ∨ k = 4 ∨ k = 5 := by omega
     · have : 0 < ⟪u₁, u₁⟫ := by
         rw [real_inner_self_pos]; rintro h; have := (out₁ 0).1; rw [h, inner_zero_right] at this; exact lt_irrefl _ this
-      exact ⟨u₁, u₁, this, this, fun w _ _ _ => oneHill3 r w⟩
-    · obtain ⟨b, c, hb, hc, h⟩ := two4 hill₁
+      exact ⟨u₁, u₁, this, this, fun w _ _ _ => unimodalOutline3 r w⟩
+    · obtain ⟨b, c, hb, hc, h⟩ := two4 unimodal₁
       exact ⟨b, c, hb, hc, fun w _ => h w⟩
-    · obtain ⟨b, c, hb, hc, h⟩ := two5 (area u₁ out₁) hill₁ ne₁
+    · obtain ⟨b, c, hb, hc, h⟩ := two5 (area u₁ out₁) unimodal₁ ne₁
       exact ⟨b, c, hb, hc, fun w hw => h w (area w hw)⟩
   have span : ∀ z, (∀ j : ZMod k ⊕ ZMod k, ⟪Sum.elim F (fun i => -G i) j, z⟫ = 0) → z = 0 := by
     intro z hz

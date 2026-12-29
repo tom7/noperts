@@ -368,7 +368,7 @@ theorem farExample_isRupert : IsRupert farExample := by
   · intro i h0 h1 h2
     fin_cases i <;> first | exact absurd rfl h0 | exact absurd rfl h1 | exact absurd rfl h2 | norm_num
 
-/-- A solid with the lengths 191, 193, 194 of the axes, close to the family of the Septopert. A numerical search found no view with one hill and no shadow that is a kite. (This is not proved here.) -/
+/-- A solid with the lengths 191, 193, 194 of the axes, close to the family of the Septopert. A numerical search found no unimodal view and no shadow that is a kite. (This is not proved here.) -/
 noncomputable def unevenExample : Finset ℝ³ :=
   tipAndTwoTriangles (axes ![191, 193, 194]) ![![57 / 200, 159 / 200, 153 / 200], ![157 / 200, 56 / 200, 157 / 200], ![156 / 200, 160 / 200, 55 / 200]]
 

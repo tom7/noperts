@@ -13,7 +13,7 @@ Proof of `BipyramidWithTwoEdgeViewsIsLocallyRupert`. The views are `TwoWalls.vie
 - `Solid`: The hypotheses. `Solid.map`: They do not change under a linear bijection.
 - `Solid.signs`: The signs that follow. For example, `045` is visible in the view `v`, and `4` is closer to the face `125` than `6`.
 - `row_after`, `Solid.row_w`, `Solid.row_01`: The comparisons of heights from the quadrilateral outlines. `six_left`: The position of `6` along the edge `15`.
-- `hill_15`, `hill_46`: One hill in the two views.
+- `unimodal_15`, `unimodal_46`: Unimodal in the two views.
 - `Solid.finish`: The theorem with the exact inequality.
 -/
 
@@ -616,8 +616,8 @@ theorem Solid.row_01 (S : Solid x U V a b p q m j e f α γ k σ) (H : Bip x s 5
 
 /-! ### The two views -/
 
-/-- If `0` is higher than `6` in the view along the edge `15`, then there is one hill next to it. -/
-theorem hill_15 (H : Bip x s 5 6 U V) (n3 : ⟪V 3, x 1 - x 5⟫ < 0) (n4 : ⟪V 4, x 1 - x 5⟫ < 0) (h12 : 0 < ⟪x 1 - x 2, x 1 - x 5⟫) (h10 : 0 < ⟪x 1 - x 0, x 1 - x 5⟫) (h06 : 0 < ⟪x 0 - x 6, x 1 - x 5⟫) : IsLocallyRupert (univ.image x) := by
+/-- If `0` is higher than `6` in the view along the edge `15`, then the view is unimodal next to it. -/
+theorem unimodal_15 (H : Bip x s 5 6 U V) (n3 : ⟪V 3, x 1 - x 5⟫ < 0) (n4 : ⟪V 4, x 1 - x 5⟫ < 0) (h12 : 0 < ⟪x 1 - x 2, x 1 - x 5⟫) (h10 : 0 < ⟪x 1 - x 0, x 1 - x 5⟫) (h06 : 0 < ⟪x 0 - x 6, x 1 - x 5⟫) : IsLocallyRupert (univ.image x) := by
   obtain ⟨w, T⟩ := H.tilt (x 1 - x 5) (x 6 - x 5)
   have u0 := T.An 0 (.inr ⟨on H.a0 1 5, off H.a0 6 5⟩)
   have u1 := T.An 1 (.inr ⟨on H.a1 1 5, off H.a1 6 5⟩)
@@ -643,7 +643,7 @@ theorem hill_15 (H : Bip x s 5 6 U V) (n3 : ⟪V 3, x 1 - x 5⟫ < 0) (n4 : ⟪V
       · exact (not_both H v1 v2 u2 v3 k12 (k06.trans k10) h' h).elim
 
 /-- In the view along the edge `46`, the outline is the pentagon `0 1 2 3 4`. The highest point is `4`. -/
-theorem hill_46 (H : Bip x s 5 6 U V) (n0 : 0 < ⟪U 0, x 4 - x 6⟫) (n1 : 0 < ⟪U 1, x 4 - x 6⟫) (n2 : 0 < ⟪U 2, x 4 - x 6⟫) (h43 : 0 < ⟪x 4 - x 3, x 4 - x 6⟫) (h40 : 0 < ⟪x 4 - x 0, x 4 - x 6⟫)
+theorem unimodal_46 (H : Bip x s 5 6 U V) (n0 : 0 < ⟪U 0, x 4 - x 6⟫) (n1 : 0 < ⟪U 1, x 4 - x 6⟫) (n2 : 0 < ⟪U 2, x 4 - x 6⟫) (h43 : 0 < ⟪x 4 - x 3, x 4 - x 6⟫) (h40 : 0 < ⟪x 4 - x 0, x 4 - x 6⟫)
     (h2 : 0 < ⟪x 3 - x 2, x 4 - x 6⟫ ∨ 0 < ⟪x 1 - x 2, x 4 - x 6⟫) (h1 : 0 < ⟪x 2 - x 1, x 4 - x 6⟫ ∨ 0 < ⟪x 0 - x 1, x 4 - x 6⟫) : IsLocallyRupert (univ.image x) := by
   obtain ⟨w, T⟩ := H.tilt (x 4 - x 6) (x 1 - x 6)
   have u0 := T.Ap 0 (.inl n0)
@@ -701,7 +701,7 @@ theorem Solid.finish (S : Solid x U V a b p q m j e f α γ k σ) (R : Room a b 
     rw [← neg_sub (x 0), inner_neg_left]; linarith
   have low : ⟪x 6 - x 1, x 5 - x 1⟫ ≤ ⟪x 0 - x 1, x 5 - x 1⟫ := by
     by_contra! h
-    refine hL (hill_15 H W.v3_neg Z.v4 h12 h10 ?_)
+    refine hL (unimodal_15 H W.v3_neg Z.v4 h12 h10 ?_)
     have e : x 0 - x 6 = (x 0 - x 1) - (x 6 - x 1) := by abel
     rw [g5, inner_neg_right, inner_neg_right] at h
     rw [e, inner_sub_left]; linarith
@@ -722,7 +722,7 @@ theorem Solid.finish (S : Solid x U V a b p q m j e f α γ k σ) (R : Room a b 
     conv_lhs => rw [S.e4]
     simp only [inner_sub_right (𝕜 := ℝ) n (_ - _), inner_sub_right (𝕜 := ℝ) n (_ • _), real_inner_smul_right]
   have rb := (row_after W H hL le_rfl W.hb W.u4b (W.v4 H)).2
-  refine hL (hill_46 H ?_ ?_ S.z2 ?_ ?_ ?_ ?_)
+  refine hL (unimodal_46 H ?_ ?_ S.z2 ?_ ?_ ?_ ?_)
   · rw [ex, on W.a0 5 1]
     linarith [mul_neg_of_pos_of_neg Z.j0 (off W.a0 6 1), mul_neg_of_pos_of_neg (mul_pos Z.e0 Z.q0) (off W.a0 2 1)]
   · rw [ex, on W.a1 5 1, on W.a1 2 1]

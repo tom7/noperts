@@ -4,14 +4,14 @@ public import MinimalityExtra
 public import MinimalityExtra.CubeBasic
 
 /-!
-# One hill next to a view
+# Unimodality next to a view
 
-Proof of `OneHillNextToAViewIsLocallyRupert` from `CubeType.hasInwardMotion_of_normalRim`, which does not need the type of the cube.
+Proof of `UnimodalOutlineNextToAViewIsLocallyRupert` from `CubeType.hasInwardMotion_of_normalRim`, which does not need the type of the cube.
 -/
 
 @[expose] public section
 
-namespace Minimality.OneHill
+namespace Minimality.UnimodalOutline
 open MinimalityExtra CubeType
 open scoped RealInnerProductSpace
 
@@ -28,7 +28,7 @@ theorem exists_smul_cross {F G e : ℝ³} (hF : ⟪F, e⟫ = 0) (hG : ⟪G, e⟫
   refine ⟨⟪cross F G, cross F G⟫⁻¹ * det3 F G e, mul_pos (inv_pos.mpr h2) h, ?_⟩
   rw [mul_smul, show det3 F G e = ⟪cross F G, e⟫ from rfl, ← h1, det3_cross, inv_smul_smul₀ h2.ne']
 
-theorem _root_.MinimalityExtra.oneHillNextToAViewIsLocallyRupert : OneHillNextToAViewIsLocallyRupert := by
+theorem _root_.MinimalityExtra.unimodalOutlineNextToAViewIsLocallyRupert : UnimodalOutlineNextToAViewIsLocallyRupert := by
   intro V u v k r F G hu hk hinj hr hV hF hG hp
   have : NeZero k := ⟨by omega⟩
   have cast : ∀ m : ℕ, 0 < m → m < k → (m : ZMod k) ≠ 0 := fun m h0 h1 h => by
@@ -45,4 +45,4 @@ theorem _root_.MinimalityExtra.oneHillNextToAViewIsLocallyRupert : OneHillNextTo
   · exact Or.inl (neg_pos.mpr h)
   · exact Or.inr ⟨by rw [h.1, neg_zero], neg_pos.mpr h.2⟩
 
-end Minimality.OneHill
+end Minimality.UnimodalOutline

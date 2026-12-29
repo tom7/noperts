@@ -10,7 +10,7 @@ public import MinimalityExtra.EdgeViewFarCorner
 
 The solid is `tipAndTwoTriangles p q`, as in `LargeCoordinates.lean`. All conditions are inequalities for the coefficients `q`. The lengths of the edges at the tip do not occur in them.
 
-- `four`: an outline with four corners, where one determinant says which diagonal is higher. Four comparisons of heights follow, or there is one hill. The tip is hidden and can be replaced (`Opens`).
+- `four`: an outline with four corners, where one determinant says which diagonal is higher. Four comparisons of heights follow, or the view is unimodal. The tip is hidden and can be replaced (`Opens`).
 - `frame`: all orders of the indices, and both orientations. `Every p q`: every solid between the six other vertices and the hull is locally Rupert.
 - `Nine.pierce`, `pierce_row`: the view through two piercing points. `plane_value`: the signs of the faces in this view, as inequalities for `q`.
 - `view_row`: any view with the outline `p j`, `p k`, `A j`, `A k` (`LargeCoordinates.View`).
@@ -34,7 +34,7 @@ variable {x : Fin 7 → ℝ³} {q n : Fin 3 → Fin 3 → ℝ} {t f g : Fin 3 �
 
 /-! ## An outline with four corners -/
 
-/-- **The order of the heights on an outline with four corners.** The outline next to `u` is `a`, `b`, `c`, `d`, and the diagonal from `b` to `d` is not below the other one where the two cross. If one of `b`, `d` is lower than one of `a`, `c`, then there is one hill. The tip is hidden, so it can be replaced. -/
+/-- **The order of the heights on an outline with four corners.** The outline next to `u` is `a`, `b`, `c`, `d`, and the diagonal from `b` to `d` is not below the other one where the two cross. If one of `b`, `d` is lower than one of `a`, `c`, then the view is unimodal. The tip is hidden, so it can be replaced. -/
 theorem four (hx : Function.Injective x) {a b c d : Fin 7} (hn : Function.Injective ![a, b, c, d]) (h6 : ∀ i, ![a, b, c, d] i ≠ 6) (h1 : Side x u v a b) (h2 : Side x u v b c) (h3 : Side x u v c d) (h4 : Side x u v d a)
     (hd : 0 ≤ det3 (x b - x a) (x c - x a) (x d - x a))
     (hs : ⟪x b - x 6, u⟫ < ⟪x a - x 6, u⟫ ∨ ⟪x b - x 6, u⟫ < ⟪x c - x 6, u⟫ ∨ ⟪x d - x 6, u⟫ < ⟪x a - x 6, u⟫ ∨ ⟪x d - x 6, u⟫ < ⟪x c - x 6, u⟫) : Opens x := by
@@ -523,10 +523,10 @@ theorem model_edge (M : Model x q n c h t f g m) (c1 : c 0 < 1) (hn : n 0 2 < n 
   obtain ⟨-, -, -, m60⟩ := H.sides' hD u (x 0 - x 6)
   obtain ⟨-, -, -, m43⟩ := H.top_sides hD hm u (x 0 - x 6)
   have s04 : Side x u (x 0 - x 6) 0 4 := side_rev (m40 (.inl (by rw [inner_neg_right]; linarith)) (.inl (by rw [inner_neg_right]; linarith)))
-  refine hill5 H.injective hu0 6 0 4 3 2 (by decide) (m60 (.inl T1) (.inl T2)) s04 (m43 (.inl G2) (.inl M0)) (m32 (.inl G2) F0) (m26 (.inl T1) T0) (by rw [sub_self, inner_zero_left]; exact p1) (fun _ a => not_lt.2 a p2) fun a b => ?_
+  refine unimodal5 H.injective hu0 6 0 4 3 2 (by decide) (m60 (.inl T1) (.inl T2)) s04 (m43 (.inl G2) (.inl M0)) (m32 (.inl G2) F0) (m26 (.inl T1) T0) (by rw [sub_self, inner_zero_left]; exact p1) (fun _ a => not_lt.2 a p2) fun a b => ?_
   exact p3.elim (not_lt.2 a) (not_lt.2 b)
 
-/-- **One hill at the view along an edge of the triangle**, for all orders of the indices. No angle is needed. -/
+/-- **Unimodal at the view along an edge of the triangle**, for all orders of the indices. No angle is needed. -/
 theorem edge (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (hn : n i k < n i j) (hH : h k < h j) (hu : u = p k - p j)
     (p1 : 0 < ⟪p k, u⟫) (p2 : ⟪p i, u⟫ < ⟪∑ m, q j m • p m, u⟫) (p3 : ⟪∑ m, q j m • p m, u⟫ < ⟪∑ m, q i m • p m, u⟫ ∨ ⟪p k, u⟫ < ⟪∑ m, q i m • p m, u⟫) : IsLocallyRupert (tipAndTwoTriangles p q) := by
   by_contra hN
@@ -687,7 +687,7 @@ theorem _root_.MinimalityExtra.rightAngledTipWithALargeCoefficientIsLocallyRuper
   intro p q b c H i j k V hp S hH hr hij hjk hik h1 h2 h3 q1 v1 v2 g1 C E
   exact large hp (shape_of S) hH hr hij hjk hik q1 v1 v2 g1 C E V h1 h2 h3
 
-theorem _root_.MinimalityExtra.viewAlongAnEdgeWithOneHillIsLocallyRupert : ViewAlongAnEdgeWithOneHillIsLocallyRupert := by
+theorem _root_.MinimalityExtra.unimodalViewAlongAnEdgeIsLocallyRupert : UnimodalViewAlongAnEdgeIsLocallyRupert := by
   intro p q b c H i j k hp S hH hij hjk hik h1 h2 A u p1 p2 p3
   exact edge hp (shape_of S) hH hij hjk hik h1 h2 rfl p1 p2 p3
 
@@ -748,7 +748,7 @@ theorem second_isLocallyRupert (hp : LinearIndependent ℝ p) (hr : ∀ l m, l �
 
 /-- An example for the view along an edge: three edges of the same length. -/
 theorem second_view (hp : LinearIndependent ℝ p) (hr : ∀ l m, ⟪p l, p m⟫ = if l = m then 1 else 0) : IsLocallyRupert (tipAndTwoTriangles p second) := by
-  refine viewAlongAnEdgeWithOneHillIsLocallyRupert p second _ _ _ 0 1 2 hp second_faces second_top (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ (.inl ?_)
+  refine unimodalViewAlongAnEdgeIsLocallyRupert p second _ _ _ 0 1 2 hp second_faces second_top (by decide) (by decide) (by decide) ?_ ?_ ?_ ?_ (.inl ?_)
   · norm_num
   · norm_num
   all_goals simp only [inner_sub_right, inner_add_left, real_inner_smul_left, hr, Fin.sum_univ_three]

@@ -124,7 +124,7 @@ theorem hub_outline (hS : Solid x) (F : Frame x d b e f g) (C : HubCell d b y z)
   exacts [side_of_signs s123 s124 C.s (by linarith [C.h124]) 1 2, side_of_signs s025 s024 C.h025 (by linarith [C.h024]) 2 0, side_of_signs s036 s016 C.h036 (by linarith) 0 6,
     side_of_signs s036 s136 C.h036 (by linarith [C.h136]) 6 3, side_of_signs s123 s136 C.s (by linarith [C.h136]) 3 1]
 
-/-- **One hill.** The heights rise from `2` to `0` and `6`, and from `1` to `3`. -/
+/-- **Unimodal.** The heights rise from `2` to `0` and `6`, and from `1` to `3`. -/
 theorem hub_strict (hS : Solid x) (F : Frame x d b e f g) (C : HubCell d b y z) (h1 : 0 < ⟪x 0 - x 2, ray x y z⟫) (h2 : 0 < ⟪x 6 - x 0, ray x y z⟫) (h3 : 0 < ⟪x 3 - x 1, ray x y z⟫) :
     IsLocallyRupert (univ.image x) := by
   refine LeverPentagon.locallyRupert_of_outline (k := 4) (by norm_num) (by decide) (hub_outline hS F C) 3 fun l l1 l2 => ?_
@@ -266,7 +266,7 @@ theorem fall_outline (hS : Solid x) (F : Frame x d b e f g) (C : FallCell d b y 
   exacts [side_of_signs s123 s124 s (by linarith [C.h124]) 2 1, side_of_signs s123 s136 s (by linarith [C.h136]) 1 3, side_of_signs s235 s035 (by linarith) (by linarith [C.h035]) 3 5,
     side_of_signs s025 s035 C.h025 (by linarith [C.h035]) 5 0, side_of_signs s025 s024 C.h025 (by linarith [C.h024]) 0 2]
 
-/-- **One hill.** Only `2` and the hub can be peaks. -/
+/-- **Unimodal.** Only `2` and the hub can be peaks. -/
 theorem fall_strict (hS : Solid x) (F : Frame x d b e f g) (C : FallCell d b y z) (h1 : 0 < ⟪x 2 - x 1, ray x y z⟫) (h2 : 0 < ⟪x 1 - x 3, ray x y z⟫) (h3 : 0 < ⟪x 3 - x 5, ray x y z⟫) :
     IsLocallyRupert (univ.image x) := by
   by_contra hN

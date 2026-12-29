@@ -6,7 +6,7 @@ public import MinimalityExtra.LeverPentagon
 /-!
 # Two corners that become level on a path of views
 
-Proofs of `TwoCornersBecomeLevelOnAPathOfViews` and `PentagonOrQuadrilateralOnAPathOfViews`. The heights are linear on the path. Just after the view where the two corners are level, the outline has one hill.
+Proofs of `TwoCornersBecomeLevelOnAPathOfViews` and `PentagonOrQuadrilateralOnAPathOfViews`. The heights are linear on the path. Just after the view where the two corners are level, the outline is unimodal.
 -/
 
 @[expose] public section

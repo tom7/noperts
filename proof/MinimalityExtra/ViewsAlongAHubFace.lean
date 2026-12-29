@@ -10,7 +10,7 @@ Proofs of `TricappedNopertsHaveOrderedProductsWithACorner` and `TricappedWithVie
 We look along `ray x y z = y m - l + z w`, where `l`, `m`, `w` are the vectors from the hub to `1`, `2`, `3`. For `z = b 1 3 / d 1` this is parallel to the face `025`.
 
 * `Cell`, `outline_six`, `outline_five`: The outlines `3 1 4 2 0 5` and `3 1 4 2 5`, for `z` on the two sides of this value.
-* `level`, `hill`, `hill'`: The level line, and the views with one hill. `near_line`: One of them is possible next to a view on the line.
+* `level`, `unimodal`, `unimodal'`: The level line, and the unimodal views. `near_line`: One of them is possible next to a view on the line.
 * `tie`, `last_two`: The last tie on a segment of views. `isLocallyRupert_of_line`: The theorem for a segment of the line.
 * `Close`: The condition for the outer face `124`. `guard`: Inequalities between the numbers of the caps. `products`: The products with `w`. `lower_end`: The comparison at the lower end of the line.
 * `isLocallyRupert_of_end`: The second theorem for the numbers `d` and `b`.
@@ -145,15 +145,15 @@ theorem level (hS : Solid x) (F : Frame x d b e f g) (C : Cell d b y z) (h : d 1
   · show ⟪z • e + g, x 5 - x 3⟫ ≤ 0
     rw [diff, q (x 3 - x 0), F.e3, F.g3]; linarith
 
-/-- **One hill.** The vertices `3`, `5`, `2` have a higher neighbor. -/
-theorem hill (hS : Solid x) (F : Frame x d b e f g) (C : Cell d b y z) (h : b 1 3 < d 1 * z) (h1 : ⟪x 3 - x 0, ray x y z⟫ < ⟪x 1 - x 0, ray x y z⟫)
+/-- **Unimodal.** The vertices `3`, `5`, `2` have a higher neighbor. -/
+theorem unimodal (hS : Solid x) (F : Frame x d b e f g) (C : Cell d b y z) (h : b 1 3 < d 1 * z) (h1 : ⟪x 3 - x 0, ray x y z⟫ < ⟪x 1 - x 0, ray x y z⟫)
     (h2 : ⟪x 2 - x 0, ray x y z⟫ < ⟪x 4 - x 0, ray x y z⟫) (h5 : ⟪x 5 - x 0, ray x y z⟫ < ⟪x 3 - x 0, ray x y z⟫) : IsLocallyRupert (univ.image x) := by
   refine LeverPentagon.locallyRupert_of_outline (k := 4) (by norm_num) (by decide) (outline_five hS F C h) 1 fun l l1 l2 => ?_
   fin_cases l
   exacts [Or.inr (inner_lt (a := 3) (c := 1) h1), absurd rfl l1, absurd rfl l2, Or.inl (inner_lt (a := 2) (c := 4) h2), Or.inr (inner_lt (a := 5) (c := 3) h5)]
 
-/-- **One hill.** The heights rise from `3` to `1` and `4`, and from `5` to `2`. -/
-theorem hill' (hS : Solid x) (F : Frame x d b e f g) (C : Cell d b y z) (h : b 1 3 < d 1 * z) (h1 : ⟪x 3 - x 0, ray x y z⟫ < ⟪x 1 - x 0, ray x y z⟫)
+/-- **Unimodal.** The heights rise from `3` to `1` and `4`, and from `5` to `2`. -/
+theorem unimodal' (hS : Solid x) (F : Frame x d b e f g) (C : Cell d b y z) (h : b 1 3 < d 1 * z) (h1 : ⟪x 3 - x 0, ray x y z⟫ < ⟪x 1 - x 0, ray x y z⟫)
     (h4 : ⟪x 1 - x 0, ray x y z⟫ < ⟪x 4 - x 0, ray x y z⟫) (h5 : ⟪x 5 - x 0, ray x y z⟫ < ⟪x 2 - x 0, ray x y z⟫) : IsLocallyRupert (univ.image x) := by
   refine LeverPentagon.locallyRupert_of_outline (k := 4) (by norm_num) (by decide) (outline_five hS F C h) 2 fun l l1 l2 => ?_
   fin_cases l
@@ -206,7 +206,7 @@ theorem near_line (hS : Solid x) (F : Frame x d b e f g) (hz : d 1 * z = b 1 3) 
       rw [l0] at e3
       exact level hS F c (by linarith [mul_pos d1 e0]) (by linarith) (by linarith) e1 e2 e4 e3 e5
     · obtain ⟨ε, ⟨c, e1⟩, ⟨e2, e5⟩, e0⟩ := (((cell 1).and (ev 1 3 1 h1)).and (((ev 1 2 4 (h2.trans_lt h4)).and (ev 1 5 3 h5)).and pos)).exists
-      exact hill hS F c (by linarith [mul_pos d1 e0]) e1 e2 e5
+      exact unimodal hS F c (by linarith [mul_pos d1 e0]) e1 e2 e5
   · have k := (caps F (ray x y z)).2
     have k5 := mul_nonneg F.T.ci.D0.le (sub_nonneg.2 (not_lt.1 h5))
     have a2 := mul_pos d1 (sub_pos.2 h1)
@@ -220,7 +220,7 @@ theorem near_line (hS : Solid x) (F : Frame x d b e f g) (hz : d 1 * z = b 1 3) 
       rw [e5] at k ⊢
       linarith
     obtain ⟨ε, ⟨c, e1⟩, ⟨e4, e5⟩, e0⟩ := (((cell 1).and (ev 1 3 1 h1)).and (((ev 1 1 4 (h.resolve_left h5)).and (ev 1 5 2 h52)).and pos)).exists
-    exact hill' hS F c (by linarith [mul_pos d1 e0]) e1 e4 e5
+    exact unimodal' hS F c (by linarith [mul_pos d1 e0]) e1 e4 e5
 
 /-- **A tie.** Here `X`, `Y` are the heights of `1`, `2` above `3`, and `Z` is the height of `3`. If `1` or `4` has the height of `3`, then `5` is below `3`, or `4` is above `1`. -/
 theorem tie {d₁ b₁₂ b₃₁ b₃₂ X Y Z D₃ : ℝ} (d0 : 0 < d₁) (p0 : 0 < b₁₂) (b0 : 0 < b₃₁) (hb : b₁₂ < b₃₂) (X0 : 0 ≤ X) (Z0 : 0 < Z) (V0 : 0 ≤ b₃₁ * X + b₃₂ * Y - Z)
@@ -387,7 +387,7 @@ theorem guard (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (u
     have := mul_pos (sub_pos.2 ((div_lt_one F.T.cj.b0).2 h2)) (add_pos d1 F.T.cj.b0)
     linarith [not_similar hS F hN h12 h3 h3']
   refine ⟨lt, ?_⟩
-  have k := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_hill' hS F h12 h23 h3 h3' h)
+  have k := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_unimodal' hS F h12 h23 h3 h3' h)
   refine lt_of_mul_lt_mul_left (a := d 1) ?_ d1.le
   have k1 := mul_lt_mul_of_pos_left F.T.jk d1
   have k2 := mul_le_mul_of_nonneg_left k F.T.cj.b1.le
@@ -481,7 +481,7 @@ theorem isLocallyRupert_of_end (hS : Solid x) (F : Frame x d b e f g) (c2 : IsCa
     by_contra hn
     have k1 := mul_pos d1 F.T.ck.b1
     have k2 := mul_nonneg (by linarith : 0 ≤ d 1 - 1 - b 1 3) F.T.ck.b0.le
-    exact hN (tricappedWithHillAtTheLevelOfACornerIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS (cap F) c2 c3 h12 h23 (Or.inl h3) (by linarith))
+    exact hN (tricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS (cap F) c2 c3 h12 h23 (Or.inl h3) (by linarith))
   obtain ⟨N0, a0, U0, G0⟩ := products hS F hN h12 h23 (Or.inl h3) (Or.inl h13)
   have Z : ∀ t, 1 < t → 0 < ⟪x 3 - x 0, ray x t z⟫ := fun t t1 => by
     refine pos_of_mul_pos_right (a := d 1) ?_ d1.le

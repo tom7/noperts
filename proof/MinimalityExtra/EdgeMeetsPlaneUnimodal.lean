@@ -7,9 +7,9 @@ public import MinimalityExtra.PairOfOutlines
 public import MinimalityExtra.AnEdgeAndOneMoreView
 
 /-!
-# Views with one hill, near a given view
+# Unimodal views, near a given view
 
-A solid is locally Rupert if in some view its outline has one hill: The heights rise from the lowest corner to the highest one on both sides. If all views near a given one have an outline without four corners with
+A solid is locally Rupert if in some view its outline is unimodal: The heights rise from the lowest corner to the highest one on both sides. If all views near a given one have an outline without four corners with
 alternating heights, then there is such a view (`locallyRupert_of_oneTop`). Here it is enough to know the order of at most five points around the outline. Some of them can be hidden.
 -/
 
@@ -102,7 +102,7 @@ theorem three_of_not_collinear {V W : Finset ℝ³} (hV : ¬ Collinear ℝ (V : 
   rw [Collinear, ← direction_affineSpan] at hW ⊢
   rwa [← hs]
 
-/-- **One hill at all views next to `u + ε v`.** It is enough to look at four corners with alternating heights. The outline itself is not needed, and `V` may contain points that are not vertices. -/
+/-- **Unimodal at all views next to `u + ε v`.** It is enough to look at four corners with alternating heights. The outline itself is not needed, and `V` may contain points that are not vertices. -/
 theorem locallyRupert_of_oneTop {V : Finset ℝ³} (hV : ¬ Collinear ℝ (V : Set ℝ³)) {u : ℝ³} (h : ∀ᶠ w in 𝓝 u, OneTop V w) : IsLocallyRupert V := by
   classical
   obtain ⟨W, hW, ci, hull⟩ := MirrorPlaneView.exists_vertices V

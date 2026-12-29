@@ -142,7 +142,7 @@ theorem higher {x : Fin 7 → ℝ³} (h : Solid x) {u : ℝ³} (h12 : ⟪x 1, u�
   · left; linarith only [c5', mul_pos h0 t1, mul_nonneg hA.le (sub_nonneg.2 h30)]
   · right; linarith only [c6', mul_pos h0 t1, mul_nonneg hA'.le (sub_nonneg.2 h30)]
 
-/-! ### Outlines with one hill -/
+/-! ### Unimodal outlines -/
 
 /-- The edge from `a` to `b`, between a visible face and a hidden face. The sign of `s` tells on which side the visible face is. -/
 def Edge (x : Fin 7 → ℝ³) (s : ℝ) (u : ℝ³) (a b : Fin 7) : Prop :=
@@ -162,7 +162,7 @@ theorem cycle_pos {x : Fin 7 → ℝ³} (hx : Function.Injective x) {s : ℝ} (h
     (hr : Function.Injective r) (hE : ∀ i, Edge x s u (r i) (r (i + 1))) (p : ZMod k)
     (hp : ∀ i, i ≠ p → ⟪x (r i), u⟫ < ⟪x (r (i - 1)), u⟫ ∨ ⟪x (r i), u⟫ < ⟪x (r (i + 1)), u⟫) : IsLocallyRupert (univ.image x) := by
   choose F G t t' hF hG ht h1 h2 h3 using hE
-  refine oneHillNextToAViewIsLocallyRupert (univ.image x) u 0 k (fun i => x (r i)) F G hu hk (hx.comp hr) (fun i => ?_) (fun i w hw => ?_)
+  refine unimodalOutlineNextToAViewIsLocallyRupert (univ.image x) u 0 k (fun i => x (r i)) F G hu hk (hx.comp hr) (fun i => ?_) (fun i w hw => ?_)
     (fun i => Or.inl (h1 i)) (fun i => Or.inl (h2 i)) fun i j ji _ _ a b c d => ?_
   · obtain ⟨a1, a2, a3, a4, -⟩ := ht i
     exact ⟨mem_image_of_mem _ (mem_univ _), on (hF i) _ _ a2 a1, on (hG i) _ _ a4 a3, (pos_iff_pos_of_mul_pos (h3 i)).1 hs⟩
@@ -474,7 +474,7 @@ theorem View.mirror {x : Fin 7 → ℝ³} {v z : ℝ³} (V : View x v z) : View 
 section
 variable {x : Fin 7 → ℝ³} {v z : ℝ³} {n014 n016 n024 n025 n123 n124 n136 : ℝ³}
 
-/-- If the next corner after `1` is the hub or the cap `4`, there is a view with one hill or a triangular shadow next to `v`. -/
+/-- If the next corner after `1` is the hub or the cap `4`, there is a unimodal view or a triangular shadow next to `v`. -/
 theorem View.next (V : View x v z) (h : Solid x) (h014 : IsOuterNormal x {0, 1, 4} n014) (h016 : IsOuterNormal x {0, 1, 6} n016)
     (h024 : IsOuterNormal x {0, 2, 4} n024) (h124 : IsOuterNormal x {1, 2, 4} n124)
     (hc : (0 < ⟪n124, v⟫ ∧ (⟪n014, v⟫ < 0 ∨ 0 < ⟪n024, v⟫ ∧ ⟪n016, v⟫ < 0)) ∨ ⟪n124, v⟫ < 0 ∧ ⟪z, x 4 - x 1⟫ < 0 ∧ ⟪n016, v⟫ < 0) :
@@ -574,7 +574,7 @@ theorem View.inner (V : View x v z) (hx : Function.Injective x) (h016 : IsOuterN
     · linarith [mul_nonneg (neg_pos.2 b).le (neg_nonneg.2 (le h136 j 1 (by decide))), mul_nonneg h0 (neg_nonneg.2 (le h123 j 1 (by decide)))]
     · rw [on h123 2 1]; linarith [mul_pos (neg_pos.2 b) (neg_pos.2 (off h136 2 1))]
 
-/-- The turn about `12`, or a view with one hill. -/
+/-- The turn about `12`, or a unimodal view. -/
 theorem View.opens (V : View x v z) (h : Solid x) (h014 : IsOuterNormal x {0, 1, 4} n014) (h016 : IsOuterNormal x {0, 1, 6} n016)
     (h024 : IsOuterNormal x {0, 2, 4} n024) (h025 : IsOuterNormal x {0, 2, 5} n025) (X3 : 0 < ⟪x 2 - x 1, x 3 - x 1⟫) (X3' : ⟪x 2 - x 1, x 3 - x 2⟫ < 0)
     (X6 : 0 < ⟪x 2 - x 1, x 6 - x 1⟫) (X5 : ⟪x 2 - x 1, x 5 - x 2⟫ < 0)

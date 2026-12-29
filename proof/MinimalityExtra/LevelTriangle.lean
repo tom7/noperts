@@ -1,7 +1,7 @@
 module
 
 public import MinimalityExtra
-public import MinimalityExtra.OneHill
+public import MinimalityExtra.UnimodalOutline
 
 /-!
 # Proofs for the view perpendicular to a triangle of consecutive corners
@@ -135,8 +135,8 @@ theorem Shadow.corner {u : ℝ³} {r N : ZMod k → ℝ³} (s : Shadow u r N) (h
     · exact pos_of_mul_neg_left (q ▸ q') b1.le
     · exact pos_of_mul_neg_left (p ▸ p') a2.le
 
-/-- **A linear function on a convex polygon has one hill.** -/
-private theorem Shadow.one_hill {u : ℝ³} {r N : ZMod k → ℝ³} (s : Shadow u r N) (hk : 3 ≤ k) (hu : u ≠ 0)
+/-- **A linear function on a convex polygon is unimodal.** -/
+private theorem Shadow.unimodal_outline {u : ℝ³} {r N : ZMod k → ℝ³} (s : Shadow u r N) (hk : 3 ≤ k) (hu : u ≠ 0)
     {W : ℝ³} (hW : W ≠ 0) (hWu : ⟪W, u⟫ = 0) {i j : ZMod k} (h1 : j ≠ i) (h2 : j ≠ i + 1) (h3 : i ≠ j + 1)
     (a : ⟪W, r (i - 1)⟫ ≤ ⟪W, r i⟫) (b : ⟪W, r (i + 1)⟫ ≤ ⟪W, r i⟫)
     (c : ⟪W, r (j - 1)⟫ ≤ ⟪W, r j⟫) (d : ⟪W, r (j + 1)⟫ ≤ ⟪W, r j⟫) : False := by
@@ -164,7 +164,7 @@ private theorem Shadow.one_hill {u : ℝ³} {r N : ZMod k → ℝ³} (s : Shadow
   exact hW ((s.corner hk hu i).1 W z1 z2 hWu)
 
 /-- **A view and a second order.** The outline of a strict view `u`, tilted a little by `W`, has its heights
-ordered first along `u` and then along `W`. One hill in this order is enough. -/
+ordered first along `u` and then along `W`. Unimodality in this order is enough. -/
 private theorem lex {V : Finset ℝ³} {u : ℝ³} {r F G : ZMod k → ℝ³} (hk : 4 ≤ k) (hinj : Function.Injective r)
     (hr : ∀ i, r i ∈ V ∧ ⟪F i, r (i + 1) - r i⟫ = 0 ∧ ⟪G i, r (i + 1) - r i⟫ = 0 ∧ 0 < MinimalityExtra.det3 (F i) (G i) (r (i + 1) - r i))
     (hV : ∀ i, ∀ w ∈ V, ⟪F i, w - r i⟫ ≤ 0 ∧ ⟪G i, w - r i⟫ ≤ 0 ∧
@@ -172,7 +172,7 @@ private theorem lex {V : Finset ℝ³} {u : ℝ³} {r F G : ZMod k → ℝ³} (h
     (hu : ∀ i, 0 < ⟪F i, u⟫ ∧ ⟪G i, u⟫ < 0) (W : ℝ³) (P : ZMod k → Prop)
     (hP : ∀ i, (∀ j, j = i - 1 ∨ j = i + 1 →
       ⟪r j, u⟫ < ⟪r i, u⟫ ∨ ⟪r j, u⟫ = ⟪r i, u⟫ ∧ ⟪W, r j⟫ ≤ ⟪W, r i⟫) → P i)
-    (hill : ∀ i j, j ≠ i → j ≠ i + 1 → i ≠ j + 1 → P i → P j → False) :
+    (unimodal : ∀ i j, j ≠ i → j ≠ i + 1 → i ≠ j + 1 → P i → P j → False) :
     IsLocallyRupert V := by
   have : NeZero k := ⟨by omega⟩
   have small : ∀ a b : ℝ, 0 < a → ∀ᶠ t in nhdsWithin (0 : ℝ) (Set.Ioi 0), 0 < a + t * b := by
@@ -219,12 +219,12 @@ private theorem lex {V : Finset ℝ³} {u : ℝ³} {r F G : ZMod k → ℝ³} (h
     rcases hj with rfl | rfl
     · exact low _ _ a
     · exact low _ _ b
-  exact oneHillNextToAViewIsLocallyRupert V (u + t • W) 0 k r F G hu' hk hinj hr hV
+  exact unimodalOutlineNextToAViewIsLocallyRupert V (u + t • W) 0 k r F G hu' hk hinj hr hV
     (fun i => Or.inl (ht1 i).1) (fun i => Or.inl (ht1 i).2)
-    fun i j h1 h2 h3 a b c d => hill i j h1 h2 h3 (peak i a b) (peak j c d)
+    fun i j h1 h2 h3 a b c d => unimodal i j h1 h2 h3 (peak i a b) (peak j c d)
 
-theorem _root_.MinimalityExtra.levelTriangleWithOneHillIsLocallyRupert :
-    LevelTriangleWithOneHillIsLocallyRupert := by
+theorem _root_.MinimalityExtra.unimodalLevelTriangleIsLocallyRupert :
+    UnimodalLevelTriangleIsLocallyRupert := by
   intro V u k r F G hk hinj hr hV hu h0 h2 hp hs H1 H2
   have h1k : (1 : ZMod k) ≠ 0 := by exact_mod_cast cast_ne (k := k) (m := 1) one_pos (by omega)
   have h2k : (2 : ZMod k) ≠ 0 := by exact_mod_cast cast_ne (k := k) (m := 2) two_pos (by omega)
@@ -356,7 +356,7 @@ theorem _root_.MinimalityExtra.levelTriangleWithAtMostFiveCornersIsLocallyRupert
       rw [c, inner_zero_left] at this
       exact lt_irrefl _ this
     refine lex hk hinj hr hV hu (N 0) (fun i => ⟪N 0, r (i - 1)⟫ ≤ ⟪N 0, r i⟫ ∧ ⟪N 0, r (i + 1)⟫ ≤ ⟪N 0, r i⟫)
-      (fun i P => ?_) (fun i j a b c Pi Pj => s.one_hill (by omega) hu0 hN0 (s.perp 0) a b c Pi.1 Pi.2 Pj.1 Pj.2)
+      (fun i P => ?_) (fun i j a b c Pi Pj => s.unimodal_outline (by omega) hu0 hN0 (s.perp 0) a b c Pi.1 Pi.2 Pj.1 Pj.2)
     have q : ∀ j, j = i - 1 ∨ j = i + 1 → ⟪N 0, r j⟫ ≤ ⟪N 0, r i⟫ := by
       intro j hj
       rcases P j hj with c | c
@@ -377,7 +377,7 @@ theorem _root_.MinimalityExtra.levelTriangleWithAtMostFiveCornersIsLocallyRupert
       · exact Or.inl Nat.cast_ofNat
       · refine Or.inr (eq_neg_of_add_eq_zero_left ?_)
         rw [← Nat.cast_add_one, h, ZMod.natCast_self]
-    refine levelTriangleWithOneHillIsLocallyRupert V u k r F G hk hinj hr hV hu h0 h2 hp hs ?_ ?_
+    refine unimodalLevelTriangleIsLocallyRupert V u k r F G hk hinj hr hV hu h0 h2 hp hs ?_ ?_
     · intro i j a b c d e f g g1 g2
       exfalso
       have h4 : (-1 : ZMod k) = 3 ∨ (-1 : ZMod k) = 3 + 1 := by
@@ -481,7 +481,7 @@ theorem _root_.MinimalityExtra.levelTriangleWithAtMostFiveCornersIsLocallyRupert
         have q1 := low _ _ _ (P _ (Or.inr p1.symm)) l2 l1
         have q3 := low _ _ _ (Q _ (Or.inl m4.symm)) l2 l3
         rw [inner_neg_left, inner_neg_left] at q1 q3
-        refine s.one_hill (W := E) (i := j) (j := j + 2) (by omega) hu0 E0 Eu (d0 _ (by decide))
+        refine s.unimodal_outline (W := E) (i := j) (j := j + 2) (by omega) hu0 E0 Eu (d0 _ (by decide))
           (d _ _ (by decide)) (fun h => ?_) (by rw [m1]; exact (top _ (d0 _ (by decide))).le)
           (top _ (d0 _ (by decide))).le (by rw [m3]; linarith) (by rw [p2]; linarith)
         rw [add_assoc] at h
@@ -512,7 +512,7 @@ theorem _root_.MinimalityExtra.levelTriangleWithAtMostFiveCornersIsLocallyRupert
         · rw [h] at P
           have q1 := low _ _ _ (P _ (Or.inl m3.symm)) l1 l2
           have q3 := low _ _ _ (P _ (Or.inr p2.symm)) l3 l2
-          refine (s.one_hill (W := E) (i := j) (j := j + 2) (by omega) hu0 E0 Eu (d0 _ (by decide))
+          refine (s.unimodal_outline (W := E) (i := j) (j := j + 2) (by omega) hu0 E0 Eu (d0 _ (by decide))
             (d _ _ (by decide)) (fun h => ?_) (by rw [m1]; exact (top _ (d0 _ (by decide))).le)
             (top _ (d0 _ (by decide))).le (by rwa [m3]) (by rwa [p2])).elim
           rw [add_assoc] at h

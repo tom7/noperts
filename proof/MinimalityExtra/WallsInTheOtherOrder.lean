@@ -11,7 +11,7 @@ Proof of `BipyramidWithTwoWallsInTheOtherOrderHasALargeAngle`. The views are `Tw
 - `Walls.signs`: The signs of the faces between the walls. Most of them are not hypotheses.
 - `farther`, `Walls.direction_34`: The direction from `4` to `3`. The order of the walls says that `4` is closer to the face `125` than `3`.
 - `Walls.row_a`, `Walls.row_b`: One comparison of heights at each wall. `Walls.between`: So the view perpendicular to `15` is between the walls.
-- `hill`: The three outlines next to this view.
+- `unimodal`: The three outlines next to this view.
 -/
 
 @[expose] public section
@@ -234,10 +234,10 @@ theorem Walls.between (W : Walls x U V a b) (H : Bip x s 5 6 U V) (hL : ¬ IsLoc
   rw [e] at h1 h2
   exact ⟨by by_contra! h; linarith [mul_pos (sub_pos.2 h) TT], sub_nonneg.1 (nonneg_of_mul_nonneg_left h2 TT)⟩
 
-/-! ### One hill -/
+/-! ### Unimodality -/
 
-/-- The three outlines next to the view perpendicular to `15`. Each of them has one hill. -/
-theorem hill (H : Bip x s 5 6 U V) (u0 : 0 < ⟪U 0, w⟫) (u1 : ⟪U 1, w⟫ < 0) (u2 : ⟪U 2, w⟫ < 0) (u4 : 0 < ⟪U 4, w⟫) (v0 : 0 < ⟪V 0, w⟫) (v1 : ⟪V 1, w⟫ < 0) (v2 : ⟪V 2, w⟫ < 0)
+/-- The three outlines next to the view perpendicular to `15`. Each of them is unimodal. -/
+theorem unimodal (H : Bip x s 5 6 U V) (u0 : 0 < ⟪U 0, w⟫) (u1 : ⟪U 1, w⟫ < 0) (u2 : ⟪U 2, w⟫ < 0) (u4 : 0 < ⟪U 4, w⟫) (v0 : 0 < ⟪V 0, w⟫) (v1 : ⟪V 1, w⟫ < 0) (v2 : ⟪V 2, w⟫ < 0)
     (u3 : ⟪U 3, w⟫ ≠ 0) (v3 : ⟪V 3, w⟫ ≠ 0) (h : ⟪V 3, w⟫ < 0 → ⟪U 3, w⟫ < 0 ∧ 0 < ⟪V 4, w⟫) (h35 : ⟪x 3, w⟫ ≠ ⟪x 5, w⟫) (h45 : ⟪x 4, w⟫ ≠ ⟪x 5, w⟫)
     (h15 : ⟪x 1, w⟫ < ⟪x 5, w⟫) (h61 : ⟪x 6, w⟫ < ⟪x 1, w⟫) (h34 : ⟪x 3, w⟫ < ⟪x 4, w⟫) : IsLocallyRupert (univ.image x) := by
   have w0 : w ≠ 0 := by rintro rfl; simp at u0
@@ -297,7 +297,7 @@ theorem Walls.large (W : Walls x U V a b) : IsLocallyRupert (univ.image x) ∨ �
   obtain ⟨η, v1, -, v3⟩ := direction (m := U 1) (T := x 5 - x 1) (Q := x 6 - x 1) (sub_ne_zero.2 (H.hx.ne (by decide))) (on W.a1 5 1) (off W.a1 6 1)
   obtain ⟨w, T⟩ := H.tilt (view x t) (-U 1 + η • (x 5 - x 1))
   rw [real_inner_comm] at l1 l3
-  refine hL (hill H (T.Ap 0 (.inl G.u0)) (T.An 1 (.inr ⟨G.u1, v3⟩)) (T.An 2 (.inl G.u2)) (T.Ap 4 (.inl G.u4)) (T.Bp 0 (.inl G.v0)) (T.Bn 1 (.inl G.v1)) (T.Bn 2 (.inl G.v2))
+  refine hL (unimodal H (T.Ap 0 (.inl G.u0)) (T.An 1 (.inr ⟨G.u1, v3⟩)) (T.An 2 (.inl G.u2)) (T.Ap 4 (.inl G.u4)) (T.Bp 0 (.inl G.v0)) (T.Bn 1 (.inl G.v1)) (T.Bn 2 (.inl G.v2))
     (T.A0 3) (T.B0 3) (fun k => ?_) (T.x0 3 5 (by decide)) (T.x0 4 5 (by decide)) (T.xp 5 1 (.inr ⟨?_, v1⟩)) (T.xp 1 6 (.inl l1)) (T.xp 4 3 (.inl l3)))
   · rcases tb.lt_or_eq with e | rfl
     · exact absurd k (T.Bp 3 (.inl (by rw [W.v3]; exact mul_pos_of_neg_of_neg (sub_neg.2 e) W.v3_neg))).not_gt

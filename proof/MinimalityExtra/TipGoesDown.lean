@@ -8,10 +8,10 @@ public import MinimalityExtra.LargeCoordinates
 
 A vertex `O` moves to a point `T` of the solid, and the other vertices `w` stay. The number of vertices is arbitrary.
 
-- `Areas`, `valley`: `O` is a valley of an outline with one hill, and without `O` there is no new corner. Then `T` is a corner between the same neighbors, or it is hidden.
+- `Areas`, `valley`: `O` is a valley of a unimodal outline, and without `O` there is no new corner. Then `T` is a corner between the same neighbors, or it is hidden.
 - `hidden`: `O` is hidden.
 - `Turns`, `peak`: `O` is a peak, and without `O` there is one new corner. There are four possible outlines.
-- `low`, `low_shape`, `low_P`, `hill_low`: `tipAndTwoTriangles p q` with a lower tip. The coordinates of the directions change by an affine map, so the view of `QuadrilateralViewWithOneHillIsLocallyRupert` remains possible.
+- `low`, `low_shape`, `low_P`, `unimodal_low`: `tipAndTwoTriangles p q` with a lower tip. The coordinates of the directions change by an affine map, so the view of `UnimodalQuadrilateralViewIsLocallyRupert` remains possible.
 - `pair_low`, `three_low`: right angles at the old tip.
 -/
 
@@ -235,13 +235,13 @@ theorem Areas.outline_hidden (A : Areas w O c σ u) (hT : Inward O w T) (h : 0 <
 
 /-! ## Heights -/
 
-/-- One hill: only the two neighboring corners `p` and `p + 1` can be peaks. -/
-def Hill {m k : ℕ} (x : Fin m → ℝ³) (u : ℝ³) (r : Fin (k + 1) → Fin m) (p : Fin (k + 1)) : Prop :=
+/-- Unimodal: only the two neighboring corners `p` and `p + 1` can be peaks. -/
+def UnimodalHeights {m k : ℕ} (x : Fin m → ℝ³) (u : ℝ³) (r : Fin (k + 1) → Fin m) (p : Fin (k + 1)) : Prop :=
   ∀ i, i ≠ p → i ≠ p + 1 → ⟪x (r i), u⟫ < ⟪x (r (i - 1)), u⟫ ∨ ⟪x (r i), u⟫ < ⟪x (r (i + 1)), u⟫
 
-/-- `O` is a valley of an outline with one hill, and `T` is lower than one of the neighbors. -/
+/-- `O` is a valley of a unimodal outline, and `T` is lower than one of the neighbors. -/
 structure Heights (w : Fin n → ℝ³) (O T : ℝ³) (c : Fin (k + 3) → Fin n) (p : Fin (k + 4)) (u : ℝ³) : Prop where
-  hill : Hill (V O w) u (R c) p
+  unimodal : UnimodalHeights (V O w) u (R c) p
   next : ⟪O, u⟫ < ⟪w (c 0), u⟫
   prev : ⟪O, u⟫ < ⟪w (c (Fin.last _)), u⟫
   low : ⟪T, u⟫ < ⟪w (c (Fin.last _)), u⟫ ∨ ⟪T, u⟫ < ⟪w (c 0), u⟫
@@ -249,7 +249,7 @@ structure Heights (w : Fin n → ℝ³) (O T : ℝ³) (c : Fin (k + 3) → Fin n
 /-- The corners of `w`: each one that was not a peak is lower than a neighbor that is not `O`. -/
 theorem Heights.corner {p : Fin (k + 4)} (H : Heights w O T c p u) (i : Fin (k + 3)) (h1 : i.succ ≠ p) (h2 : i.succ ≠ p + 1) :
     (i ≠ 0 ∧ ⟪w (c i), u⟫ < ⟪w (c (i - 1)), u⟫) ∨ (i ≠ Fin.last _ ∧ ⟪w (c i), u⟫ < ⟪w (c (i + 1)), u⟫) := by
-  rcases H.hill _ h1 h2 with h | h
+  rcases H.unimodal _ h1 h2 with h | h
   · by_cases hi : i = 0
     · subst hi; rw [zero_sub'] at h; exact absurd h H.next.not_gt
     · rw [succ_sub _ hi] at h; exact .inl ⟨hi, h⟩
@@ -257,7 +257,7 @@ theorem Heights.corner {p : Fin (k + 4)} (H : Heights w O T c p u) (i : Fin (k +
     · subst hi; rw [last_add] at h; exact absurd h H.prev.not_gt
     · rw [succ_add _ hi] at h; exact .inr ⟨hi, h⟩
 
-theorem Heights.hill_corner {p : Fin (k + 4)} (H : Heights w O T c p u) : Hill (V T w) u (R c) p := by
+theorem Heights.unimodal_corner {p : Fin (k + 4)} (H : Heights w O T c p u) : UnimodalHeights (V T w) u (R c) p := by
   intro i h1 h2
   induction i using Fin.cases with
   | zero =>
@@ -269,8 +269,8 @@ theorem Heights.hill_corner {p : Fin (k + 4)} (H : Heights w O T c p u) : Hill (
     · rw [succ_sub _ hi]; exact .inl h
     · rw [succ_add _ hi]; exact .inr h
 
-theorem Heights.hill_hidden {p : Fin (k + 4)} (H : Heights w O T c p u) : ∃ p', Hill w u c p' := by
-  have key : ∀ p' : Fin (k + 3), (∀ i, i ≠ p' → i ≠ p' + 1 → i.succ ≠ p ∧ i.succ ≠ p + 1) → ∃ p', Hill w u c p' := fun p' h =>
+theorem Heights.unimodal_hidden {p : Fin (k + 4)} (H : Heights w O T c p u) : ∃ p', UnimodalHeights w u c p' := by
+  have key : ∀ p' : Fin (k + 3), (∀ i, i ≠ p' → i ≠ p' + 1 → i.succ ≠ p ∧ i.succ ≠ p + 1) → ∃ p', UnimodalHeights w u c p' := fun p' h =>
     ⟨p', fun i i1 i2 => (H.corner i (h i i1 i2).1 (h i i1 i2).2).imp (·.2) (·.2)⟩
   induction p using Fin.cases with
   | zero =>
@@ -292,8 +292,8 @@ theorem valley_generic {p : Fin (k + 4)} (hc : Function.Injective c) (A : Areas 
     IsLocallyRupert (univ.image (V T w)) := by
   have σ0 : σ ≠ 0 := by rintro rfl; have := A.sideO 0; simp at this
   rcases lt_or_gt_of_ne (mul_ne_zero σ0 h) with h | h
-  · exact locallyRupert_of_outline (by omega) (R_injective hc) (A.outline_corner hc hT h) p H.hill_corner
-  · obtain ⟨p', hp⟩ := H.hill_hidden
+  · exact locallyRupert_of_outline (by omega) (R_injective hc) (A.outline_corner hc hT h) p H.unimodal_corner
+  · obtain ⟨p', hp⟩ := H.unimodal_hidden
     exact locallyRupert_of_outline (by omega) ((Fin.succ_injective _).comp hc) (A.outline_hidden hT h) p' hp
 
 theorem near_D (a b z : ℝ³) (h : 0 < σ * D u a b z) : ∀ᶠ v in 𝓝 u, 0 < σ * D v a b z := by
@@ -314,7 +314,7 @@ theorem Areas.near (A : Areas w O c σ u) : ∀ᶠ v in 𝓝 u, Areas w O c σ v
 theorem Heights.near {p : Fin (k + 4)} (H : Heights w O T c p u) : ∀ᶠ v in 𝓝 u, Heights w O T c p v := by
   have or : ∀ {a b a' b' : ℝ³}, (⟪a, u⟫ < ⟪b, u⟫ ∨ ⟪a', u⟫ < ⟪b', u⟫) → ∀ᶠ v in 𝓝 u, ⟪a, v⟫ < ⟪b, v⟫ ∨ ⟪a', v⟫ < ⟪b', v⟫ := fun h =>
     h.elim (fun h => (near_lt _ _ h).mono fun _ => .inl) fun h => (near_lt _ _ h).mono fun _ => .inr
-  filter_upwards [eventually_all.2 fun i => eventually_imp_distrib_left.2 fun h => eventually_imp_distrib_left.2 fun h' => or (H.hill i h h'), near_lt _ _ H.next, near_lt _ _ H.prev, or H.low] with v h1 h2 h3 h4
+  filter_upwards [eventually_all.2 fun i => eventually_imp_distrib_left.2 fun h => eventually_imp_distrib_left.2 fun h' => or (H.unimodal i h h'), near_lt _ _ H.next, near_lt _ _ H.prev, or H.low] with v h1 h2 h3 h4
   exact ⟨h1, h2, h3, h4⟩
 
 /-- Some view next to `u` is not in the plane of `a`, `b`, `z`. -/
@@ -401,7 +401,7 @@ theorem valley {p : Fin (k + 4)} (hc : Function.Injective c) (A : Areas w O c σ
       refine b2.trans_eq ?_
       rw [ht, Fin.castSucc_zero]
       simp only [D, det3, PiLp.sub_apply, PiLp.add_apply, PiLp.smul_apply, smul_eq_mul]; ring
-    obtain ⟨p', hp⟩ := H.hill_hidden
+    obtain ⟨p', hp⟩ := H.unimodal_hidden
     refine hull_eq ?_ (locallyRupert_of_outline (by omega) hc A.outline_w p' hp)
     have h1 : w (c (Fin.last _)) ∈ convexHull ℝ (Set.range w) := subset_convexHull ℝ _ (Set.mem_range_self _)
     have h2 : w (c 0) ∈ convexHull ℝ (Set.range w) := subset_convexHull ℝ _ (Set.mem_range_self _)
@@ -411,7 +411,7 @@ theorem valley {p : Fin (k + 4)} (hc : Function.Injective c) (A : Areas w O c σ
     exact valley_generic hc A' H' hT h'
 
 /-- `O` is hidden. -/
-theorem hidden (hc : Function.Injective c) (h : HasOutline (V O w) u (Fin.succ ∘ c)) {p : Fin (k + 3)} (hp : Hill w u c p) (hT : Inward O w T) : IsLocallyRupert (univ.image (V T w)) := by
+theorem hidden (hc : Function.Injective c) (h : HasOutline (V O w) u (Fin.succ ∘ c)) {p : Fin (k + 3)} (hp : UnimodalHeights w u c p) (hT : Inward O w T) : IsLocallyRupert (univ.image (V T w)) := by
   obtain ⟨σ, hσ⟩ := exists_sign (by omega) ((Fin.succ_injective _).comp hc) h
   refine locallyRupert_of_outline (by omega) ((Fin.succ_injective _).comp hc) (outline_of_sign (σ := σ) h.1 fun i j j1 j2 => ?_) p hp
   induction j using Fin.cases with
@@ -923,7 +923,7 @@ theorem image_low (ht : ∑ m, t m < 1) (h : IsLocallyRupert (tipAndTwoTriangles
   simp only [Function.comp, add_sub_cancel]
 
 /-- **The view between two edge views, for every lower tip.** -/
-theorem hill_low {u : ℝ³} (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+theorem unimodal_low {u : ℝ³} (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
     (h0 : ∀ l, 0 ≤ t l) (ht : ∑ m, t m < 1) (B : Between q i j k z r) (hu : u = ∑ l, r l • p l) (h1 : ⟪p j, u⟫ < ⟪∑ m, q k m • p m, u⟫)
     (h2 : ⟪p k, u⟫ < ⟪∑ m, q j m • p m, u⟫ ∨ ⟪∑ m, q k m • p m, u⟫ < ⟪∑ m, q j m • p m, u⟫) :
     IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ univ.image fun i => ∑ m, q i m • p m) := by
@@ -935,7 +935,7 @@ theorem hill_low {u : ℝ³} (hp : LinearIndependent ℝ p) (S : Shape q n c) (h
   have lt : ∀ a b : ℝ³, ⟪a, u⟫ < ⟪b, u⟫ → ⟪a - ∑ l, t l • p l, (1 - ∑ m, t m) • u⟫ < ⟪b - ∑ l, t l • p l, (1 - ∑ m, t m) • u⟫ := fun a b h => by
     rw [real_inner_smul_right, real_inner_smul_right, inner_sub_left, inner_sub_left]
     exact mul_lt_mul_of_pos_left (sub_lt_sub_right h _) F
-  refine image_low ht (hill_general (low_independent hp ht) (low_shape S h0 ht) (low_top hh h0 ht) hij hjk hik ((low_between S hij hjk hik h0 ht B).view (low_shape S h0 ht) (low_top hh h0 ht) hij hjk hik) eu ?_ ?_)
+  refine image_low ht (unimodal_general (low_independent hp ht) (low_shape S h0 ht) (low_top hh h0 ht) hij hjk hik ((low_between S hij hjk hik h0 ht B).view (low_shape S h0 ht) (low_top hh h0 ht) hij hjk hik) eu ?_ ?_)
   · rw [from_tip_low ht]; exact lt _ _ h1
   · rw [from_tip_low ht, from_tip_low ht]; exact h2.imp (lt _ _) (lt _ _)
 
@@ -948,7 +948,7 @@ theorem pair_low (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h
   obtain ⟨r, B⟩ := exists_between hij hjk hik (Shape.R_pos S) z0 z1 h1 h2 h3 (P_pos S i i)
   have r1 : 0 < r j := (P_pos S j j).trans_le (mean_lt z0 z1 le_rfl (Shape.P_lt S hjk) B.l1)
   have r2 : 0 < r k := (P_pos S k k).trans_le (mean_lt (z := 1 - z) (s := P q k k) (t := P q j k) (by linarith) (by linarith) le_rfl (Shape.P_lt S hjk.symm) (by linarith [B.l2]))
-  exact hill_low hp S hh hij hjk hik h0 ht B rfl (higher hij hjk hik hp hr B.n0 r1 r2 S.pos q2 rfl) (.inl (higher hik hjk.symm hij hp hr B.n0 r2 r1 S.pos q1 rfl))
+  exact unimodal_low hp S hh hij hjk hik h0 ht B rfl (higher hij hjk hik hp hr B.n0 r1 r2 S.pos q2 rfl) (.inl (higher hik hjk.symm hij hp hr B.n0 r2 r1 S.pos q1 rfl))
 
 /-- With three large coefficients there is a number `z` for `pair_low`. The solid does not occur here. -/
 theorem exists_z (S : Shape q n c) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (q1 : 1 ≤ q j i) (hq : 1 ≤ q k i ∨ P q j k ≤ P q i k) :
@@ -991,7 +991,7 @@ theorem three_low (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, 
 
 theorem _root_.MinimalityExtra.viewBetweenTwoEdgeViewsForLowerTipsIsLocallyRupert : ViewBetweenTwoEdgeViewsForLowerTipsIsLocallyRupert := by
   intro p q b c H t i j k z r hp S hH h0 ht hij hjk hik z0 z1 a A u e1 e2 e3 e4 e5 e6 e7 e8 h1 h2
-  exact hill_low hp (shape_of S) hH hij hjk hik h0 ht ⟨z0, z1, e1, e2, e3, e4, e5, e6, e7, e8⟩ rfl h1 h2
+  exact unimodal_low hp (shape_of S) hH hij hjk hik h0 ht ⟨z0, z1, e1, e2, e3, e4, e5, e6, e7, e8⟩ rfl h1 h2
 
 theorem _root_.MinimalityExtra.reciprocalLargePairBelowRightAnglesIsLocallyRupert : ReciprocalLargePairBelowRightAnglesIsLocallyRupert := by
   intro p q b c H t i j k z hp S hH hr h0 ht hij hjk hik q1 q2 z0 z1 a h1 h2 h3
@@ -1090,7 +1090,7 @@ theorem corner4_isLocallyRupert : IsLocallyRupert (univ.image (Fin.cons (∑ m, 
     · right; change ⟪(!₂[0, 0, 1] : ℝ³), _⟫ < ⟪(0 : ℝ³), _⟫; norm_num [PiLp.inner_apply, Fin.sum_univ_three]
   all_goals norm_num [EuclideanSpace.norm_eq, Fin.sum_univ_three]
 
-/-- A square with one hill. -/
+/-- A unimodal square. -/
 noncomputable def square4 : Fin 4 → ℝ³ := ![!₂[1, 0, 0], !₂[0, 1, 1], !₂[-1, 0, 0], !₂[0, -1, -1]]
 
 /-- The conditions of `HiddenVertexMovesInwardIsLocallyRupert` can be satisfied: the tip of a pyramid moves toward a corner of the base. -/

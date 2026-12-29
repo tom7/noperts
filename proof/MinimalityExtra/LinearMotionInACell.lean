@@ -551,7 +551,7 @@ theorem flat_of_not (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRup
   have b21 := F.T.cj.b0
   have lt := lt_of_fold F h12
   have h13 := (LevelOfACorner.ranking hS F hN h12 h23).1
-  have k := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_hill' hS F h12 h23 h3 h3' h)
+  have k := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_unimodal' hS F h12 h23 h3 h3' h)
   have k1 := pos_of_mul_pos_left ((mul_pos F.T.ci.d0 F.T.ck.b1).trans_le k) F.T.ck.b0.le
   obtain ⟨y, hy⟩ : ∃ y, y = d 2 / (2 * b 2 1) := ⟨_, rfl⟩
   have e : b 2 1 * y = d 2 / 2 := by rw [hy]; field_simp

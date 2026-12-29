@@ -118,7 +118,7 @@ theorem side (C : Cube V v a b c) {e : ℝ³} (he : e ≠ 0) (hb : ∀ j, ⟪b j
   rw [← neg_sub, hl, neg_smul, mul_smul, ← h2]
 
 set_option maxHeartbeats 600000 in
-/-- **The solids without one-hill views**: prisms with one perpendicular end `a 0`. -/
+/-- **The solids without unimodal views**: prisms with one perpendicular end `a 0`. -/
 theorem right_prism (C : Cube V v a b c) {e : ℝ³} (he : e ≠ 0) (hb : ∀ j, ⟪b j, e⟫ = 0) (hc : ∀ k, ⟪c k, e⟫ = 0)
     (ha : cross (a 0) e = 0) : IsLocallyRupert V := by
   classical

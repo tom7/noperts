@@ -10,9 +10,9 @@ Let `q₁ … q₆ = a₀, -a₁, b₀, -b₁, c₀, -c₁`, for the outer norma
 is locally Rupert (`WP.not_parallel`):
 
 1. The edges `a₀b₁`, `b₁c₀`, `c₀a₁` form a path. Their directions are `u = q₁ × q₄`, `w = q₄ × q₅`, `t = q₂ × q₅`. Close to `u`
-   there is a view that shows `a₁` and `c₀`. If it does not have one hill, then `u · w ≤ 0` (`WP.edge₁₄`). In the
+   there is a view that shows `a₁` and `c₀`. If it is not unimodal, then `u · w ≤ 0` (`WP.edge₁₄`). In the
    same way `t · w ≥ 0`.
-2. If `u · w < 0 < t · w`, there is a view close to `w` with one hill (`WP.edge₄₅`).
+2. If `u · w < 0 < t · w`, there is a view close to `w` where it is unimodal (`WP.edge₄₅`).
 3. So, up to the names, `u · w = 0`. Then `u · t ≤ 0`, or the solid is a prism, or a tilt of `w` works (`WP.tie_s`).
    Two identities show that `c₀` is perpendicular to `u` (`WP.tie_zero`), and the same argument at the neighboring path shows
    this for `c₁`. So these faces would be parallel (`WP.no_tie`).

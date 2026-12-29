@@ -56,7 +56,7 @@ public import MinimalityExtra.Revolution
 public import MinimalityExtra.CompactFamily
 public import MinimalityExtra.RisingFaces
 public import MinimalityExtra.SolidTypes.Type33
-public import MinimalityExtra.OneHill
+public import MinimalityExtra.UnimodalOutline
 public import MinimalityExtra.OneRightAngle
 public import MinimalityExtra.HiddenVertex
 public import MinimalityExtra.EdgeWall
@@ -415,6 +415,9 @@ public import MinimalityExtra.RingAgainstAQuadrilateral
 public import MinimalityExtra.TwoQuadrilateralsAtALabel
 public import MinimalityExtra.TwoParallelFacesNear
 public import MinimalityExtra.TwoParallelFaces
+public import MinimalityExtra.ParallelFacesReduction
+public import MinimalityExtra.SelectedLabelSmall
+public import MinimalityExtra.PairsOfQuadrilateralViews
 public import MinimalityExtra.ThreeBalancedParallelFaces
 public import MinimalityExtra.ViewPushedAlongTheApexDirection
 public import MinimalityExtra.SideParallelToTwoFacesSmall
@@ -1362,10 +1365,10 @@ info: 'MinimalityExtra.edgeWithQuadrilateralShadowIsLocallyRupert' depends on ax
 #print axioms MinimalityExtra.edgeWithQuadrilateralShadowIsLocallyRupert
 
 /--
-info: 'MinimalityExtra.oneHillNextToAViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: 'MinimalityExtra.unimodalOutlineNextToAViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound]
 -/
 #guard_msgs in
-#print axioms MinimalityExtra.oneHillNextToAViewIsLocallyRupert
+#print axioms MinimalityExtra.unimodalOutlineNextToAViewIsLocallyRupert
 
 -- A robust Nopert with 14 vertices.
 /-- info: 'Small14.small14IsRobustNopert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -1984,9 +1987,9 @@ theorem MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert :
 /-- info: 'MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert
 
--- One hill near the plane of a face; five radii of a bipyramid over a pentagon; two faces that contain all vertices.
-/-- info: 'MinimalityExtra.oneHillReachesAFacePlane' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneHillReachesAFacePlane
+-- Unimodal near the plane of a face; five radii of a bipyramid over a pentagon; two faces that contain all vertices.
+/-- info: 'MinimalityExtra.unimodalOutlineReachesAFacePlane' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.unimodalOutlineReachesAFacePlane
 
 /-- info: 'MinimalityExtra.bipyramidWithSplitRadiiIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithSplitRadiiIsLocallyRupert
@@ -2042,8 +2045,8 @@ theorem MinimalityExtra.pointsCloseToAChordMidpointAreLocallyRupert :
 /-- info: 'MinimalityExtra.levelSlopesForTwoFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.levelSlopesForTwoFacesIsLocallyRupert
 
-/-- info: 'MinimalityExtra.oneHillForTwoFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneHillForTwoFacesIsLocallyRupert
+/-- info: 'MinimalityExtra.unimodalOutlineForTwoFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.unimodalOutlineForTwoFacesIsLocallyRupert
 
 /-- info: 'MinimalityExtra.twoDisjointFacesThatContainAllVerticesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoDisjointFacesThatContainAllVerticesIsLocallyRupert
@@ -2238,8 +2241,8 @@ theorem MinimalityExtra.altitudeWallIsLocallyRupert : MinimalityExtra.AltitudeWa
 /-- info: 'MinimalityExtra.solidNearObliqueBoxWithoutCornerIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidNearObliqueBoxWithoutCornerIsRupert
 
-/-- info: 'MinimalityExtra.obliqueBoxWithoutCornerHasOneHill' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.obliqueBoxWithoutCornerHasOneHill
+/-- info: 'MinimalityExtra.obliqueBoxWithoutCornerIsUnimodal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.obliqueBoxWithoutCornerIsUnimodal
 
 /-- info: 'MinimalityExtra.sevenPointsNearObliqueBoxAreRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenPointsNearObliqueBoxAreRupert
@@ -3566,9 +3569,9 @@ example : MinimalityExtra.OuterFacesOfTricappedNopertsAreVisibleInOneView := Min
 #guard_msgs (whitespace := lax) in #print axioms Minimality.FaceParallelToABaseEdge.ex2_isLocallyRupert
 
 -- A tip and two triangles with coefficients larger than one.
-example : MinimalityExtra.QuadrilateralViewWithOneHillIsLocallyRupert := MinimalityExtra.quadrilateralViewWithOneHillIsLocallyRupert
-/-- info: 'MinimalityExtra.quadrilateralViewWithOneHillIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.quadrilateralViewWithOneHillIsLocallyRupert
+example : MinimalityExtra.UnimodalQuadrilateralViewIsLocallyRupert := MinimalityExtra.unimodalQuadrilateralViewIsLocallyRupert
+/-- info: 'MinimalityExtra.unimodalQuadrilateralViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.unimodalQuadrilateralViewIsLocallyRupert
 example : MinimalityExtra.RightAngledTipWithReciprocalLargePairIsLocallyRupert := MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRupert
 /-- info: 'MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipWithReciprocalLargePairIsLocallyRupert
@@ -3651,9 +3654,9 @@ example : MinimalityExtra.SideOfABipyramidIsPerpendicularToAPlane := MinimalityE
 /-- info: 'MinimalityExtra.sideOfABipyramidIsPerpendicularToAPlane' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sideOfABipyramidIsPerpendicularToAPlane
 -- The pentagon as an outline, if a side is perpendicular to a plane.
-example : MinimalityExtra.PentagonNextToAPerpendicularSideHasTwoHills := MinimalityExtra.pentagonNextToAPerpendicularSideHasTwoHills
-/-- info: 'MinimalityExtra.pentagonNextToAPerpendicularSideHasTwoHills' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonNextToAPerpendicularSideHasTwoHills
+example : MinimalityExtra.PentagonNextToAPerpendicularSideHasTwoPeaks := MinimalityExtra.pentagonNextToAPerpendicularSideHasTwoPeaks
+/-- info: 'MinimalityExtra.pentagonNextToAPerpendicularSideHasTwoPeaks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonNextToAPerpendicularSideHasTwoPeaks
 /-- info: 'MinimalityExtra.WallsInTheOtherOrder.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.WallsInTheOtherOrder.ex_isLocallyRupert
 /-- info: 'MinimalityExtra.PerpendicularSide.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -3699,9 +3702,9 @@ example (d a : ℝ) (h : d = 2 / 7 ∧ a = 11 / 14 ∨ d = 22 / 81 ∧ a = 64 / 
 example : MinimalityExtra.HeightsInTheViewAlongTheEdgeToACap := MinimalityExtra.heightsInTheViewAlongTheEdgeToACap
 /-- info: 'MinimalityExtra.heightsInTheViewAlongTheEdgeToACap' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.heightsInTheViewAlongTheEdgeToACap
-example : MinimalityExtra.TricappedWithHillAtTheLevelOfACornerIsLocallyRupert := MinimalityExtra.tricappedWithHillAtTheLevelOfACornerIsLocallyRupert
-/-- info: 'MinimalityExtra.tricappedWithHillAtTheLevelOfACornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithHillAtTheLevelOfACornerIsLocallyRupert
+example : MinimalityExtra.TricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert := MinimalityExtra.tricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithUnimodalViewAtTheLevelOfACornerIsLocallyRupert
 example : MinimalityExtra.TricappedWithAnAcuteAngleIsLocallyRupert := MinimalityExtra.tricappedWithAnAcuteAngleIsLocallyRupert
 /-- info: 'MinimalityExtra.tricappedWithAnAcuteAngleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithAnAcuteAngleIsLocallyRupert
@@ -3911,9 +3914,9 @@ example : MinimalityExtra.HeightsInAQuadrilateralView := MinimalityExtra.heights
 example : MinimalityExtra.RightAngledTipWithALargeCoefficientIsLocallyRupert := MinimalityExtra.rightAngledTipWithALargeCoefficientIsLocallyRupert
 /-- info: 'MinimalityExtra.rightAngledTipWithALargeCoefficientIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipWithALargeCoefficientIsLocallyRupert
-example : MinimalityExtra.ViewAlongAnEdgeWithOneHillIsLocallyRupert := MinimalityExtra.viewAlongAnEdgeWithOneHillIsLocallyRupert
-/-- info: 'MinimalityExtra.viewAlongAnEdgeWithOneHillIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.viewAlongAnEdgeWithOneHillIsLocallyRupert
+example : MinimalityExtra.UnimodalViewAlongAnEdgeIsLocallyRupert := MinimalityExtra.unimodalViewAlongAnEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.unimodalViewAlongAnEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.unimodalViewAlongAnEdgeIsLocallyRupert
 example : MinimalityExtra.RightAngledTipWithARowAndAnEdgeViewIsLocallyRupert := MinimalityExtra.rightAngledTipWithARowAndAnEdgeViewIsLocallyRupert
 /-- info: 'MinimalityExtra.rightAngledTipWithARowAndAnEdgeViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledTipWithARowAndAnEdgeViewIsLocallyRupert
@@ -4441,8 +4444,8 @@ example : MinimalityExtra.BipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLo
 /-- info: 'MinimalityExtra.bipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert
 
-/-- info: 'MinimalityExtra.PentagonAlongAnApexEdge.no_two_hills' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PentagonAlongAnApexEdge.no_two_hills
+/-- info: 'MinimalityExtra.PentagonAlongAnApexEdge.never_two_peaks' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PentagonAlongAnApexEdge.never_two_peaks
 
 /-- info: 'MinimalityExtra.PentagonAlongAnApexEdge.ex_isLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.PentagonAlongAnApexEdge.ex_isLocallyRupert
@@ -4910,9 +4913,9 @@ theorem MinimalityExtra.bipyramidWithViewsInAFacePlaneIsLocallyRupert :
 /-- info: 'MinimalityExtra.twoDirectedCornersWithLinearRowsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoDirectedCornersWithLinearRowsForCoordinatesBelowOne
 
-/-- info: 'MinimalityExtra.levelTriangleWithOneHillIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+/-- info: 'MinimalityExtra.unimodalLevelTriangleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
-#print axioms MinimalityExtra.levelTriangleWithOneHillIsLocallyRupert
+#print axioms MinimalityExtra.unimodalLevelTriangleIsLocallyRupert
 
 /-- info: 'MinimalityExtra.levelTriangleWithAtMostFiveCornersIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
@@ -4947,3 +4950,33 @@ theorem MinimalityExtra.bipyramidWithViewsInAFacePlaneIsLocallyRupert :
 /-- info: 'MinimalityExtra.bipyramidWithAStrictViewPushedAlongTheApexDirectionIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.bipyramidWithAStrictViewPushedAlongTheApexDirectionIsLocallyRupert
+
+-- A bipyramid with five balanced vertices and two parallel faces.
+theorem MinimalityExtra.bipyramidWithFiveBalancedVerticesAndTwoParallelFacesIsLocallyRupert :
+    MinimalityExtra.BipyramidWithFiveBalancedVerticesAndTwoParallelFacesIsLocallyRupert :=
+  fun _ _ _ hU hV bal n2 n3 n4 s3 s2 w par =>
+    MinimalityExtra.ParallelFacesReduction.parallel_faces ⟨hU, hV, fun k => (bal k).1, fun k => (bal k).2⟩ n2 n3 n4 ⟨s3, s2⟩ w par
+/-- info: 'MinimalityExtra.bipyramidWithFiveBalancedVerticesAndTwoParallelFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithFiveBalancedVerticesAndTwoParallelFacesIsLocallyRupert
+
+-- A bipyramid with a selected label and `b J + c ≤ 1`.
+theorem MinimalityExtra.bipyramidWithASelectedLabelAndASmallSumIsLocallyRupert :
+    MinimalityExtra.BipyramidWithASelectedLabelAndASmallSumIsLocallyRupert :=
+  fun _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 s01 s11 mb v1 K wide bal
+      Jc bc high h4 =>
+    MinimalityExtra.SelectedLabelSmall.selected_label_small_isLocallyRupert
+      ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩ e1 e2 es s10 s01 s11 mb v1 K wide bal Jc bc high
+      fun ⟨w, C⟩ => h4 ⟨w, Minimality.QuadOutline.outline4 C.u0 C.bp C.dp.symm C.dq C.bq.symm⟩
+/-- info: 'MinimalityExtra.bipyramidWithASelectedLabelAndASmallSumIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithASelectedLabelAndASmallSumIsLocallyRupert
+
+-- Two quadrilateral views of a bipyramid over a pentagon.
+example : MinimalityExtra.BipyramidApicesAreAboveInTheViewsAlongARingEdge := MinimalityExtra.bipyramidApicesAreAboveInTheViewsAlongARingEdge
+/-- info: 'MinimalityExtra.bipyramidApicesAreAboveInTheViewsAlongARingEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidApicesAreAboveInTheViewsAlongARingEdge
+example : MinimalityExtra.BipyramidWithAQuadrilateralViewInAFacePlaneIsLocallyRupert := MinimalityExtra.bipyramidWithAQuadrilateralViewInAFacePlaneIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAQuadrilateralViewInAFacePlaneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAQuadrilateralViewInAFacePlaneIsLocallyRupert
+example : MinimalityExtra.BipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAViewTiltedFromARingEdgeIsLocallyRupert

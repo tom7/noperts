@@ -13,7 +13,7 @@ The solid `cap x z p` has the apex `0`, the unit vectors `p k` with the product 
 such that the apex is hidden behind the edge from `p 0` to `p 1`. If `z < r (2 x - 1)` and `r ≤ 1`, the shadow is the pentagon `p 0, p 1, w 0, p 2, w 1`.
 There are two results.
 
-* `r = 1`: If `w 0` and `w 1` are lower than `p 0` and `p 1` (`faceK x z g < 0`), then the view has one hill.
+* `r = 1`: If `w 0` and `w 1` are lower than `p 0` and `p 1` (`faceK x z g < 0`), then the view is unimodal.
 * `r < 1`: If they are not lower, consider the motion for which the lines `p 0 p 1` and `p 2 w 1` slide along themselves on the screen. The solid gets a
   passage (`FiveSidedShadowWithSlidingSidesIsFree`) if two inequalities hold. One is `faceF x z g r < 0`: The point `w 0` moves to the inner side of the
   line `w 0 p 2`. The other is `0 < faceT x z g r`: `p 1` is above the least steep plane through `p 2` and `w 1`. The other conditions follow.
@@ -422,7 +422,7 @@ theorem of_slide (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H : Region x 
     refine sub_pos.1 (lt_of_lt_of_eq h ?_)
     vals; simp only [faceF, faceA, faceB, faceC]; ring
 
-/-! ## One hill -/
+/-! ## Unimodality -/
 
 /-- The edge from `w 0` to `p 2`. -/
 theorem e43 (H : Shape x z) : IsEdge x z 4 3 ![1 - x, 1 - x, x + z] ![1 - 2 * x, z, z] := by
@@ -433,7 +433,7 @@ theorem e43 (H : Shape x z) : IsEdge x z 4 3 ![1 - x, 1 - x, x + z] ![1 - 2 * x,
 theorem of_low {a : ℝ³} {s : ℝ} (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (hg : g ≤ 0) (hg' : 0 < 1 + 2 * g) (hz : 0 < z)
     (hxz : 1 / 2 ≤ x - z) (hx1 : x < 1) (hK : faceK x z g < 0) : IsLocallyRupert (Finset.univ.image fun i => a + s • cap x z p i) := by
   have H : Shape x z := ⟨hz, by linarith, by linarith⟩
-  refine one_hill5 hs hp hD H ![1, 1, 0] ![0, 0, 1] ![1, 2, 4, 3, 5] (by decide) H.e12 H.e24 (e43 H) H.e35 H.e51
+  refine unimodal_outline5 hs hp hD H ![1, 1, 0] ![0, 0, 1] ![1, 2, 4, 3, 5] (by decide) H.e12 H.e24 (e43 H) H.e35 H.e51
     ⟨Or.inl ?_, Or.inr ⟨?_, ?_⟩⟩ ⟨Or.inl ?_, Or.inl ?_⟩ ⟨Or.inl ?_, Or.inl ?_⟩ ⟨Or.inl ?_, Or.inl ?_⟩ ⟨Or.inl ?_, Or.inl ?_⟩ ?_ (Or.inl ?_) ?_
   any_goals
     simp only [dt_mk]

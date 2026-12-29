@@ -15,7 +15,7 @@ perpendicular to `e`, in the plane, to this side. The *height* of a point `q` is
 
 Look along `e`, and tilt the view by an infinitely small amount toward `-f`. All points of `F` are then
 on the axis of the picture, and the two chords are perpendicular to the axis. So the outline has three,
-four or five corners, and we can read off when it has one hill. The conditions are inequalities between
+four or five corners, and we can read off when it is unimodal. The conditions are inequalities between
 the heights, the depths and the lengths of the chords (`isLocallyRupert_of_high_chord`,
 `isLocallyRupert_of_triangle`, `isLocallyRupert_of_pentagon`, `isLocallyRupert_of_one_end`).
 -/
@@ -98,7 +98,7 @@ theorem lexPos_deeper {n f e B p q : ℝ³} {σ : ℝ}
   · exact Or.inr ⟨by linarith, Or.inl (by linarith)⟩
   · exact Or.inr ⟨by linarith, Or.inr ⟨by linarith, h''⟩⟩
 
-/-- A view with one hill, in terms of the coordinates. -/
+/-- A unimodal view, in terms of the coordinates. -/
 theorem hasInwardMotion_of_crd {V : Finset ℝ³} {n f e B : ℝ³} (σ : ℝ) (hef : ⟪e, f⟫ = 0)
     (hen : ⟪e, n⟫ = 0) (hfn : ⟪f, n⟫ = 0) (hD : 0 < Minimality.det3 n f e) {k : ℕ} [NeZero k]
     (hk : 3 ≤ k) (r : ZMod k → ℝ³) (hrV : ∀ i, r i ∈ V)

@@ -596,9 +596,9 @@ theorem exit_Rb (hS : Solid x) (F : Frame x d b e f g) (S : Shape d b) (r : Rows
       rw [a, c, neg_mul_neg, mul_one]
       exact add_nonneg R0'.le (mul_nonneg (div_nonneg B31.le B32.le) j0.le)
   · obtain ⟨R, ⟨⟨rb, rs, r1, ru, rT⟩, rm, rW, r12, r14⟩, r0, rc⟩ := ((base.and heights).and ((lt_wall h0).and (gt_wall hc))).exists
-    exact hN (two_hills hS F S r hj rs ru rb rT rm rW (Or.inl ⟨r0, rc, r12⟩))
+    exact hN (has_two_peaks hS F S r hj rs ru rb rT rm rW (Or.inl ⟨r0, rc, r12⟩))
   · obtain ⟨R, ⟨⟨rb, rs, r1, ru, rT⟩, rm, rW, r12, r14⟩, r0, rc⟩ := ((base.and heights).and ((gt_wall h0).and (lt_wall hc))).exists
-    exact hN (two_hills hS F S r hj rs ru rb rT rm rW (Or.inr ⟨r0, rc, r1, r14⟩))
+    exact hN (has_two_peaks hS F S r hj rs ru rb rT rm rW (Or.inr ⟨r0, rc, r1, r14⟩))
   · refine not_T (j := j) (t := Rb d b j) (k := 1) (l := ![0, 2, 1, 3]) (by decide) hN T ?_
     refine (base.and ((gt_wall h0).and (gt_wall hc))).mono fun R ⟨⟨rb, rs, r1, ru, rT⟩, r0, rc⟩ => ?_
     obtain ⟨K, C⟩ := sweep_faces hS F S r hj rs ru

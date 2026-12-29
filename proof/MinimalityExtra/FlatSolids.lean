@@ -8,7 +8,7 @@ public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 /-!
 # Flat solids
 
-Look along `u`, and let `l` be a direction on the screen. If each edge of the solid rises in both directions or falls in both, then the depths on the rim have one hill
+Look along `u`, and let `l` be a direction on the screen. If each edge of the solid rises in both directions or falls in both, then the depths on the rim are unimodal
 (`LinearDepth.hasInwardMotion`), and the solid is locally Rupert.
 
 Now let all edges make small angles with a plane, with the unit normal `n`. Take `u = a + n` and `l = a - n`, with a unit vector `a` in the plane. For an edge with the part

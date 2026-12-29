@@ -4,12 +4,12 @@ public import MinimalityExtra.PlaneView
 public import Minimality.ManyTies
 
 /-!
-# One hill, read off from the sides of the shadow
+# Unimodality, read off from the sides of the shadow
 
 Tools for `HubEdge.lean`. A view `u` is generic if no three vertices have collinear shadows and no two have
-the same depth. `Rim S R` says that the vertices `R` with the sides `S` form a cycle, and `Hill S R d` that the
+the same depth. `Rim S R` says that the vertices `R` with the sides `S` form a cycle, and `UnimodalHeights S R d` that the
 depths `d` have only one peak on it. `exists_view` finds a generic view next to a given one, where all ties
-are broken by two given tilts. The lemmas `Rim.hill_*` are the patterns with one hill that `HubEdge.lean` uses.
+are broken by two given tilts. The lemmas `Rim.unimodal_*` are the patterns with one peak that `HubEdge.lean` uses.
 -/
 
 @[expose] public section
@@ -35,7 +35,7 @@ structure Rim (S : Fin 7 → Fin 7 → Prop) (R : Finset (Fin 7)) : Prop where
   conn : ∀ K : Finset (Fin 7), (∃ v ∈ K, v ∈ R) → (∀ a ∈ K, ∀ b, S a b → b ∈ K) → R ⊆ K
 
 /-- At most one label of the cycle is higher than its two neighbors. -/
-def Hill (S : Fin 7 → Fin 7 → Prop) (R : Finset (Fin 7)) (d : Fin 7 → ℝ) : Prop :=
+def UnimodalHeights (S : Fin 7 → Fin 7 → Prop) (R : Finset (Fin 7)) (d : Fin 7 → ℝ) : Prop :=
   ∃ p, ∀ v ∈ R, v ≠ p → ∀ a ∈ R, ∀ c ∈ R, S a v → S v c → d v < d a ∨ d v < d c
 
 variable {S : Fin 7 → Fin 7 → Prop} {R : Finset (Fin 7)} {d : Fin 7 → ℝ}
@@ -56,7 +56,7 @@ theorem Rim.op (H : Rim S R) : Rim (fun a b => S b a) R where
       exact ⟨H.head _ _ _ hac hab ▸ hc, fun hb => ha.2 (hcl b hb a hab)⟩)
     exact (Finset.mem_sdiff.1 (this hvR)).2 hv
 
-theorem Hill.op (h : Hill (fun a b => S b a) R d) : Hill S R d := by
+theorem UnimodalHeights.op (h : UnimodalHeights (fun a b => S b a) R d) : UnimodalHeights S R d := by
   obtain ⟨p, hp⟩ := h
   exact ⟨p, fun v hv hvp a ha c hc h1 h2 => (hp v hv hvp c hc a ha h2 h1).symm⟩
 
@@ -124,11 +124,11 @@ theorem Rim.other (H : Rim S R) {l v a c : Fin 7} (hh : ∀ w, w = l ∨ w = v �
   · exact Or.inl ha
 
 /-- The side `o i` is followed by a low corner `l₁`. -/
-theorem Rim.hill_low {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
+theorem Rim.unimodal_low {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
     (all : ∀ v, v = o ∨ v = i ∨ v = c ∨ (v = l₁ ∨ v = l₂) ∨ (v = u₁ ∨ v = u₂)) (ho : o ∈ R)
     (hoi : S o i) (hil : S i l₁) (pl : l₁ ∈ R → l₂ ∈ R → S l₁ l₂ ∨ S l₂ l₁)
     (pu : u₁ ∈ R → u₂ ∈ R → S u₁ u₂ ∨ S u₂ u₁) (h1 : d l₁ < d i) (h2 : d l₂ < d i) (h3 : d i < d o)
-    (h4 : d o < d c) (h5 : d c < d u₁) (h6 : d c < d u₂) (hu : d u₁ ≠ d u₂) : Hill S R d := by
+    (h4 : d o < d c) (h5 : d c < d u₁) (h6 : d c < d u₂) (hu : d u₁ ≠ d u₂) : UnimodalHeights S R d := by
   have hi := H.next_mem ho hoi
   have hl1 := H.next_mem hi hil
   obtain ⟨a, ha, hao⟩ := H.prev o ho
@@ -148,7 +148,7 @@ theorem Rim.hill_low {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
     · exact Or.inl (H.tail _ _ _ hoi h ▸ h3)
     · exact Or.inl (H.tail _ _ _ hil h ▸ h1)
     · exact H.other ho2 h h'
-  have low : a = l₁ ∨ a = l₂ → Hill S R d := by
+  have low : a = l₁ ∨ a = l₂ → UnimodalHeights S R d := by
     intro hl
     have hK : ∀ v ∈ R, v = o ∨ v = i ∨ v = l₁ ∨ v = l₂ := by
       have : R ⊆ {o, i, l₁, l₂} := by
@@ -173,7 +173,7 @@ theorem Rim.hill_low {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
       intro v hv
       simpa using this hv
     exact ⟨o, fun v hv hvo a' _ c' _ h h' => easy v ((hK v hv).resolve_left hvo) a' c' h h'⟩
-  have high : d o < d a → Hill S R d := by
+  have high : d o < d a → UnimodalHeights S R d := by
     intro hda
     have hc5 : ∀ a' c', S a' c → S c c' → (d c < d a' ∨ d c < d c') ∨ (u₁ ∉ R ∧ u₂ ∉ R) := by
       intro a' c' h h'
@@ -260,11 +260,11 @@ theorem Rim.hill_low {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
   · exact high (h ▸ h4.trans h6)
 
 /-- No low corner is on the rim. -/
-theorem Rim.hill_no_low {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
+theorem Rim.unimodal_no_low {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
     (all : ∀ v, v = o ∨ v = i ∨ v = c ∨ (v = l₁ ∨ v = l₂) ∨ (v = u₁ ∨ v = u₂)) (ho : o ∈ R)
     (hoi : S o i) (hl₁ : l₁ ∉ R) (hl₂ : l₂ ∉ R)
     (pu : u₁ ∈ R → u₂ ∈ R → S u₁ u₂ ∨ S u₂ u₁) (h3 : d i < d c)
-    (h4 : d o < d c) (h5 : d c < d u₁) (h6 : d c < d u₂) (hu : d u₁ ≠ d u₂) : Hill S R d := by
+    (h4 : d o < d c) (h5 : d c < d u₁) (h6 : d c < d u₂) (hu : d u₁ ≠ d u₂) : UnimodalHeights S R d := by
   have hi := H.next_mem ho hoi
   have ho' : ∀ a, S a o → d o < d a := by
     intro a h
@@ -344,11 +344,11 @@ theorem Rim.hill_no_low {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
     · exact absurd (Or.inr hv) hU
 
 /-- No high corner is on the rim, and the sides `c o` and `o i` do not have their lowest point at `o`. -/
-theorem Rim.hill_no_high {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
+theorem Rim.unimodal_no_high {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
     (all : ∀ v, v = o ∨ v = i ∨ v = c ∨ (v = l₁ ∨ v = l₂) ∨ (v = u₁ ∨ v = u₂))
     (hoi : S o i) (hco : S c o) (hu₁ : u₁ ∉ R) (hu₂ : u₂ ∉ R) (hl : d l₁ ≠ d l₂)
     (h1 : ∀ v, v = o ∨ v = i ∨ v = c → d l₁ < d v ∧ d l₂ < d v)
-    (hio : d i ≠ d o) (hc : d c ≠ d o) (hlow : d i < d o ∨ d c < d o) : Hill S R d := by
+    (hio : d i ≠ d o) (hc : d c ≠ d o) (hlow : d i < d o ∨ d c < d o) : UnimodalHeights S R d := by
   have low : ∀ v ∈ R, v = l₁ ∨ v = l₂ → ∀ a ∈ R, ∀ b ∈ R, S a v → S v b → d v < d a ∨ d v < d b := by
     have key : ∀ l v, (∀ w, w = o ∨ w = i ∨ w = c → d v < d w) → (∀ w ∈ R, (w = o ∨ w = i ∨ w = c) ∨
         w = l ∨ w = v) → ∀ a ∈ R, ∀ b ∈ R, S a v → S v b → d v < d a ∨ d v < d b := by
@@ -373,7 +373,7 @@ theorem Rim.hill_no_high {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
     · exact key l₂ v (fun w hw => (h1 w hw).1) fun w hw => (hR w hw).imp_right Or.symm
     · exact key l₁ v (fun w hw => (h1 w hw).2) hR
   have fin : ∀ p, (o ≠ p → d o < d c ∨ d o < d i) → (i ≠ p → d i < d o) → (c ≠ p → d c < d o) →
-      Hill S R d := by
+      UnimodalHeights S R d := by
     intro p h1 h2 h3
     refine ⟨p, fun v hv hvp a ha b hb h h' => ?_⟩
     rcases all v with rfl | rfl | rfl | hv' | rfl | rfl
@@ -390,10 +390,10 @@ theorem Rim.hill_no_high {o i c l₁ l₂ u₁ u₂ : Fin 7} (H : Rim S R)
   · exact fin i (fun _ => Or.inr h2) (fun h => absurd rfl h) fun _ => hlow.resolve_left h2.not_gt
 
 /-- The rim of a view along a plane perpendicular to the edge `jk`. -/
-theorem Rim.hill_edge {o j k a b : Fin 7} (H : Rim S R)
+theorem Rim.unimodal_edge {o j k a b : Fin 7} (H : Rim S R)
     (all : ∀ v ∈ R, v = o ∨ v = j ∨ v = k ∨ v = a ∨ v = b) (hkj : S k j)
     (ha : ∀ v ∈ R, S v a → v = j) (hb : ∀ v ∈ R, S b v → v = k)
-    (h1 : d o < d a) (h2 : d a < d j) (h3 : d j < d k) (h4 : d b ≠ d k) : Hill S R d := by
+    (h1 : d o < d a) (h2 : d a < d j) (h3 : d j < d k) (h4 : d b ≠ d k) : UnimodalHeights S R d := by
   have hoo : ∀ v ∈ R, d o < d v ∨ v = o ∨ v = b := by
     intro v hv
     rcases all v hv with rfl | rfl | rfl | rfl | rfl
@@ -435,11 +435,11 @@ section View
 
 variable {x : Fin 7 → ℝ³} {u : ℝ³}
 
-theorem exists_hill (hgen : ∀ a b c, a ≠ b → a ≠ c → b ≠ c →
+theorem exists_unimodal (hgen : ∀ a b c, a ≠ b → a ≠ c → b ≠ c →
       Minimality.det3 (x b - x a) (x c - x a) u ≠ 0) {a b : Fin 7} (h : IsSide x u a b) :
     ∃ R, Rim (IsSide x u) R ∧ a ∈ R ∧ b ∈ R ∧
-      (Hill (IsSide x u) R (fun v => ⟪x v, u⟫) → Minimality.HasInwardMotion (univ.image x)) ∧
-      (Hill (IsSide x u) R (fun v => -⟪x v, u⟫) → Minimality.HasInwardMotion (univ.image x)) := by
+      (UnimodalHeights (IsSide x u) R (fun v => ⟪x v, u⟫) → Minimality.HasInwardMotion (univ.image x)) ∧
+      (UnimodalHeights (IsSide x u) R (fun v => -⟪x v, u⟫) → Minimality.HasInwardMotion (univ.image x)) := by
   classical
   have hinj : Function.Injective x := by
     intro i j hij
@@ -462,7 +462,7 @@ theorem exists_hill (hgen : ∀ a b c, a ≠ b → a ≠ c → b ≠ c →
     have h4 := h2.2 c hc2 hc1
     rw [det3_flip] at h3
     linarith
-  have hill : ∀ d, Hill (IsSide x u) (univ.image l) d → ∃ p, ∀ i, i ≠ p →
+  have unimodal : ∀ d, UnimodalHeights (IsSide x u) (univ.image l) d → ∃ p, ∀ i, i ≠ p →
       d (l i) < d (l (i - 1)) ∨ d (l i) < d (l (i + 1)) := by
     rintro d ⟨p, hp⟩
     have key : ∀ i, l i ≠ p → d (l i) < d (l (i - 1)) ∨ d (l i) < d (l (i + 1)) := fun i hi =>
@@ -496,7 +496,7 @@ theorem exists_hill (hgen : ∀ a b c, a ≠ b → a ≠ c → b ≠ c →
     rw [h0] at h1
     exact h.head_unique h1 ▸ hmem _
   · intro hd
-    obtain ⟨p, hp⟩ := hill _ hd
+    obtain ⟨p, hp⟩ := unimodal _ hd
     refine hasInwardMotion_of_lexView _ u 0 0 hu hk (x ∘ l)
       (fun i => mem_image_of_mem x (mem_univ _)) (fun i j h1 h2 => Or.inl ?_) (fun y hy h i => Or.inl ?_)
       ⟨p, fun i hi => (hp i hi).imp (fun h => Or.inl ?_) (fun h => Or.inl ?_)⟩
@@ -506,7 +506,7 @@ theorem exists_hill (hgen : ∀ a b c, a ≠ b → a ≠ c → b ≠ c →
     · simpa [inner_sub_left] using h
     · simpa [inner_sub_left] using h
   · intro hd
-    obtain ⟨p, hp⟩ := hill _ hd
+    obtain ⟨p, hp⟩ := unimodal _ hd
     have flip : ∀ a b v, IsSide x u a b → v ≠ a → v ≠ b →
         0 < Minimality.det3 (x a - x b) (x v - x b) (-u) := by
       intro a b v h1 h2 h3

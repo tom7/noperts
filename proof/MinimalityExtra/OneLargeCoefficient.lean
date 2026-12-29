@@ -639,7 +639,7 @@ theorem model_pentagon (M : Model x q n c h T f g m) (hs : c 1 + c 2 < 1) (c0 : 
     exact T0.imp (fun h => by linarith) fun h => ⟨by linarith [h.1], by linarith [h.2]⟩
   have s62 : Side x u (-(x 0 - x 6)) 6 2 := side_rev (m26 (.inl (by rw [inner_neg_right]; linarith)) T0')
   have s16 : Side x u (-(x 0 - x 6)) 1 6 := side_rev (m61 (.inl (by rw [inner_neg_right]; linarith)) T0')
-  refine hill5 H.injective hu0 6 2 4 5 1 (by decide) s62 (m24 (.inl G2) (.inl F1)) (m45 (.inl M0) G0) (m51 (.inl G1) F2) s16 (by rw [sub_self, inner_zero_left]; exact p1) (fun _ k => ?_) fun k1 k2 => ?_
+  refine unimodal5 H.injective hu0 6 2 4 5 1 (by decide) s62 (m24 (.inl G2) (.inl F1)) (m45 (.inl M0) G0) (m51 (.inl G1) F2) s16 (by rw [sub_self, inner_zero_left]; exact p1) (fun _ k => ?_) fun k1 k2 => ?_
   · exact absurd k p2.not_ge
   · rcases p3 with k | k
     exacts [absurd k1 k.not_ge, absurd k2 k.not_ge]

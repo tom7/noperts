@@ -303,8 +303,8 @@ def covers : Nat → List Cb → Rg → Bool
 
 /-- `x l h`, `z l h`, `m l h` cut the box in the middle; `l` is for the smaller values. The leaves give a reason:
 * `gap`: `x - z < 1/2`.
-* `edge`: The view next to an edge has one hill.
-* `low`: The view in the plane of a face at the apex has one hill.
+* `edge`: The view next to an edge is unimodal.
+* `low`: The view in the plane of a face at the apex is unimodal.
 * `slide k`: In the view `p 0 + (k / 1024) p 1`, two sides of the shadow can slide along themselves.
 * `cubes`: The solids are similar to members of the family in the cubes. -/
 inductive Tree

@@ -11,7 +11,7 @@ its vertices need not even lie in a plane). The set of these `2 k` points is loc
 `Minimality.Type08Sp.C2.k20_truncPrism_gen` without extra points, for a generic direction of the tilt.
 
 Among the solids with the faces of a cube, these are the ones that can have neither a view with exactly one visible face nor a
-view with one hill.
+unimodal view.
 -/
 
 @[expose] public section

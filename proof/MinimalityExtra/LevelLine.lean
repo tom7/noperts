@@ -12,7 +12,7 @@ that is perpendicular to `rs` on the screen, so the main step (`hasInwardMotion_
 theorem on such turns, `Minimality.ScreenAxis.hasInwardMotion_of_screenAxis`. A small tilt of the view removes the
 ties and the case where the axis meets the edge (`hasInwardMotion`).
 
-A view with one hill has such a level (`exists_levelLine_of_oneHill`).
+A unimodal view has such a level (`exists_levelLine_of_unimodalOutline`).
 -/
 
 @[expose] public section
@@ -528,14 +528,14 @@ theorem hasInwardMotion_of_rim {k a : ℕ} {y : ℕ → ℝ³} (ha : 1 ≤ a) (h
       · exact Or.inr (Or.inr (Or.inr ⟨by rw [area_neg_view]; exact h1, by rw [n4]; linarith⟩))
       · exact Or.inr (Or.inr (Or.inl ⟨by rw [area_neg_view]; exact h1, by rw [n4]; linarith⟩))
 
-/-- **An outline with one hill has a level line.** The corners `y 0, y 1, …` of the outline, with period `k` and counterclockwise, become
+/-- **A unimodal outline has a level line.** The corners `y 0, y 1, …` of the outline, with period `k` and counterclockwise, become
 less deep from `y 0` to `y q`, and then deeper up to `y k = y 0`. No two corners on the two sides have the same depth. Then there
 are a corner `y p` and an edge that satisfy the hypotheses of `LevelLineOfRimIsLocallyRupert`, for the list that starts at `y p`.
 
 Raise a level from the deepest corner to the least deep one. It meets one edge on each side. At the start the two edges go apart, at the
 end they come together. When this changes, the level is at a corner, and this corner is the farthest one from the edge on the
 other side. -/
-theorem exists_levelLine_of_oneHill {k q : ℕ} {y : ℕ → ℝ³} (hq : 0 < q) (hqk : q < k) (hper : ∀ n, y (n + k) = y n)
+theorem exists_levelLine_of_unimodalOutline {k q : ℕ} {y : ℕ → ℝ³} (hq : 0 < q) (hqk : q < k) (hper : ∀ n, y (n + k) = y n)
     (hup : ∀ i j, i < j → j ≤ q → ⟪u, y i⟫ < ⟪u, y j⟫) (hdown : ∀ i j, q ≤ i → i < j → j ≤ k → ⟪u, y j⟫ < ⟪u, y i⟫)
     (hne : ∀ i j, 0 < i → i < q → q < j → j < k → ⟪u, y i⟫ ≠ ⟪u, y j⟫)
     (hbot : 0 < det3 (y 1 - y 0) (y (k - 1) - y 0) u) (htop : 0 < det3 (y (q + 1) - y q) (y (q - 1) - y q) u) :

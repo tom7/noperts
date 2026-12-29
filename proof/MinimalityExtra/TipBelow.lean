@@ -12,7 +12,7 @@ diagonal are less than `1`. If the solid is not locally Rupert, then no angle at
 - `Numbers`: the equations and inequalities between the coordinates and the values of the normals.
 - `Numbers.order5`, `Numbers.order6`: the order of `x 5`, `x 4`, `x 3` on the outline in the view along the edge to `x 0`.
 - `Solid.five`, `Solid.six_corners`: the views next to an edge at the tip in which the outline has five and six corners.
-- `Solid.no_acute`: Take the largest of the three products of the edges at the tip. If it is positive, then a view next to one of its two edges has one hill.
+- `Solid.no_acute`: Take the largest of the three products of the edges at the tip. If it is positive, then a view next to one of its two edges is unimodal.
 -/
 
 @[expose] public section

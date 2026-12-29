@@ -922,7 +922,7 @@ theorem face_values (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J
 
 /-- **The stopped wall.** `r` is the smaller of `φ`, where the view `b e - p + φ g` is perpendicular to the edge `36`, and `H - b s0`, where the face `016` is seen from the side. Then `0` is at
 least as high as `6` in the view `b e - p + r g`. The hypotheses about the metric are `z < 1`, that is, `2` is lower than `6` in the view along `36`.
-Why: Otherwise one of the outlines `5 0 4 6 3`, `0 4 3 6`, `0 1 6 3 4`, `0 5 3 6`, `0 5 4 3 6` has one hill or breaks a row of `PentagonalOutlineInequalities`. -/
+Why: Otherwise one of the outlines `5 0 4 6 3`, `0 4 3 6`, `0 1 6 3 4`, `0 5 3 6`, `0 5 4 3 6` is unimodal or breaks a row of `PentagonalOutlineInequalities`. -/
 theorem wall (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H s0 s1) (S38 : b * s0 < H + m) (hL : ¬ IsLocallyRupert (univ.image x))
     (z1 : ⟪x 2 - x 3, x 6 - x 3⟫ < ⟪x 6 - x 3, x 6 - x 3⟫) {φ : ℝ} (hφ : ⟪wv x b φ, x 6 - x 3⟫ = 0) : 0 ≤ ⟪wv x b (min φ (H - b * s0)), x 0 - x 6⟫ := by
   obtain ⟨a0, b0, m0, k0, i0, di, L0, Δ⟩ := W.pos

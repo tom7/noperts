@@ -7,7 +7,7 @@ public import MinimalityExtra.FacePlane
 # Two outlines of a solid, without lengths and angles
 
 * `convex_of_turns`: A closed path that turns left at each corner is a convex polygon, if it is reached from a convex polygon by a linear change of the view with left turns only.
-* `one_hill`: On a convex polygon, a linear function has one hill.
+* `unimodal_outline`: On a convex polygon, a linear function is unimodal.
 * `consecutiveCornersOfAnOutline`: The condition for one outline.
 * `twoOutlinesWithOppositeTurnsAreLocallyRupert`: Two outlines, for all linear images of the solid.
 * `bipyramidOverAFoldedPentagonIsLocallyRupert`: A family with five parameters. `member_faces` and `member_not_flat` are about one of its solids.
@@ -185,7 +185,7 @@ theorem convex_of_turns {k : ℕ} {P : Fin (k + 3) → ℝ³} {u y : ℝ³} (hu 
     rw [← c1, cv 1 (by omega)]; omega⟩
   simpa only [F, add_sub_cancel] using this
 
-/-! ### A linear function on a convex polygon has one hill -/
+/-! ### A linear function on a convex polygon is unimodal -/
 
 /-- The height along `u` is constant along `y`. At a corner `b` with the neighbors `a` and `c` of a convex polygon on the screen of `y`, `u` cannot be perpendicular to both sides. -/
 theorem not_level {u y a b c : ℝ³} (hu : u ≠ 0) (hy : ⟪u, y⟫ = 0) (h : D y a b c ≠ 0) (h1 : ⟪u, a - b⟫ = 0) (h2 : ⟪u, c - b⟫ = 0) : False := by
@@ -209,7 +209,7 @@ theorem heights {u y : ℝ³} (hy : ⟪u, y⟫ = 0) (a b c d : ℝ³) :
   linear_combination (-1 : ℝ) * (((a 1 - b 1) * (c 2 - b 2) - (a 2 - b 2) * (c 1 - b 1)) * (d 0 - b 0) + ((a 2 - b 2) * (c 0 - b 0) - (a 0 - b 0) * (c 2 - b 2)) * (d 1 - b 1) + ((a 0 - b 0) * (c 1 - b 1) - (a 1 - b 1) * (c 0 - b 0)) * (d 2 - b 2)) * hy
 
 /-- The closed path `P` is a convex polygon in the view `y`, and the height along `u` is constant along `y`. Then not every pair of neighbors misses a peak. -/
-theorem one_hill {k : ℕ} {P : Fin (k + 3) → ℝ³} {u y : ℝ³} (hu : u ≠ 0) (hy : ⟪u, y⟫ = 0)
+theorem unimodal_outline {k : ℕ} {P : Fin (k + 3) → ℝ³} {u y : ℝ³} (hu : u ≠ 0) (hy : ⟪u, y⟫ = 0)
     (hP : ∀ i j, j ≠ i → j ≠ i + 1 → 0 < D y (P i) (P (i + 1)) (P j))
     (H : ∀ p, ∃ i, i ≠ p ∧ i ≠ p + 1 ∧ ⟪u, P (i - 1)⟫ ≤ ⟪u, P i⟫ ∧ ⟪u, P (i + 1)⟫ ≤ ⟪u, P i⟫) : False := by
   have ne := fun i : Fin (k + 3) => index_ne (k := k + 2) (by omega) i
@@ -293,7 +293,7 @@ theorem nonneg (hr : Function.Injective r) (hL : ¬ IsLocallyRupert (univ.image 
   -- the view between `u` and `z` that is perpendicular to `u`
   have hy : ⟪u, (-⟪u, z⟫ * s) • u + (⟪u, u⟫ * s) • z⟫ = 0 := by
     rw [inner_add_right, real_inner_smul_right, real_inner_smul_right]; ring
-  refine one_hill (P := fun i => x (r i)) hu hy (convex_of_turns (u := s • u) (sides hr h) fun i => ?_) (peak (k := k + 2) (by omega) hr h hL)
+  refine unimodal_outline (P := fun i => x (r i)) hu hy (convex_of_turns (u := s • u) (sides hr h) fun i => ?_) (peak (k := k + 2) (by omega) hr h hL)
   have h1 := turn_pos hr h i
   have h2 := hz i
   rw [turn, D_turn] at h1 h2

@@ -12,7 +12,7 @@ Proofs of `BipyramidWithASideAcrossAPlaneIsLocallyRupert` and `RegularPentagonal
 - `low_false`, `high_false`: If the angles at `5` and `6` are at least 90 degrees, then `K` is not below `0` and `M` in all these views, and not above them. This holds in every real inner product space. `end_a`, `end_b`, `end_c`: The three ends of the set of views.
 - `quadrilateral`: These coordinates from the signs of four normals.
 - `angle`: The angles at `5` and `6`.
-- `level`, `same_case`: The two cases of `PentagonNextToAPerpendicularSideHasTwoHills` do not change on an interval of views.
+- `level`, `same_case`: The two cases of `PentagonNextToAPerpendicularSideHasTwoPeaks` do not change on an interval of views.
 - `Perp.isLocallyRupert`: The side is perpendicular to the plane.
 - `reg_along`: The regular bipyramid.
 -/

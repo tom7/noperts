@@ -14,7 +14,7 @@ public import MinimalityExtra.CubeNormalForm
 3. Suppose that `a₀` and `a₁` are parallel, and the solid is not a prism (`WP.parallel`). All views are perpendicular to the normal
    `q₁` of these faces, up to a small tilt that makes one of the two visible. Look almost along the edge `a₀b₁`. If the angle of `a₀`
    between `b₁` and `c₀` is acute, let `c₀` be visible (`WP.par_acute`), otherwise `b₁` and `c₀` (`WP.par_obtuse`). Of the two parallel
-   faces we may choose the visible one, and one choice gives one hill, unless the edge `b₀c₀` is parallel to `q₁`. The mirror image works
+   faces we may choose the visible one, and one choice is unimodal, unless the edge `b₀c₀` is parallel to `q₁`. The mirror image works
    unless `b₁c₁` is parallel to `q₁`. In the remaining case the solid is a right prism.
 -/
 

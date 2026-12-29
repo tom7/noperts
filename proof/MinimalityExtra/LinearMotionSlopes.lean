@@ -101,7 +101,7 @@ theorem isLocallyRupert_of_slopes (hS : Solid x) (F : Frame x d b e f g) (B : Be
 theorem isLocallyRupert_of_slopes' (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1 2 ≤ d 1) (h23 : b 2 3 ≤ d 2) (h3 : d 3 ≤ 1) (h3' : d 3 < 1 ∨ b 1 2 < d 1) (z1 : 1 < z)
     (H : Slopes d b z (velX x c1 c3 p) (velY x z c1 c2 c3 q)) : IsLocallyRupert (univ.image x) := by
   by_contra hN
-  have k := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_hill' hS F h12 h23 h3 h3' h)
+  have k := not_lt.1 fun h => hN (LevelOfACorner.isLocallyRupert_of_unimodal' hS F h12 h23 h3 h3' h)
   have k1 := pos_of_mul_pos_left ((mul_pos F.T.ci.d0 F.T.ck.b1).trans_le k) F.T.ck.b0.le
   exact hN (isLocallyRupert_of_slopes hS F (beyond_of_not hS F hN h12 h23 h3 z1) (by linarith) H)
 

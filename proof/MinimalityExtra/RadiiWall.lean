@@ -14,8 +14,8 @@ Proof of `BipyramidWithSplitRadiiIsLocallyRupert`. The ring is `0 1 2 3 4` and t
 The outline of a generic view next to this one is not listed. We only use the relation `Rim x w i j`: the side `i j` of the shadow goes from `i`
 to `j`, with all other points to the left. `C x w i` tells on which side of the line `56` the point `i` is, on the screen. A path of the outline enters `5`
 from the negative side and leaves it to the positive side, and conversely for `6` (`Rim.to5` etc.). The rest is combinatorial:
-* `hill_one`: `0`, `1`, `2` are on one side of the line `56` and `3`, `4` on the other. The tilt puts `0` above `5` and `6`.
-* `hill_two`: `0` is on one side, and `1`, `2`, `3`, `4` are on the other. The tilt puts `0` between `5` and `6`. Which of them is on top depends on
+* `unimodal_one`: `0`, `1`, `2` are on one side of the line `56` and `3`, `4` on the other. The tilt puts `0` above `5` and `6`.
+* `unimodal_two`: `0` is on one side, and `1`, `2`, `3`, `4` are on the other. The tilt puts `0` between `5` and `6`. Which of them is on top depends on
   the outline: `2 3` must not be a side of the outline in the wrong direction (`apex_choice`).
 In both cases at most one corner of the outline is higher than its two neighbors, for every generic view close to this tilt. So faces that are
 edge-on at the first view do no harm.
@@ -275,16 +275,16 @@ theorem alone {p q i : Fin 7} (h : Rim x w p 0) (h' : Rim x w 0 q) (hp : C x w p
     linarith [mul_pos T hi, mul_nonpos_of_nonneg_of_nonpos a1.le hp, mul_nonpos_of_nonneg_of_nonpos a3.le hq]
   exact not_rim_of_inside a1 a2 a3 z
 
-/-! ### One hill -/
+/-! ### Unimodality -/
 
 /-- At most one corner of the outline, `top`, is higher than both its neighbors. -/
-def Hill (x : Fin 7 → ℝ³) (w : ℝ³) (h : Fin 7 → ℝ) : Prop :=
+def UnimodalHeights (x : Fin 7 → ℝ³) (w : ℝ³) (h : Fin 7 → ℝ) : Prop :=
   ∃ top, ∀ a b c, Rim x w a b → Rim x w b c → b ≠ top → h b < h a ∨ h b < h c
 
 /-- Only `1` and `2` can be peaks, and they are neighbors. -/
-theorem hill_pair {h : Fin 7 → ℝ} (h12 : h 1 ≠ h 2)
+theorem unimodal_pair {h : Fin 7 → ℝ} (h12 : h 1 ≠ h 2)
     (adj : ∀ y z, Rim x w 1 y → Rim x w 2 z → Rim x w 1 2 ∨ Rim x w 2 1)
-    (o : ∀ a b c, Rim x w a b → Rim x w b c → b ≠ 1 → b ≠ 2 → h b < h a ∨ h b < h c) : Hill x w h := by
+    (o : ∀ a b c, Rim x w a b → Rim x w b c → b ≠ 1 → b ≠ 2 → h b < h a ∨ h b < h c) : UnimodalHeights x w h := by
   by_cases r1 : ∃ y, Rim x w 1 y
   swap
   · exact ⟨2, fun a b c p q hb => o a b c p q (by rintro rfl; exact r1 ⟨_, q⟩) hb⟩
@@ -327,9 +327,9 @@ theorem low_no_peak {h : Fin 7 → ℝ} (low : ∀ i, i ≠ 3 → i ≠ 4 → h 
     · exact .inr (low c (fun h => ac (a3.trans h.symm)) bc.symm).2
     · exact .inl (low a a3 ab).2
 
-theorem hill_one (H : ∀ f ∈ bfs, Face x f) (hx : Function.Injective x) (hg : A x w 1 2 5 ≠ 0 ∧ A x w 1 2 6 ≠ 0) {h : Fin 7 → ℝ}
+theorem unimodal_one (H : ∀ f ∈ bfs, Face x f) (hx : Function.Injective x) (hg : A x w 1 2 5 ≠ 0 ∧ A x w 1 2 6 ≠ 0) {h : Fin 7 → ℝ}
     (h12 : h 1 ≠ h 2) (c0 : 0 < C x w 0) (c1 : 0 < C x w 1) (c2 : 0 < C x w 2) (c3 : C x w 3 < 0) (c4 : C x w 4 < 0)
-    (h1 : h 0 < h 1) (h2 : h 0 < h 2) (h5 : h 5 < h 0) (h6 : h 6 < h 0) (low : ∀ i, i ≠ 3 → i ≠ 4 → h 3 < h i ∧ h 4 < h i) : Hill x w h := by
+    (h1 : h 0 < h 1) (h2 : h 0 < h 2) (h5 : h 5 < h 0) (h6 : h 6 < h 0) (low : ∀ i, i ≠ 3 → i ≠ 4 → h 3 < h i ∧ h 4 < h i) : UnimodalHeights x w h := by
   have pos : ∀ i, 0 < C x w i → i = 0 ∨ i = 1 ∨ i = 2 := by
     refine seven ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> intro h
     · simp
@@ -369,7 +369,7 @@ theorem hill_one (H : ∀ f ∈ bfs, Face x f) (hx : Function.Injective x) (hg :
     · rintro rfl; exact al 1 c1 (by decide) _ q
     · rintro rfl; exact al 2 c2 (by decide) _ q
   · push Not at h0
-    refine hill_pair h12 (fun y z => adjacent H hx hg (mul_pos c1 c2)) fun a b c p q b1 b2 => ?_
+    refine unimodal_pair h12 (fun y z => adjacent H hx hg (mul_pos c1 c2)) fun a b c p q b1 b2 => ?_
     by_cases b0 : b = 0
     · subst b0
       by_contra hn
@@ -378,11 +378,11 @@ theorem hill_one (H : ∀ f ∈ bfs, Face x f) (hx : Function.Injective x) (hg :
       exacts [not_lt.2 hn.1 h, not_lt.2 hn.2 h]
     · exact o a b c p q b0 b1 b2
 
-theorem hill_two (H : ∀ f ∈ bfs, Face x f) (hx : Function.Injective x) (hg : A x w 1 2 5 ≠ 0 ∧ A x w 1 2 6 ≠ 0) {h : Fin 7 → ℝ}
+theorem unimodal_two (H : ∀ f ∈ bfs, Face x f) (hx : Function.Injective x) (hg : A x w 1 2 5 ≠ 0 ∧ A x w 1 2 6 ≠ 0) {h : Fin 7 → ℝ}
     (next : ∀ i j, Rim x w i j → ∃ k, Rim x w j k)
     (h12 : h 1 ≠ h 2) (c0 : 0 < C x w 0) (c1 : C x w 1 < 0) (c2 : C x w 2 < 0) (c3 : C x w 3 < 0) (c4 : C x w 4 < 0)
     (h23 : ¬ Rim x w 2 3) (h1 : h 5 < h 1) (h2 : h 5 < h 2) (h5 : h 0 < h 5) (h6 : h 6 < h 0)
-    (low : ∀ i, i ≠ 3 → i ≠ 4 → h 3 < h i ∧ h 4 < h i) : Hill x w h := by
+    (low : ∀ i, i ≠ 3 → i ≠ 4 → h 3 < h i ∧ h 4 < h i) : UnimodalHeights x w h := by
   have pos : ∀ i, 0 < C x w i → i = 0 := by
     refine seven ?_ ?_ ?_ ?_ ?_ ?_ ?_ <;> intro h
     · rfl
@@ -465,7 +465,7 @@ theorem hill_two (H : ∀ f ∈ bfs, Face x f) (hx : Function.Injective x) (hg :
       have b5 : b' ≠ 5 := by rintro rfl; exact s12.2.2 (b.pred_unique (five a p))
       exact o a b' c p q hb b5 (by rintro rfl; exact no1 _ q) (by rintro rfl; exact no2 _ q)
   · push Not at bad
-    refine hill_pair h12 (fun y z => adjacent H hx hg (mul_pos_of_neg_of_neg c1 c2)) fun a b c p q b1 b2 => ?_
+    refine unimodal_pair h12 (fun y z => adjacent H hx hg (mul_pos_of_neg_of_neg c1 c2)) fun a b c p q b1 b2 => ?_
     by_cases b0 : b = 0
     · subst b0
       left
@@ -524,8 +524,8 @@ theorem next_of_generic (hx : Function.Injective x) (hg : ∀ i j k, i ≠ j →
   obtain ⟨k, -, rfl⟩ := mem_image.1 hz.2.1
   exact ⟨k, (rimEdge_iff hx _ _).1 hz⟩
 
-theorem motion_of_hill (hx : Function.Injective x) {s : ℝ} (hs : s = 1 ∨ s = -1) (hg : ∀ i j k, i ≠ j → i ≠ k → j ≠ k → A x w i j k ≠ 0)
-    (hh : Hill x (s • w) fun i => ⟪x i, w⟫) : Minimality.HasInwardMotion (univ.image x) := by
+theorem motion_of_unimodal (hx : Function.Injective x) {s : ℝ} (hs : s = 1 ∨ s = -1) (hg : ∀ i j k, i ≠ j → i ≠ k → j ≠ k → A x w i j k ≠ 0)
+    (hh : UnimodalHeights x (s • w) fun i => ⟪x i, w⟫) : Minimality.HasInwardMotion (univ.image x) := by
   obtain ⟨top, ht⟩ := hh
   have hg' := generic_image (generic_smul hs hg)
   have hw : w ≠ 0 := by
@@ -629,7 +629,7 @@ theorem Plane.case_one {u : ℝ³} {s : ℝ} (P : Plane x u s) (c1 : 0 < s * C x
     (c4 : s * C x u 4 < 0) : Minimality.HasInwardMotion (univ.image x) := by
   obtain ⟨w, g, pos, neg, h12, h06, -, h05, up, low⟩ := P.view 0 1
   have g' := generic_smul P.sign g
-  exact motion_of_hill P.inj P.sign g (hill_one P.faces P.inj ⟨g' _ _ _ (by decide) (by decide) (by decide), g' _ _ _ (by decide) (by decide) (by decide)⟩ h12
+  exact motion_of_unimodal P.inj P.sign g (unimodal_one P.faces P.inj ⟨g' _ _ _ (by decide) (by decide) (by decide), g' _ _ _ (by decide) (by decide) (by decide)⟩ h12
     (pos _ _ _ P.c0) (pos _ _ _ c1) (pos _ _ _ c2) (neg _ _ _ c3) (neg _ _ _ c4) (up 0 (by simp)).1 (up 0 (by simp)).2
     (h05 one_pos) (h06 one_pos) low)
 
@@ -638,7 +638,7 @@ theorem Plane.case_two {u : ℝ³} {s : ℝ} (P : Plane x u s) (c1 : s * C x u 1
     (c4 : s * C x u 4 < 0) (h : s * A x u 2 3 5 < 0 ∨ s * A x u 2 3 6 < 0) : Minimality.HasInwardMotion (univ.image x) := by
   obtain ⟨w, g, pos, neg, h12, h06, h05, -, up, low⟩ := P.view 2 1
   have g' := generic_smul P.sign g
-  refine motion_of_hill P.inj P.sign g (hill_two P.faces P.inj ⟨g' _ _ _ (by decide) (by decide) (by decide), g' _ _ _ (by decide) (by decide) (by decide)⟩
+  refine motion_of_unimodal P.inj P.sign g (unimodal_two P.faces P.inj ⟨g' _ _ _ (by decide) (by decide) (by decide), g' _ _ _ (by decide) (by decide) (by decide)⟩
     (next_of_generic P.inj g') h12 (pos _ _ _ P.c0) (neg _ _ _ c1) (neg _ _ _ c2) (neg _ _ _ c3) (neg _ _ _ c4) (fun r => ?_)
     (up 5 (by simp)).1 (up 5 (by simp)).2 (h05 one_lt_two) (h06 one_pos) low)
   rcases h with h | h

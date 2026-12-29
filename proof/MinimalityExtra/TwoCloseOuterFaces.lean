@@ -615,7 +615,7 @@ theorem isLocallyRupert_of_two (hS : Solid x) (F : Frame x d b e f g) (h12 : b 1
       exact absurd (FaceParallelToABaseEdge.isLocallyRupert_of_parallel F.T.rot.rot hS.injective e (Or.inr (by linarith))) hN
     · exact h
   have ta1 : ta < 1 := lt_of_mul_lt_mul_left (a := d 2) (by linarith) d2.le
-  have hF := not_lt.1 fun h => hN (isLocallyRupert_of_hill' hS F h12 h23 h3.le (Or.inl h3) h)
+  have hF := not_lt.1 fun h => hN (isLocallyRupert_of_unimodal' hS F h12 h23 h3.le (Or.inl h3) h)
   have R2 : d 1 < 1 → (1 - d 3 / b 3 2) * (d 2 + b 3 2) < b 2 1 - b 3 1 := fun h => not_le.1 fun g => hN (similar_231 hS F h23 h g)
   have S := exists_turn F h21
   have one : d 1 < 1 ∨ d 2 < 1 := by

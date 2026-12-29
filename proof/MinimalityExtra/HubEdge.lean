@@ -551,7 +551,7 @@ theorem Hub.views (H : Hub x) :
   have hd : ∀ i j, ⟪x j - x i, u⟫ = ⟪x j, u⟫ - ⟪x i, u⟫ := fun i j => inner_sub_left _ _ _
   refine ⟨IsSide x u, fun a b v => Minimality.det3 (x b - x a) (x v - x a) u, fun v => ⟪x v, u⟫, ?_, ?_, ?_,
     hgen, fun a b => Iff.rfl, fun a b v => det3_flip _ _ _ _, fun a b c v s h1 h2 h3 =>
-    not_isSide_of_inside h1 h2 h3, fun a b h => exists_hill hgen h, fun h01 => ?_, fun h01 => ?_⟩
+    not_isSide_of_inside h1 h2 h3, fun a b h => exists_unimodal hgen h, fun h01 => ?_, fun h01 => ?_⟩
   · intro a b v hl
     refine (hu (Sum.inl (a, b, v))).2 ?_
     simp only [← det_vec] at hl

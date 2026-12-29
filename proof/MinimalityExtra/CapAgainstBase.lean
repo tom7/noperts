@@ -9,7 +9,7 @@ The last part of `OuterFacesOfTricappedNoperts`. The notation is that of `Minima
 `i`, `j`, `k`. We assume `d j < b j k` (or `d j ≤ b j k`), and look next to the direction `x j - x k`.
 
 * `tilt_side_kp`, `tilt_side_p0`: The sides of the outline at the cap `p`. In `Inside` the corner `j` is in the triangle `0ik`; here it may also be in the triangle `0kp`.
-* `tilt_quad`, `tilt_pent`: One hill, for the outlines `i k p 0` and `i k p 0 r`.
+* `tilt_quad`, `tilt_pent`: Unimodality, for the outlines `i k p 0` and `i k p 0 r`.
 * `tilt_false`: If the cap `p` is lower than the hub in the tilted views, then the solid is locally Rupert. The view is given by the direction `a` in which `j` moves away from `k`.
 * `inner_cap_nonneg`, `cap_angle`: The angle between the cap `p` and the side `kj`, and the case in which this is a right angle.
 -/
@@ -106,7 +106,7 @@ theorem tilt_side_p0 (B : 0 < b i j * β + b i k) (Xi : b i j * α < d i) (Xj : 
   · exact lt_of H.cj.D0 mq (by linarith only [t3, t4])
   · exact lt_of H.ck.D0 mr (by linarith only [hc])
 
-/-! ### One hill -/
+/-! ### Unimodality -/
 
 /-- The outline `i k p 0`. The corner `k` and the cap `p` are not peaks. -/
 theorem tilt_quad (h1 : α + β < 1) (h2 : d j * (1 - α - β) < 1) (h3 : 0 < α + d i * (1 - α - β)) (b0 : 0 < β) (Xi : b i j * α < d i) (Xj : d j * α < b j i)

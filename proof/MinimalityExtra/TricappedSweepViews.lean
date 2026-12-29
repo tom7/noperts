@@ -12,7 +12,7 @@ public import MinimalityExtra.PairOfOutlines
 The faces that are visible in the views `w - j y + R z`, the rims, and what follows from them.
 
 * `openings`: the four kinds of views between `Rs` and the end of the sweep can be opened.
-* `two_hills`: after the wall `Rb` the views with `W` on the rim can be opened.
+* `has_two_peaks`: after the wall `Rb` the views with `W` on the rim can be opened.
 * `gM`: the inequality from the quadrilateral `0`, `6`, `3`, `5`.
 * `limit`: a limit of views with the outline `r` has a nonnegative product with each vector whose turns have the right signs.
 -/
@@ -194,7 +194,7 @@ theorem four_pos (F : Frame x d b e f g) (r : Rows x d b) (N : 0 < ht x j R 3) (
 
 /-! ### The outlines -/
 
-theorem hill {k : ℕ} (hk : 2 ≤ k) {l : Fin (k + 1) → Fin 7} (inj : Function.Injective l) (hu : u ≠ 0) (s : ∀ i, Side x u (l i) (l (i + 1))) (p : Fin (k + 1))
+theorem unimodal {k : ℕ} (hk : 2 ≤ k) {l : Fin (k + 1) → Fin 7} (inj : Function.Injective l) (hu : u ≠ 0) (s : ∀ i, Side x u (l i) (l (i + 1))) (p : Fin (k + 1))
     (hp : ∀ i, i ≠ p → i ≠ p + 1 → ⟪x (l i), u⟫ < ⟪x (l (i - 1)), u⟫ ∨ ⟪x (l i), u⟫ < ⟪x (l (i + 1)), u⟫) : IsLocallyRupert (univ.image x) :=
   LeverPentagon.locallyRupert_of_outline hk inj ⟨hu, s⟩ p hp
 
@@ -210,7 +210,7 @@ theorem openings (hS : Solid x) (F : Frame x d b e f g) (S : Shape d b) (r : Row
   refine ⟨fun R s h1 hb h0 hc G => ?_, fun R s h1 hb h0 hc G W => ?_, fun R s h1 hb h0 hc G X => ?_, fun R s h1 hb h0 hc G => ?_⟩
   all_goals obtain ⟨K, C⟩ := V R s hb
   all_goals have N4 := four_pos F r G.N G.T G.X
-  · refine hill (u := sv x j R) (k := 4) (l := ![0, 4, 1, 3, 5]) (by norm_num) (by decide) (sv_ne (R := R) F j0.ne') (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := sv x j R) (k := 4) (l := ![0, 4, 1, 3, 5]) (by norm_num) (by decide) (sv_ne (R := R) F j0.ne') (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge (C.f024 h0) K.b014 0 4, edge (C.f124 hc) K.b014 4 1, edge K.f123 K.b136 1 3, edge K.f235 (C.b035 hb) 3 5,
         edge (C.f025 h1) (C.b035 hb) 5 0]
@@ -279,13 +279,13 @@ theorem openings (hS : Solid x) (F : Frame x d b e f g) (S : Shape d b) (r : Row
     · exact mono W
     · exact mul_pos (inv_pos.2 R0') G.N
     · exact mono G.E
-  · refine hill (u := sv x j R) (k := 5) (l := ![0, 4, 2, 1, 3, 5]) (by norm_num) (by decide) (sv_ne (R := R) F j0.ne') (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := sv x j R) (k := 5) (l := ![0, 4, 2, 1, 3, 5]) (by norm_num) (by decide) (sv_ne (R := R) F j0.ne') (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge (C.f024 h0) K.b014 0 4, edge (C.f024 h0) (C.b124 hc) 4 2, edge K.f123 (C.b124 hc) 2 1, edge K.f123 K.b136 1 3,
         edge K.f235 (C.b035 hb) 3 5, edge (C.f025 h1) (C.b035 hb) 5 0]
     · fin_cases i
       exacts [Or.inr (lower_hub N4), absurd rfl i1, absurd rfl i2, Or.inl (lower X), Or.inl (lower G.T), Or.inl (lower G.E)]
-  · refine hill (u := sv x j R) (k := 4) (l := ![0, 2, 1, 3, 5]) (by norm_num) (by decide) (sv_ne (R := R) F j0.ne') (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := sv x j R) (k := 4) (l := ![0, 2, 1, 3, 5]) (by norm_num) (by decide) (sv_ne (R := R) F j0.ne') (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge (C.f025 h1) (C.b024 h0) 0 2, edge K.f123 (C.b124 hc) 2 1, edge K.f123 K.b136 1 3, edge K.f235 (C.b035 hb) 3 5,
         edge (C.f025 h1) (C.b035 hb) 5 0]
@@ -293,20 +293,20 @@ theorem openings (hS : Solid x) (F : Frame x d b e f g) (S : Shape d b) (r : Row
       exacts [Or.inr (lower_hub (G.N.trans G.X)), absurd rfl i1, absurd rfl i2, Or.inl (lower G.T), Or.inl (lower G.E)]
 
 /-- After the wall `Rb`, in the two views with `4` on the rim. -/
-theorem two_hills (hS : Solid x) (F : Frame x d b e f g) (S : Shape d b) (r : Rows x d b) (hj : d 2 < j) (s : Rs d b j < R)
+theorem has_two_peaks (hS : Solid x) (F : Frame x d b e f g) (S : Shape d b) (r : Rows x d b) (hj : d 2 < j) (s : Rs d b j < R)
     (u2 : R * d 2 < j * b 2 1) (hb : Rb d b j < R) (T : ht x j R 3 < ht x j R 1) (m0 : 0 < ht x j R 2) (W0 : 0 < ht x j R 4)
     (h : R < R0 d b j ∧ Rc d j < R ∧ ht x j R 1 < ht x j R 2 ∨ R0 d b j < R ∧ R < Rc d j ∧ R < R1 d b j ∧ ht x j R 1 < ht x j R 4) : IsLocallyRupert
         (univ.image x) := by
   have j0 : 0 < j := (zero_lt_one.trans_le S.h2).trans hj
   obtain ⟨K, C⟩ := sweep_faces hS F S r hj s u2
   rcases h with ⟨h0, hc, h12⟩ | ⟨h0, hc, h1, h14⟩
-  · refine hill (u := sv x j R) (k := 4) (l := ![0, 4, 2, 1, 3]) (by norm_num) (by decide) (sv_ne (R := R) F j0.ne') (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := sv x j R) (k := 4) (l := ![0, 4, 2, 1, 3]) (by norm_num) (by decide) (sv_ne (R := R) F j0.ne') (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge (C.f024 h0) K.b014 0 4, edge (C.f024 h0) (C.b124 hc) 4 2, edge K.f123 (C.b124 hc) 2 1, edge K.f123 K.b136 1 3,
         edge (C.f035 hb) K.b036 3 0]
     · fin_cases i
       exacts [Or.inr (lower_hub W0), absurd rfl i1, absurd rfl i2, Or.inl (lower h12), Or.inl (lower T)]
-  · refine hill (u := sv x j R) (k := 4) (l := ![0, 2, 4, 1, 3]) (by norm_num) (by decide) (sv_ne (R := R) F j0.ne') (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := sv x j R) (k := 4) (l := ![0, 2, 4, 1, 3]) (by norm_num) (by decide) (sv_ne (R := R) F j0.ne') (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge (C.f025 h1) (C.b024 h0) 0 2, edge (C.f124 hc) (C.b024 h0) 2 4, edge (C.f124 hc) K.b014 4 1, edge K.f123 K.b136 1 3,
         edge (C.f035 hb) K.b036 3 0]

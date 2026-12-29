@@ -114,8 +114,8 @@ theorem leverAlongAnEdge_of_anyDirection (H : LeverInAnyDirectionIsLocallyRupert
   rw [neg_neg, neg_neg] at this
   exact (hm u this).le
 
-/-- If no diagonal of a quadrilateral is above the other one, then the heights have one hill. -/
-theorem hill_of_not_apart {y : Fin 4 → ℝ³} {m : ℝ³} (k : ¬ ReciprocalViews.Apart (y 0) (y 1) (y 2) (y 3) m) :
+/-- If no diagonal of a quadrilateral is above the other one, then the heights are unimodal. -/
+theorem unimodal_of_not_apart {y : Fin 4 → ℝ³} {m : ℝ³} (k : ¬ ReciprocalViews.Apart (y 0) (y 1) (y 2) (y 3) m) :
     ∃ p, ∀ i, i ≠ p → i ≠ p + 1 → ⟪m, y i⟫ < ⟪m, y (i - 1)⟫ ∨ ⟪m, y i⟫ < ⟪m, y (i + 1)⟫ := by
   simp only [ReciprocalViews.Apart, max_le_iff, le_min_iff, not_or, not_and_or, not_le, real_inner_comm m] at k
   have k1 : (⟪m, y 0⟫ < ⟪m, y 3⟫ ∨ ⟪m, y 0⟫ < ⟪m, y 1⟫) ∨ (⟪m, y 2⟫ < ⟪m, y 1⟫ ∨ ⟪m, y 2⟫ < ⟪m, y 3⟫) := by tauto
@@ -133,7 +133,7 @@ theorem reciprocalViews_of_anyDirection (H : LeverInAnyDirectionIsLocallyRupert)
   refine H n x v hv.ne_zero fun m m0 hm => ?_
   have mu := hm u hu
   obtain ⟨r, hr, ho, ⟨y, hy, z, hz, t, ht, e⟩, p, hp, q, hq, s, hs, k⟩ := hv
-  refine ⟨1, r, hr, subset_closure ho, hill_of_not_apart (y := fun i => x (r i)) fun A => ?_⟩
+  refine ⟨1, r, hr, subset_closure ho, unimodal_of_not_apart (y := fun i => x (r i)) fun A => ?_⟩
   have down : ⟪p - q, m⟫ < 0 := by
     rw [k, real_inner_smul_left, inner_neg_left, real_inner_comm]
     linarith [mul_pos hs mu]

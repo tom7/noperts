@@ -7,7 +7,7 @@ public import MinimalityExtra.QuadrilateralTwoSides
 # Depths that change like a linear function on the screen
 
 Look at a solid along `u`. If the depth changes along each side of the shadow in the same sense as some linear function on the screen, then the
-rim has one hill: Let `y` be a vertex of the rim that is higher than its neighbors `x` and `z`. Then the linear function is greater at
+rim is unimodal: Let `y` be a vertex of the rim that is higher than its neighbors `x` and `z`. Then the linear function is greater at
 `y` than at `x` and `z`. All other vertices are in the angle at `y`, and so `y` is the maximum of the linear function. There is
 only one such point.
 
@@ -87,7 +87,7 @@ theorem _root_.Minimality.EdgeShadow.RimEdge.isEdge {V : Finset ℝ³} {w x y : 
   · simp only [Minimality.det3_expand, PiLp.sub_apply]; ring
   · rw [e]; linarith [h z hz h1 h2]
 
-/-- **The rim has one hill.** Only the edges of the solid over the sides of the shadow need the condition. The screen function is `⟪n, u⟫ ⟪u, x⟫ - ⟪u, u⟫ ⟪n, x⟫`, which is zero at `x = u`. It depends
+/-- **The rim is unimodal.** Only the edges of the solid over the sides of the shadow need the condition. The screen function is `⟪n, u⟫ ⟪u, x⟫ - ⟪u, u⟫ ⟪n, x⟫`, which is zero at `x = u`. It depends
 continuously on `u`, and so the condition survives a small change of the view. -/
 theorem hasInwardMotion {V : Finset ℝ³} {n u : ℝ³}
     (hline : ∀ x ∈ V, ∀ y ∈ V, ∀ z ∈ V, x ≠ y → x ≠ z → y ≠ z → Minimality.cross (y - x) (z - x) ≠ 0)

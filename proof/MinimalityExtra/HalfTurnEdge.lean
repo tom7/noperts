@@ -9,9 +9,9 @@ The solid has the vertices `v = h n`, `t, t' = ±e₁ + ta n`, `m, m' = ±e₂ +
 where the axis `n` of the half-turn is a unit vector perpendicular to `e₁` and `e₂`. Look along the edge `dm`. If `1 ≤ y`,
 the shadow is a quadrilateral with the corners `d = m`, `d'`, `m'`, `t`. The other vertices `v` and `t'` are
 strictly inside (`EdgeData.hidden_v`, `EdgeData.hidden_t'`). No metric quantity occurs in this statement.
-So the view has one hill unless `t` and `d'` are both above `m` and `m'` (`EdgeData.isLocallyRupert_of_edge`).
+So the view is unimodal unless `t` and `d'` are both above `m` and `m'` (`EdgeData.isLocallyRupert_of_edge`).
 
-This covers the case in which the view `N` along the normal of the plane `d m t'` has two hills
+This covers the case in which the view `N` along the normal of the plane `d m t'` has two peaks
 because `v`, `m'`, `t` are corners of its rim in this order (`EdgeData.isLocallyRupert_of_pattern`). There the shift
 `(A, B)` of `N` satisfies `(ta - mu) A < 1` and `(ta - mu) B ≤ 1`, while `A p + B q = mu`. Here
 `p = x K - (y - 1) g` and `q = (y - 1) L - x g`. Hence `mu (ta - mu) < p + |q|`, and this says that `t` is
@@ -91,7 +91,7 @@ theorem not_level (hmu : 0 < mu) (hS : 0 < 1 + x - y) (hdet : 0 < K * L - g * g)
     linear_combination (ta + (ta - mu) * y) * a1 - (mu + (ta - mu) * x) * b1
   linarith only [hT1, h3, h4]
 
-/-! ### The view `N` when the view along `dm` has two hills -/
+/-! ### The view `N` when the view along `dm` has two peaks -/
 
 /-- If `t` is at least as high as `m` and `m'` (this is the inequality `h`), and `d'` is above `m'` in the view along `dm`, then `m'` is
 below the plane `d m t'`. -/

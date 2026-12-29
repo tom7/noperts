@@ -7,7 +7,7 @@ public import MinimalityExtra.LexView
 
 Points `a`, `b`, `c` in the mirror plane and two mirror pairs, over the points `q` and `p` of that
 plane. The shadow along the normal is the quadrilateral `q a b c`, with `p` inside. If its angle at
-`a` or `c` is acute, a view close to the normal has one hill. Otherwise one of four views inside the
+`a` or `c` is acute, a view close to the normal is unimodal. Otherwise one of four views inside the
 mirror plane does: perpendicular to `ab` or `bc`, or along one of them.
 -/
 

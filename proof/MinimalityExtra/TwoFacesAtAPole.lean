@@ -11,7 +11,7 @@ Proofs of `TwoFacesAtAPoleWithAnIntervalIsLocallyRupert`, `TwoFacesAtAPoleIsLoca
 
 - `outline_quad`, `rises`: next to the common direction `W` of the two faces, the outline is `P, A, Q, D`, and `P Q` is in front.
 - `outline_pent`: next to the edge from `A` to `P`, the outline is `B, C, D, E` with `P` or with `A`.
-- `one_hill`: one of these two pentagons has one hill.
+- `unimodal_outline`: one of these two pentagons is unimodal.
 - `locallyRupert_of_ends`: it is enough to look at the two ends of the interval.
 -/
 
@@ -211,21 +211,21 @@ theorem closure_A (L : Dual A D W) (H : Shape m n r l t k u v h) : -A ∈ closur
 /-! ### The heights -/
 
 /-- Outside one side of the pentagon, each corner has a higher neighbor. The heights are given in the order of the corners. -/
-def OneHill (V : Fin 5 → ℝ) : Prop := ∃ p, ∀ i, i ≠ p → i ≠ p + 1 → V i < V (i - 1) ∨ V i < V (i + 1)
+def UnimodalOutline (V : Fin 5 → ℝ) : Prop := ∃ p, ∀ i, i ≠ p → i ≠ p + 1 → V i < V (i - 1) ∨ V i < V (i + 1)
 
-theorem hill0 {a b c d e : ℝ} (h2 : c < b) (h3 : d < c) (h4 : e < a) : OneHill ![a, b, c, d, e] :=
+theorem unimodal0 {a b c d e : ℝ} (h2 : c < b) (h3 : d < c) (h4 : e < a) : UnimodalOutline ![a, b, c, d, e] :=
   ⟨0, LeverPentagon.fin5 (fun h => absurd rfl h) (fun _ h => absurd rfl h) (fun _ _ => .inl h2) (fun _ _ => .inl h3) fun _ _ => .inr h4⟩
 
-theorem hill1 {a b c d e : ℝ} (h0 : a < b) (h3 : d < c) (h4 : e < d ∨ e < a) : OneHill ![a, b, c, d, e] :=
+theorem unimodal1 {a b c d e : ℝ} (h0 : a < b) (h3 : d < c) (h4 : e < d ∨ e < a) : UnimodalOutline ![a, b, c, d, e] :=
   ⟨1, LeverPentagon.fin5 (fun _ _ => .inr h0) (fun h => absurd rfl h) (fun _ h => absurd rfl h) (fun _ _ => .inl h3) fun _ _ => h4⟩
 
-theorem hill2 {a b c d e : ℝ} (h0 : a < b) (h1 : b < c) (h4 : e < d) : OneHill ![a, b, c, d, e] :=
+theorem unimodal2 {a b c d e : ℝ} (h0 : a < b) (h1 : b < c) (h4 : e < d) : UnimodalOutline ![a, b, c, d, e] :=
   ⟨2, LeverPentagon.fin5 (fun _ _ => .inr h0) (fun _ _ => .inr h1) (fun h => absurd rfl h) (fun _ h => absurd rfl h) fun _ _ => .inl h4⟩
 
-/-- One of the two pentagons has one hill. The heights of `A`, `D`, `W` are `-a`, `y`, `z`. -/
-theorem one_hill (H : Shape m n r l t k u v h) (F : ∀ X, 0 ≤ X → X ≤ m → l + t + k * X ≤ 1 → 0 < r * (l + k * X) + (1 - t) * ((1 - n) * X - m)) {a y z : ℝ}
+/-- One of the two pentagons is unimodal. The heights of `A`, `D`, `W` are `-a`, `y`, `z`. -/
+theorem unimodal_outline (H : Shape m n r l t k u v h) (F : ∀ X, 0 ≤ X → X ≤ m → l + t + k * X ≤ 1 → 0 < r * (l + k * X) + (1 - t) * ((1 - n) * X - m)) {a y z : ℝ}
     (a0 : 0 < a) (z0 : 0 ≤ z) :
-    OneHill ![0, z - m * a, r * y + n * z, y, -(l * a) + t * y - k * z] ∨ OneHill ![-a, z - m * a, r * y + n * z, y, -(l * a) + t * y - k * z] := by
+    UnimodalOutline ![0, z - m * a, r * y + n * z, y, -(l * a) + t * y - k * z] ∨ UnimodalOutline ![-a, z - m * a, r * y + n * z, y, -(l * a) + t * y - k * z] := by
   have n0 := H.n0
   have t1 := H.t1
   obtain ⟨m0, m1, r0, r1, nr, l0, t0, k0, -, -, -, -, -, -, -⟩ := H
@@ -237,8 +237,8 @@ theorem one_hill (H : Shape m n r l t k u v h) (F : ∀ X, 0 ≤ X → X ≤ m �
   rcases le_or_gt 0 y with y0 | y0
   · have ED : -(l * a) + t * y - k * z < y := by linarith [mul_nonneg (sub_pos.2 t1).le y0]
     rcases lt_or_ge y (r * y + n * z) with c | c
-    · exact .inr (hill1 AB c (.inl ED))
-    · refine .inr (hill2 AB ?_ ED)
+    · exact .inr (unimodal1 AB c (.inl ED))
+    · refine .inr (unimodal2 AB ?_ ED)
       rcases le_or_gt 1 n with n1 | n1
       · linarith [mul_nonneg (sub_nonneg.2 n1) z0, mul_nonneg r0.le y0]
       · by_contra g
@@ -247,13 +247,13 @@ theorem one_hill (H : Shape m n r l t k u v h) (F : ∀ X, 0 ≤ X → X ≤ m �
   · have DC : y < r * y + n * z := by linarith [mul_neg_of_pos_of_neg (sub_pos.2 r1) y0]
     have EP : -(l * a) + t * y - k * z < 0 := by linarith [mul_neg_of_pos_of_neg t0 y0]
     by_cases g1 : 0 < z - m * a
-    · exact .inl (hill1 g1 DC (.inr EP))
+    · exact .inl (unimodal1 g1 DC (.inr EP))
     by_cases g2 : r * y + n * z < z - m * a
-    · exact .inl (hill0 g2 DC EP)
+    · exact .inl (unimodal0 g2 DC EP)
     by_cases g3 : -(l * a) + t * y - k * z < y
-    · exact .inr (hill1 AB DC (.inl g3))
+    · exact .inr (unimodal1 AB DC (.inl g3))
     by_cases g4 : -(l * a) + t * y - k * z < -a
-    · exact .inr (hill1 AB DC (.inr g4))
+    · exact .inr (unimodal1 AB DC (.inr g4))
     exfalso
     rw [not_lt] at g1 g2 g3 g4
     have s1 := mul_nonneg (sub_pos.2 t1).le (sub_nonneg.2 g4)
@@ -280,7 +280,7 @@ theorem locallyRupert (L : Dual A D W) (H : Shape m n r l t k u v h)
     exact ge_of_tendsto c ((rises L H).mono fun ε h => (hw _ h).le)
   rw [inner_neg_right] at w0
   have V := fun j => inner_points (m := m) (n := n) (r := r) (l := l) (t := t) (k := k) (u := u) (v := v) (h := h) (w := w) (A := A) (D := D) (W := W) rfl rfl rfl j
-  rcases one_hill H F (y := ⟪w, D⟫) w0 z0 with ⟨p, hp⟩ | ⟨p, hp⟩
+  rcases unimodal_outline H F (y := ⟪w, D⟫) w0 z0 with ⟨p, hp⟩ | ⟨p, hp⟩
   · refine ⟨2, _, by decide, closure_P L H, p, fun i i1 i2 => ?_⟩
     have e : ∀ i, ⟪w, twoFacesAtAPole A D W m n r l t k u v h ((![0, 2, 3, 4, 5] : Fin 5 → Fin 7) i)⟫ =
         (![0, ⟪w, W⟫ - m * -⟪w, A⟫, r * ⟪w, D⟫ + n * ⟪w, W⟫, ⟪w, D⟫, -(l * -⟪w, A⟫) + t * ⟪w, D⟫ - k * ⟪w, W⟫] : Fin 5 → ℝ) i := by

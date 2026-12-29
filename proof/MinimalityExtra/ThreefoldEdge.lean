@@ -1,7 +1,7 @@
 module
 
 public import MinimalityExtra
-public import MinimalityExtra.OneHill
+public import MinimalityExtra.UnimodalOutline
 public import MinimalityExtra.ThreefoldAcute
 
 /-!
@@ -9,7 +9,7 @@ public import MinimalityExtra.ThreefoldAcute
 
 `cap x z p` has the apex `0`, the vertices `p 0`, `p 1`, `p 2` and the vertices `w k = z p k + x (p i + p j)`. Its faces, for `0 < z < x` and
 `1 < 2 x + z`, are the triangles `0, p i, p j`, the triangles `p i, p j, w k`, the triangles `p i, w j, w k`, and `w 0, w 1, w 2`.
-We look along the edge from `p 0` to `w 2`, that is along `u = (x - 1) p 0 + x p 1 + z p 2`. There is a view next to `u` with one hill, and so
+We look along the edge from `p 0` to `w 2`, that is along `u = (x - 1) p 0 + x p 1 + z p 2`. There is a view next to `u` that is unimodal, and so
 the solid is locally Rupert, in two cases (`isLocallyRupert_cap_edge`):
 
 * `1 ≤ x`;
@@ -85,7 +85,7 @@ theorem inner_comb {g : ℝ} {p : Fin 3 → ℝ³} (hp : Sym g p) (c d : Fin 3 �
     h21, ht, dt]
   ring
 
-/-! ## Edges of the solid and one hill -/
+/-! ## Edges of the solid and unimodality -/
 
 /-- The linear function `f` has the value `κ` at the vertices in `I`, and is smaller at the others. -/
 def Supp (x z : ℝ) (f : Fin 3 → ℝ) (κ : ℝ) (I : Finset (Fin 7)) : Prop :=
@@ -115,8 +115,8 @@ theorem Supp.isEdge {x z κ κ' : ℝ} {a b : Fin 7} {f g : Fin 3 → ℝ} {I J 
 def Rim (u v f g : Fin 3 → ℝ) : Prop :=
   (0 < dt f u ∨ dt f u = 0 ∧ 0 < dt f v) ∧ (dt g u < 0 ∨ dt g u = 0 ∧ dt g v < 0)
 
-/-- `oneHillNextToAViewIsLocallyRupert` in coordinates, for a basis of positive orientation. Only the neighbors `r 0`, `r 1` may be peaks. -/
-theorem one_hill {a : ℝ³} {s x z g : ℝ} {p : Fin 3 → ℝ³} (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2))
+/-- `unimodalOutlineNextToAViewIsLocallyRupert` in coordinates, for a basis of positive orientation. Only the neighbors `r 0`, `r 1` may be peaks. -/
+theorem unimodal_outline {a : ℝ³} {s x z g : ℝ} {p : Fin 3 → ℝ³} (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2))
     (hcv : Function.Injective (cv x z)) (u v : Fin 3 → ℝ)
     {k : ℕ} (hk : 4 ≤ k) (r : ZMod k → Fin 7) (hinj : Function.Injective r) (F G : ZMod k → Fin 3 → ℝ)
     (hE : ∀ i, IsEdge x z (r i) (r (i + 1)) (F i) (G i)) (hR : ∀ i, Rim u v (F i) (G i)) (hu : ∃ i j, ht g (cv x z i) u < ht g (cv x z j) u)
@@ -154,7 +154,7 @@ theorem one_hill {a : ℝ³} {s x z g : ℝ} {p : Fin 3 → ℝ³} (hs : 0 < s) 
     rcases hh i h.1 h.2 with h3 | h3
     · exact absurd (hle _ _ h1) (not_le.2 h3)
     · exact absurd (hle _ _ h2) (not_le.2 h3)
-  refine oneHillNextToAViewIsLocallyRupert _ (comb p u) (comb p v) k (fun i => a + s • cap x z p (r i)) (fun i => dual p (F i))
+  refine unimodalOutlineNextToAViewIsLocallyRupert _ (comb p u) (comb p v) k (fun i => a + s • cap x z p (r i)) (fun i => dual p (F i))
     (fun i => dual p (G i)) ?_ hk ?_ ?_ ?_ ?_ ?_ ?_
   · intro h
     obtain ⟨i, j, h1⟩ := hu
@@ -316,15 +316,15 @@ section Outlines
 
 variable {a : ℝ³} {s x z g : ℝ} {p : Fin 3 → ℝ³}
 
-/-- `one_hill` for an outline with four corners. -/
-theorem one_hill4 (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H : Shape x z) (u v : Fin 3 → ℝ)
+/-- `unimodal_outline` for an outline with four corners. -/
+theorem unimodal_outline4 (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H : Shape x z) (u v : Fin 3 → ℝ)
     (r : Fin 4 → Fin 7) (hr : Function.Injective r) {f0 g0 f1 g1 f2 g2 f3 g3 : Fin 3 → ℝ}
     (e0 : IsEdge x z (r 0) (r 1) f0 g0) (e1 : IsEdge x z (r 1) (r 2) f1 g1) (e2 : IsEdge x z (r 2) (r 3) f2 g2)
     (e3 : IsEdge x z (r 3) (r 0) f3 g3) (r0 : Rim u v f0 g0) (r1 : Rim u v f1 g1) (r2 : Rim u v f2 g2) (r3 : Rim u v f3 g3)
     (h2 : ht g (cv x z (r 2)) u < ht g (cv x z (r 1)) u)
     (h3 : ht g (cv x z (r 3)) u < ht g (cv x z (r 2)) u ∨ ht g (cv x z (r 3)) u < ht g (cv x z (r 0)) u) :
     IsLocallyRupert (Finset.univ.image fun i => a + s • cap x z p i) := by
-  refine one_hill (k := 4) hs hp hD (cv_injective H.hz H.hzx) u v le_rfl r hr (![f0, f1, f2, f3] : Fin 4 → _) (![g0, g1, g2, g3] : Fin 4 → _)
+  refine unimodal_outline (k := 4) hs hp hD (cv_injective H.hz H.hzx) u v le_rfl r hr (![f0, f1, f2, f3] : Fin 4 → _) (![g0, g1, g2, g3] : Fin 4 → _)
     ?_ ?_ ⟨_, _, h2⟩ ?_
   · intro i; fin_cases i
     exacts [e0, e1, e2, e3]
@@ -333,8 +333,8 @@ theorem one_hill4 (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) 
   · intro i i0 i1; fin_cases i
     exacts [absurd rfl i0, absurd rfl i1, Or.inl h2, h3]
 
-/-- `one_hill` for an outline with five corners. -/
-theorem one_hill5 (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H : Shape x z) (u v : Fin 3 → ℝ)
+/-- `unimodal_outline` for an outline with five corners. -/
+theorem unimodal_outline5 (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H : Shape x z) (u v : Fin 3 → ℝ)
     (r : Fin 5 → Fin 7) (hr : Function.Injective r) {f0 g0 f1 g1 f2 g2 f3 g3 f4 g4 : Fin 3 → ℝ}
     (e0 : IsEdge x z (r 0) (r 1) f0 g0) (e1 : IsEdge x z (r 1) (r 2) f1 g1) (e2 : IsEdge x z (r 2) (r 3) f2 g2)
     (e3 : IsEdge x z (r 3) (r 4) f3 g3) (e4 : IsEdge x z (r 4) (r 0) f4 g4)
@@ -343,7 +343,7 @@ theorem one_hill5 (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) 
     (h3 : ht g (cv x z (r 3)) u < ht g (cv x z (r 2)) u ∨ ht g (cv x z (r 3)) u < ht g (cv x z (r 4)) u)
     (h4 : ht g (cv x z (r 4)) u < ht g (cv x z (r 0)) u) :
     IsLocallyRupert (Finset.univ.image fun i => a + s • cap x z p i) := by
-  refine one_hill (k := 5) hs hp hD (cv_injective H.hz H.hzx) u v (by norm_num) r hr (![f0, f1, f2, f3, f4] : Fin 5 → _)
+  refine unimodal_outline (k := 5) hs hp hD (cv_injective H.hz H.hzx) u v (by norm_num) r hr (![f0, f1, f2, f3, f4] : Fin 5 → _)
     (![g0, g1, g2, g3, g4] : Fin 5 → _) ?_ ?_ ⟨_, _, h2⟩ ?_
   · intro i; fin_cases i
     exacts [e0, e1, e2, e3, e4]
@@ -373,7 +373,7 @@ theorem of_rise (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H
   have hm := H.hm
   have hd := sub_pos.2 H.hzx
   have hk : 0 < (z - x + 1) * (2 * x + z - 1) := mul_pos (by linarith) hn
-  refine one_hill5 hs hp hD H ![x - 1, x, z] ![-1, 0, 0] ![6, 2, 0, 3, 5] (by decide) H.e62 H.e20 H.e03 H.e35 H.e56
+  refine unimodal_outline5 hs hp hD H ![x - 1, x, z] ![-1, 0, 0] ![6, 2, 0, 3, 5] (by decide) H.e62 H.e20 H.e03 H.e35 H.e56
     ⟨by sgn, by sgn⟩ ⟨?_, by sgn⟩ ⟨?_, by sgn⟩ ⟨by sgn, by sgn⟩ ⟨by sgn, by sgn⟩ ?_ (Or.inr ?_) ?_
   · rcases hx1.lt_or_eq with h | rfl <;> sgn
   · rcases hx1.lt_or_eq with h | rfl <;> sgn
@@ -396,7 +396,7 @@ theorem of_long (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H
   have hn := H.hn
   have hm := H.hm
   have hd := sub_pos.2 H.hzx
-  refine one_hill4 hs hp hD H ![x - 1, x, z] ![-1, 0, 0] ![6, 2, 3, 5] (by decide) H.e62 H.e23 H.e35 H.e56
+  refine unimodal_outline4 hs hp hD H ![x - 1, x, z] ![-1, 0, 0] ![6, 2, 3, 5] (by decide) H.e62 H.e23 H.e35 H.e56
     ⟨by sgn, by sgn⟩ ⟨?_, by sgn⟩ ⟨?_, by sgn⟩ ⟨by sgn, by sgn⟩ ?_ (Or.inr ?_)
   · rcases h.lt_or_eq with h | rfl
     · have hk : 0 < (z - x + 1) * (2 * x + z - 1) := mul_pos (by linarith) hn
@@ -422,7 +422,7 @@ theorem of_longer (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) 
   have hm := H.hm
   have hd := sub_pos.2 H.hzx
   have hk : 0 < (x - z - 1) * (2 * x + z - 1) := mul_pos (by linarith) hn
-  refine one_hill4 hs hp hD H ![x - 1, x, z] ![1, 0, 0] ![2, 4, 5, 1] (by decide) H.e24 H.e45 H.e51 H.e12
+  refine unimodal_outline4 hs hp hD H ![x - 1, x, z] ![1, 0, 0] ![2, 4, 5, 1] (by decide) H.e24 H.e45 H.e51 H.e12
     ⟨by sgn, by sgn⟩ ⟨by sgn, by sgn⟩ ⟨by sgn, by sgn⟩ ⟨by sgn, by sgn⟩ ?_ (Or.inr ?_)
   · change ht g (cv x z 5) _ < ht g (cv x z 4) _
     hts
@@ -451,7 +451,7 @@ theorem of_one (hs : 0 < s) (hp : Sym g p) (hD : 0 < det3 (p 0) (p 1) (p 2)) (H 
   have ht3 : z * t < t := by nlinarith only [hz1, ht0]
   have hzz := mul_pos hz hz1
   have hzd' : z * d < d := by nlinarith only [hz, hz1, hd]
-  refine one_hill5 hs hp hD H ![t, 1, z + d] 0 ![6, 2, 3, 5, 1] (by decide) H.e62 H.e23 H.e35 H.e51 H.e16
+  refine unimodal_outline5 hs hp hD H ![t, 1, z + d] 0 ![6, 2, 3, 5, 1] (by decide) H.e62 H.e23 H.e35 H.e51 H.e16
     ⟨Or.inl ?_, Or.inl ?_⟩ ⟨Or.inl ?_, Or.inl ?_⟩ ⟨Or.inl ?_, Or.inl ?_⟩ ⟨Or.inl ?_, Or.inl ?_⟩ ⟨Or.inl ?_, Or.inl ?_⟩ ?_ (Or.inl ?_) ?_
   any_goals
     simp only [dt_mk]

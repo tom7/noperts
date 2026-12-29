@@ -273,49 +273,49 @@ theorem rows (hS : Solid x) (F : Frame x d b e f g) (S : Sizes d b) (hN : ¬ IsL
     linarith
   exact ⟨My, Mz, Mzy, Mm, Lm⟩
 
-/-- **The outlines.** The faces that do not change, and the three that may. In each of the eight cases there is one hill. -/
+/-- **The outlines.** The faces that do not change, and the three that may. In each of the eight cases the view is unimodal. -/
 theorem outlines (hu : u ≠ 0) (f123 : Front x {1, 2, 3} u) (p035 : Front x {0, 3, 5} u) (p025 : Front x {0, 2, 5} u)
     (n016 : Back x {0, 1, 6} u) (n024 : Back x {0, 2, 4} u) (n014 : Back x {0, 1, 4} u) (s36 : Front x {0, 3, 6} u ∨ Back x {0, 3, 6} u)
     (s136 : Front x {1, 3, 6} u ∨ Back x {1, 3, 6} u) (s124 : Front x {1, 2, 4} u ∨ Back x {1, 2, 4} u)
     (h2 : ⟪x 2, u⟫ < ⟪x 0, u⟫) (h6 : ⟪x 0, u⟫ < ⟪x 6, u⟫) (h3 : ⟪x 0, u⟫ < ⟪x 3, u⟫) (h13 : ⟪x 1, u⟫ < ⟪x 3, u⟫) (h16 : ⟪x 1, u⟫ < ⟪x 6, u⟫)
     (h4 : ⟪x 4, u⟫ < ⟪x 1, u⟫ ∨ ⟪x 4, u⟫ < ⟪x 2, u⟫) : IsLocallyRupert (univ.image x) := by
   rcases s36 with s36 | s36 <;> rcases s136 with s136 | s136 <;> rcases s124 with s124 | s124
-  · refine hill (u := u) (k := 4) (l := ![0, 6, 1, 4, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := u) (k := 4) (l := ![0, 6, 1, 4, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge s36 n016 0 6, edge s136 n016 6 1, edge s124 n014 1 4, edge s124 n024 4 2, edge p025 n024 2 0]
     · fin_cases i
       exacts [Or.inr h6, absurd rfl i1, absurd rfl i2, h4, Or.inr h2]
-  · refine hill (u := u) (k := 3) (l := ![0, 6, 1, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := u) (k := 3) (l := ![0, 6, 1, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge s36 n016 0 6, edge s136 n016 6 1, edge f123 s124 1 2, edge p025 n024 2 0]
     · fin_cases i
       exacts [Or.inr h6, absurd rfl i1, absurd rfl i2, Or.inr h2]
-  · refine hill (u := u) (k := 5) (l := ![0, 6, 3, 1, 4, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := u) (k := 5) (l := ![0, 6, 3, 1, 4, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge s36 n016 0 6, edge s36 s136 6 3, edge f123 s136 3 1, edge s124 n014 1 4, edge s124 n024 4 2, edge p025 n024 2 0]
     · fin_cases i
       exacts [Or.inr h6, absurd rfl i1, absurd rfl i2, Or.inl h13, h4, Or.inr h2]
-  · refine hill (u := u) (k := 4) (l := ![0, 6, 3, 1, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := u) (k := 4) (l := ![0, 6, 3, 1, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge s36 n016 0 6, edge s36 s136 6 3, edge f123 s136 3 1, edge f123 s124 1 2, edge p025 n024 2 0]
     · fin_cases i
       exacts [Or.inr h6, absurd rfl i1, absurd rfl i2, Or.inl h13, Or.inr h2]
-  · refine hill (u := u) (k := 5) (l := ![0, 3, 6, 1, 4, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := u) (k := 5) (l := ![0, 3, 6, 1, 4, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge p035 s36 0 3, edge s136 s36 3 6, edge s136 n016 6 1, edge s124 n014 1 4, edge s124 n024 4 2, edge p025 n024 2 0]
     · fin_cases i
       exacts [Or.inr h3, absurd rfl i1, absurd rfl i2, Or.inl h16, h4, Or.inr h2]
-  · refine hill (u := u) (k := 4) (l := ![0, 3, 6, 1, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := u) (k := 4) (l := ![0, 3, 6, 1, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge p035 s36 0 3, edge s136 s36 3 6, edge s136 n016 6 1, edge f123 s124 1 2, edge p025 n024 2 0]
     · fin_cases i
       exacts [Or.inr h3, absurd rfl i1, absurd rfl i2, Or.inl h16, Or.inr h2]
-  · refine hill (u := u) (k := 4) (l := ![0, 3, 1, 4, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := u) (k := 4) (l := ![0, 3, 1, 4, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge p035 s36 0 3, edge f123 s136 3 1, edge s124 n014 1 4, edge s124 n024 4 2, edge p025 n024 2 0]
     · fin_cases i
       exacts [Or.inr h3, absurd rfl i1, absurd rfl i2, h4, Or.inr h2]
-  · refine hill (u := u) (k := 3) (l := ![0, 3, 1, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
+  · refine unimodal (u := u) (k := 3) (l := ![0, 3, 1, 2]) (by norm_num) (by decide) hu (fun i => ?_) 1 (fun i i1 i2 => ?_)
     · fin_cases i
       exacts [edge p035 s36 0 3, edge f123 s136 3 1, edge f123 s124 1 2, edge p025 n024 2 0]
     · fin_cases i

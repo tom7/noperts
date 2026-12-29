@@ -12,7 +12,7 @@ points `o + r • f + h • z`, with `r > 0`.
 
 * `levelSlopesForTwoFacesIsLocallyRupert`: Views close to the direction `e + a z` in the first plane, along which the shadow of the
   first face covers the second one from end to end. The lower end of the first face and the side at its higher end give a level line (`core`).
-* `oneHillForTwoFacesIsLocallyRupert`: Views close to `e + a z` with one hill (`oneHill`).
+* `unimodalOutlineForTwoFacesIsLocallyRupert`: Views close to `e + a z` that are unimodal (`unimodalOutline`).
 * `twoDisjointFacesThatContainAllVerticesIsLocallyRupert`: At the slope where both faces have the same upper end, one of the two applies.
 -/
 
@@ -468,7 +468,7 @@ theorem peak_lt {V : Finset ℝ³} {w l x y t v : ℝ³} (hgen : ∀ x ∈ V, �
   rw [e]; simp only [Minimality.det3_expand, PiLp.smul_apply, smul_eq_mul]; ring
 
 open Minimality.EdgeShadow in
-theorem oneHill {i α β : ℝ³} (hV : ConvexIndependent ℝ ((↑) : V → ℝ³)) (hcard : 3 ≤ V.card) (hi : i ∈ V)
+theorem unimodalOutline {i α β : ℝ³} (hV : ConvexIndependent ℝ ((↑) : V → ℝ³)) (hcard : 3 ≤ V.card) (hi : i ∈ V)
     (hc : ∀ v ∈ V, ⟪β, v - o⟫ = 0 ∧ 0 ≤ ⟪α, v - o⟫ ∨ ⟪α, v - o⟫ = 0 ∧ 0 ≤ ⟪β, v - o⟫) (hα : 0 < ⟪α, u⟫) (hβ : 0 < ⟪β, u⟫)
     (h : ∀ q ∈ V, ⟪α, q - o⟫ = 0 → ⟪α, u⟫ * ⟪u, q - o⟫ < ⟪α, u⟫ * ⟪u, i - o⟫ - ⟪u, u⟫ * ⟪α, i - o⟫) : Minimality.HasInwardMotion V := by
   classical
@@ -548,7 +548,7 @@ theorem oneHill {i α β : ℝ³} (hV : ConvexIndependent ℝ ((↑) : V → ℝ
     have hiy : i ≠ y := by rintro rfl; exact lt_irrefl _ h2
     exact lt_asymm h2 (peak α la aw la0 la1 (fun v hv => by rcases hc v hv with a | a <;> linarith [a.1, a.2]) x y z hxy hyz hxz sx sz hy i hi hiy)
 
-theorem _root_.MinimalityExtra.oneHillForTwoFacesIsLocallyRupert : OneHillForTwoFacesIsLocallyRupert := by
+theorem _root_.MinimalityExtra.unimodalOutlineForTwoFacesIsLocallyRupert : UnimodalOutlineForTwoFacesIsLocallyRupert := by
   intro F G o e f z i r h a hV hcard hD cF cG hi hin
   obtain ⟨α, β, γ, ⟨a1, a2, a3⟩, ⟨b1, b2, b3⟩, -, -⟩ := exists_dual hD
   have vF : ∀ p ∈ F, ⟪α, p - o⟫ = r p ∧ ⟪β, p - o⟫ = 0 := fun p hp => by
@@ -567,7 +567,7 @@ theorem _root_.MinimalityExtra.oneHillForTwoFacesIsLocallyRupert : OneHillForTwo
     (eventually_all_finset G).2 fun q hq => ev (p := fun l => ⟪w l, q - o⟫) (q := fun l => ⟪w l, i - o⟫ - r i * ⟪w l, w l⟫)
       (by simp only [hw]; fun_prop) (by simp only [hw]; fun_prop) (by simp only [w0]; exact hin q hq)
   obtain ⟨l, hl, hl0⟩ := (E.and self_mem_nhdsWithin).exists
-  refine (oneHill (o := o) (u := w l) (α := α) (β := β) hV hcard (mem_union_left _ hi) (fun v hv => ?_) (by rw [wα]; exact one_pos)
+  refine (unimodalOutline (o := o) (u := w l) (α := α) (β := β) hV hcard (mem_union_left _ hi) (fun v hv => ?_) (by rw [wα]; exact one_pos)
     (by rw [wβ]; exact hl0) fun q hq h0 => ?_).isLocallyRupert
   · rcases mem_union.1 hv with hv | hv
     · exact Or.inl ⟨(vF v hv).2, by rw [(vF v hv).1]; exact (cF v hv).2.le⟩
@@ -660,14 +660,14 @@ theorem _root_.MinimalityExtra.twoDisjointFacesThatContainAllVerticesIsLocallyRu
     have h3 := y3 _ (le_max_left x3 x4)
     have h4 := y4 _ (le_max_right x3 x4)
     exact mem_range_of_exists_le_of_exists_ge cs ⟨max x3 x4, by linarith⟩ ⟨min x1 x2, by linarith⟩
-  -- one hill
-  have hill : ∀ (F G : Finset ℝ³) (e f : ℝ³) (t : ℝ), ConvexIndependent ℝ ((↑) : ↥(F ∪ G) → ℝ³) → 3 ≤ (F ∪ G).card → det3 e f z ≠ 0 →
+  -- unimodal
+  have unimodal : ∀ (F G : Finset ℝ³) (e f : ℝ³) (t : ℝ), ConvexIndependent ℝ ((↑) : ↥(F ∪ G) → ℝ³) → 3 ≤ (F ∪ G).card → det3 e f z ≠ 0 →
       ⟪e, e⟫ = 1 → ⟪e, z⟫ = 0 → ⟪z, e⟫ = 0 → ⟪z, f⟫ = 0 →
       (∀ p ∈ F, p = o + r p • e + h p • z ∧ 0 < r p) → (∀ q ∈ G, q = o + r q • f + h q • z ∧ 0 < r q) →
       (∃ p ∈ F, h p - t * r p = b) → (∀ q ∈ G, h q + t * r q ≤ b) → 0 ≤ t → ⟪e, f⟫ < t ^ 2 → IsLocallyRupert (F ∪ G) := by
     intro F G e f t hV hcard hD he hez hze hzf cF cG hi hq ht hkt
     obtain ⟨i, hi, hib⟩ := hi
-    refine oneHillForTwoFacesIsLocallyRupert F G o e f z i r h t hV hcard hD cF cG hi fun q hq' => ?_
+    refine unimodalOutlineForTwoFacesIsLocallyRupert F G o e f z i r h t hV hcard hD cF cG hi fun q hq' => ?_
     rw [inn e f t q hzf hez (cG q hq').1, inn e e t i hze hez (cF i hi).1, he]
     have e1 : ⟪e + t • z, e + t • z⟫ = 1 + t ^ 2 := by
       simp only [inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right, he, hez, hze, hz]; ring
@@ -685,9 +685,9 @@ theorem _root_.MinimalityExtra.twoDisjointFacesThatContainAllVerticesIsLocallyRu
   have hsGb : sG b = -sF b := by linarith
   rcases lt_or_ge ⟪e, f⟫ (sF b ^ 2) with hkt | hkt
   · rcases le_total 0 (sF b) with ht | ht
-    · exact hill F G e f (sF b) hV hcard hD he hez hze hzf cF cG tF (fun q hq => by have := uG q hq; rw [hsGb] at this; linarith) ht hkt
+    · exact unimodal F G e f (sF b) hV hcard hD he hez hze hzf cF cG tF (fun q hq => by have := uG q hq; rw [hsGb] at this; linarith) ht hkt
     · rw [union_comm]
-      exact hill G F f e (sG b) hV' (by rwa [union_comm]) hD' hf hfz hzf hze cG cF tG
+      exact unimodal G F f e (sG b) hV' (by rwa [union_comm]) hD' hf hfz hzf hze cG cF tG
         (fun q hq => by have := uF q hq; rw [hsGb]; linarith) (by linarith) (by rw [hfe, hsGb, neg_sq]; exact hkt)
   · -- both faces are deeper than the other one, seen along their own planes
     have hts : |sF b| ≤ s := abs_le_of_sq_le_sq (hkt.trans' le_rfl |>.trans hk) hs

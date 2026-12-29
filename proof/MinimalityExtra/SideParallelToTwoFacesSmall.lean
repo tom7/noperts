@@ -135,9 +135,9 @@ structure Path (x : Fin 7 → ℝ³) (s : ℝ) (v : ℝ³) (a b c d e : Fin 7) :
   ld : Low x v c d e
   le : Low x v d e a
 
-/-- Such an outline next to the view `u` has only one hill: of the two other corners, which are
+/-- Such an outline next to the view `u` has only one peak: of the two other corners, which are
 neighbors, one is higher than the other after a small change of the view. -/
-theorem hill (H : Bip x s 5 6 U V) {a b c d e : Fin 7} {L : List ℝ³} (hL : ∀ N ∈ L, Pos u y N)
+theorem unimodal (H : Bip x s 5 6 U V) {a b c d e : Fin 7} {L : List ℝ³} (hL : ∀ N ∈ L, Pos u y N)
     (P : ∀ v, (∀ N ∈ L, 0 < ⟪N, v⟫) → Path x s v a b c d e) (L0 : L ≠ [])
     (hn : Function.Injective ![a, b, c, d, e] := by decide) :
     IsLocallyRupert (univ.image x) := by
@@ -403,7 +403,7 @@ theorem Cross.not_between (W : Cross x U V t α β) (hL : ¬ IsLocallyRupert (un
     ⟨by rw [inner_neg_left, a, neg_zero], by rw [inner_neg_left]; exact neg_pos.2 b⟩
   have high : ∀ N : ℝ³, 0 < ⟪x 2 - x 3, N⟫ → Pos (x 2 - x 3) (x 5 - x 6) N := fun N a =>
     .inl (by rwa [real_inner_comm])
-  refine hL (hill H (u := x 2 - x 3) (y := x 5 - x 6) (a := 6) (b := 2) (c := 3) (d := 5) (e := 0)
+  refine hL (unimodal H (u := x 2 - x 3) (y := x 5 - x 6) (a := 6) (b := 2) (c := 3) (d := 5) (e := 0)
     (L := [U 1, -U 3, -U 4, V 0, V 1, -V 3] ++ [U 0, U 2, -V 2, -V 4, x 2 - x 3, x 0 - x 5,
       x 6 - x 0]) ?_ (fun v h => ?_) (by simp))
   · refine List.forall_mem_append.2 ⟨W.far _, ?_⟩
@@ -452,7 +452,7 @@ theorem Cross.tiltR (W : Cross x U V t α β) (H : Bip x s 5 6 U V) (α1 : α �
     (hy : y = -(m • (x 5 - M) + n • (x 6 - M)))
     (l1 : Pos (x 2 - x 3) y (x 0 - x 6)) (l2 : Pos (x 2 - x 3) y (x 5 - x 3))
     (l3 : Pos (x 2 - x 3) y (x 1 - x 5)) : IsLocallyRupert (univ.image x) := by
-  refine hill H (u := x 2 - x 3) (y := y) (a := 1) (b := 0) (c := 6) (d := 3) (e := 5)
+  refine unimodal H (u := x 2 - x 3) (y := y) (a := 1) (b := 0) (c := 6) (d := 3) (e := 5)
     (L := [U 1, -U 3, -U 4, V 0, V 1, -V 3] ++ ([-U 0, U 2, V 2, -V 4] ++ [x 0 - x 6,
       x 5 - x 3, x 1 - x 5])) ?_ (fun v h => ?_) (by simp)
   · refine List.forall_mem_append.2 ⟨W.far _,
@@ -486,7 +486,7 @@ theorem Cross.not_between' (W : Cross x U V t α β) (hL : ¬ IsLocallyRupert (u
     rw [hM, ← hd, ← real_inner_smul_right, ← inner_add_right]; congr 1; abel
   by_cases hb : 0 < ⟪d, x 5 - x 3⟫
   · obtain ⟨y, hy⟩ : ∃ y, y = -((1 : ℝ) • (x 5 - M) + (1 : ℝ) • (x 6 - M)) := ⟨_, rfl⟩
-    refine hL (hill H (u := x 2 - x 3) (y := y) (a := 5) (b := 1) (c := 0) (d := 6) (e := 3)
+    refine hL (unimodal H (u := x 2 - x 3) (y := y) (a := 5) (b := 1) (c := 0) (d := 6) (e := 3)
       (L := [U 1, -U 3, -U 4, V 0, V 1, -V 3] ++ ([-U 0, U 2, V 2, -V 4] ++ [x 1 - x 0,
         x 0 - x 6, x 5 - x 3])) ?_ (fun v h => ?_) (by simp))
     · refine List.forall_mem_append.2 ⟨W.far _,
@@ -527,7 +527,7 @@ theorem Cross.not_between' (W : Cross x U V t α β) (hL : ¬ IsLocallyRupert (u
   have neg : ∀ N : ℝ³, ⟪N, x 2 - x 3⟫ = 0 → ⟪N, p + q⟫ < 0 → Pos (x 2 - x 3) (p + q) (-N) :=
     fun N a b => .inr ⟨by rw [inner_neg_left, a, neg_zero],
       by rw [inner_neg_left]; exact neg_pos.2 b⟩
-  refine hL (hill H (u := x 2 - x 3) (y := p + q) (a := 2) (b := 5) (c := 0) (d := 4) (e := 6)
+  refine hL (unimodal H (u := x 2 - x 3) (y := p + q) (a := 2) (b := 5) (c := 0) (d := 4) (e := 6)
     (L := [U 1, -U 3, -U 4, V 0, V 1, -V 3] ++ [U 0, -U 2, -V 2, V 4, x 5 - x 0, x 0 - x 4,
       x 2 - x 6]) ?_ (fun v h => ?_) (by simp))
   · refine List.forall_mem_append.2 ⟨W.far _, ?_⟩
@@ -693,7 +693,7 @@ theorem Cross.high (W : Cross x U V t α β) (hL : ¬ IsLocallyRupert (univ.imag
   have V56 : ∀ i, ⟪V i, x 5 - x 6⟫ < 0 := by
     intro i; fin_cases i
     exacts [off W.b0 5 6, off W.b1 5 6, off W.b2 5 6, off W.b3 5 6, off W.b4 5 6]
-  refine hL (hill H (u := w) (y := x 5 - x 6) (a := 0) (b := 1) (c := 2) (d := 3) (e := 4)
+  refine hL (unimodal H (u := w) (y := x 5 - x 6) (a := 0) (b := 1) (c := 2) (d := 3) (e := 4)
     (L := [U 0, U 1, U 2, U 3, U 4, -V 0, -V 1, -V 2, -V 3, -V 4, x 1 - x 2, x 4 - x 3,
       x 0 - x 4]) ?_ (fun v h => ?_) (by simp))
   · have a : ∀ i, Pos w (x 5 - x 6) (U i) := fun i => pos_of_nonneg (Uw i) (U56 i)

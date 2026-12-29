@@ -56,7 +56,7 @@ theorem abs_det3_le_norms (a b c : ℝ³) : |Minimality.det3 a b c| ≤ ‖a‖ 
     linarith only [sq_nonneg (a 0 * b 0 + a 1 * b 1 + a 2 * b 2)]
   exact (abs_real_inner_le_norm _ _).trans (mul_le_mul_of_nonneg_right h (norm_nonneg _))
 
-/-- If all corners except `t` have a higher neighbor, then there is one hill. -/
+/-- If all corners except `t` have a higher neighbor, then it is unimodal. -/
 theorem isCyclicUnimodal_of_higher_neighbor {k : ℕ} [NeZero k] (hk : 2 ≤ k) {z : ZMod k → ℝ}
     (hinj : Function.Injective z) (t : ZMod k) (h : ∀ i, i ≠ t → z i < z (i + 1) ∨ z i < z (i - 1)) :
     IsCyclicUnimodal z := by
@@ -65,7 +65,7 @@ theorem isCyclicUnimodal_of_higher_neighbor {k : ℕ} [NeZero k] (hk : 2 ≤ k) 
     rcases h i hne with h | h <;> linarith [hi.1, hi.2]
   exact isCyclicUnimodal_of_atMostOne hk hinj fun i j hi hj => (key i hi).trans (key j hj).symm
 
-/-- **A view with one hill and room at `B`.** Let `C` be the corners of the rim in the view `u = e - α v - β R`, all but one
+/-- **A unimodal view and room at `B`.** Let `C` be the corners of the rim in the view `u = e - α v - β R`, all but one
 with a higher neighbor. Every other point is either strictly inside the picture, or closer to `B` than `c`, where `c` is less
 than the distance of `B` from the sides. Then there is a small motion that opens the solid. -/
 theorem hasInwardMotion_of_room {k : ℕ} [NeZero k] (hk : 3 ≤ k) {K : Finset ℝ³} {B v R e u : ℝ³} {α β c κ : ℝ}

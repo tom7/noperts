@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.OneHill
+public import MinimalityExtra.UnimodalOutline
 public import MinimalityExtra.TriangularShadow
 public import Minimality.CornerFrame
 
@@ -10,7 +10,7 @@ public import Minimality.CornerFrame
 The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`. The tip is `x 6`, and `x 3`, `x 4`, `x 5` are opposite to `x 0`, `x 1`, `x 2`. The coordinates of `x 3`, `x 4`, `x 5` are taken from the tip,
 in the basis `x 0 - x 6`, `x 1 - x 6`, `x 2 - x 6`.
 
-- `Side`, `rim4`, `rim5`: a closed path of edges between visible and hidden faces is the outline of a view. If it has one hill, then the solid is locally Rupert.
+- `Side`, `rim4`, `rim5`: a closed path of edges between visible and hidden faces is the outline of a view. If it is unimodal, then the solid is locally Rupert.
 - `Cap`, `Solid`: the six faces around the tip, and the nine faces that are used, with normalized outer normals. The face `x 3`, `x 4`, `x 5` is not needed.
 - `Cap.triangle`: a view between the three edges at the tip whose shadow is the triangle `x 0`, `x 1`, `x 2`.
 - `Solid.tip_view`: views next to an edge at the tip. There is no acute angle at the tip.
@@ -213,7 +213,7 @@ theorem rim_of {x : Fin 7 → ℝ³} {V : Finset ℝ³} {u v : ℝ³} (hx : Func
   choose F G S S' hF hG hS hd hFv hGv using hs
   have m1 : ∀ i, l i ∈ S i ∧ l i ∈ S' i := fun i => Finset.mem_inter.1 (by rw [hS]; simp)
   have m2 : ∀ i, l (i + 1) ∈ S i ∧ l (i + 1) ∈ S' i := fun i => Finset.mem_inter.1 (by rw [hS]; simp)
-  refine oneHillNextToAViewIsLocallyRupert _ u v k (fun i => x (l i)) F G hu hk (hx.comp hl)
+  refine unimodalOutlineNextToAViewIsLocallyRupert _ u v k (fun i => x (l i)) F G hu hk (hx.comp hl)
     (fun i => ⟨hV.1 i, inner_eq (hF i) (m1 i).1 (m2 i).1, inner_eq (hG i) (m1 i).2 (m2 i).2, hd i⟩) ?_ hFv hGv hp
   intro i w hw
   rcases hV.2 w hw with ⟨j, rfl⟩ | ⟨h6, hw⟩

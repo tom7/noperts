@@ -333,7 +333,7 @@ theorem four_main (V : Valid p q n c h t) (hD : 0 < det3 (p 0) (p 1) (p 2)) {x y
   have s40 := (E.e40 v w).1 G0 F1
   by_cases T2 : Hid (T t 2) v w
   · have s01 := (E.e01 v w).1 F2 T2
-    refine hill (k := 1) (l := ![0, 1, 3, 4]) (by decide) (fun i => by fin_cases i; exacts [s01, s13, s34, s40]) 1 fun i h1 h2 => ?_
+    refine unimodal (k := 1) (l := ![0, 1, 3, 4]) (by decide) (fun i => by fin_cases i; exacts [s01, s13, s34, s40]) 1 fun i h1 h2 => ?_
     fin_cases i
     exacts [.inl (.inl u1), absurd rfl h1, absurd rfl h2, .inl (.inl u2)]
   · have T2' : Vis (T t 2) v w := by
@@ -347,7 +347,7 @@ theorem four_main (V : Valid p q n c h t) (hD : 0 < det3 (p 0) (p 1) (p 2)) {x y
       exact T2 (.inl this)
     have s06 := (E.e60 v w).2 T2' T1
     have s61 := (E.e61 v w).1 T2' T0
-    refine hill (k := 2) (l := ![0, 6, 1, 3, 4]) (by decide) (fun i => by fin_cases i; exacts [s06, s61, s13, s34, s40]) 2 fun i h1 h2 => ?_
+    refine unimodal (k := 2) (l := ![0, 6, 1, 3, 4]) (by decide) (fun i => by fin_cases i; exacts [s06, s61, s13, s34, s40]) 2 fun i h1 h2 => ?_
     fin_cases i
     exacts [.inl (.inl u1), low.imp .inl .inl, absurd rfl h1, absurd rfl h2, .inl (.inl u2)]
 
@@ -393,7 +393,7 @@ theorem altitude_main (V : Valid p q n c h t) (ht : t = 0) (hD : 0 < det3 (p 0) 
     have s13 := (E.e13 v w).1 G1 F0
     have s32 := (E.e32 v w).1 G2 F0
     have s20 := (E.e20 v w).1 F1 T1
-    refine hill (k := 1) (l := ![0, 1, 3, 2]) (by decide) (fun i => by fin_cases i; exacts [s01, s13, s32, s20]) 1 fun i h1 h2 => ?_
+    refine unimodal (k := 1) (l := ![0, 1, 3, 2]) (by decide) (fun i => by fin_cases i; exacts [s01, s13, s32, s20]) 1 fun i h1 h2 => ?_
     fin_cases i
     exacts [.inr l01, absurd rfl h1, absurd rfl h2, .inl l23]
   · have F1 : Hid (F c 1) v w := by
@@ -407,12 +407,12 @@ theorem altitude_main (V : Valid p q n c h t) (ht : t = 0) (hD : 0 < det3 (p 0) 
     rcases lt_or_ge (F c 0 v) 0 with k0 | k0
     · have s13 := (E.e13 v w).1 G1 (.inl k0)
       have s32 := (E.e32 v w).1 G2 (.inl k0)
-      refine hill (k := 2) (l := ![0, 1, 3, 2, 4]) (by decide) (fun i => by fin_cases i; exacts [s01, s13, s32, s24, s40]) 1 fun i h1 h2 => ?_
+      refine unimodal (k := 2) (l := ![0, 1, 3, 2, 4]) (by decide) (fun i => by fin_cases i; exacts [s01, s13, s32, s24, s40]) 1 fun i h1 h2 => ?_
       fin_cases i
       exacts [.inr l01, absurd rfl h1, absurd rfl h2, .inl l23, .inr l40]
     · have F0 : Vis (F c 0) v w := k0.lt_or_eq.imp id fun h => ⟨h.symm, by rw [F, Fin.sum_univ_three, w0, w1, w2]; linarith [mul_pos (S.c_pos 0) b0]⟩
       have s12 := (E.e12 v w).1 F0 T0
-      refine hill (k := 1) (l := ![0, 1, 2, 4]) (by decide) (fun i => by fin_cases i; exacts [s01, s12, s24, s40]) 1 fun i h1 h2 => ?_
+      refine unimodal (k := 1) (l := ![0, 1, 2, 4]) (by decide) (fun i => by fin_cases i; exacts [s01, s12, s24, s40]) 1 fun i h1 h2 => ?_
       fin_cases i
       exacts [.inr l01, absurd rfl h1, absurd rfl h2, .inr l40]
 
@@ -493,7 +493,7 @@ theorem turned_first (V : Valid p (cyc d a b) (cyc 1 m m') (fun _ => γ) (fun _ 
     change η * 0 + η * -1 + η * 1 = 0 ∧ η * 1 + η * 0 + η * (-1 - (1 - (t 0 + t 1 + t 2))) < 0
     exact ⟨by ring, by linarith [mul_pos η0 f0]⟩
   have X := mul_le_mul_of_nonneg_left hW (sub_pos.2 ha).le
-  refine hill (k := 2) (l := ![6, 0, 4, 3, 2]) (by decide)
+  refine unimodal (k := 2) (l := ![6, 0, 4, 3, 2]) (by decide)
     (fun i => by fin_cases i; exacts [(E.e60 _ _).1 T1 T2, (E.e40 _ _).2 F1 G0, (E.e34 _ _).2 G2 M0, (E.e32 _ _).1 G2 F0, (E.e26 _ _).1 T1 T0]) 3 fun i h1 h2 => ?_
   fin_cases i
   · refine .inl (.inl ?_)
@@ -544,7 +544,7 @@ theorem equal_first (V : Valid p (cyc d a b) (cyc 1 m m') (fun _ => γ) (fun _ =
     right; simp only [M, Fin.sum_univ_three]
     change η * 0 + η * -1 + η * 1 = 0 ∧ η * -1 + η * 0 + η * 0 < 0
     exact ⟨by ring, by linarith⟩
-  refine hill (k := 2) (l := ![6, 0, 4, 3, 1]) (by decide)
+  refine unimodal (k := 2) (l := ![6, 0, 4, 3, 1]) (by decide)
     (fun i => by fin_cases i; exacts [(E.e60 _ _).1 T1 T2, (E.e40 _ _).2 F1 G0, (E.e34 _ _).2 G2 M0, (E.e13 _ _).2 F0 G1, (E.e61 _ _).2 T0 T2]) 2 fun i h1 h2 => ?_
   fin_cases i
   · refine .inr (.inl ?_)
@@ -661,7 +661,7 @@ theorem cyclic_low (hp : LinearIndependent ℝ p) (hr : ∀ l m, l ≠ m → ⟪
     have r1 : 0 < r 1 := (P_pos S 1 1).trans_le (by have := B.l1; linarith)
     have r2 : 0 < r 2 := (P_pos S 1 2).trans_le (by have := B.l2; linarith)
     rw [image_pt]
-    refine TipGoesDown.hill_low g1 S V.top (by decide) (by decide) (by decide) g3 g4 B rfl (higher (by decide) (by decide) (by decide) g1 g2 B.n0 r1 r2 S.pos hb rfl) (.inr ?_)
+    refine TipGoesDown.unimodal_low g1 S V.top (by decide) (by decide) (by decide) g3 g4 B rfl (higher (by decide) (by decide) (by decide) g1 g2 B.n0 r1 r2 S.pos hb rfl) (.inr ?_)
     have k := height (q := cyc d a b) (t := t ∘ π) g2 5 4 r
     rw [Fin.sum_univ_three] at k
     change ⟪∑ m, cyc d a b 1 m • (p ∘ π) m - ∑ m, cyc d a b 2 m • (p ∘ π) m, ∑ l, r l • (p ∘ π) l⟫ = (b - a) * r 0 * ‖p (π 0)‖ ^ 2 + (d - b) * r 1 * ‖p (π 1)‖ ^ 2 + (a - d) * r 2 * ‖p (π 2)‖ ^ 2 at k

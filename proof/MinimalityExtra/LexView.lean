@@ -4,7 +4,7 @@ public import Minimality.Tilt
 import Mathlib.Topology.GDelta.MetrizableSpace
 
 /-!
-# One-hill views with lexicographic ties
+# Unimodal views with lexicographic ties
 -/
 
 @[expose] public section

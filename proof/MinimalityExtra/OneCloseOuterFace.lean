@@ -458,7 +458,7 @@ theorem hidden_outline (hS : Solid x) (F : Frame x d b e f g) (C : HiddenCell d 
   exacts [side_of_signs s123 s124 s (by linarith [C.h124]) 1 2, side_of_signs s235 s025 (by linarith) (by linarith [C.h025]) 2 5, side_of_signs s235 s035 (by linarith) (by linarith [C.h035]) 5 3,
     side_of_signs s136 s036 C.h136 (by linarith) 3 6, side_of_signs s136 s016 C.h136 (by linarith) 6 1]
 
-/-- **One hill.** Only `5` and `3` can be peaks. -/
+/-- **Unimodal.** Only `5` and `3` can be peaks. -/
 theorem hidden_strict (hS : Solid x) (F : Frame x d b e f g) (C : HiddenCell d b y z) (h1 : 0 < ⟪x 2 - x 1, ray x y z⟫) (h2 : 0 < ⟪x 5 - x 2, ray x y z⟫) (h3 : 0 < ⟪x 3 - x 6, ray x y z⟫) :
     IsLocallyRupert (univ.image x) := by
   refine LeverPentagon.locallyRupert_of_outline (k := 4) (by norm_num) (by decide) (hidden_outline hS F C) 2 fun l l1 l2 => ?_

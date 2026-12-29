@@ -8,7 +8,7 @@ public import MinimalityExtra.TricappedSideTurn
 Proof of `PlaneThroughTwoEdgesAtSmallAnglesIsLocallyRupert`. All lemmas are symmetric in the two apexes `p` and `q`.
 
 - `Bip.next`, `Bip.shape`: in a generic view with the sides `p 0` and `0 q`, the visible faces at `p` are the first ones of the faces `01p`, `12p`, `23p`, `34p`, and the same for `q`.
-- `Bip.hill`: such a view has one hill, if the other part of the outline goes from `q` to `p` in the right direction.
+- `Bip.unimodal`: such a view is unimodal, if the other part of the outline goes from `q` to `p` in the right direction.
 - `between`, `once_sign`: the heights of the pentagon above and below the plane.
 - `Bip.down`: if the solid is not locally Rupert, then a tilt gives an edge `jk` of the pentagon where `jkp` is not hidden and `jkq` is not visible. The other tilt gives the opposite.
 - `Bip.point`: an edge that is a point on the screen.
@@ -159,7 +159,7 @@ theorem Bip.shape (H : Bip x s p q A B) (G : Good w A B) :
   · exact .inr (.inr (.inl ⟨h1, h2, h3⟩))
   · exact .inr (.inr (.inr ⟨h1, h2, h3⟩))
 
-/-! ### One hill -/
+/-! ### Unimodality -/
 
 /-- The outline is the quadrilateral `p 0 q j`. -/
 theorem Bip.quad (H : Bip x s p q A B) (w0 : w ≠ 0) {j : Fin 7} (hj : j = 1 ∨ j = 2 ∨ j = 3 ∨ j = 4) (e1 : Edge x s w p 0) (e2 : Edge x s w 0 q) (e3 : Edge x s w q j) (e4 : Edge x s w j p)
@@ -174,7 +174,7 @@ theorem Bip.quad (H : Bip x s p q A B) (w0 : w ≠ 0) {j : Fin 7} (hj : j = 1 �
   · exact cycle4 H.hx H.s0 w0 e2 e3 e4 e1 l1 l2 l3 hn.2.2.2
 
 /-- One of the outlines from `q` to `p` that go down in the pentagon. The apex `p` is higher than `0`, and `q` is lower. -/
-theorem Bip.hill (H : Bip x s p q A B) (G : Good w A B) (hd : ∀ i j : Fin 7, i ≠ j → ⟪x i, w⟫ ≠ ⟪x j, w⟫) (h0 : ⟪x 0, w⟫ < ⟪x p, w⟫) (hq : ⟪x q, w⟫ < ⟪x 0, w⟫)
+theorem Bip.unimodal (H : Bip x s p q A B) (G : Good w A B) (hd : ∀ i j : Fin 7, i ≠ j → ⟪x i, w⟫ ≠ ⟪x j, w⟫) (h0 : ⟪x 0, w⟫ < ⟪x p, w⟫) (hq : ⟪x q, w⟫ < ⟪x 0, w⟫)
     (h1 : ⟪x p, w⟫ < ⟪x 1, w⟫) (h4 : ⟪x 4, w⟫ < ⟪x q, w⟫)
     (h23 : (⟪x p, w⟫ < ⟪x 2, w⟫ ∧ (⟪x 1, w⟫ < ⟪x 2, w⟫ ∨ ⟪x 3, w⟫ < ⟪x 2, w⟫)) ∨ (⟪x 3, w⟫ < ⟪x q, w⟫ ∧ (⟪x 3, w⟫ < ⟪x 2, w⟫ ∨ ⟪x 3, w⟫ < ⟪x 4, w⟫))) :
     IsLocallyRupert (univ.image x) ∨ (0 < ⟪A 1, w⟫ ∧ ⟪B 1, w⟫ < 0) ∨ (0 < ⟪A 2, w⟫ ∧ ⟪B 2, w⟫ < 0) ∨ (0 < ⟪A 3, w⟫ ∧ ⟪B 3, w⟫ < 0) := by
@@ -478,7 +478,7 @@ theorem Bip.down (H : Bip x s p q A B) (K : At x u p q A B) (hL : ¬ IsLocallyRu
   have lt : ∀ i j, ⟪x j, u⟫ < ⟪x i, u⟫ → ⟪x j, w⟫ < ⟪x i, w⟫ := fun i j h => T.xp i j (.inl (by rw [inner_sub_left]; linarith))
   have a : ∀ i, 0 < ⟪A i, w⟫ → 0 ≤ ⟪A i, u⟫ := fun i h => by by_contra! h'; exact lt_asymm h (T.An i (.inl h'))
   have b : ∀ i, ⟪B i, w⟫ < 0 → ⟪B i, u⟫ ≤ 0 := fun i h => by by_contra! h'; exact lt_asymm h (T.Bp i (.inl h'))
-  have := (H.hill (T.good K) T.x0 (T.xp _ _ (.inr ⟨K.hp, hv⟩)) (T.xp _ _ (.inr ⟨q0, hv'⟩)) (lt _ _ (by linarith)) (lt _ _ (by linarith)) (k.imp
+  have := (H.unimodal (T.good K) T.x0 (T.xp _ _ (.inr ⟨K.hp, hv⟩)) (T.xp _ _ (.inr ⟨q0, hv'⟩)) (lt _ _ (by linarith)) (lt _ _ (by linarith)) (k.imp
     (fun h => ⟨lt _ _ (by linarith), h.2.imp (fun h => lt _ _ (by linarith)) fun h => lt _ _ (by linarith)⟩)
     fun h => ⟨lt _ _ (by linarith), h.2.imp (fun h => lt _ _ (by linarith)) fun h => lt _ _ (by linarith)⟩)).resolve_left hL
   exact this.imp (fun h => ⟨a _ h.1, b _ h.2⟩) (Or.imp (fun h => ⟨a _ h.1, b _ h.2⟩) fun h => ⟨a _ h.1, b _ h.2⟩)

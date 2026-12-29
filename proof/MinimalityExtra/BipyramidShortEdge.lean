@@ -118,8 +118,8 @@ theorem rows_side (W : Core x U V a b m i d f J c k s1 R) (n0 : b * s1 < m) (Vl 
   rw [← hw]
   exact ⟨rise (le_min_iff.1 h1).1, rise (le_min_iff.1 h3).1⟩
 
-/-- **The view along the edge `34`.** If `e` is longer than its projection on `p`, then the view along `e`, tilted to show neither face at this edge, has
-one hill. The first five hypotheses are about the heights along `e`. -/
+/-- **The view along the edge `34`.** If `e` is longer than its projection on `p`, then the view along `e`, tilted to show neither face at this edge, is
+unimodal. The first five hypotheses are about the heights along `e`. -/
 theorem not_tilted (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (univ.image x)) {e : ℝ³} (he : e = x 4 - x 3)
     (hBP : ⟪x 1 - x 3, e⟫ < ⟪x 5 - x 3, e⟫) (hCP : ⟪x 2 - x 3, e⟫ < ⟪x 5 - x 3, e⟫) (hPQ : ⟪x 5 - x 3, e⟫ < ⟪x 6 - x 3, e⟫)
     (hPE : ⟪x 5 - x 3, e⟫ < ⟪x 4 - x 3, e⟫) (U0 : 0 < ⟪U 0, e⟫) (U2 : ⟪U 2, e⟫ < 0) (U4 : 0 < ⟪U 4, e⟫) (V0 : 0 < ⟪V 0, e⟫)
@@ -406,7 +406,7 @@ theorem shortEdge_isLocallyRupert (W : Shape x U V a b m i d f J c k s1 R) (b1 :
     refine scale _ (l2.trans_eq ?_)
     ring
   -- the view along `34`
-  have hill : 0 < pe → pe < S → i * pe - d * ee + f * S < pe → pe - b * ee + m * S < a * pe → ee ≤ pe := by
+  have unimodal : 0 < pe → pe < S → i * pe - d * ee + f * S < pe → pe - b * ee + m * S < a * pe → ee ≤ pe := by
     intro pe0 peS hB hC
     by_contra! hE
     have S0 : 0 < S := s10.trans_le sS
@@ -435,7 +435,7 @@ theorem shortEdge_isLocallyRupert (W : Shape x U V a b m i d f J c k s1 R) (b1 :
       rw [inv_mul_lt_iff₀ a0]; exact hC
     · rw [hPe, hQe]; exact mul_lt_mul_of_pos_right peS G0
     · rw [hPe, hEe]; exact mul_lt_mul_of_pos_right hE G0
-  refine gram_contradiction (R := R) (h := h) i1 d0 b1.le m0 s10 R1 n0 an W.K W.hR eρ h0 h1 hcase u0 au sS ang' cs pp0 r2 r3 r4 hill ?_
+  refine gram_contradiction (R := R) (h := h) i1 d0 b1.le m0 s10 R1 n0 an W.K W.hR eρ h0 h1 hcase u0 au sS ang' cs pp0 r2 r3 r4 unimodal ?_
   rcases test with tA | ⟨tB, H', s0', f1, f2, f3⟩
   · exact .inl tA
   · refine .inr ⟨tB, ?_⟩

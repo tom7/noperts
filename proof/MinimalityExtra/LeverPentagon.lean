@@ -6,10 +6,10 @@ public import MinimalityExtra.QuadOutline
 /-!
 # A lever for solids with a vertex of degree 5
 
-* `locallyRupert_of_outline`: An outline with one hill, for any number of vertices and corners, from `HasOutline`.
+* `locallyRupert_of_outline`: A unimodal outline, for any number of vertices and corners, from `HasOutline`.
 * `not_two_peaks`: If the diagonal `a c` of a quadrilateral is in front of `b d`, then `b` and `d` are not both peaks.
 * `lever`: In a quadrilateral outline of a solid that is not locally Rupert, the diagonal in front is above the other one.
-* `near_edge`: One hill at a view next to the direction from `6` to a neighbor of `5`.
+* `near_edge`: Unimodal at a view next to the direction from `6` to a neighbor of `5`.
 -/
 
 @[expose] public section
@@ -83,7 +83,7 @@ theorem ccw_or {k : ℕ} (hk : 2 ≤ k) {r : Fin (k + 1) → Fin n} (hr : Functi
     exact ⟨m, by rw [inner_neg_right, m1, neg_zero], m2⟩
   · exact .inl (ccw_of_pos hk hr h h0)
 
-/-- An outline with one hill: Only the neighbors `r p` and `r (p + 1)` may be peaks. -/
+/-- A unimodal outline: Only the neighbors `r p` and `r (p + 1)` may be peaks. -/
 theorem locallyRupert_of_ccw {k : ℕ} (hk : 2 ≤ k) {r : Fin (k + 1) → Fin n} (hr : Function.Injective r) (h : Ccw x u r) (p : Fin (k + 1))
     (hp : ∀ i, i ≠ p → i ≠ p + 1 → ⟪x (r i), u⟫ < ⟪x (r (i - 1)), u⟫ ∨ ⟪x (r i), u⟫ < ⟪x (r (i + 1)), u⟫) : IsLocallyRupert (univ.image x) := by
   have inj : ∀ w, Ccw x w r → Function.Injective fun i => x (r i) := by
@@ -349,7 +349,7 @@ theorem visible {x : Fin 7 → ℝ³} {w n1 n2 n3 : ℝ³} {a b c d q : Fin 7} (
       ((ofFace f3 (m5 _ _) c).1 (by simp)) ((ofFace f3 (m5 _ _) q).1 (by simp)) ((ofFace f3 (m5 _ _) b).2 (by simp [n23, n24, n02.symm]))
       ((ofFace f2 (m5 _ _) b).1 (by simp)) ((ofFace f2 (m5 _ _) c).1 (by simp)) ((ofFace f2 (m5 _ _) q).2 (by simp [n24.symm, n34.symm, n04.symm]))
 
-/-- One hill near the view along `x q - x 6`. -/
+/-- Unimodal near the view along `x q - x 6`. -/
 theorem near_edge {x : Fin 7 → ℝ³} {n1 n2 n3 : ℝ³} {a b c d q : Fin 7} (hi : Function.Injective ![5, a, b, c, d]) (h6 : 6 ∉ ({5, a, b, c, d} : Finset (Fin 7)))
     (f1 : IsOuterNormal x {a, b, 5} n1) (f2 : IsOuterNormal x {b, c, 5} n2) (f3 : IsOuterNormal x {c, d, 5} n3) (hq : q = a ∨ q = b ∨ q = c ∨ q = d)
     (he : x q - x 6 ∈ closure {w | HasOutline x w ![5, a, b, c, d]})

@@ -8,7 +8,7 @@ public import MinimalityExtra.OneWrongSign
 The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. Let `p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m`. The indices `i`, `j`, `k`
 are different. `OneWrongSign.edge_view` treats the view along `x (3 + k) - x i`. Here are the views along `x (3 + j) - x k` and `x (3 + j) - x i`.
 
-- `rim5_down`: a pentagon outline with one hill, with the heights in the other direction than in `rim5'`.
+- `rim5_down`: a unimodal pentagon outline, with the heights in the other direction than in `rim5'`.
 - `second_corner_aux`, `second_corner`: the view along `x (3 + j) - x k`.
 - `third_corner_aux`, `third_corner`: the view along `x (3 + j) - x i`.
 - `secondCorner`, `thirdCorner`: with the signs of one product of a normal and an edge at the tip.
@@ -26,7 +26,7 @@ open TipPiercing Below AcuteBase
 
 variable {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ} {t f g : Fin 3 → ℝ³}
 
-/-- A pentagon outline `a b c d e` has one hill if `e` is lower than `a` and the heights decrease from `b` over `c` to `d`. -/
+/-- A pentagon outline `a b c d e` is unimodal if `e` is lower than `a` and the heights decrease from `b` over `c` to `d`. -/
 theorem rim5_down {u v : ℝ³} (hx : Function.Injective x) (hu : u ≠ 0) (a b c d e : Fin 7) (hn : Function.Injective ![a, b, c, d, e])
     (h1 : Side x u v a b) (h2 : Side x u v b c) (h3 : Side x u v c d) (h4 : Side x u v d e) (h5 : Side x u v e a)
     (p1 : ⟪x e - x 6, u⟫ < ⟪x a - x 6, u⟫) (p2 : ⟪x c - x 6, u⟫ < ⟪x b - x 6, u⟫) (p3 : ⟪x d - x 6, u⟫ < ⟪x c - x 6, u⟫) :

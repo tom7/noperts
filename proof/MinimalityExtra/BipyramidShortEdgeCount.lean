@@ -23,7 +23,7 @@ theorem gram_contradiction {a b m i d f R s1 h pp pe ee u S ρ : ℝ} (i1 : i < 
       -(R * u - pp - b * R * S + b * pe + m * R - m * u))
     (r3 : 0 ≤ -(h * ((1 - i) * pp + d * pe - f * u)) + b * ((1 - i) * pe + d * ee - f * S))
     (r4 : 0 ≤ -(h * pp) + b * pe)
-    (hill : 0 < pe → pe < S → i * pe - d * ee + f * S < pe → pe - b * ee + m * S < a * pe → ee ≤ pe)
+    (unimodal : 0 < pe → pe < S → i * pe - d * ee + f * S < pe → pe - b * ee + m * S < a * pe → ee ≤ pe)
     (test : (m - b * s1) * (1 - i + d) ≤ (a - 1) * f ∨
       (d * (m - b * s1) * (1 - i + d) < b ^ 2 * s1 * (1 - i) ^ 2 ∧
         (u - b * S + m) * (R + m - b * s1) + -(R * u - pp - b * R * S + b * pe + m * R - m * u) +
@@ -118,7 +118,7 @@ theorem gram_contradiction {a b m i d f R s1 h pp pe ee u S ρ : ℝ} (i1 : i < 
       exact add_pos (mul_pos (mul_pos b0 j0) (sub_pos.2 R1)) (mul_pos d0 (sub_pos.2 an))
     have h5 : d * (pe - b * ee + m * S) < d * (a * pe) := by linarith
     exact lt_of_mul_lt_mul_left h5 d0.le
-  have eE : ee ≤ pe := hill pe0 eg eB eC
+  have eE : ee ≤ pe := unimodal pe0 eg eB eC
   have Su : S < u := lt_of_mul_lt_mul_left (cs.trans_le (eE.trans ang)) S0.le
   obtain ⟨z, hz⟩ : ∃ z, z = b * S := ⟨_, rfl⟩
   have z0 : 0 < z := hz ▸ mul_pos b0 S0

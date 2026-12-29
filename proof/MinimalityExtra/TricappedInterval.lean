@@ -12,7 +12,7 @@ A view is given by two numbers `α`, `β`: On the screen, with the hub as the or
 than 1 the corner `j` is hidden. Then the outline can be read off from the signs of the coordinates of the caps.
 
 * `triangle`: The outline `0ik`. `folds`: So `1 ≤ 1 / T i j + 1 / T k j`, if the solid is not locally Rupert. `one_lt_D`: Then `1 < D`.
-* `quad`: The outline `i k p 0`. It has one hill unless `i` and `p` are above `k` and the hub. The other alternating order is impossible for every metric.
+* `quad`: The outline `i k p 0`. It is unimodal unless `i` and `p` are above `k` and the hub. The other alternating order is impossible for every metric.
 * `interval`: The limits in the base plane.
 -/
 

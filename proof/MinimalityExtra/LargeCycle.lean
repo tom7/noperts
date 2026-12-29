@@ -191,10 +191,10 @@ theorem model_between (M : Model x q n c h t f g m) (s0 : 0 < s) (s1 : s ≤ 1) 
   obtain ⟨-, -, -, m60⟩ := H.sides' hD u (x 0 - x 6)
   obtain ⟨-, -, -, m43⟩ := H.top_sides hD hm u (x 0 - x 6)
   have s04 : Side x u (x 0 - x 6) 0 4 := side_rev (m40 (.inl (by rw [inner_neg_right]; linarith)) (.inl (by rw [inner_neg_right]; linarith)))
-  refine hill5 H.injective hu0 6 0 4 3 2 (by decide) (m60 (.inl T1) (.inl T2)) s04 (m43 (.inl G2) (.inl M0)) (m32 (.inl G2) F0) (m26 (.inl T1) T0) (by rw [sub_self, inner_zero_left]; exact p1) (fun _ a => not_lt.2 a p2) fun a b => ?_
+  refine unimodal5 H.injective hu0 6 0 4 3 2 (by decide) (m60 (.inl T1) (.inl T2)) s04 (m43 (.inl G2) (.inl M0)) (m32 (.inl G2) F0) (m26 (.inl T1) T0) (by rw [sub_self, inner_zero_left]; exact p1) (fun _ a => not_lt.2 a p2) fun a b => ?_
   exact p3.elim (not_lt.2 a) (not_lt.2 b)
 
-/-- **One hill at a view between two edges at `p j`**, for all orders of the indices. No condition on angles or lengths is needed, only the heights. The outline is the tip, `p i`, `A j`, `A i`, `p k`. -/
+/-- **Unimodal at a view between two edges at `p j`**, for all orders of the indices. No condition on angles or lengths is needed, only the heights. The outline is the tip, `p i`, `A j`, `A i`, `p k`. -/
 theorem edge_between (hp : LinearIndependent ℝ p) (S : Shape q n c) (hh : ∀ i, h i < 1 ∧ ∑ m, h m * q i m = 1) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (s0 : 0 < s) (s1 : s ≤ 1) (hn : s * n i k < n i j) (hg : n k j < s) (hH : s * h k < h j)
     (hu : u = s • p k - p j) (p1 : 0 < ⟪p k, u⟫) (p2 : ⟪p i, u⟫ < ⟪∑ m, q j m • p m, u⟫) (p3 : ⟪∑ m, q j m • p m, u⟫ < ⟪∑ m, q i m • p m, u⟫ ∨ ⟪p k, u⟫ < ⟪∑ m, q i m • p m, u⟫) :
     IsLocallyRupert (tipAndTwoTriangles p q) := by

@@ -8,8 +8,8 @@ public import MinimalityExtra.AffineFamily
 The solid has the tip `0`, the triangle `a`, `b`, `c`, and the smaller, reversed triangle `H - m a`, `H - m b`, `H - m c` with `H = h₀ a + h₁ b + h₂ c`.
 
 - `isRupert_of_small`: if `m < 1 / 2`, then there is a view with the triangular shadow `a b c`.
-- `isRupert_of_acute`: if one angle at the tip is acute, then there is a view along an edge at the tip with one hill.
-- `isRupert_of_not_perp`: if `a - b` is not perpendicular to `c`, then there is a view along the parallel chords with one hill.
+- `isRupert_of_acute`: if one angle at the tip is acute, then there is a view along an edge at the tip where it is unimodal.
+- `isRupert_of_not_perp`: if `a - b` is not perpendicular to `c`, then there is a view along the parallel chords where it is unimodal.
 - `isRupert_of_reflection`: the reflection that fixes `0` and `c` and exchanges the directions of `a` and `b`.
 -/
 

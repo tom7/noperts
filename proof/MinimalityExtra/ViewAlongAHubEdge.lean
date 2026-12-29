@@ -279,7 +279,7 @@ theorem across_ge (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRuper
 
 /-- If the cap `5` is lower than the hub and `3` is lower than `1`, then the cap `6` is not higher than the hub in the view from `5` to `2`.
 
-Why: Tilt the view to the other side. The outline is `0 6 1 3 5`. If `6` were higher than the hub, there would be one hill. -/
+Why: Tilt the view to the other side. The outline is `0 6 1 3 5`. If `6` were higher than the hub, the view would be unimodal. -/
 theorem across_le (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRupert (univ.image x)) (h13 : b 1 3 = d 1) (h2 : d 2 = 1) (h23 : b 2 3 < d 1)
     (l5 : ⟪x 5 - x 0, x 2 - x 5⟫ < 0) (l3 : ⟪x 3 - x 0, x 2 - x 5⟫ < ⟪x 1 - x 0, x 2 - x 5⟫) : ⟪x 6 - x 0, x 2 - x 5⟫ ≤ 0 := by
   by_contra l6
@@ -345,10 +345,10 @@ theorem along_hub (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLocallyRuper
     exact this
   exact ⟨⟨along_limit F (-1) _ (key.mono fun _ h => h.1.1), along_limit F (-1) _ (key.mono fun _ h => h.1.2)⟩, along_limit F (-1) _ (key.mono fun _ h => h.2.1)⟩
 
-/-- **One hill** next to the view along `05`: `1` is lower than `2`, `2` is lower than `5`, and `6` is lower than `3`.
+/-- **A unimodal view** next to the view along `05`: `1` is lower than `2`, `2` is lower than `5`, and `6` is lower than `3`.
 
 Why: Tilt the view toward `2` and `3`. The outline is `3 6 1 2 5`. -/
-theorem along_hill (hS : Solid x) (F : Frame x d b e f g) (h13 : b 1 3 = d 1) (h2 : d 2 = 1) (h3 : d 3 * b 1 2 < d 1)
+theorem along_unimodal (hS : Solid x) (F : Frame x d b e f g) (h13 : b 1 3 = d 1) (h2 : d 2 = 1) (h3 : d 3 * b 1 2 < d 1)
     (l1 : 0 < ⟪x 5 - x 0, x 2 - x 1⟫) (l2 : 0 < ⟪x 5 - x 0, x 5 - x 2⟫) (l6 : 0 < ⟪x 5 - x 0, x 3 - x 6⟫) : IsLocallyRupert (univ.image x) := by
   have d1 := F.T.ci.d0
   have D0 := F.T.ci.D0
@@ -459,7 +459,7 @@ theorem cap_angle_parallel (hS : Solid x) (F : Frame x d b e f g) (hN : ¬ IsLoc
     linarith
   have lm : ⟪x 5 - x 0, x 2 - x 0⟫ ≤ ⟪x 5 - x 0, x 1 - x 0⟫ := by
     by_contra hn
-    refine hN (along_hill hS F h13 h2 hk (by rw [diff]; linarith) (by rw [← neg_sub (x 2) (x 5), inner_neg_right]; linarith) ?_)
+    refine hN (along_unimodal hS F h13 h2 hk (by rw [diff]; linarith) (by rw [← neg_sub (x 2) (x 5), inner_neg_right]; linarith) ?_)
     refine pos_of_mul_pos_right (a := D d b 2 1 3) ?_ DM.le
     rw [diff, mul_sub, c6, hM]
     linarith [mul_pos F.T.cj.b0 (sub_pos.2 zL)]

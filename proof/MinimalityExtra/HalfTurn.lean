@@ -200,7 +200,7 @@ theorem isLocallyRupert_of_lt_one {K L g : ℝ} (H : Pairs e₁ e₂ n x y mu ta
 
 /-! ### The four horizontal views -/
 
-/-- The case in which the four horizontal views have two hills. -/
+/-- The case in which the four horizontal views have two peaks. -/
 theorem isLocallyRupert_of_all {K L g : ℝ} (hV : ConvexIndependent ℝ ((↑) : (solid e₁ e₂ n x y mu ta h) → ℝ³)) (H : Pairs e₁ e₂ n x y mu ta h)
     (hmt : mu ≤ ta) (h11 : ⟪e₁, e₁⟫ = K) (h22 : ⟪e₂, e₂⟫ = L) (h12 : ⟪e₁, e₂⟫ = -g)
     (ha : 0 < x * K - y * g) (hb : 0 < y * L - x * g)

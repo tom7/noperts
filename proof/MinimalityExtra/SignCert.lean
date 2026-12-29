@@ -16,7 +16,7 @@ A combinatorial type is given by its faces, as sets of vertices, and its edges. 
 * `cyc`: the heights along `n p × n q` do not increase all the way around a closed path of edges;
 * `dchi`, `dw`, `gpuu`, `gpum`, `cycu`, `viewu`: the same for the directions `n k × (n p × n q)`, with the signs of
   `det (n p × n q, n i × n j, n k)`;
-* `view`: the solid has no inward motion, so no view next to `n p × n q` has a rim with one hill.
+* `view`: the solid has no inward motion, so no view next to `n p × n q` has a unimodal rim.
 
 So if finitely many of these clauses contradict each other, every solid of the type whose signs in the clauses are not zero has an
 inward motion (`hasInwardMotion_of_cert`). For one type, this is a finite computation (`isLocallyRupert_of_cert`).
