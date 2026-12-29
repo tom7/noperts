@@ -15655,8 +15655,8 @@ def ShowsBPEQWeakly (U V : Fin 5 → ℝ³) (w : ℝ³) : Prop :=
 
 /-- **Three tilted views that cancel.** A bipyramid over a pentagon: the pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
 The nine letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
-`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. Suppose that `(1 - i) k ≤ (1 - J) f`, that `1 < i + f < 1 + d`, and that `m (1 - i) < (a - 1) f` and `1 - f < i (a - m)` (the face `125`
-is seen from inside and the face `126` from inside at the view `e`). Choose numbers `x`, `z`, `t`, `X`, `Z` such that
+`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. Suppose that `(1 - i) k ≤ (1 - J) f`, that `1 < i + f < 1 + d`, and that `m (1 - i) < (a - 1) f` and `1 - f < i (a - m)` (at the view `e` both faces `125` and `126`
+are seen from behind). Choose numbers `x`, `z`, `t`, `X`, `Z` such that
 * the view `w = e - x p - z g` shows the outline `0 5 3 6`, or it shows `0 5 2 6` and `Δ = c (a - 1 - m) - b (J + k - 1) ≥ 0`;
 * `x (i + f - 1) ≤ i (x + z)` and `z (i + f - 1) ≤ f (x + z)`;
 * `0 ≤ t`, `0 ≤ X ≤ x`, `0 ≤ Z ≤ z`, `t + X + Z ≤ x + z - 1`;
@@ -15785,5 +15785,90 @@ def BipyramidWithAViewBeyondTheBoundIsLocallyRupert : Prop :=
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
 
 end TiltedViews
+
+section PentagonViews
+
+/-- **One pentagonal view and three quadrilateral ones.** A bipyramid over a pentagon: the pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The nine letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
+`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. The letters `G`, `N`, `H`, `s₀` are given by four linear equations. Put `r = m / b`. Suppose:
+* `(1 - i) k ≤ (1 - J) f`, `i + f < 1 + d`, `m (1 - i) < (a - 1) f` and `s₀ b < m`;
+* `i (b - m) + f - d ≥ 0`;
+* there is a position `X ≥ (a - 1) / b` of the pentagonal view with `s₀ + H X > r`, `1 + ((1 - c - k) / J) X > r` and `N X + v < r`, where `v = (N + m - a) / b`;
+* there is a tilt `Y > 0` with `u + G Y < 0`, `v + Y < 0` and `1 + ((1 - J - c) / k) Y > 0`, where `u = (m G + 1 - a) / b`;
+* with `B₁ = f X / r`: `s₀ ((1 - i) + Y B₁ + max (d - f) 0 (1 + Y)) < Y (B₁ - (1 - i))`.
+Then every image of the solid under a linear bijection is locally Rupert. No view has to be checked: all outlines which are used exist under these inequalities.
+
+Why: Suppose that the solid is not locally Rupert. In the outline of a view, a direction which turns no corner the other way rises. (1) At the view `e - s₀ g` the outline is `0 5 3 6`, and `-p` rises: `e·p ≤ s₀ p·g`.
+(2) At the view `e` the outline is `1 5 4 6`, and `p - e` and `g - e` rise: `|e|² ≤ e·p` and `|e|² ≤ e·g`. (3) At the view `e + Y g` the outline is the same, and `5 - 1` rises. (4) At the view `e + X p - r g`
+the outline is the limit of the pentagon `1 2 3 4 6`, and `e - g` rises. Add `f Y / r` times the row (4) to the row (3): the terms with `|g|²` cancel. What is left, with (1) and (2), contradicts the last inequality.
+
+The view of (4) lies on the plane of the face `2 3 5`. At `X = (a - 1) / b` it is the direction from `2` to `5`, and there `N X + v < r` holds by itself; it also holds by itself if `N ≤ 0`.
+The right side of the last inequality minus the left side grows with `X`, so the best `X` is the largest one which the other conditions allow. -/
+def BipyramidWithAPentagonViewIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k G N H s₀ X Y : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    G * (b * f - d * m) = b * (1 - i) - d * (a - 1) → N * (i * b - d) = b * (1 - f) + d * (m - a) → i * H - d * s₀ + f = 1 → J * H + c * s₀ + k = 1 →
+    (1 - i) * k ≤ (1 - J) * f → i + f < 1 + d → m * (1 - i) < (a - 1) * f → s₀ * b < m →
+    0 ≤ i * (b - m) + f - d → (a - 1) / b ≤ X → m / b < s₀ + H * X → m / b < 1 + (1 - c - k) / J * X → N * X + (N + m - a) / b < m / b →
+    0 < Y → (m * G + 1 - a) / b + G * Y < 0 → (N + m - a) / b + Y < 0 → 0 < 1 + (1 - J - c) / k * Y →
+    s₀ * ((1 - i) + Y * (f * X / (m / b)) + max (d - f) 0 * (1 + Y)) < Y * (f * X / (m / b) - (1 - i)) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **One pentagonal view and four quadrilateral ones.** A bipyramid over a pentagon: the pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The nine letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
+`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. The letters `s`, `R`, `H`, `s₀`, `G`, `N`, `n` are given by linear equations. Put `u = (m G + 1 - a) / b` and `v = (N + m - a) / b`.
+Suppose that `1 < b` and `s₀ b < m`, and that there is a tilt `y > 0` with:
+* `y R < s` and `y b < 1`;
+* `u < G s`, `u - y < G (s - R y)`, `v < s`, `v - N y < s - R y` and `v < N`;
+* with `D₀ = H - (s₀ - s) / y` and `A₀ = R + (s₀ - s) / y`: `s < D₀` and `A₀ - s₀ < n (1 - s / D₀)`.
+Then every image of the solid under a linear bijection is locally Rupert. No view has to be checked: all outlines which are used exist under these inequalities.
+
+Why: Suppose that the solid is not locally Rupert. In the outline of a view, a direction which turns no corner the other way rises. (1) At the view `e - s₀ g` the outline is `0 5 3 6`, and `-p` rises: `e·p ≤ s₀ p·g`.
+(2) At the view `e - s g` the outline is `1 5 3 6`, and `g` rises: `s |g|² ≤ e·g`. (3) At the view `e - y p - (s - R y) g` the outline is the same, and `p` rises: `y |p|² + (s - R y) p·g ≤ e·p`.
+(4) At the view `e - y p - (s₀ - H y) g` the outline is that of (1), and `-g` rises: `e·g ≤ y p·g + (s₀ - H y) |g|²`. (5) At the view `p - e` the outline is the limit of the pentagon `2 3 4 0 6`, and `p - n g` rises:
+`(p - e)·(p - n g) ≥ 0`. By (1) and (3), `p·g > 0` and `|p|² - e·p ≤ (A₀ - s₀) p·g`. By (2) and (4), `e·g ≤ (s / D₀) p·g`. So (5) contradicts the last inequality. -/
+def BipyramidWithASecondPentagonViewIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s R H s₀ G N n y : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    s * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → (1 - i) * R = f - d * s → i * H - d * s₀ + f = 1 → J * H + c * s₀ + k = 1 →
+    G * (b * f - d * m) = b * (1 - i) - d * (a - 1) → N * (i * b - d) = b * (1 - f) + d * (m - a) → n * (b * J + c) = b * (1 - k) + c * (a - m) →
+    1 < b → s₀ * b < m → 0 < y → y * R < s → y * b < 1 →
+    (m * G + 1 - a) / b < G * s → (m * G + 1 - a) / b - y < G * (s - R * y) → (N + m - a) / b < s → (N + m - a) / b - N * y < s - R * y → (N + m - a) / b < N →
+    s < H - (s₀ - s) / y → R + (s₀ - s) / y - s₀ < n * (1 - s / (H - (s₀ - s) / y)) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **A shorter cancellation with one pentagonal view.** A bipyramid over a pentagon: the pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The nine letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
+`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`. The letters `N`, `H`, `s₀` are given by three linear equations. Put `r = m / b` and `v = (N + m - a) / b`. Suppose:
+* `(1 - i) k ≤ (1 - J) f`, `i + f < 1 + d`, `m (1 - i) < (a - 1) f`, `s₀ b < m ≤ b` and `v < 0`;
+* `i (b - m) + f - d ≥ 0`;
+* there is a position `X ≥ (a - 1) / b` of the pentagonal view with `s₀ + H X > r`, `1 + ((1 - c - k) / J) X > r`, `N X + v < r` and `k X (1 - s₀) > (1 - J) (r - s₀) + (c + k) (1 - r) s₀`.
+Then every image of the solid under a linear bijection is locally Rupert. No view has to be checked: all outlines which are used exist under these inequalities.
+
+Why: Suppose that the solid is not locally Rupert. In the outline of a view, a direction which turns no corner the other way rises. (1) At the view `e - s₀ g` the outline is `0 5 3 6`, and `-p` rises: `e·p ≤ s₀ p·g`.
+(2) At the view `e` the outline is `1 5 4 6`, and `p - e` and `g - e` rise: `|e|² ≤ e·p` and `|e|² ≤ e·g`. (3) At the view `e + X p - r g` the outline is the limit of the pentagon `1 2 3 4 6`, and `e - g` rises.
+(4) At the view `e - r g` the outline is `0 5 3 6` again, and `0 - 5` rises. Add `k` times the row (3) to the row (4): the terms with `|g|²` cancel. What is left, with (1) and (2), contradicts the last inequality.
+
+Only the term `k X (1 - s₀)` of the last inequality depends on `X`, so the best `X` is the largest one which the other conditions allow.
+No tilt of the view of (2) is needed, in contrast to `BipyramidWithAPentagonViewIsLocallyRupert`. -/
+def BipyramidWithAShortPentagonCancellationIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k N H s₀ X : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    N * (i * b - d) = b * (1 - f) + d * (m - a) → i * H - d * s₀ + f = 1 → J * H + c * s₀ + k = 1 →
+    (1 - i) * k ≤ (1 - J) * f → i + f < 1 + d → m * (1 - i) < (a - 1) * f → s₀ * b < m → m ≤ b →
+    0 ≤ i * (b - m) + f - d → (N + m - a) / b < 0 → (a - 1) / b ≤ X → m / b < s₀ + H * X → m / b < 1 + (1 - c - k) / J * X → N * X + (N + m - a) / b < m / b →
+    (1 - J) * (m / b - s₀) + (c + k) * (1 - m / b) * s₀ < k * X * (1 - s₀) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+end PentagonViews
 
 end MinimalityExtra

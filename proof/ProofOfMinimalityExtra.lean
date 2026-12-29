@@ -427,6 +427,10 @@ public import MinimalityExtra.PairsOfQuadrilateralViews
 public import MinimalityExtra.TiltedViews
 public import MinimalityExtra.TwoViewsOnALine
 public import MinimalityExtra.ThreeViewsBeyondABound
+public import MinimalityExtra.RowsOfABipyramidOutline
+public import MinimalityExtra.BipyramidWithAPentagonView
+public import MinimalityExtra.BipyramidWithASecondPentagonView
+public import MinimalityExtra.BipyramidWithAShortPentagonCancellation
 public import MinimalityExtra.ThreeBalancedParallelFaces
 public import MinimalityExtra.ViewPushedAlongTheApexDirection
 public import MinimalityExtra.SideParallelToTwoFacesSmall
@@ -5220,3 +5224,18 @@ example : MinimalityExtra.BipyramidWithTwoViewsOnALineIsLocallyRupert := Minimal
 example : MinimalityExtra.BipyramidWithAViewBeyondTheBoundIsLocallyRupert := MinimalityExtra.bipyramidWithAViewBeyondTheBoundIsLocallyRupert
 /-- info: 'MinimalityExtra.bipyramidWithAViewBeyondTheBoundIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAViewBeyondTheBoundIsLocallyRupert
+
+-- One pentagonal view and three quadrilateral views of a bipyramid over a pentagon.
+example : MinimalityExtra.BipyramidWithAPentagonViewIsLocallyRupert := MinimalityExtra.bipyramidWithAPentagonViewIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAPentagonViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAPentagonViewIsLocallyRupert
+
+-- One pentagonal view and four quadrilateral ones.
+example : MinimalityExtra.BipyramidWithASecondPentagonViewIsLocallyRupert := MinimalityExtra.bipyramidWithASecondPentagonViewIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithASecondPentagonViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithASecondPentagonViewIsLocallyRupert
+
+-- One pentagonal view and three quadrilateral ones: a shorter cancellation without a tilt.
+example : MinimalityExtra.BipyramidWithAShortPentagonCancellationIsLocallyRupert := MinimalityExtra.bipyramidWithAShortPentagonCancellationIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAShortPentagonCancellationIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAShortPentagonCancellationIsLocallyRupert
