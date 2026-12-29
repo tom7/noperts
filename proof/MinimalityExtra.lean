@@ -14871,4 +14871,161 @@ def BipyramidWithASmallCoefficientAtAnApexEdgeIsLocallyRupert : Prop :=
     (b * J + c) * (i * (1 - k) - J * (1 - f)) ≤ J * d + i * c →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
 
+open scoped RealInnerProductSpace in
+/-- **A side of a bipyramid that is parallel to a face.** The solid is a bipyramid over the pentagon `0 1 2 3 4` with
+the apexes `5` and `6`; `U i` and `V i` are outer normals of the faces at the side `i, i+1` with `5` and with `6`.
+The plane of `0`, `5`, `6` meets the side `23` in the point `M = x 3 + t • (x 2 - x 3)`, and
+`x 0 - M = α • (x 5 - M) + β • (x 6 - M)`. Suppose that:
+* the side `23` is parallel to the face `015`, and the other three faces at `0` are not parallel to it, with the
+  signs shown;
+* `1 < α`.
+
+Then the solid is locally Rupert, for every scalar product. -/
+def BipyramidWithASideParallelToOneFaceIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (t α β : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) →
+    IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) →
+    IsOuterNormal x {0, 4, 5} (U 4) → IsOuterNormal x {0, 1, 6} (V 0) →
+    IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) →
+    IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    ⟪U 0, x 2 - x 3⟫ = 0 → 0 < ⟪V 0, x 2 - x 3⟫ → ⟪U 4, x 2 - x 3⟫ < 0 → ⟪V 4, x 2 - x 3⟫ < 0 →
+    0 ≤ t → t ≤ 1 →
+    x 0 - (x 3 + t • (x 2 - x 3)) =
+      α • (x 5 - (x 3 + t • (x 2 - x 3))) + β • (x 6 - (x 3 + t • (x 2 - x 3))) →
+    1 < α →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+open scoped RealInnerProductSpace in
+/-- **A bipyramid with two parallel sides of the ring.** The notation is as in
+`BipyramidWithASideParallelToOneFaceIsLocallyRupert`. Suppose that the side `23` is parallel to both faces `015` and
+`016` (so it is parallel to the side `01`), that the faces `045` and `046` are not parallel to it, with the signs shown,
+and that `0 < t`. Then the solid is locally Rupert, for every scalar product. There is no condition on `α` and `β`. -/
+def BipyramidWithTwoParallelRingSidesIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (t α β : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) →
+    IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) →
+    IsOuterNormal x {0, 4, 5} (U 4) → IsOuterNormal x {0, 1, 6} (V 0) →
+    IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) →
+    IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    ⟪U 0, x 2 - x 3⟫ = 0 → ⟪V 0, x 2 - x 3⟫ = 0 → ⟪U 4, x 2 - x 3⟫ < 0 → ⟪V 4, x 2 - x 3⟫ < 0 →
+    0 < t → t ≤ 1 →
+    x 0 - (x 3 + t • (x 2 - x 3)) =
+      α • (x 5 - (x 3 + t • (x 2 - x 3))) + β • (x 6 - (x 3 + t • (x 2 - x 3))) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+open scoped RealInnerProductSpace in
+/-- **A side of the pentagon that is parallel to two faces, with small coefficients.** The solid is
+a bipyramid over the pentagon `0 1 2 3 4` with the apexes `5` and `6`. `U i` and `V i` are the outer
+normals of the faces at the side from `i` to `i + 1` of the pentagon, with the apex `5` and with the
+apex `6`. Let `d = x 2 - x 3`. Suppose that:
+* The side `23` is parallel to the faces `015` and `046`: `⟪U 0, d⟫ = 0` and `⟪V 4, d⟫ = 0`.
+* In the view `d`, the face `016` is visible and the face `045` is hidden.
+* `M = x 3 + t • d` is an inner point of the side `23`, and
+  `x 0 - M = α • (x 5 - M) + β • (x 6 - M)` with `α ≤ 1` and `β ≤ 1`.
+
+Then the solid is locally Rupert, and so is every image of it under a linear bijection `A`. So this
+is true for every choice of the lengths and angles. The faces imply `0 < α`, `0 < β` and
+`1 < α + β`.
+
+An example is given by the points `(0, 6, 6)`, `(2, 7, 3)`, `(2, 0, 0)`, `(-2, 0, 0)`,
+`(-2, 3, 7)`, `(0, 8, 0)`, `(0, 0, 8)` with `t = 1/2` and `α = β = 3/4`. -/
+def BipyramidWithASideParallelToTwoFacesAndSmallCoefficientsIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (t α β : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) →
+    IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) →
+    IsOuterNormal x {0, 4, 5} (U 4) → IsOuterNormal x {0, 1, 6} (V 0) →
+    IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) →
+    IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    ⟪U 0, x 2 - x 3⟫ = 0 → ⟪V 4, x 2 - x 3⟫ = 0 →
+    0 < ⟪V 0, x 2 - x 3⟫ → ⟪U 4, x 2 - x 3⟫ < 0 → 0 < t → t < 1 →
+    x 0 - (x 3 + t • (x 2 - x 3)) =
+      α • (x 5 - (x 3 + t • (x 2 - x 3))) + β • (x 6 - (x 3 + t • (x 2 - x 3))) →
+    α ≤ 1 → β ≤ 1 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
+
+open scoped RealInnerProductSpace in
+/-- **Two linear rows from an altitude and two views through piercing points.** The solid is an octahedron with a cap
+`x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. Let `p l = x l - x 6` and
+`x (3 + l) - x 6 = ∑ m, q l m • p m` with `q l m < 1` for `l ≠ m`, and let `c l = q l l / (∑ m, q l m - 1)`.
+Let `i`, `j`, `k` be different. Let `F` and `G` be outer normals of the faces that contain only `x i`, resp. only `x j`,
+of the three vertices `x 0`, `x 1`, `x 2`. Let `Γ` be a bound from an altitude in the face `x i`, `x j`, `x 6`: either
+`⟪G, p i⟫ ≥ 0` and `q i i + q i j - 1 ≤ Γ * q i k`, or `⟪F, p j⟫ ≥ 0` and `q j j + q j i - 1 ≤ Γ * q j k`
+(if both signs hold, `Γ` can be the smaller of the two quotients). Let `L`, `M` be the squared lengths of `p i`, `p j`
+and `u = -⟪p i, p j⟫`, `v = -⟪p i, p k⟫`, `w = -⟪p j, p k⟫`. Suppose that the solid is not locally Rupert.
+
+Then `w + A * (v + Γ * u) ≤ Γ * M` and `w + Γ * u ≤ B * (Γ * L - v)` for all numbers `A` and `B ≥ 0` such that
+* `A * (1 - c i) ≤ c i` or `A * (1 - c i - c k) ≤ c i - c k * Γ`, and
+* `1 - c j ≤ B * c j` or `1 - c j - c k ≤ B * (c j - c k * Γ)`.
+
+The first choice in each line holds without any condition on `Γ`: one can take `A = c i / (1 - c i)` and
+`B = (1 - c j) / c j`. The second choice is the sharper one if `c i - c k * Γ > 0`, resp. `c j - c k * Γ > 0`.
+Nothing is assumed about the other signs of the normals. -/
+def TwoCutsFromAnAltitudeForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ¬ IsLocallyRupert (Finset.univ.image x) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (p : Fin 3 → ℝ³), (∀ l, p l = ![x 0, x 1, x 2] l - x 6) →
+    ∀ (c : Fin 3 → ℝ), (∀ l, c l = q l l / (∑ m, q l m - 1)) →
+    ∀ (F G : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) F →
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) G →
+    ∀ (Γ : ℝ), (0 ≤ ⟪G, p i⟫ ∧ q i i + q i j - 1 ≤ Γ * q i k) ∨ (0 ≤ ⟪F, p j⟫ ∧ q j j + q j i - 1 ≤ Γ * q j k) →
+    ∀ (A B : ℝ), A * (1 - c i) ≤ c i ∨ A * (1 - c i - c k) ≤ c i - c k * Γ → 0 ≤ B →
+    1 - c j ≤ B * c j ∨ 1 - c j - c k ≤ B * (c j - c k * Γ) →
+    -⟪p j, p k⟫ + A * (-⟪p i, p k⟫ + Γ * -⟪p i, p j⟫) ≤ Γ * ⟪p j, p j⟫ ∧
+      -⟪p j, p k⟫ + Γ * -⟪p i, p j⟫ ≤ B * (Γ * ⟪p i, p i⟫ - -⟪p i, p k⟫)
+
+open scoped RealInnerProductSpace in
+/-- **The necessary linear rows for the Gram matrix of the edges at the tip.** `q` is as in
+`TwoCutsFromAnAltitudeForCoordinatesBelowOne`, `n a b` is the product of `p b` with an outer normal of the face that
+contains only `x a` of `x 0`, `x 1`, `x 2`, and `g a b` stands for `⟪p a, p b⟫`. Only the signs of `n a b` are used.
+
+The rows are: `g` is symmetric with positive diagonal and no positive entry off the diagonal (no acute angle at the
+tip); for different `a`, `b`, `d` the view through two piercing points; and for every bound `Γ` from an altitude and
+all admissible `A`, `B` the two rows of `TwoCutsFromAnAltitudeForCoordinatesBelowOne`. All rows are linear in `g`. -/
+def LinearRowsAtTheTip (q n g : Fin 3 → Fin 3 → ℝ) : Prop :=
+  (∀ a b, g a b = g b a) ∧ (∀ a, 0 < g a a) ∧ (∀ a b, a ≠ b → g a b ≤ 0) ∧
+  ∀ (c : Fin 3 → ℝ), (∀ l, c l = q l l / (∑ m, q l m - 1)) →
+    ∀ (a b d : Fin 3), a ≠ b → b ≠ d → a ≠ d →
+      c a * g a a + c b * g a b + (1 - c a - c b) * g a d ≤ c a * g d a + c b * g d b + (1 - c a - c b) * g d d ∧
+      ∀ (Γ : ℝ), (0 ≤ n b a ∧ q a a + q a b - 1 ≤ Γ * q a d) ∨ (0 ≤ n a b ∧ q b b + q b a - 1 ≤ Γ * q b d) →
+        ∀ (A B : ℝ), A * (1 - c a) ≤ c a ∨ A * (1 - c a - c d) ≤ c a - c d * Γ → 0 ≤ B →
+        1 - c b ≤ B * c b ∨ 1 - c b - c d ≤ B * (c b - c d * Γ) →
+        -g b d + A * (-g a d + Γ * -g a b) ≤ Γ * g b b ∧ -g b d + Γ * -g a b ≤ B * (Γ * g a a - -g a d)
+
+open scoped RealInnerProductSpace in
+/-- **A test of the shape with two directed corners, for the type of the Septopert.** The solid and the letters are as in
+`TwoCutsFromAnAltitudeForCoordinatesBelowOne`, `G a` is an outer normal of the face that contains only `x a` of `x 0`,
+`x 1`, `x 2`, and `n a b = ⟪G a, p b⟫`. Any number of the signs of `n` can be negative.
+
+A directed corner is given by different `m`, `o`, `r`; let `v = x (3 + m) - x o` and suppose that `⟪G m, v⟫ > 0`. By
+`LocallyRupertForAViewAtADirectedCorner` the solid is locally Rupert if the two numbers `⟪x (3 + r) - x m, v⟫` and
+`⟪x (3 + m) - x (3 + r), v⟫` are positive. Both are sums `∑ a, ∑ b, α a * β b * ⟪p a, p b⟫` with coefficients from
+`q`: `β = q m - e o`, and `α = q r - e m`, resp. `α = q m - q r`, where `e` is the standard basis.
+
+The test takes two directed corners and asks: at every matrix `g` that satisfies `LinearRowsAtTheTip`, both numbers of
+the first corner are positive, or both numbers of the second corner are positive. So the unknown metric `⟪p a, p b⟫` is
+eliminated: the test is a statement about the shape (`q` and the signs of `n`) only. For a given shape it is a finite
+linear feasibility problem in the six entries of `g`, for each of the four ways to choose one comparison at each corner.
+If it holds, the solid is locally Rupert, whatever the lengths and angles at the tip are. -/
+def TwoDirectedCornersWithLinearRowsForCoordinatesBelowOne : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (G : Fin 3 → ℝ³), (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    ∀ (n : Fin 3 → Fin 3 → ℝ), (∀ a b, n a b = ⟪G a, ![x 0, x 1, x 2] b - x 6⟫) →
+    ∀ (m o r : Fin 3), m ≠ o → m ≠ r → o ≠ r → 0 < ⟪G m, ![x 3, x 4, x 5] m - ![x 0, x 1, x 2] o⟫ →
+    ∀ (m' o' r' : Fin 3), m' ≠ o' → m' ≠ r' → o' ≠ r' → 0 < ⟪G m', ![x 3, x 4, x 5] m' - ![x 0, x 1, x 2] o'⟫ →
+    (∀ g : Fin 3 → Fin 3 → ℝ, LinearRowsAtTheTip q n g →
+      (0 < ∑ a, ∑ b, (q r - Pi.single m 1 : Fin 3 → ℝ) a * (q m - Pi.single o 1 : Fin 3 → ℝ) b * g a b ∧
+        0 < ∑ a, ∑ b, (q m - q r) a * (q m - Pi.single o 1 : Fin 3 → ℝ) b * g a b) ∨
+      (0 < ∑ a, ∑ b, (q r' - Pi.single m' 1 : Fin 3 → ℝ) a * (q m' - Pi.single o' 1 : Fin 3 → ℝ) b * g a b ∧
+        0 < ∑ a, ∑ b, (q m' - q r') a * (q m' - Pi.single o' 1 : Fin 3 → ℝ) b * g a b)) →
+    IsLocallyRupert (Finset.univ.image x)
+
 end MinimalityExtra

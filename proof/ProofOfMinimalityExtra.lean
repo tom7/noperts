@@ -410,6 +410,9 @@ public import MinimalityExtra.SideParallelToTwoFaces
 public import MinimalityExtra.BipyramidWithViewsInAFacePlane
 public import MinimalityExtra.SmallCoefficientAtAnApexEdge
 public import MinimalityExtra.TwoMirrorLabels
+public import MinimalityExtra.SideParallelToTwoFacesSmall
+public import MinimalityExtra.TiedSides
+public import MinimalityExtra.TwoCutsFromAnAltitude
 public import MinimalityExtra.CapLevelAndOneDeterminant
 public import MinimalityExtra.PivotInTheQuadrilateral
 public import MinimalityExtra.BipyramidSweep
@@ -4880,3 +4883,22 @@ theorem MinimalityExtra.bipyramidWithViewsInAFacePlaneIsLocallyRupert :
 /-- info: 'MinimalityExtra.bipyramidWithASmallCoefficientAtAnApexEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.bipyramidWithASmallCoefficientAtAnApexEdgeIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithASideParallelToOneFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.bipyramidWithASideParallelToOneFaceIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithTwoParallelRingSidesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.bipyramidWithTwoParallelRingSidesIsLocallyRupert
+
+/-- info: 'MinimalityExtra.bipyramidWithASideParallelToTwoFacesAndSmallCoefficientsIsLocallyRupert' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms MinimalityExtra.bipyramidWithASideParallelToTwoFacesAndSmallCoefficientsIsLocallyRupert
+
+/-- info: 'MinimalityExtra.twoCutsFromAnAltitudeForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoCutsFromAnAltitudeForCoordinatesBelowOne
+/-- info: 'MinimalityExtra.twoDirectedCornersWithLinearRowsForCoordinatesBelowOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoDirectedCornersWithLinearRowsForCoordinatesBelowOne
