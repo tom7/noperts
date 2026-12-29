@@ -60,6 +60,9 @@ axis. Vertex 4k + s is seed s rotated by k · 72°. The seeds (`seedVertex`), to
 
 ![Two views of Nopert #231, with tables of its edges and vertices](web/nopert231-data.svg)
 
+Here's an [STL file](web/nopert231.stl) that you can 3D print.
+This one has irrational coordinates, so it cannot be exact in float.
+
 ## The statement
 
 In [`proof/Nopert231.lean`](proof/Nopert231.lean):

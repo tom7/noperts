@@ -14,6 +14,9 @@ Tom 7, 7 Nov 2026
 
 ![The SeptopertM12, spinning around with confidence](web/septopert-m12.gif)
 
+Here is an exact [STL file](web/septopert-m12.stl) (in the integer coordinates
+below).
+
 SeptopertM12 is the convex hull of these points (its vertices):
 
 ```
