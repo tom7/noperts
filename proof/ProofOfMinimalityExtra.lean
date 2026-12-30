@@ -457,6 +457,43 @@ public import MinimalityExtra.OneWrongSign.AltitudeGuardFails
 public import MinimalityExtra.OneWrongSign.RowsImplyPositiveProduct
 public import MinimalityExtra.OneWrongSign.RowsOfTheSolid
 public import MinimalityExtra.OneWrongSign.InTheCoordinatesOfTheTip
+public import MinimalityExtra.RightAngledSolidTwoViews
+public import MinimalityExtra.RightAngledSolidCycles
+public import MinimalityExtra.TricappedMiddleRange.Numbers
+public import MinimalityExtra.TricappedMiddleRange.LowerHalf
+public import MinimalityExtra.TricappedMiddleRange.LowFirstView
+public import MinimalityExtra.TricappedMiddleRange.SystemOfTheSolid
+public import MinimalityExtra.TricappedMiddleRange.UpperHalfPolynomial
+public import MinimalityExtra.TricappedMiddleRange.UpperHalf
+public import MinimalityExtra.TricappedMiddleRange.UpperHalfDone
+public import MinimalityExtra.TricappedMiddleRange.CaseOnePolynomial
+public import MinimalityExtra.TricappedMiddleRange.CaseTwoPolynomial
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeDefinitions
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeCertificates5
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeCertificates6
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeCertificates7
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeCertificates4
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeCertificates2
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeLeafU1
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeLeafM1
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeLeafM2
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeLeafO1
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeLeafO2
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeLeafO3
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeLeafO4
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeLeafN1
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeLeafN2
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeLeafN3
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeReduction
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeLargeProduct
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeLeafN4
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeSplit
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeCertificates3
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeCertificates1
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeCertificates8
+public import MinimalityExtra.TricappedMiddleRange.CaseThreeEnds
+public import MinimalityExtra.TricappedMiddleRange.CaseThree
+public import MinimalityExtra.TricappedMiddleRange.Solved
 public import MinimalityExtra.ThreeBalancedParallelFaces
 public import MinimalityExtra.ViewPushedAlongTheApexDirection
 public import MinimalityExtra.SideParallelToTwoFacesSmall
@@ -5404,3 +5441,53 @@ example : MinimalityExtra.OneWrongSignWithTwoNonpositiveProductsIsLocallyRupert 
 -- One wrong sign, in the coordinates of the tip.
 /-- info: 'MinimalityExtra.oneWrongSignInCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneWrongSignInCoordinates
+
+-- `RightAngledSolidIsRupertByTwoViewsWithTheSameApexAngle`.
+example : MinimalityExtra.RightAngledSolidIsRupertByTwoViewsWithTheSameApexAngle := MinimalityExtra.rightAngledSolidIsRupertByTwoViewsWithTheSameApexAngle
+/-- info: 'MinimalityExtra.rightAngledSolidIsRupertByTwoViewsWithTheSameApexAngle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidIsRupertByTwoViewsWithTheSameApexAngle
+
+-- `RightAngledSolidWithACycleOfArrowsIsLocallyRupert`.
+example : MinimalityExtra.RightAngledSolidWithACycleOfArrowsIsLocallyRupert := MinimalityExtra.rightAngledSolidWithACycleOfArrowsIsLocallyRupert
+/-- info: 'MinimalityExtra.rightAngledSolidWithACycleOfArrowsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidWithACycleOfArrowsIsLocallyRupert
+
+-- `RightAngledSolidWithEqualRowSumsAndCyclicLargerEntriesIsLocallyRupert`.
+example : MinimalityExtra.RightAngledSolidWithEqualRowSumsAndCyclicLargerEntriesIsLocallyRupert := MinimalityExtra.rightAngledSolidWithEqualRowSumsAndCyclicLargerEntriesIsLocallyRupert
+/-- info: 'MinimalityExtra.rightAngledSolidWithEqualRowSumsAndCyclicLargerEntriesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidWithEqualRowSumsAndCyclicLargerEntriesIsLocallyRupert
+
+-- `RightAngledSolidWithPiercingSumAboveOneIsLocallyRupert`.
+example : MinimalityExtra.RightAngledSolidWithPiercingSumAboveOneIsLocallyRupert := MinimalityExtra.rightAngledSolidWithPiercingSumAboveOneIsLocallyRupert
+/-- info: 'MinimalityExtra.rightAngledSolidWithPiercingSumAboveOneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidWithPiercingSumAboveOneIsLocallyRupert
+
+-- `RightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert`.
+example : MinimalityExtra.RightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert := MinimalityExtra.rightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert
+/-- info: 'MinimalityExtra.rightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert
+
+-- `RightAngledSolidWithCyclicCoordinatesOutsideTheFamilyIsRupert`.
+example : MinimalityExtra.RightAngledSolidWithCyclicCoordinatesOutsideTheFamilyIsRupert := MinimalityExtra.rightAngledSolidWithCyclicCoordinatesOutsideTheFamilyIsRupert
+/-- info: 'MinimalityExtra.rightAngledSolidWithCyclicCoordinatesOutsideTheFamilyIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidWithCyclicCoordinatesOutsideTheFamilyIsRupert
+
+-- `EqualLengthSolidThatIsNotRupertHasNestedRows`.
+example : MinimalityExtra.EqualLengthSolidThatIsNotRupertHasNestedRows := MinimalityExtra.equalLengthSolidThatIsNotRupertHasNestedRows
+/-- info: 'MinimalityExtra.equalLengthSolidThatIsNotRupertHasNestedRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.equalLengthSolidThatIsNotRupertHasNestedRows
+
+-- `RightAngledSolidInABoxWithSimilarRowGapsIsRupert`.
+example : MinimalityExtra.RightAngledSolidInABoxWithSimilarRowGapsIsRupert := MinimalityExtra.rightAngledSolidInABoxWithSimilarRowGapsIsRupert
+/-- info: 'MinimalityExtra.rightAngledSolidInABoxWithSimilarRowGapsIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidInABoxWithSimilarRowGapsIsRupert
+
+-- `RightAngledSolidWithCyclicCoordinatesThatIsNotRupertIsInTheSymmetricFamily`.
+example : MinimalityExtra.RightAngledSolidWithCyclicCoordinatesThatIsNotRupertIsInTheSymmetricFamily := MinimalityExtra.rightAngledSolidWithCyclicCoordinatesThatIsNotRupertIsInTheSymmetricFamily
+/-- info: 'MinimalityExtra.rightAngledSolidWithCyclicCoordinatesThatIsNotRupertIsInTheSymmetricFamily' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidWithCyclicCoordinatesThatIsNotRupertIsInTheSymmetricFamily
+
+-- `TricappedWithHighMiddleCornerOrBoundedSecondCapIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithHighMiddleCornerOrBoundedSecondCapIsLocallyRupert := MinimalityExtra.tricappedWithHighMiddleCornerOrBoundedSecondCapIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithHighMiddleCornerOrBoundedSecondCapIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithHighMiddleCornerOrBoundedSecondCapIsLocallyRupert

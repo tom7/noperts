@@ -16593,4 +16593,234 @@ def OneWrongSignWithTwoNonpositiveProductsIsLocallyRupert : Prop :=
 
 end OneWrongSignTwoProducts
 
+section TwoViewsWithTheSameApexAngle
+
+open scoped RealInnerProductSpace
+
+/-! ## Right-angled solids: two views with the same apex angle -/
+
+/-- **A right-angled solid is Rupert by two views with the same apex angle.** The points `p 0`, `p 1`, `p 2` are on three perpendicular axes, at the distances `|L 0|`, `|L 1|`, `|L 2|` from the
+origin; let
+`w l = 1 / L l ^ 2`. The solid has these three vertices, three more vertices `A l` with the coordinates `q l 0`, `q l 1`, `q l 2`, and a tip `∑ l, t l • p l`, where `t l ≥ 0` and
+`t 0 + t 1 + t 2 ≤ 1`. Suppose
+that the seven points `p l`, `A l` and `0` have the type of the Septopert, with `0` as the tip (the face `A 0 A 1 A 2` is not needed), and that the outer normals of the three faces with one vertex
+`p i`
+have positive products with the three edges at `0`.
+
+Let `i`, `j`, `k` be the three axes in some order, `π` any permutation of the axes (the lengths need not be equal), and `i'`, `j'`, `k'` the images of `i`, `j`, `k`. Let
+`R a = q a 0 + q a 1 + q a 2 - 1`.
+The first view is along `v i • p i + v j • p j + v k • p k` and the second along `v' i • p i' + v' j • p j' + v' k • p k'`, where the coordinates of `v` and of `v'` have the sum 1. In the first view
+the bump of
+`A i` is on the outline: `q i i < R i * v i`, `R i * v j < q i j`, `R i * v k < q i k`. In the second view the bump of `A i'` is on the outline: `q i' i' < R i' * v' i`, `R j' * v' j < q j' j'`,
+`R k' * v' k < q k' k'`, `0 ≤ v' j`, `0 ≤ v' k`.
+
+The three equations say that there are `a`, `b` between 0 and 1 such that the Gram matrix of the coordinate functions of the first shadow of the triangle (in the basis of its sides `p j - p i`,
+`p k - p i`) is the one of the second shadow, scaled by `a` and `b`. In other words: the two shadows have the same angle at the corner `p i`, resp. `p i'`, and the two sides there are `a` and `b`
+times as long
+in the second one. Let `U = q i j - R i * v j`, `W = q i k - R i * v k`, and `U'`, `W'` the same for the row `i'` with the columns `j'`, `k'` and the view `v'`. If the point `(a U', b W')` is
+strictly below the two
+far sides of the quadrilateral `(0, 0)`, `(1, 0)`, `(U, W)`, `(0, 1)`, then the solid is Rupert.
+
+Why: Put the second shadow on the first one such that `p i'` is on `p i`. Then `p j'` and `p k'` are on the two sides of the outline at `p i`, strictly before their ends, the fourth corner `A i'` of
+the
+second outline is strictly inside, and so are the other vertices of the copy. A small translation towards an interior point gives a passage.
+
+The case `a = b = 1` with `v' = v` and equal lengths is `RightAngledSolidIsRupertByTwoBumpsOnATriangle`; there the outlines have three corners in common, and it is not a special case of this theorem.
+If both views are along an axis, `v = p i` and `v' = p i'` (the coordinates are 0 and 1), then `a = |L j' / L j|`, `b = |L k' / L k|`, and the two far sides of the quadrilateral are the condition of
+`RightAngledSolidIsRupertByAnExchangeOfAxes` (which also has the case that `a` or `b` is 1). -/
+def RightAngledSolidIsRupertByTwoViewsWithTheSameApexAngle : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (L : Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    (∀ l, L l ≠ 0) → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →
+    ∀ x : Fin 7 → ℝ³, x = ![p 0, p 1, p 2, ∑ m, q 0 m • p m, ∑ m, q 1 m • p m, ∑ m, q 2 m • p m, 0] →
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    ∀ (R v v' w : Fin 3 → ℝ) (a b : ℝ), (∀ l, R l = q l 0 + q l 1 + q l 2 - 1) → (∀ l, w l = (L l ^ 2)⁻¹) →
+    v i + v j + v k = 1 → v' i + v' j + v' k = 1 → 0 ≤ v' j → 0 ≤ v' k →
+    q i i < R i * v i → R i * v j < q i j → R i * v k < q i k →
+    q (π i) (π i) < R (π i) * v' i → R (π j) * v' j < q (π j) (π j) → R (π k) * v' k < q (π k) (π k) →
+    0 < a → a < 1 → 0 < b → b < 1 →
+    (1 - v j) ^ 2 * w j + v j ^ 2 * (w i + w k) = a ^ 2 * ((1 - v' j) ^ 2 * w (π j) + v' j ^ 2 * (w (π i) + w (π k))) →
+    v j * v k * w i - (1 - v j) * v k * w j - v j * (1 - v k) * w k =
+      a * b * (v' j * v' k * w (π i) - (1 - v' j) * v' k * w (π j) - v' j * (1 - v' k) * w (π k)) →
+    (1 - v k) ^ 2 * w k + v k ^ 2 * (w i + w j) = b ^ 2 * ((1 - v' k) ^ 2 * w (π k) + v' k ^ 2 * (w (π i) + w (π j))) →
+    let U := q i j - R i * v j
+    let W := q i k - R i * v k
+    let U' := q (π i) (π j) - R (π i) * v' j
+    let W' := q (π i) (π k) - R (π i) * v' k
+    (1 - W) * (a * U') + U * (b * W') < U → W * (a * U') + (1 - U) * (b * W') < W →
+    ∀ t : Fin 3 → ℝ, (∀ l, 0 ≤ t l) → ∑ l, t l ≤ 1 →
+      IsRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+end TwoViewsWithTheSameApexAngle
+
+section CyclesOfArrows
+
+open scoped RealInnerProductSpace
+
+/-! ## Right-angled solids: cycles of arrows and cyclic coordinates -/
+
+/-- **An arrow from the axis `j` to the axis `k`.** `W l` is the squared length of the edge `p l`. The conditions are those of `EdgeDifferenceBelowRightAnglesIsLocallyRupert` without the tip: There
+is a number `r ≤ 1` such that the direction `p j - r • p k` works. -/
+def RightAngledArrow (q b : Fin 3 → Fin 3 → ℝ) (c H W : Fin 3 → ℝ) (j k : Fin 3) : Prop :=
+  ∃ (i : Fin 3) (r : ℝ), i ≠ j ∧ j ≠ k ∧ i ≠ k ∧ 0 < r ∧ r ≤ 1 ∧ c j * (1 - r) < 1 ∧ q j i < 1 ∧ r * b i k < b i j ∧ q j j * W j < r * (q j k * W k) ∧
+    (r < b k j ∨ r * H k < H j ∧ q i j * W j < r * (q i k * W k))
+
+/-- **A right-angled solid with a cycle of arrows is locally Rupert, for every tip.** The edges `p l` are perpendicular, with any lengths, and `q`, `b`, `c`, `H` are as in
+`EdgeDifferenceBelowRightAnglesIsLocallyRupert`. Suppose that there is a nonempty set `S` of axes and an arrow from each `j ∈ S` to some `σ j ∈ S`. So the arrows contain a cycle.
+
+Why: An arrow from `j` to `k` can be used if `t k * ‖p k‖ ^ 2 ≤ t j * ‖p j‖ ^ 2`, since `r ≤ 1`. This is true for the arrow that starts where `t j * ‖p j‖ ^ 2` is largest in `S`. -/
+def RightAngledSolidWithACycleOfArrowsIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H t : Fin 3 → ℝ) (S : Finset (Fin 3)) (σ : Fin 3 → Fin 3), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) →
+    (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → (∀ l, 0 ≤ t l) → ∑ l, t l < 1 → S.Nonempty → (∀ j ∈ S, σ j ∈ S) → (∀ j ∈ S, RightAngledArrow q b c H (fun l => ‖p l‖ ^ 2) j (σ j)) →
+    IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **Equal row sums, equal diagonals and cyclic larger entries: locally Rupert for every tip.** The edges `p l` are perpendicular. The diagonal entries are all `z`, the row sums are all `s > 1`, and
+the entries off the diagonal are between `z` and `1`. In a cyclic order `i`, `j`, `k` of the axes, the larger entry of the row `i` is in the column `k`, that of the row `j` in the column `i`, and
+that of the row `k` in the column `j`. The three differences can be all different. The lengths only have to satisfy six inequalities, which are true for equal lengths and for lengths close to equal.
+
+Why: There are arrows `j → k → i → j`, so `RightAngledSolidWithACycleOfArrowsIsLocallyRupert` applies. -/
+def RightAngledSolidWithEqualRowSumsAndCyclicLargerEntriesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (z s : ℝ) (t : Fin 3 → ℝ) (i j k : Fin 3), LinearIndependent ℝ p → (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → i ≠ j → j ≠ k → i ≠ k →
+    0 < z → 1 < s → (∀ a, q a a = z) → (∀ a, ∑ m, q a m = s) → (∀ a b, a ≠ b → z < q a b) → (∀ a b, a ≠ b → q a b < 1) → q i j < q i k → q j k < q j i → q k i < q k j →
+    z * ‖p j‖ ^ 2 < q j k * ‖p k‖ ^ 2 → q i j * ‖p j‖ ^ 2 < q i k * ‖p k‖ ^ 2 → z * ‖p k‖ ^ 2 < q k i * ‖p i‖ ^ 2 → q j k * ‖p k‖ ^ 2 < q j i * ‖p i‖ ^ 2 →
+    z * ‖p i‖ ^ 2 < q i j * ‖p j‖ ^ 2 → q k i * ‖p i‖ ^ 2 < q k j * ‖p j‖ ^ 2 → (∀ l, 0 ≤ t l) → ∑ l, t l < 1 →
+    IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **A sum of piercing numbers above `1` gives local Rupert, for every tip.** The points `p l` are linearly independent, with any lengths and angles. The entries of `q` are positive, the row sums
+are larger than `1`, and the last condition says that the face with `p j`, `p k`, `A i` exists. The piercing number of the row `a` is `q a a / (∑ m, q a m - 1)`.
+
+Why: Choose `v` with sum `1` and `0 < v l` smaller than the piercing number of the row `l`. Seen along `∑ l, v l • p l`, all vertices, and the tip, are strictly inside the triangle `p 0`, `p 1`,
+`p 2`. -/
+def RightAngledSolidWithPiercingSumAboveOneIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (t : Fin 3 → ℝ), LinearIndependent ℝ p → (∀ l m, 0 < q l m) → (∀ a, 0 < ∑ m, q a m - 1) →
+    (∀ a l, l ≠ a → q a a * (∑ m, q l m - 1) < (∑ m, q a m - 1) * q l a) → 1 < ∑ a, q a a / (∑ m, q a m - 1) → (∀ l, 0 ≤ t l) → ∑ l, t l < 1 →
+    IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **Equal lengths and chiral coordinates: locally Rupert for every tip.** The edges `p l` are perpendicular and of equal length. The rows of the second triangle are `(z, x, y)`, `(y, z, x)`,
+`(x, y, z)` with `x ≠ y`, both larger than `z`.
+
+For example, `z = 2 / 7`, `x = 11 / 14`, `y = 4 / 5`.
+
+Why: If `x` or `y` is at least `1`, use `CyclicTriangleBelowRightAnglesIsLocallyRupert`. Otherwise the larger entries of the rows form a cycle, and
+`RightAngledSolidWithEqualRowSumsAndCyclicLargerEntriesIsLocallyRupert` applies. -/
+def RightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (z x y : ℝ) (t : Fin 3 → ℝ), LinearIndependent ℝ p → (∀ l m, l ≠ m → ⟪p l, p m⟫ = 0) → (∀ l m, ‖p l‖ = ‖p m‖) → 0 < z → z < x → z < y → 1 < z + x + y → x ≠ y →
+    (∀ l, 0 ≤ t l) → ∑ l, t l < 1 →
+    IsLocallyRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, (![![z, x, y], ![y, z, x], ![x, y, z]] : Fin 3 → Fin 3 → ℝ) l m • p m)
+
+/-- **A right-angled solid with cyclic coordinates outside the symmetric family is Rupert.** The solid and the conditions for the faces are as in `RightAngledSolidWithCyclicCoordinatesIsRupert`: the
+entries off the diagonal are cyclic, and the diagonal and the lengths are arbitrary. The symmetric family consists of the solids with equal lengths, equal diagonal entries and `q 0 1 = q 1 0`. All
+other solids are Rupert, for every tip.
+
+Why: For unequal lengths use `RightAngledSolidWithCyclicCoordinatesIsRupert`. For equal lengths and unequal diagonal entries use `RightAngledSolidWithEqualLengthsIsRupertByTwoBumps`, or
+`ThreeStripsAtTheTipIsLocallyRupert` if the sum of two entries off the diagonal is at most `1`. For equal lengths, equal diagonal entries and `q 0 1 ≠ q 1 0` use
+`RightAngledSolidWithEqualLengthsAndChiralCoordinatesIsLocallyRupert`.
+
+The bound for the tip is strict: a tip in the plane of `p 0`, `p 1`, `p 2` is only covered for unequal lengths. -/
+def RightAngledSolidWithCyclicCoordinatesOutsideTheFamilyIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (L : Fin 3 → ℝ), (∀ l, 0 < L l) → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →
+    ∀ x : Fin 7 → ℝ³, x = ![p 0, p 1, p 2, ∑ m, q 0 m • p m, ∑ m, q 1 m • p m, ∑ m, q 2 m • p m, 0] →
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    q 0 1 = q 1 2 → q 1 2 = q 2 0 → q 1 0 = q 2 1 → q 2 1 = q 0 2 → ((∃ a b, L a ≠ L b) ∨ (∃ a b, q a a ≠ q b b) ∨ q 0 1 ≠ q 1 0) →
+    ∀ t : Fin 3 → ℝ, (∀ l, 0 ≤ t l) → ∑ l, t l < 1 →
+      IsRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **An equal-length right-angled solid that is not Rupert has nested rows.** The three edges `p l` are perpendicular and have the same length, the faces are as in
+`RightAngledSolidWithEqualLengthsIsRupertByTwoBumps`, and the tip `∑ l, t l • p l` satisfies `0 ≤ t l` and `∑ l, t l < 1`. Let `c a = q a a / (∑ m, q a m - 1)` be the piercing number of the
+row `a`, let `S a` be the sum of its two entries off the diagonal minus `1`, and let `d a` be their difference in absolute value. If the solid is not Rupert, then:
+* The piercing numbers have a sum of at most `1`.
+* For any two rows, `|S a - S b| ≤ |S a * d b - S b * d a|`. That is, the intervals from `(1 - d a) / S a` to `(1 + d a) / S a` are nested.
+* If the entries off the diagonal are smaller than `1`, then the piercing numbers are almost equal when the `d a` are: If `c i` is the smallest and `c r` the largest one, `d a ≤ D < 1` and
+`d a - d b ≤ E`, then `(c r - c i) * c i * (1 - D) ^ 2 ≤ (1 - ∑ a, c a) * (1 - c i) * E`.
+* In particular, if moreover the sum of the piercing numbers is `1`, then they are all equal.
+
+Why: The first one is `RightAngledSolidWithPiercingSumAboveOneIsLocallyRupert`. For the others use `RightAngledSolidIsRupertByTwoBumpsOnATriangle`, and only two views of the rectangle of allowed
+views: close to the axis (for the second), and close to the corner where the two other coordinates are the largest possible ones (for the third). -/
+def EqualLengthSolidThatIsNotRupertHasNestedRows : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (ℓ : ℝ), 0 < ℓ → (∀ a b, ⟪p a, p b⟫ = if a = b then ℓ ^ 2 else 0) →
+    ∀ x : Fin 7 → ℝ³, x = ![p 0, p 1, p 2, ∑ m, q 0 m • p m, ∑ m, q 1 m • p m, ∑ m, q 2 m • p m, 0] →
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    ∀ t : Fin 3 → ℝ, (∀ l, 0 ≤ t l) → ∑ l, t l < 1 → ¬ IsRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m) →
+    ∀ c S d : Fin 3 → ℝ, (∀ a, c a = q a a / (∑ m, q a m - 1)) → (∀ a, S a = ∑ m, q a m - q a a - 1) → (∀ a, d a = |q a (a + 1) - q a (a + 2)|) →
+      ∑ a, c a ≤ 1 ∧ (∀ a b, |S a - S b| ≤ |S a * d b - S b * d a|) ∧
+      ((∀ a b, a ≠ b → q a b < 1) →
+        (∀ i r, (∀ a, c i ≤ c a) → (∀ a, c a ≤ c r) → ∀ D E, (∀ a, d a ≤ D) → D < 1 → (∀ a b, d a - d b ≤ E) →
+          (c r - c i) * c i * (1 - D) ^ 2 ≤ (1 - ∑ a, c a) * (1 - c i) * E) ∧
+        (∑ a, c a = 1 → ∀ a b, c a = c b))
+
+/-- **A right-angled solid in a box with similar row gaps is Rupert.** Three equal perpendicular edges, the faces as in `RightAngledSolidWithEqualLengthsIsRupertByTwoBumps`, the entries off the
+diagonal between `0.76` and `0.82`, the diagonal entries between `0.25` and `0.31`, and the larger entries off the diagonal in a cycle. Let `d a` be the difference of the two entries off the diagonal
+in the row `a`. If `4 * (d a - d b) ≤ d e` for all rows, then the solid is Rupert, for every tip.
+
+For example, the diagonal `0.28` and the rows `(0.28, 0.785, 0.795)`, `(0.796, 0.28, 0.785)`, `(0.785, 0.797, 0.28)`.
+
+Why: Suppose that the solid is not Rupert. By `EqualLengthSolidThatIsNotRupertHasNestedRows` the piercing numbers and the row sums are almost equal. Then there are the three arrows of
+`RightAngledSolidWithACycleOfArrowsIsLocallyRupert`. -/
+def RightAngledSolidInABoxWithSimilarRowGapsIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (ℓ : ℝ), 0 < ℓ → (∀ a b, ⟪p a, p b⟫ = if a = b then ℓ ^ 2 else 0) →
+    ∀ x : Fin 7 → ℝ³, x = ![p 0, p 1, p 2, ∑ m, q 0 m • p m, ∑ m, q 1 m • p m, ∑ m, q 2 m • p m, 0] →
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ a b, a ≠ b → 19 / 25 ≤ q a b ∧ q a b ≤ 41 / 50) → (∀ a, 1 / 4 ≤ q a a ∧ q a a ≤ 31 / 100) →
+    ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k → q i j < q i k → q j k < q j i → q k i < q k j →
+    (∀ a b e, 4 * (|q a (a + 1) - q a (a + 2)| - |q b (b + 1) - q b (b + 2)|) ≤ |q e (e + 1) - q e (e + 2)|) →
+    ∀ t : Fin 3 → ℝ, (∀ l, 0 ≤ t l) → ∑ l, t l < 1 → IsRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **A right-angled solid with cyclic coordinates that is not Rupert is in the symmetric family.** The solid and the conditions for the faces are as in
+`RightAngledSolidWithCyclicCoordinatesIsRupert`: the entries off the diagonal are cyclic, and the diagonal and the lengths are arbitrary. The tip `∑ l, t l • p l` satisfies `0 ≤ t l` and
+`∑ l, t l < 1`. If the solid is not Rupert, then the three lengths are equal, the three diagonal entries are equal, all six entries off the diagonal are equal to `q 0 1`, and the tip is on the axis
+(`t 0 = t 1 = t 2`). So the solid has the symmetries of the family of the SeptopertM7: a third turn and three mirrors. Moreover `x ^ 2 + 2 d x ≤ x + d` for `d = q 0 0` and `x = q 0 1`, and `t 0 = 0`
+or `t 0 * (4 x + 2 d - 2) ≤ d + x - 1`.
+
+Why: Outside the family use `RightAngledSolidWithCyclicCoordinatesOutsideTheFamilyIsRupert`. A member of the family is similar to a solid of `NopertOverSixSymmetricVerticesIsSymmetric`, which covers
+the tip. -/
+def RightAngledSolidWithCyclicCoordinatesThatIsNotRupertIsInTheSymmetricFamily : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (L : Fin 3 → ℝ), (∀ l, 0 < L l) → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →
+    ∀ x : Fin 7 → ℝ³, x = ![p 0, p 1, p 2, ∑ m, q 0 m • p m, ∑ m, q 1 m • p m, ∑ m, q 2 m • p m, 0] →
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    q 0 1 = q 1 2 → q 1 2 = q 2 0 → q 1 0 = q 2 1 → q 2 1 = q 0 2 →
+    ∀ t : Fin 3 → ℝ, (∀ l, 0 ≤ t l) → ∑ l, t l < 1 →
+      ¬ IsRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m) →
+      (∀ a b, L a = L b) ∧ (∀ a b, q a a = q b b) ∧ (∀ a b, a ≠ b → q a b = q 0 1) ∧ (∀ a b, t a = t b) ∧
+        q 0 1 ^ 2 + 2 * q 0 0 * q 0 1 ≤ q 0 1 + q 0 0 ∧ (0 < t 0 → t 0 * (4 * q 0 1 + 2 * q 0 0 - 2) ≤ q 0 0 + q 0 1 - 1)
+
+end CyclesOfArrows
+
+section TricappedMiddleRange
+
+open scoped RealInnerProductSpace
+
+/-! ## Tetrahedra with three caps: the middle range of the middle corner -/
+
+/-- **A high middle corner, or a bounded second cap, gives local Rupert.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, as in
+`OuterFacesOfTricappedNoperts`. Look along the edge `03`, and let `h i` be the height of the vertex `i` above the hub `0`,
+that is, the product of `x 3 - x 0` with `x i - x 0`. Let `b₁₂ ≤ d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`, `d₃ ≤ 1`, not both `b₁₂ = d₁` and `d₃ = 1`, and `1 ≤ d₁`, `1 ≤ d₂`. The solid is locally Rupert if one of
+the following holds:
+* `(1 + b₁₃) (h 3 - h 2) ≤ h 3`, that is, the corner `2` is high compared with `3`,
+* `(b₂₁ - d₂) b₃₁ ≤ d₃ b₂₁`. Then the height of the corner `2` is arbitrary.
+
+This contains `TricappedWithMiddleCornerHighOrLowIsLocallyRupert`, where the second condition also asks that the corner `2` is low.
+
+For example, let the hub be the origin, let the corners `1`, `2`, `3` be at `(1/5,1,3/4)`, `(0,0,3/4)`, `(1,0,3/4)`, and let the caps `4`, `5`, `6` have the coefficients `(10,15,-3)/25`,
+`(-10,9,6)/15`, `(5,-4,2)/7` with respect to these three corners. Then `d₁, b₁₂, b₁₃ = 1, 9/10, 3/5`,
+and `d₂, b₂₁, b₂₃ = 1, 5/4, 1/2`, and `d₃, b₃₁, b₃₂ = 1, 10/3, 5`. Here `h 3 = 25/16` and `h 3 - h 2 = 1`: the corner `2` is neither high nor low.
+
+Why: If the corner `2` is high or low, use `TricappedWithMiddleCornerHighOrLowIsLocallyRupert`. In the middle range, the failure of two level views of a solid that is not locally Rupert gives a
+solution of a system of inequalities in three unknowns, with six numbers from the solid as
+coefficients. The system has no solution. This is proved by case distinctions and polynomial certificates with nonnegative coefficients, which the kernel checks. -/
+def TricappedWithHighMiddleCornerOrBoundedSecondCapIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    b₁₂ ≤ d₁ → b₁₃ < d₁ → b₂₃ < d₂ → d₃ ≤ 1 → b₁₂ < d₁ ∨ d₃ < 1 → 1 ≤ d₁ → 1 ≤ d₂ →
+    let h := fun i => ⟪x 3 - x 0, x i - x 0⟫
+    (1 + b₁₃) * (h 3 - h 2) ≤ h 3 ∨ (b₂₁ - d₂) * b₃₁ ≤ d₃ * b₂₁ →
+    IsLocallyRupert (Finset.univ.image x)
+
+end TricappedMiddleRange
+
 end MinimalityExtra
