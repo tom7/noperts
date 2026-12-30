@@ -161,4 +161,43 @@ theorem exists_chord_crossing {a c g r E₁ m q : ℝ}
     intermediate_value_Icc' (by linarith : -a * r ≤ a * r) hcont hmem
   exact ⟨x₀, h1, h2, by dsimp only [f] at hx₀; linarith⟩
 
+/-- **Combined horizontal-circle blocking theorem (Task 19):**
+Given a rigid motion `(ω, τ)` at any horizontal view `θ`, if the view falls
+into one of the four contact regimes of `SPECIAL.md` §1 (generic paired top/bottom
+supports, bottom-bridge exception 1, top-edge exception 2, or pentagon-chord
+exception 3), the strict inward inequalities are unsatisfiable. -/
+theorem halfturn_circle_blocked (ω τ : ℝ × ℝ × ℝ)
+    (hregime :
+      (∃ pTop pBot : ℝ × ℝ × ℝ,
+        (vel ω τ pTop).2.2 < 0 ∧ (vel ω τ (halfTurn pTop)).2.2 < 0 ∧
+        0 < (vel ω τ pBot).2.2 ∧ 0 < (vel ω τ (halfTurn pBot)).2.2) ∨
+      (∃ (pTop : ℝ × ℝ × ℝ) (a c d r z₂ : ℝ),
+        0 < d ∧ c * d * (z₂ - r) = (1 + c ^ 2) * a * z₂ ∧
+        let p : ℝ × ℝ × ℝ := (-a * z₂, -c * a * z₂ + d * (z₂ - r), z₂)
+        let vs := (vel ω τ p).2.1 - c * (vel ω τ p).1
+        let vs' := (vel ω τ (halfTurn p)).2.1 - c * (vel ω τ (halfTurn p)).1
+        0 < -vs + d * (vel ω τ p).2.2 ∧ 0 < vs' + d * (vel ω τ (halfTurn p)).2.2 ∧
+        (vel ω τ pTop).2.2 < 0 ∧ (vel ω τ (halfTurn pTop)).2.2 < 0) ∨
+      (∃ (a g z₁ E₁ : ℝ),
+        (1 + g ^ 2) * a * z₁ + g * E₁ = 0 ∧
+        let p : ℝ × ℝ × ℝ := (a * z₁, g * a * z₁ + E₁, z₁)
+        (vel ω τ p).2.1 - g * (vel ω τ p).1 < 0 ∧
+        0 < (vel ω τ (halfTurn p)).2.1 - g * (vel ω τ (halfTurn p)).1) ∨
+      (∃ (a c g r E₁ zTop zBot m q : ℝ),
+        0 < a * r ∧ E₁ ≤ (c - g) * a * r ∧
+        |m * (-a * r) + q| ≤ E₁ ∧ |m * (a * r) + q| ≤ E₁ ∧
+        ∀ x : ℝ, -a * r ≤ x → x ≤ a * r →
+          0 < (vel ω τ (x, c * x, zBot)).2.2 ∧
+          (vel ω τ (x, (g + m) * x + q, zTop)).2.2 < 0)) :
+    False := by
+  rcases hregime with
+    ⟨pTop, pBot, h⟩ |
+    ⟨pTop, a, c, d, r, z₂, hd, heq, h⟩ |
+    ⟨a, g, z₁, E₁, heq, h⟩ |
+    ⟨a, c, g, r, E₁, zTop, zBot, m, q, har, hE, hl, hr, h⟩
+  · exact halfturn_generic_blocked ω τ pTop pBot h
+  · exact halfturn_exc1_bottom_bridge_blocked hd heq h
+  · exact halfturn_exc2_top_edge_blocked heq h
+  · exact halfturn_exc3_pentagon_blocked har hE hl hr h
+
 end Nopert7F.HalfTurnCircle
