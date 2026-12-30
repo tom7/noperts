@@ -2,7 +2,7 @@ module
 
 public import MinimalityExtra.PentagonalBipyramid.Cases
 public import MinimalityExtra.PentagonalBipyramid.MainCase
-public import MinimalityExtra.PentagonalBipyramid.NegativeHeight
+public import MinimalityExtra.PentagonalBipyramid.NonpositiveHeight
 public import MinimalityExtra.PentagonalBipyramid.CornerCase
 public import MinimalityExtra.RingAgainstAQuadrilateral
 
@@ -12,7 +12,7 @@ public import MinimalityExtra.RingAgainstAQuadrilateral
 Proofs of `BipyramidThatIsNotRupertIsInOneOfThreeRegions` and `BipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert`.
 
 - `exists_ring`, `numbers_of`: between `HasBipyramidNumbers` and the structures `Nums.Ring` and `Nums.Label`.
-- `J_farSide`: the case `H < 0`.
+- `J_farSide`: the case `H ≤ 0`.
 - `rup_of_visible`: the second theorem, for one solid. It joins the main case (`OpenShape.J_main_large`), the corner case (`lowFCorner`) and the regions of `Cases`.
 - `settled_of_regions`: the main class, from the three regions.
 -/
@@ -51,10 +51,10 @@ theorem exists_ring {a b m i d f J c k H s0 s1 : ℝ} (h : HasBipyramidNumbers x
 
 /-! ## An apex on the far side of a face -/
 
-/-- **`H < 0`.** `BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert`, with a label at `3`: `J + k < 1` and the wide angle are free, as
+/-- **`H ≤ 0`.** `BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert`, with a label at `3`: `J + k < 1` and the wide angle are free, as
 otherwise `J_twoViewsAll` or `J_wideAngle` applies. The sign of `K` and the number `(b J + c) s0` are not used. -/
 theorem J_farSide {N : Nums} (R : N.Ring x U V) (L : N.Label) (front : N.b * N.s0 ≤ N.H + N.m) (delta : N.b * (N.J + N.k - 1) < N.c * (N.a - 1 - N.m))
-    (km : N.k < N.J * N.m) (am : N.m ≤ N.a) (low : N.J * (N.f - N.d) ≤ (1 - N.i) * (1 - N.c - N.k)) (H0 : N.H < 0) : Loc x := by
+    (km : N.k < N.J * N.m) (am : N.m ≤ N.a) (low : N.J * (N.f - N.d) ≤ (1 - N.i) * (1 - N.c - N.k)) (H0 : N.H ≤ 0) : Loc x := by
   rcases le_or_gt 1 (N.J + N.k) with Jk | Jk
   · exact J_twoViewsAll R L Jk delta.le
   rcases le_or_gt (N.a * (N.i + N.f - N.d) + N.b) (1 + N.m) with wide | wide
@@ -141,7 +141,7 @@ theorem settled_of_regions (h : ∀ (y : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³
     · exact absurd (J_tree S' R L c4' A K km) hN
     have am : N.m ≤ N.a := not_lt.1 fun am => hN (J_plane R L A K am)
     have fd : N.J * (N.f - N.d) ≤ (1 - N.i) * (1 - N.c - N.k) := not_lt.1 fun fd => hN (J_signs R L F A km.le fd)
-    exact .inl ⟨A, sub_nonpos.1 K, not_lt.1 fun H => hN (J_farSide R L A.2.2.1 (by linarith [A.2.2.2]) km am fd H), km, am, fd,
+    exact .inl ⟨A, sub_nonpos.1 K, not_lt.1 fun H => hN (J_farSide R L A.2.2.1 (by linarith [A.2.2.2]) km am fd H.le), km, am, fd,
       lt_of_not_ge fun s => hN (J_small R L km (J_cd L fd) (J_g A km.le) s)⟩
   · have ex : N.Outside := by
       by_contra h

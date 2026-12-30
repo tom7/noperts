@@ -317,6 +317,7 @@ public import MinimalityExtra.BipyramidWithViewsOnAnApexFace
 public import MinimalityExtra.TricappedShearAndRotation
 public import MinimalityExtra.PentagonalBipyramid.Theorem
 public import MinimalityExtra.PentagonalBipyramid.NarrowVertex
+public import MinimalityExtra.PentagonalBipyramid.NarrowVertexAndUnseenFaces
 public import MinimalityExtra.PentagonalBipyramid.RingViewAndQuadrilateral
 public import MinimalityExtra.PentagonalBipyramid.ViewNextToTheApexVertex
 public import MinimalityExtra.PentagonalBipyramid.ViewNextToARingVertex
@@ -5752,6 +5753,11 @@ example : MinimalityExtra.TripodWithOneCommonCoordinateIsRupert := MinimalityExt
 example : MinimalityExtra.BipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert := MinimalityExtra.bipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert
 /-- info: 'MinimalityExtra.bipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert
+
+-- `BipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert := MinimalityExtra.bipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert
 
 -- `BipyramidThatIsNotRupertIsInOneOfTwoRegions`.
 example : MinimalityExtra.BipyramidThatIsNotRupertIsInOneOfTwoRegions := MinimalityExtra.bipyramidThatIsNotRupertIsInOneOfTwoRegions

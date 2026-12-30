@@ -5,7 +5,7 @@ public import Mathlib
 /-!
 # Bipyramids over a pentagon with a face below an apex: the inequalities
 
-The nine numbers of a bipyramid over a pentagon, `H = -q < 0` and `s` for the face `016`. No geometry here.
+The nine numbers of a bipyramid over a pentagon, `H = -q ≤ 0` and `s` for the face `016`. No geometry here.
 The view `p - h e + η g` in the planes of the faces `045` and `125` is given by `k (h - 1) = (1 - J - c) η` and
 `(b f - d m) + ((a-1) f - m (1-i)) h + (b (1-i) - d (a-1)) η = 0`.
 
@@ -15,9 +15,9 @@ The view `p - h e + η g` in the planes of the faces `045` and `125` is given by
 
 @[expose] public section
 
-namespace MinimalityExtra.PentagonalBipyramid.NegativeHeight
+namespace MinimalityExtra.PentagonalBipyramid.NonpositiveHeight
 
-/-- The numbers of the shape: `q = -H > 0` and `s = s₀`; `hk`, `hf` are the equations of the face `016`. -/
+/-- The numbers of the shape: `q = -H ≥ 0` and `s = s₀`; `hk`, `hf` are the equations of the face `016`. -/
 structure Shape (a b m i d f J c k q s : ℝ) : Prop where
   i0 : 0 < i
   iJ : i < J
@@ -26,7 +26,7 @@ structure Shape (a b m i d f J c k q s : ℝ) : Prop where
   c0 : 0 < c
   d0 : 0 < d
   k0 : 0 < k
-  q0 : 0 < q
+  q0 : 0 ≤ q
   s0 : 0 < s
   s1 : s < 1
   hk : k = 1 + J * q - c * s
@@ -48,7 +48,7 @@ theorem Shape.z0 (W : Shape a b m i d f J c k q s) : 0 < 1 - s := sub_pos.2 W.s1
 /-- `c + k - 1 = c (1 - s) + J q`. -/
 theorem Shape.ck (W : Shape a b m i d f J c k q s) : 0 < c + k - 1 := by
   have e : c + k - 1 = c * (1 - s) + J * q := by rw [W.hk]; ring
-  rw [e]; exact add_pos (mul_pos W.c0 W.z0) (mul_pos W.J0 W.q0)
+  rw [e]; exact add_pos_of_pos_of_nonneg (mul_pos W.c0 W.z0) (mul_nonneg W.J0.le W.q0)
 
 /-- The slack of `low`. -/
 theorem Shape.slack (W : Shape a b m i d f J c k q s) : 0 ≤ J * (d - f) - (1 - i) * (c + k - 1) := by linarith [W.low]
@@ -57,7 +57,7 @@ theorem Shape.fd (W : Shape a b m i d f J c k q s) : 0 < d - f :=
   pos_of_mul_pos_right (a := J) (by linarith [W.slack, mul_pos W.j0 W.ck]) W.J0.le
 
 theorem Shape.f1 (W : Shape a b m i d f J c k q s) : 1 < f := by
-  rw [W.hf]; linarith [mul_pos W.i0 W.q0, mul_pos W.d0 W.s0]
+  rw [W.hf]; linarith [mul_nonneg W.i0.le W.q0, mul_pos W.d0 W.s0]
 
 theorem Shape.sum0 (W : Shape a b m i d f J c k q s) : 0 < J + c + k - 1 := by linarith [W.ck, W.J0]
 
@@ -71,7 +71,7 @@ theorem Shape.a_big (W : Shape a b m i d f J c k q s) : c * q + b * (J * (1 + q)
 theorem Shape.a1 (W : Shape a b m i d f J c k q s) : 0 < a - 1 := by
   refine pos_of_mul_pos_right (a := c) ?_ W.c0.le
   have := mul_pos W.b0 (mul_pos W.J0 (show 0 < 1 + q by linarith [W.q0]))
-  linarith [W.a_big, mul_pos W.c0 W.q0]
+  linarith [W.a_big, mul_nonneg W.c0.le W.q0]
 
 /-- A lower bound for `J d`. -/
 theorem Shape.Jd (W : Shape a b m i d f J c k q s) : (1 - i) * (c * (1 - s)) + J * (1 + q) ≤ J * d * (1 - s) := by
@@ -89,7 +89,8 @@ theorem Shape.cj (W : Shape a b m i d f J c k q s) : c * (1 - i) < J * d := by
 theorem Shape.K0 (W : Shape a b m i d f J c k q s) : b * (1 - i) - d * (a - 1) < 0 := by
   have h1 := mul_lt_mul_of_pos_left W.a_big W.d0
   have h2 := mul_lt_mul_of_pos_left W.cj W.b0
-  have h3 : 0 < d * (c * q) + d * (b * (J * q)) := add_pos (mul_pos W.d0 (mul_pos W.c0 W.q0)) (mul_pos W.d0 (mul_pos W.b0 (mul_pos W.J0 W.q0)))
+  have h3 : 0 ≤ d * (c * q) + d * (b * (J * q)) := add_nonneg (mul_nonneg W.d0.le (mul_nonneg W.c0.le W.q0)) (mul_nonneg W.d0.le (mul_nonneg W.b0.le (mul_nonneg W.J0.le W.q0)))
+  have h9 := mul_pos (mul_pos W.d0 W.b0) W.J0
   have : 0 < c * (d * (a - 1) - b * (1 - i)) := by linarith
   linarith [pos_of_mul_pos_right this W.c0.le]
 
@@ -106,9 +107,11 @@ theorem Shape.Gu (W : Shape a b m i d f J c k q s) : (1 - i) * (b - m) < (a - 1)
   have h2 := mul_le_mul_of_nonneg_left W.slack W.b0.le
   have h3 := mul_le_mul_of_nonneg_left W.narrow (mul_nonneg W.c0.le W.j0.le)
   have e : b * ((1 - i) * (c + k - 1)) = (1 - i) * (c * (b * (1 - s))) + b * (1 - i) * (J * q) := by rw [W.hk]; ring
-  have h4 : 0 < b * (1 - i) * (J * q) := mul_pos (mul_pos W.b0 W.j0) (mul_pos W.J0 W.q0)
-  have h5 : 0 < c * q * (d - f) + b * (J * q) * (d - f) := add_pos (mul_pos (mul_pos W.c0 W.q0) W.fd) (mul_pos (mul_pos W.b0 (mul_pos W.J0 W.q0)) W.fd)
-  have h6 : 0 < c * (1 - i) * q := mul_pos (mul_pos W.c0 W.j0) W.q0
+  have h4 : 0 ≤ b * (1 - i) * (J * q) := mul_nonneg (mul_pos W.b0 W.j0).le (mul_nonneg W.J0.le W.q0)
+  have h5 : 0 ≤ c * q * (d - f) + b * (J * q) * (d - f) := add_nonneg (mul_nonneg (mul_nonneg W.c0.le W.q0) W.fd.le) (mul_nonneg (mul_nonneg W.b0.le (mul_nonneg W.J0.le W.q0)) W.fd.le)
+  have h7 := mul_pos (mul_pos W.b0 W.J0) W.fd
+  have h8 := mul_pos (mul_pos W.b0 W.j0) W.J0
+  have h6 : 0 ≤ c * (1 - i) * q := mul_nonneg (mul_pos W.c0 W.j0).le W.q0
   have : 0 < c * ((a - 1) * (d - f) - (1 - i) * (b - m)) := by linarith
   linarith [pos_of_mul_pos_right this W.c0.le]
 
@@ -134,8 +137,8 @@ theorem Shape.XY (W : Shape a b m i d f J c k q s) :
   have h1 := mul_pos (sub_pos.2 W.delta) co'
   have h2 := mul_nonneg (mul_nonneg W.c0.le (sub_nonneg.2 W.narrow)) co.le
   have h3 := mul_nonneg W.b0.le W.slack
-  have h4 := mul_pos (mul_pos W.b0 (mul_pos W.J0 W.q0)) co
-  have h5 := mul_pos (mul_pos W.c0 W.q0) co
+  have h4 := mul_nonneg (mul_nonneg W.b0.le (mul_nonneg W.J0.le W.q0)) co.le
+  have h5 := mul_nonneg (mul_nonneg W.c0.le W.q0) co.le
   have e : c * ((-k * (b * (1 - i) - d * (a - 1)) - (1 - J - c) * ((a - 1) * f - m * (1 - i))) - J * (b * f - d * m + ((a - 1) * f - m * (1 - i)))) =
       (c * (a - 1 + b - m) - b * (J + c + k - 1)) * ((c - 1) * f + k * d) + c * (m - (b * s + q)) * ((c - 1) * (f - 1 + i) + (J + k) * d) +
         b * (J * (d - f) - (1 - i) * (c + k - 1)) + b * (J * q) * ((c - 1) * (f - 1 + i) + (J + k) * d) + c * q * ((c - 1) * (f - 1 + i) + (J + k) * d) := by
@@ -157,7 +160,7 @@ theorem Shape.f_big (W : Shape a b m i d f J c k q s) : (1 - i) * (1 - k) + J * 
 theorem Shape.coef (W : Shape a b m i d f J c k q s) : (1 - i) * (J + c + k - 1) ≤ J * (k * (d - i) + (J + c - 1) * (f - 1)) := by
   have h1 := mul_nonneg W.k0.le W.slack
   have h2 := mul_le_mul_of_nonneg_left W.f_big W.sum0.le
-  have h3 := mul_pos W.sum0 (mul_pos W.J0 W.q0)
+  have h3 := mul_nonneg W.sum0.le (mul_nonneg W.J0.le W.q0)
   linarith
 
 /-- In the plane of the faces: the face `045` has a smaller value at `1` than at `2`; the case `1 ≤ J + c`. -/
@@ -169,8 +172,8 @@ theorem Shape.order_of_ge (W : Shape a b m i d f J c k q s) (h : 1 ≤ J + c) : 
   have h1 := mul_lt_mul_of_pos_right W.a_big e0
   have h2 := mul_le_mul_of_nonneg_left c1 W.b0.le
   have h3 := mul_pos (mul_pos W.b0 (sub_pos.2 W.iJ)) S0
-  have h4 := mul_pos (mul_pos W.c0 W.q0) e0
-  have h5 := mul_pos (mul_pos W.b0 (mul_pos W.J0 W.q0)) e0
+  have h4 := mul_nonneg (mul_nonneg W.c0.le W.q0) e0.le
+  have h5 := mul_nonneg (mul_nonneg W.b0.le (mul_nonneg W.J0.le W.q0)) e0.le
   have h6 := mul_pos W.c0 e0
   have h7 := mul_pos W.c0 S0
   have h8 := mul_nonneg (sub_nonneg.2 h) (sub_pos.2 W.delta).le
@@ -183,28 +186,28 @@ theorem Shape.order_of_ge (W : Shape a b m i d f J c k q s) (h : 1 ≤ J + c) : 
 theorem Shape.order_of_lt (W : Shape a b m i d f J c k q s) (h : J + c < 1) : a * (k * (i - d) + f * (1 - J - c)) < (1 - b) * k + m * (1 - J - c) := by
   have w0 : 0 < 1 - J - c := by linarith
   have S0 := W.sum0
-  have k1 : 0 < c * s - (1 - k) := by have := W.hk; linarith [mul_pos W.J0 W.q0]
+  have k1 : 0 ≤ c * s - (1 - k) := by have := W.hk; linarith [mul_nonneg W.J0.le W.q0]
   have A1 : J * (J + c + k - 1 - k) + (1 - i) * (J + c + k - 1) ≤ J * (k * (d - i) - f * (1 - J - c)) := by linarith [W.coef]
   have A2 : 0 ≤ J * (k * (d - i) - f * (1 - J - c)) - (J + c + k - 1 - J * k) := by
     linarith [mul_nonneg (sub_nonneg.2 W.iJ.le) S0.le]
   have A3 : 0 < J + c + k - 1 - J * k := by
     have h1 := mul_pos W.c0 W.z0
-    have h2 := mul_pos W.J0 (show 0 < c * s - (1 - k) by linarith)
+    have h2 := mul_nonneg W.J0.le k1
     have h3 := mul_pos (mul_pos W.J0 W.c0) W.s0
     have h4 := mul_pos (sub_pos.2 W.J1) (mul_pos W.c0 W.z0)
-    have h5 := mul_pos (sub_pos.2 W.J1) k1
+    have h5 := mul_nonneg (sub_pos.2 W.J1).le k1
     linarith
   have A0 : 0 < k * (d - i) - f * (1 - J - c) := pos_of_mul_pos_right (a := J) (by linarith) W.J0.le
   have h1 := mul_lt_mul_of_pos_right W.a_big A0
   have h2 := mul_nonneg W.b0.le A2
   have h3 := mul_le_mul_of_nonneg_left W.narrow (mul_pos W.c0 w0).le
-  have h4 := mul_pos (mul_pos W.c0 W.q0) A0
-  have h5 := mul_pos (mul_pos W.b0 (mul_pos W.J0 W.q0)) A0
-  have h6 := mul_pos (mul_pos W.c0 w0) W.q0
+  have h4 := mul_nonneg (mul_nonneg W.c0.le W.q0) A0.le
+  have h5 := mul_nonneg (mul_nonneg W.b0.le (mul_nonneg W.J0.le W.q0)) A0.le
+  have h6 := mul_nonneg (mul_pos W.c0 w0).le W.q0
   have h7 := mul_pos W.c0 W.k0
   have h8 := mul_pos W.c0 A0
   have e : b * (J + c + k - 1 - J * k) + c * (1 - J - c) * (b * s) - c * (b * k) = b * (J * q * (1 - J - c)) := by rw [W.hk]; ring
-  have h9 := mul_pos W.b0 (mul_pos (mul_pos W.J0 W.q0) w0)
+  have h9 := mul_nonneg W.b0.le (mul_nonneg (mul_nonneg W.J0.le W.q0) w0.le)
   have : 0 < c * ((1 - b) * k + m * (1 - J - c) - a * (k * (i - d) + f * (1 - J - c))) := by linarith
   exact sub_pos.1 (pos_of_mul_pos_right this W.c0.le)
 
@@ -352,7 +355,7 @@ section
 variable {i J q s k S M t r E : ℝ}
 
 /-- The second bound. Here `1 - k > J`. -/
-theorem second_bound (i0 : 0 < i) (iJ : i < J) (q0 : 0 < q) (s0 : 0 < s) (s1 : s < 1) (Jk : J + k < 1) (k0 : 0 < k) (S0 : 0 < S) (jM : 1 - i < M)
+theorem second_bound (i0 : 0 < i) (iJ : i < J) (q0 : 0 ≤ q) (s0 : 0 < s) (s1 : s < 1) (Jk : J + k < 1) (k0 : 0 < k) (S0 : 0 < S) (jM : 1 - i < M)
     (ht : t = J * M - (1 - i) * S) (t0 : 0 ≤ t) (hE : E = s * M + i * (s + q))
     (hr : (r * M + t) * E < i * (1 - s) * (k * M + S) + i * S * E) :
     (1 - i) * M * ((s + q) * r - (1 - s)) ≤ i * (1 + q) * S := by
@@ -366,12 +369,12 @@ theorem second_bound (i0 : 0 < i) (iJ : i < J) (q0 : 0 < q) (s0 : 0 < s) (s1 : s
   have key : 0 ≤ (1 - i) * M * (1 - s) * (s * (M + i - i * k) + i * q * (1 - k)) +
       i * S * (s * (M - (1 - i)) * (1 - s + i * (s + q)) + i * s + i * i * q * q + i * q * (2 - (1 - i) * s) - q * (1 - s)) := by
     have p1 : 0 < s * (M + i - i * k) := mul_pos s0 (by linarith [mul_pos i0 (show 0 < 1 - k by linarith)])
-    have p2 : 0 < i * q * (1 - k) := mul_pos (mul_pos i0 q0) (by linarith)
+    have p2 : 0 ≤ i * q * (1 - k) := mul_nonneg (mul_nonneg i0.le q0) (by linarith)
     have p3 : 0 < (1 - i) * M * (1 - s) := mul_pos (mul_pos j0 M0) z0
     rcases le_or_gt 0 (s * (M - (1 - i)) * (1 - s + i * (s + q)) + i * s + i * i * q * q + i * q * (2 - (1 - i) * s) - q * (1 - s)) with B | B
-    · linarith [mul_nonneg (mul_pos i0 S0).le B, mul_pos p3 (add_pos p1 p2)]
+    · linarith [mul_nonneg (mul_pos i0 S0).le B, mul_pos p3 (add_pos_of_pos_of_nonneg p1 p2)]
     · have h1 := mul_nonneg_of_nonpos_of_nonpos (show -(i * t) ≤ 0 by linarith [mul_nonneg i0.le t0]) B.le
-      have h2 : 0 ≤ i * q * (1 - k - J) := mul_nonneg (mul_pos i0 q0).le (by linarith)
+      have h2 : 0 ≤ i * q * (1 - k - J) := mul_nonneg (mul_nonneg i0.le q0) (by linarith)
       have h3 : 0 ≤ s * (M - (1 - i)) * (1 - s + i * (s + q)) := mul_nonneg (mul_nonneg s0.le (by linarith)) (add_pos z0 (mul_pos i0 e0)).le
       have h4 : 0 < i * (s + i * q * q + q * (i + s)) := by positivity
       have h5 : 0 ≤ s * (M - (1 - i)) * (1 - s + i * (s + q)) + i * s + i * i * q * q + i * q * (2 - (1 - i) * s) - q * (1 - s) + (1 - i) * (1 - i) * (q * (1 - s)) := by linarith
@@ -390,7 +393,7 @@ theorem second_bound (i0 : 0 < i) (iJ : i < J) (q0 : 0 < q) (s0 : 0 < s) (s1 : s
   exact (sub_pos.1 (pos_of_mul_pos_left this E0.le)).le
 
 /-- The first bound. It needs the sign `(s + q) r > 1 - s`: the face `016` is hidden in the view. -/
-theorem first_bound {c : ℝ} (i0 : 0 < i) (iJ : i < J) (q0 : 0 < q) (s0 : 0 < s) (s1 : s < 1) (Jk : J + k < 1) (k0 : 0 < k) (c0 : 0 < c)
+theorem first_bound {c : ℝ} (i0 : 0 < i) (iJ : i < J) (q0 : 0 ≤ q) (s0 : 0 < s) (s1 : s < 1) (Jk : J + k < 1) (k0 : 0 < k) (c0 : 0 < c)
     (hk : k = 1 + J * q - c * s) (hS : S = J * (1 + q) + c * (1 - s)) (M0 : 0 < M)
     (ht : t = J * M - (1 - i) * S) (t0 : 0 ≤ t) (hE : E = s * M + i * (s + q))
     (hr : (r * M + t) * E < i * (1 - s) * (k * M + S) + i * S * E) (side : 1 - s < (s + q) * r) :
@@ -549,4 +552,4 @@ theorem exists_step {h η F I G H s u v C R N ω : ℝ} (s0 : 0 < s) (u0 : u < 0
   have s2 := mul_pos s0 x0
   refine ⟨h + x, T + 2 * x, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> linarith
 
-end MinimalityExtra.PentagonalBipyramid.NegativeHeight
+end MinimalityExtra.PentagonalBipyramid.NonpositiveHeight

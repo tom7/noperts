@@ -17276,11 +17276,11 @@ def BipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert : Prop :=
     (1 - b) * k + m * (1 - J - c) < 0 → 1 - c - k + J * (m - b) < 0 → b * s0 ≤ H + m → b * (J + c + k - 1) < c * (a - 1 + b - m) →
     d * (a - 1) < b * (1 - i) → IsRupert (Finset.univ.image x)
 
-/-- **An apex on the far side of a face.** A bipyramid over a pentagon: The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+/-- **An apex on the far side of a face, or in its plane.** A bipyramid over a pentagon: The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
 The letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
 `x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`, with `0 < i < J < 1`, `0 < c`, `0 < d`, `0 < k`, `d < i b` and `d m < b f`.
 The linear form that is `1` on the face `016` is `H` at `p`, `s₀` at `e` and `1` at `g`: `J H + c s₀ + k = 1` and `i H - d s₀ + f = 1`. Suppose that:
-* `H < 0`: The plane through `3` parallel to the face `016` has `5` strictly on one side and the face on the other side.
+* `H ≤ 0`: The plane through `3` parallel to the face `016` does not have `5` strictly on the side of the face.
 * `b s₀ ≤ H + m`: The face `016` is not hidden in the view from `3` to `2`.
 * `b (J + k - 1) < c (a - 1 - m)`: The plane of `0`, `5`, `6` has `2` strictly on the side of `3` and `4`.
 * `k < J m`, `m ≤ a`, and `J (f - d) ≤ (1 - i) (1 - c - k)`: The face `046` is not visible in the view from `5` to `1`.
@@ -17299,7 +17299,7 @@ def BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert : Prop :=
     x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
     x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → 0 < k → 0 < i → i < J → J < 1 → d < i * b → d * m < b * f →
     J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 →
-    H < 0 → b * s0 ≤ H + m → b * (J + k - 1) < c * (a - 1 - m) → k < J * m → m ≤ a → J * (f - d) ≤ (1 - i) * (1 - c - k) →
+    H ≤ 0 → b * s0 ≤ H + m → b * (J + k - 1) < c * (a - 1 - m) → k < J * m → m ≤ a → J * (f - d) ≤ (1 - i) * (1 - c - k) →
     J + k < 1 → 1 + m < b + a * (i + f - d) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
 
@@ -17319,15 +17319,41 @@ def BipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert : Prop :=
     0 ≤ (1 - b) * k + m * (1 - J - c) → 0 ≤ 1 - c - k + J * (m - b) → m < a - 1 + b →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
 
+/-- **A narrow vertex with two faces that are not seen.** Let a bipyramid over a pentagon have numbers as in `HasBipyramidNumbers`. Suppose that
+* `b (J + c + k - 1) < c (a - 1 + b - m)` (the vertex is narrow): the plane of `0`, `5`, `6` has `2` strictly on the side of `3` and `4`.
+* `b (1 - i) ≤ d (a - 1)`: the face `125` is not visible in the view from `3` to `6`.
+* `J (f - d) ≤ (1 - i) (1 - c - k)`: the face `046` is not visible in the view from `5` to `1`.
+
+Suppose further that one of the following holds. Here `b s0 ≤ H + m` says that `016` is not hidden in the view from `3` to `2`.
+* `0 ≤ H` and `H + m ≤ b s0`.
+* `b s0 ≤ H + m`, `m ≤ a`, and either `H ≤ 0` (the apex `5` is on the far side of the face `016`, or in its plane) and `k < J m`, or in the view
+from `3` to `2` the faces `045` (front: `(1 - b) k + m (1 - J - c) < 0`) and `046` (far: `1 - c - k + J (m - b) < 0`) are hidden and `c + k < 1`.
+
+Then the solid is locally Rupert, and so is every image of it under a linear bijection. So this is a condition on the shape only, for all lengths and angles.
+In particular this settles the narrow vertex with `045`, `046` hidden and `c + k < 1`, with all its ties, where the other two inequalities hold and
+`m ≤ a`.
+
+Why: If `H + m ≤ b s0`, two wide angles give a passage. If `H ≤ 0`, a view in two planes of faces does. Otherwise a test with a stopped view applies unless
+an inequality fails at one of two ends, and then a lower bound on a quotient of the shape gives a product inequality, which is enough for a sweep through a
+face. The bound is proved by hand at one end; at the other end it is an inequality in four letters, with a cover by boxes that the kernel checks. -/
+def BipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ), HasBipyramidNumbers x a b m i d f J c k H s0 s1 →
+    b * (J + c + k - 1) < c * (a - 1 + b - m) → b * (1 - i) ≤ d * (a - 1) → J * (f - d) ≤ (1 - i) * (1 - c - k) →
+    (0 ≤ H ∧ H + m ≤ b * s0) ∨
+      (b * s0 ≤ H + m ∧ m ≤ a ∧
+        (H ≤ 0 ∧ k < J * m ∨ (1 - b) * k + m * (1 - J - c) < 0 ∧ 1 - c - k + J * (m - b) < 0 ∧ c + k < 1)) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
 /-- **A bipyramid over a pentagon that is not Rupert is in one of two regions.** As `BipyramidThatIsNotRupertIsInOneOfThreeRegions`, without the region where neither
-`045` nor `046` is hidden in the view from `3` to `2` and `m < a - 1 + b`. -/
+`045` nor `046` is hidden in the view from `3` to `2` and `m < a - 1 + b`, and with the first region reduced by three inequalities: there
+`0 < H`, `b s0 < H + m` and `1 ≤ c + k`, by `BipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert`. -/
 def BipyramidThatIsNotRupertIsInOneOfTwoRegions : Prop :=
   ∀ W : Finset ℝ³, IsPentagonalBipyramid W → ¬ IsRupert W →
     ∃ x : Fin 7 → ℝ³, Finset.univ.image x = W ∧ ∃ a b m i d f J c k H s0 s1 : ℝ, HasBipyramidNumbers x a b m i d f J c k H s0 s1 ∧ m ≤ b ∧
       let A := (1 - b) * k + m * (1 - J - c) < 0 ∧ 1 - c - k + J * (m - b) < 0 ∧ b * s0 ≤ H + m ∧ b * (J + c + k - 1) < c * (a - 1 + b - m)
       let B := 0 ≤ (1 - b) * k + m * (1 - J - c) ∧ 0 ≤ 1 - c - k + J * (m - b) ∧ m < a - 1 + b
       let C := J * m ≤ k ∨ J * d ≤ c * (1 - i) ∨ b * J + c ≤ 1 ∨ 1 < (b * J + c) * s0
-      (A ∧ b * (1 - i) ≤ d * (a - 1) ∧ 0 ≤ H ∧ k < J * m ∧ m ≤ a ∧ J * (f - d) ≤ (1 - i) * (1 - c - k) ∧ 1 < (b * J + c) * s0) ∨
+      (A ∧ b * (1 - i) ≤ d * (a - 1) ∧ 0 < H ∧ b * s0 < H + m ∧ 1 ≤ c + k ∧ k < J * m ∧ m ≤ a ∧ J * (f - d) ≤ (1 - i) * (1 - c - k) ∧ 1 < (b * J + c) * s0) ∨
       (¬ A ∧ ¬ B ∧ C)
 
 end BipyramidsInTwoRegions

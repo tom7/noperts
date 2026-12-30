@@ -1,13 +1,13 @@
 module
 
-public import MinimalityExtra.PentagonalBipyramid.NegativeHeightNumbers
+public import MinimalityExtra.PentagonalBipyramid.NonpositiveHeightNumbers
 public import MinimalityExtra.StoppedWall
 public import MinimalityExtra.OutlineOverASide
 public import MinimalityExtra.BipyramidWithATranslatedView
 public import MinimalityExtra.FiveWrongOrders
 
 /-!
-# A bipyramid over a pentagon with an apex on the far side of a face
+# A bipyramid over a pentagon with an apex on the far side of a face, or in its plane
 
 Proof of `BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert`. Let `w` be the view in the planes of the faces `045` and `125`.
 If the face `016` is hidden in this view, a translated view applies (`translated`); otherwise the outline around the side `01` (`around`).
@@ -24,7 +24,7 @@ namespace FarSideOfAFace
 
 open EdgeViewOfABipyramid (rename)
 open FiveWrongOrders (Loc)
-open PentagonalBipyramid.NegativeHeight
+open PentagonalBipyramid.NonpositiveHeight
 
 variable {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {a b m i d f J c k q s h η : ℝ}
 
@@ -299,7 +299,7 @@ theorem translated (R : Ring x U V a b m i d f J c k) (S : View a b m i d f J c 
 
 end FarSideOfAFace
 
-open FarSideOfAFace PentagonalBipyramid.NegativeHeight in
+open FarSideOfAFace PentagonalBipyramid.NonpositiveHeight in
 theorem bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert : BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert := by
   intro x U V a b m i d f J c k H s0 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 k0 i0 iJ J1 di P0 e1 e2 H0 front delta km am low Jk wide
   have R : FarSideOfAFace.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
@@ -308,8 +308,8 @@ theorem bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert : BipyramidWithAnA
   have W : Shape a b m i d f J c k (-H) s0 := {
     i0 := i0, iJ := iJ, J1 := J1, c0 := c0, d0 := d0, k0 := k0, s1 := s1, di := di, P0 := P0, low := low
     b0 := pos_of_mul_pos_right (d0.trans di) i0.le
-    q0 := neg_pos.2 H0
-    s0 := pos_of_mul_pos_right (a := c) (by linarith [mul_pos J0 (neg_pos.2 H0)]) c0.le
+    q0 := neg_nonneg.2 H0
+    s0 := pos_of_mul_pos_right (a := c) (by linarith [mul_nonneg J0.le (neg_nonneg.2 H0)]) c0.le
     hk := by linear_combination e1
     hf := by linear_combination e2
     narrow := by linarith
@@ -317,7 +317,7 @@ theorem bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert : BipyramidWithAnA
   obtain ⟨h, η, S⟩ := W.exists_view
   have e : ⟪V 0, vec x h η⟫ = (H - s0 * h + η) * ⟪V 0, x 6 - x 3⟫ := by rw [inner_vec, g4, g5]; ring
   rcases le_or_gt 0 (H - s0 * h + η) with side | side
-  · exact around R S W am km Jk (by rw [g5]; linarith [mul_pos (neg_pos.2 H0) g0]) (e ▸ mul_nonneg side g0.le)
+  · exact around R S W am km Jk (by rw [g5]; linarith [mul_nonneg (neg_nonneg.2 H0) g0.le]) (e ▸ mul_nonneg side g0.le)
   · exact translated R S W am Jk (by linarith) (by linarith)
 
 /-- The conditions on the numbers hold for the two examples; in the first one the face `016` is hidden in the view, in the second one it is visible. -/
