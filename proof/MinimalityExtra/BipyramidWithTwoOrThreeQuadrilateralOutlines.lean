@@ -9,7 +9,7 @@ The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the a
 and `a C = p - b e + m g`.
 
 - `rowsAPCQ`: rows of the outline `A P C Q` as a limit of views.
-- `rowsAtTheRim`, `rowsPastTheRim`: the two places where these rows are used.
+- `rowsAtTheRim`, `rowsAtTheClosedRim`, `rowsPastTheRim`: the places where these rows are used.
 - `rowU`: the row of the outline `A E D P`.
 - `rowQD`: the row of the outline `A P D Q`.
 - `combineFlat`, `combineForces`: the two sums of rows.
@@ -112,6 +112,52 @@ theorem rowsAtTheRim (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert
     rw [eu]; linear_combination t0 + ε2 + p1
   · have : 0 < b * (a + B) := mul_pos b0 (by linarith)
     show 0 < b * (m + (0 : ℝ) ^ 2 - m + a - 1 + (1 + (1 - 0) * B + 0 ^ 2))
+    exact this.trans_eq (by ring)
+
+/-- The rows at the view `p - b e + m g` at the rim, also with `b s0 = H + m`. -/
+theorem rowsAtTheClosedRim (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (univ.image x)) (Vs : ValuesAnyG x U V a b m i d f J c k s1 R H s0 G N)
+    (R1 : 1 < R) (ck : 1 < c + k) (n0 : b * s1 < m) (mb : m ≤ b) (w4 : k * (1 - b) + (1 - J - c) * m < 0) (w0 : 0 ≤ H + m - b * s0)
+    (front : 0 ≤ c * (a - 1 - m) - b * (J + k - 1)) :
+    0 ≤ ⟪view x 1 (-b) m, view x (a - 1) b (-m)⟫ ∧ 0 ≤ ⟪view x 1 (-b) m, view x (-1) b (a - m)⟫ ∧
+      0 ≤ ⟪view x 1 (-b) m, view x (1 - J) (-c) (-k)⟫ ∧ 0 ≤ ⟪view x 1 (-b) m, view x (-J) (-c) (1 - k)⟫ := by
+  obtain ⟨a0, b0, m0, k0, i0, -, -, -⟩ := W.pos
+  have J0 : 0 < J := i0.trans W.iJ
+  have I0 : (1 - c - k) / J < 0 := div_neg_of_neg_of_pos (by linarith) J0
+  have bb : b ≠ 0 := b0.ne'
+  have eu : (m * G + 1 - a) / b * -b = -(m * G + 1 - a) := by rw [mul_neg, div_mul_cancel₀ _ bb]
+  have ev : (N + m - a) / b * -b = -(N + m - a) := by rw [mul_neg, div_mul_cancel₀ _ bb]
+  have er : -(m / b) * -b = m := by rw [neg_mul_neg, div_mul_cancel₀ _ bb]
+  have eb : -b / b = -1 := by rw [neg_div, div_self bb]
+  have F4 : 1 - b + (1 - J - c) / k * m < 0 := by
+    have e : 1 - b + (1 - J - c) / k * m = (k * (1 - b) + (1 - J - c) * m) / k := by field_simp
+    rw [e]; exact div_neg_of_neg_of_pos w4 k0
+  obtain ⟨K, hK⟩ : ∃ K, K = |H| + 1 := ⟨_, rfl⟩
+  have HK : 0 < H + K := by have := neg_abs_le H; linarith
+  have K0 : 0 < K := by have := abs_nonneg H; linarith
+  have key := rowsAPCQ W hL front (u0 := fun ε => 1 + ε ^ 2) (u2 := fun ε => m + K * ε ^ 2) (by fun_prop) (by fun_prop) ?_ ?_
+  · simpa using key
+  · have q4 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < -(1 + ε ^ 2 + -b + (1 - J - c) / k * (m + K * ε ^ 2)) :=
+      small (by fun_prop) (by simp; linarith)
+    have q6 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < a + ε ^ 2 * (N + K) := small (by fun_prop) (by simpa using a0)
+    have q1 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < a + ε ^ 2 * (1 + G * K) := small (by fun_prop) (by simpa using a0)
+    have q9 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < -((1 - c - k) / J) - K * ε ^ 2 := small (by fun_prop) (by simpa using I0)
+    filter_upwards [q1, q4, q6, q9, self_mem_nhdsWithin] with ε p1 p4 p6 p9 (ε0 : 0 < ε)
+    have ε2 : 0 < ε ^ 2 := pow_pos ε0 2
+    have x1 : 1 ≤ 1 + ε ^ 2 := by linarith
+    have h5 : 0 < H * (1 + ε ^ 2) + s0 * -b + (m + K * ε ^ 2) := by
+      have h2 := mul_pos ε2 HK
+      linarith
+    have h6 : 0 < N * (1 + ε ^ 2) + (N + m - a) / b * -b + (m + K * ε ^ 2) := by
+      rw [ev]; linarith
+    have h9 : (1 - c - k) / J * (1 + ε ^ 2) ≤ (1 - c - k) / J := by
+      have := mul_le_mul_of_nonpos_left x1 I0.le
+      simpa using this
+    have hR : 0 ≤ R * (1 + ε ^ 2) := mul_nonneg (by linarith) (by linarith)
+    have hKe : 0 < K * ε ^ 2 := mul_pos K0 ε2
+    refine outlineQCPA W Vs (by linarith) ?_ (by rw [er]; linarith) (neg_pos.1 p4) h5 h6 (by rw [eb]; linarith) (by linarith)
+    rw [eu]; linear_combination p1
+  · have : 0 < b * a := mul_pos b0 a0
+    show 0 < b * (m + K * (0 : ℝ) ^ 2 - m + a - 1 + (1 + (0 : ℝ) ^ 2))
     exact this.trans_eq (by ring)
 
 /-- The rows at the view `p - b e + z g`, past the rim. -/

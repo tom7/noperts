@@ -35,7 +35,7 @@ variable {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {a b m i d f J c k H s0 s
 /-- The four rows in the view `p - b e + z g`, past the rim. -/
 theorem rowsAtTheSecondView (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (univ.image x)) (Vs : ValuesAnyG x U V a b m i d f J c k s1 R H s0 G N)
     (R1 : 1 < R) (I0 : (1 - c - k) / J < 0) (n0 : b * s1 < m) {z : ℝ} (mz : m < z) (zb : (1 - c - k) / J + z ≤ b) (z4 : 1 - b + (1 - J - c) / k * z < 0)
-    (z1 : 0 < a + G * (z - m)) (w0 : b * s0 < H + m) (front : 0 ≤ c * (a - 1 - m) - b * (J + k - 1)) :
+    (z1 : 0 < a + G * (z - m)) (w0 : b * s0 ≤ H + m) (front : 0 ≤ c * (a - 1 - m) - b * (J + k - 1)) :
     0 ≤ ⟪view x 1 (-b) z, view x (a - 1) b (-m)⟫ ∧ 0 ≤ ⟪view x 1 (-b) z, view x (1 - J) (-c) (-k)⟫ := by
   obtain ⟨a0, b0, m0, -, -, -, -, -⟩ := W.pos
   have bb : b ≠ 0 := b0.ne'
@@ -251,7 +251,7 @@ theorem rupert {ell I ep lam kap de : ℝ} (W : Ring x U V a b m i d f J c k) (e
   have rU := (rowU W hL Vs ck mb hl uR u4).2
   have rO := rowsAtTheRim W hL Vs R1 ck n0 mb (B := 0) le_rfl z4m (by simpa using z4m.le) (by linarith) (by linarith) (by linarith) front
   have rV := rowsAtTheSecondView W hL Vs R1 I0 n0 (z := b - I) (by linarith) (by rw [eI]; linarith) (F _ z4z)
-    (add_pos a0 (mul_pos G0 (by linarith))) w0 front
+    (add_pos a0 (mul_pos G0 (by linarith))) w0.le front
   -- the vectors
   obtain ⟨p, hp⟩ : ∃ p, p = x 5 - x 3 := ⟨_, rfl⟩
   obtain ⟨e, he⟩ : ∃ e, e = x 4 - x 3 := ⟨_, rfl⟩

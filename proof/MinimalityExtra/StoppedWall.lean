@@ -18,7 +18,7 @@ The pentagon is `0 1 2 3 4`, the apices are `5` and `6`. `p`, `e`, `g` are the v
 - `outline_of`: an outline from the visible and hidden face at each edge. `exists_view`: a view with strict signs next to a view.
 - `ring_rows`, `row_apices`: two rows in every view of the closed ring cone, for `k > J m`.
 - `Label`, `heights`: the numbers of the faces at the edge `01`; the heights along the edge `36`, and the two rows of the view along `01`.
-- `face_values`, `wall`: the stopped wall.
+- `face_values`, `wall`: the stopped wall. If `b s₀ = H + m`, the row of the wall is a hypothesis (`eqrow`), as it comes from another view.
 - `Margin`, `last`, `solid_of_rows`, `solid`: the inequality in two variables and the theorem for one solid.
 - `exX`, `ex_isLocallyRupert`: an example that satisfies all hypotheses.
 -/
@@ -453,7 +453,7 @@ structure Label (a b m i d f J c k H s0 s1 : ℝ) : Prop where
 theorem heights (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H s0 s1) (hL : ¬ IsLocallyRupert (univ.image x)) {X Z S : ℝ}
     (hX : ⟪x 5 - x 3, x 6 - x 3⟫ = X * ⟪x 6 - x 3, x 6 - x 3⟫) (hZ : ⟪x 2 - x 3, x 6 - x 3⟫ = Z * ⟪x 6 - x 3, x 6 - x 3⟫) (hS : ⟪x 4 - x 3, x 6 - x 3⟫ = S * ⟪x 6 - x 3, x 6 - x 3⟫) :
     (0 ≤ X ∧ X ≤ Z ∧ 0 < Z ∧ s1 ≤ S ∧ S ≤ s0 ∧ ⟪x 4 - x 3, x 5 - x 3⟫ ≤ S * ⟪x 5 - x 3, x 6 - x 3⟫) ∧
-    (1 - c - k + J * m < J * b → b * (J + c + k - 1) < c * (a - 1 + b - m) → b * s0 < H + m → 2 < b + J + c →
+    (1 - c - k + J * m < J * b → b * (J + c + k - 1) < c * (a - 1 + b - m) → b * s0 ≤ H + m → 2 < b + J + c →
       0 ≤ ⟪x 2 - x 3, (x 6 - x 3) - (x 2 - x 3)⟫ ∧ 0 ≤ ⟪x 2 - x 3, (x 5 - x 3) - (x 2 - x 3)⟫) := by
   obtain ⟨a0, b0, m0, k0, i0, di, L0, Δ⟩ := W.pos
   have c0 := W.c0
@@ -660,7 +660,7 @@ theorem heights (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k
     have e : x 2 - x 5 = (x 2 - x 3) - (x 5 - x 3) := by abel
     rw [e, inner_sub_left, hZ, hX] at zx
     exact le_of_mul_le_mul_right (by linarith) G0
-  have side : 1 - c - k + J * m < J * b → b * (J + c + k - 1) < c * (a - 1 + b - m) → b * s0 < H + m → 2 < b + J + c →
+  have side : 1 - c - k + J * m < J * b → b * (J + c + k - 1) < c * (a - 1 + b - m) → b * s0 ≤ H + m → 2 < b + J + c →
       0 ≤ ⟪x 2 - x 3, (x 6 - x 3) - (x 2 - x 3)⟫ ∧ 0 ≤ ⟪x 2 - x 3, (x 5 - x 3) - (x 2 - x 3)⟫ := by
     intro Im fr S38 deg
     have HH : H' = H := by
@@ -671,7 +671,7 @@ theorem heights (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k
       rw [hs', es0, hH, HH, ← hq0] at e
       linear_combination -e
     have V0C : 0 ≤ ⟪V 0, x 2 - x 3⟫ :=
-      (pos_of_mul_pos_left (vC ▸ mul_pos (by linarith : 0 < H - b * s0 + m) Q0) a0.le).le
+      nonneg_of_mul_nonneg_left (vC ▸ mul_nonneg (by linarith : 0 ≤ H - b * s0 + m) Q0.le) a0
     have V4C : ⟪V 4, x 2 - x 3⟫ < 0 := by
       obtain ⟨q, hq⟩ : ∃ y, y = ⟪V 4, x 6 - x 3⟫ := ⟨_, rfl⟩
       have q0' : 0 < q := hq ▸ off' W.b4 6 3
@@ -928,7 +928,8 @@ theorem face_values (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J
 /-- **The stopped wall.** `r` is the smaller of `φ`, where the view `b e - p + φ g` is perpendicular to the edge `36`, and `H - b s0`, where the face `016` is seen from the side. Then `0` is at
 least as high as `6` in the view `b e - p + r g`. The hypotheses about the metric are `z < 1`, that is, `2` is lower than `6` in the view along `36`.
 Why: Otherwise one of the outlines `5 0 4 6 3`, `0 4 3 6`, `0 1 6 3 4`, `0 5 3 6`, `0 5 4 3 6` is unimodal or breaks a row of `PentagonalOutlineInequalities`. -/
-theorem wall (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H s0 s1) (S38 : b * s0 < H + m) (hL : ¬ IsLocallyRupert (univ.image x))
+theorem wall (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H s0 s1) (S38 : b * s0 ≤ H + m) (hL : ¬ IsLocallyRupert (univ.image x))
+    (eqrow : b * s0 = H + m → 0 ≤ ⟪wv x b (-m), x 0 - x 6⟫)
     (z1 : ⟪x 2 - x 3, x 6 - x 3⟫ < ⟪x 6 - x 3, x 6 - x 3⟫) {φ : ℝ} (hφ : ⟪wv x b φ, x 6 - x 3⟫ = 0) : 0 ≤ ⟪wv x b (min φ (H - b * s0)), x 0 - x 6⟫ := by
   obtain ⟨a0, b0, m0, k0, i0, di, L0, Δ⟩ := W.pos
   have c0 := W.c0
@@ -957,6 +958,10 @@ theorem wall (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H 
     rw [real_inner_comm, hX, real_inner_comm (x 2 - x 3), hZ, real_inner_comm (x 4 - x 3), hS] at e
     have : (m + φ - a * Z) * ⟪x 6 - x 3, x 6 - x 3⟫ = 0 := by rw [φe]; linear_combination e
     exact sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_right G0.ne')
+  rcases S38.eq_or_lt with Se | S38
+  · have e : H - b * s0 = -m := by linarith
+    rw [e, min_eq_right (by have := mul_nonneg a0.le Z0.le; linarith)]
+    exact eqrow Se
   obtain ⟨P0, g, P1, G1, q2, q3, P4, g4, Q0, Q1, q7, Q4, ⟨gg1, S0, p00, g0, p10, G10, G11, q20, q30, p40, g40, Q00, Q10, q70, Q40⟩, val, ⟨V2p, V2g⟩, ⟨U3p, U3g⟩, U4g, V0g, V4p, V4g⟩ :=
     face_values W Lb
   have S1 : S < 1 := Ss.trans_lt S0
@@ -1459,7 +1464,7 @@ theorem last {j q b c d J D Jp T Y G δ Z C : ℝ} (j0 : 0 < j) (q0 : 0 < q) (m0
   linarith
 
 /-- The theorem with the two rows of the view along the side `01` as hypotheses. -/
-theorem solid_of_rows (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H s0 s1) (S38 : b * s0 < H + m) (km : J * m < k) (fd : (1 - i) * (1 - c - k) < J * (f - d))
+theorem solid_of_rows (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H s0 s1) (S38 : b * s0 ≤ H + m) (eqrow : b * s0 = H + m → 0 ≤ ⟪wv x b (-m), x 0 - x 6⟫) (km : J * m < k) (fd : (1 - i) * (1 - c - k) < J * (f - d))
     (le : Margin a b m i d f J c k H s0 s1) (hL : ¬ IsLocallyRupert (univ.image x)) (r1 : 0 ≤ ⟪x 2 - x 3, (x 6 - x 3) - (x 2 - x 3)⟫) (r2 : 0 ≤ ⟪x 2 - x 3, (x 5 - x 3) - (x 2 - x 3)⟫) : False := by
   obtain ⟨a0, b0, m0, k0, i0, di, L0, Δ⟩ := W.pos
   have c0 := W.c0
@@ -1570,7 +1575,7 @@ theorem solid_of_rows (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f
   have foot : ⟪wv x b (X - b * S), x 6 - x 3⟫ = 0 := by
     rw [wv, inner_add_left, inner_sub_left, real_inner_smul_left, real_inner_smul_left, hS, hX]; ring
   have z1 : ⟪x 2 - x 3, x 6 - x 3⟫ < ⟪x 6 - x 3, x 6 - x 3⟫ := hZ ▸ mul_lt_of_lt_one_left G0 Z1
-  have st := wall W Lb S38 hL z1 foot
+  have st := wall W Lb S38 hL eqrow z1 foot
   have eφ : X - b * S = a * Z - m := by rw [bS]; ring
   obtain ⟨δ, hδ⟩ : ∃ δ, δ = max 0 (a * Z - m - (H - b * s0)) := ⟨_, rfl⟩
   have emin : min (X - b * S) (H - b * s0) = a * Z - m - δ := by
@@ -1602,7 +1607,7 @@ theorem solid_of_rows (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f
   exact last (j := 1 - i) (q := d / b) (b := b) (c := c) (d := d) (J := J) (C := a ^ 2 * Z * (1 - Z)) (sub_pos.2 i1) (div_pos d0 b0) (add_pos (mul_pos b0 J0) c0) (div_mul_cancel₀ _ b0.ne') N0.le row' stop D1 h G0
 
 /-- The theorem for one solid. -/
-theorem solid (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H s0 s1) (S38 : b * s0 < H + m) (km : J * m < k) (fd : (1 - i) * (1 - c - k) < J * (f - d))
+theorem solid (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H s0 s1) (S38 : b * s0 ≤ H + m) (eqrow : b * s0 = H + m → 0 ≤ ⟪wv x b (-m), x 0 - x 6⟫) (km : J * m < k) (fd : (1 - i) * (1 - c - k) < J * (f - d))
     (Im : 1 - c - k + J * m < J * b) (fr : b * (J + c + k - 1) < c * (a - 1 + b - m)) (deg : 2 < b + J + c) (le : Margin a b m i d f J c k H s0 s1) : IsLocallyRupert (univ.image x) := by
   by_contra hL
   have G0 : 0 < ⟪x 6 - x 3, x 6 - x 3⟫ := by
@@ -1610,12 +1615,12 @@ theorem solid (W : Ring x U V a b m i d f J c k) (Lb : Label a b m i d f J c k H
     rw [h]; simp [det3]
   obtain ⟨-, side⟩ := heights W Lb hL (X := _) (Z := _) (S := _) (div_mul_cancel₀ _ G0.ne').symm (div_mul_cancel₀ _ G0.ne').symm (div_mul_cancel₀ _ G0.ne').symm
   obtain ⟨r1, r2⟩ := side Im fr S38 deg
-  exact solid_of_rows W Lb S38 km fd le hL r1 r2
+  exact solid_of_rows W Lb S38 eqrow km fd le hL r1 r2
 
 theorem _root_.MinimalityExtra.bipyramidWithAStoppedWallIsLocallyRupert : BipyramidWithAStoppedWallIsLocallyRupert := by
   intro x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 deg km fd Im fr le A
   have W : Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
-  exact solid (W.map A) ⟨e1, e2, es, La, mb, v1, b1', Jc, K⟩ S38 km fd Im fr deg le
+  exact solid (W.map A) ⟨e1, e2, es, La, mb, v1, b1', Jc, K⟩ S38.le (fun h => absurd h S38.ne) km fd Im fr deg le
 
 theorem _root_.MinimalityExtra.bipyramidRingRowsFromTheApices : BipyramidRingRowsFromTheApices := by
   intro x U V a b m i d f J c k a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 La km Jc b1' fd A hL w hU hV
@@ -1628,7 +1633,7 @@ theorem _root_.MinimalityExtra.bipyramidStoppedWallRow : BipyramidStoppedWallRow
   intro x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 A hL z1 w φ hφ
   have W : Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   have hw : ∀ r, wv (fun j => A (x j)) b r = A (wv x b r) := fun r => by simp only [wv, map_add, map_sub, map_smul]
-  have h := wall (W.map A) ⟨e1, e2, es, La, mb, v1, b1', Jc, K⟩ S38 hL (by simpa only [← map_sub] using z1) (φ := φ) (by rw [hw, ← map_sub]; exact hφ)
+  have h := wall (W.map A) ⟨e1, e2, es, La, mb, v1, b1', Jc, K⟩ S38.le hL (fun h => absurd h S38.ne) (by simpa only [← map_sub] using z1) (φ := φ) (by rw [hw, ← map_sub]; exact hφ)
   rwa [hw, ← map_sub] at h
 
 /-! ### An example -/

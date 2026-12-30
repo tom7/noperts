@@ -4,6 +4,7 @@ public import MinimalityExtra
 public import MinimalityExtra.ApexEdgeHeights
 public import MinimalityExtra.BipyramidWithAPentagonView
 public import MinimalityExtra.BipyramidWithFourRows
+public import MinimalityExtra.BipyramidWithTwoOrThreeQuadrilateralOutlines
 
 /-!
 # A bipyramid over a pentagon with a far view along an apex edge
@@ -68,7 +69,7 @@ example (g : ℝ³) :
 /-- **The bound.** If the two views have their signs and the solid is not locally Rupert, then `(z + 2 m - a) (X - b S) ≤ m (a - m)`. -/
 theorem cut (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (univ.image x)) (hA : J * H + c * s0 + k = 1) (hH : i * H - d * s0 + f = 1)
     (es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k) (n0 : b * s1 < m)
-    (front : b * (J + k - 1) < c * (a - 1 - m)) (w4 : 1 - b + (1 - J - c) / k * m < 0) (w0 : b * s0 < H + m) (w9 : (1 - c - k) / J + m < b)
+    (front : b * (J + k - 1) < c * (a - 1 - m)) (w4 : 1 - b + (1 - J - c) / k * m < 0) (w0 : b * s0 ≤ H + m) (eq : b * s0 = H + m → 1 < c + k ∧ m ≤ b) (w9 : (1 - c - k) / J + m < b)
     (z0 : 0 < z) (zR : (f - d * s1) / (1 - i) - b * s1 < z) (zG : a < (m + z) * ((b * (1 - i) - d * (a - 1)) / (b * f - d * m)))
     (zH : H - b * s0 < z) (z4 : 1 - b - (1 - J - c) / k * z < 0) :
     (z + 2 * m - a) * ⟪(x 5 - x 3) - b • (x 4 - x 3), x 6 - x 3⟫ ≤ m * (a - m) * ⟪x 6 - x 3, x 6 - x 3⟫ := by
@@ -114,6 +115,20 @@ theorem cut (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (univ.im
     linarith
   have Vl : Values x U V a b m i d f J c k s1 R H s0 G N := ⟨Vs, G0⟩
   have hW : 0 ≤ ⟪view x 1 (-b) m, x 6 - x 2⟫ := by
+    rcases w0.eq_or_lt with we | w0
+    · obtain ⟨ck, mb⟩ := eq we
+      have z4m : k * (1 - b) + (1 - J - c) * m < 0 := by
+        have h : k * (1 - b + (1 - J - c) / k * m) < 0 := mul_neg_of_pos_of_neg k0 w4
+        have e : k * (1 - b + (1 - J - c) / k * m) = k * (1 - b) + (1 - J - c) * m := by field_simp
+        rwa [e] at h
+      have rO := FlatOutlines.rowsAtTheClosedRim W hL Vs R1 ck n0 mb z4m (by linarith) (by linarith)
+      have ao : a • (x 2 - x 3) = (x 5 - x 3) - b • (x 4 - x 3) + m • (x 6 - x 3) := by rw [W.hm]; module
+      have VQ : view x (-1) b (a - m) = a • (x 6 - x 2) := by
+        have e : x 6 - x 2 = (x 6 - x 3) - (x 2 - x 3) := by abel
+        rw [e, smul_sub, ao]; unfold view; module
+      have h := rO.2.1
+      rw [VQ, real_inner_smul_right] at h
+      exact nonneg_of_mul_nonneg_right h a0
     have two : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 ≤ ⟪view x (1 + ε) (-b) (m + ε), x 6 - x 2⟫ := by
       have A1 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < -(1 + ε - b + (1 - J - c) / k * (m + ε)) := small (by fun_prop) (by simp; linarith)
       have A2 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < N * ε + a + ε := small (by fun_prop) (by simpa using a0)
@@ -179,7 +194,7 @@ theorem cut (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (univ.im
 theorem solid (W : Ring x U V a b m i d f J c k) (hA : J * H + c * s0 + k = 1) (hH : i * H - d * s0 + f = 1)
     (es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k) (s10 : 0 < s1) (n0 : b * s1 < m)
     (front : b * (J + k - 1) < c * (a - 1 - m)) (hu : (1 - i) * m < (a - 1) * f) (hv : 1 - f < i * (a - m)) (fd : i + f ≤ 1 + d)
-    (w4 : 1 - b + (1 - J - c) / k * m < 0) (w0 : b * s0 < H + m) (w9 : (1 - c - k) / J + m < b)
+    (w4 : 1 - b + (1 - J - c) / k * m < 0) (w0 : b * s0 ≤ H + m) (eq : b * s0 = H + m → 1 < c + k ∧ m ≤ b) (w9 : (1 - c - k) / J + m < b)
     (z0 : 0 < z) (zR : (f - d * s1) / (1 - i) - b * s1 < z) (zG : a < (m + z) * ((b * (1 - i) - d * (a - 1)) / (b * f - d * m)))
     (zH : H - b * s0 < z) (z4 : 1 - b - (1 - J - c) / k * z < 0) (main : b * s0 + m * (a - m) / (z + 2 * m - a) < f / (1 - i + d)) :
     IsLocallyRupert (univ.image x) := by
@@ -191,7 +206,7 @@ theorem solid (W : Ring x U V a b m i d f J c k) (hA : J * H + c * s0 + k = 1) (
   have iJ := W.iJ
   have J0 : 0 < J := i0.trans iJ
   have j0 : 0 < 1 - i := by linarith
-  have hcut := cut W hL hA hH es n0 front w4 w0 w9 z0 zR zG zH z4
+  have hcut := cut W hL hA hH es n0 front w4 w0 eq w9 z0 zR zG zH z4
   have K : 0 < b * (1 - i) - d * (a - 1) := by
     have G0 := pos_of_mul_pos_right (a0.trans zG) (by linarith)
     have := mul_pos G0 L0
@@ -275,7 +290,7 @@ open FarView StoppedWall in
 theorem bipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert : BipyramidWithAFarViewAlongAnApexEdgeIsLocallyRupert := by
   intro y U V a b m i d f J c k H s0 s1 z a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es s10 n0 front hu hv fd w4 w0 w9 z0 zR zG zH z4 main A
   have W : Ring y U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
-  exact FarView.solid (W.map A) e1 e2 es s10 n0 front hu hv fd w4 w0 w9 z0 zR zG zH z4 main
+  exact FarView.solid (W.map A) e1 e2 es s10 n0 front hu hv fd w4 w0.le (fun h => absurd h w0.ne) w9 z0 zR zG zH z4 main
 
 /-- **An example** which satisfies all the hypotheses, with `z = 10`. Here `x 3 = 0` and `p`, `e`, `g` are the unit vectors. -/
 example : ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j =>

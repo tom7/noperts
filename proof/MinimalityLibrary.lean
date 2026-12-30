@@ -6,6 +6,7 @@ public import MinimalityLibrary.TwoOutlines
 public import MinimalityLibrary.VertexOfDegreeThree
 public import MinimalityLibrary.EdgeViewsOfType24
 public import MinimalityLibrary.Farkas
+public import MinimalityLibrary.EmptyBoxCertificate
 
 /-!
 # Tools for proofs about small solids
@@ -33,6 +34,9 @@ is true and when to use it. The files import only the parts of `Minimality` that
 * `OneMoreCorner`: The part of this that is only about heights: when an outline with one more corner still has one peak.
 * `Farkas`: Farkas' lemma and Gordan's lemma for finitely many linear functionals. There is a motion that satisfies all strict inequalities at the
   contacts, unless there are forces in balance.
+* `EmptyBoxCertificate`: Certificates that a system of inequalities has no solution in a box, for any number of letters. The inequalities are given by
+  gates (sums, products, quotients, minima). The kernel checks a step in about 10 ms. An example is in `MinimalityExtra.PentagonalBipyramid`. (The module
+  `MinimalityExtra.BoxCertificate` is simpler and different: rows that are linear in three weights, with polynomial coefficients.)
 
 ## General tools in `Minimality`
 

@@ -17224,6 +17224,87 @@ def BipyramidWithTwoQuadrilateralViewsAtANearApexIsLocallyRupert : Prop :=
 
 end BipyramidWithTwoQuadrilateralViewsAtANearApex
 
+section BipyramidsInThreeRegions
+
+/-- **The numbers of a bipyramid over a pentagon.** The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and all ten faces are strict. Seen from the vertex `3`, with
+the vectors `p`, `e`, `g` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`, `x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`.
+The linear form that is `1` on the face `016` is `H` at `p` and `s0` at `e`. The linear form that is constant on the face `015` and `1` at `g` is `s1` at `e`.
+The last line says that `s1 g - e`, which is parallel to the face `015`, is a view with the faces `235` and `126` visible and `016` hidden. -/
+def HasBipyramidNumbers (x : Fin 7 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ) : Prop :=
+  (∀ j : Fin 5, (∃ n, IsOuterNormal x {j.castAdd 2, (j + 1).castAdd 2, 5} n) ∧ ∃ n, IsOuterNormal x {j.castAdd 2, (j + 1).castAdd 2, 6} n) ∧
+  x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) ∧
+  x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) ∧
+  x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) ∧
+  J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧ s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k ∧
+  0 < a ∧ 0 < b ∧ 0 < m ∧ 0 < i ∧ 0 < d ∧ 0 < f ∧ 0 < c ∧ 0 < k ∧ i < J ∧ J < 1 ∧ d < i * b ∧ d * m < b * f ∧
+  0 < s1 ∧ s1 < s0 ∧ s1 < 1 ∧ 1 - J < c * s1 + k ∧ b * s1 < m ∧ 1 - f - i * (a - m) < (i * b - d) * s1
+
+/-- **A bipyramid over a pentagon that is not Rupert is in one of three regions.** In a suitable numbering it has numbers as in `HasBipyramidNumbers`, with `m ≤ b`. Let
+* `A`: In the view from `3` to `2` the faces `045` and `046` are hidden and `016` is not, and the plane of `0`, `5`, `6` has `2` strictly on the side of `3` and `4`.
+* `B`: In this view neither `045` nor `046` is hidden, and `m < a - 1 + b`.
+* `C`: One of `J m ≤ k`, `J d ≤ c (1 - i)`, `b J + c ≤ 1`, `1 < (b J + c) s0` holds.
+
+Then the numbers are in one of these regions:
+* `A`, the face `125` is not visible in the view from `3` to `6`, and five more inequalities hold, among them `0 ≤ H`.
+* `B` and `C`, and if `125` is visible in the view from `3` to `6`, then `1 ≤ J + c`.
+* `C`, but neither `A` nor `B`.
+
+No region is claimed to contain a solid that is not Rupert, and other theorems of this file exclude further parts of all three.
+
+Why: If in no numbering the last line of `HasBipyramidNumbers` holds, there is a passage near the trivial position. Otherwise we take a suitable such numbering. In many
+regions of its numbers there is also such a passage, by one theorem for each region. The largest part that remained, `A` with `125` visible, is
+`BipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert`. -/
+def BipyramidThatIsNotRupertIsInOneOfThreeRegions : Prop :=
+  ∀ W : Finset ℝ³, IsPentagonalBipyramid W → ¬ IsRupert W →
+    ∃ x : Fin 7 → ℝ³, Finset.univ.image x = W ∧ ∃ a b m i d f J c k H s0 s1 : ℝ, HasBipyramidNumbers x a b m i d f J c k H s0 s1 ∧ m ≤ b ∧
+      let A := (1 - b) * k + m * (1 - J - c) < 0 ∧ 1 - c - k + J * (m - b) < 0 ∧ b * s0 ≤ H + m ∧ b * (J + c + k - 1) < c * (a - 1 + b - m)
+      let B := 0 ≤ (1 - b) * k + m * (1 - J - c) ∧ 0 ≤ 1 - c - k + J * (m - b) ∧ m < a - 1 + b
+      let C := J * m ≤ k ∨ J * d ≤ c * (1 - i) ∨ b * J + c ≤ 1 ∨ 1 < (b * J + c) * s0
+      (A ∧ b * (1 - i) ≤ d * (a - 1) ∧ 0 ≤ H ∧ k < J * m ∧ m ≤ a ∧ J * (f - d) ≤ (1 - i) * (1 - c - k) ∧ 1 < (b * J + c) * s0) ∨
+      (B ∧ C ∧ (d * (a - 1) < b * (1 - i) → 1 ≤ J + c)) ∨
+      (¬ A ∧ ¬ B ∧ C)
+
+/-- **Two hidden faces and a visible one.** Let a bipyramid over a pentagon have numbers as in `HasBipyramidNumbers`. Suppose that in the view from `3` to `2` the faces `045`
+and `046` are hidden and `016` is not, that the plane of `0`, `5`, `6` has `2` strictly on the side of `3` and `4`, and that the face `125` is visible in the view from
+`3` to `6`. Then the solid is Rupert.
+
+Why: Outside of some regions with a passage near the trivial position, the heights of the vertices in five views give inequalities between nine numbers of the shape and
+two of the metric. They have no solution. If `b < 1` this is short. If `1 ≤ b`, let `y = (1 - J) b / c`: For `y ≤ 1` and for `1 < y` a cover by
+boxes excludes a solution, with certificates that the kernel checks. A smaller case (`J m > k`) has thin solids with a passage that turns by a right angle. -/
+def BipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ), HasBipyramidNumbers x a b m i d f J c k H s0 s1 →
+    (1 - b) * k + m * (1 - J - c) < 0 → 1 - c - k + J * (m - b) < 0 → b * s0 ≤ H + m → b * (J + c + k - 1) < c * (a - 1 + b - m) →
+    d * (a - 1) < b * (1 - i) → IsRupert (Finset.univ.image x)
+
+/-- **An apex on the far side of a face.** A bipyramid over a pentagon: The pentagon is `0 1 2 3 4`, the apices are `5` and `6`, and `U`, `V` are the outer normals of the faces at `5` and at `6`.
+The letters write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`: `p = a (x 2 - x 3) + b e - m g`,
+`x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`, with `0 < i < J < 1`, `0 < c`, `0 < d`, `0 < k`, `d < i b` and `d m < b f`.
+The linear form that is `1` on the face `016` is `H` at `p`, `s₀` at `e` and `1` at `g`: `J H + c s₀ + k = 1` and `i H - d s₀ + f = 1`. Suppose that:
+* `H < 0`: The plane through `3` parallel to the face `016` has `5` strictly on one side and the face on the other side.
+* `b s₀ ≤ H + m`: The face `016` is not hidden in the view from `3` to `2`.
+* `b (J + k - 1) < c (a - 1 - m)`: The plane of `0`, `5`, `6` has `2` strictly on the side of `3` and `4`.
+* `k < J m`, `m ≤ a`, and `J (f - d) ≤ (1 - i) (1 - c - k)`: The face `046` is not visible in the view from `5` to `1`.
+* `J + k < 1` and `1 + m < b + a (i + f - d)`.
+
+Then the solid is locally Rupert, and so is every image of it under a linear bijection. So this is a condition on the shape only, for all lengths and angles.
+Examples: `J = 9/10`, `c = 4`, `k = 1/12`, `i = 3/4`, `d = 4`, `f = 22/7`, `a = 8`, `b = 7`, `m = 5`; `J = 3/4`, `c = 5`, `k = 1/13`, `i = 1/2`, `d = 5`, `f = 2`, `a = 3`, `b = 11`, `m = 7/3`.
+
+Why: Let `w = p - h e + η g` be the view in the planes of the faces `045` and `125`. In this view the faces `235`, `126`, `046` are hidden and `015` is visible.
+* If `016` is not hidden, then the outline near `-w` is `0 5 1 6`, around the side `01`, and `BipyramidWithAnOutlineAroundASideIsLocallyRupert` applies.
+* If `016` is hidden, then a view near `w` has the outline `0 1 2 5`, a second view `w + t e` has the outline `1 5 4 6`, and `BipyramidWithATranslatedViewIsLocallyRupert` applies. -/
+def BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → 0 < k → 0 < i → i < J → J < 1 → d < i * b → d * m < b * f →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 →
+    H < 0 → b * s0 ≤ H + m → b * (J + k - 1) < c * (a - 1 - m) → k < J * m → m ≤ a → J * (f - d) ≤ (1 - i) * (1 - c - k) →
+    J + k < 1 → 1 + m < b + a * (i + f - d) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+end BipyramidsInThreeRegions
+
 section ShearAndRotation
 
 open scoped RealInnerProductSpace

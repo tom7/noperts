@@ -453,7 +453,7 @@ theorem shortEdge_isLocallyRupert (W : Shape x U V a b m i d f J c k s1 R) (b1 :
       have e : c * (a - 1 + b - m) - b * (J + c + k - 1) = c * (a - 1 - (m - b * s1)) - b * (1 - J) * (R - 1) := by
         linear_combination b * eR
       linarith [W.last]
-    have h5 := (part2 h2 h4 f3 (by linarith [W.Jc])).1
+    have h5 := (part2 h2 h4 f3.le (by linarith [W.Jc])).1
     rw [← hg, eC] at h5
     simp only [inner_sub_left, inner_sub_right, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
       real_inner_comm p e, real_inner_comm p g, real_inner_comm e g, pg, eg, PP, PE, EE] at h5

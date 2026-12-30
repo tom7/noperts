@@ -174,7 +174,7 @@ theorem margin_neg {P M Y Zf t δ Sa e a J : ℝ} (P0 : 0 < P) (M0 : 0 < M) (S0 
 /-- The inequality for `X`, `Z`, `S` from the inequalities for the shape. -/
 theorem margin (W : StoppedWall.Ring x U V a b m i d f J c k) (e1 : J * H + c * s0 + k = 1)
     (es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k) (mb : b * s1 < m)
-    (v1 : 0 < b * (1 - i) - d * (a - 1)) (S38 : b * s0 < H + m) (fr : b * (J + c + k - 1) < c * (a - 1 + b - m))
+    (v1 : 0 < b * (1 - i) - d * (a - 1)) (S38 : b * s0 ≤ H + m) (fr : b * (J + c + k - 1) < c * (a - 1 + b - m))
     (hR : (1 - i) * R = f - d * s1)
     (pos : d * J ≤ c * (1 - i) → ∀ h : ℝ, h = max 0 (m - b * s0) ∨ h = m - b * s1 →
       ((c * (1 - i) - d * J) * (a - R - m + b * s1) - (R - 1) * (b * (1 - i) + d)) * b * max (a * h) ((H + m - b * s0) * (a - 1)) <
@@ -249,7 +249,7 @@ theorem margin (W : StoppedWall.Ring x U V a b m i d f J c k) (e1 : J * H + c * 
     have : a * X ≤ t := ht ▸ mul_le_mul_of_nonneg_left XZ a0.le
     rw [hh]; linarith
   obtain ⟨Sa, hSa⟩ : ∃ Sa, Sa = H + m - b * s0 := ⟨_, rfl⟩
-  have Sa0 : 0 < Sa := by rw [hSa]; linarith
+  have Sa0 : 0 ≤ Sa := by rw [hSa]; linarith
   obtain ⟨P, hP⟩ : ∃ P, P = b * (1 - i) + d := ⟨_, rfl⟩
   have P0 : 0 < P := hP ▸ add_pos (mul_pos b0 j0) d0
   have M0 : 0 < b * J + c := add_pos (mul_pos b0 J0) c0
@@ -271,6 +271,20 @@ theorem margin (W : StoppedWall.Ring x U V a b m i d f J c k) (e1 : J * H + c * 
   rcases le_or_gt (d * J) (c * (1 - i)) with κ | κ
   · rw [max_eq_left (sub_nonneg.2 κ)]
     obtain ⟨K, hK⟩ : ∃ K, K = (c * (1 - i) - d * J) * (a - R - m + b * s1) - (R - 1) * P := ⟨_, rfl⟩
+    rcases Sa0.eq_or_lt with Se | Sa0
+    · have K0 : K < 0 := by
+        have hn' : 0 < m - b * s1 := sub_pos.2 mb
+        have p := pos κ _ (Or.inr rfl)
+        rw [← hP, ← hSa, ← hK, ← Se] at p
+        simp only [zero_mul, mul_zero] at p
+        have mx : 0 < max (a * (m - b * s1)) 0 := lt_max_of_lt_left (mul_pos a0 hn')
+        by_contra! c'
+        exact absurd p (not_lt.2 (mul_nonneg (mul_nonneg c' b0.le) mx.le))
+      rw [← Se, sub_zero, max_eq_right t0.le]
+      have h1 : K = (c * (1 - i) - d * J) * ((a - t) - ((R + m - b * s1) - t)) - (R - 1) * P := by rw [hK]; ring
+      have h2 := mul_neg_of_neg_of_pos K0 t0
+      rw [h1] at h2
+      linear_combination h2 - t * id
     refine margin_pos (S := Sa) (T := R + m - b * s1) (W := R - 1) (K := K) (a := a) Sa0 t0 P0 ?_ id
       (by rw [hK]; ring) ?_
     · rcases le_total t Sa with hc | hc
@@ -357,7 +371,7 @@ theorem margin (W : StoppedWall.Ring x U V a b m i d f J c k) (e1 : J * H + c * 
     have Y0 : 0 < Y := by
       have := (mul_pos j0 Q0).trans_le low
       exact pos_of_mul_pos_right this β0.le
-    refine margin_neg (e := R - H + b * (s0 - s1)) (a := a) (J := J) (Sa := Sa) P0 M0 Sa0.le t0 ta rfl Y0 (fun hc => ?_) ?_
+    refine margin_neg (e := R - H + b * (s0 - s1)) (a := a) (J := J) (Sa := Sa) P0 M0 Sa0 t0 ta rfl Y0 (fun hc => ?_) ?_
     · have hx : H - b * (s0 - s1) ≤ X := by
         have e : X = t - h := by rw [hh]; ring
         rw [hSa] at hc
@@ -370,13 +384,14 @@ theorem margin (W : StoppedWall.Ring x U V a b m i d f J c k) (e1 : J * H + c * 
       refine lt_of_mul_lt_mul_left ?_ β0.le
       linarith
 
+
 end StoppedWallShape
 
 theorem bipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert : BipyramidWithAStoppedWallOfAGoodShapeIsLocallyRupert := by
   intro x U V a b m i d f J c k H s0 s1 R a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 deg km fd Im fr hR pos neg A
   have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨a0, a1, a2, a3, a4, b0, b1, b2, b3, b4, hm, hA, hB, c0, d0, iJ, J1⟩
   exact bipyramidWithAStoppedWallIsLocallyRupert x U V a b m i d f J c k H s0 s1 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 hm hA hB c0 d0 iJ J1 e1 e2 es La mb v1 b1' Jc K S38 deg km fd Im fr
-    (StoppedWallShape.margin W e1 es mb K S38 fr hR pos neg) A
+    (StoppedWallShape.margin W e1 es mb K S38.le fr hR pos neg) A
 
 namespace StoppedWallShape
 

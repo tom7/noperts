@@ -315,6 +315,7 @@ public import MinimalityExtra.SkewMirror
 public import MinimalityExtra.AffineFamilySkew
 public import MinimalityExtra.BipyramidWithViewsOnAnApexFace
 public import MinimalityExtra.TricappedShearAndRotation
+public import MinimalityExtra.PentagonalBipyramid.Theorem
 public import MinimalityExtra.EdgeSlab
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
@@ -5667,3 +5668,18 @@ theorem MinimalityExtra.shearAndRotationThatOpenAnOutlineIsLocallyRupert : Minim
 
 /-- info: 'MinimalityExtra.shearAndRotationThatOpenAnOutlineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shearAndRotationThatOpenAnOutlineIsLocallyRupert
+
+-- `BipyramidThatIsNotRupertIsInOneOfThreeRegions`.
+example : MinimalityExtra.BipyramidThatIsNotRupertIsInOneOfThreeRegions := MinimalityExtra.bipyramidThatIsNotRupertIsInOneOfThreeRegions
+/-- info: 'MinimalityExtra.bipyramidThatIsNotRupertIsInOneOfThreeRegions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidThatIsNotRupertIsInOneOfThreeRegions
+
+-- `BipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert`.
+example : MinimalityExtra.BipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert := MinimalityExtra.bipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert
+
+-- `BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert := MinimalityExtra.bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert
