@@ -139,4 +139,34 @@ theorem limit_corner_has_single_lift {a b m₁ m₂ ω τ : ℝ³} {δ : ℝ}
   · rw [hlin m₁ t]; linarith
   · rw [hlin m₂ t]; linarith
 
+/-- **Support-point maximization passes to the limit (Task 16):**
+If `x j → x₀` and `m j → m₀`, and every `x j` maximizes `⟪m j, ·⟫` over a
+sequence of points `y j` with `y j → y₀` (e.g. from Hausdorff convergence),
+then `⟪m₀, y₀⟫ ≤ ⟪m₀, x₀⟫`. -/
+theorem support_max_passes_to_limit {m x y : ℕ → ℝ³} {m₀ x₀ y₀ : ℝ³}
+    (hm : Tendsto m atTop (𝓝 m₀))
+    (hx : Tendsto x atTop (𝓝 x₀))
+    (hy : Tendsto y atTop (𝓝 y₀))
+    (hmax : ∀ j, ⟪m j, y j⟫ ≤ ⟪m j, x j⟫) :
+    ⟪m₀, y₀⟫ ≤ ⟪m₀, x₀⟫ := by
+  have hL : Tendsto (fun j => ⟪m j, y j⟫) atTop (𝓝 ⟪m₀, y₀⟫) := hm.inner hy
+  have hR : Tendsto (fun j => ⟪m j, x j⟫) atTop (𝓝 ⟪m₀, x₀⟫) := hm.inner hx
+  exact le_of_tendsto_of_tendsto hL hR (Eventually.of_forall hmax)
+
+/-- **Boundary normal approximation on a compact corner fiber (Task 16):**
+If a sequence of interior unit cone directions `m j → m₀` admits points
+`x j` in a compact set `F` (the same limiting corner fiber) satisfying
+`⟪m j, cross ω (x j) + τ⟫ ≤ -δ`, then `F` contains a point `x₀ ∈ F`
+satisfying `⟪m₀, cross ω x₀ + τ⟫ ≤ -δ`. -/
+theorem boundary_normal_margin_on_compact {F : Set ℝ³} (hF : IsCompact F)
+    {m : ℕ → ℝ³} {m₀ ω τ : ℝ³} {δ : ℝ}
+    (hm : Tendsto m atTop (𝓝 m₀))
+    (hpt : ∀ j, ∃ x ∈ F, ⟪m j, cross ω x + τ⟫ ≤ -δ) :
+    ∃ x₀ ∈ F, ⟪m₀, cross ω x₀ + τ⟫ ≤ -δ := by
+  choose x hxF hx using hpt
+  obtain ⟨x₀, hx₀F, φ, hφ, hlim⟩ := hF.tendsto_subseq hxF
+  refine ⟨x₀, hx₀F, ?_⟩
+  exact margin_passes_to_limit (hm.comp hφ.tendsto_atTop) hlim
+    tendsto_const_nhds tendsto_const_nhds (fun j => hx (φ j))
+
 end MinimalityExtra.UniformMarginTheorem
