@@ -17305,6 +17305,33 @@ def BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert : Prop :=
 
 end BipyramidsInThreeRegions
 
+section BipyramidsInTwoRegions
+
+/-- **A narrow vertex with two faces that are not hidden.** Let a bipyramid over a pentagon have numbers as in `HasBipyramidNumbers`. Suppose that in the view from `3` to `2`
+neither `045` nor `046` is hidden, and `m < a - 1 + b`. Then the solid is locally Rupert, and so is every image of it under a linear bijection.
+So this is a condition on the shape only, for all lengths and angles.
+
+Why: The cases are the sign of `125` in the view from `3` to `6`, and the ties `m = b` and `c + k = 1`. In each of them some views of the solid give inequalities between
+heights that have no solution. In the last tie, `b = 1`, `J + c = 1`, `c + k = 1`, where two pairs of faces are parallel, eight views suffice for a part, and two tests of
+earlier theorems do the rest. -/
+def BipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ), HasBipyramidNumbers x a b m i d f J c k H s0 s1 →
+    0 ≤ (1 - b) * k + m * (1 - J - c) → 0 ≤ 1 - c - k + J * (m - b) → m < a - 1 + b →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **A bipyramid over a pentagon that is not Rupert is in one of two regions.** As `BipyramidThatIsNotRupertIsInOneOfThreeRegions`, without the region where neither
+`045` nor `046` is hidden in the view from `3` to `2` and `m < a - 1 + b`. -/
+def BipyramidThatIsNotRupertIsInOneOfTwoRegions : Prop :=
+  ∀ W : Finset ℝ³, IsPentagonalBipyramid W → ¬ IsRupert W →
+    ∃ x : Fin 7 → ℝ³, Finset.univ.image x = W ∧ ∃ a b m i d f J c k H s0 s1 : ℝ, HasBipyramidNumbers x a b m i d f J c k H s0 s1 ∧ m ≤ b ∧
+      let A := (1 - b) * k + m * (1 - J - c) < 0 ∧ 1 - c - k + J * (m - b) < 0 ∧ b * s0 ≤ H + m ∧ b * (J + c + k - 1) < c * (a - 1 + b - m)
+      let B := 0 ≤ (1 - b) * k + m * (1 - J - c) ∧ 0 ≤ 1 - c - k + J * (m - b) ∧ m < a - 1 + b
+      let C := J * m ≤ k ∨ J * d ≤ c * (1 - i) ∨ b * J + c ≤ 1 ∨ 1 < (b * J + c) * s0
+      (A ∧ b * (1 - i) ≤ d * (a - 1) ∧ 0 ≤ H ∧ k < J * m ∧ m ≤ a ∧ J * (f - d) ≤ (1 - i) * (1 - c - k) ∧ 1 < (b * J + c) * s0) ∨
+      (¬ A ∧ ¬ B ∧ C)
+
+end BipyramidsInTwoRegions
+
 section BipyramidPairsOfOutlines
 
 /-- **The letters of a bipyramid over a pentagon and of its faces.** The pentagon (the ring) is `0 1 2 3 4`, the apices are `5` and `6`, and all ten faces are strict.
