@@ -311,7 +311,10 @@ public import MinimalityExtra.TiltedRoofCorner
 public import MinimalityExtra.RoofTiltedBack
 public import MinimalityExtra.RightPrismSection
 public import MinimalityExtra.ContactMirror
-public import MinimalityExtra.AffineFamilyNear
+public import MinimalityExtra.SkewMirror
+public import MinimalityExtra.AffineFamilySkew
+public import MinimalityExtra.BipyramidWithViewsOnAnApexFace
+public import MinimalityExtra.TricappedShearAndRotation
 public import MinimalityExtra.EdgeSlab
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
@@ -2506,30 +2509,20 @@ theorem MinimalityExtra.movedVertexInSeptopertFamilyIsRupert : MinimalityExtra.M
 theorem MinimalityExtra.copyWithContactsOnAnySegmentIsRupert : MinimalityExtra.CopyWithContactsOnAnySegmentIsRupert :=
   fun _ hV _ hg _ _ _ hp hq h => MinimalityExtra.AffineFamily.isRupert_of_any_segment hg hV hp hq h
 
-theorem MinimalityExtra.affineImageOfSeptopertFamilyIsRupertOrSymmetric : MinimalityExtra.AffineImageOfSeptopertFamilyIsRupertOrSymmetric :=
-  fun p _ _ hli hz hzx h1 h hN => MinimalityExtra.AffineFamily.symmetric_of_not_isRupert
-    (by convert hli using 1; funext i; fin_cases i <;> rfl) hz hzx h1 (h 0 1 (by decide)) (h 1 2 (by decide)) (h 2 0 (by decide)) hN
-
-theorem MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric : MinimalityExtra.AffineImageNearSeptopertFamilyIsRupertOrSymmetric :=
-  fun e x z f hli h1 hg hz hz' hx hxz h0 hf hN => MinimalityExtra.AffineFamily.symmetric_of_affine_image e x z f hli h1 hg hz hz' hx hxz h0 hf hN
-
 /-- info: 'MinimalityExtra.copyWithContactsOnAnySegmentIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.copyWithContactsOnAnySegmentIsRupert
 
-/-- info: 'MinimalityExtra.affineImageOfSeptopertFamilyIsRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.affineImageOfSeptopertFamilyIsRupertOrSymmetric
+/-- info: 'MinimalityExtra.solidWithASkewMirrorIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidWithASkewMirrorIsRupert
 
-/-- info: 'MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.affineImageNearSeptopertFamilyIsRupertOrSymmetric
+/-- info: 'MinimalityExtra.affineSeptopertFamilyIsRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.affineSeptopertFamilyIsRupertOrSymmetric
 
-/-- info: 'MinimalityExtra.AffineFamily.isLocallyRupert_of_chords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AffineFamily.isLocallyRupert_of_chords
+/-- info: 'MinimalityExtra.affineMapOfSeptopertFamilyIsRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.affineMapOfSeptopertFamilyIsRupertOrSymmetric
 
-/-- info: 'MinimalityExtra.AffineFamily.close_of_box' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AffineFamily.close_of_box
-
-/-- info: 'MinimalityExtra.AffineFamily.example_affine' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.AffineFamily.example_affine
+/-- info: 'MinimalityExtra.SkewFamily.example_long' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.SkewFamily.example_long
 
 -- A lever along an edge, and folded roofs.
 /-- info: 'MinimalityExtra.leverAlongAnEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -5652,3 +5645,25 @@ example : MinimalityExtra.TricappedWithAHigherFirstChordIsLocallyRupert := Minim
 example : MinimalityExtra.TricappedWithAShapeCertificateIsLocallyRupert := MinimalityExtra.tricappedWithAShapeCertificateIsLocallyRupert
 /-- info: 'MinimalityExtra.tricappedWithAShapeCertificateIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithAShapeCertificateIsLocallyRupert
+
+-- `SolidWithASkewMirrorIsRupert`.
+example : MinimalityExtra.SolidWithASkewMirrorIsRupert := MinimalityExtra.solidWithASkewMirrorIsRupert
+
+-- `AffineSeptopertFamilyIsRupertOrSymmetric`.
+example : MinimalityExtra.AffineSeptopertFamilyIsRupertOrSymmetric := MinimalityExtra.affineSeptopertFamilyIsRupertOrSymmetric
+
+-- `AffineMapOfSeptopertFamilyIsRupertOrSymmetric`.
+example : MinimalityExtra.AffineMapOfSeptopertFamilyIsRupertOrSymmetric := MinimalityExtra.affineMapOfSeptopertFamilyIsRupertOrSymmetric
+
+-- `BipyramidWithViewsInThePlaneOfAnApexFaceIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithViewsInThePlaneOfAnApexFaceIsLocallyRupert := MinimalityExtra.bipyramidWithViewsInThePlaneOfAnApexFaceIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithViewsInThePlaneOfAnApexFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithViewsInThePlaneOfAnApexFaceIsLocallyRupert
+
+-- `ShearAndRotationThatOpenAnOutlineIsLocallyRupert`.
+theorem MinimalityExtra.shearAndRotationThatOpenAnOutlineIsLocallyRupert : MinimalityExtra.ShearAndRotationThatOpenAnOutlineIsLocallyRupert :=
+  fun _ _ _ _ _ _ _ o X Y Z h c H₀ ω p hk hr hO hS hh turn hin pX pY V0 V1 =>
+    MinimalityExtra.ShearAndRotation.shearAndRotation hk hr hO o X Y Z h c H₀ ω hS hh turn p hin pX pY V0 V1
+
+/-- info: 'MinimalityExtra.shearAndRotationThatOpenAnOutlineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shearAndRotationThatOpenAnOutlineIsLocallyRupert

@@ -7809,37 +7809,59 @@ def CopyWithContactsOnAnySegmentIsRupert : Prop :=
     p ∈ convexHull ℝ (V : Set ℝ³) → q ∈ convexHull ℝ (V : Set ℝ³) →
     (∀ x ∈ V, g x ∈ segment ℝ p q ∨ ∃ t : ℝ, g x + t • w ∈ interior (convexHull ℝ (V : Set ℝ³))) → IsRupert V
 
-/-- **Affine images of the Septopert's family: Rupert or symmetric.** The solid has the vertices `0`, `p 0`, `p 1`, `p 2`, and three more vertices with the coordinates `(z, x, x)`, `(x, z, x)`, `(x, x, z)`
-in the basis `p 0`, `p 1`, `p 2`. The basis can have any lengths and angles, so in general the solid has no symmetry. Suppose that `0 < z < x` and `1 < x + z`, and that the squares of the three
-lengths do not differ too much: For all `i ≠ j`, `(2 x + z - 1) |‖p i‖² - ‖p j‖²| < (1 - x) ‖p i - p j‖²`. (So `x < 1`.) If the solid is not Rupert, then the three vectors have the same length and
-the same angles. Then every permutation of the three indices comes from a motion or a reflection that fixes `0`, and the solid is in the family of the Septopert.
+/-- **A solid with a skew mirror is Rupert.** Let `R y = y - (⟪n, y⟫ - c) d` with `⟪n, d⟫ = 2`. This affine map fixes the plane `⟪n, y⟫ = c` and moves all other points in the direction `d`,
+to the other side of the plane. Suppose that it takes the vertices of the solid to vertices, and that it is not a true reflection (`n` and `d` are not parallel). For example, the solid is
+any affine image of a solid with a mirror plane, and the new shape does not have this mirror symmetry.
 
-The Septopert has `x = 11 / 14`, `z = 2 / 7`, and three vectors of the same length at right angles. There the hypothesis is `|‖p i‖² - ‖p j‖²| < ‖p i - p j‖² / 4`. It is a Nopert, so the exception is necessary.
-The hypotheses do not depend on the scale. For `77/100 ≤ x ≤ 81/100` and `1/4 ≤ z ≤ 31/100` it is enough that all `‖p i‖²` are between `91/100` and `109/100` and all `|⟪p i, p j⟫|` are at most
-`1/10`.
+Picture: The vector `h` is perpendicular to `n` and `d`. Hold the solid such that `h` is vertical. Then `R` does not change the height of any point. Let `p` be a highest vertex and `q` a lowest one.
+The solid is Rupert in each of these cases:
+* `p` is the only highest vertex, and `q` is the only lowest one.
+* The mirror image of the segment from `p` to `q` does not have the same length.
+* Some vertical plane separates all the highest vertices from all the lowest ones (`g` is perpendicular to it).
+
+So a Nopert with a skew mirror has a horizontal edge or face at the top or at the bottom, and it is in a special position there. For a true reflection the theorem is false: The Septopert has mirror
+planes. The number of vertices does not matter.
+
+Why: `R` makes some horizontal segments longer, some shorter, and it keeps the length of the vertical ones. Mix `R` with a small part of a map that presses the solid into a segment from `q` to `p`. In
+the last two cases the map can be chosen such that now the segments of a whole plane become longer (`AffineSelfMapIsRupert`). In the first case we can suppose that `q` is
+exactly below `p`. Take two horizontal directions of sight: On the screen, one shadow is the other one, but closer to the vertical line through `p` and `q`. So all vertices except `p` and `q` are strictly
+inside, and `CopyWithContactsOnAnySegmentIsRupert` applies. -/
+def SolidWithASkewMirrorIsRupert : Prop :=
+  ∀ (V : Finset ℝ³) (n d h : ℝ³) (c : ℝ), (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → ⟪n, d⟫ = 2 → (¬ ∃ r : ℝ, n = r • d) →
+    h ≠ 0 → ⟪n, h⟫ = 0 → ⟪d, h⟫ = 0 → let R : ℝ³ → ℝ³ := fun y => y - (⟪n, y⟫ - c) • d
+    (∀ y ∈ V, R y ∈ V) → ∀ p ∈ V, ∀ q ∈ V, (∀ y ∈ V, ⟪h, q⟫ ≤ ⟪h, y⟫ ∧ ⟪h, y⟫ ≤ ⟪h, p⟫) →
+    ((∀ y ∈ V, (⟪h, y⟫ = ⟪h, p⟫ → y = p) ∧ (⟪h, y⟫ = ⟪h, q⟫ → y = q)) ∨
+      ‖R p - R q‖ ≠ ‖p - q‖ ∨
+      ∃ g : ℝ³, ⟪g, h⟫ = 0 ∧ ∀ y ∈ V, ∀ y' ∈ V, ⟪h, y⟫ = ⟪h, p⟫ → ⟪h, y'⟫ = ⟪h, q⟫ → ⟪g, y'⟫ < ⟪g, y⟫) →
+    IsRupert V
+
+/-- **The family of the Septopert in any basis: Rupert or symmetric.** The solid has the vertices `0`, `p 0`, `p 1`, `p 2`, and three more vertices with the coordinates `(z, x, x)`, `(x, z, x)`, `(x, x, z)`
+in the basis `p 0`, `p 1`, `p 2`. The basis can have any lengths and angles, so in general the solid has no symmetry. The shape has `0 < z < x` and `1 < 2 x + z`. There is no
+other hypothesis. If the solid is not Rupert, then the three vectors have the same length and the same angles. Then every permutation of the three indices comes from a motion or a reflection
+that fixes `0`, and the solid is in the family of the Septopert.
+
+The Septopert has `x = 11 / 14`, `z = 2 / 7`, and three vectors of the same length at right angles. It is a Nopert, so the exception is necessary.
 
 Why: First look nearly along `p 0 - p 1`. The edge from `p 0` to `p 1` and the one between the two opposite vertices are parallel, so both are seen from the end. If `p 0 - p 1` is not perpendicular to
-`p 2`, tilt the view toward `p 2` such that the outline is unimodal, with the peak at `p 0` (or exchange `p 0` and `p 1`). So the solid is locally Rupert (`UnimodalOutlineNextToAViewIsLocallyRupert`). It remains the
-case that the three products `⟪p i, p j⟫` are equal. Suppose that `p 1` is longer than `p 0`. The reflection that exchanges the directions of `p 0` and `p 1` fixes `0` and `p 2`. It moves `p 0` to a
-point of the edge from `p 0` to `p 1`, and `p 1` to a point beyond `p 0` on the same line. Look nearly along `p 0 - u p 1`, for a suitable `u` between `0` and `1`. The outline is `0`, `p 1`,
-`z p 0 + x p 1 + x p 2`, `p 2`, and all vertices of the copy except `0` and `p 2` are strictly inside. So `CopyWithContactsOnAnySegmentIsRupert` applies. -/
-def AffineImageOfSeptopertFamilyIsRupertOrSymmetric : Prop :=
-  ∀ (p : Fin 3 → ℝ³) (x z : ℝ), LinearIndependent ℝ p → 0 < z → z < x → 1 < x + z →
-    (∀ i j, i ≠ j → (2 * x + z - 1) * |‖p i‖ ^ 2 - ‖p j‖ ^ 2| < (1 - x) * ‖p i - p j‖ ^ 2) →
+`p 2`, say `⟪p 2, p 0 - p 1⟫ < 0`, tilt the view toward `p 2 - k p 0`, for a suitable `k` between `0` and `1`. The outline has five corners, and it is unimodal: The peak is at `p 0` or at one of its two neighbors. So the
+solid is locally Rupert. It remains the case that the three products `⟪p i, p j⟫` are equal. Suppose that `p 0` and `p 1` have different lengths. The affine map that exchanges `p 0` and `p 1` and
+fixes `0` and `p 2` is a skew mirror of the solid. Hold the solid such that `p 2` is vertical. If the vertices at the top and at the bottom are among `0`, `p 2` and `(x, x, z)`, then there is
+only one at the top and one at the bottom. Otherwise there is a pair of mirror images at the top or at the bottom, and the segment from one of the two to the other end changes its length. In both cases
+`SolidWithASkewMirrorIsRupert` applies. -/
+def AffineSeptopertFamilyIsRupertOrSymmetric : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (x z : ℝ), LinearIndependent ℝ p → 0 < z → z < x → 1 < 2 * x + z →
     ¬ IsRupert {0, p 0, p 1, p 2, z • p 0 + x • p 1 + x • p 2, x • p 0 + z • p 1 + x • p 2, x • p 0 + x • p 1 + z • p 2} →
     (‖p 0‖ = ‖p 1‖ ∧ ‖p 1‖ = ‖p 2‖) ∧ ⟪p 0, p 1⟫ = ⟪p 1, p 2⟫ ∧ ⟪p 1, p 2⟫ = ⟪p 0, p 2⟫
 
-/-- **An affine map close to the identity cannot give a new Nopert.** Take a member of the Septopert's family: the apex `0`, its neighbors `e 0`, `e 1`, `e 2` at distance `1`, with angles of at least 90
-degrees at the apex (they need not be equal), and the three vertices with the coordinates `(z, x, x)`, `(x, z, x)`, `(x, x, z)`. The parameters satisfy `0 < z ≤ 31/100`, `x ≤ 81/100` and `1 < x + z`. Apply an affine map that moves each
-of the four points `0`, `e 0`, `e 1`, `e 2` by at most `1/25`. If the image is not Rupert, then the images of `e 0`, `e 1`, `e 2` have the same distance from the image of the apex, and the same distance from each
-other. So the image has the symmetry of a triangular pyramid, too, and is similar to a member of the family.
+/-- **An affine map cannot turn a member of the Septopert's family into a new Nopert.** Take a member of the family: the apex `0`, its neighbors `e 0`, `e 1`, `e 2`, and the three vertices with the
+coordinates `(z, x, x)`, `(x, z, x)`, `(x, x, z)`, where `0 < z < x` and `1 < 2 x + z`. Apply any invertible affine map `f`. (The three vectors `e i` can be any basis.) If the image is not Rupert, then the images of `e 0`, `e 1`, `e 2` have the same distance
+from the image of the apex, and the same distance from each other. So the image has the symmetry of a triangular pyramid.
 
-The Septopert belongs to this family, with `x = 11 / 14`, `z = 2 / 7` and right angles.
+The Septopert belongs to this family, with `x = 11 / 14`, `z = 2 / 7` and three perpendicular unit vectors `e i`.
 
-Why: The bound `1/25` implies the hypotheses of `AffineImageOfSeptopertFamilyIsRupertOrSymmetric`. -/
-def AffineImageNearSeptopertFamilyIsRupertOrSymmetric : Prop :=
-  ∀ (e : Fin 3 → ℝ³) (x z : ℝ) (f : ℝ³ ≃ᵃ[ℝ] ℝ³), LinearIndependent ℝ e → (∀ i, ‖e i‖ = 1) → (∀ i j, i ≠ j → ⟪e i, e j⟫ ≤ 0) →
-    0 < z → z ≤ 31 / 100 → x ≤ 81 / 100 → 1 < x + z → dist (f 0) 0 ≤ 1 / 25 → (∀ i, dist (f (e i)) (e i) ≤ 1 / 25) →
+Why: The image is a solid of `AffineSeptopertFamilyIsRupertOrSymmetric`, up to a translation. -/
+def AffineMapOfSeptopertFamilyIsRupertOrSymmetric : Prop :=
+  ∀ (e : Fin 3 → ℝ³) (x z : ℝ) (f : ℝ³ ≃ᵃ[ℝ] ℝ³), LinearIndependent ℝ e → 0 < z → z < x → 1 < 2 * x + z →
     ¬ IsRupert (Finset.image f {0, e 0, e 1, e 2, z • e 0 + x • e 1 + x • e 2, x • e 0 + z • e 1 + x • e 2, x • e 0 + x • e 1 + z • e 2}) →
     (dist (f (e 0)) (f 0) = dist (f (e 1)) (f 0) ∧ dist (f (e 1)) (f 0) = dist (f (e 2)) (f 0)) ∧
       dist (f (e 0)) (f (e 1)) = dist (f (e 1)) (f (e 2)) ∧ dist (f (e 1)) (f (e 2)) = dist (f (e 0)) (f (e 2))
@@ -8169,7 +8191,7 @@ section TwoParallelTriangles
 open scoped RealInnerProductSpace
 
 /-- A tip `0`, a triangle `p 0`, `p 1`, `p 2`, and a second triangle that is parallel to the first one, reversed, and smaller by the factor `m`: its vertices are `H - m p i` with `H = h 0 p 0 + h 1 p 1 + h 2 p 2`.
-The solids `0`, `p i`, `(z, x, x)`, `(x, z, x)`, `(x, x, z)` of `AffineImageOfSeptopertFamilyIsRupertOrSymmetric` are the case `h 0 = h 1 = h 2 = x`, `m = x - z`. -/
+The solids `0`, `p i`, `(z, x, x)`, `(x, z, x)`, `(x, x, z)` of `AffineSeptopertFamilyIsRupertOrSymmetric` are the case `h 0 = h 1 = h 2 = x`, `m = x - z`. -/
 noncomputable def twoParallelTriangles (p : Fin 3 → ℝ³) (h : Fin 3 → ℝ) (m : ℝ) : Finset ℝ³ :=
   {0, p 0, p 1, p 2, (h 0 - m) • p 0 + h 1 • p 1 + h 2 • p 2, h 0 • p 0 + (h 1 - m) • p 1 + h 2 • p 2, h 0 • p 0 + h 1 • p 1 + (h 2 - m) • p 2}
 
@@ -17147,6 +17169,28 @@ def BipyramidWithThreeQuadrilateralOutlinesAndNonnegativeMultipliersIsLocallyRup
     0 ≤ al → 0 ≤ al + be * (2 - a) + B0 + 2 → al * ell ≤ 1 + B0 - be * (a - 1) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A (x j))
 
+/-- **A bipyramid over a pentagon with a large third coordinate of a vertex.** The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the apices
+`P`, `Q`, with the ten outer normals `U`, `V` and the three equations. The numbers `s₁`, `R`, `H`, `s₀`, `ell` are given by their equations. Suppose that some
+faces are in a given order, and that `c a < c m + b k`. Then every linear image of the solid is locally Rupert.
+
+Why: Look along the plane of the face `P C D`, at the view where `P` is as high as `D`. The older rows say that `C` is not higher than `Q` there. The view next to it has
+the outline `A P D E Q`, so `A` is not higher than `D`, and `C` is at least `(m + b k / c) / a` times as high as `Q`. -/
+def BipyramidWithViewsInThePlaneOfAnApexFaceIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k H s0 s1 R ell : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) →
+    IsOuterNormal x {0, 4, 5} (U 4) → IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) →
+    IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) →
+    x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) →
+    0 < c → 0 < d → i < J → J < 1 →
+    s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → (1 - i) * R = f - d * s1 → J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 →
+    ell * (c + k - 1) = (b - m) * J →
+    0 < s1 → 0 < b * (1 - i) - d * (a - 1) → 1 < c + k → m ≤ b → R * ell + b * s1 < m → k * (1 - b) + (1 - J - c) * m < 0 → b * s0 ≤ H + m →
+    b * (J + k - 1) ≤ c * (a - 1 - m) → b * s0 < m → H * ell + b * s0 ≤ m →
+    c * a < c * m + b * k →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A (x j))
+
 end BipyramidWithTwoOrThreeQuadrilateralOutlines
 
 section BipyramidWithTwoQuadrilateralViewsAtANearApex
@@ -17179,6 +17223,29 @@ def BipyramidWithTwoQuadrilateralViewsAtANearApexIsLocallyRupert : Prop :=
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A (x j))
 
 end BipyramidWithTwoQuadrilateralViewsAtANearApex
+
+section ShearAndRotation
+
+open scoped RealInnerProductSpace
+
+/-- **A shear and a rotation that open an outline.** The solid has the vertices `x i`. Seen along `z`, its outline has the corners `r 0`, …, `r k`. A corner `x i` has the screen
+coordinates `X i`, `Y i` in the directions `x₀`, `y₀` and the depth `Z i`, all from the vertex `x o`. Its height along `z` is `c + h i`. In these coordinates the corners turn in the
+positive direction. Choose a level `H₀` and a rate `ω`. The velocity of a corner on the screen is `(U, V)`: a shear along `x₀` by the height over `H₀`, and a rotation by `ω`
+that fixes `x₀`. Suppose that at both ends of every side but one this velocity points to the inner side. The remaining side `p` goes in the direction of `x₀`, and the velocities at its
+ends are parallel to `x₀`. Then the solid is locally Rupert. The numbers of vertices and of corners can be arbitrary.
+
+Why: `(U, V)` are the velocities of a rigid motion of space. A small translation along `y₀` moves the side `p` inward, too. -/
+def ShearAndRotationThatOpenAnOutlineIsLocallyRupert : Prop :=
+  ∀ (n k : ℕ) (x : Fin n → ℝ³) (r : Fin (k + 1) → Fin n) (z x₀ y₀ : ℝ³) (o : Fin n) (X Y Z h : Fin n → ℝ) (c H₀ ω : ℝ) (p : Fin (k + 1)),
+    2 ≤ k → Function.Injective r → HasOutline x z r → (∀ i, x (r i) - x o = X (r i) • x₀ + Y (r i) • y₀ - Z (r i) • z) → (∀ i, ⟪z, x (r i)⟫ = c + h (r i)) →
+    (∃ i j, 0 < (X (r (i + 1)) - X (r i)) * (Y (r j) - Y (r i)) - (Y (r (i + 1)) - Y (r i)) * (X (r j) - X (r i))) →
+    let D := ⟪x₀, x₀⟫ * ⟪z, z⟫ - ⟪x₀, z⟫ ^ 2
+    let U := fun v => h v - H₀ + ω * ((⟪x₀, z⟫ * ⟪y₀, y₀⟫ - ⟪x₀, y₀⟫ * ⟪y₀, z⟫) / D * Y v + (⟪z, z⟫ * ⟪x₀, y₀⟫ - ⟪x₀, z⟫ * ⟪y₀, z⟫) / D * Z v)
+    let V := fun v => ω * ((⟪x₀, x₀⟫ * ⟪y₀, z⟫ - ⟪x₀, z⟫ * ⟪x₀, y₀⟫) / D * Y v - Z v)
+    (∀ i, i ≠ p → ∀ v, v = r i ∨ v = r (i + 1) → 0 < (X (r (i + 1)) - X (r i)) * V v - (Y (r (i + 1)) - Y (r i)) * U v) →
+    X (r p) < X (r (p + 1)) → Y (r (p + 1)) = Y (r p) → V (r p) = 0 → V (r (p + 1)) = 0 → IsLocallyRupert (Finset.univ.image x)
+
+end ShearAndRotation
 
 section TricappedRowsAlongTheBase
 
