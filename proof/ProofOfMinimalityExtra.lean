@@ -519,6 +519,17 @@ public import MinimalityExtra.TricappedTieOfTwoFacesAngle
 public import MinimalityExtra.TricappedTieOfTwoFacesAboveOne
 public import MinimalityExtra.TricappedTieOfTwoFacesRightAngle
 public import MinimalityExtra.TricappedTieOfTwoFacesRemains
+public import MinimalityExtra.RightAngledSolidNearTheSeptopertNumbers
+public import MinimalityExtra.RightAngledSolidNearTheSeptopert
+public import MinimalityExtra.BipyramidWithTwoOrThreeQuadrilateralOutlines
+public import MinimalityExtra.BipyramidWithTwoQuadrilateralViewsAtANearApex
+public import MinimalityExtra.TricappedRowsOfSixNumberings
+public import MinimalityExtra.TricappedCapDirectionAlgebra
+public import MinimalityExtra.TricappedCapDirectionRows
+public import MinimalityExtra.TricappedRowsAlongTheBase
+public import MinimalityExtra.TricappedRowOfAPentagonOutline
+public import MinimalityExtra.TricappedViewsAtTheLevelOfTwoCorners
+public import MinimalityExtra.TricappedSweepAtTheLevelOfTwoCorners
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -5545,3 +5556,38 @@ example : MinimalityExtra.TricappedWithTwoParallelFacesAndARatioAboveOneIsLocall
 example : MinimalityExtra.TricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles := MinimalityExtra.tricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles
 /-- info: 'MinimalityExtra.tricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles
+
+-- `RightAngledSolidIsRupertByOppositeTiltsWithAShift`.
+example : MinimalityExtra.RightAngledSolidIsRupertByOppositeTiltsWithAShift := MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithAShift
+/-- info: 'MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithAShift' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithAShift
+
+-- `EqualLengthSolidNearTheSeptopertIsRupertOrSymmetric`.
+example : MinimalityExtra.EqualLengthSolidNearTheSeptopertIsRupertOrSymmetric := MinimalityExtra.equalLengthSolidNearTheSeptopertIsRupertOrSymmetric
+/-- info: 'MinimalityExtra.equalLengthSolidNearTheSeptopertIsRupertOrSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.equalLengthSolidNearTheSeptopertIsRupertOrSymmetric
+
+-- `BipyramidWithTwoQuadrilateralOutlinesAndANearlyFlatVertexIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithTwoQuadrilateralOutlinesAndANearlyFlatVertexIsLocallyRupert := MinimalityExtra.bipyramidWithTwoQuadrilateralOutlinesAndANearlyFlatVertexIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoQuadrilateralOutlinesAndANearlyFlatVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoQuadrilateralOutlinesAndANearlyFlatVertexIsLocallyRupert
+
+-- `BipyramidWithThreeQuadrilateralOutlinesAndNonnegativeMultipliersIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithThreeQuadrilateralOutlinesAndNonnegativeMultipliersIsLocallyRupert := MinimalityExtra.bipyramidWithThreeQuadrilateralOutlinesAndNonnegativeMultipliersIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithThreeQuadrilateralOutlinesAndNonnegativeMultipliersIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithThreeQuadrilateralOutlinesAndNonnegativeMultipliersIsLocallyRupert
+
+-- `BipyramidWithTwoQuadrilateralViewsAtANearApexIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithTwoQuadrilateralViewsAtANearApexIsLocallyRupert := MinimalityExtra.bipyramidWithTwoQuadrilateralViewsAtANearApexIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoQuadrilateralViewsAtANearApexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoQuadrilateralViewsAtANearApexIsLocallyRupert
+
+-- `TricappedWithRowsAlongTheBaseIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithRowsAlongTheBaseIsLocallyRupert := MinimalityExtra.tricappedWithRowsAlongTheBaseIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithRowsAlongTheBaseIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithRowsAlongTheBaseIsLocallyRupert
+
+-- `TricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert := MinimalityExtra.tricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert

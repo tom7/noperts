@@ -118,7 +118,7 @@ theorem rowsAEDP (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (un
 
 /-- At the view `e - s₀ g` the vertex `3` is at least as high as `5` and as `6`. -/
 theorem rowAPDQ (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (univ.image x)) (Vs : ValuesAnyG x U V a b m i d f J c k s1 R H s0 G N)
-    (F1 : (1 - J - c) / k < 1) (s00 : 0 < s0) (n0 : b * s0 < m) :
+    (F1 : (1 - J - c) / k < 1) (s00 : 0 ≤ s0) (n0 : b * s0 < m) :
     0 ≤ ⟪view x 0 1 (-s0), -(x 5 - x 3)⟫ ∧ 0 ≤ ⟪view x 0 1 (-s0), -(x 6 - x 3)⟫ := by
   obtain ⟨-, b0, -, k0, -, -, -, -⟩ := W.pos
   have c0 := W.c0
@@ -147,7 +147,7 @@ theorem rowAPDQ (W : Ring x U V a b m i d f J c k) (hL : ¬ IsLocallyRupert (uni
     · have q0 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < -(R * -ε + s1 * 1 + -(s0 + h * ε)) := small (by fun_prop) (by simp; linarith)
       have q2 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < -(-(m / b) * 1 - -(s0 + h * ε)) := small (by fun_prop) (by simp; linarith)
       have q4 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < -ε + 1 + (1 - J - c) / k * -(s0 + h * ε) := small (by fun_prop) (by
-        have := mul_lt_mul_of_pos_right F1 s00
+        have := mul_le_mul_of_nonneg_right F1.le s00
         simp; linarith)
       have q7 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < -(- -ε - 1 / b) := small (by fun_prop) (by simpa using b0)
       have q9 : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < (1 - c - k) / J * -ε + 1 + -(s0 + h * ε) := small (by fun_prop) (by simp; linarith)
@@ -436,7 +436,7 @@ theorem solidPlane (W : Ring x U V a b m i d f J c k) {l z α μ lam : ℝ} (hA 
   obtain ⟨R1, Vs, F1, bP, bQ⟩ := common W hL hA hH es hR hG hN s10 n0 v1
   have s00 : 0 < s0 := s10.trans Vs.ss
   obtain ⟨w1, w2⟩ := rowsAEDP W hL Vs I0 l0 lI lR l4
-  have dP := (rowAPDQ W hL Vs F1 s00 ds).1
+  have dP := (rowAPDQ W hL Vs F1 s00.le ds).1
   obtain ⟨rW, rz⟩ := rowsQCPA W hL Vs R1 I0 n0 w4 w0 mz zb z4 z1 front
   have Δg : x 6 - x 3 ≠ 0 := fun h => W.pos.2.2.2.2.2.2.2 (by rw [h]; simp [det3])
   have n : 0 < ⟪x 6 - x 3, x 6 - x 3⟫ := real_inner_self_pos.2 Δg
@@ -477,7 +477,7 @@ theorem solidPair (W : Ring x U V a b m i d f J c k) {δ l t Z μ ν lam : ℝ} 
   obtain ⟨-, Vs, F1, bP, bQ⟩ := common W hL hA hH es hR hG hN s10 n0 v1
   have s00 : 0 < s0 := s10.trans Vs.ss
   obtain ⟨w1, w2⟩ := rowsAEDP W hL Vs I0 l0 lI lR l4
-  obtain ⟨dP, dQ⟩ := rowAPDQ W hL Vs F1 s00 ds
+  obtain ⟨dP, dQ⟩ := rowAPDQ W hL Vs F1 s00.le ds
   obtain ⟨rh, ry⟩ := rowsCPEQ W hL Vs I0 δ0 δF gu vv tb Z0 tZ y1 y4 y9 y6 ab
   have Δg : x 6 - x 3 ≠ 0 := fun h => W.pos.2.2.2.2.2.2.2 (by rw [h]; simp [det3])
   have n : 0 < ⟪x 6 - x 3, x 6 - x 3⟫ := real_inner_self_pos.2 Δg

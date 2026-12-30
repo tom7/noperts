@@ -9,7 +9,7 @@ public import MinimalityExtra.ContactSlide
 
 Take a `2 × 3` screen matrix `H`, a vector `n` with `H n = 0`, and a vector `d` of the plane. The two screens `H - d nᵀ` and `H + d nᵀ` have the same row products, so they are two shadows of one solid, up to a common linear map of the
 screen. If one point of the inner copy is put on a point of the outer shadow, and all others are inside, then a small translation gives a passage. For a right-angled solid the contact is the tip, and the conditions are thirty
-determinants.
+determinants. The same two screens with any shift of the inner copy give a second test.
 -/
 
 @[expose] public section
@@ -72,10 +72,18 @@ theorem _root_.MinimalityExtra.twoCopiesWithOppositeTiltsAndOneContactPointGiveA
   intro V H n d h g hg b s K hs hne hin
   exact twoScreensWithOneContactPointGiveAPassage V _ _ (products_of_opposite_tilts H n d h) g hg b s hs hne hin
 
-theorem _root_.MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether : RightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether := by
-  intro p q L π i k j hik hkj hij hL hp t α β h s pic out inn c side hyp
-  set V : Finset ℝ³ := {∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m with hVdef
+/-- The picture of a point with the coordinates `x`, for the screen with the sign `σ` and the axes in the order `e`. -/
+def tiltPic (L : Fin 3 → ℝ) (α β h s σ : ℝ) (e : Fin 3 → Fin 3) (x : Fin 3 → ℝ) : Fin 2 → ℝ :=
+  ![L (e 0) * x (e 0) + α * (L (e 2) * x (e 2)) + σ * h * (α * (L (e 0) * x (e 0)) + β * (L (e 1) * x (e 1)) - L (e 2) * x (e 2)),
+    L (e 1) * x (e 1) + β * (L (e 2) * x (e 2)) + σ * s * (α * (L (e 0) * x (e 0)) + β * (L (e 1) * x (e 1)) - L (e 2) * x (e 2))]
+
+/-- The two screens of a right-angled solid with opposite tilts. They have the same row products. -/
+theorem screens (p : Fin 3 → ℝ³) (L : Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)) (i k j : Fin 3) (hik : i ≠ k) (hkj : k ≠ j) (hij : i ≠ j) (hL : ∀ l, L l ≠ 0)
+    (hp : ∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) (α β h s : ℝ) :
+    ∃ P Q : Matrix (Fin 2) (Fin 3) ℝ, P * Pᵀ = Q * Qᵀ ∧ (∀ x : Fin 3 → ℝ, P *ᵥ (∑ l, x l • p l).ofLp = tiltPic L α β h s (-1) ![i, k, j] x) ∧
+      ∀ x : Fin 3 → ℝ, Q *ᵥ (∑ l, x l • p l).ofLp = tiltPic L α β h s 1 (π ∘ ![i, k, j]) x := by
   let X (x : Fin 3 → ℝ) : ℝ³ := ∑ l, x l • p l
+  let pic := tiltPic L α β h s
   let F (e : Fin 3 → Fin 3) : Matrix (Fin 3) (Fin 3) ℝ := Matrix.of fun m a => p (e m) a / L (e m)
   have hF : ∀ (e : Fin 3 → Fin 3) (y : ℝ³) (m : Fin 3), (F e *ᵥ y.ofLp) m = ⟪p (e m), y⟫ / L (e m) := by
     intro e y m
@@ -107,6 +115,8 @@ theorem _root_.MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithTheTip
   have hpic : ∀ (σ : ℝ) (e : Fin 3 → Fin 3) (x : Fin 3 → ℝ), (H + σ • vecMulVec d n) *ᵥ (F e *ᵥ (X x).ofLp) = pic σ e x := by
     intro σ e x
     rw [hX]; ext a
+    change _ = tiltPic L α β h s σ e x a
+    unfold tiltPic
     simp only [mulVec, dotProduct, Fin.sum_univ_three, Matrix.add_apply, Matrix.smul_apply, vecMulVec_apply, smul_eq_mul]
     fin_cases a
     · change (1 + σ * (h * α)) * (L (e 0) * x (e 0)) + (0 + σ * (h * β)) * (L (e 1) * x (e 1)) + (α + σ * (h * -1)) * (L (e 2) * x (e 2)) =
@@ -132,6 +142,15 @@ theorem _root_.MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithTheTip
       rw [transpose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc (F e), hFF e he, Matrix.one_mul]
     rw [key _ _ inj, key _ _ (π.injective.comp inj), neg_one_smul, one_smul, ← sub_eq_add_neg]
     exact products_of_opposite_tilts H n d hHn
+  exact ⟨P, Q, hPQ, hP, hQ⟩
+
+theorem _root_.MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether : RightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether := by
+  intro p q L π i k j hik hkj hij hL hp t α β h s pic out inn c side hyp
+  set V : Finset ℝ³ := {∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m with hVdef
+  let X (x : Fin 3 → ℝ) : ℝ³ := ∑ l, x l • p l
+  obtain ⟨P, Q, hPQ, hP, hQ⟩ : ∃ P Q : Matrix (Fin 2) (Fin 3) ℝ, P * Pᵀ = Q * Qᵀ ∧ (∀ x, P *ᵥ (X x).ofLp = pic (-1) ![i, k, j] x) ∧
+      ∀ x, Q *ᵥ (X x).ofLp = pic 1 (π ∘ ![i, k, j]) x :=
+    screens p L π i k j hik hkj hij hL hp α β h s
   have hsingle : ∀ l, X (Pi.single l 1) = p l := fun l => by
     simp [X]
   have hmemT : X t ∈ V := by simp [V, X]
@@ -170,6 +189,42 @@ theorem _root_.MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithTheTip
     change Q *ᵥ (X (q l)).ofLp + _ ∈ _
     rw [shift]
     exact inside _ fun m => (hyp m l).2
+
+theorem _root_.MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithAShift : RightAngledSolidIsRupertByOppositeTiltsWithAShift := by
+  intro p q L π i k j hik hkj hij hL hp t α β h s c pic out inn o side hyp
+  set V : Finset ℝ³ := {∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m with hVdef
+  let X (x : Fin 3 → ℝ) : ℝ³ := ∑ l, x l • p l
+  obtain ⟨P, Q, hPQ, hP, hQ⟩ : ∃ P Q : Matrix (Fin 2) (Fin 3) ℝ, P * Pᵀ = Q * Qᵀ ∧ (∀ x, P *ᵥ (X x).ofLp = out x) ∧
+      ∀ x, Q *ᵥ (X x).ofLp + c = inn x := by
+    obtain ⟨P, Q, hPQ, hP, hQ⟩ := screens p L π i k j hik hkj hij hL hp α β h s
+    exact ⟨P, Q, hPQ, hP, fun x => by rw [hQ]; rfl⟩
+  have hsingle : ∀ l, X (Pi.single l 1) = p l := fun l => by
+    simp [X]
+  have hmemT : X t ∈ V := by simp [V, X]
+  have hmemS : ∀ l, X (Pi.single l 1) ∈ V := fun l => by
+    rw [hsingle]; fin_cases l <;> simp [V]
+  have hmemA : ∀ l, X (q l) ∈ V := fun l => mem_union_right _ (mem_image.2 ⟨l, mem_univ _, rfl⟩)
+  set K := convexHull ℝ ((fun y : ℝ³ => P *ᵥ y.ofLp) '' (V : Set ℝ³)) with hK
+  have hKm : ∀ x, X x ∈ V → out x ∈ K := fun x hx => subset_convexHull ℝ _ ⟨X x, hx, hP x⟩
+  have hc : ∀ m, X (o m) ∈ V := fun m => by
+    fin_cases m
+    exacts [hmemT, hmemS i, hmemA k, hmemA i, hmemS k, hmemT]
+  have inside : ∀ x, (∀ m : Fin 5, 0 < side (out (o m.castSucc)) (out (o m.succ)) (inn x)) → Q *ᵥ (X x).ofLp + c ∈ interior K := by
+    intro x hx
+    rw [hQ]
+    exact ContactSlide.mem_interior_of_path (convex_convexHull ℝ _) (v := fun m => out (o m)) (fun m => hKm _ (hc m)) rfl hx
+  have iT := inside t fun m => (hyp m).1
+  refine twoScreensWithOneContactPointGiveAPassage V P Q hPQ id isometry_id c (out t) (hKm t hmemT) ⟨_, iT⟩ fun y hy => .inl ?_
+  rw [← hK, id]
+  rcases mem_union.1 hy with hy | hy
+  · simp only [mem_insert, mem_singleton] at hy
+    rcases hy with rfl | rfl | rfl | rfl
+    · exact iT
+    all_goals
+      rw [← hsingle]
+      exact inside _ fun m => ((hyp m).2 _).1
+  · obtain ⟨l, -, rfl⟩ := mem_image.1 hy
+    exact inside _ fun m => ((hyp m).2 l).2
 
 theorem solid_eq (L : Fin 3 → ℝ) (q : Fin 3 → Fin 3 → ℝ) :
     rightAngledSolidOnTheAxes L q = {∑ l, (0 : Fin 3 → ℝ) l • EuclideanSpace.single l (L l), EuclideanSpace.single 0 (L 0), EuclideanSpace.single 1 (L 1), EuclideanSpace.single 2 (L 2)} ∪
