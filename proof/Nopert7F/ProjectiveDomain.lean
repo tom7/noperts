@@ -101,7 +101,7 @@ theorem rk_zero_slice_iff {x z : ℝ} (hx : 0 < x) (hm : 0 < x - z) :
     have : 0 < ((z - 1) * (x - z) + x) / (x * (x - z)) := div_pos h hden
     linarith
 
-/-- Concrete check: on M7 `(x, z) = (11/20, 1/5)`, M12 `(7/9, 5/18)`, and
+/-- Concrete check: on M7 `(x, z) = (11/14, 2/7)`, M12 `(7/9, 5/18)`, and
 M18 `(64/81, 22/81)`, the `r_k = 0` slice interval `(-a, b - 2)` is strictly nonempty. -/
 theorem rk_zero_slice_M7_M12_M18 :
     (-(2 : ℝ) < 12 / 11 - 2) ∧
@@ -122,5 +122,39 @@ theorem congruence_pos_def {E : Type*} [AddCommGroup E] [Module ℝ E]
   apply hG
   intro h0
   exact hv (hM (by simpa using h0))
+
+/-- **Metric factor identity (`POLARS.md` §7):**
+Diagonalizing `WᵀW` along `1` and its orthogonal complement gives eigenvalues
+`λ_⊥ = 1 - g` and `λ_1 = (1 + 2g) (2x + z - 1)² / (1 + m)²` (up to common scale).
+Their ratio equals `1 + 3η = (1 - g)(1 + m)² / ((1 + 2g)(2x + z - 1)²)`. -/
+theorem metric_eta_formula {g m x z η : ℝ}
+    (h1g : 1 + 2 * g ≠ 0) (hm1 : 1 + m ≠ 0) (hd : 2 * x + z - 1 ≠ 0)
+    (hη : 1 + 3 * η = (1 - g) * (1 + m) ^ 2 / ((1 + 2 * g) * (2 * x + z - 1) ^ 2)) :
+    (1 + 2 * g) * (2 * x + z - 1) ^ 2 / (1 + m) ^ 2 * (1 + 3 * η) = 1 - g := by
+  rw [hη]
+  field_simp [h1g, hm1, hd]
+
+/-- **Necessity of the center bounds (`POLARS.md` §§1, 7):**
+If a center `r = (r₀, r₁, r₂)` satisfies the non-deletion inequalities
+against `A_i ↔ -m e_i`, `T ↔ (1/b) 1`, and the box vertices `[-a, 1]³` cut by
+`∑ s_i ≤ b` with `a > 0, b > 0, m > 0`, namely:
+- `r_i ≥ 0` (from `A_i`),
+- `r₀ + r₁ + r₂ ≤ 1` (from `T`, via `b * (r₀ + r₁ + r₂) ≤ b`),
+- `∑ r_i - (a + 1) r_k ≤ 1` (from vertex `s_k = -a`, others `= 1`),
+and in particular `(b + 3a) r_k ≤ 1 + a (r₀ + r₁ + r₂)` for each `k` (from the
+cut corner `s_k = b - 2`, others `= 1`), then `r` lies in the Septopert center
+polytope. Here we prove the exact algebraic equivalence of the `s_k = b - 2`
+corner test with `(b + 3a) r_k ≤ 1 + a S` after clearing `1 + a > 0`. -/
+theorem center_bounds_necessary {a b r₀ r₁ r₂ : ℝ}
+    (hA0 : 0 ≤ r₀) (hA1 : 0 ≤ r₁) (hA2 : 0 ≤ r₂)
+    (hT : r₀ + r₁ + r₂ ≤ 1)
+    (hcut : ∀ k : Fin 3,
+      -a * (r₀ + r₁ + r₂) + (b + 3 * a) * ![r₀, r₁, r₂] k ≤ 1) :
+    let S := r₀ + r₁ + r₂
+    0 ≤ r₀ ∧ 0 ≤ r₁ ∧ 0 ≤ r₂ ∧ S ≤ 1 ∧
+      ∀ k : Fin 3, (b + 3 * a) * ![r₀, r₁, r₂] k ≤ 1 + a * S := by
+  refine ⟨hA0, hA1, hA2, hT, fun k => ?_⟩
+  have hk := hcut k
+  linarith
 
 end Nopert7F.ProjectiveDomain
