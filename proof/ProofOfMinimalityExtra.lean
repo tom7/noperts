@@ -316,6 +316,14 @@ public import MinimalityExtra.AffineFamilySkew
 public import MinimalityExtra.BipyramidWithViewsOnAnApexFace
 public import MinimalityExtra.TricappedShearAndRotation
 public import MinimalityExtra.PentagonalBipyramid.Theorem
+public import MinimalityExtra.PentagonalBipyramid.RingViewAndQuadrilateral
+public import MinimalityExtra.PentagonalBipyramid.ViewNextToTheApexVertex
+public import MinimalityExtra.PentagonalBipyramid.ViewNextToARingVertex
+public import MinimalityExtra.PentagonalBipyramid.ViewNextToAnApexEdge
+public import MinimalityExtra.PentagonalBipyramid.TwoUpperFacesEdgeOn
+public import MinimalityExtra.PentagonalBipyramid.ViewsAlongTwoEdges
+public import MinimalityExtra.PentagonalBipyramid.ViewsAlongADiagonalAndTwoFaces
+public import MinimalityExtra.TripodEqualEdges
 public import MinimalityExtra.EdgeSlab
 public import MinimalityExtra.ThirdTurnMirrors
 public import MinimalityExtra.TricappedSideTurn
@@ -5683,3 +5691,58 @@ example : MinimalityExtra.BipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert := M
 example : MinimalityExtra.BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert := MinimalityExtra.bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert
 /-- info: 'MinimalityExtra.bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert
+
+-- `BipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert := MinimalityExtra.bipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert
+
+-- `BipyramidWithARingViewAndTheLimitQuadrilateralViewIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithARingViewAndTheLimitQuadrilateralViewIsLocallyRupert := MinimalityExtra.bipyramidWithARingViewAndTheLimitQuadrilateralViewIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithARingViewAndTheLimitQuadrilateralViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithARingViewAndTheLimitQuadrilateralViewIsLocallyRupert
+
+-- `BipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert := MinimalityExtra.bipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert
+
+-- `BipyramidWithAViewNextToARingVertexIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithAViewNextToARingVertexIsLocallyRupert := MinimalityExtra.bipyramidWithAViewNextToARingVertexIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAViewNextToARingVertexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAViewNextToARingVertexIsLocallyRupert
+
+-- `BipyramidWithAViewNextToAnApexEdgeIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithAViewNextToAnApexEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithAViewNextToAnApexEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAViewNextToAnApexEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAViewNextToAnApexEdgeIsLocallyRupert
+
+-- `BipyramidWithAViewAlongTwoFacesAtAnApexIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithAViewAlongTwoFacesAtAnApexIsLocallyRupert := MinimalityExtra.bipyramidWithAViewAlongTwoFacesAtAnApexIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAViewAlongTwoFacesAtAnApexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAViewAlongTwoFacesAtAnApexIsLocallyRupert
+
+-- `BipyramidWithViewsAlongAnApexEdgeAndARingDiagonalIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithViewsAlongAnApexEdgeAndARingDiagonalIsLocallyRupert := MinimalityExtra.bipyramidWithViewsAlongAnApexEdgeAndARingDiagonalIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithViewsAlongAnApexEdgeAndARingDiagonalIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithViewsAlongAnApexEdgeAndARingDiagonalIsLocallyRupert
+
+-- `BipyramidWithViewsAlongARingDiagonalAndTwoFacesAtAnApexIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithViewsAlongARingDiagonalAndTwoFacesAtAnApexIsLocallyRupert := MinimalityExtra.bipyramidWithViewsAlongARingDiagonalAndTwoFacesAtAnApexIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithViewsAlongARingDiagonalAndTwoFacesAtAnApexIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithViewsAlongARingDiagonalAndTwoFacesAtAnApexIsLocallyRupert
+
+-- `PermutedTripodCopyInAQuadrilateralIsRupert`.
+example : MinimalityExtra.PermutedTripodCopyInAQuadrilateralIsRupert := MinimalityExtra.permutedTripodCopyInAQuadrilateralIsRupert
+/-- info: 'MinimalityExtra.permutedTripodCopyInAQuadrilateralIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.permutedTripodCopyInAQuadrilateralIsRupert
+
+-- `TripodWithPointsInATriangleIsRupert`.
+example : MinimalityExtra.TripodWithPointsInATriangleIsRupert := MinimalityExtra.tripodWithPointsInATriangleIsRupert
+/-- info: 'MinimalityExtra.tripodWithPointsInATriangleIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tripodWithPointsInATriangleIsRupert
+
+-- `TripodWithOneCommonCoordinateIsRupert`.
+example : MinimalityExtra.TripodWithOneCommonCoordinateIsRupert := MinimalityExtra.tripodWithOneCommonCoordinateIsRupert
+/-- info: 'MinimalityExtra.tripodWithOneCommonCoordinateIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tripodWithOneCommonCoordinateIsRupert

@@ -17305,6 +17305,208 @@ def BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert : Prop :=
 
 end BipyramidsInThreeRegions
 
+section BipyramidPairsOfOutlines
+
+/-- **The letters of a bipyramid over a pentagon and of its faces.** The pentagon (the ring) is `0 1 2 3 4`, the apices are `5` and `6`, and all ten faces are strict.
+Three equations write `5`, `0`, `1` as seen from the vertex `3`, in the basis `p`, `e`, `g` of the vectors from `3` to `5`, `4`, `6`:
+`p = a (x 2 - x 3) + b e - m g`, `x 0 - x 3 = J p + c e + k g`, `x 1 - x 3 = i p - d e + f g`.
+
+The other letters are the coefficients of the faces. A face has the letters of the equation with its number:
+* `015` contains the direction `s1 g - e`, and `R` is the value of `p` on it, in units of the value of `g`.
+* `016` contains the direction `s0 g - e`, and `H` is the value of `p` on it, in the same units.
+* `125` has `G` and `u`, `126` has `N` and `v`, `045` has `F`, `046` has `I`. The other four faces need no letters.
+
+Why this is no restriction on the solid: for strict faces each equation has exactly one solution. -/
+structure HasBipyramidFaceLetters (x : Fin 7 → ℝ³) (a b m i d f J c k R H s0 s1 G N u v F I : ℝ) : Prop where
+  faces : ∀ j : Fin 5, (∃ n, IsOuterNormal x {j.castAdd 2, (j + 1).castAdd 2, 5} n) ∧ ∃ n, IsOuterNormal x {j.castAdd 2, (j + 1).castAdd 2, 6} n
+  hm : x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3)
+  hA : x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3)
+  hB : x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3)
+  c0 : 0 < c
+  d0 : 0 < d
+  iJ : i < J
+  J1 : J < 1
+  e015s : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k
+  e015 : R * (1 - J) = c * s1 + k
+  e016A : J * H + c * s0 + k = 1
+  e016B : i * H - d * s0 + f = 1
+  e125G : G * (b * f - d * m) = b * (1 - i) - d * (a - 1)
+  e125u : u * b = m * G + 1 - a
+  e126N : N * (i * b - d) = b * (1 - f) + d * (m - a)
+  e126v : v * b = N + m - a
+  e045 : F * k = 1 - J - c
+  e046 : I * J = 1 - c - k
+
+/-- **A view of the ring against a view of a quadrilateral.** A bipyramid over a pentagon with the letters of `HasBipyramidFaceLetters`. Suppose that the listed
+inequalities of the shape hold, that there is a `t > 0` with the four inequalities in `t`, and that there is a `q ≥ 0` with the four rows in `q`. Then the solid is
+locally Rupert, and so is every image of it under a linear bijection. So this is a condition on the shape only, for all lengths and angles. The values of `H` and
+`b (1 - i) - d (a - 1)` may be zero; only `1 < a` is used of the latter.
+
+Why: Use `TwoOutlinesWithOppositeTurnsAreLocallyRupert`. Put `C' = a (x 2 - x 3)`. Next to the vector `C' + t g` there are views with the quadrilateral outline
+`0 5 2 6`; the inequalities in `t` say this. The vector `(x 5 - x 0) + q (x 5 - x 2)` is a limit of views whose outline is the ring: all faces at `5` are visible next
+to it, and the rows in `q` say that the faces at `6` are hidden. No turn of the quadrilateral at this vector is wrong, and no turn of the ring at `C' + t g` is
+right. -/
+def BipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k R H s0 s1 G N u v F I t q : ℝ), HasBipyramidFaceLetters x a b m i d f J c k R H s0 s1 G N u v F I →
+    1 < a → b * (J + k - 1) ≤ c * (a - 1 - m) → k ≤ J * m → k ≤ f → b * s1 ≤ R + m → b * s0 ≤ H + m →
+    0 < t → 0 < c * (i * m - f) + d * (J * m - k) - b * (J * f - k * i) + t * (c * i + J * d - (c + d + b * (J - i)) / a) →
+    1 - b + m * F + F * t < 0 → I - b + m + t < 0 → 0 < a + G * t →
+    0 ≤ q → H - 1 + q * (H - (H + m - b * s0) / a) ≤ 0 → (1 - J) * N - c * v - k + q * (N - 1) ≤ 0 → -(1 - J) + c / b - q ≤ 0 →
+    I - 1 + q * (I - (I - b + m) / a) ≤ 0 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **The limit `t = 0`, `q = 0`.** The same solid and letters as in `BipyramidWithARingViewAndAQuadrilateralViewIsLocallyRupert`, without a parameter: suppose that
+`c (i m - f) + d (J m - k) ≥ b (J f - k i)`, `c ≤ b (1 - J)` and `(1 - J) N - c v - k ≤ 0`, besides the inequalities of the shape. All three may be equalities. Then
+the solid is locally Rupert, and so is every image of it under a linear bijection.
+
+Why: Take `q = 0` and a small `t > 0`. The inequality in `t` holds, since the faces give `H + m - b s0 < a`. -/
+def BipyramidWithARingViewAndTheLimitQuadrilateralViewIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k R H s0 s1 G N u v F I : ℝ), HasBipyramidFaceLetters x a b m i d f J c k R H s0 s1 G N u v F I →
+    1 < a → b * (J + k - 1) ≤ c * (a - 1 - m) → k ≤ J * m → k ≤ f → b * s1 ≤ R + m → b * s0 ≤ H + m →
+    1 - b + m * F < 0 → I - b + m < 0 →
+    b * (J * f - k * i) ≤ c * (i * m - f) + d * (J * m - k) → c ≤ b * (1 - J) → (1 - J) * N - c * v - k ≤ 0 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **Two outlines next to the view from the vertex `3` to the apex `5`.** A bipyramid over a pentagon with the letters of `HasBipyramidFaceLetters`. Suppose that
+`0 < I`, `m < b`, `m F < b`, `b s1 < m` and `b s0 ≤ m`, and that either `0 < H`, or `0 < N` and `b s0 < m`. Then the solid is locally Rupert, and so is every image of
+it under a linear bijection. So this is a condition on the shape only, for all lengths and angles. The sign of `N` is free if `0 < H`.
+
+Why: Use `TwoOutlinesWithOppositeTurnsAreLocallyRupert`. Next to `p` the outline is `1 2 3 4 6` if the face `126` is hidden there, and `2 3 4 6` if it is visible.
+Next to the vector `(m/b) g - e` the outline is the quadrilateral `0 5 3 6`, and the two turn to opposite sides. -/
+def BipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k R H s0 s1 G N u v F I : ℝ), HasBipyramidFaceLetters x a b m i d f J c k R H s0 s1 G N u v F I →
+    0 < I → m < b → m * F < b → b * s1 < m → b * s0 ≤ m → 0 < H ∨ 0 < N ∧ b * s0 < m →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **Two outlines, one of them next to the view from the vertex `3` to the vertex `0`.** A bipyramid over a pentagon with the letters of `HasBipyramidFaceLetters`.
+Suppose that `N < 0`, that `m c < b (1 - k)` and `G < J + u c + G k`, that `a ≤ N (1 - b + m F)` and `a I ≤ N (I - b + m)` with `I - b + m < 0`, that
+`b (J + k - 1) < c (a - 1 - m)`, `b s1 ≤ m`, `b s0 ≤ H + m`, `b (f - 1) ≤ d m` and `m < a + b`. Then the solid is locally Rupert, and so is every image of it under a
+linear bijection. So this is a condition on the shape only, for all lengths and angles. The last inequality but one follows from `0 ≤ H`. The signs of `H` and `I`
+are free.
+
+Why: Use `TwoOutlinesWithOppositeTurnsAreLocallyRupert`. Next to the vector `x 0 - x 3` the outline is `1 2 3 4 6`. Next to the vector `x 2 - x 3 - (1 / N) (x 5 - x 3)`,
+taken `a` times, the outline is the quadrilateral `0 5 2 6`, and the two turn to opposite sides. -/
+def BipyramidWithAViewNextToARingVertexIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k R H s0 s1 G N u v F I : ℝ), HasBipyramidFaceLetters x a b m i d f J c k R H s0 s1 G N u v F I →
+    N < 0 → m * c < b * (1 - k) → G < J + u * c + G * k → a ≤ N * (1 - b + m * F) → a * I ≤ N * (I - b + m) → I - b + m < 0 →
+    b * (J + k - 1) < c * (a - 1 - m) → b * s1 ≤ m → b * s0 ≤ H + m → b * (f - 1) ≤ d * m → m < a + b →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **Two outlines next to the view from the vertex `3` to the apex `5`, one of them with the edge `15`.** A bipyramid over a pentagon with the letters of
+`HasBipyramidFaceLetters`. Suppose that `0 < N`, `m ≤ a`, `R ≤ b s1` and `H < b s0`, and that one of the following holds: `0 < I`; or `I = 0` and `m < b`; or
+`0 < H`; or `H = 0`, `I < 0` and `m < b s0`. Then the solid is locally Rupert, and so is every image of it under a linear bijection. So this is a condition on the
+shape only, for all lengths and angles.
+
+Why: Use `TwoOutlinesWithOppositeTurnsAreLocallyRupert`. Next to `p` the outline is `2 3 4 6` if the face `046` is visible there, and `0 4 3 2 6` if it is hidden.
+Next to the vector `p - b e` the outline is the quadrilateral `1 5 3 6`, and the two turn to opposite sides. -/
+def BipyramidWithAViewNextToAnApexEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k R H s0 s1 G N u v F I : ℝ), HasBipyramidFaceLetters x a b m i d f J c k R H s0 s1 G N u v F I →
+    0 < N → m ≤ a → R ≤ b * s1 → H < b * s0 → 0 < I ∨ I = 0 ∧ m < b ∨ 0 < H ∨ H = 0 ∧ I < 0 ∧ m < b * s0 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **A view along two faces at one apex.** A bipyramid over a pentagon with the letters of `HasBipyramidFaceLetters`. The vector `p - h e + eta g` is the one along
+the faces `125` and `045`. Suppose that `h` and `eta` are positive, that at this vector the faces `015`, `016`, `046` are visible and the face `126` is hidden (four
+strict inequalities), and that the listed inequalities of the shape hold, where `b s0 - H` is positive. Then the solid is locally Rupert, and so is every image of it
+under a linear bijection. So this is a condition on the shape only, for all lengths and angles. The inequality `b s0 ≤ H + m` may be an equality only if `H < 0`.
+
+Why: Use `TwoOutlinesWithOppositeTurnsAreLocallyRupert`. Put `t = b s0 - H`. Next to `p - h e + eta g` there are views with the quadrilateral outline `1 5 4 6`.
+Next to the vector `p - b e + t g` there are views with the quadrilateral outline `0 5 3 6`. All turns of the second quadrilateral have the same sign at
+`p - h e + eta g` as in its own views; this needs no hypothesis. All turns of the first one at `p - b e + t g` have the sign opposite to that in its own views. -/
+def BipyramidWithAViewAlongTwoFacesAtAnApexIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k R H s0 s1 G N u v F I h eta : ℝ), HasBipyramidFaceLetters x a b m i d f J c k R H s0 s1 G N u v F I →
+    1 - u * h + G * eta = 0 → 1 - h + F * eta = 0 → 0 < h → 0 < eta →
+    0 < R - s1 * h + eta → 0 < H - s0 * h + eta → 0 < I - h + eta → N - v * h + eta < 0 →
+    H < b * s0 → b * s0 ≤ H + m → b * s0 < H + m ∨ H < 0 → 1 - H ≤ d * (1 - s0) → b * s1 < R + (b * s0 - H) →
+    1 - b + F * (b * s0 - H) < 0 → I - b + (b * s0 - H) < 0 →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **A view next to the direction from an apex to a vertex, and a view next to a diagonal.** A bipyramid over a pentagon with the letters of
+`HasBipyramidFaceLetters`. Suppose that the listed inequalities of the shape hold. Then the solid is locally Rupert, and so is every image of it under a linear
+bijection. So this is a condition on the shape only, for all lengths and angles. The inequalities `f ≤ i m` and `0 ≤ (J - i) (a f - m) + (f - k) (i a - 1)` may be
+equalities.
+
+Why: Use `TwoOutlinesWithOppositeTurnsAreLocallyRupert`. Next to the vector `x 0 - x 6` there are views in which the pentagon is the outline. Next to `e` there are
+views with the quadrilateral outline `1 5 4 6`. No turn of the pentagon at `-e` has the sign opposite to that in its own views, and all turns of the quadrilateral
+at `x 0 - x 6` have the sign that they have in its own views. -/
+def BipyramidWithViewsAlongAnApexEdgeAndARingDiagonalIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k R H s0 s1 G N u v F I : ℝ), HasBipyramidFaceLetters x a b m i d f J c k R H s0 s1 G N u v F I →
+    u < 0 → v < 0 → 0 < s1 → 0 < s0 → f ≤ i * m → 0 ≤ (J - i) * (a * f - m) + (f - k) * (i * a - 1) → m * c < b * (1 - k) → G < J + u * c + G * k →
+    0 < d * (J + k - 1) + (f + i - 1) * c → (1 + d - i) * (1 - k) < f * (J + c) → i * I < 1 + d - f →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+/-- **A view next to a diagonal of the pentagon, and a view along two faces at one apex.** A bipyramid over a pentagon with the letters of
+`HasBipyramidFaceLetters`. Suppose that the listed inequalities of the shape hold. Then the solid is locally Rupert, and so is every image of it under a linear
+bijection. So this is a condition on the shape only, for all lengths and angles. The inequalities `J + k - 1 + c u ≤ 0`, `G ≤ 1`, the last one and
+`b s0 ≤ H + m` may be equalities.
+
+Why: Use `TwoOutlinesWithOppositeTurnsAreLocallyRupert`. Next to the vector `x 2 - x 3` there are views with the quadrilateral outline `0 5 2 6`. Next to the vector
+`e - u p`, along the faces `125` and `345`, there are views with the quadrilateral outline `1 5 4 6`. No turn of the first quadrilateral at `e - u p` has the sign
+opposite to that in its own views, and all turns of the second one at `x 2 - x 3` have the sign opposite to that in its own views. -/
+def BipyramidWithViewsAlongARingDiagonalAndTwoFacesAtAnApexIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k R H s0 s1 G N u v F I : ℝ), HasBipyramidFaceLetters x a b m i d f J c k R H s0 s1 G N u v F I →
+    u < 0 → 0 ≤ s1 → b * s1 < R + m → b * s0 ≤ H + m → H * u < s0 →
+    d * (1 + m) < b * (f + i - 1) → (1 + d - i) * m < f * (b - 1) → 1 + m < b → 1 + d - f < i * (b - m) → v < u * N → u * I < 1 →
+    J + k - 1 + c * u ≤ 0 → G ≤ 1 → (a - m) * (J + c * u) ≤ (1 - k) * (a - m * G) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
+end BipyramidPairsOfOutlines
+
+section TripodSolids
+
+open scoped RealInnerProductSpace
+
+/-- The vertices `0`, `p l` and `q l 0 • p 0 + q l 1 • p 1 + q l 2 • p 2`, for `l = 0, 1, 2`. -/
+noncomputable def tripodSolid (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) : Finset ℝ³ :=
+  open Classical in
+  {0, p 0, p 1, p 2, q 0 0 • p 0 + q 0 1 • p 1 + q 0 2 • p 2, q 1 0 • p 0 + q 1 1 • p 1 + q 1 2 • p 2, q 2 0 • p 0 + q 2 1 • p 1 + q 2 2 • p 2}
+
+/-- **A permuted copy of a solid with three edges at a vertex.** The vertices are `0`, `p l` and `A l = ∑ n, q l n • p n`. An isometry `g` fixes `0` and maps `p (τ n)` to `p n`, where `τ` permutes the three
+indices. So the copy `g (A l)` has the coordinate `q l (τ n)` at `p n`. Let `i`, `j`, `k` be the three indices and `a = q i`. For each row `l`, let `e = q l (τ i)`, `u = q l (τ j)`, `v = q l (τ k)`, and let `u`, `v`
+be positive. Suppose that
+`a k * (u - 1) + (1 - a j) * v` and `a j * (v - 1) + (1 - a k) * u`
+are both negative. If one of them is zero, the tie is broken by
+`β * (a i * v - e * a k) + γ * (a i * (1 - u) - e * (1 - a j)) < 0`, or
+`β * (a i * (1 - v) - e * (1 - a k)) + γ * (a i * u - e * a j) < 0`.
+Here `β`, `γ` are any two numbers of the same sign, the same for all rows. If `a i ≠ 0`, `0 < a j`, `0 < a k` and `1 < a j + a k`, then the solid is Rupert.
+
+Why: Look along `p i + c β • p j + c γ • p k` with a small `c > 0`. The solid and the copy have `0`, `p 0`, `p 1`, `p 2` in common. The shadow of the tetrahedron `0`, `p j`, `p k`, `A i` is a quadrilateral, and the two
+inequalities say that the shadow of `g (A l)` is strictly inside it. If `β > 0`, the point `0` is strictly inside the shadow of the solid, and the three `p n` are contacts. If `β < 0`, the point `p i` is strictly inside,
+and the contacts are `0`, `p j`, `p k` (`CopyWithContactsInATriangleIsRupert`).
+
+`MovedVertexInSeptopertFamilyIsRupert` is a case of this: there `β = γ = -1`. -/
+def PermutedTripodCopyInAQuadrilateralIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (τ : Equiv.Perm (Fin 3)) (i j k : Fin 3) (β γ : ℝ), LinearIndependent ℝ p →
+    (∀ l n, ⟪p (τ l), p (τ n)⟫ = ⟪p l, p n⟫) → i ≠ j → i ≠ k → j ≠ k → 0 < β * γ →
+    q i i ≠ 0 → 0 < q i j → 0 < q i k → 1 < q i j + q i k →
+    (∀ l, 0 < q l (τ j) ∧ 0 < q l (τ k) ∧
+      (q i k * (q l (τ j) - 1) + (1 - q i j) * q l (τ k) < 0 ∨
+        q i k * (q l (τ j) - 1) + (1 - q i j) * q l (τ k) = 0 ∧
+          β * (q i i * q l (τ k) - q l (τ i) * q i k) + γ * (q i i * (1 - q l (τ j)) - q l (τ i) * (1 - q i j)) < 0) ∧
+      (q i j * (q l (τ k) - 1) + (1 - q i k) * q l (τ j) < 0 ∨
+        q i j * (q l (τ k) - 1) + (1 - q i k) * q l (τ j) = 0 ∧
+          β * (q i i * (1 - q l (τ k)) - q l (τ i) * (1 - q i k)) + γ * (q i i * q l (τ j) - q l (τ i) * q i j) < 0)) →
+    IsRupert (tripodSolid p q)
+
+/-- **Three more vertices inside the triangle.** The vertices are `0`, `p l` and `∑ n, q l n • p n`, where the `p n` are linearly independent. There is no condition on lengths or angles. Let `i`, `j`, `k` be the three
+indices. Suppose that for each row `l` the coordinates `q l j`, `q l k` are positive and `q l j + q l k < 1`, or `q l j + q l k = 1` and `0 < q l i`. Then the solid is Rupert.
+
+Why: Look nearly along `p i`. The shadow is the triangle `p i`, `p j`, `p k`, and all other vertices are strictly inside (`CopyWithContactsInATriangleIsRupert`, the copy is the solid itself). -/
+def TripodWithPointsInATriangleIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3), LinearIndependent ℝ p → i ≠ j → i ≠ k → j ≠ k →
+    (∀ l, 0 < q l j ∧ 0 < q l k ∧ (q l j + q l k < 1 ∨ q l j + q l k = 1 ∧ 0 < q l i)) → IsRupert (tripodSolid p q)
+
+/-- **Equal edges, equal angles, and one common coordinate.** The three `p l` have the same length and pairwise the same angle. The vertex `A l` has the coordinate `z l` at `p l` and the coordinate `x` at the other two,
+with `x ≤ 1` and `0 < z l ≤ x`. If `x ≤ 1/2`, or if the `z l` are not all equal, then the solid is Rupert. For `x > 1/2` and equal `z l`, nothing is claimed; some of these solids are Noperts.
+
+Why: If `x ≤ 1/2`, use `TripodWithPointsInATriangleIsRupert`. Otherwise let `z i` be a smallest and `z m` a larger coordinate, and use `PermutedTripodCopyInAQuadrilateralIsRupert` with the exchange of `i` and `m`.
+The point `g (A m)` then has the same place on the screen as `A i` in the view `p i`, and the tie is broken because `z i < z m`. -/
+def TripodWithOneCommonCoordinateIsRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (x : ℝ) (z : Fin 3 → ℝ), LinearIndependent ℝ p → (∀ l, ‖p l‖ = ‖p 0‖) → ⟪p 0, p 1⟫ = ⟪p 0, p 2⟫ → ⟪p 0, p 2⟫ = ⟪p 1, p 2⟫ →
+    x ≤ 1 → (∀ l, 0 < z l ∧ z l ≤ x) → (x ≤ 1 / 2 ∨ ∃ l n, z l ≠ z n) →
+    IsRupert (tripodSolid p fun l n => if l = n then z l else x)
+
+end TripodSolids
+
 section ShearAndRotation
 
 open scoped RealInnerProductSpace
