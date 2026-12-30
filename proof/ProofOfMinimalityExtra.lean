@@ -443,6 +443,20 @@ public import MinimalityExtra.BipyramidWithATranslatedView
 public import MinimalityExtra.BipyramidWithTwoLimitViewsAndASquare
 public import MinimalityExtra.BipyramidWithAFarViewAlongAnApexEdge
 public import MinimalityExtra.CappedOctahedraWithOnlyGlobalPassages
+public import MinimalityExtra.RightAngledSolidTwoBumps
+public import MinimalityExtra.OppositeTilts
+public import MinimalityExtra.TricappedViewThroughTheHub
+public import MinimalityExtra.PolynomialCertificates
+public import MinimalityExtra.OneWrongSign.TipAlternativeCertificates
+public import MinimalityExtra.OneWrongSign.TipElimination
+public import MinimalityExtra.OneWrongSign.SixLetterLemma
+public import MinimalityExtra.OneWrongSign.SecondAlternativeCertificate
+public import MinimalityExtra.OneWrongSign.SecondAlternative
+public import MinimalityExtra.OneWrongSign.TipAlternative
+public import MinimalityExtra.OneWrongSign.AltitudeGuardFails
+public import MinimalityExtra.OneWrongSign.RowsImplyPositiveProduct
+public import MinimalityExtra.OneWrongSign.RowsOfTheSolid
+public import MinimalityExtra.OneWrongSign.InTheCoordinatesOfTheTip
 public import MinimalityExtra.ThreeBalancedParallelFaces
 public import MinimalityExtra.ViewPushedAlongTheApexDirection
 public import MinimalityExtra.SideParallelToTwoFacesSmall
@@ -5346,3 +5360,47 @@ example : MinimalityExtra.CappedOctahedraWithOnlyGlobalPassagesOutsideTheThreefo
 example : MinimalityExtra.NotEveryCappedOctahedronIsLocallyRupertOrThreefold := MinimalityExtra.notEveryCappedOctahedronIsLocallyRupertOrThreefold
 /-- info: 'MinimalityExtra.notEveryCappedOctahedronIsLocallyRupertOrThreefold' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.notEveryCappedOctahedronIsLocallyRupertOrThreefold
+
+-- `RightAngledSolidIsRupertByTwoBumpsOnATriangle`.
+example : MinimalityExtra.RightAngledSolidIsRupertByTwoBumpsOnATriangle := MinimalityExtra.rightAngledSolidIsRupertByTwoBumpsOnATriangle
+/-- info: 'MinimalityExtra.rightAngledSolidIsRupertByTwoBumpsOnATriangle' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidIsRupertByTwoBumpsOnATriangle
+
+-- `RightAngledSolidWithEqualLengthsIsRupertByTwoBumps`.
+example : MinimalityExtra.RightAngledSolidWithEqualLengthsIsRupertByTwoBumps := MinimalityExtra.rightAngledSolidWithEqualLengthsIsRupertByTwoBumps
+/-- info: 'MinimalityExtra.rightAngledSolidWithEqualLengthsIsRupertByTwoBumps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidWithEqualLengthsIsRupertByTwoBumps
+
+-- `TwoScreensWithOneContactPointGiveAPassage`.
+example : MinimalityExtra.TwoScreensWithOneContactPointGiveAPassage := MinimalityExtra.twoScreensWithOneContactPointGiveAPassage
+/-- info: 'MinimalityExtra.twoScreensWithOneContactPointGiveAPassage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoScreensWithOneContactPointGiveAPassage
+
+-- `TwoCopiesWithOppositeTiltsAndOneContactPointGiveAPassage`.
+example : MinimalityExtra.TwoCopiesWithOppositeTiltsAndOneContactPointGiveAPassage := MinimalityExtra.twoCopiesWithOppositeTiltsAndOneContactPointGiveAPassage
+/-- info: 'MinimalityExtra.twoCopiesWithOppositeTiltsAndOneContactPointGiveAPassage' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoCopiesWithOppositeTiltsAndOneContactPointGiveAPassage
+
+-- `RightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether`.
+example : MinimalityExtra.RightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether := MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether
+/-- info: 'MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether
+
+-- `TwoRightAngledSolidsWithUnequalAxesAreRupertByOppositeTilts`.
+example : MinimalityExtra.TwoRightAngledSolidsWithUnequalAxesAreRupertByOppositeTilts := MinimalityExtra.twoRightAngledSolidsWithUnequalAxesAreRupertByOppositeTilts
+/-- info: 'MinimalityExtra.twoRightAngledSolidsWithUnequalAxesAreRupertByOppositeTilts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoRightAngledSolidsWithUnequalAxesAreRupertByOppositeTilts
+
+-- `TricappedWithQuadrilateralViewThroughTheHubIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithQuadrilateralViewThroughTheHubIsLocallyRupert := MinimalityExtra.tricappedWithQuadrilateralViewThroughTheHubIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithQuadrilateralViewThroughTheHubIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithQuadrilateralViewThroughTheHubIsLocallyRupert
+
+-- `OneWrongSignWithTwoNonpositiveProductsIsLocallyRupert`.
+example : MinimalityExtra.OneWrongSignWithTwoNonpositiveProductsIsLocallyRupert := MinimalityExtra.oneWrongSignWithTwoNonpositiveProductsIsLocallyRupert
+/-- info: 'MinimalityExtra.oneWrongSignWithTwoNonpositiveProductsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneWrongSignWithTwoNonpositiveProductsIsLocallyRupert
+
+-- One wrong sign, in the coordinates of the tip.
+/-- info: 'MinimalityExtra.oneWrongSignInCoordinates' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneWrongSignInCoordinates

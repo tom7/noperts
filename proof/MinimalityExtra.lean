@@ -16380,4 +16380,217 @@ def NotEveryCappedOctahedronIsLocallyRupertOrThreefold : Prop :=
 
 end CappedOctahedraWithOnlyGlobalPassages
 
+section TwoBumps
+
+open scoped RealInnerProductSpace
+
+/-! ## Right-angled solids: two bumps on a triangle -/
+
+/-- **A right-angled solid is Rupert by two bumps on a triangle.** The points `p 0`, `p 1`, `p 2` are on three perpendicular axes, at the distances `L 0`, `L 1`, `L 2` from the origin. The solid has
+these three vertices, three more
+vertices `A l` with the coordinates `q l 0`, `q l 1`, `q l 2`, and a tip `∑ l, t l • p l`, where `t l ≥ 0` and `t 0 + t 1 + t 2 ≤ 1`. The tip can be the origin. Suppose that the seven points `p l`,
+`A l` and `0` have the type of the
+Septopert, with `0` as the tip (the face `A 0 A 1 A 2` is not needed), and that the outer normals of the three faces with one vertex `p i` have positive products with the three edges at `0`.
+
+Let `π` be a permutation of the axes that does not change the lengths, `i`, `j`, `k` the three axes in some order, and `i'`, `j'`, `k'` their images. Let `R a = q a 0 + q a 1 + q a 2 - 1`. Let
+`v 0 + v 1 + v 2 = 1` with `v j > 0`,
+`v k > 0`, `q i i < R i * v i`, `R j * v j < q j j`, `R k * v k < q k k`, and the same for the rows `i'`, `j'`, `k'` with the same three numbers: `q i' i' < R i' * v i`, `R j' * v j < q j' j'`,
+`R k' * v k < q k' k'`. Let
+`D = R i * v i - q i i`, `U = q i j - R i * v j`, `W = q i k - R i * v k`, and `D'`, `U'`, `W'` the same for the row `i'` with the columns `i'`, `j'`, `k'`. If `U * D' < U' * D` and
+`W * D' < W' * D`, then the solid is Rupert.
+The two inequalities are linear in `v`. An example is in the next theorem.
+
+Why: Look along `∑ l, v l • p l`. The outline of the solid is the quadrilateral `p i`, `p j`, `A i`, `p k`. The copy with the axes permuted by `π` has the same three points `p l`, and the fourth
+corner of its outline is inside
+by the two inequalities. So all of its other vertices are inside, and `CopyWithContactsInATriangleIsRupert` applies. -/
+def RightAngledSolidIsRupertByTwoBumpsOnATriangle : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (L : Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)) (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    (∀ l, 0 < L l) → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) →
+    ∀ x : Fin 7 → ℝ³, x = ![p 0, p 1, p 2, ∑ m, q 0 m • p m, ∑ m, q 1 m • p m, ∑ m, q 2 m • p m, 0] →
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    (∀ l, L (π l) = L l) →
+    ∀ (R v : Fin 3 → ℝ), (∀ a, R a = q a 0 + q a 1 + q a 2 - 1) → v i + v j + v k = 1 → 0 < v j → 0 < v k →
+    q i i < R i * v i → R j * v j < q j j → R k * v k < q k k →
+    q (π i) (π i) < R (π i) * v i → R (π j) * v j < q (π j) (π j) → R (π k) * v k < q (π k) (π k) →
+    (q i j - R i * v j) * (R (π i) * v i - q (π i) (π i)) < (q (π i) (π j) - R (π i) * v j) * (R i * v i - q i i) →
+    (q i k - R i * v k) * (R (π i) * v i - q (π i) (π i)) < (q (π i) (π k) - R (π i) * v k) * (R i * v i - q i i) →
+    ∀ t : Fin 3 → ℝ, (∀ l, 0 ≤ t l) → ∑ l, t l ≤ 1 →
+      IsRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- **A right-angled solid with three equal lengths and equal differences off the diagonal is Rupert.** The solid is as in `RightAngledSolidIsRupertByTwoBumpsOnATriangle`, with three equal lengths.
+Suppose that in each row the two
+coordinates off the diagonal differ by the same number `d` in absolute value, and that their sum is greater than 1. If two rows have different numbers on the diagonal, or different sums, then the
+solid is Rupert. So the only
+exceptions are the matrices with one number on the diagonal and the same unordered pair off the diagonal in every row.
+
+An example: three equal lengths, the tip at the origin, and the rows `(0.31, 0.80, 0.75)`, `(0.75, 0.30, 0.80)`, `(0.80, 0.75, 0.30)` of `q`, with `d = 0.05`.
+
+Why: Look from close to the direction of an axis `p i`, and compare the rows `i` and `r` with the larger number off the diagonal in the same place. The two inequalities say that the bump of the row
+`r` is lower than the bump of the
+row `i`. -/
+def RightAngledSolidWithEqualLengthsIsRupertByTwoBumps : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (ℓ d : ℝ), 0 < ℓ → (∀ a b, ⟪p a, p b⟫ = if a = b then ℓ ^ 2 else 0) →
+    ∀ x : Fin 7 → ℝ³, x = ![p 0, p 1, p 2, ∑ m, q 0 m • p m, ∑ m, q 1 m • p m, ∑ m, q 2 m • p m, 0] →
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ t ∈ ({{0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∀ m, IsOuterNormal x t m → ∀ i ∈ ({0, 1, 2} : Finset (Fin 7)), 0 < ⟪m, x i - x 6⟫) →
+    ∀ R : Fin 3 → ℝ, (∀ a, R a = q a 0 + q a 1 + q a 2 - 1) → (∀ a, q a a < R a) → (∀ a, |q a (a + 1) - q a (a + 2)| = d) →
+    (∃ a b, q a a ≠ q b b ∨ R a ≠ R b) →
+    ∀ t : Fin 3 → ℝ, (∀ l, 0 ≤ t l) → ∑ l, t l ≤ 1 →
+      IsRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+end TwoBumps
+
+section OppositeTilts
+
+open scoped RealInnerProductSpace
+open Matrix
+
+/-! ## Two copies with one common corner and opposite tilts -/
+
+/-- **A passage with one contact point.** Look at the solid with the screen `P`, and at a copy `g V` of it (`g` an isometry, a rotation or a reflection) with the screen `Q`, shifted by `b`. The
+screens have the same row products. If each point
+of the inner copy is in the interior of the outer shadow or at one common point `s` of the closed outer shadow, then the solid is Rupert.
+
+Why: Move the inner copy a little towards an interior point. No outline is needed, and the number of points is arbitrary. -/
+def TwoScreensWithOneContactPointGiveAPassage : Prop :=
+  ∀ (V : Finset ℝ³) (P Q : Matrix (Fin 2) (Fin 3) ℝ), P * Pᵀ = Q * Qᵀ → ∀ g : ℝ³ → ℝ³, Isometry g → ∀ b s : Fin 2 → ℝ,
+    s ∈ convexHull ℝ ((fun y : ℝ³ => P *ᵥ y.ofLp) '' (V : Set ℝ³)) → (interior (convexHull ℝ ((fun y : ℝ³ => P *ᵥ y.ofLp) '' (V : Set ℝ³)))).Nonempty →
+    (∀ x ∈ V, Q *ᵥ (g x).ofLp + b ∈ interior (convexHull ℝ ((fun y : ℝ³ => P *ᵥ y.ofLp) '' (V : Set ℝ³))) ∨ Q *ᵥ (g x).ofLp + b = s) →
+    IsRupert V
+
+/-- **Opposite tilts.** The same for the screens `H - d nᵀ` and `H + d nᵀ`, where `H n = 0`.
+
+Why: Both have the row products `H Hᵀ + |n|² d dᵀ`. -/
+def TwoCopiesWithOppositeTiltsAndOneContactPointGiveAPassage : Prop :=
+  ∀ (V : Finset ℝ³) (H : Matrix (Fin 2) (Fin 3) ℝ) (n : Fin 3 → ℝ) (d : Fin 2 → ℝ), H *ᵥ n = 0 → ∀ g : ℝ³ → ℝ³, Isometry g → ∀ b s : Fin 2 → ℝ,
+    let K := convexHull ℝ ((fun y : ℝ³ => (H - vecMulVec d n) *ᵥ y.ofLp) '' (V : Set ℝ³))
+    s ∈ K → (interior K).Nonempty → (∀ x ∈ V, (H + vecMulVec d n) *ᵥ (g x).ofLp + b ∈ interior K ∨ (H + vecMulVec d n) *ᵥ (g x).ofLp + b = s) →
+    IsRupert V
+
+/-- **A right-angled solid is Rupert by opposite tilts with the tips together.** The points `p 0`, `p 1`, `p 2` are on three perpendicular axes, at the distances `|L 0|`, `|L 1|`, `|L 2|` from the
+origin. The solid has these three vertices,
+three more vertices `A l` with the coordinates `q l 0`, `q l 1`, `q l 2`, and a tip with the coordinates `t`. The axes are taken in an order `i`, `k`, `j`. The outer copy has the screen with the rows
+`(1, 0, α)`, `(0, 1, β)` minus
+`(h, s)` times `(α, β, -1)`, in the coordinates `L i x i`, `L k x k`, `L j x j`. The inner copy has the screen with the plus sign, and its axes are first permuted by `π`. Both pictures are translated
+so that the tip is at `0`.
+
+Suppose that the pictures of all six other vertices of the inner copy are strictly on the left of the five sides of the closed path through the outer pictures of the tip, `p i`, `A k`, `A i`, `p k`.
+Then the solid is Rupert. No face,
+no sign and no convexity of the path is assumed: a point on the left of all sides of a closed path is in the interior of the convex hull of its corners.
+An example is `TwoRightAngledSolidsWithUnequalAxesAreRupertByOppositeTilts`.
+
+Why: The screens have the same row products (`TwoCopiesWithOppositeTiltsAndOneContactPointGiveAPassage`), the outer picture of the tip is the one contact point, and by the thirty signs all other
+pictures of the inner copy are in the interior of the outer shadow. -/
+def RightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (L : Fin 3 → ℝ) (π : Equiv.Perm (Fin 3)) (i k j : Fin 3), i ≠ k → k ≠ j → i ≠ j →
+    (∀ l, L l ≠ 0) → (∀ a b, ⟪p a, p b⟫ = if a = b then L a ^ 2 else 0) → ∀ (t : Fin 3 → ℝ) (α β h s : ℝ),
+    let pic (σ : ℝ) (e : Fin 3 → Fin 3) (x : Fin 3 → ℝ) : Fin 2 → ℝ :=
+      ![L (e 0) * x (e 0) + α * (L (e 2) * x (e 2)) + σ * h * (α * (L (e 0) * x (e 0)) + β * (L (e 1) * x (e 1)) - L (e 2) * x (e 2)),
+        L (e 1) * x (e 1) + β * (L (e 2) * x (e 2)) + σ * s * (α * (L (e 0) * x (e 0)) + β * (L (e 1) * x (e 1)) - L (e 2) * x (e 2))]
+    let out (x : Fin 3 → ℝ) := pic (-1) ![i, k, j] x - pic (-1) ![i, k, j] t
+    let inn (x : Fin 3 → ℝ) := pic 1 (π ∘ ![i, k, j]) x - pic 1 (π ∘ ![i, k, j]) t
+    let c : Fin 6 → Fin 3 → ℝ := ![t, Pi.single i 1, q k, q i, Pi.single k 1, t]
+    let side (U V X : Fin 2 → ℝ) := (V 0 - U 0) * (X 1 - U 1) - (V 1 - U 1) * (X 0 - U 0)
+    (∀ (m : Fin 5) (l : Fin 3), 0 < side (out (c m.castSucc)) (out (c m.succ)) (inn (Pi.single l 1)) ∧ 0 < side (out (c m.castSucc)) (out (c m.succ)) (inn (q l))) →
+    IsRupert ({∑ l, t l • p l, p 0, p 1, p 2} ∪ Finset.univ.image fun l => ∑ m, q l m • p m)
+
+/-- The right-angled solid with the lengths `L` along the coordinate axes, the lower vertices `q` and the tip at the origin. -/
+noncomputable def rightAngledSolidOnTheAxes (L : Fin 3 → ℝ) (q : Fin 3 → Fin 3 → ℝ) : Finset ℝ³ :=
+  {0, EuclideanSpace.single 0 (L 0), EuclideanSpace.single 1 (L 1), EuclideanSpace.single 2 (L 2)} ∪ Finset.univ.image fun l => ∑ m, q l m • EuclideanSpace.single m (L m)
+
+/-- **Two shapes with unequal axes.** The lengths are rational numbers close to the square roots of `(1.03306, .96749, .97683)` and of `(.98392, .98199, 1.03409)`. In both solids the tip is at the
+origin, and both are Rupert.
+
+Why: `RightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether`; the thirty signs are computed. -/
+def TwoRightAngledSolidsWithUnequalAxesAreRupertByOppositeTilts : Prop :=
+  IsRupert (rightAngledSolidOnTheAxes ![1016396 / 1000000, 983611 / 1000000, 988347 / 1000000]
+      ![![27263 / 100000, 78238 / 100000, 79858 / 100000], ![77148 / 100000, 27829 / 100000, 77250 / 100000], ![77923 / 100000, 77630 / 100000, 28342 / 100000]]) ∧
+  IsRupert (rightAngledSolidOnTheAxes ![991927 / 1000000, 990954 / 1000000, 1016902 / 1000000]
+      ![![27694 / 100000, 77689 / 100000, 78487 / 100000], ![77733 / 100000, 27682 / 100000, 78093 / 100000], ![79755 / 100000, 79381 / 100000, 27907 / 100000]])
+
+end OppositeTilts
+
+section ViewThroughTheHub
+
+open scoped RealInnerProductSpace
+
+/-! ## Tetrahedra with three caps: a view through the hub -/
+
+/-- **A quadrilateral view through the hub.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, and the numbers of the caps are those of `IsCapWithNumbers`.
+Look along `u = y (1 - 0) + z (2 - 0) - (3 - 0)`,
+for weights `y`, `z` with the seven inequalities below. Then the outline is the quadrilateral `5, 3, 6, 0`. If the hub or the corner `3` is higher than the cap `5` or than the cap `6`, then the solid
+is locally Rupert.
+The seven inequalities hold for example with `d₁ = d₂ = d₃ = 2`, the numbers `b` equal to `11 / 5`, and `y = z = 7 / 8`.
+
+Why: Suppose that the solid is not locally Rupert. Then the heights at an outline with four corners alternate, so one of the four comparisons fails only if both caps are at or below both the hub and
+the corner `3`.
+The numbers of the two caps, with `b₁₂ b₂₁ > d₁ d₂`, do not allow this. -/
+def TricappedWithQuadrilateralViewThroughTheHubIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    ∀ y z : ℝ, 0 < y → 0 < z → y < d₁ * (y + z - 1) → z < d₂ * (y + z - 1) → b₁₃ * y < d₁ → b₂₃ * z < d₂ → d₃ * y < b₃₁ → d₃ * z < b₃₂ →
+    let u := y • (x 1 - x 0) + z • (x 2 - x 0) - (x 3 - x 0)
+    let h := fun i => ⟪u, x i⟫
+    h 5 < h 0 ∨ h 5 < h 3 ∨ h 6 < h 0 ∨ h 6 < h 3 → IsLocallyRupert (Finset.univ.image x)
+
+end ViewThroughTheHub
+
+section OneWrongSignTwoProducts
+
+open scoped RealInnerProductSpace
+
+/-! ## One wrong sign with two products which are not positive -/
+
+/-- **One normal of the wrong sign, and two products which are not positive.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces, and `q l m < 1` for
+`l ≠ m`. Let
+`p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m`, and let `i`, `j`, `k` be different. The vector `G l` is an outer normal of the face next to the tip that contains only `x l` of `x 0`,
+`x 1`, `x 2`,
+and `h` is an outer normal of the face `x 3`, `x 4`, `x 5`. The product of `G k` with `p j` is not positive (the wrong sign), and the other five products of `G l` with `p m`, `l ≠ m`, are positive.
+The vertex
+`x j` is not higher than `x i` in the direction `h`. Let `P`, `Q`, `R` be `p i`, `p j`, `p k`, and let `X`, `Y`, `Z` be the edges from the tip to `x (3 + i)`, `x (3 + j)`, `x (3 + k)`. If `X - R` and
+`Y - P`
+have no positive product, and `Y - P` and `Z - Q` have no positive product, then the solid is locally Rupert. These two conditions are only needed if `-⟪G k, Q⟫ (|R|² - Q·R) < ⟪G k, R⟫ (|Q|² - Q·R)`.
+The
+lengths and the angles are arbitrary.
+
+An example: the tip at the origin, `x 0`, `x 1`, `x 2` the three unit points of the axes, the rows `(0.70, 0.91, 0.96)`, `(0.85, 0.15, 0.92)`, `(0.99, 0.98, 0.03)` of `q`, and `i`, `j`, `k` equal to
+`0`, `1`, `2`.
+
+Why: If the solid is not locally Rupert, then `X - R` and `Z - Q` have no positive product (`OneWrongSignBelowTheCap`). On the other hand, views of such a solid give inequalities between the nine
+numbers `q`, the
+signs and the squared lengths and products of `P`, `Q`, `R`. Under the conditions above they imply that this product is positive: by a short identity if the altitude condition in the plane of `Q` and
+`R` fails,
+and by certificates with nonnegative coefficients otherwise. -/
+def OneWrongSignWithTwoNonpositiveProductsIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³),
+    ∀ (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3),
+    i ≠ j →
+    j ≠ k →
+    i ≠ k →
+    ∀ (G : Fin 3 → ℝ³),
+    (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    ∀ (h : ℝ³),
+    IsOuterNormal x {3, 4, 5} h →
+    ∀ (p : Fin 3 → ℝ³),
+    (∀ l, p l = ![x 0, x 1, x 2] l - x 6) →
+    0 < ⟪G i, p j⟫ →
+    0 < ⟪G i, p k⟫ →
+    0 < ⟪G j, p i⟫ →
+    0 < ⟪G j, p k⟫ →
+    0 < ⟪G k, p i⟫ →
+    ⟪G k, p j⟫ ≤ 0 →
+    ⟪h, p j - p i⟫ ≤ 0 →
+    (-⟪G k, p j⟫ * (⟪p k, p k⟫ - ⟪p j, p k⟫) < ⟪G k, p k⟫ * (⟪p j, p j⟫ - ⟪p j, p k⟫) →
+      ⟪![x 3, x 4, x 5] i - x 6 - p k, ![x 3, x 4, x 5] j - x 6 - p i⟫ ≤ 0 ∧ ⟪![x 3, x 4, x 5] j - x 6 - p i, ![x 3, x 4, x 5] k - x 6 - p j⟫ ≤ 0) →
+    IsLocallyRupert (Finset.univ.image x)
+
+end OneWrongSignTwoProducts
+
 end MinimalityExtra
