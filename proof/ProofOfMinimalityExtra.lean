@@ -534,6 +534,9 @@ public import MinimalityExtra.BipyramidWithAPositivePolynomialAtAnApexEdge
 public import MinimalityExtra.BipyramidWithAPositivePolynomialExamples
 public import MinimalityExtra.BipyramidWithOutlinesAndAShortEdgeAtOneMetric
 public import MinimalityExtra.BipyramidWithOutlinesAndAShortEdgeExamples
+public import MinimalityExtra.BipyramidWithTwoRowsAtAFaceView
+public import MinimalityExtra.TricappedLongerSweep
+public import MinimalityExtra.TricappedChordRow
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -5611,12 +5614,27 @@ example : MinimalityExtra.BipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRu
 /-- info: 'MinimalityExtra.bipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert
 
--- `BipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert`.
-example : MinimalityExtra.BipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert := MinimalityExtra.bipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert
-/-- info: 'MinimalityExtra.bipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert
+-- `BipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndTwoRowsAtAFaceViewIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndTwoRowsAtAFaceViewIsLocallyRupert := MinimalityExtra.bipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndTwoRowsAtAFaceViewIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndTwoRowsAtAFaceViewIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndTwoRowsAtAFaceViewIsLocallyRupert
 
 -- `BipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert`.
 example : MinimalityExtra.BipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert
 /-- info: 'MinimalityExtra.bipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert
+
+-- `TricappedWithALongerSweepAtTheLevelOfTwoCornersIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithALongerSweepAtTheLevelOfTwoCornersIsLocallyRupert := MinimalityExtra.tricappedWithALongerSweepAtTheLevelOfTwoCornersIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithALongerSweepAtTheLevelOfTwoCornersIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithALongerSweepAtTheLevelOfTwoCornersIsLocallyRupert
+
+-- `TricappedWithALongerSweepPastTheWallIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithALongerSweepPastTheWallIsLocallyRupert := MinimalityExtra.tricappedWithALongerSweepPastTheWallIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithALongerSweepPastTheWallIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithALongerSweepPastTheWallIsLocallyRupert
+
+-- `TricappedWithShortChordBoundsIsRupert`.
+example : MinimalityExtra.TricappedWithShortChordBoundsIsRupert := MinimalityExtra.tricappedWithShortChordBoundsIsRupert
+/-- info: 'MinimalityExtra.tricappedWithShortChordBoundsIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithShortChordBoundsIsRupert
