@@ -530,6 +530,10 @@ public import MinimalityExtra.TricappedRowsAlongTheBase
 public import MinimalityExtra.TricappedRowOfAPentagonOutline
 public import MinimalityExtra.TricappedViewsAtTheLevelOfTwoCorners
 public import MinimalityExtra.TricappedSweepAtTheLevelOfTwoCorners
+public import MinimalityExtra.BipyramidWithAPositivePolynomialAtAnApexEdge
+public import MinimalityExtra.BipyramidWithAPositivePolynomialExamples
+public import MinimalityExtra.BipyramidWithOutlinesAndAShortEdgeAtOneMetric
+public import MinimalityExtra.BipyramidWithOutlinesAndAShortEdgeExamples
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -5591,3 +5595,28 @@ example : MinimalityExtra.TricappedWithRowsAlongTheBaseIsLocallyRupert := Minima
 example : MinimalityExtra.TricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert := MinimalityExtra.tricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert
 /-- info: 'MinimalityExtra.tricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert
+
+-- `BipyramidWithAPositivePolynomialAtAnApexEdgeIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithAPositivePolynomialAtAnApexEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithAPositivePolynomialAtAnApexEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithAPositivePolynomialAtAnApexEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithAPositivePolynomialAtAnApexEdgeIsLocallyRupert
+
+-- `BipyramidWithTwoQuadraticInequalitiesAtAnApexEdgeIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithTwoQuadraticInequalitiesAtAnApexEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithTwoQuadraticInequalitiesAtAnApexEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithTwoQuadraticInequalitiesAtAnApexEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoQuadraticInequalitiesAtAnApexEdgeIsLocallyRupert
+
+-- `BipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert
+
+-- `BipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert := MinimalityExtra.bipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert
+
+-- `BipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert := MinimalityExtra.bipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert

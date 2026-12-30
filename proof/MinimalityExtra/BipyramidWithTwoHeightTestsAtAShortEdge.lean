@@ -9,6 +9,7 @@ public import MinimalityExtra.BipyramidWithTwoScalarTests
 
 The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the apices `P`, `Q`. With `D` as origin, `p = P - D`, `e = E - D`, `g = Q - D`.
 
+- `shortEdgeRows`: the three rows at the short edge for a solid which is not locally Rupert.
 - `lengths`: the facts on the lengths and angles of `p`, `e`, `g` at a solid which is not locally Rupert.
 - `belowEdge`, `twoViews`: the two theorems for one solid.
 -/
@@ -51,13 +52,16 @@ theorem rows_algebra {X S M Y P a b m s r h R : ℝ} (b0 : 0 < b) (m0 : 0 < m) (
   have := mul_pos h0 p
   linarith
 
-/-- **The lengths and angles at a solid which is not locally Rupert.** No inequality `1 ≤ b` is used. -/
-theorem lengths (W : Core x U V a b m i d f J c k s1 R) (s10 : 0 < s1) (n0 : b * s1 < m) (sR : b * s1 ≤ R) (km : J * m < k) (Jc : 1 ≤ J + c) (bJ : 1 ≤ b * J + c)
-    (fd : (1 - i) * (1 - c - k) < J * (f - d)) (hA : J * H + c * s0 + k = 1) (hH : i * H - d * s0 + f = 1) (hL : ¬ IsLocallyRupert (univ.image x)) {X S M Y P : ℝ}
+/-- The three rows at the short edge, with `g·g = 1`: `X = p·g`, `S = e·g`, `M = p·e`, `Y = e·e`, `P = p·p`. -/
+theorem shortEdgeRows {p : ℝ} (W : Core x U V a b m i d f J c k s1 R) (er : p * (b * (1 - i)) = d) (s10 : 0 < s1) (n0 : b * s1 < m) (sR : b * s1 ≤ R) (km : J * m < k) (Jc : 1 ≤ J + c)
+    (bJ : 1 ≤ b * J + c) (fd : (1 - i) * (1 - c - k) < J * (f - d)) (hL : ¬ IsLocallyRupert (univ.image x)) {X S M Y P : ℝ}
     (hX : ⟪x 5 - x 3, x 6 - x 3⟫ = X * ⟪x 6 - x 3, x 6 - x 3⟫) (hS : ⟪x 4 - x 3, x 6 - x 3⟫ = S * ⟪x 6 - x 3, x 6 - x 3⟫)
     (hM : ⟪x 5 - x 3, x 4 - x 3⟫ = M * ⟪x 6 - x 3, x 6 - x 3⟫) (hY : ⟪x 4 - x 3, x 4 - x 3⟫ = Y * ⟪x 6 - x 3, x 6 - x 3⟫)
     (hP : ⟪x 5 - x 3, x 5 - x 3⟫ = P * ⟪x 6 - x 3, x 6 - x 3⟫) :
-    0 < X ∧ X < 1 ∧ (a - 1) * X ≤ m - b * S ∧ m - b * s1 < a - 1 ∧ s1 ≤ S ∧ S ≤ s0 ∧ Y ≤ M ∧ M ≤ S * X ∧ b * s1 / R * P ≤ b * M ∧ f < X * (1 - i + d) := by
+    0 ≤ (P + p * b * M - (R + p * (b * s1)) * X) - b * (M + p * b * Y - (R + p * (b * s1)) * S) + m * (X + p * b * S - (R + p * (b * s1))) ∧
+      0 ≤ b * (M + p * b * Y - (R + p * (b * s1)) * S) - b * s1 / R * (P + p * b * M - (R + p * (b * s1)) * X) ∧
+      b * s1 / R * P ≤ b * M := by
+  obtain ⟨r, rfl⟩ : ∃ r, r = p := ⟨_, rfl⟩
   have Wr := W.toRing
   obtain ⟨a0, b0, m0, k0, i0, di, L0, Δ⟩ := Wr.pos
   obtain ⟨R1, an, H', s0', G, N, Vl⟩ := W.values
@@ -73,11 +77,6 @@ theorem lengths (W : Core x U V a b m i d f J c k s1 R) (s10 : 0 < s1) (n0 : b *
   have eR : (1 - J) * R - k = c * s1 := by
     have h : (1 - i) * ((1 - J) * R - k - c * s1) = 0 := by linear_combination (1 - J) * W.hR - W.es
     exact sub_eq_zero.1 ((mul_eq_zero.1 h).resolve_left j0.ne')
-  have v1 : 1 - f - i * (a - m) < (i * b - d) * s1 := by
-    have e : (i * b - d) * s1 - (1 - f - i * (a - m)) = (1 - i) * (R - 1) + i * (a - 1 - (m - b * s1)) := by linear_combination -W.hR
-    have h := add_pos (mul_pos j0 (sub_pos.2 R1)) (mul_pos i0 (sub_pos.2 an))
-    linarith
-  have Lb : ApexEdgeHeights.Numbers a b m i d f J c k H s0 s1 := ⟨hA, hH, W.es, s10, n0, v1, sub_pos.2 W.K⟩
   -- the ring row
   have row : 0 ≤ ⟪x 1 - x 5, x 3 - x 2⟫ := by
     have U0z : ⟪U 0, x 1 - x 5⟫ = 0 := on Wr.a0 1 5
@@ -105,21 +104,8 @@ theorem lengths (W : Core x U V a b m i d f J c k s1 R) (s10 : 0 < s1) (n0 : b *
   have g0 : g ≠ 0 := fun h => Δ (by rw [← hg, h]; simp [det3])
   have G0 : 0 < ⟪g, g⟫ := real_inner_self_pos.2 g0
   have scale : ∀ t : ℝ, 0 ≤ ⟪g, g⟫ * t → 0 ≤ t := fun t h => nonneg_of_mul_nonneg_right h G0
-  -- the heights along `36`
-  obtain ⟨Z, hZ⟩ : ∃ z, ⟪x 2 - x 3, x 6 - x 3⟫ = z * ⟪x 6 - x 3, x 6 - x 3⟫ := ⟨_, (div_mul_cancel₀ _ (hg ▸ G0.ne')).symm⟩
-  obtain ⟨-, au, -, -, sS, Ss, ang⟩ := ApexEdgeHeights.heights Wr Lb hL (X := X) (Z := Z) (S := S) (by rw [← hp, ← hg]; exact hX) hZ (by rw [← he, ← hg]; exact hS)
-  have ang' : M ≤ S * X := by
-    rw [← he, ← hp, ← hg, real_inner_comm p e, hM, hX] at ang
-    exact le_of_mul_le_mul_right (by linarith) G0
-  have pp0 : 0 < P := by
-    have p0 : p ≠ 0 := fun h => Δ (by rw [← hp, h]; simp [det3])
-    have h := real_inner_self_pos.2 p0
-    rw [hP] at h
-    exact pos_of_mul_pos_left h G0.le
   -- the row at the apices
-  obtain ⟨r, hr⟩ : ∃ z, z = d / (b * (1 - i)) := ⟨_, rfl⟩
-  have er : r * (b * (1 - i)) = d := by rw [hr, div_mul_cancel₀ _ (mul_pos b0 j0).ne']
-  have r0 : 0 < r := hr ▸ div_pos d0 (mul_pos b0 j0)
+  have r0 : 0 < r := pos_of_mul_pos_left (er.symm ▸ d0) (mul_pos b0 j0).le
   have ef : f = (1 - i) * R + d * s1 := by linear_combination -W.hR
   have r2 : 0 ≤ (P + r * b * M - (R + r * (b * s1)) * X) - b * (M + r * b * Y - (R + r * (b * s1)) * S) + m * (X + r * b * S - (R + r * (b * s1))) := by
     have e1 : x 1 - x 5 = (x 1 - x 3) - p := by rw [hp, sub_sub_sub_cancel_right]
@@ -218,6 +204,73 @@ theorem lengths (W : Core x U V a b m i d f J c k s1 R) (s10 : 0 < s1) (n0 : b *
       refine l2.trans_eq ?_
       ring
     exact sub_nonneg.1 (scale _ h2)
+  exact ⟨r2, hh ▸ r3, hh ▸ r4⟩
+
+/-- **The lengths and angles at a solid which is not locally Rupert.** No inequality `1 ≤ b` is used. -/
+theorem lengths (W : Core x U V a b m i d f J c k s1 R) (s10 : 0 < s1) (n0 : b * s1 < m) (sR : b * s1 ≤ R) (km : J * m < k) (Jc : 1 ≤ J + c) (bJ : 1 ≤ b * J + c)
+    (fd : (1 - i) * (1 - c - k) < J * (f - d)) (hA : J * H + c * s0 + k = 1) (hH : i * H - d * s0 + f = 1) (hL : ¬ IsLocallyRupert (univ.image x)) {X S M Y P : ℝ}
+    (hX : ⟪x 5 - x 3, x 6 - x 3⟫ = X * ⟪x 6 - x 3, x 6 - x 3⟫) (hS : ⟪x 4 - x 3, x 6 - x 3⟫ = S * ⟪x 6 - x 3, x 6 - x 3⟫)
+    (hM : ⟪x 5 - x 3, x 4 - x 3⟫ = M * ⟪x 6 - x 3, x 6 - x 3⟫) (hY : ⟪x 4 - x 3, x 4 - x 3⟫ = Y * ⟪x 6 - x 3, x 6 - x 3⟫)
+    (hP : ⟪x 5 - x 3, x 5 - x 3⟫ = P * ⟪x 6 - x 3, x 6 - x 3⟫) :
+    0 < X ∧ X < 1 ∧ (a - 1) * X ≤ m - b * S ∧ m - b * s1 < a - 1 ∧ s1 ≤ S ∧ S ≤ s0 ∧ Y ≤ M ∧ M ≤ S * X ∧ b * s1 / R * P ≤ b * M ∧ f < X * (1 - i + d) := by
+  have Wr := W.toRing
+  obtain ⟨a0, b0, m0, k0, i0, di, L0, Δ⟩ := Wr.pos
+  obtain ⟨R1, an, H', s0', G, N, Vl⟩ := W.values
+  have c0 := W.c0
+  have d0 := W.d0
+  have J1 := W.J1
+  have J0 : 0 < J := i0.trans W.iJ
+  have i1 : i < 1 := W.iJ.trans J1
+  have j0 : 0 < 1 - i := sub_pos.2 i1
+  have bb : b ≠ 0 := b0.ne'
+  have R0 : 0 < R := one_pos.trans R1
+  have La : 0 < (1 - J) * f - (1 - i) * k := W.es ▸ mul_pos s10 (add_pos (mul_pos c0 j0) (mul_pos d0 (sub_pos.2 J1)))
+  have eR : (1 - J) * R - k = c * s1 := by
+    have h : (1 - i) * ((1 - J) * R - k - c * s1) = 0 := by linear_combination (1 - J) * W.hR - W.es
+    exact sub_eq_zero.1 ((mul_eq_zero.1 h).resolve_left j0.ne')
+  have v1 : 1 - f - i * (a - m) < (i * b - d) * s1 := by
+    have e : (i * b - d) * s1 - (1 - f - i * (a - m)) = (1 - i) * (R - 1) + i * (a - 1 - (m - b * s1)) := by linear_combination -W.hR
+    have h := add_pos (mul_pos j0 (sub_pos.2 R1)) (mul_pos i0 (sub_pos.2 an))
+    linarith
+  have Lb : ApexEdgeHeights.Numbers a b m i d f J c k H s0 s1 := ⟨hA, hH, W.es, s10, n0, v1, sub_pos.2 W.K⟩
+  -- the rows at the short edge
+  obtain ⟨r, hr⟩ : ∃ z, z = d / (b * (1 - i)) := ⟨_, rfl⟩
+  have er : r * (b * (1 - i)) = d := by rw [hr, div_mul_cancel₀ _ (mul_pos b0 j0).ne']
+  have r0 : 0 < r := hr ▸ div_pos d0 (mul_pos b0 j0)
+  obtain ⟨r2, r3, r4⟩ := shortEdgeRows W er s10 n0 sR km Jc bJ fd hL hX hS hM hY hP
+  obtain ⟨h, hh⟩ : ∃ z, z = b * s1 / R := ⟨_, rfl⟩
+  rw [← hh] at r3 r4
+  have h0 : 0 < h := hh ▸ div_pos (mul_pos b0 s10) R0
+  have h1 : h ≤ 1 := hh ▸ (div_le_one R0).2 sR
+  obtain ⟨p, hp⟩ : ∃ z, z = x 5 - x 3 := ⟨_, rfl⟩
+  obtain ⟨e, he⟩ : ∃ z, z = x 4 - x 3 := ⟨_, rfl⟩
+  obtain ⟨g, hg⟩ : ∃ z, z = x 6 - x 3 := ⟨_, rfl⟩
+  rw [← hp, ← hg] at hX
+  rw [← he, ← hg] at hS
+  rw [← hp, ← he, ← hg] at hM
+  rw [← he, ← hg] at hY
+  rw [← hp, ← hg] at hP
+  have vw : ∀ vp ve vg : ℝ, view x vp ve vg = vp • p + ve • e + vg • g := fun _ _ _ => by rw [view, hp, he, hg]
+  have eB : x 1 - x 3 = i • p - d • e + f • g := by rw [hp, he, hg]; exact W.hB
+  have eC : x 2 - x 3 = a⁻¹ • (p - b • e + m • g) := by
+    rw [eq_inv_smul_iff₀ a0.ne', hp, he, hg]
+    conv_rhs => rw [W.hm]
+    module
+  have g0 : g ≠ 0 := fun h => Δ (by rw [← hg, h]; simp [det3])
+  have G0 : 0 < ⟪g, g⟫ := real_inner_self_pos.2 g0
+  have scale : ∀ t : ℝ, 0 ≤ ⟪g, g⟫ * t → 0 ≤ t := fun t h => nonneg_of_mul_nonneg_right h G0
+  -- the heights along `36`
+  obtain ⟨Z, hZ⟩ : ∃ z, ⟪x 2 - x 3, x 6 - x 3⟫ = z * ⟪x 6 - x 3, x 6 - x 3⟫ := ⟨_, (div_mul_cancel₀ _ (hg ▸ G0.ne')).symm⟩
+  obtain ⟨-, au, -, -, sS, Ss, ang⟩ := ApexEdgeHeights.heights Wr Lb hL (X := X) (Z := Z) (S := S) (by rw [← hp, ← hg]; exact hX) hZ (by rw [← he, ← hg]; exact hS)
+  have ang' : M ≤ S * X := by
+    rw [← he, ← hp, ← hg, real_inner_comm p e, hM, hX] at ang
+    exact le_of_mul_le_mul_right (by linarith) G0
+  have pp0 : 0 < P := by
+    have p0 : p ≠ 0 := fun h => Δ (by rw [← hp, h]; simp [det3])
+    have h := real_inner_self_pos.2 p0
+    rw [hP] at h
+    exact pos_of_mul_pos_left h G0.le
+  have ef : f = (1 - i) * R + d * s1 := by linear_combination -W.hR
   have Kr : r * (a - 1) < 1 := by
     refine lt_of_mul_lt_mul_right (a := b * (1 - i)) ?_ (mul_pos b0 j0).le
     have e : r * (a - 1) * (b * (1 - i)) = d * (a - 1) := by rw [← er]; ring

@@ -1,0 +1,487 @@
+module
+
+public import MinimalityExtra.BipyramidWithAPositivePolynomialAtAnApexEdge
+public import MinimalityExtra.BipyramidWithTwoHeightTestsAtAShortEdge
+
+/-!
+# A bipyramid over a pentagon: two outlines and the short edge at the same metric
+
+The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and the apices `P`, `Q`. With `D` as origin, `p = P - D`, `e = E - D`, `g = Q - D`, `o = C - D`.
+
+- `shortRow`: two rows of `ShortHeights.shortEdgeRows` and three comparisons of lengths as one inequality.
+- `no_point`: the quadratic test at the short edge excludes every point of that inequality.
+- `contradiction`: the rows of three views and the heights, as inequalities between a few numbers.
+-/
+
+@[expose] public section
+
+open scoped RealInnerProductSpace Topology
+open Finset Filter
+
+namespace MinimalityExtra
+
+namespace OutlinesAndShortEdge
+
+open StoppedWall (Ring ring_rows apices_v)
+open SweepThroughAFace (Core view continuous_view small limit)
+open BipyramidOutlineRows (faces back)
+open FlatOutlines (rowsAPCQ rowsAtTheRim rowU)
+open PolynomialAtAnApexEdge (rowsAtTheSecondView excess)
+open Minimality.TricappedViews (on off off')
+
+variable {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {a b m i d f J c k H s0 s1 R p : ℝ}
+
+/-- The two rows as one inequality: `t = b s`, `v = b S - t`. -/
+theorem shortRow {X S M Y P b m s R p : ℝ} (b0 : 0 < b) (s0 : 0 < s) (R0 : 0 < R) (p0 : 0 < p) (sR : b * s ≤ R) (YM : Y ≤ M) (MS : M ≤ S * X)
+    (r2 : 0 ≤ (P + p * b * M - (R + p * (b * s)) * X) - b * (M + p * b * Y - (R + p * (b * s)) * S) + m * (X + p * b * S - (R + p * (b * s))))
+    (r3 : 0 ≤ b * (M + p * b * Y - (R + p * (b * s)) * S) - b * s / R * (P + p * b * M - (R + p * (b * s)) * X)) :
+    b * s * m * (R - p * (b * S - b * s) - X) ≤ (R - b * s) * (b * s + (b * S - b * s)) * ((1 + p * b) * X - (R + p * (b * s))) := by
+  obtain ⟨A, hA⟩ : ∃ A, A = P + p * b * M - (R + p * (b * s)) * X := ⟨_, rfl⟩
+  obtain ⟨F, hF⟩ : ∃ F, F = b * (M + p * b * Y - (R + p * (b * s)) * S) := ⟨_, rfl⟩
+  rw [← hA, ← hF] at r2 r3
+  have t0 : 0 < b * s := mul_pos b0 s0
+  have h1 : b * s * A ≤ R * F := by
+    have h := mul_nonneg R0.le r3
+    have e : R * (F - b * s / R * A) = R * F - b * s * A := by field_simp
+    linarith
+  have h2 : -(b * s * m * (X + p * b * S - (R + p * (b * s)))) ≤ (R - b * s) * F := by
+    have := mul_nonneg t0.le r2
+    linarith
+  have h3 : F ≤ b * S * ((1 + p * b) * X - (R + p * (b * s))) := by
+    have pb : 0 < p * b := mul_pos p0 b0
+    have h4 := mul_le_mul_of_nonneg_left YM pb.le
+    have h5 := mul_le_mul_of_nonneg_left MS (show 0 ≤ 1 + p * b by linarith)
+    have h6 : M + p * b * Y - (R + p * (b * s)) * S ≤ S * ((1 + p * b) * X - (R + p * (b * s))) := by linarith
+    rw [hF, mul_assoc b S]
+    exact mul_le_mul_of_nonneg_left h6 b0.le
+  have h7 := mul_le_mul_of_nonneg_left h3 (sub_nonneg.2 sR)
+  rw [add_sub_cancel]
+  linarith
+
+/-- The quadratic test at `v` excludes every `X` with `beta X ≤ n - v` which satisfies the inequality of the two rows. -/
+theorem no_point {X b m t R p beta n v : ℝ} (b0 : 0 < b) (m0 : 0 < m) (t0 : 0 < t) (tR : t ≤ R) (p0 : 0 < p) (v0 : 0 ≤ v) (beta0 : 0 < beta) (au : beta * X ≤ n - v)
+    (row : t * m * (R - p * v - X) ≤ (R - t) * (t + v) * ((1 + p * b) * X - (R + p * t)))
+    (test : (R - t) * (t + v) * ((1 + p * b) * (n - v) - beta * (R + p * t)) < t * m * (beta * (R - p * v) - (n - v))) : False := by
+  have K : 0 ≤ (R - t) * (t + v) * (1 + p * b) + t * m :=
+    add_nonneg (mul_nonneg (mul_nonneg (sub_nonneg.2 tR) (by linarith)) (by linarith [mul_pos p0 b0])) (mul_pos t0 m0).le
+  have h1 := mul_le_mul_of_nonneg_right au K
+  have h2 := mul_le_mul_of_nonneg_left row beta0.le
+  linarith
+
+/-- The point of the view has `beta X ≤ n - v`. -/
+theorem below {X l beta n v : ℝ} (beta0 : 0 < beta) (l0 : 0 ≤ l) (vn : v < n) (h : X * (beta + l) = (1 - l) * (n - v)) : beta * X ≤ n - v := by
+  rcases le_or_gt 0 X with X0 | X0
+  · have h1 := mul_nonneg l0 X0
+    have h2 := mul_nonneg l0 (sub_pos.2 vn).le
+    linarith
+  · have := mul_neg_of_pos_of_neg beta0 X0
+    linarith
+
+/-- The quadratic test on the whole interval gives the condition of the theorem with two outlines. -/
+theorem of_quadratic {a b m s1 s0 R p l v X : ℝ} (a1 : 1 < a) (b0 : 0 < b) (m0 : 0 < m) (s10 : 0 < s1) (sR : b * s1 ≤ R) (p0 : 0 < p)
+    (test : ∀ v : ℝ, 0 ≤ v → v ≤ b * (s0 - s1) → (R - b * s1) * (b * s1 + v) * ((1 + p * b) * (m - b * s1 - v) - (a - 1) * (R + p * (b * s1))) <
+      b * s1 * m * ((a - 1) * (R - p * v) - (m - b * s1 - v)))
+    (l0 : 0 ≤ l) (v0 : 0 ≤ v) (vz : v ≤ b * (s0 - s1)) (vn : v < m - b * s1) (hx : X * (a - 1 + l) = (1 - l) * (m - b * s1 - v))
+    (row : b * s1 * m * (R - p * v - X) ≤ (R - b * s1) * (b * s1 + v) * ((1 + p * b) * X - (R + p * (b * s1)))) : False :=
+  no_point b0 m0 (mul_pos b0 s10) sR p0 v0 (sub_pos.2 a1) (below (sub_pos.2 a1) l0 vn hx) row (test v v0 vz)
+
+/-- The short edge for one solid. -/
+theorem quadratic (W : Core x U V a b m i d f J c k s1 R) (er : p * (b * (1 - i)) = d) (s10 : 0 < s1) (n0 : b * s1 < m) (sR : b * s1 ≤ R) (km : J * m < k) (Jc : 1 ≤ J + c)
+    (bJ : 1 ≤ b * J + c) (fd : (1 - i) * (1 - c - k) < J * (f - d)) (hA : J * H + c * s0 + k = 1) (hH : i * H - d * s0 + f = 1)
+    (test : ∀ v : ℝ, 0 ≤ v → v ≤ b * (s0 - s1) → (R - b * s1) * (b * s1 + v) * ((1 + p * b) * (m - b * s1 - v) - (a - 1) * (R + p * (b * s1))) <
+      b * s1 * m * ((a - 1) * (R - p * v) - (m - b * s1 - v))) : IsLocallyRupert (univ.image x) := by
+  by_contra hL
+  obtain ⟨-, b0, m0, -, -, -, -, Δ⟩ := W.toRing.pos
+  have d0 := W.d0
+  have i1 : i < 1 := W.iJ.trans W.J1
+  have p0 : 0 < p := pos_of_mul_pos_left (er.symm ▸ d0) (mul_pos b0 (sub_pos.2 i1)).le
+  obtain ⟨R1, an, -⟩ := W.values
+  have G0 : 0 < ⟪x 6 - x 3, x 6 - x 3⟫ := real_inner_self_pos.2 fun h => Δ (by rw [h]; simp [det3])
+  have q : ∀ v : ℝ, ∃ z : ℝ, v = z * ⟪x 6 - x 3, x 6 - x 3⟫ := fun v => ⟨_, (div_mul_cancel₀ v G0.ne').symm⟩
+  obtain ⟨X, hX⟩ := q ⟪x 5 - x 3, x 6 - x 3⟫
+  obtain ⟨S, hS⟩ := q ⟪x 4 - x 3, x 6 - x 3⟫
+  obtain ⟨M, hM⟩ := q ⟪x 5 - x 3, x 4 - x 3⟫
+  obtain ⟨Y, hY⟩ := q ⟪x 4 - x 3, x 4 - x 3⟫
+  obtain ⟨P, hP⟩ := q ⟪x 5 - x 3, x 5 - x 3⟫
+  obtain ⟨-, -, au, -, sS, Ss, YM, MS, -, -⟩ := ShortHeights.lengths W s10 n0 sR km Jc bJ fd hA hH hL hX hS hM hY hP
+  obtain ⟨r2, r3, -⟩ := ShortHeights.shortEdgeRows W er s10 n0 sR km Jc bJ fd hL hX hS hM hY hP
+  have row := shortRow b0 s10 (one_pos.trans R1) p0 sR YM MS r2 r3
+  have v0 : 0 ≤ b * S - b * s1 := sub_nonneg.2 (mul_le_mul_of_nonneg_left sS b0.le)
+  have vz : b * S - b * s1 ≤ b * (s0 - s1) := by
+    have := mul_le_mul_of_nonneg_left Ss b0.le
+    linarith
+  exact no_point b0 m0 (mul_pos b0 s10) sR p0 v0 ((sub_pos.2 n0).trans an) (by linarith) row (test _ v0 vz)
+
+/-- The rows and the heights, with `g·g = 1`: `X = p·g`, `Z = o·g`, `S = e·g`, `M = p·e`, `Y = e·e`. -/
+theorem contradiction {a b m s1 s0 R p ell ep lam kap de oo op pp X Z S M Y : ℝ} (a1 : 1 < a) (b0 : 0 < b) (s10 : 0 < s1) (R0 : 0 < R) (oo0 : 0 < oo) (Ss : S ≤ s0) (ell0 : 0 ≤ ell) (kap1 : 1 ≤ kap) (de0 : 0 < de)
+    (XZ : X ≤ Z) (Z0 : 0 < Z) (S1 : s1 ≤ S) (MS : M ≤ S * X) (YM : Y ≤ M) (tP : b * s1 / R * pp ≤ b * M)
+    (hY : b * b * Y = b * M + m * (b * S) - a * (op + m * Z - a * oo))
+    (hS : b * S = X + m - a * Z) (hM : b * M = pp + m * X - a * op)
+    (r1 : 0 ≤ op - oo) (r2 : 0 ≤ Z - oo) (r4 : 0 ≤ ep * oo - lam * (op - oo) - (kap - 1) * (Z - oo))
+    (v1 : 0 ≤ a * (op - oo) + de * (X - Z))
+    (v3 : 0 ≤ a * (1 - lam) * (op - oo) - a * kap * (Z - oo) + a * ep * oo + de * (1 - lam) * (X - Z) - de * kap * (1 - Z) + de * ep * Z)
+    (u : a * op ≤ (1 + ell) * pp)
+    (row : b * s1 * m * (R - p * (b * S - b * s1) - X) ≤ (R - b * s1) * (b * s1 + (b * S - b * s1)) * ((1 + p * b) * X - (R + p * (b * s1))))
+    (key : ∀ q l sig v X W : ℝ, de * kap * W = (a + de) * ep + (1 - lam) * (a * q - de * l) - a * (ep + kap) * sig →
+      0 ≤ q → 0 ≤ sig → sig < 1 → 0 ≤ l → de * l ≤ a * q → 0 ≤ v → v ≤ b * (s0 - s1) → v < m - b * s1 → X * (a - 1 + l) = (1 - l) * (m - b * s1 - v) →
+      lam * q + (ep + kap - 1) * sig ≤ ep →
+      a - 1 + l ≤ (m - b * s1 - v) * (1 + W) →
+      (1 + ell) * (1 - l) * (m - b * s1 - v) ≤ a * ell * (1 + q - sig) →
+      (1 ≤ b → (b * s1 + v) * (m * (a - 1 + l) - (b - 1) * (1 - l) * (m - b * s1 - v)) ≤ a * (q + (a - 1) * sig - (a - 1 - m)) * (m - b * s1 - v)) →
+      b * s1 * a * (1 + q - sig) ≤ (1 + ell) * R * (b * s1 + v) * (1 - l) →
+      b * s1 * m * (R - p * v - X) ≤ (R - b * s1) * (b * s1 + v) * ((1 + p * b) * X - (R + p * (b * s1))) → False) : False := by
+  have kap0 : 0 < kap := by linarith
+  have a0 : 0 < a := one_pos.trans a1
+  have dk : 0 < de * kap := mul_pos de0 kap0
+  obtain ⟨q, hq⟩ : ∃ q, q * Z = op - oo := ⟨_, div_mul_cancel₀ _ Z0.ne'⟩
+  obtain ⟨l, hl⟩ : ∃ l, l * Z = Z - X := ⟨_, div_mul_cancel₀ _ Z0.ne'⟩
+  obtain ⟨w, hw⟩ : ∃ w, (1 + w) * Z = 1 := ⟨1 / Z - 1, by rw [add_sub_cancel, one_div_mul_cancel Z0.ne']⟩
+  obtain ⟨sig, hs⟩ : ∃ sig, sig * Z = Z - oo := ⟨_, div_mul_cancel₀ _ Z0.ne'⟩
+  obtain ⟨W, hW⟩ : ∃ W, de * kap * W = (a + de) * ep + (1 - lam) * (a * q - de * l) - a * (ep + kap) * sig := ⟨_, mul_div_cancel₀ _ dk.ne'⟩
+  have q0 : 0 ≤ q := nonneg_of_mul_nonneg_left (hq ▸ r1) Z0
+  have l0 : 0 ≤ l := nonneg_of_mul_nonneg_left (hl ▸ sub_nonneg.2 XZ) Z0
+  have sg0 : 0 ≤ sig := nonneg_of_mul_nonneg_left (hs ▸ r2) Z0
+  have sg1 : sig < 1 := lt_of_mul_lt_mul_right (by rw [hs, one_mul]; linarith) Z0.le
+  have eoo : oo = (1 - sig) * Z := by linear_combination hs
+  have eop : op = (1 + q - sig) * Z := by linear_combination -hq + hs
+  have s1' : lam * q + (ep + kap - 1) * sig ≤ ep := by
+    refine le_of_mul_le_mul_right ?_ Z0
+    have e : (lam * q + (ep + kap - 1) * sig) * Z = lam * (op - oo) + (ep + kap - 1) * (Z - oo) := by linear_combination lam * hq + (ep + kap - 1) * hs
+    rw [e]; linarith
+  have lq2 : de * l ≤ a * q := by
+    refine le_of_mul_le_mul_right ?_ Z0
+    rw [mul_assoc, mul_assoc, hq, hl]; linarith
+  have wW : w ≤ W := by
+    have h1 : de * kap * w * Z ≤ de * kap * W * Z := by
+      have e1 : de * kap * w * Z = de * kap * (1 - Z) := by linear_combination de * kap * hw
+      have e2 : de * kap * W * Z = (a + de) * ep * Z + (1 - lam) * (a * (op - oo) - de * (Z - X)) - a * (ep + kap) * (Z - oo) := by
+        rw [hW, ← hq, ← hl, ← hs]; ring
+      rw [e1, e2]; linarith
+    exact le_of_mul_le_mul_left (le_of_mul_le_mul_right h1 Z0) dk
+  have eX : X = (1 - l) * Z := by linear_combination hl
+  have eA : a * Z - X = (a - 1 + l) * Z := by linear_combination -hl
+  have eS : m - b * S = a * Z - X := by linear_combination -hS
+  have eV : m - b * s1 - (b * S - b * s1) = m - b * S := by ring
+  have nv : 0 < m - b * S := by
+    have := mul_lt_mul_of_pos_right a1 Z0
+    linarith
+  have ev : a - 1 + l = (m - b * S) * (1 + w) := by
+    refine mul_right_cancel₀ Z0.ne' ?_
+    rw [mul_assoc, hw, mul_one, eS, eA]
+  have w1 : 0 < 1 + w := pos_of_mul_pos_left (hw.symm ▸ one_pos) Z0.le
+  have hpp : pp ≤ a * op - (a * Z - X) * X := by
+    have h1 := mul_le_mul_of_nonneg_left MS b0.le
+    have h2 : b * (S * X) = (X + m - a * Z) * X := by rw [← hS]; ring
+    linarith
+  have h1 : (1 + ell) * ((a * Z - X) * X) ≤ a * ell * op := by
+    have := mul_le_mul_of_nonneg_left hpp (by linarith : (0 : ℝ) ≤ 1 + ell)
+    linarith
+  have h3 : (1 + ell) * (a - 1 + l) * (1 - l) * Z * Z ≤ a * ell * (1 + q - sig) * Z := by
+    rw [eA, eX, eop] at h1
+    linarith
+  have h5 : (1 + ell) * (a - 1 + l) * (1 - l) ≤ a * ell * (1 + q - sig) * (1 + w) := by
+    refine le_of_mul_le_mul_right (le_of_mul_le_mul_right ?_ Z0) Z0
+    have e : a * ell * (1 + q - sig) * (1 + w) * Z * Z = a * ell * (1 + q - sig) * Z := by linear_combination a * ell * (1 + q - sig) * Z * hw
+    rw [e]; exact h3
+  have k2 : (1 + ell) * (1 - l) * (m - b * S) ≤ a * ell * (1 + q - sig) := by
+    refine le_of_mul_le_mul_right ?_ w1
+    rw [ev] at h5
+    linarith
+  have k1 : a - 1 + l ≤ (m - b * S) * (1 + W) := ev ▸ mul_le_mul_of_nonneg_left (by linarith) nv.le
+  have k3 : X * (a - 1 + l) = (1 - l) * (m - b * S) := by rw [eX, eS, eA]; ring
+  have bS := mul_le_mul_of_nonneg_left S1 b0.le
+  have bs := mul_le_mul_of_nonneg_left Ss b0.le
+  have t0 : 0 < b * s1 := mul_pos b0 s10
+  have bMX : b * M ≤ b * S * X := by
+    rw [mul_assoc]; exact mul_le_mul_of_nonneg_left MS b0.le
+  have enZ : (a - 1 + l) * Z = m - b * S := by rw [eS, eA]
+  have k4 : 1 ≤ b → b * S * (m * (a - 1 + l) - (b - 1) * (1 - l) * (m - b * S)) ≤ a * (q + (a - 1) * sig - (a - 1 - m)) * (m - b * S) := by
+    intro b1
+    have h6 : 0 ≤ (b - 1) * (b * S * X) - m * (b * S) + a * ((q + (a - 1) * sig - (a - 1 - m)) * Z) := by
+      have h7 := mul_le_mul_of_nonneg_left YM (mul_nonneg b0.le b0.le)
+      have h8 := mul_le_mul_of_nonneg_left bMX (sub_nonneg.2 b1)
+      have e : op + m * Z - a * oo = (q + (a - 1) * sig - (a - 1 - m)) * Z := by rw [eop, eoo]; ring
+      rw [hY, e] at h7
+      linarith
+    have h9 := mul_nonneg h6 (add_nonneg (sub_pos.2 a1).le l0)
+    rw [← enZ, eX] at *
+    linarith
+  have k5 : b * s1 * a * (1 + q - sig) ≤ (1 + ell) * R * (b * S) * (1 - l) := by
+    refine le_of_mul_le_mul_right ?_ Z0
+    have h6 : b * s1 * pp ≤ R * (b * M) := by
+      have h := mul_le_mul_of_nonneg_left tP R0.le
+      have e : R * (b * s1 / R * pp) = b * s1 * pp := by field_simp
+      linarith
+    have h7 := mul_le_mul_of_nonneg_left u t0.le
+    have h8 := mul_le_mul_of_nonneg_left h6 (by linarith : (0 : ℝ) ≤ 1 + ell)
+    have h9 := mul_le_mul_of_nonneg_left bMX (mul_nonneg (by linarith : (0 : ℝ) ≤ 1 + ell) R0.le)
+    have e1 : b * s1 * a * (1 + q - sig) * Z = b * s1 * (a * op) := by rw [eop]; ring
+    have e2 : (1 + ell) * R * (b * S) * (1 - l) * Z = (1 + ell) * R * (b * S * X) := by rw [eX]; ring
+    rw [e1, e2]; linarith
+  have ev' : b * s1 + (b * S - b * s1) = b * S := by ring
+  refine key q l sig (b * S - b * s1) X W hW q0 sg0 sg1 l0 lq2 (by linarith) (by linarith) (by rw [← sub_pos, eV]; exact nv) (by rw [eV]; exact k3) s1'
+    (by rw [eV]; exact k1) (by rw [eV]; exact k2) (by rw [eV, ev']; exact k4) (by rw [ev']; exact k5) row
+
+/-- The statement for one solid. -/
+theorem rupert {ell I ep lam kap de p : ℝ} (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k)
+    (hR : (1 - i) * R = f - d * s1) (hA : J * H + c * s0 + k = 1) (hH : i * H - d * s0 + f = 1) (hl : ell * (c + k - 1) = (b - m) * J) (hI : I * J = 1 - c - k)
+    (hep : ep * b = c * (a - 1 - m) - b * (J + k - 1)) (hlam : lam * b = J * b + c) (hkap : kap * b = k * b + m * c) (hde : de = b - m - I) (er : p * (b * (1 - i)) = d)
+    (s10 : 0 < s1) (K : 0 < b * (1 - i) - d * (a - 1)) (ck : 1 < c + k) (mb : m ≤ b) (uR : R * ell + b * s1 < m)
+    (z4m : k * (1 - b) + (1 - J - c) * m < 0) (z4z : k * (1 - b) + (1 - J - c) * (b - I) < 0) (w0 : b * s0 < H + m) (ep1 : 0 < ep) (sR : b * s1 ≤ R) (km : J * m < k) (Jc : 1 ≤ J + c) (bJ : 1 ≤ b * J + c)
+    (fd : (1 - i) * (1 - c - k) < J * (f - d))
+    (key : ∀ q l sig v X W : ℝ, de * kap * W = (a + de) * ep + (1 - lam) * (a * q - de * l) - a * (ep + kap) * sig →
+      0 ≤ q → 0 ≤ sig → sig < 1 → 0 ≤ l → de * l ≤ a * q → 0 ≤ v → v ≤ b * (s0 - s1) → v < m - b * s1 → X * (a - 1 + l) = (1 - l) * (m - b * s1 - v) →
+      lam * q + (ep + kap - 1) * sig ≤ ep →
+      a - 1 + l ≤ (m - b * s1 - v) * (1 + W) →
+      (1 + ell) * (1 - l) * (m - b * s1 - v) ≤ a * ell * (1 + q - sig) →
+      (1 ≤ b → (b * s1 + v) * (m * (a - 1 + l) - (b - 1) * (1 - l) * (m - b * s1 - v)) ≤ a * (q + (a - 1) * sig - (a - 1 - m)) * (m - b * s1 - v)) →
+      b * s1 * a * (1 + q - sig) ≤ (1 + ell) * R * (b * s1 + v) * (1 - l) →
+      b * s1 * m * (R - p * v - X) ≤ (R - b * s1) * (b * s1 + v) * ((1 + p * b) * X - (R + p * (b * s1))) → False) :
+    IsLocallyRupert (univ.image x) := by
+  by_contra hL
+  have ep0 : 0 ≤ ep := ep1.le
+  obtain ⟨a0, b0, m0, k0, i0, di, L0, Δ⟩ := W.pos
+  have c0 := W.c0
+  have J0 : 0 < J := i0.trans W.iJ
+  have i1 : i < 1 := W.iJ.trans W.J1
+  obtain ⟨G, hG⟩ : ∃ G, G * (b * f - d * m) = b * (1 - i) - d * (a - 1) := ⟨_, div_mul_cancel₀ _ L0.ne'⟩
+  obtain ⟨N, hN⟩ : ∃ N, N * (i * b - d) = b * (1 - f) + d * (m - a) := ⟨_, div_mul_cancel₀ _ (sub_pos.2 di).ne'⟩
+  obtain ⟨R1, Vs, -⟩ := faces W es hR hH hA hG hN
+  have eI : (1 - c - k) / J = I := by rw [← hI, mul_div_cancel_right₀ _ J0.ne']
+  have I0 : (1 - c - k) / J < 0 := div_neg_of_neg_of_pos (by linarith) J0
+  have II : I < 0 := eI ▸ I0
+  have ell0 : 0 ≤ ell := nonneg_of_mul_nonneg_left (hl ▸ mul_nonneg (sub_nonneg.2 mb) J0.le) (by linarith)
+  have n0 : b * s1 < m := by
+    have := mul_nonneg (by linarith : (0 : ℝ) ≤ R) ell0
+    linarith
+  have de0 : 0 < de := by linarith
+  have eR : (1 - J) * R - k = c * s1 := by
+    have h : (1 - i) * ((1 - J) * R - k - c * s1) = 0 := by linear_combination (1 - J) * hR - es
+    exact sub_eq_zero.1 ((mul_eq_zero.1 h).resolve_left (sub_pos.2 i1).ne')
+  have kap1 : 1 ≤ kap := by
+    have h := excess b0 c0 J0 ck R1 hl eR uR
+    refine le_of_mul_le_mul_right ?_ b0
+    linarith
+  have G0 : 0 < G := pos_of_mul_pos_left (hG.symm ▸ K) L0.le
+  have F : ∀ z, k * (1 - b) + (1 - J - c) * z < 0 → 1 - b + (1 - J - c) / k * z < 0 := fun z h => by
+    have e : 1 - b + (1 - J - c) / k * z = (k * (1 - b) + (1 - J - c) * z) / k := by field_simp
+    rw [e]; exact div_neg_of_neg_of_pos h k0
+  have u4 : 0 < k * (ell + b) - (1 - J - c) * m := by
+    have h1 : 1 - J - c < k := by linarith [W.iJ, W.J1]
+    have h2 := mul_lt_mul_of_pos_right h1 m0
+    have h3 := mul_le_mul_of_nonneg_left (show m ≤ ell + b by linarith) k0.le
+    linarith
+  have front : 0 ≤ c * (a - 1 - m) - b * (J + k - 1) := hep ▸ mul_nonneg ep0 b0.le
+  have C : SweepThroughAFace.Core x U V a b m i d f J c k s1 R := ShortHeights.core W es hR (by linarith) (by
+    have := mul_pos ep1 b0
+    linarith)
+  obtain ⟨-, an, -⟩ := C.values
+  have a1 : 1 < a := by linarith
+  have v : 1 - f - i * (a - m) < (i * b - d) * s1 := by
+    have e : (i * b - d) * s1 - (1 - f - i * (a - m)) = (1 - i) * (R - 1) + i * (a - 1 - (m - b * s1)) := by linear_combination -hR
+    have h := add_pos (mul_pos (sub_pos.2 i1) (sub_pos.2 R1)) (mul_pos i0 (sub_pos.2 an))
+    linarith
+  have p0 : 0 < p := pos_of_mul_pos_left (er.symm ▸ C.d0) (mul_pos b0 (sub_pos.2 i1)).le
+  -- the three views
+  have rU := (rowU W hL Vs ck mb hl uR u4).2
+  have rO := rowsAtTheRim W hL Vs R1 ck n0 mb (B := 0) le_rfl z4m (by simpa using z4m.le) (by linarith) (by linarith) (by linarith) front
+  have rV := rowsAtTheSecondView W hL Vs R1 I0 n0 (z := b - I) (by linarith) (by rw [eI]; linarith) (F _ z4z)
+    (add_pos a0 (mul_pos G0 (by linarith))) w0 front
+  -- the vectors
+  obtain ⟨p, hp⟩ : ∃ p, p = x 5 - x 3 := ⟨_, rfl⟩
+  obtain ⟨e, he⟩ : ∃ e, e = x 4 - x 3 := ⟨_, rfl⟩
+  obtain ⟨g, hg⟩ : ∃ g, g = x 6 - x 3 := ⟨_, rfl⟩
+  obtain ⟨o, ho⟩ : ∃ o, o = x 2 - x 3 := ⟨_, rfl⟩
+  have ao : a • o = p - b • e + m • g := by
+    rw [hp, W.hm, ho, he, hg]; module
+  have gg : 0 < ⟪g, g⟫ := by
+    refine real_inner_self_pos.2 fun h => Δ ?_
+    rw [← hg, h]; simp [det3]
+  have ap : ⟪a • o, p⟫ = ⟪p - b • e + m • g, p⟫ := by rw [ao]
+  have ag : ⟪a • o, g⟫ = ⟪p - b • e + m • g, g⟫ := by rw [ao]
+  have V1 : view x 1 (-b) m = a • o := by
+    rw [ao, hp, he, hg]; unfold view; module
+  have VP : view x (a - 1) b (-m) = a • (p - o) := by
+    have : a • (p - o) = a • p - a • o := smul_sub _ _ _
+    rw [this, ao, hp, he, hg]; unfold view; module
+  have VQ : view x (-1) b (a - m) = a • (g - o) := by
+    have : a • (g - o) = a • g - a • o := smul_sub _ _ _
+    rw [this, ao, hp, he, hg]; unfold view; module
+  have eA : view x J c k = (1 - ep) • o + lam • (p - o) + kap • (g - o) := by
+    have h : b • view x J c k = b • ((1 - ep) • o + lam • (p - o) + kap • (g - o)) := by
+      have e1 : b • ((1 - ep) • o + lam • (p - o) + kap • (g - o))
+          = (lam * b) • p + (kap * b) • g + ((b - ep * b - lam * b - kap * b) / a) • (a • o) := by
+        match_scalars <;> field_simp
+        ring
+      have e2 : (b - ep * b - lam * b - kap * b) / a = -c := by
+        rw [div_eq_iff a0.ne', hep, hlam, hkap]; ring
+      rw [e1, e2, ao, hlam, hkap, hp, he, hg]; unfold view; module
+    exact smul_right_injective ℝ³ b0.ne' h
+  have PA : view x (1 - J) (-c) (-k) = ep • o + (1 - lam) • (p - o) - kap • (g - o) := by
+    have h : view x (1 - J) (-c) (-k) = p - view x J c k := by rw [hp]; unfold view; module
+    rw [h, eA]; module
+  have QA : view x (-J) (-c) (1 - k) = ep • o - lam • (p - o) - (kap - 1) • (g - o) := by
+    have h : view x (-J) (-c) (1 - k) = g - view x J c k := by rw [hg]; unfold view; module
+    rw [h, eA]; module
+  have V2 : view x 1 (-b) (b - I) = a • o + de • g := by
+    rw [ao, hde, hp, he, hg]; unfold view; module
+  have VU : view x ell b (-m) = (1 + ell) • p - a • o := by
+    rw [ao, hp, he, hg]; unfold view; module
+  obtain ⟨o1, o2, -, o4⟩ := rO
+  obtain ⟨v1, v3⟩ := rV
+  rw [add_zero, V1] at o1 o2 o4
+  rw [VP] at o1
+  rw [VQ] at o2
+  rw [QA] at o4
+  rw [V2, VP] at v1
+  rw [V2, PA] at v3
+  rw [VU, ← hp] at rU
+  simp only [inner_add_left, inner_add_right, inner_sub_left, inner_sub_right, real_inner_smul_left, real_inner_smul_right] at o1 o2 o4 v1 v3 rU ap ag
+  have o1' : 0 ≤ ⟪o, p⟫ - ⟪o, o⟫ := nonneg_of_mul_nonneg_right (b := ⟪o, p⟫ - ⟪o, o⟫) (a := a * a) (by linear_combination o1) (mul_pos a0 a0)
+  have o2' : 0 ≤ ⟪o, g⟫ - ⟪o, o⟫ := nonneg_of_mul_nonneg_right (b := ⟪o, g⟫ - ⟪o, o⟫) (a := a * a) (by linear_combination o2) (mul_pos a0 a0)
+  have o4' : 0 ≤ ep * ⟪o, o⟫ - lam * (⟪o, p⟫ - ⟪o, o⟫) - (kap - 1) * (⟪o, g⟫ - ⟪o, o⟫) :=
+    nonneg_of_mul_nonneg_right (a := a) (by linear_combination o4) a0
+  have c1 := real_inner_comm p o
+  have c2 := real_inner_comm g o
+  have c3 := real_inner_comm g p
+  have c4 := real_inner_comm e p
+  have c5 := real_inner_comm g e
+  simp only [← c2] at v1 v3
+  rw [c1] at ap
+  rw [c2] at ag
+  have v1' : 0 ≤ a * (⟪o, p⟫ - ⟪o, o⟫) + de * (⟪p, g⟫ - ⟪o, g⟫) := by
+    have h : 0 ≤ a * (a * (⟪o, p⟫ - ⟪o, o⟫) + de * (⟪p, g⟫ - ⟪o, g⟫)) := by
+      simp only [← c3] at v1
+      linear_combination v1
+    exact nonneg_of_mul_nonneg_right h a0
+  -- the heights
+  obtain ⟨X, hX⟩ : ∃ X, X * ⟪g, g⟫ = ⟪p, g⟫ := ⟨_, div_mul_cancel₀ _ gg.ne'⟩
+  obtain ⟨Z, hZ⟩ : ∃ Z, Z * ⟪g, g⟫ = ⟪o, g⟫ := ⟨_, div_mul_cancel₀ _ gg.ne'⟩
+  obtain ⟨S, hS⟩ : ∃ S, S * ⟪g, g⟫ = ⟪e, g⟫ := ⟨_, div_mul_cancel₀ _ gg.ne'⟩
+  obtain ⟨-, -, XZ, Z0, S1, Ss, MS⟩ := ApexEdgeHeights.heights (H := H) (s0 := s0) (s1 := s1) W ⟨hA, hH, es, s10, n0, v, K⟩ hL (X := X) (Z := Z) (S := S) (by rw [← hp, ← hg]; exact hX.symm) (by rw [← ho, ← hg]; exact hZ.symm)
+    (by rw [← he, ← hg]; exact hS.symm)
+  rw [← he, ← hp, ← hg, ← hX, ← c4] at MS
+  have q : ∀ v : ℝ, ∃ z : ℝ, v = z * ⟪x 6 - x 3, x 6 - x 3⟫ := fun v => ⟨_, (div_mul_cancel₀ v (hg ▸ gg.ne')).symm⟩
+  obtain ⟨M, hM⟩ := q ⟪x 5 - x 3, x 4 - x 3⟫
+  obtain ⟨Y, hY⟩ := q ⟪x 4 - x 3, x 4 - x 3⟫
+  obtain ⟨P, hP⟩ := q ⟪x 5 - x 3, x 5 - x 3⟫
+  have hX' : ⟪x 5 - x 3, x 6 - x 3⟫ = X * ⟪x 6 - x 3, x 6 - x 3⟫ := by rw [← hp, ← hg]; exact hX.symm
+  have hS' : ⟪x 4 - x 3, x 6 - x 3⟫ = S * ⟪x 6 - x 3, x 6 - x 3⟫ := by rw [← he, ← hg]; exact hS.symm
+  obtain ⟨-, -, -, -, -, -, YM, MS', tP, -⟩ := ShortHeights.lengths C s10 n0 sR km Jc bJ fd hA hH hL hX' hS' hM hY hP
+  obtain ⟨r2, r3, -⟩ := ShortHeights.shortEdgeRows C er s10 n0 sR km Jc bJ fd hL hX' hS' hM hY hP
+  have row := shortRow b0 s10 (one_pos.trans R1) p0 sR YM MS' r2 r3
+  have oo0 : 0 < ⟪o, o⟫ := by
+    refine real_inner_self_pos.2 fun h => ?_
+    rw [h, inner_zero_left] at hZ
+    exact (mul_pos Z0 gg).ne' hZ
+  have ae : ⟪a • o, e⟫ = ⟪p - b • e + m • g, e⟫ := by rw [ao]
+  have aoo : ⟪a • o, o⟫ = ⟪p - b • e + m • g, o⟫ := by rw [ao]
+  have n : ∀ t : ℝ, t = t / ⟪g, g⟫ * ⟪g, g⟫ := fun t => (div_mul_cancel₀ _ gg.ne').symm
+  refine contradiction (oo := ⟪o, o⟫ / ⟪g, g⟫) (op := ⟪o, p⟫ / ⟪g, g⟫) (pp := ⟪p, p⟫ / ⟪g, g⟫) (M := M) (Y := Y) (X := X) (Z := Z) (S := S)
+    a1 b0 s10 (one_pos.trans R1) (div_pos oo0 gg) Ss ell0 kap1 de0 XZ Z0 S1 MS' YM ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ row key
+  · have e : ⟪p, p⟫ / ⟪g, g⟫ = P := by
+      rw [show ⟪p, p⟫ = P * ⟪g, g⟫ by rw [hp, hg]; exact hP, mul_div_cancel_right₀ _ gg.ne']
+    rw [e]; exact tP
+  · have eY : ⟪e, e⟫ = Y * ⟪g, g⟫ := by rw [he, hg]; exact hY
+    have eM : ⟪p, e⟫ = M * ⟪g, g⟫ := by rw [hp, he, hg]; exact hM
+    simp only [inner_add_left, inner_sub_left, real_inner_smul_left] at ae aoo
+    have c6 := real_inner_comm e o
+    have c7 := real_inner_comm e g
+    have c8 := real_inner_comm g o
+    have c9 := real_inner_comm p o
+    refine mul_right_cancel₀ gg.ne' ?_
+    have e1 : (b * M + m * (b * S) - a * (⟪o, p⟫ / ⟪g, g⟫ + m * Z - a * (⟪o, o⟫ / ⟪g, g⟫))) * ⟪g, g⟫
+        = b * (M * ⟪g, g⟫) + m * (b * (S * ⟪g, g⟫)) - a * (⟪o, p⟫ + m * (Z * ⟪g, g⟫) - a * ⟪o, o⟫) := by
+      field_simp
+    rw [e1, hS, hZ, ← eM, show b * b * Y * ⟪g, g⟫ = b * b * ⟪e, e⟫ by rw [eY]; ring]
+    linear_combination b * ae - a * aoo + b * m * c7 - a * b * c6 + a * m * c8 + a * c9
+  · refine mul_right_cancel₀ gg.ne' ?_
+    linear_combination b * hS - hX + a * hZ + ag + a * c2
+  · refine mul_right_cancel₀ gg.ne' ?_
+    have eM : ⟪p, e⟫ = M * ⟪g, g⟫ := by rw [hp, he, hg]; exact hM
+    have e2 : (⟪p, p⟫ / ⟪g, g⟫ + m * X - a * (⟪o, p⟫ / ⟪g, g⟫)) * ⟪g, g⟫ = ⟪p, p⟫ + m * ⟪p, g⟫ - a * ⟪o, p⟫ := by
+      rw [sub_mul, add_mul, mul_assoc m, hX, mul_assoc a, ← n, ← n]
+    rw [e2, mul_assoc, ← eM]
+    simp only [← c4, ← c3] at ap
+    linear_combination ap + a * c1
+  all_goals refine le_of_mul_le_mul_right ?_ gg
+  · rw [zero_mul, sub_mul, ← n, ← n]; exact o1'
+  · rw [zero_mul, sub_mul, ← n, hZ]; exact o2'
+  · have e1 : (ep * (⟪o, o⟫ / ⟪g, g⟫) - lam * (⟪o, p⟫ / ⟪g, g⟫ - ⟪o, o⟫ / ⟪g, g⟫) - (kap - 1) * (Z - ⟪o, o⟫ / ⟪g, g⟫)) * ⟪g, g⟫
+        = ep * ⟪o, o⟫ - lam * (⟪o, p⟫ - ⟪o, o⟫) - (kap - 1) * (⟪o, g⟫ - ⟪o, o⟫) := by
+      rw [← hZ]; field_simp
+    rw [zero_mul, e1]; exact o4'
+  · have e1 : (a * (⟪o, p⟫ / ⟪g, g⟫ - ⟪o, o⟫ / ⟪g, g⟫) + de * (X - Z)) * ⟪g, g⟫ = a * (⟪o, p⟫ - ⟪o, o⟫) + de * (⟪p, g⟫ - ⟪o, g⟫) := by
+      rw [← hX, ← hZ]; field_simp
+    rw [zero_mul, e1]; exact v1'
+  · have e1 : (a * (1 - lam) * (⟪o, p⟫ / ⟪g, g⟫ - ⟪o, o⟫ / ⟪g, g⟫) - a * kap * (Z - ⟪o, o⟫ / ⟪g, g⟫) + a * ep * (⟪o, o⟫ / ⟪g, g⟫)
+          + de * (1 - lam) * (X - Z) - de * kap * (1 - Z) + de * ep * Z) * ⟪g, g⟫
+        = a * (1 - lam) * (⟪o, p⟫ - ⟪o, o⟫) - a * kap * (⟪o, g⟫ - ⟪o, o⟫) + a * ep * ⟪o, o⟫
+          + de * (1 - lam) * (⟪p, g⟫ - ⟪o, g⟫) - de * kap * (⟪g, g⟫ - ⟪o, g⟫) + de * ep * ⟪o, g⟫ := by
+      rw [← hX, ← hZ]; field_simp
+    rw [zero_mul, e1]
+    simp only [← c3] at v3
+    linear_combination v3
+  · have e1 : a * (⟪o, p⟫ / ⟪g, g⟫) * ⟪g, g⟫ = a * ⟪o, p⟫ := by rw [mul_assoc, ← n]
+    have e2 : (1 + ell) * (⟪p, p⟫ / ⟪g, g⟫) * ⟪g, g⟫ = (1 + ell) * ⟪p, p⟫ := by rw [mul_assoc, ← n]
+    rw [e1, e2]; linear_combination rU
+
+/-- The signs of the letters. -/
+theorem signs {ell ep : ℝ} (W : Ring x U V a b m i d f J c k) (es : s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k) (hR : (1 - i) * R = f - d * s1)
+    (K : 0 < b * (1 - i) - d * (a - 1)) (hl : ell * (c + k - 1) = (b - m) * J) (er : p * (b * (1 - i)) = d) (ck : 1 < c + k) (mb : m ≤ b)
+    (uR : R * ell + b * s1 < m)
+    (hep : ep * b = c * (a - 1 - m) - b * (J + k - 1)) (ep1 : 0 < ep) : 1 < a ∧ 0 < b ∧ 0 < m ∧ 1 < R ∧ 0 ≤ ell ∧ 0 < p := by
+  obtain ⟨-, b0, m0, -, i0, -, -, -⟩ := W.pos
+  have J0 : 0 < J := i0.trans W.iJ
+  have i1 : i < 1 := W.iJ.trans W.J1
+  have ell0 : 0 ≤ ell := nonneg_of_mul_nonneg_left (hl ▸ mul_nonneg (sub_nonneg.2 mb) J0.le) (by linarith)
+  have C : SweepThroughAFace.Core x U V a b m i d f J c k s1 R := ShortHeights.core W es hR (by linarith) (by
+    have := mul_pos ep1 b0
+    linarith)
+  obtain ⟨R1, an, -⟩ := C.values
+  have n0 : b * s1 < m := by
+    have := mul_nonneg (one_pos.trans R1).le ell0
+    linarith
+  exact ⟨by linarith, b0, m0, R1, ell0, pos_of_mul_pos_left (er.symm ▸ C.d0) (mul_pos b0 (sub_pos.2 i1)).le⟩
+
+/-- The third and the fifth inequality give a lower bound for `v`. -/
+theorem slope {a t ell R q sig l n v : ℝ} (a0 : 0 < a) (t0 : 0 < t) (ell0 : 0 ≤ ell) (R0 : 0 < R) (q0 : 0 ≤ q) (s1 : sig < 1) (v0 : 0 ≤ v)
+    (h3 : (1 + ell) * (1 - l) * (n - v) ≤ a * ell * (1 + q - sig))
+    (h5 : t * a * (1 + q - sig) ≤ (1 + ell) * R * (t + v) * (1 - l)) : t * (n - v) ≤ R * ell * (t + v) := by
+  have Q : 0 < 1 + q - sig := by linarith
+  have e1 : 0 < 1 + ell := by linarith
+  have L : 0 < 1 - l := pos_of_mul_pos_right ((mul_pos (mul_pos t0 a0) Q).trans_le h5) (mul_nonneg (mul_nonneg e1.le R0.le) (add_nonneg t0.le v0))
+  have h1 := mul_le_mul_of_nonneg_left h3 (mul_pos t0 a0).le
+  have h2 := mul_le_mul_of_nonneg_left h5 (mul_nonneg a0.le ell0)
+  refine le_of_mul_le_mul_left ?_ (mul_pos (mul_pos a0 e1) L)
+  linarith
+
+end OutlinesAndShortEdge
+
+open OutlinesAndShortEdge in
+theorem bipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert : BipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert := by
+  intro x U V a b m i d f J c k s1 R H s0 p u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hm hA hB c0 d0 iJ J1 es hR hH1 hH2 er s10 n0 sR km Jc bJ K last fd test A
+  have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨u0, u1, u2, u3, u4, v0, v1, v2, v3, v4, hm, hA, hB, c0, d0, iJ, J1⟩
+  exact quadratic (ShortHeights.core (W.map A) es hR K last) er s10 n0 sR km Jc bJ fd hH1 hH2 test
+
+open OutlinesAndShortEdge in
+theorem bipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert : BipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert := by
+  intro x U V a b m i d f J c k s1 R H s0 ell I ep lam kap de p u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hm hA hB c0 d0 iJ J1 es hR hH1 hH2 hl hI hep hlam hkap hde er
+    s10 K ck mb uR z4m z4z w0 ep0 sR km Jc bJ fd key A
+  have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨u0, u1, u2, u3, u4, v0, v1, v2, v3, v4, hm, hA, hB, c0, d0, iJ, J1⟩
+  exact rupert (W.map A) es hR hH1 hH2 hl hI hep hlam hkap hde er s10 K ck mb uR z4m z4z w0 ep0 sR km Jc bJ fd key
+
+open OutlinesAndShortEdge in
+theorem bipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert : BipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert := by
+  intro x U V a b m i d f J c k s1 R H s0 ell I ep lam kap de p u0 u1 u2 u3 u4 v0 v1 v2 v3 v4 hm hA hB c0 d0 iJ J1 es hR hH1 hH2 hl hI hep hlam hkap hde er
+    s10 K ck mb uR z4m z4z w0 ep0 sR km Jc bJ fd test A
+  have W : StoppedWall.Ring x U V a b m i d f J c k := ⟨u0, u1, u2, u3, u4, v0, v1, v2, v3, v4, hm, hA, hB, c0, d0, iJ, J1⟩
+  obtain ⟨a1, b0, m0, R1, ell0, p0⟩ := signs (W.map A) es hR K hl er ck mb uR hep ep0
+  have R0 : 0 < R := one_pos.trans R1
+  have t0 : 0 < b * s1 := mul_pos b0 s10
+  refine rupert (W.map A) es hR hH1 hH2 hl hI hep hlam hkap hde er s10 K ck mb uR z4m z4z w0 ep0 sR km Jc bJ fd ?_
+  intro q l sig v X W' _ q0 _ sg1 l0 _ v0 vz vn hx _ _ h3 _ h5 row
+  have low := slope (one_pos.trans a1) t0 ell0 R0 q0 sg1 v0 h3 h5
+  exact no_point b0 m0 t0 sR p0 v0 (sub_pos.2 a1) (below (sub_pos.2 a1) l0 vn hx) row (test v v0 vz vn low)
+
+end MinimalityExtra

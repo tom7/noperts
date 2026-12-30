@@ -17237,4 +17237,171 @@ def TricappedWithASweepAtTheLevelOfTwoCornersIsLocallyRupert : Prop :=
 
 end TricappedSweepAtTheLevelOfTwoCorners
 
+/-- **Two outlines, the heights along an apex edge, and one polynomial.** The vertices `x 0, …, x 6` are `A B C D E P Q`, with faces `{i, i + 1, 5}` (outer normals `U i`)
+and `{i, i + 1, 6}` (outer normals `V i`), and `x 5 = a x 2 + b x 4 - m x 6`, `x 0 = J x 5 + c x 4 + k x 6`, `x 1 = i x 5 - d x 4 + f x 6` taken from `x 3`.
+`s₁`, `R` are the slopes of the face `ABP`, `H`, `s₀` of the face `ABQ`, `ell = (b - m) J / (c + k - 1)` and `I = (1 - c - k) / J`. Put
+`ε = c (a - 1 - m) / b - (J + k - 1)`, `lam = J + c / b`, `kap = k + m c / b`, `δ = b - m - I`, and for numbers `q`, `l` define `W` by
+`δ kap W = (a + δ) ε + (1 - lam) (a q - δ l)`. Suppose that
+
+`a ell (1 + q) (1 + W) < (1 + ell) (a - 1 + l) (1 - l)`
+
+for all `q`, `l` with `0 ≤ q`, `lam q ≤ ε`, `0 ≤ l`, `δ l ≤ a q` and `a - 1 + l ≤ (m - b s₁) (1 + W)`. This is a condition on the shape alone. Then every image of
+the solid under a linear bijection is locally Rupert.
+
+Why: Suppose that the solid is not locally Rupert, and let `o = C - D`. Normalise the metric by `g·g = 1`, let `Z = o·g`, `X = p·g`, and put `q = o·(p - o) / Z`,
+`l = (Z - X) / Z`, `w = (1 - Z) / Z`. Three views give comparisons of heights:
+in the view `ell p + b e - m g` (outline `A E D P`) `P` is at least as high as `D`;
+in the view `a o` (outline `A P C Q`) `P` and `Q` are at least as high as `C` and `A`;
+in the view `a o + δ g` (outline `A P C Q`) `P` is at least as high as `C` and `A`.
+The heights along the edge `D Q` (`ApexEdgeHeights.heights`) say that `0 ≤ X ≤ Z`, that `0 < Z`, that the height `S` of `E` is at least `s₁` and that `p·e ≤ S X`.
+The rows of the view `a o` give `0 ≤ q` and `lam q ≤ ε`; the height `0 ≤ l`; the second view `δ l ≤ a q` and `w ≤ W`; `S ≥ s₁` gives
+`a - 1 + l ≤ (m - b s₁) (1 + w)`; and the first view with `p·e ≤ S X` gives `(1 + ell) (a - 1 + l) (1 - l) ≤ a ell (1 + q) (1 + w)`. As `w ≤ W`, the
+point `(q, l)` is in the region and violates the inequality. -/
+def BipyramidWithAPositivePolynomialAtAnApexEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R H s0 ell I ep lam kap de : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → (1 - i) * R = f - d * s1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → ell * (c + k - 1) = (b - m) * J → I * J = 1 - c - k →
+    ep * b = c * (a - 1 - m) - b * (J + k - 1) → lam * b = J * b + c → kap * b = k * b + m * c → de = b - m - I →
+    0 < s1 → 1 - f - i * (a - m) < (i * b - d) * s1 → 0 < b * (1 - i) - d * (a - 1) →
+    1 < c + k → m ≤ b → R * ell + b * s1 < m →
+    k * (1 - b) + (1 - J - c) * m < 0 → k * (1 - b) + (1 - J - c) * (b - I) < 0 → b * s0 < H + m → 0 ≤ ep →
+    (∀ q l W : ℝ, de * kap * W = (a + de) * ep + (1 - lam) * (a * q - de * l) → 0 ≤ q → lam * q ≤ ep → 0 ≤ l → de * l ≤ a * q →
+      a - 1 + l ≤ (m - b * s1) * (1 + W) → a * ell * (1 + q) * (1 + W) < (1 + ell) * (a - 1 + l) * (1 - l)) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A (x j))
+
+/-- **The same with two inequalities.** The solid and the letters of `BipyramidWithAPositivePolynomialAtAnApexEdgeIsLocallyRupert`, with `lam ≤ 1`. Put `e₀ = ε / lam`,
+`w₀ = (a + δ) ε / (δ kap)` and `w₁ = (1 - lam) a / (δ kap)`. If
+
+`a ell (1 + e₀) (1 + w₀ + w₁ e₀) < (1 + ell) (a - 1)` and `a ell (1 + e₀) (1 + w₀) < (1 + ell) (a - 1 + a e₀ / δ) (1 - a e₀ / δ)`,
+
+then every image of the solid under a linear bijection is locally Rupert.
+
+Why: The polynomial condition holds on the triangle `0 ≤ q ≤ e₀`, `0 ≤ l ≤ a q / δ`. It is concave in `l`; on the side `l = 0` it decreases in `q`, and on the side
+`δ l = a q`, where `W = w₀`, it is concave in `q`. -/
+def BipyramidWithTwoQuadraticInequalitiesAtAnApexEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R H s0 ell I ep lam kap de e0 w0 w1 : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → (1 - i) * R = f - d * s1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → ell * (c + k - 1) = (b - m) * J → I * J = 1 - c - k →
+    ep * b = c * (a - 1 - m) - b * (J + k - 1) → lam * b = J * b + c → kap * b = k * b + m * c → de = b - m - I →
+    0 < s1 → 1 - f - i * (a - m) < (i * b - d) * s1 → 0 < b * (1 - i) - d * (a - 1) →
+    1 < c + k → m ≤ b → R * ell + b * s1 < m →
+    k * (1 - b) + (1 - J - c) * m < 0 → k * (1 - b) + (1 - J - c) * (b - I) < 0 → b * s0 < H + m → 0 ≤ ep →
+    lam ≤ 1 → lam * e0 = ep → de * kap * w0 = (a + de) * ep → de * kap * w1 = (1 - lam) * a →
+    a * ell * (1 + e0) * (1 + w0 + w1 * e0) < (1 + ell) * (a - 1) →
+    a * ell * (1 + e0) * (1 + w0) < (1 + ell) * (a - 1 + a * e0 / de) * (1 - a * e0 / de) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A (x j))
+
+/-- **A quadratic test at the short edge.** The vertices `x 0, …, x 6` are `A B C D E P Q`, with faces `{i, i + 1, 5}` (outer normals `U i`) and `{i, i + 1, 6}`
+(outer normals `V i`), and `x 5 = a x 2 + b x 4 - m x 6`, `x 0 = J x 5 + c x 4 + k x 6`, `x 1 = i x 5 - d x 4 + f x 6` taken from `x 3`. `s₁`, `R` are the slopes of
+the face `ABP`, `H`, `s₀` of the face `ABQ`, and `p = d / (b (1 - i))`. Put `t = b s₁` and `n = m - t`. Suppose that for every `v` in `[0, b (s₀ - s₁)]`
+
+`(R - t) (t + v) ((1 + p b) (n - v) - (a - 1) (R + p t)) < t m ((a - 1) (R - p v) - (n - v))`.
+
+Then every image of the solid under a linear bijection is locally Rupert.
+
+Why: Suppose that the solid is not locally Rupert, and normalise the metric by `g·g = 1`. Let `X = p·g`, `S = e·g` and `v = b S - t`. The heights along the edge `D Q`
+say that `s₁ ≤ S ≤ s₀`, so `v` is in the interval, that `(a - 1) X ≤ n - v`, and that `e·e ≤ p·e ≤ S X`. Two rows at the short edge, with these comparisons, give
+`t m (R - p v - X) ≤ (R - t) (t + v) ((1 + p b) X - (R + p t))`. With `(a - 1) X ≤ n - v` this contradicts the inequality at `v`. -/
+def BipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R H s0 p : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → (1 - i) * R = f - d * s1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → p * (b * (1 - i)) = d →
+    0 < s1 → b * s1 < m → b * s1 ≤ R → J * m < k → 1 ≤ J + c → 1 ≤ b * J + c → d * (a - 1) < b * (1 - i) →
+    b * (J + c + k - 1) < c * (a - 1 + b - m) → (1 - i) * (1 - c - k) < J * (f - d) →
+    (∀ v : ℝ, 0 ≤ v → v ≤ b * (s0 - s1) →
+      (R - b * s1) * (b * s1 + v) * ((1 + p * b) * (m - b * s1 - v) - (a - 1) * (R + p * (b * s1))) <
+        b * s1 * m * ((a - 1) * (R - p * v) - (m - b * s1 - v))) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A (x j))
+
+/-- **Two outlines and the short edge at the same metric, with the length of the side `CD`.** The vertices `x 0, …, x 6` are `A B C D E P Q`: the pentagon `ABCDE` and
+the apices `P`, `Q`, with faces `{i, i + 1, 5}` (outer normals `U i`) and `{i, i + 1, 6}` (outer normals `V i`). The positions are `x 5 = a x 2 + b x 4 - m x 6`,
+`x 0 = J x 5 + c x 4 + k x 6`, `x 1 = i x 5 - d x 4 + f x 6`, all taken from `x 3`. `s₁`, `R` are the slopes of the face `ABP`, `H`, `s₀` those of the face `ABQ`,
+`ell = (b - m) J / (c + k - 1)`, `I = (1 - c - k) / J`, `ε = c (a - 1 - m) / b - (J + k - 1)`, `lam = J + c / b`, `kap = k + m c / b`, `δ = b - m - I`,
+and `p = d / (b (1 - i))`. Put `t = b s₁` and `n = m - t`, and define `W` by `δ kap W = (a + δ) ε + (1 - lam) (a q - δ l) - a (ε + kap) σ`.
+Suppose that there are no numbers `q`, `l`, `σ`, `v`, `X` with `0 ≤ q`, `0 ≤ σ < 1`, `0 ≤ l`, `δ l ≤ a q`, `0 ≤ v ≤ b (s₀ - s₁)`, `v < n`,
+`X (a - 1 + l) = (1 - l) (n - v)` and
+
+* `lam q + (ε + kap - 1) σ ≤ ε`,
+* `a - 1 + l ≤ (n - v) (1 + W)`,
+* `(1 + ell) (1 - l) (n - v) ≤ a ell (1 + q - σ)`,
+* if `1 ≤ b`: `(t + v) (m (a - 1 + l) - (b - 1) (1 - l) (n - v)) ≤ a (q + (a - 1) σ - (a - 1 - m)) (n - v)`,
+* `t a (1 + q - σ) ≤ (1 + ell) R (t + v) (1 - l)`,
+* `t m (R - p v - X) ≤ (R - t) (t + v) ((1 + p b) X - (R + p t))`.
+
+This is a condition on the shape alone. Then every image of the solid under a linear bijection is locally Rupert.
+
+Why: Suppose that the solid is not locally Rupert. Take `D` as origin, `p = P - D`, `e = E - D`, `g = Q - D`, `o = C - D`, and normalise the metric by `g·g = 1`. Let
+`Z = o·g`, `X = p·g`, `S = e·g`, `M = p·e`, `Y = e·e`, and put `q = o·(p - o) / Z` (how much higher `P` is than `C` in the view `o`), `σ = o·(g - o) / Z` (the same for
+`Q`; so `o·o = (1 - σ) Z` is the length of the side `CD`), `l = (Z - X) / Z`, `v = b S - t` and `w = (1 - Z) / Z`. The heights along the edge `D Q` say that
+`0 ≤ X ≤ Z`, `0 < Z`, `s₁ ≤ S ≤ s₀` and `M ≤ S X`; those at the short edge say that `Y ≤ M` and `(t / R) p·p ≤ b M`. From `b S = X + m - a Z` one gets
+`a - 1 + l = (n - v) (1 + w)`, so `v < n` and `X (a - 1 + l) = (1 - l) (n - v)`. Three views give comparisons of heights:
+in the view `ell p + b e - m g` (outline `A E D P`) `P` is at least as high as `D`, so `a o·p ≤ (1 + ell) p·p`;
+in the view `a o` (outline `A P C Q`) `P` and `Q` are at least as high as `C` and `A`;
+in the view `a o + δ g` (outline `A P C Q`) `P` is at least as high as `C` and `A`.
+The rows of the view `a o` give `0 ≤ q`, `0 ≤ σ` and the first inequality (`Q` above `A`), and `o ≠ 0` gives `σ < 1`; the second view gives `δ l ≤ a q` and `w ≤ W`,
+hence the second inequality. The first view with `M ≤ S X` gives the third. The fourth is `Y ≤ M`, written with `b e = p + m g - a o`, and `M ≤ S X`. The fifth is the
+first view with `(t / R) p·p ≤ b M` and `M ≤ S X`. The sixth comes from two rows at the short edge, with `Y ≤ M ≤ S X`. -/
+def BipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R H s0 ell I ep lam kap de p : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → (1 - i) * R = f - d * s1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → ell * (c + k - 1) = (b - m) * J → I * J = 1 - c - k →
+    ep * b = c * (a - 1 - m) - b * (J + k - 1) → lam * b = J * b + c → kap * b = k * b + m * c → de = b - m - I → p * (b * (1 - i)) = d →
+    0 < s1 → 0 < b * (1 - i) - d * (a - 1) →
+    1 < c + k → m ≤ b → R * ell + b * s1 < m →
+    k * (1 - b) + (1 - J - c) * m < 0 → k * (1 - b) + (1 - J - c) * (b - I) < 0 → b * s0 < H + m → 0 < ep →
+    b * s1 ≤ R → J * m < k → 1 ≤ J + c → 1 ≤ b * J + c → (1 - i) * (1 - c - k) < J * (f - d) →
+    (∀ q l sig v X W : ℝ, de * kap * W = (a + de) * ep + (1 - lam) * (a * q - de * l) - a * (ep + kap) * sig →
+      0 ≤ q → 0 ≤ sig → sig < 1 → 0 ≤ l → de * l ≤ a * q → 0 ≤ v → v ≤ b * (s0 - s1) → v < m - b * s1 → X * (a - 1 + l) = (1 - l) * (m - b * s1 - v) →
+      lam * q + (ep + kap - 1) * sig ≤ ep →
+      a - 1 + l ≤ (m - b * s1 - v) * (1 + W) →
+      (1 + ell) * (1 - l) * (m - b * s1 - v) ≤ a * ell * (1 + q - sig) →
+      (1 ≤ b → (b * s1 + v) * (m * (a - 1 + l) - (b - 1) * (1 - l) * (m - b * s1 - v)) ≤ a * (q + (a - 1) * sig - (a - 1 - m)) * (m - b * s1 - v)) →
+      b * s1 * a * (1 + q - sig) ≤ (1 + ell) * R * (b * s1 + v) * (1 - l) →
+      b * s1 * m * (R - p * v - X) ≤ (R - b * s1) * (b * s1 + v) * ((1 + p * b) * X - (R + p * (b * s1))) → False) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A (x j))
+
+/-- **A quadratic test at the short edge, only beyond a lower bound.** The solid, the letters and the other hypotheses of
+`BipyramidWithNoMetricForTwoOutlinesTheShortEdgeAndASideIsLocallyRupert`. Put `t = b s₁`, `n = m - t`. Suppose that the inequality of
+`BipyramidWithANegativeQuadraticAtAShortEdgeIsLocallyRupert` holds for every `v` in `[0, b (s₀ - s₁)]` with `v < n` and `t (n - v) ≤ R ell (t + v)`:
+
+`(R - t) (t + v) ((1 + p b) (n - v) - (a - 1) (R + p t)) < t m ((a - 1) (R - p v) - (n - v))`.
+
+Then every image of the solid under a linear bijection is locally Rupert.
+
+Why: In the conditions of the theorem cited, the third and the fifth inequality give `t (n - v) ≤ R ell (t + v)` (multiply them and cancel `(1 + q - σ) (1 - l)`), and
+`(a - 1) X ≤ n - v`, so the quadratic test excludes the sixth. -/
+def BipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (a b m i d f J c k s1 R H s0 ell I ep lam kap de p : ℝ),
+    IsOuterNormal x {0, 1, 5} (U 0) → IsOuterNormal x {1, 2, 5} (U 1) → IsOuterNormal x {2, 3, 5} (U 2) → IsOuterNormal x {3, 4, 5} (U 3) → IsOuterNormal x {0, 4, 5} (U 4) →
+    IsOuterNormal x {0, 1, 6} (V 0) → IsOuterNormal x {1, 2, 6} (V 1) → IsOuterNormal x {2, 3, 6} (V 2) → IsOuterNormal x {3, 4, 6} (V 3) → IsOuterNormal x {0, 4, 6} (V 4) →
+    x 5 - x 3 = a • (x 2 - x 3) + b • (x 4 - x 3) - m • (x 6 - x 3) → x 0 - x 3 = J • (x 5 - x 3) + c • (x 4 - x 3) + k • (x 6 - x 3) →
+    x 1 - x 3 = i • (x 5 - x 3) - d • (x 4 - x 3) + f • (x 6 - x 3) → 0 < c → 0 < d → i < J → J < 1 →
+    s1 * (c * (1 - i) + d * (1 - J)) = (1 - J) * f - (1 - i) * k → (1 - i) * R = f - d * s1 →
+    J * H + c * s0 + k = 1 → i * H - d * s0 + f = 1 → ell * (c + k - 1) = (b - m) * J → I * J = 1 - c - k →
+    ep * b = c * (a - 1 - m) - b * (J + k - 1) → lam * b = J * b + c → kap * b = k * b + m * c → de = b - m - I → p * (b * (1 - i)) = d →
+    0 < s1 → 0 < b * (1 - i) - d * (a - 1) →
+    1 < c + k → m ≤ b → R * ell + b * s1 < m →
+    k * (1 - b) + (1 - J - c) * m < 0 → k * (1 - b) + (1 - J - c) * (b - I) < 0 → b * s0 < H + m → 0 < ep →
+    b * s1 ≤ R → J * m < k → 1 ≤ J + c → 1 ≤ b * J + c → (1 - i) * (1 - c - k) < J * (f - d) →
+    (∀ v : ℝ, 0 ≤ v → v ≤ b * (s0 - s1) → v < m - b * s1 → b * s1 * (m - b * s1 - v) ≤ R * ell * (b * s1 + v) →
+      (R - b * s1) * (b * s1 + v) * ((1 + p * b) * (m - b * s1 - v) - (a - 1) * (R + p * (b * s1))) <
+        b * s1 * m * ((a - 1) * (R - p * v) - (m - b * s1 - v))) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A (x j))
+
 end MinimalityExtra
