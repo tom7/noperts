@@ -537,6 +537,10 @@ public import MinimalityExtra.BipyramidWithOutlinesAndAShortEdgeExamples
 public import MinimalityExtra.BipyramidWithTwoRowsAtAFaceView
 public import MinimalityExtra.TricappedLongerSweep
 public import MinimalityExtra.TricappedChordRow
+public import MinimalityExtra.TricappedMasterRows
+public import MinimalityExtra.TricappedPastTheWalls
+public import MinimalityExtra.TricappedReverseSweep
+public import MinimalityExtra.TricappedSweepThroughTheBands
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -5638,3 +5642,13 @@ example : MinimalityExtra.TricappedWithALongerSweepPastTheWallIsLocallyRupert :=
 example : MinimalityExtra.TricappedWithShortChordBoundsIsRupert := MinimalityExtra.tricappedWithShortChordBoundsIsRupert
 /-- info: 'MinimalityExtra.tricappedWithShortChordBoundsIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithShortChordBoundsIsRupert
+
+-- `TricappedWithAHigherFirstChordIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithAHigherFirstChordIsLocallyRupert := MinimalityExtra.tricappedWithAHigherFirstChordIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithAHigherFirstChordIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithAHigherFirstChordIsLocallyRupert
+
+-- `TricappedWithAShapeCertificateIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithAShapeCertificateIsLocallyRupert := MinimalityExtra.tricappedWithAShapeCertificateIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithAShapeCertificateIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithAShapeCertificateIsLocallyRupert

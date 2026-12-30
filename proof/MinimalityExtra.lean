@@ -17312,6 +17312,50 @@ def TricappedWithShortChordBoundsIsRupert : Prop :=
     (s + t - 1 + 2 * (p - s)) * d₁ + Bmax < (1 / d₁ - D * J * Bmax) / (4 * D * C ^ 2) →
     IsRupert (Finset.univ.image x)
 
+/-- **A sweep through all bands with two corners of the base at the same level.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and
+`6` on `013`, as in `OuterFacesOfTricappedNoperts`. The vertex `0` is the *hub* and `123` is the *base*. The nine numbers of the caps are those of
+`IsCapWithNumbers`. The conditions `1 ≤ d₁`, `1 ≤ d₂`, `1 < d₃`, `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂` say which case and which numbering of the corners we are
+in. Suppose that `b₂₁ < b₃₁`, and that `d₁ = 1` or `b₂₁ (b₁₂ + b₁₃ - d₁) < d₁`. Then the solid is locally Rupert. The condition involves only the numbers of the
+caps, so there is no condition on the lengths and angles of the tetrahedron.
+
+What the two alternatives mean: `d₁ = 1` says that the face `235` is parallel to the edge `01`. The second one says `(b₁₂ + b₁₃ - d₁) / d₁ < 1 / b₂₁`, where the
+left side is the number of the cap `5` which bounds the height of `1` at the end of the turn.
+
+Why: We turn through the views in which the corners `2` and `3` of the base have the same height `Y` over the hub, starting in the plane of the base and going
+on until the face `235` is seen from the side. Let `X` be the height of `1` over these two corners. The ratio `X / Y` only goes down during the turn (by the
+Cauchy-Schwarz inequality; the proof only needs that it changes continuously). The outline changes twice on the way, when a cap comes to or leaves it. Each
+time `X / Y` is between `1 / b₃₁` and `1 / b₂₁`, one of these outlines shows that a small further turn gives a unimodal view. At the start `X / Y` is above both
+numbers, so in a solid which is not locally Rupert it stays at least `1 / b₂₁`. At the end this is impossible: if `d₁ = 1` the turn has passed the second change
+of the outline, after which `X / Y` is at most `1 / b₃₁`; and in the last view another outline gives `X / Y ≤ (b₁₂ + b₁₃ - d₁) / d₁`. -/
+def TricappedWithAHigherFirstChordIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ f ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x f m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ → 1 ≤ d₁ → 1 ≤ d₂ → 1 < d₃ →
+    b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → b₂₁ < b₃₁ → d₁ = 1 ∨ b₂₁ * (b₁₂ + b₁₃ - d₁) < d₁ → IsLocallyRupert (univ.image x)
+
+/-- **A certificate on the shape.** The solid and the nine numbers of the caps are those of `TricappedWithAHigherFirstChordIsLocallyRupert`. The numbers `p`,
+`q`, `r`, `s`, `t`, `h` are quotients of them, written below without division, and `E = p + q - 1`, `c = 1 - s + s r`, `α = min (1 / d₁) (1 - (1 - h) s)`. Let
+`ρ` be any number with `0 ≤ ρ ≤ max (s / d₂) (t / d₃)`, let `w² ≤ 1 - s`, and put `m = (2 - s - 2 w) / (c s)`. Let `0 < κ ≤ 1`, where `κ ≤ λ - (1 - λ) m`
+with `λ = 1 / (d₁ c)` if `1 / d₁ < c`. If `(1 / d₁ - α) (ρ κ + (ρ + 1 / d₁) m) < (ρ - E) κ / d₁`, then the solid is locally Rupert. The condition involves
+only the numbers of the caps, so there is no condition on the lengths and angles of the tetrahedron.
+
+Why: The turn of `TricappedWithAHigherFirstChordIsLocallyRupert` can be made in two ways. In a solid which is not locally Rupert the two together give a lower
+bound for `X / Y` along the whole turn, and at its end another view gives an upper bound. The inequality says that these bounds contradict each other. -/
+def TricappedWithAShapeCertificateIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ p q r s t h ρ w κ : ℝ),
+    (∀ f ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x f m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ → 1 ≤ d₁ → 1 ≤ d₂ → 1 < d₃ →
+    b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ →
+    d₁ * p = b₁₂ → d₁ * q = b₁₃ → d₂ * r = b₂₃ → b₂₁ * s = d₂ → b₃₁ * t = d₃ → b₃₂ * h = d₃ →
+    let E := p + q - 1
+    let c := 1 - s + s * r
+    let α := min (1 / d₁) (1 - (1 - h) * s)
+    let m := (2 - s - 2 * w) / (c * s)
+    0 ≤ ρ → ρ ≤ max (s / d₂) (t / d₃) → w ^ 2 ≤ 1 - s → 0 < κ → κ ≤ 1 → (1 / d₁ < c → κ ≤ 1 / d₁ / c - (1 - 1 / d₁ / c) * m) →
+    (1 / d₁ - α) * (ρ * κ + (ρ + 1 / d₁) * m) < 1 / d₁ * (ρ - E) * κ → IsLocallyRupert (univ.image x)
+
 end TricappedSweepAtTheLevelOfTwoCorners
 
 /-- **Two outlines, the heights along an apex edge, and one polynomial.** The vertices `x 0, …, x 6` are `A B C D E P Q`, with faces `{i, i + 1, 5}` (outer normals `U i`)
