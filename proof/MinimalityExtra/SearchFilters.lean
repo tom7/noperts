@@ -250,4 +250,26 @@ theorem poly_balance_blocks_arc {m d : ℕ}
   rw [hrow_eq (s • a + t • b) i ω τ] at h
   simpa only [hrow_lin s t i] using h
 
+/-- **Hinge counting bound for open `2-4` arcs (Task 15, step 3):**
+Given a finite set `A` of open `2-4` arcs and a finite set `H` of closed
+hinges (`H.card ≤ 6`), if every arc `a ∈ A` is adjacent to at least one hinge
+`h ∈ H` and each hinge `h ∈ H` is adjacent to at most `2` arcs in `A`, then
+`A.card ≤ 12`. -/
+theorem hinge_24_arc_bound {α η : Type*} [DecidableEq α] [DecidableEq η]
+    (A : Finset α) (H : Finset η) (adj : α → η → Prop) [DecidableRel adj]
+    (hH : H.card ≤ 6)
+    (hcover : ∀ a ∈ A, ∃ h ∈ H, adj a h)
+    (hdeg : ∀ h ∈ H, (A.filter (fun a => adj a h)).card ≤ 2) :
+    A.card ≤ 12 := by
+  have hsub : A ⊆ H.biUnion (fun h => A.filter (fun a => adj a h)) := by
+    intro a ha
+    obtain ⟨h, hh, hadj⟩ := hcover a ha
+    exact Finset.mem_biUnion.mpr ⟨h, hh, Finset.mem_filter.mpr ⟨ha, hadj⟩⟩
+  calc A.card
+      ≤ (H.biUnion (fun h => A.filter (fun a => adj a h))).card := Finset.card_le_card hsub
+    _ ≤ ∑ h ∈ H, (A.filter (fun a => adj a h)).card := Finset.card_biUnion_le
+    _ ≤ ∑ _h ∈ H, 2 := Finset.sum_le_sum fun h hh => hdeg h hh
+    _ = H.card * 2 := by simp
+    _ ≤ 12 := by omega
+
 end MinimalityExtra.SearchFilters
