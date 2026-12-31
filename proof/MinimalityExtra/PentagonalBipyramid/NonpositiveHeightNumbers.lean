@@ -33,7 +33,7 @@ structure Shape (a b m i d f J c k q s : ℝ) : Prop where
   hf : f = 1 + i * q + d * s
   di : d < i * b
   P0 : d * m < b * f
-  narrow : b * s + q ≤ m
+  narrow : b * s ≤ m
   delta : b * (J + c + k - 1) < c * (a - 1 + b - m)
   low : J * (f - d) ≤ (1 - i) * (1 - c - k)
 
@@ -62,7 +62,7 @@ theorem Shape.f1 (W : Shape a b m i d f J c k q s) : 1 < f := by
 theorem Shape.sum0 (W : Shape a b m i d f J c k q s) : 0 < J + c + k - 1 := by linarith [W.ck, W.J0]
 
 /-- A lower bound for `a - 1`. -/
-theorem Shape.a_big (W : Shape a b m i d f J c k q s) : c * q + b * (J * (1 + q)) < c * (a - 1) := by
+theorem Shape.a_big (W : Shape a b m i d f J c k q s) : b * (J * (1 + q)) < c * (a - 1) := by
   have h1 := mul_le_mul_of_nonneg_left W.narrow W.c0.le
   have h2 := W.delta
   have e : b * (J + c + k - 1) = b * (J * (1 + q)) + c * b - c * (b * s) := by rw [W.hk]; ring
@@ -71,7 +71,7 @@ theorem Shape.a_big (W : Shape a b m i d f J c k q s) : c * q + b * (J * (1 + q)
 theorem Shape.a1 (W : Shape a b m i d f J c k q s) : 0 < a - 1 := by
   refine pos_of_mul_pos_right (a := c) ?_ W.c0.le
   have := mul_pos W.b0 (mul_pos W.J0 (show 0 < 1 + q by linarith [W.q0]))
-  linarith [W.a_big, mul_nonneg W.c0.le W.q0]
+  linarith [W.a_big]
 
 /-- A lower bound for `J d`. -/
 theorem Shape.Jd (W : Shape a b m i d f J c k q s) : (1 - i) * (c * (1 - s)) + J * (1 + q) ≤ J * d * (1 - s) := by
@@ -89,7 +89,7 @@ theorem Shape.cj (W : Shape a b m i d f J c k q s) : c * (1 - i) < J * d := by
 theorem Shape.K0 (W : Shape a b m i d f J c k q s) : b * (1 - i) - d * (a - 1) < 0 := by
   have h1 := mul_lt_mul_of_pos_left W.a_big W.d0
   have h2 := mul_lt_mul_of_pos_left W.cj W.b0
-  have h3 : 0 ≤ d * (c * q) + d * (b * (J * q)) := add_nonneg (mul_nonneg W.d0.le (mul_nonneg W.c0.le W.q0)) (mul_nonneg W.d0.le (mul_nonneg W.b0.le (mul_nonneg W.J0.le W.q0)))
+  have h3 : 0 ≤ d * (b * (J * q)) := mul_nonneg W.d0.le (mul_nonneg W.b0.le (mul_nonneg W.J0.le W.q0))
   have h9 := mul_pos (mul_pos W.d0 W.b0) W.J0
   have : 0 < c * (d * (a - 1) - b * (1 - i)) := by linarith
   linarith [pos_of_mul_pos_right this W.c0.le]
@@ -108,10 +108,9 @@ theorem Shape.Gu (W : Shape a b m i d f J c k q s) : (1 - i) * (b - m) < (a - 1)
   have h3 := mul_le_mul_of_nonneg_left W.narrow (mul_nonneg W.c0.le W.j0.le)
   have e : b * ((1 - i) * (c + k - 1)) = (1 - i) * (c * (b * (1 - s))) + b * (1 - i) * (J * q) := by rw [W.hk]; ring
   have h4 : 0 ≤ b * (1 - i) * (J * q) := mul_nonneg (mul_pos W.b0 W.j0).le (mul_nonneg W.J0.le W.q0)
-  have h5 : 0 ≤ c * q * (d - f) + b * (J * q) * (d - f) := add_nonneg (mul_nonneg (mul_nonneg W.c0.le W.q0) W.fd.le) (mul_nonneg (mul_nonneg W.b0.le (mul_nonneg W.J0.le W.q0)) W.fd.le)
+  have h5 : 0 ≤ b * (J * q) * (d - f) := mul_nonneg (mul_nonneg W.b0.le (mul_nonneg W.J0.le W.q0)) W.fd.le
   have h7 := mul_pos (mul_pos W.b0 W.J0) W.fd
   have h8 := mul_pos (mul_pos W.b0 W.j0) W.J0
-  have h6 : 0 ≤ c * (1 - i) * q := mul_nonneg (mul_pos W.c0 W.j0).le W.q0
   have : 0 < c * ((a - 1) * (d - f) - (1 - i) * (b - m)) := by linarith
   linarith [pos_of_mul_pos_right this W.c0.le]
 
@@ -138,10 +137,9 @@ theorem Shape.XY (W : Shape a b m i d f J c k q s) :
   have h2 := mul_nonneg (mul_nonneg W.c0.le (sub_nonneg.2 W.narrow)) co.le
   have h3 := mul_nonneg W.b0.le W.slack
   have h4 := mul_nonneg (mul_nonneg W.b0.le (mul_nonneg W.J0.le W.q0)) co.le
-  have h5 := mul_nonneg (mul_nonneg W.c0.le W.q0) co.le
   have e : c * ((-k * (b * (1 - i) - d * (a - 1)) - (1 - J - c) * ((a - 1) * f - m * (1 - i))) - J * (b * f - d * m + ((a - 1) * f - m * (1 - i)))) =
-      (c * (a - 1 + b - m) - b * (J + c + k - 1)) * ((c - 1) * f + k * d) + c * (m - (b * s + q)) * ((c - 1) * (f - 1 + i) + (J + k) * d) +
-        b * (J * (d - f) - (1 - i) * (c + k - 1)) + b * (J * q) * ((c - 1) * (f - 1 + i) + (J + k) * d) + c * q * ((c - 1) * (f - 1 + i) + (J + k) * d) := by
+      (c * (a - 1 + b - m) - b * (J + c + k - 1)) * ((c - 1) * f + k * d) + c * (m - b * s) * ((c - 1) * (f - 1 + i) + (J + k) * d) +
+        b * (J * (d - f) - (1 - i) * (c + k - 1)) + b * (J * q) * ((c - 1) * (f - 1 + i) + (J + k) * d) := by
     rw [W.hk, W.hf]; ring
   have : 0 < c * ((-k * (b * (1 - i) - d * (a - 1)) - (1 - J - c) * ((a - 1) * f - m * (1 - i))) - J * (b * f - d * m + ((a - 1) * f - m * (1 - i)))) := by
     rw [e]; linarith
@@ -172,7 +170,6 @@ theorem Shape.order_of_ge (W : Shape a b m i d f J c k q s) (h : 1 ≤ J + c) : 
   have h1 := mul_lt_mul_of_pos_right W.a_big e0
   have h2 := mul_le_mul_of_nonneg_left c1 W.b0.le
   have h3 := mul_pos (mul_pos W.b0 (sub_pos.2 W.iJ)) S0
-  have h4 := mul_nonneg (mul_nonneg W.c0.le W.q0) e0.le
   have h5 := mul_nonneg (mul_nonneg W.b0.le (mul_nonneg W.J0.le W.q0)) e0.le
   have h6 := mul_pos W.c0 e0
   have h7 := mul_pos W.c0 S0
@@ -201,9 +198,7 @@ theorem Shape.order_of_lt (W : Shape a b m i d f J c k q s) (h : J + c < 1) : a 
   have h1 := mul_lt_mul_of_pos_right W.a_big A0
   have h2 := mul_nonneg W.b0.le A2
   have h3 := mul_le_mul_of_nonneg_left W.narrow (mul_pos W.c0 w0).le
-  have h4 := mul_nonneg (mul_nonneg W.c0.le W.q0) A0.le
   have h5 := mul_nonneg (mul_nonneg W.b0.le (mul_nonneg W.J0.le W.q0)) A0.le
-  have h6 := mul_nonneg (mul_pos W.c0 w0).le W.q0
   have h7 := mul_pos W.c0 W.k0
   have h8 := mul_pos W.c0 A0
   have e : b * (J + c + k - 1 - J * k) + c * (1 - J - c) * (b * s) - c * (b * k) = b * (J * q * (1 - J - c)) := by rw [W.hk]; ring

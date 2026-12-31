@@ -619,10 +619,10 @@ theorem NarrowB.outline (R : N.Ring x U V) (L : N.Label) (A : N.AltB) (mb : N.m 
           N.b * -(N.b * (1 - N.f) + N.d * (N.m - N.a)) * ((1 - N.b) * N.k + N.m * (1 - N.J - N.c)) := by ring
     linarith
 
-/-- **The ring and the quadrilateral** `4 5 1 6`, with `J + c ≤ 1`. -/
+/-- **The ring and the quadrilateral** `4 5 1 6`, with `F v ≤ 1`. -/
 theorem NarrowB.ringQuad (R : N.Ring x U V) (L : N.Label) (K : N.b * (1 - N.i) ≤ N.d * (N.a - 1))
     (v : 1 - N.f < N.i * (N.a - N.m)) (e : N.i + N.f < 1 + N.d) (side : (1 - N.i) * (1 - N.c - N.k) < N.J * (N.f - N.d))
-    (Jc : N.J + N.c ≤ 1) : Loc x := by
+    (Fv : (N.J + N.c - 1) * (N.a * N.i + N.f - N.i * N.m - 1) ≤ N.k * (N.i * N.b - N.d)) : Loc x := by
   have S : Sol x U V := ⟨fun i => by
       fin_cases i
       exacts [rename R.a0 id (by decide), rename R.a1 id (by decide), rename R.a2 id (by decide), rename R.a3 id (by decide),
@@ -639,13 +639,11 @@ theorem NarrowB.ringQuad (R : N.Ring x U V) (L : N.Label) (K : N.b * (1 - N.i) �
   have Q : 0 < N.J * N.d + N.c * N.i := add_pos (mul_pos J0 d0) (mul_pos c0 i0)
   have e0 : N.s0 * (N.J * N.d + N.c * N.i) = N.i * (1 - N.k) - N.J * (1 - N.f) := by linear_combination N.i * L.e1 - N.J * L.e2
   refine bipyramidWithTheRingAndAQuadrilateralIsLocallyRupert x σ N.a N.b N.m N.i N.d N.f N.J N.c N.k R.hm R.hA R.hB R.pos.2.2.2.2.2.2.2 F
-    L.a0 L.b0 L.i0 L.d0 L.f0 J0 c0 L.k0 L.i1 L.J1 ?_ ?_ K (by linarith) side (by linarith) ?_
+    L.a0 L.b0 L.i0 L.d0 L.f0 J0 c0 L.k0 L.i1 L.J1 ?_ ?_ K (by linarith) side (by linarith) (by linarith)
   · linarith [L.es, mul_pos L.s10 D1]
   · rw [← L.es, ← e0]
     have := mul_lt_mul_of_pos_right L.s01 (mul_pos D1 Q)
     linarith
-  · have h1 := mul_nonpos_of_nonpos_of_nonneg (show N.J + N.c - 1 ≤ 0 by linarith) (show 0 ≤ N.a * N.i + N.f - N.i * N.m - 1 by linarith)
-    exact h1.trans (mul_pos L.k0 (by linarith [L.di])).le
 
 /-- **The early wall** at the tie `m = a`, `f = 1`, with `i ≤ d`. -/
 theorem NarrowB.earlyWall (R : N.Ring x U V) (L : N.Label) (A : N.AltB) (mb : N.m < N.b) (ck : N.c + N.k < 1) (a1 : 1 < N.a)
@@ -783,7 +781,9 @@ theorem altB_nonpos (R : N.Ring x U V) (L : N.Label) (A : N.AltB) (mb : N.m < N.
   have D1 : 0 < N.c * (1 - N.i) + N.d * (1 - N.J) := Label.den L
   have side := NarrowB.ring_side b0 L.c0 L.k0 L.i0 L.iJ L.J1 L.di L.e1 L.e2 L.es (L.s10.trans L.s01) s01 H0 H1 L.mb D1
     (by linarith [A.2.1]) z0 W
-  exact NarrowB.ringQuad R L K' v e side Jc
+  refine NarrowB.ringQuad R L K' v e side ?_
+  have h1 := mul_nonpos_of_nonpos_of_nonneg (show N.J + N.c - 1 ≤ 0 by linarith) (show 0 ≤ N.a * N.i + N.f - N.i * N.m - 1 by linarith)
+  exact h1.trans (mul_pos L.k0 (by linarith [L.di])).le
 
 /-- The same from `HasBipyramidNumbers`. -/
 theorem bipyramid_locallyRupert_of_narrow_side {a b m i d f J c k H s0 s1 : ℝ} (h : HasBipyramidNumbers x a b m i d f J c k H s0 s1)

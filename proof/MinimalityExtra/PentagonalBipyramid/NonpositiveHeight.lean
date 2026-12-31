@@ -312,7 +312,7 @@ theorem bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert : BipyramidWithAnA
     s0 := pos_of_mul_pos_right (a := c) (by linarith [mul_nonneg J0.le (neg_nonneg.2 H0)]) c0.le
     hk := by linear_combination e1
     hf := by linear_combination e2
-    narrow := by linarith
+    narrow := front
     delta := by linarith }
   obtain ⟨h, η, S⟩ := W.exists_view
   have e : ⟪V 0, vec x h η⟫ = (H - s0 * h + η) * ⟪V 0, x 6 - x 3⟫ := by rw [inner_vec, g4, g5]; ring
@@ -322,12 +322,12 @@ theorem bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert : BipyramidWithAnA
 
 /-- The conditions on the numbers hold for the two examples; in the first one the face `016` is hidden in the view, in the second one it is visible. -/
 example : ∃ a b m i d f J c k H s0 : ℝ, 0 < c ∧ 0 < d ∧ 0 < k ∧ 0 < i ∧ i < J ∧ J < 1 ∧ d < i * b ∧ d * m < b * f ∧ J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧
-    H < 0 ∧ b * s0 ≤ H + m ∧ b * (J + k - 1) < c * (a - 1 - m) ∧ k < J * m ∧ m ≤ a ∧ J * (f - d) ≤ (1 - i) * (1 - c - k) ∧ J + k < 1 ∧ 1 + m < b + a * (i + f - d) := by
+    H < 0 ∧ b * s0 ≤ m ∧ b * (J + k - 1) < c * (a - 1 - m) ∧ k < J * m ∧ m ≤ a ∧ J * (f - d) ≤ (1 - i) * (1 - c - k) ∧ J + k < 1 ∧ 1 + m < b + a * (i + f - d) := by
   refine ⟨8, 7, 5, 3 / 4, 4, 22 / 7, 9 / 10, 4, 1 / 12, ((1 - 22 / 7) * 4 + (1 - 1 / 12) * 4) / (3 / 4 * 4 + 9 / 10 * 4), (3 / 4 * (1 - 1 / 12) - 9 / 10 * (1 - 22 / 7)) / (3 / 4 * 4 + 9 / 10 * 4), ?_⟩
   norm_num
 
 example : ∃ a b m i d f J c k H s0 : ℝ, 0 < c ∧ 0 < d ∧ 0 < k ∧ 0 < i ∧ i < J ∧ J < 1 ∧ d < i * b ∧ d * m < b * f ∧ J * H + c * s0 + k = 1 ∧ i * H - d * s0 + f = 1 ∧
-    H < 0 ∧ b * s0 ≤ H + m ∧ b * (J + k - 1) < c * (a - 1 - m) ∧ k < J * m ∧ m ≤ a ∧ J * (f - d) ≤ (1 - i) * (1 - c - k) ∧ J + k < 1 ∧ 1 + m < b + a * (i + f - d) := by
+    H < 0 ∧ b * s0 ≤ m ∧ b * (J + k - 1) < c * (a - 1 - m) ∧ k < J * m ∧ m ≤ a ∧ J * (f - d) ≤ (1 - i) * (1 - c - k) ∧ J + k < 1 ∧ 1 + m < b + a * (i + f - d) := by
   refine ⟨3, 11, 7 / 3, 1 / 2, 5, 2, 3 / 4, 5, 1 / 13, ((1 - 2) * 5 + (1 - 1 / 13) * 5) / (1 / 2 * 5 + 3 / 4 * 5), (1 / 2 * (1 - 1 / 13) - 3 / 4 * (1 - 2)) / (1 / 2 * 5 + 3 / 4 * 5), ?_⟩
   norm_num
 

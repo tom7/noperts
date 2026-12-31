@@ -3817,9 +3817,27 @@ theorem J_plane (R : N.Ring x U V) (L : N.Label) (A : N.AltA) (K : N.K ≤ 0) (a
   · linarith [mul_nonneg L.m0.le (neg_nonneg.2 K'), mul_pos L.a0 (sub_pos.2 L.L0)]
   · rw [← eH, ← e0]; linarith [mul_nonneg (sub_nonneg.2 A3) D0.le]
 
-/-- Alternative A, `k ≤ J m`, `f - d > (1 - i) I`. The sign of `K` is not used. -/
-theorem J_signs (R : N.Ring x U V) (L : N.Label) (F : Face015 N x U) (A : N.AltA) (km : N.k ≤ N.J * N.m) (fd : (1 - N.i) * (1 - N.c - N.k) < N.J * (N.f - N.d)) : Loc x := by
-  obtain ⟨A1, A2, A3, A4⟩ := A
+/-- The values of the normal of the face `015`. -/
+theorem face015_of (R : N.Ring x U V) (L : N.Label) : Face015 N x U := by
+  have e := R.ev (U 0)
+  have v0 : 0 < ⟪U 0, x 5 - x 3⟫ := by simpa using face_lt R.a0 3 5
+  rw [face_eq R.a0 0 5, face_eq R.a0 1 5] at e
+  have D : 0 < N.c * (1 - N.i) + N.d * (1 - N.J) := add_pos (mul_pos L.c0 (by linarith [L.iJ, L.J1])) (mul_pos L.d0 (sub_pos.2 L.J1))
+  have e1 : ⟪U 0, x 4 - x 3⟫ = N.s1 * ⟪U 0, x 6 - x 3⟫ := mul_right_cancel₀ D.ne' (by
+    linear_combination (1 - N.J) * e.2.2 - (1 - N.i) * e.2.1 - ⟪U 0, x 6 - x 3⟫ * L.es)
+  have p : (1 - N.J) * ⟪U 0, x 5 - x 3⟫ = (N.c * N.s1 + N.k) * ⟪U 0, x 6 - x 3⟫ := by linear_combination e.2.1 + N.c * e1
+  exact { g := pos_of_mul_pos_right (p ▸ mul_pos (sub_pos.2 L.J1) v0) (add_pos (mul_pos L.c0 L.s10) L.k0).le, e := e1, p := p }
+
+theorem AltA.narrow (L : N.Label) (A : N.AltA) : N.m ≤ N.a - 1 + N.b := by
+  have h1 : 0 < N.J + N.c + N.k - 1 := by linarith [L.R1, mul_pos L.c0 (sub_pos.2 L.s11)]
+  have h2 : 0 < N.c * (N.a - 1 + N.b - N.m) := (mul_pos L.b0 h1).trans A.2.2.2
+  linarith [pos_of_mul_pos_right h2 L.c0.le]
+
+/-- **The pentagon shadow.** `045` is hidden from `3` to `2`, `k ≤ J m`, `f - d > (1 - i) I` and `c (a - 1 - m) ≥ b (J + k - 1)`. Then the solid is
+locally Rupert by `BipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert`. The sign of `K` is not used. -/
+theorem J_pentagonShadow (R : N.Ring x U V) (L : N.Label) (A : (1 - N.b) * N.k + N.m * (1 - N.J - N.c) < 0) (km : N.k ≤ N.J * N.m) (fd : (1 - N.i) * (1 - N.c - N.k) < N.J * (N.f - N.d))
+    (W : N.b * (N.J + N.k - 1) ≤ N.c * (N.a - 1 - N.m)) : Loc x := by
+  have F := face015_of R L
   have J0 : 0 < N.J := L.i0.trans L.iJ
   have e4 := R.ev (U 4)
   have g4 := R.ev (V 4)
@@ -3835,7 +3853,7 @@ theorem J_signs (R : N.Ring x U V) (L : N.Label) (F : Face015 N x U) (A : N.AltA
   refine bipyramidWithAPentagonShadowAlongAnApexEdgeBySignsIsLocallyRupert x U V N.a N.b N.m N.i N.d N.f N.J N.c N.k R.a0 R.a1 R.a2 R.a3 R.a4 R.b0 R.b1 R.b2 R.b3 R.b4 R.hm R.hA R.hB L.c0 L.d0 L.iJ.le L.J1 km
     ?_ ?_ ?_ (.inr ?_) ?_
   · have t : (N.k * N.a) * ⟪U 4, x 2 - x 3⟫ = ⟪U 4, x 5 - x 3⟫ * ((1 - N.b) * N.k + N.m * (1 - N.J - N.c)) := by linear_combination -N.k * e4.1 - N.m * e4.2.1
-    exact neg_of_mul_neg_right (t ▸ mul_neg_of_pos_of_neg w4 A1) (mul_pos L.k0 L.a0).le
+    exact neg_of_mul_neg_right (t ▸ mul_neg_of_pos_of_neg w4 A) (mul_pos L.k0 L.a0).le
   · have t : N.J * ⟪V 4, x 1 - x 5⟫ = ⟪V 4, x 6 - x 3⟫ * (N.J * (N.f - N.d) - (1 - N.i) * (1 - N.c - N.k)) := by
       rw [← sub_sub_sub_cancel_right (x 1) (x 5) (x 3), inner_sub_right]
       linear_combination N.J * g4.2.2 + (1 - N.i) * g4.2.1

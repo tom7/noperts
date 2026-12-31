@@ -91,13 +91,12 @@ theorem of_low (R : N.Ring x U V) (L : N.Label) (mb : N.m < N.b) (Jc : 1 ≤ N.J
   exact bipyramidWithAVisibleFaceAtTheApexVertexIsLocallyRupert x N.a N.b N.m N.i N.d N.f N.J N.c N.k r N.H N.s0 N.s1 G n u v F I
     (faceLetters R L hr hG hu hn hv hF hI) I0 mb mF L.mb z (.inl (apexHeight_pos J0 L.c0 s01 L.e1 ck))
 
-/-- Two views at the vertex `0`: `b s0 > m` and `H + m - b s0 > H (1 - b + m F)`. -/
+/-- Two views at the vertex `0`: `b s0 > m`, `H + m > b s0` and `H + m - b s0 > H (1 - b + m F)`. -/
 theorem of_twoViews (R : N.Ring x U V) (L : N.Label) (K : 0 < N.b * (1 - N.i) - N.d * (N.a - 1)) (H0 : 0 < N.H) (z : N.m < N.b * N.s0) {F : ℝ}
-    (hF : F * N.k = 1 - N.J - N.c) (X0 : 0 ≤ 1 - N.b + N.m * F) (I0 : 0 < 1 - N.c - N.k)
-    (S : N.H * (1 - N.b + N.m * F) < N.H + N.m - N.b * N.s0) : Loc x := by
+    (hF : F * N.k = 1 - N.J - N.c) (I0 : 0 < 1 - N.c - N.k)
+    (S0 : 0 < N.H + N.m - N.b * N.s0) (S : N.H * (1 - N.b + N.m * F) < N.H + N.m - N.b * N.s0) : Loc x := by
   have J0 : 0 < N.J := L.i0.trans L.iJ
   have s01 : N.s0 < 1 := s0_lt_one_of_faces R L
-  have S0 : 0 < N.H + N.m - N.b * N.s0 := lt_of_le_of_lt (mul_nonneg H0.le X0) S
   intro A
   let σ : Fin 7 → Fin 7 := ![3, 4, 0, 1, 2, 5, 6]
   have hσ : Function.Injective σ := by decide
@@ -295,7 +294,7 @@ theorem locallyRupert_below (R : N.Ring x U V) (L : N.Label) (B : N.AltB) (mb : 
     have e : (1 - N.b + N.m * F) * N.k = (1 - N.b) * N.k + N.m * (1 - N.J - N.c) := by linear_combination N.m * hF
     exact nonneg_of_mul_nonneg_left (e ▸ X) L.k0
   rcases lt_or_ge (N.H * (1 - N.b + N.m * F)) (N.H + N.m - N.b * N.s0) with S | S
-  · exact of_twoViews R L K' H0 z hF X0 (by linarith) S
+  · exact of_twoViews R L K' H0 z hF (by linarith) (lt_of_le_of_lt (mul_nonneg H0.le X0) S) S
   obtain ⟨Hb, Hk⟩ := excess L.k0 H0 L.m0 Jc F hF S
   have M : N.b * N.J + N.c ≤ 1 := label_bound J0 L.k0 Jc X Y
   obtain ⟨Jm, mk⟩ := Jm_lt L.b0 J0 L.k0 H0 L.m0 Jc s01 L.e1 M Hb Hk

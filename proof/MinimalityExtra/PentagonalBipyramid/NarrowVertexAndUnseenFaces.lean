@@ -9,7 +9,7 @@ public import MinimalityExtra.PentagonalBipyramid.NarrowVertex
 /-!
 # A narrow vertex with two faces that are not seen
 
-Proofs of `BipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert` and `BipyramidThatIsNotRupertIsInOneOfTwoRegions`.
+Proof of `BipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert`.
 
 - `isLocallyRupert_of_product_bound`: a lower bound on a quotient of the shape implies the product inequality.
 - `fails_at_an_end`: otherwise the inequality of the stopped wall fails at one of the two ends `y = 0`, `y = (b s0 - m) / H`.
@@ -285,20 +285,5 @@ theorem bipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert : BipyramidWi
   rcases side.lt_or_eq with S0 | S0
   · exact isLocallyRupert_of_hidden_faces_below h front far narrow ck K' am T tie S0
   · exact isLocallyRupert_of_parallel_side R L (apexHeight_pos L.J0 L.c0 (s0_lt_one_of_faces R L) L.e1 ck).le narrow K' T S0.ge
-
-theorem bipyramidThatIsNotRupertIsInOneOfTwoRegions : BipyramidThatIsNotRupertIsInOneOfTwoRegions := by
-  intro W hW hR
-  obtain ⟨x, hx, a, b, m, i, d, f, J, c, k, H, s0, s1, h, mb, r⟩ := bipyramidThatIsNotRupertIsInOneOfThreeRegions W hW hR
-  refine ⟨x, hx, a, b, m, i, d, f, J, c, k, H, s0, s1, h, mb, ?_⟩
-  have no : (∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))) → False :=
-    fun l => hR (hx ▸ (l (LinearEquiv.refl ℝ ℝ³)).isRupert)
-  rcases r with ⟨A, K, -, km, am, T, s⟩ | ⟨⟨B1, B2, B3⟩, -⟩ | C
-  · have l := bipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert x a b m i d f J c k H s0 s1 h A.2.2.2 K T
-    have H0 : 0 < H := lt_of_not_ge fun H0 => no (l (.inr ⟨A.2.2.1, am, .inl ⟨H0, km⟩⟩))
-    have S0 : b * s0 < H + m := lt_of_not_ge fun S => no (l (.inl ⟨H0.le, S⟩))
-    have ck : 1 ≤ c + k := le_of_not_gt fun ck => no (l (.inr ⟨A.2.2.1, am, .inr ⟨A.1, A.2.1, ck⟩⟩))
-    exact .inl ⟨A, K, H0, S0, ck, km, am, T, s⟩
-  · exact (no (bipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert x a b m i d f J c k H s0 s1 h B1 B2 B3)).elim
-  · exact .inr C
 
 end MinimalityExtra

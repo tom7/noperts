@@ -7,7 +7,7 @@ public import MinimalityExtra.PentagonalBipyramid.TwoPairsOfParallelFaces
 # The narrow vertex with the faces `045` and `046` not hidden
 
 `altB_isLocallyRupert`: every solid with numbers in `Nums.AltB` is locally Rupert, and so is every image of it under a linear bijection.
-So of the three regions of `BipyramidThatIsNotRupertIsInOneOfThreeRegions` two remain (`NarrowVertexAndUnseenFaces`).
+So of the three regions of `BipyramidThatIsNotRupertIsInOneOfThreeRegions` two remain (`NarrowVertexWithNeitherAlternative`).
 -/
 
 @[expose] public section
