@@ -48,14 +48,14 @@ private theorem det_pos {a d e f R S : ℝ} (R0 : 0 < R) (S0 : 0 < S) (a0 : 0 �
 
 variable {q b : Fin 3 → Fin 3 → ℝ} {i j k : Fin 3}
 
-private theorem sum_three'' {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (F : Fin 3 → ℝ) : ∑ l, F l = F i + F j + F k := sum_three' F hij hjk hik
+theorem sum_three'' {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (F : Fin 3 → ℝ) : ∑ l, F l = F i + F j + F k := sum_three' F hij hjk hik
 
 /-- The determinant of the two rows and the two columns `a`, `d` is positive. -/
-private theorem minor_pos (N : Nums q b) {a d : Fin 3} (h : a ≠ d) : q a a * q d d < q a d * q d a :=
+theorem minor_pos (N : Nums q b) {a d : Fin 3} (h : a ≠ d) : q a a * q d d < q a d * q d a :=
   (det_pos (N.height a) (N.height d) (N.pos a a).le (N.pos d d).le (N.pierce a d h) (N.pierce d a h.symm)).trans_eq (mul_comm _ _)
 
 /-- **At least one of the two shears has its guard.** Only the pair `c j + c k < 1` of the piercing numbers is used. -/
-private theorem one_of_two_shear_guards (N : Nums q b) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+theorem one_of_two_shear_guards (N : Nums q b) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
     (sum : q j j / (∑ m, q j m - 1) + q k k / (∑ m, q k m - 1) < 1) (xj : q i j ≤ 1) (yi : q j i ≤ 1) (zi : q k i ≤ 1) :
     0 < ∑ m, q i m * b i m - b i j ∨ 0 < ∑ m, q j m * b j m - b j i := by
   have ey := N.face i j hij
@@ -104,7 +104,7 @@ private theorem one_of_two_shear_guards (N : Nums q b) (hij : i ≠ j) (hjk : j 
 /-! ## The first case of the shear and the first corner -/
 
 /-- **The first shear case.** The multipliers are `y i`, `x i` and `R i * B`. -/
-private theorem first_shear_inequality (I J K : ℝ³) (xi xj xk yi yj yk ci cj R A B : ℝ) (eR : R = xi + xj + xk - 1) (ei : ci * R = xi)
+theorem first_shear_inequality (I J K : ℝ³) (xi xj xk yi yj yk ci cj R A B : ℝ) (eR : R = xi + xj + xk - 1) (ei : ci * R = xi)
     (eA : A = xj * yi - xi * yj) (eB : B = yi * (1 - xk) - xi * (1 - yk)) (A0 : 0 < A) (B0 : 0 ≤ B) (AB : B ≤ A) (R0 : 0 ≤ R) (cj0 : 0 ≤ cj) (xi0 : 0 ≤ xi)
     (xk0 : 0 ≤ xk) (yi0 : 0 ≤ yi) (xj1 : xj < 1) (J0 : J ≠ 0) (IJ : ⟪I, J⟫ ≤ 0) (JK : ⟪J, K⟫ ≤ 0) (X Y : ℝ³) (hX : X = xi • I + xj • J + xk • K)
     (hY : Y = yi • I + yj • J + yk • K) (S : ⟪K - X, X - J⟫ ≤ 0) (C : ⟪Y - K, X - J⟫ ≤ 0) (P : 0 ≤ ⟪K - J, cj • J + ci • I + (1 - cj - ci) • K⟫) :
@@ -135,17 +135,17 @@ private theorem first_shear_inequality (I J K : ℝ³) (xi xj xk yi yj yk ci cj 
 variable {x : Fin 7 → ℝ³}
 
 /-- The ten faces. -/
-private def Faces (x : Fin 7 → ℝ³) : Prop :=
+def Faces (x : Fin 7 → ℝ³) : Prop :=
   ∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m
 
 /-- The edge from the tip to `x i`. -/
-private noncomputable def P (x : Fin 7 → ℝ³) (i : Fin 3) : ℝ³ := ![x 0, x 1, x 2] i - x 6
+noncomputable def P (x : Fin 7 → ℝ³) (i : Fin 3) : ℝ³ := ![x 0, x 1, x 2] i - x 6
 
 /-- The vertex `x (3 + i)` from the tip. -/
-private noncomputable def Q (x : Fin 7 → ℝ³) (i : Fin 3) : ℝ³ := ![x 3, x 4, x 5] i - x 6
+noncomputable def Q (x : Fin 7 → ℝ³) (i : Fin 3) : ℝ³ := ![x 3, x 4, x 5] i - x 6
 
 /-- The solid and the normals of the faces `x i`, `x (3 + j)`, `x (3 + k)`. -/
-private structure Normals (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (G : Fin 3 → ℝ³) : Prop where
+structure Normals (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (G : Fin 3 → ℝ³) : Prop where
   faces : Faces x
   coord : ∀ i, Q x i = ∑ j, q i j • P x j
   below : ∀ i l, i ≠ l → q i l < 1
@@ -154,19 +154,19 @@ private structure Normals (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (G
 
 variable {G : Fin 3 → ℝ³}
 
-private theorem Normals.nums (S : Normals x q G) : Nums q (fun i l => ⟪G i, P x l⟫) := by
+theorem Normals.nums (S : Normals x q G) : Nums q (fun i l => ⟪G i, P x l⟫) := by
   obtain ⟨t, f, H⟩ := solid_of S.faces S.coord S.normal S.one
   exact H.nums
 
-private theorem Normals.cap (S : Normals x q G) : ∃ t f, Cap x q t f := by
+theorem Normals.cap (S : Normals x q G) : ∃ t f, Cap x q t f := by
   obtain ⟨t, f, H⟩ := solid_of S.faces S.coord S.normal S.one
   exact ⟨t, f, H.toCap⟩
 
-private theorem Q_expand (S : Normals x q G) (a : Fin 3) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) : Q x a = q a i • P x i + q a j • P x j + q a k • P x k := by
+theorem Q_expand (S : Normals x q G) (a : Fin 3) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) : Q x a = q a i • P x i + q a j • P x j + q a k • P x k := by
   rw [S.coord, sum_three' _ hij hjk hik]
 
 /-- **The first case of the shear at `j k` contradicts the first corner at `j k`.** The product of the face at `x k` with the edge to `x j` is not negative. -/
-private theorem first_shear_case (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+theorem first_shear_case (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
     (kj : 0 ≤ ⟪G k, P x j⟫) (s : ⟪P x k - Q x i, Q x i - P x j⟫ ≤ 0) (C : ⟪Q x j - P x k, Q x i - P x j⟫ ≤ 0) : False := by
   have N := S.nums
   obtain ⟨t, f, H⟩ := S.cap
@@ -217,13 +217,13 @@ private theorem first_shear_case (S : Normals x q G) (hN : ¬ IsLocallyRupert (F
 /-! ## The second corners -/
 
 /-- The two second corners add up to a square. -/
-private theorem second_corners {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (X Y K : E) : ⟪X - Y, X - K⟫ + ⟪Y - X, Y - K⟫ = ‖X - Y‖ ^ 2 := by
+theorem second_corners {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (X Y K : E) : ⟪X - Y, X - K⟫ + ⟪Y - X, Y - K⟫ = ‖X - Y‖ ^ 2 := by
   rw [← real_inner_self_eq_norm_sq, ← neg_sub X Y, inner_neg_left, ← sub_eq_add_neg, ← inner_sub_right, sub_sub_sub_cancel_right]
 
 /-! ## A corner at a wrong sign -/
 
 /-- A corner at a wrong sign gives one of two inequalities. -/
-private theorem corner (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) {a o r : Fin 3} (hao : a ≠ o) (har : a ≠ r) (hor : o ≠ r) (n : ⟪G a, P x o⟫ ≤ 0) :
+theorem corner (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) {a o r : Fin 3} (hao : a ≠ o) (har : a ≠ r) (hor : o ≠ r) (n : ⟪G a, P x o⟫ ≤ 0) :
     ⟪Q x r - P x a, Q x a - P x o⟫ ≤ 0 ∨ ⟪Q x a - Q x r, Q x a - P x o⟫ ≤ 0 := by
   have guard := DirectedCorners.guard_of_signs x q S.faces S.coord a o r hao har hor (S.below a o hao) (S.below r a har.symm) (G a) (S.normal a) (.inl n)
   by_contra! h
@@ -236,7 +236,7 @@ private theorem corner (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ
 /-! ## The statements -/
 
 /-- The product of the normal of a face with one vertex next to the tip with the edge to that vertex is positive. -/
-private theorem product_pos (l : Fin 3) {g : ℝ³} (h : IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) g) : 0 < ⟪g, P x l⟫ := by
+theorem product_pos (l : Fin 3) {g : ℝ³} (h : IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) g) : 0 < ⟪g, P x l⟫ := by
   unfold P
   rw [inner_sub_right, sub_pos]
   fin_cases l
@@ -244,14 +244,14 @@ private theorem product_pos (l : Fin 3) {g : ℝ³} (h : IsOuterNormal x (![{0, 
   · exact (h 1 (by decide) 6).2 (by decide)
   · exact (h 2 (by decide) 6).2 (by decide)
 
-private theorem scaled {s : Finset (Fin 7)} {g : ℝ³} (h : IsOuterNormal x s g) {c : ℝ} (c0 : 0 < c) : IsOuterNormal x s (c • g) := by
+theorem scaled {s : Finset (Fin 7)} {g : ℝ³} (h : IsOuterNormal x s g) {c : ℝ} (c0 : 0 < c) : IsOuterNormal x s (c • g) := by
   intro i hi j
   obtain ⟨on, off⟩ := h i hi j
   simp only [real_inner_smul_left]
   exact ⟨fun hj => by rw [on hj], fun hj => mul_lt_mul_of_pos_left (off hj) c0⟩
 
 /-- Normals of the three faces, scaled to the product one with the edge at the tip, among them two given ones. -/
-private theorem exists_normals (hF : Faces x) (hq : ∀ i, Q x i = ∑ j, q i j • P x j) (below : ∀ i l, i ≠ l → q i l < 1) (a c : Fin 3) (ac : a ≠ c) {g h : ℝ³}
+theorem exists_normals (hF : Faces x) (hq : ∀ i, Q x i = ∑ j, q i j • P x j) (below : ∀ i l, i ≠ l → q i l < 1) (a c : Fin 3) (ac : a ≠ c) {g h : ℝ³}
     (hg : IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] a) g) (hh : IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] c) h) :
     ∃ G : Fin 3 → ℝ³, Normals x q G ∧ G a = (⟪g, P x a⟫)⁻¹ • g ∧ G c = (⟪h, P x c⟫)⁻¹ • h := by
   have ex : ∀ l : Fin 3, ∃ m, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) m := fun l => by

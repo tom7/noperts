@@ -15051,31 +15051,6 @@ def BipyramidWithASideParallelToTwoFacesIsLocallyRupert : Prop :=
     1 < α → 1 < β →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun i => A (x i))
 
-/-- **A reciprocal pair with a tie.** `P 0`, `P 1`, `P 2` are independent, and
-`A l = b l • P (l + 1) + g l • P (l + 2)` with positive `b l` and `g l`. So the coefficients of
-`A 0`, `A 1`, `A 2` at `P 0`, `P 1`, `P 2` are the rows `(0, b 0, g 0)`, `(g 1, 0, b 1)`,
-`(b 2, g 2, 0)`. The condition with `∀ l` says that `A l` is strictly inside of the plane of `P l`,
-`A (l + 1)`, `A (l + 2)`. The tip `∑ l, c l • P l` is any point strictly inside of the tetrahedron
-with the vertices `0`, `P 0`, `P 1`, `P 2`. Suppose that:
-* `b 0 = 1 ≤ g 1`: the coefficient of `A 0` at `P 1` is `1`, and the one of `A 1` at `P 0` is at
-  least `1`.
-* `g 0 < 1`, `b 1 ≤ 1` and `b 2 ≤ 1`: the other coefficient of `A 0`, the other one of `A 1` and the
-  coefficient of `A 2` at `P 0` are small.
-* `b 2 * (1 - b 1) ≤ g 1 * (1 - g 2)`.
-
-Then the convex hull of the six points and the tip is locally Rupert. The lengths and the angles are
-arbitrary.
-
-An example is `b = (1, 1, 3/4)` and `g = (1/2, 2, 3/4)`. -/
-def SixVerticesWithAReciprocalPairWithATieAreLocallyRupert : Prop :=
-  ∀ (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) →
-    (∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) <
-      b (l + 1) * g (l + 2)) →
-    (∀ l, 0 < c l) → ∑ l, c l < 1 →
-    b 0 = 1 → 1 ≤ g 1 → g 0 < 1 → b 1 ≤ 1 → b 2 ≤ 1 → b 2 * (1 - b 1) ≤ g 1 * (1 - g 2) →
-    IsLocallyRupert (Finset.univ.image P ∪
-      Finset.univ.image (fun l => b l • P (l + 1) + g l • P (l + 2)) ∪ {∑ l, c l • P l})
-
 open scoped RealInnerProductSpace in
 /-- **The overlap of two directed corners, for the type of the Septopert with one wrong sign.** The
 solid is an octahedron with a cap `x 6` on the face `x 0`,
@@ -17960,6 +17935,110 @@ def LocallyRupertForTwoWrongSignsAndTwoRisingChords : Prop :=
     ⟪![x 0, x 1, x 2] j, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k⟫ < ⟪![x 3, x 4, x 5] i, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k⟫ →
     IsLocallyRupert (Finset.univ.image x)
 
+/-- **A test on the nine entries of the second triangle.** The rows of `x 3`, `x 4`, `x 5` are `(a, b, c)`, `(d, e, f)`, `(g, h, l)`. -/
+def ShapeTestForTwoWrongSigns (a b c d e f g h l : ℝ) : Prop :=
+  b ≤ h ∨ h * ((1 - a) / b) - (1 - g) ≤ 0 ∨
+    l ≤ (1 - g) + h * ((a + c - 1) / b) + (h * ((1 - a) / b) - (1 - g)) * ((d + f - 1) / e - (a + c - 1) / b) / ((1 - a) / b + d / e)
+
+/-- **Two wrong signs, a low vertex next to the tip and a second corner.** The solid and the numbers are those of `OneOfTwoFacesIsSeenAlongItsChord`. Let `G`, `H`, `K` be the outer normals of the faces with only `x i`, only `x j`, only `x k` next to the tip, with no positive product of `G` and `H` with `p k`, and `0 ≤ ⟪K, p i⟫`. If in the direction `x (3 + i) - x j` the vertex `x (3 + i)` is not higher than `x i`, and in the direction `x (3 + i) - x k` it is not higher than `x (3 + j)`, then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+For example, take `i, j, k = 0, 1, 2`, `x 6 = 0`, the rows `(3/5, 4/5, 3/5)`, `(9/10, 9/20, 7/20)`, `(7/10, 13/20, 3/10)` of `q`, and `x 0 = (3, 6, 4)`, `x 1 = (-1, -5, 2)`, `x 2 = (1, -2, 1)`.
+
+Why: Suppose that it is not. Then the angles at the tip are not acute. One view through two piercing points and one inequality from an altitude contradict the two inequalities of the statement. -/
+def LocallyRupertForTwoWrongSignsALowVertexAndASecondCorner : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (G H K : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) G → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) H →
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) K →
+    ⟪G, ![x 0, x 1, x 2] k - x 6⟫ ≤ 0 → ⟪H, ![x 0, x 1, x 2] k - x 6⟫ ≤ 0 → 0 ≤ ⟪K, ![x 0, x 1, x 2] i - x 6⟫ →
+    ⟪![x 3, x 4, x 5] i - ![x 0, x 1, x 2] i, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j⟫ ≤ 0 →
+    ⟪![x 3, x 4, x 5] i - ![x 3, x 4, x 5] j, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] k⟫ ≤ 0 →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two wrong signs, three low vertices and a test on the entries.** As in `LocallyRupertForTwoWrongSignsALowVertexAndASecondCorner`, and moreover `0 ≤ ⟪H, p i⟫`, `0 ≤ ⟪K, p j⟫`. Suppose that the rows of `x (3 + i)`, `x (3 + j)`, `x (3 + k)` pass `ShapeTestForTwoWrongSigns`. If in the direction `x (3 + i) - x j` the vertex `x (3 + i)` is not higher than `x (3 + k)` and `x (3 + j)` is not higher than `x k`, and in the direction `x (3 + i) - x k` the vertex `x (3 + i)` is not higher than `x (3 + j)`, then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+For example, take `i, j, k = 0, 1, 2`, `x 6 = 0`, the rows `(3/10, 17/20, 11/20)`, `(7/10, 11/20, 2/5)`, `(3/5, 3/5, 1/5)` of `q`, and `x 0 = (-2, 5, 0)`, `x 1 = (3, 0, 1)`, `x 2 = (-2, -2, -2)`.
+
+Why: The first two inequalities and the test give `⟪x (3 + i) - x i, x (3 + i) - x j⟫ ≤ 0`, and the previous statement applies. -/
+def LocallyRupertForTwoWrongSignsThreeLowVerticesAndAShapeTest : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (G H K : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) G → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) H →
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) K →
+    ⟪G, ![x 0, x 1, x 2] k - x 6⟫ ≤ 0 → ⟪H, ![x 0, x 1, x 2] k - x 6⟫ ≤ 0 → 0 ≤ ⟪H, ![x 0, x 1, x 2] i - x 6⟫ →
+    0 ≤ ⟪K, ![x 0, x 1, x 2] i - x 6⟫ → 0 ≤ ⟪K, ![x 0, x 1, x 2] j - x 6⟫ →
+    ShapeTestForTwoWrongSigns (q i i) (q i j) (q i k) (q j i) (q j j) (q j k) (q k i) (q k j) (q k k) →
+    ⟪![x 3, x 4, x 5] i - ![x 3, x 4, x 5] k, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j⟫ ≤ 0 →
+    ⟪![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j⟫ ≤ 0 →
+    ⟪![x 3, x 4, x 5] i - ![x 3, x 4, x 5] j, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] k⟫ ≤ 0 →
+    IsLocallyRupert (Finset.univ.image x)
+
 end TwoWrongSigns
+
+section TieInAPair
+
+open scoped RealInnerProductSpace
+
+/-! ## Six points and a tip with a tie in a pair of entries
+
+The six points are `P l` and `A l = b l • P (l + 1) + g l • P (l + 2)`, with indices modulo `3`, and the tip is `∑ l, c l • P l`. The origin is the common point of the three planes. The entries are the coefficients of the `A l`: `b 0` is the one of `A 0` at `P 1`, and `g 1`, the mirror entry, is the one of `A 1` at `P 0`. -/
+
+/-- **The first case of a tie: two equal heights.** The diagonal from `P 2` to `A 2` is in front in the direction of `P 2`, `g 2 ≤ 1`, the points `A 1` and `A 2` have the same height in this direction, and one inequality between the entries holds. -/
+structure TieWithEqualHeights (P : Fin 3 → ℝ³) (b g : Fin 3 → ℝ) : Prop where
+  front : 0 < b 2 * (1 - b 1) - g 1 * (1 - g 2)
+  small : g 2 ≤ 1
+  level : ⟪(b 2 • P 0 + g 2 • P 1) - (g 1 • P 0 + b 1 • P 2), P 2⟫ = 0
+  le : b 2 * b 1 ≤ (1 - g 0) * (b 2 - g 1 * (1 - g 2))
+
+/-- **The second case of a tie: two more large entries.** -/
+structure TieWithTwoMoreLargeEntries (b g : Fin 3 → ℝ) : Prop where
+  large : 1 < b 2
+  large' : 1 < b 1
+  small : g 2 < 1
+
+/-- **The third case of a tie: a low point.** `b 2` is larger than `1`, the diagonal from `P 2` to `A 2` is in front in the direction of `P 2`, and along the edge from `P 2` to `A 0` the point `A 1` is not higher than its neighbors `A 2` and `P 1 + g 0 • P 2`. -/
+structure TieWithALowPoint (P : Fin 3 → ℝ³) (b g : Fin 3 → ℝ) : Prop where
+  large : 1 < b 2
+  front : 0 < b 2 * (1 - b 1) - g 1 * (1 - g 2)
+  left : ⟪g 1 • P 0 + b 1 • P 2, P 1 - (1 - g 0) • P 2⟫ ≤ ⟪b 2 • P 0 + g 2 • P 1, P 1 - (1 - g 0) • P 2⟫
+  right : ⟪g 1 • P 0 + b 1 • P 2, P 1 - (1 - g 0) • P 2⟫ ≤ ⟪P 1 + g 0 • P 2, P 1 - (1 - g 0) • P 2⟫
+
+/-- **A tie in a pair of entries.** The entry `b 0` is `1` and its mirror entry `g 1` is at least `1`. The solid is locally Rupert, for all lengths and angles, if `g 1 = 1`, or `1 < g 0`, or if `b 2 * (1 - b 1) ≤ g 1 * (1 - g 2)` and one of `b 2`, `b 1` is at most `1`, or if `b 2 ≤ 1` and the edge `P 1 - (1 - g 0) • P 2` has a positive product with `P 2`.
+
+Examples are `b = (1, 3/4, 3/4)`, `g = (3/4, 1, 3/4)` (`g 1 = 1`), and `b = (1, 1, 3/4)`, `g = (1/2, 2, 3/4)` (the third condition), both with `c = (1/4, 1/4, 1/4)`. For the second `b`, `g` and `P 0 = (1, 0, 0)`, `P 1 = (0, 1, 1)`, `P 2 = (0, 0, 1)` the fourth condition holds too.
+
+Why: Suppose that the solid is not locally Rupert. For two entries `1`, look from `P 2` along the common point, with one of two opposite tilts. Otherwise look along the edges from `P 2` to `A 0` and to `A 1`: next to these directions the outline is known, and the view is unimodal unless one of the three cases of the next statement holds. -/
+def SixVerticesWithATieInAPairAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) →
+    (∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) <
+      b (l + 1) * g (l + 2)) →
+    (∀ l, 0 < c l) → ∑ l, c l < 1 →
+    b 0 = 1 → 1 ≤ g 1 →
+    g 1 = 1 ∨ 1 < g 0 ∨ (b 2 * (1 - b 1) ≤ g 1 * (1 - g 2) ∧ (b 2 ≤ 1 ∨ b 1 ≤ 1)) ∨ (b 2 ≤ 1 ∧ 0 < ⟪P 2, P 1 - (1 - g 0) • P 2⟫) →
+    IsLocallyRupert (Finset.univ.image P ∪
+      Finset.univ.image (fun l => b l • P (l + 1) + g l • P (l + 2)) ∪ {∑ l, c l • P l})
+
+/-- **What is left of a tie in a pair of entries.** If the solid of `SixVerticesWithATieInAPairAreLocallyRupert` is not locally Rupert, then `1 < g 1`, `g 0 ≤ 1`, and one of three cases holds. It is not claimed that any of these cases occurs.
+
+The hypotheses on the numbers hold for `b = (1, 59/20, 59/20)`, `g = (4/5, 29/10, 3/20)`, `c = (1/4, 1/4, 1/4)`, which are in the second case. -/
+def SixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) →
+    (∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) <
+      b (l + 1) * g (l + 2)) →
+    (∀ l, 0 < c l) → ∑ l, c l < 1 →
+    b 0 = 1 → 1 ≤ g 1 →
+    ¬ IsLocallyRupert (Finset.univ.image P ∪
+      Finset.univ.image (fun l => b l • P (l + 1) + g l • P (l + 2)) ∪ {∑ l, c l • P l}) →
+    1 < g 1 ∧ g 0 ≤ 1 ∧ (TieWithEqualHeights P b g ∨ TieWithTwoMoreLargeEntries b g ∨ TieWithALowPoint P b g)
+
+end TieInAPair
 
 end MinimalityExtra

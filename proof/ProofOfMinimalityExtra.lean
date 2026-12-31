@@ -423,7 +423,6 @@ public import MinimalityExtra.BipyramidWithAHiddenFace
 public import MinimalityExtra.BipyramidWithFourRows
 public import MinimalityExtra.TwoExtremeMetrics
 public import MinimalityExtra.OverlapOfTwoCorners
-public import MinimalityExtra.ReciprocalPairWithATie
 public import MinimalityExtra.SideParallelToTwoFaces
 public import MinimalityExtra.BipyramidWithViewsInAFacePlane
 public import MinimalityExtra.SmallCoefficientAtAnApexEdge
@@ -536,6 +535,11 @@ public import MinimalityExtra.TricappedTieOfTwoFacesRightAngle
 public import MinimalityExtra.TricappedTieOfTwoFacesRemains
 public import MinimalityExtra.TricappedTieOfTwoFacesClosed
 public import MinimalityExtra.TwoWrongSignsShears
+public import MinimalityExtra.TieInAPairViews
+public import MinimalityExtra.TieInAPairHeights
+public import MinimalityExtra.TieInAPair
+public import MinimalityExtra.TwoWrongSignsThirdShearCase
+public import MinimalityExtra.TwoWrongSignsFourthShearCase
 public import MinimalityExtra.RightAngledSolidNearTheSeptopertNumbers
 public import MinimalityExtra.RightAngledSolidNearTheSeptopert
 public import MinimalityExtra.BipyramidWithTwoOrThreeQuadrilateralOutlines
@@ -4990,13 +4994,6 @@ example : MinimalityExtra.BipyramidWithASideParallelToTwoFacesIsLocallyRupert :=
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.bipyramidWithASideParallelToTwoFacesIsLocallyRupert
 
-example : MinimalityExtra.SixVerticesWithAReciprocalPairWithATieAreLocallyRupert :=
-  MinimalityExtra.sixVerticesWithAReciprocalPairWithATieAreLocallyRupert
-/-- info: 'MinimalityExtra.sixVerticesWithAReciprocalPairWithATieAreLocallyRupert'
-  depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in
-#print axioms MinimalityExtra.sixVerticesWithAReciprocalPairWithATieAreLocallyRupert
-
 /-- info: 'MinimalityExtra.overlapOfTwoDirectedCornersForOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.overlapOfTwoDirectedCornersForOneWrongSign
 
@@ -5776,3 +5773,27 @@ example : MinimalityExtra.LocallyRupertForTwoWrongSignsAndTwoRisingChords :=
   MinimalityExtra.locallyRupertForTwoWrongSignsAndTwoRisingChords
 /-- info: 'MinimalityExtra.locallyRupertForTwoWrongSignsAndTwoRisingChords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForTwoWrongSignsAndTwoRisingChords
+
+-- `SixVerticesWithATieInAPairAreLocallyRupert`.
+example : MinimalityExtra.SixVerticesWithATieInAPairAreLocallyRupert :=
+  MinimalityExtra.sixVerticesWithATieInAPairAreLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesWithATieInAPairAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesWithATieInAPairAreLocallyRupert
+
+-- `SixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases`.
+example : MinimalityExtra.SixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases :=
+  MinimalityExtra.sixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases
+/-- info: 'MinimalityExtra.sixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases
+
+-- `LocallyRupertForTwoWrongSignsALowVertexAndASecondCorner`.
+example : MinimalityExtra.LocallyRupertForTwoWrongSignsALowVertexAndASecondCorner :=
+  MinimalityExtra.locallyRupertForTwoWrongSignsALowVertexAndASecondCorner
+/-- info: 'MinimalityExtra.locallyRupertForTwoWrongSignsALowVertexAndASecondCorner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForTwoWrongSignsALowVertexAndASecondCorner
+
+-- `LocallyRupertForTwoWrongSignsThreeLowVerticesAndAShapeTest`.
+example : MinimalityExtra.LocallyRupertForTwoWrongSignsThreeLowVerticesAndAShapeTest :=
+  MinimalityExtra.locallyRupertForTwoWrongSignsThreeLowVerticesAndAShapeTest
+/-- info: 'MinimalityExtra.locallyRupertForTwoWrongSignsThreeLowVerticesAndAShapeTest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForTwoWrongSignsThreeLowVerticesAndAShapeTest
