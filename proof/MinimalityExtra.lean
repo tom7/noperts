@@ -17457,6 +17457,37 @@ def HexagonalOutlinesWithFourContactsThatCanBeReleasedAreLocallyRupert : Prop :=
     0 < ⟪l - W, W - m⟫ - ⟪c, l - W⟫ * ⟪u, W - m⟫ → 0 < ⟪l - W, l - m⟫ - ⟪c, l - W⟫ * ⟪u, l - m⟫ →
     IsLocallyRupert (Finset.univ.image x)
 
+/-- **A hexagonal outline with contacts at both ends of one side.** Let `n S = det3 u (L - m) S` and
+`B v S = ⟪u, L - m⟫ * ⟪S, v - m⟫ - ⟪u, v - m⟫ * ⟪S, L - m⟫`. Suppose that there are numbers `α`, `β`, `s` such that
+`n S * (α + β * ⟪u, v - m⟫) + s * B v S` is positive at the ten pairs of one of the other five sides `S` and one of its ends `v`. Then the
+solid is locally Rupert. (At the two ends of the side `Lm` this number is zero, and these two contacts can be released.) -/
+def HexagonalOutlinesWithTwoContactsOnOneSideAreLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (r : Fin 6 → Fin n) (u l M w L m W : ℝ³) (α β s : ℝ), Function.Injective r → HasOutline x u r →
+    (fun i => x (r i)) = ![m, L, w, M, l, W] →
+    let row : ℝ³ → ℝ³ → ℝ := fun S v =>
+      det3 u (L - m) S * (α + β * ⟪u, v - m⟫) + s * (⟪u, L - m⟫ * ⟪S, v - m⟫ - ⟪u, v - m⟫ * ⟪S, L - m⟫)
+    0 < row (L - w) L → 0 < row (L - w) w → 0 < row (w - M) w → 0 < row (w - M) M → 0 < row (M - l) M → 0 < row (M - l) l →
+    0 < row (l - W) l → 0 < row (l - W) W → 0 < row (W - m) W → 0 < row (W - m) m →
+    IsLocallyRupert (univ.image x)
+
+/-- **A hexagonal outline with contacts at both ends of one side and at two more corners.** As above, and in addition `M` moves along the
+side `lM` and `w` along the side `wL`. This determines the motion: With `n₁ = n (M - l)`, `n₂ = n (L - w)`, `δ = ⟪u, w - m⟫ - ⟪u, M - m⟫`,
+`D = n₁ * n₂ * δ` and `Q v = -(B M (M - l) * n₂ * (⟪u, w - m⟫ - ⟪u, v - m⟫) + B w (L - w) * n₁ * (⟪u, v - m⟫ - ⟪u, M - m⟫))` the
+remaining eight tests are `0 < D * (s * (n S * Q v + D * B v S))`. Only the sign of `s` matters. No further condition is needed: Each test
+implies that `n₁`, `n₂`, `δ`, `s` are not zero. -/
+def HexagonalOutlinesWithContactsAtOneSideAndTwoMoreCornersAreLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (r : Fin 6 → Fin n) (u l M w L m W : ℝ³) (s : ℝ), Function.Injective r → HasOutline x u r →
+    (fun i => x (r i)) = ![m, L, w, M, l, W] →
+    let nS : ℝ³ → ℝ := fun S => det3 u (L - m) S
+    let B : ℝ³ → ℝ³ → ℝ := fun v S => ⟪u, L - m⟫ * ⟪S, v - m⟫ - ⟪u, v - m⟫ * ⟪S, L - m⟫
+    let D : ℝ := nS (M - l) * nS (L - w) * (⟪u, w - m⟫ - ⟪u, M - m⟫)
+    let Q : ℝ³ → ℝ := fun v => -(B M (M - l) * nS (L - w) * (⟪u, w - m⟫ - ⟪u, v - m⟫) +
+      B w (L - w) * nS (M - l) * (⟪u, v - m⟫ - ⟪u, M - m⟫))
+    let test : ℝ³ → ℝ³ → ℝ := fun S v => D * (s * (nS S * Q v + D * B v S))
+    0 < test (L - w) L → 0 < test (w - M) w → 0 < test (w - M) M → 0 < test (M - l) l →
+    0 < test (l - W) l → 0 < test (l - W) W → 0 < test (W - m) W → 0 < test (W - m) m →
+    IsLocallyRupert (univ.image x)
+
 /-- **A hexagonal outline near a view with three corners at one height.** In the view `u` the corners `m`, `M`, `W` of the outline `l M w L m W` have
 the same height, `L` is lower, `l` and `w` are higher. The three products of determinants fix the directions of the sides `lM`, `mW`, `Wl` relative
 to the side `wL` (either orientation of the outline is allowed). Then the solid is locally Rupert, unless the point of the line `Lw` at the height
@@ -19186,6 +19217,43 @@ def SixVerticesAndATipWithTwoLargeCoefficientsAndAViewAlongAnEdgeAreLocallyRuper
     (1 - p) * (u - v * (1 - a)) ≤ q * u * b →
     IsLocallyRupert (Finset.univ.image
       ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2])
+
+/-- **Two large coefficients in one row: eight inequalities.** The six points are three points `I, J, K = P 0, P 1, P 2`, linearly independent,
+and `X = a J + u K`, `Y = b I + v K`, `Z = p I + q J`. So the origin is the common point of the planes `J K X`, `I K Y` and `I J Z`. The seventh
+point, the *tip*, is `T = c₁ I + c₂ J + c₃ K` with positive `c₁, c₂, c₃` and `c₁ + c₂ + c₃ < 1`. The coefficients `a` and `u` of `X` are at least
+`1`, the other four `b, v, p, q` are less than `1`, `b + v` and `p + q` are greater than `1`, and `a v (1 - p) + u q (1 - b) < v q` (the face
+`I Y Z`). If the solid is not locally Rupert for some lengths and angles, then all of the following hold. Each line is the failure of one
+sufficient condition for being locally Rupert for all lengths and angles; it uses two views, given here by their coordinates in the basis
+`I, J, K`, or by a point or a difference of points:
+1. the views `(b (u - 1), a (1 - v), 0)` and `(0, -1, k)` for a suitable `k`;
+2. the mirror images of the views in 1. The mirror image exchanges `J` with `K` and `Y` with `Z`, hence `a` with `u`, `b` with `p`,
+   `v` with `q` and `c₂` with `c₃`;
+3. the view `J` and the view `(-a b, a b j, a (1 - v) + b (u - 1) j)` for a suitable `j`;
+4. the mirror images of the views in 3;
+5. if `b < p` and `b (a + u - q) < p (a + u - v)`: a view edge-on to the faces `I Y Z` and `J X Z` and a view `(0, y, -1)` (or the views in 2);
+6. if `p < b` and `p (u + a - v) < b (u + a - q)`: the mirror images of the views in 5;
+7. if `c₁ (a + u - q) < p (1 - c₂ - c₃)` (the tip is beyond the side `J K`) and `(1 - c₁ - c₃) (1 - q) < c₂ p`: the view `X - Z` and a view
+   `(i, -1, 0)` for a suitable `i`;
+8. under the mirrored two conditions of 7: the mirror images of the views in 7.
+
+The hypotheses on the numbers and the eight inequalities hold, for instance, at `a, u = 17/10, 19/10`, `b, v = 4/5, 9/10`,
+`p, q = 4/5, 3/5`, `c₁, c₂, c₃ = 3/10, 1/10, 1/5`. -/
+def SixVerticesAndATipWithTwoLargeCoefficientsInARowSatisfyEightInequalitiesUnlessLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P →
+    1 ≤ a → 1 ≤ u → b < 1 → v < 1 → p < 1 → q < 1 → 1 < b + v → 1 < p + q → a * v * (1 - p) + u * q * (1 - b) < v * q →
+    0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
+    ¬ IsLocallyRupert (Finset.univ.image
+      ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2]) →
+    (c₂ * (v - u * (1 - b)) ≤ a * (1 - b) * (1 - c₁ - c₃)) ∧
+    (c₃ * (q - a * (1 - p)) ≤ u * (1 - p) * (1 - c₁ - c₂)) ∧
+    (c₁ * (a * b * v + a * (1 - v) * (b + v - 1) + b * v * (u - 1)) ≤ (1 - c₂ - c₃) * (b * (a * v + (1 - b) * (u - 1)))) ∧
+    (c₁ * (u * p * q + u * (1 - q) * (p + q - 1) + p * q * (a - 1)) ≤ (1 - c₃ - c₂) * (p * (u * q + (1 - p) * (a - 1)))) ∧
+    (b < p → b * (a + u - q) < p * (a + u - v) → c₁ * (p * q * u * v + (a - 1) * p * q * v - (1 - p) * (1 - q) * u * v + (1 - b) * (1 - q) * q * u)
+        ≤ (1 - c₂ - c₃) * (p * (q * u * (1 - b) + v * (1 - p) * (a - 1)))) ∧
+    (p < b → p * (u + a - v) < b * (u + a - q) → c₁ * (b * v * a * q + (u - 1) * b * v * q - (1 - b) * (1 - v) * a * q + (1 - p) * (1 - v) * v * a)
+        ≤ (1 - c₃ - c₂) * (b * (v * a * (1 - p) + q * (1 - b) * (u - 1)))) ∧
+    (c₁ * (a + u - q) < p * (1 - c₂ - c₃) → (1 - c₁ - c₃) * (1 - q) < c₂ * p → c₂ * (b - p * (1 - v)) ≤ (1 - c₁ - c₃) * (q * (1 - v))) ∧
+    (c₁ * (u + a - v) < b * (1 - c₃ - c₂) → (1 - c₁ - c₂) * (1 - v) < c₃ * b → c₃ * (p - b * (1 - q)) ≤ (1 - c₁ - c₂) * (v * (1 - q)))
 
 end TipAndTwoViews
 
