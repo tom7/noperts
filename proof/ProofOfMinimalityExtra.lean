@@ -565,6 +565,8 @@ public import MinimalityExtra.TricappedReverseSweep
 public import MinimalityExtra.TricappedSweepThroughTheBands
 public import MinimalityExtra.TricappedParallelFaceClosed
 public import MinimalityExtra.TwoWrongSignsFailedShapeTest
+public import MinimalityExtra.LargeEntryRowsToMinusASquare
+public import MinimalityExtra.TwoViewsWithAFreeNumber
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -5818,3 +5820,27 @@ example : MinimalityExtra.LocallyRupertForTwoWrongSignsAFailedShapeTestAndASecon
   MinimalityExtra.locallyRupertForTwoWrongSignsAFailedShapeTestAndASecondCorner
 /-- info: 'MinimalityExtra.locallyRupertForTwoWrongSignsAFailedShapeTestAndASecondCorner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForTwoWrongSignsAFailedShapeTestAndASecondCorner
+
+-- `LocallyRupertByRowsThatAddUpToMinusASquare`.
+example : MinimalityExtra.LocallyRupertByRowsThatAddUpToMinusASquare :=
+  MinimalityExtra.locallyRupertByRowsThatAddUpToMinusASquare
+/-- info: 'MinimalityExtra.locallyRupertByRowsThatAddUpToMinusASquare' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertByRowsThatAddUpToMinusASquare
+
+-- `LocallyRupertForOneCoordinateAtLeastOneByRowsThatAddUpToMinusASquare`.
+example : MinimalityExtra.LocallyRupertForOneCoordinateAtLeastOneByRowsThatAddUpToMinusASquare :=
+  MinimalityExtra.locallyRupertForOneCoordinateAtLeastOneByRowsThatAddUpToMinusASquare
+/-- info: 'MinimalityExtra.locallyRupertForOneCoordinateAtLeastOneByRowsThatAddUpToMinusASquare' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForOneCoordinateAtLeastOneByRowsThatAddUpToMinusASquare
+
+-- `LocallyRupertByAPentagonViewWithAFreeNumber`.
+example : MinimalityExtra.LocallyRupertByAPentagonViewWithAFreeNumber :=
+  MinimalityExtra.locallyRupertByAPentagonViewWithAFreeNumber
+/-- info: 'MinimalityExtra.locallyRupertByAPentagonViewWithAFreeNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertByAPentagonViewWithAFreeNumber
+
+-- `LocallyRupertByAQuadrilateralViewWithAFreeNumber`.
+example : MinimalityExtra.LocallyRupertByAQuadrilateralViewWithAFreeNumber :=
+  MinimalityExtra.locallyRupertByAQuadrilateralViewWithAFreeNumber
+/-- info: 'MinimalityExtra.locallyRupertByAQuadrilateralViewWithAFreeNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertByAQuadrilateralViewWithAFreeNumber

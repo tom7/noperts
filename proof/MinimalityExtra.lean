@@ -10607,6 +10607,50 @@ def RightAngledTipWithARowAndAnEdgeViewIsLocallyRupert : Prop :=
 
 end LargeEntry
 
+section LargeEntryRowsToMinusASquare
+
+/-! ## Rows that add up to minus a square
+
+The solid is `tipAndTwoTriangles p q`, with `A l = ∑ m, q l m • p m`, and `b`, `c` as in `HasFacesAroundTheTip`. The three planes `p 1, p 2, A 0` and `p 2, p 0, A 1` and `p 0, p 1, A 2` meet in one point `P`. The numbers
+`e l m = q l m - c m * (∑ n, q l n - 1)` are the coordinates of the second triangle from this point: `A l - P = ∑ m, e l m • (p m - P)`, and `e l l = 0`. The other six numbers are positive, and two in
+one row have a sum larger than `1`. -/
+
+open scoped RealInnerProductSpace
+
+/-- **Three views whose rows add up to minus a square.** The solid has the nine faces around the tip and the tenth face `A 0`, `A 1`, `A 2` (in the plane `∑ l, H l * v l = 1`), and `c 0 + c 1 + c 2 < 1`. Let `i`, `j`, `k` be different. Suppose that `q i j` and `q i k` are larger than `1`, that `e i k` and `e j i` are smaller than `1`, and the
+last three conditions. Then the solid is locally Rupert. The lengths and the angles are arbitrary. No sign of the products of the normals with the edges is assumed, and the entries `e i j`, `e j k`, `e k j` may be larger than `1`.
+
+For example, with `i = 0`, `j = 1`, `k = 2`, let the rows of `q` be `(1, 3, 2)`, `(6/5, 6/5, 8/5)`, `(11/10, 3/5, 3/10)`. Then `c = (1/5, 2/5, 3/10)`, `H = (7/8, 1/8, -1/8)`, `e 0 1 = 1`, `e 0 2 = 1/2` and `e 1 0 = 3/5`.
+
+Why: Put `a = e i j`, `b = e i k`, `l = e k i`, `m = e k j`, and `A = (1 - l) / m`, `B = (1 - e j i) / e j k`, `F = (1 - b) / a`, `s = max 0 ((1 - a) / b)`. The three inequalities say `s ≤ B` and `B * F ≤ A`, and `s < B` or the last alternative. Suppose that the solid is not locally Rupert, so that the heights alternate at every outline with four corners, and similar rules
+hold for the other two outlines used here. The three views are the one along `A i - p k`, one next to `p j - P`, and one next to `(p k - P) - s • (p j - P)`. They give inequalities between inner products of the three vectors `p l - P`. If `A < F`, two of them belong to the first view (at two neighbouring outlines) and one to the third view. If `A ≥ F`, one belongs to
+the first view, one to the second and two to the third. Added with suitable nonnegative factors, these inequalities add up to minus a positive number times the square of the length of one vector. This is impossible, whatever the lengths and angles are. -/
+def LocallyRupertByRowsThatAddUpToMinusASquare : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) → ∑ l, c l < 1 →
+    ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k →
+    let e := fun l m => q l m - c m * (∑ n, q l n - 1)
+    e i k < 1 → e j i < 1 → 1 < q i j → 1 < q i k →
+    e j k * (1 - e i j) ≤ e i k * (1 - e j i) →
+    (1 - e j i) * (1 - e i k) * e k j ≤ (1 - e k i) * e i j * e j k →
+    (e j k * (1 - e i j) < e i k * (1 - e j i) ∨ (e k i + e k j) * (1 - e i k) < e i j) →
+    IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **One coordinate of at least `1` from the common point.** This is `LocallyRupertByRowsThatAddUpToMinusASquare` if `e i j ≥ 1` and `e i k`, `e j i` are smaller than `1`. Then the condition `1 < q i j` holds, and so do the first and the last of the three conditions there. Only `1 < q i k` and one polynomial inequality are left besides these bounds. (The inequality
+implies `e k i < 1`.)
+
+For example, the rows `(1, 3, 2)`, `(6/5, 6/5, 8/5)`, `(11/10, 3/5, 3/10)` of `q` give `e 0 1 = 1`, `e 0 2 = 1/2`, `e 1 0 = 3/5`, `e 2 0 = 9/10`, `e 2 1 = 1/5`.
+
+Why: Since `e i j ≥ 1`, the left side of the first condition of the general statement is not positive, and its right side is positive. Also `q i j` is larger than `e i j`. So the general statement applies. -/
+def LocallyRupertForOneCoordinateAtLeastOneByRowsThatAddUpToMinusASquare : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) → ∑ l, c l < 1 →
+    ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k →
+    let e := fun l m => q l m - c m * (∑ n, q l n - 1)
+    1 ≤ e i j → e i k < 1 → e j i < 1 → 1 < q i k →
+    (1 - e j i) * (1 - e i k) * e k j ≤ (1 - e k i) * e i j * e j k →
+    IsLocallyRupert (tipAndTwoTriangles p q)
+
+end LargeEntryRowsToMinusASquare
+
 section TipGoesDown
 
 /-! ## A vertex that moves into the solid
@@ -14229,6 +14273,54 @@ def PivotInAQuadrilateral : Prop :=
     IsLocallyRupert (Finset.univ.image x)
 
 end OneWrongSign
+
+section TwoViewsWithAFreeNumber
+
+/-! ## Two views with one free number each, for an octahedron with a cap -/
+
+open scoped RealInnerProductSpace
+
+/-- **A pentagon view with one free number.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. Let `p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m`, and let `i`, `j`, `k` be different. The free number is
+`s ≥ 0`, with `q i j < 1 + s`. Let `w = (x (3 + i) - x j) + s • (x k - x j)`. The view is `-w`. Suppose that `w` has a positive product with the normal of the face with only `x i` next to the tip and with the normal of the face away from the tip. Suppose that in the direction `w` the vertex `x (3 + k)` is higher than `x i`,
+and `x (3 + i)` is higher than `x (3 + k)` (or they are equal and `⟪p k - p j, x (3 + k) - x (3 + i)⟫ < 0`), and that either `x k` is higher than `x (3 + i)` or `x k` is higher than the tip. Then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+For example, let `x 6 = 0`, `x 0 = (8/5, 0, 0)`, `x 1 = (0, 1, 0)`, `x 2 = (0, 0, 1)`, let the rows of `q` be `(3/20, 43/50, 17/20)`, `(19/20, 2/5, 67/100)`, `(1, 59/100, 11/25)`, and `i = 0`, `j = 1`, `k = 2`, `s = 1/5`.
+
+Why: Next to the direction `w` the face `x j`, `x k`, `x (3 + i)` is seen almost edge-on. There the outline has the corners `x i`, `x (3 + k)`, `x (3 + i)`, `x k`, `x 6`. By the conditions the heights of these corners go up once and down once. A solid with such a view is locally Rupert. If two of the heights are equal, first increase `s` a little. -/
+def LocallyRupertByAPentagonViewWithAFreeNumber : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k → ∀ (s : ℝ), 0 ≤ s → q i j < 1 + s →
+    ∀ (w : ℝ³), w = (![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j) + s • (![x 0, x 1, x 2] k - ![x 0, x 1, x 2] j) →
+    ∀ (G : Fin 3 → ℝ³), (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    ∀ (h : ℝ³), IsOuterNormal x {3, 4, 5} h →
+    0 < ⟪G i, w⟫ → 0 < ⟪h, w⟫ →
+    0 < ⟪w, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i⟫ →
+    (⟪w, ![x 3, x 4, x 5] k - ![x 3, x 4, x 5] i⟫ < 0 ∨ ⟪w, ![x 3, x 4, x 5] k - ![x 3, x 4, x 5] i⟫ = 0 ∧
+      ⟪![x 0, x 1, x 2] k - ![x 0, x 1, x 2] j, ![x 3, x 4, x 5] k - ![x 3, x 4, x 5] i⟫ < 0) →
+    (⟪w, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] k⟫ < 0 ∨ 0 < ⟪w, ![x 0, x 1, x 2] k - x 6⟫) →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **A quadrilateral view with one free number.** The solid is as in `LocallyRupertByAPentagonViewWithAFreeNumber`, but the face away from the tip is not needed. Let `i`, `j`, `k` be different, and let `u = p i - a • p j - c • p k` with `a > 0` and `c ≥ 0`. Suppose that the normal of the face with only `x j` next to the tip has a
+nonnegative product with `u`, and that the normal of the face with only `x k` has a positive product with `u`. If in the direction `u` the heights of `x j`, `x (3 + i)`, `x k` increase, then the solid is locally Rupert. The lengths and the angles are arbitrary. One can take the number `a` for which `u` is parallel to the face with only `x j`; then `c ≥ 0` is free.
+
+For example, let `x 6 = 0`, `x 0 = (27/10, 0, 0)`, `x 1 = (0, 13/10, 0)`, `x 2 = (0, 0, 1)`, let the rows of `q` be `(1/20, 24/25, 19/20)`, `(99/100, 7/20, 7/10)`, `(1, 11/25, 3/5)`, and `i = 0`, `j = 1`, `k = 2`, `a = 127/230`, `c = 0`.
+
+Why: Next to the direction `u` there is a view whose outline is the quadrilateral `x j`, `x (3 + i)`, `x k`, `x 6`. A solid which is not locally Rupert has alternating heights at every outline with four corners. The heights of `x j`, `x (3 + i)`, `x k` increase, so they do not alternate. Hence the solid is locally Rupert. -/
+def LocallyRupertByAQuadrilateralViewWithAFreeNumber : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k → ∀ (a c : ℝ), 0 < a → 0 ≤ c →
+    ∀ (u : ℝ³), u = (![x 0, x 1, x 2] i - x 6) - a • (![x 0, x 1, x 2] j - x 6) - c • (![x 0, x 1, x 2] k - x 6) →
+    ∀ (G : Fin 3 → ℝ³), (∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (G l)) →
+    0 ≤ ⟪G j, u⟫ → 0 < ⟪G k, u⟫ →
+    ⟪![x 0, x 1, x 2] j - x 6, u⟫ < ⟪![x 3, x 4, x 5] i - x 6, u⟫ →
+    ⟪![x 3, x 4, x 5] i - x 6, u⟫ < ⟪![x 0, x 1, x 2] k - x 6, u⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
+end TwoViewsWithAFreeNumber
 
 section SevenHeights
 
