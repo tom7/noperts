@@ -17357,6 +17357,34 @@ def TricappedWithSmallFirstNumberAndLargeThirdNumberIsLocallyRupert : Prop :=
 
 end TricappedSmallFirstNumber
 
+section TricappedPositiveProduct
+
+/-! ## Tetrahedra with three caps: two caps seen along an edge at the hub -/
+
+/-- **A positive product along an edge at the hub.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on
+`013`, with the numbers of `IsCapWithNumbers`. Suppose `1 ≤ d₁`, `1 ≤ d₂`, `1 < d₃`, and `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`. Let `l`, `L`,
+`M` be the vectors from the hub `0` to the corner `1` and to the caps `5` and `6`, and let `x'` be the projection of `x` perpendicular to `l`.
+If `L'·M' > 0`, the solid is locally Rupert. (The last hypothesis is this inequality, multiplied by `l·l`.)
+
+For example, let the hub be the origin, let the corners `1`, `2`, `3` be the unit vectors, and let `d₁, b₁₂, b₁₃ = 1, 2/5, 4/5`,
+`d₂, b₂₁, b₂₃ = 1, 4, 4/5`, `d₃, b₃₁, b₃₂ = 2, 4, 4`. Then the cap `4` is at `(4/7, 4/7, -2/7)`, the cap `5` at `(-5/6, 1/3, 2/3)` and the
+cap `6` at `(5/6, -5/24, 1/6)`.
+
+Why: Look along the views perpendicular to the edge `01`. They form a pencil `m - I l - N w`, where `m` and `w` are the vectors from the hub
+to the corners `2` and `3`. Take `N` between `d₃ / b₃₂` and `b₂₃ / d₂`, and turn the view a little, so that the corner `1` is above the hub.
+The positive product says that at the upper end of this range the cap `5` is below the hub. So there is an `N` in the range in which the cap
+`5` is below the hub and the cap `4` is above it. There the outline is one of twelve polygons, and between the caps the corner `3` is never a
+peak. -/
+def TricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    1 ≤ d₁ → 1 ≤ d₂ → 1 < d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ →
+    ⟪x 5 - x 0, x 1 - x 0⟫ * ⟪x 6 - x 0, x 1 - x 0⟫ < ⟪x 5 - x 0, x 6 - x 0⟫ * ⟪x 1 - x 0, x 1 - x 0⟫ → IsLocallyRupert (Finset.univ.image x)
+
+end TricappedPositiveProduct
+
 section TricappedThreeCapRows
 
 /-! ## Tetrahedra with three caps: a test of six ratios -/
@@ -18939,5 +18967,42 @@ def SixVerticesWithATieInAPairAreLocallyRupert : Prop :=
       Finset.univ.image (fun l => b l • P (l + 1) + g l • P (l + 2)) ∪ {∑ l, c l • P l})
 
 end TieInAPair
+
+section TipAndTwoViews
+
+/-! ## Six points and a tip: two views with no lengths or angles -/
+
+/-- **A large coefficient and two views.** The six points are three points `I, J, K = P 0, P 1, P 2`, linearly independent, and
+`X = a J + u K`, `Y = b I + v K`, `Z = p I + q J`. So the origin is the common point of the planes `J K X`, `I K Y` and `I J Z`. The seventh
+point, the *tip*, is `T = c₁ I + c₂ J + c₃ K`, inside of the triangle `IJK` as seen from the origin. All nine numbers are positive,
+`c₁ + c₂ + c₃ < 1`, `p + q > 1` and `b + v > 1`.
+
+Suppose `a ≥ 1`, `b < 1`, and the two inequalities of the faces `IYZ` and `KXY` hold. The solid is locally Rupert, for all lengths and angles,
+if some `r > 0` and `t > 0` satisfy:
+* in the view `(r, -1, t)`, that is `r I - J + t K`, the point `Z` is inside of the side `I Y` and `X` is inside of the side `Y K`;
+* four inequalities which say that the turns of the outline `I`, `K`, `X`, `Z` are negative in this view;
+* with `s = 1 - c₁ - c₂ - c₃`, `M = c₂ (r + t - 1) - s`, `R = s r + c₁ (r + t - 1)` and `S = s t + c₃ (r + t - 1)`: `M < 0` and `R, S > 0`
+  (the outline is then `I`, `Y`, `K`, `T`), or `R, S < 0` (the outline is `I`, `Y`, `K`, `J`).
+
+The hypotheses hold for `a, u = 19/10, 1/10`, `b, v = 7/10, 23/10`, `p, q = 7/10, 9/10`, `c₁, c₂, c₃ = 1/10, 3/10, 1/20` and
+`r, t = 212/1000, 857/1000`.
+
+Why: The first view is `-K`, with the outline `I`, `K`, `X`, `Z`, and the second one is `(r, -1, t)`. One vector of each of these two views
+is enough for a test with two rows, which needs no lengths or angles. -/
+def SixVerticesAndATipWithALargeCoefficientAndTwoViewsAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ r t : ℝ), LinearIndependent ℝ P →
+    0 < u → 0 < b → 0 < v → 0 < p → 0 < q → 0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 → 1 < p + q → 1 < b + v →
+    1 ≤ a → b < 1 →
+    a * v * (1 - p) + u * q * (1 - b) < v * q → p * a * (1 - v) + q * b * (1 - u) < a * b →
+    0 < r → 0 < t → q * (v * r + (1 - b) * t) < v * (1 - p) → a * ((1 - v) * r + b * t) < b * (1 - u) →
+    1 - u < a * (r + t) → (1 - u) * p < (a - (1 - u) * q) * r + a * p * t →
+    0 < u * (q * r - (1 - p)) + (q - a * (1 - p)) * t → 1 - p < q * (r + t) →
+    (c₂ * (r + t - 1) < 1 - c₁ - c₂ - c₃ ∧ 0 < (1 - c₁ - c₂ - c₃) * r + c₁ * (r + t - 1) ∧
+        0 < (1 - c₁ - c₂ - c₃) * t + c₃ * (r + t - 1)) ∨
+      ((1 - c₁ - c₂ - c₃) * r + c₁ * (r + t - 1) < 0 ∧ (1 - c₁ - c₂ - c₃) * t + c₃ * (r + t - 1) < 0) →
+    IsLocallyRupert (Finset.univ.image
+      ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2])
+
+end TipAndTwoViews
 
 end MinimalityExtra

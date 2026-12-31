@@ -586,6 +586,8 @@ public import MinimalityExtra.TricappedBaseLevelViews
 public import MinimalityExtra.TricappedThreeCapRows
 public import MinimalityExtra.TwoRowStar
 public import MinimalityExtra.TwoRowStarTip
+public import MinimalityExtra.TricappedEdgeViewPencil
+public import MinimalityExtra.TwoRowFaces
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -6016,3 +6018,31 @@ example : MinimalityExtra.AnEdgeWhereTheDiagonalsSwapIsPerpendicularToThreeCorne
 -- A lemma without a statement in `MinimalityExtra.lean`.
 /-- info: 'MinimalityExtra.TwoRowStar.star_line_IKY_IJT' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoRowStar.star_line_IKY_IJT
+
+-- `TricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert :=
+  MinimalityExtra.tricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert
+
+-- `SixVerticesAndATipWithALargeCoefficientAndTwoViewsAreLocallyRupert`.
+example : MinimalityExtra.SixVerticesAndATipWithALargeCoefficientAndTwoViewsAreLocallyRupert :=
+  MinimalityExtra.sixVerticesAndATipWithALargeCoefficientAndTwoViewsAreLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithALargeCoefficientAndTwoViewsAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesAndATipWithALargeCoefficientAndTwoViewsAreLocallyRupert
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TricappedEdgeViewPencil.locallyRupert_of_view' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TricappedEdgeViewPencil.locallyRupert_of_view
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TwoRowStar.star_J' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoRowStar.star_J
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TwoRowStar.star_minusK' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoRowStar.star_minusK
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TwoRowStar.views_J' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoRowStar.views_J
