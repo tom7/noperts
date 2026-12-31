@@ -582,8 +582,7 @@ public import MinimalityExtra.OneWrongSignTwoProducts
 public import MinimalityExtra.PentagonFromABaseVertexToACapVertex
 public import MinimalityExtra.OneWrongSignFourRows
 public import MinimalityExtra.OneWrongSignThreeTests
-public import MinimalityExtra.TricappedCapOneShapeClosed
-public import MinimalityExtra.TricappedCapSmallShapeClosed
+public import MinimalityExtra.TricappedBaseLevelViews
 public import MinimalityExtra.TricappedThreeCapRows
 public import MinimalityExtra.TwoRowStar
 public import MinimalityExtra.TwoRowStarTip
@@ -5979,47 +5978,11 @@ example : MinimalityExtra.LocallyRupertByTwoPentagonsAPiercingViewAndACut :=
 /-- info: 'MinimalityExtra.locallyRupertByTwoPentagonsAPiercingViewAndACut' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertByTwoPentagonsAPiercingViewAndACut
 
--- `TricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert`.
-example : MinimalityExtra.TricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert :=
-  MinimalityExtra.tricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert
-/-- info: 'MinimalityExtra.tricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert
-
--- `TricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert`.
-example : MinimalityExtra.TricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert :=
-  MinimalityExtra.tricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert
-/-- info: 'MinimalityExtra.tricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert
-
--- `TricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows`.
-example : MinimalityExtra.TricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows :=
-  MinimalityExtra.tricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows
-/-- info: 'MinimalityExtra.tricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows
-
--- `TricappedWithSmallFirstNumberAndRowsWithoutSolutionIsLocallyRupert`.
-example : MinimalityExtra.TricappedWithSmallFirstNumberAndRowsWithoutSolutionIsLocallyRupert :=
-  MinimalityExtra.tricappedWithSmallFirstNumberAndRowsWithoutSolutionIsLocallyRupert
-/-- info: 'MinimalityExtra.tricappedWithSmallFirstNumberAndRowsWithoutSolutionIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSmallFirstNumberAndRowsWithoutSolutionIsLocallyRupert
-
--- `TricappedWithSmallFirstNumberAndLargeSecondNumberIsLocallyRupert`.
-example : MinimalityExtra.TricappedWithSmallFirstNumberAndLargeSecondNumberIsLocallyRupert :=
-  MinimalityExtra.tricappedWithSmallFirstNumberAndLargeSecondNumberIsLocallyRupert
-/-- info: 'MinimalityExtra.tricappedWithSmallFirstNumberAndLargeSecondNumberIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSmallFirstNumberAndLargeSecondNumberIsLocallyRupert
-
--- `TricappedWithSmallFirstNumberAndFailedPlainTestIsLocallyRupert`.
-example : MinimalityExtra.TricappedWithSmallFirstNumberAndFailedPlainTestIsLocallyRupert :=
-  MinimalityExtra.tricappedWithSmallFirstNumberAndFailedPlainTestIsLocallyRupert
-/-- info: 'MinimalityExtra.tricappedWithSmallFirstNumberAndFailedPlainTestIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSmallFirstNumberAndFailedPlainTestIsLocallyRupert
-
--- `TricappedWithSmallFirstNumberAndFailedHubTestIsLocallyRupert`.
-example : MinimalityExtra.TricappedWithSmallFirstNumberAndFailedHubTestIsLocallyRupert :=
-  MinimalityExtra.tricappedWithSmallFirstNumberAndFailedHubTestIsLocallyRupert
-/-- info: 'MinimalityExtra.tricappedWithSmallFirstNumberAndFailedHubTestIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSmallFirstNumberAndFailedHubTestIsLocallyRupert
+-- `TricappedWithSmallFirstNumberAndLargeThirdNumberIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithSmallFirstNumberAndLargeThirdNumberIsLocallyRupert :=
+  MinimalityExtra.tricappedWithSmallFirstNumberAndLargeThirdNumberIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithSmallFirstNumberAndLargeThirdNumberIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSmallFirstNumberAndLargeThirdNumberIsLocallyRupert
 
 -- `TricappedThatFailsTheRowsTestIsLocallyRupert`.
 example : MinimalityExtra.TricappedThatFailsTheRowsTestIsLocallyRupert :=

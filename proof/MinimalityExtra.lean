@@ -17325,313 +17325,35 @@ def TricappedWithSecondOuterFaceParallelAndNoCloseOuterFaceIsLocallyRupert : Pro
 
 end TricappedOneParallelOuterFace
 
-section TricappedOneParallelOuterFaceShapeTests
-
-/-! ## Shape tests for one parallel outer face and no close outer face -/
-
-open scoped RealInnerProductSpace
-
-/-- The three tests of the shape `s, p, q, r, h` with the further numbers `H = h / t`, `j = h / d₃`, `z = s / d₂`:
-
-* `V0 ≤ V1`,
-* `z (n R + p N Y0) ≤ c j R - s N B0`,
-* if `z > s k`, then `c / p + z c / s ≤ (z (1 + q P / s) - s E / p) V1`.
-
-`V0` is a lower bound and `V1` an upper bound for a ratio of two scalar products, and `R` bounds another such ratio from above. -/
-def _root_.Minimality.CapOne.Tests (s p q r h H j z : ℝ) : Prop :=
-  let k := 1 - r
-  let b0 := 1 - h
-  let δ := r - h
-  let P := p + q
-  let E := P - 1
-  let c := 1 - s * k
-  let g := 1 - p * k
-  let D := P - p * k
-  let n := H + b0
-  let N := n + j
-  let γ := 1 - p * (b0 + j)
-  let Y0 := b0 / γ
-  let B0 := (δ + k * p * j) / γ
-  let V0 := (1 + (p - s) * Y0) / s
-  let V1a := ((H + k) * D + δ * g) / (E * (q + p * h))
-  let V1 := if s * P < p then min V1a (c / (p - s * P)) else V1a
-  let F1 := if k * E ≤ δ then (P * H + b0) / (E * (q + p * h)) else (H + k) / (c * E - (p - s) * δ)
-  let R := q * P * min (V1 / c) F1
-  V0 ≤ V1 ∧ z * (n * R + p * N * Y0) ≤ c * j * R - s * N * B0 ∧
-    (s * k < z → c / p + z * c / s ≤ (z * (1 + q * P / s) - s * E / p) * V1)
-
-/-- The three tests of the shape of a tricapped tetrahedron, from the nine numbers of its caps. The letters are
-`s = d₂ / b₂₁`, `t = d₃ / b₃₁`, `h = d₃ / b₃₂`, `p = b₁₂ / d₁`, `q = b₁₃ / d₁`, `r = b₂₃ / d₂`, and `H = h / t`, `j = h / d₃`,
-`z = s / d₂`; the tests are `Minimality.CapOne.Tests`. They are meant for `d₁ = 1`. -/
-def CapOneShapeTests (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ) : Prop :=
-  let s := d₂ / b₂₁
-  let t := d₃ / b₃₁
-  let h := d₃ / b₃₂
-  let p := b₁₂ / d₁
-  let q := b₁₃ / d₁
-  let r := b₂₃ / d₂
-  Minimality.CapOne.Tests s p q r h (h / t) (h / d₃) (s / d₂)
-
-/-- **A tetrahedron with three caps, one outer face of which is parallel to a hub edge, is locally Rupert if its shape fails a test.**
-The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, with the numbers of `IsCapWithNumbers`.
-The outer face at the cap `5` is parallel to a hub edge (`d₁ = 1`), no outer face is close to the hub (`1 ≤ d₂`, `1 < d₃`), and
-`b₁₂ < 1`, `b₁₃ < 1`, `b₂₃ < d₂`. If `CapOneShapeTests` fails, then the solid is locally Rupert, for all lengths and angles.
-
-For example, `d₁, b₁₂, b₁₃ = 1, 3/4, 61/100`, `d₂, b₂₁, b₂₃ = 10, 20, 6`, `d₃, b₃₁, b₃₂ = 2, 10/3, 5` fail the second test.
-
-Why: Suppose that the solid is not locally Rupert. Views through the hub and statements about the caps give linear inequalities for the
-scalar products of the edges at the hub. Those of the cap `4` and of the direction of the parallel face bound a ratio of two of these
-products from both sides (first test) and a second ratio from above. The comparison of the caps `4` and `6` in one direction needs the
-second ratio to be large (second test). One further view exists if `s (1 - r) < z` (third test). -/
-def TricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
-    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
-      ∃ m, IsOuterNormal x t m) →
-    IsCapWithNumbers x 1 2 3 5 1 b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    1 ≤ d₂ → 1 < d₃ → b₁₂ < 1 → b₁₃ < 1 → b₂₃ < d₂ → ¬ CapOneShapeTests 1 b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ →
-    IsLocallyRupert (Finset.univ.image x)
-
-/-- **The simplest of these tests.** The solid is as in `TricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert`. Let
-`s = d₂ / b₂₁`, `t = d₃ / b₃₁`, `h = d₃ / b₃₂`, `r = b₂₃ / d₂`, `c = 1 - s (1 - r)`, `j = h / d₃`, `n = h / t + 1 - h` and
-`z = s / d₂`. If `c j ≤ n z`, then the solid is locally Rupert, for all lengths and angles.
-
-For example, `d₁, b₁₂, b₁₃ = 1, 3/4, 61/100`, `d₂, b₂₁, b₂₃ = 2, 4, 6/5`, `d₃, b₃₁, b₃₂ = 10, 50/3, 25` qualify.
-
-Why: The comparison of the caps `4` and `6` in the direction of one hub edge is a positive multiple of the squared length of this edge,
-with the factor `c j - n z`, on one side, and a positive number on the other. -/
-def TricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
-    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
-      ∃ m, IsOuterNormal x t m) →
-    IsCapWithNumbers x 1 2 3 5 1 b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    1 ≤ d₂ → 1 < d₃ → b₁₂ < 1 → b₁₃ < 1 → b₂₃ < d₂ →
-    let s := d₂ / b₂₁
-    let t := d₃ / b₃₁
-    let h := d₃ / b₃₂
-    let r := b₂₃ / d₂
-    (1 - s * (1 - r)) * (h / d₃) ≤ (h / t + (1 - h)) * (s / d₂) → IsLocallyRupert (Finset.univ.image x)
-
-end TricappedOneParallelOuterFaceShapeTests
-
 section TricappedSmallFirstNumber
 
 /-! ## Tetrahedra with three caps: the first number is at most one -/
 
-open scoped RealInnerProductSpace
+/-- **A tetrahedron with three caps with `d₁ ≤ 1 ≤ d₃`.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and
+`6` on `013`, as in `OuterFacesOfTricappedNoperts`. The vertex `0` is the *hub*, and `123` is the *base*. The numbers of the caps are those of
+`IsCapWithNumbers`: The plane of the outer face `235` has the distances `d₁ : 1` from the hub and from the corner `1`, and that of the outer
+face `124` has the distances `d₃ : 1` from the hub and from `3`. The faces `035` and `025` have the distances `b₁₂ : d₁` from `1` and `2`, and
+`b₁₃ : d₁` from `1` and `3`; the face `016` has the distances `b₂₃ : d₂` from `2` and `3`.
 
-/-!
-The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, with the numbers of `IsCapWithNumbers`. The
-letters in this section are
-`d = d₁`, `s = d₂ / b₂₁`, `p = b₁₂ / d₁`, `q = b₁₃ / d₁`, `r = b₂₃ / d₂`, `h = d₃ / b₃₂`, `H = h / (d₃ / b₃₁)`, `j = h / d₃`,
-`z = s / d₂`.
+So let `235` be at least as close to the hub as to `1` (`d₁ ≤ 1`), let `124` be at least as close to `3` as to the hub (`1 ≤ d₃`), and let
+`b₁₂ ≤ d₁`, `b₁₃ ≤ d₁`, `b₂₃ ≤ d₂`. Then the solid is locally Rupert, for all lengths and angles. There is no condition on `d₂`.
 
-For the edges `l, m, w` from the hub `0` to the corners `1, 2, 3` and `a = l - w`, `b = m - w`, the letters `x, y, U, f, B, T` are the
-scalar products `l·a`, `l·b`, `w·a`, `-w·b`, `b·b`, `l·l`.
--/
+For example, `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`, `d₂, b₂₁, b₂₃ = 2, 4, 6/5`, `d₃, b₃₁, b₃₂ = 10, 50/3, 25` qualify.
 
-/-- The coefficient of the view through the hub. Its first number is `q`, unless this view leaves the range of views. -/
-noncomputable def _root_.Minimality.CapSmall.coefA (d p q r : ℝ) : ℝ :=
-  let w := max q ((1 - d) / d * r / (1 - r))
-  d ^ 2 * w * (p + q) + d * (1 - d) * (w + q) + (1 - d) ^ 2
-
-/-- **The inequalities for the scalar products of the edges at the hub** of a tetrahedron with three caps which is not locally Rupert, if
-`d₁ ≤ 1 ≤ d₂` and `1 ≤ d₃`. "Height" is the scalar product with the direction of a view.
-
-For `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`, `d₂, b₂₁, b₂₃ = 100, 200, 60`, `d₃, b₃₁, b₃₂ = 2, 10/3, 5` no real numbers `x, y, U, f, B, T`
-satisfy them. -/
-def CapSmallRows (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ x y U f B T : ℝ) : Prop :=
-  let s := d₂ / b₂₁
-  let p := b₁₂ / d₁
-  let q := b₁₃ / d₁
-  let r := b₂₃ / d₂
-  let h := d₃ / b₃₂
-  let H := d₃ / b₃₂ / (d₃ / b₃₁)
-  let j := d₃ / b₃₂ / d₃
-  let z := d₂ / b₂₁ / d₂
-  -- the two numbers of the cap `5` are large together: `d₁ < b₁₂ + b₁₃`
-  1 < p + q ∧
-  -- `l·l` is a square
-  0 ≤ T ∧
-  -- along `w`, the corner `2` is lower than the corner `3`
-  0 < f ∧
-  -- quadrilateral view at the direction `l - s m - (1 - s) w`: the hub is not above the corner `3`
-  0 ≤ U + s * f ∧
-  -- the same view: the corner `2` is not above the corner `3`
-  0 ≤ s * B - y - f ∧
-  -- quadrilateral view at the direction `l - p m - (1 - p) w`: the hub is not above the cap `4`
-  0 ≤ H * (x - p * y) + (y + f) - p * B + (1 - h) * (U + p * f) ∧
-  -- quadrilateral view through the hub at the end `r` of its range: the cap `5` is not below the hub
-  0 ≤ (1 - r) * (x - p * y - p * f - (p + q - 1) * U - U) - (y + (p + q - 1) * f + f - p * B) ∧
-  -- at the direction `w - m` (a cap against the base): the cap `5` is not below the hub
-  0 ≤ y + (p + q) * f - p * B ∧
-  -- at the direction `w - l`: the cap `6` is not below the hub
-  x - s * y ≤ s * (f + (1 - r) * U) ∧
-  -- levels in the base plane
-  (1 - h + (1 - d₁) * j) * x ≤ (1 - p * d₁ * j) * y ∧
-  -- along `l`, the cap `4` is not higher than the cap `6`
-  (1 - s * (1 - r) + z) * ((H + (1 - h)) * T + y - (1 - h) * x) ≤
-      (H + (1 - h) + j) * ((1 - s * (1 - r)) * T - s * (y - (1 - r) * x)) ∧
-  -- quadrilateral view at the direction `l - s m`: the corner `2` is not above the cap `4`
-  j * (1 - s) * (T - x) ≤ H * (x - s * y) + (H - h + j) * (s * B - y - f + (1 - s) * f) - (H + j) * s * (U + f) ∧
-  -- if `d₁ < 1`: along the edge from the hub to the corner `1`, the corner `3` is not higher than the cap `6`
-  (d₁ < 1 → z * (T - x) ≤ x - s * y) ∧
-  -- if the range of the views through the hub is not empty (`1 - d₁ < d₂ - b₂₃`):
-  (1 - d₁ < d₂ * (1 - r) →
-    -- the cap `6` is not below the hub, where both sloping bounds of the range are equalities
-    d₂ * (s * B - y - f + (1 - s * (1 - r)) * f) ≤ (1 - s * (1 - r)) * (T - x) + s * (f + (1 - r) * U) ∧
-    -- the corner `3` is not higher than the cap `5`, at the view through the hub with the largest first number
-    T - x ≤ Minimality.CapSmall.coefA d₁ p q r * f - d₁ ^ 2 * (x - p * y) + (1 - d₁) ^ 2 * U ∧
-    -- one further view through the hub, if `d₂ - b₂₃ < 1`
-    (s * (1 - r) < z → 0 ≤ (y - s * B + s * (1 - r) * f) - (1 - r) * (x - s * y - s * (f + (1 - r) * U)) +
-      z / s * ((1 - s * (1 - r)) * T - s * (y - (1 - r) * x))))
-
-/-- **A tetrahedron with three caps with `d₁ ≤ 1 ≤ d₂` and `1 ≤ d₃` which is not locally Rupert satisfies `CapSmallRows`**, with the
-scalar products of its edges at the hub. The other conditions are `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`.
-
-An example of numbers that satisfy the conditions is `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`, `d₂, b₂₁, b₂₃ = 2, 4, 6/5`,
-`d₃, b₃₁, b₃₂ = 10, 50/3, 25`.
-
-Why: Each row is one comparison of two heights in one view. The views are quadrilateral views, views through the hub, a view along a hub
-edge, and views in which a cap or the levels of the base decide. -/
-def TricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows : Prop :=
+Why: Let `b₂₃ < d₂`. Look along directions in which the corners `2` and `3` of the base have the same height. These views form a line, from
+the foot of the perpendicular dropped from the edge to the corner `1` to the view parallel to the face of the cap `4` at that corner. Near the
+first end the outline is the pentagon `1, 6, 3, 2, 4`, and near the second end it is `0, 6, 3, 2, 4`. In the first one the cap `6` may be
+above the plane through `2` and `3` perpendicular to the direction of the view, and in the second one the cap `4` may be below it. The metric
+inequalities that a solid satisfies which is not locally Rupert show that one of the two happens. Then the view is as in
+`PlaneViewIsLocallyRupert`. If `b₂₃ = d₂`, then the face `016` is parallel to the edge `23`, and
+`TricappedWithFaceParallelToABaseEdgeIsLocallyRupert` or, for `d₁ = 1`, `TricappedWithTwoParallelFacesIsLocallyRupert` applies, with the
+corners numbered `2, 3, 1`. -/
+def TricappedWithSmallFirstNumberAndLargeThirdNumberIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
     (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
       ∃ m, IsOuterNormal x t m) →
     IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    d₁ ≤ 1 → 1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → ¬ IsLocallyRupert (Finset.univ.image x) →
-    let l := x 1 - x 0
-    let m := x 2 - x 0
-    let w := x 3 - x 0
-    let a := l - w
-    let b := m - w
-    CapSmallRows d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ ⟪l, a⟫ ⟪l, b⟫ ⟪w, a⟫ (-⟪w, b⟫) ⟪b, b⟫ ⟪l, l⟫
-
-/-- **If `CapSmallRows` has no solution, then the solid is locally Rupert**, for all lengths and angles. The conditions are those of
-`TricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows`. For example, the numbers `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`,
-`d₂, b₂₁, b₂₃ = 100, 200, 60`, `d₃, b₃₁, b₃₂ = 2, 10/3, 5` qualify. -/
-def TricappedWithSmallFirstNumberAndRowsWithoutSolutionIsLocallyRupert : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
-    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
-      ∃ m, IsOuterNormal x t m) →
-    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    d₁ ≤ 1 → 1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ →
-    (∀ x' y U f B T : ℝ, ¬ CapSmallRows d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ x' y U f B T) → IsLocallyRupert (Finset.univ.image x)
-
-/-- An upper bound `V1` of the ratio `(f + (1 - r) U) / (x - p y)`. -/
-noncomputable def _root_.Minimality.CapSmall.ratioV1 (s p q r h H : ℝ) : ℝ :=
-  let V1a := ((H + (1 - r)) * (p + q - p * (1 - r)) + (r - h) * (1 - p * (1 - r))) / ((p + q - 1) * (q + p * h))
-  if s * (p + q) < p then min V1a ((1 - s * (1 - r)) / (p - s * (p + q))) else V1a
-
-/-- An upper bound `F` of the ratio `f / (x - p y)`: the smaller of two bounds. -/
-noncomputable def _root_.Minimality.CapSmall.ratioF (s p q r h H : ℝ) : ℝ :=
-  min (if (1 - r) * (p + q - 1) ≤ r - h then ((p + q) * H + (1 - h)) / ((p + q - 1) * (q + p * h))
-      else (H + (1 - r)) / ((1 - s * (1 - r)) * (p + q - 1) - (p - s) * (r - h)))
-    (Minimality.CapSmall.ratioV1 s p q r h H / (1 - s * (1 - r)))
-
-/-- The lower bound of the ratio `y / (x - p y)`. -/
-noncomputable def _root_.Minimality.CapSmall.ratioY (d p h j : ℝ) : ℝ := (1 - h + (1 - d) * j) / (1 - p * (1 - h + j))
-
-/-- The bound `W` of the ratio `(T - p y) / (x - p y)` without a view through the hub. -/
-noncomputable def _root_.Minimality.CapSmall.boundW (s p q r h H j z : ℝ) : ℝ :=
-  min (1 + (H * s * Minimality.CapSmall.ratioV1 s p q r h H +
-      (H - h + j) * s * q * Minimality.CapSmall.ratioF s p q r h H / p) / (j * (1 - s)))
-    (1 + s * Minimality.CapSmall.ratioV1 s p q r h H / z)
-
-/-- The bound `J` of the ratio `(T - p y) / (x - p y)` from the view through the hub. -/
-noncomputable def _root_.Minimality.CapSmall.boundJ (d s p q r h H : ℝ) : ℝ :=
-  1 - d ^ 2 + Minimality.CapSmall.coefA d p q r * Minimality.CapSmall.ratioF s p q r h H
-
-/-- **The upper bound of `d₂` from the view through the hub.** -/
-def _root_.Minimality.CapSmall.HubViewTest (d s p q r h H d₂ : ℝ) : Prop :=
-  d₂ < Minimality.CapSmall.coefA d p q r + s / (1 - s * (1 - r)) - d ^ 2 / Minimality.CapSmall.ratioF s p q r h H
-
-/-- The lower bound of the first ratio is at most its upper bound. -/
-def _root_.Minimality.CapSmall.RatioTest (d s p q r h H j : ℝ) : Prop :=
-  (1 + (p - s) * Minimality.CapSmall.ratioY d p h j) / s ≤ Minimality.CapSmall.ratioV1 s p q r h H
-
-/-- The comparison of the caps `4` and `6`, with the bound `R` of the third ratio. -/
-def _root_.Minimality.CapSmall.CapsTest (d s p r h H j z R : ℝ) : Prop :=
-  (H + (1 - h) + j) * (s * ((1 - p * (1 - r)) * Minimality.CapSmall.ratioY d p h j - (1 - r)) +
-        p * z * Minimality.CapSmall.ratioY d p h j) +
-      (1 - s * (1 - r) + z) * (1 - d) * j ≤
-    ((1 - s * (1 - r)) * j - (H + (1 - h)) * z) * R
-
-/-- One further view, if `s (1 - r) < z`. -/
-def _root_.Minimality.CapSmall.FurtherViewTest (d s p q r h H z : ℝ) : Prop :=
-  s * (1 - r) < z → (1 - s * (1 - r)) / p + z * (1 - s * (1 - r)) * d ^ 2 / s ≤
-    (z * (1 + Minimality.CapSmall.coefA d p q r / s) - s * (p + q - 1) / p) * Minimality.CapSmall.ratioV1 s p q r h H
-
-/-- The tests that need no view through the hub. -/
-def _root_.Minimality.CapSmall.PlainTests (d s p q r h H j z : ℝ) : Prop :=
-  Minimality.CapSmall.RatioTest d s p q r h H j ∧
-    Minimality.CapSmall.CapsTest d s p r h H j z (Minimality.CapSmall.boundW s p q r h H j z)
-
-/-- The tests with the view through the hub. -/
-def _root_.Minimality.CapSmall.HubTests (d s p q r h H j z : ℝ) : Prop :=
-  Minimality.CapSmall.RatioTest d s p q r h H j ∧
-    Minimality.CapSmall.CapsTest d s p r h H j z
-      (min (Minimality.CapSmall.boundJ d s p q r h H) (Minimality.CapSmall.boundW s p q r h H j z)) ∧
-    Minimality.CapSmall.FurtherViewTest d s p q r h H z
-
-/-- `Minimality.CapSmall.HubViewTest`, from the nine numbers of the caps. -/
-def CapSmallHubViewTest (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ) : Prop :=
-  Minimality.CapSmall.HubViewTest d₁ (d₂ / b₂₁) (b₁₂ / d₁) (b₁₃ / d₁) (b₂₃ / d₂) (d₃ / b₃₂) (d₃ / b₃₂ / (d₃ / b₃₁)) d₂
-
-/-- `Minimality.CapSmall.PlainTests`, from the nine numbers of the caps. -/
-def CapSmallPlainTests (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ) : Prop :=
-  Minimality.CapSmall.PlainTests d₁ (d₂ / b₂₁) (b₁₂ / d₁) (b₁₃ / d₁) (b₂₃ / d₂) (d₃ / b₃₂) (d₃ / b₃₂ / (d₃ / b₃₁))
-    (d₃ / b₃₂ / d₃) (d₂ / b₂₁ / d₂)
-
-/-- `Minimality.CapSmall.HubTests`, from the nine numbers of the caps. -/
-def CapSmallHubTests (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ) : Prop :=
-  Minimality.CapSmall.HubTests d₁ (d₂ / b₂₁) (b₁₂ / d₁) (b₁₃ / d₁) (b₂₃ / d₂) (d₃ / b₃₂) (d₃ / b₃₂ / (d₃ / b₃₁))
-    (d₃ / b₃₂ / d₃) (d₂ / b₂₁ / d₂)
-
-/-- **The bound of `d₂` from the view through the hub.** The solid is as in
-`TricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows`, and `1 - d₁ < d₂ - b₂₃`. If `CapSmallHubViewTest` fails, then the
-solid is locally Rupert, for all lengths and angles.
-
-For example, `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`, `d₂, b₂₁, b₂₃ = 100, 200, 60`, `d₃, b₃₁, b₃₂ = 2, 10/3, 5` fail the test.
-
-Why: The view through the hub with the largest first number and one row of the cap `6` bound `d₂` from above. -/
-def TricappedWithSmallFirstNumberAndLargeSecondNumberIsLocallyRupert : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
-    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
-      ∃ m, IsOuterNormal x t m) →
-    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    d₁ ≤ 1 → 1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → 1 - d₁ < d₂ * (1 - b₂₃ / d₂) →
-    ¬ CapSmallHubViewTest d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ → IsLocallyRupert (Finset.univ.image x)
-
-/-- **The tests of the shape for `d₁ < 1` without the view through the hub.** The solid is as in
-`TricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows`, with `d₁ < 1`. If `CapSmallPlainTests` fails, then the solid is
-locally Rupert.
-
-For example, `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`, `d₂, b₂₁, b₂₃ = 2, 4, 6/5`, `d₃, b₃₁, b₃₂ = 10, 50/3, 25` fail the tests.
-
-Why: The rows bound three ratios of scalar products. The lower bound of the first ratio must be at most its upper bound, and the
-comparison of the caps `4` and `6` needs a large third ratio. -/
-def TricappedWithSmallFirstNumberAndFailedPlainTestIsLocallyRupert : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
-    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
-      ∃ m, IsOuterNormal x t m) →
-    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    d₁ < 1 → 1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → ¬ CapSmallPlainTests d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ →
-    IsLocallyRupert (Finset.univ.image x)
-
-/-- **The tests of the shape for `d₁ < 1` with the view through the hub.** The solid is as in
-`TricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows`, with `d₁ < 1` and `1 - d₁ < d₂ - b₂₃`. If `CapSmallHubTests` fails,
-then the solid is locally Rupert.
-
-For example, `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`, `d₂, b₂₁, b₂₃ = 2, 4, 6/5`, `d₃, b₃₁, b₃₂ = 10, 50/3, 25` fail the tests.
-
-Why: The view through the hub improves the bound of the third ratio, and one further view gives a third condition. -/
-def TricappedWithSmallFirstNumberAndFailedHubTestIsLocallyRupert : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
-    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
-      ∃ m, IsOuterNormal x t m) →
-    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    d₁ < 1 → 1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → 1 - d₁ < d₂ * (1 - b₂₃ / d₂) →
-    ¬ CapSmallHubTests d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ → IsLocallyRupert (Finset.univ.image x)
+    d₁ ≤ 1 → 1 ≤ d₃ → b₁₂ ≤ d₁ → b₁₃ ≤ d₁ → b₂₃ ≤ d₂ → IsLocallyRupert (Finset.univ.image x)
 
 end TricappedSmallFirstNumber
 
@@ -17653,7 +17375,8 @@ def _root_.Minimality.CapRows.Test (f s p q r t h : ℝ) : Prop :=
   b0 / s ≤ R0 ∧ (A0 ≤ j * R0 / b0 ∨ A0 ≤ M * (R0 - b0 / s) + j / s)
 
 /-- **A shape test for a tetrahedron with three caps, for all lengths and angles.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and
-`6` on `013`, with the numbers of `IsCapWithNumbers`. Suppose `1 ≤ d₂`, `1 ≤ d₃`, `d₁ ≤ 1` or `1 < d₃`, and `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`. Let `f` be
+`6` on `013`, with the numbers of `IsCapWithNumbers`. Suppose `1 ≤ d₁`, `1 ≤ d₂`, `1 < d₃`, and `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`. (For `d₁ ≤ 1 ≤ d₃` see
+`TricappedWithSmallFirstNumberAndLargeThirdNumberIsLocallyRupert`.) Let `f` be
 `1 - h = 1 - d₃ / b₃₂`, or, if `d₁ + d₃ - 1 < b₃₂`, the number `1 - (d₁ + d₃ - 1 - b₁₂) / (b₃₂ - b₁₂)` from the levels in the base plane. If
 `Minimality.CapRows.Test` fails for `f` and the six ratios, the solid is locally Rupert.
 
@@ -17667,7 +17390,7 @@ def TricappedThatFailsTheRowsTestIsLocallyRupert : Prop :=
     (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
       ∃ m, IsOuterNormal x t m) →
     IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    1 ≤ d₂ → 1 ≤ d₃ → d₁ ≤ 1 ∨ 1 < d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ →
+    1 ≤ d₁ → 1 ≤ d₂ → 1 < d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ →
     f = 1 - d₃ / b₃₂ ∨ (d₁ + d₃ - 1 < b₃₂ ∧ f = 1 - (d₁ + d₃ - 1 - b₁₂) / (b₃₂ - b₁₂)) →
     ¬ Minimality.CapRows.Test f (d₂ / b₂₁) (b₁₂ / d₁) (b₁₃ / d₁) (b₂₃ / d₂) (d₃ / b₃₁) (d₃ / b₃₂) →
     IsLocallyRupert (Finset.univ.image x)

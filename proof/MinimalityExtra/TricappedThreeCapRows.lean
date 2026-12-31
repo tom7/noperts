@@ -1,11 +1,14 @@
 module
 
-public import MinimalityExtra.TricappedCapSmallShapeClosed
+public import MinimalityExtra.TricappedCapDirectionRows
+public import MinimalityExtra.LinearMotion
+public import MinimalityExtra.PathInTheBasePlane
+public import MinimalityExtra.NextToAHubEdge
 
 /-!
 # A shape test for a tetrahedron with three caps, for all lengths and angles
 
-The outer faces at the caps `5` and `6` of the solid do not pass in front of the hub (`1 ≤ d₂`, `1 ≤ d₃`). A few inequalities in the
+The outer faces at the caps `5`, `6` and `4` of the solid do not pass in front of the hub (`1 ≤ d₁`, `1 ≤ d₂`, `1 < d₃`). A few inequalities in the
 scalar products of the edges at the hub, which hold if the solid is not locally Rupert, contradict each other if the nine numbers of
 the caps fail a test.
 -/
@@ -13,7 +16,7 @@ the caps fail a test.
 @[expose] public section
 
 open scoped RealInnerProductSpace
-open Finset MinimalityExtra Minimality.TricappedViews Minimality.TricappedInterval Minimality.TricappedRows Minimality.CapSmall
+open Finset MinimalityExtra Minimality.TricappedViews Minimality.TricappedInterval Minimality.TricappedRows
 
 namespace Minimality.CapRows
 
@@ -186,7 +189,7 @@ theorem quadEnds {L : Letters} (R : Rows30 L) (d20 : 0 < L.d2) (b320 : 0 < L.b32
 /-- The rows, for the solid: `contradiction` applied to its scalar products. -/
 theorem locallyRupert_of_failedTest (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ f : ℝ) (hS : Solid x)
     (n1 : IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃) (n2 : IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃)
-    (n3 : IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂) (c2 : 1 ≤ d₂) (c3 : 1 ≤ d₃) (c1 : d₁ ≤ 1 ∨ 1 < d₃)
+    (n3 : IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂) (c1 : 1 ≤ d₁) (c2 : 1 ≤ d₂) (c3 : 1 < d₃)
     (h12 : b₁₂ < d₁) (h13 : b₁₃ < d₁) (h23 : b₂₃ < d₂) (f0 : 0 ≤ f) (f1 : f ≤ 1)
     (B : ¬ IsLocallyRupert (univ.image x) →
       f * ⟪x 1 - x 0, (x 1 - x 0) - (x 3 - x 0)⟫ ≤ ⟪x 1 - x 0, (x 2 - x 0) - (x 3 - x 0)⟫)
@@ -281,48 +284,16 @@ theorem locallyRupert_of_failedTest (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ 
     have k : 0 < ⟪x 1 - x 3, x 1 - x 3⟫ := real_inner_self_pos.2 (sub_ne_zero.2 (M.inj.ne (by decide)))
     rw [show x 1 - x 3 = (x 1 - x 0) - (x 3 - x 0) by abel, real_inner_sub_sub_self, ← M.g11, ← M.g13, ← M.g33] at k
     linarith
-  -- the two rows that depend on the side of `d₁`
+  -- the two rows of the view through the edges at the hub
   have key : L.g33 - L.g13 ≤ L.s * (L.g33 - L.g23) ∧ L.g23 < L.g33 ∧ 0 ≤ L.dot L.uW (1, -L.p, -(1 - L.p)) := by
-    by_cases dle : d₁ ≤ 1
-    · obtain ⟨N, -, C⟩ := capSmall_rows x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 dle c2 c3 h12 h13 h23 hN
-      obtain ⟨-, -, y0, rA, -, rC, -⟩ := C
-      have eU : ⟪x 3 - x 0, (x 1 - x 0) - (x 3 - x 0)⟫ = L.g13 - L.g33 := by
-        rw [inner_sub_right, real_inner_comm (x 1 - x 0), ← M.g13, ← M.g33]
-      have ef : -⟪x 3 - x 0, (x 2 - x 0) - (x 3 - x 0)⟫ = L.g33 - L.g23 := by
-        rw [inner_sub_right, real_inner_comm (x 2 - x 0), ← M.g23, ← M.g33, neg_sub]
-      have eB : ⟪(x 2 - x 0) - (x 3 - x 0), (x 2 - x 0) - (x 3 - x 0)⟫ = L.g22 - 2 * L.g23 + L.g33 := by
-        rw [real_inner_sub_sub_self, ← M.g22, ← M.g23, ← M.g33]
-      rw [ef] at y0
-      rw [eU, ef] at rA
-      rw [ex, ey, eU, ef, eB] at rC
-      change 0 ≤ L.g13 - L.g33 + L.s * (L.g33 - L.g23) at rA
-      change 0 ≤ L.η / L.t * ((L.g11 - L.g13) - L.p * (L.g12 - L.g13)) + ((L.g12 - L.g13) + (L.g33 - L.g23)) -
-        L.p * (L.g22 - 2 * L.g23 + L.g33) + (1 - L.η) * ((L.g13 - L.g33) + L.p * (L.g33 - L.g23)) at rC
-      refine ⟨by linarith, by linarith, ?_⟩
-      have kH : L.k * (L.η / L.t) = 1 := by
-        have := b310.ne'
-        have := b320.ne'
-        have := d30.ne'
-        unfold Letters.k Letters.η Letters.t; field_simp
-      have i := mul_nonneg (div_pos b320 b310).le rC
-      change 0 ≤ L.k * _ at i
-      have ek : L.k * L.η = L.t := by
-        have := b310.ne'
-        have := b320.ne'
-        unfold Letters.k Letters.η Letters.t; field_simp
-      simp only [Letters.dot, Letters.uW]
-      linear_combination i + ((L.g11 - L.g13) - L.p * (L.g12 - L.g13)) * kH -
-        ((L.g13 - L.g33) + L.p * (L.g33 - L.g23)) * ek
-    · have d31 : 1 < d₃ := c1.resolve_left dle
-      have d11 : 1 ≤ d₁ := (not_le.1 dle).le
-      by_contra c
-      refine hN (isLocallyRupert_of_shape (L := L) (fun S G R => c ?_) M d11 c2 d31 h12 h13 h23)
-      have qs := quadW S R le_rfl S.ratios.sp.le
-      have qp := quadW S R S.ratios.sp.le le_rfl
-      have y := (basicRows S G R).1
-      have i := qs.1
-      simp only [Letters.dot, vw] at i
-      exact ⟨by linarith, y, qp.2.1⟩
+    by_contra c
+    refine hN (isLocallyRupert_of_shape (L := L) (fun S G R => c ?_) M c1 c2 c3 h12 h13 h23)
+    have qs := quadW S R le_rfl S.ratios.sp.le
+    have qp := quadW S R S.ratios.sp.le le_rfl
+    have y := (basicRows S G R).1
+    have i := qs.1
+    simp only [Letters.dot, vw] at i
+    exact ⟨by linarith, y, qp.2.1⟩
   obtain ⟨rA, y0, rC⟩ := key
   have ek : L.k = L.t / L.η := by
     have := b310.ne'
@@ -347,12 +318,11 @@ namespace MinimalityExtra
 
 open Minimality.CapRows
 
-/-- **A shape test from the row of level `η`.** The outer faces at the caps `5` and `6` do not pass in front of the hub, and
-`d₁ ≤ 1` or `1 < d₃`. If `Minimality.CapRows.Test` fails at `f = 1 - d₃ / b₃₂`, then the solid is locally Rupert, for all lengths
+/-- **A shape test from the row of level `η`.** No outer face passes in front of the hub (`1 ≤ d₁`, `1 ≤ d₂`, `1 < d₃`). If `Minimality.CapRows.Test` fails at `f = 1 - d₃ / b₃₂`, then the solid is locally Rupert, for all lengths
 and angles. -/
 theorem tricappedWithFailedCapRowsTestIsLocallyRupert (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ)
     (hS : Solid x) (n1 : IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃) (n2 : IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃)
-    (n3 : IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂) (c2 : 1 ≤ d₂) (c3 : 1 ≤ d₃) (c1 : d₁ ≤ 1 ∨ 1 < d₃)
+    (n3 : IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂) (c1 : 1 ≤ d₁) (c2 : 1 ≤ d₂) (c3 : 1 < d₃)
     (h12 : b₁₂ < d₁) (h13 : b₁₃ < d₁) (h23 : b₂₃ < d₂)
     (test : ¬ Test (1 - d₃ / b₃₂) (d₂ / b₂₁) (b₁₂ / d₁) (b₁₃ / d₁) (b₂₃ / d₂) (d₃ / b₃₁) (d₃ / b₃₂)) :
     IsLocallyRupert (univ.image x) := by
@@ -370,7 +340,7 @@ theorem tricappedWithFailedCapRowsTestIsLocallyRupert (x : Fin 7 → ℝ³) (d�
     lt_of_mul_lt_mul_left (p23.trans_le (mul_le_mul_of_nonneg_right h23.le b320.le)) d20.le
   have η1 : d₃ / b₃₂ < 1 := (div_lt_one b320).2 h32
   have η0 : 0 < d₃ / b₃₂ := div_pos d30 b320
-  refine locallyRupert_of_failedTest x _ _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c2 c3 c1 h12 h13 h23 (by linarith) (by linarith)
+  refine locallyRupert_of_failedTest x _ _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c1 c2 c3 h12 h13 h23 (by linarith) (by linarith)
     (fun hN => ?_) test
   set L : Letters := ⟨d₁, b₁₂, b₁₃, d₂, b₂₁, b₂₃, d₃, b₃₁, b₃₂, ⟪x 1 - x 0, x 1 - x 0⟫, ⟪x 2 - x 0, x 2 - x 0⟫,
     ⟪x 3 - x 0, x 3 - x 0⟫, ⟪x 1 - x 0, x 2 - x 0⟫, ⟪x 1 - x 0, x 3 - x 0⟫, ⟪x 2 - x 0, x 3 - x 0⟫⟩ with hL
@@ -399,7 +369,7 @@ theorem tricappedWithFailedCapRowsTestIsLocallyRupert (x : Fin 7 → ℝ³) (d�
 `f = 1 - (d₁ + d₃ - 1 - b₁₂) / (b₃₂ - b₁₂)`, if `d₁ + d₃ - 1 < b₃₂`. -/
 theorem tricappedWithFailedLevelRowsTestIsLocallyRupert (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ)
     (hS : Solid x) (n1 : IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃) (n2 : IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃)
-    (n3 : IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂) (c2 : 1 ≤ d₂) (c3 : 1 ≤ d₃) (c1 : d₁ ≤ 1 ∨ 1 < d₃)
+    (n3 : IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂) (c1 : 1 ≤ d₁) (c2 : 1 ≤ d₂) (c3 : 1 < d₃)
     (h12 : b₁₂ < d₁) (h13 : b₁₃ < d₁) (h23 : b₂₃ < d₂) (lev : d₁ + d₃ - 1 < b₃₂)
     (test : ¬ Test (1 - (d₁ + d₃ - 1 - b₁₂) / (b₃₂ - b₁₂)) (d₂ / b₂₁) (b₁₂ / d₁) (b₁₃ / d₁) (b₂₃ / d₂) (d₃ / b₃₁)
       (d₃ / b₃₂)) :
@@ -407,7 +377,7 @@ theorem tricappedWithFailedLevelRowsTestIsLocallyRupert (x : Fin 7 → ℝ³) (d
   have m : 0 < b₃₂ - b₁₂ := by linarith
   have e0 : 0 ≤ (d₁ + d₃ - 1 - b₁₂) / (b₃₂ - b₁₂) := div_nonneg (by linarith) m.le
   have e1 : (d₁ + d₃ - 1 - b₁₂) / (b₃₂ - b₁₂) ≤ 1 := (div_le_one m).2 (by linarith)
-  refine locallyRupert_of_failedTest x _ _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c2 c3 c1 h12 h13 h23 (by linarith) (by linarith)
+  refine locallyRupert_of_failedTest x _ _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c1 c2 c3 h12 h13 h23 (by linarith) (by linarith)
     (fun hN => ?_) test
   have k := (levelsInTheBasePlaneOfTricappedNoperts x _ _ _ _ _ _ _ _ _ hS n1 n2 n3 h12.le h13.le h23.le hN).1
     (by linarith) lev
@@ -452,7 +422,7 @@ theorem exThreeCapRows_solid : Solid exThreeCapRows := by
 
 example : IsLocallyRupert (univ.image exThreeCapRows) := by
   refine tricappedWithFailedLevelRowsTestIsLocallyRupert exThreeCapRows (41 / 40) (123 / 160) (1517 / 1600) (41 / 40) (41 / 22)
-    (533 / 800) (21 / 20) 2 (7 / 4) exThreeCapRows_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (Or.inr (by norm_num)) (by norm_num)
+    (533 / 800) (21 / 20) 2 (7 / 4) exThreeCapRows_solid ?_ ?_ ?_ (by norm_num) (by norm_num) (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) (by norm_num) ?_
   iterate 3
     · unfold IsCapWithNumbers
@@ -462,9 +432,9 @@ example : IsLocallyRupert (univ.image exThreeCapRows) := by
     norm_num
 
 theorem tricappedThatFailsTheRowsTestIsLocallyRupert : TricappedThatFailsTheRowsTestIsLocallyRupert := by
-  intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ f hS n1 n2 n3 c2 c3 c1 h12 h13 h23 hf test
+  intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ f hS n1 n2 n3 c1 c2 c3 h12 h13 h23 hf test
   rcases hf with rfl | ⟨lev, rfl⟩
-  · exact tricappedWithFailedCapRowsTestIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c2 c3 c1 h12 h13 h23 test
-  · exact tricappedWithFailedLevelRowsTestIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c2 c3 c1 h12 h13 h23 lev test
+  · exact tricappedWithFailedCapRowsTestIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c1 c2 c3 h12 h13 h23 test
+  · exact tricappedWithFailedLevelRowsTestIsLocallyRupert x _ _ _ _ _ _ _ _ _ hS n1 n2 n3 c1 c2 c3 h12 h13 h23 lev test
 
 end MinimalityExtra
