@@ -364,4 +364,70 @@ theorem poly2_pos_of_const_dominates_int {m n : ℕ} {c : Fin (m + 1) → Fin (n
   rw [hcast]
   exact_mod_cast hdom
 
+/-- Scaled integer 1D power-to-Bernstein conversion (no division/GCDs).
+    Valid whenever `∀ p ≤ d, Nat.choose d p ∣ D` and `0 < D`. -/
+def bernCoeffs1Z {d : ℕ} (D : ℕ) (c : Fin (d + 1) → ℤ) (i : Fin (d + 1)) : ℤ :=
+  ∑ p : Fin (d + 1), (Nat.choose i.val p.val : ℤ) * ((D / Nat.choose d p.val : ℕ) : ℤ) * c p
+
+/-- Scaled integer 2D power-to-Bernstein conversion, one axis at a time. -/
+def bernCoeffs2Z {m n : ℕ} (Dm Dn : ℕ) (c : Fin (m + 1) → Fin (n + 1) → ℤ)
+    (i : Fin (m + 1)) (j : Fin (n + 1)) : ℤ :=
+  bernCoeffs1Z Dm (fun p => bernCoeffs1Z Dn (c p) j) i
+
+lemma bernCoeffs1Z_cast {d : ℕ} {D : ℕ} (hD : ∀ p ≤ d, Nat.choose d p ∣ D)
+    (c : Fin (d + 1) → ℤ) (i : Fin (d + 1)) :
+    ((bernCoeffs1Z D c i : ℤ) : ℚ) = (D : ℚ) * bernCoeffs1Q (fun p => (c p : ℚ)) i := by
+  unfold bernCoeffs1Z bernCoeffs1Q
+  rw [mul_sum]
+  change (Int.castRingHom ℚ) (∑ p, _) = _
+  rw [map_sum]
+  refine sum_congr rfl fun p _ => ?_
+  have hp : p.val ≤ d := Nat.le_of_lt_succ p.isLt
+  have hpos : (Nat.choose d p.val : ℚ) ≠ 0 :=
+    Nat.cast_ne_zero.mpr (Nat.choose_pos hp).ne'
+  have hdiv : ((D / Nat.choose d p.val : ℕ) : ℚ) * (Nat.choose d p.val : ℚ) = (D : ℚ) := by
+    exact_mod_cast Nat.div_mul_cancel (hD p.val hp)
+  simp only [map_mul, Int.coe_castRingHom, Int.cast_natCast]
+  field_simp [hpos]
+  calc (Nat.choose i.val p.val : ℚ) * ((D / Nat.choose d p.val : ℕ) : ℚ) * (c p : ℚ) *
+        (Nat.choose d p.val : ℚ)
+      = (Nat.choose i.val p.val : ℚ) *
+          (((D / Nat.choose d p.val : ℕ) : ℚ) * (Nat.choose d p.val : ℚ)) * (c p : ℚ) := by ring
+    _ = (Nat.choose i.val p.val : ℚ) * (D : ℚ) * (c p : ℚ) := by rw [hdiv]
+    _ = (Nat.choose i.val p.val : ℚ) * (c p : ℚ) * (D : ℚ) := by ring
+
+lemma bernCoeffs2Z_cast {m n : ℕ} {Dm Dn : ℕ}
+    (hDm : ∀ p ≤ m, Nat.choose m p ∣ Dm)
+    (hDn : ∀ q ≤ n, Nat.choose n q ∣ Dn)
+    (c : Fin (m + 1) → Fin (n + 1) → ℤ)
+    (i : Fin (m + 1)) (j : Fin (n + 1)) :
+    ((bernCoeffs2Z Dm Dn c i j : ℤ) : ℚ) =
+      (Dm : ℚ) * (Dn : ℚ) * bernCoeffs2Q (fun p q => (c p q : ℚ)) i j := by
+  unfold bernCoeffs2Z bernCoeffs2Q
+  rw [bernCoeffs1Z_cast hDm]
+  have hinner : (fun p => ((bernCoeffs1Z Dn (c p) j : ℤ) : ℚ)) =
+      (fun p => (Dn : ℚ) * bernCoeffs1Q (fun q => (c p q : ℚ)) j) := by
+    funext p; exact bernCoeffs1Z_cast hDn (c p) j
+  rw [hinner]
+  unfold bernCoeffs1Q
+  rw [mul_assoc, mul_sum, mul_sum, mul_sum]
+  exact sum_congr rfl fun p _ => by dsimp only; ring
+
+/-- Pure-integer bivariate Bernstein positivity test on `[0, 1]²`. -/
+theorem poly2_pos_of_bernCoeffs2Z_pos {m n : ℕ} {Dm Dn : ℕ}
+    (hDm_pos : 0 < Dm) (hDn_pos : 0 < Dn)
+    (hDm : ∀ p ≤ m, Nat.choose m p ∣ Dm)
+    (hDn : ∀ q ≤ n, Nat.choose n q ∣ Dn)
+    {c : Fin (m + 1) → Fin (n + 1) → ℤ}
+    (hb : ∀ i j, 0 < bernCoeffs2Z Dm Dn c i j)
+    {x y : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hy0 : 0 ≤ y) (hy1 : y ≤ 1) :
+    0 < eval2 (fun p q => (c p q : ℝ)) x y := by
+  refine poly2_pos_of_int_bern_pos ?_ hx0 hx1 hy0 hy1
+  intro i j
+  have hcast := bernCoeffs2Z_cast hDm hDn c i j
+  have hposZ : (0 : ℚ) < ((bernCoeffs2Z Dm Dn c i j : ℤ) : ℚ) := by exact_mod_cast hb i j
+  have hscale : (0 : ℚ) < (Dm : ℚ) * (Dn : ℚ) := by positivity
+  rw [hcast] at hposZ
+  exact pos_of_mul_pos_right hposZ hscale.le
+
 end MinimalityExtra.Bernstein2
