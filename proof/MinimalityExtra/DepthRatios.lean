@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.LocalOrthocenter
+public import MinimalityExtra.SlidingSides
 
 @[expose] public section
 
@@ -244,5 +245,48 @@ theorem hit2_exists_delta_pos {ι : Type*} [Fintype ι]
       exact hδ i δ hδ0
         (lt_of_lt_of_le hδlt (Finset.min'_le s (δ₀ i) (Finset.mem_image_of_mem δ₀ (Finset.mem_univ i))))
   · exact ⟨1, one_pos, fun i => (hne ⟨i⟩).elim⟩
+
+/-- **Hook-up to `SlidingSides.freeAt_of_outline` (Task 37 step 1):**
+Given a `δ`-parametrized cyclic outline `r : ℝ → ZMod k → ℝ³` with fixed
+sides and a nondegenerate pair `(i, j)` for all `0 < δ < δ₀`, if every
+side-endpoint contact row satisfies the `hit2` trichotomy (strict leading sign,
+apex/tip depth `-δ` with positive divided slack, or depth `0` with positive
+divided slack), then there exists `δ₁ ∈ (0, δ₀]` such that
+`FreeAt (V δ) u` holds for all `0 < δ < δ₁`. -/
+theorem hit2_freeAt_on_Ioo
+    {k : ℕ} [NeZero k]
+    (V : ℝ → Finset ℝ³) (r : ℝ → ZMod k → ℝ³)
+    (u d w τ₀ : ℝ³) (i j : ZMod k) {δ₀ : ℝ}
+    (hδ₀ : 0 < δ₀)
+    (hr : ∀ δ, 0 < δ → δ < δ₀ → ∀ m, r δ m ∈ V δ)
+    (hs : ∀ δ, 0 < δ → δ < δ₀ → ∀ m, IsStrictSide (V δ) (r δ m) (r δ (m + 1)) u)
+    (hK : ∀ δ, 0 < δ → δ < δ₀ →
+      det3 (r δ (i + 1) - r δ i) (r δ (j + 1) - r δ j) u ≠ 0)
+    (m : ZMod k → ℝ³)
+    (hmu : ∀ q, ⟪m q, u⟫ = 0)
+    (horient : ∀ δ q (v : ℝ³),
+      det3 (r δ (q + 1) - r δ q) v u = ⟪m q, v⟫)
+    (hrow : ∀ q (p : Bool),
+      let x := fun δ => if p then r δ (q + 1) else r δ q
+      (∀ δ, 0 < δ → 0 < ⟪u, x δ⟫ * ⟪m q, d⟫ ∧
+        |⟪m q, cross w (x δ) + τ₀⟫| ≤ |⟪m q, cross w (x 0) + τ₀⟫| + 1 ∧
+        ⟪u, x 0⟫ * ⟪m q, d⟫ ≤ ⟪u, x δ⟫ * ⟪m q, d⟫ ∧
+        0 < ⟪u, x 0⟫ * ⟪m q, d⟫) ∨
+      (∀ δ, 0 < δ → ⟪u, x δ⟫ = -δ ∧ 0 < ⟪m q, cross w (x δ) + τ₀ - d⟫) ∨
+      (∀ δ, 0 < δ → ⟪u, x δ⟫ = 0 ∧ 0 < ⟪m q, cross w (x δ) + τ₀⟫)) :
+    ∃ δ₁ : ℝ, 0 < δ₁ ∧ δ₁ ≤ δ₀ ∧ ∀ δ, 0 < δ → δ < δ₁ → FreeAt (V δ) u := by
+  let idx := ZMod k × Bool
+  let x : ℝ → idx → ℝ³ := fun δ ⟨q, p⟩ => if p then r δ (q + 1) else r δ q
+  let mv : idx → ℝ³ := fun ⟨q, _⟩ => m q
+  obtain ⟨δ', hδ', hpos⟩ := hit2_exists_delta_pos u d w τ₀ mv x
+    (fun ⟨q, _⟩ => hmu q) (fun ⟨q, p⟩ => hrow q p)
+  refine ⟨min δ₀ δ', lt_min hδ₀ hδ', min_le_left _ _, fun δ hδ0 hδlt => ?_⟩
+  have hlt0 : δ < δ₀ := lt_of_lt_of_le hδlt (min_le_left _ _)
+  have hlt' : δ < δ' := lt_of_lt_of_le hδlt (min_le_right _ _)
+  refine SlidingSides.freeAt_of_outline (hr δ hδ0 hlt0) (hs δ hδ0 hlt0) (hK δ hδ0 hlt0)
+    (ω := cross u d + δ • w) (τ := δ • τ₀) fun q => ?_
+  constructor
+  · rw [horient δ q]; exact hpos (q, false) δ hδ0 hlt'
+  · rw [horient δ q]; exact hpos (q, true) δ hδ0 hlt'
 
 end MinimalityExtra.DepthRatios
