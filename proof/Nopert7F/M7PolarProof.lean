@@ -488,4 +488,25 @@ theorem boundary_S1_pos {r0 r1 r2 : ℝ}
     2 / 13 ≤ r0 ∧ 2 / 13 ≤ r1 ∧ 2 / 13 ≤ r2 := by
   refine ⟨by linarith, by linarith, by linarith⟩
 
+/-- **Pentagon branch dichotomy on the M7 polytope (`POLARS.md` §4):**
+Every point `x` in `convexHull ℝ (Set.range vert)` either satisfies
+`0 < E x.1 x.2.1 x.2.2 x.2.2` (axis-swap branch) or
+`F x.1 x.2.1 x.2.2 < 0` (kept branch, ensuring `foot_F_neg_of_Eq_nonpos`). -/
+theorem m7_pentagon_branch_dichotomy {x : P3}
+    (hx : x ∈ convexHull ℝ (Set.range vert)) :
+    0 < E x.1 x.2.1 x.2.2 x.2.2 ∨ F x.1 x.2.1 x.2.2 < 0 := by
+  by_cases hE : 0 < E x.1 x.2.1 x.2.2 x.2.2
+  · exact Or.inl hE
+  · exact Or.inr (foot_F_neg_of_Eq_nonpos hx (not_lt.mp hE))
+
+/-- **Three strictly positive lift widths on the `S = 1` boundary (`POLARS.md` §6):**
+When `S = 1` and `r_i ≤ 11/26`, all three ratios `r_i / (1 - r_i)` lie in
+`[2/11, 11/15]`, so every corner has a strictly nontrivial positive fiber. -/
+theorem boundary_S1_ratio_bounds {r0 r1 r2 : ℝ}
+    (hS : r0 + r1 + r2 = 1)
+    (h0 : r0 ≤ 11 / 26) (h1 : r1 ≤ 11 / 26) (h2 : r2 ≤ 11 / 26) :
+    0 < r0 ∧ r0 < 1 ∧ 0 < r1 ∧ r1 < 1 ∧ 0 < r2 ∧ r2 < 1 := by
+  obtain ⟨g0, g1, g2⟩ := boundary_S1_pos hS h0 h1 h2
+  exact ⟨by linarith, by linarith, by linarith, by linarith, by linarith, by linarith⟩
+
 end Nopert7F.M7PolarProof

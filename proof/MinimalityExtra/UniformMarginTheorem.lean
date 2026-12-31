@@ -230,4 +230,30 @@ theorem limit_corner_has_single_lift_of_interior_cone
   limit_corner_has_single_lift hδ hcone_ne
     (hcover_of_interior_cone hcone_ne hint)
 
+/-- **Simultaneous single-lift selection over finitely many corners (Task 16):**
+If every corner `k : κ` of the limiting shadow has a fiber segment `[a k, b k]`
+satisfying the interior-cone uniform margin hypothesis `hint k` for the same
+limiting motion `(ω, τ)` and margin `δ > 0`, then there exists a simultaneous
+choice of single lifts `x : κ → ℝ³` with `x k ∈ [a k, b k]` making every
+incident side normal strictly inward at every corner simultaneously. -/
+theorem exists_simultaneous_lifts_of_interior_cones {κ : Type*}
+    (m₁ m₂ a b : κ → ℝ³) (ω τ : ℝ³) {δ : ℝ} (hδ : 0 < δ)
+    (hcone_ne : ∀ (k : κ) (c₁ c₂ : ℝ), 0 ≤ c₁ → 0 ≤ c₂ → 0 < c₁ + c₂ →
+      c₁ • m₁ k + c₂ • m₂ k ≠ 0)
+    (hint : ∀ (k : κ) (c₁ c₂ : ℝ), 0 < c₁ → 0 < c₂ →
+      ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧
+        ⟪‖c₁ • m₁ k + c₂ • m₂ k‖⁻¹ • (c₁ • m₁ k + c₂ • m₂ k),
+          cross ω ((1 - t) • a k + t • b k) + τ⟫ ≤ -δ) :
+    ∃ x : κ → ℝ³,
+      (∀ k, ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧ x k = (1 - t) • a k + t • b k) ∧
+      (∀ k, ⟪m₁ k, cross ω (x k) + τ⟫ < 0 ∧ ⟪m₂ k, cross ω (x k) + τ⟫ < 0) := by
+  have hex : ∀ k : κ, ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧
+      ⟪m₁ k, cross ω ((1 - t) • a k + t • b k) + τ⟫ < 0 ∧
+      ⟪m₂ k, cross ω ((1 - t) • a k + t • b k) + τ⟫ < 0 := fun k =>
+    limit_corner_has_single_lift_of_interior_cone hδ (hcone_ne k) (hint k)
+  choose t ht0 ht1 hm1 hm2 using hex
+  exact ⟨fun k => (1 - t k) • a k + t k • b k,
+    fun k => ⟨t k, ht0 k, ht1 k, rfl⟩,
+    fun k => ⟨hm1 k, hm2 k⟩⟩
+
 end MinimalityExtra.UniformMarginTheorem
