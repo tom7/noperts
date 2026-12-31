@@ -197,4 +197,46 @@ theorem expand_torque_balance {G ι : Type*} [Fintype G] [Fintype ι]
           exact Finset.sum_congr rfl fun g _ => (Finset.smul_sum).symm
       _ = 0 := htorque
 
+/-- **Raw-contact soundness of a four-torque certificate (Task 29):**
+If at most four admissible zero-force groups (`λ_{g,i} ≥ 0`, `∑ λ_{g,i} > 0`,
+`∑ λ_{g,i} • m_i = 0`) have `0` in the convex hull of their torque vectors
+`T_g = ∑ λ_{g,i} • cross (x i) (m i)`, then NO rigid motion `(ω, τ)` makes
+all raw contact slacks `⟪m i, cross ω (x i) + τ⟫` strictly positive. -/
+theorem raw_contacts_blocked_of_four_torques {G ι : Type*} [Fintype G] [Fintype ι]
+    (m x : ι → ℝ³) (lam : G → ι → ℝ)
+    (hlam0 : ∀ g i, 0 ≤ lam g i)
+    (hlam_pos : ∀ g, 0 < ∑ i : ι, lam g i)
+    (hforce : ∀ g, ∑ i : ι, lam g i • m i = 0)
+    (hfour : ∃ S : Finset ℝ³,
+      (S : Set ℝ³) ⊆ Set.range (fun g => ∑ i : ι, lam g i • cross (x i) (m i)) ∧
+      S.card ≤ 4 ∧ (0 : ℝ³) ∈ convexHull ℝ (S : Set ℝ³)) :
+    ¬ ∃ ω τ : ℝ³, ∀ i : ι, 0 < ⟪m i, cross ω (x i) + τ⟫ := by
+  rintro ⟨ω, τ, hpos⟩
+  have hspin : ∀ g : G, 0 < ⟪ω, ∑ i : ι, lam g i • cross (x i) (m i)⟫ := by
+    intro g
+    have hτ_zero : ∑ i : ι, lam g i * ⟪m i, τ⟫ = 0 := by
+      have : ⟪∑ i : ι, lam g i • m i, τ⟫ = 0 := by rw [hforce g, inner_zero_left]
+      simpa [sum_inner, real_inner_smul_left] using this
+    have heq : ⟪ω, ∑ i : ι, lam g i • cross (x i) (m i)⟫ =
+        ∑ i : ι, lam g i * ⟪m i, cross ω (x i) + τ⟫ := by
+      rw [inner_sum]
+      calc ∑ i : ι, ⟪ω, lam g i • cross (x i) (m i)⟫
+          = ∑ i : ι, lam g i * ⟪m i, cross ω (x i)⟫ :=
+            Finset.sum_congr rfl fun i _ => by
+              rw [real_inner_smul_right, ← inner_cross_eq_torque]
+        _ = (∑ i : ι, lam g i * ⟪m i, cross ω (x i)⟫) +
+            (∑ i : ι, lam g i * ⟪m i, τ⟫) := by rw [hτ_zero, add_zero]
+        _ = ∑ i : ι, lam g i * ⟪m i, cross ω (x i) + τ⟫ := by
+            rw [← Finset.sum_add_distrib]
+            exact Finset.sum_congr rfl fun i _ => by rw [inner_add_right]; ring
+    rw [heq]
+    have hex : ∃ i : ι, 0 < lam g i := by
+      by_contra hall; push Not at hall
+      have : ∑ i : ι, lam g i ≤ 0 := Finset.sum_nonpos fun i _ => hall i
+      linarith [hlam_pos g]
+    obtain ⟨i0, hi0⟩ := hex
+    exact lt_of_lt_of_le (mul_pos hi0 (hpos i0))
+      (Finset.single_le_sum (fun i _ => mul_nonneg (hlam0 g i) (hpos i).le) (Finset.mem_univ i0))
+  exact (blocked_iff_exists_card_le_four_zero_mem_convexHull _).mpr hfour ⟨ω, hspin⟩
+
 end MinimalityExtra.FourTorques

@@ -200,4 +200,122 @@ theorem affine_pos_on_convex_combo {P ι κ : Type*} [AddCommGroup P] [Module �
   exact lt_of_lt_of_le (mul_pos hk0 (hverts k0))
     (Finset.single_le_sum (fun k _ => mul_nonneg (hlam0 k) (hverts k).le) (Finset.mem_univ k0))
 
+/-- **Homogenized affine simplex-vertex sufficiency (Task 28):**
+Includes an explicit constant term `c : ι → ℝ` (equivalent to homogenizing
+`(h, 1)`): if `0 < ∑ i, w i * (b i (v k) + c i)` holds at every vertex `v k`,
+then it holds at every convex combination `∑ k, lam k • v k`. -/
+theorem affine_pos_on_convex_combo_const {P ι κ : Type*} [AddCommGroup P] [Module ℝ P]
+    [Fintype ι] [Fintype κ]
+    (b : ι → P →ₗ[ℝ] ℝ) (c : ι → ℝ) (w : ι → ℝ) (lam : κ → ℝ) (v : κ → P)
+    (hlam0 : ∀ k, 0 ≤ lam k) (hlam1 : ∑ k, lam k = 1)
+    (hverts : ∀ k, 0 < ∑ i, w i * (b i (v k) + c i)) :
+    0 < ∑ i, w i * (b i (∑ k, lam k • v k) + c i) := by
+  let bH : ι → (P × ℝ) →ₗ[ℝ] ℝ := fun i =>
+    { toFun := fun p => b i p.1 + p.2 * c i
+      map_add' := fun p q => by simp only [Prod.fst_add, Prod.snd_add, map_add]; ring
+      map_smul' := fun r p => by
+        simp only [Prod.smul_fst, Prod.smul_snd, map_smul, smul_eq_mul, RingHom.id_apply]; ring }
+  have hcomb : ∑ k, lam k • (v k, (1 : ℝ)) = (∑ k, lam k • v k, (1 : ℝ)) :=
+    Prod.ext (by simp [Prod.fst_sum]) (by simp [Prod.snd_sum, hlam1])
+  have hres := affine_pos_on_convex_combo bH w lam (fun k => (v k, (1 : ℝ))) hlam0 hlam1
+    (fun k => by simpa [bH] using hverts k)
+  rw [hcomb] at hres
+  simpa [bH] using hres
+
+/-- **Construct a right-handed orthonormal frame for any nonzero `u : ℝ³` (Task 28).** -/
+theorem exists_right_handed_frame {u : ℝ³} (hu : u ≠ 0) :
+    ∃ (e₁ e₂ e₃ : ℝ³) (c : ℝ),
+      0 < c ∧ u = c • e₃ ∧
+      (∀ v : ℝ³, v = ⟪e₁, v⟫ • e₁ + ⟪e₂, v⟫ • e₂ + ⟪e₃, v⟫ • e₃) ∧
+      ⟪e₁, e₁⟫ = 1 ∧ ⟪e₂, e₂⟫ = 1 ∧ ⟪e₃, e₃⟫ = 1 ∧
+      ⟪e₁, e₂⟫ = 0 ∧ ⟪e₁, e₃⟫ = 0 ∧ ⟪e₂, e₃⟫ = 0 ∧
+      cross e₁ e₂ = e₃ := by
+  have hi : ∀ a b : ℝ³, ⟪a, b⟫ = a 0 * b 0 + a 1 * b 1 + a 2 * b 2 := fun a b => by
+    simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]; ring
+  have hc : 0 < ‖u‖ := norm_pos_iff.mpr hu
+  set e₃ : ℝ³ := ‖u‖⁻¹ • u
+  have he33 : ⟪e₃, e₃⟫ = 1 := by
+    rw [real_inner_self_eq_norm_sq, show ‖e₃‖ = 1 by
+      simp [e₃, norm_smul, inv_mul_cancel₀ hc.ne']]
+    norm_num
+  have huc : u = ‖u‖ • e₃ := by
+    simp [e₃, smul_smul, mul_inv_cancel₀ hc.ne']
+  have hcr0 : ∀ a b : ℝ³, cross a b 0 = a 1 * b 2 - a 2 * b 1 := fun _ _ => rfl
+  have hcr1 : ∀ a b : ℝ³, cross a b 1 = a 2 * b 0 - a 0 * b 2 := fun _ _ => rfl
+  have hcr2 : ∀ a b : ℝ³, cross a b 2 = a 0 * b 1 - a 1 * b 0 := fun _ _ => rfl
+  have hlag : ∀ a b : ℝ³, ⟪cross a b, cross a b⟫ = ⟪a, a⟫ * ⟪b, b⟫ - ⟪a, b⟫ ^ 2 := fun a b => by
+    rw [hi, hi, hi, hi, hcr0, hcr1, hcr2]; ring
+  let r : ℝ³ := if |e₃ 0| < 1 / 2 then WithLp.toLp 2 ![1, 0, 0] else WithLp.toLp 2 ![0, 1, 0]
+  have hr_ne : cross r e₃ ≠ 0 := by
+    intro h0
+    have hsq : ⟪cross r e₃, cross r e₃⟫ = 0 := by rw [h0, inner_zero_left]
+    rw [hlag, he33, mul_one] at hsq
+    have he3_sum : e₃ 0 ^ 2 + e₃ 1 ^ 2 + e₃ 2 ^ 2 = 1 := by
+      have := he33; rw [hi] at this; linarith
+    by_cases hsmall : |e₃ 0| < 1 / 2
+    · have hr0 : r = WithLp.toLp 2 ![1, 0, 0] := by simp [r]; linarith
+      rw [hr0, hi, hi] at hsq
+      simp at hsq
+      have : e₃ 0 ^ 2 = 1 := by linarith
+      have : |e₃ 0| = 1 := by nlinarith [sq_abs (e₃ 0), abs_nonneg (e₃ 0)]
+      linarith
+    · have hr0 : r = WithLp.toLp 2 ![0, 1, 0] := by simp [r]; linarith
+      rw [hr0, hi, hi] at hsq
+      simp at hsq
+      have h0ge : (1 / 2 : ℝ) ≤ |e₃ 0| := not_lt.mp hsmall
+      have h0sq : (1 / 4 : ℝ) ≤ e₃ 0 ^ 2 := by nlinarith [sq_abs (e₃ 0)]
+      nlinarith [sq_nonneg (e₃ 2)]
+  have ha_pos : 0 < ‖cross r e₃‖ := norm_pos_iff.mpr hr_ne
+  set e₁ : ℝ³ := ‖cross r e₃‖⁻¹ • cross r e₃
+  have he11 : ⟪e₁, e₁⟫ = 1 := by
+    rw [real_inner_self_eq_norm_sq, show ‖e₁‖ = 1 by
+      simp [e₁, norm_smul, inv_mul_cancel₀ ha_pos.ne']]
+    norm_num
+  have he13 : ⟪e₁, e₃⟫ = 0 := by
+    have hperp : ⟪cross r e₃, e₃⟫ = 0 := by rw [hi, hcr0, hcr1, hcr2]; ring
+    exact (real_inner_smul_left _ _ _).trans (by rw [hperp, mul_zero])
+  set e₂ : ℝ³ := cross e₃ e₁
+  have he22 : ⟪e₂, e₂⟫ = 1 := by
+    have he31 : ⟪e₃, e₁⟫ = 0 := by rw [real_inner_comm, he13]
+    rw [show e₂ = cross e₃ e₁ from rfl, hlag, he33, he11, he31]; norm_num
+  have he12 : ⟪e₁, e₂⟫ = 0 := by
+    rw [show e₂ = cross e₃ e₁ from rfl, hi, hcr0, hcr1, hcr2]; ring
+  have he23 : ⟪e₂, e₃⟫ = 0 := by
+    rw [show e₂ = cross e₃ e₁ from rfl, hi, hcr0, hcr1, hcr2]; ring
+  have hcross12 : cross e₁ e₂ = e₃ := by
+    have hcr : cross e₁ (cross e₃ e₁) = ⟪e₁, e₁⟫ • e₃ - ⟪e₁, e₃⟫ • e₁ := by
+      ext i
+      fin_cases i
+      · change cross e₁ (cross e₃ e₁) 0 = ⟪e₁, e₁⟫ * e₃ 0 - ⟪e₁, e₃⟫ * e₁ 0
+        rw [hcr0, hcr1, hcr2, hi, hi]; ring
+      · change cross e₁ (cross e₃ e₁) 1 = ⟪e₁, e₁⟫ * e₃ 1 - ⟪e₁, e₃⟫ * e₁ 1
+        rw [hcr1, hcr2, hcr0, hi, hi]; ring
+      · change cross e₁ (cross e₃ e₁) 2 = ⟪e₁, e₁⟫ * e₃ 2 - ⟪e₁, e₃⟫ * e₁ 2
+        rw [hcr2, hcr0, hcr1, hi, hi]; ring
+    rw [show e₂ = cross e₃ e₁ from rfl, hcr, he11, he13, one_smul, zero_smul, sub_zero]
+  have hbasis : ∀ v : ℝ³, v = ⟪e₁, v⟫ • e₁ + ⟪e₂, v⟫ • e₂ + ⟪e₃, v⟫ • e₃ := by
+    intro v
+    have hD : Minimality.det3 e₁ e₂ e₃ = 1 := by
+      have : Minimality.det3 e₁ e₂ e₃ = ⟪cross e₁ e₂, e₃⟫ := by
+        rw [Minimality.det3, hi, hi]
+        simp only [Minimality.cross, cross, WithLp.ofLp_toLp, Matrix.cons_val_zero,
+          Matrix.cons_val_one, Matrix.cons_val_two]
+      rw [this, hcross12, he33]
+    obtain ⟨x, y, z, hv⟩ :=
+      Minimality.EdgeShadow.exists_coords (A := e₁) (B := e₂) (C := e₃) (by linarith) v
+    have he21 : ⟪e₂, e₁⟫ = 0 := by rw [real_inner_comm, he12]
+    have he31 : ⟪e₃, e₁⟫ = 0 := by rw [real_inner_comm, he13]
+    have he32 : ⟪e₃, e₂⟫ = 0 := by rw [real_inner_comm, he23]
+    have hproj : ∀ (a : ℝ³),
+        ⟪a, v⟫ = x * ⟪a, e₁⟫ + y * ⟪a, e₂⟫ + z * ⟪a, e₃⟫ := by
+      intro a
+      calc ⟪a, v⟫ = ⟪a, x • e₁ + y • e₂ + z • e₃⟫ := congrArg (⟪a, ·⟫) hv
+        _ = ⟪a, x • e₁⟫ + ⟪a, y • e₂⟫ + ⟪a, z • e₃⟫ := by rw [inner_add_right, inner_add_right]
+        _ = x * ⟪a, e₁⟫ + y * ⟪a, e₂⟫ + z * ⟪a, e₃⟫ := by simp only [real_inner_smul_right]
+    have hx : ⟪e₁, v⟫ = x := by rw [hproj e₁, he11, he12, he13]; ring
+    have hy : ⟪e₂, v⟫ = y := by rw [hproj e₂, he21, he22, he23]; ring
+    have hz : ⟪e₃, v⟫ = z := by rw [hproj e₃, he31, he32, he33]; ring
+    rw [hx, hy, hz]; exact hv
+  exact ⟨e₁, e₂, e₃, ‖u‖, hc, huc, hbasis, he11, he22, he33, he12, he13, he23, hcross12⟩
+
 end MinimalityExtra.TranslationElimPhysical
