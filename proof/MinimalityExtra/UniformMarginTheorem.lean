@@ -169,4 +169,50 @@ theorem boundary_normal_margin_on_compact {F : Set ℝ³} (hF : IsCompact F)
   exact margin_passes_to_limit (hm.comp hφ.tendsto_atTop) hlim
     tendsto_const_nhds tendsto_const_nhds (fun j => hx (φ j))
 
+/-- **Extending uniform margin from interior cone normals to the closed cone (Task 16):**
+If every **strictly interior** unit cone normal `(c₁ > 0, c₂ > 0)` admits a lift
+on the fiber segment `[(1 - t) • a + t • b, t ∈ [0, 1]]` with margin `≤ -δ`,
+then **every** nonzero nonnegative cone normal `(c₁ ≥ 0, c₂ ≥ 0, c₁ + c₂ > 0)`
+admits such a lift — directly discharging the `hcover` hypothesis of
+`limit_corner_has_single_lift`. -/
+theorem hcover_of_interior_cone {m₁ m₂ a b ω τ : ℝ³} {δ : ℝ}
+    (hcone_ne : ∀ c₁ c₂ : ℝ, 0 ≤ c₁ → 0 ≤ c₂ → 0 < c₁ + c₂ → c₁ • m₁ + c₂ • m₂ ≠ 0)
+    (hint : ∀ c₁ c₂ : ℝ, 0 < c₁ → 0 < c₂ →
+      ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧
+        ⟪‖c₁ • m₁ + c₂ • m₂‖⁻¹ • (c₁ • m₁ + c₂ • m₂),
+          cross ω ((1 - t) • a + t • b) + τ⟫ ≤ -δ) :
+    ∀ c₁ c₂ : ℝ, 0 ≤ c₁ → 0 ≤ c₂ → 0 < c₁ + c₂ →
+      ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧
+        ⟪‖c₁ • m₁ + c₂ • m₂‖⁻¹ • (c₁ • m₁ + c₂ • m₂),
+          cross ω ((1 - t) • a + t • b) + τ⟫ ≤ -δ := by
+  intro c₁ c₂ hc1 hc2 hcsum
+  let F : Set ℝ³ := (fun t : ℝ => (1 - t) • a + t • b) '' Set.Icc 0 1
+  have hF : IsCompact F :=
+    isCompact_Icc.image (by fun_prop)
+  let seq : ℕ → ℝ³ := fun n =>
+    let d₁ : ℝ := c₁ + 1 / (n + 1 : ℝ)
+    let d₂ : ℝ := c₂ + 1 / (n + 1 : ℝ)
+    ‖d₁ • m₁ + d₂ • m₂‖⁻¹ • (d₁ • m₁ + d₂ • m₂)
+  let target : ℝ³ := ‖c₁ • m₁ + c₂ • m₂‖⁻¹ • (c₁ • m₁ + c₂ • m₂)
+  have hinv_t : Tendsto (fun n : ℕ => (1 : ℝ) / (n + 1 : ℝ)) atTop (𝓝 0) :=
+    tendsto_one_div_add_atTop_nhds_zero_nat
+  have hvec : Tendsto (fun n : ℕ => (c₁ + 1 / (n + 1 : ℝ)) • m₁ + (c₂ + 1 / (n + 1 : ℝ)) • m₂)
+      atTop (𝓝 (c₁ • m₁ + c₂ • m₂)) := by
+    have h1 : Tendsto (fun n : ℕ => c₁ + 1 / (n + 1 : ℝ)) atTop (𝓝 c₁) := by
+      simpa using tendsto_const_nhds.add hinv_t
+    have h2 : Tendsto (fun n : ℕ => c₂ + 1 / (n + 1 : ℝ)) atTop (𝓝 c₂) := by
+      simpa using tendsto_const_nhds.add hinv_t
+    exact (h1.smul_const m₁).add (h2.smul_const m₂)
+  have hne0 : ‖c₁ • m₁ + c₂ • m₂‖ ≠ 0 := norm_ne_zero_iff.mpr (hcone_ne c₁ c₂ hc1 hc2 hcsum)
+  have hseq : Tendsto seq atTop (𝓝 target) :=
+    (hvec.norm.inv₀ hne0).smul hvec
+  have hpt : ∀ n : ℕ, ∃ x ∈ F, ⟪seq n, cross ω x + τ⟫ ≤ -δ := fun n => by
+    have hd1 : 0 < c₁ + 1 / (n + 1 : ℝ) := by positivity
+    have hd2 : 0 < c₂ + 1 / (n + 1 : ℝ) := by positivity
+    obtain ⟨t, ht0, ht1, ht⟩ := hint (c₁ + 1 / (n + 1 : ℝ)) (c₂ + 1 / (n + 1 : ℝ)) hd1 hd2
+    exact ⟨(1 - t) • a + t • b, ⟨t, ⟨ht0, ht1⟩, rfl⟩, ht⟩
+  obtain ⟨x₀, ⟨t, ⟨ht0, ht1⟩, rfl⟩, hx₀⟩ :=
+    boundary_normal_margin_on_compact hF hseq hpt
+  exact ⟨t, ht0, ht1, hx₀⟩
+
 end MinimalityExtra.UniformMarginTheorem

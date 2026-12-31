@@ -86,6 +86,53 @@ theorem exists_small_generic_slope (D : Finset (ℝ × ℝ))
         field_simp [hd2]; linarith
       exact ht_not (ht_eq ▸ Finset.mem_image_of_mem _ hd)
 
+/-- **Perturbing a section slope while preserving strict inequalities (Task 31):**
+Given a finite set `D` of nonzero 2D directions (vertex depth ties and
+horizontal double normals), a finite family of strict inequalities `0 < c k`
+holding at the unperturbed slope `0`, and any `ε > 0`, there exists a small
+slope `g : ℝ × ℝ` with `|g.1| < ε`, `|g.2| < ε` that simultaneously avoids
+every direction in `D` (`dot2 g d ≠ 0`) and preserves every strict sign
+`0 < c k + g.1 * a₁ k + g.2 * a₂ k`. -/
+theorem exists_small_generic_slope_preserving {ι : Type*} [Fintype ι]
+    (D : Finset (ℝ × ℝ)) (hD : ∀ d ∈ D, d ≠ 0)
+    (c a₁ a₂ : ι → ℝ) (hc : ∀ k, 0 < c k)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ g : ℝ × ℝ, |g.1| < ε ∧ |g.2| < ε ∧
+      (∀ d ∈ D, dot2 g d ≠ 0) ∧
+      (∀ k, 0 < c k + g.1 * a₁ k + g.2 * a₂ k) := by
+  classical
+  have hrad : ∃ δ : ℝ, 0 < δ ∧ δ ≤ ε ∧
+      ∀ k : ι, δ * (|a₁ k| + |a₂ k| + 1) < c k := by
+    by_cases hne : Nonempty ι
+    · let r : ι → ℝ := fun k => c k / (|a₁ k| + |a₂ k| + 1)
+      have hr_pos : ∀ k, 0 < r k := fun k => div_pos (hc k) (by positivity)
+      let s := Finset.univ.image r
+      have hs_ne : s.Nonempty := Finset.univ_nonempty.image r
+      let m := s.min' hs_ne
+      have hm_pos : 0 < m := by
+        obtain ⟨k, _, hk⟩ := Finset.mem_image.mp (Finset.min'_mem s hs_ne)
+        dsimp only [m]; rw [← hk]; exact hr_pos k
+      refine ⟨min ε (m / 2), lt_min hε (by linarith), min_le_left _ _, fun k => ?_⟩
+      have hB : 0 < |a₁ k| + |a₂ k| + 1 := by positivity
+      have hle : m ≤ r k := Finset.min'_le s (r k) (Finset.mem_image_of_mem r (Finset.mem_univ k))
+      have hlt : min ε (m / 2) < r k := lt_of_le_of_lt (min_le_right _ _) (by linarith)
+      exact (lt_div_iff₀ hB).mp hlt
+    · exact ⟨ε, hε, le_rfl, fun k => (hne ⟨k⟩).elim⟩
+  obtain ⟨δ, hδ, hδε, hbound⟩ := hrad
+  obtain ⟨g, hg1, hg2, hgen⟩ := exists_small_generic_slope D hD hδ
+  refine ⟨g, lt_of_lt_of_le hg1 hδε, lt_of_lt_of_le hg2 hδε, hgen, fun k => ?_⟩
+  have h1 : -(δ * |a₁ k|) ≤ g.1 * a₁ k := by
+    have hb : |g.1| * |a₁ k| ≤ δ * |a₁ k| := mul_le_mul_of_nonneg_right hg1.le (abs_nonneg _)
+    have hc' : -(|g.1| * |a₁ k|) ≤ g.1 * a₁ k := by
+      simpa [abs_mul] using neg_abs_le (g.1 * a₁ k)
+    linarith
+  have h2 : -(δ * |a₂ k|) ≤ g.2 * a₂ k := by
+    have hb : |g.2| * |a₂ k| ≤ δ * |a₂ k| := mul_le_mul_of_nonneg_right hg2.le (abs_nonneg _)
+    have hc' : -(|g.2| * |a₂ k|) ≤ g.2 * a₂ k := by
+      simpa [abs_mul] using neg_abs_le (g.2 * a₂ k)
+    linarith
+  linarith [hbound k]
+
 /-- **Triangular fiber lift helper (`POLARS.md` §6):**
 Given three nonempty open intervals `(lo i, hi i)` (`i : Fin 3`), there exist
 pairwise distinct heights `h 0, h 1, h 2` with `lo i < h i < hi i`. -/
