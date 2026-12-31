@@ -17365,19 +17365,39 @@ def BipyramidInNeitherRegionWithAFaceNotVisibleIsLocallyRupert : Prop :=
     ((1 - b) * k + m * (1 - J - c) < 0 → 1 - c - k + J * (m - b) < 0 → H + m ≤ b * s0 → ∃ u : ℝ³, HasOutline x u ![3, 5, 0, 6]) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
 
+/-- **Only the face `046` hidden, with the face `125` visible.** Let a bipyramid over a pentagon have numbers as in `HasBipyramidNumbers`. Suppose that
+* `d (a - 1) < b (1 - i)`: the face `125` is visible in the view from `3` to `6`.
+* In the view from `3` to `2` the face `046` is hidden (`1 - c - k + J (m - b) < 0`) and the face `045` is not (`0 ≤ (1 - b) k + m (1 - J - c)`).
+* Not both `b = 1` and `J + c = 1`.
+
+Then the solid is locally Rupert, and so is every image of it under a linear bijection. So this is a condition on the shape only, for all lengths and angles.
+(Where the face `125` is not visible, see `BipyramidInNeitherRegionWithAFaceNotVisibleIsLocallyRupert`.)
+
+Why: If `b J + c > 1`, a height test at a short edge, a ring vertex in the plane of the apexes, a quadrilateral or two mirror labels in the numbering
+`3 2 1 0 4` with the apexes exchanged, a view along an apex edge or a side parallel to a face applies. Otherwise `b < 1`, or `b = 1` and `J + c = 1`. For
+`b < 1` the cases are views from the neighbors of the apexes, a visible face at the apex vertex, a pentagon shadow and a view behind a vertex. -/
+def BipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (a b m i d f J c k H s0 s1 : ℝ), HasBipyramidNumbers x a b m i d f J c k H s0 s1 →
+    d * (a - 1) < b * (1 - i) → 0 ≤ (1 - b) * k + m * (1 - J - c) → 1 - c - k + J * (m - b) < 0 → ¬ (b = 1 ∧ J + c = 1) →
+    ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (Finset.univ.image fun j => A (x j))
+
 /-- **A bipyramid over a pentagon that is not Rupert is in one of two regions.** As `BipyramidThatIsNotRupertIsInOneOfThreeRegions`, without the region where neither
 `045` nor `046` is hidden in the view from `3` to `2` and `m < a - 1 + b`, and with the first region reduced by three inequalities: there
 `0 < H`, `b s0 < H + m` and `1 ≤ c + k`, by `BipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert`. In the second region moreover
 `d (a - 1) < b (1 - i)`: the face `125` is visible in the view from `3` to `6`, by `BipyramidInNeitherRegionWithAFaceNotVisibleIsLocallyRupert`,
-whose outline `3 5 0 6` the main case of the proof has. -/
+whose outline `3 5 0 6` the main case of the proof has. Also, in the first region `0 < b (1 - f) + d (m - a)` (the letter of the face `126` is
+positive), and in the second region, if the face `046` is hidden then so is `045`, except possibly for `b = 1`, `J + c = 1`, by
+`BipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert`. -/
 def BipyramidThatIsNotRupertIsInOneOfTwoRegions : Prop :=
   ∀ W : Finset ℝ³, IsPentagonalBipyramid W → ¬ IsRupert W →
     ∃ x : Fin 7 → ℝ³, Finset.univ.image x = W ∧ ∃ a b m i d f J c k H s0 s1 : ℝ, HasBipyramidNumbers x a b m i d f J c k H s0 s1 ∧ m ≤ b ∧
       let A := (1 - b) * k + m * (1 - J - c) < 0 ∧ 1 - c - k + J * (m - b) < 0 ∧ b * s0 ≤ H + m ∧ b * (J + c + k - 1) < c * (a - 1 + b - m)
       let B := 0 ≤ (1 - b) * k + m * (1 - J - c) ∧ 0 ≤ 1 - c - k + J * (m - b) ∧ m < a - 1 + b
       let C := J * m ≤ k ∨ J * d ≤ c * (1 - i) ∨ b * J + c ≤ 1 ∨ 1 < (b * J + c) * s0
-      (A ∧ b * (1 - i) ≤ d * (a - 1) ∧ 0 < H ∧ b * s0 < H + m ∧ 1 ≤ c + k ∧ k < J * m ∧ m ≤ a ∧ J * (f - d) ≤ (1 - i) * (1 - c - k) ∧ 1 < (b * J + c) * s0) ∨
-      (¬ A ∧ ¬ B ∧ C ∧ d * (a - 1) < b * (1 - i))
+      (A ∧ b * (1 - i) ≤ d * (a - 1) ∧ 0 < H ∧ b * s0 < H + m ∧ 1 ≤ c + k ∧ k < J * m ∧ m ≤ a ∧ J * (f - d) ≤ (1 - i) * (1 - c - k) ∧ 1 < (b * J + c) * s0 ∧
+        0 < b * (1 - f) + d * (m - a)) ∨
+      (¬ A ∧ ¬ B ∧ C ∧ d * (a - 1) < b * (1 - i) ∧
+        (1 - c - k + J * (m - b) < 0 → (1 - b) * k + m * (1 - J - c) < 0 ∨ b = 1 ∧ J + c = 1))
 
 end BipyramidsInTwoRegions
 

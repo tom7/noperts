@@ -5765,6 +5765,12 @@ example : MinimalityExtra.BipyramidInNeitherRegionWithAFaceNotVisibleIsLocallyRu
 /-- info: 'MinimalityExtra.bipyramidInNeitherRegionWithAFaceNotVisibleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidInNeitherRegionWithAFaceNotVisibleIsLocallyRupert
 
+-- `BipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert :=
+  MinimalityExtra.bipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert
+
 -- `BipyramidThatIsNotRupertIsInOneOfTwoRegions`.
 example : MinimalityExtra.BipyramidThatIsNotRupertIsInOneOfTwoRegions := MinimalityExtra.bipyramidThatIsNotRupertIsInOneOfTwoRegions
 /-- info: 'MinimalityExtra.bipyramidThatIsNotRupertIsInOneOfTwoRegions' depends on axioms: [propext, Classical.choice, Quot.sound] -/

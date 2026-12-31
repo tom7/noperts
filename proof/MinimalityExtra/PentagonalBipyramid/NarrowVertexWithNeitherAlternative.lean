@@ -4,6 +4,8 @@ public import MinimalityExtra.PentagonalBipyramid.NarrowVertexAndUnseenFaces
 public import MinimalityExtra.PentagonalBipyramid.NarrowVertexWithOnlyTheFace046Hidden
 public import MinimalityExtra.PentagonalBipyramid.NarrowVertexWithTwoParallelFaces
 public import MinimalityExtra.PentagonalBipyramid.NarrowVertexBehindAFaceWithACenter
+public import MinimalityExtra.PentagonalBipyramid.NonpositiveSecondHeight
+public import MinimalityExtra.PentagonalBipyramid.OnlyTheFace046HiddenBelowOne
 
 @[expose] public section
 
@@ -92,8 +94,14 @@ theorem bipyramidThatIsNotRupertIsInOneOfTwoRegions : BipyramidThatIsNotRupertIs
     have H0 : 0 < H := lt_of_not_ge fun H0 => no (l (.inr ⟨A.2.2.1, am, .inl ⟨H0, km⟩⟩))
     have S0 : b * s0 < H + m := lt_of_not_ge fun S => no (l (.inl ⟨H0.le, S⟩))
     have ck : 1 ≤ c + k := le_of_not_gt fun ck => no (l (.inr ⟨A.2.2.1, am, .inr ⟨A.1, A.2.1, ck⟩⟩))
-    exact .inl ⟨A, K, H0, S0, ck, km, am, T, s⟩
+    have N0 : 0 < b * (1 - f) + d * (m - a) := lt_of_not_ge fun N0 =>
+      no (SecondHeight.isLocallyRupert_of_nonpositive x a b m i d f J c k H s0 s1 h mb A.1 A.2.1 A.2.2.2 K H0 S0 ck km am T s N0)
+    exact .inl ⟨A, K, H0, S0, ck, km, am, T, s, N0⟩
   · exact (no (bipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert x a b m i d f J c k H s0 s1 h B1 B2 B3)).elim
-  · exact .inr ⟨C.1, C.2.1, C.2.2, sub_pos.1 (q C.1 C.2.1)⟩
+  · have K := sub_pos.1 (q C.1 C.2.1)
+    refine .inr ⟨C.1, C.2.1, C.2.2, K, fun Y => ?_⟩
+    rcases lt_or_ge ((1 - b) * k + m * (1 - J - c)) 0 with X | X
+    · exact .inl X
+    exact .inr <| by_contra fun t => no (bipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert x a b m i d f J c k H s0 s1 h K X Y t)
 
 end MinimalityExtra
