@@ -204,4 +204,51 @@ theorem pos_on_Ioc_of_f1_bound {f₁ f₂ T : ℝ}
     nlinarith
   nlinarith
 
+/-- **Connection to `SlidingSides.freeAt_of_outline` (Task 35 step 1):**
+Given a cyclic outline `r : ZMod k → ℝ³` along `U(t) = u + t • b` with fixed
+sides on `(0, δ₀)` and a common nondegenerate side pair `(i, j)`, if the
+leading coefficients `(f₀, f₁)` of every side-endpoint contact row satisfy
+`f₀ > 0` or (`f₀ = 0` and `f₁ > 0`), then there exists `δ ∈ (0, δ₀]` such that
+`FreeAt V (u + t • b)` holds for every `t ∈ (0, δ)`. -/
+theorem freeAt_on_Ioo_of_outline_leading_pos
+    {V : Finset ℝ³} {k : ℕ} [NeZero k]
+    {r : ZMod k → ℝ³} {u b d w τ : ℝ³} {i j : ZMod k} {δ₀ : ℝ}
+    (hδ₀ : 0 < δ₀)
+    (hr : ∀ m, r m ∈ V)
+    (hs : ∀ t, 0 < t → t < δ₀ → ∀ m, IsStrictSide V (r m) (r (m + 1)) (u + t • b))
+    (hK : ∀ t, 0 < t → t < δ₀ → det3 (r (i + 1) - r i) (r (j + 1) - r j) (u + t • b) ≠ 0)
+    (hlead : ∀ m (p : Bool),
+      let x := if p then r (m + 1) else r m
+      let e := r (m + 1) - r m
+      let f₀ := ⟪u, x⟫ * ⟪cross u e, d⟫
+      let f₁ := ⟪b, x⟫ * ⟪cross u e, d⟫ + ⟪u, x⟫ * ⟪cross b e, d⟫ + ⟪cross u e, cross w x + τ⟫
+      0 < f₀ ∨ (f₀ = 0 ∧ 0 < f₁))
+    (horient : ∀ (t : ℝ) (m : ZMod k) (v : ℝ³),
+      det3 (r (m + 1) - r m) v (u + t • b) = ⟪cross (u + t • b) (r (m + 1) - r m), v⟫) :
+    ∃ δ : ℝ, 0 < δ ∧ δ ≤ δ₀ ∧ ∀ t, 0 < t → t < δ → FreeAt V (u + t • b) := by
+  let idx := ZMod k × Bool
+  let f₀ : idx → ℝ := fun ⟨m, p⟩ =>
+    let x := if p then r (m + 1) else r m
+    ⟪u, x⟫ * ⟪cross u (r (m + 1) - r m), d⟫
+  let f₁ : idx → ℝ := fun ⟨m, p⟩ =>
+    let x := if p then r (m + 1) else r m
+    let e := r (m + 1) - r m
+    ⟪b, x⟫ * ⟪cross u e, d⟫ + ⟪u, x⟫ * ⟪cross b e, d⟫ + ⟪cross u e, cross w x + τ⟫
+  let f₂ : idx → ℝ := fun ⟨m, p⟩ =>
+    let x := if p then r (m + 1) else r m
+    let e := r (m + 1) - r m
+    ⟪b, x⟫ * ⟪cross b e, d⟫ + ⟪cross b e, cross w x + τ⟫
+  obtain ⟨δ₁, hδ₁, hpos⟩ := exists_common_interval_of_leading_pos f₀ f₁ f₂
+    (fun ⟨m, p⟩ => hlead m p)
+  refine ⟨min δ₀ δ₁, lt_min hδ₀ hδ₁, min_le_left _ _, fun t ht0 ht => ?_⟩
+  have ht0' : t < δ₀ := lt_of_lt_of_le ht (min_le_left _ _)
+  have ht1' : t < δ₁ := lt_of_lt_of_le ht (min_le_right _ _)
+  refine SlidingSides.freeAt_of_outline hr (hs t ht0 ht0') (hK t ht0 ht0')
+    (ω := cross (u + t • b) d + t • w) (τ := t • τ) fun m => ?_
+  constructor
+  · rw [horient t m, quadratic_expand]
+    exact hpos (m, false) t ht0 ht1'
+  · rw [horient t m, quadratic_expand]
+    exact hpos (m, true) t ht0 ht1'
+
 end MinimalityExtra.TriangleInterval
