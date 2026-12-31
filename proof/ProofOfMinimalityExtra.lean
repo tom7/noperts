@@ -572,6 +572,9 @@ public import MinimalityExtra.RowsOfAQuadrilateralView
 public import MinimalityExtra.OneWrongSignTwoViews
 public import MinimalityExtra.OneWrongSignShapeBound
 public import MinimalityExtra.OneWrongSignTwoProducts
+public import MinimalityExtra.PentagonFromABaseVertexToACapVertex
+public import MinimalityExtra.OneWrongSignFourRows
+public import MinimalityExtra.TricappedCapOneShapeClosed
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -5933,3 +5936,33 @@ example : MinimalityExtra.LocallyRupertForAViewAtTheOtherCornerAndABoxInequality
   MinimalityExtra.locallyRupertForAViewAtTheOtherCornerAndABoxInequality
 /-- info: 'MinimalityExtra.locallyRupertForAViewAtTheOtherCornerAndABoxInequality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForAViewAtTheOtherCornerAndABoxInequality
+
+-- `PentagonFromABaseVertexToACapVertex`.
+example : MinimalityExtra.PentagonFromABaseVertexToACapVertex :=
+  MinimalityExtra.pentagonFromABaseVertexToACapVertex
+/-- info: 'MinimalityExtra.pentagonFromABaseVertexToACapVertex' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonFromABaseVertexToACapVertex
+
+-- `PentagonFromABaseVertexToACapVertexWithoutFactor`.
+example : MinimalityExtra.PentagonFromABaseVertexToACapVertexWithoutFactor :=
+  MinimalityExtra.pentagonFromABaseVertexToACapVertexWithoutFactor
+/-- info: 'MinimalityExtra.pentagonFromABaseVertexToACapVertexWithoutFactor' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonFromABaseVertexToACapVertexWithoutFactor
+
+-- `LocallyRupertByFourRowsAtTheTip`.
+example : MinimalityExtra.LocallyRupertByFourRowsAtTheTip :=
+  MinimalityExtra.locallyRupertByFourRowsAtTheTip
+/-- info: 'MinimalityExtra.locallyRupertByFourRowsAtTheTip' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertByFourRowsAtTheTip
+
+-- `TricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert :=
+  MinimalityExtra.tricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert
+
+-- `TricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert :=
+  MinimalityExtra.tricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert

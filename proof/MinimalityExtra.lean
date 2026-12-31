@@ -17325,6 +17325,94 @@ def TricappedWithSecondOuterFaceParallelAndNoCloseOuterFaceIsLocallyRupert : Pro
 
 end TricappedOneParallelOuterFace
 
+section TricappedOneParallelOuterFaceShapeTests
+
+/-! ## Shape tests for one parallel outer face and no close outer face -/
+
+open scoped RealInnerProductSpace
+
+/-- The three tests of the shape `s, p, q, r, h` with the further numbers `H = h / t`, `j = h / d₃`, `z = s / d₂`:
+
+* `V0 ≤ V1`,
+* `z (n R + p N Y0) ≤ c j R - s N B0`,
+* if `z > s k`, then `c / p + z c / s ≤ (z (1 + q P / s) - s E / p) V1`.
+
+`V0` is a lower bound and `V1` an upper bound for a ratio of two scalar products, and `R` bounds another such ratio from above. -/
+def _root_.Minimality.CapOne.Tests (s p q r h H j z : ℝ) : Prop :=
+  let k := 1 - r
+  let b0 := 1 - h
+  let δ := r - h
+  let P := p + q
+  let E := P - 1
+  let c := 1 - s * k
+  let g := 1 - p * k
+  let D := P - p * k
+  let n := H + b0
+  let N := n + j
+  let γ := 1 - p * (b0 + j)
+  let Y0 := b0 / γ
+  let B0 := (δ + k * p * j) / γ
+  let V0 := (1 + (p - s) * Y0) / s
+  let V1a := ((H + k) * D + δ * g) / (E * (q + p * h))
+  let V1 := if s * P < p then min V1a (c / (p - s * P)) else V1a
+  let F1 := if k * E ≤ δ then (P * H + b0) / (E * (q + p * h)) else (H + k) / (c * E - (p - s) * δ)
+  let R := q * P * min (V1 / c) F1
+  V0 ≤ V1 ∧ z * (n * R + p * N * Y0) ≤ c * j * R - s * N * B0 ∧
+    (s * k < z → c / p + z * c / s ≤ (z * (1 + q * P / s) - s * E / p) * V1)
+
+/-- The three tests of the shape of a tricapped tetrahedron, from the nine numbers of its caps. The letters are
+`s = d₂ / b₂₁`, `t = d₃ / b₃₁`, `h = d₃ / b₃₂`, `p = b₁₂ / d₁`, `q = b₁₃ / d₁`, `r = b₂₃ / d₂`, and `H = h / t`, `j = h / d₃`,
+`z = s / d₂`; the tests are `Minimality.CapOne.Tests`. They are meant for `d₁ = 1`. -/
+def CapOneShapeTests (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ) : Prop :=
+  let s := d₂ / b₂₁
+  let t := d₃ / b₃₁
+  let h := d₃ / b₃₂
+  let p := b₁₂ / d₁
+  let q := b₁₃ / d₁
+  let r := b₂₃ / d₂
+  Minimality.CapOne.Tests s p q r h (h / t) (h / d₃) (s / d₂)
+
+/-- **A tetrahedron with three caps, one outer face of which is parallel to a hub edge, is locally Rupert if its shape fails a test.**
+The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, with the numbers of `IsCapWithNumbers`.
+The outer face at the cap `5` is parallel to a hub edge (`d₁ = 1`), no outer face is close to the hub (`1 ≤ d₂`, `1 < d₃`), and
+`b₁₂ < 1`, `b₁₃ < 1`, `b₂₃ < d₂`. If `CapOneShapeTests` fails, then the solid is locally Rupert, for all lengths and angles.
+
+For example, `d₁, b₁₂, b₁₃ = 1, 3/4, 61/100`, `d₂, b₂₁, b₂₃ = 10, 20, 6`, `d₃, b₃₁, b₃₂ = 2, 10/3, 5` fail the second test.
+
+Why: Suppose that the solid is not locally Rupert. Views through the hub and statements about the caps give linear inequalities for the
+scalar products of the edges at the hub. Those of the cap `4` and of the direction of the parallel face bound a ratio of two of these
+products from both sides (first test) and a second ratio from above. The comparison of the caps `4` and `6` in one direction needs the
+second ratio to be large (second test). One further view exists if `s (1 - r) < z` (third test). -/
+def TricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 1 b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    1 ≤ d₂ → 1 < d₃ → b₁₂ < 1 → b₁₃ < 1 → b₂₃ < d₂ → ¬ CapOneShapeTests 1 b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **The simplest of these tests.** The solid is as in `TricappedWithOneParallelOuterFaceAndFailedShapeTestIsLocallyRupert`. Let
+`s = d₂ / b₂₁`, `t = d₃ / b₃₁`, `h = d₃ / b₃₂`, `r = b₂₃ / d₂`, `c = 1 - s (1 - r)`, `j = h / d₃`, `n = h / t + 1 - h` and
+`z = s / d₂`. If `c j ≤ n z`, then the solid is locally Rupert, for all lengths and angles.
+
+For example, `d₁, b₁₂, b₁₃ = 1, 3/4, 61/100`, `d₂, b₂₁, b₂₃ = 2, 4, 6/5`, `d₃, b₃₁, b₃₂ = 10, 50/3, 25` qualify.
+
+Why: The comparison of the caps `4` and `6` in the direction of one hub edge is a positive multiple of the squared length of this edge,
+with the factor `c j - n z`, on one side, and a positive number on the other. -/
+def TricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 1 b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    1 ≤ d₂ → 1 < d₃ → b₁₂ < 1 → b₁₃ < 1 → b₂₃ < d₂ →
+    let s := d₂ / b₂₁
+    let t := d₃ / b₃₁
+    let h := d₃ / b₃₂
+    let r := b₂₃ / d₂
+    (1 - s * (1 - r)) * (h / d₃) ≤ (h / t + (1 - h)) * (s / d₂) → IsLocallyRupert (Finset.univ.image x)
+
+end TricappedOneParallelOuterFaceShapeTests
+
 section RightAngledSolidNearTheSeptopert
 
 /-- **Opposite tilts with a shift.** The solid, the two screens and the copy with the axes permuted by `π` are as in `RightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether`, but the tips do not have to be together: the
@@ -18588,6 +18676,81 @@ def LocallyRupertForAViewAtTheOtherCornerAndABoxInequality : Prop :=
     IsLocallyRupert (Finset.univ.image x)
 
 end OneWrongSignShapeInequalities
+
+section OneWrongSignPentagonRows
+
+/-! ## The type of the Septopert with one wrong sign: the pentagon from a base vertex to a cap vertex, and four rows -/
+
+open scoped RealInnerProductSpace
+
+/-- **The pentagon seen along the edge from a base vertex to a cap vertex.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all
+ten faces. Let `p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m`. Let `a`, `b`, `d` be different, with `q a b < 1` and `q b d < 1`, and let
+`V = x (3 + b) - x d`. Suppose that the normal `G` of the face with only `x b` next to the tip does not have a negative product with `V`. Let `m ≥ 1`, with
+`q a a * q b d ≤ q a d * q b a` if `m ≠ 1`, and
+`m * (q a d * (1 - q b a) - q b d * (1 - q a a)) ≤ q a d * q b b - q a b * q b d`.
+Then in the direction `V` the vertex `x (3 + a)` is not higher than `m` times `x b` (heights over the tip), or the solid is locally Rupert.
+The lengths and the angles are arbitrary.
+
+Why: At the views along `V + e • (p b - p d)` with a small `e > 0`, the outline is the pentagon `x 6`, `x a`, `x (3 + b)`, `x (3 + a)`, `x b`. If the inequality
+fails, then `x b` is not a peak, and no two peaks of this pentagon are apart. For the tip and `x (3 + b)` this uses the sums of two entries of `q`; for the tip and
+`x (3 + a)`, and for `x a` and `x (3 + a)`, it uses the face `x d`, `x (3 + a)`, `x (3 + b)`. -/
+def PentagonFromABaseVertexToACapVertex : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ (a b d : Fin 3), a ≠ b → b ≠ d → a ≠ d → q a b < 1 → q b d < 1 →
+    ∀ G : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] b) G →
+    ∀ V : ℝ³, V = ![x 3, x 4, x 5] b - ![x 0, x 1, x 2] d → 0 ≤ ⟪G, V⟫ →
+    ∀ m : ℝ, 1 ≤ m → 0 ≤ (m - 1) * (q a d * q b a - q a a * q b d) →
+    m * (q a d * (1 - q b a) - q b d * (1 - q a a)) ≤ q a d * q b b - q a b * q b d →
+    0 ≤ ⟪V, m • (![x 0, x 1, x 2] b - x 6) - (![x 3, x 4, x 5] a - x 6)⟫ ∨ IsLocallyRupert (Finset.univ.image x)
+
+/-- **The same with the factor `1`.** The solid and the letters are as in `PentagonFromABaseVertexToACapVertex`. If
+`q b d * (q a a + q a b - 1) ≤ q a d * (q b a + q b b - 1)`, then in the direction `V = x (3 + b) - x d` the vertex `x (3 + a)` is not higher than `x b`, or the
+solid is locally Rupert. -/
+def PentagonFromABaseVertexToACapVertexWithoutFactor : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    ∀ (a b d : Fin 3), a ≠ b → b ≠ d → a ≠ d → q a b < 1 → q b d < 1 →
+    ∀ G : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] b) G →
+    ∀ V : ℝ³, V = ![x 3, x 4, x 5] b - ![x 0, x 1, x 2] d → 0 ≤ ⟪G, V⟫ →
+    q b d * (q a a + q a b - 1) ≤ q a d * (q b a + q b b - 1) →
+    0 ≤ ⟪V, (![x 0, x 1, x 2] b - x 6) - (![x 3, x 4, x 5] a - x 6)⟫ ∨ IsLocallyRupert (Finset.univ.image x)
+
+/-- **The conditions of the four rows on the coordinates.** The letters are `u = q i i / q i k`, `x = q i j / q i k`, `z = q j j / (q j i + q j k - 1)`,
+`G = (1 - q j i) / q j k`, `λ = m / q i k - 1`, `Q = (q k k + q k j - 1) / q k i` and `s = (c j - c i * Q) / (1 - c i - c j)`, with
+`c a = q a a / (∑ b, q a b - 1)`. The first three conditions belong to the pentagon along `x (3 + k) - x j` with the factor `m`, the fourth to the pentagon
+along `x (3 + j) - x i`; the last is the shape inequality `G (x + s λ - u z) < u (s - z)`. -/
+def FourRowShapeConditions (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) (m : ℝ) : Prop :=
+  1 ≤ m ∧ 0 ≤ (m - 1) * (q i j * q k i - q i i * q k j) ∧
+  m * (q i j * (1 - q k i) - q k j * (1 - q i i)) ≤ q i j * q k k - q i k * q k j ∧
+  q j i * (q k k + q k j - 1) ≤ q k i * (q j k + q j j - 1) ∧
+  ∀ (c : Fin 3 → ℝ), (∀ a, c a = q a a / (∑ b, q a b - 1)) → ∀ u x z G l Q s : ℝ,
+    u = q i i / q i k → x = q i j / q i k → z = q j j / (q j i + q j k - 1) → G = (1 - q j i) / q j k → l = m / q i k - 1 →
+    Q = (q k k + q k j - 1) / q k i → s = (c j - c i * Q) / (1 - c i - c j) → G * (x + s * l - u * z) < u * (s - z)
+
+/-- **One wrong sign and four rows.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces, and `q i l < 1` for
+`i ≠ l`. Let `p l = x l - x 6`. Let `i`, `j`, `k` be different, and let `F`, `H` be outer normals of the faces with only `x j`, only `x k` next to the tip. Suppose
+that `F` has no negative product with `p k` and with `x (3 + j) - x i`, and that `H` has no negative product with `x (3 + k) - x j`. If
+`FourRowShapeConditions q i j k m`, then the solid is locally Rupert. The lengths and the angles at the tip are arbitrary, and no sign of the normal of the third
+face is used.
+
+Why: Suppose that the solid is not locally Rupert, and let `E = (x (3 + k) - x j) / q k i`. Then `c i + c j + c k < 1` (piercing points), and with
+`q j k < 1` and the fourth condition this gives `s > 0`. The view through two piercing points and a row of an altitude give
+`(p k + s p j) · E ≥ 0`, so `p k · E ≥ s n` with `n = -p j · E > 0`. The two pentagons give `p k · E ≤ G (p i · E) + d n` with `d = q j j / q j k`, and
+`u (p i · E) ≤ x n + λ (p k · E)`. The shape inequality contradicts these three. -/
+def LocallyRupertByFourRowsAtTheTip : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ F H : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) F → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) H →
+    0 ≤ ⟪F, ![x 0, x 1, x 2] k - x 6⟫ → 0 ≤ ⟪F, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] i⟫ → 0 ≤ ⟪H, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] j⟫ →
+    ∀ m : ℝ, FourRowShapeConditions q i j k m → IsLocallyRupert (Finset.univ.image x)
+
+end OneWrongSignPentagonRows
 
 section TieInAPair
 
