@@ -303,4 +303,50 @@ theorem poly2_pos_of_const_dominates {m n : ℕ} {c : Fin (m + 1) → Fin (n + 1
       _ = c p.1 p.2 * x ^ p.1.val * y ^ p.2.val := by ring
   linarith
 
+/-- Computable 1D power-to-Bernstein conversion over `ℚ`. -/
+def bernCoeffs1Q {d : ℕ} (c : Fin (d + 1) → ℚ) (i : Fin (d + 1)) : ℚ :=
+  ∑ p : Fin (d + 1), ((Nat.choose i.val p.val : ℚ) / (Nat.choose d p.val : ℚ)) * c p
+
+/-- Computable 2D power-to-Bernstein conversion over `ℚ`. -/
+def bernCoeffs2Q {m n : ℕ} (c : Fin (m + 1) → Fin (n + 1) → ℚ)
+    (i : Fin (m + 1)) (j : Fin (n + 1)) : ℚ :=
+  bernCoeffs1Q (fun p => bernCoeffs1Q (c p) j) i
+
+lemma bernCoeffs1Q_cast {d : ℕ} (c : Fin (d + 1) → ℚ) (i : Fin (d + 1)) :
+    ((bernCoeffs1Q c i : ℚ) : ℝ) = bernCoeffs1 (fun p => (c p : ℝ)) i := by
+  unfold bernCoeffs1Q bernCoeffs1
+  change (Rat.castHom ℝ) (∑ p, _) = _
+  rw [map_sum]
+  refine sum_congr rfl fun p _ => ?_
+  simp [Rat.cast_mul, Rat.cast_div, Rat.cast_natCast]
+
+lemma bernCoeffs2Q_cast {m n : ℕ} (c : Fin (m + 1) → Fin (n + 1) → ℚ)
+    (i : Fin (m + 1)) (j : Fin (n + 1)) :
+    ((bernCoeffs2Q c i j : ℚ) : ℝ) = bernCoeffs2 (fun p q => (c p q : ℝ)) i j := by
+  unfold bernCoeffs2Q bernCoeffs2
+  rw [bernCoeffs1Q_cast]
+  congr 1
+  funext p
+  exact bernCoeffs1Q_cast (c p) j
+
+/-- Rational bivariate Bernstein sign test: if all computable rational Bernstein
+    coefficients are positive, the real polynomial is strictly positive on `[0, 1]²`. -/
+theorem poly2_pos_of_bernCoeffs2Q_pos {m n : ℕ} {c : Fin (m + 1) → Fin (n + 1) → ℚ}
+    (hb : ∀ i j, 0 < bernCoeffs2Q c i j)
+    {x y : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hy0 : 0 ≤ y) (hy1 : y ≤ 1) :
+    0 < eval2 (fun p q => (c p q : ℝ)) x y :=
+  poly2_pos_of_bernCoeffs2_pos
+    (fun i j => by rw [← bernCoeffs2Q_cast]; exact_mod_cast hb i j)
+    hx0 hx1 hy0 hy1
+
+/-- Integer-scaled bivariate Bernstein sign test using `bernCoeffs2Q`. -/
+theorem poly2_pos_of_int_bern_pos {m n : ℕ} {c : Fin (m + 1) → Fin (n + 1) → ℤ}
+    (hb : ∀ i j, 0 < bernCoeffs2Q (fun p q => (c p q : ℚ)) i j)
+    {x y : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hy0 : 0 ≤ y) (hy1 : y ≤ 1) :
+    0 < eval2 (fun p q => (c p q : ℝ)) x y := by
+  have hcast : (fun p q => ((c p q : ℚ) : ℝ)) = (fun p q => (c p q : ℝ)) := by
+    funext p q; norm_cast
+  rw [← hcast]
+  exact poly2_pos_of_bernCoeffs2Q_pos hb hx0 hx1 hy0 hy1
+
 end MinimalityExtra.Bernstein2
