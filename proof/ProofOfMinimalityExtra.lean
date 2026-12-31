@@ -590,6 +590,10 @@ public import MinimalityExtra.TricappedEdgeViewPencil
 public import MinimalityExtra.TwoRowFaces
 public import MinimalityExtra.TricappedHubEdgeTwoProducts
 public import MinimalityExtra.TricappedInwardMotion
+public import MinimalityExtra.HexagonMotionAtLimitViews
+public import MinimalityExtra.FiveRowsTip
+public import MinimalityExtra.ParallelFourRows
+public import MinimalityExtra.LargeEntriesAlongAnEdge
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -6094,3 +6098,37 @@ example : MinimalityExtra.HexagonalOutlinesWithFourContactsThatCanBeReleasedAreL
 -- A lemma without a statement in `MinimalityExtra.lean`.
 /-- info: 'MinimalityExtra.ThreeCapMotion.isLocallyRupert_of_shear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreeCapMotion.isLocallyRupert_of_shear
+
+-- `HexagonalOutlinesAtAViewWithThreeCornersAtOneHeightAreLocallyRupert`.
+example : MinimalityExtra.HexagonalOutlinesAtAViewWithThreeCornersAtOneHeightAreLocallyRupert :=
+  MinimalityExtra.hexagonalOutlinesAtAViewWithThreeCornersAtOneHeightAreLocallyRupert
+/-- info: 'MinimalityExtra.hexagonalOutlinesAtAViewWithThreeCornersAtOneHeightAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hexagonalOutlinesAtAViewWithThreeCornersAtOneHeightAreLocallyRupert
+
+-- `HexagonalOutlinesAtAViewWithTwoParallelSidesAreLocallyRupert`.
+example : MinimalityExtra.HexagonalOutlinesAtAViewWithTwoParallelSidesAreLocallyRupert :=
+  MinimalityExtra.hexagonalOutlinesAtAViewWithTwoParallelSidesAreLocallyRupert
+/-- info: 'MinimalityExtra.hexagonalOutlinesAtAViewWithTwoParallelSidesAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hexagonalOutlinesAtAViewWithTwoParallelSidesAreLocallyRupert
+
+-- `SixVerticesAndATipWithTwoViewsAndFiveRowsAreLocallyRupert`.
+example : MinimalityExtra.SixVerticesAndATipWithTwoViewsAndFiveRowsAreLocallyRupert :=
+  MinimalityExtra.sixVerticesAndATipWithTwoViewsAndFiveRowsAreLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoViewsAndFiveRowsAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesAndATipWithTwoViewsAndFiveRowsAreLocallyRupert
+
+-- `SixVerticesAndATipWithThreeParallelPlanesAndTwoViewsAreLocallyRupert`.
+example : MinimalityExtra.SixVerticesAndATipWithThreeParallelPlanesAndTwoViewsAreLocallyRupert :=
+  MinimalityExtra.sixVerticesAndATipWithThreeParallelPlanesAndTwoViewsAreLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithThreeParallelPlanesAndTwoViewsAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesAndATipWithThreeParallelPlanesAndTwoViewsAreLocallyRupert
+
+-- `SixVerticesAndATipWithTwoLargeCoefficientsAndAViewAlongAnEdgeAreLocallyRupert`.
+example : MinimalityExtra.SixVerticesAndATipWithTwoLargeCoefficientsAndAViewAlongAnEdgeAreLocallyRupert :=
+  MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsAndAViewAlongAnEdgeAreLocallyRupert
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsAndAViewAlongAnEdgeAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsAndAViewAlongAnEdgeAreLocallyRupert
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsCompareTwoCorners' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesAndATipWithTwoLargeCoefficientsCompareTwoCorners

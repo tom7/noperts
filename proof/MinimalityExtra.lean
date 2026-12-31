@@ -17457,6 +17457,39 @@ def HexagonalOutlinesWithFourContactsThatCanBeReleasedAreLocallyRupert : Prop :=
     0 < ⟪l - W, W - m⟫ - ⟪c, l - W⟫ * ⟪u, W - m⟫ → 0 < ⟪l - W, l - m⟫ - ⟪c, l - W⟫ * ⟪u, l - m⟫ →
     IsLocallyRupert (Finset.univ.image x)
 
+/-- **A hexagonal outline near a view with three corners at one height.** In the view `u` the corners `m`, `M`, `W` of the outline `l M w L m W` have
+the same height, `L` is lower, `l` and `w` are higher. The three products of determinants fix the directions of the sides `lM`, `mW`, `Wl` relative
+to the side `wL` (either orientation of the outline is allowed). Then the solid is locally Rupert, unless the point of the line `Lw` at the height
+of `m` and the corner `W` have the same projection on that line.
+
+The last hypothesis says that the product of `w - L` with `W` minus that point is not `0`. Its sign does not matter: The motion turns the solid,
+and the proof takes the direction of this rotation from the sign of the number. -/
+def HexagonalOutlinesAtAViewWithThreeCornersAtOneHeightAreLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (r : Fin 6 → Fin n) (u l M w L m W : ℝ³), Function.Injective r → HasOutline x u r →
+    (fun i => x (r i)) = ![l, M, w, L, m, W] → ⟪u, m - M⟫ = 0 → ⟪u, W - M⟫ = 0 →
+        ⟪u, L⟫ < ⟪u, m⟫ → ⟪u, m⟫ < ⟪u, l⟫ → ⟪u, m⟫ < ⟪u, w⟫ →
+    det3 (l - M) (w - M) u * det3 (l - M) (w - L) u < 0 → det3 (l - M) (w - M) u * det3 (W - m) (w - L) u < 0 →
+    0 < det3 (l - M) (w - M) u * det3 (l - W) (w - L) u →
+    ⟪w - L, W - (L + ((⟪u, m⟫ - ⟪u, L⟫) / (⟪u, w⟫ - ⟪u, L⟫)) • (w - L))⟫ ≠ 0 → IsLocallyRupert (univ.image x)
+
+/-- **A hexagonal outline near a view with two parallel sides.** In the view `u` the corners `m`, `M` of the outline `l M w L m W` have the same
+height, `L` and `W` are lower, `l` and `w` are higher, and the sides `Wl`, `wL` are parallel on the screen. Then the solid is locally Rupert, unless
+the point of the line `Lw` at the height of `m` and the point of the line `Wl` at this height have the same projection on the line `Lw`.
+
+The condition on the cross product says: The two sides are parallel in space, or the edge `Mm` is not perpendicular to both of them.
+
+The last hypothesis says that the product of `w - L` with the difference of those two points is not `0`. Its sign does not matter: The motion
+turns the solid, and the proof takes the direction of this rotation from the sign of the number. -/
+def HexagonalOutlinesAtAViewWithTwoParallelSidesAreLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (r : Fin 6 → Fin n) (u l M w L m W : ℝ³), Function.Injective r → HasOutline x u r →
+    (fun i => x (r i)) = ![l, M, w, L, m, W] → ⟪u, m - M⟫ = 0 →
+        ⟪u, L⟫ < ⟪u, m⟫ → ⟪u, m⟫ < ⟪u, l⟫ → ⟪u, m⟫ < ⟪u, w⟫ → ⟪u, W⟫ < ⟪u, m⟫ →
+    det3 (l - W) (w - L) u = 0 → det3 (l - M) (w - M) u * det3 (l - M) (w - L) u < 0 → det3 (l - M) (w - M) u * det3 (W - m) (w - L) u < 0 →
+    (cross (l - W) (w - L) = 0 ∨ det3 (m - M) (cross (l - W) (w - L)) u ≠ 0) →
+    ⟪w - L, (W + ((⟪u, m⟫ - ⟪u, W⟫) / (⟪u, l⟫ - ⟪u, W⟫)) • (l - W)) -
+        (L + ((⟪u, m⟫ - ⟪u, L⟫) / (⟪u, w⟫ - ⟪u, L⟫)) • (w - L))⟫ ≠ 0 →
+    IsLocallyRupert (univ.image x)
+
 end HexagonalContacts
 
 section TricappedThreeCapRows
@@ -19074,6 +19107,83 @@ def SixVerticesAndATipWithALargeCoefficientAndTwoViewsAreLocallyRupert : Prop :=
     (c₂ * (r + t - 1) < 1 - c₁ - c₂ - c₃ ∧ 0 < (1 - c₁ - c₂ - c₃) * r + c₁ * (r + t - 1) ∧
         0 < (1 - c₁ - c₂ - c₃) * t + c₃ * (r + t - 1)) ∨
       ((1 - c₁ - c₂ - c₃) * r + c₁ * (r + t - 1) < 0 ∧ (1 - c₁ - c₂ - c₃) * t + c₃ * (r + t - 1) < 0) →
+    IsLocallyRupert (Finset.univ.image
+      ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2])
+
+/-- **Two views parallel to the plane of `I, J, K` and five rows.** The six points are three points `I, J, K = P 0, P 1, P 2`, linearly
+independent, and `X = a J + u K`, `Y = b I + v K`, `Z = p I + q J`. So the origin is the common point of the planes `J K X`, `I K Y` and
+`I J Z`. The seventh point, the *tip*, is `T = c₁ I + c₂ J + c₃ K` with positive `c₁, c₂, c₃` and `c₁ + c₂ + c₃ < 1`. Suppose that
+`p + q`, `a + u`, `b + v` are greater than `1`, and that `u, v, p, q` are less than `1`.
+
+The solid is locally Rupert, for all lengths and angles, if there are two numbers `r₀, r₁` with:
+* in the view `(r₁, 1 - r₁, -1)`, that is `r₁ I + (1 - r₁) J - K`, the point `Y` is not outside of the side `Z I`, and `X` is inside of it;
+* in the view `(r₀, 1 - r₀, -1)` the point `X` is not outside of the side `J Z`, and `Y` is inside of it;
+* `(r₁ - r₀) p q` is greater than `(p + q - 1) q r₁` and than `(p + q - 1) p (1 - r₀)`.
+
+The hypotheses hold for `a, u = 1/2, 201/400`, `b, v = 1/2, 101/200`, `p, q = 3/4, 103/400`, `c₁ = c₂ = c₃ = 33/100` and
+`r₀, r₁ = 100/201, 200/303`.
+
+Why: The two views have the outline `J`, `Z`, `I`, `T`. They give one row each. The view `J` with the outline `J`, `K`, `Y`, `I` and the view
+`I` with the outline `J`, `X`, `K`, `I` give two rows each, one of which gets the weight zero. The sum of these rows is a negative multiple of
+`(I - J) (I - J)ᵀ`. -/
+def SixVerticesAndATipWithTwoViewsAndFiveRowsAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ r₀ r₁ : ℝ), LinearIndependent ℝ P →
+    0 < u → 0 < v → 0 < p → 0 < q → u < 1 → v < 1 → p < 1 → q < 1 → 1 < p + q → 1 < a + u → 1 < b + v →
+    0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
+    q * (v * r₁ - (1 - b)) + v * (1 - p) * (1 - r₁) ≤ 0 →
+    p * (u * (1 - r₀) - (1 - a)) + u * (1 - q) * r₀ ≤ 0 →
+    (1 - p) * (a + u - 1) < (p + q - 1) * (1 - u * r₁) →
+    b * (1 - q) < p * (1 - v) + v * (p + q - 1) * r₀ →
+    (p + q - 1) * (q * r₁) < (r₁ - r₀) * p * q →
+    (p + q - 1) * (p * (1 - r₀)) < (r₁ - r₀) * p * q →
+    IsLocallyRupert (Finset.univ.image
+      ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2])
+
+/-- **Three parallel planes: two views and four rows.** Let `I, J, K = P 0, P 1, P 2` be linearly independent and `e = c₁ I + c₂ J + c₃ K` with
+positive `c₁, c₂, c₃` and `c₁ + c₂ + c₃ = 1`. The points are `I`, `J`, `K`, `X = a J + (1 - a) K + tx e`, `Y = b I + (1 - b) K + ty e`,
+`Z = p I + (1 - p) J + tz e` and the origin, the *tip*, with `0 < a, b, p < 1` and positive `tx, ty, tz`.
+
+The solid is locally Rupert, for all lengths and angles, if there are two numbers `r₀ < r₁` with:
+* in the view `(r₁, 1 - r₁, -1)`, that is `r₁ I + (1 - r₁) J - K`, the point `Y` is not outside of the side `Z I`, and `X` is inside of it;
+* in the view `(r₀, 1 - r₀, -1)` the point `X` is not outside of the side `J Z`, and `Y` is inside of it.
+
+The hypotheses hold for `a, b, p = 1/2, 1/2, 3/4`, `tx, ty, tz = 1/4, 1/2, 3/4`, `c₁ = c₂ = c₃ = 1/3` and `r₀, r₁ = 1/2, 2/3`.
+
+Why: The two views have the outline `J`, `Z`, `I`, `T`. They give one row each. The view `e` is next to views with the outlines `J`, `K`, `Y`,
+`I` and `J`, `X`, `K`, `I`. Each of them gives one row. The sum of the four rows is a negative multiple of `(I - J) (I - J)ᵀ`. -/
+def SixVerticesAndATipWithThreeParallelPlanesAndTwoViewsAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (a b p tx ty tz c₁ c₂ c₃ r₀ r₁ : ℝ), LinearIndependent ℝ P →
+    0 < a → a < 1 → 0 < b → b < 1 → 0 < p → p < 1 → 0 < tx → 0 < ty → 0 < tz →
+    0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ = 1 →
+    (1 - p) * ty ≤ (1 - r₁) * tz * (1 - b) → p * tx ≤ r₀ * tz * (1 - a) →
+    (1 - p) * tx < tz * (1 - r₁ * (1 - a)) → p * ty < tz * (r₀ * (1 - b) + b) → r₀ < r₁ →
+    let e := c₁ • P 0 + c₂ • P 1 + c₃ • P 2
+    IsLocallyRupert (Finset.univ.image
+      ![P 0, P 1, P 2, a • P 1 + (1 - a) • P 2 + tx • e, b • P 0 + (1 - b) • P 2 + ty • e, p • P 0 + (1 - p) • P 1 + tz • e, 0])
+
+/-- **Two large coefficients and a view along the edge `I Z`.** The six points are three points `I, J, K = P 0, P 1, P 2`, linearly
+independent, and `X = a J + u K`, `Y = b I + v K`, `Z = p I + q J`. So the origin is the common point of the planes `J K X`, `I K Y` and
+`I J Z`. The seventh point, the *tip*, is `T = c₁ I + c₂ J + c₃ K` with positive `c₁, c₂, c₃` and `c₁ + c₂ + c₃ < 1`. Suppose that
+`a, b, p, q` are less than `1`, that `p + q > 1`, `u ≥ 1` and `v > 1`, and:
+* the first two inequalities say that `X` is below the face `I Y Z` and that `Y` is below the face `J X Z`;
+* `q b (u - 1) ≤ (1 - p) a (v - 1)`;
+* `v (1 - a) < q u`;
+* `(1 - p) (u - v (1 - a)) ≤ q u b`.
+
+Then the solid is locally Rupert, for all lengths and angles. There is no condition on the tip. The hypotheses hold for
+`a, b, p, q = 2/3`, `u = 1`, `v = 6/5` and `c₁ = c₂ = c₃ = 1/4`.
+
+Why: In the view `Z - I` the heights are `K < Y < Z < J`. These comparisons come from the outlines next to the views `I`, `K` and
+`Z - Y`. The outline in the view next to `Z - I` is `J`, `T`, `K`, `Y`, `Z` or `J`, `K`, `Y`, `Z`. It has one peak. -/
+def SixVerticesAndATipWithTwoLargeCoefficientsAndAViewAlongAnEdgeAreLocallyRupert : Prop :=
+  ∀ (P : Fin 3 → ℝ³) (a u b v p q c₁ c₂ c₃ : ℝ), LinearIndependent ℝ P →
+    0 < a → 0 < b → 0 < p → 0 < q → a < 1 → b < 1 → p < 1 → q < 1 → 1 ≤ u → 1 < v → 1 < p + q →
+    0 < c₁ → 0 < c₂ → 0 < c₃ → c₁ + c₂ + c₃ < 1 →
+    a * v * (1 - p) + u * q * (1 - b) < v * q →
+    v * p * (1 - a) + b * u * (1 - q) < p * u →
+    q * b * (u - 1) ≤ (1 - p) * a * (v - 1) →
+    v * (1 - a) < q * u →
+    (1 - p) * (u - v * (1 - a)) ≤ q * u * b →
     IsLocallyRupert (Finset.univ.image
       ![P 0, P 1, P 2, a • P 1 + u • P 2, b • P 0 + v • P 2, p • P 0 + q • P 1, c₁ • P 0 + c₂ • P 1 + c₃ • P 2])
 
