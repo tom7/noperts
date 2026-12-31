@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.LocalOrthocenter
 public import MinimalityExtra.SlidingSides
+public import Mathlib.Topology.MetricSpace.Basic
 
 @[expose] public section
 
@@ -288,5 +289,82 @@ theorem hit2_freeAt_on_Ioo
   constructor
   · rw [horient δ q]; exact hpos (q, false) δ hδ0 hlt'
   · rw [horient δ q]; exact hpos (q, true) δ hδ0 hlt'
+
+/-- **Local moving-normal version of `hit2_freeAt_on_Ioo` (Task 37 step 1):**
+Fixes the two limitations noted in `TASKS.md` #37:
+1. Allows **moving side normals** `m : ℝ → ZMod k → ℝ³` varying with `δ`.
+2. Requires only **local** positivity at `δ = 0` via `Tendsto` / `Filter.Eventually`
+   on `nhdsWithin 0 (Set.Ioi 0)` (no global `∀ δ > 0` bound).
+
+For every side-endpoint row, either:
+- the leading term `⟪u, x δ⟫ * ⟪m δ q, d⟫` is eventually strictly positive and
+  dominates `δ * ⟪m δ q, cross w (x δ) + τ₀⟫` as `δ → 0⁺`,
+- the depth is `-δ` for small `δ > 0` and the divided slack
+  `⟪m δ q, cross w (x δ) + τ₀ - d⟫` is eventually strictly positive as `δ → 0⁺`, or
+- the depth is `0` for small `δ > 0` and the divided slack
+  `⟪m δ q, cross w (x δ) + τ₀⟫` is eventually strictly positive as `δ → 0⁺`.
+
+Conclusion: there exists `δ₁ ∈ (0, δ₀]` such that `FreeAt (V δ) u` holds for
+every `δ ∈ (0, δ₁)`. -/
+theorem hit2_freeAt_on_Ioo_moving
+    {k : ℕ} [NeZero k]
+    (V : ℝ → Finset ℝ³) (r : ℝ → ZMod k → ℝ³)
+    (m : ℝ → ZMod k → ℝ³)
+    (u d w τ₀ : ℝ³) (i j : ZMod k) {δ₀ : ℝ}
+    (hδ₀ : 0 < δ₀)
+    (hr : ∀ δ, 0 < δ → δ < δ₀ → ∀ q, r δ q ∈ V δ)
+    (hs : ∀ δ, 0 < δ → δ < δ₀ → ∀ q, IsStrictSide (V δ) (r δ q) (r δ (q + 1)) u)
+    (hK : ∀ δ, 0 < δ → δ < δ₀ →
+      det3 (r δ (i + 1) - r δ i) (r δ (j + 1) - r δ j) u ≠ 0)
+    (hmu : ∀ δ, 0 < δ → δ < δ₀ → ∀ q, ⟪m δ q, u⟫ = 0)
+    (horient : ∀ δ, 0 < δ → δ < δ₀ → ∀ q (v : ℝ³),
+      det3 (r δ (q + 1) - r δ q) v u = ⟪m δ q, v⟫)
+    (hrow : ∀ q (p : Bool),
+      let x := fun δ => if p then r δ (q + 1) else r δ q
+      (∀ᶠ δ in nhdsWithin 0 (Set.Ioi 0),
+        0 < ⟪u, x δ⟫ * ⟪m δ q, d⟫ + δ * ⟪m δ q, cross w (x δ) + τ₀⟫) ∨
+      (∀ᶠ δ in nhdsWithin 0 (Set.Ioi 0),
+        ⟪u, x δ⟫ = -δ ∧ 0 < ⟪m δ q, cross w (x δ) + τ₀ - d⟫) ∨
+      (∀ᶠ δ in nhdsWithin 0 (Set.Ioi 0),
+        ⟪u, x δ⟫ = 0 ∧ 0 < ⟪m δ q, cross w (x δ) + τ₀⟫)) :
+    ∃ δ₁ : ℝ, 0 < δ₁ ∧ δ₁ ≤ δ₀ ∧ ∀ δ, 0 < δ → δ < δ₁ → FreeAt (V δ) u := by
+  have hev_all : ∀ᶠ δ in nhdsWithin 0 (Set.Ioi 0),
+      ∀ q (p : Bool),
+        let x := if p then r δ (q + 1) else r δ q
+        0 < ⟪m δ q, cross (cross u d + δ • w) x + δ • τ₀⟫ := by
+    rw [Filter.eventually_all]
+    intro q
+    rw [Filter.eventually_all]
+    intro p
+    have hmem : ∀ᶠ δ in nhdsWithin 0 (Set.Ioi 0), 0 < δ ∧ δ < δ₀ := by
+      filter_upwards [self_mem_nhdsWithin,
+        nhdsWithin_le_nhds (Iio_mem_nhds hδ₀)] with δ h0 hlt
+      exact ⟨h0, hlt⟩
+    rcases hrow q p with hlead | hapex | hzero
+    · filter_upwards [hmem, hlead] with δ ⟨h0, hlt⟩ hpos
+      dsimp only
+      rw [ratioVel_dot_eq (hmu δ h0 hlt q)]
+      exact hpos
+    · filter_upwards [hmem, hapex] with δ ⟨h0, hlt⟩ ⟨hd, hpos⟩
+      dsimp only
+      rw [hit2_divided_slack_apex (hmu δ h0 hlt q) hd]
+      exact mul_pos h0 hpos
+    · filter_upwards [hmem, hzero] with δ ⟨h0, hlt⟩ ⟨hd, hpos⟩
+      dsimp only
+      rw [hit2_divided_slack_zero (hmu δ h0 hlt q) hd]
+      exact mul_pos h0 hpos
+  obtain ⟨δ', hδ', hsub⟩ := Metric.mem_nhdsWithin_iff.mp hev_all
+  refine ⟨min δ₀ δ', lt_min hδ₀ hδ', min_le_left _ _, fun δ hδ0 hδlt => ?_⟩
+  have hlt0 : δ < δ₀ := lt_of_lt_of_le hδlt (min_le_left _ _)
+  have hball : δ ∈ Metric.ball (0 : ℝ) δ' ∩ Set.Ioi (0 : ℝ) := by
+    refine ⟨?_, hδ0⟩
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hδ0]
+    exact lt_of_lt_of_le hδlt (min_le_right _ _)
+  have hall := hsub hball
+  refine SlidingSides.freeAt_of_outline (hr δ hδ0 hlt0) (hs δ hδ0 hlt0) (hK δ hδ0 hlt0)
+    (ω := cross u d + δ • w) (τ := δ • τ₀) fun q => ?_
+  constructor
+  · rw [horient δ hδ0 hlt0 q]; exact hall q false
+  · rw [horient δ hδ0 hlt0 q]; exact hall q true
 
 end MinimalityExtra.DepthRatios

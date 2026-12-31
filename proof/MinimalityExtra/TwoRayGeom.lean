@@ -316,4 +316,34 @@ theorem crossing_tilt_nearby_cell_signs {ι : Type*} [Fintype ι]
   obtain ⟨e1, e2, ho⟩ := crossing_tilt_face_signs h1 h2 hε0 hopp
   exact ⟨e1, e2, ho, fun k hk1 hk2 => hε k ε hε0 (lt_of_lt_of_le hεlt (hε₀_le k)) hk1 hk2⟩
 
+/-- **Combined cell-identification + `IsLocallyRupert` theorem (Task 33):**
+If a crossing of faces `i₁, i₂` (`⟪n i₁, u⟫ = ⟪n i₂, u⟫ = 0`, all other faces
+strictly nonzero at `u`) has a tilt motion `(ω, τ)` with opposite face-tilt
+signs `⟪n i₁, cross ω u⟫ * ⟪n i₂, cross ω u⟫ < 0`, AND a shadow-covering
+subset `W ⊆ convexHull V` (allowing an adjoined interior lift) carries a
+`TiltCert` under `(ω, τ)` at `u`, then:
+1. `V` is locally Rupert (`IsLocallyRupert V`), and
+2. for all sufficiently small `ε > 0`, the tilted view `u_ε = u + ε • cross ω u`
+   lies strictly inside the specific `3|4` cell determined by the sign of
+   `⟪n k, u⟫` on `k ∉ {i₁, i₂}` and the opposite signs of `⟪n i₁, cross ω u⟫`
+   and `⟪n i₂, cross ω u⟫`. -/
+theorem crossing_tilt_cell_and_isLocallyRupert
+    {ι : Type*} [Fintype ι]
+    (n : ι → ℝ³) (i₁ i₂ : ι)
+    {V W : Finset ℝ³} {u ω τ : ℝ³}
+    (h1 : ⟪n i₁, u⟫ = 0) (h2 : ⟪n i₂, u⟫ = 0)
+    (hother : ∀ k, k ≠ i₁ → k ≠ i₂ → ⟪n k, u⟫ ≠ 0)
+    (hopp : ⟪n i₁, cross ω u⟫ * ⟪n i₂, cross ω u⟫ < 0)
+    (hWV : (W : Set ℝ³) ⊆ convexHull ℝ (V : Set ℝ³)) (hW : W.Nonempty)
+    (hsh : ∀ v ∈ V, ∃ s : ℝ, v + s • u ∈ convexHull ℝ (W : Set ℝ³))
+    (hcert : ∀ x ∈ W, Minimality.TiltCert W u ω τ x) :
+    IsLocallyRupert V ∧
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ →
+      ⟪n i₁, u + ε • cross ω u⟫ = ε * ⟪n i₁, cross ω u⟫ ∧
+      ⟪n i₂, u + ε • cross ω u⟫ = ε * ⟪n i₂, cross ω u⟫ ∧
+      ⟪n i₁, u + ε • cross ω u⟫ * ⟪n i₂, u + ε • cross ω u⟫ < 0 ∧
+      ∀ k, k ≠ i₁ → k ≠ i₂ → 0 < ⟪n k, u⟫ * ⟪n k, u + ε • cross ω u⟫ :=
+  ⟨interior_lift_isLocallyRupert_of_mem_hull hWV hW hsh hcert,
+   crossing_tilt_nearby_cell_signs n i₁ i₂ u ω h1 h2 hother hopp⟩
+
 end MinimalityExtra.TwoRayGeom
