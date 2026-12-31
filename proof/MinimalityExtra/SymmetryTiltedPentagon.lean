@@ -1,6 +1,7 @@
 module
 
 public import MinimalityExtra.SlidingSides
+public import MinimalityExtra.FreeCorners
 public import Mathlib.Topology.MetricSpace.Basic
 
 @[expose] public section
@@ -322,5 +323,127 @@ theorem tilted_pentagon_all_ten_pos
   refine ⟨ε₀, hε₀, fun ε hε0 hεlt => hsub ?_⟩
   rw [Set.mem_inter_iff, Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hε0]
   exact ⟨hεlt, hε0⟩
+
+/-- **Strict convex combination identity for the tilted screen coordinate `s` (Task 41, §4):**
+For `g < r < c`, `s(p) = y - r * x` is a strict convex combination of
+`y - c * x` and `y - g * x`. Thus `|y - c * x| ≤ H` and `|y - g * x| ≤ H` imply
+`|s(p)| ≤ H`, with strict inequality whenever `x ≠ 0`. -/
+theorem abs_scS_lt_of_x_ne_zero {g r c H : ℝ} {p : ℝ³}
+    (hgr : g < r) (hrc : r < c)
+    (hc : |p 1 - c * p 0| ≤ H) (hg : |p 1 - g * p 0| ≤ H)
+    (hx : p 0 ≠ 0) :
+    |scS r p| < H := by
+  have hcg : 0 < c - g := by linarith
+  have hα : 0 < (r - g) / (c - g) := div_pos (by linarith) hcg
+  have hβ : 0 < (c - r) / (c - g) := div_pos (by linarith) hcg
+  have hsum : (r - g) / (c - g) + (c - r) / (c - g) = 1 := by
+    field_simp [hcg.ne']; ring
+  have hsc : scS r p =
+      ((r - g) / (c - g)) * (p 1 - c * p 0) + ((c - r) / (c - g)) * (p 1 - g * p 0) := by
+    simp only [scS]; field_simp [hcg.ne']; ring
+  have hdiff_ne : (p 1 - c * p 0) ≠ (p 1 - g * p 0) := by
+    intro heq
+    have : (c - g) * p 0 = 0 := by linarith
+    exact hx ((mul_eq_zero.mp this).resolve_left hcg.ne')
+  rw [abs_lt]
+  rw [abs_le] at hc hg
+  rw [hsc]
+  rcases lt_or_gt_of_ne hdiff_ne with hlt | hgt
+  · constructor <;> nlinarith
+  · constructor <;> nlinarith
+
+/-- **The two upper bounds at the tilted top corner `P` (Task 41, §4):**
+For any point `p` with `z = p 2 ≤ 1`, `|y - c * x| ≤ H₁`, and `|y - g * x| ≤ H₁`,
+the tilted screen coordinates satisfy both upper pentagon inequalities:
+- `t(p) ≤ 1 + ε * (H₁ - s(p)) / (c - r)` (Side 2: `D⁺ → P`), and
+- `t(p) ≤ 1 + ε * (s(p) + H₁) / (r - g)` (Side 3: `P → D⁻`). -/
+theorem tilted_pentagon_top_bounds {g r c H₁ ε : ℝ} {p : ℝ³}
+    (hgr : g < r) (hrc : r < c) (hε : 0 ≤ ε)
+    (hz : p 2 ≤ 1)
+    (hc : p 1 - c * p 0 ≤ H₁)
+    (hg : -H₁ ≤ p 1 - g * p 0) :
+    scT ε p ≤ 1 + ε * (H₁ - scS r p) / (c - r) ∧
+    scT ε p ≤ 1 + ε * (scS r p + H₁) / (r - g) := by
+  have hcr : 0 < c - r := by linarith
+  have hrg : 0 < r - g := by linarith
+  constructor
+  · have hx1 : -p 0 ≤ (H₁ - scS r p) / (c - r) := by
+      rw [le_div_iff₀ hcr]
+      simp only [scS]; linarith
+    have : -ε * p 0 ≤ ε * (H₁ - scS r p) / (c - r) := by
+      rw [mul_div_assoc]; nlinarith
+    simp only [scT]; linarith
+  · have hx2 : -p 0 ≤ (scS r p + H₁) / (r - g) := by
+      rw [le_div_iff₀ hrg]
+      simp only [scS]; linarith
+    have : -ε * p 0 ≤ ε * (scS r p + H₁) / (r - g) := by
+      rw [mul_div_assoc]; nlinarith
+    simp only [scT]; linarith
+
+/-- **Full local-Rupert theorem for the tilted pentagon (Task 41, §4):**
+Hooks `tilted_pentagon_all_ten_pos` directly into `SlidingSides.freeAt_of_outline`
+and `FreeCorners`: for any finite vertex set `V` whose convex hull contains
+the five pentagon points `W = pentVerts H₀ H₁ w Y` and whose shadow along
+`viewDir r ε` is covered by `convexHull ℝ W` (with all five sides strict for
+small `ε > 0`), `V` is **locally Rupert** (`IsLocallyRupert V`). -/
+theorem tilted_pentagon_isLocallyRupert
+    {V : Finset ℝ³} {g r c H₀ H₁ K : ℝ}
+    (hgr : g < r) (hrc : r < c) (hr_ne : r ≠ 0)
+    (hH₀ : 0 < H₀) (hH₁ : 0 < H₁)
+    (hK : |2 * H₁ / (c - g) - r * (H₁ - c * (2 * H₁ / (c - g)))| /
+      ((2 * H₁ / (c - g)) * min (r - g) (c - r)) < K)
+    (hcover : ∀ᶠ ε in nhdsWithin (0 : ℝ) (Set.Ioi 0),
+      let w := 2 * H₁ / (c - g)
+      let Y := H₁ - c * w
+      let pv := pentVerts H₀ H₁ w Y
+      let W : Finset ℝ³ := Finset.univ.image pv
+      (W : Set ℝ³) ⊆ convexHull ℝ (V : Set ℝ³) ∧
+      (∀ v ∈ V, ∃ s : ℝ, v + s • viewDir r ε ∈ convexHull ℝ (W : Set ℝ³)) ∧
+      (∀ m : ZMod 5, IsStrictSide W (pv m) (pv (m + 1)) (viewDir r ε))) :
+    IsLocallyRupert V := by
+  classical
+  set σ : ℝ := if 0 < r then 1 else -1
+  set w : ℝ := 2 * H₁ / (c - g)
+  set Y : ℝ := H₁ - c * w
+  set pv := pentVerts H₀ H₁ w Y
+  obtain ⟨ε₀, hε₀, hten⟩ := tilted_pentagon_all_ten_pos hgr hrc hr_ne hH₀ hH₁ hK
+  obtain ⟨ε₁, hε₁, hsub⟩ := Metric.mem_nhdsWithin_iff.mp hcover
+  set ε := min ε₀ ε₁ / 2
+  have hε_pos : 0 < ε := by positivity
+  have hε_lt0 : ε < ε₀ := by dsimp [ε]; linarith [min_le_left ε₀ ε₁]
+  have hε_lt1 : ε < ε₁ := by dsimp [ε]; linarith [min_le_right ε₀ ε₁]
+  have hball : ε ∈ Metric.ball (0 : ℝ) ε₁ ∩ Set.Ioi (0 : ℝ) := by
+    refine ⟨?_, hε_pos⟩
+    rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos hε_pos]
+    exact hε_lt1
+  obtain ⟨hWV, hsh, hstrict⟩ := hsub hball
+  let W : Finset ℝ³ := Finset.univ.image pv
+  have hK01 : det3 (pv (0 + 1) - pv 0) (pv (1 + 1) - pv 1) (viewDir r ε) ≠ 0 := by
+    have hdet : det3 (pv 1 - pv 0) (pv 2 - pv 1) (viewDir r ε) = 2 * H₀ := by
+      rw [det3_eq_screen_det]
+      simp [pv, pentVerts, scS, scT]
+      ring
+    have hne : (2 : ℝ) * H₀ ≠ 0 := by linarith
+    change det3 (pv 1 - pv 0) (pv 2 - pv 1) (viewDir r ε) ≠ 0
+    rw [hdet]; exact hne
+  have hfree : FreeAt W (viewDir r ε) :=
+    SlidingSides.freeAt_of_outline (r := pv) (u := viewDir r ε)
+      (fun m => Finset.mem_image_of_mem pv (Finset.mem_univ m))
+      hstrict hK01 (ω := spinVec σ K ε) (τ := transVec ε) (hten ε hε_pos hε_lt0)
+  have hhull : convexHull ℝ (↑(V ∪ W) : Set ℝ³) = convexHull ℝ (V : Set ℝ³) := by
+    rw [Finset.coe_union]
+    exact Set.Subset.antisymm
+      (convexHull_min (Set.union_subset (subset_convexHull ℝ _) hWV) (convex_convexHull ℝ _))
+      (convexHull_mono Set.subset_union_left)
+  have hWne : W.Nonempty := ⟨pv 0, Finset.mem_image_of_mem pv (Finset.mem_univ 0)⟩
+  have hsh' : ∀ v ∈ V ∪ W, ∃ s : ℝ, v + s • viewDir r ε ∈ convexHull ℝ (W : Set ℝ³) := by
+    intro v hv
+    rcases Finset.mem_union.mp hv with h | h
+    · exact hsh v h
+    · exact ⟨0, by simpa using subset_convexHull ℝ (W : Set ℝ³) h⟩
+  have hloc : IsLocallyRupert (V ∪ W) :=
+    freeViewOfSomeVerticesIsEnough (V ∪ W) W (viewDir r ε)
+      Finset.subset_union_right hWne hsh' hfree
+  simpa only [IsLocallyRupert, ← Finset.coe_union, hhull] using hloc
 
 end MinimalityExtra.SymmetryTiltedPentagon
