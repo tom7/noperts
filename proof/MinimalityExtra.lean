@@ -17039,6 +17039,28 @@ def TricappedWithTwoParallelFacesIsLocallyRupert : Prop :=
 
 end TricappedTieOfTwoFaces
 
+section TricappedOneCloseOuterFace
+
+/-! ## Tetrahedra with three caps: one close outer face -/
+
+/-- **One of the two outer faces is close to the hub, the other one is not.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, as in `OuterFacesOfTricappedNoperts`.
+Here `d₂ < 1`, so the outer face `134` at the cap on `013` is closer to the hub than to the corner `2`, and `1 ≤ d₃`, so the outer face `124` is not closer to the hub than to the corner `3`. Suppose that `b₁₂ ≤ d₁`, `b₁₃ ≤ d₁` and `b₂₃ ≤ d₂`.
+Then the solid is locally Rupert, for all lengths and angles. The number `d₁` of the third outer face is arbitrary.
+
+For example, let the hub be the origin, let the corners `1`, `2`, `3` be the unit vectors, and let `d₁, b₁₂, b₁₃ = 19/5, 71/20, 63/20`, `d₂, b₂₁, b₂₃ = 7/10, 7/4, 7/10`, `d₃, b₃₁, b₃₂ = 5/4, 19/10, 7/5`.
+Then the cap `4` is at `(38, 28, -25)/61`, the cap `5` is at `(-38, 71/2, 63/2)/39`, and the cap `6` is at `(35, -14, 14)/55`.
+
+Why: Suppose that the solid is not locally Rupert. Views through the hub give eight linear inequalities for the inner products of the three edges at the hub. There is a family of sums of these inequalities with two free numbers, and each sum is impossible if a condition on the numbers of the caps holds.
+One of two such conditions always holds, because a certain positive combination of them is a polynomial with nonnegative coefficients. In the tie `b₁₂ = d₁`, `d₃ = 1` this is `TricappedWithTwoParallelFacesIsLocallyRupert`. -/
+def TricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    1 ≤ d₃ → d₂ < 1 → b₁₂ ≤ d₁ → b₁₃ ≤ d₁ → b₂₃ ≤ d₂ → IsLocallyRupert (Finset.univ.image x)
+
+end TricappedOneCloseOuterFace
+
 section RightAngledSolidNearTheSeptopert
 
 /-- **Opposite tilts with a shift.** The solid, the two screens and the copy with the axes permuted by `π` are as in `RightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether`, but the tips do not have to be together: the

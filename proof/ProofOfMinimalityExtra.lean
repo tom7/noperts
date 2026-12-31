@@ -540,6 +540,7 @@ public import MinimalityExtra.TieInAPairHeights
 public import MinimalityExtra.TieInAPair
 public import MinimalityExtra.TwoWrongSignsThirdShearCase
 public import MinimalityExtra.TwoWrongSignsFourthShearCase
+public import MinimalityExtra.TricappedOneCloseFace
 public import MinimalityExtra.RightAngledSolidNearTheSeptopertNumbers
 public import MinimalityExtra.RightAngledSolidNearTheSeptopert
 public import MinimalityExtra.BipyramidWithTwoOrThreeQuadrilateralOutlines
@@ -5797,3 +5798,9 @@ example : MinimalityExtra.LocallyRupertForTwoWrongSignsThreeLowVerticesAndAShape
   MinimalityExtra.locallyRupertForTwoWrongSignsThreeLowVerticesAndAShapeTest
 /-- info: 'MinimalityExtra.locallyRupertForTwoWrongSignsThreeLowVerticesAndAShapeTest' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForTwoWrongSignsThreeLowVerticesAndAShapeTest
+
+-- `TricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert :=
+  MinimalityExtra.tricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert
