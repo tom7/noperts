@@ -349,4 +349,19 @@ theorem poly2_pos_of_int_bern_pos {m n : ℕ} {c : Fin (m + 1) → Fin (n + 1) �
   rw [← hcast]
   exact poly2_pos_of_bernCoeffs2Q_pos hb hx0 hx1 hy0 hy1
 
+/-- Integer constant-term dominance shortcut on `[0, 1]²`: checks a single
+    integer inequality `∑_{(p,q)≠(0,0)} |c p q| < c 0 0`. -/
+theorem poly2_pos_of_const_dominates_int {m n : ℕ} {c : Fin (m + 1) → Fin (n + 1) → ℤ}
+    (hdom : ∑ p ∈ (univ : Finset (Fin (m + 1) × Fin (n + 1))).erase (0, 0), |c p.1 p.2| < c 0 0)
+    {x y : ℝ} (hx0 : 0 ≤ x) (hx1 : x ≤ 1) (hy0 : 0 ≤ y) (hy1 : y ≤ 1) :
+    0 < eval2 (fun p q => (c p q : ℝ)) x y := by
+  refine poly2_pos_of_const_dominates ?_ hx0 hx1 hy0 hy1
+  have hcast :
+      ∑ p ∈ (univ : Finset (Fin (m + 1) × Fin (n + 1))).erase (0, 0), |(c p.1 p.2 : ℝ)| =
+      ((∑ p ∈ (univ : Finset (Fin (m + 1) × Fin (n + 1))).erase (0, 0), |c p.1 p.2| : ℤ) : ℝ) := by
+    push_cast
+    rfl
+  rw [hcast]
+  exact_mod_cast hdom
+
 end MinimalityExtra.Bernstein2

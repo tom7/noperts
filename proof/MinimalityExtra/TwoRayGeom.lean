@@ -241,4 +241,79 @@ theorem interior_lift_isLocallyRupert {V W : Finset ℝ³} {u ω τ : ℝ³}
     IsLocallyRupert V :=
   (Minimality.FreeCorners.hasInwardMotion_of_subset hWV hW hsh hcert).isLocallyRupert
 
+/-- **Adjoining an interior lift without changing the convex hull (Task 33):**
+Unlike `interior_lift_isLocallyRupert`, this theorem does **not** require `W ⊆ V`:
+it only requires `(W : Set ℝ³) ⊆ convexHull ℝ (V : Set ℝ³)` (so a computed interior
+lift `x_t = (1 - t) • x₀ + t • x₁` on an edge of `V` can be adjoined directly to `W`). -/
+theorem interior_lift_isLocallyRupert_of_mem_hull {V W : Finset ℝ³} {u ω τ : ℝ³}
+    (hWV : (W : Set ℝ³) ⊆ convexHull ℝ (V : Set ℝ³)) (hW : W.Nonempty)
+    (hsh : ∀ v ∈ V, ∃ s : ℝ, v + s • u ∈ convexHull ℝ (W : Set ℝ³))
+    (hcert : ∀ x ∈ W, Minimality.TiltCert W u ω τ x) :
+    IsLocallyRupert V := by
+  classical
+  have hhull : convexHull ℝ (↑(V ∪ W) : Set ℝ³) = convexHull ℝ (V : Set ℝ³) := by
+    rw [Finset.coe_union]
+    exact Set.Subset.antisymm
+      (convexHull_min (Set.union_subset (subset_convexHull ℝ _) hWV) (convex_convexHull ℝ _))
+      (convexHull_mono Set.subset_union_left)
+  have hsh' : ∀ v ∈ V ∪ W, ∃ s : ℝ, v + s • u ∈ convexHull ℝ (W : Set ℝ³) := by
+    intro v hv
+    rcases Finset.mem_union.mp hv with h | h
+    · exact hsh v h
+    · exact ⟨0, by simpa using subset_convexHull ℝ (W : Set ℝ³) h⟩
+  have hloc : IsLocallyRupert (V ∪ W) :=
+    (Minimality.FreeCorners.hasInwardMotion_of_subset
+      Finset.subset_union_right hW hsh' hcert).isLocallyRupert
+  simpa only [IsLocallyRupert, ← Finset.coe_union, hhull] using hloc
+
+/-- **Specific nearby `3|4` cell identification (Task 33):**
+At a crossing of faces `i₁, i₂` (`⟪n i₁, u⟫ = ⟪n i₂, u⟫ = 0`) where all other
+faces have strict nonzero sign (`∀ k, k ≠ i₁ → k ≠ i₂ → ⟪n k, u⟫ ≠ 0`) and
+the tilt satisfies `⟪n i₁, cross ω u⟫ * ⟪n i₂, cross ω u⟫ < 0`, there exists
+`ε₀ > 0` such that for every `0 < ε < ε₀`, the tilted view
+`u_ε = u + ε • cross ω u`:
+1. preserves the exact sign of every face `k ∉ {i₁, i₂}`, and
+2. assigns strictly opposite nonzero signs to `i₁` and `i₂`. -/
+theorem crossing_tilt_nearby_cell_signs {ι : Type*} [Fintype ι]
+    (n : ι → ℝ³) (i₁ i₂ : ι) (u ω : ℝ³)
+    (h1 : ⟪n i₁, u⟫ = 0) (h2 : ⟪n i₂, u⟫ = 0)
+    (hother : ∀ k, k ≠ i₁ → k ≠ i₂ → ⟪n k, u⟫ ≠ 0)
+    (hopp : ⟪n i₁, cross ω u⟫ * ⟪n i₂, cross ω u⟫ < 0) :
+    ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ ε : ℝ, 0 < ε → ε < ε₀ →
+      ⟪n i₁, u + ε • cross ω u⟫ = ε * ⟪n i₁, cross ω u⟫ ∧
+      ⟪n i₂, u + ε • cross ω u⟫ = ε * ⟪n i₂, cross ω u⟫ ∧
+      ⟪n i₁, u + ε • cross ω u⟫ * ⟪n i₂, u + ε • cross ω u⟫ < 0 ∧
+      ∀ k, k ≠ i₁ → k ≠ i₂ → 0 < ⟪n k, u⟫ * ⟪n k, u + ε • cross ω u⟫ := by
+  classical
+  have hex : ∀ k : ι, ∃ ε : ℝ, 0 < ε ∧ ∀ t : ℝ, 0 < t → t < ε →
+      k ≠ i₁ → k ≠ i₂ → 0 < ⟪n k, u⟫ * ⟪n k, u + t • cross ω u⟫ := by
+    intro k
+    by_cases hk : k ≠ i₁ ∧ k ≠ i₂
+    · have hnz : ⟪n k, u⟫ ≠ 0 := hother k hk.1 hk.2
+      have hsq : 0 < ⟪n k, u⟫ ^ 2 := by positivity
+      let B := |⟪n k, u⟫ * ⟪n k, cross ω u⟫| + 1
+      have hB : 0 < B := by positivity
+      refine ⟨⟪n k, u⟫ ^ 2 / B, div_pos hsq hB, fun t ht0 ht _ _ => ?_⟩
+      rw [inner_add_right, real_inner_smul_right]
+      have hmul : t * B < ⟪n k, u⟫ ^ 2 := (lt_div_iff₀ hB).mp ht
+      have hneg : -B ≤ ⟪n k, u⟫ * ⟪n k, cross ω u⟫ := by
+        have := neg_abs_le (⟪n k, u⟫ * ⟪n k, cross ω u⟫)
+        dsimp only [B]; linarith
+      nlinarith
+    · exact ⟨1, one_pos, fun _ _ _ h₁ h₂ => (hk ⟨h₁, h₂⟩).elim⟩
+  choose εf hε_pos hε using hex
+  have hε₀ : ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ k, ε₀ ≤ εf k := by
+    by_cases hne : Nonempty ι
+    · let s := Finset.univ.image εf
+      have hs_ne : s.Nonempty := Finset.univ_nonempty.image εf
+      refine ⟨s.min' hs_ne, ?_, fun k =>
+        Finset.min'_le s (εf k) (Finset.mem_image_of_mem εf (Finset.mem_univ k))⟩
+      obtain ⟨k, _, hk⟩ := Finset.mem_image.mp (Finset.min'_mem s hs_ne)
+      rw [← hk]; exact hε_pos k
+    · exact ⟨1, one_pos, fun k => (hne ⟨k⟩).elim⟩
+  obtain ⟨ε₀, hε₀_pos, hε₀_le⟩ := hε₀
+  refine ⟨ε₀, hε₀_pos, fun ε hε0 hεlt => ?_⟩
+  obtain ⟨e1, e2, ho⟩ := crossing_tilt_face_signs h1 h2 hε0 hopp
+  exact ⟨e1, e2, ho, fun k hk1 hk2 => hε k ε hε0 (lt_of_lt_of_le hεlt (hε₀_le k)) hk1 hk2⟩
+
 end MinimalityExtra.TwoRayGeom

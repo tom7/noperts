@@ -215,4 +215,19 @@ theorem hcover_of_interior_cone {m₁ m₂ a b ω τ : ℝ³} {δ : ℝ}
     boundary_normal_margin_on_compact hF hseq hpt
   exact ⟨t, ht0, ht1, hx₀⟩
 
+/-- **Hook-up (Task 16):** Combines `hcover_of_interior_cone` directly with
+    `limit_corner_has_single_lift`. -/
+theorem limit_corner_has_single_lift_of_interior_cone
+    {m₁ m₂ a b ω τ : ℝ³} {δ : ℝ} (hδ : 0 < δ)
+    (hcone_ne : ∀ c₁ c₂ : ℝ, 0 ≤ c₁ → 0 ≤ c₂ → 0 < c₁ + c₂ → c₁ • m₁ + c₂ • m₂ ≠ 0)
+    (hint : ∀ c₁ c₂ : ℝ, 0 < c₁ → 0 < c₂ →
+      ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧
+        ⟪‖c₁ • m₁ + c₂ • m₂‖⁻¹ • (c₁ • m₁ + c₂ • m₂),
+          cross ω ((1 - t) • a + t • b) + τ⟫ ≤ -δ) :
+    ∃ t : ℝ, 0 ≤ t ∧ t ≤ 1 ∧
+      ⟪m₁, cross ω ((1 - t) • a + t • b) + τ⟫ < 0 ∧
+      ⟪m₂, cross ω ((1 - t) • a + t • b) + τ⟫ < 0 :=
+  limit_corner_has_single_lift hδ hcone_ne
+    (hcover_of_interior_cone hcone_ne hint)
+
 end MinimalityExtra.UniformMarginTheorem
