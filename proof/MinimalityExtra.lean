@@ -17044,7 +17044,7 @@ section TricappedOneCloseOuterFace
 /-! ## Tetrahedra with three caps: one close outer face -/
 
 /-- **One of the two outer faces is close to the hub, the other one is not.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, as in `OuterFacesOfTricappedNoperts`.
-Here `d₂ < 1`, so the outer face `134` at the cap on `013` is closer to the hub than to the corner `2`, and `1 ≤ d₃`, so the outer face `124` is not closer to the hub than to the corner `3`. Suppose that `b₁₂ ≤ d₁`, `b₁₃ ≤ d₁` and `b₂₃ ≤ d₂`.
+Here `d₂ < 1`, so the outer face `136` at the cap on `013` is closer to the hub than to the corner `2`, and `1 ≤ d₃`, so the outer face `124` is not closer to the hub than to the corner `3`. Suppose that `b₁₂ ≤ d₁`, `b₁₃ ≤ d₁` and `b₂₃ ≤ d₂`.
 Then the solid is locally Rupert, for all lengths and angles. The number `d₁` of the third outer face is arbitrary.
 
 For example, let the hub be the origin, let the corners `1`, `2`, `3` be the unit vectors, and let `d₁, b₁₂, b₁₃ = 19/5, 71/20, 63/20`, `d₂, b₂₁, b₂₃ = 7/10, 7/4, 7/10`, `d₃, b₃₁, b₃₂ = 5/4, 19/10, 7/5`.
@@ -17060,6 +17060,30 @@ def TricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert : Prop :=
     1 ≤ d₃ → d₂ < 1 → b₁₂ ≤ d₁ → b₁₃ ≤ d₁ → b₂₃ ≤ d₂ → IsLocallyRupert (Finset.univ.image x)
 
 end TricappedOneCloseOuterFace
+
+section TricappedOneParallelOuterFace
+
+/-! ## Tetrahedra with three caps: one outer face parallel to a hub edge -/
+
+/-- **One outer face is parallel to a hub edge, and no outer face is close to the hub.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, as in `OuterFacesOfTricappedNoperts`.
+The outer face at a cap is the face of the cap on an edge of the base `123`. Its number `d₁`, `d₃` for the outer faces `235`, `124` compares the distances of its plane from the hub `0` and from the corner across: A number below `1` says that the face is closer to the hub.
+Here the number of the outer face `136` is `d₂ = 1`, so this face is parallel to the edge `02`, and `1 ≤ d₁`, `1 < d₃`. The numbers `b` compare the distances of the other faces of the caps from two corners (`IsCapWithNumbers`). Suppose that `b₁₂ ≤ d₁`, `b₁₃ ≤ d₁` and `b₂₃ ≤ 1`.
+Then the solid is locally Rupert, for all lengths and angles.
+
+For example, let the hub be the origin, let the corners `1`, `2`, `3` be the unit vectors, and let `d₁, b₁₂, b₁₃ = 1, 3/4, 3/4`, `b₂₁, b₂₃ = 2, 1/2`, `d₃, b₃₁, b₃₂ = 3/2, 5/2, 4`.
+Then the cap `4` is at `(5/12, 2/3, -1/4)`, the cap `5` is at `(-2/3, 1/2, 1/2)`, and the cap `6` is at `(4/5, -2/5, 1/5)`.
+
+Why: In the three ties `b₁₂ = d₁`, `b₁₃ = d₁`, `b₂₃ = 1` a face at the hub is parallel to an edge of the base, and `TricappedWithFaceParallelToABaseEdgeIsLocallyRupert` or `TricappedWithTwoParallelFacesIsLocallyRupert` applies, for a suitable numbering.
+Otherwise suppose that the solid is not locally Rupert. Then views through the hub and two statements about the caps give seven linear inequalities for the inner products of the three edges at the hub.
+A sum of some of them with nonnegative coefficients, chosen step by step, leaves a linear inequality in two of the unknowns that contradicts their lower and upper bounds. The signs that this needs are those of two polynomials without negative coefficients. -/
+def TricappedWithSecondOuterFaceParallelAndNoCloseOuterFaceIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 1 b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    1 ≤ d₁ → 1 < d₃ → b₁₂ ≤ d₁ → b₁₃ ≤ d₁ → b₂₃ ≤ 1 → IsLocallyRupert (Finset.univ.image x)
+
+end TricappedOneParallelOuterFace
 
 section RightAngledSolidNearTheSeptopert
 
@@ -18000,6 +18024,29 @@ def LocallyRupertForTwoWrongSignsThreeLowVerticesAndAShapeTest : Prop :=
     ShapeTestForTwoWrongSigns (q i i) (q i j) (q i k) (q j i) (q j j) (q j k) (q k i) (q k j) (q k k) →
     ⟪![x 3, x 4, x 5] i - ![x 3, x 4, x 5] k, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j⟫ ≤ 0 →
     ⟪![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j⟫ ≤ 0 →
+    ⟪![x 3, x 4, x 5] i - ![x 3, x 4, x 5] j, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] k⟫ ≤ 0 →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two wrong signs, a failed test on the entries and a second corner.** The solid and the numbers are those of `OneOfTwoFacesIsSeenAlongItsChord`, and `G`, `H`, `K` are as in `LocallyRupertForTwoWrongSignsALowVertexAndASecondCorner`: no positive product of `G` and `H` with `p k`, and `0 ≤ ⟪K, p i⟫`, `0 ≤ ⟪K, p j⟫`. Suppose that the rows of `x (3 + i)`, `x (3 + j)`, `x (3 + k)` do not pass `ShapeTestForTwoWrongSigns`, and that `⟪K, x (3 + k) - x j⟫ ≤ 0`.
+If in the direction `x (3 + i) - x k` the vertex `x (3 + i)` is not higher than `x (3 + j)`, then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+For example, take `i, j, k = 0, 1, 2`, `x 6 = 0`, the rows `(63, 99, 73) / 100`, `(99, 6, 95) / 100`, `(97, 18, 13) / 100` of `q`, and `x 0 = (0, 1, -3)`, `x 1 = (0, 1, 1)`, `x 2 = (-2, 3, 1)`.
+
+Why: Suppose that it is not. Then the angles at the tip are not acute. The second corner, the view through two piercing points and one inequality from an altitude add up to a sum of squares and of nonnegative terms, one of them positive.
+The signs of the coefficients of this sum follow from the failed test and from the fact that the three piercing numbers have a sum of at most `1`. -/
+def LocallyRupertForTwoWrongSignsAFailedShapeTestAndASecondCorner : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (G H K : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) G → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) H →
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) K →
+    ⟪G, ![x 0, x 1, x 2] k - x 6⟫ ≤ 0 → ⟪H, ![x 0, x 1, x 2] k - x 6⟫ ≤ 0 →
+    0 ≤ ⟪K, ![x 0, x 1, x 2] i - x 6⟫ → 0 ≤ ⟪K, ![x 0, x 1, x 2] j - x 6⟫ →
+    ⟪K, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] j⟫ ≤ 0 →
+    ¬ ShapeTestForTwoWrongSigns (q i i) (q i j) (q i k) (q j i) (q j j) (q j k) (q k i) (q k j) (q k k) →
     ⟪![x 3, x 4, x 5] i - ![x 3, x 4, x 5] j, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] k⟫ ≤ 0 →
     IsLocallyRupert (Finset.univ.image x)
 

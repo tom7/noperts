@@ -563,6 +563,8 @@ public import MinimalityExtra.TricappedMasterRows
 public import MinimalityExtra.TricappedPastTheWalls
 public import MinimalityExtra.TricappedReverseSweep
 public import MinimalityExtra.TricappedSweepThroughTheBands
+public import MinimalityExtra.TricappedParallelFaceClosed
+public import MinimalityExtra.TwoWrongSignsFailedShapeTest
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -5804,3 +5806,15 @@ example : MinimalityExtra.TricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLoc
   MinimalityExtra.tricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert
 /-- info: 'MinimalityExtra.tricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSecondOuterFaceCloseAndThirdNotCloseIsLocallyRupert
+
+-- `TricappedWithSecondOuterFaceParallelAndNoCloseOuterFaceIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithSecondOuterFaceParallelAndNoCloseOuterFaceIsLocallyRupert :=
+  MinimalityExtra.tricappedWithSecondOuterFaceParallelAndNoCloseOuterFaceIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithSecondOuterFaceParallelAndNoCloseOuterFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSecondOuterFaceParallelAndNoCloseOuterFaceIsLocallyRupert
+
+-- `LocallyRupertForTwoWrongSignsAFailedShapeTestAndASecondCorner`.
+example : MinimalityExtra.LocallyRupertForTwoWrongSignsAFailedShapeTestAndASecondCorner :=
+  MinimalityExtra.locallyRupertForTwoWrongSignsAFailedShapeTestAndASecondCorner
+/-- info: 'MinimalityExtra.locallyRupertForTwoWrongSignsAFailedShapeTestAndASecondCorner' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForTwoWrongSignsAFailedShapeTestAndASecondCorner
