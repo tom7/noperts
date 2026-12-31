@@ -17413,6 +17413,228 @@ def TricappedWithOneParallelOuterFaceAndSmallThirdNumberIsLocallyRupert : Prop :
 
 end TricappedOneParallelOuterFaceShapeTests
 
+section TricappedSmallFirstNumber
+
+/-! ## Tetrahedra with three caps: the first number is at most one -/
+
+open scoped RealInnerProductSpace
+
+/-!
+The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, with the numbers of `IsCapWithNumbers`. The
+letters in this section are
+`d = d₁`, `s = d₂ / b₂₁`, `p = b₁₂ / d₁`, `q = b₁₃ / d₁`, `r = b₂₃ / d₂`, `h = d₃ / b₃₂`, `H = h / (d₃ / b₃₁)`, `j = h / d₃`,
+`z = s / d₂`.
+
+For the edges `l, m, w` from the hub `0` to the corners `1, 2, 3` and `a = l - w`, `b = m - w`, the letters `x, y, U, f, B, T` are the
+scalar products `l·a`, `l·b`, `w·a`, `-w·b`, `b·b`, `l·l`.
+-/
+
+/-- The coefficient of the view through the hub. Its first number is `q`, unless this view leaves the range of views. -/
+noncomputable def _root_.Minimality.CapSmall.coefA (d p q r : ℝ) : ℝ :=
+  let w := max q ((1 - d) / d * r / (1 - r))
+  d ^ 2 * w * (p + q) + d * (1 - d) * (w + q) + (1 - d) ^ 2
+
+/-- **The inequalities for the scalar products of the edges at the hub** of a tetrahedron with three caps which is not locally Rupert, if
+`d₁ ≤ 1 ≤ d₂` and `1 ≤ d₃`. "Height" is the scalar product with the direction of a view.
+
+For `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`, `d₂, b₂₁, b₂₃ = 100, 200, 60`, `d₃, b₃₁, b₃₂ = 2, 10/3, 5` no real numbers `x, y, U, f, B, T`
+satisfy them. -/
+def CapSmallRows (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ x y U f B T : ℝ) : Prop :=
+  let s := d₂ / b₂₁
+  let p := b₁₂ / d₁
+  let q := b₁₃ / d₁
+  let r := b₂₃ / d₂
+  let h := d₃ / b₃₂
+  let H := d₃ / b₃₂ / (d₃ / b₃₁)
+  let j := d₃ / b₃₂ / d₃
+  let z := d₂ / b₂₁ / d₂
+  -- the two numbers of the cap `5` are large together: `d₁ < b₁₂ + b₁₃`
+  1 < p + q ∧
+  -- `l·l` is a square
+  0 ≤ T ∧
+  -- along `w`, the corner `2` is lower than the corner `3`
+  0 < f ∧
+  -- quadrilateral view at the direction `l - s m - (1 - s) w`: the hub is not above the corner `3`
+  0 ≤ U + s * f ∧
+  -- the same view: the corner `2` is not above the corner `3`
+  0 ≤ s * B - y - f ∧
+  -- quadrilateral view at the direction `l - p m - (1 - p) w`: the hub is not above the cap `4`
+  0 ≤ H * (x - p * y) + (y + f) - p * B + (1 - h) * (U + p * f) ∧
+  -- quadrilateral view through the hub at the end `r` of its range: the cap `5` is not below the hub
+  0 ≤ (1 - r) * (x - p * y - p * f - (p + q - 1) * U - U) - (y + (p + q - 1) * f + f - p * B) ∧
+  -- at the direction `w - m` (a cap against the base): the cap `5` is not below the hub
+  0 ≤ y + (p + q) * f - p * B ∧
+  -- at the direction `w - l`: the cap `6` is not below the hub
+  x - s * y ≤ s * (f + (1 - r) * U) ∧
+  -- levels in the base plane
+  (1 - h + (1 - d₁) * j) * x ≤ (1 - p * d₁ * j) * y ∧
+  -- along `l`, the cap `4` is not higher than the cap `6`
+  (1 - s * (1 - r) + z) * ((H + (1 - h)) * T + y - (1 - h) * x) ≤
+      (H + (1 - h) + j) * ((1 - s * (1 - r)) * T - s * (y - (1 - r) * x)) ∧
+  -- quadrilateral view at the direction `l - s m`: the corner `2` is not above the cap `4`
+  j * (1 - s) * (T - x) ≤ H * (x - s * y) + (H - h + j) * (s * B - y - f + (1 - s) * f) - (H + j) * s * (U + f) ∧
+  -- if `d₁ < 1`: along the edge from the hub to the corner `1`, the corner `3` is not higher than the cap `6`
+  (d₁ < 1 → z * (T - x) ≤ x - s * y) ∧
+  -- if the range of the views through the hub is not empty (`1 - d₁ < d₂ - b₂₃`):
+  (1 - d₁ < d₂ * (1 - r) →
+    -- the cap `6` is not below the hub, where both sloping bounds of the range are equalities
+    d₂ * (s * B - y - f + (1 - s * (1 - r)) * f) ≤ (1 - s * (1 - r)) * (T - x) + s * (f + (1 - r) * U) ∧
+    -- the corner `3` is not higher than the cap `5`, at the view through the hub with the largest first number
+    T - x ≤ Minimality.CapSmall.coefA d₁ p q r * f - d₁ ^ 2 * (x - p * y) + (1 - d₁) ^ 2 * U ∧
+    -- one further view through the hub, if `d₂ - b₂₃ < 1`
+    (s * (1 - r) < z → 0 ≤ (y - s * B + s * (1 - r) * f) - (1 - r) * (x - s * y - s * (f + (1 - r) * U)) +
+      z / s * ((1 - s * (1 - r)) * T - s * (y - (1 - r) * x))))
+
+/-- **A tetrahedron with three caps with `d₁ ≤ 1 ≤ d₂` and `1 ≤ d₃` which is not locally Rupert satisfies `CapSmallRows`**, with the
+scalar products of its edges at the hub. The other conditions are `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`.
+
+An example of numbers that satisfy the conditions is `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`, `d₂, b₂₁, b₂₃ = 2, 4, 6/5`,
+`d₃, b₃₁, b₃₂ = 10, 50/3, 25`.
+
+Why: Each row is one comparison of two heights in one view. The views are quadrilateral views, views through the hub, a view along a hub
+edge, and views in which a cap or the levels of the base decide. -/
+def TricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    d₁ ≤ 1 → 1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → ¬ IsLocallyRupert (Finset.univ.image x) →
+    let l := x 1 - x 0
+    let m := x 2 - x 0
+    let w := x 3 - x 0
+    let a := l - w
+    let b := m - w
+    CapSmallRows d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ ⟪l, a⟫ ⟪l, b⟫ ⟪w, a⟫ (-⟪w, b⟫) ⟪b, b⟫ ⟪l, l⟫
+
+/-- **If `CapSmallRows` has no solution, then the solid is locally Rupert**, for all lengths and angles. The conditions are those of
+`TricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows`. For example, the numbers `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`,
+`d₂, b₂₁, b₂₃ = 100, 200, 60`, `d₃, b₃₁, b₃₂ = 2, 10/3, 5` qualify. -/
+def TricappedWithSmallFirstNumberAndRowsWithoutSolutionIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    d₁ ≤ 1 → 1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ →
+    (∀ x' y U f B T : ℝ, ¬ CapSmallRows d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ x' y U f B T) → IsLocallyRupert (Finset.univ.image x)
+
+/-- An upper bound `V1` of the ratio `(f + (1 - r) U) / (x - p y)`. -/
+noncomputable def _root_.Minimality.CapSmall.ratioV1 (s p q r h H : ℝ) : ℝ :=
+  let V1a := ((H + (1 - r)) * (p + q - p * (1 - r)) + (r - h) * (1 - p * (1 - r))) / ((p + q - 1) * (q + p * h))
+  if s * (p + q) < p then min V1a ((1 - s * (1 - r)) / (p - s * (p + q))) else V1a
+
+/-- An upper bound `F` of the ratio `f / (x - p y)`: the smaller of two bounds. -/
+noncomputable def _root_.Minimality.CapSmall.ratioF (s p q r h H : ℝ) : ℝ :=
+  min (if (1 - r) * (p + q - 1) ≤ r - h then ((p + q) * H + (1 - h)) / ((p + q - 1) * (q + p * h))
+      else (H + (1 - r)) / ((1 - s * (1 - r)) * (p + q - 1) - (p - s) * (r - h)))
+    (Minimality.CapSmall.ratioV1 s p q r h H / (1 - s * (1 - r)))
+
+/-- The lower bound of the ratio `y / (x - p y)`. -/
+noncomputable def _root_.Minimality.CapSmall.ratioY (d p h j : ℝ) : ℝ := (1 - h + (1 - d) * j) / (1 - p * (1 - h + j))
+
+/-- The bound `W` of the ratio `(T - p y) / (x - p y)` without a view through the hub. -/
+noncomputable def _root_.Minimality.CapSmall.boundW (s p q r h H j z : ℝ) : ℝ :=
+  min (1 + (H * s * Minimality.CapSmall.ratioV1 s p q r h H +
+      (H - h + j) * s * q * Minimality.CapSmall.ratioF s p q r h H / p) / (j * (1 - s)))
+    (1 + s * Minimality.CapSmall.ratioV1 s p q r h H / z)
+
+/-- The bound `J` of the ratio `(T - p y) / (x - p y)` from the view through the hub. -/
+noncomputable def _root_.Minimality.CapSmall.boundJ (d s p q r h H : ℝ) : ℝ :=
+  1 - d ^ 2 + Minimality.CapSmall.coefA d p q r * Minimality.CapSmall.ratioF s p q r h H
+
+/-- **The upper bound of `d₂` from the view through the hub.** -/
+def _root_.Minimality.CapSmall.HubViewTest (d s p q r h H d₂ : ℝ) : Prop :=
+  d₂ < Minimality.CapSmall.coefA d p q r + s / (1 - s * (1 - r)) - d ^ 2 / Minimality.CapSmall.ratioF s p q r h H
+
+/-- The lower bound of the first ratio is at most its upper bound. -/
+def _root_.Minimality.CapSmall.RatioTest (d s p q r h H j : ℝ) : Prop :=
+  (1 + (p - s) * Minimality.CapSmall.ratioY d p h j) / s ≤ Minimality.CapSmall.ratioV1 s p q r h H
+
+/-- The comparison of the caps `4` and `6`, with the bound `R` of the third ratio. -/
+def _root_.Minimality.CapSmall.CapsTest (d s p r h H j z R : ℝ) : Prop :=
+  (H + (1 - h) + j) * (s * ((1 - p * (1 - r)) * Minimality.CapSmall.ratioY d p h j - (1 - r)) +
+        p * z * Minimality.CapSmall.ratioY d p h j) +
+      (1 - s * (1 - r) + z) * (1 - d) * j ≤
+    ((1 - s * (1 - r)) * j - (H + (1 - h)) * z) * R
+
+/-- One further view, if `s (1 - r) < z`. -/
+def _root_.Minimality.CapSmall.FurtherViewTest (d s p q r h H z : ℝ) : Prop :=
+  s * (1 - r) < z → (1 - s * (1 - r)) / p + z * (1 - s * (1 - r)) * d ^ 2 / s ≤
+    (z * (1 + Minimality.CapSmall.coefA d p q r / s) - s * (p + q - 1) / p) * Minimality.CapSmall.ratioV1 s p q r h H
+
+/-- The tests that need no view through the hub. -/
+def _root_.Minimality.CapSmall.PlainTests (d s p q r h H j z : ℝ) : Prop :=
+  Minimality.CapSmall.RatioTest d s p q r h H j ∧
+    Minimality.CapSmall.CapsTest d s p r h H j z (Minimality.CapSmall.boundW s p q r h H j z)
+
+/-- The tests with the view through the hub. -/
+def _root_.Minimality.CapSmall.HubTests (d s p q r h H j z : ℝ) : Prop :=
+  Minimality.CapSmall.RatioTest d s p q r h H j ∧
+    Minimality.CapSmall.CapsTest d s p r h H j z
+      (min (Minimality.CapSmall.boundJ d s p q r h H) (Minimality.CapSmall.boundW s p q r h H j z)) ∧
+    Minimality.CapSmall.FurtherViewTest d s p q r h H z
+
+/-- `Minimality.CapSmall.HubViewTest`, from the nine numbers of the caps. -/
+def CapSmallHubViewTest (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ) : Prop :=
+  Minimality.CapSmall.HubViewTest d₁ (d₂ / b₂₁) (b₁₂ / d₁) (b₁₃ / d₁) (b₂₃ / d₂) (d₃ / b₃₂) (d₃ / b₃₂ / (d₃ / b₃₁)) d₂
+
+/-- `Minimality.CapSmall.PlainTests`, from the nine numbers of the caps. -/
+def CapSmallPlainTests (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ) : Prop :=
+  Minimality.CapSmall.PlainTests d₁ (d₂ / b₂₁) (b₁₂ / d₁) (b₁₃ / d₁) (b₂₃ / d₂) (d₃ / b₃₂) (d₃ / b₃₂ / (d₃ / b₃₁))
+    (d₃ / b₃₂ / d₃) (d₂ / b₂₁ / d₂)
+
+/-- `Minimality.CapSmall.HubTests`, from the nine numbers of the caps. -/
+def CapSmallHubTests (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ) : Prop :=
+  Minimality.CapSmall.HubTests d₁ (d₂ / b₂₁) (b₁₂ / d₁) (b₁₃ / d₁) (b₂₃ / d₂) (d₃ / b₃₂) (d₃ / b₃₂ / (d₃ / b₃₁))
+    (d₃ / b₃₂ / d₃) (d₂ / b₂₁ / d₂)
+
+/-- **The bound of `d₂` from the view through the hub.** The solid is as in
+`TricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows`, and `1 - d₁ < d₂ - b₂₃`. If `CapSmallHubViewTest` fails, then the
+solid is locally Rupert, for all lengths and angles.
+
+For example, `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`, `d₂, b₂₁, b₂₃ = 100, 200, 60`, `d₃, b₃₁, b₃₂ = 2, 10/3, 5` fail the test.
+
+Why: The view through the hub with the largest first number and one row of the cap `6` bound `d₂` from above. -/
+def TricappedWithSmallFirstNumberAndLargeSecondNumberIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    d₁ ≤ 1 → 1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → 1 - d₁ < d₂ * (1 - b₂₃ / d₂) →
+    ¬ CapSmallHubViewTest d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ → IsLocallyRupert (Finset.univ.image x)
+
+/-- **The tests of the shape for `d₁ < 1` without the view through the hub.** The solid is as in
+`TricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows`, with `d₁ < 1`. If `CapSmallPlainTests` fails, then the solid is
+locally Rupert.
+
+For example, `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`, `d₂, b₂₁, b₂₃ = 2, 4, 6/5`, `d₃, b₃₁, b₃₂ = 10, 50/3, 25` fail the tests.
+
+Why: The rows bound three ratios of scalar products. The lower bound of the first ratio must be at most its upper bound, and the
+comparison of the caps `4` and `6` needs a large third ratio. -/
+def TricappedWithSmallFirstNumberAndFailedPlainTestIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    d₁ < 1 → 1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → ¬ CapSmallPlainTests d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **The tests of the shape for `d₁ < 1` with the view through the hub.** The solid is as in
+`TricappedWithSmallFirstNumberThatIsNotLocallyRupertSatisfiesTheRows`, with `d₁ < 1` and `1 - d₁ < d₂ - b₂₃`. If `CapSmallHubTests` fails,
+then the solid is locally Rupert.
+
+For example, `d₁, b₁₂, b₁₃ = 1/2, 3/8, 61/200`, `d₂, b₂₁, b₂₃ = 2, 4, 6/5`, `d₃, b₃₁, b₃₂ = 10, 50/3, 25` fail the tests.
+
+Why: The view through the hub improves the bound of the third ratio, and one further view gives a third condition. -/
+def TricappedWithSmallFirstNumberAndFailedHubTestIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    d₁ < 1 → 1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → 1 - d₁ < d₂ * (1 - b₂₃ / d₂) →
+    ¬ CapSmallHubTests d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ → IsLocallyRupert (Finset.univ.image x)
+
+end TricappedSmallFirstNumber
+
 section RightAngledSolidNearTheSeptopert
 
 /-- **Opposite tilts with a shift.** The solid, the two screens and the copy with the axes permuted by `π` are as in `RightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether`, but the tips do not have to be together: the
@@ -18749,6 +18971,157 @@ def LocallyRupertByFourRowsAtTheTip : Prop :=
     ∀ F H : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) F → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) H →
     0 ≤ ⟪F, ![x 0, x 1, x 2] k - x 6⟫ → 0 ≤ ⟪F, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] i⟫ → 0 ≤ ⟪H, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] j⟫ →
     ∀ m : ℝ, FourRowShapeConditions q i j k m → IsLocallyRupert (Finset.univ.image x)
+
+/-! ### Three tests with four rows each
+
+The solid and the letters are as in `LocallyRupertByFourRowsAtTheTip`, and `q i l < 1` for `i ≠ l`. For different `i`, `j`, `k` let `I, J, K`
+be the edges `p i, p j, p k` from the tip, and let `F`, `M` be outer normals of the faces with only `x j`, only `x k` next to the tip. Each
+test takes four inequalities that are linear in the scalar products of `I`, `J`, `K`, adds them with weights that depend only on `q` such that
+the squares of two edges cancel, and shows that the sum is negative.
+
+The examples have right angles at the tip: the tip `x 6` is the origin, the `x l` are the unit vectors, and the `x (3 + a)` are the rows of
+`q`. -/
+
+/-- The piercing number `c a = q a a / (q a 0 + q a 1 + q a 2 - 1)`. -/
+noncomputable def piercingNumber (q : Fin 3 → Fin 3 → ℝ) (a : Fin 3) : ℝ := q a a / (∑ b, q a b - 1)
+
+/-- The coefficient `Q = (q k k + q k j - 1) / q k i` of an altitude cut. -/
+noncomputable def cutCoefficient (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) : ℝ := (q k k + q k j - 1) / q k i
+
+/-- The number `s = (c j - c i * Q) / (1 - c i - c j)` of an altitude cut, with `Q = cutCoefficient q i j k`. The cut is `(K + s J) · (I + Q K) ≥ 0`. -/
+noncomputable def cutNumber (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) : ℝ :=
+  (piercingNumber q j - piercingNumber q i * cutCoefficient q i j k) / (1 - piercingNumber q i - piercingNumber q j)
+
+/-- The conditions of `PentagonFromABaseVertexToACapVertex` on the coordinates, for the vertices `a`, `b`, `d` and the factor `m`. -/
+def PentagonRowConditions (q : Fin 3 → Fin 3 → ℝ) (a b d : Fin 3) (m : ℝ) : Prop :=
+  1 ≤ m ∧ 0 ≤ (m - 1) * (q a d * q b a - q a a * q b d) ∧ m * (q a d * (1 - q b a) - q b d * (1 - q a a)) ≤ q a d * q b b - q a b * q b d
+
+/-- The condition of `PentagonFromABaseVertexToACapVertexWithoutFactor` for the vertices `k`, `j`, `i`. -/
+def PentagonRowConditionWithoutFactor (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) : Prop :=
+  q j i * (q k k + q k j - 1) ≤ q k i * (q j k + q j j - 1)
+
+/-- The affine function `F0 F + Fa a + Fb b + Fc c` is negative for `0 < F` and `a, b, c ≥ 0` with `s a + b + s Q c ≤ Q F`: it is negative at the four
+corners, and it does not increase along the free ray of `c` if `Q = 0`. -/
+def NegativeOnTheBudget (Q s F0 Fa Fb Fc : ℝ) : Prop :=
+  F0 < 0 ∧ s * F0 + Q * Fa < 0 ∧ F0 + Q * Fb < 0 ∧ s * F0 + Fc < 0 ∧ (Q = 0 → Fc ≤ 0)
+
+/-- **The first test** (the pentagons along `x (3 + j) - x k` with the factor `m`, along `x (3 + k) - x i` with the factor `n`, along `x (3 + j) - x i`,
+and the cut). The letters are those of the rows in the basis of the edges at the tip:
+`x (3 + j) - x k = q j i • (I + l J - w K)`, `m J - Q i = q i k • (-u I + η J - K)`, `n K - Q j = q j i • (e K - I - l J)`,
+`x i - x (3 + k) = q k k • (g I - t J - K)`, `x i - x (3 + j) = q j k • (G I - d J - K)`, `x (3 + k) - x j = q k i • (I - δ J + o K)`.
+The numbers `τ`, `κ`, `σ` are the weights of the row without factor, of the row with `m` and of the row with `n`. -/
+def ShapeConditionsForThreePentagonsAndACut (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) (m n : ℝ) : Prop :=
+  let u := q i i / q i k
+  let η := (m - q i j) / q i k
+  let w := (1 - q j k) / q j i
+  let l := q j j / q j i
+  let e := (n - q j k) / q j i
+  let g := (1 - q k i) / q k k
+  let t := q k j / q k k
+  let G := (1 - q j i) / q j k
+  let d := q j j / q j k
+  let δ := (1 - q k j) / q k i
+  let o := q k k / q k i
+  let τ := l * (t * u - g * η)
+  let κ := l * t * G + g * d * δ
+  let σ := u * d * δ + l * η * G
+  PentagonRowConditions q i j k m ∧ PentagonRowConditions q j k i n ∧ PentagonRowConditionWithoutFactor q i j k ∧ 0 ≤ t * u - g * η ∧
+  NegativeOnTheBudget (cutCoefficient q i j k) (cutNumber q i j k)
+    (-o * τ + w * κ + e * σ) ((G * δ + d) * τ + (u * l - η) * κ + (t - l * g) * σ)
+    ((1 - G * o) * τ + (1 - w * u) * κ + (1 + e * g) * σ) ((d * o - δ) * τ + (l + w * η) * κ + (l - e * t) * σ)
+
+/-- **The second test** (the pentagons along `x (3 + k) - x i` with the factor `n` and along `x (3 + j) - x i`, the cut, and the view through two piercing
+points). The letters are those of `ShapeConditionsForThreePentagonsAndACut`, and `H = (1 - c i - c k) / c i`, `B = c k / c i`. -/
+def ShapeConditionsForTwoPentagonsACutAndAPiercingView (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) (n : ℝ) : Prop :=
+  let l := q j j / q j i
+  let e := (n - q j k) / q j i
+  let g := (1 - q k i) / q k k
+  let t := q k j / q k k
+  let G := (1 - q j i) / q j k
+  let d := q j j / q j k
+  let δ := (1 - q k j) / q k i
+  let o := q k k / q k i
+  let H := (1 - piercingNumber q i - piercingNumber q k) / piercingNumber q i
+  let B := piercingNumber q k / piercingNumber q i
+  let τ := l * t - g * H
+  let κ := G * l * t + g * d * δ
+  let σ := d * δ + G * H
+  PentagonRowConditions q j k i n ∧ PentagonRowConditionWithoutFactor q i j k ∧ 0 ≤ τ ∧
+  NegativeOnTheBudget (cutCoefficient q i j k) (cutNumber q i j k)
+    (-o * τ + e * σ) ((G * δ + d) * τ + (H - 1) * κ + (t - l * g) * σ) ((1 - G * o) * τ + B * κ + (1 + e * g) * σ)
+    ((d * o - δ) * τ - B * κ + (l - e * t) * σ)
+
+/-- **The third test** (the pentagons along `x (3 + j) - x k` with the factor `m` and along `x (3 + k) - x i` with the factor `n`, the view through two
+piercing points, and the cut with `i`, `k` exchanged). The letters are those of `ShapeConditionsForThreePentagonsAndACut`, `H = (1 - c j - c k) / c k`,
+`B = c j / c k`, `v = t w + η e` is the weight of the view, `P = cutCoefficient q k j i` and `r` is the larger of the two numbers for which the cut holds.
+The budget here is `r P a + b + r c ≤ P F` with `a = -I · J`, `c = -J · K`, so that `Fa` and `Fc` are exchanged. -/
+def ShapeConditionsForTwoPentagonsAPiercingViewAndACut (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) (m n : ℝ) : Prop :=
+  let u := q i i / q i k
+  let η := (m - q i j) / q i k
+  let w := (1 - q j k) / q j i
+  let l := q j j / q j i
+  let e := (n - q j k) / q j i
+  let g := (1 - q k i) / q k k
+  let t := q k j / q k k
+  let H := (1 - piercingNumber q j - piercingNumber q k) / piercingNumber q k
+  let B := piercingNumber q j / piercingNumber q k
+  let v := t * w + η * e
+  PentagonRowConditions q i j k m ∧ PentagonRowConditions q j k i n ∧
+  NegativeOnTheBudget (cutCoefficient q k j i) (max (piercingNumber q j / (1 - piercingNumber q j)) (cutNumber q k j i))
+    (g * η - u * t + v * H) (t * l + η * l + η * t * w - η * e * t + v * B) (t + η - t * w * u + η * e * g + v * (H - 1))
+    (l * (u * t - g * η) - v * B)
+
+/-! ## The statements -/
+
+/-- **Three pentagons and a cut.** If `F` has no negative product with `p k`, `x (3 + j) - x i`, `x (3 + j) - x k`, if `M` has none with
+`x (3 + k) - x i`, and if the shape satisfies `ShapeConditionsForThreePentagonsAndACut q i j k m n`, then the solid is locally Rupert. Lengths and angles are arbitrary.
+
+For example, the solid with the tip at the origin, `x 0, x 1, x 2` the unit vectors and `x 3, x 4, x 5` at `(5/14, 6/7, 5/7)`,
+`(100/107, 40/107, 100/107)`, `(100/101, 86/101, 20/101)` qualifies, with `(i, j, k) = (0, 1, 2)` and `(m, n) = (1, 20/13)`.
+
+Why: Three rows of pentagons and the cut are linear in the scalar products of the edges at the tip, and a weighted sum of them is negative. -/
+def LocallyRupertByThreePentagonsAndACut : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ F M : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) F → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) M →
+    0 ≤ ⟪F, ![x 0, x 1, x 2] k - x 6⟫ → 0 ≤ ⟪F, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] i⟫ → 0 ≤ ⟪F, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k⟫ → 0 ≤ ⟪M, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i⟫ →
+    ∀ m n : ℝ, ShapeConditionsForThreePentagonsAndACut q i j k m n → IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two pentagons, a cut and a piercing view.** As `LocallyRupertByThreePentagonsAndACut`, without the sign of `F` on `x (3 + j) - x k`.
+
+For example, the solid with the tip at the origin, `x 0, x 1, x 2` the unit vectors and `x 3, x 4, x 5` at `(5/14, 6/7, 5/7)`,
+`(100/107, 40/107, 100/107)`, `(100/101, 86/101, 20/101)` qualifies, with `(i, j, k) = (0, 1, 2)` and `n = 20/13`.
+
+Why: The view through two piercing points takes the place of one pentagon. -/
+def LocallyRupertByTwoPentagonsACutAndAPiercingView : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ F M : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) F → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) M →
+    0 ≤ ⟪F, ![x 0, x 1, x 2] k - x 6⟫ → 0 ≤ ⟪F, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] i⟫ → 0 ≤ ⟪M, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i⟫ →
+    ∀ n : ℝ, ShapeConditionsForTwoPentagonsACutAndAPiercingView q i j k n → IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two pentagons, a piercing view and a cut.** If `F` has no negative product with `p i`, `x (3 + j) - x k`, if `M` has none with `x (3 + k) - x i`,
+and if the shape satisfies `ShapeConditionsForTwoPentagonsAPiercingViewAndACut q i j k m n`, then the solid is locally Rupert. Lengths and angles are arbitrary.
+
+For example, the solid with the tip at the origin, `x 0, x 1, x 2` the unit vectors and `x 3, x 4, x 5` at `(1/10, 19/20, 9/20)`,
+`(19/20, 9/20, 9/10)`, `(19/20, 17/20, 3/5)` qualifies, with `(i, j, k) = (0, 1, 2)` and `(m, n) = (1, 5/4)`.
+
+Why: The weighted sum uses the view through two piercing points and the cut with `i` and `k` exchanged. -/
+def LocallyRupertByTwoPentagonsAPiercingViewAndACut : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ F M : ℝ³, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) F → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) M →
+    0 ≤ ⟪F, ![x 0, x 1, x 2] i - x 6⟫ → 0 ≤ ⟪F, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k⟫ → 0 ≤ ⟪M, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i⟫ →
+    ∀ m n : ℝ, ShapeConditionsForTwoPentagonsAPiercingViewAndACut q i j k m n → IsLocallyRupert (Finset.univ.image x)
 
 end OneWrongSignPentagonRows
 
