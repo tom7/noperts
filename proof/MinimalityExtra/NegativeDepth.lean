@@ -243,4 +243,90 @@ theorem three_apex_depths_eq_zero_of_nonneg (u₀ u₁ u₂ p : ℝ³)
     rw [← inner_add_left, ← inner_add_left, hsum, inner_zero_left]
   exact ⟨by linarith, by linarith, by linarith⟩
 
+/-- **Exact 12-contact sign derivation for a six-corner rim `[L, B, X, C, A, D]` (Task 39, step 1):**
+Given a lift `L` on the collapsed edge `EF` (`E - L = t • u`) with depth
+`⟪u, L - B⟫ = h` satisfying `⟪u, A - B⟫ < h < min 0 ⟪u, X - B⟫`,
+direction `w = C - X`, and inward normals `m : ZMod 6 → ℝ³` ordered
+`0: LB, 1: BX, 2: XC, 3: CA, 4: AD, 5: DL`:
+every one of the 12 endpoint contacts satisfies the three-case `negDepthVel`
+leading-positive condition from the rim's geometric sign conditions. -/
+theorem six_corner_negDepth_row_signs
+    {u w B L E X C A D : ℝ³} {t h : ℝ}
+    (hw : w = C - X) (hpar : E - L = t • u)
+    (hL_depth : ⟪u, L - B⟫ = h)
+    (hA_lt : ⟪u, A - B⟫ < h)
+    (hh_lt_0 : h < 0)
+    (hh_lt_X : h < ⟪u, X - B⟫)
+    (m : ZMod 6 → ℝ³)
+    (hm_XC : m 2 = cross u w)
+    (hw_LB : 0 < ⟪m 0, w⟫) (hw_BX : 0 < ⟪m 1, w⟫)
+    (hw_CA : ⟪m 3, w⟫ < 0) (hw_AD : ⟪m 4, w⟫ < 0)
+    (hA_LB : 0 < ⟪m 0, A - L⟫)
+    (hA_DL : 0 < ⟪m 5, A - L⟫)
+    (hc1_XCC : 0 < ⟪cross u w, cross (C - E) u⟫)
+    (hc_CAC : 0 < ⟪u, C - L⟫ * ⟪m 3, w⟫ ∨
+              (⟪u, C - L⟫ * ⟪m 3, w⟫ = 0 ∧ 0 < ⟪m 3, cross (C - L) u⟫) ∨
+              (⟪u, C - L⟫ * ⟪m 3, w⟫ = 0 ∧ ⟪m 3, cross (C - L) u⟫ = 0 ∧ 0 < ⟪m 3, A - L⟫))
+    (hc_ADD : 0 < ⟪u, D - L⟫ * ⟪m 4, w⟫ ∨
+              (⟪u, D - L⟫ * ⟪m 4, w⟫ = 0 ∧ 0 < ⟪m 4, cross (D - L) u⟫) ∨
+              (⟪u, D - L⟫ * ⟪m 4, w⟫ = 0 ∧ ⟪m 4, cross (D - L) u⟫ = 0 ∧ 0 < ⟪m 4, A - L⟫))
+    (hc_DLD : 0 < ⟪u, D - L⟫ * ⟪m 5, w⟫ ∨
+              (⟪u, D - L⟫ * ⟪m 5, w⟫ = 0 ∧ 0 < ⟪m 5, cross (D - L) u⟫) ∨
+              (⟪u, D - L⟫ * ⟪m 5, w⟫ = 0 ∧ ⟪m 5, cross (D - L) u⟫ = 0 ∧ 0 < ⟪m 5, A - L⟫)) :
+    let r : ZMod 6 → ℝ³ := ![L, B, X, C, A, D]
+    ∀ (q : ZMod 6) (p : Bool),
+      let y := if p then r (q + 1) else r q
+      0 < ⟪u, y - L⟫ * ⟪m q, w⟫ ∨
+      (⟪u, y - L⟫ * ⟪m q, w⟫ = 0 ∧ 0 < ⟪m q, cross (y - L) u⟫) ∨
+      (⟪u, y - L⟫ * ⟪m q, w⟫ = 0 ∧ ⟪m q, cross (y - L) u⟫ = 0 ∧ 0 < ⟪m q, A - L⟫) := by
+  have hzB : 0 < ⟪u, B - L⟫ := by
+    have : B - L = -(L - B) := by abel
+    rw [this, inner_neg_right, hL_depth]; linarith
+  have hzX : 0 < ⟪u, X - L⟫ := by
+    have : X - L = (X - B) - (L - B) := by abel
+    rw [this, inner_sub_right, hL_depth]; linarith
+  have hzA : ⟪u, A - L⟫ < 0 := by
+    have : A - L = (A - B) - (L - B) := by abel
+    rw [this, inner_sub_right, hL_depth]; linarith
+  have hcr0 : cross (0 : ℝ³) u = 0 := by
+    ext i; fin_cases i <;> simp [cross]
+  have hmXC_w : ⟪m 2, w⟫ = 0 := by
+    rw [hm_XC]; simp only [EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct,
+      Fin.sum_univ_three, cross]; simp; ring
+  have hXC_C : 0 < ⟪m 2, cross (C - L) u⟫ := by
+    rw [hm_XC, xc_C_coeff_eq hpar]; exact hc1_XCC
+  have hXC_X : 0 < ⟪m 2, cross (X - L) u⟫ := by
+    rw [hm_XC, xc_X_coeff_eq hw hpar]
+    have hsq : 0 ≤ ‖cross u w‖ ^ 2 := sq_nonneg _
+    linarith
+  dsimp only
+  intro q p
+  fin_cases q <;> cases p
+  · -- q=0 (LB), p=false (L)
+    exact Or.inr (Or.inr ⟨by simp [sub_self],
+      by change ⟪m 0, cross (L - L) u⟫ = 0; rw [sub_self, hcr0, inner_zero_right], hA_LB⟩)
+  · -- q=0 (LB), p=true (B)
+    exact Or.inl (mul_pos hzB hw_LB)
+  · -- q=1 (BX), p=false (B)
+    exact Or.inl (mul_pos hzB hw_BX)
+  · -- q=1 (BX), p=true (X)
+    exact Or.inl (mul_pos hzX hw_BX)
+  · -- q=2 (XC), p=false (X)
+    exact Or.inr (Or.inl ⟨mul_eq_zero_of_right _ (by exact hmXC_w), hXC_X⟩)
+  · -- q=2 (XC), p=true (C)
+    exact Or.inr (Or.inl ⟨mul_eq_zero_of_right _ (by exact hmXC_w), hXC_C⟩)
+  · -- q=3 (CA), p=false (C)
+    exact hc_CAC
+  · -- q=3 (CA), p=true (A)
+    exact Or.inl (mul_pos_of_neg_of_neg hzA hw_CA)
+  · -- q=4 (AD), p=false (A)
+    exact Or.inl (mul_pos_of_neg_of_neg hzA hw_AD)
+  · -- q=4 (AD), p=true (D)
+    exact hc_ADD
+  · -- q=5 (DL), p=false (D)
+    exact hc_DLD
+  · -- q=5 (DL), p=true (L)
+    exact Or.inr (Or.inr ⟨by change ⟪u, L - L⟫ * ⟪m 5, w⟫ = 0; rw [sub_self, inner_zero_right, zero_mul],
+      by change ⟪m 5, cross (L - L) u⟫ = 0; rw [sub_self, hcr0, inner_zero_right], hA_DL⟩)
+
 end MinimalityExtra.NegativeDepth

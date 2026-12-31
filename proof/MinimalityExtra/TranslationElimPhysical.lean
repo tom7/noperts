@@ -318,4 +318,91 @@ theorem exists_right_handed_frame {u : ℝ³} (hu : u ≠ 0) :
     rw [hx, hy, hz]; exact hv
   exact ⟨e₁, e₂, e₃, ‖u‖, hc, huc, hbasis, he11, he22, he33, he12, he13, he23, hcross12⟩
 
+/-- **Affine lift velocity offset (Task 28):**
+When each corner lift `x i h = x0 i + linX i h` depends affinely on a
+parameter `h : P`, the physical rotational velocity offset
+`b i h = ⟪m i, cross ω (x i h)⟫` is an affine functional `bLin i h + bConst i`. -/
+noncomputable def offsetLin {P ι : Type*} [AddCommGroup P] [Module ℝ P]
+    (m : ι → ℝ³) (ω : ℝ³) (linX : ι → P →ₗ[ℝ] ℝ³) (i : ι) : P →ₗ[ℝ] ℝ where
+  toFun h := ⟪m i, cross ω (linX i h)⟫
+  map_add' h₁ h₂ := by
+    rw [map_add]
+    have hcr : cross ω (linX i h₁ + linX i h₂) =
+        cross ω (linX i h₁) + cross ω (linX i h₂) := by
+      ext c; fin_cases c <;> simp [cross] <;> ring
+    rw [hcr, inner_add_right]
+  map_smul' r h := by
+    rw [map_smul]
+    have hcr : cross ω (r • linX i h) = r • cross ω (linX i h) := by
+      ext c; fin_cases c <;> simp [cross] <;> ring
+    rw [hcr, real_inner_smul_right]; simp
+
+/-- **Physical simplex theorem with translation free at each point (Task 28):**
+For fixed nonzero view `u`, spin `ω`, nonzero normals `m i ⊥ u`, and affine
+corner lifts `x i h = x0 i + linX i h`, if every vertex `v k` of a finite
+family admits a translation `τ k` making all contacts `0 < ⟪m i, cross ω (x i (v k)) + τ k⟫`
+strictly positive, then **every** convex combination `h = ∑ k, lam k • v k`
+admits a translation `τ` (possibly depending on `h`) making all contacts
+strictly positive. -/
+theorem exists_translation3_on_convex_combo {P ι κ : Type*}
+    [AddCommGroup P] [Module ℝ P]
+    [Fintype ι] [DecidableEq ι] [Fintype κ]
+    {u : ℝ³} (hu : u ≠ 0) (ω : ℝ³)
+    (m x0 : ι → ℝ³) (linX : ι → P →ₗ[ℝ] ℝ³)
+    (hm_ne : ∀ i, m i ≠ 0) (hm_orth : ∀ i, ⟪u, m i⟫ = 0)
+    (lam : κ → ℝ) (v : κ → P)
+    (hlam0 : ∀ k, 0 ≤ lam k) (hlam1 : ∑ k, lam k = 1)
+    (hverts : ∀ k, ∃ τ : ℝ³, ∀ i : ι,
+      0 < ⟪m i, cross ω (x0 i + linX i (v k)) + τ⟫) :
+    ∃ τ : ℝ³, ∀ i : ι,
+      0 < ⟪m i, cross ω (x0 i + linX i (∑ k, lam k • v k)) + τ⟫ := by
+  obtain ⟨e₁, e₂, e₃, c, hc, huc, hbasis, he11, he22, he33, he12, he13, he23, hcross12⟩ :=
+    exists_right_handed_frame hu
+  have hm_orth3 : ∀ i, ⟪e₃, m i⟫ = 0 := fun i => by
+    have h := hm_orth i
+    rw [huc, real_inner_smul_left] at h
+    exact (mul_eq_zero.mp h).resolve_left hc.ne'
+  let bL := offsetLin m ω linX
+  let bC : ι → ℝ := fun i => ⟪m i, cross ω (x0 i)⟫
+  have hb_eq : ∀ (h : P) (i : ι), ⟪m i, cross ω (x0 i + linX i h)⟫ = bL i h + bC i := by
+    intro h i
+    have hcr : cross ω (x0 i + linX i h) = cross ω (x0 i) + cross ω (linX i h) := by
+      ext d; fin_cases d <;> simp [cross] <;> ring
+    rw [hcr, inner_add_right]; simp only [bL, bC, offsetLin, LinearMap.coe_mk, AddHom.coe_mk]; ring
+  have hcond_v : ∀ k,
+      (∀ i j : ι, PairCond3 (c • e₃) m (fun i => bL i (v k) + bC i) i j) ∧
+      (∀ i j l : ι, TripleCond3 (c • e₃) m (fun i => bL i (v k) + bC i) i j l) := by
+    intro k
+    rw [← exists_translation3_iff_pairs_and_triples hc hbasis he11 he22 he33 he12 he13 he23
+      hcross12 m _ hm_ne hm_orth3]
+    obtain ⟨τ, hτ⟩ := hverts k
+    refine ⟨τ, fun i => ?_⟩
+    rw [← hb_eq (v k) i, ← inner_add_right]
+    exact hτ i
+  have hrew : (∃ τ : ℝ³, ∀ i : ι,
+      0 < ⟪m i, cross ω (x0 i + linX i (∑ k, lam k • v k)) + τ⟫) ↔
+      (∃ τ : ℝ³, ∀ i : ι, 0 < (bL i (∑ k, lam k • v k) + bC i) + ⟪m i, τ⟫) := by
+    refine exists_congr fun τ => forall_congr' fun i => ?_
+    rw [inner_add_right, hb_eq]
+  rw [hrew, exists_translation3_iff_pairs_and_triples hc hbasis he11 he22 he33 he12 he13 he23
+    hcross12 m _ hm_ne hm_orth3]
+  refine ⟨fun i j h1 h2 => ?_, fun i j l hs => ?_⟩
+  · let w : Fin 2 → ℝ := ![-⟪m i, m j⟫, ⟪m i, m i⟫]
+    let idx : Fin 2 → ι := ![i, j]
+    have := affine_pos_on_convex_combo_const (fun a => bL (idx a)) (fun a => bC (idx a))
+      w lam v hlam0 hlam1 (fun k => by
+        have hp := (hcond_v k).1 i j h1 h2
+        simpa [Fin.sum_univ_two, w, idx] using hp)
+    simpa [Fin.sum_univ_two, w, idx] using this
+  · let di := ⟪c • e₃, cross (m j) (m l)⟫
+    let dj := ⟪c • e₃, cross (m l) (m i)⟫
+    let dl := ⟪c • e₃, cross (m i) (m j)⟫
+    let w : Fin 3 → ℝ := ![|di|, |dj|, |dl|]
+    let idx : Fin 3 → ι := ![i, j, l]
+    have := affine_pos_on_convex_combo_const (fun a => bL (idx a)) (fun a => bC (idx a))
+      w lam v hlam0 hlam1 (fun k => by
+        have ht := (hcond_v k).2 i j l hs
+        simpa [Fin.sum_univ_three, w, idx, di, dj, dl] using ht)
+    simpa [Fin.sum_univ_three, w, idx, di, dj, dl] using this
+
 end MinimalityExtra.TranslationElimPhysical
