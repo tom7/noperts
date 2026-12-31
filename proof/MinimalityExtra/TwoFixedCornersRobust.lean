@@ -81,4 +81,65 @@ theorem isRobustUnimodal_quadDepth {h k : ℝ} (hh : 0 < h) (hk : 0 < k) (hne : 
         show (3 : ZMod 4) + 3 = 2 by decide, qd0, qd1, qd2, qd3]
       exact ⟨fun ⟨h1, _⟩ => by linarith, fun ⟨_, h2⟩ => by linarith⟩
 
+/-- **Generic flexible mirror heights avoiding finitely many double normals (Task 20):**
+Given two nonempty open positive height intervals `(lo₁, hi₁)` and `(lo₂, hi₂)`
+(`0 ≤ lo₁ < hi₁`, `0 ≤ lo₂ < hi₂`) and any finite set `D : Finset (ℝ × ℝ)` of
+nonzero forbidden directions (e.g. parallel-side or double-normal ratios),
+there exist `h ∈ (lo₁, hi₁)` and `k ∈ (lo₂, hi₂)` such that:
+1. `0 < h`, `0 < k`, and `h ≠ k` (so `IsRobustUnimodal (quadDepth h k)` holds!), and
+2. `h * d.1 + k * d.2 ≠ 0` for every `d ∈ D`. -/
+theorem exists_robust_mirror_heights {lo₁ hi₁ lo₂ hi₂ : ℝ}
+    (hlo₁ : 0 ≤ lo₁) (h1 : lo₁ < hi₁)
+    (hlo₂ : 0 ≤ lo₂) (h2 : lo₂ < hi₂)
+    (D : Finset (ℝ × ℝ)) (hD : ∀ d ∈ D, d ≠ 0) :
+    ∃ h k : ℝ, lo₁ < h ∧ h < hi₁ ∧ lo₂ < k ∧ k < hi₂ ∧
+      IsRobustUnimodal (quadDepth h k) ∧
+      ∀ d ∈ D, h * d.1 + k * d.2 ≠ 0 := by
+  classical
+  set h : ℝ := (lo₁ + hi₁) / 2
+  have hh_lo : lo₁ < h := by dsimp [h]; linarith
+  have hh_hi : h < hi₁ := by dsimp [h]; linarith
+  have hh_pos : 0 < h := by linarith
+  -- Avoid `k = h` and `k = -h * d.1 / d.2` for every `d ∈ D` with `d.2 ≠ 0`.
+  let bad : Finset ℝ := insert h (D.image (fun d => -h * d.1 / d.2))
+  let cand : Finset ℝ := (Finset.range (bad.card + 1)).image
+    (fun n : ℕ => lo₂ + (hi₂ - lo₂) * (((n + 1 : ℕ) : ℝ) / ((bad.card + 2 : ℕ) : ℝ)))
+  have hinj : Function.Injective
+      (fun n : ℕ => lo₂ + (hi₂ - lo₂) * (((n + 1 : ℕ) : ℝ) / ((bad.card + 2 : ℕ) : ℝ))) := by
+    intro a b hab
+    have hdiff : hi₂ - lo₂ ≠ 0 := (sub_pos.mpr h2).ne'
+    have hden : (0 : ℝ) < ((bad.card + 2 : ℕ) : ℝ) := by positivity
+    have hstep := mul_left_cancel₀ hdiff (by linarith :
+      (hi₂ - lo₂) * (((a + 1 : ℕ) : ℝ) / ((bad.card + 2 : ℕ) : ℝ)) =
+      (hi₂ - lo₂) * (((b + 1 : ℕ) : ℝ) / ((bad.card + 2 : ℕ) : ℝ)))
+    have hq := (div_left_inj₀ hden.ne').mp hstep
+    have hnat : a + 1 = b + 1 := by exact_mod_cast hq
+    omega
+  have hcard : bad.card < cand.card := by
+    rw [Finset.card_image_of_injective _ hinj, Finset.card_range]; omega
+  obtain ⟨k, hk_cand, hk_not⟩ := Finset.exists_mem_notMem_of_card_lt_card hcard
+  obtain ⟨n, hn, rfl⟩ := Finset.mem_image.mp hk_cand
+  have hn_lt : n < bad.card + 1 := Finset.mem_range.mp hn
+  have hden : (0 : ℝ) < ((bad.card + 2 : ℕ) : ℝ) := by positivity
+  have hf0 : 0 < ((n + 1 : ℕ) : ℝ) / ((bad.card + 2 : ℕ) : ℝ) := div_pos (by positivity) hden
+  have hf1 : ((n + 1 : ℕ) : ℝ) / ((bad.card + 2 : ℕ) : ℝ) < 1 :=
+    (div_lt_one hden).mpr (by exact_mod_cast (by omega : n + 1 < bad.card + 2))
+  set k := lo₂ + (hi₂ - lo₂) * (((n + 1 : ℕ) : ℝ) / ((bad.card + 2 : ℕ) : ℝ))
+  have hk_lo : lo₂ < k := by dsimp [k]; nlinarith
+  have hk_hi : k < hi₂ := by dsimp [k]; nlinarith
+  have hk_pos : 0 < k := by linarith
+  have hne : h ≠ k := by
+    intro heq
+    exact hk_not (by simp [bad, heq])
+  refine ⟨h, k, hh_lo, hh_hi, hk_lo, hk_hi,
+    isRobustUnimodal_quadDepth hh_pos hk_pos hne, fun d hd hzero => ?_⟩
+  by_cases hd2 : d.2 = 0
+  · have hd1 : d.1 = 0 := by
+      have : h * d.1 = 0 := by rw [hd2, mul_zero, add_zero] at hzero; exact hzero
+      exact (mul_eq_zero.mp this).resolve_left hh_pos.ne'
+    exact hD d hd (Prod.ext hd1 hd2)
+  · have hk_eq : k = -h * d.1 / d.2 := by
+      field_simp [hd2]; linarith
+    exact hk_not (Finset.mem_insert_of_mem (hk_eq ▸ Finset.mem_image_of_mem _ hd))
+
 end MinimalityExtra.TwoFixedCornersRobust

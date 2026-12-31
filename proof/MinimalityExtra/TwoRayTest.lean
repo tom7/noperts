@@ -504,4 +504,34 @@ theorem two_ray_converse {E κ : Type*} [AddCommGroup E] [Module ℝ E]
       rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (by linarith : 0 < δ / 2)]
       linarith)
 
+/-- **Soundness contrapositive for negative two-ray certificates (Task 33):**
+If every single generator `g i` and every nonnegative pair `g i + s • g j`
+(`s ≥ 0`) satisfies `Q ≤ 0`, then NO strictly feasible nonnegative combination
+of the generators satisfies `0 < Q`. -/
+theorem two_ray_certified_closed {E ι κ : Type*} [AddCommGroup E] [Module ℝ E]
+    [Fintype ι] [Fintype κ]
+    (a b c d : E →ₗ[ℝ] ℝ) (r : κ → E →ₗ[ℝ] ℝ)
+    (g : ι → E)
+    (hg_a : ∀ i, 0 ≤ a (g i)) (hg_b : ∀ i, 0 ≤ b (g i))
+    (hg_c : ∀ i, 0 ≤ c (g i)) (hg_d : ∀ i, 0 ≤ d (g i))
+    (hg_r : ∀ i k, 0 ≤ r k (g i))
+    (w_int : ι → ℝ) (hw_int : ∀ i, 0 ≤ w_int i)
+    (hi_a : 0 < a (∑ i, w_int i • g i)) (hi_b : 0 < b (∑ i, w_int i • g i))
+    (hi_c : 0 < c (∑ i, w_int i • g i)) (hi_d : 0 < d (∑ i, w_int i • g i))
+    (hi_r : ∀ k, 0 < r k (∑ i, w_int i • g i))
+    (hsingle : ∀ i : ι, Qval (a (g i)) (b (g i)) (c (g i)) (d (g i)) ≤ 0)
+    (hpair : ∀ (i j : ι) (s : ℝ), 0 ≤ s →
+      Qval (a (g i + s • g j)) (b (g i + s • g j))
+           (c (g i + s • g j)) (d (g i + s • g j)) ≤ 0) :
+    ¬ ∃ w : ι → ℝ, (∀ i, 0 ≤ w i) ∧
+      let Y := ∑ i, w i • g i
+      0 < a Y ∧ 0 < b Y ∧ 0 < c Y ∧ 0 < d Y ∧ (∀ k, 0 < r k Y) ∧
+      0 < Qval (a Y) (b Y) (c Y) (d Y) := by
+  intro hex
+  rcases (two_ray_pair_bound a b c d r g hg_a hg_b hg_c hg_d hg_r
+    w_int hw_int hi_a hi_b hi_c hi_d hi_r).mp hex with
+    ⟨i, hi⟩ | ⟨i, j, s, hs, hij⟩
+  · linarith [hsingle i]
+  · linarith [hpair i j s hs]
+
 end MinimalityExtra.TwoRayTest
