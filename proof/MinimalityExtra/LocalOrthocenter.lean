@@ -240,4 +240,55 @@ theorem all_three_closed_iff_ortho_weak {u₂ u₄ u₅ N A O : ℝ³}
     · rw [hsub, real_inner_smul_right, hN4, mul_zero]
     · rw [hsub, real_inner_smul_right, hN5, mul_zero]
 
+/-- **Common `δ₀ > 0` for a finite first-variation family (Task 32):**
+Given finitely many contact rows, each falling into one of the four classes
+(tied `z = 0`, apex `z = -δ`, side-`j` `⟪m, w⟫ = 0`, or untied `0 < z * ⟪m, w⟫`),
+there exists a single `δ₀ > 0` such that `firstVarVel w ω τ (z i δ) δ (x i)`
+is strictly positive on every row for all `0 < δ < δ₀`. -/
+theorem first_var_family_pos {ι : Type*} [Fintype ι]
+    (w ω τ : ℝ³) (x m : ι → ℝ³) (z : ι → ℝ → ℝ)
+    (hrow : ∀ i,
+      ((∀ δ, z i δ = 0) ∧ 0 < ⟪m i, cross ω (x i) + τ⟫) ∨
+      ((∀ δ, z i δ = -δ) ∧ 0 < ⟪m i, cross ω (x i) + τ - w⟫) ∨
+      (⟪m i, w⟫ = 0 ∧ 0 < ⟪m i, cross ω (x i) + τ⟫) ∨
+      (∃ z₀ : ℝ, (∀ δ, z i δ = z₀) ∧ 0 < z₀ * ⟪m i, w⟫)) :
+    ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ (i : ι) (δ : ℝ), 0 < δ → δ < δ₀ →
+      0 < ⟪m i, firstVarVel w ω τ (z i δ) δ (x i)⟫ := by
+  classical
+  have hex : ∀ i : ι, ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₀ →
+      0 < ⟪m i, firstVarVel w ω τ (z i δ) δ (x i)⟫ := by
+    intro i
+    rcases hrow i with ⟨hz, hp⟩ | ⟨hz, hp⟩ | ⟨hw, hp⟩ | ⟨z₀, hz, hp⟩
+    · exact ⟨1, one_pos, fun δ hδ _ => by rw [hz δ]; exact first_var_tied_pos hδ hp⟩
+    · exact ⟨1, one_pos, fun δ hδ _ => by rw [hz δ]; exact first_var_apex_pos hδ hp⟩
+    · exact ⟨1, one_pos, fun δ hδ _ => first_var_side_pos hw hδ hp⟩
+    · obtain ⟨δ₀, hδ₀, h⟩ := first_var_untied_pos (ω := ω) (τ := τ) (x := x i) hp
+      exact ⟨δ₀, hδ₀, fun δ h0 hlt => by rw [hz δ]; exact h δ h0 hlt⟩
+  choose δf hδ_pos hδ using hex
+  by_cases hne : Nonempty ι
+  · let s := Finset.univ.image δf
+    have hs_ne : s.Nonempty := Finset.univ_nonempty.image δf
+    refine ⟨s.min' hs_ne, ?_, fun i δ h0 hlt =>
+      hδ i δ h0 (lt_of_lt_of_le hlt (Finset.min'_le s (δf i) (Finset.mem_image_of_mem δf (Finset.mem_univ i))))⟩
+    obtain ⟨i, _, hi⟩ := Finset.mem_image.mp (Finset.min'_mem s hs_ne)
+    rw [← hi]; exact hδ_pos i
+  · exact ⟨1, one_pos, fun i => (hne ⟨i⟩).elim⟩
+
+/-- **Contrapositive opening corollary (Task 32):**
+Under the weak orthocenter hypotheses, if `A` does not project orthogonally
+onto `O`, then at least one of the three crossings opens. -/
+theorem exists_open_of_not_ortho {u₂ u₄ u₅ N A O : ℝ³}
+    {closed2 closed4 closed5 : Prop}
+    (hsum : u₂ + u₄ + u₅ = 0)
+    (hspan : ∀ v : ℝ³, ⟪u₂, v⟫ = 0 → ⟪u₄, v⟫ = 0 → ∃ c : ℝ, v = c • N)
+    (hN2 : ⟪u₂, N⟫ = 0) (hN4 : ⟪u₄, N⟫ = 0) (hN5 : ⟪u₅, N⟫ = 0)
+    (h2_nn : closed2 → 0 ≤ ⟪u₂, A - O⟫) (h2_eq : ⟪u₂, A - O⟫ = 0 → closed2)
+    (h4_nn : closed4 → 0 ≤ ⟪u₄, A - O⟫) (h4_eq : ⟪u₄, A - O⟫ = 0 → closed4)
+    (h5_nn : closed5 → 0 ≤ ⟪u₅, A - O⟫) (h5_eq : ⟪u₅, A - O⟫ = 0 → closed5)
+    (hnot : ¬ ∃ c : ℝ, A = O + c • N) :
+    ¬ closed2 ∨ ¬ closed4 ∨ ¬ closed5 := by
+  have h := (all_three_closed_iff_ortho_weak hsum hspan hN2 hN4 hN5
+    h2_nn h2_eq h4_nn h4_eq h5_nn h5_eq).not.mpr hnot
+  tauto
+
 end MinimalityExtra.LocalOrthocenter

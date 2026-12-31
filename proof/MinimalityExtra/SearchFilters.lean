@@ -215,4 +215,39 @@ theorem poly_balance_sound {m n d : ℕ}
       (Finset.single_le_sum (fun i _ => mul_nonneg (hq0 i) (hx i).le) (Finset.mem_univ i0))
   linarith
 
+/-- **3D open-arc closure from a polynomial pressure balance (Task 15, step 1):**
+Given two endpoint views `a, b : ℝ³`, fixed edge vectors `e i` and lifts
+`x i`, define the 6-column endpoint contact matrices
+`A i k = ⟪cross a (e i), ...⟫` and `B i k = ⟪cross b (e i), ...⟫`
+on `m = (ω, τ) : Fin 6 → ℝ`.
+If `A` and `B` admit a degree-`d` nonnegative nonzero polynomial balance `p`,
+then for every `s, t > 0` NO rigid motion `(ω, τ) : ℝ³ × ℝ³` makes every
+contact `⟪cross (s • a + t • b) (e i), cross ω (x i) + τ⟫` strictly positive
+on the open arc. -/
+theorem poly_balance_blocks_arc {m d : ℕ}
+    (a b : ℝ³) (e x : Fin m → ℝ³)
+    (p : Fin (d + 1) → Fin m → ℝ)
+    (hp0 : ∀ j i, 0 ≤ p j i)
+    (hpsum : 0 < ∑ j : Fin (d + 1), ∑ i : Fin m, p j i)
+    (row : ℝ³ → Fin m → Fin 6 → ℝ)
+    (hrow_eq : ∀ (u : ℝ³) (i : Fin m) (ω τ : ℝ³),
+      ⟪cross u (e i), cross ω (x i) + τ⟫ =
+        ∑ k : Fin 6, row u i k * ![ω 0, ω 1, ω 2, τ 0, τ 1, τ 2] k)
+    (hrow_lin : ∀ (s t : ℝ) (i : Fin m) (k : Fin 6),
+      row (s • a + t • b) i k = s * row a i k + t * row b i k)
+    (hA0 : ∀ k : Fin 6, ∑ i : Fin m, p ⟨0, Nat.zero_lt_succ d⟩ i * row a i k = 0)
+    (hmid : ∀ j : Fin d, ∀ k : Fin 6,
+      ∑ i : Fin m, p ⟨j.1 + 1, Nat.succ_lt_succ j.2⟩ i * row a i k +
+      ∑ i : Fin m, p ⟨j.1, Nat.lt_succ_of_lt j.2⟩ i * row b i k = 0)
+    (hBd : ∀ k : Fin 6, ∑ i : Fin m, p ⟨d, Nat.lt_succ_self d⟩ i * row b i k = 0)
+    {s t : ℝ} (hs : 0 < s) (ht : 0 < t) :
+    ¬ ∃ ω τ : ℝ³, ∀ i : Fin m,
+      0 < ⟪cross (s • a + t • b) (e i), cross ω (x i) + τ⟫ := by
+  rintro ⟨ω, τ, hpos⟩
+  refine poly_balance_sound (row a) (row b) p hp0 hpsum hA0 hmid hBd hs ht
+    ⟨![ω 0, ω 1, ω 2, τ 0, τ 1, τ 2], fun i => ?_⟩
+  have h := hpos i
+  rw [hrow_eq (s • a + t • b) i ω τ] at h
+  simpa only [hrow_lin s t i] using h
+
 end MinimalityExtra.SearchFilters
