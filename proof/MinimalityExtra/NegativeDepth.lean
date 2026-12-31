@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.DepthSeparated
 public import MinimalityExtra.FreeCorners
+public import MinimalityExtra.SlidingSides
 
 @[expose] public section
 
@@ -169,5 +170,77 @@ theorem depth_ineq_of_closed {ι : Type*} [Fintype ι]
   obtain ⟨ε₀, hε₀, hall⟩ := exists_eps_pos_neg_depth_family u w L A x m hmu hrow
   obtain ⟨i, hi⟩ := hfail (ε₀ / 2) (by linarith)
   linarith [hall i (ε₀ / 2) (by linarith) (by linarith)]
+
+/-- **Hook-up to `SlidingSides.freeAt_of_outline` and `FreeCorners` (Task 39):**
+If a reduced outline `r : ZMod k → ℝ³` (whose vertices `W` lie in `convexHull ℝ V`
+and cover every shadow fiber of `V` along `u` — allowing an interior lift `L`
+on edge `EF`) satisfies the three-case `negDepthVel` sign condition at every
+side endpoint, then `FreeAt W u` and hence `IsLocallyRupert V` hold. -/
+theorem negDepth_isLocallyRupert_of_outline
+    {V W : Finset ℝ³} {k : ℕ} [NeZero k]
+    {r : ZMod k → ℝ³} {u w L A : ℝ³} {i j : ZMod k}
+    (hWV : (W : Set ℝ³) ⊆ convexHull ℝ (V : Set ℝ³))
+    (hsh : ∀ v ∈ V, ∃ s : ℝ, v + s • u ∈ convexHull ℝ (W : Set ℝ³))
+    (hr : ∀ q, r q ∈ W)
+    (hs : ∀ q, IsStrictSide W (r q) (r (q + 1)) u)
+    (hK : det3 (r (i + 1) - r i) (r (j + 1) - r j) u ≠ 0)
+    (m : ZMod k → ℝ³)
+    (hmu : ∀ q, ⟪m q, u⟫ = 0)
+    (horient : ∀ q (v : ℝ³), det3 (r (q + 1) - r q) v u = ⟪m q, v⟫)
+    (hrow : ∀ q (p : Bool),
+      let x := if p then r (q + 1) else r q
+      0 < ⟪u, x - L⟫ * ⟪m q, w⟫ ∨
+      (⟪u, x - L⟫ * ⟪m q, w⟫ = 0 ∧ 0 < ⟪m q, cross (x - L) u⟫) ∨
+      (⟪u, x - L⟫ * ⟪m q, w⟫ = 0 ∧ ⟪m q, cross (x - L) u⟫ = 0 ∧ 0 < ⟪m q, A - L⟫)) :
+    IsLocallyRupert V := by
+  classical
+  let idx := ZMod k × Bool
+  let x : idx → ℝ³ := fun ⟨q, p⟩ => if p then r (q + 1) else r q
+  let mv : idx → ℝ³ := fun ⟨q, _⟩ => m q
+  obtain ⟨ε₀, hε₀, hall⟩ := exists_eps_pos_neg_depth_family u w L A x mv
+    (fun ⟨q, _⟩ => hmu q) (fun ⟨q, p⟩ => hrow q p)
+  let ε := ε₀ / 2
+  have hε0 : 0 < ε := by dsimp only [ε]; linarith
+  have hεlt : ε < ε₀ := by dsimp only [ε]; linarith
+  have hvel : ∀ y : ℝ³,
+      negDepthVel u w L A ε y =
+        cross (cross u w - ε • u) y + (ε ^ 2 • (A - L) - cross (cross u w - ε • u) L) := by
+    intro y
+    unfold negDepthVel
+    have hcr : cross (cross u w - ε • u) (y - L) =
+        cross (cross u w - ε • u) y - cross (cross u w - ε • u) L := by
+      ext c; fin_cases c <;> simp [cross] <;> ring
+    rw [hcr]; abel
+  have hfree : FreeAt W u := by
+    refine SlidingSides.freeAt_of_outline hr hs hK
+      (ω := cross u w - ε • u)
+      (τ := ε ^ 2 • (A - L) - cross (cross u w - ε • u) L) fun q => ?_
+    constructor
+    · rw [horient q, ← hvel]; exact hall (q, false) ε hε0 hεlt
+    · rw [horient q, ← hvel]; exact hall (q, true) ε hε0 hεlt
+  have hhull : convexHull ℝ (↑(V ∪ W) : Set ℝ³) = convexHull ℝ (V : Set ℝ³) := by
+    rw [Finset.coe_union]
+    exact Set.Subset.antisymm
+      (convexHull_min (Set.union_subset (subset_convexHull ℝ _) hWV) (convex_convexHull ℝ _))
+      (convexHull_mono Set.subset_union_left)
+  have hWne : W.Nonempty := ⟨r 0, hr 0⟩
+  have hsh' : ∀ v ∈ V ∪ W, ∃ s : ℝ, v + s • u ∈ convexHull ℝ (W : Set ℝ³) := fun v hv => by
+    rcases Finset.mem_union.mp hv with h | h
+    · exact hsh v h
+    · exact ⟨0, by simpa using subset_convexHull ℝ (W : Set ℝ³) h⟩
+  have hloc : IsLocallyRupert (V ∪ W) :=
+    freeViewOfSomeVerticesIsEnough (V ∪ W) W u Finset.subset_union_right hWne hsh' hfree
+  simpa only [IsLocallyRupert, ← Finset.coe_union, hhull] using hloc
+
+/-- **Three-apex inequality recovery at `g = 0` (Task 39):**
+With cyclic opposite edge vectors `u₀ + u₁ + u₂ = 0`, if all three apex
+depths satisfy `0 ≤ ⟪uᵢ, p⟫`, then all three vanish identically (`⟪uᵢ, p⟫ = 0`). -/
+theorem three_apex_depths_eq_zero_of_nonneg (u₀ u₁ u₂ p : ℝ³)
+    (hsum : u₀ + u₁ + u₂ = 0)
+    (h0 : 0 ≤ ⟪u₀, p⟫) (h1 : 0 ≤ ⟪u₁, p⟫) (h2 : 0 ≤ ⟪u₂, p⟫) :
+    ⟪u₀, p⟫ = 0 ∧ ⟪u₁, p⟫ = 0 ∧ ⟪u₂, p⟫ = 0 := by
+  have hz : ⟪u₀, p⟫ + ⟪u₁, p⟫ + ⟪u₂, p⟫ = 0 := by
+    rw [← inner_add_left, ← inner_add_left, hsum, inner_zero_left]
+  exact ⟨by linarith, by linarith, by linarith⟩
 
 end MinimalityExtra.NegativeDepth
