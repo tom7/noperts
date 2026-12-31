@@ -216,4 +216,28 @@ theorem all_three_closed_iff_ortho {u₂ u₄ u₅ N A O : ℝ³}
     · rw [hsub, real_inner_smul_right, hN4, mul_zero]
     · rw [hsub, real_inner_smul_right, hN5, mul_zero]
 
+/-- **Weaker-hypothesis local orthocenter equivalence (Task 32, part 1):**
+Avoids assuming closure at strictly positive depth! It only requires:
+- `closed i → 0 ≤ ⟪uᵢ, A - O⟫` (contrapositive of opening at negative depth), and
+- `⟪uᵢ, A - O⟫ = 0 → closed i` (closure on the tie). -/
+theorem all_three_closed_iff_ortho_weak {u₂ u₄ u₅ N A O : ℝ³}
+    {closed2 closed4 closed5 : Prop}
+    (hsum : u₂ + u₄ + u₅ = 0)
+    (hspan : ∀ v : ℝ³, ⟪u₂, v⟫ = 0 → ⟪u₄, v⟫ = 0 → ∃ c : ℝ, v = c • N)
+    (hN2 : ⟪u₂, N⟫ = 0) (hN4 : ⟪u₄, N⟫ = 0) (hN5 : ⟪u₅, N⟫ = 0)
+    (h2_nn : closed2 → 0 ≤ ⟪u₂, A - O⟫) (h2_eq : ⟪u₂, A - O⟫ = 0 → closed2)
+    (h4_nn : closed4 → 0 ≤ ⟪u₄, A - O⟫) (h4_eq : ⟪u₄, A - O⟫ = 0 → closed4)
+    (h5_nn : closed5 → 0 ≤ ⟪u₅, A - O⟫) (h5_eq : ⟪u₅, A - O⟫ = 0 → closed5) :
+    (closed2 ∧ closed4 ∧ closed5) ↔ ∃ c : ℝ, A = O + c • N := by
+  constructor
+  · rintro ⟨h2, h4, h5⟩
+    exact proj_eq_orthocenter_of_depths_nonneg hsum hspan
+      (h2_nn h2) (h4_nn h4) (h5_nn h5)
+  · rintro ⟨c, hc⟩
+    have hsub : A - O = c • N := by rw [hc]; abel
+    refine ⟨h2_eq ?_, h4_eq ?_, h5_eq ?_⟩
+    · rw [hsub, real_inner_smul_right, hN2, mul_zero]
+    · rw [hsub, real_inner_smul_right, hN4, mul_zero]
+    · rw [hsub, real_inner_smul_right, hN5, mul_zero]
+
 end MinimalityExtra.LocalOrthocenter
