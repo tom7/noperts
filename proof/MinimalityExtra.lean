@@ -10651,6 +10651,97 @@ def LocallyRupertForOneCoordinateAtLeastOneByRowsThatAddUpToMinusASquare : Prop 
 
 end LargeEntryRowsToMinusASquare
 
+section LargeEntryShapeTests
+
+/-! ## One entry of at least one: two tests by the signed volume
+
+The solid and the numbers `e` are as in the section on rows that add up to minus a square. -/
+
+open scoped RealInnerProductSpace
+
+/-- **One entry of at least `1`: the test for `w ≤ l`.** The solid has the nine faces around the tip and the tenth face `A 0`, `A 1`, `A 2`, and `c 0 + c 1 + c 2 < 1`. The numbers `e l m` are the coordinates of the
+second triangle from the common point of the planes `p 1, p 2, A 0` and so on. Let `i`, `j`, `k` be different, `e i j ≥ 1` and the five other entries smaller than `1`. With `w`, `l`, `κ`, `lam` as below, the solid is
+locally Rupert if `w ≤ l` and the inequality holds, for all lengths and angles.
+
+For an example see `example` below (`e 0 1 = 6/5`).
+
+Why: Suppose that the solid is not locally Rupert. In the basis from the common point put `U = J - w K`. Views with four or five corners give `(K - lam J) · U ≥ 0`, `K · (I - Z) ≥ 0`, `K · (X - Z) ≥ 0`, `J · (J - I) ≥ 0`,
+`J · (J - K) ≥ 0` and `U · (κ I - K) ≥ 0`, where the vectors `I`, `J`, `K` are the edges at the tip as seen from that point and `X`, `Z` are `A i - P`, `A k - P`. With `J · K = 1` these six numbers cannot all be
+nonnegative. -/
+def LocallyRupertForOneLargeEntryByTheTestForPositiveVolume : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) → ∑ l, c l < 1 →
+    ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k →
+    let e := fun l m => q l m - c m * (∑ n, q l n - 1)
+    1 ≤ e i j → e i k < 1 → e j i < 1 → e j k < 1 → e k i < 1 → e k j < 1 →
+    let w := (1 - e i k) / e i j
+    let l := (1 - e k i) / e k j
+    let κ := (1 - e j i) / e j k
+    let lam := min (c j / (1 - c i - c k)) (min (κ / l) ((e i j * e k i + e j i * e k j - e i j * e j i) / (e k i * e j k + e i k * e j i - e i k * e k i)))
+    w ≤ l → max 0 (1 - lam / κ) * ((l - w) / (e i k * l)) < lam * w * (1 / l - 1) →
+    IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **One entry of at least `1`, and the volume `0`.** As `LocallyRupertForOneLargeEntryByTheTestForPositiveVolume`, but with `w = l`: then the solid is locally Rupert. No other condition is needed.
+
+For an example see `example` below (`e 0 1 = 6/5`, `w = l = 2/3`).
+
+Why: The right side of the test for `w ≤ l` is `0`, and the left side is positive. -/
+def LocallyRupertForOneLargeEntryWithVolumeZero : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) → ∑ l, c l < 1 →
+    ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k →
+    let e := fun l m => q l m - c m * (∑ n, q l n - 1)
+    1 ≤ e i j → e i k < 1 → e j i < 1 → e j k < 1 → e k i < 1 → e k j < 1 →
+    let w := (1 - e i k) / e i j
+    let l := (1 - e k i) / e k j
+    w = l → IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **One entry of at least `1`: the test for `l ≤ w`.** The solid and the numbers `e`, `w`, `l`, `κ`, `lam` are as in `LocallyRupertForOneLargeEntryByTheTestForPositiveVolume`. If `l ≤ w` and one of the three
+inequalities holds, then the solid is locally Rupert, for all lengths and angles. No metric quantity occurs in them.
+
+For examples of each of the three see the `example`s below.
+
+Why: Suppose that the solid is not locally Rupert. With `J · K = 1` and `U = J - w K` the views give `I · U ≥ P` and `K · I ≥ M + N L`, where `L = w K · K - 1 ≥ ρ I · U`. Each of the three inequalities then contradicts one of
+the rows `J · (J - I) ≥ 0`, `J · (J - K) ≥ 0`, `(I - σ J) · U ≥ 0`, `(J - θ K) · (K - κ I) ≥ 0` and `(K - lam J) · (A k - p i) ≥ 0`. -/
+def LocallyRupertForOneLargeEntryByTheTestForNegativeVolume : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) → ∑ l, c l < 1 →
+    ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k →
+    let e := fun l m => q l m - c m * (∑ n, q l n - 1)
+    1 ≤ e i j → e i k < 1 → e j i < 1 → e j k < 1 → e k i < 1 → e k j < 1 →
+    let w := (1 - e i k) / e i j
+    let l := (1 - e k i) / e k j
+    let κ := (1 - e j i) / e j k
+    let lam := min (c j / (1 - c i - c k)) (min (κ / l) ((e i j * e k i + e j i * e k j - e i j * e j i) / (e k i * e j k + e i k * e j i - e i k * e k i)))
+    let α := (1 - e k j) / e k i
+    let v := (1 - e j k) / e j i
+    let ρ := (e i j - 1) / e i k / α
+    let σ := min (c j / (1 - c i - c k)) (min α (v / w))
+    let θ := min (c k / (1 - c i - c j)) (min w (l / κ))
+    let M := (1 / w - e k j) / e k i
+    let N := e i k / (e k i * w)
+    let A := θ / w + κ * (w - θ) * N
+    let B := (w - θ) * (1 / w - κ * M)
+    let C := 1 - σ * (1 + w * N * ρ)
+    let P := if 0 < C then max (σ * (1 - w)) (σ * w * (M - 1) / C) else σ * (1 - w)
+    l ≤ w → (C * P < σ * w * (M - 1) ∨ B < (κ + ρ * A) * P ∨ 1 < l * (M + N * ρ * P) + lam * (1 - l) * max 1 (P + w * (M + N * ρ * P))) →
+    IsLocallyRupert (tipAndTwoTriangles p q)
+
+/-- **One entry of at least `1`, and `q i k ≥ 1`.** The solid and the numbers `e`, `w`, `l` are as in `LocallyRupertForOneLargeEntryByTheTestForPositiveVolume`. Suppose that `q i k` is at least `1`, that
+`A i - p k` is not behind the face `p i`, `A j`, `A k` (that is, `b i k ≤ ∑ m, b i m * q i m`) and that `l ≤ w`. Then the solid is locally Rupert. No condition on the two other faces is needed.
+
+For an example see `example` below.
+
+Why: Suppose that the solid is not locally Rupert, and put `J · K = 1`. The view `J - w K` has the outline `p i`, `p j`, `p k`, `A j` and gives `1 - w K · K ≥ κ I · (J - w K)`. The view `K` gives `w K · K ≥ 1`. But
+`I · (J - w K)` is positive. -/
+def LocallyRupertForOneLargeEntryWithAFarVertex : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (q b : Fin 3 → Fin 3 → ℝ) (c H : Fin 3 → ℝ), LinearIndependent ℝ p → HasFacesAroundTheTip q b c → (∀ l, H l < 1 ∧ ∑ m, H m * q l m = 1) → ∑ l, c l < 1 →
+    ∀ i j k : Fin 3, i ≠ j → j ≠ k → i ≠ k →
+    let e := fun l m => q l m - c m * (∑ n, q l n - 1)
+    1 ≤ e i j → e i k < 1 → e j i < 1 → e j k < 1 → e k i < 1 → e k j < 1 →
+    let w := (1 - e i k) / e i j
+    let l := (1 - e k i) / e k j
+    1 ≤ q i k → b i k ≤ ∑ m, b i m * q i m → l ≤ w → IsLocallyRupert (tipAndTwoTriangles p q)
+
+end LargeEntryShapeTests
+
 section TipGoesDown
 
 /-! ## A vertex that moves into the solid
@@ -18277,35 +18368,38 @@ def LocallyRupertForTwoViewsWithOneWrongSign : Prop :=
     ⟪![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i⟫ ≤ 0 →
     IsLocallyRupert (Finset.univ.image x)
 
-/-- **The shape inequality for the view at a wrong sign.** With `u = q i i / q i k`, `v = (1 - q i j) / q i k`, `x = q i j / q i k`,
-`p = (q i i + q i k - 1) / q i k`, `t = q k j / q k k`, `g = (1 - q k i) / q k k`, `o = q k k / q k i`, `Q = (q k k + q k j - 1) / q k i`,
-`β = q j j / (∑ b, q j b - 1)` and `Z = β / (1 - β)`, let `C = 1 - v - (1 - v + u) * β`, let `I` be the bound for the first number of the view and
-`T` the least of three bounds for the second one. The inequality is `g * I + (1 + t) * T < 1`. -/
-def ShapeInequalityForTheViewAtAWrongSign (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) : Prop :=
-  ∀ u v x p t g o Q β Z C : ℝ, u = q i i / q i k → v = (1 - q i j) / q i k → x = q i j / q i k → p = (q i i + q i k - 1) / q i k →
+/-- **The sharp shape inequality for the view at a wrong sign**, a condition on the rows of `q` alone. With `u = q i i / q i k`, `v = (1 - q i j) / q i k`,
+`p = (q i i + q i k - 1) / q i k`, `t = q k j / q k k`, `g = (1 - q k i) / q k k`, `o = q k k / q k i` and
+`Q = (q k k + q k j - 1) / q k i`, let `α = q i i / (∑ b, q i b - 1)`, `β = q j j / (∑ b, q j b - 1)`, `δ = p / (1 - v + u)`,
+`C = (1 - v + u) * (1 - α - β)`, `s = (β - α * Q) / (1 - α - β)` and `r = s + u * Q`. Let `I` be the bound
+`C + max 0 (max 0 (1 - (1 + u) * C) * Q - C * v) / (v + r)` for the first number of the view, and `T` the smaller of the two bounds
+`δ + v * max 0 (1 - δ - δ * s) / (v + r)` and `α * (1 + Q) / (v + r)` for the second one. The inequality is `g * I + (1 + t) * T < 1`. -/
+def SharpShapeInequalityForTheViewAtAWrongSign (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) : Prop :=
+  ∀ u v p t g o Q α β δ s r C : ℝ, u = q i i / q i k → v = (1 - q i j) / q i k → p = (q i i + q i k - 1) / q i k →
     t = q k j / q k k → g = (1 - q k i) / q k k → o = q k k / q k i → Q = (q k k + q k j - 1) / q k i →
-    β = q j j / (q j i + q j j + q j k - 1) → Z = q j j / (q j i + q j k - 1) → C = 1 - v - (1 - v + u) * β →
-    g * (C + max 0 (max 0 (1 - (1 + u) * C) * Q - C * v) / (v + Z))
-      + (1 + t) * min ((v + (1 - v) * p / x * Z) / (v + Z)) (min (u * (1 + Q) / (v + Z)) ((1 - β) / (1 - p - u * g * o))) < 1
+    α = q i i / (q i i + q i j + q i k - 1) → β = q j j / (q j i + q j j + q j k - 1) → δ = p / (1 - v + u) →
+    s = (β - α * Q) / (1 - α - β) → r = s + u * Q → C = (1 - v + u) * (1 - α - β) →
+    g * (C + max 0 (max 0 (1 - (1 + u) * C) * Q - C * v) / (v + r))
+      + (1 + t) * min (δ + v * max 0 (1 - δ - δ * s) / (v + r)) (α * (1 + Q) / (v + r)) < 1
 
-/-- **The view at a wrong sign and one shape inequality.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces.
+/-- **The view at a wrong sign and the sharp shape inequality.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces.
 Let `p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m` with `q l m < 1` for `l ≠ m`. Let `i`, `j`, `k` be different, let `F`, `H`, `M` be outer
 normals of the faces that contain only `x i`, only `x j`, only `x k` of `x 0`, `x 1`, `x 2`, and `W` an outer normal of the face `x 3`, `x 4`, `x 5`.
 Suppose that
 * `⟪F, p j⟫ ≤ 0` (the wrong sign), and `⟪H, p i⟫`, `⟪H, p k⟫`, `⟪M, p i⟫`, `⟪M, p j⟫` are not negative,
 * `⟪W, x k - x j⟫ ≤ 0`,
 * in the direction `x (3 + i) - x j` the vertex `x (3 + k)` is not higher than `x i`,
-* the rows of `q` satisfy `ShapeInequalityForTheViewAtAWrongSign`.
+* the rows of `q` satisfy `SharpShapeInequalityForTheViewAtAWrongSign`.
 
 Then the solid is locally Rupert. The lengths and the angles are arbitrary. The sixth sign, of `⟪F, p k⟫`, is not used.
 
-For example, take `i, j, k = 0, 1, 2`, `x 6 = 0`, `x 0 = (-5, 3, -1)`, `x 1 = (-5, 6, -6)`, `x 2 = (5, 0, 4)` and the rows `(2, 19, 19)`, `(16, 10, 19)`,
-`(19, 15, 11)` of `q`, each divided by `20`. The ten faces are there, all the hypotheses hold, the left side of the shape inequality is `5080 / 14801`, and
-`ShapeInequalityForTwoViews` fails.
+For example, take `i, j, k = 0, 1, 2`, `x 6 = 0`, `x 0 = (0, 1, 0)`, `x 1 = (0, 0, 2)`, `x 2 = (1, 0, 0)` and the rows `(10, 35, 38)`, `(34, 18, 36)`,
+`(38, 28, 15)` of `q`, each divided by `40`. All the hypotheses hold. The left side of the sharp inequality is `321877 / 436696`.
 
-Why: If not, then no angle at the tip is acute. The two views through piercing points and the rows of three altitudes bound the two products of the view,
-divided by one linear form in the scalar products at the tip, by numbers of the shape. So the view fails. -/
-def LocallyRupertForAViewAtAWrongSignAndAShapeInequality : Prop :=
+Why: If not, then no angle at the tip is acute. Divide the two products of the view by a linear form `R` in the scalar products at the tip. The view
+through two piercing points gives `R ≥ (v + r) * (J·J - J·K)`. The rows of three altitudes then bound both quotients by numbers of the shape, so the
+view fails. -/
+def LocallyRupertForAViewAtAWrongSignAndASharpShapeInequality : Prop :=
   ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
     (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
       : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
@@ -18319,18 +18413,17 @@ def LocallyRupertForAViewAtAWrongSignAndAShapeInequality : Prop :=
     0 ≤ ⟪M, ![x 0, x 1, x 2] i - x 6⟫ → 0 ≤ ⟪M, ![x 0, x 1, x 2] j - x 6⟫ →
     ⟪W, ![x 0, x 1, x 2] k - ![x 0, x 1, x 2] j⟫ ≤ 0 →
     ⟪![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j⟫ ≤ 0 →
-    ShapeInequalityForTheViewAtAWrongSign q i j k →
+    SharpShapeInequalityForTheViewAtAWrongSign q i j k →
     IsLocallyRupert (Finset.univ.image x)
 
-/-- **One shape inequality at a wrong sign.** The solid and the letters are as in `LocallyRupertForAViewAtAWrongSignAndAShapeInequality`, but the
-hypothesis on the view is replaced by: in the direction `x (3 + i) - x j` the vertex `x (3 + i)` is higher than `x (3 + k)`. Then the solid is locally
-Rupert.
+/-- **The sharp shape inequality at a wrong sign.** As `LocallyRupertForAViewAtAWrongSignAndASharpShapeInequality`, but the hypothesis on the view is
+replaced by: in the direction `x (3 + i) - x j` the vertex `x (3 + i)` is higher than `x (3 + k)`.
 
 The solid of the example there satisfies these hypotheses too.
 
 Why: At a wrong sign, a solid that is not locally Rupert has one of the two inequalities of `LocallyRupertForAViewAtADirectedCorner`. The second one is
-excluded here, so the first one holds, and `LocallyRupertForAViewAtAWrongSignAndAShapeInequality` applies. -/
-def LocallyRupertForAShapeInequalityAtAWrongSign : Prop :=
+excluded here, so the first one holds, and `LocallyRupertForAViewAtAWrongSignAndASharpShapeInequality` applies. -/
+def LocallyRupertForASharpShapeInequalityAtAWrongSign : Prop :=
   ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
     (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
       : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
@@ -18344,13 +18437,62 @@ def LocallyRupertForAShapeInequalityAtAWrongSign : Prop :=
     0 ≤ ⟪M, ![x 0, x 1, x 2] i - x 6⟫ → 0 ≤ ⟪M, ![x 0, x 1, x 2] j - x 6⟫ →
     ⟪W, ![x 0, x 1, x 2] k - ![x 0, x 1, x 2] j⟫ ≤ 0 →
     0 < ⟪![x 3, x 4, x 5] i - ![x 3, x 4, x 5] k, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j⟫ →
-    ShapeInequalityForTheViewAtAWrongSign q i j k →
+    SharpShapeInequalityForTheViewAtAWrongSign q i j k →
     IsLocallyRupert (Finset.univ.image x)
 
-/-- **The view at a wrong sign and a small first coordinate.** As `LocallyRupertForAViewAtAWrongSignAndAShapeInequality`, but the shape inequality is
-replaced by the simpler `(1 + t) * u * (1 + Q) ≤ (1 - g) * (v + Z)`.
+/-- **The sharp shape inequality with the row next to the tip.** As `SharpShapeInequalityForTheViewAtAWrongSign`, where the bound `I` for the first
+number may be replaced by the smaller of `I` and `Ck + max 0 (max 0 Bk * Q - Ck * v) / (v + r)`, with `Ck = u * o / c` and
+`Bk = v - u * (o - Q) - u * Ck`. -/
+def SharpShapeInequalityWithARowForTheViewAtAWrongSign (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) (c : ℝ) : Prop :=
+  ∀ u v p t g o Q α β δ s r C Ck Bk : ℝ, u = q i i / q i k → v = (1 - q i j) / q i k → p = (q i i + q i k - 1) / q i k →
+    t = q k j / q k k → g = (1 - q k i) / q k k → o = q k k / q k i → Q = (q k k + q k j - 1) / q k i →
+    α = q i i / (q i i + q i j + q i k - 1) → β = q j j / (q j i + q j j + q j k - 1) → δ = p / (1 - v + u) →
+    s = (β - α * Q) / (1 - α - β) → r = s + u * Q → C = (1 - v + u) * (1 - α - β) → Ck = u * o / c → Bk = v - u * (o - Q) - u * Ck →
+    g * min (C + max 0 (max 0 (1 - (1 + u) * C) * Q - C * v) / (v + r)) (Ck + max 0 (max 0 Bk * Q - Ck * v) / (v + r))
+      + (1 + t) * min (δ + v * max 0 (1 - δ - δ * s) / (v + r)) (α * (1 + Q) / (v + r)) < 1
 
-Why: The bound `I` for the first number is smaller than one, and `u * (1 + Q) / (v + Z)` is one of the bounds for the second one. -/
+/-- **The view at a wrong sign and the sharp shape inequality with the row next to the tip.** As
+`LocallyRupertForAViewAtAWrongSignAndASharpShapeInequality`, with a number `c > 0` for which the direction `p k - c • p i` does not have a negative
+product with `F` or with `H`, with `⟪H, p k⟫ > 0`, and with `SharpShapeInequalityWithARowForTheViewAtAWrongSign`.
+
+The solid of the example there satisfies these hypotheses with `c = 1 / 6`.
+
+Why: The row `(p k - c • p i) · (x (3 + k) - x j) ≥ 0` of `RowsOfAQuadrilateralViewWithAFreeNumber` gives a second bound for the first number of the
+view. -/
+def LocallyRupertForAViewAtAWrongSignAndASharpShapeInequalityWithARow : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (F H M W : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) F → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) H →
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) M → IsOuterNormal x {3, 4, 5} W →
+    ⟪F, ![x 0, x 1, x 2] j - x 6⟫ ≤ 0 →
+    0 ≤ ⟪H, ![x 0, x 1, x 2] i - x 6⟫ → 0 ≤ ⟪H, ![x 0, x 1, x 2] k - x 6⟫ →
+    0 ≤ ⟪M, ![x 0, x 1, x 2] i - x 6⟫ → 0 ≤ ⟪M, ![x 0, x 1, x 2] j - x 6⟫ →
+    ⟪W, ![x 0, x 1, x 2] k - ![x 0, x 1, x 2] j⟫ ≤ 0 →
+    ⟪![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j⟫ ≤ 0 →
+    0 < ⟪H, ![x 0, x 1, x 2] k - x 6⟫ → ∀ c : ℝ, 0 < c →
+    c * ⟪F, ![x 0, x 1, x 2] i - x 6⟫ ≤ ⟪F, ![x 0, x 1, x 2] k - x 6⟫ →
+    c * ⟪H, ![x 0, x 1, x 2] i - x 6⟫ ≤ ⟪H, ![x 0, x 1, x 2] k - x 6⟫ →
+    SharpShapeInequalityWithARowForTheViewAtAWrongSign q i j k c →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **The view at a wrong sign and a small first coordinate.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces.
+Let `p l = x l - x 6` and `x (3 + l) - x 6 = ∑ m, q l m • p m` with `q l m < 1` for `l ≠ m`. Let `i`, `j`, `k` be different, let `F`, `H`, `M` be outer
+normals of the faces that contain only `x i`, only `x j`, only `x k` of `x 0`, `x 1`, `x 2`, and `W` an outer normal of the face `x 3`, `x 4`, `x 5`.
+Suppose that
+* `⟪F, p j⟫ ≤ 0` (the wrong sign), and `⟪H, p i⟫`, `⟪H, p k⟫`, `⟪M, p i⟫`, `⟪M, p j⟫` are not negative,
+* `⟪W, x k - x j⟫ ≤ 0`,
+* in the direction `x (3 + i) - x j` the vertex `x (3 + k)` is not higher than `x i`,
+* the rows of `q` satisfy `(1 + t) * u * (1 + Q) ≤ (1 - g) * (v + Z)`, where `u = q i i / q i k`, `v = (1 - q i j) / q i k`, `t = q k j / q k k`,
+  `g = (1 - q k i) / q k k`, `Q = (q k k + q k j - 1) / q k i` and `Z = q j j / (q j i + q j k - 1)`.
+
+Then the solid is locally Rupert. The lengths and the angles are arbitrary. The sixth sign, of `⟪F, p k⟫`, is not used.
+
+Why: This condition implies `SharpShapeInequalityForTheViewAtAWrongSign`: the bound `I` for the first number is smaller than one, and the bound
+`α * (1 + Q) / (v + r)` for the second one is at most `u * (1 + Q) / (v + Z)`. -/
 def LocallyRupertForAViewAtAWrongSignAndASmallCoordinate : Prop :=
   ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
     (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
@@ -18367,6 +18509,82 @@ def LocallyRupertForAViewAtAWrongSignAndASmallCoordinate : Prop :=
     ⟪![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j⟫ ≤ 0 →
     (1 + q k j / q k k) * (q i i / q i k) * (1 + (q k k + q k j - 1) / q k i)
       ≤ (1 - (1 - q k i) / q k k) * ((1 - q i j) / q i k + q j j / (q j i + q j k - 1)) →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **The shape inequality for two views.** With `α = c i`, `γ = c k`, `c a = q a a / (∑ b, q a b - 1)`, `g = (1 - q k i) / q k k`,
+`t = q k j / q k k`, `s = (q k k + q k j - 1) / q k i` and the ratio `T` of the two coefficients of `x (3 + k) - x (3 + j)` after the third one is
+removed by the first view: `g (1 + s) (1 - α - γ) / α < t (T - s)`. -/
+def ShapeInequalityForTwoViewsOnTheSameSide (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) : Prop :=
+  ∀ (c : Fin 3 → ℝ), (∀ a, c a = q a a / (∑ b, q a b - 1)) →
+    ∀ (s T : ℝ), s = (q k k + q k j - 1) / q k i →
+      T = ((q k j - q j j) - (1 - q i j) / q i k * (q j k - q k k)) / ((q k i - q j i) + q i i / q i k * (q j k - q k k)) →
+      (1 - q k i) / q k k * (1 + s) * ((1 - c i - c k) / c i) < q k j / q k k * (T - s)
+
+/-- **The box inequality.** `α, β, γ` are `c i`, `c j`, `c k`, the numbers `u`, `v` are the first two entries of the direction `x (3 + i) - x j` divided by
+`q i k` (the second with a minus sign), and `z`, `χ` those of `x (3 + k) - x (3 + i)` divided by `q k i - q i i`, with minus signs. `P`, `Q` are the two
+bounds from altitudes and `r₁`, `r₂` the two multipliers. The number `χ` is at least `(1 + u - v) (1 - α - β)`, and the affine function
+`F₀ + Fa a + Fb b + Fc d` is negative on the whole box `0 ≤ a ≤ Q`, `0 ≤ b ≤ min (P / r₁) (Q / r₂)`, `0 ≤ d ≤ P`. -/
+def BoxInequalityAtTheOtherCorner (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) : Prop :=
+  ∀ (c : Fin 3 → ℝ), (∀ a, c a = q a a / (∑ b, q a b - 1)) →
+    ∀ (u v z χ P Q C r₁ r₂ : ℝ), u = q i i / q i k → v = (1 - q i j) / q i k → z = (q i j - q k j) / (q k i - q i i) →
+      χ = (q i k - q k k) / (q k i - q i i) → P = (q i i + q i j - 1) / q i k → Q = (q k k + q k j - 1) / q k i →
+      C = (1 + u - v) * (1 - c i - c j) →
+      r₁ = max (c i / (1 - c i)) ((c i - c k * P) / (1 - c i - c k)) →
+      r₂ = max (c k / (1 - c k)) ((c k - c i * Q) / (1 - c i - c k)) →
+      C ≤ χ ∧
+        ((C - χ) * c j / (1 - c i - c j) + v * z)
+          + Q * max 0 (1 - C + u * z - (C - χ) * c i / (1 - c i - c j))
+          + min (P / r₁) (Q / r₂) * max 0 (C - u - 1 + χ * u + (C - χ) * c i / (1 - c i - c j))
+          + P * max 0 ((C - χ) * c j / (1 - c i - c j) + v * z + (1 - v) * (χ + z - 1)) < 0
+
+/-- **Two views on the same side and a shape inequality.** The solid and the letters are as in `LocallyRupertForAViewAtADirectedCorner`. Let `i`, `j`, `k`
+be different, let `F` be the outer normal of the face with only `x i` among `x 0`, `x 1`, `x 2`, `H` that of `x j` and `M` that of `x k`. Suppose that `F` has
+the wrong sign on `x j - x 6`, that `H` is not negative on `x k - x 6`, that `M` is not negative on `x i - x 6` and `x j - x 6`, that
+`⟪x (3 + k) - x i, x (3 + i) - x j⟫ ≤ 0` and `⟪x (3 + k) - x (3 + j), x (3 + k) - x i⟫ ≤ 0`, and `ShapeInequalityForTwoViewsOnTheSameSide q i j k`.
+Then the solid is locally Rupert. The lengths and the angles are arbitrary. No condition on the face `x 3`, `x 4`, `x 5` beyond its existence is used.
+
+Why: The signs give `q j i < q k i` and `q k k < q j k`. So the second product plus a positive multiple of the first one is a positive multiple of
+`⟪I + T J, g I - t J - K⟫`. This, one view through two piercing points and one row from an altitude contradict each other under the shape inequality, since the
+angles at the tip are not acute. -/
+def LocallyRupertForTwoViewsOnTheSameSideAndAShapeInequality : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (F H M : ℝ³),
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) F →
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) H →
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) M →
+    ⟪F, ![x 0, x 1, x 2] j - x 6⟫ ≤ 0 → 0 ≤ ⟪H, ![x 0, x 1, x 2] k - x 6⟫ →
+    0 ≤ ⟪M, ![x 0, x 1, x 2] i - x 6⟫ → 0 ≤ ⟪M, ![x 0, x 1, x 2] j - x 6⟫ →
+    ⟪![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j⟫ ≤ 0 →
+    ⟪![x 3, x 4, x 5] k - ![x 3, x 4, x 5] j, ![x 3, x 4, x 5] k - ![x 0, x 1, x 2] i⟫ ≤ 0 →
+    ShapeInequalityForTwoViewsOnTheSameSide q i j k →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **The view at the other corner and a box inequality.** The solid and the letters are as in `LocallyRupertForTwoViewsOnTheSameSideAndAShapeInequality`.
+Suppose that `F` has the wrong sign on `x j - x 6`, that `H` is not negative on `x i - x 6` and `x k - x 6`, that
+`0 ≤ ⟪x (3 + i) - x j, x (3 + k) - x (3 + i)⟫`, and `BoxInequalityAtTheOtherCorner q i j k`. Then the solid is locally Rupert. The lengths and the angles are
+arbitrary, and no sign of the normal of the face at `x k` is used.
+
+Why: The wrong sign gives `q i i < q k i`. The product of the view is at most an affine function of the three products `-⟪I, J⟫`, `-⟪I, K⟫`, `-⟪J, K⟫`
+divided by `⟪J, J⟫`, by the views through the piercing points on `x i`, `x j` and on `x j`, `x i`. These three numbers are not negative, and the two rows from
+altitudes keep them in the box. -/
+def LocallyRupertForAViewAtTheOtherCornerAndABoxInequality : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (F H : ℝ³),
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) F →
+    IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) H →
+    ⟪F, ![x 0, x 1, x 2] j - x 6⟫ ≤ 0 → 0 ≤ ⟪H, ![x 0, x 1, x 2] i - x 6⟫ → 0 ≤ ⟪H, ![x 0, x 1, x 2] k - x 6⟫ →
+    0 ≤ ⟪![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j, ![x 3, x 4, x 5] k - ![x 3, x 4, x 5] i⟫ →
+    BoxInequalityAtTheOtherCorner q i j k →
     IsLocallyRupert (Finset.univ.image x)
 
 end OneWrongSignShapeInequalities

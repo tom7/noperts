@@ -1,16 +1,19 @@
 module
 
 public import MinimalityExtra.OneWrongSignTwoViews
+public import MinimalityExtra.RowsOfAQuadrilateralView
 
 /-!
-# One wrong sign for the type of the Septopert: one shape inequality for the view at the wrong sign
+# One wrong sign for the type of the Septopert: shape inequalities for the view at the wrong sign
 
-The solid and the letters are as in `OneWrongSignTwoViews`.
+The solid and the letters are as in `OneWrongSignTwoViews`; the row next to the tip is the one of `RowsOfAQuadrilateralView`. The numbers of the view `U = u I - v J + K` are `I · U` and `-J · U`, the numbers
+`a, b, d` are `-I · J`, `-I · K`, `-J · K`, and `n = J · J + d`, `R = K · K - u b + v d + u a + v J · J + d`.
 
-- `floor_bound`, `first_bound`, `second_bounds`: algebra, bounds on the two numbers of the view at the wrong sign by one linear form.
-- `rows_contradiction`: algebra, the view and the rows contradict the shape inequality.
-- `shape_facts`: two facts of the shape, from the faces and the signs.
-- the three statements.
+- `view_floor`, `second_row`, `second_lt`, `second_first_bound`, `second_other_bound`, `first_bound`, `first_bound_row`: algebra, bounds on the two numbers of the view
+  by the one linear form `R`. `second_lt` is the bound `-J · U < (1 - β) R`.
+- `shape_facts`, `product_le`: facts of the shape.
+- `numbers`, `rows`: the facts of the shape and the rows at the tip of a solid that is not locally Rupert.
+- the statements.
 -/
 
 @[expose] public section
@@ -25,32 +28,67 @@ open TipPiercing Below AcuteBase OneWrongSign TwoShears OneWrongSignTwoViews
 
 /-! ## The bounds -/
 
-/-- **The floor of the linear form** `K K - u b + v d + u a + v J J + d`, from one view through two piercing points and `a ≤ Q n`. -/
-theorem floor_bound {α β u v Q Z a b d JJ KK : ℝ} (α0 : 0 ≤ α) (β0 : 0 ≤ β) (αβ : α + β < 1) (hα : α * (1 - v + u) = u) (u0 : 0 ≤ u) (v0 : 0 ≤ v)
-    (hZ : Z * (1 - β) = β) (QZ : Q ≤ Z) (n0 : 0 ≤ JJ + d) (b0 : 0 ≤ b) (ha : a ≤ Q * (JJ + d)) (view : 0 ≤ α * (a - b) - β * (JJ + d) + (1 - α - β) * (KK +
-      d)) :
-    (v + Z) * (JJ + d) ≤ KK - u * b + v * d + u * a + v * JJ + d := by
+/-- **The floor of the linear form**, from one view through two piercing points and `a ≤ Q n`. Here `s (1 - α - β) = β - α Q`. -/
+theorem view_floor {α β u Q s a b d JJ KK : ℝ} (α0 : 0 ≤ α) (αβ : α + β < 1) (k : 0 ≤ α - u * (1 - α - β)) (hs : s * (1 - α - β) = β - α * Q)
+    (b0 : 0 ≤ b) (ha : a ≤ Q * (JJ + d)) (view : 0 ≤ α * (a - b) - β * (JJ + d) + (1 - α - β) * (KK + d)) :
+    s * (JJ + d) ≤ KK + d ∧ (s + u * Q) * (JJ + d) ≤ KK + d + u * (a - b) := by
   have C0 : 0 < 1 - α - β := by linarith only [αβ]
-  have Z0 : 0 ≤ Z := nonneg_of_mul_nonneg_left (hZ ▸ β0) (by linarith only [α0, αβ])
-  have key : Z * (JJ + d) ≤ KK + d + u * (a - b) := by
-    refine le_of_mul_le_mul_left ?_ C0
-    rcases le_total 0 (a - b) with e | e
-    · have ez : a - b ≤ Z * (JJ + d) := by
-        have := mul_le_mul_of_nonneg_right QZ n0
-        linarith only [this, ha, b0]
-      have h := mul_le_mul_of_nonneg_left ez α0
-      have h' := mul_nonneg C0.le (mul_nonneg u0 e)
-      linear_combination view + h + h' + (JJ + d) * hZ
-    · have k : 0 ≤ α - u * (1 - α - β) := by
-        have h : α - u * (1 - α - β) = α * v + u * β := by linear_combination hα
-        rw [h]; exact add_nonneg (mul_nonneg α0 v0) (mul_nonneg u0 β0)
-      have h1 := mul_nonpos_of_nonneg_of_nonpos k e
-      have h2 : (1 - α - β) * Z ≤ β := by
-        have := mul_nonneg α0 Z0
-        linarith only [this, hZ]
-      have h3 := mul_le_mul_of_nonneg_right h2 n0
-      linear_combination h3 + view + h1
-  linear_combination key
+  have e : a - b ≤ Q * (JJ + d) := by linarith only [ha, b0]
+  constructor
+  · refine le_of_mul_le_mul_left ?_ C0
+    have h := mul_le_mul_of_nonneg_left e α0
+    linear_combination view + h + (JJ + d) * hs
+  · refine le_of_mul_le_mul_left ?_ C0
+    have h := mul_le_mul_of_nonneg_left e k
+    linear_combination view + h + (JJ + d) * hs
+
+/-- **The second number of the view** by the row of an altitude, `R1 (i k j)`. Here `δ (1 - v + u) = p` and `x = 1 - v + u - p`. -/
+theorem second_row {u v x p δ a b d JJ KK : ℝ} (A0 : 0 < 1 - v + u) (hx : x = 1 - v + u - p) (hδ : δ * (1 - v + u) = p)
+    (row : x * (u * a + (1 - v) * d) ≤ p * ((1 - v) * KK - u * b)) :
+    u * a + v * JJ + d ≤ v * (JJ + d) + δ * ((1 - v) * (KK + d) + u * (a - b)) := by
+  refine le_of_mul_le_mul_left ?_ A0
+  subst hx
+  linear_combination row - ((1 - v) * (KK + d) + u * (a - b)) * hδ
+
+/-- **The second number of the view is smaller than `(1 - β) R`.** Here `n`, `r` stand for `J · J + d` and `K · K + d`, and `e` for `a - b`. -/
+theorem second_lt {α β δ v Z j n r w : ℝ} (β0 : 0 < β) (αβ : α + β < 1) (δ0 : 0 ≤ δ) (δα : δ ≤ α) (v0 : 0 ≤ v) (v1 : v < 1) (n0 : 0 < n)
+    (hZ : Z * (1 - β) = β) (h1 : Z * n ≤ r) (h2 : Z * n ≤ r + w) (hj : j ≤ v * n + δ * ((1 - v) * r + w)) :
+    j < (1 - β) * (v * n + r + w) := by
+  have b1 : 0 < 1 - β - δ := by linarith only [αβ, δα]
+  have Z0 : 0 < Z := pos_of_mul_pos_left (hZ ▸ β0) (by linarith only [b1, δ0])
+  have k1 := mul_le_mul_of_nonneg_left h2 b1.le
+  have k2 := mul_le_mul_of_nonneg_left h1 (mul_nonneg v0 δ0)
+  have k3 : 0 < (1 - v) * Z * (1 - β - δ) * n := mul_pos (mul_pos (mul_pos (sub_pos.2 v1) Z0) b1) n0
+  have e : (1 - β - δ) * (Z * n) + v * δ * (Z * n) - v * β * n = (1 - v) * Z * (1 - β - δ) * n := by linear_combination v * n * hZ
+  linear_combination k1 + k2 + k3 + hj - e
+
+/-- **The first bound for the second number of the view.** -/
+theorem second_first_bound {δ v s t j n r w : ℝ} (δ0 : 0 ≤ δ) (v0 : 0 ≤ v) (vt : 0 < v + t) (n0 : 0 ≤ n) (h1 : s * n ≤ r) (h2 : t * n ≤ r + w)
+    (hj : j ≤ v * n + δ * ((1 - v) * r + w)) : j ≤ (δ + v * max 0 (1 - δ - δ * s) / (v + t)) * (v * n + r + w) := by
+  have M0 : 0 ≤ max 0 (1 - δ - δ * s) := le_max_left _ _
+  have k1 := mul_le_mul_of_nonneg_left (le_max_right 0 (1 - δ - δ * s)) (mul_nonneg v0 n0)
+  have k2 := mul_le_mul_of_nonneg_left h1 (mul_nonneg v0 δ0)
+  have k3 : j - δ * (v * n + r + w) ≤ v * n * max 0 (1 - δ - δ * s) := by linear_combination hj + k1 + k2
+  have k4 : v * n * max 0 (1 - δ - δ * s) ≤ v * max 0 (1 - δ - δ * s) / (v + t) * (v * n + r + w) := by
+    rw [div_mul_eq_mul_div, le_div_iff₀ vt]
+    have := mul_le_mul_of_nonneg_left (show (v + t) * n ≤ v * n + r + w by linear_combination h2) (mul_nonneg v0 M0)
+    linear_combination this
+  linear_combination k3 + k4
+
+/-- **The second bound for the second number of the view**, from the two other altitudes, `R1 (i j k)` and `R1 (k j i)`. -/
+theorem second_other_bound {α u v Q t a d JJ R : ℝ} (u0 : 0 ≤ u) (Q0 : 0 ≤ Q) (uQ : u * Q ≤ 1 - v) (hα : α * (1 - v + u) = u)
+    (A0 : 0 < 1 - v + u) (vt : 0 < v + t) (floor : (v + t) * (JJ + d) ≤ R) (ha : a ≤ Q * JJ) (hd : d ≤ (u - v) * JJ) :
+    u * a + v * JJ + d ≤ α * (1 + Q) / (v + t) * R := by
+  have α0 : 0 ≤ α := nonneg_of_mul_nonneg_left (by rw [hα]; exact u0) A0
+  have k1 : u * a + v * JJ + d ≤ α * (1 + Q) * (JJ + d) := by
+    refine le_of_mul_le_mul_left ?_ A0
+    have h1 := mul_le_mul_of_nonneg_left ha (mul_nonneg A0.le u0)
+    have h2 := mul_le_mul_of_nonneg_left hd (sub_nonneg.2 uQ)
+    linear_combination h1 + h2 - (1 + Q) * (JJ + d) * hα
+  rw [div_mul_eq_mul_div, le_div_iff₀ vt]
+  have h1 := mul_le_mul_of_nonneg_right k1 vt.le
+  have h2 := mul_le_mul_of_nonneg_left floor (mul_nonneg α0 (add_nonneg zero_le_one Q0))
+  linear_combination h1 + h2
 
 /-- **The first number of the view** is at most a multiple of the linear form. -/
 theorem first_bound {α β u v Q Z a b d II JJ KK R : ℝ} (hα : α * (1 - v + u) = u) (u0 : 0 ≤ u) (β0 : 0 ≤ β) (C0 : 0 ≤ (1 - v + u) * (1 - α - β))
@@ -86,118 +124,6 @@ theorem first_bound {α β u v Q Z a b d II JJ KK R : ℝ} (hα : α * (1 - v + 
     linear_combination k3 + k2
   have e : C * (KK - u * b + u * a + d) = C * R - C * v * (JJ + d) := by rw [hR]; ring
   linear_combination step + h1 + h2 + h3 + h4 + e
-
-/-- **Three bounds for the second number of the view.** -/
-theorem second_bounds {α β u v x p Q Z D a b d JJ KK R : ℝ} (α0 : 0 ≤ α) (β0 : 0 ≤ β) (αβ : α + β < 1) (hα : α * (1 - v + u) = u) (v0 : 0 ≤ v) (v1 : v < 1)
-    (uv : v ≤ u) (p0 : 0 ≤ p) (pu : p ≤ u) (hx : x = 1 - v + u - p) (hZ : Z * (1 - β) = β) (Q0 : 0 ≤ Q) (D1 : D ≤ 1 - p) (D0 : 0 ≤ D)
-    (a0 : 0 ≤ a) (b0 : 0 ≤ b) (d0 : 0 ≤ d) (n0 : 0 ≤ JJ + d) (hd : d ≤ (u - v) * (JJ + d))
-    (row : x * (u * a + (1 - v) * d) ≤ p * ((1 - v) * KK - u * b)) (ha : a ≤ Q * (JJ + d))
-    (hR : R = KK - u * b + v * d + u * a + v * JJ + d) (floor : (v + Z) * (JJ + d) ≤ R) :
-    (u * a + v * JJ + d) * (v + Z) ≤ (v + (1 - v) * p / x * Z) * R ∧ (u * a + v * JJ + d) * (v + Z) ≤ u * (1 + Q) * R
-      ∧ D * (u * a + v * JJ + d) ≤ (1 - β) * R := by
-  have x0 : 0 < x := by linarith only [hx, pu, v1]
-  have Z0 : 0 ≤ Z := nonneg_of_mul_nonneg_left (hZ ▸ β0) (by linarith only [α0, αβ])
-  have C0 : 0 < 1 - v := sub_pos.2 v1
-  have u0 : 0 ≤ u := v0.trans uv
-  have R0 : 0 ≤ R := (mul_nonneg (add_nonneg v0 Z0) n0).trans floor
-  obtain ⟨c, hc⟩ : ∃ c, c = (1 - v) * p / x := ⟨_, rfl⟩
-  rw [← hc]
-  have cx : c * x = (1 - v) * p := by rw [hc, div_mul_cancel₀ _ x0.ne']
-  have c0 : 0 ≤ c := hc ▸ div_nonneg (mul_nonneg C0.le p0) x0.le
-  have c1 : c ≤ 1 := by
-    rw [hc, div_le_one x0]
-    have := mul_le_mul_of_nonneg_left (show p ≤ 1 by linarith only [D0, D1]) C0.le
-    linarith only [this, hx, pu]
-  have jc : u * a + v * JJ + d ≤ v * (JJ + d) + c * (R - v * (JJ + d)) := by
-    have h : x * (u * a + (1 - v) * d) ≤ x * (c * (R - v * (JJ + d))) := by
-      have e : x * (c * (R - v * (JJ + d))) = p * ((1 - v) * (R - v * (JJ + d))) := by linear_combination (R - v * (JJ + d)) * cx
-      rw [e]
-      refine row.trans (mul_le_mul_of_nonneg_left ?_ p0)
-      have h1 := mul_nonneg (mul_nonneg u0 v0) b0
-      have h2 := mul_nonneg C0.le (add_nonneg (mul_nonneg u0 a0) d0)
-      rw [hR]; linear_combination h1 + h2
-    have := le_of_mul_le_mul_left h x0
-    linear_combination this
-  refine ⟨?_, ?_, ?_⟩
-  · have h1 := mul_le_mul_of_nonneg_right jc (add_nonneg v0 Z0)
-    have h2 := mul_le_mul_of_nonneg_left floor (mul_nonneg v0 (sub_nonneg.2 c1))
-    linear_combination h1 + h2
-  · have j1 : u * a + v * JJ + d ≤ u * (1 + Q) * (JJ + d) := by
-      have h1 := mul_le_mul_of_nonneg_left ha u0
-      have h2 := mul_le_mul_of_nonneg_left hd C0.le
-      have h3 := mul_nonneg (mul_nonneg v0 (sub_nonneg.2 uv)) n0
-      linear_combination h1 + h2 + h3
-    have h1 := mul_le_mul_of_nonneg_right j1 (add_nonneg v0 Z0)
-    have h2 := mul_le_mul_of_nonneg_left floor (mul_nonneg u0 (add_nonneg zero_le_one Q0))
-    linear_combination h1 + h2
-  · have A0 : 0 < 1 - v + u := by linarith only [v1, u0]
-    have Dc : D * c ≤ (1 - v) * α := by
-      have h1 : D * p ≤ α * x := by
-        refine le_of_mul_le_mul_right ?_ A0
-        have e : α * x * (1 - v + u) = u * x := by linear_combination x * hα
-        rw [e]
-        have h2 := mul_le_mul_of_nonneg_right D1 (mul_nonneg p0 A0.le)
-        have h3 : (1 - p) * (1 - v + u) ≤ x := by
-          have := mul_nonneg p0 (sub_nonneg.2 uv)
-          linear_combination this - hx
-        have h4 := mul_le_mul_of_nonneg_left h3 p0
-        have h5 := mul_le_mul_of_nonneg_right pu x0.le
-        linear_combination h2 + h4 + h5
-      refine le_of_mul_le_mul_right ?_ x0
-      have h6 := mul_le_mul_of_nonneg_left h1 C0.le
-      linear_combination h6 + D * cx
-    have D2 : D ≤ 1 := by linarith only [D1, p0]
-    have h1 := mul_le_mul_of_nonneg_left jc D0
-    have h2 := mul_le_mul_of_nonneg_right Dc (show 0 ≤ R - v * (JJ + d) by
-      have := mul_nonneg Z0 n0
-      linear_combination floor + this)
-    have h3 := mul_le_mul_of_nonneg_right D2 (mul_nonneg v0 n0)
-    have k : (1 - β) * v ≤ 1 - β - (1 - v) * α := by
-      have := mul_nonneg C0.le (show 0 ≤ 1 - α - β by linarith only [αβ])
-      linear_combination this
-    have h4 : Z * (JJ + d) ≤ R - v * (JJ + d) := by linear_combination floor
-    have h5 := mul_le_mul k h4 (mul_nonneg Z0 n0) (by
-      have : 0 ≤ (1 - β) * v := mul_nonneg (by linarith only [α0, αβ]) v0
-      linarith only [this, k])
-    have e : (1 - β) * v * (Z * (JJ + d)) = β * (v * (JJ + d)) := by linear_combination v * (JJ + d) * hZ
-    linear_combination h1 + h2 + h3 + h5 - e
-
-/-- **The view and the rows contradict the shape inequality.** `i = I · U` and `j = -J · U` are the two numbers of the view `U = u I - v J + K`, the
-numbers `a, b, d` are `-I · J`, `-I · K`, `-J · K`. -/
-theorem rows_contradiction {α β u v x p t g Q Z D a b d II JJ KK : ℝ} (α0 : 0 ≤ α) (β0 : 0 ≤ β) (αβ : α + β < 1) (hα : α * (1 - v + u) = u)
-    (v0 : 0 ≤ v) (v1 : v < 1) (uv : v ≤ u) (p0 : 0 ≤ p) (pu : p ≤ u) (hx : x = 1 - v + u - p) (hZ : Z * (1 - β) = β) (Q0 : 0 ≤ Q) (QZ : Q < Z)
-    (D0 : 0 < D) (D1 : D ≤ 1 - p) (g0 : 0 ≤ g) (t0 : 0 ≤ 1 + t) (a0 : 0 ≤ a) (b0 : 0 ≤ b) (d0 : 0 ≤ d) (n0 : 0 < JJ + d)
-    (viewI : 0 ≤ -α * (b + II) + β * (a - d) + (1 - α - β) * (KK + b)) (viewJ : 0 ≤ α * (a - b) - β * (JJ + d) + (1 - α - β) * (KK + d))
-    (ha : a ≤ Q * (JJ + d)) (hd : d ≤ (u - v) * (JJ + d)) (row : x * (u * a + (1 - v) * d) ≤ p * ((1 - v) * KK - u * b))
-    (view : 0 ≤ g * (u * II + v * a - b) + (1 + t) * (u * a + v * JJ + d) - (KK - u * b + v * d + u * a + v * JJ + d))
-    (shape : g * ((1 - v + u) * (1 - α - β)
-        + max 0 (max 0 (1 - (1 + u) * ((1 - v + u) * (1 - α - β))) * Q - (1 - v + u) * (1 - α - β) * v) / (v + Z))
-      + (1 + t) * min ((v + (1 - v) * p / x * Z) / (v + Z)) (min (u * (1 + Q) / (v + Z)) ((1 - β) / D)) < 1) : False := by
-  have u0 : 0 ≤ u := v0.trans uv
-  have vZ : 0 < v + Z := by linarith only [v0, Q0, QZ]
-  obtain ⟨R, hR⟩ : ∃ R, R = KK - u * b + v * d + u * a + v * JJ + d := ⟨_, rfl⟩
-  have floor : (v + Z) * (JJ + d) ≤ R := hR ▸ floor_bound α0 β0 αβ hα u0 v0 hZ QZ.le n0.le b0 ha viewJ
-  have R0 : 0 < R := (mul_pos vZ n0).trans_le floor
-  have C0 : 0 ≤ (1 - v + u) * (1 - α - β) := mul_nonneg (by linarith only [v1, u0]) (by linarith only [αβ])
-  have C1 : (1 - v + u) * (1 - α - β) ≤ 1 := by
-    have e : (1 - v + u) * (1 - α - β) = 1 - v - (1 - v + u) * β := by linear_combination -hα
-    have := mul_nonneg (show 0 ≤ 1 - v + u by linarith only [v1, u0]) β0
-    linarith only [e, this, v0]
-  have hi := first_bound hα u0 β0 C0 C1 vZ b0 d0 a0 ha (by linarith only [v1, u0]) n0.le hR floor viewI
-  obtain ⟨j1, j2, j3⟩ := second_bounds α0 β0 αβ hα v0 v1 uv p0 pu hx hZ Q0 D1 D0.le a0 b0 d0 n0.le hd row ha hR floor
-  obtain ⟨j, hj⟩ : ∃ j, j = u * a + v * JJ + d := ⟨_, rfl⟩
-  rw [← hj] at j1 j2 j3 view
-  rw [← hR] at view
-  have J : j ≤ min ((v + (1 - v) * p / x * Z) / (v + Z)) (min (u * (1 + Q) / (v + Z)) ((1 - β) / D)) * R := by
-    rw [min_mul_of_nonneg _ _ R0.le, min_mul_of_nonneg _ _ R0.le]
-    refine le_min ?_ (le_min ?_ ?_)
-    · rw [div_mul_eq_mul_div, le_div_iff₀ vZ]; exact j1
-    · rw [div_mul_eq_mul_div, le_div_iff₀ vZ]; exact j2
-    · rw [div_mul_eq_mul_div, le_div_iff₀ D0, mul_comm]; exact j3
-  have h1 := mul_le_mul_of_nonneg_left hi g0
-  have h2 := mul_le_mul_of_nonneg_left J t0
-  have h3 := mul_lt_mul_of_pos_right shape R0
-  linarith only [view, h1, h2, h3]
 
 /-- The bound for the first number of the view is smaller than one. -/
 theorem first_bound_lt_one {C u v Q Z : ℝ} (u0 : 0 ≤ u) (v0 : 0 ≤ v) (C0 : 0 ≤ C) (C1 : C < 1) (Q0 : 0 ≤ Q) (QZ : Q < Z) :
@@ -344,7 +270,7 @@ theorem shape_facts {u v w x l k t g o a b h₁ h₂ h₃ : ℝ} (u0 : 0 < u) (v
   have h := mul_lt_mul_of_pos_left uo g0
   linear_combination h + yg
 
-/-- The numbers of `shape_facts` for the solid of the example in `LocallyRupertForAViewAtAWrongSignAndAShapeInequality`. -/
+/-- The numbers of `shape_facts` for the solid of the example in `LocallyRupertForAViewAtAWrongSignAndASharpShapeInequality`. -/
 example : (1 / 19 : ℝ) < 1 ∧ (5 / 8 : ℝ) < 19 / 16 * (15 / 11) ∧ (0 : ℝ) ≤ 11 / 19 * (1 + 15 / 11 - 1 / 11) - 1 ∧
     (5 / 8 : ℝ) * (-1 / 7) + 19 / 16 * (1 / 11 - 15 / 11 * (-1 / 7)) = 19 / 16 + 1 / 16 - 1 ∧
     (2 / 19 : ℝ) + 1 * (-1 / 7) + (1 / 11 - 15 / 11 * (-1 / 7)) < 1 + 1 / 19 ∧
@@ -356,6 +282,67 @@ example : (1 / 19 : ℝ) < 1 ∧ (5 / 8 : ℝ) < 19 / 16 * (15 / 11) ∧ (0 : �
     (288 / 823 : ℝ) + 15 / 11 * (11 / 19) * (448 / 823) + 11 / 19 * (388 / 823) = 1 + 1 / 11 * (11 / 19) ∧
     (288 / 823 : ℝ) < 1 ∧ (388 / 823 : ℝ) ≤ 448 / 823 := by
   norm_num
+/-- **The first number of the view by the row next to the tip** `N1 (k i j)`, with the number `c`. -/
+theorem first_bound_row {u v c o Q t a b d II JJ KK R : ℝ} (u0 : 0 < u) (c0 : 0 < c) (o0 : 0 ≤ o) (Q0 : 0 ≤ Q) (uo : u * o ≤ 1)
+    (vt : 0 < v + t) (a0 : 0 ≤ a) (b0 : 0 ≤ b) (d0 : 0 ≤ d) (n0 : 0 ≤ JJ + d) (ha : a ≤ Q * (JJ + d))
+    (hR : R = KK - u * b + v * d + u * a + v * JJ + d) (floor : (v + t) * (JJ + d) ≤ R)
+    (row : 0 ≤ -b + (o - Q) * d + o * KK - c * II - c * (o - Q) * a + c * o * b) :
+    u * II + v * a - b ≤ (u * o / c + max 0 (max 0 (v - u * (o - Q) - u * (u * o / c)) * Q - u * o / c * v) / (v + t)) * R := by
+  obtain ⟨C, hC⟩ : ∃ C, C = u * o / c := ⟨_, rfl⟩
+  have Cc : C * c = u * o := by rw [hC, div_mul_cancel₀ _ c0.ne']
+  have C0 : 0 ≤ C := hC ▸ div_nonneg (mul_nonneg u0.le o0) c0.le
+  rw [← hC]
+  obtain ⟨M, hM⟩ : ∃ M, M = max 0 (v - u * (o - Q) - u * C) := ⟨_, rfl⟩
+  obtain ⟨N, hN⟩ : ∃ N, N = max 0 (M * Q - C * v) := ⟨_, rfl⟩
+  rw [← hM, ← hN]
+  have N0 : 0 ≤ N := hN ▸ le_max_left _ _
+  have step : u * II + v * a - b ≤ C * (R - v * (JJ + d)) + (v - u * (o - Q) - u * C) * a := by
+    refine le_of_mul_le_mul_left ?_ c0
+    have h1 := mul_le_mul_of_nonneg_left row u0.le
+    have h2 : 0 ≤ (1 - u * o) * (u + c) * b := mul_nonneg (mul_nonneg (sub_nonneg.2 uo) (add_nonneg u0.le c0.le)) b0
+    have h3 : 0 ≤ u * Q * d := mul_nonneg (mul_nonneg u0.le Q0) d0
+    have e : c * (C * (R - v * (JJ + d)) + (v - u * (o - Q) - u * C) * a) = u * o * (R - v * (JJ + d) - u * a) + c * (v - u * (o - Q)) * a := by
+      linear_combination (R - v * (JJ + d) - u * a) * Cc
+    rw [e, hR]
+    linear_combination h1 + h2 + h3
+  have h1 : (v - u * (o - Q) - u * C) * a ≤ M * (Q * (JJ + d)) :=
+    (mul_le_mul_of_nonneg_right (hM ▸ le_max_right _ _) a0).trans (mul_le_mul_of_nonneg_left ha (hM ▸ le_max_left _ _))
+  have h4 : (JJ + d) * (M * Q - C * v) ≤ N / (v + t) * R := by
+    have k1 := mul_le_mul_of_nonneg_left (show M * Q - C * v ≤ N from hN ▸ le_max_right _ _) n0
+    have k2 := mul_le_mul_of_nonneg_left floor N0
+    rw [div_mul_eq_mul_div, le_div_iff₀ vt]
+    have k3 := mul_le_mul_of_nonneg_right k1 vt.le
+    linear_combination k3 + k2
+  linear_combination step + h1 + h4
+
+/-! ## More facts of the shape -/
+
+/-- **The products `u Q` and `u o`** are at most `1 - v` and `1`. -/
+theorem product_le {α γ u v t g o Q : ℝ} (u0 : 0 < u) (v1 : v < 1) (hα : α * (1 - v + u) = u) (hγ : γ * (1 + t - g) = 1) (αγ : α + γ ≤ 1)
+    (γ0 : 0 < γ) (hQ : Q = o * (1 + t - g) - 1) (Q0 : 0 ≤ Q) (v0 : 0 ≤ v) (o0 : 0 ≤ o) (z : t * o < 1 + g * o) : u * Q ≤ 1 - v ∧ u * o ≤ 1 := by
+  have H0 : 0 < 1 + t - g := pos_of_mul_pos_right (by rw [hγ]; exact one_pos) γ0.le
+  have h1 : α * (1 + t - g) ≤ t - g := by
+    have := mul_le_mul_of_nonneg_right αγ H0.le
+    linear_combination this - hγ
+  have h2 : u ≤ (t - g) * (1 - v) := by
+    have α1 : 0 < 1 - α := by linarith only [αγ, γ0]
+    refine le_of_mul_le_mul_left ?_ α1
+    have h5 := mul_le_mul_of_nonneg_right h1 (sub_pos.2 v1).le
+    linear_combination h5 - hα
+  have ρ0 : 0 < t - g := pos_of_mul_pos_left (u0.trans_le h2) (sub_pos.2 v1).le
+  have oρ : o * (t - g) ≤ 1 := by linear_combination z.le
+  have Qρ : Q * (t - g) ≤ 1 := by
+    have := mul_le_mul_of_nonneg_left oρ ρ0.le
+    have e : Q * (t - g) = (t - g) * (o * (t - g)) + o * (t - g) - (t - g) := by rw [hQ]; ring
+    linear_combination this + oρ + e
+  have h3 := mul_le_mul_of_nonneg_right h2 Q0
+  have h4 := mul_le_mul_of_nonneg_left Qρ (sub_pos.2 v1).le
+  refine ⟨by linear_combination h3 + h4, ?_⟩
+  have h5 : u ≤ t - g := by
+    have := mul_nonneg ρ0.le v0
+    linear_combination h2 + this
+  have h6 := mul_le_mul_of_nonneg_right h5 o0
+  linear_combination h6 + oρ
 
 /-! ## The solid -/
 
@@ -536,14 +523,40 @@ theorem facts (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)
   case e3 =>
     rw [ego, eto, ho]; linear_combination (norm := (field_simp; ring)) (1 / q k i) * eh k
 
-/-- **The view at a wrong sign contradicts each of the two shape inequalities.** -/
-theorem view_contra (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+/-- **The numbers of the shape** of a solid that is not locally Rupert, with `α`, `β` the first two piercing numbers. -/
+structure Numbers (q : Fin 3 → Fin 3 → ℝ) (i j k : Fin 3) (u v X p t g o Q α β δ : ℝ) : Prop where
+  u0 : 0 < u
+  v0 : 0 ≤ v
+  v1 : v < 1
+  uv : v ≤ u
+  p0 : 0 ≤ p
+  pu : p ≤ u
+  X0 : 0 < X
+  eX : X = 1 - v + u - p
+  t0 : 0 ≤ t
+  g0 : 0 < g
+  o0 : 0 < o
+  Q0 : 0 ≤ Q
+  α0 : 0 < α
+  β0 : 0 < β
+  αβ : α + β < 1
+  eα : α * (1 - v + u) = u
+  eδ : δ * (1 - v + u) = p
+  δ0 : 0 ≤ δ
+  δα : δ ≤ α
+  QZ : Q < q j j / (q j i + q j k - 1)
+  eZ : q j j / (q j i + q j k - 1) * (1 - β) = β
+  D0 : 0 < 1 - p - u * g * o
+  uQ : u * Q ≤ 1 - v
+  uo : u * o ≤ 1
+
+theorem numbers (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
     (ij : ⟪G i, P x j⟫ ≤ 0) (ji : 0 ≤ ⟪G j, P x i⟫) (jk : 0 ≤ ⟪G j, P x k⟫) (ki : 0 ≤ ⟪G k, P x i⟫) (kj : 0 ≤ ⟪G k, P x j⟫)
-    (h : ℝ³) (hh : IsOuterNormal x {3, 4, 5} h) (side : ⟪h, P x k⟫ ≤ ⟪h, P x j⟫)
-    (V : ⟪TwoShears.Q x k - P x i, TwoShears.Q x i - P x j⟫ ≤ 0)
-    (shape : ShapeInequalityForTheViewAtAWrongSign q i j k ∨
-      (1 + q k j / q k k) * (q i i / q i k) * (1 + (q k k + q k j - 1) / q k i)
-        ≤ (1 - (1 - q k i) / q k k) * ((1 - q i j) / q i k + q j j / (q j i + q j k - 1))) : False := by
+    (h : ℝ³) (hh : IsOuterNormal x {3, 4, 5} h) (side : ⟪h, P x k⟫ ≤ ⟪h, P x j⟫) {u v X p t g o Q α β δ : ℝ}
+    (hu : u = q i i / q i k) (hv : v = (1 - q i j) / q i k) (hX : X = q i j / q i k) (hp : p = (q i i + q i k - 1) / q i k)
+    (ht : t = q k j / q k k) (hg : g = (1 - q k i) / q k k) (ho : o = q k k / q k i) (hQ : Q = (q k k + q k j - 1) / q k i)
+    (hα : α = q i i / (q i i + q i j + q i k - 1)) (hβ : β = q j j / (q j i + q j j + q j k - 1)) (hδ : δ = p / (1 - v + u)) :
+    Numbers q i j k u v X p t g o Q α β δ := by
   have N := S.nums
   obtain ⟨cpos, csum⟩ := piercing S hN hij hjk hik
   obtain ⟨c, hc⟩ : ∃ c : Fin 3 → ℝ, c = fun a => q a a / (∑ b, q a b - 1) := ⟨_, rfl⟩
@@ -551,6 +564,7 @@ theorem view_contra (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.im
   simp only [← cv] at csum cpos
   have eRi : ∑ b, q i b - 1 = q i i + q i j + q i k - 1 := by rw [sum_three' _ hij hjk hik]
   have eRj : ∑ b, q j b - 1 = q j i + q j j + q j k - 1 := by rw [sum_three' _ hij hjk hik]
+  have eRk : ∑ b, q k b - 1 = q k i + q k j + q k k - 1 := by rw [sum_three' _ hij hjk hik]
   have Ri := eRi ▸ N.height i
   have Rj := eRj ▸ N.height j
   have qik := N.pos i k
@@ -558,29 +572,16 @@ theorem view_contra (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.im
   have qkk := N.pos k k
   have qki := N.pos k i
   obtain ⟨Pij, Pik, Pkj, jik, QZ, D0⟩ := facts S hN hij hjk hik ij ji jk ki kj h hh side
+  have eci : α = c i := by rw [hα, cv, eRi]
+  have ecj : β = c j := by rw [hβ, cv, eRj]
   have ci := cpos i
   have cj := cpos j
   have ck := cpos k
   have ci1 : 0 < 1 - c i := by linarith only [csum, cj, ck]
-  have cj1 : 0 < 1 - c j := by linarith only [csum, ci, ck]
-  have ck1 : 0 < 1 - c k := by linarith only [csum, ci, cj]
-  obtain ⟨u, hu⟩ : ∃ u, u = q i i / q i k := ⟨_, rfl⟩
-  obtain ⟨v, hv⟩ : ∃ v, v = (1 - q i j) / q i k := ⟨_, rfl⟩
-  obtain ⟨X, hX⟩ : ∃ X, X = q i j / q i k := ⟨_, rfl⟩
-  obtain ⟨p, hp⟩ : ∃ p, p = (q i i + q i k - 1) / q i k := ⟨_, rfl⟩
-  obtain ⟨t, ht⟩ : ∃ t, t = q k j / q k k := ⟨_, rfl⟩
-  obtain ⟨g, hg⟩ : ∃ g, g = (1 - q k i) / q k k := ⟨_, rfl⟩
-  obtain ⟨o, ho⟩ : ∃ o, o = q k k / q k i := ⟨_, rfl⟩
-  obtain ⟨Q, hQ⟩ : ∃ Q, Q = (q k k + q k j - 1) / q k i := ⟨_, rfl⟩
-  obtain ⟨Z, hZ⟩ : ∃ Z, Z = q j j / (q j i + q j k - 1) := ⟨_, rfl⟩
   have jik0 : 0 < q j i + q j k - 1 := by linarith only [jik]
-  have eα : c i * (1 - v + u) = u := by
+  have eα : α * (1 - v + u) = u := by
     have e : 1 - v + u = (q i i + q i j + q i k - 1) / q i k := by rw [hv, hu]; field_simp; ring
-    rw [e, hu, cv, eRi]; field_simp
-  have eZ : Z * (1 - c j) = c j := by
-    have e : 1 - c j = (q j i + q j k - 1) / (q j i + q j j + q j k - 1) := by
-      rw [cv, eRj, one_sub_div Rj.ne']; congr 1; ring
-    rw [e, hZ, cv, eRj, div_mul_div_cancel₀ jik0.ne']
+    rw [e, hu, hα]; field_simp
   have u0 : 0 < u := hu ▸ div_pos (N.pos i i) qik
   have v0 : 0 ≤ v := hv ▸ div_nonneg (sub_pos.2 (S.below i j hij)).le qik.le
   have v1 : v < 1 := by
@@ -596,14 +597,62 @@ theorem view_contra (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.im
   have uv : v ≤ u := by rw [hv, hu]; exact div_le_div_of_nonneg_right (by linarith only [Pij]) qik.le
   have p0 : 0 ≤ p := hp ▸ div_nonneg (by linarith only [Pik]) qik.le
   have pu : p ≤ u := by rw [hp, hu]; exact div_le_div_of_nonneg_right (by linarith only [S.below i k hik]) qik.le
-  have ex : X = 1 - v + u - p := by rw [hX, hv, hu, hp]; field_simp; ring
-  have X0 : 0 < X := hX ▸ div_pos qij qik
-  have g0 : 0 < g := hg ▸ div_pos (sub_pos.2 (S.below k i hik.symm)) qkk
-  have t0 : 0 ≤ t := ht ▸ (div_pos (N.pos k j) qkk).le
-  have o0 : 0 < o := ho ▸ div_pos qkk qki
+  have A0 : 0 < 1 - v + u := by linarith only [v1, u0]
+  have eδ : δ * (1 - v + u) = p := by rw [hδ, div_mul_cancel₀ _ A0.ne']
   have Q0 : 0 ≤ Q := hQ ▸ div_nonneg (by linarith only [Pkj]) qki.le
-  rw [← hQ, ← hZ] at QZ
-  rw [← hp, ← hu, ← hg, ← ho] at D0
+  have o0 : 0 < o := ho ▸ div_pos qkk qki
+  have t0 : 0 ≤ t := ht ▸ (div_pos (N.pos k j) qkk).le
+  have eγ : c k * (1 + t - g) = 1 := by
+    have Rk := eRk ▸ N.height k
+    have e : 1 + t - g = (q k i + q k j + q k k - 1) / q k k := by rw [ht, hg]; field_simp; ring
+    rw [e, cv, eRk]; field_simp [Rk.ne']
+  have eQ : Q = o * (1 + t - g) - 1 := by rw [hQ, ho, ht, hg]; field_simp; ring
+  have z : t * o < 1 + g * o := by
+    have e1 : t * o = q k j / q k i := by rw [ht, ho]; field_simp
+    have e2 : 1 + g * o = 1 / q k i := by rw [hg, ho]; field_simp; ring
+    rw [e1, e2]; exact div_lt_div_of_pos_right (S.below k j hjk.symm) qki
+  have prod := product_le u0 v1 eα eγ (by linarith only [csum, cj, eci]) ck eQ Q0 v0 o0.le z
+  refine { u0, v0, v1, uv, p0, pu, X0 := hX ▸ div_pos qij qik, eX := by rw [hX, hv, hu, hp]; field_simp; ring, t0,
+           g0 := hg ▸ div_pos (sub_pos.2 (S.below k i hik.symm)) qkk, o0, Q0, α0 := eci ▸ ci, β0 := ecj ▸ cj,
+           αβ := by linarith only [csum, ck, eci, ecj], eα, eδ, δ0 := hδ ▸ div_nonneg p0 A0.le, δα := ?_, QZ := hQ ▸ QZ, eZ := ?_,
+           D0 := by rw [hp, hu, hg, ho]; exact D0,
+           uQ := prod.1, uo := prod.2 }
+  · exact le_of_mul_le_mul_right (by rw [eδ, eα]; exact pu) A0
+  · have e : 1 - β = (q j i + q j k - 1) / (q j i + q j j + q j k - 1) := by
+      rw [hβ, one_sub_div Rj.ne']; congr 1; ring
+    rw [e, hβ, div_mul_div_cancel₀ jik0.ne']
+
+/-- **The rows at the tip** of a solid that is not locally Rupert: two views through piercing points and three altitudes. -/
+theorem rows (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (ji : 0 ≤ ⟪G j, P x i⟫) (jk : 0 ≤ ⟪G j, P x k⟫) (ki : 0 ≤ ⟪G k, P x i⟫) {u v X p t g o Q α β δ : ℝ}
+    (M : Numbers q i j k u v X p t g o Q α β δ)
+    (hu : u = q i i / q i k) (hv : v = (1 - q i j) / q i k) (hX : X = q i j / q i k) (hp : p = (q i i + q i k - 1) / q i k)
+    (hQ : Q = (q k k + q k j - 1) / q k i)
+    (hα : α = q i i / (q i i + q i j + q i k - 1)) (hβ : β = q j j / (q j i + q j j + q j k - 1))
+    {II JJ KK a b d : ℝ} (hII : II = ⟪P x i, P x i⟫) (hJJ : JJ = ⟪P x j, P x j⟫) (hKK : KK = ⟪P x k, P x k⟫)
+    (ha : a = -⟪P x i, P x j⟫) (hb : b = -⟪P x i, P x k⟫) (hd : d = -⟪P x j, P x k⟫) :
+    0 < JJ ∧ 0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ d
+      ∧ 0 ≤ -α * (b + II) + β * (a - d) + (1 - α - β) * (KK + b)
+      ∧ 0 ≤ α * (a - b) - β * (JJ + d) + (1 - α - β) * (KK + d)
+      ∧ a ≤ Q * JJ ∧ d ≤ (u - v) * JJ ∧ X * (u * a + (1 - v) * d) ≤ p * ((1 - v) * KK - u * b) := by
+  have N := S.nums
+  obtain ⟨cpos, csum⟩ := piercing S hN hij hjk hik
+  obtain ⟨c, hc⟩ : ∃ c : Fin 3 → ℝ, c = fun a => q a a / (∑ b, q a b - 1) := ⟨_, rfl⟩
+  have cv : ∀ a, c a = q a a / (∑ b, q a b - 1) := fun a => by rw [hc]
+  simp only [← cv] at csum cpos
+  have eRi : ∑ b, q i b - 1 = q i i + q i j + q i k - 1 := by rw [sum_three' _ hij hjk hik]
+  have eRj : ∑ b, q j b - 1 = q j i + q j j + q j k - 1 := by rw [sum_three' _ hij hjk hik]
+  have eci : α = c i := by rw [hα, cv, eRi]
+  have ecj : β = c j := by rw [hβ, cv, eRj]
+  have qik := N.pos i k
+  have qki := N.pos k i
+  have qij := N.pos i j
+  have ci := cpos i
+  have cj := cpos j
+  have ck := cpos k
+  have ci1 : 0 < 1 - c i := by linarith only [csum, cj, ck]
+  have cj1 : 0 < 1 - c j := by linarith only [csum, ci, ck]
+  have ck1 : 0 < 1 - c k := by linarith only [csum, ci, cj]
   -- the two views through piercing points
   have vI := viewThroughTwoPiercingPointsForCoordinatesBelowOne x q (fun a => ∑ b, q a b - 1) c (nine_of_ten S.faces) S.coord
     (fun _ => rfl) cv S.below hN i j k hij hjk hik _ rfl
@@ -626,10 +675,61 @@ theorem view_contra (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.im
       exact e.ge) ci1 (by linarith only [cj1])
   have Rx := cut hik hjk.symm hij (p / X) ki
     (by
-      have e : p / X * q i j = q i i + q i k - 1 := by rw [hp, hX]; field_simp
+      have e : p / X * q i j = q i i + q i k - 1 := by
+        rw [hp, hX]; field_simp [qij.ne', qik.ne']
       exact e.ge) ci1 (by linarith only [ck1])
   have eA : c i / (1 - c i) * (1 - v) = u := by
-    rw [div_mul_eq_mul_div, div_eq_iff ci1.ne']; linear_combination eα
+    rw [div_mul_eq_mul_div, div_eq_iff ci1.ne', ← eci]; linear_combination M.eα
+  -- in the numbers of the tip
+  have a1 : 0 ≤ a := by rw [ha]; exact neg_nonneg.2 (by linarith only [S.acute hN i j hij])
+  have b1 : 0 ≤ b := by rw [hb]; exact neg_nonneg.2 (by linarith only [S.acute hN i k hik])
+  have d1 : 0 ≤ d := by rw [hd]; exact neg_nonneg.2 (by linarith only [S.acute hN j k hjk])
+  have JJ0 : 0 < JJ := hJJ ▸ real_inner_self_pos.2 (S.edge_ne j)
+  have ij' : ⟪P x i, P x j⟫ = -a := by rw [ha, neg_neg]
+  have ik' : ⟪P x i, P x k⟫ = -b := by rw [hb, neg_neg]
+  have jk' : ⟪P x j, P x k⟫ = -d := by rw [hd, neg_neg]
+  have ji' : ⟪P x j, P x i⟫ = -a := by rw [real_inner_comm, ij']
+  have ki' : ⟪P x k, P x i⟫ = -b := by rw [real_inner_comm, ik']
+  have kj' : ⟪P x k, P x j⟫ = -d := by rw [real_inner_comm, jk']
+  simp only [inner_add_right, real_inner_smul_right,
+    ij', ik', jk', ji', ki', kj', ← hII, ← hJJ, ← hKK, neg_neg] at vI vJ Rk Rd Rx
+  have Ak : 0 ≤ c k / (1 - c k) := div_nonneg ck.le ck1.le
+  have Ai : 0 ≤ c i / (1 - c i) := div_nonneg ci.le ci1.le
+  refine ⟨JJ0, a1, b1, d1, ?_, ?_, ?_, ?_, ?_⟩
+  · rw [eci, ecj]; linear_combination vI
+  · rw [eci, ecj]; linear_combination vJ
+  · have h1 := mul_nonneg Ak (add_nonneg b1 (mul_nonneg M.Q0 d1))
+    linear_combination Rk + h1
+  · have h1 := mul_nonneg Ai (add_nonneg b1 (mul_nonneg (sub_nonneg.2 M.uv) a1))
+    linear_combination Rd + h1
+  · have X0 := M.X0
+    have h1 := mul_le_mul_of_nonneg_left Rx (mul_nonneg (sub_pos.2 M.v1).le X0.le)
+    have k1 : p / X * X = p := div_mul_cancel₀ _ X0.ne'
+    have e1 : (1 - v) * X * (d + c i / (1 - c i) * (a + p / X * b)) = X * (u * a + (1 - v) * d) + u * p * b := by
+      linear_combination (X * a + p / X * X * b) * eA + u * b * k1
+    have e2 : (1 - v) * X * (p / X * KK) = p * ((1 - v) * KK) := by linear_combination (1 - v) * KK * k1
+    linear_combination h1 + e2 - e1
+
+/-- **The numbers of the view at a wrong sign**, and their bounds by the linear form `R`. -/
+theorem bounds (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (ji : 0 ≤ ⟪G j, P x i⟫) (jk : 0 ≤ ⟪G j, P x k⟫) (ki : 0 ≤ ⟪G k, P x i⟫)
+    (V : ⟪TwoShears.Q x k - P x i, TwoShears.Q x i - P x j⟫ ≤ 0) {u v X p t g o Q α β δ s r C : ℝ}
+    (M : Numbers q i j k u v X p t g o Q α β δ)
+    (hu : u = q i i / q i k) (hv : v = (1 - q i j) / q i k) (hX : X = q i j / q i k) (hp : p = (q i i + q i k - 1) / q i k)
+    (ht : t = q k j / q k k) (hg : g = (1 - q k i) / q k k) (hQ : Q = (q k k + q k j - 1) / q k i)
+    (hα : α = q i i / (q i i + q i j + q i k - 1)) (hβ : β = q j j / (q j i + q j j + q j k - 1))
+    (hs : s = (β - α * Q) / (1 - α - β)) (hr : r = s + u * Q) (hC : C = (1 - v + u) * (1 - α - β))
+    {II JJ KK a b d R : ℝ} (hII : II = ⟪P x i, P x i⟫) (hJJ : JJ = ⟪P x j, P x j⟫) (hKK : KK = ⟪P x k, P x k⟫)
+    (ha : a = -⟪P x i, P x j⟫) (hb : b = -⟪P x i, P x k⟫) (hd : d = -⟪P x j, P x k⟫) (hR : R = KK - u * b + v * d + u * a + v * JJ + d) :
+    0 ≤ a ∧ 0 ≤ b ∧ 0 ≤ d ∧ 0 < JJ + d ∧ a ≤ Q * (JJ + d) ∧ 0 < v + r ∧ 0 < R ∧ (v + r) * (JJ + d) ≤ R
+      ∧ 0 ≤ g * (u * II + v * a - b) + (1 + t) * (u * a + v * JJ + d) - R
+      ∧ u * II + v * a - b ≤ (C + max 0 (max 0 (1 - (1 + u) * C) * Q - C * v) / (v + r)) * R
+      ∧ u * a + v * JJ + d ≤ min (δ + v * max 0 (1 - δ - δ * s) / (v + r)) (α * (1 + Q) / (v + r)) * R := by
+  have N := S.nums
+  have qik := N.pos i k
+  have qkk := N.pos k k
+  obtain ⟨JJ0, a1, b1, d1, viewI, viewJ, haQ, hdP, row⟩ :=
+    rows S hN hij hjk hik ji jk ki M hu hv hX hp hQ hα hβ hII hJJ hKK ha hb hd
   -- the view
   have eV : TwoShears.Q x i - P x j = q i k • (u • P x i - v • P x j + P x k) := by
     have a : q i k * u = q i i := by rw [hu, mul_div_cancel₀ _ qik.ne']
@@ -644,79 +744,182 @@ theorem view_contra (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.im
   have V0 : 0 ≤ ⟪u • P x i - v • P x j + P x k, g • P x i - t • P x j - P x k⟫ := by
     rw [eW, eV, real_inner_smul_left, real_inner_smul_right, neg_mul, neg_nonpos, real_inner_comm] at V
     exact nonneg_of_mul_nonneg_right (nonneg_of_mul_nonneg_right V qkk) qik
-  -- in the numbers of the tip
-  have a0 := S.acute hN i j hij
-  have b0 := S.acute hN i k hik
-  have d0 := S.acute hN j k hjk
-  have JJ0 : 0 < ⟪P x j, P x j⟫ := real_inner_self_pos.2 (S.edge_ne j)
-  obtain ⟨II, hII⟩ : ∃ s, s = ⟪P x i, P x i⟫ := ⟨_, rfl⟩
-  obtain ⟨JJ, hJJ⟩ : ∃ s, s = ⟪P x j, P x j⟫ := ⟨_, rfl⟩
-  obtain ⟨KK, hKK⟩ : ∃ s, s = ⟪P x k, P x k⟫ := ⟨_, rfl⟩
-  obtain ⟨a, ha⟩ : ∃ s, s = -⟪P x i, P x j⟫ := ⟨_, rfl⟩
-  obtain ⟨b, hb⟩ : ∃ s, s = -⟪P x i, P x k⟫ := ⟨_, rfl⟩
-  obtain ⟨d, hd⟩ : ∃ s, s = -⟪P x j, P x k⟫ := ⟨_, rfl⟩
   have ij' : ⟪P x i, P x j⟫ = -a := by rw [ha, neg_neg]
   have ik' : ⟪P x i, P x k⟫ = -b := by rw [hb, neg_neg]
   have jk' : ⟪P x j, P x k⟫ = -d := by rw [hd, neg_neg]
-  have a1 : 0 ≤ a := by linarith only [ha, a0]
-  have b1 : 0 ≤ b := by linarith only [hb, b0]
-  have d1 : 0 ≤ d := by linarith only [hd, d0]
-  have n0 : 0 < JJ + d := add_pos_of_pos_of_nonneg (hJJ ▸ JJ0) d1
   have ji' : ⟪P x j, P x i⟫ = -a := by rw [real_inner_comm, ij']
   have ki' : ⟪P x k, P x i⟫ = -b := by rw [real_inner_comm, ik']
   have kj' : ⟪P x k, P x j⟫ = -d := by rw [real_inner_comm, jk']
-  simp only [inner_add_right, inner_add_left, inner_sub_right, inner_sub_left, real_inner_smul_left, real_inner_smul_right,
-    ij', ik', jk', ji', ki', kj', ← hII, ← hJJ, ← hKK, neg_neg] at vI vJ V0 Rk Rd Rx
-  have viewI : 0 ≤ -c i * (b + II) + c j * (a - d) + (1 - c i - c j) * (KK + b) := by linear_combination vI
-  have viewJ : 0 ≤ c i * (a - b) - c j * (JJ + d) + (1 - c i - c j) * (KK + d) := by linear_combination vJ
-  have Ak : 0 ≤ c k / (1 - c k) := div_nonneg ck.le ck1.le
-  have Ai : 0 ≤ c i / (1 - c i) := div_nonneg ci.le ci1.le
-  have haQ : a ≤ Q * (JJ + d) := by
-    have h1 := mul_nonneg Ak (add_nonneg b1 (mul_nonneg Q0 d1))
-    have h2 := mul_nonneg Q0 d1
-    linear_combination Rk + h1 + h2
-  have hdP : d ≤ (u - v) * (JJ + d) := by
-    have h1 := mul_nonneg Ai (add_nonneg b1 (mul_nonneg (sub_nonneg.2 uv) a1))
-    have h2 := mul_nonneg (sub_nonneg.2 uv) d1
-    linear_combination Rd + h1 + h2
-  have row : X * (u * a + (1 - v) * d) ≤ p * ((1 - v) * KK - u * b) := by
-    have h1 := mul_le_mul_of_nonneg_left Rx (mul_nonneg (sub_pos.2 v1).le X0.le)
-    have e1 : (1 - v) * X * (d + c i / (1 - c i) * (a + p / X * b)) = X * (u * a + (1 - v) * d) + u * p * b := by
-      have k1 : p / X * X = p := div_mul_cancel₀ _ X0.ne'
-      linear_combination (X * a + p / X * X * b) * eA + u * b * k1
-    have e2 : (1 - v) * X * (p / X * KK) = p * ((1 - v) * KK) := by
-      have k1 : p / X * X = p := div_mul_cancel₀ _ X0.ne'
-      linear_combination (1 - v) * KK * k1
-    linear_combination h1 + e2 - e1
+  simp only [inner_add_left, inner_sub_right, inner_sub_left, real_inner_smul_left, real_inner_smul_right,
+    ij', ik', jk', ji', ki', kj', ← hII, ← hJJ, ← hKK] at V0
   have view : 0 ≤ g * (u * II + v * a - b) + (1 + t) * (u * a + v * JJ + d) - (KK - u * b + v * d + u * a + v * JJ + d) := by
     linear_combination V0
-  have D1 : 1 - p - u * g * o ≤ 1 - p := by
-    have := mul_nonneg (mul_nonneg u0.le g0.le) o0.le
-    linarith only [this]
-  have main := rows_contradiction (x := X) (Z := Z) (D := 1 - p - u * g * o) (t := t) (g := g) ci.le cj.le
-    (by linarith only [csum, ck]) eα v0 v1 uv p0 pu ex eZ Q0 QZ D0 D1 g0.le (by linarith only [t0]) a1 b1 d1 n0 viewI viewJ haQ hdP row view
-  have eC : (1 - v + u) * (1 - c i - c j) = 1 - v - (1 - v + u) * c j := by linear_combination -eα
-  apply main
-  rcases shape with shape | small
-  · have h := shape u v X p t g o Q (c j) Z (1 - v - (1 - v + u) * c j) hu hv hX hp ht hg ho hQ (by rw [cv, eRj]) hZ rfl
-    rw [eC]; exact h
-  · rw [← ht, ← hu, ← hQ, ← hg, ← hv, ← hZ] at small
-    have C0 : 0 ≤ (1 - v + u) * (1 - c i - c j) := mul_nonneg (by linarith only [v1, u0]) (by linarith only [csum, ck])
-    have C1 : (1 - v + u) * (1 - c i - c j) < 1 := by
-      have := mul_pos (show 0 < 1 - v + u by linarith only [v1, u0]) cj
-      have Z0 : 0 < v + Z := by linarith only [v0, Q0, QZ]
-      rcases v0.lt_or_eq with h | h
-      · linarith only [this, eC, h]
-      · linarith only [this, eC, h]
-    have I1 := first_bound_lt_one u0.le v0 C0 C1 Q0 QZ
-    have vZ : 0 < v + Z := by linarith only [v0, Q0, QZ]
-    have h1 : (1 + t) * min ((v + (1 - v) * p / X * Z) / (v + Z)) (min (u * (1 + Q) / (v + Z)) ((1 - c j) / (1 - p - u * g * o)))
-        ≤ 1 - g := by
-      refine (mul_le_mul_of_nonneg_left ((min_le_right _ _).trans (min_le_left _ _)) (by linarith only [t0])).trans ?_
-      rw [mul_div_assoc', div_le_iff₀ vZ]
-      linear_combination small
-    have h2 := mul_lt_mul_of_pos_left I1 g0
-    linarith only [h1, h2]
+  -- the floor
+  have u0 := M.u0.le
+  have v0 := M.v0
+  have αβ := M.αβ
+  have A0 : 0 < 1 - v + u := by linarith only [M.v1, u0]
+  have C10 : 0 < 1 - α - β := by linarith only [αβ]
+  have n0 : 0 < JJ + d := add_pos_of_pos_of_nonneg JJ0 d1
+  have haN : a ≤ Q * (JJ + d) := haQ.trans (mul_le_mul_of_nonneg_left (le_add_of_nonneg_right d1) M.Q0)
+  have es : s * (1 - α - β) = β - α * Q := by rw [hs, div_mul_cancel₀ _ C10.ne']
+  have hk : 0 ≤ α - u * (1 - α - β) := by
+    have e : α - u * (1 - α - β) = α * v + u * β := by linear_combination M.eα
+    rw [e]; exact add_nonneg (mul_nonneg M.α0.le v0) (mul_nonneg u0 M.β0.le)
+  obtain ⟨f1, f2⟩ := view_floor M.α0.le αβ hk es b1 haN viewJ
+  rw [← hr] at f2
+  -- `Z ≤ s ≤ r`
+  obtain ⟨Z, hZ⟩ : ∃ Z, Z = q j j / (q j i + q j k - 1) := ⟨_, rfl⟩
+  have eZ : Z * (1 - β) = β := hZ ▸ M.eZ
+  have QZ : Q < Z := hZ ▸ M.QZ
+  have Zs : Z ≤ s := by
+    refine le_of_mul_le_mul_right ?_ C10
+    have := mul_le_mul_of_nonneg_left QZ.le M.α0.le
+    linear_combination this + eZ - es
+  have Zr : Z ≤ r := hr ▸ Zs.trans (le_add_of_nonneg_right (mul_nonneg u0 M.Q0))
+  have vr : 0 < v + r := by linarith only [v0, M.Q0, QZ, Zr]
+  have floor : (v + r) * (JJ + d) ≤ R := by rw [hR]; linear_combination f2
+  have R0 : 0 < R := (mul_pos vr n0).trans_le floor
+  -- the two bounds
+  have C0 : 0 ≤ (1 - v + u) * (1 - α - β) := mul_nonneg A0.le C10.le
+  have C1 : (1 - v + u) * (1 - α - β) ≤ 1 := by
+    have e : (1 - v + u) * (1 - α - β) = 1 - v - (1 - v + u) * β := by linear_combination -M.eα
+    have := mul_nonneg A0.le M.β0.le
+    linarith only [e, this, v0]
+  have hi := first_bound M.eα u0 M.β0.le C0 C1 vr b1 d1 a1 haN (by linarith only [M.v1, u0]) n0.le hR floor viewI
+  rw [← hC] at hi
+  have ja := second_first_bound (δ := δ) (v := v) (s := s) (t := r) (j := u * a + v * JJ + d) M.δ0 v0 vr n0.le f1 f2
+    (second_row A0 M.eX M.eδ row)
+  have eR : v * (JJ + d) + (KK + d) + u * (a - b) = R := by rw [hR]; ring
+  rw [eR] at ja
+  have jb := second_other_bound u0 M.Q0 M.uQ M.eα A0 vr floor haQ hdP
+  rw [← hR] at view
+  refine ⟨a1, b1, d1, n0, haN, vr, R0, floor, view, hi, ?_⟩
+  rw [min_mul_of_nonneg _ _ R0.le]
+  exact le_min ja jb
+
+/-- **The view at a wrong sign contradicts the sharp shape inequality.** -/
+theorem view_contra (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (ij : ⟪G i, P x j⟫ ≤ 0) (ji : 0 ≤ ⟪G j, P x i⟫) (jk : 0 ≤ ⟪G j, P x k⟫) (ki : 0 ≤ ⟪G k, P x i⟫) (kj : 0 ≤ ⟪G k, P x j⟫)
+    (h : ℝ³) (hh : IsOuterNormal x {3, 4, 5} h) (side : ⟪h, P x k⟫ ≤ ⟪h, P x j⟫)
+    (V : ⟪TwoShears.Q x k - P x i, TwoShears.Q x i - P x j⟫ ≤ 0)
+    (shape : SharpShapeInequalityForTheViewAtAWrongSign q i j k) : False := by
+  obtain ⟨u, hu⟩ : ∃ u, u = q i i / q i k := ⟨_, rfl⟩
+  obtain ⟨v, hv⟩ : ∃ v, v = (1 - q i j) / q i k := ⟨_, rfl⟩
+  obtain ⟨X, hX⟩ : ∃ X, X = q i j / q i k := ⟨_, rfl⟩
+  obtain ⟨p, hp⟩ : ∃ p, p = (q i i + q i k - 1) / q i k := ⟨_, rfl⟩
+  obtain ⟨t, ht⟩ : ∃ t, t = q k j / q k k := ⟨_, rfl⟩
+  obtain ⟨g, hg⟩ : ∃ g, g = (1 - q k i) / q k k := ⟨_, rfl⟩
+  obtain ⟨o, ho⟩ : ∃ o, o = q k k / q k i := ⟨_, rfl⟩
+  obtain ⟨Q, hQ⟩ : ∃ Q, Q = (q k k + q k j - 1) / q k i := ⟨_, rfl⟩
+  obtain ⟨α, hα⟩ : ∃ α, α = q i i / (q i i + q i j + q i k - 1) := ⟨_, rfl⟩
+  obtain ⟨β, hβ⟩ : ∃ β, β = q j j / (q j i + q j j + q j k - 1) := ⟨_, rfl⟩
+  obtain ⟨δ, hδ⟩ : ∃ δ, δ = p / (1 - v + u) := ⟨_, rfl⟩
+  obtain ⟨s, hs⟩ : ∃ s, s = (β - α * Q) / (1 - α - β) := ⟨_, rfl⟩
+  obtain ⟨r, hr⟩ : ∃ r, r = s + u * Q := ⟨_, rfl⟩
+  obtain ⟨C, hC⟩ : ∃ C, C = (1 - v + u) * (1 - α - β) := ⟨_, rfl⟩
+  have M := numbers S hN hij hjk hik ij ji jk ki kj h hh side hu hv hX hp ht hg ho hQ hα hβ hδ
+  have less := shape u v p t g o Q α β δ s r C hu hv hp ht hg ho hQ hα hβ hδ hs hr hC
+  obtain ⟨a0, b0, d0, n0, ha, vr, R0, floor, view, hi, J⟩ :=
+    bounds S hN hij hjk hik ji jk ki V M hu hv hX hp ht hg hQ hα hβ hs hr hC rfl rfl rfl rfl rfl rfl rfl
+  have h2 := mul_le_mul_of_nonneg_left J (show 0 ≤ 1 + t by linarith only [M.t0])
+  have h3 := mul_lt_mul_of_pos_right less R0
+  have h1 := mul_le_mul_of_nonneg_left hi M.g0.le
+  linarith only [view, h1, h2, h3]
+
+/-- **The view at a wrong sign and the row next to the tip** contradict the sharp shape inequality with that row. -/
+theorem view_contra_row (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (ij : ⟪G i, P x j⟫ ≤ 0) (ji : 0 ≤ ⟪G j, P x i⟫) (jk : 0 ≤ ⟪G j, P x k⟫) (ki : 0 ≤ ⟪G k, P x i⟫) (kj : 0 ≤ ⟪G k, P x j⟫)
+    (h : ℝ³) (hh : IsOuterNormal x {3, 4, 5} h) (side : ⟪h, P x k⟫ ≤ ⟪h, P x j⟫)
+    (V : ⟪TwoShears.Q x k - P x i, TwoShears.Q x i - P x j⟫ ≤ 0)
+    {c : ℝ} (c0 : 0 < c) (N1 : 0 ≤ ⟪P x k - c • P x i, TwoShears.Q x k - P x j⟫)
+    (shape : SharpShapeInequalityWithARowForTheViewAtAWrongSign q i j k c) : False := by
+  obtain ⟨u, hu⟩ : ∃ u, u = q i i / q i k := ⟨_, rfl⟩
+  obtain ⟨v, hv⟩ : ∃ v, v = (1 - q i j) / q i k := ⟨_, rfl⟩
+  obtain ⟨X, hX⟩ : ∃ X, X = q i j / q i k := ⟨_, rfl⟩
+  obtain ⟨p, hp⟩ : ∃ p, p = (q i i + q i k - 1) / q i k := ⟨_, rfl⟩
+  obtain ⟨t, ht⟩ : ∃ t, t = q k j / q k k := ⟨_, rfl⟩
+  obtain ⟨g, hg⟩ : ∃ g, g = (1 - q k i) / q k k := ⟨_, rfl⟩
+  obtain ⟨o, ho⟩ : ∃ o, o = q k k / q k i := ⟨_, rfl⟩
+  obtain ⟨Q, hQ⟩ : ∃ Q, Q = (q k k + q k j - 1) / q k i := ⟨_, rfl⟩
+  obtain ⟨α, hα⟩ : ∃ α, α = q i i / (q i i + q i j + q i k - 1) := ⟨_, rfl⟩
+  obtain ⟨β, hβ⟩ : ∃ β, β = q j j / (q j i + q j j + q j k - 1) := ⟨_, rfl⟩
+  obtain ⟨δ, hδ⟩ : ∃ δ, δ = p / (1 - v + u) := ⟨_, rfl⟩
+  obtain ⟨s, hs⟩ : ∃ s, s = (β - α * Q) / (1 - α - β) := ⟨_, rfl⟩
+  obtain ⟨r, hr⟩ : ∃ r, r = s + u * Q := ⟨_, rfl⟩
+  obtain ⟨C, hC⟩ : ∃ C, C = (1 - v + u) * (1 - α - β) := ⟨_, rfl⟩
+  have M := numbers S hN hij hjk hik ij ji jk ki kj h hh side hu hv hX hp ht hg ho hQ hα hβ hδ
+  have less := shape u v p t g o Q α β δ s r C _ _ hu hv hp ht hg ho hQ hα hβ hδ hs hr hC rfl rfl
+  obtain ⟨a0, b0, d0, n0, ha, vr, R0, floor, view, hi, J⟩ :=
+    bounds S hN hij hjk hik ji jk ki V M hu hv hX hp ht hg hQ hα hβ hs hr hC rfl rfl rfl rfl rfl rfl rfl
+  have h2 := mul_le_mul_of_nonneg_left J (show 0 ≤ 1 + t by linarith only [M.t0])
+  have h3 := mul_lt_mul_of_pos_right less R0
+  have N := S.nums
+  have qki := N.pos k i
+  have eN : TwoShears.Q x k - P x j = q k i • (P x i - (o - Q) • P x j + o • P x k) := by
+    have a : q k i * o = q k k := by rw [ho, mul_div_cancel₀ _ qki.ne']
+    have b : q k i * (o - Q) = 1 - q k j := by
+      rw [mul_sub, a, hQ, mul_div_cancel₀ _ qki.ne']; ring
+    rw [Q_expand S k hij hjk hik, smul_add, smul_sub, smul_smul, smul_smul, a, b]
+    module
+  rw [eN, real_inner_smul_right] at N1
+  have N2 := nonneg_of_mul_nonneg_right N1 qki
+  have ij' : ⟪P x i, P x j⟫ = -(-⟪P x i, P x j⟫) := (neg_neg _).symm
+  have row : 0 ≤ -(-⟪P x i, P x k⟫) + (o - Q) * -⟪P x j, P x k⟫ + o * ⟪P x k, P x k⟫ - c * ⟪P x i, P x i⟫
+      - c * (o - Q) * -⟪P x i, P x j⟫ + c * o * -⟪P x i, P x k⟫ := by
+    simp only [inner_add_right, inner_sub_right, inner_sub_left, real_inner_smul_left, real_inner_smul_right,
+      real_inner_comm (P x i) (P x k), real_inner_comm (P x j) (P x k)] at N2
+    linear_combination N2
+  have hk := first_bound_row M.u0 c0 M.o0.le M.Q0 M.uo vr a0 b0 d0 n0.le ha rfl floor row
+  have h1 := mul_le_mul_of_nonneg_left (le_min hi hk |>.trans_eq (min_mul_of_nonneg _ _ R0.le).symm) M.g0.le
+  linarith only [view, h1, h2, h3]
+
+/-- **The sharp shape inequality follows** from the one with a small first coordinate. -/
+theorem sharp_of_small (S : Normals x q G) (hN : ¬ IsLocallyRupert (Finset.univ.image x)) (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k)
+    (ij : ⟪G i, P x j⟫ ≤ 0) (ji : 0 ≤ ⟪G j, P x i⟫) (jk : 0 ≤ ⟪G j, P x k⟫) (ki : 0 ≤ ⟪G k, P x i⟫) (kj : 0 ≤ ⟪G k, P x j⟫)
+    (h : ℝ³) (hh : IsOuterNormal x {3, 4, 5} h) (side : ⟪h, P x k⟫ ≤ ⟪h, P x j⟫)
+    (small : (1 + q k j / q k k) * (q i i / q i k) * (1 + (q k k + q k j - 1) / q k i)
+        ≤ (1 - (1 - q k i) / q k k) * ((1 - q i j) / q i k + q j j / (q j i + q j k - 1))) :
+    SharpShapeInequalityForTheViewAtAWrongSign q i j k := by
+  intro u v p t g o Q α β δ s r C hu hv hp ht hg ho hQ hα hβ hδ hs hr hC
+  obtain ⟨X, hX⟩ : ∃ X, X = q i j / q i k := ⟨_, rfl⟩
+  have M := numbers S hN hij hjk hik ij ji jk ki kj h hh side hu hv hX hp ht hg ho hQ hα hβ hδ
+  obtain ⟨Z, hZ⟩ : ∃ Z, Z = q j j / (q j i + q j k - 1) := ⟨_, rfl⟩
+  have eZ : Z * (1 - β) = β := hZ ▸ M.eZ
+  have QZ : Q < Z := hZ ▸ M.QZ
+  have u0 := M.u0.le
+  have v0 := M.v0
+  have αβ := M.αβ
+  have A0 : 0 < 1 - v + u := by linarith only [M.v1, u0]
+  have C10 : 0 < 1 - α - β := by linarith only [αβ]
+  have es : s * (1 - α - β) = β - α * Q := by rw [hs, div_mul_cancel₀ _ C10.ne']
+  have Zs : Z ≤ s := by
+    refine le_of_mul_le_mul_right ?_ C10
+    have := mul_le_mul_of_nonneg_left QZ.le M.α0.le
+    linear_combination this + eZ - es
+  have Zr : Z ≤ r := hr ▸ Zs.trans (le_add_of_nonneg_right (mul_nonneg u0 M.Q0))
+  have vZ : 0 < v + Z := by linarith only [v0, M.Q0, QZ]
+  have C0 : 0 ≤ C := hC ▸ mul_nonneg A0.le C10.le
+  have eC : C = 1 - v - (1 - v + u) * β := by rw [hC]; linear_combination -M.eα
+  have I1 : C + max 0 (max 0 (1 - (1 + u) * C) * Q - C * v) / (v + r) < 1 := by
+    have C1 : C < 1 := by
+      have := mul_pos A0 M.β0
+      linarith only [this, eC, v0]
+    have := div_le_div_of_nonneg_left (le_max_left 0 (max 0 (1 - (1 + u) * C) * Q - C * v)) vZ (by linarith only [Zr] : v + Z ≤ v + r)
+    linarith only [this, first_bound_lt_one u0 v0 C0 C1 M.Q0 QZ]
+  have αu : α ≤ u := by
+    have := mul_le_mul_of_nonneg_left (show 1 ≤ 1 - v + u by linarith only [M.uv]) M.α0.le
+    linarith only [this, M.eα]
+  have h2 : (1 + t) * min (δ + v * max 0 (1 - δ - δ * s) / (v + r)) (α * (1 + Q) / (v + r)) ≤ 1 - g := by
+    have T : α * (1 + Q) / (v + r) ≤ u * (1 + Q) / (v + Z) :=
+      div_le_div₀ (mul_nonneg u0 (add_nonneg zero_le_one M.Q0)) (mul_le_mul_of_nonneg_right αu (add_nonneg zero_le_one M.Q0)) vZ
+        (by linarith only [Zr])
+    refine (mul_le_mul_of_nonneg_left ((min_le_right _ _).trans T) (by linarith only [M.t0] : 0 ≤ 1 + t)).trans ?_
+    rw [← ht, ← hu, ← hQ, ← hg, ← hv, ← hZ] at small
+    rw [mul_div_assoc', div_le_iff₀ vZ]
+    linear_combination small
+  have h3 := mul_lt_mul_of_pos_left I1 M.g0
+  linarith only [h2, h3]
 
 /-- The normals of the faces at the three vertices, with the same signs. -/
 theorem signs {x : Fin 7 → ℝ³} {q : Fin 3 → Fin 3 → ℝ}
@@ -748,44 +951,70 @@ theorem side_of {x : Fin 7 → ℝ³} {W : ℝ³} {j k : Fin 3} (side : ⟪W, ![
   rw [inner_sub_right] at h
   linarith only [h]
 
-theorem _root_.MinimalityExtra.locallyRupertForAViewAtAWrongSignAndAShapeInequality : LocallyRupertForAViewAtAWrongSignAndAShapeInequality := by
+theorem _root_.MinimalityExtra.locallyRupertForAViewAtAWrongSignAndASharpShapeInequality :
+    LocallyRupertForAViewAtAWrongSignAndASharpShapeInequality := by
   intro x q hF hq below i j k hij hjk hik F H M W hF' hH hM hW ij ji jk ki kj side V shape
   by_contra hN
   obtain ⟨G, S, le, geH, geM⟩ := signs hF hq below hij hjk hik hF' hH hM
   exact view_contra S hN hij hjk hik (le _ ij) (geH _ ji) (geH _ jk) (geM _ ki) (geM _ kj) W hW (side_of side)
-    (by rw [Q_sub_P, Q_sub_P]; exact V) (.inl shape)
+    (by rw [Q_sub_P, Q_sub_P]; exact V) shape
 
-theorem _root_.MinimalityExtra.locallyRupertForAShapeInequalityAtAWrongSign : LocallyRupertForAShapeInequalityAtAWrongSign := by
+theorem _root_.MinimalityExtra.locallyRupertForASharpShapeInequalityAtAWrongSign : LocallyRupertForASharpShapeInequalityAtAWrongSign := by
   intro x q hF hq below i j k hij hjk hik F H M W hF' hH hM hW ij ji jk ki kj side other shape
   by_contra hN
   obtain ⟨G, S, le, geH, geM⟩ := signs hF hq below hij hjk hik hF' hH hM
   rcases corner S hN (a := i) (o := j) (r := k) hij hik hjk (le _ ij) with V | V
-  · exact view_contra S hN hij hjk hik (le _ ij) (geH _ ji) (geH _ jk) (geM _ ki) (geM _ kj) W hW (side_of side) V (.inl shape)
+  · exact view_contra S hN hij hjk hik (le _ ij) (geH _ ji) (geH _ jk) (geM _ ki) (geM _ kj) W hW (side_of side) V shape
   · have e : TwoShears.Q x i - TwoShears.Q x k = ![x 3, x 4, x 5] i - ![x 3, x 4, x 5] k := by
       unfold TwoShears.Q; rw [sub_sub_sub_cancel_right]
     rw [Q_sub_P, e] at V
     exact not_lt.2 V other
+
+theorem _root_.MinimalityExtra.locallyRupertForAViewAtAWrongSignAndASharpShapeInequalityWithARow :
+    LocallyRupertForAViewAtAWrongSignAndASharpShapeInequalityWithARow := by
+  intro x q hF hq below i j k hij hjk hik F H M W hF' hH hM hW ij ji jk ki kj side V Hk c c0 cF cH shape
+  by_contra hN
+  obtain ⟨G, S, le, geH, geM⟩ := signs hF hq below hij hjk hik hF' hH hM
+  obtain ⟨n, ni, nj, nk⟩ : ∃ n : Fin 3 → ℝ³, n i = F ∧ n j = H ∧ n k = M :=
+    ⟨fun l => if l = i then F else if l = j then H else M, ite_eq_left rfl, by simp only [ite_eq_right hij.symm, ite_eq_left],
+      by simp only [ite_eq_right hik.symm, ite_eq_right hjk.symm]⟩
+  have all : ∀ l : Fin 3, l = i ∨ l = j ∨ l = k := by clear * - hij hjk hik; revert i j k; decide
+  have hn : ∀ l, IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (n l) := fun l => by
+    rcases all l with e | e | e <;> rw [e]
+    exacts [ni.symm ▸ hF', nj.symm ▸ hH, nk.symm ▸ hM]
+  have Fi : 0 < ⟪F, P x i⟫ := by
+    by_contra s
+    have := le _ (not_lt.1 s)
+    rw [S.one] at this
+    exact absurd this (not_le.2 one_pos)
+  have Fk : 0 < ⟪n i, P x k⟫ := ni.symm ▸ (mul_pos c0 Fi).trans_le cF
+  have N1 := rowsOfAQuadrilateralViewWithAFreeNumber x q hF hq below hN k i j hik.symm hij hjk.symm n hn Fk (nj.symm ▸ Hk) c c0.le
+    (ni.symm ▸ cF) (nj.symm ▸ cH)
+  exact view_contra_row S hN hij hjk hik (le _ ij) (geH _ ji) (geH _ jk) (geM _ ki) (geM _ kj) W hW (side_of side)
+    (by rw [Q_sub_P, Q_sub_P]; exact V) c0 (by rw [Q_sub_P]; exact N1) shape
 
 theorem _root_.MinimalityExtra.locallyRupertForAViewAtAWrongSignAndASmallCoordinate : LocallyRupertForAViewAtAWrongSignAndASmallCoordinate := by
   intro x q hF hq below i j k hij hjk hik F H M W hF' hH hM hW ij ji jk ki kj side V small
   by_contra hN
   obtain ⟨G, S, le, geH, geM⟩ := signs hF hq below hij hjk hik hF' hH hM
   exact view_contra S hN hij hjk hik (le _ ij) (geH _ ji) (geH _ jk) (geM _ ki) (geM _ kj) W hW (side_of side)
-    (by rw [Q_sub_P, Q_sub_P]; exact V) (.inr small)
+    (by rw [Q_sub_P, Q_sub_P]; exact V)
+    (sharp_of_small S hN hij hjk hik (le _ ij) (geH _ ji) (geH _ jk) (geM _ ki) (geM _ kj) W hW (side_of side) small)
 
 /-! ## The example -/
 
 /-- The solid of the example. -/
-noncomputable def shapeExample : Fin 7 → ℝ³ := ![!₂[-5, 3, -1], !₂[-5, 6, -6], !₂[5, 0, 4], !₂[-1/2, 6, -2], !₂[-7/4, 27/5, 0], !₂[-23/4, 147/20, -13/4], !₂[0, 0, 0]]
+noncomputable def shapeExample : Fin 7 → ℝ³ :=
+  ![!₂[0, 1, 0], !₂[0, 0, 2], !₂[1, 0, 0], !₂[19/20, 1/4, 7/4], !₂[9/10, 17/20, 9/10], !₂[3/8, 19/20, 7/5], !₂[0, 0, 0]]
 
 /-- Its coordinates `q`. -/
-noncomputable def shapeExampleq : Fin 3 → Fin 3 → ℝ := ![![1/10, 19/20, 19/20], ![4/5, 1/2, 19/20], ![19/20, 3/4, 11/20]]
+noncomputable def shapeExampleq : Fin 3 → Fin 3 → ℝ := ![![1/4, 7/8, 19/20], ![17/20, 9/20, 9/10], ![19/20, 7/10, 3/8]]
 
 /-- Its normals of the faces with one of `x 0`, `x 1`, `x 2`. -/
-noncomputable def shapeExampleG : Fin 3 → ℝ³ := ![!₂[-39/4, 105/16, 255/16], !₂[27/5, 123/8, -243/40], !₂[42/5, 37/2, 54/5]]
+noncomputable def shapeExampleG : Fin 3 → ℝ³ := ![!₂[44, 246, -3], !₂[70, 381, 647], !₂[505, 52, 7]]
 
 /-- Its normal of the face `x 3`, `x 4`, `x 5`. -/
-noncomputable def shapeExampleW : ℝ³ := !₂[39/20, 193/16, 387/80]
+noncomputable def shapeExampleW : ℝ³ := !₂[308, 377, 248]
 
 theorem shapeExample_normals (l : Fin 3) : IsOuterNormal shapeExample (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] l) (shapeExampleG l) := by
   intro i hi j
@@ -800,22 +1029,22 @@ theorem shapeExample_faces : ∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2,
   simp only [Finset.mem_insert, Finset.mem_singleton] at ht
   rcases ht with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl
 
-  · refine ⟨!₂[24, -10, -30], fun i hi j => ?_⟩
+  · refine ⟨!₂[0, -1, 0], fun i hi j => ?_⟩
+    fin_cases hi <;> fin_cases j <;> simp [shapeExample, PiLp.inner_apply, Fin.sum_univ_three]
+
+  · refine ⟨!₂[0, 0, -1], fun i hi j => ?_⟩
+    fin_cases hi <;> fin_cases j <;> simp [shapeExample, PiLp.inner_apply, Fin.sum_univ_three]
+
+  · refine ⟨!₂[-1, 0, 0], fun i hi j => ?_⟩
+    fin_cases hi <;> fin_cases j <;> simp [shapeExample, PiLp.inner_apply, Fin.sum_univ_three]
+
+  · refine ⟨!₂[10, -33, 5], fun i hi j => ?_⟩
     fin_cases hi <;> fin_cases j <;> simp [shapeExample, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
 
-  · refine ⟨!₂[-12, -15, 15], fun i hi j => ?_⟩
+  · refine ⟨!₂[6, 6, -5], fun i hi j => ?_⟩
     fin_cases hi <;> fin_cases j <;> simp [shapeExample, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
 
-  · refine ⟨!₂[-12, -25, -15], fun i hi j => ?_⟩
-    fin_cases hi <;> fin_cases j <;> simp [shapeExample, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
-
-  · refine ⟨!₂[24, -5, -27], fun i hi j => ?_⟩
-    fin_cases hi <;> fin_cases j <;> simp [shapeExample, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
-
-  · refine ⟨!₂[-15, 25/4, 135/4], fun i hi j => ?_⟩
-    fin_cases hi <;> fin_cases j <;> simp [shapeExample, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
-
-  · refine ⟨!₂[-15, -15/4, -9/4], fun i hi j => ?_⟩
+  · refine ⟨!₂[-52, 30, 15], fun i hi j => ?_⟩
     fin_cases hi <;> fin_cases j <;> simp [shapeExample, PiLp.inner_apply, Fin.sum_univ_three] <;> norm_num
 
   · exact ⟨_, shapeExample_normals 0⟩
@@ -836,32 +1065,41 @@ theorem shapeExample_entries (i l : Fin 3) (h : i ≠ l) : shapeExampleq i l < 1
   | exact absurd rfl h
   | (simp [shapeExampleq]; norm_num)
 
-/-- The left side of the shape inequality of the example is `5080 / 14801`, so the inequality holds. -/
-theorem shapeExample_shape : ShapeInequalityForTheViewAtAWrongSign shapeExampleq 0 1 2 := by
-  intro u v x p t g o Q β Z C hu hv hx hp ht hg ho hQ hβ hZ hC
-  simp [shapeExampleq] at hu hv hx hp ht hg ho hQ hβ hZ
-  norm_num at hu hv hx hp ht hg ho hQ hβ hZ
-  subst hC hu hv hx hp ht hg ho hQ hβ hZ
+/-- The left side of the sharp shape inequality of the example is `321877 / 436696`, so the inequality holds. -/
+theorem shapeExample_shape : SharpShapeInequalityForTheViewAtAWrongSign shapeExampleq 0 1 2 := by
+  intro u v p t g o Q α β δ s r C hu hv hp ht hg ho hQ hα hβ hδ hs hr hC
+  simp [shapeExampleq] at hu hv hp ht hg ho hQ hα hβ
+  norm_num at hu hv hp ht hg ho hQ hα hβ
+  subst hC hr hs hδ hu hv hp ht hg ho hQ hα hβ
   norm_num [min_def, max_def]
 
-/-- `ShapeInequalityForTwoViews` fails for the example. -/
-example : ¬ ShapeInequalityForTwoViews shapeExampleq 0 1 2 := by
-  intro h
-  have := h _ (fun _ => rfl)
-  simp [shapeExampleq, Fin.sum_univ_three] at this
-  norm_num at this
+/-- The sharp shape inequality with the row also holds for the example, with `c = 1 / 6`. -/
+theorem shapeExample_row : SharpShapeInequalityWithARowForTheViewAtAWrongSign shapeExampleq 0 1 2 (1 / 6) := by
+  intro u v p t g o Q α β δ s r C Ck Bk hu hv hp ht hg ho hQ hα hβ hδ hs hr hC hCk hBk
+  simp [shapeExampleq] at hu hv hp ht hg ho hQ hα hβ
+  norm_num at hu hv hp ht hg ho hQ hα hβ
+  subst hBk hCk hC hr hs hδ hu hv hp ht hg ho hQ hα hβ
+  norm_num [min_def, max_def]
 
-/-- All hypotheses of `LocallyRupertForAViewAtAWrongSignAndAShapeInequality` hold, with `i = 0`, `j = 1`, `k = 2`. -/
+/-- All hypotheses of `LocallyRupertForAViewAtAWrongSignAndASharpShapeInequalityWithARow` hold, with `i = 0`, `j = 1`, `k = 2`, `c = 1 / 6`. -/
 example : IsLocallyRupert (Finset.univ.image shapeExample) := by
-  refine locallyRupertForAViewAtAWrongSignAndAShapeInequality shapeExample shapeExampleq shapeExample_faces shapeExample_coordinates
+  refine locallyRupertForAViewAtAWrongSignAndASharpShapeInequalityWithARow shapeExample shapeExampleq shapeExample_faces
+    shapeExample_coordinates shapeExample_entries 0 1 2 (by decide) (by decide) (by decide) _ _ _ _ (shapeExample_normals 0)
+    (shapeExample_normals 1) (shapeExample_normals 2) shapeExample_far ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ (1 / 6) (by norm_num) ?_ ?_ shapeExample_row
+  all_goals simp [shapeExample, shapeExampleG, shapeExampleW, PiLp.inner_apply, Fin.sum_univ_three]
+  all_goals norm_num
+
+/-- All hypotheses of `LocallyRupertForAViewAtAWrongSignAndASharpShapeInequality` hold, with `i = 0`, `j = 1`, `k = 2`. -/
+example : IsLocallyRupert (Finset.univ.image shapeExample) := by
+  refine locallyRupertForAViewAtAWrongSignAndASharpShapeInequality shapeExample shapeExampleq shapeExample_faces shapeExample_coordinates
     shapeExample_entries 0 1 2 (by decide) (by decide) (by decide) _ _ _ _ (shapeExample_normals 0) (shapeExample_normals 1)
     (shapeExample_normals 2) shapeExample_far ?_ ?_ ?_ ?_ ?_ ?_ ?_ shapeExample_shape
   all_goals simp [shapeExample, shapeExampleG, shapeExampleW, PiLp.inner_apply, Fin.sum_univ_three]
   all_goals norm_num
 
-/-- They also satisfy the hypotheses of `LocallyRupertForAShapeInequalityAtAWrongSign`. -/
+/-- They also satisfy the hypotheses of `LocallyRupertForASharpShapeInequalityAtAWrongSign`. -/
 example : IsLocallyRupert (Finset.univ.image shapeExample) := by
-  refine locallyRupertForAShapeInequalityAtAWrongSign shapeExample shapeExampleq shapeExample_faces shapeExample_coordinates
+  refine locallyRupertForASharpShapeInequalityAtAWrongSign shapeExample shapeExampleq shapeExample_faces shapeExample_coordinates
     shapeExample_entries 0 1 2 (by decide) (by decide) (by decide) _ _ _ _ (shapeExample_normals 0) (shapeExample_normals 1)
     (shapeExample_normals 2) shapeExample_far ?_ ?_ ?_ ?_ ?_ ?_ ?_ shapeExample_shape
   all_goals simp [shapeExample, shapeExampleG, shapeExampleW, PiLp.inner_apply, Fin.sum_univ_three]
