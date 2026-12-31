@@ -567,6 +567,9 @@ public import MinimalityExtra.TricappedParallelFaceClosed
 public import MinimalityExtra.TwoWrongSignsFailedShapeTest
 public import MinimalityExtra.LargeEntryRowsToMinusASquare
 public import MinimalityExtra.TwoViewsWithAFreeNumber
+public import MinimalityExtra.RowsOfAQuadrilateralView
+public import MinimalityExtra.OneWrongSignTwoViews
+public import MinimalityExtra.OneWrongSignShapeBound
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -5844,3 +5847,45 @@ example : MinimalityExtra.LocallyRupertByAQuadrilateralViewWithAFreeNumber :=
   MinimalityExtra.locallyRupertByAQuadrilateralViewWithAFreeNumber
 /-- info: 'MinimalityExtra.locallyRupertByAQuadrilateralViewWithAFreeNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertByAQuadrilateralViewWithAFreeNumber
+
+-- `RowsOfAQuadrilateralViewWithAFreeNumber`.
+example : MinimalityExtra.RowsOfAQuadrilateralViewWithAFreeNumber :=
+  MinimalityExtra.rowsOfAQuadrilateralViewWithAFreeNumber
+/-- info: 'MinimalityExtra.rowsOfAQuadrilateralViewWithAFreeNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.rowsOfAQuadrilateralViewWithAFreeNumber
+
+-- `LocallyRupertByANegativeRowOfAQuadrilateralView`.
+example : MinimalityExtra.LocallyRupertByANegativeRowOfAQuadrilateralView :=
+  MinimalityExtra.locallyRupertByANegativeRowOfAQuadrilateralView
+/-- info: 'MinimalityExtra.locallyRupertByANegativeRowOfAQuadrilateralView' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertByANegativeRowOfAQuadrilateralView
+
+-- `LocallyRupertForTwoViewsAndAShapeInequality`.
+example : MinimalityExtra.LocallyRupertForTwoViewsAndAShapeInequality :=
+  MinimalityExtra.locallyRupertForTwoViewsAndAShapeInequality
+/-- info: 'MinimalityExtra.locallyRupertForTwoViewsAndAShapeInequality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForTwoViewsAndAShapeInequality
+
+-- `LocallyRupertForTwoViewsWithOneWrongSign`.
+example : MinimalityExtra.LocallyRupertForTwoViewsWithOneWrongSign :=
+  MinimalityExtra.locallyRupertForTwoViewsWithOneWrongSign
+/-- info: 'MinimalityExtra.locallyRupertForTwoViewsWithOneWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForTwoViewsWithOneWrongSign
+
+-- `LocallyRupertForAViewAtAWrongSignAndAShapeInequality`.
+example : MinimalityExtra.LocallyRupertForAViewAtAWrongSignAndAShapeInequality :=
+  MinimalityExtra.locallyRupertForAViewAtAWrongSignAndAShapeInequality
+/-- info: 'MinimalityExtra.locallyRupertForAViewAtAWrongSignAndAShapeInequality' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForAViewAtAWrongSignAndAShapeInequality
+
+-- `LocallyRupertForAShapeInequalityAtAWrongSign`.
+example : MinimalityExtra.LocallyRupertForAShapeInequalityAtAWrongSign :=
+  MinimalityExtra.locallyRupertForAShapeInequalityAtAWrongSign
+/-- info: 'MinimalityExtra.locallyRupertForAShapeInequalityAtAWrongSign' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForAShapeInequalityAtAWrongSign
+
+-- `LocallyRupertForAViewAtAWrongSignAndASmallCoordinate`.
+example : MinimalityExtra.LocallyRupertForAViewAtAWrongSignAndASmallCoordinate :=
+  MinimalityExtra.locallyRupertForAViewAtAWrongSignAndASmallCoordinate
+/-- info: 'MinimalityExtra.locallyRupertForAViewAtAWrongSignAndASmallCoordinate' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForAViewAtAWrongSignAndASmallCoordinate
