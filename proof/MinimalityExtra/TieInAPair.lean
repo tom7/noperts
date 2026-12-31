@@ -9,11 +9,12 @@ public import MinimalityExtra.ContactMirror
 `e i j = coef q c i j` is the coefficient of `A i` at `P j`, if the common point of the three planes `B j`, `B k`, `A i` is the origin. Here `e i j = 1 ≤ e j i`. Let `I, J, K = P i, P j, P k` and `b = e j i`, `u, v = e i k, e j k`, `p, q = e k i, e k j`.
 
 - `both_one`: for `b = 1` the solid is locally Rupert.
-- `tie_edge`: for `u ≤ 1`, `p ≤ 1` it is locally Rupert if the edge `V` from `K` to `A i` has a positive product with `K`. `edge_low`: for all `p`, except if `A j` is not higher than `A i` and `A k` in the view `V`.
+- `edge_low`: for `u ≤ 1`, if the edge `V` from `K` to `A i` has a positive product with `K`, then the solid is locally Rupert or `1 < p`.
 - `common_view`: for `1 < b` it has this positive product, or it is `Level`.
 - `other_edge`: the view along the edge from `K` to `A j`.
 - `cases_of_tie`: the solid is locally Rupert, or `Level`, or `TwoLarge`, or `Raised`.
-- `tie_of_cross`: it is locally Rupert if `p (1 - v) ≤ b (1 - q)` and one of `p`, `v` is at most `1`.
+
+The theorem that a tie in a pair is always locally Rupert is in `MinimalityExtra/TieInAPairClosed.lean`.
 -/
 
 @[expose] public section
@@ -174,17 +175,15 @@ theorem both_one (e2 : coef q c j i = 1) : IsLocallyRupert (tipAndTwoTriangles p
     · nlinarith [mul_le_mul_of_nonneg_left h q0.le, mul_pos (sub_pos.2 pq) (K.trans_le g4)]
     · nlinarith [mul_le_mul_of_nonneg_left h p0.le, mul_pos (sub_pos.2 pq) (K.trans_le f4)]
 
-/-- **The first case.** `A j` and `A k` have the same height in the view `K`, and the diagonal from `K` to `A k` is in front. -/
-structure Level (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) (i j k : Fin 3) : Prop where
+/-- **The first case.** The diagonal from `K` to `A k` is in front in the view `K`, and `e k j ≤ 1`. -/
+structure Level (q : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) (i j k : Fin 3) : Prop where
   front : 0 < cross q c i j k
   small : coef q c k j ≤ 1
-  level : ⟪(coef q c k i • fromApex p c i + coef q c k j • fromApex p c j) - (coef q c j i • fromApex p c i + coef q c j k • fromApex p c k), fromApex p c k⟫ = 0
-  le : coef q c k i * coef q c j k ≤ (1 - coef q c i k) * (coef q c k i - coef q c j i * (1 - coef q c k j))
 
 include hp S hij hjk hik e1 in
 /-- **The view `K`, if `1 < e j i`.** The edge from `K` to `A i` has a positive product with `K`, or the solid is `Level`. -/
 theorem common_view (e2 : 1 < coef q c j i) (hL : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) :
-    0 < ⟪fromApex p c k, fromApex p c j - (1 - coef q c i k) • fromApex p c k⟫ ∨ Level p q c i j k := by
+    0 < ⟪fromApex p c k, fromApex p c j - (1 - coef q c i k) • fromApex p c k⟫ ∨ Level q c i j k := by
   by_contra! H
   obtain ⟨H, H'⟩ := H
   have hs := sum_lt S hij hjk hik e1.ge
@@ -214,18 +213,15 @@ theorem common_view (e2 : 1 < coef q c j i) (hL : ¬ IsLocallyRupert (tipAndTwoT
         rw [pt3, pt5] at F
         simp only [nums, three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, e1, one_mul] at F
         exact F
-      · refine H' ⟨A, q1, ?_, level_row' G.b G.q K hZ low f1 (by linarith) g f4⟩
-        rw [inner_sub_left, inner_two, inner_two, g, sub_self]
+      · exact H' ⟨A, q1⟩
   · linarith
 
 /-! ## The edges from `K` to `A i` and to `A j` -/
 
-/-- **The third case.** `A k` is in front, `e k i` is large, and `A j` is not higher than its neighbors `A k` and `A i` in the view along the edge from `K` to `A i`. -/
-structure Raised (p : Fin 3 → ℝ³) (q : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) (i j k : Fin 3) : Prop where
+/-- **The third case.** The diagonal from `K` to `A k` is in front in the view `K`, and `e k i` is large. -/
+structure Raised (q : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) (i j k : Fin 3) : Prop where
   large : 1 < coef q c k i
   front : 0 < cross q c i j k
-  left : ⟪coef q c j i • fromApex p c i + coef q c j k • fromApex p c k, fromApex p c j - (1 - coef q c i k) • fromApex p c k⟫ ≤ ⟪coef q c k i • fromApex p c i + coef q c k j • fromApex p c j, fromApex p c j - (1 - coef q c i k) • fromApex p c k⟫
-  right : ⟪coef q c j i • fromApex p c i + coef q c j k • fromApex p c k, fromApex p c j - (1 - coef q c i k) • fromApex p c k⟫ ≤ ⟪fromApex p c j + coef q c i k • fromApex p c k, fromApex p c j - (1 - coef q c i k) • fromApex p c k⟫
 
 theorem far_large {N : Nums} (G : N.Good) (b1 : 1 ≤ N.b) (u1 : N.u ≤ 1) (f : Far N) : 1 < N.p := by
   unfold Far at f
@@ -233,11 +229,9 @@ theorem far_large {N : Nums} (G : N.Good) (b1 : 1 ≤ N.b) (u1 : N.u ≤ 1) (f :
   nlinarith [mul_nonneg (mul_pos G.a G.v).le (sub_nonneg.2 h), mul_nonneg (mul_nonneg (sub_nonneg.2 b1) (sub_nonneg.2 u1)) G.q.le]
 
 include hp S hij hjk hik e1 in
-/-- **The view along the edge `V` from `K` to `A i`.** If the solid is not locally Rupert, then `e k i` is large, and `A j` is not higher than `A k` and `A i`. -/
+/-- **The view along the edge `V` from `K` to `A i`.** If the solid is not locally Rupert, then `e k i` is large. -/
 theorem edge_low (e2 : 1 ≤ coef q c j i) (e3 : coef q c i k ≤ 1) (h : 0 < ⟪fromApex p c k, fromApex p c j - (1 - coef q c i k) • fromApex p c k⟫) (hL : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) :
-    1 < coef q c k i ∧
-    ⟪coef q c j i • fromApex p c i + coef q c j k • fromApex p c k, fromApex p c j - (1 - coef q c i k) • fromApex p c k⟫ ≤ ⟪coef q c k i • fromApex p c i + coef q c k j • fromApex p c j, fromApex p c j - (1 - coef q c i k) • fromApex p c k⟫ ∧
-    ⟪coef q c j i • fromApex p c i + coef q c j k • fromApex p c k, fromApex p c j - (1 - coef q c i k) • fromApex p c k⟫ ≤ ⟪fromApex p c j + coef q c i k • fromApex p c k, fromApex p c j - (1 - coef q c i k) • fromApex p c k⟫ := by
+    1 < coef q c k i := by
   have hs := sum_lt S hij hjk hik e1.ge
   have G := good S hs hij hjk hik
   have eV : vec (three p c i j k) (edge (nums q c i j k)) = fromApex p c j - (1 - coef q c i k) • fromApex p c k := by
@@ -245,18 +239,7 @@ theorem edge_low (e2 : 1 ≤ coef q c j i) (e3 : coef q c i k ≤ 1) (h : 0 < �
   have b0 : 0 < coef q c j i := one_pos.trans_le e2
   have E := edge_heights (t := 1) (three_det hp S.c_pos hs hij hjk hik) G e1.ge e2 e3 (fun h => hL (back S hs hij hjk hik h)) one_pos
     (by have := G.v; simp only [nums] at this ⊢; linarith) (.inl (by rw [eV]; exact h))
-  have far := far_large G e2 e3 E.1
-  rw [eV, pt3, pt4, pt5] at E
-  simp only [nums, three, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, e1, one_mul] at E
-  refine ⟨far, ?_, ?_⟩
-  · rw [inner_two, inner_two]; exact E.2.1
-  · rw [inner_two, inner_add_left, real_inner_smul_left]; exact E.2.2
-
-include hp S hij hjk hik e1 in
-/-- **A tie, if `e k i ≤ 1`.** The condition is the sign of one product. -/
-theorem tie_edge (e2 : 1 ≤ coef q c j i) (e3 : coef q c i k ≤ 1) (e5 : coef q c k i ≤ 1) (h : 0 < ⟪fromApex p c k, fromApex p c j - (1 - coef q c i k) • fromApex p c k⟫) : IsLocallyRupert (tipAndTwoTriangles p q) := by
-  by_contra hL
-  exact (edge_low hp S hij hjk hik e1 e2 e3 h hL).1.not_ge e5
+  exact far_large G e2 e3 E
 
 include hp S hij hjk hik e1 in
 /-- **The view along the edge from `K` to `A j`.** If `K` has the height of the origin in this view, a tilt toward the edge from `K` to `A i` decides. -/
@@ -276,7 +259,7 @@ theorem other_edge (e2 : 1 < coef q c j i) (e3 : coef q c i k ≤ 1) (e4 : coef 
     exact ⟨t, (sub_nonneg.2 e3).trans_lt h1, h1, (lt_div_iff₀ K).1 h2⟩
   have E := edge_heights (t := t) hD G e2.le e1.ge e4 (fun h => hL (back S hs hij.symm hik hjk h)) t0 (by simp only [nums, e1, mul_one]; exact t1)
     (by rw [eV]; exact h'.lt_or_eq.imp id fun h => ⟨h.symm, e2, t2⟩)
-  exact (far_large G e1.ge e4 E.1).not_ge e6
+  exact (far_large G e1.ge e4 E).not_ge e6
 
 /-! ## The three cases -/
 
@@ -286,16 +269,10 @@ structure TwoLarge (q : Fin 3 → Fin 3 → ℝ) (c : Fin 3 → ℝ) (i j k : Fi
   large' : 1 < coef q c j k
   small : coef q c k j < 1
 
-/-- In this case the diagonal from `P j` to `A j` is in front. -/
-theorem TwoLarge.back (S : Shape q n c) (hij : i ≠ j) (T : TwoLarge q c i j k) : cross q c i j k < 0 := by
-  have a := mul_pos (coef_pos S hij.symm) (sub_pos.2 T.small)
-  have b := mul_pos (one_pos.trans T.large) (sub_pos.2 T.large')
-  rw [cross]; linarith
-
 include hp S hij hjk hik e1 in
 /-- **The tie in a pair.** Suppose `e i j = 1 ≤ e j i`. The solid is locally Rupert, or `1 < e j i` and `e i k ≤ 1` and one of the three cases is true. -/
 theorem cases_of_tie (e2 : 1 ≤ coef q c j i) (hL : ¬ IsLocallyRupert (tipAndTwoTriangles p q)) :
-    1 < coef q c j i ∧ coef q c i k ≤ 1 ∧ (Level p q c i j k ∨ TwoLarge q c i j k ∨ Raised p q c i j k) := by
+    1 < coef q c j i ∧ coef q c i k ≤ 1 ∧ (Level q c i j k ∨ TwoLarge q c i j k ∨ Raised q c i j k) := by
   have u1 : coef q c i k ≤ 1 := by
     by_contra! u
     rcases le_or_gt (coef q c k i) 1 with a | a
@@ -307,7 +284,7 @@ theorem cases_of_tie (e2 : 1 ≤ coef q c j i) (hL : ¬ IsLocallyRupert (tipAndT
   swap
   · exact .inl h
   right
-  obtain ⟨p1, h1, h2⟩ := edge_low hp S hij hjk hik e1 e2 u1 h hL
+  have p1 := edge_low hp S hij hjk hik e1 e2 u1 h hL
   rcases lt_or_ge 1 (coef q c j k) with v1 | v1
   · left
     refine ⟨p1, v1, ?_⟩
@@ -317,7 +294,7 @@ theorem cases_of_tie (e2 : 1 ≤ coef q c j i) (hL : ¬ IsLocallyRupert (tipAndT
     · exact hL (every hp S hjk.symm hij.symm hik.symm q1.le v1.le p1.le (.inl q1.symm) u1 (.inr (by rw [← q1, sub_self, mul_zero]; exact mul_nonneg (by linarith) (by linarith)))).self
   · right
     rcases view_third hp S hij hjk hik e1 e2 hL with ⟨A, -⟩ | ⟨A, -, f, -⟩
-    · exact ⟨p1, A, h1, h2⟩
+    · exact ⟨p1, A⟩
     · exfalso
       refine hL (other_edge hp S hij hjk hik e1 b1 u1 v1 ?_ h ?_)
       · by_contra! q1
@@ -325,15 +302,6 @@ theorem cases_of_tie (e2 : 1 ≤ coef q c j i) (hL : ¬ IsLocallyRupert (tipAndT
         nlinarith [mul_nonneg (zero_le_one.trans p1.le) (sub_nonneg.2 v1), mul_pos (one_pos.trans b1) (sub_pos.2 q1)]
       · rw [inner_sub_right, real_inner_smul_right, real_inner_smul_right, real_inner_comm]
         linarith
-
-include hp S hij hjk hik e1 in
-/-- **A tie, for all lengths and angles**, if the diagonal from `K` to `A k` is not in front in the view `K`, and one of the entries `e k i`, `e j k` is at most `1`. -/
-theorem tie_of_cross (e2 : 1 ≤ coef q c j i) (h : cross q c i j k ≤ 0) (h' : coef q c k i ≤ 1 ∨ coef q c j k ≤ 1) : IsLocallyRupert (tipAndTwoTriangles p q) := by
-  by_contra hL
-  obtain ⟨-, -, L | T | R⟩ := cases_of_tie hp S hij hjk hik e1 e2 hL
-  · exact h.not_gt L.front
-  · exact h'.elim T.large.not_ge T.large'.not_ge
-  · exact h.not_gt R.front
 
 end Tie
 
@@ -352,7 +320,7 @@ theorem both_one_example {P : Fin 3 → ℝ³} (hP : LinearIndependent ℝ P) :
   · rw [e, r01]; rfl
   · rw [e, r10]; rfl
 
-/-! ## The statements for six points -/
+/-! ## Six points and a tip -/
 
 theorem sixPoints_from {P : Fin 3 → ℝ³} {c : Fin 3 → ℝ} (hs : ∑ m, c m ≠ 1) (l : Fin 3) : fromApex (fun l => P l - ∑ m, c m • P m) c l = P l := by
   have h : (1 - ∑ m, c m) ≠ 0 := sub_ne_zero.2 (Ne.symm hs)
@@ -367,52 +335,5 @@ theorem sixPoints_coef {b g c : Fin 3 → ℝ} (hs : ∑ m, c m ≠ 1) :
   have e := fun l m => coef_tipRows (b := b) (g := g) (c := c) hs l m
   simp only [e]
   exact rows_six
-
-theorem _root_.MinimalityExtra.sixVerticesWithATieInAPairAreLocallyRupert : SixVerticesWithATieInAPairAreLocallyRupert := by
-  intro P b g c hP h0 hcl hc hs e1 e2 h
-  obtain ⟨⟨r01, r02⟩, ⟨r12, r10⟩, r20, r21⟩ := sixPoints_coef (b := b) (g := g) hs.ne
-  have S := shape_of (faces (fun l => (h0 l).1) (fun l => (h0 l).2) hcl hc hs)
-  have hp := independent hP hs.ne
-  have d01 : (0 : Fin 3) ≠ 1 := by decide
-  have d12 : (1 : Fin 3) ≠ 2 := by decide
-  have d02 : (0 : Fin 3) ≠ 2 := by decide
-  have f1 := r01.trans e1
-  refine EdgeShadowRules.of_tip hs.ne ?_
-  rcases h with h | h | ⟨h, h'⟩ | ⟨h, h'⟩
-  · exact both_one hp S d01 d12 d02 f1 (r10.trans h)
-  · by_contra hL
-    have := (cases_of_tie hp S d01 d12 d02 f1 (r10.symm ▸ e2) hL).2.1
-    rw [r02] at this
-    exact h.not_ge this
-  · refine tie_of_cross hp S d01 d12 d02 f1 (r10.symm ▸ e2) ?_ ?_
-    · rw [cross, r20, r12, r10, r21]; linarith only [h]
-    · rw [r20, r12]; exact h'
-  · by_contra hL
-    have u := (cases_of_tie hp S d01 d12 d02 f1 (r10.symm ▸ e2) hL).2.1
-    refine hL (tie_edge hp S d01 d12 d02 f1 (r10.symm ▸ e2) u (r20.symm ▸ h) ?_)
-    rw [sixPoints_from hs.ne, sixPoints_from hs.ne, r02]; exact h'
-
-theorem _root_.MinimalityExtra.sixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases :
-    SixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases := by
-  intro P b g c hP h0 hcl hc hs e1 e2 hN
-  obtain ⟨⟨r01, r02⟩, ⟨r12, r10⟩, r20, r21⟩ := sixPoints_coef (b := b) (g := g) hs.ne
-  have S := shape_of (faces (fun l => (h0 l).1) (fun l => (h0 l).2) hcl hc hs)
-  obtain ⟨c1, c2, c3⟩ := cases_of_tie (i := 0) (j := 1) (k := 2) (independent hP hs.ne) S (by decide) (by decide) (by decide) (r01.trans e1) (r10.symm ▸ e2)
-    fun h => hN (EdgeShadowRules.of_tip hs.ne h)
-  rw [r10] at c1
-  rw [r02] at c2
-  refine ⟨c1, c2, ?_⟩
-  rcases c3 with L | T | R
-  · obtain ⟨a1, a2, a3, a4⟩ := L
-    simp only [cross, r02, r12, r10, r20, r21, sixPoints_from hs.ne] at a1 a2 a3 a4
-    exact .inl ⟨a1, a2, a3, a4⟩
-  · obtain ⟨a1, a2, a3⟩ := T
-    rw [r20] at a1
-    rw [r12] at a2
-    rw [r21] at a3
-    exact .inr (.inl ⟨a1, a2, a3⟩)
-  · obtain ⟨a1, a2, a3, a4⟩ := R
-    simp only [cross, r02, r12, r10, r20, r21, sixPoints_from hs.ne] at a1 a2 a3 a4
-    exact .inr (.inr ⟨a1, a2, a3, a4⟩)
 
 end MinimalityExtra.TiePair

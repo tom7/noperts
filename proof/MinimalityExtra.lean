@@ -17635,6 +17635,69 @@ def TricappedWithSmallFirstNumberAndFailedHubTestIsLocallyRupert : Prop :=
 
 end TricappedSmallFirstNumber
 
+section TricappedThreeCapRows
+
+/-! ## Tetrahedra with three caps: a test of six ratios -/
+
+/-- The test on the six ratios `s = d₂ / b₂₁`, `p = b₁₂ / d₁`, `q = b₁₃ / d₁`, `r = b₂₃ / d₂`, `t = d₃ / b₃₁`, `h = d₃ / b₃₂` of the numbers of the caps.
+For the edges `l, m` from the hub to the corners `1, 2` and `w` to the corner `3`, and `a = l - w`, `b = m - w`, the number `f` is one with `f (l·a) ≤ l·b`.
+The test holds, for each `f` allowed there, if the solid of
+`TricappedThatFailsTheRowsTestIsLocallyRupert` is not locally Rupert. -/
+def _root_.Minimality.CapRows.Test (f s p q r t h : ℝ) : Prop :=
+  let τ := t / h
+  let b0 := (p - s) / (1 - f * s)
+  let R0 := q + s * r + b0 * (1 - f * s * r)
+  let A0 := p + q + τ - t
+  let j := p * (1 - t) + τ * (1 - q)
+  let M := 1 + (1 - r) * τ
+  b0 / s ≤ R0 ∧ (A0 ≤ j * R0 / b0 ∨ A0 ≤ M * (R0 - b0 / s) + j / s)
+
+/-- **A shape test for a tetrahedron with three caps, for all lengths and angles.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and
+`6` on `013`, with the numbers of `IsCapWithNumbers`. Suppose `1 ≤ d₂`, `1 ≤ d₃`, `d₁ ≤ 1` or `1 < d₃`, and `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`. Let `f` be
+`1 - h = 1 - d₃ / b₃₂`, or, if `d₁ + d₃ - 1 < b₃₂`, the number `1 - (d₁ + d₃ - 1 - b₁₂) / (b₃₂ - b₁₂)` from the levels in the base plane. If
+`Minimality.CapRows.Test` fails for `f` and the six ratios, the solid is locally Rupert.
+
+For example, the numbers `d₁, b₁₂, b₁₃ = 41/40, 123/160, 1517/1600`, `d₂, b₂₁, b₂₃ = 41/40, 41/22, 533/800`, `d₃, b₃₁, b₃₂ = 21/20, 2, 7/4` qualify, with
+the second `f`.
+
+Why: If the solid is not locally Rupert, comparisons of heights in a few views are linear inequalities between scalar products of the edges at the hub. Two of
+these scalar products are free; taking the best values of them gives the test. -/
+def TricappedThatFailsTheRowsTestIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ f : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    1 ≤ d₂ → 1 ≤ d₃ → d₁ ≤ 1 ∨ 1 < d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ →
+    f = 1 - d₃ / b₃₂ ∨ (d₁ + d₃ - 1 < b₃₂ ∧ f = 1 - (d₁ + d₃ - 1 - b₁₂) / (b₃₂ - b₁₂)) →
+    ¬ Minimality.CapRows.Test f (d₂ / b₂₁) (b₁₂ / d₁) (b₁₃ / d₁) (b₂₃ / d₂) (d₃ / b₃₁) (d₃ / b₃₂) →
+    IsLocallyRupert (Finset.univ.image x)
+
+end TricappedThreeCapRows
+
+section TwoOutlinesAtAnEdge
+
+open scoped RealInnerProductSpace
+
+/-! ## An edge at which two quadrilateral outlines cross in two orders -/
+
+/-- **The diagonals swap at an edge.** Take a finite solid and an edge direction `m = x v2 - x v1`. Suppose that next to the view `m` there are views with the
+outline `A`, `v1`, `C`, `B` and views with the outline `A`, `v2`, `C`, `B` (`m` is in the closure of each of the two sets of views). Along `m` the corners `v1` and
+`v2` fall on one point of the screen. Suppose that a point of the diagonal `A C` minus a point of the diagonal `B v1` is `l • m` with `0 < l < t`, where `t` is the
+weight of `v1` in the second point; then the two outlines have their diagonals in the two orders. If the solid is not locally Rupert, then `A`, `B` and `C` have
+the same height in the direction `m`, that is, the edge is perpendicular to the plane through these three points.
+
+It is not claimed that any solid which is not locally Rupert meets these hypotheses.
+
+Why: A quadrilateral view is unimodal unless the diagonal in front has both of its ends at least as high as the other two corners. The two orders give opposite
+inequalities between the same heights. -/
+def AnEdgeWhereTheDiagonalsSwapIsPerpendicularToThreeCornersOrTheSolidIsLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (A B C v1 v2 : Fin n), Function.Injective ![A, v1, C, B] → Function.Injective ![A, v2, C, B] →
+    x v2 - x v1 ∈ closure {u | HasOutline x u ![A, v1, C, B]} → x v2 - x v1 ∈ closure {u | HasOutline x u ![A, v2, C, B]} →
+    ∀ s t l : ℝ, 0 ≤ s → s ≤ 1 → t ≤ 1 → 0 < l → l < t → (1 - s) • x A + s • x C - ((1 - t) • x B + t • x v1) = l • (x v2 - x v1) →
+    ¬ IsLocallyRupert (Finset.univ.image x) → ⟪x A, x v2 - x v1⟫ = ⟪x B, x v2 - x v1⟫ ∧ ⟪x C, x v2 - x v1⟫ = ⟪x B, x v2 - x v1⟫
+
+end TwoOutlinesAtAnEdge
+
 section RightAngledSolidNearTheSeptopert
 
 /-- **Opposite tilts with a shift.** The solid, the two screens and the copy with the axes permuted by `π` are as in `RightAngledSolidIsRupertByOppositeTiltsWithTheTipsTogether`, but the tips do not have to be together: the
@@ -19133,53 +19196,24 @@ open scoped RealInnerProductSpace
 
 The six points are `P l` and `A l = b l • P (l + 1) + g l • P (l + 2)`, with indices modulo `3`, and the tip is `∑ l, c l • P l`. The origin is the common point of the three planes. The entries are the coefficients of the `A l`: `b 0` is the one of `A 0` at `P 1`, and `g 1`, the mirror entry, is the one of `A 1` at `P 0`. -/
 
-/-- **The first case of a tie: two equal heights.** The diagonal from `P 2` to `A 2` is in front in the direction of `P 2`, `g 2 ≤ 1`, the points `A 1` and `A 2` have the same height in this direction, and one inequality between the entries holds. -/
-structure TieWithEqualHeights (P : Fin 3 → ℝ³) (b g : Fin 3 → ℝ) : Prop where
-  front : 0 < b 2 * (1 - b 1) - g 1 * (1 - g 2)
-  small : g 2 ≤ 1
-  level : ⟪(b 2 • P 0 + g 2 • P 1) - (g 1 • P 0 + b 1 • P 2), P 2⟫ = 0
-  le : b 2 * b 1 ≤ (1 - g 0) * (b 2 - g 1 * (1 - g 2))
+/-- **A tie in a pair of entries.** The entries `b l`, the coefficient of `A l` at `P (l + 1)`, and `g (l + 1)`, the coefficient of `A (l + 1)` at `P l`, are in
+mirror positions. If one of the two is `1` and the other is at least `1`, the solid is locally Rupert, for all lengths and angles. As `l` runs over the three
+labels, this covers every tie `1 = e ≤ e'` in a pair of mirror entries, in both orders.
 
-/-- **The second case of a tie: two more large entries.** -/
-structure TieWithTwoMoreLargeEntries (b g : Fin 3 → ℝ) : Prop where
-  large : 1 < b 2
-  large' : 1 < b 1
-  small : g 2 < 1
+The hypotheses hold for `b = (1, 3/4, 5/4)`, `g = (1/2, 5/4, 1)`, `c = (1/4, 1/4, 1/4)` and `l = 0`.
 
-/-- **The third case of a tie: a low point.** `b 2` is larger than `1`, the diagonal from `P 2` to `A 2` is in front in the direction of `P 2`, and along the edge from `P 2` to `A 0` the point `A 1` is not higher than its neighbors `A 2` and `P 1 + g 0 • P 2`. -/
-structure TieWithALowPoint (P : Fin 3 → ℝ³) (b g : Fin 3 → ℝ) : Prop where
-  large : 1 < b 2
-  front : 0 < b 2 * (1 - b 1) - g 1 * (1 - g 2)
-  left : ⟪g 1 • P 0 + b 1 • P 2, P 1 - (1 - g 0) • P 2⟫ ≤ ⟪b 2 • P 0 + g 2 • P 1, P 1 - (1 - g 0) • P 2⟫
-  right : ⟪g 1 • P 0 + b 1 • P 2, P 1 - (1 - g 0) • P 2⟫ ≤ ⟪P 1 + g 0 • P 2, P 1 - (1 - g 0) • P 2⟫
-
-/-- **A tie in a pair of entries.** The entry `b 0` is `1` and its mirror entry `g 1` is at least `1`. The solid is locally Rupert, for all lengths and angles, if `g 1 = 1`, or `1 < g 0`, or if `b 2 * (1 - b 1) ≤ g 1 * (1 - g 2)` and one of `b 2`, `b 1` is at most `1`, or if `b 2 ≤ 1` and the edge `P 1 - (1 - g 0) • P 2` has a positive product with `P 2`.
-
-Examples are `b = (1, 3/4, 3/4)`, `g = (3/4, 1, 3/4)` (`g 1 = 1`), and `b = (1, 1, 3/4)`, `g = (1/2, 2, 3/4)` (the third condition), both with `c = (1/4, 1/4, 1/4)`. For the second `b`, `g` and `P 0 = (1, 0, 0)`, `P 1 = (0, 1, 1)`, `P 2 = (0, 0, 1)` the fourth condition holds too.
-
-Why: Suppose that the solid is not locally Rupert. For two entries `1`, look from `P 2` along the common point, with one of two opposite tilts. Otherwise look along the edges from `P 2` to `A 0` and to `A 1`: next to these directions the outline is known, and the view is unimodal unless one of the three cases of the next statement holds. -/
+Why: Suppose that the solid is not locally Rupert. Put the origin at the common point of the three planes, and let `I`, `J`, `K` be the three points `P`, so
+that the entry `1` is that of the point above `J` and `K`. A few views along edges and at `K` give a contradiction except when the edge from `K` to that point
+has no positive product with `K`. Then look along `K`: a motion moves the corners of the shadow inward. If one further entry is `1`, two chords are parallel,
+and the theorem on touching chords applies. -/
 def SixVerticesWithATieInAPairAreLocallyRupert : Prop :=
   ∀ (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) →
     (∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) <
       b (l + 1) * g (l + 2)) →
     (∀ l, 0 < c l) → ∑ l, c l < 1 →
-    b 0 = 1 → 1 ≤ g 1 →
-    g 1 = 1 ∨ 1 < g 0 ∨ (b 2 * (1 - b 1) ≤ g 1 * (1 - g 2) ∧ (b 2 ≤ 1 ∨ b 1 ≤ 1)) ∨ (b 2 ≤ 1 ∧ 0 < ⟪P 2, P 1 - (1 - g 0) • P 2⟫) →
+    ∀ l, b l = 1 ∧ 1 ≤ g (l + 1) ∨ g (l + 1) = 1 ∧ 1 ≤ b l →
     IsLocallyRupert (Finset.univ.image P ∪
       Finset.univ.image (fun l => b l • P (l + 1) + g l • P (l + 2)) ∪ {∑ l, c l • P l})
-
-/-- **What is left of a tie in a pair of entries.** If the solid of `SixVerticesWithATieInAPairAreLocallyRupert` is not locally Rupert, then `1 < g 1`, `g 0 ≤ 1`, and one of three cases holds. It is not claimed that any of these cases occurs.
-
-The hypotheses on the numbers hold for `b = (1, 59/20, 59/20)`, `g = (4/5, 29/10, 3/20)`, `c = (1/4, 1/4, 1/4)`, which are in the second case. -/
-def SixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases : Prop :=
-  ∀ (P : Fin 3 → ℝ³) (b g c : Fin 3 → ℝ), LinearIndependent ℝ P → (∀ l, 0 < b l ∧ 0 < g l) →
-    (∀ l, b l * b (l + 1) * (1 - b (l + 2)) + g l * g (l + 2) * (1 - g (l + 1)) <
-      b (l + 1) * g (l + 2)) →
-    (∀ l, 0 < c l) → ∑ l, c l < 1 →
-    b 0 = 1 → 1 ≤ g 1 →
-    ¬ IsLocallyRupert (Finset.univ.image P ∪
-      Finset.univ.image (fun l => b l • P (l + 1) + g l • P (l + 2)) ∪ {∑ l, c l • P l}) →
-    1 < g 1 ∧ g 0 ≤ 1 ∧ (TieWithEqualHeights P b g ∨ TieWithTwoMoreLargeEntries b g ∨ TieWithALowPoint P b g)
 
 end TieInAPair
 

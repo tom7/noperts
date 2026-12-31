@@ -7,7 +7,7 @@ public import MinimalityExtra.TieInAPairViews
 
 The seven points are those of `TieInAPairViews.lean`. The solid is not locally Rupert, so no view is unimodal.
 
-- `front`, `front_five`, `front_large`: the heights in the view `K` for `a = 1`. `no_top`, `level_row'`: the contradictions, without geometry.
+- `front`, `front_five`, `front_large`: the heights in the view `K` for `a = 1`. `no_top`: the contradiction, without geometry.
 - `edge_heights`: the view along the edge from `K` to `X = a J + u K`.
 -/
 
@@ -227,25 +227,6 @@ theorem no_top (hb : 0 < b) (hp : 0 < p) (hq : 0 < q) (hk : 0 < k) (hZ : b * (1 
     nlinarith [mul_nonneg (mul_pos hb j3).le (sub_nonneg.2 h), mul_nonneg R0 (sub_pos.2 hZ).le]
   nlinarith [mul_pos j2 (sub_pos.2 j4), mul_pos j1 (sub_pos.2 hZ)]
 
-/-- `Y` and `Z` have the same height. -/
-theorem level_row' (hb : 0 < b) (hq : 0 < q) (hk : 0 < k) (hZ : b * (1 - q) < p) (low : p * (1 - v) + q * (1 - u) * b < b) (hY : b * x + v * k ≤ k) (hX : y + u * k ≤ k) (zy : b * x + v * k = p * x + q * y) (zj : y ≤ p * x + q * y) :
-    p * v ≤ (1 - u) * (p - b * (1 - q)) := by
-  obtain ⟨R, hR⟩ : ∃ R, R = (1 - v) * k - b * x := ⟨_, rfl⟩
-  obtain ⟨s, hs⟩ : ∃ s, s = (1 - u) * k - y := ⟨_, rfl⟩
-  have R0 : 0 ≤ R := by linarith
-  have s0 : 0 ≤ s := by linarith
-  have L := mul_lt_mul_of_pos_right low hk
-  have e : b * (p * x + q * y) = k * (p * (1 - v) + q * (1 - u) * b) - p * R - b * q * s := by rw [hR, hs]; ring
-  have e' : b * (p * x + q * y) = b * k - b * R := by rw [← zy, hR]; ring
-  have i2 : b * q * s < (b - p) * R := by nlinarith
-  have j2 : 0 < b - p := by
-    by_contra! h
-    nlinarith [mul_nonneg (mul_pos hb hq).le s0, mul_nonneg (neg_nonneg.2 h) R0]
-  have r1 : R ≤ u * k + s := by linarith
-  have := mul_le_mul_of_nonneg_left r1 j2.le
-  refine le_of_mul_le_mul_right ?_ hk
-  nlinarith [mul_nonneg s0 (sub_pos.2 hZ).le]
-
 end Numbers
 
 /-! ## The edge from `K` to `X` -/
@@ -257,10 +238,10 @@ theorem exists_ne {lo hi m n : ℝ} (h : lo < hi) (hm : 0 < m) : ∃ ρ, lo < ρ
     linarith
   · exact ⟨hi, h, le_rfl, k⟩
 
-/-- **The view along the edge from `K` to `X`.** If the solid is not locally Rupert, then `Z` is a corner of the outline, and `Y` is lower than its two neighbors. If `K` has the same height as the origin, a tilt decides. -/
+/-- **The view along the edge from `K` to `X`.** If the solid is not locally Rupert, then `Far N` holds. If `K` has the same height as the origin, a tilt decides. -/
 theorem edge_heights (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (G : N.Good) (a1 : 1 ≤ N.a) (b1 : 1 ≤ N.b) (u1 : N.u ≤ 1) (hL : ¬ IsLocallyRupert (univ.image (pt N P))) {t : ℝ} (t0 : 0 < t) (t1 : 1 - N.v < t * N.b)
     (hK : 0 < ⟪P 2, vec P (edge N)⟫ ∨ ⟪P 2, vec P (edge N)⟫ = 0 ∧ 1 < N.a ∧ t * ⟪P 2, P 2⟫ < ⟪P 2, P 0⟫) :
-    Far N ∧ ⟪pt N P 4, vec P (edge N)⟫ ≤ ⟪pt N P 5, vec P (edge N)⟫ ∧ ⟪pt N P 4, vec P (edge N)⟫ ≤ ⟪pt N P 3, vec P (edge N)⟫ := by
+    Far N := by
   have G' := G
   obtain ⟨a, b, u, v, p, q, c1, c2, c3, sum, pq, low⟩ := G
   have w := sub_nonneg.2 u1
@@ -285,7 +266,7 @@ theorem edge_heights (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (G : N.Good) (a1 : 1 �
     have := real_inner_self_pos.2 (vec_ne hD ne)
     rw [inner_vec, ← hV] at this
     simpa [edge] using this
-  rw [← hV] at hK ⊢
+  rw [← hV] at hK
   have g2 : 0 ≤ ⟪P 2, V⟫ := hK.elim le_of_lt fun h => h.1.ge
   have g1 : 0 < ⟪P 1, V⟫ := pos_of_mul_pos_right (a := N.a) (by nlinarith [mul_nonneg w g2]) a.le
   have h13 : ⟪pt N P 1, V⟫ < ⟪pt N P 3, V⟫ := by
@@ -315,13 +296,6 @@ theorem edge_heights (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (G : N.Good) (a1 : 1 �
         refine lt_ev' ?_ ?_ <;> rw [pt0, pt4, e']
         · rw [k]; ring
         · nlinarith [mul_pos v dk]
-  have h05 : Far N → 0 ≤ ⟪P 0, V⟫ → ⟪pt N P 0, V⟫ < ⟪pt N P 5, V⟫ := fun f h => by
-    unfold Far at f
-    have p1 : 0 < N.p - 1 := by
-      by_contra! h'
-      nlinarith [mul_nonneg (mul_pos a v).le (neg_nonneg.2 h'), mul_nonneg (mul_nonneg (sub_nonneg.2 b1) w) q.le]
-    rw [pt0, pt5]
-    nlinarith [mul_nonneg p1.le h, mul_pos q g1]
   have h6 : TipOut N ρ → ⟪pt N P 6, V⟫ < ⟪pt N P 0, V⟫ ∨ ⟪pt N P 6, V⟫ < ⟪pt N P 1, V⟫ := fun t => by
     have t' : 0 ≤ (1 - N.u) * (1 - N.c₁ - N.c₂) - N.a * N.c₃ := t.elim le_of_lt fun h => h.1.ge
     by_contra! k
@@ -334,64 +308,28 @@ theorem edge_heights (hD : det3 (P 0) (P 1) (P 2) ≠ 0) (G : N.Good) (a1 : 1 �
   have OL {k : ℕ} {c : Fin (k + 1) → Fin 7} (h : ∀ i, Side N (edge N) (tilt ρ) (c i) (c (i + 1))) : ∀ᶠ τ : ℝ in 𝓝[>] 0, HasOutline (pt N P) (V + τ • D) c := by
     rw [hV, hD']; exact outline_ev hD ne h
   have E13 := lt_ev D h13
-  by_contra hF
-  rw [not_and, not_and_or, not_le, not_le] at hF
-  by_cases f : Far N
-  · have s45 := side_45 (ρ := ρ) G' a1 b1 u1 f
-    have s50 := side_50 G' b1 u1 ρ0 f
-    have hF := hF f
-    have E0 : ∀ᶠ τ : ℝ in 𝓝[>] 0, (⟪pt N P 0, V + τ • D⟫ < ⟪pt N P 1, V + τ • D⟫ ∧ ⟪pt N P 0, V + τ • D⟫ < ⟪pt N P 6, V + τ • D⟫) ∨ ⟪pt N P 0, V + τ • D⟫ < ⟪pt N P 5, V + τ • D⟫ := by
-      rcases le_or_gt ⟪P 0, V⟫ 0 with h | h
-      · filter_upwards [lt_ev D (h0 h).1, lt_ev D (h0 h).2] with τ a b using .inl ⟨a, b⟩
-      · filter_upwards [lt_ev D (h05 f h.le)] with τ a using .inr a
-    rcases tip with t | t
-    · have o := OL (c := ![0, 1, 3, 4, 5]) fun i => by
-        fin_cases i
-        exacts [side_01 G' a1 b1 u1 ρ0 t, s13, s34, s45, s50]
-      rcases hF with hF | hF
-      · obtain ⟨τ, ⟨⟨o, e1⟩, e0⟩, e2⟩ := (((o.and E13).and E0).and (lt_ev D hF)).exists
-        refine hL (locallyRupert_of_outline (by norm_num) (by decide) o 2 fun i j1 j2 => ?_)
-        fin_cases i
-        exacts [e0.symm.imp id fun h => h.1, .inr e1, absurd rfl j1, absurd rfl j2, .inl e2]
-      · obtain ⟨τ, ⟨⟨o, e1⟩, e0⟩, e2⟩ := (((o.and E13).and E0).and (lt_ev D hF)).exists
-        refine hL (locallyRupert_of_outline (by norm_num) (by decide) o 3 fun i j1 j2 => ?_)
-        fin_cases i
-        exacts [e0.symm.imp id fun h => h.1, .inr e1, .inr e2, absurd rfl j1, absurd rfl j2]
-    · have o := OL (c := ![0, 6, 1, 3, 4, 5]) fun i => by
-        fin_cases i
-        exacts [side_06 G' a1 b1 u1 t, side_61 G' a1 b1 u1 t, s13, s34, s45, s50]
-      have E6 : ∀ᶠ τ : ℝ in 𝓝[>] 0, ⟪pt N P 6, V + τ • D⟫ < ⟪pt N P 0, V + τ • D⟫ ∨ ⟪pt N P 6, V + τ • D⟫ < ⟪pt N P 1, V + τ • D⟫ :=
-        (h6 t).elim (fun h => (lt_ev D h).mono fun _ => .inl) fun h => (lt_ev D h).mono fun _ => .inr
-      rcases hF with hF | hF
-      · obtain ⟨τ, ⟨⟨⟨o, e1⟩, e0⟩, e2⟩, e6⟩ := ((((o.and E13).and E0).and (lt_ev D hF)).and E6).exists
-        refine hL (locallyRupert_of_outline (by norm_num) (by decide) o 3 fun i j1 j2 => ?_)
-        fin_cases i
-        exacts [e0.symm.imp id fun h => h.2, e6, .inr e1, absurd rfl j1, absurd rfl j2, .inl e2]
-      · obtain ⟨τ, ⟨⟨⟨o, e1⟩, e0⟩, e2⟩, e6⟩ := ((((o.and E13).and E0).and (lt_ev D hF)).and E6).exists
-        refine hL (locallyRupert_of_outline (by norm_num) (by decide) o 4 fun i j1 j2 => ?_)
-        fin_cases i
-        exacts [e0.symm.imp id fun h => h.2, e6, .inr e1, .inr e2, absurd rfl j1, absurd rfl j2]
-  · have s40 := side_40 G' b1 u1 ρ0 f
-    have E0 : ∀ᶠ τ : ℝ in 𝓝[>] 0, (⟪pt N P 0, V + τ • D⟫ < ⟪pt N P 1, V + τ • D⟫ ∧ ⟪pt N P 0, V + τ • D⟫ < ⟪pt N P 6, V + τ • D⟫) ∨ ⟪pt N P 0, V + τ • D⟫ < ⟪pt N P 4, V + τ • D⟫ := by
-      rcases le_or_gt ⟪P 0, V⟫ 0 with h | h
-      · filter_upwards [lt_ev D (h0 h).1, lt_ev D (h0 h).2] with τ a b using .inl ⟨a, b⟩
-      · filter_upwards [h04 h] with τ a using .inr a
-    rcases tip with t | t
-    · have o := OL (c := ![0, 1, 3, 4]) fun i => by
-        fin_cases i
-        exacts [side_01 G' a1 b1 u1 ρ0 t, s13, s34, s40]
-      obtain ⟨τ, ⟨o, e1⟩, e0⟩ := ((o.and E13).and E0).exists
-      refine hL (locallyRupert_of_outline (by norm_num) (by decide) o 2 fun i j1 j2 => ?_)
+  by_contra f
+  have s40 := side_40 G' b1 u1 ρ0 f
+  have E0 : ∀ᶠ τ : ℝ in 𝓝[>] 0, (⟪pt N P 0, V + τ • D⟫ < ⟪pt N P 1, V + τ • D⟫ ∧ ⟪pt N P 0, V + τ • D⟫ < ⟪pt N P 6, V + τ • D⟫) ∨ ⟪pt N P 0, V + τ • D⟫ < ⟪pt N P 4, V + τ • D⟫ := by
+    rcases le_or_gt ⟪P 0, V⟫ 0 with h | h
+    · filter_upwards [lt_ev D (h0 h).1, lt_ev D (h0 h).2] with τ a b using .inl ⟨a, b⟩
+    · filter_upwards [h04 h] with τ a using .inr a
+  rcases tip with t | t
+  · have o := OL (c := ![0, 1, 3, 4]) fun i => by
       fin_cases i
-      exacts [e0.symm.imp id fun h => h.1, .inr e1, absurd rfl j1, absurd rfl j2]
-    · have o := OL (c := ![0, 6, 1, 3, 4]) fun i => by
-        fin_cases i
-        exacts [side_06 G' a1 b1 u1 t, side_61 G' a1 b1 u1 t, s13, s34, s40]
-      have E6 : ∀ᶠ τ : ℝ in 𝓝[>] 0, ⟪pt N P 6, V + τ • D⟫ < ⟪pt N P 0, V + τ • D⟫ ∨ ⟪pt N P 6, V + τ • D⟫ < ⟪pt N P 1, V + τ • D⟫ :=
-        (h6 t).elim (fun h => (lt_ev D h).mono fun _ => .inl) fun h => (lt_ev D h).mono fun _ => .inr
-      obtain ⟨τ, ⟨⟨o, e1⟩, e0⟩, e6⟩ := (((o.and E13).and E0).and E6).exists
-      refine hL (locallyRupert_of_outline (by norm_num) (by decide) o 3 fun i j1 j2 => ?_)
+      exacts [side_01 G' a1 b1 u1 ρ0 t, s13, s34, s40]
+    obtain ⟨τ, ⟨o, e1⟩, e0⟩ := ((o.and E13).and E0).exists
+    refine hL (locallyRupert_of_outline (by norm_num) (by decide) o 2 fun i j1 j2 => ?_)
+    fin_cases i
+    exacts [e0.symm.imp id fun h => h.1, .inr e1, absurd rfl j1, absurd rfl j2]
+  · have o := OL (c := ![0, 6, 1, 3, 4]) fun i => by
       fin_cases i
-      exacts [e0.symm.imp id fun h => h.2, e6, .inr e1, absurd rfl j1, absurd rfl j2]
+      exacts [side_06 G' a1 b1 u1 t, side_61 G' a1 b1 u1 t, s13, s34, s40]
+    have E6 : ∀ᶠ τ : ℝ in 𝓝[>] 0, ⟪pt N P 6, V + τ • D⟫ < ⟪pt N P 0, V + τ • D⟫ ∨ ⟪pt N P 6, V + τ • D⟫ < ⟪pt N P 1, V + τ • D⟫ :=
+      (h6 t).elim (fun h => (lt_ev D h).mono fun _ => .inl) fun h => (lt_ev D h).mono fun _ => .inr
+    obtain ⟨τ, ⟨⟨o, e1⟩, e0⟩, e6⟩ := (((o.and E13).and E0).and E6).exists
+    refine hL (locallyRupert_of_outline (by norm_num) (by decide) o 3 fun i j1 j2 => ?_)
+    fin_cases i
+    exacts [e0.symm.imp id fun h => h.2, e6, .inr e1, absurd rfl j1, absurd rfl j2]
 
 end MinimalityExtra.TiePair

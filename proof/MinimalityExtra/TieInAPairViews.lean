@@ -266,64 +266,6 @@ theorem side_61 (t : TipOut N ρ) : Side N (edge N) (tilt ρ) 6 1 := by
   · left; simp [cdet, Nums.e, edge]; nlinarith [mul_pos (mul_pos c1 m) (sub_pos.2 pq), mul_nonneg p.le t']
   · exact absurd rfl s1
 
-include G a1 b1 u1 in
-/-- The side from `Y` to `Z`, if `Z` is a corner. -/
-theorem side_45 (f : Far N) : Side N (edge N) (tilt ρ) 4 5 := by
-  obtain ⟨a, b, u, v, p, q, c1, c2, c3, sum, pq, low⟩ := G
-  have w := sub_nonneg.2 u1
-  have b' := sub_nonneg.2 b1
-  have k : 0 < N.a - (1 - N.u) := by linarith
-  unfold Far at f
-  have hC : 0 < N.a * N.p * N.v - (1 - N.u) * N.b * N.q := by
-    rcases le_total N.p N.b with h | h
-    · have p1 : 0 < N.p - 1 := by
-        by_contra! h'
-        nlinarith [mul_nonneg (mul_pos a v).le (neg_nonneg.2 h'), mul_nonneg (mul_nonneg b' w) q.le]
-      have : 0 < (N.p - 1) * (N.a * N.v - (1 - N.u) * N.q) := by nlinarith [mul_nonneg (mul_nonneg w q.le) (sub_nonneg.2 h)]
-      nlinarith [pos_of_mul_pos_right this p1.le]
-    · nlinarith [mul_nonneg a.le (sub_nonneg.2 h)]
-  have hJ : 0 < N.a * N.p * N.v - (1 - N.u) * (N.p - N.b * (1 - N.q)) := by
-    rcases le_total N.p N.b with h | h
-    · nlinarith [mul_nonneg w (sub_nonneg.2 h)]
-    · nlinarith [mul_nonneg k.le (sub_nonneg.2 h)]
-  have hK : 0 < N.a * N.b - N.p * (1 - N.v) * N.a - N.q * (1 - N.u) * N.b := by linarith
-  intro s s1 s2
-  fin_cases s
-  · left; simp [cdet, Nums.e, edge]; nlinarith
-  · left; simp [cdet, Nums.e, edge]; nlinarith
-  · left; simp [cdet, Nums.e, edge]; nlinarith
-  · left; simp [cdet, Nums.e, edge]; nlinarith
-  · exact absurd rfl s1
-  · exact absurd rfl s2
-  · left; simp [cdet, Nums.e, edge]
-    nlinarith [mul_pos c1 f, mul_pos c2 hJ, mul_pos c3 hK, mul_pos (sub_pos.2 sum) hC]
-
-include G b1 u1 ρ0 in
-/-- The side from `Z` to `I`, if `Z` is a corner. -/
-theorem side_50 (f : Far N) : Side N (edge N) (tilt ρ) 5 0 := by
-  obtain ⟨a, b, u, v, p, q, c1, c2, c3, sum, pq, low⟩ := G
-  have w := sub_nonneg.2 u1
-  have b' := sub_nonneg.2 b1
-  unfold Far at f
-  have p1 : 0 < N.p - 1 := by
-    by_contra! h'
-    nlinarith [mul_nonneg (mul_pos a v).le (neg_nonneg.2 h'), mul_nonneg (mul_nonneg b' w) q.le]
-  have mq := mul_nonneg w q.le
-  intro s s1 s2
-  fin_cases s
-  · exact absurd rfl s2
-  · rcases w.lt_or_eq with h | h
-    · left; simp [cdet, Nums.e, edge]; nlinarith [mul_pos h (sub_pos.2 pq)]
-    · have h : N.u = 1 := by linarith
-      right; constructor <;> simp [cdet, Nums.e, edge, tilt, h]
-      nlinarith [mul_pos ρ0 (sub_pos.2 pq)]
-  · left; simp [cdet, Nums.e, edge]; nlinarith [mul_pos a p1]
-  · left; simp [cdet, Nums.e, edge]; nlinarith [mul_pos a p1]
-  · left; simp [cdet, Nums.e, edge]; nlinarith
-  · exact absurd rfl s1
-  · left; simp [cdet, Nums.e, edge]
-    nlinarith [mul_pos p1 (mul_pos a c3), mul_nonneg p1.le (mul_nonneg w c2.le), mul_nonneg mq (show 0 ≤ 1 - N.c₁ by linarith)]
-
 end Edge
 
 /-! ## The sides next to the view `K` -/

@@ -538,6 +538,13 @@ public import MinimalityExtra.TwoWrongSignsShears
 public import MinimalityExtra.TieInAPairViews
 public import MinimalityExtra.TieInAPairHeights
 public import MinimalityExtra.TieInAPair
+public import MinimalityExtra.TieInAPairViewK
+public import MinimalityExtra.TieInAPairTwoLarge
+public import MinimalityExtra.TieInAPairNearTip
+public import MinimalityExtra.TieInAPairWedge
+public import MinimalityExtra.TieInAPairClosed
+public import MinimalityExtra.EdgePerpendicular
+public import MinimalityExtra.LargeEntryStar
 public import MinimalityExtra.TwoWrongSignsThirdShearCase
 public import MinimalityExtra.TwoWrongSignsFourthShearCase
 public import MinimalityExtra.TricappedOneCloseFace
@@ -577,6 +584,9 @@ public import MinimalityExtra.OneWrongSignFourRows
 public import MinimalityExtra.OneWrongSignThreeTests
 public import MinimalityExtra.TricappedCapOneShapeClosed
 public import MinimalityExtra.TricappedCapSmallShapeClosed
+public import MinimalityExtra.TricappedThreeCapRows
+public import MinimalityExtra.TwoRowStar
+public import MinimalityExtra.TwoRowStarTip
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -5795,12 +5805,6 @@ example : MinimalityExtra.SixVerticesWithATieInAPairAreLocallyRupert :=
 /-- info: 'MinimalityExtra.sixVerticesWithATieInAPairAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesWithATieInAPairAreLocallyRupert
 
--- `SixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases`.
-example : MinimalityExtra.SixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases :=
-  MinimalityExtra.sixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases
-/-- info: 'MinimalityExtra.sixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sixVerticesWithATieInAPairThatAreNotLocallyRupertAreInOneOfThreeCases
-
 -- `LocallyRupertForTwoWrongSignsALowVertexAndASecondCorner`.
 example : MinimalityExtra.LocallyRupertForTwoWrongSignsALowVertexAndASecondCorner :=
   MinimalityExtra.locallyRupertForTwoWrongSignsALowVertexAndASecondCorner
@@ -6016,3 +6020,36 @@ example : MinimalityExtra.TricappedWithSmallFirstNumberAndFailedHubTestIsLocally
   MinimalityExtra.tricappedWithSmallFirstNumberAndFailedHubTestIsLocallyRupert
 /-- info: 'MinimalityExtra.tricappedWithSmallFirstNumberAndFailedHubTestIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithSmallFirstNumberAndFailedHubTestIsLocallyRupert
+
+-- `TricappedThatFailsTheRowsTestIsLocallyRupert`.
+example : MinimalityExtra.TricappedThatFailsTheRowsTestIsLocallyRupert :=
+  MinimalityExtra.tricappedThatFailsTheRowsTestIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedThatFailsTheRowsTestIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedThatFailsTheRowsTestIsLocallyRupert
+
+-- `AnEdgeWhereTheDiagonalsSwapIsPerpendicularToThreeCornersOrTheSolidIsLocallyRupert`.
+example : MinimalityExtra.AnEdgeWhereTheDiagonalsSwapIsPerpendicularToThreeCornersOrTheSolidIsLocallyRupert :=
+  fun _ _ _ _ _ _ _ i1 i2 h1 h2 _ _ _ s0 s1 t1 l0 lt h hL =>
+    MinimalityExtra.EdgePerpendicular.edge_perpendicular hL i1 i2 h1 h2 s0 s1 t1 l0 lt h
+/-- info: 'MinimalityExtra.EdgePerpendicular.edge_perpendicular' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.EdgePerpendicular.edge_perpendicular
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TiePair.tie_in_a_pair' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TiePair.tie_in_a_pair
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.LargeEntryStar.large_entries_star' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.LargeEntryStar.large_entries_star
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TwoRowStar.locallyRupert_of_two_rows' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoRowStar.locallyRupert_of_two_rows
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TwoRowStar.star_edge_KY' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoRowStar.star_edge_KY
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TwoRowStar.star_line_IKY_IJT' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoRowStar.star_line_IKY_IJT
