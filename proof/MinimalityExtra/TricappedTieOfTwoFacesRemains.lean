@@ -9,9 +9,6 @@ public import MinimalityExtra.TricappedTieOfTwoFacesAboveOne
 The notation is that of `TricappedTieOfTwoFaces` and `Metric`. `isLocallyRupert_of_edge_view`: Look along `jk`, and turn a little so that `j` is hidden behind `k`. The outline is `k p 0 r i`.
 It has only one peak if the cap `p` is lower than the hub.
 `remains`: what we know if the solid is not locally Rupert, `b k j < d i` and `b k j ≤ 1`.
-
-The end of the file proves `TricappedWithTwoParallelFacesAndARatioAboveOneIsLocallyRupert` and
-`TricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles`.
 -/
 
 @[expose] public section
@@ -167,70 +164,3 @@ theorem remains (H : Tent x d b i j k p q r) (hx : Function.Injective x) (hN : �
     linarith
 
 end Minimality.TieOfTwoFaces
-
-namespace MinimalityExtra
-
-open Minimality.TieOfTwoFaces in
-theorem tricappedWithTwoParallelFacesAndARatioAboveOneIsLocallyRupert : TricappedWithTwoParallelFacesAndARatioAboveOneIsLocallyRupert := by
-  intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 e e' h h1 c2 c3
-  replace hS : Minimality.TricappedViews.Solid x := hS
-  obtain ⟨d, b, T, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩, rfl, rfl, rfl⟩ := Minimality.PathInTheBasePlane.tent_of_numbers hS n1 n2 n3
-  exact isLocallyRupert_of_one_lt_ratio T hS.injective e e' h h1 c2 c3
-
-open Minimality.TieOfTwoFaces in
-theorem tricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles : TricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles := by
-  intro x d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ hS n1 n2 n3 e e' h h1 h2 hN
-  replace hS : Minimality.TricappedViews.Solid x := hS
-  obtain ⟨d, b, T, ⟨rfl, rfl, rfl⟩, ⟨rfl, rfl, rfl⟩, rfl, rfl, rfl⟩ := Minimality.PathInTheBasePlane.tent_of_numbers hS n1 n2 n3
-  have inj := hS.injective
-  obtain ⟨A, B, Z, M, hZ, ineq⟩ := remains T inj hN e e' h h1 h2
-  obtain ⟨hw, hij⟩ := cap_perp T inj hN e e'
-  have ww : ⟪x 4 - x 0, x 4 - x 0⟫ = Z := by
-    have E := T.ck.inner (x 4 - x 0)
-    simp only [Minimality.TricappedInterval.D, e'] at E
-    have S : b 3 1 + b 3 2 ≠ 0 := (add_pos T.ck.b0 T.ck.b1).ne'
-    rw [← hZ]
-    refine mul_left_cancel₀ S ?_
-    linear_combination E - hw - b 3 1 * hij
-  intro w u v
-  have wa : ⟪x 1 - x 0, w⟫ = Z := by rw [real_inner_comm, ← hij]; exact hZ
-  have wb : ⟪x 2 - x 0, w⟫ = Z := by rw [real_inner_comm]; exact hZ
-  have wc : ⟪x 3 - x 0, w⟫ = 0 := by rw [real_inner_comm]; exact hw
-  have uw : ⟪u, w⟫ = 0 := by
-    change ⟪x 1 - x 0 - w, w⟫ = 0
-    rw [inner_sub_left, wa, ww, sub_self]
-  have vw : ⟪v, w⟫ = 0 := by
-    change ⟪x 2 - x 0 - w, w⟫ = 0
-    rw [inner_sub_left, wb, ww, sub_self]
-  have uu : ⟪u, u⟫ = A := by
-    change ⟪x 1 - x 0 - w, x 1 - x 0 - w⟫ = A
-    rw [real_inner_sub_sub_self, wa, ww, M.ii]; ring
-  have vv : ⟪v, v⟫ = B := by
-    change ⟪x 2 - x 0 - w, x 2 - x 0 - w⟫ = B
-    rw [real_inner_sub_sub_self, wb, ww, M.jj]; ring
-  have uv : ⟪u, v⟫ = 0 := by
-    change ⟪x 1 - x 0 - w, x 2 - x 0 - w⟫ = 0
-    rw [inner_sub_left (x 1 - x 0) w, inner_sub_right (x 1 - x 0) (x 2 - x 0) w, inner_sub_right w (x 2 - x 0) w, real_inner_comm (x 2 - x 0) w, wa, wb, ww, M.ij]; ring
-  have cu : ⟪x 3 - x 0, u⟫ = b 3 1 * A := by
-    change ⟪x 3 - x 0, x 1 - x 0 - w⟫ = _
-    rw [inner_sub_right, wc, real_inner_comm, M.ik]; ring
-  have cv : ⟪x 3 - x 0, v⟫ = b 3 2 * B := by
-    change ⟪x 3 - x 0, x 2 - x 0 - w⟫ = _
-    rw [inner_sub_right, wc, real_inner_comm, M.jk]; ring
-  have third : x 3 - x 0 = b 3 1 • u + b 3 2 • v := by
-    have key : ∀ y : ℝ³, ⟪y, y⟫ = b 3 1 * (b 3 1 * A) + b 3 2 * (b 3 2 * B) → ⟪y, u⟫ = b 3 1 * A → ⟪y, v⟫ = b 3 2 * B → y = b 3 1 • u + b 3 2 • v := by
-      intro y yy yu yv
-      refine sub_eq_zero.1 (inner_self_eq_zero (𝕜 := ℝ).1 ?_)
-      simp only [inner_sub_left, inner_sub_right, inner_add_left, inner_add_right, real_inner_smul_left, real_inner_smul_right,
-        real_inner_comm y u, real_inner_comm y v, real_inner_comm u v, yy, yu, yv, uu, vv, uv]
-      ring
-    refine key _ ?_ cu cv
-    rw [M.kk]; ring
-  have ne : ∀ {y : ℝ³} {t : ℝ}, ⟪y, y⟫ = t → 0 < t → y ≠ 0 := fun h t0 z => by
-    rw [z, inner_zero_left] at h; exact t0.ne h
-  refine ⟨ne uu M.A0, ne vv M.B0, ne ww M.Z0, uv, uw, vw, third, ?_⟩
-  rw [← real_inner_self_eq_norm_sq, ← real_inner_self_eq_norm_sq, uu, vv]
-  exact ineq
-
-end MinimalityExtra
-

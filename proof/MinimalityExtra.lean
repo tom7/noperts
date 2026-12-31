@@ -10360,7 +10360,7 @@ The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `
 open scoped RealInnerProductSpace
 
 /-- **A face at the hub is parallel to an edge of the base.** The plane of the face `035` has the distances `b₁₂ : d₁` from `1` and `2`. Suppose that these are equal: The face is parallel to the edge `12`. Then the solid is locally Rupert, for all lengths and angles, with one possible exception:
-The outer face `124` is parallel to the edge `03` (`d₃ = 1`), and `b₃₂ < d₁`. In this case we do not know the answer. By symmetry the same is true for all six numberings. The numbers of the cap `6` are not needed.
+The outer face `124` is parallel to the edge `03` (`d₃ = 1`), and `b₃₂ < d₁`. For this case see `TricappedWithTwoParallelFacesIsLocallyRupert`. By symmetry the same is true for all six numberings. The numbers of the cap `6` are not needed.
 
 For example, let the hub be the origin, and let the corners `1`, `2`, `3` be `(1,0,0)`, `(0,1,0)`, `(0,0,1)`, with the caps `4`, `5`, `6` at `(2,4,-1)/7`, `(-1,1,2)/3`, `(4,-2,1)/5`. Then `d₁ = b₁₂ = 1`, and `d₃ = 1/2`, `b₃₂ = 2`. So this solid and all its linear images are locally Rupert. If the cap `4` is at
 `(2,5,-2)/6`, then `d₃ = 2`, and the solid is also locally Rupert.
@@ -17045,41 +17045,22 @@ open scoped RealInnerProductSpace
 
 /-! ## Tetrahedra with three caps: a tie of two faces -/
 
-/-- **Two parallel faces of a tetrahedron with three caps, and a ratio above one.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, as in
-`OuterFacesOfTricappedNoperts`. Let `b₁₂ = d₁` and `d₃ = 1`, so that the faces `035` and `124` are parallel. If `1 < b₃₂ < d₁`, `b₁₃ ≤ d₁` and `b₂₃ ≤ d₂`, then the solid is locally Rupert.
+/-- **Two parallel faces of a tetrahedron with three caps.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on `013`, as in
+`OuterFacesOfTricappedNoperts`. Let `b₁₂ = d₁` and `d₃ = 1`, so that the faces `035` and `124` are parallel. Then the solid is locally Rupert if `b₃₂ ≤ 1`, or if `d₁ ≤ b₃₂`, or if `b₁₃ ≤ d₁` and `b₂₃ ≤ d₂`.
+So the only case that is left open here is `1 < b₃₂ < d₁` with `d₁ < b₁₃` or `d₂ < b₂₃`. In the normal order of the cap numbers we have `b₁₃ ≤ d₁` and `b₂₃ ≤ d₂`, so it does not occur there. By symmetry the same holds for all numberings.
 
-(These are the inequalities of the normal order of the cap numbers. The case `d₁ ≤ b₃₂` is covered by `TricappedWithFaceParallelToABaseEdgeIsLocallyRupert`.) For example, let the hub be the origin, let the corners `1`, `2`, `3` be the unit vectors, and
-let `d₁, b₁₂, b₁₃ = 2, 2, 3/2`, and `d₂, b₂₁, b₂₃ = 2, 3, 3/2`, and `d₃, b₃₁, b₃₂ = 1, 2, 3/2`.
+For example, let the hub be the origin, let the corners `1`, `2`, `3` be the unit vectors, and let `d₁, b₁₂, b₁₃ = 2, 2, 3/2`, and `d₂, b₂₁, b₂₃ = 2, 3, 3/2`, and `d₃, b₃₁, b₃₂ = 1, 2, 3/2`.
 
-Why: Suppose that the solid is not locally Rupert. Then the edge from the hub to the cap `4` is perpendicular to both faces, and seen along this edge the angle at the hub between the corners
-`1` and `2` is not obtuse. The criteria for paths of views in the plane of the base contradict this. -/
-def TricappedWithTwoParallelFacesAndARatioAboveOneIsLocallyRupert : Prop :=
+Why: If `d₁ ≤ b₃₂`, this is `TricappedWithFaceParallelToABaseEdgeIsLocallyRupert`. Otherwise suppose that the solid is not locally Rupert. The edge from the hub to the cap `4` is perpendicular to both faces, and seen along this edge the angle at the hub between the corners
+`1` and `2` is not obtuse. If `1 < b₃₂`, then the criteria for paths of views in the plane of the base contradict this. If `b₃₂ ≤ 1`, then the angle is a right angle. Now look along a line that is parallel to both faces and almost parallel to the edge `12`. Both faces are seen as segments, and the corner `6`, which is between their planes,
+is strictly inside the shadow. So `TouchingChordsWithHiddenVerticesIsLocallyRupert` gives a motion. -/
+def TricappedWithTwoParallelFacesIsLocallyRupert : Prop :=
   ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
     (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
       ∃ m, IsOuterNormal x t m) →
     IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    b₁₂ = d₁ → d₃ = 1 → b₃₂ < d₁ → 1 < b₃₂ → b₁₃ ≤ d₁ → b₂₃ ≤ d₂ →
+    b₁₂ = d₁ → d₃ = 1 → b₃₂ ≤ 1 ∨ d₁ ≤ b₃₂ ∨ b₁₃ ≤ d₁ ∧ b₂₃ ≤ d₂ →
     IsLocallyRupert (Finset.univ.image x)
-
-/-- **Two parallel faces of a tetrahedron with three caps: three right angles remain.** The solid and the numbers are those of
-`TricappedWithTwoParallelFacesAndARatioAboveOneIsLocallyRupert`. Let `b₁₂ = d₁`, `d₃ = 1`, `b₃₂ < d₁`, `b₃₂ ≤ 1` and `d₂ ≤ b₂₃`. Suppose that the solid is not locally Rupert. Let `w` be the
-edge from the hub `0` to the cap `4`, and let `u`, `v` be the edges from the hub to the corners `1`, `2`, minus `w`. Then `u`, `v`, `w` are three nonzero vectors at right angles, the edge
-to the corner `3` is `b₃₁ u + b₃₂ v`, and `b₃₁ (b₁₃ b₃₁ - d₁) |u|² ≤ (1 - b₃₂) (b₁₃ b₃₂ + d₁) |v|²`.
-
-Why: `w` is perpendicular to the two parallel faces. Views along paths next to the edge `12` show that the angle between `u` and `v` is not obtuse and not acute. If the inequality fails, then a
-view along this edge has a unimodal outline. -/
-def TricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
-    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
-      ∃ m, IsOuterNormal x t m) →
-    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    b₁₂ = d₁ → d₃ = 1 → b₃₂ < d₁ → b₃₂ ≤ 1 → d₂ ≤ b₂₃ →
-    ¬ IsLocallyRupert (Finset.univ.image x) →
-    let w := x 4 - x 0
-    let u := x 1 - x 0 - w
-    let v := x 2 - x 0 - w
-    u ≠ 0 ∧ v ≠ 0 ∧ w ≠ 0 ∧ ⟪u, v⟫ = 0 ∧ ⟪u, w⟫ = 0 ∧ ⟪v, w⟫ = 0 ∧ x 3 - x 0 = b₃₁ • u + b₃₂ • v ∧
-      b₃₁ * (b₁₃ * b₃₁ - d₁) * ‖u‖ ^ 2 ≤ (1 - b₃₂) * (b₁₃ * b₃₂ + d₁) * ‖v‖ ^ 2
 
 end TricappedTieOfTwoFaces
 
@@ -17921,5 +17902,64 @@ def BipyramidWithANegativeQuadraticBeyondALowerBoundAtAShortEdgeIsLocallyRupert 
       (R - b * s1) * (b * s1 + v) * ((1 + p * b) * (m - b * s1 - v) - (a - 1) * (R + p * (b * s1))) <
         b * s1 * m * ((a - 1) * (R - p * v) - (m - b * s1 - v))) →
     ∀ A : ℝ³ ≃ₗ[ℝ] ℝ³, IsLocallyRupert (univ.image fun j => A (x j))
+
+section TwoWrongSigns
+
+open scoped RealInnerProductSpace
+
+/-! ## The type of the Septopert with two wrong signs -/
+
+/-- **One of two faces is seen along its chord.** The solid is an octahedron with a cap `x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. Let `p l = x l - x 6` and
+`x (3 + l) - x 6 = ∑ m, q l m • p m`, with `q l m < 1` for `l ≠ m`, and let `c l = q l l / (∑ m, q l m - 1)` be the piercing numbers. Let `i`, `j`, `k` be different, with `c j + c k < 1`, and let `G` and `H` be the outer normals of the faces with only `x i` and only `x j`
+next to the tip. Then `G` has a positive product with `x (3 + i) - x j`, or `H` has a positive product with `x (3 + j) - x i`. The lengths and the angles are arbitrary.
+
+A solid that is not locally Rupert has `c 0 + c 1 + c 2 ≤ 1`, so the condition holds for it. The conclusion gives one of the hypotheses of `ShearInThePentagonForOneWrongSign`. For example, the rows `(4, 11, 11) / 14` of `q` give `c l = 1 / 3`.
+
+Why: The nine numbers of the faces with one vertex next to the tip satisfy a polynomial identity. If neither product is positive, then its two sides have different signs. -/
+def OneOfTwoFacesIsSeenAlongItsChord : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    q j j / (∑ m, q j m - 1) + q k k / (∑ m, q k m - 1) < 1 →
+    ∀ (G H : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) G → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) H →
+    0 < ⟪G, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j⟫ ∨ 0 < ⟪H, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] i⟫
+
+/-- **Three heights in order along a chord.** The solid and the numbers are those of `OneOfTwoFacesIsSeenAlongItsChord`. Let `K` be the outer normal of the face with only `x k` next to the tip, with `0 ≤ ⟪K, p j⟫`,
+and let `V = x (3 + i) - x j`. If in the direction `V` the vertex `x k` is not higher than `x (3 + i)`, and `x (3 + j)` is not higher than `x k`, then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+Why: Suppose that it is not. Then the angles at the tip are not acute, and `ViewThroughTwoPiercingPointsForCoordinatesBelowOne` gives one inequality for heights. A combination of it with the two inequalities here says that a sum of squares and of nonnegative terms, one of them positive, is not positive. -/
+def LocallyRupertForThreeHeightsAlongAChord : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (K : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] k) K → 0 ≤ ⟪K, ![x 0, x 1, x 2] j - x 6⟫ →
+    ∀ V : ℝ³, V = ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] j →
+    ⟪![x 0, x 1, x 2] k - ![x 3, x 4, x 5] i, V⟫ ≤ 0 → ⟪![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k, V⟫ ≤ 0 →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two wrong signs at the same edge of the tip.** The solid and the numbers are those of `OneOfTwoFacesIsSeenAlongItsChord`. Let the normals `G`, `H` of the faces with only `x i`, only `x j` next to the tip have no positive
+product with `p k`. If `x (3 + j)` is higher than `x i` in the direction `x (3 + i) - x k`, and `x (3 + i)` is higher than `x j` in the direction `x (3 + j) - x k`, then the solid is locally Rupert. The lengths and the angles are arbitrary.
+
+Why: Apply `LocallyRupertForAViewAtADirectedCorner` at both corners. If neither applies, then the two inequalities that are left add up to `‖x (3 + i) - x (3 + j)‖² ≤ 0`. -/
+def LocallyRupertForTwoWrongSignsAndTwoRisingChords : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
+    (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}}
+      : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
+    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) →
+    (∀ i l, i ≠ l → q i l < 1) →
+    ∀ (i j k : Fin 3), i ≠ j → j ≠ k → i ≠ k →
+    ∀ (G H : ℝ³), IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] i) G → IsOuterNormal x (![{0, 4, 5}, {1, 3, 5}, {2, 3, 4}] j) H →
+    ⟪G, ![x 0, x 1, x 2] k - x 6⟫ ≤ 0 → ⟪H, ![x 0, x 1, x 2] k - x 6⟫ ≤ 0 →
+    ⟪![x 0, x 1, x 2] i, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] k⟫ < ⟪![x 3, x 4, x 5] j, ![x 3, x 4, x 5] i - ![x 0, x 1, x 2] k⟫ →
+    ⟪![x 0, x 1, x 2] j, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k⟫ < ⟪![x 3, x 4, x 5] i, ![x 3, x 4, x 5] j - ![x 0, x 1, x 2] k⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
+end TwoWrongSigns
 
 end MinimalityExtra

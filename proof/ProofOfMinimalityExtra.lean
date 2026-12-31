@@ -534,6 +534,8 @@ public import MinimalityExtra.TricappedTieOfTwoFacesAngle
 public import MinimalityExtra.TricappedTieOfTwoFacesAboveOne
 public import MinimalityExtra.TricappedTieOfTwoFacesRightAngle
 public import MinimalityExtra.TricappedTieOfTwoFacesRemains
+public import MinimalityExtra.TricappedTieOfTwoFacesClosed
+public import MinimalityExtra.TwoWrongSignsShears
 public import MinimalityExtra.RightAngledSolidNearTheSeptopertNumbers
 public import MinimalityExtra.RightAngledSolidNearTheSeptopert
 public import MinimalityExtra.BipyramidWithTwoOrThreeQuadrilateralOutlines
@@ -5564,15 +5566,11 @@ example : MinimalityExtra.BipyramidWithARingVertexInThePlaneOfTheApexesIsLocally
 /-- info: 'MinimalityExtra.bipyramidWithARingVertexInThePlaneOfTheApexesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithARingVertexInThePlaneOfTheApexesIsLocallyRupert
 
--- `TricappedWithTwoParallelFacesAndARatioAboveOneIsLocallyRupert`.
-example : MinimalityExtra.TricappedWithTwoParallelFacesAndARatioAboveOneIsLocallyRupert := MinimalityExtra.tricappedWithTwoParallelFacesAndARatioAboveOneIsLocallyRupert
-/-- info: 'MinimalityExtra.tricappedWithTwoParallelFacesAndARatioAboveOneIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoParallelFacesAndARatioAboveOneIsLocallyRupert
-
--- `TricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles`.
-example : MinimalityExtra.TricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles := MinimalityExtra.tricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles
-/-- info: 'MinimalityExtra.tricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoParallelFacesThatIsNotLocallyRupertHasThreeRightAngles
+-- `TricappedWithTwoParallelFacesIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithTwoParallelFacesIsLocallyRupert :=
+  MinimalityExtra.tricappedWithTwoParallelFacesIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithTwoParallelFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoParallelFacesIsLocallyRupert
 
 -- `RightAngledSolidIsRupertByOppositeTiltsWithAShift`.
 example : MinimalityExtra.RightAngledSolidIsRupertByOppositeTiltsWithAShift := MinimalityExtra.rightAngledSolidIsRupertByOppositeTiltsWithAShift
@@ -5760,3 +5758,21 @@ example : MinimalityExtra.PentagonalBipyramidIsRupert :=
 example : MinimalityExtra.SevenVertexNopertHasOneOfTwoTypes := MinimalityExtra.sevenVertexNopertHasOneOfTwoTypes
 /-- info: 'MinimalityExtra.sevenVertexNopertHasOneOfTwoTypes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenVertexNopertHasOneOfTwoTypes
+
+-- `OneOfTwoFacesIsSeenAlongItsChord`.
+example : MinimalityExtra.OneOfTwoFacesIsSeenAlongItsChord :=
+  MinimalityExtra.oneOfTwoFacesIsSeenAlongItsChord
+/-- info: 'MinimalityExtra.oneOfTwoFacesIsSeenAlongItsChord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneOfTwoFacesIsSeenAlongItsChord
+
+-- `LocallyRupertForThreeHeightsAlongAChord`.
+example : MinimalityExtra.LocallyRupertForThreeHeightsAlongAChord :=
+  MinimalityExtra.locallyRupertForThreeHeightsAlongAChord
+/-- info: 'MinimalityExtra.locallyRupertForThreeHeightsAlongAChord' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForThreeHeightsAlongAChord
+
+-- `LocallyRupertForTwoWrongSignsAndTwoRisingChords`.
+example : MinimalityExtra.LocallyRupertForTwoWrongSignsAndTwoRisingChords :=
+  MinimalityExtra.locallyRupertForTwoWrongSignsAndTwoRisingChords
+/-- info: 'MinimalityExtra.locallyRupertForTwoWrongSignsAndTwoRisingChords' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.locallyRupertForTwoWrongSignsAndTwoRisingChords
