@@ -315,10 +315,10 @@ public import MinimalityExtra.SkewMirror
 public import MinimalityExtra.AffineFamilySkew
 public import MinimalityExtra.BipyramidWithViewsOnAnApexFace
 public import MinimalityExtra.TricappedShearAndRotation
-public import MinimalityExtra.PentagonalBipyramid.Theorem
+public import MinimalityExtra.PentagonalBipyramid.TwoHiddenFacesAndAVisibleOne
 public import MinimalityExtra.PentagonalBipyramid.NarrowVertex
 public import MinimalityExtra.PentagonalBipyramid.NarrowVertexAndUnseenFaces
-public import MinimalityExtra.PentagonalBipyramid.NarrowVertexWithNeitherAlternative
+public import MinimalityExtra.PentagonalBipyramid.EveryBipyramidIsRupert
 public import MinimalityExtra.PentagonalBipyramid.RingViewAndQuadrilateral
 public import MinimalityExtra.PentagonalBipyramid.ViewNextToTheApexVertex
 public import MinimalityExtra.PentagonalBipyramid.ViewNextToARingVertex
@@ -1860,6 +1860,8 @@ theorem MinimalityExtra.triakisTetrahedronIsLocallyRupertIff : MinimalityExtra.T
 #guard_msgs in #print axioms MinimalityExtra.endsOnAPlaneIsLocallyRupert
 /-- info: 'MinimalityExtra.parallelTangentsAtACommonDepthIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.parallelTangentsAtACommonDepthIsLocallyRupert
+/-- info: 'MinimalityExtra.touchingChordsWithHiddenVerticesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.touchingChordsWithHiddenVerticesIsLocallyRupert
 /-- info: 'MinimalityExtra.touchingChordsIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in #print axioms MinimalityExtra.touchingChordsIsLocallyRupert
 /-- info: 'MinimalityExtra.twoParallelFacesAtALargestRatioIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -5206,7 +5208,6 @@ theorem MinimalityExtra.bipyramidWithThreeViewsThatCancelIsLocallyRupert :
 /-- info: 'MinimalityExtra.bipyramidWithThreeViewsThatCancelIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithThreeViewsThatCancelIsLocallyRupert
 
-
 -- The hypotheses of `BipyramidWithThreeViewsThatCancelIsLocallyRupert` can hold together, with `δ < 0`.
 open MinimalityExtra in
 open scoped RealInnerProductSpace in
@@ -5680,16 +5681,6 @@ theorem MinimalityExtra.shearAndRotationThatOpenAnOutlineIsLocallyRupert : Minim
 /-- info: 'MinimalityExtra.shearAndRotationThatOpenAnOutlineIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.shearAndRotationThatOpenAnOutlineIsLocallyRupert
 
--- `BipyramidThatIsNotRupertIsInOneOfThreeRegions`.
-example : MinimalityExtra.BipyramidThatIsNotRupertIsInOneOfThreeRegions := MinimalityExtra.bipyramidThatIsNotRupertIsInOneOfThreeRegions
-/-- info: 'MinimalityExtra.bipyramidThatIsNotRupertIsInOneOfThreeRegions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidThatIsNotRupertIsInOneOfThreeRegions
-
--- `BipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert`.
-example : MinimalityExtra.BipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert := MinimalityExtra.bipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert
-/-- info: 'MinimalityExtra.bipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert
-
 -- `BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert`.
 example : MinimalityExtra.BipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert := MinimalityExtra.bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert
 /-- info: 'MinimalityExtra.bipyramidWithAnApexOnTheFarSideOfAFaceIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
@@ -5750,28 +5741,22 @@ example : MinimalityExtra.TripodWithOneCommonCoordinateIsRupert := MinimalityExt
 /-- info: 'MinimalityExtra.tripodWithOneCommonCoordinateIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tripodWithOneCommonCoordinateIsRupert
 
--- `BipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert`.
-example : MinimalityExtra.BipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert := MinimalityExtra.bipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert
-/-- info: 'MinimalityExtra.bipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert
-
 -- `BipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert`.
 example : MinimalityExtra.BipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert := MinimalityExtra.bipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert
 /-- info: 'MinimalityExtra.bipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithANarrowVertexAndTwoUnseenFacesIsLocallyRupert
 
--- `BipyramidInNeitherRegionWithAFaceNotVisibleIsLocallyRupert`.
-example : MinimalityExtra.BipyramidInNeitherRegionWithAFaceNotVisibleIsLocallyRupert := MinimalityExtra.bipyramidInNeitherRegionWithAFaceNotVisibleIsLocallyRupert
-/-- info: 'MinimalityExtra.bipyramidInNeitherRegionWithAFaceNotVisibleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidInNeitherRegionWithAFaceNotVisibleIsLocallyRupert
+-- `BipyramidWithNumbersOutsideOneRegionIsLocallyRupert`.
+example : MinimalityExtra.BipyramidWithNumbersOutsideOneRegionIsLocallyRupert :=
+  MinimalityExtra.bipyramidWithNumbersOutsideOneRegionIsLocallyRupert
+/-- info: 'MinimalityExtra.bipyramidWithNumbersOutsideOneRegionIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithNumbersOutsideOneRegionIsLocallyRupert
 
--- `BipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert`.
-example : MinimalityExtra.BipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert :=
-  MinimalityExtra.bipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert
-/-- info: 'MinimalityExtra.bipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert
-
--- `BipyramidThatIsNotRupertIsInOneOfTwoRegions`.
-example : MinimalityExtra.BipyramidThatIsNotRupertIsInOneOfTwoRegions := MinimalityExtra.bipyramidThatIsNotRupertIsInOneOfTwoRegions
-/-- info: 'MinimalityExtra.bipyramidThatIsNotRupertIsInOneOfTwoRegions' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.bipyramidThatIsNotRupertIsInOneOfTwoRegions
+-- `PentagonalBipyramidIsRupert`.
+example : MinimalityExtra.PentagonalBipyramidIsRupert :=
+  MinimalityExtra.pentagonalBipyramidIsRupert
+/-- info: 'MinimalityExtra.pentagonalBipyramidIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.pentagonalBipyramidIsRupert
+example : MinimalityExtra.SevenVertexNopertHasOneOfTwoTypes := MinimalityExtra.sevenVertexNopertHasOneOfTwoTypes
+/-- info: 'MinimalityExtra.sevenVertexNopertHasOneOfTwoTypes' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.sevenVertexNopertHasOneOfTwoTypes

@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.PentagonalBipyramid.Theorem
+public import MinimalityExtra.PentagonalBipyramid.TwoHiddenFacesAndAVisibleOne
 public import MinimalityExtra.PentagonalBipyramid.ViewNextToTheApexVertex
 public import MinimalityExtra.PentagonalBipyramid.FaceForms
 public import MinimalityExtra.EdgeShadowRules

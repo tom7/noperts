@@ -1,13 +1,13 @@
 module
 
 public import MinimalityExtra.PentagonalBipyramid.TwoOutlines
-public import MinimalityExtra.PentagonalBipyramid.Theorem
+public import MinimalityExtra.PentagonalBipyramid.TwoHiddenFacesAndAVisibleOne
 public import MinimalityExtra.PentagonalBipyramid.NonpositiveSecondHeightNumbers
 
 /-!
 # A narrow vertex with the letter of the face `126` not positive
 
-A bipyramid over a pentagon in the first region of `BipyramidThatIsNotRupertIsInOneOfTwoRegions` with `b (1 - f) + d (m - a) ≤ 0` is locally Rupert:
+A bipyramid over a pentagon with a narrow vertex, two hidden faces, `0 < H`, `1 ≤ c + k` and `b (1 - f) + d (m - a) ≤ 0` is locally Rupert:
 five pairs of outlines (`C'`, `N1`, `N2`, `O`, `P'`) cover the cases.
 -/
 
@@ -465,7 +465,6 @@ private theorem leafN1 (BA : 0 < J + u * c + G * (k - 1)) (A1 : 0 < Hy.ABC a b m
     rcases P.1.lt_or_eq with h | h
     · exact .inl (mul_neg_of_neg_of_pos neg h)
     · exact .inr ⟨by rw [← h, mul_zero], mul_nonpos_of_nonpos_of_nonneg neg.le (P.2 h.symm)⟩
-
 
 private theorem hR' : (1 - i) * R = f - d * s1 := by
   have C := S.C

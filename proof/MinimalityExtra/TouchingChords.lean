@@ -7,7 +7,7 @@ public import MinimalityExtra.CommonDepth
 /-!
 # Two parallel faces: chords that touch the plane between them
 
-Proof of `TouchingChordsIsLocallyRupert`. The view is `u' = u - (ζ N) e`, for a small `ζ > 0`, and it is tilted much less. Here `e = cross n u` points to the right, and
+Proofs of `TouchingChordsWithHiddenVerticesIsLocallyRupert` and its special case `TouchingChordsIsLocallyRupert`. The view is `u' = u - (ζ N) e`, for a small `ζ > 0`, and it is tilted much less. Here `e = cross n u` points to the right, and
 `N = 1 / ⟪n, n⟫`. The criterion `CommonDepth.hasInwardMotion_of_support` is applied with the speed `S = lam / ζ + μ (y - o) ± δ`. Here `y` is the depth, `lam = y - μ x - ν`
 is the distance from the line between the chords, and `o` is the depth of the axis.
 
@@ -20,6 +20,7 @@ is the distance from the line between the chords, and `o` is the depth of the ax
 
 open scoped RealInnerProductSpace Topology
 open Finset Filter Minimality
+open Minimality.CommonDepth (Hidden hidden_empty)
 
 namespace MinimalityExtra.TouchingChords
 
@@ -326,7 +327,7 @@ theorem real_inner_eq (x y : ℝ³) : ⟪x, y⟫ = y 0 * x 0 + y 1 * x 1 + y 2 *
   simp only [PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
 
 /-- The faces are at the heights 1 and 0, and the chord of `F` is on the near side of the line. -/
-theorem of_near {F G : Finset ℝ³} {n u p q r s : ℝ³} {o μ ν : ℝ} (hn : n ≠ 0) (hu : u ≠ 0) (hnu : ⟪n, u⟫ = 0)
+theorem of_near {M F G : Finset ℝ³} {n u p q r s : ℝ³} {o μ ν : ℝ} (hn : n ≠ 0) (hu : u ≠ 0) (hnu : ⟪n, u⟫ = 0)
     (hF1 : ∀ v ∈ F, ⟪n, v⟫ = 1) (hG0 : ∀ v ∈ G, ⟪n, v⟫ = 0)
     (hp : p ∈ convexHull ℝ (F : Set ℝ³)) (hq : q ∈ convexHull ℝ (F : Set ℝ³)) (hr : r ∈ convexHull ℝ (G : Set ℝ³)) (hs : s ∈ convexHull ℝ (G : Set ℝ³))
     (h1 : ⟪Minimality.cross n u, q⟫ < ⟪Minimality.cross n u, p⟫) (h2 : ⟪Minimality.cross n u, s⟫ < ⟪Minimality.cross n u, r⟫)
@@ -335,7 +336,8 @@ theorem of_near {F G : Finset ℝ³} {n u p q r s : ℝ³} {o μ ν : ℝ} (hn :
     (tp : o < ⟪u, p⟫) (tr : o < ⟪u, r⟫) (tq : ⟪u, q⟫ < o) (ts : ⟪u, s⟫ < o)
     (lp : ⟪u, p⟫ ≤ μ * ⟪Minimality.cross n u, p⟫ + ν) (lq : ⟪u, q⟫ ≤ μ * ⟪Minimality.cross n u, q⟫ + ν)
     (lr : μ * ⟪Minimality.cross n u, r⟫ + ν ≤ ⟪u, r⟫) (ls : μ * ⟪Minimality.cross n u, s⟫ + ν ≤ ⟪u, s⟫)
-    (hw : (∃ w ∈ F, ⟪u, w⟫ < μ * ⟪Minimality.cross n u, w⟫ + ν) ∨ ∃ w ∈ G, μ * ⟪Minimality.cross n u, w⟫ + ν < ⟪u, w⟫) : HasInwardMotion (F ∪ G) := by
+    (hw : (∃ w ∈ F, ⟪u, w⟫ < μ * ⟪Minimality.cross n u, w⟫ + ν) ∨ ∃ w ∈ G, μ * ⟪Minimality.cross n u, w⟫ + ν < ⟪u, w⟫)
+    (hH : Hidden (F ∪ G) M u) : HasInwardMotion (F ∪ G ∪ M) := by
   classical
   have neF : F.Nonempty := by simpa using convexHull_nonempty_iff.1 ⟨p, hp⟩
   have neG : G.Nonempty := by simpa using convexHull_nonempty_iff.1 ⟨r, hr⟩
@@ -378,9 +380,14 @@ theorem of_near {F G : Finset ℝ³} {n u p q r s : ℝ³} {o μ ν : ℝ} (hn :
     · obtain ⟨φ, h, hφ⟩ := ((face_strict (N := N) hN0 hs hr a1 a2 a3 a4 a5 a6 hw (by simp only [inner_neg_left]; linarith only [lw])).and
         (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
       exact ⟨-φ, face_tie hN0 hp hq h1 bF tp tq lp lq (neg_neg_of_pos hφ), by rw [neg_neg]; exact h⟩
-  obtain ⟨ζ, ⟨⟨kF, kG⟩, ⟨rF, lF⟩, rG, lG⟩, hζ⟩ := (((evF.and evG).and (((right_end (N := N) hp (fun x hx => (bF x hx).2) tp).and
+  have evH : ∀ᶠ ζ : ℝ in 𝓝[>] 0, Hidden (F ∪ G) M (u - (ζ * N) • e) := by
+    have hcont : Continuous fun ζ : ℝ => u - (ζ * N) • e := by fun_prop
+    have t := hcont.tendsto 0
+    simp only [zero_mul, zero_smul, sub_zero] at t
+    exact (t.eventually hH.eventually).filter_mono nhdsWithin_le_nhds
+  obtain ⟨ζ, hHζ, ⟨⟨kF, kG⟩, ⟨rF, lF⟩, rG, lG⟩, hζ⟩ := (evH.and (((evF.and evG).and (((right_end (N := N) hp (fun x hx => (bF x hx).2) tp).and
     (left_end (N := N) hq (fun x hx => (bF x hx).1) tq)).and ((right_end (N := N) hr (fun x hx => (bG x hx).2) tr).and
-    (left_end (N := N) hs (fun x hx => (bG x hx).1) ts)))).and (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
+    (left_end (N := N) hs (fun x hx => (bG x hx).1) ts)))).and (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0))).exists
   have hζ : 0 < ζ := hζ
   clear evF evG
   set e' := e + ζ • u with he'
@@ -428,12 +435,12 @@ theorem of_near {F G : Finset ℝ³} {n u p q r s : ℝ³} {o μ ν : ℝ} (hn :
     have h3 : ⟪u, u'⟫ = ⟪u, u⟫ := by rw [hu', inner_sub_right, real_inner_smul_right, hue]; ring
     rw [h, inner_zero_right] at h3
     exact hU.ne h3
-  refine CommonDepth.hasInwardMotion_of_support (n := n) (u := u') (B := ζ⁻¹ • (u - μ • e) + μ • u) (s₀ := -(ζ⁻¹ * ν) - μ * o + φ) (c := c) (o := o) hn hu0
+  refine CommonDepth.hasInwardMotion_of_support (M := M) (n := n) (u := u') (B := ζ⁻¹ • (u - μ • e) + μ • u) (s₀ := -(ζ⁻¹ * ν) - μ * o + φ) (c := c) (o := o) hn hu0
     (by rw [hu', inner_sub_right, real_inner_smul_right, hnu, hne]; ring) (fun v hv => (mV v hv).symm.imp (fun h => h.2) fun h => h.2)
     ⟨mem_union_left _ hf₁, hF1 _ hf₁⟩ ⟨mem_union_left _ hf₂, hF1 _ hf₂⟩ ⟨mem_union_right _ hg₁, hG0 _ hg₁⟩ ⟨mem_union_right _ hg₂, hG0 _ hg₂⟩
     (fun v hv h => by rw [hcr']; exact eF v (toF v hv h)) (fun v hv h => by rw [hcr']; exact eG v (toG v hv h))
     (by simp only [inner_add_right, inner_sub_right, real_inner_smul_right, hnu, hne]; ring) hc
-    (fun v hv h t ht => ?_) (fun v hv h t ht => ?_)
+    (fun v hv h t ht => ?_) (fun v hv h t ht => ?_) hHζ
   · rw [sS]
     rw [hcr'] at ht
     exact hcF v (toF v hv h) t fun w hw => ht w (mem_union_left _ hw) (hF1 w hw)
@@ -488,9 +495,10 @@ theorem Chords.swap {F G : Finset ℝ³} {n l p q r s : ℝ³} {a b t : ℝ} (h 
     Chords G F n l r s p q b a t :=
   ⟨h.hG, h.hF, h.hnl, h.h2, h.h1, h.hr, h.hs, h.hp, h.hq, h.bG, h.bF, h.tr, h.tp, h.ts, h.tq⟩
 
-theorem of_sign {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (hab : a < b) (h : Chords F G n l p q r s a b t)
+theorem of_sign {M F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (hab : a < b) (h : Chords F G n l p q r s a b t)
     (hmn : ⟪m, n⟫ = 0) (hmd : ⟪m, cross n l⟫ < 0) (mp : c ≤ ⟪m, p⟫) (mq : c ≤ ⟪m, q⟫) (mr : ⟪m, r⟫ ≤ c) (ms : ⟪m, s⟫ ≤ c)
-    (hw : (∃ w ∈ F, c < ⟪m, w⟫) ∨ ∃ w ∈ G, ⟪m, w⟫ < c) : IsLocallyRupert (F ∪ G) := by
+    (hw : (∃ w ∈ F, c < ⟪m, w⟫) ∨ ∃ w ∈ G, ⟪m, w⟫ < c) (hH : Hidden (F ∪ G) M (cross n l)) :
+    IsLocallyRupert (F ∪ G ∪ M) := by
   classical
   obtain ⟨hF, hG, hnl, h1, h2, hp, hq, hr, hs, bF, bG, tp, tr, tq, ts⟩ := h
   have hn : n ≠ 0 := by
@@ -542,9 +550,10 @@ theorem of_sign {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (ha
     rw [this]
     exact ⟨x, hx, rfl⟩
   refine isLocallyRupert_of_isLocallyRupert_image_add z _ ?_
-  rw [image_union]
-  refine (of_near (n := n') (u := cross n l) (p := z + p) (q := z + q) (r := z + r) (s := z + s) (o := t) (μ := μ) (ν := ν) ?_ ?_ ?_ ?_ ?_
-    (hull hp) (hull hq) (hull hr) (hull hs) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_).isLocallyRupert
+  rw [image_union, image_union]
+  refine (of_near (M := M.image fun x => z + x) (n := n') (u := cross n l) (p := z + p) (q := z + q) (r := z + r) (s := z + s) (o := t) (μ := μ) (ν := ν) ?_ ?_ ?_ ?_ ?_
+    (hull hp) (hull hq) (hull hr) (hull hs) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+    (by rw [← image_union]; exact hH.image_add z)).isLocallyRupert
   · exact neg_ne_zero.2 (smul_ne_zero hk.ne' hn)
   · intro h0; rw [h0, inner_zero_right] at hmd; exact lt_irrefl _ hmd
   · rw [hn', inner_neg_left, real_inner_smul_left, ParallelFaces.inner_left_cross]; ring
@@ -571,29 +580,32 @@ theorem of_sign {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (ha
     · linarith only [hline w, mul_neg_of_neg_of_pos hρ (sub_pos.2 h)]
     · linarith only [hline w, mul_pos_of_neg_of_neg hρ (sub_neg.2 h)]
 
-theorem of_lt {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (hab : a < b) (h : Chords F G n l p q r s a b t)
+theorem of_lt {M F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (hab : a < b) (h : Chords F G n l p q r s a b t)
     (hmn : ⟪m, n⟫ = 0) (hmd : ⟪m, cross n l⟫ ≠ 0) (mp : c ≤ ⟪m, p⟫) (mq : c ≤ ⟪m, q⟫) (mr : ⟪m, r⟫ ≤ c) (ms : ⟪m, s⟫ ≤ c)
-    (hw : (∃ w ∈ F, c < ⟪m, w⟫) ∨ ∃ w ∈ G, ⟪m, w⟫ < c) : IsLocallyRupert (F ∪ G) := by
+    (hw : (∃ w ∈ F, c < ⟪m, w⟫) ∨ ∃ w ∈ G, ⟪m, w⟫ < c) (hH : Hidden (F ∪ G) M (cross n l)) :
+    IsLocallyRupert (F ∪ G ∪ M) := by
   rcases lt_or_gt_of_ne hmd with h0 | h0
-  · exact of_sign hab h hmn h0 mp mq mr ms hw
-  · exact of_sign hab h.flip hmn (by rw [cross_neg_right, inner_neg_right]; linarith only [h0]) mq mp ms mr hw
+  · exact of_sign hab h hmn h0 mp mq mr ms hw hH
+  · exact of_sign hab h.flip hmn (by rw [cross_neg_right, inner_neg_right]; linarith only [h0]) mq mp ms mr hw (by rw [cross_neg_right]; exact hH.neg)
 
-theorem of_ne {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (hab : a ≠ b) (h : Chords F G n l p q r s a b t)
+theorem of_ne {M F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (hab : a ≠ b) (h : Chords F G n l p q r s a b t)
     (hmn : ⟪m, n⟫ = 0) (hmd : ⟪m, cross n l⟫ ≠ 0) (mp : c ≤ ⟪m, p⟫) (mq : c ≤ ⟪m, q⟫) (mr : ⟪m, r⟫ ≤ c) (ms : ⟪m, s⟫ ≤ c)
-    (hw : (∃ w ∈ F, c < ⟪m, w⟫) ∨ ∃ w ∈ G, ⟪m, w⟫ < c) : IsLocallyRupert (F ∪ G) := by
+    (hw : (∃ w ∈ F, c < ⟪m, w⟫) ∨ ∃ w ∈ G, ⟪m, w⟫ < c) (hH : Hidden (F ∪ G) M (cross n l)) :
+    IsLocallyRupert (F ∪ G ∪ M) := by
   rcases lt_or_gt_of_ne hab with h0 | h0
-  · exact of_lt h0 h hmn hmd mp mq mr ms hw
-  · rw [union_comm]
-    refine of_lt (m := -m) (c := -c) h0 h.swap (by rw [inner_neg_left, hmn, neg_zero]) (by rwa [inner_neg_left, neg_ne_zero]) ?_ ?_ ?_ ?_ ?_ <;>
+  · exact of_lt h0 h hmn hmd mp mq mr ms hw hH
+  · rw [union_comm F G] at hH ⊢
+    refine of_lt (m := -m) (c := -c) h0 h.swap (by rw [inner_neg_left, hmn, neg_zero]) (by rwa [inner_neg_left, neg_ne_zero]) ?_ ?_ ?_ ?_ ?_ hH <;>
       simp only [inner_neg_left, neg_le_neg_iff, neg_lt_neg_iff]
     exacts [mr, ms, mp, mq, hw.symm]
 
 /-- The plane is not parallel to the view. -/
-theorem of_line {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (hab : a ≠ b) (h : Chords F G n l p q r s a b t)
+theorem of_line {M F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (hab : a ≠ b) (h : Chords F G n l p q r s a b t)
     (hmn : ⟪m, n⟫ = 0) (hmd : ⟪m, cross n l⟫ ≠ 0) (mp : c ≤ ⟪m, p⟫) (mq : c ≤ ⟪m, q⟫) (mr : ⟪m, r⟫ ≤ c) (ms : ⟪m, s⟫ ≤ c)
-    (hoff : ∃ x ∈ F ∪ G, ⟪m, x⟫ ≠ c) : IsLocallyRupert (F ∪ G) := by
+    (hoff : ∃ x ∈ F ∪ G, ⟪m, x⟫ ≠ c) (hH : Hidden (F ∪ G) M (cross n l)) :
+    IsLocallyRupert (F ∪ G ∪ M) := by
   by_cases hw : (∃ w ∈ F, c < ⟪m, w⟫) ∨ ∃ w ∈ G, ⟪m, w⟫ < c
-  · exact of_ne hab h hmn hmd mp mq mr ms hw
+  · exact of_ne hab h hmn hmd mp mq mr ms hw hH
   -- the four points are on the plane, and we can exchange its two sides
   push Not at hw
   obtain ⟨w1, w2⟩ := hw
@@ -603,7 +615,7 @@ theorem of_line {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (ha
   have r1 := CommonDepth.le_of_mem_hull w3 h.hr
   have s1 := CommonDepth.le_of_mem_hull w3 h.hs
   rw [inner_neg_left] at r1 s1
-  refine of_ne (m := -m) (c := -c) hab h (by rw [inner_neg_left, hmn, neg_zero]) (by rwa [inner_neg_left, neg_ne_zero]) ?_ ?_ ?_ ?_ ?_ <;>
+  refine of_ne (m := -m) (c := -c) hab h (by rw [inner_neg_left, hmn, neg_zero]) (by rwa [inner_neg_left, neg_ne_zero]) ?_ ?_ ?_ ?_ ?_ hH <;>
     simp only [inner_neg_left, neg_le_neg_iff, neg_lt_neg_iff]
   · exact p1
   · exact q1
@@ -614,12 +626,13 @@ theorem of_line {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (ha
     · exact Or.inl ⟨x, hx, lt_of_le_of_ne (w1 x hx) hne⟩
     · exact Or.inr ⟨x, hx, lt_of_le_of_ne (w2 x hx) hne.symm⟩
 
-theorem of_chords {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (hab : a ≠ b) (h : Chords F G n l p q r s a b t)
+theorem of_chords {M F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (hab : a ≠ b) (h : Chords F G n l p q r s a b t)
     (hmn : ⟪m, n⟫ = 0) (mp : c ≤ ⟪m, p⟫) (mq : c ≤ ⟪m, q⟫) (mr : ⟪m, r⟫ ≤ c) (ms : ⟪m, s⟫ ≤ c)
-    (hoff : ∃ x ∈ F ∪ G, ⟪m, x⟫ ≠ c) : IsLocallyRupert (F ∪ G) := by
+    (hoff : ∃ x ∈ F ∪ G, ⟪m, x⟫ ≠ c) (hH : Hidden (F ∪ G) M (cross n l)) :
+    IsLocallyRupert (F ∪ G ∪ M) := by
   by_cases hmd : ⟪m, cross n l⟫ = 0
   swap
-  · exact of_line hab h hmn hmd mp mq mr ms hoff
+  · exact of_line hab h hmn hmd mp mq mr ms hoff hH
   -- the plane is parallel to the view: turn it a little
   have hl : l ≠ 0 := by rintro rfl; have := h.h1; simp at this
   have hn : n ≠ 0 := by
@@ -646,11 +659,11 @@ theorem of_chords {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (
     ring
   set κ := ⟪l, m⟫ / ⟪l, l⟫ with hκ
   have gen : ∀ σ : ℝ, σ ≠ 0 → c + σ * t ≤ ⟪m, p⟫ + σ * ⟪d, p⟫ → c + σ * t ≤ ⟪m, q⟫ + σ * ⟪d, q⟫ → ⟪m, r⟫ + σ * ⟪d, r⟫ ≤ c + σ * t →
-      ⟪m, s⟫ + σ * ⟪d, s⟫ ≤ c + σ * t → (c + σ * t < ⟪m, p⟫ + σ * ⟪d, p⟫ ∨ c + σ * t < ⟪m, q⟫ + σ * ⟪d, q⟫) → IsLocallyRupert (F ∪ G) := by
+      ⟪m, s⟫ + σ * ⟪d, s⟫ ≤ c + σ * t → (c + σ * t < ⟪m, p⟫ + σ * ⟪d, p⟫ ∨ c + σ * t < ⟪m, q⟫ + σ * ⟪d, q⟫) → IsLocallyRupert (F ∪ G ∪ M) := by
     intro σ hσ k1 k2 k3 k4 k5
     have im : ∀ x, ⟪m + σ • d, x⟫ = ⟪m, x⟫ + σ * ⟪d, x⟫ := fun x => by rw [inner_add_left, real_inner_smul_left]
     refine of_line (m := m + σ • d) (c := c + σ * t) hab h (by rw [im, hmn, hdn]; ring) (by rw [im, ← hd, hmd, zero_add]; exact mul_ne_zero hσ hdd.ne')
-      (by rw [im]; exact k1) (by rw [im]; exact k2) (by rw [im]; exact k3) (by rw [im]; exact k4) ?_
+      (by rw [im]; exact k1) (by rw [im]; exact k2) (by rw [im]; exact k3) (by rw [im]; exact k4) ?_ hH
     by_contra! hc
     have hc' : ∀ x ∈ F, ⟪m + σ • d, x⟫ = c + σ * t := fun x hx => hc x (mem_union_left _ hx)
     have a1 := ParallelFaces.inner_eq_of_mem_convexHull hc' h.hp
@@ -692,10 +705,13 @@ theorem of_chords {F G : Finset ℝ³} {n l m p q r s : ℝ³} {a b c t : ℝ} (
     exact gen (-ε) (neg_ne_zero.2 hε.ne') (by linarith) (by linarith only [mq, m1]) (by linarith only [mr, m2]) (by linarith)
       (Or.inr (by linarith))
 
+theorem _root_.MinimalityExtra.touchingChordsWithHiddenVerticesIsLocallyRupert : TouchingChordsWithHiddenVerticesIsLocallyRupert := by
+  intro F G M n l m p q r s a b c t hab hF hG hnl h1 h2 hp hq hr hs bF bG tp tr tq ts hmn mp mq mr ms hoff hM
+  exact of_chords hab ⟨hF, hG, hnl, h1, h2, hp, hq, hr, hs, bF, bG, tp, tr, tq, ts⟩ hmn mp mq mr ms hoff hM
+
 theorem _root_.MinimalityExtra.touchingChordsIsLocallyRupert : TouchingChordsIsLocallyRupert := by
   intro F G n l m p q r s a b c t hab hF hG hnl h1 h2 hp hq hr hs bF bG tp tr tq ts hmn mp mq mr ms hoff
-  exact of_chords hab ⟨hF, hG, hnl, h1, h2, hp, hq, hr, hs, bF, bG, tp, tr, tq, ts⟩ hmn mp mq mr ms hoff
+  simpa using touchingChordsWithHiddenVerticesIsLocallyRupert F G ∅ n l m p q r s a b c t hab hF hG hnl h1 h2 hp hq hr hs bF bG tp tr tq ts hmn mp mq mr ms
+    hoff (hidden_empty _ _)
 
 end MinimalityExtra.TouchingChords
-
-end

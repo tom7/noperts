@@ -1,7 +1,7 @@
 module
 
 public import MinimalityExtra.PentagonalBipyramid.NarrowVertexNumbers
-public import MinimalityExtra.PentagonalBipyramid.Theorem
+public import MinimalityExtra.PentagonalBipyramid.TwoHiddenFacesAndAVisibleOne
 public import MinimalityExtra.ViewAlongAnEdgeToTheOtherApex
 public import MinimalityExtra.TwoParallelFacesSeenAlongAWall
 public import MinimalityExtra.PentagonalBipyramid.ViewNextToTheApexVertex

@@ -12,6 +12,7 @@ then contains one chain of each face.
 
 - `hasInwardMotion_of_support` is a general criterion for such views. The motion is a turn about the normal `n` of the faces, and a much smaller turn that moves the point `v` up by an
   affine function `S v`. The conditions are inequalities for the support lines of the two chains, seen from above.
+- `Hidden S M u`: the points of `M` are strictly inside the shadow of `S` along `u`. The criterion allows such points.
 - `chain` checks these inequalities for `S v = μ (depth - o)` plus a small multiple of a function that separates the two tangents.
 -/
 
@@ -22,9 +23,58 @@ open Finset Filter Minimality
 
 namespace Minimality.CommonDepth
 
+/-! ### Points inside of the shadow -/
+
+/-- The points of `M` are strictly inside the shadow of `S` along `u`. -/
+def Hidden (S M : Finset ℝ³) (u : ℝ³) : Prop := ∀ v ∈ M, ∀ m : ℝ³, m ≠ 0 → ⟪m, u⟫ = 0 → ∃ y ∈ S, ⟪m, v⟫ < ⟪m, y⟫
+
+theorem hidden_empty (S : Finset ℝ³) (u : ℝ³) : Hidden S ∅ u := fun v hv => absurd hv (notMem_empty v)
+
+theorem Hidden.neg {S M : Finset ℝ³} {u : ℝ³} (h : Hidden S M u) : Hidden S M (-u) := fun v hv m m0 e =>
+  h v hv m m0 (by rw [inner_neg_right] at e; linarith)
+
+theorem Hidden.image_add {S M : Finset ℝ³} {u : ℝ³} (h : Hidden S M u) (z : ℝ³) :
+    Hidden (S.image fun x => z + x) (M.image fun x => z + x) u := by
+  intro v hv m m0 e
+  obtain ⟨w, hw, rfl⟩ := mem_image.1 hv
+  obtain ⟨y, hy, l⟩ := h w hw m m0 e
+  exact ⟨z + y, mem_image_of_mem _ hy, by rw [inner_add_right, inner_add_right]; linarith⟩
+
+/-- Strictly inside is an open condition on the view. -/
+theorem Hidden.eventually {S M : Finset ℝ³} {u : ℝ³} (h : Hidden S M u) : ∀ᶠ w in 𝓝 u, Hidden S M w := by
+  have key : ∀ᶠ w in 𝓝 u, ∀ v ∈ M, ∀ m ∈ Metric.sphere (0 : ℝ³) 1, ⟪m, w⟫ = 0 → ∃ y ∈ S, ⟪m, v⟫ < ⟪m, y⟫ := by
+    refine (eventually_all_finset M).2 fun v hv => ?_
+    refine (isCompact_sphere (0 : ℝ³) 1).eventually_forall_of_forall_eventually
+      (P := fun w m => ⟪m, w⟫ = 0 → ∃ y ∈ S, ⟪m, v⟫ < ⟪m, y⟫) fun m hm => ?_
+    have m0 : m ≠ 0 := by
+      rintro rfl
+      simp at hm
+    have c1 : IsClosed {z : ℝ³ × ℝ³ | ⟪z.2, z.1⟫ = 0} := isClosed_eq (by fun_prop) (by fun_prop)
+    have c2 : IsClosed {z : ℝ³ × ℝ³ | ∀ y ∈ S, ⟪z.2, y⟫ ≤ ⟪z.2, v⟫} := by
+      have : {z : ℝ³ × ℝ³ | ∀ y ∈ S, ⟪z.2, y⟫ ≤ ⟪z.2, v⟫} = ⋂ y ∈ S, {z : ℝ³ × ℝ³ | ⟪z.2, y⟫ ≤ ⟪z.2, v⟫} := by
+        ext z; simp
+      rw [this]
+      exact isClosed_biInter fun y _ => isClosed_le (by fun_prop) (by fun_prop)
+    have bad : (u, m) ∈ ({z : ℝ³ × ℝ³ | ⟪z.2, z.1⟫ = 0} ∩ {z : ℝ³ × ℝ³ | ∀ y ∈ S, ⟪z.2, y⟫ ≤ ⟪z.2, v⟫})ᶜ := by
+      rintro ⟨a, b⟩
+      obtain ⟨y, hy, l⟩ := h v hv m m0 a
+      exact absurd (b y hy) (not_le.2 l)
+    refine Filter.mem_of_superset ((c1.inter c2).isOpen_compl.mem_nhds bad) fun z hz e => ?_
+    by_contra hc
+    push Not at hc
+    exact hz ⟨e, hc⟩
+  filter_upwards [key] with w hw v hv m m0 e
+  have n0 : 0 < ‖m‖ := norm_pos_iff.2 m0
+  obtain ⟨y, hy, l⟩ := hw v hv (‖m‖⁻¹ • m) (by simp [norm_smul, n0.ne']) (by rw [real_inner_smul_left, e, mul_zero])
+  rw [real_inner_smul_left, real_inner_smul_left] at l
+  exact ⟨y, hy, lt_of_mul_lt_mul_left l (inv_nonneg.2 n0.le)⟩
+
+/-! ### The criterion -/
+
 /-- **A criterion for views that are almost parallel to the faces.** `S v = ⟪B, v⟫ + s₀` is the speed upward. At a vertex `v` of the upper face, `t` is the
-slope of a line that supports the near chain there; at the lower face, `-t` is the slope of a line that supports the far chain. -/
-theorem hasInwardMotion_of_support {V : Finset ℝ³} {n u B f₁ f₂ g₁ g₂ : ℝ³} {o s₀ c : ℝ} (hn : n ≠ 0) (hu : u ≠ 0)
+slope of a line that supports the near chain there; at the lower face, `-t` is the slope of a line that supports the far chain. The points of `M` are inside of
+the shadow of `V`, and stay there for all views close to `u`. -/
+theorem hasInwardMotion_of_support {M V : Finset ℝ³} {n u B f₁ f₂ g₁ g₂ : ℝ³} {o s₀ c : ℝ} (hn : n ≠ 0) (hu : u ≠ 0)
     (hnu : ⟪n, u⟫ = 0) (hV : ∀ v ∈ V, ⟪n, v⟫ = 0 ∨ ⟪n, v⟫ = 1)
     (hf₁ : f₁ ∈ V ∧ ⟪n, f₁⟫ = 1) (hf₂ : f₂ ∈ V ∧ ⟪n, f₂⟫ = 1) (hg₁ : g₁ ∈ V ∧ ⟪n, g₁⟫ = 0) (hg₂ : g₂ ∈ V ∧ ⟪n, g₂⟫ = 0)
     (hF : ∀ v ∈ V, ⟪n, v⟫ = 1 → ⟪cross n u, f₁⟫ ≤ ⟪cross n u, v⟫ ∧ ⟪cross n u, v⟫ ≤ ⟪cross n u, f₂⟫ ∧
@@ -37,8 +87,9 @@ theorem hasInwardMotion_of_support {V : Finset ℝ³} {n u B f₁ f₂ g₁ g₂
       c * (|t| + 1) ≤ t * (⟪u, v⟫ - o) - (⟪B, v⟫ + s₀))
     (hcG : ∀ v ∈ V, ⟪n, v⟫ = 0 → ∀ t : ℝ,
       (∀ w ∈ V, ⟪n, w⟫ = 0 → t * ⟪cross n u, w⟫ + ⟪u, w⟫ ≤ t * ⟪cross n u, v⟫ + ⟪u, v⟫) →
-      c * (|t| + 1) ≤ t * (⟪u, v⟫ - o) + (⟪B, v⟫ + s₀)) :
-    HasInwardMotion V := by
+      c * (|t| + 1) ≤ t * (⟪u, v⟫ - o) + (⟪B, v⟫ + s₀))
+    (hH : Hidden V M u) :
+    HasInwardMotion (V ∪ M) := by
   classical
   have hN : 0 < ⟪n, n⟫ := real_inner_self_pos.2 hn
   have hU : 0 < ⟪u, u⟫ := real_inner_self_pos.2 hu
@@ -125,16 +176,26 @@ theorem hasInwardMotion_of_support {V : Finset ℝ³} {n u B f₁ f₂ g₁ g₂
     rw [h0, inner_sub_right n, inner_sub_right n, hf₁.2, hf₂.2, hg₁.2, inner_sub_right (cross n u) f₂] at h
     rw [← he] at h
     linarith
-  obtain ⟨ε, ⟨⟨⟨⟨⟨hεF, hεG⟩, hεF'⟩, hεG'⟩, hεd⟩, hε1⟩, hε⟩ := ((((((evF.and evG).and sF).and sG).and hdet).and ev1).and
-    (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0)).exists
+  have evH : ∀ᶠ ε : ℝ in 𝓝[>] 0, Hidden V M (u + (ε * U / N) • n) := by
+    have hcont : Continuous fun ε : ℝ => u + (ε * U / N) • n := by fun_prop
+    have t := hcont.tendsto 0
+    simp only [zero_mul, zero_div, zero_smul, add_zero] at t
+    exact (t.eventually hH.eventually).filter_mono nhdsWithin_le_nhds
+  obtain ⟨ε, hHε, ⟨⟨⟨⟨⟨hεF, hεG⟩, hεF'⟩, hεG'⟩, hεd⟩, hε1⟩, hε⟩ := (evH.and ((((((evF.and evG).and sF).and sG).and hdet).and ev1).and
+    (self_mem_nhdsWithin : Set.Ioi (0 : ℝ) ∈ 𝓝[>] 0))).exists
   have hε : 0 < ε := hε
   have hw : u + (ε * U / N) • n ≠ 0 := by
     intro h
     have h' := congrArg (fun z => ⟪u, z⟫) h
     simp only [inner_add_right, real_inner_smul_right, real_inner_comm n u, hnu, mul_zero, add_zero, inner_zero_right] at h'
     exact hU.ne' h'
-  refine EdgeShadow.hasInwardMotion_of_normals (ω := -n + ε • ω') (τ := s + ε • r) hw hf₁.1 hf₂.1 hg₁.1 hεd
-    fun v hv m hm hmw hmax => ?_
+  refine EdgeShadow.hasInwardMotion_of_normals (V := V ∪ M) (ω := -n + ε • ω') (τ := s + ε • r) hw (mem_union_left _ hf₁.1) (mem_union_left _ hf₂.1)
+    (mem_union_left _ hg₁.1) hεd fun v hv m hm hmw hmax => ?_
+  rcases mem_union.1 hv with hv | hvM
+  swap
+  · have m0 : m ≠ 0 := by rintro rfl; simp at hm
+    obtain ⟨y, hy, hlt⟩ := hHε v hvM m m0 hmw
+    exact absurd (hmax y (mem_union_left _ hy)) (not_le.2 hlt)
   -- coordinates of the normal
   set a := ⟪e, m⟫ / (N * U) with ha
   set t := ⟪n, m⟫ / N with ht
@@ -172,7 +233,7 @@ theorem hasInwardMotion_of_support {V : Finset ℝ³} {n u B f₁ f₂ g₁ g₂
     ring
   rw [hspeed]
   have hsup : ∀ y ∈ V, a * ⟪e, y⟫ + t * (⟪n, y⟫ - ε * ⟪u, y⟫) ≤ a * ⟪e, v⟫ + t * (⟪n, v⟫ - ε * ⟪u, v⟫) := fun y hy => by
-    rw [← hmX, ← hmX]; exact hmax y hy
+    rw [← hmX, ← hmX]; exact hmax y (mem_union_left _ hy)
   rcases hV v hv with hv0 | hv1
   · -- a vertex of `G`
     rcases lt_or_ge t 0 with ht0 | ht0
@@ -501,12 +562,13 @@ theorem of_distinct_tangents {F G : Finset ℝ³} {n u b P Q : ℝ³} {o : ℝ} 
     · exact h'.1
   have sS : ∀ v, ⟪μ • u + (δ * (βQ - βP)) • b, v⟫ + (-(μ * o) - δ * (βQ - βP) * ((βP + βQ) / 2)) = S v := fun v => by
     simp only [hS, hφ, inner_add_left, real_inner_smul_left]; ring
-  refine hasInwardMotion_of_support (B := μ • u + (δ * (βQ - βP)) • b) (s₀ := -(μ * o) - δ * (βQ - βP) * ((βP + βQ) / 2)) (c := c) (o := o) hn hu hnu
+  rw [← union_empty (F ∪ G)]
+  refine hasInwardMotion_of_support (M := ∅) (B := μ • u + (δ * (βQ - βP)) • b) (s₀ := -(μ * o) - δ * (βQ - βP) * ((βP + βQ) / 2)) (c := c) (o := o) hn hu hnu
     (fun v hv => (mV v hv).symm.imp (fun h => h.2) fun h => h.2)
     ⟨mem_union_left _ hf₁, hF1 _ hf₁⟩ ⟨mem_union_left _ hf₂, hF1 _ hf₂⟩ ⟨mem_union_right _ hg₁, hG0 _ hg₁⟩ ⟨mem_union_right _ hg₂, hG0 _ hg₂⟩
     (fun v hv h => eF v (toF v hv h)) (fun v hv h => eG v (toG v hv h))
     (by rw [inner_add_right, real_inner_smul_right, real_inner_smul_right, hnu, real_inner_comm, hbn]; ring) hc
-    (fun v hv h t ht => ?_) (fun v hv h t ht => ?_)
+    (fun v hv h t ht => ?_) (fun v hv h t ht => ?_) (hidden_empty _ _)
   · rw [sS]
     exact hcF v (toF v hv h) t fun w hw => ht w (mem_union_left _ hw) (hF1 w hw)
   · rw [sS]

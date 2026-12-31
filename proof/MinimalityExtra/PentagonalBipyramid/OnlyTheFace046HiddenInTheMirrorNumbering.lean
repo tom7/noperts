@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.PentagonalBipyramid.Theorem
+public import MinimalityExtra.PentagonalBipyramid.TwoHiddenFacesAndAVisibleOne
 public import MinimalityExtra.PentagonalBipyramid.TwoSeenApexFaces
 public import MinimalityExtra.BipyramidWithAPlaneQuadrilateralOutline
 
@@ -25,6 +25,16 @@ open MinimalityExtra.FiveWrongOrders (Loc)
 variable {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {N : Nums}
 
 namespace LoneHiddenFace
+
+/-- An outer normal of a face, after a new numbering of the vertices. -/
+theorem normal_comp {σ : Fin 7 → Fin 7} (hσ : Function.Injective σ) {s t : Finset (Fin 7)} {n : ℝ³} (h : IsOuterNormal x s n)
+    (e : t.image σ = s) : IsOuterNormal (fun j => x (σ j)) t n := by
+  subst e
+  intro p hp q
+  have H := h (σ p) (mem_image_of_mem σ hp) (σ q)
+  refine ⟨fun hq => H.1 (mem_image_of_mem σ hq), fun hq => H.2 fun c => ?_⟩
+  obtain ⟨l, hl, el⟩ := mem_image.1 c
+  exact hq (hσ el ▸ hl)
 
 /-! ## Facts -/
 

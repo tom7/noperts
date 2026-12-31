@@ -7,7 +7,6 @@ public import MinimalityExtra.PentagonalBipyramid.TwoPairsOfParallelFaces
 # The narrow vertex with the faces `045` and `046` not hidden
 
 `altB_isLocallyRupert`: every solid with numbers in `Nums.AltB` is locally Rupert, and so is every image of it under a linear bijection.
-So of the three regions of `BipyramidThatIsNotRupertIsInOneOfThreeRegions` two remain (`NarrowVertexWithNeitherAlternative`).
 -/
 
 @[expose] public section
@@ -41,14 +40,3 @@ theorem altB_isLocallyRupert (R : N.Ring x U V) (L : N.Label) (B : N.AltB) : Loc
   · exact hN (TwoSeenApexFaces.locallyRupert_level_edge R L B mb ck fun t => tie t.2)
 
 end MinimalityExtra.PentagonalBipyramid
-
-namespace MinimalityExtra
-
-open PentagonalBipyramid
-
-theorem bipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert : BipyramidWithANarrowVertexAndTwoFacesNotHiddenIsLocallyRupert := by
-  intro x a b m i d f J c k H s0 s1 h B1 B2 B3 A
-  obtain ⟨U, V, R, L⟩ := exists_ring h
-  exact altB_isLocallyRupert R L ⟨B1, B2, B3⟩ A
-
-end MinimalityExtra

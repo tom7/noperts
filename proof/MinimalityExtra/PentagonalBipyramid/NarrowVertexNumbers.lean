@@ -1,6 +1,6 @@
 module
 
-public import MinimalityExtra.PentagonalBipyramid.Theorem
+public import MinimalityExtra.PentagonalBipyramid.TwoHiddenFacesAndAVisibleOne
 
 /-!
 # Numbers for the narrow vertex

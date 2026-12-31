@@ -4,11 +4,11 @@ public import MinimalityExtra.PentagonalBipyramid.OnlyTheFace046HiddenAboveOne
 
 @[expose] public section
 
-
 /-!
 # Only the face `046` hidden, `b J + c ≤ 1`, and the proof of the whole case
 
-Proof of `BipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert`. The part `b J + c > 1` is `OnlyTheFace046HiddenAboveOne`.
+`bipyramid_locallyRupert_of_only_the_face_046_hidden` is the whole case, without the tie `b = 1`, `J + c = 1`
+(`OnlyTheFace046HiddenAtTheTie`). The part `b J + c > 1` is `OnlyTheFace046HiddenAboveOne`.
 Here `b < 1`. `J + c = 1`: views from the neighbors `0`, `4` of the apexes. `J + c > 1`, with `v` the letter of the face `126` and
 `k + (J + c - 1) v ≥ 0`: a visible face at the apex vertex. Otherwise, with `R` the letter of the face `015`: for `R > a - w` a pentagon shadow
 along an apex edge, and for `R ≤ a - w` a view behind a vertex.
@@ -27,16 +27,6 @@ open MinimalityExtra.SweepThroughAFace
 variable {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {a b m i d f J c k : ℝ} {N : Nums}
 
 namespace LoneHiddenFaceBelowOne
-
-/-- Normals of a solid whose vertices are renamed. -/
-private theorem normal_comp {σ : Fin 7 → Fin 7} (hσ : Function.Injective σ) {s t : Finset (Fin 7)} {n : ℝ³} (h : IsOuterNormal x s n)
-    (e : t.image σ = s) : IsOuterNormal (fun j => x (σ j)) t n := by
-  subst e
-  intro p hp q
-  have H := h (σ p) (mem_image_of_mem σ hp) (σ q)
-  refine ⟨fun hq => H.1 (mem_image_of_mem σ hq), fun hq => H.2 fun c => ?_⟩
-  obtain ⟨l, hl, el⟩ := mem_image.1 c
-  exact hq (hσ el ▸ hl)
 
 private theorem poly {r b τ : ℝ} (r0 : 0 ≤ r) (b0 : 0 ≤ b) (b1 : b ≤ 1) (h : b + r * (1 + b - b ^ 2) ≤ τ * (1 + r * (2 - b))) :
     0 ≤ τ * (1 + r * τ + b) * (1 + r * τ + r ^ 2 * b) - (1 + r) * b * (1 + r * τ) ^ 2 := by
@@ -302,9 +292,9 @@ private theorem noExcess (R : N.Ring x U V) (F : Below N) (K : 0 < N.K) (A : N.J
   have h10 : x 1 - x 0 = view x (N.i - N.J) (-N.d - N.c) (N.f - N.k) := by
     rw [diff R 1 0]; simp [cp, ce, cg]
   refine Loc.of_comp hσ (bipyramidWithViewsFromNeighborsToTheApexesIsLocallyRupert _ ![V 3, V 4, V 0, V 1, V 2] ![U 3, U 4, U 0, U 1, U 2]
-    (normal_comp hσ R.b3 (by decide)) (normal_comp hσ R.b4 (by decide)) (normal_comp hσ R.b0 (by decide)) (normal_comp hσ R.b1 (by decide))
-    (normal_comp hσ R.b2 (by decide)) (normal_comp hσ R.a3 (by decide)) (normal_comp hσ R.a4 (by decide)) (normal_comp hσ R.a0 (by decide))
-    (normal_comp hσ R.a1 (by decide)) (normal_comp hσ R.a2 (by decide)) ?_ ?_ ?_ ?_ ?_)
+    (LoneHiddenFace.normal_comp hσ R.b3 (by decide)) (LoneHiddenFace.normal_comp hσ R.b4 (by decide)) (LoneHiddenFace.normal_comp hσ R.b0 (by decide)) (LoneHiddenFace.normal_comp hσ R.b1 (by decide))
+    (LoneHiddenFace.normal_comp hσ R.b2 (by decide)) (LoneHiddenFace.normal_comp hσ R.a3 (by decide)) (LoneHiddenFace.normal_comp hσ R.a4 (by decide)) (LoneHiddenFace.normal_comp hσ R.a0 (by decide))
+    (LoneHiddenFace.normal_comp hσ R.a1 (by decide)) (LoneHiddenFace.normal_comp hσ R.a2 (by decide)) ?_ ?_ ?_ ?_ ?_)
   · change 0 ≤ det3 (x 6 - x 4) (x 5 - x 4) (x 3 - x 4) * det3 (x 6 - x 4) (x 5 - x 4) (x 2 - x 4)
     rw [h64, h54, h34, h24, det_view, det_view]
     have e : (0 * ((-1) * 0 - 0 * (-1)) - (-1) * (1 * 0 - 0 * 0) + 1 * (1 * (-1) - (-1) * 0) : ℝ) = -1 := by ring
@@ -390,9 +380,9 @@ private theorem visible (R : N.Ring x U V) (L : N.Label) (F : Below N) {v : ℝ}
   have s34 : x 3 - x 4 = -(x 4 - x 3) := (neg_sub _ _).symm
   have W : StoppedWall.Ring (fun j => x (![2, 1, 0, 4, 3, 5, 6] j)) ![U 1, U 0, U 4, U 3, U 2] ![V 1, V 0, V 4, V 3, V 2]
       a' b' m' N.i d' N.f J₁ c' k' := by
-    refine ⟨normal_comp hσ R.a1 (by decide), normal_comp hσ R.a0 (by decide), normal_comp hσ R.a4 (by decide), normal_comp hσ R.a3 (by decide),
-      normal_comp hσ R.a2 (by decide), normal_comp hσ R.b1 (by decide), normal_comp hσ R.b0 (by decide), normal_comp hσ R.b4 (by decide),
-      normal_comp hσ R.b3 (by decide), normal_comp hσ R.b2 (by decide), ?_, ?_, ?_, c'0, e0, iJ', J'1⟩
+    refine ⟨LoneHiddenFace.normal_comp hσ R.a1 (by decide), LoneHiddenFace.normal_comp hσ R.a0 (by decide), LoneHiddenFace.normal_comp hσ R.a4 (by decide), LoneHiddenFace.normal_comp hσ R.a3 (by decide),
+      LoneHiddenFace.normal_comp hσ R.a2 (by decide), LoneHiddenFace.normal_comp hσ R.b1 (by decide), LoneHiddenFace.normal_comp hσ R.b0 (by decide), LoneHiddenFace.normal_comp hσ R.b4 (by decide),
+      LoneHiddenFace.normal_comp hσ R.b3 (by decide), LoneHiddenFace.normal_comp hσ R.b2 (by decide), ?_, ?_, ?_, c'0, e0, iJ', J'1⟩
     · change x 5 - x 4 = a' • (x 0 - x 4) + b' • (x 3 - x 4) - m' • (x 6 - x 4)
       rw [s34, s4 5, s4 0, s4 6, R.hA, ha', hb', hm']
       match_scalars <;> field_simp
@@ -604,9 +594,9 @@ private theorem pentagon (R : N.Ring x U V) (L : N.Label) (F : Below N) (K : 0 <
   have h'1 : h' ≤ 1 := by rw [hh', div_le_one k0]; linarith
   refine Loc.of_comp hσ (bipyramidWithAPentagonShadowAlongAnApexEdgeIsLocallyRupert _ ![V 1, V 2, V 3, V 4, V 0] ![U 1, U 2, U 3, U 4, U 0]
     a' b' m' i' d' f' J₁ c' k₁ h'
-    (normal_comp hσ R.b1 (by decide)) (normal_comp hσ R.b2 (by decide)) (normal_comp hσ R.b3 (by decide)) (normal_comp hσ R.b4 (by decide))
-    (normal_comp hσ R.b0 (by decide)) (normal_comp hσ R.a1 (by decide)) (normal_comp hσ R.a2 (by decide)) (normal_comp hσ R.a3 (by decide))
-    (normal_comp hσ R.a4 (by decide)) (normal_comp hσ R.a0 (by decide)) ?_ ?_ ?_ c'0 d'0 iJ' J'1 km' ?_ ?_ (.inr ?_) h'0 h'1 ?_)
+    (LoneHiddenFace.normal_comp hσ R.b1 (by decide)) (LoneHiddenFace.normal_comp hσ R.b2 (by decide)) (LoneHiddenFace.normal_comp hσ R.b3 (by decide)) (LoneHiddenFace.normal_comp hσ R.b4 (by decide))
+    (LoneHiddenFace.normal_comp hσ R.b0 (by decide)) (LoneHiddenFace.normal_comp hσ R.a1 (by decide)) (LoneHiddenFace.normal_comp hσ R.a2 (by decide)) (LoneHiddenFace.normal_comp hσ R.a3 (by decide))
+    (LoneHiddenFace.normal_comp hσ R.a4 (by decide)) (LoneHiddenFace.normal_comp hσ R.a0 (by decide)) ?_ ?_ ?_ c'0 d'0 iJ' J'1 km' ?_ ?_ (.inr ?_) h'0 h'1 ?_)
   · change x 6 - x 4 = a' • (x 3 - x 4) + b' • (x 0 - x 4) - m' • (x 5 - x 4)
     rw [s34, s4 6, s4 0, s4 5, R.hA, ha', hb', hm']
     match_scalars <;> field_simp
@@ -809,9 +799,9 @@ private theorem behind (R : N.Ring x U V) (L : N.Label) (F : Below N) (K : 0 < N
   have d42 := dq 4 0 1 0 (by unfold view; module)
   refine Loc.of_comp hσ (bipyramidWithAViewBehindAVertexIsLocallyRupert _ ![V 2, V 3, V 4, V 0, V 1] ![U 2, U 3, U 4, U 0, U 1]
     N.s1 N.a N.b N.m N.i N.d N.f h κ ρ
-    (normal_comp hσ R.b2 (by decide)) (normal_comp hσ R.b3 (by decide)) (normal_comp hσ R.b4 (by decide)) (normal_comp hσ R.b0 (by decide))
-    (normal_comp hσ R.b1 (by decide)) (normal_comp hσ R.a2 (by decide)) (normal_comp hσ R.a3 (by decide)) (normal_comp hσ R.a4 (by decide))
-    (normal_comp hσ R.a0 (by decide)) (normal_comp hσ R.a1 (by decide)) ?_ ?_ ?_ ?_ ?_ ?_ R.hm R.hB ρ0 (.inr ⟨?_, ?_, ?_⟩) h0 κ0 ?_ ?_ ?_ ?_ ?_)
+    (LoneHiddenFace.normal_comp hσ R.b2 (by decide)) (LoneHiddenFace.normal_comp hσ R.b3 (by decide)) (LoneHiddenFace.normal_comp hσ R.b4 (by decide)) (LoneHiddenFace.normal_comp hσ R.b0 (by decide))
+    (LoneHiddenFace.normal_comp hσ R.b1 (by decide)) (LoneHiddenFace.normal_comp hσ R.a2 (by decide)) (LoneHiddenFace.normal_comp hσ R.a3 (by decide)) (LoneHiddenFace.normal_comp hσ R.a4 (by decide))
+    (LoneHiddenFace.normal_comp hσ R.a0 (by decide)) (LoneHiddenFace.normal_comp hσ R.a1 (by decide)) ?_ ?_ ?_ ?_ ?_ ?_ R.hm R.hB ρ0 (.inr ⟨?_, ?_, ?_⟩) h0 κ0 ?_ ?_ ?_ ?_ ?_)
   · change 0 < det3 (x 4 - x 3) (x 6 - x 3) (x 5 - x 3) * det3 (x 0 - x 3) (x 6 - x 3) (x 5 - x 3)
     have h4 : x 4 - x 3 = view x 0 1 0 := by unfold view; module
     have h5 : x 5 - x 3 = view x 1 0 0 := by unfold view; module
@@ -922,7 +912,7 @@ private theorem J_belowOne (R : N.Ring x U V) (L : N.Label) (K : 0 < N.K) (X : 0
   · exact h (behind R L G K hv hR F.Jc p)
 
 /-- Only `046` hidden and `K > 0`, except `b = 1`, `J + c = 1`: without a passage near the trivial position. -/
-private theorem bipyramid_locallyRupert_of_only_the_face_046_hidden {a b m i d f J c k H s0 s1 : ℝ}
+theorem bipyramid_locallyRupert_of_only_the_face_046_hidden {a b m i d f J c k H s0 s1 : ℝ}
     (h : HasBipyramidNumbers x a b m i d f J c k H s0 s1) (K : 0 < b * (1 - i) - d * (a - 1))
     (X : 0 ≤ (1 - b) * k + m * (1 - J - c)) (Y : 1 - c - k + J * (m - b) < 0) (tie : ¬ (b = 1 ∧ J + c = 1)) : Loc x := by
   obtain ⟨U, V, R, L⟩ := exists_ring h
@@ -937,14 +927,3 @@ private theorem bipyramid_locallyRupert_of_only_the_face_046_hidden {a b m i d f
     exact tie ⟨b1', le_antisymm Jc F.Jc⟩
 
 end MinimalityExtra.PentagonalBipyramid
-
-namespace MinimalityExtra
-
-open PentagonalBipyramid
-
-theorem bipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert :
-    BipyramidWithOnlyTheFace046HiddenAndTheFace125VisibleIsLocallyRupert := by
-  intro x a b m i d f J c k H s0 s1 h K X Y tie
-  exact bipyramid_locallyRupert_of_only_the_face_046_hidden h (sub_pos.2 K) X Y tie
-
-end MinimalityExtra

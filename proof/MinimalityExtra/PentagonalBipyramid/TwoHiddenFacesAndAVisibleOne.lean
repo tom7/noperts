@@ -7,14 +7,15 @@ public import MinimalityExtra.PentagonalBipyramid.CornerCase
 public import MinimalityExtra.RingAgainstAQuadrilateral
 
 /-!
-# Bipyramids over a pentagon that are not Rupert are in one of three regions
-
-Proofs of `BipyramidThatIsNotRupertIsInOneOfThreeRegions` and `BipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert`.
+# The numbers of a bipyramid over a pentagon, and two hidden faces with a visible one
 
 - `exists_ring`, `numbers_of`: between `HasBipyramidNumbers` and the structures `Nums.Ring` and `Nums.Label`.
 - `J_farSide`: the case `H ≤ 0`.
-- `rup_of_visible`: the second theorem, for one solid. It joins the main case (`OpenShape.J_main_large`), the corner case (`lowFCorner`) and the regions of `Cases`.
-- `settled_of_regions`: the main class, from the three regions.
+- `rup_of_visible`: Suppose that in the view from `3` to `2` the faces `045` and `046` are hidden and `016` is not, that the plane of `0`, `5`, `6` has `2`
+  strictly on the side of `3` and `4` (`Nums.AltA`), and that the face `125` is visible in the view from `3` to `6` (`K > 0`). Then the solid is Rupert.
+  This is the only case with a passage far from the trivial position. Outside of some regions, the heights of the vertices in five views give inequalities
+  between nine numbers of the shape and two of the metric without a solution: the main case (`OpenShape.J_main_large`), the corner case (`lowFCorner`),
+  where thin solids have a passage that turns by a right angle, and the regions of `Cases`.
 -/
 
 @[expose] public section
@@ -28,7 +29,7 @@ open MinimalityExtra FiveRows
 open MinimalityExtra.CentersOfABipyramid (rot rot_inj)
 open MinimalityExtra.FiveWrongOrders (Loc)
 
-variable {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {Q : Finset ℝ³ → Prop} {N : Nums}
+variable {x : Fin 7 → ℝ³} {U V : Fin 5 → ℝ³} {N : Nums}
 
 /-! ## The numbers -/
 
@@ -64,7 +65,6 @@ theorem J_farSide {N : Nums} (R : N.Ring x U V) (L : N.Label) (front : N.b * N.s
 
 /-! ## The face `125` is visible in the view from `3` to `6` -/
 
-
 /-- With `J m ≤ k`, also `J d < c (1 - i)`, or the ring and a quadrilateral give a passage. -/
 theorem ring_loc (R : N.Ring x U V) (L : N.Label) (A : N.AltA) (km : N.J * N.m ≤ N.k) (cj : N.c * (1 - N.i) ≤ N.J * N.d) : Loc x :=
   RingAgainstQuadrilateral.solid_loc R L.e1 L.e2 L.es L.s10.le L.mb.le A.1 (by linarith [A.2.1]) A.2.2.1 A.2.2.2 km cj
@@ -98,61 +98,4 @@ theorem rup_of_visible (R : N.Ring x U V) (L : N.Label) (A : N.AltA) (K : 0 < N.
           (mul_div_cancel₀ _ (sub_pos.2 L.J1).ne') (by rw [mul_sub, mul_div_cancel₀ _ L.J0.ne']) (mul_div_cancel₀ _ L.c0.ne') t
       · exact (J_smallB R L hN A K km Jc b1).elim
 
-/-! ## The three regions -/
-
-/-- One of the four inequalities (`C` in the theorem). -/
-def Nums.Outside (N : Nums) : Prop := N.J * N.m ≤ N.k ∨ N.J * N.d ≤ N.c * (1 - N.i) ∨ N.b * N.J + N.c ≤ 1 ∨ 1 < (N.b * N.J + N.c) * N.s0
-
-/-- The three regions of `BipyramidThatIsNotRupertIsInOneOfThreeRegions`. -/
-def Nums.InRegions (N : Nums) : Prop :=
-  (N.AltA ∧ N.b * (1 - N.i) ≤ N.d * (N.a - 1) ∧ 0 ≤ N.H ∧ N.k < N.J * N.m ∧ N.m ≤ N.a ∧ N.J * (N.f - N.d) ≤ (1 - N.i) * (1 - N.c - N.k) ∧ 1 < (N.b * N.J + N.c) * N.s0) ∨
-  (N.AltB ∧ N.Outside ∧ (N.d * (N.a - 1) < N.b * (1 - N.i) → 1 ≤ N.J + N.c)) ∨
-  (¬ N.AltA ∧ ¬ N.AltB ∧ N.Outside)
-
-/-- **The main class.** If every solid with numbers in the three regions is settled, then the main class is settled. -/
-theorem settled_of_regions (h : ∀ (y : Fin 7 → ℝ³) (U V : Fin 5 → ℝ³) (N : Nums), N.Ring y U V → N.Label → Center y 4 → N.m ≤ N.b → N.InRegions → Settled Q y) : MainClass Q := by
-  intro x U V S b c1 c4 l
-  by_contra hR
-  have hR' := not_settled (rot_inj 2) hR
-  have hN : ¬ Loc fun i => x (rot 2 i) := fun l => hR' (Loc.rup l).settled
-  obtain ⟨N, R, L, F⟩ := numbers S b l
-  have S' := S.rot 2
-  have c4' : Center (fun i => x (rot 2 i)) 4 := (center_rot 2 4).2 c1
-  refine hR' (h _ _ _ N R L c4' (noOne R L hN).1 ?_)
-  by_cases A : N.AltA
-  · rcases lt_or_ge 0 N.K with K | K
-    · exact absurd (rup_of_visible R L A K).settled hR'
-    rcases le_or_gt (N.J * N.m) N.k with km | km
-    · exact absurd (J_tree S' R L c4' A K km) hN
-    have am : N.m ≤ N.a := not_lt.1 fun am => hN (J_plane R L A K am)
-    have fd : N.J * (N.f - N.d) ≤ (1 - N.i) * (1 - N.c - N.k) := not_lt.1 fun fd => hN (J_pentagonShadow R L A.1 km.le fd (by linarith [A.2.2.2]))
-    exact .inl ⟨A, sub_nonpos.1 K, not_lt.1 fun H => hN (J_farSide R L A.2.2.1 (by linarith [A.2.2.2]) km am fd H.le), km, am, fd,
-      lt_of_not_ge fun s => hN (J_small R L km (J_cd L fd) (J_g A km.le) s)⟩
-  · have ex : N.Outside := by
-      by_contra h
-      simp only [Nums.Outside, not_or, not_le, not_lt] at h
-      exact hN (J_small R L h.1 h.2.1 h.2.2.1 h.2.2.2)
-    by_cases B : N.AltB
-    · exact .inr (.inl ⟨B, ex, fun K => not_lt.1 fun h => hN (J_narrow R L (by linarith [B.2.2]) (sub_pos.2 K) h)⟩)
-    · exact .inr (.inr ⟨A, B, ex⟩)
-
 end MinimalityExtra.PentagonalBipyramid
-
-namespace MinimalityExtra
-
-open PentagonalBipyramid
-
-theorem bipyramidThatIsNotRupertIsInOneOfThreeRegions : BipyramidThatIsNotRupertIsInOneOfThreeRegions := by
-  intro W hW hR
-  let Q : Finset ℝ³ → Prop := fun W => ∃ x : Fin 7 → ℝ³, univ.image x = W ∧ ∃ N : Nums, HasBipyramidNumbers x N.a N.b N.m N.i N.d N.f N.J N.c N.k N.H N.s0 N.s1 ∧ N.m ≤ N.b ∧ N.InRegions
-  have main : MainClass Q := settled_of_regions fun y U V N R L _ mb r A => .inr ⟨fun j => A (y j), rfl, N, numbers_of (R.map A) L, mb, r⟩
-  obtain ⟨x, hx, N, h, mb, r⟩ := (settled_of_main main
-    (fun x U V S b c1 c4 t => (em (TwoZeros x U V)).elim (Ties.twoZerosBetweenCenters x U V S b c1 c4 t) (Ties.oneZeroBetweenCenters x U V S b c1 c4 t)) W hW).resolve_left hR
-  exact ⟨x, hx, N.a, N.b, N.m, N.i, N.d, N.f, N.J, N.c, N.k, N.H, N.s0, N.s1, h, mb, r⟩
-
-theorem bipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert : BipyramidWithTwoHiddenFacesAndAVisibleOneIsRupert := by
-  intro x a b m i d f J c k H s0 s1 h A1 A2 A3 A4 K
-  obtain ⟨U, V, R, L⟩ := exists_ring h
-  exact rup_of_visible R L ⟨A1, A2, A3, A4⟩ (sub_pos.2 K) (LinearEquiv.refl ℝ ℝ³)
-
-end MinimalityExtra
