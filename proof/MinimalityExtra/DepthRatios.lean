@@ -153,4 +153,96 @@ theorem lambda_divided_slack {u d w τ₀ y m : ℝ³} {z c a lam : ℝ}
   rw [ratioVel_dot_eq hmu, hdepth]
   field_simp [haz]
 
+/-- **Open interval around a feasible `λ₀` for a finite system of strict affine inequalities:**
+Directly supports Task 37 step 2: once a single `λ₀` satisfies all divided
+affine inequalities `0 < c k + λ₀ * a k`, there is an explicit `ε > 0` such
+that every `λ ∈ (λ₀ - ε, λ₀ + ε)` satisfies all of them simultaneously. -/
+theorem exists_lambda_interval_of_affine_rows {ι : Type*} [Fintype ι]
+    (c a : ι → ℝ) (lam₀ : ℝ)
+    (hfeas : ∀ k, 0 < c k + lam₀ * a k) :
+    ∃ ε : ℝ, 0 < ε ∧ ∀ (k : ι) (lam : ℝ), |lam - lam₀| < ε →
+      0 < c k + lam * a k := by
+  classical
+  have hex : ∀ k : ι, ∃ ε : ℝ, 0 < ε ∧ ∀ lam : ℝ, |lam - lam₀| < ε →
+      0 < c k + lam * a k := by
+    intro k
+    let B := |a k| + 1
+    have hB : 0 < B := by positivity
+    refine ⟨(c k + lam₀ * a k) / B, div_pos (hfeas k) hB, fun lam hlam => ?_⟩
+    have hmul : |lam - lam₀| * B < c k + lam₀ * a k := (lt_div_iff₀ hB).mp hlam
+    have hdiff : |(lam - lam₀) * a k| ≤ |lam - lam₀| * B := by
+      rw [abs_mul]
+      have : |a k| ≤ B := by dsimp only [B]; linarith
+      exact mul_le_mul_of_nonneg_left this (abs_nonneg _)
+    have hneg : -(|(lam - lam₀) * a k|) ≤ (lam - lam₀) * a k := neg_abs_le _
+    linarith
+  choose ε hε_pos hε using hex
+  by_cases hne : Nonempty ι
+  · let s := Finset.univ.image ε
+    have hs_ne : s.Nonempty := Finset.univ_nonempty.image ε
+    refine ⟨s.min' hs_ne, ?_, ?_⟩
+    · obtain ⟨k, _, hk⟩ := Finset.mem_image.mp (Finset.min'_mem s hs_ne)
+      rw [← hk]; exact hε_pos k
+    · intro k lam hlt
+      exact hε k lam
+        (lt_of_lt_of_le hlt (Finset.min'_le s (ε k) (Finset.mem_image_of_mem ε (Finset.mem_univ k))))
+  · exact ⟨1, one_pos, fun k => (hne ⟨k⟩).elim⟩
+
+/-- **Hit2 small-negative-`s` opening criterion (Task 37 step 1):**
+Given a finite family of contact rows `(x i, m i)` with `⟪m i, u⟫ = 0`, where
+every row is either:
+- a strict leading row (`0 < ⟪u, x i⟫ * ⟪m i, d⟫`),
+- an apex/tip row (`⟪u, x i⟫ = -δ` and `0 < ⟪m i, cross w (x i) + τ₀ - d⟫`), or
+- a depth-zero row (`⟪u, x i⟫ = 0` and `0 < ⟪m i, cross w (x i) + τ₀⟫`),
+there exists `δ₀ > 0` such that **every** row is strictly positive for all
+`0 < δ < δ₀` under `(ω, τ) = (cross u d + δ • w, δ • τ₀)`. -/
+theorem hit2_exists_delta_pos {ι : Type*} [Fintype ι]
+    (u d w τ₀ : ℝ³) (m : ι → ℝ³)
+    (x : ℝ → ι → ℝ³)
+    (hmu : ∀ i, ⟪m i, u⟫ = 0)
+    (hrow : ∀ i,
+      (∀ δ, 0 < δ → 0 < ⟪u, x δ i⟫ * ⟪m i, d⟫ ∧
+        |⟪m i, cross w (x δ i) + τ₀⟫| ≤ |⟪m i, cross w (x 0 i) + τ₀⟫| + 1 ∧
+        ⟪u, x 0 i⟫ * ⟪m i, d⟫ ≤ ⟪u, x δ i⟫ * ⟪m i, d⟫ ∧
+        0 < ⟪u, x 0 i⟫ * ⟪m i, d⟫) ∨
+      (∀ δ, 0 < δ → ⟪u, x δ i⟫ = -δ ∧ 0 < ⟪m i, cross w (x δ i) + τ₀ - d⟫) ∨
+      (∀ δ, 0 < δ → ⟪u, x δ i⟫ = 0 ∧ 0 < ⟪m i, cross w (x δ i) + τ₀⟫)) :
+    ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ (i : ι) (δ : ℝ), 0 < δ → δ < δ₀ →
+      0 < ⟪m i, cross (cross u d + δ • w) (x δ i) + δ • τ₀⟫ := by
+  classical
+  have hex : ∀ i : ι, ∃ δ₀ : ℝ, 0 < δ₀ ∧ ∀ δ : ℝ, 0 < δ → δ < δ₀ →
+      0 < ⟪m i, cross (cross u d + δ • w) (x δ i) + δ • τ₀⟫ := by
+    intro i
+    rcases hrow i with hlead | hapex | hzero
+    · let B := |⟪m i, cross w (x 0 i) + τ₀⟫| + 2
+      have hB : 0 < B := by positivity
+      have h0pos : 0 < ⟪u, x 0 i⟫ * ⟪m i, d⟫ := (hlead 1 one_pos).2.2.2
+      refine ⟨(⟪u, x 0 i⟫ * ⟪m i, d⟫) / B, div_pos h0pos hB, fun δ hδ0 hδ => ?_⟩
+      obtain ⟨_, hbd, hle0, _⟩ := hlead δ hδ0
+      rw [ratioVel_dot_eq (hmu i)]
+      have hneg : -B ≤ ⟪m i, cross w (x δ i) + τ₀⟫ := by
+        have := neg_abs_le ⟪m i, cross w (x δ i) + τ₀⟫
+        dsimp only [B]; linarith
+      have hmul : δ * B < ⟪u, x 0 i⟫ * ⟪m i, d⟫ := (lt_div_iff₀ hB).mp hδ
+      nlinarith
+    · refine ⟨1, one_pos, fun δ hδ0 _ => ?_⟩
+      obtain ⟨hd, hpos⟩ := hapex δ hδ0
+      rw [hit2_divided_slack_apex (hmu i) hd]
+      exact mul_pos hδ0 hpos
+    · refine ⟨1, one_pos, fun δ hδ0 _ => ?_⟩
+      obtain ⟨hd, hpos⟩ := hzero δ hδ0
+      rw [hit2_divided_slack_zero (hmu i) hd]
+      exact mul_pos hδ0 hpos
+  choose δ₀ hδ_pos hδ using hex
+  by_cases hne : Nonempty ι
+  · let s := Finset.univ.image δ₀
+    have hs_ne : s.Nonempty := Finset.univ_nonempty.image δ₀
+    refine ⟨s.min' hs_ne, ?_, ?_⟩
+    · obtain ⟨i, _, hi⟩ := Finset.mem_image.mp (Finset.min'_mem s hs_ne)
+      rw [← hi]; exact hδ_pos i
+    · intro i δ hδ0 hδlt
+      exact hδ i δ hδ0
+        (lt_of_lt_of_le hδlt (Finset.min'_le s (δ₀ i) (Finset.mem_image_of_mem δ₀ (Finset.mem_univ i))))
+  · exact ⟨1, one_pos, fun i => (hne ⟨i⟩).elim⟩
+
 end MinimalityExtra.DepthRatios
