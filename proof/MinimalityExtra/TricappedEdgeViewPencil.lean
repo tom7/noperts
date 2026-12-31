@@ -12,7 +12,8 @@ Proof of `TricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert`.
 A tetrahedron with three caps whose first cap number satisfies `1 ≤ d₁`. The vertex `0` is the hub, `123` is the base, the cap `4` is
 on `012`, `5` on `023` and `6` on `013`. Write `l`, `m`, `w` for the edges from the hub to the corners `1`, `2`, `3`. The views
 `u = m - I l - N w` with `u ⟂ l` and `d₃ / b₃₂ < N < b₂₃ / d₂` are looked at, after a small turn which lifts the corner `1` above the hub.
-`locallyRupert_of_view` is the geometric step for one such view, with no condition on the lengths and angles.
+`locallyRupert_of_view` is the geometric step for one such view, with no condition on the lengths and angles. The lemmas `of_outline`
+(an outline with one valley) and `row` are used for other views too.
 -/
 
 @[expose] public section
@@ -25,7 +26,7 @@ namespace MinimalityExtra.TricappedEdgeViewPencil
 
 /-- **An outline with one valley.** The heights `g j` are those of the vertices over the hub. Each corner, except the neighbors `q` and
 `q + 1`, has a lower neighbor, and all corners other than `a`, `b`, `c` are below the corner `b`. -/
-private theorem of_outline {x : Fin 7 → ℝ³} {u : ℝ³} (hx : Function.Injective x) {k : ℕ} (hk : 2 ≤ k) (r : ZMod (k + 1) → Fin 7)
+theorem of_outline {x : Fin 7 → ℝ³} {u : ℝ³} (hx : Function.Injective x) {k : ℕ} (hk : 2 ≤ k) (r : ZMod (k + 1) → Fin 7)
     (hr : Function.Injective r) (h : HasOutline (n := 7) x u (k := k) r) (g : Fin 7 → ℝ) (hg : ∀ j, g j = ⟪u, x j - x 0⟫)
     (a b c q : ZMod (k + 1)) (hz : ∀ i, i = a ∨ i = b ∨ i = c ∨ g (r i) < g (r b))
     (hq : ∀ i, i ≠ q → i ≠ q + 1 → g (r (i - 1)) < g (r i) ∨ g (r (i + 1)) < g (r i)) :
@@ -624,7 +625,46 @@ theorem locallyRupert_of_view (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b
   · exact hN (outlines_visible x (U I) hx U0 g hg h016 h014 h024 h025 h035 h036 h123 h124 h136 h235
       s123 s016 s014 s024 s025 s136 F1 n5 n6 n4 l1 z3 z5 z6 w0 L0 M1 wm lW)
 
-/-- **A tetrahedron with three caps with `1 ≤ d₁`, `1 ≤ d₂`, `1 < d₃`** is locally Rupert, if `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`, and
+/-- One row. Let `j` be a corner of the base and `i`, `k` the other two, `T = d_k / b_kj` and `q = b_jk / d_j`. If `T < q ≤ 1` and the
+solid is not locally Rupert, then the corner `i` is not below the hub in the view `x_j - (1 - T) x_i - T x_k`. -/
+theorem row {x : Fin 7 → ℝ³} {d : Fin 7 → ℝ} {b : Fin 7 → Fin 7 → ℝ} {i j k p q r : Fin 7} (H : Tent x d b i j k p q r)
+    (hx : Function.Injective x) (hN : ¬ IsLocallyRupert (univ.image x)) (Tq : d k / b k j < b j k / d j) (q1 : b j k ≤ d j) :
+    0 ≤ ⟪x i - x 0, view x i j k (1 - d k / b k j) (d k / b k j)⟫ := by
+  have di := H.ci.d0
+  have dj := H.cj.d0
+  have dk := H.ck.d0
+  have bij := H.ci.b0
+  have bkj := H.ck.b1
+  have bji := H.cj.b0
+  have fold := folds H hx hN
+  have sp : d i / b i j < b j i / d j := by rw [div_lt_div_iff₀ bij dj]; linarith [H.ij]
+  have T1 : d k / b k j < 1 := Tq.trans_le ((div_le_one dj).2 q1)
+  have T0 : 0 < d k / b k j := div_pos dk bkj
+  have u1 : b i j * (d i / b i j) = d i := mul_div_cancel₀ _ bij.ne'
+  have u2 : b k j * (d k / b k j) = d k := mul_div_cancel₀ _ bkj.ne'
+  have u3 : d j * (b j i / d j) = b j i := mul_div_cancel₀ _ dj.ne'
+  have u4 : d j * (b j k / d j) = b j k := mul_div_cancel₀ _ dj.ne'
+  set s := d i / b i j
+  set T := d k / b k j
+  have c : Continuous fun ε : ℝ => ⟪x i - x 0, view x i j k (1 - T - 2 * ε) (T + ε)⟫ := by unfold view; fun_prop
+  have pos : ∀ᶠ ε in 𝓝[>] (0 : ℝ), 0 < ε := self_mem_nhdsWithin
+  have k := Minimality.TricappedInterval.lim0 c (by
+    filter_upwards [pos, ev0 (f := fun ε => 1 - T - 2 * ε) (by fun_prop) (by simp only [mul_zero, sub_zero]; linarith),
+      ev0 (f := fun ε => b j k / d j - (T + ε)) (by fun_prop) (by simp only [add_zero]; linarith),
+      ev0 (f := fun ε => 1 - d j * ε) (by fun_prop) (by simp)] with ε e0 e1 e2 e3
+    refine (quad H hN (α := 1 - T - 2 * ε) (β := T + ε) ⟨e1, add_pos T0 e0, by linarith, ?_⟩ ?_ ?_ ?_ ?_).1
+    · rw [show 1 - (1 - T - 2 * ε) - (T + ε) = ε by ring]; linarith
+    · have h := mul_lt_mul_of_pos_left (show 1 - T - 2 * ε < s by linarith) bij
+      rwa [u1] at h
+    · have h := mul_lt_mul_of_pos_left (show T < T + ε by linarith) bkj
+      rwa [u2] at h
+    · have h := mul_lt_mul_of_pos_left (show 1 - T - 2 * ε < b j i / d j by linarith) dj
+      rwa [u3] at h
+    · have h := mul_lt_mul_of_pos_left (show T + ε < b j k / d j by linarith) dj
+      rwa [u4] at h)
+  simpa only [mul_zero, sub_zero, add_zero] using k
+
+/-- **A tetrahedron with three caps with `1 ≤ d₁`** is locally Rupert, if `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`, and
 the projections of the caps `5` and `6` perpendicular to the edge `01` have a positive product.
 
 Why: Look perpendicular to that edge, along `m - N w - I l` for `N` between `d₃ / b₃₂` and `b₂₃ / d₂`. The product of the two caps says
@@ -635,7 +675,7 @@ private theorem locallyRupert (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b
     (hS : ∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} :
       Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m)
     (n1 : IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃) (n2 : IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃)
-    (n3 : IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂) (c1 : 1 ≤ d₁) (c2 : 1 ≤ d₂) (c3 : 1 < d₃) (h12 : b₁₂ < d₁) (h13 : b₁₃ < d₁)
+    (n3 : IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂) (c1 : 1 ≤ d₁) (h12 : b₁₂ < d₁) (h13 : b₁₃ < d₁)
     (h23 : b₂₃ < d₂)
     (pos : ⟪x 5 - x 0, x 1 - x 0⟫ * ⟪x 6 - x 0, x 1 - x 0⟫ < ⟪x 5 - x 0, x 6 - x 0⟫ * ⟪x 1 - x 0, x 1 - x 0⟫) :
     IsLocallyRupert (univ.image x) := by
@@ -645,17 +685,25 @@ private theorem locallyRupert (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b
   set L : Letters := ⟨d₁, b₁₂, b₁₃, d₂, b₂₁, b₂₃, d₃, b₃₁, b₃₂, ⟪x 1 - x 0, x 1 - x 0⟫, ⟪x 2 - x 0, x 2 - x 0⟫,
     ⟪x 3 - x 0, x 3 - x 0⟫, ⟪x 1 - x 0, x 2 - x 0⟫, ⟪x 1 - x 0, x 3 - x 0⟫, ⟪x 2 - x 0, x 3 - x 0⟫⟩ with hL
   have M : Model x L := ⟨hx, hS', n1, n2, n3, rfl, rfl, rfl, rfl, rfl, rfl⟩
-  refine hN (isLocallyRupert_of_shape (L := L) (fun S G R => ?_) M c1 c2 c3 h12 h13 h23)
-  have P := S.pos
-  -- the two metric rows
-  have y0 : ⟪x 1 - x 0, x 3 - x 0⟫ < ⟪x 1 - x 0, x 2 - x 0⟫ := (basicRows S G R).2
-  have d10 : 0 < d₁ := P.d1
-  have d20 : 0 < d₂ := P.d2
-  have d30 : 0 < d₃ := P.d3
-  have b210 : 0 < b₂₁ := P.b21
-  have b320 : 0 < b₃₂ := P.b32
-  have b120 : 0 < b₁₂ := S.b120
-  have b130 : 0 < b₁₃ := S.b130
+  have G := M.gram
+  obtain ⟨d, b, Tn⟩ := tent_of_solid hS'
+  obtain ⟨a1, a2, a3⟩ := numbers Tn n1
+  obtain ⟨a4, a5, a6⟩ := numbers Tn.rot.swap n2
+  obtain ⟨a7, a8, a9⟩ := numbers Tn.rot n3
+  have d10 : 0 < d₁ := a1 ▸ Tn.ci.d0
+  have d20 : 0 < d₂ := a4 ▸ Tn.cj.d0
+  have d30 : 0 < d₃ := a7 ▸ Tn.ck.d0
+  have b120 : 0 < b₁₂ := a2 ▸ Tn.ci.b0
+  have b130 : 0 < b₁₃ := a3 ▸ Tn.ci.b1
+  have b320 : 0 < b₃₂ := a9 ▸ Tn.ck.b1
+  have p23 : d₂ * d₃ < b₂₃ * b₃₂ := by rw [a4, a6, a7, a9]; exact Tn.jk
+  have hr' : d₃ / b₃₂ < b₂₃ / d₂ := by rw [div_lt_div_iff₀ b320 d20]; linarith
+  -- the two metric inequalities
+  have y0 : ⟪x 1 - x 0, x 3 - x 0⟫ < ⟪x 1 - x 0, x 2 - x 0⟫ :=
+    (Minimality.PathInTheBasePlane.order Tn hx hN (by rw [← a2, ← a1]; exact h12.le) (by rw [← a3, ← a1]; exact h13.le)
+      (by rw [← a6, ← a4]; exact h23.le)).2.1.1
+  have rowB := row Tn hx hN (by rw [← a7, ← a9, ← a6, ← a4]; exact hr') (by rw [← a6, ← a4]; exact h23.le)
+  rw [← a7, ← a9] at rowB
   set l := x 1 - x 0 with hl
   set m := x 2 - x 0 with hm
   set w := x 3 - x 0 with hw
@@ -666,14 +714,10 @@ private theorem locallyRupert (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b
   set r := b₂₃ / d₂ with hr
   have h0 : 0 < h := div_pos d30 b320
   have r1 : r < 1 := (div_lt_one d20).2 h23
-  have hr' : h < r := by
-    rw [hh, hr, div_lt_div_iff₀ b320 d20]; linarith [S.p23]
   have h1 : h < 1 := hr'.trans r1
   have B : (1 - h) * (⟪l, l⟫ - ⟪l, w⟫) ≤ ⟪l, m⟫ - ⟪l, w⟫ := by
-    have h21 : L.d2 < L.b21 := S.h21
-    have k := (Minimality.CapRows.quadEnds R (L := L) d20 b320 b120 h12 h21 P.lam h0 hr' r1 le_rfl hr'.le).1
-    change 0 ≤ L.dot (1, 0, 0) (-(1 - h), 1, -h) at k
-    simp only [Letters.dot, hL] at k
+    have k : 0 ≤ ⟪l, m - (1 - h) • l - h • w⟫ := rowB
+    simp only [inner_sub_right, real_inner_smul_right] at k
     linear_combination k
   set T := ⟪l, l⟫ with hT
   have T0 : 0 < T := real_inner_self_pos.2 (sub_ne_zero.2 (hx.ne (by decide)))
@@ -703,9 +747,18 @@ private theorem locallyRupert (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b
   have E3 : b₃₁ • l + b₃₂ • m = d₃ • w + (1 - d₃ + b₃₁ + b₃₂) • v4 := by
     have k : x 0 + b₃₁ • x 1 + b₃₂ • x 2 = d₃ • x 3 + (1 + b₃₁ + b₃₂ - d₃) • x 4 := n3
     rw [hm, hw, hl, h4v]; linear_combination (norm := module) k
-  have D1 : 0 < 1 - d₁ + b₁₂ + b₁₃ := zero_lt_one.trans S.D1
-  have D2 : 0 < 1 - d₂ + b₂₁ + b₂₃ := zero_lt_one.trans S.D2
-  have D3 : 0 < 1 - d₃ + b₃₁ + b₃₂ := zero_lt_one.trans S.D3
+  have D1 : 0 < 1 - d₁ + b₁₂ + b₁₃ := by
+    have k := one_lt_D Tn.rot hx hN
+    simp only [Minimality.TricappedInterval.D] at k
+    rw [a1, a2, a3]; linarith
+  have D2 : 0 < 1 - d₂ + b₂₁ + b₂₃ := by
+    have k := one_lt_D Tn hx hN
+    simp only [Minimality.TricappedInterval.D] at k
+    rw [a4, a5, a6]; linarith
+  have D3 : 0 < 1 - d₃ + b₃₁ + b₃₂ := by
+    have k := one_lt_D Tn.rot.rot hx hN
+    simp only [Minimality.TricappedInterval.D] at k
+    rw [a7, a8, a9]; linarith
   have e5 : ∀ N : ℝ, (1 - d₁ + b₁₂ + b₁₃) * ⟪a - N • c, v5⟫ = b₁₂ * ⟪a - N • c, m⟫ + b₁₃ * ⟪a - N • c, w⟫ := fun N => by
     have k := congrArg (fun y => ⟪a - N • c, y⟫) E1
     simp only [inner_add_right, real_inner_smul_right, perp] at k

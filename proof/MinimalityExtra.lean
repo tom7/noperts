@@ -17362,8 +17362,8 @@ section TricappedPositiveProduct
 /-! ## Tetrahedra with three caps: two caps seen along an edge at the hub -/
 
 /-- **A positive product along an edge at the hub.** The solid is a tetrahedron `0123` with the caps `4` on `012`, `5` on `023` and `6` on
-`013`, with the numbers of `IsCapWithNumbers`. Suppose `1 ≤ d₁`, `1 ≤ d₂`, `1 < d₃`, and `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`. Let `l`, `L`,
-`M` be the vectors from the hub `0` to the corner `1` and to the caps `5` and `6`, and let `x'` be the projection of `x` perpendicular to `l`.
+`013`, with the numbers of `IsCapWithNumbers`. Suppose `1 ≤ d₁`, and `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`. There is no condition on `d₂` or
+`d₃`. Let `l`, `L`, `M` be the vectors from the hub `0` to the corner `1` and to the caps `5` and `6`, and let `x'` be the projection of `x` perpendicular to `l`.
 If `L'·M' > 0`, the solid is locally Rupert. (The last hypothesis is this inequality, multiplied by `l·l`.)
 
 For example, let the hub be the origin, let the corners `1`, `2`, `3` be the unit vectors, and let `d₁, b₁₂, b₁₃ = 1, 2/5, 4/5`,
@@ -17380,10 +17380,84 @@ def TricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert : Prop :=
     (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
       ∃ m, IsOuterNormal x t m) →
     IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
-    1 ≤ d₁ → 1 ≤ d₂ → 1 < d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ →
+    1 ≤ d₁ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ →
     ⟪x 5 - x 0, x 1 - x 0⟫ * ⟪x 6 - x 0, x 1 - x 0⟫ < ⟪x 5 - x 0, x 6 - x 0⟫ * ⟪x 1 - x 0, x 1 - x 0⟫ → IsLocallyRupert (Finset.univ.image x)
 
+/-- **Two products of opposite sign along the second edge at the hub.** The solid and the numbers of the caps are those of
+`TricappedWithPositiveProductAlongAHubEdgeIsLocallyRupert`. Suppose `1 ≤ d₂`, `1 ≤ d₃`, and `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`. There is no
+condition on `d₁`. Let `m` be the vector from the hub `0` to the corner `2`, let `L`, `M`, `W` be the vectors from the hub to the caps `5`,
+`6` and `4`, and let `x'` be the projection of `x` perpendicular to `m`. If `L'·M' > 0 > L'·W'`, the solid is locally Rupert. (The last two
+hypotheses are these inequalities, multiplied by `m·m`.)
+
+So, looking along the edge `02`, the solid is locally Rupert if the cap `5` is on the same side of the line through that edge as the cap
+`6`, and on the other side as the cap `4`, in the sense of the angle: less than a right angle from `6` and more than one from `4`.
+
+For example, let the hub be the origin, let the corners be `1 = (1, 0, 0)`, `2 = (-1, 4, 0)`, `3 = (-3, -5/2, 7)`, and let
+`d₁, b₁₂, b₁₃ = 1, 2/5, 4/5`, `d₂, b₂₁, b₂₃ = 1, 4, 4/5`, `d₃, b₃₁, b₃₂ = 2, 4, 4`. This solid also satisfies the hypotheses of
+`TricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert`.
+
+Why: Look along a view perpendicular to the edge `02` in which the corner `2` is level with the hub, the caps `5` and `6` are above it and
+the cap `4` is below it. The two products and the inequalities that hold for every solid which is not locally Rupert give such a view. Turn
+it a little, so that `2` is below the hub. The outline is one of twelve polygons, and each of them has one valley. -/
+def TricappedWithTwoProductsOfOppositeSignAlongTheSecondHubEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ →
+    ⟪x 5 - x 0, x 2 - x 0⟫ * ⟪x 6 - x 0, x 2 - x 0⟫ < ⟪x 5 - x 0, x 6 - x 0⟫ * ⟪x 2 - x 0, x 2 - x 0⟫ →
+    ⟪x 5 - x 0, x 4 - x 0⟫ * ⟪x 2 - x 0, x 2 - x 0⟫ < ⟪x 5 - x 0, x 2 - x 0⟫ * ⟪x 4 - x 0, x 2 - x 0⟫ → IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two products of opposite sign along the third edge at the hub.** This is
+`TricappedWithTwoProductsOfOppositeSignAlongTheSecondHubEdgeIsLocallyRupert` with the edge `w` from the hub `0` to the corner `3` in place of
+`m`, and with `M` and `W` exchanged: if `x'` is the projection of `x` perpendicular to `w` and `L'·W' > 0 > L'·M'`, the solid is locally
+Rupert. The other hypotheses are the same.
+
+So, looking along the edge `03`, the solid is locally Rupert if the cap `5` is less than a right angle from the cap `4` and more than one
+from the cap `6`.
+
+Why: The view and the outlines are those for the second edge, with the corners `2` and `3` exchanged, and the caps `6` and `4`. -/
+def TricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ →
+    ⟪x 5 - x 0, x 3 - x 0⟫ * ⟪x 4 - x 0, x 3 - x 0⟫ < ⟪x 5 - x 0, x 4 - x 0⟫ * ⟪x 3 - x 0, x 3 - x 0⟫ →
+    ⟪x 5 - x 0, x 6 - x 0⟫ * ⟪x 3 - x 0, x 3 - x 0⟫ < ⟪x 5 - x 0, x 3 - x 0⟫ * ⟪x 6 - x 0, x 3 - x 0⟫ → IsLocallyRupert (Finset.univ.image x)
+
 end TricappedPositiveProduct
+
+section HexagonalContacts
+
+open scoped RealInnerProductSpace
+
+/-! ## An outline with six corners and a motion with four contacts -/
+
+/-- **A hexagonal outline with four contacts that can be released.** Take a finite solid and a view `u` whose outline is a hexagon with the
+corners `l, M, w, L, m, W` in this order (the path `r` lists them as `m, L, w, M, l, W`). We turn the solid about an axis given by a vector `c`
+with `⟪c, u⟫ = 1`. The vector `c` is chosen such that the velocity of `M` on the screen is parallel to the side `lM`, and the velocity of `L`
+to the side `Lm`; these are the two equations for `c`. Then the velocity of `m` is parallel to both of its sides, so there are four contacts.
+Whether the velocity of a vertex `v` points into the outline at the side `d` is the sign of `⟪d, v - m⟫ - ⟪c, d⟫ * ⟪u, v - m⟫`. If this is
+positive at the remaining eight pairs of a side and one of its ends, the solid is locally Rupert: A small change of `c` and a translation
+release the four contacts.
+
+The conditions `⟪u, m - M⟫ ≠ 0`, `⟪u, m - L⟫ ≠ 0` and `det3 (l - M) (m - L) u ≠ 0` say that the release is possible.
+
+For example, this applies to a tetrahedron with three caps with all of `d₁, d₂, d₃ ≥ 1`, in the views `a + y b + z c` with `y, z ≥ 0` and
+`y + z > 0`, where `a`, `b`, `c` are the edges from the hub to the corners of the base: There the outline is the hexagon of the six other
+vertices. -/
+def HexagonalOutlinesWithFourContactsThatCanBeReleasedAreLocallyRupert : Prop :=
+  ∀ (n : ℕ) (x : Fin n → ℝ³) (r : Fin 6 → Fin n) (u c l M w L m W : ℝ³), Function.Injective r → HasOutline x u r →
+    (fun i => x (r i)) = ![m, L, w, M, l, W] → ⟪c, u⟫ = 1 → ⟪u, m - M⟫ ≠ 0 → ⟪u, m - L⟫ ≠ 0 → det3 (l - M) (m - L) u ≠ 0 →
+    ⟪c, l - M⟫ * ⟪u, m - M⟫ = ⟪l - M, m - M⟫ → ⟪c, m - L⟫ * ⟪u, m - L⟫ = ⟪m - L, m - L⟫ →
+    0 < ⟪M - l, l - m⟫ - ⟪c, M - l⟫ * ⟪u, l - m⟫ → 0 < ⟪w - M, M - m⟫ - ⟪c, w - M⟫ * ⟪u, M - m⟫ →
+    0 < ⟪w - M, w - m⟫ - ⟪c, w - M⟫ * ⟪u, w - m⟫ → 0 < ⟪L - w, w - m⟫ - ⟪c, L - w⟫ * ⟪u, w - m⟫ →
+    0 < ⟪L - w, L - m⟫ - ⟪c, L - w⟫ * ⟪u, L - m⟫ → 0 < ⟪W - m, W - m⟫ - ⟪c, W - m⟫ * ⟪u, W - m⟫ →
+    0 < ⟪l - W, W - m⟫ - ⟪c, l - W⟫ * ⟪u, W - m⟫ → 0 < ⟪l - W, l - m⟫ - ⟪c, l - W⟫ * ⟪u, l - m⟫ →
+    IsLocallyRupert (Finset.univ.image x)
+
+end HexagonalContacts
 
 section TricappedThreeCapRows
 

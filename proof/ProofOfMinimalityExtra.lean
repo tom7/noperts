@@ -588,6 +588,8 @@ public import MinimalityExtra.TwoRowStar
 public import MinimalityExtra.TwoRowStarTip
 public import MinimalityExtra.TricappedEdgeViewPencil
 public import MinimalityExtra.TwoRowFaces
+public import MinimalityExtra.TricappedHubEdgeTwoProducts
+public import MinimalityExtra.TricappedInwardMotion
 public import Minimality.Tilt
 public import Minimality.Thm73
 public import Minimality.OctaTools
@@ -6046,3 +6048,49 @@ example : MinimalityExtra.SixVerticesAndATipWithALargeCoefficientAndTwoViewsAreL
 -- A lemma without a statement in `MinimalityExtra.lean`.
 /-- info: 'MinimalityExtra.TwoRowStar.views_J' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TwoRowStar.views_J
+
+-- `TricappedWithTwoProductsOfOppositeSignAlongTheSecondHubEdgeIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithTwoProductsOfOppositeSignAlongTheSecondHubEdgeIsLocallyRupert :=
+  MinimalityExtra.tricappedWithTwoProductsOfOppositeSignAlongTheSecondHubEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithTwoProductsOfOppositeSignAlongTheSecondHubEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoProductsOfOppositeSignAlongTheSecondHubEdgeIsLocallyRupert
+
+-- `TricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert`.
+example : MinimalityExtra.TricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert :=
+  MinimalityExtra.tricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert
+/-- info: 'MinimalityExtra.tricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert
+
+-- `HexagonalOutlinesWithFourContactsThatCanBeReleasedAreLocallyRupert`.
+example : MinimalityExtra.HexagonalOutlinesWithFourContactsThatCanBeReleasedAreLocallyRupert :=
+  MinimalityExtra.hexagonalOutlinesWithFourContactsThatCanBeReleasedAreLocallyRupert
+/-- info: 'MinimalityExtra.hexagonalOutlinesWithFourContactsThatCanBeReleasedAreLocallyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.hexagonalOutlinesWithFourContactsThatCanBeReleasedAreLocallyRupert
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TricappedHubEdgeTwoProducts.locallyRupert_of_high' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TricappedHubEdgeTwoProducts.locallyRupert_of_high
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.ThreeCapMotion.inwardMotion_of_outline' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreeCapMotion.inwardMotion_of_outline
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.ThreeCapMotion.inwardMotion_of_covectors' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreeCapMotion.inwardMotion_of_covectors
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.ThreeCapMotion.isLocallyRupert_of_contacts' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreeCapMotion.isLocallyRupert_of_contacts
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'Minimality.TricappedRows.outline_pencil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedRows.outline_pencil
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'Minimality.TricappedRows.isLocallyRupert_of_contacts_pencil' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedRows.isLocallyRupert_of_contacts_pencil
+
+-- A lemma without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.ThreeCapMotion.isLocallyRupert_of_shear' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.ThreeCapMotion.isLocallyRupert_of_shear
