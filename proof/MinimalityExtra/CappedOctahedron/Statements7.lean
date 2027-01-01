@@ -10,7 +10,7 @@ Definitions of propositions (`def ... : Prop`) in the namespace and the style of
 `Q a = x (3 + a) - x 6 = ∑ b, q a b • P b` with `q a b < 1` for `a ≠ b`, and `G l` is the normal of the face with only `x l` next to the tip, scaled
 such that `⟪G l, P l⟫ = 1`. In addition `W = Q k - P i` is the edge from `x i` to `x (3 + k)`. "Higher" means higher in the direction `W`.
 
-`ThreeAcuteAnglesOfNotLocally` is open. It is not proved here; `nearSideOfThreeAcuteAngles` says what follows from it.
+The proofs of the last two statements are in `MinimalityExtra/NearSide`.
 -/
 
 @[expose] public section
@@ -100,8 +100,11 @@ def HighestCornerAlongCapEdgeOfNotLocally : Prop :=
     q i i / (q i j + q i k - 1) * -⟪W, P i⟫ + q k k * ⟪P j, P j⟫ ≤ ⟪W, P j⟫ ∧
       0 < ⟪W, P j⟫ ∧ ⟪W, P k⟫ < ⟪W, P j⟫ ∧ ⟪W, Q j⟫ < ⟪W, P j⟫ ∧ ⟪W, Q k⟫ < ⟪W, P j⟫
 
-/-- **Open: three acute angles at `x (3 + k)`.** One wrong sign, strictly, on the near side of the cap. This statement is not proved. It is equivalent
-to `OneWrongSignOnNearSideLocally`, see `nearSideOfThreeAcuteAngles`. -/
+/-- **Three acute angles at `x (3 + k)`.** One wrong sign, strictly, on the near side of the cap. This is equivalent to `OneWrongSignOnNearSideLocally`, see
+`nearSideOfThreeAcuteAngles`.
+
+Why: Each angle is an inequality between real numbers. It follows from a few heights that are known if the solid is not locally Rupert, multiplied by positive
+numbers. What remains are signs of polynomials on cubes, which are checked with about 100 boxes. -/
 def ThreeAcuteAnglesOfNotLocally : Prop :=
   ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
     (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →
@@ -123,8 +126,10 @@ def ThreeAcuteAnglesOfNotLocally : Prop :=
     ¬ IsLocallyRupert (Finset.univ.image x) →
     ⟪W, P k⟫ < ⟪W, Q k⟫ ∧ ⟪W, Q j⟫ < ⟪W, Q k⟫ ∧ 0 < ⟪W, Q k⟫
 
-/-- **Open: one wrong sign on the near side of the cap.** All such solids are locally Rupert. This statement is not proved; it follows from
-`ThreeAcuteAnglesOfNotLocally`. -/
+/-- **One wrong sign on the near side of the cap.** All such solids are locally Rupert, for all lengths and angles. The sign is strict: `⟪G i, P j⟫ < 0`. The case
+`⟪G i, P j⟫ = 0` is not included.
+
+Why: The three angles of `ThreeAcuteAnglesOfNotLocally` are acute, and then a view along an edge of the cap shows a local passage. -/
 def OneWrongSignOnNearSideLocally : Prop :=
   ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
     (∀ s ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x s m) →

@@ -192,14 +192,13 @@ side is `h k ≤ h j`. The products are those of the three vectors `A k - p i`, 
 structure FactsForOneWrongSign (p A : Fin 3 → ℝ³) (q n : Fin 3 → Fin 3 → ℝ) (h : Fin 3 → ℝ) (i j k : Fin 3) : Prop where
   near_product : h j ≤ h k → ⟪A k - p i, A i - p j⟫ ≤ 0
   near_other_products : h j ≤ h k → 0 < ⟪A k - p i, A j - p k⟫ ∨ 0 < ⟪A j - p k, A i - p j⟫
-  near_lengths : h j ≤ h k → -n i j * (‖p i‖ ^ 2 - ⟪p i, p j⟫) < ‖p j‖ ^ 2 - ⟪p i, p j⟫
   near_coordinates : h j ≤ h k → (1 - q i j) * (1 - q j i) ≤ q i i * q j j
-  /-- One of the three angles of `ThreeAcuteAnglesOfNotLocally` is not acute. If all three were always acute, then the near side with `n i j < 0` would be closed. -/
-  near_angles : h j ≤ h k → n i j < 0 → ⟪A k - p i, A k - p k⟫ ≤ 0 ∨ ⟪A k - p i, A k - A j⟫ ≤ 0 ∨ ⟪A k - p i, A k⟫ ≤ 0
+  /-- On the near side, the sign is a tie (`OneWrongSignOnNearSideLocally`). -/
+  near_tie : h j ≤ h k → n i j = 0
   far_products : h k ≤ h j → q i k * q j i ≤ q i i * q j k → 0 < ⟪A k - p i, A i - p j⟫ ∨ 0 < ⟪A j - p k, A k - p i⟫
 
-/-- **Open. All coordinates are less than `1`, the sum of the piercing numbers is less than `1`, and exactly one sign is wrong.** Three parts are left: the near side with `n i j < 0`, which is equivalent to
-`ThreeAcuteAnglesOfNotLocally` if one asks for local passages, the tie `n i j = 0`, and the far side. -/
+/-- **Open. All coordinates are less than `1`, the sum of the piercing numbers is less than `1`, and exactly one sign is wrong.** Two parts are left: the tie `n i j = 0` on the
+near side, and the far side. -/
 def OpenCaseOneWrongSign : Prop :=
   ∀ p q n c, RemainingSolid p q n c → ∑ l, c l < 1 → (∀ i l, i ≠ l → q i l < 1) → ∀ i j k, i ≠ j → j ≠ k → i ≠ k → n i j ≤ 0 →
     (∀ l m, l ≠ m → (l, m) ≠ (i, j) → 0 < n l m) →

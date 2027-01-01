@@ -2,6 +2,7 @@ module
 
 public import MinimalityExtra.TenOpenCases.RightAngledPoint
 public import MinimalityExtra.PiercingSumOne.WrongSign
+public import MinimalityExtra.NearSide.NearSideLocally
 
 /-!
 # The facts that the open cases may use
@@ -336,7 +337,7 @@ theorem Chart.one_wrong_sign (S : Chart p q n c) (hL : ¬ IsLocallyRupert (tipAn
   have skj : 0 < n k j := h2 k j hjk.symm (by simp [hik.symm])
   have gj : ⟪G i, p j⟫ ≤ 0 := (hG i j).trans_le h1
   have g1 : ∀ l, ⟪G l, ![pts p q 0, pts p q 1, pts p q 2] l - pts p q 6⟫ = 1 := fun l => by rw [edge_eq, hG, S.shape.one]
-  refine ⟨fun near => ?_, fun near => ?_, fun near => ?_, fun near => ?_, fun near neg => ?_, fun far hc => ?_⟩
+  refine ⟨fun near => ?_, fun near => ?_, fun near => ?_, fun near => ?_, fun far hc => ?_⟩
   · by_contra! k1
     refine N (oneWrongSignBelowTheCap _ q S.ten S.coords hq k j i hjk.symm hij.symm hik.symm G GN H top p E ?_ ?_ ?_ ?_ ?_ gj ?_ ?_) <;> try rw [hG]; assumption
     · rw [inner_sub_right, hH, hH]; exact sub_nonpos.2 near
@@ -346,19 +347,10 @@ theorem Chart.one_wrong_sign (S : Chart p q n c) (hL : ¬ IsLocallyRupert (tipAn
     · rw [inner_sub_right, hH, hH]; exact sub_nonpos.2 near
     · rw [far_eq, far_eq, far_eq]; exact k1
   · by_contra! k1
-    refine N (oneSignWithTwoNonpositiveProductsLocally _ q S.ten S.coords hq k j i hjk.symm hij.symm hik.symm G GN H top p E ?_ ?_ ?_ ?_ ?_ gj ?_ fun k2 => absurd k2 ?_) <;> try rw [hG]; assumption
-    · rw [inner_sub_right, hH, hH]; exact sub_nonpos.2 near
-    · rw [hG, hG, S.shape.one, one_mul, real_inner_self_eq_norm_sq, real_inner_self_eq_norm_sq, real_inner_comm (p i) (p j)]; exact k1.not_gt
-  · by_contra! k1
     refine N (oneWrongSignNearSideOfCapLocally _ q S.ten S.coords hq G GN g1 i j k hij hjk hik H ?_ ?_ ?_ ?_ ?_ ?_ top ?_ k1) <;> simp only [edge_eq, hG, hH] <;> assumption
   · by_contra! k1
-    obtain ⟨-, -, -, -, k2⟩ := highestCornerAlongCapEdgeOfNotLocally _ q S.ten S.coords hq G GN g1 i j k hij hjk hik H (by simpa only [edge_eq, hG] using h1) (by simpa only [edge_eq, hG] using sik)
-      (by simpa only [edge_eq, hG] using sji) (by simpa only [edge_eq, hG] using sjk) (by simpa only [edge_eq, hG] using ski) (by simpa only [edge_eq, hG] using skj) top
-      (by simpa only [edge_eq, hH] using near) N
-    simp only [edge_eq, far_eq] at k2
-    simp only [inner_sub_right _ _ (p k), inner_sub_right _ _ (∑ m, q j m • p m), sub_pos] at k1
-    refine N (fourHeightsAlongACapEdgeLocally _ q S.ten S.coords hq G GN g1 i j k hij hjk hik ?_ ?_ ?_ ?_ ?_ ?_) <;> simp only [edge_eq, far_eq, hG]
-    exacts [neg, skj.le, k2, k1.1, k1.2.1, k1.2.2]
+    refine N (oneWrongSignOnNearSideLocally _ q S.ten S.coords hq G GN g1 i j k hij hjk hik H ?_ ?_ ?_ ?_ ?_ ?_ top ?_) <;> simp only [edge_eq, hG, hH]
+    exacts [lt_of_le_of_ne h1 k1, sik, sji, sjk, ski, skj, near]
   · by_contra! k1
     refine N (locallyRupertForTwoViewsWithOneWrongSign _ q S.ten S.coords hq i j k hij hjk hik (G i) (G j) (G k) H (GN i) (GN j) (GN k) top (by rw [edge_eq, hG]; exact h1) (by rw [edge_eq, hG]; exact sji.le)
       (by rw [edge_eq, hG]; exact sjk.le) (by rw [edge_eq, hG]; exact ski.le) (by rw [edge_eq, hG]; exact skj.le) ?_ hc ?_ ?_)

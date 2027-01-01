@@ -628,6 +628,8 @@ public import MinimalityExtra.CappedOctahedron.Statements12
 public import MinimalityExtra.PiercingSumOne.WrongSign
 public import MinimalityExtra.PiercingSumOne.Examples
 public import MinimalityExtra.CappedOctahedron.Statements13
+public import MinimalityExtra.NearSide.NearSideLocally
+public import MinimalityExtra.NearSide.Examples
 public import MinimalityExtra.FacePlaneViews
 public import MinimalityExtra.CappedOctahedron.Statements14
 public import MinimalityExtra.AlongASide
@@ -6606,6 +6608,18 @@ example : MinimalityExtra.CappedOctahedronPentagonViewAlongASideFaceLocally :=
   MinimalityExtra.cappedOctahedronPentagonViewAlongASideFaceLocally
 /-- info: 'MinimalityExtra.cappedOctahedronPentagonViewAlongASideFaceLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronPentagonViewAlongASideFaceLocally
+
+-- `ThreeAcuteAnglesOfNotLocally`.
+example : MinimalityExtra.ThreeAcuteAnglesOfNotLocally :=
+  MinimalityExtra.threeAcuteAnglesOfNotLocally
+/-- info: 'MinimalityExtra.threeAcuteAnglesOfNotLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeAcuteAnglesOfNotLocally
+
+-- `OneWrongSignOnNearSideLocally`.
+example : MinimalityExtra.OneWrongSignOnNearSideLocally :=
+  MinimalityExtra.oneWrongSignOnNearSideLocally
+/-- info: 'MinimalityExtra.oneWrongSignOnNearSideLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneWrongSignOnNearSideLocally
 
 -- `LocallyForBaseNormalSumAboveOne`.
 example : MinimalityExtra.LocallyForBaseNormalSumAboveOne :=
