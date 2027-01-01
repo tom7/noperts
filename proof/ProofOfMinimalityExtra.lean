@@ -612,6 +612,9 @@ public import MinimalityExtra.OneWrongSignOneView
 public import MinimalityExtra.OneWrongSignSeparatedView
 public import MinimalityExtra.OneWrongSignSeparatedViewExamples
 public import MinimalityExtra.CappedOctahedron.Statements7
+public import MinimalityExtra.CappedOctahedron.Statements8
+public import MinimalityExtra.LargeEntryTheorem
+public import MinimalityExtra.FreePentagonQuadrilateral
 public import MinimalityExtra.TipArcRow
 public import MinimalityExtra.TwistedSymmetricFamily
 public import MinimalityExtra.ThreeLargeFiveConditions
@@ -6461,6 +6464,24 @@ example : MinimalityExtra.ParallelSidesAndArcsApartLocally :=
   MinimalityExtra.parallelSidesAndArcsApartLocally
 /-- info: 'MinimalityExtra.parallelSidesAndArcsApartLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.parallelSidesAndArcsApartLocally
+
+-- `OneLargeEntrySeparatedViewLocally`.
+example : MinimalityExtra.OneLargeEntrySeparatedViewLocally :=
+  MinimalityExtra.oneLargeEntrySeparatedViewLocally
+/-- info: 'MinimalityExtra.oneLargeEntrySeparatedViewLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneLargeEntrySeparatedViewLocally
+
+-- `CappedOctahedronFreePentagonLocally`.
+example : MinimalityExtra.CappedOctahedronFreePentagonLocally :=
+  MinimalityExtra.cappedOctahedronFreePentagonLocally
+/-- info: 'MinimalityExtra.cappedOctahedronFreePentagonLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronFreePentagonLocally
+
+-- `FreePentagonOrTipQuadrilateralLocally`.
+example : MinimalityExtra.FreePentagonOrTipQuadrilateralLocally :=
+  MinimalityExtra.freePentagonOrTipQuadrilateralLocally
+/-- info: 'MinimalityExtra.freePentagonOrTipQuadrilateralLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.freePentagonOrTipQuadrilateralLocally
 
 -- `TwoQuadRowsProductAndAltitudeLocally`.
 example : MinimalityExtra.TwoQuadRowsProductAndAltitudeLocally :=
