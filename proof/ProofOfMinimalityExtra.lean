@@ -621,6 +621,9 @@ public import MinimalityExtra.LongSide
 public import MinimalityExtra.CappedOctahedron.Statements10
 public import MinimalityExtra.SimpleShapeConditions
 public import MinimalityExtra.ThreeVerticesAtOneHeight
+public import MinimalityExtra.CappedOctahedron.Statements11
+public import MinimalityExtra.TriangleHoldsShadow
+public import MinimalityExtra.SideOfBase
 public import MinimalityExtra.TipArcRow
 public import MinimalityExtra.TwistedSymmetricFamily
 public import MinimalityExtra.ThreeLargeFiveConditions
@@ -6507,11 +6510,41 @@ example : MinimalityExtra.CappedOctahedronGoesThroughItsBaseOverASide :=
 /-- info: 'MinimalityExtra.cappedOctahedronGoesThroughItsBaseOverASide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronGoesThroughItsBaseOverASide
 
--- `CappedOctahedronWithALongSideOfTheBase`.
-example : MinimalityExtra.CappedOctahedronWithALongSideOfTheBase :=
-  MinimalityExtra.cappedOctahedronWithALongSideOfTheBase
-/-- info: 'MinimalityExtra.cappedOctahedronWithALongSideOfTheBase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronWithALongSideOfTheBase
+-- `TriangleHoldsShadowIsRupert`.
+example : MinimalityExtra.TriangleHoldsShadowIsRupert :=
+  MinimalityExtra.triangleHoldsShadowIsRupert
+/-- info: 'MinimalityExtra.triangleHoldsShadowIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.triangleHoldsShadowIsRupert
+
+-- `CappedOctahedronGoesThroughItsBaseUpsideDown`.
+example : MinimalityExtra.CappedOctahedronGoesThroughItsBaseUpsideDown :=
+  MinimalityExtra.cappedOctahedronGoesThroughItsBaseUpsideDown
+/-- info: 'MinimalityExtra.cappedOctahedronGoesThroughItsBaseUpsideDown' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronGoesThroughItsBaseUpsideDown
+
+-- `CappedOctahedronGoesThroughItsBaseUpsideDownOverTheFoot`.
+example : MinimalityExtra.CappedOctahedronGoesThroughItsBaseUpsideDownOverTheFoot :=
+  MinimalityExtra.cappedOctahedronGoesThroughItsBaseUpsideDownOverTheFoot
+/-- info: 'MinimalityExtra.cappedOctahedronGoesThroughItsBaseUpsideDownOverTheFoot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronGoesThroughItsBaseUpsideDownOverTheFoot
+
+-- `CappedOctahedronWithASideOfSixHeights`.
+example : MinimalityExtra.CappedOctahedronWithASideOfSixHeights :=
+  MinimalityExtra.cappedOctahedronWithASideOfSixHeights
+/-- info: 'MinimalityExtra.cappedOctahedronWithASideOfSixHeights' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronWithASideOfSixHeights
+
+-- `FootCoordinateBoundForEdgesNotAcute`.
+example : MinimalityExtra.FootCoordinateBoundForEdgesNotAcute :=
+  MinimalityExtra.footCoordinateBoundForEdgesNotAcute
+/-- info: 'MinimalityExtra.footCoordinateBoundForEdgesNotAcute' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.footCoordinateBoundForEdgesNotAcute
+
+-- `PiercingNumberBoundForPiercingSumOne`.
+example : MinimalityExtra.PiercingNumberBoundForPiercingSumOne :=
+  MinimalityExtra.piercingNumberBoundForPiercingSumOne
+/-- info: 'MinimalityExtra.piercingNumberBoundForPiercingSumOne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.piercingNumberBoundForPiercingSumOne
 
 -- `LocallyForBaseNormalSumAboveOne`.
 example : MinimalityExtra.LocallyForBaseNormalSumAboveOne :=

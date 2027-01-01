@@ -82,21 +82,4 @@ def CappedOctahedronGoesThroughItsBaseOverASide : Prop :=
     ‖u‖ ^ 2 * ρ + c i * ‖B i - f‖ ^ 2 < ‖B k - B j‖ * (τ - ‖u‖) →
     IsRupert V
 
-/-- **A capped octahedron with a long side of the base is Rupert, if the sum of the piercing numbers is one.** The solid is an octahedron with a cap
-`x 6` on the face `x 0`, `x 1`, `x 2`, with all ten faces. The numbers `q i l` are the coordinates of `x 3`, `x 4`, `x 5` from the tip, in the basis of the
-three edges at the tip. Suppose that `q i l < 1` for `i ≠ l`, and that the sum of the three piercing numbers `q i i / (∑ l, q i l - 1)` is `1`. Suppose that
-one side of the base is at least ten times as long as the distance of the tip from some point `f` of the plane of the base. (The best choice of `f` is the
-foot of the tip.) Then the solid is Rupert. The passage is not a local one.
-
-Why: Suppose that the solid is not Rupert. Then it is not locally Rupert, so the foot of the tip has the piercing numbers as coordinates
-(`PiercingSumOneGivesEqualHeights`). Take the corner with the largest piercing number, and look along the opposite side
-(`CappedOctahedronGoesThroughItsBaseOverASide`). The side is long enough: The altitudes in the two faces at the tip next to this corner
-(`AltitudeBelowOneAtAnyMetric`) bound the altitudes of the base from the two other corners, and the angles at the tip are not acute
-(`NoAcuteAngleAtTipOfNotLocally`). -/
-def CappedOctahedronWithALongSideOfTheBase : Prop :=
-  ∀ (x : Fin 7 → ℝ³) (q : Fin 3 → Fin 3 → ℝ),
-    (∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m) →
-    (∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6)) → (∀ i l, i ≠ l → q i l < 1) → ∑ i, q i i / (∑ l, q i l - 1) = 1 →
-    ∀ f ∈ affineSpan ℝ {x 0, x 1, x 2}, ∀ a b : Fin 3, 10 * ‖x 6 - f‖ ≤ ‖![x 0, x 1, x 2] a - ![x 0, x 1, x 2] b‖ → IsRupert (univ.image x)
-
 end MinimalityExtra

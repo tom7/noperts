@@ -5,18 +5,18 @@ public import MinimalityExtra.CyclicTriangle
 public import MinimalityExtra.EdgeShadow
 public import MinimalityExtra.MirrorSection
 public import MinimalityExtra.OverItsBase
-public import MinimalityExtra.LongSideNumbers
 
 /-!
 # A base with a long side
 
 The solid has the type of an octahedron with one capped face: a tip `x 6`, a base `x 0`, `x 1`, `x 2`, and three other vertices. When the base has a
-side that is long in comparison with the height of the tip, the solid goes through its own base triangle.
+side that is long in comparison with the height of the tip, the solid goes through its own base triangle. This file has one such passage and the
+inequalities for the metric. The theorem is `cappedOctahedronWithASideOfSixHeights` in `SideOfBase`.
 
 - `core`, `cappedOctahedronGoesThroughItsBaseOverASide`: the passage for one side of the base. It needs no faces.
 - `diagonal_lt`: a bound for the height of a vertex of the cap, by the face that contains one vertex of the base.
 - `guard`, `row`: the altitude in a face at the tip, for an edge with the largest piercing number.
-- `cappedOctahedronWithALongSideOfTheBase`: the theorem. The inequalities between numbers are in `LongSideNumbers`.
+- `metric_rows`: the inequalities for the products of the sides at the corners of the base.
 -/
 
 @[expose] public section
@@ -511,111 +511,6 @@ theorem metric_rows (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3, 
   · rw [gik] at n2; linarith
   · rw [gij] at n1; linarith
 
-/-- The theorem, for an order of the base such that the first piercing number is the largest one. -/
-theorem rupert_of_largest (H : Solid x q t f g) {h : ℝ³} (hh : IsOuterNormal x {3, 4, 5} h) (hN : ¬ IsLocallyRupert (univ.image x))
-    (ten : ∀ t ∈ ({{1, 2, 6}, {0, 2, 6}, {0, 1, 6}, {1, 2, 3}, {0, 2, 4}, {0, 1, 5}, {0, 4, 5}, {1, 3, 5}, {2, 3, 4}, {3, 4, 5}} : Finset (Finset (Fin 7))), ∃ m, IsOuterNormal x t m)
-    (hq : ∀ i, ![x 3, x 4, x 5] i - x 6 = ∑ j, q i j • (![x 0, x 1, x 2] j - x 6))
-    (B : ∀ i l, i ≠ l → q i l < 1) {c : Fin 3 → ℝ} (c0 : ∀ i, 0 < c i) (cR : ∀ i, c i * (∑ l, q i l - 1) = q i i) (sum : ∑ i, c i = 1)
-    {u : ℝ³} (hu : u = ∑ l, c l • (![x 0, x 1, x 2] l - x 6)) (u0 : u ≠ 0) (hu' : ∀ l, ⟪u, ![x 0, x 1, x 2] l - x 6⟫ = ‖u‖ ^ 2)
-    {i j k : Fin 3} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (big : ∀ l, c l ≤ c i)
-    {a b : Fin 3} (long : 10 * ‖u‖ ≤ ‖![x 0, x 1, x 2] a - ![x 0, x 1, x 2] b‖) : IsRupert (univ.image x) := by
-  have N := H.nums
-  obtain ⟨p, hp⟩ : ∃ p, p = fun l => ![x 0, x 1, x 2] l - x 6 := ⟨_, rfl⟩
-  have e' : ∀ l, ![x 0, x 1, x 2] l - x 6 = p l := fun l => by rw [hp]
-  have e2 : ∀ l m, ![x 0, x 1, x 2] l - ![x 0, x 1, x 2] m = p l - p m := fun l m => by rw [hp]; exact (sub_sub_sub_cancel_right _ _ _).symm
-  obtain ⟨K, hK⟩ : ∃ K, K = ‖u‖ ^ 2 := ⟨_, rfl⟩
-  have W0 : 0 < ‖u‖ := norm_pos_iff.2 u0
-  have K0 : 0 < K := by rw [hK]; positivity
-  have sum' : c i + c j + c k = 1 := by rw [← RightAngledTipBounds.sum_three c hij hjk hik]; exact sum
-  obtain ⟨Di, hi⟩ : ∃ D, D = ⟪p j - p i, p k - p i⟫ := ⟨_, rfl⟩
-  obtain ⟨Dj, hj⟩ : ∃ D, D = ⟪p i - p j, p k - p j⟫ := ⟨_, rfl⟩
-  obtain ⟨Dk, hk⟩ : ∃ D, D = ⟪p i - p k, p j - p k⟫ := ⟨_, rfl⟩
-  obtain ⟨⟨Di0, Dj0, Dk0⟩, Rj, Rk, Ni, Nj, Nk⟩ := metric_rows (u := u) (K := K) H hh hN ten hq B c0 cR sum hp (by rw [hu, hp]) (fun l => by rw [← e', hu', hK]) hij hjk hik big hi hj hk
-  obtain ⟨diag, ρ, hm, ρ1⟩ := heights_of_cap N B c0 cR sum hij hjk hik big
-  -- the long side
-  have side : ∀ i j k : Fin 3, ⟪p j - p i, p k - p i⟫ + ⟪p i - p j, p k - p j⟫ = ‖p i - p j‖ ^ 2 := fun i j k => by
-    rw [corner, corner, ← real_inner_self_eq_norm_sq, inner_sub_left, inner_sub_right, inner_sub_right, real_inner_comm (p i) (p j)]; ring
-  have side_ij : ‖p i - p j‖ ^ 2 = Di + Dj := by rw [hi, hj]; exact (side i j k).symm
-  have side_jk : ‖p k - p j‖ ^ 2 = Dj + Dk := by
-    have := side j k i
-    rw [norm_sub_rev, ← this, hj, hk, real_inner_comm (p i - p j), real_inner_comm (p i - p k)]
-  have side_ik : ‖p i - p k‖ ^ 2 = Di + Dk := by
-    have := side i k j
-    rw [← this, hi, hk, real_inner_comm (p j - p i)]
-  have long' : 100 * K ≤ Dj + Dk ∨ 100 * K ≤ Di + Dk ∨ 100 * K ≤ Di + Dj := by
-    have h1 : 100 * K ≤ ‖p a - p b‖ ^ 2 := by
-      have := pow_le_pow_left₀ (by positivity) long 2
-      rw [e2] at this
-      rw [hK]; linarith
-    have cases : ∀ i j k a b : Fin 3, i ≠ j → j ≠ k → i ≠ k → a = b ∨ (a = k ∧ b = j ∨ a = j ∧ b = k) ∨ (a = i ∧ b = k ∨ a = k ∧ b = i) ∨ (a = i ∧ b = j ∨ a = j ∧ b = i) := by decide
-    rcases cases i j k a b hij hjk hik with rfl | (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) | (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) | (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩)
-    · rw [sub_self, norm_zero] at h1; linarith
-    · left; rwa [side_jk] at h1
-    · left; rwa [norm_sub_rev, side_jk] at h1
-    · right; left; rwa [side_ik] at h1
-    · right; left; rwa [norm_sub_rev, side_ik] at h1
-    · right; right; rwa [side_ij] at h1
-    · right; right; rwa [norm_sub_rev, side_ij] at h1
-  -- the numbers, in the unit `‖u‖`
-  obtain ⟨z, hz, hz0, hz1⟩ := foot (P := ![x 0, x 1, x 2] i) (Q := ![x 0, x 1, x 2] j) (S := ![x 0, x 1, x 2] k) (u := Di) (v := Dj) (w := Dk)
-    (by rw [e2, e2]; exact hi) (by rw [e2, e2]; exact hj) (by rw [e2, e2]; exact hk) Dj0 Dk0
-  obtain ⟨Y, hY⟩ : ∃ Y, Y = ‖![x 0, x 1, x 2] i - z‖ ^ 2 := ⟨_, rfl⟩
-  rw [← hY] at hz1
-  have Y0 : 0 ≤ Y := by rw [hY]; positivity
-  obtain ⟨τ, hτ⟩ : ∃ τ, τ = √(K + c i ^ 2 * Y) := ⟨_, rfl⟩
-  have τ0 : 0 ≤ τ := by rw [hτ]; exact Real.sqrt_nonneg _
-  have τ2 : τ ^ 2 = K + c i ^ 2 * Y := by rw [hτ]; exact Real.sq_sqrt (by positivity)
-  rw [hK] at long' Rj Rk Ni Nj Nk τ2
-  obtain ⟨s1, s2⟩ := numbers_scaled W0 (c0 j) (c0 k) (big j) (big k) sum' Di0 Dj0 Dk0 Rj Rk Ni Nj Nk long' hz1 (norm_nonneg _) side_jk τ0 τ2 ρ1.1 ρ1.2
-  rw [vertices x]
-  refine cappedOctahedronGoesThroughItsBaseOverASide (x 6) ![x 0, x 1, x 2] ![x 3, x 4, x 5] q c u hq sum hu u0 hu' (by rw [← vertices x]; exact solid_interior H)
-    i j k hij hjk hik (c0 i).le ρ (fun l => ⟨(N.height l).le, hm l⟩) (fun l => ?_) z hz hz0 τ τ0 (by rw [← hY]; exact τ2)
-    (by rw [← hY, e2]; exact s1) (by rw [← hY, e2]; exact s2)
-  rcases eq_or_ne l i with rfl | n
-  · exact ⟨(cR l).le, (diag l).le⟩
-  · refine ⟨?_, (B l i n).le⟩
-    have h1 := N.pierce i l n.symm
-    rw [← cR i] at h1
-    have h2 := N.height i
-    exact (lt_of_mul_lt_mul_right (by linarith) h2.le).le
-
-theorem _root_.MinimalityExtra.cappedOctahedronWithALongSideOfTheBase : CappedOctahedronWithALongSideOfTheBase := by
-  intro x q ten hq B sum f hf a b long
-  by_contra hR
-  have hN : ¬ IsLocallyRupert (univ.image x) := fun h => hR h.isRupert
-  obtain ⟨n, hn⟩ := ten {3, 4, 5} (by decide)
-  obtain ⟨t, f', g, H⟩ := exists_solid (AcuteBase.nine_of_ten ten) hq
-  have N := H.nums
-  obtain ⟨c, hc⟩ : ∃ c : Fin 3 → ℝ, ∀ i, c i = q i i / (∑ l, q i l - 1) := ⟨_, fun _ => rfl⟩
-  have c0 : ∀ i, 0 < c i := fun i => by rw [hc]; exact div_pos (N.pos i i) (N.height i)
-  have cR : ∀ i, c i * (∑ l, q i l - 1) = q i i := fun i => by rw [hc]; exact div_mul_cancel₀ _ (N.height i).ne'
-  simp only [← hc] at sum
-  obtain ⟨u, hu⟩ : ∃ u, u = ∑ l, c l • (![x 0, x 1, x 2] l - x 6) := ⟨_, rfl⟩
-  have u0 : u ≠ 0 := fun h0 => by
-    have h1 := Fintype.linearIndependent_iff.1 (independent H) c (by
-      rw [← h0, hu]; exact sum_congr rfl fun l _ => by fin_cases l <;> rfl) 0
-    exact (c0 0).ne' h1
-  have sum3 := sum
-  rw [Fin.sum_univ_three] at sum3
-  have hu3 : u = c 0 • (x 0 - x 6) + c 1 • (x 1 - x 6) + c 2 • (x 2 - x 6) := by rw [hu, Fin.sum_univ_three]; rfl
-  obtain ⟨h1, h2⟩ := H.equal_heights hN (fun i => by rw [← Fin.sum_univ_three]; exact cR i) sum3 hu3
-  have uu : ‖u‖ ^ 2 = ⟪x 0 - x 6, u⟫ := by
-    have : ⟪u, u⟫ = c 0 * ⟪x 0 - x 6, u⟫ + c 1 * ⟪x 1 - x 6, u⟫ + c 2 * ⟪x 2 - x 6, u⟫ := by
-      nth_rewrite 1 [hu3]
-      exact comb' u _ _ _ _ _ _
-    rw [← real_inner_self_eq_norm_sq, this, ← h2, ← h1]
-    linear_combination ⟪x 0 - x 6, u⟫ * sum3
-  have hu' : ∀ l, ⟪u, ![x 0, x 1, x 2] l - x 6⟫ = ‖u‖ ^ 2 := fun l => by
-    rw [real_inner_comm, uu]
-    fin_cases l
-    exacts [rfl, h1.symm, (h1.trans h2).symm]
-  have W := height_le (T := x 6) (u := u) (s := {x 0, x 1, x 2}) (fun v hv => by
-    rcases hv with rfl | rfl | rfl
-    exacts [hu' 0, hu' 1, hu' 2]) (norm_pos_iff.2 u0) hf
-  obtain ⟨i, hi⟩ := Finite.exists_max c
-  obtain ⟨j, k, hij, hjk, hik⟩ := RightAngledComparison.others i
-  exact hR (rupert_of_largest H hn hN ten hq B c0 cR sum hu u0 hu' hij hjk hik hi (by linarith))
-
 end Solid
 
 /-! ## An example
@@ -671,30 +566,6 @@ theorem longExample_coordinates (i : Fin 3) : ![longExample 3, longExample 4, lo
   ext n
   fin_cases i <;> fin_cases n <;> simp [longExample, longExampleCoordinates] <;> norm_num
 
-/-- The conditions of `CappedOctahedronWithALongSideOfTheBase` can be satisfied. -/
-example : IsRupert (univ.image longExample) := by
-  refine cappedOctahedronWithALongSideOfTheBase longExample longExampleCoordinates longExample_faces longExample_coordinates ?_ ?_ !₂[0, 0, 1] ?_ 1 2 ?_
-  · intro i l h
-    simp only [longExampleCoordinates, ite_eq_right h]
-    norm_num
-  · simp [longExampleCoordinates, Fin.sum_univ_three]
-    norm_num
-  · have h0 : longExample 0 ∈ affineSpan ℝ {longExample 0, longExample 1, longExample 2} := subset_affineSpan ℝ _ (by simp)
-    have h1 : longExample 1 ∈ affineSpan ℝ {longExample 0, longExample 1, longExample 2} := subset_affineSpan ℝ _ (by simp)
-    have h2 : longExample 2 ∈ affineSpan ℝ {longExample 0, longExample 1, longExample 2} := subset_affineSpan ℝ _ (by simp)
-    convert AffineSubspace.smul_vsub_vadd_mem _ (1 / 3 : ℝ) h1 h0 (AffineSubspace.smul_vsub_vadd_mem _ (1 / 3 : ℝ) h2 h0 h0) using 1
-    ext n
-    fin_cases n <;> simp [longExample]
-    norm_num
-  · have e1 : ‖longExample 6 - !₂[0, 0, 1]‖ = 1 := by
-      rw [EuclideanSpace.norm_eq, Fin.sum_univ_three]
-      simp [longExample]
-    have e2 : ‖longExample 1 - longExample 2‖ = 12 := by
-      rw [EuclideanSpace.norm_eq, Fin.sum_univ_three, Real.sqrt_eq_iff_mul_self_eq] <;> simp [longExample] <;> norm_num
-    rw [e1]
-    show 10 * 1 ≤ ‖longExample 1 - longExample 2‖
-    rw [e2]; norm_num
-
 /-- The conditions of `CappedOctahedronGoesThroughItsBaseOverASide` can be satisfied. Here the altitude is `6`. -/
 example : IsRupert (univ.image longExample) := by
   obtain ⟨t, f, g, H⟩ := exists_solid (AcuteBase.nine_of_ten longExample_faces) longExample_coordinates
@@ -742,6 +613,3 @@ end MinimalityExtra
 
 /-- info: 'MinimalityExtra.cappedOctahedronGoesThroughItsBaseOverASide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronGoesThroughItsBaseOverASide
-
-/-- info: 'MinimalityExtra.cappedOctahedronWithALongSideOfTheBase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
-#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronWithALongSideOfTheBase
