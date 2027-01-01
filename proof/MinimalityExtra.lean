@@ -17426,7 +17426,97 @@ def TricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert : 
     ⟪x 5 - x 0, x 3 - x 0⟫ * ⟪x 4 - x 0, x 3 - x 0⟫ < ⟪x 5 - x 0, x 4 - x 0⟫ * ⟪x 3 - x 0, x 3 - x 0⟫ →
     ⟪x 5 - x 0, x 6 - x 0⟫ * ⟪x 3 - x 0, x 3 - x 0⟫ < ⟪x 5 - x 0, x 3 - x 0⟫ * ⟪x 6 - x 0, x 3 - x 0⟫ → IsLocallyRupert (Finset.univ.image x)
 
+/-- **The two forced signs along the third edge at the hub.** The solid, the numbers of the caps and the notation are those of
+`TricappedWithTwoProductsOfOppositeSignAlongTheThirdHubEdgeIsLocallyRupert`: `w` is the edge from the hub `0` to the corner `3`, the vectors
+`L`, `M`, `W` go from the hub to the caps `5`, `6` and `4`, and `x'` is the projection of `x` perpendicular to `w`. Suppose `1 ≤ d₂`,
+`1 ≤ d₃`, and `b₁₂ < d₁`, `b₁₃ < d₁`, `b₂₃ < d₂`. If the solid is not locally Rupert, then `L'·M' < 0` and `L'·W' ≤ 0`. (The two
+conclusions are these inequalities, multiplied by `w·w`.)
+
+So, looking along the edge `03`, the cap `5` is more than a right angle from the cap `6` and not less than one from the cap `4`: seen from
+the line through that edge, the cap `5` is on the other side from both of them.
+
+The numerical hypotheses hold for `d₁, b₁₂, b₁₃ = 2, 3/2, 3/2`, `d₂, b₂₁, b₂₃ = 2, 3, 3/2` and `d₃, b₃₁, b₃₂ = 2, 3, 3`.
+
+Why: The second sign follows from the first and the statement about two products of opposite sign. For the first: if `L'·M' ≥ 0`, views next
+to the direction of a base edge and past the base plane give inequalities on the shape of the tetrahedron which force `L'·M' > 0 > L'·W'` for
+the second edge at the hub, and then the solid is locally Rupert. -/
+def TricappedNotLocallyRupertForcesTwoSignsAlongTheThirdHubEdge : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (d₁ b₁₂ b₁₃ d₂ b₂₁ b₂₃ d₃ b₃₁ b₃₂ : ℝ),
+    (∀ t ∈ ({{0, 1, 4}, {0, 1, 6}, {0, 2, 4}, {0, 2, 5}, {0, 3, 5}, {0, 3, 6}, {1, 2, 3}, {1, 2, 4}, {1, 3, 6}, {2, 3, 5}} : Finset (Finset (Fin 7))),
+      ∃ m, IsOuterNormal x t m) →
+    IsCapWithNumbers x 1 2 3 5 d₁ b₁₂ b₁₃ → IsCapWithNumbers x 2 1 3 6 d₂ b₂₁ b₂₃ → IsCapWithNumbers x 3 1 2 4 d₃ b₃₁ b₃₂ →
+    1 ≤ d₂ → 1 ≤ d₃ → b₁₂ < d₁ → b₁₃ < d₁ → b₂₃ < d₂ → ¬ IsLocallyRupert (Finset.univ.image x) →
+    ⟪x 5 - x 0, x 6 - x 0⟫ * ⟪x 3 - x 0, x 3 - x 0⟫ < ⟪x 5 - x 0, x 3 - x 0⟫ * ⟪x 6 - x 0, x 3 - x 0⟫ ∧
+      ⟪x 5 - x 0, x 4 - x 0⟫ * ⟪x 3 - x 0, x 3 - x 0⟫ ≤ ⟪x 5 - x 0, x 3 - x 0⟫ * ⟪x 4 - x 0, x 3 - x 0⟫
+
 end TricappedPositiveProduct
+
+section TriangleViews
+
+open scoped RealInnerProductSpace
+
+/-! ## A larger triangle against a view along a line -/
+
+/-- **A passage onto a larger triangle.** Look at a finite solid with inner points along the line through two points `a` and `e`, and suppose
+that all vertices are seen inside of one triangle: the one seen at `a`, `c`, `d`. So every vertex is `a + ξ (e - a) + α (c - a) + β (d - a)`
+with `0 ≤ α`, `0 ≤ β` and `α + β ≤ 1`, where `ξ` is its position along the line. Suppose that the solid contains three points `o`, `y`, `z`,
+and that the map of the triangle `acd` onto the triangle `oyz` (`a` to `o`, `c` to `y`, `d` to `z`) makes every segment longer. (These are
+the last two hypotheses: with `U = y - o`, `V = z - o`, `h = c - a`, `k = d - a`, the form `|α U + β V|² - |α h + β k|²` is positive
+definite.) Then the solid is Rupert.
+
+For example, a triangular prism of height `20` over a triangle with two sides of length `1`: along a side of the prism it is seen as that
+small triangle, and the prism contains a longer triangle.
+
+Why: The affine map which forgets the position along the line and takes `acd` onto `oyz` maps the solid into itself. Its image is a flat
+piece of the solid, and it is larger than the shadow of the solid on the plane `acd`. That gives a passage. -/
+def SolidsWithATriangleLargerThanAViewAreRupert : Prop :=
+  ∀ (V : Finset ℝ³) (a e c d o y z : ℝ³),
+    (interior (convexHull ℝ (V : Set ℝ³))).Nonempty → LinearIndependent ℝ ![e - a, c - a, d - a] →
+    o ∈ convexHull ℝ (V : Set ℝ³) → y ∈ convexHull ℝ (V : Set ℝ³) → z ∈ convexHull ℝ (V : Set ℝ³) →
+    (∀ v ∈ V, ∃ ξ α β : ℝ, v = a + ξ • (e - a) + α • (c - a) + β • (d - a) ∧ 0 ≤ α ∧ 0 ≤ β ∧ α + β ≤ 1) →
+    ‖c - a‖ ^ 2 < ‖y - o‖ ^ 2 →
+    (⟪y - o, z - o⟫ - ⟪c - a, d - a⟫) ^ 2 < (‖y - o‖ ^ 2 - ‖c - a‖ ^ 2) * (‖z - o‖ ^ 2 - ‖d - a‖ ^ 2) → IsRupert V
+
+/-- **Four maps for a tetrahedron with three caps.** The hub `x 0` and the corners `x 1`, `x 2`, `x 3` of the base span a tetrahedron with the
+edges `l`, `m`, `w` from the hub; the caps `x 5`, `x 6`, `x 4` have the numbers of `IsCapWithNumbers`, written here by the shape numbers
+`p = b₁₂ / d₁`, `q = b₁₃ / d₁`, `s = d₂ / b₂₁`, `r = b₂₃ / d₂`, `t = d₃ / b₃₁`, `u = b₃₂ / b₃₁`. A point `x 0 + a l + b m + c w` is in the
+solid if it satisfies the ten inequalities `face a b c` of the faces.
+
+In each of the four maps the target is the triangle of the corner `x 1`, the cap `M = x 6` and the point `x 0 + p m` of an edge at the hub.
+The line of sight is the edge from the cap `5` to the corner `2`, or the edge from the cap `6` to the corner `1`. Along it the solid is to be
+seen in the triangle of the cap, the hub and the corner `3`, and the hub and the corner `3` go to `M` and `x 0 + p m`, in either order.
+`viewML` and `viewLM` say that the vertices which are seen outside of that triangle (with coordinates `α + β > 1`) still go into the solid;
+there are three such vertices for each view. `longer U V h k` says that the map taking `h` to `U` and `k` to `V` makes every segment longer.
+If one of the four maps has both properties, the solid is Rupert.
+
+The hypotheses are satisfiable: take `d₁ = d₂ = d₃ = 7/6`, `p = q = r = 5/6`, `s = 2/3`, `t = 1/3`, `u = 1/2`, hub `0` and
+`l, m, w = (6, 0, 0), (6, 4, 0), (2, -1, 4)`.
+
+Why: This is `SolidsWithATriangleLargerThanAViewAreRupert`, in the coordinates of the edges at the hub. -/
+def TricappedWithATriangleLargerThanAViewIsRupert : Prop :=
+  ∀ (x : Fin 7 → ℝ³) (p q r s t u d₁ d₂ d₃ : ℝ), (interior (convexHull ℝ (Set.range x))).Nonempty →
+    IsCapWithNumbers x 1 2 3 5 d₁ (p * d₁) (q * d₁) → IsCapWithNumbers x 2 1 3 6 d₂ (d₂ / s) (r * d₂) →
+    IsCapWithNumbers x 3 1 2 4 d₃ (d₃ / t) (u * d₃ / t) →
+    0 < d₁ → 0 < d₂ → 0 < d₃ → 0 < s → 0 < t → 0 ≤ p → p ≤ 1 → 0 ≤ q → 0 ≤ r → t ≤ q → t ≤ r * u →
+    let P := p + q - (1 - 1 / d₁); let D := 1 - s + s * r + s * (1 / d₂); let R := 1 + u - t + t * (1 / d₃)
+    0 < P → 0 < D → 0 < R →
+    let face : ℝ → ℝ → ℝ → Prop := fun a b c => 0 ≤ q * a + c ∧ 0 ≤ p * a + b ∧ 0 ≤ r * b + c ∧ 0 ≤ s * a + b ∧ 0 ≤ t * b + u * c ∧
+      0 ≤ t * a + c ∧ (1 - 1 / d₁) * a + b + c ≤ 1 ∧ a + (1 - 1 / d₂) * b + c ≤ 1 ∧ a + b + (1 - 1 / d₃) * c ≤ 1 ∧ a + b + c ≤ 1
+    let img : ℝ × ℝ × ℝ → ℝ × ℝ × ℝ → ℝ → ℝ → Prop := fun Y Z α β =>
+      1 < α + β → face (1 - α - β + α * Y.1 + β * Z.1) (α * Y.2.1 + β * Z.2.1) (α * Y.2.2 + β * Z.2.2)
+    let viewML := fun Y Z => img Y Z (1 / d₁) q ∧ img Y Z (1 - (1 - 1 / d₁ - s + s * r) / D) ((q + s * r) / D) ∧
+      img Y Z (1 - (1 - 1 / d₁ + u - t) / R) ((q - t) / R)
+    let viewLM := fun Y Z => img Y Z (1 - (-1 + (1 - 1 / d₂) * p + q) / P) ((r * p + q) / P) ∧ img Y Z (1 / d₂) r ∧
+      img Y Z (1 - (1 + (1 - 1 / d₂) * u - t) / R) ((r * u - t) / R)
+    let longer : ℝ³ → ℝ³ → ℝ³ → ℝ³ → Prop := fun U V h k =>
+      ‖h‖ ^ 2 < ‖U‖ ^ 2 ∧ (⟪U, V⟫ - ⟪h, k⟫) ^ 2 < (‖U‖ ^ 2 - ‖h‖ ^ 2) * (‖V‖ ^ 2 - ‖k‖ ^ 2)
+    let M : ℝ × ℝ × ℝ := (1 / D, -s / D, s * r / D); let m : ℝ × ℝ × ℝ := (0, p, 0)
+    let U := x 6 - x 1; let V := x 0 + p • (x 2 - x 0) - x 1
+    (viewML M m ∧ longer U V (x 0 - x 5) (x 3 - x 5)) ∨ (viewML m M ∧ longer V U (x 0 - x 5) (x 3 - x 5)) ∨
+      (viewLM M m ∧ longer U V (x 0 - x 6) (x 3 - x 6)) ∨ (viewLM m M ∧ longer V U (x 0 - x 6) (x 3 - x 6)) →
+    IsRupert (Finset.univ.image x)
+
+end TriangleViews
 
 section HexagonalContacts
 

@@ -600,6 +600,8 @@ public import Minimality.OctaTools
 public import Minimality
 public import MinimalityExtra.HexagonContactLine
 public import MinimalityExtra.TwoRowSameRow
+public import MinimalityExtra.TricappedSignsAlongAHubEdge
+public import MinimalityExtra.TrianglePassage
 
 /-!
 # The definitions of `MinimalityExtra.lean` agree with the project's
@@ -6203,3 +6205,41 @@ depends on axioms: [propext, Classical.choice, Quot.sound] -/
 -- A theorem without a statement in `MinimalityExtra.lean`.
 /-- info: 'Minimality.TricappedRows.isLocallyRupert_of_contacts_cell' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms Minimality.TricappedRows.isLocallyRupert_of_contacts_cell
+
+-- `TricappedNotLocallyRupertForcesTwoSignsAlongTheThirdHubEdge`.
+example : MinimalityExtra.TricappedNotLocallyRupertForcesTwoSignsAlongTheThirdHubEdge :=
+  MinimalityExtra.tricappedNotLocallyRupertForcesTwoSignsAlongTheThirdHubEdge
+/-- info: 'MinimalityExtra.tricappedNotLocallyRupertForcesTwoSignsAlongTheThirdHubEdge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedNotLocallyRupertForcesTwoSignsAlongTheThirdHubEdge
+
+-- `SolidsWithATriangleLargerThanAViewAreRupert`.
+example : MinimalityExtra.SolidsWithATriangleLargerThanAViewAreRupert :=
+  MinimalityExtra.solidsWithATriangleLargerThanAViewAreRupert
+/-- info: 'MinimalityExtra.solidsWithATriangleLargerThanAViewAreRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.solidsWithATriangleLargerThanAViewAreRupert
+
+-- `TricappedWithATriangleLargerThanAViewIsRupert`.
+example : MinimalityExtra.TricappedWithATriangleLargerThanAViewIsRupert :=
+  MinimalityExtra.tricappedWithATriangleLargerThanAViewIsRupert
+/-- info: 'MinimalityExtra.tricappedWithATriangleLargerThanAViewIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tricappedWithATriangleLargerThanAViewIsRupert
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TricappedSignsAlongAHubEdge.inner_altitude_pos' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TricappedSignsAlongAHubEdge.inner_altitude_pos
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TricappedSignsAlongAHubEdge.inner_altitude_neg' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TricappedSignsAlongAHubEdge.inner_altitude_neg
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TricappedSignsAlongAHubEdge.signs_along_the_third_hub_edge' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TricappedSignsAlongAHubEdge.signs_along_the_third_hub_edge
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TrianglePassage.isRupert_of_view_along_line' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TrianglePassage.isRupert_of_view_along_line
+
+-- A theorem without a statement in `MinimalityExtra.lean`.
+/-- info: 'MinimalityExtra.TrianglePassage.Caps.isRupert_of_triangle_maps' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.TrianglePassage.Caps.isRupert_of_triangle_maps
