@@ -615,6 +615,9 @@ public import MinimalityExtra.CappedOctahedron.Statements7
 public import MinimalityExtra.CappedOctahedron.Statements8
 public import MinimalityExtra.LargeEntryTheorem
 public import MinimalityExtra.FreePentagonQuadrilateral
+public import MinimalityExtra.CappedOctahedron.Statements9
+public import MinimalityExtra.OverItsBase
+public import MinimalityExtra.LongSide
 public import MinimalityExtra.TipArcRow
 public import MinimalityExtra.TwistedSymmetricFamily
 public import MinimalityExtra.ThreeLargeFiveConditions
@@ -6482,6 +6485,30 @@ example : MinimalityExtra.FreePentagonOrTipQuadrilateralLocally :=
   MinimalityExtra.freePentagonOrTipQuadrilateralLocally
 /-- info: 'MinimalityExtra.freePentagonOrTipQuadrilateralLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.freePentagonOrTipQuadrilateralLocally
+
+-- `CappedOctahedronGoesThroughItsBase`.
+example : MinimalityExtra.CappedOctahedronGoesThroughItsBase :=
+  MinimalityExtra.cappedOctahedronGoesThroughItsBase
+/-- info: 'MinimalityExtra.cappedOctahedronGoesThroughItsBase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronGoesThroughItsBase
+
+-- `CappedOctahedronGoesThroughItsBaseAlongTheLongestSide`.
+example : MinimalityExtra.CappedOctahedronGoesThroughItsBaseAlongTheLongestSide :=
+  MinimalityExtra.cappedOctahedronGoesThroughItsBaseAlongTheLongestSide
+/-- info: 'MinimalityExtra.cappedOctahedronGoesThroughItsBaseAlongTheLongestSide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronGoesThroughItsBaseAlongTheLongestSide
+
+-- `CappedOctahedronGoesThroughItsBaseOverASide`.
+example : MinimalityExtra.CappedOctahedronGoesThroughItsBaseOverASide :=
+  MinimalityExtra.cappedOctahedronGoesThroughItsBaseOverASide
+/-- info: 'MinimalityExtra.cappedOctahedronGoesThroughItsBaseOverASide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronGoesThroughItsBaseOverASide
+
+-- `CappedOctahedronWithALongSideOfTheBase`.
+example : MinimalityExtra.CappedOctahedronWithALongSideOfTheBase :=
+  MinimalityExtra.cappedOctahedronWithALongSideOfTheBase
+/-- info: 'MinimalityExtra.cappedOctahedronWithALongSideOfTheBase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.cappedOctahedronWithALongSideOfTheBase
 
 -- `TwoQuadRowsProductAndAltitudeLocally`.
 example : MinimalityExtra.TwoQuadRowsProductAndAltitudeLocally :=
