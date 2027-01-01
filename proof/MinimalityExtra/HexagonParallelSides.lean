@@ -1,5 +1,6 @@
 module
 
+public import MinimalityExtra.AnEdgeAndOneMoreView
 public import MinimalityExtra.HexagonContactLine
 
 @[expose] public section
@@ -12,7 +13,8 @@ motion has one free line `α + β Z` in the height `Z = ⟪u, v - L⟫`.
 
 * `isLocallyRupert_of_parallel_sides`: views near a view `u` in which the side `Wl` is parallel to `wL`, with `L, m, W` lower than `l, M, w`. The
   outline is needed only at the nearby views.
-* `isLocallyRupert_of_farthest_corner`: `W` is farthest from the side `wL`, and its height separates `L, m` from `l, M, w`.
+* `isLocallyRupert_of_farthest_vertex`: one side is fixed, any other corner is the farthest one from it, and its height separates the corners
+  on the two ways to it.
 * `isLocallyRupert_of_parallel_sides_cell`, `isLocallyRupert_of_farthest_corner_cell`: the same for the tetrahedron with three caps, in views with
   the hub on the side `wM` of the shadow.
 
@@ -209,61 +211,172 @@ theorem spin_identity (u C g g' y : ℝ³) : det3 u C g * (⟪u, C⟫ * ⟪g', y
   simp only [det3, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
   ring
 
-/-- **A farthest corner that separates the heights.** The outline is `l M w L m W`. The corner `W` is farther from the line `wL` than `l` and `m`,
-and `l`
-is farther than `M` (this is what the products of determinants say). The corners `L`, `m` are lower than `W`, and `l`, `M`, `w` are higher. If the
-horizontal chord from `W` to the line `wL` is not perpendicular to `wL`, the solid is locally Rupert. This is the case of
-`DepthSeparatedViewIsFree` for six corners, for any solid with this outline. -/
-theorem isLocallyRupert_of_farthest_corner {n : ℕ} {x : Fin n → ℝ³} {r : Fin 6 → Fin n} {u l M w L m W : ℝ³} (hr : Function.Injective r)
-    (hO : HasOutline x u r) (hx : (fun i => x (r i)) = ![m, L, w, M, l, W])
-    (n2 : 0 < det3 u (w - L) (w - M) * det3 u (w - L) (M - l)) (n3 : 0 < det3 u (w - L) (w - M) * det3 u (w - L) (l - W))
-    (n4 : det3 u (w - L) (w - M) * det3 u (w - L) (W - m) < 0) (n5 : det3 u (w - L) (w - M) * det3 u (w - L) (m - L) < 0)
-    (zL : ⟪u, L⟫ < ⟪u, W⟫) (zm : ⟪u, m⟫ < ⟪u, W⟫) (zl : ⟪u, W⟫ < ⟪u, l⟫) (zM : ⟪u, W⟫ < ⟪u, M⟫) (zw : ⟪u, W⟫ < ⟪u, w⟫)
-    (alt : ⟪u, w - L⟫ * ⟪w - L, W - L⟫ - ⟪u, W - L⟫ * ⟪w - L, w - L⟫ ≠ 0) : IsLocallyRupert (univ.image x) := by
-  have p : ∀ i, x (r i) = ![m, L, w, M, l, W] i := fun i => congrFun hx i
-  have tn : det3 (l - W) (W - m) u ≠ 0 := by
-    have h := ThreeCapMotion.sides_independent (k := 5) (by norm_num) hr hO 5 4 (by decide) (by decide)
-    have e : x (r (5 + 1)) = m := p 0
-    rw [e, p 4, p 5] at h
+section corner
+
+variable {n : ℕ} {x : Fin n → ℝ³} {r : Fin 6 → Fin n} {u : ℝ³}
+
+/-- The outline does not change in the views near `u`. -/
+theorem eventually_outline {k : ℕ} {r : Fin (k + 1) → Fin n} (hk : 2 ≤ k) (hr : Function.Injective r) (h : HasOutline x u r) :
+    ∀ᶠ v in 𝓝 u, HasOutline x v r := by
+  obtain ⟨σ, hσ⟩ := EdgeRow.exists_sign hk hr h
+  have e : ∀ᶠ v in 𝓝 u, ∀ i j, j ≠ r i → j ≠ r (i + 1) → 0 < σ * LeverPentagon.S x v (r i) (r (i + 1)) j := by
+    refine eventually_all.2 fun i => eventually_all.2 fun j => ?_
+    by_cases h1 : j = r i
+    · exact .of_forall fun _ h => absurd h1 h
+    by_cases h2 : j = r (i + 1)
+    · exact .of_forall fun _ _ h => absurd h2 h
+    have c : Continuous fun v => σ * LeverPentagon.S x v (r i) (r (i + 1)) j := by unfold LeverPentagon.S det3; fun_prop
+    exact (c.continuousAt.eventually_const_lt (hσ i j h1 h2)).mono fun _ h _ _ => h
+  filter_upwards [e, isOpen_ne.mem_nhds h.1] with v hv v0
+  exact EdgeRow.outline_of_sign v0 hv
+
+/-- The statement below, if the horizontal chord from the corner `r k` to the line of the side is not perpendicular to the side. -/
+theorem isLocallyRupert_of_farthest_vertex_of_chord (hr : Function.Injective r) (hO : HasOutline x u r) {k : Fin 6} (k0 : k ≠ 0) (k5 : k ≠ 5)
+    {σ : ℝ} (up : ∀ i, i < k → 0 < σ * det3 u (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))))
+    (down : ∀ i, k ≤ i → i ≠ 5 → σ * det3 u (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))) < 0)
+    (high : ∀ i, i < k → ⟪u, x (r k)⟫ < ⟪u, x (r i)⟫) (low : ∀ i, k < i → ⟪u, x (r i)⟫ < ⟪u, x (r k)⟫)
+    (alt : ⟪u, x (r 0) - x (r 5)⟫ * ⟪x (r 0) - x (r 5), x (r k) - x (r 5)⟫ -
+      ⟪u, x (r k) - x (r 5)⟫ * ⟪x (r 0) - x (r 5), x (r 0) - x (r 5)⟫ ≠ 0) : IsLocallyRupert (univ.image x) := by
+  obtain ⟨C, hC⟩ : ∃ C, C = x (r 0) - x (r 5) := ⟨_, rfl⟩
+  rw [← hC] at alt
+  simp only [← hC] at up down
+  let B : ℝ³ → ℝ³ → ℝ := fun S v => ⟪u, C⟫ * ⟪S, v - x (r 5)⟫ - ⟪u, v - x (r 5)⟫ * ⟪S, C⟫
+  have kk : k - 1 + 1 = k := sub_add_cancel _ _
+  have n1 := up (k - 1) ((by decide : ∀ k : Fin 6, k ≠ 0 → k - 1 < k) k k0)
+  have n2 := down k le_rfl k5
+  rw [kk] at n1
+  have tn : det3 (x (r (k - 1)) - x (r k)) (x (r k) - x (r (k + 1))) u ≠ 0 := by
+    have h := ThreeCapMotion.sides_independent (k := 5) (by norm_num) hr hO k (k - 1) ((by decide : ∀ k : Fin 6, k - 1 ≠ k) k)
+      ((by decide : ∀ k : Fin 6, k - 1 ≠ k + 1) k)
     intro h'
     apply h
-    change det3 (m - W) (l - W) u = 0
     rw [← h']
     simp only [det3, PiLp.sub_apply]; ring
-  let B : ℝ³ → ℝ³ → ℝ := fun S v => ⟪u, w - L⟫ * ⟪S, v - L⟫ - ⟪u, v - L⟫ * ⟪S, w - L⟫
-  obtain ⟨n₁, hn⟩ : ∃ n₁, n₁ = det3 u (w - L) (w - M) := ⟨_, rfl⟩
-  rw [← hn] at n2 n3 n4 n5
-  have n1 : 0 < n₁ * det3 u (w - L) (w - M) := by rw [← hn]; exact mul_self_pos.2 (left_ne_zero_of_mul n2.ne')
-  have n0 : n₁ ≠ 0 := left_ne_zero_of_mul n2.ne'
-  obtain ⟨T, hT⟩ : ∃ T, T = det3 u (w - L) (l - W) * B (W - m) W - det3 u (w - L) (W - m) * B (l - W) W := ⟨_, rfl⟩
+  obtain ⟨T, hT⟩ : ∃ T, T = det3 u C (x (r (k - 1)) - x (r k)) * B (x (r k) - x (r (k + 1))) (x (r k)) -
+    det3 u C (x (r k) - x (r (k + 1))) * B (x (r (k - 1)) - x (r k)) (x (r k)) := ⟨_, rfl⟩
   have T0 : T ≠ 0 := by
     rw [hT]
-    change det3 u (w - L) (l - W) * (⟪u, w - L⟫ * ⟪W - m, W - L⟫ - ⟪u, W - L⟫ * ⟪W - m, w - L⟫) -
-      det3 u (w - L) (W - m) * (⟪u, w - L⟫ * ⟪l - W, W - L⟫ - ⟪u, W - L⟫ * ⟪l - W, w - L⟫) ≠ 0
+    simp only [B]
     rw [spin_identity]
     exact neg_ne_zero.2 (mul_ne_zero tn alt)
-  obtain ⟨κ, k1, k2⟩ := exists_offset (A := n₁ * T * B (l - W) W) (B := n₁ * T * B (W - m) W) n3 n4 (by
-    have h := mul_self_pos.2 (mul_ne_zero n0 T0)
-    linear_combination h + n₁ * n₁ * T * hT)
-  have large : ∀ {S y : ℝ³}, 0 < n₁ * det3 u (w - L) S * (⟪u, y - L⟫ - ⟪u, W - L⟫) →
-      ∀ᶠ k in atTop, 0 < row u (w - L) L (n₁ * κ - n₁ * k * ⟪u, W - L⟫) (n₁ * k) (n₁ * T) S y := fun {S y} h => by
-    have h1 := (tendsto_id.const_mul_atTop h).eventually (eventually_gt_atTop (-(n₁ * det3 u (w - L) S * κ + n₁ * T * B S y)))
-    filter_upwards [h1] with k hk
-    have e : row u (w - L) L (n₁ * κ - n₁ * k * ⟪u, W - L⟫) (n₁ * k) (n₁ * T) S y =
-      n₁ * det3 u (w - L) S * (⟪u, y - L⟫ - ⟪u, W - L⟫) * k + (n₁ * det3 u (w - L) S * κ + n₁ * T * B S y) := by simp only [row, B]; ring
-    rw [e]
-    simp only [id] at hk
-    linarith
-  have sub : ∀ v, ⟪u, v - L⟫ - ⟪u, W - L⟫ = ⟪u, v⟫ - ⟪u, W⟫ := fun v => by rw [inner_sub_right, inner_sub_right]; ring
-  have up : ∀ {S y : ℝ³}, 0 < n₁ * det3 u (w - L) S → ⟪u, W⟫ < ⟪u, y⟫ → 0 < n₁ * det3 u (w - L) S * (⟪u, y - L⟫ - ⟪u, W - L⟫) :=
-    fun a b => mul_pos a (by rw [sub]; linarith)
-  have dn : ∀ {S y : ℝ³}, n₁ * det3 u (w - L) S < 0 → ⟪u, y⟫ < ⟪u, W⟫ → 0 < n₁ * det3 u (w - L) S * (⟪u, y - L⟫ - ⟪u, W - L⟫) :=
-    fun a b => mul_pos_of_neg_of_neg a (by rw [sub]; linarith)
-  obtain ⟨k, r1, r2, r3, r4, r5, r8, r9, r10⟩ := ((large (up n1 zw)).and ((large (up n1 zM)).and ((large (up n2 zM)).and
-    ((large (up n2 zl)).and ((large (up n3 zl)).and ((large (dn n4 zm)).and ((large (dn n5 zm)).and (large (dn n5 zL))))))))).exists
-  refine of_rows hr hO hx r1 r2 r3 r4 r5 ?_ ?_ r8 r9 r10
-  · convert k1 using 1; simp only [row, B]; ring
-  · convert k2 using 1; simp only [row, B]; ring
+  have σ0 : σ ≠ 0 := left_ne_zero_of_mul n1.ne'
+  obtain ⟨κ, k1, k2⟩ := exists_offset (A := σ * T * B (x (r (k - 1)) - x (r k)) (x (r k)))
+    (B := σ * T * B (x (r k) - x (r (k + 1))) (x (r k))) n1 n2 (by
+      have h := mul_self_pos.2 (mul_ne_zero σ0 T0)
+      linear_combination h + σ * σ * T * hT)
+  have e : ∀ (t : ℝ) (S y : ℝ³), row u C (x (r 5)) (σ * κ - σ * t * ⟪u, x (r k) - x (r 5)⟫) (σ * t) (σ * T) S y =
+      σ * det3 u C S * (⟪u, y⟫ - ⟪u, x (r k)⟫) * t + (σ * det3 u C S * κ + σ * T * B S y) := fun t S y => by
+    have h : ⟪u, y⟫ - ⟪u, x (r k)⟫ = ⟪u, y - x (r 5)⟫ - ⟪u, x (r k) - x (r 5)⟫ := by rw [inner_sub_right, inner_sub_right]; ring
+    rw [h]; simp only [row, B]; ring
+  have all : ∀ᶠ t in atTop, ∀ i j : Fin 6, i ≠ 5 → j = i ∨ j = i + 1 →
+      0 < row u C (x (r 5)) (σ * κ - σ * t * ⟪u, x (r k) - x (r 5)⟫) (σ * t) (σ * T) (x (r i) - x (r (i + 1))) (x (r j)) := by
+    refine eventually_all.2 fun i => eventually_all.2 fun j => ?_
+    by_cases c : i ≠ 5 ∧ (j = i ∨ j = i + 1)
+    swap
+    · exact .of_forall fun _ h1 h2 => absurd ⟨h1, h2⟩ c
+    obtain ⟨i5, ij⟩ := c
+    have large : 0 < σ * det3 u C (x (r i) - x (r (i + 1))) * (⟪u, x (r j)⟫ - ⟪u, x (r k)⟫) → ∀ᶠ t in atTop, i ≠ 5 → j = i ∨ j = i + 1 →
+        0 < row u C (x (r 5)) (σ * κ - σ * t * ⟪u, x (r k) - x (r 5)⟫) (σ * t) (σ * T) (x (r i) - x (r (i + 1))) (x (r j)) := fun h => by
+      filter_upwards [(tendsto_id.const_mul_atTop h).eventually (eventually_gt_atTop
+        (-(σ * det3 u C (x (r i) - x (r (i + 1))) * κ + σ * T * B (x (r i) - x (r (i + 1))) (x (r j)))))] with t ht _ _
+      simp only [id] at ht
+      rw [e]; linarith
+    have cases : (i = k ∧ j = k) ∨ (i = k - 1 ∧ j = k) ∨ (i < k ∧ j < k) ∨ (k ≤ i ∧ k < j) := by
+      clear * - i5 ij k0
+      revert i j k; decide
+    rcases cases with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨c1, c2⟩ | ⟨c1, c2⟩
+    · refine .of_forall fun t _ _ => ?_
+      rw [e, sub_self, mul_zero, zero_mul, zero_add]; exact k2
+    · refine .of_forall fun t _ _ => ?_
+      rw [e, sub_self, mul_zero, zero_mul, zero_add, kk]; exact k1
+    · exact large (mul_pos (up i c1) (sub_pos.2 (high j c2)))
+    · exact large (mul_pos_of_neg_of_neg (down i c1 i5) (sub_neg.2 (low j c2)))
+  obtain ⟨t, ht⟩ := all.exists
+  rw [hC] at ht
+  refine of_rows (r := fun i => r (i + 4)) (fun i j h => add_right_cancel (hr h))
+    ⟨hO.1, fun i => by simp only [add_right_comm i 1 4]; exact hO.2 (i + 4)⟩ ?_
+    (ht 0 0 (by decide) (.inl rfl)) (ht 0 1 (by decide) (.inr rfl)) (ht 1 1 (by decide) (.inl rfl)) (ht 1 2 (by decide) (.inr rfl))
+    (ht 2 2 (by decide) (.inl rfl)) (ht 2 3 (by decide) (.inr rfl)) (ht 3 3 (by decide) (.inl rfl)) (ht 3 4 (by decide) (.inr rfl))
+    (ht 4 4 (by decide) (.inl rfl)) (ht 4 5 (by decide) (.inr rfl))
+  funext i
+  fin_cases i <;> rfl
+
+/-- **The corner farthest from a side separates the heights.** The outline is a hexagon with the corners `r 0, …, r 5`. Let `r k` be the corner
+farthest from the line of the side with the ends `r 5` and `r 0`: on the screen, the distance from this line increases along the path from `r 0` to
+`r k` and decreases from `r k` to `r 5` (this is what the signs of the determinants say). If all corners on the path before `r k` are higher than
+`r k`, and all corners after it are lower, then the solid is locally Rupert. -/
+theorem isLocallyRupert_of_farthest_vertex (hr : Function.Injective r) (hO : HasOutline x u r) {k : Fin 6} (k0 : k ≠ 0) (k5 : k ≠ 5)
+    {σ : ℝ} (up : ∀ i, i < k → 0 < σ * det3 u (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))))
+    (down : ∀ i, k ≤ i → i ≠ 5 → σ * det3 u (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))) < 0)
+    (high : ∀ i, i < k → ⟪u, x (r k)⟫ < ⟪u, x (r i)⟫) (low : ∀ i, k < i → ⟪u, x (r i)⟫ < ⟪u, x (r k)⟫) : IsLocallyRupert (univ.image x) := by
+  obtain ⟨C, hC⟩ : ∃ C, C = x (r 0) - x (r 5) := ⟨_, rfl⟩
+  obtain ⟨A, hA⟩ : ∃ A, A = x (r k) - x (r 5) := ⟨_, rfl⟩
+  obtain ⟨q, hq⟩ : ∃ q : ℝ³, q = ⟪C, A⟫ • C - ⟪C, C⟫ • A := ⟨_, rfl⟩
+  have alt : ∀ y : ℝ³, ⟪y, C⟫ * ⟪C, A⟫ - ⟪y, A⟫ * ⟪C, C⟫ = ⟪y, q⟫ := fun y => by
+    rw [hq, inner_sub_right y (_ • _), real_inner_smul_right, real_inner_smul_right]; ring
+  have q0 : 0 < ⟪q, q⟫ := by
+    refine real_inner_self_pos.2 fun z => ?_
+    have h : det3 C A u ≠ 0 := by
+      rw [hC, hA]; exact ThreeCapMotion.sides_independent (k := 5) (by norm_num) hr hO 5 k k5 k0
+    have C0 : ⟪C, C⟫ ≠ 0 := fun h0 => h (by rw [inner_self_eq_zero.1 h0]; simp [det3])
+    have e : det3 C q u = -(⟪C, C⟫ * det3 C A u) := by
+      rw [hq]
+      generalize ⟪C, C⟫ = a
+      generalize ⟪C, A⟫ = b
+      simp only [det3, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
+    have z0 : det3 C 0 u = 0 := by simp [det3]
+    rw [z, z0, eq_comm, neg_eq_zero] at e
+    exact (mul_ne_zero C0 h) e
+  have cd : ∀ i, Continuous fun v : ℝ³ => σ * det3 v (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))) :=
+    fun i => continuous_const.mul (continuous_det _ _)
+  have E : ∀ᶠ v in 𝓝 u, ⟪v, q⟫ ≠ 0 → IsLocallyRupert (univ.image x) := by
+    have E1 : ∀ᶠ v in 𝓝 u, ∀ i, i < k → 0 < σ * det3 v (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))) :=
+      eventually_all.2 fun i => eventually_imp_distrib_left.2 fun h => (cd i).continuousAt.eventually_const_lt (up i h)
+    have E2 : ∀ᶠ v in 𝓝 u, ∀ i, k ≤ i → i ≠ 5 → σ * det3 v (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))) < 0 :=
+      eventually_all.2 fun i => eventually_imp_distrib_left.2 fun h => eventually_imp_distrib_left.2 fun h' =>
+        (cd i).continuousAt.eventually_lt_const (down i h h')
+    have E3 : ∀ᶠ v in 𝓝 u, ∀ i, i < k → ⟪v, x (r k)⟫ < ⟪v, x (r i)⟫ :=
+      eventually_all.2 fun i => eventually_imp_distrib_left.2 fun h =>
+        ContinuousAt.eventually_lt (f := fun v : ℝ³ => ⟪v, x (r k)⟫) (g := fun v : ℝ³ => ⟪v, x (r i)⟫) (by fun_prop) (by fun_prop) (high i h)
+    have E4 : ∀ᶠ v in 𝓝 u, ∀ i, k < i → ⟪v, x (r i)⟫ < ⟪v, x (r k)⟫ :=
+      eventually_all.2 fun i => eventually_imp_distrib_left.2 fun h =>
+        ContinuousAt.eventually_lt (f := fun v : ℝ³ => ⟪v, x (r i)⟫) (g := fun v : ℝ³ => ⟪v, x (r k)⟫) (by fun_prop) (by fun_prop) (low i h)
+    filter_upwards [eventually_outline (by norm_num) hr hO, E1, E2, E3, E4] with v v1 v2 v3 v4 v5 v6
+    exact isLocallyRupert_of_farthest_vertex_of_chord hr v1 k0 k5 v2 v3 v4 v5 (by rw [← hC, ← hA, alt]; exact v6)
+  by_cases h0 : ⟪u, q⟫ = 0
+  · have lim : Tendsto (fun t : ℝ => u + t • q) (𝓝[>] 0) (𝓝 u) := by
+      have h : Continuous fun t : ℝ => u + t • q := by fun_prop
+      simpa using (h.tendsto 0).mono_left nhdsWithin_le_nhds
+    obtain ⟨t, t1, t0⟩ := ((lim.eventually E).and (self_mem_nhdsWithin (s := Set.Ioi (0 : ℝ)))).exists
+    refine t1 ?_
+    rw [inner_add_left, h0, real_inner_smul_left, zero_add]
+    exact (mul_pos t0 q0).ne'
+  · exact E.self_of_nhds h0
+
+/-- The hypotheses can be satisfied, with `k = 4`: the corner next to the side is the farthest one. The direction of view is the third axis. -/
+example : IsLocallyRupert (univ.image ![!₂[(0 : ℝ), 0, 1], !₂[-1, 1, 1], !₂[-1, 2, 1], !₂[0, 4, 1], !₂[2, 5, 0], !₂[3, 0, -1]]) := by
+  refine isLocallyRupert_of_farthest_vertex (r := id) (u := !₂[0, 0, 1]) (k := 4) (σ := 1) Function.injective_id
+    (EdgeRow.outline_of_sign (σ := -1) (fun h => by simpa using congrArg (fun v : ℝ³ => v 2) h) fun i j => ?_) (by decide) (by decide)
+    (fun i => ?_) (fun i => ?_) (fun i => ?_) (fun i => ?_)
+  · fin_cases i <;> fin_cases j <;> intro h1 h2 <;> first
+      | exact absurd rfl h1
+      | exact absurd rfl h2
+      | (norm_num [LeverPentagon.S, det3, Matrix.cons_val_succ, Matrix.cons_val])
+  · fin_cases i <;> intro h <;> first
+      | exact absurd h (by decide)
+      | (norm_num [det3, Matrix.cons_val])
+  · fin_cases i <;> intro h h' <;> first
+      | exact absurd h (by decide)
+      | exact absurd rfl h'
+      | (norm_num [det3, Matrix.cons_val])
+  · fin_cases i <;> intro h <;> first
+      | exact absurd h (by decide)
+      | (norm_num [PiLp.inner_apply, Fin.sum_univ_three, Matrix.cons_val])
+  · fin_cases i <;> intro h <;> first
+      | exact absurd h (by decide)
+      | (norm_num [PiLp.inner_apply, Fin.sum_univ_three, Matrix.cons_val])
+
+end corner
 
 end MinimalityExtra.SeparatedHeights
 
@@ -281,8 +394,7 @@ theorem hexagonalOutlinesWithTwoParallelSidesAndArcsAtDifferentHeightsAreLocally
 
 theorem hexagonalOutlinesWithAFarthestCornerAtASeparatingHeightAreLocallyRupert :
     HexagonalOutlinesWithAFarthestCornerAtASeparatingHeightAreLocallyRupert :=
-  fun _ _ _ _ _ _ _ _ _ _ hr hO hx n2 n3 n4 n5 zL zm zl zM zw alt =>
-    SeparatedHeights.isLocallyRupert_of_farthest_corner hr hO hx n2 n3 n4 n5 zL zm zl zM zw alt
+  fun _ _ _ _ _ hr hO k0 k5 _ up down high low => SeparatedHeights.isLocallyRupert_of_farthest_vertex hr hO k0 k5 up down high low
 
 end MinimalityExtra
 
@@ -658,55 +770,28 @@ theorem Stable.eventually {a b c : ℝ → ℝ} (ha : Continuous a) (hb : Contin
     with t t1 t2 t3 t4 t5 t6 t7 t8 t9 t10 t11 t12 t13
   exact ⟨t1, t2, t3, t4, t5, t6, t7, t8, t9, t10, t11, t12, t13⟩
 
-/-- The statement for a view in the open cell. If the chord from `W` to the line `wL` is perpendicular to `wL`, move the view a little. -/
+/-- The statement for a view in the open cell. -/
 theorem Stable.isLocallyRupert (M : Model x L) {a b c : ℝ} (h : Stable x L a b c) (h3 : 0 < L.d2 * a + L.b21 * b)
     (h4 : 0 < L.d2 * c + L.b23 * b) (o1 : a < L.d1 * (a + b + c)) : IsLocallyRupert (univ.image x) := by
   have P := positive M
   obtain ⟨v, v0, dist⟩ := distances M
-  have main : ∀ {a b c : ℝ}, Stable x L a b c → 0 < L.d2 * a + L.b21 * b → 0 < L.d2 * c + L.b23 * b → a < L.d1 * (a + b + c) →
-      ⟪U x a b c, x 3 - x 5⟫ * ⟪x 3 - x 5, x 4 - x 5⟫ - ⟪U x a b c, x 4 - x 5⟫ * ⟪x 3 - x 5, x 3 - x 5⟫ ≠ 0 →
-      IsLocallyRupert (univ.image x) := fun {a b c} h h3 h4 o1 alt => by
-    obtain ⟨e1, e2, e6, e4, e3⟩ := dist a b c
-    have l0 := fl_pos P h.h1 o1.le
-    obtain ⟨n2, n4, n5, n3⟩ := side_products v0 e1 e2 e6 e4 e3 (fM_pos P h.h1 h3.le (sum_pos P h.h1 o1.le h.o2))
-      (fM_lt_fl P h.h6 h.o2 h.o3 l0 h.lW.le) h.mW (sub_pos.2 o1)
-    exact isLocallyRupert_of_farthest_corner (by decide) (InCell.outline ⟨h.h1, h.h2, h3, h4, h.h5, h.h6, o1, h.o2, h.o3⟩ M) (corners x)
-      n2 (n3 h.lW) n4 n5 h.zL h.zm h.zl h.zM h.zw alt
-  obtain ⟨q, hq⟩ : ∃ q : ℝ³, q = ⟪x 3 - x 5, x 4 - x 5⟫ • (x 3 - x 5) - ⟪x 3 - x 5, x 3 - x 5⟫ • (x 4 - x 5) := ⟨_, rfl⟩
-  have alt : ∀ y : ℝ³, ⟪y, x 3 - x 5⟫ * ⟪x 3 - x 5, x 4 - x 5⟫ - ⟪y, x 4 - x 5⟫ * ⟪x 3 - x 5, x 3 - x 5⟫ = ⟪y, q⟫ := fun y => by
-    rw [hq, inner_sub_right y (_ • _), real_inner_smul_right, real_inner_smul_right]; ring
-  by_cases h0 : ⟪U x a b c, q⟫ = 0
-  · have q0 : 0 < ⟪q, q⟫ := by
-      refine real_inner_self_pos.2 fun z => ?_
-      have W0 : v * L.fW a b c ≠ 0 := mul_ne_zero v0 ((fl_pos P h.h1 o1.le).trans h.lW).ne'
-      rw [← (dist a b c).2.2.2.1] at W0
-      have e : det3 (U x a b c) (x 3 - x 5) q = -(⟪x 3 - x 5, x 3 - x 5⟫ * det3 (U x a b c) (x 3 - x 5) (x 4 - x 5)) := by
-        rw [hq]
-        generalize ⟪x 3 - x 5, x 3 - x 5⟫ = A
-        generalize ⟪x 3 - x 5, x 4 - x 5⟫ = B
-        simp only [det3, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
-      have z0 : det3 (U x a b c) (x 3 - x 5) 0 = 0 := by simp [det3]
-      rw [z, z0, eq_comm, neg_eq_zero] at e
-      have C0 := inner_self_eq_zero.1 ((mul_eq_zero.1 e).resolve_right W0)
-      apply W0
-      rw [C0]
-      simp [det3]
-    obtain ⟨d, b', H, -⟩ := M.tent
-    obtain ⟨a₀, b₀, c₀, hs⟩ := H.span q
-    have st : ∀ t : ℝ, U x (a + t * a₀) (b + t * b₀) (c + t * c₀) = U x a b c + t • q := fun t => by rw [hs]; unfold U; module
-    have E := Stable.eventually (x := x) (L := L) (a := fun t => a + t * a₀) (b := fun t => b + t * b₀) (c := fun t => c + t * c₀) (by fun_prop)
-      (by fun_prop) (by fun_prop) (by simpa using h)
-    have E3 := ev (f := fun _ => 0) (g := fun t => L.d2 * (a + t * a₀) + L.b21 * (b + t * b₀)) (by fun_prop) (by fun_prop) (by simpa using h3)
-    have E4 := ev (f := fun _ => 0) (g := fun t => L.d2 * (c + t * c₀) + L.b23 * (b + t * b₀)) (by fun_prop) (by fun_prop) (by simpa using h4)
-    have E1 := ev (f := fun t => a + t * a₀) (g := fun t => L.d1 * (a + t * a₀ + (b + t * b₀) + (c + t * c₀))) (by fun_prop) (by fun_prop)
-      (by simpa using o1)
-    obtain ⟨t, ⟨⟨⟨t1, t2⟩, t3⟩, t4⟩, t0⟩ := ((((E.and E3).and E4).and E1).filter_mono nhdsWithin_le_nhds |>.and
-      (self_mem_nhdsWithin (s := Set.Ioi (0 : ℝ)))).exists
-    replace t0 : 0 < t := t0
-    refine main t1 t2 t3 t4 ?_
-    rw [alt, st, inner_add_left, h0, real_inner_smul_left, zero_add]
-    exact (mul_pos t0 q0).ne'
-  · exact main h h3 h4 o1 (by rw [alt]; exact h0)
+  obtain ⟨e1, e2, e6, e4, e3⟩ := dist a b c
+  have l0 := fl_pos P h.h1 o1.le
+  obtain ⟨n2, n4, n5, n3⟩ := side_products v0 e1 e2 e6 e4 e3 (fM_pos P h.h1 h3.le (sum_pos P h.h1 o1.le h.o2))
+    (fM_lt_fl P h.h6 h.o2 h.o3 l0 h.lW.le) h.mW (sub_pos.2 o1)
+  have n3 := n3 h.lW
+  have O : HasOutline x (U x a b c) ![3, 6, 1, 4, 2, 5] := by
+    have k := outline_shift (outline_shift (InCell.outline ⟨h.h1, h.h2, h3, h4, h.h5, h.h6, o1, h.o2, h.o3⟩ M))
+    convert k using 1
+    decide
+  refine isLocallyRupert_of_farthest_vertex (k := 3) (σ := det3 (U x a b c) (x 3 - x 5) (x 3 - x 6)) (by decide) O (by decide) (by decide)
+    ?_ ?_ ?_ ?_ <;> intro i <;> fin_cases i
+  exacts [fun _ => mul_self_pos.2 (left_ne_zero_of_mul n2.ne'), fun _ => n2, fun _ => n3, fun h => absurd h (by decide),
+    fun h => absurd h (by decide), fun h => absurd h (by decide), fun h => absurd h (by decide), fun h => absurd h (by decide),
+    fun h => absurd h (by decide), fun _ _ => n4, fun _ _ => n5, fun _ h => absurd rfl h, fun _ => h.zw, fun _ => h.zM,
+    fun _ => h.zl, fun h => absurd h (by decide), fun h => absurd h (by decide), fun h => absurd h (by decide),
+    fun h => absurd h (by decide), fun h => absurd h (by decide), fun h => absurd h (by decide), fun h => absurd h (by decide),
+    fun _ => h.zm, fun _ => h.zL]
 
 /-- **The corner `W` farthest from the side `wL`, for the tetrahedron with three caps.** Let `u = b₂₁ l - d₂ m + c w` be as in
 `isLocallyRupert_of_parallel_sides_cell`; here `c` can also be at the end of the interval, that is, equal to the larger one of its two bounds. Suppose
