@@ -1,16 +1,15 @@
 module
 
-public import MinimalityExtra.AnEdgeAndOneMoreView
 public import MinimalityExtra.HexagonContactLine
-public import MinimalityExtra.TricappedInequalities.Statements1
+public import MinimalityExtra.OutlineSeparation
 
 @[expose] public section
 
 /-!
 # Hexagonal outlines whose corners are separated by height
 
-The outline is `l M w L m W`; the path `r` lists it as `m L w M l W`. The solid turns so that both ends of the side `wL` move along it. Then the
-motion has one free line `α + β Z` in the height `Z = ⟪u, v - L⟫`.
+The outline is `l M w L m W`; the path `r` lists it as `m L w M l W`. The first two theorems are the cases of six
+corners of `MinimalityExtra/OutlineSeparation.lean`.
 
 * `isLocallyRupert_of_parallel_sides`: views near a view `u` in which the side `Wl` is parallel to `wL`, with `L, m, W` lower than `l, M, w`. The
   outline is needed only at the nearby views.
@@ -29,107 +28,10 @@ open Finset Filter
 
 namespace MinimalityExtra.SeparatedHeights
 
-/-! ### The rows of the side `wL` -/
-
-/-- The row of the corner `v` and the side `S`, for the motion with the numbers `α`, `β`, `s` that keeps the side `C` at the corner `L`. -/
-noncomputable def row (u C L : ℝ³) (α β s : ℝ) (S v : ℝ³) : ℝ :=
-  det3 u C S * (α + β * ⟪u, v - L⟫) + s * (⟪u, C⟫ * ⟪S, v - L⟫ - ⟪u, v - L⟫ * ⟪S, C⟫)
-
 theorem outline_shift {n : ℕ} {x : Fin n → ℝ³} {u : ℝ³} {r : Fin 6 → Fin n} (h : HasOutline x u r) : HasOutline x u fun i => r (i + 1) :=
   ⟨h.1, fun i => h.2 (i + 1)⟩
 
-/-- `HexagonsWithTwoContactsOnASideLocally` for the side `wL`. -/
-theorem of_rows {n : ℕ} {x : Fin n → ℝ³} {r : Fin 6 → Fin n} {u l M w L m W : ℝ³} {α β s : ℝ} (hr : Function.Injective r)
-    (hO : HasOutline x u r) (hx : (fun i => x (r i)) = ![m, L, w, M, l, W])
-    (h1 : 0 < row u (w - L) L α β s (w - M) w) (h2 : 0 < row u (w - L) L α β s (w - M) M)
-    (h3 : 0 < row u (w - L) L α β s (M - l) M) (h4 : 0 < row u (w - L) L α β s (M - l) l)
-    (h5 : 0 < row u (w - L) L α β s (l - W) l) (h6 : 0 < row u (w - L) L α β s (l - W) W)
-    (h7 : 0 < row u (w - L) L α β s (W - m) W) (h8 : 0 < row u (w - L) L α β s (W - m) m)
-    (h9 : 0 < row u (w - L) L α β s (m - L) m) (h10 : 0 < row u (w - L) L α β s (m - L) L) : IsLocallyRupert (univ.image x) := by
-  refine hexagonsWithTwoContactsOnASideLocally n x (fun i => r (i + 1)) u W l M w L m α β s
-    (fun i j h => add_right_cancel (hr h)) (outline_shift hO) ?_ h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
-  have p : ∀ i, x (r i) = ![m, L, w, M, l, W] i := fun i => congrFun hx i
-  funext i
-  fin_cases i <;> exact p _
-
 /-! ### Parallel sides -/
-
-/-- A level in the gap at which an affine function is not zero. -/
-theorem exists_level {T a b A B p q : ℝ} (hb : b < T) (ha : T < a) (hp : T < p) (hq : T < q) (h : ¬ (A = 0 ∧ B = 0)) :
-    ∃ Z, T ≤ Z ∧ Z < a ∧ Z < p ∧ Z < q ∧ (a - Z) * A + (Z - b) * B ≠ 0 := by
-  by_cases h0 : (a - T) * A + (T - b) * B = 0
-  · let N := min a (min p q)
-    have hN : T < N := lt_min ha (lt_min hp hq)
-    have n1 : N ≤ a := min_le_left _ _
-    have n2 : N ≤ p := (min_le_right _ _).trans (min_le_left _ _)
-    have n3 : N ≤ q := (min_le_right _ _).trans (min_le_right _ _)
-    refine ⟨(T + N) / 2, by linarith, by linarith, by linarith, by linarith, fun h1 => h ?_⟩
-    have e : (N - T) * (B - A) = 0 := by linear_combination 2 * h1 - 2 * h0
-    have e1 : B = A := by
-      rcases mul_eq_zero.1 e with e | e <;> linarith
-    have e2 : (a - b) * A = 0 := by rw [e1] at h0; linear_combination h0
-    have e3 : A = 0 := by
-      rcases mul_eq_zero.1 e2 with e | e <;> linarith
-    exact ⟨e3, e1.trans e3⟩
-  · exact ⟨T, le_rfl, ha, hp, hq, h0⟩
-
-/-- A number `κ ≠ 0` with `κ a + A > 0` and `A' - κ b > 0`. -/
-theorem exists_factor {a b A B : ℝ} (ha : 0 < a) (hb : 0 < b) (h : 0 < a * A + b * B) : ∃ κ, κ ≠ 0 ∧ 0 < κ * a + B ∧ 0 < κ * -b + A := by
-  have h1 : -B / a < A / b := by rw [div_lt_div_iff₀ ha hb]; linarith
-  have fin : ∀ κ, -B / a < κ → κ < A / b → 0 < κ * a + B ∧ 0 < κ * -b + A := fun κ k1 k2 => by
-    rw [div_lt_iff₀ ha] at k1
-    rw [lt_div_iff₀ hb] at k2
-    constructor <;> linarith
-  obtain ⟨κ, k1, k2⟩ := exists_between h1
-  by_cases h0 : κ = 0
-  · obtain ⟨κ', k3, k4⟩ := exists_between k2
-    exact ⟨κ', by rw [← h0]; exact k3.ne', fin κ' (k1.trans k3) k4⟩
-  · exact ⟨κ, h0, fin κ k1 k2⟩
-
-theorem cross_identity (u C g : ℝ³) : ⟪cross u g, cross u g⟫ * ⟪cross C g, cross C g⟫ =
-    (⟪u, C⟫ * ⟪g, g⟫ - ⟪u, g⟫ * ⟪g, C⟫) ^ 2 + det3 u C g ^ 2 * ⟪g, g⟫ := by
-  simp only [det3, cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val]
-  ring
-
-theorem det3_eq_inner (u C g : ℝ³) : det3 u C g = ⟪u, cross C g⟫ := by
-  simp only [det3, cross, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial, Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val]
-  ring
-
-theorem continuous_det (C S : ℝ³) : Continuous fun v : ℝ³ => det3 v C S := by unfold det3; fun_prop
-
-/-- A row of a side `S` that is not parallel to `C`, at a view near `u`: The coefficient `κ / ν` is large, where `ν = det3 v C g` is small. -/
-theorem near_row {u C L S y g : ℝ³} {n κ Z s : ℝ} (hg : det3 u C g = 0) (hS : 0 < n * det3 u C S * (⟪u, y - L⟫ - Z)) :
-    ∀ᶠ v in 𝓝 u, 0 < n * κ * det3 v C g → 0 < row v C L (-(κ / det3 v C g * Z)) (κ / det3 v C g) s S y := by
-  have cont : Continuous fun v : ℝ³ => n * det3 v C S * (⟪v, y - L⟫ - Z) +
-      n * det3 v C g / κ * (s * (⟪v, C⟫ * ⟪S, y - L⟫ - ⟪v, y - L⟫ * ⟪S, C⟫)) := by
-    have c1 := continuous_det C S
-    have c2 := continuous_det C g
-    fun_prop
-  have h0 := (cont.tendsto u).eventually (lt_mem_nhds (a := 0) (by simpa [hg] using hS))
-  filter_upwards [h0] with v hv hk
-  have g0 : det3 v C g ≠ 0 := right_ne_zero_of_mul hk.ne'
-  have k0 : κ ≠ 0 := right_ne_zero_of_mul (left_ne_zero_of_mul hk.ne')
-  have n0 : n ≠ 0 := left_ne_zero_of_mul (left_ne_zero_of_mul hk.ne')
-  have q : 0 < κ / (n * det3 v C g) := by
-    have e : κ / (n * det3 v C g) = n * κ * det3 v C g / (n * det3 v C g) ^ 2 := by field_simp
-    rw [e]; exact div_pos hk (by positivity)
-  have := mul_pos q hv
-  convert this using 1
-  unfold row
-  field_simp
-  ring
-
-/-- A row of the side `g` itself, at a view near `u`. -/
-theorem near_row_parallel {u C L y g : ℝ³} {κ Z s : ℝ} (h : 0 < κ * (⟪u, y - L⟫ - Z) + s * (⟪u, C⟫ * ⟪g, y - L⟫ - ⟪u, y - L⟫ * ⟪g, C⟫)) :
-    ∀ᶠ v in 𝓝 u, det3 v C g ≠ 0 → 0 < row v C L (-(κ / det3 v C g * Z)) (κ / det3 v C g) s g y := by
-  have cont : Continuous fun v : ℝ³ => κ * (⟪v, y - L⟫ - Z) + s * (⟪v, C⟫ * ⟪g, y - L⟫ - ⟪v, y - L⟫ * ⟪g, C⟫) := by fun_prop
-  filter_upwards [(cont.tendsto u).eventually (lt_mem_nhds h)] with v hv g0
-  convert hv using 1
-  unfold row
-  field_simp
-  ring
 
 /-- **Two parallel sides, and a gap in height between the two arcs.** Let `u` be a limit of views with the outline `l M w L m W`, on both sides of the
 plane of views in which `Wl` is parallel to `wL`. Suppose that at `u` the four other sides are not parallel to `wL` and turn as in a convex hexagon,
@@ -143,164 +45,36 @@ theorem isLocallyRupert_of_parallel_sides {n : ℕ} {x : Fin n → ℝ³} {r : F
     (n5 : det3 u (w - L) (w - M) * det3 u (w - L) (m - L) < 0) (lW : cross u (l - W) ≠ 0)
     (zL : ⟪u, L⟫ < τ) (zm : ⟪u, m⟫ < τ) (zW : ⟪u, W⟫ < τ) (zl : τ < ⟪u, l⟫) (zM : τ < ⟪u, M⟫) (zw : τ < ⟪u, w⟫) :
     IsLocallyRupert (univ.image x) := by
-  have cD := continuous_det (w - L) (l - W)
-  have hg : det3 u (w - L) (l - W) = 0 := by
-    rcases lt_trichotomy (det3 u (w - L) (l - W)) 0 with h | h | h
-    · obtain ⟨v, hv, h'⟩ := (pos.and_eventually ((cD.tendsto u).eventually (gt_mem_nhds h))).exists
-      exact absurd hv.2 h'.not_gt
-    · exact h
-    · obtain ⟨v, hv, h'⟩ := (neg.and_eventually ((cD.tendsto u).eventually (lt_mem_nhds h))).exists
-      exact absurd hv.2 h'.not_gt
-  have hC : cross (w - L) (l - W) ≠ 0 := fun h => by
-    obtain ⟨v, hv⟩ := pos.exists
-    rw [det3_eq_inner, h, inner_zero_right] at hv
-    exact lt_irrefl _ hv.2
-  let B : ℝ³ → ℝ := fun v => ⟪u, w - L⟫ * ⟪l - W, v - L⟫ - ⟪u, v - L⟫ * ⟪l - W, w - L⟫
-  have hB : ¬ (B W = 0 ∧ B l = 0) := fun ⟨b1, b2⟩ => by
-    have e : ⟪u, w - L⟫ * ⟪l - W, l - W⟫ - ⟪u, l - W⟫ * ⟪l - W, w - L⟫ = 0 := by
-      have e1 : ⟪l - W, l - W⟫ = ⟪l - W, l - L⟫ - ⟪l - W, W - L⟫ := by rw [← inner_sub_right]; congr 1; abel
-      have e2 : ⟪u, l - W⟫ = ⟪u, l - L⟫ - ⟪u, W - L⟫ := by rw [← inner_sub_right]; congr 1; abel
-      rw [e1, e2]; linear_combination b2 - b1
-    have h := cross_identity u (w - L) (l - W)
-    rw [e, hg] at h
-    have h1 := mul_pos (real_inner_self_pos.2 lW) (real_inner_self_pos.2 hC)
-    rw [h] at h1
-    norm_num at h1
-  have sub : ∀ v, ⟪u, v - L⟫ = ⟪u, v⟫ - ⟪u, L⟫ := fun v => inner_sub_right _ _ _
-  obtain ⟨Z, Z1, Z2, Z3, Z4, hQ⟩ := exists_level (T := τ - ⟪u, L⟫) (a := ⟪u, l - L⟫) (b := ⟪u, W - L⟫) (p := ⟪u, M - L⟫) (q := ⟪u, w - L⟫)
-    (by rw [sub]; linarith) (by rw [sub]; linarith) (by rw [sub]; linarith) (by rw [sub]; linarith) hB
-  obtain ⟨s, hs⟩ : ∃ s, s = (⟪u, l - L⟫ - Z) * B W + (Z - ⟪u, W - L⟫) * B l := ⟨_, rfl⟩
-  have wZ : ⟪u, W - L⟫ < Z := by rw [sub]; linarith
-  have mZ : ⟪u, m - L⟫ < Z := by rw [sub]; linarith
-  have LZ : ⟪u, L - L⟫ < Z := by rw [sub]; linarith
-  obtain ⟨κ, κ0, k1, k2⟩ := exists_factor (a := ⟪u, l - L⟫ - Z) (b := Z - ⟪u, W - L⟫) (A := s * B W) (B := s * B l) (by linarith) (by linarith) (by
-    have := mul_self_pos.2 hQ
-    rw [← hs] at this
-    linear_combination this + s * hs)
-  obtain ⟨n₁, hn⟩ : ∃ n₁, n₁ = det3 u (w - L) (w - M) := ⟨_, rfl⟩
-  rw [← hn] at n2 n4 n5
-  have n1 : 0 < n₁ * det3 u (w - L) (w - M) := by rw [← hn]; exact mul_self_pos.2 (left_ne_zero_of_mul n2.ne')
-  have fr : ∃ᶠ v in 𝓝 u, HasOutline x v r ∧ 0 < n₁ * κ * det3 v (w - L) (l - W) := by
-    rcases (mul_ne_zero (left_ne_zero_of_mul n2.ne') κ0).lt_or_gt with h | h
-    · exact neg.mono fun v hv => ⟨hv.1, mul_pos_of_neg_of_neg h hv.2⟩
-    · exact pos.mono fun v hv => ⟨hv.1, mul_pos h hv.2⟩
-  have up : ∀ {S y : ℝ³}, 0 < n₁ * det3 u (w - L) S → Z < ⟪u, y - L⟫ → 0 < n₁ * det3 u (w - L) S * (⟪u, y - L⟫ - Z) :=
-    fun a b => mul_pos a (sub_pos.2 b)
-  have dn : ∀ {S y : ℝ³}, n₁ * det3 u (w - L) S < 0 → ⟪u, y - L⟫ < Z → 0 < n₁ * det3 u (w - L) S * (⟪u, y - L⟫ - Z) :=
-    fun a b => mul_pos_of_neg_of_neg a (sub_neg.2 b)
-  obtain ⟨v, ⟨hO, hv⟩, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10⟩ := (fr.and_eventually ((near_row (κ := κ) (s := s) hg (up n1 Z4)).and
-    ((near_row (κ := κ) (s := s) hg (up n1 Z3)).and ((near_row (κ := κ) (s := s) hg (up n2 Z3)).and ((near_row (κ := κ) (s := s) hg (up n2 Z2)).and
-    ((near_row_parallel (κ := κ) (s := s) (g := l - W) (C := w - L) (y := l) k1).and
-    ((near_row_parallel (κ := κ) (s := s) (g := l - W) (C := w - L) (y := W) (Z := Z) (by linear_combination k2)).and
-    ((near_row (κ := κ) (s := s) hg (dn n4 wZ)).and ((near_row (κ := κ) (s := s) hg (dn n4 mZ)).and
-    ((near_row (κ := κ) (s := s) hg (dn n5 mZ)).and (near_row (κ := κ) (s := s) hg (dn n5 LZ)))))))))))).exists
-  have g0 := right_ne_zero_of_mul hv.ne'
-  exact of_rows hr hO hx (r1 hv) (r2 hv) (r3 hv) (r4 hv) (r5 g0) (r6 g0) (r7 hv) (r8 hv) (r9 hv) (r10 hv)
+  have p : ∀ i, x (r i) = ![m, L, w, M, l, W] i := fun i => congrFun hx i
+  have rot : ∀ v, HasOutline x v r → HasOutline x v fun i => r (i + 1) := fun _ h => outline_shift h
+  have e : ∀ i : Fin 6, x (r (i + 1)) = ![L, w, M, l, W, m] i := fun i => by rw [p]; fin_cases i <;> rfl
+  refine OutlineSeparation.locally_of_parallel_sides_and_split_arcs (r := fun i => r (i + 1)) (u := u) (b := 3)
+    (σ := det3 u (w - L) (w - M)) (τ := τ) (fun i j h => add_right_cancel (hr h)) (by decide) (by decide) ?_ ?_ (fun i => ?_) (fun i => ?_)
+    ?_ (fun i => ?_) (fun i => ?_)
+  · simp only [e]; exact pos.mono fun v h => ⟨rot v h.1, h.2⟩
+  · simp only [e]; exact neg.mono fun v h => ⟨rot v h.1, h.2⟩
+  · simp only [e]; fin_cases i <;> intro h1 h2 <;> first
+      | exact absurd h1 (by decide)
+      | exact absurd h2 (by decide)
+      | assumption
+      | exact mul_self_pos.2 (left_ne_zero_of_mul n2.ne')
+  · simp only [e]; fin_cases i <;> intro h <;> first
+      | exact absurd h (by decide)
+      | assumption
+  · simp only [e]; exact lW
+  · simp only [e]; fin_cases i <;> intro h1 h2 <;> first
+      | exact absurd rfl h1
+      | exact absurd h2 (by decide)
+      | assumption
+  · simp only [e]; fin_cases i <;> intro h <;> first
+      | exact absurd h (by decide)
+      | assumption
 
 /-! ### A farthest corner -/
-
-/-- The two rows at `W` can be met by one number. -/
-theorem exists_offset {a b A B : ℝ} (ha : 0 < a) (hb : b < 0) (h : 0 < a * B - b * A) : ∃ κ, 0 < a * κ + A ∧ 0 < b * κ + B := by
-  have h1 : -A / a < B / -b := by rw [div_lt_div_iff₀ ha (neg_pos.2 hb)]; linarith
-  obtain ⟨κ, k1, k2⟩ := exists_between h1
-  rw [div_lt_iff₀ ha] at k1
-  rw [lt_div_iff₀ (neg_pos.2 hb)] at k2
-  exact ⟨κ, by linarith, by linarith⟩
-
-theorem spin_identity (u C g g' y : ℝ³) : det3 u C g * (⟪u, C⟫ * ⟪g', y⟫ - ⟪u, y⟫ * ⟪g', C⟫) - det3 u C g' * (⟪u, C⟫ * ⟪g, y⟫ - ⟪u, y⟫ * ⟪g, C⟫) =
-    -(det3 g g' u * (⟪u, C⟫ * ⟪C, y⟫ - ⟪u, y⟫ * ⟪C, C⟫)) := by
-  simp only [det3, PiLp.inner_apply, Fin.sum_univ_three, RCLike.inner_apply, conj_trivial]
-  ring
 
 section corner
 
 variable {n : ℕ} {x : Fin n → ℝ³} {r : Fin 6 → Fin n} {u : ℝ³}
-
-/-- The outline does not change in the views near `u`. -/
-theorem eventually_outline {k : ℕ} {r : Fin (k + 1) → Fin n} (hk : 2 ≤ k) (hr : Function.Injective r) (h : HasOutline x u r) :
-    ∀ᶠ v in 𝓝 u, HasOutline x v r := by
-  obtain ⟨σ, hσ⟩ := EdgeRow.exists_sign hk hr h
-  have e : ∀ᶠ v in 𝓝 u, ∀ i j, j ≠ r i → j ≠ r (i + 1) → 0 < σ * LeverPentagon.S x v (r i) (r (i + 1)) j := by
-    refine eventually_all.2 fun i => eventually_all.2 fun j => ?_
-    by_cases h1 : j = r i
-    · exact .of_forall fun _ h => absurd h1 h
-    by_cases h2 : j = r (i + 1)
-    · exact .of_forall fun _ _ h => absurd h2 h
-    have c : Continuous fun v => σ * LeverPentagon.S x v (r i) (r (i + 1)) j := by unfold LeverPentagon.S det3; fun_prop
-    exact (c.continuousAt.eventually_const_lt (hσ i j h1 h2)).mono fun _ h _ _ => h
-  filter_upwards [e, isOpen_ne.mem_nhds h.1] with v hv v0
-  exact EdgeRow.outline_of_sign v0 hv
-
-/-- The statement below, if the horizontal chord from the corner `r k` to the line of the side is not perpendicular to the side. -/
-theorem isLocallyRupert_of_farthest_vertex_of_chord (hr : Function.Injective r) (hO : HasOutline x u r) {k : Fin 6} (k0 : k ≠ 0) (k5 : k ≠ 5)
-    {σ : ℝ} (up : ∀ i, i < k → 0 < σ * det3 u (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))))
-    (down : ∀ i, k ≤ i → i ≠ 5 → σ * det3 u (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))) < 0)
-    (high : ∀ i, i < k → ⟪u, x (r k)⟫ < ⟪u, x (r i)⟫) (low : ∀ i, k < i → ⟪u, x (r i)⟫ < ⟪u, x (r k)⟫)
-    (alt : ⟪u, x (r 0) - x (r 5)⟫ * ⟪x (r 0) - x (r 5), x (r k) - x (r 5)⟫ -
-      ⟪u, x (r k) - x (r 5)⟫ * ⟪x (r 0) - x (r 5), x (r 0) - x (r 5)⟫ ≠ 0) : IsLocallyRupert (univ.image x) := by
-  obtain ⟨C, hC⟩ : ∃ C, C = x (r 0) - x (r 5) := ⟨_, rfl⟩
-  rw [← hC] at alt
-  simp only [← hC] at up down
-  let B : ℝ³ → ℝ³ → ℝ := fun S v => ⟪u, C⟫ * ⟪S, v - x (r 5)⟫ - ⟪u, v - x (r 5)⟫ * ⟪S, C⟫
-  have kk : k - 1 + 1 = k := sub_add_cancel _ _
-  have n1 := up (k - 1) ((by decide : ∀ k : Fin 6, k ≠ 0 → k - 1 < k) k k0)
-  have n2 := down k le_rfl k5
-  rw [kk] at n1
-  have tn : det3 (x (r (k - 1)) - x (r k)) (x (r k) - x (r (k + 1))) u ≠ 0 := by
-    have h := ThreeCapMotion.sides_independent (k := 5) (by norm_num) hr hO k (k - 1) ((by decide : ∀ k : Fin 6, k - 1 ≠ k) k)
-      ((by decide : ∀ k : Fin 6, k - 1 ≠ k + 1) k)
-    intro h'
-    apply h
-    rw [← h']
-    simp only [det3, PiLp.sub_apply]; ring
-  obtain ⟨T, hT⟩ : ∃ T, T = det3 u C (x (r (k - 1)) - x (r k)) * B (x (r k) - x (r (k + 1))) (x (r k)) -
-    det3 u C (x (r k) - x (r (k + 1))) * B (x (r (k - 1)) - x (r k)) (x (r k)) := ⟨_, rfl⟩
-  have T0 : T ≠ 0 := by
-    rw [hT]
-    simp only [B]
-    rw [spin_identity]
-    exact neg_ne_zero.2 (mul_ne_zero tn alt)
-  have σ0 : σ ≠ 0 := left_ne_zero_of_mul n1.ne'
-  obtain ⟨κ, k1, k2⟩ := exists_offset (A := σ * T * B (x (r (k - 1)) - x (r k)) (x (r k)))
-    (B := σ * T * B (x (r k) - x (r (k + 1))) (x (r k))) n1 n2 (by
-      have h := mul_self_pos.2 (mul_ne_zero σ0 T0)
-      linear_combination h + σ * σ * T * hT)
-  have e : ∀ (t : ℝ) (S y : ℝ³), row u C (x (r 5)) (σ * κ - σ * t * ⟪u, x (r k) - x (r 5)⟫) (σ * t) (σ * T) S y =
-      σ * det3 u C S * (⟪u, y⟫ - ⟪u, x (r k)⟫) * t + (σ * det3 u C S * κ + σ * T * B S y) := fun t S y => by
-    have h : ⟪u, y⟫ - ⟪u, x (r k)⟫ = ⟪u, y - x (r 5)⟫ - ⟪u, x (r k) - x (r 5)⟫ := by rw [inner_sub_right, inner_sub_right]; ring
-    rw [h]; simp only [row, B]; ring
-  have all : ∀ᶠ t in atTop, ∀ i j : Fin 6, i ≠ 5 → j = i ∨ j = i + 1 →
-      0 < row u C (x (r 5)) (σ * κ - σ * t * ⟪u, x (r k) - x (r 5)⟫) (σ * t) (σ * T) (x (r i) - x (r (i + 1))) (x (r j)) := by
-    refine eventually_all.2 fun i => eventually_all.2 fun j => ?_
-    by_cases c : i ≠ 5 ∧ (j = i ∨ j = i + 1)
-    swap
-    · exact .of_forall fun _ h1 h2 => absurd ⟨h1, h2⟩ c
-    obtain ⟨i5, ij⟩ := c
-    have large : 0 < σ * det3 u C (x (r i) - x (r (i + 1))) * (⟪u, x (r j)⟫ - ⟪u, x (r k)⟫) → ∀ᶠ t in atTop, i ≠ 5 → j = i ∨ j = i + 1 →
-        0 < row u C (x (r 5)) (σ * κ - σ * t * ⟪u, x (r k) - x (r 5)⟫) (σ * t) (σ * T) (x (r i) - x (r (i + 1))) (x (r j)) := fun h => by
-      filter_upwards [(tendsto_id.const_mul_atTop h).eventually (eventually_gt_atTop
-        (-(σ * det3 u C (x (r i) - x (r (i + 1))) * κ + σ * T * B (x (r i) - x (r (i + 1))) (x (r j)))))] with t ht _ _
-      simp only [id] at ht
-      rw [e]; linarith
-    have cases : (i = k ∧ j = k) ∨ (i = k - 1 ∧ j = k) ∨ (i < k ∧ j < k) ∨ (k ≤ i ∧ k < j) := by
-      clear * - i5 ij k0
-      revert i j k; decide
-    rcases cases with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨c1, c2⟩ | ⟨c1, c2⟩
-    · refine .of_forall fun t _ _ => ?_
-      rw [e, sub_self, mul_zero, zero_mul, zero_add]; exact k2
-    · refine .of_forall fun t _ _ => ?_
-      rw [e, sub_self, mul_zero, zero_mul, zero_add, kk]; exact k1
-    · exact large (mul_pos (up i c1) (sub_pos.2 (high j c2)))
-    · exact large (mul_pos_of_neg_of_neg (down i c1 i5) (sub_neg.2 (low j c2)))
-  obtain ⟨t, ht⟩ := all.exists
-  rw [hC] at ht
-  refine of_rows (r := fun i => r (i + 4)) (fun i j h => add_right_cancel (hr h))
-    ⟨hO.1, fun i => by simp only [add_right_comm i 1 4]; exact hO.2 (i + 4)⟩ ?_
-    (ht 0 0 (by decide) (.inl rfl)) (ht 0 1 (by decide) (.inr rfl)) (ht 1 1 (by decide) (.inl rfl)) (ht 1 2 (by decide) (.inr rfl))
-    (ht 2 2 (by decide) (.inl rfl)) (ht 2 3 (by decide) (.inr rfl)) (ht 3 3 (by decide) (.inl rfl)) (ht 3 4 (by decide) (.inr rfl))
-    (ht 4 4 (by decide) (.inl rfl)) (ht 4 5 (by decide) (.inr rfl))
-  funext i
-  fin_cases i <;> rfl
 
 /-- **The corner farthest from a side separates the heights.** The outline is a hexagon with the corners `r 0, …, r 5`. Let `r k` be the corner
 farthest from the line of the side with the ends `r 5` and `r 0`: on the screen, the distance from this line increases along the path from `r 0` to
@@ -309,50 +83,8 @@ farthest from the line of the side with the ends `r 5` and `r 0`: on the screen,
 theorem isLocallyRupert_of_farthest_vertex (hr : Function.Injective r) (hO : HasOutline x u r) {k : Fin 6} (k0 : k ≠ 0) (k5 : k ≠ 5)
     {σ : ℝ} (up : ∀ i, i < k → 0 < σ * det3 u (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))))
     (down : ∀ i, k ≤ i → i ≠ 5 → σ * det3 u (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))) < 0)
-    (high : ∀ i, i < k → ⟪u, x (r k)⟫ < ⟪u, x (r i)⟫) (low : ∀ i, k < i → ⟪u, x (r i)⟫ < ⟪u, x (r k)⟫) : IsLocallyRupert (univ.image x) := by
-  obtain ⟨C, hC⟩ : ∃ C, C = x (r 0) - x (r 5) := ⟨_, rfl⟩
-  obtain ⟨A, hA⟩ : ∃ A, A = x (r k) - x (r 5) := ⟨_, rfl⟩
-  obtain ⟨q, hq⟩ : ∃ q : ℝ³, q = ⟪C, A⟫ • C - ⟪C, C⟫ • A := ⟨_, rfl⟩
-  have alt : ∀ y : ℝ³, ⟪y, C⟫ * ⟪C, A⟫ - ⟪y, A⟫ * ⟪C, C⟫ = ⟪y, q⟫ := fun y => by
-    rw [hq, inner_sub_right y (_ • _), real_inner_smul_right, real_inner_smul_right]; ring
-  have q0 : 0 < ⟪q, q⟫ := by
-    refine real_inner_self_pos.2 fun z => ?_
-    have h : det3 C A u ≠ 0 := by
-      rw [hC, hA]; exact ThreeCapMotion.sides_independent (k := 5) (by norm_num) hr hO 5 k k5 k0
-    have C0 : ⟪C, C⟫ ≠ 0 := fun h0 => h (by rw [inner_self_eq_zero.1 h0]; simp [det3])
-    have e : det3 C q u = -(⟪C, C⟫ * det3 C A u) := by
-      rw [hq]
-      generalize ⟪C, C⟫ = a
-      generalize ⟪C, A⟫ = b
-      simp only [det3, PiLp.sub_apply, PiLp.smul_apply, smul_eq_mul]; ring
-    have z0 : det3 C 0 u = 0 := by simp [det3]
-    rw [z, z0, eq_comm, neg_eq_zero] at e
-    exact (mul_ne_zero C0 h) e
-  have cd : ∀ i, Continuous fun v : ℝ³ => σ * det3 v (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))) :=
-    fun i => continuous_const.mul (continuous_det _ _)
-  have E : ∀ᶠ v in 𝓝 u, ⟪v, q⟫ ≠ 0 → IsLocallyRupert (univ.image x) := by
-    have E1 : ∀ᶠ v in 𝓝 u, ∀ i, i < k → 0 < σ * det3 v (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))) :=
-      eventually_all.2 fun i => eventually_imp_distrib_left.2 fun h => (cd i).continuousAt.eventually_const_lt (up i h)
-    have E2 : ∀ᶠ v in 𝓝 u, ∀ i, k ≤ i → i ≠ 5 → σ * det3 v (x (r 0) - x (r 5)) (x (r i) - x (r (i + 1))) < 0 :=
-      eventually_all.2 fun i => eventually_imp_distrib_left.2 fun h => eventually_imp_distrib_left.2 fun h' =>
-        (cd i).continuousAt.eventually_lt_const (down i h h')
-    have E3 : ∀ᶠ v in 𝓝 u, ∀ i, i < k → ⟪v, x (r k)⟫ < ⟪v, x (r i)⟫ :=
-      eventually_all.2 fun i => eventually_imp_distrib_left.2 fun h =>
-        ContinuousAt.eventually_lt (f := fun v : ℝ³ => ⟪v, x (r k)⟫) (g := fun v : ℝ³ => ⟪v, x (r i)⟫) (by fun_prop) (by fun_prop) (high i h)
-    have E4 : ∀ᶠ v in 𝓝 u, ∀ i, k < i → ⟪v, x (r i)⟫ < ⟪v, x (r k)⟫ :=
-      eventually_all.2 fun i => eventually_imp_distrib_left.2 fun h =>
-        ContinuousAt.eventually_lt (f := fun v : ℝ³ => ⟪v, x (r i)⟫) (g := fun v : ℝ³ => ⟪v, x (r k)⟫) (by fun_prop) (by fun_prop) (low i h)
-    filter_upwards [eventually_outline (by norm_num) hr hO, E1, E2, E3, E4] with v v1 v2 v3 v4 v5 v6
-    exact isLocallyRupert_of_farthest_vertex_of_chord hr v1 k0 k5 v2 v3 v4 v5 (by rw [← hC, ← hA, alt]; exact v6)
-  by_cases h0 : ⟪u, q⟫ = 0
-  · have lim : Tendsto (fun t : ℝ => u + t • q) (𝓝[>] 0) (𝓝 u) := by
-      have h : Continuous fun t : ℝ => u + t • q := by fun_prop
-      simpa using (h.tendsto 0).mono_left nhdsWithin_le_nhds
-    obtain ⟨t, t1, t0⟩ := ((lim.eventually E).and (self_mem_nhdsWithin (s := Set.Ioi (0 : ℝ)))).exists
-    refine t1 ?_
-    rw [inner_add_left, h0, real_inner_smul_left, zero_add]
-    exact (mul_pos t0 q0).ne'
-  · exact E.self_of_nhds h0
+    (high : ∀ i, i < k → ⟪u, x (r k)⟫ < ⟪u, x (r i)⟫) (low : ∀ i, k < i → ⟪u, x (r i)⟫ < ⟪u, x (r k)⟫) : IsLocallyRupert (univ.image x) :=
+  OutlineSeparation.locally_of_farthest_corner hr hO k0 k5 up down high low
 
 /-- The hypotheses can be satisfied, with `k = 4`: the corner next to the side is the farthest one. The direction of view is the third axis. -/
 example : IsLocallyRupert (univ.image ![!₂[(0 : ℝ), 0, 1], !₂[-1, 1, 1], !₂[-1, 2, 1], !₂[0, 4, 1], !₂[2, 5, 0], !₂[3, 0, -1]]) := by

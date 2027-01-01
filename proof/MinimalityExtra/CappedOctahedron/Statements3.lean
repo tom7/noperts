@@ -4,7 +4,7 @@ public import MinimalityExtra
 public import MinimalityExtra.CappedOctahedron.Statements2
 
 /-!
-# Statements about octahedra with one capped face (type 34), part 3 of 5
+# Statements about octahedra with one capped face (type 34), part 3 of 7
 
 Definitions of propositions (`def ... : Prop`) in the namespace and the style of `MinimalityExtra.lean`, which has the general
 terms and the main results. The proofs are in other modules of `MinimalityExtra/`. Sections:

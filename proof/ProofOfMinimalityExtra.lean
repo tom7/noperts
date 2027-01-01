@@ -606,6 +606,15 @@ public import MinimalityExtra.TwoRowChain
 public import MinimalityExtra.TwoRowChainSixRows
 public import MinimalityExtra.TwoRowSameRowNeedle
 public import MinimalityExtra.HexagonParallelSides
+public import MinimalityExtra.OutlineSeparation
+public import MinimalityExtra.CappedOctahedron.Statements6
+public import MinimalityExtra.OneWrongSignNearTests
+public import MinimalityExtra.OneWrongSignOneView
+public import MinimalityExtra.OneWrongSignSeparatedView
+public import MinimalityExtra.OneWrongSignSeparatedViewExamples
+public import MinimalityExtra.CappedOctahedron.Statements7
+public import MinimalityExtra.TipArcRow
+public import MinimalityExtra.TwistedSymmetricFamily
 public import MinimalityExtra.ThreeLargeFiveConditions
 public import MinimalityExtra.TipPairTests
 public import MinimalityExtra.TipPairEightRows
@@ -6435,3 +6444,111 @@ example : MinimalityExtra.TipAndTwoTrianglesWithASkewTurnIsRupert :=
 /-- info: 'MinimalityExtra.tipAndTwoTrianglesWithASkewTurnIsRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms MinimalityExtra.tipAndTwoTrianglesWithASkewTurnIsRupert
+
+-- `UnequalTwistsOfSeptopertFamilyRupert`.
+example : MinimalityExtra.UnequalTwistsOfSeptopertFamilyRupert :=
+  MinimalityExtra.unequalTwistsOfSeptopertFamilyRupert
+/-- info: 'MinimalityExtra.unequalTwistsOfSeptopertFamilyRupert' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.unequalTwistsOfSeptopertFamilyRupert
+
+-- `FarthestCornerAtSeparatingHeightLocally`.
+example : MinimalityExtra.FarthestCornerAtSeparatingHeightLocally :=
+  MinimalityExtra.farthestCornerAtSeparatingHeightLocally
+/-- info: 'MinimalityExtra.farthestCornerAtSeparatingHeightLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.farthestCornerAtSeparatingHeightLocally
+
+-- `ParallelSidesAndArcsApartLocally`.
+example : MinimalityExtra.ParallelSidesAndArcsApartLocally :=
+  MinimalityExtra.parallelSidesAndArcsApartLocally
+/-- info: 'MinimalityExtra.parallelSidesAndArcsApartLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.parallelSidesAndArcsApartLocally
+
+-- `TwoQuadRowsProductAndAltitudeLocally`.
+example : MinimalityExtra.TwoQuadRowsProductAndAltitudeLocally :=
+  MinimalityExtra.twoQuadRowsProductAndAltitudeLocally
+/-- info: 'MinimalityExtra.twoQuadRowsProductAndAltitudeLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoQuadRowsProductAndAltitudeLocally
+
+-- `TwoPiercingRowsAndAnAltitudeLocally`.
+example : MinimalityExtra.TwoPiercingRowsAndAnAltitudeLocally :=
+  MinimalityExtra.twoPiercingRowsAndAnAltitudeLocally
+/-- info: 'MinimalityExtra.twoPiercingRowsAndAnAltitudeLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoPiercingRowsAndAnAltitudeLocally
+
+-- `QuadPentagonAndAltitudeRowsLocally`.
+example : MinimalityExtra.QuadPentagonAndAltitudeRowsLocally :=
+  MinimalityExtra.quadPentagonAndAltitudeRowsLocally
+/-- info: 'MinimalityExtra.quadPentagonAndAltitudeRowsLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.quadPentagonAndAltitudeRowsLocally
+
+-- `TwoQuadRowsAndOtherAltitudeLocally`.
+example : MinimalityExtra.TwoQuadRowsAndOtherAltitudeLocally :=
+  MinimalityExtra.twoQuadRowsAndOtherAltitudeLocally
+/-- info: 'MinimalityExtra.twoQuadRowsAndOtherAltitudeLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.twoQuadRowsAndOtherAltitudeLocally
+
+-- `PiercingPentagonAndAltitudeLocally`.
+example : MinimalityExtra.PiercingPentagonAndAltitudeLocally :=
+  MinimalityExtra.piercingPentagonAndAltitudeLocally
+/-- info: 'MinimalityExtra.piercingPentagonAndAltitudeLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.piercingPentagonAndAltitudeLocally
+
+-- `PiercingPentagonFactorAltitudeLocally`.
+example : MinimalityExtra.PiercingPentagonFactorAltitudeLocally :=
+  MinimalityExtra.piercingPentagonFactorAltitudeLocally
+/-- info: 'MinimalityExtra.piercingPentagonFactorAltitudeLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.piercingPentagonFactorAltitudeLocally
+
+-- `QuadPentagonFactorAltitudeLocally`.
+example : MinimalityExtra.QuadPentagonFactorAltitudeLocally :=
+  MinimalityExtra.quadPentagonFactorAltitudeLocally
+/-- info: 'MinimalityExtra.quadPentagonFactorAltitudeLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.quadPentagonFactorAltitudeLocally
+
+-- `OneTiltedViewAtATipLocally`.
+example : MinimalityExtra.OneTiltedViewAtATipLocally :=
+  MinimalityExtra.oneTiltedViewAtATipLocally
+/-- info: 'MinimalityExtra.oneTiltedViewAtATipLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneTiltedViewAtATipLocally
+
+-- `ClippedTiltedViewLocally`.
+example : MinimalityExtra.ClippedTiltedViewLocally :=
+  MinimalityExtra.clippedTiltedViewLocally
+/-- info: 'MinimalityExtra.clippedTiltedViewLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.clippedTiltedViewLocally
+
+-- `TiltedViewWithProductRowLocally`.
+example : MinimalityExtra.TiltedViewWithProductRowLocally :=
+  MinimalityExtra.tiltedViewWithProductRowLocally
+/-- info: 'MinimalityExtra.tiltedViewWithProductRowLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tiltedViewWithProductRowLocally
+
+-- `OneWrongSignNearSideOfCapLocally`.
+example : MinimalityExtra.OneWrongSignNearSideOfCapLocally :=
+  MinimalityExtra.oneWrongSignNearSideOfCapLocally
+/-- info: 'MinimalityExtra.oneWrongSignNearSideOfCapLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.oneWrongSignNearSideOfCapLocally
+
+-- `TipArcRowLocally`.
+example : MinimalityExtra.TipArcRowLocally :=
+  MinimalityExtra.tipArcRowLocally
+/-- info: 'MinimalityExtra.tipArcRowLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.tipArcRowLocally
+
+-- `FourHeightsAlongACapEdgeLocally`.
+example : MinimalityExtra.FourHeightsAlongACapEdgeLocally :=
+  MinimalityExtra.fourHeightsAlongACapEdgeLocally
+/-- info: 'MinimalityExtra.fourHeightsAlongACapEdgeLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.fourHeightsAlongACapEdgeLocally
+
+-- `ThreeHeightsAlongACapEdgeLocally`.
+example : MinimalityExtra.ThreeHeightsAlongACapEdgeLocally :=
+  MinimalityExtra.threeHeightsAlongACapEdgeLocally
+/-- info: 'MinimalityExtra.threeHeightsAlongACapEdgeLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.threeHeightsAlongACapEdgeLocally
+
+-- `HighestCornerAlongCapEdgeOfNotLocally`.
+example : MinimalityExtra.HighestCornerAlongCapEdgeOfNotLocally :=
+  MinimalityExtra.highestCornerAlongCapEdgeOfNotLocally
+/-- info: 'MinimalityExtra.highestCornerAlongCapEdgeOfNotLocally' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in #print axioms MinimalityExtra.highestCornerAlongCapEdgeOfNotLocally

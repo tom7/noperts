@@ -5131,6 +5131,19 @@ def NopertWithThirdTurnHasMirrors : Prop :=
     ¬ IsLocallyRupert vs → (∀ v ∈ vs, g v ∈ vs) → (∃ v ∈ vs, g (g v) ≠ v) →
     ∃ (a : ℝ³) (p q : Fin 3 → ℝ³), vs = {a, p 0, p 1, p 2, q 0, q 1, q 2} ∧ IsSymmetricSeptopertType a p q
 
+/-- **Small unequal twists of the symmetric family are Rupert.** Let `p 0`, `p 1`, `p 2` be orthogonal vectors of the same length. The solid has the
+tip `0`, the points `p m`, and the points `z p m + (x + d m) p (m+1) + (x - d m) p (m+2)`. For `d = 0` these are solids with a third of a turn and
+three mirrors, among them the Septopert (`x = 11/14`, `z = 2/7`). The number `d m` twists the point `m` of the lower triangle out of its mirror.
+If `x ≤ 809/1000`, `1/4 ≤ z`, `1/2 ≤ x - z`, each twist is at most `7/100` in absolute value and the three twists are not all equal, then the
+solid is Rupert.
+
+Why: A copy is turned about a pivot that keeps three contacts with the shadow. The order of the three twists says which contacts to take; then all
+other vertices of the copy are strictly inside. -/
+def UnequalTwistsOfSeptopertFamilyRupert : Prop :=
+  ∀ (p : Fin 3 → ℝ³) (l x z : ℝ) (d : Fin 3 → ℝ), 0 < l → (∀ a b, ⟪p a, p b⟫ = if a = b then l ^ 2 else 0) →
+    x ≤ 809 / 1000 → 1 / 4 ≤ z → 1 / 2 ≤ x - z → (∀ m, |d m| ≤ 7 / 100) → ¬ (d 0 = d 1 ∧ d 1 = d 2) →
+    IsRupert ({0, p 0, p 1, p 2} ∪ Finset.univ.image fun m => z • p m + (x + d m) • p (m + 1) + (x - d m) • p (m + 2))
+
 end TwistedSeptopert
 
 section PerpendicularChordsAtPentagon
@@ -8234,6 +8247,45 @@ def HexagonsWithTwoParallelSidesLocally : Prop :=
     IsLocallyRupert (univ.image x)
 
 end HexagonalContacts
+
+section SeparatingHeights
+
+/-! ## Outlines with any number of corners, separated by height -/
+
+/-- **A farthest corner, at a height that separates the other corners.** Take a finite solid and a view `u` whose outline has the corners
+`r 0, …, r K`. Fix the side with the ends `r K` and `r 0`, and let `r t` be the farthest corner from the line of this side on the screen: The
+distance from the line increases from `r 0` to `r t` and decreases from `r t` to `r K` (this is what the signs of the determinants say; `σ` is the
+orientation). If all corners before `r t` are higher than `r t` and all corners after it are lower, then the solid is locally Rupert.
+
+Why: The two ends of the fixed side move along it. The remaining choice is a linear function of the height; it vanishes at the height of `r t` and
+is steep. -/
+def FarthestCornerAtSeparatingHeightLocally : Prop :=
+  ∀ (n K : ℕ) (x : Fin n → ℝ³) (r : Fin (K + 1) → Fin n) (u : ℝ³), Function.Injective r → HasOutline x u r →
+    ∀ t : Fin (K + 1), t ≠ 0 → t ≠ Fin.last K →
+    ∀ σ : ℝ, (∀ i, i < t → 0 < σ * det3 u (x (r 0) - x (r (Fin.last K))) (x (r i) - x (r (i + 1)))) →
+    (∀ i, t ≤ i → i ≠ Fin.last K → σ * det3 u (x (r 0) - x (r (Fin.last K))) (x (r i) - x (r (i + 1))) < 0) →
+    (∀ i, i < t → ⟪u, x (r t)⟫ < ⟪u, x (r i)⟫) → (∀ i, t < i → ⟪u, x (r i)⟫ < ⟪u, x (r t)⟫) →
+    IsLocallyRupert (Finset.univ.image x)
+
+/-- **Two parallel sides, and a gap in height between the two arcs.** The outline of the view `u` has the corners `r 0, …, r K`, and the sides
+with the first ends `r 0` and `r b` are parallel on the screen. The other sides turn as in a convex polygon, and the corners `r 1, …, r b` are all
+higher, or all lower, than the corners `r (b + 1), …, r K, r 0`. The only excluded case is that the two sides are parallel in space and lie in one
+plane in which the direction across them on the screen lies. Then the solid is locally Rupert.
+
+Why: Both ends of the first side move along it. The motion is a linear function of the height that is steep and vanishes at the level of the gap. -/
+def ParallelSidesAndArcsApartLocally : Prop :=
+  ∀ (n K : ℕ) (x : Fin n → ℝ³) (r : Fin (K + 1) → Fin n) (u : ℝ³), Function.Injective r → HasOutline x u r →
+    ∀ b : Fin (K + 1), b ≠ 0 → b ≠ Fin.last K → ∀ σ τ : ℝ, det3 u (x (r 1) - x (r 0)) (x (r b) - x (r (b + 1))) = 0 →
+    (cross (x (r 1) - x (r 0)) (x (r b) - x (r (b + 1))) ≠ 0 ∨
+      ⟪u, x (r 1) - x (r 0)⟫ * ⟪x (r b) - x (r (b + 1)), x (r b) - x (r 0)⟫ -
+        ⟪u, x (r b) - x (r 0)⟫ * ⟪x (r b) - x (r (b + 1)), x (r 1) - x (r 0)⟫ ≠ 0) →
+    (∀ i, i ≠ 0 → i < b → 0 < σ * det3 u (x (r 1) - x (r 0)) (x (r i) - x (r (i + 1)))) →
+    (∀ i, b < i → σ * det3 u (x (r 1) - x (r 0)) (x (r i) - x (r (i + 1))) < 0) →
+    ((∀ i, i ≠ 0 → i ≤ b → τ < ⟪u, x (r i)⟫) ∧ (∀ i, i = 0 ∨ b < i → ⟪u, x (r i)⟫ < τ)) ∨
+      ((∀ i, i ≠ 0 → i ≤ b → ⟪u, x (r i)⟫ < τ) ∧ (∀ i, i = 0 ∨ b < i → τ < ⟪u, x (r i)⟫)) →
+    IsLocallyRupert (Finset.univ.image x)
+
+end SeparatingHeights
 
 section TricappedThreeCapRows
 
